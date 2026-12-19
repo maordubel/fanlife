@@ -13,6 +13,7 @@ import type {VoxelSkin} from '@/lib/life/universal/skin'
 import {FRONT, GANGWAY, farY, farZ, rowY, rowZ, type StandPlan} from '@/lib/life/hood/places/stand'
 
 export type StandCtx = {
+  pilotClub?: string
   calendar?: () => number | null; support?: () => Support; reduced?: boolean
   scene: THREE.Scene; plan: StandPlan; skin: VoxelSkin; lite: boolean; night: boolean; rnd: () => number
   keep: <T extends {dispose(): void}>(x: T) => T

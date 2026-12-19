@@ -23,6 +23,7 @@ import {patrolLook, stepTarget, type Sim} from '@/lib/life/rush/sim'
 import type {MissionSpec} from '@/lib/life/rush/spec'
 import {bannedColour} from './colour'
 import {dressCity} from './city'
+import {mountGate} from './look/gateExterior'
 import {dressStand} from './look/stand'
 import {dressHome} from './look/home'
 import {dressRoom} from './look/room'
@@ -445,7 +446,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
     const stad = new THREE.Group(); stad.position.set(0, 0, inside ? z - 22 : z)
     // a city with its landmark painted at the end of the road keeps only the gate: the bowl and its floodlights
     // would stand exactly where the Acropolis, the towers or the bridge are
-    if (!skyline) scene.add(stad)
+    if (!skyline && !(pilotCity && level.hood?.city?.district.groundShape?.length)) scene.add(stad)
     const shell = new THREE.Mesh(keep(new THREE.CylinderGeometry(78, 84, 26, 48, 1, true)), keep(std('#2b2f3a', {side: THREE.DoubleSide}))); shell.position.y = 13; stad.add(shell)
     const ring = new THREE.Mesh(keep(new THREE.TorusGeometry(80, 1.2, 6, 64)), keep(new THREE.MeshBasicMaterial({color: C(skin.p).multiplyScalar(1.6), toneMapped: false}))); ring.rotation.x = Math.PI / 2; ring.position.y = 26.5; stad.add(ring)
     // the bowl alone (shell and ring), so a ground's picture can take its place (look/flowStreet.ts)
@@ -457,13 +458,8 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
       if (night) { const halo = new THREE.Sprite(keep(new THREE.SpriteMaterial({map: glowTex, color: C('#dfe9ff').multiplyScalar(1.4), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false}))); halo.scale.set(70, 70, 1); halo.position.set(x, 84, zz); stad.add(halo); towers.push(halo) }
     }
     if (inside) {
-      // the gate is a way in: the wall in two halves and a lintel, the frame as two posts and a beam, and the ground behind it
-      const wm = keep(std('#3c3f48')), fm = keep(std(skin.t)), gw = inside.gate.w, gh = inside.gate.h
-      for (const sx of [-1, 1]) { const h = new THREE.Mesh(box, wm); h.scale.set((46 - gw) / 2, 10, 2); h.position.set(sx * (gw / 2 + (46 - gw) / 4), 5, wallZ); h.receiveShadow = true; scene.add(h)
-        const post = new THREE.Mesh(box, fm); post.scale.set(1.3, 7, 2.4); post.position.set(sx * (gw / 2 + 0.65), 3.5, wallZ + 0.1); scene.add(post) }
-      const lintel = new THREE.Mesh(box, wm); lintel.scale.set(gw, 10 - gh, 2); lintel.position.set(0, gh + (10 - gh) / 2, wallZ); scene.add(lintel)
-      const beam = new THREE.Mesh(box, fm); beam.scale.set(gw + 2.6, 1.6, 2.4); beam.position.set(0, gh + 0.8, wallZ + 0.1); scene.add(beam)
-      standDress = dressStand({calendar: o.terraceCalendar?.() != null ? o.terraceCalendar : undefined, support: o.terraceCue, reduced, scene, plan: inside, skin, lite, night, rnd: standRnd, keep, std, floor: standFloor, banned: h => bannedColour(h, skin)})
+      mountGate(scene,inside,wallZ,box,keep,std,skin.t,pilotCity && !AWAY_GROUNDS.includes(spec.template) ? cityClub : undefined)
+      standDress = dressStand({pilotClub: pilotCity ? cityClub : undefined, calendar: o.terraceCalendar?.() != null ? o.terraceCalendar : pilotCity ? () => level.hood?.year ?? 1988 : undefined, support: o.terraceCue, reduced, scene, plan: inside, skin, lite, night, rnd: standRnd, keep, std, floor: standFloor, banned: h => bannedColour(h, skin)})
       // the match on the pitch (pitchPlay.ts): twenty-two shapes in two colours and a ball, played from the night's timeline
       { const ours = bannedColour(skin.p, skin) ? '#8a8f99' : skin.p, lum = (h: string) => { const c = C(h); return c.r * 0.3 + c.g * 0.59 + c.b * 0.11 }
         const theirs = lum(ours) > 0.5 ? '#23252b' : '#efe9dc'
@@ -570,7 +566,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
     districtDress = dressDistrict({scene, district: level.hood.city.district, lots: level.hood.city.lots, night, lite, keep, rnd: seeded(spec.seed ^ 0xc17),
       roadMat: keep(ground('asphalt', new THREE.MeshStandardMaterial({map: cityTex(asphalt), roughness: wet ? 0.16 : 0.4, metalness: wet ? 0.5 : 0.2, polygonOffset: true, polygonOffsetFactor: -2}))),
       paveMat: keep(ground('slabs', new THREE.MeshStandardMaterial({map: cityTex(tile), roughness: wet ? 0.3 : 0.8}))), facadeTex: noiseTex('#ffffff', 22, [1, 1]), plaster, banned: h => bannedColour(h, skin), year: level.hood.year ?? null, town: CLUB_TOWN[spec.skin] === 'tlv' ? 'tlv' : CLUB_TOWN[spec.skin] === 'ath' ? 'ath' : 'other', glowTex})
-    addGround(level.goal.z - 51, level.goal.z - 7)
+    addGround(level.goal.z - 51, pilotCity && level.hood.stand ? level.hood.stand.wallZ : level.goal.z - 7)
   } else if (level.place === 'street') {
     addRoad(level.half, level.walk)
     for (const z of level.crossings) {
@@ -727,7 +723,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
   const sim0 = {x: 0, z: 0}
   const figOf = (opts: Parameters<typeof makeFigure>[2]) => makeFigure(cloth, kitMap, {...opts, detailed: !!districtOf(spec.skin)})
   // the hood's people are skinned humans (human/): the nearest few drawn as people, everybody else the cheap figure in the same colours
-  const troupe: Troupe | null = level.hood && o.people !== 'classic' && charNow('boy') && charNow('father') ? createTroupe({max: lite ? 8 : 16, lite, year: () => streetYear(), streetLight: !!districtOf(spec.skin)}) : null
+  const troupe: Troupe | null = level.hood && o.people !== 'classic' && charNow('boy') && charNow('father') ? createTroupe({max: lite ? 8 : 16, lite, year: () => streetYear(), expressive: pilotCity && !reduced, streetLight: !!districtOf(spec.skin)}) : null
   if (troupe) scene.add(troupe.shadows)
   // the street's year moves with the boy's age (the same sum as `decadeNow` below); read late, so the hoisted age is ready
   function heroAgeNow(): number { try { return heroAge } catch { return spec.age } }
@@ -833,7 +829,11 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
   const named = new Map<string, THREE.Group>()
   let filmKid: THREE.Group | null = null
   // the shirt: plain until it is his; the season's real shirt held up in a film (a plane with the kit's own picture)
-  const PLAIN_TOP = '#7b8088'
+  const PLAIN_TOP = pilotCity ? '#ede5d7' : '#7b8088'
+  const leadFallback = (age:number) => pilotCity
+    ? cityClub==='hapoel-tel-aviv' ? 'look-hta-pogi-'+(age<9?'8':age<13?'12':age<18?'15':age<19?'18':'adult')
+      : 'look-hero-'+(age<9?'6':age<13?'12':age<19?'15':'adult')
+    : undefined
   let shirtOn: boolean | null = null, kitSrc: string | null = null, wornKey = ''
   const kitTexes = new Map<string, THREE.Texture>()
   let shirtGone = false, shirtDrawn = ''
@@ -1045,7 +1045,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
   let child = spec.age < 13
   const heroOpts = {kit: true, scarf: true, band: !child && level.verb === 'run', pack: level.verb === 'run' || level.verb === 'find', roll: level.verb === 'carry', pants: '#2f3e5e', denim: true, eyes: 1, hair: HAIR[1], skinTone: SKIN_TONES[1], child, scale: child ? 0.78 : 0.94, noBlob: level.place === 'flat'}
   const body0 = level.hood ? heroBody(spec.age) : {cast: child ? 'boy' as const : spec.age < 19 ? 'teen' as const : 'father' as const, height: child ? 1.42 : 1.76, child}
-  const hero = troupe ? troupe.make(body0.cast, {top: skin.p, height: body0.height, child, scarf: scarfOf, pack: 'pack' in body0 ? body0.pack : true, rank: 0}, () => figOf(heroOpts)) : figOf(heroOpts)
+  const hero = troupe ? troupe.make(body0.cast, {leadFallback:leadFallback(spec.age), top: skin.p, height: body0.height, child, scarf: scarfOf, pack: 'pack' in body0 ? body0.pack : true, rank: 0}, () => figOf(heroOpts)) : figOf(heroOpts)
   let bicycle: THREE.Group | undefined, scooter: THREE.Group | undefined
   // riding (owner, 19.12.2026): the pedals' turn, the lean into a bend, and the height of his hips when he stands (measured
   // now and then while he walks: the saddle brings them down to it)
@@ -1242,6 +1242,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
     if (radius > 115 || !Number.isFinite(radius)) continue
     cityDetails.push({mesh, x: center.x, z: center.z, range: radius + (lite ? 115 : 180)})
   }
+  const outerStand = pilotCity ? districtDress?.group.getObjectByName('district-stadium-exterior') : undefined
   const updateCityDetails = () => {
     for (let i = 0; i < cityDetails.length; i++) {
       const item = cityDetails[i]!, dx = cam.position.x - item.x, dz = cam.position.z - item.z
@@ -1623,6 +1624,19 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
     // the morning after a loss he lived the kiosk's shutter is half down (streetBrain.ts, from the host's `street:mood`)
     if (hoodDress) { const sc = view.hood?.street; hoodDress.shutter(!!sc && shutterHalf(sc)) }
     duskDress?.update(sim, t, dt, cam.position)
+    // The local street envelope and the playable bowl occupy different footprints.
+    // Switch behind the tunnel lintel, never on a walk past the side of the stadium.
+    if (outerStand && level.hood?.stand) {
+      const st = level.hood.stand
+      const inStand = sim.z <= st.wallZ && sim.z >= st.terrace.z0 - st.terrace.rows * st.terrace.depth - 1 &&
+        Math.abs(sim.x) <= (sim.z > st.walkway.z1 ? st.gate.w / 2 + .3 : st.terrace.x1)
+      outerStand.visible = !(inStand && cam.position.z < st.wallZ - 1)
+      // Street surfacing is at y=0 while terrace and pitch are below it.
+      if(districtDress){
+        const outward=cam.getWorldDirection(viewDir).z>.45 && cam.position.z>st.walkway.z0
+        districtDress.group.visible=outerStand.visible || outward
+      }
+    }
     districtDress?.update(sim.t, busRide)
     flowDress?.update(cam.position)
     if (troupe) crowdExtras.forEach(f => { f.visible = false })
@@ -1655,7 +1669,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
       if (courtBall) { courtBall.visible = !!cb; if (cb) { courtBall.position.set(cb.x, cb.y - 0.06, cb.z); courtBall.rotation.x += 0.2 } } }
     { const want = view.hood?.shirt !== false && !(film?.id === 'first-shirt' && film.shot < 2)
       const kw = want ? view.hood?.wear ?? null : null, kk = kw?.key ?? ''
-      if (troupe && level.hood && (want !== shirtOn || kk !== wornKey)) { shirtOn = want; wornKey = kk; const tex = kw ? kitTexOf(kw) : null; troupe.recast(hero, heroCast, {top: want ? (kw ? kw.main : skin.p) : PLAIN_TOP, kitTex: tex, kitKey: tex ? kk : '', trim: kw && tex ? kw.collar : undefined}); dressHero() }
+      if (troupe && level.hood && (want !== shirtOn || kk !== wornKey)) { shirtOn = want; wornKey = kk; const tex = kw ? kitTexOf(kw) : null; troupe.recast(hero, heroCast, {top: want ? (kw ? kw.main : skin.p) : PLAIN_TOP, kitTex: tex, kitKey: tex ? kk : '', trim: kw && tex ? kw.collar : pilotCity && !want ? skin.p : undefined}); dressHero() }
       const pr = film?.prop ?? null, src = view.hood?.kit ?? null
       // (the kit is an SVG with no size of its own: it is drawn onto a canvas first, a picture a texture can always take)
       if (src && src !== kitSrc) { kitSrc = src; const im = new Image(); im.decoding = 'async'
@@ -2335,7 +2349,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
     if (!troupe || !level.hood) return
     const b = heroBody(age)
     heroCast = b.cast
-    troupe.recast(hero, b.cast, {height: b.height, child: b.child, pack: b.pack})
+    troupe.recast(hero, b.cast, {leadFallback:leadFallback(age), height: b.height, child: b.child, pack: b.pack})
     // his mate is his own age (reveal.ts audit: a teen beside a boy of six, a teen beside a man of forty): the same body as his, a little shorter
     // (from thirteen they share a body, so they are told apart by build and by what he wears: a head taller, in his own denim, never the boy's shirt —
     //  character audit 18.12.2026: at thirteen he was the hero's twin but for the shirt's colour)
