@@ -119,5 +119,170 @@
   ],
   "source": "maor-2026-09-06",
   "note": "the opening of \"שירים ושערים\" — the sound a transistor makes before the results"
+ },
+ "step-sand-1": {
+  "seconds": 0.42,
+  "loop": false,
+  "tags": [
+   "step",
+   "sand",
+   "cc0"
+  ],
+  "source": "oga-fantozzi-cc0",
+  "note": "a step on sand: the beach, a park path"
+ },
+ "step-sand-2": {
+  "seconds": 0.39,
+  "loop": false,
+  "tags": [
+   "step",
+   "sand",
+   "cc0"
+  ],
+  "source": "oga-fantozzi-cc0",
+  "note": "a step on sand: the beach, a park path"
+ },
+ "step-sand-3": {
+  "seconds": 0.32,
+  "loop": false,
+  "tags": [
+   "step",
+   "sand",
+   "cc0"
+  ],
+  "source": "oga-fantozzi-cc0",
+  "note": "a step on sand: the beach, a park path"
+ },
+ "step-concrete-1": {
+  "seconds": 0.35,
+  "loop": false,
+  "tags": [
+   "step",
+   "concrete",
+   "cc0"
+  ],
+  "source": "oga-fantozzi-cc0",
+  "note": "a step on poured concrete: the terrace, the tunnel"
+ },
+ "step-concrete-2": {
+  "seconds": 0.34,
+  "loop": false,
+  "tags": [
+   "step",
+   "concrete",
+   "cc0"
+  ],
+  "source": "oga-fantozzi-cc0",
+  "note": "a step on poured concrete: the terrace, the tunnel"
+ },
+ "step-concrete-3": {
+  "seconds": 0.31,
+  "loop": false,
+  "tags": [
+   "step",
+   "concrete",
+   "cc0"
+  ],
+  "source": "oga-fantozzi-cc0",
+  "note": "a step on poured concrete: the terrace, the tunnel"
+ },
+ "step-asphalt-1": {
+  "seconds": 0.33,
+  "loop": false,
+  "tags": [
+   "step",
+   "asphalt",
+   "cc0"
+  ],
+  "source": "oga-fantozzi-cc0",
+  "note": "a step on the street (stone, low-passed)"
+ },
+ "step-asphalt-2": {
+  "seconds": 0.31,
+  "loop": false,
+  "tags": [
+   "step",
+   "asphalt",
+   "cc0"
+  ],
+  "source": "oga-fantozzi-cc0",
+  "note": "a step on the street (stone, low-passed)"
+ },
+ "step-asphalt-3": {
+  "seconds": 0.34,
+  "loop": false,
+  "tags": [
+   "step",
+   "asphalt",
+   "cc0"
+  ],
+  "source": "oga-fantozzi-cc0",
+  "note": "a step on the street (stone, low-passed)"
+ },
+ "step-wood-1": {
+  "seconds": 0.22,
+  "loop": false,
+  "tags": [
+   "step",
+   "wood",
+   "cc0"
+  ],
+  "source": "oga-kdd-cc0",
+  "note": "a step on boards: the sports hall, a northern flat"
+ },
+ "step-wood-2": {
+  "seconds": 0.2,
+  "loop": false,
+  "tags": [
+   "step",
+   "wood",
+   "cc0"
+  ],
+  "source": "oga-kdd-cc0",
+  "note": "a step on boards: the sports hall, a northern flat"
+ },
+ "step-wood-3": {
+  "seconds": 0.29,
+  "loop": false,
+  "tags": [
+   "step",
+   "wood",
+   "cc0"
+  ],
+  "source": "oga-kdd-cc0",
+  "note": "a step on boards: the sports hall, a northern flat"
+ },
+ "step-tile-1": {
+  "seconds": 0.1,
+  "loop": false,
+  "tags": [
+   "step",
+   "tile",
+   "cc0"
+  ],
+  "source": "oga-subway-cc0",
+  "note": "a step on tile: the flat, the school, the shop"
+ },
+ "step-tile-2": {
+  "seconds": 0.16,
+  "loop": false,
+  "tags": [
+   "step",
+   "tile",
+   "cc0"
+  ],
+  "source": "oga-subway-cc0",
+  "note": "a step on tile: the flat, the school, the shop"
+ },
+ "step-tile-3": {
+  "seconds": 0.33,
+  "loop": false,
+  "tags": [
+   "step",
+   "tile",
+   "cc0"
+  ],
+  "source": "oga-subway-cc0",
+  "note": "a step on tile: the flat, the school, the shop"
  }
 }

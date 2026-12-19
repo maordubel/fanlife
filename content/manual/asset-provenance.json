@@ -2646,6 +2646,75 @@
         "*.glb",
         "manifest.json"
       ]
+    },
+    {
+      "key": "sfx-steps-fantozzi",
+      "kind": "audio",
+      "origin": "free-licence",
+      "folder": "public/life/sfx",
+      "match": [
+        "step-sand-1.*",
+        "step-sand-2.*",
+        "step-sand-3.*",
+        "step-concrete-1.*",
+        "step-concrete-2.*",
+        "step-concrete-3.*",
+        "step-asphalt-1.*",
+        "step-asphalt-2.*",
+        "step-asphalt-3.*"
+      ],
+      "sourceUrl": "https://opengameart.org/content/fantozzis-footsteps-grasssand-stone",
+      "sourceTitle": "Fantozzi's Footsteps (Grass/Sand & Stone) — OpenGameArt, CC0 (originally freesound.org/people/Fantozzi/packs/10338, CC0)",
+      "treatment": [
+        "cut",
+        "fade",
+        "normalise",
+        "encode-ogg-m4a"
+      ],
+      "confidence": 2,
+      "noteHe": "צעדים על חול, אבן ובטון: שנים־עשר צעדים בודדים ברישיון CC0. חול לחוף ולפארק, אבן לטרסה ולמנהרה, ואותה אבן מעומעמת (low-pass) לאספלט של הרחוב. נחתכו, נורמלו לשיא ‎-3 dB וקודדו ל־ogg ו־m4a."
+    },
+    {
+      "key": "sfx-steps-wood",
+      "kind": "audio",
+      "origin": "free-licence",
+      "folder": "public/life/sfx",
+      "match": [
+        "step-wood-1.*",
+        "step-wood-2.*",
+        "step-wood-3.*"
+      ],
+      "sourceUrl": "https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud",
+      "sourceTitle": "Different steps on wood, stone, leaves, gravel and mud ([kdd]) — OpenGameArt, CC0",
+      "treatment": [
+        "cut",
+        "fade",
+        "normalise",
+        "encode-ogg-m4a"
+      ],
+      "confidence": 2,
+      "noteHe": "צעדים על עץ (wood01–03) מחבילה ברישיון CC0: רצפת אולם הספורט ורצפות העץ בדירות של ערים צפוניות."
+    },
+    {
+      "key": "sfx-steps-tile",
+      "kind": "audio",
+      "origin": "free-licence",
+      "folder": "public/life/sfx",
+      "match": [
+        "step-tile-1.*",
+        "step-tile-2.*",
+        "step-tile-3.*"
+      ],
+      "sourceUrl": "https://opengameart.org/content/footsteps-0",
+      "sourceTitle": "Footsteps (a subway, recorded by the uploader) — OpenGameArt, CC0",
+      "treatment": [
+        "cut",
+        "fade",
+        "normalise",
+        "encode-ogg-m4a"
+      ],
+      "confidence": 2,
+      "noteHe": "צעדים במעבר תת־קרקעי מרוצף, ברישיון CC0: האריחים של הדירה, בית הספר, החנות והתחנה."
     }
   ]
 }

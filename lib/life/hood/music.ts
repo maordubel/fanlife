@@ -19,6 +19,11 @@ export const MUSIC_TRACKS = ['cobblestone-pursuit', 'daysounds', 'third-table', 
   // as they should: the film experience, the story experience")
   'maps-of-copper-and-clay', 'steps-to-the-terrace', 'cobblestones-and-saltwater', 'against-the-concrete-wall'] as const
 export type MusicTrack = typeof MUSIC_TRACKS[number]
+/** files in public/life/music/manifest.json the director never chooses, each with its reason (none today: every track
+ *  of both albums is woven in; tests/life-sound-mix.test.ts holds the two lists against the manifest) */
+export const MUSIC_UNUSED: Readonly<Record<string, string>> = {}
+/** the tracks whose sound is Greek: heard only in a Greek town, and at Rafi's kiosk on every club (his radio, GOLD 02) */
+export const GREEK_TRACKS: readonly MusicTrack[] = ['greek-vibe', 'way-to-syntagma']
 
 /** where he is, as the score hears it */
 export type MusicPlace = 'home' | 'street' | 'kiosk' | 'school' | 'hall' | 'stand' | 'away'

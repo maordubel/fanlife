@@ -26,6 +26,7 @@ Rule: `docs/rules/import-first.md`. One row per thing checked. Status: **in use*
 | Khronos glTF Validator (`gltf-validator`) | `npm run life:glb-check`, test `life-glb-valid` | Apache-2.0 | all 130 LIFE GLBs in ~3 s; 12 known errors listed in `content/manual/glb-known-issues.json` |
 | esbuild + Playwright Chromium (SwiftShader) | `scripts/life/city/bench.mjs` | MIT / Apache-2.0 | already in devDependencies; city bench in ~1 min |
 | Owner's LIFE brand kit (brush wordmark, red brush stroke, stacked LIFE arrow) | `public/life/ui/` (pause mark, speaker's name and banners as masks, destination arrow over the target) | the owner's own art | cut from his sheets 18.12.2026; pictures carry no words, every label stays live text |
+| Footsteps per floor, CC0 via OpenGameArt (19.12.2026): Fantozzi's Footsteps (Grass/Sand & Stone) https://opengameart.org/content/fantozzis-footsteps-grasssand-stone (from freesound.org/people/Fantozzi/packs/10338, CC0) · [kdd] Different steps on wood https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud · Footsteps (subway) https://opengameart.org/content/footsteps-0 | `public/life/sfx/step-{asphalt,tile,wood,concrete,sand}-{1,2,3}.{ogg,m4a}` (2–7 KB each), chosen by `soundScene.ts → floorOf`; provenance rows `sfx-steps-*` | CC0 (licence field on each item's page) | cut, 4 ms / 30 ms fades, peak -3 dB, mono; the room tone reuses the game's own `amb-*` loops (no new download needed) |
 
 ## Next (highest value first)
 | What | Use | Gap it closes | Licence |
@@ -51,7 +52,7 @@ Rule: `docs/rules/import-first.md`. One row per thing checked. Status: **in use*
 | Overture `overturemaps-py` (offline) | heights/floors where populated | Athens heights | CLI MIT, data ODbL |
 | streets-gl modules (copied, with notice) | straight-skeleton roofs, road markings | flat roofs | MIT, unmaintained: copy, do not depend |
 | OSM2World (offline) | landmark base meshes (Jaffa clock tower, old Bloomfield block) | landmark silhouettes | MIT at current version (verify) |
-| Freesound (CC0 filter only) | room tone, doors, footsteps per floor | room sound | CC0 per item |
+| Freesound (CC0 filter only) | room tone, doors, more steps (gravel, stairs on wood) | footsteps per floor now covered by the CC0 row above; Freesound downloads need an API key (401 from this sandbox), so the CC0 packs re-hosted on OpenGameArt were taken | CC0 per item |
 
 ## Candidates (verify before adopting)
 three-mesh-bvh (MIT, only if raycasts measure costly) · recast-navigation-js (MIT, offline navmesh) · Yuka (MIT, NPC steering) · TalkingHead (MIT, borrow gaze/blink ideas only) · Basis Universal / KTX2 (Apache-2.0) · Troika text (MIT, only if canvas text fails) · pmndrs/postprocessing (zlib, only if r169 passes are not enough) · MediaPipe (Apache-2.0, offline capture with consent) · Mesh2Motion (per repo) · BlenderGIS (GPL tool, offline only) · OSMnx (MIT, offline) · Proj4js (MIT) · Earcut (ISC).

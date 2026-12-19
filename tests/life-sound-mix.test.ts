@@ -1,0 +1,142 @@
+import {describe, expect, it} from 'vitest'
+import {existsSync, readFileSync, readdirSync, statSync} from 'node:fs'
+import {join} from 'node:path'
+import {direct, pick, GREEK_TRACKS, MUSIC_TRACKS, MUSIC_UNUSED, MUSIC_BUS, type MusicIn, type MusicPlace, type MusicMood, type MusicMoment} from '@/lib/life/hood/music'
+import {DUCK, mix, rampFor, RAMP, VOICE_IDLE, VOICE_REPEAT_MS, VOICE_WAIT_MS, voiceAsk, voiceDone, voiceSpeaking} from '@/lib/life/hood/soundMix'
+import {FLOORS, floorOf, greenAt, roomKind, ROOM_TONE, soundScene, type RoomKind} from '@/lib/life/hood/soundScene'
+import {LIFE_TOWNS} from '@/lib/life/flowArtSpec'
+
+const base: MusicIn = {place: 'street', town: 'tlv', clock: 11 * 60, dayIx: 2, matchday: false, mood: null, talking: false, film: false, crowd: 0, covered: false, volume: 1, quiet: false}
+const PLACES: MusicPlace[] = ['home', 'street', 'kiosk', 'school', 'hall', 'stand', 'away']
+const MOODS: (MusicMood | null)[] = [null, 'slow', 'rhythmic', 'urgent', 'talk']
+const MOMENTS: (MusicMoment | null)[] = [null, 'map', 'drama', 'payoff']
+/** every situation the director can be asked about, in one town */
+function* every(town: MusicIn['town']) {
+  for (const place of PLACES) for (const mood of MOODS) for (const moment of MOMENTS) for (const dayIx of [2, 3]) for (const clock of [3 * 60, 9 * 60, 13 * 60, 19 * 60, 23 * 60]) for (const talking of [false, true]) for (const matchday of [false, true])
+    yield {...base, town, place, mood, moment, dayIx, clock, talking, matchday}
+}
+const SFX = join(process.cwd(), 'public/life/sfx'), MUSIC = join(process.cwd(), 'public/life/music')
+
+describe('LIFE score: the right track per town and place', () => {
+  it('the Greek tracks are heard only in a Greek town, or at Rafi\'s kiosk (his radio, GOLD 02, on every club)', () => {
+    for (const town of LIFE_TOWNS) {
+      if (town === 'ath') continue
+      for (const i of every(town)) { const t = pick(i); if ((GREEK_TRACKS as readonly string[]).includes(t)) { expect(i.place).toBe('kiosk'); expect(t).toBe('greek-vibe') } }
+    }
+    // the road to Syntagma is Athens' alone, never Tel Aviv's, never at the kiosk
+    for (const i of every('tlv')) expect(pick(i)).not.toBe('way-to-syntagma')
+    const ath = new Set([...every('ath')].map(pick))
+    expect(ath.has('greek-vibe')).toBe(true); expect(ath.has('way-to-syntagma')).toBe(true)
+  })
+  it('the away road: Syntagma from Athens, the coast road from Tel Aviv', () => {
+    expect(pick({...base, town: 'ath', place: 'away'})).toBe('way-to-syntagma')
+    expect(pick({...base, town: 'ath', place: 'away', mood: 'rhythmic'})).toBe('way-to-syntagma')
+    expect(pick({...base, town: 'tlv', place: 'away'})).toBe('cobblestones-and-saltwater')
+    expect(pick({...base, town: 'tlv', place: 'away', mood: 'rhythmic'})).toBe('cobblestones-and-saltwater')
+  })
+  it('match day: the walk up before the gates, the match beat in the evening and in the stand; a chase keeps its beat', () => {
+    expect(pick({...base, matchday: true, clock: 13 * 60})).toBe('steps-to-the-terrace')
+    expect(pick({...base, matchday: true, clock: 18 * 60})).toBe('street-match-point')
+    expect(pick({...base, place: 'stand'})).toBe('street-match-point')
+    expect(pick({...base, mood: 'urgent'})).toBe('cobblestone-pursuit')
+    expect(pick({...base, mood: 'urgent', dayIx: 3})).toBe('cobblestones-and-saltwater')
+    expect(pick({...base, place: 'home'})).toBe('daybyday')
+  })
+  it('never fights the match crowd: in the stand with the crowd up the score is a whisper', () => {
+    const free = direct(base).level
+    for (const crowd of [0.6, 0.8, 1]) expect(direct({...base, place: 'stand', crowd}).level).toBeLessThanOrEqual(free * Math.max(0.15, 1 - crowd * 1.4) + 1e-9)
+    expect(direct({...base, place: 'stand', crowd: 1}).level).toBeLessThan(MUSIC_BUS * 0.2)
+  })
+  it('every file in the manifest is played somewhere or listed unused with a reason', () => {
+    const man = JSON.parse(readFileSync(join(MUSIC, 'manifest.json'), 'utf8')) as {tracks: {id: string}[]}
+    const heard = new Set<string>(); for (const town of ['tlv', 'ath'] as const) for (const i of every(town)) heard.add(pick(i))
+    for (const t of man.tracks) expect(heard.has(t.id) || t.id in MUSIC_UNUSED, t.id).toBe(true)
+    for (const t of MUSIC_TRACKS) expect(man.tracks.map(x => x.id)).toContain(t)
+    for (const [id, why] of Object.entries(MUSIC_UNUSED)) { expect(heard.has(id), id).toBe(false); expect(why.length).toBeGreaterThan(8) }
+    // both formats on disk for every track, and nothing on disk the manifest does not know
+    const files = readdirSync(MUSIC).filter(f => f !== 'manifest.json')
+    for (const t of man.tracks) for (const ext of ['webm', 'm4a']) expect(files, `${t.id}.${ext}`).toContain(`${t.id}.${ext}`)
+    for (const f of files) expect(man.tracks.map(x => x.id), f).toContain(f.replace(/\.(webm|m4a)$/, ''))
+  })
+})
+
+describe('LIFE mix: buses and ducking', () => {
+  it('a voice ducks the music and the air, a cinema cut further, the cues and the voice never duck', () => {
+    const free = mix({on: true, voice: false, cinema: false}), v = mix({on: true, voice: true, cinema: false}), c = mix({on: true, voice: false, cinema: true}), both = mix({on: true, voice: true, cinema: true})
+    expect(free.music).toBe(1); expect(free.amb).toBe(1)
+    expect(v.music).toBeCloseTo(DUCK.voice.music); expect(v.amb).toBeCloseTo(DUCK.voice.amb)
+    expect(c.music).toBeLessThan(v.music); expect(c.amb).toBeLessThan(v.amb)
+    expect(both.music).toBeLessThanOrEqual(c.music); expect(both.music).toBeGreaterThan(0)
+    for (const m of [free, v, c, both]) { expect(m.sfx).toBe(free.sfx); expect(m.voice).toBe(free.voice) }
+    // the voice ducks the score by about 10 dB, the air by about 5
+    expect(20 * Math.log10(DUCK.voice.music)).toBeLessThan(-8); expect(20 * Math.log10(DUCK.voice.amb)).toBeGreaterThan(-7)
+  })
+  it('one master: sound off is a fade to silence, quiet a little softer, every move a ramp', () => {
+    expect(mix({on: false, voice: false, cinema: false}).master).toBe(0)
+    expect(mix({on: true, voice: false, cinema: false}).master).toBe(1)
+    expect(mix({on: true, voice: false, cinema: false, quiet: true}).master).toBeLessThan(1)
+    expect(rampFor(1, 0.3)).toBe(RAMP.attack); expect(rampFor(0.3, 1)).toBe(RAMP.release)
+    for (const t of Object.values(RAMP)) expect(t).toBeGreaterThan(0.03) // never a jump: no click
+  })
+})
+
+describe('LIFE voice: one at a time', () => {
+  it('a higher voice cuts a lower one; a line waits behind the narrator; a bark is dropped', () => {
+    let r = voiceAsk(VOICE_IDLE, {id: 'a', kind: 'line'}, 0); expect(r.do).toBe('play')
+    r = voiceAsk(r.state, {id: 'n', kind: 'narrator'}, 100); expect(r.do).toBe('play'); expect(r.cut?.id).toBe('a')
+    const q = voiceAsk(r.state, {id: 'b', kind: 'line'}, 200); expect(q.do).toBe('queue')
+    expect(voiceAsk(q.state, {id: 'x', kind: 'bark'}, 250).do).toBe('drop')
+    expect(voiceSpeaking(q.state)).toBe(true)
+    const d = voiceDone(q.state, 'n', 1500); expect(d.play?.id).toBe('b')
+    const e = voiceDone(d.state, 'b', 3000); expect(e.play).toBeNull(); expect(voiceSpeaking(e.state)).toBe(false)
+  })
+  it('a waiting line is dropped once it has waited too long; a line is not said twice in a row', () => {
+    let r = voiceAsk(VOICE_IDLE, {id: 'n', kind: 'narrator'}, 0)
+    r = voiceAsk(r.state, {id: 'b', kind: 'line'}, 10)
+    expect(voiceDone(r.state, 'n', 10 + VOICE_WAIT_MS + 1).play).toBeNull()
+    const s = voiceDone(voiceAsk(VOICE_IDLE, {id: 'a', kind: 'line'}, 0).state, 'a', 500).state
+    expect(voiceAsk(s, {id: 'a', kind: 'line'}, 1000).do).toBe('drop')
+    expect(voiceAsk(s, {id: 'a', kind: 'line'}, VOICE_REPEAT_MS + 1).do).toBe('play')
+    // an equal voice replaces (the newest line is the one on the glass)
+    const two = voiceAsk(voiceAsk(VOICE_IDLE, {id: 'a', kind: 'line'}, 0).state, {id: 'c', kind: 'line'}, 50)
+    expect(two.do).toBe('play'); expect(two.cut?.id).toBe('a')
+  })
+})
+
+describe('LIFE room tone and footsteps per floor', () => {
+  const size = (f: string) => statSync(join(SFX, f)).size
+  it('every floor has three real steps in both formats, each small', () => {
+    for (const f of FLOORS) for (const n of [1, 2, 3]) for (const ext of ['ogg', 'm4a']) {
+      const file = `step-${f}-${n}.${ext}`
+      expect(existsSync(join(SFX, file)), file).toBe(true)
+      expect(size(file), file).toBeLessThanOrEqual(60 * 1024)
+    }
+  })
+  it('every room tone is a loop the game owns', () => {
+    for (const [k, t] of Object.entries(ROOM_TONE)) if (t.name) for (const ext of ['ogg', 'm4a']) expect(existsSync(join(SFX, `${t.name}.${ext}`)), `${k} ${t.name}`).toBe(true)
+  })
+  it('the floor follows the place and the town', () => {
+    expect(floorOf('street')).toBe('asphalt'); expect(floorOf('stand')).toBe('concrete'); expect(floorOf('beach')).toBe('sand')
+    expect(floorOf('club-hall')).toBe('wood'); expect(floorOf('kitchen', 'tlv')).toBe('tile'); expect(floorOf('living', 'tlv')).toBe('tile')
+    expect(floorOf('living', 'gla')).toBe('wood'); expect(floorOf('kitchen', 'gla')).toBe('tile'); expect(floorOf('class', 'ath')).toBe('tile')
+    for (const k of Object.keys(ROOM_TONE) as RoomKind[]) expect(FLOORS).toContain(floorOf(k, 'ath'))
+  })
+  it('the room is read from where he stands: the flat and the school first, then the stand, a venue, the green', () => {
+    expect(roomKind({home: 'kitchen', place: 'kiosk'})).toBe('kitchen'); expect(roomKind({home: 'room'})).toBe('bedroom')
+    expect(roomKind({school: 'class'})).toBe('class'); expect(roomKind({stand: true, place: 'cafe'})).toBe('stand')
+    expect(roomKind({place: 'hall'})).toBe('club-hall'); expect(roomKind({place: 'club-store'})).toBe('shop')
+    expect(roomKind({green: 'beach'})).toBe('beach'); expect(roomKind({})).toBe('street')
+    const d = {green: [{kind: 'beach', p: [{x: 0, z: 0}, {x: 10, z: 0}, {x: 10, z: 10}, {x: 0, z: 10}]}, {kind: 'park', p: [{x: 20, z: 0}, {x: 30, z: 0}, {x: 30, z: 10}]}]}
+    expect(greenAt(d, 5, 5)).toBe('beach'); expect(greenAt(d, 28, 2)).toBe('park'); expect(greenAt(d, 50, 50)).toBeNull(); expect(greenAt(null, 0, 0)).toBeNull()
+  })
+  it('inside, the room tone plays and the street comes through the walls softer; the crowd in the stand is never dulled', () => {
+    const at = (room?: RoomKind) => soundScene({clock: 18 * 60, toGround: 10, matchday: true, speed: 1.2, sprinting: false, covered: false, talking: false, room, town: 'tlv'})
+    const out = at(), kit = at('kitchen'), stand = at('stand')
+    expect(out.room).toBeNull(); expect(out.floor).toBe('asphalt')
+    expect(kit.room?.name).toBe('amb-kitchen'); expect(kit.street.level).toBeLessThan(out.street.level * 0.5); expect(kit.floor).toBe('tile')
+    expect(kit.ground!.level).toBeLessThan(out.ground!.level)
+    expect(stand.ground!.level).toBe(out.ground!.level); expect(stand.floor).toBe('concrete')
+    // a conversation still pulls the room back
+    expect(soundScene({clock: 12 * 60, toGround: 300, matchday: false, speed: 0, sprinting: false, covered: false, talking: true, room: 'kitchen'}).room!.level).toBeLessThan(kit.room!.level)
+  })
+})
