@@ -131,8 +131,18 @@ export function dressVenue(c: VenueCtx): VenueDress {
         else { at(paper, cx, cz, w * 0.4, dd * 0.35, y + 0.76, y + 0.77, 0.2); at(paper, cx + 0.05, cz + 0.03, w * 0.36, dd * 0.3, y + 0.77, y + 0.775, -0.1); at('#e8e2d6', cx + w * 0.3, cz - dd * 0.25, 0.08, 0.08, y + 0.76, y + 0.86); at(dark, cx - w * 0.05, cz + dd * 0.2, 0.14, 0.012, y + 0.775, y + 0.785, 0.5) }
         // an office's desk is a steel one with drawers; the pens and their pot on it
         if (office) { const f: Face = w >= dd ? 'z+' : 'x+'; swap(m0, 'office-desk', {x: cx, y, z: cz, face: f, w: Math.max(w, dd), d: Math.min(w, dd), h: 0.77}, m1)
-          placeProp(scene, 'stationery', {x: cx - Math.max(w, dd) * 0.28, y: y + 0.77, z: cz, face: f, h: 0.16}, keep) } break }
-      case 'counter': bx(lk.trim, t, y, y + 1.0); bx('#cfc9bd', {x0: t.x0 - 0.04, x1: t.x1 + 0.04, z0: t.z0 - 0.04, z1: t.z1 + 0.04}, y + 1.0, y + 1.05); break
+          placeProp(scene, 'stationery', {x: cx - Math.max(w, dd) * 0.28, y: y + 0.77, z: cz, face: f, h: 0.16}, keep)
+          placeProp(scene, 'notepads', {x: cx + (f === 'z+' ? Math.max(w, dd) * 0.22 : 0), y: y + 0.775, z: cz + (f === 'x+' ? Math.max(w, dd) * 0.22 : 0), face: f, turn: 0.3, w: 0.2}, keep)
+          placeProp(scene, 'stapler', {x: cx - (f === 'z+' ? Math.max(w, dd) * 0.08 : 0), y: y + 0.77, z: cz - (f === 'x+' ? Math.max(w, dd) * 0.08 : 0), face: f, turn: -0.6, w: 0.15}, keep) }
+        // the coach's clipboard on the training ground's table
+        if (p.id === 'training') placeProp(scene, 'clipboard', {x: cx, y: y + 0.76, z: cz, turn: 0.4, h: 0.02, w: 0.24}, keep)
+        break }
+      case 'counter': { bx(lk.trim, t, y, y + 1.0); bx('#cfc9bd', {x0: t.x0 - 0.04, x1: t.x1 + 0.04, z0: t.z0 - 0.04, z1: t.z1 + 0.04}, y + 1.0, y + 1.05)
+        // on it (CC0, props.ts): the till at one end where anything is sold, the café's bottles and its jug at the other
+        const along = w >= dd, len = Math.max(w, dd), end = (u: number) => along ? {x: t.x0 + u, z: cz} : {x: cx, z: t.z0 + u}, f: Face = along ? (d > 0 ? 'z-' : 'z+') : 'x+'
+        if (len > 1.0 && !office) placeProp(scene, 'cash-register', {...end(0.35), y: y + 1.05, face: f, w: 0.42, shadow: !c.lite}, keep)
+        if (len > 1.8 && (p.id === 'cafe' || /bar|pub/.test(p.id))) { placeProp(scene, 'bottles', {...end(len - 0.35), y: y + 1.05, face: f, w: 0.4}, keep); placeProp(scene, 'metal-jug', {...end(len - 0.85), y: y + 1.05, turn: 1.2, h: 0.24}, keep) }
+        break }
       case 'seat': { const m0 = mark(); at(wood, cx, cz, 0.42, 0.42, y + 0.42, y + 0.46); at(wood, cx, cz + 0.19, 0.42, 0.04, y + 0.46, y + 0.9); at('#5a3e2a', cx, cz + 0.19, 0.36, 0.045, y + 0.66, y + 0.72)
         for (const [u, v] of [[-0.18, -0.18], [0.18, -0.18], [-0.18, 0.18], [0.18, 0.18]] as const) at(dark, cx + u, cz + v, 0.035, 0.035, y, y + 0.42)
         // the café's painted chairs; the white plastic one of the park, the station and the workshop; wood in the rest
@@ -170,7 +180,9 @@ export function dressVenue(c: VenueCtx): VenueDress {
         swap(m0, 'bench', {x: cx, y, z: cz, face: f, w: Math.max(w, dd), d: Math.min(w, dd) + 0.05, h: 0.62, tint: wood, tintK: 0.4}); break }
       case 'wall': { const yaw = t.face, ox = -Math.sin(yaw) * 0.22, oz = -Math.cos(yaw) * 0.22, X = cx + ox, Z = cz + oz, nx = -Math.sin(yaw) * 0.01, nz = -Math.cos(yaw) * 0.01
         if (/tactics/.test(o)) { at('#2f5a3a', X, Z, 1.1, 0.04, y + 1.1, y + 1.85, yaw); at('#e9e4d8', X + nx, Z + nz, 1.0, 0.03, y + 1.47, y + 1.48, yaw); for (let k = 0; k < 6; k++) at(k < 3 ? club : '#2f3a5a', X + nx * 2 + Math.cos(yaw) * (-0.35 + k * 0.14), Z + nz * 2 - Math.sin(yaw) * (-0.35 + k * 0.14), 0.05, 0.03, y + 1.25 + (k % 2) * 0.35, y + 1.3 + (k % 2) * 0.35, yaw); break }
-        if (/photo|frame/.test(o)) { at('#3a2a20', X, Z, 0.5, 0.04, y + 1.35, y + 1.75, yaw); at('#c9b89a', X + nx, Z + nz, 0.42, 0.03, y + 1.39, y + 1.71, yaw); at('#6b5a4a', X + nx * 2, Z + nz * 2, 0.24, 0.02, y + 1.42, y + 1.6, yaw); break }
+        if (/photo|frame/.test(o)) { const m0 = mark(); at('#3a2a20', X, Z, 0.5, 0.04, y + 1.35, y + 1.75, yaw); at('#c9b89a', X + nx, Z + nz, 0.42, 0.03, y + 1.39, y + 1.71, yaw); at('#6b5a4a', X + nx * 2, Z + nz * 2, 0.24, 0.02, y + 1.42, y + 1.6, yaw)
+          // (the drawn frame's photo stays, in front: the real frame is the moulding round it)
+          swap(m0, 'frame-hanging', {x: X - Math.sin(yaw) * 0.01, y: y + 1.3, z: Z - Math.cos(yaw) * 0.01, turn: yaw + Math.PI, w: 0.56, h: 0.5}, m0 + 1); break }
         if (/calendar/.test(o)) { at('#f4f2ee', X, Z, 0.36, 0.02, y + 1.2, y + 1.7, yaw); at(club, X + nx, Z + nz, 0.36, 0.02, y + 1.55, y + 1.7, yaw); for (let k = 0; k < 4; k++) at('#9a948a', X + nx, Z + nz, 0.3, 0.015, y + 1.26 + k * 0.065, y + 1.27 + k * 0.065, yaw); break }
         at(/board|notice|whiteboard|manifest|timetable|price/.test(o) ? '#f4f2ee' : lk.trim, X, Z, 0.9, 0.04, y + 1.2, y + 1.95, yaw); at(club, X, Z, 0.9, 0.05, y + 1.9, y + 1.95, yaw)
         for (let k = 0; k < 4; k++) at('#8a857c', X + nx, Z + nz, 0.6 - (k % 2) * 0.2, 0.02, y + 1.35 + k * 0.12, y + 1.37 + k * 0.12, yaw)  // lines of writing, never words
@@ -178,7 +190,8 @@ export function dressVenue(c: VenueCtx): VenueDress {
       case 'clock': { const m = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.18, 0.18, 0.04, 20)), keep(std('#f4f2ee'))); m.rotation.x = Math.PI / 2; m.rotation.z = t.face; m.position.set(cx - Math.sin(t.face) * 0.2, y + 2.2, cz - Math.cos(t.face) * 0.2); scene.add(m); break }
       case 'small': { const floorThing = /bin|bag|box|basket|rail|lamp|bib|crate/.test(o)
         if (floorThing) {
-          if (/bin/.test(o)) { const m = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.18, 0.15, 0.45, 14, 1, true)), keep(std('#4a4f58', {side: THREE.DoubleSide, roughness: 0.6, metalness: 0.4}))); m.position.set(cx, y + 0.225, cz); scene.add(m) }
+          if (/bin/.test(o)) { const m = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.18, 0.15, 0.45, 14, 1, true)), keep(std('#4a4f58', {side: THREE.DoubleSide, roughness: 0.6, metalness: 0.4}))); m.position.set(cx, y + 0.225, cz); scene.add(m)
+            placeProp(scene, 'trash-can', {x: cx, y, z: cz, turn: cx * 2.3, h: 0.5, replaces: [m]}, keep) }
           else if (/bag/.test(o)) { const m = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.17, 0.17, 0.58, 12)), keep(std('#3b4250', {roughness: 0.85}))); m.rotation.z = Math.PI / 2; m.position.set(cx, y + 0.17, cz); scene.add(m); at('#2b2f3a', cx, cz, 0.3, 0.03, y + 0.34, y + 0.4) }
           else if (/basket/.test(o)) { at('#8a6a48', cx, cz, 0.6, 0.42, y, y + 0.38); for (let k = 0; k < 3; k++) at(k === 1 ? second : club, cx - 0.18 + k * 0.18, cz, 0.16, 0.34, y + 0.36, y + 0.46) }
           else if (/bib/.test(o)) { for (let k = 0; k < 4; k++) at('#e05a1a', cx + (k % 2) * 0.08, cz + k * 0.03, 0.42, 0.36, y + k * 0.015, y + k * 0.015 + 0.012, k * 0.3) }

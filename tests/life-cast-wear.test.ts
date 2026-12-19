@@ -7,8 +7,8 @@ const people = Object.entries(CAST_WEAR)
 
 describe('LIFE cast book: every person his own look', () => {
   it('every person of the book stands in his own look', () => {
-    // Mum is the family's own look (look-hta-rachel), dressed by storyLook, not here
-    for (const c of CAST_BOOK) if ((c.name || c.kind === 'role') && c.id !== 'rachel') expect(CAST_WEAR[c.id], c.id).toBeTruthy()
+    // Mum too: her own body and height (a woman's), and on THE WORKER's club her family look over it (storyLook)
+    for (const c of CAST_BOOK) if (c.name || c.kind === 'role') expect(CAST_WEAR[c.id], c.id).toBeTruthy()
   })
   it('no two faces alike: face, features or resting expression differ for every pair', () => {
     const key = (w: (typeof people)[number][1]) => [...w.face, ...w.shape].map(v => v.toFixed(2)).join(',')

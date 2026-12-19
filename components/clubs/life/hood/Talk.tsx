@@ -4,13 +4,14 @@ import {useCallback, useEffect, useRef, useState} from 'react'
 import {actionFor} from '@/lib/life/hood/district/actions'
 import {ObjectAction} from './ObjectAction'
 import {OPEN} from '@/lib/life/hood/accept'
-import type {TalkNode} from '@/lib/life/hood/talk'
+import {MINOR_CHOICE, type TalkNode} from '@/lib/life/hood/talk'
 import {Icon} from './Icons'
 import css from './hood.module.css'
 import {useHoldLane} from './card/bus'
 
 type W = (k: string, extra?: Record<string, string>) => string
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F']
+
 
 /** the line, typed on (instantly when motion is reduced); returns the shown text and whether it has finished */
 function useTyped(text: string, instant: boolean): {shown: string; done: boolean; finish: () => void} {
@@ -34,14 +35,15 @@ export function Talk({auto=false, portrait, face, node, name, w, reduced, onGo, 
   const action=auto?actionFor(choices):null
   const st = useRef({done, choices: choices.length, onGo, onChoose, finish})
   st.current = {done, choices: choices.length, onGo, onChoose, finish}
-  // Keep the entire cast and every decision. Let uninterrupted speech play like subtitles.
+  // Keep the entire cast and every decision. Let uninterrupted speech play like subtitles, in every town (owner,
+  // 18.12.2026: "not a game full of boring speech bubbles"): a line with no choice reads and moves on by itself; a tap only hurries it
   useEffect(() => {
-    if (!auto || !done || reduced || choices.length) return
+    if (!done || reduced || choices.length) return
     const id = window.setTimeout(() => {
       if (!document.hidden && st.current.done && !st.current.choices) st.current.onGo()
     }, Math.max(1650, line.length * 52))
     return () => window.clearTimeout(id)
-  }, [auto, node, line, done, reduced, choices.length])
+  }, [node, line, done, reduced, choices.length])
   const tap = useCallback(() => { const s = st.current; if (!s.done) s.finish(); else if (!s.choices) s.onGo() }, [])
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
@@ -68,7 +70,14 @@ export function Talk({auto=false, portrait, face, node, name, w, reduced, onGo, 
       </div>
       {done && action ? <ObjectAction action={action} choices={choices} label={w} pick={onChoose}/> : done && choices.length > 0 && (
         <div className={css.lgChoices} role="group" aria-label={w('hood.talk.choose')}>
-          {choices.map((c, i) => <button key={c.key} type="button" className={css.lgChoice} onClick={() => onChoose(i)}><i aria-hidden="true">{auto?'›':LETTERS[i]}</i><span>{w(c.key)}</span></button>)}
+          {/* a game's answers (owner, 18.12.2026): the real answers are EQUAL cards, side by side when there are two, so
+              the dress never tells him which is right; the press lights the one he chose in the club's colour. The ways
+              out ("Something else?", "Not now.") sit small, side by side, at the foot */}
+          {(() => { const role = choices.map(c => (MINOR_CHOICE.test(c.key) ? 'minor' : 'pick'))
+            const btn = (i: number) => { const c = choices[i]!, r = role[i]!; return <button key={c.key} type="button" className={css.lgChoice} data-role={r} onClick={() => onChoose(i)}>
+              <i aria-hidden="true">{r === 'minor' ? <Icon n={/other|more|else/.test(c.key) ? 'talk' : 'back'} /> : auto ? '›' : LETTERS[i]}</i><span>{w(c.key)}</span>{r !== 'minor' && <b aria-hidden="true"><Icon n="chevron" /></b>}</button> }
+            const picks = role.flatMap((r, i) => (r === 'pick' ? [i] : [])), minors = role.flatMap((r, i) => (r === 'minor' ? [i] : []))
+            return <>{picks.length > 0 && <div className={css.lgChoicePicks} data-n={picks.length}>{picks.map(btn)}</div>}{minors.length > 0 && <div className={css.lgChoiceRow}>{minors.map(btn)}</div>}</> })()}
         </div>
       )}
     </div>

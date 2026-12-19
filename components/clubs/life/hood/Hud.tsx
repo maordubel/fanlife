@@ -25,7 +25,7 @@ export type HudRefs = {arrow: MutableRefObject<HTMLElement | null>; dist: Mutabl
 export const RING_R = 47, RING_LEN = 2 * Math.PI * RING_R
 
 export type HudProps = {
-  w: W; refs: HudRefs; hidden: boolean; touch: boolean; cam: 'chase' | 'eyes'; sprintOn: boolean; /** the child's bicycle (and later the scooter): one tap swaps how he gets about */ ride?: {mode: string; onNext: () => void}; ghost: boolean; onCoachOk: () => void
+  w: W; refs: HudRefs; hidden: boolean; touch: boolean; cam: 'chase' | 'eyes'; sprintOn: boolean; /** the child's bicycle (and later the scooter): one tap swaps how he gets about */ ride?: {mode: string; onNext: () => void}; ghost: boolean; onCoachOk: () => void; /** the first steps: the resting stick shows the thumb how (entry.ts → firstHint 'walk') */ learn?: boolean
   kicker: string; objective: string; free: boolean; hasTarget: boolean
   place: string | null; banner: Banner | null; near: string | null; cash: number
   /** the objective is the notebook's door */ onNotebook?: () => void
@@ -126,8 +126,8 @@ export function Hud(p: HudProps) {
           <div className={ui.jobRow}>
             <b className={ui.clock} ref={refs.clock} aria-label={w('hood.hud.time')}>17:40</b>
             {p.onNotebook
-              ? <button type="button" className={ui.job + ' min-h-tap'} data-free={p.free} onClick={p.onNotebook} aria-label={w('hood.note.open')} data-life="hood-notebook-door"><b key={p.objective}>{p.objective}</b></button>
-              : <div className={ui.job} data-free={p.free}><b key={p.objective}>{p.objective}</b></div>}
+              ? <button type="button" className={ui.job + ' min-h-tap'} data-free={p.free} onClick={p.onNotebook} aria-label={w('hood.note.open')} data-life="hood-notebook-door">{!p.free && <small className={ui.jobKick} aria-hidden="true">{w('hood.hud.mission')}</small>}<b key={p.objective}>{p.objective}</b></button>
+              : <div className={ui.job} data-free={p.free}>{!p.free && <small className={ui.jobKick} aria-hidden="true">{w('hood.hud.mission')}</small>}<b key={p.objective}>{p.objective}</b></div>}
             <span className={ui.way}><i ref={refs.arrow} aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l8 19-8-5-8 5z" /></svg></i><bdi ref={refs.dist} /></span>
           </div>
           {tick && (
@@ -189,7 +189,8 @@ export function Hud(p: HudProps) {
 
       {p.touch && (
         <>
-          {p.ghost && <div className={css.lgStickGhost} aria-hidden="true" data-hand={p.hand ?? 'right'}><i /></div>}
+          {/* the stick at rest is always there, where the thumb falls (owner, 18.12.2026); it teaches itself until he has walked */}
+          {!p.stickAt && <div className={css.lgStickGhost} aria-hidden="true" data-hand={p.hand ?? 'right'} data-learn={p.learn ? 'true' : undefined}><i /><b /></div>}
           {p.ghost && <div className={ui.glass + ' ' + ui.coach} role="status"><p>{w('hood.coach')}</p><button type="button" className="min-h-tap" onClick={p.onCoachOk}>{w('hood.coach.ok')}</button></div>}
           <div className={ui.stickZone} onPointerDown={p.stick.down} onPointerMove={p.stick.move} onPointerUp={p.stick.up} onPointerCancel={p.stick.up} />
           {p.stickAt && <div className={css.lgStick} style={{insetBlockStart: p.stickAt.y, insetInlineStart: p.stickAt.x}}><i style={{transform: `translate(${p.stickAt.dx}px, ${p.stickAt.dy}px)`}} /></div>}

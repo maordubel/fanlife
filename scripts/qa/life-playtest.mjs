@@ -106,6 +106,12 @@ try {
     // 7 · the HUD: the job line and its way chip never overlap
     const hud = await ev(() => { const j = document.querySelector('[data-life="hood-job"] b'), wy = document.querySelector('[data-life="hood-job"] bdi')?.parentElement; if (!j || !wy) return null; const a = j.getBoundingClientRect(), b = wy.getBoundingClientRect(); const ov = Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top)); return {overlap: Math.round(ov), job: [a.left, a.right], way: [b.left, b.right]} })
     check(club, 'the job line and its way do not overlap', hud && hud.overlap === 0, hud)
+    const wayW = await ev(() => { const wy = document.querySelector('[data-life="hood-job"] bdi'); if (!wy || !wy.textContent) return {empty: true}; const r = wy.parentElement.getBoundingClientRect(); return {w: Math.round(r.width), h: Math.round(r.height), text: wy.textContent} })
+    check(club, 'the way chip reads in one line, never crushed', wayW && (wayW.empty || (wayW.w >= 60 && wayW.h <= 40)), wayW)
+    await page.setViewportSize({width: 1366, height: 768}); await sleep(1500)
+    const wayD = await ev(() => { const wy = document.querySelector('[data-life="hood-job"] bdi'); if (!wy || !wy.textContent) return {empty: true}; const r = wy.parentElement.getBoundingClientRect(); return {w: Math.round(r.width), h: Math.round(r.height), text: wy.textContent} })
+    await page.setViewportSize({width: 390, height: 844}); await sleep(1500)
+    check(club, 'the way chip reads in one line at a desk too', wayD && (wayD.empty || (wayD.w >= 60 && wayD.h <= 40)), wayD)
 
     // 7b · the child can take his bicycle from the HUD, one tap
     const ride = await ev(() => { const b = document.querySelector('[data-life="hood-ride"]'); if (!b) return null; const m0 = b.getAttribute('data-mode'); b.click(); return new Promise(r => setTimeout(() => r({m0, m1: document.querySelector('[data-life="hood-ride"]')?.getAttribute('data-mode')}), 400)) })
@@ -118,6 +124,21 @@ try {
     const talk = await ev(() => { const t = document.querySelector('[data-life="hood-talk"]'); if (!t) return null; const pl = t.querySelector('[class*="lgPlate"]')?.getBoundingClientRect(); return {plateTop: pl ? Math.round(pl.top) : null, raw: /Hold line|Auto advance/.test(t.textContent || '')} })
     check(club, 'a conversation opens by the kiosk, laid out whole', talk && talk.plateTop !== null && talk.plateTop >= 0 && !talk.raw, talk)
     await shot('8-talk')
+
+    // 9 · A1: beside Dad the Talk button (the thumb's own) opens the conversation, whatever spot stands near his step
+    await settle()
+    await ev(() => { const H = window.__hood, p = H.level.hood.people.find(p => p.id === 'dad') ?? H.level.hood.people[0]; window.__qa.put(p.x, p.z + 1.2, Math.PI) })
+    await sleep(2000)
+    await ev(() => { const b = document.querySelector('[data-life="hood-act-talk"]'); b?.dispatchEvent(new PointerEvent('pointerdown', {bubbles: true, pointerType: 'touch'})); b?.dispatchEvent(new PointerEvent('pointerup', {bubbles: true, pointerType: 'touch'})) })
+    await sleep(3000)
+    const dadTalk = await ev(() => ({talk: !!document.querySelector('[data-life="hood-talk"]'), sc: window.__hoodShell.screen}))
+    check(club, 'Talk beside Dad opens the conversation', dadTalk && (dadTalk.talk || dadTalk.sc === 'dialogue' || dadTalk.sc === 'story'), dadTalk)
+    await shot('9-dad-talk')
+
+    // 10 · the phone's stick: always there at rest, full size, inside the screen (owner, 18.12.2026)
+    await settle()
+    const stickRest = await ev(() => { const g = document.querySelector('[class*="lgStickGhost"]')?.getBoundingClientRect(); return g ? {w: Math.round(g.width), l: Math.round(g.left), b: Math.round(g.bottom), vw: innerWidth, vh: innerHeight} : null })
+    check(club, 'the thumb stick waits at rest, full size, on screen', stickRest && stickRest.w >= 112 && stickRest.l >= 0 && stickRest.b <= stickRest.vh, stickRest)
     check(club, 'no page errors', errors.length === 0, errors.slice(0, 5))
     await ctx.close()
   }

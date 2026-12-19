@@ -12,7 +12,7 @@
 import {isDark, lightAt, wrapDay} from './daylight'
 import {callsAt, cityOf} from './city'
 
-export type SoundScene = {street: {name: string; level: number}; ground: {name: string; level: number} | null; /** seconds between his footfalls, or 0 when he stands */ stepEvery: number}
+export type SoundScene = {street: {name: string; level: number}; ground: {name: string; level: number} | null; /** the full ground, heard only at the gate and inside: the owner's own ground recording over the far crowd */ stand: {name: string; level: number} | null; /** seconds between his footfalls, or 0 when he stands */ stepEvery: number}
 
 const H = (h: number, m = 0) => h * 60 + m
 
@@ -26,8 +26,9 @@ export function soundScene(o: {clock: number; /** how far he is from the ground'
   const on = o.matchday && m >= H(16) && m <= H(21, 45)
   const near = Math.max(0, Math.min(1, 1 - o.toGround / 300))
   const ground = on ? {name: 'crowd-bed', level: Math.max(0.02, near ** 1.7 * 0.5) * duck} : null
+  const stand = on && near > 0.8 ? {name: 'crowd-real-murmur', level: ((near - 0.8) / 0.2) ** 1.4 * 0.42 * duck} : null
   const stepEvery = o.covered || o.talking || o.speed < 0.4 ? 0 : o.sprinting ? 0.27 : Math.max(0.34, Math.min(0.62, 0.74 / Math.max(1, o.speed)))
-  return {street, ground, stepEvery}
+  return {street, ground, stand, stepEvery}
 }
 
 /**

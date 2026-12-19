@@ -147,6 +147,16 @@ export class LifeSound {
       case 'car': return this.sample('car-pass', 0.3, jit)
       case 'year': return this.sample('year-turn', 0.5)
       case 'swell': return this.sample('crowd-swell', 0.45)
+      // the owner's own ground: the breath going up as the ball nears a goal, and the gasp when it goes wide
+      case 'build': return this.sample('crowd-real-build', 0.42, jit)
+      case 'miss': return this.sample('crowd-real-miss', 0.5, jit)
+      // the gate: the stub torn off, then the turnstile's bar (the metal clang, pitched down and short)
+      case 'ticket-tear': return this.sample('envelope-tear', 0.45, 1.15 * jit)
+      // after our goal, inside: the end finds its song (the owner's own terrace recording: Hapoel's song, Hapoel's ground only)
+      case 'sing': return this.sample('chant-derby', 0.34)
+      // elsewhere, the ground after a goal: the owner's recording of the end still buzzing
+      case 'after': return this.sample('crowd-real-after', 0.4)
+      case 'turnstile': return this.sample('clang', 0.32, 0.62 * jit)
       case 'schoolbell': return this.sample('bell-school', 0.4)
       // the cues the story's indicators call (lib/life/hood/sfx.ts)
       case 'sticker': return this.sample('stamp', 0.45, 1.35 * jit)

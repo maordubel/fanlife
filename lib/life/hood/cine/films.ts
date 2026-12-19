@@ -150,41 +150,38 @@ function climaxShots(b: B, hugLine: string | null): Shot[] {
   return [build(b), net(b.c), whistle(b)]
 }
 
-/** OPEN.01 — the hook. No control but skip. */
+/** OPEN.01 — the hook. No control but skip. Cut to its spine (owner, 18.12.2026: "a hook that pulls, never scares"): the
+ *  two coming up the street, the radios, the welcome, the gate, the step, the grass, the goal, home; about twenty-five seconds. */
 function open(c: Climax): Shot[] {
   const b: B = {c, comp: 'dad', ride: true}
   return [
     // the street, long lens: the two coming up toward the lens, the boy riding high; Dad ducks under the vendor's hanging scarf
-    {beat: 'shoulders', dur: 5, light: 'dusk', still: 0.8, cam: [{at: 0, eye: {of: v(106.5, 1.5, -1.4)}, look: {of: 'dad', d: v(0, 2.0, 0)}, fov: 24}, {at: 1, eye: {of: v(107.2, 1.5, -1.5)}, look: {of: 'dad', d: v(0, 2.1, 0)}, fov: 26}],
+    {beat: 'shoulders', dur: 4, light: 'dusk', still: 0.8, cam: [{at: 0, eye: {of: v(106.5, 1.5, -1.4)}, look: {of: 'dad', d: v(0, 2.0, 0)}, fov: 24}, {at: 1, eye: {of: v(107.2, 1.5, -1.5)}, look: {of: 'dad', d: v(0, 2.1, 0)}, fov: 26}],
       acts: {dad: {path: [at(0, 125, -3.9), at(1, 118.2, -3.9)], face: W, g: [g(0, 'carry', 'warm'), g(0.72, 'bend', 'smile'), g(0.95, 'carry', 'smile')]}, hero: {path: [p(125, -3.9)], face: W, g: [g(0, 'ride', 'smile'), g(0.72, 'down', 'smile'), g(0.95, 'ride', 'laugh')]}, vendor: still(SPOT.vendor[0] + 0.3, SPOT.vendor[2] - 0.8, 0.2, g(0, 'point', 'smile'))},
       crowd: [[0, 'murmur']], bed: {name: 'crowd-real-murmur', level: 0.5}, lines: [[0.4, 'cine.open.1']]},
     // a radio at a stranger's ear; behind him, the two go past
-    {beat: 'radio', dur: 3.2, light: 'dusk', still: 0.5, cam: [{at: 0, eye: {of: 'radio', d: v(-2.2, 1.6, 1.0)}, look: {of: 'radio', d: v(0, 1.55, 0)}, fov: 34}, {at: 1, eye: {of: 'radio', d: v(-2.0, 1.6, 0.9)}, look: {of: 'radio', d: v(0, 1.55, 0)}, fov: 33}],
+    {beat: 'radio', dur: 2.4, light: 'dusk', still: 0.5, cam: [{at: 0, eye: {of: 'radio', d: v(-2.2, 1.6, 1.0)}, look: {of: 'radio', d: v(0, 1.55, 0)}, fov: 34}, {at: 1, eye: {of: 'radio', d: v(-2.0, 1.6, 0.9)}, look: {of: 'radio', d: v(0, 1.55, 0)}, fov: 33}],
       acts: {radio: still(113.2, -1.0, W + 0.6, g(0, 'radio', 'neutral')), dad: {path: [at(0, 117.6, -3.9), at(1, 115.2, -3.9)], face: W, g: [g(0, 'carry', 'smile')]}, hero: {path: [p(117.6, -3.9)], face: W, g: [g(0, 'ride', 'smile')]}},
       crowd: [[0, 'murmur']], bed: {name: 'crowd-real-murmur', level: 0.5}, cues: [[0.1, 'radio']], lines: [[0.3, 'cine.open.2']]},
     // the stranger's welcome, from beside Dad: the boy up there, the man looking up at him
-    {beat: 'welcome', dur: 5, light: 'dusk', still: 0.75, cam: [{at: 0, eye: {of: 'stranger', d: v(0.7, 1.75, -1.0)}, look: {of: 'hero', d: v(0, 0.45, 0)}, fov: 44}, {at: 1, eye: {of: 'stranger', d: v(0.6, 1.75, -0.85)}, look: {of: 'hero', d: v(0, 0.45, 0)}, fov: 42}],
+    {beat: 'welcome', dur: 4.4, light: 'dusk', still: 0.75, cam: [{at: 0, eye: {of: 'stranger', d: v(0.7, 1.75, -1.0)}, look: {of: 'hero', d: v(0, 0.45, 0)}, fov: 44}, {at: 1, eye: {of: 'stranger', d: v(0.6, 1.75, -0.85)}, look: {of: 'hero', d: v(0, 0.45, 0)}, fov: 42}],
       acts: {dad: {path: [at(0, 113.6, -3.9), at(1, 112.4, -3.9)], face: W, g: [g(0, 'carry', 'warm'), g(0.3, 'carry', 'laugh')]}, hero: {path: [p(113.6, -3.9)], face: W, g: [g(0, 'ride', 'surprised'), g(0.55, 'ride', 'smile')]}, stranger: {path: [p(110.9, -5.0)], face: E + 0.5, eyes: 'hero', g: [g(0, 'still', 'smile'), g(0.55, 'point', 'laugh')]}},
-      crowd: [[0, 'murmur']], bed: {name: 'crowd-real-murmur', level: 0.5}, lines: [[0.2, 'cine.open.3'], [1.5, 'cine.open.4'], [2.8, 'cine.open.5']]},
-    // his face, up there, from below
-    {beat: 'shoulders', dur: 3.6, light: 'dusk', still: 0.5, cam: [{at: 0, eye: {of: 'hero', d: v(-1.7, -0.15, 0.8)}, look: {of: 'hero', d: v(0, 0.55, 0)}, fov: 32}, {at: 1, eye: {of: 'hero', d: v(-1.5, -0.1, 0.7)}, look: {of: 'hero', d: v(0, 0.55, 0)}, fov: 31}],
-      acts: {dad: {path: [at(0, 110.5, -3.9), at(1, 109.4, -3.9)], face: W, g: [g(0, 'carry', 'laugh')]}, hero: {path: [p(110.5, -3.9)], face: W, g: [g(0, 'ride', 'laugh')]}},
-      crowd: [[0, 'murmur']], bed: {name: 'crowd-real-murmur', level: 0.5}, lines: [[0.2, 'cine.open.6'], [1.9, 'cine.open.7']]},
+      crowd: [[0, 'murmur']], bed: {name: 'crowd-real-murmur', level: 0.5}, lines: [[0.15, 'cine.open.3'], [1.3, 'cine.open.4'], [2.5, 'cine.open.5']]},
     // the gate: from behind, low; the lights over the wall
-    {beat: 'gate', dur: 4.5, light: 'dusk', still: 0.6, cam: [{at: 0, eye: {of: 'dad', d: v(6.0, 1.1, 0.5)}, look: {of: 'dad', d: v(-10, 3.4, -0.2)}, fov: 54}, {at: 1, eye: {of: 'dad', d: v(5.2, 1.2, 0.45)}, look: {of: 'dad', d: v(-10, 3.8, -0.2)}, fov: 52}],
+    {beat: 'gate', dur: 3.6, light: 'dusk', still: 0.6, cam: [{at: 0, eye: {of: 'dad', d: v(6.0, 1.1, 0.5)}, look: {of: 'dad', d: v(-10, 3.4, -0.2)}, fov: 54}, {at: 1, eye: {of: 'dad', d: v(5.2, 1.2, 0.45)}, look: {of: 'dad', d: v(-10, 3.8, -0.2)}, fov: 52}],
       acts: {dad: {path: [at(0, 96, -1.2), at(1, 89.6, -0.3)], face: W, g: [g(0, 'carry', 'proud')]}, hero: {path: [p(96, -1.2)], face: W, g: [g(0, 'ride', 'surprised'), g(0.4, 'look', 'surprised')]}},
       crowd: [[0, 'murmur'], [0.5, 'sing']], bed: {name: 'amb-stadium', level: 0.45}, cues: [[1.6, 'swell']]},
     // inside: a hand brushes the concrete step clean; the boy at his side, at the height of the step
-    {beat: 'step', dur: 3.8, still: 0.6, cam: [{at: 0, eye: {of: 'dad', d: v(-1.7, 0.5, 0.7)}, look: {of: 'dad', d: v(-0.3, 0.45, 0.2)}, fov: 46}, {at: 1, eye: {of: 'dad', d: v(-1.55, 0.5, 0.65)}, look: {of: 'dad', d: v(-0.3, 0.45, 0.2)}, fov: 44}],
+    {beat: 'step', dur: 2.8, still: 0.6, cam: [{at: 0, eye: {of: 'dad', d: v(-1.7, 0.5, 0.7)}, look: {of: 'dad', d: v(-0.3, 0.45, 0.2)}, fov: 46}, {at: 1, eye: {of: 'dad', d: v(-1.55, 0.5, 0.65)}, look: {of: 'dad', d: v(-0.3, 0.45, 0.2)}, fov: 44}],
       acts: {dad: still(S[0], S[2] - 0.5, W + 0.2, g(0, 'bend', 'warm')), hero: still(S[0] + 0.15, S[2] + 0.2, W - 0.3, g(0, 'look', 'surprised'))},
       crowd: [[0, 'sing']], bed: {name: 'amb-stadium', level: 0.55}, cues: [[0.4, 'page']]},
     // the first sight of the grass, at the child's own eye level
-    {beat: 'reveal', dur: 4, still: 0.7, cam: [{at: 0, eye: {of: 'hero', d: v(0.7, 1.08, 0.3)}, look: {of: 'centre', d: v(20, 0, 2)}, fov: 52}, {at: 1, eye: {of: 'hero', d: v(0.62, 1.1, 0.28)}, look: {of: 'centre', d: v(8, 0, 1)}, fov: 58}],
+    {beat: 'reveal', dur: 3.4, still: 0.7, cam: [{at: 0, eye: {of: 'hero', d: v(0.7, 1.08, 0.3)}, look: {of: 'centre', d: v(20, 0, 2)}, fov: 52}, {at: 1, eye: {of: 'hero', d: v(0.62, 1.1, 0.28)}, look: {of: 'centre', d: v(8, 0, 1)}, fov: 58}],
       acts: {hero: still(S[0] + 0.15, S[2] + 0.2, W, g(0, 'look', 'surprised')), dad: still(S[0], S[2] - 0.55, W, g(0, 'still', 'proud'))},
-      crowd: [[0, 'sing']], bed: {name: 'amb-stadium', level: 0.7}, cues: [[0.2, 'reveal']], lines: [[1.2, 'cine.breath']]},
+      crowd: [[0, 'sing']], bed: {name: 'amb-stadium', level: 0.7}, cues: [[0.2, 'reveal']], lines: [[1.0, 'cine.breath']]},
     ...(c === 'goal' ? [net('goal'), embrace(b, 'cine.open.embrace', 4.6)] : [whistle(b), embrace({...b, c: 'whistle'}, 'cine.open.embrace', 4.6)]),
     // home: lowered at his door, the ticket creased in his fist
-    {beat: 'home', dur: 4.6, light: 'night', card: true, still: 0.5, cam: [{at: 0, eye: {of: 'hero', d: v(2.0, 1.15, -0.35)}, look: {of: 'hero', d: v(-0.4, 0.95, -0.1)}, fov: 40}, {at: 1, eye: {of: 'hero', d: v(1.8, 1.15, -0.3)}, look: {of: 'hero', d: v(-0.4, 0.95, -0.1)}, fov: 38}],
+    {beat: 'home', dur: 4, light: 'night', card: true, still: 0.5, cam: [{at: 0, eye: {of: 'hero', d: v(2.0, 1.15, -0.35)}, look: {of: 'hero', d: v(-0.4, 0.95, -0.1)}, fov: 40}, {at: 1, eye: {of: 'hero', d: v(1.8, 1.15, -0.3)}, look: {of: 'hero', d: v(-0.4, 0.95, -0.1)}, fov: 38}],
       acts: {hero: still(SPOT.home[0] + 0.3, SPOT.home[2] + 1.15, Math.PI, g(0, 'still', 'warm')), dad: still(SPOT.home[0] - 0.4, SPOT.home[2] + 1.3, Math.PI - 0.5, g(0, 'shoulder', 'warm'))},
       crowd: [[0, 'leave']], cues: [[0.1, 'door']], lines: [[0.4, 'cine.open.8']]},
   ]

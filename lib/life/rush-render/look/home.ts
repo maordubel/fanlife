@@ -339,10 +339,27 @@ void main() {`).replace('#include <map_fragment>', `#include <map_fragment>
     if (look.flat.fan) for (const [fx, fz] of [[L.x0 + 0.4, L.z1 - 0.4], [B.x0 + 2.5, B.z0 + 0.35]] as const) {
       put(darkM, {x0: fx - 0.16, x1: fx + 0.16, z0: fz - 0.16, z1: fz + 0.16}, y, y + 0.04); put(darkM, {x0: fx - 0.02, x1: fx + 0.02, z0: fz - 0.02, z1: fz + 0.02}, y, y + 1.15)
       const head = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.2, 0.2, 0.1, 12).rotateX(Math.PI / 2)), keep(std('#d8d4cb', {roughness: 0.5}))); head.position.set(fx, y + 1.25, fz); head.lookAt(fx + 1, y + 1.25, fz - 1); scene.add(head) }
-    if (look.flat.computer) { const dk = p.things.find(b => b.id === 'desk')!, cz = (dk.z0 + dk.z1) / 2
+    if (look.flat.computer) { const dk = p.things.find(b => b.id === 'desk')!, cz = (dk.z0 + dk.z1) / 2, c0 = mark()
       put(keep(std('#d9d6cf', {roughness: 0.5})), {x0: dk.x0 + 0.05, x1: dk.x0 + 0.42, z0: cz - 0.2, z1: cz + 0.2}, y + dk.h, y + dk.h + 0.34)
       put(keep(std('#20262c', {roughness: 0.15, emissive: new THREE.Color('#4a6680'), emissiveIntensity: 0.4})), {x0: dk.x0 + 0.42, x1: dk.x0 + 0.43, z0: cz - 0.16, z1: cz + 0.16}, y + dk.h + 0.05, y + dk.h + 0.3)
-      put(keep(std('#cfccc4', {roughness: 0.6})), {x0: dk.x0 + 0.44, x1: dk.x0 + 0.56, z0: cz - 0.22, z1: cz + 0.22}, y + dk.h, y + dk.h + 0.025) } }
+      put(keep(std('#cfccc4', {roughness: 0.6})), {x0: dk.x0 + 0.44, x1: dk.x0 + 0.56, z0: cz - 0.22, z1: cz + 0.22}, y + dk.h, y + dk.h + 0.025)
+      // from 2008 the beige tower and its screen are a laptop, open on the desk
+      if (kit.year >= 2008) swap(c0, 'laptop', {x: dk.x0 + 0.35, y: y + dk.h, z: cz, face: 'x+', w: 0.36}) } }
+
+  /* the real small things of a home (CC0, props.ts; owner, 18.12.2026: "fill his world, spare the interior design"):
+     the mirror in the hall, a picture over the sofa, the suitcase on top of his cupboard, the kitchen's bits */
+  { hang(placeProp(scene, 'mirror', {x: Math.max(H.x0 + 0.5, Math.min(H.x0 + 2.4, H.x1 - 1.45)), y: y + 1.15, z: H.z1 - 0.03, face: 'z-', h: 0.75}, keep))
+    const sf = p.things.find(b => b.id === 'sofa')
+    if (sf) hang(placeProp(scene, 'frame-fancy', {x: L.x0 + 0.03, y: y + 1.32, z: (sf.z0 + sf.z1) / 2, face: 'x+', w: 0.62, h: 0.48}, keep))
+    const cb = p.things.find(b => b.id === 'cupboard')
+    if (cb && cb.h <= 2.1) placeProp(scene, 'suitcase', {x: (cb.x0 + cb.x1) / 2, y: y + cb.h, z: (cb.z0 + cb.z1) / 2, face: faceOf(cb), turn: 0.12, w: Math.min(0.7, own(cb, faceOf(cb)).w - 0.1)}, keep)
+    const ct = p.things.find(b => b.id === 'counter')
+    if (ct) { const len = Math.max(ct.x1 - ct.x0, ct.z1 - ct.z0), along = ct.x1 - ct.x0 >= ct.z1 - ct.z0, at = (u: number) => along ? {x: ct.x0 + u, z: (ct.z0 + ct.z1) / 2} : {x: (ct.x0 + ct.x1) / 2, z: ct.z0 + u}
+      const f: Face = along ? 'z+' : 'x+'
+      // (the jars stand to 0.76 m, the bread and the basil in the last 0.76: the middle is the microwave's, or the board's)
+      if (kit.year >= 1990 && len > 2.25) placeProp(scene, 'microwave', {...at(1.15), y: y + ct.h, face: f, w: 0.46, shadow: !c.lite}, keep)
+      else if (len > 1.9) { placeProp(scene, 'cutting-board', {...at(1.05), y: y + ct.h, face: f, turn: 0.2, w: 0.34}, keep); placeProp(scene, 'lemon', {...at(1.08), y: y + ct.h + 0.02, h: 0.06}, keep) }
+      placeProp(scene, 'cleaner', {...at(len - 0.12), y: y + ct.h, face: f, turn: -0.5, h: 0.22, tint: '#d8d4cb', tintK: 0.55}, keep) } }
 
   /* a window in the back wall of each room, lit from outside by day and from inside by night */
   const glass = keep(std('#eef3f7', {emissive: new THREE.Color('#dfe9f2'), emissiveIntensity: 0.9, roughness: 0.3}))
