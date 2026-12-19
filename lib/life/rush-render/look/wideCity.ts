@@ -11,6 +11,7 @@
  * passes the club's own policy, `banned`).
  */
 import * as THREE from 'three'
+import {scanCovers} from './scans'
 import type {District} from '@/lib/life/hood/district/build'
 import {loadWide, type WideCity} from '@/lib/life/hood/district/wide'
 
@@ -58,11 +59,12 @@ export function standWide(x: Ctx, c: WideCity) {
   const palette = (tones.length ? tones : ['#d8d0c2']).map(h => new THREE.Color(h))
 
   // the nearest and the tallest first: a tower a little further out matters more than a shed by the kerb
-  const pick: {i: number; score: number; n: number}[] = []
+  const pick: {i: number; score: number; n: number}[] = [], covers = scanCovers(x.district.club)
   c.buildings.forEach((b, i) => {
     const n = b.p.length / 2; if (n < 3) return
     let cx = 0, cz = 0; for (let k = 0; k < n; k++) { cx += b.p[k * 2]!; cz += b.p[k * 2 + 1]! }
     const d = off(cx / n, cz / n); if (d > R) return
+    if (covers.some(k => Math.hypot(cx / n - k.x, cz / n - k.z) < k.r)) return // a real scan stands there (look/scans.ts)
     pick.push({i, score: d / (1 + b.h / 18), n})
   })
   pick.sort((a, b) => a.score - b.score)

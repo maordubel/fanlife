@@ -10,6 +10,7 @@ Owner, 18.12.2026, in meaning: use every tool that can move us forward and that 
 
 ## 2. The licence gate (no exceptions)
 - **Art, motion, sound, HDRIs, textures, fonts on screen:** CC0 only, proven on the item's own page. Reject CC-BY, CC-BY-SA, NC, ND, "free for personal use", unknown, AI-ripped game assets, anything with a real brand.
+  - **Exception (owner, 19.12.2026, rule `life-real-scans-cc-by`):** photogrammetry and laser-scan models of real Tel Aviv-Yafo and Athens places under CC BY 4.0, downloadable from their own page, credited on `/credits` and in the import register. Still never NC, ND, SA, unknown or no licence.
 - **Code:** MIT, BSD, Apache-2.0, ISC, Zlib, Unlicense. No GPL/AGPL/LGPL in the shipped bundle (a GPL tool may run offline if its output is ours and clean).
 - **Data:** each dataset by its own terms (OSM/Overture ODbL, municipal layers per layer). Free to view is not free to redistribute. Never Google Maps, Street View or 3D Tiles.
 - A repository's licence does not cover the assets bundled in it. A pack that only claims CC0 is traced item by item to the original.
