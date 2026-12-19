@@ -119,7 +119,7 @@ export function cityGlowTexture(){
   return texture
 }
 
-export type DistrictDress = {setEvening?:(lit:number)=>void; group: THREE.Group; lamps: V[]; /** the bus on its line (sim seconds); `ride` holds it where he rides it */ update(t: number, ride?: {u: number; back: boolean} | null): void; dispose(): void}
+export type DistrictDress = {setEvening?:(lit:number)=>void; group: THREE.Group; lamps: V[]; /** the bus on its line (sim seconds); `ride` holds it where he rides it */ update(t: number, ride?: {u: number; back: boolean} | null, player?: V, delta?: number): void; dispose(): void}
 
 export function dressDistrict(x: DistrictCtx): DistrictDress {
   const heights=localHeights[x.district.club]
@@ -353,7 +353,8 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
 
   // the walls nearest the walk wear the town's own fronts (town.ts: its balconies, awnings, shutters, doors, laundry,
   // plants and units, built for the made-up street), carried onto the real walls; the rest the light ones below
-  const towned = dressTownFronts(x, G, walls, d)
+  const townFrame: {tick?: (sim: V, t: number, dt: number) => void} = {}
+  const towned = dressTownFronts(x, G, walls, d, townFrame)
   const shopLabels: Label[] = []
   dressFronts(x, G, walls.slice(towned), roofs, d, shopLabels)
   void dressPictures(x, G, picWalls, d)
@@ -412,7 +413,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   const bus = dressBus(x, G, d)
   dressKerbs(x, G, d)
   const smiles = dressSmiles(x, G, d)
-  return {group: G, lamps, setEvening, update: (t, ride) => { for (const m of seas) { const u = (m.material as THREE.Material).userData.time as {value: number} | undefined; if (u) u.value = t } bus?.(t, ride ?? null); townUpdate?.({x: 0, z: 0}, t, 1 / 60); smiles(t) }, dispose() { x.scene.remove(G) }}
+  return {group: G, lamps, setEvening, update: (t, ride, player, delta) => { for (const m of seas) { const u = (m.material as THREE.Material).userData.time as {value: number} | undefined; if (u) u.value = t } bus?.(t, ride ?? null); const step = Math.min(.1, Math.max(0, delta ?? 1 / 60)); townFrame.tick?.(player ?? G.position, t, step); smiles(t, player, step) }, dispose() { x.scene.remove(G) }}
 }
 
 
@@ -558,7 +559,9 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
       for(const offset of [-.65,.65]) benches.push({x:p.x+Math.sin(ry)*offset,y:.195,z:p.z+Math.cos(ry)*offset,ry,sx:.78,sy:3.25,sz:.065})
     }
   }
-  batch(G, keep, box.clone().scale(0.55, 0.12, 1.9), std('#7a5a3e'), benches, false, 'district-bench')
+  const seatBoxes = batch(G, keep, box.clone().scale(0.55, 0.12, 1.9), std('#7a5a3e'), benches, false, 'district-bench')
+  if (x.town !== 'other') realPieces(G, keep, 'bench', seatBoxes,
+    benches.filter(b => b.sy == null).map(b => ({x:b.x, y:.43, z:b.z, ry:(b.ry ?? 0)+Math.PI/2, sx:1.9, sy:.86, sz:.6})), 'district-bench')
   batch(G, keep, box.clone(), std('#e9e4d8'), huts, !lite, 'district-lifeguard')
   batch(G, keep, box.clone(), std('#8a6a4a'), legs)
   batch(G, keep, new THREE.CylinderGeometry(0.18, 0.28, 3.2, 7), std('#5e4a3a'), trunks, !lite, 'district-tree')
@@ -928,7 +931,7 @@ function canvas(w: number, h: number, draw: (g: CanvasRenderingContext2D) => voi
   const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d')!)
   const t = keep(new THREE.CanvasTexture(c)); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t
 }
-function dressSmiles(x: DistrictCtx, G: THREE.Group, d: District): (t: number) => void {
+function dressSmiles(x: DistrictCtx, G: THREE.Group, d: District): (t: number, player: V | undefined, step: number) => void {
   const {keep, lite} = x, route = d.route ?? []
   let seed = 4242; const r = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647 }
   const near = (q: V, m: number) => route.length < 2 || segDist(route, q) < m
@@ -1077,8 +1080,64 @@ function dressSmiles(x: DistrictCtx, G: THREE.Group, d: District): (t: number) =
     return {m, c, n, ph: Array.from({length: n}, () => r() * 6.28)}
   })()
   const M = new THREE.Matrix4(), Qq = new THREE.Quaternion(), Pv = new THREE.Vector3(), Sv = new THREE.Vector3(), Eu = new THREE.Euler()
-  return (t: number) => {
-    for (let i = 0; i < clouds.length; i++) clouds[i]!.position.x += 0.02 * (1 + (i % 3) * 0.4)
+  // Wide pavement along the walk only. One body batch and one wing batch for all nearby flocks.
+  const nests: {x:number; z:number; angle:number; lift:number}[] = []
+  if (ath || tlv) for (const street of d.streets) {
+    if (nests.length >= (lite ? 6 : 14)) break
+    if (street.walk < 1.85 || street.road <= 0) continue
+    for (const q of every(street.p, 72, street.road/2 + street.walk*.55, 8)) {
+      if (!near(q, 22) || nests.some(a => Math.hypot(a.x-q.x,a.z-q.z)<32)) continue
+      nests.push({x:q.x,z:q.z,angle:q.ry,lift:0})
+      break
+    }
+  }
+  const flock = nests.length ? (() => {
+    const n = lite ? 4 : 7
+    const body = painted([
+      [new THREE.SphereGeometry(1,8,5).scale(.073,.073,.135),'#89909a'],
+      [new THREE.SphereGeometry(.052,7,5).translate(0,.085,.098),'#485665'],
+      [new THREE.ConeGeometry(.019,.065,5).rotateX(Math.PI/2).translate(0,.08,.169),'#b99b80'],
+      [new THREE.BoxGeometry(.09,.018,.13).translate(0,0,-.139),'#424855']
+    ])
+    const birds = keep(new THREE.InstancedMesh(keep(body),keep(new THREE.MeshStandardMaterial({vertexColors:true})),n*nests.length))
+    const wings = keep(new THREE.InstancedMesh(keep(new THREE.SphereGeometry(1,6,4).scale(.113,.016,.075).translate(.105,0,0)),std('#596273'),2*n*nests.length))
+    for (const mesh of [birds,wings]) {
+      mesh.name='district-pigeons'; mesh.frustumCulled=false; mesh.count=0
+      mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage); G.add(mesh)
+    }
+    const root=new THREE.Matrix4(), wing=new THREE.Matrix4()
+    return (t:number, p:V|undefined, dt:number) => {
+      let count=0
+      if (p) for (const a of nests) {
+        const dist=Math.hypot(p.x-a.x,p.z-a.z)
+        if (dist>42) { a.lift=0; continue }
+        if (dist<3.6) a.lift=Math.min(1,a.lift+dt*1.35)
+        else if (dist>6) a.lift=Math.max(0,a.lift-dt*.42)
+        for(let i=0;i<n;i++) {
+          const phase=i*2.39996, h=a.lift*a.lift*(3-2*a.lift)
+          const along=(i%2 ? -1 : 1)*(.18+i*.16+h*(2.2+i*.32)), across=Math.sin(phase)*.43
+          const yaw=a.angle+(i%2 ? Math.PI : 0)+(1-h)*Math.sin(phase+t*.73)
+          const peck=Math.pow(Math.max(0,Math.sin(t*4+phase)),6)
+          root.makeRotationFromEuler(Eu.set((1-h)*peck*.72-h*.18,yaw,0,'YXZ'))
+          root.setPosition(a.x+Math.sin(a.angle)*along+Math.cos(a.angle)*across,
+            .126+h*(2.4+i*.22+.16*Math.sin(t*3+phase)),a.z+Math.cos(a.angle)*along-Math.sin(a.angle)*across)
+          birds.setMatrixAt(count,root)
+          for(let side=0;side<2;side++) {
+            wing.makeRotationFromEuler(Eu.set(0,side*Math.PI+(side ? -1 : 1)*(1-h)*1.24,h*Math.sin(t*24+phase)*.92,'YXZ'))
+            wing.setPosition(side ? -.044 : .044,.035,0)
+            wings.setMatrixAt(count*2+side,wing.premultiply(root))
+          }
+          count++
+        }
+      }
+      birds.count=count; wings.count=count*2
+      birds.visible=wings.visible=count>0
+      if(count) birds.instanceMatrix.needsUpdate=wings.instanceMatrix.needsUpdate=true
+    }
+  })() : null
+  return (t, player, step) => {
+    flock?.(t,player,step)
+    for (let i = 0; i < clouds.length; i++) clouds[i]!.position.x += step*1.2 * (1 + (i % 3) * 0.4)
     if (gulls) for (let i = 0; i < gulls.n; i++) {
       const ph = gulls.ph[i]!, a = t * (0.16 + (i % 4) * 0.03) + ph, rr = 30 + (i % 5) * 9, flap = Math.sin(t * 7 + ph * 3) * 0.6
       Pv.set(gulls.c.x + Math.cos(a) * rr, 24 + (i % 3) * 7 + Math.sin(t * 0.7 + ph) * 3, gulls.c.z + Math.sin(a) * rr)
@@ -1561,8 +1620,7 @@ function dressKerbs(x: DistrictCtx, G: THREE.Group, d: District) {
 
 /* ───────────── the town's own fronts on the real walls: town.ts builds them on a made-up straight row (every wall laid
    end to end on one side), and each piece is then carried to its real wall by that wall's own placement ───────────── */
-let townUpdate: ((sim: {x: number; z: number}, t: number, dt: number) => void) | null = null
-function dressTownFronts(x: DistrictCtx, G: THREE.Group, walls: Wall[], d: District): number {
+function dressTownFronts(x: DistrictCtx, G: THREE.Group, walls: Wall[], d: District, frame: {tick?: (sim: V, t: number, dt: number) => void}): number {
   if (!x.glowTex || x.town === 'other' || !walls.length) return 0
   const route = d.route ?? []
   // nearest the walk's LINE first (its waypoints are hundreds of metres apart), and the budget is street metres, not walls
@@ -1604,6 +1662,6 @@ function dressTownFronts(x: DistrictCtx, G: THREE.Group, walls: Wall[], d: Distr
     if (ls.isLineSegments) { const a = ls.geometry.attributes.position as THREE.BufferAttribute; for (let i = 0; i < a.count; i++) { p3.fromBufferAttribute(a, i); const s = slotAt(p3.z); if (s) { p3.applyMatrix4(s.M); a.setXYZ(i, p3.x, p3.y, p3.z) } } a.needsUpdate = true; ls.geometry.computeBoundingSphere(); ls.frustumCulled = true }
   })
   root.remove(fg); G.add(fg); fg.name = 'district-town-fronts'
-  townUpdate = (sim, t, dt) => { try { town.update(sim, t, dt) } catch { /* the laundry keeps still */ } }
+  frame.tick = (sim, t, dt) => { try { town.update(sim, t, dt) } catch { /* the laundry keeps still */ } }
   return N
 }
