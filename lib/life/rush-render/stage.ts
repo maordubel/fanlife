@@ -16,6 +16,7 @@ import {RenderPass} from 'three/examples/jsm/postprocessing/RenderPass.js'
 import {UnrealBloomPass} from 'three/examples/jsm/postprocessing/UnrealBloomPass.js'
 import {ShaderPass} from 'three/examples/jsm/postprocessing/ShaderPass.js'
 import {OutputPass} from 'three/examples/jsm/postprocessing/OutputPass.js'
+import {SMAAPass} from 'three/examples/jsm/postprocessing/SMAAPass.js'
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
 import {carAt, walkerAt, type Level, type Look, type PickupKind} from '@/lib/life/rush/level'
@@ -1235,6 +1236,9 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
   })
   composer.addPass(grade)
   composer.addPass(new OutputPass())
+  // the real city has no MSAA (its memory is what a phone cannot spare): SMAA smooths the edges after the output pass, on
+  // display colour, so the approved dusk grade and tone are untouched (rendering polish guide, 19.12.2026)
+  if (realCity && !lite) composer.addPass(new SMAAPass(1, 1))
 
   /* ───────────── the day, and what a frame may cost ───────────── */
   // the hood's street turns with the clock (look/daylight.ts); a mission's own stage keeps the hour it was built for
