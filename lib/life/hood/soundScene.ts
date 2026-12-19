@@ -21,12 +21,32 @@ export type SoundScene = {street: {name: string; level: number}; ground: {name: 
 
 /** the kinds of place the ear tells apart: the flat's four rooms, the school's two, the venues behind a door, the open */
 export type RoomKind = 'street' | 'home-hall' | 'living' | 'kitchen' | 'bedroom' | 'corridor' | 'class' | 'yard' | 'kiosk' | 'shop' | 'cafe' | 'workshop' | 'office' | 'station' | 'club-hall' | 'stand' | 'tunnel' | 'park' | 'beach'
-/** what a foot lands on: five sets, each three real CC0 steps (import register: Fantozzi via OpenGameArt, kdd, subway) */
+/** what a foot lands on: five sets (`step-<floor>-1..3`), each heard only once the owner has recorded it (see `audible`) */
 export type Floor = 'asphalt' | 'tile' | 'wood' | 'concrete' | 'sand'
 export const FLOORS: readonly Floor[] = ['asphalt', 'tile', 'wood', 'concrete', 'sand']
 
 /**
- * The room tone per kind: a loop the game already owns (public/life/sfx, `amb-*`), how loud it sits, and how much of the
+ * Only what Maor recorded makes a sound (tests/life-audio.test.ts, "רק מה שמאור הקליט"): a room tone or a footstep is
+ * played only when `public/life/sfx/manifest.json` lists it with a `maor-*` source. Until then the mapping below is data
+ * and the room and the steps are silent; the street, the crowd and the park (his recordings) are what is heard.
+ */
+export function audible(name: string | null | undefined, recorded: ReadonlySet<string>): string | null {
+  return name && recorded.has(name) ? name : null
+}
+/** the recorded names from the sfx manifest: the keys whose source starts with `maor-` */
+export function recordedOf(manifest: Readonly<Record<string, {source?: string}>> | null | undefined): Set<string> {
+  return new Set(Object.entries(manifest ?? {}).filter(([, v]) => /^maor-/.test(v?.source ?? '')).map(([k]) => k))
+}
+/** what he would need to record for every room and floor to be heard (the list in the PR, held by the test) */
+export function recordingsWanted(recorded: ReadonlySet<string>): string[] {
+  const want = new Set<string>()
+  for (const f of FLOORS) for (const n of [1, 2, 3]) want.add(`step-${f}-${n}`)
+  for (const t of Object.values(ROOM_TONE)) if (t.name) want.add(t.name)
+  return [...want].filter(k => !recorded.has(k)).sort()
+}
+
+/**
+ * The room tone per kind: the loop it wants (public/life/sfx, `amb-*`; heard only once recorded), how loud it sits, and how much of the
  * street still comes in through the walls (1 outside, about a quarter behind a closed door). Outdoors there is no room
  * tone: the street, the ground and the city's air are the room. The levels sit under the cues and the voice, like the
  * street does (0.36 at its loudest).

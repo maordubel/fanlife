@@ -11,6 +11,7 @@
 import {left, resumeAt, type MusicMemory, type MusicTrack} from '@/lib/life/hood/music'
 import {mix, rampFor, RAMP, type Bus} from '@/lib/life/hood/soundMix'
 import {setVoiceOut, voiceStop as voiceStopAll, type VoiceOut} from './voicePipe'
+import {audible, recordedOf} from '@/lib/life/hood/soundScene'
 
 const KEY = 'fan-life:life:sound'
 /** the chirp-made cues and the level each plays at (files are peak-normalised, like the recordings) */
@@ -110,10 +111,12 @@ export class LifeSound implements VoiceOut {
         this.noise = buf
         this.graph(this.ctx)
         setVoiceOut(this)
+        // what Maor recorded (sfx manifest, `maor-*` sources): only these may sound as steps or room tone
+        if (typeof fetch === 'function') fetch('/life/sfx/manifest.json').then(r => (r.ok ? r.json() : null)).then(m => { this.recorded = recordedOf(m) }).catch(() => { /* nothing recorded: silent */ })
       }
       this.unlock(this.ctx)
       if (this.ctx.state !== 'running') void this.ctx.resume()
-      this.preload(['door', 'page', 'coins', 'tick', 'step-asphalt-1', 'step-asphalt-2', 'step-asphalt-3', 'step-tile-1', 'step-tile-2', 'step-tile-3', 'reveal', ...Object.keys(CHIRP)])
+      this.preload(['door', 'page', 'coins', 'tick', 'reveal', ...Object.keys(CHIRP)])
     } catch { this.ctx = null; this.bedGain = null }
   }
 
@@ -153,6 +156,8 @@ export class LifeSound implements VoiceOut {
   /** Real recordings (public/life/sfx) lead; the synthesised cue below is the fallback while one loads, or if it never does. */
   private bufs = new Map<string, AudioBuffer | null>()
   private surface = 'asphalt'
+  /** the owner's own recordings (sfx manifest); empty until it arrives */
+  private recorded: ReadonlySet<string> = new Set()
   private stepN = 0
   private ext(): 'ogg' | 'm4a' {
     try { return document.createElement('audio').canPlayType('audio/ogg; codecs="vorbis"') ? 'ogg' : 'm4a' } catch { return 'm4a' }
@@ -180,16 +185,16 @@ export class LifeSound implements VoiceOut {
   /** the floor under his feet (soundScene.ts → floor: asphalt · tile · wood · concrete · sand); a new floor's steps are warmed */
   setSurface(s: string) {
     const f = SURFACE[s] ?? s
-    if (f !== this.surface) { this.surface = f; this.preload([1, 2, 3].map(n => `step-${f}-${n}`)) }
+    if (f !== this.surface) { this.surface = f; this.preload([1, 2, 3].map(n => `step-${f}-${n}`).filter(k => this.recorded.has(k))) }
   }
-  /** the room's own tone (soundScene.ts → room), crossfaded on the ambience bus; null fades it out */
-  room(name: string | null, level = 0) { this.ambience(name, level) }
+  /** the room's own tone (soundScene.ts → room), crossfaded on the ambience bus, only if Maor recorded it; else silence */
+  room(name: string | null, level = 0) { this.ambience(audible(name, this.recorded), level) }
 
   private real(cue: string): boolean {
     const jit = 0.94 + Math.random() * 0.12
     switch (cue) {
-      // the floor's own three steps (CC0, import register), a little softer on sand and wood, never the same twice running
-      case 'step': { this.stepN = (this.stepN % 3) + 1; return this.sample(`step-${this.surface}-${this.stepN}`, this.surface === 'sand' ? 0.17 : this.surface === 'wood' ? 0.2 : 0.22, jit) }
+      // the floor's own three steps, only once Maor has recorded them (never a synthesised step): until then, silence
+      case 'step': { this.stepN = (this.stepN % 3) + 1; const k = `step-${this.surface}-${this.stepN}`; if (!this.recorded.has(k)) return true; this.sample(k, this.surface === 'sand' ? 0.17 : this.surface === 'wood' ? 0.2 : 0.22, jit); return true }
       case 'door': return this.sample('door', 0.55)
       case 'coin': return this.sample('coins', 0.5)
       case 'page': return this.sample('page', 0.5, jit)
@@ -296,14 +301,6 @@ export class LifeSound implements VoiceOut {
   play(cue: string) {
     if (this.real(cue)) return
     switch (cue) {
-      // while the floor's recording loads: a synthesised step with the floor's own colour
-      case 'step': switch (this.surface) {
-        case 'sand': this.hiss(0.16, 0.03, 700, 300, 0.7); break
-        case 'wood': this.tone(120, 0.08, 0.05, 'triangle', -30); this.hiss(0.05, 0.02, 1200, 700, 1.2); break
-        case 'tile': this.hiss(0.05, 0.035, 2600, 1500, 1.6); this.tone(900, 0.03, 0.012, 'triangle'); break
-        case 'concrete': this.hiss(0.08, 0.04, 1100, 450, 1.2); break
-        default: this.hiss(0.07, 0.035, 900, 500, 1.4)
-      } break
       case 'page': this.hiss(0.12, 0.05, 2600, 1400, 0.9); break
       case 'tick': this.tone(660, 0.06, 0.04, 'triangle'); break
       case 'door': this.tone(140, 0.16, 0.12, 'triangle', -50); this.hiss(0.14, 0.04, 500, 300, 1); break

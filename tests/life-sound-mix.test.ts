@@ -1,9 +1,9 @@
 import {describe, expect, it} from 'vitest'
-import {existsSync, readFileSync, readdirSync, statSync} from 'node:fs'
+import {readFileSync, readdirSync} from 'node:fs'
 import {join} from 'node:path'
 import {direct, pick, GREEK_TRACKS, MUSIC_TRACKS, MUSIC_UNUSED, MUSIC_BUS, type MusicIn, type MusicPlace, type MusicMood, type MusicMoment} from '@/lib/life/hood/music'
 import {DUCK, mix, rampFor, RAMP, VOICE_IDLE, VOICE_REPEAT_MS, VOICE_WAIT_MS, voiceAsk, voiceDone, voiceSpeaking} from '@/lib/life/hood/soundMix'
-import {FLOORS, floorOf, greenAt, roomKind, ROOM_TONE, soundScene, type RoomKind} from '@/lib/life/hood/soundScene'
+import {audible, FLOORS, floorOf, greenAt, recordedOf, recordingsWanted, roomKind, ROOM_TONE, soundScene, type RoomKind} from '@/lib/life/hood/soundScene'
 import {LIFE_TOWNS} from '@/lib/life/flowArtSpec'
 
 const base: MusicIn = {place: 'street', town: 'tlv', clock: 11 * 60, dayIx: 2, matchday: false, mood: null, talking: false, film: false, crowd: 0, covered: false, volume: 1, quiet: false}
@@ -104,16 +104,25 @@ describe('LIFE voice: one at a time', () => {
 })
 
 describe('LIFE room tone and footsteps per floor', () => {
-  const size = (f: string) => statSync(join(SFX, f)).size
-  it('every floor has three real steps in both formats, each small', () => {
-    for (const f of FLOORS) for (const n of [1, 2, 3]) for (const ext of ['ogg', 'm4a']) {
-      const file = `step-${f}-${n}.${ext}`
-      expect(existsSync(join(SFX, file)), file).toBe(true)
-      expect(size(file), file).toBeLessThanOrEqual(60 * 1024)
-    }
+  const manifest = JSON.parse(readFileSync(join(SFX, 'manifest.json'), 'utf8')) as Record<string, {source?: string}>
+  const recorded = recordedOf(manifest)
+  it('only what Maor recorded sounds: no step or room tone is heard until he records it', () => {
+    // every key in the sfx manifest is his (tests/life-audio.test.ts); the recorded set is exactly those
+    expect([...recorded].sort()).toEqual(Object.keys(manifest).sort())
+    for (const f of FLOORS) for (const n of [1, 2, 3]) expect(audible(`step-${f}-${n}`, recorded), `step-${f}-${n}`).toBeNull()
+    expect(audible(ROOM_TONE.kitchen.name, recorded)).toBeNull(); expect(audible(ROOM_TONE.class.name, recorded)).toBeNull()
+    // the park is his own recording, so the park's air plays
+    expect(audible(ROOM_TONE.park.name, recorded)).toBe('amb-park')
+    expect(audible(null, recorded)).toBeNull()
+    // once he records one, it is heard
+    expect(audible('step-tile-1', new Set([...recorded, 'step-tile-1']))).toBe('step-tile-1')
+    expect(recordedOf({a: {source: 'maor-2026-12-20'}, b: {source: 'oga-cc0'}, c: {}})).toEqual(new Set(['a']))
   })
-  it('every room tone is a loop the game owns', () => {
-    for (const [k, t] of Object.entries(ROOM_TONE)) if (t.name) for (const ext of ['ogg', 'm4a']) expect(existsSync(join(SFX, `${t.name}.${ext}`)), `${k} ${t.name}`).toBe(true)
+  it('the recordings still wanted: three steps per floor and the room tones', () => {
+    const want = recordingsWanted(recorded)
+    expect(want).toContain('step-sand-1'); expect(want).toContain('step-wood-3'); expect(want).toContain('amb-kitchen')
+    expect(want).not.toContain('amb-park')
+    expect(want.filter(k => k.startsWith('step-'))).toHaveLength(FLOORS.length * 3)
   })
   it('the floor follows the place and the town', () => {
     expect(floorOf('street')).toBe('asphalt'); expect(floorOf('stand')).toBe('concrete'); expect(floorOf('beach')).toBe('sand')
