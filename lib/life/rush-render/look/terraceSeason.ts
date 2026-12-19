@@ -124,7 +124,7 @@ export function terraceSeason(c: StandCtx) {
   const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
   const choice=(cs:string[])=>cs[Math.floor(rand()*cs.length)]!
   const fans=(x:number,y:number,z:number,style:number,close:boolean)=>{
-    const tall=.88+rand()*.21, phase=.83+rand()*.25, zone:Zone=x< -2?0:x>2?2:1
+    const tall=(!endView && rand()<.19 ? .64 : .88)+rand()*.21, phase=.83+rand()*.25, zone:Zone=x< -2?0:x>2?2:1
     const shirt=choice(style<1?[ivory,red,red,ivory,'#372e2c','#776353',mid]:[red,red,red,red,shadow,ivory,soot,style===1?'#554440':soot])
     const skinTone=choice(['#d69b72','#b47e57','#e7b384','#8e5c41'])
     const hair=choice(['#201b18','#42322b','#211f1e','#57453b','#171718'])
@@ -282,7 +282,10 @@ export function terraceSeason(c: StandCtx) {
   const turfMat=keep(new T.MeshBasicMaterial({map:turfTex,fog:false,toneMapped:false}))
   const turfSheet=new T.Mesh(pane,turfMat)
   turfSheet.scale.set(104,68,1);turfSheet.rotation.x=-pi/2;turfSheet.position.set(0,pitch.y+.024,(pitch.z0+pitch.z1)/2)
+  let lawn:boolean|undefined
   function grass(modern:boolean){
+    if(lawn===modern){root.add(turfSheet);return}
+    lawn=modern
     const ctx=turf.getContext('2d')!
     const d=ctx.createImageData(1536,1024),pixels=d.data
     for(let i=0;i<1536*1024;i++){
@@ -295,7 +298,7 @@ export function terraceSeason(c: StandCtx) {
     root.add(turfSheet)
   }
   function warmUp(){
-    const mid=(pitch.z0+pitch.z1)*.5
+    const mid=endView ? pitch.z1-52 : (pitch.z0+pitch.z1)*.5
     for(const side of [-1,1]){
       for(let j=0;j<9;j++){
         const x=side*(8+rand()*19),z=mid-17+rand()*38
@@ -360,7 +363,7 @@ export function terraceSeason(c: StandCtx) {
       }
       ctx.fillStyle=ivory;ctx.textAlign='center'
       ctx.font='italic 900 39px sans-serif';ctx.fillText('LIFE',410,58)
-      ctx.font='900 110px sans-serif';ctx.fillText(athens?'13':'5',410,169)
+      ctx.font=endView?'900 110px sans-serif':'900 36px sans-serif';ctx.fillText(endView?(athens?'13':'5'):'FAMILY',410,159,164)
       ctx.font='bold 22px sans-serif';ctx.fillText(athens?'ΛΕΩΦΟΡΟΣ':'בלומפילד',410,217,162)
       ink.needsUpdate=true
     }
@@ -378,6 +381,68 @@ export function terraceSeason(c: StandCtx) {
       board.rotation.y=-side*Math.PI/2;root.add(board)
     }
   }
+  // An end-on bowl: the long roof is on the touchline, not behind the opposite net.
+  // Distances share the pitch's original near edge so gangways still meet the first row.
+  let endView=false
+  function behindGoal(modern:boolean,mode:number){
+    const near=pitch.z1, centre=near-52, rise=modern?18:athens?8.7:10.4
+    const rake=athens ? .48 : .425, run=rise/Math.tan(rake), length=rise/Math.sin(rake)
+    const apron=athens?36.8:38.2, bottom=floor+.48, rim=bottom+rise
+    const oldRoof=athens?68:58
+    const back=near-108
+    root.add(sky,fill)
+    card(apron*2,length,0,bottom+rise/2,back-run/2,rake-pi/2,0)
+    for(const side of [-1,1]){
+      const x=side*apron
+      card(108,length,side*(apron+run/2),bottom+rise/2,centre-2,rake-pi/2,-side*pi/2)
+      // Return wings on the near end, with an open centre for the playable terrace.
+      const wing=apron-23
+      card(wing,length,side*(23+wing/2),bottom+rise/2,near+2+run/2,rake-pi/2,pi)
+      for(let j=0;j<18;j++){
+        const z=near-3-j*5.82
+        part('block',side*35.4,floor+.52,z,.12,.98,5.74,j%3?ivory:red)
+        part('block',side*35.33,floor+.23,z,.035,.15,5.64,mid)
+      }
+      // A low cantilever on the main side, ribs underneath and a continuous fascia.
+      if(modern || side===(athens?1:-1)){
+        const span=modern?106:oldRoof, reach=modern?24:14
+        for(let i=0;i<14;i++){
+          const z=centre+span*((i+.5)/14-.5), edge=x+side*(run-reach)
+          part('block',edge+side*reach*.5,rim+4.4,z,reach,.22,span/14+.012,i%2?steel:'#686e70',0,0,-side*.055)
+          part('block',edge,rim+4.54,z,.23,.74,span/14,athens&&i%2?ivory:red)
+          strut(x+side*run,rim,z,x+side*run,rim+4,z,.18,steel)
+          strut(x+side*run,rim+1,z,edge,rim+4.12,z,.13,metal)
+          part('lamp',edge-side*.15,rim+4.42,z,.07,.11,span/14-.32,ivory)
+        }
+      }
+      if(!modern)for(const z of [near-10,back-3]){
+        const mast=side*(apron+run*.62)
+        for(const k of [-1,1])part('rod',mast+k,12,z,.16,27,.16,steel)
+        for(let k=0;k<11;k++)strut(mast-1,2*k+3,z,mast+1,2*k+5,z,.1,metal)
+        part('block',mast,26,z,7.3,3.8,.4,soot)
+        for(let k=-4;k<=4;k++)for(let j=0;j<4;j++)part('lamp',mast+k*.76,24.8+j*.8,z+.24,.63,.64,.14,'#fff9ef')
+      }
+      // Supporters' fence, keeping the view down the goalmouth open.
+      for(let i=0;i<10;i++){
+        const u=side*(5.6+i*3)
+        part('block',u,floor+1,near+2.42,2.95,1.22,.07,i%3?red:ivory)
+        if(mode<2)part('rod',u,floor+1.48,near+2.47,.05,2.96,.05,metal)
+      }
+      if(mode<2)for(let j=0;j<5;j++)part('block',side*19,floor+1.5+j*.31,near+2.46,27,.016,.018,steel)
+    }
+    // Corner sectors link the side banks to the far curve.
+    for(const side of [-1,1])for(let i=0;i<8;i++){
+      const a=(i+.5)*pi/16
+      const radius=run*.5
+      card(radius*.23,length,side*(apron+radius*Math.sin(a)),bottom+rise/2,back-radius*Math.cos(a),rake-pi/2,-side*a)
+    }
+    if(!modern)for(let i=-9;i<=9;i++){
+      const h=5+rand()*7,z=back-run-9-rand()*6
+      part('block',i*6,h/2-1,z,6,h,7,choice(['#625c5c','#514d51','#7c736a']))
+      if(athens)part('block',i*6,h-1,z,6.18,.27,7.3,steel)
+      else part('rod',i*6+.8,h-.46,z,1.14,1.72,1.14,ivory,pi/2)
+    }
+  }
   function dress(mode:number) {
     for(const child of root.children) if(child instanceof T.InstancedMesh) child.dispose()
     for(const m of flags)m.geometry.dispose()
@@ -385,6 +450,8 @@ export function terraceSeason(c: StandCtx) {
     const modern=mode===4 && !athens, seats=mode>=2, tilt=modern?.49:.409
     distant(athens ? Math.min(mode,3) : mode)
     mountPrint(modern)
+    if(endView) behindGoal(modern,mode)
+    else {
     if(athens){
       // Low covered stand with exposed ribs and alternating fascia panels.
       for(let bay=-8;bay<=8;bay++){
@@ -466,6 +533,7 @@ export function terraceSeason(c: StandCtx) {
         for(let k=0;k<3;k++)if(rand()>.26)part('lamp',x-1.6+k*1.52,h-2.46,z+3.06,.68,.85,.08,'#ebc4a0')
       }
     }
+    }
     // The tunnel and its lamps are part of the continuous walk into the ground.
     for(const side of [-1,1]){
       const x=side*(p.gate.w*.5-.035)
@@ -491,7 +559,7 @@ export function terraceSeason(c: StandCtx) {
       const step=lite&&i>7?1.06:.584
       for(let x=left+.45;x<-left;x+=step){
         if(Math.abs(x)<.79||Math.abs(Math.abs(x)-GANGWAY.x)<GANGWAY.half+.14)continue
-        const occupied=rand()>(seats?.34:mode===0?.28:.12)
+        const occupied=rand()>(endView ? .075 : seats ? .35 : .29)
         if(seats){
           const seatColour=modern?choice(['#9ca1aa','#aeb1b9','#d0d1cf','#444853']):choice([red,mid,chalk])
           part('seat',x,y+.39,z+.02,.506,mode===2?.328:.47,.72,seatColour)
@@ -513,10 +581,14 @@ export function terraceSeason(c: StandCtx) {
     }
     // The later seats are folding, with unoccupied places left upright.
     // Avoid contemporary equipment and LED strips on concrete terraces.
-    if(mode===0){flag(-4,6,1.7,3.57,1);flag(4.2,8,1.65,3.3,1)}
-    if(mode===1){flag(-3.9,7,2.46,3.95,1);flag(5.2,8,2.25,4.35,1);flag(-10,10,2.6,3.95,1)}
-    if(mode>=2){flag(-4.75,6,2.65,4.45,1);flag(4.7,8,2.95,4.6,1);flag(12.9,12,3.3,5,-1);flag(-12,10,3.1,4,1)}
-    edges(mode);warmUp();grass(modern);flush()
+    if(endView && mode===0){flag(-4,6,1.7,3.57,1);flag(4.2,8,1.65,3.3,1)}
+    if(endView && mode===1){flag(-3.9,7,2.46,3.95,1);flag(5.2,8,2.25,4.35,1);flag(-10,10,2.6,3.95,1)}
+    if(endView && mode>=2){flag(-4.75,6,2.65,4.45,1);flag(4.7,8,2.95,4.6,1);flag(12.9,12,3.3,5,-1);flag(-12,10,3.1,4,1)}
+    edges(mode)
+    warmUp()
+    turfSheet.rotation.set(-pi/2,endView?pi/2:0,0,'YXZ')
+    turfSheet.position.z=endView?pitch.z1-52:(pitch.z0+pitch.z1)/2
+    grass(modern);flush()
   }
   return {
     update(t:number,year:number,energy:number,visible:boolean,signal?:Support,inside=true,hero?:{x:number;y:number;z:number}){
@@ -524,7 +596,9 @@ export function terraceSeason(c: StandCtx) {
       if(hero)heroPos.value.set(hero.x,hero.y,hero.z)
       if(!visible)return
       const era=athens?Math.min(3,groundEra(year)):groundEra(year)
-      const rebuild=era!==epoch
+      const end=c.standView?.()==='ultras'
+      const rebuild=era!==epoch || end!==endView
+      endView=end
       if(rebuild)dress(era)
       sky.visible=inside;fill.visible=inside
       const time=c.reduced?0:t
