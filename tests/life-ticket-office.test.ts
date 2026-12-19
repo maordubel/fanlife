@@ -18,6 +18,6 @@ describe('the ticket office sells this week’s match', () => {
     expect(atTicketOffice({...s, money: 0}, 'window')).toMatchObject({say: 'broke', state: {money: 0}})
   })
   it('every answer has its words', () => {
-    for (const k of ['bought', 'have', 'broke', 'price', 'seat', 'none', 'queue']) expect(HOOD_WORDS[`hood.ticket.${k}`]).toBeTruthy()
+    for (const k of ['bought', 'have', 'broke', 'price', 'seat', 'none', 'queue', 'gate', 'gate.sub']) expect(HOOD_WORDS[`hood.ticket.${k}`]).toBeTruthy()
   })
 })

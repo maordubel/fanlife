@@ -62,7 +62,7 @@ import {ShopModal, type ShopMode} from './ShopModal'
 import {addToBasket, commit, kindFlag, itemOf, removeFromBasket, storeOf, type ShirtItem} from '@/lib/life/hood/stores'
 import {inShop, shopUse, type ShopId, type ShopSpot} from '@/lib/life/hood/places/shop'
 import {venueUse, type VenueSpot} from '@/lib/life/hood/places/venue'
-import {atTicketOffice, ticketUse} from '@/lib/life/hood/places/ticketOffice'
+import {atTicketOffice, ticketFlag, ticketUse} from '@/lib/life/hood/places/ticketOffice'
 import {swapHref, swapRail, wearReal, type RealShirt} from '@/lib/life/hood/swapRoom'
 import {homeVenue} from '@/lib/life/hood/story/grownup'
 import {fixtureUse} from '@/lib/life/hood/places/fixtures'
@@ -1954,7 +1954,9 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
         if (crowdRose(crowdWas, sc.ground?.level ?? 0) && !(level.hood?.stand && sim.z < level.hood.stand.wallZ)) caption('crowd'); crowdWas = sc.ground?.level ?? 0
         // through the gate on a matchday: the stub torn, the bar's clack, and the ground opens up (matchday audit 18.12.2026: the turnstile was a box)
         { const inside = !!level.hood?.stand && sim.z < level.hood.stand.wallZ
-          if (inside && !gateWas.current && playRef.current.state.day === 6 && scr === 'playing') { cue('ticket-tear'); window.setTimeout(() => cue('turnstile'), 380) }
+          if (inside && !gateWas.current && playRef.current.state.day === 6 && scr === 'playing') { cue('ticket-tear'); window.setTimeout(() => cue('turnstile'), 380)
+            // the ticket bought at the window this week (places/ticketOffice.ts): the steward tears it and waves him in
+            if (playRef.current.state.flags[ticketFlag(playRef.current.state.week)]) showBanner('minor', hoodWord('hood.ticket.gate'), hoodWord('hood.ticket.gate.sub')) }
           gateWas.current = inside }
         // the city's own air under the street (the sea, the river) and, now and then, a call across it (a horn, a tram, bells)
         let toSea: number | null = null
