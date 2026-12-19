@@ -64,6 +64,7 @@ import {inShop, shopUse, type ShopId, type ShopSpot} from '@/lib/life/hood/place
 import {venueUse, type VenueSpot} from '@/lib/life/hood/places/venue'
 import {atTicketOffice, ticketUse} from '@/lib/life/hood/places/ticketOffice'
 import {swapHref, swapRail, wearReal, type RealShirt} from '@/lib/life/hood/swapRoom'
+import {homeVenue} from '@/lib/life/hood/story/grownup'
 import {fixtureUse} from '@/lib/life/hood/places/fixtures'
 import {DEFAULT_HUD, denyFor, greetingKey, readHud, scrimNow, scrimPct, TEXT_SCALE, writeHud, type HudPrefs} from '@/lib/life/hood/hud'
 import {measureUnder} from './glassProbe'
@@ -1386,6 +1387,9 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
     { const hp = level.hood?.home, r = runRef.current; wokeRef.current = !!hp && !!r && !chapterAt
       const gid = nextMissions(p.state)[0]?.mission.giver ?? 'dad', gv = level.hood?.people.find(q => q.id === gid) ?? level.hood?.people.find(q => q.id === 'dad')
       if (hp && r && wokeRef.current && gv) { const st = stepSpot({door: hp.door, giver: gv, ok: (x, z) => openGround(level, x, z), inside: (x, z) => roomAt(hp, x, z) !== null}); r.sim.x = st.x; r.sim.z = st.z; r.sim.heading = st.heading; r.sim.vx = 0; r.sim.vz = 0 } }
+    // a later chapter after he has moved out opens on the pavement outside his own flat, not his parents' door (rooms bible)
+    { const hv = chapterAt ? homeVenue(p.state.flags) : null, vp = hv ? level.hood?.venues?.[hv] : null, r = runRef.current
+      if (vp && r) { const out = {x: vp.door.x, z: vp.door.z - vp.dir * 1.4}; if (openGround(level, out.x, out.z)) { r.sim.x = out.x; r.sim.z = out.z; r.sim.heading = Math.atan2(0, -vp.dir); r.sim.vx = 0; r.sim.vz = 0 } } }
     // ACT ONE (owner, 17.12.2026: "wire it, I will give notes while I play"): a new life opens as the film of his first
     // morning, in his own flat and his own street, and hands him the stick on the pavement outside his door (film.ts)
     // (one film at a time, owner 18.12.2026 "no double film": Act One waits for the shoulders and WHO YOU ARE; entryGo plays it)

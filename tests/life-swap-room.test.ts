@@ -28,3 +28,12 @@ describe('the Swap Room: his real closet on the rails', () => {
     expect(HOOD_WORDS['hood.ward.how.real']).toBeTruthy()
   })
 })
+
+import {homeVenue} from '@/lib/life/hood/story/grownup'
+describe('after he moves out, his flat is home', () => {
+  it('names the flat he lives in, and nothing while he lives at his parents’', () => {
+    expect(homeVenue({})).toBeNull()
+    expect(homeVenue({'flat': 'average', 'home:own': true})).toBe('flat_average')
+    expect(homeVenue({'flat': 'average'})).toBeNull()
+  })
+})

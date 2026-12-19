@@ -68,6 +68,6 @@ Shipped: the FAN LIFE store's fitting-room curtain opens the Swap Room (`lib/lif
 1. **Shipped in this round:** the first-visit reveal and the door, for every room and every club.
 2. ~~The Swap Room~~ (done: wear from the real closet, link out to swap).
 3. ~~The ticket office sells the week's match~~ (done). The gate greets a ticket-holder.
-4. The move-out home becomes his real home.
+4. ~~The move-out home is home~~ (done: a later chapter opens outside his own flat, via `homeVenue`). Next: his keeps (scarf, shirt frame, stubs) dress the flat.
 5. The club shop in the owner's reference layout. The FAN LIFE store's season timeline wall.
 6. The café chalkboard, the workshop tifo, the training fence, away days from the hub.
