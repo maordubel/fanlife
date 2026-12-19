@@ -375,6 +375,13 @@ def backpack(rig, parts, colour='#2b3a55', name='Acc_backpack'):
         pts.append((side + Vector((sx * 0.012, 0, 0))) if side is not None else Vector((sx * 0.16 * sc, 0.03, H['waist'])))
         pts.append(Vector((sx * w * 0.8, by + 0.02, zc - h * 0.85)))
         _tube(bm, pts, 0.007 * sc, seg=5)
+    # Cloth grain needs UVs on both pack and straps, including freshly made tube faces.
+    uv = bm.loops.layers.uv.verify()
+    for face in bm.faces:
+        for loop in face.loops:
+            x, y, z = loop.vert.co
+            loop[uv].uv = (0.5 + (x + 0.22 * (y - by)) / (3 * w),
+                           0.5 + (z - zc + 0.09 * (y - by)) / (3 * h))
     m = _flat_mat('acc_backpack', colour, rough=0.75, noise=0.1)
     o = _new_obj(name, bm, rig, [m])
     pack_z = zc - h * 1.1
