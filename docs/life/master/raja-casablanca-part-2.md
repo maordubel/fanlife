@@ -1,5 +1,24 @@
 # LIFE — THE MASTER SCRIPT · Raja Casablanca · part 2
 
+#### Bilal · `act-hall-confetti-after` · age 8–13 (2015)
+
+*With Bilal · source THE WORKER `dialogueMissions` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The workshop at 14:00 (midday), medium on Bilal for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: `act:hall-confetti:tier` is `away`
+  > **Bilal:** “Half a bag. Half a bag's snow too, if you throw it right.”
+
+- **Branch 2** — when: `act:hall-confetti:tier` is `high`
+  > **Bilal:** “That? That's snow. Tonight you won't see the floor.”
+  > *He ties the bag twice, like something that mustn't open before its time.*
+
+- **Branch 3** — when: `act:hall-confetti:tier` is `mid`
+  > **Bilal:** “Big pieces, but it'll come down. What matters is it comes down.”
+
+- **Branch 4** — when: always
+  > **Bilal:** “Mate, those aren't flakes, those are pages. Never mind. From up there it all looks the same.”
+
 #### Dad · `act-lounge-xi` · age 8–23 (2015)
 
 *With Dad · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
@@ -11229,6 +11248,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.mem.hero.doubt`: “You never liked my hero. Say it again. I want to hear you argue.”
 - `story.mem.idle.dad.radio`: “Amine, my aerial man. Nobody breathe till half-time.”
 - `story.mem.idle.dad.way-in`: “Amine. Still got your half of the ticket? Course you have.”
+- `story.mem.idle.dad.way-in.goal`: “Amine. Eight years old and you saw that goal from my shoulders. Men waited half their lives for that.”
 - `story.mem.idle.kiosk.shirt`: “Amine. The shirt still fits? Course it does.”
 - `story.mem.idle.mate.assist`: “Amine! Same pass tomorrow. I’ll say I meant it.”
 - `story.mem.idle.mate.score`: “Amine! You looked right and went left. Do it again tomorrow.”

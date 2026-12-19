@@ -4570,16 +4570,16 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 > **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
 > *The morning after. The back page is pegged up on the kiosk: “minute 86”.*
-> **Rafi:** גילי לנדאו! Did you see גילי לנדאו? I’ll be saying that name till I die.
+> **Rafi:** Gili Lanedao! Did you see Gili Lanedao? I’ll be saying that name till I die.
 
 - **Buy the paper and keep the back page** (needs 1 coins)
   - You fold it so the score is on the outside.
   - if he cannot: **Read it over somebody’s shoulder** — You read it twice over a stranger’s shoulder. He lets you. (You read the paper over a stranger’s shoulder.)
   - what stays: “The back page is yours: “minute 86”.” · -1 coins · keeps “The back page: “minute 86”” in the Box
 
-- **Sing “גילי לנדאו” down the street**
+- **Sing “Gili Lanedao” down the street**
   - The street joins in by the second line.
-  - what stays: “You sang גילי לנדאו down the street. The street sang back.” · reputation +1
+  - what stays: “You sang Gili Lanedao down the street. The street sang back.” · reputation +1
 
 - **Tell them where you were**
   - You tell it from home: the street knew before you did.
@@ -7846,6 +7846,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.mem.hero.doubt`: “You never liked my hero. Say it again. I want to hear you argue.”
 - `story.mem.idle.dad.radio`: “Pogi, my aerial man. Nobody breathe till half-time.”
 - `story.mem.idle.dad.way-in`: “Pogi. Still got your half of the ticket? Course you have.”
+- `story.mem.idle.dad.way-in.goal`: “Pogi. Eight years old and you saw that goal from my shoulders. Men waited half their lives for that.”
 - `story.mem.idle.kiosk.shirt`: “Pogi. The shirt still fits? Course it does.”
 - `story.mem.idle.mate.assist`: “Pogi! Same pass tomorrow. I’ll say I meant it.”
 - `story.mem.idle.mate.score`: “Pogi! You looked right and went left. Do it again tomorrow.”

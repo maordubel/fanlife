@@ -1,5 +1,22 @@
 # LIFE — THE MASTER SCRIPT · Atalanta · part 2
 
+#### The Stall on the Way · `gig-seeds-route-a3-hall` · age 6–7 (1984)
+
+*At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:seeds-route`
+  > *You've done this one today. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a3-hall`
+  > *Someone's already on it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *A crate on a stool, brown paper bags, and a whole street walking one way. “Stand here and shout. I'll be back.”*
+  - **Job: sell seeds to people walking to the match. — up to 1 coin · about 30 min** `do` · mini-game “The window”
+  - **Not now.** `later`
+
 #### The Box of Scarves · `gig-sell-scarves-a3-hall` · age 6–7 (1984)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
@@ -12497,6 +12514,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.mem.hero.doubt`: “You never liked my hero. Say it again. I want to hear you argue.”
 - `story.mem.idle.dad.radio`: “Paolo, my aerial man. Nobody breathe till half-time.”
 - `story.mem.idle.dad.way-in`: “Paolo. Still got your half of the ticket? Course you have.”
+- `story.mem.idle.dad.way-in.goal`: “Paolo. Eight years old and you saw that goal from my shoulders. Men waited half their lives for that.”
 - `story.mem.idle.kiosk.shirt`: “Paolo. The shirt still fits? Course it does.”
 - `story.mem.idle.mate.assist`: “Paolo! Same pass tomorrow. I’ll say I meant it.”
 - `story.mem.idle.mate.score`: “Paolo! You looked right and went left. Do it again tomorrow.”
