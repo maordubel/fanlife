@@ -83,6 +83,9 @@
 .lgBoot { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 18px; background: var(--lg-navy); z-index: 9; transition: opacity .6s; }
 .lgBoot img { inline-size: min(60vw, 260px); block-size: auto; animation: lgFade .8s both; }
 .lgBoot p { display: flex; align-items: center; gap: 10px; font-family: var(--lg-head); letter-spacing: .2em; font-size: .75rem; text-transform: uppercase; color: var(--lg-cream-dim); animation: lgBlink 1.4s infinite; }
+.lgBootLore { margin: 0; max-inline-size: min(84vw, 26rem); min-block-size: 2.8em; text-align: center; font-size: .95rem; line-height: 1.4; font-style: italic; color: var(--lg-cream-dim); animation: lgLoreIn .6s ease both; }
+@keyframes lgLoreIn { from { opacity: 0; transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { .lgBootLore { animation: none; } }
 .lgBootBar { inline-size: min(56vw, 240px); block-size: 3px; border-radius: 2px; background: color-mix(in srgb, var(--lg-cream-dim) 25%, transparent); overflow: hidden; }
 .lgBootBar i { display: block; block-size: 100%; inline-size: 100%; background: var(--lg-cream); transform-origin: left center; transition: transform .25s ease-out; }
 :global([dir="rtl"]) .lgBootBar i { transform-origin: right center; }
@@ -1615,3 +1618,7 @@
 /* the cut's dip to black (cut.ts → CUT_MS): out, the street changes behind it, back */
 .lgCut { position: fixed; inset: 0; z-index: 70; pointer-events: none; background: var(--life-scene-black); animation: lgCutDip 520ms ease-in-out both; }
 @keyframes lgCutDip { 0% { opacity: 0; } 45%, 55% { opacity: 1; } 100% { opacity: 0; } }
+
+/* the texts on the screen in Hebrew (lang.ts): each line takes its own direction from its words, so a Hebrew line reads
+   right to left and aligns to its start, while the HUD's layout (the stick under the left thumb) stays where it is */
+.lgRoot[data-dir='rtl'] :is(p, h1, h2, h3, b, span, small, strong, em, i, li, dd, dt, label, button, blockquote, figcaption, q) { unicode-bidi: plaintext; }

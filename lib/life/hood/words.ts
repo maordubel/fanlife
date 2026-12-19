@@ -5,6 +5,8 @@
  * person's first name from the club's cast, or the role's own word when the pack has no name. Same shape as
  * `lib/life/rush/words.ts`: a key table and one function, so a second language is a second table.
  */
+import {tr} from '@/lib/life/hood/lang'
+import {ENTRY_WORDS} from '@/lib/life/entry-words'
 import {CINEMA_WORDS} from './cinema/words'
 import {DRIVE_WORDS} from './drive/words'
 import {FIRST_USE_WORDS} from './firstUse'
@@ -40,7 +42,7 @@ const EN = {
   'hood.touch': 'Left thumb moves. Talk is the button by your thumb.',
   'hood.hud.job': 'Job', 'hood.hud.carrying': 'Carrying', 'hood.hud.none': 'nothing',
   'hood.hud.talk': 'Talk', 'hood.hud.use': 'Interact', 'hood.hud.sprint': 'Sprint', 'hood.hud.camera': 'Look', 'hood.hud.pause': 'Pause', 'hood.hud.map': 'Map',
-  'hood.hud.near': 'Talk to {name}', 'hood.hud.done': 'Done', 'hood.hud.go': 'Walk on', 'hood.hud.cut': 'Skip ahead', 'hood.hud.cut.label': 'Skip the walk: cut to just short of it', 'hood.cut.later': 'A few streets later.',
+  'hood.hud.near': 'Talk to {name}', 'hood.hud.done': 'Done', 'hood.hud.go': 'Walk on', 'hood.set.lang': 'Text on screen', 'hood.set.lang.en': 'English', 'hood.set.lang.he': 'עברית', 'hood.set.lang.el': 'Ελληνικά', 'hood.set.note.lang': 'The game, its films and its voices stay in English. What you read on the screen is in your language.', 'hood.hud.cut': 'Skip ahead', 'hood.hud.cut.label': 'Skip the walk: cut to just short of it', 'hood.cut.later': 'A few streets later.',
   'hood.pause.title': 'Paused', 'hood.pause.resume': 'Resume', 'hood.pause.restart': 'Back to the front door',
   'hood.err': 'This device cannot draw the street.',
   'hood.who.dad': 'Dad', 'hood.who.mate': 'Your mate', 'hood.who.kiosk': 'The kiosk', 'hood.who.neighbour': 'The neighbour', 'hood.who.amit': 'Amit', 'hood.who.efi': 'Efi', 'hood.who.holder': 'The boy at the bus stop', 'hood.who.child': 'The little one', 'hood.who.godchild': 'Your godchild', 'hood.who.mates-little-one': 'Your mate’s little one', 'hood.who.partner': 'Your other half', 'hood.who.mum': 'Mum', 'hood.who.elder': 'The old hand', 'hood.who.keren': 'Keren', 'hood.who.yonatan': 'Yonatan',
@@ -209,7 +211,7 @@ const EN = {
   'hood.brand.game': 'A FAN LIFE game', 'hood.resume.keep': 'You still have {thing}.', 'hood.resume.wait': '{who} is waiting.', 'hood.true': 'Based on a true story', 'hood.true.line': 'These things happened, to supporters we know. Retold as a game. The matches are as the archive records them.', 'hood.slate.day.night': 'Night', 'hood.slate.day.dawn': 'First light', 'hood.slate.day.morning': 'Morning', 'hood.slate.day.midday': 'Midday', 'hood.slate.day.afternoon': 'Afternoon', 'hood.slate.day.sunset': 'Sunset', 'hood.slate.day.dusk': 'Dusk', 'hood.slate.day.evening': 'Evening', 'hood.card.found': 'A sticker for the album', 'hood.card.years': '{from}–{to}', 'hood.bag.cards': 'Stickers found · {n} of {all}', 'hood.bag.cards.none': 'Stickers lie about the street. Each one is a man who wore the shirt in your years.', 'hood.bag.album': 'Open THE ALBUM', 'hood.bag.shirt': 'Home shirt · {season}',
   'hood.brand': 'LIFE by FANLIFE', 'hood.tagline': 'The city is your terrace.', 'hood.kicker.game': 'A football supporter game',
   'hood.boot': 'Opening the street', 'hood.loading': 'Opening', 'hood.boot.err': 'The street could not open on this device.',
-  'hood.title.continue': 'Continue', 'hood.title.new': 'New life', 'hood.title.settings': 'Settings', 'hood.install': 'Install LIFE', 'hood.bus.take': 'Bus to {stop}', 'hood.sight.sea': 'The sea. The whole city stops at it.', 'hood.sight.promenade': 'The promenade. Palms, the wall, the sand below.', 'hood.sight.clock': 'The clock tower. Jaffa starts here.', 'hood.sight.lycabettus': 'Lycabettus, straight ahead. The chapel white on top.', 'hood.sight.floodlights': 'Floodlights over the roofs. Nearly there.', 'hood.bus.stop': 'the next stop', 'hood.bus.off': 'Off the bus', 'hood.install.ios.title': 'Put LIFE on your Home Screen', 'hood.install.ios.share': 'Tap Share in the browser bar', 'hood.install.ios.add': 'Choose Add to Home Screen', 'hood.install.close': 'Got it', 'hood.install.banner.title': 'LIFE, full screen', 'hood.install.banner.body': 'Play from your Home Screen, no browser bars.', 'hood.install.later': 'Not now', 'hood.title.club': 'Back to the club', 'hood.title.saved': 'Saved life: {name}',
+  'hood.title.continue': 'Continue', 'hood.title.new': 'New life', 'hood.title.settings': 'Settings', 'hood.install': 'Install LIFE', 'hood.bus.take': 'Bus to {stop}', 'hood.sight.sea': 'The sea. The whole city stops at it.', 'hood.sight.promenade': 'The promenade. Palms, the wall, the sand below.', 'hood.sight.clock': 'The clock tower. Jaffa starts here.', 'hood.sight.lycabettus': 'Lycabettus, straight ahead. The chapel white on top.', 'hood.sight.floodlights': 'Floodlights over the roofs. Nearly there.', 'hood.bus.stop': 'the next stop', 'hood.bus.off': 'Off the bus', 'hood.bus.board': 'Take the bus', 'hood.bus.line': 'The line', 'hood.bus.pick': 'Where are you getting off?', 'hood.bus.here': 'You are here', 'hood.bus.best': 'Your stop', 'hood.bus.one': '1 stop', 'hood.bus.n': '{n} stops', 'hood.bus.walk': 'Walk instead', 'hood.bus.to': 'On the bus to {stop}', 'hood.bus.next': 'Getting off at', 'hood.bus.stopN': 'Stop {n}', 'hood.install.ios.title': 'Put LIFE on your Home Screen', 'hood.install.ios.share': 'Tap Share in the browser bar', 'hood.install.ios.add': 'Choose Add to Home Screen', 'hood.install.close': 'Got it', 'hood.install.banner.title': 'LIFE, full screen', 'hood.install.banner.body': 'Play from your Home Screen, no browser bars.', 'hood.install.later': 'Not now', 'hood.title.club': 'Back to the club', 'hood.title.saved': 'Saved life: {name}',
   'hood.name.kicker': 'New life', 'hood.name.title': 'What do they call you?', 'hood.name.label': 'Your name', 'hood.name.hint': 'Up to 14 letters. Dad will use it.', 'hood.name.go': 'Begin', 'hood.name.back': 'Back', 'hood.name.default': 'Kid',
   'hood.intro.1': 'Matchday morning. The street is already in colours.', 'hood.intro.2': 'Every door on it was somebody’s first match once.', 'hood.intro.3': 'Your dad is on the step. He has a small job for you.', 'hood.intro.4': 'The city is your terrace.',
   'hood.skip': 'Skip intro', 'hood.next': 'Next', 'hood.close': 'Close', 'hood.back': 'Back',
@@ -378,12 +380,12 @@ const SIGNAL_WORDS: Record<string, string> = {
   'hood.report.sending': 'Sending…', 'hood.report.sent': 'Report saved. Claude will read it.', 'hood.report.failed': 'Not saved. Try again.',
 }
 export type HoodKey = keyof typeof EN
-export const HOOD_WORDS: Record<string, string> = {...EN, ...STREET_PEOPLE_WORDS, ...castBookWords(), ...dramaWords(), ...CAST_WORDS, ...HUD_WORDS, ...MAP_WORDS, ...REVEAL_WORDS, ...CINE_WORDS, ...CINEMA_WORDS, ...DRIVE_WORDS, ...GUIDE_WORDS, ...CITY_WORDS, ...VENUE_WORDS, ...FIRST_USE_WORDS, ...PLAYER_GUIDE_WORDS, ...SIGNAL_WORDS}
+export const HOOD_WORDS: Record<string, string> = {...EN, ...ENTRY_WORDS.en, ...STREET_PEOPLE_WORDS, ...castBookWords(), ...dramaWords(), ...CAST_WORDS, ...HUD_WORDS, ...MAP_WORDS, ...REVEAL_WORDS, ...CINE_WORDS, ...CINEMA_WORDS, ...DRIVE_WORDS, ...GUIDE_WORDS, ...CITY_WORDS, ...VENUE_WORDS, ...FIRST_USE_WORDS, ...PLAYER_GUIDE_WORDS, ...SIGNAL_WORDS}
 
 /** words that arrive later (THE WORKER's conversations, loaded on its club only: story/drama/worker.ts) */
 export const addHoodWords = (w: Record<string, string>): void => { Object.assign(HOOD_WORDS, w) }
 
 export function hoodWord(key: HoodKey | string, vars: Record<string, string> = {}): string {
-  const s = HOOD_WORDS[key] ?? key
+  const s = tr(key) ?? HOOD_WORDS[key] ?? key
   return s.replace(/\{(\w+)\}/g, (_, k: string) => vars[k] ?? `{${k}}`)
 }

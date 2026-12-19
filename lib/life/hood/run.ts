@@ -124,6 +124,13 @@ export function acceptJob(run: HoodRun, id?: string, as?: HoodJob): HoodEvent[] 
   } else if (run.job !== 'idle') return []
   const j = jobOf(run)
   run.job = 'active'; run.board[j.id] = 'active'; run.sim.step = j.from
+  // (owner, 19.12.2026: "no second approach to the same person to start a mission") a way whose first step is a word with
+  // the giver he is standing beside is said now, as part of saying yes: the job opens on its second step
+  const s0 = run.level.steps[j.from], g = h.people.find(p => p.id === j.giver)
+  if (s0?.kind === 'talk' && g && j.steps > 1 && Math.hypot(s0.x - g.x, s0.z - g.z) < 0.5 && Math.hypot(run.sim.x - g.x, run.sim.z - g.z) < Math.max(s0.r, 2.5) * 2) {
+    run.sim.step = j.from + 1
+    return [{k: 'job', state: 'start', id: j.id}, ...(s0.say ? [{k: 'say' as const, who: g.id, key: s0.say}] : []), {k: 'step', next: run.sim.step}]
+  }
   return [{k: 'job', state: 'start', id: j.id}, {k: 'step', next: run.sim.step}]
 }
 
