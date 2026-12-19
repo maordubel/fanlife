@@ -1,44 +1,5 @@
 # LIFE — THE MASTER SCRIPT · AEK Athens · part 2
 
-### 13 February 2016 · derby · AEK Athens 1-0 Olympiacos
-
-- **Source:** AEK Athens 1-0 Olympiacos — AEKdata (AEKdata, https://aekdata.gr/agonas/2584-aek-olympiakos-1-0)
-- **YouTube (the match):** no recorded link of this match.
-- **Our film about the club (not about this night):** https://www.youtube.com/watch?v=AWzmhu7R3hE — “54 Years Without a Win: Real Madrid in Athens | Before AEK v Real Madrid” (recorded in `scripts/football-stories/channel/real-madrid-athens/upload-meta.json`)
-
-#### The build-up · the derby · age 46 · night
-
-> **HOOK (countdown):** *The street has been counting all week. Three. Two…*
-> *All week the street talks about one thing: the derby against Olympiacos.*
-> *Nobody to ring. It doesn’t matter. A night like this, you go anyway.*
-> *13 February 2016. The kind of night people talk about for years.*
-
-- **Pay in, and take one photo of the night** — mini-game: `one-exposure` (needs 3 coins)
-  - Your door. Then the corner, scarves already out. Then the kiosk, the paper under your arm. Then the gate, the steps, the stand.
-  - One frame left on the roll. You wait for the moment.
-  - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
-  - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for the derby.” · the life remembers `gn-watch` = aek-athens-t-dh-4a7e331fda33 · the life remembers `gn-day:aek-athens-t-dh-4a7e331fda33` = 1:1 · the life remembers `gn-age:aek-athens-t-dh-4a7e331fda33` = 46 · the life remembers `gn-with:aek-athens-t-dh-4a7e331fda33` = alone · the life remembers `gn-in:aek-athens-t-dh-4a7e331fda33` = one-exposure · -3 coins · keeps “Your ticket stub: AEK Athens 1-0 Olympiacos” in the Box
-
-- **Run for the last bus** — mini-game: `last-bus` (needs 1 coins)
-  - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
-  - The last bus, standing room only, scarves out of every window.
-  - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
-  - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = aek-athens-t-dh-4a7e331fda33 · the life remembers `gn-day:aek-athens-t-dh-4a7e331fda33` = 1:1 · the life remembers `gn-age:aek-athens-t-dh-4a7e331fda33` = 46 · the life remembers `gn-with:aek-athens-t-dh-4a7e331fda33` = alone · -1 coins
-
-- **Stay in with the radio** — mini-game: `radio-dial`
-  - Your kitchen. The radio, the dial, the door left open to the street.
-  - The dial between two stations until the voice comes clear.
-  - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
-  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = aek-athens-t-dh-4a7e331fda33 · the life remembers `gn-day:aek-athens-t-dh-4a7e331fda33` = 1:1 · the life remembers `gn-age:aek-athens-t-dh-4a7e331fda33` = 46 · the life remembers `gn-with:aek-athens-t-dh-4a7e331fda33` = alone
-
-- **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
-  - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
-  - A hundred others without tickets, reading the game off the roar.
-  - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
-  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = aek-athens-t-dh-4a7e331fda33 · the life remembers `gn-day:aek-athens-t-dh-4a7e331fda33` = 1:1 · the life remembers `gn-age:aek-athens-t-dh-4a7e331fda33` = 46 · the life remembers `gn-with:aek-athens-t-dh-4a7e331fda33` = alone
-
 #### The morning after · the derby · age 46 · morning
 
 > **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
@@ -14288,6 +14249,127 @@ Every remaining English line the story prints on this club, by family, with its 
 
 - `story.act.again`: “Again”
 - `story.act.carry-on`: “Carry on”
+- `story.act.cue.belongs`: “Tap where it belongs”
+- `story.act.cue.bus-cab`: “Seat fans and pay the driver”
+- `story.act.cue.bus-rival`: “Swipe up for the bus or wait”
+- `story.act.cue.carry-left`: “Slide left under the crates”
+- `story.act.cue.carry-level`: “Hold to walk · keep it level”
+- `story.act.cue.carry-right`: “Slide right under the crates”
+- `story.act.cue.clap`: “Clap”
+- `story.act.cue.coins`: “Tap real coins · [paid] / [price] on the sill”
+- `story.act.cue.combo-finish`: “finish”
+- `story.act.cue.combo-now`: “Now · [move]”
+- `story.act.cue.combo-pass`: “pass left ←”
+- `story.act.cue.combo-ready`: “Ready · [move]”
+- `story.act.cue.combo-return`: “return ↑”
+- `story.act.cue.combo-shoot`: “shoot right →”
+- `story.act.cue.crate-cans`: “Cans →”
+- `story.act.cue.crate-glass`: “← Glass”
+- `story.act.cue.crate-pile`: “Choose a pay pile”
+- `story.act.cue.crate-split`: “Split the wages across three piles”
+- `story.act.cue.crate-stack`: “Stack gently before the next beat”
+- `story.act.cue.crest-place`: “Tap the shirt to place the crest”
+- `story.act.cue.crest-rack`: “Pick 16 shirts”
+- `story.act.cue.crest-radio`: “Tap to silence the radio”
+- `story.act.cue.cuff`: “Short swipes up · [n] rolls”
+- `story.act.cue.desk`: “Sort the evidence”
+- `story.act.cue.desk-spoken`: “Spoken →”
+- `story.act.cue.desk-written`: “← Written”
+- `story.act.cue.dial`: “Dial   [n]”
+- `story.act.cue.drawer-now`: “Pull down now ↓”
+- `story.act.cue.drawer-wait`: “Wait for the pulse”
+- `story.act.cue.drum-left`: “Left”
+- `story.act.cue.drum-listen`: “Listen to the crowd”
+- `story.act.cue.drum-middle`: “Middle”
+- `story.act.cue.drum-right`: “Right”
+- `story.act.cue.drum-switch`: “[row] · swipe to switch”
+- `story.act.cue.drum-tap`: “[row] · tap now”
+- `story.act.cue.echo-listen`: “Listen · watch the rhythm”
+- `story.act.cue.echo-now`: “Clap now!”
+- `story.act.cue.echo-ready`: “Get ready for the next call”
+- `story.act.cue.echo-turn`: “Your turn · follow the ring”
+- `story.act.cue.fare`: “Paid [paid] of 2 · doors in [s] s”
+- `story.act.cue.football-ball`: “Ball [n] of [of] · aim where he is going”
+- `story.act.cue.football-last`: “Next goal wins · [n] in”
+- `story.act.cue.football-watch`: “Watch the ball”
+- `story.act.cue.give-hold`: “Hold still to give it away”
+- `story.act.cue.hunt-knot`: “Hold the lens over the knot”
+- `story.act.cue.hunt-pick`: “Tap the matching shirt”
+- `story.act.cue.kick-build`: “Build power…”
+- `story.act.cue.kick-goal`: “Aim beside the keeper”
+- `story.act.cue.kick-hard`: “Too hard · wait for the band”
+- `story.act.cue.kick-hold`: “Hold Power · release in the band”
+- `story.act.cue.kick-pass`: “Flick ahead of the runner”
+- `story.act.cue.kick-release`: “Release now!”
+- `story.act.cue.kick-target`: “Tap a target or flick up at it”
+- `story.act.cue.kick-watch`: “Watch the ball”
+- `story.act.cue.kit-pile`: “Tap the destination pile”
+- `story.act.cue.kit-shirts`: “Inspect the shirts · pick one”
+- `story.act.cue.kit-wages`: “Pick a payment, then a pile”
+- `story.act.cue.ledger-answered`: “← Answered”
+- `story.act.cue.ledger-confirm`: “Tap to confirm tomorrow”
+- `story.act.cue.ledger-open`: “Open →”
+- `story.act.cue.ledger-sort`: “Sort each objection”
+- `story.act.cue.mic-board`: “Tap when you see [n]”
+- `story.act.cue.mic-pull`: “Swipe down to take it back”
+- `story.act.cue.note-keep`: “Keep holding…”
+- `story.act.cue.note-last`: “Last note”
+- `story.act.cue.note-press`: “Press now”
+- `story.act.cue.note-release`: “Release now”
+- `story.act.cue.note-wait`: “Wait for the line”
+- `story.act.cue.pace-call`: “Tap the phone to call”
+- `story.act.cue.pace-follow`: “Follow Dad’s footsteps”
+- `story.act.cue.pace-now`: “Step now”
+- `story.act.cue.pace-phone`: “Swipe up to get the phone”
+- `story.act.cue.pace-step`: “Step”
+- `story.act.cue.packet-reveal`: “Tap to reveal · ← double / new →”
+- `story.act.cue.packet-seam`: “Slowly slide along the seam →”
+- `story.act.cue.photo-eyes`: “Check their eyes before shooting”
+- `story.act.cue.photo-in`: “[n] in frame · slide up to widen”
+- `story.act.cue.photo-shoot`: “Shoot”
+- `story.act.cue.photo-wider`: “Wider”
+- `story.act.cue.pocket`: “Keys · 2 tickets · card · token”
+- `story.act.cue.pull`: “Pull ↓”
+- `story.act.cue.radio-clear`: “Clear signal · keep holding”
+- `story.act.cue.radio-close`: “Very close · fine-tune with − or +”
+- `story.act.cue.radio-left`: “← Slide the dial to the left”
+- `story.act.cue.radio-right`: “Slide the dial to the right →”
+- `story.act.cue.raid-hold`: “Hold to move · avoid the beam”
+- `story.act.cue.raid-release`: “Release · wait for darkness”
+- `story.act.cue.rail-look`: “Remember the rail…”
+- `story.act.cue.rail-turn`: “Turn a shirt”
+- `story.act.cue.rail-twin`: “Now find its twin”
+- `story.act.cue.rebuild-look`: “Remember these positions”
+- `story.act.cue.rebuild-pick`: “Pick a piece to put it back”
+- `story.act.cue.rebuild-spot`: “Tap the remembered spot”
+- `story.act.cue.rebuild-toast`: “Tap to clink or swipe down to go”
+- `story.act.cue.recall-look`: “Remember the symbols”
+- `story.act.cue.recall-match`: “Match a card to its old place”
+- `story.act.cue.recall-place`: “Tap the place you remember”
+- `story.act.cue.rope-now`: “Pull now ↓”
+- `story.act.cue.rope-ring`: “Follow the ring”
+- `story.act.cue.run`: “Tap to sprint · dodge or jump”
+- `story.act.cue.run-jump`: “Jump”
+- `story.act.cue.run-run`: “Run”
+- `story.act.cue.scarf-circle`: “Draw a circle around the knot”
+- `story.act.cue.scarf-kid`: “Loop the kid’s scarf”
+- `story.act.cue.scarf-pull`: “Pull down to tie it ↓”
+- `story.act.cue.sight-other`: “Tap another fan to swap”
+- `story.act.cue.sight-swap`: “Swap fans · shortest in front”
+- `story.act.cue.swap-check`: “Check the back · ← return / take →”
+- `story.act.cue.swap-paste`: “Straighten the sticker, then release”
+- `story.act.cue.tifo`: “Copy the plan · [n] left”
+- `story.act.cue.tray`: “Choose the matching tray”
+- `story.act.cue.tray-centre`: “Centre”
+- `story.act.cue.tray-left`: “Left”
+- `story.act.cue.tray-right`: “Right”
+- `story.act.cue.trial-fifty`: “Tap as the ball crosses the band”
+- `story.act.cue.trial-left`: “Cut left ←”
+- `story.act.cue.trial-right`: “Cut right →”
+- `story.act.cue.trial-sign`: “Trace the signature line”
+- `story.act.cue.trial-tackle`: “Tap when the ball is loose”
+- `story.act.cue.zine-again`: “Tap the same line again to cut”
+- `story.act.cue.zine-cut`: “Cut [n] · keep the source”
 - `story.act.done`: “Done”
 - `story.act.drawer.thing.badge`: “a little enamel badge”
 - `story.act.drawer.thing.pennant`: “a faded pennant”
@@ -14303,16 +14385,42 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.react.scrappy.0`: “[who]: “Rough, but it’s done.””
 - `story.act.react.scrappy.1`: “[who]: “We got there. Just about.””
 - `story.act.react.scrappy.2`: “[who]: “Not pretty. Nobody saw.””
+- `story.act.set.bus`: “At the bus stop”
+- `story.act.set.cafe`: “At the café”
+- `story.act.set.corner`: “At the corner”
+- `story.act.set.flat`: “In his flat”
+- `story.act.set.ground`: “On the terrace”
+- `story.act.set.hall`: “In the hall”
+- `story.act.set.home`: “At home”
+- `story.act.set.kiosk`: “At the kiosk”
+- `story.act.set.office`: “At the office”
+- `story.act.set.pitch`: “On the pitch”
+- `story.act.set.school`: “At school”
+- `story.act.set.shop`: “In the shop”
+- `story.act.set.street`: “In the street”
+- `story.act.set.workshop`: “In the workshop”
+- `story.act.shell.assist`: “Assist”
+- `story.act.shell.assist-aria`: “Assist · [what]”
 - `story.act.shell.count`: “[n] of [of]”
 - `story.act.shell.go`: “Go”
+- `story.act.shell.help-aria`: “Pause and show how to play”
+- `story.act.shell.how`: “How to play”
 - `story.act.shell.kicker`: “Your hands”
+- `story.act.shell.paused`: “Paused · how to play”
 - `story.act.shell.play`: “Play”
+- `story.act.shell.poster`: “Matchday · memories”
 - `story.act.shell.progress`: “[n]% there”
+- `story.act.shell.resume`: “Resume”
 - `story.act.shell.retry`: “Retry”
+- `story.act.shell.save`: “Save the moment”
+- `story.act.shell.save-again`: “Try saving again”
+- `story.act.shell.saved`: “Save again”
+- `story.act.shell.saving`: “Preparing…”
 - `story.act.shell.secs`: “[n] seconds left”
 - `story.act.shell.stars`: “[n] of 3 stars”
 - `story.act.shell.streak`: “×[n]”
 - `story.act.shell.watch`: “Watch”
+- `story.act.shell.where`: “Where”
 - `story.act.story.clean`: “The story keeps it the way you did it.”
 - `story.act.story.missed`: “It slipped. The story goes on without it.”
 - `story.act.story.scrappy`: “It happened. The story remembers it rough at the edges.”

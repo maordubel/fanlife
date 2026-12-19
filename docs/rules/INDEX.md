@@ -108,6 +108,7 @@ Adding a rule: write `docs/rules/<next number>.md` and add one line here under i
 - [life-admin-desk](life-admin-desk.md) · LIFE is run from one admin desk (play, mission jump, reports, city maps, secrets); the owner's Report button saves the picture, his marked spot and the story's moment for Claude to read at every round's start (18.12.2026)
 - [life-city-method](life-city-method.md) · The Tel Aviv/Athens city method is how every club will be played; other clubs' maps are made after both pilots are final (18.12.2026)
 - [life-full-city](life-full-city.md) · The map and the street's surroundings show the whole real city (Overture/OSM/TLV GIS) even where it is not played; no invented filler; its own file per club, quieter than the district, never waited for (19.12.2026)
+- [life-real-scans-cc-by](life-real-scans-cc-by.md) · Real photogrammetry/laser scans of Tel Aviv and Athens places may be CC BY 4.0, credited on /credits, the import register and provenance; never NC/ND/SA/unknown/not downloadable; Old Jaffa (arrival.space) only with the creator's permission as the owner stated it (19.12.2026)
 - [life-hpt-abroad-dream](life-hpt-abroad-dream.md) · Hapoel Petah Tikva: roma-two-things stays a dream talk; radio semi-final, cup, then Feyenoord with the boy at home (18.12.2026)
 - [life-basketball-clubs](life-basketball-clubs.md) · AEK, Partizan and Fenerbahçe each get a basketball road from verified nights, after the truth round (18.12.2026)
 

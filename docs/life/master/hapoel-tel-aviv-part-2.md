@@ -1,54 +1,5 @@
 # LIFE — THE MASTER SCRIPT · Hapoel Tel Aviv · part 2
 
-### Age 40–48 (2018) · When you don’t agree `lina-disagree`
-
-*Conversation · with Lina (the organiser between cities) · The club office · played once; a person offers at most one a week*
-
-*Source: GOLD-02:lina, GX-ARC:payoff, the-worker:lib/life/content/screenplay/scenes.json#I04*
-
-**Open when:** after the conversation “Whose name on the banner”.
-
-**Direction**
-
-- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A conversation that leaves something behind.
-- **Who wants what:** Lina: For people to tell their story in the language they feel at home in.
-- **What changes:** You disagreed and stayed friends. · A pause, not a break. · The visit, without pretending.
-- **Playable action:** He chooses: Explain, and ask what she heard / Stop for now; talk when you can listen / Talk about the visit you planned instead
-- **Establishing shot:** Wide on The club office (on Hazak), midday, 14:00, 2018. Slate: on Hazak · midday · 14:00 · 2018.
-- **Blocking:** Lina at The club office: Repeats a person’s name after meeting them; he comes in from the street side; nobody walks him there.
-- **Camera plan:** Wide: The club office (on Hazak) at 14:00. Medium: Lina and him, a two-shot at the hook. Close: on the turning point (“I read what you wrote and I didn’t understand what you meant. So I’m…”), and on every line the script marks close. Hold on Lina after each choice: the reply is the payoff, the face before the words.
-- **Important prop:** none in his hands: the faces carry it
-- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
-- **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
-- **Outcome reaction:** Explain, and ask what she heard → Lina: “I still don’t agree with all of it.” · Stop for now; talk when you can listen → Lina: “Fine. We won’t solve this by force.” · Talk about the visit you planned instead → Lina: “Without pretending it’s all solved.”
-- **Handoff back to gameplay:** Control returns in the street at The club office; the next person with something for him is marked.
-- **Contract (§4):** hook “I read what you wrote and I didn’t understand what you meant. So I’m ringing you, not eve…” · need: Lina wants: For people to tell their story in the language they feel at home in. · collision “I read what you wrote and I didn’t understand what you meant. So I’m ringing you, not eve…” · approaches: 3 answers · play: the conversation · complication: Explain, and ask what she heard / Stop for now; talk when you can listen / Talk about the visit you planned instead · payoff “I still don’t agree with all of it.” · aftermath: You disagreed and stayed friends. · A pause, not a break. · The visit, without pretending.
-
-**The scene, word for word**
-
-> **HOOK (two-ways):** *This ends one of two ways. “You disagreed and stayed friends.” Or “The visit, without pretending.”*
-
-> **Lina:** *(close)* “I read what you wrote and I didn’t understand what you meant. So I’m ringing you, not everyone commenting there.”
-
-**What he can do (3 choices; walking away is always open and loses nothing)**
-
-- **Explain, and ask what she heard** `explain` — only when after the conversation “Whose name on the banner”
-  > **Lina:** “I still don’t agree with all of it.”
-  > **Pogi:** “Nor do I. But now I understand you.”
-  - **What stays:** “You disagreed and stayed friends.” · later he is greeted: “She rings you first, always.”
-  - **Effects:** fondness +2 · trust +3
-
-- **Stop for now; talk when you can listen** `pause`
-  > **Lina:** “Fine. We won’t solve this by force.”
-  - **What stays:** “A pause, not a break.” · later he is greeted: “She waits for you to ring.”
-  - **Effects:** fondness +1 · trust +2
-
-- **Talk about the visit you planned instead** `visit`
-  > **Lina:** “Without pretending it’s all solved.”
-  - **What stays:** “The visit, without pretending.” · later he is greeted: “She sends you the dates.”
-  - **Effects:** fondness +1 · trust +1
-
 ### Age 40–48 (2018) · A clear return date `alex-date`
 
 *Conversation · with Alex (the colleague abroad) · The shop floor · played once; a person offers at most one a week*
@@ -490,7 +441,7 @@
 
 2. **Start a regular get-together** `meet`
    1. Go to School (Tel Nordau School on Shalom Aleichem) — objective: “To the school gate”
-      - **Mini-game opens here:** “The real one” (`spot-the-shirt`) — Find the real shirt. How: Drag the loupe over each shirt. Keep your eye on it when he shuffles. Tap the real one. Scene: Three shirts on a rail and a reference card.
+      - **Mini-game opens here:** “The swap” (`sticker-triangle`) — Check every back before you swap. How: Choose what to offer, then inspect what you’ll get back. Swipe a sticker to turn it. Drag right to take it, left to hand it back. Then line up the last one and let go. Scene: Stickers on a low wall, an album open.
    2. Talk to Batya (Home): Batya: “Same time every week? I’ll bring the chairs.”
    - **What this way changes:** the life remembers `script:F24:day` = meeting · Batya +1 (bond)
 
@@ -1358,8 +1309,8 @@
 
 3. **Ring them when you lose them** `ring-them`
    1. Fetch phonecard at Kiosk corner — objective: “Get a phonecard”
-      - **Mini-game opens here:** “The encore” (`encore-beat`) — Press on the line. How: Press when the note reaches the line, let go when it ends. Scene: A small stage, a band on its last song, the count in the drummer’s hand..
    2. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
+      - **Mini-game opens here:** “The encore” (`encore-beat`) — Press on the line. How: Press when the note reaches the line, let go when it ends. Scene: A small stage, a band on its last song, the count in the drummer’s hand..
    3. Talk to Ofir (The corner): Ofir: “I’m not missing this.” He’s still in his work boots, running to catch you.”
    - **What this way changes:** The little one +1 (bond)
 
@@ -1538,7 +1489,7 @@
 
 2. **Cut confetti** `confetti`
    1. Fetch 2 × paper at Kiosk corner — objective: “Take the papers”
-      - **Mini-game opens here:** “Make it fit” (`fanzine-deadline`) — Fit the column, keep the source. How: Swipe lines out until it fits. Keep the source line. Late lines keep coming. Scene: A column of lines, a box to fit, one marked source line.
+      - **Mini-game opens here:** “The loupe” (`programme-hunt`) — Find the odd seam. How: Drag the loupe and rest it on what looks wrong. Then tap the kit that matches. Scene: Old prints and a glass loupe on a table.
    2. Fetch scissors at Home — objective: “Find the scissors”
    - **What this way changes:** reputation +1
 
@@ -1951,7 +1902,7 @@
 
 2. **Buy the last paper** `the-last-paper`
    1. Fetch paper at Kiosk corner — objective: “Take the papers”
-      - **Mini-game opens here:** “The pull” (`print-room`) — Pull the print clean. How: Hold the squeegee and pull it down the screen, steady and level. Scene: A screen with the design, a squeegee with two handles.
+      - **Mini-game opens here:** “The loupe” (`programme-hunt`) — Find the odd seam. How: Drag the loupe and rest it on what looks wrong. Then tap the kit that matches. Scene: Old prints and a glass loupe on a table.
    - **What this way changes:** Rafi +1 (bond)
 
 **The one last step every way ends on:** Talk to Rafi (Kiosk corner): Rafi: “Back page first. I know. I always knew.”
@@ -2486,8 +2437,8 @@
 
 3. **Say not this time** `not`
    1. Go to Home (on Shalom Aleichem) — objective: “Back to the front door”
-      - **Mini-game opens here:** “The encore” (`encore-beat`) — Press on the line. How: Press when the note reaches the line, let go when it ends. Scene: A small stage, a band on its last song, the count in the drummer’s hand..
    2. Talk to Batya (Home): Batya: “Not tonight? Fair. It’ll ask again.”
+      - **Mini-game opens here:** “The encore” (`encore-beat`) — Press on the line. How: Press when the note reaches the line, let go when it ends. Scene: A small stage, a band on its last song, the count in the drummer’s hand..
    - **What this way changes:** the life remembers `script:F26:answer` = declined
 
 **The turn (told as it happens, after his first step)**
@@ -7410,6 +7361,127 @@ Every remaining English line the story prints on this club, by family, with its 
 
 - `story.act.again`: “Again”
 - `story.act.carry-on`: “Carry on”
+- `story.act.cue.belongs`: “Tap where it belongs”
+- `story.act.cue.bus-cab`: “Seat fans and pay the driver”
+- `story.act.cue.bus-rival`: “Swipe up for the bus or wait”
+- `story.act.cue.carry-left`: “Slide left under the crates”
+- `story.act.cue.carry-level`: “Hold to walk · keep it level”
+- `story.act.cue.carry-right`: “Slide right under the crates”
+- `story.act.cue.clap`: “Clap”
+- `story.act.cue.coins`: “Tap real coins · [paid] / [price] on the sill”
+- `story.act.cue.combo-finish`: “finish”
+- `story.act.cue.combo-now`: “Now · [move]”
+- `story.act.cue.combo-pass`: “pass left ←”
+- `story.act.cue.combo-ready`: “Ready · [move]”
+- `story.act.cue.combo-return`: “return ↑”
+- `story.act.cue.combo-shoot`: “shoot right →”
+- `story.act.cue.crate-cans`: “Cans →”
+- `story.act.cue.crate-glass`: “← Glass”
+- `story.act.cue.crate-pile`: “Choose a pay pile”
+- `story.act.cue.crate-split`: “Split the wages across three piles”
+- `story.act.cue.crate-stack`: “Stack gently before the next beat”
+- `story.act.cue.crest-place`: “Tap the shirt to place the crest”
+- `story.act.cue.crest-rack`: “Pick 16 shirts”
+- `story.act.cue.crest-radio`: “Tap to silence the radio”
+- `story.act.cue.cuff`: “Short swipes up · [n] rolls”
+- `story.act.cue.desk`: “Sort the evidence”
+- `story.act.cue.desk-spoken`: “Spoken →”
+- `story.act.cue.desk-written`: “← Written”
+- `story.act.cue.dial`: “Dial   [n]”
+- `story.act.cue.drawer-now`: “Pull down now ↓”
+- `story.act.cue.drawer-wait`: “Wait for the pulse”
+- `story.act.cue.drum-left`: “Left”
+- `story.act.cue.drum-listen`: “Listen to the crowd”
+- `story.act.cue.drum-middle`: “Middle”
+- `story.act.cue.drum-right`: “Right”
+- `story.act.cue.drum-switch`: “[row] · swipe to switch”
+- `story.act.cue.drum-tap`: “[row] · tap now”
+- `story.act.cue.echo-listen`: “Listen · watch the rhythm”
+- `story.act.cue.echo-now`: “Clap now!”
+- `story.act.cue.echo-ready`: “Get ready for the next call”
+- `story.act.cue.echo-turn`: “Your turn · follow the ring”
+- `story.act.cue.fare`: “Paid [paid] of 2 · doors in [s] s”
+- `story.act.cue.football-ball`: “Ball [n] of [of] · aim where he is going”
+- `story.act.cue.football-last`: “Next goal wins · [n] in”
+- `story.act.cue.football-watch`: “Watch the ball”
+- `story.act.cue.give-hold`: “Hold still to give it away”
+- `story.act.cue.hunt-knot`: “Hold the lens over the knot”
+- `story.act.cue.hunt-pick`: “Tap the matching shirt”
+- `story.act.cue.kick-build`: “Build power…”
+- `story.act.cue.kick-goal`: “Aim beside the keeper”
+- `story.act.cue.kick-hard`: “Too hard · wait for the band”
+- `story.act.cue.kick-hold`: “Hold Power · release in the band”
+- `story.act.cue.kick-pass`: “Flick ahead of the runner”
+- `story.act.cue.kick-release`: “Release now!”
+- `story.act.cue.kick-target`: “Tap a target or flick up at it”
+- `story.act.cue.kick-watch`: “Watch the ball”
+- `story.act.cue.kit-pile`: “Tap the destination pile”
+- `story.act.cue.kit-shirts`: “Inspect the shirts · pick one”
+- `story.act.cue.kit-wages`: “Pick a payment, then a pile”
+- `story.act.cue.ledger-answered`: “← Answered”
+- `story.act.cue.ledger-confirm`: “Tap to confirm tomorrow”
+- `story.act.cue.ledger-open`: “Open →”
+- `story.act.cue.ledger-sort`: “Sort each objection”
+- `story.act.cue.mic-board`: “Tap when you see [n]”
+- `story.act.cue.mic-pull`: “Swipe down to take it back”
+- `story.act.cue.note-keep`: “Keep holding…”
+- `story.act.cue.note-last`: “Last note”
+- `story.act.cue.note-press`: “Press now”
+- `story.act.cue.note-release`: “Release now”
+- `story.act.cue.note-wait`: “Wait for the line”
+- `story.act.cue.pace-call`: “Tap the phone to call”
+- `story.act.cue.pace-follow`: “Follow Dad’s footsteps”
+- `story.act.cue.pace-now`: “Step now”
+- `story.act.cue.pace-phone`: “Swipe up to get the phone”
+- `story.act.cue.pace-step`: “Step”
+- `story.act.cue.packet-reveal`: “Tap to reveal · ← double / new →”
+- `story.act.cue.packet-seam`: “Slowly slide along the seam →”
+- `story.act.cue.photo-eyes`: “Check their eyes before shooting”
+- `story.act.cue.photo-in`: “[n] in frame · slide up to widen”
+- `story.act.cue.photo-shoot`: “Shoot”
+- `story.act.cue.photo-wider`: “Wider”
+- `story.act.cue.pocket`: “Keys · 2 tickets · card · token”
+- `story.act.cue.pull`: “Pull ↓”
+- `story.act.cue.radio-clear`: “Clear signal · keep holding”
+- `story.act.cue.radio-close`: “Very close · fine-tune with − or +”
+- `story.act.cue.radio-left`: “← Slide the dial to the left”
+- `story.act.cue.radio-right`: “Slide the dial to the right →”
+- `story.act.cue.raid-hold`: “Hold to move · avoid the beam”
+- `story.act.cue.raid-release`: “Release · wait for darkness”
+- `story.act.cue.rail-look`: “Remember the rail…”
+- `story.act.cue.rail-turn`: “Turn a shirt”
+- `story.act.cue.rail-twin`: “Now find its twin”
+- `story.act.cue.rebuild-look`: “Remember these positions”
+- `story.act.cue.rebuild-pick`: “Pick a piece to put it back”
+- `story.act.cue.rebuild-spot`: “Tap the remembered spot”
+- `story.act.cue.rebuild-toast`: “Tap to clink or swipe down to go”
+- `story.act.cue.recall-look`: “Remember the symbols”
+- `story.act.cue.recall-match`: “Match a card to its old place”
+- `story.act.cue.recall-place`: “Tap the place you remember”
+- `story.act.cue.rope-now`: “Pull now ↓”
+- `story.act.cue.rope-ring`: “Follow the ring”
+- `story.act.cue.run`: “Tap to sprint · dodge or jump”
+- `story.act.cue.run-jump`: “Jump”
+- `story.act.cue.run-run`: “Run”
+- `story.act.cue.scarf-circle`: “Draw a circle around the knot”
+- `story.act.cue.scarf-kid`: “Loop the kid’s scarf”
+- `story.act.cue.scarf-pull`: “Pull down to tie it ↓”
+- `story.act.cue.sight-other`: “Tap another fan to swap”
+- `story.act.cue.sight-swap`: “Swap fans · shortest in front”
+- `story.act.cue.swap-check`: “Check the back · ← return / take →”
+- `story.act.cue.swap-paste`: “Straighten the sticker, then release”
+- `story.act.cue.tifo`: “Copy the plan · [n] left”
+- `story.act.cue.tray`: “Choose the matching tray”
+- `story.act.cue.tray-centre`: “Centre”
+- `story.act.cue.tray-left`: “Left”
+- `story.act.cue.tray-right`: “Right”
+- `story.act.cue.trial-fifty`: “Tap as the ball crosses the band”
+- `story.act.cue.trial-left`: “Cut left ←”
+- `story.act.cue.trial-right`: “Cut right →”
+- `story.act.cue.trial-sign`: “Trace the signature line”
+- `story.act.cue.trial-tackle`: “Tap when the ball is loose”
+- `story.act.cue.zine-again`: “Tap the same line again to cut”
+- `story.act.cue.zine-cut`: “Cut [n] · keep the source”
 - `story.act.done`: “Done”
 - `story.act.drawer.thing.badge`: “a little enamel badge”
 - `story.act.drawer.thing.pennant`: “a faded pennant”
@@ -7425,16 +7497,42 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.react.scrappy.0`: “[who]: “Rough, but it’s done.””
 - `story.act.react.scrappy.1`: “[who]: “We got there. Just about.””
 - `story.act.react.scrappy.2`: “[who]: “Not pretty. Nobody saw.””
+- `story.act.set.bus`: “At the bus stop”
+- `story.act.set.cafe`: “At the café”
+- `story.act.set.corner`: “At the corner”
+- `story.act.set.flat`: “In his flat”
+- `story.act.set.ground`: “On the terrace”
+- `story.act.set.hall`: “In the hall”
+- `story.act.set.home`: “At home”
+- `story.act.set.kiosk`: “At the kiosk”
+- `story.act.set.office`: “At the office”
+- `story.act.set.pitch`: “On the pitch”
+- `story.act.set.school`: “At school”
+- `story.act.set.shop`: “In the shop”
+- `story.act.set.street`: “In the street”
+- `story.act.set.workshop`: “In the workshop”
+- `story.act.shell.assist`: “Assist”
+- `story.act.shell.assist-aria`: “Assist · [what]”
 - `story.act.shell.count`: “[n] of [of]”
 - `story.act.shell.go`: “Go”
+- `story.act.shell.help-aria`: “Pause and show how to play”
+- `story.act.shell.how`: “How to play”
 - `story.act.shell.kicker`: “Your hands”
+- `story.act.shell.paused`: “Paused · how to play”
 - `story.act.shell.play`: “Play”
+- `story.act.shell.poster`: “Matchday · memories”
 - `story.act.shell.progress`: “[n]% there”
+- `story.act.shell.resume`: “Resume”
 - `story.act.shell.retry`: “Retry”
+- `story.act.shell.save`: “Save the moment”
+- `story.act.shell.save-again`: “Try saving again”
+- `story.act.shell.saved`: “Save again”
+- `story.act.shell.saving`: “Preparing…”
 - `story.act.shell.secs`: “[n] seconds left”
 - `story.act.shell.stars`: “[n] of 3 stars”
 - `story.act.shell.streak`: “×[n]”
 - `story.act.shell.watch`: “Watch”
+- `story.act.shell.where`: “Where”
 - `story.act.story.clean`: “The story keeps it the way you did it.”
 - `story.act.story.missed`: “It slipped. The story goes on without it.”
 - `story.act.story.scrappy`: “It happened. The story remembers it rough at the edges.”

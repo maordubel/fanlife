@@ -8,6 +8,7 @@
  */
 import {useCallback, useEffect, useImperativeHandle, useRef, useState, forwardRef} from 'react'
 import css from './cinema.module.css'
+import {voicePlay, voiceStop} from '../voicePipe'
 import {CUT_CUE, cutMs, reelReady, reelSrc, REEL_MANIFEST, REEL_SKIP_AFTER_MS, VOICE_MANIFEST, voiceUrl, type CinemaCut, type ReelManifest, type ReelSlot} from '@/lib/life/hood/cinema'
 
 export type CinemaHandle = {
@@ -33,9 +34,9 @@ type Props = {
   soundOn: () => boolean
   /** the voices switch in Settings (save.ts `voices`): off, the layer still shows its cuts but speaks nothing */
   voicesOn: () => boolean
-  /** called when this layer starts a voice, so the other player stops (one voice at a time) */
+  /** kept for callers: one voice at a time is now the voice pipeline's rule (voicePipe.ts), so this is not called */
   onSpeak?: () => void
-  /** the score ducks under the voice */
+  /** the score ducks under a reel (a voice ducks it through the voice pipeline) */
   duck: (on: boolean) => void
   reduced: boolean
 }
@@ -43,12 +44,12 @@ type Props = {
 type Shown = {cut: CinemaCut; ms: number}
 const MAIN_KINDS = new Set(['meet', 'chapter', 'act', 'road', 'stage', 'flash', 'take'])
 
-export const CinemaLayer = forwardRef<CinemaHandle, Props>(function CinemaLayer({w, names, face, cue, soundOn, voicesOn, onSpeak, duck, reduced}, ref) {
+export const CinemaLayer = forwardRef<CinemaHandle, Props>(function CinemaLayer({w, names, face, cue, soundOn, voicesOn, duck, reduced}, ref) {
   const [main, setMain] = useState<Shown | null>(null), [vo, setVo] = useState<Shown | null>(null), [head, setHead] = useState<Shown | null>(null)
   const [reel, setReel] = useState<{slot: ReelSlot; src: string; poster: string; ms: number; canSkip: boolean} | null>(null)
   const q = useRef<CinemaCut[]>([]), busy = useRef(false), timers = useRef<number[]>([])
   const voiceMan = useRef<Record<string, number> | null>(null), reelMan = useRef<ReelManifest | null>(null)
-  const audio = useRef<HTMLAudioElement | null>(null), reelThen = useRef<(() => void) | null>(null)
+  const reelThen = useRef<(() => void) | null>(null)
   const ext = useRef<'webm' | 'm4a'>('m4a')
 
   useEffect(() => {
@@ -56,8 +57,8 @@ export const CinemaLayer = forwardRef<CinemaHandle, Props>(function CinemaLayer(
     const get = (u: string) => fetch(u, {cache: 'force-cache'}).then(r => (r.ok ? r.json() : null)).catch(() => null)
     void get(VOICE_MANIFEST).then(m => { voiceMan.current = m ?? {} })
     void get(REEL_MANIFEST).then(m => { reelMan.current = m ?? {} })
-    const ts = timers.current, au = audio
-    return () => { ts.forEach(t => window.clearTimeout(t)); au.current?.pause() }
+    const ts = timers.current
+    return () => { ts.forEach(t => window.clearTimeout(t)); voiceStop('line') }
   }, [])
 
   const later = (fn: () => void, ms: number) => { const t = window.setTimeout(fn, ms); timers.current.push(t) }
@@ -66,14 +67,10 @@ export const CinemaLayer = forwardRef<CinemaHandle, Props>(function CinemaLayer(
     if (!id || !soundOn() || !voicesOn()) return null
     const sec = voiceMan.current?.[id]
     if (!sec) return null
-    try {
-      audio.current?.pause(); onSpeak?.()
-      const a = new Audio(voiceUrl(id, ext.current)); a.volume = 1; audio.current = a
-      duck(true); a.addEventListener('ended', () => duck(false), {once: true}); a.addEventListener('error', () => duck(false), {once: true})
-      void a.play().catch(() => duck(false))
-    } catch { return null }
-    return sec
-  }, [duck, soundOn, voicesOn, onSpeak])
+    // one voice at a time (voicePipe.ts): a line cuts a line, waits a moment behind the narrator, ducks the score itself
+    const d = voicePlay({id: `cinema:${id}`, kind: 'line', url: voiceUrl(id, ext.current), volume: 1})
+    return d === 'drop' ? null : sec
+  }, [soundOn, voicesOn])
 
   const next = useCallback(() => {
     const c = q.current.shift()
@@ -119,7 +116,7 @@ export const CinemaLayer = forwardRef<CinemaHandle, Props>(function CinemaLayer(
     later(() => { if (reelThen.current === then) endReel() }, e.ms + 1500)
   }, [duck, endReel, reduced])
 
-  useImperativeHandle(ref, () => ({push, reel: playReel, hasReel, clear: () => { q.current = []; busy.current = false; setMain(null); setVo(null); setHead(null); audio.current?.pause(); duck(false) }, hush: () => { if (audio.current && !audio.current.paused) { audio.current.pause(); duck(false) } }}), [push, playReel, hasReel, duck])
+  useImperativeHandle(ref, () => ({push, reel: playReel, hasReel, clear: () => { q.current = []; busy.current = false; setMain(null); setVo(null); setHead(null); voiceStop('line'); duck(false) }, hush: () => voiceStop('line')}), [push, playReel, hasReel, duck])
 
   const style = (ms: number) => ({['--cn-ms' as string]: `${ms}ms`})
   const m = main?.cut
@@ -154,7 +151,7 @@ export const CinemaLayer = forwardRef<CinemaHandle, Props>(function CinemaLayer(
           <figure key={h.id} className={css.cnHead} style={style(head.ms)} data-life="cinema-head">
             <HeadFace src={pic} initial={name.slice(0, 1)} />
             <figcaption><small>{w('cinema.today')}</small><em>{w(`cinema.where.${h.who}`, {who: name})}</em><q>{h.text}</q></figcaption>
-            <button type="button" className="min-h-tap min-w-tap" aria-label={w('cinema.skip')} onClick={() => { setHead(null); audio.current?.pause(); duck(false) }}><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg></button>
+            <button type="button" className="min-h-tap min-w-tap" aria-label={w('cinema.skip')} onClick={() => { setHead(null); voiceStop('line') }}><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg></button>
           </figure>
         ) })()}
       {reel && (
