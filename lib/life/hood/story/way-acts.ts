@@ -19,7 +19,7 @@ export type WayAct = {act: ActId; /** the index in the way's steps after which i
 
 /** the chapters of the written life: the game that is that chapter's moment (a way's own entry beats the chapter's) */
 export const CHAPTER_ACTS: Readonly<Record<string, ActId | Readonly<Record<string, ActId>>>> = {
-  'first-noise': 'terrace-echo', 'six-short': 'crate-shift', 'monday-colours': 'lost-scarf', 'the-window': 'shirt-rescue',
+  'first-noise': 'terrace-echo', 'the-way-in': 'pocket-check', 'six-short': 'crate-shift', 'monday-colours': 'lost-scarf', 'the-window': 'shirt-rescue',
   'missing-square': {swap: 'sticker-triangle', packets: 'packet-open', 'play-for-it': 'tile-flick'},
   'her-seat': 'four-sightlines', 'lead-the-way': 'platform-run', 'the-banner': 'banner-crew',
   'no-ticket': {fence: 'four-sightlines', 'ask-dad': 'phone-call', radio: 'radio-dial'},
