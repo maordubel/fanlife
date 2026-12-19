@@ -1,5 +1,116 @@
 # LIFE — THE MASTER SCRIPT · Hapoel Tel Aviv · part 2
 
+### Age 40–42 (2018) · We don’t have to talk about it for an hour `w-p07`
+
+*THE WORKER conversation · with Efi (the older boy from the hall) · The workshop · played once; a person offers at most one a week · THE WORKER’s own canon, this club only*
+
+*Source: the-worker:lib/life/content/screenplay/scenes.json#P07, the-worker:docs/life/SCREENPLAY-2000-2026.md#P07*
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). One of THE WORKER’s conversations.
+- **Who wants what:** Efi: The second the hall empties and you hear only soles.
+- **What changes:** They will remember it. · Your choice. It stays with this life.
+- **Playable action:** He chooses: Come to one training session, no promise of more / Come just to sit with you after / Not this time. Ring even without a tournament
+- **Establishing shot:** Wide on The workshop (on Yaavets), midday, 14:00, 2018. Slate: on Yaavets · midday · 14:00 · 2018.
+- **Blocking:** Efi at The workshop: Checks the work before he hands over a key; he comes in from the street side; nobody walks him there.
+- **Camera plan:** Wide: The workshop (on Yaavets) at 14:00. Medium: Efi and him, a two-shot at the hook. Close: on the turning point (“I didn’t ask for a press release.”). Hold on Efi after each choice: the reply is the payoff, the face before the words.
+- **Important prop:** none in his hands: the faces carry it
+- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
+- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
+- **Outcome reaction:** Come to one training session, no promise of more → Efi: “Bring boots.” · Come just to sit with you after → Ofir: “Then we’ll keep you a chair.” · Not this time. Ring even without a tournament → Efi: “Tomorrow?”
+- **Handoff back to gameplay:** the mini-game “The call”. Then control returns in the street at The workshop.
+- **Contract (§4):** hook “On Friday we’re meeting.” · need: Efi wants: The second the hall empties and you hear only soles. · collision “I didn’t ask for a press release.” · approaches: 3 answers · play: the conversation · complication: Come to one training session, no promise of more / Come just to sit with you after / Not this time. Ring even without a tournament · payoff “Bring boots.” · aftermath: They will remember it. · Your choice. It stays with this life.
+
+**The scene, word for word**
+
+> **HOOK (two-ways):** *This ends one of two ways. “They will remember it.” Or “Your choice. It stays with this life.”*
+
+> **Efi:** “On Friday we’re meeting.”
+> **Pogi:** “For a game?”
+> **Efi:** “That too. I wanted to ask if you’re coming.”
+> **Pogi:** “Don’t know if I’m back.”
+> **Efi:** “I didn’t ask for a press release.”
+
+**What he can do (3 choices; walking away is always open and loses nothing)**
+
+- **Come to one training session, no promise of more** `1`
+  > **Efi:** “Bring boots.”
+  > **Pogi:** “Just don’t sign me up for a decade.”
+  > **Efi:** “I don’t do contracts like that any more.”
+  - **What stays:** “They will remember it.”
+  - **Effects:** the life remembers `w:return_invite` = practice · fondness +1
+
+- **Come just to sit with you after** `2`
+  > **Ofir:** “Then we’ll keep you a chair.”
+  > **Pogi:** “That’s a role I’m fit for.”
+  - **What stays:** “They will remember it.”
+  - **Effects:** the life remembers `w:return_invite` = meal · Ofir +1 (bond)
+
+- **Not this time. Ring even without a tournament** `3`
+  > **Efi:** “Tomorrow?”
+  > **Pogi:** “Tomorrow’s good.”
+  - **What stays:** “Your choice. It stays with this life.”
+  - **Effects:** the life remembers `w:return_invite` = call_only
+  - **Mini-game:** “The call” (`phone-call`) — Ring before the coat goes on. How: Put a finger in the hole and turn it round to the stop.
+
+### Age 40–42 (2018) · We went up, not back `w-r01`
+
+*THE WORKER conversation · with Ofir · The corner · played once; a person offers at most one a week · THE WORKER’s own canon, this club only*
+
+*Source: the-worker:lib/life/content/screenplay/scenes.json#R01, the-worker:docs/life/SCREENPLAY-2000-2026.md#R01*
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). One of THE WORKER’s conversations.
+- **Who wants what:** Ofir gives it: “We’re back.”
+- **What changes:** They will remember it. · Your choice. It stays with this life.
+- **Playable action:** He chooses: Pick one game with the gang / Stay at a distance and be happy for them / Go back to a role only after agreeing with the person doing it now
+- **Establishing shot:** Wide on The corner (on Geula), midday, 14:00, 2018. Slate: on Geula · midday · 14:00 · 2018.
+- **Blocking:** Ofir at The corner; he comes in from the street side; nobody walks him there.
+- **Camera plan:** Wide: The corner (on Geula) at 14:00. Medium: Ofir and him, a two-shot at the hook. Close: on the turning point (“He’s here. He’s just enjoying it.”). Hold on Ofir after each choice: the reply is the payoff, the face before the words.
+- **Important prop:** none in his hands: the faces carry it
+- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
+- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
+- **Outcome reaction:** Pick one game with the gang → Amit: “Marking one.” · Stay at a distance and be happy for them → Ofir: “You sound happy.” · Go back to a role only after agreeing with the person doing it now → Asaf: “There’s someone doing it now.”
+- **Handoff back to gameplay:** Control returns in the street at The corner; the next person with something for him is marked.
+- **Contract (§4):** hook “We’re back.” · need: Ofir asks it · collision “He’s here. He’s just enjoying it.” · approaches: 3 answers · play: the conversation · complication: Pick one game with the gang / Stay at a distance and be happy for them / Go back to a role only after agreeing with the person doing it now · payoff “Marking one.” · aftermath: They will remember it. · Your choice. It stays with this life.
+
+**The scene, word for word**
+
+> **HOOK (two-ways):** *This ends one of two ways. “They will remember it.” Or “Your choice. It stays with this life.”*
+
+> **Ofir:** “We’re back.”
+> **Pogi:** “The team’s back.”
+> **Ofir:** “You correct me like Amit.”
+> **Pogi:** “Someone has to when he’s not here.”
+> **Ofir:** “He’s here. He’s just enjoying it.”
+
+**What he can do (3 choices; walking away is always open and loses nothing)**
+
+- **Pick one game with the gang** `1`
+  > **Amit:** “Marking one.”
+  > **Pogi:** “Not an automatic season ticket.”
+  > **Amit:** “I wrote it in pencil.”
+  - **What stays:** “They will remember it.”
+  - **Effects:** the life remembers `w:football_priority` = balanced · fondness +1
+
+- **Stay at a distance and be happy for them** `2`
+  > **Ofir:** “You sound happy.”
+  > **Pogi:** “I am. That doesn’t mean everything comes back.”
+  - **What stays:** “Your choice. It stays with this life.”
+  - **Effects:** the life remembers `w:return2018` = distant
+
+- **Go back to a role only after agreeing with the person doing it now** `3`
+  > **Asaf:** “There’s someone doing it now.”
+  > **Pogi:** “Then we talk to him, not over him.”
+  - **What stays:** “Your choice. It stays with this life.”
+  - **Effects:** remembered only
+
+---
+
 ## Age 41 · 2019
 
 *Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”.*
@@ -6994,6 +7105,8 @@ Every remaining English line the story prints on this club, by family, with its 
 - `feel.cb.box`: “The Box is under the bed. I still open it, some nights.”
 - `feel.cb.came-late`: “The first time I came up the steps late. Today we’re there before the song.”
 - `feel.cb.dads-shirt`: “Dad’s old shirt. It still smells of his wardrobe.”
+- `feel.cb.gate-dad`: “That season I stood on his step, on the long side. He pins the page up without asking where I’ll be.”
+- `feel.cb.gate-friends`: “That season I was behind the goal, behind the drum. He says he heard me from his side. He didn’t. He did.”
 - `feel.cb.half-ticket`: “Half a ticket in the Box. The other half is somewhere in that crowd.”
 - `feel.cb.heard-outside`: “The first time, I only got the roar, through the wall. She gets the real thing.”
 - `feel.cb.owes`: “I still owe at the kiosk. They haven’t forgotten. Neither have I.”
@@ -7769,6 +7882,15 @@ Every remaining English line the story prints on this club, by family, with its 
 
 - `story.kept`: “Into the Box: [thing]”
 
+### `story.know`
+
+- `story.know.from.dads-radio`: “Heard from Dad’s radio, in your own ear.”
+- `story.know.from.other-radio`: “Heard from another radio, two rows down.”
+- `story.know.from.spectator`: “Heard from a man on the terrace, who heard it from someone.”
+- `story.know.from.spectator.passed`: “Heard from a man on the terrace. You passed it on before anyone checked.”
+- `story.know.from.the-stand`: “Heard from the stand itself.”
+- `story.know.from.tv`: “Seen on a television.”
+
 ### `story.later`
 
 - `story.later.1`: “A year later.”
@@ -7783,6 +7905,19 @@ Every remaining English line the story prints on this club, by family, with its 
 
 - `story.map.next`: “The next mission starts here”
 - `story.map.side`: “A small job here”
+
+### `story.md`
+
+- `story.md.dad-side`: “His stand · beside [who]”
+- `story.md.dad-side.alone`: “His stand”
+- `story.md.friends-side`: “Behind the goal · with [who]”
+- `story.md.friends-side.alone`: “Behind the goal”
+- `story.md.inside`: “Inside · with [who]”
+- `story.md.inside.alone`: “Inside”
+- `story.md.late`: “Up the stairs, late · with [who]”
+- `story.md.late.alone`: “Up the stairs, late”
+- `story.md.outside`: “Outside the wall · with [who]”
+- `story.md.outside.alone`: “Outside the wall”
 
 ### `story.mem`
 

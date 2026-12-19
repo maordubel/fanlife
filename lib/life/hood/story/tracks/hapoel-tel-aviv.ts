@@ -17,7 +17,8 @@ export const HAPOEL_TA: Track = {club: 'hapoel-tel-aviv', key: 'hta', born: 1978
     ways: [{id: 'broom', steps: [get('home', 'cloth'), go('school')]}, {id: 'the-door', steps: [go('school'), t('mate')]}], choices: ['come-back', 'not-yet']},
   {n: 'cup-stall', year: 1993, giver: ['efi', 'mate'], place: 'kiosk', where: 'street', day: 'matchday', verbs: ['late-shift', 'ticket-desk'], keep: null, flags: ['track:hta:stall'], fail: 'soft',
     ways: [{id: 'close-it', steps: [get('kiosk', 'bag', 2), t('kiosk')], challenge: careful(2)}, {id: 'hand-it-over', steps: [t('kiosk'), t('mate')]}], choices: ['shut-it', 'trust-him']},
-  // Pilot C (1996–97): his father's end or his friends' end of the same ground: two places, two sounds (cinema/gate.ts),
+  // Pilot C (1996–97): his father's gate (the family stand, the long side) or his friends' (the end behind the goal, rule
+  // life-stand-gates): two places, two sounds (cinema/gate.ts),
   // and the Double remembers which (feel/voice.ts → CALLBACKS). The gate numbers stay off the glass until the owner says them.
   {n: 'two-gates', year: 1997, giver: ['kobi', 'dad'], place: 'ground', where: 'stand', day: 'matchday', verbs: ['find-my-people', 'terrace-echo'], keep: null, flags: ['track:hta:two-ends'], fail: 'none',
     ways: [{id: 'dads-gate', steps: [t('dad'), go('ground')]}, {id: 'friends-gate', steps: [t('mate'), go('ground')]}], choices: ['stay-your-end', 'cross-at-the-whistle']},

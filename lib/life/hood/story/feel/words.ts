@@ -106,8 +106,8 @@ export const FEEL_WORDS: Record<string, string> = {
   'feel.cb.under-clock': 'Dad lost me once in that crowd. Under the clock, he said. Today I’m the one who says it.',
   'feel.cb.heard-outside': 'The first time, I only got the roar, through the wall. She gets the real thing.',
   'feel.cb.came-late': 'The first time I came up the steps late. Today we’re there before the song.',
-  'feel.cb.gate-dad': 'That season I stood on his step, at his end. He pins the page up without asking where I’ll be.',
-  'feel.cb.gate-friends': 'That season I was behind the drum at the other end. He says he heard me from his. He didn’t. He did.',
+  'feel.cb.gate-dad': 'That season I stood on his step, on the long side. He pins the page up without asking where I’ll be.',
+  'feel.cb.gate-friends': 'That season I was behind the goal, behind the drum. He says he heard me from his side. He didn’t. He did.',
   'feel.cb.owes': 'I still owe at the kiosk. They haven’t forgotten. Neither have I.',
 
   /* the mate calls him by the name he gave him */
