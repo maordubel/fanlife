@@ -148,11 +148,21 @@ export function toLocal(osm: OsmExtract, lat: number, lon: number): V {
   return {x: (lon - lon0) * kx, z: (lat0 - lat) * kz}
 }
 
+/** how close each city is drawn (1 = real scale): Tel Aviv's three kilometres of seafront walked in about half */
+export const DISTRICT_SQUEEZE: Record<string, number> = {'hapoel-tel-aviv': 0.55, 'panathinaikos': 1}
+
+/** the district's frame: OSM metres (x east, z south) → the game's metres, turned so home→ground runs toward −z, home at
+ *  the origin, distances times `squeeze`. `ang` is the walk's bearing in the OSM frame (0 = −z): a heading in the OSM frame
+ *  minus `ang` is the same heading in the game's. Shared by the district build and the placed street scans. */
+export function districtFrame(home: V, ground: V, squeeze = 1): {ang: number; T: (q: [number, number]) => V} {
+  const ang = Math.atan2(ground.x - home.x, -(ground.z - home.z))
+  const c = Math.cos(ang), s = Math.sin(ang)
+  return {ang, T: ([x, z]) => { const dx = (x - home.x) * squeeze, dz = (z - home.z) * squeeze; return {x: Math.round((dx * c + dz * s) * 10) / 10, z: Math.round((-dx * s + dz * c) * 10) / 10} }}
+}
+
 export function buildDistrict({osm, home, ground, route: way, marks: marksIn, squeeze = 1, ml, gis}: DistrictInput): District {
   // turn so home→ground runs toward −z, home at the origin
-  const ang = Math.atan2(ground.x - home.x, -(ground.z - home.z)) // bearing of the walk in the OSM frame (0 = −z)
-  const c = Math.cos(ang), s = Math.sin(ang)
-  const T = ([x, z]: [number, number]): V => { const dx = (x - home.x) * squeeze, dz = (z - home.z) * squeeze; return {x: Math.round((dx * c + dz * s) * 10) / 10, z: Math.round((-dx * s + dz * c) * 10) / 10} }
+  const {T, ang} = districtFrame(home, ground, squeeze)
   const L = dist(home, ground) * squeeze
   // the walk's line in the game's frame: the owner's route, or straight from home to the ground
   const routeT = (way && way.length >= 2 ? way : [home, ground]).map(q => T([q.x, q.z]))

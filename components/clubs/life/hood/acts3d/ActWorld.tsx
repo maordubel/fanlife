@@ -28,6 +28,7 @@ import type {ActId} from '@/lib/life/hood/story/script/types'
 import {ActShell, useActFlow} from '../acts/ActShell'
 import css from './acts3d.module.css'
 import {actControl, controlValue, controlsOf} from '@/lib/life/hood/acts/controls'
+import type {ActStage} from '@/lib/life/hood/acts/stage'
 
 type W = (k: string, extra?: Record<string, string>) => string
 /** seconds he takes to walk to his mark while the lens glides to the act's framing */
@@ -37,8 +38,10 @@ export const WORLD_AGAIN = 2
 /** how often the intro's demo presses the tap way (the act plays itself under the title) */
 const DEMO_TAP: Record<Act3dState['kind'], number> = {kick: 1.5, carry: 0.7, run: 0.5, rope: 0.9, chant: 0.4, spray: 1}
 
-export function ActWorld({w, act, seed, mode, v, level = 0, reduced = false, anchor, from, frameRef, onDone}: {
+export function ActWorld({w, act, seed, mode, v, level = 0, reduced = false, stage, anchor, from, frameRef, onDone}: {
   w: W; act: ActId; seed: number; mode?: string; v?: string; level?: number; reduced?: boolean
+  /** where it is played (`acts/stage.ts`): the street itself is the set; the intro says where he is */
+  stage?: ActStage
   /** where the act is played (`anchorFor`), and where he stood when it opened (he walks from there to his mark) */
   anchor: Anchor; from: L3
   /** the stage reads the act's frame from here every picture (null: the street's own camera) */
@@ -159,9 +162,9 @@ export function ActWorld({w, act, seed, mode, v, level = 0, reduced = false, anc
 
   return (
     <div ref={wrap} className={css.wrap} data-life="hood-act3d" data-act={act} data-kind={kind} data-phase={flow.phase} data-done={s.done} data-tier={result?.tier}>
-      <ActShell w={sw} act={act} flow={flow} cue={liveCue(act,s)} onCommand={thumb} band={shot?powerBand(shot):undefined} hud={hud3d(s)} streak={streak3d(s)} outcome={outcome} canRetry={goes < WORLD_AGAIN && result?.tier !== 'clean'} reduced={reduced} aspect={aspect}
+      <ActShell w={sw} act={act} stage={stage} flow={flow} cue={liveCue(act,s,false,w)} onCommand={thumb} band={shot?powerBand(shot):undefined} hud={hud3d(s)} streak={streak3d(s)} outcome={outcome} canRetry={goes < WORLD_AGAIN && result?.tier !== 'clean'} reduced={reduced} aspect={aspect}
         playfield={<div className={css.surface} data-life="act3d-surface" onPointerDown={e => touch('down', e)} onPointerMove={e => touch('move', e)} onPointerUp={e => touch('up', e)} onPointerCancel={()=>{setFinger(null);if(shot){shot.swipe=null;shot.power=null;shot.aim=null}else if(s.kind==='carry'){const c=s as CarryS;c.walking=false;c.hands=0;c.grab=null}}} />}
-        controls={shot?[{id:'aim',label:'Adjust aim',value:controlValue(s as never,'aim')},{id:'power',label:'Hold power',hold:true,value:controlValue(s as never,'power')}]:[]} onControl={(id, on, cancelled) => { if(shot && (cancelled || flow.paused)){shot.charge=null;return} if (playing) feel(actControl(s as never, id, on), 'touch', null) }}
+        controls={shot?[{id:'aim',label:w('story.act.tile-flick.ctl.aim'),value:controlValue(s as never,'aim')},{id:'power',label:w('story.act.tile-flick.ctl.power'),hold:true,value:controlValue(s as never,'power')}]:[]} onControl={(id, on, cancelled) => { if(shot && (cancelled || flow.paused)){shot.charge=null;return} if (playing) feel(actControl(s as never, id, on), 'touch', null) }}
         tapLabel={w(`story.act3d.tap.${kind}`)} onTap={() => { juiceTouch(juice.current, {x: 0.5, y: 0.5}); feel(d.tap(s), 'touch', null) }}
         onRetry={retry} onContinue={() => onDone(d.result(s), end())} onLeave={() => onDone(d.result(s), end())}
         hint={playing ? w(d.words(s).goal) : null} />
