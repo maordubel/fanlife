@@ -11,6 +11,7 @@ export const MAP_WORDS: Record<string, string> = {
   'hood.map.key': 'Key', 'hood.map.key.you': 'You', 'hood.map.key.giver': 'Someone with a job', 'hood.map.key.keep': 'A memory you keep', 'hood.map.key.route': 'Your way to the next thing',
   'hood.map.landmarks': 'Landmarks',
   'hood.map.osm': '© OpenStreetMap contributors',
+  'hood.map.osm.wide': '© OpenStreetMap contributors · Overture Maps',
   'hood.map.lm.bus.concrete': 'Bus stop', 'hood.map.lm.bus.concrete.desc': 'A concrete roof over a painted back, a bench, the timetable behind scratched glass.',
   'hood.map.lm.bus.glass': 'Bus stop', 'hood.map.lm.bus.glass.desc': 'A glass shelter, lit from inside after dark.',
   'hood.map.lm.phonebox': 'Phone box', 'hood.map.lm.phonebox.desc': 'Coins or a phonecard. On matchday there is a queue.',

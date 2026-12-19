@@ -14,6 +14,8 @@ import type {Rect} from '@/lib/life/rush/level'
 import {centred} from '@/lib/life/hood/district/level'
 import {prepareFronts} from '@/lib/life/hood/district/footprints'
 import {cityGlowTexture, dressDistrict} from '@/lib/life/rush-render/look/district'
+import {standWide} from '@/lib/life/rush-render/look/wideCity'
+import {loadWide} from '@/lib/life/hood/district/wide'
 import {bannedColour} from '@/lib/life/rush-render/colour'
 
 type View = {name: string; x: number; y: number; z: number; tx: number; ty: number; tz: number}
@@ -74,6 +76,8 @@ window.__bench = {
       plaster: ['#e8dcc4', '#d9cbb0', '#efe6d4', '#cdbfa6'], banned: h => bannedColour(h, {policy: o.policy, rivals: o.rivals}),
       year: o.year, town: o.town})
     const build = performance.now() - t0
+    // the whole real city past the district (rule life-full-city), as the stage stands it up once the street is open
+    const wide = await loadWide(o.club); const wideStats = wide ? standWide({group: dress.group, district: d, lite: o.lite, banned: h => bannedColour(h, {policy: o.policy, rivals: o.rivals})}, wide) : null
     dress.update(0)
     list = views(d).filter(v=>v.name!=='door-ground' && !v.name.startsWith('route-'))
     const ath=o.town==='ath'
@@ -102,7 +106,7 @@ window.__bench = {
     samples.push({name:'stand',x:0,y:1.7+(standHeight(plan,0,door.z-31)??0),z:door.z-31,tx:0,ty:plan.pitch.y+2,tz:plan.pitch.z1-28})
     list.unshift(...samples)
     await new Promise(r => setTimeout(r, 1500)) // textures arrive
-    return {build: Math.round(build), views: list.map(v => v.name), buildings: d.buildings.length, streets: d.streets.length}
+    return {build: Math.round(build), views: list.map(v => v.name), buildings: d.buildings.length, streets: d.streets.length, wide: wideStats && {buildings: wideStats.buildings, triangles: wideStats.triangles, ground: wideStats.ground}}
   },
   async shot(i) {
     const v = list[i]!; updateStand?.(v,i)

@@ -17,6 +17,8 @@
 @keyframes mLand { from { transform: scale(1.06); filter: blur(2px); } to { transform: none; filter: none; } }
 .map[data-desk='true'] .view { inset-inline-end: 380px; }
 .svg { display: block; }
+/* the real city past the playable district (rule life-full-city): drawn quieter, and drawn fast */
+.wide { opacity: .82; shape-rendering: optimizeSpeed; }
 
 /* ── the drawing ── */
 .mInk polygon, .mInk path, .mInk ellipse, .mInk circle, .mInk rect, .mInk line, .mInk polyline { vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }

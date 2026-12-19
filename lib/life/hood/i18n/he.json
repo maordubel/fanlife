@@ -1198,6 +1198,7 @@
 "hood.map.now": "עכשיו",
 "hood.map.open.place": "פתח {place}",
 "hood.map.osm": "© OpenStreetMap contributors",
+"hood.map.osm.wide": "© OpenStreetMap contributors · Overture Maps",
 "hood.map.pick": "לחץ על מקום במפה.",
 "hood.map.places": "מקומות",
 "hood.map.route.m": "{m} מ׳ ברחובות",
