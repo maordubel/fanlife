@@ -68,6 +68,44 @@ export function behindFront(d:District,x:number,z:number){
   return false
 }
 
+/* ───────────── the carriageway: nothing that stands (a trunk, a pole, a lamp, a bin) stands on it (owner, 19.12.2026:
+   "trees in the middle of the road?") ───────────── */
+type Seg = {ax: number; az: number; bx: number; bz: number; half: number}
+const roads = new WeakMap<District, Map<number, Seg[]>>()
+function roadCells(d: District) {
+  let m = roads.get(d); if (m) return m
+  m = new Map()
+  for (const s of d.streets ?? []) {
+    if (!(s.road > 0)) continue
+    for (let i = 0; i + 1 < s.p.length; i++) {
+      const a = s.p[i]!, b = s.p[i + 1]!, g = {ax: a.x, az: a.z, bx: b.x, bz: b.z, half: s.road / 2}, pad = g.half + 2
+      for (let x = cell(Math.min(a.x, b.x) - pad); x <= cell(Math.max(a.x, b.x) + pad); x++) for (let z = cell(Math.min(a.z, b.z) - pad); z <= cell(Math.max(a.z, b.z) + pad); z++) {
+        const k = x * 65536 + z, row = m.get(k); if (row) row.push(g); else m.set(k, [g])
+      }
+    }
+  }
+  roads.set(d, m); return m
+}
+/** the asphalt this point stands on (with `pad` metres of kerb added), or null: its nearest point and the way out to the kerb */
+export function onRoad(d: District, x: number, z: number, pad = 0.4): {over: number; ox: number; oz: number} | null {
+  let best: {over: number; ox: number; oz: number} | null = null
+  for (const g of roadCells(d).get(cell(x) * 65536 + cell(z)) ?? []) {
+    const dx = g.bx - g.ax, dz = g.bz - g.az, L2 = dx * dx + dz * dz || 1, t = Math.max(0, Math.min(1, ((x - g.ax) * dx + (z - g.az) * dz) / L2))
+    const px = g.ax + dx * t, pz = g.az + dz * t, ex = x - px, ez = z - pz, dist = Math.hypot(ex, ez), over = g.half + pad - dist
+    if (over > 0 && (!best || over > best.over)) { const l = dist || 1; best = {over, ox: dist ? ex / l : -dz / Math.sqrt(L2), oz: dist ? ez / l : dx / Math.sqrt(L2)} }
+  }
+  return best
+}
+/** a thing that would stand on the road, put on the kerb beside it (up to `reach` metres away), or null if it cannot be */
+export function kerbside(d: District, x: number, z: number, reach = 3, pad = 0.4): {x: number; z: number} | null {
+  let q = {x, z}
+  for (let k = 0; k < 3; k++) {
+    const r = onRoad(d, q.x, q.z, pad); if (!r) return Math.hypot(q.x - x, q.z - z) <= reach ? q : null
+    q = {x: q.x + r.ox * (r.over + 0.05), z: q.z + r.oz * (r.over + 0.05)}
+  }
+  return null
+}
+
 /* ───────────── nature: a garden is walked across, a tree is walked round (owner, 18.12.2026) ───────────── */
 type Nature = {trees: Map<number, {x: number; z: number; r: number}[]>; green: Map<number, V[][]>}
 const natures = new WeakMap<District, Nature>()
@@ -77,7 +115,8 @@ const WALKED_GREEN = new Set(['park', 'playground', 'beach'])
 export function prepareNature(d: District) {
   const trees = new Map<number, {x: number; z: number; r: number}[]>(), green = new Map<number, V[][]>()
   for (const t of (d as District & {trees?: {x: number; z: number; r: number}[]}).trees ?? []) {
-    const k = cell(t.x) * 65536 + cell(t.z), row = {x: t.x, z: t.z, r: TRUNK(t.r)}
+    const at = kerbside(d, t.x, t.z); if (!at) continue
+    const k = cell(at.x) * 65536 + cell(at.z), row = {x: at.x, z: at.z, r: TRUNK(t.r)}
     const b = trees.get(k); if (b) b.push(row); else trees.set(k, [row])
   }
   for (const g of (d.green ?? []) as {kind?: string; p: V[]}[]) {
