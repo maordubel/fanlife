@@ -12,7 +12,8 @@ import {clockText} from '@/lib/life/hood/shell'
 import {BUS, beside, cumOf} from '@/lib/life/hood/district/bus'
 import {clue, deadline, rides, type Ride} from '@/lib/life/hood/journey'
 import {districtModel, routeTo, type Target} from '@/lib/life/hood/district'
-import {atlas, eraKey, keepPlaces, project} from '@/lib/life/hood/map/atlas'
+import {atlas, eraKey, keepPlaces, project, TILT} from '@/lib/life/hood/map/atlas'
+import {loadWide, type WideCity} from '@/lib/life/hood/district/wide'
 import type {HoodRun} from '@/lib/life/hood/run'
 import type {PlaceId} from '@/lib/life/hood/types'
 import {Icon} from './Icons'
@@ -72,6 +73,30 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
     const a = atlas(level, year, club)
     return district ? {...a, districtTown: a.city?.city, city: null, landmarks: [], bounds: level.bounds, page: level.bounds} : {...a, districtTown: undefined}
   }, [level, year, club, district])
+  // the whole real city round the district (rule life-full-city): fetched when the map opens, never waited for
+  const [wide, setWide] = useState<WideCity | null>(null)
+  useEffect(() => { if (!district) return; let on = true; void loadWide(district.club).then(c => { if (on) setWide(c) }); return () => { on = false } }, [district])
+  const wideArt = useMemo(() => {
+    if (!wide) return null
+    const d = (list: readonly Float32Array[], close: boolean) => {
+      let out = ''
+      for (const p of list) {
+        let px = Math.round(p[0]!), py = Math.round(p[1]! * TILT); out += 'M' + px + ' ' + py
+        for (let i = 2; i < p.length; i += 2) { const x = Math.round(p[i]!), y = Math.round(p[i + 1]! * TILT); if (x !== px || y !== py) { out += 'l' + (x - px) + ' ' + (y - py); px = x; py = y } }
+        if (close) out += 'z'
+      }
+      return out
+    }
+    const byWidth = new Map<number, Float32Array[]>()
+    for (const r of wide.roads) { const l = byWidth.get(r.width); if (l) l.push(r.p); else byWidth.set(r.width, [r.p]) }
+    return <g className={css.wide} pointerEvents="none" strokeLinejoin="round" strokeLinecap="round">
+      <path d={d(wide.green, true)} fill="var(--life-map-meadow)" />
+      <path d={d(wide.sand, true)} fill="var(--life-map-paper-deep)" />
+      <path d={d(wide.water, true)} fill="var(--life-map-sea)" />
+      <g fill="none">{Array.from(byWidth, ([width, list]) => <path key={width} d={d(list, false)} stroke="var(--life-map-far-road)" strokeWidth={width} />)}</g>
+      <path d={d(wide.buildings.map(b => b.p), true)} fill="var(--life-map-far-wall)" />
+    </g>
+  }, [wide])
   const streets = useMemo(() => {
     if (!district) return null
     const path = (points: readonly {x: number; z: number}[]) => points.map((p, i) => {
@@ -114,7 +139,9 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
   const [dim, setDim] = useState({w: 390, h: 844})
   const dimRef = useRef(dim)
   // the page in map space
-  const pb = useMemo(() => { const a = project(A.page.x0, A.page.z0), c = project(A.page.x1, A.page.z1); return {x0: a.x, y0: a.y, x1: c.x, y1: c.y} }, [A])
+  // the page the view may travel: the district's, or the whole real city once it has come
+  const page = useMemo(() => wide ? {x0: Math.min(A.page.x0, wide.bounds.x0), x1: Math.max(A.page.x1, wide.bounds.x1), z0: Math.min(A.page.z0, wide.bounds.z0), z1: Math.max(A.page.z1, wide.bounds.z1)} : A.page, [A, wide])
+  const pb = useMemo(() => { const a = project(page.x0, page.z0), c = project(page.x1, page.z1); return {x0: a.x, y0: a.y, x1: c.x, y1: c.y} }, [page])
   const me0 = project(run.sim.x, run.sim.z)
   const vr = useRef<View>({cx: me0.x, cy: me0.y - 18, s: 4.2})
   const [view, setViewState] = useState<View>(vr.current)
@@ -125,7 +152,8 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
   const mapW = dim.w
   const [desk, setDesk] = useState(false)
 
-  const limits = useCallback(() => { const mw = dimRef.current.w, r = A.city ? A.page : A.bounds; return {minS: Math.max(level.hood?.city ? 0.045 : A.city ? 0.4 : 0.9, Math.min(mw / (r.x1 - r.x0 + 50), dimRef.current.h / ((r.z1 - r.z0) * 0.82 + 60))), maxS: MAX_S} }, [A, level])
+  const fitS = useCallback((r: {x0: number; x1: number; z0: number; z1: number}) => Math.min(dimRef.current.w / (r.x1 - r.x0 + 50), dimRef.current.h / ((r.z1 - r.z0) * 0.82 + 60)), [])
+  const limits = useCallback(() => { const r = wide ? page : A.city ? A.page : A.bounds; return {minS: Math.max(wide ? 0.02 : level.hood?.city ? 0.045 : A.city ? 0.4 : 0.9, fitS(r)), maxS: MAX_S} }, [A, level, wide, page, fitS])
   const setView = useCallback((v: View) => {
     const {minS, maxS} = limits()
     const s = Math.max(minS, Math.min(maxS, v.s))
@@ -196,7 +224,8 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
   }
   const zoomBy = (k: number) => { const v = vr.current; setView({...v, s: v.s * k}) }
   const focus = (id: string) => { setSel(id); const p = spots.find(q => q.id === id); if (p) { const q = project(p.x, p.z); setView({cx: q.x, cy: q.y + (desk ? 0 : 14), s: Math.max(vr.current.s, 5)}) } }
-  const fit = () => { const r = A.city ? A.page : A.bounds, a = project((r.x0 + r.x1) / 2, (r.z0 + r.z1) / 2); setView({cx: a.x, cy: a.y, s: 0}) }
+  // the places: the playable district framed (the whole city is a pinch further out)
+  const fit = () => { const r = A.city ? A.page : A.bounds, a = project((r.x0 + r.x1) / 2, (r.z0 + r.z1) / 2); setView({cx: a.x, cy: a.y, s: wide ? fitS(r) : 0}) }
 
   const spot = spots.find(p => p.id === sel) ?? null
   const dist = spot ? Math.round(Math.hypot(spot.x - run.sim.x, spot.z - run.sim.z)) : 0
@@ -246,6 +275,7 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
       <div ref={box} className={css.view} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={e => { ptrs.current.delete(e.pointerId) }}>
         <svg className={css.svg} width={mapW} height={dim.h} viewBox={`0 0 ${mapW} ${dim.h}`} role="img" aria-label={w('hood.map.aria')}>
           <g transform={tf}>
+            {wideArt}
             {streets ?? <MapWorld a={A} accent={accent} />}
             {route && route.length > 1 && (() => { const pts = route.map(p => { const q = project(p.x, p.z); return `${q.x},${q.y}` }).join(' '); return <g><polyline points={pts} className={css.routeCase} data-light={light} /><polyline points={pts} className={css.route} data-light={light} style={{stroke: light ? accent : mark}} /></g> })()}
           </g>
@@ -324,7 +354,7 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
         </div>
         <div className={css.compass} aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" className={css.compassRing} /><g transform={`rotate(${district ? -district.turn : C ? C.north : 0} 20 20)`}><path d="M20 6l5 14h-10z" style={{fill: mark}} /><path d="M20 34l-5-14h10z" className={css.compassS} /></g></svg><b>{w('hood.map.north')}</b></div>
         <div className={css.scale} aria-hidden="true"><i style={{inlineSize: barM * view.s}} /><span>{w('hood.map.scale', {m: String(barM)})}</span></div>
-        {district && <a className={css.osm} href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">{w('hood.map.osm')}</a>}
+        {district && <a className={css.osm} href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">{w(wide ? 'hood.map.osm.wide' : 'hood.map.osm')}</a>}
       </div>
 
       {/* the masthead: back, the title in its cartouche with the decade under it, the tabs */}

@@ -1195,6 +1195,7 @@
 "hood.map.now": "Τώρα",
 "hood.map.open.place": "Άνοιξε: {place}",
 "hood.map.osm": "© OpenStreetMap contributors",
+"hood.map.osm.wide": "© OpenStreetMap contributors · Overture Maps",
 "hood.map.pick": "Πάτα ένα μέρος στον χάρτη.",
 "hood.map.places": "Μέρη",
 "hood.map.route.m": "{m} μ. μέσα από τους δρόμους",
