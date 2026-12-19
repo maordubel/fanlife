@@ -1728,6 +1728,9 @@ select {
   --life-map-rock: #b9a68a;
   --life-map-hill: #8fae6b;
   --life-map-far: #8ea0b4;
+  /* the whole real city past the playable district (rule life-full-city): quieter than the district, so it still reads */
+  --life-map-far-wall: #ded2b8;
+  --life-map-far-road: #b3ab9d;
   --life-map-stone: #f1eadb;
   --life-map-mass: #8b8f9c;
   --life-map-dark: #3a404e;
