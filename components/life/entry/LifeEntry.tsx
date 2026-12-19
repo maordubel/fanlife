@@ -18,6 +18,9 @@ type W = (k: string, v?: Record<string, string>) => string
 const DEFAULT_SETTINGS: HoodSettings = {sound: true, music: MUSIC_STEPS.full, quality: null, reduced: false, captions: true}
 function browserStore(): Store | null { try { const s = window.localStorage; s.getItem('x'); return s } catch { return null } }
 
+/** every button carries the shared tap height (min-h-tap) on top of its own class */
+const cx = (c: string | undefined) => (c ? c + ' min-h-tap' : 'min-h-tap')
+
 export function LifeEntry({clubs}: {clubs: EntryClub[]}) {
   const store = useRef<Store | null>(null)
   const [ix, setIx] = useState(0)
@@ -90,7 +93,7 @@ export function LifeEntry({clubs}: {clubs: EntryClub[]}) {
 
       <header className={css.top}>
         <img className={css.logo} src="/brand/life/life-logo-light-600.webp" alt="LIFE" width={600} height={240} decoding="async" />
-        <button type="button" className={css.gear} onClick={() => setSheet('settings')} aria-label={w('hood.entry.settings')} data-life="entry-settings">
+        <button type="button" className={cx(css.gear)} onClick={() => setSheet('settings')} aria-label={w('hood.entry.settings')} data-life="entry-settings">
           <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.4 7.4 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.4 7.4 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.4 7.4 0 0 0 1.7 1l.3 2.5h4l.4-2.5a7.4 7.4 0 0 0 1.7-1l2.4 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)" /></svg>
         </button>
       </header>
@@ -99,17 +102,17 @@ export function LifeEntry({clubs}: {clubs: EntryClub[]}) {
         <p className={css.kicker}>{w('hood.entry.kicker')}</p>
         <h1 id="entry-pick" className={css.pick}>{w('hood.entry.pick')}</h1>
         <div className={css.slider} dir="ltr">
-          {clubs.length > 1 && <button type="button" className={css.arrow} data-side="prev" onClick={() => pick(ix - 1)} aria-label={w('hood.entry.prev')}><Chevron left /></button>}
+          {clubs.length > 1 && <button type="button" className={cx(css.arrow)} data-side="prev" onClick={() => pick(ix - 1)} aria-label={w('hood.entry.prev')}><Chevron left /></button>}
           <div ref={rail} className={css.rail} onScroll={onScroll} role="radiogroup" aria-label={w('hood.entry.pick')}
             onKeyDown={e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); pick(ix + (e.key === 'ArrowRight' ? 1 : -1)) } }}>
             {clubs.map((c, i) => (
-              <button key={c.id} type="button" role="radio" aria-checked={i === ix} tabIndex={i === ix ? 0 : -1} className={css.card} data-on={i === ix} style={{'--c': c.primary} as React.CSSProperties} onClick={() => pick(i)} data-life={`entry-club-${c.id}`}>
+              <button key={c.id} type="button" role="radio" aria-checked={i === ix} tabIndex={i === ix ? 0 : -1} className={cx(css.card)} data-on={i === ix} style={{'--c': c.primary} as React.CSSProperties} onClick={() => pick(i)} data-life={`entry-club-${c.id}`}>
                 <span className={css.crest}>{c.crest ? <img src={c.crest} alt="" width={160} height={160} decoding="async" /> : <b>{c.name.slice(0, 2)}</b>}</span>
                 <span className={css.cname}>{c.name}</span>
               </button>
             ))}
           </div>
-          {clubs.length > 1 && <button type="button" className={css.arrow} data-side="next" onClick={() => pick(ix + 1)} aria-label={w('hood.entry.next')}><Chevron /></button>}
+          {clubs.length > 1 && <button type="button" className={cx(css.arrow)} data-side="next" onClick={() => pick(ix + 1)} aria-label={w('hood.entry.next')}><Chevron /></button>}
         </div>
         <p className={css.place}><small>{w('hood.entry.city')}</small><span dir="auto">{club.place}</span></p>
         {clubs.length > 1 && <div className={css.dots} aria-hidden="true">{clubs.map((c, i) => <i key={c.id} data-on={i === ix} />)}</div>}
@@ -119,7 +122,7 @@ export function LifeEntry({clubs}: {clubs: EntryClub[]}) {
         <div className={css.field}>
           <span className={css.label} id="entry-lang">{w('hood.entry.lang')}</span>
           <div className={css.seg} role="radiogroup" aria-labelledby="entry-lang">
-            {LANGS.map(l => <button key={l} type="button" role="radio" aria-checked={l === lang} className={css.segBtn} onClick={() => change({...settings, lang: l})} lang={l} data-life={`entry-lang-${l}`}>{w(`hood.entry.l.${l}`)}</button>)}
+            {LANGS.map(l => <button key={l} type="button" role="radio" aria-checked={l === lang} className={cx(css.segBtn)} onClick={() => change({...settings, lang: l})} lang={l} data-life={`entry-lang-${l}`}>{w(`hood.entry.l.${l}`)}</button>)}
           </div>
           <span className={css.note}>{w('hood.entry.lang.note')}</span>
         </div>
@@ -129,10 +132,10 @@ export function LifeEntry({clubs}: {clubs: EntryClub[]}) {
             onChange={e => { setNamed(true); setName(e.target.value) }} onKeyDown={e => { if (e.key === 'Enter') saved ? start('continue') : onNew() }} data-life="entry-name" />
         </label>
         <div className={css.actions}>
-          {saved && <button type="button" className={css.primary} onClick={() => start('continue')} data-life="entry-continue">
+          {saved && <button type="button" className={cx(css.primary)} onClick={() => start('continue')} data-life="entry-continue">
             <span>{w('hood.entry.continue')}</span>{saved.name && <small>{saved.age !== null ? w('hood.entry.saved', {name: saved.name, age: String(saved.age)}) : saved.name}</small>}
           </button>}
-          <button type="button" className={saved ? css.ghost : css.primary} onClick={onNew} data-life="entry-new"><span>{w(saved ? 'hood.entry.new.over' : 'hood.entry.new')}</span></button>
+          <button type="button" className={cx(saved ? css.ghost : css.primary)} onClick={onNew} data-life="entry-new"><span>{w(saved ? 'hood.entry.new.over' : 'hood.entry.new')}</span></button>
         </div>
         <p className={css.truth}>{w('hood.entry.true')}</p>
       </section>
@@ -140,11 +143,11 @@ export function LifeEntry({clubs}: {clubs: EntryClub[]}) {
       {sheet === 'settings' && <Settings w={w} s={settings} onChange={change} onClose={() => setSheet(null)} />}
       {sheet === 'over' && (
         <div className={css.scrim} onClick={() => setSheet(null)}>
-          <section className={css.sheet} role="alertdialog" aria-modal="true" aria-labelledby="entry-over" onClick={e => e.stopPropagation()}>
+          <section className={css.sheet + ' z-[70]'} role="alertdialog" aria-modal="true" aria-labelledby="entry-over" onClick={e => e.stopPropagation()}>
             <p id="entry-over" className={css.sheetTitle}>{w('hood.entry.over.warn', {club: club.name})}</p>
             <div className={css.actions}>
-              <button type="button" className={css.primary} onClick={() => start('new')} data-life="entry-over-yes"><span>{w('hood.entry.over.yes')}</span></button>
-              <button type="button" className={css.ghost} onClick={() => setSheet(null)} autoFocus><span>{w('hood.entry.over.no')}</span></button>
+              <button type="button" className={cx(css.primary)} onClick={() => start('new')} data-life="entry-over-yes"><span>{w('hood.entry.over.yes')}</span></button>
+              <button type="button" className={cx(css.ghost)} onClick={() => setSheet(null)} autoFocus><span>{w('hood.entry.over.no')}</span></button>
             </div>
           </section>
         </div>
@@ -154,7 +157,7 @@ export function LifeEntry({clubs}: {clubs: EntryClub[]}) {
   )
 }
 
-/** a drawn chevron: a text arrow (‹ ›) is mirrored by the browser in a right-to-left line; this one points where it is drawn */
+/** a drawn chevron: a text arrow (‹ ›) is mirrored by the browser in a Hebrew line; this one points where it is drawn */
 function Chevron({left = false}: {left?: boolean}) {
   return <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d={left ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'} fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
 }
@@ -164,18 +167,18 @@ function Settings({w, s, onChange, onClose}: {w: W; s: HoodSettings; onChange: (
   useEffect(() => { ref.current?.focus(); const k = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }; window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k) }, [onClose])
   const row = (label: string, opts: {k: string; on: boolean; set: () => void}[]) => (
     <div className={css.setRow}><span className={css.label}>{w(label)}</span>
-      <div className={css.seg} role="radiogroup" aria-label={w(label)}>{opts.map(o => <button key={o.k} type="button" role="radio" aria-checked={o.on} className={css.segBtn} onClick={o.set}>{w(o.k)}</button>)}</div></div>)
+      <div className={css.seg} role="radiogroup" aria-label={w(label)}>{opts.map(o => <button key={o.k} type="button" role="radio" aria-checked={o.on} className={cx(css.segBtn)} onClick={o.set}>{w(o.k)}</button>)}</div></div>)
   const music = s.music <= 0 ? 'off' : s.music < MUSIC_STEPS.full - 0.01 ? 'low' : 'full'
   return (
     <div className={css.scrim} onClick={onClose}>
-      <section className={css.sheet} role="dialog" aria-modal="true" aria-labelledby="entry-set" onClick={e => e.stopPropagation()} data-life="entry-settings-sheet">
+      <section className={css.sheet + ' z-[70]'} role="dialog" aria-modal="true" aria-labelledby="entry-set" onClick={e => e.stopPropagation()} data-life="entry-settings-sheet">
         <h2 id="entry-set" className={css.sheetTitle}>{w('hood.entry.settings')}</h2>
         {row('hood.entry.sound', [{k: 'hood.entry.on', on: s.sound, set: () => onChange({...s, sound: true})}, {k: 'hood.entry.off', on: !s.sound, set: () => onChange({...s, sound: false})}])}
         {row('hood.entry.music', [{k: 'hood.entry.off', on: music === 'off', set: () => onChange({...s, music: MUSIC_STEPS.off})}, {k: 'hood.entry.low', on: music === 'low', set: () => onChange({...s, music: MUSIC_STEPS.low})}, {k: 'hood.entry.on', on: music === 'full', set: () => onChange({...s, music: MUSIC_STEPS.full})}])}
         {row('hood.entry.quality', [{k: 'hood.entry.auto', on: s.quality === null, set: () => onChange({...s, quality: null})}, {k: 'hood.entry.lite', on: s.quality === 'lite', set: () => onChange({...s, quality: 'lite'})}, {k: 'hood.entry.high', on: s.quality === 'high', set: () => onChange({...s, quality: 'high'})}])}
         {row('hood.entry.motion', [{k: 'hood.entry.on', on: s.reduced, set: () => onChange({...s, reduced: true})}, {k: 'hood.entry.off', on: !s.reduced, set: () => onChange({...s, reduced: false})}])}
         {row('hood.entry.captions', [{k: 'hood.entry.on', on: s.captions !== false, set: () => onChange({...s, captions: true})}, {k: 'hood.entry.off', on: s.captions === false, set: () => onChange({...s, captions: false})}])}
-        <button ref={ref} type="button" className={css.primary} onClick={onClose}><span>{w('hood.entry.close')}</span></button>
+        <button ref={ref} type="button" className={cx(css.primary)} onClick={onClose}><span>{w('hood.entry.close')}</span></button>
       </section>
     </div>
   )

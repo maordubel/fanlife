@@ -33,6 +33,8 @@ describe('two installable apps (17.12.2026)', () => {
   it('the LIFE game sits inside its scope and links its own manifest', () => {
     expect(readFileSync('next.config.mjs', 'utf8')).toContain("source: '/life/:club([a-z0-9-]+)', destination: '/clubs/:club/life'")
     expect(readFileSync('app/clubs/[slug]/life/page.tsx', 'utf8')).toContain("manifest: '/life/manifest.webmanifest'")
-    expect(readFileSync('app/life/page.tsx', 'utf8')).toContain('redirect(`/life/${DEFAULT_CLUB}`)')
+    // /life is the entry screen (19.12.2026): it sits in the same scope and sends the player on to /clubs/<club>/life
+    expect(readFileSync('app/life/page.tsx', 'utf8')).toContain('<LifeEntry')
+    expect(readFileSync('components/life/entry/LifeEntry.tsx', 'utf8')).toContain('/life`')
   })
 })
