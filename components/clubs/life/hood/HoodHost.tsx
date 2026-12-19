@@ -107,6 +107,7 @@ import {CityMap} from './CityMap'
 import {CITY_TODAY, cityOf} from '@/lib/life/hood/city'
 import {TravelSheet} from './TravelSheet'
 import {BusSheet, BusStrip} from './BusSheet'
+import {takeEntry} from '@/lib/life/entry'
 import {steerFrame, toWorld, wayTo, type SteerFrame, type Way} from '@/lib/life/hood/steer'
 import {TOLD_R, TV_DWELL, TV_R, eveningSeconds, fixtureOf, goalDue, goalFlag, isLate, knewHow, ourGoals, radioTonight, toldBy, tonightOf, tvTonight, workTonight} from '@/lib/life/hood/matchday'
 import {endsInside} from '@/lib/life/hood/story/job'
@@ -1588,6 +1589,8 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
     setSavedName(s?.name ?? '')
     if (s && start !== 'play' && wasCutOff(storeRef.current, club.id)) setRecover(true)
     go({t: 'booted', hasSave: !!s, play: start === 'play', name: s?.name ?? ''})
+    // the LIFE entry (/life, components/life/entry): a club, a name and Continue or New chosen there are carried out here, once
+    if (start !== 'play') { const h = takeEntry(club.id); if (h) window.setTimeout(() => { if (h.go === 'continue' && s) doContinue(); else { go({t: 'new'}); startNew(h.name ?? '') } }, 0) }
     // the QA stand goes straight to the street: a fresh life there, on its first card
     if (start === 'play') { const p = newPlay(lifeAt(club.id, chapterAt)); freshRun(p)
       if(rehearsal){
@@ -1596,7 +1599,7 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
         if(at){r.sim.x=at.x;r.sim.z=at.z}
       }
       feelRef.current = feelStart({club, born: club.born ?? null, name: shellRef.current.name, run: runRef.current!, sl, play: p}).feel; if(!rehearsal){setBeats([openingBeat(p.state)]); go({t: 'story'})} }
-  }, [ready, club, go, start, chapterAt, freshRun, sl])
+  }, [ready, club, go, start, chapterAt, freshRun, sl, doContinue, startNew])
   // the moments explained the first time (firstUse.ts): a choice that stays, a shop, a missed moment, the map, the cupboard, the notebook
   useEffect(() => { if (sceneNow) firstTell('scene') }, [sceneNow, firstTell])
   useEffect(() => { if (shopNow) firstTell('shop') }, [shopNow?.shop, firstTell]) // eslint-disable-line react-hooks/exhaustive-deps

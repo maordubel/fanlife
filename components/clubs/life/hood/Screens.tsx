@@ -18,9 +18,17 @@ export function Wordmark({className}: {className?: string}) {
   return <span className={className}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={`${LOGO}-600.webp`} srcSet={`${LOGO}-300.webp 300w, ${LOGO}-600.webp 600w, ${LOGO}-1200.webp 1200w`} sizes="(min-width: 900px) 340px, 62vw" alt="LIFE" decoding="async" /></span>
 }
 
+/** the line under the loading bar (owner, 19.12.2026: "lines that put the player in the story while it loads"): one of LORE_N, turning */
+export const LORE_N = 12
+export function useLore(stop = false, ms = 3600): number {
+  const [n, setN] = useState(1)
+  useEffect(() => { setN(1 + Math.floor(Math.random() * LORE_N)) }, [])
+  useEffect(() => { if (stop) return; const t = window.setInterval(() => setN(v => (v % LORE_N) + 1), ms); return () => window.clearInterval(t) }, [stop, ms])
+  return n
+}
 export function Boot({w, out, k = 0}: {w: (k: string) => string; out: boolean; /** how much of the street is ready, 0..1 (scripts, people, the street, its textures and shaders) */ k?: number}) {
-  const pc = Math.round(Math.max(0, Math.min(1, k)) * 100)
-  return <div className={css.lgBoot} style={out ? {opacity: 0, pointerEvents: 'none'} : undefined} role="status" aria-label={w('hood.boot')}><Wordmark /><p><Spin w={w} />{w('hood.boot')}</p><div className={css.lgBootBar} role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pc} aria-label={w('hood.boot')}><i style={{transform: `scaleX(${pc / 100})`}} /></div></div>
+  const pc = Math.round(Math.max(0, Math.min(1, k)) * 100), lore = useLore(out)
+  return <div className={css.lgBoot} style={out ? {opacity: 0, pointerEvents: 'none'} : undefined} role="status" aria-label={w('hood.boot')}><Wordmark /><p><Spin w={w} />{w('hood.boot')}</p><div className={css.lgBootBar} role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pc} aria-label={w('hood.boot')}><i style={{transform: `scaleX(${pc / 100})`}} /></div><p key={lore} className={css.lgBootLore} aria-live="off">{w(`hood.lore.${lore}`)}</p></div>
 }
 
 /** whose game this is: the edition's own mark beside the words (FAN LIFE's roundel; rule two-logos) */
