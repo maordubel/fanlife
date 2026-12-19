@@ -130,7 +130,12 @@ export function terraceSeason(c: StandCtx) {
     const hair=choice(['#201b18','#42322b','#211f1e','#57453b','#171718'])
     const form=close?'round':'head',hy=y+1.57*tall
     part('torso',x,y+1.12*tall,z,.465,.615*tall,.303,shirt,-.074,0,0,phase,zone)
-    part(form,x,hy,z-.024,.235,.277,.244,hair,0,0,0,phase,zone)
+    if(close && c.pilotClub){
+      // Faces point down the terrace. Keep hair and ears on the same sway phase.
+      part(form,x,hy,z-.04,.227,.268,.231,skinTone,0,0,0,phase,zone)
+      part(form,x,hy+.046,z-.002,.241,.21,.232,hair,0,0,0,phase,zone)
+      if(!lite)for(const d of [-1,1])part('head',x+.112*d,hy-.008,z-.028,.043,.074,.052,skinTone,0,0,0,phase,zone)
+    }else part(form,x,hy,z-.024,.235,.277,.244,hair,0,0,0,phase,zone)
     const pants=style===0?choice(['#344255','#453d36','#56453d',soot]):style===1?choice(['#222639','#393539',soot]):soot
     if(close){
       for(const d of [-1,1]){
@@ -161,6 +166,11 @@ export function terraceSeason(c: StandCtx) {
     if(style===1&&rand()<.28){
       part('block',x,y+1.23*tall,z+.159,.286,.037,.011,ivory,0,0,0,phase,zone)
       part('block',x,y+1.17*tall,z+.159,.286,.017,.011,ivory,0,0,0,phase,zone)
+    }
+    if(c.pilotClub && !lite && scarf && !up){
+      const offset=x+(phase<.96?-.125:.125)
+      part('block',offset,hy-.32,z+.163,.122,.37,.036,red,.08,0,.09,phase,zone)
+      for(const h of [.43,.47])part('block',offset+.015,hy-h,z+.19,.122,.023,.014,ivory,.08,0,.09,phase,zone)
     }
     if(up&&scarf) {
       part('block',x,y+1.85*tall,z-.147,.91,.11,.033,red,0,0,0,phase,zone)
@@ -353,13 +363,17 @@ export function terraceSeason(c: StandCtx) {
     for(const child of root.children) if(child instanceof T.InstancedMesh) child.dispose()
     for(const m of flags)m.geometry.dispose()
     root.clear();flags.length=0;seed=591;epoch=mode
-    const modern=mode===4, seats=mode>=2, tilt=modern?.49:.409
-    distant(mode)
+    const modern=mode===4 && !athens, seats=mode>=2, tilt=modern?.49:.409
+    distant(athens ? Math.min(mode,3) : mode)
     mountPrint(modern)
     if(athens){
       // Low covered stand with exposed ribs and alternating fascia panels.
       for(let bay=-8;bay<=8;bay++){
         const x=bay*4
+        if(!lite){
+          part('block',x,9.94,far-15,.115,.22,14,steel,-.07)
+          part('block',x,9.18,far-8,4,.09,.16,shadow)
+        }
         part('block',x,9.52,far-8,3.98,.52,.21,bay%2?red:ivory)
         strut(x-2,9.24,far-8,x,9.77,far-8,.075,steel)
         strut(x,9.77,far-8,x+2,9.24,far-8,.075,steel)
@@ -402,12 +416,14 @@ export function terraceSeason(c: StandCtx) {
         for(let k=0;k<9;k++)for(let j=0;j<5;j++)part('lamp',x-3.27+k*.82,24.49+j*.75,z+.235,.61,.53,.2,'#faf9ee')
         part('glow',x,26,z+.39,25,20,1,ivory)
       }
+      if(!athens){
       // The analog dial stands above the old end.
       part('block',0,11.37,far-12,5.5,3.42,.34,soot)
       part('rod',0,11.4,far-11.78,2.95,.22,2.95,ivory,pi/2)
       for(let k=0;k<12;k++)part('block',1.22*Math.sin(k*pi/6),11.4+1.22*Math.cos(k*pi/6),far-11.56,.105,.23,.04,soot,0,0,-k*pi/6)
       strut(0,11.4,far-11.54,.8,11.94,far-11.54,.105,soot)
       strut(0,11.4,far-11.54,-.58,11.62,far-11.54,.14,soot)
+      }
     }else{
       // Continuous upper tier and modern structural ribs. No opaque wall in front of the upper seats.
       for(let k=-15;k<=15;k++){

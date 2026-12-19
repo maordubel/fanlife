@@ -150,6 +150,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   }
 
   /* the buildings: each footprint raised to its storeys, its plaster, a darker plinth, its windows on the street side */
+  const localCity=d.club==='panathinaikos'||d.club==='hapoel-tel-aviv'
   const wins: {x: number; y: number; z: number; ry: number; lit: boolean; warm: boolean}[] = []
   const walls: Wall[] = [], roofs: {c: V; h: number; r: number}[] = [], picWalls: PicWall[] = []
   {
@@ -215,9 +216,12 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
         const pic = !!st && !namedFront && h<=13 && b.kind !== 'civic' && L >= 5 && h >= 6 && picWalls.length < (x.lite ? 220 : 480)
         if (pic) picWalls.push({a, e, L, nx, nz, h})
         if (st && b.kind !== 'civic' && !pic) walls.push({streetName:st.name,a, e, L, nx, nz, h, main: namedFront || st.cls === 'primary' || st.cls === 'secondary' || st.cls === 'tertiary' || st.kind !== 'street', storeys: Math.max(1, Math.floor((h - 1.2) / 3.1))})
-        if (st && !pic && wins.length < (x.lite ? 9000 : 16000)) {
-          const ry = Math.atan2(nx, nz), n = Math.floor((L - 1) / 2.7)
-          for (let fl = 1; fl * 3.1 + 1.2 < h; fl++) for (let k = 0; k < n; k++) {
+        // Short visible returns and courtyard sides get a sparser rhythm than the street.
+        const sideWall=localCity && !st && L>5 && h>5 && b.kind!=='civic' &&
+          rt.length>1 && segDist(rt,mid)<32
+        if ((st || sideWall) && !pic && wins.length < (localCity ? (x.lite ? 12000 : 20500) : (x.lite ? 9000 : 16000))) {
+          const ry = Math.atan2(nx, nz), n = Math.max(1,Math.floor((L - 1) / (sideWall ? 4.4 : 2.7)))
+          for (let fl = 1; fl * 3.1 + (localCity ? 1.45 : 1.2) < h; fl++) for (let k = 0; k < n; k++) {
             const t = (k + 0.5) / n, px = a.x + (e.x - a.x) * t + nx * 0.05, pz = a.z + (e.z - a.z) * t + nz * 0.05
             wins.push({x: px, y: fl * 3.1 + 0.6, z: pz, ry, lit: x.rnd() < (x.night ? 0.42 : 0.08), warm: x.rnd() < 0.7})
           }
@@ -248,7 +252,21 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
     const mk = (mat: THREE.Material, list: typeof wins) => { const cells = new Map<string, typeof wins>(); for (const w of list) { const k = Math.floor(w.x / 96) + ':' + Math.floor(w.z / 96); const cell = cells.get(k); if (cell) cell.push(w); else cells.set(k, [w]) } for (const cell of cells.values()) { const im = keep(new THREE.InstancedMesh(g, mat, cell.length)); cell.forEach((w, i) => { q.setFromAxisAngle(up, w.ry); im.setMatrixAt(i, m4.compose(at.set(w.x, w.y, w.z), q, one)) }); im.computeBoundingSphere(); G.add(im) } }
     mk(keep(new THREE.MeshBasicMaterial({color: new THREE.Color('#ffb27a').multiplyScalar(x.night ? 1.6 : 0.9), toneMapped: false})), wins.filter(w => w.lit && w.warm))
     mk(keep(new THREE.MeshBasicMaterial({color: new THREE.Color('#9ec2ff').multiplyScalar(x.night ? 1.3 : 0.8), toneMapped: false})), wins.filter(w => w.lit && !w.warm))
-    mk(keep(new THREE.MeshStandardMaterial({color: x.night ? '#2a2f3c' : '#5d6b7d', roughness: 0.2, metalness: 0.5})), wins.filter(w => !w.lit))
+    // Bake reveals, glazing, curtains and sill into the existing instanced pane.
+    const pane=localCity ? canvas(96,128,g=>{
+      const ath=d.club==='panathinaikos'
+      g.fillStyle='#35383b';g.fillRect(0,0,96,128)
+      g.fillStyle=ath?'#c5c6bf':'#dfd4bc';g.fillRect(3,4,90,120)
+      const sky=g.createLinearGradient(0,6,0,116)
+      sky.addColorStop(0,'#47505b');sky.addColorStop(.28,'#84949c');sky.addColorStop(1,'#30373c')
+      g.fillStyle=sky;g.fillRect(8,9,80,108)
+      g.fillStyle='rgba(232,222,193,.34)'
+      for(const u of [9,13,20,71,77,82])g.fillRect(u,11,3,101)
+      g.fillStyle='#c2bfb4';g.fillRect(46,8,4,110);g.fillRect(6,ath?32:83,84,4)
+      g.fillStyle='#ece4d6';g.fillRect(0,119,96,5)
+      g.fillStyle='rgba(24,22,22,.48)';g.fillRect(6,6,84,9)
+    },keep):null
+    mk(keep(new THREE.MeshStandardMaterial({map:pane,color:localCity?(x.night?'#656b76':'#ffffff'):(x.night?'#2a2f3c':'#5d6b7d'),roughness:localCity?.47:.2,metalness:localCity?.12:.5})), wins.filter(w => !w.lit))
   }
 
   // the walls nearest the walk wear the town's own fronts (town.ts: its balconies, awnings, shutters, doors, laundry,
@@ -953,9 +971,11 @@ function dressFronts(x: DistrictCtx, G: THREE.Group, walls: Wall[], roofs: {c: V
             {...at(w,t+(bw*.5-1.05)/w.L,.145),y:1.22,ry,sx:.064,sy:2.04,sz:.11})
           trimBudget-=4
         }
-        if (rnd() < 0.6) { const a = at(w, t, 0.75), list = awn[Math.floor(rnd() * awn.length)]!; list.push({x: a.x, y: 3.05, z: a.z, ry, rx: 0.32, sx: bw, sy: 0.06, sz: 1.5}) }
-        if (planters.length < (lite ? 24 : 60) && bw > 2.2 && r2() < 0.3) { const a = at(w, t + (r2() < 0.5 ? -1 : 1) * Math.min(0.42, (bw / 2 - 0.4) / w.L), 0.45); planters.push({x: a.x, y: 0.3, z: a.z, ry, sx: 0.9, sy: 0.6, sz: 0.4}) }
-        if (stools.length < (lite ? 16 : 40) && r2() < 0.12) { const a = at(w, t, 0.7); stools.push({x: a.x, y: 0.25, z: a.z, ry: ry + (r2() - 0.5) * 0.8, sx: 0.4, sy: 0.5, sz: 0.4}) }
+        if (rnd() < 0.6) { const a = at(w, t, 0.75), list = awn[Math.floor(rnd() * awn.length)]!; list.push({x: a.x, y: 3.05, z: a.z, ry, rx: 0.32, sx: bw, sy: 0.06, sz: 1.5})
+          if(localFront)list.push({...at(w,t,1.44),y:2.73,ry,sx:bw,sy:.2,sz:.045})
+        }
+        if (planters.length < (localFront ? (lite ? 46 : 116) : (lite ? 24 : 60)) && bw > 2.2 && r2() < 0.3) { const a = at(w, t + (r2() < 0.5 ? -1 : 1) * Math.min(0.42, (bw / 2 - 0.4) / w.L), 0.45); planters.push({x: a.x, y: 0.3, z: a.z, ry, sx: 0.9, sy: 0.6, sz: 0.4}) }
+        if (stools.length < (localFront ? (lite ? 28 : 70) : (lite ? 16 : 40)) && r2() < 0.12) { const a = at(w, t, 0.7); stools.push({x: a.x, y: 0.25, z: a.z, ry: ry + (r2() - 0.5) * 0.8, sx: 0.4, sy: 0.5, sz: 0.4}) }
       }
     }
     // the floors above: Athens' polykatoikia balcony across the whole front; Tel Aviv's rendered balconies, a bay or two
@@ -1193,23 +1213,46 @@ function dressKerbs(x: DistrictCtx, G: THREE.Group, d: District) {
   bodies.forEach((list, i) => {
     if (!list.length) return
     const hue = paints[i]!
-    if (!pilot || lite) {
+    if (!pilot) {
       batch(G, keep, box.clone(), std(hue, {metalness: 0.35}), list, !lite, 'district-parked')
       return
     }
     // Normalised to the body instance. Roof follows the cabin's 15 cm offset.
     const enamel = x.banned(hue) ? '#8a8f99' : hue
-    const pieces: [THREE.BufferGeometry, string][] = [[box.clone(), enamel],
-      [new THREE.BoxGeometry(.8,.055,old ? .39 : .32).translate(0,1.42,-.038),enamel]]
+    // Three longitudinal sections give the bonnet and boot different slopes.
+    const shell=new THREE.BoxGeometry(1,1,1,1,1,3)
+    const points=shell.getAttribute('position')
+    for(let j=0;j<points.count;j++){
+      const end=points.getZ(j), top=points.getY(j)>0
+      if(Math.abs(end)>.4){
+        points.setX(j,points.getX(j)*(old ? .94 : .88))
+        if(top)points.setY(j,end>0 ? (old ? .39 : .27) : .42)
+        else points.setZ(j,end*.95)
+      }
+    }
+    shell.computeVertexNormals()
+    const pieces: [THREE.BufferGeometry, string][] = [[shell, enamel],
+      [new THREE.BoxGeometry(.81,.075,old ? .39 : .32).translate(0,1.42,-.038),enamel]]
     for (const end of [-1,1]) {
       const face = (w:number,h:number,u:number,v:number) =>
         new THREE.PlaneGeometry(w,h).rotateY(end > 0 ? 0 : Math.PI).translate(u,v,end*.503)
-      pieces.push([face(.97,.14,0,-.28),old ? '#c1c3bc' : '#303238'],
+      pieces.push([face(.94,.14,0,-.28),old ? '#c1c3bc' : '#303238'],
         [face(.27,.18,0,.01),'#e1ded1'])
-      for (const side of [-1,1]) pieces.push([face(.19,.22,side*.355,.2),
+      for (const side of [-1,1]) pieces.push([face(.19,.18,side*.335,.13),
         end > 0 ? '#ede9d9' : x.banned('#922f29') ? '#7b6662' : '#922f29'])
     }
-    batch(G, keep, painted(pieces), std('#ffffff',{vertexColors:true,metalness:.28,roughness:.43}),list,true,'district-parked')
+    for(const side of [-1,1]){
+      const flank=(w:number,h:number,u:number,v:number,out:number)=>
+        new THREE.PlaneGeometry(w,h).rotateY(side*Math.PI/2).translate(side*out,v,u)
+      pieces.push([flank(.65,.044,0,.09,.502),old?'#cccac2':'#24262b'],
+        [new THREE.BoxGeometry(.038,.92,.026).rotateZ(side*.066).translate(.43*side,.96,-.041),enamel])
+      if(!lite){
+        pieces.push([new THREE.BoxGeometry(.092,.13,.048).translate(.488*side,.65,.153),enamel])
+        for(const z of [-.207,.034])pieces.push([flank(.044,.045,z,.305,.505),'#dddcd5'])
+      }
+    }
+    pieces.push([new THREE.PlaneGeometry(.384,.19).translate(0,.11,.504),'#25272a'])
+    batch(G, keep, painted(pieces), std('#ffffff',{vertexColors:true,metalness:.28,roughness:.43}),list,!lite,'district-parked')
   })
   const cabin = box.clone()
   const glass = std(pilot ? '#354b61' : '#2a3038', {roughness: 0.1, metalness: 0.6})
@@ -1223,7 +1266,13 @@ function dressKerbs(x: DistrictCtx, G: THREE.Group, d: District) {
     if (!lite) reflectStreet(glass,false)
   }
   batch(G, keep, cabin, glass, cabins)
-  batch(G, keep, new THREE.CylinderGeometry(1, 1, 1, 8), std('#141518'), wheels)
+  batch(G, keep, new THREE.CylinderGeometry(1, 1, 1, pilot ? 12 : 8), std('#141518'), wheels)
+  if(pilot){
+    batch(G,keep,new THREE.CylinderGeometry(.57,.57,1.04,10),std(old?'#bcb8ab':'#969ca3',{metalness:.52}),wheels,false,'district-hubs')
+    batch(G,keep,new THREE.PlaneGeometry(.98,.94).rotateX(-Math.PI/2),
+      keep(new THREE.MeshBasicMaterial({color:'#201d19',transparent:true,opacity:.32,depthWrite:false})),
+      bodies.flat().map(b=>({...b,y:.046})),false,'district-car-contact')
+  }
   { const near = bins.slice(0, lite ? 50 : 120), binMat = std(x.town === 'ath' ? '#5f7a5a' : '#6b6f75')
     realPieces(G, keep, 'trash-can', batch(G, keep, new THREE.CylinderGeometry(0.5, 0.45, 1, 10), binMat, near, false, 'district-bin'), near, 'district-bin', {tint: x.town === 'ath' ? '#5f7a5a' : undefined, tintK: 0.5})
     batch(G, keep, new THREE.CylinderGeometry(0.5, 0.45, 1, 10), binMat, bins.slice(near.length), false, 'district-bin') }
