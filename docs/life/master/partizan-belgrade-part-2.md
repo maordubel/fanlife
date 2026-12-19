@@ -1,5 +1,24 @@
 # LIFE — THE MASTER SCRIPT · Partizan Belgrade · part 2
 
+#### Where were you that night? · age 61 · memory
+
+> **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
+> *Years later, somebody brings it up, the way people do: 19 July 2011, “Shkëndija 0-1 Partizan”.*
+> **Marko:** Where were you that night?
+
+- **Tell it as it was**
+  - **Luka:** Inside. I was inside. I can still tell you where I stood.
+  - what stays: “You told it as it was.” · reputation +1
+
+- **Name everyone who was with you** — mini-game: `who-was-there`
+  - Nobody, you came alone. Then everybody around you.
+  - after the game: clean “Every name, in order. Nobody left out.” · scrappy “You missed one. You remember him on the way home.” · missed “The names blur. The night doesn’t.”
+  - what stays: “You named everybody who was with you that night.” · nothing material
+
+- **“Around.” Leave it at that**
+  - Some nights you keep for yourself.
+  - what stays: “You kept that night to yourself.” · nothing material
+
 ### 30 August 2012 · europe · Partizan 1-0 Tromsø
 
 - **Source:** UEFA · Partizan 1-0 Tromsø · 2012-08-30 (UEFA, https://www.uefa.com/uefaeuropaleague/match/2009863--)
@@ -15332,6 +15351,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.mem.hero.doubt`: “You never liked my hero. Say it again. I want to hear you argue.”
 - `story.mem.idle.dad.radio`: “Luka, my aerial man. Nobody breathe till half-time.”
 - `story.mem.idle.dad.way-in`: “Luka. Still got your half of the ticket? Course you have.”
+- `story.mem.idle.dad.way-in.goal`: “Luka. Eight years old and you saw that goal from my shoulders. Men waited half their lives for that.”
 - `story.mem.idle.kiosk.shirt`: “Luka. The shirt still fits? Course it does.”
 - `story.mem.idle.mate.assist`: “Luka! Same pass tomorrow. I’ll say I meant it.”
 - `story.mem.idle.mate.score`: “Luka! You looked right and went left. Do it again tomorrow.”

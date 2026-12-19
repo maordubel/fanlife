@@ -14,6 +14,11 @@ import {clubSkin} from './skins'
 import {clubWorld} from '@/lib/clubs/world'
 import {ritualFor} from '@/lib/life/universal/ritual'
 import {CLUB_SPELLINGS} from '@/lib/clubs/spellings'
+import {englishName} from '@/lib/clubs/rumble-xi/names'
+import {enName, hasNonLatin} from '@/lib/clubs/english'
+
+/** every name on screen is English (rule names-english): a scorer the archive wrote in Hebrew or Greek is printed by its reviewed English name, else the house transliteration */
+export const enMan = (club: string | null, n: string): string => { const e = club ? englishName(club, '', n) : n; return hasNonLatin(e) ? enName(e) : e }
 
 const scriptOf = (s: string, fallback: string) => /[֐-׿]/.test(s) ? 'he' : /[Ͱ-Ͽ]/.test(s) ? 'el' : fallback === 'he' || fallback === 'el' ? 'en' : fallback
 
@@ -70,7 +75,7 @@ export function lifeAnchors(data: Pick<ClubData, 'archive' | 'timeline' | 'sourc
  * recorded match is answered: two matches on one day is a question, not a fact. Used for the nights the pack curated
  * whose own title is not a scoreline (a row called "Minute 86" still stands on a recorded match).
  */
-export function lifeMatches(data: Pick<ClubData, 'matches' | 'goals'>): Record<string, MatchFacts> {
+export function lifeMatches(data: Pick<ClubData, 'matches' | 'goals'>, club: string | null = null): Record<string, MatchFacts> {
   type Row = {on?: string; home?: string; away?: string; homeGoals?: number; awayGoals?: number; us?: string | null; scorers?: {name: string; minute: number | null}[]; lineup?: string[]}
   const byDay = new Map<string, Row[]>()
   for (const f of data.matches ?? []) {
@@ -97,11 +102,17 @@ export function lifeMatches(data: Pick<ClubData, 'matches' | 'goals'>): Record<s
     const v = rows[0]!, us = v.us as 'home' | 'away', ours = us === 'home' ? v.homeGoals! : v.awayGoals!, theirs = us === 'home' ? v.awayGoals! : v.homeGoals!
     const own = (v.scorers ?? []).filter(x => x && typeof x.name === 'string')
     const fromGoals = goalsOn.get(day) ?? []
-    const scorers = own.length === ours ? own.map(x => ({name: x.name, minute: Number.isInteger(x.minute) ? x.minute : null})) : fromGoals.length === ours ? fromGoals : []
+    const scorers = (own.length === ours ? own.map(x => ({name: x.name, minute: Number.isInteger(x.minute) ? x.minute : null})) : fromGoals.length === ours ? fromGoals : []).map(x => ({...x, name: enMan(club, x.name)}))
     out[day] = {home: v.home!, away: v.away!, homeGoals: v.homeGoals!, awayGoals: v.awayGoals!, us, result: ours > theirs ? 'won' : ours < theirs ? 'lost' : 'drew', note: null,
       ...(scorers.length || (v.lineup?.length ?? 0) === 11 ? {detail: {scorers, lineup: (v.lineup?.length ?? 0) === 11 ? v.lineup! : [], bench: []}} : {})}
   }
   return out
+}
+
+/** the pack's own match record, its scorers in English */
+function englishDetails<D extends {scorers: {name: string; minute: number | null}[]}>(club: string, t: Record<string, D> | null): Record<string, D> | undefined {
+  if (!t) return undefined
+  return Object.fromEntries(Object.entries(t).map(([day, d]) => [day, {...d, scorers: d.scorers.map(x => ({...x, name: enMan(club, x.name)}))}]))
 }
 
 const cache = new Map<string, LifePack>()
@@ -129,7 +140,7 @@ export function clubLife(data: ClubData, story: {locale?: 'en' | 'he'; season?: 
     aliases: [...new Set([...(selection?.aliases ?? []), ...(CLUB_SPELLINGS[id] ?? [])])],
     skin, skinIssues: issues, skinPending: pending,
     cast, timeline: has(LIFE_TIMELINE), selection,
-    anchors: lifeAnchors(data), details: has(LIFE_MATCH_DETAIL) ?? undefined, matches: lifeMatches(data), dataVersion: data.version,
+    anchors: lifeAnchors(data), details: englishDetails(id, has(LIFE_MATCH_DETAIL)), matches: lifeMatches(data, id), dataVersion: data.version,
     storyLocale: story.locale,
     ...(story.season === false ? {season: false} : {}),
     culture: clubWorld(id)?.culture ?? [],

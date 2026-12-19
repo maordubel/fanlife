@@ -52,6 +52,8 @@ export type HudProps = {
   /** a play glass is up: the ticket steps back */
   quiet?: boolean
   reduced?: boolean
+  /** the road ahead is long: one tap cuts to a few strides short of it (cut.ts) */
+  onCut?: () => void
 }
 
 const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
@@ -132,6 +134,7 @@ export function Hud(p: HudProps) {
               ? <button type="button" className={ui.job + ' min-h-tap'} data-free={p.free} onClick={p.onNotebook} aria-label={w('hood.note.open')} data-life="hood-notebook-door">{!p.free && <small className={ui.jobKick} aria-hidden="true">{w('hood.hud.mission')}</small>}<b key={p.objective}>{p.objective}</b></button>
               : <div className={ui.job} data-free={p.free}>{!p.free && <small className={ui.jobKick} aria-hidden="true">{w('hood.hud.mission')}</small>}<b key={p.objective}>{p.objective}</b></div>}
             <span className={ui.way}><i ref={refs.arrow} aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l8 19-8-5-8 5z" /></svg></i><bdi ref={refs.dist} /></span>
+            {p.onCut && <button type="button" className={ui.cut + ' min-h-tap'} onClick={p.onCut} aria-label={w('hood.hud.cut.label')} data-life="hood-cut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l7 7-7 7M12 5l7 7-7 7" /></svg><span>{w('hood.hud.cut')}</span></button>}
           </div>
           {tick && (
             <div className={ui.tick} role="status" data-hot={!!p.feel!.clock?.hot} data-life="hood-tick">

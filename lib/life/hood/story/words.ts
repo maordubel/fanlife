@@ -6,6 +6,7 @@
  * has none). A date or a score is never written here: it comes from the archive night, printed as recorded.
  * Same shape as `lib/life/hood/words.ts`: a key table and one function, so a second language is a second table.
  */
+import {tr} from '@/lib/life/hood/lang'
 import {DRAMA_KEEPS} from './drama/keeps'
 import {ENTRY_WORDS} from './entry-words'
 import {ARC_WORDS} from './arc-words'
@@ -225,6 +226,6 @@ export const STORY_WORDS: Record<string, string> = {...DRAMA_KEEP_WORDS, ...NARR
 export const addStoryWords = (w: Record<string, string>): void => { Object.assign(STORY_WORDS, w) }
 
 export function storyWord(key: StoryKey | string, vars: Record<string, string> = {}): string {
-  const s = STORY_WORDS[key] ?? key
+  const s = tr(key) ?? STORY_WORDS[key] ?? key
   return s.replace(/\{(\w+)\}/g, (_, k: string) => vars[k] ?? `{${k}}`)
 }
