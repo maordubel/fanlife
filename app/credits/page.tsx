@@ -288,6 +288,9 @@ function MapsShelf({ rows }: { rows: MapSource[] }) {
       <header className={css.shelfHead}>
         <h2 id="city-maps-h">{copy.mapsTitle}</h2>
         <p>{copy.mapsDesc}</p>
+        <p dir="ltr">Athens and Tel Aviv horizons — produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</p>
+        <p dir="ltr">Athens footprint estimates adapted from <a href="https://eubucco.com/">EUBUCCO v0.2</a>, © OpenStreetMap contributors. <a href="/life/city/tex/height-data.json" download>Download the Athens estimates</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a></p>
+        <p dir="ltr">Terrazzo Tiles, Old Mosaic Floor and Plastered Wall by Amal Kumar, Poly Haven (CC0).</p>
       </header>
       <ul className={css.rows}>
         {rows.map((row) => (

@@ -4,7 +4,10 @@
  * the street's own materials (the stage's asphalt and slabs, its plaster, its facade grain and its windows): the look
  * is the engine's, only the layout is the city's. Lamps along every pavement. Buildings on a room's lot give way.
  */
+import {slopes, localHeights} from './cityRelief'
+import {localStreet, shopSites} from './localStreet'
 import * as THREE from 'three'
+import {ImprovedNoise} from 'three/examples/jsm/math/ImprovedNoise.js'
 import type {District, DBuilding} from '@/lib/life/hood/district/build'
 import type {Rect} from '@/lib/life/rush/level'
 import {carriageway, approach} from '../../hood/district/carriageway'
@@ -108,16 +111,34 @@ const segDist = (p: V[], q: V) => { let m = Infinity; for (let i = 0; i + 1 < p.
 const areaOf = (p: V[]) => { let a = 0; for (let i = 0, j = p.length - 1; i < p.length; j = i++) a += (p[j]!.x + p[i]!.x) * (p[j]!.z - p[i]!.z); return a / 2 }
 const open = (p: V[]) => (p.length > 3 && p[0]!.x === p[p.length - 1]!.x && p[0]!.z === p[p.length - 1]!.z ? p.slice(0, -1) : p)
 
-export type DistrictDress = {group: THREE.Group; lamps: V[]; /** the bus on its line (sim seconds); `ride` holds it where he rides it */ update(t: number, ride?: {u: number; back: boolean} | null): void; dispose(): void}
+export function cityGlowTexture(){
+  const c=document.createElement('canvas');c.width=c.height=128
+  const g=c.getContext('2d')!,r=g.createRadialGradient(64,64,0,64,64,64)
+  r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.25,'rgba(255,255,255,.55)');r.addColorStop(1,'rgba(255,255,255,0)')
+  g.fillStyle=r;g.fillRect(0,0,128,128)
+  const texture=new THREE.CanvasTexture(c);texture.colorSpace=THREE.SRGBColorSpace
+  return texture
+}
+
+export type DistrictDress = {setEvening?:(lit:number)=>void; group: THREE.Group; lamps: V[]; /** the bus on its line (sim seconds); `ride` holds it where he rides it */ update(t: number, ride?: {u: number; back: boolean} | null): void; dispose(): void}
 
 export function dressDistrict(x: DistrictCtx): DistrictDress {
   // what is drawn at body height is also solid (footprints.addSolids): collected while the batches are laid, handed to
   // the sim's own district (the level's, not the year-filtered copy below) at the end
   const simDistrict = x.district; SOLIDS = []; DISTRICT = x.district
+  const heights=localHeights[x.district.club]
+  if (heights) {
+    // Render-only overlay. Authoritative survey, storey and direct heights win.
+    const buildings=x.district.buildings.map(b=>{
+      const h=b.hm==='fallback' ? heights[b.id] : undefined
+      return h===undefined ? b : {...b,h,levels:Math.max(1,Math.round(h/3.1))}
+    })
+    x={...x,district:{...x.district,buildings}}
+  }
   // a tower the city's register dates after the story's year is not on the skyline yet (Tel Aviv-Yafo layer 513, `y`)
   if (x.year != null) x = {...x, district: {...x.district, buildings: x.district.buildings.filter(b => !b.y || b.y <= x.year! || b.h < 21)}}
   const {district: d, keep} = x
-  const G = new THREE.Group(); G.name = 'district'; x.scene.add(G)
+  const G = new THREE.Group(); G.name = 'district'; G.userData.pilotSurfaces = d.club==='hapoel-tel-aviv'||d.club==='panathinaikos'; x.scene.add(G)
   // the city's own surfaces (Poly Haven, CC0; scripts/life/city/textures.py): `metres` is how much ground one tile covers
   const loader = new THREE.TextureLoader()
   // THE WORKER's own ground plates (`public/life/art/*--tile.webp`, catalogue class `tlv`: Tel Aviv only, rule life-worker-art)
@@ -126,7 +147,9 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   const tex = (name: string, metres: number, unit: number) => { const t = keep(name.startsWith('worker:') ? plate(`/life/art/${name.slice(7)}.webp`) : loader.load(`/life/city/tex/${name}.webp`)); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.repeat.set(unit / metres, unit / metres); return t }
   x.roadMat.map = tex('asphalt', 7, 8); x.roadMat.color.set('#ffffff'); x.roadMat.needsUpdate = true
   x.paveMat.map = tex(x.town === 'ath' ? 'sidewalk-ath' : x.town === 'tlv' ? 'worker:panoBloomWalk3--tile' : 'sidewalk-tlv', x.town === 'ath' ? 2.4 : x.town === 'tlv' ? 2.6 : 1.6, 8); x.paveMat.color.set('#ffffff'); x.paveMat.needsUpdate = true
-  x.facadeTex = tex(x.town === 'ath' ? 'plaster-b' : 'plaster-a', 3.5, 4)
+  x.facadeTex = G.userData.pilotSurfaces && x.year!=null && x.year<2000
+    ? tex('weathered', 2, 4)
+    : tex(x.town === 'ath' ? 'plaster-b' : 'plaster-a', 3.5, 4)
   const C = (h: string) => new THREE.Color(x.banned(h) ? '#d8d0c2' : h)
 
   const tileKey = (p: V) => Math.floor(p.x / 192) + ':' + Math.floor(p.z / 192)
@@ -205,6 +228,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   }
 
   /* the buildings: each footprint raised to its storeys, its plaster, a darker plinth, its windows on the street side */
+  const erosion=new ImprovedNoise()
   const localCity=d.club==='panathinaikos'||d.club==='hapoel-tel-aviv'
   const wins: {x: number; y: number; z: number; ry: number; lit: boolean; warm: boolean}[] = []
   const walls: Wall[] = [], roofs: {c: V; h: number; r: number}[] = [], picWalls: PicWall[] = []
@@ -248,7 +272,8 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
       const key = tileKey(p[0]!)
       if (!blocks.has(key)) blocks.set(key, {pos: [], uv: [], col: [], idx: []})
       const {pos, uv, col, idx} = blocks.get(key)!
-      const tint = C(x.plaster[Math.floor(x.rnd() * x.plaster.length)]!), plinth = tint.clone().multiplyScalar(0.62), h = Math.max(3.4, b.h + (x.rnd() - 0.5) * 1.2)
+      const tint = C(x.plaster[Math.floor(x.rnd() * x.plaster.length)]!), plinth = tint.clone().multiplyScalar(0.62), jitter = (x.rnd() - 0.5) * 1.2
+      const h = G.userData.pilotSurfaces && b.hm ? b.h : Math.max(3.4, b.h + jitter)
       const civic = b.kind === 'civic' ? 0.92 : 1
       // walls: each edge as a plinth band and the wall above it
       let run = 0
@@ -259,7 +284,13 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
           const k = pos.length / 3
           pos.push(a.x, y0, a.z, e.x, y0, e.z, e.x, y1, e.z, a.x, y1, a.z)
           uv.push(run / 4, y0 / 4, (run + L) / 4, y0 / 4, (run + L) / 4, y1 / 4, run / 4, y1 / 4)
-          for (let v = 0; v < 4; v++) col.push(cc.r * civic, cc.g * civic, cc.b * civic)
+          // Stable street-level staining baked into shared vertices. No extra material or frame work.
+          for(let v=0;v<4;v++){
+            const q=v===0||v===3?a:e
+            const base=localCity && y0===0 && v<2
+            const shade=base ? .85+.15*erosion.noise(q.x*.24,.37,q.z*.24) : 1
+            col.push(cc.r*civic*shade,cc.g*civic*shade,cc.b*civic*shade)
+          }
           idx.push(k, k + 2, k + 1, k, k + 3, k + 2)
         }
         // windows on a wall that faces a street, one row a storey
@@ -327,17 +358,28 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   // the walls nearest the walk wear the town's own fronts (town.ts: its balconies, awnings, shutters, doors, laundry,
   // plants and units, built for the made-up street), carried onto the real walls; the rest the light ones below
   const towned = dressTownFronts(x, G, walls, d)
-  dressFronts(x, G, walls.slice(towned), roofs, d)
+  const shopLabels: Label[] = []
+  dressFronts(x, G, walls.slice(towned), roofs, d, shopLabels)
   void dressPictures(x, G, picWalls, d)
 
   /* lamps along the pavements, every 26 m, on the kerb side */
-  const lamps: V[] = []
+  const lamps: V[] = [], labels: Label[] = []
+  const lampRoad=carriageway(d.streets)
+  const entrance=d.rooms.find(r=>r.id==='ground')?.door
+  const pilot = d.club==='hapoel-tel-aviv' || d.club==='panathinaikos'
   for (const s of d.streets) {
     if (s.road <= 0) continue
     let carry = 0
     for (let i = 0; i + 1 < s.p.length; i++) {
       const a = s.p[i]!, b = s.p[i + 1]!, L = Math.hypot(b.x - a.x, b.z - a.z), nx = -(b.z - a.z) / (L || 1), nz = (b.x - a.x) / (L || 1)
-      for (let t = 26 - carry; t < L; t += 26) { const sd = lamps.length % 2 ? 1 : -1, off = s.road / 2 + 0.6; lamps.push({x: a.x + (b.x - a.x) * t / L + nx * off * sd, z: a.z + (b.z - a.z) * t / L + nz * off * sd}) }
+      for (let t = 26 - carry; t < L; t += 26) { const sd = lamps.length % 2 ? 1 : -1, off = s.road / 2 + 0.6; lamps.push({x: a.x + (b.x - a.x) * t / L + nx * off * sd, z: a.z + (b.z - a.z) * t / L + nz * off * sd})
+        const at=lamps[lamps.length-1]!
+        if(pilot && (lampRoad(at,.18)||approach(entrance,at,.45))){lamps.pop();continue}
+        if (pilot && L>0 && s.walk>=1.4) {
+          const text = localStreet[s.id] ?? s.name
+          if (text && /[א-תΑ-ω]/.test(text)) labels.push({...lamps[lamps.length-1]!, dx:(b.x-a.x)/L, dz:(b.z-a.z)/L, text, boulevard:s.kind==='boulevard'})
+        }
+      }
       carry = (carry + L) % 26
     }
   }
@@ -345,21 +387,39 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   for (let i = lamps.length - 1; i >= 0; i--) if (roadAt(d, lamps[i]!.x, lamps[i]!.z, 0.2)) lamps.splice(i, 1)
   {
     const poles = new THREE.InstancedMesh(keep(new THREE.CylinderGeometry(0.07, 0.1, 6.5, 8)), keep(new THREE.MeshStandardMaterial({color: '#22252c', roughness: 0.6})), Math.max(1, lamps.length))
-    const heads = new THREE.InstancedMesh(keep(new THREE.SphereGeometry(0.22, 10, 8)), keep(new THREE.MeshBasicMaterial({color: new THREE.Color('#ffd9b8').multiplyScalar(x.night ? 3.2 : 1), toneMapped: false})), Math.max(1, lamps.length))
+    const heads = new THREE.InstancedMesh(keep(new THREE.SphereGeometry(0.22, 10, 8)), keep(new THREE.MeshBasicMaterial({color: new THREE.Color(pilot ? '#e2e8f4' : '#ffd9b8').multiplyScalar(x.night ? (pilot ? 1.35 : 3.2) : 1), toneMapped: false})), Math.max(1, lamps.length))
     const m4 = new THREE.Matrix4()
     lamps.forEach((l, i) => { poles.setMatrixAt(i, m4.makeTranslation(l.x, 3.25, l.z)); heads.setMatrixAt(i, m4.makeTranslation(l.x, 6.55, l.z)) })
     poles.count = heads.count = lamps.length; poles.computeBoundingSphere(); heads.computeBoundingSphere(); G.add(poles, heads)
   }
 
+  // Depth-tested light sprites share one draw, including on phones. No second scene render.
+  let setEvening: DistrictDress['setEvening']
+  if(pilot && x.glowTex && lamps.length){
+    const geometry=keep(new THREE.BufferGeometry())
+    geometry.setAttribute('position',new THREE.Float32BufferAttribute(lamps.flatMap(l=>[l.x,6.55,l.z]),3))
+    const material=keep(new THREE.PointsMaterial({map:x.glowTex,size:2.8,color:(x.year??1995)<2000?'#ffd3a0':'#e2ecff',
+      transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}))
+    const halos=new THREE.Points(geometry,material)
+    halos.name='district-lamp-halos';halos.userData.noMirror=true;G.add(halos)
+    setEvening=lit=>{
+      material.opacity=.42*THREE.MathUtils.smoothstep(lit,.22,.93)
+      halos.visible=material.opacity>.005
+    }
+    setEvening(x.night?1:0)
+  }
+  if (pilot) streetPlates(x, G, d, labels, shopLabels)
   dressMarkings(x, G, d)
   x.cityTex = tex
+  const profile=slopes[d.club]
+  if (profile) dressRelief(x,G,profile)
   dressSkyline(x, G, d)
-  dressCharacter(x, G, d)
+  dressCharacter(x, G, d, lamps)
   const bus = dressBus(x, G, d)
   dressKerbs(x, G, d)
   const smiles = dressSmiles(x, G, d)
   addSolids(simDistrict, [...SOLIDS, ...lamps.map(l => ({x: l.x, z: l.z, r: 0.1 + BODY_R}))]); SOLIDS = null; DISTRICT = null
-  return {group: G, lamps, update: (t, ride) => { for (const m of seas) { const u = (m.material as THREE.Material).userData.time as {value: number} | undefined; if (u) u.value = t } bus?.(t, ride ?? null); townUpdate?.({x: 0, z: 0}, t, 1 / 60); smiles(t) }, dispose() { x.scene.remove(G) }}
+  return {group: G, lamps, setEvening, update: (t, ride) => { for (const m of seas) { const u = (m.material as THREE.Material).userData.time as {value: number} | undefined; if (u) u.value = t } bus?.(t, ride ?? null); townUpdate?.({x: 0, z: 0}, t, 1 / 60); smiles(t) }, dispose() { x.scene.remove(G) }}
 }
 
 
@@ -403,8 +463,9 @@ function batch(G: THREE.Group, keep: DistrictCtx['keep'], g: THREE.BufferGeometr
   if (KERBSIDE.has(name) && DISTRICT) { const d = DISTRICT; list = list.filter(p => !roadAt(d, p.x, p.z, 0.15)); if (!list.length) return made }
   if (SOLID.has(name)) solidsOf(g, list)
   const cells = new Map<string, Put[]>()
+  const span = name==='district-zebra' || name==='district-road-dashes' ? 144 : 96
   for (const p of list) {
-    const key = Math.floor(p.x / 96) + ':' + Math.floor(p.z / 96)
+    const key = Math.floor(p.x / span) + ':' + Math.floor(p.z / span)
     const cell = cells.get(key)
     if (cell) cell.push(p); else cells.set(key, [p])
   }
@@ -434,7 +495,7 @@ function every(p: V[], step: number, off: number, start = step / 2): {x: number;
   return out
 }
 
-function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District) {
+function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[]) {
   const {keep, rnd, lite} = x
   const std = (c: string, o: THREE.MeshStandardMaterialParameters = {}) => keep(new THREE.MeshStandardMaterial({color: x.banned(c) ? '#8a8f99' : c, roughness: 0.8, ...o}))
   const glow = (c: string, k: number) => keep(new THREE.MeshBasicMaterial({color: new THREE.Color(c).multiplyScalar(k), toneMapped: false}))
@@ -515,6 +576,29 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District) {
   batch(G, keep, new THREE.SphereGeometry(0.26, 12, 10), glow('#fff1dc', x.night ? 2.6 : 1.05), globes)
   batch(G, keep, box.clone(), std('#d9cbb3', {roughness: 0.9}), ledges, false, 'district-sea-wall')
   batch(G, keep, box.clone(), std('#cbb99c', {roughness: 0.9}), steps)
+  // Keep the walking line free. These kerb seats are set dressing, not surveyed furniture.
+  if (d.club==='hapoel-tel-aviv') {
+    for (const s of d.streets) {
+      if (!/jerusalem|ירושלים/i.test(s.name ?? '') || s.road<=0 || s.walk<1.8) continue
+      for (const side of [-1,1]) for (const q of every(s.p,38,side*(s.road/2+.63),side>0?14:23)) {
+        const close = (p: V, r:number) => (p.x-q.x)**2+(p.z-q.z)**2 < r*r
+        if (d.rooms.some(r=>close(r.door,6)) || d.signals.some(p=>close(p,6)) ||
+            benches.some(p=>close(p,12)) || lamps.some(p=>close(p,1.45)) ||
+            (d.trees??[]).some(p=>close(p,1.5)) ||
+            x.lots.some(r=>q.x>r.x0-1 && q.x<r.x1+1 && q.z>r.z0-1 && q.z<r.z1+1) ||
+            d.streets.some(t=>t!==s && t.road>0 && segDist(t.p,q)<t.road/2+1.1)) continue
+        benches.push({x:q.x,y:.45,z:q.z,ry:q.ry})
+      }
+    }
+  }
+  // Existing promenade seats had no supports. Reuse the same box and material.
+  if (d.club==='hapoel-tel-aviv' || d.club==='panathinaikos') {
+    const seats=benches.length
+    for(let i=0;i<seats;i++) {
+      const p=benches[i]!, ry=p.ry??0
+      for(const offset of [-.65,.65]) benches.push({x:p.x+Math.sin(ry)*offset,y:.195,z:p.z+Math.cos(ry)*offset,ry,sx:.78,sy:3.25,sz:.065})
+    }
+  }
   batch(G, keep, box.clone().scale(0.55, 0.12, 1.9), std('#7a5a3e'), benches, false, 'district-bench')
   batch(G, keep, box.clone(), std('#e9e4d8'), huts, !lite, 'district-lifeguard')
   batch(G, keep, box.clone(), std('#8a6a4a'), legs)
@@ -762,6 +846,68 @@ function leafy(x: DistrictCtx, G: THREE.Group, list: Put[], r: number, hue: [str
 
 /* ───────────── the paint on the road: the centre dashes of a two-way street, lane dashes on the wide ones, zebra
    crossings at the lights (where he crosses), all near the walk ───────────── */
+type Label = V & {dx:number; dz:number; text:string; boulevard:boolean; shop?:boolean}
+
+// One dynamic atlas and one draw for both faces of all blades. Existing poles only.
+function streetPlates(x: DistrictCtx, G: THREE.Group, d: District, labels: Label[], shops: Label[]) {
+  const chosen: Label[] = []
+  const route = d.route ?? []
+  const priority = (q: Label) => {
+    const walk = segDist(route, q)
+    const door = d.rooms.reduce((n,r) => Math.min(n,Math.hypot(q.x-r.door.x,q.z-r.door.z)), Infinity)
+    return Math.min(walk,door) - (q.boulevard ? 18 : 0)
+  }
+  const ranked = labels.map(q => ({q, score: priority(q)})).sort((a,b) => a.score-b.score)
+  for (const {q,score} of ranked) {
+    if (chosen.length >= (x.lite ? 32 : 64)-shops.length || score > 110) break
+    if (chosen.some(r => Math.hypot(q.x-r.x,q.z-r.z) < (r.text===q.text ? 110 : 22))) continue
+    chosen.push(q)
+  }
+  chosen.push(...shops.slice(0,x.lite?8:16))
+  if (!chosen.length || typeof document==='undefined') return
+  const canvas = document.createElement('canvas')
+  canvas.width = 1024
+  canvas.height = x.lite ? 512 : 1024
+  const c = canvas.getContext('2d')
+  if (!c) return
+  const pos:number[] = [], uv:number[] = [], idx:number[] = []
+  const blue = x.town==='ath' ? '#183862' : '#194a59'
+  c.fillStyle=blue
+  c.fillRect(0,0,canvas.width,canvas.height)
+  c.textAlign='center'
+  c.textBaseline='middle'
+  chosen.forEach((q,i) => {
+    const u=i%4*256, v=Math.floor(i/4)*64
+    if(q.shop) {
+      c.fillStyle='#653a32'
+      c.fillRect(u,v,256,64)
+    }
+    c.direction=x.town==='tlv'?'rtl':'ltr'
+    c.strokeStyle='#e6eceb'
+    c.lineWidth=2
+    c.strokeRect(u+5,v+5,246,54)
+    c.fillStyle='#ffffff'
+    c.font='bold 34px Arial, sans-serif'
+    c.fillText(q.text,u+128,v+33,228)
+    // Two readable faces, no mirrored text from the other approach.
+    for (const side of (q.shop ? [1] : [-1,1])) {
+      const base=pos.length/3
+      for (const [a,b] of [[-1,0],[1,0],[1,1],[-1,1]] as const) {
+        const lateral=a*side*(q.shop ? 1.08 : .86)
+        pos.push(q.x+q.dz*lateral+side*q.dx*0.115,(q.shop?2.16:2.52)+b*0.43,q.z-q.dx*lateral+side*q.dz*0.115)
+        uv.push((u+(a<0?2:254))/1024,1-(v+(b?2:62))/canvas.height)
+      }
+      idx.push(base,base+1,base+2,base,base+2,base+3)
+    }
+  })
+  const map=x.keep(new THREE.CanvasTexture(canvas))
+  map.colorSpace=THREE.SRGBColorSpace
+  map.anisotropy=2
+  const mesh=new THREE.Mesh(x.keep(geo(pos,uv,idx)),x.keep(new THREE.MeshBasicMaterial({map,toneMapped:false})))
+  mesh.name='district-street-plates'
+  G.add(mesh)
+}
+
 function dressMarkings(x: DistrictCtx, G: THREE.Group, d: District) {
   const route = d.route ?? [], near = (q: V) => route.length < 2 || segDist(route, q) < MARK_REACH
   const dash: Put[] = [], zebra: Put[] = []
@@ -770,14 +916,43 @@ function dressMarkings(x: DistrictCtx, G: THREE.Group, d: District) {
     const lanes = s.road >= 12 ? (s.oneway ? [-s.road / 6, s.road / 6] : [0, -s.road / 4, s.road / 4]) : s.oneway ? [] : [0]
     for (const o of lanes) for (const q of every(s.p, 6, o, 1.5)) if (near(q)) dash.push({x: q.x, y: 0.036, z: q.z, ry: q.ry, sx: o === 0 && !s.oneway && s.road >= 12 ? 0.22 : 0.14, sy: 0.01, sz: o === 0 && !s.oneway && s.road >= 12 ? 6 : 3})
   }
+  const crossings: (V & {ry:number; width:number})[] = []
+  const pilot = d.club==='hapoel-tel-aviv' || d.club==='panathinaikos'
   for (const sg of d.signals ?? []) {
     if (!near(sg)) continue
     let best: {s: DStreetT; d: number; i: number} | null = null
     for (const s of d.streets) { if (s.road < 6 || s.cls === 'pedestrian') continue; for (let i = 0; i + 1 < s.p.length; i++) { const a = s.p[i]!, b = s.p[i + 1]!; const dd = segDist([a, b], sg); if (!best || dd < best.d) best = {s, d: dd, i} } }
     if (!best || best.d > 8) continue
     const a = best.s.p[best.i]!, b = best.s.p[best.i + 1]!, L = Math.hypot(b.x - a.x, b.z - a.z) || 1, dx = (b.x - a.x) / L, dz = (b.z - a.z) / L, ry = Math.atan2(dx, dz)
+    // A signal can be on the pavement. Project to the carriageway and keep the whole stripe on this segment.
+    if (pilot) {
+      if (L < 3.2) continue
+      const t = (sg.x-a.x)*dx + (sg.z-a.z)*dz
+      const at = Math.max(1.55,Math.min(L-1.55,t+(t<L/2?4:-4)))
+      const cx=a.x+dx*at, cz=a.z+dz*at
+      if (crossings.some(q=>Math.hypot(q.x-cx,q.z-cz)<4 && Math.abs(Math.cos(q.ry-ry))>.92)) continue
+      const width=best.s.road/2
+      crossings.push({x:cx,z:cz,ry,width})
+      const n=Math.floor((width-.25)/.9)
+      for(let k=-n;k<=n;k++) zebra.push({x:cx+dz*k*.9,y:.037,z:cz-dx*k*.9,ry,sx:.5,sy:.01,sz:3})
+      continue
+    }
     // the stripes run along the road, laid across it
     for (let k = -Math.floor(best.s.road / 2 / 0.9); k <= Math.floor(best.s.road / 2 / 0.9); k++) zebra.push({x: sg.x + dz * k * 0.9 + dx * 4, y: 0.037, z: sg.z - dx * k * 0.9 + dz * 4, ry, sx: 0.5, sy: 0.01, sz: 3})
+  }
+  // Remove lane paint under the crossing, packing the surviving instances.
+  if (crossings.length) {
+    let count=0
+    for (const p of dash) {
+      if (crossings.some(q=>{
+        const dx=p.x-q.x, dz=p.z-q.z
+        if(Math.abs(dx)>16 || Math.abs(dz)>16) return false
+        const sn=Math.sin(q.ry), cs=Math.cos(q.ry)
+        return Math.abs(dx*sn+dz*cs)<1.55+(p.sz??3)/2 && Math.abs(dx*cs-dz*sn)<q.width
+      })) continue
+      dash[count++]=p
+    }
+    dash.length=count
   }
   const paint = x.keep(new THREE.MeshStandardMaterial({color: '#e9e6dc', roughness: 0.7, polygonOffset: true, polygonOffsetFactor: -4}))
   batch(G, x.keep, new THREE.BoxGeometry(1, 1, 1), paint, dash, false, 'district-road-dashes')
@@ -964,6 +1139,39 @@ const SKY_REACH = 1400
 const MARK_REACH = 260
 type DStreetT = District['streets'][number]
 const HAZE: Record<string, string> = {tlv: '#c9d6df', ath: '#c4cfd8', other: '#c8d0d8'}
+
+// Slopes are sampled every degree in game coordinates. Keep the distant land at infinity
+// relative to the moving camera. No collision meshes or room floors use these DSM heights.
+function dressRelief(x: DistrictCtx, group: THREE.Group, slopes: readonly number[]) {
+  const pos:number[]=[], colors:number[]=[], indices:number[]=[]
+  const radius=SKY_REACH+60
+  const bottom=new THREE.Color(x.night?'#1a2636':'#b7c8d1')
+  const crest=new THREE.Color(x.night?'#202d42':x.town==='ath'?'#879aa8':'#a0adb1')
+  for(let i=0;i<=360;i++){
+    const a=i*Math.PI/180, px=Math.sin(a)*radius, pz=Math.cos(a)*radius
+    const rise=radius*slopes[i%360]!/10000
+    pos.push(px,-35,pz,px,rise,pz)
+    colors.push(bottom.r,bottom.g,bottom.b,crest.r,crest.g,crest.b)
+    const k=2*i
+    if(i<360) indices.push(k,k+1,k+2,k+2,k+1,k+3)
+  }
+  const geometry=x.keep(new THREE.BufferGeometry())
+  geometry.setAttribute('position',new THREE.Float32BufferAttribute(pos,3))
+  geometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3))
+  geometry.setIndex(indices)
+  const ridge=new THREE.Mesh(geometry,x.keep(new THREE.MeshBasicMaterial({
+    vertexColors:true,side:THREE.DoubleSide,fog:false,depthWrite:false
+  })))
+  ridge.name='district-copernicus-relief'
+  ridge.frustumCulled=false
+  ridge.renderOrder=-5
+  ridge.onBeforeRender=(_renderer,_scene,camera)=>{
+    ridge.position.setFromMatrixPosition(camera.matrixWorld)
+    ridge.updateMatrixWorld(true)
+  }
+  group.add(ridge)
+}
+
 function dressSkyline(x: DistrictCtx, G: THREE.Group, d: District) {
   const sky = (d.skyline ?? []).filter(m => x.year == null || ((m.from == null || m.from <= x.year) && (m.to == null || m.to >= x.year)))
   if (!sky.length) return
@@ -971,6 +1179,7 @@ function dressSkyline(x: DistrictCtx, G: THREE.Group, d: District) {
   const mat = (c: string, dist: number, o: THREE.MeshStandardMaterialParameters = {}) => { const k = Math.min(0.78, dist / 5200 + 0.1), col = new THREE.Color(c).lerp(haze, k); return x.keep(new THREE.MeshStandardMaterial({color: col, roughness: 1, fog: false, ...o})) }
   let seed = 11; const r = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647 }
   for (const m of sky) {
+    if (m.glyph==='mountain' && slopes[d.club]) continue
     // nearer than the camera's reach: pulled in along its bearing, scaled so it keeps its size in the eye
     const dx = m.at.x - ctr.x, dz = m.at.z - ctr.z, D = Math.hypot(dx, dz) || 1, R = Math.min(D, SKY_REACH), k = R / D
     const T = new THREE.Group(); T.position.set(ctr.x + dx * k, 0, ctr.z + dz * k); T.scale.setScalar(k); T.name = 'district-skyline-' + m.id
@@ -1016,7 +1225,10 @@ function dressSkyline(x: DistrictCtx, G: THREE.Group, d: District) {
 
 /* ───────────── the fronts on the real walls: shops on the main streets, the town's balconies, what stands on the roofs ───────────── */
 const AWNINGS: Record<string, string[]> = {ath: ['#5d7f9c', '#6f8a6a', '#9a6b55', '#8a8f99', '#b8afa0'], tlv: ['#b9a88e', '#7f8f96', '#a3553f', '#5f7f6a'], other: ['#6e7680', '#8a7f70']}
-function dressFronts(x: DistrictCtx, G: THREE.Group, walls: Wall[], roofs: {c: V; h: number; r: number}[], d: District) {
+function dressFronts(x: DistrictCtx, G: THREE.Group, walls: Wall[], roofs: {c: V; h: number; r: number}[], d: District, labels: Label[]) {
+  // Current OSM points are relative to the first route point so centring the district preserves the match.
+  const origin=d.route?.[0]
+  const sites=origin && (x.year??0)>=2020 ? (shopSites[d.club]??[]).map(([dx,dz,text])=>({x:origin.x+dx,z:origin.z+dz,text})) : []
   const r2 = sideStream(0x51a7 + walls.length)
   const {keep, rnd, lite} = x
   const std = (c: string, o: THREE.MeshStandardMaterialParameters = {}) => keep(new THREE.MeshStandardMaterial({color: x.banned(c) ? '#8a8f99' : c, roughness: 0.8, ...o}))
@@ -1053,6 +1265,11 @@ function dressFronts(x: DistrictCtx, G: THREE.Group, walls: Wall[], roofs: {c: V
         const t = (k + 0.5) / n, q = at(w, t, 0.06), bw = w.L / n - 0.7
         if (rnd() < 0.82) (rnd() < (x.night ? 0.7 : 0.35) ? shopLit : shops).push({x: q.x, y: 1.45, z: q.z, ry, sx: bw, sy: 2.5, sz: 0.08})
         else shutters.push({x: q.x, y: 1.45, z: q.z, ry, sx: bw, sy: 2.5, sz: 0.1})
+        if (sites.length && labels.length<(lite?8:16) && bw>=2.4 && !labels.some(l=>Math.hypot(l.x-q.x,l.z-q.z)<6)) {
+          let best=-1, distance=8
+          sites.forEach((v,i)=>{const dd=Math.hypot(v.x-q.x,v.z-q.z); if(dd<distance){distance=dd;best=i}})
+          if(best>=0) labels.push({...q,dx:w.nx,dz:w.nz,text:sites.splice(best,1)[0]!.text,boulevard:false,shop:true})
+        }
         if(localFront && trimBudget>=4 && bw>1.8){
           const frame=at(w,t,.145)
           for(const side of [-1,1]){

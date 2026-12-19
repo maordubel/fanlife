@@ -13,7 +13,7 @@ import type {District} from '@/lib/life/hood/district/build'
 import type {Rect} from '@/lib/life/rush/level'
 import {centred} from '@/lib/life/hood/district/level'
 import {prepareFronts} from '@/lib/life/hood/district/footprints'
-import {dressDistrict} from '@/lib/life/rush-render/look/district'
+import {cityGlowTexture, dressDistrict} from '@/lib/life/rush-render/look/district'
 import {bannedColour} from '@/lib/life/rush-render/colour'
 
 type View = {name: string; x: number; y: number; z: number; tx: number; ty: number; tz: number}
@@ -68,7 +68,7 @@ window.__bench = {
     camera = new THREE.PerspectiveCamera(55, o.w / o.h, 0.3, 2200)
     const keep = <T extends {dispose(): void}>(x: T) => x
     const t0 = performance.now()
-    const dress = dressDistrict({scene, district: d, lots, night: o.night, lite: o.lite, keep, rnd: seeded(0xc17),
+    const dress = dressDistrict({scene, glowTex:keep(cityGlowTexture()), district: d, lots, night: o.night, lite: o.lite, keep, rnd: seeded(0xc17),
       roadMat: new THREE.MeshStandardMaterial({map: noise('#4a4c50'), roughness: 0.4, metalness: 0.2, polygonOffset: true, polygonOffsetFactor: -2}),
       paveMat: new THREE.MeshStandardMaterial({map: noise('#b9b2a5'), roughness: 0.8}), facadeTex: noise('#ffffff'),
       plaster: ['#e8dcc4', '#d9cbb0', '#efe6d4', '#cdbfa6'], banned: h => bannedColour(h, {policy: o.policy, rivals: o.rivals}),

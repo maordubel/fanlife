@@ -20,7 +20,7 @@ Rule: `docs/rules/import-first.md`. One row per thing checked. Status: **in use*
 | Poly Haven models and textures | rooms and streets: 135 pieces (43 in #817, 92 more on 18.12.2026: kitchen, living room, his room, kiosk and club counters, offices, the district's air-conditioners, bins, bags, cabinets, manholes, planters, stools), city surfaces (#816) | CC0 | `scripts/life/props/fetch.mjs` + `build.mjs`; provenance row per file in `public/life/props/manifest.json`; street pieces instanced (`instanceProp`) |
 | MakeHuman / MPFB2 pipeline | GitHub Actions cast build | tool GPL, output CC0 | offline only |
 | Kokoro-82M voices | `life-voice.yml`, `public/life/vo` | Apache-2.0 | rendered in CI |
-| OpenStreetMap (Overpass extract) | LIFE districts | ODbL | credited on `/credits` (City maps shelf, read from each district file) |
+| OpenStreetMap (Overpass extract) | LIFE districts and localStreet.ts way names and generic shop categories from both checked-in OSM extracts | ODbL | credited on `/credits` (City maps shelf, read from each district file) |
 | Tel Aviv-Yafo GIS layers 513 / 574 | `scripts/life/city/tlv-gis.mjs` | municipal terms: verify redistribution | method after krasun/isometricworld (MIT) |
 | Microsoft ML footprints via Overture | city | ODbL | heights fallback by quarter |
 | Khronos glTF Validator (`gltf-validator`) | `npm run life:glb-check`, test `life-glb-valid` | Apache-2.0 | all 130 LIFE GLBs in ~3 s; 12 known errors listed in `content/manual/glb-known-issues.json` |
@@ -79,3 +79,19 @@ three-mesh-bvh (MIT, only if raycasts measure costly) · recast-navigation-js (M
 | Google Maps / Street View / 3D Tiles, Cesium ion | proprietary / paid |
 | Unity, Unreal, React Three Fiber, Babylon | engine migration ruled out |
 | Scenario paid plan | not free |
+
+## Additional city sources, 18 December
+| Source | Licence | State |
+|---|---|---|
+| https://polyhaven.com/a/terrazzo_tiles | CC0, Amal Kumar | in use, terrazzo floor |
+| https://polyhaven.com/a/old_mosaic_floor | CC0, Amal Kumar | in use, kitchen and tiled rooms |
+| https://polyhaven.com/a/plastered_wall | CC0, Amal Kumar | in use, pre-2000 street plaster |
+| https://docs.eubucco.com/v0.2/data-format/schema/ | ODbL with source exceptions | in use, spatially matched estimated heights only, OSM geometry, attribution and data download on /credits |
+| https://registry.opendata.aws/copernicus-dem/ | WorldDEM-30, owner approved with notice | in use, 360° skyline in both pilots, /credits |
+
+### Pilot integration, 19 Dec 2026
+
+- Three r169 ImprovedNoise (installed MIT addon, examples/jsm/math/ImprovedNoise.js) shades the pavement edge once per wall vertex. Lamp halos reuse the same CanvasTexture in the bench and stage. Street lighting uses depth-tested point sprites instead of a second full-screen blur.
+- Sea material and shoreline strip from FanLife #841, 2ffff142, own GLSL. No third-party water assets or runtime. Preserve the time uniform when integrating the rest of #841.
+- Poly Haven materials and geographic data are catalogued in docs/life/ASSET-PROVENANCE.md. Use ODbL attribution for the building estimates and the separate Copernicus notice for horizons.
+- Retain the existing rig, iris planes, hair detail, wrapped skin and animation loader. No third-party avatar downloads or WebGPU requirement. External candidates in the two Three.js research notes require individual licence and size checks before inclusion.
