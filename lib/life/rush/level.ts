@@ -239,7 +239,7 @@ export const SURGE_DAMP = 0.94
 
 const wrap = (v: number, a: number, b: number) => { const w = b - a; return a + ((((v - a) % w) + w) % w) }
 
-export function carAt(c: Car, t: number): {x: number; z: number} {
+export function carAt(c: Car, t: number): {x: number; z: number; /** a city car: the way its lane runs (laneAt) */ head?: number} {
   // `held`: seconds the car has waited for somebody in front of it (sim.ts): it stands, it never drives through a body
   if (c.path) { const total = c.path.cum[c.path.cum.length - 1]!; return laneAt(c.path, wrap(c.p0 + c.v * (t - (c.held ?? 0)), 0, total)) }
   const p = c.axis === 'x' ? wrap(c.p0 + c.dir * c.v * t, c.span[0], c.span[1]) : c.p0 - c.v * t

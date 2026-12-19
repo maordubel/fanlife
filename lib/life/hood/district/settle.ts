@@ -189,3 +189,40 @@ function settleWithin(o: {lot: Rect; from: V; door: V; bands: readonly Band[]; o
   if (!best) return null
   return {door: best.E, face: N, lot: at(best.E), walk: best.walk}
 }
+
+/** the inside of a rectangle along a segment a→b, as the part [t0, t1] of it, or null when it misses (Liang–Barsky) */
+function clipT(ax: number, az: number, bx: number, bz: number, r: Rect): [number, number] | null {
+  let t0 = 0, t1 = 1; const dx = bx - ax, dz = bz - az
+  for (const [p, q] of [[-dx, ax - r.x0], [dx, r.x1 - ax], [-dz, az - r.z0], [dz, r.z1 - az]] as const) {
+    if (p === 0) { if (q < 0) return null; continue }
+    const u = q / p; if (p < 0) { if (u > t1) return null; if (u > t0) t0 = u } else { if (u < t0) return null; if (u < t1) t1 = u }
+  }
+  return t0 < t1 ? [t0, t1] : null
+}
+/**
+ * The streets with what runs through a rectangle taken out (the ground's own walls and bowl: owner's report, 19.12.2026,
+ * "HaTehiya Street, tidy it, Bloomfield from outside" — the made-up bowl is larger than the real stadium and the streets
+ * behind it ran straight through its stands, cars and all). A street cut in two keeps both ends; a stub under `min`
+ * metres goes; `front`: the +z side is the gate's, where the street in front of it stays whole. Pure.
+ */
+export function cutStreets<S extends {p: V[]; road?: number; walk?: number}>(streets: readonly S[], r0: Rect, min = 8, front = false): S[] {
+  const out: S[] = []
+  const keep = (s: S, p: V[]) => { let L = 0; for (let i = 1; i < p.length; i++) L += Math.hypot(p[i]!.x - p[i - 1]!.x, p[i]!.z - p[i - 1]!.z); if (p.length > 1 && L >= min) out.push({...s, p}) }
+  for (const s of streets) {
+    // a street stops short of the wall by its own half width (its kerb and pavement end at the wall, not inside it)
+    const w = (s.road ?? 0) / 2 + (s.walk ?? 0), r = {x0: r0.x0 - w, x1: r0.x1 + w, z0: r0.z0 - w, z1: front ? r0.z1 : r0.z1 + w}
+    let cur: V[] = [], cut = false
+    for (let i = 0; i + 1 < s.p.length; i++) {
+      const a = s.p[i]!, b = s.p[i + 1]!, c = clipT(a.x, a.z, b.x, b.z, r)
+      if (!cur.length && !(c && c[0] === 0)) cur.push(a)
+      if (!c) { cur.push(b); continue }
+      cut = true
+      const at = (t: number) => ({x: a.x + (b.x - a.x) * t, z: a.z + (b.z - a.z) * t})
+      if (c[0] > 0) cur.push(at(c[0]))
+      keep(s, cur); cur = []
+      if (c[1] < 1) cur.push(at(c[1]), b)
+    }
+    if (!cut) out.push(s); else keep(s, cur)
+  }
+  return out
+}

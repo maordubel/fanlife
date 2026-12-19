@@ -19,7 +19,7 @@ import {cityLevel} from '@/lib/life/hood/district/level'
 import {BUS, beside, cumOf, droneK, rideFrom, rideTo, stopNear} from '@/lib/life/hood/district/bus'
 import {openStep, personNear, startHood, stepHood, type HoodEvent, type HoodRun} from '@/lib/life/hood/run'
 import {HOOD_WORDS, hoodWord, type HoodKey} from '@/lib/life/hood/words'
-import {IDLE, STEP, openGround, stepTarget, streetYawAt, type Input} from '@/lib/life/rush/sim'
+import {IDLE, STEP, openGround, standSpot, stepTarget, streetYawAt, type Input} from '@/lib/life/rush/sim'
 import type {PersonId, PlaceId} from '@/lib/life/hood/types'
 import {accentFor, brandAccent, hotFor, cleanName, initialShell, isCrane, isFull, reduce, type Shell, type ShellEvent} from '@/lib/life/hood/shell'
 import {advance, choose, feelOf, nodeOf, talkScript, type TalkChoice, type TalkScript} from '@/lib/life/hood/talk'
@@ -464,7 +464,13 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
   }, [])
   // a device whose GPU could not build the full street drops to the light one for this visit (on a new canvas: never the card)
   const [gpuDown, setGpuDown] = useState(false)
-  const qualityEff: Quality = gpuDown ? 'lite' : settings.quality ?? quality ?? (coarse || district ? 'lite' : 'high')
+  const builtOnce = useRef(false), [rebuilding, setRebuilding] = useState(false)
+  const wantQuality: Quality = gpuDown ? 'lite' : settings.quality ?? quality ?? (coarse || district ? 'lite' : 'high')
+  // a new picture quality rebuilds the whole street (its own canvas and every shader), so it is taken once, when he leaves
+  // the settings, behind the loading card, and never on each tap in them (owner's report, 19.12.2026: "it freezes on every
+  // switch between qualities")
+  const [qualityEff, setQualityEff] = useState<Quality>(wantQuality)
+  useEffect(() => { if (wantQuality !== qualityEff && (shell.screen !== 'settings' || gpuDown)) setQualityEff(wantQuality) }, [wantQuality, qualityEff, shell.screen, gpuDown])
   // the street's small lives: one state per street and picture quality (the picture draws the same spots)
   const amb = useMemo(() => hoodAmbient(level, qualityEff === 'lite'), [level, qualityEff])
   ambRef.current = amb; talkRef.current = talk
@@ -1060,7 +1066,7 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
     if (!filmRef.current && shellRef.current.screen !== 'film') return
     // a film that hands him back somewhere else (film.ts → ends): his body is where the film left it, facing the same way
     { const fm = filmRef.current, run = runRef.current, at = fm && !('reveal' in fm && fm.reveal) && run ? filmEnds(fm.id, fm.world) : null
-      if (at && run) { run.sim.x = at.x; run.sim.z = at.z; run.sim.heading = at.face; run.sim.vx = 0; run.sim.vz = 0 } }
+      if (at && run) { const q = standSpot(run.level, at.x, at.z); run.sim.x = q.x; run.sim.z = q.z; run.sim.heading = at.face; run.sim.vx = 0; run.sim.vz = 0 } }
     filmRef.current = null; setGlass(null); setFilmStill(false); setFilmTitle(null); setNarr(null); voiceStop.current(); filmEnd.current = runRef.current?.sim.t ?? 0
     // (a bridge skipped before its cut: the body and the bills still turn to the age he is)
     turnRef.current?.(); turnRef.current = null
@@ -1619,6 +1625,9 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
     // the people are real skinned humans: the boy and his father are fetched before the picture is built (the rest arrive
     // behind them); a kit that cannot be had leaves the code-built figures, and nothing waits on a file for ever
     setBootK(0.05)
+    // a rebuild of a street already drawn (a quality change): the loading card comes back over it until the new one is warm
+    if (builtOnce.current) setRebuilding(true)
+    builtOnce.current = true
     const humans = people === 'classic' ? Promise.resolve(false) : import('@/lib/life/rush-render/human/kit').then(k => k.preloadHumans(qualityEff === 'lite')).catch(() => false).then(ok => { if (alive) setBootK(k => Math.max(k, 0.35)); return ok })
     Promise.all([import('@/lib/life/rush-render/stage').then(m => { if (alive) setBootK(k => Math.max(k, 0.2)); return m }), humans]).then(async ([{createStage}, ok]) => {
       if (!alive) return
@@ -1632,9 +1641,9 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
         // every texture uploaded and every program built behind the boot card, so nothing compiles while he walks
         const t0 = performance.now()
         // (the QA stand's `nowarm=1` keeps the old way, to measure against)
-        if (probe && new URLSearchParams(window.location.search).get('nowarm') === '1') { warmRep.current = {textures: 0, programs: 0, ms: 0, boot: Math.round(performance.now() - bootT0.current), at: 0}; setBootK(1); setReady(true); return }
-        st.warm(k => { if (alive) setBootK(0.55 + 0.45 * k) }).then(r => { if (!alive) return; warmRep.current = {...r, boot: Math.round(performance.now() - bootT0.current), at: Math.round(performance.now() - t0)}; setBootK(1); setReady(true) }, () => { if (alive) setReady(true) }) } catch (e) { /* (said aloud on the QA stand: a street that cannot be drawn is a bug to read, not a card to shrug at) */ if (probe) console.error('life:stage', e); setError(true) }
-    }).catch(() => { if (alive) setError(true) })
+        if (probe && new URLSearchParams(window.location.search).get('nowarm') === '1') { warmRep.current = {textures: 0, programs: 0, ms: 0, boot: Math.round(performance.now() - bootT0.current), at: 0}; setBootK(1); setReady(true); setRebuilding(false); return }
+        st.warm(k => { if (alive) setBootK(0.55 + 0.45 * k) }).then(r => { if (!alive) return; warmRep.current = {...r, boot: Math.round(performance.now() - bootT0.current), at: Math.round(performance.now() - t0)}; setBootK(1); setReady(true); setRebuilding(false) }, () => { if (alive) { setReady(true); setRebuilding(false) } }) } catch (e) { /* (said aloud on the QA stand: a street that cannot be drawn is a bug to read, not a card to shrug at) */ if (probe) console.error('life:stage', e); setError(true); setRebuilding(false) }
+    }).catch(() => { if (alive) { setError(true); setRebuilding(false) } })
     const onResize = () => stageRef.current?.resize(canvas.clientWidth || window.innerWidth, canvas.clientHeight || window.innerHeight)
     window.addEventListener('resize', onResize)
     return () => { alive = false; window.removeEventListener('resize', onResize); stageRef.current?.dispose(); stageRef.current = null }
@@ -2677,7 +2686,7 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
       {screen === 'dialogue' && talkNode && <Talk auto={discoverCity} portrait={talkNode.who} face={talkNode.speaker ? speakerFace(talkNode.speaker) : talk!.script.narration ? null : faceOf(talkNode.who)} key={`${talk!.script.who}-${talkNode.id}`} node={talkNode} name={talkNode.speaker ? speakerName(talkNode.speaker) : talk!.script.narration ? w('story.complication') : names[talkNode.who] ?? ''} w={talkNode.speaker ? wd : w} reduced={reducedEff} onGo={onGo} onChoose={onChoose} onLeave={endTalk} onTyping={v => { typingRef.current = v }} />}
       {screen === 'playing' && caps.length > 0 && <div className={css.lgCaps} role="log" aria-label={w('hood.amb.label')}>{caps.map(c => <p key={c.id} ref={el => { capEls.current[c.id] = el }} className={css.lgCap}>{w(c.key)}</p>)}</div>}
       {screen === 'pause' && <Pause welcome={backRef.current} captions={settings.captions !== false} onCaptions={() => changeSettings({...settings, captions: settings.captions === false})} onPeople={() => setPeopleOpen(true)} onShops={() => setHub(true)} onPhoto={() => { setShot(null); setPhotoMode(true); go({t: 'resume'}) }} unsaved={unsaved} thought={thoughtText(play)} onCupboard={() => go({t: 'open', to: 'cupboard'})} w={w} mark={mark} crest={club.things?.crest ?? null} club={club.skin.name} name={shell.name} onResume={() => go({t: 'resume'})} onMap={() => { setMapKey(k => k + 1); go({t: 'open', to: 'map'}) }} onBag={() => go({t: 'open', to: 'bag'})} onSettings={() => go({t: 'open', to: 'settings'})} onHelp={() => go({t: 'open', to: 'help'})} onQuit={() => { persist(true); setSavedName(shell.name); go({t: 'quit'}) }} cloud={cloud} onCloud={() => setCloudOpen(true)} />}
-      {screen === 'settings' && <Settings w={w} s={settings} quality={qualityEff} onChange={changeSettings} onBack={() => go({t: 'back'})} hud={part => <HudSettings w={w} p={hudPrefs} onReplay={() => { replayTips(storeRef.current as never); hintLater.current = false; if (hudPrefs.tips === 'off') changeHud({...hudPrefs, tips: 'on'}) }} onChange={changeHud} part={part} />} keys={<><FullscreenRow w={w} /><KeyBindsRow w={w} binds={settings.keys ?? {}} onChange={b => changeSettings({...settings, keys: b})} /></>} />}
+      {screen === 'settings' && <Settings w={w} s={settings} quality={wantQuality} onChange={changeSettings} onBack={() => go({t: 'back'})} hud={part => <HudSettings w={w} p={hudPrefs} onReplay={() => { replayTips(storeRef.current as never); hintLater.current = false; if (hudPrefs.tips === 'off') changeHud({...hudPrefs, tips: 'on'}) }} onChange={changeHud} part={part} />} keys={<><FullscreenRow w={w} /><KeyBindsRow w={w} binds={settings.keys ?? {}} onChange={b => changeSettings({...settings, keys: b})} /></>} />}
       {screen === 'help' && <HelpGuide w={w} onBack={() => go({t: 'back'})} />}
       {screen === 'map' && cityOpen && <CityMap w={w} club={club.id} year={streetYear ?? CITY_TODAY} canTravel={tripNow({age: play.state.age, matchday: play.state.day === 6, busy: !!play.plan, flags: play.state.flags})}
         onDistrict={() => setCityOpen(false)} onClose={() => { setCityOpen(false); go({t: 'back'}) }}
@@ -2828,7 +2837,7 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
       {screen === 'slip' && slipFrozen.current.length > 0 && <Slip w={w} slip={slipFrozen.current} triviaHref={`${clubHref}/play`} onPaid={onSlipPaid} onClose={() => go({t: 'back'})} />}
       {cloudOpen && <CloudCard w={w} onClose={() => setCloudOpen(false)} />}
       <CinemaLayer ref={cinemaRef} w={w} names={names} face={faceOf} cue={cue} soundOn={() => soundOn.current} voicesOn={() => voicesOnRef.current} onSpeak={() => voiceStop.current()} duck={on => soundRef.current?.duck(on)} reduced={reducedEff} />
-      {!bootGone && <Boot w={w} out={screen !== 'boot'} k={bootK} />}
+      {(!bootGone || rebuilding) && <Boot w={w} out={screen !== 'boot' && !rebuilding} k={bootK} />}
       {error && <div className={css.lgErr}><section className={css.lgCard} role="alertdialog" aria-label={w('hood.boot.err')}><h2>{w('hood.brand')}</h2><p>{w('hood.err')}</p></section></div>}
     </div>
   )

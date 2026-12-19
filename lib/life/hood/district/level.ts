@@ -10,10 +10,10 @@ import {standFloor} from '../places/stand'
 import {solidThings} from '../places/venue'
 import {BUS,beside,cumOf} from './bus'
 import {roomOf, streetObject} from './direction'
-import {behindFront, fitWalks, prepareFronts, prepareNature} from './footprints'
+import {behindFront, fitWalks, prepareFronts, prepareNature, prepareOpen} from './footprints'
 import {nearestOpen, openGround} from '@/lib/life/rush/sim'
 import {streetSeats} from './streetSeats'
-import {settleRoom, streetBands, type Settled} from './settle'
+import {cutStreets, settleRoom, streetBands, type Settled} from './settle'
 import {lane, type Capsule, type Car, type Level, type Rect, type Walker} from '@/lib/life/rush/level'
 import {look, rng} from '@/lib/life/rush/level'
 import {inPoly, type District, type DRoom, type RoomId} from './build'
@@ -109,6 +109,9 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
     if(old) add('bus',{x:base.walk-2,z:centre(old).z},stop)
   }
 
+  /* no street runs through the ground's own stands and bowl (settle.ts cutStreets): it ends at the stadium's wall */
+  if (pilot && hood.stand) { const st = hood.stand, g = off('ground')
+    d.streets = cutStreets(d.streets, shifted({x0: Math.min(st.pitch.x0, st.far.x0) - 2, x1: Math.max(st.pitch.x1, st.far.x1) + 2, z0: st.far.z0 - st.far.rows * st.far.depth - 2, z1: st.wallZ + 0.5}, g.x, g.z), 8, true) }
   /* each plan set down beside its street, never across it (owner's reports, 19.12.2026: settle.ts) */
   const settled: Record<string, Settled> = {}
   if (pilot) {
@@ -185,7 +188,7 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
     H.yard?.lot, H.court?.lot, H.hall?.lot, H.shops?.club.lot, H.shops?.fanlife.lot, ...Object.values(H.venues ?? {}).map(v => v?.lot),
     H.stand ? {x0: Math.min(H.stand.pitch.x0, H.stand.far.x0) - 12, x1: Math.max(H.stand.pitch.x1) + 12, z0: H.stand.far.z0 - H.stand.far.rows * H.stand.far.depth - 6, z1: H.stand.wallZ + 2} : null].filter((r): r is Rect => !!r)
 
-  if(pilot){ prepareFronts(d,[...lots,...walkSegs.flatMap(([a,b])=>{ const n=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.z-a.z)/2)); return Array.from({length:n+1},(_,i)=>{ const x=a.x+(b.x-a.x)*i/n,z=a.z+(b.z-a.z)*i/n; return {x0:x-1.4,x1:x+1.4,z0:z-1.4,z1:z+1.4} }) })]); prepareNature(d) }
+  if(pilot){ prepareFronts(d,[...lots,...walkSegs.flatMap(([a,b])=>{ const n=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.z-a.z)/2)); return Array.from({length:n+1},(_,i)=>{ const x=a.x+(b.x-a.x)*i/n,z=a.z+(b.z-a.z)*i/n; return {x0:x-1.4,x1:x+1.4,z0:z-1.4,z1:z+1.4} }) })]); prepareNature(d); prepareOpen(d, lots) }
   /* the level's own lists: the made-up streets go, the rest moves with its room */
   const sideW = 7, streetArea = (a: Rect) => (a.z1 - a.z0) > 150 || ((a.x1 - a.x0) > 60 && (a.z1 - a.z0) <= sideW * 2 + 0.5)
   const areas = pilot ? [

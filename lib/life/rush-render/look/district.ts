@@ -1531,6 +1531,32 @@ async function dressPictures(x: DistrictCtx, G: THREE.Group, walls: PicWall[], d
 }
 
 
+/** the city's car as the kerbs park it, a unit box nose to +z: three sections give the bonnet and the boot their own
+ *  slopes (the street's moving cars wear the same body: stage.ts, owner's reports 19.12.2026 "the cars don't look the same") */
+export function carShell(old: boolean): THREE.BufferGeometry {
+  const shell=new THREE.BoxGeometry(1,1,1,1,1,3)
+  const points=shell.getAttribute('position')
+  for(let j=0;j<points.count;j++){
+    const end=points.getZ(j), top=points.getY(j)>0
+    if(Math.abs(end)>.4){
+      points.setX(j,points.getX(j)*(old ? .94 : .88))
+      if(top)points.setY(j,end>0 ? (old ? .39 : .27) : .42)
+      else points.setZ(j,end*.95)
+    }
+  }
+  shell.computeVertexNormals()
+  return shell
+}
+/** its glasshouse: a unit box drawn in at the roof */
+export function carCabin(old: boolean): THREE.BufferGeometry {
+  const cabin = new THREE.BoxGeometry(1, 1, 1), v = cabin.getAttribute('position')
+  for (let i=0;i<v.count;i++) if (v.getY(i)>0) { v.setX(i,v.getX(i)*.88); v.setZ(i,v.getZ(i)*(old ? .73 : .59)) }
+  cabin.computeVertexNormals()
+  return cabin
+}
+/** the paints of the street's cars, by era (before 1995: the older palette) */
+export const carPaints = (old: boolean) => old ? ['#e8e2d2', '#8a2f26', '#2f4a6a', '#c9b48a', '#4d5a3c', '#a9a59b', '#5a4636'] : ['#d9d9d6', '#2a2c30', '#8a8f99', '#3a4a6a', '#9a2c2c', '#e8e6e0']
+
 /* ───────────── the kerbs lived on: cars parked nose to tail on the residential streets, scooters and bins by the walls,
    kiosks on the corners (Athens' periptero, Tel Aviv's) ───────────── */
 /** a stream of its own for the pieces added later (props.ts), so the district's own draws stay where they were */
@@ -1540,7 +1566,7 @@ function dressKerbs(x: DistrictCtx, G: THREE.Group, d: District) {
   const {keep, rnd, lite} = x
   const std = (c: string, o: THREE.MeshStandardMaterialParameters = {}) => keep(new THREE.MeshStandardMaterial({color: x.banned(c) ? '#8a8f99' : c, roughness: 0.55, ...o}))
   const old = (x.year ?? 2000) < 1995
-  const paints = (old ? ['#e8e2d2', '#8a2f26', '#2f4a6a', '#c9b48a', '#4d5a3c', '#a9a59b', '#5a4636'] : ['#d9d9d6', '#2a2c30', '#8a8f99', '#3a4a6a', '#9a2c2c', '#e8e6e0'])
+  const paints = carPaints(old)
   const bodies: Put[][] = paints.map(() => []), cabins: Put[] = [], wheels: Put[] = [], bins: Put[] = [], scoot: Put[] = [], kiosks: Put[] = [], kroof: Put[] = []
   const bags: Put[] = [], cabinets: Put[] = [], manholes: Put[] = []
   const cap = lite ? 350 : 800
@@ -1610,18 +1636,7 @@ function dressKerbs(x: DistrictCtx, G: THREE.Group, d: District) {
     }
     // Normalised to the body instance. Roof follows the cabin's 15 cm offset.
     const enamel = x.banned(hue) ? '#8a8f99' : hue
-    // Three longitudinal sections give the bonnet and boot different slopes.
-    const shell=new THREE.BoxGeometry(1,1,1,1,1,3)
-    const points=shell.getAttribute('position')
-    for(let j=0;j<points.count;j++){
-      const end=points.getZ(j), top=points.getY(j)>0
-      if(Math.abs(end)>.4){
-        points.setX(j,points.getX(j)*(old ? .94 : .88))
-        if(top)points.setY(j,end>0 ? (old ? .39 : .27) : .42)
-        else points.setZ(j,end*.95)
-      }
-    }
-    shell.computeVertexNormals()
+    const shell=carShell(old)
     const pieces: [THREE.BufferGeometry, string][] = [[shell, enamel],
       [new THREE.BoxGeometry(.81,.075,old ? .39 : .32).translate(0,1.42,-.038),enamel]]
     for (const end of [-1,1]) {
@@ -1645,17 +1660,9 @@ function dressKerbs(x: DistrictCtx, G: THREE.Group, d: District) {
     pieces.push([new THREE.PlaneGeometry(.384,.19).translate(0,.11,.504),'#25272a'])
     batch(G, keep, painted(pieces), std('#ffffff',{vertexColors:true,metalness:.28,roughness:.43}),list,!lite,'district-parked')
   })
-  const cabin = box.clone()
+  const cabin = pilot ? carCabin(old) : box.clone()
   const glass = std(pilot ? '#354b61' : '#2a3038', {roughness: 0.1, metalness: 0.6})
-  if (pilot) {
-    const v = cabin.getAttribute('position')
-    for (let i=0;i<v.count;i++) if (v.getY(i)>0) {
-      v.setX(i,v.getX(i)*.88)
-      v.setZ(i,v.getZ(i)*(old ? .73 : .59))
-    }
-    cabin.computeVertexNormals()
-    if (!lite) reflectStreet(glass,false)
-  }
+  if (pilot && !lite) reflectStreet(glass,false)
   batch(G, keep, cabin, glass, cabins)
   batch(G, keep, new THREE.CylinderGeometry(1, 1, 1, pilot ? 12 : 8), std('#141518'), wheels)
   if(pilot){

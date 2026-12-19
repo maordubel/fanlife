@@ -11,7 +11,7 @@
  * singing, somebody walking with you who stops if you leave him behind, a bin that turns a steward's head.
  */
 import {carAt, cluesShown, FAVOUR_BONUS, inArea, patrolAt, routeMetres, SURGE_DAMP, viaPoint, walkerAt, type FavourKind, type Level, type PickupKind, type SearchKind} from './level'
-import {behindFront, inGreen, solidAt, treeAt} from '../hood/district/footprints'
+import {behindFront, inGreen, kerbside, openLand, solidAt, treeAt} from '../hood/district/footprints'
 import {flatSight} from './flat'
 import {MAX_EVIDENCE, type MissionOutcome, type MissionResult, type MissionScore, type MissionSpec} from './spec'
 
@@ -203,13 +203,24 @@ function advance(level: Level, s: Sim) {
   s.events.push({k: 'step', i, next: s.step < level.steps.length ? s.step : -1})
 }
 
-/** where a body may stand: the floor and the street (and, in a real district, a park or the beach), never inside a
- *  building's footprint or a tree's trunk (owner, 18.12.2026: "you can walk through a garden, not through a tree") */
+/** where a body may stand: the floor and the street, and in a real district any open land too (a park, the beach, a
+ *  garden, an unbuilt lot: owner, 19.12.2026), never inside a building's footprint, a room's walls or a tree's trunk
+ *  (owner, 18.12.2026: "you can walk through a garden, not through a tree") */
 export function openGround(level:Level,x:number,z:number){
   const d=level.hood?.city?.district
   if(!d) return inArea(level,x,z)
   if(behindFront(d,x,z) || treeAt(d,x,z)) return false
-  return inArea(level,x,z) || (inGreen(d,x,z) && !(level.blocks ?? []).some(b => x > b.x0 - 0.3 && x < b.x1 + 0.3 && z > b.z0 - 0.3 && z < b.z1 + 0.3))
+  if(inArea(level,x,z)) return true
+  if((level.blocks ?? []).some(b => x > b.x0 - 0.3 && x < b.x1 + 0.3 && z > b.z0 - 0.3 && z < b.z1 + 0.3)) return false
+  return inGreen(d,x,z) || openLand(d,x,z)
+}
+
+/** where he may be set down near (x, z): off the asphalt onto the kerb, then onto ground a body may stand on (a film,
+ *  a ride or a new day that hands him back never leaves him in the middle of the road: owner's reports, 19.12.2026) */
+export function standSpot(level: Level, x: number, z: number): {x: number; z: number} {
+  const d = level.hood?.city?.district
+  const q = d ? kerbside(d, x, z, 14, 0.6) ?? {x, z} : {x, z}
+  return openGround(level, q.x, q.z) ? q : nearestOpen(level, q.x, q.z, 20) ?? q
 }
 
 /** the way the street he stands on runs (yaw, +v along it), or null off every street */

@@ -202,5 +202,59 @@ export function fitWalks<D extends District>(d: D): D {
   // a footprint whose middle lies on the carriageway (the two maps disagreeing by a street's width) is not built
   const fitted = {...d, streets}
   const buildings = (d.buildings ?? []).filter(b => { const n = b.p.length || 1, c = b.p.reduce((a, q) => ({x: a.x + q.x / n, z: a.z + q.z / n}), {x: 0, z: 0}); return !onRoad(fitted, c.x, c.z, -0.5) })
-  return {...fitted, buildings}
+  return {...fitted, buildings: kerbBuildings(fitted, buildings)}
+}
+
+/**
+ * No wall stands on a carriageway (owner's reports, 19.12.2026: "a wall in the middle of the city", the Panathinaikos
+ * opening "a wall people walk through"): where the map's footprint and the street's simplified line disagree, a corner
+ * of the building stands out on the asphalt. Each such corner is drawn back to the kerb; a footprint whose wall still
+ * crosses the carriageway after that (an edge across the road) is not built. Pure.
+ */
+export function kerbBuildings<B extends {p: V[]}>(d: District, list: readonly B[]): B[] {
+  const out: B[] = []
+  for (const b of list) {
+    let moved = false
+    const p = b.p.map(q => { let r = q
+      for (let k = 0; k < 3; k++) { const o = onRoad(d, r.x, r.z, 0.3); if (!o) break; moved = true; r = {x: r.x + o.ox * (o.over + 0.05), z: r.z + o.oz * (o.over + 0.05)} }
+      return r })
+    const crosses = p.some((a, i) => { const c = p[(i + 1) % p.length]!, L = Math.hypot(c.x - a.x, c.z - a.z), n = Math.ceil(L)
+      for (let k = 1; k < n; k++) if (onRoad(d, a.x + (c.x - a.x) * k / n, a.z + (c.z - a.z) * k / n, -0.2)) return true
+      return false })
+    if (!crosses) out.push(moved ? {...b, p} : b)
+  }
+  return out
+}
+
+/* ───────────── open ground: grass, gardens and unbuilt land are walked across (owner's reports, 19.12.2026: "allow
+   walking on grass, gardens and open ground that is not built") ───────────── */
+type Open = {bounds: {x0: number; x1: number; z0: number; z1: number}; lots: Map<number, Rect[]>; coast: Map<number, [V, V][]>; land: number}
+const opens = new WeakMap<District, Open>()
+const OC = 100, ok2 = (i: number, j: number) => i * 100_003 + j
+function coastSide(o: Open, x: number, z: number): number {
+  let bd = Infinity, sg = 0; const i0 = Math.floor(x / OC), j0 = Math.floor(z / OC)
+  for (let i = i0 - 1; i <= i0 + 1; i++) for (let j = j0 - 1; j <= j0 + 1; j++) for (const [a, b] of o.coast.get(ok2(i, j)) ?? []) {
+    const dx = b.x - a.x, dz = b.z - a.z, L2 = dx * dx + dz * dz || 1, t = Math.max(0, Math.min(1, ((x - a.x) * dx + (z - a.z) * dz) / L2)), dd = Math.hypot(a.x + dx * t - x, a.z + dz * t - z)
+    if (dd < bd) { bd = dd; sg = Math.sign(dx * (z - a.z) - dz * (x - a.x)) }
+  }
+  return bd < 100 ? sg : 0
+}
+/** the land a body may cross off the street: inside the district, outside every room's lot (a room is entered by its
+ *  door and walked on its own floors) and on the land side of the coast */
+export function prepareOpen(d: District, lots: readonly Rect[]) {
+  const o: Open = {bounds: d.bounds, lots: new Map(), coast: new Map(), land: 0}
+  for (const l of lots) for (let i = cell(l.x0 - 0.3); i <= cell(l.x1 + 0.3); i++) for (let j = cell(l.z0 - 0.3); j <= cell(l.z1 + 0.3); j++) { const k = i * 65536 + j, b = o.lots.get(k); if (b) b.push(l); else o.lots.set(k, [l]) }
+  for (const c of d.coast ?? []) for (let i = 0; i + 1 < c.length; i++) { const a = c[i]!, b = c[i + 1]!
+    for (let x = Math.floor(Math.min(a.x, b.x) / OC); x <= Math.floor(Math.max(a.x, b.x) / OC); x++) for (let z = Math.floor(Math.min(a.z, b.z) / OC); z <= Math.floor(Math.max(a.z, b.z) / OC); z++) { const r = o.coast.get(ok2(x, z)); if (r) r.push([a, b]); else o.coast.set(ok2(x, z), [[a, b]]) } }
+  // which side of the coast is land: the side most of the rooms' doors stand on
+  o.land = Math.sign((d.rooms ?? []).reduce((s, r) => s + coastSide(o, r.door.x, r.door.z), 0))
+  opens.set(d, o)
+}
+/** open, unbuilt land here (not a street: the sim asks those first) */
+export function openLand(d: District, x: number, z: number): boolean {
+  const o = opens.get(d); if (!o) return false
+  if (x < o.bounds.x0 || x > o.bounds.x1 || z < o.bounds.z0 || z > o.bounds.z1) return false
+  for (const l of o.lots.get(cell(x) * 65536 + cell(z)) ?? []) if (x > l.x0 - 0.3 && x < l.x1 + 0.3 && z > l.z0 - 0.3 && z < l.z1 + 0.3) return false
+  if (o.land) { const s = coastSide(o, x, z); if (s && s !== o.land) return false }
+  return true
 }
