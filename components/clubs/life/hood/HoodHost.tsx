@@ -155,7 +155,8 @@ import {Indicators} from './Indicators'
 import {INDICATOR_MAX, INDICATOR_MS, STAMP_MS, fresh, indicatorsFor, stampFor, type Indicator, type Stamp} from '@/lib/life/hood/story/indicators'
 import {trackOfMission} from '@/lib/life/hood/story/tracks'
 import {localOf} from '@/lib/life/hood/story/script/clubs'
-import {ARRIVAL_FLAG, arrivalDue} from '@/lib/life/hood/arrival'
+import {ARRIVAL_FLAG, arrivalDue, WALK_IN_AT_GATE, walkInFlag} from '@/lib/life/hood/arrival'
+import {CUT_MS, cutDue, cutSpot} from '@/lib/life/hood/cut'
 import {Cine} from './Cine'
 import {CINE_AGE, CINE_NIGHT, CINE_SKIP_AFTER, cineFilm, cineFor} from '@/lib/life/hood/cine/films'
 import {carOwner, carPaint, homeCar, mayDrive, pedalsOf, roadsOf, stepCar, stepOut, wheelAt, kmh, type CarState} from '@/lib/life/hood/drive'
@@ -1183,7 +1184,8 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
         if (fid0 === FLASH_BACK_AFTER) { const c = cinemaRef.current; if (c?.hasReel(reelReplay())) c.reel(reelReplay(), cardsNow); else { c?.push(flashCut('replay')); cardsNow() } return }
         cardsNow() }) : cardsNow()
       // the chapter's film moment comes first (the shirt handed over, the walk to the ground with Dad), then its cards
-      const fid = fin.mission.kind === 'main' ? filmAfter(fin.mission.id) : null
+      // (a chapter whose walk in played at the gate has had its film: its night is lived in the stand now, arrival.ts → WALK_IN_AT_GATE)
+      const fid = fin.mission.kind === 'main' && !(WALK_IN_AT_GATE.has(fin.mission.id) && fin.play.state.flags[walkInFlag(fin.mission.id)]) ? filmAfter(fin.mission.id) : null
       // a chapter the screenplay stages as a film (cine): its street film first, then the night itself; the night is lived in it
       // what the chapter brought into his life is staged as it comes in (reveal.ts): by its own film or its night's cine
       // when they stage it (the first scarf goes on at the ground, in the first match), else by its own beat; then the cards
@@ -1291,7 +1293,9 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
           if (race.current?.id === e.id) race.current = null
           // the first time he is at the ground for a night: the road, his father's shoulder, the child's look (arrival.ts)
           { const pl = playRef.current, om = pl.plan ? missionById(pl.plan.split('/')[0]!) : null, due = arrivalDue({place: e.id as PlaceId, flags: pl.state.flags, open: om})
-            if (due) { setPlay({...pl, state: {...pl.state, flags: {...pl.state.flags, [ARRIVAL_FLAG]: true}}}); window.setTimeout(persist, 0); if (due === 'film' && shellRef.current.screen === 'playing') playFilm('first-arrival', () => afterward()) } }
+            if (due) { const walk = due === 'walk' && om ? filmAfter(om.id) : null
+              setPlay({...pl, state: {...pl.state, flags: {...pl.state.flags, [ARRIVAL_FLAG]: true, ...(walk && om ? {[walkInFlag(om.id)]: true} : {})}}}); window.setTimeout(persist, 0)
+              if (shellRef.current.screen === 'playing') { if (walk) playFilm(walk, () => afterward()); else if (due === 'film') playFilm('first-arrival', () => afterward()) } } }
           // the wall on the way up: the piece is sprayed now, as the real act (spray.ts)
           { const pl = playRef.current, open = pl.plan?.split('/')[0] ?? null
             if (wallDue({place: e.id, open, flags: pl.state.flags}) && shellRef.current.screen === 'playing') go({t: 'spray'}) }
@@ -2550,6 +2554,18 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
     const art = d.kept.map(k => (k === 'shirt' ? wornCard : null) ?? workerProp(`keep:${k}`)).find(Boolean) ?? workerDoc(b.mission, club.town)
     return {kind: 'aftermath', kicker: w('story.aftermath'), title: w(`story.m.${b.mission}.title`), lines: [w(remembered(play.state, `story.m.${b.mission}.aftermath`)), ...afterLines(play.state, b.mission).map(k => w(k)), ...heistLines(play.state, b.mission).map(k => w(k)), ...(knewHow(play.state.flags, b.mission) ? [w(`hood.knew.${knewHow(play.state.flags, b.mission)}`)] : []), ...(noteHow(play.state.flags, b.mission) ? [w(`hood.note2.${noteHow(play.state.flags, b.mission)}`)] : []), ...(momentOf(play.state, b.mission) ? [w(`story.moment.${b.mission}.${momentOf(play.state, b.mission)}.after`)] : []), ...(chips.length ? [] : [w('story.delta.none')])], chips, archive, plate: plateFor(b.mission, 1), art, paper: archive ? WORKER_PAPER : null, go: w('story.card.continue'), remember: {label: w(play.state.flags[`memory:${b.mission}`] ? 'story.card.remembered' : 'story.card.remember'), done: !!play.state.flags[`memory:${b.mission}`]}}
   }
+  // THE CUT (cut.ts): a long road to the next step is an edit, offered once a second while it holds; the arrival stays his
+  const [cutOk, setCutOk] = useState(false), [cutN, setCutN] = useState(0)
+  const cutBusy = () => shellRef.current.screen !== 'playing' || !!filmRef.current || !!busRef.current || !!carRef.current?.driving || !!feelHudV?.clock
+  useEffect(() => { const t = window.setInterval(() => { const r = runRef.current; if (!r) return
+    const ok = cutDue({from: r.sim, to: hudTarget(r, waypointRef.current), busy: cutBusy()}); setCutOk(v => v === ok ? v : ok) }, 1000)
+    return () => window.clearInterval(t) }, [feelHudV]) // eslint-disable-line react-hooks/exhaustive-deps
+  const doCut = () => { const r = runRef.current, to = r ? hudTarget(r, waypointRef.current) : null
+    if (!r || !to || !cutDue({from: r.sim, to, busy: cutBusy()})) { setCutOk(false); return }
+    const at = cutSpot(r.sim, to, (x, z) => openGround(level, x, z)); if (!at) { setCutOk(false); return }
+    cue('click'); setCutN(n => n + 1); setCutOk(false)
+    window.setTimeout(() => { const q = runRef.current; if (!q) return; q.sim.x = at.x; q.sim.z = at.z; q.sim.heading = at.heading; q.sim.vx = 0; q.sim.vz = 0
+      showBanner('minor', hoodWord('hood.cut.later')) }, reducedEff ? 0 : CUT_MS / 2) }
   const cafeDay = [play.state.age,play.state.week,play.state.day].join('/')
   const saveRound:SaveRound = (kind,value) => {
     const st=playRef.current.state, win=kind==='win'
@@ -2592,6 +2608,7 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
       {/* a conversation is a scene: the frame closes to a film's shape while somebody speaks */}
       <div className={css.lgBars} data-on={screen === 'dialogue' || screen === 'cutscene'} aria-hidden="true"><i /><i /></div>
       {/* the documentary's slate: where, when, and that it happened */}
+      {cutN > 0 && !reducedEff && <i className={css.lgCut} key={cutN} aria-hidden="true" onAnimationEnd={e => { (e.currentTarget as HTMLElement).style.display = 'none' }} />}
       {slate && screen === 'playing' && <p className={css.lgSlate} key={slate.id} role="status" data-life="hood-slate"><b>{slate.place}</b><span>{slate.when}</span><i>{w('hood.true')}</i></p>}
       <div style={{display: 'contents', visibility: photoMode ? 'hidden' : undefined}} data-life="hood-hud-wrap">
       <Hud
@@ -2600,7 +2617,7 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
         place={placeName} banner={banner} near={hudNear} cash={play.state.money} stickAt={stickAt}
         onMap={() => go({t: 'open', to: 'map'})} onPause={() => { persist(); go({t: 'open', to: 'pause'}) }} onBag={() => go({t: 'open', to: 'bag'})} onCam={() => setCam(c => c === 'chase' ? 'eyes' : 'chase')}
         onTalk={() => { act.current = true }} onSprint={setSprintOn} onTable={!play.plan && tableOpenFor(play.state, aheadOf(play.state)) ? () => setTableOn(true) : undefined}
-        feel={play.plan ? feelHudV : null} voice={voice} heart={heartOf(play.state)}
+        onCut={cutOk ? doCut : undefined} feel={play.plan ? feelHudV : null} voice={voice} heart={heartOf(play.state)}
         album={albumNow ? {season: albumNow.season || w('hood.album.all'), n: albumNow.got, all: albumNow.all, whole: albumNow.whole} : null} onAlbum={() => go({t: 'open', to: 'album'})}
         stick={{down: onStickDown, move: onStickMove, up: onStickUp}}
         look={{down: onLookDown, move: onLookMove, up: onLookUp}}

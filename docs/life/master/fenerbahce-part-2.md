@@ -14211,6 +14211,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.mem.hero.doubt`: “You never liked my hero. Say it again. I want to hear you argue.”
 - `story.mem.idle.dad.radio`: “Can, my aerial man. Nobody breathe till half-time.”
 - `story.mem.idle.dad.way-in`: “Can. Still got your half of the ticket? Course you have.”
+- `story.mem.idle.dad.way-in.goal`: “Can. Eight years old and you saw that goal from my shoulders. Men waited half their lives for that.”
 - `story.mem.idle.kiosk.shirt`: “Can. The shirt still fits? Course it does.”
 - `story.mem.idle.mate.assist`: “Can! Same pass tomorrow. I’ll say I meant it.”
 - `story.mem.idle.mate.score`: “Can! You looked right and went left. Do it again tomorrow.”

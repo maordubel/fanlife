@@ -97,6 +97,14 @@
 .pause > kbd { display: none; }
 
 .jobRow { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--s-2); padding-block: 6px 6px; min-block-size: 52px; }
+/* the cut (cut.ts): a long road is an edit. A chip beside the distance, the accent's own colour, never over the job */
+.jobRow:has(.cut) { grid-template-columns: auto minmax(0, 1fr) auto auto; }
+.cut { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-inline-size: 44px; padding-inline: 10px; border: 0; border-radius: var(--r-chip); background: var(--lg-accent); color: var(--lg-on-accent); font-family: var(--lg-head); font-size: var(--t-sm); letter-spacing: .04em; text-transform: uppercase; cursor: pointer; animation: hudCutIn 360ms var(--e-out) both; }
+.cut svg { inline-size: 14px; block-size: 14px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.cut:active { transform: scale(.94); }
+@media (max-width: 560px) { .cut span { display: none; } }
+@keyframes hudCutIn { from { opacity: 0; transform: translateX(8px); } }
+@media (prefers-reduced-motion: reduce) { .cut { animation: none; } }
 .clock { align-self: center; font-family: var(--lg-head); font-weight: 400; font-size: var(--t-md); letter-spacing: .03em; color: var(--lg-on-accent); background: var(--lg-accent); padding: 3px 7px 2px; border-radius: 5px; font-variant-numeric: tabular-nums; text-shadow: none; box-shadow: 0 0 14px color-mix(in srgb, var(--lg-accent) 40%, transparent); }
 .job { display: grid; text-align: start; padding: 0; margin: 0; border: 0; background: none; color: inherit; min-block-size: 48px; align-content: center; border-radius: 8px; transition: transform var(--m-fast) var(--e-out); cursor: pointer; }
 div.job { cursor: default; }

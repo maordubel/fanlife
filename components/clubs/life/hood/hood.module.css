@@ -1611,3 +1611,7 @@
 .lgTalk[class][data-life] .lgChoicePicks > .lgChoice[data-role='pick']:nth-child(even):active { background: linear-gradient(180deg, color-mix(in srgb, var(--life-scene-black) 50%, var(--lg-navy)), color-mix(in srgb, var(--life-scene-black) 80%, var(--lg-navy))); }
 /* the ways out: dark, small but readable, side by side */
 .lgTalk[class][data-life] .lgChoice[data-role='minor'] { min-block-size: 52px; font-family: var(--lg-head); font-style: italic; font-size: 1.125rem; letter-spacing: .02em; border-radius: 12px; background: color-mix(in srgb, var(--life-scene-black) 80%, var(--lg-navy)); border: 2px solid color-mix(in srgb, var(--lg-cream) 45%, transparent); color: var(--lg-cream); }
+
+/* the cut's dip to black (cut.ts → CUT_MS): out, the street changes behind it, back */
+.lgCut { position: fixed; inset: 0; z-index: 70; pointer-events: none; background: var(--life-scene-black); animation: lgCutDip 520ms ease-in-out both; }
+@keyframes lgCutDip { 0% { opacity: 0; } 45%, 55% { opacity: 1; } 100% { opacity: 0; } }
