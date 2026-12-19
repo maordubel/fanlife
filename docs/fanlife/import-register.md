@@ -95,3 +95,13 @@ three-mesh-bvh (MIT, only if raycasts measure costly) · recast-navigation-js (M
 - Sea material and shoreline strip from FanLife #841, 2ffff142, own GLSL. No third-party water assets or runtime. Preserve the time uniform when integrating the rest of #841.
 - Poly Haven materials and geographic data are catalogued in docs/life/ASSET-PROVENANCE.md. Use ODbL attribution for the building estimates and the separate Copernicus notice for horizons.
 - Retain the existing rig, iris planes, hair detail, wrapped skin and animation loader. No third-party avatar downloads or WebGPU requirement. External candidates in the two Three.js research notes require individual licence and size checks before inclusion.
+
+## The full city round the pilot districts, 19 December
+
+| Source | Licence | State |
+|---|---|---|
+| Overture Maps Foundation, release 2026-12-16.0 (`s3://overturemaps-us-west-2/release/2026-12-16.0`): buildings (height, num_floors, class), transportation segments (roads), base water / land_use / land | ODbL 1.0 for OpenStreetMap-derived features, CDLA-Permissive-2.0 for Microsoft / Google ML footprints | in use, `public/life/city/<club>.wide.json` via `scripts/life/city/wide.py` (rule life-full-city); credited on the map and /credits |
+
+- Tel Aviv (hapoel-tel-aviv): bbox lat 32.025–32.150, lon 34.735–34.860 (Tel Aviv-Yafo with Ramat Gan, Givatayim, Holon and Bat Yam edges); fetched 19.12.2026. All 57k buildings over 30 m² (60 m² past 1 km) kept, squeezed 0.55 into the district frame.
+- Athens (panathinaikos): bbox lat 37.940–38.030, lon 23.690–23.810 (Municipality of Athens round Ampelokipoi, Leoforos and the centre); fetched 19.12.2026. Roads, parks and water to the bbox edge; every building near the district, then the biggest first farther out (about 42k of 139k kept to stay inside 1.5 MB), so the city thins gradually outward and never ends at a hard edge.
+- Fetched anonymously with DuckDB (httpfs + spatial) by bbox; the parquet files are not committed (`content/life/city/wide-src/`, gitignored). Overpass was unreachable from the build machine; Overture carries the same OSM data.
