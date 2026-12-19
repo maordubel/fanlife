@@ -1,0 +1,13 @@
+{
+  "path": "public/life/fauna/kiosk-dog.glb",
+  "creator": "Quaternius",
+  "license": "CC0-1.0",
+  "upstream": "https://quaternius.com/packs/ultimateanimatedanimals.html",
+  "source": "https://github.com/trebeljahr/quaternius-showcase/blob/main/public/glb/animals_pack/ShibaInu.glb",
+  "sourceBlob": "021a72f7b781bf7a0e62a6000966c253970e5897",
+  "sourceSHA256": "4c8d4d9361a3abd4ef08a9a09aeabf1eb5d4cbddfd4ce271aacf64a254f1dbc1",
+  "sha256": "6b731739daf426e109f10c6d3436b30735edeccc91960fb9fdb8407b0d12defb",
+  "bytes": 295776,
+  "triangles": 1950,
+  "adaptation": "Retain Idle and Idle_2_HeadLow only. Remap accessors, repack binary views, preserve skin and materials. No textures. One active animal, distance culled."
+}

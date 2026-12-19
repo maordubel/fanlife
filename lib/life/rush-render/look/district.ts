@@ -4,6 +4,7 @@
  * the street's own materials (the stage's asphalt and slabs, its plaster, its facade grain and its windows): the look
  * is the engine's, only the layout is the city's. Lamps along every pavement. Buildings on a room's lot give way.
  */
+import {kioskDog} from './kioskDog'
 import {slopes, localHeights} from './cityRelief'
 import {localStreet, shopSites} from './localStreet'
 import * as THREE from 'three'
@@ -946,6 +947,7 @@ function dressSmiles(x: DistrictCtx, G: THREE.Group, d: District): (t: number, p
 
   /* the kiosk at the corners near the walk */
   const kBody: Put[] = [], kHole: Put[] = [], kRack: Put[] = [], kFridge: Put[] = [], kGlow: Put[] = [], kAwn: Put[] = [], kSign: Put[] = [], stools: Put[] = [], kRoof: Put[] = []
+  const dogSites: V[] = []
   const corners = d.signals.filter(q => near(q, 120)).slice(0, lite ? 8 : 20)
   for (const sg of corners) {
     let best: {a: V; b: V; road: number; walk: number; d: number} | null = null
@@ -955,6 +957,9 @@ function dressSmiles(x: DistrictCtx, G: THREE.Group, d: District): (t: number, p
     const off = best.road / 2 + Math.max(1.4, best.walk * 0.55), cx = sg.x + dz * sd * off + dx * 9, cz = sg.z - dx * sd * off + dz * 9
     const ry = Math.atan2(dx, dz) + (sd > 0 ? -Math.PI / 2 : Math.PI / 2), fx = Math.sin(ry), fz = Math.cos(ry) // its window faces the road
     const W = ath ? 1.9 : 2.4, D = ath ? 1.6 : 2
+    if ((ath || tlv) && best.walk >= 2.4 && near(sg,60)) {
+      dogSites.push({x:cx+dx*(W/2+.78),z:cz+dz*(W/2+.78)})
+    }
     kBody.push({x: cx, y: 1.2, z: cz, ry, sx: W, sy: 2.4, sz: D}); kRoof.push({x: cx, y: 2.47, z: cz, ry, sx: W + 0.7, sy: 0.12, sz: D + 0.7})
     kHole.push({x: cx + fx * (D / 2 + 0.01), y: 1.45, z: cz + fz * (D / 2 + 0.01), ry, sx: W * 0.7, sy: 0.9, sz: 0.02})
     // magazines on both sides of the window (the periptero wears them all round)
@@ -1081,6 +1086,7 @@ function dressSmiles(x: DistrictCtx, G: THREE.Group, d: District): (t: number, p
   })()
   const M = new THREE.Matrix4(), Qq = new THREE.Quaternion(), Pv = new THREE.Vector3(), Sv = new THREE.Vector3(), Eu = new THREE.Euler()
   // Wide pavement along the walk only. One body batch and one wing batch for all nearby flocks.
+  const dog = kioskDog(G,dogSites,keep,lite)
   const nests: {x:number; z:number; angle:number; lift:number}[] = []
   if (ath || tlv) for (const street of d.streets) {
     if (nests.length >= (lite ? 6 : 14)) break
@@ -1136,6 +1142,7 @@ function dressSmiles(x: DistrictCtx, G: THREE.Group, d: District): (t: number, p
     }
   })() : null
   return (t, player, step) => {
+    dog(player,step)
     flock?.(t,player,step)
     for (let i = 0; i < clouds.length; i++) clouds[i]!.position.x += step*1.2 * (1 + (i % 3) * 0.4)
     if (gulls) for (let i = 0; i < gulls.n; i++) {
