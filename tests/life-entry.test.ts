@@ -4,8 +4,10 @@
  */
 import {readFileSync} from 'node:fs'
 import {beforeEach, describe, expect, it} from 'vitest'
-import {putEntry, takeEntry} from '@/lib/life/entry'
+import {peekSave, putEntry, readEntrySettings, sum36, takeEntry, writeEntrySettings} from '@/lib/life/entry'
+import {ENTRY_WORDS} from '@/lib/life/entry-words'
 import {HOOD_WORDS} from '@/lib/life/hood/words'
+import {checksum} from '@/lib/life/hood/save'
 
 const mem = new Map<string, string>()
 beforeEach(() => { mem.clear(); (globalThis as {window?: unknown}).window = {sessionStorage: {getItem: (k: string) => mem.get(k) ?? null, setItem: (k: string, v: string) => { mem.set(k, v) }, removeItem: (k: string) => { mem.delete(k) }}} })
@@ -22,9 +24,21 @@ describe('LIFE entry handoff', () => {
     putEntry({club: 'hapoel-tel-aviv', go: 'continue'})
     expect(takeEntry('hapoel-tel-aviv', Date.now() + 121_000)).toBeNull()
   })
-  it('every entry and loading word is in English, Hebrew and Greek', () => {
-    const keys = Object.keys(HOOD_WORDS).filter(k => k.startsWith('hood.entry.') || k.startsWith('hood.lore.'))
+  it('every entry and loading word is in English, Hebrew and Greek, and the game reads the same lines', () => {
+    const keys = Object.keys(ENTRY_WORDS.en)
     expect(keys.length).toBeGreaterThan(40)
-    for (const l of ['he', 'el']) { const t = JSON.parse(readFileSync(`lib/life/hood/i18n/${l}.json`, 'utf8')) as Record<string, string>; for (const k of keys) expect(t[k], `${l} ${k}`).toBeTruthy() }
+    for (const k of keys) expect(HOOD_WORDS[k], k).toBe(ENTRY_WORDS.en[k])
+    for (const l of ['he', 'el'] as const) { const t = JSON.parse(readFileSync(`lib/life/hood/i18n/${l}.json`, 'utf8')) as Record<string, string>; for (const k of keys) { expect(ENTRY_WORDS[l][k], `${l} ${k}`).toBeTruthy(); expect(t[k], `${l} ${k}`).toBe(ENTRY_WORDS[l][k]) } }
+  })
+  it('reads the saved life and the settings the game keeps, without the game', () => {
+    expect(sum36('{"v":1,"name":"Niko"}')).toBe(checksum('{"v":1,"name":"Niko"}'))
+    const body = JSON.stringify({v: 1, name: 'Niko', job: 'idle', story: {state: {age: 14}}})
+    const ls = new Map<string, string>([['fanlife.life.hood.v1.panathinaikos', JSON.stringify({sum: checksum(body), body})], ['fanlife.life.hood.settings.v1', JSON.stringify({keys: {up: 'w'}, voices: false, sound: true})]])
+    const st = {getItem: (k: string) => ls.get(k) ?? null, setItem: (k: string, v: string) => { ls.set(k, v) }}
+    expect(peekSave(st, 'panathinaikos')).toEqual({name: 'Niko', age: 14})
+    expect(peekSave(st, 'hapoel-tel-aviv')).toBeNull()
+    writeEntrySettings(st, {...readEntrySettings(st), lang: 'el', sound: false})
+    const o = JSON.parse(ls.get('fanlife.life.hood.settings.v1')!)
+    expect(o).toMatchObject({keys: {up: 'w'}, voices: false, sound: false, lang: 'el'})
   })
 })
