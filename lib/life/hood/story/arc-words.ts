@@ -1,3 +1,4 @@
+import {tr} from '@/lib/life/hood/lang'
 /**
  * LIFE · the hood — every word the teens, the twenties and the adult years print (English; the interface default).
  *
@@ -495,6 +496,6 @@ export type ArcKey = keyof typeof EN
 export const ARC_WORDS: Record<string, string> = EN
 
 export function arcWord(key: ArcKey | string, vars: Record<string, string> = {}): string {
-  const s = (EN as Record<string, string>)[key] ?? key
+  const s = tr(key) ?? (EN as Record<string, string>)[key] ?? key
   return s.replace(/\{(\w+)\}/g, (_, k: string) => vars[k] ?? `{${k}}`)
 }

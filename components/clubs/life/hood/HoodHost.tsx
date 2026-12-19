@@ -157,6 +157,7 @@ import {trackOfMission} from '@/lib/life/hood/story/tracks'
 import {localOf} from '@/lib/life/hood/story/script/clubs'
 import {ARRIVAL_FLAG, arrivalDue, WALK_IN_AT_GATE, walkInFlag} from '@/lib/life/hood/arrival'
 import {CUT_MS, cutDue, cutSpot} from '@/lib/life/hood/cut'
+import {clubLang, langDir, loadLang, setScreenLang, type Lang} from '@/lib/life/hood/lang'
 import {Cine} from './Cine'
 import {CINE_AGE, CINE_NIGHT, CINE_SKIP_AFTER, cineFilm, cineFor} from '@/lib/life/hood/cine/films'
 import {carOwner, carPaint, homeCar, mayDrive, pedalsOf, roadsOf, stepCar, stepOut, wheelAt, kmh, type CarState} from '@/lib/life/hood/drive'
@@ -282,6 +283,11 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
   // the kitchen table of a big night (TableCard): open from Dad's line at home, or from the HUD while the night is ahead
   const [tableOn, setTableOn] = useState(false)
   const [settings, setSettings] = useState<HoodSettings>(DEFAULT_SETTINGS)
+  // the texts on the screen in his own language (lang.ts); the game, films and voices stay English. Until a table is in, English.
+  const langEff: Lang = settings.lang ?? clubLang(club.id)
+  const [langGen, setLangGen] = useState(0)
+  useEffect(() => { let on = true; loadLang(langEff).then(t => { if (!on) return; setScreenLang(langEff, t); setLangGen(n => n + 1) }).catch(() => { if (on) { setScreenLang('en', {}); setLangGen(n => n + 1) } })
+    return () => { on = false } }, [langEff])
   // the narrator is heard to the end: a film holds its last frame while his line is still being spoken (up to 6 s)
   const speaking = useRef(false), onSpeaking = useCallback((v: boolean) => { speaking.current = v }, [])
   const voicePlayer = useVoice(settings.sound && settings.voices !== false, onSpeaking), voiceSay = useRef(voicePlayer.say), voiceStop = useRef(voicePlayer.stop)
@@ -506,7 +512,7 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
   // a line made for this talk alone (the street's own words about the club's record): printed as prepared
   const lastStreet = useRef<{who:PersonId; until:number}|null>(null)
   const saidRef = useRef<Record<string, string>>({}), talksRef = useRef<Record<string, number>>({})
-  const w = useCallback((k: string, extra: Record<string, string> = {}) => k === 'hood.name.default' ? heroDefault : k.startsWith('say:') ? saidRef.current[k] ?? '' : k.startsWith('story.') || k.startsWith('feel.') || k.startsWith('era.') ? storyWord(k, {...storyVars, ...feelVars(feelRef.current, playRef.current), ...extra}) : k.startsWith('watch.') ? watchWord(k as WatchKey, extra) : hoodWord(k, {...vars, ...(k.startsWith('dr.') || k.startsWith('ci.') ? local : {}), ...extra}), [vars, storyVars, heroDefault, local])
+  const w = useCallback((k: string, extra: Record<string, string> = {}) => k === 'hood.name.default' ? heroDefault : k.startsWith('say:') ? saidRef.current[k] ?? '' : k.startsWith('story.') || k.startsWith('feel.') || k.startsWith('era.') ? storyWord(k, {...storyVars, ...feelVars(feelRef.current, playRef.current), ...extra}) : k.startsWith('watch.') ? watchWord(k as WatchKey, extra) : hoodWord(k, {...vars, ...(k.startsWith('dr.') || k.startsWith('ci.') ? local : {}), ...extra}), [vars, storyVars, heroDefault, local, langGen])
   /** a place's first-visit line (words: hood.reveal.<id>), or nothing for a place without one */
   const revealLine = (id: string): string | undefined => { const k = 'hood.reveal.' + id, v = hoodWord(k); return v && v !== k ? v : undefined }
 
@@ -2584,7 +2590,7 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
   const giverMarks: MapGiver[] = (() => { const g = giversOf(play), ppl = level.hood!.people; return [...(g.main ? [{id: g.main, kind: 'main' as const}] : []), ...g.side.map(id => ({id, kind: 'side' as const}))].flatMap(x => { const p = ppl.find(q => q.id === x.id); return p ? [{id: x.id, x: p.x, z: p.z, kind: x.kind, label: `${names[x.id] ?? ''} · ${w(x.kind === 'main' ? 'story.map.next' : 'story.map.side')}`, letter: x.kind === 'main' ? '!' : '·'}] : [] }) })()
 
   return (
-    <div className={css.lgRoot} style={{'--lg-brand': brand, '--lg-accent': accent, '--lg-on-accent': onAccent, '--lg-hot': hot, '--lg-on-hot': onHot, ...livery, '--hud-scale': String(TEXT_SCALE[hudPrefs.text])} as React.CSSProperties} role="application" aria-label={w('hood.brand')} data-life="hood" data-district={discoverCity} data-screen={screen} data-job={jobState} data-reduced={reducedEff}>
+    <div className={css.lgRoot} lang={langEff} data-lang={langEff} data-dir={langDir(langEff)} style={{'--lg-brand': brand, '--lg-accent': accent, '--lg-on-accent': onAccent, '--lg-hot': hot, '--lg-on-hot': onHot, ...livery, '--hud-scale': String(TEXT_SCALE[hudPrefs.text])} as React.CSSProperties} role="application" aria-label={w('hood.brand')} data-life="hood" data-district={discoverCity} data-screen={screen} data-job={jobState} data-reduced={reducedEff}>
       {discoverCity && screen==='playing' && jobState!=='active' && !play.plan && matchMin===null && !race.current && !busRef.current && !carRef.current?.driving && !pgRef.current && !feelRef.current.ch &&
         <StreetSignal key={club.id} club={club.id} year={streetYear} w={w} canvas={()=>canvasRef.current} cue={cue} locate={()=>{
           const r=runRef.current

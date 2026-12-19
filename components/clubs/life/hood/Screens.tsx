@@ -1,5 +1,6 @@
 'use client'
 /** LIFE · the game — the screens that are not the street: boot, title, name entry, cinematic, pause, settings, help, job card. */
+import {LANGS, screenLang} from '@/lib/life/hood/lang'
 import Link from 'next/link'
 import {useEffect, useRef, useState, type ReactNode} from 'react'
 import {MUSIC_STEPS, type HoodSettings} from '@/lib/life/hood/save'
@@ -188,6 +189,12 @@ export function Settings({w, s, quality, onChange, onBack, hud, keys}: {w: W; /*
             </div>
           </>}
           {tab === 'access' && <>
+            <div className={css.lgRow}><span id="lg-lang">{w('hood.set.lang')}</span>
+              <div className={css.lgSeg} role="radiogroup" aria-labelledby="lg-lang" data-life="hood-set-lang">
+                {LANGS.map(k => <button key={k} type="button" role="radio" lang={k} aria-checked={screenLang() === k} onClick={() => onChange({...s, lang: k})}>{w(`hood.set.lang.${k}`)}</button>)}
+              </div>
+            </div>
+            <p className={css.lgNote}>{w('hood.set.note.lang')}</p>
             <Switch w={w} label={w('hood.set.reduced')} on={s.reduced} onChange={v => onChange({...s, reduced: v})} />
             {hud?.('access')}
             <p className={css.lgNote}>{w('hood.set.note.reduced')}</p>

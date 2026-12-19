@@ -1615,3 +1615,7 @@
 /* the cut's dip to black (cut.ts → CUT_MS): out, the street changes behind it, back */
 .lgCut { position: fixed; inset: 0; z-index: 70; pointer-events: none; background: var(--life-scene-black); animation: lgCutDip 520ms ease-in-out both; }
 @keyframes lgCutDip { 0% { opacity: 0; } 45%, 55% { opacity: 1; } 100% { opacity: 0; } }
+
+/* the texts on the screen in Hebrew (lang.ts): each line takes its own direction from its words, so a Hebrew line reads
+   right to left and aligns to its start, while the HUD's layout (the stick under the left thumb) stays where it is */
+.lgRoot[data-dir='rtl'] :is(p, h1, h2, h3, b, span, small, strong, em, i, li, dd, dt, label, button, blockquote, figcaption, q) { unicode-bidi: plaintext; }
