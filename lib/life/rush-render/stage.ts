@@ -891,6 +891,12 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
   // ONE interior light for every shop and place of the neighbourhood, moved into the one he is in (dark when he is out):
   // a light per building would cost every material in the street a dozen more lights
   const roomLight = new THREE.PointLight('#fff1dc', 0, 14, 1.4); roomLight.position.set(0, -50, 0); scene.add(roomLight)
+  const roomTones: Record<string,number> = {
+    cafe:0xffd5ab, workshop:0xffead5, ticket:0xfff3e4, office:0xffe6ca, media:0xffe0c5,
+    station:0xf4f3ef, adult_home:0xffdbb6, business:0xffefd7, training:0xf7f5f0,
+    flat_cheap:0xffd8b8, flat_average:0xffe5cb, flat_luxury:0xfff2e4, club:0xfff4e9, fanlife:0xffdab9
+  }
+  const roomTone = new THREE.Color()
   const lightRoom = (x: number, z: number, y: number) => { roomLight.position.set(x, y, z); roomLight.intensity += ((lite ? 20 : 30) - roomLight.intensity) * 0.12 } // (eased in over a few frames: a door is not a light switch)
   if (level.hood?.shops) for (const id of ['club', 'fanlife'] as const) { try { shopDress[id] = dressShop({scene, plan: level.hood.shops[id], skin, lite, night, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin), sign: id === 'fanlife' ? 'FAN LIFE STORE' : skin.name, swap: id === 'fanlife' ? 'SWAP ROOM' : undefined, rnd: seeded(spec.seed ^ (id === 'club' ? 7120931 : 3318871))}) } catch (e) { builtFail('shop:' + id, e) /* a shop that cannot be built leaves its lot to the street */ } }
   // the rest of the neighbourhood (look/venue.ts): every place of the bible's atlas, walked into
@@ -1968,6 +1974,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
       for (const k of ['club', 'fanlife'] as const) shopDress[k]?.cut(k === shopIn)
       for (const [k, dv] of Object.entries(venueDress)) dv?.cut(!!venIn && k === venIn.id)
       thresholds?.update(sim.x, sim.z, hmIn ? 'home' : shopIn ? 'shop-' + shopIn : venIn ? 'venue-' + venIn.id : level.hood?.hall && inHall(level.hood.hall, sim.x, sim.z) ? 'hall' : null, day ? day.light.lit : night ? 1 : 0.2, dt)
+      if (shopIn || venIn) roomLight.color.lerp(roomTone.setHex(roomTones[shopIn || venIn!.id] ?? 0xfff1dc),.13)
       if (shopIn) { const pl = level.hood!.shops![shopIn]; lightRoom(sim.x, sim.z, pl.y + pl.ceiling - 0.4) } else if (venIn) lightRoom(sim.x, sim.z, venIn.y + venIn.ceiling - 0.4); else roomLight.intensity *= 0.85
       const floorY = hero.position.y
       clipTop.constant = 1e6
