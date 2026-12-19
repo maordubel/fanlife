@@ -12595,8 +12595,10 @@ Every remaining English line the story prints on this club, by family, with its 
 ### `feel.cb`
 
 - `feel.cb.box`: “The Box is under the bed. I still open it, some nights.”
+- `feel.cb.came-late`: “The first time I came up the steps late. Today we’re there before the song.”
 - `feel.cb.dads-shirt`: “Dad’s old shirt. It still smells of his wardrobe.”
 - `feel.cb.half-ticket`: “Half a ticket in the Box. The other half is somewhere in that crowd.”
+- `feel.cb.heard-outside`: “The first time, I only got the roar, through the wall. She gets the real thing.”
 - `feel.cb.owes`: “I still owe at the kiosk. They haven’t forgotten. Neither have I.”
 - `feel.cb.radio-next-door`: “Last time I heard it through her wall. Today I hear it for real.”
 - `feel.cb.secret-window`: “The window. Dad still doesn’t know. I think.”
@@ -12605,6 +12607,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `feel.cb.square-empty`: “The album still has its empty square. I like it like that.”
 - `feel.cb.square-full`: “The album’s full. I still check it every night.”
 - `feel.cb.took-a-hand`: “I held a small hand on that walk once. Now I’m the one with the long stride.”
+- `feel.cb.under-clock`: “Dad lost me once in that crowd. Under the clock, he said. Today I’m the one who says it.”
 
 ### `feel.clock`
 
