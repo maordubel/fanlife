@@ -32,9 +32,10 @@ export type CinemaCut =
   | {id: string; k: 'road'; road: string}
   | {id: string; k: 'stage'; stage: StageId; n: number; text: string; voice: string | null}
   | {id: string; k: 'flash'; set: 'cold' | 'replay'}
+  | {id: string; k: 'take'; mission: string; kicker: string | null}
 
 /** how long each kind of cut stays (ms); a voiced cut stays at least as long as its voice */
-export const CUT_MS: Readonly<Record<CinemaCut['k'], number>> = {meet: 2600, chapter: 2600, act: 1400, vo: 5200, head: 6500, road: 2600, stage: 5600, flash: 4200}
+export const CUT_MS: Readonly<Record<CinemaCut['k'], number>> = {meet: 2600, chapter: 2600, act: 1400, vo: 5200, head: 6500, road: 2600, stage: 5600, flash: 4200, take: 2300}
 
 /** the spine's chapters in order: chapter n is the n-th slot (a fork's four ways share one chapter) */
 const CHAPTER: ReadonlyMap<string, number> = new Map(LIFE_SPINE.flatMap((slot, i) => slot.map(id => [id, i + 1] as const)))
@@ -77,6 +78,9 @@ export function headCut(m: {id: string; giver: string}, opts: {spine: boolean; n
   const text = word(line)
   return {id: cid('head'), k: 'head', who, line, text, voice: voiceId(who, text)}
 }
+
+/** any other mission taken (owner, 19.12.2026: "every mission sets off with a smart entry"): its title over the street, and the day's match when it has one (the sides, never the score) */
+export const takeCut = (mission: string, kicker: string | null): CinemaCut => ({id: cid('take'), k: 'take', mission, kicker})
 
 /** the first step on a road */
 export const roadCut = (road: string): CinemaCut => ({id: cid('road'), k: 'road', road})
