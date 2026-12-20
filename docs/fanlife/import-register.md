@@ -124,3 +124,13 @@ three-mesh-bvh (MIT, only if raycasts measure costly) · recast-navigation-js (M
 | https://github.com/StarKnightt/world-taste/tree/20558fc1f227caa3ddb34cec960007b826e139f7 | MIT | in use, vendor/world-check-report.mjs, licence alongside |
 | https://github.com/EL4CTEO/blender-skills/tree/164b01d081a3a45920402b527c0dddb4b02a3b14 | MIT | in use, blender/ QA helpers, licence alongside |
 | https://github.com/mikedh/trimesh/tree/b185452cfbb1059bb17349df0f5f41c30d44d582 | MIT | optional geometry.py, pending execution |
+
+## Dev tools (owner's four free tools, 20 December)
+
+| What | Where | Licence | State |
+|---|---|---|---|
+| fast-check 4.11 (model-based testing) | devDependency; `tests/life-model-save.test.ts` (choose city → save → leave → come back → load an old save: never in a wall, mission and bag unchanged), `tests/life-model-beat.test.ts` (double taps, Try again and let-it-go: a beat commits once) | MIT | in use; 4.x, not 5.x, because 5 needs Node 22.12 and some workflows run Node 20. It found an old save restored inside a block of the made-up street (fixed in `save.ts restore`) |
+| Spector.js 0.9.33 (WebGL frame capture) | `app/qa/life-world/SpectorProbe.tsx`, owner stand only, `?spector=1`; jsDelivr file pinned by sha384 SRI; `scripts/life/qa/spector-smoke.mjs`; guide `docs/life/spector.md` | MIT | in use, debug only. Not an npm package (1.2 MB bundle) and never in the public bundle |
+| QGIS 3 (the owner opens the audit there) | `docs/life/gis/life-city-audit.qgz` | GPL-2.0+ (desktop app; nothing of it ships) | in use as the viewer. Not installed on the build machine: no apt candidate and about 5 GB of free disk |
+| GDAL 3.12 via pyogrio 0.13, shapely 2.2, scipy (the same layers without QGIS) | `scripts/life/city/gis-audit.py` (+ `gis-layers.ts`), report `docs/life/gis-audit.md`; GeoPackage written beside the .qgz, gitignored | GDAL MIT, pyogrio MIT, shapely BSD-3, scipy BSD-3 | in use, offline only (a throwaway venv) |
+| Knip 6.57 (unused files, dependencies, exports) | devDependency; `knip.json`; `npm run knip:report`; first report `docs/life/knip-report.md` | ISC | in use, report only, never `--fix` |
