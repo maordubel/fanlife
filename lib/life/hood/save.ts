@@ -138,7 +138,7 @@ export function writeSettings(store: Store | null, s: HoodSettings): void { try 
 
 export function snapshot(run: HoodRun, name: string, waypoint: PlaceId | null, wear: boolean, story?: StorySave, clock?: number, cards?: readonly string[], more?: {shirts?: readonly number[]; kits?: readonly string[]; slip?: string | null; miss?: MissSnap | null}): HoodSave {
   const {sim} = run
-  return {v: 1, name, job: run.job, step: sim.step, got: [...sim.got], x: sim.x, z: sim.z, heading: Math.round(sim.heading * 1000) / 1000, t: sim.t, waypoint, wear, ...(story ? {story} : {}), ...(typeof clock === 'number' ? {clock: Math.round(clock * 10) / 10} : {}), ...(cards?.length ? {cards: [...cards]} : {}), ...(more?.shirts?.length ? {shirts: [...more.shirts]} : {}), ...(more?.kits?.length ? {kits: [...more.kits]} : {}), ...(more?.slip ? {slip: more.slip} : {}), ...(more?.miss ? {miss: more.miss} : {}), ...(run.level.hood?.city?.layout ? {lay: run.level.hood.city.layout} : {}), at: Date.now()}
+  return {v: 1, name, job: run.job, step: sim.step, got: [...sim.got], x: sim.x, z: sim.z, heading: Math.round(sim.heading * 1000) / 1000, t: sim.t, waypoint, wear, ...(story ? {story} : {}), ...(typeof clock === 'number' ? {clock: Math.round(clock * 10) / 10} : {}), ...(cards?.length ? {cards: [...cards]} : {}), ...(more?.shirts?.length ? {shirts: [...more.shirts]} : {}), ...(more?.kits?.length ? {kits: [...more.kits]} : {}), ...(more?.slip ? {slip: more.slip} : {}), ...(more?.miss ? {miss: more.miss} : {}), ...(run.level?.hood?.city?.layout ? {lay: run.level.hood.city.layout} : {}), at: Date.now()}
 }
 
 /** put a saved life back into a fresh run; a save that no longer fits the level restores only what fits */
