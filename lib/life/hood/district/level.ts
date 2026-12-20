@@ -6,6 +6,7 @@
  * keep the plan's own turn (a later round turns them to their street). Pure.
  */
 import {castEntry} from '../castBook'
+import {districtGates} from './standGates'
 import {standFloor} from '../places/stand'
 import {solidThings} from '../places/venue'
 import {BUS,beside,cumOf} from './bus'
@@ -174,6 +175,9 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
   }
   // the forecourt from the ground's pavement to its gate
   const gm = moves.ground; if (gm) paths.push({ax: gm.to.x, az: gm.to.z, bx: gm.to.x, bz: gm.to.z - 6, r: 3})
+  // each stand gate's apron, from its threshold six metres out: walkable whatever else is cut or set round the ground (a
+  // street cut at the stands, a plan settled beside its street), so both gates stay open from a street (review of #876)
+  if (pilot) { const gg = districtGates(d); if (gg) for (const s of [gg.family, gg.ultras]) paths.push({ax: s.x, az: s.z, bx: s.x - Math.sin(s.ry) * 6, bz: s.z - Math.cos(s.ry) * 6, r: 2}) }
   const r = rng(seed ^ 0x51c17), cars: Car[] = [], walkers: Walker[] = []
   for (const s of d.streets) {
     const L = lengthOf(s.p)

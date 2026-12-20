@@ -103,8 +103,7 @@ import {streetLine, type StreetWho} from '@/lib/life/hood/streetTalk'
 import {atBarrier, inStand, inTunnel, onWalkway, pitchCentre, walkwaySpot} from '@/lib/life/hood/places/stand'
 import {terraceFlags, type Terrace} from '@/lib/life/hood/terrace'
 import {concourseOf, metFlag} from '@/lib/life/hood/concourse'
-import {atGate, cutInto, endNameKey, streetGates, routeCallback, routeFlags, routeFor, routeOfMission, standAtGate, standRoute, type Stand, type StandRoute} from '@/lib/life/hood/standRoute'
-import {districtGates} from '@/lib/life/hood/district/standGates'
+import {cutInto, endNameKey, routeCallback, routeFlags, routeFor, routeOfMission, standAtGate, standRoute, type Stand, type StandRoute} from '@/lib/life/hood/standRoute'
 import {ConcourseBar, PitchBar, TerraceBar} from './StandBars'
 import {CityMap} from './CityMap'
 import {CITY_TODAY, cityOf} from '@/lib/life/hood/city'
@@ -169,8 +168,9 @@ import {Cine} from './Cine'
 import {CINE_AGE, CINE_NIGHT, CINE_SKIP_AFTER, cineFilm, cineFor} from '@/lib/life/hood/cine/films'
 import {carOwner, carPaint, homeCar, mayDrive, pedalsOf, roadsOf, stepCar, stepOut, wheelAt, kmh, type CarState} from '@/lib/life/hood/drive'
 import {CinemaLayer, type CinemaHandle} from './CinemaLayer'
-import {gateNumber} from '@/lib/life/hood/cinema/gate'
-import {actCut, chapterCut, chapterOf as cinemaChapter, flashCut, FLASH_BACK_AFTER, cardGate, gateAfter, gateCut, gateOnArrive, gateOnRoute, GATE_MISSIONS, headCut, reelGate, lostNight, meetCut, reelAct, reelColdOpen, reelKiosk, reelNight, reelReplay, reelWayHome, roadCut, stageCut, takeCut, voCut} from '@/lib/life/hood/cinema'
+import {gateNumber, GATE_MISSIONS} from '@/lib/life/hood/cinema/gate'
+import {atStreetGate, districtGates as groundGates, doorGates} from '@/lib/life/hood/district/standGates'
+import {actCut, chapterCut, chapterOf as cinemaChapter, flashCut, FLASH_BACK_AFTER, cardGate, gateAfter, gateCut, gateOnArrive, gateOnRoute, headCut, reelGate, lostNight, meetCut, reelAct, reelColdOpen, reelKiosk, reelNight, reelReplay, reelWayHome, roadCut, stageCut, takeCut, voCut} from '@/lib/life/hood/cinema'
 import {PATHS} from '@/lib/life/hood/story/script/paths'
 import {cineDress, type CineDress} from '@/lib/life/hood/cine/dress'
 import type {CineFilm, CineId} from '@/lib/life/hood/cine/types'
@@ -1535,9 +1535,12 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
    *  by the gate he really walks through (standRoute.ts). There is no choice in the tunnel. */
   const standMode=useRef<Stand>('family')
   const routeRef = useRef<{night: string; locked: boolean; called: boolean} | null>(null), [routeNow, setRouteNow] = useState<StandRoute | null>(null), [inGround, setInGround] = useState(false)
-  // the end's own gate in the street (district/standGates.ts): the pilot districts draw it at the ground's real end
+  /** the real gates read against the playable door (district/standGates.ts doorGates): Bloomfield's door is Gate 5, so
+   *  Gate 7 on the east is the other way in from the street; it feeds the night's route once (owner decision 1, #876) */
   const gates = useMemo(() => { const d = sl.level.hood?.city?.district, sp = sl.level.hood?.stand
-    return streetGates(d && (d.club === 'hapoel-tel-aviv' || d.club === 'panathinaikos') ? districtGates(d) : null, d?.rooms.find(r => r.id === 'ground')?.door ?? null, (x, z) => !!sp && inStand(sp, x, z)) }, [sl])
+    const g = d && (d.club === 'hapoel-tel-aviv' || d.club === 'panathinaikos') ? doorGates(groundGates(d), d.rooms.find(r => r.id === 'ground')?.door ?? null) : {door: null, other: null}
+    const o = g.other && !(sp && inStand(sp, g.other.gate.x, g.other.gate.z)) ? {stand: g.other.stand, x: g.other.gate.x, z: g.other.gate.z} : null
+    return {door: g.door, extra: o} }, [sl])
   const extraGate = gates.extra
   // the end's own name, in his language, only where it carries no number (a number comes from CLUB_GATES alone)
   const endName = (k => { const t = k ? w(k) : null; return t && !/\d/.test(t) ? t : null })(endNameKey(club.id, streetYear))
@@ -2007,8 +2010,8 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
               // the callback: as he nears the ground, where he stood the last home night (once)
               if (!rt.called && sim.z >= sp.wallZ && sim.z < sp.wallZ + 40) { rt.called = true; const last = routeCallback(st0.flags, night)
                 if (last) { const rc = standRoute(club.id, last, {endName: endNameRef.current}); showBanner('minor', w(rc.callback, rc.gate ? {gate: rc.gate} : undefined)) } }
-              // the end's own gate in the street, or the family stand's door (the playable gate on the long side)
-              if (extraGate && atGate(extraGate, sim.x, sim.z) && !inStand(sp, sim.x, sim.z)) enterRoute(extraGate.stand, night)
+              // the other real gate in the street (Gate 7 at Bloomfield), or the playable door: one trigger each, locked per night
+              if (extraGate && atStreetGate(extraGate, sim.x, sim.z) && !inStand(sp, sim.x, sim.z)) enterRoute(extraGate.stand, night)
               else if (sim.z < sp.wallZ && inTunnel(sp, sim.x, sim.z)) enterRoute(gates.door ?? standMode.current, night)
             } }
           // no crowd today: no route, so neither its tag nor its sound reaches the empty stand
