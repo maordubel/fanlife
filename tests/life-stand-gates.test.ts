@@ -23,7 +23,11 @@ describe('the two stand gates', () => {
       const g = standGates(d.groundShape, d.route[d.route.length - 1]!, pitch)!
       expect(g, c).not.toBeNull()
       expect(Math.hypot(g.family.x - g.ultras.x, g.family.z - g.ultras.z), c).toBeGreaterThan(30)
-      expect(g.length, c).toBeGreaterThan(g.width)
+      // the long axis is the pitch's own (its touchlines), whatever the outline's shape: the pitch is longer along it
+      const along = (q: {x: number; z: number}) => (q.x - g.centre.x) * g.axis.x + (q.z - g.centre.z) * g.axis.z
+      const across = (q: {x: number; z: number}) => (q.x - g.centre.x) * -g.axis.z + (q.z - g.centre.z) * g.axis.x
+      const span = (f: (q: {x: number; z: number}) => number) => Math.max(...pitch!.map(f)) - Math.min(...pitch!.map(f))
+      expect(span(along), c).toBeGreaterThan(span(across))
     }
   })
   it('sends Dad and a child to the family stand, the lads to the end', () => {

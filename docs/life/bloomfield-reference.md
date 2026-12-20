@@ -1,0 +1,94 @@
+# Bloomfield Stadium and its streets: the reference for LIFE
+
+Bloomfield Stadium in Jaffa, Tel Aviv, and the streets round it, as the real place was and is. This is the reference for the Hapoel Tel Aviv district (`public/life/city/hapoel-tel-aviv.json`). Every fact has a source and a confidence level. Where the game differs from a fact, the last section says so.
+
+Researched 20.12.2026. The OSM figures are measured from the club's extract (`content/life/city/hapoel-tel-aviv.osm.json`, fetched 17.12.2026, © OpenStreetMap contributors, ODbL) and checked against a live Overpass query on 20.12.2026.
+
+**Confidence levels.**
+- **High:** two independent sources agree, or the fact is measured from the map.
+- **Medium:** one good source, or an inference from good sources.
+- **Low:** the owner's art or a single weak source only.
+
+## Which era the game shows
+
+The story runs from 1983 into the 2000s, and most of its nights are 1983–2000. The game is era-aware, and the logic lives in `lib/life/hood/district/groundEra.ts`:
+
+| Years | Bloomfield in the game |
+|---|---|
+| before 1993 | The old ground: four open stands in one tier, and floodlights on four corner masts. |
+| 1993–2015 | The same ground, with a roof over the west stand. |
+| 2016–2018 | Shut for the rebuild. |
+| from 2019 | The rebuilt ground. |
+
+## The stadium
+
+| Fact | Value | Source | Confidence |
+|---|---|---|---|
+| Name, place | אצטדיון בלומפילד, 5 HaTkuma St, between HaTkuma, Sheerit Israel and HaThiya streets, west of Gan Groningen | [en.wikipedia](https://en.wikipedia.org/wiki/Bloomfield_Stadium); OSM way [1019033128](https://www.openstreetmap.org/way/1019033128) (`addr:street=התקומה`) | high |
+| Coordinates | 32.05173 N, 34.76144 E | en.wikipedia infobox; OSM centroid 32.05188 N, 34.76164 E | high |
+| Footprint | the mapped stadium area is about 198 m east–west by 188 m north–south, with 27 nodes | OSM way 1019033128, measured | high |
+| Pitch and orientation | the touchlines run NNE–SSW, at a bearing of 15.8°; the mapped field is about 112 × 72 m including its run-off | OSM way [852310281](https://www.openstreetmap.org/way/852310281) (`leisure=pitch`), measured | high |
+| Opened | first match 13 Oct 1962 (Hapoel v Shimshon, 1–1); official opening 13 Dec 1962 | en.wikipedia; [he.wikipedia](https://he.wikipedia.org/wiki/אצטדיון_בלומפילד) | high |
+| Capacity by era | about 22,000 (1962); about 18,000 (before 1999); 15,700 (2000–2002, seats in every stand); 14,413 (2012); 29,400 (2019) | he.wikipedia | high |
+| Roof, 1993 | in 1993 the grass was replaced and a roof was put over stands 1, 2 and 13: "הותקן גג מעל יציעים 1, 2 ו-13" | he.wikipedia | high |
+| Fences, 2000–2002 | the fences round the pitch were removed | he.wikipedia | high |
+| Seats, 2008–2010 | folding plastic seats in gates 2, 4–5 and 7 (2008) and in gates 10–11 (2010); lighting and railings added | he.wikipedia | high |
+| Entrances, 2012 | the entrances at gates 7 and 8 were widened | he.wikipedia | high |
+| The rebuild | shut in 2016; reopened 25 Aug 2019 | he.wikipedia; en.wikipedia (renovated 2016–2019); [stadiumguide.com](https://www.stadiumguide.com/?p=22631) (the clubs played in Netanya meanwhile) | high |
+| Roof after the rebuild | "it was decided not to roof most of the stadium, to save costs": VIP/1 is covered, and stands 2 and 13 are partly covered (the west) | he.wikipedia | high |
+| Tiers after the rebuild | the east stand (gates 7, 7/8, 8) has two levels; the west, north and south stands have one | he.wikipedia gate table; the Maccabi Tel Aviv stadium page, as summarised by a web search | high |
+| Cladding | the cladding of the faces was finished in 2020 | he.wikipedia | high |
+| Floodlights after the rebuild | carried on two steel arches over the long sides; no corner masts | a municipal description quoted through [stadiumdb.com](https://stadiumdb.com/stadiums/isr/bloomfield_stadium) (403 to direct fetch; read through a search summary); the owner's art `bloomNewSea` shows the two arches | medium |
+| Floodlights before the rebuild | masts at the corners; four in the game | THE WORKER art catalogue: `panoBloomWalk3` "red barriers, floodlight mast" (`docs/life/WORKER-ART-CATALOG.md`). No dated photo or text source was found, because Wikimedia rate-limited the photo reads on 20.12.2026. | low |
+| Seat and wall colours | not recorded by any source read. The owner's art `bloom80Goal` (1980s) shows red-painted terraces and railings, and `bloomOldGates` shows grey concrete with red-brown steel doors and a blue-and-white kerb. No yellow is used on Hapoel's surfaces (rule yellow-hapoel-only). | owner's art | low |
+
+## The gates
+
+There are no `entrance` or `gate` nodes with a `ref` round the stadium in OSM (live Overpass query, 20.12.2026). The gate numbers come from the stands' own numbering:
+
+| Gate | Entrances | Blocks | Seats (2019) | Where | Source | Confidence |
+|---|---|---|---|---|---|---|
+| 13 | 21–23 | 201–203, 300–303 | 3,149 | West (partly roofed silver stand) | he.wikipedia; [maccabi-tlv.co.il](https://www.maccabi-tlv.co.il/en/the-club/bloomfield-stadium/stadium-information-2/) ("Silver Section West … Gates 2/13") | high |
+| VIP / 1 | 24–27 | 204–206 … | 1,316 | West, centre (roofed, press) | he.wikipedia; maccabi-tlv.co.il ("Gold Section: central location on the western side … via Gate 1") | high |
+| 2 | 28–30 | 207–209, 307–310 | 3,130 | West | he.wikipedia; maccabi-tlv.co.il | high |
+| 4/5 | 41–48 | 214–217, 311–318 | 4,842 | **North end**, behind the goal. At Hapoel games this is the Ultras Hapoel stand; at Maccabi games, the away end. | he.wikipedia (the ultras stand); north by the numbering: the blocks run 201→236 round the ground, west → 4/5 → east → 10/11 (south) | medium (side), high (use) |
+| 7 | 71–74 | 221–224, 319–324, 419–424 | 5,338 | **East** touchline, two levels after 2019; a family area in blocks 419–422 | he.wikipedia; maccabi-tlv.co.il ("East Sections: located at Gates 7/8", "family area for parents and children in blocks 419-422") | high |
+| 7/8, 8 | 75–80 | 225–231 … | 1,130 + 5,342 | East | he.wikipedia; maccabi-tlv.co.il | high |
+| 10/11 | 101–108 | 233–236, 332–339 | 4,861 | **South end**: Maccabi Fanatics at Maccabi games, the away end at Hapoel games | maccabi-tlv.co.il ("Sections 10 and 11 on the southern side"); he.wikipedia | high |
+
+**The game's two gates.** The game's gate numbers come only from `CLUB_GATES` (THE WORKER screenplay, owner-approved). Gate 7 is Dad's, the family stand on the long side; Gate 5 is the lads', behind a goal. The sources agree with the screenplay: Gate 7 is the east touchline and Gate 5 is the north end. They are recorded as compass sides in `GROUND_SIDES` (`lib/life/hood/district/standGates.ts`), so no owner decision is needed on the numbers.
+
+**Not found in any source:** ticket booth positions, the number of turnstiles per gate, and the line of the outer fence. The game keeps them as kit (`look/groundDay.ts`: the ticket hut at the family gate; `look/district.ts`: four turnstiles and railings at each gate). The owner's art `bloomOldGates` (turnstile cages, barred gates, a canopy) is the model for that kit.
+
+## The streets and places round the ground
+
+| Place | Where, relative to the ground | Source | Confidence |
+|---|---|---|---|
+| HaTkuma St (התקומה) | West. The stadium's address street. VIP parking on its stadium side. | OSM ways 742719139, 925622556; he.wikipedia | high |
+| Sheerit Israel St (שארית ישראל) | North, running east–west past the north end (Gates 4/5) | OSM way 184820055 | high |
+| HaThiya St (התחיה; "HaTehiya") | South-west to south-east, partly one-way, joining HaTkuma at the south-west corner | OSM ways 244256771, 685043143, 685043144 | high |
+| Amets St (אמץ), Hazak St (חזק), Etzion Gever (עציון גבר) | North-east, toward Kibbutz Galuyot Rd | OSM ways 31925094, 98867817, 184820082 | high |
+| The forecourt round the stadium | a pedestrian way runs round the whole outline, with the gates on it | OSM way 1019035652 (`highway=pedestrian`) | high |
+| Derekh Ben Zvi (דרך בן צבי) | South, beyond HaThiya; bus stop "Bloomfield Stadium/Ben Zvi Road" on both sides of the road | OSM nodes [1803009272](https://www.openstreetmap.org/node/1803009272) and [5487893032](https://www.openstreetmap.org/node/5487893032) | high |
+| Derekh Kibbutz Galuyot | North-east; bus stop "Bloomfield Stadium/Kibbutz Galuyot Road" | OSM node [12172591306](https://www.openstreetmap.org/node/12172591306) | high |
+| Shlavim St (שלבים) | many bus lines by the stadium | he.wikipedia | high |
+| Sderot Yerushalayim | the Red Line light rail, from 2023 (the game draws its rails from 2023) | he.wikipedia; `look/district.ts` | high |
+| Gan Groningen (גן כרונינגן) | East of the stadium | OSM way 28988613; en.wikipedia | high |
+| Parking | "Bloomfield parking", about 250 spaces, east of Gan Groningen; "Amets parking", about 40, north; VIP parking on HaTkuma (west). The 2019 rebuild added no parking. | he.wikipedia; OSM ways 98867826, 98867823 and 1019957218 | high |
+| Neighbouring buildings | the Tel Aviv District Police HQ, 7 floors and 25.8 m, north-east (OSM way 265984618); the Jaffa City Hall building (1935, 3 floors), west on Sderot Yerushalayim (OSM 211633921); the music centre by Gan Groningen (OSM 238249617); low industrial blocks on Sheerit Israel and Etzion Gever. The district takes footprints and heights from the city's survey (`content/life/city/hapoel-tel-aviv.tlv.json`, `src: gis`) and the year a building went up (`y`), so a later tower is not drawn in an earlier year. | OSM; Tel Aviv-Yafo GIS layer (`scripts/life/city/tlv-gis.mjs`) | high |
+| Kiosks and shops | "פיצוציית בלומפילד" (a convenience kiosk), bakeries and cafés west of HaTkuma (toward Sderot Yerushalayim), and the Sabena garage on Ben Zvi. These are present-day map data, with no era recorded. | OSM nodes 14378683270, 14378682496, 3153293049 | medium (present day only) |
+| Trees | the city's canopy survey, 2024; Gan Groningen's trees east of the ground | `hapoel-tel-aviv.json → trees` (Tel Aviv-Yafo canopy 2024) | high (present day) |
+
+## Where the game differs from the reference, and what this round changed
+
+| Difference | Before | After | Status |
+|---|---|---|---|
+| Gate positions | The gates' axis was read from the stadium's own near-square outline, because the real pitch, squeezed with the district, fell under a fixed 2,500 m² test. The family gate sat at the north end and the ultras gate on the west side (the VIP side). | The pitch is read against the outline it stands in, so the touchlines run the real way (NNE–SSW). Gate 7 is on the east touchline and Gate 5 at the north end (`GROUND_SIDES`). | fixed, `tests/life-bloomfield-true.test.ts` |
+| Roof by era | A blue roof edge ran right round the ground in every year before 2019. | No roof before 1993; from 1993, the west stand only. | fixed |
+| Floodlights by era | Four masts at the bounding box's corners in every year, including after the rebuild. | Before the rebuild, four masts at the corners of the pitch's own frame. From 2019, no masts: two arches over the long sides carry the lights. | fixed (low/medium confidence, see above) |
+| Gate kit | One gate kit, at the (misplaced) ultras gate. | A gate kit at each real gate: piers, lintel, canopy, turnstiles, railings, and the gate's number from `CLUB_GATES` on the pier. At the playable door the kit frames the door and leaves out the turnstiles, because the door has its own. | fixed |
+| The playable door | The ground's door is the OSM door on Sheerit Israel, at the north end. | Unchanged. It stands where the real Gate 5 is. | owner decision 1 |
+| The stand inside | The stand plan lays its pitch along the game's x, a touchline view from the north side. | Unchanged. The real pitch runs along the game's z, so the inside view is turned 90° from the real ground. | owner decision 2 |
+| Scale | The district is drawn at 0.55 of real scale (`DISTRICT_SQUEEZE`), so the ground is about 104 × 98 m, against a real 198 × 188 m. | Unchanged. | owner decision 3 |
+| Bus terminus | The line ends at a designed stop with no name, by the ground. The real stadium stops (Ben Zvi Rd, Kibbutz Galuyot Rd) are not on the game's line. | Unchanged. Stop sides on the line are handled by the open city PR (`placeShelters`). | noted |
+| Cladding year | The white skin is drawn from 2019. | Unchanged. The reference says the cladding was finished in 2020 (`groundEra.skin`). | noted |
