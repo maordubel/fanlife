@@ -34,7 +34,7 @@ The street, building and entrance layers of both pilot cities, opened together a
 - **low** · (184.5, -831.6) · room 'bus' door 0.1 m into the carriageway of Yehezkel Kaufman (12 m road, 3 m pavement)
 - **low** · (19.9, -719.1) · interaction point of 'workshop' 0.0 m into the carriageway of Yaavets
 - **low** · (197.2, -280.1) · interaction point of 'flat_average' 0.2 m into the carriageway of HaYarden
-- **low** · (33.8, 2.2) · interaction point of 'home' 0.0 m into the carriageway of Shalom Aleichem
+- **low** · (33.8, 2.2) · interaction point of 'home' 0.0 m into the carriageway of its street (name withheld: home)
 - **low** · (19.3, 79.2) · room 'school' door 0.1 m into the carriageway of Mendele Book Seller (7 m road, 2 m pavement)
 
 ### Doors that face away from their street

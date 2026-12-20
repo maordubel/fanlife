@@ -136,7 +136,7 @@ def audit_city(club, L):
         key = (d['id'].replace('_', '-'), round(d['x']), round(d['z']))
         if d['onRoad'] and key not in seen:
             s, dist, _ = nearest_street(lines, Point(d['x'], d['z']))
-            add('door-on-road', d['x'], d['z'], f"{'interaction point' if d['kind'] == 'place' else 'level door'} of '{d['id']}' {s['road']/2 - dist:.1f} m into the carriageway of {s['name'] or s['cls']}", depth_sev(s['road'] / 2 - dist), d['id'])
+            add('door-on-road', d['x'], d['z'], f"{'interaction point' if d['kind'] == 'place' else 'level door'} of '{d['id']}' {s['road']/2 - dist:.1f} m into the carriageway of {s['cls'] if d['id'] == 'home' else (s['name'] or s['cls'])}", depth_sev(s['road'] / 2 - dist), d['id'])
         # reachable: some point of the network that holds the start lies within the place's own trigger radius
         if not M.reaches(d['x'], d['z'], d['r'], main):
             k = M.comp(d['x'], d['z'])
