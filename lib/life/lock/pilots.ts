@@ -10,7 +10,7 @@ export function gamePath(id: string): string {
 /** Public access is checked first. Rehearsals use a separate, save-free admin path. */
 export function ownerRoute(path: string, launch: string | null, rehearsal: boolean): boolean {
   const p = path.replace(/\/+$/, '')
-  if (p === '/life' || p.startsWith('/qa/life-')) return true
+  if (p === '/life' || p === '/qa/life-world') return true
   const club = /^\/clubs\/([^/]+)\/life$/.exec(p)?.[1] ?? /^\/life\/([^/]+)$/.exec(p)?.[1]
   return !!club && isPilot(club) && (launch === '1' || rehearsal)
 }

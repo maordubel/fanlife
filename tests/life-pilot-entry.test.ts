@@ -17,7 +17,7 @@ describe('Private LIFE districts', () => {
       expect(ownerRoute(u.pathname, u.searchParams.get('launch'), false)).toBe(true)
       expect(ownerRoute(u.pathname, null, true)).toBe(true)
     }
-    for (const path of ['/life/voxel','/life/town/play.html','/clubs/celtic/life','/life/aek-athens','/telegram/panathinaikos/life']) {
+    for (const path of ['/qa/life-rush','/qa/life-opening','/life/voxel','/life/town/play.html','/clubs/celtic/life','/life/aek-athens','/telegram/panathinaikos/life']) {
       expect(ownerRoute(path, '1', true)).toBe(false)
     }
   })

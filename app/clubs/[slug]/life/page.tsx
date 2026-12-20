@@ -34,7 +34,7 @@ export const metadata: Metadata = {title: en.metaTitle, robots: {index: false, f
 /**
  * LIFE for any club: the open neighbourhood (`components/clubs/life/hood`), one engine for every club, with the story's
  * director, the day that turns and the club's own archive nights. The room engine it replaced was removed on 1.12.2026
- * (owner: "from today only the new 3D version"). Preview opens it for every club; the real site for a published club.
+ * (owner: "from today only the new 3D version"). Only the private pilot districts may launch.
  */
 export default async function Page({params, searchParams}: {params: {slug: string}; searchParams: {lang?: string; clock?: string; quality?: string; launch?: string; take?: string}}) {
   if (!adminSession()) redirect(LIFE_SOON_PATH)
@@ -62,7 +62,7 @@ export default async function Page({params, searchParams}: {params: {slug: strin
   const lifeNights = storyNights(rushView(club.data), born, undefined, life?.chapterNights)
   // and the nights the club's own screenplay scenes stand on (lib/clubs/life/local-nights.ts)
   const district = await readDistrict(id)
-  if (!district || district.club !== id || !district.streets?.length || !district.rooms?.length || !district.route?.length) {
+  if (!district || district.club !== id || !district.streets?.length || !district.rooms?.some(r => r.id === 'home' && r.door) || !district.rooms.some(r => r.id === 'ground' && r.door) || !district.route?.length) {
     return <main><h1>City unavailable</h1><p>Your save has not changed.</p><a href="/life">Back to LIFE</a></main>
   }
   if(take!==undefined){
