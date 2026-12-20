@@ -49,7 +49,8 @@ export function dressHood(x: HoodCtx): HoodDress {
   dressEra(x) // the era's dressing (feel pass; `era.ts` owns it)
 
   /* the front door: on the facade of the home block, a step, the number plate, a lit fanlight */
-  { const d = hood.door
+  // (the city draws its own homes: the hood's door there stood in the lens's path as a red slab where he steps out)
+  if (!hood.city) { const d = hood.door
     mesh(box, std(ok(skin.p, '#6b6f78')), d.x - 0.02, 1.2, d.z, 0.16, 2.5, 1.5)
     mesh(box, std('#2a1d16'), d.x + 0.06, 1.1, d.z, 0.06, 2.2, 1.1)
     mesh(box, std('#8f8a80'), d.x + 0.5, 0.1, d.z, 1.2, 0.2, 1.7)
@@ -94,7 +95,15 @@ export function dressHood(x: HoodCtx): HoodDress {
   /* the people: named, solid in the sim. Each sees the boy coming, turns to him, and — in a conversation he started — comes
      a step nearer, bends to him if he is small, and says the line with his face and his hands (`talk.ts` → `feelOf`). */
   const figs = hood.people.map(p => { const f = x.person(p.look, p.id); f.position.set(p.x, 0, p.z); f.rotation.y = Math.atan2(level.start.x - p.x, level.start.z - p.z); scene.add(f); return {p, f, ox: 0, oz: 0, lx: p.x, lz: p.z} })
-  const mark = new THREE.Mesh(keep(new THREE.OctahedronGeometry(0.17, 0)), keep(new THREE.MeshBasicMaterial({color: x.tint.clone().multiplyScalar(2), toneMapped: false}))); scene.add(mark)
+  // over whoever waits to talk: LIFE's round "!" badge in the club's colour ringed in cream (the same mark as the street's,
+  // stage.ts), facing the lens at every turn, never dimmed by the hour
+  const badge = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d')!, r = 64
+    g.fillStyle = 'rgba(0,0,0,.35)'; g.beginPath(); g.arc(r, r + 4, r - 8, 0, Math.PI * 2); g.fill()
+    g.fillStyle = ok(skin.p, '#1d2230'); g.beginPath(); g.arc(r, r, r - 10, 0, Math.PI * 2); g.fill()
+    g.lineWidth = 8; g.strokeStyle = '#f4ead8'; g.stroke()
+    g.fillStyle = '#f4ead8'; g.fillRect(r - 9, 30, 18, 42); g.beginPath(); g.arc(r, 30, 9, Math.PI, 0); g.arc(r, 72, 9, 0, Math.PI); g.fill(); g.beginPath(); g.arc(r, 94, 10, 0, Math.PI * 2); g.fill()
+    const tx = keep(new THREE.CanvasTexture(c)); tx.colorSpace = THREE.SRGBColorSpace; return tx })()
+  const mark = new THREE.Sprite(keep(new THREE.SpriteMaterial({map: badge, transparent: true, depthWrite: false, toneMapped: false, fog: false}))); mark.scale.set(0.36, 0.36, 1); mark.renderOrder = 5; mark.userData.dayFixed = true; scene.add(mark)
   // the scarf in Dad's hands, before it goes round the boy's neck
   const scarfC = new THREE.Color(ok(skin.p, '#6b6f78')).lerp(new THREE.Color('#ffffff'), 0.12), scarfMat = std(scarfC, {roughness: 0.9, emissive: scarfC.clone(), emissiveIntensity: 0.4}), held = new THREE.Group(); held.visible = false; scene.add(held)
   const bar = new THREE.Mesh(box, scarfMat); held.add(bar)
@@ -184,7 +193,7 @@ export function dressHood(x: HoodCtx): HoodDress {
       }
       const lp = talk ? undefined : figs.find(q => q.p.id === live)
       mark.visible = !!lp && !film
-      if (lp) { mark.position.set(lp.p.x, 2.15 + Math.sin(t * 3) * 0.08, lp.p.z); mark.rotation.y = t * 2 }
+      if (lp) { const b = Math.abs(Math.sin(t * 2.8)); mark.position.set(lp.p.x, 2.3 + b * 0.1, lp.p.z); mark.scale.set(0.36 * (1 + (1 - b) * 0.05), 0.36 / (1 + (1 - b) * 0.05), 1) }
       return faceAt
     },
   }

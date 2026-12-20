@@ -30,6 +30,11 @@ TRACKS = [
     ('street-match-point', '1EYs03x3KD5YT2eYVBIncOdV3TVJCoGMS', 'Fanlife street_match_point', ['urgent', 'match', 'crowd', 'rhythmic']),
     ('greek-vibe', '13xoq4b-etOuq8Gb4vp9RaBVY-K5xNpuN', 'Fanlife greek vibe', ['greek', 'roam', 'town']),
     ('daybyday', '1xXRDda-PlO4v80n4lnJ_0RkGehk6R01y', 'Fanlife daybyday', ['roam', 'day', 'reflective', 'home']),
+    # the second album (18.12.2026): uploaded by the owner into the session, not on Drive; encode with --src <dir of id.mp3>
+    ('maps-of-copper-and-clay', None, 'Maps of Copper and Clay', ['map', 'memory', 'travel']),
+    ('steps-to-the-terrace', None, 'Steps to the Terrace', ['payoff', 'matchday', 'ending']),
+    ('cobblestones-and-saltwater', None, 'Cobblestones and Saltwater', ['urgent', 'chase', 'away', 'coast']),
+    ('against-the-concrete-wall', None, 'Against the Concrete Wall', ['drama', 'choice', 'miss', 'hall']),
 ]
 
 
@@ -89,16 +94,27 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', default='public/life/music')
     ap.add_argument('--work', default='/tmp/life-music')
+    ap.add_argument('--src', default=None, help='a folder of <id>.mp3 for tracks with no Drive id (or to skip Drive)')
+    ap.add_argument('--only', default=None, help='comma-separated ids; the rest of the manifest is kept as it is')
     a = ap.parse_args()
+    only = set(a.only.split(',')) if a.only else None
     out, work = Path(a.out), Path(a.work)
     out.mkdir(parents=True, exist_ok=True)
     work.mkdir(parents=True, exist_ok=True)
     tracks, failed = [], []
     for tid, fid, title, tags in TRACKS:
+        if only and tid not in only:
+            continue
         src = work / f'{tid}.mp3'
-        print(f'{tid}: download {fid}')
+        local = Path(a.src) / f'{tid}.mp3' if a.src else None
         try:
-            fetch(fid, src)
+            if local and local.exists():
+                src = local
+            elif fid is None:
+                raise OSError('no Drive id: pass --src with the uploaded file')
+            else:
+                print(f'{tid}: download {fid}')
+                fetch(fid, src)
         except OSError as e:
             failed.append({'id': tid, 'drive': fid, 'title': title, 'error': str(e)})
             continue
@@ -121,6 +137,13 @@ def main() -> int:
             'bytes': {'webm': (out / f'{tid}.webm').stat().st_size, 'm4a': (out / f'{tid}.m4a').stat().st_size},
         })
         print(f'  {dur:.0f}s  {m["input_i"]} -> {after["input_i"]} LUFS')
+    if only and (out / 'manifest.json').exists():
+        prev = json.loads((out / 'manifest.json').read_text())
+        done = {t['id'] for t in tracks}
+        order = [t[0] for t in TRACKS]
+        kept = [t for t in prev.get('tracks', []) if t['id'] not in done]
+        tracks = sorted(kept + tracks, key=lambda t: order.index(t['id']) if t['id'] in order else len(order))
+        failed = [f for f in prev.get('failed', []) if f['id'] not in done] + failed
     manifest = {
         'provenance': {'owner': 'owner-composed', 'driveFolder': FOLDER, 'licence': "the owner's own music, used with his instruction"},
         'targetLufs': TARGET_LUFS, 'formats': ['webm', 'm4a'], 'tracks': tracks, 'failed': failed,

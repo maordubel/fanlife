@@ -8,6 +8,7 @@
  * said out loud in that decade. Texture, not a record: the factor keeps proportions (a shirt is about six jobs, a packet
  * of stickers one bottle) the way THE WORKER's `prices.ts` derives them; no price here is claimed as history.
  */
+import {tr} from '@/lib/life/hood/lang'
 import {decadeOf, inEra, type Decade} from '@/lib/life/rush-render/era'
 
 export type {Decade}
@@ -36,7 +37,7 @@ export const MONEY_WORDS: Readonly<Record<string, string>> = {
   'era.money.coins': '{n} coins', 'era.money.shekel': '{n} shekels', 'era.money.drachma': '{n} drachmas', 'era.money.lira': '{n} lire', 'era.money.euro': '€{n}',
   'era.money.mark': '{n} marks', 'era.money.pound': '£{n}', 'era.money.dirham': '{n} dirhams', 'era.money.egp': '{n} pounds', 'era.money.km': '{n} marks', 'era.money.dinar': '{n} dinars',
 }
-export const moneyWord = (key: string, n: number): string => (MONEY_WORDS[key] ?? MONEY_WORDS['era.money.coins']!).replace('{n}', String(n))
+export const moneyWord = (key: string, n: number): string => (tr(key) ?? MONEY_WORDS[key] ?? tr('era.money.coins') ?? MONEY_WORDS['era.money.coins']!).replace('{n}', String(n))
 
 /** the amount said out loud for `units`, and the words key of the money (`{n}` fills it) */
 export function moneyOf(units: number, country: string | null | undefined, year: number | null): {n: number; key: string} {

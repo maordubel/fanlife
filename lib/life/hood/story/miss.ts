@@ -51,11 +51,23 @@ export function missCardFor(m: Pick<Mission, 'id'> & {fail?: Fail}, o: {slip: bo
 /** how he lived the moment he missed: from outside (the roar), or late (the rest of it) */
 export type Witness = 'heard-outside' | 'late'
 export const witnessFlag = (mission: string): string => `story:witness:${mission}`
-/** carry on with what happened: the way he lived it is kept; a later chapter or person can remember it */
-export function carryOn(m: Pick<Mission, 'id'> & {fail?: Fail}): Effect[] {
-  const f = failOf(m)
-  return f.kind === 'none' ? [] : [{flag: witnessFlag(m.id), v: (f.kind === 'missed-moment' ? 'heard-outside' : 'late') satisfies Witness}]
+/**
+ * Pilot A (24 May 1986, the first time in): on a missed moment the WAY he took decides where he was when it began. The
+ * neighbour's early walk runs against the gates closing: missed, the gate is shut and he hears it through the wall. The
+ * mate's short cut runs against kick-off: missed, he is through the gate late and the noise meets him on the stairs.
+ */
+export const WITNESS_BY_WAY: Readonly<Record<string, Readonly<Record<string, Witness>>>> = {
+  'the-way-in': {'old-hand': 'heard-outside', 'short-cut': 'late'},
 }
+/** carry on with what happened: the way he lived it is kept; a later chapter or person can remember it */
+export function carryOn(m: Pick<Mission, 'id'> & {fail?: Fail}, approach?: string | null): Effect[] {
+  const f = failOf(m)
+  if (f.kind === 'none') return []
+  const v: Witness = (approach ? WITNESS_BY_WAY[m.id]?.[approach] : undefined) ?? (f.kind === 'missed-moment' ? 'heard-outside' : 'late')
+  return [{flag: witnessFlag(m.id), v}]
+}
+/** how he lived the moment, read back (null: he was there, on time) */
+export const witnessOf = (flags: Readonly<Record<string, unknown>>, mission: string): Witness | null => { const v = flags[witnessFlag(mission)]; return v === 'heard-outside' || v === 'late' ? v : null }
 
 /** the card in words: the big word only for a missed moment, the moment's own line, two buttons of equal size */
 export function missCard(f: Fail): {big: string | null; kicker: string; line: string; retry: string; carry: string} {

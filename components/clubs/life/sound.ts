@@ -2,8 +2,16 @@
  * LIFE, universal — sound: the game's recordings (public/life/sfx) with a synthesised fallback, and the owner's score
  * (public/life/music) on its own bus beneath them.
  * Woken by the first gesture, silent until then, and off the moment the supporter says so.
+ *
+ * The mix (lib/life/hood/soundMix.ts): one master, four buses (music · amb · sfx · voice). A voice ducks the music and
+ * the air (voicePipe.ts tells this class when someone speaks); a reel or a cinema cut ducks them further (`duck`);
+ * the crowd ducks the score in music.ts. Every gain moves on a ramp, sound off fades the master before the context
+ * sleeps, and on iOS any later tap wakes a context the system suspended (a call, the lock screen).
  */
 import {left, resumeAt, type MusicMemory, type MusicTrack} from '@/lib/life/hood/music'
+import {mix, rampFor, RAMP, type Bus} from '@/lib/life/hood/soundMix'
+import {setVoiceOut, voiceStop as voiceStopAll, type VoiceOut} from './voicePipe'
+import {audible, recordedOf} from '@/lib/life/hood/soundScene'
 
 const KEY = 'fan-life:life:sound'
 /** the chirp-made cues and the level each plays at (files are peak-normalised, like the recordings) */
@@ -16,14 +24,34 @@ const CHIRP: Record<string, number> = {
 
 type Deck = {el: HTMLAudioElement; gain: GainNode | null; track: MusicTrack | null; stopAt: number}
 
-export class LifeSound {
+/** the old surface names (HoodHost before the floors) on the five floors of soundScene.ts */
+const SURFACE: Record<string, string> = {floor: 'tile', street: 'asphalt', terrace: 'concrete'}
+
+export class LifeSound implements VoiceOut {
   private ctx: AudioContext | null = null
-  /** every cue and loop goes through the effects bus; the score has its own bus beneath it (music.ts) */
-  private sfxBus: GainNode | null = null
-  private musicBus: GainNode | null = null
-  private bus(c: AudioContext): AudioNode {
-    if (!this.sfxBus) { this.sfxBus = c.createGain(); this.sfxBus.gain.value = 1; this.sfxBus.connect(c.destination) }
-    return this.sfxBus
+  /** the one master and the four buses under it (soundMix.ts) */
+  private master: GainNode | null = null
+  private buses: Partial<Record<Bus, GainNode>> = {}
+  private gains: Record<Bus | 'master', number> = {master: 1, music: 1, amb: 1, sfx: 1, voice: 1}
+  private voiceOn = false
+  private cinemaOn = false
+  private graph(c: AudioContext) {
+    if (!this.master) { this.master = c.createGain(); this.master.gain.value = this.on ? 1 : 0.0001; this.master.connect(c.destination); this.gains.master = this.on ? 1 : 0 }
+    for (const b of ['music', 'amb', 'sfx', 'voice'] as const) if (!this.buses[b]) { const g = c.createGain(); g.gain.value = 1; g.connect(this.master); this.buses[b] = g }
+  }
+  private busOf(c: AudioContext, b: Bus): AudioNode { this.graph(c); return this.buses[b]! }
+  /** cues go through the effects bus */
+  private bus(c: AudioContext): AudioNode { return this.busOf(c, 'sfx') }
+  /** the room tone, the street, the crowd and the city's air go through the ambience bus */
+  private ambBus(c: AudioContext): AudioNode { return this.busOf(c, 'amb') }
+  /** every gain to where the mix says, on a ramp (never a jump: no clicks) */
+  private applyMix() {
+    const c = this.ctx
+    if (!c || !this.master) return
+    const m = mix({on: this.on, voice: this.voiceOn, cinema: this.cinemaOn})
+    const set = (node: GainNode, from: number, to: number, tc: number) => { node.gain.cancelScheduledValues(c.currentTime); node.gain.setValueAtTime(Math.max(0.0001, node.gain.value), c.currentTime); node.gain.setTargetAtTime(Math.max(0.0001, to), c.currentTime, from === to ? 0.05 : tc) }
+    set(this.master, this.gains.master, m.master, m.master < this.gains.master ? RAMP.off : RAMP.master); this.gains.master = m.master
+    for (const b of ['music', 'amb', 'sfx', 'voice'] as const) { const n = this.buses[b]; if (n) set(n, this.gains[b], m[b], rampFor(this.gains[b], m[b])); this.gains[b] = m[b] }
   }
   private noise: AudioBuffer | null = null
   on = true
@@ -32,12 +60,42 @@ export class LifeSound {
     try { this.on = window.localStorage.getItem(KEY) !== 'off' } catch { /* private mode: sound stays on for the visit */ }
   }
 
+  private offAt = 0
   set(on: boolean) {
     this.on = on
     try { window.localStorage.setItem(KEY, on ? 'on' : 'off') } catch { /* not remembered, still obeyed */ }
-    if (!on) this.decks.forEach(d => d.el.pause())
-    if (!on && this.ctx) void this.ctx.suspend()
-    if (on && this.ctx) void this.ctx.resume()
+    const c = this.ctx
+    if (!c) return
+    if (on) { this.offAt = 0; void c.resume().then(() => this.applyMix(), () => this.applyMix()); return }
+    // off: the master fades (no click), then the score's elements pause and the context sleeps
+    this.applyMix()
+    const at = this.offAt = performance.now()
+    window.setTimeout(() => { if (this.offAt !== at || this.on) return; voiceStopAll(); this.decks.forEach(d => d.el.pause()); void this.ctx?.suspend() }, RAMP.off * 4000)
+  }
+
+  /* ---------- the voice bus (voicePipe.ts) ---------- */
+  routeVoice(el: HTMLAudioElement): (() => void) | null {
+    const c = this.ctx
+    if (!c || !this.on) return null
+    try {
+      const src = c.createMediaElementSource(el); src.connect(this.busOf(c, 'voice'))
+      return () => { try { src.disconnect() } catch { /* gone */ } }
+    } catch { return null }
+  }
+  voiceSpeaking(on: boolean) { if (this.voiceOn !== on) { this.voiceOn = on; this.applyMix() } }
+
+  /* ---------- iOS: unlock on the first tap, and wake again after the system suspends the context ---------- */
+  private unlocked = false
+  private nudge = () => { const c = this.ctx; if (c && this.on && c.state !== 'running') void c.resume().catch(() => { /* the next tap tries again */ }) }
+  private unlock(c: AudioContext) {
+    if (this.unlocked) return
+    this.unlocked = true
+    // a one-sample silent buffer started inside the gesture: older iOS opens the output only this way
+    try { const b = c.createBuffer(1, 1, c.sampleRate), s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.start(0) } catch { /* nothing to unlock */ }
+    try {
+      window.addEventListener('pointerdown', this.nudge, {passive: true}); window.addEventListener('touchend', this.nudge, {passive: true}); window.addEventListener('keydown', this.nudge)
+      document.addEventListener('visibilitychange', this.nudge)
+    } catch { /* no window */ }
   }
 
   /** Call from a gesture. Browsers refuse audio that nobody asked for. */
@@ -51,9 +109,14 @@ export class LifeSound {
         const buf = this.ctx.createBuffer(1, this.ctx.sampleRate, this.ctx.sampleRate), d = buf.getChannelData(0)
         for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1
         this.noise = buf
+        this.graph(this.ctx)
+        setVoiceOut(this)
+        // what Maor recorded (sfx manifest, `maor-*` sources): only these may sound as steps or room tone
+        if (typeof fetch === 'function') fetch('/life/sfx/manifest.json').then(r => (r.ok ? r.json() : null)).then(m => { this.recorded = recordedOf(m) }).catch(() => { /* nothing recorded: silent */ })
       }
-      if (this.ctx.state === 'suspended') void this.ctx.resume()
-      this.preload(['door', 'page', 'coins', 'tick', 'step-floor-1', 'step-floor-2', 'step-floor-3', 'step-street-1', 'step-street-2', 'step-street-3', 'reveal', ...Object.keys(CHIRP)])
+      this.unlock(this.ctx)
+      if (this.ctx.state !== 'running') void this.ctx.resume()
+      this.preload(['door', 'page', 'coins', 'tick', 'reveal', ...Object.keys(CHIRP)])
     } catch { this.ctx = null; this.bedGain = null }
   }
 
@@ -92,7 +155,9 @@ export class LifeSound {
 
   /** Real recordings (public/life/sfx) lead; the synthesised cue below is the fallback while one loads, or if it never does. */
   private bufs = new Map<string, AudioBuffer | null>()
-  private surface = 'floor'
+  private surface = 'asphalt'
+  /** the owner's own recordings (sfx manifest); empty until it arrives */
+  private recorded: ReadonlySet<string> = new Set()
   private stepN = 0
   private ext(): 'ogg' | 'm4a' {
     try { return document.createElement('audio').canPlayType('audio/ogg; codecs="vorbis"') ? 'ogg' : 'm4a' } catch { return 'm4a' }
@@ -117,12 +182,19 @@ export class LifeSound {
   }
   /** Warm the cues a room is about to need, so the first door or step is already a real one. */
   preload(names: string[]) { names.forEach(n => this.load(n)) }
-  setSurface(s: string) { this.surface = s }
+  /** the floor under his feet (soundScene.ts → floor: asphalt · tile · wood · concrete · sand); a new floor's steps are warmed */
+  setSurface(s: string) {
+    const f = SURFACE[s] ?? s
+    if (f !== this.surface) { this.surface = f; this.preload([1, 2, 3].map(n => `step-${f}-${n}`).filter(k => this.recorded.has(k))) }
+  }
+  /** the room's own tone (soundScene.ts → room), crossfaded on the ambience bus, only if Maor recorded it; else silence */
+  room(name: string | null, level = 0) { this.ambience(audible(name, this.recorded), level) }
 
   private real(cue: string): boolean {
     const jit = 0.94 + Math.random() * 0.12
     switch (cue) {
-      case 'step': { this.stepN = (this.stepN % 3) + 1; return this.sample(`step-${this.surface}-${this.stepN}`, 0.22, jit) }
+      // the floor's own three steps, only once Maor has recorded them (never a synthesised step): until then, silence
+      case 'step': { this.stepN = (this.stepN % 3) + 1; const k = `step-${this.surface}-${this.stepN}`; if (!this.recorded.has(k)) return true; this.sample(k, this.surface === 'sand' ? 0.17 : this.surface === 'wood' ? 0.2 : 0.22, jit); return true }
       case 'door': return this.sample('door', 0.55)
       case 'coin': return this.sample('coins', 0.5)
       case 'page': return this.sample('page', 0.5, jit)
@@ -147,6 +219,16 @@ export class LifeSound {
       case 'car': return this.sample('car-pass', 0.3, jit)
       case 'year': return this.sample('year-turn', 0.5)
       case 'swell': return this.sample('crowd-swell', 0.45)
+      // the owner's own ground: the breath going up as the ball nears a goal, and the gasp when it goes wide
+      case 'build': return this.sample('crowd-real-build', 0.42, jit)
+      case 'miss': return this.sample('crowd-real-miss', 0.5, jit)
+      // the gate: the stub torn off, then the turnstile's bar (the metal clang, pitched down and short)
+      case 'ticket-tear': return this.sample('envelope-tear', 0.45, 1.15 * jit)
+      // after our goal, inside: the end finds its song (the owner's own terrace recording: Hapoel's song, Hapoel's ground only)
+      case 'sing': return this.sample('chant-derby', 0.34)
+      // elsewhere, the ground after a goal: the owner's recording of the end still buzzing
+      case 'after': return this.sample('crowd-real-after', 0.4)
+      case 'turnstile': return this.sample('clang', 0.32, 0.62 * jit)
       case 'schoolbell': return this.sample('bell-school', 0.4)
       // the cues the story's indicators call (lib/life/hood/sfx.ts)
       case 'sticker': return this.sample('stamp', 0.45, 1.35 * jit)
@@ -172,7 +254,7 @@ export class LifeSound {
     const c = this.ctx
     this.ambWant = name
     if (!c || !this.on) return
-    if (this.amb && this.amb.name === name) { this.amb.gain.gain.setTargetAtTime(level, c.currentTime, 0.8); return }
+    if (this.amb && this.amb.name === name) { this.amb.gain.gain.setTargetAtTime(Math.max(0.0001, level), c.currentTime, 0.8); return }
     if (this.amb) {
       const old = this.amb; this.amb = null
       old.gain.gain.setTargetAtTime(0.0001, c.currentTime, 0.7)
@@ -183,8 +265,8 @@ export class LifeSound {
     if (!b) { window.setTimeout(() => { if (this.ambWant === name && !this.amb) this.ambience(name, level) }, 900); return }
     const src = c.createBufferSource(), g = c.createGain()
     src.buffer = b; src.loop = true; g.gain.value = 0.0001
-    src.connect(g).connect(this.bus(c)); src.start()
-    g.gain.setTargetAtTime(level, c.currentTime, 0.9)
+    src.connect(g).connect(this.ambBus(c)); src.start()
+    g.gain.setTargetAtTime(Math.max(0.0001, level), c.currentTime, 0.9)
     this.amb = {name, gain: g, src}
   }
 
@@ -211,7 +293,7 @@ export class LifeSound {
     if (!b) { window.setTimeout(() => { if (this.loopWant.get(id) === name && !this.loops.has(id)) this.loop(id, name, level) }, 900); return }
     const src = c.createBufferSource(), g = c.createGain()
     src.buffer = b; src.loop = true; g.gain.value = 0.0001
-    src.connect(g).connect(this.bus(c)); src.start()
+    src.connect(g).connect(this.ambBus(c)); src.start()
     g.gain.setTargetAtTime(Math.max(0.0001, level), c.currentTime, 1.1)
     this.loops.set(id, {name, gain: g, src})
   }
@@ -219,7 +301,6 @@ export class LifeSound {
   play(cue: string) {
     if (this.real(cue)) return
     switch (cue) {
-      case 'step': this.hiss(0.07, 0.035, 900, 500, 1.4); break
       case 'page': this.hiss(0.12, 0.05, 2600, 1400, 0.9); break
       case 'tick': this.tone(660, 0.06, 0.04, 'triangle'); break
       case 'door': this.tone(140, 0.16, 0.12, 'triangle', -50); this.hiss(0.14, 0.04, 500, 300, 1); break
@@ -255,7 +336,7 @@ export class LifeSound {
       lfo.frequency.value = kind === 'sea' ? 0.11 : 0.4; depth.gain.value = kind === 'sea' ? 0.5 : 0.15; swell.gain.value = 0.6
       lfo.connect(depth).connect(swell.gain)
       g.gain.value = 0.0001
-      src.connect(f).connect(swell).connect(g).connect(this.bus(c)); src.start(); lfo.start()
+      src.connect(f).connect(swell).connect(g).connect(this.ambBus(c)); src.start(); lfo.start()
       this.cityBed = {kind, gain: g, lfo}
     }
     this.cityBed.gain.gain.setTargetAtTime(Math.max(0.0001, Math.min(1, level) * 0.35), c.currentTime, 1.6)
@@ -279,7 +360,7 @@ export class LifeSound {
       s.buffer = this.noise; s.loop = true
       f.type = 'bandpass'; f.frequency.value = 420; f.Q.value = 0.5
       g.gain.value = 0.0001
-      s.connect(f).connect(g).connect(this.bus(c))
+      s.connect(f).connect(g).connect(this.ambBus(c))
       s.start()
       this.bedGain = g
     }
@@ -303,8 +384,7 @@ export class LifeSound {
     const el = new Audio(); el.loop = true; el.preload = 'none'; el.crossOrigin = 'anonymous'
     let gain: GainNode | null = null
     try {
-      if (!this.musicBus) { this.musicBus = c.createGain(); this.musicBus.gain.value = 1; this.musicBus.connect(c.destination) }
-      const src = c.createMediaElementSource(el); gain = c.createGain(); gain.gain.value = 0.0001; src.connect(gain).connect(this.musicBus)
+      const src = c.createMediaElementSource(el); gain = c.createGain(); gain.gain.value = 0.0001; src.connect(gain).connect(this.busOf(c, 'music'))
     } catch { el.volume = 0 }
     const d: Deck = {el, gain, track: null, stopAt: 0}
     el.addEventListener('error', () => { if (d.track) this.missing.add(d.track) })
@@ -348,12 +428,13 @@ export class LifeSound {
     this.live = d
     this.ramp(d, level, fade)
   }
-  /** the music's own volume (settings): applied on the bus at once */
-  musicVolume(v: number) { this.musicVol = v; const c = this.ctx; if (this.musicBus && c) this.musicBus.gain.setTargetAtTime(Math.max(0.0001, v * this.duckK), c.currentTime, 0.1) }
-  private musicVol = 1
-  private duckK = 1
-  /** the score steps back under the narrator's voice and a reel, and comes back after (cinema layer) */
-  duck(on: boolean) { this.duckK = on ? 0.32 : 1; const c = this.ctx; if (this.musicBus && c) this.musicBus.gain.setTargetAtTime(Math.max(0.0001, this.musicVol * this.duckK), c.currentTime, on ? 0.15 : 0.6) }
+  /** the score and the air step back under a reel or a cinema cut with its own sound, and come back after (cinema layer);
+   *  a voice ducks them by itself through the voice pipeline. The music's own volume is the director's (music.ts). */
+  duck(on: boolean) { if (this.cinemaOn !== on) { this.cinemaOn = on; this.applyMix() } }
 
-  close() { this.decks.forEach(d => { try { d.el.pause(); d.el.removeAttribute('src'); d.el.load() } catch { /* gone */ } }); this.decks = []; this.live = null; this.sfxBus = null; this.musicBus = null; try { void this.ctx?.close() } catch { /* already gone */ } this.ctx = null; this.bedGain = null; this.amb = null; this.loops.clear(); this.loopWant.clear(); this.bufs.clear() }
+  close() {
+    voiceStopAll(); setVoiceOut(null)
+    try { window.removeEventListener('pointerdown', this.nudge); window.removeEventListener('touchend', this.nudge); window.removeEventListener('keydown', this.nudge); document.removeEventListener('visibilitychange', this.nudge) } catch { /* no window */ }
+    this.decks.forEach(d => { try { d.el.pause(); d.el.removeAttribute('src'); d.el.load() } catch { /* gone */ } }); this.decks = []; this.live = null; this.master = null; this.buses = {}; this.unlocked = false; try { void this.ctx?.close() } catch { /* already gone */ } this.ctx = null; this.bedGain = null; this.amb = null; this.cityBed = null; this.loops.clear(); this.loopWant.clear(); this.bufs.clear()
+  }
 }

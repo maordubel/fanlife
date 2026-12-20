@@ -11,6 +11,7 @@ import type {HoodJob} from '../types'
 import {stepsOf} from './director'
 import {hallVisit} from '../places/hallStory'
 import {filmAfter} from '../film'
+import {WALK_IN_AT_GATE} from '../arrival'
 import type {Mission, StoryStep} from './types'
 
 /** `HoodJob` with its approach: the job id is the mission id, the approach says which steps it plays */
@@ -50,7 +51,7 @@ export function walkableNear(level: Level, x: number, z: number): {x: number; z:
  */
 const AT_THE_GATE: ReadonlySet<string> = new Set(['too-dear'])
 export function endsInside(level: Level, m: Mission): boolean {
-  if (!level.hood?.stand || m.kind !== 'main' || m.day !== 'matchday' || AT_THE_GATE.has(m.id) || filmAfter(m.id)) return false
+  if (!level.hood?.stand || m.kind !== 'main' || m.day !== 'matchday' || AT_THE_GATE.has(m.id) || (filmAfter(m.id) && !WALK_IN_AT_GATE.has(m.id))) return false
   const c = m.converge
   return c.do === 'reach' && c.at === 'ground'
 }

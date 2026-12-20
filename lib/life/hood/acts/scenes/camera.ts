@@ -20,7 +20,9 @@ export const cameraScene = {
     g.fillStyle = LOOK.chromeDark; g.beginPath(); g.moveTo(0, H * 0.1); g.lineTo(W, H * 0.04); g.lineTo(W, H * 0.12); g.lineTo(0, H * 0.18); g.fill()
     for (let k = 0; k < 6; k++) { g.fillStyle = alpha(LOOK.shadow, 0.25); g.fillRect(0, H * (0.5 + k * 0.06), W, 4 * u) }
     // Keep the architecture and the figures on the same vintage film stock.
-    texture(g, '/life/art/bloomOldTerrace.webp', 0, 0, W, vy, 0.94, 'luminosity')
+    // the set hook (stage.ts): the stand he is on, never another club's ground (Bloomfield is Tel Aviv's alone)
+    const behind = fx.stage ? fx.stage.plate : '/life/art/bloomOldTerrace.webp'
+    if (behind) texture(g, behind, 0, 0, W, vy, 0.94, 'luminosity')
     // the group: five people, the last one restless at the edge; one blinks on the beat
     const shut = blinking(s.t) && !s.shot
     s.people.forEach((x, k) => {
@@ -33,7 +35,8 @@ export const cameraScene = {
       g.beginPath(); g.ellipse(px, base, wt * 0.59, u * 9, 0, 0, TAU)
       g.fillStyle = alpha(LOOK.shadow, 0.56); g.fill()
       g.filter = 'grayscale(1) sepia(0.28) contrast(1.05)'
-      const printed = texture(g, photo, px - wt / 2, base - ht, wt, ht)
+      // THE WORKER's cast photographs are Hapoel's alone (rule life-worker-art); every other club's group is drawn
+      const printed = (fx.stage?.hapoel ?? true) && texture(g, photo, px - wt / 2, base - ht, wt, ht)
       g.filter = 'none'
       if (printed) {
         if (shut && k === 1) {

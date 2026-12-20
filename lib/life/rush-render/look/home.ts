@@ -66,16 +66,41 @@ export function dressHome(c: HomeCtx): {lights: THREE.PointLight[]; /** the scar
     return surf.get(key)! }
   // the floors THE WORKER's flats stand on (`bedroom`, `living`, `kitchen`): polished terrazzo through the rooms and a
   // patterned cement tile in the kitchen round the Mediterranean, tiles in the Maghreb, boards in the north
+  const photoFloor = c.scene.children.some(o => o.name==='district' && o.userData.pilotSurfaces===true)
   const floorTex = (kind: 'terrazzo' | 'cement', rep: number) => { const cv = document.createElement('canvas'); cv.width = cv.height = 256; const g = cv.getContext('2d')!
     let sd = 11; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647
     if (kind === 'terrazzo') { g.fillStyle = '#9d978c'; g.fillRect(0, 0, 256, 256); for (let i = 0; i < 3200; i++) { const v = 80 + Math.floor(r() * 95); g.fillStyle = `rgb(${v},${v - 5},${v - 12})`; g.fillRect(r() * 256, r() * 256, 1 + r() * 2.5, 1 + r() * 2.5) } }
     else { g.fillStyle = '#c9c5b8'; g.fillRect(0, 0, 256, 256); g.fillStyle = '#9a978e'; for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) { const cx = i * 64 + 32, cy = j * 64 + 32; g.beginPath(); g.moveTo(cx, cy - 18); g.lineTo(cx + 18, cy); g.lineTo(cx, cy + 18); g.lineTo(cx - 18, cy); g.fill(); g.fillRect(i * 64, j * 64, 6, 6) } g.strokeStyle = 'rgba(60,58,54,.4)'; for (let k = 0; k <= 4; k++) { g.beginPath(); g.moveTo(k * 64, 0); g.lineTo(k * 64, 256); g.moveTo(0, k * 64); g.lineTo(256, k * 64); g.stroke() } }
-    const t = keep(new THREE.CanvasTexture(cv)); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, rep); t.anisotropy = 4; return t }
+    const t = keep(new THREE.CanvasTexture(cv)); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, rep); t.anisotropy = 4
+    if (photoFloor) {
+      t.userData.photoRepeat = rep
+      // The procedural canvas is the first frame and also the offline fallback.
+      const photo = new Image()
+      photo.onload = () => {
+        g.drawImage(photo,0,0,cv.width,cv.height)
+        t.needsUpdate=true
+      }
+      t.addEventListener('dispose',()=>{photo.onload=null})
+      photo.src='/life/city/tex/'+(kind==='terrazzo'?'terrazzo':'mosaic')+'.webp'
+    }
+    return t }
   const boards = keep(c.floor(look.flat.floor === 'boards' ? 'boards' : 'tiles', look.flat.floor === 'boards' ? surfaceMaterial(std, 'parquet', '#c49a6c', {lite: c.lite, repeat: [5, 5], scale: 0.5}) : std('#e9e4da', {map: floorTex('terrazzo', 4), roughness: 0.5, metalness: 0.02})))
-  const tiles = keep(c.floor('tiles', look.flat.floor === 'boards' ? std('#c9c5b8', {roughness: 0.4}) : std('#ffffff', {map: floorTex('cement', 3), roughness: 0.45})))
-  for (const id of ['hall', 'living', 'room'] as const) put(look.flat.floor === 'tiles' ? tiles : boards, R[id], y - 0.06, y)
-  put(tiles, R.kitchen, y - 0.06, y)
-  put(boards, {x0: p.wallX - 0.2, x1: p.wallX + 0.9, z0: p.door.z - 0.6, z1: p.door.z + 0.6}, y - 0.06, y + 0.005)
+  const tiles = keep(c.floor('tiles', look.flat.floor === 'boards' && !photoFloor ? std('#c9c5b8', {roughness: 0.4}) : std('#ffffff', {map: floorTex('cement', 3), roughness: 0.45})))
+  // Match the two-metre scans across adjoining floors without sharing modified UVs with walls.
+  const layFloor = (mat: THREE.MeshStandardMaterial, r: Rect, bottom: number, top: number) => {
+    const mesh=put(mat,r,bottom,top)
+    const repeat=mat.map?.userData.photoRepeat
+    if (typeof repeat!=='number') return
+    const g=keep(box.clone()), pos=g.getAttribute('position'), uv=g.getAttribute('uv')
+    for(let i=0;i<pos.count;i++){
+      uv.setXY(i,(mesh.position.x-p.wallX+pos.getX(i)*mesh.scale.x)/(2*repeat),
+        -(mesh.position.z-p.door.z+pos.getZ(i)*mesh.scale.z)/(2*repeat))
+    }
+    mesh.geometry=g
+  }
+  for (const id of ['hall', 'living', 'room'] as const) layFloor(look.flat.floor === 'tiles' ? tiles : boards, R[id], y - 0.06, y)
+  layFloor(tiles, R.kitchen, y - 0.06, y)
+  layFloor(boards, {x0: p.wallX - 0.2, x1: p.wallX + 0.9, z0: p.door.z - 0.6, z1: p.door.z + 0.6}, y - 0.06, y + 0.005)
 
   /* the walls, each a thin slab just outside the room it closes */
   // THE WORKER's rooms: grey-beige plaster gone dull with years (`bedroom`, `living`), not a warm cream
@@ -229,6 +254,12 @@ void main() {`).replace('#include <map_fragment>', `#include <map_fragment>
       const x=b.x0+.09,z=b.z1-.29,h=y+b.h
       put(binding,{x0:x,x1:x+.31,z0:z,z1:z+.22},h,h+.035)
       put(cream,{x0:x+.006,x1:x+.305,z0:z+.01,z1:z+.21},h+.035,h+.041)
+      // A half-filled sticker page. Leave one outline empty.
+      for(let i=0;i<4;i++){
+        const sx=x+.032+i*.065
+        put(i===3?fabric:binding,{x0:sx,x1:sx+.052,z0:z+.115,z1:z+.19},h+.041,h+.045)
+        put(cream,{x0:sx+.005,x1:sx+.047,z0:z+.123,z1:z+(i===3 ? .183 : .135)},h+.045,h+.048)
+      }
       put(darkM,{x0:x+.05,x1:x+.22,z0:z+.06,z1:z+.072},h+.041,h+.054).rotation.y=.24
     }
     if(b.id==='counter'){
@@ -314,10 +345,27 @@ void main() {`).replace('#include <map_fragment>', `#include <map_fragment>
     if (look.flat.fan) for (const [fx, fz] of [[L.x0 + 0.4, L.z1 - 0.4], [B.x0 + 2.5, B.z0 + 0.35]] as const) {
       put(darkM, {x0: fx - 0.16, x1: fx + 0.16, z0: fz - 0.16, z1: fz + 0.16}, y, y + 0.04); put(darkM, {x0: fx - 0.02, x1: fx + 0.02, z0: fz - 0.02, z1: fz + 0.02}, y, y + 1.15)
       const head = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.2, 0.2, 0.1, 12).rotateX(Math.PI / 2)), keep(std('#d8d4cb', {roughness: 0.5}))); head.position.set(fx, y + 1.25, fz); head.lookAt(fx + 1, y + 1.25, fz - 1); scene.add(head) }
-    if (look.flat.computer) { const dk = p.things.find(b => b.id === 'desk')!, cz = (dk.z0 + dk.z1) / 2
+    if (look.flat.computer) { const dk = p.things.find(b => b.id === 'desk')!, cz = (dk.z0 + dk.z1) / 2, c0 = mark()
       put(keep(std('#d9d6cf', {roughness: 0.5})), {x0: dk.x0 + 0.05, x1: dk.x0 + 0.42, z0: cz - 0.2, z1: cz + 0.2}, y + dk.h, y + dk.h + 0.34)
       put(keep(std('#20262c', {roughness: 0.15, emissive: new THREE.Color('#4a6680'), emissiveIntensity: 0.4})), {x0: dk.x0 + 0.42, x1: dk.x0 + 0.43, z0: cz - 0.16, z1: cz + 0.16}, y + dk.h + 0.05, y + dk.h + 0.3)
-      put(keep(std('#cfccc4', {roughness: 0.6})), {x0: dk.x0 + 0.44, x1: dk.x0 + 0.56, z0: cz - 0.22, z1: cz + 0.22}, y + dk.h, y + dk.h + 0.025) } }
+      put(keep(std('#cfccc4', {roughness: 0.6})), {x0: dk.x0 + 0.44, x1: dk.x0 + 0.56, z0: cz - 0.22, z1: cz + 0.22}, y + dk.h, y + dk.h + 0.025)
+      // from 2008 the beige tower and its screen are a laptop, open on the desk
+      if (kit.year >= 2008) swap(c0, 'laptop', {x: dk.x0 + 0.35, y: y + dk.h, z: cz, face: 'x+', w: 0.36}) } }
+
+  /* the real small things of a home (CC0, props.ts; owner, 18.12.2026: "fill his world, spare the interior design"):
+     the mirror in the hall, a picture over the sofa, the suitcase on top of his cupboard, the kitchen's bits */
+  { hang(placeProp(scene, 'mirror', {x: Math.max(H.x0 + 0.5, Math.min(H.x0 + 2.4, H.x1 - 1.45)), y: y + 1.15, z: H.z1 - 0.03, face: 'z-', h: 0.75}, keep))
+    const sf = p.things.find(b => b.id === 'sofa')
+    if (sf) hang(placeProp(scene, 'frame-fancy', {x: L.x0 + 0.03, y: y + 1.32, z: (sf.z0 + sf.z1) / 2, face: 'x+', w: 0.62, h: 0.48}, keep))
+    const cb = p.things.find(b => b.id === 'cupboard')
+    if (cb && cb.h <= 2.1) placeProp(scene, 'suitcase', {x: (cb.x0 + cb.x1) / 2, y: y + cb.h, z: (cb.z0 + cb.z1) / 2, face: faceOf(cb), turn: 0.12, w: Math.min(0.7, own(cb, faceOf(cb)).w - 0.1)}, keep)
+    const ct = p.things.find(b => b.id === 'counter')
+    if (ct) { const len = Math.max(ct.x1 - ct.x0, ct.z1 - ct.z0), along = ct.x1 - ct.x0 >= ct.z1 - ct.z0, at = (u: number) => along ? {x: ct.x0 + u, z: (ct.z0 + ct.z1) / 2} : {x: (ct.x0 + ct.x1) / 2, z: ct.z0 + u}
+      const f: Face = along ? 'z+' : 'x+'
+      // (the jars stand to 0.76 m, the bread and the basil in the last 0.76: the middle is the microwave's, or the board's)
+      if (kit.year >= 1990 && len > 2.25) placeProp(scene, 'microwave', {...at(1.15), y: y + ct.h, face: f, w: 0.46, shadow: !c.lite}, keep)
+      else if (len > 1.9) { placeProp(scene, 'cutting-board', {...at(1.05), y: y + ct.h, face: f, turn: 0.2, w: 0.34}, keep); placeProp(scene, 'lemon', {...at(1.08), y: y + ct.h + 0.02, h: 0.06}, keep) }
+      placeProp(scene, 'cleaner', {...at(len - 0.12), y: y + ct.h, face: f, turn: -0.5, h: 0.22, tint: '#d8d4cb', tintK: 0.55}, keep) } }
 
   /* a window in the back wall of each room, lit from outside by day and from inside by night */
   const glass = keep(std('#eef3f7', {emissive: new THREE.Color('#dfe9f2'), emissiveIntensity: 0.9, roughness: 0.3}))

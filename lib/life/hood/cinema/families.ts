@@ -17,10 +17,10 @@ export const FAMILIES: readonly Family[] = ['run', 'find', 'hands', 'voice', 're
 const BY_ACT: Readonly<Record<string, Family>> = {
   // run
   'last-bus': 'run', 'platform-run': 'run', 'raid-slip': 'run', 'dads-pace': 'run', 'concourse-walk': 'run', 'four-journeys': 'run',
-  'penalty-wall': 'run', 'tile-flick': 'run', 'first-touch': 'run', 'dust-trials': 'run', 'combo-two': 'run', run: 'run', kick: 'run',
+  'penalty-wall': 'run', 'tile-flick': 'run', 'first-touch': 'run', 'dust-trials': 'run', 'combo-two': 'run', 'street-football': 'run', 'bus-fare': 'run', run: 'run', kick: 'run',
   // find
   'coin-count': 'find', 'programme-hunt': 'find', 'lost-child': 'find', 'lost-scarf': 'find', 'find-my-people': 'find', 'spot-the-shirt': 'find',
-  'kit-detective': 'find', 'pocket-check': 'find', 'who-was-there': 'find', 'four-sightlines': 'find',
+  'kit-detective': 'find', 'shirt-memory': 'find', 'pocket-check': 'find', 'who-was-there': 'find', 'four-sightlines': 'find',
   // hands
   'drawer-pull': 'hands', 'packet-open': 'hands', 'cuff-roll': 'hands', 'keepsake-give': 'hands', 'shirt-rescue': 'hands', 'sticker-triangle': 'hands',
   'crest-kit': 'hands', 'banner-crew': 'hands', 'tifo-mosaic': 'hands', 'print-room': 'hands', 'chalk-goal': 'hands', carry: 'hands', rope: 'hands',

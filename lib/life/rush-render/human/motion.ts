@@ -75,3 +75,10 @@ export function motionFor(o: {mien?: Mien; body?: CastId; look?: string}): Motio
   add(canon)
   return m
 }
+
+/** the player walks like someone who knows his own street (owner, 19.12.2026: "a normal walk, sure of himself"): the
+ *  library's easy casual walk, chest open, chin up a touch, a little weight into the step; his body's own gait over it */
+export function heroMotion(body?: CastId): Motion {
+  const m = motionFor({body})
+  return {...m, walk: 'ual_walk', lean: m.lean + 0.02, chest: m.chest + 0.05, chin: m.chin + 0.035, swagger: m.swagger + 0.025, stride: m.stride * 1.02}
+}

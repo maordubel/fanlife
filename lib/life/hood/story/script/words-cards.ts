@@ -59,7 +59,7 @@ export const CARD_WORDS: Record<string, string> = {
     c: 'His thumb slides one piece back. Offside, he says, by a mile.', cc: {'his-line': 'Let his version stand', 'my-line': 'Push it back to where you saw it', both: 'Keep both on the cloth'},
     after: 'Your drawing of the goal, kept beside whatever the archive says.',
     s: {table: '“The salt is the striker. The spoon is their full-back.”', end: '“Tea’s cold. Worth it.”'}}),
-  ...card('m08-dust-pitch', {title: 'Trials at the dust pitch', offer: '“The coach takes two wingers. Beat me to the ball, or watch from the fence.”', again: '“The dust pitch. The form closes today.”', done: '“Don’t take it personally.”',
+  ...card('m08-dust-pitch', {title: 'Two Wingers', offer: '“The coach takes two wingers. Beat me to the ball, or watch from the fence.”', again: '“The dust pitch. The form closes today.”', done: '“Don’t take it personally.”',
     a: {shoot: 'Go for it on the pitch', fence: 'Sing them on from the fence', invited: 'Go in on the invitation you earned'},
     c: 'The coach puts you on opposite sides. One ball between you.', cc: {sign: 'Win it and sign the form', friend: 'Let your friend have this one', fence: 'Stay a supporter behind the wire'},
     after: 'The fence or the bibs. Either way the pitch knows you.',

@@ -47,3 +47,15 @@ export function rideFrom(bus: BusLine, i: number, target?: V, cum?: number[]): {
   const far = Math.abs(bus.stops[to]!.d - bus.stops[i]!.d)
   return {to, dur: Math.max(BUS.minRide, Math.min(BUS.maxRide, far / BUS.speed))}
 }
+
+/** a ride from stop i to the stop he chose (the owner, 19.12.2026: "let him choose where to get off") */
+export function rideTo(bus: BusLine, i: number, j: number): {to: number; dur: number} {
+  const far = Math.abs(bus.stops[j]!.d - bus.stops[i]!.d)
+  return {to: j, dur: Math.max(BUS.minRide, Math.min(BUS.maxRide, far / BUS.speed))}
+}
+
+/** the drone over the ride: 0 at the stops, 1 over the middle of the ride (up in the first quarter, down in the last fifth) */
+export function droneK(k: number): number {
+  const e = (t: number) => { const c = Math.max(0, Math.min(1, t)); return c * c * (3 - 2 * c) }
+  return k < 0.25 ? e(k / 0.25) : k > 0.8 ? e((1 - k) / 0.2) : 1
+}

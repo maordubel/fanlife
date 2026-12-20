@@ -97,6 +97,8 @@ const SHIPPED = [
   'public/away',
   // 17.12.2026 — LIFE's real districts: the OpenStreetMap/Overture district data and its CC0 surfaces (Poly Haven)
   'public/life/city',
+  // 19.12.2026 — real street scans of Tel Aviv-Yafo and Athens (rule life-real-scans-cc-by; manifest.json per piece)
+  'public/life/scans',
 ]
 
 const KIND = new Set([

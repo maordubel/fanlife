@@ -4,6 +4,9 @@
  * under the loupe …), over the same state and the same hit areas as the act's engine, so its rules, flags and
  * determinism are untouched. An act without a scene here keeps its own drawing (`registry.ts` / `ActCard`).
  * Scenes are portrait (4:5): the hands and the object fill a phone.
+ * The story's own mini-games (`street-football.ts`, `shirt-memory.ts`, `bus-fare.ts`, ids in `../mini-ids.ts`) live in this
+ * folder too but register themselves as whole acts (`registry.ts`, imported by `acts.ts`) and draw their own portrait
+ * scene, so they are not in the table below.
  */
 import type {ActState} from '../acts'
 import type {Fx, Ink} from '../registry'

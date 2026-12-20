@@ -198,6 +198,13 @@ export const TEEN_SIDES: Mission[] = [
   {...side, id: 'gang-after-loss', age: 15, giver: 'mate', place: 'corner', approaches: [a('the-joke', [talk('mate', 'story.s.gang-after-loss.joke')], [{bond: 'mate', n: 1}, {flag: 'story:gang', v: 'joker'}]), a('chips-for-all', [get('kiosk', 'sandwich', 2), go('corner')], [{rep: 1}, {flag: 'story:gang', v: 'joker'}])], converge: talk('mate', 'story.s.gang-after-loss.after'), aftermath: []},
   {...side, id: 'grounded', age: 15, giver: 'dad', place: 'home', needs: {has: ['story:done:first-away']}, approaches: [a('the-window', [get('home', 'shoes'), go('corner')], [{rep: 1}, {flag: 'story:out-the-window'}]), a('under-the-pillow', [get('kiosk', 'battery'), go('home')], [{bond: 'dad', n: 1}])], converge: talk('dad', 'story.s.grounded.dad'), aftermath: [{flag: 'story:was-grounded'}]},
   {...side, id: 'shirt-swap', age: 16, giver: 'kiosk', place: 'kiosk', approaches: [a('swap', [get('home', 'bag'), talk('kiosk', 'story.s.shirt-swap.kiosk')], [{bond: 'kiosk', n: 1}]), a('buy', [talk('kiosk', 'story.s.shirt-swap.kiosk')], [{money: -3}], {money: 3})], converge: talk('kiosk', 'story.s.shirt-swap.after'), aftermath: [{keep: 'second-shirt'}]},
+  // GOLD EXTRA (owner, 19.12.2026, ledger question 3): Amit's arts page is a side path, never a choice recorded earlier;
+  // signing it beside him opens the press and the storyteller's road (a change of path he may take or leave)
+  // (its being done, `story:done:the-arts-page`, opens his arts-page conversation)
+  {...side, id: 'the-arts-page', age: 15, giver: 'mate', place: 'corner',
+    approaches: [a('read-it', [talk('mate', 'story.s.the-arts-page.read')], [{bond: 'mate', n: 1}]), a('print-room', [get('kiosk', 'paper'), go('school')], [{rep: 1}]),
+      a('sign-it', [talk('mate', 'story.s.the-arts-page.read'), go('school')], [{rep: 1}, {flag: 'path:open:JOB17'}, {flag: 'path:open:R-STORY'}])],
+    converge: talk('mate', 'story.s.the-arts-page.end'), aftermath: [], fail: {kind: 'none', words: ''}},
 ]
 
 const standing = {stage: 'teen', kind: 'standing', template: null, episode: null, complication: null, day: 'any', age: 13} as const

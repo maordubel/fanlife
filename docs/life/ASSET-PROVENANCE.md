@@ -123,3 +123,22 @@
 ## FAN LIFE integration provenance gaps
 
 The 42 newly covered upstream files are explicitly recorded as unknown origin, confidence 0. Their creators and rights have not been verified. No asset bytes were modified.
+
+
+## LIFE pilot relief and materials, 18 December 2026
+
+### Poly Haven
+Amal Kumar, CC0. Source diffuse JPG at 1024 px, Lanczos downsample to 512 px and WebP quality 80, effort 6. Wall neutralised. File hashes below are SHA-256 of the downloaded originals.
+
+- [terrazzo_tiles](https://polyhaven.com/a/terrazzo_tiles) → terrazzo.webp · 462e3e719cda0472a33152523cf5ca2fc660e1c5869348be1609ba3dca12a2ef
+- [old_mosaic_floor](https://polyhaven.com/a/old_mosaic_floor) → mosaic.webp · 2e8b4425070938018e8cec0193fcb9565f27ab2fff51e7ec33202afeb9fdb9b2
+- [plastered_wall](https://polyhaven.com/a/plastered_wall) → weathered.webp · 73312ebb6eabc8e0a55addd8a82a8924bcd1e717b9488a887cc77f14b6ea554e
+
+### Terrain
+produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+
+[AWS GLO-30](https://registry.opendata.aws/copernicus-dem/), tiles N31/E034, N32/E034, N37/E023 and N38/E023. Ground-relative horizon from the district centre, 1,800–15,000 metres at 45 m intervals. Reference elevation is the 20th percentile within a 480 m square. Five-bearing median reduces roof spikes. DSM includes vegetation and structures. This does not set pavement or actor heights.
+
+### Building overlay
+- [Attiki EL30](https://s3.eubucco.com/eubucco/v0.2/buildings/parquet/nuts_id=EL30/EL30.parquet), EUBUCCO v0.2 and © OpenStreetMap contributors. See public/life/city/tex/height-data.json for ODbL attribution and machine-readable derived table. Restore local XY to WGS84 and transform to EPSG:3035. Require a single candidate over 60% intersection over union, final IoU at least 80%, OSM geometry and confidence width at most 10 metres. 394 estimates, no measured replacements.
+- Local approximation for 447 Tel Aviv filler buildings and 50 other Athens buildings. Blend 75% median of up to seven nearest known heights and 25% previous estimate. Require at least four references within 120 real metres below 65 m, trimmed spread at most 10 m and change over 0.4 m. Regenerate overlays after footprint or ID changes. No change to navigation.

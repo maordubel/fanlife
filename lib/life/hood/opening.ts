@@ -25,3 +25,28 @@ export function offerNow(o: {home: HomePlan | null | undefined; hero: {x: number
   if (o.home && roomAt(o.home, o.hero.x, o.hero.z)) return false
   return Math.hypot(o.giver.x - o.hero.x, o.giver.z - o.hero.z) <= CALL_R
 }
+
+/** how far from his father a new life hands him the stick: near enough to see him, far enough that walking there is the first thing he learns */
+export const STEP_GAP = 6.5
+
+/**
+ * Where a new life gets the stick (owner, 18.12.2026: "a hook, not standing oddly at an odd angle in a room; something
+ * that helps a first-time player connect, understand and want to play"): out on the street, his father in front of him a
+ * short walk away and in the picture, the camera behind his shoulder with room for it. A ring round the father is
+ * searched: walkable, outside the flat, open behind him (where the lens stands), nearest his own door.
+ */
+export function stepSpot(o: {door: {x: number; z: number}; giver: {x: number; z: number}; ok: (x: number, z: number) => boolean; inside?: (x: number, z: number) => boolean}): {x: number; z: number; heading: number} {
+  const free = (x: number, z: number) => o.ok(x, z) && !(o.inside?.(x, z))
+  let best: {x: number; z: number; score: number} | null = null
+  for (const r of [STEP_GAP, STEP_GAP - 1, STEP_GAP + 1, 5, 8]) for (let k = 0; k < 24; k++) {
+    const a = (k / 24) * Math.PI * 2, ux = Math.sin(a), uz = Math.cos(a), x = o.giver.x + ux * r, z = o.giver.z + uz * r
+    if (!free(x, z)) continue
+    // the walk to him is open, and so is the ground behind him where the camera stands
+    let line = 0; for (const t of [0.25, 0.5, 0.75]) if (free(o.giver.x + ux * r * t, o.giver.z + uz * r * t)) line++
+    let back = 0; for (const b of [1.5, 3, 4.5]) if (free(x + ux * b, z + uz * b)) back++
+    const score = line * 3 + back * 2 - Math.hypot(x - o.door.x, z - o.door.z) * 0.05 - Math.abs(r - STEP_GAP) * 0.5
+    if (!best || score > best.score) best = {x, z, score}
+  }
+  const at = best ?? {x: o.giver.x, z: o.giver.z + STEP_GAP}
+  return {x: at.x, z: at.z, heading: Math.atan2(o.giver.x - at.x, o.giver.z - at.z)}
+}

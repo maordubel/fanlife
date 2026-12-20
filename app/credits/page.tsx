@@ -8,6 +8,8 @@ import css from '@/components/credits/credits.module.css'
 import { creditsIndex, type CommunityShelf, type CreditEntry, type CreditGroup } from '@/lib/credits'
 import { albumFaces, clubShelves, mapSources, shirtPublishers, type AlbumFaces, type ClubShelf, type MapSource, type ShirtPublisher } from '@/lib/credits/extra'
 import { SITE_URL } from '@/lib/brand'
+import type { ScanManifest, ScanRow } from '@/lib/life/rush-render/look/scans'
+import scanManifest from '@/public/life/scans/manifest.json'
 import copy from '@/messages/en.credits.json'
 
 /**
@@ -54,6 +56,7 @@ export default async function CreditsPage() {
   const faces = albumFaces()
   const shirts = shirtPublishers()
   const maps = mapSources()
+  const scans = (scanManifest as ScanManifest).rows
   const clubs = await clubShelves()
   const clubSources = clubs.reduce((n, club) => n + club.count, 0)
   const images = faces.commons.length + faces.cards.count + faces.fm.count + shirts.reduce((n, row) => n + row.count, 0)
@@ -65,6 +68,7 @@ export default async function CreditsPage() {
     { href: '#album-faces', label: copy.facesTitle },
     ...(shirts.length ? [{ href: '#shirt-photographs', label: copy.shirtsTitle }] : []),
     ...(maps.length ? [{ href: '#city-maps', label: copy.mapsTitle }] : []),
+    ...(scans.length ? [{ href: '#street-scans', label: copy.scansTitle }] : []),
     ...(clubs.length ? [{ href: '#club-archives', label: copy.clubsTitle }] : []),
     ...(groups.length ? [{ href: '#the-worker', label: copy.workerTitle }] : []),
   ]
@@ -135,6 +139,7 @@ export default async function CreditsPage() {
             <FacesShelf faces={faces} />
             {shirts.length > 0 && <ShirtsShelf rows={shirts} />}
             {maps.length > 0 && <MapsShelf rows={maps} />}
+            {scans.length > 0 && <ScansShelf rows={scans} />}
             {clubs.length > 0 && <ClubCabinet clubs={clubs} />}
             {groups.length > 0 && (
               <header id="the-worker" className={`${css.shelf} ${css.shelfHead} ${css.wide}`}>
@@ -288,6 +293,9 @@ function MapsShelf({ rows }: { rows: MapSource[] }) {
       <header className={css.shelfHead}>
         <h2 id="city-maps-h">{copy.mapsTitle}</h2>
         <p>{copy.mapsDesc}</p>
+        <p dir="ltr">Athens and Tel Aviv horizons — produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</p>
+        <p dir="ltr">Athens footprint estimates adapted from <a href="https://eubucco.com/">EUBUCCO v0.2</a>, © OpenStreetMap contributors. <a href="/life/city/tex/height-data.json" download>Download the Athens estimates</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a></p>
+        <p dir="ltr">Terrazzo Tiles, Old Mosaic Floor and Plastered Wall by Amal Kumar, Poly Haven (CC0).</p>
       </header>
       <ul className={css.rows}>
         {rows.map((row) => (
@@ -296,6 +304,32 @@ function MapsShelf({ rows }: { rows: MapSource[] }) {
               <span className={css.rowTitle}>{row.url ? <a href={row.url} {...ext}>{row.licence}</a> : row.licence}</span>
             </span>
             <span className={css.rowMeta}>{copy.mapsUsed.replace('{d}', row.districts.join(', '))}{row.fetched ? ` · ${row.fetched}` : ''}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+function ScansShelf({ rows }: { rows: ScanRow[] }) {
+  return (
+    <section id="street-scans" className={css.shelf} aria-labelledby="street-scans-h" data-credit-section="" data-credits-group="scans">
+      <header className={css.shelfHead}>
+        <h2 id="street-scans-h">{copy.scansTitle}</h2>
+        <p>{copy.scansDesc}</p>
+      </header>
+      <ul className={css.rows}>
+        {rows.map((row) => (
+          <li key={row.slug} className={css.row} data-credit-q={q(row.name, row.author, row.authorName, row.place, 'scan LIFE')} data-credit-entry="">
+            <span className={css.rowTop}>
+              <span className={css.rowTitle} dir="auto"><a href={row.url} {...ext}>{row.name}</a></span>
+            </span>
+            <span className={css.rowMeta} dir="auto">
+              {copy.scansBy.replace('{a}', row.authorName && row.authorName !== row.author ? `${row.authorName} (${row.author})` : row.author)}
+              {' · '}
+              {row.licenceUrl ? <a href={row.licenceUrl} {...ext}>{copy.scansLicence}</a> : row.licenceNote}
+            </span>
+            <span className={css.rowMeta} dir="auto">{copy.scansPlace.replace('{p}', row.place)}</span>
           </li>
         ))}
       </ul>

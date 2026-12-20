@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import {leads, leadKey} from './leads'
 import {parts} from './storyLook'
 import {fitCast} from './fitCast'
 import {castWear, MIEN} from './castWear'
@@ -46,7 +47,7 @@ function profile(id: string) {
 }
 
 // Apply the offsets in the neutral pose once. Morph deltas, bone weights, gaze and lip sync stay intact.
-export function portrait(model: THREE.Object3D, id: string, cache: Map<THREE.BufferGeometry, THREE.BufferGeometry>, mature=false) {
+export function portrait(model: THREE.Object3D, id: string, cache: Map<THREE.BufferGeometry, THREE.BufferGeometry>, mature=false, pilot=false) {
   const spec = profile(id)
   const left = model.getObjectByName('eye_l'), right = model.getObjectByName('eye_r')
   if (!spec || !left || !right) return
@@ -54,12 +55,14 @@ export function portrait(model: THREE.Object3D, id: string, cache: Map<THREE.Buf
   const [baseJaw, cheek, nose, brow, baseSmile, cut, warmth, baseBeard] = spec
   // a cast-book face's own features and resting expression (castWear.ts); the canon's looks have none
   const cw = id.startsWith('cast:') ? castWear(id.slice(5)) : null
-  const [wide, chinL, eyeO, mouthW, lipsF, slant] = cw?.shape ?? [0, 0, 0, 0, 0, 0]
+  const key = pilot ? leadKey(id) : ''
+  const lead = leads[key]
+  const [wide, chinL, eyeO, mouthW, lipsF, slant] = cw?.shape ?? lead?.shape ?? [0, 0, 0, 0, 0, 0]
   const buzz=id.startsWith('look-hta-ofir-')
-  const adult=id==='look-hta-pogi-adult', young=id==='look-hta-pogi-18'
+  const adult=id==='look-hta-pogi-adult' || id==='look-hero-adult', young=id==='look-hta-pogi-18'
   const batya=id==='look-hta-neighbour', kobi=id==='look-hta-kobi', rafi=id==='look-hta-kiosk'
   const jaw=baseJaw+(adult?.075:young?.035:0)
-  const beard=adult?.49:young?.125:kobi?.21:rafi?.16:baseBeard
+  const beard=id==='look-hero-adult'?.22:adult?.49:young?.125:kobi?.21:rafi?.16:baseBeard
   const smile=batya?.55:id==='look-hta-ofir'?.025:adult?.085:baseSmile
   model.updateMatrixWorld(true)
   const eye = left.getWorldPosition(new THREE.Vector3()), other = right.getWorldPosition(new THREE.Vector3())
@@ -113,7 +116,7 @@ export function portrait(model: THREE.Object3D, id: string, cache: Map<THREE.Buf
         dx = x * amp * (jaw * chin * .57 + cheek * cheeks * .47 + nose * ridge)
         dz = amp * (jaw * chin * .68 + cheek * cheeks * .45 + nose * ridge)
         const socket = bell((u - 1) / .71) * bell((y - .08) / .46) * front
-        if (cw) {
+        if (cw || lead) {
           // width through the cheekbones and jaw, the chin's length, the eye's opening, the mouth's width, the lips' fullness
           dx += x * wide * .085 * bell((y + 1.3) / 1.7) * ramp(z, -2.6, -.2)
           dy -= chinL * .34 * bell((y + 2.8) / .75) * front
@@ -137,7 +140,12 @@ export function portrait(model: THREE.Object3D, id: string, cache: Map<THREE.Buf
         const tired=(mature?.21:kobi?.14:rafi||batya?.18:adult?.085:.036)*bell((u-1)/.7)*bell((y+.42)/.18)*front
         const crease=(batya||rafi?.15:kobi?.07:0)*bell((u-.61+.35*(y+1.32))/.12)*bell((y+1.98)/.64)*front
         const lines=mature ? (.075*bell((y-.91-.05*x*x)/.048)+.065*bell((y-1.19-.045*x*x)/.055))*front : 0
-        const ageShade=tired+crease+lines
+        // Bake small shadows in face space so they move with speech and expression.
+        const lid=lead ? bell((u-1)/.54)*bell((y+.235-.06*(u-1))/.085)*.065 : 0
+        const nostril=lead ? bell((u-.34)/.155)*bell((y+1.39)/.095)*.21 : 0
+        const philtrum=lead ? bell(x/.14)*bell((y+1.68)/.21)*.065 : 0
+        const fold=lead ? lead.crease*bell((u-.67+.33*(y+1.34))/.115)*bell((y+1.94)/.61) : 0
+        const ageShade=tired+Math.max(crease,fold*front)+lines+(lid+nostril+philtrum)*front
         r = (shade - ageShade + blush * .36) * (1 - stubble)
         g = (shade - ageShade - blush - .34 * lip) * (1 - .78 * stubble)
         b = (shade - ageShade - .71 * blush - .16 * lip) * (1 - .57 * stubble)
@@ -171,13 +179,20 @@ export function portrait(model: THREE.Object3D, id: string, cache: Map<THREE.Buf
         dz += -.19 * ends + (cut - 1) * ramp(z, 1.2, 2.7) * .64
         // Taper the ends at the shoulders and round off the outer hair cards.
         dx -= ends * x * .12
-        const curls=batya?.19:adult||id==='look-hta-efi'?.145:kobi||id==='look-hta-rachel'?.105:.035
+        const curls=lead ? lead.curl*(adult ? .8 : 1) : batya?.19:adult||id==='look-hta-efi'?.145:kobi||id==='look-hta-rachel'?.105:.035
         const wave=Math.sin(x*4.8+1.8*Math.sin(y*3)+z*1.35)
         if(rafi && m.name==='Hair_hat')dy-=.62*ramp(y,1.05,3.8)
         const cap=m.name==='Hair_hat'?0:ramp(y,-.8,1.8)
         dx+=cap*(curls*wave+(batya?.16:adult?-.10:0))*crown
         dy+=cap*curls*Math.cos(z*5.2+x*3.4)
         dz+=cap*curls*wave
+        if(lead && cap>0){
+          const roll=Math.sin(5.3*z+2.6*x+Math.sin(4.1*y))
+          const tuft=cap*(.45+.55*crown)*lead.curl
+          dx+=lead.part*cap*crown+tuft*.35*roll
+          dy+=tuft*(.48+.38*roll)
+          dz+=tuft*.35*Math.sin(6.8*x-2*y)
+        }
         if(batya){dx+=.07*x*cap;dy-=.39*crown;dz+=.09*cap}
         if (y > 1) {
           const h = Math.hypot(x, y - .55, z + 2.65)
@@ -187,6 +202,12 @@ export function portrait(model: THREE.Object3D, id: string, cache: Map<THREE.Buf
         const band = .76 + .52 * ramp(y, -1.6, 3.95) + .08 * Math.sin(x * 13 + y * .64)
         if(batya){r=band*.62;g=band*.41;b=band*.24}
         else {r = band * (1 + warmth * 1.49); g = band * (1 + warmth * .65); b = band * (1 + warmth * .22)}
+      }
+      if(lead && m.name.startsWith('Hair')){
+        const wave=.92+.075*Math.sin(5.7*x+1.8*y+Math.sin(z*3.1))+.045*Math.cos(8*z-y*4.2)
+        const nape=.84+.16*ramp(y,-1.2,1.35)
+        r*=wave*nape;g*=wave*nape;b*=wave*nape
+        if(key==='barry'){r*=.89;g*=.95;b*=1.04}
       }
       if(mature && m.name.startsWith('Hair')){
         const silver=ramp(u,1.24,2.77)*(.46+.14*Math.sin(22*x+8*y))

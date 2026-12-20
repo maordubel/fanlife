@@ -7,6 +7,7 @@
  * and audited. It needs `@gltf-transform/cli` and `sharp`, which are NOT dependencies of the app: the
  * game ships the finished GLBs only and never reaches Poly Haven at run time.
  *
+ *   node scripts/life/props/fetch.mjs <download-dir> only-missing-glb
  *   node scripts/life/props/build.mjs <download-dir> <tools-dir>
  *
  * Per file: 1k glTF → dedup + weld → simplify to the triangle budget → textures resized (512 for the
@@ -52,14 +53,23 @@ function deyellow(px) {
 await MeshoptDecoder.ready; await MeshoptEncoder.ready
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.decoder': MeshoptDecoder, 'meshopt.encoder': MeshoptEncoder})
 fs.mkdirSync(OUT, {recursive: true})
+// a piece whose original is not in <download-dir> keeps the file and the row it already has (a round adds pieces
+// without fetching every earlier one again)
+const before = fs.existsSync(path.join(OUT, 'manifest.json')) ? JSON.parse(fs.readFileSync(path.join(OUT, 'manifest.json'), 'utf8')).pieces : []
 const manifest = []
 for (const p of PIECES) {
-  const dir = path.join(SRC, p.source), gltf = fs.readdirSync(dir).find(f => f.endsWith('.gltf'))
+  const dir = path.join(SRC, p.source)
+  if (!fs.existsSync(path.join(dir, 'info.json'))) { const row = before.find(r => r.id === p.id); if (row && fs.existsSync(path.join(OUT, `${p.id}.glb`))) { manifest.push(row); continue } throw new Error(`no original for ${p.id}: run fetch.mjs`) }
+  const gltf = fs.readdirSync(dir).find(f => f.endsWith('.gltf'))
   const info = JSON.parse(fs.readFileSync(path.join(dir, 'info.json'), 'utf8')), tmp = `/tmp/props-${p.id}`
   const run = (...a) => execFileSync(G, a, {stdio: 'ignore'})
   run('copy', path.join(dir, gltf), `${tmp}.a.glb`); run('dedup', `${tmp}.a.glb`, `${tmp}.b.glb`); run('weld', `${tmp}.b.glb`, `${tmp}.c.glb`)
   const ratio = Math.min(1, p.tris / info.polycount)
-  if (ratio < 0.98) run('simplify', `${tmp}.c.glb`, `${tmp}.d.glb`, '--ratio', String(ratio), '--error', '0.01'); else fs.copyFileSync(`${tmp}.c.glb`, `${tmp}.d.glb`)
+  // a mesh the 1% error bound will not bring down to its budget (a dense scan, a welded seam) is let looser, step by step
+  const tris = async f => { let n = 0; for (const m of (await io.read(f)).getRoot().listMeshes()) for (const q of m.listPrimitives()) n += (q.getIndices()?.getCount() ?? q.getAttribute('POSITION').getCount()) / 3; return n }
+  if (ratio < 0.98) { for (const err of ['0.01', '0.04', '0.12', '0.3']) { run('simplify', `${tmp}.c.glb`, `${tmp}.d.glb`, '--ratio', String(ratio), '--error', err); if (await tris(`${tmp}.d.glb`) <= p.tris * 1.4) break } }
+  else fs.copyFileSync(`${tmp}.c.glb`, `${tmp}.d.glb`)
+  const built = Math.round(await tris(`${tmp}.d.glb`))
   run('resize', `${tmp}.d.glb`, `${tmp}.e.glb`, '--width', String(p.px), '--height', String(p.px)); run('webp', `${tmp}.e.glb`, `${tmp}.f.glb`, '--quality', '76')
   run('meshopt', `${tmp}.f.glb`, `${tmp}.g.glb`, '--level', 'medium')
   const doc = await io.read(`${tmp}.g.glb`); let yellow = 0
@@ -77,7 +87,7 @@ for (const p of PIECES) {
   await doc.transform(prune()); await io.write(path.join(OUT, `${p.id}.glb`), doc)
   const original = fs.readFileSync(path.join(dir, gltf))
   manifest.push({id: p.id, source: `https://polyhaven.com/a/${p.source}`, licence: 'CC0-1.0', licenceUrl: 'https://polyhaven.com/license', authors: Object.keys(info.authors ?? {}),
-    originalFile: gltf, originalSha256: crypto.createHash('sha256').update(original).digest('hex'), originalTriangles: info.polycount, triangles: Math.round(info.polycount * ratio),
+    originalFile: gltf, originalSha256: crypto.createHash('sha256').update(original).digest('hex'), originalTriangles: info.polycount, triangles: built,
     texture: p.px, bytes: fs.statSync(path.join(OUT, `${p.id}.glb`)).size, deyellowedTexels: yellow, use: p.use})
   console.log(p.id, manifest.at(-1).bytes, yellow ? `de-yellow ${yellow}` : '')
 }
