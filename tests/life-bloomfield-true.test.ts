@@ -7,7 +7,7 @@
 import {readFileSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
 import type {District} from '@/lib/life/hood/district/build'
-import {bearingIn, districtGates, GROUND_SIDES, groundPitch} from '@/lib/life/hood/district/standGates'
+import {atStreetGate, bearingIn, districtGates, doorGates, gateLanding, GROUND_SIDES, groundPitch} from '@/lib/life/hood/district/standGates'
 import {bloomfieldEra, groundEra} from '@/lib/life/hood/district/groundEra'
 import {CLUB_GATES} from '@/lib/life/hood/cinema/gate'
 
@@ -73,6 +73,27 @@ describe('Bloomfield: he can stand at each gate in the game', () => {
     // the threshold and two paces out into the street
     for (const s of [gg.family, gg.ultras]) for (const out of [0, 2, 4]) expect(openGround(l, s.x - Math.sin(s.ry) * out, s.z - Math.cos(s.ry) * out)).toBe(true)
   }, 120_000)
+  it('keeps the door at the real Gate 5 and makes Gate 7 a working way in that lands him inside the ground', async () => {
+    const {hoodLevel} = await import('@/lib/life/hood/level')
+    const {cityLevel} = await import('@/lib/life/hood/district/level')
+    const {openGround} = await import('@/lib/life/rush/sim')
+    const {inStand} = await import('@/lib/life/hood/places/stand')
+    const base = hoodLevel({id: 'hapoel-tel-aviv', skin: {} as never, cast: {}, given: {}, nights: {}, things: null, born: 1980} as never, 1)
+    const l = cityLevel(base, d, 1), dd = l.hood!.city!.district, gg = districtGates(dd)!
+    const dg = doorGates(gg, dd.rooms.find(r => r.id === 'ground')!.door)
+    expect(dg.door).toBe('ultras')
+    expect(dg.other?.stand).toBe('family')
+    expect(dg.other?.gate).toBe(gg.family)
+    // he reaches the trigger from the street side, before the wall
+    const g7 = gg.family
+    expect(atStreetGate(g7, g7.x - Math.sin(g7.ry) * 3, g7.z - Math.cos(g7.ry) * 3)).toBe(true)
+    expect(atStreetGate(g7, gg.ultras.x, gg.ultras.z)).toBe(false)
+    // the cut lands him on the stand's floor, at the tunnel's mouth
+    const sp = l.hood!.stand!, at = gateLanding(sp)
+    expect(openGround(l, at.x, at.z)).toBe(true)
+    expect(at.z).toBeLessThan(sp.wallZ)
+    expect(inStand(sp, at.x, at.z) || (at.z >= sp.tunnel.z0 && at.z <= sp.tunnel.z1)).toBe(true)
+  }, 120_000)
 })
 
 describe('Bloomfield: the streets go round the ground, never through it', () => {
@@ -98,13 +119,13 @@ describe('Bloomfield: the streets go round the ground, never through it', () => 
 
 describe('Bloomfield by era: stands, roof and floodlights', () => {
   it('is the old ground through the story\'s years: four open stands, four masts, the west roof from 1993', () => {
-    for (const y of [1983, 1986, 1990, 1992]) expect(bloomfieldEra(y)).toMatchObject({stands: 4, roofed: [], twoTier: [], masts: 4, arches: 0, face: 'old', closed: false})
-    for (const y of [1993, 1999, 2005, 2012, 2015]) expect(bloomfieldEra(y)).toMatchObject({stands: 4, roofed: ['west'], masts: 4, arches: 0, face: 'old', closed: false})
+    for (const y of [1983, 1986, 1990, 1992]) expect(bloomfieldEra(y)).toMatchObject({roofed: [], twoTier: [], masts: 4, trusses: 0, face: 'old', closed: false})
+    for (const y of [1993, 1999, 2005, 2012, 2015]) expect(bloomfieldEra(y)).toMatchObject({roofed: ['west'], masts: 4, trusses: 0, face: 'old', closed: false})
   })
-  it('is shut for the rebuild, then rebuilt: the east stand in two tiers, the lights on two arches, no masts', () => {
+  it('is shut for the rebuild, then rebuilt: the east stand in two tiers, the lights on two trusses, no masts', () => {
     for (const y of [2016, 2017, 2018]) expect(bloomfieldEra(y).closed).toBe(true)
-    expect(bloomfieldEra(2019)).toMatchObject({stands: 4, roofed: ['west'], twoTier: ['east'], masts: 0, arches: 2, face: 'new', skin: false, closed: false})
-    expect(bloomfieldEra(2024)).toMatchObject({masts: 0, arches: 2, face: 'new', skin: true})
+    expect(bloomfieldEra(2019)).toMatchObject({roofed: ['west'], twoTier: ['east'], masts: 0, trusses: 2, face: 'new', skin: false, closed: false})
+    expect(bloomfieldEra(2024)).toMatchObject({masts: 0, trusses: 2, face: 'new', skin: true})
   })
   it('records the era for Bloomfield only; another ground keeps its own picture', () => {
     expect(groundEra('hapoel-tel-aviv', 1990)?.masts).toBe(4)

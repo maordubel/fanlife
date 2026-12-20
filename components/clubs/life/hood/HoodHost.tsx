@@ -167,7 +167,8 @@ import {Cine} from './Cine'
 import {CINE_AGE, CINE_NIGHT, CINE_SKIP_AFTER, cineFilm, cineFor} from '@/lib/life/hood/cine/films'
 import {carOwner, carPaint, homeCar, mayDrive, pedalsOf, roadsOf, stepCar, stepOut, wheelAt, kmh, type CarState} from '@/lib/life/hood/drive'
 import {CinemaLayer, type CinemaHandle} from './CinemaLayer'
-import {gateNumber} from '@/lib/life/hood/cinema/gate'
+import {gateNumber, GATE_MISSIONS} from '@/lib/life/hood/cinema/gate'
+import {atStreetGate, districtGates as groundGates, doorGates, gateLanding} from '@/lib/life/hood/district/standGates'
 import {actCut, chapterCut, chapterOf as cinemaChapter, flashCut, FLASH_BACK_AFTER, cardGate, gateAfter, gateCut, gateOnArrive, headCut, reelGate, lostNight, meetCut, reelAct, reelColdOpen, reelKiosk, reelNight, reelReplay, reelWayHome, roadCut, stageCut, takeCut, voCut} from '@/lib/life/hood/cinema'
 import {PATHS} from '@/lib/life/hood/story/script/paths'
 import {cineDress, type CineDress} from '@/lib/life/hood/cine/dress'
@@ -1531,6 +1532,21 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
   /** U15: who he came with, and whether they are by him (the walk's companion first, then the one who gave the night) */
   const [gateChoice,setGateChoice]=useState<'family'|'ultras'|null>(null)
   const standMode=useRef<'family'|'ultras'>('family')
+  /** the real gate that is not the playable door (district/standGates.ts doorGates): Bloomfield's door is Gate 5, so Gate 7
+   *  on the east is a working way in from the street that cuts to the match (owner decision 1, review of #876) */
+  const otherGate = useMemo(() => { const d = sl.level.hood?.city?.district
+    return d && (d.club === 'hapoel-tel-aviv' || d.club === 'panathinaikos') ? doorGates(groundGates(d), d.rooms.find(r => r.id === 'ground')?.door ?? null).other : null }, [sl])
+  const gateCutAt = useRef(-1e9)
+  /** through the other street gate on a crowd day: its stand is the night's, its beat plays, and a match cut puts him at the
+   *  tunnel's mouth a step from the walkway. A mission with its own gate beat keeps it (it plays at the ground). */
+  const enterByGate = (stand: 'family' | 'ultras') => {
+    const run = runRef.current, sp = level.hood?.stand; if (!run || !sp) return
+    gateCutAt.current = run.sim.t; standMode.current = stand
+    const mission = playRef.current.plan?.split('/')[0] ?? null, phase = stand === 'family' ? 'dad-side' as const : 'friends-side' as const
+    if (!(mission && GATE_MISSIONS.includes(mission))) cinemaRef.current?.push(gateCut({phase, half: false, mission: mission ?? 'street-gate', gate: gateNumber(club.id, phase)}))
+    else cue(stand === 'family' ? 'clap' : 'sing')
+    const at = gateLanding(sp); run.sim.x = at.x; run.sim.z = at.z; run.sim.heading = at.heading; run.sim.vx = 0; run.sim.vz = 0
+  }
   const companionNow = (): {who: string; near: boolean} | null => {
     const run = runRef.current, ppl = level.hood?.people ?? [], pg = pgRef.current
     const who = pg && pg.skill === 'pace' && pg.p.who !== 'child' ? 'dad' : (() => { const g = focusOf(playRef.current)?.giver; return g === 'dad' || g === 'mate' || g === 'neighbour' || g === 'kiosk' ? g : null })()
@@ -1975,6 +1991,8 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
             const withDad=companionNow()?.who==='dad'
             standMode.current=withDad || playRef.current.state.age<14 ? 'family' : 'ultras'
           }
+          // Gate 7 in the street (owner decision 1): on a crowd day its threshold is a way in, cut to the match
+          if (sp && crowd && otherGate && sim.t - gateCutAt.current > 5 && atStreetGate(otherGate.gate, sim.x, sim.z)) enterByGate(otherGate.stand)
           setStandZone(z0 => (z0 === z ? z0 : z)); if (z === 'walkway' || !sp) walkInRef.current = null } }
       // after school hours nobody is in the yard: its children leave the level too (a stander is solid in the sim)
       if (fno % 30 === 0 && level.hood?.yardKids?.length) { const kids = level.hood.yardKids, open = yardOpen(clockRef.current), here = level.standers.includes(kids[0]!)

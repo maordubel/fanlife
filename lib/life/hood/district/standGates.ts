@@ -95,3 +95,23 @@ export function districtGates(d: {club?: string; turn?: number; groundShape?: re
   const sides = real && turn != null ? {...(real.family != null ? {family: bearingIn(turn, real.family)} : {}), ...(real.ultras != null ? {ultras: bearingIn(turn, real.ultras)} : {})} : undefined
   return standGates(shape, door, groundPitch(shape, d.green), sides)
 }
+
+/**
+ * The real gates read against the playable door (coordinator's call on owner decision 1, review of #876: the door stays at
+ * the real Gate 5, and Gate 7 on the east is a working street entrance that cuts to the match). `door` is the stand whose
+ * gate the door is (the gate within `near` metres of it, null when neither is); `other` is the other stand's gate, a way in
+ * from the street of its own. Bloomfield: the door is Gate 5 (the end), so Gate 7 (the family stand) is `other`.
+ */
+export function doorGates(g: StandGates | null, door: V | null, near = 12): {door: 'family' | 'ultras' | null; other: {stand: 'family' | 'ultras'; gate: StandGate} | null} {
+  if (!g || !door) return {door: null, other: null}
+  const df = Math.hypot(g.family.x - door.x, g.family.z - door.z), du = Math.hypot(g.ultras.x - door.x, g.ultras.z - door.z)
+  const is: 'family' | 'ultras' | null = Math.min(df, du) > near ? null : df <= du ? 'family' : 'ultras'
+  return {door: is, other: is === 'ultras' ? {stand: 'family', gate: g.family} : is === 'family' ? {stand: 'ultras', gate: g.ultras} : null}
+}
+/** within reach of a street gate's threshold (he walks up to the turnstiles) */
+export const atStreetGate = (g: {x: number; z: number} | null | undefined, x: number, z: number, reach = 4.5): boolean => !!g && Math.hypot(g.x - x, g.z - z) < reach
+/** where the cut from a street gate lands him: the tunnel's mouth, a step from the walkway, facing the pitch */
+export const GATE_CUT_IN = 2.5
+export function gateLanding(p: {tunnel: {x0: number; x1: number; z0: number}}): {x: number; z: number; heading: number} {
+  return {x: (p.tunnel.x0 + p.tunnel.x1) / 2, z: p.tunnel.z0 + GATE_CUT_IN, heading: Math.PI}
+}

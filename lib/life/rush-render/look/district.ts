@@ -735,17 +735,18 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
       const n=g0===ultras?numbers?.ultras:numbers?.family; if(n)plates.push({g,n})
       for(const side of [-1,1]){
         stone.push(local(g,{x:side*3.8,y:3.1,z:2.6,sx:1.1,sy:6.2,sz:1.3}))
-        for(let k=0;k<4;k++)iron.push(local(g,{x:side*(5.2+k*1.6),y:.6,z:1.2,sx:.05,sy:1.2,sz:.05}),local(g,{x:side*(5.2+k*1.6),y:1.15,z:1.2,sx:1.6,sy:.05,sz:.05}))
+        // at the door its own bays flank it (the door's canopies and bars): no railings laid over them
+        if(!isDoor)for(let k=0;k<4;k++)iron.push(local(g,{x:side*(5.2+k*1.6),y:.6,z:1.2,sx:.05,sy:1.2,sz:.05}),local(g,{x:side*(5.2+k*1.6),y:1.15,z:1.2,sx:1.6,sy:.05,sz:.05}))
       }
       stone.push(local(g,{x:0,y:6.4,z:2.6,sx:8.8,sy:1.2,sz:1.4}),local(g,{x:0,y:4.2,z:1.4,sx:7,sy:.18,sz:2.6}))
       lit.push(local(g,{x:0,y:6.4,z:1.88,sx:6.2,sy:.34,sz:.05}),local(g,{x:0,y:4.08,z:1,sx:5,sy:.05,sz:.34}))
       if(!isDoor)for(let t=-1.5;t<=1.5;t+=1){ iron.push(local(g,{x:t*1.5,y:.55,z:2.9,sx:.08,sy:1.1,sz:.08})); for(const a of [0,1,2])iron.push(local(g,{x:t*1.5+.32,y:.62+a*.18,z:2.9,sx:.62,sy:.04,sz:.04,ry:a*.5})) }
     }
     if(streetGates.length){
-      const gate=new THREE.Group(); gate.name='district-ultras-gate'
-      batch(gate,keep,box.clone(),std(newFace?'#ededea':'#b8b5aa',{map:x.cityTex?.('concrete',1,1)??null}),stone,!lite,'district-ultras-gate-stone')
-      batch(gate,keep,box.clone(),std(ath?'#20533d':newFace?'#8a8e90':'#92352d',{metalness:.35,roughness:.5}),iron,false,'district-ultras-gate-iron')
-      batch(gate,keep,box.clone(),glow('#f7ead5',x.night?1.65:.72),lit,false,'district-ultras-gate-strips')
+      const gate=new THREE.Group(); gate.name='district-street-gates'
+      batch(gate,keep,box.clone(),std(newFace?'#ededea':'#b8b5aa',{map:x.cityTex?.('concrete',1,1)??null}),stone,!lite,'district-street-gate-stone')
+      batch(gate,keep,box.clone(),std(ath?'#20533d':newFace?'#8a8e90':'#92352d',{metalness:.35,roughness:.5}),iron,false,'district-street-gate-iron')
+      if(!era?.closed)batch(gate,keep,box.clone(),glow('#f7ead5',x.night?1.65:.72),lit,false,'district-street-gate-strips')
       // the gate's number on its lintel, the way the ground signs it (one atlas, one draw for every plate)
       if(plates.length){
         const tex=canvas(64*plates.length,64,c=>{ plates.forEach((p,i)=>{ c.fillStyle='#f2efe8'; c.fillRect(i*64,0,64,64); c.fillStyle=ath?'#1f6a3c':'#9a2c24'; c.font='bold 46px sans-serif'; c.textAlign='center'; c.textBaseline='middle'; c.fillText(p.n,i*64+32,35) }) },keep)
@@ -755,12 +756,16 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
           for(const [lx,ly] of [[mx+w,4.7],[mx-w,4.7],[mx-w,5.7],[mx+w,5.7]] as const){ const lz=1.92; pos.push(p.g.x+lx*c+lz*sn,ly,p.g.z-lx*sn+lz*c) }
           uv.push(i/plates.length,0,(i+1)/plates.length,0,(i+1)/plates.length,1,i/plates.length,1); idx.push(k,k+2,k+1,k,k+3,k+2) })
         const plate=new THREE.Mesh(keep(geo(pos,uv,idx)),keep(new THREE.MeshStandardMaterial({map:tex,roughness:.7,side:THREE.DoubleSide})))
-        plate.name='district-gate-numbers'; plate.userData.dayFixed=true; gate.add(plate)
+        plate.name='district-gate-numbers'; gate.add(plate)
       }
       envelope.add(gate)
     }
-    const facade = (pos:number[],uv:number[],idx:number[],bottom:number,height:number,tile:number)=>{
+    /** a wall segment faces this compass side of the ground (its middle seen from the ground's centre, within ~53°) */
+    const facing = (bearing:number) => { const w = gates && d.turn != null ? bearingIn(d.turn, bearing) : null
+      return (a:V,b:V) => { if (!w || !gates) return false; const mx = (a.x + b.x) / 2 - gates.centre.x, mz = (a.z + b.z) / 2 - gates.centre.z, L = Math.hypot(mx, mz) || 1; return (mx * w.x + mz * w.z) / L > 0.6 } }
+    const facade = (pos:number[],uv:number[],idx:number[],bottom:number,height:number,tile:number,only?:(a:V,b:V)=>boolean)=>{
       for(const {a,b,bottom:y,u,length} of frontage(closed,door,bottom)){
+        if(only && !only(a,b)) continue
         const k=pos.length/3, l=u/tile, r=(u+length)/tile, v=(y-bottom)/tile, h=(height-bottom)/tile
         pos.push(a.x,y,a.z,b.x,y,b.z,b.x,height,b.z,a.x,height,a.z)
         uv.push(l,v,r,v,r,h,l,h)
@@ -781,8 +786,25 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
         }
       },keep)
       screen.wrapS=screen.wrapT=THREE.RepeatWrapping
-      const skin = new THREE.Mesh(keep(geo(pos, uv, idx)), keep(new THREE.MeshStandardMaterial({map:screen, color: '#f1efea', roughness: 0.6, side: THREE.DoubleSide, emissive: new THREE.Color('#fff4e0'), emissiveIntensity: x.night ? 0.35 : 0})))
-      skin.name = 'district-ground-skin'; skin.castShadow = !lite; envelope.add(skin)
+      // the punched white skin from 2020, when the cladding was finished (groundEra.ts); in 2019 the frame stands bare, in concrete
+      const skinned = !era || era.skin
+      const skinMat = skinned
+        ? new THREE.MeshStandardMaterial({map:screen, color: '#f1efea', roughness: 0.6, side: THREE.DoubleSide, emissive: new THREE.Color('#fff4e0'), emissiveIntensity: x.night ? 0.35 : 0})
+        : new THREE.MeshStandardMaterial({color: '#d6d2c9', map: x.cityTex?.('concrete', 1, 1) ?? null, roughness: 0.92, side: THREE.DoubleSide})
+      const skin = new THREE.Mesh(keep(geo(pos, uv, idx)), keep(skinMat))
+      skin.name = skinned ? 'district-ground-skin' : 'district-ground-frame'; skin.castShadow = !lite; envelope.add(skin)
+      // the east stand's second tier (gates 7, 7/8 and 8; groundEra.ts twoTier): its face rises over the rest of the ground,
+      // with the upper tier's back as a lip over the stand
+      if (era?.twoTier.includes('east')) {
+        const tp: number[] = [], tu: number[] = [], ti: number[] = [], east = facing(90)
+        facade(tp,tu,ti,19,27,6,east)
+        const tier = new THREE.Mesh(keep(geo(tp, tu, ti)), skinMat); tier.name = 'district-ground-east-tier'; tier.castShadow = !lite; envelope.add(tier)
+        const lip: Put[] = []
+        for (let i = 0; i + 1 < closed.length; i++) { const a = closed[i]!, b = closed[i + 1]!, L = Math.hypot(b.x - a.x, b.z - a.z); if (L < 2 || !east(a, b)) continue
+          const o = out({nx: 0, nz: 0}), nx = (b.z - a.z) / L * o, nz = -(b.x - a.x) / L * o
+          lip.push({x: (a.x + b.x) / 2 - nx * 6, y: 27.2, z: (a.z + b.z) / 2 - nz * 6, ry: Math.atan2(b.x - a.x, b.z - a.z), sx: 12, sy: 0.5, sz: L}) }
+        batch(envelope, keep, box.clone(), std('#d9dbda', {roughness: .5}), lip, false, 'district-ground-east-lip')
+      }
       const ribs: Put[]=[]
       for(const q of every(closed,7,0)){
         const o=out(q)
@@ -869,10 +891,7 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
         // the roof's blue edge over the stand, seen from the street (bloomOldStand, bloomOldEnd): from 1993, over the west
         // stand alone (gates 13, 1 and 2; groundEra.ts); before it no stand had a roof
         const fp: number[] = [], fu: number[] = [], fi: number[] = []
-        const west = era?.roofed.includes('west') && gates && d.turn != null ? bearingIn(d.turn, 270) : null
-        const roofedAt = (a: V, b: V) => { if (!era) return true; if (!west || !gates) return false
-          const mx = (a.x + b.x) / 2 - gates.centre.x, mz = (a.z + b.z) / 2 - gates.centre.z, L = Math.hypot(mx, mz) || 1
-          return (mx * west.x + mz * west.z) / L > 0.6 }
+        const west = facing(270), roofedAt = (a: V, b: V) => !era || (era.roofed.includes('west') && west(a, b))
         for (let i = 0; i + 1 < closed.length; i++) { const a = closed[i]!, b = closed[i + 1]!, L = Math.hypot(b.x - a.x, b.z - a.z); if (L < 1 || !roofedAt(a, b)) continue; const nx = (b.z - a.z) / L * out({nx: 0, nz: 0}), nz = -(b.x - a.x) / L * out({nx: 0, nz: 0}), k = fp.length / 3; fp.push(a.x - nx * 7, 19.2, a.z - nz * 7, b.x - nx * 7, 19.2, b.z - nz * 7, b.x - nx * 7, 20.6, b.z - nz * 7, a.x - nx * 7, 20.6, a.z - nz * 7); fu.push(0, 0, 1, 0, 1, 1, 0, 1); fi.push(k, k + 1, k + 2, k, k + 2, k + 3) }
         const fascia = new THREE.Mesh(keep(geo(fp, fu, fi)), std('#2a4a84', {side: THREE.DoubleSide, roughness: 0.6})); fascia.name = 'district-ground-roof-edge'; envelope.add(fascia)
       }
@@ -888,18 +907,24 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
       const slab = new THREE.Mesh(keep(geo(pos, uv, idx)), keep(new THREE.MeshStandardMaterial({color: '#a9a397', map: x.cityTex?.('concrete', 4, 6) ?? null, roughness: 0.95, side: THREE.DoubleSide})))
       slab.name = 'district-ground-underside'; slab.castShadow = !lite; slab.receiveShadow = true; envelope.add(slab)
     }
+    // 2016–2018: shut for the rebuild (groundEra.ts closed; the clubs played in Netanya): the site's hoarding round the
+    // ground on its forecourt, leaving the gates' fronts, and the gates dark
+    if (era?.closed) { const hoard: Put[] = []
+      for (const q of every(closed, 3, 0)) { const o = out(q), hx = q.x + q.nx * o * 9, hz = q.z + q.nz * o * 9; if (atEntrance({x: hx, z: hz}, door, 1.5)) continue
+        hoard.push({x: hx, y: 1.2, z: hz, ry: q.ry, sx: 0.08, sy: 2.4, sz: 3}) }
+      batch(envelope, keep, box.clone(), std('#e4e3de', {roughness: 0.8}), hoard, false, 'district-ground-hoarding') }
     // the floodlights by the ground's era (groundEra.ts): the old ground's four masts at the corners of the pitch's own frame;
-    // after the rebuild, no masts, the lights carried on the two steel arches over the long sides
+    // after the rebuild, no masts, the lights carried on the two massive steel trusses over the long sides
     const masts: Put[] = [], heads: Put[] = []
-    const nMasts = era ? era.masts : 4, nArches = era?.arches ?? 0
+    const nMasts = era ? era.masts : 4, nTrusses = era?.trusses ?? 0
     if (gates) {
       const {centre: c, axis: u, length: Lg, width: Wg} = gates, v = {x: -u.z, z: u.x}
       const at = (a: number, b: number) => ({x: c.x + u.x * a + v.x * b, z: c.z + u.z * a + v.z * b})
       if (nMasts) for (const [su, sv] of [[-1, -1], [1, -1], [-1, 1], [1, 1]] as const) { const m = at(su * (Lg / 2 + 8), sv * (Wg / 2 + 8)); masts.push({x: m.x, y: 22, z: m.z, sx: 0.9, sy: 44, sz: 0.9}); heads.push({x: m.x, y: 44.5, z: m.z, ry: Math.atan2(c.x - m.x, c.z - m.z), sx: 4.2, sy: 2.6, sz: 0.5}) }
-      if (nArches) {
-        // each arch springs from the two ends, along a long side, and rises over the stand's back
+      if (nTrusses) {
+        // each truss springs from the two ends, along a long side, and rises over the stand's back
         const ribs: Put[] = []
-        for (const sv of [-1, 1].slice(0, nArches)) {
+        for (const sv of [-1, 1].slice(0, nTrusses)) {
           const N = 14, rise = 14, base = 19, half = Lg / 2 + 4, off = sv * (Wg / 2 - 6)
           for (let k = 0; k < N; k++) {
             const t0 = -1 + 2 * k / N, t1 = -1 + 2 * (k + 1) / N, y0 = base + rise * (1 - t0 * t0), y1 = base + rise * (1 - t1 * t1)
@@ -908,7 +933,7 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
             if (k % 3 === 1) heads.push({x: p0.x - v.x * sv * 0.8, y: y0 - 1.2, z: p0.z - v.z * sv * 0.8, ry: Math.atan2(-v.x * sv, -v.z * sv), sx: 3.6, sy: 1.4, sz: 0.4})
           }
         }
-        batch(envelope, keep, box.clone(), std('#e4e6e6', {metalness: 0.45, roughness: 0.45}), ribs, !lite, 'district-ground-arches')
+        batch(envelope, keep, box.clone(), std('#e4e6e6', {metalness: 0.45, roughness: 0.45}), ribs, !lite, 'district-ground-trusses')
       }
     } else if (nMasts) {
       const xs = ring.map(q => q.x), zs = ring.map(q => q.z), x0 = Math.min(...xs), x1 = Math.max(...xs), z0 = Math.min(...zs), z1 = Math.max(...zs)

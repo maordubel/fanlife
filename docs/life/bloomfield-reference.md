@@ -17,8 +17,9 @@ The story runs from 1983 into the 2000s, and most of its nights are 1983–2000.
 |---|---|
 | before 1993 | The old ground: four open stands in one tier, and floodlights on four corner masts. |
 | 1993–2015 | The same ground, with a roof over the west stand. |
-| 2016–2018 | Shut for the rebuild. |
-| from 2019 | The rebuilt ground. |
+| 2016–2018 | Shut for the rebuild: the site's hoarding round the ground on its forecourt, the gates' lights off. |
+| 2019 | The rebuilt ground: the east stand in two tiers, the floodlights on two steel trusses, no masts, the roof over the west stand only; the frame still bare concrete. |
+| from 2020 | The same, in the punched white cladding. |
 
 ## The stadium
 
@@ -86,10 +87,11 @@ There are no `entrance` or `gate` nodes with a `ref` round the stadium in OSM (l
 |---|---|---|---|
 | Gate positions | The gates' axis was read from the stadium's own near-square outline, because the real pitch, squeezed with the district, fell under a fixed 2,500 m² test. The family gate sat at the north end and the ultras gate on the west side (the VIP side). | The pitch is read against the outline it stands in, so the touchlines run the real way (NNE–SSW). Gate 7 is on the east touchline and Gate 5 at the north end (`GROUND_SIDES`). | fixed, `tests/life-bloomfield-true.test.ts` |
 | Roof by era | A blue roof edge ran right round the ground in every year before 2019. | No roof before 1993; from 1993, the west stand only. | fixed |
-| Floodlights by era | Four masts at the bounding box's corners in every year, including after the rebuild. | Before the rebuild, four masts at the corners of the pitch's own frame. From 2019, no masts: two arches over the long sides carry the lights. | fixed (low/medium confidence, see above) |
+| Floodlights by era | Four masts at the bounding box's corners in every year, including after the rebuild. | Before the rebuild, four masts at the corners of the pitch's own frame. From 2019, no masts: two steel trusses over the long sides carry the lights (drawn as a shallow arch, after the owner's art). | fixed (low/medium confidence, see above) |
 | Gate kit | One gate kit, at the (misplaced) ultras gate. | A gate kit at each real gate: piers, lintel, canopy, turnstiles, railings, and the gate's number from `CLUB_GATES` on the pier. At the playable door the kit frames the door and leaves out the turnstiles, because the door has its own. | fixed |
-| The playable door | The ground's door is the OSM door on Sheerit Israel, at the north end. | Unchanged. It stands where the real Gate 5 is. | owner decision 1 |
+| The playable door | The ground's door is the OSM door on Sheerit Israel, at the north end. | The door stays where the real Gate 5 is (coordinator's call on owner decision 1). Gate 7 on the east is a working street entrance: on a crowd day its threshold plays the family gate's beat and cuts him to the tunnel's mouth (`doorGates`, `gateLanding`, HoodHost). | fixed |
 | The stand inside | The stand plan lays its pitch along the game's x, a touchline view from the north side. | Unchanged. The real pitch runs along the game's z, so the inside view is turned 90° from the real ground. | owner decision 2 |
 | Scale | The district is drawn at 0.55 of real scale (`DISTRICT_SQUEEZE`), so the ground is about 104 × 98 m, against a real 198 × 188 m. | Unchanged. | owner decision 3 |
 | Bus terminus | The line ends at a designed stop with no name, by the ground. The real stadium stops (Ben Zvi Rd, Kibbutz Galuyot Rd) are not on the game's line. | Unchanged. Stop sides on the line are handled by the open city PR (`placeShelters`). | noted |
-| Cladding year | The white skin is drawn from 2019. | Unchanged. The reference says the cladding was finished in 2020 (`groundEra.skin`). | noted |
+| Cladding year | The white skin was drawn from 2019. | The bare concrete frame in 2019, the white skin from 2020 (`groundEra.skin`). | fixed |
+| Two tiers, the closed years | The east stand was one tier after the rebuild, and 2016–2018 looked like any other year. | The east stand's second tier from 2019; hoarding round the ground 2016–2018. | fixed |
