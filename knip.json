@@ -1,0 +1,18 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    "scripts/**/*.{ts,tsx,mts,mjs,js,cjs}",
+    "tests/**/*.test.ts",
+    "tests/stubs/**/*.ts",
+    "middleware.ts",
+    "ecosystem/**/*.{ts,mjs}",
+    "deploy/**/*.{ts,mjs,js}"
+  ],
+  "project": ["**/*.{ts,tsx,mts,mjs,js,cjs}"],
+  "ignore": [".claude/**", "public/**", "content/compiled/**", "**/vendor/**"],
+  "ignoreDependencies": [],
+  "next": true,
+  "vitest": true,
+  "playwright": true,
+  "github-actions": true
+}

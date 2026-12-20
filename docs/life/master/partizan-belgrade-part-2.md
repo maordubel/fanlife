@@ -1,10 +1,5 @@
 # LIFE — THE MASTER SCRIPT · Partizan Belgrade · part 2
 
-### 2 October 2008 · europe · Partizan 1-0 Timişoara
-
-- **Source:** UEFA · Partizan 1-0 Timişoara · 2008-10-02 (UEFA, https://www.uefa.com/uefaeuropaleague/match/303954--)
-- **YouTube:** no recorded link.
-
 #### The build-up · a European night · age 48 · night
 
 > **HOOK (countdown):** *Seven days to go. Six. Five. Four. Three…*
@@ -15272,6 +15267,23 @@ Every remaining English line the story prints on this club, by family, with its 
 ### `story.bridge`
 
 - `story.bridge`: “Same street. A little taller.”
+
+### `story.canon`
+
+- `story.canon.cb.broom`: “The hall’s floor knows your broom by now.”
+- `story.canon.cb.bus`: “Last cup, you were on the 18:30 with a banner on your knees.”
+- `story.canon.cb.dads-set`: “Dad watched basketball once, for you. He hasn’t mentioned it. He hasn’t forgotten.”
+- `story.canon.cb.his-hand`: “Four days ago he held on past the whistle. He hasn’t really let go.”
+- `story.canon.cb.note`: “Efi still has your signed note. Folded in four, in her coat.”
+- `story.canon.cb.ofir`: “Ofir still asks what your face looked like that night.”
+- `story.canon.cb.radio`: “Last final, a small radio far away. This one you’ll see.”
+- `story.canon.cb.second-half`: “Last cup you came in at the second half. Not this time.”
+- `story.canon.cb.steps`: “Four days ago you waved from the steps. He saw.”
+- `story.canon.cb.walked-ahead`: “Last final you walked in ahead of him. He remembers.”
+- `story.canon.cb.wall`: “Last time there was a wall between you and the noise.”
+- `story.canon.gates.both`: “Gate 7, Gate 5, and back again. You know both doors now, and who waits at each.”
+- `story.canon.gates.five`: “Gate 5, every time now. Dad waited at the other end anyway.”
+- `story.canon.gates.seven`: “Gate 7, every time. Dad has stopped saying it; he just walks.”
 
 ### `story.card`
 

@@ -59,7 +59,7 @@ describe('the trip to the full archive and back', () => {
     expect(reopen('junk', 'placeholder-fc', list, 1999, now)).toBeNull()
   })
   it('the checkpoint keeps where he stood and which way he faced', () => {
-    const run = {job: 'idle', sim: {step: 0, got: [], x: 3, z: -40, t: 12, heading: 1.234}, level: {steps: [], hood: {jobs: []}, bounds: {x0: -50, x1: 50, z0: -400, z1: 10}}} as never
+    const run = {job: 'idle', sim: {step: 0, got: [], x: 3, z: -40, t: 12, heading: 1.234}, level: {steps: [], hood: {jobs: []}, bounds: {x0: -50, x1: 50, z0: -400, z1: 10}, areas: [{x0: -50, x1: 50, z0: -400, z1: 10}]}} as never
     const s = snapshot(run, 'Name', null, false)
     const back = {job: 'idle', sim: {step: 0, got: [], x: 0, z: 0, t: 0, heading: Math.PI}, level: (run as {level: unknown}).level} as never
     restore(back, JSON.parse(JSON.stringify(s)))

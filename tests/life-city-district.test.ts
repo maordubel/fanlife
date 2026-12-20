@@ -89,3 +89,49 @@ describe('the walk\'s sights (district/sights.ts)', () => {
     expect(pao.skyline.map((m: {id: string}) => m.id)).toContain('lycabettus')
   })
 })
+
+/**
+ * The GIS audit ratchet (scripts/life/city/gis-audit.py, report docs/life/gis-audit.md, 20.12.2026). Each list holds
+ * the faults the audit found and the game's own functions confirm. Nothing new may appear; when the city branch fixes
+ * one, strike it off here (a list may only shrink). The geometry itself is fixed elsewhere, never in this test.
+ */
+describe('the GIS audit ratchet: doors, walled-off streets and bus shelters', async () => {
+  const {hoodLevel} = await import('@/lib/life/hood/level')
+  const {cityLevel} = await import('@/lib/life/hood/district/level')
+  const {onRoad} = await import('@/lib/life/hood/district/footprints')
+  const {openGround} = await import('@/lib/life/rush/sim')
+  const {cumOf, beside, BUS} = await import('@/lib/life/hood/district/bus')
+  const KNOWN: Record<string, {doorOnRoad: string[]; walledStreets: number[]; shelterWrongSide: number[]; shelterOnRoad: number[]; shelterNotWalkable: number[]}> = {
+    'hapoel-tel-aviv': {doorOnRoad: ['bus', 'club-store', 'corner', 'fanlife-store', 'school'], walledStreets: [149905942, 835222220], shelterWrongSide: [1803004459, 1803068450], shelterOnRoad: [3], shelterNotWalkable: [0, 6]},
+    'panathinaikos': {doorOnRoad: ['bus'], walledStreets: [], shelterWrongSide: [], shelterOnRoad: [0], shelterNotWalkable: [1]},
+  }
+  for (const id of CLUBS) it(`${id}: no fault beyond the audit's list`, () => {
+    const d = JSON.parse(readFileSync(`public/life/city/${id}.json`, 'utf8')) as District
+    const L = cityLevel(hoodLevel({id, skin: {} as never, cast: {}, given: {}, nights: {}, things: null, born: 1980} as never, 1), d, 1)
+    const D = L.hood!.city!.district, k = KNOWN[id]!
+    // 1. a room's door inside a carriageway, kerb to kerb
+    const onRoadDoors = D.rooms.filter(r => onRoad(D, r.door.x, r.door.z, 0)).map(r => r.id).sort()
+    for (const r of onRoadDoors) expect(k.doorOnRoad, `new door on the road: ${r}`).toContain(r)
+    // 2. a mapped street whose ground cannot be reached from the start (flood fill over the game's own mask, half a metre a cell)
+    const C = 0.5, b = D.bounds, W = Math.ceil((b.x1 - b.x0) / C), H = Math.ceil((b.z1 - b.z0) / C)
+    const open = new Uint8Array(W * H)
+    for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) open[j * W + i] = openGround(L, b.x0 + (i + 0.5) * C, b.z0 + (j + 0.5) * C) ? 1 : 0
+    const cellOf = (x: number, z: number) => { const i = Math.floor((x - b.x0) / C), j = Math.floor((z - b.z0) / C); return i < 0 || j < 0 || i >= W || j >= H ? -1 : j * W + i }
+    const seen = new Uint8Array(W * H), q = [cellOf(L.start.x, L.start.z)]; seen[q[0]!] = 1
+    while (q.length) { const c = q.pop()!, i = c % W; for (const n of [c - 1, c + 1, c - W, c + W]) if (n >= 0 && n < W * H && Math.abs((n % W) - i) <= 1 && open[n] && !seen[n]) { seen[n] = 1; q.push(n) } }
+    const walled = D.streets.filter(s => { let any = false, out = false
+      for (let i = 0; i + 1 < s.p.length; i++) { const a = s.p[i]!, c = s.p[i + 1]!, n = Math.ceil(Math.hypot(c.x - a.x, c.z - a.z)); for (let t = 0; t <= n; t++) { const cell = cellOf(a.x + (c.x - a.x) * t / n, a.z + (c.z - a.z) * t / n); if (cell >= 0 && open[cell]) { any = true; if (seen[cell]) return false; out = true } } }
+      return any && out }).map(s => s.id)
+    for (const s of walled) expect(k.walledStreets, `new street walled off from the network: OSM ${s}`).toContain(s)
+    // 3. the shelters: on the real pole's side, off the asphalt, and somewhere he can stand
+    const bus = D.bus!, cum = cumOf(bus.line)
+    bus.stops.forEach((st, i) => {
+      const sh = beside(bus.line, cum, st.d, BUS.shelter), p = beside(bus.line, cum, st.d, 0), q2 = beside(bus.line, cum, st.d + 1, 0)
+      const side = (x: number, z: number) => (q2.x - p.x) * (z - p.z) - (q2.z - p.z) * (x - p.x)
+      const off = Math.abs(side(st.at.x, st.at.z)) / (Math.hypot(q2.x - p.x, q2.z - p.z) || 1)
+      if (st.osm && off >= 1.5 && Math.sign(side(sh.x, sh.z)) !== Math.sign(side(st.at.x, st.at.z))) expect(k.shelterWrongSide, `shelter of ${st.name} on the wrong side`).toContain(st.osm)
+      if (onRoad(D, sh.x, sh.z, 0)) expect(k.shelterOnRoad, `shelter ${i} (${st.name}) on the road`).toContain(i)
+      if (!openGround(L, sh.x, sh.z)) expect(k.shelterNotWalkable, `shelter ${i} (${st.name}) not walkable`).toContain(i)
+    })
+  })
+})

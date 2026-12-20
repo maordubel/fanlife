@@ -1,38 +1,5 @@
 # LIFE — THE MASTER SCRIPT · Olympiacos · part 2
 
-#### The build-up · the title · age 34 · night
-
-> **HOOK (countdown):** *The street has been counting all week. Three. Two…*
-> *All week the street talks about one thing: the title.*
-> **Stelios:** The crew meets at six. Flags, drums, the lot. You in?
-> *20 March 2011. The kind of night people talk about for years.*
-
-- **Pay in and hold up your square of the mosaic** — mini-game: `tifo-mosaic` (needs 3 coins)
-  - Your door. Then the corner, scarves already out. Then the kiosk, the paper under your arm. Then the gate, the steps, the stand.
-  - A coloured card on every seat. Yours is a corner.
-  - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
-  - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for the title with the crew.” · the life remembers `gn-watch` = olympiacos-r26-title-aek-11 · the life remembers `gn-day:olympiacos-r26-title-aek-11` = 1:1 · the life remembers `gn-age:olympiacos-r26-title-aek-11` = 34 · the life remembers `gn-with:olympiacos-r26-title-aek-11` = crew · the life remembers `gn-in:olympiacos-r26-title-aek-11` = tifo-mosaic · -3 coins · Stelios +1 (bond) · keeps “Your ticket stub: Olympiacos beat AEK Athens at home to clinch the league title” in the Box
-
-- **Run for the last bus with the crew** — mini-game: `last-bus` (needs 1 coins)
-  - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
-  - The last bus, standing room only, scarves out of every window.
-  - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
-  - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = olympiacos-r26-title-aek-11 · the life remembers `gn-day:olympiacos-r26-title-aek-11` = 1:1 · the life remembers `gn-age:olympiacos-r26-title-aek-11` = 34 · the life remembers `gn-with:olympiacos-r26-title-aek-11` = crew · -1 coins · Stelios +1 (bond)
-
-- **Stay in with the radio** — mini-game: `radio-dial`
-  - Your kitchen. The radio, the dial, the door left open to the street.
-  - The dial between two stations until the voice comes clear.
-  - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
-  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = olympiacos-r26-title-aek-11 · the life remembers `gn-day:olympiacos-r26-title-aek-11` = 1:1 · the life remembers `gn-age:olympiacos-r26-title-aek-11` = 34 · the life remembers `gn-with:olympiacos-r26-title-aek-11` = crew
-
-- **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
-  - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
-  - A hundred others without tickets, reading the game off the roar.
-  - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
-  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = olympiacos-r26-title-aek-11 · the life remembers `gn-day:olympiacos-r26-title-aek-11` = 1:1 · the life remembers `gn-age:olympiacos-r26-title-aek-11` = 34 · the life remembers `gn-with:olympiacos-r26-title-aek-11` = crew
-
 #### The morning after · the title · age 34 · morning
 
 > **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
@@ -649,16 +616,16 @@
 
 > **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
 > *The morning after. The back page is pegged up on the kiosk: “Olympiacos 1–0 Crvena Zvezda”.*
-> **Thanasis:** Youssef El-Arabi! Did you see Youssef El-Arabi? I’ll be saying that name till I die.
+> **Thanasis:** What a night. Nobody on this street slept.
 
 - **Buy the paper and keep the back page** (needs 1 coins)
   - You fold it so the score is on the outside.
   - if he cannot: **Read it over somebody’s shoulder** — You read it twice over a stranger’s shoulder. He lets you. (You read the paper over a stranger’s shoulder.)
   - what stays: “The back page is yours: “Olympiacos 1–0 Crvena Zvezda”.” · -1 coins · keeps “The back page: “Olympiacos 1–0 Crvena Zvezda”” in the Box
 
-- **Sing “Youssef El-Arabi” down the street**
+- **Sing last night’s song down the street**
   - The street joins in by the second line.
-  - what stays: “You sang Youssef El-Arabi down the street. The street sang back.” · reputation +1
+  - what stays: “You sang it down the street. The street sang back.” · reputation +1
 
 - **Tell them where you were**
   - You tell it from home: the street knew before you did.
@@ -955,16 +922,16 @@
 
 > **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
 > *The morning after. The back page is pegged up on the kiosk: “Olympiacos 2–1 West Ham United”.*
-> **Thanasis:** Kostas Fortounis and Rodinei! I’ll be saying those names till I die.
+> **Thanasis:** What a night. Nobody on this street slept.
 
 - **Buy the paper and keep the back page** (needs 1 coins)
   - You fold it so the score is on the outside.
   - if he cannot: **Read it over somebody’s shoulder** — You read it twice over a stranger’s shoulder. He lets you. (You read the paper over a stranger’s shoulder.)
   - what stays: “The back page is yours: “Olympiacos 2–1 West Ham United”.” · -1 coins · keeps “The back page: “Olympiacos 2–1 West Ham United”” in the Box
 
-- **Sing “Kostas Fortounis” down the street**
+- **Sing last night’s song down the street**
   - The street joins in by the second line.
-  - what stays: “You sang Kostas Fortounis down the street. The street sang back.” · reputation +1
+  - what stays: “You sang it down the street. The street sang back.” · reputation +1
 
 - **Tell them where you were**
   - You tell it from home: the street knew before you did.
@@ -989,59 +956,59 @@
   - Some nights you keep for yourself.
   - what stays: “You kept that night to yourself.” · nothing material
 
-### 24 October 2024 · europe · Malmö FF 0–1 Olympiacos
+### 11 April 2024 · europe · Olympiacos beat Fenerbahce 3-2 at home in the Conference League quarter-final first leg
 
-- **Source:** 2024–25 UEFA Europa League league phase (Wikipedia, https://en.wikipedia.org/wiki/2024%E2%80%9325_UEFA_Europa_League_league_phase)
+- **Source:** Fenerbahce fall to Olympiacos 3-2 in Conference League quarters (Daily Sabah, https://www.dailysabah.com/sports/football/fenerbahce-fall-to-olympiacos-3-2-in-conference-league-quarters/amp)
 - **YouTube (the match):** no recorded link of this match.
-- **Our film about the club (not about this night):** https://www.youtube.com/watch?v=-ozy76t1ByM — “Three Goals Down at Home. Then They Won the Whole Thing.” (recorded in `scripts/football-stories/channel/olympiacos-2023-24/youtube.json`)
+- **Our film of this season (not of this night):** https://www.youtube.com/watch?v=-ozy76t1ByM — “Three Goals Down at Home. Then They Won the Whole Thing.” (recorded in `scripts/football-stories/channel/olympiacos-2023-24/youtube.json`)
 
 #### The build-up · a European night · age 47 · night
 
-> **HOOK (countdown):** *Days to go: five. Four. Three. Nobody sleeps properly any more…*
-> *All week the street talks about one thing: a European night against Malmö FF.*
+> **HOOK (countdown):** *Seven days to go. Six. Five. Four. Three…*
+> *All week the street talks about one thing: a European night against Fenerbahçe.*
 > *Nobody to ring. It doesn’t matter. A night like this, you go anyway.*
-> *24 October 2024. The kind of night people talk about for years.*
+> *11 April 2024. The kind of night people talk about for years.*
 
 - **Pay in, and take one photo of the night** — mini-game: `one-exposure` (needs 3 coins)
   - Your door. Then the corner, scarves already out. Then the kiosk, the paper under your arm. Then the gate, the steps, the stand.
   - One frame left on the roll. You wait for the moment.
   - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for a European night.” · the life remembers `gn-watch` = olympiacos-oly-2024-10-24-malmo · the life remembers `gn-day:olympiacos-oly-2024-10-24-malmo` = 1:1 · the life remembers `gn-age:olympiacos-oly-2024-10-24-malmo` = 47 · the life remembers `gn-with:olympiacos-oly-2024-10-24-malmo` = alone · the life remembers `gn-in:olympiacos-oly-2024-10-24-malmo` = one-exposure · -3 coins · keeps “Your ticket stub: Malmö FF 0–1 Olympiacos” in the Box
+  - what stays: “In for a European night.” · the life remembers `gn-watch` = olympiacos-r26-ecl-fener-1 · the life remembers `gn-day:olympiacos-r26-ecl-fener-1` = 1:1 · the life remembers `gn-age:olympiacos-r26-ecl-fener-1` = 47 · the life remembers `gn-with:olympiacos-r26-ecl-fener-1` = alone · the life remembers `gn-in:olympiacos-r26-ecl-fener-1` = one-exposure · -3 coins · keeps “Your ticket stub: Olympiacos beat Fenerbahce 3-2 at home in the Conference League quarter-final first leg” in the Box
 
 - **Run for the last bus** — mini-game: `last-bus` (needs 1 coins)
   - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = olympiacos-oly-2024-10-24-malmo · the life remembers `gn-day:olympiacos-oly-2024-10-24-malmo` = 1:1 · the life remembers `gn-age:olympiacos-oly-2024-10-24-malmo` = 47 · the life remembers `gn-with:olympiacos-oly-2024-10-24-malmo` = alone · -1 coins
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = olympiacos-r26-ecl-fener-1 · the life remembers `gn-day:olympiacos-r26-ecl-fener-1` = 1:1 · the life remembers `gn-age:olympiacos-r26-ecl-fener-1` = 47 · the life remembers `gn-with:olympiacos-r26-ecl-fener-1` = alone · -1 coins
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
   - The dial between two stations until the voice comes clear.
   - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
-  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = olympiacos-oly-2024-10-24-malmo · the life remembers `gn-day:olympiacos-oly-2024-10-24-malmo` = 1:1 · the life remembers `gn-age:olympiacos-oly-2024-10-24-malmo` = 47 · the life remembers `gn-with:olympiacos-oly-2024-10-24-malmo` = alone
+  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = olympiacos-r26-ecl-fener-1 · the life remembers `gn-day:olympiacos-r26-ecl-fener-1` = 1:1 · the life remembers `gn-age:olympiacos-r26-ecl-fener-1` = 47 · the life remembers `gn-with:olympiacos-r26-ecl-fener-1` = alone
 
 - **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
   - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
   - A hundred others without tickets, reading the game off the roar.
   - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
-  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = olympiacos-oly-2024-10-24-malmo · the life remembers `gn-day:olympiacos-oly-2024-10-24-malmo` = 1:1 · the life remembers `gn-age:olympiacos-oly-2024-10-24-malmo` = 47 · the life remembers `gn-with:olympiacos-oly-2024-10-24-malmo` = alone
+  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = olympiacos-r26-ecl-fener-1 · the life remembers `gn-day:olympiacos-r26-ecl-fener-1` = 1:1 · the life remembers `gn-age:olympiacos-r26-ecl-fener-1` = 47 · the life remembers `gn-with:olympiacos-r26-ecl-fener-1` = alone
 
 #### The morning after · a European night · age 47 · morning
 
-> **HOOK (paper):** *One night, a whole back page. Somewhere in it, a line that is yours.*
-> *The morning after. The back page is pegged up on the kiosk: “Malmö FF 0–1 Olympiacos”.*
-> **Thanasis:** Ayoub El Kaabi! Did you see Ayoub El Kaabi? I’ll be saying that name till I die.
+> **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
+> *The morning after. The back page is pegged up on the kiosk: “Olympiacos beat Fenerbahce 3-2 at home in the Conference League quarter-final first leg”.*
+> **Thanasis:** Kostas Fortounis, Stevan Jovetic and Chiquinho! I’ll be saying those names till I die.
 
 - **Buy the paper and keep the back page** (needs 1 coins)
   - You fold it so the score is on the outside.
   - if he cannot: **Read it over somebody’s shoulder** — You read it twice over a stranger’s shoulder. He lets you. (You read the paper over a stranger’s shoulder.)
-  - what stays: “The back page is yours: “Malmö FF 0–1 Olympiacos”.” · -1 coins · keeps “The back page: “Malmö FF 0–1 Olympiacos”” in the Box
+  - what stays: “The back page is yours: “Olympiacos beat Fenerbahce 3-2 at home in the Conference League quarter-final first leg”.” · -1 coins · keeps “The back page: “Olympiacos beat Fenerbahce 3-2 at home in the Conference League quarter-final first leg”” in the Box
 
-- **Sing “Ayoub El Kaabi” down the street**
+- **Sing “Kostas Fortounis” down the street**
   - The street joins in by the second line.
-  - what stays: “You sang Ayoub El Kaabi down the street. The street sang back.” · reputation +1
+  - what stays: “You sang Kostas Fortounis down the street. The street sang back.” · reputation +1
 
 - **Tell them where you were**
   - You tell it from home: the street knew before you did.
@@ -1049,8 +1016,8 @@
 
 #### Where were you that night? · age 57 · memory
 
-> **HOOK (die-hard):** *Everybody remembers that night. Far fewer remember where they stood.*
-> *Years later, somebody brings it up, the way people do: 24 October 2024, “Malmö FF 0–1 Olympiacos”.*
+> **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
+> *Years later, somebody brings it up, the way people do: 11 April 2024, “Olympiacos beat Fenerbahce 3-2 at home in the Conference League quarter-final first leg”.*
 > **Stelios:** Where were you that night?
 
 - **Tell it as it was**
@@ -15123,6 +15090,23 @@ Every remaining English line the story prints on this club, by family, with its 
 ### `story.bridge`
 
 - `story.bridge`: “Same street. A little taller.”
+
+### `story.canon`
+
+- `story.canon.cb.broom`: “The hall’s floor knows your broom by now.”
+- `story.canon.cb.bus`: “Last cup, you were on the 18:30 with a banner on your knees.”
+- `story.canon.cb.dads-set`: “Dad watched basketball once, for you. He hasn’t mentioned it. He hasn’t forgotten.”
+- `story.canon.cb.his-hand`: “Four days ago he held on past the whistle. He hasn’t really let go.”
+- `story.canon.cb.note`: “Efi still has your signed note. Folded in four, in her coat.”
+- `story.canon.cb.ofir`: “Ofir still asks what your face looked like that night.”
+- `story.canon.cb.radio`: “Last final, a small radio far away. This one you’ll see.”
+- `story.canon.cb.second-half`: “Last cup you came in at the second half. Not this time.”
+- `story.canon.cb.steps`: “Four days ago you waved from the steps. He saw.”
+- `story.canon.cb.walked-ahead`: “Last final you walked in ahead of him. He remembers.”
+- `story.canon.cb.wall`: “Last time there was a wall between you and the noise.”
+- `story.canon.gates.both`: “Gate 7, Gate 5, and back again. You know both doors now, and who waits at each.”
+- `story.canon.gates.five`: “Gate 5, every time now. Dad waited at the other end anyway.”
+- `story.canon.gates.seven`: “Gate 7, every time. Dad has stopped saying it; he just walks.”
 
 ### `story.card`
 

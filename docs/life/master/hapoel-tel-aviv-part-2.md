@@ -1,5 +1,215 @@
 # LIFE — THE MASTER SCRIPT · Hapoel Tel Aviv · part 2
 
+### Age 39–41 (2017) · I’ve heard that sentence before `w-p06`
+
+*THE WORKER conversation · with Dad · Home · played once; a person offers at most one a week · THE WORKER’s own canon, this club only*
+
+*Source: the-worker:lib/life/content/screenplay/scenes.json#P06, the-worker:docs/life/SCREENPLAY-2000-2026.md#P06*
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). One of THE WORKER’s conversations.
+- **Who wants what:** Dad gives it: “What do you want to do now?”
+- **What changes:** Your choice. It stays with this life.
+- **Playable action:** He chooses: Keep coming, but choose a responsibility I can carry / Stay an occasional fan and watch with you sometimes / Take a break and decide later whether to come back
+- **Establishing shot:** Wide on Home (on Shalom Aleichem), the gold hour, 18:10, 2017. Slate: on Shalom Aleichem · the gold hour · 18:10 · 2017.
+- **Blocking:** Dad at Home; he comes in from the street side; nobody walks him there.
+- **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Dad and him, a two-shot at the hook. Close: on the turning point (“Yes. But today I’m asking you.”). Hold on Dad after each choice: the reply is the payoff, the face before the words.
+- **Important prop:** none in his hands: the faces carry it
+- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
+- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
+- **Outcome reaction:** Keep coming, but choose a responsibility I can carry → Dad: “Then let’s check when the next game is.” · Stay an occasional fan and watch with you sometimes → Dad: “Then sometimes.” · Take a break and decide later whether to come back → Dad: “What should I pass on to you meanwhile?”
+- **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
+- **Contract (§4):** hook “What do you want to do now?” · need: Dad asks it · collision “Yes. But today I’m asking you.” · approaches: 3 answers · play: the conversation · complication: Keep coming, but choose a responsibility I can carry / Stay an occasional fan and watch with you sometimes / Take a break and decide later whether to come back · payoff “Then let’s check when the next game is.” · aftermath: Your choice. It stays with this life.
+
+**The scene, word for word**
+
+> **HOOK (two-ways):** *By tonight one of these will be true: “Your choice. It stays with this life.” Or: “Your choice. It stays with this life.”*
+
+> **Dad:** “What do you want to do now?”
+> **Pogi:** “Don’t know.”
+> **Dad:** “That’s allowed.”
+> **Pogi:** “You’ve been through this.”
+> **Dad:** “Yes. But today I’m asking you.”
+
+**What he can do (3 choices; walking away is always open and loses nothing)**
+
+- **Keep coming, but choose a responsibility I can carry** `1`
+  > **Dad:** “Then let’s check when the next game is.”
+  > **Pogi:** “And we won’t take the whole Saturday on ourselves.”
+  - **What stays:** “Your choice. It stays with this life.”
+  - **Effects:** the life remembers `w:football_priority` = central · the life remembers `w:distance_start` = None
+
+- **Stay an occasional fan and watch with you sometimes** `2`
+  > **Dad:** “Then sometimes.”
+  > **Pogi:** “You’re not angry?”
+  > **Dad:** “I’m asking if you’re coming to eat.”
+  - **What stays:** “Your choice. It stays with this life.”
+  - **Effects:** the life remembers `w:football_priority` = peripheral · the life remembers `w:armchair_active`
+
+- **Take a break and decide later whether to come back** `3`
+  > **Dad:** “What should I pass on to you meanwhile?”
+  > **Pogi:** “Only if something happens you want to talk about.”
+  > **Dad:** “And about you, can I ring?”
+  - **What stays:** “Your choice. It stays with this life.”
+  - **Effects:** the life remembers `w:distance_start` = 2017 · the life remembers `w:football_priority` = peripheral
+
+---
+
+## Age 40 · 2018
+
+*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”.*
+
+### Age 40 (2018) · The place that was not kept `f23-not-kept`
+
+*Shared chapter · Adult · given by Ofir at The corner · any day · 14:00 (midday)*
+
+**Open when:** after “What is left now”.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); patience. A shared chapter of every life.
+- **Who wants what:** Ofir gives it: “He’s not coming today. His place is empty.”
+- **What changes:** the life remembers `script:F23:done` · the life remembers `script:F23:his-place` = held (when the life remembers `script:F23:place` = elsewhere) · the life remembers `script:F23:his-place` = passed-on (when the life remembers `script:F23:place` = invited) · The little one +1 (bond)
+- **Playable action:** He plays “The banner”: Lift on “up”. Before it: reach The corner.
+- **Establishing shot:** Wide on The corner (on Geula), midday, 14:00, 2018. Slate: on Geula · midday · 14:00 · 2018.
+- **Blocking:** Ofir at The corner; he comes in from the street side and moves by his own steps; nobody walks him there.
+- **Camera plan:** Wide: The corner (on Geula) at 14:00. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“A child asks to stand in the empty place.”). During “The banner” the camera does not move: precision input.
+- **Important prop:** none in his hands: the faces carry it
+- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
+- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
+- **Outcome reaction:** Tell one memory of it → no line: the aftermath card says it · Invite them to stand there → no line: the aftermath card says it · Choose another place today → no line: the aftermath card says it
+- **Handoff back to gameplay:** Control returns in the street at The corner; the next person with something for him is marked.
+- **Contract (§4):** hook “He’s not coming today. His place is empty.” · need: Ofir asks it · collision “A child asks to stand in the empty place.” · approaches: 1 step in the first way · play: The banner: Lift on “up” · complication: Tell one memory of it / Invite them to stand there / Choose another place today · payoff the aftermath card · aftermath: the life remembers `script:F23:done` · the life remembers `script:F23:his-place` = held (when the life remembers `script:F23:place` = elsewhere) · the life remembers `script:F23:his-place` = passed-on (when the life remembers `script:F23:place` = invited) · The little one +1 (bond)
+
+**The offer**
+
+> **Ofir:** “He’s not coming today. His place is empty.”
+
+- If he comes back while it is open — Ofir: “The corner. His place.”
+- When it is done — Ofir: “It stays where it belongs.”
+
+**How he does it (3 ways; the ones with no condition are always open)**
+
+1. **Message him, if you can** `call`
+   1. Go to The corner (on Geula) — objective: “To the corner”
+      - **Mini-game opens here:** “The banner” (`banner-crew`) — Lift on “up”. How: Swipe up when the light peaks. Then drag against the wind. Scene: A banner on three poles in the wind.
+   - **What this way changes:** the life remembers `script:F23:absent` = reached
+
+2. **Be with those who came** `here`
+   1. Talk to Ofir (The corner): Ofir: “We’re here. That counts.”
+   2. Go to The corner (on Geula) — objective: “To the corner”
+      - **Mini-game opens here:** “The route” (`four-journeys`) — Reach every stop in time. How: Draw the way through every stop before the clock runs out. A bus across your line cuts it. Scene: A map with stops and a clock.
+   - **What this way changes:** the life remembers `script:F23:absent` = company · Ofir +2 (bond)
+
+3. **Go on alone** `alone`
+   1. Go to The corner (on Geula) — objective: “To the corner”
+   2. Talk to Rafi (Kiosk corner): Rafi: “On your own? Look along the crowd. Someone came.”
+      - **Mini-game on this line:** “The crowd” (`find-my-people`) — Find him. How: Drag across the crowd. Tap him when you see his scarf.
+   - **What this way changes:** the life remembers `script:F23:absent` = alone
+
+**The turn (told as it happens, after his first step)**
+
+> “A child asks to stand in the empty place.”
+
+- **Tell one memory of it** `tell` → the life remembers `script:F23:place` = told · The little one +2 (bond)
+- **Invite them to stand there** `invite` → the life remembers `script:F23:place` = invited · The little one +3 (bond) · Ofir -1 (bond)
+- **Choose another place today** `elsewhere` → the life remembers `script:F23:place` = elsewhere · The little one +1 (bond) · Ofir +1 (bond)
+
+**The last word (on the last step, asked by Rachel)**
+
+> “At home, Mum, and the thing on the shelf that was his.”
+
+- **Leave it exactly where it is** `leave` → the life remembers `script:F23:thing` = left · the life remembers `script:F23:kept` = in-place
+- **Move it where you’ll see it** `move` → the life remembers `script:F23:thing` = moved · the life remembers `script:F23:kept` = near · Rachel +1 (bond)
+- **Set it aside to give back** `return` → the life remembers `script:F23:thing` = offered · promise “give it back”: made · Rachel +2 (bond)
+
+**The one last step every way ends on:** Talk to Ofir (The corner): Ofir: “He’d have wanted you here. That’s all.”
+
+**Aftermath**
+
+> Something that stayed where it was, with the person it belonged to.
+
+- **What is true afterwards, whatever he chose:** the life remembers `script:F23:done` · the life remembers `script:F23:his-place` = held (when the life remembers `script:F23:place` = elsewhere) · the life remembers `script:F23:his-place` = passed-on (when the life remembers `script:F23:place` = invited) · The little one +1 (bond)
+
+**Every other line of this scene (variants the life chooses by what it remembers)**
+
+- `story.m.f23-not-kept.offer.signed`: “Your name’s still in the window. They’ll look for you at the corner. He’s not coming today.”
+- `story.s.f23-not-kept.call`: “Send it. He’ll read it later.”
+
+### Age 40 (2018) · The Empty Seat `the-empty-seat`
+
+*Chapter · Adult · given by Dad at The ground · matchday · 16:50 (afternoon) · quiet: he may let it go at no cost*
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); grief, kept quiet and never forced; the build toward kick-off. A chapter of the spine.
+- **Who wants what:** Dad gives it: “The steps have beaten me. I’ll listen from my chair. My seat is yours to fill, or to lea…”
+- **What changes:** the life remembers `story:dad-steps` · keeps “The number off the seat beside you” in the Box
+- **Playable action:** He plays “One thing to give”: Choose one thing to give. Before it: reach Home → reach The ground.
+- **Establishing shot:** Wide on The ground (Bloomfield Stadium on Sheerit Israel), afternoon, 16:50, 2018. Slate: Bloomfield Stadium on Sheerit Israel · afternoon · 16:50 · 2018.
+- **Blocking:** Dad at The ground; he comes in from the street side and moves by his own steps; nobody walks him there.
+- **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 16:50, the street walking toward the ground. Medium: Dad and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The seat beside you. His scarf in your hand. At home, he has the radi…”). During “One thing to give” the camera does not move: precision input.
+- **Important prop:** The number off the seat beside you · scarf
+- **Lighting:** afternoon (16:50): the sun 22° up in the north-west; nothing lit yet: daylight only; exposure 1.12.
+- **Sound:** the street’s air (amb-street-day, 22%); the crowd bed full at the gate (30%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** The offer at Dad (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
+- **Outcome reaction:** Lay the scarf on it → no line: the aftermath card says it · Give the seat to somebody → no line: the aftermath card says it
+- **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
+- **Contract (§4):** hook “The steps have beaten me. I’ll listen from my chair. My seat is yours to fill, or to lea…” · need: Dad asks it · collision “The seat beside you. His scarf in your hand. At home, he has the radio on.” · approaches: 2 steps in the first way · play: One thing to give: Choose one thing to give · complication: Lay the scarf on it / Give the seat to somebody · payoff the aftermath card · aftermath: the life remembers `story:dad-steps` · keeps “The number off the seat beside you” in the Box
+
+**The offer**
+
+> **Dad:** “The steps have beaten me. I’ll listen from my chair. My seat is yours to fill, or to leave.”
+
+- If he comes back while it is open — Dad: “The seat. Who sits there today?”
+- When it is done — Dad: “You went for both of us. Now tell me.”
+
+**How he does it (3 ways; the ones with no condition are always open)**
+
+1. **Leave his seat empty** `leave-it-empty`
+   1. Go to Home (on Shalom Aleichem) — objective: “Back to the front door”
+      - **Mini-game opens here:** “One thing to give” (`keepsake-give`) — Choose one thing to give. How: Drag one thing into their hands and hold it there until it’s theirs. Scene: A shelf with a shirt, a scarf and a badge. Two open hands below..
+   2. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
+   - **What this way changes:** the life remembers `story:seat-beside` = empty
+
+2. **The little one sits there now** `the-little-one`
+   1. Talk to Batya (Home): Batya: “Let the little one sit there. Seats like that should be warm.”
+   2. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
+      - **Mini-game opens here:** “One thing to give” (`keepsake-give`) — Choose one thing to give. How: Drag one thing into their hands and hold it there until it’s theirs. Scene: A shelf with a shirt, a scarf and a badge. Two open hands below..
+   - **What this way changes:** the life remembers `story:seat-beside` = child · The little one +2 (bond)
+
+3. **Take his scarf off the hook** `his-scarf`
+   1. Fetch scarf at Home — objective: “Fetch your scarf”
+      - **Mini-game opens here:** “One thing to give” (`keepsake-give`) — Choose one thing to give. How: Drag one thing into their hands and hold it there until it’s theirs. Scene: A shelf with a shirt, a scarf and a badge. Two open hands below..
+   2. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
+   - **What this way changes:** the life remembers `story:seat-beside` = scarf · Dad +1 (bond)
+
+**The turn (told as it happens, after his first step)**
+
+> “The seat beside you. His scarf in your hand. At home, he has the radio on.”
+
+- **Lay the scarf on it** `scarf-on-it` → Dad +1 (bond)
+- **Give the seat to somebody** `give-it` → Batya +1 (bond) · reputation +1
+
+**The one last step every way ends on:** Talk to Dad (Home): Dad: “Well? From the start. Slowly. Who sat in my seat?”
+
+**Aftermath**
+
+> Home. He is in his chair by the radio, where you first heard any of this, and he wants every minute.
+
+- **What is true afterwards, whatever he chose:** the life remembers `story:dad-steps` · keeps “The number off the seat beside you” in the Box
+
+**Every other line of this scene (variants the life chooses by what it remembers)**
+
+- `story.gold.the-empty-seat.give-it`: “The man you gave Dad’s seat to waves from three rows down. He kept it.”
+- `story.gold.the-empty-seat.scarf-on-it`: “The scarf you laid on his seat is round your neck today, to show Ofir where we stand.”
+- `story.m.the-empty-seat.skip`: “Stay in and listen with him.”
+- `story.m.the-empty-seat.skipped`: “You stay in. Two chairs, one radio, his scarf on the hook.”
+- `story.mum.the-empty-seat`: “Mum, at the door, his coat still on its hook: “Go on. He’ll listen with me.””
+
 ### Age 40 (2018) · His step, her door `m20-barrys-step`
 
 *Small job · Adult · given by Batya at The ground · matchday · 16:50 (afternoon)*
@@ -7913,6 +8123,23 @@ Every remaining English line the story prints on this club, by family, with its 
 ### `story.bridge`
 
 - `story.bridge`: “Same street. A little taller.”
+
+### `story.canon`
+
+- `story.canon.cb.broom`: “The hall’s floor knows your broom by now.”
+- `story.canon.cb.bus`: “Last cup, you were on the 18:30 with a banner on your knees.”
+- `story.canon.cb.dads-set`: “Dad watched basketball once, for you. He hasn’t mentioned it. He hasn’t forgotten.”
+- `story.canon.cb.his-hand`: “Four days ago he held on past the whistle. He hasn’t really let go.”
+- `story.canon.cb.note`: “Efi still has your signed note. Folded in four, in her coat.”
+- `story.canon.cb.ofir`: “Ofir still asks what your face looked like that night.”
+- `story.canon.cb.radio`: “Last final, a small radio far away. This one you’ll see.”
+- `story.canon.cb.second-half`: “Last cup you came in at the second half. Not this time.”
+- `story.canon.cb.steps`: “Four days ago you waved from the steps. He saw.”
+- `story.canon.cb.walked-ahead`: “Last final you walked in ahead of him. He remembers.”
+- `story.canon.cb.wall`: “Last time there was a wall between you and the noise.”
+- `story.canon.gates.both`: “Gate 7, Gate 5, and back again. You know both doors now, and who waits at each.”
+- `story.canon.gates.five`: “Gate 5, every time now. Dad waited at the other end anyway.”
+- `story.canon.gates.seven`: “Gate 7, every time. Dad has stopped saying it; he just walks.”
 
 ### `story.card`
 

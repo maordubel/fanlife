@@ -43,6 +43,14 @@ export const CHAPTER_ACTS: Readonly<Record<string, ActId | Readonly<Record<strin
   'drive-the-test': 'four-journeys', 'drive-the-retest': 'pocket-check', 'drive-own-car': 'coin-count',
   // GOLD EXTRA: Amit's arts page (teen.ts)
   'the-arts-page': {'read-it': 'who-was-there', 'print-room': 'print-room', 'sign-it': 'programme-hunt'},
+  // the Hapoel canon stations (rule life-playable-screenplay; owner, 20.12.2026: story → mission → its own game → the football):
+  // each way plays the moment it is (the note shown at the hall door, the till counted, the 18:30 run, Dad's pace through
+  // Gate 7, the drum behind the goal at Gate 5, the radio far away). The pilots keep what they have.
+  'hta-another-home': {'the-note': 'ticket-desk', broom: 'crate-shift', 'the-door': 'terrace-echo'},
+  'hta-cup-stall': {'hand-it-over': 'last-bus', 'close-it': 'coin-count', 'tv-with-dad': 'spot-the-shirt'},
+  'hta-sixteen-years': {'stand-with-him': 'four-sightlines', early: 'ticket-desk', 'dads-car': 'dads-pace', elsewhere: 'radio-dial'},
+  'hta-four-days': {crowd: 'find-my-people', 'the-steps': 'terrace-echo'},
+  'hta-the-double': {'gate-7': 'dads-pace', 'gate-5': 'drum-tempo'},
   'move-out': 'pocket-check', 'move-up-square': 'drawer-pull', 'move-up-across': 'drawer-pull', 'move-down': 'coin-count',
 }
 /**
