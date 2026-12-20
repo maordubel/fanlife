@@ -134,7 +134,7 @@ describe('Gate 7 fires once', () => {
   it('one street-gate trigger, and it feeds the per-night route lock', () => {
     const host = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8')
     expect(host.match(/atStreetGate\(/g)?.length).toBe(1)
-    expect(host).not.toMatch(/enterByGate|gateCutAt|streetGates/)
+    expect(host).not.toMatch(/enterByGate|streetGates|otherGate/)
     // the trigger keeps every guard #876 gave it: playing, no film, not on the bus or driving, the ground open, once a night
     const trig = host.slice(host.indexOf('if (extraGate && scr'), host.indexOf('enterRoute(extraGate.stand, night)') + 40)
     for (const g of ["scr === 'playing'", '!filmRef.current', '!busRef.current', '!carRef.current?.driving', '!groundShut()', '!gateNights.current.has(night)', 'sim.t - gateCutAt.current > 5', 'atStreetGate(extraGate', 'gateNights.current.add(night)']) expect(trig).toContain(g)
