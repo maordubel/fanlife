@@ -14,6 +14,7 @@ import type {Mission, StoryStep} from './types'
 import type {ActId} from './script/types'
 import {CHALLENGES} from './challenge/table'
 import {actAfterSay} from './script'
+import {byOf, giverById} from './givers'
 import {actFits, actStage, placeOfAct, placeSet, type ActStage} from '../acts/stage'
 
 export type WayAct = {act: ActId; /** the index in the way's steps after which it opens */ at: number; v?: string}
@@ -35,9 +36,21 @@ export const CHAPTER_ACTS: Readonly<Record<string, ActId | Readonly<Record<strin
   'the-empty-seat': 'keepsake-give', 'dads-cupboard': {'his-shirts': 'shirt-memory', 'his-stubs': 'drawer-pull', 'his-night': 'drawer-pull'}, 'the-bucket': 'coin-count', 'nobody-went-home': 'encore-beat',
   'no-reserved-place': 'find-my-people', 'handed-on': 'keepsake-give', 'the-key': 'three-yeses', 'who-holds-the-tickets': 'ticket-desk',
   'the-way-home': 'dads-pace',
-  // growing up (grownup.ts): until the car is driven on the street's own roads (lib/life/hood/drive), each lesson plays a route
-  'drive-car-park': 'four-journeys', 'drive-the-street': 'four-journeys', 'drive-the-lights': 'platform-run', 'drive-the-theory': 'ticket-desk',
-  'drive-the-test': 'four-journeys', 'drive-the-retest': 'four-journeys', 'drive-own-car': 'coin-count',
+  // growing up (grownup.ts): until the car is driven on the street's own roads (lib/life/hood/drive), each lesson plays its own
+  // game (owner, 19.12.2026, ledger question 6): the cockpit drill in the empty car park, Dad's pace on the street, the lights'
+  // timing, the theory at the desk, the routes of the test, and the four mirrors that failed him, on the retest
+  'drive-car-park': 'pocket-check', 'drive-the-street': 'dads-pace', 'drive-the-lights': 'platform-run', 'drive-the-theory': 'ticket-desk',
+  'drive-the-test': 'four-journeys', 'drive-the-retest': 'pocket-check', 'drive-own-car': 'coin-count',
+  // GOLD EXTRA: Amit's arts page (teen.ts)
+  'the-arts-page': {'read-it': 'who-was-there', 'print-room': 'print-room', 'sign-it': 'programme-hunt'},
+  // the Hapoel canon stations (rule life-playable-screenplay; owner, 20.12.2026: story → mission → its own game → the football):
+  // each way plays the moment it is (the note shown at the hall door, the till counted, the 18:30 run, Dad's pace through
+  // Gate 7, the drum behind the goal at Gate 5, the radio far away). The pilots keep what they have.
+  'hta-another-home': {'the-note': 'ticket-desk', broom: 'crate-shift', 'the-door': 'terrace-echo'},
+  'hta-cup-stall': {'hand-it-over': 'last-bus', 'close-it': 'coin-count', 'tv-with-dad': 'spot-the-shirt'},
+  'hta-sixteen-years': {'stand-with-him': 'four-sightlines', early: 'ticket-desk', 'dads-car': 'dads-pace', elsewhere: 'radio-dial'},
+  'hta-four-days': {crowd: 'find-my-people', 'the-steps': 'terrace-echo'},
+  'hta-the-double': {'gate-7': 'dads-pace', 'gate-5': 'drum-tempo'},
   'move-out': 'pocket-check', 'move-up-square': 'drawer-pull', 'move-up-across': 'drawer-pull', 'move-down': 'coin-count',
 }
 /**
@@ -83,12 +96,18 @@ const stepPlace = (m: Pick<Mission, 'place'>, s: StoryStep): string => (s.do ===
 
 /**
  * The game a way plays, and after which of its steps it opens (null: the way plays already, or has no steps).
+ * A word with the one who asks plays a game of HIS world (owner, 19.12.2026: "every character in the mini-games too":
+ * Amit the fanzine, the ultras the banner and the drum, Efi the hall; `givers.ts → acts`).
  * The game is played where it is true (`acts/stage.ts → actFits`, owner 19.12.2026: "the right background, the right
- * room"): a chapter's own game opens at the first step whose place fits it (four sightlines on the terrace, not at home
- * where the sandwiches are packed); a way's game is the first of its candidates that fits the step's place. When none
- * fits, the way keeps what it had (a game is never lost for want of a room).
+ * room"): a chapter's own game opens at the first step whose place fits it; a way's game is the first of its candidates
+ * that fits the step's place. When none fits, the way keeps what it had (a game is never lost for want of a room).
  */
 export function wayAct(m: Pick<Mission, 'id' | 'approaches' | 'giver' | 'place'>, approachId: string): WayAct | null {
+  return wayActBy(m, approachId, byOf(m))
+}
+/** the same, as the body that carries it would play it (the asker's map is generated from this: no loop) */
+export const bodyWayAct = (m: Pick<Mission, 'id' | 'approaches' | 'giver' | 'place'>, approachId: string): WayAct | null => wayActBy(m, approachId, m.giver)
+function wayActBy(m: Pick<Mission, 'id' | 'approaches' | 'giver' | 'place'>, approachId: string, by: string): WayAct | null {
   const a = m.approaches.find(x => x.id === approachId)
   if (!a || !a.steps.length || alreadyPlays(m, a)) return null
   const steps = a.steps
@@ -108,9 +127,19 @@ export function wayAct(m: Pick<Mission, 'id' | 'approaches' | 'giver' | 'place'>
     return {act, at: fitOf(act, at), ...(v ? {v} : {})}
   }
   const key = `${m.id}/${approachId}`
-  const list = step.do === 'collect' ? BY_ITEM[step.item] : step.do === 'reach' ? BY_PLACE[step.at] : BY_WHO[step.who] ?? BY_WHO[m.giver]
+  // a cast person who asks plays his own game on the first way that plays (every mission he asks carries one of his
+  // games); on the other ways, a word with the body that carries it is a word with him
+  const g = by !== m.giver ? giverById(by) : null
+  const firstWay = m.approaches.find(x => x.steps.length && !alreadyPlays(m, x))?.id === approachId
+  const asker = g && ((g.kind === 'cast' && firstWay) || (step.do === 'talk' && step.who === m.giver)) ? g.acts : undefined
+  const plain = step.do === 'collect' ? BY_ITEM[step.item] : step.do === 'reach' ? BY_PLACE[step.at] : BY_WHO[step.who] ?? BY_WHO[m.giver]
+  const fitsIn = (l: readonly ActId[], i: number) => l.filter(x => actFits(x, placeSet(stepPlace(m, steps[i]!))))
+  // the asker's own game, when one of his games is true somewhere on this way; else the way's own list (Amit's print room
+  // never opens on a school step: the school step plays what a school step plays)
+  const askerFits = !!asker?.length && steps.some((_, i) => fitsIn(asker, i).length > 0)
+  const list = askerFits ? asker : plain ?? asker
   if (!list?.length) return null
-  const fitsAt = (i: number) => list.filter(x => actFits(x, placeSet(stepPlace(m, steps[i]!))))
+  const fitsAt = (i: number) => fitsIn(list, i)
   // none of its games is true where the thing is fetched: it opens at the next step where one is (the tape goes on at home)
   const where = fitsAt(at).length ? at : order.find(i => fitsAt(i).length) ?? at, fits = fitsAt(where)
   return {act: pickOf(fits.length ? fits : list, key), at: where}

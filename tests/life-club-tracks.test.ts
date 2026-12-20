@@ -64,16 +64,15 @@ describe('the eleven club tracks', () => {
         const n = r!.night
         if (!n) continue
         expect(n.on.slice(0, 4), id).toBe(String(s.year))
-        if ('book' in n.src) { expect(n.src.book, id).toMatch(/^https:\/\//); continue }
-        if (n.src.id) {
+        if (n.matchId) {
           // a row of the club's match master, by id: the day and the score as recorded (home side first)
-          const mm = JSON.parse(readFileSync(n.src.archive, 'utf8')) as {matches: {matchId: string; playedOn: {value: string}; score: {home: number; away: number}}[]}
-          const row = mm.matches.find(x => x.matchId === (n.src as {id: string}).id)
-          expect(row, `${id} ${n.src.id}`).toBeTruthy()
+          const mm = JSON.parse(readFileSync('content/generated/match-master.json', 'utf8')) as {matches: {matchId: string; playedOn: {value: string}; score: {home: number; away: number}}[]}
+          const row = mm.matches.find(x => x.matchId === n.matchId)
+          expect(row, `${id} ${n.matchId}`).toBeTruthy()
           expect(row!.playedOn.value, id).toBe(n.on)
           expect([row!.score.home, row!.score.away], id).toEqual(n.score)
-          continue
         }
+        if ('book' in n.src) { expect(n.src.book, id).toMatch(/^https:\/\//); continue }
         const file = JSON.parse(readFileSync(n.src.archive, 'utf8')) as {matches?: {value?: {on?: string; name?: string; score?: string}}[]; archive?: {value?: {on?: string; name?: string; score?: string}}[]}
         const rows = [...(file.matches ?? []), ...(file.archive ?? [])].map(w => w.value ?? {}).filter(v => v.on === n.on)
         const score = `${n.score[0]}-${n.score[1]}`

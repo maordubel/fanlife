@@ -12,6 +12,7 @@ import {TRACKS, stationId} from '@/lib/life/hood/story/tracks'
 import {STORY_WORDS} from '@/lib/life/hood/story/words'
 import {missionById} from '@/lib/life/hood/story/director'
 import {failOf} from '@/lib/life/hood/story/miss'
+import {wayAct} from '@/lib/life/hood/story/way-acts'
 
 type Row = {matchId: string; playedOn: {value: string}; sport: string; home: string; away: string; score: {home: number; away: number}; venue?: string | null; scorers?: {nameHe: string; minute: number | null; playerId?: string}[]}
 const MM = JSON.parse(readFileSync('content/generated/match-master.json', 'utf8')) as {matches: Row[]}
@@ -51,7 +52,7 @@ describe('the canon fixtures are the archive’s, and only the archive’s', () 
       const fx = card!.fixtures.find(f => f.on === rec.night!.on)
       expect(fx, mission).toBeTruthy()
       expect(rec.night.score).toEqual(fx!.score)
-      if ('archive' in rec.night.src) expect(rec.night.src.id).toBe(fx!.id)
+      expect(rec.night.matchId, mission).toBe(fx!.id)
       for (const s of rec.night.scorers ?? []) expect(fx!.scorers.map(y => y.name)).toContain(s.name)
     }
     // the Double: both scorers come through to the live match
@@ -97,6 +98,15 @@ describe('the routes are played, each its own way', () => {
         expect(card!.routes, `${m}/${w}`).toContain(r.route)
         if (r.gate) expect(card!.gates, `${m}/${w}`).toContain(r.gate)
       }
+    }
+  })
+  it('the pace: every way is a beat, its own game, then the football (two steps at most, a game on every way, none twice in a station)', () => {
+    for (const m of Object.keys(CANON_ROUTES)) {
+      const mission = missionById(m)!
+      for (const a of mission.approaches) expect(a.steps.length, `${m}/${a.id}`).toBeLessThanOrEqual(2)
+      const acts = mission.approaches.map(a => wayAct(mission, a.id)?.act)
+      for (const [i, x] of acts.entries()) expect(x, `${m}/${mission.approaches[i]!.id}`).toBeTruthy()
+      expect(new Set(acts).size, m).toBe(acts.length)
     }
   })
   it('the Double goes in by Gate 7 or Gate 5, named on screen', () => {

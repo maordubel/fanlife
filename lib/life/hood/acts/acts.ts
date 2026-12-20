@@ -36,8 +36,8 @@ export type ActResult = {grade: ActGrade; flags: Record<string, string | number 
 export const seeded = (seed: number) => { let r = (seed >>> 0) || 1; return () => { r = (Math.imul(r, 1103515245) + 12345) >>> 0; return (r >>> 8) / 16777216 } }
 
 /* ─────────── RADIO DIAL · OPEN.03: turn the dial, lift the aerial, hold the station two beats ─────────── */
-export type Radio = {act: 'radio-dial'; t: number; level: number; dial: number; aerial: number; station: number; signal: number; held: number; best: number; losses: number; wasClear: boolean; mumHolds: boolean; done: boolean; grabbed: 'dial' | 'aerial' | null}
-export const RADIO = {holdS: 1.6, clearAt: 0.78, lostAt: 0.3, width: 0.045, limitS: 45, dialBand: 0.62, narrow: 0.006, driftGrow: 0.0005, driftMax: 0.02} as const
+export type Radio = {act: 'radio-dial'; t: number; level: number; dial: number; aerial: number; station: number; signal: number; held: number; best: number; losses: number; wasClear: boolean; mumHolds: boolean; done: boolean; grabbed: 'dial' | 'aerial' | null; /** AUTO TUNE: he has tried (`tried`) and is never clear by `autoAfterS`: the needle finds the station itself (a precise action keeps a way round) */ auto?: boolean; tried?: boolean}
+export const RADIO = {holdS: 1.6, clearAt: 0.78, lostAt: 0.3, width: 0.045, limitS: 45, autoAfterS: 16, autoRate: 0.22, dialBand: 0.62, narrow: 0.006, driftGrow: 0.0005, driftMax: 0.02} as const
 export function radio(seed: number, level = 0): Radio {
   const r = seeded(seed)
   return {act: 'radio-dial', t: 0, level, dial: 0.08, aerial: 0.2, station: 0.35 + r() * 0.5, signal: 0, held: 0, best: 0, losses: 0, wasClear: false, mumHolds: false, done: false, grabbed: null}
@@ -47,8 +47,10 @@ export function radio(seed: number, level = 0): Radio {
  * station drifts, a little more the longer the match goes on (the rising beat), and the band is narrower on a life
  * that has tuned it clean before.
  */
+/** where the station has drifted to at `t` */
+export const radioDrift = (t: number): number => Math.sin(t * 0.7) * (0.012 + Math.min(RADIO.driftMax, t * RADIO.driftGrow)) + Math.sin(t * 1.9 + 1) * Math.min(0.008, t * 0.0003)
 export const radioSignal = (s: Pick<Radio, 'dial' | 'aerial' | 'station' | 't' | 'mumHolds'> & {level?: number}): number => {
-  const drift = Math.sin(s.t * 0.7) * (0.012 + Math.min(RADIO.driftMax, s.t * RADIO.driftGrow)) + Math.sin(s.t * 1.9 + 1) * Math.min(0.008, s.t * 0.0003)
+  const drift = radioDrift(s.t)
   const width = RADIO.width - RADIO.narrow * (s.level ?? 0)
   return Math.exp(-(((s.dial - s.station - drift) / width) ** 2)) * (0.35 + 0.65 * (s.mumHolds ? 1 : s.aerial))
 }
@@ -56,30 +58,34 @@ function radioStep(s: Radio, dt: number): ActCue[] {
   if (s.done) return []
   const ev: ActCue[] = []
   s.t += dt
+  // AUTO TUNE (Pilot B): never clear by now, the needle glides to the station and the aerial goes up; it counts as a part, never a fail
+  if (!s.auto && s.tried && !s.mumHolds && s.t >= RADIO.autoAfterS && s.best < RADIO.clearAt) { s.auto = true; ev.push('reveal') }
+  if (s.auto) { const to = s.station + radioDrift(s.t), d = to - s.dial; s.dial += Math.sign(d) * Math.min(Math.abs(d), RADIO.autoRate * dt); s.aerial = Math.min(1, s.aerial + dt * 0.6) }
   s.signal = radioSignal(s); s.best = Math.max(s.best, s.signal)
   if (s.signal >= RADIO.clearAt) { if (!s.wasClear) ev.push('tune'); s.wasClear = true; s.held += dt; if (s.held >= RADIO.holdS) { s.done = true; ev.push('objective') } }
   else { if (s.wasClear && s.signal < RADIO.lostAt) { s.losses++; s.wasClear = false; ev.push('static'); if (s.losses >= 2 && !s.mumHolds) { s.mumHolds = true; ev.push('reveal') } } s.held = 0 }
   // the aerial sags back if nobody holds it
-  if (s.grabbed !== 'aerial' && !s.mumHolds) s.aerial = Math.max(0.15, s.aerial - dt * 0.05)
+  if (s.grabbed !== 'aerial' && !s.mumHolds && !s.auto) s.aerial = Math.max(0.15, s.aerial - dt * 0.05)
   if (s.t >= RADIO.limitS) s.done = true
   return ev
 }
 function radioInput(s: Radio, i: ActInput): ActCue[] {
   if (i.k === 'up') { s.grabbed = null; return [] }
-  if (i.k === 'down') s.grabbed = i.p.y > RADIO.dialBand ? 'dial' : 'aerial'
+  if (i.k === 'down') { s.grabbed = i.p.y > RADIO.dialBand ? 'dial' : 'aerial'; s.tried = true }
   if (s.grabbed === 'dial') s.dial = Math.min(1, Math.max(0, i.p.x))
   else if (s.grabbed === 'aerial') s.aerial = Math.min(1, Math.max(0, 1 - i.p.y / RADIO.dialBand))
   return radioSignal(s) < 0.15 ? ['static'] : []
 }
 /** the tap way: each tap turns the dial a notch toward the hiss getting thinner, and lifts the aerial a little */
 function radioTap(s: Radio): ActCue[] {
+  s.tried = true
   const dir = Math.sign(s.station - s.dial) || 1
   s.dial = Math.min(1, Math.max(0, s.dial + dir * Math.min(0.06, Math.abs(s.station - s.dial)))); s.aerial = Math.min(1, s.aerial + 0.25)
   return ['tick']
 }
 const radioResult = (s: Radio): ActResult => ({
-  grade: s.held >= RADIO.holdS && !s.mumHolds ? 'clean' : 'part',
-  flags: {'script:OPEN:station': s.held >= RADIO.holdS ? (s.mumHolds ? 'with-mum' : 'clear') : 'hiss', ...(s.mumHolds ? {'script:OPEN:mum-held': true} : {})},
+  grade: s.held >= RADIO.holdS && !s.mumHolds && !s.auto ? 'clean' : 'part',
+  flags: {'script:OPEN:station': s.held >= RADIO.holdS ? (s.mumHolds ? 'with-mum' : 'clear') : 'hiss', ...(s.mumHolds ? {'script:OPEN:mum-held': true} : {}), ...(s.auto ? {'radio:auto-tune': true} : {})},
   keep: null,
 })
 
@@ -398,6 +404,7 @@ export function actWords(s: ActState): {goal: string; hint: string} {
   if (s.act === 'terrace-echo') return {goal: `${k}.goal.${s.phase}`, hint: `${k}.hint`}
   if (s.act === 'first-touch') return {goal: `${k}.goal.${s.mode}`, hint: `${k}.hint.${s.mode}`}
   if (s.act === 'radio-dial' && s.mumHolds) return {goal: `${k}.goal`, hint: `${k}.hint.mum`}
+  if (s.act === 'radio-dial' && s.auto) return {goal: `${k}.goal`, hint: `${k}.hint.auto`}
   return {goal: `${k}.goal`, hint: `${k}.hint`}
 }
 /** 0..1: how far along the one goal is (the meter on the card, the visual cue for every sound) */

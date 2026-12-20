@@ -176,7 +176,33 @@ try {
  await page.context().addCookies([{name:ADMIN_COOKIE,value:issueToken(ADMIN_KEY),url:base}])
  for(const slug of ['hapoel-tel-aviv','panathinaikos']){
    const city=await page.context().newPage()
+   let entryVerified=false
    try{
+     // A direct owner link must first show the same private menu, including after reload.
+     await city.goto(base+'/clubs/'+slug+'/life?city=0')
+     await city.locator('[data-life="entry"]').waitFor()
+     assert.equal(await city.locator('[data-life^="entry-club-"]').count(),2)
+     await city.evaluate(id => {
+       localStorage.setItem('fanlife.life.entry.last',id)
+       localStorage.setItem('fanlife.life.hood.v1.'+id, JSON.stringify({v:1,name:'Pilot',job:'idle',step:0,got:[],x:0,z:0,t:0}))
+     },slug)
+     try {
+       await city.reload()
+       await city.locator('[data-life="entry-club-'+slug+'"][aria-checked="true"]').waitFor()
+       assert.equal(await city.locator('[data-life="hood"]').count(),0)
+       await city.locator('[data-life="entry-continue"]').click()
+       await city.locator('[data-life="hood"]').first().waitFor({timeout:45000})
+       assert.equal(new URL(city.url()).pathname,'/clubs/'+slug+'/life')
+       await city.reload()
+       await city.locator('[data-life="entry"]').waitFor({timeout:45000})
+       entryVerified=true
+       console.log('LIFE_ENTRY_BEFORE_SAVE',slug)
+     } finally {
+       await city.evaluate(id => {
+         localStorage.removeItem('fanlife.life.hood.v1.'+id)
+         localStorage.removeItem('fanlife.life.entry.last')
+       },slug)
+     }
      await city.goto(base+'/clubs/'+slug+'/life?city=1&take=open-radio&quality=lite')
      await city.locator('[data-life="hood"][data-screen="dialogue"],[data-life="hood"][data-screen="story"],[data-life="hood"][data-screen="playing"]').first().waitFor({timeout:45000})
      for(const [width,height] of [[1280,844],[390,844],[844,390]]){
@@ -214,6 +240,7 @@ try {
        await city.screenshot({path:'/tmp/fanlife-m1-browser/life-'+slug+'-'+width+'.png'})
      }
    }catch(err){
+     if(!entryVerified)throw err
      console.log('LIFE_CAPTURE_UNAVAILABLE',slug,new URL(city.url()).pathname,String(err).slice(0,120))
      await city.screenshot({path:'/tmp/fanlife-m1-browser/life-'+slug+'-issue.png'}).catch(()=>{})
    }finally{await city.close()}

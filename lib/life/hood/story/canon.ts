@@ -78,21 +78,21 @@ export const CANON_CALLBACKS: readonly {mission: string; when: (s: StoryState) =
 
 export const CANON_WORDS: Readonly<Record<string, string>> = {
   // There Is Another Home: three ways in, and the one that stays outside
-  'story.canon.hta-another-home.after.the-note': 'The usher reads the note, folds it, hands it back. Inside, the parquet is louder than rain.',
-  'story.canon.hta-another-home.after.broom': 'You swept a row and stayed for the second half on the stairs. Nobody asks a broom for a ticket.',
-  'story.canon.hta-another-home.after.the-door': 'You never saw the floor. Through the wall, the last horn sounded like the whole hall standing up.',
+  'story.canon.hta-another-home.after.the-note': 'The usher reads the note and waves you in. The parquet is louder than rain.',
+  'story.canon.hta-another-home.after.broom': 'You swept a row and stayed. Nobody asks a broom for a ticket.',
+  'story.canon.hta-another-home.after.the-door': 'You never saw the floor. Through the wall, the last horn was the whole hall standing.',
   // The Cup Is Red: the bus, the second half, Dad's set
-  'story.canon.hta-cup-stall.after.hand-it-over': 'The early bus, the banner across your knees, a hall that isn’t ours. You were in from the tip-off.',
-  'story.canon.hta-cup-stall.after.close-it': 'Two bags, a padlock, the late bus. You came in at the second half and the noise was already standing.',
-  'story.canon.hta-cup-stall.after.tv-with-dad': 'Dad watched a whole basketball game for you. At the horn he said nothing, and turned it up.',
-  'story.canon.hta-cup-stall.after.late': 'You reached the hall as the doors opened the other way. You read it on the first faces out.',
-  'story.canon.hta-cup-stall.after.outside': 'The doors were shut. You heard it from the pavement: a roof full of noise, then a street full of it.',
+  'story.canon.hta-cup-stall.after.hand-it-over': 'The early bus, the banner on your knees. You were in from the tip-off.',
+  'story.canon.hta-cup-stall.after.close-it': 'Two bags, a padlock, the late bus. You came in at half-time to a hall already on its feet.',
+  'story.canon.hta-cup-stall.after.tv-with-dad': 'Dad watched a whole basketball game for you. At the horn he just turned it up.',
+  'story.canon.hta-cup-stall.after.late': 'You reached the hall as the doors opened outward. The first faces told you.',
+  'story.canon.hta-cup-stall.after.outside': 'The doors were shut. From the pavement: a roof full of noise, then a street full of it.',
   // Sixteen Years: Gate 5's minibus, in early, Dad's car through Gate 7, or a radio somewhere else
   'story.canon.hta-sixteen-years.after.stand-with-him': 'Behind the goal with the Gate 5 lot. Ofir watched your face instead of the pitch.',
   'story.canon.hta-sixteen-years.after.early': 'You were on the steps before the floodlights and watched the ground fill, end by end.',
-  'story.canon.hta-sixteen-years.after.dads-car': 'You walked in ahead of Dad through Gate 7. He kept a hand on your shoulder anyway, like before.',
-  'story.canon.hta-sixteen-years.after.elsewhere': 'A small radio, far from the stadium, nobody to hug. You told the first person who walked past.',
-  'story.canon.hta-sixteen-years.after.late': 'You came up the steps into the last of it. The man beside you told you the rest with his hands.',
+  'story.canon.hta-sixteen-years.after.dads-car': 'Through Gate 7 ahead of Dad. His hand stayed on your shoulder anyway.',
+  'story.canon.hta-sixteen-years.after.elsewhere': 'A small radio, far away, nobody to hug. You told the first person past.',
+  'story.canon.hta-sixteen-years.after.late': 'You came up the steps for the end. A stranger’s hands told you the rest.',
   'story.canon.hta-sixteen-years.after.outside': 'You never got in. Outside, the roar told you before any radio could.',
   // Four Days: Dad's hand among the Gate 7 men, or the steps with Gate 5
   'story.canon.hta-four-days.after.crowd': 'You found the watch, then the hand. When enough was enough, he held on past the whistle.',
@@ -103,7 +103,7 @@ export const CANON_WORDS: Readonly<Record<string, string>> = {
   'story.canon.hta-the-double.after.gate-7': 'Through Gate 7 with Dad, the way you first came in. On the way out he let you lead.',
   'story.canon.hta-the-double.after.gate-5': 'Through Gate 5 with the lads. On the way out you looked for Dad’s cap in the other crowd.',
   'story.canon.hta-the-double.after.late': 'You came in for the penalties. The double was the first thing you saw, and the last.',
-  'story.canon.hta-the-double.after.outside': 'The gates were shut. A full stadium on the other side, and you on this one, hearing every kick.',
+  'story.canon.hta-the-double.after.outside': 'The gates were shut. A full stadium on the other side, and you hearing every kick.',
   'story.canon.gates.seven': 'Gate 7, every time. Dad has stopped saying it; he just walks.',
   'story.canon.gates.five': 'Gate 5, every time now. Dad waited at the other end anyway.',
   'story.canon.gates.both': 'Gate 7, Gate 5, and back again. You know both doors now, and who waits at each.',

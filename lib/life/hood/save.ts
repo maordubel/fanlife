@@ -3,6 +3,7 @@
  * One save per club, namespaced by the club id. A browser without storage (private mode, blocked, full) is never an error:
  * every function answers "nothing saved" and the game plays on.
  */
+import {nearestOpen} from '../rush/sim'
 import type {HoodRun, JobState} from './run'
 import type {PlaceId} from './types'
 import {newLife} from './story/director'
@@ -147,7 +148,15 @@ export function restore(run: HoodRun, s: HoodSave): void {
   sim.step = s.job === 'idle' || s.job === 'done' || !j ? n : Math.min(Math.max(s.step, j.from), n - 1)
   sim.got = sim.got.map((_, i) => !!s.got[i])
   const b = level.bounds
-  if (s.x >= b.x0 && s.x <= b.x1 && s.z >= b.z0 && s.z <= b.z1) { sim.x = s.x; sim.z = s.z }
+  if (s.x >= b.x0 && s.x <= b.x1 && s.z >= b.z0 && s.z <= b.z1) {
+    // Older layouts stored absolute positions. Resolve once before the first camera frame.
+    // Keep the fresh spawn if only a distant road (possibly across the city) fits.
+    const pos = level.hood?.city?.district ? nearestOpen(level, s.x, s.z, 8) : s
+    if (pos && Math.hypot(pos.x - s.x, pos.z - s.z) <= 8 &&
+        pos.x >= b.x0 && pos.x <= b.x1 && pos.z >= b.z0 && pos.z <= b.z1) {
+      sim.x = pos.x; sim.z = pos.z
+    }
+  }
   if (typeof s.heading === 'number' && Number.isFinite(s.heading)) sim.heading = s.heading
   sim.t = s.t
 }

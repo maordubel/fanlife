@@ -20,6 +20,8 @@ export const reelAct = (stage: StageId): ReelSlot => `act-${stage}`
 export const reelKiosk = (stage: StageId): ReelSlot => `kiosk-${stage}`
 export const reelWayHome = (club: string): ReelSlot => `way-home-${club}`
 /** a night lived: its own film (null: the mission stands on no match) */
+/** the inside route's threshold (Pilot A): the stub torn, as a HyperFrames reel (scripts/life/hyperframes/gate-tear), then the live beat */
+export const reelGate = (g: {phase: string; mission: string}): ReelSlot | null => (g.phase === 'in' ? `gate-${g.mission}` : null)
 export const reelNight = (mission: string): ReelSlot | null => (nightKindOf(mission) ? `night-${mission}` : null)
 
 /** the file for this screen: the portrait cut on a tall screen, the landscape cut on a wide one, whichever exists */

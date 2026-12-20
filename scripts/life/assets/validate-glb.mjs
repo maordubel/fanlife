@@ -4,16 +4,17 @@
  */
 import validator from 'gltf-validator'
 import {readFileSync, readdirSync, statSync} from 'node:fs'
+import {fileURLToPath} from 'node:url'
 import path from 'node:path'
 
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../../..')
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..')
 const walk = d => readdirSync(d).flatMap(n => { const f = path.join(d, n); return statSync(f).isDirectory() ? walk(f) : f.endsWith('.glb') ? [f] : [] })
 const files = walk(path.join(root, 'public', 'life'))
 const known = new Set(JSON.parse(readFileSync(path.join(root, 'content/manual/glb-known-issues.json'), 'utf8')).files)
 let errors = 0, warnings = 0, fresh = 0
 const bad = []
 for (const f of files) {
-  const rel = path.relative(root, f)
+  const rel = path.relative(root, f).split(path.sep).join("/")
   const r = await validator.validateBytes(new Uint8Array(readFileSync(f)), {uri: rel, maxIssues: 50,
     // external resources are not loaded: every LIFE GLB must be self-contained
     externalResourceFunction: () => Promise.reject(new Error('external resource'))})

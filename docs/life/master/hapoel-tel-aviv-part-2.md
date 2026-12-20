@@ -1,5 +1,387 @@
 # LIFE — THE MASTER SCRIPT · Hapoel Tel Aviv · part 2
 
+## Age 40 · 2018
+
+*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”.*
+
+### Age 40 (2018) · The place that was not kept `f23-not-kept`
+
+*Shared chapter · Adult · given by Ofir at The corner · any day · 14:00 (midday)*
+
+**Open when:** after “What is left now”.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); patience. A shared chapter of every life.
+- **Who wants what:** Ofir gives it: “He’s not coming today. His place is empty.”
+- **What changes:** the life remembers `script:F23:done` · the life remembers `script:F23:his-place` = held (when the life remembers `script:F23:place` = elsewhere) · the life remembers `script:F23:his-place` = passed-on (when the life remembers `script:F23:place` = invited) · The little one +1 (bond)
+- **Playable action:** He plays “The banner”: Lift on “up”. Before it: reach The corner → talk to Ofir.
+- **Establishing shot:** Wide on The corner (on Geula), midday, 14:00, 2018. Slate: on Geula · midday · 14:00 · 2018.
+- **Blocking:** Ofir at The corner; he comes in from the street side and moves by his own steps; nobody walks him there.
+- **Camera plan:** Wide: The corner (on Geula) at 14:00. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“A child asks to stand in the empty place.”). During “The banner” the camera does not move: precision input.
+- **Important prop:** none in his hands: the faces carry it
+- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
+- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
+- **Outcome reaction:** Tell one memory of it → no line: the aftermath card says it · Invite them to stand there → no line: the aftermath card says it · Choose another place today → no line: the aftermath card says it
+- **Handoff back to gameplay:** Control returns in the street at The corner; the next person with something for him is marked.
+- **Contract (§4):** hook “He’s not coming today. His place is empty.” · need: Ofir asks it · collision “A child asks to stand in the empty place.” · approaches: 2 steps in the first way · play: The banner: Lift on “up” · complication: Tell one memory of it / Invite them to stand there / Choose another place today · payoff the aftermath card · aftermath: the life remembers `script:F23:done` · the life remembers `script:F23:his-place` = held (when the life remembers `script:F23:place` = elsewhere) · the life remembers `script:F23:his-place` = passed-on (when the life remembers `script:F23:place` = invited) · The little one +1 (bond)
+
+**The offer**
+
+> **Ofir:** “He’s not coming today. His place is empty.”
+
+- If he comes back while it is open — Ofir: “The corner. His place.”
+- When it is done — Ofir: “It stays where it belongs.”
+
+**How he does it (3 ways; the ones with no condition are always open)**
+
+1. **Message him, if you can** `call`
+   1. Go to The corner (on Geula) — objective: “To the corner”
+      - **Mini-game opens here:** “The banner” (`banner-crew`) — Lift on “up”. How: Swipe up when the light peaks. Then drag against the wind. Scene: A banner on three poles in the wind.
+   2. Talk to Ofir (The corner): Ofir: “Send it. He’ll read it later.”
+   - **What this way changes:** the life remembers `script:F23:absent` = reached
+
+2. **Be with those who came** `here`
+   1. Talk to Ofir (The corner): Ofir: “We’re here. That counts.”
+   2. Go to The corner (on Geula) — objective: “To the corner”
+      - **Mini-game opens here:** “The route” (`four-journeys`) — Reach every stop in time. How: Draw the way through every stop before the clock runs out. A bus across your line cuts it. Scene: A map with stops and a clock.
+   - **What this way changes:** the life remembers `script:F23:absent` = company · Ofir +2 (bond)
+
+3. **Go on alone** `alone`
+   1. Go to The corner (on Geula) — objective: “To the corner”
+   2. Talk to Rafi (Kiosk corner): Rafi: “On your own? Look along the crowd. Someone came.”
+      - **Mini-game on this line:** “The crowd” (`find-my-people`) — Find him. How: Drag across the crowd. Tap him when you see his scarf.
+   - **What this way changes:** the life remembers `script:F23:absent` = alone
+
+**The turn (told as it happens, after his first step)**
+
+> “A child asks to stand in the empty place.”
+
+- **Tell one memory of it** `tell` → the life remembers `script:F23:place` = told · The little one +2 (bond)
+- **Invite them to stand there** `invite` → the life remembers `script:F23:place` = invited · The little one +3 (bond) · Ofir -1 (bond)
+- **Choose another place today** `elsewhere` → the life remembers `script:F23:place` = elsewhere · The little one +1 (bond) · Ofir +1 (bond)
+
+**The last word (on the last step, asked by Rachel)**
+
+> “At home, Mum, and the thing on the shelf that was his.”
+
+- **Leave it exactly where it is** `leave` → the life remembers `script:F23:thing` = left · the life remembers `script:F23:kept` = in-place
+- **Move it where you’ll see it** `move` → the life remembers `script:F23:thing` = moved · the life remembers `script:F23:kept` = near · Rachel +1 (bond)
+- **Set it aside to give back** `return` → the life remembers `script:F23:thing` = offered · promise “give it back”: made · Rachel +2 (bond)
+
+**The one last step every way ends on:** Talk to Ofir (The corner): Ofir: “He’d have wanted you here. That’s all.”
+
+**Aftermath**
+
+> Something that stayed where it was, with the person it belonged to.
+
+- **What is true afterwards, whatever he chose:** the life remembers `script:F23:done` · the life remembers `script:F23:his-place` = held (when the life remembers `script:F23:place` = elsewhere) · the life remembers `script:F23:his-place` = passed-on (when the life remembers `script:F23:place` = invited) · The little one +1 (bond)
+
+**Every other line of this scene (variants the life chooses by what it remembers)**
+
+- `story.m.f23-not-kept.offer.signed`: “Your name’s still in the window. They’ll look for you at the corner. He’s not coming today.”
+
+### Age 40 (2018) · The Empty Seat `the-empty-seat`
+
+*Chapter · Adult · given by Dad at The ground · matchday · 16:50 (afternoon) · quiet: he may let it go at no cost*
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); grief, kept quiet and never forced; the build toward kick-off. A chapter of the spine.
+- **Who wants what:** Dad gives it: “The steps have beaten me. I’ll listen from my chair. My seat is yours to fill, or to lea…”
+- **What changes:** the life remembers `story:dad-steps` · keeps “The number off the seat beside you” in the Box
+- **Playable action:** He plays “One thing to give”: Choose one thing to give. Before it: reach Home → reach The ground.
+- **Establishing shot:** Wide on The ground (Bloomfield Stadium on Sheerit Israel), afternoon, 16:50, 2018. Slate: Bloomfield Stadium on Sheerit Israel · afternoon · 16:50 · 2018.
+- **Blocking:** Dad at The ground; he comes in from the street side and moves by his own steps; nobody walks him there.
+- **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 16:50, the street walking toward the ground. Medium: Dad and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The seat beside you. His scarf in your hand. At home, he has the radi…”). During “One thing to give” the camera does not move: precision input.
+- **Important prop:** The number off the seat beside you · scarf
+- **Lighting:** afternoon (16:50): the sun 22° up in the north-west; nothing lit yet: daylight only; exposure 1.12.
+- **Sound:** the street’s air (amb-street-day, 22%); the crowd bed full at the gate (30%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** The offer at Dad (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
+- **Outcome reaction:** Lay the scarf on it → no line: the aftermath card says it · Give the seat to somebody → no line: the aftermath card says it
+- **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
+- **Contract (§4):** hook “The steps have beaten me. I’ll listen from my chair. My seat is yours to fill, or to lea…” · need: Dad asks it · collision “The seat beside you. His scarf in your hand. At home, he has the radio on.” · approaches: 2 steps in the first way · play: One thing to give: Choose one thing to give · complication: Lay the scarf on it / Give the seat to somebody · payoff the aftermath card · aftermath: the life remembers `story:dad-steps` · keeps “The number off the seat beside you” in the Box
+
+**The offer**
+
+> **Dad:** “The steps have beaten me. I’ll listen from my chair. My seat is yours to fill, or to leave.”
+
+- If he comes back while it is open — Dad: “The seat. Who sits there today?”
+- When it is done — Dad: “You went for both of us. Now tell me.”
+
+**How he does it (3 ways; the ones with no condition are always open)**
+
+1. **Leave his seat empty** `leave-it-empty`
+   1. Go to Home (on Shalom Aleichem) — objective: “Back to the front door”
+      - **Mini-game opens here:** “One thing to give” (`keepsake-give`) — Choose one thing to give. How: Drag one thing into their hands and hold it there until it’s theirs. Scene: A shelf with a shirt, a scarf and a badge. Two open hands below..
+   2. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
+   - **What this way changes:** the life remembers `story:seat-beside` = empty
+
+2. **The little one sits there now** `the-little-one`
+   1. Talk to Batya (Home): Batya: “Let the little one sit there. Seats like that should be warm.”
+   2. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
+      - **Mini-game opens here:** “One thing to give” (`keepsake-give`) — Choose one thing to give. How: Drag one thing into their hands and hold it there until it’s theirs. Scene: A shelf with a shirt, a scarf and a badge. Two open hands below..
+   - **What this way changes:** the life remembers `story:seat-beside` = child · The little one +2 (bond)
+
+3. **Take his scarf off the hook** `his-scarf`
+   1. Fetch scarf at Home — objective: “Fetch your scarf”
+      - **Mini-game opens here:** “One thing to give” (`keepsake-give`) — Choose one thing to give. How: Drag one thing into their hands and hold it there until it’s theirs. Scene: A shelf with a shirt, a scarf and a badge. Two open hands below..
+   2. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
+   - **What this way changes:** the life remembers `story:seat-beside` = scarf · Dad +1 (bond)
+
+**The turn (told as it happens, after his first step)**
+
+> “The seat beside you. His scarf in your hand. At home, he has the radio on.”
+
+- **Lay the scarf on it** `scarf-on-it` → Dad +1 (bond)
+- **Give the seat to somebody** `give-it` → Batya +1 (bond) · reputation +1
+
+**The one last step every way ends on:** Talk to Dad (Home): Dad: “Well? From the start. Slowly. Who sat in my seat?”
+
+**Aftermath**
+
+> Home. He is in his chair by the radio, where you first heard any of this, and he wants every minute.
+
+- **What is true afterwards, whatever he chose:** the life remembers `story:dad-steps` · keeps “The number off the seat beside you” in the Box
+
+**Every other line of this scene (variants the life chooses by what it remembers)**
+
+- `story.gold.the-empty-seat.give-it`: “The man you gave Dad’s seat to waves from three rows down. He kept it.”
+- `story.gold.the-empty-seat.scarf-on-it`: “The scarf you laid on his seat is round your neck today, to show Ofir where we stand.”
+- `story.m.the-empty-seat.skip`: “Stay in and listen with him.”
+- `story.m.the-empty-seat.skipped`: “You stay in. Two chairs, one radio, his scarf on the hook.”
+- `story.mum.the-empty-seat`: “Mum, at the door, his coat still on its hook: “Go on. He’ll listen with me.””
+
+### Age 40 (2018) · His step, her door `m20-barrys-step`
+
+*Small job · Adult · given by Batya at The ground · matchday · 16:50 (afternoon)*
+
+**Open when:** the life remembers `script:F12:done`.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); the build toward kick-off. A small job of the street.
+- **Who wants what:** Batya gives it: “Twenty years on that step, and today it’s taken. Find us a spot.”
+- **What changes:** the life remembers `script:F24:batya`
+- **Playable action:** He plays “Sightlines”: Let every small one see. Before it: reach The ground → talk to Batya.
+- **Establishing shot:** Wide on The ground (Bloomfield Stadium on Sheerit Israel), afternoon, 16:50, 2018. Slate: Bloomfield Stadium on Sheerit Israel · afternoon · 16:50 · 2018.
+- **Blocking:** Batya at The ground; he comes in from the street side and moves by his own steps; nobody walks him there.
+- **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 16:50, the street walking toward the ground. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Years on, outside her kitchen door. What do you bring?”). During “Sightlines” the camera does not move: precision input.
+- **Important prop:** sandwich
+- **Lighting:** afternoon (16:50): the sun 22° up in the north-west; nothing lit yet: daylight only; exposure 1.12.
+- **Sound:** the street’s air (amb-street-day, 22%); the crowd bed full at the gate (30%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
+- **Outcome reaction:** The old food tub → no line: the aftermath card says it · The shirt photo → no line: the aftermath card says it · Hum the old song → no line: the aftermath card says it
+- **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
+- **Contract (§4):** hook “Twenty years on that step, and today it’s taken. Find us a spot.” · need: Batya asks it · collision “Years on, outside her kitchen door. What do you bring?” · approaches: 2 steps in the first way · play: Sightlines: Let every small one see · complication: The old food tub / The shirt photo / Hum the old song · payoff the aftermath card · aftermath: the life remembers `script:F24:batya`
+
+**The offer**
+
+> **Batya:** “Twenty years on that step, and today it’s taken. Find us a spot.”
+
+- If he comes back while it is open — Batya: “The terrace. Near post.”
+- When it is done — Batya: “We can still see the post.”
+
+**How he does it (3 ways; the ones with no condition are always open)**
+
+1. **Look for a spot beside him** `step`
+   1. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
+   2. Talk to Batya (Home): Batya: “Slide along. Not the front. Beside me.”
+      - **Mini-game on this line:** “Sightlines” (`four-sightlines`) — Let every small one see. How: Drag people between the steps until every small one can see.
+   - **What this way changes:** the life remembers `script:F23:step` = looked
+
+2. **Go down to the front alone** `front`
+   1. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
+      - **Mini-game opens here:** “The table” (`three-yeses`) — A yes for every job. How: Drag a job to a person. They say yes only if their evening fits. Scene: A table with three jobs and three volunteers.
+   2. Go to The pitch (on HaRav Kook) — objective: “To the pitch”
+   - **What this way changes:** the life remembers `script:F23:step` = front
+
+3. **Take the old tub to her door** `tub`
+   1. Fetch sandwich at Home — objective: “Pick up something to eat”
+      - **Mini-game opens here:** “The table” (`three-yeses`) — A yes for every job. How: Drag a job to a person. They say yes only if their evening fits. Scene: A table with three jobs and three volunteers.
+   2. Talk to Batya (Home): Batya: “She’ll want the tub back. And the truth.”
+   - **What this way changes:** the life remembers `script:F24:door` = tub
+
+**The turn (told as it happens, after his first step)**
+
+> “Years on, outside her kitchen door. What do you bring?”
+
+- **The old food tub** `the-tub` → the life remembers `script:F24:icebreaker` = tub · Batya +1 (bond)
+- **The shirt photo** `the-photo` → the life remembers `script:F24:icebreaker` = photo
+- **Hum the old song** `the-song` → the life remembers `script:F24:icebreaker` = song · leans toward the music life — opens: “Soundcheck” (bio-music), “Two minutes to the encore” (home-encore), “The back row sings late” (crowd-sings-late), “Only a sketch” (r-create-s1)
+
+**The last word (on the last step)**
+
+> “The door opens a crack. “You better have a good story.””
+
+- **Tell her the truth** `truth` → the life remembers `script:F24:told` = truth · Batya +2 (bond)
+- **Make an excuse** `excuse` → the life remembers `script:F24:told` = excuse
+
+**The one last step every way ends on:** Talk to Batya (Home): Batya: “Same step next week.”
+
+**Aftermath**
+
+> A step kept beside a friend. A door that opened, or stayed half shut.
+
+- **What is true afterwards, whatever he chose:** the life remembers `script:F24:batya`
+
+**Every other line of this scene (variants the life chooses by what it remembers)**
+
+- `story.mem.card.m20-barrys-step.clean`: “Beside him, the near post in view.”
+- `story.mem.card.m20-barrys-step.part`: “A head or two in the way, all game.”
+
+### Age 40–48 (2018) · Something I made `yonatan-recording`
+
+*Conversation · with Yonatan (the friend from the other side) · The supporters’ café · played once; a person offers at most one a week*
+
+*Source: GOLD-02:yonatan, GX-ARC:payoff, the-worker:lib/life/content/screenplay/scenes.json#A03, the-worker:lib/life/content/screenplay/scenes.json#K02*
+
+**Open when:** after the conversation “Ten minutes without football”.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A conversation that leaves something behind.
+- **Who wants what:** Yonatan: Ten minutes of music with you, without a word about football.
+- **What changes:** You listened, then told the truth. · Praise only. He didn’t send the next one. · You’re on his record, badly, on purpose.
+- **Playable action:** He chooses: Listen first, critique after / Tell him it’s perfect / Ask if you can play on it — badly
+- **Establishing shot:** Wide on The supporters’ café (Gazoz Beach on Herbert Samuel), midday, 14:00, 2018. Slate: Gazoz Beach on Herbert Samuel · midday · 14:00 · 2018.
+- **Blocking:** Yonatan at The supporters’ café: Tunes a string when the talk turns to referees; he comes in from the street side; nobody walks him there.
+- **Camera plan:** Wide: The supporters’ café (Gazoz Beach on Herbert Samuel) at 14:00. Medium: Yonatan and him, a two-shot at the hook. Close: on the turning point (“Are you ready to hear something I made — and say what you really thin…”), and on every line the script marks close. Hold on Yonatan after each choice: the reply is the payoff, the face before the words.
+- **Important prop:** none in his hands: the faces carry it
+- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
+- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
+- **Outcome reaction:** Listen first, critique after → Yonatan: “Listen first. Good.” · Tell him it’s perfect → “He smiles. He doesn’t send you the next one.” · Ask if you can play on it — badly → “A tambourine, badly, in the corner of the mix. He keeps it in.”
+- **Handoff back to gameplay:** Control returns in the street at The supporters’ café; the next person with something for him is marked.
+- **Contract (§4):** hook “Are you ready to hear something I made — and say what you really think?” · need: Yonatan wants: Ten minutes of music with you, without a word about football. · collision “Are you ready to hear something I made — and say what you really think?” · approaches: 3 answers · play: the conversation · complication: Listen first, critique after / Tell him it’s perfect / Ask if you can play on it — badly · payoff “Listen first. Good.” · aftermath: You listened, then told the truth. · Praise only. He didn’t send the next one. · You’re on his record, badly, on purpose.
+
+**The scene, word for word**
+
+> **HOOK (callback):** *Yonatan will remember what you do next. For years.*
+
+> **Yonatan:** *(close)* “Are you ready to hear something I made — and say what you really think?”
+
+**What he can do (3 choices; walking away is always open and loses nothing)**
+
+- **Listen first, critique after** `listen` — only when after the conversation “Ten minutes without football”
+  > **Yonatan:** “Listen first. Good.”
+  > *Then you tell him the second verse is weak. He knew.*
+  - **What stays:** “You listened, then told the truth.” · later he is greeted: “He sends you every demo now.”
+  - **Effects:** fondness +2 · trust +3
+
+- **Tell him it’s perfect** `praise`
+  > *He smiles. He doesn’t send you the next one.*
+  - **What stays:** “Praise only. He didn’t send the next one.” · later he is greeted: “He smiles, a little guarded.”
+  - **Effects:** trust -1
+
+- **Ask if you can play on it — badly** `play`
+  > *A tambourine, badly, in the corner of the mix. He keeps it in.*
+  - **What stays:** “You’re on his record, badly, on purpose.” · later he is greeted: “He calls you “tambourine”.”
+  - **Effects:** fondness +2 · trust +2
+
+**Check-ins that answer this conversation (between scenes, one a day, read once)**
+
+- `yon-play` · Yonatan · after “play”: “Your terrible bass is on the final mix. I left it in. It’s the best thing on it.”
+
+### Age 40–48 (2018) · One caption `lior-caption`
+
+*Conversation · with Lior (the one on the phones) · The press desk · played once; a person offers at most one a week*
+
+*Source: GOLD-02:crowd-lior, GX-ARC:payoff*
+
+**Open when:** after the conversation “Old message”.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A conversation that leaves something behind.
+- **Who wants what:** Lior: For the message to reach everyone on time without needing a correction.
+- **What changes:** “This night.” Both agreed, at last. · Two captions. Nobody won. · Not your argument. Fair.
+- **Playable action:** He chooses: The exact one: “This night.” / Run both captions / “Not my argument.”
+- **Establishing shot:** Wide on The press desk (on Etzion Gever), midday, 14:00, 2018. Slate: on Etzion Gever · midday · 14:00 · 2018.
+- **Blocking:** Lior at The press desk: Types and deletes more than he sends; he comes in from the street side; nobody walks him there.
+- **Camera plan:** Wide: The press desk (on Etzion Gever) at 14:00. Medium: Lior and him, a two-shot at the hook. Close: on the turning point (“Shani and I still argue about one caption. Fifteen years. You decide.”), and on every line the script marks close. Hold on Lior after each choice: the reply is the payoff, the face before the words.
+- **Important prop:** none in his hands: the faces carry it
+- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
+- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
+- **Outcome reaction:** The exact one: “This night.” → Lior: “This night.” …good. Even she’ll take that.” · Run both captions → “Two captions, one picture. Nobody wins. Everybody laughs.” · “Not my argument.” → Lior: “Coward.”
+- **Handoff back to gameplay:** Control returns in the street at The press desk; the next person with something for him is marked.
+- **Contract (§4):** hook “Shani and I still argue about one caption. Fifteen years. You decide.” · need: Lior wants: For the message to reach everyone on time without needing a correction. · collision “Shani and I still argue about one caption. Fifteen years. You decide.” · approaches: 3 answers · play: the conversation · complication: The exact one: “This night.” / Run both captions / “Not my argument.” · payoff “This night.” …good. Even she’ll take that.” · aftermath: “This night.” Both agreed, at last. · Two captions. Nobody won. · Not your argument. Fair.
+
+**The scene, word for word**
+
+> **HOOK (two-ways):** *This ends one of two ways. ““This night.” Both agreed, at last.” Or “Not your argument. Fair.”*
+
+> **Lior:** *(close)* “Shani and I still argue about one caption. Fifteen years. You decide.”
+
+**What he can do (3 choices; walking away is always open and loses nothing)**
+
+- **The exact one: “This night.”** `exact`
+  > **Lior:** “This night.” …good. Even she’ll take that.”
+  - **What stays:** “This night.” Both agreed, at last.” · later he is greeted: “He shows you the caption, framed.”
+  - **Effects:** fondness +2 · trust +2
+
+- **Run both captions** `both`
+  > *Two captions, one picture. Nobody wins. Everybody laughs.*
+  - **What stays:** “Two captions. Nobody won.” · later he is greeted: “He laughs: two captions.”
+  - **Effects:** fondness +1 · trust +1
+
+- **“Not my argument.”** `no`
+  > **Lior:** “Coward.”
+  > *He means it fondly.*
+  - **What stays:** “Not your argument. Fair.” · later he is greeted: “He calls you “Switzerland”.”
+  - **Effects:** fondness +1
+
+### Age 40–48 (2018) · When you don’t agree `lina-disagree`
+
+*Conversation · with Lina (the organiser between cities) · The club office · played once; a person offers at most one a week*
+
+*Source: GOLD-02:lina, GX-ARC:payoff, the-worker:lib/life/content/screenplay/scenes.json#I04*
+
+**Open when:** after the conversation “Whose name on the banner”.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A conversation that leaves something behind.
+- **Who wants what:** Lina: For people to tell their story in the language they feel at home in.
+- **What changes:** You disagreed and stayed friends. · A pause, not a break. · The visit, without pretending.
+- **Playable action:** He chooses: Explain, and ask what she heard / Stop for now; talk when you can listen / Talk about the visit you planned instead
+- **Establishing shot:** Wide on The club office (on Hazak), midday, 14:00, 2018. Slate: on Hazak · midday · 14:00 · 2018.
+- **Blocking:** Lina at The club office: Repeats a person’s name after meeting them; he comes in from the street side; nobody walks him there.
+- **Camera plan:** Wide: The club office (on Hazak) at 14:00. Medium: Lina and him, a two-shot at the hook. Close: on the turning point (“I read what you wrote and I didn’t understand what you meant. So I’m…”), and on every line the script marks close. Hold on Lina after each choice: the reply is the payoff, the face before the words.
+- **Important prop:** none in his hands: the faces carry it
+- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
+- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
+- **Outcome reaction:** Explain, and ask what she heard → Lina: “I still don’t agree with all of it.” · Stop for now; talk when you can listen → Lina: “Fine. We won’t solve this by force.” · Talk about the visit you planned instead → Lina: “Without pretending it’s all solved.”
+- **Handoff back to gameplay:** Control returns in the street at The club office; the next person with something for him is marked.
+- **Contract (§4):** hook “I read what you wrote and I didn’t understand what you meant. So I’m ringing you, not eve…” · need: Lina wants: For people to tell their story in the language they feel at home in. · collision “I read what you wrote and I didn’t understand what you meant. So I’m ringing you, not eve…” · approaches: 3 answers · play: the conversation · complication: Explain, and ask what she heard / Stop for now; talk when you can listen / Talk about the visit you planned instead · payoff “I still don’t agree with all of it.” · aftermath: You disagreed and stayed friends. · A pause, not a break. · The visit, without pretending.
+
+**The scene, word for word**
+
+> **HOOK (two-ways):** *This ends one of two ways. “You disagreed and stayed friends.” Or “The visit, without pretending.”*
+
+> **Lina:** *(close)* “I read what you wrote and I didn’t understand what you meant. So I’m ringing you, not everyone commenting there.”
+
+**What he can do (3 choices; walking away is always open and loses nothing)**
+
+- **Explain, and ask what she heard** `explain` — only when after the conversation “Whose name on the banner”
+  > **Lina:** “I still don’t agree with all of it.”
+  > **Pogi:** “Nor do I. But now I understand you.”
+  - **What stays:** “You disagreed and stayed friends.” · later he is greeted: “She rings you first, always.”
+  - **Effects:** fondness +2 · trust +3
+
+- **Stop for now; talk when you can listen** `pause`
+  > **Lina:** “Fine. We won’t solve this by force.”
+  - **What stays:** “A pause, not a break.” · later he is greeted: “She waits for you to ring.”
+  - **Effects:** fondness +1 · trust +2
+
+- **Talk about the visit you planned instead** `visit`
+  > **Lina:** “Without pretending it’s all solved.”
+  - **What stays:** “The visit, without pretending.” · later he is greeted: “She sends you the dates.”
+  - **Effects:** fondness +1 · trust +1
+
 ### Age 40–48 (2018) · A clear return date `alex-date`
 
 *Conversation · with Alex (the colleague abroad) · The shop floor · played once; a person offers at most one a week*
@@ -320,7 +702,7 @@
 
 2. **Walk it off first** `a-short-walk`
    1. Go to The pitch (on HaRav Kook) — objective: “To the pitch”
-      - **Mini-game opens here:** “The yard” (`first-touch`) — Find his run. How: Pass to the marked spot, then get ready for the return. Flick up from the ball. Faster flick, harder ball. Scene: A concrete yard, two jackets for posts.
+      - **Mini-game opens here:** “The call” (`phone-call`) — Ring before the coat goes on. How: Put a finger in the hole and turn it round to the stop. Scene: A wall phone with a dial beside a calendar.
    2. Go to The corner (on Geula) — objective: “To the corner”
    - **What this way changes:** nothing material
 
@@ -548,6 +930,11 @@
 
 - **What is true afterwards, whatever he chose:** the life remembers `story:held-the-bucket` · keeps “A sticker off the bucket” in the Box
 
+**Every other line of this scene (variants the life chooses by what it remembers)**
+
+- `story.gold.the-bucket.count-it-in-public`: “You counted the buckets in front of everyone once. So the tickets come to you: count those too.”
+- `story.gold.the-bucket.trust-them`: “In the bucket year you trusted the people running it. Now you are the people running it.”
+
 ### Age 42 (2020) · Someone else’s money `civic-their-money`
 
 *Road scene · Adult · given by Batya at School · any day · 07:35 (morning)*
@@ -589,7 +976,7 @@
 2. **Ask the one left out** `ask-the-lead`
    1. Talk to Ofir (The corner): Ofir: “Ask me. I’m right here.”
    2. Go to School (Tel Nordau School on Shalom Aleichem) — objective: “To the school gate”
-      - **Mini-game opens here:** “The swap” (`sticker-triangle`) — Check every back before you swap. How: Choose what to offer, then inspect what you’ll get back. Swipe a sticker to turn it. Drag right to take it, left to hand it back. Then line up the last one and let go. Scene: Stickers on a low wall, an album open.
+      - **Mini-game opens here:** “The guarantee” (`guarantee-sign`) — Take the pen. How: Trace your name along the line. Or swipe down and put the pen down. Scene: An office desk; a typed guarantee with a dotted line for a name..
    - **What this way changes:** nothing material
 
 **The turn (told as it happens, after his first step)**
@@ -649,7 +1036,7 @@
 
 2. **Open an old box** `the-old-box`
    1. Fetch tin at Home — objective: “Pick up the collection tin”
-      - **Mini-game opens here:** “The window” (`coin-count`) — Coins in a row against the card. How: Drag each coin down onto the sill. A washer is not money. Scene: Coins on a window sill under a price card.
+      - **Mini-game opens here:** “The route” (`four-journeys`) — Reach every stop in time. How: Draw the way through every stop before the clock runs out. A bus across your line cuts it. Scene: A map with stops and a clock.
    2. Go to Kiosk corner (SoGood on Luria) — objective: “To the kiosk corner”
    - **What this way changes:** nothing material
 
@@ -1077,17 +1464,17 @@
 - **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); patience. A step on a road of his own.
 - **Who wants what:** Ofir gives it: “Dinner. Mine. The match is on after. No pressure.”
 - **What changes:** nothing material: what he chose is remembered
-- **Playable action:** He plays “The drawer”: Pull on two. Before it: reach Home → talk to Ofir.
+- **Playable action:** He plays “The call”: Ring before the coat goes on. Before it: reach Home → talk to Ofir.
 - **Establishing shot:** Wide on Home (on Shalom Aleichem), the gold hour, 18:10, 2021. Slate: on Shalom Aleichem · the gold hour · 18:10 · 2021.
 - **Blocking:** Ofir at Home; he comes in from the street side and moves by his own steps; nobody walks him there.
-- **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The match is on after dessert.”). During “The drawer” the camera does not move: precision input.
+- **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The match is on after dessert.”). During “The call” the camera does not move: precision input.
 - **Important prop:** sandwich
 - **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
 - **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Dinner only → no line: the aftermath card says it · Stay for the match too → no line: the aftermath card says it · Decline, keep in touch → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
-- **Contract (§4):** hook “Dinner. Mine. The match is on after. No pressure.” · need: Ofir asks it · collision “The match is on after dessert.” · approaches: 2 steps in the first way · play: The drawer: Pull on two · complication: Dinner only / Stay for the match too / Decline, keep in touch · payoff the aftermath card · aftermath: remembered by the life
+- **Contract (§4):** hook “Dinner. Mine. The match is on after. No pressure.” · need: Ofir asks it · collision “The match is on after dessert.” · approaches: 2 steps in the first way · play: The call: Ring before the coat goes on · complication: Dinner only / Stay for the match too / Decline, keep in touch · payoff the aftermath card · aftermath: remembered by the life
 
 **The offer**
 
@@ -1100,7 +1487,7 @@
 
 1. **Sit at his table** `his-table`
    1. Go to Home (on Shalom Aleichem) — objective: “Back to the front door”
-      - **Mini-game opens here:** “The drawer” (`drawer-pull`) — Pull on two. How: Drag down toward you when the light pulses. Scene: A stuck kitchen drawer.
+      - **Mini-game opens here:** “The call” (`phone-call`) — Ring before the coat goes on. How: Put a finger in the hole and turn it round to the stop. Scene: A wall phone with a dial beside a calendar.
    2. Talk to Ofir (The corner): Ofir: “Eat first. Talk later.”
    - **What this way changes:** nothing material
 
@@ -1327,6 +1714,8 @@
 **Every other line of this scene (variants the life chooses by what it remembers)**
 
 - `story.child.nobody-went-home`: “I’m here! By the rail! Here!”
+- `story.gold.nobody-went-home.lift-them`: “The night you lifted them up at the whistle: they say it is their first memory.”
+- `story.gold.nobody-went-home.the-old-crew`: “The old crew you found that night came to see it handed on. All of them.”
 - `story.heist.nobody-went-home.word`: “If they do it on Saturday, nobody in this street sleeps.”
 
 ### Age 44 (2022) · The ticket money `nobody-went-home-money`
@@ -1592,7 +1981,7 @@
 2. **Swap duties cleanly** `swap`
    1. Talk to Ofir (The corner): Ofir: “I’ll take tomorrow. Even.”
    2. Go to Kiosk corner (SoGood on Luria) — objective: “To the kiosk corner”
-      - **Mini-game opens here:** “The window” (`coin-count`) — Coins in a row against the card. How: Drag each coin down onto the sill. A washer is not money. Scene: Coins on a window sill under a price card.
+      - **Mini-game opens here:** “The call” (`phone-call`) — Ring before the coat goes on. How: Put a finger in the hole and turn it round to the stop. Scene: A wall phone with a dial beside a calendar.
    - **What this way changes:** the life remembers `script:F25:friday` = swapped · Ofir +1 (bond)
 
 3. **Go help with the gear instead** `gear`
@@ -1633,17 +2022,17 @@
 - **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); patience. A step on a road of his own.
 - **Who wants what:** Ofir gives it: “That’s where he always stood.”
 - **What changes:** nothing material: what he chose is remembered
-- **Playable action:** He plays “The encore”: Press on the line. Before it: reach The ground → talk to Ofir.
+- **Playable action:** He plays “The route”: Reach every stop in time. Before it: reach The ground → talk to Ofir.
 - **Establishing shot:** Wide on The ground (Bloomfield Stadium on Sheerit Israel), the gold hour, 17:30, 2022. Slate: Bloomfield Stadium on Sheerit Israel · the gold hour · 17:30 · 2022.
 - **Blocking:** Ofir at The ground; he comes in from the street side and moves by his own steps; nobody walks him there.
-- **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 17:30. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Nobody stands there now.”). During “The encore” the camera does not move: precision input.
+- **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 17:30. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Nobody stands there now.”). During “The route” the camera does not move: precision input.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** the gold hour (17:30): the sun 11° up in the north; the first lamps and windows coming on; exposure 1.10.
 - **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** Stop a moment → no line: the aftermath card says it · Walk on quietly → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
-- **Contract (§4):** hook “That’s where he always stood.” · need: Ofir asks it · collision “Nobody stands there now.” · approaches: 2 steps in the first way · play: The encore: Press on the line · complication: Stop a moment / Walk on quietly · payoff the aftermath card · aftermath: remembered by the life
+- **Contract (§4):** hook “That’s where he always stood.” · need: Ofir asks it · collision “Nobody stands there now.” · approaches: 2 steps in the first way · play: The route: Reach every stop in time · complication: Stop a moment / Walk on quietly · payoff the aftermath card · aftermath: remembered by the life
 
 **The offer**
 
@@ -1656,7 +2045,7 @@
 
 1. **Stand by the empty spot** `the-spot`
    1. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
-      - **Mini-game opens here:** “The encore” (`encore-beat`) — Press on the line. How: Press when the note reaches the line, let go when it ends. Scene: A small stage, a band on its last song, the count in the drummer’s hand..
+      - **Mini-game opens here:** “The route” (`four-journeys`) — Reach every stop in time. How: Draw the way through every stop before the clock runs out. A bus across your line cuts it. Scene: A map with stops and a clock.
    2. Talk to Ofir (The corner): Ofir: “Just there. Every week.”
    - **What this way changes:** nothing material
 
@@ -1692,17 +2081,17 @@
 - **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); urgency. A step on a road of his own.
 - **Who wants what:** Batya gives it: “New board, new gate. Some faces stayed.”
 - **What changes:** keeps “What stayed” in the Box · the life remembers `script:R-DIST:lived`
-- **Playable action:** He plays “The terrace”: Listen. Before it: reach The ground → talk to Batya.
+- **Playable action:** He plays “The encore”: Press on the line. Before it: reach The ground → talk to Batya.
 - **Establishing shot:** Wide on The ground (Bloomfield Stadium on Sheerit Israel), the gold hour, 17:30, 2022. Slate: Bloomfield Stadium on Sheerit Israel · the gold hour · 17:30 · 2022.
 - **Blocking:** Batya at The ground; he comes in from the street side and moves by his own steps; nobody walks him there.
-- **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 17:30. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“A steward knows your face.”). During “The terrace” the camera does not move: precision input.
+- **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 17:30. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“A steward knows your face.”). During “The encore” the camera does not move: precision input.
 - **Important prop:** What stayed
 - **Lighting:** the gold hour (17:30): the sun 11° up in the north; the first lamps and windows coming on; exposure 1.10.
 - **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Be a plain supporter → no line: the aftermath card says it · Take a new role, if asked → no line: the aftermath card says it · Stay at a distance → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
-- **Contract (§4):** hook “New board, new gate. Some faces stayed.” · need: Batya asks it · collision “A steward knows your face.” · approaches: 2 steps in the first way · play: The terrace: Listen · complication: Be a plain supporter / Take a new role, if asked / Stay at a distance · payoff the aftermath card · aftermath: keeps “What stayed” in the Box · the life remembers `script:R-DIST:lived`
+- **Contract (§4):** hook “New board, new gate. Some faces stayed.” · need: Batya asks it · collision “A steward knows your face.” · approaches: 2 steps in the first way · play: The encore: Press on the line · complication: Be a plain supporter / Take a new role, if asked / Stay at a distance · payoff the aftermath card · aftermath: keeps “What stayed” in the Box · the life remembers `script:R-DIST:lived`
 
 **The offer**
 
@@ -1715,7 +2104,7 @@
 
 1. **Read the new board** `the-board`
    1. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
-      - **Mini-game opens here:** “The terrace” (`terrace-echo`) — Listen. How: Watch the banner pulse, then tap the same rhythm back in the gap. Scene: A banner on a concrete terrace.
+      - **Mini-game opens here:** “The encore” (`encore-beat`) — Press on the line. How: Press when the note reaches the line, let go when it ends. Scene: A small stage, a band on its last song, the count in the drummer’s hand..
    2. Talk to Batya (Home): Batya: “You again. Welcome back.”
    - **What this way changes:** nothing material
 
@@ -1867,17 +2256,17 @@
 - **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A small job of the street.
 - **Who wants what:** Rafi gives it: “I’m closing up for good at the end of the month. Help me clear the shelves?”
 - **What changes:** keeps “The kiosk’s sign” in the Box · keeps “The album” in the Box (only if the life remembers `story:sold-album`)
-- **Playable action:** He plays “The door”: Keys, two tickets, the card. Before it: fetch bag at Kiosk corner.
+- **Playable action:** He plays “The call”: Ring before the coat goes on. Before it: fetch bag at Kiosk corner.
 - **Establishing shot:** Wide on Kiosk corner (SoGood on Luria), morning, 10:20, 2023. Slate: SoGood on Luria · morning · 10:20 · 2023.
 - **Blocking:** Rafi at Kiosk corner; he comes in from the street side and moves by his own steps; nobody walks him there.
-- **Camera plan:** Wide: Kiosk corner (SoGood on Luria) at 10:20. Medium: Rafi and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point. During “The door” the camera does not move: precision input.
+- **Camera plan:** Wide: Kiosk corner (SoGood on Luria) at 10:20. Medium: Rafi and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point. During “The call” the camera does not move: precision input.
 - **Important prop:** The kiosk’s sign · The album · bag · paper
 - **Lighting:** morning (10:20): the sun 50° up in the south-east; nothing lit yet: daylight only; exposure 1.12.
 - **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Rafi (the ways to do it are picked there); the turn after his first step, told as narration (none written); then the one last step.
 - **Outcome reaction:** the aftermath card says what stayed
 - **Handoff back to gameplay:** Control returns in the street at Kiosk corner; the next person with something for him is marked.
-- **Contract (§4):** hook “I’m closing up for good at the end of the month. Help me clear the shelves?” · need: Rafi asks it · collision none written · approaches: 1 step in the first way · play: The door: Keys, two tickets, the card · complication: none · payoff the aftermath card · aftermath: keeps “The kiosk’s sign” in the Box · keeps “The album” in the Box (only if the life remembers `story:sold-album`)
+- **Contract (§4):** hook “I’m closing up for good at the end of the month. Help me clear the shelves?” · need: Rafi asks it · collision none written · approaches: 1 step in the first way · play: The call: Ring before the coat goes on · complication: none · payoff the aftermath card · aftermath: keeps “The kiosk’s sign” in the Box · keeps “The album” in the Box (only if the life remembers `story:sold-album`)
 
 **The offer**
 
@@ -1890,7 +2279,7 @@
 
 1. **Help clear the shelves** `help-clear`
    1. Fetch 2 × bag at Kiosk corner — objective: “Carry the bags”
-      - **Mini-game opens here:** “The door” (`pocket-check`) — Keys, two tickets, the card. How: Drag what you need into the coat pocket. Tap a thing in the pocket to take it out. Scene: A hall table and a coat by the door.
+      - **Mini-game opens here:** “The call” (`phone-call`) — Ring before the coat goes on. How: Put a finger in the hole and turn it round to the stop. Scene: A wall phone with a dial beside a calendar.
    - **What this way changes:** Rafi +2 (bond)
 
 2. **Buy the last paper** `the-last-paper`
@@ -1917,17 +2306,17 @@
 - **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); patience. A step on a road of his own.
 - **Who wants what:** Batya gives it: “You were there. Draw what you saw.”
 - **What changes:** keeps “Two captions” in the Box
-- **Playable action:** He plays “The loupe”: Find the odd seam. Before it: fetch paper at Kiosk corner → talk to Batya.
+- **Playable action:** He plays “The counter”: Match every order before handover. Before it: fetch paper at Kiosk corner → talk to Batya.
 - **Establishing shot:** Wide on The ground (Bloomfield Stadium on Sheerit Israel), the gold hour, 17:30, 2023. Slate: Bloomfield Stadium on Sheerit Israel · the gold hour · 17:30 · 2023.
 - **Blocking:** Batya at The ground; he comes in from the street side and moves by his own steps; nobody walks him there.
-- **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 17:30. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Your drawing and the record don’t agree.”). During “The loupe” the camera does not move: precision input.
+- **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 17:30. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Your drawing and the record don’t agree.”). During “The counter” the camera does not move: precision input.
 - **Important prop:** Two captions · paper
 - **Lighting:** the gold hour (17:30): the sun 11° up in the north; the first lamps and windows coming on; exposure 1.10.
 - **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** Compare the sources → no line: the aftermath card says it · Keep both views → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
-- **Contract (§4):** hook “You were there. Draw what you saw.” · need: Batya asks it · collision “Your drawing and the record don’t agree.” · approaches: 2 steps in the first way · play: The loupe: Find the odd seam · complication: Compare the sources / Keep both views · payoff the aftermath card · aftermath: keeps “Two captions” in the Box
+- **Contract (§4):** hook “You were there. Draw what you saw.” · need: Batya asks it · collision “Your drawing and the record don’t agree.” · approaches: 2 steps in the first way · play: The counter: Match every order before handover · complication: Compare the sources / Keep both views · payoff the aftermath card · aftermath: keeps “Two captions” in the Box
 
 **The offer**
 
@@ -1940,7 +2329,7 @@
 
 1. **Sketch what you saw** `sketch-it`
    1. Fetch paper at Kiosk corner — objective: “Take the papers”
-      - **Mini-game opens here:** “The loupe” (`programme-hunt`) — Find the odd seam. How: Drag the loupe and rest it on what looks wrong. Then tap the kit that matches. Scene: Old prints and a glass loupe on a table.
+      - **Mini-game opens here:** “The counter” (`late-shift`) — Match every order before handover. How: Drag each order slip to the tray with its mark before the handover. Scene: A counter with three marked trays and order slips.
    2. Talk to Batya (Home): Batya: “From your step. What did you see?”
    - **What this way changes:** nothing material
 
@@ -2430,8 +2819,8 @@
 
 3. **Say not this time** `not`
    1. Go to Home (on Shalom Aleichem) — objective: “Back to the front door”
-      - **Mini-game opens here:** “The drawer” (`drawer-pull`) — Pull on two. How: Drag down toward you when the light pulses. Scene: A stuck kitchen drawer.
    2. Talk to Batya (Home): Batya: “Not tonight? Fair. It’ll ask again.”
+      - **Mini-game opens here:** “The encore” (`encore-beat`) — Press on the line. How: Press when the note reaches the line, let go when it ends. Scene: A small stage, a band on its last song, the count in the drummer’s hand..
    - **What this way changes:** the life remembers `script:F26:answer` = declined
 
 **The turn (told as it happens, after his first step)**
@@ -2521,6 +2910,8 @@
 
 **Every other line of this scene (variants the life chooses by what it remembers)**
 
+- `story.gold.no-reserved-place.a-new-one`: “We found somewhere new, together. The tickets are yours this time. Which gate is ours now? Who are you taking?”
+- `story.gold.no-reserved-place.the-old-step`: “You took me back to the old step. So the tickets are yours this time: the old gate, I bet. Who are you taking?”
 - `story.m.no-reserved-place.offer.back`: “Since your dad’s last trip I’ve counted the weeks. Show me where we stand now.”
 - `story.m.no-reserved-place.offer.drifted`: “I was no good at ringing. Nor were you. Show me where we stand now?”
 - `story.m.no-reserved-place.offer.reminded`: “You never let me disappear. Show me where we stand now.”
@@ -4586,6 +4977,8 @@
 
 **Every other line of this scene (variants the life chooses by what it remembers)**
 
+- `story.gold.the-way-home.stop-at-the-corner`: “You stopped at the corner. The kid waiting there asked me who you were. I told him.”
+- `story.gold.the-way-home.straight-home`: “You nodded and walked on. He’ll wait for somebody else. That’s what the corner is for.”
 - `story.m.the-way-home.offer.given`: “The youngest locked up last night. Walk back with me, the old way.”
 - `story.m.the-way-home.offer.kept`: “You locked up again. Come on, the old way home.”
 
@@ -7208,6 +7601,8 @@ Every remaining English line the story prints on this club, by family, with its 
 - `feel.cb.box`: “The Box is under the bed. I still open it, some nights.”
 - `feel.cb.came-late`: “The first time I came up the steps late. Today we’re there before the song.”
 - `feel.cb.dads-shirt`: “Dad’s old shirt. It still smells of his wardrobe.”
+- `feel.cb.gate-dad`: “That season I stood on his step at Gate 7, the long side. He pins the page up without asking where I’ll be.”
+- `feel.cb.gate-friends`: “That season I went in at Gate 5, behind the drum. He says he heard me from Gate 7. He didn’t. He did.”
 - `feel.cb.half-ticket`: “Half a ticket in the Box. The other half is somewhere in that crowd.”
 - `feel.cb.heard-outside`: “The first time, I only got the roar, through the wall. She gets the real thing.”
 - `feel.cb.owes`: “I still owe at the kiosk. They haven’t forgotten. Neither have I.”
@@ -7770,6 +8165,94 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.entry.who.when`: “Age [age] · [year] · Tel Aviv”
 - `story.entry.who.where`: “Age [age] · Tel Aviv”
 
+### `story.giver`
+
+- `story.giver.adam.voice`: “Today, not tomorrow. Tomorrow is for excuses.”
+- `story.giver.alex.voice`: “Another city, the same feeling. Ring me when you land.”
+- `story.giver.amit.voice`: “Check it twice. Print it once.”
+- `story.giver.asaf.voice`: “The gate opens at five. We’re there at three.”
+- `story.giver.barry.voice`: “Two steps up, left of the post. Mine since before you were born.”
+- `story.giver.coach.voice`: “Again. Slower. Now faster.”
+- `story.giver.crowd-aliza.voice`: “One ticket each. I know your face.”
+- `story.giver.crowd-dudu.voice`: “Back seat. Somebody has to start the song.”
+- `story.giver.crowd-erez.voice`: “Give me tape and one night, I’ll give you a wall.”
+- `story.giver.crowd-inbal.voice`: “Every coin counts. I count every coin.”
+- `story.giver.crowd-limor.voice`: “Side door. Quietly. Don’t make me sorry.”
+- `story.giver.crowd-lior.voice`: “Two phones, one line. Talk fast.”
+- `story.giver.crowd-maya.voice`: “Somebody always needs a hand. Today it’s yours.”
+- `story.giver.crowd-noam.voice`: “Sing me the old verse. The one they stopped singing.”
+- `story.giver.crowd-shani.voice`: “Don’t look at me. Look at the pitch. Now.”
+- `story.giver.dad.tic`: “He folds the paper open at the fixtures before he says good morning.”
+- `story.giver.dad.voice`: “Same step. Don’t be late: it’s rude to the team.”
+- `story.giver.dad.want`: “One more season on the same step, with you beside him.”
+- `story.giver.dor.voice`: “I kept the first leaflet. I keep everything.”
+- `story.giver.efi.voice`: “Last one out stacks the chairs. Today that’s you.”
+- `story.giver.fan-azoulay.voice`: “Eat. You can hate us on a full stomach.”
+- `story.giver.fan-erez-haifa.voice`: “Nice season. For you.”
+- `story.giver.freddy.voice`: “Remember the base? We said we’d go. So we go.”
+- `story.giver.gur-katamin.voice`: “Count me in. Four. Always four.”
+- `story.giver.keren.voice`: “No score tonight. Just the song.”
+- `story.giver.kiosk.tic`: “He counts the change twice, the second time with his eyes shut.”
+- `story.giver.kiosk.voice`: “Exact money, and the news is free.”
+- `story.giver.kiosk.want`: “To know the street’s news before the paper does.”
+- `story.giver.lina.voice`: “Two cities, one phone call. Leave it to me.”
+- `story.giver.liron.voice`: “Hold the aerial there. Don’t breathe.”
+- `story.giver.mate.tic`: “He bounces a ball off the kerb while he talks.”
+- `story.giver.mate.voice`: “Trust me. I’ve got a plan. Half a plan.”
+- `story.giver.mate.want`: “To be the one who found the way in first.”
+- `story.giver.melamed.voice`: “Feel it in your chest first. Then hit it.”
+- `story.giver.melanie.voice`: “My evening counts too. Ask me what it is.”
+- `story.giver.metuki.voice`: “Not on my list? Then you’re walking.”
+- `story.giver.michal.voice`: “Nothing closes while I’ve got the key.”
+- `story.giver.neighbour.tic`: “Waters the plant on the landing whether it needs it or not.”
+- `story.giver.neighbour.voice`: “I’m not nosy. The walls are thin.”
+- `story.giver.neighbour.want`: “A quiet stairwell on matchday.”
+- `story.giver.neta-katamin.voice`: “The bass is the floor. Everybody else stands on it.”
+- `story.giver.nico.voice`: “On my side of the border, you are my guest.”
+- `story.giver.organiser.voice`: “Name on the list, money in the envelope, seat on the bus.”
+- `story.giver.rachel.voice`: “Eat first. Then go and save the world.”
+- `story.giver.roma.voice`: “My city, my door. You get the good sofa.”
+- `story.giver.shlomi-tattoo.voice`: “See this? Ink never loses.”
+- `story.giver.soko.voice`: “If nobody writes it down, it didn’t happen.”
+- `story.giver.tamar.voice`: “Tell me one thing that isn’t football. Just one.”
+- `story.giver.teacher.voice`: “Homework first. Then the match.”
+- `story.giver.uli.voice`: “I drive, you read the signs, nobody touches the radio.”
+- `story.giver.usher.voice`: “Row, seat, smile. Next.”
+- `story.giver.vendor.voice`: “Hot, cold, cheap. Pick two.”
+- `story.giver.veteran.voice`: “I’ve seen worse. I’ve seen better. I came anyway.”
+- `story.giver.yaron.voice`: “I’ll drive. You bring the sandwiches.”
+- `story.giver.yevgeny.voice`: “Nobody sits. Not for ninety minutes, not for anything.”
+- `story.giver.yonatan.voice`: “Ten minutes. No football. I’ve got a song.”
+- `story.giver.yosef.voice`: “One voice first. Then the whole end.”
+
+### `story.gold`
+
+- `story.gold.flag.alone-first-gate`: “You went through the gate alone at eight. Today you led somebody else to it.”
+- `story.gold.flag.bet-azoulay`: “Azoulay paid the bet: a coffee and a nod, in front of his own lot.”
+- `story.gold.flag.bus-away.gave`: “The one you gave your away seat to, years back, is on this bus too. He has kept the seat beside him empty.”
+- `story.gold.flag.bus-away.owed`: “The big man who made up your fare is on the list. You square it, in ink, before anyone sits down.”
+- `story.gold.flag.bus-cup.seat`: “Your first morning tomorrow. You paid for a seat on the cup bus once: this one’s free. Be at the corner early.”
+- `story.gold.flag.bus-cup.waited`: “Your first morning tomorrow. You waited for the cup bus once and it never came. This one comes. Be at the corner early.”
+- `story.gold.flag.car-spare`: “First day at the new gate. You’ve got my spare key on your ring, so you drive. I don’t want to get lost at my age.”
+- `story.gold.flag.debt-mate`: “Ofir rings when he hears. Not one word about the four you still owe him.”
+- `story.gold.flag.drive-alone`: “You took the bus to your own test. That one in the window has a sign on it: never again.”
+- `story.gold.flag.drive-book`: “You read the whole manual in the car park. The theory is the same book with a pencil. I’ll drill you.”
+- `story.gold.flag.drive-guessed`: “You guessed the signs at the theory. The examiner didn’t. One more lesson, and learn them this time.”
+- `story.gold.flag.drive-lessons`: “Three lessons, and you still check the mirror twice. Good. Eight o’clock. Wear a shirt with a collar.”
+- `story.gold.flag.drive-theory-passed`: “The theory pass is in your pocket, folded in four. The examiner asks for it and you have it.”
+- `story.gold.flag.gate-end.new`: “You buy your own seat at your friends’ end. Barry would have shrugged and come along.”
+- `story.gold.flag.gate-end.old`: “You buy your own seat at Barry’s end, two steps up from where he stood.”
+- `story.gold.flag.helps-organiser`: “Michel keeps you the seat by the door: the helper’s seat.”
+- `story.gold.flag.list-first.gap`: “There is still a gap at the top of Soko’s list, where your name would be. He leaves it.”
+- `story.gold.flag.list-first.written`: “Your name is first on Soko’s list. The others ask you how.”
+- `story.gold.flag.list-minibus`: “The minibus names you kept: Ofir’s is on every trip, in your handwriting.”
+- `story.gold.flag.owe-crew`: “Remember when coins came over the heads for you? You still owe the crew for that ticket. There’s a kid at the coach door now. Short.”
+- `story.gold.flag.owe-group`: “Remember the pot the group passed you? There’s a kid at the coach door now, short. Your turn to pass it.”
+- `story.gold.flag.photo-names`: “Soko’s photo from the trips, the names written on the back: you show the little one which name is yours.”
+- `story.gold.flag.proof-witness`: “Soko still has you down as a witness. In his book, you saw it.”
+- `story.gold.flag.ring-home`: “You ring home from the kiosk phone, as she asked. Mum picks up on the first ring.”
+- `story.gold.flag.scarf-abroad`: “My cupboard is too full and the top shelf is too high for me now. The scarf you gave away over the border isn’t in it. Good. Come and take what is yours.”
+
 ### `story.heist`
 
 - `story.heist.a.buy`: “Buy it at the window”
@@ -8147,6 +8630,22 @@ Every remaining English line the story prints on this club, by family, with its 
 
 - `story.kept`: “Into the Box: [thing]”
 
+### `story.know`
+
+- `story.know.from.dads-radio`: “Heard from Dad’s radio, in your own ear.”
+- `story.know.from.other-radio`: “Heard from another radio, two rows down.”
+- `story.know.from.spectator`: “Heard from a man on the terrace, who heard it from someone.”
+- `story.know.from.spectator.passed`: “Heard from a man on the terrace. You passed it on before anyone checked.”
+- `story.know.from.the-stand`: “Heard from the stand itself.”
+- `story.know.from.tv`: “Seen on a television.”
+- `story.know.other.final`: “From the other ground: [home] [h]–[a] [away].”
+- `story.know.other.scored`: “[team] scored [n] away at [ground].”
+- `story.know.other.unknown`: “[home] v [away]: nobody near you had the final score.”
+- `story.know.ours.first-header`: “Pogi heads the first in on [minute]′.”
+- `story.know.ours.seven-later`: “Seven minutes later, Pogi.”
+- `story.know.ours.sixth-stoppage`: “Pogi makes it six in stoppage time.”
+- `story.know.stakes.level`: “Level on [pts] points and goal difference with [them]; the tiebreak was theirs.”
+
 ### `story.later`
 
 - `story.later.1`: “A year later.”
@@ -8161,6 +8660,29 @@ Every remaining English line the story prints on this club, by family, with its 
 
 - `story.map.next`: “The next mission starts here”
 - `story.map.side`: “A small job here”
+
+### `story.md`
+
+- `story.md.dad-side`: “His stand · beside [who]”
+- `story.md.dad-side.alone`: “His stand”
+- `story.md.dad-side.g`: “Gate [gate] · his stand · beside [who]”
+- `story.md.dad-side.g.alone`: “Gate [gate] · his stand”
+- `story.md.friends-side`: “Behind the goal · with [who]”
+- `story.md.friends-side.alone`: “Behind the goal”
+- `story.md.friends-side.g`: “Gate [gate] · behind the goal · with [who]”
+- `story.md.friends-side.g.alone`: “Gate [gate] · behind the goal”
+- `story.md.inside`: “Inside · with [who]”
+- `story.md.inside.alone`: “Inside”
+- `story.md.inside.g`: “Inside, through Gate [gate] · with [who]”
+- `story.md.inside.g.alone`: “Inside, through Gate [gate]”
+- `story.md.late`: “Up the stairs, late · with [who]”
+- `story.md.late.alone`: “Up the stairs, late”
+- `story.md.late.g`: “Gate [gate], up the stairs, late · with [who]”
+- `story.md.late.g.alone`: “Gate [gate], up the stairs, late”
+- `story.md.outside`: “Outside the wall · with [who]”
+- `story.md.outside.alone`: “Outside the wall”
+- `story.md.outside.g`: “Outside Gate [gate], against the wall · with [who]”
+- `story.md.outside.g.alone`: “Outside Gate [gate], against the wall”
 
 ### `story.mem`
 
