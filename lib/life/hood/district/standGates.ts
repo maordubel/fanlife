@@ -19,25 +19,25 @@ const inside = (p: V, s: readonly V[]): boolean => { let c = false; for (let i =
 /** the playing field inside the ground: the smallest mapped `pitch` whose middle is inside the outline (the real
  *  touchlines; a stadium is mapped as a pitch too, and where only the field is mapped it is the outline itself). No fixed
  *  area: a district drawn at less than real scale (Tel Aviv's walk is squeezed to 0.55) shrinks its pitch with it, so
- *  the pitch is read against the outline it stands in (more than a tenth of it, which leaves out the five-a-side cages) */
+ *  the pitch is read against the outline it stands in (more than a fifth of it, which leaves out the five-a-side cages) */
 export function groundPitch(shape: readonly V[], green: readonly {kind: string; p: readonly V[]}[]): V[] | null {
   const ring = open(shape), ra = area(ring); let best: V[] | null = null, ba = Infinity
   for (const g of green) { if (g.kind !== 'pitch' || g.p.length < 4) continue
     const q = open(g.p), c = {x: q.reduce((s, p) => s + p.x, 0) / q.length, z: q.reduce((s, p) => s + p.z, 0) / q.length}, a = area(q)
-    if (inside(c, ring) && a > ra * 0.1 && a < ba) { ba = a; best = q } }
+    if (inside(c, ring) && a > ra * 0.2 && a < ba) { ba = a; best = q } }
   return best
 }
 
 /**
  * Where a club's two stands really are round its ground, as compass bearings (0 = north, 90 = east) of the way out of
  * each stand's gate, with the source. A sourced side overrides "the side he comes from" (rule life-stand-gates).
- * Bloomfield (docs/life/bloomfield-reference.md): the gates are numbered round the ground with its blocks, 13, 1 and 2 on
- * the west (HaTkuma), 4/5 at the north end, 7/8 on the east (Groningen garden), 10/11 at the south end. Gate 7 (Dad's,
+ * Bloomfield (docs/life/bloomfield-reference.md): 13, 1 and 2 on the west (HaTkuma) and 7/8 on the east (Groningen garden)
+ * are sourced; 10/11 are "on the southern side" (maccabi-tlv.co.il), so 4/5 is the north end. Gate 7 (Dad's,
  * the family stand) is the east stand at the halfway line; Gate 5 (the lads') is the north end behind the goal.
  */
 export const GROUND_SIDES: Readonly<Record<string, {family?: number; ultras?: number; source: string; confidence: 'high' | 'medium' | 'low'}>> = {
   'hapoel-tel-aviv': {family: 90, ultras: 0, confidence: 'medium',
-    source: 'he.wikipedia אצטדיון בלומפילד, gate table (gates 13/1/2 west, 4/5, 7/8 east, 10/11; blocks numbered round the ground); maccabi-tlv.co.il stadium information (West: gates 1, 2/13; East: gates 7/8; South: sections 10 and 11). Gates 4/5 at the north end by the numbering.'},
+    source: 'he.wikipedia אצטדיון בלומפילד, gate table (gates 13/1/2 west, 4/5, 7/8 east, 10/11; blocks numbered round the ground); maccabi-tlv.co.il stadium information (West: gates 1, 2/13; East: gates 7/8; South: sections 10 and 11). Gates 4/5 at the north end because sections 10 and 11 are on the southern side and west and east are sourced.'},
 }
 
 /** a compass bearing in the district's frame (`District.turn`, degrees): the unit way it points in the game's x, z */

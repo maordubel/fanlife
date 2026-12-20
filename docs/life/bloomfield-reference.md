@@ -36,9 +36,9 @@ The story runs from 1983 into the 2000s, and most of its nights are 1983–2000.
 | Entrances, 2012 | the entrances at gates 7 and 8 were widened | he.wikipedia | high |
 | The rebuild | shut in 2016; reopened 25 Aug 2019 | he.wikipedia; en.wikipedia (renovated 2016–2019); [stadiumguide.com](https://www.stadiumguide.com/?p=22631) (the clubs played in Netanya meanwhile) | high |
 | Roof after the rebuild | "it was decided not to roof most of the stadium, to save costs": VIP/1 is covered, and stands 2 and 13 are partly covered (the west) | he.wikipedia | high |
-| Tiers after the rebuild | the east stand (gates 7, 7/8, 8) has two levels; the west, north and south stands have one | he.wikipedia gate table; the Maccabi Tel Aviv stadium page, as summarised by a web search | high |
+| Tiers after the rebuild | the east stand (gates 7, 7/8, 8) has two levels; the west, north and south stands have one | he.wikipedia gate table (blocks 2xx/3xx/4xx at gate 7 only): high; [stadiumdb.com](https://stadiumdb.com/stadiums/isr/bloomfield_stadium) (the two-tier east stand): medium | high (east two levels), medium (the others one) |
 | Cladding | the cladding of the faces was finished in 2020 | he.wikipedia | high |
-| Floodlights after the rebuild | carried on two steel arches over the long sides; no corner masts | a municipal description quoted through [stadiumdb.com](https://stadiumdb.com/stadiums/isr/bloomfield_stadium) (403 to direct fetch; read through a search summary); the owner's art `bloomNewSea` shows the two arches | medium |
+| Floodlights after the rebuild | carried on two massive steel trusses over the long sides; no corner masts | [stadiumdb.com](https://stadiumdb.com/stadiums/isr/bloomfield_stadium) ("two massive trusses"; 403 to direct fetch, read through a search summary). The owner's art `bloomNewSea` draws them as arches; "arch" is the art's word only. | medium |
 | Floodlights before the rebuild | masts at the corners; four in the game | THE WORKER art catalogue: `panoBloomWalk3` "red barriers, floodlight mast" (`docs/life/WORKER-ART-CATALOG.md`). No dated photo or text source was found, because Wikimedia rate-limited the photo reads on 20.12.2026. | low |
 | Seat and wall colours | not recorded by any source read. The owner's art `bloom80Goal` (1980s) shows red-painted terraces and railings, and `bloomOldGates` shows grey concrete with red-brown steel doors and a blue-and-white kerb. No yellow is used on Hapoel's surfaces (rule yellow-hapoel-only). | owner's art | low |
 
@@ -51,7 +51,7 @@ There are no `entrance` or `gate` nodes with a `ref` round the stadium in OSM (l
 | 13 | 21–23 | 201–203, 300–303 | 3,149 | West (partly roofed silver stand) | he.wikipedia; [maccabi-tlv.co.il](https://www.maccabi-tlv.co.il/en/the-club/bloomfield-stadium/stadium-information-2/) ("Silver Section West … Gates 2/13") | high |
 | VIP / 1 | 24–27 | 204–206 … | 1,316 | West, centre (roofed, press) | he.wikipedia; maccabi-tlv.co.il ("Gold Section: central location on the western side … via Gate 1") | high |
 | 2 | 28–30 | 207–209, 307–310 | 3,130 | West | he.wikipedia; maccabi-tlv.co.il | high |
-| 4/5 | 41–48 | 214–217, 311–318 | 4,842 | **North end**, behind the goal. At Hapoel games this is the Ultras Hapoel stand; at Maccabi games, the away end. | he.wikipedia (the ultras stand); north by the numbering: the blocks run 201→236 round the ground, west → 4/5 → east → 10/11 (south) | medium (side), high (use) |
+| 4/5 | 41–48 | 214–217, 311–318 | 4,842 | **North end**, behind the goal. At Hapoel games this is the Ultras Hapoel stand; at Maccabi games, the away end. | he.wikipedia (the ultras stand); north because maccabi-tlv.co.il puts "Sections 10 and 11 on the southern side", west and east are sourced, so the other end is the north | medium (side), high (use) |
 | 7 | 71–74 | 221–224, 319–324, 419–424 | 5,338 | **East** touchline, two levels after 2019; a family area in blocks 419–422 | he.wikipedia; maccabi-tlv.co.il ("East Sections: located at Gates 7/8", "family area for parents and children in blocks 419-422") | high |
 | 7/8, 8 | 75–80 | 225–231 … | 1,130 + 5,342 | East | he.wikipedia; maccabi-tlv.co.il | high |
 | 10/11 | 101–108 | 233–236, 332–339 | 4,861 | **South end**: Maccabi Fanatics at Maccabi games, the away end at Hapoel games | maccabi-tlv.co.il ("Sections 10 and 11 on the southern side"); he.wikipedia | high |
@@ -67,7 +67,8 @@ There are no `entrance` or `gate` nodes with a `ref` round the stadium in OSM (l
 | HaTkuma St (התקומה) | West. The stadium's address street. VIP parking on its stadium side. | OSM ways 742719139, 925622556; he.wikipedia | high |
 | Sheerit Israel St (שארית ישראל) | North, running east–west past the north end (Gates 4/5) | OSM way 184820055 | high |
 | HaThiya St (התחיה; "HaTehiya") | South-west to south-east, partly one-way, joining HaTkuma at the south-west corner | OSM ways 244256771, 685043143, 685043144 | high |
-| Amets St (אמץ), Hazak St (חזק), Etzion Gever (עציון גבר) | North-east, toward Kibbutz Galuyot Rd | OSM ways 31925094, 98867817, 184820082 | high |
+| Amets St (אמץ), Hazak St (חזק) | North-east, toward Kibbutz Galuyot Rd | OSM ways 31925094, 98867817 | high |
+| Etzion Gever (עציון גבר) | North, slightly west of the ground's centre (about 45 m west, 95 m north in the game frame) | OSM way 184820082, measured | high |
 | The forecourt round the stadium | a pedestrian way runs round the whole outline, with the gates on it | OSM way 1019035652 (`highway=pedestrian`) | high |
 | Derekh Ben Zvi (דרך בן צבי) | South, beyond HaThiya; bus stop "Bloomfield Stadium/Ben Zvi Road" on both sides of the road | OSM nodes [1803009272](https://www.openstreetmap.org/node/1803009272) and [5487893032](https://www.openstreetmap.org/node/5487893032) | high |
 | Derekh Kibbutz Galuyot | North-east; bus stop "Bloomfield Stadium/Kibbutz Galuyot Road" | OSM node [12172591306](https://www.openstreetmap.org/node/12172591306) | high |
