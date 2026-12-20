@@ -14,8 +14,8 @@ describe('LIFE · the life remembers (the writer\'s pass)', () => {
   it('every remembered line has words, and swaps a key the story really says', () => {
     for (const m of MEMORIES) { expect(STORY_WORDS[m.to], m.to).toBeTruthy(); expect(STORY_WORDS[m.key], m.key).toBeTruthy() }
     for (const a of AFTER) { expect(STORY_WORDS[a.key], a.key).toBeTruthy(); expect(missionById(a.mission), a.mission).toBeTruthy() }
-    // no club, no date, no score in what is remembered
-    for (const k of [...MEMORIES.map(m => m.to), ...AFTER.map(a => a.key)]) expect(STORY_WORDS[k]).not.toMatch(/\d/)
+    // no club, no date, no score in what is remembered (a gate's number is a place the owner named on screen, not a fact)
+    for (const k of [...MEMORIES.map(m => m.to), ...AFTER.map(a => a.key)]) expect(STORY_WORDS[k]!.replace(/\bGate [57]\b/g, 'Gate')).not.toMatch(/\d/)
   })
 
   it('the choices that were set and never read are read now', () => {

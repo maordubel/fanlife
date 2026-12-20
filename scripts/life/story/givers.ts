@@ -28,7 +28,7 @@ import {GIVERS, STREET_GIVERS, giverHere, giverPresence, type Domain} from '@/li
 export const OUT = 'lib/life/hood/story/givers-map.ts'
 
 /** missions another branch is changing now (claude/life-pilots-abc): their person stays as written */
-const HELD: ReadonlySet<string> = new Set(['the-way-in', 'hta-how-many', 'the-same-step', 'hta-the-double'])
+const HELD: ReadonlySet<string> = new Set(['the-way-in', 'hta-how-many', 'the-same-step'])
 /** the screenplay's identities that are one of the street's four by another name (THE WORKER's names) */
 const IDENTITY: Readonly<Record<string, string>> = {kobi: 'dad', ofir: 'mate', shopkeeper: 'kiosk', batya: 'neighbour', pogi: 'mate'}
 /** a line only its own speaker can say */
@@ -84,6 +84,9 @@ const PIN: Readonly<Record<string, string>> = {
   'md22-three-passes': 'mate',
   // Dad's side is Dad's; the way's third leg is the driver's (two beats one life would meet twice otherwise)
   'fen-dads-side': 'dad', 'r-way-s3': 'uli',
+  // the Hapoel canon stations ask in the screenplay's own mouths (rule life-playable-screenplay): Efi hands over the hall's
+  // stall in 1993, Ofir (the mate) asks for the 1999 minibus, Kobi (Dad) for the crowd of 13 May and the Double's gate
+  'hta-cup-stall': 'efi', 'hta-sixteen-years': 'mate', 'hta-four-days': 'dad', 'hta-the-double': 'dad',
 }
 
 const words = (m: Mission): string => [m.id.replace(/-/g, ' '), STORY_WORDS[`story.m.${m.id}.title`], STORY_WORDS[`story.m.${m.id}.offer`], STORY_WORDS[`story.m.${m.id}.c`],
