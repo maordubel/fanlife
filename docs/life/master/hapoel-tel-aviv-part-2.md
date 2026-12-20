@@ -1,5 +1,154 @@
 # LIFE — THE MASTER SCRIPT · Hapoel Tel Aviv · part 2
 
+### Age 40 (2018) · The Empty Seat `the-empty-seat`
+
+*Chapter · Adult · given by Dad at The ground · matchday · 16:50 (afternoon) · quiet: he may let it go at no cost*
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); grief, kept quiet and never forced; the build toward kick-off. A chapter of the spine.
+- **Who wants what:** Dad gives it: “The steps have beaten me. I’ll listen from my chair. My seat is yours to fill, or to lea…”
+- **What changes:** the life remembers `story:dad-steps` · keeps “The number off the seat beside you” in the Box
+- **Playable action:** He plays “One thing to give”: Choose one thing to give. Before it: reach Home → reach The ground.
+- **Establishing shot:** Wide on The ground (Bloomfield Stadium on Sheerit Israel), afternoon, 16:50, 2018. Slate: Bloomfield Stadium on Sheerit Israel · afternoon · 16:50 · 2018.
+- **Blocking:** Dad at The ground; he comes in from the street side and moves by his own steps; nobody walks him there.
+- **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 16:50, the street walking toward the ground. Medium: Dad and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The seat beside you. His scarf in your hand. At home, he has the radi…”). During “One thing to give” the camera does not move: precision input.
+- **Important prop:** The number off the seat beside you · scarf
+- **Lighting:** afternoon (16:50): the sun 22° up in the north-west; nothing lit yet: daylight only; exposure 1.12.
+- **Sound:** the street’s air (amb-street-day, 22%); the crowd bed full at the gate (30%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** The offer at Dad (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
+- **Outcome reaction:** Lay the scarf on it → no line: the aftermath card says it · Give the seat to somebody → no line: the aftermath card says it
+- **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
+- **Contract (§4):** hook “The steps have beaten me. I’ll listen from my chair. My seat is yours to fill, or to lea…” · need: Dad asks it · collision “The seat beside you. His scarf in your hand. At home, he has the radio on.” · approaches: 2 steps in the first way · play: One thing to give: Choose one thing to give · complication: Lay the scarf on it / Give the seat to somebody · payoff the aftermath card · aftermath: the life remembers `story:dad-steps` · keeps “The number off the seat beside you” in the Box
+
+**The offer**
+
+> **Dad:** “The steps have beaten me. I’ll listen from my chair. My seat is yours to fill, or to leave.”
+
+- If he comes back while it is open — Dad: “The seat. Who sits there today?”
+- When it is done — Dad: “You went for both of us. Now tell me.”
+
+**How he does it (3 ways; the ones with no condition are always open)**
+
+1. **Leave his seat empty** `leave-it-empty`
+   1. Go to Home (on Shalom Aleichem) — objective: “Back to the front door”
+      - **Mini-game opens here:** “One thing to give” (`keepsake-give`) — Choose one thing to give. How: Drag one thing into their hands and hold it there until it’s theirs. Scene: A shelf with a shirt, a scarf and a badge. Two open hands below..
+   2. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
+   - **What this way changes:** the life remembers `story:seat-beside` = empty
+
+2. **The little one sits there now** `the-little-one`
+   1. Talk to Batya (Home): Batya: “Let the little one sit there. Seats like that should be warm.”
+   2. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
+      - **Mini-game opens here:** “One thing to give” (`keepsake-give`) — Choose one thing to give. How: Drag one thing into their hands and hold it there until it’s theirs. Scene: A shelf with a shirt, a scarf and a badge. Two open hands below..
+   - **What this way changes:** the life remembers `story:seat-beside` = child · The little one +2 (bond)
+
+3. **Take his scarf off the hook** `his-scarf`
+   1. Fetch scarf at Home — objective: “Fetch your scarf”
+      - **Mini-game opens here:** “One thing to give” (`keepsake-give`) — Choose one thing to give. How: Drag one thing into their hands and hold it there until it’s theirs. Scene: A shelf with a shirt, a scarf and a badge. Two open hands below..
+   2. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
+   - **What this way changes:** the life remembers `story:seat-beside` = scarf · Dad +1 (bond)
+
+**The turn (told as it happens, after his first step)**
+
+> “The seat beside you. His scarf in your hand. At home, he has the radio on.”
+
+- **Lay the scarf on it** `scarf-on-it` → Dad +1 (bond)
+- **Give the seat to somebody** `give-it` → Batya +1 (bond) · reputation +1
+
+**The one last step every way ends on:** Talk to Dad (Home): Dad: “Well? From the start. Slowly. Who sat in my seat?”
+
+**Aftermath**
+
+> Home. He is in his chair by the radio, where you first heard any of this, and he wants every minute.
+
+- **What is true afterwards, whatever he chose:** the life remembers `story:dad-steps` · keeps “The number off the seat beside you” in the Box
+
+**Every other line of this scene (variants the life chooses by what it remembers)**
+
+- `story.gold.the-empty-seat.give-it`: “The man you gave Dad’s seat to waves from three rows down. He kept it.”
+- `story.gold.the-empty-seat.scarf-on-it`: “The scarf you laid on his seat is round your neck today, to show Ofir where we stand.”
+- `story.m.the-empty-seat.skip`: “Stay in and listen with him.”
+- `story.m.the-empty-seat.skipped`: “You stay in. Two chairs, one radio, his scarf on the hook.”
+- `story.mum.the-empty-seat`: “Mum, at the door, his coat still on its hook: “Go on. He’ll listen with me.””
+
+### Age 40 (2018) · His step, her door `m20-barrys-step`
+
+*Small job · Adult · given by Batya at The ground · matchday · 16:50 (afternoon)*
+
+**Open when:** the life remembers `script:F12:done`.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); the build toward kick-off. A small job of the street.
+- **Who wants what:** Batya gives it: “Twenty years on that step, and today it’s taken. Find us a spot.”
+- **What changes:** the life remembers `script:F24:batya`
+- **Playable action:** He plays “Sightlines”: Let every small one see. Before it: reach The ground → talk to Batya.
+- **Establishing shot:** Wide on The ground (Bloomfield Stadium on Sheerit Israel), afternoon, 16:50, 2018. Slate: Bloomfield Stadium on Sheerit Israel · afternoon · 16:50 · 2018.
+- **Blocking:** Batya at The ground; he comes in from the street side and moves by his own steps; nobody walks him there.
+- **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 16:50, the street walking toward the ground. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Years on, outside her kitchen door. What do you bring?”). During “Sightlines” the camera does not move: precision input.
+- **Important prop:** sandwich
+- **Lighting:** afternoon (16:50): the sun 22° up in the north-west; nothing lit yet: daylight only; exposure 1.12.
+- **Sound:** the street’s air (amb-street-day, 22%); the crowd bed full at the gate (30%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
+- **Outcome reaction:** The old food tub → no line: the aftermath card says it · The shirt photo → no line: the aftermath card says it · Hum the old song → no line: the aftermath card says it
+- **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
+- **Contract (§4):** hook “Twenty years on that step, and today it’s taken. Find us a spot.” · need: Batya asks it · collision “Years on, outside her kitchen door. What do you bring?” · approaches: 2 steps in the first way · play: Sightlines: Let every small one see · complication: The old food tub / The shirt photo / Hum the old song · payoff the aftermath card · aftermath: the life remembers `script:F24:batya`
+
+**The offer**
+
+> **Batya:** “Twenty years on that step, and today it’s taken. Find us a spot.”
+
+- If he comes back while it is open — Batya: “The terrace. Near post.”
+- When it is done — Batya: “We can still see the post.”
+
+**How he does it (3 ways; the ones with no condition are always open)**
+
+1. **Look for a spot beside him** `step`
+   1. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
+   2. Talk to Batya (Home): Batya: “Slide along. Not the front. Beside me.”
+      - **Mini-game on this line:** “Sightlines” (`four-sightlines`) — Let every small one see. How: Drag people between the steps until every small one can see.
+   - **What this way changes:** the life remembers `script:F23:step` = looked
+
+2. **Go down to the front alone** `front`
+   1. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
+      - **Mini-game opens here:** “The table” (`three-yeses`) — A yes for every job. How: Drag a job to a person. They say yes only if their evening fits. Scene: A table with three jobs and three volunteers.
+   2. Go to The pitch (on HaRav Kook) — objective: “To the pitch”
+   - **What this way changes:** the life remembers `script:F23:step` = front
+
+3. **Take the old tub to her door** `tub`
+   1. Fetch sandwich at Home — objective: “Pick up something to eat”
+      - **Mini-game opens here:** “The table” (`three-yeses`) — A yes for every job. How: Drag a job to a person. They say yes only if their evening fits. Scene: A table with three jobs and three volunteers.
+   2. Talk to Batya (Home): Batya: “She’ll want the tub back. And the truth.”
+   - **What this way changes:** the life remembers `script:F24:door` = tub
+
+**The turn (told as it happens, after his first step)**
+
+> “Years on, outside her kitchen door. What do you bring?”
+
+- **The old food tub** `the-tub` → the life remembers `script:F24:icebreaker` = tub · Batya +1 (bond)
+- **The shirt photo** `the-photo` → the life remembers `script:F24:icebreaker` = photo
+- **Hum the old song** `the-song` → the life remembers `script:F24:icebreaker` = song · leans toward the music life — opens: “Soundcheck” (bio-music), “Two minutes to the encore” (home-encore), “The back row sings late” (crowd-sings-late), “Only a sketch” (r-create-s1)
+
+**The last word (on the last step)**
+
+> “The door opens a crack. “You better have a good story.””
+
+- **Tell her the truth** `truth` → the life remembers `script:F24:told` = truth · Batya +2 (bond)
+- **Make an excuse** `excuse` → the life remembers `script:F24:told` = excuse
+
+**The one last step every way ends on:** Talk to Batya (Home): Batya: “Same step next week.”
+
+**Aftermath**
+
+> A step kept beside a friend. A door that opened, or stayed half shut.
+
+- **What is true afterwards, whatever he chose:** the life remembers `script:F24:batya`
+
+**Every other line of this scene (variants the life chooses by what it remembers)**
+
+- `story.mem.card.m20-barrys-step.clean`: “Beside him, the near post in view.”
+- `story.mem.card.m20-barrys-step.part`: “A head or two in the way, all game.”
+
 ### Age 40–48 (2018) · Something I made `yonatan-recording`
 
 *Conversation · with Yonatan (the friend from the other side) · The supporters’ café · played once; a person offers at most one a week*
@@ -7821,6 +7970,23 @@ Every remaining English line the story prints on this club, by family, with its 
 ### `story.bridge`
 
 - `story.bridge`: “Same street. A little taller.”
+
+### `story.canon`
+
+- `story.canon.cb.broom`: “The hall’s floor knows your broom by now.”
+- `story.canon.cb.bus`: “Last cup, you were on the 18:30 with a banner on your knees.”
+- `story.canon.cb.dads-set`: “Dad watched basketball once, for you. He hasn’t mentioned it. He hasn’t forgotten.”
+- `story.canon.cb.his-hand`: “Four days ago he held on past the whistle. He hasn’t really let go.”
+- `story.canon.cb.note`: “Efi still has your signed note. Folded in four, in her coat.”
+- `story.canon.cb.ofir`: “Ofir still asks what your face looked like that night.”
+- `story.canon.cb.radio`: “Last final, a small radio far away. This one you’ll see.”
+- `story.canon.cb.second-half`: “Last cup you came in at the second half. Not this time.”
+- `story.canon.cb.steps`: “Four days ago you waved from the steps. He saw.”
+- `story.canon.cb.walked-ahead`: “Last final you walked in ahead of him. He remembers.”
+- `story.canon.cb.wall`: “Last time there was a wall between you and the noise.”
+- `story.canon.gates.both`: “Gate 7, Gate 5, and back again. You know both doors now, and who waits at each.”
+- `story.canon.gates.five`: “Gate 5, every time now. Dad waited at the other end anyway.”
+- `story.canon.gates.seven`: “Gate 7, every time. Dad has stopped saying it; he just walks.”
 
 ### `story.card`
 

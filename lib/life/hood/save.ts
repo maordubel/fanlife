@@ -149,9 +149,10 @@ export function restore(run: HoodRun, s: HoodSave): void {
   sim.got = sim.got.map((_, i) => !!s.got[i])
   const b = level.bounds
   if (s.x >= b.x0 && s.x <= b.x1 && s.z >= b.z0 && s.z <= b.z1) {
-    // Older layouts stored absolute positions. Resolve once before the first camera frame.
+    // Older layouts stored absolute positions. Resolve once before the first camera frame, on every level: the made-up
+    // street moves its blocks too (fast-check, tests/life-model-save.test.ts, found an old save inside one).
     // Keep the fresh spawn if only a distant road (possibly across the city) fits.
-    const pos = level.hood?.city?.district ? nearestOpen(level, s.x, s.z, 8) : s
+    const pos = nearestOpen(level, s.x, s.z, 8)
     if (pos && Math.hypot(pos.x - s.x, pos.z - s.z) <= 8 &&
         pos.x >= b.x0 && pos.x <= b.x1 && pos.z >= b.z0 && pos.z <= b.z1) {
       sim.x = pos.x; sim.z = pos.z
