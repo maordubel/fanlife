@@ -19,12 +19,103 @@ type S = Pick<StoryState, 'flags' | 'keeps'>
 const is = (f: string, v: string | number | boolean = true) => (s: S) => s.flags[f] === v
 const on = (f: string) => (s: S) => !!s.flags[f]
 
+/**
+ * GOLD EXTRA (owner, 19.12.2026, ledger questions 7 and 8; rule life-story-variety) — for the owner's review.
+ * Every turn of a written chapter is heard again later (`story:met:<chapter>` is the answer the director records), and
+ * every choice that was set and never read is read back, each by the person it touched, once. Words: giver-words.ts.
+ */
+const met = (s: S, f: string, v: string) => s.flags[f] === v
+/** decision 7 and 8: a later OFFER said the way his old answer makes it (the first that holds wins, before the older lines) */
+export const GOLD_MEMORIES: readonly {key: string; when: (s: S) => boolean; to: string}[] = [
+  {key: 'story.m.her-seat.offer', when: s => met(s, 'story:met:first-noise', 'run'), to: 'story.gold.first-noise.run'},
+  {key: 'story.m.her-seat.offer', when: s => met(s, 'story:met:first-noise', 'ask'), to: 'story.gold.first-noise.ask'},
+  {key: 'story.m.the-armchair.offer', when: s => met(s, 'story:met:the-far-job', 'one-last-match'), to: 'story.gold.the-far-job.one-last-match'},
+  {key: 'story.m.the-armchair.offer', when: s => met(s, 'story:met:the-far-job', 'radio-with-dad'), to: 'story.gold.the-far-job.radio-with-dad'},
+  {key: 'story.m.dads-last-away.offer', when: s => met(s, 'story:met:the-armchair', 'correct-him'), to: 'story.gold.the-armchair.correct-him'},
+  {key: 'story.m.dads-last-away.offer', when: s => met(s, 'story:met:the-armchair', 'let-him'), to: 'story.gold.the-armchair.let-him'},
+  {key: 'story.m.nobody-went-home.offer', when: s => met(s, 'story:met:their-saturday', 'wave'), to: 'story.gold.their-saturday.wave'},
+  {key: 'story.m.nobody-went-home.offer', when: s => met(s, 'story:met:their-saturday', 'their-name'), to: 'story.gold.their-saturday.their-name'},
+  {key: 'story.m.who-holds-the-tickets.offer', when: s => met(s, 'story:met:no-reserved-place', 'the-old-step'), to: 'story.gold.no-reserved-place.the-old-step'},
+  {key: 'story.m.who-holds-the-tickets.offer', when: s => met(s, 'story:met:no-reserved-place', 'a-new-one'), to: 'story.gold.no-reserved-place.a-new-one'},
+  // the very end: the mate's idle word after the walk home
+  {key: 'story.idle.mate', when: s => met(s, 'story:met:the-way-home', 'stop-at-the-corner'), to: 'story.gold.the-way-home.stop-at-the-corner'},
+  {key: 'story.idle.mate', when: s => met(s, 'story:met:the-way-home', 'straight-home'), to: 'story.gold.the-way-home.straight-home'},
+  // decision 8: the cup bus, the driving lessons, the loans
+  {key: 'story.m.the-only-bus.offer', when: s => met(s, 'bus:cup', 'seat'), to: 'story.gold.flag.bus-cup.seat'},
+  {key: 'story.m.the-only-bus.offer', when: s => met(s, 'bus:cup', 'waited'), to: 'story.gold.flag.bus-cup.waited'},
+  {key: 'story.m.drive-own-car.offer', when: s => !!s.flags['drive:alone'], to: 'story.gold.flag.drive-alone'},
+  {key: 'story.m.drive-the-test.offer', when: s => s.flags['drive:lesson'] === 3, to: 'story.gold.flag.drive-lessons'},
+  {key: 'story.m.drive-the-theory.offer', when: s => !!s.flags['drive:read-the-book'], to: 'story.gold.flag.drive-book'},
+  {key: 'story.m.drive-the-retest.offer', when: s => met(s, 'drive:theory', 'guessed'), to: 'story.gold.flag.drive-guessed'},
+  {key: 'story.m.dads-cupboard.offer', when: s => !!s.flags['gave:scarf-abroad'], to: 'story.gold.flag.scarf-abroad'},
+  {key: 'story.m.paying-back.offer', when: s => !!s.flags['story:owe:crew'], to: 'story.gold.flag.owe-crew'},
+  {key: 'story.m.paying-back.offer', when: s => !!s.flags['story:owe:group'], to: 'story.gold.flag.owe-group'},
+]
+/** decision 7 and 8: a later AFTERMATH card says the line his old answer earned */
+export const GOLD_AFTER: readonly {mission: string; when: (s: S) => boolean; key: string}[] = [
+  {mission: 'the-empty-seat', when: s => met(s, 'story:met:her-seat', 'hold'), key: 'story.gold.her-seat.hold'},
+  {mission: 'the-empty-seat', when: s => met(s, 'story:met:her-seat', 'share'), key: 'story.gold.her-seat.share'},
+  {mission: 'arms-up', when: s => met(s, 'story:met:monday-colours', 'stand'), key: 'story.gold.monday-colours.stand'},
+  {mission: 'arms-up', when: s => met(s, 'story:met:monday-colours', 'laugh'), key: 'story.gold.monday-colours.laugh'},
+  {mission: 'dads-hero', when: s => met(s, 'story:met:no-ticket', 'truth'), key: 'story.gold.no-ticket.truth'},
+  {mission: 'dads-hero', when: s => met(s, 'story:met:no-ticket', 'cover'), key: 'story.gold.no-ticket.cover'},
+  {mission: 'the-calendar', when: s => met(s, 'story:met:the-room', 'speak'), key: 'story.gold.the-room.speak'},
+  {mission: 'the-calendar', when: s => met(s, 'story:met:the-room', 'listen'), key: 'story.gold.the-room.listen'},
+  {mission: 'stand-through-it', when: s => met(s, 'story:met:the-same-step', 'stay'), key: 'story.gold.the-same-step.stay'},
+  {mission: 'stand-through-it', when: s => met(s, 'story:met:the-same-step', 'wave'), key: 'story.gold.the-same-step.wave'},
+  {mission: 'the-new-gate', when: s => met(s, 'story:met:sunday-table', 'stay-with-them'), key: 'story.gold.sunday-table.stay-with-them'},
+  {mission: 'the-new-gate', when: s => met(s, 'story:met:sunday-table', 'bring-the-crew'), key: 'story.gold.sunday-table.bring-the-crew'},
+  {mission: 'the-bucket', when: s => met(s, 'story:met:just-there', 'no-thank-you'), key: 'story.gold.just-there.no-thank-you'},
+  {mission: 'the-bucket', when: s => met(s, 'story:met:just-there', 'just-turn-up'), key: 'story.gold.just-there.just-turn-up'},
+  {mission: 'the-key', when: s => met(s, 'story:met:the-vote', 'answer'), key: 'story.gold.the-vote.answer'},
+  {mission: 'the-key', when: s => met(s, 'story:met:the-vote', 'listen'), key: 'story.gold.the-vote.listen'},
+  {mission: 'dads-cupboard', when: s => met(s, 'story:met:the-new-gate', 'a-new-step'), key: 'story.gold.the-new-gate.a-new-step'},
+  {mission: 'dads-cupboard', when: s => met(s, 'story:met:the-new-gate', 'where-dad-stands'), key: 'story.gold.the-new-gate.where-dad-stands'},
+  {mission: 'their-saturday', when: s => met(s, 'story:met:arms-up', 'grow-into-it'), key: 'story.gold.arms-up.grow-into-it'},
+  {mission: 'their-saturday', when: s => met(s, 'story:met:arms-up', 'roll-the-sleeves'), key: 'story.gold.arms-up.roll-the-sleeves'},
+  {mission: 'no-reserved-place', when: s => met(s, 'story:met:the-empty-seat', 'scarf-on-it'), key: 'story.gold.the-empty-seat.scarf-on-it'},
+  {mission: 'no-reserved-place', when: s => met(s, 'story:met:the-empty-seat', 'give-it'), key: 'story.gold.the-empty-seat.give-it'},
+  {mission: 'who-holds-the-tickets', when: s => met(s, 'story:met:the-bucket', 'count-it-in-public'), key: 'story.gold.the-bucket.count-it-in-public'},
+  {mission: 'who-holds-the-tickets', when: s => met(s, 'story:met:the-bucket', 'trust-them'), key: 'story.gold.the-bucket.trust-them'},
+  {mission: 'handed-on', when: s => met(s, 'story:met:nobody-went-home', 'lift-them'), key: 'story.gold.nobody-went-home.lift-them'},
+  {mission: 'handed-on', when: s => met(s, 'story:met:nobody-went-home', 'the-old-crew'), key: 'story.gold.nobody-went-home.the-old-crew'},
+  // decision 8
+  {mission: 'lead-the-way', when: s => !!s.flags['alone:first-gate'], key: 'story.gold.flag.alone-first-gate'},
+  {mission: 'the-promise', when: s => !!s.flags['bet:azoulay'], key: 'story.gold.flag.bet-azoulay'},
+  {mission: 'the-news', when: s => !!s.flags['debt:mate'], key: 'story.gold.flag.debt-mate'},
+  {mission: 'drive-the-test', when: s => !!s.flags['drive:theory:passed'], key: 'story.gold.flag.drive-theory-passed'},
+  {mission: 'own-seat', when: s => met(s, 'gate:end', 'old'), key: 'story.gold.flag.gate-end.old'},
+  {mission: 'own-seat', when: s => met(s, 'gate:end', 'new'), key: 'story.gold.flag.gate-end.new'},
+  {mission: 'the-only-bus', when: s => !!s.flags['helps:organiser'], key: 'story.gold.flag.helps-organiser'},
+  {mission: 'the-only-bus', when: s => met(s, 'bus:away', 'gave'), key: 'story.gold.flag.bus-away.gave'},
+  {mission: 'the-only-bus', when: s => met(s, 'bus:away', 'owed'), key: 'story.gold.flag.bus-away.owed'},
+  {mission: 'away-abroad', when: s => met(s, 'list:first', 'written'), key: 'story.gold.flag.list-first.written'},
+  {mission: 'away-abroad', when: s => met(s, 'list:first', 'gap'), key: 'story.gold.flag.list-first.gap'},
+  {mission: 'the-drift', when: s => met(s, 'list:minibus', 'kept'), key: 'story.gold.flag.list-minibus'},
+  {mission: 'their-first', when: s => met(s, 'photo:names', 'asked'), key: 'story.gold.flag.photo-names'},
+  {mission: 'the-steps', when: s => !!s.flags['proof:witness'], key: 'story.gold.flag.proof-witness'},
+  {mission: 'first-away', when: s => !!s.flags['rule:ring-home'], key: 'story.gold.flag.ring-home'},
+]
+/** decision 8: the spare key on his ring offers the new gate's first day differently (after the life that left town) */
+const GOLD_LATE: readonly {key: string; when: (s: S) => boolean; to: string}[] = [
+  {key: 'story.m.the-new-gate.offer', when: s => !!s.flags['car:spare-of-dads'], to: 'story.gold.flag.car-spare'},
+]
+
 /** a line that is said differently because of what he did: the first that holds wins */
 export const MEMORIES: readonly {key: string; when: (s: S) => boolean; to: string}[] = [
+  ...GOLD_MEMORIES,
   // the same thing, met a second time (the entry round, 7.12.2026): the scarf and the shirt are already his, so the chapter knows it
   {key: 'story.m.f02-colour.offer', when: s => s.keeps.includes('scarf'), to: 'story.mem.f02-colour.offer.scarf'},
   {key: 'story.m.f03-window.offer', when: s => s.keeps.includes('shirt'), to: 'story.mem.f03-window.offer.shirt'},
   // the street knows him by name and by what he did (the entry round): an idle word is the newest deed that person saw, said back
+  // the first time in, lived in the stand (owner calls 19.12.2026): the goal he saw at eight is what Dad says back first
+  // Pilot B (knowing.ts): checked against a second radio, or a stranger's word passed down the row unchecked
+  {key: 'story.m.hta-how-many.aftermath', when: is('track:hta-how-many', 'check-it'), to: 'story.m.hta-how-many.aftermath.checked'},
+  {key: 'story.m.hta-how-many.aftermath', when: s => s.flags['track:hta-how-many'] === 'pass-it-now' && s.flags['track:hta-how-many:way'] === 'board', to: 'story.m.hta-how-many.aftermath.rumour'},
+  // Pilot A: the first time in, shut out (miss.ts → WITNESS_BY_WAY): the wall is what he keeps (late is Season One's own line)
+  {key: 'story.m.the-way-in.aftermath', when: is('story:witness:the-way-in', 'heard-outside'), to: 'story.mem.the-way-in.aftermath.outside'},
+  {key: 'story.m.the-way-in.aftermath', when: s => !!s.flags['stand:goal:the-way-in'], to: 'story.mem.the-way-in.aftermath.goal'},
+  {key: 'story.idle.dad', when: s => !!s.flags['stand:goal:the-way-in'] && !!s.flags['story:done:the-way-in'], to: 'story.mem.idle.dad.way-in.goal'},
   {key: 'story.idle.dad', when: on('story:done:the-way-in'), to: 'story.mem.idle.dad.way-in'},
   {key: 'story.idle.dad', when: is('script:OPEN:radio-shared'), to: 'story.mem.idle.dad.radio'},
   {key: 'story.idle.mate', when: is('script:OPEN:wall', 'score'), to: 'story.mem.idle.mate.score'},
@@ -49,6 +140,7 @@ export const MEMORIES: readonly {key: string; when: (s: S) => boolean; to: strin
   ...(['promise', 'club', 'both'] as const).map(v => ({key: 'story.m.the-calendar.offer', when: is('story:chose', v), to: `story.m.the-calendar.offer.${v}`})),
   // he left town: the new gate knows it
   {key: 'story.m.the-new-gate.offer', when: on('story:route:far'), to: 'story.m.the-new-gate.offer.far'},
+  ...GOLD_LATE,
   // the first shirt, the other way round
   {key: 'story.m.arms-up.offer', when: is('story:shirt', 'with-dad'), to: 'story.m.arms-up.offer.with-dad'},
   // the scarf: given at eighteen, back at forty-six, handed on at forty-eight
@@ -110,6 +202,10 @@ export const AFTER: readonly {mission: string; when: (s: S) => boolean; key: str
   {mission: 'f07-holder', when: is('script:F06:opened', 'torn'), key: 'story.mem.act.packet.torn-later'},
   {mission: 'f09-place', when: s => ((s.flags['script:F09:echo'] as number) ?? 0) >= 2, key: 'story.mem.act.echo.in-time'},
   {mission: 'f11-last', when: is('script:F11:timetable', 'read'), key: 'story.mem.act.timetable.read'},
+  // the story's own mini-games (acts/scenes: street football, the rail, the fare)
+  ...(['lost-ball', 'kickabout'] as const).flatMap(m => (['won', 'close', 'lost'] as const).map(v => ({mission: m, when: is('script:KID:street', v), key: `story.mem.act.street.${v}`}))),
+  ...(['whole', 'most', 'some'] as const).map(v => ({mission: 'dads-cupboard', when: is('script:LATE:rail', v), key: `story.mem.act.rail.${v}`})),
+  ...(['on-time', 'last-second', 'missed'] as const).map(v => ({mission: 'the-only-bus', when: is('script:BUS:fare', v), key: `story.mem.act.fare.${v}`})),
   ...CARD_AFTER,
   {mission: 'f12-face', when: on('script:F01:thing'), key: 'story.mem.act.drawer.again'},
   // the child speaks (authored, never a real person)
@@ -132,6 +228,7 @@ export const AFTER: readonly {mission: string; when: (s: S) => boolean; key: str
   ...(['your-gate', 'their-way'] as const).map(v => ({mission: 'the-way-home', when: is('story:tickets', v), key: `story.mem.tickets.${v}`})),
   // Season One: the next episode's hook (script/season.ts)
   ...SEASON_AFTER,
+  ...GOLD_AFTER,
 ]
 const kindOf = (key: string): 'child' | 'mum' | 'memory' => key.startsWith('story.child.') ? 'child' : key.startsWith('story.mum.') ? 'mum' : 'memory'
 /** at most two lines, one of a kind (one memory, one of the child's, one of Mum's), in the order written */

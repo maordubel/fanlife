@@ -120,7 +120,9 @@ export const packetScene = {
       g.save()
       rr(g, x0, top, x1 - x0, bot - top, 10 * u); g.clip()
       g.globalCompositeOperation = 'multiply'
-      texture(g, '/life/art/bloom80Goal.webp', x0, H * 0.33, x1 - x0, H * 0.11, 0.64)
+      // Bloomfield is Tel Aviv's: on every other club the packet's photo is the stadium he is in (stage.ts), or none
+      const shot = fx.stage && !fx.stage.hapoel ? (fx.stage.set === 'ground' ? fx.stage.plate : null) : '/life/art/bloom80Goal.webp'
+      if (shot) texture(g, shot, x0, H * 0.33, x1 - x0, H * 0.11, 0.64)
       g.globalCompositeOperation = 'source-over'
       g.textAlign = 'center'; g.textBaseline = 'middle'
       g.font = Math.round(41 * u) + 'px Anton, sans-serif'

@@ -1,0 +1,37 @@
+/**
+ * LIFE · the hood — THE CUT (owner, 19.12.2026: "more experience, less walking; films, transitions, entries into scenes").
+ * Pure.
+ *
+ * A long road to the next step is an editor's cut, not a walk: when the objective (or his waypoint) is far off, the HUD
+ * offers one tap that dips to black and hands him back a few strides short of it, facing it, so the arrival (its film,
+ * its talk, its barrier) still plays as he takes the last steps himself. Never during a clock the story set (a race is
+ * the walk), never in a vehicle, never for a person he is only looking for (the giver is not a place to cut to).
+ */
+export const CUT_MIN = 70
+/** how far short of the target he lands: the arrival is his own */
+export const CUT_SHORT = 7
+/** the dip itself: out and back, in milliseconds (the HUD's fade reads it) */
+export const CUT_MS = 520
+
+type P = {x: number; z: number}
+export type CutTarget = P & {kind: 'waypoint' | 'step' | 'giver'}
+
+/** does the HUD offer the cut now? */
+export function cutDue(o: {from: P; to: CutTarget | null; busy: boolean}): boolean {
+  if (o.busy || !o.to || o.to.kind === 'giver') return false
+  return Math.hypot(o.to.x - o.from.x, o.to.z - o.from.z) >= CUT_MIN
+}
+
+/** where the cut hands him back: on the line in from where he stands, CUT_SHORT short of the target (or the nearest open
+ * ground a little further out, side to side), facing it. `heading` is the sim's (atan2(dx, dz)). */
+export function cutSpot(from: P, to: P, ok: (x: number, z: number) => boolean): (P & {heading: number}) | null {
+  const dx = from.x - to.x, dz = from.z - to.z, len = Math.hypot(dx, dz)
+  if (len < CUT_SHORT + 1) return null
+  const ux = dx / len, uz = dz / len
+  for (let d = CUT_SHORT; d <= Math.min(len - 1, CUT_SHORT + 24); d += 1.5)
+    for (const side of [0, 1.5, -1.5, 3, -3]) {
+      const x = to.x + ux * d - uz * side, z = to.z + uz * d + ux * side
+      if (ok(x, z)) return {x, z, heading: Math.atan2(to.x - x, to.z - z)}
+    }
+  return null
+}

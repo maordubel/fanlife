@@ -29,7 +29,7 @@ try {
   for (const club of (process.env.QA_CLUBS || 'hapoel-tel-aviv,panathinaikos').split(',')) {
     const ctx = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 1, hasTouch: true})
     await ctx.addCookies(cookies)
-    await ctx.addInitScript(() => { try { localStorage.setItem('fanlife.life.hood.settings.v1', JSON.stringify({sound: false, quality: 'lite', voices: false, captions: true})) } catch {} })
+    await ctx.addInitScript(() => { try { localStorage.setItem('fanlife.life.hood.settings.v1', JSON.stringify({sound: false, quality: 'lite', voices: false, captions: true, lang: 'en'})) } catch {} })
     const page = await ctx.newPage(), errors = []
     page.on('pageerror', e => errors.push((e.stack || String(e)).slice(0, 700)))
     const ev = (fn, ...a) => page.evaluate(fn, ...a).catch(e => { errors.push('eval ' + String(e).slice(0, 200)); return null })

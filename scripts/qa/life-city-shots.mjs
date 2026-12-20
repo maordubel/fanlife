@@ -26,7 +26,7 @@ try {
     const r = rep[club] = {errors: [], shots: []}
     const ctx = await browser.newContext({viewport: {width: 960, height: 600}, deviceScaleFactor: 1})
     await ctx.addCookies(cookies)
-    await ctx.addInitScript(() => { try { localStorage.setItem('fanlife.life.hood.settings.v1', JSON.stringify({sound: false, quality: 'high', voices: false, captions: false})) } catch {} })
+    await ctx.addInitScript(() => { try { localStorage.setItem('fanlife.life.hood.settings.v1', JSON.stringify({sound: false, quality: 'high', voices: false, captions: false, lang: 'en'})) } catch {} })
     const page = await ctx.newPage()
     page.on('pageerror', e => r.errors.push(String(e).slice(0, 300)))
     const ev = (fn, ...a) => page.evaluate(fn, ...a).catch(e => { r.errors.push('eval ' + String(e).slice(0, 200)); return null })

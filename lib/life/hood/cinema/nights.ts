@@ -40,7 +40,7 @@ export const NIGHT_KIND: Readonly<Record<string, NightKind>> = {
   // Zrinjski
   'zri-through-the-window': 'radio', 'zri-six-marks': 'screen', 'zri-which-cup': 'radio', 'zri-the-coat': 'stand', 'zri-two-witnesses': 'screen',
   // Hapoel Tel Aviv
-  'hta-how-many': 'stand', 'hta-cup-stall': 'radio', 'hta-sixteen-years': 'stand', 'hta-four-days': 'stand', 'local-hta': 'stand',
+  'hta-how-many': 'stand', 'hta-cup-stall': 'radio', 'hta-two-gates': 'stand', 'hta-sixteen-years': 'stand', 'hta-four-days': 'stand', 'local-hta': 'stand',
 }
 
 /** the night film a mission plays when it is lived (null: it stands on no match) */

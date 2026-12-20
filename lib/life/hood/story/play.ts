@@ -12,6 +12,7 @@
  *     the time card when the life moves on a year or more.
  * Nothing is done for him: every step is still his own walk or his own talk.
  */
+import {commitMatchday} from './matchday-card'
 import {hoodWay} from '../way'
 import {wayTo, type Way} from '../steer'
 import type {Level, PickupKind} from '@/lib/life/rush/level'
@@ -32,9 +33,13 @@ import {heistAhead, heistBeat, heistOf, isMonday, NEEDS, tableOpenFor, tableWho,
 import type {Mission, Offer, StoryEvent, StoryState} from './types'
 import {trackOfMission, withTrack} from './tracks'
 import {cardOf} from './script/cards'
+import {registerAskSource} from './drama/ask'
 
 /** the way-finder of a level, built once (`way.ts`) */
 const WAYS = new WeakMap<object, Way>()
+
+/** the person a mission belongs to asks it at his own spot (drama/ask.ts): he reads what is in front of him here */
+registerAskSource(nextMissions)
 
 export const planKey = (mission: string, approach: string): string => `${mission}/${approach}`
 
@@ -226,7 +231,7 @@ export function wantsClose(run: HoodRun, play: StoryPlay): Mission | null {
 export const stepDone = (play: StoryPlay): StoryPlay => (play.asked && !play.choice ? {...play, asked: false} : play)
 
 export type StoryAct =
-  | {k: 'accepted'; mission: Mission; approach: string}
+  | {k: 'accepted'; mission: Mission; approach: string; /** the giver's word that opened the way, said as he said yes (run.ts → acceptJob) */ said?: string}
   | {k: 'answered'; choice: string}
   /** the last word of a shared chapter was said */
   | {k: 'closed'; choice: string}
@@ -245,9 +250,9 @@ export function applyEffect(run: HoodRun, sl: StoryLevel, play: StoryPlay, effec
     const state = acceptMission(play.state, a, b)
     const next: StoryPlay = {state, plan: key, choice: null, asked: false}
     for (const i of sl.picks[key] ?? []) run.sim.got[i] = false
-    acceptJob(run, a, plan.job)
+    const said = acceptJob(run, a, plan.job).find(e => e.k === 'say')
     keepOff(run, sl, next)
-    return {play: next, act: {k: 'accepted', mission: m, approach: b}}
+    return {play: next, act: {k: 'accepted', mission: m, approach: b, ...(said && said.k === 'say' ? {said: said.key} : {})}}
   }
   // the moment: remembered, never scored (moments.ts). Only a moment the story knows, and only once.
   if (what === 'moment' && a && b) { const m = MOMENTS.find(x => x.mission === a); if (!m || !(m.ids as readonly string[]).includes(b) || play.state.flags[momentFlag(a)] !== undefined) return {play, act: null}; return {play: {...play, state: {...play.state, flags: {...play.state.flags, [momentFlag(a)]: b}}}, act: null} }
@@ -308,7 +313,8 @@ export function finishStory(run: HoodRun, sl: StoryLevel, play: StoryPlay): {pla
   const mission = missionById(id)!
   const out = resolve(play.state, play.choice ?? undefined)
   const choice = mission.complication ? (mission.complication.choices.find(c => c.id === play.choice) ?? mission.complication.choices[0]!).id : null
-  const next = newPlay(out.state)
+  // the matchday card (matchday-card.ts): where he stood, with whom, what he knew; committed once, here, the one story writer
+  const next = newPlay(commitMatchday(out.state, mission, approach))
   syncOffers(run, sl, next)
   // a new week's stickers are out on the pavements when a mission is done (the game and the playthrough harness alike)
   for (const i of sl.free) run.sim.got[i] = false

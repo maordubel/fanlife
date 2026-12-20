@@ -10,8 +10,9 @@ import {standFloor} from '../places/stand'
 import {solidThings} from '../places/venue'
 import {BUS,beside,cumOf} from './bus'
 import {roomOf, streetObject} from './direction'
-import {prepareFronts, prepareNature} from './footprints'
-import {nearestOpen} from '@/lib/life/rush/sim'
+import {behindFront, fitWalks, prepareFronts, prepareNature} from './footprints'
+import {nearestOpen, openGround} from '@/lib/life/rush/sim'
+import {streetSeats} from './streetSeats'
 import {lane, type Capsule, type Car, type Level, type Rect, type Walker} from '@/lib/life/rush/level'
 import {look, rng} from '@/lib/life/rush/level'
 import type {District, DRoom, RoomId} from './build'
@@ -63,7 +64,7 @@ export type CityRooms = {lots: Rect[]}
 /** the hood level, on the real district */
 export function cityLevel(base: Level, raw: District, seed: number): Level {
   const hood = base.hood; if (!hood) return base
-  const d = centred(raw)
+  const d = fitWalks(centred(raw))
   const pilot = d.club==='hapoel-tel-aviv' || d.club==='panathinaikos'
   const R = (id: RoomId): DRoom | undefined => d.rooms.find(r => r.id === id)
   const doorOf = (id: RoomId): V | null => { const r = R(id); return r ? r.door : null }
@@ -180,8 +181,15 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
       }
     }
     if (L > 30) {
+      const clearLine = (pts: [number, number][]) => { if (!pilot) return true; let bad = 0, all = 0
+        for (let i = 0; i + 1 < pts.length; i++) { const [ax, az] = pts[i]!, [bx, bz] = pts[i + 1]!, l = Math.hypot(bx - ax, bz - az); for (let t = 0; t < l; t += 3) { all++; if (behindFront(d, ax + (bx - ax) * t / l, az + (bz - az) * t / l)) bad++ } }
+        return all > 0 && bad / all < 0.04 }
       const n = Math.min(pilot ? 7 : 6, Math.round(L / 55) + (s.cls === 'pedestrian' ? (pilot ? 3 : 2) : 0))
-      for (let k = 0; k < n; k++) { const sd = r() < 0.5 ? -1 : 1, ln = lane(offsetLine(s.p, sd * (s.road / 2 + s.walk / 2))); walkers.push({path: ln, x: 0, z0: r() * ln.cum[ln.cum.length - 1]! * 2, v: 1.1 + r() * 0.6, span: [0, 0], look: look(r, {kit: r() < 0.25, scarf: r() < 0.15})}) }
+      // a person walks where the pavement really is clear: its middle, else its kerb edge, else not on that side at all
+      // (owner, 19.12.2026: "people walking through houses"; Athens' streets where the houses stand at the kerb)
+      const sideLine = (sd: number) => { for (const o of [s.road / 2 + s.walk / 2, s.road / 2 + 0.55]) { const pts = offsetLine(s.p, sd * o); if (clearLine(pts)) return pts } return null }
+      const sides = {[1]: sideLine(1), [-1]: sideLine(-1)} as Record<number, [number, number][] | null>
+      for (let k = 0; k < n; k++) { const want = r() < 0.5 ? -1 : 1, sd = sides[want] ? want : -want, pts = sides[sd]; if (!pts) continue; const ln = lane(pts); walkers.push({path: ln, x: 0, z0: r() * ln.cum[ln.cum.length - 1]! * 2, v: 1.1 + r() * 0.6, span: [0, 0], look: look(r, {kit: r() < 0.25, scarf: r() < 0.15})}) }
     }
   }
   const all = [...paths.map(c => ({x: c.ax, z: c.az})), ...lots.map(centre)]
@@ -197,6 +205,11 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
     city.standers=city.standers.map(land); city.pickups=city.pickups.map(land)
     if(city.hood) city.hood={...city.hood, people: city.hood.people.map(land)}
   }
+  // the cafés' terraces and the beach (owner, 19.12.2026): seated people where the sim lets a body stand, the furniture
+  // under them drawn from the same list (look/district.ts)
+  { const seats = streetSeats(d, {seed, open: (x, z) => openGround(city, x, z)}), rs = rng(seed ^ 0x5ea7)
+    for (const t of [...seats.cafes, ...seats.beach]) for (const q of t.seats) city.standers.push({x: q.x, z: q.z, face: q.face, sit: true, role: 'fan', look: look(rs, {kit: rs() < 0.12, scarf: false, cap: t.kind === 'beach' ? rs() < 0.5 : rs() < 0.15})})
+    if (city.hood?.city) city.hood = {...city.hood, city: {...city.hood.city, seats}} }
   if(pilot){
     // Leave the prop at its authored location. Travel and mission targets use its accessible side.
     H.places.forEach(place=>{

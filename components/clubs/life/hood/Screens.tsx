@@ -1,9 +1,11 @@
 'use client'
 /** LIFE · the game — the screens that are not the street: boot, title, name entry, cinematic, pause, settings, help, job card. */
+import {LANGS, screenLang} from '@/lib/life/hood/lang'
 import Link from 'next/link'
 import {useEffect, useRef, useState, type ReactNode} from 'react'
 import {MUSIC_STEPS, type HoodSettings} from '@/lib/life/hood/save'
 import {Icon} from './Icons'
+import {useLore} from '@/components/life/entry/lore'
 import {Spin} from './Spin'
 import {CardBtn, LgCard} from './card/Card'
 import {useHoldLane} from './card/bus'
@@ -18,8 +20,8 @@ export function Wordmark({className}: {className?: string}) {
 }
 
 export function Boot({w, out, k = 0}: {w: (k: string) => string; out: boolean; /** how much of the street is ready, 0..1 (scripts, people, the street, its textures and shaders) */ k?: number}) {
-  const pc = Math.round(Math.max(0, Math.min(1, k)) * 100)
-  return <div className={css.lgBoot} style={out ? {opacity: 0, pointerEvents: 'none'} : undefined} role="status" aria-label={w('hood.boot')}><Wordmark /><p><Spin w={w} />{w('hood.boot')}</p><div className={css.lgBootBar} role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pc} aria-label={w('hood.boot')}><i style={{transform: `scaleX(${pc / 100})`}} /></div></div>
+  const pc = Math.round(Math.max(0, Math.min(1, k)) * 100), lore = useLore(out)
+  return <div className={css.lgBoot} style={out ? {opacity: 0, pointerEvents: 'none'} : undefined} role="status" aria-label={w('hood.boot')}><Wordmark /><p><Spin w={w} />{w('hood.boot')}</p><div className={css.lgBootBar} role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pc} aria-label={w('hood.boot')}><i style={{transform: `scaleX(${pc / 100})`}} /></div><p key={lore} className={css.lgBootLore} aria-live="off">{w(`hood.lore.${lore}`)}</p></div>
 }
 
 /** whose game this is: the edition's own mark beside the words (FAN LIFE's roundel; rule two-logos) */
@@ -188,6 +190,12 @@ export function Settings({w, s, quality, onChange, onBack, hud, keys}: {w: W; /*
             </div>
           </>}
           {tab === 'access' && <>
+            <div className={css.lgRow}><span id="lg-lang">{w('hood.set.lang')}</span>
+              <div className={css.lgSeg} role="radiogroup" aria-labelledby="lg-lang" data-life="hood-set-lang">
+                {LANGS.map(k => <button key={k} type="button" role="radio" lang={k} aria-checked={screenLang() === k} onClick={() => onChange({...s, lang: k})}>{w(`hood.set.lang.${k}`)}</button>)}
+              </div>
+            </div>
+            <p className={css.lgNote}>{w('hood.set.note.lang')}</p>
             <Switch w={w} label={w('hood.set.reduced')} on={s.reduced} onChange={v => onChange({...s, reduced: v})} />
             {hud?.('access')}
             <p className={css.lgNote}>{w('hood.set.note.reduced')}</p>

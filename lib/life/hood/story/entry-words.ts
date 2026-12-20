@@ -67,6 +67,9 @@ export const ENTRY_WORDS: Record<string, string> = {
   // the room says who he is (read by the renderer as the sign's letters only)
   'story.entry.room.door': '{name}’s room',
   // the same event, met a second time (remember.ts): the scarf and the shirt are already his
+  'story.mem.the-way-in.aftermath.outside': 'The whole match through a wall: every roar, no picture. The ticket comes home whole.',
+  'story.mem.the-way-in.aftermath.goal': 'Late on, the whole ground goes up at once and takes you with it. Dad’s hand finds your collar so you don’t fly off. Nobody walks out: everyone floats. Half a ticket goes in your pocket.',
+  'story.mem.idle.dad.way-in.goal': '“{name}. Eight years old and you saw that goal from my shoulders. Men waited half their lives for that.”',
   'story.mem.idle.dad.way-in': '“{name}. Still got your half of the ticket? Course you have.”',
   'story.mem.idle.dad.radio': '“{name}, my aerial man. Nobody breathe till half-time.”',
   'story.mem.idle.mate.score': '“{name}! You looked right and went left. Do it again tomorrow.”',

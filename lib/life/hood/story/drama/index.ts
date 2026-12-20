@@ -26,6 +26,7 @@ import {LOVE} from './love'
 import {WORKER_ADULT} from './worker-adult'
 import {DRAMA_KEEPS} from './keeps'
 import {WORKER_NOTE_WORDS} from './worker'
+import {askFor, askScript} from './ask'
 export {DRAMA_KEEPS} from './keeps'
 
 export type {Drama, DChoice, DLine} from './types'
@@ -60,12 +61,16 @@ const firsts = new Set(DRAMAS.filter(d => d.first).map(d => d.who))
 /** the drama this person has for him now, in the order of his years; null when he has none (or has had his this week) */
 export function dramaFor(o: {who: string; club: string; state: S & {week?: number}; /** ignore the one-a-week rule (the QA stand) */ any?: boolean}): Clubbed | null {
   const s = o.state
-  if (!o.any && s.week !== undefined && s.flags[dramaWeekFlag(o.who)] === s.week) return null
+  // (one drama a week; past it, or with none due, the person still asks what is his to ask: ask.ts)
+  // (only once they have met: the cast book's own meeting, or his first drama, comes first)
+  const met = () => !!s.flags[`scene:cb-${o.who}`] || o.who === 'organiser' || DRAMAS.some(d => d.who === o.who && d.first && !!s.flags[dramaFlag(d.id)])
+  const ask = () => { const d = met() ? askFor(o.who, s) : null; if (d) registerBuilt(d); return d }
+  if (!o.any && s.week !== undefined && s.flags[dramaWeekFlag(o.who)] === s.week) return ask()
   const mine = DRAMAS.filter(d => d.who === o.who && (!d.club || d.club === o.club))
   // a person of the cast book meets him first (his own meeting); only a drama marked `first` comes before it
   const metFirst = !firsts.has(o.who) && !isStreet(o.who) && o.who !== 'home' ? !!s.flags[`scene:cb-${o.who}`] || o.who === 'organiser' : true
   return mine.filter(d => s.age >= d.from && s.age <= d.to && !s.flags[dramaFlag(d.id)] && condOk(s, d.needs) && (d.after ?? []).every(m => s.done.includes(m)) && (d.first || metFirst))
-    .sort((a, b) => a.from - b.from)[0] ?? null
+    .sort((a, b) => a.from - b.from)[0] ?? ask()
 }
 
 /* ─────────── the script ─────────── */
@@ -80,6 +85,7 @@ export function openChoices(d: Drama, s: S): {c: DChoice; short: boolean}[] {
   return d.choices.flatMap((c): {c: DChoice; short: boolean}[] => condOk(s, c.needs) ? [{c, short: false}] : c.short ? [{c, short: true}] : [])
 }
 export function dramaScript(d: Drama, s: S): TalkScript {
+  if (d.ask) return askScript(d, s)
   const giver: PersonId = isStreet(d.who) ? d.who : 'dad'
   const nodes: Record<string, TalkNode> = {}
   const opts = openChoices(d, s)
@@ -127,6 +133,8 @@ export function dramaChoose(d: Clubbed, choiceId: string, short: boolean, s: S &
   // how he lived the night: kept as it was, never upgraded (rule: no fabricated attendance)
   const pres = sh ? sh.presence : c.presence
   if (pres) fx.push({flag: `pres:${d.id}`, v: pres})
+  // (a night lived inside is also remembered as such, whichever scene it was: "were you there?" reads it, owner 19.12.2026)
+  if (pres === 'inside') fx.push({flag: 'pres:inside', v: d.id})
   return {fx, act: sh ? null : c.act ?? null, bridge: sh ? null : c.bridge ?? null, noteKey: (!sh && c.noteKey) || `${choiceKey(d.id, c.id, !!sh)}.note`, night: d.night ?? null, drama: d.id, choice: c.id, ...(!sh && c.next ? {next: c.next} : {})}
 }
 /** an act inside a drama has finished: what its tier leaves, and the line that says it */

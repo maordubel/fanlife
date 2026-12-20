@@ -15,7 +15,7 @@ import {CAST_LITE, charNow, loadChar, loadLook, STAND_IN, type CastId, type Char
 import {reachTwoBone} from './ik'
 import {MOOD_ROWS, speak, U, UNITS} from './face'
 import {castWear, type Mien} from './castWear'
-import {motionFor, type Motion} from './motion'
+import {heroMotion, motionFor, type Motion} from './motion'
 import {leadKey, leads} from './leads'
 import {signatures, signatureName, dressTop, wornDenim} from './signatures'
 import {makeAccessories} from './accessories'
@@ -85,7 +85,7 @@ export type Troupe = {
 
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v))
 const smooth = (a: number, b: number, x: number) => { const u = clamp((x - a) / (b - a), 0, 1); return u * u * (3 - 2 * u) }
-const PROC = ['spine_01', 'spine_02', 'spine_03', 'neck_01', 'head', 'eye_l', 'eye_r', 'thigh_l', 'thigh_r', 'clavicle_l', 'clavicle_r'] as const
+const PROC = ['spine_01', 'spine_02', 'spine_03', 'neck_01', 'head', 'eye_l', 'eye_r', 'thigh_l', 'thigh_r', 'calf_l', 'calf_r', 'foot_l', 'foot_r', 'clavicle_l', 'clavicle_r'] as const
 /** bones turned by hand after the clips. The mixer only writes a bone when its own result changed, so each keeps what the
  *  clips last gave it (`base`) and what was left on it (`last`): a held pose is never turned twice. */
 const HAND = [...PROC, 'upperarm_l', 'upperarm_r', 'lowerarm_l', 'lowerarm_r'] as const
@@ -255,11 +255,11 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
     h.tell = signature ? [UNITS.indexOf(signature[0]),signature[1]] : undefined
     if (own) { geometryCache = characterShapes.get(own) ?? new Map(); characterShapes.set(own, geometryCache) }
     h.identity = x.streetLight || a.look || own ? portrait(model, own ?? portraitId, geometryCache, mature, !!x.streetLight) : undefined
-    // his body language: a cast person's from his temperament, the family's from the script, the street's varied (never the player's)
+    // his body language: a cast person's from his temperament, the family's from the script, the street's varied, the player's sure of himself (motion.heroMotion)
     { const rank = o.rank ?? 2, street: Mien[] = ['warm', 'kind', 'dry', 'tired', 'eager', 'sly', 'busy', 'dreamy', 'proud', 'shy']
       const mien = lead ? lead.mien : who && castWear(who) ? castWear(who)?.mien : o.face ? castWear(o.face)?.mien : rank >= 2 ? street[Math.floor(h.s.seed * 7.3) % street.length] : undefined
       h.cadence = x.expressive && mien ? delivery[mien] : undefined
-      h.motion = rank === 0 ? undefined : motionFor({mien, body: h.cast, look: a.look ? a.id : undefined}) }
+      h.motion = rank === 0 ? heroMotion(h.cast) : motionFor({mien, body: h.cast, look: a.look ? a.id : undefined}) }
     { const wear = wearOf(h, a), hat = wear.has('Acc_cap_flat') || wear.has('Acc_beanie'), hasHat = !!model.getObjectByName('Hair_hat'), two = wear.has('Hair2') && !hat && !!model.getObjectByName('Hair2')
       model.traverse(n => {
         if (x.streetLight && n.name === 'Acc_backpack') n.visible = false // the fitted chest bag below follows the walk
@@ -546,7 +546,9 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   // a child riding on somebody's shoulders holds on and waves (the pair's own clip), not a chair's sit
   if (st.ride && a.clip('child_on_shoulders_rider', 'full')) want(h, 'child_on_shoulders_rider', 'full', 1)
   // seated and talking: the library's seated talk, hands and all, once he is down (the stand-to-sit clip brings him down)
-  else if (sit) { const sitTalk = (st.talk || (st.speak ?? 0) > 0.2) && !!a.clip('ual_sit_talk', 'full'); want(h, sitTalk ? 'ual_sit_talk' : 'sit', 'full', 1) }
+  // (the library's seated talk keeps a standing pelvis: played whole it floats him a chair's height over his seat, so the
+  // legs and hips are always LIFE's own sit and the talk is only the chest, arms and hands over it, below)
+  else if (sit) want(h, 'sit', 'full', 1)
   else if (kneel > 0) want(h, 'crouch_to_child', 'full', kneel)
   // a kick at the ball: the captured kick, once each time it starts (the hand-turned thigh is the code-built figure's)
   const kickClip = gest === 'kick' && !!a.clip('kick_ball', 'full')
@@ -562,6 +564,9 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   else if (st.ticket) { upName = 'talk_2'; up = 0.8 }
   else if (gest && CLIP[gest]) { upName = CLIP[gest]![0]; up = CLIP[gest]![1] }
   // a person who talks talks with his hands too, when nothing else has them (the library's talking idle)
+  else if (sit && (st.talk || (st.speak ?? 0) > 0.2) && a.clip('ual_sit_talk', 'up')) { upName = 'ual_sit_talk'; up = 0.6 }
+  // seated and quiet: hands come to rest on the thighs (the library's seated idle), never hanging stiff beside the chair
+  else if (sit && !st.ride && a.clip('ual_sit_idle', 'up')) { upName = 'ual_sit_idle'; up = 0.85 }
   else if ((st.talk || (st.speak ?? 0) > 0.2) && still > 0.5 && a.clip('ual_idle_talk', 'up')) { upName = 'ual_idle_talk'; up = 0.7 }
   if (sit && upName === 'cheer') full = 0.35
   const lo = kickClip && !sit ? 0 : 1 - (sit ? 1 : kneel), bodyUp = (1 - full) * (1 - up)
@@ -611,6 +616,15 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   turn(h, 'neck_01', headX * 0.4, headY * 0.36, tilt * 0.5)
   turn(h, 'head', headX * 0.6, headY * 0.5, tilt)
   if (st.ride) { turn(h, 'thigh_l', 0, 0.42, 0); turn(h, 'thigh_r', 0, -0.42, 0) }
+  // on a bicycle (owner, 19.12.2026: "riding as natural as the walking"): sat on the saddle, the thighs forward and each
+  // knee rising and falling with its pedal, half a turn apart, the back over the bars and both hands on the grips (below)
+  const cy = st.cycle
+  if (cy) for (const [side, ph] of [['l', cy.crank], ['r', cy.crank + Math.PI]] as const) {
+    const up = Math.sin(ph)
+    turn(h, 'thigh_' + side, -(1.0 + 0.36 * up), side === 'l' ? 0.06 : -0.06, 0)
+    turn(h, 'calf_' + side, 1.15 + 0.42 * up, 0, 0)
+    turn(h, 'foot_' + side, -0.25 - 0.15 * Math.cos(ph), 0, 0)
+  }
   if (gest === 'kick' && !kickClip) { const kk = Math.sin(clamp(S.gT / 0.45, 0, 1) * Math.PI); turn(h, 'thigh_r', -kk * 1.0, 0, 0) }
   // the eyes get there before the head, and are never quite still
   if (live) { S.sac -= dt; if (S.sac < 0) { S.sac = 0.5 + Math.random() * (st.gaze ? 2.4 : 1.5); const r = st.gaze ? 0.12 : 0.45; S.sx = (Math.random() - 0.5) * 2 * r; S.sy = (Math.random() - 0.5) * r } }
@@ -623,7 +637,9 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   const self = (x: number, y: number, z: number, out: THREE.Vector3) => h.root.localToWorld(out.set(x / sc, y / sc, z / sc))
   if (R) { h.tR.set(R.x, R.y, R.z); ikR = 1 } else if (gest === 'give') { self(-0.1, a.height * sc * 0.66, 0.42, h.tR); ikR = 1 } else if (gest === 'hold') { self(-0.27, 0.74, 0.03, h.tR); ikR = 1 }
   else if (gest === 'carryKid') { self(-0.14, a.height * sc * 0.83, 0.13, h.tR); ikR = 1 } else if (gest === 'play') { self(-0.05 + Math.sin(t * 0.9 + S.seed) * 0.1, 0.86, 0.4, h.tR); ikR = 0.8 }
-  if (L) { h.tL.set(L.x, L.y, L.z); ikL = 1 } else if (gest === 'held') { self(0.27, 0.74, 0.03, h.tL); ikL = 1 } else if (gest === 'carryKid') { self(0.14, a.height * sc * 0.83, 0.13, h.tL); ikL = 1 }
+  if (cy && !R) { self(-cy.barW, cy.barY, cy.barZ, h.tR); ikR = 1 }
+  if (cy && !L) { self(cy.barW, cy.barY, cy.barZ, h.tL); ikL = 1 }
+  else if (L) { h.tL.set(L.x, L.y, L.z); ikL = 1 } else if (gest === 'held') { self(0.27, 0.74, 0.03, h.tL); ikL = 1 } else if (gest === 'carryKid') { self(0.14, a.height * sc * 0.83, 0.13, h.tL); ikL = 1 }
   S.ikR += (ikR - S.ikR) * ez(4.5); S.ikL += (ikL - S.ikL) * ez(4.5)
   if (S.ikR > 0.01 || S.ikL > 0.01) {
     h.root.updateWorldMatrix(true, false); h.model.updateMatrixWorld(true)

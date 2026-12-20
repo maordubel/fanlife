@@ -14,7 +14,7 @@ export const BARK_S = 2.4
 /** somebody in the scene says something about what just happened (the banter of the bible's RETRY + BANTER stages) */
 export const bark = (s: ExtraState, k: string): void => { s.bk = {key: `story.act.${s.act}.bark.${k}`, t: s.t} }
 /** what the card's juice hands an act's draw: the squash of the touch, where it is, and whether motion is off */
-export type Fx = {pop: number; at: {x: number; y: number} | null; reduced: boolean}
+export type Fx = {pop: number; at: {x: number; y: number} | null; reduced: boolean; /** where it is played (`stage.ts → actStage`): the set, the picture behind it, and whether Hapoel's own art may show */ stage?: {set: string; plate: string | null; hapoel: boolean}}
 export type Ink = {bg: string; b2: string; b3: string; cream: string; dim: string; accent: string; line: string}
 
 export type ActDef<S extends ExtraState = ExtraState> = {

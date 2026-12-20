@@ -1,5 +1,333 @@
 # LIFE — THE MASTER SCRIPT · Hapoel Petah Tikva · part 2
 
+#### The neighbour from the third floor · `act-neighbour` · age 6–23 (1990)
+
+*At The corner · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `act:neighbour:done`
+  > *The neighbour's already upstairs. Her window's open and something's cooking.*
+
+- **Branch 2** — when: always
+  > *The neighbour from the third floor stands by the entrance with two cloth bags. One of them looks like a watermelon.*
+  > *She doesn't ask. She just looks at the stairs and then at you.*
+  - **Help her with the bags** `help` · mini-game “The route”
+  - **Carry on your way** `later`
+
+#### The neighbour from the third floor · `act-neighbour-after` · age 6–13 (1990)
+
+*At The corner · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: `act:neighbour:gift` is `money`
+  > *She slips a coin into your pocket and pushes your hand back when you try to give it back.*
+
+- **Branch 2** — when: `act:neighbour:gift` is `food`
+  > *She doesn't give money. She gives a plate, covered with a tea towel. “Eat. You're skinny.”*
+
+- **Branch 3** — when: always
+  > *She doesn't say thank you. She says: “I owe you one.” And means it.*
+
+#### `act-papers-after` · age 6–13 (1990)
+
+*At The corner · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: `act:papers:tier` is `away`
+  > *The man at the stand takes the bundle back without a word. “Fine. Me, as usual.”*
+
+- **Branch 2** — when: `act:papers:tier` is `high`
+  > *The man at the stand doesn't look up: “Not one letterbox had to wait. Your way's better than mine.”*
+  > *He pays, and adds one paper for you. “Read it. You deliver them, after all.”*
+
+- **Branch 3** — when: `act:papers:tier` is `mid`
+  > *“They all got there,” he says. “A bit roundabout, but they got there.”*
+
+- **Branch 4** — when: always
+  > *“Half the buildings got theirs after coffee. Next time think about the route before you run.”*
+
+#### The parliament by the fence · `act-parliament` · age 6–23 (1990)
+
+*At The ground · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The ground at 17:30 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `act:parliament:done`
+  > *By the fence they're still arguing — [crowd1] and [crowd2], about the same goal, just as loud.*
+
+- **Branch 2** — when: always
+  > *A little group stands by the fence: [crowd1], [crowd2] and a few others. Hands in the air, one goal, three versions.*
+  > *“You! You were there, weren't you? Tell him how it went in.”*
+  - **Get into the argument** `join`
+  - **Keep walking** `later`
+
+#### The parliament by the fence · `act-parliament-after` · age 6–13 (1990)
+
+*At The ground · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The ground at 17:30 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: `act:parliament:tier` is `away`
+  > *A shrug by the fence, and someone says: “There you go, he doesn't know either.”*
+
+- **Branch 2** — when: `act:parliament:tier` is `high`
+  > *A second's silence. Then, from [crowd2]: “All right. All right! That's how it was.”*
+  > *A hand on your shoulder, like you scored that goal yourself.*
+
+- **Branch 3** — when: `act:parliament:tier` is `mid`
+  > *“Nearly,” from [crowd2]. “Exactly,” from [crowd1]. The argument starts all over again, with you in it this time.*
+
+- **Branch 4** — when: always
+  > *A short laugh by the fence: “That's not how it was, mate. But nice try.” And they carry on without you.*
+
+#### The lads on the pitch · `act-pitch-rumble-after` · age 6–13 (1990)
+
+*At The pitch · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The pitch at 15:40 (afternoon), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: `act:pitch-rumble:tier` is `away`
+  > *Over the cards: “Bottled it? Then you're buying.”*
+
+- **Branch 2** — when: `act:pitch-rumble:tier` is `high`
+  > *Over the cards: “No way. Your centre-back stopped everything.”*
+  > *The ice-lolly kitty passes to you, and whoever lost counts it twice just to feel something.*
+
+- **Branch 3** — when: `act:pitch-rumble:tier` is `mid`
+  > *Over the cards: “Draw. Nobody's buying, and we're both cross. That's as fair as it gets.”*
+
+- **Branch 4** — when: always
+  > *Over the cards: “Lemon lolly. And don't say I didn't warn you about that keeper.”*
+
+#### The ticket clerk · `act-ticket-poll-after` · age 6–13 (1990)
+
+*At The ground · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The ground at 17:30 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: `act:ticket-poll:tier` is `away`
+  > *The ticket clerk, through the slot: “Doesn't matter. The slip'll wait.”*
+
+- **Branch 2** — when: `act:ticket-poll:tier` is `high`
+  > *He stamps the slip with a round stamp and slides you a coin under the glass.*
+  > *The ticket clerk, through the slot: “Thanks. All the answers go in a box. What they do with them, don't ask me.”*
+
+- **Branch 3** — when: `act:ticket-poll:tier` is `mid`
+  > *The ticket clerk, through the slot: “Thanks. Next.”*
+
+- **Branch 4** — when: always
+  > *The ticket clerk, through the slot: “Thanks. Next.”*
+
+#### The lads in the yard · `act-yard-lineup-after` · age 6–13 (1990)
+
+*At School · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on School at 07:35 (morning), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: `act:yard-lineup:tier` is `away`
+  > *From the other side of the fence: “Knew it. Nobody remembers that.”*
+
+- **Branch 2** — when: `act:yard-lineup:tier` is `high`
+  > *From the other side of the fence: “All right. All right! I'll pay. But you tell me how you know.”*
+
+- **Branch 3** — when: `act:yard-lineup:tier` is `mid`
+  > *From the other side of the fence: “Half. Half a bet, half the money. That's how we do it.”*
+
+- **Branch 4** — when: always
+  > *From the other side of the fence: “No chance. It was in the paper, in big letters, and you still don't remember.”*
+
+#### `alley-a2` · age 6–7 (1990)
+
+*With Eran · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on Eran for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `a2:played`
+  > *You played. Your knee's scraped and your legs still remember.*
+
+- **Branch 2** — when: has `a2:full`
+  > **Eran:** “Full. Two-a-side and one in goal. Stand on the side, count, loser goes off.”
+  > **Gadi:** “Counting's a job too. The question is who gives it to you.”
+  - On opening: the life remembers `wk:a2:late` · Eran: fondness +1 · Gadi: fondness +1 · the life remembers `wk:ending:alley-a2` = late
+
+- **Branch 3** — when: has `a2:bread` and none of (has `a2:bread-home`)
+  > **Eran:** “Noam, you're with Ido. What's that in your hand — bread? Chuck it somewhere, we're starting.”
+  > *The bread's still warm through the paper. The wall's low, and the ball's already bouncing off it.*
+  - **Put the bread on the wall, and get in.** `wall` → the life remembers `wk:a2:bread-wall` · the life remembers `wk:a2:played` · Eran: fondness +1 · Eran remembers: first team · mini-game “The yard”
+  - **“Gadi, hold it for me?”** `amit` → the life remembers `wk:a2:bread-amit` · Gadi: fondness +1 · Gadi remembers: held the bread · the life remembers `wk:a2:played` · Eran: fondness +1 · Eran remembers: first team · mini-game “The yard”
+    > *Gadi holds it in both hands, like a keeper. “I'll count. You play.”*
+  - **Run it home first. “Two minutes!”** `home-first` → the life remembers `wk:a2:bread-home`
+    > *“Two minutes!” you shouted, and ran. Behind you Eran's already counting who's in.*
+
+- **Branch 4** — when: always
+  > **Eran:** “Noam, you're with Ido. You're at the back. No hands, and don't run away from the ball.”
+  - **Get in.** `play` → the life remembers `wk:a2:played` · Eran: fondness +1 · Eran remembers: first team · mini-game “The yard”
+  - **Stand and watch first.** `watch`
+    > *“Stand. But stand well away from the goal.”*
+
+#### `alley-look` · age 6–9 (1990)
+
+*At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *The alley between the buildings. Behind it a ball smacks a wall, and someone shouts that it was out.*
+
+#### `bed` · age 6–9 (1990)
+
+*At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `match:over` and not `found:kobi`
+  > *The bed. Car horns outside, far off, and Dad's not back yet.*
+  > *The blanket's cold on the wall side. You could wait up for him. You could also sleep.*
+  - **Sleep** `sleep` → the life remembers `wk:ending:bed` = missed
+  - **Wait up for him** `wait`
+
+- **Branch 2** — when: always
+  > *Your bed. The blanket's still warm from the night, and the pillow smells of washing powder.*
+
+#### `bottles` · age 6–9 (1990)
+
+*At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `chore:bottles` and has no `bottle` and not `chore:done`
+  > *A wooden crate, three glass bottles inside. Heavier than they look.*
+  > *Three bottles*
+
+- **Branch 2** — when: always
+  > *An empty crate by the door.*
+
+#### `coffee-table` · age 6–9 (1990)
+
+*At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *A low table: a full ashtray, an upturned coffee cup, and a half-open packet of cigarettes.*
+  > *Mum cleans the whole flat. This table she doesn't touch.*
+
+#### `desk` · age 6–9 (1990)
+
+*At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: not `has:key`
+  > *In the drawer: a pencil, a dried-out rubber band, and a key on a shoelace.*
+  > *Mum ties it round your neck when you go out alone, and tucks it under your shirt.*
+  > *House key*
+  - On opening: the life remembers `wk:has:key`
+
+- **Branch 2** — when: always
+  > *An open drawer, a broken pencil, and a bit of sand blown in from the window.*
+
+#### Ido · `efi-a3-arch` · age 6–7 (1990)
+
+*At The hall · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The hall at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `a3:arch`
+  > **Ido:** “Through the arch. Follow me.”
+
+- **Branch 2** — when: always
+  > **Ido:** “Not straight on, here. Through the arch, under the building — and you hear it before you see it.”
+  > *Inside the arch it's cool and dark, and at the far end, light. And from there, like distant rain: a ball on a wooden floor.*
+  - On opening: the life remembers `wk:a3:arch` · Ido: fondness +1
+
+#### Ido · `efi-a3-hall` · age 6–7 (1990)
+
+*At The hall · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The hall at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: any of (has `life:seen:ussishkin`; all of (has `saw:parquet`; has `saw:stand`))
+  > **Ido:** “Well? Told you.”
+  - **“Let's go.”** `go` · then `a3-leaving`
+  - **“A bit longer.”** `stay` → Ido: fondness +1
+    > *“Fine. I'm here.” He goes back to watching the warm-up.*
+
+- **Branch 2** — when: has `saw:parquet`
+  > **Ido:** “The floor, yeah. Now look up — at the stand. That's where the ones who come every week stand.”
+
+- **Branch 3** — when: always
+  > **Ido:** “Don't stand in the doorway. Come in. Look at the floor first, everyone looks at the floor first.”
+  > *He said it like someone showing you his house, not like someone who'd brought you somewhere.*
+  - On opening: the life remembers `wk:a3:shown`
+
+#### `family-photo` · age 6–9 (1990)
+
+*At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *A black-and-white photo: young Dad with no moustache, Yaakov next to him, and someone else you don't know.*
+  > *Behind them a fence, and above the fence something big that didn't fit in the picture.*
+
+#### The fan shop · `fan-shop-2000-bridge` · age 6–9 (1990)
+
+*At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The club shop at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > **The vendor:** “Look properly. What's not here, isn't anywhere.”
+
+#### The fan shop · `fan-shop-2000-team` · age 6–9 (1990)
+
+*At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The club shop at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > **The vendor:** “Look properly. What's not here, isn't anywhere.”
+
+#### The fan shop · `fan-shop-2002-desk` · age 6–9 (1990)
+
+*At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The club shop at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > **The vendor:** “Look properly. What's not here, isn't anywhere.”
+
+#### The fan shop · `fan-shop-2006-desk` · age 6–9 (1990)
+
+*At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The club shop at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > **The vendor:** “Look properly. What's not here, isn't anywhere.”
+
+#### The fan shop · `fan-shop-2007-key` · age 6–9 (1990)
+
+*At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The club shop at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > **The vendor:** “Look properly. What's not here, isn't anywhere.”
+
+#### The fan shop · `fan-shop-2007-registered` · age 6–9 (1990)
+
+*At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The club shop at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > **The vendor:** “Look properly. What's not here, isn't anywhere.”
+
 #### The fan shop · `fan-shop-2007-table` · age 6–9 (1990)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
@@ -12406,8 +12734,12 @@ Every remaining English line the story prints on this club, by family, with its 
 ### `feel.cb`
 
 - `feel.cb.box`: “The Box is under the bed. I still open it, some nights.”
+- `feel.cb.came-late`: “The first time I came up the steps late. Today we’re there before the song.”
 - `feel.cb.dads-shirt`: “Dad’s old shirt. It still smells of his wardrobe.”
+- `feel.cb.gate-dad`: “That season I stood on his step at Gate 7, the long side. He pins the page up without asking where I’ll be.”
+- `feel.cb.gate-friends`: “That season I went in at Gate 5, behind the drum. He says he heard me from Gate 7. He didn’t. He did.”
 - `feel.cb.half-ticket`: “Half a ticket in the Box. The other half is somewhere in that crowd.”
+- `feel.cb.heard-outside`: “The first time, I only got the roar, through the wall. She gets the real thing.”
 - `feel.cb.owes`: “I still owe at the kiosk. They haven’t forgotten. Neither have I.”
 - `feel.cb.radio-next-door`: “Last time I heard it through her wall. Today I hear it for real.”
 - `feel.cb.secret-window`: “The window. Dad still doesn’t know. I think.”
@@ -12416,6 +12748,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `feel.cb.square-empty`: “The album still has its empty square. I like it like that.”
 - `feel.cb.square-full`: “The album’s full. I still check it every night.”
 - `feel.cb.took-a-hand`: “I held a small hand on that walk once. Now I’m the one with the long stride.”
+- `feel.cb.under-clock`: “Dad lost me once in that crowd. Under the clock, he said. Today I’m the one who says it.”
 
 ### `feel.clock`
 
@@ -12547,6 +12880,127 @@ Every remaining English line the story prints on this club, by family, with its 
 
 - `story.act.again`: “Again”
 - `story.act.carry-on`: “Carry on”
+- `story.act.cue.belongs`: “Tap where it belongs”
+- `story.act.cue.bus-cab`: “Seat fans and pay the driver”
+- `story.act.cue.bus-rival`: “Swipe up for the bus or wait”
+- `story.act.cue.carry-left`: “Slide left under the crates”
+- `story.act.cue.carry-level`: “Hold to walk · keep it level”
+- `story.act.cue.carry-right`: “Slide right under the crates”
+- `story.act.cue.clap`: “Clap”
+- `story.act.cue.coins`: “Tap real coins · [paid] / [price] on the sill”
+- `story.act.cue.combo-finish`: “finish”
+- `story.act.cue.combo-now`: “Now · [move]”
+- `story.act.cue.combo-pass`: “pass left ←”
+- `story.act.cue.combo-ready`: “Ready · [move]”
+- `story.act.cue.combo-return`: “return ↑”
+- `story.act.cue.combo-shoot`: “shoot right →”
+- `story.act.cue.crate-cans`: “Cans →”
+- `story.act.cue.crate-glass`: “← Glass”
+- `story.act.cue.crate-pile`: “Choose a pay pile”
+- `story.act.cue.crate-split`: “Split the wages across three piles”
+- `story.act.cue.crate-stack`: “Stack gently before the next beat”
+- `story.act.cue.crest-place`: “Tap the shirt to place the crest”
+- `story.act.cue.crest-rack`: “Pick 16 shirts”
+- `story.act.cue.crest-radio`: “Tap to silence the radio”
+- `story.act.cue.cuff`: “Short swipes up · [n] rolls”
+- `story.act.cue.desk`: “Sort the evidence”
+- `story.act.cue.desk-spoken`: “Spoken →”
+- `story.act.cue.desk-written`: “← Written”
+- `story.act.cue.dial`: “Dial   [n]”
+- `story.act.cue.drawer-now`: “Pull down now ↓”
+- `story.act.cue.drawer-wait`: “Wait for the pulse”
+- `story.act.cue.drum-left`: “Left”
+- `story.act.cue.drum-listen`: “Listen to the crowd”
+- `story.act.cue.drum-middle`: “Middle”
+- `story.act.cue.drum-right`: “Right”
+- `story.act.cue.drum-switch`: “[row] · swipe to switch”
+- `story.act.cue.drum-tap`: “[row] · tap now”
+- `story.act.cue.echo-listen`: “Listen · watch the rhythm”
+- `story.act.cue.echo-now`: “Clap now!”
+- `story.act.cue.echo-ready`: “Get ready for the next call”
+- `story.act.cue.echo-turn`: “Your turn · follow the ring”
+- `story.act.cue.fare`: “Paid [paid] of 2 · doors in [s] s”
+- `story.act.cue.football-ball`: “Ball [n] of [of] · aim where he is going”
+- `story.act.cue.football-last`: “Next goal wins · [n] in”
+- `story.act.cue.football-watch`: “Watch the ball”
+- `story.act.cue.give-hold`: “Hold still to give it away”
+- `story.act.cue.hunt-knot`: “Hold the lens over the knot”
+- `story.act.cue.hunt-pick`: “Tap the matching shirt”
+- `story.act.cue.kick-build`: “Build power…”
+- `story.act.cue.kick-goal`: “Aim beside the keeper”
+- `story.act.cue.kick-hard`: “Too hard · wait for the band”
+- `story.act.cue.kick-hold`: “Hold Power · release in the band”
+- `story.act.cue.kick-pass`: “Flick ahead of the runner”
+- `story.act.cue.kick-release`: “Release now!”
+- `story.act.cue.kick-target`: “Tap a target or flick up at it”
+- `story.act.cue.kick-watch`: “Watch the ball”
+- `story.act.cue.kit-pile`: “Tap the destination pile”
+- `story.act.cue.kit-shirts`: “Inspect the shirts · pick one”
+- `story.act.cue.kit-wages`: “Pick a payment, then a pile”
+- `story.act.cue.ledger-answered`: “← Answered”
+- `story.act.cue.ledger-confirm`: “Tap to confirm tomorrow”
+- `story.act.cue.ledger-open`: “Open →”
+- `story.act.cue.ledger-sort`: “Sort each objection”
+- `story.act.cue.mic-board`: “Tap when you see [n]”
+- `story.act.cue.mic-pull`: “Swipe down to take it back”
+- `story.act.cue.note-keep`: “Keep holding…”
+- `story.act.cue.note-last`: “Last note”
+- `story.act.cue.note-press`: “Press now”
+- `story.act.cue.note-release`: “Release now”
+- `story.act.cue.note-wait`: “Wait for the line”
+- `story.act.cue.pace-call`: “Tap the phone to call”
+- `story.act.cue.pace-follow`: “Follow Dad’s footsteps”
+- `story.act.cue.pace-now`: “Step now”
+- `story.act.cue.pace-phone`: “Swipe up to get the phone”
+- `story.act.cue.pace-step`: “Step”
+- `story.act.cue.packet-reveal`: “Tap to reveal · ← double / new →”
+- `story.act.cue.packet-seam`: “Slowly slide along the seam →”
+- `story.act.cue.photo-eyes`: “Check their eyes before shooting”
+- `story.act.cue.photo-in`: “[n] in frame · slide up to widen”
+- `story.act.cue.photo-shoot`: “Shoot”
+- `story.act.cue.photo-wider`: “Wider”
+- `story.act.cue.pocket`: “Keys · 2 tickets · card · token”
+- `story.act.cue.pull`: “Pull ↓”
+- `story.act.cue.radio-clear`: “Clear signal · keep holding”
+- `story.act.cue.radio-close`: “Very close · fine-tune with − or +”
+- `story.act.cue.radio-left`: “← Slide the dial to the left”
+- `story.act.cue.radio-right`: “Slide the dial to the right →”
+- `story.act.cue.raid-hold`: “Hold to move · avoid the beam”
+- `story.act.cue.raid-release`: “Release · wait for darkness”
+- `story.act.cue.rail-look`: “Remember the rail…”
+- `story.act.cue.rail-turn`: “Turn a shirt”
+- `story.act.cue.rail-twin`: “Now find its twin”
+- `story.act.cue.rebuild-look`: “Remember these positions”
+- `story.act.cue.rebuild-pick`: “Pick a piece to put it back”
+- `story.act.cue.rebuild-spot`: “Tap the remembered spot”
+- `story.act.cue.rebuild-toast`: “Tap to clink or swipe down to go”
+- `story.act.cue.recall-look`: “Remember the symbols”
+- `story.act.cue.recall-match`: “Match a card to its old place”
+- `story.act.cue.recall-place`: “Tap the place you remember”
+- `story.act.cue.rope-now`: “Pull now ↓”
+- `story.act.cue.rope-ring`: “Follow the ring”
+- `story.act.cue.run`: “Tap to sprint · dodge or jump”
+- `story.act.cue.run-jump`: “Jump”
+- `story.act.cue.run-run`: “Run”
+- `story.act.cue.scarf-circle`: “Draw a circle around the knot”
+- `story.act.cue.scarf-kid`: “Loop the kid’s scarf”
+- `story.act.cue.scarf-pull`: “Pull down to tie it ↓”
+- `story.act.cue.sight-other`: “Tap another fan to swap”
+- `story.act.cue.sight-swap`: “Swap fans · shortest in front”
+- `story.act.cue.swap-check`: “Check the back · ← return / take →”
+- `story.act.cue.swap-paste`: “Straighten the sticker, then release”
+- `story.act.cue.tifo`: “Copy the plan · [n] left”
+- `story.act.cue.tray`: “Choose the matching tray”
+- `story.act.cue.tray-centre`: “Centre”
+- `story.act.cue.tray-left`: “Left”
+- `story.act.cue.tray-right`: “Right”
+- `story.act.cue.trial-fifty`: “Tap as the ball crosses the band”
+- `story.act.cue.trial-left`: “Cut left ←”
+- `story.act.cue.trial-right`: “Cut right →”
+- `story.act.cue.trial-sign`: “Trace the signature line”
+- `story.act.cue.trial-tackle`: “Tap when the ball is loose”
+- `story.act.cue.zine-again`: “Tap the same line again to cut”
+- `story.act.cue.zine-cut`: “Cut [n] · keep the source”
 - `story.act.done`: “Done”
 - `story.act.drawer.thing.badge`: “a little enamel badge”
 - `story.act.drawer.thing.pennant`: “a faded pennant”
@@ -12562,16 +13016,42 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.react.scrappy.0`: “[who]: “Rough, but it’s done.””
 - `story.act.react.scrappy.1`: “[who]: “We got there. Just about.””
 - `story.act.react.scrappy.2`: “[who]: “Not pretty. Nobody saw.””
+- `story.act.set.bus`: “At the bus stop”
+- `story.act.set.cafe`: “At the café”
+- `story.act.set.corner`: “At the corner”
+- `story.act.set.flat`: “In his flat”
+- `story.act.set.ground`: “On the terrace”
+- `story.act.set.hall`: “In the hall”
+- `story.act.set.home`: “At home”
+- `story.act.set.kiosk`: “At the kiosk”
+- `story.act.set.office`: “At the office”
+- `story.act.set.pitch`: “On the pitch”
+- `story.act.set.school`: “At school”
+- `story.act.set.shop`: “In the shop”
+- `story.act.set.street`: “In the street”
+- `story.act.set.workshop`: “In the workshop”
+- `story.act.shell.assist`: “Assist”
+- `story.act.shell.assist-aria`: “Assist · [what]”
 - `story.act.shell.count`: “[n] of [of]”
 - `story.act.shell.go`: “Go”
+- `story.act.shell.help-aria`: “Pause and show how to play”
+- `story.act.shell.how`: “How to play”
 - `story.act.shell.kicker`: “Your hands”
+- `story.act.shell.paused`: “Paused · how to play”
 - `story.act.shell.play`: “Play”
+- `story.act.shell.poster`: “Matchday · memories”
 - `story.act.shell.progress`: “[n]% there”
+- `story.act.shell.resume`: “Resume”
 - `story.act.shell.retry`: “Retry”
+- `story.act.shell.save`: “Save the moment”
+- `story.act.shell.save-again`: “Try saving again”
+- `story.act.shell.saved`: “Save again”
+- `story.act.shell.saving`: “Preparing…”
 - `story.act.shell.secs`: “[n] seconds left”
 - `story.act.shell.stars`: “[n] of 3 stars”
 - `story.act.shell.streak`: “×[n]”
 - `story.act.shell.watch`: “Watch”
+- `story.act.shell.where`: “Where”
 - `story.act.story.clean`: “The story keeps it the way you did it.”
 - `story.act.story.missed`: “It slipped. The story goes on without it.”
 - `story.act.story.scrappy`: “It happened. The story remembers it rough at the edges.”
@@ -12802,6 +13282,94 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.entry.who.line`: “Last night you saw it from his shoulders. This morning the ticket is still in your fist.”
 - `story.entry.who.when`: “Age [age] · [year] · Petah Tikva”
 - `story.entry.who.where`: “Age [age] · Petah Tikva”
+
+### `story.giver`
+
+- `story.giver.adam.voice`: “Today, not tomorrow. Tomorrow is for excuses.”
+- `story.giver.alex.voice`: “Another city, the same feeling. Ring me when you land.”
+- `story.giver.amit.voice`: “Check it twice. Print it once.”
+- `story.giver.asaf.voice`: “The gate opens at five. We’re there at three.”
+- `story.giver.barry.voice`: “Two steps up, left of the post. Mine since before you were born.”
+- `story.giver.coach.voice`: “Again. Slower. Now faster.”
+- `story.giver.crowd-aliza.voice`: “One ticket each. I know your face.”
+- `story.giver.crowd-dudu.voice`: “Back seat. Somebody has to start the song.”
+- `story.giver.crowd-erez.voice`: “Give me tape and one night, I’ll give you a wall.”
+- `story.giver.crowd-inbal.voice`: “Every coin counts. I count every coin.”
+- `story.giver.crowd-limor.voice`: “Side door. Quietly. Don’t make me sorry.”
+- `story.giver.crowd-lior.voice`: “Two phones, one line. Talk fast.”
+- `story.giver.crowd-maya.voice`: “Somebody always needs a hand. Today it’s yours.”
+- `story.giver.crowd-noam.voice`: “Sing me the old verse. The one they stopped singing.”
+- `story.giver.crowd-shani.voice`: “Don’t look at me. Look at the pitch. Now.”
+- `story.giver.dad.tic`: “He folds the paper open at the fixtures before he says good morning.”
+- `story.giver.dad.voice`: “Same step. Don’t be late: it’s rude to the team.”
+- `story.giver.dad.want`: “One more season on the same step, with you beside him.”
+- `story.giver.dor.voice`: “I kept the first leaflet. I keep everything.”
+- `story.giver.efi.voice`: “Last one out stacks the chairs. Today that’s you.”
+- `story.giver.fan-azoulay.voice`: “Eat. You can hate us on a full stomach.”
+- `story.giver.fan-erez-haifa.voice`: “Nice season. For you.”
+- `story.giver.freddy.voice`: “Remember the base? We said we’d go. So we go.”
+- `story.giver.gur-katamin.voice`: “Count me in. Four. Always four.”
+- `story.giver.keren.voice`: “No score tonight. Just the song.”
+- `story.giver.kiosk.tic`: “He counts the change twice, the second time with his eyes shut.”
+- `story.giver.kiosk.voice`: “Exact money, and the news is free.”
+- `story.giver.kiosk.want`: “To know the street’s news before the paper does.”
+- `story.giver.lina.voice`: “Two cities, one phone call. Leave it to me.”
+- `story.giver.liron.voice`: “Hold the aerial there. Don’t breathe.”
+- `story.giver.mate.tic`: “He bounces a ball off the kerb while he talks.”
+- `story.giver.mate.voice`: “Trust me. I’ve got a plan. Half a plan.”
+- `story.giver.mate.want`: “To be the one who found the way in first.”
+- `story.giver.melamed.voice`: “Feel it in your chest first. Then hit it.”
+- `story.giver.melanie.voice`: “My evening counts too. Ask me what it is.”
+- `story.giver.metuki.voice`: “Not on my list? Then you’re walking.”
+- `story.giver.michal.voice`: “Nothing closes while I’ve got the key.”
+- `story.giver.neighbour.tic`: “Waters the plant on the landing whether it needs it or not.”
+- `story.giver.neighbour.voice`: “I’m not nosy. The walls are thin.”
+- `story.giver.neighbour.want`: “A quiet stairwell on matchday.”
+- `story.giver.neta-katamin.voice`: “The bass is the floor. Everybody else stands on it.”
+- `story.giver.nico.voice`: “On my side of the border, you are my guest.”
+- `story.giver.organiser.voice`: “Name on the list, money in the envelope, seat on the bus.”
+- `story.giver.rachel.voice`: “Eat first. Then go and save the world.”
+- `story.giver.roma.voice`: “My city, my door. You get the good sofa.”
+- `story.giver.shlomi-tattoo.voice`: “See this? Ink never loses.”
+- `story.giver.soko.voice`: “If nobody writes it down, it didn’t happen.”
+- `story.giver.tamar.voice`: “Tell me one thing that isn’t football. Just one.”
+- `story.giver.teacher.voice`: “Homework first. Then the match.”
+- `story.giver.uli.voice`: “I drive, you read the signs, nobody touches the radio.”
+- `story.giver.usher.voice`: “Row, seat, smile. Next.”
+- `story.giver.vendor.voice`: “Hot, cold, cheap. Pick two.”
+- `story.giver.veteran.voice`: “I’ve seen worse. I’ve seen better. I came anyway.”
+- `story.giver.yaron.voice`: “I’ll drive. You bring the sandwiches.”
+- `story.giver.yevgeny.voice`: “Nobody sits. Not for ninety minutes, not for anything.”
+- `story.giver.yonatan.voice`: “Ten minutes. No football. I’ve got a song.”
+- `story.giver.yosef.voice`: “One voice first. Then the whole end.”
+
+### `story.gold`
+
+- `story.gold.flag.alone-first-gate`: “You went through the gate alone at eight. Today you led somebody else to it.”
+- `story.gold.flag.bet-azoulay`: “Azoulay paid the bet: a coffee and a nod, in front of his own lot.”
+- `story.gold.flag.bus-away.gave`: “The one you gave your away seat to, years back, is on this bus too. He has kept the seat beside him empty.”
+- `story.gold.flag.bus-away.owed`: “The big man who made up your fare is on the list. You square it, in ink, before anyone sits down.”
+- `story.gold.flag.bus-cup.seat`: “Your first morning tomorrow. You paid for a seat on the cup bus once: this one’s free. Be at the corner early.”
+- `story.gold.flag.bus-cup.waited`: “Your first morning tomorrow. You waited for the cup bus once and it never came. This one comes. Be at the corner early.”
+- `story.gold.flag.car-spare`: “First day at the new gate. You’ve got my spare key on your ring, so you drive. I don’t want to get lost at my age.”
+- `story.gold.flag.debt-mate`: “Eran rings when he hears. Not one word about the four you still owe him.”
+- `story.gold.flag.drive-alone`: “You took the bus to your own test. That one in the window has a sign on it: never again.”
+- `story.gold.flag.drive-book`: “You read the whole manual in the car park. The theory is the same book with a pencil. I’ll drill you.”
+- `story.gold.flag.drive-guessed`: “You guessed the signs at the theory. The examiner didn’t. One more lesson, and learn them this time.”
+- `story.gold.flag.drive-lessons`: “Three lessons, and you still check the mirror twice. Good. Eight o’clock. Wear a shirt with a collar.”
+- `story.gold.flag.drive-theory-passed`: “The theory pass is in your pocket, folded in four. The examiner asks for it and you have it.”
+- `story.gold.flag.gate-end.new`: “You buy your own seat at your friends’ end. Barry would have shrugged and come along.”
+- `story.gold.flag.gate-end.old`: “You buy your own seat at Barry’s end, two steps up from where he stood.”
+- `story.gold.flag.helps-organiser`: “Michel keeps you the seat by the door: the helper’s seat.”
+- `story.gold.flag.list-first.gap`: “There is still a gap at the top of Soko’s list, where your name would be. He leaves it.”
+- `story.gold.flag.list-first.written`: “Your name is first on Soko’s list. The others ask you how.”
+- `story.gold.flag.list-minibus`: “The minibus names you kept: Eran’s is on every trip, in your handwriting.”
+- `story.gold.flag.owe-crew`: “Remember when coins came over the heads for you? You still owe the crew for that ticket. There’s a kid at the coach door now. Short.”
+- `story.gold.flag.owe-group`: “Remember the pot the group passed you? There’s a kid at the coach door now, short. Your turn to pass it.”
+- `story.gold.flag.photo-names`: “Soko’s photo from the trips, the names written on the back: you show the little one which name is yours.”
+- `story.gold.flag.proof-witness`: “Soko still has you down as a witness. In his book, you saw it.”
+- `story.gold.flag.ring-home`: “You ring home from the kiosk phone, as she asked. Mum picks up on the first ring.”
+- `story.gold.flag.scarf-abroad`: “My cupboard is too full and the top shelf is too high for me now. The scarf you gave away over the border isn’t in it. Good. Come and take what is yours.”
 
 ### `story.heist`
 
@@ -13143,6 +13711,22 @@ Every remaining English line the story prints on this club, by family, with its 
 
 - `story.kept`: “Into the Box: [thing]”
 
+### `story.know`
+
+- `story.know.from.dads-radio`: “Heard from Dad’s radio, in your own ear.”
+- `story.know.from.other-radio`: “Heard from another radio, two rows down.”
+- `story.know.from.spectator`: “Heard from a man on the terrace, who heard it from someone.”
+- `story.know.from.spectator.passed`: “Heard from a man on the terrace. You passed it on before anyone checked.”
+- `story.know.from.the-stand`: “Heard from the stand itself.”
+- `story.know.from.tv`: “Seen on a television.”
+- `story.know.other.final`: “From the other ground: [home] [h]–[a] [away].”
+- `story.know.other.scored`: “[team] scored [n] away at [ground].”
+- `story.know.other.unknown`: “[home] v [away]: nobody near you had the final score.”
+- `story.know.ours.first-header`: “Noam heads the first in on [minute]′.”
+- `story.know.ours.seven-later`: “Seven minutes later, Noam.”
+- `story.know.ours.sixth-stoppage`: “Noam makes it six in stoppage time.”
+- `story.know.stakes.level`: “Level on [pts] points and goal difference with [them]; the tiebreak was theirs.”
+
 ### `story.later`
 
 - `story.later.1`: “A year later.”
@@ -13158,6 +13742,29 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.map.next`: “The next mission starts here”
 - `story.map.side`: “A small job here”
 
+### `story.md`
+
+- `story.md.dad-side`: “His stand · beside [who]”
+- `story.md.dad-side.alone`: “His stand”
+- `story.md.dad-side.g`: “Gate [gate] · his stand · beside [who]”
+- `story.md.dad-side.g.alone`: “Gate [gate] · his stand”
+- `story.md.friends-side`: “Behind the goal · with [who]”
+- `story.md.friends-side.alone`: “Behind the goal”
+- `story.md.friends-side.g`: “Gate [gate] · behind the goal · with [who]”
+- `story.md.friends-side.g.alone`: “Gate [gate] · behind the goal”
+- `story.md.inside`: “Inside · with [who]”
+- `story.md.inside.alone`: “Inside”
+- `story.md.inside.g`: “Inside, through Gate [gate] · with [who]”
+- `story.md.inside.g.alone`: “Inside, through Gate [gate]”
+- `story.md.late`: “Up the stairs, late · with [who]”
+- `story.md.late.alone`: “Up the stairs, late”
+- `story.md.late.g`: “Gate [gate], up the stairs, late · with [who]”
+- `story.md.late.g.alone`: “Gate [gate], up the stairs, late”
+- `story.md.outside`: “Outside the wall · with [who]”
+- `story.md.outside.alone`: “Outside the wall”
+- `story.md.outside.g`: “Outside Gate [gate], against the wall · with [who]”
+- `story.md.outside.g.alone`: “Outside Gate [gate], against the wall”
+
 ### `story.mem`
 
 - `story.mem.act.drawer.again`: “You think of the thing in the drawer, the one that was there before you.”
@@ -13166,14 +13773,23 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.mem.act.drawer.photo`: “Inside: a creased photo of people shouting.”
 - `story.mem.act.drawer.stub`: “Inside: a ticket stub, soft as cloth.”
 - `story.mem.act.echo.in-time`: “You answered the end in time. Somebody behind you nodded.”
+- `story.mem.act.fare.last-second`: “On as the doors shut, your heart still going.”
+- `story.mem.act.fare.missed`: “The doors shut in your face. He opened them again, and let you know about it.”
+- `story.mem.act.fare.on-time`: “Exact fare, counted in your palm. The driver nodded.”
 - `story.mem.act.gap`: “The gap on the sill was a number, and you knew it.”
 - `story.mem.act.no-gap`: “The coins covered the card exactly. You counted twice to be sure.”
 - `story.mem.act.packet.careful`: “Opened along the seam. The packet is in the album too.”
 - `story.mem.act.packet.torn`: “Torn open in one go. Half the wrapper is still in your pocket.”
 - `story.mem.act.packet.torn-later`: “He looked at your torn packet and smiled. He tears his too.”
+- `story.mem.act.rail.most`: “Most of the rail came back to you. Dad did the rest.”
+- `story.mem.act.rail.some`: “You mixed the shirts up. Dad did not mind; he told you each one.”
+- `story.mem.act.rail.whole`: “Every shirt found its twin. Dad hummed the whole time.”
 - `story.mem.act.station.clear`: “You held the station yourself. Dad never forgets who found it.”
 - `story.mem.act.station.hiss`: “It never came clear. You all listened to the hiss and guessed.”
 - `story.mem.act.station.with-mum`: “Mum held the cable and you found it. Two hands, one station.”
+- `story.mem.act.street.close`: “Next goal wins, he said. It went on until it was dark.”
+- `story.mem.act.street.lost`: “He kept all five out. He still brings it up.”
+- `story.mem.act.street.won`: “Your mate tells it at school: three past him, and the bin moved.”
 - `story.mem.act.timetable.read`: “You read the board right first time. That bench taught you timetables.”
 - `story.mem.act.touch.assist`: “Your pass found his run. He told everyone it was his idea.”
 - `story.mem.act.touch.recovered`: “You lost it, then chased it back. That counted for more.”
@@ -13223,6 +13839,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.mem.hero.doubt`: “You never liked my hero. Say it again. I want to hear you argue.”
 - `story.mem.idle.dad.radio`: “Noam, my aerial man. Nobody breathe till half-time.”
 - `story.mem.idle.dad.way-in`: “Noam. Still got your half of the ticket? Course you have.”
+- `story.mem.idle.dad.way-in.goal`: “Noam. Eight years old and you saw that goal from my shoulders. Men waited half their lives for that.”
 - `story.mem.idle.kiosk.shirt`: “Noam. The shirt still fits? Course it does.”
 - `story.mem.idle.mate.assist`: “Noam! Same pass tomorrow. I’ll say I meant it.”
 - `story.mem.idle.mate.score`: “Noam! You looked right and went left. Do it again tomorrow.”

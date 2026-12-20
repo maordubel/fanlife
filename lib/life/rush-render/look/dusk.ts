@@ -44,6 +44,8 @@ export type DuskCtx = {
   onMirror?: (on: boolean) => void
 }
 export type Dusk = {update(sim: {x: number; z: number}, t: number, dt: number, cam: THREE.Vector3): void; resize(w: number, h: number): void
+  /** a matchday: the club's cloth over the road comes out */
+  matchday?(on: boolean): void
   /** the dome's material, the wet road's materials and the environment re-light: what the day turns (look/daylight.ts) */
   sky: THREE.ShaderMaterial; wet: THREE.ShaderMaterial[]; bakeEnv(): void
   /** how often the wet road's mirror is redrawn: 1 = every frame, 2 = every other (the governor asks when frames run long) */
@@ -126,6 +128,8 @@ const WET_FRAG = `uniform vec3 color; uniform sampler2D tDiffuse,tMask; uniform 
     gl_FragColor=vec4(c*color,clamp(a,0.,.94)); }`
 
 export function dressDusk(x: DuskCtx): Dusk {
+  /** the club's cloth hung from the cables over the road on a matchday (shown only then: `matchday`) */
+  let matchCloth: THREE.InstancedMesh | null = null
   /** the town's row (townTable.ts): its wall, frames, shutters and trees */
   const TROW = townRow(CLUB_TOWN[x.clubId ?? ''] ?? x.skin.town ?? null)
   const {scene, renderer, level, skin, lite, keep, rnd, glowTex} = x
@@ -349,6 +353,15 @@ export function dressDusk(x: DuskCtx): Dusk {
     const pipes = instanced(keep(new THREE.CylinderGeometry(0.06, 0.06, 1, 8)), std('#6a6a70', {metalness: 0.4}), B.length)
     B.forEach((b, i) => put(pipes, i, Math.sign(b.x) * (walk - 0.12), b.h / 2, b.z - b.w / 2 + 0.95, 1, b.h, 1)); front.push(pipes)
     const cab: number[] = []; for (let z = -9; z > goalZ + 30; z -= 29) { const H = 7.4 + rnd() * 1.2; for (let k = 0; k < 14; k++) { const a = -walk + k * (walk * 2 / 14), b2 = a + walk * 2 / 14, y = (xx: number) => H - 0.7 * (1 - (xx / walk) ** 2); cab.push(a, y(a), z, b2, y(b2), z) } }
+    // a matchday: the club's cloth hangs off every cable over the road, three drapes a line, its two colours side by side
+    // (owner, 18.12.2026: the arrival at the match is the experience; club cloth only, never a national flag: rule 126)
+    { const zs: {z: number; H: number}[] = []; for (let i = 0; i < cab.length; i += 6 * 14) zs.push({z: cab[i + 2]!, H: cab[i + 1]! + 0.7 * (1 - (cab[i]! / walk) ** 2)})
+      const noY = yellowBanned(x.clubId ?? null), yl = (h: string) => { const c = C(h), o = {h: 0, s: 0, l: 0}; c.getHSL(o, THREE.SRGBColorSpace); return o.s > 0.2 && o.h * 360 >= 36 && o.h * 360 <= 72 }
+      const two = x.allowed([skin.p, skin.s]).filter(c => !(noY && yl(c))), cream = x.allowed(['#efe6da'])[0] ?? '#efe6da', a1 = two[0] ?? cream, a2 = two[1] ?? cream
+      const tex = keep(canvasTex(64, 128, g => { g.fillStyle = a1; g.fillRect(0, 0, 32, 128); g.fillStyle = a2; g.fillRect(32, 0, 32, 128); g.fillStyle = cream; g.fillRect(0, 0, 64, 6); for (let k = 0; k < 8; k++) { g.beginPath(); g.moveTo(k * 8, 128); g.lineTo(k * 8 + 4, 120); g.lineTo(k * 8 + 8, 128); g.fill() } }))
+      const xs = [-walk * 0.55, 0, walk * 0.55], cloth = instanced(keep(new THREE.PlaneGeometry(0.9, 1.6).translate(0, -0.8, 0)), keep(new THREE.MeshStandardMaterial({map: tex, side: THREE.DoubleSide, roughness: 0.92})), zs.length * xs.length)
+      let ci = 0; for (const c of zs) for (const xx of xs) put(cloth, ci++, xx, c.H - 0.7 * (1 - (xx / walk) ** 2) - 0.04, c.z, 1, 1, 1, 0)
+      cloth.count = ci; cloth.visible = false; cloth.userData.dayFixed = true; front.push(cloth); matchCloth = cloth }
     const cg = keep(new THREE.BufferGeometry()); cg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(cab), 3)); add(new THREE.LineSegments(cg, keep(new THREE.LineBasicMaterial({color: '#0e0e12'}))))
     // plants and laundry on the balconies' rails
     const green = true, pl = instanced(keep(new THREE.IcosahedronGeometry(0.22, 1)), std('#3b5e34', {roughness: 0.9}), 260), ln = instanced(keep(new THREE.PlaneGeometry(0.5, 0.7)), keep(new THREE.MeshStandardMaterial({color: '#ffffff', side: THREE.DoubleSide, roughness: 0.9})), 120)
@@ -527,6 +540,7 @@ export function dressDusk(x: DuskCtx): Dusk {
     mirrorHold(on) { mirrorHeld = on },
     blockers: () => town?.blockers() ?? taken,
     onFronts(list) { try { town?.fronts(list) } catch { /* the town keeps the balconies it had */ } },
+    matchday(on) { if (matchCloth) matchCloth.visible = on },
     update(sim, t, dt, cam) {
       dome.position.copy(cam)
       town?.update(sim, t, dt)

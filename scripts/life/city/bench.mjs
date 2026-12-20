@@ -129,7 +129,7 @@ try {
       views.push({file, ...v.stats, view: v.view})
     }
     const calls = views.map(v => v.calls).sort((a, b) => a - b), tris = views.map(v => v.triangles).sort((a, b) => a - b)
-    report.clubs[club] = {buildMs: info.build, buildings: info.buildings, streets: info.streets, errors,
+    report.clubs[club] = {buildMs: info.build, buildings: info.buildings, streets: info.streets, wide: info.wide ?? null, errors,
       maxCalls: calls.at(-1), medianCalls: calls[calls.length >> 1], maxTriangles: tris.at(-1), views}
     console.log(`${club}: build ${info.build} ms · ${views.length} views · calls ≤ ${calls.at(-1)} · tris ≤ ${tris.at(-1)} · errors ${errors.length}`)
     await page.close()

@@ -26,6 +26,7 @@ import {ActShell, useActFlow, type ShellOutcome} from './acts/ActShell'
 import {actSound, actStamp} from '@/lib/life/hood/acts/cue'
 import {drawJuice, juiceCues, juiceEnd, juiceStep, juiceTouch, newJuice, shakeAt, squashed, type Juice} from '@/lib/life/hood/acts/juice'
 import {extraDef, isExtra, type Fx, type Ink} from '@/lib/life/hood/acts/registry'
+import type {ActStage} from '@/lib/life/hood/acts/stage'
 import type {ActId} from '@/lib/life/hood/story/script/types'
 import css from './hood.module.css'
 
@@ -33,7 +34,7 @@ type W = (k: string, extra?: Record<string, string>) => string
 /** how many more goes an act offers after a scrappy or missed end */
 export const ACT_AGAIN = 2
 
-export function ActCard({w, act, seed, mode, v, level = 0, reduced = false, onDone}: {w: W; act: ActId; seed: number; mode?: 'pass' | 'shoot'; /** a card act's variant (`acts/card-ids.ts`) */ v?: string; /** 0..2: the light curve across this life's repeats (`actLevel`) */ level?: number; /** the game's Reduced motion setting (the system's is read as well) */ reduced?: boolean; onDone: (r: ActResult) => void}) {
+export function ActCard({w, act, seed, mode, v, level = 0, reduced = false, stage, onDone}: {w: W; act: ActId; seed: number; mode?: 'pass' | 'shoot'; /** a card act's variant (`acts/card-ids.ts`) */ v?: string; /** 0..2: the light curve across this life's repeats (`actLevel`) */ level?: number; /** the game's Reduced motion setting (the system's is read as well) */ reduced?: boolean; /** where it is played (`acts/stage.ts → actStage`): the room behind it, in this club's own pictures */ stage?: ActStage; onDone: (r: ActResult) => void}) {
   const grip=useRef<Grip>({})
   const cv = useRef<HTMLCanvasElement>(null), box = useRef<HTMLDivElement>(null)
   const scene = sceneOf(act), px = tallBoards.has(act)?{w:720,h:972}:scene ? SCENE_PX : extraDef(act)?.px ?? {w: 640, h: 760}
@@ -68,7 +69,9 @@ export function ActCard({w, act, seed, mode, v, level = 0, reduced = false, onDo
     still.current = reduced || (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches)
     const tok = (n: string) => getComputedStyle(box.current!).getPropertyValue(n).trim()
     const ink: Ink = {bg: tok('--lg-navy'), b2: tok('--lg-navy-2'), b3: tok('--lg-navy-3'), cream: tok('--lg-cream'), dim: tok('--lg-cream-dim'), accent: tok('--lg-accent'), line: tok('--lg-line')}
-    const paint = (g: CanvasRenderingContext2D, W: number, H: number, s: ActState, now: number, fx: Fx) => {
+    const where: Fx['stage'] = stage ? {set: stage.set, plate: stage.plate, hapoel: stage.hapoel} : undefined
+    const paint = (g: CanvasRenderingContext2D, W: number, H: number, s: ActState, now: number, fx0: Fx) => {
+      const fx: Fx = {...fx0, stage: where}
       g.save()
       if (scene) scene.draw(g, W, H, s, ink, now, fx)
       else draw(g, W, H, s, ink, now, fx)
@@ -77,10 +80,10 @@ export function ActCard({w, act, seed, mode, v, level = 0, reduced = false, onDo
       // Low-contrast texture on the six smaller boards. Never change the hit map.
       g.save()
       if (!scene) {
+        // the board is played in the room he is in (stage.ts): its picture under the board, faint; cloth stays cloth
         const cloth = act === 'lost-scarf' || act === 'tifo-mosaic'
-        const crowd = act === 'find-my-people' || act === 'four-sightlines'
-        const source = cloth ? '/life/town/tex/fabric/knit.webp' : crowd ? '/life/art/standCrowd.webp' : '/life/rush/tex/boards-albedo.webp'
-        texture(g, source, 0, 0, W, H, crowd ? 0.24 : 0.36, 'soft-light')
+        const source = cloth ? '/life/town/tex/fabric/knit.webp' : stage?.plate ?? '/life/rush/tex/boards-albedo.webp'
+        texture(g, source, 0, 0, W, H, cloth ? 0.36 : stage?.plate ? 0.3 : 0.36, 'soft-light')
       }
       g.fillStyle = lin(g, 0, 0, W, H, [[0, alpha(LOOK.glowSoft, 0.14)], [0.34, alpha(LOOK.paper, 0)], [0.78, alpha(LOOK.shadow, 0)], [1, alpha(LOOK.shadow, 0.19)]])
       g.fillRect(0, 0, W, H)
@@ -209,9 +212,9 @@ export function ActCard({w, act, seed, mode, v, level = 0, reduced = false, onDo
   )
   return (
     <div ref={box} className={css.lgAct} data-tier={tier ?? undefined}>
-      <ActShell w={w} act={act} flow={flow} cue={liveCue(act,s,!!grip.current.selected)} onCommand={n=>{if(live())feel(command(s,n),'touch')}} hud={hudOf(s)} streak={juice.current.streak} outcome={outcome} canRetry={canAgain} reduced={reduced}
+      <ActShell w={w} act={act} stage={stage} flow={flow} cue={liveCue(act,s,!!grip.current.selected,w)} onCommand={n=>{if(live())feel(command(s,n),'touch')}} hud={hudOf(s)} streak={juice.current.streak} outcome={outcome} canRetry={canAgain} reduced={reduced}
         aspect={px.w / px.h} playfield={playfield} tapLabel={w(`story.act.${act}.tap`)} hint={barkKey ? w(barkKey) : hint ? w(words.hint) : null}
-        controls={controlsOf(act).map(c => ({id: c.id, label: act==='radio-dial'?(c.id==='up'?'+ Tune':c.id==='down'?'− Tune':'Hold aerial'):w(c.label), hold: c.hold, value: controlValue(st.current, c.id)}))}
+        controls={controlsOf(act).map(c => ({id: c.id, label: w(c.label), hold: c.hold, value: controlValue(st.current, c.id)}))}
         onControl={(id, on) => { if (!live()) return; feel(actControl(st.current, id, on), 'touch', null) }}
         onTap={() => { if (!live()) return; if(grip.current.selected){const held=s as unknown as {held?:unknown};if('held' in held)held.held=null;grip.current={}} juiceTouch(juice.current, {x: 0.5, y: 0.5}); feel(actTap(st.current), 'touch', null) }}
         onRetry={again} onContinue={() => onDone(actResult(st.current))} onLeave={() => onDone(actResult(st.current))} />

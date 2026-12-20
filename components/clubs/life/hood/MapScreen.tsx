@@ -12,10 +12,12 @@ import {clockText} from '@/lib/life/hood/shell'
 import {BUS, beside, cumOf} from '@/lib/life/hood/district/bus'
 import {clue, deadline, rides, type Ride} from '@/lib/life/hood/journey'
 import {districtModel, routeTo, type Target} from '@/lib/life/hood/district'
-import {atlas, eraKey, keepPlaces, project} from '@/lib/life/hood/map/atlas'
+import {atlas, eraKey, keepPlaces, project, TILT} from '@/lib/life/hood/map/atlas'
+import {loadWide, type WideCity} from '@/lib/life/hood/district/wide'
 import type {HoodRun} from '@/lib/life/hood/run'
 import type {PlaceId} from '@/lib/life/hood/types'
 import {Icon} from './Icons'
+import {MapGlyph} from './MapGlyph'
 import {MapWorld, standSpots} from './MapWorld'
 import {LandmarkArt} from './MapCity'
 import type {BeatTarget} from '@/lib/life/hood/city/beats'
@@ -24,6 +26,8 @@ import css from './map.module.css'
 type W = (k: string, extra?: Record<string, string>) => string
 type View = {cx: number; cy: number; s: number}
 const MAX_S = 14
+/** the full city's tile, map units (metres across, metres × TILT down) */
+const WIDE_TILE = 400
 
 /** a person to mark on the map: who gives the next mission (filled) or a small job (hollow) */
 export type MapGiver = {id: string; x: number; z: number; kind: 'main' | 'side'; label: string; letter: string}
@@ -71,6 +75,44 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
     const a = atlas(level, year, club)
     return district ? {...a, districtTown: a.city?.city, city: null, landmarks: [], bounds: level.bounds, page: level.bounds} : {...a, districtTown: undefined}
   }, [level, year, club, district])
+  // the whole real city round the district (rule life-full-city): fetched when the map opens, never waited for
+  const [wide, setWide] = useState<WideCity | null>(null)
+  useEffect(() => { if (!district) return; let on = true; void loadWide(district.club).then(c => { if (on) setWide(c) }); return () => { on = false } }, [district])
+  const wideArt = useMemo(() => {
+    if (!wide) return null
+    const d = (list: readonly Float32Array[], close: boolean) => {
+      let out = ''
+      for (const p of list) {
+        let px = Math.round(p[0]!), py = Math.round(p[1]! * TILT); out += 'M' + px + ' ' + py
+        for (let i = 2; i < p.length; i += 2) { const x = Math.round(p[i]!), y = Math.round(p[i + 1]! * TILT); if (x !== px || y !== py) { out += 'l' + (x - px) + ' ' + (y - py); px = x; py = y } }
+        if (close) out += 'z'
+      }
+      return out
+    }
+    // roads and buildings in square tiles of the map, so a close view draws only the tiles it sees (a long road, wider
+    // than a tile, is always drawn); one path per tile and layer, the strings made once
+    const T = WIDE_TILE, key = (x: number, y: number) => (Math.floor(x / T) + 2048) * 4096 + Math.floor(y / T) + 2048
+    const roads = new Map<number, Map<number, Float32Array[]>>(), blds = new Map<number, Float32Array[]>(), long = new Map<number, Float32Array[]>()
+    const box = (p: Float32Array) => { let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (let i = 0; i < p.length; i += 2) { const x = p[i]!, y = p[i + 1]! * TILT; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y } return {x0, x1, y0, y1} }
+    for (const r of wide.roads) {
+      const b = box(r.p)
+      if (b.x1 - b.x0 > T || b.y1 - b.y0 > T) { const l = long.get(r.width); if (l) l.push(r.p); else long.set(r.width, [r.p]); continue }
+      const k = key((b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2), m = roads.get(k) ?? new Map<number, Float32Array[]>(); roads.set(k, m)
+      const l = m.get(r.width); if (l) l.push(r.p); else m.set(r.width, [r.p])
+    }
+    for (const bl of wide.buildings) { const k = key(bl.p[0]!, bl.p[1]! * TILT), l = blds.get(k); if (l) l.push(bl.p); else blds.set(k, [bl.p]) }
+    const tiles = new Map<number, {roads: [number, string][]; buildings: string}>()
+    for (const k of new Set([...roads.keys(), ...blds.keys()])) tiles.set(k, {roads: Array.from(roads.get(k) ?? [], ([width, list]) => [width, d(list, false)] as [number, string]), buildings: d(blds.get(k) ?? [], true)})
+    return {
+      base: <>
+        <path d={d(wide.green, true)} fill="var(--life-map-meadow)" />
+        <path d={d(wide.sand, true)} fill="var(--life-map-paper-deep)" />
+        <path d={d(wide.water, true)} fill="var(--life-map-sea)" />
+        <g fill="none">{Array.from(long, ([width, list]) => <path key={width} d={d(list, false)} stroke="var(--life-map-far-road)" strokeWidth={width} />)}</g>
+      </>,
+      tiles,
+    }
+  }, [wide])
   const streets = useMemo(() => {
     if (!district) return null
     const path = (points: readonly {x: number; z: number}[]) => points.map((p, i) => {
@@ -80,8 +122,17 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
     const lines = district.streets.map(s => ({s, d: path(s.p)}))
     const groups = new Map<number, string>()
     for (const {s, d} of lines) if (s.road) groups.set(s.road, (groups.get(s.road) ?? '') + d)
+    // the sea past the shore (each mapped coastline has the sea on its right): the line pushed far out to that side
+    const sea = (district.coast ?? []).filter(c => c.length > 1).map(c => {
+      // one push for the whole stretch (as look/district.ts): a wavy shore never folds the water back over the land
+      let nx = 0, nz = 0; for (let i = 1; i < c.length; i++) { nx += -(c[i]!.z - c[i - 1]!.z); nz += c[i]!.x - c[i - 1]!.x }
+      const L = Math.hypot(nx, nz) || 1, out = c.map(p => ({x: p.x + nx / L * 3000, z: p.z + nz / L * 3000}))
+      return path([...c, ...out.reverse()]) + 'Z'
+    }).join('')
     return <g strokeLinejoin="round" strokeLinecap="round" pointerEvents="none">
-      <path d={district.green.map(g => path(g.p) + 'Z').join('')} fill="var(--life-map-meadow)" />
+      {sea && <path d={sea} fill="var(--life-map-sea)" />}
+      <path d={district.green.filter(g => g.kind !== 'beach').map(g => path(g.p) + 'Z').join('')} fill="var(--life-map-meadow)" />
+      <path d={district.green.filter(g => g.kind === 'beach').map(g => path(g.p) + 'Z').join('')} fill="var(--life-map-paper-deep)" />
       <path d={district.buildings.map(b => path(b.p) + 'Z').join('')} fill="var(--life-map-wall)" stroke="var(--life-map-wall-shade)" strokeWidth={0.45} />
       <g fill="none">
         {lines.map(({s, d}, i) => <path key={i} d={d} stroke="var(--life-map-pave)" strokeWidth={s.road + s.walk * 2} />)}
@@ -104,7 +155,9 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
   const [dim, setDim] = useState({w: 390, h: 844})
   const dimRef = useRef(dim)
   // the page in map space
-  const pb = useMemo(() => { const a = project(A.page.x0, A.page.z0), c = project(A.page.x1, A.page.z1); return {x0: a.x, y0: a.y, x1: c.x, y1: c.y} }, [A])
+  // the page the view may travel: the district's, or the whole real city once it has come
+  const page = useMemo(() => wide ? {x0: Math.min(A.page.x0, wide.bounds.x0), x1: Math.max(A.page.x1, wide.bounds.x1), z0: Math.min(A.page.z0, wide.bounds.z0), z1: Math.max(A.page.z1, wide.bounds.z1)} : A.page, [A, wide])
+  const pb = useMemo(() => { const a = project(page.x0, page.z0), c = project(page.x1, page.z1); return {x0: a.x, y0: a.y, x1: c.x, y1: c.y} }, [page])
   const me0 = project(run.sim.x, run.sim.z)
   const vr = useRef<View>({cx: me0.x, cy: me0.y - 18, s: 4.2})
   const [view, setViewState] = useState<View>(vr.current)
@@ -115,7 +168,8 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
   const mapW = dim.w
   const [desk, setDesk] = useState(false)
 
-  const limits = useCallback(() => { const mw = dimRef.current.w, r = A.city ? A.page : A.bounds; return {minS: Math.max(level.hood?.city ? 0.045 : A.city ? 0.4 : 0.9, Math.min(mw / (r.x1 - r.x0 + 50), dimRef.current.h / ((r.z1 - r.z0) * 0.82 + 60))), maxS: MAX_S} }, [A, level])
+  const fitS = useCallback((r: {x0: number; x1: number; z0: number; z1: number}) => Math.min(dimRef.current.w / (r.x1 - r.x0 + 50), dimRef.current.h / ((r.z1 - r.z0) * 0.82 + 60)), [])
+  const limits = useCallback(() => { const r = wide ? page : A.city ? A.page : A.bounds; return {minS: Math.max(wide ? 0.02 : level.hood?.city ? 0.045 : A.city ? 0.4 : 0.9, fitS(r)), maxS: MAX_S} }, [A, level, wide, page, fitS])
   const setView = useCallback((v: View) => {
     const {minS, maxS} = limits()
     const s = Math.max(minS, Math.min(maxS, v.s))
@@ -186,7 +240,8 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
   }
   const zoomBy = (k: number) => { const v = vr.current; setView({...v, s: v.s * k}) }
   const focus = (id: string) => { setSel(id); const p = spots.find(q => q.id === id); if (p) { const q = project(p.x, p.z); setView({cx: q.x, cy: q.y + (desk ? 0 : 14), s: Math.max(vr.current.s, 5)}) } }
-  const fit = () => { const r = A.city ? A.page : A.bounds, a = project((r.x0 + r.x1) / 2, (r.z0 + r.z1) / 2); setView({cx: a.x, cy: a.y, s: 0}) }
+  // the places: the playable district framed (the whole city is a pinch further out)
+  const fit = () => { const r = A.city ? A.page : A.bounds, a = project((r.x0 + r.x1) / 2, (r.z0 + r.z1) / 2); setView({cx: a.x, cy: a.y, s: wide ? fitS(r) : 0}) }
 
   const spot = spots.find(p => p.id === sel) ?? null
   const dist = spot ? Math.round(Math.hypot(spot.x - run.sim.x, spot.z - run.sim.z)) : 0
@@ -236,6 +291,18 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
       <div ref={box} className={css.view} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={e => { ptrs.current.delete(e.pointerId) }}>
         <svg className={css.svg} width={mapW} height={dim.h} viewBox={`0 0 ${mapW} ${dim.h}`} role="img" aria-label={w('hood.map.aria')}>
           <g transform={tf}>
+            {wideArt && (() => {
+              // the tiles in view (and one round them): the whole city when zoomed out, a few when close
+              const hx = mapW / 2 / view.s, hy = dim.h / 2 / view.s, T = WIDE_TILE
+              const i0 = Math.floor((view.cx - hx) / T) - 1, i1 = Math.floor((view.cx + hx) / T) + 1, j0 = Math.floor((view.cy - hy) / T) - 1, j1 = Math.floor((view.cy + hy) / T) + 1
+              const seen: {k: number; t: {roads: [number, string][]; buildings: string}}[] = []
+              for (const [k, t] of wideArt.tiles) { const i = Math.floor(k / 4096) - 2048, j = (k % 4096) - 2048; if (i >= i0 && i <= i1 && j >= j0 && j <= j1) seen.push({k, t}) }
+              return <g className={css.wide} pointerEvents="none" strokeLinejoin="round" strokeLinecap="round">
+                {wideArt.base}
+                <g fill="none">{seen.flatMap(({k, t}) => t.roads.map(([width, dd]) => <path key={k + ':' + width} d={dd} stroke="var(--life-map-far-road)" strokeWidth={width} />))}</g>
+                {seen.map(({k, t}) => t.buildings && <path key={k} d={t.buildings} fill="var(--life-map-far-wall)" />)}
+              </g>
+            })()}
             {streets ?? <MapWorld a={A} accent={accent} />}
             {route && route.length > 1 && (() => { const pts = route.map(p => { const q = project(p.x, p.z); return `${q.x},${q.y}` }).join(' '); return <g><polyline points={pts} className={css.routeCase} data-light={light} /><polyline points={pts} className={css.route} data-light={light} style={{stroke: light ? accent : mark}} /></g> })()}
           </g>
@@ -289,16 +356,20 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
         </svg>
         {/* the signposts: one per place, a fat-finger button (lettered badges when the map is zoomed far out) */}
         <div className={css.posts}>
-          {spots.map(p => {
+          {(() => { const placed: {x: number; y: number}[] = []; return [...spots].sort((a, b) => Number(hidden(a)) - Number(hidden(b))).map(p => {
             const s = toScreen(p.x, p.z), on = sel === p.id, way = !!p.place && waypoint === p.place
             if (s.x < -80 || s.x > mapW + 80 || s.y < -20 || s.y > dim.h + 120) return null
+            // (far out, the signs never pile up: a place not found yet steps back from one already standing there)
+            if (!on && !way && placed.some(q => Math.abs(q.x - s.x) < (near ? 60 : 38) && Math.abs(q.y - s.y) < (near ? 44 : 38)) && (hidden(p) || !near)) return null
+            placed.push(s)
             const small = p.kind === 'landmark'
             if (small && !near) return null
             const bt = p.kind === 'city' && !!beat?.landmark && p.id === `city:${beat.landmark}`
             return (
               <button key={p.id} type="button" className={css.post} data-on={on} data-way={way} data-kind={p.kind} data-near={near} data-beat={bt || undefined} style={{transform: `translate(${s.x}px, ${s.y}px)`}} aria-pressed={on} aria-label={w('hood.map.open.place', {place: hidden(p) ? clue(p.id) : w(p.key)})} onClick={() => focus(p.id)}>
-                <span className={css.board} style={on || way ? {background: mark} : undefined}>
-                  {hidden(p) ? '?' : p.kind === 'city' ? w(p.key) : p.id === 'ground' && C && (near || on || way) ? w(`city.ground.${C.ground.id}`) : (near || on || way) ? w(p.key) : w(`hood.pin.${p.id}`)}
+                <span className={css.board} data-hidden={hidden(p) || undefined} style={on || way ? {background: mark} : undefined}>
+                  {p.kind !== 'city' && <MapGlyph id={p.id} size={near || on || way ? 20 : 22} />}
+                  {hidden(p) ? (near || on || way ? clue(p.id) : <i className={css.hiddenBadge} aria-hidden="true">?</i>) : p.kind === 'city' ? w(p.key) : p.id === 'ground' && C && (near || on || way) ? w(`city.ground.${C.ground.id}`) : (near || on || way) ? w(p.key) : null}
                   {p.keeps.length > 0 && <i className={css.keepBadge} aria-hidden="true">{p.keeps.length}</i>}
                   {p.job && <i className={css.jobBadge} style={{background: mark}} aria-hidden="true" />}
                 </span>
@@ -306,10 +377,11 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
                 <span className={css.foot} style={{borderColor: mark}} aria-hidden="true" />
               </button>
             )
-          })}
+          }) })()}
         </div>
         <div className={css.compass} aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" className={css.compassRing} /><g transform={`rotate(${district ? -district.turn : C ? C.north : 0} 20 20)`}><path d="M20 6l5 14h-10z" style={{fill: mark}} /><path d="M20 34l-5-14h10z" className={css.compassS} /></g></svg><b>{w('hood.map.north')}</b></div>
         <div className={css.scale} aria-hidden="true"><i style={{inlineSize: barM * view.s}} /><span>{w('hood.map.scale', {m: String(barM)})}</span></div>
+        {district && <a className={css.osm} href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">{w(wide ? 'hood.map.osm.wide' : 'hood.map.osm')}</a>}
       </div>
 
       {/* the masthead: back, the title in its cartouche with the decade under it, the tabs */}
