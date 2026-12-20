@@ -118,15 +118,38 @@ describe('the routes in the real street', () => {
     // still inside the ground's own place, so the night's arrival plays as before
     const gp = h.places.find(p => p.id === 'ground')!; expect(Math.hypot(c.x - gp.x, c.z - gp.z)).toBeLessThan(gp.r)
     const sg = streetGates(districtGates(h.city!.district), h.city!.district.rooms.find(r => r.id === 'ground')!.door, (x, z) => inStand(sp, x, z))
-    if (id === 'hapoel-tel-aviv') {
-      // Bloomfield: the door is Gate 7 on the long side; Gate 5 is its own way in at the end, out in the street
-      expect(sg.door).toBe('family'); expect(sg.end).not.toBeNull()
-      expect(inStand(sp, sg.end!.x, sg.end!.z)).toBe(false)
-      expect(atGate(sg.end, sg.end!.x, sg.end!.z)).toBe(true); expect(atGate(sg.end, sg.end!.x + 40, sg.end!.z)).toBe(false)
-    } else {
-      // Leoforos: the end's gate falls inside the ground here, so the door takes the night's stand as the street settled it
-      expect(sg.end).toBeNull()
+    const gs = districtGates(h.city!.district)!
+    if (sg.door) {
+      // the door is whichever real gate stands at it (data, not an assumption): the nearer of the two
+      const d = h.city!.district.rooms.find(r => r.id === 'ground')!.door, far = (k: 'family' | 'ultras') => Math.hypot(gs[k].x - d.x, gs[k].z - d.z)
+      expect(far(sg.door)).toBeLessThanOrEqual(far(sg.door === 'family' ? 'ultras' : 'family'))
     }
+    if (sg.extra) {
+      // the other gate, whichever stand it opens, is its own way in out in the street
+      expect(sg.extra.stand).not.toBe(sg.door ?? 'family')
+      expect(inStand(sp, sg.extra.x, sg.extra.z)).toBe(false)
+      expect(atGate(sg.extra, sg.extra.x, sg.extra.z)).toBe(true); expect(atGate(sg.extra, sg.extra.x + 40, sg.extra.z)).toBe(false)
+    }
+    // Bloomfield has both ways in from the street (door and extra gate are different stands); Leoforos's extra gate
+    // falls inside the ground, so the door takes the night's stand as the street settled it
+    if (id === 'hapoel-tel-aviv') { expect(sg.door).not.toBeNull(); expect(sg.extra).not.toBeNull() }
+    else expect(sg.extra).toBeNull()
+  })
+})
+
+describe('streetGates reads which gate the door is from data', () => {
+  const g = {family: {x: 0, z: 50, span: 40}, ultras: {x: 60, z: 0, span: 30}}, clear = () => false
+  it('door at the family gate: the end is the extra way in', () => {
+    const sg = streetGates(g, {x: 1, z: 49}, clear)
+    expect(sg.door).toBe('family'); expect(sg.extra).toMatchObject({stand: 'ultras', x: 60, z: 0})
+  })
+  it('door at the end gate: the long side is the extra way in', () => {
+    const sg = streetGates(g, {x: 59, z: 1}, clear)
+    expect(sg.door).toBe('ultras'); expect(sg.extra).toMatchObject({stand: 'family', x: 0, z: 50})
+  })
+  it('an extra gate inside the stand is no way in; no gates, nothing', () => {
+    expect(streetGates(g, {x: 59, z: 1}, () => true).extra).toBeNull()
+    expect(streetGates(null, {x: 0, z: 0}, clear)).toEqual({door: null, extra: null})
   })
 })
 

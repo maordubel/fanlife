@@ -1538,7 +1538,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
   // the end's own gate in the street (district/standGates.ts): the pilot districts draw it at the ground's real end
   const gates = useMemo(() => { const d = sl.level.hood?.city?.district, sp = sl.level.hood?.stand
     return streetGates(d && (d.club === 'hapoel-tel-aviv' || d.club === 'panathinaikos') ? districtGates(d) : null, d?.rooms.find(r => r.id === 'ground')?.door ?? null, (x, z) => !!sp && inStand(sp, x, z)) }, [sl])
-  const endGate = gates.end
+  const extraGate = gates.extra
   // the end's own name, in his language, only where it carries no number (a number comes from CLUB_GATES alone)
   const endName = (k => { const t = k ? w(k) : null; return t && !/\d/.test(t) ? t : null })(endNameKey(club.id, streetYear))
   const endNameRef = useRef(endName); endNameRef.current = endName
@@ -2008,7 +2008,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
               if (!rt.called && sim.z >= sp.wallZ && sim.z < sp.wallZ + 40) { rt.called = true; const last = routeCallback(st0.flags, night)
                 if (last) { const rc = standRoute(club.id, last, {endName: endNameRef.current}); showBanner('minor', w(rc.callback, rc.gate ? {gate: rc.gate} : undefined)) } }
               // the end's own gate in the street, or the family stand's door (the playable gate on the long side)
-              if (atGate(endGate, sim.x, sim.z) && !inStand(sp, sim.x, sim.z)) enterRoute('ultras', night)
+              if (extraGate && atGate(extraGate, sim.x, sim.z) && !inStand(sp, sim.x, sim.z)) enterRoute(extraGate.stand, night)
               else if (sim.z < sp.wallZ && inTunnel(sp, sim.x, sim.z)) enterRoute(gates.door ?? standMode.current, night)
             } }
           // no crowd today: no route, so neither its tag nor its sound reaches the empty stand
@@ -2116,7 +2116,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
         // (lost: no progress for a while, and the way is shown to the one who has something for him: guide.ts)
         const tg0 = hudTarget(run, waypointRef.current, fm && (level.hood?.city || tracksGiver({done: playRef.current.state.done.length, looking: lookingRef.current, giver: fm.giver}) || isLost(guideRef.current)) ? fm.giver : null)
         // the waypoint points to the night's gate (rule life-stand-gates): the end's own gate when the night is the end's; the other stays open
-        const gp0 = level.hood?.places.find(q => q.id === 'ground'), tg = tg0 && endGate && gp0 && routeRef.current && !routeRef.current.locked && standMode.current === 'ultras' && Math.hypot(tg0.x - gp0.x, tg0.z - gp0.z) < gp0.r ? {...tg0, x: endGate.x, z: endGate.z} : tg0
+        const gp0 = level.hood?.places.find(q => q.id === 'ground'), tg = tg0 && extraGate && gp0 && routeRef.current && !routeRef.current.locked && standMode.current === extraGate.stand && Math.hypot(tg0.x - gp0.x, tg0.z - gp0.z) < gp0.r ? {...tg0, x: extraGate.x, z: extraGate.z} : tg0
         // the way there goes round corners and through doors (steer.ts → wayTo); the arrow turns with the PICTURE, not with him
         const path = level.hood?.city && tg ? routeTo(level, sim, tg) : null
         // Look along the next few metres. Keep the existing doorway and obstacle

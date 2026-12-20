@@ -113,22 +113,29 @@ export function cutInto(p: {tunnel: {x0: number; x1: number; z0: number}}): {x: 
   return {x: (p.tunnel.x0 + p.tunnel.x1) / 2, z: p.tunnel.z0 + MATCH_CUT_IN, heading: Math.PI}
 }
 
-/** at the end's own gate in the street: within reach of its threshold (district/standGates.ts `StandGate`) */
+/** at a real gate's own threshold in the street: within reach of its threshold (district/standGates.ts `StandGate`) */
 export const atGate = (g: {x: number; z: number; span: number} | null | undefined, x: number, z: number, reach = 4.5): boolean =>
   !!g && Math.hypot(g.x - x, g.z - z) < Math.max(reach, Math.min(g.span * 0.15, 7))
 
+/** a real gate in the street as a way in of its own: which stand it opens, and its threshold */
+export type StreetGate = {stand: Stand; x: number; z: number; span: number}
+
 /**
- * The real gates as the street has them (district/standGates.ts), read against the playable door and the stand inside:
+ * The real gates as the street has them (district/standGates.ts), read against the playable door and the stand inside.
+ * Nothing here assumes which gate the door is: the data says it.
  *  - `door`: which real gate the playable door is (the one within `near` metres of it), or null when neither is;
- *  - `end`: the end's own gate as a second way in from the street, only where it stands clear of the stand's floor.
- * Bloomfield: the door is Gate 7 on the long side and Gate 5 is its own way in at the end. Where the door is neither (or the
- * end's gate falls inside the ground), the door takes the night's stand as the street and the story settled it.
+ *  - `extra`: the other real gate as a second way in from the street, only where it stands clear of the stand's floor.
+ *    It may be either stand: the end's gate when the door is on the long side, or the long side's gate when the door is
+ *    at the end. With no door matched, the end's gate is the extra (as before) when clear.
+ * Where the extra gate falls inside the ground, only the door is a way in, and it takes the night's stand as the street
+ * and the story settled it.
  */
-export function streetGates(g: {family: {x: number; z: number}; ultras: {x: number; z: number; span: number}} | null, door: {x: number; z: number} | null, insideStand: (x: number, z: number) => boolean, near = 12): {door: Stand | null; end: {x: number; z: number; span: number} | null} {
-  if (!g || !door) return {door: null, end: null}
+export function streetGates(g: {family: {x: number; z: number; span: number}; ultras: {x: number; z: number; span: number}} | null, door: {x: number; z: number} | null, insideStand: (x: number, z: number) => boolean, near = 12): {door: Stand | null; extra: StreetGate | null} {
+  if (!g || !door) return {door: null, extra: null}
   const df = Math.hypot(g.family.x - door.x, g.family.z - door.z), du = Math.hypot(g.ultras.x - door.x, g.ultras.z - door.z)
   const doorIs: Stand | null = Math.min(df, du) > near ? null : df <= du ? 'family' : 'ultras'
-  return {door: doorIs, end: doorIs !== 'ultras' && !insideStand(g.ultras.x, g.ultras.z) ? g.ultras : null}
+  const other: Stand = doorIs === 'ultras' ? 'family' : 'ultras', o = g[other]
+  return {door: doorIs, extra: insideStand(o.x, o.z) ? null : {stand: other, x: o.x, z: o.z, span: o.span}}
 }
 
 /**
