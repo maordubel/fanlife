@@ -8,6 +8,7 @@
 import {missionById} from '../director'
 import type {Mission, StageId, StoryState} from '../types'
 import {STORY_WORDS} from '../words'
+import {TRACK_CALLBACKS} from '../tracks/scenes'
 
 /** the nickname: what the mate calls him after the first chapter, from how he did it */
 export function nickOf(state: StoryState): string {
@@ -39,6 +40,8 @@ export const CALLBACKS: readonly {mission: string; when: (s: StoryState) => bool
   {mission: 'the-box', when: s => s.flags['story:square'] === 'empty', key: 'feel.cb.square-empty'},
   {mission: 'the-box', when: s => s.flags['story:square'] === 'full', key: 'feel.cb.square-full'},
   {mission: 'the-box', when: s => !!s.flags['story:owes-kiosk'], key: 'feel.cb.owes'},
+  // every club station's answer is heard as he takes the next one; the last is carried onto the away day with Dad
+  ...TRACK_CALLBACKS,
 ]
 /** the first chapter of a later stage remembers childhood */
 const STAGE_CALLBACK: Partial<Record<StageId, {when: (s: StoryState) => boolean; key: string}[]>> = {

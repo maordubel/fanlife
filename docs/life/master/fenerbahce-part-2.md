@@ -1,5 +1,62 @@
 # LIFE — THE MASTER SCRIPT · Fenerbahçe · part 2
 
+## The neighbours’ own beats (home scenes)
+
+### Age 8–21 · Before the broadcast `ilan-broadcast`
+
+*At home · next door · The wall to next door · matchday*
+
+> Next door wants a quiet Saturday — and stands at his window to read the score from the noise. He takes his watch off before he knocks on the wall.
+
+- **Leave an empty chair for him** → “He doesn’t come. The next evening you hear the match from his flat, very quietly.” · bond ["neighbour",1]
+- **Warn him, and close the window** → “He nods on the stairs. A warning, he can live with.” · bond ["neighbour",1]
+- **Turn it up as usual** → “Three knocks on the wall, the watch already off.”
+
+### Age 38–44 · Did he eat? `batya-pot`
+
+*At home · next door · Batya, at the door with a pot*
+
+> Batya calls her pots by the colour of the lid. This one is the green. “Did your father eat? Don’t lie to me.”
+
+- **Bring the pot back empty** → “She checks it like a referee. “Good. The green one comes back Thursday.”” · bond ["neighbour",1]
+- **Bring it half full, and tell her what really happened** → “She sits down on the step. Then she laughs, and you both do.” · bond ["neighbour",2]
+- **Ask for the recipe** → “So you can cook for him. Sit.” It takes an hour.” · bond ["neighbour",1], rep 1
+
+## Chance meetings with the club’s own players (templates)
+
+At the ground, the corner, the kiosk, the pitch or the hall, one day in three, a man from the club’s album cards, only in the years he wore the shirt (past 28, an old player from twelve years before). One meeting a day, a man at most twice. `[the player]` is his name from the album; `[his season]` and `[his record]` come from the connected archive index, only a season already played by that year.
+
+### Kid · at ground, pitch
+
+> *A car slows by the gate and a window comes down. It’s [the player]. Him. In a tracksuit, with a sandwich, like anybody.*
+> **[the player]:** “You waiting for someone, little one?”
+
+- **Hold out your [the season of his shirt] shirt for him to sign** `shirt` → [the player]: “That one? I wore that one. Turn round.” *He signs it across the shoulders, where the number would go.* · stays: “Your [the season of his shirt] shirt, signed by [the player] across the shoulders.”
+- **Hold out your scarf for him to sign** `scarf` → [the player]: “Hold it flat. There.” *His name across your scarf, a bit crooked. You will never wash it.* · stays: “Signed by [the player]. In the Box for good.”
+- **Show him his sticker from your album** `sticker` → [the player]: “Where did you find that one? That’s an old picture.” *He signs the back of it, slowly, so you can watch.* · stays: “His sticker, signed on the back.”
+- **Ask him to kick the ball back to you, once** `ball` → [the player]: “Once. Then I have to go.” *He doesn’t take it easy. He never does.* · stays: “You played one ball with [the player].”
+- **Say nothing. Just wave.** `wave` → *He waves back with the sandwich. That is enough for a week.* · stays: “He waved at you. You told everybody.”
+
+### Teen · at kiosk, corner
+
+> *At the kiosk, buying a paper with his own face on the back page: [the player].*
+> *Three lads are already pretending not to look.*
+
+- **Ask for a photo, properly** `photo` → [the player]: “Quick, before the whole street comes.” *One shot. Your mate’s thumb is in the corner. It is the best photo you own.* · stays: “A photo with [the player], thumb and all.”
+- **Tell him you know his [his season] by heart: [his record that season]** `season` → [the player]: “You were counting?” *Nobody has said that number to his face in years. He says it back to you, slowly.* · stays: “You told [the player] about his [his season]. He didn’t know anybody kept count.”
+- **Tell him the moment of his you will never forget** `moment` → *He listens to the whole thing. Then he says it differently: how it felt from where he stood.* · stays: “You told [the player] what his moment meant. He told you how it felt.”
+- **Ask him about Saturday** `saturday` → [the player]: “Ask me after Saturday.” *He winks. The three lads go mad.* · stays: “He winked about Saturday.”
+- **Let him buy his paper in peace** `leave` → *He notices. On his way out he nods at you, only you.* · stays: “You let him be. He noticed.”
+
+### Grown · at ground, corner
+
+> *After the match, at the bus stop, of all places: [the player], hood up, on his own.*
+> **[the player]:** “Don’t. Not tonight.”
+
+- **Just say: “We’re with you. Whatever.”** `respect` → *He takes his hood down for a second. “Thanks.” The bus comes.* · stays: “You told [the player] you were with him on a bad night.”
+- **Stand at the stop and say nothing** `quiet` → *Two men waiting for a bus. That’s all. Months later he scores, and you know where he was that night.* · stays: “You shared a bus stop with [the player] on his worst night.”
+- **Ask what went wrong** `ask` → [the player]: “Read it in the paper tomorrow.” *Fair. You would have said the same.* · stays: “You asked. He didn’t want to say. Fair.”
+
 ### Old · at ground, hall
 
 > *Two rows down, an old man in a flat cap. Somebody behind you says his name: [the player].*

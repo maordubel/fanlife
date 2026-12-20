@@ -1,5 +1,24 @@
 # LIFE — THE MASTER SCRIPT · Partizan Belgrade · part 2
 
+#### The morning after · a European night · age 51 · morning
+
+> **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
+> *The morning after. The back page is pegged up on the kiosk: “Shkëndija 0-1 Partizan”.*
+> **Dragan:** Vladimir Jovančić! Did you see Vladimir Jovančić? I’ll be saying that name till I die.
+
+- **Buy the paper and keep the back page** (needs 1 coins)
+  - You fold it so the score is on the outside.
+  - if he cannot: **Read it over somebody’s shoulder** — You read it twice over a stranger’s shoulder. He lets you. (You read the paper over a stranger’s shoulder.)
+  - what stays: “The back page is yours: “Shkëndija 0-1 Partizan”.” · -1 coins · keeps “The back page: “Shkëndija 0-1 Partizan”” in the Box
+
+- **Sing “Vladimir Jovančić” down the street**
+  - The street joins in by the second line.
+  - what stays: “You sang Vladimir Jovančić down the street. The street sang back.” · reputation +1
+
+- **Tell them where you were**
+  - You tell it from home: the street knew before you did.
+  - what stays: “You told it as it was.” · Dragan +1 (bond)
+
 #### Where were you that night? · age 61 · memory
 
 > **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*

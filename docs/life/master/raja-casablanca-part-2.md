@@ -1,5 +1,61 @@
 # LIFE — THE MASTER SCRIPT · Raja Casablanca · part 2
 
+#### `a7-gap` · age 8–9 (2015)
+
+*At Home · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *The fence, the third post, and under it a gap of dried mud — exactly as wide as an eight-year-old. Nobody looks at a kid looking at a fence.*
+  > *You don't go through. You just lie on your belly a moment and look under: steps, iron, and the quiet of a week before.*
+  > *Now you know where. And at home you still haven't asked.*
+  - On opening: the life remembers `wk:life:a7:scouted`
+
+#### `act-fan-shirt-after` · age 8–13 (2015)
+
+*At The corner · source THE WORKER `dialogueMissions` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: all of (has `own:output:pugi:fan-shirt`; not `own:wear:fan-shirt`; any of (`act:fan-shirt:tier` is `high`; `act:fan-shirt:tier` is `mid`))
+  > *The paint's dry. From a distance it looks like a shop shirt. Close up it looks better.*
+  - **Put it on now** `wear` → the life remembers `wk:own:wear:fan-shirt`
+    > *Your shirt. On you.*
+  - **Leave it on the chair** `chair`
+
+- **Branch 2** — when: `act:fan-shirt:tier` is `away`
+  > *Half a shirt. The marker's on the table with no cap. Mum will see.*
+
+- **Branch 3** — when: `act:fan-shirt:tier` is `high`
+  > *The paint's dry. From a distance it looks like a shop shirt. Close up it looks better.*
+  > *Dad passes the door, stops, says nothing. And carries on. That's more than he says about the shop.*
+
+- **Branch 4** — when: `act:fan-shirt:tier` is `mid`
+  > *The letters run a bit to the right. It looks like your handwriting. Which is the whole point, really.*
+
+- **Branch 5** — when: always
+  > *It looks like a stain with intent. Mum: “Lovely. Wash it yourself.” — and that's not a no.*
+
+#### Youssef · `act-friend-shirt-after` · age 8–13 (2015)
+
+*With Youssef · source THE WORKER `dialogueMissions` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on Youssef for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: `act:friend-shirt:tier` is `away`
+  > **Youssef:** “Half? I'm not wearing half. Finish it or give it me back white.”
+
+- **Branch 2** — when: `act:friend-shirt:tier` is `high`
+  > **Youssef:** “Mate. Mate! That's better than yours.”
+  > *He folds it with the care of someone who's never folded anything.*
+
+- **Branch 3** — when: `act:friend-shirt:tier` is `mid`
+  > **Youssef:** “All right. From a distance, all right. I stand far from everyone anyway.”
+
+- **Branch 4** — when: always
+  > **Youssef:** “Mate, you've hung it upside down. Never mind — I'll wear it upside down.”
+
 #### Bilal · `act-hall-confetti-after` · age 8–13 (2015)
 
 *With Bilal · source THE WORKER `dialogueMissions` · plays on every club · one a day per person and place; each branch once, the first that holds*

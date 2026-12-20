@@ -1,5 +1,61 @@
 # LIFE — THE MASTER SCRIPT · Hapoel Tel Aviv · part 2
 
+### Age 40–42 (2018) · We went up, not back `w-r01`
+
+*THE WORKER conversation · with Ofir · The corner · played once; a person offers at most one a week · THE WORKER’s own canon, this club only*
+
+*Source: the-worker:lib/life/content/screenplay/scenes.json#R01, the-worker:docs/life/SCREENPLAY-2000-2026.md#R01*
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). One of THE WORKER’s conversations.
+- **Who wants what:** Ofir gives it: “We’re back.”
+- **What changes:** They will remember it. · Your choice. It stays with this life.
+- **Playable action:** He chooses: Pick one game with the gang / Stay at a distance and be happy for them / Go back to a role only after agreeing with the person doing it now
+- **Establishing shot:** Wide on The corner (on Geula), midday, 14:00, 2018. Slate: on Geula · midday · 14:00 · 2018.
+- **Blocking:** Ofir at The corner; he comes in from the street side; nobody walks him there.
+- **Camera plan:** Wide: The corner (on Geula) at 14:00. Medium: Ofir and him, a two-shot at the hook. Close: on the turning point (“He’s here. He’s just enjoying it.”). Hold on Ofir after each choice: the reply is the payoff, the face before the words.
+- **Important prop:** none in his hands: the faces carry it
+- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
+- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
+- **Outcome reaction:** Pick one game with the gang → Amit: “Marking one.” · Stay at a distance and be happy for them → Ofir: “You sound happy.” · Go back to a role only after agreeing with the person doing it now → Asaf: “There’s someone doing it now.”
+- **Handoff back to gameplay:** Control returns in the street at The corner; the next person with something for him is marked.
+- **Contract (§4):** hook “We’re back.” · need: Ofir asks it · collision “He’s here. He’s just enjoying it.” · approaches: 3 answers · play: the conversation · complication: Pick one game with the gang / Stay at a distance and be happy for them / Go back to a role only after agreeing with the person doing it now · payoff “Marking one.” · aftermath: They will remember it. · Your choice. It stays with this life.
+
+**The scene, word for word**
+
+> **HOOK (two-ways):** *This ends one of two ways. “They will remember it.” Or “Your choice. It stays with this life.”*
+
+> **Ofir:** “We’re back.”
+> **Pogi:** “The team’s back.”
+> **Ofir:** “You correct me like Amit.”
+> **Pogi:** “Someone has to when he’s not here.”
+> **Ofir:** “He’s here. He’s just enjoying it.”
+
+**What he can do (3 choices; walking away is always open and loses nothing)**
+
+- **Pick one game with the gang** `1`
+  > **Amit:** “Marking one.”
+  > **Pogi:** “Not an automatic season ticket.”
+  > **Amit:** “I wrote it in pencil.”
+  - **What stays:** “They will remember it.”
+  - **Effects:** the life remembers `w:football_priority` = balanced · fondness +1
+
+- **Stay at a distance and be happy for them** `2`
+  > **Ofir:** “You sound happy.”
+  > **Pogi:** “I am. That doesn’t mean everything comes back.”
+  - **What stays:** “Your choice. It stays with this life.”
+  - **Effects:** the life remembers `w:return2018` = distant
+
+- **Go back to a role only after agreeing with the person doing it now** `3`
+  > **Asaf:** “There’s someone doing it now.”
+  > **Pogi:** “Then we talk to him, not over him.”
+  - **What stays:** “Your choice. It stays with this life.”
+  - **Effects:** remembered only
+
+---
+
 ## Age 41 · 2019
 
 *Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”.*
@@ -2487,16 +2543,16 @@
 
 **Direction**
 
-- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). One of THE WORKER’s conversations.
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); the build toward kick-off. One of THE WORKER’s conversations.
 - **Who wants what:** Efi: The second the hall empties and you hear only soles.
 - **What changes:** They will remember it · Something for the Box. · Something for the Box · You were there. · They will remember it · You caught it late.
 - **Playable action:** He chooses: Watch with the people from the road and keep a photo together / Go on the trip when there’s a budget and agreement / Be happy through a short call and carry on with my life
-- **Establishing shot:** Wide on The workshop (on Yaavets), midday, 14:00, 2025. Slate: on Yaavets · midday · 14:00 · 2025.
+- **Establishing shot:** Wide on The workshop (on Yaavets), afternoon, 16:50, 2025. Slate: on Yaavets · afternoon · 16:50 · 2025.
 - **Blocking:** Efi at The workshop: Checks the work before he hands over a key; he comes in from the street side; nobody walks him there.
-- **Camera plan:** Wide: The workshop (on Yaavets) at 14:00. Medium: Efi and him, a two-shot at the hook. Close: on the turning point (“Of course you have.”). Hold on Efi after each choice: the reply is the payoff, the face before the words.
+- **Camera plan:** Wide: The workshop (on Yaavets) at 16:50, the street walking toward the ground. Medium: Efi and him, a two-shot at the hook. Close: on the turning point (“Of course you have.”). Hold on Efi after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** Eurocup photo · Eurocup trip
-- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
+- **Lighting:** afternoon (16:50): the sun 22° up in the north-west; nothing lit yet: daylight only; exposure 1.12.
+- **Sound:** the street’s air (amb-street-day, 22%); the crowd far off, growing with every step toward the ground (1% here); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Watch with the people from the road and keep a photo together → Yosef: “Not all of us were there for every moment.” · Go on the trip when there’s a budget and agreement → Roma: “Who’s responsible for getting back?” · Be happy through a short call and carry on with my life → Efi: “I wanted you to know.”
 - **Handoff back to gameplay:** the mini-game “One exposure”. Then control returns in the street at The workshop.
@@ -2504,7 +2560,7 @@
 
 **The scene, word for word**
 
-> **HOOK (two-ways):** *By tonight one of these will be true: “They will remember it · Something for the Box.” Or: “They will remember it · You caught it late.”*
+> **HOOK (the-night):** *Somewhere in the archive this night already has a score. Tonight it gets you.*
 
 > **Efi:** “Remember the binder?”
 > **Pogi:** “Don’t start with a binder now.”
@@ -2533,6 +2589,9 @@
   > **Pogi:** “Good that you rang. I’m happy for you, and for us.”
   - **What stays:** “They will remember it · You caught it late.”
   - **Effects:** fondness +1 · he lived the night: late
+
+**The night it belongs to:** “From the small hall to Europe” (`w-z06`) — a personal chapter on this club (no READY row): no date, no score.
+- **YouTube:** no recorded link.
 
 ### Age 47–48 (2025) · Going up is starting again `w-z07`
 
@@ -3359,16 +3418,16 @@
 
 **Direction**
 
-- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). One of THE WORKER’s conversations.
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); the build toward kick-off. One of THE WORKER’s conversations.
 - **Who wants what:** Dad gives it: “So where are we going?”
 - **What changes:** They will remember it · Something for the Box. · Something for the Box.
 - **Playable action:** He chooses: Give Dad the keepsake I chose from the box / Photograph whoever came with me / Put the phone down and be with him
-- **Establishing shot:** Wide on Home (on Shalom Aleichem), the gold hour, 18:10, 2026. Slate: on Shalom Aleichem · the gold hour · 18:10 · 2026.
+- **Establishing shot:** Wide on Home (on Shalom Aleichem), afternoon, 16:50, 2026. Slate: on Shalom Aleichem · afternoon · 16:50 · 2026.
 - **Blocking:** Dad at Home; he comes in from the street side; nobody walks him there.
-- **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Dad and him, a two-shot at the hook. Close: on the turning point (“Don’t start being Amit.”). Hold on Dad after each choice: the reply is the payoff, the face before the words.
+- **Camera plan:** Wide: Home (on Shalom Aleichem) at 16:50, the street walking toward the ground. Medium: Dad and him, a two-shot at the hook. Close: on the turning point (“Don’t start being Amit.”). Hold on Dad after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** Finale memory · Finale actual party photo · Finale memory
-- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
-- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
+- **Lighting:** afternoon (16:50): the sun 22° up in the north-west; nothing lit yet: daylight only; exposure 1.12.
+- **Sound:** the street’s air (amb-street-day, 22%); the crowd far off, growing with every step toward the ground (1% here); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Give Dad the keepsake I chose from the box → Dad: “You remember this?” · Photograph whoever came with me → Dad: “Wait, I wasn’t looking yet.” · Put the phone down and be with him → Dad: “Are you all right?”
 - **Handoff back to gameplay:** the mini-game “One thing to give”. Then control returns in the street at Home.
@@ -3376,7 +3435,7 @@
 
 **The scene, word for word**
 
-> **HOOK (two-ways):** *This ends one of two ways. “They will remember it · Something for the Box.” Or “They will remember it · Something for the Box.”*
+> **HOOK (the-night):** *The result is already written down somewhere. Where you are when it happens is not.*
 
 > **Dad:** “So where are we going?”
 > **Pogi:** “Today you follow me.”
@@ -3407,6 +3466,9 @@
   > **Dad:** “Then be.”
   - **What stays:** “They will remember it · Something for the Box.”
   - **Effects:** the life remembers `w:finale_gesture` = present · keeps “Finale memory” in the Box · fondness +1
+
+**The night it belongs to:** “Today you follow me” (`w-f03`) — a personal chapter on this club (no READY row): no date, no score.
+- **YouTube:** no recorded link.
 
 ### Age 48 (2026) · Who you go back with `w-f04`
 

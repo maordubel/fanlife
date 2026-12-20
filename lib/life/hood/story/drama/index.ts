@@ -32,7 +32,14 @@ export type {Drama, DChoice, DLine} from './types'
 /** a drama that belongs to one club's canon (THE WORKER's adult screenplay) */
 type Clubbed = Drama & {club?: string}
 
-export const DRAMAS: readonly Clubbed[] = [...RESTORE, ...ARCS_YOUNG, ...ARCS_GROWN, ...LOVE, ...(WORKER_ADULT as readonly Clubbed[])]
+/**
+ * THE WORKER scenes that are about one real night (spec 19.12.2026 §7): when the conversation is over, that night's
+ * archive row is offered as the record (the watch card). The row itself is the club layer's (`lib/clubs/life/worker-nights.ts`,
+ * keyed by these ids, read from the archive and held by tests/life-worker-nights.test.ts); the screenplay stays as generated.
+ */
+export const WORKER_NIGHT_SCENES: readonly string[] = ['w-e01', 'w-e03', 'w-e04', 'w-e05', 'w-c03', 'w-c04', 'w-c06', 'w-c07', 'w-d03', 'w-d04', 'w-d06', 'w-n01', 'w-z06', 'w-f03']
+const onItsNight = (d: Clubbed): Clubbed => !d.night && WORKER_NIGHT_SCENES.includes(d.id) ? {...d, night: d.id} : d
+export const DRAMAS: readonly Clubbed[] = [...RESTORE, ...ARCS_YOUNG, ...ARCS_GROWN, ...LOVE, ...(WORKER_ADULT as readonly Clubbed[]).map(onItsNight)]
 const STREET: readonly string[] = ['dad', 'mate', 'kiosk', 'neighbour']
 export const isStreet = (who: string): who is PersonId => STREET.includes(who)
 

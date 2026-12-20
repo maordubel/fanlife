@@ -108,6 +108,67 @@ export const TRACK_RECORDS: Readonly<Record<string, TrackStationRecord>> = {
   'hta-the-double': {night: null, films: [ctx('RO14bGFcD-Q'), ours('ckPwO6Xr8sI')]},
 }
 
+/**
+ * The matchday card's facts of a station's night, read off the very archive row `TRACK_RECORDS` names (held field by field
+ * by `tests/life-track-facts.test.ts`): the competition as the row files it, the ground the row records, and our own
+ * scorers with their minutes. Whatever the row leaves out is left out here (unknown stays unknown):
+ *  · a scorer list is carried only when the row names every man (a row with unnamed scorers carries none);
+ *  · a competition is carried only when its name existed on the night: UEFA's own records file the 1970s UEFA Cup and the
+ *    European Cup under today's names, so those labels are not printed (docs/life/ledger/OWNER-QUESTIONS.md asks the owner);
+ *  · no venue is guessed from the home side.
+ */
+export type TrackFacts = {comp?: string; venue?: string; scorers?: readonly [string, number | null][]}
+export const TRACK_FACTS: Readonly<Record<string, TrackFacts>> = {
+  'oly-fold': {scorers: [['Nikos Anastopoulos', 94], ['Nikos Anastopoulos', 118]]},
+  'oly-dont-throw': {comp: 'UEFA Conference League round of 16, first leg', venue: 'Karaiskakis Stadium, Piraeus'},
+  'oly-unfold': {comp: 'UEFA Conference League round of 16, second leg', venue: 'TSC Arena, Backa Topola', scorers: [['Daniel Podence', 10], ['Kostas Fortounis', 36], ['Ayoub El Kaabi', 48], ['Ayoub El Kaabi', 65], ['Stevan Jovetic', 93], ['Youssef El Arabi', 103]]},
+  'oly-may-slot': {comp: 'UEFA Conference League', scorers: [['Ayoub El Kaabi', 10], ['Ayoub El Kaabi', 78]]},
+  'oly-hands-up': {comp: 'UEFA Europa Conference League final', venue: 'Agia Sophia Stadium (OPAP Arena), Athens', scorers: [['Ayoub El Kaabi', 116]]},
+  'hpt-scarf': {comp: 'Israel State Cup'}, 'hpt-final': {comp: 'Israel State Cup'},
+  'hpt-clippings': {comp: 'UEFA Cup Winners Cup'}, 'hpt-rotterdam': {comp: 'UEFA Cup Winners Cup'}, 'hpt-but-we-won': {comp: 'UEFA Cup Winners Cup'},
+  'aek-empty-side': {scorers: [['Walter Wagner', 65], ['Walter Wagner', 69]]},
+  'aek-other-room': {scorers: [['Panagiotis Nikoloudis', 64], ['Tassos Constantinou', 79], ['Walter Wagner', 85]]},
+  'aek-leaves-early': {scorers: [['Thomas Mavros', 8], ['Thomas Mavros', 65], ['Mimis Papaioannou', 82]]},
+  'aek-return-it': {},
+  'aek-six-results': {comp: 'UEFA Champions League', scorers: [['Vasilis Tsiartas', 6], ['Christos Maladenis', 25], ['Demis Nikolaidis', 28]]},
+  'pao-circle': {scorers: [['Aristidis Kamaras', 55]]},
+  'pao-first-to-see': {scorers: [['Antonis Antoniadis', 1], ['Antonis Antoniadis', 54], ['Aristidis Kamaras', 65]]},
+  'pao-the-chair': {},
+  'pao-first-look': {comp: 'Greek Cup final'},
+  'pao-call-me': {comp: 'UEFA Champions League', scorers: [['Josu Sarriegi', 69]]},
+  'ata-first-page': {comp: 'European Cup Winners\' Cup', scorers: [['Oliviero Garlini', 39]]},
+  'ata-other-city': {comp: 'UEFA Champions League 2019/20'}, 'ata-the-window': {comp: 'UEFA Champions League 2019/20'}, 'ata-dont-throw': {comp: 'UEFA Champions League 2019/20'},
+  'ata-third-drawing': {comp: 'UEFA Europa League 2023/24'},
+  'cel-folding-chair': {comp: 'Scottish Cup (Final)', venue: 'Hampden Park'},
+  'cel-two-names': {comp: 'UEFA Cup (R2 Leg2)'},
+  'cel-postcard': {scorers: [['Henrik Larsson', 79]]},
+  'cel-way-home': {comp: 'UEFA Cup final'},
+  'stp-backwards': {comp: '2-bundesliga'}, 'stp-next-hands': {comp: '2-bundesliga'},
+  'par-chalk': {comp: 'European Cup', venue: 'Jugoslavenska Narodna Armija', scorers: [['Vladimir Kovačević', 4], ['Velibor Vasović', 23], ['Vladimir Kovačević', 29], ['Mustafa Hasanagić', 35], ['Mustafa Hasanagić', 71]]},
+  'par-empty-side': {comp: 'European Cup', venue: 'Jugoslavenska Narodna Armija', scorers: [['Mustafa Hasanagić', 46], ['Radoslav Bečejac', 58]]},
+  'par-when-to-cheer': {comp: 'European Cup', venue: 'Old Trafford'},
+  'par-after-the-lead': {comp: 'European Cup', venue: 'King Baudouin Stadium', scorers: [['Velibor Vasović', 55]]},
+  'par-you-explain': {comp: 'UEFA Champions League', venue: 'St James\' Park', scorers: [['Ivica Iliev', 50]]},
+  'fen-busy-line': {comp: 'European Cup', venue: 'Stade Chaban-Delmas', scorers: [['Selcuk Yula', 21], ['Senol Çorlu', 59], ['Hüseyin Çakiroglu', 77]]},
+  'fen-agreed-ring': {comp: 'European Cup', venue: 'Fİ-YAPI Inönü Stadyumu'},
+  // the row lists every goal of the night and marks an own goal (Edu Dracena's, 23', Sevilla's): ours are the three it does not
+  'fen-side-a': {comp: 'UEFA Champions League', venue: 'Fenerbahçe Şükrü Saracoğlu Spor Kompleksi', scorers: [['Mateja Kežman', 17], ['Diego Lugano', 57], ['Semih Şentürk', 87]]},
+  'fen-breaths': {comp: 'UEFA Champions League', venue: 'Estadio Ramón Sánchez-Pizjuán', scorers: [['Deivid', 20], ['Deivid', 79]]},
+  // Deivid's own goal (13', Chelsea's) is marked in the row; ours are Kazım Richards and Deivid himself
+  'fen-dads-side': {comp: 'UEFA Champions League', venue: 'Fenerbahçe Şükrü Saracoğlu Spor Kompleksi', scorers: [['Colin Kazım Richards', 65], ['Deivid', 81]]},
+  'fen-unsent': {comp: 'UEFA Champions League', venue: 'Stamford Bridge'},
+  // Raja's rows name the scorers without minutes: the names are carried, the minutes stay unknown (GOLD 12)
+  'raj-stamp': {comp: 'FIFA Club World Cup play-off', venue: 'Stade d\'Agadir, Agadir', scorers: [['Mouhcine Iajour', null], ['Abdelilah Hafidi', null]]},
+  'raj-empty-bench': {comp: 'FIFA Club World Cup quarter-final', venue: 'Stade d\'Agadir, Agadir'},
+  'raj-two-sides': {comp: 'FIFA Club World Cup semi-final', venue: 'Stade de Marrakech, Marrakesh', scorers: [['Mouhcine Iajour', null], ['Mohsine Moutouali', null], ['Vianney Mabidé', null]]},
+  'raj-after-a-loss': {comp: 'FIFA Club World Cup final'},
+  'raj-changed-hand': {comp: 'CAF Confederation Cup final', venue: 'Stade de l\'Amitié, Cotonou', scorers: [['Soufiane Rahimi', null], ['Ben Malango', null]]},
+  'zri-six-marks': {comp: 'UEFA Europa League, Third Qualifying Round, First Leg', venue: 'Stadion Pod Bijelim Brijegom, Mostar', scorers: [['Tomislav Kiš', 2], ['Matija Malekinušić', 21], ['Tomislav Kiš', 30], ['Nemanja Bilbija', 33], ['Matija Malekinušić', 40], ['Antonio Ivančić', 55]]},
+  'zri-which-cup': {comp: 'UEFA Europa League', scorers: [['Nemanja Bilbija', 38]]},
+  'zri-the-coat': {comp: 'UEFA Europa Conference League, Group E', venue: 'Stadion Pod Bijelim Brijegom, Mostar', scorers: [['Zvonimir Kožulj', 48], ['Josip Ćorluka', 68], ['Aldin Hrvanović', 71], ['Zvonimir Kožulj', 81]]},
+  'zri-two-witnesses': {comp: 'UEFA Europa Conference League, Group E', venue: 'Stadion Pod Bijelim Brijegom, Mostar', scorers: [['Matija Malekinušić', 87]]},
+}
+
 /** Hapoel Tel Aviv's 1983 opening: the book's film of the year, a context link after the opening, never during it */
 export const HTA_OPENING_FILM: TrackFilm = ctx('OWzhIseBIwk')
 
@@ -146,9 +207,12 @@ export function trackNights(club: string, missions: readonly string[] = Object.k
     if (!x || !(us.test(x.home) || us.test(x.away))) continue
     const [h, a] = x.score, side = us.test(x.home) ? 'home' : 'away', ours = side === 'home' ? h : a, theirs = side === 'home' ? a : h
     const url = 'book' in x.src ? x.src.book : null
-    out[id] = {factId: `track:${id}`, title: `${x.home} ${h}-${a} ${x.away}${x.note ? ` (${x.note})` : ''}`, on: x.on, year: Number(x.on.slice(0, 4)), precision: 'day', hint: '', locale: 'en',
+    const f = TRACK_FACTS[id] ?? {}
+    // our scorers reach the live match only when the row names every one of our goals (liveMatch.ts never guesses one)
+    const scorers = f.scorers && f.scorers.length === ours ? f.scorers.map(([name, minute]) => ({name, minute})) : null
+    out[id] = {factId: `track:${id}`, title: `${x.home} ${h}-${a} ${x.away}${x.note ? ` (${x.note})` : ''}${f.venue ? `, ${f.venue}` : ''}`, on: x.on, year: Number(x.on.slice(0, 4)), precision: 'day', hint: f.comp ?? '', locale: 'en',
       sources: [{title: 'archive' in x.src ? x.src.archive : 'DFB', publisher: 'archive' in x.src ? 'FAN LIFE archive' : 'DFB', url}],
-      match: {home: x.home, away: x.away, homeGoals: h, awayGoals: a, us: side, result: ours > theirs ? 'won' : ours < theirs ? 'lost' : 'drew', note: x.note ?? null}}
+      match: {home: x.home, away: x.away, homeGoals: h, awayGoals: a, us: side, result: ours > theirs ? 'won' : ours < theirs ? 'lost' : 'drew', note: x.note ?? null, ...(scorers ? {detail: {scorers, lineup: [], bench: []}} : {})}}
   }
   return out
 }

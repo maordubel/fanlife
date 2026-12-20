@@ -14,6 +14,7 @@ import {SEASON_AFTER, SEASON_MEMORIES} from './script/season'
 import {CARD_AFTER} from './script/cards'
 import {FUN_MEMORIES} from './script/fun'
 import {flagsAsLived} from './script/act-owner'
+import {TRACK_MEMORIES} from './tracks/scenes'
 
 type S = Pick<StoryState, 'flags' | 'keeps'>
 const is = (f: string, v: string | number | boolean = true) => (s: S) => s.flags[f] === v
@@ -69,6 +70,8 @@ export const MEMORIES: readonly {key: string; when: (s: S) => boolean; to: strin
   ...(['given', 'kept'] as const).map(v => ({key: 'story.m.the-way-home.offer', when: is('story:key', v), to: `story.m.the-way-home.offer.${v}`})),
   // Season One: a life that carried on after the slip (script/season.ts)
   ...SEASON_MEMORIES,
+  // every club station and shared chapter: the missed night's own scene, then the way he took (tracks/scenes.ts)
+  ...TRACK_MEMORIES,
   // the ten sharpened chapters: each dilemma is heard again in the next chapter's first line (script/fun.ts)
   ...FUN_MEMORIES,
   // the last rows (script/found.ts): who is at the door is the one his life has; Efi knows how he came to the hall

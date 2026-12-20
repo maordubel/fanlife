@@ -7,7 +7,7 @@
  */
 import type {ClubData} from '@/lib/clubs/contract'
 import {lifeAnchors, lifeMatches} from './pack'
-import type {ArchiveRef} from '@/lib/life/universal/types'
+import type {ArchiveRef, MatchFacts} from '@/lib/life/universal/types'
 import {CLUB_SPELLINGS} from '@/lib/clubs/spellings'
 import {clubWorld} from '@/lib/clubs/world'
 import {namesOf, norm, sameClub} from '@/lib/fixtures/names'
@@ -16,6 +16,7 @@ import type {ClubArchiveView} from '@/lib/life/rush/archive'
 import {fitClub, type Fit} from '@/lib/life/rush/fit'
 import type {RushDoor} from '@/lib/life/rush/call'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
+import {readMatch} from '@/lib/life/universal/match'
 
 type Named = {name?: unknown; aliases?: unknown; role?: unknown; city?: unknown}
 
@@ -60,6 +61,41 @@ export function withRecordedMatch(data: Pick<ClubData, 'matches' | 'goals' | 'so
   })
 }
 
+/**
+ * A night whose title IS a scoreline carries who scored for the club and when, where the club's own match record of that
+ * day holds them (spec 19.12.2026 §3: "every fixture names the real opponent, score, venue and scorers from that club's
+ * archive"). Only when the day has exactly one recorded match (`lifeMatches`), the record's score and side agree with the
+ * title's, and the record names every one of the club's goals: then the title's own reading gets the record's detail.
+ * Every club, every shared chapter the Fitter dates: the live match names the scorer at his minute (liveMatch.ts).
+ */
+export function withRecordedDetail(data: Pick<ClubData, 'matches' | 'goals'>, anchors: ArchiveRef[], names: readonly string[], club: string | null = null): ArchiveRef[] {
+  const facts = lifeMatches(data, club)
+  // a record written as a name and a score only ("A 2-1 B", UEFA's own rows): its scorers, when it is the day's one record
+  type Row = {on?: string; name?: string; scorers?: {name?: string | null; minute?: number | null}[]}
+  const byDay = new Map<string, Row[]>()
+  for (const f of data.matches ?? []) { const v = f.value as unknown as Row
+    if (f.status === 'approved' && f.confidence >= 2 && v.on && typeof v.name === 'string') byDay.set(v.on, [...(byDay.get(v.on) ?? []), v]) }
+  const named = (day: string): MatchFacts | null => {
+    const rows = byDay.get(day) ?? []
+    // the same match recorded twice (a match row and a timeline row) is one match; two different scorelines are two
+    const scored = rows.filter(r => r.scorers?.length), m = scored.length === 1 ? readMatch(scored[0]!.name!, names) : null
+    if (!m || new Set(rows.map(r => readMatch(r.name!, names)).filter(Boolean).map(x => `${x!.homeGoals}-${x!.awayGoals}`)).size > 1) return null
+    const sc = scored[0]!.scorers!
+    if (!sc.every(x => typeof x.name === 'string' && x.name.trim())) return null
+    return {...m, detail: {scorers: sc.map(x => ({name: x.name!, minute: Number.isInteger(x.minute) ? x.minute! : null})), lineup: [], bench: []}}
+  }
+  return anchors.map(a => {
+    if (a.match || a.precision !== 'day' || !a.on) return a
+    const f = facts[a.on]?.detail?.scorers.length ? facts[a.on] : named(a.on)
+    if (!f?.detail?.scorers.length) return a
+    const m = readMatch(a.title, names)
+    if (!m || m.homeGoals !== f.homeGoals || m.awayGoals !== f.awayGoals || m.us !== f.us) return a
+    const ours = m.us === 'home' ? m.homeGoals : m.awayGoals
+    if (f.detail.scorers.length !== ours) return a
+    return {...a, match: {...m, detail: f.detail}}
+  })
+}
+
 export function rushView(data: ClubData): ClubArchiveView {
   const rival = approved(data.rivals as {status: string; confidence: number; value: Named}[] | null)[0]
   const ground = approved(data.stadiums as {status: string; confidence: number; value: Named}[] | null)
@@ -76,7 +112,7 @@ export function rushView(data: ClubData): ClubArchiveView {
       : null,
     // the pack's recorded home ground, else the ground the club's sourced world file names (two publishers, rule 100)
     ground: ground ? String(ground.name) : clubWorld(data.identity.id)?.ground?.name ?? null,
-    anchors: withRecordedMatch(data, lifeAnchors(data)),
+    anchors: withRecordedDetail(data, withRecordedMatch(data, lifeAnchors(data)), spellingsOf(data.identity.name, data.identity.id), data.identity.id),
   }
 }
 

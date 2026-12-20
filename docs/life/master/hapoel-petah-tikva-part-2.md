@@ -1,5 +1,80 @@
 # LIFE — THE MASTER SCRIPT · Hapoel Petah Tikva · part 2
 
+#### Ido · `efi-a3-hall` · age 6–7 (1990)
+
+*At The hall · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The hall at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: any of (has `life:seen:ussishkin`; all of (has `saw:parquet`; has `saw:stand`))
+  > **Ido:** “Well? Told you.”
+  - **“Let's go.”** `go` · then `a3-leaving`
+  - **“A bit longer.”** `stay` → Ido: fondness +1
+    > *“Fine. I'm here.” He goes back to watching the warm-up.*
+
+- **Branch 2** — when: has `saw:parquet`
+  > **Ido:** “The floor, yeah. Now look up — at the stand. That's where the ones who come every week stand.”
+
+- **Branch 3** — when: always
+  > **Ido:** “Don't stand in the doorway. Come in. Look at the floor first, everyone looks at the floor first.”
+  > *He said it like someone showing you his house, not like someone who'd brought you somewhere.*
+  - On opening: the life remembers `wk:a3:shown`
+
+#### `family-photo` · age 6–9 (1990)
+
+*At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *A black-and-white photo: young Dad with no moustache, Yaakov next to him, and someone else you don't know.*
+  > *Behind them a fence, and above the fence something big that didn't fit in the picture.*
+
+#### The fan shop · `fan-shop-2000-bridge` · age 6–9 (1990)
+
+*At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The club shop at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > **The vendor:** “Look properly. What's not here, isn't anywhere.”
+
+#### The fan shop · `fan-shop-2000-team` · age 6–9 (1990)
+
+*At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The club shop at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > **The vendor:** “Look properly. What's not here, isn't anywhere.”
+
+#### The fan shop · `fan-shop-2002-desk` · age 6–9 (1990)
+
+*At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The club shop at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > **The vendor:** “Look properly. What's not here, isn't anywhere.”
+
+#### The fan shop · `fan-shop-2006-desk` · age 6–9 (1990)
+
+*At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The club shop at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > **The vendor:** “Look properly. What's not here, isn't anywhere.”
+
+#### The fan shop · `fan-shop-2007-key` · age 6–9 (1990)
+
+*At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The club shop at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > **The vendor:** “Look properly. What's not here, isn't anywhere.”
+
 #### The fan shop · `fan-shop-2007-registered` · age 6–9 (1990)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*

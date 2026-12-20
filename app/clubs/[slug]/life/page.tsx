@@ -12,6 +12,7 @@ import {storyLegs, storyNights} from '@/lib/life/hood/story/night'
 import {trackBorn} from '@/lib/life/hood/story/tracks'
 import {trackNights} from '@/lib/clubs/life/tracks'
 import {localNights} from '@/lib/clubs/life/local-nights'
+import {workerNights} from '@/lib/clubs/life/worker-nights'
 import {gateAccess} from '@/lib/clubs/access'
 import {shelfFor} from '@/lib/clubs/life/clubRounds'
 import {lifeThings} from '@/lib/clubs/life/things'
@@ -68,7 +69,8 @@ export default async function Page({params, searchParams}: {params: {slug: strin
     try { available=nextMissions(startAt(id,take)).some(o=>o.mission.id===take && o.approaches.length>0) } catch { available=false }
     if(!available)return <main><h1>Checkpoint unavailable</h1><p>{take} requires a different route or a later decision. No save changed.</p><a href="/master/admin/director">Return to director</a></main>
   }
-  const hoodNights = {...lifeNights, ...localNights(rushView(club.data), born, lifeNights), ...trackNights(id)}
+  // and, on THE WORKER's club, the real nights its adult screenplay's scenes are about (lib/clubs/life/worker-nights.ts)
+  const hoodNights = {...lifeNights, ...localNights(rushView(club.data), born, lifeNights), ...trackNights(id), ...workerNights(id)}
   return (
     <ClubSurface theme={club.data.theme} clubId={id} locale="en" tabbar={false}>
       <main id="main">

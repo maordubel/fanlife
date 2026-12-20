@@ -512,8 +512,9 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
   // the story's words name people by their first names (or the role's own word, lower case, mid-sentence)
   const storyVars = useMemo(() => {
     const own = (id: string) => level.hood!.people.find(p => p.id === id)?.name ?? hoodWord(`hood.who.${id}` as HoodKey).toLowerCase()
-    return {mate: own('mate'), kiosk: own('kiosk'), neighbour: names.neighbour ?? own('neighbour'), name: shell.name || heroDefault}
-  }, [level, shell.name, heroDefault, names])
+    // the older one who keeps the hall's keys goes by the club's own name for him (never THE WORKER's Efi off its club)
+    return {mate: own('mate'), kiosk: own('kiosk'), neighbour: names.neighbour ?? own('neighbour'), efi: castName(club.id, 'efi', packNamesOf(club), hoodWord) ?? hoodWord('hood.who.elder').toLowerCase(), name: shell.name || heroDefault}
+  }, [level, shell.name, heroDefault, names, club])
   // a line made for this talk alone (the street's own words about the club's record): printed as prepared
   const lastStreet = useRef<{who:PersonId; until:number}|null>(null)
   const saidRef = useRef<Record<string, string>>({}), talksRef = useRef<Record<string, number>>({})

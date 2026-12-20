@@ -13,6 +13,7 @@ import {ARC_WORDS} from './arc-words'
 import {FEEL_WORDS} from './feel/words'
 import {HEIST_WORDS} from './heist-words'
 import {TRACK_WORDS} from './track-words'
+import {SCENE_WORDS} from './tracks/scenes'
 import {SCRIPT_WORDS} from './script/words'
 import {LATE_WORDS} from './script/words-late'
 import {MODULE_WORDS} from './script/words-modules'
@@ -220,7 +221,7 @@ export type StoryKey = keyof typeof EN
 /** childhood's words and the rest of the life's (`arc-words.ts`), one table */
 /** the dramas' things in the Box (story/drama): the restoration's keeps and THE WORKER's own */
 const DRAMA_KEEP_WORDS: Record<string, string> = Object.fromEntries(Object.entries(DRAMA_KEEPS).map(([k, v]) => [`story.keep.${k}`, v]))
-export const STORY_WORDS: Record<string, string> = {...DRAMA_KEEP_WORDS, ...NARRATOR_WORDS, ...ENTRY_WORDS, ...ARC_WORDS, ...FEEL_WORDS, ...HEIST_WORDS, ...STREET_STORY_WORDS, ...TRACK_WORDS, ...SCRIPT_WORDS, ...LATE_WORDS, ...MODULE_WORDS, ...FOUND_WORDS, ...PATH_WORDS, ...GROWN_WORDS, ...EN}
+export const STORY_WORDS: Record<string, string> = {...DRAMA_KEEP_WORDS, ...NARRATOR_WORDS, ...ENTRY_WORDS, ...ARC_WORDS, ...FEEL_WORDS, ...HEIST_WORDS, ...STREET_STORY_WORDS, ...TRACK_WORDS, ...SCENE_WORDS, ...SCRIPT_WORDS, ...LATE_WORDS, ...MODULE_WORDS, ...FOUND_WORDS, ...PATH_WORDS, ...GROWN_WORDS, ...EN}
 
 /** words that arrive while playing (a player's signed things: story/drama/players.ts) */
 export const addStoryWords = (w: Record<string, string>): void => { Object.assign(STORY_WORDS, w) }

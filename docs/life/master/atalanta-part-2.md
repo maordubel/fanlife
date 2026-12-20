@@ -1,5 +1,101 @@
 # LIFE — THE MASTER SCRIPT · Atalanta · part 2
 
+#### The Man at the Fan Shop · `gig-order-shop-2000-title` · age 6–9 (1984)
+
+*At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The club shop at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:order-shop`
+  > *You've done this one today. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:2000-title`
+  > *Someone's already on it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *The shopkeeper waves a note from the shop door: “A customer wants a shirt from one season, exactly as it was. You know this stuff better than me.”*
+  - **Job: take the order — up to 2 coins · about 45 min** `do`
+  - **Not now.** `later`
+
+#### The Man at the Fan Shop · `gig-order-shop-a3-hall` · age 6–9 (1984)
+
+*At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The club shop at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:order-shop`
+  > *You've done this one today. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a3-hall`
+  > *Someone's already on it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *The shopkeeper waves a note from the shop door: “A customer wants a shirt from one season, exactly as it was. You know this stuff better than me.”*
+  - **Job: take the order — up to 1 coin · about 45 min** `do`
+  - **Not now.** `later`
+
+#### The news stand · `gig-papers-round-a3-hall` · age 6–7 (1984)
+
+*At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:papers-round`
+  > *You've done that today already. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a3-hall`
+  > *Someone's already doing it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *A bundle tied with string, three floors with no lift, and one dog you already know how to step over.*
+  - **Job: “Can I deliver? I know all the buildings.” — up to 1 coin · about 45 min** `do`
+  - **Not now.** `later`
+
+#### The Big Kids on the Pitch · `gig-penalty-contest-a2-alley` · age 6–7 (1984)
+
+*At The pitch · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The pitch at 15:40 (afternoon), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:penalty-contest`
+  > *You've done this one today. There's more tomorrow.*
+
+- **Branch 2** — when: always
+  > *They stand two wooden poles a goal apart, and one of the big kids goes in net. “Five kicks. Show us what you've got.”*
+  - **Five kicks. No money — for the name.** `do`
+  - **Not now.** `later`
+
+#### The Big Kids on the Pitch · `gig-penalty-contest-a3-hall` · age 6–7 (1984)
+
+*At The pitch · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The pitch at 15:40 (afternoon), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:penalty-contest`
+  > *You've done this one today. There's more tomorrow.*
+
+- **Branch 2** — when: always
+  > *They stand two wooden poles a goal apart, and one of the big kids goes in net. “Five kicks. Show us what you've got.”*
+  - **Five kicks. No money — for the name.** `do`
+  - **Not now.** `later`
+
+#### The Lads on the Pitch · `gig-rumble-pitch-a3-hall` · age 6–7 (1984)
+
+*At The pitch · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The pitch at 15:40 (afternoon), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:rumble-pitch`
+  > *You've done this one today. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a3-hall`
+  > *Someone's already on it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *On the asphalt by the crossbar, someone waves a deck of player cards: “Royal Rumble. Five against five, from the cards. Losers buy the ice lollies.”*
+  - **Bet: take the bet — up to 1 coin · about 30 min** `do`
+  - **Not now.** `later`
+
 #### The Stall on the Way · `gig-seeds-route-a3-hall` · age 6–7 (1984)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*

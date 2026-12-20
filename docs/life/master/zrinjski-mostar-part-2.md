@@ -1,5 +1,114 @@
 # LIFE — THE MASTER SCRIPT · Zrinjski Mostar · part 2
 
+#### `act-papers-after` · age 6–13 (2000)
+
+*At The corner · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: `act:papers:tier` is `away`
+  > *The man at the stand takes the bundle back without a word. “Fine. Me, as usual.”*
+
+- **Branch 2** — when: `act:papers:tier` is `high`
+  > *The man at the stand doesn't look up: “Not one letterbox had to wait. Your way's better than mine.”*
+  > *He pays, and adds one paper for you. “Read it. You deliver them, after all.”*
+
+- **Branch 3** — when: `act:papers:tier` is `mid`
+  > *“They all got there,” he says. “A bit roundabout, but they got there.”*
+
+- **Branch 4** — when: always
+  > *“Half the buildings got theirs after coffee. Next time think about the route before you run.”*
+
+#### The parliament by the fence · `act-parliament` · age 6–23 (2000)
+
+*At The ground · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The ground at 17:30 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `act:parliament:done`
+  > *By the fence they're still arguing — [crowd1] and [crowd2], about the same goal, just as loud.*
+
+- **Branch 2** — when: always
+  > *A little group stands by the fence: [crowd1], [crowd2] and a few others. Hands in the air, one goal, three versions.*
+  > *“You! You were there, weren't you? Tell him how it went in.”*
+  - **Get into the argument** `join`
+  - **Keep walking** `later`
+
+#### The parliament by the fence · `act-parliament-after` · age 6–13 (2000)
+
+*At The ground · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The ground at 17:30 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: `act:parliament:tier` is `away`
+  > *A shrug by the fence, and someone says: “There you go, he doesn't know either.”*
+
+- **Branch 2** — when: `act:parliament:tier` is `high`
+  > *A second's silence. Then, from [crowd2]: “All right. All right! That's how it was.”*
+  > *A hand on your shoulder, like you scored that goal yourself.*
+
+- **Branch 3** — when: `act:parliament:tier` is `mid`
+  > *“Nearly,” from [crowd2]. “Exactly,” from [crowd1]. The argument starts all over again, with you in it this time.*
+
+- **Branch 4** — when: always
+  > *A short laugh by the fence: “That's not how it was, mate. But nice try.” And they carry on without you.*
+
+#### The lads on the pitch · `act-pitch-rumble-after` · age 6–13 (2000)
+
+*At The pitch · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The pitch at 15:40 (afternoon), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: `act:pitch-rumble:tier` is `away`
+  > *Over the cards: “Bottled it? Then you're buying.”*
+
+- **Branch 2** — when: `act:pitch-rumble:tier` is `high`
+  > *Over the cards: “No way. Your centre-back stopped everything.”*
+  > *The ice-lolly kitty passes to you, and whoever lost counts it twice just to feel something.*
+
+- **Branch 3** — when: `act:pitch-rumble:tier` is `mid`
+  > *Over the cards: “Draw. Nobody's buying, and we're both cross. That's as fair as it gets.”*
+
+- **Branch 4** — when: always
+  > *Over the cards: “Lemon lolly. And don't say I didn't warn you about that keeper.”*
+
+#### The ticket clerk · `act-ticket-poll-after` · age 6–13 (2000)
+
+*At The ground · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The ground at 17:30 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: `act:ticket-poll:tier` is `away`
+  > *The ticket clerk, through the slot: “Doesn't matter. The slip'll wait.”*
+
+- **Branch 2** — when: `act:ticket-poll:tier` is `high`
+  > *He stamps the slip with a round stamp and slides you a coin under the glass.*
+  > *The ticket clerk, through the slot: “Thanks. All the answers go in a box. What they do with them, don't ask me.”*
+
+- **Branch 3** — when: `act:ticket-poll:tier` is `mid`
+  > *The ticket clerk, through the slot: “Thanks. Next.”*
+
+- **Branch 4** — when: always
+  > *The ticket clerk, through the slot: “Thanks. Next.”*
+
+#### The lads in the yard · `act-yard-lineup-after` · age 6–13 (2000)
+
+*At School · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on School at 07:35 (morning), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: `act:yard-lineup:tier` is `away`
+  > *From the other side of the fence: “Knew it. Nobody remembers that.”*
+
+- **Branch 2** — when: `act:yard-lineup:tier` is `high`
+  > *From the other side of the fence: “All right. All right! I'll pay. But you tell me how you know.”*
+
+- **Branch 3** — when: `act:yard-lineup:tier` is `mid`
+  > *From the other side of the fence: “Half. Half a bet, half the money. That's how we do it.”*
+
+- **Branch 4** — when: always
+  > *From the other side of the fence: “No chance. It was in the paper, in big letters, and you still don't remember.”*
+
 #### `alley-a2` · age 6–7 (2000)
 
 *With Marko · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
