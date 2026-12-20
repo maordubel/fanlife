@@ -22,4 +22,29 @@ For every change including assets, tests, documentation, renames and deletions, 
 9. Sound Director checks ambience, dialogue, licensed cues and equivalent muted play.
 10. Technical QA checks parity, skip, retry, duplicate inputs, resource cleanup and performance.
 
-Review against LIFE Game Foundations, Playable Screenplay and Matchday, and Narrative Director Engine. Keep the existing reducer authoritative. Never remove dialogue or change a fact to improve pace. Preserve the through-line of who took me, who went beside me, and whom I take now. Check missed games and aftermath as carefully as attendance. See [scene review](direction-review.md).
+11. Pace & Chain Producer (added 20.12.2026) checks that the player is almost always doing something; that walks, rides and dialogue are cut to what earns its place; that the chronology is exact; and that every story beat leads directly into its mission, the mission into its own mini-game, and the mini-game into the football, fandom and love-of-club payoff.
+
+Review against LIFE Game Foundations, Playable Screenplay and Matchday, and [Narrative Director Engine](narrative-director-engine.md). Keep the existing reducer authoritative. Never change a fact, a canonical choice, a consequence or an ending to improve pace. Trimming lines, walks and rides to keep play near-constant is required (owner, 20.12.2026: "להוריד משמעותית נסיעות והליכות. להוריד משמעותית דיאלוגים"). Preserve the through-line of who took me, who went beside me, and whom I take now. Check missed games and aftermath as carefully as attendance. See [scene review](direction-review.md).
+
+
+## Role contracts (upgraded 20.12.2026)
+
+Each role reviews by its contract and its tool. A review names what it checked and what it could not.
+
+| Role | Checks in the diff | Evidence it asks for |
+|---|---|---|
+| Canon Guardian | Facts come only from the archive (fixture id, source, confidence), the owner's screenplay, or an owner confirmation; new beats are marked GOLD EXTRA; the reducer is the only writer of flags, bonds and inventory | ledger diff, archive-match tests |
+| Continuity Supervisor | Every flag set is read later (CallbackSlots: hard branch, contextual line, environmental echo); old saves restore to the same mission and inventory | ledger "unread flags" = 0, fast-check save model |
+| Scene Director | Each beat runs NOTICE → APPROACH → INTERACT → REACT → DISCOVER → CONTINUE, with one mode per beat (walk and talk, proximity line, object inspect, physical action, explicit intent, emotional cinematic, archive insert) | beat table in the PR |
+| Editor | Captions of one or two lines at the player's pace; no dead waiting; silence only where it is earned | line lengths, the pace audit |
+| Transition Writer | hard cut (0.3–0.8 s with a cue), match cut, memory bleed (0.8–1.5 s) or time jump; never a black load screen; never two films in a row | the transition list |
+| Cinematographer | Faces and props clear of the UI in portrait; smooth hand-back of the camera; a reduced-motion variant | 390 px captures |
+| Input Choreographer | Verbs (OPEN, LISTEN, FOLLOW, ENTER, INSPECT, SHOW TICKET, PLAY, WAIT, LEAVE); a press state within 100 ms; targets ≥ 44 px; a button alternative for every gesture; commit once | input tests |
+| City Director | POI life (UNDISCOVERED → HINTED → SEEN → DISCOVERED → VISITED → STORY_AVAILABLE); natural cues first, then subtle, assisted, recovery; real doors on the right side of the street | GIS audit, city tests |
+| Sound Director | Separate beds, ducking, a pre-lap before a cut; fully playable muted; only licensed cues and the owner's recordings | sound tests |
+| Technical QA | Parity, skip, retry, double input, dispose() on leaving every mini-game, frame time | CI, Spector capture where relevant, real-device measurements when claimed |
+| Pace & Chain Producer | Time to the first action; share of walking or riding without a choice; dialogue lines per beat; the story → mission → mini-game → football chain is unbroken and in date order | chain table in the PR |
+
+Tools the roles use (owner, 20.12.2026): fast-check model-based tests (Continuity, Technical QA), Spector.js frame capture on the QA stand only (Technical QA), the GIS audit of streets, buildings and entrances (City Director), and the Knip report, which is read-only (Technical QA).
+
+When `narrative-director-engine.md` names a role differently, this file's eleven roles are the ones that review. Its system prompt in section 4 is one aid among others: a review still covers every role, including Continuity and Pace & Chain.
