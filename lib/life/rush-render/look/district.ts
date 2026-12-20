@@ -1732,8 +1732,18 @@ function dressKerbs(x: DistrictCtx, G: THREE.Group, d: District) {
   batch(G, keep, new THREE.CylinderGeometry(1, 1, 1, pilot ? 12 : 8), std('#141518'), wheels)
   if(pilot){
     batch(G,keep,new THREE.CylinderGeometry(.57,.57,1.04,10),std(old?'#bcb8ab':'#969ca3',{metalness:.52}),wheels,false,'district-hubs')
-    batch(G,keep,new THREE.PlaneGeometry(.98,.94).rotateX(-Math.PI/2),
-      keep(new THREE.MeshBasicMaterial({color:'#201d19',transparent:true,opacity:.32,depthWrite:false})),
+    // Bake one soft contact mask for the whole parked-car batch.
+    const contact = canvas(64, 64, ctx => {
+      const image = ctx.createImageData(64, 64)
+      image.data.fill(255)
+      for (let y = 0; y < 64; y++) for (let u = 0; u < 64; u++) {
+        const radius = Math.pow(((u - 31.5) / 31.5) ** 4 + ((y - 31.5) / 31.5) ** 4, .25)
+        image.data[4 * (y * 64 + u) + 3] = 255 * (1 - THREE.MathUtils.smoothstep(radius, .52, 1))
+      }
+      ctx.putImageData(image, 0, 0)
+    }, keep)
+    batch(G,keep,new THREE.PlaneGeometry(1.17,1.08).rotateX(-Math.PI/2),
+      keep(new THREE.MeshBasicMaterial({map:contact,color:'#201d19',transparent:true,opacity:.39,depthWrite:false})),
       bodies.flat().map(b=>({...b,y:.046})),false,'district-car-contact')
   }
   { const near = bins.slice(0, lite ? 50 : 120), binMat = std(x.town === 'ath' ? '#5f7a5a' : '#6b6f75')
