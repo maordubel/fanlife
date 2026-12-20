@@ -69,7 +69,7 @@ import {DECADES as ERA_DECADES, decadeOf as decadeOfYear} from './era'
 import {dressCrowd} from './look/crowd'
 import {dressFlow, type FlowDress} from './look/flowStreet'
 import {castFor, createTroupe, humanOf, humanPoint, isSkinned, NEVER_WORN, neighbourBody, type Troupe} from './human/human'
-import {seedOf, signatureIdle, streetWear, type IdleKind} from '@/lib/life/hood/streetWear'
+import {seedOf, signatureIdle, streetNext, type IdleKind, type StreetWear} from '@/lib/life/hood/streetWear'
 import {groundFromHit, standY} from './human/footing'
 import {CAST_BOOK} from '@/lib/life/hood/castBook'
 import {heroBody} from './human/age'
@@ -843,9 +843,18 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     return troupe.make(cast, {top: L.kit ? skin.p : o.top ?? L.hex?.top ?? tops[L.top % tops.length]!, skin: o.skinTone ?? L.hex?.skin ?? SKIN_TONES[L.tone % SKIN_TONES.length], hair: L.grey && !o.child ? undefined : L.hex?.hair ?? (o.rank === 1 ? undefined : HAIR[L.hair % HAIR.length]),
       pants: L.hex?.pants ?? PANTS[L.pants % PANTS.length], height: (o.scale ?? L.size * 0.94 * kidK) * 1.87, child: o.child, scarf: (o.scarf ?? L.scarf) ? scarfOf : null, pack: o.pack, noBlob: o.noBlob, rank: o.rank ?? 2, drop: o.drop, face: o.face, idle: o.idle, wear: {cap: (L.cap || !!o.cap) && !female, beard: L.beard && !female, glasses: o.glasses ?? ((o.rank ?? 2) >= 2 && h % 6 === 0), ...o.own}}, o.rank === 3 ? nobody : classic)
   }
+  // the last looks the street dressed: the next passer-by never repeats one of them (streetNext re-seeds)
+  // and once dressed a person keeps his look for the session (the memory must not re-dress him when he streams back in)
+  const lookMemory: string[] = [], dressed = new Map<string, StreetWear>()
+  const nextWear = (seed: number, child: boolean) => {
+    const year = streetYear(), id = `${seed}:${child ? 1 : 0}:${year}`
+    let w = dressed.get(id)
+    if (!w) { w = streetNext(lookMemory, seed, {year, club: spec.skin, child, banned: hx => bannedColour(hx, skin)}); if (dressed.size > 600) dressed.clear(); dressed.set(id, w) }
+    return w
+  }
   const streetFig = (L: Look, o: FigOpts) => {
     const child = !!o.child, seed = seedOf(L.tone, L.hair, L.top, L.pants, L.size * 997, L.kit ? 1 : 0, L.cap ? 1 : 0, L.beard ? 1 : 0, L.scarf ? 1 : 0)
-    const w = streetWear(seed, {year: streetYear(), club: spec.skin, child, banned: hx => bannedColour(hx, skin)})
+    const w = nextWear(seed, child)
     const female = child ? seed % 4 === 3 : w.female
     const cast = castFor({child, female, grey: w.grey, heavy: w.heavy, pick: seed % 97})
     const height = child ? (o.scale ?? L.size * 0.94 * kidK) * 1.87 : w.height * kidK
@@ -1736,7 +1745,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     duskCrowd?.update(sim, t, dt, troupe ? (i, px, pz, yaw, v, sc, col) => {
       let f = crowdExtras.get(i)
       // the match crowd keeps its colours (the shirt is the crowd's), and each one in it is a person of his own (hood/streetWear.ts)
-      if (!f) { if (crowdExtras.size > 40) return false; const seed = seedOf(i, 0x5eed), w = streetWear(seed, {year: streetYear(), club: spec.skin, banned: hx => bannedColour(hx, skin)})
+      if (!f) { if (crowdExtras.size > 40) return false; const seed = seedOf(i, 0x5eed), w = nextWear(seed, false)
         f = troupe.make(castFor({female: w.female, grey: w.grey, heavy: w.heavy, pick: i}), {top: '#' + col.getHexString(), skin: w.skin, hair: w.hair ?? undefined, pants: w.pants, height: sc * (w.female ? 1.64 : 1.76), scarf: i % 4 !== 2 ? scarfOf : null, rank: 3,
           wear: w.female ? {glasses: w.wear.glasses, square: w.wear.square} : w.wear, seed, idle: w.idle === 'phone' || w.idle === 'paper' ? 'talk' : w.idle, phase: w.phase, pace: w.pace, build: w.build}, nobody); scene.add(f); crowdExtras.set(i, f) }
       f.visible = true; f.position.set(px, f.position.y, pz); f.rotation.y = yaw; standers.add(f)

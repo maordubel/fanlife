@@ -11,6 +11,23 @@ import {gaitPose} from '@/lib/life/motion/gait'
 import * as THREE from 'three'
 import type {IdleKind} from '../hood/streetWear'
 
+type ArmPose = readonly [number, number, number]
+/** a stand-in's still idle arms: [left shoulder x, z, elbow x] [right …], the grip of the hands, the head's nod */
+const IDLE_ARM: Partial<Record<IdleKind, readonly [ArmPose | null, ArmPose | null, number, number]>> = {
+  crossed: [[-0.62, 0.42, -1.95], [-0.62, -0.42, -1.95], 0, 0],
+  pockets: [[0.14, -0.2, -0.4], [0.14, 0.2, -0.4], 1, 0],
+  behind: [[0.5, 0.12, -0.75], [0.5, -0.12, -0.75], 0, 0],
+  hip: [[0.15, -0.62, -1.7], null, 0, 0],
+  phone: [null, [-0.55, -0.2, -1.8], 0.8, 0.35],
+  paper: [[-0.55, 0.18, -1.35], [-0.55, -0.18, -1.35], 0.7, 0.3],
+  camera: [[-0.55, 0.18, -1.35], [-0.55, -0.18, -1.35], 0.7, 0],
+}
+/** ease a shoulder and its elbow towards an idle pose by `w` */
+function armTo(sh: THREE.Object3D | undefined, el: THREE.Object3D | undefined, w: number, sx: number, sz: number, ex: number) {
+  if (sh) { sh.rotation.x += (sx - sh.rotation.x) * w; sh.rotation.z += (sz - sh.rotation.z) * w }
+  if (el) el.rotation.x += (ex - el.rotation.x) * w
+}
+
 /* ---- shared textures (the whole app's lifetime; never disposed per stage) ----
    the fabric swatches and the iris plates are the realism pack TOWN already ships (public/life/town, REALISM-ASSETS.md):
    read here as bump maps and eye plates, never written to. A missing file leaves the plain material: nothing waits. */
@@ -497,23 +514,12 @@ export function pose(fig: THREE.Object3D, st: Pose, t: number, dt: number): void
   // his own way of standing (hood/streetWear.ts), while nothing else has his arms: the stand-in's take on the human's idle
   const idleK = st.idle ?? (u as {idle?: IdleKind}).idle
   if (idleK && idle > 0.02 && !st.gesture && !st.carry && !st.ticket && !st.celebrate && !st.wave && !st.scarfUp && !st.sit && !st.ride && !st.knees && !st.talk && !(st.speak ?? 0)) {
-    const w = idle, to = (j: THREE.Object3D | undefined, ax: 'x' | 'z', v: number) => { if (j) j.rotation[ax] += (v - j.rotation[ax]) * w }
-    const arm = (L: readonly [number, number, number] | null, R: readonly [number, number, number] | null) => {
-      if (L) { to(J.shoulderL, 'x', L[0]); to(J.shoulderL, 'z', L[1]); to(J.elbowL, 'x', L[2]) }
-      if (R) { to(J.shoulderR, 'x', R[0]); to(J.shoulderR, 'z', R[1]); to(J.elbowR, 'x', R[2]) } }
+    const w = idle, still = IDLE_ARM[idleK]
     let grip = 0
-    switch (idleK) {
-      case 'crossed': arm([-0.62, 0.42, -1.95], [-0.62, -0.42, -1.95]); break
-      case 'pockets': arm([0.14, -0.2, -0.4], [0.14, 0.2, -0.4]); grip = 1; break
-      case 'behind': arm([0.5, 0.12, -0.75], [0.5, -0.12, -0.75]); break
-      case 'hip': arm([0.15, -0.62, -1.7], null); break
-      case 'phone': arm(null, [-0.55, -0.2, -1.8]); headX += 0.35 * w; grip = 0.8; break
-      case 'paper': case 'camera': arm([-0.55, 0.18, -1.35], [-0.55, -0.18, -1.35]); headX += (idleK === 'paper' ? 0.3 : 0) * w; grip = 0.7; break
-      case 'count': arm([-0.35, 0.15, -1.3], [-0.35, -0.15, -1.3 - 0.15 * Math.max(0, Math.sin(t * 2.4 + S.seed))]); headX += 0.4 * w; break
-      case 'drum': arm([-0.05, -0.05, -0.6 - 0.2 * Math.max(0, Math.sin(t * 4.2 + S.seed))], [-0.05, 0.05, -0.6 - 0.2 * Math.max(0, Math.sin(t * 4.2 + S.seed + Math.PI))]); grip = 0.8; break
-      case 'watch': { const f = (t / 9 + S.seed) % 1, b = clamp(f / 0.05, 0, 1) * (1 - clamp((f - 0.17) / 0.05, 0, 1)); if (b > 0) { to(J.shoulderL, 'x', -0.6 * b); to(J.shoulderL, 'z', 0.35 * b); to(J.elbowL, 'x', -1.9 * b); headX += 0.35 * b * w } break }
-      default: break
-    }
+    if (still) { const [L, R, g, hd] = still; if (L) armTo(J.shoulderL, J.elbowL, w, L[0], L[1], L[2]); if (R) armTo(J.shoulderR, J.elbowR, w, R[0], R[1], R[2]); grip = g; headX += hd * w }
+    else if (idleK === 'count') { armTo(J.shoulderL, J.elbowL, w, -0.35, 0.15, -1.3); armTo(J.shoulderR, J.elbowR, w, -0.35, -0.15, -1.3 - 0.15 * Math.max(0, Math.sin(t * 2.4 + S.seed))); headX += 0.4 * w }
+    else if (idleK === 'drum') { const d = t * 4.2 + S.seed; armTo(J.shoulderL, J.elbowL, w, -0.05, -0.05, -0.6 - 0.2 * Math.max(0, Math.sin(d))); armTo(J.shoulderR, J.elbowR, w, -0.05, 0.05, -0.6 - 0.2 * Math.max(0, Math.sin(d + Math.PI))); grip = 0.8 }
+    else if (idleK === 'watch') { const f = (t / 9 + S.seed) % 1, b = clamp(f / 0.05, 0, 1) * (1 - clamp((f - 0.17) / 0.05, 0, 1)); if (b > 0) { armTo(J.shoulderL, J.elbowL, w, -0.6 * b, 0.35 * b, -1.9 * b); headX += 0.35 * b * w } }
     if (live && grip) { curl(J.handR, grip * w, grip * w, grip * 0.5 * w); curl(J.handL, grip * w, 0, 0) }
   }
   // what the arms say: a gesture eases in over what the body was doing and eases out again

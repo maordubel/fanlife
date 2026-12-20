@@ -95,6 +95,10 @@ export type Troupe = {
 
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v))
 const smooth = (a: number, b: number, x: number) => { const u = clamp((x - a) / (b - a), 0, 1); return u * u * (3 - 2 * u) }
+/** a periodic beat of an idle (a glance at the watch, a point down the road): 0 … 1 over its share of a cycle of `every` seconds */
+function idleBeat(tp: number, phase: number, every: number, share: number) { const f = (tp / every + phase) % 1; return smooth(0, share * 0.25, f) * (1 - smooth(share * 0.75, share, f)) }
+/** an idle hand target on the body: metres on a 1.75 m man, scaled to him (`k`), in the root's frame (`sc` its scale) */
+function onBody(root: THREE.Object3D, out: THREE.Vector3, k: number, sc: number, x: number, y: number, z: number) { return root.localToWorld(out.set(x * k / sc, y * k / sc, z * k / sc)) }
 const PROC = ['spine_01', 'spine_02', 'spine_03', 'neck_01', 'head', 'eye_l', 'eye_r', 'thigh_l', 'thigh_r', 'calf_l', 'calf_r', 'foot_l', 'foot_r', 'clavicle_l', 'clavicle_r'] as const
 /** bones turned by hand after the clips. The mixer only writes a bone when its own result changed, so each keeps what the
  *  clips last gave it (`base`) and what was left on it (`last`): a held pose is never turned twice. */
@@ -588,8 +592,7 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   const talking = !!st.talk || (st.speak ?? 0) > 0.2
   const idleK: IdleKind | undefined = (st.idle ?? h.o.idle) && !gest && !cheer && !st.wave && !st.carry && !st.ticket && !sit && !kneel && !st.reach && !st.reachL && !st.cycle && !talking ? (st.idle ?? h.o.idle)! : undefined
   const pace = h.o.pace ?? 1, phase0 = h.o.phase ?? (S.seed % 1)
-  /** a periodic beat of his idle (a glance at the watch, a point down the road): 0 … 1 over its share of a cycle of `every` seconds */
-  const beat = (every: number, share: number) => { const f = (t * pace / every + phase0) % 1; return smooth(0, share * 0.25, f) * (1 - smooth(share * 0.75, share, f)) }
+  const tb = t * pace
   // what the arms say (the chest, arms, neck and head), over whatever the legs are doing
   let up = 0, upName = ''
   if (cheer) { upName = 'cheer'; up = 1 }
@@ -605,7 +608,7 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   // standing and talking with his hands to nobody we hear (the street's talkers); a point down the road now and then
   else if (idleK === 'talk' && a.clip('ual_idle_talk', 'up')) { upName = 'ual_idle_talk'; up = 0.75 * still }
   else if (idleK === 'talk' && a.clip('talk_2', 'up')) { upName = 'talk_2'; up = 0.6 * still }
-  else if (idleK === 'point' && a.clip('talk_3', 'up')) { const b = beat(11, 0.3); if (b > 0.02) { upName = 'talk_3'; up = 0.85 * b * still } }
+  else if (idleK === 'point' && a.clip('talk_3', 'up')) { const b = idleBeat(tb, phase0, 11, 0.3); if (b > 0.02) { upName = 'talk_3'; up = 0.85 * b * still } }
   if (sit && upName === 'cheer') full = 0.35
   const lo = kickClip && !sit ? 0 : 1 - (sit ? 1 : kneel), bodyUp = (1 - full) * (1 - up)
   const pw = hasPair ? moving : 0
@@ -646,7 +649,7 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   turn(h, 'spine_01', lean * 0.5 + carry * 0.5, hips, 0)
   turn(h, 'spine_02', lean * 0.5 - laugh * 0.03 + carry * 0.5 - chest * 0.5, -hips * 0.6, 0)
   // what his idle looks down at: the phone, the paper, the coins, his watch
-  const idleDown = !idleK ? 0 : (idleK === 'watch' ? 0.42 * beat(9, 0.22) : idleK === 'camera' ? -0.05 : IDLE_DOWN[idleK] ?? 0) * still
+  const idleDown = !idleK ? 0 : (idleK === 'watch' ? 0.42 * idleBeat(tb, phase0, 9, 0.22) : idleK === 'camera' ? -0.05 : IDLE_DOWN[idleK] ?? 0) * still
   const wantY = clamp(st.lookY ?? 0, -1.25, 1.25), wantX = clamp((st.lookDown ?? 0) + idleDown, -0.6, 0.7)
   S.hy += (wantY - S.hy) * ez(5.5); S.hx += (wantX - S.hx) * ez(5)
   const micro = (st.gaze ? 0.3 : 1) * still
@@ -688,19 +691,19 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   // his idle's hands (hood/streetWear.ts): arms folded, hands in the pockets or behind the back, the phone, the paper, the
   // coins, the ball off the kerb; in metres of his own height, right hand at −x, forward +z
   if (idleK && !R && !L && !ikR && !ikL && still > 0.02) {
-    const k = a.height * sc / 1.75, w = still, at = (out: THREE.Vector3, x: number, y: number, z: number) => self(x * k, y * k, z * k, out)
+    const k = a.height * sc / 1.75, w = still, R = h.root
     const ph = t * pace + phase0 * 6.283
     switch (idleK) {
-      case 'crossed': at(h.tR, 0.1, 1.2, 0.17); at(h.tL, -0.1, 1.17, 0.15); ikR = ikL = w; break
-      case 'pockets': at(h.tR, -0.185, 0.93, 0.04); at(h.tL, 0.185, 0.93, 0.04); ikR = ikL = w; break
-      case 'behind': at(h.tR, -0.05, 1.0, -0.16); at(h.tL, 0.06, 1.0, -0.16); ikR = ikL = w; break
-      case 'phone': at(h.tR, -0.05, 1.28 + 0.01 * Math.sin(ph * 0.4), 0.27); ikR = w; break
-      case 'paper': at(h.tR, -0.13, 1.16, 0.3); at(h.tL, 0.13, 1.16 + 0.01 * Math.sin(ph * 0.3), 0.3); ikR = ikL = w; break
-      case 'count': at(h.tR, -0.05, 1.07 + 0.025 * Math.max(0, Math.sin(ph * 2.4)), 0.28); at(h.tL, 0.07, 1.05, 0.27); ikR = ikL = w; break
-      case 'drum': at(h.tR, -0.16, 0.86 + 0.05 * Math.max(0, Math.sin(ph * 4.2)), 0.13); at(h.tL, 0.16, 0.86 + 0.05 * Math.max(0, Math.sin(ph * 4.2 + Math.PI)), 0.13); ikR = ikL = w; break
-      case 'camera': { const eye = beat(12, 0.28); at(h.tR, -0.07, 1.16 + 0.37 * eye, 0.22 - 0.08 * eye); at(h.tL, 0.07, 1.16 + 0.37 * eye, 0.22 - 0.08 * eye); ikR = ikL = w; break }
-      case 'watch': { const b = beat(9, 0.22); if (b > 0.01) { at(h.tL, 0.02, 1.18, 0.26); ikL = w * b } break }
-      case 'bounce': { const f = (t * pace * 1.5 + phase0) % 1, hy = 0.8 - 0.06 * Math.max(0, Math.cos(f * 6.283)); at(h.tR, -0.2, hy, 0.27); ikR = w; break }
+      case 'crossed': onBody(R, h.tR, k, sc, 0.1, 1.2, 0.17); onBody(R, h.tL, k, sc, -0.1, 1.17, 0.15); ikR = ikL = w; break
+      case 'pockets': onBody(R, h.tR, k, sc, -0.185, 0.93, 0.04); onBody(R, h.tL, k, sc, 0.185, 0.93, 0.04); ikR = ikL = w; break
+      case 'behind': onBody(R, h.tR, k, sc, -0.05, 1.0, -0.16); onBody(R, h.tL, k, sc, 0.06, 1.0, -0.16); ikR = ikL = w; break
+      case 'phone': onBody(R, h.tR, k, sc, -0.05, 1.28 + 0.01 * Math.sin(ph * 0.4), 0.27); ikR = w; break
+      case 'paper': onBody(R, h.tR, k, sc, -0.13, 1.16, 0.3); onBody(R, h.tL, k, sc, 0.13, 1.16 + 0.01 * Math.sin(ph * 0.3), 0.3); ikR = ikL = w; break
+      case 'count': onBody(R, h.tR, k, sc, -0.05, 1.07 + 0.025 * Math.max(0, Math.sin(ph * 2.4)), 0.28); onBody(R, h.tL, k, sc, 0.07, 1.05, 0.27); ikR = ikL = w; break
+      case 'drum': onBody(R, h.tR, k, sc, -0.16, 0.86 + 0.05 * Math.max(0, Math.sin(ph * 4.2)), 0.13); onBody(R, h.tL, k, sc, 0.16, 0.86 + 0.05 * Math.max(0, Math.sin(ph * 4.2 + Math.PI)), 0.13); ikR = ikL = w; break
+      case 'camera': { const eye = idleBeat(tb, phase0, 12, 0.28); onBody(R, h.tR, k, sc, -0.07, 1.16 + 0.37 * eye, 0.22 - 0.08 * eye); onBody(R, h.tL, k, sc, 0.07, 1.16 + 0.37 * eye, 0.22 - 0.08 * eye); ikR = ikL = w; break }
+      case 'watch': { const b = idleBeat(tb, phase0, 9, 0.22); if (b > 0.01) { onBody(R, h.tL, k, sc, 0.02, 1.18, 0.26); ikL = w * b } break }
+      case 'bounce': { const f = (t * pace * 1.5 + phase0) % 1, hy = 0.8 - 0.06 * Math.max(0, Math.cos(f * 6.283)); onBody(R, h.tR, k, sc, -0.2, hy, 0.27); ikR = w; break }
       default: break
     }
   }

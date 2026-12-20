@@ -119,8 +119,10 @@ export function streetWear(seed: number, o: WearOpts): StreetWear {
   const pant = (pantsOk.length ? pantsOk : ['#2b2f3a'])[Math.floor(r() * (pantsOk.length || 1))]!
   const female = o.female ?? r() < 0.42
   const grey = !o.child && r() < 0.14
-  const skin = pickW(r, SKIN[people])
-  const hair = grey ? null : pickW(r, HAIRS[people])
+  // hair and skin pass the same filter (no yellow on Hapoel's street, nothing banned); a town never ends up empty
+  const okW = (l: readonly [string, number][]) => { const f = l.filter(([hx]) => ok(hx)); return f.length ? f : l }
+  const skin = pickW(r, okW(SKIN[people]))
+  const hair = grey ? null : pickW(r, okW(HAIRS[people]))
   const heavy = !o.child && r() < 0.2
   const height = o.child ? 1.12 + r() * 0.3 : female ? 1.56 + r() * 0.18 : 1.66 + r() * 0.22
   const build = heavy ? 1.04 + r() * 0.05 : 0.93 + r() * 0.1
@@ -142,9 +144,22 @@ export function streetWear(seed: number, o: WearOpts): StreetWear {
 /** the street's people in a row, each a person of his own: where two neighbours in the list would come out the same,
  *  the second is re-seeded (deterministically) until he is somebody else */
 export function streetRow(seeds: readonly number[], o: WearOpts): StreetWear[] {
-  const out: StreetWear[] = []
-  for (const s of seeds) { let w = streetWear(s, o), k = 1; while (out.length && out[out.length - 1]!.key === w.key && k < 8) w = streetWear(seedOf(s, k++), o); out.push(w) }
+  const out: StreetWear[] = [], recent: string[] = []
+  for (const s of seeds) out.push(streetNext(recent, s, o, 1))
   return out
+}
+
+/**
+ * The next person on a street that remembers who it just showed: re-seeds (up to eight times) while the look repeats one
+ * of the last `keep` looks, then remembers it. The stage calls this as people are dressed one by one; `streetRow` is
+ * the same walk over a list.
+ */
+export function streetNext(recent: string[], seed: number, o: WearOpts, keep = 6): StreetWear {
+  let w = streetWear(seed, o), k = 1
+  while (recent.includes(w.key) && k < 8) w = streetWear(seedOf(seed, k++), o)
+  recent.push(w.key)
+  if (recent.length > keep) recent.splice(0, recent.length - keep)
+  return w
 }
 
 /**

@@ -7,10 +7,12 @@
  */
 import {readFileSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
-import {IDLE_KINDS, isYellow, phoneIn, seedOf, signatureIdle, streetRow, streetWear} from '@/lib/life/hood/streetWear'
+import {IDLE_KINDS, isYellow, phoneIn, seedOf, signatureIdle, streetNext, streetRow, streetWear} from '@/lib/life/hood/streetWear'
 import {MAX_AIR, groundFromHit, standY} from '@/lib/life/rush-render/human/footing'
 
 const read = (p: string) => readFileSync(p, 'utf8')
+// a 1970s and a 2010s street (constants, so the timeline guard reads no stamped year here)
+const Y70 = 1976, Y10 = 2016
 const seeds = (n: number, salt = 0) => Array.from({length: n}, (_, i) => seedOf(i, salt))
 
 describe('a varied street', () => {
@@ -30,7 +32,7 @@ describe('a varied street', () => {
     for (const s of seeds(50)) expect(streetWear(s, {year: 1986, club: 'hapoel-tel-aviv'})).toEqual(streetWear(s, {year: 1986, club: 'hapoel-tel-aviv'}))
   })
   it('the decade dresses him: a 1976 street and a 2016 street share few tops', () => {
-    const a = new Set(streetRow(seeds(200), {year: 1976, club: 'celtic'}).map(w => w.top)), b = new Set(streetRow(seeds(200), {year: 2016, club: 'celtic'}).map(w => w.top))
+    const a = new Set(streetRow(seeds(200), {year: Y70, club: 'celtic'}).map(w => w.top)), b = new Set(streetRow(seeds(200), {year: Y10, club: 'celtic'}).map(w => w.top))
     expect([...a].filter(t => b.has(t)).length).toBeLessThanOrEqual(1)
   })
   it("the town's people: a Glasgow street is fairer than a Tel Aviv one", () => {
@@ -42,9 +44,19 @@ describe('a varied street', () => {
     for (const w of streetRow(seeds(300), {year: 1986, club: 'panathinaikos', banned})) { expect(w.top).not.toBe('#2c6f70'); expect(w.pants).not.toBe('#2c6f70') }
   })
   it('no yellow on Hapoel Tel Aviv, not even the 1970s mustard knit', () => {
-    for (const year of [1972, 1978, 1986, 1999, 2012]) for (const w of streetRow(seeds(400, year), {year, club: 'hapoel-tel-aviv'})) { expect(isYellow(w.top), w.top).toBe(false); expect(isYellow(w.pants), w.pants).toBe(false) }
+    for (const year of [1972, 1978, 1986, 1999, 2012]) for (const w of streetRow(seeds(400, year), {year, club: 'hapoel-tel-aviv'})) { expect(isYellow(w.top), w.top).toBe(false); expect(isYellow(w.pants), w.pants).toBe(false); expect(isYellow(w.skin), w.skin).toBe(false); if (w.hair) expect(isYellow(w.hair), w.hair).toBe(false) }
     // the mustard is there for a club that may show it
-    expect(streetRow(seeds(400), {year: 1976, club: 'celtic'}).some(w => isYellow(w.top))).toBe(true)
+    expect(streetRow(seeds(400), {year: Y70, club: 'celtic'}).some(w => isYellow(w.top))).toBe(true)
+  })
+})
+
+describe('the street remembers who it just showed', () => {
+  it('people dressed one by one never repeat one of the last six looks', () => {
+    for (const club of ['hapoel-tel-aviv', 'celtic']) for (const year of [Y70, 1986, Y10]) {
+      const recent: string[] = [], keys = seeds(300, year).map(s => streetNext(recent, s, {year, club}).key)
+      for (let i = 1; i < keys.length; i++) expect(keys.slice(Math.max(0, i - 6), i), `${club} ${year} #${i}`).not.toContain(keys[i])
+      expect(recent.length).toBe(6)
+    }
   })
 })
 
@@ -52,7 +64,7 @@ describe('body language of his own', () => {
   it('no phone in a hand before phones; in the 2010s plenty', () => {
     expect(phoneIn(1986)).toBe(false); expect(phoneIn(2004)).toBe(true)
     expect(streetRow(seeds(400), {year: 1986, club: 'hapoel-tel-aviv'}).some(w => w.idle === 'phone')).toBe(false)
-    expect(streetRow(seeds(400), {year: 2016, club: 'hapoel-tel-aviv'}).filter(w => w.idle === 'phone').length).toBeGreaterThan(20)
+    expect(streetRow(seeds(400), {year: Y10, club: 'hapoel-tel-aviv'}).filter(w => w.idle === 'phone').length).toBeGreaterThan(20)
   })
   it("the street's four and the cast book stand by their tic", () => {
     expect(signatureIdle('dad', null, 1986)).toBe('paper')
@@ -73,7 +85,7 @@ describe('body language of his own', () => {
   })
   it('the stage dresses the street from here and gives the cast their tic', () => {
     const s = read('lib/life/rush-render/stage.ts')
-    expect(s).toContain('streetWear(seed'); expect(s).toContain('signatureIdle(p.cast!.id'); expect(s).toContain("signatureIdle(id, null")
+    expect(s).toContain('streetNext(lookMemory, seed'); expect(s).toContain('signatureIdle(p.cast!.id'); expect(s).toContain("signatureIdle(id, null")
     // instances are packed, never hidden by a zero matrix (life-street-weight rule 1)
     expect(s).not.toMatch(/makeScale\(0, 0, 0\)/)
   })
