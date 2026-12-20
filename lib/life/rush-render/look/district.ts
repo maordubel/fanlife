@@ -4,13 +4,26 @@
  * the street's own materials (the stage's asphalt and slabs, its plaster, its facade grain and its windows): the look
  * is the engine's, only the layout is the city's. Lamps along every pavement. Buildings on a room's lot give way.
  */
+import {bicycleGeometry} from './scooter'
+import {slopes, localHeights} from './cityRelief'
+import {localStreet, shopSites} from './localStreet'
 import * as THREE from 'three'
+import {ImprovedNoise} from 'three/examples/jsm/math/ImprovedNoise.js'
 import type {District, DBuilding} from '@/lib/life/hood/district/build'
 import type {Rect} from '@/lib/life/rush/level'
-import {dressTown, shopTexture, type Front as TownFront} from './town'
+import {carriageway, approach} from '../../hood/district/carriageway'
+import {frontage, atEntrance as atDoorGap, leoforos} from './frontage'
+import {districtGates} from '@/lib/life/hood/district/standGates'
+import {groundDay} from './groundDay'
+import {reflectStreet} from './vehicleFinish'
+import {painted, dressTown, shopTexture, type Front as TownFront} from './town'
 import {DUSK} from './dusk'
 import {facadeMetres, flowFits, flowPieces, flowSize, flowUrl, loadFlowManifest, type FlowPiece} from './flowArt'
 import {yellowBanned} from '@/lib/brand/yellowBan'
+import {instanceProp, type PropId} from './props'
+import {addSolids, kerbside, onRoad as roadAt} from '@/lib/life/hood/district/footprints'
+import {seatProp, type StreetSeats} from '@/lib/life/hood/district/streetSeats'
+import {dressScans, scanHidden} from './scans'
 
 type V = {x: number; z: number}
 export type DistrictCtx = {
@@ -24,6 +37,50 @@ export type DistrictCtx = {
   year: number | null; town: 'tlv' | 'ath' | 'other'
   /** the stage's soft glow sprite (the town's lamps and signs use it) */
   glowTex?: THREE.Texture
+  /** the cafés' terraces and the beach's umbrellas whose sitters the level placed (hood/district/streetSeats.ts) */
+  seats?: StreetSeats
+}
+
+/**
+ * The Mediterranean, procedural (owner, 19.12.2026: "the sea, the beach, the right materials"; technique after the
+ * layered-sine + noise water shaders on his list, written here): the standard material keeps the scene's sun, fog and
+ * shadows; over it, four travelling swells and a ripple noise bend the normal (the sun breaks into glints on them), the
+ * colour runs from the sandy turquoise of the shallows to the deep blue, and a line of white foam breaks and draws back
+ * on the waterline. No texture, no extra draw.
+ */
+export function seaMaterial(town: string): THREE.MeshStandardMaterial {
+  const m = new THREE.MeshStandardMaterial({color: town === 'tlv' ? '#3f7f9a' : '#2f5f7a', roughness: 0.14, metalness: 0.2, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -3})
+  const time = {value: 0}; m.userData.time = time
+  const shallow = new THREE.Color(town === 'tlv' ? '#5fb3b8' : '#4f9aa8'), deep = new THREE.Color(town === 'tlv' ? '#1f5577' : '#1b4466')
+  m.onBeforeCompile = sh => {
+    sh.uniforms.uTime = time; sh.uniforms.uShallow = {value: shallow}; sh.uniforms.uDeep = {value: deep}
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float shore;\nvarying float vShore;\nvarying vec2 vSea;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvShore = shore;\nvSea = (modelMatrix * vec4(position, 1.0)).xz;')
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
+uniform float uTime; uniform vec3 uShallow; uniform vec3 uDeep; varying float vShore; varying vec2 vSea;
+float seaHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float seaNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(seaHash(i), seaHash(i + vec2(1, 0)), f.x), mix(seaHash(i + vec2(0, 1)), seaHash(i + vec2(1, 1)), f.x), f.y); }
+vec2 seaSlope(vec2 p, float t) {
+  vec2 s = vec2(0.0);
+  vec4 dx = vec4(0.83, -0.42, 0.21, 0.97), dz = vec4(0.56, 0.91, -0.98, 0.24), k = vec4(0.21, 0.37, 0.61, 1.13), a = vec4(0.10, 0.07, 0.045, 0.025), w = vec4(0.9, 1.25, 1.7, 2.4);
+  for (int i = 0; i < 4; i++) { float ph = k[i] * (dx[i] * p.x + dz[i] * p.y) - w[i] * t; float c = cos(ph) * a[i] * k[i]; s += vec2(dx[i], dz[i]) * c; }
+  float e = 0.35, n0 = seaNoise(p * 0.9 + t * 0.35);
+  s += vec2(seaNoise(p * 0.9 + vec2(e, 0.0) + t * 0.35) - n0, seaNoise(p * 0.9 + vec2(0.0, e) + t * 0.35) - n0) * 0.22;
+  return s;
+}`).replace('#include <color_fragment>', `#include <color_fragment>
+  float seaD = clamp(vShore * 3000.0, 0.0, 400.0);
+  diffuseColor.rgb = mix(uShallow, uDeep, smoothstep(2.0, 90.0, seaD));
+  float wash = 0.5 + 0.5 * sin(uTime * 0.9 + seaNoise(vSea * 0.08) * 6.28);
+  float foam = (1.0 - smoothstep(0.2, 1.4 + wash * 1.8, seaD)) * (0.55 + 0.45 * seaNoise(vSea * 2.3 + uTime * 0.6));
+  foam += smoothstep(0.82, 0.98, seaNoise(vSea * 0.35 + uTime * 0.12)) * 0.25 * smoothstep(20.0, 60.0, seaD);
+  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.93, 0.95, 0.94), clamp(foam, 0.0, 0.9));`)
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+  { vec2 sl = seaSlope(vSea, uTime) * (1.0 - 0.6 * smoothstep(150.0, 600.0, clamp(vShore * 3000.0, 0.0, 600.0)));
+    vec3 nW = normalize(vec3(-sl.x, 1.0, -sl.y)); normal = normalize((viewMatrix * vec4(nW, 0.0)).xyz); }`)
+  }
+  m.customProgramCacheKey = () => 'life-sea-1'
+  return m
 }
 
 /** a ribbon along a polyline, `w` wide, laid flat at height `y`; uv in metres of world (so overlapping ribbons agree) */
@@ -54,20 +111,43 @@ const geo = (pos: number[], uv: number[], idx: number[], col?: number[]) => {
 }
 
 type PicWall = {a: V; e: V; L: number; nx: number; nz: number; h: number}
-type Wall = {a: V; e: V; L: number; nx: number; nz: number; h: number; main: boolean; storeys: number}
+type Wall = {streetName?:string|null; a: V; e: V; L: number; nx: number; nz: number; h: number; main: boolean; storeys: number}
 const inside = (p: V[], q: V) => { let o = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const a = p[i]!, b = p[j]!; if ((a.z > q.z) !== (b.z > q.z) && q.x < (b.x - a.x) * (q.z - a.z) / (b.z - a.z) + a.x) o = !o } return o }
 /** distance from a point to a polyline (its segments, not its corners) */
 const segDist = (p: V[], q: V) => { let m = Infinity; for (let i = 0; i + 1 < p.length; i++) { const a = p[i]!, b = p[i + 1]!, dx = b.x - a.x, dz = b.z - a.z, l2 = dx * dx + dz * dz || 1, t = Math.max(0, Math.min(1, ((q.x - a.x) * dx + (q.z - a.z) * dz) / l2)); m = Math.min(m, Math.hypot(a.x + dx * t - q.x, a.z + dz * t - q.z)) } return m }
 const areaOf = (p: V[]) => { let a = 0; for (let i = 0, j = p.length - 1; i < p.length; j = i++) a += (p[j]!.x + p[i]!.x) * (p[j]!.z - p[i]!.z); return a / 2 }
 const open = (p: V[]) => (p.length > 3 && p[0]!.x === p[p.length - 1]!.x && p[0]!.z === p[p.length - 1]!.z ? p.slice(0, -1) : p)
 
-export type DistrictDress = {group: THREE.Group; lamps: V[]; /** the bus on its line (sim seconds); `ride` holds it where he rides it */ update(t: number, ride?: {u: number; back: boolean} | null): void; dispose(): void}
+export function cityGlowTexture(){
+  const c=document.createElement('canvas');c.width=c.height=128
+  const g=c.getContext('2d')!,r=g.createRadialGradient(64,64,0,64,64,64)
+  r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.25,'rgba(255,255,255,.55)');r.addColorStop(1,'rgba(255,255,255,0)')
+  g.fillStyle=r;g.fillRect(0,0,128,128)
+  const texture=new THREE.CanvasTexture(c);texture.colorSpace=THREE.SRGBColorSpace
+  return texture
+}
+
+export type DistrictDress = {setEvening?:(lit:number)=>void; /** shows the ground's matchday dressing (groundDay.ts) */ matchday?: (on: boolean) => void; group: THREE.Group; lamps: V[]; /** the bus on its line (sim seconds); `ride` holds it where he rides it */ update(t: number, ride?: {u: number; back: boolean} | null): void; dispose(): void}
 
 export function dressDistrict(x: DistrictCtx): DistrictDress {
+  // what is drawn at body height is also solid (footprints.addSolids): collected while the batches are laid, handed to
+  // the sim's own district (the level's, not the year-filtered copy below) at the end
+  const simDistrict = x.district; SOLIDS = []; DISTRICT = x.district
+  const heights=localHeights[x.district.club]
+  if (heights) {
+    // Render-only overlay. Authoritative survey, storey and direct heights win.
+    const buildings=x.district.buildings.map(b=>{
+      const h=b.hm==='fallback' ? heights[b.id] : undefined
+      return h===undefined ? b : {...b,h,levels:Math.max(1,Math.round(h/3.1))}
+    })
+    x={...x,district:{...x.district,buildings}}
+  }
   // a tower the city's register dates after the story's year is not on the skyline yet (Tel Aviv-Yafo layer 513, `y`)
   if (x.year != null) x = {...x, district: {...x.district, buildings: x.district.buildings.filter(b => !b.y || b.y <= x.year! || b.h < 21)}}
+  // the blocks a real scan stands in place of (look/scans.ts): out of the drawn district only, the sim keeps their walls
+  { const gone = scanHidden(x.district.club); if (gone.size) x = {...x, district: {...x.district, buildings: x.district.buildings.filter(b => !gone.has(b.id))}} }
   const {district: d, keep} = x
-  const G = new THREE.Group(); G.name = 'district'; x.scene.add(G)
+  const G = new THREE.Group(); G.name = 'district'; G.userData.pilotSurfaces = d.club==='hapoel-tel-aviv'||d.club==='panathinaikos'; x.scene.add(G)
   // the city's own surfaces (Poly Haven, CC0; scripts/life/city/textures.py): `metres` is how much ground one tile covers
   const loader = new THREE.TextureLoader()
   // THE WORKER's own ground plates (`public/life/art/*--tile.webp`, catalogue class `tlv`: Tel Aviv only, rule life-worker-art)
@@ -76,7 +156,9 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   const tex = (name: string, metres: number, unit: number) => { const t = keep(name.startsWith('worker:') ? plate(`/life/art/${name.slice(7)}.webp`) : loader.load(`/life/city/tex/${name}.webp`)); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.repeat.set(unit / metres, unit / metres); return t }
   x.roadMat.map = tex('asphalt', 7, 8); x.roadMat.color.set('#ffffff'); x.roadMat.needsUpdate = true
   x.paveMat.map = tex(x.town === 'ath' ? 'sidewalk-ath' : x.town === 'tlv' ? 'worker:panoBloomWalk3--tile' : 'sidewalk-tlv', x.town === 'ath' ? 2.4 : x.town === 'tlv' ? 2.6 : 1.6, 8); x.paveMat.color.set('#ffffff'); x.paveMat.needsUpdate = true
-  x.facadeTex = tex(x.town === 'ath' ? 'plaster-b' : 'plaster-a', 3.5, 4)
+  x.facadeTex = G.userData.pilotSurfaces && x.year!=null && x.year<2000
+    ? tex('weathered', 2, 4)
+    : tex(x.town === 'ath' ? 'plaster-b' : 'plaster-a', 3.5, 4)
   const C = (h: string) => new THREE.Color(x.banned(h) ? '#d8d0c2' : h)
 
   const tileKey = (p: V) => Math.floor(p.x / 192) + ':' + Math.floor(p.z / 192)
@@ -114,16 +196,25 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   }
 
   /* the sea past the shore: the mapped coastline pushed out to the horizon, seaward (its right) */
+  const seas: THREE.Mesh[] = []
   for (const c of d.coast ?? []) {
     if (c.length < 2) continue
     let nx = 0, nz = 0; for (let i = 1; i < c.length; i++) { nx += -(c[i]!.z - c[i - 1]!.z); nz += c[i]!.x - c[i - 1]!.x }
     const L = Math.hypot(nx, nz) || 1, ox = nx / L * 3000, oz = nz / L * 3000
-    const ring = [...c, ...[...c].reverse().map(q => ({x: q.x + ox, z: q.z + oz}))]
-    const tri = THREE.ShapeUtils.triangulateShape(ring.map(q => new THREE.Vector2(q.x, q.z)), []), pos: number[] = [], idx: number[] = []
-    for (const q of ring) pos.push(q.x, -0.05, q.z)
-    for (const t of tri) idx.push(t[0]!, t[2]!, t[1]!)
-    const sea = new THREE.Mesh(keep(geo(pos, ring.flatMap(q => [q.x / 40, q.z / 40]), idx)), keep(new THREE.MeshStandardMaterial({color: x.town === 'tlv' ? '#3f7f9a' : '#2f5f7a', roughness: 0.22, metalness: 0.25, polygonOffset: true, polygonOffsetFactor: -3})))
-    sea.name = 'district-sea'; sea.receiveShadow = true; G.add(sea)
+    // one strip per stretch of coast, each pushed straight out to sea: a wavy coastline never folds the water back over
+    // the land (one polygon of the whole coast did, and its triangles lay on streets inland: HaKovshim, 19.12.2026)
+    const pos: number[] = [], uv: number[] = [], idx: number[] = [], shore: number[] = []
+    for (let i = 0; i + 1 < c.length; i++) {
+      const a = c[i]!, b = c[i + 1]!, k = pos.length / 3
+      for (const [q, out] of [[a, 0], [b, 0], [{x: b.x + ox, z: b.z + oz}, 1], [{x: a.x + ox, z: a.z + oz}, 1]] as const) { pos.push(q.x, -0.05, q.z); uv.push(q.x / 40, q.z / 40); shore.push(out) }
+      const cross = (b.x - a.x) * oz - (b.z - a.z) * ox
+      if (cross > 0) idx.push(k, k + 2, k + 1, k, k + 3, k + 2); else idx.push(k, k + 1, k + 2, k, k + 2, k + 3)
+    }
+    const g = keep(geo(pos, uv, idx))
+    // how far out each vertex lies (0 on the waterline, 1 at the horizon): the shallows, the foam and the deep read from it
+    g.setAttribute('shore', new THREE.Float32BufferAttribute(shore, 1))
+    const sea = new THREE.Mesh(g, keep(seaMaterial(x.town)))
+    sea.name = 'district-sea'; sea.receiveShadow = true; G.add(sea); seas.push(sea)
   }
 
   /* green: parks, playgrounds and pitches (the ground's own pitch is the bowl's, drawn by the stand) */
@@ -146,6 +237,8 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   }
 
   /* the buildings: each footprint raised to its storeys, its plaster, a darker plinth, its windows on the street side */
+  const erosion=new ImprovedNoise()
+  const localCity=d.club==='panathinaikos'||d.club==='hapoel-tel-aviv'
   const wins: {x: number; y: number; z: number; ry: number; lit: boolean; warm: boolean}[] = []
   const walls: Wall[] = [], roofs: {c: V; h: number; r: number}[] = [], picWalls: PicWall[] = []
   {
@@ -170,13 +263,15 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
     const streetAt = (q: V) => {
       const bucket = cells.get(cell(q.x) + ':' + cell(q.z))
       if (!bucket) return null
+      let nearest:Segment['street']|null=null, best=Infinity
       for (const {a, b, street, radius} of bucket) {
         if (Math.abs(a.x - q.x) > 200 && Math.abs(b.x - q.x) > 200) continue
         const dx = b.x - a.x, dz = b.z - a.z, L2 = dx * dx + dz * dz || 1
         const t = Math.max(0, Math.min(1, ((q.x - a.x) * dx + (q.z - a.z) * dz) / L2))
-        if (Math.hypot(a.x + dx * t - q.x, a.z + dz * t - q.z) < radius) return street
+        const distance=Math.hypot(a.x+dx*t-q.x,a.z+dz*t-q.z)
+        if(distance<radius && distance<best){nearest=street;best=distance}
       }
-      return null
+      return nearest
     }
     const draw = (b: DBuilding) => {
       let p = open(b.p); if (p.length < 3) return
@@ -186,7 +281,8 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
       const key = tileKey(p[0]!)
       if (!blocks.has(key)) blocks.set(key, {pos: [], uv: [], col: [], idx: []})
       const {pos, uv, col, idx} = blocks.get(key)!
-      const tint = C(x.plaster[Math.floor(x.rnd() * x.plaster.length)]!), plinth = tint.clone().multiplyScalar(0.62), h = Math.max(3.4, b.h + (x.rnd() - 0.5) * 1.2)
+      const tint = C(x.plaster[Math.floor(x.rnd() * x.plaster.length)]!), plinth = tint.clone().multiplyScalar(0.62), jitter = (x.rnd() - 0.5) * 1.2
+      const h = G.userData.pilotSurfaces && b.hm ? b.h : Math.max(3.4, b.h + jitter)
       const civic = b.kind === 'civic' ? 0.92 : 1
       // walls: each edge as a plinth band and the wall above it
       let run = 0
@@ -197,7 +293,13 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
           const k = pos.length / 3
           pos.push(a.x, y0, a.z, e.x, y0, e.z, e.x, y1, e.z, a.x, y1, a.z)
           uv.push(run / 4, y0 / 4, (run + L) / 4, y0 / 4, (run + L) / 4, y1 / 4, run / 4, y1 / 4)
-          for (let v = 0; v < 4; v++) col.push(cc.r * civic, cc.g * civic, cc.b * civic)
+          // Stable street-level staining baked into shared vertices. No extra material or frame work.
+          for(let v=0;v<4;v++){
+            const q=v===0||v===3?a:e
+            const base=localCity && y0===0 && v<2
+            const shade=base ? .85+.15*erosion.noise(q.x*.24,.37,q.z*.24) : 1
+            col.push(cc.r*civic*shade,cc.g*civic*shade,cc.b*civic*shade)
+          }
           idx.push(k, k + 2, k + 1, k, k + 3, k + 2)
         }
         // windows on a wall that faces a street, one row a storey
@@ -205,12 +307,16 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
         const nx = (e.z - a.z) / L * flip, nz = -(e.x - a.x) / L * flip
         const st = L > 3.2 ? streetAt({x: mid.x + nx * 3, z: mid.z + nz * 3}) : null
         // the nearest street walls wear the town's own facade pictures (rule life-flow-art), laid when they load
-        const pic = !!st && b.kind !== 'civic' && L >= 5 && h >= 6 && picWalls.length < (x.lite ? 220 : 480)
+        const namedFront=/^(?:Yefet|Herbert Samuel|Sderot Jerusalem|Αλεξάνδρας|Αναστάσιου Τσόχα|Π. Κυριάκου)$/i.test(st?.name??'')
+        const pic = !!st && !namedFront && h<=13 && b.kind !== 'civic' && L >= 5 && h >= 6 && picWalls.length < (x.lite ? 220 : 480)
         if (pic) picWalls.push({a, e, L, nx, nz, h})
-        if (st && b.kind !== 'civic' && !pic) walls.push({a, e, L, nx, nz, h, main: st.cls === 'primary' || st.cls === 'secondary' || st.cls === 'tertiary' || st.kind !== 'street', storeys: Math.max(1, Math.floor((h - 1.2) / 3.1))})
-        if (st && !pic && wins.length < (x.lite ? 9000 : 16000)) {
-          const ry = Math.atan2(nx, nz), n = Math.floor((L - 1) / 2.7)
-          for (let fl = 1; fl * 3.1 + 1.2 < h; fl++) for (let k = 0; k < n; k++) {
+        if (st && b.kind !== 'civic' && !pic) walls.push({streetName:st.name,a, e, L, nx, nz, h, main: namedFront || st.cls === 'primary' || st.cls === 'secondary' || st.cls === 'tertiary' || st.kind !== 'street', storeys: Math.max(1, Math.floor((h - 1.2) / 3.1))})
+        // Short visible returns and courtyard sides get a sparser rhythm than the street.
+        const sideWall=localCity && !st && L>5 && h>5 && b.kind!=='civic' &&
+          rt.length>1 && segDist(rt,mid)<32
+        if ((st || sideWall) && !pic && wins.length < (localCity ? (x.lite ? 12000 : 20500) : (x.lite ? 9000 : 16000))) {
+          const ry = Math.atan2(nx, nz), n = Math.max(1,Math.floor((L - 1) / (sideWall ? 4.4 : 2.7)))
+          for (let fl = 1; fl * 3.1 + (localCity ? 1.45 : 1.2) < h; fl++) for (let k = 0; k < n; k++) {
             const t = (k + 0.5) / n, px = a.x + (e.x - a.x) * t + nx * 0.05, pz = a.z + (e.z - a.z) * t + nz * 0.05
             wins.push({x: px, y: fl * 3.1 + 0.6, z: pz, ry, lit: x.rnd() < (x.night ? 0.42 : 0.08), warm: x.rnd() < 0.7})
           }
@@ -241,42 +347,94 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
     const mk = (mat: THREE.Material, list: typeof wins) => { const cells = new Map<string, typeof wins>(); for (const w of list) { const k = Math.floor(w.x / 96) + ':' + Math.floor(w.z / 96); const cell = cells.get(k); if (cell) cell.push(w); else cells.set(k, [w]) } for (const cell of cells.values()) { const im = keep(new THREE.InstancedMesh(g, mat, cell.length)); cell.forEach((w, i) => { q.setFromAxisAngle(up, w.ry); im.setMatrixAt(i, m4.compose(at.set(w.x, w.y, w.z), q, one)) }); im.computeBoundingSphere(); G.add(im) } }
     mk(keep(new THREE.MeshBasicMaterial({color: new THREE.Color('#ffb27a').multiplyScalar(x.night ? 1.6 : 0.9), toneMapped: false})), wins.filter(w => w.lit && w.warm))
     mk(keep(new THREE.MeshBasicMaterial({color: new THREE.Color('#9ec2ff').multiplyScalar(x.night ? 1.3 : 0.8), toneMapped: false})), wins.filter(w => w.lit && !w.warm))
-    mk(keep(new THREE.MeshStandardMaterial({color: x.night ? '#2a2f3c' : '#5d6b7d', roughness: 0.2, metalness: 0.5})), wins.filter(w => !w.lit))
+    // Bake reveals, glazing, curtains and sill into the existing instanced pane.
+    const pane=localCity ? canvas(96,128,g=>{
+      const ath=d.club==='panathinaikos'
+      g.fillStyle='#35383b';g.fillRect(0,0,96,128)
+      g.fillStyle=ath?'#c5c6bf':'#dfd4bc';g.fillRect(3,4,90,120)
+      const sky=g.createLinearGradient(0,6,0,116)
+      sky.addColorStop(0,'#47505b');sky.addColorStop(.28,'#84949c');sky.addColorStop(1,'#30373c')
+      g.fillStyle=sky;g.fillRect(8,9,80,108)
+      g.fillStyle='rgba(232,222,193,.34)'
+      for(const u of [9,13,20,71,77,82])g.fillRect(u,11,3,101)
+      g.fillStyle='#c2bfb4';g.fillRect(46,8,4,110);g.fillRect(6,ath?32:83,84,4)
+      g.fillStyle='#ece4d6';g.fillRect(0,119,96,5)
+      g.fillStyle='rgba(24,22,22,.48)';g.fillRect(6,6,84,9)
+    },keep):null
+    mk(keep(new THREE.MeshStandardMaterial({map:pane,color:localCity?(x.night?'#656b76':'#ffffff'):(x.night?'#2a2f3c':'#5d6b7d'),roughness:localCity ? .47 : .2,metalness:localCity ? .12 : .5})), wins.filter(w => !w.lit))
   }
 
   // the walls nearest the walk wear the town's own fronts (town.ts: its balconies, awnings, shutters, doors, laundry,
   // plants and units, built for the made-up street), carried onto the real walls; the rest the light ones below
   const towned = dressTownFronts(x, G, walls, d)
-  dressFronts(x, G, walls.slice(towned), roofs, d)
+  const shopLabels: Label[] = []
+  dressFronts(x, G, walls.slice(towned), roofs, d, shopLabels)
   void dressPictures(x, G, picWalls, d)
 
   /* lamps along the pavements, every 26 m, on the kerb side */
-  const lamps: V[] = []
+  const lamps: V[] = [], labels: Label[] = []
+  const lampRoad=carriageway(d.streets)
+  const entrance=d.rooms.find(r=>r.id==='ground')?.door
+  const pilot = d.club==='hapoel-tel-aviv' || d.club==='panathinaikos'
   for (const s of d.streets) {
     if (s.road <= 0) continue
     let carry = 0
     for (let i = 0; i + 1 < s.p.length; i++) {
       const a = s.p[i]!, b = s.p[i + 1]!, L = Math.hypot(b.x - a.x, b.z - a.z), nx = -(b.z - a.z) / (L || 1), nz = (b.x - a.x) / (L || 1)
-      for (let t = 26 - carry; t < L; t += 26) { const sd = lamps.length % 2 ? 1 : -1, off = s.road / 2 + 0.6; lamps.push({x: a.x + (b.x - a.x) * t / L + nx * off * sd, z: a.z + (b.z - a.z) * t / L + nz * off * sd}) }
+      for (let t = 26 - carry; t < L; t += 26) { const sd = lamps.length % 2 ? 1 : -1, off = s.road / 2 + 0.6; lamps.push({x: a.x + (b.x - a.x) * t / L + nx * off * sd, z: a.z + (b.z - a.z) * t / L + nz * off * sd})
+        const at=lamps[lamps.length-1]!
+        if(pilot && (lampRoad(at,.18)||approach(entrance,at,.45))){lamps.pop();continue}
+        if (pilot && L>0 && s.walk>=1.4) {
+          const text = localStreet[s.id] ?? s.name
+          if (text && /[א-תΑ-ω]/.test(text)) labels.push({...lamps[lamps.length-1]!, dx:(b.x-a.x)/L, dz:(b.z-a.z)/L, text, boulevard:s.kind==='boulevard'})
+        }
+      }
       carry = (carry + L) % 26
     }
   }
+  // a lamp set off one street's kerb that lands on a crossing street's asphalt (every junction) is not put up
+  for (let i = lamps.length - 1; i >= 0; i--) if (roadAt(d, lamps[i]!.x, lamps[i]!.z, 0.2)) lamps.splice(i, 1)
   {
     const poles = new THREE.InstancedMesh(keep(new THREE.CylinderGeometry(0.07, 0.1, 6.5, 8)), keep(new THREE.MeshStandardMaterial({color: '#22252c', roughness: 0.6})), Math.max(1, lamps.length))
-    const heads = new THREE.InstancedMesh(keep(new THREE.SphereGeometry(0.22, 10, 8)), keep(new THREE.MeshBasicMaterial({color: new THREE.Color('#ffd9b8').multiplyScalar(x.night ? 3.2 : 1), toneMapped: false})), Math.max(1, lamps.length))
+    const heads = new THREE.InstancedMesh(keep(new THREE.SphereGeometry(0.22, 10, 8)), keep(new THREE.MeshBasicMaterial({color: new THREE.Color(pilot ? '#e2e8f4' : '#ffd9b8').multiplyScalar(x.night ? (pilot ? 1.35 : 3.2) : 1), toneMapped: false})), Math.max(1, lamps.length))
     const m4 = new THREE.Matrix4()
     lamps.forEach((l, i) => { poles.setMatrixAt(i, m4.makeTranslation(l.x, 3.25, l.z)); heads.setMatrixAt(i, m4.makeTranslation(l.x, 6.55, l.z)) })
     poles.count = heads.count = lamps.length; poles.computeBoundingSphere(); heads.computeBoundingSphere(); G.add(poles, heads)
   }
 
+  // Depth-tested light sprites share one draw, including on phones. No second scene render.
+  let setEvening: DistrictDress['setEvening']
+  if(pilot && x.glowTex && lamps.length){
+    const geometry=keep(new THREE.BufferGeometry())
+    geometry.setAttribute('position',new THREE.Float32BufferAttribute(lamps.flatMap(l=>[l.x,6.55,l.z]),3))
+    const material=keep(new THREE.PointsMaterial({map:x.glowTex,size:2.8,color:(x.year??1995)<2000?'#ffd3a0':'#e2ecff',
+      transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}))
+    const halos=new THREE.Points(geometry,material)
+    halos.name='district-lamp-halos';halos.userData.noMirror=true;G.add(halos)
+    setEvening=lit=>{
+      material.opacity=.42*THREE.MathUtils.smoothstep(lit,.22,.93)
+      halos.visible=material.opacity>.005
+    }
+    setEvening(x.night?1:0)
+  }
+  if (pilot) streetPlates(x, G, d, labels, shopLabels)
   dressMarkings(x, G, d)
   x.cityTex = tex
+  const profile=slopes[d.club]
+  if (profile) dressRelief(x,G,profile)
   dressSkyline(x, G, d)
-  dressCharacter(x, G, d)
+  dressCharacter(x, G, d, lamps)
+  if (x.seats) dressSeats(x, G, x.seats)
   const bus = dressBus(x, G, d)
   dressKerbs(x, G, d)
   const smiles = dressSmiles(x, G, d)
-  return {group: G, lamps, update: (t, ride) => { bus?.(t, ride ?? null); townUpdate?.({x: 0, z: 0}, t, 1 / 60); smiles(t) }, dispose() { x.scene.remove(G) }}
+  // the ground on a matchday: stalls, police, ticket windows, the balconies' flags (groundDay.ts); hidden on other days
+  const matchdayG = groundDay({d, lite: x.lite, night: x.night, rnd: x.rnd, keep: x.keep, banned: x.banned, lay: (g, geo, m, list, sh, nm) => batch(g, x.keep, geo, m, list, sh, nm), along: every})
+  if (matchdayG) G.add(matchdayG)
+  addSolids(simDistrict, [...SOLIDS, ...lamps.map(l => ({x: l.x, z: l.z, r: 0.1 + BODY_R}))]); SOLIDS = null; DISTRICT = null
+  // the real street scans, a moment after the street opens (never waited for)
+  const scans = dressScans({group: G, district: d, year: x.year, onSolid: list => addSolids(simDistrict, list.map(t => ({...t, r: t.r + BODY_R})))})
+  return {group: G, lamps, setEvening, matchday: (on: boolean) => { if (matchdayG && matchdayG.visible !== on) matchdayG.visible = on }, update: (t, ride) => { for (const m of seas) { const u = (m.material as THREE.Material).userData.time as {value: number} | undefined; if (u) u.value = t } bus?.(t, ride ?? null); townUpdate?.({x: 0, z: 0}, t, 1 / 60); smiles(t) }, dispose() { scans.dispose(); x.scene.remove(G) }}
 }
 
 
@@ -285,12 +443,44 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
 
 const M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), E3 = new THREE.Euler(), P3 = new THREE.Vector3(), S3 = new THREE.Vector3()
 type Put = {x: number; y: number; z: number; ry?: number; rx?: number; rz?: number; sx?: number; sy?: number; sz?: number}
-function batch(G: THREE.Group, keep: DistrictCtx['keep'], g: THREE.BufferGeometry, m: THREE.Material, list: Put[], shadow = false, name = '') {
-  if (!list.length) return
-  keep(g)
-  const cells = new Map<string, Put[]>()
+/** the batches a body cannot walk through (the rest stand above his head, lie flat, or are gates and barriers he passes) */
+const SOLID = new Set(['district-palm', 'district-globe-lamp', 'district-sea-wall', 'district-bench', 'district-tree', 'district-ground-pillars',
+  'district-ground-pillar-feet', 'district-ground-masts', 'district-kiosk', 'district-poster-pillar', 'district-trolley-poles', 'district-bicycles',
+  'district-rental-scooters', 'district-promenade-totem', 'district-crates', 'district-parked', 'district-bin', 'district-scooter'])
+/** half a body's width: added to every solid so that a shoulder, not the centre of him, meets it */
+const BODY_R = 0.26
+let SOLIDS: {x: number; z: number; r: number}[] | null = null
+/** single-part street things that never stand on the asphalt (checked against the district being dressed) */
+const KERBSIDE = new Set(['district-bin', 'district-bench', 'district-poster-pillar', 'district-promenade-totem'])
+let DISTRICT: District | null = null
+const BB = new THREE.Box3()
+/** an instance's footprint as a row of circles along its longer side (a bench, a parked car, a wall to sit on) */
+function solidsOf(g: THREE.BufferGeometry, list: Put[]) {
+  if (!SOLIDS) return
+  if (!g.boundingBox) g.computeBoundingBox()
+  BB.copy(g.boundingBox!)
   for (const p of list) {
-    const key = Math.floor(p.x / 96) + ':' + Math.floor(p.z / 96)
+    const sx = p.sx ?? 1, sy = p.sy ?? 1, sz = p.sz ?? 1
+    if (p.y + BB.min.y * sy > 1.1 || p.y + BB.max.y * sy < 0.25) continue
+    const hx = (BB.max.x - BB.min.x) / 2 * sx, hz = (BB.max.z - BB.min.z) / 2 * sz
+    const cx = (BB.max.x + BB.min.x) / 2 * sx, cz = (BB.max.z + BB.min.z) / 2 * sz, ry = p.ry ?? 0, c = Math.cos(ry), s = Math.sin(ry)
+    const along = hx >= hz ? 'x' : 'z', long = Math.max(hx, hz), r = Math.min(hx, hz), n = Math.max(1, Math.ceil((long - r) / Math.max(0.2, r)) + 1)
+    for (let k = 0; k < n; k++) {
+      const u = n === 1 ? 0 : -(long - r) + 2 * (long - r) * k / (n - 1), lx = cx + (along === 'x' ? u : 0), lz = cz + (along === 'z' ? u : 0)
+      SOLIDS.push({x: p.x + lx * c + lz * s, z: p.z - lx * s + lz * c, r: r + BODY_R})
+    }
+  }
+}
+function batch(G: THREE.Group, keep: DistrictCtx['keep'], g: THREE.BufferGeometry, m: THREE.Material, list: Put[], shadow = false, name = ''): THREE.InstancedMesh[] {
+  const made: THREE.InstancedMesh[] = []
+  if (!list.length) return made
+  keep(g)
+  if (KERBSIDE.has(name) && DISTRICT) { const d = DISTRICT; list = list.filter(p => !roadAt(d, p.x, p.z, 0.15)); if (!list.length) return made }
+  if (SOLID.has(name)) solidsOf(g, list)
+  const cells = new Map<string, Put[]>()
+  const span = name==='district-zebra' || name==='district-road-dashes' ? 144 : 96
+  for (const p of list) {
+    const key = Math.floor(p.x / span) + ':' + Math.floor(p.z / span)
     const cell = cells.get(key)
     if (cell) cell.push(p); else cells.set(key, [p])
   }
@@ -298,8 +488,15 @@ function batch(G: THREE.Group, keep: DistrictCtx['keep'], g: THREE.BufferGeometr
     const im = keep(new THREE.InstancedMesh(g, m, cell.length))
     cell.forEach((p, i) => { Q.setFromEuler(E3.set(p.rx ?? 0, p.ry ?? 0, p.rz ?? 0, 'YXZ')); im.setMatrixAt(i, M4.compose(P3.set(p.x, p.y, p.z), Q, S3.set(p.sx ?? 1, p.sy ?? 1, p.sz ?? 1))) })
     im.computeBoundingSphere()
-    im.castShadow = shadow; im.receiveShadow = true; im.frustumCulled = true; im.name = name; G.add(im)
+    im.castShadow = shadow; im.receiveShadow = true; im.frustumCulled = true; im.name = name; G.add(im); made.push(im)
   }
+  return made
+}
+/** the real piece (CC0, props.ts) over the nearest `cap` of a batch's boxes: the boxes stand until it arrives, and the
+ *  rest of the street keeps its boxes (a piece costs its triangles per instance; the near ones are the ones seen) */
+function realPieces(G: THREE.Group, keep: DistrictCtx['keep'], id: PropId, boxes: THREE.InstancedMesh[], list: Put[], name: string, o: {tint?: string; tintK?: number; shadow?: boolean} = {}) {
+  if (!list.length) return
+  instanceProp(G, id, list, {name, ...o, ready: () => { for (const b of boxes) b.removeFromParent() }}, keep)
 }
 /** points every `step` metres along a polyline, `off` to the left of travel, with the way it heads */
 function every(p: V[], step: number, off: number, start = step / 2): {x: number; z: number; ry: number; nx: number; nz: number}[] {
@@ -313,15 +510,19 @@ function every(p: V[], step: number, off: number, start = step / 2): {x: number;
   return out
 }
 
-function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District) {
+function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[]) {
   const {keep, rnd, lite} = x
   const std = (c: string, o: THREE.MeshStandardMaterialParameters = {}) => keep(new THREE.MeshStandardMaterial({color: x.banned(c) ? '#8a8f99' : c, roughness: 0.8, ...o}))
   const glow = (c: string, k: number) => keep(new THREE.MeshBasicMaterial({color: new THREE.Color(c).multiplyScalar(k), toneMapped: false}))
   const coast = (d.coast ?? []).flat()
   const seaward = (q: V, n: {nx: number; nz: number}) => { if (!coast.length) return 1; const a = {x: q.x + n.nx * 6, z: q.z + n.nz * 6}, b = {x: q.x - n.nx * 6, z: q.z - n.nz * 6}; const da = Math.min(...coast.map(c => Math.hypot(c.x - a.x, c.z - a.z))), db = Math.min(...coast.map(c => Math.hypot(c.x - b.x, c.z - b.z))); return da < db ? 1 : -1 }
   const palms: Put[] = [], fronds: Put[] = [], globes: Put[] = [], gPoles: Put[] = [], gBars: Put[] = [], ledges: Put[] = [], benches: Put[] = [], steps: Put[] = []
+  const onRoad=carriageway(d.streets)
+  const gateDoor=d.rooms.find(r=>r.id==='ground')?.door
+  const onApproach=(q:V,r:number)=>approach(gateDoor,q,r)
+  const endGate=(d.club==='hapoel-tel-aviv'||d.club==='panathinaikos')?districtGates(d)?.ultras:undefined
   const trunks: Put[] = [], crowns: Put[] = [], white: Put[] = [], orange: Put[] = [], rails: Put[] = [], greenPoles: Put[] = []
-  const palm = (px: number, pz: number, h = 7.5) => { const lean = (rnd() - 0.5) * 0.12; palms.push({x: px, y: h / 2, z: pz, rz: lean, sy: h / 7.5}); for (let k = 0; k < 8; k++) fronds.push({x: px - lean * h, y: h, z: pz, rx: -0.5 + (k % 2) * 0.25, ry: k * Math.PI / 4 + rnd() * 0.3, sy: 0.25}) }
+  const palm = (px0: number, pz0: number, h = 7.5) => { const at = kerbside(d, px0, pz0); if (!at) return; const px = at.x, pz = at.z; const lean = (rnd() - 0.5) * 0.12; palms.push({x: px, y: h / 2, z: pz, rz: lean, sy: h / 7.5}); for (let k = 0; k < 8; k++) fronds.push({x: px - lean * h, y: h, z: pz, rx: -0.5 + (k % 2) * 0.25, ry: k * Math.PI / 4 + rnd() * 0.3, sy: 0.25}) }
   const proms = d.streets.filter(s => s.kind === 'promenade')
   // the promenade's warm stone, over the city's grey slabs
   {
@@ -340,6 +541,7 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District) {
     const half = s.road / 2 + s.walk - 0.7
     for (const sd of [1, -1]) for (const q of every(s.p, 11, sd * half)) {
       // the road beside a laid walk (build.ts: PROMENADE_WIDTH) keeps palms on both kerbs; the walk itself has the sea wall
+      if(onRoad(q) || onApproach(q,1))continue
       const sea = !(s.road > 0 && banded) && seaward(q, q) === sd
       if (sea) {
         // the sea side: the low wall to sit on, a gap with steps down to the sand every so often, the double-globe lamps
@@ -362,17 +564,23 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District) {
     const boul = s.kind === 'boulevard', step = boul ? 9 : 15, off = s.road / 2 + 0.9
     const surveyed = !!d.trees?.length && x.town === 'tlv'
     for (const sd of surveyed ? [] : [1, -1]) for (const q of every(s.p, step, sd * off, sd > 0 ? step / 2 : step)) {
-      if (!boul && rnd() < 0.35) continue
+      if ((!boul && rnd() < 0.35) || onApproach(q,2) || onRoad(q)) continue
       if (x.town === 'ath') { white.push({x: q.x, y: 0.5, z: q.z, sx: 1, sy: 1, sz: 1}); orange.push({x: q.x, y: 3, z: q.z, sx: 1.1, sy: 1, sz: 1.1}) }
       else if (x.town === 'tlv' && !boul && rnd() < 0.2) palm(q.x, q.z, 8 + rnd() * 3)
-      else { const k = boul ? 1.2 : 0.85 + rnd() * 0.35; trunks.push({x: q.x, y: 2 * k, z: q.z, sy: 1.25 * k}); crowns.push({x: q.x, y: 5.4 * k, z: q.z, ry: rnd() * 6.28, sx: 2.5 * k, sy: 1.6 * k, sz: 2.5 * k}) }
-      if (boul && x.town === 'tlv') greenPoles.push({x: q.x - q.nx * sd * 0.6, y: 3.2, z: q.z - q.nz * sd * 0.6})
+      else if (!roadAt(d, q.x, q.z)) { const k = boul ? 1.2 : 0.85 + rnd() * 0.35; trunks.push({x: q.x, y: 2 * k, z: q.z, sy: 1.25 * k}); crowns.push({x: q.x, y: 5.4 * k, z: q.z, ry: rnd() * 6.28, sx: 2.5 * k, sy: 1.6 * k, sz: 2.5 * k}) }
+      if (boul && x.town === 'tlv' && !roadAt(d, q.x - q.nx * sd * 0.6, q.z - q.nz * sd * 0.6)) greenPoles.push({x: q.x - q.nx * sd * 0.6, y: 3.2, z: q.z - q.nz * sd * 0.6})
     }
     // Jaffa's Jerusalem Boulevard: the tram's rails down the middle of each roadway (the Red Line runs there from 2023)
     if (boul && /jerusalem|ירושלים/i.test(s.name ?? '') && (x.year ?? 0) >= 2023) for (const o of [-0.72, 0.72]) for (const q of every(s.p, 4, o, 2)) rails.push({x: q.x, y: 0.045, z: q.z, ry: q.ry, sx: 0.08, sy: 0.02, sz: 4.05})
   }
   // the surveyed crowns where they stand (Tel Aviv-Yafo canopy 2024): ficus on the streets, a palm now and then
-  if (d.trees?.length && x.town === 'tlv') for (const t of d.trees) {
+  if (d.trees?.length && x.town === 'tlv') for (const t0 of d.trees) {
+    // a surveyed crown whose trunk falls on the drawn asphalt (the survey's point against the street's simplified line):
+    // moved to the kerb beside it, or left out; never on the walk to the gate
+    const at = kerbside(d, t0.x, t0.z); if (!at) continue
+    const t = {...t0, x: at.x, z: at.z}
+    if (onApproach(t, t.r)) continue
+    if (endGate && Math.hypot(t.x - endGate.x, t.z - endGate.z) < 11 + t.r) continue // the ultras' gate is seen from the street
     const u = Math.abs(Math.sin(t.x * 12.99 + t.z * 78.23)) % 1
     if (t.r < 2.4 && u < 0.3) { palm(t.x, t.z, 8 + u * 10); continue }
     const k = Math.max(0.7, Math.min(1.7, t.r / 3.2)); trunks.push({x: t.x, y: 2 * k, z: t.z, sy: 1.25 * k}); crowns.push({x: t.x, y: 5.2 * k, z: t.z, ry: u * 6.28, sx: t.r * 0.85, sy: t.r * 0.6, sz: t.r * 0.85})
@@ -385,6 +593,29 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District) {
   batch(G, keep, new THREE.SphereGeometry(0.26, 12, 10), glow('#fff1dc', x.night ? 2.6 : 1.05), globes)
   batch(G, keep, box.clone(), std('#d9cbb3', {roughness: 0.9}), ledges, false, 'district-sea-wall')
   batch(G, keep, box.clone(), std('#cbb99c', {roughness: 0.9}), steps)
+  // Keep the walking line free. These kerb seats are set dressing, not surveyed furniture.
+  if (d.club==='hapoel-tel-aviv') {
+    for (const s of d.streets) {
+      if (!/jerusalem|ירושלים/i.test(s.name ?? '') || s.road<=0 || s.walk<1.8) continue
+      for (const side of [-1,1]) for (const q of every(s.p,38,side*(s.road/2+.63),side>0?14:23)) {
+        const close = (p: V, r:number) => (p.x-q.x)**2+(p.z-q.z)**2 < r*r
+        if (d.rooms.some(r=>close(r.door,6)) || d.signals.some(p=>close(p,6)) ||
+            benches.some(p=>close(p,12)) || lamps.some(p=>close(p,1.45)) ||
+            (d.trees??[]).some(p=>close(p,1.5)) ||
+            x.lots.some(r=>q.x>r.x0-1 && q.x<r.x1+1 && q.z>r.z0-1 && q.z<r.z1+1) ||
+            d.streets.some(t=>t!==s && t.road>0 && segDist(t.p,q)<t.road/2+1.1)) continue
+        benches.push({x:q.x,y:.45,z:q.z,ry:q.ry})
+      }
+    }
+  }
+  // Existing promenade seats had no supports. Reuse the same box and material.
+  if (d.club==='hapoel-tel-aviv' || d.club==='panathinaikos') {
+    const seats=benches.length
+    for(let i=0;i<seats;i++) {
+      const p=benches[i]!, ry=p.ry??0
+      for(const offset of [-.65,.65]) benches.push({x:p.x+Math.sin(ry)*offset,y:.195,z:p.z+Math.cos(ry)*offset,ry,sx:.78,sy:3.25,sz:.065})
+    }
+  }
   batch(G, keep, box.clone().scale(0.55, 0.12, 1.9), std('#7a5a3e'), benches, false, 'district-bench')
   batch(G, keep, box.clone(), std('#e9e4d8'), huts, !lite, 'district-lifeguard')
   batch(G, keep, box.clone(), std('#8a6a4a'), legs)
@@ -398,79 +629,212 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District) {
   batch(G, keep, box.clone(), std('#4b4d52', {metalness: 0.7, roughness: 0.35}), rails, false, 'district-tram')
   batch(G, keep, new THREE.CylinderGeometry(0.06, 0.09, 6.4, 8), std('#2f5a3c'), greenPoles)
 
+  // Common podium and unequal towers. Orientation and bay widths are estimates.
+  for(const mark of d.marks??[]) if(mark.id==='athens-tower' && d.club==='panathinaikos' && (x.year??1995)>=1971){
+    const base=mark.at, angle=.72
+    const glass:Put[]=[], frame:Put[]=[]
+    const at=(u:number,v:number)=>({x:base.x+u*Math.cos(angle)+v*Math.sin(angle),z:base.z-u*Math.sin(angle)+v*Math.cos(angle),ry:angle})
+    for(const y of [4,7.5,11])frame.push({...at(10,0),y,sx:50,sy:.58,sz:21})
+    for(const side of [-1,1])for(let i=-1;i<=5;i++)frame.push({...at(i*5,side*8.6),y:5.5,sx:.68,sy:11,sz:.68})
+    for(const [u,h,w,depth,floors] of [[0,mark.height??103,20,16,25],[24,65,13,14,15]] as const){
+      const body=h-11,mid=11+body*.5
+      glass.push({...at(u,0),y:mid,sx:w,sy:body-.5,sz:depth})
+      for(let i=1;i<=floors;i++)frame.push({...at(u,0),y:11+body*i/floors-.25,sx:w+.32,sy:.5,sz:depth+.32})
+      for(const side of [-1,1])for(let j=-4;j<=4;j++)frame.push({...at(u+w*j/8,side*depth/2),y:mid,sx:.2,sy:body,sz:.41})
+    }
+    batch(G,keep,box.clone(),std('#435865',{metalness:.37,roughness:.31}),glass,!lite,'athens-tower-glass')
+    batch(G,keep,box.clone(),std('#d9d8cd'),frame,false,'athens-tower-frame')
+  }
   /* the landmarks standing in the walk: Jaffa's clock tower */
   for (const m of d.marks ?? []) if (m.glyph === 'clock') {
     const stone = std('#d8c6a2', {roughness: 0.9}), T = new THREE.Group(); T.position.set(m.at.x, 0, m.at.z); T.name = 'district-' + m.id
     const add = (g: THREE.BufferGeometry, mat: THREE.Material, y: number, s = 1) => { const o = new THREE.Mesh(keep(g), mat); o.position.y = y; o.scale.setScalar(s); o.castShadow = !lite; o.receiveShadow = true; T.add(o); return o }
     add(new THREE.BoxGeometry(5.2, 6, 5.2), stone, 3); add(new THREE.BoxGeometry(4.2, 10, 4.2), stone, 11); add(new THREE.BoxGeometry(3.6, 5, 3.6), stone, 18.5)
     add(new THREE.BoxGeometry(4.6, 0.5, 4.6), stone, 16); add(new THREE.ConeGeometry(2.4, 3.2, 4).rotateY(Math.PI / 4), std('#b9a888'), 22.6)
-    for (let k = 0; k < 4; k++) { const f = add(new THREE.CircleGeometry(1.1, 24), glow('#f6f0e2', x.night ? 1.6 : 0.9), 18.8); f.rotation.y = k * Math.PI / 2; f.position.x = Math.sin(k * Math.PI / 2) * 1.81; f.position.z = Math.cos(k * Math.PI / 2) * 1.81 }
+    const dial=canvas(256,256,g=>{
+      g.translate(128,128);g.fillStyle='#efe6cc';g.fillRect(-128,-128,256,256)
+      g.strokeStyle='#352e28';g.lineWidth=8;g.beginPath();g.arc(0,0,121,0,Math.PI*2);g.stroke()
+      for(let j=0;j<60;j++){
+        g.fillStyle='#342d27';g.fillRect(-1.5,-113,3,j%5===0?17:6);g.rotate(Math.PI/30)
+      }
+      for(const [ang,len] of [[-1.04,65],[1.05,87]] as const){
+        g.save();g.rotate(ang);g.fillRect(-4,-len,8,len+10);g.restore()
+      }
+    },keep)
+    const dialMat=keep(new THREE.MeshBasicMaterial({map:dial,toneMapped:false}))
+    add(new THREE.BoxGeometry(4.15,.22,4.15),stone,20.94)
+    add(new THREE.BoxGeometry(4.7,.32,4.7),stone,6.12)
+    add(new THREE.CylinderGeometry(.025,.11,.86,8),std('#61584c'),24.62)
+    for (let k = 0; k < 4; k++) { const f = add(new THREE.CircleGeometry(1.1, 32), dialMat, 18.8); f.rotation.y = k * Math.PI / 2; f.position.x = Math.sin(k * Math.PI / 2) * 1.81; f.position.z = Math.cos(k * Math.PI / 2) * 1.81 }
     G.add(T)
   }
 
   /* the ground from outside, by its era (Bloomfield: the old undercroft and red barriers; the white face from 2019) */
   const gs = d.groundShape
   if (gs && gs.length > 3) {
-    const ring = gs[0]!.x === gs[gs.length - 1]!.x && gs[0]!.z === gs[gs.length - 1]!.z ? gs.slice(0, -1) : gs
+    const pilot = d.club==='hapoel-tel-aviv' || d.club==='panathinaikos'
+    const door = pilot ? d.rooms.find(r=>r.id==='ground')?.door : undefined
+    // the ultras' own gate behind a goal, where it is on the street (rule life-stand-gates): the playable door above is the
+    // family gate on the touchline; this one is cut into the end, and the pillars and barriers stand clear of it as well
+    const ultras = pilot ? districtGates(d)?.ultras : undefined
+    const atEntrance = (q: V, dr: V | undefined, r: number) => atDoorGap(q, dr, r) || (!!ultras && Math.hypot(q.x - ultras.x, q.z - ultras.z) < 6 + r)
+    const envelope = new THREE.Group()
+    envelope.name='district-stadium-exterior'
+    G.add(envelope)
+    const mapped = gs[0]!.x === gs[gs.length - 1]!.x && gs[0]!.z === gs[gs.length - 1]!.z ? gs.slice(0, -1) : gs
+    const ring = d.club==='panathinaikos' ? leoforos(mapped,d.streets) : mapped
     const ccw = areaOf(ring) > 0, closed = [...ring, ring[0]!]
     const out = (_q: {nx: number; nz: number}) => (ccw ? -1 : 1)
     const newFace = d.club === 'hapoel-tel-aviv' && (x.year ?? 0) >= 2019
+    if(door){
+      // Flank the playable gate only. Keep the centre clear and the sign band above 7 m.
+      const fittings:Put[]=[],concrete:Put[]=[],lit:Put[]=[]
+      const z=door.z-4, ath=d.club==='panathinaikos'
+      for(const side of [-1,1]){
+        for(let bay=0;bay<3;bay++){
+          const x=door.x+side*(7.5+bay*6)
+          concrete.push({x,y:3.74,z:z+1.5,sx:5.98,sy:.23,sz:ath?1.75:2.55},
+            {x:x+side*2.85,y:1.83,z:z+1.25,sx:.32,sy:3.66,sz:.55})
+          fittings.push({x,y:3.48,z:z+(ath?2.36:2.76),sx:5.98,sy:.37,sz:.12},
+            {x,y:.28,z:z+1.04,sx:5.85,sy:.56,sz:.15})
+          lit.push({x,y:3.59,z:z+1.68,sx:2.1,sy:.065,sz:.22})
+          if(!lite)for(let k=-5;k<=5;k++)fittings.push({x:x+k*.45,y:1.93,z:z+1.07,sx:.048,sy:2.8,sz:.085})
+        }
+      }
+      batch(envelope,keep,box.clone(),std(ath?'#20533d':newFace?'#8a8e90':'#92352d'),fittings,false,'district-gate-metalwork')
+      batch(envelope,keep,box.clone(),std(newFace?'#ededea':'#b8b5aa'),concrete,!lite,'district-gate-canopies')
+      batch(envelope,keep,box.clone(),glow('#f7ead5',x.night?1.65:.72),lit,false,'district-gate-strips')
+    }
+    if(ultras){
+      // built in the gate's own frame (local +z walks in) and turned to the end it stands at: two piers, the lintel with
+      // its lit band, a canopy over the turnstiles, the bars of four turnstiles, the end's railings either side
+      const gate=new THREE.Group(); gate.name='district-ultras-gate'; gate.position.set(ultras.x,0,ultras.z); gate.rotation.y=ultras.ry
+      const ath=d.club==='panathinaikos', iron:Put[]=[], stone:Put[]=[], lit:Put[]=[]
+      for(const side of [-1,1]){
+        stone.push({x:side*3.8,y:3.1,z:2.6,sx:1.1,sy:6.2,sz:1.3})
+        for(let k=0;k<4;k++)iron.push({x:side*(5.2+k*1.6),y:.6,z:1.2,sx:.05,sy:1.2,sz:.05},{x:side*(5.2+k*1.6),y:1.15,z:1.2,sx:1.6,sy:.05,sz:.05})
+      }
+      stone.push({x:0,y:6.4,z:2.6,sx:8.8,sy:1.2,sz:1.4},{x:0,y:4.2,z:1.4,sx:7,sy:.18,sz:2.6})
+      lit.push({x:0,y:6.4,z:1.88,sx:6.2,sy:.34,sz:.05},{x:0,y:4.08,z:1,sx:5,sy:.05,sz:.34})
+      for(let t=-1.5;t<=1.5;t+=1){ iron.push({x:t*1.5,y:.55,z:2.9,sx:.08,sy:1.1,sz:.08}); for(const a of [0,1,2])iron.push({x:t*1.5+.32,y:.62+a*.18,z:2.9,sx:.62,sy:.04,sz:.04,ry:a*.5}) }
+      batch(gate,keep,box.clone(),std(newFace?'#ededea':'#b8b5aa',{map:x.cityTex?.('concrete',1,1)??null}),stone,!lite,'district-ultras-gate-stone')
+      batch(gate,keep,box.clone(),std(ath?'#20533d':newFace?'#8a8e90':'#92352d',{metalness:.35,roughness:.5}),iron,false,'district-ultras-gate-iron')
+      batch(gate,keep,box.clone(),glow('#f7ead5',x.night?1.65:.72),lit,false,'district-ultras-gate-strips')
+      envelope.add(gate)
+    }
+    const facade = (pos:number[],uv:number[],idx:number[],bottom:number,height:number,tile:number)=>{
+      for(const {a,b,bottom:y,u,length} of frontage(closed,door,bottom)){
+        const k=pos.length/3, l=u/tile, r=(u+length)/tile, v=(y-bottom)/tile, h=(height-bottom)/tile
+        pos.push(a.x,y,a.z,b.x,y,b.z,b.x,height,b.z,a.x,height,a.z)
+        uv.push(l,v,r,v,r,h,l,h)
+        idx.push(k,k+1,k+2,k,k+2,k+3)
+      }
+    }
     if (newFace) {
       // the white skin pierced with light, on its pillars, the truss over the roof
       const pos: number[] = [], uv: number[] = [], idx: number[] = []
-      let run = 0
-      for (let i = 0; i + 1 < closed.length; i++) { const a = closed[i]!, b = closed[i + 1]!, L = Math.hypot(b.x - a.x, b.z - a.z), k = pos.length / 3; pos.push(a.x, 4, a.z, b.x, 4, b.z, b.x, 19, b.z, a.x, 19, a.z); uv.push(run / 6, 0, (run + L) / 6, 0, (run + L) / 6, 2.5, run / 6, 2.5); idx.push(k, k + 2, k + 1, k, k + 3, k + 2); run += L }
-      const skin = new THREE.Mesh(keep(geo(pos, uv, idx)), keep(new THREE.MeshStandardMaterial({color: '#f1efea', roughness: 0.6, side: THREE.DoubleSide, emissive: new THREE.Color('#fff4e0'), emissiveIntensity: x.night ? 0.35 : 0})))
-      skin.name = 'district-ground-skin'; skin.castShadow = !lite; G.add(skin)
-      const cols: Put[] = []; for (const q of every(closed, 7, 0)) cols.push({x: q.x, y: 2, z: q.z, sx: 0.5, sy: 4, sz: 0.5}); batch(G, keep, box.clone(), std('#e9e6df'), cols)
+      facade(pos,uv,idx,4,19,6)
+      // Repeat a single punched panel around the continuous mapped perimeter.
+      const screen=canvas(128,128,g=>{
+        g.fillStyle='#f6f5f0'; g.fillRect(0,0,128,128)
+        g.fillStyle='#cacbc8'; g.fillRect(0,0,2,128); g.fillRect(0,0,128,1)
+        for(let row=0;row<16;row++)for(let col=0;col<16;col++){
+          g.fillStyle=row%4===0?'#aaaead':'#bdc1c1'
+          g.beginPath();g.arc(3+8*col+2*(row%2),4+8*row,1.35,0,Math.PI*2);g.fill()
+        }
+      },keep)
+      screen.wrapS=screen.wrapT=THREE.RepeatWrapping
+      const skin = new THREE.Mesh(keep(geo(pos, uv, idx)), keep(new THREE.MeshStandardMaterial({map:screen, color: '#f1efea', roughness: 0.6, side: THREE.DoubleSide, emissive: new THREE.Color('#fff4e0'), emissiveIntensity: x.night ? 0.35 : 0})))
+      skin.name = 'district-ground-skin'; skin.castShadow = !lite; envelope.add(skin)
+      const ribs: Put[]=[]
+      for(const q of every(closed,7,0)){
+        const o=out(q)
+        ribs.push({x:q.x+q.nx*o*.08,z:q.z+q.nz*o*.08,y:12.25,ry:q.ry,sx:.24,sy:13.5,sz:.12})
+      }
+      batch(envelope,keep,box.clone(),std('#d9dbda',{roughness:.48}),ribs,false,'district-ground-ribs')
+      const cols: Put[] = []; for (const q of every(closed, 7, 0)) if (!atEntrance(q,door,.5)) cols.push({x: q.x, y: 2, z: q.z, sx: 0.5, sy: 4, sz: 0.5}); batch(envelope, keep, box.clone(), std('#e9e6df'), cols)
     } else {
       // the raking pillars of the stand over the pavement, the underside of the terrace, the red crowd barriers
       const pil: Put[] = [], bar: Put[] = []
       for (const q of every(closed, 6.5, 0)) {
-        const o = out(q), lean = 0.32
+        if (atEntrance(q,door,3)) continue
+        const o = out(q), lean = d.club==='panathinaikos' ? .13 : .32
         pil.push({x: q.x + q.nx * o * 2.2, y: 5.2, z: q.z + q.nz * o * 2.2, ry: q.ry, rz: lean * o, sx: 0.9, sy: 10.6, sz: 0.9})
         // the crowd barriers: tube frames, a top and a foot rail with uprights (panoBloomWalk2)
+        if (d.club==='panathinaikos') continue // no Bloomfield crowd pens on Alexandras
         const bx = q.x + q.nx * o * 5.2, bz = q.z + q.nz * o * 5.2
+        if (atEntrance({x:bx,z:bz},door,3.2)) continue
         for (const y of [1.08, 0.22]) bar.push({x: bx, y, z: bz, ry: q.ry, sx: 0.05, sy: 0.05, sz: 6})
         for (let k = -6; k <= 6; k++) bar.push({x: bx + Math.sin(q.ry) * k * 0.48, y: 0.6, z: bz + Math.cos(q.ry) * k * 0.48, ry: q.ry, sx: 0.035, sy: k % 6 === 0 ? 1.2 : 0.86, sz: 0.035})
       }
-      batch(G, keep, box.clone(), std('#d2d0cb', {roughness: 0.95, map: x.cityTex?.(x.town === 'tlv' ? 'worker:panoBloomGate--tile' : 'concrete', 2, 1) ?? null}), pil, !lite, 'district-ground-pillars')
+      batch(envelope, keep, box.clone(), std('#d2d0cb', {roughness: 0.95, map: x.cityTex?.(x.town === 'tlv' ? 'worker:panoBloomGate--tile' : 'concrete', 2, 1) ?? null}), pil, !lite, 'district-ground-pillars')
       // THE WORKER's walk under the stand (panoBloomWalk2, undercroft): each pillar's foot painted darker to head height
-      batch(G, keep, box.clone(), std('#6f7072', {roughness: 0.9}), pil.map(p => ({...p, y: 0.95, rz: 0, sx: 1.02, sy: 1.9, sz: 1.02, x: p.x - Math.sin(p.rz ?? 0) * 0 })), false, 'district-ground-pillar-feet')
+      batch(envelope, keep, box.clone(), std('#6f7072', {roughness: 0.9}), pil.map(p => ({...p, y: 0.95, rz: 0, sx: 1.02, sy: 1.9, sz: 1.02, x: p.x - Math.sin(p.rz ?? 0) * 0 })), false, 'district-ground-pillar-feet')
       // Leoforos: the stands' backs on Alexandras are a street wall of their own, the club's green steel gates and the shops
       // let into the stand under it, a green rail along the terrace's top (Leoforos_Alexandras_Stadium)
       if (d.club === 'panathinaikos') {
-        const wp: number[] = [], wu: number[] = [], wi: number[] = []; let run = 0
-        for (let i = 0; i + 1 < closed.length; i++) { const a = closed[i]!, b = closed[i + 1]!, L = Math.hypot(b.x - a.x, b.z - a.z), k = wp.length / 3; wp.push(a.x, 0, a.z, b.x, 0, b.z, b.x, 11, b.z, a.x, 11, a.z); wu.push(run / 4, 0, (run + L) / 4, 0, (run + L) / 4, 11 / 4, run / 4, 11 / 4); wi.push(k, k + 1, k + 2, k, k + 2, k + 3); run += L }
+        const wp: number[] = [], wu: number[] = [], wi: number[] = []
+        facade(wp,wu,wi,0,11,4)
         const wall = new THREE.Mesh(keep(geo(wp, wu, wi)), keep(new THREE.MeshStandardMaterial({color: '#e2ddd2', map: x.cityTex?.('concrete', 1, 1) ?? null, roughness: 0.95, side: THREE.DoubleSide})))
-        wall.name = 'district-ground-wall'; wall.receiveShadow = true; G.add(wall)
+        wall.name = 'district-ground-wall'; wall.receiveShadow = true; envelope.add(wall)
+        // Projecting shelter and exposed concrete outriggers on the two long elevations.
+        const beams:Put[]=[],edges:Put[]=[]
+        for(let i=1;i<closed.length;i++){
+          const a=closed[i-1]!,b=closed[i]!,len=Math.hypot(b.x-a.x,b.z-a.z)
+          if(len<65)continue
+          const ry=Math.atan2(b.x-a.x,b.z-a.z),sign=ccw?-1:1
+          const at=(u:number,t:number)=>({x:a.x+(b.x-a.x)*t+Math.cos(ry)*u*sign,z:a.z+(b.z-a.z)*t-Math.sin(ry)*u*sign,ry})
+          const span=Math.min(75,len*.72)
+          beams.push({...at(-5,.5),y:14.5,sx:12,sy:.26,sz:span,rz:-sign*.11})
+          edges.push({...at(1,.5),y:13.88,sx:.22,sy:.7,sz:span})
+          for(let k=-5;k<=5;k++){
+            const t=.5+k*span/(10*len)
+            beams.push({...at(.5,t),y:12.32,sx:.23,sy:3.3,sz:.26},
+              {...at(-4.9,t),y:14.1,sx:11.5,sy:.36,sz:.18,rz:-sign*.11})
+          }
+        }
+        batch(envelope,keep,box.clone(),std('#c9c7bc'),beams,!lite,'leoforos-roof')
+        batch(envelope,keep,box.clone(),std('#28553c'),edges,false,'leoforos-fascia')
         const gates: Put[] = [], shut: Put[] = [], rail: Put[] = []; let n = 0
-        for (const q of every(closed, 7.5, 0)) { const o = out(q), at = {x: q.x + q.nx * o * 0.1, z: q.z + q.nz * o * 0.1}; (n++ % 3 ? shut : gates).push({x: at.x, y: n % 3 ? 1.4 : 1.7, z: at.z, ry: q.ry, sx: 0.12, sy: n % 3 ? 2.8 : 3.4, sz: n % 3 ? 4.2 : 3}) }
-        for (const q of every(closed, 2, 0)) { const o = out(q); rail.push({x: q.x + q.nx * o * 0.15, y: 11.5, z: q.z + q.nz * o * 0.15, ry: q.ry, sx: 0.06, sy: 1, sz: 2.05}) }
-        batch(G, keep, box.clone(), std('#1f6a3c', {metalness: 0.35, roughness: 0.5}), gates, false, 'district-ground-gates')
-        batch(G, keep, box.clone(), std('#9a9da2', {metalness: 0.4, roughness: 0.6, map: x.cityTex?.('shutter', 1.5, 1) ?? null}), shut, false, 'district-ground-shops')
-        batch(G, keep, box.clone(), std('#2a7a48', {metalness: 0.3, roughness: 0.5}), rail, false, 'district-ground-rail')
+        for (const q of every(closed, 7.5, 0)) {
+          const gate = n++ % 3 === 0, o = out(q)
+          if(atEntrance(q,door,2.4))continue
+          const bay = {x:q.x+q.nx*o*.1,z:q.z+q.nz*o*.1,ry:q.ry}
+          if(!gate) shut.push({...bay,y:1.4,sx:.12,sy:2.8,sz:4.2})
+          else {
+            gates.push({...bay,y:1.7,sx:.12,sy:3.4,sz:3})
+            if(!lite)for(let k=-4;k<=4;k++) rail.push({...bay,x:bay.x+q.nx*o*.09+Math.sin(q.ry)*k*.32,
+              z:bay.z+q.nz*o*.09+Math.cos(q.ry)*k*.32,y:1.65,sx:.08,sy:3.3,sz:.045})
+          }
+        }
+        for(const q of every(closed,2,0)){
+          const o=out(q), bay={x:q.x+q.nx*o*.15,z:q.z+q.nz*o*.15,ry:q.ry}
+          rail.push({...bay,y:11.5,sx:.07,sy:1,sz:.07},{...bay,y:12,sx:.08,sy:.08,sz:2.05})
+        }
+        batch(envelope, keep, box.clone(), std('#1f6a3c', {metalness: 0.35, roughness: 0.5}), gates, false, 'district-ground-gates')
+        batch(envelope, keep, box.clone(), std('#9a9da2', {metalness: 0.4, roughness: 0.6, map: x.cityTex?.('shutter', 1.5, 1) ?? null}), shut, false, 'district-ground-shops')
+        batch(envelope, keep, box.clone(), std('#2a7a48', {metalness: 0.3, roughness: 0.5}), rail, false, 'district-ground-rail')
       }
       // the stand's own wall behind the pillars: worn stone, red steel doors, the blue-and-white kerb at the road (bloomOldGates;
       // Bloomfield's alone: THE WORKER's plates are Tel Aviv's)
       if (d.club === 'hapoel-tel-aviv') {
-        const wp: number[] = [], wu: number[] = [], wi: number[] = []; let run = 0
-        for (let i = 0; i + 1 < closed.length; i++) { const a = closed[i]!, b = closed[i + 1]!, L = Math.hypot(b.x - a.x, b.z - a.z), k = wp.length / 3; wp.push(a.x, 0, a.z, b.x, 0, b.z, b.x, 10, b.z, a.x, 10, a.z); wu.push(run / 3.2, 0, (run + L) / 3.2, 0, (run + L) / 3.2, 10 / 3.2, run / 3.2, 10 / 3.2); wi.push(k, k + 1, k + 2, k, k + 2, k + 3); run += L }
+        const wp: number[] = [], wu: number[] = [], wi: number[] = []
+        facade(wp,wu,wi,0,10,3.2)
         const wall = new THREE.Mesh(keep(geo(wp, wu, wi)), keep(new THREE.MeshStandardMaterial({color: '#ece8e0', map: x.cityTex?.(x.town === 'tlv' ? 'worker:panoBloomFacade--tile' : 'concrete', 1, 1) ?? null, roughness: 0.95, side: THREE.DoubleSide})))
         if (wall.material.map) wall.material.map.repeat.set(1, 1)
-        wall.name = 'district-ground-wall'; wall.receiveShadow = true; G.add(wall)
+        wall.name = 'district-ground-wall'; wall.receiveShadow = true; envelope.add(wall)
         const doors: Put[] = [], kerb: Put[] = [], kerbB: Put[] = []
-        for (const q of every(closed, 13, 0)) { const o = out(q); doors.push({x: q.x + q.nx * o * 0.08, y: 1.45, z: q.z + q.nz * o * 0.08, ry: q.ry, sx: 0.1, sy: 2.9, sz: 2.2}) }
-        let n = 0; for (const q of every(closed, 1, 0)) { const o = out(q); (n++ % 2 ? kerb : kerbB).push({x: q.x + q.nx * o * 7.2, y: 0.09, z: q.z + q.nz * o * 7.2, ry: q.ry, sx: 0.3, sy: 0.18, sz: 1}) }
-        batch(G, keep, box.clone(), std('#9a2c24', {metalness: 0.3, roughness: 0.55}), doors, false, 'district-ground-doors')
-        batch(G, keep, box.clone(), std('#e8e6e0'), kerb, false, 'district-ground-kerb')
-        batch(G, keep, box.clone(), std('#2d4f8e'), kerbB, false)
+        for (const q of every(closed, 13, 0)) { if(atEntrance(q,door,1.3))continue; const o = out(q); doors.push({x: q.x + q.nx * o * 0.08, y: 1.45, z: q.z + q.nz * o * 0.08, ry: q.ry, sx: 0.1, sy: 2.9, sz: 2.2}) }
+        let n = 0; for (const q of every(closed, 1, 0)) { const o = out(q); if(atEntrance({x:q.x+q.nx*o*7.2,z:q.z+q.nz*o*7.2},door,.6))continue; (n++ % 2 ? kerb : kerbB).push({x: q.x + q.nx * o * 7.2, y: 0.09, z: q.z + q.nz * o * 7.2, ry: q.ry, sx: 0.3, sy: 0.18, sz: 1}) }
+        batch(envelope, keep, box.clone(), std('#9a2c24', {metalness: 0.3, roughness: 0.55}), doors, false, 'district-ground-doors')
+        batch(envelope, keep, box.clone(), std('#e8e6e0'), kerb, false, 'district-ground-kerb')
+        batch(envelope, keep, box.clone(), std('#2d4f8e'), kerbB, false)
         // the roof's blue edge over the stand, seen from the street (bloomOldStand, bloomOldEnd)
         const fp: number[] = [], fu: number[] = [], fi: number[] = []
         for (let i = 0; i + 1 < closed.length; i++) { const a = closed[i]!, b = closed[i + 1]!, L = Math.hypot(b.x - a.x, b.z - a.z); if (L < 1) continue; const nx = (b.z - a.z) / L * out({nx: 0, nz: 0}), nz = -(b.x - a.x) / L * out({nx: 0, nz: 0}), k = fp.length / 3; fp.push(a.x - nx * 7, 19.2, a.z - nz * 7, b.x - nx * 7, 19.2, b.z - nz * 7, b.x - nx * 7, 20.6, b.z - nz * 7, a.x - nx * 7, 20.6, a.z - nz * 7); fu.push(0, 0, 1, 0, 1, 1, 0, 1); fi.push(k, k + 1, k + 2, k, k + 2, k + 3) }
-        const fascia = new THREE.Mesh(keep(geo(fp, fu, fi)), std('#2a4a84', {side: THREE.DoubleSide, roughness: 0.6})); fascia.name = 'district-ground-roof-edge'; G.add(fascia)
+        const fascia = new THREE.Mesh(keep(geo(fp, fu, fi)), std('#2a4a84', {side: THREE.DoubleSide, roughness: 0.6})); fascia.name = 'district-ground-roof-edge'; envelope.add(fascia)
       }
-      batch(G, keep, box.clone(), std('#b0302a', {metalness: 0.3, roughness: 0.5}), bar, false, 'district-ground-barriers')
+      batch(envelope, keep, box.clone(), std('#b0302a', {metalness: 0.3, roughness: 0.5}), bar, false, 'district-ground-barriers')
       // the terrace's underside overhead: one sloping slab a side
       const pos: number[] = [], uv: number[] = [], idx: number[] = []
       for (let i = 0; i + 1 < closed.length; i++) {
@@ -480,14 +844,14 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District) {
         uv.push(0, 0, L / 6, 0, L / 6, 2, 0, 2); idx.push(k, k + 1, k + 2, k, k + 2, k + 3)
       }
       const slab = new THREE.Mesh(keep(geo(pos, uv, idx)), keep(new THREE.MeshStandardMaterial({color: '#a9a397', map: x.cityTex?.('concrete', 4, 6) ?? null, roughness: 0.95, side: THREE.DoubleSide})))
-      slab.name = 'district-ground-underside'; slab.castShadow = !lite; slab.receiveShadow = true; G.add(slab)
+      slab.name = 'district-ground-underside'; slab.castShadow = !lite; slab.receiveShadow = true; envelope.add(slab)
     }
     // the four lattice floodlight masts at the corners
     const xs = ring.map(q => q.x), zs = ring.map(q => q.z), x0 = Math.min(...xs), x1 = Math.max(...xs), z0 = Math.min(...zs), z1 = Math.max(...zs)
     const masts: Put[] = [], heads: Put[] = []
     for (const [mx, mz] of [[x0 - 8, z0 - 8], [x1 + 8, z0 - 8], [x0 - 8, z1 + 8], [x1 + 8, z1 + 8]] as const) { masts.push({x: mx, y: 22, z: mz, sx: 0.9, sy: 44, sz: 0.9}); heads.push({x: mx, y: 44.5, z: mz, ry: Math.atan2((x0 + x1) / 2 - mx, (z0 + z1) / 2 - mz), sx: 4.2, sy: 2.6, sz: 0.5}) }
-    batch(G, keep, new THREE.CylinderGeometry(0.35, 0.7, 1, 6), std('#c9c6bf', {metalness: 0.5, roughness: 0.5}), masts, !lite, 'district-ground-masts')
-    batch(G, keep, box.clone(), glow('#f4f6ff', x.night ? 2.4 : 0.9), heads)
+    batch(envelope, keep, new THREE.CylinderGeometry(0.35, 0.7, 1, 6), std('#c9c6bf', {metalness: 0.5, roughness: 0.5}), masts, !lite, 'district-ground-masts')
+    batch(envelope, keep, box.clone(), glow('#f4f6ff', x.night ? 2.4 : 0.9), heads)
   }
 }
 
@@ -520,6 +884,68 @@ function leafy(x: DistrictCtx, G: THREE.Group, list: Put[], r: number, hue: [str
 
 /* ───────────── the paint on the road: the centre dashes of a two-way street, lane dashes on the wide ones, zebra
    crossings at the lights (where he crosses), all near the walk ───────────── */
+type Label = V & {dx:number; dz:number; text:string; boulevard:boolean; shop?:boolean}
+
+// One dynamic atlas and one draw for both faces of all blades. Existing poles only.
+function streetPlates(x: DistrictCtx, G: THREE.Group, d: District, labels: Label[], shops: Label[]) {
+  const chosen: Label[] = []
+  const route = d.route ?? []
+  const priority = (q: Label) => {
+    const walk = segDist(route, q)
+    const door = d.rooms.reduce((n,r) => Math.min(n,Math.hypot(q.x-r.door.x,q.z-r.door.z)), Infinity)
+    return Math.min(walk,door) - (q.boulevard ? 18 : 0)
+  }
+  const ranked = labels.map(q => ({q, score: priority(q)})).sort((a,b) => a.score-b.score)
+  for (const {q,score} of ranked) {
+    if (chosen.length >= (x.lite ? 32 : 64)-shops.length || score > 110) break
+    if (chosen.some(r => Math.hypot(q.x-r.x,q.z-r.z) < (r.text===q.text ? 110 : 22))) continue
+    chosen.push(q)
+  }
+  chosen.push(...shops.slice(0,x.lite?8:16))
+  if (!chosen.length || typeof document==='undefined') return
+  const canvas = document.createElement('canvas')
+  canvas.width = 1024
+  canvas.height = x.lite ? 512 : 1024
+  const c = canvas.getContext('2d')
+  if (!c) return
+  const pos:number[] = [], uv:number[] = [], idx:number[] = []
+  const blue = x.town==='ath' ? '#183862' : '#194a59'
+  c.fillStyle=blue
+  c.fillRect(0,0,canvas.width,canvas.height)
+  c.textAlign='center'
+  c.textBaseline='middle'
+  chosen.forEach((q,i) => {
+    const u=i%4*256, v=Math.floor(i/4)*64
+    if(q.shop) {
+      c.fillStyle='#653a32'
+      c.fillRect(u,v,256,64)
+    }
+    c.direction=x.town==='tlv'?'rtl':'ltr'
+    c.strokeStyle='#e6eceb'
+    c.lineWidth=2
+    c.strokeRect(u+5,v+5,246,54)
+    c.fillStyle='#ffffff'
+    c.font='bold 34px Arial, sans-serif'
+    c.fillText(q.text,u+128,v+33,228)
+    // Two readable faces, no mirrored text from the other approach.
+    for (const side of (q.shop ? [1] : [-1,1])) {
+      const base=pos.length/3
+      for (const [a,b] of [[-1,0],[1,0],[1,1],[-1,1]] as const) {
+        const lateral=a*side*(q.shop ? 1.08 : .86)
+        pos.push(q.x+q.dz*lateral+side*q.dx*0.115,(q.shop?2.16:2.52)+b*0.43,q.z-q.dx*lateral+side*q.dz*0.115)
+        uv.push((u+(a<0?2:254))/1024,1-(v+(b?2:62))/canvas.height)
+      }
+      idx.push(base,base+1,base+2,base,base+2,base+3)
+    }
+  })
+  const map=x.keep(new THREE.CanvasTexture(canvas))
+  map.colorSpace=THREE.SRGBColorSpace
+  map.anisotropy=2
+  const mesh=new THREE.Mesh(x.keep(geo(pos,uv,idx)),x.keep(new THREE.MeshBasicMaterial({map,toneMapped:false})))
+  mesh.name='district-street-plates'
+  G.add(mesh)
+}
+
 function dressMarkings(x: DistrictCtx, G: THREE.Group, d: District) {
   const route = d.route ?? [], near = (q: V) => route.length < 2 || segDist(route, q) < MARK_REACH
   const dash: Put[] = [], zebra: Put[] = []
@@ -528,14 +954,43 @@ function dressMarkings(x: DistrictCtx, G: THREE.Group, d: District) {
     const lanes = s.road >= 12 ? (s.oneway ? [-s.road / 6, s.road / 6] : [0, -s.road / 4, s.road / 4]) : s.oneway ? [] : [0]
     for (const o of lanes) for (const q of every(s.p, 6, o, 1.5)) if (near(q)) dash.push({x: q.x, y: 0.036, z: q.z, ry: q.ry, sx: o === 0 && !s.oneway && s.road >= 12 ? 0.22 : 0.14, sy: 0.01, sz: o === 0 && !s.oneway && s.road >= 12 ? 6 : 3})
   }
+  const crossings: (V & {ry:number; width:number})[] = []
+  const pilot = d.club==='hapoel-tel-aviv' || d.club==='panathinaikos'
   for (const sg of d.signals ?? []) {
     if (!near(sg)) continue
     let best: {s: DStreetT; d: number; i: number} | null = null
     for (const s of d.streets) { if (s.road < 6 || s.cls === 'pedestrian') continue; for (let i = 0; i + 1 < s.p.length; i++) { const a = s.p[i]!, b = s.p[i + 1]!; const dd = segDist([a, b], sg); if (!best || dd < best.d) best = {s, d: dd, i} } }
     if (!best || best.d > 8) continue
     const a = best.s.p[best.i]!, b = best.s.p[best.i + 1]!, L = Math.hypot(b.x - a.x, b.z - a.z) || 1, dx = (b.x - a.x) / L, dz = (b.z - a.z) / L, ry = Math.atan2(dx, dz)
+    // A signal can be on the pavement. Project to the carriageway and keep the whole stripe on this segment.
+    if (pilot) {
+      if (L < 3.2) continue
+      const t = (sg.x-a.x)*dx + (sg.z-a.z)*dz
+      const at = Math.max(1.55,Math.min(L-1.55,t+(t<L/2?4:-4)))
+      const cx=a.x+dx*at, cz=a.z+dz*at
+      if (crossings.some(q=>Math.hypot(q.x-cx,q.z-cz)<4 && Math.abs(Math.cos(q.ry-ry))>.92)) continue
+      const width=best.s.road/2
+      crossings.push({x:cx,z:cz,ry,width})
+      const n=Math.floor((width-.25)/.9)
+      for(let k=-n;k<=n;k++) zebra.push({x:cx+dz*k*.9,y:.037,z:cz-dx*k*.9,ry,sx:.5,sy:.01,sz:3})
+      continue
+    }
     // the stripes run along the road, laid across it
     for (let k = -Math.floor(best.s.road / 2 / 0.9); k <= Math.floor(best.s.road / 2 / 0.9); k++) zebra.push({x: sg.x + dz * k * 0.9 + dx * 4, y: 0.037, z: sg.z - dx * k * 0.9 + dz * 4, ry, sx: 0.5, sy: 0.01, sz: 3})
+  }
+  // Remove lane paint under the crossing, packing the surviving instances.
+  if (crossings.length) {
+    let count=0
+    for (const p of dash) {
+      if (crossings.some(q=>{
+        const dx=p.x-q.x, dz=p.z-q.z
+        if(Math.abs(dx)>16 || Math.abs(dz)>16) return false
+        const sn=Math.sin(q.ry), cs=Math.cos(q.ry)
+        return Math.abs(dx*sn+dz*cs)<1.55+(p.sz??3)/2 && Math.abs(dx*cs-dz*sn)<q.width
+      })) continue
+      dash[count++]=p
+    }
+    dash.length=count
   }
   const paint = x.keep(new THREE.MeshStandardMaterial({color: '#e9e6dc', roughness: 0.7, polygonOffset: true, polygonOffsetFactor: -4}))
   batch(G, x.keep, new THREE.BoxGeometry(1, 1, 1), paint, dash, false, 'district-road-dashes')
@@ -658,7 +1113,7 @@ function dressSmiles(x: DistrictCtx, G: THREE.Group, d: District): (t: number) =
       if (s.road <= 0) continue
       for (const sd of [1, -1]) for (const q of every(s.p, 15, sd * (s.road / 2 + 0.9), sd > 0 ? 7.5 : 15)) if (near(q, 80) && fruit.length < 500) for (let k = 0; k < 3 + Math.floor(r() * 4); k++) { const a = r() * 6.28, rr = 0.3 + r() * 1.4; fruit.push({x: q.x + Math.cos(a) * rr, y: 0.05, z: q.z + Math.sin(a) * rr, sx: 0.05, sy: 0.045, sz: 0.05}) }
       if (s.cls === 'primary' && s.road >= 12) {
-        for (const sd of [1, -1]) for (const q of every(s.p, 32, sd * (s.road / 2 + 0.5), 10)) if (near(q, 200)) { poles.push({x: q.x, y: 4.4, z: q.z, sx: 0.09, sy: 8.8, sz: 0.09}); wires.push({x: q.x - q.nx * sd * (s.road / 4 + 0.25), y: 7.6, z: q.z - q.nz * sd * (s.road / 4 + 0.25), ry: q.ry + Math.PI / 2, sx: 0.025, sy: 0.025, sz: s.road / 2 + 0.6}) }
+        for (const sd of [1, -1]) for (const q of every(s.p, 32, sd * (s.road / 2 + 0.5), 10)) if (near(q, 200) && !roadAt(d, q.x, q.z, 0.1)) { poles.push({x: q.x, y: 4.4, z: q.z, sx: 0.09, sy: 8.8, sz: 0.09}); wires.push({x: q.x - q.nx * sd * (s.road / 4 + 0.25), y: 7.6, z: q.z - q.nz * sd * (s.road / 4 + 0.25), ry: q.ry + Math.PI / 2, sx: 0.025, sy: 0.025, sz: s.road / 2 + 0.6}) }
         for (const o of [-s.road / 4 - 0.3, -s.road / 4 + 0.3, s.road / 4 - 0.3, s.road / 4 + 0.3]) for (const q of every(s.p, 8, o, 4)) if (near(q, 200)) wires.push({x: q.x, y: 6.4, z: q.z, ry: q.ry, sx: 0.02, sy: 0.02, sz: 8.05})
       }
     }
@@ -669,13 +1124,12 @@ function dressSmiles(x: DistrictCtx, G: THREE.Group, d: District): (t: number) =
     const crates: Put[][] = [[], []]
     for (const k of kBody) for (let j = 0; j < 4; j++) { const s2 = Math.sin(k.ry ?? 0), c2 = Math.cos(k.ry ?? 0), ox = -(1.5 + (j % 2) * 0.45), oy = 0.15 + Math.floor(j / 2) * 0.3; crates[j % 2]!.push({x: k.x + c2 * ox * 1.1, y: oy, z: k.z - s2 * ox * 1.1, ry: k.ry, sx: 0.42, sy: 0.28, sz: 0.32}) }
     // bicycles leaning on the lamp posts and railings (the city rides); from 2018 the rental scooters dropped anywhere
-    const frames: Put[] = [], wheelsB: Put[] = [], scoots: Put[] = []
+    const frames: Put[] = [], scoots: Put[] = []
     for (const st of d.streets) { if (st.road <= 0) continue; for (const sd of [1, -1]) for (const q of every(st.p, 31, sd * (st.road / 2 + 0.5), 9 + r() * 20)) { if (!near(q, 70) || r() < 0.45) continue
       if ((x.year ?? 0) >= 2018 && r() < 0.4) { scoots.push({x: q.x, y: 0.5, z: q.z, ry: q.ry + 0.6 + r(), rz: 0.18, sx: 0.12, sy: 1, sz: 0.9}); continue }
-      const ry = q.ry + (r() - 0.5) * 0.3; frames.push({x: q.x, y: 0.62, z: q.z, ry, rz: 0.12, sx: 0.04, sy: 0.5, sz: 0.95})
-      for (const o of [-0.52, 0.52]) wheelsB.push({x: q.x + Math.sin(ry) * o, y: 0.36, z: q.z + Math.cos(ry) * o, ry: ry + Math.PI / 2, sx: 0.34, sy: 0.34, sz: 0.34}) } }
-    batch(G, keep, box.clone(), std(old ? '#7a2f2a' : '#2b2d31', {metalness: 0.5}), frames, false, 'district-bicycles')
-    batch(G, keep, new THREE.TorusGeometry(1, 0.08, 4, 14), std('#1b1c1e'), wheelsB)
+      frames.push({x: q.x, y: 0, z: q.z, ry: q.ry + (r() - 0.5) * 0.3, rz: 0.1}) } }
+    // a real bicycle (two thin wheels, tubes, saddle and bars: look/scooter.ts), never a slab between two discs (it read as a wheelchair)
+    batch(G, keep, bicycleGeometry('#1b1c1e', old ? '#7a2f2a' : '#3a4048'), std('#ffffff', {metalness: 0.4, roughness: 0.45, vertexColors: true}), frames, false, 'district-bicycles')
     batch(G, keep, box.clone(), std('#2f7a5a', {metalness: 0.3}), scoots, false, 'district-rental-scooters')
     // the promenade's white totem with the sea's wave on it, where the walk comes onto the promenade (THE WORKER: promenade)
     const band = d.streets.find(st => st.kind === 'promenade' && st.road === 0)
@@ -722,6 +1176,39 @@ const SKY_REACH = 1400
 const MARK_REACH = 260
 type DStreetT = District['streets'][number]
 const HAZE: Record<string, string> = {tlv: '#c9d6df', ath: '#c4cfd8', other: '#c8d0d8'}
+
+// Slopes are sampled every degree in game coordinates. Keep the distant land at infinity
+// relative to the moving camera. No collision meshes or room floors use these DSM heights.
+function dressRelief(x: DistrictCtx, group: THREE.Group, slopes: readonly number[]) {
+  const pos:number[]=[], colors:number[]=[], indices:number[]=[]
+  const radius=SKY_REACH+60
+  const bottom=new THREE.Color(x.night?'#1a2636':'#b7c8d1')
+  const crest=new THREE.Color(x.night?'#202d42':x.town==='ath'?'#879aa8':'#a0adb1')
+  for(let i=0;i<=360;i++){
+    const a=i*Math.PI/180, px=Math.sin(a)*radius, pz=Math.cos(a)*radius
+    const rise=radius*slopes[i%360]!/10000
+    pos.push(px,-35,pz,px,rise,pz)
+    colors.push(bottom.r,bottom.g,bottom.b,crest.r,crest.g,crest.b)
+    const k=2*i
+    if(i<360) indices.push(k,k+1,k+2,k+2,k+1,k+3)
+  }
+  const geometry=x.keep(new THREE.BufferGeometry())
+  geometry.setAttribute('position',new THREE.Float32BufferAttribute(pos,3))
+  geometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3))
+  geometry.setIndex(indices)
+  const ridge=new THREE.Mesh(geometry,x.keep(new THREE.MeshBasicMaterial({
+    vertexColors:true,side:THREE.DoubleSide,fog:false,depthWrite:false
+  })))
+  ridge.name='district-copernicus-relief'
+  ridge.frustumCulled=false
+  ridge.renderOrder=-5
+  ridge.onBeforeRender=(_renderer,_scene,camera)=>{
+    ridge.position.setFromMatrixPosition(camera.matrixWorld)
+    ridge.updateMatrixWorld(true)
+  }
+  group.add(ridge)
+}
+
 function dressSkyline(x: DistrictCtx, G: THREE.Group, d: District) {
   const sky = (d.skyline ?? []).filter(m => x.year == null || ((m.from == null || m.from <= x.year) && (m.to == null || m.to >= x.year)))
   if (!sky.length) return
@@ -729,6 +1216,7 @@ function dressSkyline(x: DistrictCtx, G: THREE.Group, d: District) {
   const mat = (c: string, dist: number, o: THREE.MeshStandardMaterialParameters = {}) => { const k = Math.min(0.78, dist / 5200 + 0.1), col = new THREE.Color(c).lerp(haze, k); return x.keep(new THREE.MeshStandardMaterial({color: col, roughness: 1, fog: false, ...o})) }
   let seed = 11; const r = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647 }
   for (const m of sky) {
+    if (m.glyph==='mountain' && slopes[d.club]) continue
     // nearer than the camera's reach: pulled in along its bearing, scaled so it keeps its size in the eye
     const dx = m.at.x - ctr.x, dz = m.at.z - ctr.z, D = Math.hypot(dx, dz) || 1, R = Math.min(D, SKY_REACH), k = R / D
     const T = new THREE.Group(); T.position.set(ctr.x + dx * k, 0, ctr.z + dz * k); T.scale.setScalar(k); T.name = 'district-skyline-' + m.id
@@ -774,12 +1262,20 @@ function dressSkyline(x: DistrictCtx, G: THREE.Group, d: District) {
 
 /* ───────────── the fronts on the real walls: shops on the main streets, the town's balconies, what stands on the roofs ───────────── */
 const AWNINGS: Record<string, string[]> = {ath: ['#5d7f9c', '#6f8a6a', '#9a6b55', '#8a8f99', '#b8afa0'], tlv: ['#b9a88e', '#7f8f96', '#a3553f', '#5f7f6a'], other: ['#6e7680', '#8a7f70']}
-function dressFronts(x: DistrictCtx, G: THREE.Group, walls: Wall[], roofs: {c: V; h: number; r: number}[], d: District) {
+function dressFronts(x: DistrictCtx, G: THREE.Group, walls: Wall[], roofs: {c: V; h: number; r: number}[], d: District, labels: Label[]) {
+  // Current OSM points are relative to the first route point so centring the district preserves the match.
+  const origin=d.route?.[0]
+  const sites=origin && (x.year??0)>=2020 ? (shopSites[d.club]??[]).map(([dx,dz,text])=>({x:origin.x+dx,z:origin.z+dz,text})) : []
+  const r2 = sideStream(0x51a7 + walls.length)
   const {keep, rnd, lite} = x
   const std = (c: string, o: THREE.MeshStandardMaterialParameters = {}) => keep(new THREE.MeshStandardMaterial({color: x.banned(c) ? '#8a8f99' : c, roughness: 0.8, ...o}))
   const shops: Put[] = [], shopLit: Put[] = [], shutters: Put[] = [], slabs: Put[] = [], rails: Put[] = [], parapets: Put[] = [], acs: Put[] = [], tanks: Put[] = [], panels: Put[] = []
+  const planters: Put[] = [], stools: Put[] = []
   const awn: Put[][] = (AWNINGS[x.town] ?? AWNINGS.other!).map(() => [])
   const cap = lite ? 4000 : 9000
+  const localFront = d.club==='hapoel-tel-aviv' || d.club==='panathinaikos'
+  // Share the existing frames batch. Limit fine joinery to the first facades on the walk.
+  let trimBudget = lite ? 0 : 1150
   // the detail goes where he walks first: the walls nearest the way home to the ground
   const route = d.route ?? []
   if (route.length > 1) { const dr = (w: Wall) => { const m = {x: (w.a.x + w.e.x) / 2, z: (w.a.z + w.e.z) / 2}; let best = Infinity; for (let i = 0; i + 1 < route.length; i++) { const a = route[i]!, b = route[i + 1]!, dx = b.x - a.x, dz = b.z - a.z, L2 = dx * dx + dz * dz || 1, t = Math.max(0, Math.min(1, ((m.x - a.x) * dx + (m.z - a.z) * dz) / L2)); best = Math.min(best, Math.hypot(a.x + dx * t - m.x, a.z + dz * t - m.z)) } return best }; const k = new Map(walls.map(w => [w, dr(w)])); walls.sort((a, b) => k.get(a)! - k.get(b)!) }
@@ -787,6 +1283,18 @@ function dressFronts(x: DistrictCtx, G: THREE.Group, walls: Wall[], roofs: {c: V
   for (const w of walls) {
     if (slabs.length + parapets.length > cap) break
     const ry = Math.atan2(w.nx, w.nz)
+    const street=w.streetName??''
+    const jaffa=street==='Yefet', seafront=street==='Herbert Samuel'
+    const alexandras=street==='Αλεξάνδρας', tsocha=street==='Αναστάσιου Τσόχα'
+    if(localFront && w.L>4 && w.h>=4 && (jaffa||seafront||alexandras||tsocha||street==='Sderot Jerusalem')){
+      slabs.push({...at(w,.5,.18),y:3.04,ry,sx:w.L,sy:jaffa ? .31 : .16,sz:alexandras ? .9 : .46})
+      if(jaffa || seafront)parapets.push({...at(w,.5,.12),y:w.h-.24,ry,sx:w.L,sy:jaffa ? .46 : .19,sz:.38})
+      if(!lite && jaffa){
+        const count=Math.max(1,Math.floor(w.L/4.6))
+        for(let i=0;i<=count;i++)parapets.push({...at(w,i/count,.15),y:1.5,ry,sx:.28,sy:3,sz:.35})
+      }
+      if(alexandras||tsocha)rails.push({...at(w,.5,.13),y:2.86,ry,sx:w.L,sy:tsocha ? .21 : .12,sz:.18})
+    }
     // the ground floor: a row of shop fronts on the main streets, glass and shutters and an awning over each
     if (w.main && w.L > 4) {
       const n = Math.max(1, Math.floor(w.L / 4.6))
@@ -794,7 +1302,26 @@ function dressFronts(x: DistrictCtx, G: THREE.Group, walls: Wall[], roofs: {c: V
         const t = (k + 0.5) / n, q = at(w, t, 0.06), bw = w.L / n - 0.7
         if (rnd() < 0.82) (rnd() < (x.night ? 0.7 : 0.35) ? shopLit : shops).push({x: q.x, y: 1.45, z: q.z, ry, sx: bw, sy: 2.5, sz: 0.08})
         else shutters.push({x: q.x, y: 1.45, z: q.z, ry, sx: bw, sy: 2.5, sz: 0.1})
-        if (rnd() < 0.6) { const a = at(w, t, 0.75), list = awn[Math.floor(rnd() * awn.length)]!; list.push({x: a.x, y: 3.05, z: a.z, ry, rx: 0.32, sx: bw, sy: 0.06, sz: 1.5}) }
+        if (sites.length && labels.length<(lite?8:16) && bw>=2.4 && !labels.some(l=>Math.hypot(l.x-q.x,l.z-q.z)<6)) {
+          let best=-1, distance=8
+          sites.forEach((v,i)=>{const dd=Math.hypot(v.x-q.x,v.z-q.z); if(dd<distance){distance=dd;best=i}})
+          if(best>=0) labels.push({...q,dx:w.nx,dz:w.nz,text:sites.splice(best,1)[0]!.text,boulevard:false,shop:true})
+        }
+        if(localFront && trimBudget>=4 && bw>1.8){
+          const frame=at(w,t,.145)
+          for(const side of [-1,1]){
+            const post=at(w,t+side*(bw/2-.04)/w.L,.145)
+            rails.push({...post,y:1.45,ry,sx:.075,sy:2.55,sz:.11})
+          }
+          rails.push({...frame,y:2.25,ry,sx:bw,sy:.085,sz:.11},
+            {...at(w,t+(bw*.5-1.05)/w.L,.145),y:1.22,ry,sx:.064,sy:2.04,sz:.11})
+          trimBudget-=4
+        }
+        if (rnd() < 0.6) { const a = at(w, t, 0.75), list = awn[Math.floor(rnd() * awn.length)]!; list.push({x: a.x, y: 3.05, z: a.z, ry, rx: 0.32, sx: bw, sy: 0.06, sz: 1.5})
+          if(localFront)list.push({...at(w,t,1.44),y:2.73,ry,sx:bw,sy:.2,sz:.045})
+        }
+        if (planters.length < (localFront ? (lite ? 46 : 116) : (lite ? 24 : 60)) && bw > 2.2 && r2() < 0.3) { const a = at(w, t + (r2() < 0.5 ? -1 : 1) * Math.min(0.42, (bw / 2 - 0.4) / w.L), 0.45); planters.push({x: a.x, y: 0.3, z: a.z, ry, sx: 0.9, sy: 0.6, sz: 0.4}) }
+        if (stools.length < (localFront ? (lite ? 28 : 70) : (lite ? 16 : 40)) && r2() < 0.12) { const a = at(w, t, 0.7); stools.push({x: a.x, y: 0.25, z: a.z, ry: ry + (r2() - 0.5) * 0.8, sx: 0.4, sy: 0.5, sz: 0.4}) }
       }
     }
     // the floors above: Athens' polykatoikia balcony across the whole front; Tel Aviv's rendered balconies, a bay or two
@@ -802,12 +1329,25 @@ function dressFronts(x: DistrictCtx, G: THREE.Group, walls: Wall[], roofs: {c: V
       const y = f * 3.1 + 0.1
       if (x.town === 'ath') {
         const q = at(w, 0.5, 0.65); slabs.push({x: q.x, y, z: q.z, ry, sx: w.L - 0.4, sy: 0.14, sz: 1.3})
-        const r = at(w, 0.5, 1.27); rails.push({x: r.x, y: y + 0.55, z: r.z, ry, sx: w.L - 0.5, sy: 0.95, sz: 0.04})
+        const r = at(w, 0.5, 1.27)
+        if(localFront && w.L>1.2 && trimBudget>16 && f<=3){
+          const span=w.L-.5, n=Math.min(12,Math.ceil(span/1.1))
+          for(const h of [.22,.59,1.02]) rails.push({...r,y:y+h,ry,sx:span,sy:.055,sz:.055})
+          for(let j=0;j<=n;j++)rails.push({...at(w,.5+span*(j/n-.5)/w.L,1.27),y:y+.53,ry,sx:.05,sy:1.05,sz:.05})
+          trimBudget-=n+4
+        } else rails.push({x:r.x,y:y+.55,z:r.z,ry,sx:Math.max(.15,w.L-.5),sy:.95,sz:.04})
         if (rnd() < 0.5) { const t = 0.2 + rnd() * 0.6, a = at(w, t, 0.95), list = awn[Math.floor(rnd() * awn.length)]!; list.push({x: a.x, y: y + 2.75, z: a.z, ry, rx: 0.35, sx: Math.min(3.2, w.L * 0.4), sy: 0.05, sz: 1.5}) }
         if (rnd() < 0.3) { const a = at(w, 0.15 + rnd() * 0.7, 0.35); acs.push({x: a.x, y: y + 0.42, z: a.z, ry, sx: 0.8, sy: 0.55, sz: 0.35}) }
       } else if (w.L > 5) {
-        const bays = w.L > 11 ? 2 : 1
-        for (let k = 0; k < bays; k++) if (rnd() < 0.75) { const t = bays === 1 ? 0.5 : 0.27 + k * 0.46, q = at(w, t, 0.55); parapets.push({x: q.x, y: y + 0.55, z: q.z, ry, sx: Math.min(4, w.L / bays - 1), sy: 1.1, sz: 1.1}) }
+        const bays = seafront ? 1 : w.L > 11 ? 2 : 1
+        for (let k = 0; k < bays; k++) if (rnd() < 0.75) { const t = bays === 1 ? 0.5 : 0.27 + k * 0.46, q = at(w, t, 0.55); const width=seafront?Math.min(10,w.L-.6):Math.min(4,w.L/bays-1)
+          if(localFront && trimBudget>=4 && f<=3){
+            slabs.push({...q,y,ry,sx:width,sy:.15,sz:1.1})
+            parapets.push({...at(w,t,1.05),y:y+.55,ry,sx:width,sy:1,sz:.11})
+            for(const side of [-1,1])parapets.push({...at(w,t+side*(width-.11)/2/w.L,.55),y:y+.55,ry,sx:.11,sy:1,sz:1})
+            trimBudget-=4
+          } else parapets.push({...q,y:y+.55,ry,sx:width,sy:1.1,sz:1.1})
+        }
         if (rnd() < 0.35) { const a = at(w, 0.1 + rnd() * 0.8, 0.3); acs.push({x: a.x, y: y + 1.6, z: a.z, ry, sx: 0.8, sy: 0.55, sz: 0.35}) }
       }
     }
@@ -830,9 +1370,53 @@ function dressFronts(x: DistrictCtx, G: THREE.Group, walls: Wall[], roofs: {c: V
   batch(G, keep, box.clone(), std('#d8d2c6'), slabs, !lite, 'district-balcony')
   batch(G, keep, box.clone(), std('#2d3138', {metalness: 0.5, roughness: 0.4, transparent: true, opacity: 0.85}), rails)
   batch(G, keep, box.clone(), std('#eee8dc'), parapets, !lite, 'district-parapet')
-  batch(G, keep, box.clone(), std('#c9c6bf'), acs)
+  // the air-conditioners: the nearest ones (walls sorted by the way home) are the real unit, the rest stay boxes
+  const acCap = lite ? 60 : 160, acNear = acs.slice(0, acCap)
+  realPieces(G, keep, 'aircon', batch(G, keep, box.clone(), std('#c9c6bf'), acNear), acNear, 'district-aircon')
+  batch(G, keep, box.clone(), std('#c9c6bf'), acs.slice(acCap))
+  // a planter or a crate of the day's fruit at the door of some shops on the way, and the shop's stool
+  realPieces(G, keep, 'planter-2', [], planters, 'district-planter')
+  realPieces(G, keep, 'folding-stool', [], stools, 'district-stool')
   batch(G, keep, new THREE.CylinderGeometry(1, 1, 1, 10), std(x.town === 'tlv' ? '#d9d6cf' : '#e6e2da', {metalness: 0.3, roughness: 0.5}), tanks)
   batch(G, keep, box.clone(), std('#2b3a55', {metalness: 0.4, roughness: 0.3}), panels)
+}
+
+
+/* ───────────── the seated city: café tables on the wide pavements, umbrellas on the sand (streetSeats.ts) ─────────────
+   The sitters are the level's (seated standers); here only what they sit at: a chair under each, the café's round
+   table between a pair, the beach's umbrella over them. The decade's chair (wooden before 1990, then the white
+   plastic one); boxes stand in until the real CC0 pieces arrive (props.ts), as everywhere else in the district. */
+function dressSeats(x: DistrictCtx, G: THREE.Group, seats: StreetSeats) {
+  const {keep} = x, std = (c: string, o: THREE.MeshStandardMaterialParameters = {}) => keep(new THREE.MeshStandardMaterial({color: x.banned(c) ? '#8a8f99' : c, roughness: 0.7, ...o}))
+  const chairs: Put[] = [], tables: Put[] = [], poles: Put[] = [], canopies: Put[][] = [[], [], []], towels: Put[] = []
+  const chairId = seatProp(x.year), old = chairId === 'wooden-chair'
+  for (const t of seats.cafes) {
+    for (const q of t.seats) chairs.push({x: q.x, y: 0.43, z: q.z, ry: q.face, sx: 0.46, sy: 0.86, sz: 0.48})
+    // one round table between each pair (or before a lone sitter)
+    const done: {x: number; z: number}[] = []
+    for (const q of t.seats) { const tx = q.x + Math.sin(q.face) * 0.62, tz = q.z + Math.cos(q.face) * 0.62
+      if (done.some(o => Math.hypot(o.x - tx, o.z - tz) < 0.5)) continue; done.push({x: tx, z: tz}); tables.push({x: tx, y: 0.37, z: tz, ry: t.ry, sx: 0.7, sy: 0.74, sz: 0.7}) }
+  }
+  seats.beach.forEach((t, i) => {
+    for (const q of t.seats) { chairs.push({x: q.x, y: 0.43, z: q.z, ry: q.face, sx: 0.46, sy: 0.86, sz: 0.48}); towels.push({x: q.x + Math.sin(q.face) * 0.9, y: 0.012, z: q.z + Math.cos(q.face) * 0.9, ry: q.face + 0.2, sx: 0.8, sy: 0.02, sz: 1.6}) }
+    // the umbrella a little behind the chairs, leaning off the wind
+    const ux = t.x - Math.sin(t.ry) * 0.5, uz = t.z - Math.cos(t.ry) * 0.5
+    poles.push({x: ux, y: 1.1, z: uz, sx: 0.04, sy: 2.2, sz: 0.04, rx: 0.06})
+    canopies[i % 3]!.push({x: ux, y: 2.25, z: uz, ry: i * 0.7, sx: 1.25, sy: 0.4, sz: 1.25})
+  })
+  const chairBoxes = batch(G, keep, new THREE.BoxGeometry(1, 1, 1), std(old ? '#6a4a30' : '#ece9e2'), chairs, !x.lite, 'district-seat')
+  realPieces(G, keep, chairId, chairBoxes, chairs, 'district-seat', {shadow: !x.lite})
+  // the bistro table: a round top on one stem and a weighted foot (a unit tall, scaled to the café's 0.74 m), the top wood
+  // before 1990 and white enamel after, the stem dark metal
+  const top = new THREE.CylinderGeometry(0.5, 0.5, 0.05, 20).translate(0, 0.475, 0), foot = new THREE.CylinderGeometry(0.26, 0.3, 0.03, 16).translate(0, -0.485, 0)
+  batch(G, keep, top, std(old ? '#7a5a3c' : '#eeebe4', {roughness: old ? 0.6 : 0.35}), tables, !x.lite, 'district-cafe-table')
+  batch(G, keep, new THREE.CylinderGeometry(0.045, 0.05, 0.95, 8), std('#2b2f36', {metalness: 0.6, roughness: 0.4}), tables, false, 'district-cafe-stem')
+  batch(G, keep, foot, std('#2b2f36', {metalness: 0.6, roughness: 0.4}), tables, false, 'district-cafe-foot')
+  batch(G, keep, new THREE.CylinderGeometry(1, 1, 1, 6), std('#d8d4cc', {metalness: 0.4, roughness: 0.4}), poles)
+  // canvas in the beach's own colours: faded red, blue and cream, never yellow
+  const CANVAS = ['#c8553d', '#3d6fb4', '#efe6d4']
+  canopies.forEach((list, k) => batch(G, keep, new THREE.ConeGeometry(1, 1, 12, 1, true), std(CANVAS[k]!, {side: THREE.DoubleSide, roughness: 0.9}), list, !x.lite, 'district-umbrella'))
+  batch(G, keep, new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), std('#e9e1d4', {roughness: 1}), towels, false, 'district-towel')
 }
 
 
@@ -923,9 +1507,9 @@ async function dressPictures(x: DistrictCtx, G: THREE.Group, walls: PicWall[], d
   for (const w of walls) {
     const n = Math.max(1, Math.round(w.L / Math.min(18, Math.max(7, w.h * 0.9))))
     for (let k = 0; k < n; k++) {
-      const fit = srcs.map((s, i) => [i, Math.abs(s.H - w.h) + (i === last ? 6 : 0) + ((k * 7 + Math.round(w.a.x)) % 3)] as const).sort((a, b) => a[1] - b[1])
+      const fit = srcs.map((s, i) => [i, Math.abs(s.H - w.h) + (i === last ? 6 : 0) + Math.abs(Math.sin(w.a.x*7.31+w.a.z*5.13+k*2.9+i*19.17))*3.4] as const).sort((a, b) => a[1] - b[1])
       const i = fit[0]![0]; last = i
-      const S = srcs[i]!, seg = w.L / n, t0 = k / n, t1 = (k + 1) / n, Hq = Math.min(w.h, S.H * 1.08)
+      const S = srcs[i]!, seg = w.L / n, t0 = k / n, t1 = (k + 1) / n, Hq = w.h
       const ax = w.a.x + (w.e.x - w.a.x) * t0 + w.nx * 0.07, az = w.a.z + (w.e.z - w.a.z) * t0 + w.nz * 0.07, bx = w.a.x + (w.e.x - w.a.x) * t1 + w.nx * 0.07, bz = w.a.z + (w.e.z - w.a.z) * t1 + w.nz * 0.07
       // the crop: as wide as the wall is for the picture's own scale, centred, mirrored on every other wall
       const f = Math.min(1, seg / S.H), u0 = 0.5 - f / 2, u1 = 0.5 + f / 2, v1 = Math.min(1, Hq / S.H), flip = (k + Math.round(w.a.z)) % 2 === 0
@@ -949,15 +1533,40 @@ async function dressPictures(x: DistrictCtx, G: THREE.Group, walls: PicWall[], d
 
 /* ───────────── the kerbs lived on: cars parked nose to tail on the residential streets, scooters and bins by the walls,
    kiosks on the corners (Athens' periptero, Tel Aviv's) ───────────── */
+/** a stream of its own for the pieces added later (props.ts), so the district's own draws stay where they were */
+function sideStream(seed: number) { let a = (seed >>> 0) || 1; return () => (a = (a * 16807) % 2147483647) / 2147483647 }
 function dressKerbs(x: DistrictCtx, G: THREE.Group, d: District) {
+  const r2 = sideStream(0x7e1b + d.streets.length)
   const {keep, rnd, lite} = x
   const std = (c: string, o: THREE.MeshStandardMaterialParameters = {}) => keep(new THREE.MeshStandardMaterial({color: x.banned(c) ? '#8a8f99' : c, roughness: 0.55, ...o}))
   const old = (x.year ?? 2000) < 1995
   const paints = (old ? ['#e8e2d2', '#8a2f26', '#2f4a6a', '#c9b48a', '#4d5a3c', '#a9a59b', '#5a4636'] : ['#d9d9d6', '#2a2c30', '#8a8f99', '#3a4a6a', '#9a2c2c', '#e8e6e0'])
   const bodies: Put[][] = paints.map(() => []), cabins: Put[] = [], wheels: Put[] = [], bins: Put[] = [], scoot: Put[] = [], kiosks: Put[] = [], kroof: Put[] = []
+  const bags: Put[] = [], cabinets: Put[] = [], manholes: Put[] = []
   const cap = lite ? 350 : 800
+  const onRoad=carriageway(d.streets)
+  const clearPath = d.club==='hapoel-tel-aviv' || d.club==='panathinaikos'
+  // Stamp protected points into an 8 m grid once, rather than scanning every signal per parked car.
+  const buffer=new Map<string,{p:V;radius:number}[]>()
+  function protect(p:V,radius:number){
+    const ix=Math.floor(p.x/8),iz=Math.floor(p.z/8)
+    for(let i=ix-1;i<=ix+1;i++)for(let j=iz-1;j<=iz+1;j++){
+      const key=i+':'+j
+      const cell=buffer.get(key)??[]
+      cell.push({p,radius});buffer.set(key,cell)
+    }
+  }
+  if(clearPath){
+    for(const room of d.rooms)protect(room.door,room.id==='ground'?4:1.5)
+    { const u=districtGates(d)?.ultras; if(u)protect(u,9) }
+    for(const signal of d.signals??[])protect(signal,4)
+  }
+  const inWay=(q:V,r:number)=>clearPath && buffer.get(Math.floor(q.x/8)+':'+Math.floor(q.z/8))
+    ?.some(({p,radius})=>(p.x-q.x)**2+(p.z-q.z)**2<(radius+r)**2)
   let n = 0
   for (const s of d.streets) {
+    // the manholes down the middle of the road
+    if (manholes.length < (lite ? 30 : 80)) for (const q of every(s.p, 37, 0, 11 + r2() * 20)) if (r2() < 0.5) manholes.push({x: q.x, y: 0.025, z: q.z, ry: q.ry, sx: 0.8, sy: 0.05, sz: 0.8})
     if (s.road < 6.5 || s.kind === 'promenade' || s.cls === 'primary') continue
     // parked where the traffic leaves room: a one-way street, or a road wide enough for both
     const park = s.oneway || s.road >= 12
@@ -965,6 +1574,13 @@ function dressKerbs(x: DistrictCtx, G: THREE.Group, d: District) {
       if (n >= cap) break
       if (rnd() < 0.42) continue
       const ci = Math.floor(rnd() * paints.length), len = old ? 4.1 : 4.4
+      if(inWay(q,len/2+.25))continue
+      if(clearPath){
+        // Keep both ends out of adjoining carriageways even at unsignalled corners.
+        const dx=Math.sin(q.ry)*len*.5,dz=Math.cos(q.ry)*len*.5
+        if(onRoad(q,.9,s)||onRoad({x:q.x+dx,z:q.z+dz},.9,s)||onRoad({x:q.x-dx,z:q.z-dz},.9,s))continue
+        protect(q,len/2)
+      }
       bodies[ci]!.push({x: q.x, y: 0.62, z: q.z, ry: q.ry, sx: 1.72, sy: 0.62, sz: len})
       cabins.push({x: q.x - Math.sin(q.ry) * 0.15, y: 1.22, z: q.z - Math.cos(q.ry) * 0.15, ry: q.ry, sx: 1.55, sy: 0.55, sz: len * 0.52})
       for (const [wx, wz] of [[-0.82, -1.35], [0.82, -1.35], [-0.82, 1.35], [0.82, 1.35]] as const) wheels.push({x: q.x + Math.cos(q.ry) * wx + Math.sin(q.ry) * wz, y: 0.32, z: q.z - Math.sin(q.ry) * wx + Math.cos(q.ry) * wz, ry: q.ry, rz: Math.PI / 2, sx: 0.32, sy: 0.22, sz: 0.32})
@@ -972,17 +1588,88 @@ function dressKerbs(x: DistrictCtx, G: THREE.Group, d: District) {
     }
     // by the walls: a bin every so often, a scooter or two
     for (const sd of [1, -1]) for (const q of every(s.p, 23, sd * (s.road / 2 + s.walk - 0.5), 7 + rnd() * 9)) {
-      if (rnd() < 0.5) bins.push({x: q.x, y: 0.5, z: q.z, ry: q.ry, sx: 0.6, sy: 1, sz: 0.6})
+      if (clearPath && (inWay(q,1)||onRoad(q,.7)))continue
+      if (rnd() < 0.5) { bins.push({x: q.x, y: 0.5, z: q.z, ry: q.ry, sx: 0.6, sy: 1, sz: 0.6})
+        // the night's bags left by the bin
+        if (bags.length < (lite ? 40 : 100) && r2() < 0.45) bags.push({x: q.x + Math.sin(q.ry) * 0.7, y: 0.22, z: q.z + Math.cos(q.ry) * 0.7, ry: r2() * 6.3, sx: 0.5, sy: 0.45, sz: 0.5}) }
       else if (rnd() < 0.6) scoot.push({x: q.x, y: 0.55, z: q.z, ry: q.ry + 0.3, sx: 0.45, sy: 0.75, sz: 1.5})
+      // the electricity company's cabinet against the wall, a few metres on
+      if (cabinets.length < (lite ? 20 : 50) && r2() < 0.14) cabinets.push({x: q.x + Math.sin(q.ry) * 3.2, y: 0.6, z: q.z + Math.cos(q.ry) * 3.2, ry: q.ry + Math.PI / 2 * (sd > 0 ? 1 : -1), sx: 0.7, sy: 1.2, sz: 0.35})
     }
   }
   // a kiosk at the corner nearest each crossing with lights (the periptero is Athens' own)
   for (const sg of [] as V[]) { if (rnd() < 0.5) continue; const ox = (rnd() < 0.5 ? -1 : 1) * 6, oz = (rnd() < 0.5 ? -1 : 1) * 6; kiosks.push({x: sg.x + ox, y: 1.25, z: sg.z + oz, sx: 1.8, sy: 2.5, sz: 1.5}); kroof.push({x: sg.x + ox, y: 2.6, z: sg.z + oz, sx: 2.6, sy: 0.12, sz: 2.2}) }
   const box = new THREE.BoxGeometry(1, 1, 1)
-  bodies.forEach((list, i) => batch(G, keep, box.clone(), std(paints[i]!, {metalness: 0.35}), list, !lite, 'district-parked'))
-  batch(G, keep, box.clone(), std('#2a3038', {roughness: 0.1, metalness: 0.6}), cabins)
-  batch(G, keep, new THREE.CylinderGeometry(1, 1, 1, 8), std('#141518'), wheels)
-  batch(G, keep, new THREE.CylinderGeometry(0.5, 0.45, 1, 10), std(x.town === 'ath' ? '#5f7a5a' : '#6b6f75'), bins, false, 'district-bin')
+  const pilot = d.club === 'hapoel-tel-aviv' || d.club === 'panathinaikos'
+  bodies.forEach((list, i) => {
+    if (!list.length) return
+    const hue = paints[i]!
+    if (!pilot) {
+      batch(G, keep, box.clone(), std(hue, {metalness: 0.35}), list, !lite, 'district-parked')
+      return
+    }
+    // Normalised to the body instance. Roof follows the cabin's 15 cm offset.
+    const enamel = x.banned(hue) ? '#8a8f99' : hue
+    // Three longitudinal sections give the bonnet and boot different slopes.
+    const shell=new THREE.BoxGeometry(1,1,1,1,1,3)
+    const points=shell.getAttribute('position')
+    for(let j=0;j<points.count;j++){
+      const end=points.getZ(j), top=points.getY(j)>0
+      if(Math.abs(end)>.4){
+        points.setX(j,points.getX(j)*(old ? .94 : .88))
+        if(top)points.setY(j,end>0 ? (old ? .39 : .27) : .42)
+        else points.setZ(j,end*.95)
+      }
+    }
+    shell.computeVertexNormals()
+    const pieces: [THREE.BufferGeometry, string][] = [[shell, enamel],
+      [new THREE.BoxGeometry(.81,.075,old ? .39 : .32).translate(0,1.42,-.038),enamel]]
+    for (const end of [-1,1]) {
+      const face = (w:number,h:number,u:number,v:number) =>
+        new THREE.PlaneGeometry(w,h).rotateY(end > 0 ? 0 : Math.PI).translate(u,v,end*.503)
+      pieces.push([face(.94,.14,0,-.28),old ? '#c1c3bc' : '#303238'],
+        [face(.27,.18,0,.01),'#e1ded1'])
+      for (const side of [-1,1]) pieces.push([face(.19,.18,side*.335,.13),
+        end > 0 ? '#ede9d9' : x.banned('#922f29') ? '#7b6662' : '#922f29'])
+    }
+    for(const side of [-1,1]){
+      const flank=(w:number,h:number,u:number,v:number,out:number)=>
+        new THREE.PlaneGeometry(w,h).rotateY(side*Math.PI/2).translate(side*out,v,u)
+      pieces.push([flank(.65,.044,0,.09,.502),old?'#cccac2':'#24262b'],
+        [new THREE.BoxGeometry(.038,.92,.026).rotateZ(side*.066).translate(.43*side,.96,-.041),enamel])
+      if(!lite){
+        pieces.push([new THREE.BoxGeometry(.092,.13,.048).translate(.488*side,.65,.153),enamel])
+        for(const z of [-.207,.034])pieces.push([flank(.044,.045,z,.305,.505),'#dddcd5'])
+      }
+    }
+    pieces.push([new THREE.PlaneGeometry(.384,.19).translate(0,.11,.504),'#25272a'])
+    batch(G, keep, painted(pieces), std('#ffffff',{vertexColors:true,metalness:.28,roughness:.43}),list,!lite,'district-parked')
+  })
+  const cabin = box.clone()
+  const glass = std(pilot ? '#354b61' : '#2a3038', {roughness: 0.1, metalness: 0.6})
+  if (pilot) {
+    const v = cabin.getAttribute('position')
+    for (let i=0;i<v.count;i++) if (v.getY(i)>0) {
+      v.setX(i,v.getX(i)*.88)
+      v.setZ(i,v.getZ(i)*(old ? .73 : .59))
+    }
+    cabin.computeVertexNormals()
+    if (!lite) reflectStreet(glass,false)
+  }
+  batch(G, keep, cabin, glass, cabins)
+  batch(G, keep, new THREE.CylinderGeometry(1, 1, 1, pilot ? 12 : 8), std('#141518'), wheels)
+  if(pilot){
+    batch(G,keep,new THREE.CylinderGeometry(.57,.57,1.04,10),std(old?'#bcb8ab':'#969ca3',{metalness:.52}),wheels,false,'district-hubs')
+    batch(G,keep,new THREE.PlaneGeometry(.98,.94).rotateX(-Math.PI/2),
+      keep(new THREE.MeshBasicMaterial({color:'#201d19',transparent:true,opacity:.32,depthWrite:false})),
+      bodies.flat().map(b=>({...b,y:.046})),false,'district-car-contact')
+  }
+  { const near = bins.slice(0, lite ? 50 : 120), binMat = std(x.town === 'ath' ? '#5f7a5a' : '#6b6f75')
+    realPieces(G, keep, 'trash-can', batch(G, keep, new THREE.CylinderGeometry(0.5, 0.45, 1, 10), binMat, near, false, 'district-bin'), near, 'district-bin', {tint: x.town === 'ath' ? '#5f7a5a' : undefined, tintK: 0.5})
+    batch(G, keep, new THREE.CylinderGeometry(0.5, 0.45, 1, 10), binMat, bins.slice(near.length), false, 'district-bin') }
+  realPieces(G, keep, 'trash-bag', [], bags, 'district-trash-bag')
+  realPieces(G, keep, 'utility-box', [], cabinets, 'district-cabinet')
+  realPieces(G, keep, 'manhole', [], manholes, 'district-manhole')
   batch(G, keep, box.clone(), std(x.town === 'ath' ? '#a8453a' : '#3a5a7a', {metalness: 0.3}), scoot, false, 'district-scooter')
   batch(G, keep, box.clone(), std(x.town === 'ath' ? '#7d8a6e' : '#c9bfa8'), kiosks, !lite, 'district-kiosk')
   batch(G, keep, box.clone(), std('#3d4249'), kroof)

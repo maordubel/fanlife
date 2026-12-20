@@ -58,6 +58,8 @@ const W = (body: CastId, height: number, face: Face, o: Omit<CastWear, 'body' | 
 
 export const CAST_WEAR: Record<string, CastWear> = {
   // the family's people and the corner
+  // his mother: before this she had no sheet and stood in the kitchen on a man's body (stage.ts lookFig read `hex` as male)
+  rachel: W('mother', 1.62, [-.07, .06, -.05, .14, .24, .86, .3, 0], {eyes: '#4e2e16', hair: '#2b1d15', top: '#8a5a4a', pants: '#2e3240', mark: 'hair pinned up, the apron over the house dress'}, [-0.2, 0.1, 0.3, 0.2, 0.4, -0.3], 'warm'),
   amit: W('teen', 1.76, [-.09, .07, -.06, .13, .28, .66, .32, 0], {eyes: '#4e2e16', hair: '#2a1f18', top: '#2c3e6b', pants: '#3a4a6a', mark: 'the paper folded at the small print'}, [-0.4, 0.2, 0.5, -0.3, -0.2, -0.3], 'shy'),
   efi: W('father', 1.83, [.06, -.06, .14, -.04, .045, .77, .05, .1], {eyes: '#24160e', hair: '#1d1612', top: '#2b2b30', pants: '#2f2f35', mark: 'dark curls, the hall keys'}, [0.3, -0.2, -0.3, 0.2, 0.3, 0.5], 'busy'),
   keren: W('mother', 1.66, [-.1, .055, -.12, .16, .15, .84, .28, 0], {eyes: '#4f6a42', hair: '#3b2418', top: '#5a7aa0', pants: '#2c3548', mark: 'curly ponytail, hoops'}, [-0.3, -0.3, 0.7, 0.3, 0.6, -0.2], 'eager'),

@@ -13,6 +13,9 @@ import type {VoxelSkin} from '@/lib/life/universal/skin'
 import {FRONT, GANGWAY, farY, farZ, rowY, rowZ, type StandPlan} from '@/lib/life/hood/places/stand'
 
 export type StandCtx = {
+  field?: THREE.Group
+  standView?: () => 'family' | 'ultras'
+  pilotClub?: string
   calendar?: () => number | null; support?: () => Support; reduced?: boolean
   scene: THREE.Scene; plan: StandPlan; skin: VoxelSkin; lite: boolean; night: boolean; rnd: () => number
   keep: <T extends {dispose(): void}>(x: T) => T
@@ -20,7 +23,7 @@ export type StandCtx = {
   /** registers a material as floor people stand on */ floor: (m: THREE.MeshStandardMaterial) => THREE.MeshStandardMaterial
   banned: (hex: string) => boolean
 }
-export type StandDress = {dispose?: () => void; /** the crowd breathes: called every frame; `roar` 0..1 is a goal going in; `eyeZ` where the lens stands; `hero` where he walks (they make way) */ update(t: number, roar?: number, eyeZ?: number, hero?: {x: number; y: number; z: number}): void; people: number}
+export type StandDress = {dispose?: () => void; /** the crowd breathes: called every frame; `roar` 0..1 is a goal going in; `eyeZ` where the lens stands; `hero` where he walks (they make way) */ update(t: number, roar?: number, eyeZ?: number, hero?: {x: number; y: number; z: number}, /** where the ball is on the pitch: the net it is in billows */ ball?: {x: number; z: number} | null): void; people: number}
 /** how far out in the street the lens may be and still see into the ground (the gate, the tunnel): past it the ground's
  *  own front hides every one of its people, and they were drawn all the same (73k triangles, twice with the mirror) */
 export const STAND_SEEN = 30
@@ -61,6 +64,10 @@ export function dressStand(c: StandCtx): StandDress {
   }
   treads.receiveShadow = true; scene.add(treads, nos)
 
+  // Match actors, painted lines, goal frames and nets share one rigid coordinate frame.
+  const field = c.field ?? new THREE.Group()
+  if (!field.parent) scene.add(field)
+  const firstPitchMesh = scene.children.length
   /* the pitch: grass in two cuts, the lines, the goals, the boards along our side */
   // grass is green for every club: a colour ban is for shirts, cloth, paint and signs, not for the world's own things (owner, 29.11.2026)
   const g = p.pitch, grassHex = '#2f5a2c', grass2 = '#356433'
@@ -73,16 +80,59 @@ export function dressStand(c: StandCtx): StandDress {
     [cx, g.z0, gl, 0.14], [cx, g.z1, gl, 0.14], [g.x0, cz, 0.14, gw], [g.x1, cz, 0.14, gw], [cx, cz, 0.14, gw],
     [g.x0 + 16.5, cz, 0.14, 40.3], [g.x1 - 16.5, cz, 0.14, 40.3], [g.x0 + 8.25, cz - 20.15, 16.5, 0.14], [g.x0 + 8.25, cz + 20.15, 16.5, 0.14], [g.x1 - 8.25, cz - 20.15, 16.5, 0.14], [g.x1 - 8.25, cz + 20.15, 16.5, 0.14],
   ]
+  for(const side of [-1,1]){
+    const x=cx+side*gl/2
+    lines.push([x-side*5.5,cz,.12,18.32],[x-side*11,cz,.24,.24])
+    for(const edge of [-1,1]) lines.push([x-side*2.75,cz+edge*9.16,5.5,.12])
+  }
   const lm = new THREE.InstancedMesh(box, white, lines.length)
   lines.forEach(([x, z, sx, sz], i) => { m4.makeScale(sx, 0.02, sz).setPosition(x, g.y + 0.03, z); lm.setMatrixAt(i, m4) }); scene.add(lm)
   const circle = new THREE.Mesh(keep(new THREE.RingGeometry(9.08, 9.22, 48).rotateX(-Math.PI / 2)), white); circle.position.set(cx, g.y + 0.035, cz); scene.add(circle)
+  // Open front, knotted back and side panels. One reusable grid for both goals.
+  const grid:number[]=[]
+  for(let j=0;j<=36;j++){
+    const z=-3.66+j*7.32/36
+    grid.push(1,0,z,1,2.44,z, 0,2.44,z,1,2.44,z)
+  }
+  for(let j=0;j<=12;j++){
+    const y=j*2.44/12
+    grid.push(1,y,-3.66,1,y,3.66)
+    for(const z of [-3.66,3.66]) grid.push(0,y,z,1,y,z)
+  }
+  for(let j=1;j<8;j++){
+    const x=j/8
+    grid.push(x,2.44,-3.66,x,2.44,3.66)
+    for(const z of [-3.66,3.66]) grid.push(x,0,z,x,2.44,z)
+  }
+  const netGeo=keep(new THREE.BufferGeometry())
+  netGeo.setAttribute('position',new THREE.Float32BufferAttribute(grid,3))
+  const netMat=keep(new THREE.LineBasicMaterial({color:'#fff8e9',transparent:true,opacity:.48,depthWrite:false}))
+  const nets: {m: THREE.LineSegments; x: number; sx: number; k: number}[] = []
   for (const sx of [-1, 1]) { const x = sx < 0 ? g.x0 : g.x1
     for (const sz of [-1, 1]) put(white, 0.12, 2.44, 0.12, x, g.y + 1.22, cz + sz * 3.66, false)
     put(white, 0.12, 0.12, 7.44, x, g.y + 2.44, cz, false)
-    put(keep(std('#f3efe6', {transparent: true, opacity: 0.22, roughness: 1})), 1.6, 2.44, 7.32, x + sx * 0.8, g.y + 1.22, cz, false) }
+    const m=new THREE.LineSegments(netGeo,netMat)
+    m.position.set(x,g.y,cz);m.scale.x=sx*1.6;scene.add(m)
+    nets.push({m,x,sx,k:0}) }
+  // the net a goal goes into billows out and settles (matchday audit 18.12.2026: the goal was a roar and a still net)
+  const billow = (t: number, roar: number, ball?: {x: number; z: number} | null) => { for (const n of nets) {
+    const inIt = !!ball && roar > 0.6 && Math.abs(ball.x - n.x) < 3 && Math.abs(ball.z - cz) < 4.5
+    n.k = inIt ? Math.min(1, n.k + 0.2) : n.k * 0.94
+    const b = n.k * (0.55 + 0.45 * Math.sin(t * 15)) * 0.45; n.m.scale.x = n.sx * 1.6 * (1 + b) } }
   const nb = Math.floor(gl / 6), boards = new THREE.InstancedMesh(box, keep(std('#ffffff', {roughness: 0.5})), nb * 2)
   for (let k = 0; k < nb; k++) for (const [j, z] of [g.z1 + 2.2, g.z0 - 2.2].entries()) { m4.makeScale(5.8, 0.9, 0.1).setPosition(g.x0 + 3 + k * 6, g.y + 0.5, z); boards.setMatrixAt(k * 2 + j, m4); boards.setColorAt(k * 2 + j, col.set(shirts[(k + j) % shirts.length]!)) }
   scene.add(boards)
+  for(const mesh of scene.children.slice(firstPitchMesh)) field.add(mesh)
+  // Rotate around midfield, then bring the near goal line to the old touchline.
+  // Leave the pitch simulation, replay coordinates and net impact tests in metres.
+  let endView = false
+  function orient(end:boolean) {
+    if(end===endView) return
+    endView=end
+    field.rotation.y=end ? Math.PI/2 : 0
+    field.position.set(end ? -cz : 0,0,end ? g.z1-gl/2 : 0)
+    field.updateMatrixWorld(true)
+  }
 
   /* the far stand: steps going up and away, a roof over the back rows */
   const f = p.far, fw = f.x1 - f.x0, fsteps = new THREE.InstancedMesh(box, dark, f.rows)
@@ -95,7 +145,9 @@ export function dressStand(c: StandCtx): StandDress {
   if (c.calendar) {
     const season = terraceSeason(c)
     const calendar = c.calendar
-    return {people: 0, dispose: season.dispose, update(t, roar, eyeZ, hero) {
+    return {people: 0, dispose: season.dispose, update(t, roar, eyeZ, hero, ball) {
+      orient(c.standView?.()==='ultras')
+      billow(t, roar ?? 0, ball)
       const yr = calendar()
       season.update(t, yr ?? 1988, roar ?? 0, eyeZ === undefined || eyeZ < p.wallZ + STAND_SEEN, c.support?.(), eyeZ === undefined || eyeZ < p.wallZ, hero)
     }}
@@ -137,7 +189,7 @@ export function dressStand(c: StandCtx): StandDress {
     scene.add(m) }
   void near
   let seen = true
-  return {people: n, update(t: number, roar = 0, eyeZ?: number, hero?: {x: number; y: number; z: number}) { live.uT.value = t; live.uRoar.value = roar; if (hero) live.uHero.value.set(hero.x, hero.y, hero.z)
+  return {people: n, update(t: number, roar = 0, eyeZ?: number, hero?: {x: number; y: number; z: number}, ball?: {x: number; z: number} | null) { billow(t, roar, ball); live.uT.value = t; live.uRoar.value = roar; if (hero) live.uHero.value.set(hero.x, hero.y, hero.z)
     // layers, never `visible`: off the camera's layer while the ground's front stands between the lens and them
     const now = eyeZ === undefined || eyeZ < p.wallZ + STAND_SEEN
     if (now !== seen) { seen = now; for (const m of [body, leg, head]) m.layers.mask = now ? 1 : 2 } }}

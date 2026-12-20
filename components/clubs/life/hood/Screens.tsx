@@ -1,9 +1,11 @@
 'use client'
 /** LIFE · the game — the screens that are not the street: boot, title, name entry, cinematic, pause, settings, help, job card. */
+import {LANGS, screenLang} from '@/lib/life/hood/lang'
 import Link from 'next/link'
 import {useEffect, useRef, useState, type ReactNode} from 'react'
 import {MUSIC_STEPS, type HoodSettings} from '@/lib/life/hood/save'
 import {Icon} from './Icons'
+import {useLore} from '@/components/life/entry/lore'
 import {Spin} from './Spin'
 import {CardBtn, LgCard} from './card/Card'
 import {useHoldLane} from './card/bus'
@@ -18,8 +20,8 @@ export function Wordmark({className}: {className?: string}) {
 }
 
 export function Boot({w, out, k = 0}: {w: (k: string) => string; out: boolean; /** how much of the street is ready, 0..1 (scripts, people, the street, its textures and shaders) */ k?: number}) {
-  const pc = Math.round(Math.max(0, Math.min(1, k)) * 100)
-  return <div className={css.lgBoot} style={out ? {opacity: 0, pointerEvents: 'none'} : undefined} role="status" aria-label={w('hood.boot')}><Wordmark /><p><Spin w={w} />{w('hood.boot')}</p><div className={css.lgBootBar} role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pc} aria-label={w('hood.boot')}><i style={{transform: `scaleX(${pc / 100})`}} /></div></div>
+  const pc = Math.round(Math.max(0, Math.min(1, k)) * 100), lore = useLore(out)
+  return <div className={css.lgBoot} style={out ? {opacity: 0, pointerEvents: 'none'} : undefined} role="status" aria-label={w('hood.boot')}><Wordmark /><p><Spin w={w} />{w('hood.boot')}</p><div className={css.lgBootBar} role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pc} aria-label={w('hood.boot')}><i style={{transform: `scaleX(${pc / 100})`}} /></div><p key={lore} className={css.lgBootLore} aria-live="off">{w(`hood.lore.${lore}`)}</p></div>
 }
 
 /** whose game this is: the edition's own mark beside the words (FAN LIFE's roundel; rule two-logos) */
@@ -103,12 +105,14 @@ export function Pause({w, mark, crest, club, name, thought, captions, onCaptions
   useHoldLane()
   const first = useRef<HTMLButtonElement | null>(null)
   useEffect(() => { first.current?.focus({preventScroll: true}) }, [])
-  const items: [string, () => void, 'chevron' | 'map' | 'bag' | 'back', boolean?][] = [[w('hood.pause.resume'), onResume, 'chevron', true], [w('hood.pause.map'), onMap, 'map'], [w('hood.pause.bag'), onBag, 'bag'], ...(onCupboard ? [[w('hood.pause.cupboard'), onCupboard, 'chevron'] as [string, () => void, 'chevron']] : []), ...(onPeople ? [[w('hood.pause.people'), onPeople, 'chevron'] as [string, () => void, 'chevron']] : []), ...(onShops ? [[w('hood.pause.shops'), onShops, 'chevron'] as [string, () => void, 'chevron']] : []), ...(onPhoto ? [[w('hood.pause.photo'), onPhoto, 'chevron'] as [string, () => void, 'chevron']] : []), ...(onCaptions ? [[w(captions ? 'hood.pause.captions.on' : 'hood.pause.captions.off'), onCaptions, 'chevron'] as [string, () => void, 'chevron']] : []), [w('hood.pause.settings'), onSettings, 'chevron'], [w('hood.pause.help'), onHelp, 'chevron'], [w('hood.pause.quit'), onQuit, 'back']]
+  // every way out of the pause with its own mark (owner, 18.12.2026: "LIFE's kit on every button, a full experience")
+  type Ic = import('./Icons').IconName
+  const items: [string, () => void, Ic, boolean?][] = [[w('hood.pause.resume'), onResume, 'play', true], [w('hood.pause.map'), onMap, 'map'], [w('hood.pause.bag'), onBag, 'bag'], ...(onCupboard ? [[w('hood.pause.cupboard'), onCupboard, 'trophy'] as [string, () => void, Ic]] : []), ...(onPeople ? [[w('hood.pause.people'), onPeople, 'people'] as [string, () => void, Ic]] : []), ...(onShops ? [[w('hood.pause.shops'), onShops, 'cart'] as [string, () => void, Ic]] : []), ...(onPhoto ? [[w('hood.pause.photo'), onPhoto, 'photo'] as [string, () => void, Ic]] : []), ...(onCaptions ? [[w(captions ? 'hood.pause.captions.on' : 'hood.pause.captions.off'), onCaptions, 'captions'] as [string, () => void, Ic]] : []), [w('hood.pause.settings'), onSettings, 'cog'], [w('hood.pause.help'), onHelp, 'help'], [w('hood.pause.quit'), onQuit, 'leave']]
   return (
     <section className={css.lgScreen + ' ' + css.lgPause} data-solid="true" aria-label={w('hood.pause.title')} data-life="hood-pause">
-      <div className={css.lgPauseHead}><Brand w={w} mark={mark} /><h1 className={css.lgH1}>{w('hood.pause.title')}</h1><p className={css.lgClub} data-crest={!!crest} style={{margin: 0}}>{crest && <img src={crest} alt="" width={34} height={34} decoding="async" />}{[club, name].filter(Boolean).join(' · ')}</p></div>
+      <div className={css.lgPauseHead}><Brand w={w} mark={mark} />{/* eslint-disable-next-line @next/next/no-img-element */}<img className={css.lgBrush} src="/life/ui/life-logo.webp" alt="" aria-hidden="true" width={508} height={326} decoding="async" /><h1 className={css.lgH1 + ' ' + css.lgPausedTitle}>{w('hood.pause.title')}</h1><p className={css.lgClub} data-crest={!!crest} style={{margin: 0}}>{crest && <img src={crest} alt="" width={34} height={34} decoding="async" />}{[club, name].filter(Boolean).join(' · ')}</p></div>
       <div className={css.lgPauseList}>
-        {items.map(([label, fn, icon, primary], i) => <button key={label} ref={i === 0 ? first : undefined} type="button" className={css.lgBtn} data-primary={!!primary} style={{'--i': i} as React.CSSProperties} onClick={fn}>{label}<Icon n={icon} /></button>)}
+        {items.map(([label, fn, icon, primary], i) => <button key={label} ref={i === 0 ? first : undefined} type="button" className={css.lgBtn + ' ' + css.lgTile} data-primary={!!primary} data-out={i === items.length - 1} style={{'--i': i} as React.CSSProperties} onClick={fn}><i aria-hidden="true"><Icon n={icon} /></i><span>{label}</span>{primary && <b aria-hidden="true"><Icon n="chevron" /></b>}</button>)}
       </div>
       {thought && <p className={css.lgThought} data-life="hood-thought"><small>{w('hood.thought.kicker')}</small>{thought}</p>}
       {welcome && <p className={css.lgSaved} role="status" data-life="hood-welcome">{w('hood.pause.welcome')}</p>}
@@ -186,6 +190,12 @@ export function Settings({w, s, quality, onChange, onBack, hud, keys}: {w: W; /*
             </div>
           </>}
           {tab === 'access' && <>
+            <div className={css.lgRow}><span id="lg-lang">{w('hood.set.lang')}</span>
+              <div className={css.lgSeg} role="radiogroup" aria-labelledby="lg-lang" data-life="hood-set-lang">
+                {LANGS.map(k => <button key={k} type="button" role="radio" lang={k} aria-checked={screenLang() === k} onClick={() => onChange({...s, lang: k})}>{w(`hood.set.lang.${k}`)}</button>)}
+              </div>
+            </div>
+            <p className={css.lgNote}>{w('hood.set.note.lang')}</p>
             <Switch w={w} label={w('hood.set.reduced')} on={s.reduced} onChange={v => onChange({...s, reduced: v})} />
             {hud?.('access')}
             <p className={css.lgNote}>{w('hood.set.note.reduced')}</p>

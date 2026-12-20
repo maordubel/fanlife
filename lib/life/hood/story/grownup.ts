@@ -65,6 +65,11 @@ export type FlatKind = 'cheap' | 'average' | 'luxury'
 export const FLATS: readonly FlatKind[] = ['cheap', 'average', 'luxury']
 export const FLAT = 'flat', OWN_HOME = 'home:own', BEHIND = 'flat:behind'
 export const flatFlag = (k: FlatKind) => `flat:${k}`
+/** the flat he lives in now, as the street's venue (places/venue.ts FLAT_VENUES), or null while he lives at his parents' */
+export function homeVenue(flags: Readonly<Record<string, string | number | boolean>>): 'flat_cheap' | 'flat_average' | 'flat_luxury' | null {
+  const k = flags[FLAT]
+  return flags[OWN_HOME] && (k === 'cheap' || k === 'average' || k === 'luxury') ? `flat_${k}` : null
+}
 /** rent a week, and what moving in takes (the deposit; he must also hold the first week's rent), in the life's own money */
 export const RENT: Readonly<Record<FlatKind, number>> = {cheap: 1, average: 2, luxury: 4}
 export const DEPOSIT: Readonly<Record<FlatKind, number>> = {cheap: 0, average: 4, luxury: 10}

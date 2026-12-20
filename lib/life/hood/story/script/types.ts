@@ -18,9 +18,10 @@ import {CARD_ACTS} from '../../acts/card-ids'
 import {PATH_ACTS} from '../../acts/path-ids'
 import {BIBLE_ACTS} from '../../acts/bible-ids'
 import {ARC_ACTS} from '../../acts/arc-ids'
+import {MINI_ACTS} from '../../acts/mini-ids'
 
 /** the activities played as a real act on touch (`lib/life/hood/acts`), each opened by one line of the street */
-export const ACTS = ['radio-dial', 'first-touch', 'drawer-pull', 'coin-count', 'packet-open', 'terrace-echo', 'last-bus', 'spot-the-shirt', 'shirt-rescue', 'banner-crew', 'penalty-wall', 'find-my-people', 'pocket-check', 'three-yeses', ...CARD_ACTS, ...PATH_ACTS, ...BIBLE_ACTS, ...ARC_ACTS] as const
+export const ACTS = ['radio-dial', 'first-touch', 'drawer-pull', 'coin-count', 'packet-open', 'terrace-echo', 'last-bus', 'spot-the-shirt', 'shirt-rescue', 'banner-crew', 'penalty-wall', 'find-my-people', 'pocket-check', 'three-yeses', ...CARD_ACTS, ...PATH_ACTS, ...BIBLE_ACTS, ...ARC_ACTS, ...MINI_ACTS] as const
 export type ActId = typeof ACTS[number]
 
 export type ScriptWay = {

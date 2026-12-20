@@ -175,6 +175,80 @@
         "webm": 527338,
         "m4a": 665836
       }
+    },
+    {
+      "id": "maps-of-copper-and-clay",
+      "title": "Maps of Copper and Clay",
+      "seconds": 177.27,
+      "bpm": 136,
+      "lufs": -20.0,
+      "sourceLufs": -11.8,
+      "tags": [
+        "map",
+        "memory",
+        "travel"
+      ],
+      "drive": null,
+      "bytes": {
+        "webm": 1596260,
+        "m4a": 1816079
+      }
+    },
+    {
+      "id": "steps-to-the-terrace",
+      "title": "Steps to the Terrace",
+      "seconds": 179.25,
+      "bpm": 161,
+      "lufs": -20.0,
+      "sourceLufs": -12.1,
+      "tags": [
+        "payoff",
+        "matchday",
+        "ending"
+      ],
+      "drive": null,
+      "bytes": {
+        "webm": 1565531,
+        "m4a": 1838481
+      }
+    },
+    {
+      "id": "cobblestones-and-saltwater",
+      "title": "Cobblestones and Saltwater",
+      "seconds": 177.21,
+      "bpm": 161,
+      "lufs": -20.0,
+      "sourceLufs": -12.1,
+      "tags": [
+        "urgent",
+        "chase",
+        "away",
+        "coast"
+      ],
+      "drive": null,
+      "bytes": {
+        "webm": 1555950,
+        "m4a": 1815820
+      }
+    },
+    {
+      "id": "against-the-concrete-wall",
+      "title": "Against the Concrete Wall",
+      "seconds": 171.26,
+      "bpm": 123,
+      "lufs": -20.0,
+      "sourceLufs": -12.8,
+      "tags": [
+        "drama",
+        "choice",
+        "miss",
+        "hall"
+      ],
+      "drive": null,
+      "bytes": {
+        "webm": 1428403,
+        "m4a": 1757636
+      }
     }
   ],
   "failed": []

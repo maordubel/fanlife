@@ -15,16 +15,19 @@ import {get, go, talk, sf} from './types'
 export type BioId = 'yard' | 'kiosk' | 'crew' | 'maker' | 'hall' | 'music' | 'away' | 'family'
 export type Bio = {id: BioId; code: string; age: number; giver: [CastWho, PersonId]; place: PlaceId; opens: readonly string[]}
 
-/** the catalog's eight, in order; `opens` is what each one opens later (careers JOB*, identities T*) */
+/** the catalog's eight, in order; `opens` is what each one opens later (careers JOB*, identities T*, routes R-*). Every path of
+ *  the catalog has a biography that opens it (owner, 19.12.2026, ledger question 9: "put it in order and make every path openable
+ *  logically"): the radio to the music, the kit room to the yard, the steward's seat to the family, the camera and the
+ *  fanzine to the maker, the civic roads to the hall, the far roads to the away days, the chronicler to the kiosk's ledger */
 export const BIOS: readonly Bio[] = [
-  {id: 'yard', code: 'BIO-01', age: 11, giver: ['amit', 'mate'], place: 'pitch', opens: ['T01', 'JOB01', 'JOB03', 'JOB26', 'JOB02', 'JOB23', 'JOB18', 'JOB25']},
-  {id: 'kiosk', code: 'BIO-02', age: 11, giver: ['kiosk', 'kiosk'], place: 'kiosk', opens: ['T01', 'JOB09', 'JOB27', 'JOB03', 'JOB18', 'JOB25', 'JOB20']},
-  {id: 'crew', code: 'BIO-03', age: 16, giver: ['mate', 'mate'], place: 'corner', opens: ['T01', 'JOB07', 'T15', 'JOB18', 'JOB20', 'JOB15', 'JOB03']},
-  {id: 'maker', code: 'BIO-04', age: 16, giver: ['mate', 'mate'], place: 'school', opens: ['T01', 'T15', 'JOB10', 'JOB11', 'JOB14', 'JOB20', 'JOB24']},
-  {id: 'hall', code: 'BIO-05', age: 7, giver: ['efi', 'neighbour'], place: 'school', opens: ['T01', 'JOB14', 'JOB21', 'JOB20', 'JOB09', 'JOB02']},
-  {id: 'music', code: 'BIO-06', age: 17, giver: ['keren', 'neighbour'], place: 'school', opens: ['T01', 'JOB24', 'JOB11', 'JOB27', 'JOB03', 'JOB22']},
-  {id: 'away', code: 'BIO-07', age: 18, giver: ['mate', 'mate'], place: 'corner', opens: ['T01', 'JOB22', 'JOB12', 'T10', 'JOB15', 'JOB23', 'JOB18']},
-  {id: 'family', code: 'BIO-08', age: 16, giver: ['dad', 'dad'], place: 'home', opens: ['T01', 'T04', 'JOB07', 'JOB18', 'T07', 'JOB03', 'T18']},
+  {id: 'yard', code: 'BIO-01', age: 11, giver: ['amit', 'mate'], place: 'pitch', opens: ['T01', 'JOB01', 'JOB03', 'JOB26', 'JOB02', 'JOB23', 'JOB18', 'JOB25', 'JOB05', 'R-STORY']},
+  {id: 'kiosk', code: 'BIO-02', age: 11, giver: ['kiosk', 'kiosk'], place: 'kiosk', opens: ['T01', 'JOB09', 'JOB27', 'JOB03', 'JOB18', 'JOB25', 'JOB20', 'JOB13', 'T05', 'T22', 'R-OWNER']},
+  {id: 'crew', code: 'BIO-03', age: 16, giver: ['mate', 'mate'], place: 'corner', opens: ['T01', 'JOB07', 'T15', 'JOB18', 'JOB20', 'JOB15', 'JOB03', 'JOB06', 'T11', 'T26', 'R-TER']},
+  {id: 'maker', code: 'BIO-04', age: 16, giver: ['mate', 'mate'], place: 'school', opens: ['T01', 'T15', 'JOB10', 'JOB11', 'JOB14', 'JOB20', 'JOB24', 'JOB08', 'JOB16', 'JOB17', 'T14', 'R-CREATE']},
+  {id: 'hall', code: 'BIO-05', age: 7, giver: ['efi', 'neighbour'], place: 'school', opens: ['T01', 'JOB14', 'JOB21', 'JOB20', 'JOB09', 'JOB02', 'JOB19', 'T16', 'T19', 'R-COMM']},
+  {id: 'music', code: 'BIO-06', age: 17, giver: ['keren', 'neighbour'], place: 'school', opens: ['T01', 'JOB24', 'JOB11', 'JOB27', 'JOB03', 'JOB22', 'JOB04', 'T12', 'T17', 'R-CREATE']},
+  {id: 'away', code: 'BIO-07', age: 18, giver: ['mate', 'mate'], place: 'corner', opens: ['T01', 'JOB22', 'JOB12', 'T10', 'JOB15', 'JOB23', 'JOB18', 'T09', 'T21', 'R-ABROAD', 'R-WAY', 'R-DIST']},
+  {id: 'family', code: 'BIO-08', age: 16, giver: ['dad', 'dad'], place: 'home', opens: ['T01', 'T04', 'JOB07', 'JOB18', 'T07', 'JOB03', 'T18', 'T02', 'T03', 'T20', 'T23', 'T24', 'T25']},
 ]
 export const leanFlag = (b: BioId) => `bio:lean:${b}`
 export const bioFlag = (b: BioId) => `bio:${b}`

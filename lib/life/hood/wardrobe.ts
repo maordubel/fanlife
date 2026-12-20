@@ -18,7 +18,7 @@
 import {SHIRT_PRICE} from './slip'
 import {kitOfYear, yearOf, type HoodThings, type KitThing} from './things'
 
-export type How = 'first' | 'window' | 'dads' | 'bought' | 'given'
+export type How = 'first' | 'window' | 'dads' | 'bought' | 'given' | /** a shirt he owns for real, worn from the Swap Room (swapRoom.ts) */ 'real'
 export type Outcome = 'won' | 'drew' | 'lost'
 export type Flags = Readonly<Record<string, string | number | boolean>>
 export type WardState = {born: number | null | undefined; age: number; /** the old `shirt` keep: the first shirt */ keeps: readonly string[]; flags: Flags; bonds: Readonly<Record<string, number>>; /** the seasons bought at the kiosk (the cupboard's own list) */ bought: readonly number[]}
@@ -38,7 +38,7 @@ export function ownedHow(things: HoodThings | null | undefined, s: WardState): M
   if (s.flags['scene:the-window-shirt']) add(kitOfYear(things, yearOf(s.born, WINDOW_AT)), 'window')
   for (const y of s.bought) add(things.kits.find(k => k.year === y) ?? null, 'bought')
   if ((s.bonds.dad ?? 0) >= DADS_BOND && s.age >= DADS_AGE && out.size) { const early = kitOfYear(things, (s.born as number) + 2); if (early && early.year < (s.born as number) + FIRST_AT) add(early, 'dads') }
-  for (const k of things.kits) if (s.flags[shirtFlag(k.year)]) add(k, 'given')
+  for (const k of things.kits) if (s.flags[shirtFlag(k.year)]) add(k, s.flags[shirtFlag(k.year)] === 'real' ? 'real' : 'given')
   return out
 }
 

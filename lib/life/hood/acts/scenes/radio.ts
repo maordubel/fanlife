@@ -15,6 +15,9 @@ export const radioScene = {
   draw(g: G, W: number, H: number, st: ActState, ink: Ink, now: number, fx: Fx) {
     const s = st as Radio, u = W / 640, frame = Math.floor(now * 24)
     if (surface(g, 0, W, H)) {
+      // the set hook (stage.ts): away from home the kitchen window behind the set is the room he is in (the kiosk's counter, the terrace)
+      const away = fx.stage && fx.stage.set !== 'home' && fx.stage.set !== 'flat' ? fx.stage.plate : null
+      if (away && texture(g, away, 0, 0, W, H * 0.3, 1)) { g.fillStyle = lin(g, 0, H * 0.18, 0, H * 0.31, [[0, alpha(LOOK.room, 0)], [1, alpha(LOOK.room, 0.92)]]); g.fillRect(0, H * 0.18, W, H * 0.13) }
       const lift = s.mumHolds ? 1 : s.aerial
       const x = W * 0.79, top = 0.319 * H, tx = W * (0.79 - 0.23 * lift), ty = top - H * (0.04 + 0.24 * lift)
       g.lineCap = 'round'
@@ -72,7 +75,7 @@ export const radioScene = {
 
     // the kitchen: tiles behind, the window's morning on the left, the counter
     room(g, W, H, {base: LOOK.room, lit: LOOK.roomLit, lamp: {x: 0.25, y: 0.25}})
-    texture(g, '/life/art/kitchen.webp', 0, 0, W, H * 0.66, 0.85)
+    texture(g, fx.stage?.plate ?? '/life/worker/universal/kitchen.webp', 0, 0, W, H * 0.66, 0.85)
     g.fillStyle = lin(g, 0, 0, 0, H * 0.52, [[0, alpha(LOOK.room, 0.1)], [1, alpha(LOOK.room, 0.75)]])
     g.fillRect(0, 0, W, H * 0.52)
     g.strokeStyle = alpha(LOOK.paper, 0.05); g.lineWidth = 2

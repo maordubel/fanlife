@@ -76,8 +76,8 @@ export const ERA_DRESS: Readonly<Record<Decade, EraDress>> = {
  * Lamp colours stay under 30 degrees of hue or desaturated (never yellow, rule 8). With no year: today's mix.
  */
 export function lampTone(d: Decade | null): {head: string; pool: string; cars: string[]} {
-  const head = d === '70s' || d === '80s' || d === '90s' ? '#ff9440' : d === '00s' ? '#ffac6a' : d ? '#f4e6da' : '#ffa862'
-  const pool = d === '70s' || d === '80s' || d === '90s' ? '#ff8a3a' : d === '00s' ? '#ffa264' : d ? '#e8dcd2' : '#ffa862'
+  const head = d === '70s' || d === '80s' || d === '90s' ? '#ffaa44' : d === '00s' ? '#ffbe6e' : d ? '#f4e6da' : '#ffa862'
+  const pool = d === '70s' || d === '80s' || d === '90s' ? '#ffa040' : d === '00s' ? '#ffb468' : d ? '#e8dcd2' : '#ffa862'
   return {head, pool, cars: d ? [...ERA_DRESS[d].paint] : ['#ece8de', '#2c3a55', '#9a3a2c', '#3f5f4c', '#6b6f78']}
 }
 

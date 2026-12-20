@@ -13,7 +13,8 @@ import {useCallback, useEffect, useRef, useState, type CSSProperties, type Point
 import {COUNT, countBeat, introGoalKey, starsOf, type ShellHud, type ShellPhase} from '@/lib/life/hood/acts/shell'
 import type {Tier} from '@/lib/life/hood/acts/juice'
 import {sfx} from '@/lib/life/hood/sfx'
-import {guide, type Cue} from '@/lib/life/hood/acts/touchGuide'
+import type {Cue} from '@/lib/life/hood/acts/touchGuide'
+import type {ActStage} from '@/lib/life/hood/acts/stage'
 import type {ActId} from '@/lib/life/hood/story/script/types'
 import css from './ActShell.module.css'
 
@@ -46,12 +47,14 @@ export function useActFlow(o: {reduced?: boolean; onGo?: () => void} = {}) {
 
 export type ShellOutcome = {tier: Tier; stat: {key: string; vars: Record<string, string>} | null; story: string; progress: number}
 
-export function ActShell({w, act, flow, hud, cue, onCommand, band, streak = 0, outcome, canRetry, reduced = false, aspect, playfield, tapLabel, onTap, onRetry, onContinue, onLeave, hint, controls = [], onControl}: {
+export function ActShell({w, act, stage, flow, hud, cue, onCommand, band, streak = 0, outcome, canRetry, reduced = false, aspect, playfield, tapLabel, onTap, onRetry, onContinue, onLeave, hint, controls = [], onControl}: {
   /** the act's own controls (U35, U36): labels already in words, held or tapped, with a fill when they carry a value */
   controls?: readonly {id: string; label: string; hold?: boolean; value: number | null}[]
   onControl?: (id: string, on: boolean, cancelled?: boolean) => void
   w: W
   act: ActId
+  /** where it is played (`acts/stage.ts`): the room behind the playfield and the line that says where he is */
+  stage?: ActStage
   cue: Cue
   onCommand: (n:number)=>void
   band?: [number,number]
@@ -75,7 +78,7 @@ export function ActShell({w, act, flow, hud, cue, onCommand, band, streak = 0, o
 }) {
   const {phase} = flow, beat = phase === 'count' ? countBeat(flow.countT) : null
   const title = w(`story.act.${act}.title`), goal = w(introGoalKey(act))
-  const [verb,first,details]=guide[act]
+  const verb = w(`story.act.${act}.verb`), first = w(`story.act.${act}.touch`), details = w(`story.act.${act}.detail`)
   const helpButton=useRef<HTMLButtonElement>(null)
   useEffect(()=>{
     if(!flow.paused)return
@@ -84,9 +87,10 @@ export function ActShell({w, act, flow, hud, cue, onCommand, band, streak = 0, o
     return ()=>window.removeEventListener('keydown',key,true)
   },[flow.paused,flow.setPaused])
   const stars = outcome ? starsOf(outcome.tier) : 0
-  const style = {'--act-aspect': String(aspect)} as CSSProperties
+  // the room he is in, behind the playfield (a club's own picture, or none: the set is then drawn in its colours)
+  const style = {'--act-aspect': String(aspect), ...(stage?.plate ? {'--location': `url('${stage.plate}')`} : {})} as CSSProperties
   return (
-    <section className={css.shell} style={style} data-life="hood-act" data-paused={flow.paused} data-act={act} data-phase={phase} data-done={phase === 'result'} data-tier={outcome?.tier} data-reduced={reduced} aria-label={title}>
+    <section className={css.shell} style={style} data-life="hood-act" data-paused={flow.paused} data-act={act} data-phase={phase} data-done={phase === 'result'} data-tier={outcome?.tier} data-reduced={reduced} data-set={stage?.set} data-plate={stage ? (stage.plate ? 'on' : 'drawn') : undefined} data-live={stage?.live || undefined} aria-label={title}>
       <div className={css.stage}>
         {phase === 'play' && <Hud w={w} hud={hud} streak={streak} reduced={reduced} where="top" />}
         <div className={css.field} data-life="act-field">
@@ -101,9 +105,10 @@ export function ActShell({w, act, flow, hud, cue, onCommand, band, streak = 0, o
         {phase === 'intro' && (
           <div className={css.intro}>
             <p className={css.kicker}>{w('story.act.shell.kicker')}</p>
+            {stage && <p className={css.where} data-life="act-where" data-set={stage.set}><PinIcon />{w(stage.label)}</p>}
             <h1 className={css.title}>{title}</h1>
-            <p className={css.goal}>{act==='first-touch'?cue.line:first}</p>
-            <button type="button" className={'min-h-tap ' + css.play} data-life="act-play" onClick={flow.start} autoFocus><PlayIcon /><span>{w('story.act.shell.play')} · {act==='first-touch'?'Kick':verb}</span></button>
+            <p className={css.goal}>{first}</p>
+            <button type="button" className={'min-h-tap ' + css.play} data-life="act-play" onClick={flow.start} autoFocus><PlayIcon /><span>{w('story.act.shell.play')} · {verb}</span></button>
             <button type="button" className={'min-h-tap ' + css.quiet} data-life="act-done" onClick={onLeave}>{w('story.act.leave')}</button>
           </div>
         )}
@@ -126,8 +131,8 @@ export function ActShell({w, act, flow, hud, cue, onCommand, band, streak = 0, o
                 {...(c.hold ? {onPointerDown: (e: ReactPointerEvent<HTMLButtonElement>) => { e.currentTarget.setPointerCapture(e.pointerId); onControl?.(c.id, true) }, onPointerUp: () => onControl?.(c.id, false), onPointerCancel: () => onControl?.(c.id, false, true), onContextMenu: (e: React.MouseEvent)=>e.preventDefault()} : {onClick: () => onControl?.(c.id, true)})}>{c.label}</button>))}</div>}
 
             <div className={css.row}>
-              <button ref={helpButton} type="button" className={css.help} data-life="act-help" aria-label="Pause and show instructions" onClick={()=>flow.setPaused(true)} disabled={phase!=='play'}>?</button>
-              <button type="button" className={css.assist} data-life="act-tap" title={tapLabel} aria-label={'Assist · '+tapLabel} disabled={phase !== 'play'} onClick={onTap}><HandIcon /><span>Assist</span></button>
+              <button ref={helpButton} type="button" className={css.help} data-life="act-help" aria-label={w('story.act.shell.help-aria')} onClick={()=>flow.setPaused(true)} disabled={phase!=='play'}>?</button>
+              <button type="button" className={css.assist} data-life="act-tap" title={tapLabel} aria-label={w('story.act.shell.assist-aria', {what: tapLabel})} disabled={phase !== 'play'} onClick={onTap}><HandIcon /><span>{w('story.act.shell.assist')}</span></button>
               <button type="button" className={css.leave} data-life="act-done" onClick={onLeave} aria-label={w('story.act.leave')}><CloseIcon /></button>
             </div>
           </div>
@@ -145,18 +150,18 @@ export function ActShell({w, act, flow, hud, cue, onCommand, band, streak = 0, o
               {canRetry && <button type="button" className={css.retry} data-life="act-again" onClick={onRetry} autoFocus><RetryIcon /><span>{w('story.act.shell.retry')}</span></button>}
               <button type="button" className={css.cont} data-primary={!canRetry} data-life="act-continue" onClick={onContinue}><span>{w('story.act.carry-on')}</span><ArrowIcon /></button>
             </div>
-            <Moment act={act} title={title} stars={stars} verdict={w(`story.act.tier.${outcome.tier}`)} stat={outcome.stat ? w(outcome.stat.key, outcome.stat.vars) : w('story.act.shell.progress', {n: String(Math.round(outcome.progress * 100))})} />
+            <Moment w={w} act={act} plate={stage?.plate ?? null} title={title} stars={stars} verdict={w(`story.act.tier.${outcome.tier}`)} stat={outcome.stat ? w(outcome.stat.key, outcome.stat.vars) : w('story.act.shell.progress', {n: String(Math.round(outcome.progress * 100))})} />
 
           </div>
         )}
       </div>
-      {flow.paused&&<div className={css.pause + ' z-[80]'} role="dialog" aria-modal="true" aria-label="How to play" data-life="act-paused">
-        <div><small>PAUSED &nbsp; / &nbsp; HOW TO PLAY</small><h2>{title}</h2>
+      {flow.paused&&<div className={css.pause + ' z-[80]'} role="dialog" aria-modal="true" aria-label={w('story.act.shell.how')} data-life="act-paused">
+        <div><small>{w('story.act.shell.paused')}</small><h2>{title}</h2>
           <strong>{cue.line}</strong>
-          <p>{act==='first-touch'&&cue.line.includes('runner')?'Flick into the space ahead of the moving runner. Lead your pass so you reach the same spot together.':details}</p>
+          <p>{act==='first-touch'&&cue.line===w('story.act.cue.kick-pass')?w('story.act.first-touch.lead'):details}</p>
           {hint&&hint!==goal&&hint!==cue.line&&<p>{hint}</p>}
-          <p className={css.auto}>Assist · {tapLabel}</p>
-          <button type="button" autoFocus data-life="act-resume" onClick={()=>{flow.setPaused(false);requestAnimationFrame(()=>helpButton.current?.focus())}}>Resume</button>
+          <p className={css.auto}>{w('story.act.shell.assist-aria', {what: tapLabel})}</p>
+          <button type="button" autoFocus data-life="act-resume" onClick={()=>{flow.setPaused(false);requestAnimationFrame(()=>helpButton.current?.focus())}}>{w('story.act.shell.resume')}</button>
         </div>
       </div>}
     </section>
@@ -188,15 +193,16 @@ const CloseIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 
 const StarIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 6.1 6.6.7-5 4.5 1.4 6.6L12 17.2l-5.8 3.3 1.4-6.6-5-4.5 6.6-.7z" fill="currentColor" /></svg>
 const RetryIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
 const ArrowIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+const PinIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" /><circle cx="12" cy="10" r="2.3" fill="currentColor" /></svg>
 const StoryIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5z M15 4v4h4 M8 12h8M8 16h6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" /></svg>
 
 
 /** Print the player's result locally. No account data, upload or automatic sharing. */
-function Moment({act, title, stars, verdict, stat}: {act: string; title: string; stars: number; verdict: string; stat: string}) {
-  const [label, setLabel] = useState('Save story')
+function Moment({w, act, plate, title, stars, verdict, stat}: {w: W; act: string; plate: string | null; title: string; stars: number; verdict: string; stat: string}) {
+  const [label, setLabel] = useState(() => w('story.act.shell.save'))
   async function save(button: HTMLButtonElement) {
-    if (label === 'Preparing…') return
-    setLabel('Preparing…')
+    if (label === w('story.act.shell.saving')) return
+    setLabel(w('story.act.shell.saving'))
     try {
       const field = button.closest('[data-life="hood-act"]')
       const frame = field?.querySelector('canvas')
@@ -222,7 +228,8 @@ function Moment({act, title, stars, verdict, stat}: {act: string; title: string;
       } else {
         // A 3D result uses the venue art. Never capture other canvases or the surrounding page.
         const scene = new Image()
-        scene.src = act === 'terrace-echo' || act === 'banner-crew' ? '/life/art/standCrowd.webp' : act === 'last-bus' || act === 'four-journeys' ? '/life/art/street.webp' : '/life/art/schoolyard.webp'
+        // the room he played it in (stage.ts), never another club's stand; else a neutral yard every club may show
+        scene.src = plate ?? '/life/worker/universal/schoolyard.webp'
         await scene.decode()
         fill(scene, scene.naturalWidth, scene.naturalHeight)
       }
@@ -230,7 +237,7 @@ function Moment({act, title, stars, verdict, stat}: {act: string; title: string;
       g.fillStyle = paper; g.fillRect(0, 0, 1080, 1920)
       g.fillStyle = accent; g.fillRect(54, 100, 54, 12)
       g.fillStyle = ink; g.font = '58px ' + face; g.fillText('FAN LIFE', 54, 185)
-      g.font = 'bold 25px monospace'; g.textAlign = 'right'; g.fillText('MATCHDAY   /   MEMORIES', 1026, 178)
+      g.font = 'bold 25px monospace'; g.textAlign = 'right'; g.fillText(w('story.act.shell.poster').toUpperCase(), 1026, 178)
       g.drawImage(photo, 54, 220)
       const grad = g.createLinearGradient(0, 1095, 0, 1435)
       grad.addColorStop(0, 'transparent'); grad.addColorStop(1, ink)
@@ -254,8 +261,8 @@ function Moment({act, title, stars, verdict, stat}: {act: string; title: string;
       const link = document.createElement('a')
       link.download = 'FanLife-' + act + '.png'
       link.href = poster.toDataURL('image/png'); link.click()
-      setLabel('Save again')
-    } catch { setLabel('Try saving again') }
+      setLabel(w('story.act.shell.saved'))
+    } catch { setLabel(w('story.act.shell.save-again')) }
   }
   return <button type="button" className={css.moment} data-life="save-story" onClick={e => void save(e.currentTarget)}>{label} ↓</button>
 }

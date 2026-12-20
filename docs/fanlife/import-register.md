@@ -6,22 +6,45 @@ Rule: `docs/rules/import-first.md`. One row per thing checked. Status: **in use*
 | What | Where | Licence | Notes |
 |---|---|---|---|
 | three r169 + `three/examples/jsm` | runtime | MIT | SkeletonUtils (human, kit, crowd), MeshoptDecoder (props) |
+| Tel Aviv-Yafo GIS layer 513 (buildings, storeys, year) | `lib/life/hood/district/build.ts`, `look/district.ts` (towers after the story's year are not drawn) | municipal open layer, attribution kept | in use since the city rounds |
+| Overpass / OSM (Geofabrik extracts as fallback) | `scripts/life/city/osm-fetch.mjs`, offline | ODbL, attribution | the real streets; Geofabrik only if Overpass limits a bake |
+| Procedural sea (own GLSL, after the layered-sine + noise water shaders on the owner's list 19.12.2026) | `look/district.ts` `seaMaterial` | own code | four travelling swells + ripple noise bend the normal (sun glints), shallows-to-deep colour, foam breaking on the waterline; no texture, no extra draw |
+| Skin wrap / light-under-skin (technique; the SSS idea of Three-js-Anime-Shader and MatMADNESS) | `human/skin.ts` | own code | already in since 1.12.2026: red-tinted wrap at the terminator, no extra pass |
+| Shadow texel snapping (technique, after icurtis1/raycast-vehicle) | `rush-render/stage.ts` sun | technique only | the sun's shadow box moves in whole texels: no crawling shadow edges while walking or riding (owner's list 19.12.2026) |
+| Camera shake from trauma (technique, smooth summed-sine noise) | `rush-render/stage.ts` before the frame's render | technique only | a knock, a goal's roar, a hard kick; off with reduced motion and in films (19.12.2026) |
+| Speed FOV kick (technique) | `rush-render/stage.ts` follow camera | technique only | up to +3.6° while sprinting or riding |
+| UAL casual walk for the player | `human/motion.ts` `heroMotion` | CC0 (already imported) | "a normal walk, sure of himself" (19.12.2026) |
 | Phaser 3.90 | mini-games | MIT | |
 | glTF Transform + meshopt | `scripts/life/props/build.mjs`, `scripts/life/assets/ual-retarget.mjs` | MIT | offline GLB pipeline |
 | Quaternius Universal Animation Library v3.0 | `public/life/.../clips/ual.glb` | CC0 | retargeted offline (PR #819) |
-| Poly Haven models and textures | rooms (43 pieces, #817), city surfaces (#816) | CC0 | provenance rows per file |
+| Poly Haven models and textures | rooms and streets: 135 pieces (43 in #817, 92 more on 18.12.2026: kitchen, living room, his room, kiosk and club counters, offices, the district's air-conditioners, bins, bags, cabinets, manholes, planters, stools), city surfaces (#816) | CC0 | `scripts/life/props/fetch.mjs` + `build.mjs`; provenance row per file in `public/life/props/manifest.json`; street pieces instanced (`instanceProp`) |
 | MakeHuman / MPFB2 pipeline | GitHub Actions cast build | tool GPL, output CC0 | offline only |
 | Kokoro-82M voices | `life-voice.yml`, `public/life/vo` | Apache-2.0 | rendered in CI |
-| OpenStreetMap (Overpass extract) | LIFE districts | ODbL | credited on `/credits` (City maps shelf, read from each district file) |
+| OpenStreetMap (Overpass extract) | LIFE districts and localStreet.ts way names and generic shop categories from both checked-in OSM extracts | ODbL | credited on `/credits` (City maps shelf, read from each district file) |
 | Tel Aviv-Yafo GIS layers 513 / 574 | `scripts/life/city/tlv-gis.mjs` | municipal terms: verify redistribution | method after krasun/isometricworld (MIT) |
 | Microsoft ML footprints via Overture | city | ODbL | heights fallback by quarter |
 | Khronos glTF Validator (`gltf-validator`) | `npm run life:glb-check`, test `life-glb-valid` | Apache-2.0 | all 130 LIFE GLBs in ~3 s; 12 known errors listed in `content/manual/glb-known-issues.json` |
 | esbuild + Playwright Chromium (SwiftShader) | `scripts/life/city/bench.mjs` | MIT / Apache-2.0 | already in devDependencies; city bench in ~1 min |
+| Owner's LIFE brand kit (brush wordmark, red brush stroke, stacked LIFE arrow) | `public/life/ui/` (pause mark, speaker's name and banners as masks, destination arrow over the target) | the owner's own art | cut from his sheets 18.12.2026; pictures carry no words, every label stays live text |
+| Sketchfab real-place scans, CC BY 4.0 (14 models: Yafa Tarihi Osmanlı Çeşmesi,Israil (Filistin) by erdogancengiz (ebd71f5b); street corner Tel Aviv by annamir (d723fc08); My stunning 3D asset by annamir (ebc6f195); monoblock on the beach at Tel-Aviv by annamir (8bdc8461); Abandoned sofa at Herzl St. Tel Aviv 2016 by bez (440b1716); Neoclassical derelict building by theovasilis (b05d677f); Greece Athens Grafiti by Wavebe (bcf25ee7); Sprayed Greek Mailbox by weitblick_ai (1a7dddcc); Red Metal Transformator by weitblick_ai (c0df58c0); Red Old Rusty Transformator Housing by weitblick_ai (a3b08f40); Grey Blue Rusty Transformator Housing by weitblick_ai (dceb09b0); Metal Boxes Dented by weitblick_ai (f115f4cf); Red Fire Hydrant by weitblick_ai (11b01f24); Red old fire hydrant by weitblick_ai (753e66ac)) | `public/life/scans/<city>/*.glb`, `look/scans.ts` (lazy, after the street opens), placed by `scripts/life/scans/place.ts` | CC BY 4.0 (owner's yes 19.12.2026, rule life-real-scans-cc-by) | each model's licence and author read from its own API page; cut, simplified, WebP, meshopt (`scripts/life/scans/build.mjs`); credited on `/credits` (Street scans shelf) |
+| Jaffa3 by scanthecity (Scan The City), arrival.space/old_jaffa | `public/life/scans/tlv/jaffa-saray-square.glb` (Old Jaffa, by the Old Saray) | used with the creator's public permission as stated by the owner on 19.12.2026; link to the permission post pending from the owner; not CC-BY | the Gaussian splat and its collision mesh were turned offline into a 28k-triangle mesh with a 1024 WebP floor texture (`scripts/life/scans/splat-mesh.py`); the originals stay out of the repo |
 
 ## Next (highest value first)
 | What | Use | Gap it closes | Licence |
 |---|---|---|---|
 | three r169 `CCDIKSolver` | foot IK on stairs and slopes, hand on cup/door/rail | open since #819 | MIT, already installed |
+| PabloMesquida/three-procedural-locomotion | reference for hip balance and foot placement over the captured walks | foot slide on slopes and kerbs (with the CCDIK row) | licence to confirm before copying any line; ideas only until then |
+| Kenney RPG Audio + Freesound CC0 | a bicycle's bell and freewheel, kerb drop, gravel and sand footsteps | no ride sounds today (footsteps now stop on the bike) | CC0 |
+| ohsome-py | which streets and buildings existed in the 70s/80s versus today (edit history as a hint, never as building history) | era filter beyond layer 513's years | client licence to confirm; offline only |
+| SRTM GL1 / Copernicus GLO-30 | ground height for Athens' and Mostar's hills under the district | flat districts on hilly towns | open data, offline bake |
+| directed-games/charbaby (code MIT) | offline: reference photos → rigged faces and hair for the named cast, then WebP 512 + meshopt under the 7 MB budget | faces still stock for some of the cast | needs Blender 5.3 and a GPU: run on the owner's machine, not this container |
+| CG Bookcase / ArchiveCG / Dextrous3D (CC0) | weathering: peeled plaster, stained concrete, terrazzo for the district's walls and the rooms | walls read clean | CC0 per item, URL logged per file |
+| EmergenTexture dataset (HuggingFace) | variety without repeats | tiling repetition | licence per subset to confirm first |
+| yomotsu/camera-controls (owner's list 19.12.2026) | smooth-damped follow and boundaries for the street and the stand's drone shot | the street rig already damps and pulls in at walls (`stage.ts` follow rig): adopt only if a measured case shows clipping it cannot fix | MIT |
+| three-pathfinding 1.3.0 (owner's list 19.12.2026) | A* + funnel paths for NPC walkers over a navmesh baked offline from the district's pavements | walkers keep to fixed lines today; the player already keeps to the real pavements (`openGround`) | MIT, 368 KB |
+| @recast-navigation/three 0.44 | bake that navmesh offline (`scripts/life/city/*`), shipped as data, so nothing heavy runs on the phone | pairs with the row above | MIT |
+| Yuka 0.7.8 / three-steer 0.2.5 | steering for the street's walkers: separation, avoiding solids, wander | walkers pass through each other and the new solids | MIT / ISC (three-steer is 11.8 MB unpacked: borrow the behaviours, not the package) |
+| cannon-es 0.20 RaycastVehicle (icurtis1/raycast-vehicle; abhicominin Car-Controller as reference) | suspension and weight for the family car | the car steers kinematically (`rush/sim.ts` road) | MIT, 774 KB: only for the car, loaded on demand |
 | Rhubarb Lip Sync (offline) | visemes from the Kokoro lines into JSON | lip sync | MIT (verify release) |
 | three r169 `LUTPass` + CC0/MIT `.cube` LUTs | era grading 80s/90s/00s | era look, one pass | MIT |
 | three r169 `DecalGeometry` | grime, stickers, period signs | rooms and street wear | MIT |
@@ -30,7 +53,6 @@ Rule: `docs/rules/import-first.md`. One row per thing checked. Status: **in use*
 | Overture `overturemaps-py` (offline) | heights/floors where populated | Athens heights | CLI MIT, data ODbL |
 | streets-gl modules (copied, with notice) | straight-skeleton roofs, road markings | flat roofs | MIT, unmaintained: copy, do not depend |
 | OSM2World (offline) | landmark base meshes (Jaffa clock tower, old Bloomfield block) | landmark silhouettes | MIT at current version (verify) |
-| Kenney / Quaternius interior packs | background furniture | sparse venues | CC0 per pack |
 | Freesound (CC0 filter only) | room tone, doors, footsteps per floor | room sound | CC0 per item |
 
 ## Candidates (verify before adopting)
@@ -39,9 +61,58 @@ three-mesh-bvh (MIT, only if raycasts measure costly) · recast-navigation-js (M
 ## Rejected
 | What | Why |
 |---|---|
+| jbouny/ocean, WaterThreeJS (reflection/refraction passes) | a second scene render per frame: too heavy on phones; the own procedural sea gives the glints and foam |
+| Lightbeans textures | free, but not CC0: redistribution in a public repo not allowed |
+| Rapier (WASM physics) | 1.5 MB WASM for collisions the sim already does in plain TS (`rush/sim.ts`, footprints, solids); cannon-es is kept for the car only |
+| Tween.js | the stage eases with its own damped lerps (`stage.ts`); a second animation clock would fight them |
+| three `Reflector` | a second scene render per frame: too heavy on phones; puddles keep the cheap wet sheen |
+| Sonniss GameAudioGDC | free licence forbids redistributing the raw files, and the repo is public |
+| OpenGameArt (non-CC0 items) | only items marked CC0 are taken, each URL logged |
+| CC0 footsteps and room tone for LIFE's sfx (OpenGameArt: Fantozzi sand/stone, kdd wood, subway tile; Freesound CC0) | 19.12.2026: `public/life/sfx` holds only the owner's own recordings (`tests/life-audio.test.ts`, every manifest source `maor-*`); steps per floor and room tones wait for his recordings |
+| sweriko/Horde (octahedral impostors) | WebGPU-first; LIFE runs WebGL2 on phones. The stand's instanced crowd already covers hundreds of people |
+| WIKKIwk/DrivePhysicsLab | licence not confirmed from this session; cannon-es RaycastVehicle covers the same need under MIT |
+| Mixamo | Adobe account terms forbid redistributing the files in a public repo; UAL (CC0) and CMU captures stand in |
 | athensgis.gr layers | refuses requests from outside its site (referer check); redistribution terms unverified |
 | Handoff ZIP GLBs (17.12) | box prototypes; rooms already richer |
+| Kenney packs (kenney.nl, GitHub mirrors) | 18.12.2026: kenney.nl refuses automated downloads (403); mirrors re-host without a pinned licence file. Poly Haven covered the same street and room list in CC0 with a live API |
+| Quaternius packs | 18.12.2026: downloads go through third-party hosts with no API; the same pieces came from Poly Haven |
+| KhronosGroup glTF-Sample-Assets, three.js example models | test and demo models, licences mixed per model (many CC-BY), no period street or home pieces |
+| Poly Haven heavy pieces (games console, round bar chair, worn football, plastic crate, big potted plant, filing drawers, camcorder, 8 mm projector, hand truck, café set) | their UV seams keep them above 3,200 triangles after simplification; lighter pieces stand in |
 | MakeHuman Hair 02/03, Pants 02/03, Shirts 02/03 | CC-BY |
 | Google Maps / Street View / 3D Tiles, Cesium ion | proprietary / paid |
 | Unity, Unreal, React Three Fiber, Babylon | engine migration ruled out |
 | Scenario paid plan | not free |
+| Sketchfab "Uri 6" (Tel Aviv street scan) | no texture, georeferenced raw in ITM: nothing to show on a phone |
+| Sketchfab "Mesilat Yesharim" | a point cloud with no faces |
+| Sketchfab "Eilat 33" | a hall interior, not a street |
+| Sketchfab Azrieli towers models | hand-made, not scans (rule life-real-scans-cc-by) |
+| Sketchfab "Tel Aviv, Israel" (jack.simmons) | an OSM-derived city model, not a scan; the full-city layer already draws it |
+| Sketchfab Jaffa prayer dome, bicycle, bougainvillea, "Glitchy Jaffa column" | tilted and unidentified, or ragged scan edges and artefacts |
+| Sketchfab yellow street chair (Tel Aviv) | yellow on a Hapoel surface (rule yellow-hapoel-only) |
+| Sketchfab Hashalom scans (MrOne1, edenpro2) | CC BY-NC: non-commercial is never imported |
+
+## Additional city sources, 18 December
+| Source | Licence | State |
+|---|---|---|
+| https://polyhaven.com/a/terrazzo_tiles | CC0, Amal Kumar | in use, terrazzo floor |
+| https://polyhaven.com/a/old_mosaic_floor | CC0, Amal Kumar | in use, kitchen and tiled rooms |
+| https://polyhaven.com/a/plastered_wall | CC0, Amal Kumar | in use, pre-2000 street plaster |
+| https://docs.eubucco.com/v0.2/data-format/schema/ | ODbL with source exceptions | in use, spatially matched estimated heights only, OSM geometry, attribution and data download on /credits |
+| https://registry.opendata.aws/copernicus-dem/ | WorldDEM-30, owner approved with notice | in use, 360° skyline in both pilots, /credits |
+
+### Pilot integration, 19 Dec 2026
+
+- Three r169 ImprovedNoise (installed MIT addon, examples/jsm/math/ImprovedNoise.js) shades the pavement edge once per wall vertex. Lamp halos reuse the same CanvasTexture in the bench and stage. Street lighting uses depth-tested point sprites instead of a second full-screen blur.
+- Sea material and shoreline strip from FanLife #841, 2ffff142, own GLSL. No third-party water assets or runtime. Preserve the time uniform when integrating the rest of #841.
+- Poly Haven materials and geographic data are catalogued in docs/life/ASSET-PROVENANCE.md. Use ODbL attribution for the building estimates and the separate Copernicus notice for horizons.
+- Retain the existing rig, iris planes, hair detail, wrapped skin and animation loader. No third-party avatar downloads or WebGPU requirement. External candidates in the two Three.js research notes require individual licence and size checks before inclusion.
+
+## The full city round the pilot districts, 19 December
+
+| Source | Licence | State |
+|---|---|---|
+| Overture Maps Foundation, release 2026-12-16.0 (`s3://overturemaps-us-west-2/release/2026-12-16.0`): buildings (height, num_floors, class), transportation segments (roads), base water / land_use / land | ODbL 1.0 for OpenStreetMap-derived features, CDLA-Permissive-2.0 for Microsoft / Google ML footprints | in use, `public/life/city/<club>.wide.json` via `scripts/life/city/wide.py` (rule life-full-city); credited on the map and /credits |
+
+- Tel Aviv (hapoel-tel-aviv): bbox lat 32.025–32.150, lon 34.735–34.860 (Tel Aviv-Yafo with Ramat Gan, Givatayim, Holon and Bat Yam edges); fetched 19.12.2026. All 57k buildings over 30 m² (60 m² past 1 km) kept, squeezed 0.55 into the district frame.
+- Athens (panathinaikos): bbox lat 37.940–38.030, lon 23.690–23.810 (Municipality of Athens round Ampelokipoi, Leoforos and the centre); fetched 19.12.2026. Roads, parks and water to the bbox edge; every building near the district, then the biggest first farther out (about 42k of 139k kept to stay inside 1.5 MB), so the city thins gradually outward and never ends at a hard edge.
+- Fetched anonymously with DuckDB (httpfs + spatial) by bbox; the parquet files are not committed (`content/life/city/wide-src/`, gitignored). Overpass was unreachable from the build machine; Overture carries the same OSM data.

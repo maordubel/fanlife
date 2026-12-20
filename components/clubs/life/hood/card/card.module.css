@@ -267,3 +267,39 @@
   .btn[data-deny='true'] { outline: 3px solid var(--lg-deny, var(--life-scene-awning-red)); outline-offset: 2px; }
 }
 [data-reduced='true'] .wrap *, [data-reduced='true'] .wrap *::before, [data-reduced='true'] .wrap *::after, [data-reduced='true'] .lane *, [data-reduced='true'] .stamp, .lane[data-reduced='true'] * { animation: none !important; transition-duration: 0s !important; }
+
+/* round A+ (owner, 18.12.2026: "the pop-ups that jump when a card is collected, a bond goes up, a clue is found"):
+   a gain is a game reward, not a notice. The badge bounces in the club's hot colour with a ring that spreads and a shine
+   that passes; a clue is a scrap of paper in ink; a loss stays quiet. Short, loud, gone. */
+.toast { padding: 6px 18px 6px 6px; font-family: var(--lg-head); font-size: 1.0625rem; letter-spacing: .02em; }
+.toast > i { position: relative; inline-size: 38px; block-size: 38px; }
+.toast[data-tone='up'] { background: linear-gradient(90deg, color-mix(in srgb, var(--lg-hot, var(--lg-accent)) 30%, var(--lg-navy)), color-mix(in srgb, var(--lg-navy) 88%, transparent) 70%); box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--lg-hot, var(--lg-accent)) 55%, transparent), 0 0 24px color-mix(in srgb, var(--lg-hot, var(--lg-accent)) 40%, transparent), 0 12px 26px -14px color-mix(in srgb, var(--life-scene-black) 90%, transparent); overflow: hidden; position: relative; animation: laneIn 300ms cubic-bezier(.34, 1.56, .64, 1) both, toastWin 520ms cubic-bezier(.2, 1.6, .4, 1) 80ms both; }
+.toast[data-tone='up'] > i { background: var(--lg-hot, var(--lg-accent)); color: var(--lg-on-hot, var(--lg-on-accent)); animation: toastBadge 620ms cubic-bezier(.2, 1.8, .4, 1) 120ms both; }
+.toast[data-tone='up'] > i::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--lg-hot, var(--lg-accent)); animation: toastRing 900ms ease-out 200ms both; }
+.toast[data-tone='up']::after { content: ''; position: absolute; inset-block: 0; inline-size: 40%; inset-inline-start: -50%; background: linear-gradient(100deg, transparent, color-mix(in srgb, var(--lg-cream) 30%, transparent), transparent); animation: toastShine 900ms ease-out 300ms both; pointer-events: none; }
+.toast[data-tone='note'] { background: var(--lg-paper); color: var(--lg-ink); border-radius: 10px; transform: rotate(-1.2deg); box-shadow: 0 10px 22px -12px color-mix(in srgb, var(--life-scene-black) 90%, transparent); }
+.toast[data-tone='note'] > i { background: var(--lg-ink); color: var(--lg-paper); }
+@keyframes toastWin { 0% { transform: scale(.7); } 60% { transform: scale(1.08); } 100% { transform: none; } }
+@keyframes toastBadge { 0% { transform: scale(0) rotate(-40deg); } 70% { transform: scale(1.25) rotate(8deg); } 100% { transform: none; } }
+@keyframes toastRing { from { transform: scale(1); opacity: .9; } to { transform: scale(2.1); opacity: 0; } }
+@keyframes toastShine { from { inset-inline-start: -50%; } to { inset-inline-start: 120%; } }
+.lane[data-reduced='true'] .toast, .lane[data-reduced='true'] .toast > i, .lane[data-reduced='true'] .toast::after, .lane[data-reduced='true'] .toast > i::after { animation: none; }
+@media (prefers-reduced-motion: reduce) { .toast, .toast > i, .toast::after, .toast > i::after { animation: none; } }
+/* the banner as a stroke of LIFE's brush (owner, 18.12.2026 sheets): the shape is the brush, the ink is the club's hot
+   colour for a main mission, the terrace's black for the rest; the words are live text */
+.banner { position: relative; isolation: isolate; clip-path: none; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding: 12px 34px 13px; transform: rotate(-1.5deg); }
+.banner::before { content: ''; position: absolute; inset: -6px -10px; z-index: -1; background: color-mix(in srgb, var(--lg-navy) 96%, var(--life-scene-black)); -webkit-mask: url('/life/ui/brush-red.png') center / 100% 100% no-repeat; mask: url('/life/ui/brush-red.png') center / 100% 100% no-repeat; filter: drop-shadow(0 8px 14px color-mix(in srgb, var(--life-scene-black) 70%, transparent)); }
+.banner[data-major='true'] { background: none; color: var(--lg-on-hot, var(--lg-on-accent)); }
+.banner[data-major='true']::before { background: var(--lg-hot, var(--lg-accent)); }
+.banner { animation: laneIn 300ms cubic-bezier(.34, 1.56, .64, 1) both, bannerSlap 420ms cubic-bezier(.2, 1.6, .4, 1) both; }
+@keyframes bannerSlap { 0% { transform: rotate(-6deg) scale(1.3); opacity: 0; } 60% { transform: rotate(-1deg) scale(.96); opacity: 1; } 100% { transform: rotate(-1.5deg); } }
+@media (prefers-reduced-motion: reduce) { .banner { animation: none; } }
+
+/* every dialog button in LIFE's kit (owner, 18.12.2026: "even the plain buttons: unique, branded, strong readable type"):
+   a strong italic head, a pressable body with a printed edge under it; the way on in the club's hot colour, the others
+   paper on ink; the press squashes it like a game button */
+.btn { font-style: italic; font-size: 1.25rem; letter-spacing: .03em; border-radius: 10px; border-width: 2.5px; box-shadow: 0 4px 0 color-mix(in srgb, var(--lg-ink) 85%, transparent); }
+.btn[data-primary='true'] { background: linear-gradient(180deg, color-mix(in srgb, var(--lg-hot, var(--lg-accent)) 86%, var(--lg-cream)), var(--lg-hot, var(--lg-accent)) 60%); color: var(--lg-on-hot, var(--lg-on-accent)); border-color: color-mix(in srgb, var(--lg-hot, var(--lg-accent)) 70%, var(--lg-ink)); box-shadow: 0 4px 0 color-mix(in srgb, var(--lg-hot, var(--lg-accent)) 55%, var(--life-scene-black)), 0 12px 22px -10px color-mix(in srgb, var(--lg-hot, var(--lg-accent)) 60%, transparent); }
+.btn[data-primary='true'] svg { color: currentColor; }
+.btn[data-quiet='true'] { box-shadow: none; }
+.btn:not(:disabled):active, .btn[data-press='true'] { transform: translateY(3px) scale(1.02, .94); box-shadow: 0 1px 0 color-mix(in srgb, var(--lg-ink) 85%, transparent); }

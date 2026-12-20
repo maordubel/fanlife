@@ -15,7 +15,9 @@ import {CAST_LITE, charNow, loadChar, loadLook, STAND_IN, type CastId, type Char
 import {reachTwoBone} from './ik'
 import {MOOD_ROWS, speak, U, UNITS} from './face'
 import {castWear, type Mien} from './castWear'
-import {motionFor, type Motion} from './motion'
+import {heroMotion, motionFor, type Motion} from './motion'
+import {leadKey, leads} from './leads'
+import {signatures, signatureName, dressTop, wornDenim} from './signatures'
 import {makeAccessories} from './accessories'
 import {portrait, tailor} from './portrait'
 import {detail, surface} from './finish'
@@ -39,12 +41,24 @@ export type HumanOptions = {
   /** pieces this person never wears, whatever a look or the street hands him (the canon's: Rafi wears no cap, Ofir no glasses) */
   drop?: readonly string[]
   /** a cast-book person on a generic body: his id, so the body takes his own face (castWear.ts) */
+  leadFallback?: string
   face?: string
 }
 type Act = {a: THREE.AnimationAction; w: number; want: number; once: boolean; manual: boolean; dur: number; on: boolean}
 type Live = {sp: number; ph: number; yaw: number; yr: number; hy: number; hx: number; sx: number; sy: number; sac: number; blink: number; seed: number; fresh: boolean
   bend: number; ikR: number; ikL: number; gName: string; gT: number; face: Float32Array; kick: number}
+// Seconds per blink, speech accents per second, brow lift, head cant.
+type Cadence = readonly [number, number, number, number]
+const delivery: Record<Mien,Cadence> = {
+  warm:[.18,1.14,.12,.038], stern:[.15,.84,.035,-.016], wry:[.16,1.03,.095,-.046],
+  tired:[.23,.71,.05,.024], eager:[.13,1.53,.145,.042], dry:[.17,.92,.04,-.015],
+  menace:[.19,.76,.024,-.028], shy:[.2,1.29,.078,.025], sly:[.15,1.1,.11,-.04],
+  proud:[.16,.94,.068,.018], kind:[.19,1.01,.115,.034], busy:[.14,1.42,.09,-.02],
+  dreamy:[.22,.81,.085,.044],
+}
 export type Human = {
+  tell?: readonly [number,number]
+  cadence?: Cadence
   identity?: ReturnType<typeof portrait>
   /** how he carries himself: his walk, his idle, chest, chin, lean, the swing of his hips (motion.ts) */
   motion?: Motion
@@ -71,7 +85,7 @@ export type Troupe = {
 
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v))
 const smooth = (a: number, b: number, x: number) => { const u = clamp((x - a) / (b - a), 0, 1); return u * u * (3 - 2 * u) }
-const PROC = ['spine_01', 'spine_02', 'spine_03', 'neck_01', 'head', 'eye_l', 'eye_r', 'thigh_l', 'thigh_r', 'clavicle_l', 'clavicle_r'] as const
+const PROC = ['spine_01', 'spine_02', 'spine_03', 'neck_01', 'head', 'eye_l', 'eye_r', 'thigh_l', 'thigh_r', 'calf_l', 'calf_r', 'foot_l', 'foot_r', 'clavicle_l', 'clavicle_r'] as const
 /** bones turned by hand after the clips. The mixer only writes a bone when its own result changed, so each keeps what the
  *  clips last gave it (`base`) and what was left on it (`last`): a held pose is never turned twice. */
 const HAND = [...PROC, 'upperarm_l', 'upperarm_r', 'lowerarm_l', 'lowerarm_r'] as const
@@ -144,7 +158,7 @@ export function mergeFigure(fig: THREE.Object3D): THREE.Mesh | null {
 }
 
 /** a troupe's people wear only what their street's year has (`wornEra.ts`); `year` is read when a body is dressed */
-export function createTroupe(x: {streetLight?: boolean; max: number; lite: boolean; year?: () => number | null}): Troupe {
+export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; max: number; lite: boolean; year?: () => number | null}): Troupe {
   const mats = new Map<string, THREE.Material>(), own: {dispose(): void}[] = [], all: Human[] = []
   const keep = <T extends {dispose(): void}>(d: T) => { own.push(d); return d }
   const portraits = new Map<THREE.BufferGeometry, THREE.BufferGeometry>()
@@ -228,17 +242,24 @@ export function createTroupe(x: {streetLight?: boolean; max: number; lite: boole
     const era=period(a.id), mature=era===2
     dressedAt.set(h,era)
     let geometryCache=mature ? olderPortraits : portraits
-    if(a.look?.rig){
-      geometryCache=characterShapes.get(a.id) ?? new Map()
-      characterShapes.set(a.id,geometryCache)
+    const fallback=x.streetLight && !a.look ? o.leadFallback : undefined
+    const portraitId=fallback ?? a.id
+    const lead=x.streetLight ? leads[leadKey(portraitId)] : undefined
+    if(a.look?.rig || fallback){
+      geometryCache=characterShapes.get(portraitId) ?? new Map()
+      characterShapes.set(portraitId,geometryCache)
     }
     const own = o.face && !a.look ? 'cast:' + o.face : null
+    const who = x.streetLight ? (lead ? leadKey(portraitId) : a.look ? signatureName(a.id) : o.face) : undefined
+    const signature = who ? signatures[who] : undefined
+    h.tell = signature ? [UNITS.indexOf(signature[0]),signature[1]] : undefined
     if (own) { geometryCache = characterShapes.get(own) ?? new Map(); characterShapes.set(own, geometryCache) }
-    h.identity = x.streetLight || a.look || own ? portrait(model, own ?? a.id, geometryCache, mature) : undefined
-    // his body language: a cast person's from his temperament, the family's from the script, the street's varied (never the player's)
+    h.identity = x.streetLight || a.look || own ? portrait(model, own ?? portraitId, geometryCache, mature, !!x.streetLight) : undefined
+    // his body language: a cast person's from his temperament, the family's from the script, the street's varied, the player's sure of himself (motion.heroMotion)
     { const rank = o.rank ?? 2, street: Mien[] = ['warm', 'kind', 'dry', 'tired', 'eager', 'sly', 'busy', 'dreamy', 'proud', 'shy']
-      const mien = o.face ? castWear(o.face)?.mien : rank >= 2 ? street[Math.floor(h.s.seed * 7.3) % street.length] : undefined
-      h.motion = rank === 0 ? undefined : motionFor({mien, body: h.cast, look: a.look ? a.id : undefined}) }
+      const mien = lead ? lead.mien : who && castWear(who) ? castWear(who)?.mien : o.face ? castWear(o.face)?.mien : rank >= 2 ? street[Math.floor(h.s.seed * 7.3) % street.length] : undefined
+      h.cadence = x.expressive && mien ? delivery[mien] : undefined
+      h.motion = rank === 0 ? heroMotion(h.cast) : motionFor({mien, body: h.cast, look: a.look ? a.id : undefined}) }
     { const wear = wearOf(h, a), hat = wear.has('Acc_cap_flat') || wear.has('Acc_beanie'), hasHat = !!model.getObjectByName('Hair_hat'), two = wear.has('Hair2') && !hat && !!model.getObjectByName('Hair2')
       model.traverse(n => {
         if (x.streetLight && n.name === 'Acc_backpack') n.visible = false // the fitted chest bag below follows the walk
@@ -276,10 +297,14 @@ export function createTroupe(x: {streetLight?: boolean; max: number; lite: boole
         const sculpted = h.identity && m.geometry.hasAttribute('color') && (finish === 'skin' || finish === 'hair')
         if (sculpted) {
           const base = m.material as THREE.MeshStandardMaterial
-          m.material = mat('portrait|' + a.id + '|' + era + '|' + base.uuid, base, c => {
+          m.material = mat('portrait|' + portraitId + '|' + era + '|' + base.uuid, base, c => {
             c.vertexColors = true
             // a grown-up of the story keeps the hair colour he had as a child (storyLook.ts parts[4])
             if (a.look && finish === 'hair') tailor(a.id, c, x.year?.())
+            if(lead && finish==='hair' && /^(hair|.*_hair2?)$/.test(nm)){
+              if(who==='barry') c.color.set('#98958f')
+              if(who==='pogi') c.color.lerp(new THREE.Color('#633921'),.32)
+            }
             if(mature && finish==='hair' && !nm.endsWith('_brows') && !nm.endsWith('_lashes')){
               c.color.lerp(new THREE.Color('#a3998f'),a.id==='look-hta-kobi'?.52:.22)
             }
@@ -289,13 +314,29 @@ export function createTroupe(x: {streetLight?: boolean; max: number; lite: boole
         } else if (finish === 'eye' && !m.geometry.hasAttribute('irisPlane')) {
           // A fallback mesh without eye markers keeps its original map.
         } else if (finish && m.material === src) {
-          const iris = finish === 'eye' && own ? castWear(o.face!)?.eyes : undefined
+          const iris = finish === 'eye' ? (who ? castWear(who)?.eyes : undefined) ?? lead?.iris : undefined
           m.material = mat('edge|' + a.id + '|' + src.uuid + (a.id === 'look-hta-kobi' ? '|' + (x.year?.() ?? 0) : '') + (iris ? '|' + iris : ''), src, c => {
             if (iris) c.color.set(iris)  // a cast-book person's own eyes (castWear.ts)
             detail(c, x.lite, finish)
             if (a.look) tailor(a.id, c, x.year?.())
           })
         } else if (finish) detail(m.material as THREE.MeshStandardMaterial, x.lite, finish)
+      }
+      if (lead && !x.lite && /_clothes(_0)?$/.test(nm) &&
+          (o.rank===0 || (who==='kobi' && era===0))) {
+        const base=m.material as THREE.MeshStandardMaterial
+        m.material=mat('indigo|'+base.uuid+'|'+m.geometry.uuid,base,c=>{
+          detail(c,false,'cloth')
+          wornDenim(c,m.geometry)
+        })
+      }
+      // Only civilian tops. The original wearer, colour policy and decade still choose the palette.
+      if (signature && nm === 'tint_top' && !o.kitTex && o.rank !== 0) {
+        const base = m.material as THREE.MeshStandardMaterial
+        m.material = mat('cut|' + who + '|' + base.uuid + '|' + m.geometry.uuid, base, c => {
+          detail(c, x.lite, 'cloth')
+          dressTop(c, m.geometry, signature, x.lite)
+        })
       }
       if (x.lite) m.castShadow = false
       if (/Teeth|Tongue/.test(n.name) || /Teeth|Tongue/.test(n.parent?.name ?? '')) h.mouth.push(m)
@@ -304,6 +345,7 @@ export function createTroupe(x: {streetLight?: boolean; max: number; lite: boole
       if (dict && inf) UNITS.forEach((u, i) => { const k = dict[u]; if (k !== undefined) h.morph[i]!.push({inf, i: k}) })
     })
     if(a.look)accessories(model,a.id,x.lite)
+    else if(who && signature && o.rank!==0)accessories(model,who,x.lite)
     h.root.add(model)
     // the bind pose in the figure's own axes: what a turn "to the left" or "down" means for each bone that is moved by hand
     h.root.updateMatrixWorld(true)
@@ -377,7 +419,7 @@ export function createTroupe(x: {streetLight?: boolean; max: number; lite: boole
     recast(fig, cast, patch) {
       const h = humanOf(fig); if (!h || gone || h.dead) return
       const o = {...h.o, ...patch}
-      if (h.cast === cast && Math.abs(o.height - h.o.height) < 0.005 && !!o.child === !!h.o.child && !!o.pack === !!h.o.pack && o.top === h.o.top && o.kitKey === h.o.kitKey) return
+      if (h.cast === cast && Math.abs(o.height - h.o.height) < 0.005 && !!o.child === !!h.o.child && !!o.pack === !!h.o.pack && o.top === h.o.top && o.trim === h.o.trim && o.leadFallback === h.o.leadFallback && o.kitKey === h.o.kitKey) return
       h.o = o; h.cast = cast
       strip(h)
       const u = h.root.userData as {child: boolean; tall: number}
@@ -504,7 +546,9 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   // a child riding on somebody's shoulders holds on and waves (the pair's own clip), not a chair's sit
   if (st.ride && a.clip('child_on_shoulders_rider', 'full')) want(h, 'child_on_shoulders_rider', 'full', 1)
   // seated and talking: the library's seated talk, hands and all, once he is down (the stand-to-sit clip brings him down)
-  else if (sit) { const sitTalk = (st.talk || (st.speak ?? 0) > 0.2) && !!a.clip('ual_sit_talk', 'full'); want(h, sitTalk ? 'ual_sit_talk' : 'sit', 'full', 1) }
+  // (the library's seated talk keeps a standing pelvis: played whole it floats him a chair's height over his seat, so the
+  // legs and hips are always LIFE's own sit and the talk is only the chest, arms and hands over it, below)
+  else if (sit) want(h, 'sit', 'full', 1)
   else if (kneel > 0) want(h, 'crouch_to_child', 'full', kneel)
   // a kick at the ball: the captured kick, once each time it starts (the hand-turned thigh is the code-built figure's)
   const kickClip = gest === 'kick' && !!a.clip('kick_ball', 'full')
@@ -520,6 +564,9 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   else if (st.ticket) { upName = 'talk_2'; up = 0.8 }
   else if (gest && CLIP[gest]) { upName = CLIP[gest]![0]; up = CLIP[gest]![1] }
   // a person who talks talks with his hands too, when nothing else has them (the library's talking idle)
+  else if (sit && (st.talk || (st.speak ?? 0) > 0.2) && a.clip('ual_sit_talk', 'up')) { upName = 'ual_sit_talk'; up = 0.6 }
+  // seated and quiet: hands come to rest on the thighs (the library's seated idle), never hanging stiff beside the chair
+  else if (sit && !st.ride && a.clip('ual_sit_idle', 'up')) { upName = 'ual_sit_idle'; up = 0.85 }
   else if ((st.talk || (st.speak ?? 0) > 0.2) && still > 0.5 && a.clip('ual_idle_talk', 'up')) { upName = 'ual_idle_talk'; up = 0.7 }
   if (sit && upName === 'cheer') full = 0.35
   const lo = kickClip && !sit ? 0 : 1 - (sit ? 1 : kneel), bodyUp = (1 - full) * (1 - up)
@@ -561,11 +608,23 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   const nod = gest === 'nod' ? Math.sin(S.gT * 7.5) * 0.16 * Math.exp(-S.gT * 0.8) + 0.02 : 0
   const headY = S.hy + clamp(S.yr * 0.2, -0.45, 0.45) + (Math.sin(t * 0.31 + S.seed) * 0.06 + Math.sin(t * 0.83 + S.seed) * 0.025) * micro
   const headX = S.hx - S.bend * 0.3 - (M ? M.chin + M.lean * 0.6 : 0) + nod - laugh * 0.1 + shake * 0.02 + (st.mood === 'proud' ? -0.07 : 0) + Math.sin(t * 0.43 + S.seed * 2) * 0.025 * micro
-  const tilt = (st.mood === 'warm' || st.mood === 'smile' ? 0.05 : 0) * Math.sin(S.seed) + Math.sin(t * 0.27 + S.seed) * 0.02 * micro
+  const rhythm = h.cadence
+  const accent = rhythm && !gest ? Math.pow(Math.max(0, Math.sin(t * rhythm[1] * 6.283 + S.seed)), 4)
+    * clamp(st.speak ?? (st.talk ? 1 : 0), 0, 1) * still : 0
+  const tilt = accent * (rhythm?.[3] ?? 0) + (st.mood === 'warm' || st.mood === 'smile' ? 0.05 : 0) * Math.sin(S.seed) + Math.sin(t * 0.27 + S.seed) * 0.02 * micro
   turn(h, 'spine_03', breath + shake * 0.012, headY * 0.14, 0)
   turn(h, 'neck_01', headX * 0.4, headY * 0.36, tilt * 0.5)
   turn(h, 'head', headX * 0.6, headY * 0.5, tilt)
   if (st.ride) { turn(h, 'thigh_l', 0, 0.42, 0); turn(h, 'thigh_r', 0, -0.42, 0) }
+  // on a bicycle (owner, 19.12.2026: "riding as natural as the walking"): sat on the saddle, the thighs forward and each
+  // knee rising and falling with its pedal, half a turn apart, the back over the bars and both hands on the grips (below)
+  const cy = st.cycle
+  if (cy) for (const [side, ph] of [['l', cy.crank], ['r', cy.crank + Math.PI]] as const) {
+    const up = Math.sin(ph)
+    turn(h, 'thigh_' + side, -(1.0 + 0.36 * up), side === 'l' ? 0.06 : -0.06, 0)
+    turn(h, 'calf_' + side, 1.15 + 0.42 * up, 0, 0)
+    turn(h, 'foot_' + side, -0.25 - 0.15 * Math.cos(ph), 0, 0)
+  }
   if (gest === 'kick' && !kickClip) { const kk = Math.sin(clamp(S.gT / 0.45, 0, 1) * Math.PI); turn(h, 'thigh_r', -kk * 1.0, 0, 0) }
   // the eyes get there before the head, and are never quite still
   if (live) { S.sac -= dt; if (S.sac < 0) { S.sac = 0.5 + Math.random() * (st.gaze ? 2.4 : 1.5); const r = st.gaze ? 0.12 : 0.45; S.sx = (Math.random() - 0.5) * 2 * r; S.sy = (Math.random() - 0.5) * r } }
@@ -578,7 +637,9 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   const self = (x: number, y: number, z: number, out: THREE.Vector3) => h.root.localToWorld(out.set(x / sc, y / sc, z / sc))
   if (R) { h.tR.set(R.x, R.y, R.z); ikR = 1 } else if (gest === 'give') { self(-0.1, a.height * sc * 0.66, 0.42, h.tR); ikR = 1 } else if (gest === 'hold') { self(-0.27, 0.74, 0.03, h.tR); ikR = 1 }
   else if (gest === 'carryKid') { self(-0.14, a.height * sc * 0.83, 0.13, h.tR); ikR = 1 } else if (gest === 'play') { self(-0.05 + Math.sin(t * 0.9 + S.seed) * 0.1, 0.86, 0.4, h.tR); ikR = 0.8 }
-  if (L) { h.tL.set(L.x, L.y, L.z); ikL = 1 } else if (gest === 'held') { self(0.27, 0.74, 0.03, h.tL); ikL = 1 } else if (gest === 'carryKid') { self(0.14, a.height * sc * 0.83, 0.13, h.tL); ikL = 1 }
+  if (cy && !R) { self(-cy.barW, cy.barY, cy.barZ, h.tR); ikR = 1 }
+  if (cy && !L) { self(cy.barW, cy.barY, cy.barZ, h.tL); ikL = 1 }
+  else if (L) { h.tL.set(L.x, L.y, L.z); ikL = 1 } else if (gest === 'held') { self(0.27, 0.74, 0.03, h.tL); ikL = 1 } else if (gest === 'carryKid') { self(0.14, a.height * sc * 0.83, 0.13, h.tL); ikL = 1 }
   S.ikR += (ikR - S.ikR) * ez(4.5); S.ikL += (ikL - S.ikL) * ez(4.5)
   if (S.ikR > 0.01 || S.ikL > 0.01) {
     h.root.updateWorldMatrix(true, false); h.model.updateMatrixWorld(true)
@@ -592,7 +653,8 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   const F = S.face, row = MOOD_ROWS[st.mood ?? ((st.joy ?? 0) > 0.75 ? 'smile' : (st.joy ?? 0) > 0.3 ? 'warm' : 'neutral')], fr = ez(6)
   S.blink -= dt
   if (S.blink < 0) S.blink = Math.random() < 0.18 ? 0.36 : 2.2 + Math.random() * 3.8
-  const shut = S.blink < 0.17 ? Math.sin((S.blink / 0.17) * Math.PI) : 0
+  const blinkSpan = rhythm?.[0] ?? .17
+  const shut = S.blink < blinkSpan ? Math.sin((S.blink / blinkSpan) * Math.PI) : 0
   for (let i = 0; i < F.length; i++) F[i] = F[i]! + (row[i]! - F[i]!) * fr
   const sk = st.speak ?? (st.talk ? 1 : 0)
   // A hint of asymmetry at rest, fading completely when a directed expression takes over.
@@ -612,7 +674,9 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
     }
     // a cast-book person's own face at rest: how he looks when nobody is talking to him (castWear.ts MIEN)
     const own = h.identity?.rest?.[UNITS[i]!]
+    if (h.tell && i === h.tell[0] && !gest) v += h.tell[1] * ease
     if (own) v += own * (ease || 0.35)
+    if (i === U.browInnerUp && rhythm) v += accent * rhythm[2]
     if (i === U.eyeBlinkLeft || i === U.eyeBlinkRight) v = Math.max(v, shut)
     else if (i === U.jawOpen) v += open
     else if (i === U.eyeLookDownLeft || i === U.eyeLookDownRight) v = Math.max(0, ey) * 1.6
@@ -629,7 +693,14 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
 
   /* what hangs on him comes after him */
   const k = clamp(sp / 6, 0, 1.2)
-  for (let i = 0; i < h.tails.length; i++) { const tp = h.tails[i]!; tp.rotation.x = -0.2 + k * 0.7 + Math.sin(S.ph * Math.PI * 4 + i) * 0.14 * moving + Math.sin(t * 1.7 + i + S.seed) * 0.035 - lean * 0.6; tp.rotation.z = (i ? 1 : -1) * (0.06 + k * 0.16) + clamp(S.yr * 0.06, -0.3, 0.3) }
+  for (let i = 0; i < h.tails.length; i++) {
+    const tp = h.tails[i]!
+    const drag = rhythm && live ? 1 - Math.exp(-dt * (i ? 12 : 16)) : 1
+    const pitchTarget = -0.2 + k * 0.7 + Math.sin(S.ph * Math.PI * 4 + i) * 0.14 * moving + Math.sin(t * 1.7 + i + S.seed) * 0.035 - lean * 0.6
+    const swayTarget = (i ? 1 : -1) * (0.06 + k * 0.16) + clamp(S.yr * 0.06, -0.3, 0.3)
+    tp.rotation.x += (pitchTarget - tp.rotation.x) * drag
+    tp.rotation.z += (swayTarget - tp.rotation.z) * drag
+  }
   if (h.pack) { const bob = Math.sin(S.ph * Math.PI * 4 - 0.6) * moving; h.pack.position.y = -0.13 * (a.height / 1.78) + bob * 0.012; h.pack.rotation.z = -clamp(S.yr * 0.03, -0.1, 0.1); h.pack.rotation.x = 0.06 + bob * 0.02 }
   S.fresh = false
 }

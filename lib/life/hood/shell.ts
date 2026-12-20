@@ -121,6 +121,15 @@ export function accentFor(skin: Pick<VoxelSkin, 'rivals' | 'policy' | 'p' | 's'>
   return {accent: pick, on: contrast(pick, NAVY) >= contrast(pick, CREAM) ? NAVY : CREAM}
 }
 
+/** the "press me" colour of a game button (owner, 18.12.2026: the main answer glows in the club's colour): the club's own
+ *  primary (or secondary) when it is allowed for the club, whatever it reads against the navy glass (the button is its own
+ *  fill), with the text in cream or navy, whichever reads better on it (a bold label: 3:1, WCAG large text); a near-white is no "hot"; else the in-game accent */
+export function hotFor(skin: Pick<VoxelSkin, 'rivals' | 'policy' | 'p' | 's'>, clubId: string | null): {hot: string; on: string} {
+  const pick = [skin.p, skin.s].find(h => usable(h, skin, clubId) && Math.max(contrast(h, NAVY), contrast(h, CREAM)) >= 3 && lum(h) < 0.7)
+  if (!pick) { const a = accentFor(skin, clubId); return {hot: a.accent, on: a.on} }
+  return {hot: pick, on: contrast(pick, CREAM) >= contrast(pick, NAVY) ? CREAM : NAVY}
+}
+
 /** the read-only street clock: 17:40 plus one game minute every 4 seconds, 24-hour */
 export function clockText(t: number): string {
   const m = (17 * 60 + 40 + Math.floor(Math.max(0, t) / 4)) % 1440

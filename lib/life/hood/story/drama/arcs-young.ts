@@ -43,10 +43,10 @@ export const ARCS_YOUNG: readonly Drama[] = [
     ['n', 'He has a job now: proofreading, nights. He has brought you a page still warm from the press.'],
     ['amit', 'My first line in print. Not football. A review. Two hundred words.', 'proud'],
   ], [
-    c('read', 'Read all two hundred words, there, out loud', [['n', 'You stumble on one word. He corrects you, gently. Then he goes red.']], 'You read his first two hundred words out loud.', 'He has torn out his latest column for you.', {aff: 2, trust: 2, needs: {any: ['dr:amit-wrong-number', 'mem:amit:arts']}}),
+    c('read', 'Read all two hundred words, there, out loud', [['n', 'You stumble on one word. He corrects you, gently. Then he goes red.']], 'You read his first two hundred words out loud.', 'He has torn out his latest column for you.', {aff: 2, trust: 2, needs: {any: ['dr:amit-wrong-number', 'story:done:the-arts-page']}}),
     c('keep', 'Ask to keep the page', [['amit', 'Keep it? It’s just — yes. Keep it.']], 'His first page, in your Box.', 'He signs the next one before he hands it over.', {aff: 2, trust: 1, fx: [{keep: 'friends-first-page'}]}),
     c('football', 'Ask when he’ll write about football', [['amit', 'When they get the numbers right.'], ['n', 'He laughs. He means it.']], 'He’ll write about football when the numbers are right.', 'He sends you every wrong number he finds.', {aff: 0, trust: 0}),
-  ], {needs: {has: ['dr:amit-wrong-number']}}),
+  ], {needs: {any: ['dr:amit-wrong-number', 'story:done:the-arts-page']}}),
 
   /* EFI — the older boy from the hall; the promise (THE WORKER 1993: "whatever happens," you said) */
   d('efi-promise', 'efi', 13, 16, 'Whatever happens', [...bible('efi', 'pressure'), 'the-worker:lib/life/content/chapter1993galil.ts#after-efi'], [
@@ -61,7 +61,7 @@ export const ARCS_YOUNG: readonly Drama[] = [
     ['n', 'The day after. He is stacking chairs in the empty hall. He doesn’t look up.'],
     ['efi', 'Were you there?', 'close'],
   ], [
-    c('was', '“I was there.”', [['efi', '“Whatever happens,” you said. So that’s that.'], ['n', 'That’s all he’s capable of. It is a lot.']], 'You were there. Efi’s trust is the hardest in the street to earn. You have it.', 'He tosses you the hall key without looking.', {aff: 2, trust: 3, needs: {any: ['bus:away', 'pres:inside']}, short: {label: '“I wasn’t. I’m sorry.”', lines: [['efi', '“Whatever happens,” you said. And you weren’t.'], ['n', 'He doesn’t shout. That is worse.']], note: 'You broke a promise to Efi and owned it. He remembers both.', stay: 'He says your name, flatly, and goes on stacking.', aff: 1, trust: -2}}),
+    c('was', '“I was there.”', [['efi', '“Whatever happens,” you said. So that’s that.'], ['n', 'That’s all he’s capable of. It is a lot.']], 'You were there. Efi’s trust is the hardest in the street to earn. You have it.', 'He tosses you the hall key without looking.', {aff: 2, trust: 3, needs: {any: ['pres:inside', 'story:been-away']}, short: {label: '“I wasn’t. I’m sorry.”', lines: [['efi', '“Whatever happens,” you said. And you weren’t.'], ['n', 'He doesn’t shout. That is worse.']], note: 'You broke a promise to Efi and owned it. He remembers both.', stay: 'He says your name, flatly, and goes on stacking.', aff: 1, trust: -2}}),
     c('excuse', '“There was no money. There was no way.”', [['n', 'An excuse, and you both know it’s true, and that it changes nothing.']], 'An excuse that was true. It didn’t help.', 'He stacks another chair as you come in.', {aff: -1, trust: -2, fx: [{flag: 'promise:efi', v: 'broken'}]}),
     c('stack', 'Pick up the next chair and stack with him', [['n', 'Twenty chairs. Then he says: “Next time.” It isn’t a question.']], 'No words, twenty chairs, and “next time”.', 'He leaves the last chair for you to stack.', {aff: 1, trust: 1}),
   ], {needs: {has: ['dr:efi-promise']}}),
