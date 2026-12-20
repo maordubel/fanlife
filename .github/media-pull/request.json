@@ -1,3 +1,72 @@
-{"bjk":["Besiktas fans","Besiktas JK supporters","Inonu Stadium Istanbul","Besiktas Vodafone Arena fans","Fenerbahce supporters Kadikoy"],
- "maks3":["Maksimir","Stadion Maksimir","Maksimir Zagreb stadium north stand","Dinamo Zagreb stadium"],
- "port":["Port Said","Port Said Egypt city"]}
+{
+ "_urls": [
+  {
+   "id": "pao_A01",
+   "url": "https://sportday.gr/images/og/102314.jpg"
+  },
+  {
+   "id": "pao_A02",
+   "url": "https://sportday.gr/images/2022/05/19/img_1658805504_1-960x795.jpg"
+  },
+  {
+   "id": "cel_A01",
+   "url": "https://wikifoundryimages.s3.amazonaws.com/ccf636f24df09261318b9ee0e51bebf6"
+  },
+  {
+   "id": "cel_A02",
+   "url": "https://wikifoundryimages.s3.amazonaws.com/89a374da0cc8ee5d932e8d06837a253e"
+  },
+  {
+   "id": "cel_A03",
+   "url": "https://wikifoundryimages.s3.amazonaws.com/a5237405ac8c76c8345a546453564a92"
+  },
+  {
+   "id": "cel_A04",
+   "url": "https://wikifoundryimages.s3.amazonaws.com/1bd95f6cb8248856e81b38b88bd36344"
+  },
+  {
+   "id": "cel_A05",
+   "url": "https://wikifoundryimages.s3.amazonaws.com/af4c44ecd1ff92a6995c70501757a476"
+  },
+  {
+   "id": "cel_A06",
+   "url": "https://wikifoundryimages.s3.amazonaws.com/1e3fb20364013e087c9efabdfafe3f13"
+  },
+  {
+   "id": "cel_A07",
+   "url": "https://wikifoundryimages.s3.amazonaws.com/1f930b327934a325c03ea359d3c33af1"
+  },
+  {
+   "id": "cel_A08",
+   "url": "https://wikifoundryimages.s3.amazonaws.com/3e0cb09e09e601fcd27d8c7bd238c0fb"
+  }
+ ],
+ "pao": [
+  "Panathinaikos 1986",
+  "Panathinaikos FC 1980s",
+  "Dimitris Saravakos",
+  "Saravakos Panathinaikos",
+  "Olympic Stadium Athens Spyros Louis",
+  "OAKA Athens stadium 1980s",
+  "Panathinaikos fans",
+  "Panathinaikos Olympiacos derby",
+  "Greek Cup trophy",
+  "Leoforos Alexandras stadium"
+ ],
+ "cel": [
+  "Hampden Park",
+  "Hampden Park Glasgow stadium",
+  "Scottish Cup Final 2017",
+  "Tom Rogic",
+  "Scott Brown Celtic",
+  "Kieran Tierney",
+  "Stuart Armstrong footballer",
+  "Craig Gordon Celtic",
+  "Brendan Rodgers Celtic",
+  "Celtic Park fans",
+  "Lisbon Lions statue",
+  "Celtic supporters Glasgow",
+  "Aberdeen FC fans Pittodrie",
+  "Jonny Hayes Aberdeen"
+ ]
+}
