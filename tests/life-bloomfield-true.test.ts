@@ -63,6 +63,18 @@ describe('Bloomfield: every gate is walked to from a named street', () => {
   })
 })
 
+describe('Bloomfield: he can stand at each gate in the game', () => {
+  it('finds both gates on open ground in the city level the sim plays', async () => {
+    const {hoodLevel} = await import('@/lib/life/hood/level')
+    const {cityLevel} = await import('@/lib/life/hood/district/level')
+    const {openGround} = await import('@/lib/life/rush/sim')
+    const base = hoodLevel({id: 'hapoel-tel-aviv', skin: {} as never, cast: {}, given: {}, nights: {}, things: null, born: 1980} as never, 1)
+    const l = cityLevel(base, d, 1), gg = districtGates(l.hood!.city!.district)!
+    // the threshold and two paces out into the street
+    for (const s of [gg.family, gg.ultras]) for (const out of [0, 2, 4]) expect(openGround(l, s.x - Math.sin(s.ry) * out, s.z - Math.cos(s.ry) * out)).toBe(true)
+  }, 120_000)
+})
+
 describe('Bloomfield: the streets go round the ground, never through it', () => {
   it('has no street inside the stadium wall', () => {
     const ring = d.groundShape!, c = {x: ring.reduce((s, p) => s + p.x, 0) / ring.length, z: ring.reduce((s, p) => s + p.z, 0) / ring.length}
