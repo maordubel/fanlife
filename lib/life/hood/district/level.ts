@@ -6,6 +6,7 @@
  * keep the plan's own turn (a later round turns them to their street). Pure.
  */
 import {castEntry} from '../castBook'
+import {districtGates} from './standGates'
 import {standFloor} from '../places/stand'
 import {solidThings} from '../places/venue'
 import {BUS,beside,cumOf} from './bus'
@@ -13,7 +14,6 @@ import {roomOf, streetObject} from './direction'
 import {behindFront, fitWalks, prepareFronts, prepareNature} from './footprints'
 import {nearestOpen, openGround} from '@/lib/life/rush/sim'
 import {streetSeats} from './streetSeats'
-import {districtGates} from './standGates'
 import {lane, type Capsule, type Car, type Level, type Rect, type Walker} from '@/lib/life/rush/level'
 import {look, rng} from '@/lib/life/rush/level'
 import type {District, DRoom, RoomId} from './build'
