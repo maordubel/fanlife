@@ -5,6 +5,7 @@
  * in its corner. Everything that is a plain box is ONE instanced mesh (a colour each): the whole school is a handful of
  * draw calls. No words of ours on anything.
  */
+import {placeProp} from './props'
 import * as THREE from 'three'
 import {surfaceMaterial} from './surfaces'
 import {CUT_WALL} from './home'
@@ -14,6 +15,7 @@ import type {SchoolPlan} from '@/lib/life/hood/places/school'
 import {yardOpen} from '@/lib/life/hood/school'
 
 export type SchoolCtx = {
+  pilotCity?: boolean
   scene: THREE.Scene; plan: SchoolPlan; skin: VoxelSkin; lite: boolean; night: boolean
   keep: <T extends {dispose(): void}>(x: T) => T
   std: (c: THREE.ColorRepresentation, o?: THREE.MeshStandardMaterialParameters) => THREE.MeshStandardMaterial
@@ -218,13 +220,19 @@ export function dressSchool(c: SchoolCtx): {lights: THREE.PointLight[]; /** the 
     if (mine || rnd() < 0.8) at(mine ? '#6b4a32' : BAGS[Math.floor(rnd() * BAGS.length)]!, d.x0 + 0.24, d.z1 + 0.07, 0.3, 0.1, y + 0.3, y + 0.6)
     // on his own lid: this week's sticker, stuck where the teacher will see it on Monday
     if (mine) { at(cream, d.x0 + 0.1, d.z1 - 0.12, 0.07, 0.055, y + 0.7, y + 0.703, 0.2); at(club, d.x0 + 0.1, d.z1 - 0.12, 0.05, 0.035, y + 0.703, y + 0.705, 0.2) } })
+  const teacherChair: Bx[] = []
   // the teacher's desk: the register, the apple, the ball she took at the start of the week, the chair
   { const t = p.things.find(b => b.id === 'teacher')!
     bx('#6b4a32', t, y + 0.7, y + 0.76); for (const z of [t.z0, t.z1 - 0.3]) bx('#5e3f29', {x0: t.x0 + 0.03, x1: t.x1 - 0.03, z0: z, z1: z + 0.3}, y, y + 0.7)
     at('#2f3a52', t.x0 + 0.3, t.z0 + 0.45, 0.24, 0.34, y + 0.76, y + 0.79, 0.1); at(cream, t.x0 + 0.3, t.z1 - 0.4, 0.2, 0.28, y + 0.76, y + 0.765, -0.2)
     const apple = new THREE.Mesh(keep(new THREE.IcosahedronGeometry(0.04, 1)), keep(std('#b33a2e', {roughness: 0.5}))); apple.position.set(t.x0 + 0.45, y + 0.8, t.z0 + 0.95); scene.add(apple)
     const ball = new THREE.Mesh(keep(new THREE.IcosahedronGeometry(0.11, 1)), keep(std('#d8cdb8', {roughness: 0.85}))); ball.position.set(t.x0 + 0.3, y + 0.11, (t.z0 + t.z1) / 2); scene.add(ball)
+    if (c.pilotCity && !c.lite) {
+      placeProp(scene, 'ball', {x: ball.position.x, y, z: ball.position.z, h: 0.22, replaces: [ball]}, keep)
+      into = teacherChair
+    }
     at('#5e3f29', t.x0 - 0.35, (t.z0 + t.z1) / 2, 0.4, 0.42, y + 0.44, y + 0.48); at('#5e3f29', t.x0 - 0.54, (t.z0 + t.z1) / 2, 0.04, 0.42, y + 0.48, y + 0.95); for (const [dx, dz] of [[-0.18, -0.18], [0.16, -0.18], [-0.18, 0.18], [0.16, 0.18]] as const) at('#5e3f29', t.x0 - 0.35 + dx, (t.z0 + t.z1) / 2 + dz, 0.04, 0.04, y, y + 0.44) }
+  into = boxes
   // the paper aeroplane that did not make it to the window, the basket by the door with what missed it
   at(cream, C.x0 + 6.1, C.z0 + 2.4, 0.2, 0.07, y + 0.006, y + 0.03, 0.7); at(cream, C.x0 + 6.1, C.z0 + 2.4, 0.07, 0.16, y + 0.03, y + 0.036, 0.7)
   at('#8a6a48', cd.x + 1.3, C.z1 - 0.3, 0.3, 0.3, y, y + 0.34); at(cream, cd.x + 1.02, C.z1 - 0.42, 0.07, 0.07, y, y + 0.06, 0.6); at(cream, cd.x + 1.3, C.z1 - 0.3, 0.2, 0.2, y + 0.34, y + 0.38, 0.4)
@@ -234,6 +242,11 @@ export function dressSchool(c: SchoolCtx): {lights: THREE.PointLight[]; /** the 
   const pack = (list: Bx[]) => { const im = new THREE.InstancedMesh(box, mat, list.length)
     list.forEach((b, i) => { im.setMatrixAt(i, b.m); im.setColorAt(i, b.c) }); im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true
     im.receiveShadow = true; im.frustumCulled = false; scene.add(im); return im }
+  if (teacherChair.length) {
+    const t = p.things.find(b => b.id === 'teacher')!
+    placeProp(scene, 'school-chair', {x: t.x0 - 0.35, y, z: (t.z0 + t.z1) / 2,
+      face: 'x+', w: 0.42, d: 0.4, h: 0.95, tint: '#5e3f29', tintK: 0.45, replaces: [pack(teacherChair)]}, keep)
+  }
   pack(boxes); const ceilM = pack(ceil), hangM = pack(hangs), partM = pack(part)
   // the wall cut down: the same boxes, CUT_WALL high from the floor
   const tall = part.map(b => b.m.clone()), low = part.map(b => { const pos = new THREE.Vector3(), rot = new THREE.Quaternion(), sc = new THREE.Vector3(); b.m.decompose(pos, rot, sc); const h = Math.min(sc.y, CUT_WALL); return new THREE.Matrix4().compose(pos.setY(y + h / 2), rot, sc.setY(h)) })
@@ -245,12 +258,12 @@ export function dressSchool(c: SchoolCtx): {lights: THREE.PointLight[]; /** the 
 
   /* the rooms are lit from inside whatever the hour is in the street */
   const lights: THREE.PointLight[] = []
-  const cl = new THREE.PointLight('#fff0d6', 30, 13, 1.6); cl.position.set((C.x0 + C.x1) / 2, top - 0.45, (C.z0 + C.z1) / 2); scene.add(cl); lights.push(cl)
-  const kl = new THREE.PointLight('#fff0d6', 14, 9, 1.6); kl.position.set((K.x0 + K.x1) / 2 - 2, top - 0.45, (K.z0 + K.z1) / 2); scene.add(kl); lights.push(kl)
+  const cl = new THREE.PointLight(c.pilotCity ? '#f4f6ff' : '#fff0d6', 30, 13, 1.6); cl.position.set((C.x0 + C.x1) / 2, top - 0.45, (C.z0 + C.z1) / 2); scene.add(cl); lights.push(cl)
+  const kl = new THREE.PointLight(c.pilotCity ? '#f4f6ff' : '#fff0d6', 14, 9, 1.6); kl.position.set((K.x0 + K.x1) / 2 - 2, top - 0.45, (K.z0 + K.z1) / 2); scene.add(kl); lights.push(kl)
   let was: boolean | null = null
   const update = (clock: number) => { const day = yardOpen(clock); if (day === was) return; was = day
     glass.color.set(day ? '#c4d6e2' : '#1b222c'); glass.emissive.set(day ? '#a9c4d6' : '#141a22'); glass.emissiveIntensity = day ? 0.5 : 0.15
-    careGlass.color.set(day ? '#c4d6e2' : '#f1e2c8'); careGlass.emissive.set(day ? '#a9c4d6' : '#ffd9a8'); careGlass.emissiveIntensity = day ? 0.5 : 0.85 }
+    careGlass.color.set(day ? '#c4d6e2' : c.pilotCity ? '#e3e8f4' : '#f1e2c8'); careGlass.emissive.set(day ? '#a9c4d6' : c.pilotCity ? '#dbe7ff' : '#ffd9a8'); careGlass.emissiveIntensity = day ? 0.5 : 0.85 }
   update(c.night ? 0 : 12 * 60)
   return {lights, update, cut}
 }
