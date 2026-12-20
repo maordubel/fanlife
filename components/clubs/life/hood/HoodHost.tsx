@@ -756,6 +756,8 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
   }, [go, nights, club.things, club.born, slipToday, dadName, storyFor, playStory, discoverCity])
   /** the act a step's line opened (ActCard), and the line said last */
   const [playAct, setAct] = useState<ActId | null>(null)
+  /** an act on screen (the mini-game in the street): a place's own talk never opens over it */
+  const actOn = useRef(false); actOn.current = !!playAct
   // THE GREAT NIGHTS: once the night's drama and its act are over, the presence made honest by the act and the archive
   // night's own link (story/drama/great.ts → greatWatch); an act still to come (dramaActRef) waits for it
   useEffect(() => { if (playAct || talk || shell.screen !== 'playing' || dramaActRef.current) return
@@ -1337,10 +1339,10 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
           if (waypointRef.current === e.id) { setWaypoint(null); waypointRef.current = null; if (!discoverCity) showBanner('minor', w('hood.hud.arrived', {place: w(`hood.place.${e.id}`)})) }
           // home, and somebody there has something to say that only home holds (the partner, the little one: story/drama)
           { const live = e.id === 'ground' || e.id === 'hall', f = wokeRef.current ? null /* the first minutes: nothing stands between him and Dad's offer */ : e.id === 'home' ? storyFor('home') ?? storyFor('at:home') : WORKER_PLACES.includes(e.id) ? storyFor(`at:${e.id}`, live) : null
-            if (f) window.setTimeout(() => { if (shellRef.current.screen === 'playing' && (live || !playRef.current.plan)) playStory(f) }, 500)
+            if (f) window.setTimeout(() => { if (shellRef.current.screen === 'playing' && !actOn.current && (live || !playRef.current.plan)) playStory(f) }, 500)
             else if (signedNewRef.current) { const n = signedNewRef.current; signedNewRef.current = null
               showBanner('major', hoodWord('dr.signed'), n.map(id => club.things?.cards.find(c => c.id === id)?.name ?? '').filter(Boolean).join(' · '), 3200) }
-            else if ((!playRef.current.plan || live) && !wokeRef.current) window.setTimeout(() => { if (shellRef.current.screen === 'playing' && !wokeRef.current && !(!playRef.current.plan && (checkInHere() || greatHere(e.id!)))) meetHere(e.id!) }, 700) }
+            else if ((!playRef.current.plan || live) && !wokeRef.current) window.setTimeout(() => { if (shellRef.current.screen === 'playing' && !actOn.current && !wokeRef.current && !(!playRef.current.plan && (checkInHere() || greatHere(e.id!)))) meetHere(e.id!) }, 700) }
         } else setPlace(null)
       }
     }
