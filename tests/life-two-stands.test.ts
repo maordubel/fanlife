@@ -8,7 +8,7 @@ import {gateOnRoute, gateWords} from '@/lib/life/hood/cinema/gate'
 import {gateCut} from '@/lib/life/hood/cinema/plan'
 import {reelGate} from '@/lib/life/hood/cinema/reels'
 import {cityLevel} from '@/lib/life/hood/district/level'
-import {districtGates} from '@/lib/life/hood/district/standGates'
+import {atStreetGate, districtGates, doorGates} from '@/lib/life/hood/district/standGates'
 import {hoodLevel, type HoodClub} from '@/lib/life/hood/level'
 import {inStand, inTunnel, onWalkway} from '@/lib/life/hood/places/stand'
 import {openGround} from '@/lib/life/rush/sim'
@@ -16,7 +16,7 @@ import {endNameKey} from '@/lib/life/hood/standRoute'
 import {hoodWord} from '@/lib/life/hood/words'
 import {setScreenLang} from '@/lib/life/hood/lang'
 import {CLUB_GATES} from '@/lib/life/hood/cinema/gate'
-import {atGate, cutInto, ROUTE_LAST, routeCallback, routeFlags, routeFor, routeOfMission, STAND_CAMERA, standAtGate, standRoute, streetGates, type StandRoute} from '@/lib/life/hood/standRoute'
+import {cutInto, ROUTE_LAST, routeCallback, routeFlags, routeFor, routeOfMission, STAND_CAMERA, standAtGate, standRoute, type StandRoute} from '@/lib/life/hood/standRoute'
 
 const en = screenLines()
 const keysOf = (r: StandRoute) => [r.label, r.after, r.callback]
@@ -117,39 +117,30 @@ describe('the routes in the real street', () => {
     expect(sp.walkway.z1 - c.z).toBeGreaterThan(-3.01); expect(onWalkway(sp, c.x, c.z - 3)).toBe(true)
     // still inside the ground's own place, so the night's arrival plays as before
     const gp = h.places.find(p => p.id === 'ground')!; expect(Math.hypot(c.x - gp.x, c.z - gp.z)).toBeLessThan(gp.r)
-    const sg = streetGates(districtGates(h.city!.district), h.city!.district.rooms.find(r => r.id === 'ground')!.door, (x, z) => inStand(sp, x, z))
-    const gs = districtGates(h.city!.district)!
-    if (sg.door) {
-      // the door is whichever real gate stands at it (data, not an assumption): the nearer of the two
-      const d = h.city!.district.rooms.find(r => r.id === 'ground')!.door, far = (k: 'family' | 'ultras') => Math.hypot(gs[k].x - d.x, gs[k].z - d.z)
-      expect(far(sg.door)).toBeLessThanOrEqual(far(sg.door === 'family' ? 'ultras' : 'family'))
+    const dg = doorGates(districtGates(h.city!.district), h.city!.district.rooms.find(r => r.id === 'ground')!.door)
+    if (id === 'hapoel-tel-aviv') {
+      // Bloomfield (#876): the door is the real Gate 5 at the north end; Gate 7, the family stand, is the other way in
+      expect(dg.door).toBe('ultras'); expect(dg.other?.stand).toBe('family')
+      expect(inStand(sp, dg.other!.gate.x, dg.other!.gate.z)).toBe(false)
+      expect(atStreetGate(dg.other!.gate, dg.other!.gate.x, dg.other!.gate.z)).toBe(true); expect(atStreetGate(dg.other!.gate, dg.other!.gate.x + 40, dg.other!.gate.z)).toBe(false)
+    } else {
+      // Leoforos: neither gate is the door, so the door takes the night's stand as the street and the story settled it
+      expect(dg.other).toBeNull()
     }
-    if (sg.extra) {
-      // the other gate, whichever stand it opens, is its own way in out in the street
-      expect(sg.extra.stand).not.toBe(sg.door ?? 'family')
-      expect(inStand(sp, sg.extra.x, sg.extra.z)).toBe(false)
-      expect(atGate(sg.extra, sg.extra.x, sg.extra.z)).toBe(true); expect(atGate(sg.extra, sg.extra.x + 40, sg.extra.z)).toBe(false)
-    }
-    // Bloomfield has both ways in from the street (door and extra gate are different stands); Leoforos's extra gate
-    // falls inside the ground, so the door takes the night's stand as the street settled it
-    if (id === 'hapoel-tel-aviv') { expect(sg.door).not.toBeNull(); expect(sg.extra).not.toBeNull() }
-    else expect(sg.extra).toBeNull()
   })
 })
 
-describe('streetGates reads which gate the door is from data', () => {
-  const g = {family: {x: 0, z: 50, span: 40}, ultras: {x: 60, z: 0, span: 30}}, clear = () => false
-  it('door at the family gate: the end is the extra way in', () => {
-    const sg = streetGates(g, {x: 1, z: 49}, clear)
-    expect(sg.door).toBe('family'); expect(sg.extra).toMatchObject({stand: 'ultras', x: 60, z: 0})
-  })
-  it('door at the end gate: the long side is the extra way in', () => {
-    const sg = streetGates(g, {x: 59, z: 1}, clear)
-    expect(sg.door).toBe('ultras'); expect(sg.extra).toMatchObject({stand: 'family', x: 0, z: 50})
-  })
-  it('an extra gate inside the stand is no way in; no gates, nothing', () => {
-    expect(streetGates(g, {x: 59, z: 1}, () => true).extra).toBeNull()
-    expect(streetGates(null, {x: 0, z: 0}, clear)).toEqual({door: null, extra: null})
+describe('Gate 7 fires once', () => {
+  it('one street-gate trigger, and it feeds the per-night route lock', () => {
+    const host = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8')
+    expect(host.match(/atStreetGate\(/g)?.length).toBe(1)
+    expect(host).not.toMatch(/enterByGate|gateCutAt|streetGates/)
+    // the trigger keeps every guard #876 gave it: playing, no film, not on the bus or driving, the ground open, once a night
+    const trig = host.slice(host.indexOf('if (extraGate && scr'), host.indexOf('enterRoute(extraGate.stand, night)') + 40)
+    for (const g of ["scr === 'playing'", '!filmRef.current', '!busRef.current', '!carRef.current?.driving', '!groundShut()', '!gateNights.current.has(night)', 'sim.t - gateCutAt.current > 5', 'atStreetGate(extraGate', 'gateNights.current.add(night)']) expect(trig).toContain(g)
+    // the playable door is shut in the shut years too, and the run resets the once-a-night record
+    expect(host).toMatch(/else if \(!groundShut\(\) && sim\.z < sp\.wallZ && inTunnel/)
+    expect(host).toMatch(/gateCutAt\.current = -1e9; gateNights\.current\.clear\(\)/)
   })
 })
 

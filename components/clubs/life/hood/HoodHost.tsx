@@ -103,8 +103,7 @@ import {streetLine, type StreetWho} from '@/lib/life/hood/streetTalk'
 import {atBarrier, inStand, inTunnel, onWalkway, pitchCentre, walkwaySpot} from '@/lib/life/hood/places/stand'
 import {terraceFlags, type Terrace} from '@/lib/life/hood/terrace'
 import {concourseOf, metFlag} from '@/lib/life/hood/concourse'
-import {atGate, cutInto, endNameKey, streetGates, routeCallback, routeFlags, routeFor, routeOfMission, standAtGate, standRoute, type Stand, type StandRoute} from '@/lib/life/hood/standRoute'
-import {districtGates} from '@/lib/life/hood/district/standGates'
+import {cutInto, endNameKey, routeCallback, routeFlags, routeFor, routeOfMission, standAtGate, standRoute, type Stand, type StandRoute} from '@/lib/life/hood/standRoute'
 import {ConcourseBar, PitchBar, TerraceBar} from './StandBars'
 import {CityMap} from './CityMap'
 import {CITY_TODAY, cityOf} from '@/lib/life/hood/city'
@@ -169,8 +168,10 @@ import {Cine} from './Cine'
 import {CINE_AGE, CINE_NIGHT, CINE_SKIP_AFTER, cineFilm, cineFor} from '@/lib/life/hood/cine/films'
 import {carOwner, carPaint, homeCar, mayDrive, pedalsOf, roadsOf, stepCar, stepOut, wheelAt, kmh, type CarState} from '@/lib/life/hood/drive'
 import {CinemaLayer, type CinemaHandle} from './CinemaLayer'
-import {gateNumber} from '@/lib/life/hood/cinema/gate'
-import {actCut, chapterCut, chapterOf as cinemaChapter, flashCut, FLASH_BACK_AFTER, cardGate, gateAfter, gateCut, gateOnArrive, gateOnRoute, GATE_MISSIONS, headCut, reelGate, lostNight, meetCut, reelAct, reelColdOpen, reelKiosk, reelNight, reelReplay, reelWayHome, roadCut, stageCut, takeCut, voCut} from '@/lib/life/hood/cinema'
+import {gateNumber, GATE_MISSIONS} from '@/lib/life/hood/cinema/gate'
+import {atStreetGate, districtGates as groundGates, doorGates} from '@/lib/life/hood/district/standGates'
+import {groundEra} from '@/lib/life/hood/district/groundEra'
+import {actCut, chapterCut, chapterOf as cinemaChapter, flashCut, FLASH_BACK_AFTER, cardGate, gateAfter, gateCut, gateOnArrive, gateOnRoute, headCut, reelGate, lostNight, meetCut, reelAct, reelColdOpen, reelKiosk, reelNight, reelReplay, reelWayHome, roadCut, stageCut, takeCut, voCut} from '@/lib/life/hood/cinema'
 import {PATHS} from '@/lib/life/hood/story/script/paths'
 import {cineDress, type CineDress} from '@/lib/life/hood/cine/dress'
 import type {CineFilm, CineId} from '@/lib/life/hood/cine/types'
@@ -404,6 +405,9 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
   const feelRef = useRef<FeelState>(newFeel({born: club.born, country: club.country}))
   /** the missions whose threshold beat has played in this sitting (cinema/gate.ts): once per arrival */
   const gateRef = useRef(new Set<string>())
+  /** the other street gate (Gate 7 at Bloomfield, the street trigger into `enterRoute`): sim.t of the last cut (reset with the run) and the nights
+   *  it has already let him in on (once a night) */
+  const gateCutAt = useRef(-1e9), gateNights = useRef(new Set<string>())
   const [feelHudV, setFeelHud] = useState<FeelHud | null>(null), [voice, setVoice] = useState<{id: number; text: string} | null>(null)
   /** GUIDANCE (guide.ts): the clock of no progress, the edge glow, the what-now line and what each guide event does */
   const guideRef = useRef<Guide>(newGuide()), edgeRef = useRef<HTMLDivElement | null>(null), guideEv = useRef<(e: GuideEv) => void>(() => {}), [whatOn, setWhatOn] = useState<{id: number; text: string; way: boolean} | null>(null), objRef = useRef<string | null>(null)
@@ -600,6 +604,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
   const freshRun = useCallback((p: StoryPlay = newPlay()) => {
     leaveCompany(companyRef.current);companyRef.current=null
     runRef.current = startHood(level)
+    gateCutAt.current = -1e9; gateNights.current.clear()
     race.current = null; rideMode.current = 'walk'; lastStreet.current=null
     clockRef.current = clock0
     cardsRef.current = []; setCards([]); setFound(null); shirtsRef.current = []; setShirts([]); slipRef.current = null; missRef.current = null; setMissFail(null); missLand.current = null; filmRef.current = null; setGlass(null); afterFilm.current = null; filmEnd.current = -1e9; bridgeQ.current = []; bridgeSeen.current.clear(); turnRef.current = null; dayWas.current = null; pgRef.current = null
@@ -1535,10 +1540,15 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
    *  by the gate he really walks through (standRoute.ts). There is no choice in the tunnel. */
   const standMode=useRef<Stand>('family')
   const routeRef = useRef<{night: string; locked: boolean; called: boolean} | null>(null), [routeNow, setRouteNow] = useState<StandRoute | null>(null), [inGround, setInGround] = useState(false)
-  // the end's own gate in the street (district/standGates.ts): the pilot districts draw it at the ground's real end
+  /** the real gates read against the playable door (district/standGates.ts `doorGates`): Bloomfield's door is Gate 5, so
+   *  Gate 7 on the east is the other way in from the street. Both feed the night's route lock (`enterRoute`), once a night. */
   const gates = useMemo(() => { const d = sl.level.hood?.city?.district, sp = sl.level.hood?.stand
-    return streetGates(d && (d.club === 'hapoel-tel-aviv' || d.club === 'panathinaikos') ? districtGates(d) : null, d?.rooms.find(r => r.id === 'ground')?.door ?? null, (x, z) => !!sp && inStand(sp, x, z)) }, [sl])
+    const g = d && (d.club === 'hapoel-tel-aviv' || d.club === 'panathinaikos') ? doorGates(groundGates(d), d.rooms.find(r => r.id === 'ground')?.door ?? null) : {door: null, other: null}
+    const o = g.other && !(sp && inStand(sp, g.other.gate.x, g.other.gate.z)) ? {stand: g.other.stand, x: g.other.gate.x, z: g.other.gate.z} : null
+    return {door: g.door, extra: o} }, [sl])
   const extraGate = gates.extra
+  /** the ground is shut this year (groundEra.ts: Bloomfield 2016–2018): no gate lets him in, the door's nor Gate 7 */
+  const groundShut = () => !!groundEra(club.id, yearRef.current ?? level.hood?.year ?? null)?.closed
   // the end's own name, in his language, only where it carries no number (a number comes from CLUB_GATES alone)
   const endName = (k => { const t = k ? w(k) : null; return t && !/\d/.test(t) ? t : null })(endNameKey(club.id, streetYear))
   const endNameRef = useRef(endName); endNameRef.current = endName
@@ -1998,6 +2008,8 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
             setMatchMin(m0 => { const m1 = on && Lc ? minuteAt(sec, Lc.tl.seconds) : null; return m0 === m1 ? m0 : m1 }) } }
         // U14 / U15: on a matchday the walkway is the terrace and the tunnel is the concourse (terrace.ts, concourse.ts)
         if (fno % 10 === 0) { const Lz = liveM.current, crowd = !!Lz || playRef.current.state.day === MATCHDAY, z = sp && crowd ? (onWalkway(sp, sim.x, sim.z) ? 'walkway' as const : inTunnel(sp, sim.x, sim.z) ? 'tunnel' as const : null) : null
+          // the playable door in the shut years (groundEra.ts): the gate is fenced, so he stays on the street side of it
+          if (sp && scr === 'playing' && groundShut() && sim.z < sp.wallZ && inTunnel(sp, sim.x, sim.z)) { sim.z = sp.wallZ + 1.5; sim.vx = 0; sim.vz = 0; sim.heading = 0 }
           // the two routes in (standRoute.ts): settled in the street, fixed at the gate he walks through
           if (sp && crowd) { const st0 = playRef.current.state, night = Lz?.of ?? `w${st0.week}d${st0.day}`
             if (routeRef.current?.night !== night) { routeRef.current = {night, locked: false, called: false}; setRouteNow(null) }
@@ -2007,9 +2019,13 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
               // the callback: as he nears the ground, where he stood the last home night (once)
               if (!rt.called && sim.z >= sp.wallZ && sim.z < sp.wallZ + 40) { rt.called = true; const last = routeCallback(st0.flags, night)
                 if (last) { const rc = standRoute(club.id, last, {endName: endNameRef.current}); showBanner('minor', w(rc.callback, rc.gate ? {gate: rc.gate} : undefined)) } }
-              // the end's own gate in the street, or the family stand's door (the playable gate on the long side)
-              if (extraGate && atGate(extraGate, sim.x, sim.z) && !inStand(sp, sim.x, sim.z)) enterRoute(extraGate.stand, night)
-              else if (sim.z < sp.wallZ && inTunnel(sp, sim.x, sim.z)) enterRoute(gates.door ?? standMode.current, night)
+              // the other real gate in the street (Gate 7 at Bloomfield, owner decision 1): the one street trigger, with every
+              // guard (playing, no film, not on the bus or driving, the ground open, once a night, 5 s after a cut)
+              if (extraGate && scr === 'playing' && !filmRef.current && !busRef.current && !carRef.current?.driving && !groundShut()
+                && !gateNights.current.has(night) && sim.t - gateCutAt.current > 5 && atStreetGate(extraGate, sim.x, sim.z) && !inStand(sp, sim.x, sim.z)) {
+                gateCutAt.current = sim.t; gateNights.current.add(night); enterRoute(extraGate.stand, night) }
+              // or the playable door (Gate 5 at Bloomfield), shut in the shut years
+              else if (!groundShut() && sim.z < sp.wallZ && inTunnel(sp, sim.x, sim.z)) enterRoute(gates.door ?? standMode.current, night)
             } }
           // no crowd today: no route, so neither its tag nor its sound reaches the empty stand
           else if (routeRef.current) { routeRef.current = null; setRouteNow(null) }

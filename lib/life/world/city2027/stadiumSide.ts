@@ -2,6 +2,7 @@ import { CHAPTERS } from '../../content/chapters'
 import { facesLeft } from '../../runtime/art'
 import { castFigure } from '../castFigures'
 import { yearOfChapter } from '../homes'
+import { BLOOMFIELD_CLOSED, BLOOMFIELD_REBUILT } from '../../hood/district/groundEra'
 import type { ActorDef, SceneDef } from '../scenes'
 import type { Condition } from '../types'
 import type { CityExit } from './index'
@@ -64,11 +65,11 @@ const F = (flag: string): Condition => ({ flag })
 /**
  * The doors OUT of these rooms are geography and stand in every year (a room with no way out
  * in some chapter is a trap, and `tests/life-1991.test.ts` asks every room for a door). The two
- * that lead back into Bloomfield keep the ground's own calendar: shut 2016–2018, until it
+ * that lead back into Bloomfield keep the ground's own calendar (hood/district/groundEra.ts): shut 2016–2018, until it
  * reopens (`BLOOMFIELD_SHUT` in `scenes.ts`, repeated here because this file is read while
  * `scenes.ts` is still being built — the test in `life-bloomfield.test.ts` holds them equal).
  */
-const SHUT = CHAPTERS.map((c) => c.id).filter((id) => yearOfChapter(id) >= 2016 && yearOfChapter(id) <= 2018)
+const SHUT = CHAPTERS.map((c) => c.id).filter((id) => yearOfChapter(id) >= BLOOMFIELD_CLOSED && yearOfChapter(id) < BLOOMFIELD_REBUILT)
 const SHUT_NEEDS = Object.fromEntries(SHUT.map((id) => [id, { flag: 'r:reopen' } as Condition]))
 const SHUT_BLOCKED = Object.fromEntries(SHUT.map((id) => [id, 'בלומפילד בשיפוץ — גדר ומנופים. משחקי הבית בינתיים בעיר אחרת.']))
 
