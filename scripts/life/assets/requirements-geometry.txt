@@ -1,0 +1,1 @@
+trimesh @ git+https://github.com/mikedh/trimesh.git@b185452cfbb1059bb17349df0f5f41c30d44d582

@@ -116,3 +116,11 @@ three-mesh-bvh (MIT, only if raycasts measure costly) · recast-navigation-js (M
 - Tel Aviv (hapoel-tel-aviv): bbox lat 32.025–32.150, lon 34.735–34.860 (Tel Aviv-Yafo with Ramat Gan, Givatayim, Holon and Bat Yam edges); fetched 19.12.2026. All 57k buildings over 30 m² (60 m² past 1 km) kept, squeezed 0.55 into the district frame.
 - Athens (panathinaikos): bbox lat 37.940–38.030, lon 23.690–23.810 (Municipality of Athens round Ampelokipoi, Leoforos and the centre); fetched 19.12.2026. Roads, parks and water to the bbox edge; every building near the district, then the biggest first farther out (about 42k of 139k kept to stay inside 1.5 MB), so the city thins gradually outward and never ends at a hard edge.
 - Fetched anonymously with DuckDB (httpfs + spatial) by bbox; the parquet files are not committed (`content/life/city/wide-src/`, gitignored). Overpass was unreachable from the build machine; Overture carries the same OSM data.
+
+## Graphics QA (offline, 18 December)
+
+| Source | Licence | Use |
+|---|---|---|
+| https://github.com/StarKnightt/world-taste/tree/20558fc1f227caa3ddb34cec960007b826e139f7 | MIT | in use, vendor/world-check-report.mjs, licence alongside |
+| https://github.com/EL4CTEO/blender-skills/tree/164b01d081a3a45920402b527c0dddb4b02a3b14 | MIT | in use, blender/ QA helpers, licence alongside |
+| https://github.com/mikedh/trimesh/tree/b185452cfbb1059bb17349df0f5f41c30d44d582 | MIT | optional geometry.py, pending execution |
