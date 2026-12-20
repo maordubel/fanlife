@@ -73,11 +73,13 @@ export const ERA_DRESS: Readonly<Record<Decade, EraDress>> = {
 /**
  * The street lamps of a decade and the paint on its parked cars, for the dusk rig (look/dusk.ts): low-pressure sodium,
  * deep orange, into the nineties; high-pressure sodium warmer-white in the 2000s; LED, nearly white, from the 2010s.
- * Lamp colours stay under 30 degrees of hue or desaturated (never yellow, rule 8). With no year: today's mix.
+ * Lamp colours stay under 26 degrees of hue and half saturated (no yellow in any light, rule life-light-no-yellow). With no year: today's mix.
  */
 export function lampTone(d: Decade | null): {head: string; pool: string; cars: string[]} {
-  const head = d === '70s' || d === '80s' || d === '90s' ? '#ffaa44' : d === '00s' ? '#ffbe6e' : d ? '#f4e6da' : '#ffa862'
-  const pool = d === '70s' || d === '80s' || d === '90s' ? '#ffa040' : d === '00s' ? '#ffb468' : d ? '#e8dcd2' : '#ffa862'
+  // owner, 19.12.2026 (report 20261219074344-768879, "the lighting of the night is not good"): no yellow in any light, so
+  // the sodium decades burn a soft peach-white (under 26 degrees of hue, half saturated) rather than a gold
+  const head = d === '70s' || d === '80s' || d === '90s' ? '#ffc4a0' : d === '00s' ? '#ffd0b4' : d ? '#f4e6da' : '#ffb894'
+  const pool = d === '70s' || d === '80s' || d === '90s' ? '#f4b894' : d === '00s' ? '#f6c4a8' : d ? '#e8dcd2' : '#f2b490'
   return {head, pool, cars: d ? [...ERA_DRESS[d].paint] : ['#ece8de', '#2c3a55', '#9a3a2c', '#3f5f4c', '#6b6f78']}
 }
 

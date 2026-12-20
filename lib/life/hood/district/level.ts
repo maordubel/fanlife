@@ -11,7 +11,7 @@ import {solidThings} from '../places/venue'
 import {BUS,beside,cumOf} from './bus'
 import {roomOf, streetObject} from './direction'
 import {behindFront, fitWalks, prepareFronts, prepareNature, prepareOpen} from './footprints'
-import {nearestOpen, openGround} from '@/lib/life/rush/sim'
+import {nearestOpen, openGround, standSpot} from '@/lib/life/rush/sim'
 import {streetSeats} from './streetSeats'
 import {cutStreets, settleRoom, streetBands, type Settled} from './settle'
 import {lane, type Capsule, type Car, type Level, type Rect, type Walker} from '@/lib/life/rush/level'
@@ -264,6 +264,9 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
     // nobody stands inside a wall, a trunk or the void: a fan at the gate, a neighbour, a sticker (audit 18.12.2026)
     const land=<T extends V>(o:T):T=>{ const q=nearestOpen(city,o.x,o.z,10); return q && (q.x!==o.x||q.z!==o.z) ? {...o,x:q.x,z:q.z} : o }
     city.standers=city.standers.map(land); city.pickups=city.pickups.map(land)
+    // he steps out of his front door onto the pavement, never onto the asphalt (owner's report, 19.12.2026: "located in the
+    // middle of the road, not a good spot")
+    city.start=standSpot(city,city.start.x,city.start.z)
     if(city.hood) city.hood={...city.hood, people: city.hood.people.map(land)}
   }
   // the cafés' terraces and the beach (owner, 19.12.2026): seated people where the sim lets a body stand, the furniture

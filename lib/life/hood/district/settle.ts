@@ -111,6 +111,9 @@ export type Settled = {
  * Returns null when the plan stands clear where round 1 put it (its door on the real door).
  */
 export function settleRoom(o: {lot: Rect; from: V; door: V; bands: readonly Band[]; others: readonly Rect[]; reach?: number; allowed?: (r: Rect) => boolean}): Settled | null {
+  // a plan that stands clear where round 1 put it stays there
+  const here = shift(o.lot, o.door.x - o.from.x, o.door.z - o.from.z)
+  if (clearOfStreets(here, o.bands) && !o.others.some(q => overlaps(q, here, 1.2)) && (!o.allowed || o.allowed(here))) return null
   // near first, a metre a step; a plan too big for the blocks round its door looks further, two metres a step
   return settleWithin(o, o.reach ?? 34, 1) ?? (o.reach ? null : settleWithin(o, 90, 2))
 }
@@ -120,8 +123,6 @@ function settleWithin(o: {lot: Rect; from: V; door: V; bands: readonly Band[]; o
   const near = o.bands.filter(b => segPoint(b, o.door.x, o.door.z) < reach + b.r + Math.hypot(o.lot.x1 - o.lot.x0, o.lot.z1 - o.lot.z0) + 16)
   const grid = gridOf(near)
   const into = (x: number, z: number) => { let best = -Infinity; for (const b of grid.at(x, z)) { const d = b.r - segPoint(b, x, z); if (d > best) best = d } return best }
-  const fitsExact = (r: Rect) => clearOfStreets(r, grid.inRect(r, 0.35)) && !o.others.some(q => overlaps(q, r, 1.2)) && (!o.allowed || o.allowed(r))
-  if (reach <= 34 && fitsExact(at(o.door))) return null
   // the street's ground rastered a metre a cell round the door, summed so a lot asks it in four reads (a cell counts as
   // street when its middle stands within a band's width and a cell's half diagonal more: never optimistic)
   const R = Math.ceil(reach + Math.max(o.lot.x1 - o.lot.x0, o.lot.z1 - o.lot.z0) + 18), n = 2 * R + 1, ox = Math.floor(o.door.x) - R, oz = Math.floor(o.door.z) - R

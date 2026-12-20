@@ -11,7 +11,7 @@
  * singing, somebody walking with you who stops if you leave him behind, a bin that turns a steward's head.
  */
 import {carAt, cluesShown, FAVOUR_BONUS, inArea, patrolAt, routeMetres, SURGE_DAMP, viaPoint, walkerAt, type FavourKind, type Level, type PickupKind, type SearchKind} from './level'
-import {behindFront, inGreen, kerbside, openLand, solidAt, treeAt} from '../hood/district/footprints'
+import {behindFront, inGreen, kerbside, onRoad, openLand, solidAt, treeAt} from '../hood/district/footprints'
 import {flatSight} from './flat'
 import {MAX_EVIDENCE, type MissionOutcome, type MissionResult, type MissionScore, type MissionSpec} from './spec'
 
@@ -219,8 +219,15 @@ export function openGround(level:Level,x:number,z:number){
  *  a ride or a new day that hands him back never leaves him in the middle of the road: owner's reports, 19.12.2026) */
 export function standSpot(level: Level, x: number, z: number): {x: number; z: number} {
   const d = level.hood?.city?.district
-  const q = d ? kerbside(d, x, z, 14, 0.6) ?? {x, z} : {x, z}
-  return openGround(level, q.x, q.z) ? q : nearestOpen(level, q.x, q.z, 20) ?? q
+  if (!d) return openGround(level, x, z) ? {x, z} : nearestOpen(level, x, z, 20) ?? {x, z}
+  const good = (px: number, pz: number) => openGround(level, px, pz) && !onRoad(d, px, pz, 0.3)
+  const q = kerbside(d, x, z, 14, 0.6) ?? {x, z}
+  if (good(q.x, q.z)) return q
+  // the pavement first; then any open ground off the asphalt, further out
+  const ok = (px: number, pz: number) => openGround(level, px, pz) && !onRoad(d, px, pz, 0.05)
+  for (const test of [good, ok]) for (let r = 0.5; r <= 30; r += r < 8 ? 0.5 : 1) { const n = Math.max(12, Math.round(r * 6))
+    for (let k = 0; k < n; k++) { const t = k / n * Math.PI * 2, px = q.x + Math.cos(t) * r, pz = q.z + Math.sin(t) * r; if (test(px, pz)) return {x: px, z: pz} } }
+  return nearestOpen(level, q.x, q.z, 20) ?? q
 }
 
 /** the way the street he stands on runs (yaw, +v along it), or null off every street */
