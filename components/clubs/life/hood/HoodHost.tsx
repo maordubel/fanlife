@@ -756,8 +756,11 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
   }, [go, nights, club.things, club.born, slipToday, dadName, storyFor, playStory, discoverCity])
   /** the act a step's line opened (ActCard), and the line said last */
   const [playAct, setAct] = useState<ActId | null>(null)
-  /** an act on screen (the mini-game in the street): a place's own talk never opens over it */
-  const actShown = useRef(false); actShown.current = !!playAct
+  /** an act open in the street (acts3d) or on its card keeps the screen 'playing': the street's own openings ask this too, never only the screen
+   *  (playtest 20.12.2026: at the pitch, the place's conversation took the screen from a mini-game half a second after it opened) */
+  const actOpen = useRef(false); actOpen.current = !!playAct
+  /** a place reached while an act was open: what the place has for him (the wall, a conversation, a meeting) waits until the act is over */
+  const heldPlace = useRef<string | null>(null)
   // THE GREAT NIGHTS: once the night's drama and its act are over, the presence made honest by the act and the archive
   // night's own link (story/drama/great.ts → greatWatch); an act still to come (dramaActRef) waits for it
   useEffect(() => { if (playAct || talk || shell.screen !== 'playing' || dramaActRef.current) return
@@ -1268,6 +1271,25 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
     else { const zm = wantsClose(run, playRef.current); if (zm) { setPlay({...playRef.current, closing: true}); const z = closeTalk(zm); if (z) openScript(z) } }
   }, [sl, setPlay, nightOf, club.id, persist, showBanner, w, go, openScript, showNotes, playFilm, playCine, cue])
 
+  /** what a place has for him as he arrives: the wall on the way up, then what only it holds (a conversation, a check-in, a great
+   *  night, one of the club's players). With an act open it waits (`heldPlace`), and is asked again when the act is over. */
+  const placeArrive = useCallback((id: string) => {
+    if (actOpen.current) { heldPlace.current = id; return }
+    // the wall on the way up: the piece is sprayed now, as the real act (spray.ts)
+    { const pl = playRef.current, open = pl.plan?.split('/')[0] ?? null
+      if (wallDue({place: id, open, flags: pl.state.flags}) && shellRef.current.screen === 'playing') go({t: 'spray'}) }
+    // home, and somebody there has something to say that only home holds (the partner, the little one: story/drama)
+    const live = id === 'ground' || id === 'hall', f = wokeRef.current ? null /* the first minutes: nothing stands between him and Dad's offer */ : id === 'home' ? storyFor('home') ?? storyFor('at:home') : WORKER_PLACES.includes(id) ? storyFor(`at:${id}`, live) : null
+    /** (an act opened in the meantime: the place keeps it for after) */
+    const held = () => { if (!actOpen.current) return false; heldPlace.current = id; return true }
+    if (f) window.setTimeout(() => { if (!held() && shellRef.current.screen === 'playing' && (live || !playRef.current.plan)) playStory(f) }, 500)
+    else if (signedNewRef.current) { const n = signedNewRef.current; signedNewRef.current = null
+      showBanner('major', hoodWord('dr.signed'), n.map(c => club.things?.cards.find(k => k.id === c)?.name ?? '').filter(Boolean).join(' · '), 3200) }
+    else if ((!playRef.current.plan || live) && !wokeRef.current) window.setTimeout(() => { if (!held() && shellRef.current.screen === 'playing' && !wokeRef.current && !(!playRef.current.plan && (checkInHere() || greatHere(id)))) meetHere(id) }, 700)
+  }, [go, storyFor, playStory, checkInHere, greatHere, meetHere, showBanner, club.things])
+  // the act is over and he is still where the place's arrival waited: it is asked now
+  useEffect(() => { const id = heldPlace.current; if (playAct || !id) return; heldPlace.current = null; if (atPlaceRef.current === id) placeArrive(id) }, [playAct]) // eslint-disable-line react-hooks/exhaustive-deps
+
   const handle = useCallback((evs: HoodEvent[]) => {
     const run = runRef.current!, j = run.level.hood!.jobs[0]
     for (const e of evs) {
@@ -1333,21 +1355,13 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
             if (due) { const walk = due === 'walk' && om ? filmAfter(om.id) : null
               setPlay({...pl, state: {...pl.state, flags: {...pl.state.flags, [ARRIVAL_FLAG]: true, ...(walk && om ? {[walkInFlag(om.id)]: true} : {})}}}); window.setTimeout(persist, 0)
               if (shellRef.current.screen === 'playing') { if (walk) playFilm(walk, () => afterward()); else if (due === 'film') playFilm('first-arrival', () => afterward()) } } }
-          // the wall on the way up: the piece is sprayed now, as the real act (spray.ts)
-          { const pl = playRef.current, open = pl.plan?.split('/')[0] ?? null
-            if (wallDue({place: e.id, open, flags: pl.state.flags}) && shellRef.current.screen === 'playing') go({t: 'spray'}) }
           if (waypointRef.current === e.id) { setWaypoint(null); waypointRef.current = null; if (!discoverCity) showBanner('minor', w('hood.hud.arrived', {place: w(`hood.place.${e.id}`)})) }
-          // home, and somebody there has something to say that only home holds (the partner, the little one: story/drama)
-          { const live = e.id === 'ground' || e.id === 'hall', f = wokeRef.current ? null /* the first minutes: nothing stands between him and Dad's offer */ : e.id === 'home' ? storyFor('home') ?? storyFor('at:home') : WORKER_PLACES.includes(e.id) ? storyFor(`at:${e.id}`, live) : null
-            if (f) window.setTimeout(() => { if (shellRef.current.screen === 'playing' && !actShown.current && (live || !playRef.current.plan)) playStory(f) }, 500)
-            else if (signedNewRef.current) { const n = signedNewRef.current; signedNewRef.current = null
-              showBanner('major', hoodWord('dr.signed'), n.map(id => club.things?.cards.find(c => c.id === id)?.name ?? '').filter(Boolean).join(' · '), 3200) }
-            else if ((!playRef.current.plan || live) && !wokeRef.current) window.setTimeout(() => { if (shellRef.current.screen === 'playing' && !actShown.current && !wokeRef.current && !(!playRef.current.plan && (checkInHere() || greatHere(e.id!)))) meetHere(e.id!) }, 700) }
+          placeArrive(e.id)
         } else setPlace(null)
       }
     }
     if (evs.length) afterward()
-  }, [openTalk, storyFor, playStory, meetHere, checkInHere, greatHere, persist, showBanner, w, setPlay, afterward, cue, club.things, club.born, playFilm, go])
+  }, [openTalk, placeArrive, persist, showBanner, w, setPlay, afterward, cue, club.things, club.born, playFilm, go])
 
   const endTalk = useCallback(() => {
     setTalk(null); go({t: 'talkEnd'})
@@ -1853,7 +1867,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
             }
           }
           // A person expecting him starts the exchange. Unrelated passers-by never seize control.
-          const waiting = discoverCity && run.job === 'active' && !pg0 && !wk && !waypointRef.current && !feelRef.current.ch &&
+          const waiting = discoverCity && run.job === 'active' && !pg0 && !wk && !waypointRef.current && !feelRef.current.ch && !actOpen.current &&
             shellRef.current.screen === 'playing' ? level.steps[run.sim.step] : null
           const greet = waiting?.kind === 'talk' && Math.hypot(waiting.x-run.sim.x,waiting.z-run.sim.z)<waiting.r*.7
           const ev = stepHood(run, driving || (discoverCity && busRef.current) || busPickRef.current !== null ? IDLE : greet ? {...IDLE,act:true} : mounted ? {...input,ride:mode} : input)
