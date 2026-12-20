@@ -5,6 +5,7 @@ import { ACTIVITY, activityChapters, type ActivityId } from '../activities'
 import { GIGS, gigChapters, gigId, isPaid, offerFlag } from '../gigs'
 import { SHOP_CHAPTERS, shopId } from '../shirts'
 import { CHAPTERS } from '../content/chapters'
+import { BLOOMFIELD_CLOSED, BLOOMFIELD_REBUILT } from '../hood/district/groundEra'
 import type { Condition } from './types'
 import { goneForChapter, lifecycleOfScene, lifecycleWhen } from './placeLifecycle'
 import { PARENTS_AFTER_2013, chaptersWhere, livesWithParents } from './homes'
@@ -77,7 +78,7 @@ export function bloomfieldRebuilt(chapter: string): boolean {
   return chapter === '2018-return' || yearOfChapter(chapter) >= 2019
 }
 /** the chapters in which the ground is a fence and a crane */
-export const BLOOMFIELD_SHUT: readonly string[] = CHAPTERS.map((c) => c.id).filter((id) => yearOfChapter(id) >= 2016 && yearOfChapter(id) <= 2018)
+export const BLOOMFIELD_SHUT: readonly string[] = CHAPTERS.map((c) => c.id).filter((id) => yearOfChapter(id) >= BLOOMFIELD_CLOSED && yearOfChapter(id) < BLOOMFIELD_REBUILT)
 const SHUT_HE = 'בלומפילד בשיפוץ — גדר ומנופים. משחקי הבית בינתיים בעיר אחרת.'
 /** a door to the ground in those years: open only once it has reopened (in 2018-return, the jump to August 2019) */
 const shutNeeds = (): Record<string, Condition> => Object.fromEntries(BLOOMFIELD_SHUT.map((id) => [id, { flag: BLOOMFIELD_REOPENED }]))

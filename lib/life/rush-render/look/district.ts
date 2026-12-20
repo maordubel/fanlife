@@ -14,7 +14,9 @@ import type {District, DBuilding} from '@/lib/life/hood/district/build'
 import type {Rect} from '@/lib/life/rush/level'
 import {carriageway, approach} from '../../hood/district/carriageway'
 import {frontage, atEntrance as atDoorGap, leoforos} from './frontage'
-import {districtGates} from '@/lib/life/hood/district/standGates'
+import {districtGates, GROUND_SIDES, bearingIn, type StandGate} from '@/lib/life/hood/district/standGates'
+import {groundEra} from '@/lib/life/hood/district/groundEra'
+import {CLUB_GATES} from '@/lib/life/hood/cinema/gate'
 import {groundDay} from './groundDay'
 import {reflectStreet} from './vehicleFinish'
 import {painted, dressTown, shopTexture, type Front as TownFront} from './town'
@@ -528,7 +530,7 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
   const onRoad=carriageway(d.streets)
   const gateDoor=d.rooms.find(r=>r.id==='ground')?.door
   const onApproach=(q:V,r:number)=>approach(gateDoor,q,r)
-  const endGate=(d.club==='hapoel-tel-aviv'||d.club==='panathinaikos')?districtGates(d)?.ultras:undefined
+  const endGates=(d.club==='hapoel-tel-aviv'||d.club==='panathinaikos')?(g=>g?[g.ultras,...(GROUND_SIDES[d.club]?.family?[g.family]:[])]:[])(districtGates(d)):[]
   const trunks: Put[] = [], crowns: Put[] = [], white: Put[] = [], orange: Put[] = [], rails: Put[] = [], greenPoles: Put[] = []
   const palm = (px0: number, pz0: number, h = 7.5) => { const at = kerbside(d, px0, pz0); if (!at) return; const px = at.x, pz = at.z; const lean = (rnd() - 0.5) * 0.12; palms.push({x: px, y: h / 2, z: pz, rz: lean, sy: h / 7.5}); for (let k = 0; k < 8; k++) fronds.push({x: px - lean * h, y: h, z: pz, rx: -0.5 + (k % 2) * 0.25, ry: k * Math.PI / 4 + rnd() * 0.3, sy: 0.25}) }
   const proms = d.streets.filter(s => s.kind === 'promenade')
@@ -588,7 +590,7 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
     const at = kerbside(d, t0.x, t0.z); if (!at) continue
     const t = {...t0, x: at.x, z: at.z}
     if (onApproach(t, t.r)) continue
-    if (endGate && Math.hypot(t.x - endGate.x, t.z - endGate.z) < 11 + t.r) continue // the ultras' gate is seen from the street
+    if (endGates.some(g => Math.hypot(t.x - g.x, t.z - g.z) < 11 + t.r)) continue // the stands' street gates are seen from the street
     const u = Math.abs(Math.sin(t.x * 12.99 + t.z * 78.23)) % 1
     if (t.r < 2.4 && u < 0.3) { palm(t.x, t.z, 8 + u * 10); continue }
     const k = Math.max(0.7, Math.min(1.7, t.r / 3.2)); trunks.push({x: t.x, y: 2 * k, z: t.z, sy: 1.25 * k}); crowns.push({x: t.x, y: 5.2 * k, z: t.z, ry: u * 6.28, sx: t.r * 0.85, sy: t.r * 0.6, sz: t.r * 0.85})
@@ -684,10 +686,14 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
   if (gs && gs.length > 3) {
     const pilot = d.club==='hapoel-tel-aviv' || d.club==='panathinaikos'
     const door = pilot ? d.rooms.find(r=>r.id==='ground')?.door : undefined
-    // the ultras' own gate behind a goal, where it is on the street (rule life-stand-gates): the playable door above is the
-    // family gate on the touchline; this one is cut into the end, and the pillars and barriers stand clear of it as well
-    const ultras = pilot ? districtGates(d)?.ultras : undefined
-    const atEntrance = (q: V, dr: V | undefined, r: number) => atDoorGap(q, dr, r) || (!!ultras && Math.hypot(q.x - ultras.x, q.z - ultras.z) < 6 + r)
+    // the stands' own gates where they really are on the street (rules life-stand-gates, life-gate-numbers): the ultras' end
+    // on every pilot ground; the family stand's too where its side is sourced (Bloomfield: Gate 7 on the east, Gate 5 at the
+    // north end, docs/life/bloomfield-reference.md). Pillars, barriers and trees stand clear of each.
+    const gates = pilot ? districtGates(d) : null, ultras = gates?.ultras
+    const sourced = !!GROUND_SIDES[d.club]?.family, family = sourced ? gates?.family : undefined
+    const streetGates = [ultras, family].filter((g): g is StandGate => !!g)
+    const atEntrance = (q: V, dr: V | undefined, r: number) => atDoorGap(q, dr, r) || streetGates.some(g => Math.hypot(q.x - g.x, q.z - g.z) < 6 + r)
+    const era = groundEra(d.club, x.year)
     const envelope = new THREE.Group()
     envelope.name='district-stadium-exterior'
     G.add(envelope)
@@ -695,7 +701,7 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
     const ring = d.club==='panathinaikos' ? leoforos(mapped,d.streets) : mapped
     const ccw = areaOf(ring) > 0, closed = [...ring, ring[0]!]
     const out = (_q: {nx: number; nz: number}) => (ccw ? -1 : 1)
-    const newFace = d.club === 'hapoel-tel-aviv' && (x.year ?? 0) >= 2019
+    const newFace = era?.face === 'new'
     if(door){
       // Flank the playable gate only. Keep the centre clear and the sign band above 7 m.
       const fittings:Put[]=[],concrete:Put[]=[],lit:Put[]=[]
@@ -715,25 +721,51 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
       batch(envelope,keep,box.clone(),std(newFace?'#ededea':'#b8b5aa'),concrete,!lite,'district-gate-canopies')
       batch(envelope,keep,box.clone(),glow('#f7ead5',x.night?1.65:.72),lit,false,'district-gate-strips')
     }
-    if(ultras){
-      // built in the gate's own frame (local +z walks in) and turned to the end it stands at: two piers, the lintel with
-      // its lit band, a canopy over the turnstiles, the bars of four turnstiles, the end's railings either side
-      const gate=new THREE.Group(); gate.name='district-ultras-gate'; gate.position.set(ultras.x,0,ultras.z); gate.rotation.y=ultras.ry
-      const ath=d.club==='panathinaikos', iron:Put[]=[], stone:Put[]=[], lit:Put[]=[]
+    // each street gate, built in its own frame (local +z walks in) and turned to the wall it stands at: two piers, the lintel
+    // with its lit band and the club's gate number (CLUB_GATES, data with its source), a canopy over the turnstiles, the bars
+    // of four turnstiles, railings either side. Where the gate is the playable door, its turnstiles are the door's own.
+    const ath=d.club==='panathinaikos', numbers=CLUB_GATES[d.club]
+    const iron:Put[]=[], stone:Put[]=[], lit:Put[]=[], plates:{g:StandGate;n:string}[]=[]
+    const local=(g:StandGate,p:Put):Put=>{ const c=Math.cos(g.ry), sn=Math.sin(g.ry); return {...p,x:g.x+p.x*c+p.z*sn,z:g.z-p.x*sn+p.z*c,ry:g.ry+(p.ry??0)} }
+    for(const g0 of streetGates){
+      const isDoor=!!door && Math.hypot(g0.x-door.x,g0.z-door.z)<8
+      // the gate that is the playable door is framed round the door itself (slid along its wall onto it)
+      const slide=isDoor&&door?(door.x-g0.x)*Math.cos(g0.ry)-(door.z-g0.z)*Math.sin(g0.ry):0
+      const g:StandGate={...g0,x:g0.x+slide*Math.cos(g0.ry),z:g0.z-slide*Math.sin(g0.ry)}
+      const n=g0===ultras?numbers?.ultras:numbers?.family; if(n)plates.push({g,n})
       for(const side of [-1,1]){
-        stone.push({x:side*3.8,y:3.1,z:2.6,sx:1.1,sy:6.2,sz:1.3})
-        for(let k=0;k<4;k++)iron.push({x:side*(5.2+k*1.6),y:.6,z:1.2,sx:.05,sy:1.2,sz:.05},{x:side*(5.2+k*1.6),y:1.15,z:1.2,sx:1.6,sy:.05,sz:.05})
+        stone.push(local(g,{x:side*3.8,y:3.1,z:2.6,sx:1.1,sy:6.2,sz:1.3}))
+        // at the door its own bays flank it (the door's canopies and bars): no railings laid over them
+        if(!isDoor)for(let k=0;k<4;k++)iron.push(local(g,{x:side*(5.2+k*1.6),y:.6,z:1.2,sx:.05,sy:1.2,sz:.05}),local(g,{x:side*(5.2+k*1.6),y:1.15,z:1.2,sx:1.6,sy:.05,sz:.05}))
       }
-      stone.push({x:0,y:6.4,z:2.6,sx:8.8,sy:1.2,sz:1.4},{x:0,y:4.2,z:1.4,sx:7,sy:.18,sz:2.6})
-      lit.push({x:0,y:6.4,z:1.88,sx:6.2,sy:.34,sz:.05},{x:0,y:4.08,z:1,sx:5,sy:.05,sz:.34})
-      for(let t=-1.5;t<=1.5;t+=1){ iron.push({x:t*1.5,y:.55,z:2.9,sx:.08,sy:1.1,sz:.08}); for(const a of [0,1,2])iron.push({x:t*1.5+.32,y:.62+a*.18,z:2.9,sx:.62,sy:.04,sz:.04,ry:a*.5}) }
-      batch(gate,keep,box.clone(),std(newFace?'#ededea':'#b8b5aa',{map:x.cityTex?.('concrete',1,1)??null}),stone,!lite,'district-ultras-gate-stone')
-      batch(gate,keep,box.clone(),std(ath?'#20533d':newFace?'#8a8e90':'#92352d',{metalness:.35,roughness:.5}),iron,false,'district-ultras-gate-iron')
-      batch(gate,keep,box.clone(),glow('#f7ead5',x.night?1.65:.72),lit,false,'district-ultras-gate-strips')
+      stone.push(local(g,{x:0,y:6.4,z:2.6,sx:8.8,sy:1.2,sz:1.4}),local(g,{x:0,y:4.2,z:1.4,sx:7,sy:.18,sz:2.6}))
+      lit.push(local(g,{x:0,y:6.4,z:1.88,sx:6.2,sy:.34,sz:.05}),local(g,{x:0,y:4.08,z:1,sx:5,sy:.05,sz:.34}))
+      if(!isDoor)for(let t=-1.5;t<=1.5;t+=1){ iron.push(local(g,{x:t*1.5,y:.55,z:2.9,sx:.08,sy:1.1,sz:.08})); for(const a of [0,1,2])iron.push(local(g,{x:t*1.5+.32,y:.62+a*.18,z:2.9,sx:.62,sy:.04,sz:.04,ry:a*.5})) }
+    }
+    if(streetGates.length){
+      const gate=new THREE.Group(); gate.name='district-street-gates'
+      batch(gate,keep,box.clone(),std(newFace?'#ededea':'#b8b5aa',{map:x.cityTex?.('concrete',1,1)??null}),stone,!lite,'district-street-gate-stone')
+      batch(gate,keep,box.clone(),std(ath?'#20533d':newFace?'#8a8e90':'#92352d',{metalness:.35,roughness:.5}),iron,false,'district-street-gate-iron')
+      if(!era?.closed)batch(gate,keep,box.clone(),glow('#f7ead5',x.night?1.65:.72),lit,false,'district-street-gate-strips')
+      // the gate's number on its lintel, the way the ground signs it (one atlas, one draw for every plate)
+      if(plates.length){
+        const tex=canvas(64*plates.length,64,c=>{ plates.forEach((p,i)=>{ c.fillStyle='#f2efe8'; c.fillRect(i*64,0,64,64); c.fillStyle=ath?'#1f6a3c':'#9a2c24'; c.font='bold 46px sans-serif'; c.textAlign='center'; c.textBaseline='middle'; c.fillText(p.n,i*64+32,35) }) },keep)
+        const pos:number[]=[],uv:number[]=[],idx:number[]=[]
+        // on the face of the pier at his right as he walks up (local −x is the street's right; u runs right to left in local x)
+        plates.forEach((p,i)=>{ const k=pos.length/3, c=Math.cos(p.g.ry), sn=Math.sin(p.g.ry), w=.5, mx=-3.8
+          for(const [lx,ly] of [[mx+w,4.7],[mx-w,4.7],[mx-w,5.7],[mx+w,5.7]] as const){ const lz=1.92; pos.push(p.g.x+lx*c+lz*sn,ly,p.g.z-lx*sn+lz*c) }
+          uv.push(i/plates.length,0,(i+1)/plates.length,0,(i+1)/plates.length,1,i/plates.length,1); idx.push(k,k+2,k+1,k,k+3,k+2) })
+        const plate=new THREE.Mesh(keep(geo(pos,uv,idx)),keep(new THREE.MeshStandardMaterial({map:tex,roughness:.7,side:THREE.DoubleSide})))
+        plate.name='district-gate-numbers'; gate.add(plate)
+      }
       envelope.add(gate)
     }
-    const facade = (pos:number[],uv:number[],idx:number[],bottom:number,height:number,tile:number)=>{
+    /** a wall segment faces this compass side of the ground (its middle seen from the ground's centre, within ~53°) */
+    const facing = (bearing:number) => { const w = gates && d.turn != null ? bearingIn(d.turn, bearing) : null
+      return (a:V,b:V) => { if (!w || !gates) return false; const mx = (a.x + b.x) / 2 - gates.centre.x, mz = (a.z + b.z) / 2 - gates.centre.z, L = Math.hypot(mx, mz) || 1; return (mx * w.x + mz * w.z) / L > 0.6 } }
+    const facade = (pos:number[],uv:number[],idx:number[],bottom:number,height:number,tile:number,only?:(a:V,b:V)=>boolean)=>{
       for(const {a,b,bottom:y,u,length} of frontage(closed,door,bottom)){
+        if(only && !only(a,b)) continue
         const k=pos.length/3, l=u/tile, r=(u+length)/tile, v=(y-bottom)/tile, h=(height-bottom)/tile
         pos.push(a.x,y,a.z,b.x,y,b.z,b.x,height,b.z,a.x,height,a.z)
         uv.push(l,v,r,v,r,h,l,h)
@@ -754,8 +786,25 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
         }
       },keep)
       screen.wrapS=screen.wrapT=THREE.RepeatWrapping
-      const skin = new THREE.Mesh(keep(geo(pos, uv, idx)), keep(new THREE.MeshStandardMaterial({map:screen, color: '#f1efea', roughness: 0.6, side: THREE.DoubleSide, emissive: new THREE.Color('#fff4e0'), emissiveIntensity: x.night ? 0.35 : 0})))
-      skin.name = 'district-ground-skin'; skin.castShadow = !lite; envelope.add(skin)
+      // the punched white skin from 2020, when the cladding was finished (groundEra.ts); in 2019 the frame stands bare, in concrete
+      const skinned = !era || era.skin
+      const skinMat = skinned
+        ? new THREE.MeshStandardMaterial({map:screen, color: '#f1efea', roughness: 0.6, side: THREE.DoubleSide, emissive: new THREE.Color('#fff4e0'), emissiveIntensity: x.night ? 0.35 : 0})
+        : new THREE.MeshStandardMaterial({color: '#d6d2c9', map: x.cityTex?.('concrete', 1, 1) ?? null, roughness: 0.92, side: THREE.DoubleSide})
+      const skin = new THREE.Mesh(keep(geo(pos, uv, idx)), keep(skinMat))
+      skin.name = skinned ? 'district-ground-skin' : 'district-ground-frame'; skin.castShadow = !lite; envelope.add(skin)
+      // the east stand's second tier (gates 7, 7/8 and 8; groundEra.ts twoTier): its face rises over the rest of the ground,
+      // with the upper tier's back as a lip over the stand
+      if (era?.twoTier.includes('east')) {
+        const tp: number[] = [], tu: number[] = [], ti: number[] = [], east = facing(90)
+        facade(tp,tu,ti,19,27,6,east)
+        const tier = new THREE.Mesh(keep(geo(tp, tu, ti)), skinMat); tier.name = 'district-ground-east-tier'; tier.castShadow = !lite; envelope.add(tier)
+        const lip: Put[] = []
+        for (let i = 0; i + 1 < closed.length; i++) { const a = closed[i]!, b = closed[i + 1]!, L = Math.hypot(b.x - a.x, b.z - a.z); if (L < 2 || !east(a, b)) continue
+          const o = out({nx: 0, nz: 0}), nx = (b.z - a.z) / L * o, nz = -(b.x - a.x) / L * o
+          lip.push({x: (a.x + b.x) / 2 - nx * 6, y: 27.2, z: (a.z + b.z) / 2 - nz * 6, ry: Math.atan2(b.x - a.x, b.z - a.z), sx: 12, sy: 0.5, sz: L}) }
+        batch(envelope, keep, box.clone(), std('#d9dbda', {roughness: .5}), lip, false, 'district-ground-east-lip')
+      }
       const ribs: Put[]=[]
       for(const q of every(closed,7,0)){
         const o=out(q)
@@ -839,9 +888,11 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
         batch(envelope, keep, box.clone(), std('#9a2c24', {metalness: 0.3, roughness: 0.55}), doors, false, 'district-ground-doors')
         batch(envelope, keep, box.clone(), std('#e8e6e0'), kerb, false, 'district-ground-kerb')
         batch(envelope, keep, box.clone(), std('#2d4f8e'), kerbB, false)
-        // the roof's blue edge over the stand, seen from the street (bloomOldStand, bloomOldEnd)
+        // the roof's blue edge over the stand, seen from the street (bloomOldStand, bloomOldEnd): from 1993, over the west
+        // stand alone (gates 13, 1 and 2; groundEra.ts); before it no stand had a roof
         const fp: number[] = [], fu: number[] = [], fi: number[] = []
-        for (let i = 0; i + 1 < closed.length; i++) { const a = closed[i]!, b = closed[i + 1]!, L = Math.hypot(b.x - a.x, b.z - a.z); if (L < 1) continue; const nx = (b.z - a.z) / L * out({nx: 0, nz: 0}), nz = -(b.x - a.x) / L * out({nx: 0, nz: 0}), k = fp.length / 3; fp.push(a.x - nx * 7, 19.2, a.z - nz * 7, b.x - nx * 7, 19.2, b.z - nz * 7, b.x - nx * 7, 20.6, b.z - nz * 7, a.x - nx * 7, 20.6, a.z - nz * 7); fu.push(0, 0, 1, 0, 1, 1, 0, 1); fi.push(k, k + 1, k + 2, k, k + 2, k + 3) }
+        const west = facing(270), roofedAt = (a: V, b: V) => !era || (era.roofed.includes('west') && west(a, b))
+        for (let i = 0; i + 1 < closed.length; i++) { const a = closed[i]!, b = closed[i + 1]!, L = Math.hypot(b.x - a.x, b.z - a.z); if (L < 1 || !roofedAt(a, b)) continue; const nx = (b.z - a.z) / L * out({nx: 0, nz: 0}), nz = -(b.x - a.x) / L * out({nx: 0, nz: 0}), k = fp.length / 3; fp.push(a.x - nx * 7, 19.2, a.z - nz * 7, b.x - nx * 7, 19.2, b.z - nz * 7, b.x - nx * 7, 20.6, b.z - nz * 7, a.x - nx * 7, 20.6, a.z - nz * 7); fu.push(0, 0, 1, 0, 1, 1, 0, 1); fi.push(k, k + 1, k + 2, k, k + 2, k + 3) }
         const fascia = new THREE.Mesh(keep(geo(fp, fu, fi)), std('#2a4a84', {side: THREE.DoubleSide, roughness: 0.6})); fascia.name = 'district-ground-roof-edge'; envelope.add(fascia)
       }
       batch(envelope, keep, box.clone(), std('#b0302a', {metalness: 0.3, roughness: 0.5}), bar, false, 'district-ground-barriers')
@@ -856,12 +907,40 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
       const slab = new THREE.Mesh(keep(geo(pos, uv, idx)), keep(new THREE.MeshStandardMaterial({color: '#a9a397', map: x.cityTex?.('concrete', 4, 6) ?? null, roughness: 0.95, side: THREE.DoubleSide})))
       slab.name = 'district-ground-underside'; slab.castShadow = !lite; slab.receiveShadow = true; envelope.add(slab)
     }
-    // the four lattice floodlight masts at the corners
-    const xs = ring.map(q => q.x), zs = ring.map(q => q.z), x0 = Math.min(...xs), x1 = Math.max(...xs), z0 = Math.min(...zs), z1 = Math.max(...zs)
+    // 2016–2018: shut for the rebuild (groundEra.ts closed; the clubs played in Netanya): the site's hoarding round the
+    // ground on its forecourt, leaving the gates' fronts, and the gates dark
+    if (era?.closed) { const hoard: Put[] = []
+      for (const q of every(closed, 3, 0)) { const o = out(q), hx = q.x + q.nx * o * 9, hz = q.z + q.nz * o * 9; if (atEntrance({x: hx, z: hz}, door, 1.5)) continue
+        hoard.push({x: hx, y: 1.2, z: hz, ry: q.ry, sx: 0.08, sy: 2.4, sz: 3}) }
+      batch(envelope, keep, box.clone(), std('#e4e3de', {roughness: 0.8}), hoard, false, 'district-ground-hoarding') }
+    // the floodlights by the ground's era (groundEra.ts): the old ground's four masts at the corners of the pitch's own frame;
+    // after the rebuild, no masts, the lights carried on the two massive steel trusses over the long sides
     const masts: Put[] = [], heads: Put[] = []
-    for (const [mx, mz] of [[x0 - 8, z0 - 8], [x1 + 8, z0 - 8], [x0 - 8, z1 + 8], [x1 + 8, z1 + 8]] as const) { masts.push({x: mx, y: 22, z: mz, sx: 0.9, sy: 44, sz: 0.9}); heads.push({x: mx, y: 44.5, z: mz, ry: Math.atan2((x0 + x1) / 2 - mx, (z0 + z1) / 2 - mz), sx: 4.2, sy: 2.6, sz: 0.5}) }
-    batch(envelope, keep, new THREE.CylinderGeometry(0.35, 0.7, 1, 6), std('#c9c6bf', {metalness: 0.5, roughness: 0.5}), masts, !lite, 'district-ground-masts')
-    batch(envelope, keep, box.clone(), glow('#f4f6ff', x.night ? 2.4 : 0.9), heads)
+    const nMasts = era ? era.masts : 4, nTrusses = era?.trusses ?? 0
+    if (gates) {
+      const {centre: c, axis: u, length: Lg, width: Wg} = gates, v = {x: -u.z, z: u.x}
+      const at = (a: number, b: number) => ({x: c.x + u.x * a + v.x * b, z: c.z + u.z * a + v.z * b})
+      if (nMasts) for (const [su, sv] of [[-1, -1], [1, -1], [-1, 1], [1, 1]] as const) { const m = at(su * (Lg / 2 + 8), sv * (Wg / 2 + 8)); masts.push({x: m.x, y: 22, z: m.z, sx: 0.9, sy: 44, sz: 0.9}); heads.push({x: m.x, y: 44.5, z: m.z, ry: Math.atan2(c.x - m.x, c.z - m.z), sx: 4.2, sy: 2.6, sz: 0.5}) }
+      if (nTrusses) {
+        // each truss springs from the two ends, along a long side, and rises over the stand's back
+        const ribs: Put[] = []
+        for (const sv of [-1, 1].slice(0, nTrusses)) {
+          const N = 14, rise = 14, base = 19, half = Lg / 2 + 4, off = sv * (Wg / 2 - 6)
+          for (let k = 0; k < N; k++) {
+            const t0 = -1 + 2 * k / N, t1 = -1 + 2 * (k + 1) / N, y0 = base + rise * (1 - t0 * t0), y1 = base + rise * (1 - t1 * t1)
+            const p0 = at(t0 * half, off), p1 = at(t1 * half, off), len = Math.hypot(p1.x - p0.x, y1 - y0, p1.z - p0.z)
+            ribs.push({x: (p0.x + p1.x) / 2, y: (y0 + y1) / 2, z: (p0.z + p1.z) / 2, ry: Math.atan2(u.x, u.z), rx: -Math.atan2(y1 - y0, Math.hypot(p1.x - p0.x, p1.z - p0.z)), sx: 1.1, sy: 1.1, sz: len})
+            if (k % 3 === 1) heads.push({x: p0.x - v.x * sv * 0.8, y: y0 - 1.2, z: p0.z - v.z * sv * 0.8, ry: Math.atan2(-v.x * sv, -v.z * sv), sx: 3.6, sy: 1.4, sz: 0.4})
+          }
+        }
+        batch(envelope, keep, box.clone(), std('#e4e6e6', {metalness: 0.45, roughness: 0.45}), ribs, !lite, 'district-ground-trusses')
+      }
+    } else if (nMasts) {
+      const xs = ring.map(q => q.x), zs = ring.map(q => q.z), x0 = Math.min(...xs), x1 = Math.max(...xs), z0 = Math.min(...zs), z1 = Math.max(...zs)
+      for (const [mx, mz] of [[x0 - 8, z0 - 8], [x1 + 8, z0 - 8], [x0 - 8, z1 + 8], [x1 + 8, z1 + 8]] as const) { masts.push({x: mx, y: 22, z: mz, sx: 0.9, sy: 44, sz: 0.9}); heads.push({x: mx, y: 44.5, z: mz, ry: Math.atan2((x0 + x1) / 2 - mx, (z0 + z1) / 2 - mz), sx: 4.2, sy: 2.6, sz: 0.5}) }
+    }
+    if (masts.length) batch(envelope, keep, new THREE.CylinderGeometry(0.35, 0.7, 1, 6), std('#c9c6bf', {metalness: 0.5, roughness: 0.5}), masts, !lite, 'district-ground-masts')
+    if (heads.length) batch(envelope, keep, box.clone(), glow('#f4f6ff', x.night ? 2.4 : 0.9), heads, false, 'district-ground-floodlights')
   }
 }
 
@@ -1630,7 +1709,7 @@ function dressKerbs(x: DistrictCtx, G: THREE.Group, d: District) {
   }
   if(clearPath){
     for(const room of d.rooms)protect(room.door,room.id==='ground'?4:1.5)
-    { const u=districtGates(d)?.ultras; if(u)protect(u,9) }
+    { const g=districtGates(d); if(g){ protect(g.ultras,9); if(GROUND_SIDES[d.club]?.family)protect(g.family,9) } }
     for(const signal of d.signals??[])protect(signal,4)
   }
   const inWay=(q:V,r:number)=>clearPath && buffer.get(Math.floor(q.x/8)+':'+Math.floor(q.z/8))

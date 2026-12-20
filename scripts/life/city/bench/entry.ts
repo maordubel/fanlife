@@ -8,6 +8,7 @@ import * as THREE from 'three'
 import type {District} from '@/lib/life/hood/district/build'
 import type {Rect} from '@/lib/life/rush/level'
 import {centred} from '@/lib/life/hood/district/level'
+import {districtGates} from '@/lib/life/hood/district/standGates'
 import {behindFront, prepareFronts} from '@/lib/life/hood/district/footprints'
 import {dressDistrict} from '@/lib/life/rush-render/look/district'
 import {bannedColour} from '@/lib/life/rush-render/colour'
@@ -47,6 +48,15 @@ function views(d: District): View[] {
     const back=Math.max(0,distance-.55)
     out.push({name:'door-'+r.id,doorDistance:back,x:door.x+face.x*back,z:door.z+face.z*back,
       y:eye+Math.min(2.2,back*.16),tx:door.x,ty:eye,tz:door.z})
+  }
+  // the ground's two street gates, from the pavement 22 m out, and a low look over the ground and its forecourt
+  const g = districtGates(d)
+  if (g) {
+    for (const [k, s] of [['family', g.family], ['ultras', g.ultras]] as const) {
+      const ox = -Math.sin(s.ry), oz = -Math.cos(s.ry)
+      out.push({name: 'gate-' + k, x: s.x + ox * 22, y: eye + 1.2, z: s.z + oz * 22, tx: s.x, ty: eye + 3, tz: s.z})
+    }
+    out.push({name: 'ground-over', x: g.centre.x + 150, y: 120, z: g.centre.z + 150, tx: g.centre.x, ty: 0, tz: g.centre.z})
   }
   const b = d.bounds, cx = (b.x0 + b.x1) / 2, cz = (b.z0 + b.z1) / 2
   out.push({name: 'over', x: cx, y: 260, z: b.z1 + 120, tx: cx, ty: 0, tz: cz})
