@@ -105,6 +105,9 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
     const bus=d.bus,cum=cumOf(bus.line),marker=doorOf('bus')
     const stop=bus.stops.map(s=>beside(bus.line,cum,s.d,BUS.shelter)).sort((a,b)=>marker?
       Math.hypot(a.x-marker.x,a.z-marker.z)-Math.hypot(b.x-marker.x,b.z-marker.z):0)[0]!
+    // The map and the interaction must both point at the waiting side of the shelter.
+    const room=R('bus')
+    if(room) room.door={...room.door,x:stop.x,z:stop.z}
     const old=base.blocks.find(b=>b.kind==='bus')
     if(old) add('bus',{x:base.walk-2,z:centre(old).z},stop)
   }

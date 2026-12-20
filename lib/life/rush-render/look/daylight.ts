@@ -60,6 +60,7 @@ const dir = (az: number, el: number, out: THREE.Vector3) => out.set(Math.sin(rad
 export function createDaylight(x: DaylightCtx): Daylight {
   const seen = new WeakMap<THREE.Material, Tracked>(), list: {m: LitMaterial; t: Tracked}[] = []
   const plates: {m: THREE.ShaderMaterial; grade: THREE.Vector3 | null; mix: number | null}[] = [], plateSeen = new WeakSet<THREE.Material>()
+  const twilightBounce = new THREE.Color('#887d86')
   const bounce = new THREE.Color('#a5988d')
   const lampBase = x.lamps.map(l => l.intensity), gateBase = x.gate?.intensity ?? 0, fixedBase = (x.fixed ?? []).map(l => l.intensity)
   const wetBase = x.wet.map(m => ({base: Number(m.uniforms.uBase?.value ?? 0), pud: Number(m.uniforms.uPud?.value ?? 0)}))
@@ -142,7 +143,9 @@ export function createDaylight(x: DaylightCtx): Daylight {
     if (x.pilotCity) {
       // Soft skylight in narrow streets. Preserve the direction of the sun and the night cycle.
       x.hemi.intensity += .26 + .14 * light.night
-      x.hemi.groundColor.lerp(bounce,.34)
+      // Keep warm pavement bounce in sunlight, preserve cool shadows after dark.
+      x.hemi.groundColor.lerp(bounce,.34 * (1 - light.night))
+      x.hemi.groundColor.lerp(twilightBounce,.24 * light.night)
       x.key.intensity *= 1 - .16 * daylight
       x.renderer.toneMappingExposure *= 1 + .06 * light.night
     }

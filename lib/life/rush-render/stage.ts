@@ -174,7 +174,7 @@ export type Stage = {
   textures(): string[]
   dispose(): void
 }
-export type WarmReport = {textures: number; programs: number; ms: number}
+export type WarmReport = {scanMs?: number; uploadMs?: number; compileMs?: number; textures: number; programs: number; ms: number}
 export type StageStats = {/** rooms whose builder failed (the street stays playable; audit 18.12) */ failed?: {room: string; error: string}[]; /** QA: where the lens is, and the interior frame it is easing to (places/frame.ts) */ lens?: {x: number; y: number; z: number; near: number; fov: number; /** the spring arm's share indoors (1: the whole arm) */ arm: number}; /** objects compiled off the camera after boot (QA) */ lateWarm?: number; /** shader programs built so far (a rise while he walks is a compile hitch) */ programs?: number; calls: number; triangles: number; ms: number; fps: number; scale: number; mirror: number; textures: number; geometries: number; /** the road is dry: no mirror pass */ dry?: boolean; wet?: number}
 
 const C = (hex: THREE.ColorRepresentation) => new THREE.Color(hex)
@@ -1342,6 +1342,13 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   let talkKey = '', talkT = 0, talkK = 0, shotKey = '', warm = 0, beatK = 0, talkFov = 40
   let talkFace: {x: number; y: number; z: number; fig?: THREE.Object3D} | null = null, ambNow: AmbState | null = null
   const rayCaster = new THREE.Raycaster(), rayFrom = new THREE.Vector3(), rayDir = new THREE.Vector3(), up3 = new THREE.Vector3(0, 1, 0)
+  function visibleBlocker(node: THREE.Object3D) {
+    for (let p: THREE.Object3D | null = node; p; p = p.parent) {
+      if (!p.visible || p === bicycle || p === scooter) return false
+      if (p === scene) return true
+    }
+    return false
+  }
   let occluders: THREE.Object3D[] | null = null, occGen = 0, under = false
   const talkPos = new THREE.Vector3(), talkLook = new THREE.Vector3(), talkWant = new THREE.Vector3(), talkAim = new THREE.Vector3()
   const talkLight = new THREE.PointLight('#ffc79a', 0, 6, 1.8); if (level.hood) scene.add(talkLight)
@@ -2083,13 +2090,13 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
             // (what the flat's cutaway took away blocks nothing; nor does the furniture of the room he is in: a room is seen
             // over its cut walls, and a fridge between the lens and him is a fridge in the picture, not a reason to move the lens)
             const H0 = level.hood, inRoom = (x: number, z: number) => !!homeRoom && !!H0 && ((H0.home && !!roomAt(H0.home, x, z)) || (H0.yard && !!schoolRoomAt(H0.yard, x, z)) || (H0.shops && (['club', 'fanlife'] as const).some(id => inShop(H0.shops![id], x, z))) || (H0.venues && Object.values(H0.venues).some(v => v && inVenue(v, x, z))))
-            const kept = (h: THREE.Intersection) => (!pilotCity || (h.object.visible && h.object.parent !== bicycle && h.object.parent !== scooter)) && h.point.y <= clipTop.constant && !inRoom(h.point.x, h.point.z)
+            const kept = (h: THREE.Intersection) => (!pilotCity || (visibleBlocker(h.object))) && h.point.y <= clipTop.constant && !inRoom(h.point.x, h.point.z)
             const hit = rayCaster.intersectObjects(occluders, false).find(kept)
             // a post or a bicycle is not a wall: the lens comes in only for a thing wide enough to hide him (the same line
             // half a metre to the side is blocked too). Thin things near the lens are cut by its near plane instead.
             let wide = false
             if (pilotCity && hit && (hit.object.name === 'district-buildings' || hit.object.userData.dayWall)) wide=true
-            else if (hit) { const ox = -rayDir.z * 0.5, oz = rayDir.x * 0.5; wide = [-1, 1].every(sd => { rayFrom.set(chest.x + ox * sd, chest.y, chest.z + oz * sd); rayCaster.set(rayFrom, rayDir); return rayCaster.intersectObjects(occluders!, false).filter(kept).some(h => Math.abs(h.distance - hit.distance) < 1.2) }) }
+            else if (hit) { const ox = -rayDir.z * 0.5, oz = rayDir.x * 0.5; wide = [-1, 1].every(sd => { rayFrom.set(chest.x + ox * sd, chest.y, chest.z + oz * sd); rayCaster.set(rayFrom, rayDir); return rayCaster.intersectObjects(occluders!, false).some(h => Math.abs(h.distance - hit.distance) < 1.2 && kept(h)) }) }
             rayCaster.near = 0
             pullWant = hit && wide ? Math.max(pilotCity ? .48 : 2.4, hit.distance - 0.4) / len : 1
             if (pilotCity && hit && wide) pull = Math.min(pull,pullWant)
@@ -2097,7 +2104,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
             rayFrom.copy(cam.position); rayFrom.x += poleDodge; rayCaster.set(rayFrom, up3); rayCaster.near = 0; rayCaster.far = 2.4
             under = rayCaster.intersectObjects(occluders, false).some(kept); if (under) pullWant = Math.min(pullWant, 0.5)
             rayCaster.far = Infinity } }
-        pull += (pullWant - pull) * Math.min(1, dt * (pullWant < pull ? 16 : 2.2))
+        pull += (pullWant - pull) * (pilotCity ? 1 - Math.exp(-dt * (pullWant < pull ? 20 : 2.8)) : Math.min(1, dt * (pullWant < pull ? 16 : 2.2)))
         if (pull < 0.995) { cam.position.lerpVectors(chest, cam.position, pull); cam.position.y += (1 - pull) * (under ? 0.2 : pilotCity ? .5 : 1.1) }
       }
       const ahead = followCity ? rig.ahead * Math.min(1, pull) : rig.ahead
@@ -2460,12 +2467,12 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   const warmNew = () => {
     if (warmBusy || !warmOn) return
     lightKeeper.adopt()
-    const fresh: THREE.Object3D[] = [], texs: THREE.Texture[] = []
+    const fresh: THREE.Object3D[] = [], texs: THREE.Texture[] = [], scanned = new Set<THREE.Material>()
     scene.traverse(o => {
       const mat = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined
       if (!mat) return
       let isNew = false
-      for (const m of Array.isArray(mat) ? mat : [mat]) { if (!warmed.has(m)) { warmed.add(m); isNew = true } texOf(m, texs) }
+      for (const m of Array.isArray(mat) ? mat : [mat]) { if (!warmed.has(m)) { warmed.add(m); isNew = true } if (!scanned.has(m)) { scanned.add(m); texOf(m, texs) } }
       if (isNew) fresh.push(o)
     })
     let n = 0
@@ -2501,9 +2508,11 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     warmOn = true
     lightKeeper.adopt()
     scene.updateMatrixWorld(true)
-    scene.traverse(o => { const mat = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined; if (mat) for (const m of Array.isArray(mat) ? mat : [mat]) { warmed.add(m); texOf(m, texs) } })
-    const uniq = [...new Set(texs)]
-    for (let i = 0; i < uniq.length; i++) { upload(uniq[i]!); if (i % 6 === 5) { onProgress?.(0.6 * (i + 1) / uniq.length); await nextFrame() } }
+    scene.traverse(o => { const mat = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined; if (mat) for (const m of Array.isArray(mat) ? mat : [mat]) if (!warmed.has(m)) { warmed.add(m); texOf(m, texs) } })
+    const uniq = [...new Set(texs)], scanEnd = performance.now()
+    let sliceStart = scanEnd, batch = 0
+    for (let i = 0; i < uniq.length; i++) { upload(uniq[i]!); if (++batch >= 12 || performance.now() - sliceStart >= 5) { onProgress?.(0.6 * (i + 1) / uniq.length); await nextFrame(); batch = 0; sliceStart = performance.now() } }
+    const uploadEnd = performance.now()
     onProgress?.(0.6)
     // both lamp states: the lamps and door lights come on and go off with the hour, and a light count is a program key
     const lamps: THREE.Light[] = [...lampLights, ...doorLights], was = lamps.map(l => l.visible)
@@ -2516,7 +2525,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     }
     lamps.forEach((l, i) => { l.visible = was[i]! })
     const info = renderer.info as THREE.WebGLInfo & {programs?: unknown[] | null}
-    return {textures: uniq.length, programs: info.programs?.length ?? 0, ms: Math.round(performance.now() - t0)}
+    return {scanMs: Math.round(scanEnd - t0), uploadMs: Math.round(uploadEnd - scanEnd), compileMs: Math.round(performance.now() - uploadEnd), textures: uniq.length, programs: info.programs?.length ?? 0, ms: Math.round(performance.now() - t0)}
   }
   const stats = (): StageStats => ({failed: failed.slice(), lateWarm, programs: (renderer.info as THREE.WebGLInfo & {programs?: unknown[] | null}).programs?.length ?? 0, calls: lastCalls, triangles: lastTris, ms: Math.round(govMs * 10) / 10, fps: Math.round(1000 / Math.max(1, govMs)), scale: SCALES[gov]!, mirror: mirrorN, textures: renderer.info.memory.textures, geometries: renderer.info.memory.geometries, dry: !!day?.dry, wet: day ? Math.round(day.light.wet * 100) / 100 : undefined, lens: {x: +cam.position.x.toFixed(2), y: +cam.position.y.toFixed(2), z: +cam.position.z.toFixed(2), near: +cam.near.toFixed(2), fov: +cam.fov.toFixed(1), arm: +armK.toFixed(2)}})
   /** the match the ground watches, this frame: how near a goal the ball is, for the stand's sound (HoodHost) */
