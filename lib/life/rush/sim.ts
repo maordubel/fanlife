@@ -432,19 +432,31 @@ export function stepSim(level: Level, s: Sim, input0: Input, dt = STEP): Sim {
       const now = carAt(c, s.t), ahead = carAt({...c, held: (c.held ?? 0) - 0.25}, s.t)
       const fx = ahead.x - now.x, fz = ahead.z - now.z, fl = Math.hypot(fx, fz) || 1, rx = s.x - now.x, rz = s.z - now.z
       const along = (rx * fx + rz * fz) / fl, side = Math.abs(rx * fz - rz * fx) / fl
-      if (along > -0.5 && along < c.len / 2 + 5 && side < c.wid / 2 + 0.9) c.held = (c.held ?? 0) + dt
+      const holding = along > -0.5 && along < c.len / 2 + 5 && side < c.wid / 2 + 0.9
+      if (holding) c.held = (c.held ?? 0) + dt
+      // its body is a solid box along its lane, the same at rest and on the move: walking into it from any side (its tail,
+      // a door) he is set back out across the nearest face, never knocked and never through it (review 20.12.2026). Only
+      // its front half knocks, and only while it drives on: a car standing for him knocks nobody, its corners included
+      const p = carAt(c, s.t)
+      if (typeof p.head === 'number') {
+        const hx = -Math.sin(p.head), hz = -Math.cos(p.head), qx = s.x - p.x, qz = s.z - p.z
+        const u = qx * hx + qz * hz, v = qx * hz - qz * hx, R = 0.35, eu = c.len / 2 + R - Math.abs(u), ev = c.wid / 2 + R - Math.abs(v)
+        if (eu > 0 && ev > 0) {
+          if (!holding && u > 0 && s.stagger <= 0) { knock(s, level, 'car', p); continue }
+          // out across the nearest face that leads onto open ground (the other face beside a wall)
+          const ku = Math.sign(u) || 1, kv = Math.sign(v) || 1
+          const outU = {x: s.x + hx * eu * ku, z: s.z + hz * eu * ku, nx: hx * ku, nz: hz * ku}, outV = {x: s.x + hz * ev * kv, z: s.z - hx * ev * kv, nx: hz * kv, nz: -hx * kv}
+          const [first, second] = eu < ev ? [outU, outV] : [outV, outU], o = openGround(level, first.x, first.z) || !openGround(level, second.x, second.z) ? first : second
+          s.x = o.x; s.z = o.z
+          const vn = s.vx * o.nx + s.vz * o.nz; if (vn < 0) { s.vx -= vn * o.nx; s.vz -= vn * o.nz }
+        }
+        continue
+      }
     }
     const p = carAt(c, s.t)
     const hx = level.place === 'road' ? 1.0 : 0.45, hz = level.place === 'road' ? 2.3 : 0.45
-    // a car on a real street (the district) turns with the road: its reach is the same every way
     const reachX = c.path ? c.len / 2 + hx : (c.axis === 'x' ? c.len : c.wid) / 2 + hx, reachZ = c.path ? c.len / 2 + hz : (c.axis === 'x' ? c.wid : c.len) / 2 + hz
-    // a city car's body is a box along its lane, and only its front half knocks: one in the next lane does not reach him
-    // sideways by its length, and one that comes round its loop with its tail over him (Athens playtest, 20.12.2026: the
-    // car stood for him and the next lane's car, starting its round at his back, still knocked him) drives away from him
-    const touch = c.path && level.hood?.city && typeof p.head === 'number'
-      ? (() => { const fx = -Math.sin(p.head), fz = -Math.cos(p.head), rx = s.x - p.x, rz = s.z - p.z, along = rx * fx + rz * fz
-          return along > -0.5 && along < c.len / 2 + hx && Math.abs(rx * fz - rz * fx) < c.wid / 2 + hx })()
-      : Math.abs(p.x - s.x) < reachX && Math.abs(p.z - s.z) < reachZ
+    const touch = Math.abs(p.x - s.x) < reachX && Math.abs(p.z - s.z) < reachZ
     if (s.stagger <= 0 && touch) {
       if (level.place === 'road') {
         // you ran into the back of him: you drop behind at his pace. He ran into you: you are shunted ahead at his.

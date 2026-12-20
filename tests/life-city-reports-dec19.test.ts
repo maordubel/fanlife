@@ -221,3 +221,34 @@ describe('a city car stands for him and never knocks him (playtest "a car stops 
     }
   })
 })
+
+describe('a city car is solid all round (review 20.12.2026: its rear half was walked through)', async () => {
+  const {hoodLevel} = await import('@/lib/life/hood/level')
+  const {cityLevel} = await import('@/lib/life/hood/district/level')
+  const {startHood, stepHood} = await import('@/lib/life/hood/run')
+  const {IDLE, STEP} = await import('@/lib/life/rush/sim')
+  const {carAt} = await import('@/lib/life/rush/level')
+  for (const id of CLUBS) it(`${id}: walking into a standing car's rear quarter never ends inside it, and never knocks him`, () => {
+    const l = cityLevel(hoodLevel({id, skin: {} as never, cast: {}, given: {}, nights: {}, things: null, born: id === 'panathinaikos' ? 1963 : 1976} as never, 1), load(id), 1)
+    let trials = 0
+    for (const c of l.cars.filter(c => c.path).slice(0, 12)) {
+      for (const sd of [-1, 1]) {
+        const r = startHood(l), s = r.sim, v0 = c.v; c.v = 0; c.held = 0
+        const p = carAt(c, s.t), hx = -Math.sin(p.head!), hz = -Math.cos(p.head!)
+        // the rear quarter: a quarter of its length from the tail, and he comes at it slantwise from behind and the side
+        const tx = p.x - hx * c.len * 0.3, tz = p.z - hz * c.len * 0.3
+        s.x = tx - hx * 2.5 + hz * sd * 2.5; s.z = tz - hz * 2.5 - hx * sd * 2.5; s.vx = 0; s.vz = 0
+        const hits0 = s.hits
+        for (let i = 0; i < Math.round(2.5 / STEP); i++) {
+          const dx = tx - s.x, dz = tz - s.z, L = Math.hypot(dx, dz) || 1
+          stepHood(r, {...IDLE, x: dx / L, z: dz / L})
+          const q = carAt(c, s.t), u = (s.x - q.x) * hx + (s.z - q.z) * hz, w = (s.x - q.x) * hz - (s.z - q.z) * hx
+          expect(Math.abs(u) < c.len / 2 && Math.abs(w) < c.wid / 2, `${id} car ${l.cars.indexOf(c)} frame ${i}`).toBe(false)
+        }
+        expect(s.hits).toBe(hits0)
+        c.v = v0; trials++
+      }
+    }
+    expect(trials).toBeGreaterThan(10)
+  })
+})
