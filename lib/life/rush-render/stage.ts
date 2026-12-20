@@ -1735,7 +1735,10 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     if (troupe) crowdExtras.forEach(f => { f.visible = false })
     duskCrowd?.update(sim, t, dt, troupe ? (i, px, pz, yaw, v, sc, col) => {
       let f = crowdExtras.get(i)
-      if (!f) { if (crowdExtras.size > 40) return false; f = troupe.make(castFor({female: i % 3 === 0, grey: i % 7 === 3, heavy: i % 4 === 1, pick: i}), {top: '#' + col.getHexString(), skin: SKIN_TONES[(i * 5 + 1) % SKIN_TONES.length], hair: i % 7 === 3 ? undefined : HAIR[i % HAIR.length], pants: PANTS[i % PANTS.length], height: sc * 1.74, scarf: i % 4 !== 2 ? scarfOf : null, rank: 3}, nobody); scene.add(f); crowdExtras.set(i, f) }
+      // the match crowd keeps its colours (the shirt is the crowd's), and each one in it is a person of his own (hood/streetWear.ts)
+      if (!f) { if (crowdExtras.size > 40) return false; const seed = seedOf(i, 0x5eed), w = streetWear(seed, {year: streetYear(), club: spec.skin, banned: hx => bannedColour(hx, skin)})
+        f = troupe.make(castFor({female: w.female, grey: w.grey, heavy: w.heavy, pick: i}), {top: '#' + col.getHexString(), skin: w.skin, hair: w.hair ?? undefined, pants: w.pants, height: sc * (w.female ? 1.64 : 1.76), scarf: i % 4 !== 2 ? scarfOf : null, rank: 3,
+          wear: w.female ? {glasses: w.wear.glasses, square: w.wear.square} : w.wear, seed, idle: w.idle === 'phone' || w.idle === 'paper' ? 'talk' : w.idle, phase: w.phase, pace: w.pace, build: w.build}, nobody); scene.add(f); crowdExtras.set(i, f) }
       f.visible = true; f.position.set(px, f.position.y, pz); f.rotation.y = yaw; standers.add(f)
       pose(f, {speed: v, mood: i % 3 ? 'warm' : 'smile', joy: 0.6, speak: v === 0 && Math.sin(t * 0.5 + i) > 0.6 ? 1 : 0, gesture: v === 0 && Math.sin(t * 0.5 + i) > 0.6 ? 'open' : null, lookY: Math.sin(t * 0.3 + i) * 0.3}, t, dt)
       return isSkinned(f)
