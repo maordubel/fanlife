@@ -1,5 +1,5 @@
 # LIFE — ארכיטקטורת "בעלי התפקיד" מאחורי הקלעים (Backstage Roles & Agents)
-**מבוסס על:** `LIFE_GAME_DIRECTION_UX_MASTER.md` (v1.0)  
+**מבוסס על:** `LIFE_GAME_DIRECTION_UX_MASTER.md` (v1.0, מסמך הבעלים; לא נמצא בריפו)  
 **ייעוד:** הגדרת הסוכנים הלוגיים (Systems/Modules/AI Agents) שפועלים מאחורי הקלעים של הקוד (Three.js + Story Reducer) כדי להפוך תסריט קנוני לחוויית משחק חיה, קצבית, מחוברת ומהנה במובייל ובדסקטופ.
 
 ---
