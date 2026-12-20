@@ -1622,3 +1622,55 @@
 /* the texts on the screen in Hebrew (lang.ts): each line takes its own direction from its words, so a Hebrew line reads
    right to left and aligns to its start, while the HUD's layout (the stick under the left thumb) stays where it is */
 .lgRoot[data-dir='rtl'] :is(p, h1, h2, h3, b, span, small, strong, em, i, li, dd, dt, label, button, blockquote, figcaption, q) { unicode-bidi: plaintext; }
+
+/* Keep subtitles legible against open sky and floodlights. */
+.lgRoot .lgCineText {
+  inline-size: fit-content;
+  max-inline-size: min(46ch, calc(100% - 44px));
+  margin-inline: auto;
+  padding: .18em .6em .26em;
+  border-radius: .28em;
+  color: var(--lg-paper);
+  background: color-mix(in srgb, var(--life-scene-black) 78%, transparent);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+.lgRoot .lgCineText:empty { display: none; }
+.lgRoot :is(.lgCineSkip,.lgChoice,.lgBtn,.lgIconBtn):focus-visible {
+  outline: 3px solid var(--lg-paper);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 7px var(--life-scene-black);
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .lgRoot .lgCineText { font-size: 1rem; line-height: 1.24; inset-block-end: max(12%, var(--lg-safe-b)); }
+  .lgTalk[class][data-life] .lgChoicePicks[data-n='2'] .lgChoice[data-role='pick'] {
+    min-block-size: 64px; padding-block: 7px; gap: 4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lgRoot .lgCineText, .lgRoot .lgChoice, .lgRoot .lgBtn { animation: none; transition: none; }
+  .lgTalk[class][data-life] .lgChoice[data-role='pick']:active { transform: none; }
+}
+
+/* Keep the city visible behind the conversation, including in short landscape views. */
+.lgTalk[data-life][data-city='true'] {gap:10px;padding:8px;scroll-padding:10px}
+.lgTalk[data-life][data-city='true'] .lgTalkBox {border-radius:14px;background:var(--lg-paper);color:var(--lg-ink)}
+.lgTalk[data-life][data-city='true'] .lgTalkBox[data-face] .lgPortrait2 {position:relative;inset:auto;inline-size:clamp(48px,12vw,68px);block-size:clamp(54px,14vw,76px);transform:none;border:0;border-radius:10px;overflow:hidden;box-shadow:none}
+.lgTalk[data-life][data-city='true'] .lgTalkBox[data-face] .lgPortrait2::before {display:none}
+.lgTalk[data-life][data-city='true'] .lgTalkBox .lgPlate {font:700 clamp(1rem,3vw,1.3rem)/1.18 var(--lg-body);transform:none;filter:none;text-shadow:none;padding:5px 9px;overflow-wrap:anywhere;min-inline-size:0}
+.lgTalk[data-life][data-city='true'] .lgTalkBox .lgTalkText {font:500 clamp(1.05rem,2.1vw,1.3rem)/1.38 var(--lg-body);min-block-size:0;letter-spacing:normal;overflow-wrap:anywhere;color:var(--lg-ink)}
+.lgTalk[data-life][data-city='true'] .lgChoicePicks[data-n] .lgChoice[data-role='pick'] {
+ min-block-size:56px;padding:10px;gap:7px;border:2px solid var(--lg-cream);border-radius:12px;
+ color:var(--lg-cream);background:var(--lg-navy);font:700 clamp(1rem,2vw,1.15rem)/1.24 var(--lg-body);
+ box-shadow:0 3px 0 var(--lg-ink)
+}
+.lgTalk[data-life][data-city='true'] .lgChoicePicks[data-n] .lgChoice[data-role='pick']:nth-child(odd) {background:var(--lg-hot,var(--lg-accent));color:var(--lg-on-hot,var(--lg-on-accent))}
+.lgTalk[data-life][data-city='true'] .lgChoicePicks[data-n] .lgChoice[data-role='pick'] > i {inline-size:26px;block-size:26px;font-size:1rem;background:var(--lg-cream);color:var(--lg-navy)}
+.lgTalk[data-life][data-city='true'] .lgChoicePicks[data-n] .lgChoice[data-role='pick']:is(:focus-visible,:active) {outline:3px solid var(--lg-paper);outline-offset:2px;box-shadow:0 0 0 7px var(--lg-ink);transform:none}
+@media (max-height:480px) {
+ .lgTalk[data-life][data-city='true'] .lgChoicePicks[data-n='2'] .lgChoice[data-role='pick'] {flex-direction:row;min-block-size:48px;padding:6px 10px}
+}
+@media (prefers-reduced-motion:reduce) {
+ .lgTalk[data-life][data-city='true'],.lgTalk[data-life][data-city='true'] .lgChoice {animation:none;transition:none;transform:none}
+}

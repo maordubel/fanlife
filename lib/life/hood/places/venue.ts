@@ -74,6 +74,43 @@ export const VENUE = {gap: 1.2, wall: 0.16, ceiling: 3.2, y: 0.16, door: 1.6, ma
  * A venue on a side-street lot: `x0` the near edge of the frontage, `frontZ` the front wall's line, `dir` which way it
  * runs from the street. Rooms of one place stand one behind the other (a dressing room, then the pitch behind it).
  */
+// Metres from the left jamb wall and the street. The last two coordinates are the
+// standing position, so neighbouring items sharing a desk still have distinct actions.
+type Setting = readonly [number, number, number, number]
+const settings: Partial<Record<VenueId, Record<string, Setting>>> = {
+  flat_luxury: {
+    sofa:[1.35,4.6,1.35,3.55], screen:[5.6,4.7,5.6,3.65], lamp:[.46,2.9,1.23,2.85],
+    window:[5.78,5.15,5.02,3.74], 'photo frame':[1.4,5.16,2.3,3.7]
+  },
+  cafe: {
+    table:[1.65,2.4,2.81,2.35], chair:[1.65,3.18,2.45,3.28],
+    newspaper:[1.22,2.4,1.22,1.46], radio:[5.5,4.32,5.5,3.36],
+    tv:[3.5,4.5,3.5,3.55], counter:[5.5,4.32,4.83,3.36]
+  },
+  ticket: {
+    window:[2,2.95,2,1.95], 'price board':[.75,2.95,.75,2],
+    tray:[1.32,2.5,1.32,1.65],ticket:[2.68,2.5,2.68,1.65],'queue rail':[.88,1,.88,.53]
+  },
+  office: {
+    ledger:[1.25,4.3,1.25,3.36],contract:[1.92,4.3,1.92,3.36],
+    chairs:[2.75,4.12,2.75,3.2],whiteboard:[4.55,4.96,4.55,3.55],
+    phone:[.58,4.3,.58,3.36],folder:[5.38,1.42,4.47,1.42]
+  },
+  media: {
+    notes:[1.32,3.44,1.32,2.51],radio:[.63,3.44,.63,2.51],draft:[2,3.44,2,2.51],
+    photo:[1.32,3.96,2.85,2.36],clock:[3.08,3.96,3.08,3], 'correction card':[4.13,3.96,4.13,3]
+  },
+  workshop: {
+    table:[2.1,2.2,2.1,1.3],cloth:[1.66,2.2,1.4,1.3],pattern:[2.54,2.2,2.8,1.3],
+    rack:[6.5,5.45,6.5,4.5],bin:[.55,3.75,1.45,3.75],
+    'paint tray':[4,5.4,4,4.5],clips:[3.3,5.4,3.3,4.5]
+  },
+  business: {
+    'stock rack':[1.45,5.48,1.45,4.45],counter:[6,3.8,6,2.84],ledger:[6.4,3.8,6.65,2.84],
+    box:[2.64,5.36,2.64,4.44],notice:[6,5.95,6,4.83]
+  }
+}
+
 export function venuePlan(id: VenueId, x0: number, frontZ: number, dir: 1 | -1): VenuePlan {
   const list = roomsOf(id), W = Math.max(...list.map(r => r.w)) + 0.4
   let v = 0
@@ -98,14 +135,18 @@ export function venuePlan(id: VenueId, x0: number, frontZ: number, dir: 1 | -1):
     for (let i = 0; i < side; i++) slots.push({u: u0 + m, v: v + 1.2 + ((room.d - 2.2) * (i + 0.5)) / side, face: Math.PI / 2})
     for (let i = 0; i < n - back - side; i++) slots.push({u: u0 + room.w - m, v: v + 1.2 + ((room.d - 2.2) * (i + 0.5)) / Math.max(1, n - back - side), face: -Math.PI / 2})
     room.props.forEach((p, i) => {
-      const shape = shapeOf(p.object), s = shape === 'door' ? {u: W / 2, v: v + 0.25, face: inward} : slots[i]!
+      const shape = shapeOf(p.object), setting = id==='flat_luxury' && room.room==='Living room' && p.object==='table' ? [5.36,2.1,5.36,1.14] as const : settings[id]?.[p.object.toLowerCase()]
+      const s = setting ? {u:u0+setting[0], v:v+setting[1], face:shape==='window'||shape==='wall'||shape==='clock' ? inward : inward+Math.PI} : shape === 'door' ? {u: W / 2, v: v + 0.25, face: inward} : slots[i]!
       const at = P(s.u, s.v), big = shape === 'table' || shape === 'counter' ? [1.4, 0.8] : shape === 'sofa' ? [1.8, 0.8] : shape === 'tall' ? [1.2, 0.45] : shape === 'bench' ? [1.6, 0.45] : shape === 'tree' || shape === 'fountain' ? [1.0, 1.0] : shape === 'goal' ? [2.0, 0.6] : [0.5, 0.5]
       // a box along the wall it stands against: long side along the wall
       const along = Math.abs(Math.sin(s.face)) > 0.5, w = along ? big[1]! : big[0]!, dd = along ? big[0]! : big[1]!
+      const desk = (id==='office' && p.object==='ledger') || (id==='media' && p.object==='notes')
+      if(desk) things.push({x0:at.x-1.04,x1:at.x+1.04,z0:at.z-.38,z1:at.z+.38,id:p.id+'-surface',shape:'table',h:.76,face:s.face})
       things.push({x0: at.x - w / 2, x1: at.x + w / 2, z0: at.z - dd / 2, z1: at.z + dd / 2, id: p.id, shape, h: HEIGHT[shape], face: s.face})
       // he stands a step in front of it, toward the middle of the room
       const step = shape === 'door' ? 0 : 0.95, cx = (rr.x0 + rr.x1) / 2, cz = (rr.z0 + rr.z1) / 2, k = Math.hypot(cx - at.x, cz - at.z) || 1
-      spots.push({id: p.id, object: p.object, purpose: p.purpose, room: room.room, shape, x: at.x + ((cx - at.x) / k) * step, z: at.z + ((cz - at.z) / k) * step, r: 1.0})
+      const approach = setting ? P(u0+setting[2],v+setting[3]) : null
+      spots.push({id: p.id, object: p.object, purpose: p.purpose, room: room.room, shape, x: approach?.x ?? at.x + ((cx - at.x) / k) * step, z: approach?.z ?? at.z + ((cz - at.z) / k) * step, r: 1.0})
     })
     // the occupants: one person for each name the bible gives the room (at most three), standing off the props
     const names = room.occupants.split(/,| and /).map(s => s.trim()).filter(Boolean).slice(0, 3)

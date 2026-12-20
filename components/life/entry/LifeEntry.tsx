@@ -9,6 +9,7 @@ import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
 import {useRouter} from 'next/navigation'
 import {LANGS, clubLang, langDir, type Lang} from '@/lib/life/hood/lang'
 import {ENTRY_MUSIC as MUSIC_STEPS, LAST_KEY, cleanEntryName as cleanName, peekSave, putEntry, readEntrySettings, writeEntrySettings, type EntryClub, type EntrySettings as HoodSettings, type SavePeek as Saved} from '@/lib/life/entry'
+import {gamePath} from '@/lib/life/lock/pilots'
 import {entryWord} from '@/lib/life/entry-words'
 import {LORE_N, useLore} from './lore'
 import css from './entry.module.css'
@@ -35,6 +36,7 @@ export function LifeEntry({clubs}: {clubs: EntryClub[]}) {
   const lang: Lang = settings.lang ?? (club ? clubLang(club.id) : 'en')
   const saved = club ? saves[club.id] ?? null : null
 
+  useEffect(() => { setGoing(null) }, [clubs])
   // storage: the settings LIFE already uses, every club's saved life, the club chosen last time
   useEffect(() => {
     const s = browserStore(); store.current = s
@@ -50,7 +52,7 @@ export function LifeEntry({clubs}: {clubs: EntryClub[]}) {
   // the heavy part comes after the screen is up (owner, 19.12.2026): once it is idle, the chosen club's game is fetched behind it
   useEffect(() => {
     if (!club) return
-    const go = () => { try { router.prefetch(`/clubs/${club.id}/life`) } catch { /* it loads on the tap */ } }
+    const go = () => { try { router.prefetch(gamePath(club.id)) } catch { /* it loads on the tap */ } }
     const ric = (window as {requestIdleCallback?: (f: () => void, o?: {timeout: number}) => number}).requestIdleCallback
     const id = ric ? ric(go, {timeout: 2500}) : window.setTimeout(go, 1200)
     return () => { if (ric) (window as {cancelIdleCallback?: (n: number) => void}).cancelIdleCallback?.(id); else window.clearTimeout(id) }
@@ -74,10 +76,10 @@ export function LifeEntry({clubs}: {clubs: EntryClub[]}) {
   }
 
   const start = (go: 'new' | 'continue') => {
-    if (!club) return
+    if (!club || going) return
     putEntry({club: club.id, go, name: go === 'new' ? cleanName(name) || undefined : undefined})
     setSheet(null); setGoing(club)
-    window.setTimeout(() => router.push(`/clubs/${club.id}/life`), 700)
+    window.setTimeout(() => router.push(gamePath(club.id)), 180)
   }
   const onNew = () => { if (saved) setSheet('over'); else start('new') }
 
