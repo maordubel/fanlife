@@ -93,6 +93,10 @@ describe('Bloomfield: he can stand at each gate in the game', () => {
     expect(openGround(l, at.x, at.z)).toBe(true)
     expect(at.z).toBeLessThan(sp.wallZ)
     expect(inStand(sp, at.x, at.z) || (at.z >= sp.tunnel.z0 && at.z <= sp.tunnel.z1)).toBe(true)
+    // the landing is at the ground (the place event fires there): a mission's own gate beat plays on that arrival
+    const {placeAt} = await import('@/lib/life/hood/run')
+    expect(placeAt(l, at.x, at.z)?.id).toBe('ground')
+    expect(placeAt(l, g7.x - Math.sin(g7.ry) * 3, g7.z - Math.cos(g7.ry) * 3)?.id ?? null).not.toBe('ground')
   }, 120_000)
 })
 

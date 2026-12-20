@@ -97,7 +97,7 @@ export function districtGates(d: {club?: string; turn?: number; groundShape?: re
 }
 
 /**
- * The real gates read against the playable door (coordinator's call on owner decision 1, review of #876: the door stays at
+ * The real gates read against the playable door (coordinator's call on owner decision 1, review of PR 876: the door stays at
  * the real Gate 5, and Gate 7 on the east is a working street entrance that cuts to the match). `door` is the stand whose
  * gate the door is (the gate within `near` metres of it, null when neither is); `other` is the other stand's gate, a way in
  * from the street of its own. Bloomfield: the door is Gate 5 (the end), so Gate 7 (the family stand) is `other`.
