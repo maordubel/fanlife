@@ -18,6 +18,7 @@ import { isOwner } from '@/lib/features-server'
 
 import { readDistrict } from '@/lib/life/hood/district/load'
 import { WorldQa } from './WorldQa'
+import { SpectorProbe } from './SpectorProbe'
 
 export const metadata: Metadata = { robots: { index: false, follow: false } }
 
@@ -26,6 +27,7 @@ const clockOf = (v: string | undefined): number | undefined => { const m = /^(\d
 
 /**
  * LIFE · the hood test stand — the open neighbourhood, pilot districts, no save.
+ * `?spector=1` loads Spector.js (debug only, from a pinned CDN file with SRI) and adds a button that captures one WebGL frame (docs/life/spector.md).
  * `?club=panathinaikos&clock=13:30&time=day|night&quality=lite|high&seed=1&start=play|title&people=classic&chapter=the-way-in` (the stand opens on the game's title; `start=play` goes straight to free roam). `notFound()` on the live site, like every stand under `app/qa/` (rule 19).
  */
 export default async function LifeWorldQaPage({ searchParams }: { searchParams: Record<string, string | undefined> }) {
@@ -41,9 +43,12 @@ export default async function LifeWorldQaPage({ searchParams }: { searchParams: 
   const birth = trackBorn(club.data.identity.id) ?? life?.birthYear
   const lifeNights = storyNights(rushView(club.data), typeof birth === 'number' ? birth : null, undefined, life?.chapterNights)
   const nights = {...lifeNights, ...localNights(rushView(club.data), typeof birth === 'number' ? birth : null, lifeNights), ...trackNights(club.data.identity.id)}, legs = storyLegs(rushView(club.data), nights)
+  const stand = (
+    <WorldQa district={district} mark={FANLIFE_LOGO[192]} club={{ id: club.data.identity.id, things: lifeThings(club.data, Number(searchParams.born) > 1900 ? Number(searchParams.born) : typeof birth === 'number' ? birth : null), skin: pack.skin, cast: pack.cast, given: pack.given, nights, legs, town: club.data.identity.city, born: Number(searchParams.born) > 1900 ? Number(searchParams.born) : typeof birth === 'number' ? birth : null, country: club.data.identity.country }} chapterAt={searchParams.chapter} seed={Number(searchParams.seed ?? 1) || 1} time={searchParams.time === 'night' ? 'night' : searchParams.time === 'day' ? 'day' : 'dusk'} clockAt={clockOf(searchParams.clock)} quality={searchParams.quality === 'high' ? 'high' : searchParams.quality === 'lite' ? 'lite' : undefined} start={searchParams.start === 'play' ? 'play' : 'title'} people={searchParams.people === 'classic' ? 'classic' : 'human'} />
+  )
   return (
     <ClubSurface theme={club.data.theme} clubId={club.data.identity.id} locale="en" tabbar={false}>
-      <WorldQa district={district} mark={FANLIFE_LOGO[192]} club={{ id: club.data.identity.id, things: lifeThings(club.data, Number(searchParams.born) > 1900 ? Number(searchParams.born) : typeof birth === 'number' ? birth : null), skin: pack.skin, cast: pack.cast, given: pack.given, nights, legs, town: club.data.identity.city, born: Number(searchParams.born) > 1900 ? Number(searchParams.born) : typeof birth === 'number' ? birth : null, country: club.data.identity.country }} chapterAt={searchParams.chapter} seed={Number(searchParams.seed ?? 1) || 1} time={searchParams.time === 'night' ? 'night' : searchParams.time === 'day' ? 'day' : 'dusk'} clockAt={clockOf(searchParams.clock)} quality={searchParams.quality === 'high' ? 'high' : searchParams.quality === 'lite' ? 'lite' : undefined} start={searchParams.start === 'play' ? 'play' : 'title'} people={searchParams.people === 'classic' ? 'classic' : 'human'} />
+      {searchParams.spector === '1' ? <SpectorProbe>{stand}</SpectorProbe> : stand}
     </ClubSurface>
   )
 }
