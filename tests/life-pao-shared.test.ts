@@ -18,8 +18,8 @@ import {missionById} from '@/lib/life/hood/story/director'
 import {STORY_WORDS} from '@/lib/life/hood/story/words'
 import {castName, packNamesOf} from '@/lib/life/hood/cast'
 import {readMatch} from '@/lib/life/universal/match'
-import type {ClubData} from '@/lib/clubs/types'
-import type {ArchiveRef} from '@/lib/life/hood/story/night'
+import type {ClubData} from '@/lib/clubs/contract'
+import type {ArchiveRef} from '@/lib/life/universal/types'
 import he from '@/lib/life/hood/i18n/he.json'
 import el from '@/lib/life/hood/i18n/el.json'
 
@@ -86,8 +86,8 @@ describe('Panathinaikos: the shared chapters’ nights are its own archive', () 
         const ours = m!.us === 'home' ? m!.homeGoals : m!.awayGoals
         expect(sc.length, id).toBe(ours)
         const rec = rows.find(x => x.r.scorers?.length)!.r.scorers!
-        expect(sc.map(x => x.name), id).toEqual(rec.map(x => x.name))
-        expect(sc.map(x => x.minute), id).toEqual(rec.map(x => (Number.isInteger(x.minute) ? x.minute : null)))
+        expect(sc.map(x => x.name), id).toEqual(rec.map((x: {name?: string | null}) => x.name))
+        expect(sc.map(x => x.minute), id).toEqual(rec.map((x: {minute?: number | null}) => (Number.isInteger(x.minute) ? x.minute : null)))
       }
     }
     // the club's own recorded scorers reach the shared chapters (the owner: as many real results and names as the archive holds)
