@@ -8,6 +8,7 @@
 import {missionById} from '../director'
 import type {Mission, StageId, StoryState} from '../types'
 import {STORY_WORDS} from '../words'
+import {CANON_CALLBACKS} from '../canon'
 
 /** the nickname: what the mate calls him after the first chapter, from how he did it */
 export function nickOf(state: StoryState): string {
@@ -26,6 +27,8 @@ export function heartOf(state: StoryState): number {
 
 /** a line that remembers: said as he takes `mission`, when what it remembers is true */
 export const CALLBACKS: readonly {mission: string; when: (s: StoryState) => boolean; key: string}[] = [
+  // the Hapoel canon stations: the last station's route, said back as he takes the next (canon.ts)
+  ...CANON_CALLBACKS,
   {mission: 'the-way-in', when: s => s.flags['story:shirt'] === 'dads-old', key: 'feel.cb.dads-shirt'},
   {mission: 'the-way-in', when: s => s.flags['story:radio'] === 'next-door', key: 'feel.cb.radio-next-door'},
   // Pilot A remembered: how the first day went (inside, late, outside the wall; lost in the crowd) comes back later

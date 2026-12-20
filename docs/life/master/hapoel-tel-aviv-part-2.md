@@ -1,5 +1,219 @@
 # LIFE — THE MASTER SCRIPT · Hapoel Tel Aviv · part 2
 
+### Age 40–48 (2018) · A clear return date `alex-date`
+
+*Conversation · with Alex (the colleague abroad) · The shop floor · played once; a person offers at most one a week*
+
+*Source: GOLD-02:alex, GX-ARC:payoff*
+
+**Open when:** after the conversation “Not just a guest”.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A conversation that leaves something behind.
+- **Who wants what:** Alex: To finish work while there is still light outside.
+- **What changes:** A clear date. Kept. · Covered. He told you to go. · “Sometime.” In red.
+- **Playable action:** He chooses: Give him a date, in writing / Find cover for the days you’re away / “Sometime that week.”
+- **Establishing shot:** Wide on The shop floor (Dalal on Kol Israel Haverim), midday, 14:00, 2018. Slate: Dalal on Kol Israel Haverim · midday · 14:00 · 2018.
+- **Blocking:** Alex at The shop floor: Fixes mistakes quietly — and finds people began to count on it too much; he comes in from the street side; nobody walks him there.
+- **Camera plan:** Wide: The shop floor (Dalal on Kol Israel Haverim) at 14:00. Medium: Alex and him, a two-shot at the hook. Close: on the turning point (“You’re going for the big one with your father. Fine. Give me a date y…”), and on every line the script marks close. Hold on Alex after each choice: the reply is the payoff, the face before the words.
+- **Important prop:** none in his hands: the faces carry it
+- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
+- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
+- **Outcome reaction:** Give him a date, in writing → “He writes it in his diary first. You are back that day.” · Find cover for the days you’re away → Alex: “You sort things. Go.” · “Sometime that week.” → Alex: “Sometime.”
+- **Handoff back to gameplay:** Control returns in the street at The shop floor; the next person with something for him is marked.
+- **Contract (§4):** hook “You’re going for the big one with your father. Fine. Give me a date you’re back. A clear…” · need: Alex wants: To finish work while there is still light outside. · collision “You’re going for the big one with your father. Fine. Give me a date you’re back. A clear…” · approaches: 3 answers · play: the conversation · complication: Give him a date, in writing / Find cover for the days you’re away / “Sometime that week.” · payoff “He writes it in his diary first. You are back that day.” · aftermath: A clear date. Kept. · Covered. He told you to go. · “Sometime.” In red.
+
+**The scene, word for word**
+
+> **HOOK (two-ways):** *This ends one of two ways. “A clear date. Kept.” Or ““Sometime.” In red.”*
+
+> **Alex:** *(close)* “You’re going for the big one with your father. Fine. Give me a date you’re back. A clear one.”
+
+**What he can do (3 choices; walking away is always open and loses nothing)**
+
+- **Give him a date, in writing** `date`
+  > *He writes it in his diary first. You are back that day.*
+  - **What stays:** “A clear date. Kept.” · later he is greeted: “He writes your dates in his diary first.”
+  - **Effects:** fondness +2 · trust +3
+
+- **Find cover for the days you’re away** `cover`
+  > **Alex:** “You sort things. Go.”
+  - **What stays:** “Covered. He told you to go.” · later he is greeted: “He nods: you sort things.”
+  - **Effects:** fondness +2 · trust +2
+
+- **“Sometime that week.”** `sometime`
+  > **Alex:** “Sometime.”
+  > *He writes it in red.*
+  - **What stays:** “Sometime.” In red.” · later he is greeted: “He asks for the date in writing.”
+  - **Effects:** fondness -1 · trust -1
+
+### Age 40–48 (2018) · The band’s night `band-night`
+
+*Conversation · with Gur (the drummer of the band) · The workshop · played once; a person offers at most one a week*
+
+*Source: GOLD-02:gur-katamin, GX-ARC:payoff*
+
+**Open when:** after the conversation “Not the whole room keeps the same tempo”.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); a smile. A conversation that leaves something behind.
+- **Who wants what:** Gur: The second when someone who never played comes in on time.
+- **What changes:** You ran the door. The stand sang the chorus. · You danced. They played the slow one for you. · Six people heard it who couldn’t come.
+- **Playable action:** He chooses: Do the door properly: a list, names, no guessing / Leave the door to someone and dance / Record it for the ones who couldn’t come
+- **Establishing shot:** Wide on The workshop (on Yaavets), midday, 14:00, 2018. Slate: on Yaavets · midday · 14:00 · 2018.
+- **Blocking:** Gur at The workshop: Holds the silence between two strikes; he comes in from the street side; nobody walks him there.
+- **Camera plan:** Wide: The workshop (on Yaavets) at 14:00. Medium: Gur and him, a two-shot at the hook. Close: on the turning point (“Our first proper gig. A room of a hundred. Half of them are from the…”). Hold on Gur after each choice: the reply is the payoff, the face before the words.
+- **Important prop:** none in his hands: the faces carry it
+- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
+- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
+- **Outcome reaction:** Do the door properly: a list, names, no guessing → “A hundred names, no gatecrashers, the stand sings the chorus.” · Leave the door to someone and dance → “You dance badly for ninety minutes. They play the slow one for you.” · Record it for the ones who couldn’t come → “A shaky recording, sent to six people who were left behind.”
+- **Handoff back to gameplay:** the mini-game “Who was there” or the mini-game “One exposure”. Then control returns in the street at The workshop.
+- **Contract (§4):** hook “Our first proper gig. A room of a hundred. Half of them are from the stand. You’re on the…” · need: Gur wants: The second when someone who never played comes in on time. · collision “Our first proper gig. A room of a hundred. Half of them are from the stand. You’re on the…” · approaches: 3 answers · play: the conversation · complication: Do the door properly: a list, names, no guessing / Leave the door to someone and dance / Record it for the ones who couldn’t come · payoff “A hundred names, no gatecrashers, the stand sings the chorus.” · aftermath: You ran the door. The stand sang the chorus. · You danced. They played the slow one for you. · Six people heard it who couldn’t come.
+
+**The scene, word for word**
+
+> **HOOK (callback):** *Gur will remember what you do next. For years.*
+
+> **Gur:** *(smile)* “Our first proper gig. A room of a hundred. Half of them are from the stand. You’re on the door.”
+
+**What he can do (3 choices; walking away is always open and loses nothing)**
+
+- **Do the door properly: a list, names, no guessing** `door`
+  > *A hundred names, no gatecrashers, the stand sings the chorus.*
+  - **What stays:** “You ran the door. The stand sang the chorus.” · later he is greeted: “He puts you on every door now.”
+  - **Effects:** fondness +2 · trust +2
+  - **Mini-game:** “Who was there” (`who-was-there`) — Put every name in its place. How: Look at the marks while they show. Then drag each name to its place from memory.
+
+- **Leave the door to someone and dance** `dance`
+  > *You dance badly for ninety minutes. They play the slow one for you.*
+  - **What stays:** “You danced. They played the slow one for you.” · later he is greeted: “He plays the slow one when you arrive.”
+  - **Effects:** fondness +2 · trust +1
+
+- **Record it for the ones who couldn’t come** `record`
+  > *A shaky recording, sent to six people who were left behind.*
+  - **What stays:** “Six people heard it who couldn’t come.” · later he is greeted: “He thanks you for the recording.”
+  - **Effects:** fondness +1 · trust +2
+  - **Mini-game:** “One exposure” (`one-exposure`) — Frame them all, then press. How: Drag the frame to hold everyone. Press between blinks.
+
+**Check-ins that answer this conversation (between scenes, one a day, read once)**
+
+- `gur-record` · Gur · after “record”: “The recording of the band night: four hundred people listened who couldn’t come. One of them was ninety.”
+
+### Age 40–42 (2018) · We don’t have to talk about it for an hour `w-p07`
+
+*THE WORKER conversation · with Efi (the older boy from the hall) · The workshop · played once; a person offers at most one a week · THE WORKER’s own canon, this club only*
+
+*Source: the-worker:lib/life/content/screenplay/scenes.json#P07, the-worker:docs/life/SCREENPLAY-2000-2026.md#P07*
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). One of THE WORKER’s conversations.
+- **Who wants what:** Efi: The second the hall empties and you hear only soles.
+- **What changes:** They will remember it. · Your choice. It stays with this life.
+- **Playable action:** He chooses: Come to one training session, no promise of more / Come just to sit with you after / Not this time. Ring even without a tournament
+- **Establishing shot:** Wide on The workshop (on Yaavets), midday, 14:00, 2018. Slate: on Yaavets · midday · 14:00 · 2018.
+- **Blocking:** Efi at The workshop: Checks the work before he hands over a key; he comes in from the street side; nobody walks him there.
+- **Camera plan:** Wide: The workshop (on Yaavets) at 14:00. Medium: Efi and him, a two-shot at the hook. Close: on the turning point (“I didn’t ask for a press release.”). Hold on Efi after each choice: the reply is the payoff, the face before the words.
+- **Important prop:** none in his hands: the faces carry it
+- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
+- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
+- **Outcome reaction:** Come to one training session, no promise of more → Efi: “Bring boots.” · Come just to sit with you after → Ofir: “Then we’ll keep you a chair.” · Not this time. Ring even without a tournament → Efi: “Tomorrow?”
+- **Handoff back to gameplay:** the mini-game “The call”. Then control returns in the street at The workshop.
+- **Contract (§4):** hook “On Friday we’re meeting.” · need: Efi wants: The second the hall empties and you hear only soles. · collision “I didn’t ask for a press release.” · approaches: 3 answers · play: the conversation · complication: Come to one training session, no promise of more / Come just to sit with you after / Not this time. Ring even without a tournament · payoff “Bring boots.” · aftermath: They will remember it. · Your choice. It stays with this life.
+
+**The scene, word for word**
+
+> **HOOK (two-ways):** *This ends one of two ways. “They will remember it.” Or “Your choice. It stays with this life.”*
+
+> **Efi:** “On Friday we’re meeting.”
+> **Pogi:** “For a game?”
+> **Efi:** “That too. I wanted to ask if you’re coming.”
+> **Pogi:** “Don’t know if I’m back.”
+> **Efi:** “I didn’t ask for a press release.”
+
+**What he can do (3 choices; walking away is always open and loses nothing)**
+
+- **Come to one training session, no promise of more** `1`
+  > **Efi:** “Bring boots.”
+  > **Pogi:** “Just don’t sign me up for a decade.”
+  > **Efi:** “I don’t do contracts like that any more.”
+  - **What stays:** “They will remember it.”
+  - **Effects:** the life remembers `w:return_invite` = practice · fondness +1
+
+- **Come just to sit with you after** `2`
+  > **Ofir:** “Then we’ll keep you a chair.”
+  > **Pogi:** “That’s a role I’m fit for.”
+  - **What stays:** “They will remember it.”
+  - **Effects:** the life remembers `w:return_invite` = meal · Ofir +1 (bond)
+
+- **Not this time. Ring even without a tournament** `3`
+  > **Efi:** “Tomorrow?”
+  > **Pogi:** “Tomorrow’s good.”
+  - **What stays:** “Your choice. It stays with this life.”
+  - **Effects:** the life remembers `w:return_invite` = call_only
+  - **Mini-game:** “The call” (`phone-call`) — Ring before the coat goes on. How: Put a finger in the hole and turn it round to the stop.
+
+### Age 40–42 (2018) · We went up, not back `w-r01`
+
+*THE WORKER conversation · with Ofir · The corner · played once; a person offers at most one a week · THE WORKER’s own canon, this club only*
+
+*Source: the-worker:lib/life/content/screenplay/scenes.json#R01, the-worker:docs/life/SCREENPLAY-2000-2026.md#R01*
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). One of THE WORKER’s conversations.
+- **Who wants what:** Ofir gives it: “We’re back.”
+- **What changes:** They will remember it. · Your choice. It stays with this life.
+- **Playable action:** He chooses: Pick one game with the gang / Stay at a distance and be happy for them / Go back to a role only after agreeing with the person doing it now
+- **Establishing shot:** Wide on The corner (on Geula), midday, 14:00, 2018. Slate: on Geula · midday · 14:00 · 2018.
+- **Blocking:** Ofir at The corner; he comes in from the street side; nobody walks him there.
+- **Camera plan:** Wide: The corner (on Geula) at 14:00. Medium: Ofir and him, a two-shot at the hook. Close: on the turning point (“He’s here. He’s just enjoying it.”). Hold on Ofir after each choice: the reply is the payoff, the face before the words.
+- **Important prop:** none in his hands: the faces carry it
+- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
+- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
+- **Outcome reaction:** Pick one game with the gang → Amit: “Marking one.” · Stay at a distance and be happy for them → Ofir: “You sound happy.” · Go back to a role only after agreeing with the person doing it now → Asaf: “There’s someone doing it now.”
+- **Handoff back to gameplay:** Control returns in the street at The corner; the next person with something for him is marked.
+- **Contract (§4):** hook “We’re back.” · need: Ofir asks it · collision “He’s here. He’s just enjoying it.” · approaches: 3 answers · play: the conversation · complication: Pick one game with the gang / Stay at a distance and be happy for them / Go back to a role only after agreeing with the person doing it now · payoff “Marking one.” · aftermath: They will remember it. · Your choice. It stays with this life.
+
+**The scene, word for word**
+
+> **HOOK (two-ways):** *This ends one of two ways. “They will remember it.” Or “Your choice. It stays with this life.”*
+
+> **Ofir:** “We’re back.”
+> **Pogi:** “The team’s back.”
+> **Ofir:** “You correct me like Amit.”
+> **Pogi:** “Someone has to when he’s not here.”
+> **Ofir:** “He’s here. He’s just enjoying it.”
+
+**What he can do (3 choices; walking away is always open and loses nothing)**
+
+- **Pick one game with the gang** `1`
+  > **Amit:** “Marking one.”
+  > **Pogi:** “Not an automatic season ticket.”
+  > **Amit:** “I wrote it in pencil.”
+  - **What stays:** “They will remember it.”
+  - **Effects:** the life remembers `w:football_priority` = balanced · fondness +1
+
+- **Stay at a distance and be happy for them** `2`
+  > **Ofir:** “You sound happy.”
+  > **Pogi:** “I am. That doesn’t mean everything comes back.”
+  - **What stays:** “Your choice. It stays with this life.”
+  - **Effects:** the life remembers `w:return2018` = distant
+
+- **Go back to a role only after agreeing with the person doing it now** `3`
+  > **Asaf:** “There’s someone doing it now.”
+  > **Pogi:** “Then we talk to him, not over him.”
+  - **What stays:** “Your choice. It stays with this life.”
+  - **Effects:** remembered only
+
+---
+
 ## Age 41 · 2019
 
 *Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”.*
@@ -7443,6 +7657,23 @@ Every remaining English line the story prints on this club, by family, with its 
 ### `story.bridge`
 
 - `story.bridge`: “Same street. A little taller.”
+
+### `story.canon`
+
+- `story.canon.cb.broom`: “The hall’s floor knows your broom by now.”
+- `story.canon.cb.bus`: “Last cup, you were on the 18:30 with a banner on your knees.”
+- `story.canon.cb.dads-set`: “Dad watched basketball once, for you. He hasn’t mentioned it. He hasn’t forgotten.”
+- `story.canon.cb.his-hand`: “Four days ago he held on past the whistle. He hasn’t really let go.”
+- `story.canon.cb.note`: “Efi still has your signed note. Folded in four, in her coat.”
+- `story.canon.cb.ofir`: “Ofir still asks what your face looked like that night.”
+- `story.canon.cb.radio`: “The last cup came to you through a radio. This one you’ll see.”
+- `story.canon.cb.second-half`: “Last cup you came in at the second half. Not this time.”
+- `story.canon.cb.steps`: “Four days ago you waved from the steps. He saw.”
+- `story.canon.cb.walked-ahead`: “Last final you walked in ahead of him. He remembers.”
+- `story.canon.cb.wall`: “Last time there was a wall between you and the noise.”
+- `story.canon.gates.both`: “Gate 7, Gate 5, and back again. You know both doors now, and who waits at each.”
+- `story.canon.gates.five`: “Gate 5, every time now. Dad waited at the other end anyway.”
+- `story.canon.gates.seven`: “Gate 7, every time. Dad has stopped saying it; he just walks.”
 
 ### `story.card`
 
