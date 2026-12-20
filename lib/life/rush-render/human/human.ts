@@ -483,6 +483,8 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
         const on = i < x.max && h.dist < 1e8 && h.dist < (x.lite ? 34 : 60)
         if (on !== h.skinned) { h.skinned = on; h.s.fresh = true }
         if (h.model) h.model.visible = on
+        // a held prop hangs off the root, so a stand-in or far-tier body must not keep the skinned body's phone floating beside it
+        if (h.prop && !on) h.prop.visible = false
         const c = on && h.model ? h.classic : h.dist < 1e8 ? standIn(h) : h.classic
         // the far tier: past MERGED_FROM metres a stand-in is its one merged mesh (built once, the first time it is far)
         const far = !!c && !(on && h.model) && h.dist > MERGED_FROM && h.dist < 1e8
