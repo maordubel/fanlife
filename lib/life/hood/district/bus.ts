@@ -8,8 +8,10 @@ import type {District} from './build'
 type V = {x: number; z: number}
 export type BusLine = NonNullable<District['bus']>
 
-/** how far the shelter stands from the line (the kerb on the right of the way) and how fast the ride runs */
-export const BUS = {shelter: 6.5, lane: 2.2, speed: 11, minRide: 6, maxRide: 16, reach: 3.4} as const
+/** how far the shelter stands from the line (the kerb on the right of the way) and how fast the ride runs. The ride is a
+ *  short match cut, not a journey (owner, 20.12.2026: "cut walks and rides significantly"): four to nine seconds of the
+ *  bus over the real line, whatever the distance */
+export const BUS = {shelter: 6.5, lane: 2.2, speed: 11, minRide: 4, maxRide: 9, reach: 3.4} as const
 
 export function cumOf(line: V[]): number[] { const c = [0]; for (let i = 1; i < line.length; i++) c.push(c[i - 1]! + Math.hypot(line[i]!.x - line[i - 1]!.x, line[i]!.z - line[i - 1]!.z)); return c }
 
