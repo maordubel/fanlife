@@ -1685,7 +1685,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
         districtDress.group.visible=outerStand.visible || outward
       }
     }
-    districtDress?.update(sim.t, busRide)
+    districtDress?.update(sim.t, busRide, sim, dt)
     flowDress?.update(cam.position)
     if (troupe) crowdExtras.forEach(f => { f.visible = false })
     duskCrowd?.update(sim, t, dt, troupe ? (i, px, pz, yaw, v, sc, col) => {
