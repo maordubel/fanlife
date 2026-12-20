@@ -166,3 +166,26 @@ Owner materials received 20 December 2026. This is a discovery index. Links were
 ### 6. דוגמת קוד קצרה לטעינת כל `GLB` ב-Three.js
 
 - 4 · <https://www.gstatic.com/draco/versioned/decoders/1.5.7/>
+
+## 20 December follow-up • nine supplied guides
+
+Use this checklist alongside the index above on each relevant LIFE change. Record what was tested and what remains unverified. These file names refer to owner documents, not runtime dependencies.
+
+- **life_graphics_rendering_polish_guide(2).md** — Check shader warmup, shadow budgets, PBR and output transforms.
+- **life_character_controls_camera_guide(1).md** — Check stride against distance, touch zones, camera clearance and partial occlusion on stairs, at doors and in vehicles.
+- **life_realism_detail_expansion_v2(1).md** — Review faces, period clothing, street activity, surface wear and spatial cues at player eye level.
+- **LIFE_Expansion_Research(2).md** — Test each import in an isolated scene, verify provenance and measure the composed result before enabling it.
+- **three_js_life(3).md** — Trace choices and scene state through saves. Review accessibility and sound alongside visuals.
+- **github_three_js(3).md** — Check seating, equipment scale and sight lines from both stands.
+- **github_3d_three_js(3).md** — Inspect street props, vehicles, rigs and UVs at near and far distances.
+- **LIFE-GRAPHICS-BRIEF-MAPS-AND-ROOMS-2026-12-18(2).md** — Capture both cities at a named hour at 390×844 and 1366×768. Compare life:city-bench and life:glb-check. Record source, author, URL and license in ASSET-PROVENANCE and the import register.
+- **LIFE_TLV_Street_Import(1).md** — Compare district bounds, disconnected segments and duplicate IDs. Walk all 23 anchors and verify period, traffic, entrances and bus stops against the active map.
+
+### Two-city acceptance plan
+
+1. Reproduce the entry spikes reported in the [pilot audit](pilot-audit-2026-12-20.md). Separate network, decode, shader compilation and first interactive frame. Test cold and warm starts on each device. Count input delay separately from loading time.
+2. Restore an old save on a copy. Verify a walkable surface and reachable mission, preserving inventory, relationships and time. Compare active bus stop, map marker, HUD and interaction point after travel. Walk home → kiosk → stop → stadium → stand and back without teleporting.
+3. Compare one room and one street at noon and dusk. Bake static contact AO first, retain moving shadows only where needed. Compare a cached 512px PMREM against the existing environment. Check reflections, exposure and texture memory after three transitions. Keep one tone transform. Test selective bloom on high quality only after frame targets pass.
+4. Group repeated static meshes by cell, geometry and material. Compare Meshopt or Draco on representative GLBs and KTX2 on large textures with a fallback. Measure transfer, decode, GPU memory and p95 on the same route. Aim for ≤33.3 ms on low-end mobile and ≤16.7 ms on desktop. Reject visual regressions and memory growth.
+
+**Verification scope** — documentation review against the nine owner guides, entry routes and the merged audit. No asset imports or runtime changes. Device measurements and route captures remain pending.
