@@ -1,19 +1,95 @@
 # LIFE — THE MASTER SCRIPT · Panathinaikos · part 2
 
+#### The morning after · the final · age 30 · morning
+
+> **HOOK (paper):** *One night, a whole back page. Somewhere in it, a line that is yours.*
+> *The morning after. The back page is pegged up on the kiosk: “Panathinaikos 1–0 AEK Athens”.*
+> **Vangelis:** What a night. Nobody on this street slept.
+
+- **Buy the paper and keep the back page** (needs 1 coins)
+  - You fold it so the score is on the outside.
+  - if he cannot: **Read it over somebody’s shoulder** — You read it twice over a stranger’s shoulder. He lets you. (You read the paper over a stranger’s shoulder.)
+  - what stays: “The back page is yours: “Panathinaikos 1–0 AEK Athens”.” · -1 coins · keeps “The back page: “Panathinaikos 1–0 AEK Athens”” in the Box
+
+- **Sing last night’s song down the street**
+  - The street joins in by the second line.
+  - what stays: “You sang it down the street. The street sang back.” · reputation +1
+
+- **Tell them where you were**
+  - You tell it from home: the street knew before you did.
+  - what stays: “You told it as it was.” · Vangelis +1 (bond)
+
+#### Where were you that night? · age 40 · memory
+
+> **HOOK (die-hard):** *Everybody remembers that night. Far fewer remember where they stood.*
+> *Years later, somebody brings it up, the way people do: 19 April 1995, “Panathinaikos 1–0 AEK Athens”.*
+> **Kostas:** Where were you that night?
+
+- **Tell it as it was**
+  - **Marios:** Inside. I was inside. I can still tell you where I stood.
+  - what stays: “You told it as it was.” · reputation +1
+
+- **Name everyone who was with you** — mini-game: `who-was-there`
+  - Nobody, you came alone. Then everybody around you.
+  - after the game: clean “Every name, in order. Nobody left out.” · scrappy “You missed one. You remember him on the way home.” · missed “The names blur. The night doesn’t.”
+  - what stays: “You named everybody who was with you that night.” · nothing material
+
+- **“Around.” Leave it at that**
+  - Some nights you keep for yourself.
+  - what stays: “You kept that night to yourself.” · nothing material
+
+### 11 September 1996 · europe · Panathinaikos 4–2 Legia Warszawa
+
+- **Source:** UEFA match centre — official match record 53166 (UEFA, https://match.uefa.com/v5/matches?matchId=53166)
+- **YouTube:** no recorded link.
+
+#### The build-up · a European night · age 31 · night
+
+> **HOOK (countdown):** *The street has been counting all week. Three. Two…*
+> *All week the street talks about one thing: a European night against Legia Warszawa.*
+> **Kostas:** The crew meets at six. Flags, drums, the lot. You in?
+> *11 September 1996. The kind of night people talk about for years.*
+
+- **Pay in and hold up your square of the mosaic** — mini-game: `tifo-mosaic` (needs 3 coins)
+  - Your door. Then the corner, scarves already out. Then the kiosk, the paper under your arm. Then the gate, the steps, the stand.
+  - A coloured card on every seat. Yours is a corner.
+  - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
+  - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
+  - what stays: “In for a European night with the crew.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-53166 · the life remembers `gn-day:panathinaikos-uefa-ev-53166` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-53166` = 31 · the life remembers `gn-with:panathinaikos-uefa-ev-53166` = crew · the life remembers `gn-in:panathinaikos-uefa-ev-53166` = tifo-mosaic · -3 coins · Kostas +1 (bond) · keeps “Your ticket stub: Panathinaikos 4–2 Legia Warszawa” in the Box
+
+- **Run for the last bus with the crew** — mini-game: `last-bus` (needs 1 coins)
+  - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
+  - The last bus, standing room only, scarves out of every window.
+  - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
+  - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-53166 · the life remembers `gn-day:panathinaikos-uefa-ev-53166` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-53166` = 31 · the life remembers `gn-with:panathinaikos-uefa-ev-53166` = crew · -1 coins · Kostas +1 (bond)
+
+- **Stay in with the radio** — mini-game: `radio-dial`
+  - Your kitchen. The radio, the dial, the door left open to the street.
+  - The dial between two stations until the voice comes clear.
+  - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
+  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-53166 · the life remembers `gn-day:panathinaikos-uefa-ev-53166` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-53166` = 31 · the life remembers `gn-with:panathinaikos-uefa-ev-53166` = crew
+
+- **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
+  - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
+  - A hundred others without tickets, reading the game off the roar.
+  - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
+  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-53166 · the life remembers `gn-day:panathinaikos-uefa-ev-53166` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-53166` = 31 · the life remembers `gn-with:panathinaikos-uefa-ev-53166` = crew
+
 #### The morning after · a European night · age 31 · morning
 
 > **HOOK (paper):** *One night, a whole back page. Somewhere in it, a line that is yours.*
 > *The morning after. The back page is pegged up on the kiosk: “Panathinaikos 4–2 Legia Warszawa”.*
-> **Vangelis:** What a night. Nobody on this street slept.
+> **Vangelis:** Nikos Liberopoulos, Alexandros Alexoudis and Giorgos Georgiadis! I’ll be saying those names till I die.
 
 - **Buy the paper and keep the back page** (needs 1 coins)
   - You fold it so the score is on the outside.
   - if he cannot: **Read it over somebody’s shoulder** — You read it twice over a stranger’s shoulder. He lets you. (You read the paper over a stranger’s shoulder.)
   - what stays: “The back page is yours: “Panathinaikos 4–2 Legia Warszawa”.” · -1 coins · keeps “The back page: “Panathinaikos 4–2 Legia Warszawa”” in the Box
 
-- **Sing last night’s song down the street**
+- **Sing “Nikos Liberopoulos” down the street**
   - The street joins in by the second line.
-  - what stays: “You sang it down the street. The street sang back.” · reputation +1
+  - what stays: “You sang Nikos Liberopoulos down the street. The street sang back.” · reputation +1
 
 - **Tell them where you were**
   - You tell it from home: the street knew before you did.
@@ -80,16 +156,16 @@
 
 > **HOOK (paper):** *One night, a whole back page. Somewhere in it, a line that is yours.*
 > *The morning after. The back page is pegged up on the kiosk: “Panathinaikos 1–0 Lens”.*
-> **Vangelis:** What a night. Nobody on this street slept.
+> **Vangelis:** Leonidas Vokolos! Did you see Leonidas Vokolos? I’ll be saying that name till I die.
 
 - **Buy the paper and keep the back page** (needs 1 coins)
   - You fold it so the score is on the outside.
   - if he cannot: **Read it over somebody’s shoulder** — You read it twice over a stranger’s shoulder. He lets you. (You read the paper over a stranger’s shoulder.)
   - what stays: “The back page is yours: “Panathinaikos 1–0 Lens”.” · -1 coins · keeps “The back page: “Panathinaikos 1–0 Lens”” in the Box
 
-- **Sing last night’s song down the street**
+- **Sing “Leonidas Vokolos” down the street**
   - The street joins in by the second line.
-  - what stays: “You sang it down the street. The street sang back.” · reputation +1
+  - what stays: “You sang Leonidas Vokolos down the street. The street sang back.” · reputation +1
 
 - **Tell them where you were**
   - You tell it from home: the street knew before you did.
@@ -156,16 +232,16 @@
 
 > **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
 > *The morning after. The back page is pegged up on the kiosk: “Panathinaikos 1–0 GAK”.*
-> **Vangelis:** What a night. Nobody on this street slept.
+> **Vangelis:** Karl-Heinz Pflipsen! Did you see Karl-Heinz Pflipsen? I’ll be saying that name till I die.
 
 - **Buy the paper and keep the back page** (needs 1 coins)
   - You fold it so the score is on the outside.
   - if he cannot: **Read it over somebody’s shoulder** — You read it twice over a stranger’s shoulder. He lets you. (You read the paper over a stranger’s shoulder.)
   - what stays: “The back page is yours: “Panathinaikos 1–0 GAK”.” · -1 coins · keeps “The back page: “Panathinaikos 1–0 GAK”” in the Box
 
-- **Sing last night’s song down the street**
+- **Sing “Karl-Heinz Pflipsen” down the street**
   - The street joins in by the second line.
-  - what stays: “You sang it down the street. The street sang back.” · reputation +1
+  - what stays: “You sang Karl-Heinz Pflipsen down the street. The street sang back.” · reputation +1
 
 - **Tell them where you were**
   - You tell it from home: the street knew before you did.
@@ -232,16 +308,16 @@
 
 > **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
 > *The morning after. The back page is pegged up on the kiosk: “Panathinaikos 3–1 Juventus”.*
-> **Vangelis:** What a night. Nobody on this street slept.
+> **Vangelis:** Paulo Sousa, Angelos Basinas and Krzysztof Warzycha! I’ll be saying those names till I die.
 
 - **Buy the paper and keep the back page** (needs 1 coins)
   - You fold it so the score is on the outside.
   - if he cannot: **Read it over somebody’s shoulder** — You read it twice over a stranger’s shoulder. He lets you. (You read the paper over a stranger’s shoulder.)
   - what stays: “The back page is yours: “Panathinaikos 3–1 Juventus”.” · -1 coins · keeps “The back page: “Panathinaikos 3–1 Juventus”” in the Box
 
-- **Sing last night’s song down the street**
+- **Sing “Paulo Sousa” down the street**
   - The street joins in by the second line.
-  - what stays: “You sang it down the street. The street sang back.” · reputation +1
+  - what stays: “You sang Paulo Sousa down the street. The street sang back.” · reputation +1
 
 - **Tell them where you were**
   - You tell it from home: the street knew before you did.
@@ -308,16 +384,16 @@
 
 > **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
 > *The morning after. The back page is pegged up on the kiosk: “Panathinaikos 2–0 Schalke”.*
-> **Vangelis:** What a night. Nobody on this street slept.
+> **Vangelis:** Emmanuel Olisadebe and Michalis Konstantinou! I’ll be saying those names till I die.
 
 - **Buy the paper and keep the back page** (needs 1 coins)
   - You fold it so the score is on the outside.
   - if he cannot: **Read it over somebody’s shoulder** — You read it twice over a stranger’s shoulder. He lets you. (You read the paper over a stranger’s shoulder.)
   - what stays: “The back page is yours: “Panathinaikos 2–0 Schalke”.” · -1 coins · keeps “The back page: “Panathinaikos 2–0 Schalke”” in the Box
 
-- **Sing last night’s song down the street**
+- **Sing “Emmanuel Olisadebe” down the street**
   - The street joins in by the second line.
-  - what stays: “You sang it down the street. The street sang back.” · reputation +1
+  - what stays: “You sang Emmanuel Olisadebe down the street. The street sang back.” · reputation +1
 
 - **Tell them where you were**
   - You tell it from home: the street knew before you did.
@@ -342,58 +418,58 @@
   - Some nights you keep for yourself.
   - what stays: “You kept that night to yourself.” · nothing material
 
-### 14 November 2002 · europe · Panathinaikos 4–1 Fenerbahçe
+### 12 December 2002 · europe · Panathinaikos 1–0 Liberec
 
-- **Source:** UEFA match centre — official match record 70307 (UEFA, https://match.uefa.com/v5/matches?matchId=70307)
+- **Source:** UEFA match centre — official match record 70410 (UEFA, https://match.uefa.com/v5/matches?matchId=70410)
 - **YouTube:** no recorded link.
 
 #### The build-up · a European night · age 37 · night
 
-> **HOOK (countdown):** *Seven days to go. Six. Five. Four. Three…*
-> *All week the street talks about one thing: a European night against Fenerbahçe.*
+> **HOOK (countdown):** *The street has been counting all week. Three. Two…*
+> *All week the street talks about one thing: a European night against Liberec.*
 > *Nobody to ring. It doesn’t matter. A night like this, you go anyway.*
-> *14 November 2002. The kind of night people talk about for years.*
+> *12 December 2002. The kind of night people talk about for years.*
 
 - **Pay in, and take one photo of the night** — mini-game: `one-exposure` (needs 3 coins)
   - Your door. Then the corner, scarves already out. Then the kiosk, the paper under your arm. Then the gate, the steps, the stand.
   - One frame left on the roll. You wait for the moment.
   - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for a European night.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-70307 · the life remembers `gn-day:panathinaikos-uefa-ev-70307` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-70307` = 37 · the life remembers `gn-with:panathinaikos-uefa-ev-70307` = alone · the life remembers `gn-in:panathinaikos-uefa-ev-70307` = one-exposure · -3 coins · keeps “Your ticket stub: Panathinaikos 4–1 Fenerbahçe” in the Box
+  - what stays: “In for a European night.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-70410 · the life remembers `gn-day:panathinaikos-uefa-ev-70410` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-70410` = 37 · the life remembers `gn-with:panathinaikos-uefa-ev-70410` = alone · the life remembers `gn-in:panathinaikos-uefa-ev-70410` = one-exposure · -3 coins · keeps “Your ticket stub: Panathinaikos 1–0 Liberec” in the Box
 
 - **Run for the last bus** — mini-game: `last-bus` (needs 1 coins)
   - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-70307 · the life remembers `gn-day:panathinaikos-uefa-ev-70307` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-70307` = 37 · the life remembers `gn-with:panathinaikos-uefa-ev-70307` = alone · -1 coins
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-70410 · the life remembers `gn-day:panathinaikos-uefa-ev-70410` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-70410` = 37 · the life remembers `gn-with:panathinaikos-uefa-ev-70410` = alone · -1 coins
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
   - The dial between two stations until the voice comes clear.
   - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
-  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-70307 · the life remembers `gn-day:panathinaikos-uefa-ev-70307` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-70307` = 37 · the life remembers `gn-with:panathinaikos-uefa-ev-70307` = alone
+  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-70410 · the life remembers `gn-day:panathinaikos-uefa-ev-70410` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-70410` = 37 · the life remembers `gn-with:panathinaikos-uefa-ev-70410` = alone
 
 - **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
   - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
   - A hundred others without tickets, reading the game off the roar.
   - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
-  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-70307 · the life remembers `gn-day:panathinaikos-uefa-ev-70307` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-70307` = 37 · the life remembers `gn-with:panathinaikos-uefa-ev-70307` = alone
+  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-70410 · the life remembers `gn-day:panathinaikos-uefa-ev-70410` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-70410` = 37 · the life remembers `gn-with:panathinaikos-uefa-ev-70410` = alone
 
 #### The morning after · a European night · age 37 · morning
 
-> **HOOK (paper):** *One night, a whole back page. Somewhere in it, a line that is yours.*
-> *The morning after. The back page is pegged up on the kiosk: “Panathinaikos 4–1 Fenerbahçe”.*
-> **Vangelis:** Nikos Liberopoulos, Giannis Goumas, Jan Michaelsen and Krzysztof Warzycha! I’ll be saying those names till I die.
+> **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
+> *The morning after. The back page is pegged up on the kiosk: “Panathinaikos 1–0 Liberec”.*
+> **Vangelis:** Takis Fyssas! Did you see Takis Fyssas? I’ll be saying that name till I die.
 
 - **Buy the paper and keep the back page** (needs 1 coins)
   - You fold it so the score is on the outside.
   - if he cannot: **Read it over somebody’s shoulder** — You read it twice over a stranger’s shoulder. He lets you. (You read the paper over a stranger’s shoulder.)
-  - what stays: “The back page is yours: “Panathinaikos 4–1 Fenerbahçe”.” · -1 coins · keeps “The back page: “Panathinaikos 4–1 Fenerbahçe”” in the Box
+  - what stays: “The back page is yours: “Panathinaikos 1–0 Liberec”.” · -1 coins · keeps “The back page: “Panathinaikos 1–0 Liberec”” in the Box
 
-- **Sing “Nikos Liberopoulos” down the street**
+- **Sing “Takis Fyssas” down the street**
   - The street joins in by the second line.
-  - what stays: “You sang Nikos Liberopoulos down the street. The street sang back.” · reputation +1
+  - what stays: “You sang Takis Fyssas down the street. The street sang back.” · reputation +1
 
 - **Tell them where you were**
   - You tell it from home: the street knew before you did.
@@ -401,8 +477,8 @@
 
 #### Where were you that night? · age 47 · memory
 
-> **HOOK (die-hard):** *Everybody remembers that night. Far fewer remember where they stood.*
-> *Years later, somebody brings it up, the way people do: 14 November 2002, “Panathinaikos 4–1 Fenerbahçe”.*
+> **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
+> *Years later, somebody brings it up, the way people do: 12 December 2002, “Panathinaikos 1–0 Liberec”.*
 > **Kostas:** Where were you that night?
 
 - **Tell it as it was**
@@ -460,16 +536,16 @@
 
 > **HOOK (paper):** *One night, a whole back page. Somewhere in it, a line that is yours.*
 > *The morning after. The back page is pegged up on the kiosk: “Rangers 1–3 Panathinaikos”.*
-> **Vangelis:** What a night. Nobody on this street slept.
+> **Vangelis:** Raimondas Zutautas, Angelos Basinas and Michalis Konstantinou! I’ll be saying those names till I die.
 
 - **Buy the paper and keep the back page** (needs 1 coins)
   - You fold it so the score is on the outside.
   - if he cannot: **Read it over somebody’s shoulder** — You read it twice over a stranger’s shoulder. He lets you. (You read the paper over a stranger’s shoulder.)
   - what stays: “The back page is yours: “Rangers 1–3 Panathinaikos”.” · -1 coins · keeps “The back page: “Rangers 1–3 Panathinaikos”” in the Box
 
-- **Sing last night’s song down the street**
+- **Sing “Raimondas Zutautas” down the street**
   - The street joins in by the second line.
-  - what stays: “You sang it down the street. The street sang back.” · reputation +1
+  - what stays: “You sang Raimondas Zutautas down the street. The street sang back.” · reputation +1
 
 - **Tell them where you were**
   - You tell it from home: the street knew before you did.
@@ -613,16 +689,16 @@
 
 > **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
 > *The morning after. The back page is pegged up on the kiosk: “Panathinaikos 2–1 Werder Bremen”.*
-> **Vangelis:** What a night. Nobody on this street slept.
+> **Vangelis:** Ezequiel González and Vangelis Mantzios! I’ll be saying those names till I die.
 
 - **Buy the paper and keep the back page** (needs 1 coins)
   - You fold it so the score is on the outside.
   - if he cannot: **Read it over somebody’s shoulder** — You read it twice over a stranger’s shoulder. He lets you. (You read the paper over a stranger’s shoulder.)
   - what stays: “The back page is yours: “Panathinaikos 2–1 Werder Bremen”.” · -1 coins · keeps “The back page: “Panathinaikos 2–1 Werder Bremen”” in the Box
 
-- **Sing last night’s song down the street**
+- **Sing “Ezequiel González” down the street**
   - The street joins in by the second line.
-  - what stays: “You sang it down the street. The street sang back.” · reputation +1
+  - what stays: “You sang Ezequiel González down the street. The street sang back.” · reputation +1
 
 - **Tell them where you were**
   - You tell it from home: the street knew before you did.
@@ -689,16 +765,16 @@
 
 > **HOOK (paper):** *One night, a whole back page. Somewhere in it, a line that is yours.*
 > *The morning after. The back page is pegged up on the kiosk: “Mladá Boleslav 0–1 Panathinaikos”.*
-> **Vangelis:** What a night. Nobody on this street slept.
+> **Vangelis:** Dimitris Salpingidis! Did you see Dimitris Salpingidis? I’ll be saying that name till I die.
 
 - **Buy the paper and keep the back page** (needs 1 coins)
   - You fold it so the score is on the outside.
   - if he cannot: **Read it over somebody’s shoulder** — You read it twice over a stranger’s shoulder. He lets you. (You read the paper over a stranger’s shoulder.)
   - what stays: “The back page is yours: “Mladá Boleslav 0–1 Panathinaikos”.” · -1 coins · keeps “The back page: “Mladá Boleslav 0–1 Panathinaikos”” in the Box
 
-- **Sing last night’s song down the street**
+- **Sing “Dimitris Salpingidis” down the street**
   - The street joins in by the second line.
-  - what stays: “You sang it down the street. The street sang back.” · reputation +1
+  - what stays: “You sang Dimitris Salpingidis down the street. The street sang back.” · reputation +1
 
 - **Tell them where you were**
   - You tell it from home: the street knew before you did.
@@ -765,16 +841,16 @@
 
 > **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
 > *The morning after. The back page is pegged up on the kiosk: “Panathinaikos 2–0 Lokomotiv Moskva”.*
-> **Vangelis:** What a night. Nobody on this street slept.
+> **Vangelis:** Dimitris Salpingidis! Did you see Dimitris Salpingidis? I’ll be saying that name till I die.
 
 - **Buy the paper and keep the back page** (needs 1 coins)
   - You fold it so the score is on the outside.
   - if he cannot: **Read it over somebody’s shoulder** — You read it twice over a stranger’s shoulder. He lets you. (You read the paper over a stranger’s shoulder.)
   - what stays: “The back page is yours: “Panathinaikos 2–0 Lokomotiv Moskva”.” · -1 coins · keeps “The back page: “Panathinaikos 2–0 Lokomotiv Moskva”” in the Box
 
-- **Sing last night’s song down the street**
+- **Sing “Dimitris Salpingidis” down the street**
   - The street joins in by the second line.
-  - what stays: “You sang it down the street. The street sang back.” · reputation +1
+  - what stays: “You sang Dimitris Salpingidis down the street. The street sang back.” · reputation +1
 
 - **Tell them where you were**
   - You tell it from home: the street knew before you did.
@@ -841,16 +917,16 @@
 
 > **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
 > *The morning after. The back page is pegged up on the kiosk: “Panathinaikos 1–0 Anorthosis”.*
-> **Vangelis:** What a night. Nobody on this street slept.
+> **Vangelis:** Giorgos Karagounis! Did you see Giorgos Karagounis? I’ll be saying that name till I die.
 
 - **Buy the paper and keep the back page** (needs 1 coins)
   - You fold it so the score is on the outside.
   - if he cannot: **Read it over somebody’s shoulder** — You read it twice over a stranger’s shoulder. He lets you. (You read the paper over a stranger’s shoulder.)
   - what stays: “The back page is yours: “Panathinaikos 1–0 Anorthosis”.” · -1 coins · keeps “The back page: “Panathinaikos 1–0 Anorthosis”” in the Box
 
-- **Sing last night’s song down the street**
+- **Sing “Giorgos Karagounis” down the street**
   - The street joins in by the second line.
-  - what stays: “You sang it down the street. The street sang back.” · reputation +1
+  - what stays: “You sang Giorgos Karagounis down the street. The street sang back.” · reputation +1
 
 - **Tell them where you were**
   - You tell it from home: the street knew before you did.
@@ -917,16 +993,16 @@
 
 > **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
 > *The morning after. The back page is pegged up on the kiosk: “Panathinaikos 3–0 Dinamo Bucureşti”.*
-> **Vangelis:** What a night. Nobody on this street slept.
+> **Vangelis:** Djibril Cissé and Ante Rukavina! I’ll be saying those names till I die.
 
 - **Buy the paper and keep the back page** (needs 1 coins)
   - You fold it so the score is on the outside.
   - if he cannot: **Read it over somebody’s shoulder** — You read it twice over a stranger’s shoulder. He lets you. (You read the paper over a stranger’s shoulder.)
   - what stays: “The back page is yours: “Panathinaikos 3–0 Dinamo Bucureşti”.” · -1 coins · keeps “The back page: “Panathinaikos 3–0 Dinamo Bucureşti”” in the Box
 
-- **Sing last night’s song down the street**
+- **Sing “Djibril Cissé” down the street**
   - The street joins in by the second line.
-  - what stays: “You sang it down the street. The street sang back.” · reputation +1
+  - what stays: “You sang Djibril Cissé down the street. The street sang back.” · reputation +1
 
 - **Tell them where you were**
   - You tell it from home: the street knew before you did.
@@ -1069,16 +1145,16 @@
 
 > **HOOK (paper):** *One night, a whole back page. Somewhere in it, a line that is yours.*
 > *The morning after. The back page is pegged up on the kiosk: “Panathinaikos 2-1 Maccabi Tel Aviv”.*
-> **Vangelis:** What a night. Nobody on this street slept.
+> **Vangelis:** Jean-Alain Boumsong and Toché! I’ll be saying those names till I die.
 
 - **Buy the paper and keep the back page** (needs 1 coins)
   - You fold it so the score is on the outside.
   - if he cannot: **Read it over somebody’s shoulder** — You read it twice over a stranger’s shoulder. He lets you. (You read the paper over a stranger’s shoulder.)
   - what stays: “The back page is yours: “Panathinaikos 2-1 Maccabi Tel Aviv”.” · -1 coins · keeps “The back page: “Panathinaikos 2-1 Maccabi Tel Aviv”” in the Box
 
-- **Sing last night’s song down the street**
+- **Sing “Jean-Alain Boumsong” down the street**
   - The street joins in by the second line.
-  - what stays: “You sang it down the street. The street sang back.” · reputation +1
+  - what stays: “You sang Jean-Alain Boumsong down the street. The street sang back.” · reputation +1
 
 - **Tell them where you were**
   - You tell it from home: the street knew before you did.
@@ -1145,16 +1221,16 @@
 
 > **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
 > *The morning after. The back page is pegged up on the kiosk: “Panathinaikos 1–0 Maribor”.*
-> **Vangelis:** What a night. Nobody on this street slept.
+> **Vangelis:** Vitolo! Did you see Vitolo? I’ll be saying that name till I die.
 
 - **Buy the paper and keep the back page** (needs 1 coins)
   - You fold it so the score is on the outside.
   - if he cannot: **Read it over somebody’s shoulder** — You read it twice over a stranger’s shoulder. He lets you. (You read the paper over a stranger’s shoulder.)
   - what stays: “The back page is yours: “Panathinaikos 1–0 Maribor”.” · -1 coins · keeps “The back page: “Panathinaikos 1–0 Maribor”” in the Box
 
-- **Sing last night’s song down the street**
+- **Sing “Vitolo” down the street**
   - The street joins in by the second line.
-  - what stays: “You sang it down the street. The street sang back.” · reputation +1
+  - what stays: “You sang Vitolo down the street. The street sang back.” · reputation +1
 
 - **Tell them where you were**
   - You tell it from home: the street knew before you did.
@@ -1373,16 +1449,16 @@
 
 > **HOOK (paper):** *One night, a whole back page. Somewhere in it, a line that is yours.*
 > *The morning after. The back page is pegged up on the kiosk: “Panathinaikos 2–1 Club Brugge”.*
-> **Vangelis:** What a night. Nobody on this street slept.
+> **Vangelis:** Marcus Berg and Nikos Karelis! I’ll be saying those names till I die.
 
 - **Buy the paper and keep the back page** (needs 1 coins)
   - You fold it so the score is on the outside.
   - if he cannot: **Read it over somebody’s shoulder** — You read it twice over a stranger’s shoulder. He lets you. (You read the paper over a stranger’s shoulder.)
   - what stays: “The back page is yours: “Panathinaikos 2–1 Club Brugge”.” · -1 coins · keeps “The back page: “Panathinaikos 2–1 Club Brugge”” in the Box
 
-- **Sing last night’s song down the street**
+- **Sing “Marcus Berg” down the street**
   - The street joins in by the second line.
-  - what stays: “You sang it down the street. The street sang back.” · reputation +1
+  - what stays: “You sang Marcus Berg down the street. The street sang back.” · reputation +1
 
 - **Tell them where you were**
   - You tell it from home: the street knew before you did.
@@ -1449,16 +1525,16 @@
 
 > **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
 > *The morning after. The back page is pegged up on the kiosk: “Panathinaikos 3-0 Brondby IF”.*
-> **Vangelis:** What a night. Nobody on this street slept.
+> **Vangelis:** Marcus Berg and Cristian Ledesma! I’ll be saying those names till I die.
 
 - **Buy the paper and keep the back page** (needs 1 coins)
   - You fold it so the score is on the outside.
   - if he cannot: **Read it over somebody’s shoulder** — You read it twice over a stranger’s shoulder. He lets you. (You read the paper over a stranger’s shoulder.)
   - what stays: “The back page is yours: “Panathinaikos 3-0 Brondby IF”.” · -1 coins · keeps “The back page: “Panathinaikos 3-0 Brondby IF”” in the Box
 
-- **Sing last night’s song down the street**
+- **Sing “Marcus Berg” down the street**
   - The street joins in by the second line.
-  - what stays: “You sang it down the street. The street sang back.” · reputation +1
+  - what stays: “You sang Marcus Berg down the street. The street sang back.” · reputation +1
 
 - **Tell them where you were**
   - You tell it from home: the street knew before you did.
@@ -1525,16 +1601,16 @@
 
 > **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
 > *The morning after. The back page is pegged up on the kiosk: “Gabala FK 1-2 Panathinaikos”.*
-> **Vangelis:** What a night. Nobody on this street slept.
+> **Vangelis:** Robin Lod and Bryan Cabezas! I’ll be saying those names till I die.
 
 - **Buy the paper and keep the back page** (needs 1 coins)
   - You fold it so the score is on the outside.
   - if he cannot: **Read it over somebody’s shoulder** — You read it twice over a stranger’s shoulder. He lets you. (You read the paper over a stranger’s shoulder.)
   - what stays: “The back page is yours: “Gabala FK 1-2 Panathinaikos”.” · -1 coins · keeps “The back page: “Gabala FK 1-2 Panathinaikos”” in the Box
 
-- **Sing last night’s song down the street**
+- **Sing “Robin Lod” down the street**
   - The street joins in by the second line.
-  - what stays: “You sang it down the street. The street sang back.” · reputation +1
+  - what stays: “You sang Robin Lod down the street. The street sang back.” · reputation +1
 
 - **Tell them where you were**
   - You tell it from home: the street knew before you did.
@@ -1905,16 +1981,16 @@
 
 > **HOOK (paper):** *One night, a whole back page. Somewhere in it, a line that is yours.*
 > *The morning after. The back page is pegged up on the kiosk: “Panathinaikos 2–0 Villarreal”.*
-> **Vangelis:** What a night. Nobody on this street slept.
+> **Vangelis:** Fotis Ioannidis and Andraž Šporar! I’ll be saying those names till I die.
 
 - **Buy the paper and keep the back page** (needs 1 coins)
   - You fold it so the score is on the outside.
   - if he cannot: **Read it over somebody’s shoulder** — You read it twice over a stranger’s shoulder. He lets you. (You read the paper over a stranger’s shoulder.)
   - what stays: “The back page is yours: “Panathinaikos 2–0 Villarreal”.” · -1 coins · keeps “The back page: “Panathinaikos 2–0 Villarreal”” in the Box
 
-- **Sing last night’s song down the street**
+- **Sing “Fotis Ioannidis” down the street**
   - The street joins in by the second line.
-  - what stays: “You sang it down the street. The street sang back.” · reputation +1
+  - what stays: “You sang Fotis Ioannidis down the street. The street sang back.” · reputation +1
 
 - **Tell them where you were**
   - You tell it from home: the street knew before you did.
@@ -1981,16 +2057,16 @@
 
 > **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
 > *The morning after. The back page is pegged up on the kiosk: “Ajax 0–1 Panathinaikos”.*
-> **Vangelis:** What a night. Nobody on this street slept.
+> **Vangelis:** Tetê! Did you see Tetê? I’ll be saying that name till I die.
 
 - **Buy the paper and keep the back page** (needs 1 coins)
   - You fold it so the score is on the outside.
   - if he cannot: **Read it over somebody’s shoulder** — You read it twice over a stranger’s shoulder. He lets you. (You read the paper over a stranger’s shoulder.)
   - what stays: “The back page is yours: “Ajax 0–1 Panathinaikos”.” · -1 coins · keeps “The back page: “Ajax 0–1 Panathinaikos”” in the Box
 
-- **Sing last night’s song down the street**
+- **Sing “Tetê” down the street**
   - The street joins in by the second line.
-  - what stays: “You sang it down the street. The street sang back.” · reputation +1
+  - what stays: “You sang Tetê down the street. The street sang back.” · reputation +1
 
 - **Tell them where you were**
   - You tell it from home: the street knew before you did.
@@ -2057,16 +2133,16 @@
 
 > **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
 > *The morning after. The back page is pegged up on the kiosk: “Panathinaikos 2-1 SK Sturm Graz”.*
-> **Vangelis:** What a night. Nobody on this street slept.
+> **Vangelis:** Karol Świderski and Davide Calabria! I’ll be saying those names till I die.
 
 - **Buy the paper and keep the back page** (needs 1 coins)
   - You fold it so the score is on the outside.
   - if he cannot: **Read it over somebody’s shoulder** — You read it twice over a stranger’s shoulder. He lets you. (You read the paper over a stranger’s shoulder.)
   - what stays: “The back page is yours: “Panathinaikos 2-1 SK Sturm Graz”.” · -1 coins · keeps “The back page: “Panathinaikos 2-1 SK Sturm Graz”” in the Box
 
-- **Sing last night’s song down the street**
+- **Sing “Karol Świderski” down the street**
   - The street joins in by the second line.
-  - what stays: “You sang it down the street. The street sang back.” · reputation +1
+  - what stays: “You sang Karol Świderski down the street. The street sang back.” · reputation +1
 
 - **Tell them where you were**
   - You tell it from home: the street knew before you did.
@@ -2133,16 +2209,16 @@
 
 > **HOOK (paper):** *One night, a whole back page. Somewhere in it, a line that is yours.*
 > *The morning after. The back page is pegged up on the kiosk: “Panathinaikos 1–0 Real Betis”.*
-> **Vangelis:** What a night. Nobody on this street slept.
+> **Vangelis:** Vicente Taborda! Did you see Vicente Taborda? I’ll be saying that name till I die.
 
 - **Buy the paper and keep the back page** (needs 1 coins)
   - You fold it so the score is on the outside.
   - if he cannot: **Read it over somebody’s shoulder** — You read it twice over a stranger’s shoulder. He lets you. (You read the paper over a stranger’s shoulder.)
   - what stays: “The back page is yours: “Panathinaikos 1–0 Real Betis”.” · -1 coins · keeps “The back page: “Panathinaikos 1–0 Real Betis”” in the Box
 
-- **Sing last night’s song down the street**
+- **Sing “Vicente Taborda” down the street**
   - The street joins in by the second line.
-  - what stays: “You sang it down the street. The street sang back.” · reputation +1
+  - what stays: “You sang Vicente Taborda down the street. The street sang back.” · reputation +1
 
 - **Tell them where you were**
   - You tell it from home: the street knew before you did.
@@ -16952,6 +17028,7 @@ Every remaining English line the story prints on this club, by family, with its 
 ### `story.s`
 
 - `story.s.heist.monday.kiosk`: “Go on, then. Tell me how it was.”
+- `story.s.heist.monday.make-it-up`: “Brought you something. Next Saturday’s yours.”
 
 ### `story.s1`
 
