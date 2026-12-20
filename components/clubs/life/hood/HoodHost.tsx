@@ -107,7 +107,7 @@ import {CityMap} from './CityMap'
 import {CITY_TODAY, cityOf} from '@/lib/life/hood/city'
 import {TravelSheet} from './TravelSheet'
 import {BusSheet, BusStrip} from './BusSheet'
-import {takeEntry} from '@/lib/life/entry'
+import type {EntryHandoff} from '@/lib/life/entry'
 import {steerFrame, toWorld, wayTo, type SteerFrame, type Way} from '@/lib/life/hood/steer'
 import {TOLD_R, TV_DWELL, TV_R, eveningSeconds, fixtureOf, goalDue, goalFlag, isLate, knewHow, ourGoals, radioTonight, toldBy, tonightOf, tvTonight, workTonight} from '@/lib/life/hood/matchday'
 import {endsInside} from '@/lib/life/hood/story/job'
@@ -230,7 +230,7 @@ import {kitPictures, openPreview, reopen, ticketOf, TICKET_KEY, type Preview} fr
 
 /** the places walked into through a door (a door sound each time he comes in) */
 const INDOOR = new Set(['club-store', 'fanlife-store', 'cafe', 'workshop', 'ticket', 'office', 'media', 'station', 'business', 'hall', 'adult_home', 'flat_cheap', 'flat_average', 'flat_luxury'])
-export type HoodHostProps = {club: HoodClub; rehearsal?:string; /** the owner's session: shows the Report button (rule life-admin-desk) */ owner?: boolean; /** the real district (lib/life/hood/district, `?city=1` while round 1 is reviewed): the hood stands on the club's real streets */ district?: import('@/lib/life/hood/district/build').District | null; /** the mark of the edition this page is served as (FAN LIFE's roundel; THE WORKER's badge only on Hapoel's own host: rule two-logos) */ mark?: string | null; seed?: number; time?: 'day' | 'night' | 'dusk'; /** the QA stand only: hold the street's clock at this minute of the day (the light does not move) */ clockAt?: number; quality?: Quality; reduced?: boolean; /** `classic` keeps the code-built figures (the skinned people are the default) */ people?: 'human' | 'classic'; /** the QA stand only: exposes the run as `window.__hood` and the shell as `window.__hoodShell` */ probe?: boolean; /** the QA stand only: start the story at this chapter (the director is walked on without the street) */ chapterAt?: string; /** `play`: skip the title and start roaming (the QA stand) */ start?: 'title' | 'play'}
+export type HoodHostProps = {entry?: EntryHandoff; club: HoodClub; rehearsal?:string; /** the owner's session: shows the Report button (rule life-admin-desk) */ owner?: boolean; /** the real district (lib/life/hood/district, `?city=1` while round 1 is reviewed): the hood stands on the club's real streets */ district?: import('@/lib/life/hood/district/build').District | null; /** the mark of the edition this page is served as (FAN LIFE's roundel; THE WORKER's badge only on Hapoel's own host: rule two-logos) */ mark?: string | null; seed?: number; time?: 'day' | 'night' | 'dusk'; /** the QA stand only: hold the street's clock at this minute of the day (the light does not move) */ clockAt?: number; quality?: Quality; reduced?: boolean; /** `classic` keeps the code-built figures (the skinned people are the default) */ people?: 'human' | 'classic'; /** the QA stand only: exposes the run as `window.__hood` and the shell as `window.__hoodShell` */ probe?: boolean; /** the QA stand only: start the story at this chapter (the director is walked on without the street) */ chapterAt?: string; /** `play`: skip the title and start roaming (the QA stand) */ start?: 'title' | 'play'}
 
 /** where the intro's camera subject stands on each beat: along the main street, mid-block, never on a crossing */
 const INTRO_Z = [8, -48, -108, -270]
@@ -240,7 +240,7 @@ const lifeInstall = (w: (k: string) => string): InstallLabels => ({install: w('h
 
 // one alias map for the name plate, the face and the lips: Ofir is the mate, never the hero's child
 const SPEAKER_ALIAS: Readonly<Record<string, string>> = {kobi: 'dad', ofir: 'mate', pogi: 'hero', shopkeeper: 'kiosk'}
-export function HoodHost({club, rehearsal, owner = false, district = null, mark = null, seed = 1, time = 'dusk', clockAt, quality, reduced = false, probe, start = 'title', people = 'human', chapterAt}: HoodHostProps) {
+export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, district = null, mark = null, seed = 1, time = 'dusk', clockAt, quality, reduced = false, probe, start = 'title', people = 'human', chapterAt}: HoodHostProps) {
   if(rehearsal){chapterAt=rehearsal;start='play'}
   const takeRef=useRef<HoodSave|null>(null)
   const lookPtr = useRef<{id: number; x: number; y: number}>({id: -1, x: 0, y: 0})
@@ -1615,7 +1615,12 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
     if (s && start !== 'play' && wasCutOff(storeRef.current, club.id)) setRecover(true)
     go({t: 'booted', hasSave: !!s, play: start === 'play', name: s?.name ?? ''})
     // the LIFE entry (/life, components/life/entry): a club, a name and Continue or New chosen there are carried out here, once
-    if (start !== 'play') { const h = takeEntry(club.id); if (h) window.setTimeout(() => { if (h.go === 'continue' && s) doContinue(); else { go({t: 'new'}); startNew(h.name ?? '') } }, 0) }
+    if (start !== 'play' && launchChoice) window.setTimeout(() => {
+      if (launchChoice.go === 'continue') {
+        if (s) doContinue()
+        else window.location.replace('/life')
+      } else { go({t: 'new'}); startNew(launchChoice.name ?? '') }
+    }, 0)
     // the QA stand goes straight to the street: a fresh life there, on its first card
     if (start === 'play') { const p = newPlay(lifeAt(club.id, chapterAt)); freshRun(p)
       if(rehearsal){
