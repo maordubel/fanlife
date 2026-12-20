@@ -62,15 +62,15 @@ export function withRecordedMatch(data: Pick<ClubData, 'matches' | 'goals' | 'so
 }
 
 /**
- * A night whose title IS a scoreline carries who scored for the club and when, where the club's own match record of that
- * day holds them (spec 19.12.2026 §3: "every fixture names the real opponent, score, venue and scorers from that club's
- * archive"). Only when the day has exactly one recorded match (`lifeMatches`), the record's score and side agree with the
- * title's, and the record names every one of the club's goals: then the title's own reading gets the record's detail.
- * Every club, every shared chapter the Fitter dates: the live match names the scorer at his minute (liveMatch.ts).
+ * Who scored for the club and when, by day, where the club's own match record of that day holds them (spec 19.12.2026 §3:
+ * "every fixture names the real opponent, score, venue and scorers from that club's archive"): the day's one structured
+ * record (`lifeMatches`), else the day's one row written as a name and a score with its scorers ("A 2-1 B", UEFA's own
+ * rows). A day with two different scorelines, or a scorer without a name, gives nothing. The rows themselves are left as
+ * recorded: `storyNights` hands a dated chapter this detail only when the night's own title reads the same score and side
+ * and the record names every one of the club's goals (night.ts), so the live match names the scorer at his minute.
  */
-export function withRecordedDetail(data: Pick<ClubData, 'matches' | 'goals'>, anchors: ArchiveRef[], names: readonly string[], club: string | null = null): ArchiveRef[] {
+export function recordedDetails(data: Pick<ClubData, 'matches' | 'goals'>, names: readonly string[], club: string | null = null): Record<string, MatchFacts> {
   const facts = lifeMatches(data, club)
-  // a record written as a name and a score only ("A 2-1 B", UEFA's own rows): its scorers, when it is the day's one record
   type Row = {on?: string; name?: string; scorers?: {name?: string | null; minute?: number | null}[]}
   const byDay = new Map<string, Row[]>()
   for (const f of data.matches ?? []) { const v = f.value as unknown as Row
@@ -84,16 +84,12 @@ export function withRecordedDetail(data: Pick<ClubData, 'matches' | 'goals'>, an
     if (!sc.every(x => typeof x.name === 'string' && x.name.trim())) return null
     return {...m, detail: {scorers: sc.map(x => ({name: x.name!, minute: Number.isInteger(x.minute) ? x.minute! : null})), lineup: [], bench: []}}
   }
-  return anchors.map(a => {
-    if (a.match || a.precision !== 'day' || !a.on) return a
-    const f = facts[a.on]?.detail?.scorers.length ? facts[a.on] : named(a.on)
-    if (!f?.detail?.scorers.length) return a
-    const m = readMatch(a.title, names)
-    if (!m || m.homeGoals !== f.homeGoals || m.awayGoals !== f.awayGoals || m.us !== f.us) return a
-    const ours = m.us === 'home' ? m.homeGoals : m.awayGoals
-    if (f.detail.scorers.length !== ours) return a
-    return {...a, match: {...m, detail: f.detail}}
-  })
+  const out: Record<string, MatchFacts> = {}
+  for (const day of new Set([...Object.keys(facts), ...byDay.keys()])) {
+    const f = facts[day]?.detail?.scorers.length ? facts[day] : named(day)
+    if (f?.detail?.scorers.length) out[day] = f
+  }
+  return out
 }
 
 export function rushView(data: ClubData): ClubArchiveView {
@@ -112,7 +108,8 @@ export function rushView(data: ClubData): ClubArchiveView {
       : null,
     // the pack's recorded home ground, else the ground the club's sourced world file names (two publishers, rule 100)
     ground: ground ? String(ground.name) : clubWorld(data.identity.id)?.ground?.name ?? null,
-    anchors: withRecordedDetail(data, withRecordedMatch(data, lifeAnchors(data)), spellingsOf(data.identity.name, data.identity.id), data.identity.id),
+    anchors: withRecordedMatch(data, lifeAnchors(data)),
+    recorded: recordedDetails(data, spellingsOf(data.identity.name, data.identity.id), data.identity.id),
   }
 }
 

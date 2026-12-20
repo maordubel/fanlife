@@ -18,6 +18,7 @@ import {missionById} from '@/lib/life/hood/story/director'
 import {STORY_WORDS} from '@/lib/life/hood/story/words'
 import {castName, packNamesOf} from '@/lib/life/hood/cast'
 import {readMatch} from '@/lib/life/universal/match'
+import {lifeAnchors} from '@/lib/clubs/life/pack'
 import type {ClubData} from '@/lib/clubs/contract'
 import type {ArchiveRef} from '@/lib/life/universal/types'
 import he from '@/lib/life/hood/i18n/he.json'
@@ -70,13 +71,14 @@ describe('Panathinaikos: the shared chapters’ nights are its own archive', () 
     for (const x of lived) expect(Math.abs(Number(x.on.slice(0, 4)) - born - x.age), x.id).toBeLessThanOrEqual(2)
   })
 
-  it('every night is a recorded match of that day: the same score, the same side, and the archive’s scorers or none', () => {
+  it('every night is a recorded row; a scoreline is a recorded match of that day: the same score, the same side, and the archive’s scorers or none', () => {
     const names = rushView(data).ownNames
     let scored = 0
     for (const [id, n] of Object.entries(nights)) {
       expect(n.on, id).toMatch(/^\d{4}-\d{2}-\d{2}$/)
       const m = readMatch(n.title, names)
-      expect(m, `${id} ${n.title}`).toBeTruthy()
+      // a night that is not a scoreline (a trophy, a record) is one of the club's own approved rows, printed as recorded
+      if (!m) { expect(lifeAnchors(data).some(a => a.factId === n.factId && a.title === n.title), `${id} ${n.title}`).toBe(true); expect(n.match ?? null, id).toBeNull(); continue }
       expect(n.title, id).toMatch(/Panathinaikos/)
       const rows = rowsOn(n.on!).map(r => ({r, f: readMatch(r.name!, names)})).filter(x => x.f && x.f.homeGoals === m!.homeGoals && x.f.awayGoals === m!.awayGoals && x.f.us === m!.us)
       expect(rows.length, `${id} ${n.on} ${n.title}: no archive row`).toBeGreaterThan(0)
