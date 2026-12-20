@@ -268,13 +268,13 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
       <div className={css.cardText}>
         <span className={css.flag} data-job={spot.job}>{spot.job ? w('hood.map.job') : spot.kind === 'city' ? w('city.map.landmark') : w('hood.map.landmark')}</span>
         <h2>{hidden(spot) ? clue(spot.id) : spot.id === 'ground' && C ? w(`city.ground.${C.ground.id}`) : w(spot.key)}</h2>
-        <p>{address?.street && <b dir="auto">{address.street} · </b>}{hidden(spot) ? 'Visit to reveal' : w(spot.descKey)}</p>
+        <p>{address?.street && <b dir="auto">{address.street} · </b>}{hidden(spot) ? w('hood.map.reveal') : w(spot.descKey)}</p>
         {travel && spot.place && <div style={{display:'flex',gap:4,flexWrap:'wrap'}}>
-          <select aria-label="Travel mode" style={{minHeight:44,color:'var(--life-map-ink)',background:'var(--life-map-paper)'}} value={travel.mode} onChange={e=>travel.change(e.target.value as Ride)}>
+          <select aria-label={w('hood.map.mode')} style={{minHeight:44,color:'var(--life-map-ink)',background:'var(--life-map-paper)'}} value={travel.mode} onChange={e=>travel.change(e.target.value as Ride)}>
             {rides(year).map(m=><option key={m} value={m}>{w(`hood.ride.${m}`)}</option>)}
           </select>
-          {price !== null && <button type="button" className={css.btn} disabled={price>travel.cash} onClick={()=>travel.taxi(spot.place!)}>Taxi · {price} / {travel.cash}</button>}
-          {dist>=45 && hidden(spot) && <button type="button" className={css.btn} onClick={()=>travel.race(spot.place!)}>Beat {deadline(dist)}s · Optional</button>}
+          {price !== null && <button type="button" className={css.btn} disabled={price>travel.cash} onClick={()=>travel.taxi(spot.place!)}>{w('hood.map.taxi', {price: String(price), cash: String(travel.cash)})}</button>}
+          {dist>=45 && hidden(spot) && <button type="button" className={css.btn} onClick={()=>travel.race(spot.place!)}>{w('hood.map.race', {n: String(deadline(dist))})}</button>}
         </div>}
         {!hidden(spot) && spot.id === 'ground' && C && C.ground.stands.length > 0 && <p>{w('city.map.stands')}: {C.ground.stands.filter(st => !st.years || ((st.years.from ?? -1e9) <= A.year && (st.years.to ?? 1e9) >= A.year)).map(st => w(`city.stand.${st.id}`)).join(', ')}</p>}
         {spot.kind === 'city' && beat?.landmark && spot.id === `city:${beat.landmark}` && <p><b>{w('city.map.beat')}</b> · {w(beat.line)}</p>}
@@ -336,7 +336,7 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
             if(q.x<0||q.y<0||q.x>mapW||q.y>dim.h) return null
             return <g key={'bus'+i} transform={`translate(${q.x} ${q.y})`} pointerEvents="none">
               <rect x={-15} y={-9} width={30} height={18} rx={4} fill="var(--life-map-sign)" />
-              <text textAnchor="middle" y={4} fontWeight={800} fontSize={10} fill="var(--life-map-paper)">BUS</text>
+              <text textAnchor="middle" y={4} fontWeight={800} fontSize={10} fill="var(--life-map-paper)">{w('hood.map.pin.bus')}</text>
               {near && stop.name && <text y={-13} textAnchor="middle" fill="var(--life-map-ink)" stroke="var(--life-map-paper)" strokeWidth={3} paintOrder="stroke" fontSize={11}>{stop.name}</text>}
             </g>
           })}
@@ -346,7 +346,7 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
             {near && stands.map(st => { const q = toScreen(st.x, st.z, 8); return <text key={st.id} x={q.x} y={q.y} textAnchor="middle" className={css.cLabel} data-kind="stand">{w(`city.stand.${st.id}`)}</text> })}
           </g>}
           <g transform={`translate(${me.x} ${me.y})`} aria-hidden="true" className={css.me}>
-            {district && <g><rect x={-23} y={-44} width={46} height={20} rx={6} fill="var(--life-map-ink)" /><text x={0} y={-30} textAnchor="middle" fontSize={12} fontWeight={800} fill="var(--life-map-paper)">YOU</text></g>}
+            {district && <g><rect x={-23} y={-44} width={46} height={20} rx={6} fill="var(--life-map-ink)" /><text x={0} y={-30} textAnchor="middle" fontSize={12} fontWeight={800} fill="var(--life-map-paper)">{w('hood.map.pin.you')}</text></g>}
             {!reduced && <circle r={24} className={css.mePulse} style={{stroke: mark}} />}
             <ellipse rx={13} ry={6} cy={3} className={css.meShadow} />
             <circle r={12} className={css.meDisc} style={{stroke: mark}} />
