@@ -27,8 +27,6 @@ export function heartOf(state: StoryState): number {
 
 /** a line that remembers: said as he takes `mission`, when what it remembers is true */
 export const CALLBACKS: readonly {mission: string; when: (s: StoryState) => boolean; key: string}[] = [
-  // the Hapoel canon stations: the last station's route, said back as he takes the next (canon.ts)
-  ...CANON_CALLBACKS,
   {mission: 'the-way-in', when: s => s.flags['story:shirt'] === 'dads-old', key: 'feel.cb.dads-shirt'},
   {mission: 'the-way-in', when: s => s.flags['story:radio'] === 'next-door', key: 'feel.cb.radio-next-door'},
   // Pilot A remembered: how the first day went (inside, late, outside the wall; lost in the crowd) comes back later
@@ -45,6 +43,9 @@ export const CALLBACKS: readonly {mission: string; when: (s: StoryState) => bool
   {mission: 'the-box', when: s => s.flags['story:square'] === 'empty', key: 'feel.cb.square-empty'},
   {mission: 'the-box', when: s => s.flags['story:square'] === 'full', key: 'feel.cb.square-full'},
   {mission: 'the-box', when: s => !!s.flags['story:owes-kiosk'], key: 'feel.cb.owes'},
+  // the Hapoel canon stations: the last station's route, said back as he takes the next (canon.ts); after Pilot C's
+  // lines, so the Double says the gate he stood at that season first
+  ...CANON_CALLBACKS,
 ]
 /** the first chapter of a later stage remembers childhood */
 const STAGE_CALLBACK: Partial<Record<StageId, {when: (s: StoryState) => boolean; key: string}[]>> = {

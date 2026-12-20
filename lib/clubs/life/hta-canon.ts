@@ -50,7 +50,8 @@ export type CanonCard = {
   status: 'implemented' | 'conversation' | 'pilot'
   fixtures: CanonFixture[]
   season?: CanonSeason
-  /** the routes the canon allows this chapter, and no other (no television where the canon has none) */
+  /** every route this chapter is played by, including the missed night (late, outside the wall) where its station can be
+   *  missed (canon.ts → CANON_MISSABLE); a channel the canon does not have is never listed (no television where it has none) */
   routes: CanonRoute[]
   gates: CanonGate[]
   /** the human question of the day */
@@ -112,7 +113,7 @@ export const HTA_CANON: readonly CanonCard[] = [
   {chapter: '3B', title: 'The cup is red', direction: 'Money, the 18:30 bus, Efi vs Ofir vs TV with Dad; the final is at Yad Eliyahu; the second-half arrival has its own entry.',
     canon: 'chapter1993cup (anchor 1993-cup)', plays: {missions: ['hta-cup-stall'], talks: []}, status: 'implemented',
     fixtures: [f('m_f1c422a41595', '1993-04-19', 'basketball', 'State Cup final', 'Hapoel Tel Aviv', 71, 65, 'Hapoel Givatayim', 'Yad Eliyahu')],
-    routes: ['inside', 'late', 'tv'], gates: [], question: 'Who shuts the stall, and who gets to the hall in time?', callback: 'the 1999 cup final remembers the bus, the second half or Dad’s set (canon.ts)'},
+    routes: ['inside', 'late', 'outside', 'tv'], gates: [], question: 'Who shuts the stall, and who gets to the hall in time?', callback: 'the 1999 cup final remembers the bus, the second half or Dad’s set (canon.ts)'},
   {chapter: '4B', title: 'The house breaks', direction: 'Each game of the series its own viewpoint; the deciding game’s journey has stakes.',
     canon: 'chapter1993galil (anchor 1993-galil)', plays: {missions: [], talks: ['g1-open', 'g2-open', 'g3-hall', 'g4-open', 'after-open']}, status: 'conversation',
     fixtures: [
@@ -147,16 +148,16 @@ export const HTA_CANON: readonly CanonCard[] = [
   {chapter: '10B', title: 'Sixteen years', direction: 'The ride choice and the final bring back Dad’s gesture; arriving at the penalties and listening elsewhere get distinct closure.',
     canon: 'chapter1999cup (anchor 1999-cup)', plays: {missions: ['hta-sixteen-years'], talks: []}, status: 'implemented',
     fixtures: [f('m_1497e5549422', '1999-05-19', 'football', 'State Cup final', 'Beitar Jerusalem', 1, 1, 'Hapoel Tel Aviv', 'Ramat Gan Stadium')],
-    routes: ['inside', 'late', 'radio', 'told'], gates: ['7', '5'], question: 'Sixteen years since the last cup: who does he ride with?', callback: 'Four Days asks how he got here (canon.ts)',
+    routes: ['inside', 'late', 'outside', 'radio', 'told'], gates: ['7', '5'], question: 'Sixteen years since the last cup: who does he ride with?', callback: 'Four Days asks how he got here (canon.ts)',
     conflict: 'the shoot-out: lib/life/content/chapter1999cup.ts plays “the penalties” and “the victory”; the archive row (m_1497e5549422, source ויקיפועל) records 1–1 and no shoot-out score. The card says 1–1 and no more until an IFA record of the shoot-out is filed.'},
   {chapter: '11B-a', title: 'Four days', direction: 'Why the existing result is enough; how and with whom you arrive matters more than the score.',
     canon: 'chapter2000double part I (anchor 2000-title)', plays: {missions: ['hta-four-days'], talks: []}, status: 'implemented',
     fixtures: [f('m_e550af63bd72', '2000-05-13', 'football', 'Premier League, round 33 (the title decided)', 'Bnei Yehuda', 1, 1, 'Hapoel Tel Aviv', 'Hatikva quarter', [], 'final table: Hapoel Tel Aviv 85')],
-    routes: ['inside'], gates: ['7', '5'], question: 'A draw is enough. Who is he standing beside when it is?', callback: 'the Double, four days later (canon.ts)'},
+    routes: ['inside', 'late', 'outside'], gates: ['7', '5'], question: 'A draw is enough. Who is he standing beside when it is?', callback: 'the Double, four days later (canon.ts)'},
   {chapter: '11B-b', title: 'The Double', direction: 'Two-of-seven opportunity logic and decades of relationship effects; who is beside you on the way out, without a stat dump.',
     canon: 'chapter2000double part II (anchor 2000-cup)', plays: {missions: ['hta-the-double'], talks: []}, status: 'implemented',
     fixtures: [f('m_84f165f681f3', '2000-05-17', 'football', 'State Cup final', 'Beitar Jerusalem', 2, 2, 'Hapoel Tel Aviv', 'Ramat Gan Stadium', [{name: 'Dean Računica', minute: 85}, {name: 'Salim Toama', minute: 115}], '4–2 on penalties; 40,000')],
-    routes: ['inside', 'late'], gates: ['7', '5'], question: 'The Double. Who walks out beside him?', callback: 'his gates since 1999 are said back on the way out (canon.ts → gateHistory)'},
+    routes: ['inside', 'late', 'outside'], gates: ['7', '5'], question: 'The Double. Who walks out beside him?', callback: 'his gates since 1999 are said back on the way out (canon.ts → gateHistory)'},
 ]
 
 /** the cards a chapter's mission plays */

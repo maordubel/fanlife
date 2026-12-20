@@ -92,4 +92,4 @@ LIFE הוא משחק על חיים שיש בהם כדורגל וכדורסל. א
 
 **הכרעת עריכה:** כשיש התנגשות בין עוד קאט־סין לבין פעולה שנותנת לשחקן לשנות את נקודת המבט, בוחרים בפעולה. כשיש התנגשות בין עוד פעולה לבין רגע אנושי שצריך שנייה של שקט, משאירים את השקט.
 
-**מסמכי המשך:** [ספר התסריט המקורי: THE WORKER](https://chatgpt.com/library?file_id=libfile_97ae639b0dbc81919ba3a9e6fb6115f5&account_id=personal) · [מפרט הביצוע באנגלית: Playable Screenplay & Matchday](https://chatgpt.com/library?file_id=libfile_04484bf6f7a48191b3a361cac49cb7aa&account_id=personal). הראשון הוא מקור עלילתי; השני מתרגם את העקרונות להוראות מימוש ובדיקות. מסמך זה אינו שינוי בקוד או בשלב ההפצה.
+**מסמכי המשך:** ספר התסריט המקורי: THE WORKER (המקור העלילתי ב־`lib/life/content` וב־[LIFE-SCREENPLAY-BIBLE](../LIFE-SCREENPLAY-BIBLE-2026-09-27.md)) · [מפרט הביצוע באנגלית: Playable Screenplay & Matchday](LIFE_PLAYABLE_SCREENPLAY_AND_MATCHDAY_SPEC.md). הראשון הוא מקור עלילתי; השני מתרגם את העקרונות להוראות מימוש ובדיקות. מסמך זה אינו שינוי בקוד או בשלב ההפצה.

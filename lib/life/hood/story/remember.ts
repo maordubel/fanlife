@@ -14,7 +14,7 @@ import {SEASON_AFTER, SEASON_MEMORIES} from './script/season'
 import {CARD_AFTER} from './script/cards'
 import {FUN_MEMORIES} from './script/fun'
 import {flagsAsLived} from './script/act-owner'
-import {CANON_AFTER, CANON_MEMORIES} from './canon'
+import {CANON_AFTER} from './canon'
 
 type S = Pick<StoryState, 'flags' | 'keeps'>
 const is = (f: string, v: string | number | boolean = true) => (s: S) => s.flags[f] === v
@@ -104,8 +104,6 @@ const GOLD_LATE: readonly {key: string; when: (s: S) => boolean; to: string}[] =
 
 /** a line that is said differently because of what he did: the first that holds wins */
 export const MEMORIES: readonly {key: string; when: (s: S) => boolean; to: string}[] = [
-  // the Hapoel canon stations: the aftermath that knows the route (late and outside first), canon.ts
-  ...CANON_MEMORIES,
   ...GOLD_MEMORIES,
   // the same thing, met a second time (the entry round, 7.12.2026): the scarf and the shirt are already his, so the chapter knows it
   {key: 'story.m.f02-colour.offer', when: s => s.keeps.includes('scarf'), to: 'story.mem.f02-colour.offer.scarf'},
@@ -231,7 +229,7 @@ export const AFTER: readonly {mission: string; when: (s: S) => boolean; key: str
   ...(['your-gate', 'their-way'] as const).map(v => ({mission: 'the-way-home', when: is('story:tickets', v), key: `story.mem.tickets.${v}`})),
   // Season One: the next episode's hook (script/season.ts)
   ...SEASON_AFTER,
-  // the Double says back his gates since 1999 (canon.ts)
+  // the Hapoel canon stations: how he lived the night (late, outside, his gates, his way), beside the aftermath (canon.ts)
   ...CANON_AFTER,
   ...GOLD_AFTER,
 ]

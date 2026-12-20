@@ -7,12 +7,14 @@ import {readFileSync, readdirSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
 import {HTA_CANON, HTA_NAMES, canonCardOf, fixtureLine} from '@/lib/clubs/life/hta-canon'
 import {TRACK_RECORDS, trackNights} from '@/lib/clubs/life/tracks'
-import {CANON_AFTER, CANON_CALLBACKS, CANON_MEMORIES, CANON_MISSABLE, CANON_ROUTES, CANON_WORDS, gateHistory, gateLine} from '@/lib/life/hood/story/canon'
+import {CANON_AFTER, CANON_CALLBACKS, CANON_MISSABLE, CANON_ROUTES, CANON_WORDS, gateHistory, gateLine} from '@/lib/life/hood/story/canon'
 import {TRACKS, stationId} from '@/lib/life/hood/story/tracks'
 import {STORY_WORDS} from '@/lib/life/hood/story/words'
-import {missionById} from '@/lib/life/hood/story/director'
+import {missionById, newLife} from '@/lib/life/hood/story/director'
 import {failOf} from '@/lib/life/hood/story/miss'
 import {wayAct} from '@/lib/life/hood/story/way-acts'
+import {afterLines} from '@/lib/life/hood/story/remember'
+import {acceptVoice} from '@/lib/life/hood/story/feel/voice'
 
 type Row = {matchId: string; playedOn: {value: string}; sport: string; home: string; away: string; score: {home: number; away: number}; venue?: string | null; scorers?: {nameHe: string; minute: number | null; playerId?: string}[]}
 const MM = JSON.parse(readFileSync('content/generated/match-master.json', 'utf8')) as {matches: Row[]}
@@ -124,10 +126,25 @@ describe('missed and late nights are scenes, and old choices come back', () => {
       for (const k of [`story.canon.${m}.after.late`, `story.canon.${m}.after.outside`, `story.miss.${m}`, `story.miss.${m}.hint`]) expect(STORY_WORDS[k], k).toBeTruthy()
     }
   })
-  it('the aftermath follows the witness first, then the way', () => {
-    const pick = (flags: Record<string, unknown>, m: string) => CANON_MEMORIES.find(x => x.key === `story.m.${m}.aftermath` && x.when({flags, keeps: []} as never))?.to
+  it('the after-line follows the witness first, then the gates, then the way, beside the aftermath (never instead of it)', () => {
+    const pick = (flags: Record<string, unknown>, m: string) => afterLines({flags, keeps: []} as never, m).find(k => k.startsWith('story.canon.'))
     expect(pick({'story:witness:hta-the-double': 'late', 'track:hta-the-double:way': 'gate-7'}, 'hta-the-double')).toBe('story.canon.hta-the-double.after.late')
     expect(pick({'track:hta-the-double:way': 'gate-5'}, 'hta-the-double')).toBe('story.canon.hta-the-double.after.gate-5')
+    expect(pick({'track:hta-four-days:way': 'the-steps', 'track:hta-the-double:way': 'gate-5'}, 'hta-the-double')).toBe('story.canon.gates.five')
+    expect(pick({'story:witness:hta-cup-stall': 'heard-outside', 'track:hta-cup-stall:way': 'close-it'}, 'hta-cup-stall')).toBe('story.canon.hta-cup-stall.after.outside')
+    // the station's own aftermath line is untouched: no canon swap of it exists
+    for (const m of Object.keys(CANON_ROUTES)) expect(CANON_AFTER.filter(a => a.mission === m).every(a => a.key.startsWith('story.canon.')), m).toBe(true)
+  })
+  it('the Double remembers the gate of 1996–97 first (Pilot C), then the canon’s chain', () => {
+    const at = (flags: Record<string, unknown>) => acceptVoice({...newLife(), flags} as never, missionById('hta-the-double')!, new Set())
+    expect(at({'track:hta:two-ends': true, 'track:hta-two-gates:way': 'dads-gate', 'track:hta-four-days:way': 'crowd'})).toBe('feel.cb.gate-dad')
+    expect(at({'track:hta:two-ends': true, 'track:hta-two-gates:way': 'friends-gate', 'track:hta-four-days:way': 'the-steps'})).toBe('feel.cb.gate-friends')
+    // once that is said, the four days come back
+    const said = new Set(['feel.cb.gate-dad'])
+    expect(acceptVoice({...newLife(), flags: {'track:hta:two-ends': true, 'track:hta-two-gates:way': 'dads-gate', 'track:hta-four-days:way': 'crowd'}} as never, missionById('hta-the-double')!, said)).toBe('story.canon.cb.his-hand')
+  })
+  it('a card plays the missed night: its routes hold late and outside where its station can be missed', () => {
+    for (const m of CANON_MISSABLE) { const c = canonCardOf(m)!; expect(c.routes, m).toContain('late'); expect(c.routes, m).toContain('outside') }
   })
   it('the Double remembers the gates: always 7, always 5, or both', () => {
     expect(gateLine({'track:hta-the-double:way': 'gate-7'})).toBeNull()
@@ -136,7 +153,7 @@ describe('missed and late nights are scenes, and old choices come back', () => {
     // a switch, even once, is both doors
     expect(gateLine({'track:hta-two-gates:way': 'dads-gate', 'track:hta-four-days:way': 'the-steps', 'track:hta-the-double:way': 'gate-7'})).toBe('story.canon.gates.both')
     expect(gateHistory({'track:hta-two-gates:way': 'friends-gate', 'track:hta-sixteen-years:way': 'dads-car'})).toEqual(['5', '7'])
-    expect(CANON_AFTER.every(a => a.mission === 'hta-the-double')).toBe(true)
+    expect(CANON_AFTER.filter(a => a.key.startsWith('story.canon.gates.')).every(a => a.mission === 'hta-the-double')).toBe(true)
   })
   it('every flag the callbacks and memories read is written by a way', () => {
     const written = new Set(HTA.stations.flatMap(s => s.ways.map(w => `${stationId(HTA, s)}:${w.id}`)))
@@ -149,7 +166,7 @@ describe('words in three languages', () => {
   const keys = [
     ...Object.keys(CANON_WORDS),
     ...Object.keys(CANON_ROUTES).flatMap(m => [`story.m.${m}.title`, `story.m.${m}.offer`, `story.m.${m}.aftermath`, `story.m.${m}.c`, ...Object.keys(CANON_ROUTES[m]!).map(w => `story.m.${m}.a.${w}`)]),
-    ...CANON_MEMORIES.map(x => x.to), ...CANON_AFTER.map(x => x.key), ...CANON_CALLBACKS.map(x => x.key),
+    ...CANON_AFTER.map(x => x.key), ...CANON_CALLBACKS.map(x => x.key),
   ]
   it('every key has English, Hebrew and Greek', () => {
     for (const k of new Set(keys)) {

@@ -1,22 +1,5 @@
 # LIFE — THE MASTER SCRIPT · Atalanta · part 2
 
-#### Gino · `gig-crates-kiosk-a3-hall` · age 6–7 (1984)
-
-*With Gino · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
-
-*Direction: wide on Kiosk corner at 10:20 (morning), medium on Gino for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
-
-- **Branch 1** — when: has `gig:crates-kiosk`
-  > *You've done that today already. There's more tomorrow.*
-
-- **Branch 2** — when: has `work:paid:a3-hall`
-  > *Someone's already doing it today. Come back next time.*
-
-- **Branch 3** — when: always
-  > *Gino points with his chin at eight crates by the wall. “Over there. One at a time, not two.”*
-  - **Job: “Got anything to sort? To carry?” — up to 1 coin · about 50 min** `do` → Gino: trust +1 · mini-game “The first shift”
-  - **Not now.** `later`
-
 #### Gino · `gig-errands-rafi-a3-hall` · age 6–7 (1984)
 
 *With Gino · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
@@ -12510,7 +12493,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.canon.cb.his-hand`: “Four days ago he held on past the whistle. He hasn’t really let go.”
 - `story.canon.cb.note`: “Efi still has your signed note. Folded in four, in her coat.”
 - `story.canon.cb.ofir`: “Ofir still asks what your face looked like that night.”
-- `story.canon.cb.radio`: “The last cup came to you through a radio. This one you’ll see.”
+- `story.canon.cb.radio`: “Last final, a small radio far away. This one you’ll see.”
 - `story.canon.cb.second-half`: “Last cup you came in at the second half. Not this time.”
 - `story.canon.cb.steps`: “Four days ago you waved from the steps. He saw.”
 - `story.canon.cb.walked-ahead`: “Last final you walked in ahead of him. He remembers.”

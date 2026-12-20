@@ -35,15 +35,6 @@ type S = Pick<StoryState, 'flags' | 'keeps'>
 const way = (mission: string) => (s: S): unknown => s.flags[`track:${mission}:way`]
 const witness = (mission: string) => (s: S): unknown => s.flags[`story:witness:${mission}`]
 
-/** the aftermath that knows how he lived it: late or outside first (a scene, never a fail), then the way he took */
-export const CANON_MEMORIES: readonly {key: string; when: (s: S) => boolean; to: string}[] = [
-  ...CANON_MISSABLE.flatMap(m => [
-    {key: `story.m.${m}.aftermath`, when: (s: S) => witness(m)(s) === 'late', to: `story.canon.${m}.after.late`},
-    {key: `story.m.${m}.aftermath`, when: (s: S) => witness(m)(s) === 'heard-outside', to: `story.canon.${m}.after.outside`},
-  ]),
-  ...Object.entries(CANON_ROUTES).flatMap(([m, ways]) => Object.keys(ways).map(w => ({key: `story.m.${m}.aftermath`, when: (s: S) => way(m)(s) === w, to: `story.canon.${m}.after.${w}`}))),
-]
-
 /** the gates he went in by, in the order he lived them (the canon's 1999, the two ends of 1996–97, 2000, the Double) */
 const GATE_OF: readonly [string, Readonly<Record<string, '7' | '5'>>][] = [
   ['hta-two-gates', {'dads-gate': '7', 'friends-gate': '5'}],
@@ -62,9 +53,19 @@ export function gateLine(flags: Readonly<Record<string, unknown>>): string | nul
   if (g.length < 2) return null
   return g.every(x => x === '7') ? 'story.canon.gates.seven' : g.every(x => x === '5') ? 'story.canon.gates.five' : 'story.canon.gates.both'
 }
-/** said on the aftermath card because of older choices (merged into remember.ts → AFTER) */
-export const CANON_AFTER: readonly {mission: string; when: (s: S) => boolean; key: string}[] = (['seven', 'five', 'both'] as const)
-  .map(k => ({mission: 'hta-the-double', when: (s: S) => gateLine(s.flags) === `story.canon.gates.${k}`, key: `story.canon.gates.${k}`}))
+/**
+ * said on the aftermath card, beside the station's own aftermath (which stays whole: rule life-pace-chain §3), as its one
+ * memory line (merged into remember.ts → AFTER; the first that holds is said): late or outside first (a scene, never a
+ * fail), then, on the Double, his gates since 1996–97, then the way he took this time
+ */
+export const CANON_AFTER: readonly {mission: string; when: (s: S) => boolean; key: string}[] = Object.keys(CANON_ROUTES).flatMap(m => [
+  ...(CANON_MISSABLE.includes(m) ? [
+    {mission: m, when: (s: S) => witness(m)(s) === 'late', key: `story.canon.${m}.after.late`},
+    {mission: m, when: (s: S) => witness(m)(s) === 'heard-outside', key: `story.canon.${m}.after.outside`},
+  ] : []),
+  ...(m === 'hta-the-double' ? (['seven', 'five', 'both'] as const).map(k => ({mission: m, when: (s: S) => gateLine(s.flags) === `story.canon.gates.${k}`, key: `story.canon.gates.${k}`})) : []),
+  ...Object.keys(CANON_ROUTES[m]!).map(w => ({mission: m, when: (s: S) => way(m)(s) === w, key: `story.canon.${m}.after.${w}`})),
+])
 
 /** the inner voice on accepting a station: the last station's route, said back (merged into feel/voice.ts → CALLBACKS) */
 const cb = (mission: string, from: string, w: string, key: string) => ({mission, when: (s: StoryState) => s.flags[`track:${from}:way`] === w, key: `story.canon.cb.${key}`})
@@ -76,6 +77,11 @@ export const CANON_CALLBACKS: readonly {mission: string; when: (s: StoryState) =
   cb('hta-the-double', 'hta-four-days', 'crowd', 'his-hand'), cb('hta-the-double', 'hta-four-days', 'the-steps', 'steps'),
 ]
 
+/**
+ * GOLD EXTRA (rule life-pace-chain §5): every line below is new in this round, written for the owner's review; none
+ * rewords a line of his screenplay or of the stations before it. The after-lines are said beside the station's own
+ * aftermath, never instead of it.
+ */
 export const CANON_WORDS: Readonly<Record<string, string>> = {
   // There Is Another Home: three ways in, and the one that stays outside
   'story.canon.hta-another-home.after.the-note': 'The usher reads the note and waves you in. The parquet is louder than rain.',
@@ -114,7 +120,7 @@ export const CANON_WORDS: Readonly<Record<string, string>> = {
   'story.canon.cb.bus': 'Last cup, you were on the 18:30 with a banner on your knees.',
   'story.canon.cb.second-half': 'Last cup you came in at the second half. Not this time.',
   'story.canon.cb.dads-set': 'Dad watched basketball once, for you. He hasn’t mentioned it. He hasn’t forgotten.',
-  'story.canon.cb.radio': 'The last cup came to you through a radio. This one you’ll see.',
+  'story.canon.cb.radio': 'Last final, a small radio far away. This one you’ll see.',
   'story.canon.cb.walked-ahead': 'Last final you walked in ahead of him. He remembers.',
   'story.canon.cb.ofir': 'Ofir still asks what your face looked like that night.',
   'story.canon.cb.his-hand': 'Four days ago he held on past the whistle. He hasn’t really let go.',
