@@ -230,6 +230,20 @@ export function standSpot(level: Level, x: number, z: number): {x: number; z: nu
   return nearestOpen(level, q.x, q.z, 20) ?? q
 }
 
+/** the marked return point of a door (owner, 20.12.2026: every door in use bound to its address, its pavement, its side of
+ *  the street and the place he is handed back to on leaving): a step and a half out of the door, set on the pavement */
+export function doorReturn(level: Level, room: {door: {x: number; z: number}; face: {x: number; z: number}}): {x: number; z: number} {
+  // out through the door first; where that step lands on the asphalt (a kiosk's counter right on the kerb), the nearest
+  // pavement to the door itself
+  let best: {x: number; z: number} | null = null, bd = Infinity
+  for (const t of [1.6, 1, 0.5, 0]) {
+    const q = standSpot(level, room.door.x + room.face.x * t, room.door.z + room.face.z * t), dd = Math.hypot(q.x - room.door.x, q.z - room.door.z)
+    if (dd < 2.5) return q
+    if (dd < bd) { bd = dd; best = q }
+  }
+  return best!
+}
+
 /** the way the street he stands on runs (yaw, +v along it), or null off every street */
 export function streetYawAt(level: Level, x: number, z: number): number | null {
   let best: number | null = null, bd = 64
@@ -259,6 +273,8 @@ export function nearestOpen(level: Level, x: number, z: number, reach = 30): {x:
 }
 
 /** move a body by (dx, dz) inside the walkable world: along a wall when the way is shut */
+/** the turns tried along a wall, nearest the step first, either way (a step turned past 70° is no longer the step) */
+const SLIDE = [0.3, -0.3, 0.6, -0.6, 0.9, -0.9, 1.2, -1.2]
 function moveIn(level: Level, b: {x: number; z: number; vx?: number; vz?: number}, dx: number, dz: number) {
   const nx = clamp(b.x + dx, level.bounds.x0, level.bounds.x1), nz = clamp(b.z + dz, level.bounds.z0, level.bounds.z1)
   if (openGround(level, nx, nz)) { b.x = nx; b.z = nz; return }
@@ -284,8 +300,16 @@ function moveIn(level: Level, b: {x: number; z: number; vx?: number; vz?: number
       return
     }
   }
-  if (openGround(level, nx, b.z)) { b.x = nx; if (b.vz !== undefined) b.vz = 0; return }
-  if (openGround(level, b.x, nz)) { b.z = nz; if (b.vx !== undefined) b.vx = 0; return }
+  // along the wall: the part of the step that runs with an upright face first, then (an angled facade, a corner cut on
+  // the slant, as most of a real city's walls are) the step turned a little either way and shortened by that angle, so he
+  // slides along the wall he walks into instead of stopping dead against it (route walk, 20.12.2026)
+  if (Math.abs(dx) > 1e-6 && Math.abs(dx) >= Math.abs(dz) * 0.2 && openGround(level, nx, b.z)) { b.x = nx; if (b.vz !== undefined) b.vz = 0; return }
+  if (Math.abs(dz) > 1e-6 && Math.abs(dz) >= Math.abs(dx) * 0.2 && openGround(level, b.x, nz)) { b.z = nz; if (b.vx !== undefined) b.vx = 0; return }
+  for (const a of SLIDE) {
+    const c = Math.cos(a), sn = Math.sin(a), rx = (dx * c - dz * sn) * c, rz = (dx * sn + dz * c) * c
+    const px = clamp(b.x + rx, level.bounds.x0, level.bounds.x1), pz = clamp(b.z + rz, level.bounds.z0, level.bounds.z1)
+    if (openGround(level, px, pz)) { b.x = px; b.z = pz; if (b.vx !== undefined && b.vz !== undefined) { const L = Math.hypot(rx, rz) || 1, v = (b.vx * rx + b.vz * rz) / L; b.vx = rx / L * v; b.vz = rz / L * v } return }
+  }
   if (b.vx !== undefined) b.vx = 0
   if (b.vz !== undefined) b.vz = 0
 }

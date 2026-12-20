@@ -10,7 +10,7 @@ import {standFloor} from '../places/stand'
 import {solidThings} from '../places/venue'
 import {BUS,beside,cumOf} from './bus'
 import {roomOf, streetObject} from './direction'
-import {behindFront, fitWalks, prepareFronts, prepareNature, prepareOpen} from './footprints'
+import {behindFront, fitWalks, kerbside, onRoad, prepareFronts, prepareNature, prepareOpen} from './footprints'
 import {nearestOpen, openGround, standSpot} from '@/lib/life/rush/sim'
 import {streetSeats} from './streetSeats'
 import {cutStreets, settleRoom, streetBands, type Settled} from './settle'
@@ -65,12 +65,29 @@ const lengthOf = (p: V[]) => p.reduce((s, q, i) => i ? s + Math.hypot(q.x - p[i 
 
 export type CityRooms = {lots: Rect[]}
 
+/** the name of the named street nearest a point (a door's address) */
+function nearestStreet(d: District, p: V): string | null {
+  let best: string | null = null, bd = Infinity
+  for (const s of d.streets) { if (!s.name) continue
+    for (let i = 0; i + 1 < s.p.length; i++) { const a = s.p[i]!, b = s.p[i + 1]!, dx = b.x - a.x, dz = b.z - a.z, L2 = dx * dx + dz * dz || 1, t = Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.z - a.z) * dz) / L2))
+      const q = Math.hypot(a.x + dx * t - p.x, a.z + dz * t - p.z); if (q < bd) { bd = q; best = s.name } } }
+  return best
+}
+
 /** the hood level, on the real district */
 export function cityLevel(base: Level, raw: District, seed: number): Level {
   const hood = base.hood; if (!hood) return base
   const d = fitWalks(centred(raw))
   const pilot = d.club==='hapoel-tel-aviv' || d.club==='panathinaikos'
   const R = (id: RoomId): DRoom | undefined => d.rooms.find(r => r.id === id)
+  // a door the source data put on the carriageway (Tel Aviv's meeting corner sat in the middle of the Geula junction: report
+  // 20261219074344-768879, "located in the middle of the road, not a good spot") is set on the nearest kerb before any
+  // plan, marker or person is bound to it
+  if (pilot) { const probe = {...d} as District
+    d.rooms = d.rooms.map(r => { if (r.id === 'bus' || r.id === 'ground' || !onRoad(probe, r.door.x, r.door.z, 0)) return r
+      const q = kerbside(probe, r.door.x, r.door.z, 24, 0.8); return q ? {...r, door: q} : r })
+    // every door in use has its address: one the source left without a street takes the named street its door is on
+    d.rooms = d.rooms.map(r => r.street ? r : {...r, street: nearestStreet(d, r.door)}) }
   const doorOf = (id: RoomId): V | null => { const r = R(id); return r ? r.door : null }
 
   /* where each room's plan stands in the made-up street, and where its real place is */
