@@ -152,6 +152,20 @@
 ],
 "id": "lib:ground-2000s-ext-fl1-kr"
 },
+"034172907fa2a211": {
+"caption": "A football player in a blue and yellow jersey stands on a pitch with spectators in the background.",
+"people": 1,
+"faces": true,
+"action": "standing on pitch",
+"place": "pitch",
+"era": "1970s",
+"mood": "calm",
+"avoid": [
+"prison bars",
+"refereeing controversy"
+],
+"id": "beat:commons-job-666f3f76-d181-45d8-8f8f-6df095055842/25876180"
+},
 "036e818d31f99a18": {
 "caption": "An empty stadium stands under a blue sky with scattered clouds during daytime.",
 "people": 0,
@@ -2048,6 +2062,20 @@
 "live action"
 ],
 "id": "beat:job-302cbed5-9ef4-4d42-a7c3-6969a933bdc2/20260514-171857-24b68147-e5a1-492f-8a29-dfd00b9e33-fba033d6196c5016"
+},
+"1cfdc60568c12d69": {
+"caption": "An illustrated match programme cover depicts two opposing players facing off behind a silver trophy cup.",
+"people": 2,
+"faces": true,
+"place": "stadium",
+"era": "2010s",
+"mood": "tension",
+"text": "William HILL SCOTTISH CUP FINAL UNRIVALLED CELTIC v ABERDEEN HAMPDEN PARK SATURDAY 27 MAY 2017 / KICK OFF 3PM",
+"avoid": [
+"post-match celebration",
+"live photography context"
+],
+"id": "beat:job-f80ec064-a22b-4580-b6f0-d9a15bf3632c/images-5-8f9435276eb5fb84"
 },
 "1d7d9eac7b0616f7": {
 "caption": "A circular football club crest featuring a profile illustration of a Native American man in a headdress.",
@@ -4040,6 +4068,16 @@
 ],
 "id": "lib:ppl-photographer-fl2-kr"
 },
+"38ec7a94b797fe1e": {
+"caption": "The crest of Motherwell Football Club rendered in claret and amber featuring a central shield with fir trees, a football, and an industrial factory skyline.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"text": "MOTHERWELL F.C. EST. 1886",
+"avoid": "never for match action scenes, player profiles, or other Scottish clubs",
+"id": "beat:job-f80ec064-a22b-4580-b6f0-d9a15bf3632c/motherwell-fc-69a04b034a615a57"
+},
 "38f9594010c8deda": {
 "caption": "A torn match ticket revealing a stadium crowd inside the cutouts against a grey background.",
 "people": 0,
@@ -4752,6 +4790,18 @@
 ],
 "id": "lib:ins-stopwatch-fl2-kr"
 },
+"4474f8ba755f419b": {
+"caption": "A minimalist graphic icon of a yellow trophy with white outlines sits against a dark background.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"avoid": [
+"live action scenes",
+"photographic documentation"
+],
+"id": "beat:job-f80ec064-a22b-4580-b6f0-d9a15bf3632c/badge-final-trophy-588fb2d8d428baea"
+},
 "449a9aa5da74112a": {
 "caption": "The football club logo of FK Novi Pazar displays a white and blue shield with a football and the foundation year 1928.",
 "people": 0,
@@ -4836,6 +4886,19 @@
 "goalkeeper save"
 ],
 "id": "cut:common/close-ball-under-arm-c-n"
+},
+"461c791bdc465782": {
+"caption": "A solid red graphic displays the centered text Olympiacos App Icon.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"text": "Olympiacos App Icon",
+"avoid": [
+"match action",
+"stadium atmosphere"
+],
+"id": "beat:job-666f3f76-d181-45d8-8f8f-6df095055842/olympiacos-app-icon-512-3b3fdef537482d6d"
 },
 "465ec1912ed8146f": {
 "caption": "A modern coach bus stands at a wet, empty bus station at dusk.",
@@ -5064,6 +5127,19 @@
 "text": "THINK YOU KNOW YOUR CLUB? 9/12 MY TRIVIA RESULT AEK ATHENS",
 "avoid": "quiz score: do not use to report actual match scores",
 "id": "beat:job-0c30b10a-93f4-4e06-ba80-f0d26218d89e/aek-athens-c0e71b834eb1a1cc"
+},
+"49fe9e7f9cea3f96": {
+"caption": "A retro-themed scorecard graphic displays a heavy defeat of 2 to 9 with a spicy label above.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "tension",
+"text": "FAN LIFE SPICY! HOME CLUB 2 - 9 AWAY CLUB VERIFIED MATCH DATE DID YOU KNOW? YOUR VERIFIED ARCHIVE FACT FANLIFE.DUBELTEAM.COM",
+"avoid": [
+"real scoreboard at a stadium",
+"live match action"
+],
+"id": "beat:job-666f3f76-d181-45d8-8f8f-6df095055842/t11-spicy-olympiacos-8fd6c197ad707f26"
 },
 "4a290d089d8a5e44": {
 "caption": "The round maroon crest of Servette FC with a large letter S and the founding year 1890, topped by a star.",
@@ -5685,6 +5761,20 @@
 "avoid": "yellow jersey: never for Tour de France coverage",
 "id": "beat:job-d2ff2140-f5ca-4c39-8130-0b683ef22e6d/aek-home-2005-2006-0575ce1cc799fb98"
 },
+"50f4020e845a7e55": {
+"caption": "Three football players in red and white striped jerseys stand together on the pitch with a crowded stadium behind them.",
+"people": 3,
+"faces": true,
+"action": "standing together on pitch",
+"place": "pitch",
+"era": "1970s",
+"mood": "tension",
+"avoid": [
+"winning trophy",
+"modern premier league"
+],
+"id": "beat:job-666f3f76-d181-45d8-8f8f-6df095055842/olympiacos-fc-1978-79-home-kit-314879-18cd09a39a40b183"
+},
 "5157198561b1d7c0": {
 "caption": "Two silhouetted figures wearing caps and scarves stand near a wall with a street lamp.",
 "people": 2,
@@ -5954,6 +6044,19 @@
 "empty arenas"
 ],
 "id": "beat:job-6aa2c3d5-8cba-413e-bd43-fcaab486e702/other-basketball-arena-court-red-crowd-wide-v2-1670bc0579e25566"
+},
+"55c42b69401537e4": {
+"caption": "The circular crest of Olympiacos features a laurel-wreathed profile, the year 1925, and stars above.",
+"people": 0,
+"faces": true,
+"place": "abstract",
+"mood": "defiance",
+"text": "1925 ΣΥΝΔΕΣΜΟΣ ΦΙΛΑΘΛΩΝ ΠΕΙΡΑΙΩΣ",
+"avoid": [
+"modern stadium",
+"matchday crowd"
+],
+"id": "beat:job-666f3f76-d181-45d8-8f8f-6df095055842/olympiacos-e5a494cbbc36591a"
 },
 "5629897496eb2f05": {
 "caption": "A shirtless man in jeans runs across the pitch with arms raised in front of the crowd.",
@@ -6346,6 +6449,21 @@
 "Nile"
 ],
 "id": "lib:city-cairo-fl1-kr"
+},
+"5acac974a40ea0f8": {
+"caption": "A football player in a green and white hooped kit runs celebrating in the rain before a cheering crowd.",
+"people": 1,
+"faces": true,
+"action": "celebrating goal",
+"place": "pitch",
+"era": "2010s",
+"mood": "joy",
+"text": "CELTIC",
+"avoid": [
+"injury or foul",
+"losing moments"
+],
+"id": "beat:job-f80ec064-a22b-4580-b6f0-d9a15bf3632c/images-5-43b111dd4a1a39bd"
 },
 "5b130db516a45ded": {
 "caption": "A blue-bordered shield containing a red field with a white diagonal stripe and three yellow stars underneath.",
@@ -7727,6 +7845,19 @@
 ],
 "id": "beat:job-302cbed5-9ef4-4d42-a7c3-6969a933bdc2/20260503-123704-6f1e62ec-7c73-4026-8661-63fbdf1e84-31653619070e76f9"
 },
+"709ec2c7125e1d55": {
+"caption": "A solid red circle bordered in black contains the small text Olympiacos Crest on a light background.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"text": "Olympiacos Crest",
+"avoid": [
+"live match",
+"team celebration"
+],
+"id": "beat:job-666f3f76-d181-45d8-8f8f-6df095055842/olympiacos-crest-full-1024-769cd56ced3e44d6"
+},
 "70b57c584e429877": {
 "caption": "An illustrated footballer in a red shirt and white shorts strikes a football.",
 "people": 1,
@@ -7953,6 +8084,19 @@
 ],
 "id": "cut:common/crowd-row-scarves-up-b-kr"
 },
+"738d2de72f361828": {
+"caption": "A circular red and white football club crest displays two red stars at the top.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"text": "ABERDEEN FOOTBALL CLUB AFC 1903",
+"avoid": [
+"live match reporting",
+"player profiles"
+],
+"id": "beat:job-f80ec064-a22b-4580-b6f0-d9a15bf3632c/aberdeen-fc-056838cb3abe13bf"
+},
 "739e59869b26348b": {
 "caption": "Disassembled papercraft doll parts including head, red shirt, arms, legs, trousers, and a small flag.",
 "people": 1,
@@ -8121,6 +8265,21 @@
 "a live stadium atmosphere"
 ],
 "id": "beat:job-75cea319-6c2c-451a-80f6-47fe135e3daa/t10-nerds-celtic-ad35a562f05cfe26"
+},
+"7572997bb2e03704": {
+"caption": "A football team wearing green and white hooped shirts celebrates on a podium with a trophy held aloft.",
+"people": 22,
+"faces": true,
+"action": "celebrating cup victory",
+"place": "stadium",
+"era": "2010s",
+"mood": "joy",
+"text": "WINNERS 2017 William HILL FOOTBALL CLUB",
+"avoid": [
+"defeat or elimination",
+"transfer speculation"
+],
+"id": "beat:job-f80ec064-a22b-4580-b6f0-d9a15bf3632c/3d041f1d93d8d17ba5d532998a64a046-fe415248f2303087"
 },
 "759120219ee089b4": {
 "caption": "An illustrated vintage clipboard holds a handwritten match sheet with tactical arrows and notes alongside a pen.",
@@ -9387,6 +9546,19 @@
 "match action"
 ],
 "id": "beat:common/old-photo-wall-kr"
+},
+"8b92c671e22da8dc": {
+"caption": "A football club emblem depicts a rampant lion inside a wreath between two black scroll banners.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"text": "LIVINGSTON F.C. WEST LOTHIAN",
+"avoid": [
+"in-game action",
+"stadium atmosphere"
+],
+"id": "beat:job-f80ec064-a22b-4580-b6f0-d9a15bf3632c/livingston-fc-9e9f5b468b305366"
 },
 "8bd189fac2e30ba8": {
 "caption": "An artistic background of torn paper with newspaper clippings, red accents, and a green pitch design.",
@@ -11179,6 +11351,22 @@
 ],
 "id": "beat:job-6aa2c3d5-8cba-413e-bd43-fcaab486e702/layer-follow-terrace-bg-kr-909ba3ef737d86dd"
 },
+"a8c39108f9763aa4": {
+"caption": "A vintage-style promotional graphic features a drawing of a football player kicking a ball inside a phone screen mockup next to text reading Your Club. Your History.",
+"people": 1,
+"faces": true,
+"action": "kicking a football",
+"place": "abstract",
+"era": "1970s",
+"mood": "calm",
+"text": "FAN LIFE YOUR CLUB. YOUR HISTORY. DID YOU KNOW? Go beyond the score. Play your club's story. PLAY FREE! FANLIFE.DUBELTEAM.COM",
+"avoid": [
+"actual football match footage",
+"live stadium action",
+"real player photographs"
+],
+"id": "beat:job-666f3f76-d181-45d8-8f8f-6df095055842/rival-olympiacos-89131c5869628788"
+},
 "a8ce9f7d7c1b2f2f": {
 "caption": "A silhouette of a crowd in a stadium stands while one person holds up a red card.",
 "people": 15,
@@ -11478,6 +11666,16 @@
 "a player celebrating"
 ],
 "id": "beat:job-6aa2c3d5-8cba-413e-bd43-fcaab486e702/tikva-away-ball-4e356592805b0907"
+},
+"abf9044452c34aa2": {
+"caption": "The circular black and white crest of St. Mirren Football Club displaying a heraldic shield with checked patterning, roses, and mitres.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"text": "ST. MIRREN FOOTBALL CLUB 1877",
+"avoid": "never for live action scenes, generic club histories, or other teams",
+"id": "beat:job-f80ec064-a22b-4580-b6f0-d9a15bf3632c/st-mirren-fc-c58d682876d10ffa"
 },
 "ac064205996830fc": {
 "caption": "An overhead shot of square stone paving slabs forming a repetitive pattern.",
@@ -13009,6 +13207,19 @@
 "coach running"
 ],
 "id": "lib:ppl-photographer-n"
+},
+"bf37672077a6218a": {
+"caption": "A trivia quiz slide designed in a vintage retro style asks a multiple-choice question for expert supporters.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"text": "FAN LIFE NERDS ONLY! WHICH ARCHIVE DETAIL CAN ONLY A TRUE SUPPORTER REMEMBER? A OPTION ONE B OPTION TWO C OPTION THREE D OPTION FOUR OLYMPIACOS TRIVIA - EXPERT FANLIFE.DUBELTEAM.COM",
+"avoid": [
+"actual quiz show contestants",
+"real television broadcast"
+],
+"id": "beat:job-666f3f76-d181-45d8-8f8f-6df095055842/t10-nerds-olympiacos-7b0afce93c203ed6"
 },
 "bf7c7bad087c1c7d": {
 "caption": "A driver in uniform boards an old fashioned bus outside a stadium with floodlights.",
@@ -16832,6 +17043,19 @@
 "colour footage"
 ],
 "id": "beat:commons-job-9517c5fd-0953-47a3-99a0-20b6cec787f2/78372281"
+},
+"f65ff52aa2224c01": {
+"caption": "A simple black circular outline surrounds the text Olympiacos Mono on a light background.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"text": "Olympiacos Mono",
+"avoid": [
+"full color kit",
+"player interview"
+],
+"id": "beat:job-666f3f76-d181-45d8-8f8f-6df095055842/olympiacos-crest-mono-512-3fd3c28f95f37b87"
 },
 "f6a77fd1d0e2acdd": {
 "caption": "The circular crest of Dundee United Football Club featuring a black rampant lion inside a diamond pattern.",

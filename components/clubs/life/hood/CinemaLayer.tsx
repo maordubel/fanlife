@@ -9,13 +9,15 @@
 import {useCallback, useEffect, useImperativeHandle, useRef, useState, forwardRef} from 'react'
 import css from './cinema.module.css'
 import {voicePlay, voiceStop} from '../voicePipe'
-import {CUT_CUE, cutMs, reelReady, reelSrc, REEL_MANIFEST, REEL_SKIP_AFTER_MS, VOICE_MANIFEST, voiceUrl, type CinemaCut, type ReelManifest, type ReelSlot} from '@/lib/life/hood/cinema'
+import {CUT_CUE, cutMs, GATE, GATE_BEATS, gateWords, reelReady, reelSrc, REEL_MANIFEST, REEL_SKIP_AFTER_MS, VOICE_MANIFEST, voiceUrl, type CinemaCut, type ReelManifest, type ReelSlot} from '@/lib/life/hood/cinema'
 
 export type CinemaHandle = {
   /** queue a cut (null is ignored) */
   push: (c: CinemaCut | null) => void
   /** play a reel if its file exists; `then` runs when it ends, is skipped, or at once when there is no file */
   reel: (slot: ReelSlot | null, then: () => void) => void
+  /** play these cuts in order, then `then` (a beat the host waits on: the gate, the clock); with none, `then` at once */
+  beat: (cuts: readonly CinemaCut[], then: () => void) => void
   /** whether a reel is listed (the host can choose another way when it is not) */
   hasReel: (slot: ReelSlot | null) => boolean
   /** drop everything (a new life, leaving the game) */
@@ -42,7 +44,7 @@ type Props = {
 }
 
 type Shown = {cut: CinemaCut; ms: number}
-const MAIN_KINDS = new Set(['meet', 'chapter', 'act', 'road', 'stage', 'flash', 'take'])
+const MAIN_KINDS = new Set(['meet', 'chapter', 'act', 'road', 'stage', 'flash', 'take', 'gate'])
 
 export const CinemaLayer = forwardRef<CinemaHandle, Props>(function CinemaLayer({w, names, face, cue, soundOn, voicesOn, duck, reduced}, ref) {
   const [main, setMain] = useState<Shown | null>(null), [vo, setVo] = useState<Shown | null>(null), [head, setHead] = useState<Shown | null>(null)
@@ -51,6 +53,8 @@ export const CinemaLayer = forwardRef<CinemaHandle, Props>(function CinemaLayer(
   const voiceMan = useRef<Record<string, number> | null>(null), reelMan = useRef<ReelManifest | null>(null)
   const reelThen = useRef<(() => void) | null>(null)
   const ext = useRef<'webm' | 'm4a'>('m4a')
+  /** what runs when a cut is over (`beat`), and the gate beat's press: pressed once, by him or by the steward */
+  const thenOf = useRef(new Map<string, () => void>()), [pressed, setPressed] = useState<string | null>(null), pressedRef = useRef<string | null>(null)
 
   useEffect(() => {
     try { ext.current = document.createElement('audio').canPlayType('audio/webm; codecs="opus"') ? 'webm' : 'm4a' } catch { /* m4a */ }
@@ -76,14 +80,25 @@ export const CinemaLayer = forwardRef<CinemaHandle, Props>(function CinemaLayer(
     const c = q.current.shift()
     if (!c) { busy.current = false; setMain(null); return }
     busy.current = true
+    // the gate: one verb, the press lands in the frame after it; unpressed, the steward does it at `autoAt` (never a wait)
+    if (c.k === 'gate') {
+      const b = GATE_BEATS[c.phase], ms = reduced ? GATE.reducedMs : GATE.ms
+      let over = false
+      const end = () => { if (over) return; over = true; const f = thenOf.current.get(c.id); thenOf.current.delete(c.id); next(); f?.() }
+      const press = () => { if (pressedRef.current === c.id) return; pressedRef.current = c.id; setPressed(c.id); b.press.forEach(([at, name]) => later(() => cue(name), at)); later(end, GATE.hold) }
+      pressRef.current = press; pressedRef.current = null; setPressed(null); cue(b.bed)
+      setMain({cut: c, ms}); later(press, Math.round(ms * GATE.autoAt)); later(end, ms)
+      return
+    }
     const voiceSec = c.k === 'stage' ? speak(c.voice) : null
     if (c.k === 'act') cue(CUT_CUE[c.family][c.dir])
     if (c.k === 'meet' || c.k === 'flash') cue('flash')
     if (c.k === 'chapter' || c.k === 'road' || c.k === 'take') cue('page')
     const ms = reduced ? Math.max(1800, cutMs(c, voiceSec)) : cutMs(c, voiceSec)
     setMain({cut: c, ms})
-    later(next, ms)
+    later(() => { const f = thenOf.current.get(c.id); thenOf.current.delete(c.id); next(); f?.() }, ms)
   }, [cue, reduced, speak])
+  const pressRef = useRef<(() => void) | null>(null)
 
   const push = useCallback((c: CinemaCut | null) => {
     if (!c) return
@@ -101,6 +116,15 @@ export const CinemaLayer = forwardRef<CinemaHandle, Props>(function CinemaLayer(
     if (!busy.current) next()
   }, [next, speak])
 
+  /** a beat the host waits on: its cuts in order, then `then` (the last cut carries it) */
+  const beat = useCallback((cuts: readonly CinemaCut[], then: () => void) => {
+    const main = cuts.filter(c => MAIN_KINDS.has(c.k))
+    if (!main.length) { then(); return }
+    thenOf.current.set(main[main.length - 1]!.id, then)
+    q.current.push(...main)
+    if (!busy.current) next()
+  }, [next])
+
   const endReel = useCallback(() => { setReel(null); duck(false); const t = reelThen.current; reelThen.current = null; t?.() }, [duck])
   const hasReel = useCallback((slot: ReelSlot | null) => !!reelReady(reelMan.current, slot), [])
   const playReel = useCallback((slot: ReelSlot | null, then: () => void) => {
@@ -116,7 +140,7 @@ export const CinemaLayer = forwardRef<CinemaHandle, Props>(function CinemaLayer(
     later(() => { if (reelThen.current === then) endReel() }, e.ms + 1500)
   }, [duck, endReel, reduced])
 
-  useImperativeHandle(ref, () => ({push, reel: playReel, hasReel, clear: () => { q.current = []; busy.current = false; setMain(null); setVo(null); setHead(null); voiceStop('line'); duck(false) }, hush: () => voiceStop('line')}), [push, playReel, hasReel, duck])
+  useImperativeHandle(ref, () => ({push, beat, reel: playReel, hasReel, clear: () => { q.current = []; thenOf.current.clear(); busy.current = false; setMain(null); setVo(null); setHead(null); voiceStop('line'); duck(false) }, hush: () => voiceStop('line')}), [push, beat, playReel, hasReel, duck])
 
   const style = (ms: number) => ({['--cn-ms' as string]: `${ms}ms`})
   const m = main?.cut
@@ -133,6 +157,15 @@ export const CinemaLayer = forwardRef<CinemaHandle, Props>(function CinemaLayer(
       )}
       {m?.k === 'act' && main && <div className={css.cnAct} data-family={m.family} style={style(main.ms)} data-life="cinema-act"><b>{w(`cinema.family.${m.family}.${m.dir}`)}</b></div>}
       {m?.k === 'take' && main && <p className={css.cnTake} style={style(main.ms)} data-life="cinema-take"><small>{m.kicker ?? w('cinema.take')}</small><b>{w(`story.m.${m.mission}.title`)}</b></p>}
+      {m?.k === 'gate' && main && (() => { const gw = gateWords(m.phase, m.half, m.gate), gv = m.gate ? {gate: m.gate} : undefined, done = pressed === m.id
+        return (
+          <div className={css.cnGate} data-phase={m.phase} data-done={done ? '' : undefined} style={style(main.ms)} data-life="cinema-gate">
+            <small>{w(gw.kicker, gv)}</small>
+            <div className={css.cnGateThing} aria-hidden="true"><i /><i /></div>
+            <p>{w(done ? gw.done : gw.line, gv)}</p>
+            {!done && <button type="button" className="min-h-tap" data-verb={GATE_BEATS[m.phase].verb} onClick={() => pressRef.current?.()}>{w(gw.verb)}</button>}
+          </div>
+        ) })()}
       {m?.k === 'road' && main && <p className={css.cnRoad} style={style(main.ms)} data-life="cinema-road"><small>{w('cinema.road')}</small><b>{m.road}</b></p>}
       {m?.k === 'stage' && main && (
         <div className={css.cnBars} style={{...style(main.ms), position: 'absolute', inset: 0}}>

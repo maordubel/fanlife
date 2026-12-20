@@ -1,3 +1,4 @@
+import {lifeOpen} from '@/lib/clubs/life/entry'
 import {requireAdmin,adminSession} from '@/lib/master/admin'
 import {startAt} from '@/lib/life/hood/story/play'
 import {nextMissions} from '@/lib/life/hood/story/director'
@@ -24,7 +25,7 @@ import {readDistrict} from '@/lib/life/hood/district/load'
 import {uiLocale} from '@/lib/clubs/locale'
 import {loadClub, resolveClubId} from '@/lib/clubs/resolver'
 import {evaluationMode} from '@/lib/master/mode'
-import {lifeOpen} from '@/lib/clubs/life/entry'
+import {isPilot} from '@/lib/life/lock/pilots'
 import {readState} from '@/lib/master/store'
 import en from '@/messages/life-universal/en.json'
 
@@ -35,14 +36,15 @@ export const metadata: Metadata = {title: en.metaTitle, robots: {index: false, f
 /**
  * LIFE for any club: the open neighbourhood (`components/clubs/life/hood`), one engine for every club, with the story's
  * director, the day that turns and the club's own archive nights. The room engine it replaced was removed on 1.12.2026
- * (owner: "from today only the new 3D version"). Preview opens it for every club; the real site for a published club.
+ * (owner: "from today only the new 3D version"). Only the private pilot districts may launch.
  */
-export default async function Page({params, searchParams}: {params: {slug: string}; searchParams: {lang?: string; clock?: string; quality?: string; city?: string; take?: string}}) {
+export default async function Page({params, searchParams}: {params: {slug: string}; searchParams: {lang?: string; clock?: string; quality?: string; launch?: string; take?: string}}) {
+  if (!(await lifeOpen())) redirect(LIFE_SOON_PATH)
   const take=searchParams.take
+  if (!isPilot(params.slug) || (take === undefined && searchParams.launch !== '1')) redirect('/life')
   if(take!==undefined) requireAdmin('/master/admin/director')
   const preview = evaluationMode()
   // LIFE is closed to the public (owner, 24.11.2026): only the owner's session enters (the middleware already shows everyone else Coming soon)
-  if (!(await lifeOpen())) redirect(LIFE_SOON_PATH)
   const owner = isOwner()
   const id = resolveClubId(headers().get('host'), params.slug, preview)
   if (!id) notFound()
@@ -61,8 +63,10 @@ export default async function Page({params, searchParams}: {params: {slug: strin
   // the Fitter's nights, and the nights the club's track stations stand on (lib/clubs/life/tracks.ts)
   const lifeNights = storyNights(rushView(club.data), born, undefined, life?.chapterNights)
   // and the nights the club's own screenplay scenes stand on (lib/clubs/life/local-nights.ts)
-  // the real district (round 1, owner review): `?city=1` stands the hood on the club's real streets where it has them
-  const district = searchParams.city === '1' ? await readDistrict(id) : null
+  const district = await readDistrict(id)
+  if (!district || district.club !== id || !district.streets?.length || !district.rooms?.some(r => r.id === 'home' && r.door) || !district.rooms.some(r => r.id === 'ground' && r.door) || !district.route?.length) {
+    return <main><h1>City unavailable</h1><p>Your save has not changed.</p><a href="/life">Back to LIFE</a></main>
+  }
   if(take!==undefined){
     if(!district || !['hapoel-tel-aviv','panathinaikos'].includes(id) || typeof take!=='string'|| !take || take.length>150) notFound()
     let available=false

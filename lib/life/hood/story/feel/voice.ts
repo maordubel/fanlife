@@ -34,6 +34,9 @@ export const CALLBACKS: readonly {mission: string; when: (s: StoryState) => bool
   {mission: 'her-seat', when: s => s.flags['story:witness:the-way-in'] === 'late', key: 'feel.cb.came-late'},
   {mission: 'her-seat', when: s => !!s.flags['story:knows-the-song'], key: 'feel.cb.song'},
   {mission: 'lead-the-way', when: s => !!s.flags['story:lost-in-crowd'], key: 'feel.cb.under-clock'},
+  // Pilot C remembered: the Double knows which end he stood at that season (each line only one route can bring)
+  {mission: 'hta-the-double', when: s => !!s.flags['track:hta:two-ends'] && s.flags['track:hta-two-gates:way'] === 'dads-gate', key: 'feel.cb.gate-dad'},
+  {mission: 'hta-the-double', when: s => !!s.flags['track:hta:two-ends'] && s.flags['track:hta-two-gates:way'] === 'friends-gate', key: 'feel.cb.gate-friends'},
   {mission: 'lead-the-way', when: s => !!s.flags['feel:seen'], key: 'feel.cb.seen'},
   {mission: 'no-ticket', when: s => !!s.flags['story:lost-half-ticket'], key: 'feel.cb.half-ticket'},
   {mission: 'no-ticket', when: s => !!s.flags['story:secret-window'], key: 'feel.cb.secret-window'},

@@ -6,7 +6,7 @@
 /** the wall (`tracks/wall.ts`): the same act on every club's track, in the same words */
 const WALL_KEYS = ['oly', 'hpt', 'aek', 'pao', 'ata', 'cel', 'stp', 'par', 'fen', 'raj', 'zri', 'hta']
 const wallWords = (id: string): Record<string, string> => ({
-  [`story.m.${id}.title`]: 'The Wall', [`story.m.${id}.offer`]: '“The big one’s this week. There’s a bare wall on the corner on the way up. Coming?”',
+  [`story.m.${id}.title`]: 'Paint the Wall', [`story.m.${id}.offer`]: '“The big one’s this week. There’s a bare wall on the corner on the way up. Coming?”',
   [`story.m.${id}.again`]: '“Cans, then the corner.”', [`story.m.${id}.done`]: '“Now everyone going up sees it.”',
   [`story.m.${id}.a.cans`]: 'Fetch two cans from the kiosk', [`story.m.${id}.a.with-friend`]: 'Go with him, he has the cans',
   [`story.s.${id}.with-friend`]: '“Shake it till it rattles. Close is sharp, far is soft.”', [`story.s.${id}.end`]: '“Leave it. Let it dry. They’ll walk past it tonight.”',
@@ -159,7 +159,7 @@ export const TRACK_WORDS: Record<string, string> = {
   'story.m.ata-other-city.c': 'Half the city is in the same colours.', 'story.m.ata-other-city.c.photo': 'Send him a photo', 'story.m.ata-other-city.c.voice': 'Send him a voice note',
   'story.m.ata-other-city.aftermath': 'Apart, you each got one side. Together they make the panorama.', 'story.keep.panorama': 'A panorama of two halves',
   'story.miss.ata-other-city': 'You found each other at half-time.', 'story.miss.ata-other-city.hint': '“The announcement says the line. Listen for it, not the station.”',
-  'story.m.ata-the-window.title': 'The Window', 'story.m.ata-the-window.offer': '“Empty stadium. I’m watching at mine. Call me.”', 'story.m.ata-the-window.again': '“The whistle. Match them by the whistle.”', 'story.m.ata-the-window.done': '“Tell me the end. I’ve muted mine.”',
+  'story.m.ata-the-window.title': 'The Empty Stadium', 'story.m.ata-the-window.offer': '“Empty stadium. I’m watching at mine. Call me.”', 'story.m.ata-the-window.again': '“The whistle. Match them by the whistle.”', 'story.m.ata-the-window.done': '“Tell me the end. I’ve muted mine.”',
   'story.m.ata-the-window.a.whistle': 'Line up the two broadcasts by the whistle', 'story.m.ata-the-window.a.phone': 'Just stay on the phone', 'story.s.ata-the-window.whistle': '“Yours is ahead. Don’t tell me.”', 'story.s.ata-the-window.phone': '“I’m here. Breathe.”', 'story.s.ata-the-window.end': '“Now, the end. Your voice.”',
   'story.m.ata-the-window.c': 'Your set is seconds ahead of his.', 'story.m.ata-the-window.c.talk': 'Talk', 'story.m.ata-the-window.c.listen': 'Let both of you listen',
   'story.m.ata-the-window.aftermath': 'A spoiler slipped? He mutes his set and asks you to bring him the end.',
@@ -188,7 +188,7 @@ export const TRACK_WORDS: Record<string, string> = {
   'story.m.cel-postcard.c': 'The man next to you is dialling home too.', 'story.m.cel-postcard.c.short': 'Keep it short', 'story.m.cel-postcard.c.whole': 'Say everything',
   'story.m.cel-postcard.aftermath': 'A broken message is answered by a postcard. A whole one comes back later on somebody’s phone.', 'story.keep.postcard': 'A postcard home',
   'story.miss.cel-postcard': 'The kiosk shut. The call went from a stranger’s phone.', 'story.miss.cel-postcard.hint': '“Phonecards at the kiosk. It shuts at the anthem.”',
-  'story.m.cel-way-home.title': 'The Way Home', 'story.m.cel-way-home.offer': '“One seat on the bus is empty. Who saw him last?”', 'story.m.cel-way-home.again': '“Three people. Three answers.”', 'story.m.cel-way-home.done': '“The album ends in her hand.”',
+  'story.m.cel-way-home.title': 'Who Saw Him Last', 'story.m.cel-way-home.offer': '“One seat on the bus is empty. Who saw him last?”', 'story.m.cel-way-home.again': '“Three people. Three answers.”', 'story.m.cel-way-home.done': '“The album ends in her hand.”',
   'story.m.cel-way-home.a.ask-three': 'Ask three people before the bus leaves', 'story.m.cel-way-home.a.address': 'Give the driver the address he left', 'story.s.cel-way-home.ask-three': '“By the fountain. Maybe.”', 'story.s.cel-way-home.address': '“Give it here. I’ll drop him at the door.”', 'story.s.cel-way-home.end': '“Back together, or by post.”',
   'story.m.cel-way-home.c': 'The driver starts the engine.', 'story.m.cel-way-home.c.wait-with-him': 'Wait with him', 'story.m.cel-way-home.c.give-address': 'Give the address and go',
   'story.m.cel-way-home.aftermath': 'Who came back with you puts a postcard in the album. Who came back alone posts it.', 'story.keep.album-postcard': 'A postcard in the album',
@@ -322,9 +322,11 @@ export const TRACK_WORDS: Record<string, string> = {
   'story.m.zri-two-witnesses.aftermath': 'Pinned to the map from childhood. Each side holds a different memory.', 'story.keep.two-sided-postcard': 'A two-sided card',
 
   /* hapoel-tel-aviv: the registry stations */
-  'story.m.hta-how-many.title': 'How Many Do We Need?', 'story.m.hta-how-many.offer': '“Two boards. Ours, and the other ground. Help me keep them.”', 'story.m.hta-how-many.again': '“The board.”', 'story.m.hta-how-many.done': '“When do we tell them?”',
-  'story.m.hta-how-many.a.board': 'Get paper and keep the double board', 'story.m.hta-how-many.a.radio': 'Follow the other ground on his radio', 'story.s.hta-how-many.radio': '“Earpiece. Don’t shout what you hear.”', 'story.s.hta-how-many.end': '“Now, or at the whistle?”',
-  'story.m.hta-how-many.c': 'News from the other ground. The stand doesn’t know.', 'story.m.hta-how-many.c.pass-it-now': 'Pass it along now', 'story.m.hta-how-many.c.at-the-whistle': 'Wait for the whistle',
+  'story.m.hta-how-many.title': 'How Many Do We Need?', 'story.m.hta-how-many.offer': '“Gate 7, our step. Two boards: ours, and the other ground. Help me keep them.”', 'story.m.hta-how-many.again': '“The board.”', 'story.m.hta-how-many.done': '“When do we tell them?”',
+  'story.m.hta-how-many.a.board': 'Get paper and keep the double board', 'story.m.hta-how-many.a.radio': 'Follow the other ground on another radio', 'story.s.hta-how-many.radio': '“My uncle’s transistor. Other station, other voice. Two rows down.”', 'story.s.hta-how-many.end': '“Now, or at the whistle?”',
+  'story.m.hta-how-many.a.dads-radio': 'Share Dad’s radio, one earpiece each', 'story.s.hta-how-many.dads-radio': '“One earpiece each. Whatever it says, your face says nothing.”',
+  'story.m.hta-how-many.c': 'News from the other ground. The stand doesn’t know.', 'story.m.hta-how-many.c.pass-it-now': 'Pass it along now', 'story.m.hta-how-many.c.at-the-whistle': 'Wait for the whistle', 'story.m.hta-how-many.c.check-it': 'Check it on a second radio',
+  'story.m.hta-how-many.aftermath.checked': 'A double board in pencil. Two radios said the same thing before you said a word.', 'story.m.hta-how-many.aftermath.rumour': 'A double board in pencil, and a whole row that turned round on a stranger’s word.',
   'story.m.hta-how-many.aftermath': 'A double board in pencil.', 'story.keep.double-board': 'The double board',
   'story.miss.hta-how-many': 'They were out and singing before you found your row.', 'story.miss.hta-how-many.hint': '“Paper from the kiosk on the way. Not after.”',
   'story.m.hta-another-home.title': 'There’s Another Home', 'story.m.hta-another-home.offer': '“Here, a broom. The hall needs hands.”', 'story.m.hta-another-home.again': '“The hall.”', 'story.m.hta-another-home.done': '“Come back.”',
@@ -336,6 +338,10 @@ export const TRACK_WORDS: Record<string, string> = {
   'story.m.hta-cup-stall.c': 'The noise from inside.', 'story.m.hta-cup-stall.c.shut-it': 'Shut it', 'story.m.hta-cup-stall.c.trust-him': 'Trust him',
   'story.m.hta-cup-stall.aftermath': 'The one who stayed remembers who left the stall to him.',
   'story.miss.hta-cup-stall': 'A crate went over.', 'story.miss.hta-cup-stall.hint': '“Two bags, never three.”',
+  'story.m.hta-two-gates.title': 'Two Gates', 'story.m.hta-two-gates.offer': '“Gate 7: old men, the same step on the halfway line. Or Gate 5: your mates behind the goal, the drum. Your call. Today.”', 'story.m.hta-two-gates.again': '“Seven or five?”', 'story.m.hta-two-gates.done': '“Seven or five. It’s yours to say now.”',
+  'story.m.hta-two-gates.a.dads-gate': 'In at Gate 7, Dad’s gate', 'story.m.hta-two-gates.a.friends-gate': 'In at Gate 5, with your friends', 'story.s.hta-two-gates.dads-gate': '“Gate 7, same as ever. You know the step.”', 'story.s.hta-two-gates.friends-gate': '“Gate 5. We’re behind the drum. Look for the flag with the hole in it.”', 'story.s.hta-two-gates.end': '“Seven or five — I heard you either way.”',
+  'story.m.hta-two-gates.c': 'Full time. Two stands of one ground, and both of them are yours to walk to.', 'story.m.hta-two-gates.c.stay-your-end': 'Stay where you stood', 'story.m.hta-two-gates.c.cross-at-the-whistle': 'Cross to the other stand at the whistle',
+  'story.m.hta-two-gates.aftermath': 'You stood somewhere this season. Somebody noticed where.',
   'story.m.hta-sixteen-years.title': 'Sixteen Years', 'story.m.hta-sixteen-years.offer': '“Penalties. I can’t look. Stand with me.”', 'story.m.hta-sixteen-years.again': '“Stand with me.”', 'story.m.hta-sixteen-years.done': '“Tell me. Or don’t.”',
   'story.m.hta-sixteen-years.a.stand-with-him': 'Stand with him', 'story.m.hta-sixteen-years.a.early': 'Get in early, the ticket in hand', 'story.s.hta-sixteen-years.stand-with-him': '“Eyes shut. Tell me.”', 'story.s.hta-sixteen-years.early': '“Early’s good. The steps fill up.”', 'story.s.hta-sixteen-years.end': 'He opens his eyes.',
   'story.m.hta-sixteen-years.c': 'The last kick.', 'story.m.hta-sixteen-years.c.tell-it': 'Tell him', 'story.m.hta-sixteen-years.c.let-him-hear': 'Let him hear it',

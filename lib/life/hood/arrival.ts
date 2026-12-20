@@ -28,9 +28,9 @@ export function toTheGround(m: Pick<Mission, 'id' | 'day' | 'place' | 'converge'
 }
 
 /** he has just reached `place`: does the first arrival play now? */
-export function arrivalDue(o: {place: PlaceId | null; flags: Readonly<Record<string, unknown>>; open: Pick<Mission, 'id' | 'day' | 'place' | 'converge'> | null}): 'film' | 'mark' | 'walk' | null {
+export function arrivalDue(o: {place: PlaceId | null; flags: Readonly<Record<string, unknown>>; open: Pick<Mission, 'id' | 'day' | 'place' | 'converge'> | null; /** his way has slipped (late, seen): he does not walk in on time, so the walk in is not played (Pilot A: the gate he reaches late or shut is its own beat, after his answer to the card) */ slipped?: boolean}): 'film' | 'mark' | 'walk' | null {
   // the chapter's own walk in plays at the gate, once, whatever earlier nights brought him here
-  if (o.place === 'ground' && o.open && WALK_IN_AT_GATE.has(o.open.id) && !o.flags[walkInFlag(o.open.id)] && toTheGround(o.open)) return 'walk'
+  if (o.place === 'ground' && o.open && WALK_IN_AT_GATE.has(o.open.id) && !o.flags[walkInFlag(o.open.id)] && toTheGround(o.open)) return o.slipped ? null : 'walk'
   if (o.place !== 'ground' || o.flags[ARRIVAL_FLAG] || !o.open || !toTheGround(o.open)) return null
   return ARRIVAL_COVERED.has(o.open.id) ? 'mark' : 'film'
 }
