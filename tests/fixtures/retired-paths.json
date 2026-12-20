@@ -40,7 +40,6 @@
     "components/fanlife/collector/RealShirtAsk.tsx",
     "components/fanlife/collector/ShirtThumb.tsx",
     "components/fanlife/market/MarketBoard.tsx",
-    "components/fanlife/market/PhotoGallery.tsx",
     "components/fanlife/market/WorldHaveSheet.tsx",
     "components/fanlife/market/useShield.ts",
     "components/fanlife/screens/MarketScreen.tsx",
