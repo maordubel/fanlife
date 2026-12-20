@@ -199,3 +199,25 @@ describe('continuity: a save from the old layout restores into the same room (re
     expect(Math.hypot(back.sim.x - r0.sim.x, back.sim.z - r0.sim.z)).toBeLessThan(0.01)
   })
 })
+
+describe('a city car stands for him and never knocks him (playtest "a car stops for him", 20.12.2026)', async () => {
+  const {hoodLevel} = await import('@/lib/life/hood/level')
+  const {cityLevel} = await import('@/lib/life/hood/district/level')
+  const {startHood, stepHood} = await import('@/lib/life/hood/run')
+  const {IDLE, STEP} = await import('@/lib/life/rush/sim')
+  // the playtest's own move: he is set on the first city car's lane where it will be in 1.5 s, and stands 4 s.
+  // 6.5, 80.6 and 89.7 are the moments the next lane's car came round its loop with its tail over him in Athens
+  for (const id of CLUBS) it(id, () => {
+    for (const t0 of [0, 6.5, 33, 80.6, 89.7]) {
+      const l = cityLevel(hoodLevel({id, skin: {} as never, cast: {}, given: {}, nights: {}, things: null, born: id === 'panathinaikos' ? 1963 : 1976} as never, 1), load(id), 1)
+      const r = startHood(l), s = r.sim; s.t = t0
+      const c = l.cars.find(c => c.path)!, lp = c.path!, total = lp.cum[lp.cum.length - 1]!, u = ((c.p0 + c.v * (s.t + 1.5)) % total + total) % total
+      let k = 1; while (k < lp.cum.length - 1 && lp.cum[k]! < u) k++
+      const a = lp.pts[k - 1]!, b = lp.pts[k]!, f = (u - lp.cum[k - 1]!) / ((lp.cum[k]! - lp.cum[k - 1]!) || 1)
+      s.x = a[0] + (b[0] - a[0]) * f; s.z = a[1] + (b[1] - a[1]) * f; s.vx = 0; s.vz = 0
+      for (let i = 0; i < Math.round(4 / STEP); i++) stepHood(r, {...IDLE})
+      expect(c.held ?? 0, `${id} t=${t0}`).toBeGreaterThan(0)
+      expect(s.hits, `${id} t=${t0}`).toBe(0)
+    }
+  })
+})

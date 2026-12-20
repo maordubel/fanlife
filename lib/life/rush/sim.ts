@@ -438,7 +438,14 @@ export function stepSim(level: Level, s: Sim, input0: Input, dt = STEP): Sim {
     const hx = level.place === 'road' ? 1.0 : 0.45, hz = level.place === 'road' ? 2.3 : 0.45
     // a car on a real street (the district) turns with the road: its reach is the same every way
     const reachX = c.path ? c.len / 2 + hx : (c.axis === 'x' ? c.len : c.wid) / 2 + hx, reachZ = c.path ? c.len / 2 + hz : (c.axis === 'x' ? c.wid : c.len) / 2 + hz
-    if (s.stagger <= 0 && Math.abs(p.x - s.x) < reachX && Math.abs(p.z - s.z) < reachZ) {
+    // a city car's body is a box along its lane, and only its front half knocks: one in the next lane does not reach him
+    // sideways by its length, and one that comes round its loop with its tail over him (Athens playtest, 20.12.2026: the
+    // car stood for him and the next lane's car, starting its round at his back, still knocked him) drives away from him
+    const touch = c.path && level.hood?.city && typeof p.head === 'number'
+      ? (() => { const fx = -Math.sin(p.head), fz = -Math.cos(p.head), rx = s.x - p.x, rz = s.z - p.z, along = rx * fx + rz * fz
+          return along > -0.5 && along < c.len / 2 + hx && Math.abs(rx * fz - rz * fx) < c.wid / 2 + hx })()
+      : Math.abs(p.x - s.x) < reachX && Math.abs(p.z - s.z) < reachZ
+    if (s.stagger <= 0 && touch) {
       if (level.place === 'road') {
         // you ran into the back of him: you drop behind at his pace. He ran into you: you are shunted ahead at his.
         const behind = s.z > p.z
