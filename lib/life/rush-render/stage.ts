@@ -9,6 +9,7 @@
  * pennants from the club's own skin. The skin is the same object the voxel town is painted from.
  */
 import * as THREE from 'three'
+import {STAND_CAMERA} from '@/lib/life/hood/standRoute'
 import {attention} from '../hood/district/direction'
 import {wheels} from './wheels'
 import {EffectComposer} from 'three/examples/jsm/postprocessing/EffectComposer.js'
@@ -2127,7 +2128,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
         standK += ((onW ? 1 : 0) - standK) * Math.min(1, dt * 2.5)
         if (standK > 0.01 && sp0) { const toPitch = Math.max(0, -fz) // facing the pitch (−z): how much
           const e = standK * toPitch, py = sp0.pitch.y + 1.5, far = sim.z - (sp0.walkway.z0 - sp0.pitch.z1) - 12
-          rigLook.lerp(tmp2.set(sim.x + fx * 14, py, far), e * 0.85); cam.position.y += e * (o.standView?.()==='ultras' ? 2.15 : 1.3) } }
+          rigLook.lerp(tmp2.set(sim.x + fx * 14, py, far), e * 0.85); cam.position.y += e * STAND_CAMERA[o.standView?.() ?? 'family'] } }
       // (with the arm well in, the lens looks at him, not past him: his head and shoulders stay in the picture)
       if (hmIn && armK < 0.999) { const kk = THREE.MathUtils.clamp((armK - 0.6) / 0.4, 0, 1), my = hero.position.y + (child ? 1.05 : 1.52) + 0.12; rigLook.set(sim.x + (rigLook.x - sim.x) * kk, my + (rigLook.y - my) * kk, sim.z + (rigLook.z - sim.z) * kk) }
       camLook.lerp(rigLook, followCity ? 1 - Math.exp(-11 * dt) : Math.min(dt * 6, 1)); cam.lookAt(camLook)

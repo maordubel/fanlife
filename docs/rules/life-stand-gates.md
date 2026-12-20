@@ -13,3 +13,11 @@ Owner, 19.12.2026: "Each stand gets its own entrance, according to where it real
   - With Dad, or as a child, he goes to the family stand.
   - Grown up and with the lads, he goes to the end.
   - The waypoint points to the night's gate. The other gate stays open, so the street can still choose.
+- **The route is settled in the street, never in the tunnel** (owner's status, 20.12.2026). `lib/life/hood/standRoute.ts` holds everything that differs between the two routes, so one place decides it:
+  - the stand and where it is (`touchline` / `behind-goal`), the gate number from `CLUB_GATES`, the gate beat (`dad-side` / `friends-side`) and its entry film slot (`gate-family` / `gate-ultras`);
+  - the camera's lift inside (`STAND_CAMERA`) and the stand's dressing (`standView`);
+  - the sound: the long side claps (`crowd-claps`); the end has its voice (the owner's terrace song at Hapoel's ground only, the end's rising crowd elsewhere);
+  - what follows: the aftermath line (`hood.route.after.*`) and the callback the next home night (`hood.route.callback.*`).
+- **The concourse never chooses the stand.** It keeps meet, look and enter. A test fails if a gate choice comes back to it.
+- **Short walk in.** Through either gate on a crowd day, a match cut puts him at the tunnel's mouth, a step from the walkway. The historical result never changes with the route.
+- **Where the real gates meet the playable door** (`streetGates`): at Bloomfield the door is Gate 7 and Gate 5 is its own way in at the end, out in the street. At Leoforos the end's mapped gate falls inside the ground, so the door takes the night's stand as the street and the story settled it (Gate 13 for the lads), until the stand inside is turned to the real pitch.

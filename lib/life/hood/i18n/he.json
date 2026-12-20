@@ -17559,5 +17559,18 @@
 "story.know.ours.sixth-stoppage": "{name} קובע את השישי בזמן פציעות.",
 "story.know.other.scored": "{team} הבקיעה {n} בחוץ אצל {ground}.",
 "story.know.other.final": "מהמגרש השני: {home} {h}–{a} {away}.",
-"story.know.other.unknown": "{home} נגד {away}: לאף אחד לידך לא הייתה התוצאה הסופית."
+"story.know.other.unknown": "{home} נגד {away}: לאף אחד לידך לא הייתה התוצאה הסופית.",
+"hood.route.label.family": "היציע שלו · הצד הארוך",
+"hood.route.label.family.n": "שער {gate} · הצד הארוך",
+"hood.route.label.ultras": "מאחורי השער",
+"hood.route.label.ultras.n": "שער {gate} · מאחורי השער",
+"hood.route.label.ultras.end": "{end} · מאחורי השער",
+"hood.route.after.family": "מהצד הארוך: כל המגרש, וכל מחיאת כפיים של הגברים סביבך.",
+"hood.route.after.family.n": "משער {gate}, הצד הארוך: כל המגרש, וכל מחיאת כפיים של הגברים סביבך.",
+"hood.route.after.ultras": "מאחורי השער: חצי מגרש מבעד לדגלים, והקול שלך נשאר ביציע.",
+"hood.route.after.ultras.n": "משער {gate}, מאחורי השער: חצי מגרש מבעד לדגלים, והקול שלך נשאר ביציע.",
+"hood.route.callback.family": "בפעם הקודמת, הצד הארוך. אותה מדרגה מחכה.",
+"hood.route.callback.family.n": "בפעם הקודמת, שער {gate}. אותה מדרגה מחכה.",
+"hood.route.callback.ultras": "בפעם הקודמת, מאחורי השער. הקול שלך עוד לא חזר לגמרי.",
+"hood.route.callback.ultras.n": "בפעם הקודמת, שער {gate}. הקול שלך עוד לא חזר לגמרי."
 }

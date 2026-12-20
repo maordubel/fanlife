@@ -38,7 +38,7 @@ import {PeopleWork} from './PeopleWork'
 import {peopleWorkOf} from '@/lib/life/hood/people'
 import {applyPrint, readPrint} from '@/lib/life/hood/print'
 import {afterPick, castBookName, castEntry, castHere, castMeet} from '@/lib/life/hood/castBook'
-import {localVars} from '@/lib/life/hood/story/drama/local'
+import {LOCAL_FALLBACK, localVars} from '@/lib/life/hood/story/drama/local'
 import {DRAMAS, FARES, dramaActDone, dramaById, lineKey, dramaChoose, dramaFor, dramaScript, dramaStay, parseDramaEffect, type DramaOutcome} from '@/lib/life/hood/story/drama'
 import {dramaFace} from '@/lib/life/hood/story/drama/faces'
 import {WORKER_PLACES, loadWorker, workerDrama, workerFor, workerNext} from '@/lib/life/hood/story/drama/worker'
@@ -103,6 +103,8 @@ import {streetLine, type StreetWho} from '@/lib/life/hood/streetTalk'
 import {atBarrier, inStand, inTunnel, onWalkway, pitchCentre, walkwaySpot} from '@/lib/life/hood/places/stand'
 import {terraceFlags, type Terrace} from '@/lib/life/hood/terrace'
 import {concourseOf, metFlag} from '@/lib/life/hood/concourse'
+import {atGate, cutInto, streetGates, routeCallback, routeFlags, routeFor, routeOfMission, standAtGate, standRoute, type Stand, type StandRoute} from '@/lib/life/hood/standRoute'
+import {districtGates} from '@/lib/life/hood/district/standGates'
 import {ConcourseBar, PitchBar, TerraceBar} from './StandBars'
 import {CityMap} from './CityMap'
 import {CITY_TODAY, cityOf} from '@/lib/life/hood/city'
@@ -167,7 +169,7 @@ import {Cine} from './Cine'
 import {CINE_AGE, CINE_NIGHT, CINE_SKIP_AFTER, cineFilm, cineFor} from '@/lib/life/hood/cine/films'
 import {carOwner, carPaint, homeCar, mayDrive, pedalsOf, roadsOf, stepCar, stepOut, wheelAt, kmh, type CarState} from '@/lib/life/hood/drive'
 import {CinemaLayer, type CinemaHandle} from './CinemaLayer'
-import {actCut, chapterCut, chapterOf as cinemaChapter, flashCut, FLASH_BACK_AFTER, cardGate, gateAfter, gateCut, gateOnArrive, headCut, reelGate, lostNight, meetCut, reelAct, reelColdOpen, reelKiosk, reelNight, reelReplay, reelWayHome, roadCut, stageCut, takeCut, voCut} from '@/lib/life/hood/cinema'
+import {actCut, chapterCut, chapterOf as cinemaChapter, flashCut, FLASH_BACK_AFTER, cardGate, gateAfter, gateCut, gateOnArrive, gateOnRoute, GATE_MISSIONS, headCut, reelGate, lostNight, meetCut, reelAct, reelColdOpen, reelKiosk, reelNight, reelReplay, reelWayHome, roadCut, stageCut, takeCut, voCut} from '@/lib/life/hood/cinema'
 import {PATHS} from '@/lib/life/hood/story/script/paths'
 import {cineDress, type CineDress} from '@/lib/life/hood/cine/dress'
 import type {CineFilm, CineId} from '@/lib/life/hood/cine/types'
@@ -1511,8 +1513,16 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
     showBanner('minor', w(t.done === 'full' ? 'hood.terrace.led' : 'hood.terrace.sang')); window.setTimeout(persist, 0)
   }, [setPlay, showBanner, w, persist])
   /** U15: who he came with, and whether they are by him (the walk's companion first, then the one who gave the night) */
-  const [gateChoice,setGateChoice]=useState<'family'|'ultras'|null>(null)
-  const standMode=useRef<'family'|'ultras'>('family')
+  /** the stand he watches from (rule life-stand-gates): settled in the street by who he goes with and the story, and fixed
+   *  by the gate he really walks through (standRoute.ts). There is no choice in the tunnel. */
+  const standMode=useRef<Stand>('family')
+  const routeRef = useRef<{night: string; locked: boolean; called: boolean} | null>(null), [routeNow, setRouteNow] = useState<StandRoute | null>(null), [inGround, setInGround] = useState(false)
+  // the end's own gate in the street (district/standGates.ts): the pilot districts draw it at the ground's real end
+  const gates = useMemo(() => { const d = sl.level.hood?.city?.district, sp = sl.level.hood?.stand
+    return streetGates(d && (d.club === 'hapoel-tel-aviv' || d.club === 'panathinaikos') ? districtGates(d) : null, d?.rooms.find(r => r.id === 'ground')?.door ?? null, (x, z) => !!sp && inStand(sp, x, z)) }, [sl])
+  const endGate = gates.end
+  const endName = local.ground !== LOCAL_FALLBACK.ground ? local.ground : null
+  const endNameRef = useRef(endName); endNameRef.current = endName
   const companionNow = (): {who: string; near: boolean} | null => {
     const run = runRef.current, ppl = level.hood?.people ?? [], pg = pgRef.current
     const who = pg && pg.skill === 'pace' && pg.p.who !== 'child' ? 'dad' : (() => { const g = focusOf(playRef.current)?.giver; return g === 'dad' || g === 'mate' || g === 'neighbour' || g === 'kiosk' ? g : null })()
@@ -1521,11 +1531,27 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
     return {who, near: (!!pg && pg.skill === 'pace') || (!!p && Math.hypot(p.x - run.sim.x, p.z - run.sim.z) < 8)}
   }
   useEffect(() => { setConcLooked(false) }, [standZone])
-  // A visit with Dad starts along the touchline. The tunnel is the last choice
-  // point. Keep the chosen view through the rows, even when the companion moves.
-  useEffect(()=>{
-    if(standZone!=='tunnel') setGateChoice(null)
-  },[standZone])
+  /** the night's stand as the story and the company have it, before any gate (the waypoint and the street dressing follow it) */
+  const storyStand = (): Stand => { const pl = playRef.current, comp = companionNow()
+    return routeFor({age: pl.state.age, withDad: comp?.who === 'dad', withMates: comp ? comp.who === 'mate' : undefined, mission: pl.plan?.split('/')[0] ?? null, approach: pl.plan?.split('/')[1] ?? null}) }
+  /** through a gate on a crowd day: the route is fixed, its beat plays, and a match cut puts him a step from the walkway
+   *  (owner, 20.12.2026: activity almost constant, short walks). Never the result: only where he stands to see it. */
+  const enterRoute = (gate: Stand, night: string) => {
+    const pl = playRef.current, run = runRef.current, sp = level.hood?.stand
+    if (!run || !sp) return
+    const mission = pl.plan?.split('/')[0] ?? null
+    // the story's own nights keep their stand whichever door he used; otherwise the gate he walked through decides
+    const stand = standAtGate(gate, {age: pl.state.age, mission, approach: pl.plan?.split('/')[1] ?? null})
+    const r = standRoute(club.id, stand, {endName: endNameRef.current})
+    routeRef.current = {night, locked: true, called: true}; standMode.current = stand; setRouteNow(r)
+    setPlay({...pl, state: {...pl.state, flags: {...pl.state.flags, ...routeFlags(stand, night, mission)}}}); window.setTimeout(persist, 0)
+    // the gate beat: a scripted mission has played its own at the ground; every other night gets its stand's gate
+    if (!(mission && GATE_MISSIONS.includes(mission) && gateRef.current.has(mission))) { const gc = gateOnRoute(club.id, stand, mission ?? night, r.cue); if (mission) gateRef.current.add(mission)
+      const cn = cinemaRef.current, slot = reelGate(gc); if (cn && slot && cn.hasReel(slot)) cn.reel(slot, () => cinemaRef.current?.push(gateCut(gc))); else cn?.push(gateCut(gc)) }
+    else cue(r.cue)
+    // the match cut: from the gate to the tunnel's mouth, the walkway a step ahead
+    const at = cutInto(sp); run.sim.x = at.x; run.sim.z = at.z; run.sim.heading = at.heading; run.sim.vx = 0; run.sim.vz = 0
+  }
   /** an act is over: what it left lands on the life (its flags, the grade, a keep when it makes one); the street goes on */
   const actDone = useCallback((r: ActResult) => {
     if (cinemaAct.current) { cinemaRef.current?.push(actCut(cinemaAct.current, 'out')); cinemaAct.current = null }
@@ -1953,10 +1979,20 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
             setMatchMin(m0 => { const m1 = on && Lc ? minuteAt(sec, Lc.tl.seconds) : null; return m0 === m1 ? m0 : m1 }) } }
         // U14 / U15: on a matchday the walkway is the terrace and the tunnel is the concourse (terrace.ts, concourse.ts)
         if (fno % 10 === 0) { const Lz = liveM.current, crowd = !!Lz || playRef.current.state.day === MATCHDAY, z = sp && crowd ? (onWalkway(sp, sim.x, sim.z) ? 'walkway' as const : inTunnel(sp, sim.x, sim.z) ? 'tunnel' as const : null) : null
-          if(sp && sim.z>=sp.wallZ && sim.z<sp.wallZ+12){
-            const withDad=companionNow()?.who==='dad'
-            standMode.current=withDad || playRef.current.state.age<14 ? 'family' : 'ultras'
-          }
+          // the two routes in (standRoute.ts): settled in the street, fixed at the gate he walks through
+          if (sp && crowd) { const st0 = playRef.current.state, night = Lz?.of ?? `w${st0.week}d${st0.day}`
+            if (routeRef.current?.night !== night) { routeRef.current = {night, locked: false, called: false}; setRouteNow(null) }
+            const rt = routeRef.current
+            if (!rt.locked) {
+              standMode.current = storyStand()
+              // the callback: as he nears the ground, where he stood the last home night (once)
+              if (!rt.called && sim.z >= sp.wallZ && sim.z < sp.wallZ + 40) { rt.called = true; const last = routeCallback(st0.flags, night)
+                if (last) { const rc = standRoute(club.id, last, {endName: endNameRef.current}); showBanner('minor', w(rc.callback, rc.gate ? {gate: rc.gate} : undefined)) } }
+              // the end's own gate in the street, or the family stand's door (the playable gate on the long side)
+              if (atGate(endGate, sim.x, sim.z) && !inStand(sp, sim.x, sim.z)) enterRoute('ultras', night)
+              else if (sim.z < sp.wallZ && inTunnel(sp, sim.x, sim.z)) enterRoute(gates.door ?? standMode.current, night)
+            } }
+          { const ig = !!sp && (inStand(sp, sim.x, sim.z) || atBarrier(sp, sim.x, sim.z)); setInGround(v => v === ig ? v : ig) }
           setStandZone(z0 => (z0 === z ? z0 : z)); if (z === 'walkway' || !sp) walkInRef.current = null } }
       // after school hours nobody is in the yard: its children leave the level too (a stander is solid in the sim)
       if (fno % 30 === 0 && level.hood?.yardKids?.length) { const kids = level.hood.yardKids, open = yardOpen(clockRef.current), here = level.standers.includes(kids[0]!)
@@ -2030,6 +2066,8 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
         const hr = level.hood, rk = roomKind({home: hr?.home ? roomAt(hr.home, sim.x, sim.z) : null, school: hr?.yard ? schoolRoomAt(hr.yard, sim.x, sim.z) : null, yard: !!hr?.yard && inYard(hr.yard, sim.x, sim.z), stand: !!hr?.stand && (inStand(hr.stand, sim.x, sim.z) || atBarrier(hr.stand, sim.x, sim.z)), place: atPlaceRef.current, green: greenAt(hr?.city?.district, sim.x, sim.z)})
         const g = level.goal, sc = soundScene({clock: clockRef.current, toGround: Math.hypot(sim.x - g.x, sim.z - g.z), matchday: playRef.current.state.day === 6, speed: sim.speed, sprinting: sim.sprinting, covered: isFull(scr) || isCrane(scr), talking: scr === 'dialogue', room: rk, town: townOfClub(club.id)})
         snd?.room(sc.room?.name ?? null, sc.room?.level ?? 0); snd?.loop('street', sc.street.name, sc.street.level); snd?.loop('ground', sc.ground?.name ?? null, sc.ground?.level ?? 0); snd?.loop('stand', sc.stand?.name ?? null, sc.stand?.level ?? 0)
+        // the stand's own sound under the crowd (standRoute.ts): the long side claps, the end has its voice
+        { const rr = routeRef.current?.locked ? standRoute(club.id, standMode.current) : null; snd?.loop('route', rr && rk === 'stand' ? rr.bed : null, rr && rk === 'stand' ? 0.24 : 0) }
         if (crowdRose(crowdWas, sc.ground?.level ?? 0) && !(level.hood?.stand && sim.z < level.hood.stand.wallZ)) caption('crowd'); crowdWas = sc.ground?.level ?? 0
         // through the gate on a matchday: the stub torn, the bar's clack, and the ground opens up (matchday audit 18.12.2026: the turnstile was a box)
         { const inside = !!level.hood?.stand && sim.z < level.hood.stand.wallZ
@@ -2055,7 +2093,9 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
       if (playing) {
         const fm = playRef.current.plan ? null : focusOf(playRef.current)
         // (lost: no progress for a while, and the way is shown to the one who has something for him: guide.ts)
-        const tg = hudTarget(run, waypointRef.current, fm && (level.hood?.city || tracksGiver({done: playRef.current.state.done.length, looking: lookingRef.current, giver: fm.giver}) || isLost(guideRef.current)) ? fm.giver : null)
+        const tg0 = hudTarget(run, waypointRef.current, fm && (level.hood?.city || tracksGiver({done: playRef.current.state.done.length, looking: lookingRef.current, giver: fm.giver}) || isLost(guideRef.current)) ? fm.giver : null)
+        // the waypoint points to the night's gate (rule life-stand-gates): the end's own gate when the night is the end's; the other stays open
+        const gp0 = level.hood?.places.find(q => q.id === 'ground'), tg = tg0 && endGate && gp0 && routeRef.current && !routeRef.current.locked && standMode.current === 'ultras' && Math.hypot(tg0.x - gp0.x, tg0.z - gp0.z) < gp0.r ? {...tg0, x: endGate.x, z: endGate.z} : tg0
         // the way there goes round corners and through doors (steer.ts → wayTo); the arrow turns with the PICTURE, not with him
         const path = level.hood?.city && tg ? routeTo(level, sim, tg) : null
         // Look along the next few metres. Keep the existing doorway and obstacle
@@ -2617,7 +2657,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
     const sl8 = b.night ? view(b.night, 'result').slate : null
     const archive = b.night && sl8 ? {kicker: w(b.approach === 'radio' || b.approach === 'next-door' ? 'story.archive.radio' : 'story.archive.paper'), date: sl8.date ? slateDate(sl8.date) : null, result: sl8.result, title: sl8.title, titleLocale: sl8.titleLocale, source: sl8.publisher ? w('story.archive.source', {publisher: sl8.publisher}) : null} : null
     const art = d.kept.map(k => (k === 'shirt' ? wornCard : null) ?? workerProp(`keep:${k}`)).find(Boolean) ?? workerDoc(b.mission, club.town)
-    return {kind: 'aftermath', kicker: w('story.aftermath'), title: w(`story.m.${b.mission}.title`), lines: [w(remembered(play.state, `story.m.${b.mission}.aftermath`)), ...afterLines(play.state, b.mission).map(k => w(k)), ...heistLines(play.state, b.mission).map(k => w(k)), ...(matchdayCard(play.state.flags, b.mission) ? mdText(matchdayLines(play.state.flags, b.mission, cardGate(club.id, b.mission, play.state.flags)), l => w(l.key, {...(l.vars ?? {}), ...(l.who ? {who: names[l.who] ?? w(`hood.who.${l.who}`)} : {})})) : knewHow(play.state.flags, b.mission) ? [w(`hood.knew.${knewHow(play.state.flags, b.mission)}`)] : []), ...(noteHow(play.state.flags, b.mission) ? [w(`hood.note2.${noteHow(play.state.flags, b.mission)}`)] : []), ...(momentOf(play.state, b.mission) ? [w(`story.moment.${b.mission}.${momentOf(play.state, b.mission)}.after`)] : []), ...(chips.length ? [] : [w('story.delta.none')])], chips, archive, plate: plateFor(b.mission, 1), art, paper: archive ? WORKER_PAPER : null, go: w('story.card.continue'), remember: {label: w(play.state.flags[`memory:${b.mission}`] ? 'story.card.remembered' : 'story.card.remember'), done: !!play.state.flags[`memory:${b.mission}`]}}
+    return {kind: 'aftermath', kicker: w('story.aftermath'), title: w(`story.m.${b.mission}.title`), lines: [w(remembered(play.state, `story.m.${b.mission}.aftermath`)), ...afterLines(play.state, b.mission).map(k => w(k)), ...heistLines(play.state, b.mission).map(k => w(k)), ...(matchdayCard(play.state.flags, b.mission) ? mdText(matchdayLines(play.state.flags, b.mission, cardGate(club.id, b.mission, play.state.flags)), l => w(l.key, {...(l.vars ?? {}), ...(l.who ? {who: names[l.who] ?? w(`hood.who.${l.who}`)} : {})})) : knewHow(play.state.flags, b.mission) ? [w(`hood.knew.${knewHow(play.state.flags, b.mission)}`)] : []), ...((s0 => s0 ? [(rr => w(rr.after, rr.gate ? {gate: rr.gate} : undefined))(standRoute(club.id, s0))] : [])(routeOfMission(play.state.flags, b.mission))), ...(noteHow(play.state.flags, b.mission) ? [w(`hood.note2.${noteHow(play.state.flags, b.mission)}`)] : []), ...(momentOf(play.state, b.mission) ? [w(`story.moment.${b.mission}.${momentOf(play.state, b.mission)}.after`)] : []), ...(chips.length ? [] : [w('story.delta.none')])], chips, archive, plate: plateFor(b.mission, 1), art, paper: archive ? WORKER_PAPER : null, go: w('story.card.continue'), remember: {label: w(play.state.flags[`memory:${b.mission}`] ? 'story.card.remembered' : 'story.card.remember'), done: !!play.state.flags[`memory:${b.mission}`]}}
   }
   // THE CUT (cut.ts): a long road to the next step is an edit, offered once a second while it holds; the arrival stays his
   const [cutOk, setCutOk] = useState(false), [cutN, setCutN] = useState(0)
@@ -2815,13 +2855,12 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
       {standZone === 'tunnel' && screen === 'playing' && !playAct && (() => {
         const comp = companionNow(), view = concourseOf({minute: matchMin, over: !!matchEnd.current, companion: comp?.who ?? null, companionNear: !!comp?.near, metAlready: !!play.state.flags[metFlag(liveM.current?.of ?? `w${play.state.week}d${play.state.day}`)]})
         const name = comp ? names[comp.who as PersonId] ?? w(`hood.who.${comp.who}`) : null
-        return <ConcourseBar gate={gateChoice ?? standMode.current}
-          endName={club.id==='panathinaikos'?'Gate 13':club.id==='hapoel-tel-aviv'?'Gate 5':'Behind goal'}
-          onGate={gate=>{standMode.current=gate;setGateChoice(gate);cue('objective')}}
-          w={w} view={view} companion={name} looked={concLooked} onLook={() => setConcLooked(v => !v)}
+        return <ConcourseBar w={w} view={view} companion={name} looked={concLooked} onLook={() => setConcLooked(v => !v)}
           onMeet={() => { if (!comp) return; const st = playRef.current.state, night = liveM.current?.of ?? `w${st.week}d${st.day}`; setPlay({...playRef.current, state: {...st, flags: {...st.flags, [metFlag(night)]: comp.who}}}); showBanner('minor', w(view.meet.key, {who: name ?? ''})); cue('objective'); window.setTimeout(persist, 0) }}
           onEnter={() => { const sp = level.hood?.stand; if (!sp) return; walkInRef.current = walkwaySpot(sp); showBanner('minor', w(view.enter.key)) }} />
       })()}
+      {/* the stand he came in by (standRoute.ts): its gate and where it is round the pitch, the first thing on the glass inside */}
+      {routeNow && inGround && screen === 'playing' && <div className={css.lgGlass + ' ' + css.lgStandRoute} role="status" data-life="hood-stand-route" data-stand={routeNow.stand} data-zone={routeNow.zone}>{w(routeNow.label, {gate: routeNow.gate ?? '', end: endName ?? ''})}</div>}
       {matchMin !== null && screen === 'playing' && <div className={css.lgGlass + ' ' + css.lgMatchClock} role="status" data-life="hood-match-clock" data-staged={liveM.current?.tl.order !== 'recorded'}>{w('hood.md.clock', {minute: String(matchMin)})}{liveM.current && liveM.current.tl.order !== 'recorded' && <small title={w('hood.md.clock.staged.label')} aria-label={w('hood.md.clock.staged.label')}>{w('hood.md.clock.staged')}</small>}</div>}
       {screen === 'film' && cine && <Cine w={w} film={cine.film} dress={cine.dress} year={cine.year} heroTop={cine.heroTop} club={club.id} lite={qualityEff === 'lite'} reduced={reducedEff} crest={club.things?.crest ?? null}
         signs={{ground: club.skin.stadium ?? null, end: null}} date={(on, y) => (on ? slateDate(on) : String(y))} sound={{play: cue, loop: (id, n, l) => { if (soundOn.current) soundRef.current?.loop(id, n, l) }}} onDone={endCine} />}

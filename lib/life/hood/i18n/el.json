@@ -15398,5 +15398,18 @@
 "story.know.ours.sixth-stoppage": "Ο {name} βάζει το έκτο στις καθυστερήσεις.",
 "story.know.other.scored": "Η {team} έβαλε {n} εκτός έδρας στην {ground}.",
 "story.know.other.final": "Απ’ το άλλο γήπεδο: {home} {h}–{a} {away}.",
-"story.know.other.unknown": "{home} – {away}: κανείς κοντά σου δεν είχε το τελικό σκορ."
+"story.know.other.unknown": "{home} – {away}: κανείς κοντά σου δεν είχε το τελικό σκορ.",
+"hood.route.label.family": "Η κερκίδα του · η μακριά πλευρά",
+"hood.route.label.family.n": "Θύρα {gate} · η μακριά πλευρά",
+"hood.route.label.ultras": "Πίσω απ’ την εστία",
+"hood.route.label.ultras.n": "Θύρα {gate} · πίσω απ’ την εστία",
+"hood.route.label.ultras.end": "{end} · πίσω απ’ την εστία",
+"hood.route.after.family": "Απ’ τη μακριά πλευρά: όλο το γήπεδο, και κάθε χειροκρότημα των αντρών γύρω σου.",
+"hood.route.after.family.n": "Απ’ τη Θύρα {gate}, τη μακριά πλευρά: όλο το γήπεδο, και κάθε χειροκρότημα των αντρών γύρω σου.",
+"hood.route.after.ultras": "Πίσω απ’ την εστία: μισό γήπεδο μέσα απ’ τις σημαίες, και η φωνή σου έμεινε στην κερκίδα.",
+"hood.route.after.ultras.n": "Απ’ τη Θύρα {gate}, πίσω απ’ την εστία: μισό γήπεδο μέσα απ’ τις σημαίες, και η φωνή σου έμεινε στην κερκίδα.",
+"hood.route.callback.family": "Την προηγούμενη φορά, η μακριά πλευρά. Το ίδιο σκαλί περιμένει.",
+"hood.route.callback.family.n": "Την προηγούμενη φορά, η Θύρα {gate}. Το ίδιο σκαλί περιμένει.",
+"hood.route.callback.ultras": "Την προηγούμενη φορά, πίσω απ’ την εστία. Η φωνή σου δεν γύρισε ποτέ ολόκληρη.",
+"hood.route.callback.ultras.n": "Την προηγούμενη φορά, η Θύρα {gate}. Η φωνή σου δεν γύρισε ποτέ ολόκληρη."
 }
