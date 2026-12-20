@@ -18,7 +18,9 @@ import {GROWN_MISSIONS} from './grownup'
 import type {Mission, RouteId, StageId, StoryState} from './types'
 import {heistSides} from './heist'
 import {TRACK_MISSIONS} from './tracks'
-import {SCRIPT_MISSIONS} from './script'
+import {SCRIPT_MISSIONS, actAfterSay} from './script'
+import {pace, type KeepStep} from './pace'
+import {wayAct} from './way-acts'
 
 export type LoveShape = 'inherited' | 'chosen' | 'carried' | 'handed-on'
 
@@ -53,6 +55,11 @@ export const LIFE_STAGES: readonly LifeStage[] = STAGES_AS_WRITTEN.map(s => ({..
 export const LIFE_SPINE: readonly (readonly string[])[] = LIFE_STAGES.flatMap(s => s.spine)
 /** every mission of the life: chapters, small jobs and standing work, and every club track's stations (each open only on its own club) */
 export const LIFE_MISSIONS: readonly Mission[] = [...LIFE_STAGES.flatMap(s => [...s.missions, ...s.sides, ...s.standing]), ...TRACK_MISSIONS, ...SCRIPT_MISSIONS, ...GROWN_MISSIONS]
+// the pace pass (pace.ts; owner, 20.12.2026): the road between two things he does is cut, one conversation is one line
+/** the steps the pace pass keeps: a line that opens a game, and the step the way's game opens after (read on the way as it stands) */
+export const paceKeep = (m: Mission, a: Mission['approaches'][number]): KeepStep => { const at = wayAct(m, a.id)?.at
+  return i => { const st = a.steps[i]; return i === at || (st?.do === 'talk' && actAfterSay(st.say) !== null) } }
+pace(LIFE_MISSIONS, paceKeep)
 
 export const stageById = (id: StageId): LifeStage => LIFE_STAGES.find(s => s.id === id)!
 /** the stage a given age is lived in (past forty-eight: the last one) */

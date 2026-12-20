@@ -3,5 +3,8 @@
  "clubId": "fenerbahce",
  "birthYear": 1978,
  "status": "proposed",
- "note": "1978, the life every club is handed (rule 139). Proposed; awaiting owner approval."
+ "note": "1978, the life every club is handed (rule 139). Proposed; awaiting owner approval.",
+ "chapterNights": {
+  "the-banner": "1988-03-19"
+ }
 }

@@ -9,6 +9,7 @@ import {RESTORE} from '@/lib/life/hood/story/drama/restore'
 import {ARCS_YOUNG} from '@/lib/life/hood/story/drama/arcs-young'
 import {ARCS_GROWN} from '@/lib/life/hood/story/drama/arcs-grown'
 import {WORKER_ADULT} from '@/lib/life/hood/story/drama/worker-adult'
+import {WORKER_NIGHT_SCENES} from '@/lib/life/hood/story/drama'
 import {CAST_BOOK, castEntry} from '@/lib/life/hood/castBook'
 import {ACTS} from '@/lib/life/hood/story/script/types'
 import {BRIDGE_IDS} from '@/lib/life/hood/film'
@@ -39,7 +40,8 @@ describe('every drama', () => {
     }
     for (const k of dramaKeys(d)) expect(hoodWord(k), k).not.toBe(k)
     for (const ch of d.choices) for (const f of ch.fx ?? []) if ('keep' in f) expect(storyWord(`story.keep.${f.keep}`)).not.toBe(`story.keep.${f.keep}`)
-    if (d.night) expect(LIFE_MISSIONS.some(m => m.id === d.night)).toBe(true)
+    // a chapter's night, or (THE WORKER's scenes about one real night) the scene's own row in the club layer
+    if (d.night) expect(LIFE_MISSIONS.some(m => m.id === d.night) || (WORKER_NIGHT_SCENES.includes(d.id) && d.night === d.id)).toBe(true)
   })
 })
 

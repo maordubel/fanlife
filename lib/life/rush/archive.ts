@@ -10,7 +10,7 @@
  * language it was recorded in. A row that does not say it was a final is not a final; a word list
  * that misses a language misses a row (it is never guessed into one).
  */
-import type {ArchiveRef} from '../universal/types'
+import type {ArchiveRef, MatchFacts} from '../universal/types'
 import type {AnchorKind} from './spec'
 
 export type ClubArchiveView = {
@@ -24,6 +24,8 @@ export type ClubArchiveView = {
   /** the recorded home ground's name, or null when the pack names none */
   ground: string | null
   anchors: ArchiveRef[]
+  /** day → the club's recorded scorers of that day's match, where its own record names them (`recordedDetails`) */
+  recorded?: Readonly<Record<string, MatchFacts>>
 }
 
 const FINAL = /\bfinals?\b|גמר|τελικ|endspiel|finale\b|finalu\b/i
