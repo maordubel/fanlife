@@ -6,7 +6,7 @@
  */
 import {describe, expect, it} from 'vitest'
 import {LIFE_MISSIONS, paceKeep} from '@/lib/life/hood/story/stages'
-import {DEEP_FROM, PACE_KEEP, pacedSteps, writtenSteps} from '@/lib/life/hood/story/pace'
+import {deepCut, PACE_KEEP, pacedSteps, writtenSteps} from '@/lib/life/hood/story/pace'
 import {HAPOEL_TA} from '@/lib/life/hood/story/tracks/hapoel-tel-aviv'
 import {trackMissions} from '@/lib/life/hood/story/tracks/build'
 import {stepsOf} from '@/lib/life/hood/story/director'
@@ -48,12 +48,12 @@ describe('the paced life', () => {
   it('every way of the life is already paced, and still has something to do', () => {
     for (const m of live) { const end = m.converge.do === 'talk' ? m.converge.who : null
       for (const a of m.approaches) {
-        expect(pacedSteps(a.steps, end, paceKeep(m, a), m.age >= DEEP_FROM), `${m.id}/${a.id}`).toEqual(a.steps)
+        expect(pacedSteps(a.steps, end, paceKeep(m, a), deepCut(m)), `${m.id}/${a.id}`).toEqual(a.steps)
         expect(a.steps.length, `${m.id}/${a.id}`).toBeGreaterThan(0)
         expect(stepsOf(m, a.id).at(-1)).toEqual(m.converge)
       } }
   })
-  it('the whole life, measured: walks 1200 → 1181 (20.12) → 878 (the deep cut, −27%), lines 850 → 684, on 1111 ways', () => {
+  it('the whole life, measured: walks 1200 → 1181 (20.12) → 880 (the deep cut, −25.5%), lines 850 → 684, on 1111 ways', () => {
     const ways = live.flatMap(m => m.approaches), legs = ways.flatMap(a => a.steps.filter(s => s.do !== 'talk')).length, lines = ways.flatMap(a => a.steps.filter(s => s.do === 'talk')).length
     expect(legs).toBeLessThanOrEqual(Math.floor(1181 * 0.75))
     expect(lines / ways.length).toBeLessThanOrEqual(0.62)

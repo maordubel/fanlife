@@ -4662,7 +4662,7 @@
 - **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A chapter of the spine.
 - **Who wants what:** Ofir gives it: “Walk back with me. The old way.”
 - **What changes:** the life remembers `story:life-written`
-- **Playable action:** He plays “His pace”: Step when his foot lands. Before it: reach The ground.
+- **Playable action:** He plays “His pace”: Step when his foot lands. Before it: reach The ground → reach The pitch.
 - **Establishing shot:** Wide on The ground (Bloomfield Stadium on Sheerit Israel), the gold hour, 17:30. Slate: Bloomfield Stadium on Sheerit Israel · the gold hour · 17:30.
 - **Blocking:** Ofir at The ground; he comes in from the street side and moves by his own steps; nobody walks him there.
 - **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 17:30. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The corner where you first waited. Somebody is waiting there now.”). During “His pace” the camera does not move: precision input.
@@ -4672,7 +4672,7 @@
 - **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** Stop a minute → no line: the aftermath card says it · Nod, and walk on → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
-- **Contract (§4):** hook “Walk back with me. The old way.” · need: Ofir asks it · collision “The corner where you first waited. Somebody is waiting there now.” · approaches: 1 step in the first way · play: His pace: Step when his foot lands · complication: Stop a minute / Nod, and walk on · payoff the aftermath card · aftermath: the life remembers `story:life-written`
+- **Contract (§4):** hook “Walk back with me. The old way.” · need: Ofir asks it · collision “The corner where you first waited. Somebody is waiting there now.” · approaches: 2 steps in the first way · play: His pace: Step when his foot lands · complication: Stop a minute / Nod, and walk on · payoff the aftermath card · aftermath: the life remembers `story:life-written`
 
 **The offer**
 
@@ -4686,12 +4686,14 @@
 1. **The route you learned at eight** `the-old-route`
    1. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
       - **Mini-game opens here:** “His pace” (`dads-pace`) — Step when his foot lands. How: Tap when his foot lands. Not before, not after. Then swipe up for the phone and call. Scene: A night road after the last bus. Two walkers, one slower..
+   2. Go to The pitch (on HaRav Kook) — objective: “To the pitch”
    - **What this way changes:** Ofir +1 (bond)
 
 2. **Slowly, talking** `slowly`
    1. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
       - **Mini-game opens here:** “His pace” (`dads-pace`) — Step when his foot lands. How: Tap when his foot lands. Not before, not after. Then swipe up for the phone and call. Scene: A night road after the last bus. Two walkers, one slower..
    2. Talk to Ofir (The corner): Ofir: “Remember when you couldn’t see over this wall?”
+   3. Go to The pitch (on HaRav Kook) — objective: “To the pitch”
    - **What this way changes:** Ofir +2 (bond)
 
 **The turn (told as it happens, after his first step)**

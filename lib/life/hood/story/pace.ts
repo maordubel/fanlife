@@ -17,7 +17,7 @@
  * pass took 1200 → 1181). Past childhood (from thirteen), a `reach` that is not the step the way's game opens on is pure
  * travel: it carries no line, no act and no fetch, so it is cut wherever it stands (two walks to one place are one place,
  * a walk before a line is the line). A way is never left empty: a way that is only a walk keeps its last walk. Childhood
- * keeps its walks (the first streets he learns are the story there).
+ * keeps its walks (the first streets he learns are the story there), and so does the last chapter, which walks them back.
  */
 import type {Mission, StoryStep} from './types'
 
@@ -59,6 +59,10 @@ const WRITTEN = new WeakMap<object, readonly StoryStep[]>()
 export const writtenSteps = (a: Mission['approaches'][number]): readonly StoryStep[] => WRITTEN.get(a) ?? a.steps
 /** the deep cut applies from this age (childhood, six to twelve, keeps its walks) */
 export const DEEP_FROM = 13
+/** chapters whose walk IS the story, kept from the deep cut: the last chapter walks back, stop by stop, the route learned at
+ *  eight (ending.ts → LAST, WAY_IN) */
+export const WALK_IS_THE_STORY: ReadonlySet<string> = new Set(['the-way-home'])
+export const deepCut = (m: Pick<Mission, 'id' | 'age'>): boolean => m.age >= DEEP_FROM && !WALK_IS_THE_STORY.has(m.id)
 export function pace(missions: readonly Mission[], keep: (m: Mission, a: Mission['approaches'][number]) => KeepStep = () => NONE): void {
   for (const m of missions) {
     for (const a of m.approaches) if (!WRITTEN.has(a)) WRITTEN.set(a, a.steps.map(s => ({...s})))
@@ -67,7 +71,7 @@ export function pace(missions: readonly Mission[], keep: (m: Mission, a: Mission
     for (const a of m.approaches) {
       if (PACED.has(a)) continue
       PACED.add(a)
-      ;(a as {steps: StoryStep[]}).steps = pacedSteps(a.steps, end, keep(m, a), m.age >= DEEP_FROM)
+      ;(a as {steps: StoryStep[]}).steps = pacedSteps(a.steps, end, keep(m, a), deepCut(m))
     }
   }
 }
