@@ -9,6 +9,24 @@
 import {detail} from './human/finish'
 import {gaitPose} from '@/lib/life/motion/gait'
 import * as THREE from 'three'
+import type {IdleKind} from '../hood/streetWear'
+
+type ArmPose = readonly [number, number, number]
+/** a stand-in's still idle arms: [left shoulder x, z, elbow x] [right …], the grip of the hands, the head's nod */
+const IDLE_ARM: Partial<Record<IdleKind, readonly [ArmPose | null, ArmPose | null, number, number]>> = {
+  crossed: [[-0.62, 0.42, -1.95], [-0.62, -0.42, -1.95], 0, 0],
+  pockets: [[0.14, -0.2, -0.4], [0.14, 0.2, -0.4], 1, 0],
+  behind: [[0.5, 0.12, -0.75], [0.5, -0.12, -0.75], 0, 0],
+  hip: [[0.15, -0.62, -1.7], null, 0, 0],
+  phone: [null, [-0.55, -0.2, -1.8], 0.8, 0.35],
+  paper: [[-0.55, 0.18, -1.35], [-0.55, -0.18, -1.35], 0.7, 0.3],
+  camera: [[-0.55, 0.18, -1.35], [-0.55, -0.18, -1.35], 0.7, 0],
+}
+/** ease a shoulder and its elbow towards an idle pose by `w` */
+function armTo(sh: THREE.Object3D | undefined, el: THREE.Object3D | undefined, w: number, sx: number, sz: number, ex: number) {
+  if (sh) { sh.rotation.x += (sx - sh.rotation.x) * w; sh.rotation.z += (sz - sh.rotation.z) * w }
+  if (el) el.rotation.x += (ex - el.rotation.x) * w
+}
 
 /* ---- shared textures (the whole app's lifetime; never disposed per stage) ----
    the fabric swatches and the iris plates are the realism pack TOWN already ships (public/life/town, REALISM-ASSETS.md):
@@ -349,6 +367,8 @@ export type Pose = {
   cycle?: {crank: number; barY: number; barZ: number; barW: number} | null
   /** the skinned people only (`human/`): where the right and the left hand should arrive, in the world; down on one knee to a child (0 … 1) */
   reach?: {x: number; y: number; z: number} | null; reachL?: {x: number; y: number; z: number} | null; kneel?: number
+  /** how he stands when nothing else has his body (hood/streetWear.ts); a stand-in also reads its own `userData.idle` */
+  idle?: IdleKind | null
 }
 
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v))
@@ -491,6 +511,17 @@ export function pose(fig: THREE.Object3D, st: Pose, t: number, dt: number): void
   if (st.scarfUp) { const w = Math.sin(t * 8 + u.phase) * 0.12; J.shoulderL!.rotation.x = -2.9; J.shoulderR!.rotation.x = -2.9; J.shoulderL!.rotation.z = -0.25 + w; J.shoulderR!.rotation.z = 0.25 + w; J.elbowL!.rotation.x = -0.35; J.elbowR!.rotation.x = -0.35 }
   if (st.knees) { J.spine!.rotation.x = 0.85; headX = -0.6; J.shoulderL!.rotation.x = -0.45; J.shoulderR!.rotation.x = -0.45; J.elbowL!.rotation.x = -0.3; J.elbowR!.rotation.x = -0.3; J.hipL!.rotation.x = -0.35; J.hipR!.rotation.x = -0.35; J.kneeL!.rotation.x = 0.55; J.kneeR!.rotation.x = 0.55; J.pelvis!.position.y = 0.84 }
   if (st.stumble) { J.spine!.rotation.x = -0.3; J.shoulderL!.rotation.z = -1.2; J.shoulderR!.rotation.z = 1.2; J.shoulderL!.rotation.x = -0.5; J.shoulderR!.rotation.x = -0.5; headX = -0.2 }
+  // his own way of standing (hood/streetWear.ts), while nothing else has his arms: the stand-in's take on the human's idle
+  const idleK = st.idle ?? (u as {idle?: IdleKind}).idle
+  if (idleK && idle > 0.02 && !st.gesture && !st.carry && !st.ticket && !st.celebrate && !st.wave && !st.scarfUp && !st.sit && !st.ride && !st.knees && !st.talk && !(st.speak ?? 0)) {
+    const w = idle, still = IDLE_ARM[idleK]
+    let grip = 0
+    if (still) { const [L, R, g, hd] = still; if (L) armTo(J.shoulderL, J.elbowL, w, L[0], L[1], L[2]); if (R) armTo(J.shoulderR, J.elbowR, w, R[0], R[1], R[2]); grip = g; headX += hd * w }
+    else if (idleK === 'count') { armTo(J.shoulderL, J.elbowL, w, -0.35, 0.15, -1.3); armTo(J.shoulderR, J.elbowR, w, -0.35, -0.15, -1.3 - 0.15 * Math.max(0, Math.sin(t * 2.4 + S.seed))); headX += 0.4 * w }
+    else if (idleK === 'drum') { const d = t * 4.2 + S.seed; armTo(J.shoulderL, J.elbowL, w, -0.05, -0.05, -0.6 - 0.2 * Math.max(0, Math.sin(d))); armTo(J.shoulderR, J.elbowR, w, -0.05, 0.05, -0.6 - 0.2 * Math.max(0, Math.sin(d + Math.PI))); grip = 0.8 }
+    else if (idleK === 'watch') { const f = (t / 9 + S.seed) % 1, b = clamp(f / 0.05, 0, 1) * (1 - clamp((f - 0.17) / 0.05, 0, 1)); if (b > 0) { armTo(J.shoulderL, J.elbowL, w, -0.6 * b, 0.35 * b, -1.9 * b); headX += 0.35 * b * w } }
+    if (live && grip) { curl(J.handR, grip * w, grip * w, grip * 0.5 * w); curl(J.handL, grip * w, 0, 0) }
+  }
   // what the arms say: a gesture eases in over what the body was doing and eases out again
   const gName = st.gesture ?? ''
   if (gName !== S.gName) { S.gName = gName; S.gT = 0 } else S.gT += dt
