@@ -38,7 +38,7 @@ import {PeopleWork} from './PeopleWork'
 import {peopleWorkOf} from '@/lib/life/hood/people'
 import {applyPrint, readPrint} from '@/lib/life/hood/print'
 import {afterPick, castBookName, castEntry, castHere, castMeet} from '@/lib/life/hood/castBook'
-import {LOCAL_FALLBACK, localVars} from '@/lib/life/hood/story/drama/local'
+import {localVars} from '@/lib/life/hood/story/drama/local'
 import {DRAMAS, FARES, dramaActDone, dramaById, lineKey, dramaChoose, dramaFor, dramaScript, dramaStay, parseDramaEffect, type DramaOutcome} from '@/lib/life/hood/story/drama'
 import {dramaFace} from '@/lib/life/hood/story/drama/faces'
 import {WORKER_PLACES, loadWorker, workerDrama, workerFor, workerNext} from '@/lib/life/hood/story/drama/worker'
@@ -103,7 +103,7 @@ import {streetLine, type StreetWho} from '@/lib/life/hood/streetTalk'
 import {atBarrier, inStand, inTunnel, onWalkway, pitchCentre, walkwaySpot} from '@/lib/life/hood/places/stand'
 import {terraceFlags, type Terrace} from '@/lib/life/hood/terrace'
 import {concourseOf, metFlag} from '@/lib/life/hood/concourse'
-import {atGate, cutInto, streetGates, routeCallback, routeFlags, routeFor, routeOfMission, standAtGate, standRoute, type Stand, type StandRoute} from '@/lib/life/hood/standRoute'
+import {atGate, cutInto, endNameKey, streetGates, routeCallback, routeFlags, routeFor, routeOfMission, standAtGate, standRoute, type Stand, type StandRoute} from '@/lib/life/hood/standRoute'
 import {districtGates} from '@/lib/life/hood/district/standGates'
 import {ConcourseBar, PitchBar, TerraceBar} from './StandBars'
 import {CityMap} from './CityMap'
@@ -1523,7 +1523,8 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
   const gates = useMemo(() => { const d = sl.level.hood?.city?.district, sp = sl.level.hood?.stand
     return streetGates(d && (d.club === 'hapoel-tel-aviv' || d.club === 'panathinaikos') ? districtGates(d) : null, d?.rooms.find(r => r.id === 'ground')?.door ?? null, (x, z) => !!sp && inStand(sp, x, z)) }, [sl])
   const endGate = gates.end
-  const endName = local.ground !== LOCAL_FALLBACK.ground ? local.ground : null
+  // the end's own name, in his language, only where it carries no number (a number comes from CLUB_GATES alone)
+  const endName = (k => { const t = k ? w(k) : null; return t && !/\d/.test(t) ? t : null })(endNameKey(club.id, streetYear))
   const endNameRef = useRef(endName); endNameRef.current = endName
   const companionNow = (): {who: string; near: boolean} | null => {
     const run = runRef.current, ppl = level.hood?.people ?? [], pg = pgRef.current
@@ -1994,6 +1995,8 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
               if (atGate(endGate, sim.x, sim.z) && !inStand(sp, sim.x, sim.z)) enterRoute('ultras', night)
               else if (sim.z < sp.wallZ && inTunnel(sp, sim.x, sim.z)) enterRoute(gates.door ?? standMode.current, night)
             } }
+          // no crowd today: no route, so neither its tag nor its sound reaches the empty stand
+          else if (routeRef.current) { routeRef.current = null; setRouteNow(null) }
           { const ig = !!sp && (inStand(sp, sim.x, sim.z) || atBarrier(sp, sim.x, sim.z)); setInGround(v => v === ig ? v : ig) }
           setStandZone(z0 => (z0 === z ? z0 : z)); if (z === 'walkway' || !sp) walkInRef.current = null } }
       // after school hours nobody is in the yard: its children leave the level too (a stander is solid in the sim)

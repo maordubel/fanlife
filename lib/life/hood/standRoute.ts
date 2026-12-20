@@ -16,6 +16,8 @@
  */
 import {CLUB_GATES, type GatePhase} from './cinema/gate'
 import {gateFor} from './district/standGates'
+import {CITY_WORDS} from './city/city-words'
+import {endStandKey} from './story/drama/local'
 
 export type Stand = 'family' | 'ultras'
 /** where the stand is round the pitch: the long side at the halfway line, or the end behind a goal */
@@ -127,4 +129,15 @@ export function streetGates(g: {family: {x: number; z: number}; ultras: {x: numb
   const df = Math.hypot(g.family.x - door.x, g.family.z - door.z), du = Math.hypot(g.ultras.x - door.x, g.ultras.z - door.z)
   const doorIs: Stand | null = Math.min(df, du) > near ? null : df <= du ? 'family' : 'ultras'
   return {door: doorIs, end: doorIs !== 'ultras' && !insideStand(g.ultras.x, g.ultras.z) ? g.ultras : null}
+}
+
+/**
+ * The end's own name for the label `hood.route.label.ultras.end`: the city map's localised key, and only when it carries
+ * no number. A number on screen comes from `CLUB_GATES` alone (rule life-gate-numbers): AEK's "Gate 21" and Olympiacos's
+ * "Gate 7" are not recorded there, so their end stays "Behind the goal" until the owner records them.
+ */
+export function endNameKey(club: string | null | undefined, year: number | null = null): string | null {
+  if (!club) return null
+  const k = endStandKey(club, year)
+  return k && CITY_WORDS[k] && !/\d/.test(CITY_WORDS[k]!) ? k : null
 }

@@ -12,6 +12,10 @@ import {districtGates} from '@/lib/life/hood/district/standGates'
 import {hoodLevel, type HoodClub} from '@/lib/life/hood/level'
 import {inStand, inTunnel, onWalkway} from '@/lib/life/hood/places/stand'
 import {openGround} from '@/lib/life/rush/sim'
+import {endNameKey} from '@/lib/life/hood/standRoute'
+import {hoodWord} from '@/lib/life/hood/words'
+import {setScreenLang} from '@/lib/life/hood/lang'
+import {CLUB_GATES} from '@/lib/life/hood/cinema/gate'
 import {atGate, cutInto, ROUTE_LAST, routeCallback, routeFlags, routeFor, routeOfMission, STAND_CAMERA, standAtGate, standRoute, streetGates, type StandRoute} from '@/lib/life/hood/standRoute'
 
 const en = screenLines()
@@ -78,6 +82,32 @@ describe('the two routes reach two different stands', () => {
   })
 })
 
+describe('a number on a route label comes from CLUB_GATES alone (rule life-gate-numbers)', () => {
+  const CLUBS = ['hapoel-tel-aviv', 'aek-athens', 'panathinaikos', 'olympiacos', 'celtic', 'zrinjski-mostar', 'partizan-belgrade', 'atalanta', 'st-pauli', 'fenerbahce', 'raja-casablanca', 'hapoel-petah-tikva']
+  it('in every language, every year, both stands: no digit but the recorded gate', () => {
+    try {
+      for (const [lang, table] of [['en', {}], ['he', he], ['el', el]] as const) {
+        setScreenLang(lang, table as Record<string, string>)
+        for (const club of CLUBS) for (let year = 1960; year <= 2026; year += 2) {
+          const k = endNameKey(club, year), endName = k ? hoodWord(k) : null
+          for (const stand of ['family', 'ultras'] as const) {
+            const r = standRoute(club, stand, {endName}), allowed = CLUB_GATES[club]?.[stand] ?? ''
+            for (const key of [r.label, r.after, r.callback]) {
+              const text = hoodWord(key, {gate: r.gate ?? '', end: endName ?? ''})
+              expect(text.replace(/\d+/g, d => (d === allowed ? '' : d)), `${lang} ${club} ${year} ${stand} ${key}: ${text}`).not.toMatch(/\d/)
+            }
+          }
+        }
+      }
+    } finally { setScreenLang('en', {}) }
+  })
+  it('AEK and Olympiacos keep their ends unnumbered until the owner records them; a named end is said in his language', () => {
+    expect(endNameKey('aek-athens', 1990)).toBeNull(); expect(endNameKey('olympiacos', 2000)).toBeNull()
+    expect(endNameKey('celtic', 1980)).toBe('city.stand.jungle')
+    expect(endNameKey('zrinjski-mostar', 2000)).toBeNull()   // an English-only phrase is not lent to he/el
+  })
+})
+
 describe('the routes in the real street', () => {
   for (const id of ['hapoel-tel-aviv', 'panathinaikos']) it(`${id}: the match cut lands in the tunnel, a step from the walkway`, () => {
     const raw = JSON.parse(readFileSync(`public/life/city/${id}.json`, 'utf8'))
@@ -112,5 +142,9 @@ describe('no gate choice in the tunnel', () => {
     for (const bad of ['onGate', 'gateChoice', 'endName=', "'Gate 13'", "'Gate 5'", "'Behind goal'"]) { expect(tunnel, bad).not.toContain(bad); expect(host, bad).not.toContain(bad) }
     // the stand is fixed at the gate he walks through, in the street
     expect(host).toContain('enterRoute(')
+    // a scripted mission that played its own gate (and its film) at the ground gets no second film at the door
+    expect(host).toMatch(/if \(!\(mission && GATE_MISSIONS\.includes\(mission\) && gateRef\.current\.has\(mission\)\)\)/)
+    // no crowd: the route, its tag and its sound are cleared
+    expect(host).toContain('else if (routeRef.current) { routeRef.current = null; setRouteNow(null) }')
   })
 })
