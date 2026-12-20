@@ -98,7 +98,7 @@ def s_photo(sid, sp, t0, dur, c):
     a, b = KB[sp.get('kb', 'in')]
     tag = ''
     if sp.get('title'):
-        tag = f'''<div class="ptag" style="{sp.get('tagpos','left:90px;top:120px')}"><div class="kick">{E(sp.get('kicker',''))}</div><div class="stencil" style="font-size:{sp.get('size',120)}px">{sp['title']}</div>{f'<div class="gr" style="font-size:52px;color:var(--paper)">{E(sp["gr"])}</div>' if sp.get('gr') else ''}</div>'''
+        tag = f'''<div class="ptag" style="{sp.get('tagpos','left:90px;top:200px')}"><div class="kick">{E(sp.get('kicker',''))}</div><div class="stencil" style="font-size:{sp.get('size',120)}px">{sp['title']}</div>{f'<div class="gr" style="font-size:52px;color:var(--paper)">{E(sp["gr"])}</div>' if sp.get('gr') else ''}</div>'''
     stamp = f'<div class="stamp" style="{sp.get("stamppos","right:140px;bottom:240px")}">{E(sp["stamp"])}</div>' if sp.get('stamp') else ''
     shade = '' if sp.get('noshade') else '<div class="shade"></div>'
     filt = ' bw' if sp.get('bw') else ''
@@ -125,7 +125,7 @@ def s_paper(sid, sp, t0, dur, c):
     an.append(f"tl.fromTo('#{sid} .pz',{{scale:1}},{{scale:1.06,duration:{dur},ease:'none'}},{t0:.2f});")
     bgimg = f'<div class="full"><img class="kb bw" src="assets/{sp["img"]}" style="opacity:{sp.get("imgop",0.18)}"></div>' if sp.get('img') else ''
     cls = '' if sp.get('dark') else ' paper'
-    h = f'<div class="full{cls}" style="background-color:{bg}">{bgimg}<div class="pz" style="position:absolute;inset:0;color:{col};padding:{sp.get("pad","170px 140px")};box-sizing:border-box;text-align:{sp.get("align","left")}">{"".join(rows)}</div></div>'
+    h = f'<div class="full{cls}" style="background-color:{bg}">{bgimg}<div class="pz" style="position:absolute;inset:0;color:{col};padding:{sp.get("pad","230px 140px")};box-sizing:border-box;text-align:{sp.get("align","left")}">{"".join(rows)}</div></div>'
     return h, an
 
 
