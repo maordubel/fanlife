@@ -417,7 +417,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
 
   const addLamps = (half: number, from: number, to: number, every: number) => {
     for (let z = from; z > to; z -= every) lampZ.push(z)
-    if (dusk) { for (let k = 0; k < (lite ? 3 : 5); k++) { const pl = new THREE.PointLight('#ffa862', 40, 20, 1.6); scene.add(pl); lampLights.push(pl) } return }
+    if (dusk) { for (let k = 0; k < (lite ? 3 : 5); k++) { const pl = new THREE.PointLight('#ff9c62', 40, 20, 1.6); scene.add(pl); lampLights.push(pl) } return }
     const poles = new THREE.InstancedMesh(keep(new THREE.CylinderGeometry(0.07, 0.1, 6.5, 8)), keep(std('#22252c')), lampZ.length * 2)
     const heads = new THREE.InstancedMesh(keep(new THREE.CapsuleGeometry(0.14, 0.9, 4, 8).rotateZ(Math.PI / 2)), keep(new THREE.MeshBasicMaterial({color: C('#ffd9b8').multiplyScalar(night ? 3.2 : 1), toneMapped: false})), lampZ.length * 2)
     const pools = new THREE.InstancedMesh(keep(new THREE.PlaneGeometry(1, 1)), keep(new THREE.MeshBasicMaterial({map: glowTex, color: C('#ff9c5c').multiplyScalar(night ? 0.85 : 0), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending})), lampZ.length * 2)
@@ -1366,7 +1366,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   }
   let occluders: THREE.Object3D[] | null = null, occGen = 0, under = false
   const talkPos = new THREE.Vector3(), talkLook = new THREE.Vector3(), talkWant = new THREE.Vector3(), talkAim = new THREE.Vector3()
-  const talkLight = new THREE.PointLight('#ffc79a', 0, 6, 1.8); if (level.hood) scene.add(talkLight)
+  const talkLight = new THREE.PointLight('#ffbf9a', 0, 6, 1.8); if (level.hood) scene.add(talkLight)
   const eyeH = () => child ? 1.2 : 1.62
 
   // QA stand only: the lens held on one person (`portrait`)

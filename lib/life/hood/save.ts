@@ -3,7 +3,7 @@
  * One save per club, namespaced by the club id. A browser without storage (private mode, blocked, full) is never an error:
  * every function answers "nothing saved" and the game plays on.
  */
-import {nearestOpen} from '../rush/sim'
+import {doorReturn, nearestOpen, openGround} from '../rush/sim'
 import type {HoodRun, JobState} from './run'
 import type {PlaceId} from './types'
 import {newLife} from './story/director'
@@ -12,7 +12,7 @@ import {readBinds} from './keymap'
 
 /** the story's own part of a save: the director's state, and where the open mission stands in the street */
 export type StorySave = {state: StoryState; /** the open mission's approach, as `mission/approach` */ plan: string | null; /** the complication's answer, once given */ choice: string | null}
-export type HoodSave = {v: 1; name: string; job: JobState; step: number; got: boolean[]; x: number; z: number; /** which way he faced (absent in older saves: he faces up the street) */ heading?: number; t: number; waypoint: PlaceId | null; wear: boolean; /** absent in a save from before the story: such a save starts the story at its beginning */ story?: StorySave; /** the street's clock, minutes of the day (absent in a save from before the day turned: it opens on the matchday afternoon) */ clock?: number; /** THE ALBUM's stickers found in the street, by id, in the order found */ cards?: string[]; /** the kit years bought off the kiosk rail (cupboard.ts) */ shirts?: number[]; /** the same shirts by their kit-index id (kitIds.ts): the id holds when the archive is re-cut */ kits?: string[]; /** the story day of the last slip filled in (slip.ts) */ slip?: string; /** when this copy was written (ms since 1970): a tie-break between devices (cloud.ts) */ at?: number; /** the cloud revision this copy last agreed with (0: never synced) */ rev?: number; /** the life as it stood before the decision now being played (story/miss.ts): Try again puts it back */ miss?: MissSnap}
+export type HoodSave = {v: 1; name: string; job: JobState; step: number; got: boolean[]; x: number; z: number; /** which way he faced (absent in older saves: he faces up the street) */ heading?: number; t: number; waypoint: PlaceId | null; wear: boolean; /** absent in a save from before the story: such a save starts the story at its beginning */ story?: StorySave; /** the street's clock, minutes of the day (absent in a save from before the day turned: it opens on the matchday afternoon) */ clock?: number; /** THE ALBUM's stickers found in the street, by id, in the order found */ cards?: string[]; /** the kit years bought off the kiosk rail (cupboard.ts) */ shirts?: number[]; /** the same shirts by their kit-index id (kitIds.ts): the id holds when the archive is re-cut */ kits?: string[]; /** the story day of the last slip filled in (slip.ts) */ slip?: string; /** the city cut this was saved on (district/level.ts CITY_LAYOUT; absent in a save from before) */ lay?: number; /** when this copy was written (ms since 1970): a tie-break between devices (cloud.ts) */ at?: number; /** the cloud revision this copy last agreed with (0: never synced) */ rev?: number; /** the life as it stood before the decision now being played (story/miss.ts): Try again puts it back */ miss?: MissSnap}
 /** the snapshot taken before a decision that can be missed: the mission, and the whole save as it stood (never itself holding a snapshot) */
 export type MissSnap = {mission: string; at: HoodSave}
 export type HoodSettings = {sound: boolean; invert: boolean; quality: 'lite' | 'high' | null; reduced: boolean; /** the score's volume, 0..1 (music.ts): off, low or normal */ music: number; /** keep the screen awake while playing (lifecycle.ts, wake.ts) */ keepAwake: boolean; /** the performance meter over the game (perf.ts) */ perf?: boolean; /** story sounds as words, sound on or off (soundCaption.ts); absent: on */ captions?: boolean; /** his own keys (keymap.ts) */ keys?: import('./keymap').KeyBinds; /** the narrator and the characters' voices (voice.ts); absent: on */ voices?: boolean; /** the language of the texts on the screen (lang.ts); absent: the club's own */ lang?: import('./lang').Lang}
@@ -68,6 +68,7 @@ export function parseSave(raw: string | null): HoodSave | null {
       ...(Array.isArray(o.kits) ? {kits: [...new Set(strs(o.kits, 200).filter(x => x.length <= 120))]} : {}),
       ...(Array.isArray(o.shirts) ? {shirts: [...new Set(o.shirts.filter((x): x is number => Number.isInteger(x) && x > 1850 && x < 2200))].slice(0, 200)} : {}),
       ...(typeof o.slip === 'string' && /^w\d{1,4}d\d$/.test(o.slip) ? {slip: o.slip} : {}),
+      ...(typeof o.lay === 'number' && Number.isInteger(o.lay) && o.lay > 0 ? {lay: o.lay} : {}),
       ...(typeof o.at === 'number' && Number.isFinite(o.at) && o.at > 0 ? {at: Math.floor(o.at)} : {}),
       ...(typeof o.rev === 'number' && Number.isInteger(o.rev) && o.rev >= 0 ? {rev: o.rev} : {}),
       ...(isObj(o.miss) && typeof o.miss.mission === 'string' && /^[a-z0-9-]{1,60}$/.test(o.miss.mission) ? (() => { const at = parseSave(JSON.stringify({...(o.miss.at as object), miss: undefined})); return at ? {miss: {mission: o.miss.mission as string, at}} : {} })() : {}),
@@ -137,7 +138,7 @@ export function writeSettings(store: Store | null, s: HoodSettings): void { try 
 
 export function snapshot(run: HoodRun, name: string, waypoint: PlaceId | null, wear: boolean, story?: StorySave, clock?: number, cards?: readonly string[], more?: {shirts?: readonly number[]; kits?: readonly string[]; slip?: string | null; miss?: MissSnap | null}): HoodSave {
   const {sim} = run
-  return {v: 1, name, job: run.job, step: sim.step, got: [...sim.got], x: sim.x, z: sim.z, heading: Math.round(sim.heading * 1000) / 1000, t: sim.t, waypoint, wear, ...(story ? {story} : {}), ...(typeof clock === 'number' ? {clock: Math.round(clock * 10) / 10} : {}), ...(cards?.length ? {cards: [...cards]} : {}), ...(more?.shirts?.length ? {shirts: [...more.shirts]} : {}), ...(more?.kits?.length ? {kits: [...more.kits]} : {}), ...(more?.slip ? {slip: more.slip} : {}), ...(more?.miss ? {miss: more.miss} : {}), at: Date.now()}
+  return {v: 1, name, job: run.job, step: sim.step, got: [...sim.got], x: sim.x, z: sim.z, heading: Math.round(sim.heading * 1000) / 1000, t: sim.t, waypoint, wear, ...(story ? {story} : {}), ...(typeof clock === 'number' ? {clock: Math.round(clock * 10) / 10} : {}), ...(cards?.length ? {cards: [...cards]} : {}), ...(more?.shirts?.length ? {shirts: [...more.shirts]} : {}), ...(more?.kits?.length ? {kits: [...more.kits]} : {}), ...(more?.slip ? {slip: more.slip} : {}), ...(more?.miss ? {miss: more.miss} : {}), ...(run.level.hood?.city?.layout ? {lay: run.level.hood.city.layout} : {}), at: Date.now()}
 }
 
 /** put a saved life back into a fresh run; a save that no longer fits the level restores only what fits */
@@ -151,6 +152,17 @@ export function restore(run: HoodRun, s: HoodSave): void {
   if (s.x >= b.x0 && s.x <= b.x1 && s.z >= b.z0 && s.z <= b.z1) {
     // Older layouts stored absolute positions. Resolve once before the first camera frame.
     // Keep the fresh spawn if only a distant road (possibly across the city) fits.
+    // A plan this layout set beside its street (district/level.ts → moved) carries a save that stood in its old lot along
+    // with it, so he is still in the same room; where the carried spot is not open, he steps out of that room's door.
+    const was = s.lay === level.hood?.city?.layout ? undefined : level.hood?.city?.moved?.find(m => s.x >= m.lot.x0 && s.x <= m.lot.x1 && s.z >= m.lot.z0 && s.z <= m.lot.z1)
+    if (was) {
+      const to = {x: s.x + was.dx, z: s.z + was.dz}
+      const at = openGround(level, to.x, to.z) ? to : doorReturn(level, was)
+      sim.x = at.x; sim.z = at.z
+      if (typeof s.heading === 'number' && Number.isFinite(s.heading)) sim.heading = s.heading
+      sim.t = s.t
+      return
+    }
     const pos = level.hood?.city?.district ? nearestOpen(level, s.x, s.z, 8) : s
     if (pos && Math.hypot(pos.x - s.x, pos.z - s.z) <= 8 &&
         pos.x >= b.x0 && pos.x <= b.x1 && pos.z >= b.z0 && pos.z <= b.z1) {

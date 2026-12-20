@@ -8,9 +8,9 @@
 import {castEntry} from '../castBook'
 import {standFloor} from '../places/stand'
 import {solidThings} from '../places/venue'
-import {BUS,beside,cumOf} from './bus'
+import {cumOf,shelterOf} from './bus'
 import {roomOf, streetObject} from './direction'
-import {behindFront, fitWalks, kerbside, onRoad, prepareFronts, prepareNature, prepareOpen} from './footprints'
+import {behindFront, fitWalks, kerbside, onRoad, placeShelters, prepareFronts, prepareNature, prepareOpen} from './footprints'
 import {nearestOpen, openGround, standSpot} from '@/lib/life/rush/sim'
 import {streetSeats} from './streetSeats'
 import {cutStreets, settleRoom, streetBands, type Settled} from './settle'
@@ -65,6 +65,10 @@ const lengthOf = (p: V[]) => p.reduce((s, q, i) => i ? s + Math.hypot(q.x - p[i 
 
 export type CityRooms = {lots: Rect[]}
 
+/** the cut of the pilot cities whose plans stand beside their streets (20.12.2026); a save without it, or with an older
+ *  one, was made on the cut before and is carried into its room's new lot on restore (save.ts) */
+export const CITY_LAYOUT = 2
+
 /** the name of the named street nearest a point (a door's address) */
 function nearestStreet(d: District, p: V): string | null {
   let best: string | null = null, bd = Infinity
@@ -87,7 +91,8 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
     d.rooms = d.rooms.map(r => { if (r.id === 'bus' || r.id === 'ground' || !onRoad(probe, r.door.x, r.door.z, 0)) return r
       const q = kerbside(probe, r.door.x, r.door.z, 24, 0.8); return q ? {...r, door: q} : r })
     // every door in use has its address: one the source left without a street takes the named street its door is on
-    d.rooms = d.rooms.map(r => r.street ? r : {...r, street: nearestStreet(d, r.door)}) }
+    d.rooms = d.rooms.map(r => r.street ? r : {...r, street: nearestStreet(d, r.door)})
+    placeShelters(d) }
   const doorOf = (id: RoomId): V | null => { const r = R(id); return r ? r.door : null }
 
   /* where each room's plan stands in the made-up street, and where its real place is */
@@ -123,7 +128,7 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
   }
   if(pilot && d.bus?.stops.length){
     const bus=d.bus,cum=cumOf(bus.line),marker=doorOf('bus')
-    const stop=bus.stops.map(s=>beside(bus.line,cum,s.d,BUS.shelter)).sort((a,b)=>marker?
+    const stop=bus.stops.map((_,i)=>shelterOf(bus,cum,i)).sort((a,b)=>marker?
       Math.hypot(a.x-marker.x,a.z-marker.z)-Math.hypot(b.x-marker.x,b.z-marker.z):0)[0]!
     // The map and the interaction must both point at the waiting side of the shelter.
     const room=R('bus')
@@ -137,6 +142,7 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
     d.streets = cutStreets(d.streets, shifted({x0: Math.min(st.pitch.x0, st.far.x0) - 2, x1: Math.max(st.pitch.x1, st.far.x1) + 2, z0: st.far.z0 - st.far.rows * st.far.depth - 2, z1: st.wallZ + 0.5}, g.x, g.z), 8, true) }
   /* each plan set down beside its street, never across it (owner's reports, 19.12.2026: settle.ts) */
   const settled: Record<string, Settled> = {}
+  const moved: NonNullable<NonNullable<import('../types').HoodMeta['city']>['moved']> = []
   if (pilot) {
     const plan: Record<string, Rect> = {}
     if (hood.home) { const rs = Object.values(hood.home.rooms); plan.home = {x0: Math.min(...rs.map(r => r.x0)) - 1, x1: Math.max(...rs.map(r => r.x1)) + 1, z0: Math.min(...rs.map(r => r.z0)) - 1, z1: Math.max(...rs.map(r => r.z1)) + 1} }
@@ -172,6 +178,7 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
       const m = moves[k]; if (!m) continue
       const s = settleRoom({lot: plan[k]!, from: m.from, door: m.to, bands, others: Object.entries(placed).filter(([q]) => q !== k).map(([, r]) => r), allowed})
       if (!s) continue
+      if (placed[k] && (s.door.x !== m.to.x || s.door.z !== m.to.z)) moved.push({lot: placed[k]!, dx: s.door.x - m.to.x, dz: s.door.z - m.to.z, door: s.door, face: s.face})
       settled[k] = s; moves[k] = {from: m.from, to: s.door}; placed[k] = s.lot
       const room = roomKey[k] ? d.rooms.find(r => r.id === roomKey[k]) : undefined
       if (room) { room.door = s.door; room.face = s.face }
@@ -202,6 +209,9 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
   const personRoom: Record<string, string> = {dad: 'home', neighbour: 'home', kiosk: 'kiosk', mate: 'corner'}
   H.people = H.people.map(p => shifted(p, off(personRoom[p.id] ?? 'home').x, off(personRoom[p.id] ?? 'home').z))
   H.places = H.places.map(pl => relocate(pl,pl.id))
+  // the pitch he is sent to is the court he plays on: the street pitch's own patch (drawn only where there is no court)
+  // lay outside the court's lot, on the road (report 20261219075920-9510bc: the pitch's point on HaRav Kook)
+  if (pilot && H.court) { const c = centre(H.court.lot); H.places = H.places.map(pl => pl.id === 'pitch' ? {...pl, x: c.x, z: c.z} : pl) }
   if (H.cast) H.cast = H.cast.map(c => relocate(c,castEntry(c.id)?.at))
   if (H.fixtures) H.fixtures = H.fixtures.map(f => relocate(f,f.place))
   if (H.yardKids) H.yardKids = H.yardKids.map(k => shifted(k, off('school').x, off('school').z))
@@ -282,7 +292,7 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
   const hm = moves.home, start = hm ? {x: hm.to.x, z: hm.to.z} : base.start, goal = gm ? {...base.goal, x: gm.to.x, z: gm.to.z - 1} : base.goal
 
   const city:Level={...base, start, goal, bounds, areas, paths, cars, walkers, standers, steps, pickups, blocks, crossings: [], side: 0, surges: [],
-    length: Math.hypot(goal.x - start.x, goal.z - start.z), hood: {...H, city: {district: d, lots}}}
+    length: Math.hypot(goal.x - start.x, goal.z - start.z), hood: {...H, city: {district: d, lots, ...(pilot ? {layout: CITY_LAYOUT} : {}), ...(moved.length ? {moved} : {})}}}
   if(pilot){
     // nobody stands inside a wall, a trunk or the void: a fan at the gate, a neighbour, a sticker (audit 18.12.2026)
     const land=<T extends V>(o:T):T=>{ const q=nearestOpen(city,o.x,o.z,10); return q && (q.x!==o.x||q.z!==o.z) ? {...o,x:q.x,z:q.z} : o }
@@ -290,6 +300,13 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
     // he steps out of his front door onto the pavement, never onto the asphalt (owner's report, 19.12.2026: "located in the
     // middle of the road, not a good spot")
     city.start=standSpot(city,city.start.x,city.start.z)
+    // a shelter the built city leaves him unable to stand at (a line's last stop beside the ground's lot) is set again on
+    // its side of the road where he can (GIS audit, 20.12.2026); the bus room's door goes with it
+    if(d.bus?.shelters){ const stand=(x:number,z:number)=>openGround(city,x,z) && !lots.some(l=>x>l.x0-0.5&&x<l.x1+0.5&&z>l.z0-0.5&&z<l.z1+0.5)
+      const was=d.bus.shelters, bad=was.map((s,i)=>stand(s.x,s.z)?-1:i).filter(i=>i>=0)
+      if(bad.length){ placeShelters(d,stand,bad)
+        const room=d.rooms.find(r=>r.id==='bus'), now=d.bus.shelters!
+        if(room) bad.forEach(i=>{ if(Math.hypot(room.door.x-was[i]!.x,room.door.z-was[i]!.z)<0.01) room.door={...room.door,x:now[i]!.x,z:now[i]!.z} }) } }
     if(city.hood) city.hood={...city.hood, people: city.hood.people.map(land)}
   }
   // the cafés' terraces and the beach (owner, 19.12.2026): seated people where the sim lets a body stand, the furniture
@@ -302,6 +319,8 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
     H.places.forEach(place=>{
       const landing=streetObject(city,place.x,place.z)??moves[place.id]?.to
       if(landing){place.x=landing.x;place.z=landing.z}
+      // a place's own point (where the map marks it and the game says he has arrived) never on the asphalt (GIS audit)
+      if(onRoad(d,place.x,place.z,0)){ const q=kerbside(d,place.x,place.z,12,0.4) ?? standSpot(city,place.x,place.z); place.x=q.x; place.z=q.z }
     })
   }
   return city

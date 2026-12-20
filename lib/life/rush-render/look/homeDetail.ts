@@ -199,9 +199,9 @@ export function dressInterior(c: InteriorCtx): InteriorBuilt {
     }
     if (table) { const lx = (table.x0 + table.x1) / 2, lz = (table.z0 + table.z1) / 2, top = y + p.ceiling
       hang(turned(new THREE.CylinderGeometry(0.006, 0.006, 0.6, 4), dark, lx, top - 0.3, lz))
-      const shade = kit.lamp === 'lamp-glass-dome' ? turned(new THREE.SphereGeometry(0.2, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), mat('#f2ead8', {roughness: 0.3, emissive: new THREE.Color('#f0d9b0'), emissiveIntensity: 0.6, side: THREE.DoubleSide}), lx, top - 0.82, lz)
+      const shade = kit.lamp === 'lamp-glass-dome' ? turned(new THREE.SphereGeometry(0.2, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), mat('#f2ead8', {roughness: 0.3, emissive: new THREE.Color('#f0c7b0'), emissiveIntensity: 0.6, side: THREE.DoubleSide}), lx, top - 0.82, lz)
         : kit.lamp === 'lamp-fluorescent-ring' ? turned(new THREE.TorusGeometry(0.18, 0.025, 8, 24), mat('#f4f6f8', {emissive: new THREE.Color('#e8f0f6'), emissiveIntensity: 0.9}), lx, top - 0.62, lz, Math.PI / 2)
-        : turned(new THREE.CylinderGeometry(0.22, 0.22, 0.22, 20, 1, true), mat('#d9cfbd', {roughness: 1, emissive: new THREE.Color('#e2c79c'), emissiveIntensity: 0.35, side: THREE.DoubleSide}), lx, top - 0.71, lz)
+        : turned(new THREE.CylinderGeometry(0.22, 0.22, 0.22, 20, 1, true), mat('#d9cfbd', {roughness: 1, emissive: new THREE.Color('#e2b69c'), emissiveIntensity: 0.35, side: THREE.DoubleSide}), lx, top - 0.71, lz)
       hang(shade); pieces.push(kit.lamp) }
   }
   return {pieces}

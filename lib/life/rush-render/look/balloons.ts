@@ -7,7 +7,7 @@
 import {isYellowHex} from '@/lib/isYellow'
 import {yellowBanned} from '@/lib/brand/yellowBan'
 
-export const DUSK_AMBER = '#ffa862'
+export const DUSK_AMBER = '#ffa262'
 const rgb = (h: string): [number, number, number] => { const n = parseInt(h.replace('#', '').slice(0, 6), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255] }
 /** hue (degrees) and saturation of a colour */
 export function hueSat(c: readonly [number, number, number]): {h: number; s: number; l: number} {

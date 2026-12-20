@@ -9,7 +9,7 @@
  */
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
 import {clockText} from '@/lib/life/hood/shell'
-import {BUS, beside, cumOf} from '@/lib/life/hood/district/bus'
+import {cumOf, shelterOf} from '@/lib/life/hood/district/bus'
 import {clue, deadline, rides, type Ride} from '@/lib/life/hood/journey'
 import {districtModel, routeTo, type Target} from '@/lib/life/hood/district'
 import {atlas, eraKey, keepPlaces, project, TILT} from '@/lib/life/hood/map/atlas'
@@ -69,7 +69,7 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
     const bus=district?.bus
     if(!bus) return []
     const cum=cumOf(bus.line)
-    return bus.stops.map(stop=>({...beside(bus.line,cum,stop.d,BUS.shelter),name:stop.name}))
+    return bus.stops.map((stop,i)=>({...shelterOf(bus,cum,i),name:stop.name}))
   },[district])
   const A = useMemo(() => {
     const a = atlas(level, year, club)

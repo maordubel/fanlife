@@ -102,7 +102,7 @@ export function dressVenue(c: VenueCtx): VenueDress {
       into = boxes
     }
   })
-  const glass = keep(new THREE.MeshStandardMaterial({color: lk.warm ? '#f1dcb8' : '#cfe0ea', transparent: true, opacity: 0.22, roughness: 0.08, depthWrite: false, emissive: new THREE.Color(lk.warm ? '#ffcf8a' : '#a9c4d6'), emissiveIntensity: c.night ? 0.6 : 0.15}))
+  const glass = keep(new THREE.MeshStandardMaterial({color: lk.warm ? '#f1dcb8' : '#cfe0ea', transparent: true, opacity: 0.22, roughness: 0.08, depthWrite: false, emissive: new THREE.Color(lk.warm ? '#ffc49c' : '#a9c4d6'), emissiveIntensity: c.night ? 0.6 : 0.15}))
   const r0 = p.rooms[0]!
   if (!r0.open) { const near = d > 0 ? r0.z0 : r0.z1; for (const [a, b] of [[r0.x0, p.door.x - p.door.w / 2], [p.door.x + p.door.w / 2, r0.x1]] as const) { const g = new THREE.Mesh(box, glass); g.scale.set(b - a, 1.46, 0.03); g.position.set((a + b) / 2, y + 1.65, near - d * T / 2); scene.add(g) } }
 
@@ -209,7 +209,7 @@ export function dressVenue(c: VenueCtx): VenueDress {
           else if (/basket/.test(o)) { at('#8a6a48', cx, cz, 0.6, 0.42, y, y + 0.38); for (let k = 0; k < 3; k++) at(k === 1 ? second : club, cx - 0.18 + k * 0.18, cz, 0.16, 0.34, y + 0.36, y + 0.46) }
           else if (/bib/.test(o)) { for (let k = 0; k < 4; k++) at('#e05a1a', cx + (k % 2) * 0.08, cz + k * 0.03, 0.42, 0.36, y + k * 0.015, y + k * 0.015 + 0.012, k * 0.3) }
           else if (/rail/.test(o)) { for (const u of [-0.5, 0.5]) { at('#b4b8bc', cx + u, cz, 0.06, 0.06, y, y + 0.95); at('#2b2f3a', cx + u, cz, 0.28, 0.28, y, y + 0.03) } at('#7a2a2a', cx, cz, 1.0, 0.03, y + 0.82, y + 0.86) }
-          else if (/lamp/.test(o)) { at('#2b2f3a', cx, cz, 0.3, 0.3, y, y + 0.03); at('#b4b8bc', cx, cz, 0.03, 0.03, y, y + 1.45); const sh = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.16, 0.22, 0.26, 16, 1, true)), keep(std('#ece6da', {side: THREE.DoubleSide, emissive: new THREE.Color('#ffcf91'), emissiveIntensity: 0.6}))); sh.position.set(cx, y + 1.5, cz); scene.add(sh) }
+          else if (/lamp/.test(o)) { at('#2b2f3a', cx, cz, 0.3, 0.3, y, y + 0.03); at('#b4b8bc', cx, cz, 0.03, 0.03, y, y + 1.45); const sh = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.16, 0.22, 0.26, 16, 1, true)), keep(std('#ece6da', {side: THREE.DoubleSide, emissive: new THREE.Color('#ffb991'), emissiveIntensity: 0.6}))); sh.position.set(cx, y + 1.5, cz); scene.add(sh) }
           else { const m0 = mark(); at('#a8865a', cx, cz, 0.5, 0.4, y, y + 0.38); at('#8a6a48', cx, cz, 0.52, 0.02, y + 0.37, y + 0.39)
             // a crate of the place's stock, or a taped box; a second one stacked on it now and then
             const kind = /crate/.test(o) ? 'crate' : 'box'; swap(m0, kind, {x: cx, y, z: cz, turn: (cx * 3.7) % 0.6 - 0.3, h: kind === 'crate' ? 0.25 : 0.36, ...(kind === 'crate' ? {tint: '#5a6a72', tintK: 0.6} : {})})

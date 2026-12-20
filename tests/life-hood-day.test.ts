@@ -48,6 +48,17 @@ describe('LIFE · the day (lib/life/hood/daylight.ts)', () => {
       if (isYellowHex(l.sun)) expect(hue(l.sun), `${clockLabel(m)} sun ${l.sun}`).toBeLessThanOrEqual(30)
     }
     // the street lamps of every decade (era.ts): peach or white, never sodium gold
+    // every light the picture lights with: point and spot lamps, glows, lit glass and lamp shades, and the dusk palette
+    // (owner, 19.12.2026: no yellow in any light; a warm lamp with colour in it stays under 26 degrees of hue, a cool one is
+    // blue or white)
+    const {readdirSync, statSync} = require('node:fs') as typeof import('node:fs')
+    const files = (dir: string): string[] => readdirSync(dir).flatMap(f => { const p = `${dir}/${f}`; return statSync(p).isDirectory() ? files(p) : p.endsWith('.ts') ? [p] : [] })
+    const lit = /(PointLight|SpotLight|glowMat|emissive: new THREE\.Color)\(\s*'(#[0-9a-fA-F]{6})'|(?:amber|cream|DUSK_AMBER)\s*[:=]\s*'(#[0-9a-fA-F]{6})'/g
+    for (const f of files('lib/life/rush-render')) {
+      if (f.endsWith('/human/human.ts')) continue // a backpack's own glow, not a light
+      readFileSync(f, 'utf8').split('\n').forEach((line, n) => { for (const m of line.matchAll(lit)) { const c = (m[2] ?? m[3])!.toLowerCase(), v = [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), mx = Math.max(...v), sat = mx ? 1 - Math.min(...v) / mx : 0
+        if (sat > 0.16 && mx > 100) { const h = hue(c); expect(h > 26 && h < 75, `${f}:${n + 1} light ${c} (hue ${Math.round(h)})`).toBe(false) } } })
+    }
     for (const d of [null, ...DECADES] as const) { const t = lampTone(d); for (const c of [t.head, t.pool]) { const n = parseInt(c.slice(1), 16), v = [n >> 16 & 255, n >> 8 & 255, n & 255], sat = 1 - Math.min(...v) / Math.max(...v); if (sat > 0.15) expect(hue(c), `${d} lamp ${c}`).toBeLessThanOrEqual(26) } }
   })
   it('names every hour', () => {

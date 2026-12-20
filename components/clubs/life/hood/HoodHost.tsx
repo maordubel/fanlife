@@ -17,10 +17,10 @@ import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
 import {HOOD, hoodLevel, hoodSpec, type HoodClub} from '@/lib/life/hood/level'
 import {approachBand, approachCue} from '@/lib/life/hood/streetApproach'
 import {cityLevel} from '@/lib/life/hood/district/level'
-import {BUS, beside, cumOf, droneK, rideFrom, rideTo, stopNear} from '@/lib/life/hood/district/bus'
+import {BUS, beside, cumOf, droneK, shelterOf, rideFrom, rideTo, stopNear} from '@/lib/life/hood/district/bus'
 import {openStep, personNear, startHood, stepHood, type HoodEvent, type HoodRun} from '@/lib/life/hood/run'
 import {HOOD_WORDS, hoodWord, type HoodKey} from '@/lib/life/hood/words'
-import {IDLE, STEP, openGround, standSpot, stepTarget, streetYawAt, type Input} from '@/lib/life/rush/sim'
+import {IDLE, STEP, doorReturn, handBack, openGround, standSpot, stepTarget, streetYawAt, type Input} from '@/lib/life/rush/sim'
 import type {PersonId, PlaceId} from '@/lib/life/hood/types'
 import {accentFor, brandAccent, hotFor, cleanName, initialShell, isCrane, isFull, reduce, type Shell, type ShellEvent} from '@/lib/life/hood/shell'
 import {advance, choose, feelOf, nodeOf, talkScript, type TalkChoice, type TalkScript} from '@/lib/life/hood/talk'
@@ -476,6 +476,10 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
   // switch between qualities")
   const [qualityEff, setQualityEff] = useState<Quality>(wantQuality)
   useEffect(() => { if (wantQuality !== qualityEff && (shell.screen !== 'settings' || gpuDown)) setQualityEff(wantQuality) }, [wantQuality, qualityEff, shell.screen, gpuDown])
+  // reduced motion rebuilds the picture too (its stage is built without the moving extras): applied the same way, once,
+  // on leaving Settings, behind the loading card; everything else that reads it (the UI's motion) follows at once
+  const [reducedStage, setReducedStage] = useState(reducedEff)
+  useEffect(() => { if (reducedEff !== reducedStage && shell.screen !== 'settings') setReducedStage(reducedEff) }, [reducedEff, reducedStage, shell.screen])
   // the street's small lives: one state per street and picture quality (the picture draws the same spots)
   const amb = useMemo(() => hoodAmbient(level, qualityEff === 'lite'), [level, qualityEff])
   ambRef.current = amb; talkRef.current = talk
@@ -790,7 +794,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
   // every rebuild of the picture gets its own canvas: dispose() force-loses the old context, and a canvas keeps a lost
   // context for ever (on an iPhone, switching to high quality on the same canvas left only the error card)
   const canvasGen = useRef(0)
-  const canvasKey = useMemo(() => ++canvasGen.current, [level, spec, club.skin, qualityEff, reducedEff, people, probe]) // eslint-disable-line react-hooks/exhaustive-deps
+  const canvasKey = useMemo(() => ++canvasGen.current, [level, spec, club.skin, qualityEff, reducedStage, people, probe]) // eslint-disable-line react-hooks/exhaustive-deps
   // the picture's context lost (GOLD 22): pause and save at once; three.js rebuilds on restore, the life is the canonical state
   useEffect(() => {
     const c = canvasRef.current
@@ -1075,7 +1079,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
     if (!filmRef.current && shellRef.current.screen !== 'film') return
     // a film that hands him back somewhere else (film.ts → ends): his body is where the film left it, facing the same way
     { const fm = filmRef.current, run = runRef.current, at = fm && !('reveal' in fm && fm.reveal) && run ? filmEnds(fm.id, fm.world) : null
-      if (at && run) { const q = standSpot(run.level, at.x, at.z); run.sim.x = q.x; run.sim.z = q.z; run.sim.heading = at.face; run.sim.vx = 0; run.sim.vz = 0 } }
+      if (at && run) { const q = handBack(run.level, at.x, at.z); run.sim.x = q.x; run.sim.z = q.z; run.sim.heading = at.face; run.sim.vx = 0; run.sim.vz = 0 } }
     filmRef.current = null; setGlass(null); setFilmStill(false); setFilmTitle(null); setNarr(null); voiceStop.current(); filmEnd.current = runRef.current?.sim.t ?? 0
     // (a bridge skipped before its cut: the body and the bills still turn to the age he is)
     turnRef.current?.(); turnRef.current = null
@@ -1444,7 +1448,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
       if (hp && r && wokeRef.current && gv) { const st = stepSpot({door: hp.door, giver: gv, ok: (x, z) => openGround(level, x, z), inside: (x, z) => roomAt(hp, x, z) !== null}); r.sim.x = st.x; r.sim.z = st.z; r.sim.heading = st.heading; r.sim.vx = 0; r.sim.vz = 0 } }
     // a later chapter after he has moved out opens on the pavement outside his own flat, not his parents' door (rooms bible)
     { const hv = chapterAt ? homeVenue(p.state.flags) : null, vp = hv ? level.hood?.venues?.[hv] : null, r = runRef.current
-      if (vp && r) { const out = {x: vp.door.x, z: vp.door.z - vp.dir * 1.4}; if (openGround(level, out.x, out.z)) { r.sim.x = out.x; r.sim.z = out.z; r.sim.heading = Math.atan2(0, -vp.dir); r.sim.vx = 0; r.sim.vz = 0 } } }
+      if (vp && r) { const out = level.hood?.city ? doorReturn(level, {door: vp.door, face: {x: 0, z: -vp.dir}}) : {x: vp.door.x, z: vp.door.z - vp.dir * 1.4}; if (openGround(level, out.x, out.z)) { r.sim.x = out.x; r.sim.z = out.z; r.sim.heading = Math.atan2(0, -vp.dir); r.sim.vx = 0; r.sim.vz = 0 } } }
     // ACT ONE (owner, 17.12.2026: "wire it, I will give notes while I play"): a new life opens as the film of his first
     // morning, in his own flat and his own street, and hands him the stick on the pavement outside his door (film.ts)
     // (one film at a time, owner 18.12.2026 "no double film": Act One waits for the shoulders and WHO YOU ARE; entryGo plays it)
@@ -1668,7 +1672,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
         await new Promise<void>(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)))
         if (!alive) return
       }
-      try { const mk = (q: Quality) => createStage({standView:()=>standMode.current, terraceCalendar: () => yearRef.current ?? level.hood?.year ?? 1990, terraceCue: () => terraceCue.current, canvas, level, spec, skin: club.skin, quality: q, reduced: reducedEff, gateLabel: club.skin.strings.gate ?? club.skin.strings.ground ?? '', people: ok ? 'human' : 'classic'}); let st: Stage; try { st = mk(qualityEff) } catch (e) { if (qualityEff === 'lite') throw e; if (probe) console.error('life:stage high', e); try { canvas.getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext() } catch { /* already gone */ } if (alive) setGpuDown(true); return /* the light street is built on a fresh canvas (the key below), never on this one's spent context */ } stageRef.current = st; st.resize(canvas.clientWidth || window.innerWidth, canvas.clientHeight || window.innerHeight); setBootK(0.55)
+      try { const mk = (q: Quality) => createStage({standView:()=>standMode.current, terraceCalendar: () => yearRef.current ?? level.hood?.year ?? 1990, terraceCue: () => terraceCue.current, canvas, level, spec, skin: club.skin, quality: q, reduced: reducedStage, gateLabel: club.skin.strings.gate ?? club.skin.strings.ground ?? '', people: ok ? 'human' : 'classic'}); let st: Stage; try { st = mk(qualityEff) } catch (e) { if (qualityEff === 'lite') throw e; if (probe) console.error('life:stage high', e); try { canvas.getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext() } catch { /* already gone */ } if (alive) setGpuDown(true); return /* the light street is built on a fresh canvas (the key below), never on this one's spent context */ } stageRef.current = st; st.resize(canvas.clientWidth || window.innerWidth, canvas.clientHeight || window.innerHeight); setBootK(0.55)
         // every texture uploaded and every program built behind the boot card, so nothing compiles while he walks
         const t0 = performance.now()
         // (the QA stand's `nowarm=1` keeps the old way, to measure against)
@@ -1678,7 +1682,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
     const onResize = () => stageRef.current?.resize(canvas.clientWidth || window.innerWidth, canvas.clientHeight || window.innerHeight)
     window.addEventListener('resize', onResize)
     return () => { alive = false; window.removeEventListener('resize', onResize); stageRef.current?.dispose(); stageRef.current = null }
-  }, [level, spec, club.skin, qualityEff, reducedEff, people, probe])
+  }, [level, spec, club.skin, qualityEff, reducedStage, people, probe])
   // the player's body follows the story's age: a boy, a teenager, a man (time passing is seen, not only told)
   const age = play.state.age
   useEffect(() => { if (ready) stageRef.current?.setAge(age) }, [ready, age])
@@ -2175,7 +2179,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
       { const br = busRef.current
         if (br && busLine) { const k = Math.min(1, (performance.now() / 1000 - br.t0) / br.dur), e = k * k * (3 - 2 * k), a = busLine.stops[br.from]!.d, b = busLine.stops[br.to]!.d, u = a + (b - a) * e, back = b < a
           const on = beside(busLine.line, busCum, u, back ? -BUS.lane : BUS.lane); sim.x = on.x; sim.z = on.z; sim.vx = 0; sim.vz = 0; sim.heading = back ? on.ry + Math.PI : on.ry; stage.setBusRide?.({u, back, k: droneK(k)}); if (fno % 8 === 0) setBusView({from: br.from, to: br.to, k: e})
-          if (k >= 1) { const at = beside(busLine.line, busCum, b, BUS.shelter), off = standSpot(run.level, at.x, at.z); sim.x = off.x; sim.z = off.z; busRef.current = null; stage.setBusRide?.(null); setBusView(null); showBanner('minor', hoodWord('hood.bus.off'), busLine.stops[br.to]!.name ?? hoodWord('hood.bus.stop')) } } }
+          if (k >= 1) { const at = shelterOf(busLine, busCum, br.to), off = standSpot(run.level, at.x, at.z); sim.x = off.x; sim.z = off.z; busRef.current = null; stage.setBusRide?.(null); setBusView(null); showBanner('minor', hoodWord('hood.bus.off'), busLine.stops[br.to]!.name ?? hoodWord('hood.bus.stop')) } } }
       const lineInHall = scr === 'story' ? hallBeat.current : tn?.line ?? null
       const hall = {year: yearRef.current ?? level.hood?.year ?? 1990, crest: club.things?.crest,
         scene: hallVisit(playRef.current.plan?.split('/')[0]),
@@ -2877,7 +2881,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
       <Indicators w={w} items={inds} stamp={stamp} name={who => namesRef.current[who as PersonId] ?? ((CAST_WHO as readonly string[]).includes(who) ? castName(club.id, who as CastWho, packNamesOf(club), hoodWord) : null) ?? hoodWord(`hood.who.${who}`)} />
       {playAct && screen === 'playing' && !world && <ActCard key={playAct} w={w} act={playAct} seed={(club.id.length * 7919 + play.state.week * 31 + play.state.age) >>> 0} mode={play.plan?.endsWith('/shoot') ? 'shoot' : 'pass'} v={actVariant(play.plan?.split('/')[0], playAct) ?? wayActVariant(missionById(play.plan?.split('/')[0] ?? ''), play.plan?.split('/')[1], playAct)} level={actLevel(play.state.flags)} reduced={reducedEff} stage={wayStage(missionById(play.plan?.split('/')[0] ?? ''), play.plan?.split('/')[1], playAct, club.id, streetYear)} onDone={actDone} />}
       {playAct && screen === 'playing' && world && <ActWorld key={playAct} w={w} act={playAct} seed={(club.id.length * 7919 + play.state.week * 31 + play.state.age) >>> 0} mode={play.plan?.endsWith('/shoot') ? 'shoot' : 'pass'} v={actVariant(play.plan?.split('/')[0], playAct) ?? wayActVariant(missionById(play.plan?.split('/')[0] ?? ''), play.plan?.split('/')[1], playAct)} level={actLevel(play.state.flags)} reduced={reducedEff} stage={wayStage(missionById(play.plan?.split('/')[0] ?? ''), play.plan?.split('/')[1], playAct, club.id, streetYear)} anchor={world.anchor} from={world.from} frameRef={arenaRef}
-        onDone={(r, end) => { const sm = runRef.current?.sim; if (end && sm) { sm.x = end.x; sm.z = end.z; sm.vx = 0; sm.vz = 0 } arenaRef.current = null; actDone(r) }} />}
+        onDone={(r, end) => { const sm = runRef.current?.sim; if (end && sm) { const q = handBack(level, end.x, end.z); sm.x = q.x; sm.z = q.z; sm.vx = 0; sm.vz = 0 } arenaRef.current = null; actDone(r) }} />}
       {screen === 'spray' && <SprayWall w={w} palette={sprayPal} cue={cue} onDone={sprayDone} world={sprayWorld ? {...sprayWorld, frameRef: arenaRef} : null} />}
       {firstLine && <div key={firstLine.id} className={css.lgFirst} role="status" data-life="hood-first"><b>{w('hood.first.label')}</b><span>{w(firstLine.key)}</span><button type="button" className="min-h-tap" onClick={() => setFirstLine(null)}>{w('hood.first.close')}</button></div>}
       {screen === 'missed' && missFail && <MissedCard w={w} fail={missFail} onRetry={missRetry} onCarry={missCarry} />}

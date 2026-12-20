@@ -104,5 +104,98 @@ describe('the city on the owner\'s reports (19.12.2026)', async () => {
       // past the district: closed
       expect(openGround(l, d.bounds.x1 + 50, (d.bounds.z0 + d.bounds.z1) / 2)).toBe(false)
     })
+    it('the void inside the bounds is not land: dropped in the far corner, he is brought back to a street (QA playtest)', async () => {
+      const {startHood, stepHood} = await import('@/lib/life/hood/run')
+      const {IDLE} = await import('@/lib/life/rush/sim')
+      const b = l.bounds, run = startHood(l)
+      expect(openGround(l, b.x1 - 2, b.z1 - 2)).toBe(false)
+      run.sim.x = b.x1 - 2; run.sim.z = b.z1 - 2
+      for (let i = 0; i < 6 * 60; i++) stepHood(run, IDLE)
+      // where the playtest measures: on a walkable path (its capsule), not left standing in the void
+      const off = Math.min(...l.paths!.map(c => { const dx = c.bx - c.ax, dz = c.bz - c.az, L2 = dx * dx + dz * dz || 1, t = Math.max(0, Math.min(1, ((run.sim.x - c.ax) * dx + (run.sim.z - c.az) * dz) / L2)); return Math.hypot(c.ax + dx * t - run.sim.x, c.az + dz * t - run.sim.z) - c.r }))
+      expect(off).toBeLessThan(1.5)
+    })
+  })
+})
+
+/**
+ * The GIS audit of 20.12.2026 (#869: scripts/life/city/gis-audit.py), measured with the game's own functions on the
+ * city as built: every list it found is now empty. Shelters are read where the game puts them (shelterOf), and every
+ * interaction point (level doors and place points) is off the asphalt.
+ */
+describe('the GIS audit (20.12.2026): doors, interaction points, walled-off streets and bus shelters, all cleared', async () => {
+  const {hoodLevel} = await import('@/lib/life/hood/level')
+  const {cityLevel} = await import('@/lib/life/hood/district/level')
+  const {onRoad} = await import('@/lib/life/hood/district/footprints')
+  const {openGround} = await import('@/lib/life/rush/sim')
+  const {cumOf, beside, shelterOf} = await import('@/lib/life/hood/district/bus')
+  const KNOWN: Record<string, {doorOnRoad: string[]; walledStreets: number[]; shelterWrongSide: number[]; shelterOnRoad: number[]; shelterNotWalkable: number[]}> = {
+    'hapoel-tel-aviv': {doorOnRoad: [], walledStreets: [], shelterWrongSide: [], shelterOnRoad: [], shelterNotWalkable: []},
+    'panathinaikos': {doorOnRoad: [], walledStreets: [], shelterWrongSide: [], shelterOnRoad: [], shelterNotWalkable: []},
+  }
+  for (const id of CLUBS) it(`${id}: no fault beyond the audit's list`, () => {
+    const d = JSON.parse(readFileSync(`public/life/city/${id}.json`, 'utf8')) as District
+    const L = cityLevel(hoodLevel({id, skin: {} as never, cast: {}, given: {}, nights: {}, things: null, born: 1980} as never, 1), d, 1)
+    const D = L.hood!.city!.district, k = KNOWN[id]!
+    // 1. a room's door inside a carriageway, kerb to kerb
+    const onRoadDoors = D.rooms.filter(r => onRoad(D, r.door.x, r.door.z, 0)).map(r => r.id).sort()
+    for (const r of onRoadDoors) expect(k.doorOnRoad, `new door on the road: ${r}`).toContain(r)
+    // 1b. the interaction points he is walked to: each level door and each place's point
+    const LH = L.hood!, pts: [string, {x: number; z: number} | undefined | null][] = [['home', LH.home?.door], ['club-store', LH.shops?.club.door], ['fanlife-store', LH.shops?.fanlife.door], ['hall', LH.hall?.door]]
+    for (const [k2, v] of Object.entries(LH.venues ?? {})) pts.push([k2, v?.door])
+    for (const p of LH.places) pts.push(['place ' + p.id, p])
+    for (const [n, p] of pts) if (p) expect(onRoad(D, p.x, p.z, 0), `interaction point ${n} on the road`).toBeNull()
+    // 2. a mapped street whose ground cannot be reached from the start (flood fill over the game's own mask, half a metre a cell)
+    const C = 0.5, b = D.bounds, W = Math.ceil((b.x1 - b.x0) / C), H = Math.ceil((b.z1 - b.z0) / C)
+    const open = new Uint8Array(W * H)
+    for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) open[j * W + i] = openGround(L, b.x0 + (i + 0.5) * C, b.z0 + (j + 0.5) * C) ? 1 : 0
+    const cellOf = (x: number, z: number) => { const i = Math.floor((x - b.x0) / C), j = Math.floor((z - b.z0) / C); return i < 0 || j < 0 || i >= W || j >= H ? -1 : j * W + i }
+    const seen = new Uint8Array(W * H), q = [cellOf(L.start.x, L.start.z)]; seen[q[0]!] = 1
+    while (q.length) { const c = q.pop()!, i = c % W; for (const n of [c - 1, c + 1, c - W, c + W]) if (n >= 0 && n < W * H && Math.abs((n % W) - i) <= 1 && open[n] && !seen[n]) { seen[n] = 1; q.push(n) } }
+    const walled = D.streets.filter(s => { let any = false, out = false
+      for (let i = 0; i + 1 < s.p.length; i++) { const a = s.p[i]!, c = s.p[i + 1]!, n = Math.ceil(Math.hypot(c.x - a.x, c.z - a.z)); for (let t = 0; t <= n; t++) { const cell = cellOf(a.x + (c.x - a.x) * t / n, a.z + (c.z - a.z) * t / n); if (cell >= 0 && open[cell]) { any = true; if (seen[cell]) return false; out = true } } }
+      return any && out }).map(s => s.id)
+    for (const s of walled) expect(k.walledStreets, `new street walled off from the network: OSM ${s}`).toContain(s)
+    // 3. the shelters: on the real pole's side, off the asphalt, and somewhere he can stand
+    const bus = D.bus!, cum = cumOf(bus.line)
+    bus.stops.forEach((st, i) => {
+      const sh = shelterOf(bus, cum, i), p = beside(bus.line, cum, st.d, 0), q2 = beside(bus.line, cum, st.d + 1, 0)
+      const side = (x: number, z: number) => (q2.x - p.x) * (z - p.z) - (q2.z - p.z) * (x - p.x)
+      const off = Math.abs(side(st.at.x, st.at.z)) / (Math.hypot(q2.x - p.x, q2.z - p.z) || 1)
+      if (st.osm && off >= 1.5 && Math.sign(side(sh.x, sh.z)) !== Math.sign(side(st.at.x, st.at.z))) expect(k.shelterWrongSide, `shelter of ${st.name} on the wrong side`).toContain(st.osm)
+      if (onRoad(D, sh.x, sh.z, 0)) expect(k.shelterOnRoad, `shelter ${i} (${st.name}) on the road`).toContain(i)
+      if (!openGround(L, sh.x, sh.z)) expect(k.shelterNotWalkable, `shelter ${i} (${st.name}) not walkable`).toContain(i)
+    })
+  })
+})
+
+describe('continuity: a save from the old layout restores into the same room (review 20.12.2026)', async () => {
+  const {hoodLevel} = await import('@/lib/life/hood/level')
+  const {cityLevel} = await import('@/lib/life/hood/district/level')
+  const {openGround} = await import('@/lib/life/rush/sim')
+  const {onRoad} = await import('@/lib/life/hood/district/footprints')
+  const {startHood} = await import('@/lib/life/hood/run')
+  const {restore, snapshot} = await import('@/lib/life/hood/save')
+  const build = (id: string) => cityLevel(hoodLevel({id, skin: {} as never, cast: {}, given: {}, nights: {}, things: null, born: id === 'panathinaikos' ? 1963 : 1976} as never, 1), load(id), 1)
+
+  for (const id of CLUBS) it(`${id}: a save inside a moved plan's old lot follows the plan, onto open ground and never a wall or the road`, () => {
+    const l = build(id), moved = l.hood!.city!.moved ?? [], d = l.hood!.city!.district
+    expect(moved.length).toBeGreaterThan(0)
+    const r0 = startHood(l), base = snapshot(r0, 'test', null, false)
+    for (const m of moved) {
+      const c = {x: (m.lot.x0 + m.lot.x1) / 2, z: (m.lot.z0 + m.lot.z1) / 2}
+      const run = startHood(l); restore(run, {...base, lay: undefined, x: c.x, z: c.z, step: r0.sim.step, got: [...r0.sim.got]})
+      expect(openGround(l, run.sim.x, run.sim.z), `${id} ${JSON.stringify(c)}`).toBe(true)
+      expect(onRoad(d, run.sim.x, run.sim.z, 0)).toBeNull()
+      // he is in or beside the room the plan carried: the carried spot, or out of that room's door
+      const near = Math.min(Math.hypot(run.sim.x - c.x - m.dx, run.sim.z - c.z - m.dz), Math.hypot(run.sim.x - m.door.x, run.sim.z - m.door.z))
+      expect(near).toBeLessThan(6)
+      // the job, the step and what he carries are the save's own
+      expect(run.sim.step).toBe(r0.sim.step); expect(run.sim.got).toEqual(r0.sim.got); expect(run.job).toBe(r0.job)
+    }
+    expect(base.lay).toBe(l.hood!.city!.layout)
+    // and a save made on this cut comes back exactly where it was, even where it stands in an old lot
+    const s = snapshot(r0, 'test', null, false), back = startHood(l); restore(back, s)
+    expect(Math.hypot(back.sim.x - r0.sim.x, back.sim.z - r0.sim.z)).toBeLessThan(0.01)
   })
 })

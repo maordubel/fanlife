@@ -58,12 +58,12 @@ export function dressHood(x: HoodCtx): HoodDress {
     fan.rotation.y = Math.PI / 2
     const pl = mesh(keep(new THREE.PlaneGeometry(0.4, 0.28)), keep(new THREE.MeshBasicMaterial({map: marks('#1b1e26', '#f3efe6', 128, 96), toneMapped: false})), d.x + 0.12, 1.8, d.z + 1.1)
     pl.rotation.y = Math.PI / 2
-    if (night && !x.lite) { const l = new THREE.PointLight('#ffd6a8', 7, 9, 1.6); l.position.set(d.x + 1.6, 2.4, d.z); add(l); x.lights?.push(l) } }
+    if (night && !x.lite) { const l = new THREE.PointLight('#ffcdb0', 7, 9, 1.6); l.position.set(d.x + 1.6, 2.4, d.z); add(l); x.lights?.push(l) } }
 
   /* the kiosk stall (a periptero is already there in Athens): Rafi's kiosk after THE WORKER's (look/places.ts) */
   if (skin.town !== 'ath') { const k = hood.kiosk
     dressKiosk({detailed: x.detailed, scene, at: k, skin, look: x.look ?? placesLook('', hood.year), night, keep, banned: x.banned, rnd, year: hood.year})
-    if (night && !x.lite) { const l = new THREE.PointLight('#ffd6a8', 7.5, 8, 1.6) /* was 22: a lamp at head height burned the pavement and whatever stood under it white */; l.position.set(k.x + 1.8, 1.8, k.z); add(l); x.lights?.push(l) } }
+    if (night && !x.lite) { const l = new THREE.PointLight('#ffcdb0', 7.5, 8, 1.6) /* was 22: a lamp at head height burned the pavement and whatever stood under it white */; l.position.set(k.x + 1.8, 1.8, k.z); add(l); x.lights?.push(l) } }
 
   /* the kiosk's roller shutter, drawn half down over the lit wares the morning after a loss he lived (one plane, hidden
      until the street's mood asks for it: no draw on any other day) */

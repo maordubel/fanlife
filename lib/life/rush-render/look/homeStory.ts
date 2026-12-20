@@ -91,8 +91,8 @@ export function dressStory(c: StoryCtx): {lights: THREE.PointLight[]; pieces: st
     const lx = sofa.x0 + 0.25, lz = sofa.z0 - 0.35
     add(new THREE.CylinderGeometry(0.16, 0.18, 0.03, 16), dark, lx, y + 0.015, lz)
     add(new THREE.CylinderGeometry(0.012, 0.012, 1.45, 6), year < 1995 ? mat('#a68a5a', {metalness: 0.6, roughness: 0.35}) : chrome, lx, y + 0.74, lz)
-    add(new THREE.CylinderGeometry(0.15, 0.24, 0.28, 18, 1, true), mat(year < 1995 ? '#e2cfa6' : '#ece6da', {roughness: 1, side: THREE.DoubleSide, emissive: new THREE.Color('#ffcf91'), emissiveIntensity: 0.55}), lx, y + 1.5, lz)
-    const glow = new THREE.PointLight('#ffbe7a', 9, 4.5, 1.8); glow.position.set(lx, y + 1.38, lz); c.scene.add(glow); lights.push(glow)
+    add(new THREE.CylinderGeometry(0.15, 0.24, 0.28, 18, 1, true), mat(year < 1995 ? '#e2cfa6' : '#ece6da', {roughness: 1, side: THREE.DoubleSide, emissive: new THREE.Color('#ffb991'), emissiveIntensity: 0.55}), lx, y + 1.5, lz)
+    const glow = new THREE.PointLight('#ffb894', 9, 4.5, 1.8); glow.position.set(lx, y + 1.38, lz); c.scene.add(glow); lights.push(glow)
     // the blanket Mum crocheted, over the sofa's arm: granny squares in her own colours
     const granny = painted(keep, 128, 128, g => { const cols = ['#9a3b32', '#e8dcc0', '#3f5f6e', '#c78a4a', '#4f6b3c', '#e8dcc0']
       for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) { const x = i * 32, yy = j * 32
@@ -221,7 +221,7 @@ export function dressStory(c: StoryCtx): {lights: THREE.PointLight[]; pieces: st
     } else if (dk) { // a young man's desk: a lamp and a stack of books
       const l0 = mark()
       add(new THREE.CylinderGeometry(0.07, 0.09, 0.02, 12), dark, dk.x0 + 0.15, y + dk.h + 0.01, dk.z1 - 0.15)
-      add(new THREE.ConeGeometry(0.09, 0.12, 12, 1, true), mat('#3a4a3c', {side: THREE.DoubleSide, emissive: new THREE.Color('#ffd7a0'), emissiveIntensity: 0.3}), dk.x0 + 0.2, y + dk.h + 0.36, dk.z1 - 0.15)
+      add(new THREE.ConeGeometry(0.09, 0.12, 12, 1, true), mat('#3a4a3c', {side: THREE.DoubleSide, emissive: new THREE.Color('#ffc3a0'), emissiveIntensity: 0.3}), dk.x0 + 0.2, y + dk.h + 0.36, dk.z1 - 0.15)
       placeProp(c.scene, 'desk-lamp', {x: dk.x0 + 0.17, y: y + dk.h, z: dk.z1 - 0.15, face: 'x+', h: 0.45, replaces: since(l0)}, keep)
       placeProp(c.scene, 'binder', {x: dk.x0 + 0.42, y: y + dk.h + 0.16, z: dk.z0 + 0.24, face: 'x+', turn: 0.15, h: 0.04, w: 0.28}, keep)
       for (let k = 0; k < 4; k++) put(mat(['#7c3b34', '#2f3a5a', '#e8e2d6', '#4f6b3c'][k]!), {x0: dk.x0 + 0.3, x1: dk.x0 + 0.5, z0: dk.z0 + 0.1, z1: dk.z0 + 0.38}, y + dk.h + k * 0.04, y + dk.h + k * 0.04 + 0.035)

@@ -19,7 +19,7 @@ describe('one continuous route per city (20.12.2026)', async () => {
   const {doorReturn, openGround, standSpot} = await import('@/lib/life/rush/sim')
   const {onRoad} = await import('@/lib/life/hood/district/footprints')
   const {startHood, stepHood, placeAt} = await import('@/lib/life/hood/run')
-  const {BUS, beside, cumOf, rideFrom, stopNear} = await import('@/lib/life/hood/district/bus')
+  const {BUS, cumOf, rideFrom, shelterOf, stopNear} = await import('@/lib/life/hood/district/bus')
 
   for (const id of CLUBS) describe(id, () => {
     const l = cityLevel(hoodLevel({id, skin: {} as never, cast: {}, given: {}, nights: {}, things: null, born: id === 'panathinaikos' ? 1963 : 1976} as never, 1), load(id), 1)
@@ -85,8 +85,9 @@ describe('one continuous route per city (20.12.2026)', async () => {
         stuck = step < 0.004 && frames > 30 ? stuck + 1 : 0
         if (stuck > 90) break
         const on = !!onRoad(d, run.sim.x, run.sim.z, 0); if (on) road++; if (on && !was) crossed++; was = on
-        // against a one-way street for a third of a second or more (a frame or two over a junction's corner is the crossing street)
-        if (ride && on && step > 0.02) { const st = streetAt(run.sim.x, run.sim.z); against = st?.oneway && ((run.sim.x - x0) * st.dx + (run.sim.z - z0) * st.dz) / step < -0.5 ? against + 1 : 0; if (against === 20) wrong++ } else against = 0
+        // riding along a one-way street the wrong way (within about 35° of against it) for a third of a second or more: crossing
+        // it at a junction, or the arc of a turn over its corner, is not riding against it
+        if (ride && on && step > 0.02) { const st = streetAt(run.sim.x, run.sim.z); against = st?.oneway && ((run.sim.x - x0) * st.dx + (run.sim.z - z0) * st.dz) / step < -0.82 ? against + 1 : 0; if (against === 20) wrong++ } else against = 0
       }
       const end = path[path.length - 1]!
       return {gap: Math.hypot(end.x - run.sim.x, end.z - run.sim.z), jump, secs: frames / 60, road: road / 60, wrong, crossed, places}
@@ -96,7 +97,7 @@ describe('one continuous route per city (20.12.2026)', async () => {
     let counter: P | null = null
     for (let r = 0; r < 8 && !counter; r += 0.25) for (let a = 0; a < 24; a++) { const x = kiosk.door.x + Math.cos(a / 24 * Math.PI * 2) * r, z = kiosk.door.z + Math.sin(a / 24 * Math.PI * 2) * r; if (openGround(l, x, z) && !onRoad(d, x, z, 0)) { counter = {x, z}; break } }
     const bus = d.bus!, cum = cumOf(bus.line), ground = room('ground').door
-    const stops = bus.stops.map(s => beside(bus.line, cum, s.d, BUS.shelter))
+    const stops = bus.stops.map((_, i) => shelterOf(bus, cum, i))
     const first = stops.map((p, i) => ({i, p, d: Math.hypot(p.x - back.x, p.z - back.z)})).sort((a, b) => a.d - b.d)[0]!
 
     it('every door in use is bound: its street, a door on open ground, a face toward the street, a return point on the pavement', () => {

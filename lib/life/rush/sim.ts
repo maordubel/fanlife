@@ -244,6 +244,21 @@ export function doorReturn(level: Level, room: {door: {x: number; z: number}; fa
   return best!
 }
 
+/** where a body handed back by a film, a mini-game or a cut is set down: where it is, if he may stand there; out of a
+ *  room's lot (the plan he was in), at that room's marked return point (reviewer, 20.12.2026: "leaving a room puts him at
+ *  its return point"); anywhere else, the nearest pavement */
+export function handBack(level: Level, x: number, z: number): {x: number; z: number} {
+  const c = level.hood?.city
+  if (openGround(level, x, z) && !(c && onRoad(c.district, x, z, 0))) return {x, z}
+  if (c && !openGround(level, x, z)) {
+    const lot = c.lots.find(l => x > l.x0 - 0.5 && x < l.x1 + 0.5 && z > l.z0 - 0.5 && z < l.z1 + 0.5 && !(l.x1 - l.x0 > 100 && l.z1 - l.z0 > 100))
+    if (lot) { let best: (typeof c.district.rooms)[number] | null = null, bd = Infinity
+      for (const r of c.district.rooms) { const dx = Math.max(lot.x0 - r.door.x, 0, r.door.x - lot.x1), dz = Math.max(lot.z0 - r.door.z, 0, r.door.z - lot.z1), dd = Math.hypot(dx, dz); if (dd < bd) { bd = dd; best = r } }
+      if (best && bd < 6) return doorReturn(level, best) }
+  }
+  return standSpot(level, x, z)
+}
+
 /** the way the street he stands on runs (yaw, +v along it), or null off every street */
 export function streetYawAt(level: Level, x: number, z: number): number | null {
   let best: number | null = null, bd = 64
@@ -300,16 +315,17 @@ function moveIn(level: Level, b: {x: number; z: number; vx?: number; vz?: number
       return
     }
   }
-  // along the wall: the part of the step that runs with an upright face first, then (an angled facade, a corner cut on
-  // the slant, as most of a real city's walls are) the step turned a little either way and shortened by that angle, so he
-  // slides along the wall he walks into instead of stopping dead against it (route walk, 20.12.2026)
-  if (Math.abs(dx) > 1e-6 && Math.abs(dx) >= Math.abs(dz) * 0.2 && openGround(level, nx, b.z)) { b.x = nx; if (b.vz !== undefined) b.vz = 0; return }
-  if (Math.abs(dz) > 1e-6 && Math.abs(dz) >= Math.abs(dx) * 0.2 && openGround(level, b.x, nz)) { b.z = nz; if (b.vx !== undefined) b.vx = 0; return }
-  for (const a of SLIDE) {
-    const c = Math.cos(a), sn = Math.sin(a), rx = (dx * c - dz * sn) * c, rz = (dx * sn + dz * c) * c
+  // along the wall: a slanted facade or a corner cut on the slant (most of a real city's walls) takes the step turned a
+  // little, shortened by the angle, toward the side the step already leans first; an upright face takes the part of the
+  // step that runs along it. Either way he slides along the wall he walks into instead of stopping dead (route walk, 20.12.2026)
+  const lean = Math.abs(dx) < Math.abs(dz) ? -Math.sign(dx * dz) || 1 : Math.sign(dx * dz) || 1
+  for (const a0 of SLIDE) {
+    const a = a0 * lean, c = Math.cos(a), sn = Math.sin(a), rx = (dx * c - dz * sn) * c, rz = (dx * sn + dz * c) * c
     const px = clamp(b.x + rx, level.bounds.x0, level.bounds.x1), pz = clamp(b.z + rz, level.bounds.z0, level.bounds.z1)
     if (openGround(level, px, pz)) { b.x = px; b.z = pz; if (b.vx !== undefined && b.vz !== undefined) { const L = Math.hypot(rx, rz) || 1, v = (b.vx * rx + b.vz * rz) / L; b.vx = rx / L * v; b.vz = rz / L * v } return }
   }
+  if (Math.abs(dx) > 1e-6 && openGround(level, nx, b.z)) { b.x = nx; if (b.vz !== undefined) b.vz = 0; return }
+  if (Math.abs(dz) > 1e-6 && openGround(level, b.x, nz)) { b.z = nz; if (b.vx !== undefined) b.vx = 0; return }
   if (b.vx !== undefined) b.vx = 0
   if (b.vz !== undefined) b.vz = 0
 }

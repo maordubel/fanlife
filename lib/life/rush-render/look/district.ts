@@ -415,7 +415,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   if(pilot && x.glowTex && lamps.length){
     const geometry=keep(new THREE.BufferGeometry())
     geometry.setAttribute('position',new THREE.Float32BufferAttribute(lamps.flatMap(l=>[l.x,6.55,l.z]),3))
-    const material=keep(new THREE.PointsMaterial({map:x.glowTex,size:2.8,color:(x.year??1995)<2000?'#ffd3a0':'#e2ecff',
+    const material=keep(new THREE.PointsMaterial({map:x.glowTex,size:2.8,color:(x.year??1995)<2000?'#ffc8a8':'#e2ecff',
       transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}))
     const halos=new THREE.Points(geometry,material)
     halos.name='district-lamp-halos';halos.userData.noMirror=true;G.add(halos)
@@ -1500,17 +1500,21 @@ function dressBus(x: DistrictCtx, G: THREE.Group, d: District): ((t: number, rid
   const total = cum[cum.length - 1]!
   const at = (u: number) => { const v = Math.max(0, Math.min(total, u)); let i = 1; while (i < line.length - 1 && cum[i]! < v) i++; const a = line[i - 1]!, c = line[i]!, k = (v - cum[i - 1]!) / ((cum[i]! - cum[i - 1]!) || 1); return {x: a.x + (c.x - a.x) * k, z: a.z + (c.z - a.z) * k, ry: Math.atan2(c.x - a.x, c.z - a.z)} }
   const std = (c: string, o: THREE.MeshStandardMaterialParameters = {}) => keep(new THREE.MeshStandardMaterial({color: x.banned(c) ? '#8a8f99' : c, roughness: 0.7, ...o}))
-  // the shelters: on the kerb to the right of the way, a roof, a glass back, two posts, a bench and the stop's pole
+  // the shelters: on the real stop's kerb, a roof, a glass back, two posts, a bench and the stop's pole
   const roofs: Put[] = [], backs: Put[] = [], posts: Put[] = [], seats: Put[] = [], poles: Put[] = [], signs: Put[] = []
-  for (const st of b.stops) {
-    const p = at(st.d), nx = Math.cos(p.ry), nz = -Math.sin(p.ry), o = 6.5, cx = p.x + nx * o, cz = p.z + nz * o
+  b.stops.forEach((st, i) => {
+    // where the city set the shelter (the real pole's side, on its pavement: footprints.ts placeShelters); its back to the
+    // buildings, its bench and pole toward the road
+    const p = at(st.d), sh = b.shelters?.[i], n0x = Math.cos(p.ry), n0z = -Math.sin(p.ry)
+    const cx = sh ? sh.x : p.x + n0x * 6.5, cz = sh ? sh.z : p.z + n0z * 6.5, side = Math.sign((cx - p.x) * n0x + (cz - p.z) * n0z) || 1
+    const nx = n0x * side, nz = n0z * side
     roofs.push({x: cx, y: 2.55, z: cz, ry: p.ry, sx: 1.6, sy: 0.12, sz: 3.6})
     backs.push({x: cx + nx * 0.75, y: 1.3, z: cz + nz * 0.75, ry: p.ry, sx: 0.05, sy: 2.1, sz: 3.4})
     for (const s of [-1.6, 1.6]) posts.push({x: cx + nx * 0.75 + Math.sin(p.ry) * s, y: 1.27, z: cz + nz * 0.75 + Math.cos(p.ry) * s, sx: 0.08, sy: 2.55, sz: 0.08})
     seats.push({x: cx + nx * 0.45, y: 0.46, z: cz + nz * 0.45, ry: p.ry, sx: 0.45, sy: 0.08, sz: 2.6})
     poles.push({x: cx - nx * 0.9 + Math.sin(p.ry) * 2.4, y: 1.4, z: cz - nz * 0.9 + Math.cos(p.ry) * 2.4, sx: 0.07, sy: 2.8, sz: 0.07})
     signs.push({x: cx - nx * 0.9 + Math.sin(p.ry) * 2.4, y: 2.75, z: cz - nz * 0.9 + Math.cos(p.ry) * 2.4, ry: p.ry, sx: 0.05, sy: 0.55, sz: 0.55})
-  }
+  })
   const box = new THREE.BoxGeometry(1, 1, 1)
   batch(G, keep, box.clone(), std('#3d4249', {metalness: 0.5}), roofs, !lite, 'district-bus-shelter')
   batch(G, keep, box.clone(), std('#9fb3c0', {transparent: true, opacity: 0.35, roughness: 0.1}), backs)
@@ -1524,7 +1528,7 @@ function dressBus(x: DistrictCtx, G: THREE.Group, d: District): ((t: number, rid
   const part = (g: THREE.BufferGeometry, m: THREE.Material, px: number, py: number, pz: number) => { const o = new THREE.Mesh(keep(g), m); o.position.set(px, py, pz); o.castShadow = !lite; bus.add(o); return o }
   part(new THREE.BoxGeometry(2.5, 2.6, 11.5), std('#ece6d8'), 0, 1.65, 0)
   part(new THREE.BoxGeometry(2.52, 0.35, 11.52), std(stripe), 0, 1.05, 0)
-  part(new THREE.BoxGeometry(2.54, 0.85, 10.2), keep(new THREE.MeshStandardMaterial({color: '#28323c', roughness: 0.1, metalness: 0.6, emissive: new THREE.Color('#ffd9a8'), emissiveIntensity: x.night ? 0.5 : 0})), 0, 2.2, 0.3)
+  part(new THREE.BoxGeometry(2.54, 0.85, 10.2), keep(new THREE.MeshStandardMaterial({color: '#28323c', roughness: 0.1, metalness: 0.6, emissive: new THREE.Color('#ffc8a8'), emissiveIntensity: x.night ? 0.5 : 0})), 0, 2.2, 0.3)
   for (const [wx, wz] of [[-1.05, -3.8], [1.05, -3.8], [-1.05, 3.6], [1.05, 3.6]] as const) part(new THREE.CylinderGeometry(0.5, 0.5, 0.35, 14).rotateZ(Math.PI / 2), std('#17181b'), wx, 0.5, wz)
   G.add(bus)
   const stopsU = b.stops.map(s => s.d), V = 8.5, WAIT = 7
