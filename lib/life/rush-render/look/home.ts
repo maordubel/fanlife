@@ -325,7 +325,12 @@ void main() {`).replace('#include <map_fragment>', `#include <map_fragment>
     put(wood('#5e3f29'), {x0: B.x0, x1: B.x0 + 0.2, z0: B.z1 - 1.5, z1: B.z1 - 0.4}, y + 1.45, y + 1.48)
     for (let k = 0; k < 7; k++) put(keep(std([club, '#3b4250', '#efe8d8', '#7c3b34'][k % 4]!, {roughness: 0.9})), {x0: B.x0 + 0.02, x1: B.x0 + 0.17, z0: B.z1 - 1.45 + k * 0.1, z1: B.z1 - 1.37 + k * 0.1}, y + 1.48, y + 1.7 + (k % 3) * 0.02)
     put(cream, {x0: bd0().x1 + 0.2, x1: bd0().x1 + 0.34, z0: bd0().z1 + 0.5, z1: bd0().z1 + 0.58}, y, y + 0.03)
-    const dk = p.things.find(b => b.id === 'desk')!; put(darkM, {x0: dk.x0 + 0.1, x1: dk.x0 + 0.16, z0: dk.z0 + 0.12, z1: dk.z0 + 0.18}, y + dk.h, y + dk.h + 0.32); put(cream, {x0: dk.x0 + 0.04, x1: dk.x0 + 0.26, z0: dk.z0 + 0.06, z1: dk.z0 + 0.24}, y + dk.h + 0.3, y + dk.h + 0.42) }
+    const dk = p.things.find(b => b.id === 'desk')!, lampStart = mark(); put(darkM, {x0: dk.x0 + 0.1, x1: dk.x0 + 0.16, z0: dk.z0 + 0.12, z1: dk.z0 + 0.18}, y + dk.h, y + dk.h + 0.32); put(cream, {x0: dk.x0 + 0.04, x1: dk.x0 + 0.26, z0: dk.z0 + 0.06, z1: dk.z0 + 0.24}, y + dk.h + 0.3, y + dk.h + 0.42)
+    swap(lampStart, 'desk-lamp', {x:dk.x0+.17,y:y+dk.h,z:dk.z0+.18,face:'x+',turn:-.32,h:.4})
+    if (kit.year >= 1983 && kit.year < 2000 && !look.flat.computer && dk.z1-dk.z0 > .94 && dk.x1-dk.x0 > .45) {
+      placeProp(scene,'walkman',{x:dk.x1-.16,y:y+dk.h,z:(dk.z0+dk.z1)/2,face:'x+',turn:.19,w:.13},keep)
+    }
+  }
   // curtains at the three windows
   for (const id of ['living', 'kitchen', 'room'] as const) { const q = R[id], zc = (q.z0 + q.z1) / 2; for (const sd of [-1, 1]) put(keep(std(id === 'room' ? club : '#b9a58a', {roughness: 0.98})), {x0: q.x0 + 0.02, x1: q.x0 + 0.07, z0: zc + sd * 0.95 - 0.22, z1: zc + sd * 0.95 + 0.22}, y + 0.85, y + 2.25) }
 

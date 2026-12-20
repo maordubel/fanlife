@@ -1622,3 +1622,33 @@
 /* the texts on the screen in Hebrew (lang.ts): each line takes its own direction from its words, so a Hebrew line reads
    right to left and aligns to its start, while the HUD's layout (the stick under the left thumb) stays where it is */
 .lgRoot[data-dir='rtl'] :is(p, h1, h2, h3, b, span, small, strong, em, i, li, dd, dt, label, button, blockquote, figcaption, q) { unicode-bidi: plaintext; }
+
+/* Keep subtitles legible against open sky and floodlights. */
+.lgRoot .lgCineText {
+  inline-size: fit-content;
+  max-inline-size: min(46ch, calc(100% - 44px));
+  margin-inline: auto;
+  padding: .18em .6em .26em;
+  border-radius: .28em;
+  color: var(--lg-paper);
+  background: color-mix(in srgb, var(--life-scene-black) 78%, transparent);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+.lgRoot .lgCineText:empty { display: none; }
+.lgRoot :is(.lgCineSkip,.lgChoice,.lgBtn,.lgIconBtn):focus-visible {
+  outline: 3px solid var(--lg-paper);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 7px var(--life-scene-black);
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .lgRoot .lgCineText { font-size: 1rem; line-height: 1.24; inset-block-end: max(12%, var(--lg-safe-b)); }
+  .lgTalk[class][data-life] .lgChoicePicks[data-n='2'] .lgChoice[data-role='pick'] {
+    min-block-size: 64px; padding-block: 7px; gap: 4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lgRoot .lgCineText, .lgRoot .lgChoice, .lgRoot .lgBtn { animation: none; transition: none; }
+  .lgTalk[class][data-life] .lgChoice[data-role='pick']:active { transform: none; }
+}
