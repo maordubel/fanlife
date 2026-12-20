@@ -2063,6 +2063,20 @@
 ],
 "id": "beat:job-302cbed5-9ef4-4d42-a7c3-6969a933bdc2/20260514-171857-24b68147-e5a1-492f-8a29-dfd00b9e33-fba033d6196c5016"
 },
+"1cfdc60568c12d69": {
+"caption": "An illustrated match programme cover depicts two opposing players facing off behind a silver trophy cup.",
+"people": 2,
+"faces": true,
+"place": "stadium",
+"era": "2010s",
+"mood": "tension",
+"text": "William HILL SCOTTISH CUP FINAL UNRIVALLED CELTIC v ABERDEEN HAMPDEN PARK SATURDAY 27 MAY 2017 / KICK OFF 3PM",
+"avoid": [
+"post-match celebration",
+"live photography context"
+],
+"id": "beat:job-f80ec064-a22b-4580-b6f0-d9a15bf3632c/images-5-8f9435276eb5fb84"
+},
 "1d7d9eac7b0616f7": {
 "caption": "A circular football club crest featuring a profile illustration of a Native American man in a headdress.",
 "people": 1,
@@ -4054,6 +4068,16 @@
 ],
 "id": "lib:ppl-photographer-fl2-kr"
 },
+"38ec7a94b797fe1e": {
+"caption": "The crest of Motherwell Football Club rendered in claret and amber featuring a central shield with fir trees, a football, and an industrial factory skyline.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"text": "MOTHERWELL F.C. EST. 1886",
+"avoid": "never for match action scenes, player profiles, or other Scottish clubs",
+"id": "beat:job-f80ec064-a22b-4580-b6f0-d9a15bf3632c/motherwell-fc-69a04b034a615a57"
+},
 "38f9594010c8deda": {
 "caption": "A torn match ticket revealing a stadium crowd inside the cutouts against a grey background.",
 "people": 0,
@@ -4765,6 +4789,18 @@
 "calm timer"
 ],
 "id": "lib:ins-stopwatch-fl2-kr"
+},
+"4474f8ba755f419b": {
+"caption": "A minimalist graphic icon of a yellow trophy with white outlines sits against a dark background.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"avoid": [
+"live action scenes",
+"photographic documentation"
+],
+"id": "beat:job-f80ec064-a22b-4580-b6f0-d9a15bf3632c/badge-final-trophy-588fb2d8d428baea"
 },
 "449a9aa5da74112a": {
 "caption": "The football club logo of FK Novi Pazar displays a white and blue shield with a football and the foundation year 1928.",
@@ -6414,6 +6450,21 @@
 ],
 "id": "lib:city-cairo-fl1-kr"
 },
+"5acac974a40ea0f8": {
+"caption": "A football player in a green and white hooped kit runs celebrating in the rain before a cheering crowd.",
+"people": 1,
+"faces": true,
+"action": "celebrating goal",
+"place": "pitch",
+"era": "2010s",
+"mood": "joy",
+"text": "CELTIC",
+"avoid": [
+"injury or foul",
+"losing moments"
+],
+"id": "beat:job-f80ec064-a22b-4580-b6f0-d9a15bf3632c/images-5-43b111dd4a1a39bd"
+},
 "5b130db516a45ded": {
 "caption": "A blue-bordered shield containing a red field with a white diagonal stripe and three yellow stars underneath.",
 "people": 0,
@@ -8033,6 +8084,19 @@
 ],
 "id": "cut:common/crowd-row-scarves-up-b-kr"
 },
+"738d2de72f361828": {
+"caption": "A circular red and white football club crest displays two red stars at the top.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"text": "ABERDEEN FOOTBALL CLUB AFC 1903",
+"avoid": [
+"live match reporting",
+"player profiles"
+],
+"id": "beat:job-f80ec064-a22b-4580-b6f0-d9a15bf3632c/aberdeen-fc-056838cb3abe13bf"
+},
 "739e59869b26348b": {
 "caption": "Disassembled papercraft doll parts including head, red shirt, arms, legs, trousers, and a small flag.",
 "people": 1,
@@ -8201,6 +8265,21 @@
 "a live stadium atmosphere"
 ],
 "id": "beat:job-75cea319-6c2c-451a-80f6-47fe135e3daa/t10-nerds-celtic-ad35a562f05cfe26"
+},
+"7572997bb2e03704": {
+"caption": "A football team wearing green and white hooped shirts celebrates on a podium with a trophy held aloft.",
+"people": 22,
+"faces": true,
+"action": "celebrating cup victory",
+"place": "stadium",
+"era": "2010s",
+"mood": "joy",
+"text": "WINNERS 2017 William HILL FOOTBALL CLUB",
+"avoid": [
+"defeat or elimination",
+"transfer speculation"
+],
+"id": "beat:job-f80ec064-a22b-4580-b6f0-d9a15bf3632c/3d041f1d93d8d17ba5d532998a64a046-fe415248f2303087"
 },
 "759120219ee089b4": {
 "caption": "An illustrated vintage clipboard holds a handwritten match sheet with tactical arrows and notes alongside a pen.",
@@ -9467,6 +9546,19 @@
 "match action"
 ],
 "id": "beat:common/old-photo-wall-kr"
+},
+"8b92c671e22da8dc": {
+"caption": "A football club emblem depicts a rampant lion inside a wreath between two black scroll banners.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"text": "LIVINGSTON F.C. WEST LOTHIAN",
+"avoid": [
+"in-game action",
+"stadium atmosphere"
+],
+"id": "beat:job-f80ec064-a22b-4580-b6f0-d9a15bf3632c/livingston-fc-9e9f5b468b305366"
 },
 "8bd189fac2e30ba8": {
 "caption": "An artistic background of torn paper with newspaper clippings, red accents, and a green pitch design.",
@@ -11574,6 +11666,16 @@
 "a player celebrating"
 ],
 "id": "beat:job-6aa2c3d5-8cba-413e-bd43-fcaab486e702/tikva-away-ball-4e356592805b0907"
+},
+"abf9044452c34aa2": {
+"caption": "The circular black and white crest of St. Mirren Football Club displaying a heraldic shield with checked patterning, roses, and mitres.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"text": "ST. MIRREN FOOTBALL CLUB 1877",
+"avoid": "never for live action scenes, generic club histories, or other teams",
+"id": "beat:job-f80ec064-a22b-4580-b6f0-d9a15bf3632c/st-mirren-fc-c58d682876d10ffa"
 },
 "ac064205996830fc": {
 "caption": "An overhead shot of square stone paving slabs forming a repetitive pattern.",
