@@ -6,6 +6,7 @@
  * drawn primitives in stage.ts stay as the stand-in while this loads, and for good if it never does.
  */
 import * as THREE from 'three'
+import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 
 export type PropLibrary = {items: Map<string, THREE.Object3D>; bin: THREE.Object3D | null}
@@ -13,7 +14,7 @@ let cache: Promise<PropLibrary | null> | null = null
 
 export function loadProps(base = '/life/rush/models'): Promise<PropLibrary | null> {
   if (cache) return cache
-  const loader = new GLTFLoader()
+  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
   cache = Promise.all([loader.loadAsync(`${base}/rush-props.glb`), loader.loadAsync(`${base}/bin.glb`).catch(() => null)])
     .then(([pack, bin]) => {
       const items = new Map<string, THREE.Object3D>()

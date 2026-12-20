@@ -90,8 +90,25 @@ export function dressHome(c: HomeCtx): {lights: THREE.PointLight[]; /** the scar
   const layFloor = (mat: THREE.MeshStandardMaterial, r: Rect, bottom: number, top: number) => {
     const mesh=put(mat,r,bottom,top)
     const repeat=mat.map?.userData.photoRepeat
+    if (!photoFloor && typeof repeat!=='number') return
+    // Bake indirect falloff once into the slab, leaving doorway parting lines open.
+    const inside = photoFloor && top === y
+    const g=keep(inside ? new THREE.BoxGeometry(1,1,1,12,1,12) : box.clone())
+    const pos=g.getAttribute('position'), uv=g.getAttribute('uv')
+    if (photoFloor) {
+      const colors = new THREE.BufferAttribute(new Float32Array(pos.count * 3),3)
+      for (let i=0;i<pos.count;i++) {
+        const dx=(.5-Math.abs(pos.getX(i)))*mesh.scale.x
+        const dz=(.5-Math.abs(pos.getZ(i)))*mesh.scale.z
+        const corner=inside ? Math.exp(-2.8*(dx+dz)) : 0
+        const shade=1-.28*corner
+        colors.setXYZ(i,shade,shade,shade)
+      }
+      g.setAttribute('color',colors)
+      mat.vertexColors=true
+    }
+    mesh.geometry=g
     if (typeof repeat!=='number') return
-    const g=keep(box.clone()), pos=g.getAttribute('position'), uv=g.getAttribute('uv')
     for(let i=0;i<pos.count;i++){
       uv.setXY(i,(mesh.position.x-p.wallX+pos.getX(i)*mesh.scale.x)/(2*repeat),
         -(mesh.position.z-p.door.z+pos.getZ(i)*mesh.scale.z)/(2*repeat))
