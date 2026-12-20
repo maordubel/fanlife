@@ -4,10 +4,12 @@ import {join} from 'node:path'
 import {redirect} from 'next/navigation'
 import {LifeEntry} from '@/components/life/entry/LifeEntry'
 import {lifeWing} from '@/lib/clubs/life/things'
-import {lifeOpen} from '@/lib/clubs/life/entry'
+import {adminSession} from '@/lib/master/admin'
+import {PILOTS} from '@/lib/life/lock/pilots'
+import {headers} from 'next/headers'
 import {LIFE_SOON_PATH} from '@/lib/life/lock/paths'
 import {trackBorn} from '@/lib/life/hood/story/tracks'
-import {DEFAULT_CLUB} from '@/lib/master/registry'
+import {clubFromHost} from '@/lib/master/registry'
 import type {EntryClub} from '@/lib/life/entry'
 import en from '@/messages/life-universal/en.json'
 
@@ -25,9 +27,10 @@ async function placeOf(id: string): Promise<string> {
  * soon, and this page checks again; the owner sees the screen.
  */
 export default async function Page() {
-  if (!(await lifeOpen())) redirect(LIFE_SOON_PATH)
+  if (!adminSession()) redirect(LIFE_SOON_PATH)
   const files = await readdir(join(process.cwd(), 'public', 'life', 'city')).catch(() => [] as string[])
-  const ids = files.filter(f => /^[a-z0-9-]+\.json$/.test(f)).map(f => f.slice(0, -5)).sort((a, b) => (a === DEFAULT_CLUB ? -1 : b === DEFAULT_CLUB ? 1 : a.localeCompare(b)))
+  const tenant = clubFromHost(headers().get('host'))
+  const ids = PILOTS.filter(id => (!tenant || tenant === id) && files.includes(id + '.json'))
   const clubs: EntryClub[] = await Promise.all(ids.map(async id => { const w = lifeWing(id); return {id, name: w.name, primary: w.primary, on: w.on, crest: w.crest, place: await placeOf(id), born: trackBorn(id) ?? null} }))
   return <LifeEntry clubs={clubs} />
 }

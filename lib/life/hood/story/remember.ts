@@ -109,6 +109,11 @@ export const MEMORIES: readonly {key: string; when: (s: S) => boolean; to: strin
   {key: 'story.m.f03-window.offer', when: s => s.keeps.includes('shirt'), to: 'story.mem.f03-window.offer.shirt'},
   // the street knows him by name and by what he did (the entry round): an idle word is the newest deed that person saw, said back
   // the first time in, lived in the stand (owner calls 19.12.2026): the goal he saw at eight is what Dad says back first
+  // Pilot B (knowing.ts): checked against a second radio, or a stranger's word passed down the row unchecked
+  {key: 'story.m.hta-how-many.aftermath', when: is('track:hta-how-many', 'check-it'), to: 'story.m.hta-how-many.aftermath.checked'},
+  {key: 'story.m.hta-how-many.aftermath', when: s => s.flags['track:hta-how-many'] === 'pass-it-now' && s.flags['track:hta-how-many:way'] === 'board', to: 'story.m.hta-how-many.aftermath.rumour'},
+  // Pilot A: the first time in, shut out (miss.ts → WITNESS_BY_WAY): the wall is what he keeps (late is Season One's own line)
+  {key: 'story.m.the-way-in.aftermath', when: is('story:witness:the-way-in', 'heard-outside'), to: 'story.mem.the-way-in.aftermath.outside'},
   {key: 'story.m.the-way-in.aftermath', when: s => !!s.flags['stand:goal:the-way-in'], to: 'story.mem.the-way-in.aftermath.goal'},
   {key: 'story.idle.dad', when: s => !!s.flags['stand:goal:the-way-in'] && !!s.flags['story:done:the-way-in'], to: 'story.mem.idle.dad.way-in.goal'},
   {key: 'story.idle.dad', when: on('story:done:the-way-in'), to: 'story.mem.idle.dad.way-in'},

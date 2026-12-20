@@ -1,17 +1,4 @@
 {
  "note": "GLBs with known glTF Validator errors (18.12.2026): a base colour texture on a primitive with no TEXCOORD_0. The script fails only on errors in files not listed here. Fix the export, then remove the line.",
- "files": [
-  "public/life/assets/cast/look-hero-12-00s.glb",
-  "public/life/assets/cast/look-hero-12-10s.glb",
-  "public/life/assets/cast/look-hero-12-20s.glb",
-  "public/life/assets/cast/look-hero-12-90s.glb",
-  "public/life/assets/cast/look-hero-12.glb",
-  "public/life/assets/cast/look-hero-15.glb",
-  "public/life/assets/cast/look-hero-6.glb",
-  "public/life/assets/cast/look-hta-pogi-12.glb",
-  "public/life/assets/cast/look-hta-pogi-15.glb",
-  "public/life/assets/cast/look-hta-pogi-18.glb",
-  "public/life/assets/cast/look-hta-pogi-6.glb",
-  "public/life/assets/cast/look-hta-pogi-8.glb"
- ]
+ "files": []
 }
