@@ -904,7 +904,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     flat_cheap:'#ffd8b8', flat_average:'#ffe5cb', flat_luxury:'#fff2e4', club:'#fff4e9', fanlife:'#ffdab9'
   }
   const roomTone = new THREE.Color()
-  const lightRoom = (x: number, z: number, y: number) => { roomLight.position.set(x, y, z); roomLight.intensity += ((lite ? 20 : 30) - roomLight.intensity) * 0.12 } // (eased in over a few frames: a door is not a light switch)
+  const lightRoom = (x: number, z: number, y: number, frames: number) => { roomLight.position.set(x, y, z); roomLight.intensity += ((lite ? 20 : 30) - roomLight.intensity) * (1 - Math.pow(.88, frames)) } // (eased in over a few frames: a door is not a light switch)
   if (level.hood?.shops) for (const id of ['club', 'fanlife'] as const) { try { shopDress[id] = dressShop({scene, plan: level.hood.shops[id], skin, lite, night, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin), sign: id === 'fanlife' ? 'FAN LIFE STORE' : skin.name, swap: id === 'fanlife' ? 'SWAP ROOM' : undefined, rnd: seeded(spec.seed ^ (id === 'club' ? 7120931 : 3318871))}) } catch (e) { builtFail('shop:' + id, e) /* a shop that cannot be built leaves its lot to the street */ } }
   // the rest of the neighbourhood (look/venue.ts): every place of the bible's atlas, walked into
   const venueDress: Partial<Record<VenueId, VenueDress>> = {}
@@ -1999,8 +1999,9 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       for (const k of ['club', 'fanlife'] as const) shopDress[k]?.cut(k === shopIn,false,cam.position,sim)
       for (const [k, dv] of Object.entries(venueDress)) dv?.cut(!!venIn && k === venIn.id,false,cam.position,sim)
       thresholds?.update(sim.x, sim.z, hmIn ? 'home' : shopIn ? 'shop-' + shopIn : venIn ? 'venue-' + venIn.id : level.hood?.hall && inHall(level.hood.hall, sim.x, sim.z) ? 'hall' : null, day ? day.light.lit : night ? 1 : 0.2, dt)
-      if (shopIn || venIn) roomLight.color.lerp(roomTone.set(roomTones[shopIn || venIn!.id] ?? '#fff1dc'),.13)
-      if (shopIn) { const pl = level.hood!.shops![shopIn]; lightRoom(sim.x, sim.z, pl.y + pl.ceiling - 0.4) } else if (venIn) lightRoom(sim.x, sim.z, venIn.y + venIn.ceiling - 0.4); else roomLight.intensity *= 0.85
+      const roomFrames = Math.min(6, Math.max(0, dtReal * 60))
+      if (shopIn || venIn) roomLight.color.lerp(roomTone.set(roomTones[shopIn || venIn!.id] ?? '#fff1dc'),1 - Math.pow(.87, roomFrames))
+      if (shopIn) { const pl = level.hood!.shops![shopIn]; lightRoom(sim.x, sim.z, pl.y + pl.ceiling - 0.4, roomFrames) } else if (venIn) lightRoom(sim.x, sim.z, venIn.y + venIn.ceiling - 0.4, roomFrames); else roomLight.intensity *= Math.pow(.85, roomFrames)
       const floorY = hero.position.y
       clipTop.constant = 1e6
       // behind the way the LENS looks, over his right shoulder: the lens follows his walk lazily and comes round in one

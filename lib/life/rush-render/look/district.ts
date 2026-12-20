@@ -155,6 +155,12 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   // the plates carry the film's warm grade; on the ground under daylight it reads as wood, so it is drawn back towards stone
   const plate = (url: string) => { const t = new THREE.Texture(); const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const g = c.getContext('2d')!; g.filter = 'saturate(28%) brightness(1.08) contrast(1.05)'; g.drawImage(im, 0, 0); t.image = c; t.needsUpdate = true }; im.src = url; return t }
   const tex = (name: string, metres: number, unit: number) => { const t = keep(name.startsWith('worker:') ? plate(`/life/art/${name.slice(7)}.webp`) : loader.load(`/life/city/tex/${name}.webp`)); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.repeat.set(unit / metres, unit / metres); return t }
+  if (G.userData.pilotSurfaces) {
+    x.roadMat.metalness = 0
+    x.roadMat.roughness = Math.max(.32, x.roadMat.roughness)
+    x.roadMat.userData.dryRoughness = .83
+    x.paveMat.userData.dryRoughness = .94
+  }
   x.roadMat.map = tex('asphalt', 7, 8); x.roadMat.color.set('#ffffff'); x.roadMat.needsUpdate = true
   x.paveMat.map = tex(x.town === 'ath' ? 'sidewalk-ath' : x.town === 'tlv' ? 'worker:panoBloomWalk3--tile' : 'sidewalk-tlv', x.town === 'ath' ? 2.4 : x.town === 'tlv' ? 2.6 : 1.6, 8); x.paveMat.color.set('#ffffff'); x.paveMat.needsUpdate = true
   x.facadeTex = G.userData.pilotSurfaces && x.year!=null && x.year<2000
