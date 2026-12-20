@@ -19,6 +19,14 @@ describe('LIFE · the texts on the screen in his own language (lang.ts, rule lif
       }
     })
   }
+  // the owner, 19.12.2026: "keep translating everything that can be translated" — a new English line ships with its two
+  // translations, so a Hebrew or Greek player never meets an English line the fallback quietly put there
+  it('every English line LIFE can put on the screen has a Hebrew and a Greek line', () => {
+    for (const [name, t] of [['he', he], ['el', el]] as const) {
+      const missing = Object.keys(en).filter(k => en[k]!.trim() && !(k in (t as Record<string, string>)))
+      expect(missing, `${name} has no line for:\n${missing.slice(0, 40).join('\n')}`).toEqual([])
+    }
+  })
   it('reads the table first and falls back to English key by key', () => {
     setScreenLang('he', {'hood.hud.done': 'סיימנו', 'story.m.the-way-in.title': 'הדרך פנימה'})
     expect(hoodWord('hood.hud.done')).toBe('סיימנו'); expect(storyWord('story.m.the-way-in.title')).toBe('הדרך פנימה')
