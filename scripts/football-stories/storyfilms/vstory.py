@@ -19,9 +19,9 @@ HAMI = next(k for k, x in enumerate(_m9) if x['file'].endswith('Hampden_Park_Sep
 HAMA = next(k for k, x in enumerate(_m9) if x['file'].endswith('Hampden_Park_Glasgow_aerial_view_cropped.jpg'))
 WIN = 'file:/mnt/user-data/uploads/FANLIFE_Celtic_Invincibles/3d041f1d93d8d17ba5d532998a64a046.jpg'
 PG = '#14a35a'; CG = '#1fbf6a'
-PAO = dict(acc=PG, series='FOOTBALL STORIES · CUP FINALS')
-PAOEL = dict(acc=PG, series='FOOTBALL STORIES · CUP FINALS', subtxt='ΕΓΓΡΑΦΗ')
-CEL = dict(acc=CG, series='FOOTBALL STORIES · CUP FINALS')
+PAO = dict(acc=PG, series='FOOTBALL STORIES · CUP FINALS', t1='ATHENS 1986', t1fs=150, cta1='THE DAY ATHENS TURNED GREEN · FULL FILM ON THE CHANNEL')
+PAOEL = dict(acc=PG, series='FOOTBALL STORIES · CUP FINALS', subtxt='ΕΓΓΡΑΦΗ', t1='ΑΘΗΝΑ 1986', t1fs=150, cta1='Η ΜΕΡΑ ΠΟΥ Η ΑΘΗΝΑ ΕΓΙΝΕ ΠΡΑΣΙΝΗ · ΟΛΗ Η ΤΑΙΝΙΑ ΣΤΟ ΚΑΝΑΛΙ')
+CEL = dict(acc=CG, series='FOOTBALL STORIES · CUP FINALS', t1='HAMPDEN 2017', t1fs=150, cta1='90 MINUTES FROM IMMORTALITY · FULL FILM ON THE CHANNEL')
 
 SHORTS = {
  'p_a': dict(PAO, music=('cobblestone.mp3', 0), vo=('vo_pao.wav', 0.0, 22.97), beats=[
