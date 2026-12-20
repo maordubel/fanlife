@@ -31,6 +31,8 @@ describe('the two routes reach two different stands', () => {
     // each gate its own beat and its own entry film
     expect(dad.phase).toBe('dad-side'); expect(lads.phase).toBe('friends-side')
     expect(reelGate({phase: dad.phase, mission: 'x'})).toBe(dad.film); expect(reelGate({phase: lads.phase, mission: 'x'})).toBe(lads.film); expect(dad.film).not.toBe(lads.film)
+    const man = JSON.parse(readFileSync('public/life/reels/manifest.json', 'utf8')) as Record<string, {ms: number}>
+    for (const f of [dad.film, lads.film]) { expect(man[f]?.ms, f).toBeGreaterThan(0); expect(readFileSync(`public/life/reels/${f}.v.mp4`).length, f).toBeGreaterThan(1000) }
   })
   it('Panathinaikos: the family side unnumbered, Gate 13 at the end, and no borrowed Hapoel song', () => {
     const fam = standRoute('panathinaikos', 'family'), end = standRoute('panathinaikos', 'ultras')
