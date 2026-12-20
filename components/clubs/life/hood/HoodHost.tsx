@@ -15,6 +15,7 @@ import {firstUse, FIRST_USE_MS, replayTips, type FirstUse} from '@/lib/life/hood
 import {idsOfYears, yearsOfSave} from '@/lib/life/hood/kitIds'
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
 import {HOOD, hoodLevel, hoodSpec, type HoodClub} from '@/lib/life/hood/level'
+import {approachBand, approachCue} from '@/lib/life/hood/streetApproach'
 import {cityLevel} from '@/lib/life/hood/district/level'
 import {BUS, beside, cumOf, droneK, rideFrom, rideTo, stopNear} from '@/lib/life/hood/district/bus'
 import {openStep, personNear, startHood, stepHood, type HoodEvent, type HoodRun} from '@/lib/life/hood/run'
@@ -257,7 +258,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
   const companyRef=useRef<Company|null>(null)
   const rideMode = useRef<Ride>('walk')
   const [, refreshRide] = useState(0)
-  const race = useRef<{id:PlaceId; left:number; half:number; close:boolean} | null>(null)
+  const race = useRef<{id:PlaceId; left:number; half:number; close:boolean; band:number; x:number; z:number} | null>(null)
   const busRef = useRef<{from: number; to: number; t0: number; dur: number} | null>(null)
   // the stop chooser (owner, 19.12.2026: "let him choose where to get off") and the strip over the ride
   const [busPick, setBusPick] = useState<number | null>(null), busPickRef = useRef<number | null>(null); busPickRef.current = busPick
@@ -1317,7 +1318,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
               setPlay({...playRef.current,state:{...st,flags:{...st.flags,
                 [BEEN+e.id]:true,['cabX:'+e.id]:run.sim.x,['cabZ:'+e.id]:run.sim.z}}})
               window.setTimeout(persist,0)
-              if (first) { cue('pickup'); showBanner('minor',w('hood.place.'+e.id),revealLine(e.id) ?? w(win?'hood.reveal.inTime':'hood.reveal.found'), 3200) }
+              if (first) { cue('pickup'); showBanner('minor',w('hood.place.'+e.id),win ? w('hood.reveal.inTime') : (revealLine(e.id) ?? w('hood.reveal.found')), 3200) }
             }
           }
           if (race.current?.id === e.id) race.current = null
@@ -1811,7 +1812,16 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
             trial.left -= STEP
             if (driving || busRef.current || trial.id !== waypointRef.current) race.current = null
             else if (trial.left <= 0) { race.current = null; showBanner('minor','Time’s up','Keep exploring') }
-            else if (!trial.close && trial.left < trial.half) { trial.close = true; cue('objective'); showBanner('minor', Math.ceil(trial.left)+'s left',clue(trial.id)) }
+            else {
+              const band = approachBand(Math.hypot(run.sim.x - trial.x, run.sim.z - trial.z))
+              const signal = band > trial.band ? approachCue(trial.id, band) : null
+              trial.band = Math.max(trial.band, band)
+              if (signal) {
+                cue(signal.sound)
+                showBanner('minor', signal.title, signal.hint + ' · ' + Math.ceil(trial.left) + 's')
+                if (trial.left < trial.half || band === 2) trial.close = true
+              } else if (!trial.close && trial.left < trial.half) { trial.close = true; cue('objective'); showBanner('minor', Math.ceil(trial.left)+'s left',clue(trial.id)) }
+            }
           }
           // A person expecting him starts the exchange. Unrelated passers-by never seize control.
           const waiting = discoverCity && run.job === 'active' && !pg0 && !wk && !waypointRef.current && !feelRef.current.ch &&
@@ -2729,7 +2739,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
           const p=level.hood?.places.find(q=>q.id===id)
           if(!p || known(id) || busRef.current || carRef.current?.driving) return
           const left=deadline(Math.hypot(p.x-run.sim.x,p.z-run.sim.z))
-          race.current={id,left,half:left/2,close:false}; waypointRef.current=id; setWaypoint(id)
+          race.current={id,left,half:left/2,close:false,band:0,x:p.x,z:p.z}; waypointRef.current=id; setWaypoint(id)
           go({t:'back'}); cue('objective'); showBanner('minor',clue(id),left+'s · Optional')
         }} : undefined} />}
       <div ref={aimEl} className={css.lgAim} hidden role="img" aria-label={w(pgView?.skill === 'tune' ? 'hood.tune.label' : pgView?.skill === 'count' ? 'hood.display.label' : chanting ? 'hood.chant.label' : lifting ? 'hood.display.label' : shooting ? 'hood.frame.label' : tuning ? 'hood.tune.label' : 'hood.aim.label')} style={{'--zone': String(AIM.zone)} as React.CSSProperties}><span /><i /></div>
