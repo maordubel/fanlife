@@ -67,7 +67,7 @@ export const radioScene = {
         const k = Math.min(1, s.held / RADIO.holdS)
         g.fillStyle = alpha(LOOK.shadow, 0.83); rr(g, W * 0.26, H * 0.89, W * 0.48, H * 0.06, 3 * u); g.fill()
         g.fillStyle = LOOK.paper; g.font = 'bold ' + Math.round(19 * u) + 'px monospace'
-        g.fillText(boardWord(s.signal >= RADIO.clearAt ? (k >= 1 ? 'story.act.board.radio.on' : 'story.act.board.radio.hold') : lift < 0.6 ? 'story.act.board.radio.lift' : 'story.act.board.radio.tune'), W / 2, H * 0.919)
+        g.fillText(boardWord(s.signal >= RADIO.clearAt ? (k >= 1 ? 'hood.board.radio.on' : 'hood.board.radio.hold') : lift < 0.6 ? 'hood.board.radio.lift' : 'hood.board.radio.tune'), W / 2, H * 0.919)
         g.fillStyle = ink.accent; g.fillRect(W * 0.26, H * 0.946, W * 0.48 * k, 4 * u)
       }
       vignette(g, W, H, 0.26)

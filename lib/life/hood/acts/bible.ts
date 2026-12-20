@@ -166,7 +166,7 @@ function rebuildDef(id: 'chalk-goal' | 'cup-table') {
       s.pieces.forEach((q, k) => {
         const draw = () => {
           if (id === 'cup-table' && q.k !== 'ball') { g.fillStyle = col[q.k]; g.fillRect(W * (q.p.x - 0.035), H * q.p.y - W * 0.05, W * 0.07, W * 0.09); dot(g, W * q.p.x, H * q.p.y - W * 0.05, W * 0.035, ink.bg) }
-          else { dot(g, W * q.p.x, H * q.p.y, W * rad[q.k], col[q.k]); if (q.k !== 'ball') { g.fillStyle = ink.bg; g.font = `${Math.round(W * 0.035)}px sans-serif`; g.textAlign = 'center'; g.fillText(boardWord(`story.act.board.piece.${q.k}.mark`), W * q.p.x, H * q.p.y + W * 0.012) } }
+          else { dot(g, W * q.p.x, H * q.p.y, W * rad[q.k], col[q.k]); if (q.k !== 'ball') { g.fillStyle = ink.bg; g.font = `${Math.round(W * 0.035)}px sans-serif`; g.textAlign = 'center'; g.fillText(boardWord(`hood.board.piece.${q.k}.mark`), W * q.p.x, H * q.p.y + W * 0.012) } }
         }
         if (k === s.held) squashed(g, W * q.p.x, H * q.p.y, fx?.pop ?? 0, !!fx?.reduced, draw); else draw()
       })

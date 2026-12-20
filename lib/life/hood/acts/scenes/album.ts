@@ -130,7 +130,7 @@ export const packetScene = {
       g.fillStyle = LOOK.inkDark; g.fillText('FAN LIFE', W / 2, H * 0.387, W * 0.4)
       g.fillStyle = LOOK.white; g.fillText('FAN LIFE', W / 2 - 2 * u, H * 0.387 - 3 * u, W * 0.4)
       g.font = Math.round(18 * u) + 'px Anton, sans-serif'; g.fillStyle = LOOK.paper
-      g.fillText(boardWord('story.act.board.packet.football'), W * 0.304, H * 0.501, W * 0.3); g.fillText(boardWord('story.act.board.packet.stickers'), W * 0.696, H * 0.501, W * 0.3)
+      g.fillText(boardWord('hood.board.packet.football'), W * 0.304, H * 0.501, W * 0.3); g.fillText(boardWord('hood.board.packet.stickers'), W * 0.696, H * 0.501, W * 0.3)
       const shine = fx.reduced ? x0 : x0 + (s.seam || ((now * 0.32) % 1)) * (x1 - x0)
       g.fillStyle = lin(g, shine - 60 * u, top, shine + 60 * u, top + 44 * u, [[0, alpha(LOOK.paper, 0)], [0.48, alpha(LOOK.paper, 0.36)], [1, alpha(LOOK.paper, 0)]])
       g.fillRect(x0, top, x1 - x0, bot - top)
