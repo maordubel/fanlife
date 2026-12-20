@@ -1,3 +1,4 @@
+import {isPilot} from '@/lib/life/lock/pilots'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 
@@ -24,14 +25,16 @@ export const metadata: Metadata = { robots: { index: false, follow: false } }
 const clockOf = (v: string | undefined): number | undefined => { const m = /^(\d{1,2})[:.](\d{2})$/.exec(v ?? ''); return m && +m[1]! < 24 && +m[2]! < 60 ? +m[1]! * 60 + +m[2]! : undefined }
 
 /**
- * LIFE · the hood test stand — the open neighbourhood, any club, no save.
- * `?club=olympiacos&clock=13:30&time=day|night&quality=lite|high&seed=1&start=play|title&people=classic&chapter=the-way-in` (the stand opens on the game's title; `start=play` goes straight to free roam). `notFound()` on the live site, like every stand under `app/qa/` (rule 19).
+ * LIFE · the hood test stand — the open neighbourhood, pilot districts, no save.
+ * `?club=panathinaikos&clock=13:30&time=day|night&quality=lite|high&seed=1&start=play|title&people=classic&chapter=the-way-in` (the stand opens on the game's title; `start=play` goes straight to free roam). `notFound()` on the live site, like every stand under `app/qa/` (rule 19).
  */
 export default async function LifeWorldQaPage({ searchParams }: { searchParams: Record<string, string | undefined> }) {
   // on the live site only the owner's session reaches this stand (the middleware has already turned everyone else to Coming soon)
   if (!qaAllowed() && !isOwner()) notFound()
   const club = await loadClub(searchParams.club ?? 'hapoel-tel-aviv')
-  if (!club) notFound()
+  if (!club || !isPilot(club.data.identity.id)) notFound()
+  const district = await readDistrict(club.data.identity.id)
+  if (!district || district.club !== club.data.identity.id) notFound()
   const pack = clubLife(club.data)
   // the nights the Fitter dated for this club's childhood, over the years its proposed birth year puts them in
   const life = (LIFE_TIMELINE as Record<string, { birthYear?: number; chapterNights?: Record<string, string> } | undefined>)[club.data.identity.id]
@@ -40,7 +43,7 @@ export default async function LifeWorldQaPage({ searchParams }: { searchParams: 
   const nights = {...lifeNights, ...localNights(rushView(club.data), typeof birth === 'number' ? birth : null, lifeNights), ...trackNights(club.data.identity.id)}, legs = storyLegs(rushView(club.data), nights)
   return (
     <ClubSurface theme={club.data.theme} clubId={club.data.identity.id} locale="en" tabbar={false}>
-      <WorldQa district={searchParams.city === '1' ? await readDistrict(club.data.identity.id) : null} mark={FANLIFE_LOGO[192]} club={{ id: club.data.identity.id, things: lifeThings(club.data, Number(searchParams.born) > 1900 ? Number(searchParams.born) : typeof birth === 'number' ? birth : null), skin: pack.skin, cast: pack.cast, given: pack.given, nights, legs, town: club.data.identity.city, born: Number(searchParams.born) > 1900 ? Number(searchParams.born) : typeof birth === 'number' ? birth : null, country: club.data.identity.country }} chapterAt={searchParams.chapter} seed={Number(searchParams.seed ?? 1) || 1} time={searchParams.time === 'night' ? 'night' : searchParams.time === 'day' ? 'day' : 'dusk'} clockAt={clockOf(searchParams.clock)} quality={searchParams.quality === 'high' ? 'high' : searchParams.quality === 'lite' ? 'lite' : undefined} start={searchParams.start === 'play' ? 'play' : 'title'} people={searchParams.people === 'classic' ? 'classic' : 'human'} />
+      <WorldQa district={district} mark={FANLIFE_LOGO[192]} club={{ id: club.data.identity.id, things: lifeThings(club.data, Number(searchParams.born) > 1900 ? Number(searchParams.born) : typeof birth === 'number' ? birth : null), skin: pack.skin, cast: pack.cast, given: pack.given, nights, legs, town: club.data.identity.city, born: Number(searchParams.born) > 1900 ? Number(searchParams.born) : typeof birth === 'number' ? birth : null, country: club.data.identity.country }} chapterAt={searchParams.chapter} seed={Number(searchParams.seed ?? 1) || 1} time={searchParams.time === 'night' ? 'night' : searchParams.time === 'day' ? 'day' : 'dusk'} clockAt={clockOf(searchParams.clock)} quality={searchParams.quality === 'high' ? 'high' : searchParams.quality === 'lite' ? 'lite' : undefined} start={searchParams.start === 'play' ? 'play' : 'title'} people={searchParams.people === 'classic' ? 'classic' : 'human'} />
     </ClubSurface>
   )
 }
