@@ -2691,6 +2691,23 @@
       ],
       "confidence": 1,
       "noteHe": "הכיכר ביפו העתיקה מתוך הסריקה של Scan The City ב־arrival.space. לפי הבעלים, היוצר פרסם שהוא מתיר לקחת אותה; הקישור לפרסום עדיין חסר, ולכן הביטחון 1 עד שיתווסף."
+    },
+    {
+      "key": "life-kiosk-dog",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/fauna",
+      "sourceUrl": "https://quaternius.com/packs/ultimateanimatedanimals.html",
+      "sourceTitle": "Quaternius — Ultimate Animated Animal Pack, ShibaInu CC0-1.0. Original blob and hashes in public/life/fauna/manifest.json",
+      "treatment": [
+        "trim-clips"
+      ],
+      "confidence": 2,
+      "noteHe": "כלב ליד הקיוסק. נשמרו שתי אנימציות מנוחה בלבד. הקובץ נטען כשמתקרבים למקום.",
+      "match": [
+        "kiosk-dog.glb",
+        "manifest.json"
+      ]
     }
   ]
 }
