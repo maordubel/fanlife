@@ -1,3 +1,4 @@
+import {lifeOpen} from '@/lib/clubs/life/entry'
 import {requireAdmin,adminSession} from '@/lib/master/admin'
 import {startAt} from '@/lib/life/hood/story/play'
 import {nextMissions} from '@/lib/life/hood/story/director'
@@ -37,7 +38,7 @@ export const metadata: Metadata = {title: en.metaTitle, robots: {index: false, f
  * (owner: "from today only the new 3D version"). Only the private pilot districts may launch.
  */
 export default async function Page({params, searchParams}: {params: {slug: string}; searchParams: {lang?: string; clock?: string; quality?: string; launch?: string; take?: string}}) {
-  if (!adminSession()) redirect(LIFE_SOON_PATH)
+  if (!(await lifeOpen())) redirect(LIFE_SOON_PATH)
   const take=searchParams.take
   if (!isPilot(params.slug) || (take === undefined && searchParams.launch !== '1')) redirect('/life')
   if(take!==undefined) requireAdmin('/master/admin/director')
