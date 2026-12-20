@@ -43,3 +43,6 @@ scripts/football-stories/studio/kit/beats/zrinjski-az-2023/popcorn-street-before
 scripts/football-stories/studio/kit/beats/zrinjski-az-2023/stand-view-kickoff.webp
 content/generated/album-roster-kits.json
 content/life/city/wide-src/
+
+# LIFE city audit GeoPackage (scripts/life/city/gis-audit.py writes it beside the committed .qgz)
+docs/life/gis/*.gpkg

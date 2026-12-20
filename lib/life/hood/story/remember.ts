@@ -14,6 +14,7 @@ import {SEASON_AFTER, SEASON_MEMORIES} from './script/season'
 import {CARD_AFTER} from './script/cards'
 import {FUN_MEMORIES} from './script/fun'
 import {flagsAsLived} from './script/act-owner'
+import {CANON_AFTER} from './canon'
 
 type S = Pick<StoryState, 'flags' | 'keeps'>
 const is = (f: string, v: string | number | boolean = true) => (s: S) => s.flags[f] === v
@@ -228,6 +229,8 @@ export const AFTER: readonly {mission: string; when: (s: S) => boolean; key: str
   ...(['your-gate', 'their-way'] as const).map(v => ({mission: 'the-way-home', when: is('story:tickets', v), key: `story.mem.tickets.${v}`})),
   // Season One: the next episode's hook (script/season.ts)
   ...SEASON_AFTER,
+  // the Hapoel canon stations: how he lived the night (late, outside, his gates, his way), beside the aftermath (canon.ts)
+  ...CANON_AFTER,
   ...GOLD_AFTER,
 ]
 const kindOf = (key: string): 'child' | 'mum' | 'memory' => key.startsWith('story.child.') ? 'child' : key.startsWith('story.mum.') ? 'mum' : 'memory'
