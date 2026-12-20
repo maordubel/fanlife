@@ -1,5 +1,117 @@
 # LIFE — THE MASTER SCRIPT · Hapoel Petah Tikva · part 2
 
+#### `act-bedroom-bag` · age 6–22 (1990)
+
+*At The corner · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *The bag's hanging on the chair. What's in it, what you've kept, what you're still carrying around.*
+  - **Open the bag** `open`
+  - **Not now.** `later`
+
+#### `act-bottles-after` · age 6–13 (1990)
+
+*At The corner · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: `act:bottles:tier` is `away`
+  > *The cleaners arrive with their wide brooms. Whatever's left on the pavement goes with them.*
+
+- **Branch 2** — when: `act:bottles:tier` is `high`
+  > *One full bag and another. Shlomo will count it tomorrow without looking at you, and that says it all.*
+
+- **Branch 3** — when: `act:bottles:tier` is `mid`
+  > *A few trips to the crate and back. Half the pavement's still full, but it's already late.*
+
+- **Branch 4** — when: always
+  > *The bag split down the middle, and the cleaners were quick. Next time, cash them in earlier.*
+
+#### The waiter · `act-cafe-shift-after` · age 6–13 (1990)
+
+*At The hall · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The hall at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: `act:cafe-shift:tier` is `away`
+  > *Table four carries on arguing without you. The waiter hands you the broom without a word.*
+
+- **Branch 2** — when: `act:cafe-shift:tier` is `high`
+  > *Table four goes quiet. One of them takes out a coin, looks at it, and puts it down by your glass.*
+  > *The waiter smiles with half his mouth: “Come next week too. With a memory like that I don't need a radio.”*
+
+- **Branch 3** — when: `act:cafe-shift:tier` is `mid`
+  > *Half the table's right, half the table's cross. The tip's small, and the argument goes on without you.*
+
+- **Branch 4** — when: always
+  > *They laugh, not quite at you. “Kid, that night you were still playing in the sandpit.”*
+  > *The waiter hands you a cloth for the next table. A shift's a shift.*
+
+#### `act-fan-shirt` · age 6–18 (1990)
+
+*At The corner · source THE WORKER `dialogueMissions` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `mission:fan-shirt-first-90:done`
+  > *The shirt's hanging on the chair, drying. Tomorrow it's on your back.*
+
+- **Branch 2** — when: always
+  > *On the chair — an old white shirt of Dad's. Mum left it there with a marker and a note: “He doesn't wear it. Just not on the table.”*
+  > *A shirt from the shop costs more than what's in the tin. A shirt of your own costs an hour.*
+  - **Uncap the marker** `do`
+  - **Not now.** `later`
+
+#### `act-kitchen-archive` · age 6–23 (1990)
+
+*At The corner · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *A pile of old newspapers by the wall, tied with string. Mum's been saying to chuck them out for a month.*
+  - **Dig through the pile** `dig`
+  - **Not now.** `later`
+
+#### `act-kitchen-archive-after` · age 6–13 (1990)
+
+*At The corner · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: `act:kitchen-archive:tier` is `away`
+  > *The string goes back into its knot. The pile can wait another month.*
+
+- **Branch 2** — when: `act:kitchen-archive:tier` is `high`
+  > *A few clippings come out of the pile and go into your box. Mum watches and says nothing.*
+
+- **Branch 3** — when: `act:kitchen-archive:tier` is `mid`
+  > *One clipping stays in your pocket. The rest goes back on the pile.*
+
+- **Branch 4** — when: always
+  > *You read, you put it back. Reading's something too.*
+
+#### Dad · `act-lounge-xi-after` · age 6–13 (1990)
+
+*With Dad · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on Dad for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: `act:lounge-xi:tier` is `away`
+  > **Dad:** “Half a line-up. Me too, Saturdays, in front of the radio.”
+
+- **Branch 2** — when: `act:lounge-xi:tier` is `high`
+  > **Dad:** “Those ones I saw. How do you even know them?”
+  > *He starts telling you about one of them, and doesn't stop till Mum calls you to eat.*
+
+- **Branch 3** — when: `act:lounge-xi:tier` is `mid`
+  > **Dad:** “Half mine, half yours. That's how it should be in this house.”
+
+- **Branch 4** — when: always
+  > **Dad:** “All yours, none of mine. That's fine too. You'll tell your son about them.”
+
 #### The neighbour from the third floor · `act-neighbour` · age 6–23 (1990)
 
 *At The corner · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
@@ -14085,6 +14197,7 @@ Every remaining English line the story prints on this club, by family, with its 
 ### `story.s`
 
 - `story.s.heist.monday.kiosk`: “Go on, then. Tell me how it was.”
+- `story.s.heist.monday.make-it-up`: “Brought you something. Next Saturday’s yours.”
 
 ### `story.s1`
 
