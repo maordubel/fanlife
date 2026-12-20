@@ -14,7 +14,6 @@ Rule: `docs/rules/import-first.md`. One row per thing checked. Status: **in use*
 | Camera shake from trauma (technique, smooth summed-sine noise) | `rush-render/stage.ts` before the frame's render | technique only | a knock, a goal's roar, a hard kick; off with reduced motion and in films (19.12.2026) |
 | Speed FOV kick (technique) | `rush-render/stage.ts` follow camera | technique only | up to +3.6° while sprinting or riding |
 | UAL casual walk for the player | `human/motion.ts` `heroMotion` | CC0 (already imported) | "a normal walk, sure of himself" (19.12.2026) |
-| Phaser 3.90 | mini-games | MIT | |
 | glTF Transform + meshopt | `scripts/life/props/build.mjs`, `scripts/life/assets/ual-retarget.mjs` | MIT | offline GLB pipeline |
 | Quaternius Universal Animation Library v3.0 | `public/life/.../clips/ual.glb` | CC0 | retargeted offline (PR #819) |
 | Poly Haven models and textures | rooms and streets: 135 pieces (43 in #817, 92 more on 18.12.2026: kitchen, living room, his room, kiosk and club counters, offices, the district's air-conditioners, bins, bags, cabinets, manholes, planters, stools), city surfaces (#816) | CC0 | `scripts/life/props/fetch.mjs` + `build.mjs`; provenance row per file in `public/life/props/manifest.json`; street pieces instanced (`instanceProp`) |
@@ -63,6 +62,7 @@ three-mesh-bvh (MIT, only if raycasts measure costly) · recast-navigation-js (M
 |---|---|
 | jbouny/ocean, WaterThreeJS (reflection/refraction passes) | a second scene render per frame: too heavy on phones; the own procedural sea gives the glints and foam |
 | Lightbeans textures | free, but not CC0: redistribution in a public repo not allowed |
+| Phaser 3.90 (retired 20.12.2026) | the old LIFE mini-game runtime is gone and nothing imports it (Knip report, `docs/life/knip-report.md`); removed from `package.json` with `@tanstack/react-query`, which had no `QueryClient` anywhere |
 | Rapier (WASM physics) | 1.5 MB WASM for collisions the sim already does in plain TS (`rush/sim.ts`, footprints, solids); cannon-es is kept for the car only |
 | Tween.js | the stage eases with its own damped lerps (`stage.ts`); a second animation clock would fight them |
 | three `Reflector` | a second scene render per frame: too heavy on phones; puddles keep the cheap wet sheen |
