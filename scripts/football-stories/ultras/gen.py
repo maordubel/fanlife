@@ -46,22 +46,24 @@ def build(cues_path, specs, out_dir, vo_wav, music_mp3, meta):
 </div>'''
     cd = meta.get('countdown')
     if cd:
-        boxes = ''.join(f'<div class="cdb" id="cd{n}">{"?" if n == 1 else f"0{n}"}</div>' for n in (5, 4, 3, 2, 1))
+        NS = list(range(cd.get('n', 5), 0, -1))
+        boxes = ''.join(f'<div class="cdb" id="cd{n}">{"?" if n == 1 else f"0{n}"}</div>' for n in NS)
         chrome = chrome.replace('</div>\n</div>', '</div>\n</div>', 1)
         chrome = chrome[:-6] + f'<div id="cdhud" style="position:absolute;right:36px;top:96px;opacity:0;text-align:right"><div class="chip" style="position:static;display:inline-block;background:var(--red)">{E(cd["label"])}</div><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">{boxes}</div></div>\n</div>'
-        t5 = starts[cd['at'][5]]
+        t5 = starts[cd['at'][NS[0]]]
         tl.append(f"tl.to('#cdhud',{{opacity:1,duration:0.6,ease:S}},{t5:.2f});")
-        for n in (5, 4, 3, 2, 1):
+        for n in NS:
             t = starts[cd['at'][n]]
             if n == 1:
                 tl.append(f"tl.set('#cd1',{{textContent:'01'}},{t:.2f});")
-            tl.append(f"tl.to('#cd{n}',{{backgroundColor:'#C8102E',color:'#fff',scale:1.18,duration:0.4,ease:S}},{t:.2f});")
+            tl.append(f"tl.to('#cd{n}',{{backgroundColor:'{meta.get('accent','#C8102E')}',color:'#fff',scale:1.18,duration:0.4,ease:S}},{t:.2f});")
             if n > 1:
                 nxt = starts[cd['at'][n-1]]
                 tl.append(f"tl.to('#cd{n}',{{backgroundColor:'rgba(12,12,12,.72)',color:'rgba(255,255,255,.35)',scale:1,duration:0.4,ease:S}},{nxt:.2f});")
     tl.insert(0, f"tl.fromTo('#prog',{{scaleX:0}},{{scaleX:1,duration:{total},ease:'none'}},0);")
     doc = TEMPLATE.replace(':root{--paper:#F4ECD8;--ink:#141414;--red:#C8102E;', meta.get('root', ':root{--paper:#F4ECD8;--ink:#141414;--red:#C8102E;')).replace('%TOTAL%', str(total)).replace('%CLIPS%', '\n'.join(clips)).replace('%CHROME%', chrome) \
         .replace('%CAPS%', '\n'.join(caps)).replace('%TL%', '\n'.join(tl)).replace('%VODUR%', str(round(cues[-1]['end'], 2)))
+    if meta.get('gold'): doc = doc.replace('--gold:#E8B300', '--gold:' + meta['gold'])
     (out / 'index.html').write_text(doc)
     return total
 

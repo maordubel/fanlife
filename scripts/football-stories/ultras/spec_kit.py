@@ -6,6 +6,7 @@ from PIL import Image
 BI = Path('/home/claude/bi')
 F = Path('/home/claude/fanlife/public/fonts')
 _C = {}
+URLCRED = {'pao_A01': 'Archive photo · Greek Cup final, 28.5.1986 · via Sportday.gr', 'pao_A02': 'Archive photo · Greek Cup final, 28.5.1986 · via Sportday.gr'}
 
 
 def setup(out):
@@ -26,6 +27,14 @@ def P(A, src, i=None):
         k = src[4:]; name = f'{k}.jpg'
         im = Image.open(BI / 'm6' / f'{k}.jpg').convert('RGB'); im.save(A / name, quality=90)
         return name, 'Archive photo · Maksimir, 13 May 1990 · FanLife Maksimir file'
+    if src.startswith('url:'):
+        k = src[4:]; name = f'{k}.jpg'
+        im = Image.open(BI / 'm9' / 'urls' / f'{k}.jpg').convert('RGB'); im.save(A / name, quality=90)
+        return name, URLCRED.get(k, 'Archive photo')
+    if src.startswith('file:'):
+        pth = Path(src[5:]); name = 'f_' + ''.join(ch for ch in pth.stem if ch.isalnum())[:20] + '.jpg'
+        im = Image.open(pth).convert('RGB'); im.save(A / name, quality=90)
+        return name, i or 'Archive photo · FanLife file'
     if src not in _C:
         _C[src] = json.load(open(BI / src / 'credits.json'))
     x = _C[src][i]; name = f'{src}_{i}.jpg'
