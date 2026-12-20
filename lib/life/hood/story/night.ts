@@ -61,13 +61,19 @@ export function chapterFits(view: ClubArchiveView, birthYear: number | null, mis
     taken.add(row.factId)
     out[m.id] = fit
   }
-  for (const m of missions) {
+  // the rest in the order they are lived (the owner, 20.12.2026: the chronological order must be exact): a chapter's night
+  // falls after every night of a younger chapter and before the night chosen for an older one, or the chapter stays personal
+  const when = (a: ArchiveRef): string => a.on ?? `${a.year}-07-01`
+  const byAge = missions.map((m, i) => ({m, i})).sort((x, y) => x.m.age - y.m.age || x.i - y.i).map(x => x.m)
+  for (const m of byAge) {
     if (out[m.id]) continue
     const t = m.template && !m.quiet ? templateById(m.template) : null
     if (!t) continue
     const at = birthYear + m.age
+    const lo = missions.filter(o => o.age < m.age && out[o.id]?.anchor).map(o => when(out[o.id]!.anchor!)).sort().at(-1) ?? ''
+    const hi = missions.filter(o => o.age > m.age && out[o.id]?.anchor).map(o => when(out[o.id]!.anchor!)).sort()[0] ?? '9999'
     // a night another chapter already stands on is not offered again: the Fitter only prefers a fresh one, the story requires it
-    const fit = fitTemplate(readArchive({...view, anchors: view.anchors.filter(a => Math.abs(a.year - at) <= YEARS_EITHER_SIDE && !taken.has(a.factId))}), t, taken)
+    const fit = fitTemplate(readArchive({...view, anchors: view.anchors.filter(a => Math.abs(a.year - at) <= YEARS_EITHER_SIDE && !taken.has(a.factId) && when(a) > lo && when(a) < hi)}), t, taken)
     if (fit.anchor) taken.add(fit.anchor.factId)
     out[m.id] = fit
   }

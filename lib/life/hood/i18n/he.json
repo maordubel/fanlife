@@ -17664,7 +17664,7 @@
 "story.m.par-chalk.aftermath.way.ask-dad": "אבא הראה לך. הגיר שלו, היד שלך.",
 "story.m.zri-six-marks.aftermath.missed": "החשיך והקטעים עוד לא התיישרו. הוא סיפר לך את השערים לפי הסדר בטלפון, סופר על האצבעות.",
 "story.m.zri-which-cup.aftermath.missed": "הבד נקרע ברצועה. חבר החזיק את שני החצאים לתמונה בכל זאת.",
-"story.m.pao-first-to-see.aftermath.way.rail": "על המעקה לפני הפתיחה. השדרה הייתה קיר ירוק מאחוריך.",
+"story.m.pao-first-to-see.aftermath.way.rail": "על המעקה מתחת לשער {ultras} לפני הפתיחה. השדרה הייתה קיר ירוק מאחוריך.",
 "feel.cb.fen-dads-side.the-stand-last": "היציע אחרון על הקלטת. השכן חיכה לו.",
 "feel.cb.cel-folding-chair.family-page": "זה נכנס ליד הדף של המשפחה. הערב אני מתחיל דף חדש.",
 "feel.cb.ata-other-city.voice": "שלחתי לו את הקול שלי. הוא השמיע לי אותו בחזרה בווליום מלא.",
@@ -17809,7 +17809,7 @@
 "story.m.pao-call-me.aftermath.way.wait-call": "הטלפון צלצל והוא צעק עוד לפני שאמרת מילה.",
 "story.m.raj-empty-bench.aftermath.way.early-bus": "עלית לאוטובוס המוקדם עם אלה שהיו צריכים אותך. את הגלויה השנייה ציירת דרך החלון.",
 "story.m.par-when-to-cheer.aftermath.missed": "החשיך לפני שהלוח היה מוכן. אבא הדליק גפרור והקריא לך את שני המספרים.",
-"story.m.pao-first-to-see.aftermath.missed": "עוד היית במדרגות בשלישי. איש שתי שורות למטה הרים שלוש אצבעות עד שראית.",
+"story.m.pao-first-to-see.aftermath.missed": "עוד היית במדרגות של שער {ultras} בשלישי. איש שתי שורות למטה הרים שלוש אצבעות עד שראית.",
 "story.m.par-you-explain.aftermath.way.two-columns": "שתי עמודות, שלו ושלהם. הוא הבין בניסיון השני.",
 "story.m.fen-dads-side.aftermath.way.record": "שורה מכל שכן. שתי מהירויות, מהפך אחד.",
 "story.m.fen-breaths.aftermath.way.between-kicks": "שניהם על הקו בין הבעיטות. אף אחד לא ניתק.",
@@ -17819,5 +17819,7 @@
 "feel.cb.cel-way-home.wait-with-him": "חיכיתי איתו פעם וכמעט פספסתי את האוטובוס. ביום החוץ אני מחכה לאבא.",
 "feel.cb.zri-which-cup.turn-the-seam": "התפר הפוך. לא רואים אותו אם לא יודעים.",
 "feel.cb.hpt-but-we-won.stay-low": "נשארתי למטה איתו. ראינו את זה מהרווח בין שני מעילים.",
-"feel.cb.aek-leaves-early.hold-seat": "שמרתי על הכיסא. הערב אני שומר על התוכנייה."
+"feel.cb.aek-leaves-early.hold-seat": "שמרתי על הכיסא. הערב אני שומר על התוכנייה.",
+"feel.cb.pao-first-to-see.missed": "פספסתי פעם אחד מהמדרגות. הערב אני מחזיק את הכיסא מסובב, שאף אחד לא יפספס.",
+"feel.cb.pao-circle.keep-page.later": "הדף עם העיגול האחד עדיין במעיל שלי. הערב אני מפנה לו מקום."
 }

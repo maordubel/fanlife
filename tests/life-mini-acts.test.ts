@@ -44,12 +44,14 @@ describe('the mini-games are registered, worded in three languages and opened by
   })
   it('the story opens each one where it belongs', () => {
     const lost = missionById('lost-ball')!, kick = missionById('kickabout')!, bus = missionById('the-only-bus')!, rail = missionById('dads-cupboard')!
-    // the ball found behind the bins, then the game
-    expect(wayAct(lost, 'search')).toEqual({act: 'street-football', at: 1})
+    // the ball found behind the bins, then the game (the walk to the pitch before it is cut by the pace pass, 20.12.2026)
+    expect(wayAct(lost, 'search')).toEqual({act: 'street-football', at: 0})
+    expect(lost.approaches.find(a => a.id === 'search')!.steps[0]).toMatchObject({do: 'collect', at: 'corner'})
     expect(wayAct(lost, 'ask')?.act).toBe('street-football')
     // one short at the pitch: at the pitch, not at the school gate on the way
     expect(wayAct(kick, 'play')).toEqual({act: 'street-football', at: 0})
-    expect(wayAct(kick, 'bring-all')).toEqual({act: 'street-football', at: 1})
+    expect(wayAct(kick, 'bring-all')).toEqual({act: 'street-football', at: 0})
+    expect(kick.approaches.find(a => a.id === 'bring-all')!.steps[0]).toMatchObject({do: 'reach', at: 'pitch'})
     expect(wayAct(bus, 'board')?.act).toBe('bus-fare'); expect(wayAct(bus, 'refuse')?.act).toBe('platform-run')
     expect(wayAct(rail, 'his-shirts')?.act).toBe('shirt-memory'); expect(wayAct(rail, 'his-stubs')?.act).toBe('drawer-pull')
   })

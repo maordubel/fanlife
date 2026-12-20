@@ -7,7 +7,9 @@
  * its talk, its barrier) still plays as he takes the last steps himself. Never during a clock the story set (a race is
  * the walk), never in a vehicle, never for a person he is only looking for (the giver is not a place to cut to).
  */
-export const CUT_MIN = 70
+/** from how far the cut is offered: 40 units (was 70) under the owner's pace direction of 20.12.2026 ("להוריד משמעותית
+ * נסיעות והליכות"); a walk this long is a few seconds of nothing, and the last CUT_SHORT strides are still his */
+export const CUT_MIN = 40
 /** how far short of the target he lands: the arrival is his own */
 export const CUT_SHORT = 7
 /** the dip itself: out and back, in milliseconds (the HUD's fade reads it) */

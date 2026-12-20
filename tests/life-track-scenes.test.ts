@@ -14,6 +14,7 @@ import {hasFail, witnessFlag} from '@/lib/life/hood/story/miss'
 import {missionById, newLife} from '@/lib/life/hood/story/director'
 import {STORY_WORDS} from '@/lib/life/hood/story/words'
 import {holes} from '@/lib/life/hood/i18n/lines'
+import {gateNumber} from '@/lib/life/hood/cinema/gate'
 import he from '@/lib/life/hood/i18n/he.json'
 import el from '@/lib/life/hood/i18n/el.json'
 
@@ -52,6 +53,24 @@ describe('the club stations as matchday cards', () => {
     const last = TRACKS.filter(t => t.club !== 'hapoel-tel-aviv').map(t => stationId(t, t.stations[t.stations.length - 1]!))
     for (const id of last) expect(TRACK_CALLBACKS.some(c => c.mission === 'last-away' && c.key.startsWith(`feel.cb.${id}.`)), id).toBe(true)
     expect(CALLBACKS.filter(c => c.mission === 'last-away').length).toBeGreaterThanOrEqual(last.length * 2)
+  })
+})
+
+describe('the further echoes on Panathinaikos (the two-city audit, 20.12.2026)', () => {
+  it('the kept page comes back as he makes room for the next one; the goal missed from the stairs, at the turned chair', () => {
+    const base = withTrack(newLife(), 'panathinaikos')
+    expect(acceptVoice({...base, flags: {...base.flags, 'track:pao-circle': 'keep-page', 'track:pao-the-chair': 'tell-him'}}, missionById('pao-first-look')!, new Set())).toBe('feel.cb.pao-circle.keep-page.later')
+    expect(acceptVoice({...base, flags: {...base.flags, [witnessFlag('pao-first-to-see')]: 'late', 'track:pao-first-to-see': 'his-hand'}}, missionById('pao-the-chair')!, new Set())).toBe('feel.cb.pao-first-to-see.missed')
+  })
+})
+
+describe('the ultras’ gate is the club’s own, read from its gate table', () => {
+  it('only Panathinaikos lines name it, as {ultras}, and Panathinaikos has it (Gate 13, owner-confirmed)', () => {
+    const named = Object.entries(SCENE_WORDS).filter(([, v]) => v.includes('{ultras}')).map(([k]) => k)
+    expect(named.length).toBeGreaterThan(0)
+    for (const k of named) expect(k, k).toMatch(/\.pao-/)
+    expect(gateNumber('panathinaikos', 'friends-side')).toBe('13')
+    for (const [k, v] of Object.entries(SCENE_WORDS)) expect(v, k).not.toMatch(/Gate \d/)
   })
 })
 

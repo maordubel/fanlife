@@ -13,8 +13,8 @@
  * The night's facts (date, opponent, score, ground, scorers) are never written here: they are the archive's, released
  * through the spoiler gate and the live match (`lib/clubs/life/tracks.ts → TRACK_FACTS`). Words are the club's own story
  * objects (the programme, the chalk, the tape, the postcards); a place is named only where the club's sourced world file
- * names it (Panathinaikos: the avenue, the shamrock). A remembered line carries no number, so a gate is named only once
- * the club's gate table (`gateNumber`, PR #858) can fill it in. GOLD EXTRA (owner calls 19.12.2026 §1): new lines, no history changed.
+ * names it (Panathinaikos: the avenue, and its ultras' gate, filled in from the club's gate table as `{ultras}` (cinema/gate.ts
+ * → CLUB_GATES: Gate 13, owner-confirmed 19.12.2026); a line never carries the number itself). GOLD EXTRA (owner calls 19.12.2026 §1): new lines, no history changed.
  */
 import {witnessFlag} from '../miss'
 import type {StoryState} from '../types'
@@ -62,8 +62,8 @@ export const TRACK_SCENES: Readonly<Record<string, StationScene>> = {
   /* ── Panathinaikos: a page of circles, from the avenue to the phone ── */
   'pao-circle': {ways: {'start-again': 'A fresh page. Dad drew the circle; you wrote the rest.', copy: 'You copied the neighbour’s circle. He let you keep his pencil.'},
     back: {'keep-page': 'The page from the away night is in my pocket. One circle on it.', 'throw-it': 'I threw the page away. The neighbour kept a copy. I can’t forget that.'}},
-  'pao-first-to-see': {ways: {rail: 'At the rail before the start. The avenue was a wall of green behind you.', rows: 'The note went down the rows and came back with every mark on it.'},
-    missed: 'You were still on the stairs for the third. A man two rows down held up three fingers until you saw.',
+  'pao-first-to-see': {ways: {rail: 'At the rail under Gate {ultras} before the start. The avenue was a wall of green behind you.', rows: 'The note went down the rows and came back with every mark on it.'},
+    missed: 'You were still on the Gate {ultras} stairs for the third. A man two rows down held up three fingers until you saw.',
     back: {'his-hand': 'I guided his hand to the circle. Tonight he guides nothing; he only watches.', 'whole-page': 'I gave him the whole page. He still keeps it in his coat.'}},
   'pao-the-chair': {ways: {turn: 'You turned the chair. The one behind saw everything you saw.', front: 'You sat in front and told it. Your voice was the screen for him.'},
     back: {'turn-chair': 'I turned a chair for someone once. Tonight somebody turns one for me.', 'tell-him': 'I told a whole final to the man behind me. I tell things now.'}},
@@ -224,6 +224,14 @@ export const TRACK_MEMORIES: readonly {key: string; when: (s: S) => boolean; to:
 
 /** the station after each one in its track; the last station's answer is carried to the away day with Dad */
 const NEXT: Readonly<Record<string, string>> = Object.fromEntries(TRACKS.flatMap(t => t.stations.map((s, i) => [stationId(t, s), t.stations[i + 1] ? stationId(t, t.stations[i + 1]!) : 'last-away'])))
-/** what he says to himself as he takes the next station (feel/voice.ts → CALLBACKS) */
-export const TRACK_CALLBACKS: readonly {mission: string; when: (s: StoryState) => boolean; key: string}[] = Object.entries(TRACK_SCENES).flatMap(([id, s]) =>
-  Object.keys(s.back).map(c => ({mission: NEXT[id]!, when: (st: StoryState) => st.flags[`track:${id}`] === c, key: backKey(id, c)})))
+/** echoes further on than the next station (the two-city audit, 20.12.2026): the page kept from the first circle comes back
+ *  when he makes room for the next one, and the goal missed from the stairs comes back at the turned chair */
+const LATER: readonly {mission: string; when: (s: StoryState) => boolean; key: string; en: string}[] = [
+  {mission: 'pao-the-chair', when: s => s.flags[witnessFlag('pao-first-to-see')] !== undefined, key: 'feel.cb.pao-first-to-see.missed', en: 'I missed one from the stairs once. Tonight I keep the chair turned, so nobody does.'},
+  {mission: 'pao-first-look', when: s => s.flags['track:pao-circle'] === 'keep-page', key: 'feel.cb.pao-circle.keep-page.later', en: 'The page with one circle is still in my coat. Tonight I make room for him.'},
+]
+for (const l of LATER) SCENE_WORDS[l.key] = l.en
+
+/** what he says to himself as he takes the next station (feel/voice.ts → CALLBACKS); the further echoes first */
+export const TRACK_CALLBACKS: readonly {mission: string; when: (s: StoryState) => boolean; key: string}[] = [...LATER.map(({mission, when, key}) => ({mission, when, key})), ...Object.entries(TRACK_SCENES).flatMap(([id, s]) =>
+  Object.keys(s.back).map(c => ({mission: NEXT[id]!, when: (st: StoryState) => st.flags[`track:${id}`] === c, key: backKey(id, c)})))]

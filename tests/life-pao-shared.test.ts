@@ -14,6 +14,7 @@ import {storyNights} from '@/lib/life/hood/story/night'
 import {LIFE_MISSIONS} from '@/lib/life/hood/story/stages'
 import {TRACKS, stationId, trackBorn} from '@/lib/life/hood/story/tracks'
 import {LOCALS} from '@/lib/life/hood/story/script/clubs'
+import {missionById} from '@/lib/life/hood/story/director'
 import {STORY_WORDS} from '@/lib/life/hood/story/words'
 import {castName, packNamesOf} from '@/lib/life/hood/cast'
 import {readMatch} from '@/lib/life/universal/match'
@@ -60,6 +61,13 @@ describe('Panathinaikos: the shared chapters’ nights are its own archive', () 
   it('the Fitter gives the shared chapters real Panathinaikos nights', () => {
     expect(Object.keys(nights).length).toBeGreaterThanOrEqual(10)
     for (const id of ['first-noise', 'the-way-in', 'the-banner', 'away-abroad', 'dads-last-away']) expect(nights[id], id).toBeTruthy()
+  })
+
+  it('the nights run in the order the chapters are lived (the owner, 20.12.2026: exact chronology)', () => {
+    const born = trackBorn(CLUB)!
+    const lived = Object.entries(nights).map(([id, n]) => ({id, age: missionById(id)!.age, on: n.on!})).sort((a, b) => a.age - b.age)
+    for (let i = 1; i < lived.length; i++) if (lived[i]!.age > lived[i - 1]!.age) expect(lived[i]!.on > lived[i - 1]!.on, `${lived[i - 1]!.id} ${lived[i - 1]!.on} then ${lived[i]!.id} ${lived[i]!.on}`).toBe(true)
+    for (const x of lived) expect(Math.abs(Number(x.on.slice(0, 4)) - born - x.age), x.id).toBeLessThanOrEqual(2)
   })
 
   it('every night is a recorded match of that day: the same score, the same side, and the archive’s scorers or none', () => {
