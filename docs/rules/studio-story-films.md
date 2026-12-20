@@ -18,5 +18,8 @@ new, updated way — including beautiful, smart, up-to-date editing."*
    testimony, no reconstructed graphic passed off as archive.
 5. **Every film ships with two Shorts** that stop before the answer (one the film's narrated cold open), chapters and
    sources in the description, Related video on the Shorts, an end screen, English subtitles and a pinned question.
+6. **Show the move, label the drawing.** Where the narration describes a move (a corner, a saved penalty and its
+   rebound, a run past two men), it is drawn on the paper pitch, step by step on the spoken line, stamped
+   RECONSTRUCTION; the live score bug follows the goals as they are spoken and never shows a score early.
 
 Toolkit: `scripts/football-stories/storyfilms/` (README) on the engine in `scripts/football-stories/ultras/`.

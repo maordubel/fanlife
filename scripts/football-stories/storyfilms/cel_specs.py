@@ -35,7 +35,12 @@ S = {
  'lisbon': ph(LIS, kb='in', title='LISBON 1967', kicker='50 YEARS AFTER THE LIONS', size=200, stamp='LEAGUE ✓ · LEAGUE CUP ✓', stamp_line=1, stamppos='right:110px;bottom:250px'),
  'unbeaten': {'type': 'paper', 'img': ROD[0], 'imgop': .16, 'rows': [(K("BRENDAN RODGERS' CELTIC · 2016–17", 'var(--red)'), 0, ''), (T('0 DOMESTIC<br>DEFEATS', 230, 'var(--ink)'), 0, ''), (T('ONE GAME LEFT · 48,713', 110, 'var(--red)'), 1, 'margin-top:20px')], 'credit': ROD[1]},
  'ch4': {'type': 'chapter', 'n': '04', 'title': 'THE CORNER', 'local': "9'", 'img': HAY[0], 'credit': HAY[1]},
- 'hayes': ph(HAY, kb='in', title="9' · HAYES", kicker='ABERDEEN LEAD · HAYES PICTURED IN 2014', size=210, stamp='THE PERFECT SEASON IN DANGER', stamp_line=1, stamppos=f'right:110px;bottom:250px;border-color:{ARED};color:{ARED}', pos='60% 40%'),
+ 'hayes': {'type': 'pitch', 'kicker': 'ABERDEEN · A CORNER', 'title': "9'<br>HAYES", 'size': 150, 'focus': (-6, 4), 'zoom': 1.12, 'steps': [
+   {'kind': 'path', 'pts': [(-33.6, 0.4), (-14, -2), (1.6, 5.6)], 'curve': True, 'col': '#141414', 'at': 0, 'off': 1.4, 'dur': 1.3},
+   {'kind': 'dot', 'p': (2.2, 6.6), 'label': 'HAYES', 'col': '#141414', 'at': 0, 'off': 2.6},
+   {'kind': 'path', 'pts': [(1.6, 5.6), (-1.8, -0.5)], 'col': '#141414', 'at': 0, 'off': 3.2, 'dur': 0.45},
+   {'kind': 'net', 'col': '#141414', 'at': 1, 'off': 0.0},
+   {'kind': 'tag', 'p': (6, 12), 'text': 'ABERDEEN LEAD', 'col': '#141414', 'at': 1, 'off': 0.3}]},
  'ch3': {'type': 'chapter', 'n': '03', 'title': 'THE ANSWER', 'local': "11'", 'img': ARM[0], 'credit': ARM[1]},
  'armstrong': SC('1–1', 0, "11' · STUART ARMSTRONG · LOW, LEFT FOOT", img=ARM),
  'ch2': {'type': 'chapter', 'n': '02', 'title': 'THE SWAP', 'local': 'TIERNEY OFF · ROGIC ON', 'img': TIER[0], 'credit': TIER[1]},
@@ -45,8 +50,17 @@ S = {
  'chances': {'type': 'paper', 'img': HAM[0], 'imgop': .16, 'rows': [(K('SECOND HALF · STILL 1–1'), 0, ''), (T('McLEAN · MISSES', 150, ARED), 0, ''), (T('ROBERTS · THE POST', 150, 'var(--red)'), 1, 'margin-top:20px')], 'credit': HAM[1]},
  'clock': {'type': 'clock', 'vals': ["70'", "80'", "90'", "90'"], 'kicker': 'EXTRA TIME IS COMING', 'stamp': 'EVERYONE CAN FEEL IT', 'img': HAMA[0], 'imgop': .32, 'stopat': .06, 'credit': HAMA[1], 'fs': 480},
  'ch1': {'type': 'chapter', 'n': '01', 'title': 'THE GAP', 'local': "90+2'", 'img': ROG[0], 'credit': ROG[1]},
- 'run': ph(ROG, kb='in', title='ROGIC', kicker='STOPPAGE TIME · PAST ONE · PAST ANOTHER', size=280, pos='50% 30%'),
- 'strike': {'type': 'paper', 'dark': True, 'align': 'center', 'pad': '260px 60px', 'rows': [(K('THE NEAR POST · RIGHT FOOT', 'var(--gold)'), 0, ''), (T('THE GAP', 300), 0, ''), (TW('With the season almost gone.', 46), 1, 'color:#ddd')]},
+ 'run': {'type': 'pitch', 'kicker': 'STOPPAGE TIME', 'title': 'ROGIC', 'size': 150, 'focus': (5, 14), 'zoom': 1.15, 'steps': [
+   {'kind': 'dot', 'p': (9, 25), 'label': 'ROGIC', 'at': 0, 'off': 0.6},
+   {'kind': 'dot', 'p': (6.2, 19.6), 'col': '#141414', 'r': 22, 'at': 1, 'off': 0.0},
+   {'kind': 'dot', 'p': (7.6, 14.2), 'col': '#141414', 'r': 22, 'at': 1, 'off': 0.0},
+   {'kind': 'path', 'pts': [(9, 25), (4.6, 21.5), (8.8, 17.4), (5.0, 12.6), (5.6, 9.8)], 'at': 1, 'off': 0.2, 'dur': 2.6, 'w': 10}]},
+ 'strike': {'type': 'pitch', 'kicker': 'THE NEAR POST · RIGHT FOOT', 'title': 'THE GAP', 'size': 150, 'focus': (3, 4), 'zoom': 1.25, 'steps': [
+   {'kind': 'dot', 'p': (6.4, 10.4), 'label': 'ROGIC'},
+   {'kind': 'dot', 'p': (1.2, 0.9), 'col': '#141414', 'r': 22},
+   {'kind': 'path', 'pts': [(5.6, 9.8), (3.3, -0.5)], 'at': 0, 'off': 1.6, 'dur': 0.45},
+   {'kind': 'net', 'col': '#018749', 'at': 0, 'off': 2.0},
+   {'kind': 'tag', 'p': (-16, 11), 'text': "90+2'", 'at': 1, 'off': 0.0}]},
  'goal': SC('2–1', 0, "90+2' · TOM ROGIC", img=WIN, scfs=360),
  'treble': ph(WIN, kb='in', title='THE INVINCIBLE<br>TREBLE', kicker='LEAGUE · LEAGUE CUP · SCOTTISH CUP · 0 DOMESTIC DEFEATS', size=170, stamp='SCOTT BROWN LIFTS IT', stamp_line=1, stamppos='right:110px;bottom:250px'),
  'respect': {'type': 'paper', 'rows': [(K('AND ABERDEEN?', ARED), 0, ''), (T('TO THE VERY<br>LAST MINUTE', 220, 'var(--ink)'), 0, ''), (TW('That’s part of the story too.', 46), 0, 'color:var(--ink)')]},
@@ -56,6 +70,7 @@ S = {
 
 META = {'series_tag': 'CUP FINALS · HAMPDEN 2017', 'accent': G, 'gold': '#F2C14E',
  'root': ':root{--paper:#F4ECD8;--ink:#141414;--red:#018749;',
+ 'bug': {'a': 'CEL', 'b': 'ABD', 'events': [('hayes', 1, '0–1', "9'"), ('armstrong', 0, '1–1', "11'"), ('goal', 0, '2–1', "90+2'")]},
  'countdown': {'label': '5 STEPS TO THE TREBLE', 'at': {5: 'ch5', 4: 'ch4', 3: 'ch3', 2: 'ch2', 1: 'ch1'}},
  'overlays': [
   {'at': 'unbeaten', 'kind': 'sub', 'offset': 5.0, 'dur': 7, 'text': 'FanLife · Football Stories · the nights a club never forgets'},

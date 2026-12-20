@@ -21,6 +21,13 @@ Olympiacos, Greek Cup final 1986) and **90 Minutes From Immortality** (Celtic 2�
 5. **Specs** (`pao_specs.py`, `cel_specs.py`) → `../ultras/gen.py`: `META.accent` + `META.root` + `META.gold` set the
    club palette (no rival colour on the club's surfaces; the opponent's colour only on the opponent's beats),
    `META.countdown.n` sets the number of steps (4 goals → 4). Score cards carry both crests.
+5b. **Editing devices** (`../ultras/devices.py`, 21.12.2026): `type: 'pitch'` draws the key move on a paper half
+   pitch (ball paths drawn on the spoken line, players as dots, a save ring, the net filling, a tag), always stamped
+   RECONSTRUCTION · NOT MATCH FOOTAGE, never with movement the narration does not state; `META.bug` keeps a live score
+   bug under the logo that changes on the spoken line (with an offset when the goal lands later in the line);
+   chapter cards open on a torn paper band; a fixed print-grain layer sits over the whole film (`META.grain`).
+   Use a pitch where the story has a move worth seeing (a corner, a penalty and its rebound, a run) instead of
+   repeating the one archive photo.
 6. **Check frames before rendering**: `hyperframes snapshot <dir> --at …` and read the contact sheets.
 7. **Render** 1920×1080 → `mix.py` (LIFE soundtrack per chapter, ducked under the voice) → mux.
 8. **Shorts** (`vstory.py` → `../ultras/vgen.py`, `VS=vstory`): two per film — one is the film's own narrated cold

@@ -45,8 +45,20 @@ S = {
  'ch2': {'type': 'chapter', 'n': '02', 'title': 'SARAVAKOS', 'local': '5 MINUTES LATER', 'img': ACT[0], 'credit': ACT[1]},
  'g3': SC(3, 0, 'DIMITRIS SARAVAKOS · THE LITTLE GIANT'),
  'ch1': {'type': 'chapter', 'n': '01', 'title': 'THE REBOUND', 'local': 'THE ONE ATHENS REMEMBERS', 'img': ACT[0], 'credit': ACT[1]},
- 'pen': {'type': 'paper', 'rows': [(K('PENALTY · PANATHINAIKOS'), 0, ''), (T('SARAVAKOS<br>STEPS UP', 200, 'var(--ink)'), 0, ''), (T('SAVED.', 260, 'var(--red)'), 1, 'margin-top:10px')]},
- 'rebound': ph(ACT, kb='in', bw=True, title='THE REBOUND', kicker='FOR ONE SECOND, IT’S GONE', size=200, stamp='HE GETS THERE FIRST', stamp_line=1, stamppos='right:110px;bottom:250px'),
+ 'pen': {'type': 'pitch', 'kicker': 'PENALTY · PANATHINAIKOS', 'title': 'SARAVAKOS<br>STEPS UP', 'size': 110, 'focus': (0, 6), 'zoom': 1.16, 'steps': [
+   {'kind': 'dot', 'p': (0, 11.6), 'label': 'SARAVAKOS', 'at': 0, 'off': 0.4},
+   {'kind': 'dot', 'p': (0, 1.0), 'label': 'ARVANITIS', 'col': '#141414', 'side': 'l', 'at': 0, 'off': 1.0},
+   {'kind': 'path', 'pts': [(0, 11), (-1.6, 1.4)], 'at': 1, 'off': 0.9, 'dur': 0.5, 'ball': False},
+   {'kind': 'ring', 'p': (-1.6, 1.4), 'col': '#141414', 'at': 1, 'off': 1.3},
+   {'kind': 'tag', 'p': (8, 8), 'text': 'SAVED', 'col': '#141414', 'at': 1, 'off': 1.5}]},
+ 'rebound': {'type': 'pitch', 'kicker': 'FOR ONE SECOND, IT’S GONE', 'title': 'THE<br>REBOUND', 'size': 130, 'focus': (-1, 4), 'zoom': 1.22, 'steps': [
+   {'kind': 'dot', 'p': (-1.6, 1.0), 'label': 'ARVANITIS', 'col': '#141414', 'side': 'l'},
+   {'kind': 'path', 'pts': [(-1.6, 1.6), (-3.8, 6.2)], 'at': 1, 'off': 0.2, 'dur': 0.7, 'col': '#141414', 'w': 8},
+   {'kind': 'dot', 'p': (-3.4, 7.4), 'label': 'SARAVAKOS', 'at': 1, 'off': 0.6},
+   {'kind': 'path', 'pts': [(-3.8, 6.2), (-1.4, 4.4), (-2.6, 3.0)], 'curve': True, 'at': 1, 'off': 1.4, 'dur': 1.2, 'w': 9, 'ball': False},
+   {'kind': 'path', 'pts': [(-2.6, 3.0), (1.6, -0.6)], 'at': 1, 'off': 2.7, 'dur': 0.45},
+   {'kind': 'net', 'col': '#0B7A3B', 'at': 1, 'off': 3.1},
+   {'kind': 'tag', 'p': (8, 13), 'text': 'FOUR.', 'at': 1, 'off': 3.2, 'col': '#0B7A3B'}]},
  'four': SC(4, 1, 'THE BIGGEST CUP-FINAL WIN BETWEEN THE ETERNAL ENEMIES', scfs=360),
  'ninth': ph(CUP, kb='in', title='CUP No.9', kicker='LEAGUE + CUP · THE DOUBLE', size=230, stamp='1985–86', stamp_line=1, stamppos='right:110px;bottom:250px', pos='50% 25%'),
  'remains': {'type': 'paper', 'img': OAKA2[0], 'imgop': .16, 'rows': [(K('WHAT REMAINS'), 0, ''), (T('THE STADIUM EMPTIES.', 130, 'var(--ink)'), 0, ''), (T('THE PAPERS GO YELLOW.', 130, 'var(--ink)'), 0, ''), (T('THE WALK HOME STAYS.', 130, 'var(--red)'), 1, '')], 'credit': OAKA2[1]},
@@ -56,6 +68,7 @@ S = {
 
 META = {'series_tag': 'CUP FINALS · ATHENS 1986', 'accent': G, 'gold': '#9FE0B8',
  'root': ':root{--paper:#F4ECD8;--ink:#141414;--red:#0B7A3B;',
+ 'bug': {'a': 'PAO', 'b': 'OLY', 'events': [('g1', 0, '1–0', "24'"), ('g2', 0, '2–0', ''), ('g3', 0, '3–0', ''), ('rebound', 1, '4–0', '', 3.1)]},
  'countdown': {'label': '4 GOALS, COUNTED DOWN', 'n': 4, 'at': {4: 'ch4', 3: 'ch3', 2: 'ch2', 1: 'ch1'}},
  'overlays': [
   {'at': 'g1', 'kind': 'sub', 'offset': 4.5, 'dur': 7, 'text': 'FanLife · Football Stories · the nights a city never forgets'},

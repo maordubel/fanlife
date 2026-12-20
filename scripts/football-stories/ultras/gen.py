@@ -1,5 +1,7 @@
 """ULTRAS series film generator: beat cues + scene specs -> one HyperFrames composition (index.html)."""
 import json, html, sys, shutil
+sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
+from devices import s_pitch, TEAR, bug_html
 from pathlib import Path
 
 E = html.escape
@@ -43,7 +45,19 @@ def build(cues_path, specs, out_dir, vo_wav, music_mp3, meta):
   <img src="assets/logo.png" style="position:absolute;left:36px;top:30px;width:78px;height:78px">
   <div class="chip" style="left:126px;top:44px">FANLIFE · FOOTBALL STORIES · {E(meta['series_tag'])}</div>
   <div class="chip" style="right:36px;top:44px">fanlife.dubelteam.com · @FanLifeFootballStories</div>
+  %BUG%
 </div>'''
+    bh, bev = bug_html(meta)
+    chrome = chrome.replace('%BUG%', bh)
+    if bev:
+        tl.append(f"tl.to('#bug',{{opacity:1,duration:0.6,ease:S}},{starts[bev[0][0]] + 0.3:.2f});")
+        for ev in bev:
+            sc_id, li, score, mn = ev[:4]
+            cc = next(x for x in cues if x['id'] == sc_id); at = (cc['lines'][li]['t'] if li is not None else cc['t']) + (ev[4] if len(ev) > 4 else 0)
+            tl.append(f"tl.set('#bugsc',{{textContent:{json.dumps(score)}}},{at:.2f});tl.fromTo('#bugsc',{{scale:1.35}},{{scale:1,duration:0.5,ease:S}},{at:.2f});tl.set('#bugmin',{{textContent:{json.dumps(mn)}}},{at:.2f});")
+    if meta.get('grain', True):
+        shutil.copy('/home/claude/bi/grain.png', out / 'assets/grain.png')
+        clips.append(f'<div id="grain" class="clip" data-start="0" data-duration="{total}" data-track-index="7" style="z-index:390"><img src="assets/grain.png" style="position:absolute;left:0;top:0;width:1920px;height:1080px;opacity:.08;mix-blend-mode:overlay"></div>')
     cd = meta.get('countdown')
     if cd:
         NS = list(range(cd.get('n', 5), 0, -1))
@@ -117,14 +131,16 @@ def s_paper(sid, sp, t0, dur, c):
 
 def s_chapter(sid, sp, t0, dur, c):
     h = f'''<div class="full" style="background:var(--ink)"><div class="full"><img class="kb bw" src="assets/{sp['img']}" style="opacity:.35"></div>
-<div style="position:absolute;left:140px;top:300px;color:var(--paper)">
- <div class="kick" style="color:var(--gold)">CHAPTER {E(sp['n'])}</div>
- <div class="stencil chT" style="font-size:190px">{E(sp['title'])}</div>
- <div class="gr chG" style="font-size:60px;color:#ddd">{E(sp.get('local',''))}</div>
+<div class="tear" style="position:absolute;left:-40px;top:268px;width:1480px;height:430px;background:var(--paper);clip-path:{TEAR}"></div>
+<div style="position:absolute;left:140px;top:300px;color:var(--ink)">
+ <div class="kick" style="color:var(--red)">CHAPTER {E(sp['n'])}</div>
+ <div class="stencil chT" style="font-size:190px;color:var(--ink)">{E(sp['title'])}</div>
+ <div class="gr chG" style="font-size:60px;color:#3a3a3a">{E(sp.get('local',''))}</div>
  <div class="chL" style="height:10px;width:520px;background:var(--red);margin-top:26px;transform-origin:0 50%"></div>
 </div>{credit(sp)}</div>'''
     an = [f"tl.fromTo('#{sid} .kb',{{scale:1.2}},{{scale:1.05,duration:{dur},ease:'none'}},{t0:.2f});",
-          f"tl.from('#{sid} .chT',{{y:60,opacity:0,duration:0.9,ease:S}},{t0+0.3:.2f});",
+          f"tl.fromTo('#{sid} .tear',{{xPercent:-105}},{{xPercent:0,duration:0.6,ease:S}},{max(0,t0-0.1):.2f});",
+          f"tl.from('#{sid} .chT',{{y:60,opacity:0,duration:0.9,ease:S}},{t0+0.55:.2f});",
           f"tl.from('#{sid} .chG',{{opacity:0,duration:0.8,ease:S}},{t0+0.8:.2f});",
           f"tl.from('#{sid} .chL',{{scaleX:0,duration:1.0,ease:E}},{t0+0.6:.2f});"]
     return h, an
@@ -213,7 +229,7 @@ def s_clock(sid, sp, t0, dur, c):
     return h, an
 
 
-SCENE = {'photo': s_photo, 'paper': s_paper, 'chapter': s_chapter, 'map': s_map, 'score': s_score, 'grid': s_grid, 'clock': s_clock}
+SCENE = {'photo': s_photo, 'paper': s_paper, 'chapter': s_chapter, 'map': s_map, 'score': s_score, 'grid': s_grid, 'clock': s_clock, 'pitch': s_pitch}
 
 
 def o_link(ov):
@@ -262,6 +278,7 @@ body{margin:0;background:#000}
 .row{margin-bottom:18px}
 .cdb{font-family:Anton;font-size:40px;width:70px;height:62px;line-height:62px;text-align:center;background:rgba(12,12,12,.72);color:#fff;border:3px solid rgba(244,236,216,.6)}
 #cd1{background:var(--paper);color:var(--red);border-color:var(--red)}
+.recon{position:absolute;right:40px;top:190px;font-family:Courier;font-size:24px;letter-spacing:3px;color:var(--ink);border:3px solid var(--ink);padding:6px 12px;background:rgba(244,236,216,.92)}
 .cap{position:absolute;left:0;right:0;bottom:56px;text-align:center;font-family:Archivo;font-size:40px;line-height:1.25;color:#fff;padding:0 220px}
 .cap span.k{background:rgba(12,12,12,.8);padding:6px 18px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 </style></head><body>
