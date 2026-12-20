@@ -25,6 +25,7 @@ import {CLOTH_LIFT, lift, shadeSkin as applySkin} from './skin'
 import {wornIn} from './wornEra'
 import {inLens, lensHidden, lensHide} from '../lens'
 import {mendWrap, shirtUv} from '../../hood/shirtMap'
+import {HOLDS, type IdleKind} from '../../hood/streetWear'
 
 export type HumanOptions = {
   /** the top's colour (already through the colour policy), what multiplies the skin, the hair and the trousers */
@@ -35,7 +36,14 @@ export type HumanOptions = {
   /** 0 the player, 1 somebody with a name, 2 the street, 3 a face in the crowd */
   rank?: number
   /** what a named person is known to wear; the street's people are varied by the troupe instead (no twins) */
-  wear?: {cap?: boolean; beard?: boolean; glasses?: boolean; /** square frames instead of round */ square?: boolean; moustache?: boolean; /** the body's second haircut */ hair2?: boolean}
+  wear?: {cap?: boolean; beanie?: boolean; beard?: boolean; glasses?: boolean; /** square frames instead of round */ square?: boolean; moustache?: boolean; /** the body's second haircut */ hair2?: boolean}
+  /** a person of the street seeded by who he is (hood/streetWear.ts): he keeps his face, his rhythm and what he wears on every
+   *  visit, and `wear` above is his own (not the troupe's counter) */
+  seed?: number
+  /** how he stands when nothing else has his body (streetWear.ts IdleKind); his phase (0 … 1) and pace (≈0.8 … 1.2) through every loop */
+  idle?: IdleKind; phase?: number; pace?: number
+  /** his build: the body a little wider or narrower than its own (0.95 … 1.07) */
+  build?: number
   /** the season's real shirt on the body (lib/life/hood/kitWear.ts): its strip on the second UV set, and the collar's colour */
   kitTex?: THREE.Texture | null; kitKey?: string; trim?: string
   /** pieces this person never wears, whatever a look or the street hands him (the canon's: Rafi wears no cap, Ofir no glasses) */
@@ -65,6 +73,8 @@ export type Human = {
   root: THREE.Group; o: HumanOptions; cast: CastId; asset: CharAsset | null; model: THREE.Object3D | null; classic: THREE.Group | null; fallback: () => THREE.Group
   mixer: THREE.AnimationMixer | null; acts: Map<string, Act>; b: Record<string, THREE.Object3D>; qb: Record<string, THREE.Quaternion>; qi: Record<string, THREE.Quaternion>
   mem: {b: THREE.Object3D; base: THREE.Quaternion; last: THREE.Quaternion}[]; morph: {inf: number[]; i: number}[][]; mouth: THREE.Object3D[]; tails: THREE.Object3D[]; /** the stand-in's far tier, one merged mesh (`mergeFigure`) */ merged?: THREE.Mesh | null; /** what reads only up close (brows, lashes, eyes, mouth, catch-lights): off the camera's layer past FINE metres */ fine: THREE.Object3D[]; far: boolean; pack: THREE.Object3D | null; scarf: THREE.Object3D[]; blob: THREE.Object3D | null
+  /** what his idle has in his hand (a phone, a paper, a camera) or bounces (a ball): one small mesh, posed after the arms */
+  prop?: THREE.Mesh | null
   s: Live; /** the head bone's scale this body was given (`headScale`) */ headK?: number; skinned: boolean; dist: number; tR: THREE.Vector3; tL: THREE.Vector3; scale: number; dead: boolean
 }
 export type Troupe = {
@@ -85,6 +95,10 @@ export type Troupe = {
 
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v))
 const smooth = (a: number, b: number, x: number) => { const u = clamp((x - a) / (b - a), 0, 1); return u * u * (3 - 2 * u) }
+/** a periodic beat of an idle (a glance at the watch, a point down the road): 0 … 1 over its share of a cycle of `every` seconds */
+function idleBeat(tp: number, phase: number, every: number, share: number) { const f = (tp / every + phase) % 1; return smooth(0, share * 0.25, f) * (1 - smooth(share * 0.75, share, f)) }
+/** an idle hand target on the body: metres on a 1.75 m man, scaled to him (`k`), in the root's frame (`sc` its scale) */
+function onBody(root: THREE.Object3D, out: THREE.Vector3, k: number, sc: number, x: number, y: number, z: number) { return root.localToWorld(out.set(x * k / sc, y * k / sc, z * k / sc)) }
 const PROC = ['spine_01', 'spine_02', 'spine_03', 'neck_01', 'head', 'eye_l', 'eye_r', 'thigh_l', 'thigh_r', 'calf_l', 'calf_r', 'foot_l', 'foot_r', 'clavicle_l', 'clavicle_r'] as const
 /** bones turned by hand after the clips. The mixer only writes a bone when its own result changed, so each keeps what the
  *  clips last gave it (`base`) and what was left on it (`last`): a held pose is never turned twice. */
@@ -177,6 +191,11 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
   const accessories=makeAccessories(keep)
   const geo = {ring: keep(new THREE.TorusGeometry(1, 0.42, 8, 20)), tail: keep(new THREE.BoxGeometry(1, 1, 0.2).translate(0, -0.5, 0)), pack: keep(new THREE.CapsuleGeometry(0.5, 0.5, 5, 12)), strap: keep(new THREE.TorusGeometry(1, 0.11, 5, 14, Math.PI * 1.15)),
     glint: keep(new THREE.SphereGeometry(1, 6, 5)), blob: keep(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2))}
+  // what an idle holds (hood/streetWear.ts HOLDS): a mobile, a folded paper, a camera, the mate's ball — shared by everybody
+  const props = {
+    geo: {phone: keep(new THREE.BoxGeometry(0.058, 0.118, 0.016)), paper: keep(new THREE.BoxGeometry(0.29, 0.21, 0.008)), camera: keep(new THREE.BoxGeometry(0.13, 0.085, 0.075)), ball: keep(new THREE.IcosahedronGeometry(0.11, 1))},
+    mat: {phone: keep(new THREE.MeshStandardMaterial({color: '#2a2d33', roughness: 0.45})), paper: keep(new THREE.MeshStandardMaterial({color: '#e4ddcc', roughness: 0.95})), camera: keep(new THREE.MeshStandardMaterial({color: '#26262a', roughness: 0.55})), ball: keep(new THREE.MeshStandardMaterial({color: '#e8e2d6', roughness: 0.7}))},
+  }
   // Attach the fringe to the animated scarf tail without adding any draws per person.
   const woven = x.streetLight && !x.lite ? (() => {
     const tassels = Array.from({length: 10}, (_, i) =>
@@ -220,8 +239,9 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
     // a look is dressed already: its moustache, its cap, its apron, its glasses
     // (the boy's look was drawn with a school bag: he carries none unless this body is asked to — `pack`, age.ts)
     if (a.look) { for (const w of a.look.wear) if (w !== 'Acc_backpack' || o.pack) out.add(w); return out }
-    if ((o.rank ?? 2) <= 1) {
+    if ((o.rank ?? 2) <= 1 || o.seed !== undefined) {
       if (o.wear?.cap) out.add('Acc_cap_flat')
+      else if (o.wear?.beanie) out.add('Acc_beanie')
       if (o.wear?.glasses) out.add(o.wear.square ? 'Acc_glasses_square' : 'Acc_glasses_round')
       if (o.wear?.beard && adult) out.add('Acc_beard')
       else if (o.wear?.moustache && adult) out.add('Acc_moustache')
@@ -272,6 +292,12 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
     h.asset = a; h.model = model
     h.scale = clamp(o.height / a.height, o.child ? 0.62 : 0.9, o.child ? 1.12 : 1.1)
     h.root.scale.setScalar(h.scale)
+    // his build: the same body a little broader or slighter (a street of one body, told apart by more than its shirt)
+    if (o.build && Math.abs(o.build - 1) > 0.005) { const bw = clamp(o.build, 0.94, 1.08); model.scale.set(bw, 1, bw) }
+    // what his idle holds: one small shared mesh, on him (not on the body: it is placed at the hand in the world each frame)
+    { const kind = o.idle === 'bounce' ? 'ball' : o.idle ? HOLDS[o.idle] : undefined
+      if (kind && !h.prop) { const pm = new THREE.Mesh(props.geo[kind], props.mat[kind]); pm.name = 'idle-prop'; pm.castShadow = false; pm.visible = false; pm.scale.setScalar(1 / h.scale); h.root.add(pm); h.prop = pm }
+      else if (h.prop) h.prop.scale.setScalar(1 / h.scale) }
     const tone = o.skin ? new THREE.Color(o.skin) : null
     if (tone) { tone.r = clamp(tone.r / REF_SKIN.r, 0.3, 1.05); tone.g = clamp(tone.g / REF_SKIN.g, 0.3, 1.05); tone.b = clamp(tone.b / REF_SKIN.b, 0.3, 1.05) }
     h.morph = UNITS.map(() => [])
@@ -388,7 +414,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
   }
   /** the cheap figure in his place: the kit never came, or he is beyond the people this picture can afford */
   function standIn(h: Human): THREE.Group | null {
-    if (!h.classic && !gone) { try { const c = h.fallback(); c.userData.standIn = true; c.traverse(n => { if ((n.userData as {role?: string}).role === 'blob') n.visible = false }); h.root.add(c); h.classic = c; if (!h.model) { const u = h.root.userData as Record<string, unknown>, cu = c.userData as Record<string, unknown>; u.J = cu.J; u.scarf = cu.scarf } } catch { /* nobody there */ } }
+    if (!h.classic && !gone) { try { const c = h.fallback(); c.userData.standIn = true; if (h.o.idle) c.userData.idle = h.o.idle; c.traverse(n => { if ((n.userData as {role?: string}).role === 'blob') n.visible = false }); h.root.add(c); h.classic = c; if (!h.model) { const u = h.root.userData as Record<string, unknown>, cu = c.userData as Record<string, unknown>; u.J = cu.J; u.scarf = cu.scarf } } catch { /* nobody there */ } }
     return h.classic
   }
 
@@ -405,7 +431,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
     make(cast, o, fallback) {
       const root = new THREE.Group()
       const h: Human = {root, o, cast, asset: null, model: null, classic: null, fallback, mixer: null, acts: new Map(), b: {}, qb: {}, qi: {}, mem: [], morph: [], mouth: [], fine: [], far: false, tails: [], pack: null, scarf: [], blob: null,
-        s: {sp: 0, ph: Math.random(), yaw: 0, yr: 0, hy: 0, hx: 0, sx: 0, sy: 0, sac: 0, blink: 1 + Math.random() * 4, seed: Math.random() * 40, fresh: true, bend: 0, ikR: 0, ikL: 0, gName: '', gT: 0, face: new Float32Array(UNITS.length), kick: 0},
+        s: {sp: 0, ph: o.phase ?? Math.random(), yaw: 0, yr: 0, hy: 0, hx: 0, sx: 0, sy: 0, sac: 0, blink: 1 + Math.random() * 4, seed: o.seed !== undefined ? (o.seed % 4000) / 100 : Math.random() * 40, fresh: true, bend: 0, ikR: 0, ikL: 0, gName: '', gT: 0, face: new Float32Array(UNITS.length), kick: 0},
         skinned: (o.rank ?? 2) <= 1, dist: 0, tR: new THREE.Vector3(), tL: new THREE.Vector3(), scale: 1, dead: false}
       root.userData = {human: h, J: new Proxy({}, {get: () => DUMMY}), scarf: [], meshes: [], materials: [], face: {eyes: [], irises: [], brows: [], tails: []}, blink: 0, phase: 0, child: !!o.child, tall: o.height / 1.87,
         pose: (fig: THREE.Object3D, st: Pose, t: number, dt: number, classicPose: (f: THREE.Object3D, st: Pose, t: number, dt: number) => void) => poseHuman(h, st, t, dt, classicPose)}
@@ -457,6 +483,8 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
         const on = i < x.max && h.dist < 1e8 && h.dist < (x.lite ? 34 : 60)
         if (on !== h.skinned) { h.skinned = on; h.s.fresh = true }
         if (h.model) h.model.visible = on
+        // a held prop hangs off the root, so a stand-in or far-tier body must not keep the skinned body's phone floating beside it
+        if (h.prop && !on) h.prop.visible = false
         const c = on && h.model ? h.classic : h.dist < 1e8 ? standIn(h) : h.classic
         // the far tier: past MERGED_FROM metres a stand-in is its one merged mesh (built once, the first time it is far)
         const far = !!c && !(on && h.model) && h.dist > MERGED_FROM && h.dist < 1e8
@@ -518,6 +546,11 @@ const ARMS = new Set(['hand_on_shoulder', 'hug', 'ruffle_hair', 'put_scarf_on', 
 /** a hand shape that goes with a gesture (finger bones only) */
 const HANDSHAPE: Partial<Record<Gesture, string>> = {shoulder: 'hand_palm_down_rest', ruffle: 'hand_relaxed', point: 'hand_point', thumb: 'hand_thumb_up', cheer: 'hand_fist', carryKid: 'hand_fist'}
 
+/** the hand shape of an idle (finger bones only) and how much of it, over a little of the relaxed curl */
+const IDLE_HAND: Partial<Record<IdleKind, readonly [string, number]>> = {pockets: ['hand_fist', 1.5], phone: ['hand_fist', 1.15], paper: ['hand_fist', 1.05], camera: ['hand_fist', 1.0], drum: ['hand_fist', 0.9], bounce: ['hand_palm_down_rest', 1.3], count: ['hand_relaxed', 1.6], crossed: ['hand_relaxed', 1.8]}
+/** how far down an idle looks (radians of the head) */
+const IDLE_DOWN: Partial<Record<IdleKind, number>> = {phone: 0.42, paper: 0.34, count: 0.45, drum: 0.12, bounce: 0.3, pockets: 0.04}
+
 function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: THREE.Object3D, st: Pose, t: number, dt: number) => void): void {
   if (h.classic && h.classic.visible && (h.classic.userData as {J?: unknown}).J) classicPose(h.classic, st, t, dt)
   if (!h.model || !h.mixer || !h.asset || !h.skinned) return
@@ -556,6 +589,12 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   // hand in hand: the paired walk replaces the plain one while they move (mother and child)
   const pairWalk = (gest === 'hold' || gest === 'held') && !sit ? (gest === 'hold' ? 'hold_hand_walk_adult' : 'hold_hand_walk_child') : null
   const hasPair = !!pairWalk && !!a.clip(pairWalk, 'full')
+  // his own way of standing (hood/streetWear.ts): only while nothing else has his body — no gesture, no line, no hand
+  // somewhere, not seated, not riding, not kneeling — and only as much as he is standing still
+  const talking = !!st.talk || (st.speak ?? 0) > 0.2
+  const idleK: IdleKind | undefined = (st.idle ?? h.o.idle) && !gest && !cheer && !st.wave && !st.carry && !st.ticket && !sit && !kneel && !st.reach && !st.reachL && !st.cycle && !talking ? (st.idle ?? h.o.idle)! : undefined
+  const pace = h.o.pace ?? 1, phase0 = h.o.phase ?? (S.seed % 1)
+  const tb = t * pace
   // what the arms say (the chest, arms, neck and head), over whatever the legs are doing
   let up = 0, upName = ''
   if (cheer) { upName = 'cheer'; up = 1 }
@@ -568,16 +607,25 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   // seated and quiet: hands come to rest on the thighs (the library's seated idle), never hanging stiff beside the chair
   else if (sit && !st.ride && a.clip('ual_sit_idle', 'up')) { upName = 'ual_sit_idle'; up = 0.85 }
   else if ((st.talk || (st.speak ?? 0) > 0.2) && still > 0.5 && a.clip('ual_idle_talk', 'up')) { upName = 'ual_idle_talk'; up = 0.7 }
+  // standing and talking with his hands to nobody we hear (the street's talkers); a point down the road now and then
+  else if (idleK === 'talk' && a.clip('ual_idle_talk', 'up')) { upName = 'ual_idle_talk'; up = 0.75 * still }
+  else if (idleK === 'talk' && a.clip('talk_2', 'up')) { upName = 'talk_2'; up = 0.6 * still }
+  else if (idleK === 'point' && a.clip('talk_3', 'up')) { const b = idleBeat(tb, phase0, 11, 0.3); if (b > 0.02) { upName = 'talk_3'; up = 0.85 * b * still } }
   if (sit && upName === 'cheer') full = 0.35
   const lo = kickClip && !sit ? 0 : 1 - (sit ? 1 : kneel), bodyUp = (1 - full) * (1 - up)
   const pw = hasPair ? moving : 0
-  const idleName = M && M.idle !== 'idle' && a.clip(M.idle, 'lo') ? M.idle : 'idle'
+  // a hand on the hip, or hands held loosely in front: the captured idles of those (the rest stand his own idle, by his mien)
+  const idleWant = idleK === 'hip' ? 'idle_2' : idleK === 'loose' ? 'idle_3' : M && M.idle !== 'idle' ? M.idle : 'idle'
+  const idleName = a.clip(idleWant, 'lo') ? idleWant : 'idle'
   want(h, idleName, 'lo', lo * (1 - moving)); want(h, walkName, 'lo', lo * moving * (1 - run) * (1 - pw)); want(h, runName, 'lo', lo * moving * run * (1 - pw))
   want(h, idleName, 'up', bodyUp * (1 - moving)); want(h, walkName, 'up', bodyUp * moving * (1 - run) * (1 - pw)); want(h, runName, 'up', bodyUp * moving * run * (1 - pw))
   if (hasPair) want(h, pairWalk!, 'full', pw)
   if (upName) want(h, upName, ARMS.has(upName) ? 'arms' : 'up', up * (1 - full) + (sit || kneel ? up * full : 0))
   const hand = gest ? HANDSHAPE[gest] : undefined
+  const held = idleK && still > 0.3 ? IDLE_HAND[idleK] : undefined
   if (hand && a.clip(hand, 'arms')) want(h, hand, 'arms', 0.85)
+  // a hand in a pocket, round a phone or a paper, on a ball: the shape of what it holds, over a little of the relaxed curl
+  else if (held && a.clip(held[0], 'arms')) { want(h, held[0], 'arms', held[1] * still); if (a.clip('hand_relaxed', 'arms')) want(h, 'hand_relaxed', 'arms', 0.9) }
   // a hand with nothing to do is never a flat fan: the fingers rest curled (about three parts relaxed to one part of the
   // clip's own straight fingers) and close and open a little, slowly, as hands at rest do (`RELAX_W`, `GRIP_W`)
   else { const r = relaxHands(t, S.seed); if (a.clip('hand_relaxed', 'arms')) want(h, 'hand_relaxed', 'arms', r.relax); if (a.clip('hand_fist', 'arms')) want(h, 'hand_fist', 'arms', r.grip) }
@@ -585,7 +633,7 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   for (const A of h.acts.values()) {
     A.w += (A.want - A.w) * rate
     if (A.w < 0.004 && A.want === 0) { if (A.on) { A.a.stop(); A.on = false } A.w = 0; continue }
-    if (!A.on) { A.on = true; A.a.reset(); A.a.play(); if (A.once && S.fresh) A.a.time = A.dur; else if (!A.once && !A.manual) A.a.time = (S.seed * 0.37) % A.dur }
+    if (!A.on) { A.on = true; A.a.reset(); A.a.play(); if (A.once && S.fresh) A.a.time = A.dur; else if (!A.once && !A.manual) { A.a.time = (S.seed * 0.37 + phase0 * A.dur) % A.dur; A.a.timeScale = pace } }
     if (A.manual) { A.a.timeScale = 0; A.a.time = S.ph * A.dur }
     A.a.setEffectiveWeight(A.w)
   }
@@ -602,7 +650,9 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   const carry = M ? M.lean * (0.6 + 0.4 * moving) : 0, chest = M?.chest ?? 0, hips = M ? Math.sin(S.ph * Math.PI * 2) * M.swagger * moving : 0
   turn(h, 'spine_01', lean * 0.5 + carry * 0.5, hips, 0)
   turn(h, 'spine_02', lean * 0.5 - laugh * 0.03 + carry * 0.5 - chest * 0.5, -hips * 0.6, 0)
-  const wantY = clamp(st.lookY ?? 0, -1.25, 1.25), wantX = clamp(st.lookDown ?? 0, -0.6, 0.7)
+  // what his idle looks down at: the phone, the paper, the coins, his watch
+  const idleDown = !idleK ? 0 : (idleK === 'watch' ? 0.42 * idleBeat(tb, phase0, 9, 0.22) : idleK === 'camera' ? -0.05 : IDLE_DOWN[idleK] ?? 0) * still
+  const wantY = clamp(st.lookY ?? 0, -1.25, 1.25), wantX = clamp((st.lookDown ?? 0) + idleDown, -0.6, 0.7)
   S.hy += (wantY - S.hy) * ez(5.5); S.hx += (wantX - S.hx) * ez(5)
   const micro = (st.gaze ? 0.3 : 1) * still
   const nod = gest === 'nod' ? Math.sin(S.gT * 7.5) * 0.16 * Math.exp(-S.gT * 0.8) + 0.02 : 0
@@ -640,6 +690,25 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   if (cy && !R) { self(-cy.barW, cy.barY, cy.barZ, h.tR); ikR = 1 }
   if (cy && !L) { self(cy.barW, cy.barY, cy.barZ, h.tL); ikL = 1 }
   else if (L) { h.tL.set(L.x, L.y, L.z); ikL = 1 } else if (gest === 'held') { self(0.27, 0.74, 0.03, h.tL); ikL = 1 } else if (gest === 'carryKid') { self(0.14, a.height * sc * 0.83, 0.13, h.tL); ikL = 1 }
+  // his idle's hands (hood/streetWear.ts): arms folded, hands in the pockets or behind the back, the phone, the paper, the
+  // coins, the ball off the kerb; in metres of his own height, right hand at −x, forward +z
+  if (idleK && !R && !L && !ikR && !ikL && still > 0.02) {
+    const k = a.height * sc / 1.75, w = still, R = h.root
+    const ph = t * pace + phase0 * 6.283
+    switch (idleK) {
+      case 'crossed': onBody(R, h.tR, k, sc, 0.1, 1.2, 0.17); onBody(R, h.tL, k, sc, -0.1, 1.17, 0.15); ikR = ikL = w; break
+      case 'pockets': onBody(R, h.tR, k, sc, -0.185, 0.93, 0.04); onBody(R, h.tL, k, sc, 0.185, 0.93, 0.04); ikR = ikL = w; break
+      case 'behind': onBody(R, h.tR, k, sc, -0.05, 1.0, -0.16); onBody(R, h.tL, k, sc, 0.06, 1.0, -0.16); ikR = ikL = w; break
+      case 'phone': onBody(R, h.tR, k, sc, -0.05, 1.28 + 0.01 * Math.sin(ph * 0.4), 0.27); ikR = w; break
+      case 'paper': onBody(R, h.tR, k, sc, -0.13, 1.16, 0.3); onBody(R, h.tL, k, sc, 0.13, 1.16 + 0.01 * Math.sin(ph * 0.3), 0.3); ikR = ikL = w; break
+      case 'count': onBody(R, h.tR, k, sc, -0.05, 1.07 + 0.025 * Math.max(0, Math.sin(ph * 2.4)), 0.28); onBody(R, h.tL, k, sc, 0.07, 1.05, 0.27); ikR = ikL = w; break
+      case 'drum': onBody(R, h.tR, k, sc, -0.16, 0.86 + 0.05 * Math.max(0, Math.sin(ph * 4.2)), 0.13); onBody(R, h.tL, k, sc, 0.16, 0.86 + 0.05 * Math.max(0, Math.sin(ph * 4.2 + Math.PI)), 0.13); ikR = ikL = w; break
+      case 'camera': { const eye = idleBeat(tb, phase0, 12, 0.28); onBody(R, h.tR, k, sc, -0.07, 1.16 + 0.37 * eye, 0.22 - 0.08 * eye); onBody(R, h.tL, k, sc, 0.07, 1.16 + 0.37 * eye, 0.22 - 0.08 * eye); ikR = ikL = w; break }
+      case 'watch': { const b = idleBeat(tb, phase0, 9, 0.22); if (b > 0.01) { onBody(R, h.tL, k, sc, 0.02, 1.18, 0.26); ikL = w * b } break }
+      case 'bounce': { const f = (t * pace * 1.5 + phase0) % 1, hy = 0.8 - 0.06 * Math.max(0, Math.cos(f * 6.283)); onBody(R, h.tR, k, sc, -0.2, hy, 0.27); ikR = w; break }
+      default: break
+    }
+  }
   S.ikR += (ikR - S.ikR) * ez(4.5); S.ikL += (ikL - S.ikL) * ez(4.5)
   if (S.ikR > 0.01 || S.ikL > 0.01) {
     h.root.updateWorldMatrix(true, false); h.model.updateMatrixWorld(true)
@@ -648,6 +717,21 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   }
 
   for (let i = 0; i < h.mem.length; i++) { const m = h.mem[i]!; m.last.copy(m.b.quaternion) }
+
+  /* what his idle holds, at his hands, turned to his face (the ball drops from the hand to the ground and back) */
+  if (h.prop) {
+    const kind = idleK === 'bounce' ? 'ball' : idleK ? HOLDS[idleK] : undefined
+    const on = !!kind && still > 0.6 && (kind === 'ball' || kind === 'phone' ? S.ikR > 0.6 : S.ikR > 0.6 && S.ikL > 0.6)
+    h.prop.visible = on
+    if (on) {
+      h.root.updateWorldMatrix(true, false)
+      if (kind === 'ball') { const f = (t * pace * 1.5 + phase0) % 1, top = h.tR.y - 0.1, gy = h.root.getWorldPosition(v2).y + 0.11; v1.copy(h.tR); v1.y = gy + (top - gy) * Math.abs(Math.cos(f * Math.PI)) }
+      else if (kind === 'phone') v1.copy(h.tR)
+      else v1.copy(h.tR).lerp(h.tL, 0.5)
+      h.prop.position.copy(h.root.worldToLocal(v1))
+      if (kind !== 'ball' && h.b.head) { h.b.head.getWorldPosition(v2); h.prop.lookAt(v2) }
+    }
+  }
 
   /* the face: a feeling eased in, a blink, the lips of the line being said */
   const F = S.face, row = MOOD_ROWS[st.mood ?? ((st.joy ?? 0) > 0.75 ? 'smile' : (st.joy ?? 0) > 0.3 ? 'warm' : 'neutral')], fr = ez(6)
@@ -745,7 +829,7 @@ function measureHead(a: CharAsset, model: THREE.Object3D): {frac: number; id: st
 
 /** the resting hand: weights of the relaxed shape and of a light grip, over time (the mixer averages them with the clip's
  *  own fingers, weight 1). Never at rest exactly: the grip breathes between GRIP_W ± GRIP_AMP at about 0.07 Hz. */
-export const RELAX_W = 2.6, RELAX_AMP = 0.45, GRIP_W = 0.38, GRIP_AMP = 0.22
+export const RELAX_W = 3.4, RELAX_AMP = 0.5, GRIP_W = 0.46, GRIP_AMP = 0.2
 export function relaxHands(t: number, seed: number): {relax: number; grip: number} {
   return {relax: RELAX_W + Math.sin(t * 0.63 + seed) * RELAX_AMP, grip: GRIP_W + Math.sin(t * 0.41 + seed * 1.7) * GRIP_AMP}
 }
