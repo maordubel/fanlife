@@ -1,0 +1,37 @@
+{
+  "0": {
+    "file": "fl-mon-quiz-panathinaikos.mp4",
+    "seconds": 28.2,
+    "mb": 7.0
+  },
+  "1": {
+    "file": "fl-tue-whoami-aek-athens.mp4",
+    "seconds": 27.4,
+    "mb": 7.1
+  },
+  "2": {
+    "file": "fl-wed-score-hapoel-petah-tikva.mp4",
+    "seconds": 33.8,
+    "mb": 7.6
+  },
+  "3": {
+    "file": "fl-thu-order-olympiacos.mp4",
+    "seconds": 21.3,
+    "mb": 6.0
+  },
+  "4": {
+    "file": "fl-fri-scorer-hapoel-tel-aviv.mp4",
+    "seconds": 30.6,
+    "mb": 8.1
+  },
+  "5": {
+    "file": "fl-sat-tf-zrinjski-mostar.mp4",
+    "seconds": 40.2,
+    "mb": 9.2
+  },
+  "6": {
+    "file": "fl-sun-decade-st-pauli.mp4",
+    "seconds": 26.2,
+    "mb": 7.1
+  }
+}
