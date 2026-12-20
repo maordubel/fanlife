@@ -14,3 +14,9 @@ Shorts: `vultras34.py` (beats) → `vgen.py` (native 1080×1920 page) → render
 - **Shorts**: `count=` beats (with `ctimes` to sit on the narration) freeze before the end and send the viewer to
   "No.1 is in the episode" — an open loop, never the answer.
 - Latin-ext faces (Anton, Archivo, Courier Prime) are declared by unicode-range so Ć Ş Ç İ Ž render in the brand type.
+
+## Engine options added for story films (20.12.2026)
+- `META.accent` (HUD colour), `META.root` (+ `--red` as the club accent) and `META.gold` set a club palette.
+- `META.countdown.n` sets the number of steps (default 5; 4 for a four-goal final).
+- `spec_kit.P` sources: `url:<id>` (owner-pointed archive pulled via `_urls`, credited, watermark kept) and
+  `file:<path>` (the owner's own pictures). See `../storyfilms/README.md`.
