@@ -10,7 +10,9 @@
  * the shirts are planes that take the real kit drawings when the host hands them over (`setShirts`).
  */
 import * as THREE from 'three'
+import {roomCut, type CutRoom} from './roomCut'
 import {surfaceMaterial} from './surfaces'
+import {placeProp} from './props'
 import {CUT_WALL} from './home'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
 import type {Rect} from '@/lib/life/hood/places/lens'
@@ -28,7 +30,7 @@ export type ShopCtx = {
 }
 export type ShopDress = {
   /** the real kit drawings for the hangers, the window stands and the display stand (oldest first) */ setShirts(urls: readonly string[]): void
-  /** he is inside: the ceiling off, the front cut down so the one lens sees in */ cut(on: boolean, instant?: boolean): void
+  /** he is inside: the ceiling off, the front cut down so the one lens sees in */ cut: CutRoom
   /** the shirt he has taken off its hanger (a preview): that hanger hangs empty until it goes back (bible §21) */ held(url: string | null): void
   lights: THREE.PointLight[]
 }
@@ -110,20 +112,50 @@ export function dressShop(c: ShopCtx): ShopDress {
   for (let k = 0; k < 5; k++) { const x = L.x0 + 0.8 + k * 0.85; bx('#9aa0a6', {x0: x - 0.4, x1: x + 0.4, ...zr(inward(back, -0.06), inward(back, -0.04))}, y + 2.3, y + 2.33); shirtsAt.push({x, y: y + 1.95, z: inward(back, -0.1), face: d > 0 ? Math.PI : 0, w: 0.66}) }
   // the window stands and the display stand: a torso on a pole, a shirt on each
   for (const s of p.stands) { at('#2b2f3a', s.x, s.z, 0.05, 0.05, y, y + 1.05); at('#d9d4ca', s.x, s.z, 0.42, 0.22, y + 1.05, y + 1.65, s.face); shirtsAt.push({x: s.x + Math.sin(s.face) * 0.12, y: y + 1.35, z: s.z + Math.cos(s.face) * 0.12, face: s.face, w: 0.7}) }
+  // A return side on the mannequin: the entrance and the street both see a dressed torso.
+  for(const s of p.stands) shirtsAt.push({x:s.x-Math.sin(s.face)*.122,y:y+1.35,z:s.z-Math.cos(s.face)*.122,face:s.face+Math.PI,w:.7})
+  // Three low plinths, with a reveal between the stone base and the timber top.
+  for(const s of p.stands){
+    at('#343339',s.x,s.z,.72,.56,y,y+.11)
+    at(fan?'#a16a49':club,s.x,s.z,.67,.51,y+.11,y+.145)
+    at(fan?timber:'#f1ece2',s.x,s.z,.73,.57,y+.145,y+.19)
+    for(const side of [-1,1]) at('#d9d4ca',s.x+side*.202,s.z,.126,.17,y+1.49,y+1.61)
+    at('#c9bbaa',s.x,s.z,.135,.135,y+1.65,y+1.72)
+  }
   // the centre table: folded stacks in the shop's colours
   { const t = thing('table'); bx(fan ? timber : '#f4f2ee', t, y + 0.8, y + 0.85); for (const [u, v] of [[0.1, 0.1], [0.9, 0.1], [0.1, 0.9], [0.9, 0.9]] as const) at('#2b2f3a', t.x0 + (t.x1 - t.x0) * u, t.z0 + (t.z1 - t.z0) * v, 0.06, 0.06, y, y + 0.8)
-    for (let i = 0; i < 6; i++) { const u = 0.2 + (i % 3) * 0.3, v = i < 3 ? 0.28 : 0.72, hgt = 0.06 + rnd() * 0.14; at(fan ? PENNANTS[i % PENNANTS.length]! : i % 2 ? second : club, t.x0 + (t.x1 - t.x0) * u, t.z0 + (t.z1 - t.z0) * v, 0.5, 0.36, y + 0.85, y + 0.85 + hgt) } }
+    for(let i=0;i<6;i++){
+      const x=t.x0+(t.x1-t.x0)*(.2+(i%3)*.3), z=t.z0+(t.z1-t.z0)*(i<3?.28:.72)
+      const colour=fan?PENNANTS[i]!:i%2?second:club, trim=fan?'#eee5d9':i%2?club:second
+      const layers=2+Math.floor(rnd()*3)
+      for(let j=0;j<layers;j++) at(colour,x,z,.49-j*.006,.36,y+.85+j*.047,y+.896+j*.047,(j%2-.5)*.045)
+      const h=y+.85+layers*.047
+      at(trim,x,z+.116*d,.15,.062,h,h+.012)
+      at(colour,x,z+.128*d,.11,.044,h+.012,h+.023)
+      at(trim,x-.15,z,.042,.355,h,h+.011)
+      at('#f1ece4',x+.16,z-.09*d,.067,.1,h,h+.011,.16)
+    }
+  }
   // the scarf rail: a frame and the scarves hanging long, in the club's colours (FAN LIFE: every club's)
   { const r = thing('scarves'); bx('#2b2f3a', {x0: r.x0, x1: r.x1, z0: r.z0, z1: r.z0 + 0.05}, y, y + 1.85); bx('#2b2f3a', {x0: r.x0, x1: r.x1, z0: r.z1 - 0.05, z1: r.z1}, y, y + 1.85); bx('#9aa0a6', {x0: (r.x0 + r.x1) / 2 - 0.02, x1: (r.x0 + r.x1) / 2 + 0.02, z0: r.z0, z1: r.z1}, y + 1.8, y + 1.84)
     const n = Math.floor((r.z1 - r.z0) / 0.16); for (let i = 0; i < n; i++) { const z = r.z0 + 0.1 + i * 0.16, col = fan ? PENNANTS[i % PENNANTS.length]! : i % 2 ? second : club; at(col, (r.x0 + r.x1) / 2, z, 0.02, 0.13, y + 0.6, y + 1.8); at(i % 2 ? club : second, (r.x0 + r.x1) / 2 + 0.012, z, 0.005, 0.13, y + 1.2, y + 1.35) } }
   // the cap shelf: three shelves on the right wall, caps on them
-  { const s = thing('caps'); for (const h of [1.0, 1.4, 1.8]) { bx(timber, {x0: s.x0, x1: s.x1, z0: s.z0, z1: s.z1}, y + h, y + h + 0.03); for (let z = s.z0 + 0.2; z < s.z1 - 0.1; z += 0.36) at(fan ? PENNANTS[Math.floor(rnd() * PENNANTS.length)]! : rnd() < 0.5 ? club : second, (s.x0 + s.x1) / 2, z, 0.24, 0.22, y + h + 0.03, y + h + 0.13) } }
+  { const s = thing('caps'); for (const h of [1.0, 1.4, 1.8]) { bx(timber, {x0: s.x0, x1: s.x1, z0: s.z0, z1: s.z1}, y + h, y + h + 0.03); for(let z=s.z0+.2;z<s.z1-.1;z+=.36){
+      const x=(s.x0+s.x1)/2, col=fan?PENNANTS[Math.floor(rnd()*PENNANTS.length)]!:rnd()<.5?club:second
+      at(col,x,z,.22,.21,y+h+.03,y+h+.117)
+      at(col,x,z,.16,.17,y+h+.117,y+h+.155)
+      at(col,x-.139,z,.114,.18,y+h+.031,y+h+.053)
+      at('#e7decf',x-.115,z,.014,.047,y+h+.066,y+h+.1)
+    } } }
   // the mirror on the right wall, and the fitting room's own
   const mirrorM = keep(std('#dfe7ec', {roughness: 0.05, metalness: 0.9}))
   for (const r of [thing('mirror')]) { const m = new THREE.Mesh(box, mirrorM); m.scale.set(Math.max(0.03, r.x1 - r.x0), 1.8, r.z1 - r.z0); m.position.set((r.x0 + r.x1) / 2, y + 1.0, (r.z0 + r.z1) / 2); scene.add(m) }
   // the heritage case on the floor: glass over a ball and a pennant (club) or old balls and photographs (FAN LIFE)
   for (const id of ['case', 'ticket-case'] as const) { const r = thing(id); bx(fan ? '#1d1f22' : '#2b2f3a', r, y, y + 0.85); const g = new THREE.Mesh(box, glass); g.scale.set(r.x1 - r.x0, 0.42, r.z1 - r.z0); g.position.set((r.x0 + r.x1) / 2, y + 1.06, (r.z0 + r.z1) / 2); scene.add(g)
+    for(const z of [r.z0+.022,r.z1-.022]) at('#ae9880',(r.x0+r.x1)/2,z,r.x1-r.x0,.035,y+1.25,y+1.28)
+    for(const x of [r.x0+.02,r.x1-.02]) for(const z of [r.z0+.02,r.z1-.02]) at('#837566',x,z,.035,.035,y+.85,y+1.28)
     const ball = new THREE.Mesh(keep(new THREE.IcosahedronGeometry(0.11, 1)), keep(std('#d8cdb8', {roughness: 0.85}))); ball.position.set(r.x0 + 0.35, y + 0.96, (r.z0 + r.z1) / 2); scene.add(ball)
+    placeProp(scene,'ball',{x:ball.position.x,y:y+.85,z:ball.position.z,h:.22,replaces:[ball]},keep)
     at(club, (r.x0 + r.x1) / 2 + 0.2, (r.z0 + r.z1) / 2, 0.42, 0.26, y + 0.86, y + 0.87, 0.3); at('#efe8d8', r.x1 - 0.3, (r.z0 + r.z1) / 2, 0.22, 0.16, y + 0.86, y + 0.875, -0.2) }
   // the frames on the heritage corner's walls
   for (let i = 0; i < 4; i++) { const x = L.x0 + T + 0.03, z = inward(fz, 11.6 + i * 0.85); bx('#2b2622', {x0: x, x1: x + 0.04, z0: z - 0.32, z1: z + 0.32}, y + 1.5, y + 2.05); bx(['#a9a196', '#7e776c', '#c9c1b2'][i % 3]!, {x0: x + 0.04, x1: x + 0.05, z0: z - 0.26, z1: z + 0.26}, y + 1.56, y + 1.99) }
@@ -133,16 +165,47 @@ export function dressShop(c: ShopCtx): ShopDress {
   { const r = thing('counter'); bx(fan ? timber : '#f4f2ee', r, y, y + 1.0); bx(fan ? '#c8102e' : club, {x0: r.x0, x1: r.x1, ...zr(d > 0 ? r.z0 : r.z1, d > 0 ? r.z0 - 0.01 : r.z1 + 0.01)}, y + 0.2, y + 0.8); bx('#cfc9bd', {x0: r.x0 - 0.05, x1: r.x1 + 0.05, z0: r.z0 - 0.05, z1: r.z1 + 0.05}, y + 1.0, y + 1.05)
     at('#2b2f3a', r.x0 + 1.9, (r.z0 + r.z1) / 2, 0.42, 0.34, y + 1.05, y + 1.2); at('#1b1d22', r.x0 + 1.9, (r.z0 + r.z1) / 2 + d * 0.08, 0.38, 0.03, y + 1.2, y + 1.48); at('#1b1d22', r.x0 + 3.1, (r.z0 + r.z1) / 2, 0.12, 0.18, y + 1.05, y + 1.2)
     for (let i = 0; i < 3; i++) at('#b89a72', r.x0 + 0.4 + i * 0.3, (r.z0 + r.z1) / 2, 0.24, 0.12, y + 1.05, y + 1.38) }
+  // A swap album with loose cards, or the club shop's folded presentation scarf.
+  {
+    const r=thing('counter'), x=r.x0+2.53, z=(r.z0+r.z1)/2
+    if(fan){
+      at('#482e26',x,z,.56,.34,y+1.05,y+1.09)
+      for(const side of [-1,1]){
+        at('#e5d8bf',x+side*.135,z,.26,.31,y+1.09,y+1.105)
+        for(let i=0;i<4;i++){
+          if(i===3 && side===1) continue
+          const u=x+side*(.071+.12*(i%2)), v=z+(i<2?-.07:.07)
+          at(PENNANTS[i+(side>0?4:0)]!,u,v,.095,.126,y+1.105,y+1.117)
+          at('#eee6db',u,v-d*.039,.08,.019,y+1.117,y+1.128)
+        }
+      }
+      placeProp(scene,'notepads',{x:r.x0+1.37,z,y:y+1.05,w:.2,turn:.24},keep)
+    }else{
+      at(club,x,z,.59,.22,y+1.05,y+1.12)
+      for(const side of [-1,1]){
+        for(const offset of [.18,.235]) at(second,x+side*offset,z,.025,.22,y+1.12,y+1.132)
+        for(let i=-4;i<=4;i++) at(second,x+side*.322,z+i*.023,.055,.013,y+1.055,y+1.08)
+      }
+      placeProp(scene,'cash-register',{x:r.x0+1.37,z,y:y+1.05,w:.36,face:d>0?'z-':'z+'},keep)
+    }
+    const b=thing('bench')
+    at(fan?'#70392e':club,(b.x0+b.x1)/2,(b.z0+b.z1)/2,b.x1-b.x0,b.z1-b.z0,y+.46,y+.525)
+  }
   // the fitting booth: two walls, a curtain in the shop's colour on its rail, a bench and a hook
   { for (const id of ['booth-w', 'booth-back'] as const) bx(fan ? timber : '#f4f2ee', thing(id), y, y + 2.2)
     const f = p.rooms.fitting; bx('#9aa0a6', {x0: f.x0, x1: f.x1, ...zr(inward(fz, 11.05), inward(fz, 11.08))}, y + 2.15, y + 2.18)
     for (let i = 0; i < 6; i++) at(fan ? '#c8102e' : club, f.x0 + 0.15 + i * 0.22, inward(fz, 11.08), 0.2, 0.06, y + 0.1, y + 2.12, (i % 2 ? 0.15 : -0.15))
-    at(timber, f.x1 - 0.5, inward(fz, 12.4), 0.6, 1.2, y + 0.42, y + 0.47); const fm = new THREE.Mesh(box, mirrorM); fm.scale.set(0.9, 1.7, 0.03); fm.position.set((f.x0 + f.x1) / 2 + 0.3, y + 1.05, inward(fz, 14.6)); scene.add(fm) }
+    const seat=thing('fit-seat')
+    bx(timber,seat,y+.42,y+.47)
+    for(const z of [seat.z0+.09,seat.z1-.09]) at('#352f2d',seat.x0+.3,z,.5,.055,y,y+.42)
+    at('#878482',f.x1-.12,inward(fz,13.43),.24,.035,y+1.55,y+1.59)
+    at('#878482',f.x1-.22,inward(fz,13.43),.04,.04,y+1.59,y+1.67)
+    const fm = new THREE.Mesh(box, mirrorM); fm.scale.set(0.9, 1.7, 0.03); fm.position.set((f.x0 + f.x1) / 2 + 0.3, y + 1.05, inward(fz, 14.6)); scene.add(fm) }
   // the bench inside the window
   { const b = thing('bench'); bx(timber, b, y + 0.4, y + 0.46); for (const x of [b.x0 + 0.1, b.x1 - 0.15]) bx('#2b2f3a', {x0: x, x1: x + 0.05, z0: b.z0, z1: b.z1}, y, y + 0.4) }
   // FAN LIFE's pennants under the ceiling and the fanzine rack by the door (GOLD_REF_04/05)
   if (fan) {
-    for (let i = 0; i < 9; i++) at(PENNANTS[i % PENNANTS.length]!, L.x0 + 1.2 + i * 1.3, inward(fz, 6 + (i % 2) * 2.5), 0.9, 0.04, top - 1.0, top - 0.2, 0)
+    for (let i = 0; i < 9; i++) { const x=L.x0+1.2+i*1.3,z=inward(fz,6); for(let j=0;j<5;j++)at(PENNANTS[i%PENNANTS.length]!,x,z,.48-.09*j,.024,top-.24-.088*j,top-.15-.088*j); at('#514638',x,z,1.31,.026,top-.16,top-.13) }
     for (let k = 0; k < 4; k++) at(PENNANTS[(k + 2) % PENNANTS.length]!, L.x0 + 0.55, inward(fz, 1.6 + k * 0.32), 0.03, 0.26, y + 0.6 + (k % 2) * 0.4, y + 0.95 + (k % 2) * 0.4)
   }
   // the track lights: rails under the ceiling with heads on them
@@ -163,34 +226,47 @@ export function dressShop(c: ShopCtx): ShopDress {
     sw.position.set((f.x0 + f.x1) / 2, y + 2.5, inward(fz, 11.0)); sw.rotation.y = d > 0 ? Math.PI : 0; scene.add(sw) }
   /* the shirts: one plane each, a plain colour until the kit drawings arrive */
   const shirtGeo = keep(new THREE.PlaneGeometry(1, 1)), shirts: THREE.Mesh[] = []
-  const plain = keep(new THREE.MeshStandardMaterial({color: club, roughness: 0.8, side: THREE.DoubleSide}))
-  for (const s of shirtsAt) { const m = new THREE.Mesh(shirtGeo, plain); m.scale.set(s.w, s.w, 1); m.position.set(s.x, s.y, s.z); m.rotation.y = s.face; scene.add(m); shirts.push(m) }
+  // Give the window a sewn silhouette even offline. The archive art replaces it on load.
+  const blanks = [club,second,fan?'#384d70':club].map((body,i)=>{
+    const cv=document.createElement('canvas');cv.width=256;cv.height=256
+    const g=cv.getContext('2d')!, trim=i===1?club:second
+    g.fillStyle=body;g.beginPath();g.moveTo(98,12);g.lineTo(35,34);g.lineTo(5,104)
+    g.lineTo(48,123);g.lineTo(62,95);g.lineTo(58,241);g.quadraticCurveTo(128,251,198,241)
+    g.lineTo(194,95);g.lineTo(208,123);g.lineTo(251,104);g.lineTo(221,34);g.lineTo(158,12)
+    g.quadraticCurveTo(128,38,98,12);g.fill();g.clip()
+    g.fillStyle=trim
+    if(i===2)for(let k=0;k<4;k++)g.fillRect(73+k*32,0,13,256)
+    g.fillRect(0,231,256,5);g.fillRect(157,65,17,20)
+    g.strokeStyle=trim;g.lineWidth=9;g.beginPath();g.arc(128,10,31,0,Math.PI);g.stroke()
+    for(const side of [-1,1]){
+      g.beginPath();g.moveTo(128+side*72,107);g.lineTo(128+side*122,86);g.stroke()
+    }
+    const shade=g.createLinearGradient(55,0,202,0)
+    for(const t of [0,.28,.7,.95]){shade.addColorStop(t,'rgba(24,16,19,.23)');shade.addColorStop(t+.05,'rgba(24,16,19,0)')}
+    g.fillStyle=shade;g.fillRect(0,0,256,256)
+    const map=keep(new THREE.CanvasTexture(cv));map.colorSpace=THREE.SRGBColorSpace
+    return keep(new THREE.MeshStandardMaterial({map,alphaTest:.32,roughness:.86,side:THREE.DoubleSide}))
+  })
+  for (const s of shirtsAt) { const m = new THREE.Mesh(shirtGeo, blanks[shirts.length%3]!); m.scale.set(s.w, s.w, 1); m.position.set(s.x, s.y, s.z); m.rotation.y = s.face; scene.add(m); shirts.push(m) }
   const loader = new THREE.TextureLoader(), made: THREE.Material[] = [], urlOf: string[] = []
   const setShirts = (urls: readonly string[]) => {
     if (!urls.length) return
     for (const m of made) m.dispose(); made.length = 0
     const byUrl = new Map<string, THREE.MeshStandardMaterial>()
     shirts.forEach((m, i) => { const u = urls[i % urls.length]!; urlOf[i] = u; let mm = byUrl.get(u)
-      if (!mm) { const t = loader.load(u); t.colorSpace = THREE.SRGBColorSpace; mm = new THREE.MeshStandardMaterial({map: t, transparent: true, alphaTest: 0.05, roughness: 0.8, side: THREE.DoubleSide}); byUrl.set(u, mm); made.push(mm) }
+      if (!mm) { const t = keep(loader.load(u,undefined,undefined,()=>{
+        shirts.forEach((shirt,j)=>{if(urlOf[j]===u && shirt.material===mm)shirt.material=blanks[j%3]!})
+      })); t.colorSpace = THREE.SRGBColorSpace; mm = new THREE.MeshStandardMaterial({map: t, transparent: true, alphaTest: 0.05, roughness: 0.8, side: THREE.DoubleSide}); byUrl.set(u, mm); made.push(mm) }
       m.material = mm })
   }
 
   /* the front cut down and the ceiling off while he is inside */
-  const parts = front.map(b => { const pos = new THREE.Vector3(), rot = new THREE.Quaternion(), sc = new THREE.Vector3(); b.m.decompose(pos, rot, sc); return {pos, rot, sc, y0: pos.y - sc.y / 2, h: Math.min(sc.y, CUT_WALL)} })
-  // the walls sink as he walks in and rise as he walks out (0.35 s, eased), never a pop (owner, 15.12.2026: "improve the way
-  // one enters the other screens"); called every frame, it writes only while it moves
-  let cutK = 0, cutAt = 0
-  const sinkStep = (on: boolean, instant = false) => { const now = performance.now(), dt = cutAt && !instant ? Math.min(0.1, (now - cutAt) / 1000) : 1; cutAt = now
-    const want = on ? 1 : 0; if (cutK === want) return null; cutK = Math.abs(want - cutK) < 0.01 ? want : cutK + Math.sign(want - cutK) * Math.min(Math.abs(want - cutK), dt / 0.35)
-    return cutK * cutK * (3 - 2 * cutK) }
-  const mm = new THREE.Matrix4(), pv = new THREE.Vector3(), sv = new THREE.Vector3()
-  const cut = (on: boolean, instant = false) => { const e = sinkStep(on, instant); if (e === null) return; ceilM.visible = signM.visible = e < 0.5
-    parts.forEach((q, i) => { const h = q.sc.y + (q.h - q.sc.y) * e; frontM.setMatrixAt(i, mm.compose(pv.set(q.pos.x, q.y0 + h / 2, q.pos.z), q.rot, sv.set(q.sc.x, h, q.sc.z))) }); frontM.instanceMatrix.needsUpdate = true }
+  const cut = roomCut(frontM,[ceilM,signM],y,CUT_WALL)
 
   /* lit by the stage's one interior light, moved here while he is inside (no light of its own: every light costs every
      material in the street) */
   const lights: THREE.PointLight[] = []
   // the first hanger with that drawing goes empty (the window stands keep theirs: those are the display)
-  const held = (url: string | null) => { let done = false; shirts.forEach((m, i) => { const hide = !!url && !done && urlOf[i] === url && i < shirts.length - p.stands.length; if (hide) done = true; m.visible = !hide }) }
+  const held = (url: string | null) => { let done = false; shirts.forEach((m, i) => { const hide = !!url && !done && urlOf[i] === url && i < shirts.length - 2*p.stands.length; if (hide) done = true; m.visible = !hide }) }
   return {setShirts, cut, held, lights}
 }

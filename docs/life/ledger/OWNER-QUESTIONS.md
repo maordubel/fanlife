@@ -27,3 +27,10 @@ Written by hand from what `scripts/life/story/ledger.ts` found on 19.12.2026 (se
 9. **Opened.** The biographies' `opens` now hold every job, route and track their world leads to; every path has a door a life can walk.
 10. **The whole cast asks.** 49 people ask the 471 missions (was 4); top four 35% (was 100%). See rule `life-story-variety`.
 11. **One want each.** yonatan: ten minutes of music without football; melanie: her planned evening counted like a match.
+
+## Pilot questions (owner, 19.12.2026, PR #858) and what was done
+
+12. **Gate 7 and Gate 5 appear.** On the gate beats, the matchday card, Two Gates and How Many, from THE WORKER screenplay as an approved source (rule `life-gate-numbers`).
+13. **A real night.** `hta-two-gates` stands on the derby of 19 April 1997, Hapoel Tel Aviv 2–1 Maccabi Tel Aviv (Avitan 45′, Pogodin 49′; archive m_e2b4d94277c6, Vikipoel).
+14. **A clip.** The ticket tear is its own reel (`gate-the-way-in`, 3 s, about 20 KB), played on the inside route before the live gate beat.
+15. **Real results.** 12 May 1990 carries the archive's 6–0 against Maccabi Ramat Amidar, and the other ground (Beitar Netanya v Maccabi Yavne) reaches him only through his source after the whistle. That ground's final score is in neither the archive nor its source, so the card says nobody near him had it.

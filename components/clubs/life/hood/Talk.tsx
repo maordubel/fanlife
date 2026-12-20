@@ -39,16 +39,25 @@ export function Talk({auto=false, portrait, face, node, name, w, reduced, onGo, 
   // 18.12.2026: "not a game full of boring speech bubbles"): a line with no choice reads and moves on by itself; a tap only hurries it
   useEffect(() => {
     if (!done || reduced || choices.length) return
-    const id = window.setTimeout(() => {
-      if (!document.hidden && st.current.done && !st.current.choices) st.current.onGo()
-    }, Math.max(1650, line.length * 52))
-    return () => window.clearTimeout(id)
-  }, [node, line, done, reduced, choices.length])
+    let id: number | undefined
+    const schedule = () => {
+      window.clearTimeout(id)
+      if (document.hidden) return
+      const pause = /[.…!?;·]$/.test(line.trim()) ? 320 : 0
+      id = window.setTimeout(() => {
+        if (!document.hidden && st.current.done && !st.current.choices) st.current.onGo()
+      }, Math.max(1650, line.length * 52) + pause)
+    }
+    schedule()
+    document.addEventListener('visibilitychange', schedule)
+    return () => { window.clearTimeout(id); document.removeEventListener('visibilitychange', schedule) }
+  }, [node.id, node.line, line, done, reduced, choices.length, portrait])
   const tap = useCallback(() => { const s = st.current; if (!s.done) s.finish(); else if (!s.choices) s.onGo() }, [])
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       const s = st.current, t = e.target as HTMLElement | null
-      if (t && (t.tagName === 'INPUT') ) return
+      if (e.isComposing || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || t?.isContentEditable || t?.closest('input,textarea,select')) return
+      if (e.repeat) { if (e.code === 'Enter' || e.code === 'Space') e.preventDefault(); return }
       const idx = e.code === 'KeyA' ? 0 : e.code === 'KeyB' ? 1 : e.code === 'KeyC' ? 2 : e.code === 'KeyD' ? 3 : /^Digit[1-6]$/.test(e.code) ? Number(e.code.slice(5)) - 1 : -1
       if (idx >= 0 && s.done && idx < s.choices) { e.preventDefault(); e.stopPropagation(); s.onChoose(idx); return }
       if (e.code === 'Enter' || e.code === 'Space' || e.code === 'KeyE') {

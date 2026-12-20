@@ -30,8 +30,10 @@ export function detail(m: THREE.MeshStandardMaterial, lite = false, finish = sur
         vec2 irisPos = vIris - vec2(0.,.016);
         float radius = length(irisPos);
         float spokes = sin(atan(irisPos.y,irisPos.x+.00001)*31.0+radius*28.0);
-        float iris = 1.0 - smoothstep(.18,.22,radius);
-        float pupil = 1.0 - smoothstep(.064,.092,radius);
+        float irisAA = clamp(.5 * fwidth(radius), .02, .08);
+        float iris = 1.0 - smoothstep(.2 - irisAA, .2 + irisAA, radius);
+        float pupilAA = clamp(.5 * fwidth(radius), .014, .045);
+        float pupil = 1.0 - smoothstep(.078 - pupilAA, .078 + pupilAA, radius);
         float limbus = smoothstep(.143,.19,radius);
         vec3 pigment = clamp(diffuseColor.rgb * .63 + vec3(.103,.061,.038), vec3(.03), vec3(.29,.215,.16));
         pigment *= (1.0 - .64 * limbus) * (1.01 - vIris.y * 1.55 + .073*spokes);
@@ -39,7 +41,8 @@ export function detail(m: THREE.MeshStandardMaterial, lite = false, finish = sur
         diffuseColor.rgb = mix(sclera, mix(pigment,vec3(.009,.006,.005),pupil),iris);
         diffuseColor.rgb *= 1.0 - .44 * smoothstep(.018,.19,vIris.y);
       `).replace('#include <opaque_fragment>', `
-        float catchlight = 1.0 - smoothstep(.008,.032,length(vIris - vec2(.061,.076)));
+        float glintWidth = clamp(.5 * fwidth(vIris.x), .012, .05);
+        float catchlight = (1.0 - smoothstep(max(0., .02 - glintWidth), .02 + glintWidth, length(vIris - vec2(.061,.076)))) * (.032 / (.02 + glintWidth));
         outgoingLight += vec3(.9,.95,1.) * catchlight * min(.9, .8 * length(irradiance));
         #include <opaque_fragment>`)
     }
@@ -100,7 +103,8 @@ export function detail(m: THREE.MeshStandardMaterial, lite = false, finish = sur
         diffuseColor.rgb += vec3(.017,.011,.008) * (1.0 - smoothstep(.0,.11,diffuseColor.g));
         ${groom && !lite ? `#ifdef USE_MAP
           float lock = fract(sin(floor(vMapUv.x * 380.0) * 12.9898 + floor(vMapUv.y * 6.0) * 4.1414) * 43758.5453);
-          diffuseColor.rgb *= .86 + .28 * lock;
+          float strandFade = 1.0 - smoothstep(.18, .5, fwidth(vMapUv.x) * 380.0);
+          diffuseColor.rgb *= 1.0 + .28 * (lock - .5) * strandFade;
         #endif` : ''}`)
       shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>', `
         float sheenBand = pow(max(0.0, 1.0 - abs(lifeUp - .52)), 5.0);

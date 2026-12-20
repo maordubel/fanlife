@@ -30,7 +30,15 @@ export function reachTwoBone(upper: THREE.Object3D, lower: THREE.Object3D, end: 
   // 1. the elbow: open or close it in the plane the arm already bends in
   const now = Math.PI - ab.angleTo(bc), want = elbowAngle(a, b, d)
   axis.crossVectors(ab, bc)
-  if (axis.lengthSq() < 1e-10) axis.set(0, 0, 1).applyQuaternion(upper.getWorldQuaternion(q))
+  if (axis.lengthSq() < 1e-10) {
+    upper.getWorldQuaternion(q)
+    axis.set(0, 0, 1).applyQuaternion(q)
+    axis.addScaledVector(ab, -axis.dot(ab) / (a * a))
+    if (axis.lengthSq() < 1e-8) {
+      axis.set(1, 0, 0).applyQuaternion(q)
+      axis.addScaledVector(ab, -axis.dot(ab) / (a * a))
+    }
+  }
   axis.normalize()
   d1.setFromAxisAngle(axis, now - want)
   c2.copy(bc).applyQuaternion(d1).add(B)

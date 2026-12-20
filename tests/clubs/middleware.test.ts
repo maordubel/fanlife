@@ -1,5 +1,5 @@
 import {HEBREW_ENABLED} from '@/lib/clubs/locale'
-import {describe,it,expect} from 'vitest'
+import {describe,it,expect,vi} from 'vitest'
 import {NextRequest} from 'next/server'
 import {middleware as runMiddleware} from '@/middleware'
 import type {NextResponse} from 'next/server'
@@ -27,7 +27,21 @@ describe('club Timeline entry routing',()=>{
   expect(middleware(request('/goal')).headers.get('location')).toBeNull()
  })
  it('routes migrated gate entry points to host-owned club data',async()=>{
-  for(const [path,gate] of [['/trivia','trivia'],['/memory','memory'],['/xi','xi'],['/archive','archive'],['/polls','polls'],['/blind-cow','blind-cow'],['/life','life']]){expect((await runMiddleware(request(`${path}?lang=he`))).headers.get('location')).toBe(`http://olympiacos.localhost:3217/clubs/olympiacos/${gate}?lang=he`);expect((await runMiddleware(request(path!,'hapoeltelaviv.localhost:3217'))).headers.get('location')).toBeNull();expect((await runMiddleware(request(path!,'olympiacos.localhost:3217','POST'))).headers.get('location')).toBeNull()}
+  for(const [path,gate] of [['/trivia','trivia'],['/memory','memory'],['/xi','xi'],['/archive','archive'],['/polls','polls'],['/blind-cow','blind-cow']]){expect((await runMiddleware(request(`${path}?lang=he`))).headers.get('location')).toBe(`http://olympiacos.localhost:3217/clubs/olympiacos/${gate}?lang=he`);expect((await runMiddleware(request(path!,'hapoeltelaviv.localhost:3217'))).headers.get('location')).toBeNull();expect((await runMiddleware(request(path!,'olympiacos.localhost:3217','POST'))).headers.get('location')).toBeNull()}
+ })
+ it('keeps LIFE out of the legacy tenant redirects and sends guests to Coming soon',async()=>{
+  for(const host of ['olympiacos.localhost:3217','hapoeltelaviv.localhost:3217']){
+   expect((await runMiddleware(request('/life?lang=he',host))).headers.get('location')).toBeNull()
+  }
+  vi.stubEnv('FAN_LIFE_ADMIN_KEY','test-only-private-life-routing-key')
+  try {
+   for(const path of ['/life','/master/life','/life/panathinaikos','/clubs/panathinaikos/life?launch=1','/clubs/hapoel-tel-aviv/life?take=open-radio']){
+    const res=await runMiddleware(request(path,'localhost:3217'))
+    expect(res.status).toBe(307)
+    expect(res.headers.get('location')).toBe('http://localhost:3217/coming-soon/life')
+    expect(res.headers.get('cache-control')).toContain('no-store')
+   }
+  } finally { vi.unstubAllEnvs() }
  })
  it('does not redirect legacy action payloads into the shared route',()=>{
   expect(middleware(request('/timeline/order','olympiacos.localhost:3217','POST')).headers.get('location')).toBeNull()

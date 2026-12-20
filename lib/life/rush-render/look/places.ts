@@ -58,6 +58,15 @@ export function dressKiosk(c: KioskCtx): THREE.Group {
   p.push([bx(-0.98, 1.02, 2.6, 2.74, -1.38, 1.38), concrete], [bx(0.78, 0.9, 2.22, 2.6, -1.18, 1.18), plaster], [bx(0.78, 0.92, 0, 0.26, -1.18, 1.18), steel])
   // the counter: a laminate top proud of the hatch, its edge strip
   p.push([bx(0.55, 1.18, 0.98, 1.04, -1.2, 1.2), '#8a7f72'], [bx(1.15, 1.18, 0.9, 1.04, -1.2, 1.2), steel])
+  // Rafi's folded sports papers, a change tray and the brown bag set aside for a regular.
+  for(let i=0;i<4;i++){
+    const h=1.04+i*.019, x=.84+(i%2)*.018
+    p.push([bx(x-.16,x+.16,h,h+.019,-.96,-.54),i%2?cream:'#d4c8b6'])
+  }
+  p.push([bx(.72,.76,1.116,1.123,-.93,-.57),'#843d34'],[bx(.78,.96,1.116,1.123,-.92,-.75),steel])
+  for(let i=0;i<5;i++) p.push([bx(.78+i*.037,.794+i*.037,1.116,1.123,-.72,-.57),steel])
+  p.push([bx(.86,1.11,1.04,1.068,-.15,.15),wood],[bx(.88,1.09,1.068,1.074,-.13,.13),dado])
+  p.push([bx(.71,.91,1.04,1.31,.65,.82),'#af805e'],[bx(.69,.93,1.29,1.33,.68,.8),'#916446'],[bx(.91,.92,1.18,1.24,.68,.79),cream])
   // the dado inside, a blue-grey band to a child's shoulder; three shelf boards proud of the back wall; the phone
   p.push([bx(-0.78, -0.76, 0, 1.25, -1.18, 1.18), dado], [bx(-0.78, 0.78, 0, 1.25, -1.18, -1.16), dado], [bx(-0.78, 0.78, 0, 1.25, 1.16, 1.18), dado])
   for (const y of [0.95, 1.4, 1.85]) p.push([bx(-0.78, -0.5, y, y + 0.03, -1.15, 1.15), wood])
