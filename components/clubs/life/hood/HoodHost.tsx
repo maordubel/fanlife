@@ -167,6 +167,7 @@ import {Cine} from './Cine'
 import {CINE_AGE, CINE_NIGHT, CINE_SKIP_AFTER, cineFilm, cineFor} from '@/lib/life/hood/cine/films'
 import {carOwner, carPaint, homeCar, mayDrive, pedalsOf, roadsOf, stepCar, stepOut, wheelAt, kmh, type CarState} from '@/lib/life/hood/drive'
 import {CinemaLayer, type CinemaHandle} from './CinemaLayer'
+import {gateNumber} from '@/lib/life/hood/cinema/gate'
 import {actCut, chapterCut, chapterOf as cinemaChapter, flashCut, FLASH_BACK_AFTER, cardGate, gateAfter, gateCut, gateOnArrive, headCut, reelGate, lostNight, meetCut, reelAct, reelColdOpen, reelKiosk, reelNight, reelReplay, reelWayHome, roadCut, stageCut, takeCut, voCut} from '@/lib/life/hood/cinema'
 import {PATHS} from '@/lib/life/hood/story/script/paths'
 import {cineDress, type CineDress} from '@/lib/life/hood/cine/dress'
@@ -517,8 +518,9 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
   // the story's words name people by their first names (or the role's own word, lower case, mid-sentence)
   const storyVars = useMemo(() => {
     const own = (id: string) => level.hood!.people.find(p => p.id === id)?.name ?? hoodWord(`hood.who.${id}` as HoodKey).toLowerCase()
-    return {mate: own('mate'), kiosk: own('kiosk'), neighbour: names.neighbour ?? own('neighbour'), name: shell.name || heroDefault}
-  }, [level, shell.name, heroDefault, names])
+    // the older one who keeps the hall's keys goes by the club's own name for him (never THE WORKER's Efi off its club)
+    return {mate: own('mate'), kiosk: own('kiosk'), neighbour: names.neighbour ?? own('neighbour'), efi: castName(club.id, 'efi', packNamesOf(club), hoodWord) ?? hoodWord('hood.who.elder').toLowerCase(), ultras: gateNumber(club.id, 'friends-side') ?? '', name: shell.name || heroDefault}
+  }, [level, shell.name, heroDefault, names, club])
   // a line made for this talk alone (the street's own words about the club's record): printed as prepared
   const lastStreet = useRef<{who:PersonId; until:number}|null>(null)
   const saidRef = useRef<Record<string, string>>({}), talksRef = useRef<Record<string, number>>({})

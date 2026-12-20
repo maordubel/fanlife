@@ -1,5 +1,24 @@
 # LIFE — THE MASTER SCRIPT · Celtic · part 2
 
+#### The morning after · the derby · age 40 · morning
+
+> **HOOK (paper):** *One night, a whole back page. Somewhere in it, a line that is yours.*
+> *The morning after. The back page is pegged up on the kiosk: “Celtic FC 1-0 Rangers FC”.*
+> **Hughie:** What a night. Nobody on this street slept.
+
+- **Buy the paper and keep the back page** (needs 1 coins)
+  - You fold it so the score is on the outside.
+  - if he cannot: **Read it over somebody’s shoulder** — You read it twice over a stranger’s shoulder. He lets you. (You read the paper over a stranger’s shoulder.)
+  - what stays: “The back page is yours: “Celtic FC 1-0 Rangers FC”.” · -1 coins · keeps “The back page: “Celtic FC 1-0 Rangers FC”” in the Box
+
+- **Sing last night’s song down the street**
+  - The street joins in by the second line.
+  - what stays: “You sang it down the street. The street sang back.” · reputation +1
+
+- **Tell them where you were**
+  - You tell it from home: the street knew before you did.
+  - what stays: “You told it as it was.” · Hughie +1 (bond)
+
 #### Where were you that night? · age 50 · memory
 
 > **HOOK (die-hard):** *Everybody remembers that night. Far fewer remember where they stood.*
@@ -15358,6 +15377,7 @@ Every remaining English line the story prints on this club, by family, with its 
 ### `story.s`
 
 - `story.s.heist.monday.kiosk`: “Go on, then. Tell me how it was.”
+- `story.s.heist.monday.make-it-up`: “Brought you something. Next Saturday’s yours.”
 
 ### `story.s1`
 
