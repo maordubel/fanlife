@@ -1,5 +1,156 @@
 # LIFE — THE MASTER SCRIPT · Hapoel Tel Aviv · part 2
 
+### Age 40–48 (2018) · Something I made `yonatan-recording`
+
+*Conversation · with Yonatan (the friend from the other side) · The supporters’ café · played once; a person offers at most one a week*
+
+*Source: GOLD-02:yonatan, GX-ARC:payoff, the-worker:lib/life/content/screenplay/scenes.json#A03, the-worker:lib/life/content/screenplay/scenes.json#K02*
+
+**Open when:** after the conversation “Ten minutes without football”.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A conversation that leaves something behind.
+- **Who wants what:** Yonatan: Ten minutes of music with you, without a word about football.
+- **What changes:** You listened, then told the truth. · Praise only. He didn’t send the next one. · You’re on his record, badly, on purpose.
+- **Playable action:** He chooses: Listen first, critique after / Tell him it’s perfect / Ask if you can play on it — badly
+- **Establishing shot:** Wide on The supporters’ café (Gazoz Beach on Herbert Samuel), midday, 14:00, 2018. Slate: Gazoz Beach on Herbert Samuel · midday · 14:00 · 2018.
+- **Blocking:** Yonatan at The supporters’ café: Tunes a string when the talk turns to referees; he comes in from the street side; nobody walks him there.
+- **Camera plan:** Wide: The supporters’ café (Gazoz Beach on Herbert Samuel) at 14:00. Medium: Yonatan and him, a two-shot at the hook. Close: on the turning point (“Are you ready to hear something I made — and say what you really thin…”), and on every line the script marks close. Hold on Yonatan after each choice: the reply is the payoff, the face before the words.
+- **Important prop:** none in his hands: the faces carry it
+- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
+- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
+- **Outcome reaction:** Listen first, critique after → Yonatan: “Listen first. Good.” · Tell him it’s perfect → “He smiles. He doesn’t send you the next one.” · Ask if you can play on it — badly → “A tambourine, badly, in the corner of the mix. He keeps it in.”
+- **Handoff back to gameplay:** Control returns in the street at The supporters’ café; the next person with something for him is marked.
+- **Contract (§4):** hook “Are you ready to hear something I made — and say what you really think?” · need: Yonatan wants: Ten minutes of music with you, without a word about football. · collision “Are you ready to hear something I made — and say what you really think?” · approaches: 3 answers · play: the conversation · complication: Listen first, critique after / Tell him it’s perfect / Ask if you can play on it — badly · payoff “Listen first. Good.” · aftermath: You listened, then told the truth. · Praise only. He didn’t send the next one. · You’re on his record, badly, on purpose.
+
+**The scene, word for word**
+
+> **HOOK (callback):** *Yonatan will remember what you do next. For years.*
+
+> **Yonatan:** *(close)* “Are you ready to hear something I made — and say what you really think?”
+
+**What he can do (3 choices; walking away is always open and loses nothing)**
+
+- **Listen first, critique after** `listen` — only when after the conversation “Ten minutes without football”
+  > **Yonatan:** “Listen first. Good.”
+  > *Then you tell him the second verse is weak. He knew.*
+  - **What stays:** “You listened, then told the truth.” · later he is greeted: “He sends you every demo now.”
+  - **Effects:** fondness +2 · trust +3
+
+- **Tell him it’s perfect** `praise`
+  > *He smiles. He doesn’t send you the next one.*
+  - **What stays:** “Praise only. He didn’t send the next one.” · later he is greeted: “He smiles, a little guarded.”
+  - **Effects:** trust -1
+
+- **Ask if you can play on it — badly** `play`
+  > *A tambourine, badly, in the corner of the mix. He keeps it in.*
+  - **What stays:** “You’re on his record, badly, on purpose.” · later he is greeted: “He calls you “tambourine”.”
+  - **Effects:** fondness +2 · trust +2
+
+**Check-ins that answer this conversation (between scenes, one a day, read once)**
+
+- `yon-play` · Yonatan · after “play”: “Your terrible bass is on the final mix. I left it in. It’s the best thing on it.”
+
+### Age 40–48 (2018) · One caption `lior-caption`
+
+*Conversation · with Lior (the one on the phones) · The press desk · played once; a person offers at most one a week*
+
+*Source: GOLD-02:crowd-lior, GX-ARC:payoff*
+
+**Open when:** after the conversation “Old message”.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A conversation that leaves something behind.
+- **Who wants what:** Lior: For the message to reach everyone on time without needing a correction.
+- **What changes:** “This night.” Both agreed, at last. · Two captions. Nobody won. · Not your argument. Fair.
+- **Playable action:** He chooses: The exact one: “This night.” / Run both captions / “Not my argument.”
+- **Establishing shot:** Wide on The press desk (on Etzion Gever), midday, 14:00, 2018. Slate: on Etzion Gever · midday · 14:00 · 2018.
+- **Blocking:** Lior at The press desk: Types and deletes more than he sends; he comes in from the street side; nobody walks him there.
+- **Camera plan:** Wide: The press desk (on Etzion Gever) at 14:00. Medium: Lior and him, a two-shot at the hook. Close: on the turning point (“Shani and I still argue about one caption. Fifteen years. You decide.”), and on every line the script marks close. Hold on Lior after each choice: the reply is the payoff, the face before the words.
+- **Important prop:** none in his hands: the faces carry it
+- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
+- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
+- **Outcome reaction:** The exact one: “This night.” → Lior: “This night.” …good. Even she’ll take that.” · Run both captions → “Two captions, one picture. Nobody wins. Everybody laughs.” · “Not my argument.” → Lior: “Coward.”
+- **Handoff back to gameplay:** Control returns in the street at The press desk; the next person with something for him is marked.
+- **Contract (§4):** hook “Shani and I still argue about one caption. Fifteen years. You decide.” · need: Lior wants: For the message to reach everyone on time without needing a correction. · collision “Shani and I still argue about one caption. Fifteen years. You decide.” · approaches: 3 answers · play: the conversation · complication: The exact one: “This night.” / Run both captions / “Not my argument.” · payoff “This night.” …good. Even she’ll take that.” · aftermath: “This night.” Both agreed, at last. · Two captions. Nobody won. · Not your argument. Fair.
+
+**The scene, word for word**
+
+> **HOOK (two-ways):** *This ends one of two ways. ““This night.” Both agreed, at last.” Or “Not your argument. Fair.”*
+
+> **Lior:** *(close)* “Shani and I still argue about one caption. Fifteen years. You decide.”
+
+**What he can do (3 choices; walking away is always open and loses nothing)**
+
+- **The exact one: “This night.”** `exact`
+  > **Lior:** “This night.” …good. Even she’ll take that.”
+  - **What stays:** “This night.” Both agreed, at last.” · later he is greeted: “He shows you the caption, framed.”
+  - **Effects:** fondness +2 · trust +2
+
+- **Run both captions** `both`
+  > *Two captions, one picture. Nobody wins. Everybody laughs.*
+  - **What stays:** “Two captions. Nobody won.” · later he is greeted: “He laughs: two captions.”
+  - **Effects:** fondness +1 · trust +1
+
+- **“Not my argument.”** `no`
+  > **Lior:** “Coward.”
+  > *He means it fondly.*
+  - **What stays:** “Not your argument. Fair.” · later he is greeted: “He calls you “Switzerland”.”
+  - **Effects:** fondness +1
+
+### Age 40–48 (2018) · When you don’t agree `lina-disagree`
+
+*Conversation · with Lina (the organiser between cities) · The club office · played once; a person offers at most one a week*
+
+*Source: GOLD-02:lina, GX-ARC:payoff, the-worker:lib/life/content/screenplay/scenes.json#I04*
+
+**Open when:** after the conversation “Whose name on the banner”.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A conversation that leaves something behind.
+- **Who wants what:** Lina: For people to tell their story in the language they feel at home in.
+- **What changes:** You disagreed and stayed friends. · A pause, not a break. · The visit, without pretending.
+- **Playable action:** He chooses: Explain, and ask what she heard / Stop for now; talk when you can listen / Talk about the visit you planned instead
+- **Establishing shot:** Wide on The club office (on Hazak), midday, 14:00, 2018. Slate: on Hazak · midday · 14:00 · 2018.
+- **Blocking:** Lina at The club office: Repeats a person’s name after meeting them; he comes in from the street side; nobody walks him there.
+- **Camera plan:** Wide: The club office (on Hazak) at 14:00. Medium: Lina and him, a two-shot at the hook. Close: on the turning point (“I read what you wrote and I didn’t understand what you meant. So I’m…”), and on every line the script marks close. Hold on Lina after each choice: the reply is the payoff, the face before the words.
+- **Important prop:** none in his hands: the faces carry it
+- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
+- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
+- **Outcome reaction:** Explain, and ask what she heard → Lina: “I still don’t agree with all of it.” · Stop for now; talk when you can listen → Lina: “Fine. We won’t solve this by force.” · Talk about the visit you planned instead → Lina: “Without pretending it’s all solved.”
+- **Handoff back to gameplay:** Control returns in the street at The club office; the next person with something for him is marked.
+- **Contract (§4):** hook “I read what you wrote and I didn’t understand what you meant. So I’m ringing you, not eve…” · need: Lina wants: For people to tell their story in the language they feel at home in. · collision “I read what you wrote and I didn’t understand what you meant. So I’m ringing you, not eve…” · approaches: 3 answers · play: the conversation · complication: Explain, and ask what she heard / Stop for now; talk when you can listen / Talk about the visit you planned instead · payoff “I still don’t agree with all of it.” · aftermath: You disagreed and stayed friends. · A pause, not a break. · The visit, without pretending.
+
+**The scene, word for word**
+
+> **HOOK (two-ways):** *This ends one of two ways. “You disagreed and stayed friends.” Or “The visit, without pretending.”*
+
+> **Lina:** *(close)* “I read what you wrote and I didn’t understand what you meant. So I’m ringing you, not everyone commenting there.”
+
+**What he can do (3 choices; walking away is always open and loses nothing)**
+
+- **Explain, and ask what she heard** `explain` — only when after the conversation “Whose name on the banner”
+  > **Lina:** “I still don’t agree with all of it.”
+  > **Pogi:** “Nor do I. But now I understand you.”
+  - **What stays:** “You disagreed and stayed friends.” · later he is greeted: “She rings you first, always.”
+  - **Effects:** fondness +2 · trust +3
+
+- **Stop for now; talk when you can listen** `pause`
+  > **Lina:** “Fine. We won’t solve this by force.”
+  - **What stays:** “A pause, not a break.” · later he is greeted: “She waits for you to ring.”
+  - **Effects:** fondness +1 · trust +2
+
+- **Talk about the visit you planned instead** `visit`
+  > **Lina:** “Without pretending it’s all solved.”
+  - **What stays:** “The visit, without pretending.” · later he is greeted: “She sends you the dates.”
+  - **Effects:** fondness +1 · trust +1
+
 ### Age 40–48 (2018) · A clear return date `alex-date`
 
 *Conversation · with Alex (the colleague abroad) · The shop floor · played once; a person offers at most one a week*
@@ -7219,6 +7370,8 @@ Every remaining English line the story prints on this club, by family, with its 
 - `feel.cb.box`: “The Box is under the bed. I still open it, some nights.”
 - `feel.cb.came-late`: “The first time I came up the steps late. Today we’re there before the song.”
 - `feel.cb.dads-shirt`: “Dad’s old shirt. It still smells of his wardrobe.”
+- `feel.cb.gate-dad`: “That season I stood on his step at Gate 7, the long side. He pins the page up without asking where I’ll be.”
+- `feel.cb.gate-friends`: “That season I went in at Gate 5, behind the drum. He says he heard me from Gate 7. He didn’t. He did.”
 - `feel.cb.half-ticket`: “Half a ticket in the Box. The other half is somewhere in that crowd.”
 - `feel.cb.heard-outside`: “The first time, I only got the roar, through the wall. She gets the real thing.”
 - `feel.cb.owes`: “I still owe at the kiosk. They haven’t forgotten. Neither have I.”
@@ -8229,6 +8382,22 @@ Every remaining English line the story prints on this club, by family, with its 
 
 - `story.kept`: “Into the Box: [thing]”
 
+### `story.know`
+
+- `story.know.from.dads-radio`: “Heard from Dad’s radio, in your own ear.”
+- `story.know.from.other-radio`: “Heard from another radio, two rows down.”
+- `story.know.from.spectator`: “Heard from a man on the terrace, who heard it from someone.”
+- `story.know.from.spectator.passed`: “Heard from a man on the terrace. You passed it on before anyone checked.”
+- `story.know.from.the-stand`: “Heard from the stand itself.”
+- `story.know.from.tv`: “Seen on a television.”
+- `story.know.other.final`: “From the other ground: [home] [h]–[a] [away].”
+- `story.know.other.scored`: “[team] scored [n] away at [ground].”
+- `story.know.other.unknown`: “[home] v [away]: nobody near you had the final score.”
+- `story.know.ours.first-header`: “Pogi heads the first in on [minute]′.”
+- `story.know.ours.seven-later`: “Seven minutes later, Pogi.”
+- `story.know.ours.sixth-stoppage`: “Pogi makes it six in stoppage time.”
+- `story.know.stakes.level`: “Level on [pts] points and goal difference with [them]; the tiebreak was theirs.”
+
 ### `story.later`
 
 - `story.later.1`: “A year later.”
@@ -8243,6 +8412,29 @@ Every remaining English line the story prints on this club, by family, with its 
 
 - `story.map.next`: “The next mission starts here”
 - `story.map.side`: “A small job here”
+
+### `story.md`
+
+- `story.md.dad-side`: “His stand · beside [who]”
+- `story.md.dad-side.alone`: “His stand”
+- `story.md.dad-side.g`: “Gate [gate] · his stand · beside [who]”
+- `story.md.dad-side.g.alone`: “Gate [gate] · his stand”
+- `story.md.friends-side`: “Behind the goal · with [who]”
+- `story.md.friends-side.alone`: “Behind the goal”
+- `story.md.friends-side.g`: “Gate [gate] · behind the goal · with [who]”
+- `story.md.friends-side.g.alone`: “Gate [gate] · behind the goal”
+- `story.md.inside`: “Inside · with [who]”
+- `story.md.inside.alone`: “Inside”
+- `story.md.inside.g`: “Inside, through Gate [gate] · with [who]”
+- `story.md.inside.g.alone`: “Inside, through Gate [gate]”
+- `story.md.late`: “Up the stairs, late · with [who]”
+- `story.md.late.alone`: “Up the stairs, late”
+- `story.md.late.g`: “Gate [gate], up the stairs, late · with [who]”
+- `story.md.late.g.alone`: “Gate [gate], up the stairs, late”
+- `story.md.outside`: “Outside the wall · with [who]”
+- `story.md.outside.alone`: “Outside the wall”
+- `story.md.outside.g`: “Outside Gate [gate], against the wall · with [who]”
+- `story.md.outside.g.alone`: “Outside Gate [gate], against the wall”
 
 ### `story.mem`
 
