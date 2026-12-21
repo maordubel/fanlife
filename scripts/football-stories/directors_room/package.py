@@ -27,7 +27,14 @@ def srt(cues):
 def description(cues, pk):
     at = {c['id']: c['t'] for c in cues}
     plan = CTA.plan(pk['slug'], pk['cta'])
-    ch = [f"{ts(at[sid] if i else 0, False)} {label}" for i, (sid, label) in enumerate(pk['chapters']) if sid in at]
+    ch, last = [], None
+    for i, (sid, label) in enumerate(pk['chapters']):     # YouTube drops all chapters if any is under 10 s
+        if sid not in at:
+            continue
+        t = at[sid] if ch else 0
+        if last is not None and t - last < 10:
+            continue
+        ch.append(f"{ts(t, False)} {label}"); last = t
     d = [pk['hook'], '', pk['about'], ''] + ch + [''] + plan['desc'] + ['']
     if pk.get('sources'):
         d.append('Sources: ' + '; '.join(pk['sources']) + '.')
