@@ -149,8 +149,15 @@ export function storyTalk(play: StoryPlay, who: PersonId): TalkScript {
   // the table is sat at and the night is ahead: at home, the table person says it in one line, and the table opens (TableCard)
   const night = play.plan ? null : tableOpenFor(play.state, ahead(play.state))
   if (!night || who !== tableWho(missionById(night)?.age ?? play.state.age) || base.nodes[base.start]?.line === 'story.heist.table') return base
-  const other: TalkChoice[] = base.nodes[base.start]?.choices?.length ? [{key: 'story.talk.other', to: base.start}] : []
-  return {...base, start: 'table-again', nodes: {...base.nodes, later: {id: 'later', who, line: 'story.talk.later.line', next: null}, 'table-again': {id: 'table-again', who, line: 'story.heist.table.again', choices: [{key: 'story.heist.table.open', to: null, effect: 'hood:table'}, ...other, LATER]}}}
+  // what the person has for him comes first (the night's own step, the chapter, the night itself); the table is one more
+  // choice beside it, never in front of it. With nothing else to offer, the table is what they say.
+  const table: TalkChoice = {key: 'story.heist.table.open', to: null, effect: 'hood:table'}
+  const start = base.nodes[base.start]
+  if (start?.choices?.length) {
+    const cs = start.choices, at = cs.findIndex(c => c.key === LATER.key)
+    return {...base, nodes: {...base.nodes, [base.start]: {...start, choices: at < 0 ? [...cs, table] : [...cs.slice(0, at), table, ...cs.slice(at)]}}}
+  }
+  return {...base, start: 'table-again', nodes: {...base.nodes, later: {id: 'later', who, line: 'story.talk.later.line', next: null}, 'table-again': {id: 'table-again', who, line: 'story.heist.table.again', choices: [table, LATER]}}}
 }
 
 function storyTalkPlain(play: StoryPlay, who: PersonId): TalkScript {
