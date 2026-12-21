@@ -81,7 +81,7 @@ export const GIVER_WORDS: Record<string, string> = {
   'story.gold.the-room.listen': '{neighbour} still has the page of notes you took at that first meeting, pinned beside the calendar.',
   'story.gold.the-same-step.stay': 'Last year you stayed on Dad’s step when the crew waved. Tonight he keeps yours warm.',
   'story.gold.the-same-step.wave': 'Last year you waved to the crew and stayed with Dad. Tonight they are all within shouting distance.',
-  'story.gold.sunday-table.stay-with-them': 'The cousin you brought that Sunday is at the new gate too. He found you before you found the way.',
+  'story.gold.sunday-table.stay-with-them': 'The cousin you brought that night is at the new gate too. He found you before you found the way.',
   'story.gold.sunday-table.bring-the-crew': 'The crew you brought to the family’s row came to the new gate as one. Nobody got lost.',
   'story.gold.the-far-job.one-last-match': '“The night before you left, you chose the match over the drinks. Tonight choose the armchair. I kept it warm.”',
   'story.gold.the-far-job.radio-with-dad': '“The night before you left, we had the radio. Tonight we have the television. The same thing, with colour.”',
