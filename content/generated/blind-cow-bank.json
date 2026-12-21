@@ -3,7 +3,7 @@
  "bankVersion": 11,
  "builtFrom": {
   "playerMasterSha": "a083e81e274b0d2b",
-  "matchMasterSha": "d3e5e8f6ed8abfbe"
+  "matchMasterSha": "6bb3c89eb5d601d2"
  },
  "rules": {
   "minConfidence": 2,
@@ -35,7 +35,7 @@
    "song": 229
   },
   "eligibleMatches": 3152,
-  "eligibleGoals": 3483
+  "eligibleGoals": 3482
  },
  "clues": {
   "c_47b7aebe00": {

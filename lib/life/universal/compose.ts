@@ -32,7 +32,7 @@ import {validateChapter, lifeFlagsOf} from './validate'
 
 export type TimelineManifest = {schemaVersion: 1; clubId: string; birthYear: number; status: string; note?: string; /** the hood's chapters the pack dates itself: mission id → ISO day of an archive row (see `chapterFits`) */ chapterNights?: Record<string, string>}
 /** `nights` name archive rows by fact id or by the ISO day the archive records; `aliases` are other names the archive writes the club by. */
-export type AnchorSelection = {schemaVersion: 1; clubId: string; status: string; nights: string[]; aliases?: string[]; /** the fact id or ISO day of THE night; without it the best-served readable row is chosen */ centrepiece?: string; note?: string}
+export type AnchorSelection = {schemaVersion: 1; clubId: string; status: string; /** who approved the selection and when (ISO day), once `status` is approved */ approvedBy?: string; approvedOn?: string; nights: string[]; aliases?: string[]; /** the fact id or ISO day of THE night; without it the best-served readable row is chosen */ centrepiece?: string; note?: string}
 
 export type ComposeInput = {
   club: {id: string; name: string; city: string; country: string}

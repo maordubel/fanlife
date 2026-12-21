@@ -14,6 +14,8 @@ export function surface(name: string): Finish | null {
 
 /** the trousers of a look (`<look>_clothes_0`, `<look>_clothes`): the bottom half MakeHuman dressed, worn as denim */
 export const denim = (name: string) => /_clothes(_0)?$/.test(name)
+/** how far a dyed trouser's indigo texels are lifted to the cloth's light grey before the colour multiplies them */
+export const DYE_GAIN = 4.2
 
 const finished = new WeakSet<THREE.Material>()
 // A troupe owns these clones. Reuse the same program for every face, haircut and outfit of a given kind.
@@ -68,6 +70,7 @@ export function detail(m: THREE.MeshStandardMaterial, lite = false, finish = sur
   if (finish === 'leather') m.roughness = .53
   m.metalness = 0
   const groom = finish === 'hair' && /^(hair|.*_hair2?)$/.test(m.name)
+  const dyed = finish === 'cloth' && denim(m.name) && !!m.userData.dye
   m.onBeforeCompile = shader => {
     shader.fragmentShader = contour(shader.fragmentShader, true)
     // Anchor the threads to the original UVs so the pattern follows animation.
@@ -88,6 +91,16 @@ export function detail(m: THREE.MeshStandardMaterial, lite = false, finish = sur
           diffuseColor.rgb *= 1.0 + .095 * yarn * detailFade;`}
         #endif`)
     }
+    // trousers DYED in the person's own colour (`userData.dye`, set where human.ts tints them): the atlas's indigo texels
+    // keep their shading but lose their blue, so khaki, brown, black and grey trousers read as such (the multiply alone left
+    // every pair blue jeans whatever colour he was given; the atlas's denim is ~0.13 linear luminance, so ×4.2 brings it to
+    // the light-grey cloth level the tops' tint expects)
+    if (dyed) shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+        #ifdef USE_MAP
+          float dyeMask = smoothstep(.02, .1, sampledDiffuseColor.b - sampledDiffuseColor.r);
+          float dyeLum = dot(sampledDiffuseColor.rgb, vec3(.3, .59, .11));
+          diffuseColor.rgb = mix(diffuseColor.rgb, diffuse * min(1.0, dyeLum * ${DYE_GAIN.toFixed(2)}), dyeMask);
+        #endif`)
     if (finish === 'leather') {
       shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>', `
         outgoingLight *= mix(.74, 1.08, smoothstep(-.45, .45, lifeUp));
@@ -112,6 +125,6 @@ export function detail(m: THREE.MeshStandardMaterial, lite = false, finish = sur
         #include <opaque_fragment>`)
     }
   }
-  m.customProgramCacheKey = () => 'life-detail-' + finish + (groom ? '-groom' : '') + (finish === 'cloth' && denim(m.name) ? '-denim' : '') + (lite ? '-lite' : '')
+  m.customProgramCacheKey = () => 'life-detail-' + finish + (groom ? '-groom' : '') + (finish === 'cloth' && denim(m.name) ? '-denim' : '') + (dyed ? '-dye' : '') + (lite ? '-lite' : '')
   m.needsUpdate = true
 }
