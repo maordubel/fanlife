@@ -56,7 +56,5 @@ export const BREAK_WORDS: Record<string, string> = {
   'hood.approach.ground': 'Follow the noise', 'hood.approach.ground.near': 'Find the gate by the crowd', 'hood.approach.ground.far': 'The stand is getting louder',
   'hood.approach.kiosk': 'The corner kiosk', 'hood.approach.kiosk.near': 'Step up to the counter', 'hood.approach.kiosk.far': 'Look for the shopfront',
   'hood.approach.pitch': 'Next goal wins', 'hood.approach.pitch.near': 'Reach the touchline', 'hood.approach.pitch.far': 'Look for the street pitch',
-  'hood.gate.choose': 'Choose a stand', 'hood.gate.family': 'Family · Sideline', 'hood.gate.ultras': 'Ultras · {end}',
-  'hood.gate.end.13': 'Gate 13', 'hood.gate.end.5': 'Gate 5', 'hood.gate.end.goal': 'Behind goal',
   'hood.who.kiosk.of': '{name}’s kiosk',
 }

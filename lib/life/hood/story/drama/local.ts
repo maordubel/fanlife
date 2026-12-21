@@ -157,6 +157,15 @@ export function localVars(club: string, o: {country?: string | null; year?: numb
   return out
 }
 
+/** the city map's key of the club's own end in a year (`city.stand.<id>`, translated in he/el), or null where no source
+ *  names one, the stand is not there that year, or the end is only an English phrase (`say`) */
+export function endStandKey(club: string, year: number | null = null): string | null {
+  const p = cityOf(club), end = END[club]
+  if (!p || !end || end.say) return null
+  const st = groundAt(p, year).stands.find(s => s.id === end.stand)
+  return st && (!st.years || inYears(st.years, year ?? CITY_TODAY)) ? `city.stand.${st.id}` : null
+}
+
 /** where each club's value comes from (the report and the coverage ledger read it) */
 export function localSources(club: string): Record<LocalKey, string> {
   const p = cityOf(club)

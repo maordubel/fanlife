@@ -85,7 +85,7 @@ export const CinemaLayer = forwardRef<CinemaHandle, Props>(function CinemaLayer(
       const b = GATE_BEATS[c.phase], ms = reduced ? GATE.reducedMs : GATE.ms
       let over = false
       const end = () => { if (over) return; over = true; const f = thenOf.current.get(c.id); thenOf.current.delete(c.id); next(); f?.() }
-      const press = () => { if (pressedRef.current === c.id) return; pressedRef.current = c.id; setPressed(c.id); b.press.forEach(([at, name]) => later(() => cue(name), at)); later(end, GATE.hold) }
+      const press = () => { if (pressedRef.current === c.id) return; pressedRef.current = c.id; setPressed(c.id); b.press.forEach(([at, name], i) => later(() => cue(c.cry && i === b.press.length - 1 ? c.cry : name), at)); later(end, GATE.hold) }
       pressRef.current = press; pressedRef.current = null; setPressed(null); cue(b.bed)
       setMain({cut: c, ms}); later(press, Math.round(ms * GATE.autoAt)); later(end, ms)
       return

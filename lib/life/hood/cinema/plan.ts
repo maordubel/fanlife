@@ -35,7 +35,7 @@ export type CinemaCut =
   | {id: string; k: 'flash'; set: 'cold' | 'replay'}
   | {id: string; k: 'take'; mission: string; kicker: string | null}
   /** a threshold beat with one verb (gate.ts): the ticket shown and torn, the stairs, the wall, the clock, his father's or his friends' end */
-  | {id: string; k: 'gate'; phase: GatePhase; half: boolean; mission: string; gate: string | null}
+  | {id: string; k: 'gate'; phase: GatePhase; half: boolean; mission: string; gate: string | null; cry?: string}
 
 /** how long each kind of cut stays (ms); a voiced cut stays at least as long as its voice */
 export const CUT_MS: Readonly<Record<CinemaCut['k'], number>> = {meet: 2600, chapter: 2600, act: 1400, vo: 5200, head: 6500, road: 2600, stage: 5600, flash: 4200, take: 2300, gate: GATE.ms}
@@ -86,7 +86,7 @@ export function headCut(m: {id: string; giver: string}, opts: {spine: boolean; n
 export const takeCut = (mission: string, kicker: string | null): CinemaCut => ({id: cid('take'), k: 'take', mission, kicker})
 
 /** a threshold beat (gate.ts): one verb, the steward does it when he does not */
-export const gateCut = (g: GateCall): CinemaCut => ({id: cid('gate'), k: 'gate', phase: g.phase, half: g.half, mission: g.mission, gate: g.gate})
+export const gateCut = (g: GateCall): CinemaCut => ({id: cid('gate'), k: 'gate', phase: g.phase, half: g.half, mission: g.mission, gate: g.gate, ...(g.cry ? {cry: g.cry} : {})})
 
 /** the first step on a road */
 export const roadCut = (road: string): CinemaCut => ({id: cid('road'), k: 'road', road})
