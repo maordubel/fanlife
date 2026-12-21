@@ -2427,10 +2427,13 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     // the copies go only once every real ground material has taken its program (frames can skip the draw: a held
     // dialogue frame, a hidden tab), capped so a material that never draws doesn't keep them for ever
     const drop = () => { probe.children.forEach(c => (c as THREE.InstancedMesh).dispose?.()); copies.forEach(c => c.dispose()) }
-    const took = () => grounds[name].every(m => !!(renderer.properties.get(m) as {currentProgram?: unknown}).currentProgram)
-    let waitN = 0
+    // "taken" = the real material now draws with one of the copies' programs; its old program doesn't count, it holds
+    // that until its next draw
+    const prog = (m: THREE.Material) => (renderer.properties.get(m) as {currentProgram?: unknown}).currentProgram
+    let want = new Set<unknown>(), waitN = 0
+    const took = () => grounds[name].every(m => want.has(prog(m)))
     const wait = () => { if (gone || took() || ++waitN > 600) drop(); else frame(wait) }
-    void compileSafe(probe, cam, scene).finally(() => { lay(); frame(wait) })
+    void compileSafe(probe, cam, scene).finally(() => { want = new Set(copies.map(prog).filter(Boolean)); lay(); frame(wait) })
   }
   for (const name of Object.keys(grounds) as SurfaceName[]) if (grounds[name].length) arrivals.track('ground-' + name, (SCN[name] && level.hood ? loadScn(name, lite ? 512 : 1024) : Promise.resolve(null)).then(sc => sc ? {s2: sc, scn: true} : loadSurface(name).then(s2 => ({s2, scn: false}))).then(({s2, scn}) => { if (s2) groundIn(name, s2, scn) }))
   // the kiln models (props.ts) take the place of the drawn pickups and bins when they arrive; the sticker keeps its printed face
