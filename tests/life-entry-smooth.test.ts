@@ -10,7 +10,7 @@ import * as THREE from 'three'
 import {drain, runSliced, type IdleDeadline, type IdleSchedule} from '@/lib/life/rush-render/slices'
 import {createArrivals, SETTLE_CAP_MS} from '@/lib/life/rush-render/arrivals'
 import {swapNow, SWAP_FAR_M, SWAP_HOLD_S} from '@/lib/life/rush-render/human/swap'
-import {bootPrefs} from '@/lib/life/hood/bootPrefs'
+import {bootPrefs, pickQuality} from '@/lib/life/hood/bootPrefs'
 import {DEFAULT_SETTINGS, settingsKey} from '@/lib/life/hood/save'
 import {decodeWide, decodeWideSteps, type WideRaw} from '@/lib/life/hood/district/wide'
 import {standWide, standWideSteps} from '@/lib/life/rush-render/look/wideCity'
@@ -118,12 +118,23 @@ describe('the first picture is built with the real settings', () => {
     const p = bootPrefs({store: null, media: () => { throw new Error('no matchMedia') }})
     expect(p).toEqual({settings: DEFAULT_SETTINGS, coarse: false, osReduced: false})
   })
-  it('the host reads them in its state initialisers, not only in an effect', () => {
+  it('the quality formula: a phone or a district is lite unless saved or asked; a spent GPU is always lite', () => {
+    const q = (o: Partial<Parameters<typeof pickQuality>[0]>) => pickQuality({gpuDown: false, saved: null, asked: undefined, coarse: false, district: false, ...o})
+    expect(q({})).toBe('high'); expect(q({coarse: true})).toBe('lite'); expect(q({district: true})).toBe('lite')
+    expect(q({coarse: true, saved: 'high'})).toBe('high'); expect(q({asked: 'high', district: true})).toBe('high')
+    expect(q({gpuDown: true, saved: 'high'})).toBe('lite')
+  })
+  it('the host renders the server defaults first (no hydration mismatch) and builds the picture once, after the real ones', () => {
     const s = src('components/clubs/life/hood/HoodHost.tsx')
-    expect(s).toMatch(/useState<HoodSettings>\(prefs0\.current\.settings\)/)
-    expect(s).toMatch(/useState\(prefs0\.current\.osReduced\)/)
-    expect(s).toMatch(/\[coarse, setCoarse\] = useState\(prefs0\.current\.coarse\)/)
-    expect(s).not.toMatch(/useState<HoodSettings>\(DEFAULT_SETTINGS\)/)
+    expect(s).toMatch(/useState<HoodSettings>\(DEFAULT_SETTINGS\)/)
+    expect(s).not.toMatch(/prefs0/)
+    expect(s).not.toMatch(/typeof window === 'undefined' \? null : \{store/)
+    // the start effect sets the settings, the quality and the motion in one batch, then opens the gate
+    expect(s).toMatch(/setQualityEff\(pickQuality\(\{gpuDown: false, saved: p\.settings\.quality/)
+    expect(s).toMatch(/setReducedStage\(reduced \|\| p\.settings\.reduced \|\| p\.osReduced\); setPrefsOn\(true\)/)
+    expect(s).toMatch(/if \(!canvas \|\| !prefsOn\) return/)
+    expect(s).toMatch(/qualityEff, reducedStage, people, probe, prefsOn\]\)/)
+    expect(s).toMatch(/const wantQuality: Quality = pickQuality\(/)
   })
 })
 
