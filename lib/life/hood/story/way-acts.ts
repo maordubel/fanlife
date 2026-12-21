@@ -16,6 +16,7 @@ import {CHALLENGES} from './challenge/table'
 import {actAfterSay} from './script'
 import {byOf, giverById} from './givers'
 import {actFits, actStage, placeOfAct, placeSet, type ActStage} from '../acts/stage'
+import {HTA_SCENE_ACTS, MD_SCENE_ACTS} from './matchday-day'
 
 export type WayAct = {act: ActId; /** the index in the way's steps after which it opens */ at: number; v?: string}
 
@@ -52,6 +53,9 @@ export const CHAPTER_ACTS: Readonly<Record<string, ActId | Readonly<Record<strin
   'hta-four-days': {crowd: 'find-my-people', 'the-steps': 'terrace-echo'},
   'hta-the-double': {'gate-7': 'dads-pace', 'gate-5': 'drum-tempo'},
   'move-out': 'pocket-check', 'move-up-square': 'drawer-pull', 'move-up-across': 'drawer-pull', 'move-down': 'coin-count',
+  // every match scene plays a game of the match itself (owner decision 21.12.2026, rule life-matchday-day A): the matchday
+  // chain plays its module's own activity, the two Hapoel stations that had none play the moment they are
+  ...MD_SCENE_ACTS, ...HTA_SCENE_ACTS,
 }
 /**
  * the street's own small missions whose moment IS a game (Wave 4, item 12): the ball found, or the one short at the pitch,

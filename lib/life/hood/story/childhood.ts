@@ -131,7 +131,8 @@ export const CHILDHOOD: Mission[] = ([
       a('radio', [talk('kiosk', 'story.s.no-ticket.radio')], [{bond: 'kiosk', n: 2}, {flag: 'story:night', v: 'radio'}]),
     ],
     complication: {choices: [{id: 'truth', effects: [{bond: 'dad', n: 2}]}, {id: 'cover', effects: [{bond: 'mate', n: 2}, {bond: 'dad', n: -1}]}]},
-    converge: talk('dad', 'story.s.no-ticket.home'),
+    // the night is lived at the ground, to the whistle (rule life-matchday-day C); Dad's word waits for the card after it (matchday-day.ts → DAY_AFTER)
+    converge: go('ground'),
     aftermath: [{keep: 'fence-thread'}, {flag: 'story:dad-knows'}],
   },
   /* 10 — the Box */

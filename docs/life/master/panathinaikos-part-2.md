@@ -1,5 +1,24 @@
 # LIFE — THE MASTER SCRIPT · Panathinaikos · part 2
 
+#### The morning after · a European night · age 33 · morning
+
+> **HOOK (paper):** *One night, a whole back page. Somewhere in it, a line that is yours.*
+> *The morning after. The back page is pegged up on the kiosk: “Panathinaikos 1–0 Lens”.*
+> **Vangelis:** What a night. Nobody on this street slept.
+
+- **Buy the paper and keep the back page** (needs 1 coins)
+  - You fold it so the score is on the outside.
+  - if he cannot: **Read it over somebody’s shoulder** — You read it twice over a stranger’s shoulder. He lets you. (You read the paper over a stranger’s shoulder.)
+  - what stays: “The back page is yours: “Panathinaikos 1–0 Lens”.” · -1 coins · keeps “The back page: “Panathinaikos 1–0 Lens”” in the Box
+
+- **Sing last night’s song down the street**
+  - The street joins in by the second line.
+  - what stays: “You sang it down the street. The street sang back.” · reputation +1
+
+- **Tell them where you were**
+  - You tell it from home: the street knew before you did.
+  - what stays: “You told it as it was.” · Vangelis +1 (bond)
+
 #### Where were you that night? · age 43 · memory
 
 > **HOOK (die-hard):** *Everybody remembers that night. Far fewer remember where they stood.*
@@ -16237,6 +16256,14 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.heist.was.radio`: “At the kiosk with the radio, the whole street leaning in.”
 - `story.heist.was.witness`: “Behind the counter. A customer came back from it and told you everything.”
 - `story.heist.word.ok`: “Tell Dad.”
+
+### `story.hold`
+
+- `story.hold.banner`: “Your end of the banner. Up with the whole end, on three.”
+- `story.hold.card`: “The card comes down the row. Up with the whole end, on three.”
+- `story.hold.confetti`: “A fistful of paper. Up with the whole end, on three.”
+- `story.hold.flag`: “The flag in both hands. Up with the whole end, on three.”
+- `story.hold.scarf`: “Scarf over your head. Up with the whole end, on three.”
 
 ### `story.idle`
 

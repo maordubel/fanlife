@@ -1,8 +1,8 @@
 /**
  * LIFE · the hood — the words of the big nights (`heist.ts`). English; film, not book: one line where three were written.
  * Authored fiction only: no club, no date, no score, no real person. The night itself is the archive's, printed as recorded.
- * The prep missions and the Monday talk share their words across nights; only the word in the street and the road are
- * the night's own.
+ * The prep missions and the Monday talk share their words across nights; the word in the street, why the lead comes first
+ * at the table, and the road are the night's own.
  */
 import {HEISTS, NEEDS, PREP_WAY_IDS, mondayId, prepId} from './heist'
 import {LIFE_MISSIONS} from './stages'
@@ -18,6 +18,16 @@ const NIGHT: Record<string, string> = {
   'story.heist.the-promise.word': '“Another final. You said, last time: the next one, we go together.”',
   'story.heist.the-new-gate.word': '“The new ground opens. Nobody knows the way in yet.”',
   'story.heist.nobody-went-home.word': '“If they do it on Saturday, nobody in this street sleeps.”',
+  // 2 · the kitchen table: why the one thing the night waits for comes first, night by night (rule life-matchday-day B)
+  'story.heist.the-way-in.first': 'First time in. Who walks you through the gate comes first.',
+  'story.heist.no-ticket.first': 'Not a ticket left in the street. The money first.',
+  'story.heist.first-away.first': 'The coach waits for nobody. Know who you’re going with first.',
+  'story.heist.too-dear.first': 'The ticket costs more than you’ve ever held. The money first.',
+  'story.heist.the-end.first': 'Derby week. The flag is ready before anything else.',
+  'story.heist.away-abroad.first': 'Abroad costs. The fare and the ticket first.',
+  'story.heist.the-promise.first': 'You promised: the next one, together. Who comes first.',
+  'story.heist.the-new-gate.first': 'A new ground. Take something of the old one in with you first.',
+  'story.heist.nobody-went-home.first': 'If they do it, something has to go up. Make it first.',
   // 3 · the road: one hitch, a person at its centre
   'story.s.heist.the-way-in.road': '“Wait, my shoe!” He’s fallen behind. You hold the line till he catches up.',
   'story.s.heist.no-ticket.road': '“You dropped this, love.” Your scarf, in her hand, at the corner.',

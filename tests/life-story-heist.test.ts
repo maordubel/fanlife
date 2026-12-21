@@ -83,17 +83,20 @@ describe('the big night is a heist', () => {
     for (const v of VERSIONS) for (const k of [`story.heist.was.${v}`, `story.heist.stub.${v}`, `story.heist.street.${v}`]) expect(WORDS[k], k).toBeTruthy()
     for (const h of HEISTS) {
       const s = sit(eve(h.night), h.night)
+      // (before anything is done the table reads short of everything; the night itself waits for its lead: rule life-matchday-day B)
       expect(versionOf(s, h.night), 'no money: the gate').toBe('gate')
       const paid = play(s, prepId(h.night, 'money'), 'coupon')
       expect(versionOf(paid, h.night), 'no ride: the radio').toBe('radio')
       const shift = play(s, prepId(h.night, 'money'), 'shift')
       expect(versionOf(play(shift, prepId(h.night, 'people')), h.night), 'on shift: the witness').toBe('witness')
-      // the night lands the version he prepared, and how he knew it
-      const night = fastForward(paid, h.night), o = nextMissions(night).find(x => x.mission.id === h.night)
+      // the night lands the version he prepared, and how he knew it (the lead done first, by the night's own fast-forward)
+      const ready = leadOf(h.night) === 'people' ? play(play(s, prepId(h.night, 'money'), 'coupon'), prepId(h.night, 'people')) : paid
+      const night = fastForward(ready, h.night), o = nextMissions(night).find(x => x.mission.id === h.night)
       if (!o) continue
       const after = resolve(accept(night, h.night, o.approaches[0]!.id)).state
-      expect(wasOf(after.flags, h.night)).toBe('radio')
-      expect(after.flags[`stand:goal:${h.night}`]).toBe('radio')
+      const want = leadOf(h.night) === 'people' ? 'inside' : 'radio'
+      expect(wasOf(after.flags, h.night), h.night).toBe(want)
+      if (after.flags[`stand:goal:${h.night}`] !== undefined) expect(after.flags[`stand:goal:${h.night}`]).toBe(VERSION_HOW[want])
     }
     // a life that never sat at the table lives the night as before
     expect(versionOf(at('the-way-in'), 'the-way-in')).toBeNull()
@@ -131,7 +134,9 @@ describe('the big night is a heist', () => {
     const s0 = sit(eve('the-way-in'), 'the-way-in')
     const v = tableView(s0, ahead(s0), nextMissions(s0))!
     // the lead first, then the two errands
-    expect(v.items.map(i => [i.need, i.lead])).toEqual([['thing', true], ['money', false], ['people', false]])
+    // the first time in, the night is who takes you (rule life-matchday-day B): who comes is the lead
+    expect(v.items.map(i => [i.need, i.lead])).toEqual([['people', true], ['money', false], ['thing', false]])
+    expect(v.why).toBe('story.heist.the-way-in.first'); expect(WORDS[v.why]).toBeTruthy()
     expect(v.items.map(i => i.state)).toEqual(['open', 'open', 'open']); expect(v.version).toBe('gate')
     expect(v.items[1]!.ways.map(w => w.effect)).toContain(`story:accept:${prepId('the-way-in', 'money')}:coupon`)
     const s1 = play(s0, prepId('the-way-in', 'money'), 'coupon'), v1 = tableView(s1, ahead(s1), nextMissions(s1))!
@@ -140,8 +145,8 @@ describe('the big night is a heist', () => {
     expect(t.nodes[t.start]!.line).toBe('story.heist.table.again')
     // the errands only at the table; the lead (the night's own step) is also Dad's own offer behind "something else"
     const effects = Object.values(t.nodes).flatMap(n => n.choices ?? []).map(c => String(c.effect))
-    expect(effects.some(e => e.includes(prepId('the-way-in', 'people')))).toBe(false)
-    expect(effects.some(e => e.startsWith(`story:accept:${prepId('the-way-in', 'thing')}:`))).toBe(true)
+    expect(effects.some(e => e.includes(prepId('the-way-in', 'thing')))).toBe(false)
+    expect(effects.some(e => e.startsWith(`story:accept:${prepId('the-way-in', 'people')}:`))).toBe(true)
     for (const k of ['story.heist.table.must', 'story.heist.table.extra', 'story.heist.table.again', 'story.heist.table.open', 'story.heist.table.title', 'story.heist.table.hud', 'story.heist.table.as-it-stands', 'story.heist.table.close', 'story.heist.table.doing']) expect(WORDS[k], k).toBeTruthy()
   })
 

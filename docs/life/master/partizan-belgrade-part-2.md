@@ -15420,6 +15420,14 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.heist.was.witness`: “Behind the counter. A customer came back from it and told you everything.”
 - `story.heist.word.ok`: “Tell Dad.”
 
+### `story.hold`
+
+- `story.hold.banner`: “Your end of the banner. Up with the whole end, on three.”
+- `story.hold.card`: “The card comes down the row. Up with the whole end, on three.”
+- `story.hold.confetti`: “A fistful of paper. Up with the whole end, on three.”
+- `story.hold.flag`: “The flag in both hands. Up with the whole end, on three.”
+- `story.hold.scarf`: “Scarf over your head. Up with the whole end, on three.”
+
 ### `story.idle`
 
 - `story.idle.dad`: “Have a wander. When it’s time I’ll call you. Don’t make me call twice.”

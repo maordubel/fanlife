@@ -1,0 +1,19 @@
+## life-matchday-day · A match is the whole day: something to hold up, a challenge, the match on the glass; each big night asks for its own story's thing (21.12.2026)
+
+Owner decision, 21.12.2026. Three lines for every match in LIFE; each has a reason, and the reason decides a case the line does not name.
+
+**A. Every match scene has three things.** Something he holds up (his scarf, a flag, confetti, a banner, the display's card), raised at the right beat; a challenge (a mini-game of the FAN LIFE set, or a mission step that can go wrong); and a visual moment tied to the match itself (the goal, the end going up, the floodlights, the night's own pictures). *Why:* a scene where he only watches is a card; the fandom is what he does with his hands, what he gets right or wrong, and what he sees happen in front of him.
+- The declarations live in `lib/life/hood/story/matchday-day.ts → MATCH_SCENES`: the matchday chain MD01–MD19, the nine big nights, the Hapoel stations. A new match scene is not done until it has its row.
+- The challenge is one the scene's ways really play (`way-acts.ts`: the chain plays its module's own activity; a way played with a skill keeps its skill). An act's missed ending is its fail state; nothing ends the life.
+- The thing goes up on a beat the game raises (`HOLD_RAISED`): the display's card on a match scene at any age (`display.ts → canLift`, `scene`), the song, the goal, full time (`rush-render/stage.ts → view.hood.raise`), and for the morning after, what he made of the night kept in the Box. Its words are `story.hold.<prop>`.
+- The visual is one the renderer already draws (`VISUAL_DRAWN`). A moment it does not draw (a tifo sheet over the end, a scoreboard) is not declared until it is drawn.
+
+**B. Each big night's required prep follows that night's story.** The night waits for one prep, its lead (`heist.ts → HEISTS[].lead`): the money where the story is getting a ticket, who comes where it is who you go with, the thing where it is what you bring. The kitchen table says why this one comes first, in the night's own line (`story.heist.<night>.first`). *Why:* one fixed prep on every night is a chore; the week before a night should be that night's own week.
+- Money required means he will not be at the gate that night; who comes required means he will not be by the radio. Accepted per night, never per life: every version is still lived on at least one night of every club's life (`VERSION_NIGHTS`, held by `tests/life-matchday-day.test.ts`).
+
+**C. The game is built around the day of the match.** Getting there, the gate, finding his place, the stand, full time and the way out, and going back in time through the match to the archive's record of it (`DAY_PHASES`). A match night is lived as that whole day, never skipped and never reduced to a card. *Why:* the match day is the product; the result is only the end of a day he lived.
+- A big night ends at the ground and is held at the barrier to the whistle (`job.ts → endsInside`); where the night is far from home (an away pen, a cup final) its film is the stand. The morning after brings the paper with the archive's row, through the Fitter's night only (rules life-true-story-package, life-story-watch): a night the archive does not hold is a personal chapter, with no date and no score.
+- The matchday chain's first day runs the-way-in → turnstile → the green → kick-off → the goal → the whistle → the way out → the morning, which goes back to that first night's paper (`MD_CHAIN`, `BACK_IN_TIME`).
+- A canonical choice that keeps him from the ground is changed only by the owner. Open: "the club, or the promise" (`CANON_AWAY`).
+
+Unchanged: every user-facing string in a words module with Hebrew and Greek; no digit or year in story words; no yellow on Hapoel's surfaces; dates and scores only through the Fitter.

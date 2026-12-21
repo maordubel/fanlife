@@ -18089,5 +18089,19 @@
 "hood.route.turnback.family": "לא מכאן. היציע שלו מסביב, מול קו האמצע.",
 "hood.route.turnback.family.n": "לא בשער הזה. שער {gate}, מסביב, מול קו האמצע.",
 "hood.route.turnback.ultras": "לא הערב. החבר'ה בקצה, מאחורי השער.",
-"hood.route.turnback.ultras.n": "לא הערב. החבר'ה בשער {gate}, מאחורי השער."
+"hood.route.turnback.ultras.n": "לא הערב. החבר'ה בשער {gate}, מאחורי השער.",
+"story.heist.the-way-in.first": "פעם ראשונה פנימה. קודם כול: מי מעביר אותך בשער.",
+"story.heist.no-ticket.first": "אין כרטיס אחד ברחוב. קודם הכסף.",
+"story.heist.first-away.first": "ההסעה לא מחכה לאף אחד. קודם תדע עם מי אתה נוסע.",
+"story.heist.too-dear.first": "הכרטיס עולה יותר ממה שהחזקת אי פעם. קודם הכסף.",
+"story.heist.the-end.first": "שבוע דרבי. הדגל מוכן לפני כל דבר אחר.",
+"story.heist.away-abroad.first": "חוץ לארץ עולה כסף. קודם הנסיעה והכרטיס.",
+"story.heist.the-promise.first": "הבטחת: בפעם הבאה, ביחד. קודם מי בא איתך.",
+"story.heist.the-new-gate.first": "מגרש חדש. קודם קח איתך משהו מהישן.",
+"story.heist.nobody-went-home.first": "אם זה קורה, משהו צריך לעלות למעלה. קודם תכין אותו.",
+"story.hold.scarf": "הצעיף מעל הראש. למעלה עם כל היציע, על שלוש.",
+"story.hold.flag": "הדגל בשתי הידיים. למעלה עם כל היציע, על שלוש.",
+"story.hold.confetti": "אגרוף של פתקים. למעלה עם כל היציע, על שלוש.",
+"story.hold.banner": "הקצה שלך של השלט. למעלה עם כל היציע, על שלוש.",
+"story.hold.card": "הקרטון עובר לאורך השורה. למעלה עם כל היציע, על שלוש."
 }

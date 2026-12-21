@@ -1,5 +1,28 @@
 # LIFE — THE MASTER SCRIPT · Zrinjski Mostar · part 2
 
+#### `a6-half` · age 6–8 (2000)
+
+*At Home · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *“...in the minute...” and crackle. “...down the left, and...” and crackle. The commentary gets swallowed and comes back in the middle of a different word.*
+  > *You build the game out of halves, like a jigsaw missing the sky pieces.*
+  - On opening: the life remembers `wk:a6:half`
+
+#### `a6-torch` · age 6–8 (2000)
+
+*Reached only from another conversation (its `goto`) · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: continues the scene before it, same place, same light; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *Two batteries out of Dad's torch, prised out with a fingernail. You put them in the wrong way round, then the right way.*
+  > *Crackle. And then — the voice. Faint, far away, through the rain. But coming back.*
+  - **Press it to your ear. Till the final whistle.** `listen-on` → the life remembers `wk:a6:revived` · Dad remembers: took the torch batteries · the life remembers `wk:a6:listen-on`
+  - **Hear that it's alive — and turn it off.** `enough` → the life remembers `wk:a6:revived` · Dad remembers: took the torch batteries · the life remembers `wk:a6:gave-up`
+
 #### Marko · `a7-plan` · age 6–8 (2000)
 
 *With Marko · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
@@ -13598,6 +13621,14 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.heist.was.radio`: “At the kiosk with the radio, the whole street leaning in.”
 - `story.heist.was.witness`: “Behind the counter. A customer came back from it and told you everything.”
 - `story.heist.word.ok`: “Tell Dad.”
+
+### `story.hold`
+
+- `story.hold.banner`: “Your end of the banner. Up with the whole end, on three.”
+- `story.hold.card`: “The card comes down the row. Up with the whole end, on three.”
+- `story.hold.confetti`: “A fistful of paper. Up with the whole end, on three.”
+- `story.hold.flag`: “The flag in both hands. Up with the whole end, on three.”
+- `story.hold.scarf`: “Scarf over your head. Up with the whole end, on three.”
 
 ### `story.idle`
 
