@@ -602,6 +602,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     if (pilotCity) wideCity = dressWideCity({group: districtDress.group, district: level.hood.city.district, lite, banned: h => bannedColour(h, skin), prepare: o => compileSafe(o, cam, scene)})
     // the town's facade pictures (look/district.ts dressPictures) are laid on the walls when their files arrive
     if (pilotCity) { const g = districtDress.group; arrivals.track('facades', () => g.children.some(c => c.name.startsWith('district-facade-'))) }
+    // the Blender cars, buses, lamps, kiosks and shelters (look/kitDress.ts) go on behind the card, never in front of him
+    if (pilotCity) arrivals.track('kit', Promise.all([loadKit('vehicles', lite), loadKit('props', lite)]))
     addGround(level.goal.z - 51, pilotCity && level.hood.stand ? level.hood.stand.wallZ : level.goal.z - 7)
   } else if (level.place === 'street') {
     addRoad(level.half, level.walk)
