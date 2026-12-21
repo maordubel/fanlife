@@ -25,7 +25,7 @@
 - **Acts referenced but not registered:** 0
 - **Duplicate / overlapping beats:** 1
 - **Characters with no single clear want:** 0
-- **Who asks:** 49 people ask for 473 missions; the top four ask 170 (36%)
+- **Who asks:** 49 people ask for 473 missions; the top four ask 171 (36%)
 - **Parked by the owner** (written, no track yet, not a hole): dinamo-zagreb (local-din); union-berlin (local-uni)
 
 **How to read a row:** order · id · kind · age (year) · place · giver · source (file; screenplay / registry ids) · the question (the offer, word for word; NEEDS-QUESTION when none) · the verb (ways: `[act]` the mini-game, `(challenge)`, *gated* a way that needs something) · the reaction (aftermath, what is kept, flags) · next (what it opens) · callbacks (later nodes and engine files that read it back) · status (walked: a seeded life reached it).

@@ -14,6 +14,8 @@ import {rushView} from '@/lib/clubs/life/rush'
 import {storyNights} from '@/lib/life/hood/story/night'
 import {missionById} from '@/lib/life/hood/story/director'
 import {TRACK_WORDS} from '@/lib/life/hood/story/track-words'
+import {GIVEN_BY} from '@/lib/life/hood/story/givers-map'
+import {byOf} from '@/lib/life/hood/story/givers'
 import {STORY_WORDS} from '@/lib/life/hood/story/words'
 import he from '@/lib/life/hood/i18n/he.json'
 import el from '@/lib/life/hood/i18n/el.json'
@@ -33,10 +35,13 @@ const NUM: Record<'en' | 'he' | 'el', ReadonlySet<string>> = {
 }
 const WHOSE: Record<'en' | 'he' | 'el', ReadonlySet<string>> = {en: new Set(['us', 'them']), he: new Set(['לנו', 'להם']), el: new Set(['εμείς', 'αυτοί', 'μας', 'τους'])}
 const JOIN: Record<'en' | 'he' | 'el', ReadonlySet<string>> = {en: new Set(['to', 'against', 'and']), he: new Set(['נגד', 'מול']), el: new Set(['προς', 'κατά', 'με'])}
+const OF: Record<'en' | 'he' | 'el', ReadonlySet<string>> = {en: new Set(['of']), he: new Set(['מ', 'מהם', 'מאיתנו']), el: new Set(['από'])}
 export function scoreInWords(line: string, lang: 'en' | 'he' | 'el'): boolean {
   const w = (line.toLowerCase().match(/\p{L}+/gu) ?? []), n = NUM[lang], who = WHOSE[lang]
   const join = JOIN[lang], at = (i: number) => w[i] ?? ''
-  return w.some((x, i) => n.has(x) && (n.has(at(i + 1)) || (join.has(at(i + 1)) && n.has(at(i + 2))) || who.has(at(i + 1)) || who.has(at(i + 2))))
+  // "one of us" / "one of them" is who, not a score
+  const of = (i: number) => OF[lang].has(at(i))
+  return w.some((x, i) => n.has(x) && (n.has(at(i + 1)) || (join.has(at(i + 1)) && n.has(at(i + 2))) || who.has(at(i + 1)) || (who.has(at(i + 2)) && !of(i + 1))))
 }
 
 describe('Panathinaikos: born in 1978, written once', () => {
@@ -61,6 +66,13 @@ describe('Panathinaikos: every station is 1978 + his age, and nothing lived come
       const n = TRACK_RECORDS[id]?.night
       if (n) { expect(Number(n.on.slice(0, 4)), id).toBe(s.year); expect(n.on >= `${BORN}-01-01`, id).toBe(true) }
     }
+  })
+
+  it('Dad asks for his own seat: the station is his, not the street’s (givers OWN_MOUTH: "my card", "sit where I sit")', () => {
+    const m = missionById('pao-dads-seat')!
+    expect(m.giver).toBe('dad')
+    expect(GIVEN_BY['pao-dads-seat']).toBeUndefined()
+    expect(byOf(m)).toBe('dad')
   })
 
   it('the stations run in order, and his own life is not empty from seven to thirty-eight (three or four between 1984 and 2000)', () => {
@@ -93,6 +105,7 @@ describe('Panathinaikos: every station is 1978 + his age, and nothing lived come
     expect(scoreInWords('“ארבע להם, אחד לנו. תרשום.”', 'he')).toBe(true)
     expect(scoreInWords('«Τέσσερα αυτοί, ένα εμείς. Γράψ\' το.»', 'el')).toBe(true)
     expect(scoreInWords('They won three to one.', 'en')).toBe(true)
+    expect(scoreInWords('You are one of us now, one of them too.', 'en')).toBe(false)
     expect(scoreInWords('A man two rows down held up three fingers until you saw.', 'en')).toBe(false)
     expect(scoreInWords('τα είπε δύο φορές, μία για τον καθένα σας.', 'el')).toBe(false)
     const HE = he as Record<string, string>, EL = el as Record<string, string>
