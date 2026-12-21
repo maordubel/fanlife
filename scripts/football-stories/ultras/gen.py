@@ -1,10 +1,10 @@
 """ULTRAS series film generator: beat cues + scene specs -> one HyperFrames composition (index.html)."""
 import json, html, sys, shutil
-sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
+sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.realpath(__file__)))
 from devices import s_pitch, TEAR, bug_html
 from devices2 import DEVICES
 from transitions import TRANS, pick_trans, CHAPTERS
-sys.path.insert(0, __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', 'directors_room'))
+sys.path.insert(0, __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.realpath(__file__)), '..', 'directors_room'))
 import looks as LOOKS
 from pathlib import Path
 
@@ -93,7 +93,9 @@ def build(cues_path, specs, out_dir, vo_wav, music_mp3, meta):
     doc = TEMPLATE.replace(':root{--paper:#F4ECD8;--ink:#141414;--red:#C8102E;', meta.get('root', ':root{--paper:#F4ECD8;--ink:#141414;--red:#C8102E;')).replace('%TOTAL%', str(total)).replace('%CLIPS%', '\n'.join(clips)).replace('%CHROME%', chrome) \
         .replace('%CAPS%', '\n'.join(caps)).replace('%TL%', '\n'.join(tl)).replace('%VODUR%', str(round(cues[-1]['end'], 2)))
     if meta.get('gold'): doc = doc.replace('--gold:#E8B300', '--gold:' + meta['gold'])
-    doc = doc.replace('</style>', LOOKS.css(look) + ('' if lk['grade'] == 'bw' else '.bw{filter:none}') + '</style>', 1)
+    acc = meta.get('accent', '#C8102E').lstrip('#'); r_, g_, b_ = (int(acc[i:i+2], 16) for i in (0, 2, 4))
+    on_acc = '#111111' if (0.299 * r_ + 0.587 * g_ + 0.114 * b_) > 150 else '#ffffff'
+    doc = doc.replace('</style>', f':root{{--on-accent:{on_acc}}}' + LOOKS.css(look) + (f'.cap span.k{{color:{on_acc}}}' if lk['cap'].startswith('background:var(--red)') else '') + ('.paper .kick,.stamp,.ovb [style*="color:var(--red)"]{color:var(--ink)!important}' if on_acc == '#111111' else '') + ('' if lk['grade'] == 'bw' else '.bw{filter:none}') + '</style>', 1)
     if lk['grade'] != 'bw':
         grade_assets(out, specs, lk['grade'], meta.get('accent', '#C8102E'))
     (out / 'index.html').write_text(doc)
@@ -286,7 +288,14 @@ def o_sub(ov):
 <div style="font-family:Courier;font-size:28px;color:var(--paper)">{E(ov.get('text','New episode every night · 21:00 Athens'))}</div></div>'''
 
 
-OVERLAY = {'link': o_link, 'sub': o_sub}
+def o_share(ov):
+    return f'''<div class="ovb" style="position:absolute;left:90px;bottom:200px;width:760px;background:var(--red);border:5px solid var(--ink);box-shadow:10px 10px 0 var(--ink);padding:20px 26px;box-sizing:border-box">
+<div style="font-family:Courier;font-size:24px;letter-spacing:4px;color:var(--on-accent)">SHARE · {E(ov['kicker'])}</div>
+<div class="stencil" style="font-size:58px;color:var(--on-accent);margin-top:6px">{E(ov['title'])}</div>
+<div style="font-family:Courier;font-size:24px;color:var(--on-accent);margin-top:8px">{E(ov['text'])}</div></div>'''
+
+
+OVERLAY = {'link': o_link, 'sub': o_sub, 'share': o_share}
 
 TEMPLATE = '''<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:Anton;src:url(assets/fonts/anton-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2190-21FF}
