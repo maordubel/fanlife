@@ -153,6 +153,18 @@ export function wayActNow(m: Pick<Mission, 'id' | 'approaches' | 'giver' | 'plac
   return w && w.at === doneIx ? w : null
 }
 
+/**
+ * The game a step's line opens when the talk it is said in ends: the line's own act, else the way's game when that line
+ * is the step it belongs to. The same when the line is said as he says yes (`run.ts → acceptJob`: a way whose first step
+ * is a word with the giver beside him), so a way that starts with a word still opens its game (audit 21.12.2026).
+ */
+export function wordAct(m: Pick<Mission, 'id' | 'approaches' | 'giver' | 'place'> | null, approachId: string | undefined, say: string | null | undefined): ActId | null {
+  const own = actAfterSay(say)
+  if (own || !say || !m || !approachId) return own
+  const ix = m.approaches.find(x => x.id === approachId)?.steps.findIndex(st => st.do === 'talk' && st.say === say) ?? -1
+  return ix >= 0 ? wayActNow(m, approachId, ix)?.act ?? null : null
+}
+
 /** the variant the way's game plays in (a card act opened by a chapter of the written life) */
 export function wayActVariant(m: Pick<Mission, 'id' | 'approaches' | 'giver' | 'place'> | null, approachId: string | undefined, act: ActId): string | undefined {
   if (!m || !approachId) return undefined

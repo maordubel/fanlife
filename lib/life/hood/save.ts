@@ -6,6 +6,7 @@
 import {doorReturn, nearestOpen, openGround} from '../rush/sim'
 import type {HoodRun, JobState} from './run'
 import type {PlaceId} from './types'
+import {VENUES, type VenueId} from './places/venue'
 import {newLife} from './story/director'
 import {ROUTES, STAGES, type StoryState} from './story/types'
 import {readBinds} from './keymap'
@@ -24,7 +25,10 @@ export const DEFAULT_SETTINGS: HoodSettings = {sound: true, invert: false, quali
 export const MUSIC_STEPS = {off: 0, low: 0.45, full: 0.8} as const
 export const saveKey = (clubId: string): string => `fanlife.life.hood.v1.${clubId}`
 export const settingsKey = 'fanlife.life.hood.settings.v1'
-const PLACES: readonly string[] = ['home', 'kiosk', 'corner', 'school', 'pitch', 'ground', 'hall', 'club-store', 'fanlife-store', 'cafe', 'workshop', 'ticket', 'office', 'media', 'station', 'adult_home', 'business', 'training', 'park', 'flat_cheap', 'flat_average', 'flat_luxury']
+/** the street's own places, each once (a place added to PlaceId and not here fails to compile); the neighbourhood's come from VENUES */
+const STREET_PLACES: Record<Exclude<PlaceId, VenueId>, true> = {home: true, kiosk: true, corner: true, school: true, pitch: true, ground: true, hall: true, 'club-store': true, 'fanlife-store': true}
+/** every place a saved waypoint may name (derived, never a hand copy: audit 21.12.2026) */
+export const SAVE_PLACES: readonly string[] = [...Object.keys(STREET_PLACES), ...VENUES]
 
 /** the browser's storage, or null where it is missing or refuses */
 export function browserStore(): Store | null {
@@ -63,7 +67,7 @@ export function parseSave(raw: string | null): HoodSave | null {
     return {
       v: 1, name: typeof o.name === 'string' ? o.name.slice(0, 14) : '', job: o.job, step: Math.max(0, Math.floor(num(o.step, 0))),
       got: Array.isArray(o.got) ? o.got.map(Boolean).slice(0, 1024) : [], x: num(o.x, 0), z: num(o.z, 0), t: Math.max(0, num(o.t, 0)),
-      waypoint: typeof o.waypoint === 'string' && PLACES.includes(o.waypoint) ? o.waypoint as PlaceId : null, wear: o.wear !== false,
+      waypoint: typeof o.waypoint === 'string' && SAVE_PLACES.includes(o.waypoint) ? o.waypoint as PlaceId : null, wear: o.wear !== false,
       ...(o.story !== undefined ? (() => { const st = parseStory(o.story); return st ? {story: st} : {} })() : {}),
       ...(typeof o.clock === 'number' && Number.isFinite(o.clock) ? {clock: ((o.clock % 1440) + 1440) % 1440} : {}),
       ...(Array.isArray(o.kits) ? {kits: [...new Set(strs(o.kits, 200).filter(x => x.length <= 120))]} : {}),

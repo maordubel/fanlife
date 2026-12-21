@@ -281,6 +281,7 @@
 .lgKeys p { padding: 6px 14px; border-radius: 999px; font-size: .75rem; letter-spacing: .04em; color: var(--lg-cream-dim); }
 
 .lgErr { position: absolute; inset: 0; display: grid; place-items: center; padding: 18px; background: color-mix(in srgb, var(--lg-navy) 92%, transparent); z-index: 12; }
+.lgErrActions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-block-start: 14px; }
 
 /* a phone 320 wide */
 @media (max-width: 359px) {
