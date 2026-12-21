@@ -1,0 +1,87 @@
+{
+  "note": "רשומות שהוכרעו לפי כלל ולא לפי מקור כתוב: עדות ראייה לשנים 1998–2013 (כלל archive-owner-witness, ודאות 3, מעל מקור יחיד ובגובה הדרג המוצלב), וידע אישי מחוץ לטווח הזה (כלל 18, ודאות 2, מקור רגיל). כל רשומה מצביעה על משחק במאסטר (matchId) ומוסיפה לו שדות; מה שהמקור הכתוב כבר אמר נשאר במקורותיו, ומה שהעדות חולקת עליו נשמר כקריאה האחרת. החותמת היא הכלל, אף פעם לא אדם (כלל archive-single-source, publicNote). נקרא על ידי scripts/archive/build-match-master.ts.",
+  "confidence": 2,
+  "source": {
+    "title": "ידע אישי — צוות The Worker, 21.12.2026 (כלל 18)",
+    "url": "https://github.com/maordubel/fanlife/blob/main/docs/rules/018.md"
+  },
+  "rules": {
+    "archive-owner-witness": {
+      "tier": "witness",
+      "confidence": 3,
+      "sourceTitle": "כלל archive-owner-witness — עדות שמכריעה רשומה בספק, הפועל תל אביב 1998–2013 (21.12.2026)",
+      "sourceUrl": "https://github.com/maordubel/fanlife/blob/main/docs/rules/archive-owner-witness.md",
+      "from": "1998-01-01",
+      "to": "2013-12-31"
+    },
+    "018": {
+      "tier": "owner",
+      "confidence": 2,
+      "sourceTitle": "ידע אישי — צוות The Worker, 21.12.2026 (כלל 18)",
+      "sourceUrl": "https://github.com/maordubel/fanlife/blob/main/docs/rules/018.md"
+    }
+  },
+  "records": [
+    {
+      "matchId": "m_1497e5549422",
+      "playedOn": "1999-05-19",
+      "rule": "archive-owner-witness",
+      "recordedOn": "2026-12-21",
+      "minutesSource": {
+        "title": "ויקיפועל — עונת 1998/99 (כדורגל) גביע המדינה גמר (19.5.1999; סביליה 6׳, תקוה 13׳; 40,000)",
+        "url": "https://wiki.red-fans.com/index.php/%D7%A2%D7%95%D7%A0%D7%AA_1998/99_(%D7%9B%D7%93%D7%95%D7%A8%D7%92%D7%9C)_%D7%92%D7%91%D7%99%D7%A2_%D7%94%D7%9E%D7%93%D7%99%D7%A0%D7%94_%D7%92%D7%9E%D7%A8"
+      },
+      "scorers": [
+        { "scorerNameHe": "שלום תקוה", "playerSlug": "שלום-תקוה", "minute": 13 }
+      ],
+      "opponentScorers": [
+        { "scorerNameHe": "ניר סביליה", "playerSlug": null, "minute": 6, "clubSlug": "בית\"ר-ירושלים" }
+      ],
+      "shootout": {
+        "ours": 3,
+        "theirs": 1,
+        "kicks": [
+          { "order": 1, "clubSlug": "בית\"ר-ירושלים", "takerNameHe": "שאנדור", "takerSlug": null, "outcome": "saved", "keeperNameHe": "שביט אלימלך", "keeperSlug": "שביט-אלימלך" },
+          { "order": 2, "clubSlug": "הפועל-תל-אביב", "takerNameHe": "עידן טל", "takerSlug": "עידן-טל", "outcome": "scored" },
+          { "order": 3, "clubSlug": "בית\"ר-ירושלים", "takerNameHe": "אסי דומב", "takerSlug": "אסי-דומב", "outcome": "woodwork" },
+          { "order": 4, "clubSlug": "הפועל-תל-אביב", "takerNameHe": "סבסטיאן סימרוטיץ'", "takerSlug": "סבסטיאן-סימרוטיץ", "outcome": "scored" },
+          { "order": 5, "clubSlug": "בית\"ר-ירושלים", "takerNameHe": "שאלוי", "takerSlug": null, "outcome": "scored" },
+          { "order": 6, "clubSlug": "הפועל-תל-אביב", "takerNameHe": "סלים טועמה", "takerSlug": "סלים-טועמה", "outcome": "missed" },
+          { "order": 7, "clubSlug": "בית\"ר-ירושלים", "takerNameHe": "ניר סביליה", "takerSlug": null, "outcome": "saved", "keeperNameHe": "שביט אלימלך", "keeperSlug": "שביט-אלימלך" },
+          { "order": 8, "clubSlug": "הפועל-תל-אביב", "takerNameHe": "שמעון גרשון", "takerSlug": "שמעון-גרשון", "outcome": "scored", "decisive": true }
+        ]
+      },
+      "noteHe": "1:1 אחרי הארכה; סביליה (בית\"ר) 6׳, תקוה (הפועל) 13׳ — הדקות והשמות מכותרת ויקיפועל (minutesSource), שמונה את שני השערים בלי צד; הכלל הכריע רק מי כבש לאיזה צד. המגרש אינו חלק מהעדות ונשאר כפי שוויקיפועל רושמת. הפועל זכתה בגביע 3:1 בפנדלים, ובעיטת ההכרעה של גרשון. סדר הבעיטות כפי שנמסר; הצד של כל בועט לפי הסדר המתחלף ולפי נתוני הסגל (לדומב אין תקופה בהפועל בעונת 1998/99). שאנדור ושאלוי אינם בארכיון השחקנים ונשמרו כלשון העדות."
+    },
+    {
+      "matchId": "m_84f165f681f3",
+      "playedOn": "2000-05-17",
+      "rule": "archive-owner-witness",
+      "recordedOn": "2026-12-21",
+      "venueSlug": "אצטדיון-רמת-גן",
+      "noteHe": "הגמר נערך באצטדיון רמת גן — מאשר את המקור הכתוב."
+    },
+    {
+      "matchId": "m_e550af63bd72",
+      "playedOn": "2000-05-13",
+      "rule": "archive-owner-witness",
+      "recordedOn": "2026-12-21",
+      "venueSlug": "שכונת-התקווה",
+      "matchday": [
+        { "kind": "pitch-invasion", "clubSlug": "הפועל-תל-אביב", "beforeFinalWhistle": true, "noteHe": "אוהדי הפועל פרצו לדשא עוד לפני שריקת הסיום." },
+        { "kind": "pitch-invasion", "clubSlug": "בני-יהודה", "beforeFinalWhistle": null, "noteHe": "אוהדי בני יהודה, עדיין בסכנת ירידה, פרצו לדשא כדי שהאורחים לא יחגגו במגרש שלהם." },
+        { "kind": "crowd-violence", "clubSlug": null, "beforeFinalWhistle": null, "noteHe": "אלימות קשה על הדשא בין שני מחנות האוהדים." }
+      ],
+      "sensitive": true,
+      "noteHe": "המשחק נערך בשכונת התקווה, המגרש של בני יהודה — מאשר את המקור הכתוב. אירועי היום נרשמים כאירוע יום משחק רגיש: עובדה בארכיון, לא תוכן לשחק בו בלי אישור נפרד."
+    },
+    {
+      "matchId": "m_f44834ccc3d6",
+      "playedOn": "1985-12-21",
+      "rule": "018",
+      "recordedOn": "2026-12-21",
+      "venueSlug": "אצטדיון-רמת-גן",
+      "noteHe": "בשורת ויקיפועל אין מגרש; המשחק נערך באצטדיון רמת גן. מחוץ לטווח 1998–2013 — מקור רגיל, ודאות 2."
+    }
+  ]
+}

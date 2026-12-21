@@ -6,6 +6,7 @@
  * exists, the words carry no date, score or club, and a mission becomes the hood's own job shape.
  */
 import {isCore} from '@/lib/life/hood/story/order'
+import {leadOf, prepId} from '@/lib/life/hood/story/heist'
 import {describe, expect, it} from 'vitest'
 import {CORE_CLUB_IDS} from '@/lib/clubs/resolver'
 import {rng, type Level} from '@/lib/life/rush/level'
@@ -130,6 +131,11 @@ describe('a life', () => {
       expect(++guard).toBeLessThan(8)
     }
     expect(s.day).toBe(MATCHDAY)
+    // a big night waits for its one prep (heist.ts → LEAD), offered first where the night will stand; then the night
+    const lead = prepId('the-way-in', leadOf('the-way-in'))
+    expect(nextMissions(s).filter(o => o.why === 'main')).toEqual([])
+    expect(nextMissions(s)[0]!.mission.id).toBe(lead)
+    s = resolve(accept(s, lead, nextMissions(s)[0]!.approaches[0]!.id)).state
     expect(nextMissions(s).filter(o => o.why === 'main').map(o => o.mission.id)).toEqual(['the-way-in'])
   })
 
@@ -138,6 +144,8 @@ describe('a life', () => {
       let s = opened()
       for (const [id, a] of [['first-noise', 'scarf-first'], ['six-short', 'bottles']] as const) s = liveCore(resolve(accept(s, id, a)).state)
       while (waits(s) > 0) s = endDay(s).state
+      const lead = prepId('the-way-in', leadOf('the-way-in'))
+      s = resolve(accept(s, lead, nextMissions(s).find(o => o.mission.id === lead)!.approaches[0]!.id)).state
       s = resolve(accept(s, 'the-way-in', 'with-dad')).state
       expect(nextMissions(s).filter(o => o.why === 'main').map(o => o.mission.id).sort()).toEqual(['monday-colours', 'the-window'])
       return resolve(accept(s, pick, how)).state

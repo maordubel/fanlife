@@ -12408,7 +12408,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.canon.cb.his-hand`: “Four days ago he held on past the whistle. He hasn’t really let go.”
 - `story.canon.cb.note`: “Efi still has your signed note. Folded in four, in her coat.”
 - `story.canon.cb.ofir`: “Ofir still asks what your face looked like that night.”
-- `story.canon.cb.radio`: “Last final, a small radio far away. This one you’ll see.”
+- `story.canon.cb.radio`: “Last final, a small radio far away, and the cup still came home. This one you’ll see.”
 - `story.canon.cb.second-half`: “Last cup you came in at the second half. Not this time.”
 - `story.canon.cb.steps`: “Four days ago you waved from the steps. He saw.”
 - `story.canon.cb.walked-ahead`: “Last final you walked in ahead of him. He remembers.”
@@ -12642,12 +12642,14 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.heist.stub.radio`: “By the radio”
 - `story.heist.stub.witness`: “On shift”
 - `story.heist.table`: “The kitchen table. Dad pushes the paper over. Three questions.”
-- `story.heist.table.again`: “Saturday. Three things.”
+- `story.heist.table.again`: “Saturday. One thing first.”
 - `story.heist.table.as-it-stands`: “As it stands:”
 - `story.heist.table.close`: “Up from the table”
 - `story.heist.table.doing`: “On it”
 - `story.heist.table.done`: “Done”
+- `story.heist.table.extra`: “If there’s time”
 - `story.heist.table.hud`: “The table”
+- `story.heist.table.must`: “First this”
 - `story.heist.table.open`: “Sit at the table”
 - `story.heist.table.title`: “The kitchen table”
 - `story.heist.title.money`: “The ticket money”
