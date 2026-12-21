@@ -8,6 +8,7 @@
  */
 import {detail} from './human/finish'
 import {gaitPose} from '@/lib/life/motion/gait'
+import {standInStrut, type StandInStrut} from './human/heroGait'
 import * as THREE from 'three'
 import type {IdleKind} from '../hood/streetWear'
 
@@ -450,6 +451,8 @@ function curl(hand: THREE.Object3D | undefined, grip: number, index: number, thu
  * when he stands, breathes, blinks, glances; his face holds a feeling and his arms say something, eased in and out.
  * `dt = 0` is a still (the crowd's shared template): nothing is remembered and nothing eases.
  */
+/** the player's stand-in carriage, filled each frame (heroGait.ts standInStrut) */
+const STRUT_SCRATCH: StandInStrut = {swing: 1, roll: 1, chest: 0, chin: 0, counter: 0, armOut: 0, cock: 0}
 export function pose(fig: THREE.Object3D, st: Pose, t: number, dt: number): void {
   // a skinned person (human/human.ts) is posed by his own backend; the code-built figure below is the fallback
   const hp = (fig.userData as {pose?: (f: THREE.Object3D, st: Pose, t: number, dt: number, classic: typeof pose) => void}).pose
@@ -475,24 +478,27 @@ export function pose(fig: THREE.Object3D, st: Pose, t: number, dt: number): void
   const wsh = Math.sin(t * (0.42 + kid * 0.4) + S.seed) * idle * (st.sit || st.ride ? 0 : 1), wR = Math.max(0, wsh), wL = Math.max(0, -wsh)
   const stp = Math.sin(t * 9 + S.seed), step = idle * clamp(Math.abs(yr) - 0.5, 0, 1.2) * (st.sit ? 0 : 1)
   const run = clamp((sp / sc - 2.6) / 3.2, 0, 1), amp = clamp(sp / 1.1, 0, 1), g = gaitPose(ph / (Math.PI * 2), run), late = gaitPose(ph / (Math.PI * 2) - 0.07, run)
+  // the player walks his own walk (heroGait.ts): wider arms, more roll in the hips, the chest out, the chin up, a cocked hip standing
+  const hs = (u as {hero?: boolean}).hero ? standInStrut(STRUT_SCRATCH, ph / (Math.PI * 2), moving * (1 - run), idle, t, S.seed, !!(u as {reduced?: boolean}).reduced) : null
   J.hipL!.rotation.x = g.hipL * amp - crouch * 0.5 - wL * 0.07 - Math.max(0, stp) * step * 0.24 - bend * 0.4
   J.hipR!.rotation.x = g.hipR * amp - crouch * 0.5 - wR * 0.07 - Math.max(0, -stp) * step * 0.24 - bend * 0.4
   J.kneeL!.rotation.x = g.kneeL * amp + crouch * 0.9 + wL * 0.17 + Math.max(0, stp) * step * 0.45 + bend * 0.42
   J.kneeR!.rotation.x = g.kneeR * amp + crouch * 0.9 + wR * 0.17 + Math.max(0, -stp) * step * 0.45 + bend * 0.42
   // the foot meets the ground flat: the ankle takes back what the hip, the knee and the lean gave
   J.ankleL!.rotation.x = -(J.hipL!.rotation.x + J.kneeL!.rotation.x) * (0.35 + idle * 0.65); J.ankleR!.rotation.x = -(J.hipR!.rotation.x + J.kneeR!.rotation.x) * (0.35 + idle * 0.65)
-  const roll = g.pelvisRoll * amp + wsh * 0.05 - clamp(yr * 0.03, -0.08, 0.08) * moving
+  const roll = g.pelvisRoll * amp * (hs ? hs.roll : 1) + wsh * 0.05 + (hs ? hs.cock : 0) - clamp(yr * 0.03, -0.08, 0.08) * moving
   J.hipL!.rotation.z = J.hipR!.rotation.z = -roll * idle
   J.pelvis!.position.x = wsh * 0.028
   J.pelvis!.position.y = 0.9 + g.bob * 0.9 * amp * (1 + kid * 0.7) - run * 0.03 + breath * 0.002 - crouch * 0.16 - bend * 0.075 - (wL + wR) * 0.006 + kid * idle * Math.max(0, Math.sin(t * 1.3 + S.seed)) * Math.abs(Math.sin(t * 5.2)) * 0.012 * ((st.joy ?? 0) > 0.5 ? 1 : 0)
   // a bend starts at the hips (the belt goes with it), not in the middle of the back
   J.pelvis!.rotation.x = bend * 0.2; J.pelvis!.rotation.y = g.pelvisYaw * amp; J.pelvis!.rotation.z = roll; J.spine!.rotation.y = g.spineYaw * amp
-  J.spine!.rotation.x = g.lean * amp * 0.9 + (st.lean ?? 0) + crouch * 0.35 + bend * 0.26 + clamp(acc * 0.07, -0.07, 0.13)
+  J.spine!.rotation.x = g.lean * amp * 0.9 + (st.lean ?? 0) + crouch * 0.35 + bend * 0.26 + clamp(acc * 0.07, -0.07, 0.13) + (hs ? hs.chest : 0)
+  if (hs) J.spine!.rotation.y += hs.counter
   J.spine!.rotation.z = -wsh * 0.06 - roll * 0.5 * moving + clamp(yr * 0.035, -0.1, 0.1) * moving
   J.chest!.scale.set(1 + breath * 0.012, 1 + breath * 0.008, 1 + breath * 0.02); J.chest!.position.y = breath * 0.004
-  const swing = 1 + kid * 0.28, sway = idle * Math.sin(t * 1.1 + S.seed) * 0.035
+  const swing = (1 + kid * 0.28) * (hs ? hs.swing : 1), sway = idle * Math.sin(t * 1.1 + S.seed) * 0.035
   J.shoulderL!.rotation.x = g.shoulderL * amp * swing + sway - bend * 0.3; J.shoulderR!.rotation.x = g.shoulderR * amp * swing - sway - bend * 0.3
-  J.shoulderL!.rotation.z = -0.1 - 0.08 * k - wsh * 0.03; J.shoulderR!.rotation.z = 0.1 + 0.08 * k - wsh * 0.03
+  J.shoulderL!.rotation.z = -0.1 - 0.08 * k - wsh * 0.03 - (hs ? hs.armOut : 0); J.shoulderR!.rotation.z = 0.1 + 0.08 * k - wsh * 0.03 + (hs ? hs.armOut : 0)
   J.elbowL!.rotation.x = g.elbowL * amp - (0.3 + Math.sin(t * 0.7 + S.seed) * 0.05) * idle; J.elbowR!.rotation.x = g.elbowR * amp - (0.3 + Math.sin(t * 0.6 + S.seed * 2) * 0.05) * idle
   if (J.wristL) { J.wristL.rotation.y = 0; J.wristR!.rotation.y = 0 }
   if (st.sit) { J.hipL!.rotation.x = J.hipR!.rotation.x = -1.48; J.kneeL!.rotation.x = J.kneeR!.rotation.x = 1.5; J.ankleL!.rotation.x = J.ankleR!.rotation.x = 0; J.pelvis!.position.y = 0.53 + breath * 0.002; J.hipL!.rotation.z = -0.12; J.hipR!.rotation.z = 0.12 }
@@ -501,7 +507,7 @@ export function pose(fig: THREE.Object3D, st: Pose, t: number, dt: number): void
   const wantY = st.lookY ?? 0, wantX = st.lookDown ?? 0
   if (live) { S.hy += (wantY - S.hy) * Math.min(1, dt * 5.5); S.hx += (wantX - S.hx) * Math.min(1, dt * 5) } else { S.hy = wantY; S.hx = wantX }
   const micro = st.gaze ? 0.35 : 1
-  let headX = -(J.spine!.rotation.x * 0.7) + S.hx + Math.sin(t * 0.43 + S.seed * 2) * 0.028 * micro * idle
+  let headX = -(J.spine!.rotation.x * 0.7) + (hs ? hs.chin : 0) + S.hx + Math.sin(t * 0.43 + S.seed * 2) * 0.028 * micro * idle
   let headY = -J.spine!.rotation.y * 0.7 + S.hy + clamp(yr * 0.2, -0.45, 0.45) + (Math.sin(t * 0.31 + S.seed) * 0.07 + Math.sin(t * 0.83 + S.seed) * 0.03) * micro * idle
   let headZ = wsh * 0.03 - J.spine!.rotation.z * 0.6
   if (st.carry) { J.shoulderL!.rotation.x = -1.05; J.shoulderR!.rotation.x = -1.05; J.shoulderL!.rotation.z = 0.35; J.shoulderR!.rotation.z = -0.35; J.elbowL!.rotation.x = -0.9; J.elbowR!.rotation.x = -0.9; J.spine!.rotation.x = 0.05 + k * 0.08 }
