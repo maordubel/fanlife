@@ -1,0 +1,603 @@
+"""LIFE · the grounds' Blender kit (owner, 21.12.2026: "a realistic graphics upgrade with Blender").
+
+Builds, in Blender, the surfaces of the two pilot grounds as real geometry with real CC0 materials, and bakes them down
+(Cycles, CPU) onto the flat walls the game already draws, so the picture gets the relief, the shadow in every hole and
+seam, and the grain of real concrete, at zero extra triangles and zero extra draws:
+
+  bloom-skin       Bloomfield from 2020: the punched white cladding on its rails, the stand's dark frame behind the holes
+  bloom-frame      Bloomfield 2019: the rebuilt frame, bare, in formed concrete with its tie holes and panel joints
+  terrace-soffit   both grounds: the underside of a concrete terrace seen from the pavement, the steps and the rakers
+  leoforos-wall    Leoforos Alexandras: the 1960s back of the stand on the avenue, board-marked concrete and pilasters
+
+and one model, the floodlight head (a bank of lamps in its frame), LOD0 for the desk and LOD1 for the phone, as GLB.
+
+What is baked: the albedo with the ambient occlusion (sky occlusion only, no sun) multiplied in, and a tangent-space
+normal map (OpenGL, as three.js reads it). No direction of light is baked, so the game's own day, gold hour and dusk
+keyframes (lib/life/hood/daylight.ts) light the result as they light everything else.
+
+Every tile is seamless: the detail repeats with the tile, the CC0 textures are mapped in whole repeats of it, and the
+tile is baked with its eight neighbours round it so the occlusion at an edge is the occlusion at the opposite edge.
+
+Run (headless; textures from ambientCG, see README.md for the fetch):
+  blender -b --factory-startup --python scripts/life/blender/ground_kit.py -- --acg <ambientcg folder> --out <folder>
+          [--only bloom-skin,heads] [--px 1024] [--samples 48]
+Then: python3 scripts/life/blender/pack.py <folder>   (WebP 1024 + 512, the GLBs, public/life/blender/manifest.json)
+"""
+import math
+import os
+import sys
+
+import bpy
+import bmesh
+
+argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
+
+
+def arg(name, default=None):
+    return argv[argv.index(name) + 1] if name in argv else default
+
+
+ACG = arg('--acg')
+OUT = arg('--out', '/tmp/life-blender')
+ONLY = [s for s in (arg('--only', '') or '').split(',') if s]
+PX = int(arg('--px', '1024'))
+SAMPLES = int(arg('--samples', '48'))
+os.makedirs(OUT, exist_ok=True)
+
+# the CC0 sets each tile uses (ambientCG ids; pack.py writes the source and licence of each into the manifest)
+SETS = {
+    'bloom-skin': ['Metal049A', 'Concrete034'],
+    'bloom-frame': ['Concrete034'],
+    'terrace-soffit': ['Concrete044B'],
+    'leoforos-wall': ['Concrete044B', 'Plaster003'],
+    'heads': [],
+}
+
+
+def reset():
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    s = bpy.context.scene
+    s.render.engine = 'CYCLES'
+    s.cycles.device = 'CPU'
+    s.cycles.samples = SAMPLES
+    s.cycles.use_denoising = False
+    w = bpy.data.worlds.new('sky')
+    s.world = w
+    w.use_nodes = True
+    w.node_tree.nodes['Background'].inputs[0].default_value = (1, 1, 1, 1)
+    w.light_settings.distance = 1.2  # AO reach in metres: a seam, a hole, the angle under a step
+    return s
+
+
+def tex_path(aid, kind):
+    p = os.path.join(ACG, aid, f'{aid}_1K-JPG_{kind}.jpg')
+    return p if os.path.exists(p) else None
+
+
+def pbr(name, aid, tint=(1, 1, 1), repeat=1.0, size=6.0, rough=None, metal=0.0, grime=None, grime_tint=(0.55, 0.52, 0.48)):
+    """a Principled material from an ambientCG set, box-mapped in object space so `repeat` whole copies span `size` metres
+    on every axis (the tile's period, so the texture is seamless with the tile); `grime` is a tileable mask image"""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    N, L = nt.nodes, nt.links
+    bsdf = N['Principled BSDF']
+    bsdf.inputs['Metallic'].default_value = metal
+    tc = N.new('ShaderNodeTexCoord')
+    mp = N.new('ShaderNodeMapping')
+    W, H = size if isinstance(size, tuple) else (size, size)
+    ru, rv = repeat if isinstance(repeat, tuple) else (repeat, repeat)
+    mp.inputs['Scale'].default_value = (ru / W, ru / W, rv / H)
+    L.new(tc.outputs['Object'], mp.inputs['Vector'])
+
+    def img(kind, colour):
+        p = tex_path(aid, kind) if aid else None
+        if not p:
+            return None
+        t = N.new('ShaderNodeTexImage')
+        t.image = bpy.data.images.load(p)
+        t.image.colorspace_settings.name = 'sRGB' if colour else 'Non-Color'
+        t.projection = 'BOX'
+        t.projection_blend = 0.2
+        L.new(mp.outputs['Vector'], t.inputs['Vector'])
+        return t
+
+    col = img('Color', True)
+    mix = N.new('ShaderNodeMix')
+    mix.data_type = 'RGBA'
+    mix.blend_type = 'MULTIPLY'
+    mix.inputs['Factor'].default_value = 1.0
+    mix.inputs['B'].default_value = (*tint, 1)
+    if col:
+        L.new(col.outputs['Color'], mix.inputs['A'])
+    else:
+        mix.inputs['A'].default_value = (1, 1, 1, 1)
+    out = mix.outputs['Result']
+    if grime:
+        g = N.new('ShaderNodeTexImage')
+        g.image = bpy.data.images.load(grime)
+        g.image.colorspace_settings.name = 'Non-Color'
+        uv = N.new('ShaderNodeMapping')
+        uv.inputs['Scale'].default_value = (1 / W, 1 / W, 1 / H)
+        sep = N.new('ShaderNodeSeparateXYZ')
+        comb = N.new('ShaderNodeCombineXYZ')
+        L.new(tc.outputs['Object'], uv.inputs['Vector'])
+        L.new(uv.outputs['Vector'], sep.inputs['Vector'])
+        L.new(sep.outputs['X'], comb.inputs['X'])
+        L.new(sep.outputs['Z'], comb.inputs['Y'])
+        L.new(comb.outputs['Vector'], g.inputs['Vector'])
+        mg = N.new('ShaderNodeMix')
+        mg.data_type = 'RGBA'
+        mg.blend_type = 'MULTIPLY'
+        mg.inputs['B'].default_value = (*grime_tint, 1)
+        L.new(g.outputs['Color'], mg.inputs['Factor'])
+        L.new(out, mg.inputs['A'])
+        out = mg.outputs['Result']
+    L.new(out, bsdf.inputs['Base Color'])
+    r = img('Roughness', False)
+    if r and rough is None:
+        L.new(r.outputs['Color'], bsdf.inputs['Roughness'])
+    else:
+        bsdf.inputs['Roughness'].default_value = rough if rough is not None else 0.8
+    n = img('NormalGL', False)
+    if n:
+        nm = N.new('ShaderNodeNormalMap')
+        nm.inputs['Strength'].default_value = 0.8
+        L.new(n.outputs['Color'], nm.inputs['Color'])
+        L.new(nm.outputs['Normal'], bsdf.inputs['Normal'])
+    return m
+
+
+def flat(name, rgb, rough=0.8, metal=0.0):
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    b = m.node_tree.nodes['Principled BSDF']
+    b.inputs['Base Color'].default_value = (*rgb, 1)
+    b.inputs['Roughness'].default_value = rough
+    b.inputs['Metallic'].default_value = metal
+    return m
+
+
+class Mesh:
+    """boxes and quads into one bmesh, a material slot per call"""
+
+    def __init__(self, name):
+        self.name = name
+        self.bm = bmesh.new()
+        self.mats = []
+        self.closed = []  # the boxes' faces: closed shells, their normals put outward by bmesh; a quad keeps its winding
+
+    def slot(self, mat):
+        if mat not in self.mats:
+            self.mats.append(mat)
+        return self.mats.index(mat)
+
+    def box(self, x0, x1, y0, y1, z0, z1, mat):
+        s = self.slot(mat)
+        v = [self.bm.verts.new((x, y, z)) for x in (x0, x1) for y in (y0, y1) for z in (z0, z1)]
+        for f in ((0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)):
+            face = self.bm.faces.new([v[i] for i in f])
+            face.material_index = s
+            self.closed.append(face)
+
+    def quad(self, pts, mat):
+        self.bm.faces.new([self.bm.verts.new(p) for p in pts]).material_index = self.slot(mat)
+
+    def done(self, selected=True):
+        me = bpy.data.meshes.new(self.name)
+        bmesh.ops.recalc_face_normals(self.bm, faces=self.closed)
+        self.bm.to_mesh(me)
+        self.bm.free()
+        for m in self.mats:
+            me.materials.append(m)
+        ob = bpy.data.objects.new(self.name, me)
+        bpy.context.scene.collection.objects.link(ob)
+        ob.select_set(selected)
+        return ob
+
+
+def grime_png(name, size, seed, streaks=True, w=None, h=None, heavy=False, storeys=0, stains=()):
+    """a tileable weathering mask (whole-number frequencies only, so it repeats with the tile): 1 = clean, lower = stained.
+    `storeys`: rain runs down the face from each of that many bands in the tile, darkest just under the next band up;
+    `stains`: (u0, u1, v_top) drips under a unit, fading downward"""
+    import random
+    rnd = random.Random(seed)
+    W = 256
+    k = 1.6 if heavy else 1.0
+    img = bpy.data.images.new(name, W, W, alpha=False)
+    waves = [(rnd.randint(1, 6), rnd.randint(1, 4), rnd.random() * 6.283, rnd.random() * 0.5 + 0.2) for _ in range(10)]
+    cols = [(rnd.randint(1, 16), rnd.random() * 6.283) for _ in range(10)]
+    fine = [(rnd.randint(18, 40), rnd.random() * 6.283) for _ in range(6)]
+    px = []
+    for j in range(W):
+        v = j / W
+        for i in range(W):
+            u = i / W
+            a = sum(amp * math.sin(2 * math.pi * (fu * u + fv * v) + ph) for fu, fv, ph, amp in waves) / 4
+            if streaks:
+                run = sum(math.sin(2 * math.pi * f * u + ph) for f, ph in cols) / 10 + sum(math.sin(2 * math.pi * f * u + ph) for f, ph in fine) / 12
+                if storeys:
+                    sv = (v * storeys) % 1
+                    a += min(0.0, run - 0.1) * (0.25 + 1.2 * sv ** 2)
+                else:
+                    a += run / 0.8 * (0.4 + 0.6 * v)
+            for u0, u1, vt in stains:
+                if u0 <= u <= u1 and v <= vt:
+                    edge = min(u - u0, u1 - u) / max(1e-3, (u1 - u0) / 2)
+                    a -= 1.6 * min(1.0, edge * 1.5) * (1 - (vt - v) / max(1e-3, vt)) ** 1.5
+            c = max(0.0, min(1.0, 0.88 + 0.3 * a * k))
+            px += [c, c, c, 1.0]
+    img.pixels = px
+    p = os.path.join(OUT, f'_{name}.png')
+    img.filepath_raw = p
+    img.file_format = 'PNG'
+    img.save()
+    return p
+
+
+def target(W, H, name):
+    """the low-poly wall the game draws: one quad, x 0..W, z 0..H, facing -y, uv 0..1, an image per bake pass"""
+    bpy.ops.mesh.primitive_plane_add(size=1)
+    ob = bpy.context.active_object
+    ob.name = name
+    ob.rotation_euler = (math.pi / 2, 0, 0)  # normal +z → -y
+    ob.scale = (W, H, 1)
+    ob.location = (W / 2, 0, H / 2)
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    me = ob.data
+    uv = me.uv_layers.active.data
+    for poly in me.polygons:
+        for li in poly.loop_indices:
+            co = me.vertices[me.loops[li].vertex_index].co
+            uv[li].uv = (co.x / W, co.z / H)
+    m = bpy.data.materials.new(name + '-bake')
+    m.use_nodes = True
+    me.materials.append(m)
+    return ob, m
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# The tiles. x across, z up, -y toward the viewer; the wall face the game draws is y = 0.
+
+def bloom_skin(ox, oz):
+    """6 m: the punched white cladding (aluminium on rails, three panels across, seams at 3 m) and behind it, 0.9 m back,
+    the stand's dark concrete frame with a slab edge, so every hole has the shadow of the stand in it"""
+    S = 6.0
+    me = Mesh(f'bloom-skin-hi@{int(ox // S)},{int(oz // S)}')
+    white = MAT['clad']
+    back = MAT['frame-dark']
+    cell = 0.075
+    n = int(S / cell)
+    # the punched sheet: a grid of cells, a cell left out where the pattern punches it. The holes thin towards the top of
+    # each 3 m panel and leave a solid margin by every seam (the white skin reads as a pattern of light, never a sieve)
+    for j in range(n):
+        for i in range(n):
+            x0, z0 = i * cell, j * cell
+            u, v = (i + 0.5) / n, (j + 0.5) / n
+            pu, pv = (u * 3) % 1, (v * 2) % 1
+            edge = min(pu, 1 - pu) < 0.04 or min(pv, 1 - pv) < 0.05
+            dens = 0.55 - 0.4 * pv + 0.12 * math.sin(2 * math.pi * (u * 2 + v))
+            hole = not edge and ((i * 7 + j * 13) % 11) / 11 < dens and (i + j) % 2 == 0
+            if hole:
+                continue
+            me.quad([(ox + x0, -0.06, oz + z0), (ox + x0 + cell, -0.06, oz + z0), (ox + x0 + cell, -0.06, oz + z0 + cell), (ox + x0, -0.06, oz + z0 + cell)], white)
+    # panel returns at each seam (a fold of the sheet back to the rail) and the rails behind
+    for k in range(3):
+        x = ox + k * 2.0
+        me.box(x - 0.012, x + 0.012, -0.06, 0.12, oz, oz + S, white)
+        me.box(x + 0.95, x + 1.05, 0.12, 0.3, oz, oz + S, back)
+    for k in range(2):
+        z = oz + k * 3.0
+        me.box(ox, ox + S, -0.07, 0.1, z - 0.02, z + 0.02, white)
+    # the stand behind: its back wall and a slab edge at mid-height, a column at the panel line
+    me.box(ox, ox + S, 0.9, 1.1, oz, oz + S, back)
+    me.box(ox, ox + S, 0.45, 0.9, oz + 2.6, oz + 3.0, back)
+    me.box(ox + 2.8, ox + 3.2, 0.5, 0.9, oz, oz + S, back)
+    return me.done()
+
+
+def bloom_frame(ox, oz):
+    """6 m: the rebuilt frame before its skin, formed concrete: panels 1.5 x 3 m with V joints, tie holes on a 0.6 x 0.5 m
+    grid, a beam band at the foot of the tile standing 15 cm proud"""
+    S = 6.0
+    me = Mesh(f'bloom-frame-hi@{int(ox // S)},{int(oz // S)}')
+    c = MAT['concrete']
+    me.box(ox, ox + S, 0.0, 0.3, oz, oz + S, c)
+    for k in range(5):  # vertical V joints, 1.5 m
+        x = ox + k * 1.5
+        me.box(x - 0.012, x + 0.012, -0.001, 0.02, oz, oz + S, MAT['joint'])
+    for k in range(3):
+        z = oz + k * 3.0
+        me.box(ox, ox + S, -0.001, 0.02, z - 0.012, z + 0.012, MAT['joint'])
+    for i in range(10):
+        for j in range(12):
+            x, z = ox + 0.3 + i * 0.6, oz + 0.25 + j * 0.5
+            if abs(z - oz - 0.25) < 0.01:
+                continue
+            me.box(x - 0.018, x + 0.018, -0.001, 0.04, z - 0.018, z + 0.018, MAT['joint'])
+    me.box(ox, ox + S, -0.15, 0.0, oz, oz + 0.55, c)  # the beam band
+    return me.done()
+
+
+def terrace_soffit(ox, oz):
+    """6 m: a terrace seen from under it: the steps' undersides as a sawtooth (eight 0.75 m treads to the tile), one raking
+    beam down the middle, 0.45 m deep, and the drip groove under each step's nose"""
+    S = 6.0
+    me = Mesh(f'terrace-soffit-hi@{int(ox // S)},{int(oz // S)}')
+    c = MAT['soffit']
+    for k in range(8):
+        z0 = oz + k * 0.75
+        z1 = z0 + 0.75
+        # each step: a slope down from the riser line and a vertical drop (the riser's back)
+        me.quad([(ox, 0.0, z0), (ox + S, 0.0, z0), (ox + S, 0.22, z1 - 0.02), (ox, 0.22, z1 - 0.02)], c)
+        me.quad([(ox, 0.22, z1 - 0.02), (ox + S, 0.22, z1 - 0.02), (ox + S, 0.0, z1), (ox, 0.0, z1)], c)
+        me.box(ox, ox + S, -0.02, 0.0, z0 + 0.04, z0 + 0.07, MAT['joint'])
+    me.box(ox + 2.78, ox + 3.22, -0.45, 0.0, oz, oz + S, c)
+    return me.done()
+
+
+def leoforos_wall(ox, oz):
+    """4 m: the back of a 1960s Athens stand: board-marked concrete (boards 0.18 m), a pilaster 0.5 m wide standing 0.22 m
+    proud every 4 m, a band course at the top of the tile, rain stains run down from it"""
+    S = 4.0
+    me = Mesh(f'leoforos-wall-hi@{int(ox // S)},{int(oz // S)}')
+    c = MAT['wall']
+    me.box(ox, ox + S, 0.0, 0.3, oz, oz + S, c)
+    # every other board stands 6 mm proud of the face; 20 boards of 0.185 m close the tile under the band course
+    for k in range(0, 20, 2):
+        z = oz + k * 0.185
+        me.box(ox, ox + S, -0.006, 0.0, z + 0.004, z + 0.181, c)
+    me.box(ox + 1.75, ox + 2.25, -0.22, 0.0, oz, oz + S, c)
+    me.box(ox, ox + S, -0.12, 0.0, oz + S - 0.3, oz + S, c)
+    return me.done()
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# The facade kit: the street's walls (look/district.ts `district-buildings`, one material for every block, each block
+# tinted by its own plaster colour in vertex colour). A tile is two bays of 4 m by two storeys of 3.1 m (the game's storey,
+# the rhythm its windows keep), so a wall repeats only every 8 m and every second floor. No window is baked: the game
+# draws its own panes over the wall. What is baked is what lives between them.
+
+FW, FH, ST = 8.0, 6.2, 3.1
+
+
+def ac_unit(me, x, z, mat, grille):
+    """a split unit's outdoor box on its brackets, its grille and fan ring in relief, 0.8 x 0.55 x 0.28 m"""
+    me.box(x, x + 0.8, -0.3, -0.02, z, z + 0.55, mat)
+    me.box(x + 0.08, x + 0.5, -0.31, -0.3, z + 0.07, z + 0.48, grille)
+    for k in range(6):
+        zz = z + 0.09 + k * 0.065
+        me.box(x + 0.08, x + 0.5, -0.33, -0.31, zz, zz + 0.02, mat)
+    for b in (x + 0.1, x + 0.7):
+        me.box(b, b + 0.04, -0.3, 0.0, z - 0.06, z, grille)
+
+
+def facade_tlv(ox, oz, tile):
+    """Tel Aviv, the International Style block (1930s-60s): smooth lime plaster, the floor slab read as a thin projecting
+    band at every storey (the horizontal line the style is known for), a sill course under the window band, a cast-iron
+    rainwater pipe, a split unit hung under one window, patched plaster where a unit was taken off"""
+    me = Mesh(f'{tile}-hi@{int(round(ox / FW))},{int(round(oz / FH))}')
+    P, B, PATCH, AC, DARK = MAT['plaster'], MAT['band'], MAT['patch'], MAT['ac'], MAT['dark']
+    me.box(ox, ox + FW, 0.0, 0.3, oz, oz + FH, P)
+    for f in range(2):
+        z = oz + f * ST
+        me.box(ox, ox + FW, -0.05, 0.0, z - 0.09, z + 0.09, B)             # the slab band
+        me.box(ox, ox + FW, -0.025, 0.0, z + 0.86, z + 0.92, B)            # the sill course
+    me.box(ox + 6.62, ox + 6.72, -0.12, -0.02, oz, oz + FH, DARK)          # the pipe
+    for f in range(2):
+        me.box(ox + 6.58, ox + 6.76, -0.14, 0.0, oz + f * ST + 1.6, oz + f * ST + 1.66, DARK)  # its clamps
+    me.box(ox + 2.3, ox + 3.25, -0.004, 0.0, oz + ST + 2.15, oz + ST + 2.8, PATCH)  # where an old unit hung
+    ac_unit(me, ox + 0.95, oz + 2.25, AC, DARK)
+    return me.done()
+
+
+def facade_ath(ox, oz, tile):
+    """Athens, the polykatoikia (1960s-80s): the concrete frame shows, the slab edge a deep band at every storey and a
+    column at the party line, the infill in rough off-white render, a drip groove under each slab, two split units and
+    their drains, the pipes of the flats run down the face"""
+    me = Mesh(f'{tile}-hi@{int(round(ox / FW))},{int(round(oz / FH))}')
+    P, C, AC, DARK = MAT['plaster'], MAT['concrete'], MAT['ac'], MAT['dark']
+    me.box(ox, ox + FW, 0.0, 0.3, oz, oz + FH, P)
+    for f in range(2):
+        z = oz + f * ST
+        me.box(ox, ox + FW, -0.06, 0.0, z - 0.16, z + 0.16, C)             # the slab edge
+        me.box(ox, ox + FW, -0.07, -0.06, z - 0.16, z - 0.13, DARK)        # its drip groove
+    me.box(ox - 0.22, ox + 0.22, -0.08, 0.0, oz, oz + FH, C)               # the column at the party line
+    me.box(ox + 5.1, ox + 5.16, -0.08, -0.02, oz, oz + FH, DARK)           # a soil pipe
+    me.box(ox + 5.3, ox + 5.34, -0.06, -0.02, oz, oz + FH, DARK)           # and the flats' gas line
+    ac_unit(me, ox + 1.4, oz + 2.2, AC, DARK)
+    ac_unit(me, ox + 6.2, oz + ST + 2.2, AC, DARK)
+    me.box(ox + 1.75, ox + 1.77, -0.2, -0.18, oz + 0.4, oz + 2.2, DARK)    # a condensate hose down the wall
+    return me.done()
+
+
+TILES = {
+    'bloom-skin': (6.0, 6.0, bloom_skin),
+    'bloom-frame': (6.0, 6.0, bloom_frame),
+    'terrace-soffit': (6.0, 6.0, terrace_soffit),
+    'leoforos-wall': (4.0, 4.0, leoforos_wall),
+    'tlv-wall': (FW, FH, lambda ox, oz: facade_tlv(ox, oz, 'tlv-wall')),
+    'tlv-wall-old': (FW, FH, lambda ox, oz: facade_tlv(ox, oz, 'tlv-wall-old')),
+    'ath-wall': (FW, FH, lambda ox, oz: facade_ath(ox, oz, 'ath-wall')),
+    'ath-wall-old': (FW, FH, lambda ox, oz: facade_ath(ox, oz, 'ath-wall-old')),
+}
+MAT = {}
+
+
+def materials(tile):
+    MAT.clear()
+    if tile == 'bloom-skin':
+        MAT['clad'] = pbr('clad', 'Metal049A', tint=(0.93, 0.93, 0.91), repeat=6, size=6, rough=0.45, metal=0.0)
+        MAT['frame-dark'] = pbr('frame-dark', 'Concrete034', tint=(0.32, 0.32, 0.33), repeat=3, size=6)
+    elif tile == 'bloom-frame':
+        g = grime_png('frame-grime', 6, 19, streaks=True)
+        MAT['concrete'] = pbr('concrete', 'Concrete034', tint=(0.9, 0.89, 0.86), repeat=3, size=6, grime=g, grime_tint=(0.72, 0.7, 0.67))
+        MAT['joint'] = flat('joint', (0.25, 0.25, 0.25))
+    elif tile == 'terrace-soffit':
+        g = grime_png('soffit-grime', 6, 7, streaks=False)
+        MAT['soffit'] = pbr('soffit', 'Concrete044B', tint=(0.82, 0.8, 0.76), repeat=3, size=6, grime=g)
+        MAT['joint'] = flat('joint', (0.3, 0.3, 0.3))
+    elif tile == 'leoforos-wall':
+        g = grime_png('leo-grime', 4, 1963, streaks=True)
+        MAT['wall'] = pbr('wall', 'Concrete044B', tint=(1.0, 0.98, 0.94), repeat=2, size=4, grime=g, grime_tint=(0.6, 0.58, 0.54))
+    elif tile.startswith('tlv-wall') or tile.startswith('ath-wall'):
+        old = tile.endswith('-old')
+        tlv = tile.startswith('tlv')
+        stains = [(0.125, 0.215, 0.36)] if tlv else [(0.18, 0.27, 0.355), (0.78, 0.87, 0.855)]
+        g = grime_png(tile + '-grime', 8, 31 if tlv else 47, streaks=True, heavy=old, storeys=2, stains=stains)
+        dirt = (0.62, 0.6, 0.56) if old else (0.8, 0.78, 0.74)
+        sz, rep2 = (FW, FH), (4, 3)
+        MAT['ac'] = flat('ac', (0.82, 0.82, 0.8), rough=0.5)
+        MAT['dark'] = flat('dark', (0.2, 0.2, 0.21), rough=0.6)
+        if tile.startswith('tlv'):
+            MAT['plaster'] = pbr('plaster', 'PaintedPlaster017', tint=(0.97, 0.96, 0.93), repeat=rep2, size=sz, grime=g, grime_tint=dirt)
+            MAT['band'] = pbr('band', 'PaintedPlaster017', tint=(0.93, 0.92, 0.9), repeat=rep2, size=sz, grime=g, grime_tint=dirt)
+            MAT['patch'] = pbr('patch', 'Plaster003', tint=(0.8, 0.79, 0.76), grime=g, grime_tint=dirt, repeat=rep2, size=sz)
+        else:
+            MAT['plaster'] = pbr('plaster', 'Plaster003', tint=(0.95, 0.93, 0.89), repeat=rep2, size=sz, grime=g, grime_tint=dirt)
+            MAT['concrete'] = pbr('concrete', 'Concrete034', tint=(0.78, 0.77, 0.75), repeat=rep2, size=sz, grime=g, grime_tint=dirt)
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# The floodlight head: a unit box (-0.5..0.5 on each axis; the game scales each instance to its own head), lamps on the
+# +z face (the game turns +z to the pitch), the frame dark. One material, the lamp/frame split in vertex colour, so the
+# game's glow material (MeshBasic, colour x vertex colour) keeps it at one draw.
+
+def heads(lod):
+    reset()
+    bm = bmesh.new()
+    col = bm.loops.layers.color.new('Col')
+    DARK, LAMP, RIM = (0.16, 0.16, 0.17, 1), (1, 1, 1, 1), (0.5, 0.5, 0.52, 1)
+
+    def box(x0, x1, y0, y1, z0, z1, c, front=None):
+        v = [bm.verts.new((x, y, z)) for x in (x0, x1) for y in (y0, y1) for z in (z0, z1)]
+        for f in ((0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)):
+            face = bm.faces.new([v[i] for i in f])
+            k = front if (front and f == (1, 5, 7, 3)) else c
+            for lp in face.loops:
+                lp[col] = k
+
+    if lod == 1:
+        # the phone's head costs what the box it replaces cost (12 triangles): the lit face to the pitch, the rest dark
+        box(-0.5, 0.5, -0.5, 0.5, -0.5, 0.5, DARK, front=LAMP)
+    else:
+        heads_detail(bm, col, box, DARK, LAMP, RIM)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    finish_head(bm, lod)
+
+
+def heads_detail(bm, col, box, DARK, LAMP, RIM):
+    lod = 0
+    # the back plate and the frame (a rim round the face, a bar between the rows)
+    box(-0.5, 0.5, -0.5, 0.5, -0.5, -0.1, DARK)
+    rows, cols = (3, 5) if lod == 0 else (3, 4)
+    for r in range(rows + 1):
+        y = -0.5 + r / rows
+        box(-0.5, 0.5, y - 0.03, y + 0.03, -0.1, 0.15, DARK)
+    for c in range(2):
+        x = -0.5 + c
+        box(x - 0.02, x + 0.02, -0.5, 0.5, -0.1, 0.15, DARK)
+    # the lamps: on LOD0 an eight-sided reflector rim round a lit disc, on LOD1 a lit square
+    for r in range(rows):
+        for c in range(cols):
+            cx, cy = -0.5 + (c + 0.5) / cols, -0.5 + (r + 0.5) / rows
+            rad = min(0.5 / cols, 0.5 / rows) * 0.82
+            if lod == 0:
+                ring_o, ring_i, n = [], [], 8
+                for k in range(n):
+                    a = 2 * math.pi * k / n
+                    ring_o.append(bm.verts.new((cx + rad * math.cos(a), cy + rad * math.sin(a), 0.5)))
+                    ring_i.append(bm.verts.new((cx + rad * 0.78 * math.cos(a), cy + rad * 0.78 * math.sin(a), 0.42)))
+                back = [bm.verts.new((cx + rad * math.cos(2 * math.pi * k / n), cy + rad * math.sin(2 * math.pi * k / n), -0.1)) for k in range(n)]
+                for k in range(n):
+                    k1 = (k + 1) % n
+                    for quad, kk in (((back[k], back[k1], ring_o[k1], ring_o[k]), DARK), ((ring_o[k], ring_o[k1], ring_i[k1], ring_i[k]), RIM)):
+                        f = bm.faces.new(quad)
+                        for lp in f.loops:
+                            lp[col] = kk
+                f = bm.faces.new(ring_i)
+                for lp in f.loops:
+                    lp[col] = LAMP
+            else:
+                v = [bm.verts.new((cx + sx * rad, cy + sy * rad, 0.16)) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+                f = bm.faces.new(v)
+                for lp in f.loops:
+                    lp[col] = LAMP
+
+
+def finish_head(bm, lod):
+    me = bpy.data.meshes.new(f'floodlight-head-lod{lod}')
+    bm.to_mesh(me)
+    bm.free()
+    me.color_attributes.active_color = me.color_attributes[0]
+    m = bpy.data.materials.new('head')
+    me.materials.append(m)
+    ob = bpy.data.objects.new(me.name, me)
+    bpy.context.scene.collection.objects.link(ob)
+    bpy.ops.object.select_all(action='DESELECT')
+    ob.select_set(True)
+    bpy.context.view_layer.objects.active = ob
+    p = os.path.join(OUT, f'floodlight-head-lod{lod}.glb')
+    # Blender is z-up; glTF is y-up and the exporter turns it, so the lamps (Blender +z) face glTF -y... keep the export
+    # unturned (export_yup=False) so the file's axes are the ones written here, the game's axes: +z to the pitch, y up
+    bpy.ops.export_scene.gltf(filepath=p, export_format='GLB', use_selection=True, export_yup=False, export_normals=True,
+                              export_vertex_color='ACTIVE', export_materials='NONE', export_texcoords=False)
+    print('model', p, len(me.polygons), 'faces')
+
+
+def main():
+    for t in ONLY or list(SETS):
+        if t == 'heads':
+            heads(0)
+            heads(1)
+        else:
+            W, H, build = TILES[t]
+            bake_tile(t, W, H, build)
+
+
+def bake_tile(t, W, H, build):
+    s = reset()
+    MAT.clear()
+    materials(t)
+    for i in (-1, 0, 1):
+        for j in (-1, 0, 1):
+            build(i * W, j * H)
+    low, m = target(W, H, t)
+    bpy.ops.object.select_all(action='DESELECT')
+    # all nine copies are baked from: a ray from the centre quad stops at whichever copy it meets first, so a column or a
+    # slab edge that a neighbour owns across the seam is seen, never the wall hidden inside it
+    for o in s.objects:
+        if '-hi@' in o.name:
+            o.select_set(True)
+    low.select_set(True)
+    bpy.context.view_layer.objects.active = low
+    b = s.render.bake
+    b.use_selected_to_active = True
+    b.cage_extrusion = 0.5
+    b.max_ray_distance = 1.7
+    b.margin = 2
+    b.margin_type = 'EXTEND'
+    for kind, typ, colour in (('albedo', 'DIFFUSE', True), ('ao', 'AO', False), ('normal', 'NORMAL', False)):
+        im = bpy.data.images.new(f'{t}-{kind}', PX, PX, alpha=False)
+        im.colorspace_settings.name = 'sRGB' if colour else 'Non-Color'
+        n = m.node_tree.nodes.new('ShaderNodeTexImage')
+        n.image = im
+        for nn in m.node_tree.nodes:
+            nn.select = False
+        n.select = True
+        m.node_tree.nodes.active = n
+        kw = {'type': typ}
+        if typ == 'DIFFUSE':
+            kw['pass_filter'] = {'COLOR'}
+        if typ == 'NORMAL':
+            kw['normal_space'] = 'TANGENT'
+        bpy.ops.object.bake(**kw)
+        p = os.path.join(OUT, f'{t}-{kind}.png')
+        im.filepath_raw = p
+        im.file_format = 'PNG'
+        im.save()
+        print('baked', p)
+
+
+if __name__ == '__main__':
+    main()
