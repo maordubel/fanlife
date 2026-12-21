@@ -140,11 +140,14 @@ export function instanceProp(parent: THREE.Object3D, id: PropId, puts: readonly 
     const cell = o.cell ?? 96, cells = new Map<string, PropPut[]>()
     for (const p of puts) { const k = Math.floor(p.x / cell) + ':' + Math.floor(p.z / cell); const c = cells.get(k); if (c) c.push(p); else cells.set(k, [p]) }
     const M = new THREE.Matrix4(), Qn = new THREE.Quaternion(), P = new THREE.Vector3(), S = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0)
+    // the piece's radius at its largest placement: what the district's detail cut reads (look/district.ts cityDetail)
+    let rad = 0; for (const p of puts) rad = Math.max(rad, Math.hypot(p.sx ?? size.x, p.sy ?? size.y, p.sz ?? size.z) / 2)
     for (const list of cells.values()) for (const part of parts) {
       const im = new THREE.InstancedMesh(part.g, part.m, list.length); keep?.(im as unknown as {dispose(): void})
       list.forEach((p, i) => { const [sx, sy, sz] = fitScale(size, {w: p.sx, h: p.sy, d: p.sz})
         im.setMatrixAt(i, M.compose(P.set(p.x, p.y - (p.sy ?? size.y * sy) / 2, p.z), Qn.setFromAxisAngle(up, p.ry ?? 0), S.set(sx, sy, sz))) })
       im.computeBoundingSphere(); im.castShadow = o.shadow ?? false; im.receiveShadow = true; im.name = o.name ?? 'prop:' + id
+      if (rad > 0 && rad <= 2.6) im.userData.detail = Math.max(0.4, rad)
       parent.add(im)
     }
     o.ready?.()
