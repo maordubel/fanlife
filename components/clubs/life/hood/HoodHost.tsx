@@ -249,6 +249,12 @@ const lifeInstall = (w: (k: string) => string): InstallLabels => ({install: w('h
 
 // one alias map for the name plate, the face and the lips: Ofir is the mate, never the hero's child
 const SPEAKER_ALIAS: Readonly<Record<string, string>> = {kobi: 'dad', ofir: 'mate', pogi: 'hero', shopkeeper: 'kiosk'}
+/** his walk's share of the street's pace (strut.ts), worked out once per age and level, never on every fixed step */
+function strollOf(m: {age: number; level: unknown; share: number}, age: number, lv: Parameters<typeof walkPace>[0]): number {
+  if (m.age !== age || m.level !== lv) { m.age = age; m.level = lv; m.share = strollShare(heroBody(age), walkPace(lv)) }
+  return m.share
+}
+
 export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, district = null, mark = null, seed = 1, time = 'dusk', clockAt, quality, reduced = false, probe, start = 'title', people = 'human', chapterAt}: HoodHostProps) {
   if(rehearsal){chapterAt=rehearsal;start='play'}
   const takeRef=useRef<HoodSave|null>(null)
@@ -290,7 +296,9 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
   const keys = useRef<Record<string, boolean>>({}), act = useRef(false), stick = useRef({id: -1, ox: 0, oy: 0, x: 0, y: 0})
   const camRef = useRef<'chase' | 'eyes'>('chase'), sprintRef = useRef(false)
   // his own walk (strut.ts): a step or a half push is a walk, the stick held all the way rolls him up into an easy jog
-  const strutRef = useRef(strutStart())
+  const strutRef = useRef(strutStart()), strutIn = useRef<Input>({...IDLE})
+  // his walk's share of the street's pace, worked out once per age (and level), never on every fixed step
+  const strollMemo = useRef<{age: number; level: unknown; share: number}>({age: -1, level: null, share: 0})
   const hud = {arrow: useRef<HTMLElement | null>(null), dist: useRef<HTMLElement | null>(null), map: useRef<HTMLCanvasElement | null>(null), ring: useRef<SVGCircleElement | null>(null), clock: useRef<HTMLElement | null>(null), acts: useRef<HTMLDivElement | null>(null)}
 
   const shellRef = useRef<Shell>(initialShell)
@@ -1943,7 +1951,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
           const waiting = discoverCity && run.job === 'active' && !pg0 && !wk && !waypointRef.current && !feelRef.current.ch && !actOpen.current &&
             shellRef.current.screen === 'playing' ? level.steps[run.sim.step] : null
           const greet = waiting?.kind === 'talk' && Math.hypot(waiting.x-run.sim.x,waiting.z-run.sim.z)<waiting.r*.7
-          const ev = stepHood(run, driving || (discoverCity && busRef.current) || busPickRef.current !== null ? IDLE : greet ? {...IDLE,act:true} : mounted ? {...input,ride:mode} : input === base ? strutStep(strutRef.current, {...input}, STEP, strollShare(heroBody(playRef.current.state.age), walkPace(run.level))) : input)
+          const ev = stepHood(run, driving || (discoverCity && busRef.current) || busPickRef.current !== null ? IDLE : greet ? {...IDLE,act:true} : mounted ? {...input,ride:mode} : input === base ? strutStep(strutRef.current, Object.assign(strutIn.current, input), STEP, strollOf(strollMemo.current, playRef.current.state.age, run.level), run.sim.stamina > 0.05) : input)
           if (cr && driving) { run.sim.x = cr.car.x; run.sim.z = cr.car.z; run.sim.heading = cr.car.heading; run.sim.vx = Math.sin(cr.car.heading) * cr.car.v; run.sim.vz = Math.cos(cr.car.heading) * cr.car.v }
           if (shellRef.current.screen === 'playing' && ambRef.current) for (const ae of stepAmbient(ambRef.current, run.sim, input.act, STEP)) {
             // three at the wall (ambient.ts): each shot is heard, and the three are counted on the glass; his best is kept

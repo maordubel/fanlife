@@ -42,16 +42,20 @@ export const strollShare = (body: {cast: 'boy' | 'teen' | 'father'; height: numb
 /** the share of the street's pace he may go at, from how long he has pushed far (`stroll` … cruise) */
 export const strutCap = (held: number, stroll: number): number => stroll + (STRUT.cruise - stroll) * sm((held - STRUT.hold) / STRUT.build)
 
+/** the most the clock holds: past it he is at his jog, and easing off brings him back to a walk within a third of a second */
+export const HELD_MAX = STRUT.hold + STRUT.build
+
 /**
- * One fixed step: scales `inp` (the world-space stick, x and z) to his walk (`stroll`: strollShare). Sprint passes whole (and counts as pushing,
- * so letting go of sprint leaves him at his jog, never back to a stroll). Returns `inp`.
+ * One fixed step: scales `inp` (the world-space stick, x and z) to his walk (`stroll`: strollShare). Sprint passes whole
+ * while his legs can sprint (`canSprint`: the sim's stamina) and counts as pushing, so letting go of sprint leaves him at
+ * his jog, never back to a stroll; sprint held with the legs gone is the jog, never the old full pace. Returns `inp`.
  */
-export function strutStep<T extends {x: number; z: number; sprint: boolean}>(s: Strut, inp: T, dt: number, stroll: number): T {
+export function strutStep<T extends {x: number; z: number; sprint: boolean}>(s: Strut, inp: T, dt: number, stroll: number, canSprint = true): T {
   const m = Math.hypot(inp.x, inp.z)
   if (m < 0.05) { s.held = 0; return inp }
-  if (inp.sprint) { s.held = Math.max(s.held, STRUT.hold + STRUT.build); return inp }
-  // pushed far: the clock runs; eased off: it runs back down quickly (a half push is a walk again in a moment)
-  s.held = m >= STRUT.push ? s.held + dt : Math.max(0, s.held - dt * 3)
+  if (inp.sprint) { s.held = HELD_MAX; if (canSprint) return inp }
+  // pushed far: the clock runs (never past HELD_MAX); eased off: it runs back down quickly (a half push is a walk again in a moment)
+  else s.held = m >= STRUT.push ? Math.min(HELD_MAX, s.held + dt) : Math.max(0, s.held - dt * 3)
   const cap = strutCap(s.held, stroll), want = Math.min(m, cap)
   if (want < m) { const k = want / m; inp.x *= k; inp.z *= k }
   return inp

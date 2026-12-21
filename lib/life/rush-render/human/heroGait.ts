@@ -45,6 +45,14 @@ export const SWAGGER = {
   shrug: 0.11, shrugEvery: 13, neckRoll: 0.07, rollEvery: 17,
 } as const
 
+/**
+ * Where in the stride the casual walk's own pelvis rolls and turns (read from `ual_walk` in clips/ual.glb, in the figure's
+ * axes, by tests/life-hero-walk.test.ts): roll ≈ 0.042 · sin(2πφ − π/2), turn ≈ 0.034 · sin(2πφ + 1.335), with φ the
+ * stride's phase (human.ts plays the clip at φ × its length). The carriage rolls and turns the hips WITH the clip (more of
+ * what the walk already does, never against it); the heel strikes are at φ ≈ 0 (left) and ½ (right).
+ */
+export const CLIP_PHASE = {roll: -Math.PI / 2, yaw: 1.335} as const
+
 /** reduced motion: the posture stays, this share of anything that sways or turns is kept */
 export const REDUCED = 0.4
 
@@ -69,9 +77,10 @@ const beat = (t: number, every: number, share: number, phase: number) => { const
 export function heroGait(out: Float32Array, ph: number, walk: number, still: number, t: number, seed: number, free: number, reduced: boolean): Float32Array {
   const G = SWAGGER, sway = reduced ? REDUCED : 1, w = Math.min(1, Math.max(0, walk)), st = Math.min(1, Math.max(0, still)), on = Math.min(1, w + st)
   const a = ph * TAU
-  // the hips roll onto the planted leg once a step (twice a stride: |sin|-shaped, signed by the leg) and turn with the stride
-  const roll = Math.sin(a) * G.hipRoll * w * sway
-  const yaw = Math.sin(a) * G.hipYaw * w * sway
+  // the hips roll and turn with the clip's own pelvis (CLIP_PHASE), only further
+  const rs = Math.sin(a + CLIP_PHASE.roll), ys = Math.sin(a + CLIP_PHASE.yaw)
+  const roll = rs * G.hipRoll * w * sway
+  const yaw = ys * G.hipYaw * w * sway
   // the weight settles: a small dip at each heel strike (0 and ½ of the stride)
   const settle = Math.pow(Math.max(0, Math.cos(2 * a)), 3) * G.settle * w * sway
   // standing: the weight on one leg, changed now and then (held most of the time, never a pendulum)
@@ -82,7 +91,7 @@ export function heroGait(out: Float32Array, ph: number, walk: number, still: num
   // a look round his street now and then, to one side and then the other
   const n = Math.floor(t / G.glanceEvery + seed * 0.13), look = beat(t, G.glanceEvery, 0.2, seed * 0.13) * (n % 2 === 0 ? 1 : -1) * G.glance * free * on * sway
   const chest = G.chest * on, chin = G.chin * on
-  const counter = -yaw - Math.sin(a) * G.counter * w * sway
+  const counter = -yaw - ys * G.counter * w * sway
   out.fill(0)
   // spine_01: the hips' roll and turn, the settle, the cocked hip
   out[S1] = settle; out[S1 + 1] = yaw; out[S1 + 2] = roll + cock
@@ -94,7 +103,7 @@ export function heroGait(out: Float32Array, ph: number, walk: number, still: num
   out[NECK] = -chin * 0.4 + settle * -0.5 + Math.sin(nrA) * neckRoll * 0.6; out[NECK + 1] = -trunkYaw * G.headLevel * 0.5 + look * 0.45; out[NECK + 2] = -trunkRoll * G.headLevel * 0.5 + Math.cos(nrA) * neckRoll * (nr > 0.02 ? 1 : 0)
   out[HEAD] = -chin * 0.6; out[HEAD + 1] = -trunkYaw * G.headLevel * 0.5 + look * 0.55; out[HEAD + 2] = -trunkRoll * G.headLevel * 0.5
   // the shoulders: loose, rising and falling against the step; a shrug when standing
-  const sr = Math.sin(a) * G.shoulderRoll * w * sway
+  const sr = rs * G.shoulderRoll * w * sway
   out[CL + 2] = Math.max(0, sr) + shrug; out[CR + 2] = -(Math.max(0, -sr) + shrug)
   // the arms a little away from the body (more walking than standing)
   const out_ = G.armOut * (0.45 + 0.55 * w) * on
@@ -102,9 +111,11 @@ export function heroGait(out: Float32Array, ph: number, walk: number, still: num
   return out
 }
 
-/** the running mean of each upper arm's turn (what the swing goes round) */
-export type SwingMem = {l: THREE.Quaternion; r: THREE.Quaternion; ready: boolean}
-export const newSwing = (): SwingMem => ({l: new THREE.Quaternion(), r: new THREE.Quaternion(), ready: false})
+/** the running mean of each upper arm's turn (what the swing goes round), and how much of him is his own, eased */
+export type SwingMem = {l: THREE.Quaternion; r: THREE.Quaternion; ready: boolean; free: number}
+export const newSwing = (): SwingMem => ({l: new THREE.Quaternion(), r: new THREE.Quaternion(), ready: false, free: 1})
+/** how long `free` takes to ease between his own and busy (seconds): no snap of the head's glance or of the arms */
+export const FREE_EASE = 0.2
 const tq = new THREE.Quaternion()
 /** how long the mean takes to follow (seconds): longer than one stride, so the swing goes round it */
 export const SWING_LAG = 1.2
@@ -134,7 +145,7 @@ export function standInStrut(out: StandInStrut, ph: number, walk: number, still:
   out.roll = 1 + 0.6 * w * sway
   out.chest = -G.chest * on
   out.chin = -G.chin * on
-  out.counter = -Math.sin(ph * TAU) * G.counter * w * sway
+  out.counter = -Math.sin(ph * TAU + CLIP_PHASE.yaw) * G.counter * w * sway
   out.armOut = G.armOut * (0.45 + 0.55 * w) * on
   out.cock = Math.tanh(3 * Math.sin(TAU * t / (G.cockEvery * 2) + seed)) * G.cock * st * sway
   return out
@@ -156,4 +167,33 @@ export function gaitBand(out: GaitBand, sp: number, wLen: number, wDur: number, 
   out.cycle = len * Math.min(1.3, Math.max(0.7, sp / natNow))
   out.skate = Math.abs(out.cycle - len) / out.cycle
   return out
+}
+
+/** what `heroCarriage` reads each frame (one object, filled by the caller) */
+export type CarriageIn = {ph: number; walk: number; still: number; t: number; seed: number; dt: number; live: boolean
+  /** a gesture, a line, a look somewhere: only the posture is his */ busy: boolean
+  /** on his feet with his body his own (not seated, kneeling, riding, carrying or cheering) */ on: boolean}
+/** a body the carriage can be laid on: its options and its bones */
+export type Carrier = {o: {hero?: boolean; reduced?: boolean}; b: Record<string, THREE.Object3D | undefined>}
+const MEM = new WeakMap<object, SwingMem>(), CARRY = newGait()
+/** does this body walk the player's walk? Only the playable hero (`hero: true`, set by the stage), never anybody else of
+ *  rank 0 (the films' Dad is rank 0 too) */
+export const carriesHeroGait = (o: Carrier['o']): boolean => o.hero === true
+/** a new body (strip/build, a look swapped in): the arm swing and the ease start again from it */
+export const forgetCarriage = (h: object): void => { MEM.delete(h) }
+
+/**
+ * The player's carriage for one frame: the wider arm swing over the clip, then the turns of `heroGait` through `turn`
+ * (human.ts's own bone turn). Nothing for anybody but the hero, or when he is not on his feet. Returns whether it was laid.
+ */
+export function heroCarriage(h: Carrier, i: CarriageIn, turn: (bone: string, x: number, y: number, z: number) => void): boolean {
+  if (!carriesHeroGait(h.o) || !i.on) return false
+  let m = MEM.get(h); if (!m) MEM.set(h, m = newSwing())
+  const want = i.busy ? 0 : 1, dt = i.live ? i.dt : 0
+  m.free = i.live ? m.free + (want - m.free) * Math.min(1, dt / FREE_EASE) : want
+  const reduced = !!h.o.reduced
+  swingArms(h.b.upperarm_l, h.b.upperarm_r, m, i.live ? SWAGGER.armSwing * i.walk * m.free * (reduced ? REDUCED : 1) : 0, dt)
+  const g = heroGait(CARRY, i.ph, i.walk, i.still, i.t, i.seed, m.free, reduced)
+  for (let k = 0; k < GAIT_BONES.length; k++) turn(GAIT_BONES[k]!, g[k * 3]!, g[k * 3 + 1]!, g[k * 3 + 2]!)
+  return true
 }

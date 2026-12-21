@@ -1,10 +1,12 @@
 import {describe, expect, it} from 'vitest'
 import {readFileSync} from 'node:fs'
 import * as THREE from 'three'
-import {GAIT_BONES, gaitBand, heroGait, newBand, newGait, newSwing, REDUCED, standInStrut, SWAGGER, swingArms} from '@/lib/life/rush-render/human/heroGait'
+import {CLIP_PHASE, FREE_EASE, forgetCarriage, GAIT_BONES, gaitBand, heroCarriage, heroGait, newBand, newGait, newSwing, REDUCED, standInStrut, SWAGGER, swingArms, type CarriageIn, type Carrier} from '@/lib/life/rush-render/human/heroGait'
+import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
+import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import {HERO_STRIDE, heroMotion, motionFor} from '@/lib/life/rush-render/human/motion'
 import {heroBody} from '@/lib/life/rush-render/human/age'
-import {OWN_PACE, STRUT, strollShare, strutStart, strutStep} from '@/lib/life/hood/strut'
+import {HELD_MAX, OWN_PACE, STRUT, strollShare, strutStart, strutStep} from '@/lib/life/hood/strut'
 import {hoodLevel} from '@/lib/life/hood/level'
 import {STEP, startSim, stepSim, walkPace} from '@/lib/life/rush/sim'
 
@@ -36,13 +38,39 @@ describe('LIFE · the player\'s walk (owner, 21.12.2026: more human, slower, sur
     expect(HERO_STRIDE).toBeGreaterThan(1); expect(HERO_STRIDE).toBeLessThanOrEqual(1.05)
   })
 
-  it('the carriage is the player\'s only (rank 0), on the skinned body and on the stand-in', () => {
-    const human = src('lib/life/rush-render/human/human.ts'), figure = src('lib/life/rush-render/figure.ts'), stage = src('lib/life/rush-render/stage.ts')
-    const call = human.indexOf('heroGait(GAIT'), guard = human.lastIndexOf('if (h.o.rank === 0', call)
-    expect(call).toBeGreaterThan(0); expect(guard).toBeGreaterThan(0); expect(call - guard).toBeLessThan(600)
-    expect(human.match(/heroGait\(/g)?.length).toBe(1); expect(human.match(/swingArms\(/g)?.length).toBe(1)
-    expect(figure).toMatch(/\.hero \? standInStrut\(/)
-    expect(stage.match(/hero: true/g)?.length).toBe(1) // only the player's own stand-in is marked
+  it('only the playable hero struts: the films\' rank-0 Dad, the named and the crowd do not', () => {
+    const bones = () => Object.fromEntries(['spine_01', 'spine_02', 'spine_03', 'neck_01', 'head', 'clavicle_l', 'clavicle_r', 'upperarm_l', 'upperarm_r'].map(n => [n, new THREE.Object3D()]))
+    const inp: CarriageIn = {ph: 0.1, walk: 1, still: 0, t: 3, seed: 0.2, dt: 1 / 30, live: true, busy: false, on: true}
+    const turned = (o: Carrier['o']) => { const h: Carrier = {o, b: bones()}; let n = 0; for (let i = 0; i < 30; i++) heroCarriage(h, inp, (_b, x, y, z) => { if (x || y || z) n++ }); return n }
+    // the films (cine.ts) make the hero AND Dad rank 0: rank is not the gate, the stage's `hero` flag is
+    expect(turned({rank: 0} as Carrier['o'])).toBe(0)
+    expect(turned({rank: 1} as Carrier['o'])).toBe(0)
+    expect(turned({rank: 2} as Carrier['o'])).toBe(0)
+    expect(turned({hero: false})).toBe(0)
+    expect(turned({hero: true})).toBeGreaterThan(30)
+    // and not when he is off his feet (seated, kneeling, riding, carrying, cheering)
+    const h: Carrier = {o: {hero: true}, b: bones()}; let n = 0
+    heroCarriage(h, {...inp, on: false}, () => { n++ }); expect(n).toBe(0)
+    // the films' people and the street never carry the flag; the stage's player and his stand-in do
+    expect(src('lib/life/rush-render/cine/cine.ts')).not.toMatch(/hero: true/)
+    expect(src('lib/life/rush-render/stage.ts').match(/hero: true/g)?.length).toBe(2)
+  })
+
+  it('the hips roll and turn WITH the casual walk\'s own pelvis (read from the clip), and the settle is on its heel strikes', async () => {
+    const buf = readFileSync('public/life/assets/clips/ual.glb'), loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder)
+    const g = await new Promise<{scene: THREE.Group; animations: THREE.AnimationClip[]}>((ok, no) => loader.parse(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength), '', ok as never, no))
+    const clipW = g.animations.find(a => a.name === 'ual_walk')!, mixer = new THREE.AnimationMixer(g.scene), act = mixer.clipAction(clipW); act.play()
+    const pelvis = g.scene.getObjectByName('pelvis')!, footL = g.scene.getObjectByName('foot_l')!, N = 60, qs: THREE.Quaternion[] = [], fy: number[] = []
+    for (let i = 0; i < N; i++) { act.time = clipW.duration * i / N; mixer.update(0); g.scene.updateMatrixWorld(true); qs.push(pelvis.getWorldQuaternion(new THREE.Quaternion())); fy.push(footL.getWorldPosition(new THREE.Vector3()).y) }
+    const mean = new THREE.Quaternion(0, 0, 0, 0); for (const q of qs) { mean.x += q.x; mean.y += q.y; mean.z += q.z; mean.w += q.w } mean.normalize()
+    const clipRoll: number[] = [], clipYaw: number[] = [], ours: [number[], number[]] = [[], []], buf3 = newGait(), s1 = GAIT_BONES.indexOf('spine_01') * 3
+    qs.forEach((q, i) => { const d = q.clone().multiply(mean.clone().invert()); clipRoll.push(d.z * Math.sign(d.w)); clipYaw.push(d.y * Math.sign(d.w)); heroGait(buf3, i / N, 1, 0, 0, 0, 0, false); ours[0].push(buf3[s1 + 2]!); ours[1].push(buf3[s1 + 1]!) })
+    const corr = (a: number[], b: number[]) => { const ma = a.reduce((x, y) => x + y) / a.length, mb = b.reduce((x, y) => x + y) / b.length; let n = 0, da = 0, db = 0; a.forEach((v, i) => { n += (v - ma) * (b[i]! - mb); da += (v - ma) ** 2; db += (b[i]! - mb) ** 2 }); return n / Math.sqrt(da * db) }
+    expect(corr(clipRoll, ours[0]), 'roll with the clip').toBeGreaterThan(0.95)
+    expect(corr(clipYaw, ours[1]), 'turn with the clip').toBeGreaterThan(0.95)
+    expect(CLIP_PHASE.roll).toBeCloseTo(-Math.PI / 2, 2)
+    // the left foot comes down just before the stride's start: the settle's dip (φ = 0 and ½) is on the heel strikes
+    const lowest = fy.indexOf(Math.min(...fy)) / N; expect(lowest).toBeGreaterThan(0.05); expect(lowest).toBeLessThan(0.4) // flat on the ground through the left stance
   })
 
   it('a stroll is a walk, not a jog: his body\'s own casual walk, the planted foot sliding by under 5 % at every age', () => {
@@ -82,6 +110,47 @@ describe('LIFE · the player\'s walk (owner, 21.12.2026: more human, slower, sur
     const sp = strutStep(strutStart(), {x: 0, z: -1, sprint: true}, STEP, share); expect(sp.z).toBe(-1)
   })
 
+  it('a long hold then easing off is a walk again at once; sprint with the legs gone is the jog, not the old pace', () => {
+    const share = strollShare(heroBody(30), WALK), g = strutStart()
+    for (let i = 0; i < 60 / STEP; i++) strutStep(g, {x: 0, z: -1, sprint: false}, STEP, share)
+    expect(g.held).toBe(HELD_MAX)
+    let z = 0; for (let i = 0; i < 0.35 / STEP; i++) z = strutStep(g, {x: 0, z: -0.6, sprint: false}, STEP, share).z
+    expect(Math.abs(z)).toBeCloseTo(share, 3)
+    // in the sim: a minute held, then eased off, and within half a second he walks
+    let s = startSim(l); const g2 = strutStart()
+    for (let i = 0; i < 60 / STEP; i++) s = stepSim(l, s, strutStep(g2, {x: 0, z: -1, sprint: false, act: false}, STEP, share))
+    for (let i = 0; i < 0.5 / STEP; i++) s = stepSim(l, s, strutStep(g2, {x: 0, z: -0.6, sprint: false, act: false}, STEP, share))
+    expect(s.speed).toBeLessThan(share * WALK * 1.1)
+    // sprint held until the legs go: on the steps the legs cannot sprint he is held to his jog, not the old full pace
+    const spent = (strut: boolean) => { let r = startSim(l); const g3 = strutStart(); let sum = 0, n = 0
+      for (let i = 0; i < 40 / STEP; i++) { const inp = {x: 0, z: -1, sprint: true, act: false}, can = r.stamina > 0.05
+        r = stepSim(l, r, strut ? strutStep(g3, inp, STEP, share, can) : inp); if (i * STEP > 30) { sum += r.speed; n++ } }
+      return {mean: sum / n} }
+    expect(spent(true).mean).toBeLessThan(spent(false).mean)
+    expect(strutStep(strutStart(), {x: 0, z: -1, sprint: true}, STEP, share, false).z).toBeCloseTo(-STRUT.cruise, 5)
+  })
+
+  it('busy and free ease into each other (no snap of the glance or the arm swing), and a new body starts afresh', () => {
+    const b = () => Object.fromEntries(['spine_01', 'spine_02', 'spine_03', 'neck_01', 'head', 'clavicle_l', 'clavicle_r', 'upperarm_l', 'upperarm_r'].map(n => [n, new THREE.Object3D()]))
+    const h: Carrier = {o: {hero: true}, b: b()}, hy: number[] = []
+    // standing at a moment of a full glance (t where the look is held), then a line starts
+    let tLook = -1; const g = newGait(), hd = GAIT_BONES.indexOf('head') * 3
+    for (let t = 0; t < 30; t += 0.05) { heroGait(g, 0, 0, 1, t, 0.4, 1, false); if (Math.abs(g[hd + 1]!) > 0.15) { tLook = t; break } }
+    expect(tLook).toBeGreaterThanOrEqual(0)
+    const inp: CarriageIn = {ph: 0, walk: 0, still: 1, t: tLook, seed: 0.4, dt: 1 / 60, live: true, busy: false, on: true}
+    for (let i = 0; i < 10; i++) heroCarriage(h, inp, () => undefined)
+    for (let i = 0; i < 30; i++) heroCarriage(h, {...inp, busy: true}, (bone, _x, y) => { if (bone === 'head') hy.push(y) })
+    for (let i = 1; i < hy.length; i++) expect(Math.abs(hy[i]! - hy[i - 1]!), 'per frame at 60 fps').toBeLessThan(0.3 * (1 / 60) / FREE_EASE * 1.5)
+    expect(Math.abs(hy[hy.length - 1]!)).toBeLessThan(Math.abs(hy[0]!) * 0.2)
+    // a look swapped in (strip/build): the swing memory goes, so the arms start from the new body, not from a stale mean
+    const human = src('lib/life/rush-render/human/human.ts')
+    expect(human).toMatch(/function strip\(h: Human\): void \{\n\s+forgetCarriage\(h\)/); expect(human).toMatch(/function build\(h: Human, a: CharAsset\): void \{\n\s+forgetCarriage\(h\)/)
+    forgetCarriage(h)
+    h.b.upperarm_l!.quaternion.setFromAxisAngle(new THREE.Vector3(1, 0, 0), 0.5); const before = h.b.upperarm_l!.quaternion.clone()
+    heroCarriage(h, {...inp, walk: 1, still: 0}, () => undefined)
+    expect(h.b.upperarm_l!.quaternion.angleTo(before)).toBeLessThan(1e-6) // the first frame of a new body only learns its mean
+  })
+
   it('reduced motion keeps the posture and lowers every sway', () => {
     const full = newGait(), red = newGait(), peak = (b: Float32Array) => b.map(Math.abs)
     let swayF = 0, swayR = 0
@@ -102,7 +171,7 @@ describe('LIFE · the player\'s walk (owner, 21.12.2026: more human, slower, sur
 
   it('the head stays level over the hips\' roll, and standing he cocks a hip, shrugs and looks round now and then', () => {
     const g = newGait(), i1 = GAIT_BONES.indexOf('spine_01') * 3, i2 = GAIT_BONES.indexOf('spine_02') * 3, i3 = GAIT_BONES.indexOf('spine_03') * 3, n = GAIT_BONES.indexOf('neck_01') * 3, h = GAIT_BONES.indexOf('head') * 3
-    heroGait(g, 0.25, 1, 0, 0.01, 0, 0, false)
+    heroGait(g, 0, 1, 0, 0.01, 0, 0, false)
     const trunk = g[i1 + 2]! + g[i2 + 2]! + g[i3 + 2]!, total = trunk + g[n + 2]! + g[h + 2]!
     expect(Math.abs(g[i1 + 2]!)).toBeGreaterThan(0.03); expect(Math.abs(total)).toBeLessThan(Math.abs(g[i1 + 2]!) * 0.25)
     let cock = 0, shrug = 0, look = 0
@@ -132,12 +201,13 @@ describe('LIFE · the player\'s walk (owner, 21.12.2026: more human, slower, sur
     expect(gaitBand(band, 1, 1.4, 1.3, 5, 0.9, 1)).toBe(band)
     expect(standInStrut(o, 0.3, 1, 0, 1, 0, false)).toBe(o)
     const file = src('lib/life/rush-render/human/heroGait.ts')
-    for (const fn of ['heroGait', 'swingArms', 'standInStrut', 'gaitBand']) {
+    for (const fn of ['heroGait', 'swingArms', 'standInStrut', 'gaitBand', 'heroCarriage']) {
       const start = file.indexOf(`export function ${fn}(`), body = file.slice(start, file.indexOf('\n}\n', start))
       expect(body, fn).not.toMatch(/new [A-Z]|\[\]|\{[a-z]+:/)
     }
-    const human = src('lib/life/rush-render/human/human.ts'), at = human.indexOf('if (h.o.rank === 0 && !sit'), block = human.slice(at, human.indexOf('\n  }\n', at))
-    expect(block).not.toMatch(/new [A-Z]|\[\]/) // the swing memory is made once per player (newSwing) and kept
-    expect(block.match(/newSwing\(\)/g)?.length).toBe(1); expect(block).toMatch(/if \(!sw\)/)
+    const human = src('lib/life/rush-render/human/human.ts'), at = human.indexOf('if (carriesHeroGait(h.o))'), block = human.slice(at, human.indexOf('turning = null }', at))
+    expect(at).toBeGreaterThan(0); expect(block).not.toMatch(/new [A-Z]|\[\]|\{[a-z]+:|Object\.assign/)
+    const host = src('components/clubs/life/hood/HoodHost.tsx'), call = host.slice(host.indexOf('strutStep(strutRef.current'), host.indexOf('strutStep(strutRef.current') + 200)
+    expect(call).not.toMatch(/\{\.\.\.input\}|heroBody\(/) // the fixed step reuses one input and the age's share
   })
 })

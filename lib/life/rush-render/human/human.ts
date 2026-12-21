@@ -16,7 +16,7 @@ import {reachTwoBone} from './ik'
 import {MOOD_ROWS, speak, U, UNITS} from './face'
 import {castWear, type Mien} from './castWear'
 import {heroMotion, motionFor, type Motion} from './motion'
-import {GAIT_BONES, gaitBand, heroGait, newBand, newGait, newSwing, SWAGGER, swingArms, type SwingMem} from './heroGait'
+import {carriesHeroGait, forgetCarriage, gaitBand, heroCarriage, newBand, type CarriageIn} from './heroGait'
 import {leadKey, leads} from './leads'
 import {signatures, signatureName, dressTop, wornDenim} from './signatures'
 import {makeAccessories} from './accessories'
@@ -53,6 +53,8 @@ export type HumanOptions = {
   /** a cast-book person on a generic body: his id, so the body takes his own face (castWear.ts) */
   leadFallback?: string
   face?: string
+  /** the playable hero (the stage's player, not the films' rank-0 people): he walks his own walk (heroGait.ts) */
+  hero?: boolean
   /** the player's reduced-motion setting: his carriage keeps its posture and less of its sway (heroGait.ts) */
   reduced?: boolean
 }
@@ -109,8 +111,10 @@ const PROC = ['spine_01', 'spine_02', 'spine_03', 'neck_01', 'head', 'eye_l', 'e
 const HAND = [...PROC, 'upperarm_l', 'upperarm_r', 'lowerarm_l', 'lowerarm_r'] as const
 /** the bones `turn` can turn: the hand-turned ones and the upper arms (the player's carriage, heroGait.ts) */
 const TURNED = [...PROC, 'upperarm_l', 'upperarm_r'] as const
-/** the player's carriage: one scratch buffer, and each player's arm swing memory (heroGait.ts) */
-const GAIT = newGait(), BAND = newBand(), SWING = new WeakMap<object, SwingMem>()
+/** the walk band's scratch, and what the player's carriage reads each frame (heroGait.ts) */
+const BAND = newBand(), CIN: CarriageIn = {ph: 0, walk: 0, still: 0, t: 0, seed: 0, dt: 0, live: false, busy: false, on: false}
+let turning: Human | null = null
+const turnHero = (bone: string, x: number, y: number, z: number) => { if (turning) turn(turning, bone, x, y, z) }
 /** past this many metres a face's brows, lashes, eyes, mouth and catch-lights are not drawn */
 export const FINE = 16
 const ONCE = new Set(['sit', 'crouch_to_child', 'hand_on_shoulder', 'hug', 'put_scarf_on', 'ruffle_hair', 'kick_ball', 'laugh_body'])
@@ -265,6 +269,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
     return out
   }
   function build(h: Human, a: CharAsset): void {
+    forgetCarriage(h)
     if (gone || h.dead) return
     const o = h.o, model = SkeletonUtils.clone(a.scene)
     const era=period(a.id), mature=era===2
@@ -430,6 +435,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
   const looks = new Map<Human, LookRow>()
   /** the old body goes: its clips, its bones and everything hung on them (scarf, bag, catch-lights), its shadow */
   function strip(h: Human): void {
+    forgetCarriage(h)
     h.mixer?.stopAllAction(); if (h.model) { h.mixer?.uncacheRoot(h.model); h.model.traverse(n => { const sk = (n as THREE.SkinnedMesh).skeleton; if (sk) sk.dispose() }); h.root.remove(h.model) }
     if (h.blob) h.root.remove(h.blob)
     Object.assign(h, {asset: null, model: null, mixer: null, acts: new Map(), b: {}, qb: {}, qi: {}, mem: [], morph: [], mouth: [], fine: [], far: false, tails: [], pack: null, scarf: [], blob: null})
@@ -685,13 +691,10 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   if (gest === 'kick' && !kickClip) { const kk = Math.sin(clamp(S.gT / 0.45, 0, 1) * Math.PI); turn(h, 'thigh_r', -kk * 1.0, 0, 0) }
   // the player's own walk and stance (owner, 21.12.2026: sure of himself, unhurried, a little swagger; heroGait.ts): only
   // him, only on his feet with his body his own (a gesture, a line or a look somewhere keeps only the posture)
-  if (h.o.rank === 0 && !sit && !kneel && !cy && !st.carry && !cheer) {
-    const free = gest || talking || upName || st.gaze ? 0 : 1, walkW = moving * (1 - run)
-    let sw = SWING.get(h); if (!sw) SWING.set(h, sw = newSwing())
-    swingArms(h.b.upperarm_l, h.b.upperarm_r, sw, live && free ? SWAGGER.armSwing * walkW * (h.o.reduced ? 0.5 : 1) : 0, live ? dt : 0)
-    const g = heroGait(GAIT, S.ph, walkW, still, t, S.seed, free, !!h.o.reduced)
-    for (let i = 0; i < GAIT_BONES.length; i++) turn(h, GAIT_BONES[i]!, g[i * 3]!, g[i * 3 + 1]!, g[i * 3 + 2]!)
-  }
+  if (carriesHeroGait(h.o)) { turning = h
+    CIN.ph = S.ph; CIN.walk = moving * (1 - run); CIN.still = still; CIN.t = t; CIN.seed = S.seed; CIN.dt = dt; CIN.live = live
+    CIN.busy = !!(gest || talking || upName || st.gaze); CIN.on = !sit && !kneel && !cy && !st.carry && !cheer
+    heroCarriage(h, CIN, turnHero); turning = null }
   // the eyes get there before the head, and are never quite still
   if (live) { S.sac -= dt; if (S.sac < 0) { S.sac = 0.5 + Math.random() * (st.gaze ? 2.4 : 1.5); const r = st.gaze ? 0.12 : 0.45; S.sx = (Math.random() - 0.5) * 2 * r; S.sy = (Math.random() - 0.5) * r } }
   const ex = clamp((st.eyeX ?? 0) + S.sx + clamp((wantY - S.hy) * 2.2, -1, 1), -1, 1) * 0.42, ey = clamp(-(st.eyeY ?? 0) + S.sy + clamp((wantX - S.hx) * 2, -0.8, 0.8), -1, 1) * 0.3
