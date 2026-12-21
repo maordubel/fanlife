@@ -1,0 +1,293 @@
+{
+ "note": "LIFE \u00b7 the grounds, built and baked in Blender 4.2 (scripts/life/blender/ground_kit.py, pack.py). CC0 sources only; the baked albedo carries ambient occlusion (sky occlusion, no sun), the normal map is tangent space, OpenGL.",
+ "tool": "Blender 4.2.9 LTS, Cycles CPU bake",
+ "sources": [
+  {
+   "id": "Concrete034",
+   "site": "ambientCG",
+   "url": "https://ambientcg.com/view?id=Concrete034",
+   "download": "https://ambientcg.com/get?file=Concrete034_1K-JPG.zip",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+   "id": "Concrete044B",
+   "site": "ambientCG",
+   "url": "https://ambientcg.com/view?id=Concrete044B",
+   "download": "https://ambientcg.com/get?file=Concrete044B_1K-JPG.zip",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+   "id": "Metal049A",
+   "site": "ambientCG",
+   "url": "https://ambientcg.com/view?id=Metal049A",
+   "download": "https://ambientcg.com/get?file=Metal049A_1K-JPG.zip",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+   "id": "PaintedPlaster017",
+   "site": "ambientCG",
+   "url": "https://ambientcg.com/view?id=PaintedPlaster017",
+   "download": "https://ambientcg.com/get?file=PaintedPlaster017_1K-JPG.zip",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+   "id": "Plaster003",
+   "site": "ambientCG",
+   "url": "https://ambientcg.com/view?id=Plaster003",
+   "download": "https://ambientcg.com/get?file=Plaster003_1K-JPG.zip",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+ ],
+ "assets": [
+  {
+   "id": "bloom-skin",
+   "kind": "surface",
+   "metres": 6,
+   "what": "Bloomfield from 2020: the punched light cladding on its rails, round holes on a staggered grid graded by size from the foot of each panel to its top, the stand in shade behind; the phone gets a wider pitch (less shimmer at a distance)",
+   "sources": [
+    "Metal049A",
+    "Concrete034"
+   ],
+   "files": {
+    "desk": {
+     "map": "/life/blender/ground/bloom-skin-1024.webp",
+     "normal": "/life/blender/ground/bloom-skin-normal-1024.webp",
+     "px": 1024,
+     "bytes": 151184
+    },
+    "lite": {
+     "map": "/life/blender/ground/bloom-skin-512.webp",
+     "normal": "/life/blender/ground/bloom-skin-normal-512.webp",
+     "px": 512,
+     "bytes": 35194
+    }
+   }
+  },
+  {
+   "id": "bloom-frame",
+   "kind": "surface",
+   "metres": 6,
+   "what": "Bloomfield 2019: the rebuilt frame in bare formed concrete, panel joints and tie holes",
+   "sources": [
+    "Concrete034"
+   ],
+   "files": {
+    "desk": {
+     "map": "/life/blender/ground/bloom-frame-1024.webp",
+     "normal": "/life/blender/ground/bloom-frame-normal-1024.webp",
+     "px": 1024,
+     "bytes": 251882
+    },
+    "lite": {
+     "map": "/life/blender/ground/bloom-frame-512.webp",
+     "normal": "/life/blender/ground/bloom-frame-normal-512.webp",
+     "px": 512,
+     "bytes": 50820
+    }
+   }
+  },
+  {
+   "id": "terrace-soffit",
+   "kind": "surface",
+   "metres": 6,
+   "what": "a concrete terrace's underside from the pavement: the steps, the raker, the drip grooves",
+   "sources": [
+    "Concrete044B"
+   ],
+   "files": {
+    "desk": {
+     "map": "/life/blender/ground/terrace-soffit-1024.webp",
+     "normal": "/life/blender/ground/terrace-soffit-normal-1024.webp",
+     "px": 1024,
+     "bytes": 304454
+    },
+    "lite": {
+     "map": "/life/blender/ground/terrace-soffit-512.webp",
+     "normal": "/life/blender/ground/terrace-soffit-normal-512.webp",
+     "px": 512,
+     "bytes": 62592
+    }
+   }
+  },
+  {
+   "id": "tlv-wall",
+   "kind": "surface",
+   "metres": [
+    16,
+    6.2
+   ],
+   "what": "Tel Aviv's International Style block: lime plaster, the slab band and sill course of every storey; four different 4 m bays (pipes, a patch where a unit hung, a repaired plinth, a vent), the rain's streaks",
+   "sources": [
+    "PaintedPlaster017",
+    "Plaster003"
+   ],
+   "files": {
+    "desk": {
+     "map": "/life/blender/ground/tlv-wall-1024.webp",
+     "normal": "/life/blender/ground/tlv-wall-normal-1024.webp",
+     "px": 1024,
+     "bytes": 510876
+    },
+    "lite": {
+     "map": "/life/blender/ground/tlv-wall-512.webp",
+     "normal": "/life/blender/ground/tlv-wall-normal-512.webp",
+     "px": 512,
+     "bytes": 48912
+    }
+   }
+  },
+  {
+   "id": "tlv-wall-old",
+   "kind": "surface",
+   "metres": [
+    16,
+    6.2
+   ],
+   "what": "the same block before 2000, the plaster further gone",
+   "sources": [
+    "PaintedPlaster017",
+    "Plaster003"
+   ],
+   "files": {
+    "desk": {
+     "map": "/life/blender/ground/tlv-wall-old-1024.webp",
+     "normal": "/life/blender/ground/tlv-wall-normal-1024.webp",
+     "px": 1024,
+     "bytes": 505260
+    },
+    "lite": {
+     "map": "/life/blender/ground/tlv-wall-old-512.webp",
+     "normal": "/life/blender/ground/tlv-wall-normal-512.webp",
+     "px": 512,
+     "bytes": 49340
+    }
+   }
+  },
+  {
+   "id": "ath-wall",
+   "kind": "surface",
+   "metres": [
+    16,
+    6.2
+   ],
+   "what": "the Athens polykatoikia: the slab edges and columns of its concrete frame, the render between; four different bays (soil and gas pipes, an electricity box, a conduit), drips under each slab",
+   "sources": [
+    "Plaster003",
+    "Concrete034"
+   ],
+   "files": {
+    "desk": {
+     "map": "/life/blender/ground/ath-wall-1024.webp",
+     "normal": "/life/blender/ground/ath-wall-normal-1024.webp",
+     "px": 1024,
+     "bytes": 558326
+    },
+    "lite": {
+     "map": "/life/blender/ground/ath-wall-512.webp",
+     "normal": "/life/blender/ground/ath-wall-normal-512.webp",
+     "px": 512,
+     "bytes": 64886
+    }
+   }
+  },
+  {
+   "id": "ath-wall-old",
+   "kind": "surface",
+   "metres": [
+    16,
+    6.2
+   ],
+   "what": "the same block before 2000, more stained",
+   "sources": [
+    "Plaster003",
+    "Concrete034"
+   ],
+   "files": {
+    "desk": {
+     "map": "/life/blender/ground/ath-wall-old-1024.webp",
+     "normal": "/life/blender/ground/ath-wall-normal-1024.webp",
+     "px": 1024,
+     "bytes": 548352
+    },
+    "lite": {
+     "map": "/life/blender/ground/ath-wall-old-512.webp",
+     "normal": "/life/blender/ground/ath-wall-normal-512.webp",
+     "px": 512,
+     "bytes": 63406
+    }
+   }
+  },
+  {
+   "id": "leoforos-wall",
+   "kind": "surface",
+   "metres": 12,
+   "what": "Leoforos Alexandras: the 1960s stand's back on the avenue, board-marked concrete, pilasters every 4 m, a band course, rain stains; the spalls repeat every 12 m",
+   "sources": [
+    "Concrete044B"
+   ],
+   "files": {
+    "desk": {
+     "map": "/life/blender/ground/leoforos-wall-1024.webp",
+     "normal": "/life/blender/ground/leoforos-wall-normal-1024.webp",
+     "px": 1024,
+     "bytes": 304434
+    },
+    "lite": {
+     "map": "/life/blender/ground/leoforos-wall-512.webp",
+     "normal": "/life/blender/ground/leoforos-wall-normal-512.webp",
+     "px": 512,
+     "bytes": 62952
+    }
+   }
+  },
+  {
+   "id": "ac-unit",
+   "kind": "surface",
+   "metres": [
+    0.8,
+    0.55
+   ],
+   "what": "a split unit's outdoor box, the front of the box the game hangs beside some of its windows (look/groundKit.ts facadeUnits)",
+   "sources": [
+    "PaintedPlaster017"
+   ],
+   "files": {
+    "desk": {
+     "map": "/life/blender/ground/ac-unit-256.webp",
+     "normal": "/life/blender/ground/ac-unit-normal-256.webp",
+     "px": 256,
+     "bytes": 16672
+    },
+    "lite": {
+     "map": "/life/blender/ground/ac-unit-128.webp",
+     "normal": "/life/blender/ground/ac-unit-normal-128.webp",
+     "px": 128,
+     "bytes": 2176
+    }
+   }
+  },
+  {
+   "id": "floodlight-head",
+   "kind": "model",
+   "what": "a floodlight head: a bank of lamps in its frame, lamps on +z, a unit box",
+   "sources": [],
+   "files": {
+    "desk": {
+     "model": "/life/blender/ground/floodlight-head-lod0.glb",
+     "triangles": 654,
+     "bytes": 49868
+    },
+    "lite": {
+     "model": "/life/blender/ground/floodlight-head-lod1.glb",
+     "triangles": 12,
+     "bytes": 1868
+    }
+   }
+  }
+ ]
+}
