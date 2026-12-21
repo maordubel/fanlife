@@ -10,7 +10,7 @@ and no new draw call.**
 | `tlv-wall`, `tlv-wall-old` | every Tel Aviv block (`district-buildings`), weathered before 2000 | 16 × 6.2 m |
 | `ath-wall`, `ath-wall-old` | every Athens block, the same | 16 × 6.2 m |
 | `ac-unit` | the split units hung beside the street's own windows (`district-facade-units`, one draw) | 0.8 × 0.55 m |
-| `bloom-skin` | Bloomfield from 2020, the punched light cladding (the phone gets a coarser punch, less shimmer) | 6 m |
+| `bloom-skin` | Bloomfield from 2020, the punched light cladding: round holes on a staggered grid (18 cm pitch; 30 cm on the phone), a halftone by hole size from the foot of each panel to its top, the stand in shade behind | 6 m |
 | `bloom-frame` | Bloomfield 2019, the bare rebuilt frame (`district-ground-frame`) | 6 m |
 | `terrace-soffit` | both old grounds, the terrace underside over the pavement (`district-ground-underside`) | 6 m |
 | `leoforos-wall` | Leoforos, the stand's back on Alexandras (`district-ground-wall`) | 12 m |

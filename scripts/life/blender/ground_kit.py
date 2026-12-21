@@ -268,28 +268,66 @@ def target(W, H, name):
 # ---------------------------------------------------------------------------------------------------------------------
 # The tiles. x across, z up, -y toward the viewer; the wall face the game draws is y = 0.
 
-def bloom_skin(ox, oz, cell=0.15, name='bloom-skin'):
-    """6 m: the punched white cladding (aluminium on rails, three panels across, seams at 3 m) and behind it, 0.9 m back,
-    the stand's dark concrete frame with a slab edge, so every hole has the shadow of the stand in it"""
+def hole(me, x0, x1, z0, z1, r, seg, mat):
+    """a cell of sheet (x0..x1, z0..z1, at y = -0.06) with a round hole of radius r at its centre: a ring of quads from the
+    circle out to the cell's edge, the cell's corners among the ring's angles so the sheet closes exactly"""
+    cx, cz, hx, hz = (x0 + x1) / 2, (z0 + z1) / 2, (x1 - x0) / 2, (z1 - z0) / 2
+    if r < 0.012:
+        me.quad([(x0, -0.06, z0), (x1, -0.06, z0), (x1, -0.06, z1), (x0, -0.06, z1)], mat)
+        return
+    corners = [math.atan2(hz, hx), math.atan2(hz, -hx), math.atan2(-hz, -hx) + 2 * math.pi, math.atan2(-hz, hx) + 2 * math.pi]
+    angs = sorted(set([2 * math.pi * k / seg for k in range(seg)] + corners))
+
+    def edge(a):
+        c, s_ = math.cos(a), math.sin(a)
+        t = min(hx / abs(c) if abs(c) > 1e-9 else 1e9, hz / abs(s_) if abs(s_) > 1e-9 else 1e9)
+        return (cx + c * t, -0.06, cz + s_ * t)
+
+    for n in range(len(angs)):
+        a, b = angs[n], angs[(n + 1) % len(angs)] + (2 * math.pi if n + 1 == len(angs) else 0)
+        me.quad([(cx + r * math.cos(a), -0.06, cz + r * math.sin(a)), edge(a), edge(b), (cx + r * math.cos(b), -0.06, cz + r * math.sin(b))], mat)
+
+
+def bloom_skin(ox, oz, pitch=0.18, name='bloom-skin'):
+    """6 m: the punched white cladding (aluminium on rails, panels 2 m across and 3 m high) and behind it, 0.9 m back, the
+    stand's concrete frame with a slab edge, so every hole shows the stand in shade"""
     S = 6.0
     me = Mesh(f'{name}-hi@{int(ox // S)},{int(oz // S)}')
     white = MAT['clad']
     back = MAT['frame-dark']
-    n = int(S / cell)
-    # the punched sheet: a grid of cells, a cell left out where the pattern punches it (never two side by side). The holes
-    # are big (15 cm on desktop, 25 cm on the phone) and thin towards the top of each 3 m panel, with a solid margin by
-    # every seam, so from the gate, 30 m off, the skin reads as a pattern of light over the dark stand, not a white wall
-    for j in range(n):
-        for i in range(n):
-            x0, z0 = i * cell, j * cell
-            u, v = (i + 0.5) / n, (j + 0.5) / n
-            pu, pv = (u * 3) % 1, (v * 2) % 1
-            edge = min(pu, 1 - pu) < 0.04 or min(pv, 1 - pv) < 0.05
-            dens = 0.8 - 0.55 * pv + 0.15 * math.sin(2 * math.pi * (u * 2 + v))
-            hole = not edge and (i + j) % 2 == 0 and ((i * 7 + j * 13) % 11) / 11 < dens
-            if hole:
-                continue
-            me.quad([(ox + x0, -0.06, oz + z0), (ox + x0 + cell, -0.06, oz + z0), (ox + x0 + cell, -0.06, oz + z0 + cell), (ox + x0, -0.06, oz + z0 + cell)], white)
+    # the punched sheet: round holes on a regular staggered grid (each row half a pitch along from the last), the panel's
+    # pattern a halftone made by the holes' size alone: wide at the foot of each 3 m panel, closing towards its top. A solid
+    # margin by every seam; each panel a touch more or less open than its neighbours, so six metres do not read as a tile
+    PW, PH, MX, MZ = 2.0, 3.0, 0.1, 0.16
+    row, rmax, seg = pitch * 0.866, pitch * 0.42, 14
+    for pi in range(3):
+        for pj in range(2):
+            px0, pz0 = pi * PW, pj * PH
+            x0, x1, z0, z1 = px0 + MX, px0 + PW - MX, pz0 + MZ, pz0 + PH - MZ
+            # the seam margins: solid sheet
+            for a, b, c, d in ((px0, px0 + PW, pz0, z0), (px0, px0 + PW, z1, pz0 + PH), (px0, x0, z0, z1), (x1, px0 + PW, z0, z1)):
+                me.quad([(ox + a, -0.06, oz + c), (ox + b, -0.06, oz + c), (ox + b, -0.06, oz + d), (ox + a, -0.06, oz + d)], white)
+            open_ = 0.86 + 0.14 * ((pi * 5 + pj * 3) % 4) / 3
+            nr = int((z1 - z0) / row)
+            zr0 = z0 + ((z1 - z0) - nr * row) / 2
+            if zr0 > z0:
+                me.quad([(ox + x0, -0.06, oz + z0), (ox + x1, -0.06, oz + z0), (ox + x1, -0.06, oz + zr0), (ox + x0, -0.06, oz + zr0)], white)
+                me.quad([(ox + x0, -0.06, oz + zr0 + nr * row), (ox + x1, -0.06, oz + zr0 + nr * row), (ox + x1, -0.06, oz + z1), (ox + x0, -0.06, oz + z1)], white)
+            for r_ in range(nr):
+                cz0 = zr0 + r_ * row
+                cz1 = cz0 + row
+                cz = (cz0 + cz1) / 2
+                up = (cz - pz0) / PH
+                rad = rmax * open_ * (1.0 - 0.72 * up)
+                start = x0 + (pitch / 2 if r_ % 2 else 0.0)
+                k = int((x1 - start) / pitch)
+                # what is left at the row's ends: solid
+                for a, b in ((x0, start), (start + k * pitch, x1)):
+                    if b - a > 1e-4:
+                        me.quad([(ox + a, -0.06, oz + cz0), (ox + b, -0.06, oz + cz0), (ox + b, -0.06, oz + cz1), (ox + a, -0.06, oz + cz1)], white)
+                for c in range(k):
+                    cx0 = start + c * pitch
+                    hole(me, ox + cx0, ox + cx0 + pitch, oz + cz0, oz + cz1, rad, seg, white)
     # panel returns at each seam (a fold of the sheet back to the rail) and the rails behind
     for k in range(3):
         x = ox + k * 2.0
@@ -451,7 +489,7 @@ TILES = {
     'bloom-skin': (6.0, 6.0, bloom_skin),
     'bloom-frame': (6.0, 6.0, bloom_frame),
     'terrace-soffit': (6.0, 6.0, terrace_soffit),
-    'bloom-skin-coarse': (6.0, 6.0, lambda ox, oz: bloom_skin(ox, oz, 0.25, 'bloom-skin-coarse')),
+    'bloom-skin-coarse': (6.0, 6.0, lambda ox, oz: bloom_skin(ox, oz, 0.3, 'bloom-skin-coarse')),
     'leoforos-wall': (12.0, 12.0, leoforos_wall),
     'ac-unit': (0.8, 0.55, ac_unit_tile),
     'tlv-wall': (FW, FH, lambda ox, oz: facade_tlv(ox, oz, 'tlv-wall')),
@@ -465,10 +503,10 @@ MAT = {}
 def materials(tile):
     MAT.clear()
     if tile.startswith('bloom-skin'):
-        # the real cladding reads light, and the stand behind its holes in deep shade: the contrast is what carries the
-        # punched pattern to a phone's screen from the gate
+        # the real cladding reads light, and the stand behind its holes in shade, a mid grey, not black: the holes read as
+        # light and shadow on the sheet from the gate
         MAT['clad'] = pbr('clad', 'Metal049A', tint=(0.97, 0.97, 0.96), repeat=6, size=6, rough=0.45, metal=0.0)
-        MAT['frame-dark'] = pbr('frame-dark', 'Concrete034', tint=(0.3, 0.3, 0.32), repeat=3, size=6)
+        MAT['frame-dark'] = pbr('frame-dark', 'Concrete034', tint=(0.56, 0.56, 0.58), repeat=3, size=6)
     elif tile == 'ac-unit':
         MAT['ac'] = pbr('ac', 'PaintedPlaster017', tint=(0.86, 0.86, 0.84), repeat=1, size=(0.8, 0.55), rough=0.5)
         MAT['dark'] = flat('dark', (0.12, 0.12, 0.13), rough=0.7)

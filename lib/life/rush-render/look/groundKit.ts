@@ -132,6 +132,15 @@ export function splitRate(year: number | null | undefined): number {
 }
 export type FacadeWindow = {x: number; y: number; z: number; ry: number}
 export const UNIT_SIZE = [0.8, 0.55, 0.28] as const
+/**
+ * The district's box units on the town's walls, as many as the street's years had (era.ts: none before the window box,
+ * rare in the 80s), picked by place so the stream that laid them is untouched; `piece` says whether the real piece may
+ * replace the nearest boxes: it is a split condenser, so only in the split's years (`ac-split`, 1995 on).
+ */
+export function eraAirCon<T extends {x: number}>(list: readonly T[], year: number | null | undefined): {here: T[]; piece: boolean} {
+  const k = streetKit(year), f = k.ac ? k.acRate / 0.42 : 0
+  return {here: list.filter((p, i) => kitHash(i * 7919 + Math.round(p.x * 10)) % 1000 < f * 1000), piece: k.ac === 'ac-split'}
+}
 export function unitPlaces(wins: readonly FacadeWindow[], lite: boolean, rate = 0.2): {x: number; y: number; z: number; ry: number}[] {
   const cap = lite ? 300 : 900, out: {x: number; y: number; z: number; ry: number}[] = [], cut = Math.round(rate * 1000)
   if (cut <= 0) return out

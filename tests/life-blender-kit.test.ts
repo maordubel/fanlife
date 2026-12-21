@@ -8,7 +8,7 @@ import {existsSync, readFileSync, statSync} from 'node:fs'
 import sharp from 'sharp'
 import * as THREE from 'three'
 import {describe, expect, it} from 'vitest'
-import {FACADE_REPEAT, FACADE_TILE, GROUND_KIT, ROOF_UV, facadeKit, facadeOffset, facadeUnits, kitModel, kitModelFiles, kitSurface, kitSurfaceFiles, splitRate, unitPlaces, type KitTexLoad} from '@/lib/life/rush-render/look/groundKit'
+import {FACADE_REPEAT, FACADE_TILE, GROUND_KIT, ROOF_UV, facadeKit, facadeOffset, eraAirCon, facadeUnits, kitModel, kitModelFiles, kitSurface, kitSurfaceFiles, splitRate, unitPlaces, type KitTexLoad} from '@/lib/life/rush-render/look/groundKit'
 import {isYellow} from '@/lib/isYellow'
 
 const pub = (url: string) => 'public' + url
@@ -144,10 +144,19 @@ describe('the split units hang beside real windows', () => {
     expect(unitPlaces(wins, false, splitRate(1986))).toEqual([])
     expect(facadeUnits(wins, {lite: false, keep, load: fail, rate: splitRate(1986)})).toBeNull()
     expect(unitPlaces(wins, false, splitRate(1997)).length).toBeLessThan(unitPlaces(wins, false, splitRate(2010)).length / 2)
-    // the district hands the street's year in, and its own box units follow the same table
-    const src = readFileSync('lib/life/rush-render/look/district.ts', 'utf8')
-    expect(src).toContain('facadeUnits(wins, {lite: x.lite, keep, loader, rate: splitRate(x.year)})')
-    expect(src).toMatch(/const acHere = acs\.filter\([^\n]*acF \* 1000\)/)
+  })
+  it("the district's box units follow the same table, and the split condenser piece only in the split's years", () => {
+    const boxes = Array.from({length: 400}, (_, i) => ({x: i * 1.7, y: 6, z: 0}))
+    const at = (y: number) => eraAirCon(boxes, y)
+    expect(at(1966).here).toEqual([]); expect(at(1966).piece).toBe(false)
+    // the window box years: a few boxes, never the split condenser over them
+    for (const y of [1978, 1986, 1994]) { expect(at(y).piece, String(y)).toBe(false); expect(at(y).here.length, String(y)).toBeLessThan(boxes.length * 0.35) }
+    expect(at(1986).here.length).toBeGreaterThan(0)
+    expect(at(1986).here.length).toBeLessThan(at(2010).here.length)
+    for (const y of [1995, 2005, 2021]) expect(at(y).piece, String(y)).toBe(true)
+    expect(at(2010).here.length).toBe(boxes.length)
+    // the same street the same each time
+    expect(at(1999).here).toEqual(at(1999).here)
   })
 })
 

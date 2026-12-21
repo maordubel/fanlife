@@ -258,17 +258,15 @@ export function dressTown(x: TownCtx): Town {
             if (r2() < 0.3 * acF) ac.push([fx - s * 0.35, y + 0.42, z + 1.1, ry])
             if (r2() < 0.06) tvs.push([fx - s * 0.03, y + 1.5, z, ry])
           }
-        } else if (ribbon) {
-          const w = f.W - 1.2
-          round.push([fx - s * 0.6, y, f.zc + 0.3, ry, w]); shade.push([fx - s * 0.015, y - 0.36, f.zc + 0.3, ry, w])
-          if (!grid && r2() < 0.7) trisim.push([fx - s * 0.02, y + 1.3, f.zc, ry, w * 0.7])
-          if (r2() < 0.3) plants.push([fx - s * 1.0, y + 1.1, f.zc + (r2() - 0.5) * w * 0.8])
-          if (r2() < 0.12) laundry.push([fx - s * 0.85, y + 1.5, f.zc + (r2() - 0.5) * w * 0.6, ry])
-          if (r2() < 0.6 * acF) ac.push([fx - s * 0.32, y + 2.2, f.zc + (r2() - 0.5) * f.W * 0.8, ry])
         } else if (row.balconies === 'bauhaus') {
-          // the white Bauhaus balcony: a solid rendered parapet with a rounded end; trisim half down behind it
-          if (r2() < 0.7) { const w = Math.min(f.W - 1, 3.8 + r2() * 3), z = f.zc + (r2() < 0.5 ? -1 : 1) * (f.W / 2 - w / 2 - 0.4)
-            if (district !== 'ptk') {
+          // the white Bauhaus balcony: a solid rendered parapet with a rounded end; trisim half down behind it. On a ribbon
+          // block the balcony is the whole front; both take the same draws of the stream in the same order (roll, width,
+          // side, trisim, laundry, plants, unit, TV), so a ribbon never reshuffles the rest of the street
+          const roll = r2()
+          if (ribbon || roll < 0.7) { const rw = r2(), rs = r2()
+            const w = ribbon ? f.W - 1.2 : Math.min(f.W - 1, 3.8 + rw * 3), z = ribbon ? f.zc + 0.3 : f.zc + (rs < 0.5 ? -1 : 1) * (f.W / 2 - w / 2 - 0.4)
+            if (ribbon) { round.push([fx - s * 0.6, y, z, ry, w]); shade.push([fx - s * 0.015, y - 0.36, z, ry, w]) }
+            else if (district !== 'ptk') {
               const span = Math.min(w, f.W - 1.4)
               if (!district) { round.push([fx - s * 0.6, y, z, ry, w]); shade.push([fx - s * 0.015, y - 0.36, z, ry, w]) }
               else if (span > 1) { const zz = Math.max(f.zc - f.W / 2 + span / 2 + 0.65, z); round.push([fx - s * 0.6, y, zz, ry, span]); shade.push([fx - s * 0.015, y - 0.36, zz, ry, span]) }

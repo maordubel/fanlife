@@ -37,7 +37,7 @@ SOURCES = {aid: {'id': aid, 'site': 'ambientCG', 'url': f'https://ambientcg.com/
 
 # tile: (period in metres, brightness of the albedo's mean, saturation kept, CC0 sets, what it is)
 TILES = {  # tile: (period in metres, albedo mean, saturation kept, CC0 sets, what it is, px desk/lite, the phone's own bake)
-    'bloom-skin': (6, 238, 0.5, ['Metal049A', 'Concrete034'], "Bloomfield from 2020: the punched light cladding on its rails, the stand in shade behind its holes; the phone gets a coarser punch (less shimmer at a distance)", (1024, 512), 'bloom-skin-coarse'),
+    'bloom-skin': (6, 238, 0.5, ['Metal049A', 'Concrete034'], "Bloomfield from 2020: the punched light cladding on its rails, round holes on a staggered grid graded by size from the foot of each panel to its top, the stand in shade behind; the phone gets a wider pitch (less shimmer at a distance)", (1024, 512), 'bloom-skin-coarse'),
     'bloom-frame': (6, 200, 0.5, ['Concrete034'], 'Bloomfield 2019: the rebuilt frame in bare formed concrete, panel joints and tie holes', (1024, 512), None),
     'terrace-soffit': (6, 196, 0.35, ['Concrete044B'], "a concrete terrace's underside from the pavement: the steps, the raker, the drip grooves", (1024, 512), None),
     'tlv-wall': ([16, 6.2], 214, 0.3, ['PaintedPlaster017', 'Plaster003'], "Tel Aviv's International Style block: lime plaster, the slab band and sill course of every storey; four different 4 m bays (pipes, a patch where a unit hung, a repaired plinth, a vent), the rain's streaks", (1024, 512), None),

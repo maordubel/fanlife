@@ -48,7 +48,7 @@
    "id": "bloom-skin",
    "kind": "surface",
    "metres": 6,
-   "what": "Bloomfield from 2020: the punched light cladding on its rails, the stand in shade behind its holes; the phone gets a coarser punch (less shimmer at a distance)",
+   "what": "Bloomfield from 2020: the punched light cladding on its rails, round holes on a staggered grid graded by size from the foot of each panel to its top, the stand in shade behind; the phone gets a wider pitch (less shimmer at a distance)",
    "sources": [
     "Metal049A",
     "Concrete034"
@@ -58,13 +58,13 @@
      "map": "/life/blender/ground/bloom-skin-1024.webp",
      "normal": "/life/blender/ground/bloom-skin-normal-1024.webp",
      "px": 1024,
-     "bytes": 91378
+     "bytes": 151184
     },
     "lite": {
      "map": "/life/blender/ground/bloom-skin-512.webp",
      "normal": "/life/blender/ground/bloom-skin-normal-512.webp",
      "px": 512,
-     "bytes": 18604
+     "bytes": 35194
     }
    }
   },

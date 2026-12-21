@@ -30,8 +30,7 @@ import {STREET_SOLIDS} from '@/lib/life/hood/district/streetSolids'
 import {laneMarks} from '@/lib/life/hood/district/laneMarks'
 import {seatProp, type StreetSeats} from '@/lib/life/hood/district/streetSeats'
 import {dressScans, scanHidden} from './scans'
-import {FACADE_REPEAT, ROOF_UV, facadeKit, facadeOffset, facadeUnits, kitHash, kitModel, kitSurface, splitRate} from './groundKit'
-import {streetKit} from '@/lib/life/hood/era'
+import {FACADE_REPEAT, ROOF_UV, eraAirCon, facadeKit, facadeOffset, facadeUnits, kitHash, kitModel, kitSurface, splitRate} from './groundKit'
 
 type V = {x: number; z: number}
 export type DistrictCtx = {
@@ -1651,10 +1650,11 @@ function dressFronts(x: DistrictCtx, G: THREE.Group, walls: Wall[], roofs: {c: V
   // the air-conditioners: the nearest ones (walls sorted by the way home) are the real unit, the rest stay boxes
   // as many as the street's years had (lib/life/hood/era.ts: none before the window box, rare in the 80s); picked by place,
   // so the random stream that laid them is untouched
-  const eraAc = streetKit(x.year), acF = eraAc.ac ? eraAc.acRate / 0.42 : 0
-  const acHere = acs.filter((p, i) => kitHash(i * 7919 + Math.round(p.x * 10)) % 1000 < acF * 1000)
+  // the real piece is a split condenser (Poly Haven exterior_aircon_unit): only in the split's years; before them the boxes
+  const {here: acHere, piece: acPiece} = eraAirCon(acs, x.year)
   const acCap = lite ? 60 : 160, acNear = acHere.slice(0, acCap)
-  realPieces(G, keep, 'aircon', batch(G, keep, box.clone(), std('#c9c6bf'), acNear), acNear, 'district-aircon')
+  const acBoxes = batch(G, keep, box.clone(), std('#c9c6bf'), acNear)
+  if (acPiece) realPieces(G, keep, 'aircon', acBoxes, acNear, 'district-aircon')
   batch(G, keep, box.clone(), std('#c9c6bf'), acHere.slice(acCap))
   // a planter or a crate of the day's fruit at the door of some shops on the way, and the shop's stool
   realPieces(G, keep, 'planter-2', [], planters, 'district-planter')
@@ -2003,7 +2003,10 @@ function dressKerbs(x: DistrictCtx, G: THREE.Group, d: District) {
  * thing (a plant, a unit, a peg) at SMALL, the balconies, parapets, trisim and doors with the trim at MID. A batch the town
  * updates every frame (`userData.live`: the TVs) stays whole.
  */
-function townCells(G: THREE.Group, fg: THREE.Object3D) {
+export function townCells(G: THREE.Group, fg: THREE.Object3D, keep: DistrictCtx['keep']): number {
+  // one id for the small things' cells and one for the trim's: each a fate of its own, which the bench checks (wholeSplit)
+  const small = ++WHOLE_ID, trim = ++WHOLE_ID
+  let made = 0
   const span = 192, m4 = new THREE.Matrix4(), p3 = new THREE.Vector3(), s3 = new THREE.Vector3(), q4 = new THREE.Quaternion(), col = new THREE.Color()
   const ims: THREE.InstancedMesh[] = []
   fg.traverse(o => { const im = o as THREE.InstancedMesh; if (im.isInstancedMesh && im.count > 0 && !im.userData.live) ims.push(im) })
@@ -2016,15 +2019,16 @@ function townCells(G: THREE.Group, fg: THREE.Object3D) {
     if (!im.geometry.boundingSphere) im.geometry.computeBoundingSphere()
     const rad = (im.geometry.boundingSphere?.radius ?? 1) * big
     for (const idx of cells.values()) {
-      const c = new THREE.InstancedMesh(im.geometry, im.material, idx.length)
+      const c = keep(new THREE.InstancedMesh(im.geometry, im.material, idx.length))
       idx.forEach((i, j) => { im.getMatrixAt(i, m4); c.setMatrixAt(j, m4); if (im.instanceColor) { im.getColorAt(i, col); c.setColorAt(j, col) } })
       c.computeBoundingSphere(); c.castShadow = im.castShadow; c.receiveShadow = im.receiveShadow; c.frustumCulled = true
       c.name = im.name || 'district-town-front'; c.userData.noMirror = true
-      if (rad <= 0.9) c.userData.detail = Math.max(0.4, rad); else c.userData.mid = true
-      G.add(c)
+      if (rad <= 0.9) { c.userData.detail = Math.max(0.4, rad); c.userData.whole = small } else { c.userData.mid = true; c.userData.whole = trim }
+      G.add(c); made++
     }
     im.removeFromParent(); im.dispose()
   }
+  return made
 }
 
 /* ───────────── the town's own fronts on the real walls: town.ts builds them on a made-up straight row (every wall laid
@@ -2071,7 +2075,7 @@ function dressTownFronts(x: DistrictCtx, G: THREE.Group, walls: Wall[], d: Distr
     if (ls.isLineSegments) { const a = ls.geometry.attributes.position as THREE.BufferAttribute; for (let i = 0; i < a.count; i++) { p3.fromBufferAttribute(a, i); const s = slotAt(p3.z); if (s) { p3.applyMatrix4(s.M); a.setXYZ(i, p3.x, p3.y, p3.z) } } a.needsUpdate = true; ls.geometry.computeBoundingSphere(); ls.frustumCulled = true }
   })
   root.remove(fg); G.add(fg); fg.name = 'district-town-fronts'
-  townCells(G, fg)
+  townCells(G, fg, x.keep)
   frame.tick = (sim, t, dt) => { try { town.update(sim, t, dt) } catch { /* the laundry keeps still */ } }
   return N
 }
