@@ -116,6 +116,9 @@ export function intoBox(g: THREE.BufferGeometry, c: {x: number; y: number; z: nu
 
 type Put = {x: number; y: number; z: number; ry?: number; sx?: number; sy?: number; sz?: number}
 const M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), P = new THREE.Vector3(), S = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0)
+/** the layer a piece's shadow caster lives on: drawn by the sun's shadow camera (stage.ts enables it there), never by the
+ *  lens, so a near piece can cast the shadow of its coarse shape (kitDress.ts kitParked) */
+export const SHADOW_LAYER = 3
 export type KitFate = {whole?: number; mid?: boolean; detail?: number}
 /** instances a piece over a list of boxes, cut by area as the district's own batches are (look/district.ts batch): a small
  *  thing (`fate.detail`) in 96 m cells, what reads at every distance (`fate.mid`, or no fate) in 192 m cells. The fate is

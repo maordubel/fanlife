@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import {busKind, carIntoBox, carMix, instanceKit, intoBox, kitMaterial, lampKind, loadKit, lod, pickKind, type CarKind, type KitFate} from './kit'
+import {busKind, carIntoBox, carMix, instanceKit, intoBox, kitMaterial, lampKind, loadKit, lod, pickKind, SHADOW_LAYER, type CarKind, type KitFate} from './kit'
 
 /**
  * The district's hooks for the Blender pieces (kit.ts): each takes the procedural meshes it replaces and the boxes they
@@ -9,6 +9,8 @@ type Keep = <T extends {dispose(): void}>(x: T) => T
 type Put = {x: number; y: number; z: number; ry?: number; sx?: number; sy?: number; sz?: number}
 export type KitCtx = {lite: boolean; year?: number | null; keep: Keep}
 
+/** look/district.ts FAR_LAYER: off the lens, where cityDetail keeps a far shape until its cell comes near */
+const FAR_LAYER = 1 << 1
 const gone = (list: readonly THREE.Object3D[]) => { for (const o of list) o.removeFromParent() }
 /** the district was taken down before the pack arrived (district.ts dispose stamps `userData.gone` on its group): nothing
  *  is built into it, nothing is handed to its keep() */
@@ -39,12 +41,26 @@ export function kitParked(G: THREE.Group, x: KitCtx, old: boolean, cars: readonl
     for (const k of by.keys()) { const g = kit.geometry(`${k}_${lod(x.lite)}`); if (!g) return false; geos.set(k, x.keep(carIntoBox(g, old))) }
     const mat = x.keep(kitMaterial(kit.atlas, {trim: lens}))
     // the sun's shadow on a desk, as the drawn cars cast it (batch(..., !lite)): only the two pilot streets have a contact
-    // mask, and a car with neither floats in daylight. A phone draws no sun shadow from the street's cars, as before
+    // mask, and a car with neither floats in daylight. It is the coarse car's (lod1, 200 triangles) on the shadow camera's
+    // own layer: the near car is not drawn a second time into the map. A phone draws no sun shadow from the cars, as before
     const fate = fateOf(replaces, geos.values().next().value!, true)
-    for (const [k, list] of by) instanceKit(G, geos.get(k)!, mat, list.map(c => c.p), {name: 'district-parked', colours: list.map(c => new THREE.Color(c.paint)), shadow: !x.lite, keep: x.keep, fate})
+    for (const [k, list] of by) {
+      const ims = instanceKit(G, geos.get(k)!, mat, list.map(c => c.p), {name: 'district-parked', colours: list.map(c => new THREE.Color(c.paint)), keep: x.keep, fate})
+      const coarse = x.lite ? undefined : kit.geometry(`${k}_lod1`)
+      if (coarse) { const sg = x.keep(carIntoBox(coarse, old)); for (const im of ims) G.add(shadowOf(im, sg, x)) }
+    }
     gone(replaces)
     return true
   })
+}
+
+/** a caster of `im`'s instances in a coarser shape, seen only by the sun's shadow camera (SHADOW_LAYER): no fate, the
+ *  shadow camera's own box (a few tens of metres round the player) is its distance */
+function shadowOf(im: THREE.InstancedMesh, g: THREE.BufferGeometry, x: KitCtx): THREE.InstancedMesh {
+  const sh = new THREE.InstancedMesh(g, im.material, im.count); x.keep(sh as unknown as {dispose(): void})
+  sh.instanceMatrix = im.instanceMatrix; sh.computeBoundingSphere()
+  sh.castShadow = true; sh.receiveShadow = false; sh.layers.set(SHADOW_LAYER); sh.name = 'district-parked-shadow'
+  return sh
 }
 
 /** the street lamps' poles: the decade's lamp (a cast-iron lantern post before 1990, a galvanised post-top after) in the
@@ -53,7 +69,21 @@ export function kitLamps(poles: THREE.InstancedMesh, x: KitCtx): Promise<boolean
   return loadKit('props', x.lite).then(kit => {
     const g = kit?.geometry(`${lampKind(x.year)}_${lod(x.lite)}`)
     if (!kit || !g || dead(poles)) return false
-    poles.geometry = x.keep(g.clone().translate(0, -3.25, 0)); poles.material = x.keep(kitMaterial(kit.atlas)); poles.computeBoundingSphere()
+    const mat = x.keep(kitMaterial(kit.atlas)), near = x.keep(g.clone().translate(0, -3.25, 0))
+    const coarse = x.lite ? undefined : kit.geometry(`${lampKind(x.year)}_lod1`), parent = poles.parent
+    if (!coarse || !parent) { poles.geometry = near; poles.material = mat; poles.computeBoundingSphere(); return true }
+    // a desk: the near lamps in the full lamp, the rest of the street's in its coarse shape (40 triangles, near the drawn
+    // pole's 32), in 192 m cells that change over as the trees do (look/district.ts cityDetail, `userData.lod`): never cut,
+    // as the single pole mesh never was, and one draw per cell on the lens at a time
+    const far = x.keep(coarse.clone().translate(0, -3.25, 0)), cells = new Map<string, number[]>(), m = new THREE.Matrix4()
+    for (let i = 0; i < poles.count; i++) { poles.getMatrixAt(i, m); const k = Math.floor(m.elements[12]! / 192) + ':' + Math.floor(m.elements[14]! / 192); const c = cells.get(k); if (c) c.push(i); else cells.set(k, [i]) }
+    for (const idx of cells.values()) {
+      const pair = [near, far].map(geo => { const im = new THREE.InstancedMesh(geo, mat, idx.length); x.keep(im as unknown as {dispose(): void})
+        idx.forEach((pi, i) => { poles.getMatrixAt(pi, m); im.setMatrixAt(i, m) }); im.computeBoundingSphere(); im.receiveShadow = true; im.name = 'district-lamp'; return im })
+      pair[1]!.layers.mask = FAR_LAYER; pair[0]!.userData.lod = pair[1]
+      parent.add(...pair)
+    }
+    poles.removeFromParent()
     return true
   })
 }
