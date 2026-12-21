@@ -73,7 +73,7 @@ describe('LIFE · the Blender pieces: what they cost', () => {
     const before = oldPole.index!.count / 3 + oldHead.index!.count / 3
     for (const k of ['lamp-old', 'lamp-new']) expect(manifest.tris[`${k}_lod0`]! + headTris, k).toBeLessThanOrEqual(before)
     // a phone keeps the street-weight pass's own head (7 x 5); the lamp's coarse shape (42 / 40) is 16-18 triangles over its
-    // 6-sided pole (24), the lantern's cage or the post-top's hood: held there, about a thousand on a street of sixty lamps
+    // 6-sided pole (24), the lantern's cage or the post-top's hood; held there, and only within 90 m (past it the drawn pole)
     const tris = (g: THREE.BufferGeometry) => g.index!.count / 3
     const liteBefore = tris(new THREE.CylinderGeometry(0.07, 0.1, 6.5, 6)) + tris(new THREE.SphereGeometry(0.22, 7, 5))
     for (const k of ['lamp-old', 'lamp-new']) expect(manifest.tris[`${k}_lod1`]! + tris(new THREE.SphereGeometry(0.22, 7, 5)), k).toBeLessThanOrEqual(liteBefore + 20)
@@ -201,7 +201,7 @@ describe('LIFE · the Blender pieces: when they do not arrive', () => {
     expect(await kitShelters(H, ctx, [{x: 0, z: 0, ry: 0}], [])).toBe(true)
     expect((H.children[0] as THREE.InstancedMesh).userData.detail).toBeCloseTo(box.boundingSphere!.radius, 5)
   })
-  it('a desk\'s lamps: the full lamp near, its coarse shape down the street, changed over by cell as the trees are', async () => {
+  it('the lamps: the Blender lamp near, the drawn pole down the street, changed over by cell as the trees are', async () => {
     const atlas = {map: new THREE.Texture(), orm: new THREE.Texture(), normal: new THREE.Texture()}
     const geos: Record<string, THREE.BufferGeometry> = {}
     setKitLoader(async () => ({pack: 'props', geometry: (n: string) => (geos[n] ??= new THREE.BoxGeometry(0.3, 6.8, 0.3).translate(0, 3.4, 0)), atlas} as Kit))
@@ -211,7 +211,7 @@ describe('LIFE · the Blender pieces: when they do not arrive', () => {
     expect(poles.parent).toBeNull()
     const near = G.children.filter(o => o.userData.lod) as THREE.InstancedMesh[]
     expect(near.length).toBe(2); expect(near.reduce((a, m) => a + m.count, 0)).toBe(3)
-    for (const m of near) { const lo = m.userData.lod as THREE.InstancedMesh; expect(lo.parent).toBe(G); expect(lo.layers.mask).toBe(1 << 1); expect(lo.count).toBe(m.count) }
+    for (const m of near) { const lo = m.userData.lod as THREE.InstancedMesh; expect(lo.parent).toBe(G); expect(lo.layers.mask).toBe(1 << 1); expect(lo.count).toBe(m.count); expect(lo.geometry).toBe(poles.geometry); expect(lo.material).toBe(poles.material) }
     expect(G.children.length).toBe(4)
   })
   it('a district taken down before the pack arrives is left alone', async () => {
