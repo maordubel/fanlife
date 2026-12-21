@@ -1,13 +1,18 @@
-"""LIFE · the grounds' Blender kit (owner, 21.12.2026: "a realistic graphics upgrade with Blender").
+"""LIFE · the Blender kit: the street's facades and the grounds (owner, 21.12.2026: "a realistic graphics upgrade with Blender").
 
 Builds, in Blender, the surfaces of the two pilot grounds as real geometry with real CC0 materials, and bakes them down
 (Cycles, CPU) onto the flat walls the game already draws, so the picture gets the relief, the shadow in every hole and
-seam, and the grain of real concrete, at zero extra triangles and zero extra draws:
+seam, and the grain of real concrete, at no extra triangle on a wall and no extra draw (the split units, one instanced
+draw for the street, are the one addition):
 
+  tlv-wall(-old)   the Tel Aviv International Style block, four different 4 m bays by two storeys (weathered before 2000)
+  ath-wall(-old)   the Athens polykatoikia, the same
+  ac-unit          the split unit the game hangs beside its own windows
   bloom-skin       Bloomfield from 2020: the punched white cladding on its rails, the stand's dark frame behind the holes
   bloom-frame      Bloomfield 2019: the rebuilt frame, bare, in formed concrete with its tie holes and panel joints
   terrace-soffit   both grounds: the underside of a concrete terrace seen from the pavement, the steps and the rakers
-  leoforos-wall    Leoforos Alexandras: the 1960s back of the stand on the avenue, board-marked concrete and pilasters
+  bloom-skin-coarse the phone's Bloomfield skin, a coarser punch (less shimmer at a distance)
+  leoforos-wall    Leoforos Alexandras: the 1960s back of the stand on the avenue, board-marked concrete and pilasters (12 m)
 
 and one model, the floodlight head (a bank of lamps in its frame), LOD0 for the desk and LOD1 for the phone, as GLB.
 
@@ -49,8 +54,12 @@ SETS = {
     'bloom-skin': ['Metal049A', 'Concrete034'],
     'bloom-frame': ['Concrete034'],
     'terrace-soffit': ['Concrete044B'],
-    'leoforos-wall': ['Concrete044B', 'Plaster003'],
+    'leoforos-wall': ['Concrete044B'],
     'heads': [],
+    'bloom-skin-coarse': ['Metal049A', 'Concrete034'],
+    'ac-unit': ['PaintedPlaster017'],
+    'tlv-wall': ['PaintedPlaster017', 'Plaster003'], 'tlv-wall-old': ['PaintedPlaster017', 'Plaster003'],
+    'ath-wall': ['Plaster003', 'Concrete034'], 'ath-wall-old': ['Plaster003', 'Concrete034'],
 }
 
 
@@ -259,14 +268,13 @@ def target(W, H, name):
 # ---------------------------------------------------------------------------------------------------------------------
 # The tiles. x across, z up, -y toward the viewer; the wall face the game draws is y = 0.
 
-def bloom_skin(ox, oz):
+def bloom_skin(ox, oz, cell=0.075, name='bloom-skin'):
     """6 m: the punched white cladding (aluminium on rails, three panels across, seams at 3 m) and behind it, 0.9 m back,
     the stand's dark concrete frame with a slab edge, so every hole has the shadow of the stand in it"""
     S = 6.0
-    me = Mesh(f'bloom-skin-hi@{int(ox // S)},{int(oz // S)}')
+    me = Mesh(f'{name}-hi@{int(ox // S)},{int(oz // S)}')
     white = MAT['clad']
     back = MAT['frame-dark']
-    cell = 0.075
     n = int(S / cell)
     # the punched sheet: a grid of cells, a cell left out where the pattern punches it. The holes thin towards the top of
     # each 3 m panel and leave a solid margin by every seam (the white skin reads as a pattern of light, never a sieve)
@@ -277,7 +285,7 @@ def bloom_skin(ox, oz):
             pu, pv = (u * 3) % 1, (v * 2) % 1
             edge = min(pu, 1 - pu) < 0.04 or min(pv, 1 - pv) < 0.05
             dens = 0.55 - 0.4 * pv + 0.12 * math.sin(2 * math.pi * (u * 2 + v))
-            hole = not edge and ((i * 7 + j * 13) % 11) / 11 < dens and (i + j) % 2 == 0
+            hole = not edge and ((i * 7 + j * 13) % 11) / 11 < dens and ((i + j) % 2 == 0 or cell > 0.1)
             if hole:
                 continue
             me.quad([(ox + x0, -0.06, oz + z0), (ox + x0 + cell, -0.06, oz + z0), (ox + x0 + cell, -0.06, oz + z0 + cell), (ox + x0, -0.06, oz + z0 + cell)], white)
@@ -337,77 +345,108 @@ def terrace_soffit(ox, oz):
 
 
 def leoforos_wall(ox, oz):
-    """4 m: the back of a 1960s Athens stand: board-marked concrete (boards 0.18 m), a pilaster 0.5 m wide standing 0.22 m
-    proud every 4 m, a band course at the top of the tile, rain stains run down from it"""
-    S = 4.0
+    """12 m: the back of a 1960s Athens stand: board-marked concrete (boards 0.1875 m), pilasters 0.5 m wide standing
+    0.22 m proud every 4 m (each a little different, as cast), a band course, rain stains run down from it. 12 m, not 4,
+    so the concrete's spalls repeat only every 12 m along the avenue"""
+    S = 12.0
     me = Mesh(f'leoforos-wall-hi@{int(ox // S)},{int(oz // S)}')
     c = MAT['wall']
     me.box(ox, ox + S, 0.0, 0.3, oz, oz + S, c)
-    # every other board stands 6 mm proud of the face; 20 boards of 0.185 m close the tile under the band course
-    for k in range(0, 20, 2):
-        z = oz + k * 0.185
-        me.box(ox, ox + S, -0.006, 0.0, z + 0.004, z + 0.181, c)
-    me.box(ox + 1.75, ox + 2.25, -0.22, 0.0, oz, oz + S, c)
-    me.box(ox, ox + S, -0.12, 0.0, oz + S - 0.3, oz + S, c)
+    for k in range(0, 64, 2):                       # every other board 6 mm proud; 64 boards close the tile
+        z = oz + k * 0.1875
+        me.box(ox, ox + S, -0.006, 0.0, z + 0.004, z + 0.1835, c)
+    for x0, w, d in ((1.75, 0.5, 0.22), (5.72, 0.54, 0.2), (9.78, 0.48, 0.23)):
+        me.box(ox + x0, ox + x0 + w, -d, 0.0, oz, oz + S, c)
+    me.box(ox, ox + S, -0.12, 0.0, oz + 7.7, oz + 8.0, c)
     return me.done()
 
 
 # ---------------------------------------------------------------------------------------------------------------------
 # The facade kit: the street's walls (look/district.ts `district-buildings`, one material for every block, each block
-# tinted by its own plaster colour in vertex colour). A tile is two bays of 4 m by two storeys of 3.1 m (the game's storey,
-# the rhythm its windows keep), so a wall repeats only every 8 m and every second floor. No window is baked: the game
+# tinted by its own plaster colour in vertex colour). A tile is four bays of 4 m by two storeys of 3.1 m (the game's storey,
+# the rhythm its windows keep), so a wall repeats only every 16 m and every second floor. No window is baked: the game
 # draws its own panes over the wall. What is baked is what lives between them.
 
-FW, FH, ST = 8.0, 6.2, 3.1
-
-
-def ac_unit(me, x, z, mat, grille):
-    """a split unit's outdoor box on its brackets, its grille and fan ring in relief, 0.8 x 0.55 x 0.28 m"""
-    me.box(x, x + 0.8, -0.3, -0.02, z, z + 0.55, mat)
-    me.box(x + 0.08, x + 0.5, -0.31, -0.3, z + 0.07, z + 0.48, grille)
-    for k in range(6):
-        zz = z + 0.09 + k * 0.065
-        me.box(x + 0.08, x + 0.5, -0.33, -0.31, zz, zz + 0.02, mat)
-    for b in (x + 0.1, x + 0.7):
-        me.box(b, b + 0.04, -0.3, 0.0, z - 0.06, z, grille)
+FW, FH, ST = 16.0, 6.2, 3.1
+# The plain patch every facade tile keeps (no pipe, patch, column or vent): the roofs read this one texel
+# (look/groundKit.ts ROOF_UV), so a roof is the block's plaster and never a slice of the wall's features
+ROOF_X, ROOF_Z = 15.0, 4.52
 
 
 def facade_tlv(ox, oz, tile):
     """Tel Aviv, the International Style block (1930s-60s): smooth lime plaster, the floor slab read as a thin projecting
-    band at every storey (the horizontal line the style is known for), a sill course under the window band, a cast-iron
-    rainwater pipe, a split unit hung under one window, patched plaster where a unit was taken off"""
+    band at every storey (the horizontal line the style is known for), a sill course under the window band. Four bays of
+    4 m that differ (the game starts each building at its own bay, by a hash of its id): a rainwater pipe, render patched
+    where a unit was taken off, a second pipe with its clamps, a repaired plinth and a vent. No air-conditioner is baked:
+    the game hangs its units beside its own windows (groundKit.ts facadeUnits)."""
     me = Mesh(f'{tile}-hi@{int(round(ox / FW))},{int(round(oz / FH))}')
-    P, B, PATCH, AC, DARK = MAT['plaster'], MAT['band'], MAT['patch'], MAT['ac'], MAT['dark']
+    P, B, PATCH, DARK = MAT['plaster'], MAT['band'], MAT['patch'], MAT['dark']
     me.box(ox, ox + FW, 0.0, 0.3, oz, oz + FH, P)
     for f in range(2):
         z = oz + f * ST
         me.box(ox, ox + FW, -0.05, 0.0, z - 0.09, z + 0.09, B)             # the slab band
-        me.box(ox, ox + FW, -0.025, 0.0, z + 0.86, z + 0.92, B)            # the sill course
-    me.box(ox + 6.62, ox + 6.72, -0.12, -0.02, oz, oz + FH, DARK)          # the pipe
-    for f in range(2):
-        me.box(ox + 6.58, ox + 6.76, -0.14, 0.0, oz + f * ST + 1.6, oz + f * ST + 1.66, DARK)  # its clamps
-    me.box(ox + 2.3, ox + 3.25, -0.004, 0.0, oz + ST + 2.15, oz + ST + 2.8, PATCH)  # where an old unit hung
-    ac_unit(me, ox + 0.95, oz + 2.25, AC, DARK)
+        me.box(ox, ox + 9.6, -0.025, 0.0, z + 0.86, z + 0.92, B)           # the sill course (stops where a later
+        me.box(ox + 10.4, ox + FW, -0.025, 0.0, z + 0.86, z + 0.92, B)     # owner cut it back)
+    for x0 in (3.62, 11.3):                                                 # two rainwater pipes and their clamps
+        me.box(ox + x0, ox + x0 + 0.1, -0.12, -0.02, oz, oz + FH, DARK)
+        for f in range(2):
+            me.box(ox + x0 - 0.04, ox + x0 + 0.14, -0.14, 0.0, oz + f * ST + 1.6, oz + f * ST + 1.66, DARK)
+    me.box(ox + 4.6, ox + 5.5, -0.004, 0.0, oz + ST + 2.15, oz + ST + 2.8, PATCH)   # where an old unit hung
+    me.box(ox + 12.3, ox + 15.2, -0.006, 0.0, oz + 0.12, oz + 1.05, PATCH)          # the plinth, repaired
+    me.box(ox + 13.4, ox + 13.62, -0.03, 0.0, oz + ST + 2.5, oz + ST + 2.72, DARK)  # a kitchen vent
     return me.done()
 
 
 def facade_ath(ox, oz, tile):
-    """Athens, the polykatoikia (1960s-80s): the concrete frame shows, the slab edge a deep band at every storey and a
-    column at the party line, the infill in rough off-white render, a drip groove under each slab, two split units and
-    their drains, the pipes of the flats run down the face"""
+    """Athens, the polykatoikia (1960s-80s): the concrete frame shows, the slab edge a deep band at every storey and its
+    columns, the infill in rough off-white render, a drip groove under each slab. Four bays that differ: a column at the
+    party line and one at 10 m, the soil pipe and the flats' gas line, an electricity box, a conduit run along a slab.
+    No air-conditioner is baked (the game hangs its units beside its own windows)."""
     me = Mesh(f'{tile}-hi@{int(round(ox / FW))},{int(round(oz / FH))}')
-    P, C, AC, DARK = MAT['plaster'], MAT['concrete'], MAT['ac'], MAT['dark']
+    P, C, DARK = MAT['plaster'], MAT['concrete'], MAT['dark']
     me.box(ox, ox + FW, 0.0, 0.3, oz, oz + FH, P)
     for f in range(2):
         z = oz + f * ST
         me.box(ox, ox + FW, -0.06, 0.0, z - 0.16, z + 0.16, C)             # the slab edge
         me.box(ox, ox + FW, -0.07, -0.06, z - 0.16, z - 0.13, DARK)        # its drip groove
-    me.box(ox - 0.22, ox + 0.22, -0.08, 0.0, oz, oz + FH, C)               # the column at the party line
+    for x0, w in ((0.0, 0.44), (10.0, 0.4)):                                # the frame's columns
+        me.box(ox + x0 - w / 2, ox + x0 + w / 2, -0.08, 0.0, oz, oz + FH, C)
     me.box(ox + 5.1, ox + 5.16, -0.08, -0.02, oz, oz + FH, DARK)           # a soil pipe
     me.box(ox + 5.3, ox + 5.34, -0.06, -0.02, oz, oz + FH, DARK)           # and the flats' gas line
-    ac_unit(me, ox + 1.4, oz + 2.2, AC, DARK)
-    ac_unit(me, ox + 6.2, oz + ST + 2.2, AC, DARK)
-    me.box(ox + 1.75, ox + 1.77, -0.2, -0.18, oz + 0.4, oz + 2.2, DARK)    # a condensate hose down the wall
+    me.box(ox + 12.9, ox + 13.4, -0.12, 0.0, oz + 1.1, oz + 1.75, DARK)    # the electricity box
+    me.box(ox + 13.1, ox + 13.14, -0.05, -0.01, oz, oz + 1.1, DARK)        # its cable down
+    me.box(ox + 10.3, ox + FW, -0.1, -0.06, oz + ST + 0.22, oz + ST + 0.26, DARK)  # a conduit along the slab
+    return me.done()
+
+
+def ac_unit_tile(ox, oz):
+    """the split unit the game hangs beside a window (0.8 x 0.55 m front): casing, the fan's round grille over a dark
+    recess, the louvre panel, the brand-free badge plate; baked alone onto the front of the game's box"""
+    me = Mesh(f'ac-unit-hi@{int(round(ox / 0.8))},{int(round(oz / 0.55))}')
+    A, D = MAT['ac'], MAT['dark']
+    cx, cz, r = ox + 0.29, oz + 0.275, 0.2
+    me.box(ox, ox + 0.8, 0.07, 0.25, oz, oz + 0.55, A)                      # the casing behind its front sheet
+    me.box(ox + 0.07, ox + 0.51, 0.06, 0.07, oz + 0.055, oz + 0.495, D)     # the recess behind the grille
+    # the casing's front with the fan's hole: rows of thin strips leave a round opening
+    n = 22
+    for k in range(n):
+        z0 = oz + k * 0.55 / n
+        z1 = z0 + 0.55 / n
+        zm = (z0 + z1) / 2 - cz
+        half = math.sqrt(max(0.0, r * r - zm * zm))
+        if half <= 0:
+            me.box(ox, ox + 0.8, -0.005, 0.0, z0, z1, A)
+        else:
+            me.box(ox, cx - half, -0.005, 0.0, z0, z1, A)
+            me.box(cx + half, ox + 0.8, -0.005, 0.0, z0, z1, A)
+    for k in range(9):                                                      # the grille's bars over the hole
+        z = cz - r + (k + 0.5) * 2 * r / 9
+        me.box(cx - r, cx + r, -0.018, -0.008, z - 0.004, z + 0.004, A)
+    me.box(cx - 0.05, cx + 0.05, -0.02, 0.0, cz - 0.05, cz + 0.05, A)       # the hub
+    for k in range(10):                                                     # the louvres at the side
+        z = oz + 0.06 + k * 0.045
+        me.box(ox + 0.58, ox + 0.76, -0.012, 0.0, z, z + 0.02, A)
+    me.box(ox + 0.6, ox + 0.74, -0.008, 0.0, oz + 0.03, oz + 0.055, D)      # the plate (no brand)
     return me.done()
 
 
@@ -415,7 +454,9 @@ TILES = {
     'bloom-skin': (6.0, 6.0, bloom_skin),
     'bloom-frame': (6.0, 6.0, bloom_frame),
     'terrace-soffit': (6.0, 6.0, terrace_soffit),
-    'leoforos-wall': (4.0, 4.0, leoforos_wall),
+    'bloom-skin-coarse': (6.0, 6.0, lambda ox, oz: bloom_skin(ox, oz, 0.15, 'bloom-skin-coarse')),
+    'leoforos-wall': (12.0, 12.0, leoforos_wall),
+    'ac-unit': (0.8, 0.55, ac_unit_tile),
     'tlv-wall': (FW, FH, lambda ox, oz: facade_tlv(ox, oz, 'tlv-wall')),
     'tlv-wall-old': (FW, FH, lambda ox, oz: facade_tlv(ox, oz, 'tlv-wall-old')),
     'ath-wall': (FW, FH, lambda ox, oz: facade_ath(ox, oz, 'ath-wall')),
@@ -426,9 +467,13 @@ MAT = {}
 
 def materials(tile):
     MAT.clear()
-    if tile == 'bloom-skin':
-        MAT['clad'] = pbr('clad', 'Metal049A', tint=(0.93, 0.93, 0.91), repeat=6, size=6, rough=0.45, metal=0.0)
-        MAT['frame-dark'] = pbr('frame-dark', 'Concrete034', tint=(0.32, 0.32, 0.33), repeat=3, size=6)
+    if tile.startswith('bloom-skin'):
+        # the real cladding reads light: a pale skin, and the stand behind its holes in shade, not in black
+        MAT['clad'] = pbr('clad', 'Metal049A', tint=(0.96, 0.96, 0.95), repeat=6, size=6, rough=0.45, metal=0.0)
+        MAT['frame-dark'] = pbr('frame-dark', 'Concrete034', tint=(0.6, 0.6, 0.61), repeat=3, size=6)
+    elif tile == 'ac-unit':
+        MAT['ac'] = pbr('ac', 'PaintedPlaster017', tint=(0.86, 0.86, 0.84), repeat=1, size=(0.8, 0.55), rough=0.5)
+        MAT['dark'] = flat('dark', (0.12, 0.12, 0.13), rough=0.7)
     elif tile == 'bloom-frame':
         g = grime_png('frame-grime', 6, 19, streaks=True)
         MAT['concrete'] = pbr('concrete', 'Concrete034', tint=(0.9, 0.89, 0.86), repeat=3, size=6, grime=g, grime_tint=(0.72, 0.7, 0.67))
@@ -438,16 +483,16 @@ def materials(tile):
         MAT['soffit'] = pbr('soffit', 'Concrete044B', tint=(0.82, 0.8, 0.76), repeat=3, size=6, grime=g)
         MAT['joint'] = flat('joint', (0.3, 0.3, 0.3))
     elif tile == 'leoforos-wall':
-        g = grime_png('leo-grime', 4, 1963, streaks=True)
-        MAT['wall'] = pbr('wall', 'Concrete044B', tint=(1.0, 0.98, 0.94), repeat=2, size=4, grime=g, grime_tint=(0.6, 0.58, 0.54))
+        g = grime_png('leo-grime', 12, 1963, streaks=True)
+        MAT['wall'] = pbr('wall', 'Concrete044B', tint=(1.0, 0.98, 0.94), repeat=1, size=12, grime=g, grime_tint=(0.6, 0.58, 0.54))
     elif tile.startswith('tlv-wall') or tile.startswith('ath-wall'):
         old = tile.endswith('-old')
         tlv = tile.startswith('tlv')
-        stains = [(0.125, 0.215, 0.36)] if tlv else [(0.18, 0.27, 0.355), (0.78, 0.87, 0.855)]
+        # drips under the vent (Tel Aviv) and the electricity box (Athens); never over the roof's plain patch
+        stains = [(0.8375, 0.851, 0.9)] if tlv else [(0.806, 0.8375, 0.177)]
         g = grime_png(tile + '-grime', 8, 31 if tlv else 47, streaks=True, heavy=old, storeys=2, stains=stains)
         dirt = (0.62, 0.6, 0.56) if old else (0.8, 0.78, 0.74)
         sz, rep2 = (FW, FH), (4, 3)
-        MAT['ac'] = flat('ac', (0.82, 0.82, 0.8), rough=0.5)
         MAT['dark'] = flat('dark', (0.2, 0.2, 0.21), rough=0.6)
         if tile.startswith('tlv'):
             MAT['plaster'] = pbr('plaster', 'PaintedPlaster017', tint=(0.97, 0.96, 0.93), repeat=rep2, size=sz, grime=g, grime_tint=dirt)
@@ -559,8 +604,10 @@ def bake_tile(t, W, H, build):
     s = reset()
     MAT.clear()
     materials(t)
-    for i in (-1, 0, 1):
-        for j in (-1, 0, 1):
+    # a wall tile is baked among its eight neighbours (seamless); a piece that stands alone (the unit) by itself
+    alone = t == 'ac-unit'
+    for i in ((0,) if alone else (-1, 0, 1)):
+        for j in ((0,) if alone else (-1, 0, 1)):
             build(i * W, j * H)
     low, m = target(W, H, t)
     bpy.ops.object.select_all(action='DESELECT')

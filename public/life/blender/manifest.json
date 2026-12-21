@@ -48,7 +48,7 @@
    "id": "bloom-skin",
    "kind": "surface",
    "metres": 6,
-   "what": "Bloomfield from 2020: the punched white cladding, the stand's frame dark behind its holes",
+   "what": "Bloomfield from 2020: the punched light cladding on its rails, the stand in shade behind its holes; the phone gets a coarser punch (less shimmer at a distance)",
    "sources": [
     "Metal049A",
     "Concrete034"
@@ -58,13 +58,13 @@
      "map": "/life/blender/ground/bloom-skin-1024.webp",
      "normal": "/life/blender/ground/bloom-skin-normal-1024.webp",
      "px": 1024,
-     "bytes": 79342
+     "bytes": 104172
     },
     "lite": {
      "map": "/life/blender/ground/bloom-skin-512.webp",
      "normal": "/life/blender/ground/bloom-skin-normal-512.webp",
      "px": 512,
-     "bytes": 42604
+     "bytes": 30700
     }
    }
   },
@@ -118,10 +118,10 @@
    "id": "tlv-wall",
    "kind": "surface",
    "metres": [
-    8,
+    16,
     6.2
    ],
-   "what": "Tel Aviv's International Style block: lime plaster, the slab band and sill course of every storey, a rainwater pipe, a split unit, patched render, the rain's streaks",
+   "what": "Tel Aviv's International Style block: lime plaster, the slab band and sill course of every storey; four different 4 m bays (pipes, a patch where a unit hung, a repaired plinth, a vent), the rain's streaks",
    "sources": [
     "PaintedPlaster017",
     "Plaster003"
@@ -131,13 +131,13 @@
      "map": "/life/blender/ground/tlv-wall-1024.webp",
      "normal": "/life/blender/ground/tlv-wall-normal-1024.webp",
      "px": 1024,
-     "bytes": 468318
+     "bytes": 481230
     },
     "lite": {
      "map": "/life/blender/ground/tlv-wall-512.webp",
      "normal": "/life/blender/ground/tlv-wall-normal-512.webp",
      "px": 512,
-     "bytes": 50774
+     "bytes": 47382
     }
    }
   },
@@ -145,7 +145,7 @@
    "id": "tlv-wall-old",
    "kind": "surface",
    "metres": [
-    8,
+    16,
     6.2
    ],
    "what": "the same block before 2000, the plaster further gone",
@@ -156,15 +156,15 @@
    "files": {
     "desk": {
      "map": "/life/blender/ground/tlv-wall-old-1024.webp",
-     "normal": "/life/blender/ground/tlv-wall-old-normal-1024.webp",
+     "normal": "/life/blender/ground/tlv-wall-normal-1024.webp",
      "px": 1024,
-     "bytes": 465652
+     "bytes": 470304
     },
     "lite": {
      "map": "/life/blender/ground/tlv-wall-old-512.webp",
-     "normal": "/life/blender/ground/tlv-wall-old-normal-512.webp",
+     "normal": "/life/blender/ground/tlv-wall-normal-512.webp",
      "px": 512,
-     "bytes": 51694
+     "bytes": 48360
     }
    }
   },
@@ -172,10 +172,10 @@
    "id": "ath-wall",
    "kind": "surface",
    "metres": [
-    8,
+    16,
     6.2
    ],
-   "what": "the Athens polykatoikia: the concrete slab edge and column of its frame, the render between, pipes and two split units, drips under each slab",
+   "what": "the Athens polykatoikia: the slab edges and columns of its concrete frame, the render between; four different bays (soil and gas pipes, an electricity box, a conduit), drips under each slab",
    "sources": [
     "Plaster003",
     "Concrete034"
@@ -185,13 +185,13 @@
      "map": "/life/blender/ground/ath-wall-1024.webp",
      "normal": "/life/blender/ground/ath-wall-normal-1024.webp",
      "px": 1024,
-     "bytes": 535748
+     "bytes": 546778
     },
     "lite": {
      "map": "/life/blender/ground/ath-wall-512.webp",
      "normal": "/life/blender/ground/ath-wall-normal-512.webp",
      "px": 512,
-     "bytes": 65694
+     "bytes": 65940
     }
    }
   },
@@ -199,7 +199,7 @@
    "id": "ath-wall-old",
    "kind": "surface",
    "metres": [
-    8,
+    16,
     6.2
    ],
    "what": "the same block before 2000, more stained",
@@ -210,39 +210,64 @@
    "files": {
     "desk": {
      "map": "/life/blender/ground/ath-wall-old-1024.webp",
-     "normal": "/life/blender/ground/ath-wall-old-normal-1024.webp",
+     "normal": "/life/blender/ground/ath-wall-normal-1024.webp",
      "px": 1024,
-     "bytes": 528834
+     "bytes": 538908
     },
     "lite": {
      "map": "/life/blender/ground/ath-wall-old-512.webp",
-     "normal": "/life/blender/ground/ath-wall-old-normal-512.webp",
+     "normal": "/life/blender/ground/ath-wall-normal-512.webp",
      "px": 512,
-     "bytes": 64628
+     "bytes": 65228
     }
    }
   },
   {
    "id": "leoforos-wall",
    "kind": "surface",
-   "metres": 4,
-   "what": "Leoforos Alexandras: the 1960s stand's back on the avenue, board-marked concrete, pilasters, rain stains",
+   "metres": 12,
+   "what": "Leoforos Alexandras: the 1960s stand's back on the avenue, board-marked concrete, pilasters every 4 m, a band course, rain stains; the spalls repeat every 12 m",
    "sources": [
-    "Concrete044B",
-    "Plaster003"
+    "Concrete044B"
    ],
    "files": {
     "desk": {
      "map": "/life/blender/ground/leoforos-wall-1024.webp",
      "normal": "/life/blender/ground/leoforos-wall-normal-1024.webp",
      "px": 1024,
-     "bytes": 278868
+     "bytes": 304434
     },
     "lite": {
      "map": "/life/blender/ground/leoforos-wall-512.webp",
      "normal": "/life/blender/ground/leoforos-wall-normal-512.webp",
      "px": 512,
-     "bytes": 56378
+     "bytes": 62952
+    }
+   }
+  },
+  {
+   "id": "ac-unit",
+   "kind": "surface",
+   "metres": [
+    0.8,
+    0.55
+   ],
+   "what": "a split unit's outdoor box, the front of the box the game hangs beside some of its windows (look/groundKit.ts facadeUnits)",
+   "sources": [
+    "PaintedPlaster017"
+   ],
+   "files": {
+    "desk": {
+     "map": "/life/blender/ground/ac-unit-256.webp",
+     "normal": "/life/blender/ground/ac-unit-normal-256.webp",
+     "px": 256,
+     "bytes": 16672
+    },
+    "lite": {
+     "map": "/life/blender/ground/ac-unit-128.webp",
+     "normal": "/life/blender/ground/ac-unit-normal-128.webp",
+     "px": 128,
+     "bytes": 2176
     }
    }
   },

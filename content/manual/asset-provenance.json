@@ -2708,6 +2708,26 @@
         "kiosk-dog.glb",
         "manifest.json"
       ]
+    },
+    {
+      "key": "life-blender-facades-grounds",
+      "kind": "backdrop",
+      "origin": "free-licence",
+      "folder": "public/life/blender",
+      "sourceUrl": "https://ambientcg.com/license",
+      "sourceTitle": "ambientCG (CC0 1.0): Concrete034, Concrete044B, Plaster003, PaintedPlaster017, Metal049A · built and baked by scripts/life/blender/ground_kit.py + pack.py (Blender 4.2 LTS), 21.12.2026",
+      "treatment": [
+        "bake",
+        "resize",
+        "encode-webp"
+      ],
+      "confidence": 2,
+      "noteHe": "קירות הרחוב (בניין הסגנון הבינלאומי של תל אביב, הפוליקטויקיה של אתונה, רגיל ומבולה לפני 2000), מזגנים, ומשטחי שני האצטדיונים (החיפוי המחורר של בלומפילד 2020, השלד החשוף 2019, תחתית היציע, הקיר של לאופורוס) וראש הפרוז'קטור: נבנו בבלנדר כתבליט אמיתי עם חומרי CC0 של ambientCG ונאפו (צבע עם הצללה סביבתית ומפת נורמלים) על הקירות שהמשחק כבר מצייר. כל מקור, כתובתו, הרישיון וגודל כל קובץ ב־public/life/blender/manifest.json.",
+      "match": [
+        "ground/*.webp",
+        "ground/*.glb",
+        "manifest.json"
+      ]
     }
   ]
 }

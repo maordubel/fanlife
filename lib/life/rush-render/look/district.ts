@@ -30,7 +30,7 @@ import {STREET_SOLIDS} from '@/lib/life/hood/district/streetSolids'
 import {laneMarks} from '@/lib/life/hood/district/laneMarks'
 import {seatProp, type StreetSeats} from '@/lib/life/hood/district/streetSeats'
 import {dressScans, scanHidden} from './scans'
-import {FACADE_REPEAT, ROOF_V, facadeKit, kitModel, kitSurface} from './groundKit'
+import {FACADE_REPEAT, ROOF_UV, facadeKit, facadeOffset, facadeUnits, kitModel, kitSurface} from './groundKit'
 
 type V = {x: number; z: number}
 export type DistrictCtx = {
@@ -301,6 +301,8 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
       const tint = C(x.plaster[Math.floor(x.rnd() * x.plaster.length)]!), plinth = tint.clone().multiplyScalar(0.62), jitter = (x.rnd() - 0.5) * 1.2
       const h = G.userData.pilotSurfaces && b.hm ? b.h : Math.max(3.4, b.h + jitter)
       const civic = b.kind === 'civic' ? 0.92 : 1
+      // where this block starts in the facade kit's tile (groundKit.ts): its own bay and storey, by its id
+      const [du, dv] = facadeOffset(b.id)
       // walls: each edge as a plinth band and the wall above it
       let run = 0
       for (let i = 0; i < p.length; i++) {
@@ -309,7 +311,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
           if (y1 <= y0) continue
           const k = pos.length / 3
           pos.push(a.x, y0, a.z, e.x, y0, e.z, e.x, y1, e.z, a.x, y1, a.z)
-          uv.push(run / 4, y0 / 4, (run + L) / 4, y0 / 4, (run + L) / 4, y1 / 4, run / 4, y1 / 4)
+          uv.push(run / 4 + du, y0 / 4 + dv, (run + L) / 4 + du, y0 / 4 + dv, (run + L) / 4 + du, y1 / 4 + dv, run / 4 + du, y1 / 4 + dv)
           // Stable street-level staining baked into shared vertices. No extra material or frame work.
           for(let v=0;v<4;v++){
             const q=v===0||v===3?a:e
@@ -344,8 +346,8 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
       { const xs = p.map(q => q.x), zs = p.map(q => q.z); roofs.push({c: {x: (Math.min(...xs) + Math.max(...xs)) / 2, z: (Math.min(...zs) + Math.max(...zs)) / 2}, h, r: Math.min(Math.max(...xs) - Math.min(...xs), Math.max(...zs) - Math.min(...zs)) / 2}) }
       const tri = THREE.ShapeUtils.triangulateShape(p.map(q => new THREE.Vector2(q.x, q.z)), [])
       const k = pos.length / 3, roof = tint.clone().multiplyScalar(0.78)
-      // the roof reads one band-free row of the wall's texture (the facade kit's bands are storeys, not a roof's)
-      for (const q of p) { pos.push(q.x, h, q.z); uv.push((q.x + q.z) / 4, ROOF_V); col.push(roof.r, roof.g, roof.b) }
+      // the roof reads one texel of the plain patch every facade tile keeps (never a slice of the wall's pipes or bands)
+      for (const q of p) { pos.push(q.x, h, q.z); uv.push(ROOF_UV[0], ROOF_UV[1]); col.push(roof.r, roof.g, roof.b) }
       for (const t of tri) idx.push(k + t[0]!, k + t[1]!, k + t[2]!)
     }
     // nearest the way first: windows (capped) go where he walks
@@ -355,7 +357,11 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
     const material = keep(new THREE.MeshStandardMaterial({map: x.facadeTex, vertexColors: true, roughness: 0.95, side: THREE.DoubleSide}))
     // Blender's facade kit (look/groundKit.ts): the town's wall, baked with its slab bands, pipes, units and the rain's
     // streaks, over the plaster above once it arrives; each block keeps its own colour (vertex colour x the kit)
-    if (x.town !== 'other') kitSurface(material, facadeKit(x.town, G.userData.pilotSurfaces && x.year != null && x.year < 2000), {lite: x.lite, keep, repeat: FACADE_REPEAT})
+    if (x.town !== 'other') {
+      void kitSurface(material, facadeKit(x.town, G.userData.pilotSurfaces && x.year != null && x.year < 2000), {lite: x.lite, keep, repeat: FACADE_REPEAT, loader})
+      // the split units, beside the windows the street really has (one draw)
+      const units = facadeUnits(wins, {lite: x.lite, keep, loader}); if (units) G.add(units)
+    }
     for (const {pos, uv, col, idx} of Array.from(blocks.values())) {
       if (!idx.length) continue
       const m = addTile(geo(pos, uv, idx, col), material, 'district-buildings')
@@ -803,7 +809,7 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
         ? new THREE.MeshStandardMaterial({map:screen, color: '#f1efea', roughness: 0.6, side: THREE.DoubleSide, emissive: new THREE.Color('#fff4e0'), emissiveIntensity: x.night ? 0.35 : 0})
         : new THREE.MeshStandardMaterial({color: '#d6d2c9', map: x.cityTex?.('concrete', 1, 1) ?? null, roughness: 0.92, side: THREE.DoubleSide})
       // Blender's cladding / bare frame, baked (look/groundKit.ts): replaces the drawn panel once it arrives
-      kitSurface(skinMat, skinned ? 'bloom-skin' : 'bloom-frame', {lite, keep})
+      void kitSurface(skinMat, skinned ? 'bloom-skin' : 'bloom-frame', {lite, keep})
       const skin = new THREE.Mesh(keep(geo(pos, uv, idx)), keep(skinMat))
       skin.name = skinned ? 'district-ground-skin' : 'district-ground-frame'; skin.castShadow = !lite; envelope.add(skin)
       // the east stand's second tier (gates 7, 7/8 and 8; groundEra.ts twoTier): its face rises over the rest of the ground,
@@ -849,7 +855,7 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
         facade(wp,wu,wi,0,11,4)
         const wall = new THREE.Mesh(keep(geo(wp, wu, wi)), keep(new THREE.MeshStandardMaterial({color: '#e2ddd2', map: x.cityTex?.('concrete', 1, 1) ?? null, roughness: 0.95, side: THREE.DoubleSide})))
         wall.name = 'district-ground-wall'; wall.receiveShadow = true; envelope.add(wall)
-        kitSurface(wall.material, 'leoforos-wall', {lite, keep})
+        void kitSurface(wall.material, 'leoforos-wall', {lite, keep, repeat: 4 / 12})
         // Projecting shelter and exposed concrete outriggers on the two long elevations.
         const beams:Put[]=[],edges:Put[]=[]
         for(let i=1;i<closed.length;i++){
@@ -919,7 +925,7 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
         uv.push(0, 0, L / 6, 0, L / 6, 2, 0, 2); idx.push(k, k + 1, k + 2, k, k + 2, k + 3)
       }
       const slab = new THREE.Mesh(keep(geo(pos, uv, idx)), keep(new THREE.MeshStandardMaterial({color: '#a9a397', map: x.cityTex?.('concrete', 4, 6) ?? null, roughness: 0.95, side: THREE.DoubleSide})))
-      kitSurface(slab.material, 'terrace-soffit', {lite, keep})
+      void kitSurface(slab.material, 'terrace-soffit', {lite, keep})
       slab.name = 'district-ground-underside'; slab.castShadow = !lite; slab.receiveShadow = true; envelope.add(slab)
     }
     // 2016–2018: shut for the rebuild (groundEra.ts closed; the clubs played in Netanya): the site's hoarding round the
@@ -955,7 +961,7 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
       for (const [mx, mz] of [[x0 - 8, z0 - 8], [x1 + 8, z0 - 8], [x0 - 8, z1 + 8], [x1 + 8, z1 + 8]] as const) { masts.push({x: mx, y: 22, z: mz, sx: 0.9, sy: 44, sz: 0.9}); heads.push({x: mx, y: 44.5, z: mz, ry: Math.atan2((x0 + x1) / 2 - mx, (z0 + z1) / 2 - mz), sx: 4.2, sy: 2.6, sz: 0.5}) }
     }
     if (masts.length) batch(envelope, keep, new THREE.CylinderGeometry(0.35, 0.7, 1, 6), std('#c9c6bf', {metalness: 0.5, roughness: 0.5}), masts, !lite, 'district-ground-masts')
-    if (heads.length) void kitModel(batch(envelope, keep, box.clone(), glow('#f4f6ff', x.night ? 2.4 : 0.9), heads, false, 'district-ground-floodlights'), 'floodlight-head', {lite, keep})
+    if (heads.length) void kitModel(batch(envelope, keep, box.clone(), glow('#f4f6ff', x.night ? 2.4 : 0.9), heads, false, 'district-ground-floodlights'), 'floodlight-head', {lite, keep, alive: () => !!G.parent})
   }
 }
 

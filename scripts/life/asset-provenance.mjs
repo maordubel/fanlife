@@ -101,6 +101,8 @@ const SHIPPED = [
   'public/life/city',
   // 19.12.2026 — real street scans of Tel Aviv-Yafo and Athens (rule life-real-scans-cc-by; manifest.json per piece)
   'public/life/scans',
+  // 21.12.2026 — the facade kit and the grounds' kit, built and baked in Blender from CC0 ambientCG sets (scripts/life/blender)
+  'public/life/blender',
 ]
 
 const KIND = new Set([
@@ -137,6 +139,8 @@ const TREATMENT = new Set([
   'shading-map',
   // 17.12.2026 — the rooms' CC0 furniture: a mesh reduced to its triangle budget, and packed with meshopt
   'simplify-mesh', 'meshopt',
+  // 21.12.2026 — the street's Blender pieces: a detailed copy's light, normals and materials baked onto the light mesh's atlas
+  'bake',
 ])
 
 /** `*` only, and it never crosses a `/` — these folders are flat, and a cleverer glob would hide a nested file */
