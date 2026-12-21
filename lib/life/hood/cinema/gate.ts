@@ -86,7 +86,7 @@ const SCRIPT: Readonly<Record<string, {arrive?: (c: Ctx) => GatePhase | null; af
 export const GATE_MISSIONS: readonly string[] = Object.keys(SCRIPT)
 
 /** half a ticket: he squeezed through the queue (now, or earlier in the life's flags) */
-const halfTicket = (c: Ctx) => c.choice === 'squeeze' || !!c.flags['story:lost-half-ticket']
+export const halfTicket = (c: {choice: string | null; flags: Readonly<Record<string, unknown>>}) => c.choice === 'squeeze' || !!c.flags['story:lost-half-ticket']
 
 export type GateCall = {phase: GatePhase; half: boolean; mission: string; /** the club's gate number for this stand (null: unnumbered) */ gate: string | null; /** the stand's own cry in place of the beat's last press sound (standRoute.ts: the end's song is the owner's recording at Hapoel's ground only) */ cry?: string}
 /** the beat as he reaches the ground for the open mission (null: none) */
@@ -113,9 +113,10 @@ export const cardGate = (club: string | null | undefined, mission: string, flags
 
 /**
  * The gate of a night's route (standRoute.ts), on any matchday whose mission has no scripted gate of its own: the family
- * stand's gate or the end's, its number where `CLUB_GATES` holds one, and the stand's own cry on the press.
+ * stand's gate or the end's, its number where `CLUB_GATES` holds one, and the stand's own cry on the press. `half`: the
+ * half ticket he carries (`halfTicket`: a squeeze now, or one lost earlier in the life).
  */
-export function gateOnRoute(club: string | null | undefined, stand: 'family' | 'ultras', mission: string, cry?: string): GateCall {
+export function gateOnRoute(club: string | null | undefined, stand: 'family' | 'ultras', mission: string, cry?: string, half = false): GateCall {
   const phase: GatePhase = stand === 'family' ? 'dad-side' : 'friends-side'
-  return {phase, half: false, mission, gate: gateNumber(club, phase), ...(cry ? {cry} : {})}
+  return {phase, half, mission, gate: gateNumber(club, phase), ...(cry ? {cry} : {})}
 }

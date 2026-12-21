@@ -65,6 +65,18 @@ export function standAtGate(gate: Stand, o: {age: number; mission?: string | nul
 export const END_FROM = 14
 
 /**
+ * A gate that is not his tonight (owner canon: gate numbers are real): a child at the end's gate, or a story night that
+ * fixes the other stand. He is turned back toward the right gate with a short line; he is never let in at one gate and
+ * then told he came through the other. Null: this gate is his.
+ */
+export function turnBack(club: string | null | undefined, gate: Stand, o: {age: number; mission?: string | null; approach?: string | null}): {stand: Stand; key: string; gate: string | null} | null {
+  const want = standAtGate(gate, o)
+  if (want === gate) return null
+  const n = club ? CLUB_GATES[club]?.[want] ?? null : null
+  return {stand: want, key: `hood.route.turnback.${want}${n ? '.n' : ''}`, gate: n}
+}
+
+/**
  * Which stand the night is for: the story first (a mission that fixes it), then who he goes with (gateFor: with Dad, or a
  * child, the family stand; grown and with the lads, the end).
  */
@@ -107,11 +119,6 @@ export const routeCallback = (flags: Readonly<Record<string, unknown>>, night: s
   const v = flags[ROUTE_LAST]; return v === 'family' || v === 'ultras' ? v : null
 }
 
-/** where the match cut lands him after a gate: inside the tunnel's mouth, a step from the walkway (owner: "short walks") */
-export const MATCH_CUT_IN = 2.5
-export function cutInto(p: {tunnel: {x0: number; x1: number; z0: number}}): {x: number; z: number; heading: number} {
-  return {x: (p.tunnel.x0 + p.tunnel.x1) / 2, z: p.tunnel.z0 + MATCH_CUT_IN, heading: Math.PI}
-}
 
 // The real gates in the street (which one is the door, and the other way in) are read by district/standGates.ts
 // doorGates and atStreetGate (#876); HoodHost feeds this file's per-night route from them.

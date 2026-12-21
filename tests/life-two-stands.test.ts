@@ -4,19 +4,19 @@ import {describe, expect, it} from 'vitest'
 import he from '@/lib/life/hood/i18n/he.json'
 import el from '@/lib/life/hood/i18n/el.json'
 import {screenLines, holes} from '@/lib/life/hood/i18n/lines'
-import {gateOnRoute, gateWords} from '@/lib/life/hood/cinema/gate'
+import {gateOnArrive, gateOnRoute, gateWords, halfTicket} from '@/lib/life/hood/cinema/gate'
 import {gateCut} from '@/lib/life/hood/cinema/plan'
 import {reelGate} from '@/lib/life/hood/cinema/reels'
 import {cityLevel} from '@/lib/life/hood/district/level'
-import {atStreetGate, districtGates, doorGates} from '@/lib/life/hood/district/standGates'
+import {atStreetGate, districtGates, doorGates, gateLanding} from '@/lib/life/hood/district/standGates'
 import {hoodLevel, type HoodClub} from '@/lib/life/hood/level'
 import {inStand, inTunnel, onWalkway} from '@/lib/life/hood/places/stand'
 import {openGround} from '@/lib/life/rush/sim'
 import {endNameKey} from '@/lib/life/hood/standRoute'
-import {hoodWord} from '@/lib/life/hood/words'
+import {HOOD_WORDS, hoodWord} from '@/lib/life/hood/words'
 import {setScreenLang} from '@/lib/life/hood/lang'
 import {CLUB_GATES} from '@/lib/life/hood/cinema/gate'
-import {cutInto, ROUTE_LAST, routeCallback, routeFlags, routeFor, routeOfMission, STAND_CAMERA, standAtGate, standRoute, type StandRoute} from '@/lib/life/hood/standRoute'
+import {ROUTE_LAST, routeCallback, routeFlags, routeFor, routeOfMission, STAND_CAMERA, standAtGate, standRoute, turnBack, type StandRoute} from '@/lib/life/hood/standRoute'
 
 const en = screenLines()
 const keysOf = (r: StandRoute) => [r.label, r.after, r.callback]
@@ -112,7 +112,7 @@ describe('the routes in the real street', () => {
   for (const id of ['hapoel-tel-aviv', 'panathinaikos']) it(`${id}: the match cut lands in the tunnel, a step from the walkway`, () => {
     const raw = JSON.parse(readFileSync(`public/life/city/${id}.json`, 'utf8'))
     const l = cityLevel(hoodLevel({id, cast: {}, skin: {}} as unknown as HoodClub, 1), raw, 1), h = l.hood!, sp = h.stand!
-    const c = cutInto(sp)
+    const c = gateLanding(sp)
     expect(inTunnel(sp, c.x, c.z)).toBe(true); expect(openGround(l, c.x, c.z)).toBe(true)
     expect(sp.walkway.z1 - c.z).toBeGreaterThan(-3.01); expect(onWalkway(sp, c.x, c.z - 3)).toBe(true)
     // still inside the ground's own place, so the night's arrival plays as before
@@ -139,8 +139,49 @@ describe('Gate 7 fires once', () => {
     const trig = host.slice(host.indexOf('if (extraGate && scr'), host.indexOf('enterRoute(extraGate.stand, night)') + 40)
     for (const g of ["scr === 'playing'", '!filmRef.current', '!busRef.current', '!carRef.current?.driving', '!groundShut()', '!gateNights.current.has(night)', 'sim.t - gateCutAt.current > 5', 'atStreetGate(extraGate', 'gateNights.current.add(night)']) expect(trig).toContain(g)
     // the playable door is shut in the shut years too, and the run resets the once-a-night record
-    expect(host).toMatch(/else if \(!groundShut\(\) && sim\.z < sp\.wallZ && inTunnel/)
+    expect(host).toMatch(/else if \(scr === 'playing' && !filmRef\.current && !groundShut\(\) && sim\.z < sp\.wallZ && inTunnel/)
     expect(host).toMatch(/gateCutAt\.current = -1e9; gateNights\.current\.clear\(\)/)
+  })
+})
+
+describe('review of #867: the scripted gate, a fresh run, and a gate that is not his', () => {
+  const host = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8')
+  const body = host.slice(host.indexOf('const enterRoute = '), host.indexOf('// the match cut: from the gate'))
+  it('a scripted gate mission keeps its own beat: the route plays none over it and never marks it played', () => {
+    expect(body).toMatch(/if \(mission && GATE_MISSIONS\.includes\(mission\)\) cue\(r\.cue\)/)
+    expect(body).not.toContain('gateRef.current.add')
+    // the landing is inside the ground's place, so its arrival plays the scripted beat (the-way-in's stub, half ticket)
+    expect(host).toMatch(/e\.id === 'ground' && om && !gateRef\.current\.has\(om\.id\)/)
+    expect(gateOnArrive('the-way-in', {club: 'hapoel-tel-aviv', approach: 'with-dad', choice: 'squeeze', flags: {}, witness: null})).toMatchObject({phase: 'in', half: true})
+    expect(gateOnArrive('hta-two-gates', {club: 'hapoel-tel-aviv', approach: 'dads-gate', choice: null, flags: {'story:lost-half-ticket': true}, witness: null})).toMatchObject({half: true, gate: '7'})
+  })
+  it('every other night carries his half ticket into its stand gate', () => {
+    expect(body).toMatch(/gateOnRoute\(club\.id, stand, night, r\.cue, halfTicket\(/)
+    expect(gateOnRoute('hapoel-tel-aviv', 'family', 'n', 'clap', true).half).toBe(true)
+    expect(gateOnRoute('hapoel-tel-aviv', 'family', 'n').half).toBe(false)
+    expect(halfTicket({choice: null, flags: {'story:lost-half-ticket': true}})).toBe(true)
+  })
+  it('a fresh run clears the route lock, its tag and the stand', () => {
+    const fr = host.slice(host.indexOf('const freshRun = useCallback'), host.indexOf('const loadSave = useCallback'))
+    expect(fr).toContain('routeRef.current = null; setRouteNow(null)'); expect(fr).toContain("standMode.current = 'family'")
+    expect(fr).toContain('gateCutAt.current = -1e9; gateNights.current.clear()')
+  })
+  it('a child at Gate 5 is turned back toward Gate 7, never let in and called Gate 7', () => {
+    expect(turnBack('hapoel-tel-aviv', 'ultras', {age: 11})).toEqual({stand: 'family', key: 'hood.route.turnback.family.n', gate: '7'})
+    expect(turnBack('hapoel-tel-aviv', 'ultras', {age: 19})).toBeNull()
+    expect(turnBack('hapoel-tel-aviv', 'family', {age: 11})).toBeNull()
+    expect(turnBack('hapoel-tel-aviv', 'ultras', {age: 20, mission: 'hta-two-gates', approach: 'dads-gate'})).toMatchObject({stand: 'family', gate: '7'})
+    expect(turnBack('hapoel-tel-aviv', 'family', {age: 20, mission: 'hta-two-gates', approach: 'friends-gate'})).toEqual({stand: 'ultras', key: 'hood.route.turnback.ultras.n', gate: '5'})
+    expect(turnBack('panathinaikos', 'ultras', {age: 9})).toEqual({stand: 'family', key: 'hood.route.turnback.family', gate: null})
+    // both ways in check it before letting him in; the door pushes him back to the street side
+    expect(host.match(/turnBack\(club\.id, /g)?.length).toBe(2)
+    expect(host).toMatch(/if \(tb\) \{ sim\.z = sp\.wallZ \+ 1\.5;[^\n]*sendBack\(tb\) \}/)
+    expect(host).toMatch(/else if \(scr === 'playing' && !filmRef\.current && !groundShut\(\) && sim\.z < sp\.wallZ && inTunnel/)
+    for (const lang of ['en', 'he', 'el'] as const) for (const k of ['hood.route.turnback.family', 'hood.route.turnback.family.n', 'hood.route.turnback.ultras', 'hood.route.turnback.ultras.n']) {
+      const t = lang === 'en' ? HOOD_WORDS[k] : ((lang === 'he' ? he : el) as Record<string, string>)[k]
+      expect(t, `${lang} ${k}`).toBeTruthy(); expect(t!.replace('{gate}', ''), `${lang} ${k}`).not.toMatch(/\d/)
+      expect(t!.includes('{gate}')).toBe(k.endsWith('.n'))
+    }
   })
 })
 
@@ -156,8 +197,8 @@ describe('no gate choice in the tunnel', () => {
     for (const bad of ['onGate', 'gateChoice', 'endName=', "'Gate 13'", "'Gate 5'", "'Behind goal'"]) { expect(tunnel, bad).not.toContain(bad); expect(host, bad).not.toContain(bad) }
     // the stand is fixed at the gate he walks through, in the street
     expect(host).toContain('enterRoute(')
-    // a scripted mission that played its own gate (and its film) at the ground gets no second film at the door
-    expect(host).toMatch(/if \(!\(mission && GATE_MISSIONS\.includes\(mission\) && gateRef\.current\.has\(mission\)\)\)/)
+    // a scripted mission keeps its own gate (and its film) at the ground: no second film at either gate
+    expect(host).toMatch(/if \(mission && GATE_MISSIONS\.includes\(mission\)\) cue\(r\.cue\)/)
     // no crowd: the route, its tag and its sound are cleared
     expect(host).toContain('else if (routeRef.current) { routeRef.current = null; setRouteNow(null) }')
   })

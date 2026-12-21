@@ -18079,5 +18079,9 @@
 "hood.route.callback.family": "בפעם הקודמת, הצד הארוך. אותה מדרגה מחכה.",
 "hood.route.callback.family.n": "בפעם הקודמת, שער {gate}. אותה מדרגה מחכה.",
 "hood.route.callback.ultras": "בפעם הקודמת, מאחורי השער. הקול שלך עוד לא חזר לגמרי.",
-"hood.route.callback.ultras.n": "בפעם הקודמת, שער {gate}. הקול שלך עוד לא חזר לגמרי."
+"hood.route.callback.ultras.n": "בפעם הקודמת, שער {gate}. הקול שלך עוד לא חזר לגמרי.",
+"hood.route.turnback.family": "לא מכאן. היציע שלו מסביב, מול קו האמצע.",
+"hood.route.turnback.family.n": "לא בשער הזה. שער {gate}, מסביב, מול קו האמצע.",
+"hood.route.turnback.ultras": "לא הערב. החבר'ה בקצה, מאחורי השער.",
+"hood.route.turnback.ultras.n": "לא הערב. החבר'ה בשער {gate}, מאחורי השער."
 }

@@ -367,6 +367,10 @@ const EN = {
   'hood.route.callback.family.n': 'Last time, Gate {gate}. The same step is waiting.',
   'hood.route.callback.ultras': 'Last time, behind the goal. Your voice never fully came back.',
   'hood.route.callback.ultras.n': 'Last time, Gate {gate}. Your voice never fully came back.',
+  'hood.route.turnback.family': 'Not this way. His stand is round the side, at halfway.',
+  'hood.route.turnback.family.n': 'Not this gate. Gate {gate}, round the side, at halfway.',
+  'hood.route.turnback.ultras': 'Not tonight. The lads are at the end, behind the goal.',
+  'hood.route.turnback.ultras.n': 'Not tonight. The lads are at Gate {gate}, behind the goal.',
   'hood.md.clock': '{minute}′', 'hood.md.clock.staged': 'Score at full time', 'hood.md.clock.staged.label': 'When this night’s goals came is not on record, so none is played on the clock. The record’s score comes at the whistle.',
   'hood.md.roar.us': 'A roar from inside the ground', 'hood.md.roar.them': 'A long groan from inside the ground',
   /* the writer's pass: the neighbour's last scene, and the echoes of the scenes that had none */
