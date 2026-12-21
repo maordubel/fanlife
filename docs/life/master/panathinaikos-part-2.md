@@ -1,24 +1,5 @@
 # LIFE — THE MASTER SCRIPT · Panathinaikos · part 2
 
-#### Where were you that night? · age 43 · memory
-
-> **HOOK (die-hard):** *Everybody remembers that night. Far fewer remember where they stood.*
-> *Years later, somebody brings it up, the way people do: 4 November 1998, “Panathinaikos 1–0 Lens”.*
-> **Kostas:** Where were you that night?
-
-- **Tell it as it was**
-  - **Marios:** Inside. I was inside. I can still tell you where I stood.
-  - what stays: “You told it as it was.” · reputation +1
-
-- **Name everyone who was with you** — mini-game: `who-was-there`
-  - Nobody, you came alone. Then everybody around you.
-  - after the game: clean “Every name, in order. Nobody left out.” · scrappy “You missed one. You remember him on the way home.” · missed “The names blur. The night doesn’t.”
-  - what stays: “You named everybody who was with you that night.” · nothing material
-
-- **“Around.” Leave it at that**
-  - Some nights you keep for yourself.
-  - what stays: “You kept that night to yourself.” · nothing material
-
 ### 4 November 1999 · europe · Panathinaikos 1–0 GAK
 
 - **Source:** UEFA match centre — official match record 57268 (UEFA, https://match.uefa.com/v5/matches?matchId=57268)

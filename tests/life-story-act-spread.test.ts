@@ -14,7 +14,7 @@ import {describe, expect, it} from 'vitest'
 import {MISSIONS} from '@/lib/life/hood/story/director'
 import {TRACKS} from '@/lib/life/hood/story/tracks'
 import {ACT_WINDOW, actRepeats, nodeActs, storyOrder} from '@/lib/life/hood/story/story-order'
-import {HAND_ACTS, WHO_WAS_THERE, wayAct, wayActBase} from '@/lib/life/hood/story/way-acts'
+import {ARC_GAMES, HAND_ACTS, WHO_WAS_THERE, wayAct, wayActBase} from '@/lib/life/hood/story/way-acts'
 import {SPREAD} from '@/lib/life/hood/story/way-acts-spread'
 import {actAfterSay} from '@/lib/life/hood/story/script'
 import {STORY_WORDS} from '@/lib/life/hood/story/words'
@@ -96,11 +96,25 @@ describe('the spread of the mini-games', () => {
     for (const a of kick.approaches) expect(['drawer-pull', 'cuff-roll'], a.id).not.toContain(wayAct(kick, a.id)?.act)
   })
 
-  it('the first noise is three games, the circle on paper is not the radio', () => {
+  it('the first noise is three games; the circle is written as the goals come over the radio, on one way only (cinema/nights.ts)', () => {
     const fn = MISSIONS.find(m => m.id === 'first-noise')!
     expect(new Set(fn.approaches.map(a => wayAct(fn, a.id)?.act)).size).toBe(3)
     const pc = MISSIONS.find(m => m.id === 'pao-circle')!
-    for (const a of pc.approaches) expect(wayAct(pc, a.id)?.act, a.id).not.toBe('radio-dial')
+    const games = pc.approaches.map(a => wayAct(pc, a.id)?.act)
+    expect(games.filter(g => g === 'radio-dial')).toHaveLength(1)
+    expect(new Set(games).size).toBe(games.length)
+  })
+
+  it('the arcs\' own games never stand in for another way, and the reviewed ways play their moment', () => {
+    for (const [key, act] of Object.entries(SPREAD)) expect(ARC_GAMES.has(act), key).toBe(false)
+    const act = (id: string, way: string) => wayAct(MISSIONS.find(m => m.id === id)!, way)?.act
+    expect(act('f02-colour', 'wear')).toBe('lost-scarf')
+    expect(act('own-seat', 'next-to-dad')).toBe('ticket-desk')
+    expect(act('drive-car-park', 'the-manual')).toBe('programme-hunt')
+    expect(['keepsake-give', 'drawer-pull']).toContain(act('the-box', 'gather'))
+    expect(act('md09-argument', 'hear')).toBe('four-sightlines')
+    expect(act('the-vote', 'the-speech')).not.toBe('ticket-desk')
+    expect(act('her-seat', 'sandwiches')).not.toBe('three-yeses')
   })
 
   it('no score in the words of the Panathinaikos circle, in en, he and el (rule life-true-story-package)', () => {

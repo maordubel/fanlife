@@ -181,7 +181,7 @@ export const GIVEN_BY: Readonly<Record<string, string>> = {
   'md06-run': 'coach',
   'md07-flag': 'barry',
   'md08-goal': 'barry',
-  'md09-argument': 'veteran',
+  'md09-argument': 'barry',
   'md10-other-end': 'keren',
   'md11-halftime': 'crowd-aliza',
   'md12-back': 'barry',

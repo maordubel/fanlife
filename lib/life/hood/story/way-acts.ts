@@ -26,12 +26,12 @@ export const CHAPTER_ACTS: Readonly<Record<string, ActId | Readonly<Record<strin
   'first-noise': {'kiosk-first': 'coin-count', 'scarf-first': 'lost-scarf', 'next-door': 'terrace-echo'}, 'the-way-in': 'pocket-check', 'six-short': 'crate-shift', 'monday-colours': 'lost-scarf', 'the-window': 'shirt-rescue',
   'her-seat': 'four-sightlines', 'lead-the-way': 'platform-run', 'the-banner': 'banner-crew',
   'no-ticket': {fence: 'four-sightlines', 'ask-dad': 'phone-call', radio: 'radio-dial'},
-  'the-box': {'his-first': 'drawer-pull', gather: 'sticker-triangle', 'walk-it': 'four-journeys'}, 'know-in-time': {'kiosk-radio': 'radio-dial', 'phone-box': 'phone-call', 'next-door': 'radio-dial', 'the-dial': 'radio-dial'},
+  'the-box': {'his-first': 'drawer-pull', gather: 'keepsake-give', 'walk-it': 'four-journeys'}, 'know-in-time': {'kiosk-radio': 'radio-dial', 'phone-box': 'phone-call', 'next-door': 'radio-dial', 'the-dial': 'radio-dial'},
   'first-away': {'pack-the-bag': 'pocket-check', 'the-crew': 'find-my-people', 'dads-blessing': 'dads-pace', 'start-the-song': 'terrace-echo'},
   'dads-hero': 'chalk-goal', 'too-dear': 'coin-count', 'the-end': 'tifo-mosaic', 'the-road': 'four-journeys', 'the-room': 'fanzine-deadline',
   'the-same-step': 'find-my-people', 'stand-through-it': 'terrace-echo', 'the-only-bus': {board: 'bus-fare', refuse: 'platform-run', 'another-way': 'platform-run'}, 'the-steps': 'lost-scarf',
   'own-seat': 'ticket-desk', 'away-abroad': 'concourse-walk', 'the-drift': 'phone-call', 'their-banner': 'spot-the-shirt',
-  'the-coach': 'three-yeses', 'the-vote': {'count-hands': 'who-was-there', 'the-leaflet': 'leaflet-ledger', 'the-speech': 'ticket-desk'}, 'the-far-job': 'keepsake-give', 'sunday-table': 'dads-pace', 'just-there': 'terrace-echo', 'the-promise': 'phone-call',
+  'the-coach': 'three-yeses', 'the-vote': {'count-hands': 'who-was-there', 'the-leaflet': 'leaflet-ledger', 'the-speech': 'fanzine-deadline'}, 'the-far-job': 'keepsake-give', 'sunday-table': 'dads-pace', 'just-there': 'terrace-echo', 'the-promise': 'phone-call',
   'the-calendar': 'kit-detective', 'the-new-gate': 'concourse-walk', 'the-news': 'radio-dial', 'arms-up': 'cuff-roll',
   'their-first': 'four-sightlines', 'dads-last-away': 'dads-pace', 
   'the-empty-seat': 'keepsake-give', 'dads-cupboard': {'his-shirts': 'shirt-memory', 'his-stubs': 'drawer-pull', 'his-night': 'drawer-pull'}, 'the-bucket': 'coin-count', 'nobody-went-home': 'encore-beat',
@@ -52,17 +52,18 @@ export const CHAPTER_ACTS: Readonly<Record<string, ActId | Readonly<Record<strin
   'hta-sixteen-years': {'stand-with-him': 'four-sightlines', early: 'ticket-desk', 'dads-car': 'dads-pace', elsewhere: 'radio-dial'},
   'hta-four-days': {crowd: 'find-my-people', 'the-steps': 'terrace-echo'},
   'hta-the-double': {'gate-7': 'dads-pace', 'gate-5': 'drum-tempo'},
-  // the first station of Panathinaikos: a fresh page written, or Dad's circle copied (never the radio: the night is heard later)
-  'pao-circle': {'start-again': 'fanzine-deadline', copy: 'chalk-goal'},
+  // the first station of Panathinaikos, heard on the radio at home (`cinema/nights.ts`): a fresh page written as the goals
+  // come over the radio, or Dad's circle copied
+  'pao-circle': {'start-again': 'radio-dial', copy: 'chalk-goal'},
   'move-out': 'pocket-check', 'move-up-square': 'drawer-pull', 'move-up-across': 'drawer-pull', 'move-down': 'coin-count',
 }
 /* what a moment on the terrace is, for the hand lists below: watching it, answering it, moving through it, finding someone */
 const WATCH: readonly ActId[] = ['four-sightlines', 'spot-the-shirt', 'touchline-mic', 'find-my-people', 'programme-hunt']
-const ANSWER: readonly ActId[] = ['terrace-echo', 'encore-beat', 'lost-scarf', 'banner-crew', 'drum-tempo']
+const ANSWER: readonly ActId[] = ['terrace-echo', 'encore-beat', 'lost-scarf', 'banner-crew']
 const MOVE: readonly ActId[] = ['concourse-walk', 'dads-pace', 'find-my-people', 'platform-run', 'four-journeys']
 const FIND: readonly ActId[] = ['find-my-people', 'concourse-walk', 'spot-the-shirt']
 const RECALL: readonly ActId[] = ['who-was-there', 'ticket-desk', 'kit-detective', 'programme-hunt']
-const BALL: readonly ActId[] = ['first-touch', 'dust-trials', 'combo-two', 'penalty-wall', 'street-football', 'tile-flick', 'chalk-goal']
+const BALL: readonly ActId[] = ['first-touch', 'dust-trials', 'penalty-wall', 'street-football', 'tile-flick', 'chalk-goal']
 const l = (...xs: (ActId | readonly ActId[])[]): readonly ActId[] => [...new Set(xs.flat())]
 /**
  * the games chosen by hand way by way, in order of fit: the GOLD matchday modules (MD01–MD24, `script/modules.ts`;
@@ -86,20 +87,25 @@ export const HAND_ACTS: Readonly<Record<string, Readonly<Record<string, readonly
   'md07-flag': {shift: l('four-sightlines', 'concourse-walk', WATCH), ask: l('touchline-mic', FIND, 'ticket-desk')},
   'md15-last-stretch': {stay: l('encore-beat', ANSWER, WATCH), help: l('four-sightlines', WATCH), early: l('platform-run', 'four-journeys', 'phone-call', MOVE)},
   'md06-run': {track: l('touchline-mic', WATCH), zone: l('four-sightlines', WATCH), share: l('find-my-people', ANSWER)},
-  'md09-argument': {tiles: ['kit-detective', 'programme-hunt', 'touchline-mic', 'ticket-desk'], unsure: l('ticket-desk', RECALL), hear: ['ticket-desk', 'kit-detective', 'programme-hunt', 'touchline-mic', 'who-was-there']},
+  'md09-argument': {tiles: ['kit-detective', 'programme-hunt', 'touchline-mic', 'ticket-desk'], unsure: l('ticket-desk', RECALL), hear: ['four-sightlines', 'touchline-mic', 'programme-hunt']},
   'md10-other-end': {listen: l('terrace-echo', ANSWER), pitch: l('four-sightlines', WATCH)},
   'md13-board': {number: l('kit-detective', 'touchline-mic', WATCH), sheet: l('programme-hunt', RECALL), unknown: l('touchline-mic', WATCH, RECALL)},
   'md17-photo': {frame: ['one-exposure'], own: l('one-exposure', WATCH), away: l('terrace-echo', ANSWER)},
   'md14-three-rows': {hand: l('terrace-echo', 'drum-tempo', ANSWER), watch: l('banner-crew', ANSWER, WATCH)},
   'md20-bench': {warm: l('dust-trials', BALL), shape: l('chalk-goal', BALL), kit: ['kit-detective', 'spot-the-shirt', 'shirt-memory']},
   'md21-first-touch': {return: l('first-touch', BALL), turn: l('dust-trials', BALL)},
-  'md22-three-passes': {keep: l('dust-trials', 'combo-two', BALL), shot: l('penalty-wall', 'street-football', BALL)},
+  'md22-three-passes': {keep: l('dust-trials', BALL), shot: l('penalty-wall', 'street-football', BALL)},
   'md23-defend': {cut: l('dust-trials', BALL), cover: l('chalk-goal', BALL)},
   'md24-shirt-after': {return: ['shirt-memory', 'keepsake-give', 'pocket-check'], log: ['shirt-rescue', 'programme-hunt', 'kit-detective'], ask: ['keepsake-give', 'shirt-memory', 'pocket-check']},
   // chapters of the written life whose one game came back within three nodes of the same game (audit 21.12.2026)
   'missing-square': {swap: ['sticker-triangle'], packets: ['packet-open', 'coin-count'], 'play-for-it': ['tile-flick', 'penalty-wall']},
   'the-armchair': {'sit-with-dad': ['spot-the-shirt', 'cuff-roll'], 'read-it-later': ['programme-hunt', 'coin-count', 'spot-the-shirt'], 'bring-the-little-one': ['keepsake-give', 'shirt-memory']},
   'their-saturday': {'go-to-theirs': ['find-my-people', 'four-sightlines', 'encore-beat'], 'radio-in-one-ear': ['radio-dial', 'coin-count'], 'swap-with-dad': ['three-yeses', 'keepsake-give']},
+  // ways the spread had filled from the place's pool with a game the moment is not (review 21.12.2026)
+  'f02-colour': {wear: ['lost-scarf', 'shirt-memory', 'keepsake-give'], carry: ['pocket-check', 'lost-scarf', 'find-my-people']},
+  'own-seat': {'next-to-dad': ['ticket-desk', 'four-sightlines', 'dads-pace'], 'with-the-crew': ['find-my-people', 'ticket-desk', 'terrace-echo']},
+  'drive-car-park': {'the-manual': ['programme-hunt', 'drawer-pull', 'fanzine-deadline']},
+  'her-seat': {sandwiches: ['coin-count', 'pocket-check', 'late-shift']},
   'who-holds-the-tickets': {'hand-them-out': ['three-yeses', 'ticket-desk'], 'the-young-one': ['keepsake-give', 'ticket-desk'], 'meet-at-the-corner': ['find-my-people', 'platform-run']},
 }
 
@@ -169,14 +175,16 @@ export const bodyWayAct = (m: Pick<Mission, 'id' | 'approaches' | 'giver' | 'pla
  * running): what is true on that set, in the order it fits best. Never a game that is one chapter's own (the raid, the
  * lost child, the guarantee), and never the recall of who was there as a filler (it is played only where that is the question).
  */
+/** the arcs' own games: played where an arc or a scene writes them, never as another way's stand-in */
+export const ARC_GAMES: ReadonlySet<ActId> = new Set<ActId>(['exhibition', 'leaflet-ledger', 'combo-two', 'drum-tempo'])
 export const SPREAD_POOL: Readonly<Partial<Record<SetId, readonly ActId[]>>> = {
   home: ['drawer-pull', 'radio-dial', 'phone-call', 'pocket-check', 'lost-scarf', 'cuff-roll', 'keepsake-give', 'shirt-memory', 'ticket-desk', 'fanzine-deadline', 'programme-hunt', 'chalk-goal', 'coin-count', 'tifo-mosaic'],
   flat: ['drawer-pull', 'radio-dial', 'phone-call', 'pocket-check', 'cuff-roll', 'keepsake-give', 'shirt-memory', 'ticket-desk', 'fanzine-deadline', 'cup-table', 'coin-count'],
   kiosk: ['coin-count', 'spot-the-shirt', 'kit-detective', 'packet-open', 'three-yeses', 'programme-hunt', 'crate-shift', 'late-shift', 'phone-call', 'shirt-memory'],
   school: ['chalk-goal', 'sticker-triangle', 'tile-flick', 'spot-the-shirt', 'fanzine-deadline', 'print-room', 'kit-detective', 'three-yeses', 'tifo-mosaic', 'street-football'],
-  pitch: ['first-touch', 'penalty-wall', 'dust-trials', 'combo-two', 'street-football', 'chalk-goal', 'touchline-mic', 'four-sightlines'],
+  pitch: ['first-touch', 'penalty-wall', 'dust-trials', 'street-football', 'chalk-goal', 'touchline-mic', 'four-sightlines'],
   ground: ['terrace-echo', 'find-my-people', 'four-sightlines', 'encore-beat', 'concourse-walk', 'banner-crew', 'tifo-mosaic', 'spot-the-shirt', 'touchline-mic', 'lost-scarf', 'programme-hunt'],
-  corner: ['four-journeys', 'platform-run', 'banner-crew', 'dads-pace', 'find-my-people', 'phone-call', 'bus-fare', 'spot-the-shirt', 'leaflet-ledger', 'street-football', 'cup-table'],
+  corner: ['four-journeys', 'platform-run', 'banner-crew', 'dads-pace', 'find-my-people', 'phone-call', 'bus-fare', 'spot-the-shirt', 'street-football', 'cup-table'],
   street: ['dads-pace', 'four-journeys', 'platform-run', 'find-my-people', 'street-football', 'bus-fare', 'phone-call', 'spot-the-shirt'],
   bus: ['four-journeys', 'platform-run', 'last-bus', 'bus-fare', 'phone-call', 'find-my-people', 'pocket-check'],
   hall: ['find-my-people', 'encore-beat', 'chalk-goal', 'drawer-pull', 'print-room', 'tifo-mosaic', 'fanzine-deadline'],
@@ -213,6 +221,13 @@ export function wayActBase(m: Pick<Mission, 'id' | 'approaches' | 'giver' | 'pla
   const fitOf = (act: ActId, from: number) => (actFits(act, setAt(from)) ? from : order.find(i => actFits(act, setAt(i))) ?? from)
   if (mini) { const pi = mini.at ? steps.findIndex(s => s.do === 'reach' && s.at === mini.at) : -1; return {act: mini.act, at: pi >= 0 ? pi : fitOf(mini.act, at), pool: [mini.act]} }
   const firstWay = m.approaches.find(x => x.steps.length && !alreadyPlays(m, x))?.id === approachId
+  // a way chosen by hand beats its chapter's one game
+  const hand = HAND_ACTS[m.id]?.[approachId]
+  if (hand?.length) {
+    // the hand's choices only, in their order, where they are true (never a game the hand did not choose)
+    const where = fitOf(hand[0]!, at), fits = hand.filter(x => actFits(x, setAt(where)))
+    return {act: fits[0] ?? hand[0]!, at: where, pool: fits.length ? fits : [hand[0]!]}
+  }
   const own = CHAPTER_ACTS[m.id]
   if (own) {
     const act = typeof own === 'string' ? own : own[approachId] ?? Object.values(own)[0]!
@@ -220,15 +235,9 @@ export function wayActBase(m: Pick<Mission, 'id' | 'approaches' | 'giver' | 'pla
     // the chapter's one game is played on its first way; its other ways play another (audit 21.12.2026: three ways, one
     // game): what the way itself holds, else what is true where it opens (`way-acts-spread.ts` chooses)
     const pool = typeof own === 'string' && !firstWay
-      ? uniq([act, ...(plainOf(m, a, steps, at, by)?.pool ?? []), ...(SPREAD_POOL[setAt(where) ?? 'home'] ?? [])]).filter(x => actFits(x, setAt(where)))
+      ? uniq([act, ...[...(plainOf(m, a, steps, at, by)?.pool ?? []), ...(SPREAD_POOL[setAt(where) ?? 'home'] ?? [])].filter(x => !ARC_GAMES.has(x))]).filter(x => actFits(x, setAt(where)))
       : [act]
     return {act, at: where, pool: pool.length ? pool : [act], ...(v ? {v} : {})}
-  }
-  const hand = HAND_ACTS[m.id]?.[approachId]
-  if (hand?.length) {
-    // the hand's choices only, in their order, where they are true (never a game the hand did not choose)
-    const where = fitOf(hand[0]!, at), fits = hand.filter(x => actFits(x, setAt(where)))
-    return {act: fits[0] ?? hand[0]!, at: where, pool: fits.length ? fits : [hand[0]!]}
   }
   return plainOf(m, a, steps, at, by)
 }
@@ -257,7 +266,7 @@ function plainOf(m: Pick<Mission, 'id' | 'approaches' | 'giver' | 'place'>, a: {
   const act = pickOf(fits.length ? fits : list, key)
   // what it may play instead: the rest of its own games, then what is true on that set
   const more = fitsIn(SPREAD_POOL[setAt(where) ?? 'home'] ?? [], where)
-  return {act, at: where, pool: uniq([act, ...fits, ...more])}
+  return {act, at: where, pool: uniq([act, ...[...fits, ...more].filter(x => !ARC_GAMES.has(x))])}
 }
 const rank = (s: StoryStep): number => (s.do === 'collect' ? 0 : s.do === 'reach' ? 1 : 2)
 
