@@ -785,13 +785,17 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   })
   const tops = allowed(TOPS, skin)
   /** a known person keeps his own hair colour; grey hair is the palette's grey, so the clue matches what is drawn */
-  const hairOf = (L: Look) => L.grey ? HAIR[4] : L.hex?.hair ?? HAIR[L.hair % HAIR.length]
+  // a look's numbers reach the whole palette (they run 0 … 5 and 0 … 4; figure.ts now has twelve tops and eight trousers):
+  // the same numbers always the same colours, on the instanced crowd, the stand-in and the skinned body alike
+  const topOf = (L: Look) => tops[(L.top + 6 * (L.pants % 2)) % tops.length]!
+  const pantsOf = (L: Look) => PANTS[(L.pants + 5 * (L.tone % 2)) % PANTS.length]!
+  const hairOf = (L: Look) => L.grey ? HAIR[4] : L.hex?.hair ?? HAIR[(L.hair + 6 * (L.top % 2)) % HAIR.length]
   // a known person's own colours, except one the club's page may not show (rival bans apply to every pixel)
   for (const p of level.targets) if (p.look?.hex) p.look.hex = Object.fromEntries(Object.entries(p.look.hex).filter(([, h]) => h && !bannedColour(h, skin)))
   people.forEach((p, i) => tParts.forEach((m, k) => {
     const r = m.userData.role as string
     const rival = p.mode === 'rival'
-    const col = r === 'skin' ? (p.look.hex?.skin ?? SKIN_TONES[p.look.tone % SKIN_TONES.length]) : r === 'hair' || r === 'beard' || r === 'brow' ? hairOf(p.look) : r === 'pants' ? (p.look.hex?.pants ?? PANTS[p.look.pants % PANTS.length]) : r === 'top' ? (rival ? '#1d1f24' : p.look.hex?.top ?? tops[p.look.top % tops.length]) : null
+    const col = r === 'skin' ? (p.look.hex?.skin ?? SKIN_TONES[p.look.tone % SKIN_TONES.length]) : r === 'hair' || r === 'beard' || r === 'brow' ? hairOf(p.look) : r === 'pants' ? (p.look.hex?.pants ?? pantsOf(p.look)) : r === 'top' ? (rival ? '#1d1f24' : p.look.hex?.top ?? topOf(p.look)) : null
     if (col) crowd[k]!.setColorAt(i, C(col))
   }))
   crowd.forEach(im => { if (im.instanceColor) im.instanceColor.needsUpdate = true })
@@ -845,8 +849,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     const classic = () => classicFig(L, o, h, female)
     if (!troupe) return classic()
     const cast = (o.cast as CastId | undefined) ?? castFor({child: o.child, female, grey: L.grey && !o.child, heavy: h % 5 === 2, pick: h})
-    return troupe.make(cast, {top: L.kit ? skin.p : o.top ?? L.hex?.top ?? tops[L.top % tops.length]!, skin: o.skinTone ?? L.hex?.skin ?? SKIN_TONES[L.tone % SKIN_TONES.length], hair: L.grey && !o.child ? undefined : L.hex?.hair ?? (o.rank === 1 ? undefined : HAIR[L.hair % HAIR.length]),
-      pants: L.hex?.pants ?? PANTS[L.pants % PANTS.length], height: (o.scale ?? L.size * 0.94 * kidK) * 1.87, child: o.child, scarf: (o.scarf ?? L.scarf) ? scarfOf : null, pack: o.pack, noBlob: o.noBlob, rank: o.rank ?? 2, drop: o.drop, face: o.face, idle: o.idle, wear: {cap: (L.cap || !!o.cap) && !female, beard: L.beard && !female, glasses: o.glasses ?? ((o.rank ?? 2) >= 2 && h % 6 === 0), ...o.own}}, o.rank === 3 ? nobody : classic)
+    return troupe.make(cast, {top: L.kit ? skin.p : o.top ?? L.hex?.top ?? topOf(L)!, skin: o.skinTone ?? L.hex?.skin ?? SKIN_TONES[L.tone % SKIN_TONES.length], hair: L.grey && !o.child ? undefined : L.hex?.hair ?? (o.rank === 1 ? undefined : HAIR[(L.hair + 6 * (L.top % 2)) % HAIR.length]),
+      pants: L.hex?.pants ?? pantsOf(L), height: (o.scale ?? L.size * 0.94 * kidK) * 1.87, child: o.child, scarf: (o.scarf ?? L.scarf) ? scarfOf : null, pack: o.pack, noBlob: o.noBlob, rank: o.rank ?? 2, drop: o.drop, face: o.face, idle: o.idle, wear: {cap: (L.cap || !!o.cap) && !female, beard: L.beard && !female, glasses: o.glasses ?? ((o.rank ?? 2) >= 2 && h % 6 === 0), ...o.own}}, o.rank === 3 ? nobody : classic)
   }
   // the last looks the street dressed: the next passer-by never repeats one of them (streetNext re-seeds)
   // and once dressed a person keeps his look for the session (the memory must not re-dress him when he streams back in)
@@ -864,12 +868,12 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     const cast = castFor({child, female, grey: w.grey, heavy: w.heavy, pick: seed % 97})
     const height = child ? (o.scale ?? L.size * 0.94 * kidK) * 1.87 : w.height * kidK
     const top = L.kit ? skin.p : w.top
-    return troupe!.make(cast, {top, skin: w.skin, hair: w.hair ?? undefined, pants: w.pants, height, child: o.child, scarf: (o.scarf ?? L.scarf) ? scarfOf : null, pack: o.pack, noBlob: o.noBlob, rank: o.rank ?? 2, drop: o.drop,
+    return troupe!.make(cast, {top, skin: w.skin, hair: w.hair, pants: w.pants, height, child: o.child, scarf: (o.scarf ?? L.scarf) ? scarfOf : null, pack: o.pack, noBlob: o.noBlob, rank: o.rank ?? 2, drop: o.drop,
       wear: female || child ? {glasses: w.wear.glasses, square: w.wear.square, beanie: child ? w.wear.beanie : undefined} : w.wear, seed, idle: o.idle ?? w.idle, phase: w.phase, pace: w.pace, build: w.build},
-      o.rank === 3 ? nobody : () => classicFig({...L, cap: !!w.wear.cap, beard: !!w.wear.beard}, {...o, top, pants: w.pants, skinTone: w.skin, hair: w.hair ?? undefined}, seed % 1000, female))
+      o.rank === 3 ? nobody : () => classicFig({...L, cap: !!w.wear.cap, beard: !!w.wear.beard}, {...o, top, pants: w.pants, skinTone: w.skin, hair: w.hair, skirt: w.skirt && female ? w.pants : undefined}, seed % 1000, female))
   }
   const classicFig = (L: Look, o: Parameters<typeof makeFigure>[2], h: number, female: boolean) => {
-    return figOf({kit: L.kit, scarf: L.scarf, cap: L.cap && !female, mustache: L.beard, hair: hairOf(L), skinTone: L.hex?.skin ?? SKIN_TONES[L.tone % SKIN_TONES.length], top: L.hex?.top ?? tops[L.top % tops.length], pants: L.hex?.pants ?? PANTS[L.pants % PANTS.length], longSleeves: !L.kit, scale: L.size * 0.94 * kidK,
+    return figOf({kit: L.kit, scarf: L.scarf, cap: L.cap && !female, mustache: L.beard, hair: hairOf(L), skinTone: L.hex?.skin ?? SKIN_TONES[L.tone % SKIN_TONES.length], top: L.hex?.top ?? topOf(L), pants: L.hex?.pants ?? pantsOf(L), longSleeves: !L.kit, scale: L.size * 0.94 * kidK,
       female, hairStyle: female ? (h % 2 ? 'long' : 'bun') : h % 5 === 0 ? 'curly' : h % 7 === 0 ? 'bald' : 'short', glasses: h % 6 === 0, denim: L.pants % 2 === 0, eyes: L.hair % 5, jacket: !L.kit && night ? (L.top % 2 ? '#2a2f3a' : '#3b3630') : undefined, ...o})
   }
   const tint = C(skin.p).lerp(C('#ffffff'), 0.3)
