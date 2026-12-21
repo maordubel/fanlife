@@ -16,6 +16,7 @@ import {reachTwoBone} from './ik'
 import {MOOD_ROWS, speak, U, UNITS} from './face'
 import {castWear, type Mien} from './castWear'
 import {heroMotion, motionFor, type Motion} from './motion'
+import {carriesHeroGait, forgetCarriage, gaitBand, heroCarriage, newBand, type CarriageIn} from './heroGait'
 import {leadKey, leads} from './leads'
 import {signatures, signatureName, dressTop, wornDenim} from './signatures'
 import {makeAccessories} from './accessories'
@@ -54,6 +55,10 @@ export type HumanOptions = {
   /** a cast-book person on a generic body: his id, so the body takes his own face (castWear.ts) */
   leadFallback?: string
   face?: string
+  /** the playable hero (the stage's player, not the films' rank-0 people): he walks his own walk (heroGait.ts) */
+  hero?: boolean
+  /** the player's reduced-motion setting: his carriage keeps its posture and less of its sway (heroGait.ts) */
+  reduced?: boolean
 }
 type Act = {a: THREE.AnimationAction; w: number; want: number; once: boolean; manual: boolean; dur: number; on: boolean}
 type Live = {sp: number; ph: number; yaw: number; yr: number; hy: number; hx: number; sx: number; sy: number; sac: number; blink: number; seed: number; fresh: boolean
@@ -115,6 +120,12 @@ const PROC = ['spine_01', 'spine_02', 'spine_03', 'neck_01', 'head', 'eye_l', 'e
 /** bones turned by hand after the clips. The mixer only writes a bone when its own result changed, so each keeps what the
  *  clips last gave it (`base`) and what was left on it (`last`): a held pose is never turned twice. */
 const HAND = [...PROC, 'upperarm_l', 'upperarm_r', 'lowerarm_l', 'lowerarm_r'] as const
+/** the bones `turn` can turn: the hand-turned ones and the upper arms (the player's carriage, heroGait.ts) */
+const TURNED = [...PROC, 'upperarm_l', 'upperarm_r'] as const
+/** the walk band's scratch, and what the player's carriage reads each frame (heroGait.ts) */
+const BAND = newBand(), CIN: CarriageIn = {ph: 0, walk: 0, still: 0, t: 0, seed: 0, dt: 0, live: false, busy: false, on: false}
+let turning: Human | null = null
+const turnHero = (bone: string, x: number, y: number, z: number) => { if (turning) turn(turning, bone, x, y, z) }
 /** past this many metres a face's brows, lashes, eyes, mouth and catch-lights are not drawn */
 export const FINE = 16
 // (`laugh_body` loops: a laugh held over a line is a laugh in bursts, not one laugh frozen at its end — bodyLanguage.ts)
@@ -296,6 +307,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
     return out
   }
   function build(h: Human, a: CharAsset): void {
+    forgetCarriage(h)
     if (gone || h.dead) return
     const o = h.o, model = SkeletonUtils.clone(a.scene)
     const era=period(a.id), mature=era===2
@@ -422,7 +434,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
     // the bind pose in the figure's own axes: what a turn "to the left" or "down" means for each bone that is moved by hand
     h.root.updateMatrixWorld(true)
     h.root.getWorldQuaternion(q1).invert()
-    for (const n of PROC) { const bn = h.b[n]; if (!bn) continue; const q = bn.getWorldQuaternion(new THREE.Quaternion()).premultiply(q1); h.qb[n] = q; h.qi[n] = q.clone().invert() }
+    for (const n of TURNED) { const bn = h.b[n]; if (!bn) continue; const q = bn.getWorldQuaternion(new THREE.Quaternion()).premultiply(q1); h.qb[n] = q; h.qi[n] = q.clone().invert() }
     const hs = a.height / 1.78
     const anchor = (bone: string) => { const g = new THREE.Group(); g.quaternion.copy(h.qi[bone]!); h.b[bone]!.add(g); return g }
     const local = (bone: string, of: string, out: THREE.Vector3) => { h.b[of]!.getWorldPosition(out); h.b[bone]!.getWorldPosition(v2); return out.sub(v2).applyQuaternion(q1).divideScalar(h.scale) }
@@ -472,6 +484,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
   const frustum = new THREE.Frustum(), pv = new THREE.Matrix4(), bs = new THREE.Sphere()
   /** the old body goes: its clips, its bones and everything hung on them (scarf, bag, catch-lights), its shadow */
   function strip(h: Human): void {
+    forgetCarriage(h)
     h.mixer?.stopAllAction(); if (h.model) { h.mixer?.uncacheRoot(h.model); h.model.traverse(n => { const sk = (n as THREE.SkinnedMesh).skeleton; if (sk) sk.dispose() }); h.root.remove(h.model) }
     if (h.blob) h.root.remove(h.blob)
     Object.assign(h, {asset: null, model: null, mixer: null, acts: new Map(), b: {}, qb: {}, qi: {}, mem: [], morph: [], mouth: [], fine: [], far: false, tails: [], pack: null, scarf: [], blob: null})
@@ -633,10 +646,8 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   const M = h.motion, gw = M && M.walk !== 'walk' ? a.gait(M.walk) : null, gr = M && M.run !== 'run' ? a.gait(M.run) : null
   const walkName = gw ? M!.walk : 'walk', runName = gr ? M!.run : 'run', strideK = M?.stride ?? 1
   const wLen = (gw?.len ?? a.stride.walk) * strideK, wDur = gw?.dur ?? a.stride.walkT, rLen = (gr?.len ?? a.stride.run) * strideK, rDur = gr?.dur ?? a.stride.runT
-  const nat = wLen * sc / wDur, natR = rLen * sc / rDur
-  const moving = smooth(0.08, 0.5, sp / nat), run = smooth(nat * 1.25, Math.max(nat * 1.9, natR * 0.8), sp)
-  const len = (wLen + (rLen - wLen) * run) * sc, natNow = nat + (natR - nat) * run
-  if (live) S.ph = (S.ph + dt * sp / (len * clamp(sp / natNow, 0.7, 1.3))) % 1
+  const B = gaitBand(BAND, sp, wLen, wDur, rLen, rDur, sc), moving = B.moving, run = B.run
+  if (live) S.ph = (S.ph + dt * sp / B.cycle) % 1
   const sit = st.sit || st.ride, kneel = Math.max(st.kneel ?? 0, st.knees ? 1 : 0, (st.crouch ?? 0) * 0.6)
   const still = 1 - moving
   const gest = st.gesture ?? null
@@ -756,6 +767,12 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
     turn(h, 'foot_' + side, -0.25 - 0.15 * Math.cos(ph), 0, 0)
   }
   if (gest === 'kick' && !kickClip) { const kk = Math.sin(clamp(S.gT / 0.45, 0, 1) * Math.PI); turn(h, 'thigh_r', -kk * 1.0, 0, 0) }
+  // the player's own walk and stance (owner, 21.12.2026: sure of himself, unhurried, a little swagger; heroGait.ts): only
+  // him, only on his feet with his body his own (a gesture, a line or a look somewhere keeps only the posture)
+  if (carriesHeroGait(h.o)) { turning = h
+    CIN.ph = S.ph; CIN.walk = moving * (1 - run); CIN.still = still; CIN.t = t; CIN.seed = S.seed; CIN.dt = dt; CIN.live = live
+    CIN.busy = !!(gest || talking || upName || st.gaze); CIN.on = !sit && !kneel && !cy && !st.carry && !cheer
+    heroCarriage(h, CIN, turnHero); turning = null }
   // the eyes get there before the head, and are never quite still
   if (live) { S.sac -= dt; if (S.sac < 0) { S.sac = 0.5 + Math.random() * (st.gaze ? 2.4 : 1.5); const r = st.gaze ? 0.12 : 0.45; S.sx = (Math.random() - 0.5) * 2 * r; S.sy = (Math.random() - 0.5) * r } }
   const ex = clamp((st.eyeX ?? 0) + S.sx + clamp((wantY - S.hy) * 2.2, -1, 1), -1, 1) * 0.42, ey = clamp(-(st.eyeY ?? 0) + S.sy + clamp((wantX - S.hx) * 2, -0.8, 0.8), -1, 1) * 0.3
