@@ -11,7 +11,8 @@ import {standFloor} from '../places/stand'
 import {solidThings} from '../places/venue'
 import {cumOf,shelterOf} from './bus'
 import {roomOf, streetObject} from './direction'
-import {behindFront, fitWalks, kerbside, onRoad, placeShelters, prepareFronts, prepareNature, prepareOpen} from './footprints'
+import {addSolids, behindFront, fitWalks, kerbside, onRoad, placeShelters, prepareFronts, prepareNature, prepareOpen} from './footprints'
+import {streetTrees, trunkSolids} from './streetTrees'
 import {nearestOpen, openGround, standSpot} from '@/lib/life/rush/sim'
 import {streetSeats} from './streetSeats'
 import {cutStreets, settleRoom, streetBands, type Settled} from './settle'
@@ -222,7 +223,7 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
     H.yard?.lot, H.court?.lot, H.hall?.lot, H.shops?.club.lot, H.shops?.fanlife.lot, ...Object.values(H.venues ?? {}).map(v => v?.lot),
     H.stand ? {x0: Math.min(H.stand.pitch.x0, H.stand.far.x0) - 12, x1: Math.max(H.stand.pitch.x1) + 12, z0: H.stand.far.z0 - H.stand.far.rows * H.stand.far.depth - 6, z1: H.stand.wallZ + 2} : null].filter((r): r is Rect => !!r)
 
-  if(pilot){ prepareFronts(d,[...lots,...walkSegs.flatMap(([a,b])=>{ const n=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.z-a.z)/2)); return Array.from({length:n+1},(_,i)=>{ const x=a.x+(b.x-a.x)*i/n,z=a.z+(b.z-a.z)*i/n; return {x0:x-1.4,x1:x+1.4,z0:z-1.4,z1:z+1.4} }) })]); prepareNature(d); prepareOpen(d, lots) }
+  if(pilot){ prepareFronts(d,[...lots,...walkSegs.flatMap(([a,b])=>{ const n=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.z-a.z)/2)); return Array.from({length:n+1},(_,i)=>{ const x=a.x+(b.x-a.x)*i/n,z=a.z+(b.z-a.z)*i/n; return {x0:x-1.4,x1:x+1.4,z0:z-1.4,z1:z+1.4} }) })]); prepareNature(d); addSolids(d, trunkSolids(streetTrees(d, lots))); prepareOpen(d, lots) }
   /* the level's own lists: the made-up streets go, the rest moves with its room */
   const sideW = 7, streetArea = (a: Rect) => (a.z1 - a.z0) > 150 || ((a.x1 - a.x0) > 60 && (a.z1 - a.z0) <= sideW * 2 + 0.5)
   const areas = pilot ? [

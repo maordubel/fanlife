@@ -26,6 +26,7 @@ import {wornIn} from './wornEra'
 import {inLens, lensHidden, lensHide} from '../lens'
 import {mendWrap, shirtUv} from '../../hood/shirtMap'
 import {HOLDS, type IdleKind} from '../../hood/streetWear'
+import {skinnedNext} from './skinTier'
 
 export type HumanOptions = {
   /** the top's colour (already through the colour policy), what multiplies the skin, the hair and the trousers */
@@ -75,7 +76,7 @@ export type Human = {
   mem: {b: THREE.Object3D; base: THREE.Quaternion; last: THREE.Quaternion}[]; morph: {inf: number[]; i: number}[][]; mouth: THREE.Object3D[]; tails: THREE.Object3D[]; /** the stand-in's far tier, one merged mesh (`mergeFigure`) */ merged?: THREE.Mesh | null; /** what reads only up close (brows, lashes, eyes, mouth, catch-lights): off the camera's layer past FINE metres */ fine: THREE.Object3D[]; far: boolean; pack: THREE.Object3D | null; scarf: THREE.Object3D[]; blob: THREE.Object3D | null
   /** what his idle has in his hand (a phone, a paper, a camera) or bounces (a ball): one small mesh, posed after the arms */
   prop?: THREE.Mesh | null
-  s: Live; /** the head bone's scale this body was given (`headScale`) */ headK?: number; skinned: boolean; dist: number; tR: THREE.Vector3; tL: THREE.Vector3; scale: number; dead: boolean
+  s: Live; /** the head bone's scale this body was given (`headScale`) */ headK?: number; skinned: boolean; /** when (seconds) he last changed between the skinned body and the stand-in */ tierAt?: number; dist: number; tR: THREE.Vector3; tL: THREE.Vector3; scale: number; dead: boolean
 }
 export type Troupe = {
   make(cast: CastId, o: HumanOptions, fallback: () => THREE.Group): THREE.Group
@@ -472,7 +473,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
         const rank = h.o.rank ?? 2
         h.dist = !vis ? 1e9 : rank === 0 || h.root === speaker ? -1 : v1.distanceTo(eye) + (rank === 1 ? -2 : 0) - (h.skinned ? 1.2 : 0)
       }
-      const order = all.slice().sort((p, q) => p.dist - q.dist)
+      const order = all.slice().sort((p, q) => p.dist - q.dist), clockNow = performance.now() / 1000
       order.forEach((h, i) => {
         // nobody walks through the lens: a head within reach of it is not in the picture (lens.ts)
         if (lens) { const cut = h.dist < 1e8 && (h.o.rank ?? 2) >= lens.minRank && h.root !== speaker && (h.root.getWorldPosition(v1), inLens(eye, v1.x, v1.y, v1.z, h.o.height, lens.reach))
@@ -480,8 +481,9 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
         // a face's small parts are a pixel or two past FINE metres: each was a draw call of its own, for every person
         if (h.dist < 1e8) { h.root.getWorldPosition(v1); const far = (h.o.rank ?? 2) > 0 && v1.distanceTo(eye) > FINE
           if (far !== h.far) { h.far = far; for (const f of h.fine) f.layers.mask = far ? 2 : 1 } }
-        const on = i < x.max && h.dist < 1e8 && h.dist < (x.lite ? 34 : 60)
-        if (on !== h.skinned) { h.skinned = on; h.s.fresh = true }
+        // enter and leave the skinned body at two distances and hold it half a second (skinTier.ts): no flicker at the line
+        const on = skinnedNext({was: h.skinned, slot: i < x.max, dist: h.dist, lite: !!x.lite, now: clockNow, since: h.tierAt ?? -1e9})
+        if (on !== h.skinned) { h.skinned = on; h.s.fresh = true; h.tierAt = clockNow }
         if (h.model) h.model.visible = on
         // a held prop hangs off the root, so a stand-in or far-tier body must not keep the skinned body's phone floating beside it
         if (h.prop && !on) h.prop.visible = false
