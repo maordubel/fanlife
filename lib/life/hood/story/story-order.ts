@@ -12,6 +12,7 @@ import {TRACKS, trackOfMission, stationId} from './tracks'
 import {actAfterSay, cardOf, chapterOf, localOf} from './script'
 import {wayAct} from './way-acts'
 import {pathSceneOf} from './script/paths'
+import {isPrep} from './heist'
 
 /** what kind of node a mission is, as the ledger names it */
 export const kindOf = (m: Mission): string => trackOfMission(m.id) ? 'track' : localOf(m.id) ? 'local' : CORE.includes(m.id) ? 'shared' : pathSceneOf(m.id) ? 'path' : m.prep ? 'big-night-week' : m.kind === 'main' ? 'chapter' : m.kind === 'standing' ? 'standing' : 'small-job'
@@ -32,7 +33,10 @@ export function storyOrder(club: string, mine: readonly Mission[] = clubMissions
   const trackIx = new Map((t?.stations ?? []).map((s, i) => [stationId(t!, s), i]))
   const rank = (m: Mission) => SPINE_IX.get(m.id) ?? CORE_IX.get(m.id) ?? trackIx.get(m.id) ?? 999
   const first = (m: Mission) => (BEFORE_SAME_AGE.has(m.id) ? 0 : 1)
-  return mine.slice().sort((a, b) => a.age - b.age || first(a) - first(b) || KIND_RANK[kindOf(a)]! - KIND_RANK[kindOf(b)]! || rank(a) - rank(b) || a.id.localeCompare(b.id))
+  // a big night's prep stands just before its night (the director offers it only while the night is ahead); its Monday after the night's own chain
+  const byId = new Map(mine.map(m => [m.id, m]))
+  const anchor = (m: Mission) => (isPrep(m) && byId.get(m.prep!)) || m
+  return mine.slice().sort((x, y) => { const a = anchor(x), b = anchor(y); return a.age - b.age || first(a) - first(b) || KIND_RANK[kindOf(a)]! - KIND_RANK[kindOf(b)]! || rank(a) - rank(b) || (a === x ? 1 : 0) - (b === y ? 1 : 0) || x.id.localeCompare(y.id) })
 }
 
 /* ───────────── the mini-games along that order (audit 21.12.2026: the same game three nodes running) ───────────── */

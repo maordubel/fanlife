@@ -1,6 +1,6 @@
 {
 "schemaVersion":1,
-"generatedFrom":{"matchMasterFingerprint":"6bb3c89eb5d601d278c7cc4952f73eceda98c0b7e886c1ecac26418cbd32906b","venuesFingerprint":"9d8d1101e16bb3a7b23c3a4034c58d19d23bd1469df0586b4dfe772437f3e6e0","matchVenuesFingerprint":"942055b05a023893a056db690a5da3b7e56f95adf8ac873a1f0aab042875f6a9"},
+"generatedFrom":{"matchMasterFingerprint":"451a07c0afcc52859f3fce562aa77de52a3f6451900042dc416e1ea85759afcd","venuesFingerprint":"9d8d1101e16bb3a7b23c3a4034c58d19d23bd1469df0586b4dfe772437f3e6e0","matchVenuesFingerprint":"942055b05a023893a056db690a5da3b7e56f95adf8ac873a1f0aab042875f6a9"},
 "origin":{"venueId":"bloomfield"},
 "counts":{"candidates":88,"visits":72,"stops":62,"countries":35,"inIsrael":52,"researchQueue":16,"byStatus":{"PARTIAL":0,"CONFLICT":0,"BLOCKED":16}},
 "venues":[

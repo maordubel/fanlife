@@ -1564,6 +1564,8 @@
 
 *Chapter · Adult · given by Batya at The ground · matchday · 16:50 (afternoon)*
 
+**Open when:** after “Something to hold up”.
+
 **Direction**
 
 - **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); the build toward kick-off. A chapter of the spine.
@@ -1749,7 +1751,7 @@
 
 *Small job · Adult · given by Batya at Home · any day · 18:10 (sunset) · the week of “The Night Nobody Went Home”*
 
-**Open when:** the life remembers `heist:nobody-went-home:table`; not after “The Night Nobody Went Home”.
+**Open when:** not after “The Night Nobody Went Home”.
 
 **Direction**
 
@@ -2224,17 +2226,17 @@
 - **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); patience. A step on a road of his own.
 - **Who wants what:** Batya gives it: “You were there. Draw what you saw.”
 - **What changes:** keeps “Two captions” in the Box
-- **Playable action:** He plays “The counter”: Match every order before handover. Before it: fetch paper at Kiosk corner.
+- **Playable action:** He plays “The window”: Coins in a row against the card. Before it: fetch paper at Kiosk corner.
 - **Establishing shot:** Wide on The ground (Bloomfield Stadium on Sheerit Israel), the gold hour, 17:30, 2023. Slate: Bloomfield Stadium on Sheerit Israel · the gold hour · 17:30 · 2023.
 - **Blocking:** Batya at The ground; he comes in from the street side and moves by his own steps; nobody walks him there.
-- **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 17:30. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Your drawing and the record don’t agree.”). During “The counter” the camera does not move: precision input.
+- **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 17:30. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Your drawing and the record don’t agree.”). During “The window” the camera does not move: precision input.
 - **Important prop:** Two captions · paper
 - **Lighting:** the gold hour (17:30): the sun 11° up in the north; the first lamps and windows coming on; exposure 1.10.
 - **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** Compare the sources → no line: the aftermath card says it · Keep both views → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
-- **Contract (§4):** hook “You were there. Draw what you saw.” · need: Batya asks it · collision “Your drawing and the record don’t agree.” · approaches: 1 step in the first way · play: The counter: Match every order before handover · complication: Compare the sources / Keep both views · payoff the aftermath card · aftermath: keeps “Two captions” in the Box
+- **Contract (§4):** hook “You were there. Draw what you saw.” · need: Batya asks it · collision “Your drawing and the record don’t agree.” · approaches: 1 step in the first way · play: The window: Coins in a row against the card · complication: Compare the sources / Keep both views · payoff the aftermath card · aftermath: keeps “Two captions” in the Box
 
 **The offer**
 
@@ -2247,7 +2249,7 @@
 
 1. **Sketch what you saw** `sketch-it`
    1. Fetch paper at Kiosk corner — objective: “Take the papers”
-      - **Mini-game opens here:** “The counter” (`late-shift`) — Match every order before handover. How: Drag each order slip to the tray with its mark before the handover. Scene: A counter with three marked trays and order slips.
+      - **Mini-game opens here:** “The window” (`coin-count`) — Coins in a row against the card. How: Drag each coin down onto the sill. A washer is not money. Scene: Coins on a window sill under a price card.
    - **What this way changes:** nothing material
 
 2. **Fetch the record** `the-record`
@@ -7966,7 +7968,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.canon.cb.his-hand`: “Four days ago he held on past the whistle. He hasn’t really let go.”
 - `story.canon.cb.note`: “Efi still has your signed note. Folded in four, in her coat.”
 - `story.canon.cb.ofir`: “Ofir still asks what your face looked like that night.”
-- `story.canon.cb.radio`: “Last final, a small radio far away. This one you’ll see.”
+- `story.canon.cb.radio`: “Last final, a small radio far away, and the cup still came home. This one you’ll see.”
 - `story.canon.cb.second-half`: “Last cup you came in at the second half. Not this time.”
 - `story.canon.cb.steps`: “Four days ago you waved from the steps. He saw.”
 - `story.canon.cb.walked-ahead`: “Last final you walked in ahead of him. He remembers.”
@@ -8200,12 +8202,14 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.heist.stub.radio`: “By the radio”
 - `story.heist.stub.witness`: “On shift”
 - `story.heist.table`: “The kitchen table. Dad pushes the paper over. Three questions.”
-- `story.heist.table.again`: “Saturday. Three things.”
+- `story.heist.table.again`: “Saturday. One thing first.”
 - `story.heist.table.as-it-stands`: “As it stands:”
 - `story.heist.table.close`: “Up from the table”
 - `story.heist.table.doing`: “On it”
 - `story.heist.table.done`: “Done”
+- `story.heist.table.extra`: “If there’s time”
 - `story.heist.table.hud`: “The table”
+- `story.heist.table.must`: “First this”
 - `story.heist.table.open`: “Sit at the table”
 - `story.heist.table.title`: “The kitchen table”
 - `story.heist.title.money`: “The ticket money”
