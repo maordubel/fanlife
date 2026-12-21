@@ -18067,6 +18067,8 @@
 "feel.cb.aek-leaves-early.hold-seat": "שמרתי על הכיסא. הערב אני שומר על התוכנייה.",
 "feel.cb.pao-first-to-see.missed": "פספסתי פעם אחד מהמדרגות. הערב אני מחזיק את הכיסא מסובב, שאף אחד לא יפספס.",
 "feel.cb.pao-circle.keep-page.later": "הדף עם העיגול האחד עדיין במעיל שלי. הערב אני מפנה לו מקום.",
+"story.m.pao-first-to-see.aftermath.way.rail.plain": "על המעקה מאחורי השער לפני הפתיחה. השדרה הייתה קיר ירוק מאחוריך.",
+"story.m.pao-first-to-see.aftermath.missed.plain": "עוד היית במדרגות מאחורי השער בשלישי. איש שתי שורות למטה הרים שלוש אצבעות עד שראית.",
 "hood.route.label.family": "היציע שלו · הצד הארוך",
 "hood.route.label.family.n": "שער {gate} · הצד הארוך",
 "hood.route.label.ultras": "מאחורי השער",

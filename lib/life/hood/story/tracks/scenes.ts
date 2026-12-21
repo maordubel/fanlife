@@ -231,6 +231,15 @@ const LATER: readonly {mission: string; when: (s: StoryState) => boolean; key: s
   {mission: 'pao-first-look', when: s => s.flags['track:pao-circle'] === 'keep-page', key: 'feel.cb.pao-circle.keep-page.later', en: 'The page with one circle is still in my coat. Tonight I make room for him.'},
 ]
 for (const l of LATER) SCENE_WORDS[l.key] = l.en
+/** a line that names the ultras' gate has a plain twin for a club with no recorded gate number, so it never prints
+ *  "Gate " with nothing after it (cinema/gate.ts → CLUB_GATES) */
+const PLAIN: Readonly<Record<string, string>> = {
+  'story.m.pao-first-to-see.aftermath.way.rail': 'At the rail behind the goal before the start. The avenue was a wall of green behind you.',
+  'story.m.pao-first-to-see.aftermath.missed': 'You were still on the stairs behind the goal for the third. A man two rows down held up three fingers until you saw.',
+}
+for (const [k, v] of Object.entries(PLAIN)) SCENE_WORDS[`${k}.plain`] = v
+/** the key to say: a line naming `{ultras}` swaps to its plain twin when the club has no ultras' gate number */
+export const gatedKey = (key: string, ultras: string | null | undefined): string => (!ultras && key in PLAIN ? `${key}.plain` : key)
 
 /** what he says to himself as he takes the next station (feel/voice.ts → CALLBACKS); the further echoes first */
 export const TRACK_CALLBACKS: readonly {mission: string; when: (s: StoryState) => boolean; key: string}[] = [...LATER.map(({mission, when, key}) => ({mission, when, key})), ...Object.entries(TRACK_SCENES).flatMap(([id, s]) =>

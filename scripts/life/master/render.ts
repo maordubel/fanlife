@@ -17,6 +17,8 @@ import {LIFE_MISSIONS, LIFE_SPINE, LIFE_STAGES} from '@/lib/life/hood/story/stag
 import type {Cond, Effect, Mission, StoryStep} from '@/lib/life/hood/story/types'
 import {CORE} from '@/lib/life/hood/story/order'
 import {trackOfMission, TRACKS} from '@/lib/life/hood/story/tracks'
+import {gatedKey} from '@/lib/life/hood/story/tracks/scenes'
+import {gateNumber} from '@/lib/life/hood/cinema/gate'
 import {chapterOf, localOf, PATHS, closeWho, actAfterSay} from '@/lib/life/hood/story/script'
 import {pathSceneOf} from '@/lib/life/hood/story/script/paths'
 import {challengeFor, type Challenge} from '@/lib/life/hood/story/challenge/table'
@@ -123,7 +125,8 @@ export function renderMaster(ctx: ClubCtx): {files: Record<string, string>; stat
   }
   const storyVars = (age: number): Record<string, string> => {
     const n = names(age), own = (id: 'mate' | 'kiosk') => (nm(id) ?? hoodWord(`hood.who.${id}`).toLowerCase())
-    return {mate: own('mate'), kiosk: own('kiosk'), neighbour: n.neighbour!, name: hero, dad: n.dad!, mum, town: ctx.town ?? '[the town]', club: ctx.name, ...FARES}
+    // as HoodHost gives them: the club's own elder for THE WORKER's Efi, and the ultras' gate from the club's gate table
+    return {mate: own('mate'), kiosk: own('kiosk'), neighbour: n.neighbour!, efi: nm('efi') ?? hoodWord('hood.who.elder').toLowerCase(), ultras: gateNumber(club, 'friends-side') ?? '', name: hero, dad: n.dad!, mum, town: ctx.town ?? '[the town]', club: ctx.name, ...FARES}
   }
   const hoodVars = (age: number): Record<string, string> => {
     const n = names(age)
@@ -154,7 +157,8 @@ export function renderMaster(ctx: ClubCtx): {files: Record<string, string>; stat
   }
   /** a key that may or may not have words (a variant): never counted as missing */
   const probe = (key: string, age: number, extra: Record<string, string> = {}): string | null => (raw(key) === undefined ? null : word(key, age, extra))
-  function word(key: string, age: number, extra: Record<string, string> = {}): string | null {
+  function word(at: string, age: number, extra: Record<string, string> = {}): string | null {
+    const key = gatedKey(at, gateNumber(club, 'friends-side'))
     const s = raw(key)
     if (s === undefined) { missing.add(key); return null }
     const vars = {...(key.startsWith('story.') || key.startsWith('feel.') || key.startsWith('era.') ? storyVars(age) : hoodVars(age)), ...extra}
