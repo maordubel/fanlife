@@ -18,6 +18,11 @@ export type CastId = typeof CAST[number]
 export const CAST_LITE: readonly CastId[] = ['boy', 'father', 'mother', 'teen']
 /** who stands in for a character that is not loaded (the lite set covers every one) */
 export const STAND_IN: Record<CastId, CastId> = {boy: 'boy', girl: 'boy', teen: 'teen', father: 'father', father_heavy: 'father', mother: 'mother', mother_heavy: 'mother', grandfather: 'father', grandmother: 'mother'}
+/** the bodies that wear a skirt (scripts/life/assets/cast.json: only the girl, `toigo_skirt_with_lace_ruffle`); the stand-in
+ *  figure draws a skirt only on these, so nobody changes clothes when the skinned body takes over from it */
+export const SKIRTED: readonly CastId[] = ['girl']
+/** the body a person is actually drawn on: his own, or on a phone the lite set's stand-in for it */
+export const drawnBody = (cast: CastId, lite: boolean): CastId => !lite || CAST_LITE.includes(cast) ? cast : STAND_IN[cast]
 export const ASSET_BASE = '/life/assets/'
 
 export type Layer = 'full' | 'lo' | 'up' | 'arms'

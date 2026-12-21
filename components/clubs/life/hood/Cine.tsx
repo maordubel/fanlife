@@ -32,7 +32,7 @@ export function Cine({w, film, dress, signs, club, year, heroTop = null, lite, r
     const fit = () => viewRef.current?.resize(canvas.clientWidth || window.innerWidth, canvas.clientHeight || window.innerHeight)
     void import('@/lib/life/rush-render/cine/cine').then(({createCine}) => {
       if (!alive) return
-      const v = createCine({canvas, film, lite, colours: dress.colours, ours: dress.ours, theirs: dress.theirs, kits: dress.kits, signs, club, year, heroTop})
+      const v = createCine({canvas, film, lite, colours: dress.colours, ours: dress.ours, theirs: dress.theirs, kits: dress.kits, people: dress.people, signs, club, year, heroTop})
       viewRef.current = v; fit()
       const show = (f: {line: string | null; card: boolean}) => { setLine(f.line); setCard(f.card) }
       // a held frame: the bodies are posed for half a second before it is drawn (nothing is caught mid-blend)
