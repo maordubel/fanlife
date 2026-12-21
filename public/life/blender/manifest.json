@@ -58,13 +58,13 @@
      "map": "/life/blender/ground/bloom-skin-1024.webp",
      "normal": "/life/blender/ground/bloom-skin-normal-1024.webp",
      "px": 1024,
-     "bytes": 104172
+     "bytes": 91378
     },
     "lite": {
      "map": "/life/blender/ground/bloom-skin-512.webp",
      "normal": "/life/blender/ground/bloom-skin-normal-512.webp",
      "px": 512,
-     "bytes": 30700
+     "bytes": 18604
     }
    }
   },
@@ -131,13 +131,13 @@
      "map": "/life/blender/ground/tlv-wall-1024.webp",
      "normal": "/life/blender/ground/tlv-wall-normal-1024.webp",
      "px": 1024,
-     "bytes": 481230
+     "bytes": 510876
     },
     "lite": {
      "map": "/life/blender/ground/tlv-wall-512.webp",
      "normal": "/life/blender/ground/tlv-wall-normal-512.webp",
      "px": 512,
-     "bytes": 47382
+     "bytes": 48912
     }
    }
   },
@@ -158,13 +158,13 @@
      "map": "/life/blender/ground/tlv-wall-old-1024.webp",
      "normal": "/life/blender/ground/tlv-wall-normal-1024.webp",
      "px": 1024,
-     "bytes": 470304
+     "bytes": 505260
     },
     "lite": {
      "map": "/life/blender/ground/tlv-wall-old-512.webp",
      "normal": "/life/blender/ground/tlv-wall-normal-512.webp",
      "px": 512,
-     "bytes": 48360
+     "bytes": 49340
     }
    }
   },
@@ -185,13 +185,13 @@
      "map": "/life/blender/ground/ath-wall-1024.webp",
      "normal": "/life/blender/ground/ath-wall-normal-1024.webp",
      "px": 1024,
-     "bytes": 546778
+     "bytes": 558326
     },
     "lite": {
      "map": "/life/blender/ground/ath-wall-512.webp",
      "normal": "/life/blender/ground/ath-wall-normal-512.webp",
      "px": 512,
-     "bytes": 65940
+     "bytes": 64886
     }
    }
   },
@@ -212,13 +212,13 @@
      "map": "/life/blender/ground/ath-wall-old-1024.webp",
      "normal": "/life/blender/ground/ath-wall-normal-1024.webp",
      "px": 1024,
-     "bytes": 538908
+     "bytes": 548352
     },
     "lite": {
      "map": "/life/blender/ground/ath-wall-old-512.webp",
      "normal": "/life/blender/ground/ath-wall-normal-512.webp",
      "px": 512,
-     "bytes": 65228
+     "bytes": 63406
     }
    }
   },

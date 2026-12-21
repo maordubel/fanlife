@@ -268,7 +268,7 @@ def target(W, H, name):
 # ---------------------------------------------------------------------------------------------------------------------
 # The tiles. x across, z up, -y toward the viewer; the wall face the game draws is y = 0.
 
-def bloom_skin(ox, oz, cell=0.075, name='bloom-skin'):
+def bloom_skin(ox, oz, cell=0.15, name='bloom-skin'):
     """6 m: the punched white cladding (aluminium on rails, three panels across, seams at 3 m) and behind it, 0.9 m back,
     the stand's dark concrete frame with a slab edge, so every hole has the shadow of the stand in it"""
     S = 6.0
@@ -276,16 +276,17 @@ def bloom_skin(ox, oz, cell=0.075, name='bloom-skin'):
     white = MAT['clad']
     back = MAT['frame-dark']
     n = int(S / cell)
-    # the punched sheet: a grid of cells, a cell left out where the pattern punches it. The holes thin towards the top of
-    # each 3 m panel and leave a solid margin by every seam (the white skin reads as a pattern of light, never a sieve)
+    # the punched sheet: a grid of cells, a cell left out where the pattern punches it (never two side by side). The holes
+    # are big (15 cm on desktop, 25 cm on the phone) and thin towards the top of each 3 m panel, with a solid margin by
+    # every seam, so from the gate, 30 m off, the skin reads as a pattern of light over the dark stand, not a white wall
     for j in range(n):
         for i in range(n):
             x0, z0 = i * cell, j * cell
             u, v = (i + 0.5) / n, (j + 0.5) / n
             pu, pv = (u * 3) % 1, (v * 2) % 1
             edge = min(pu, 1 - pu) < 0.04 or min(pv, 1 - pv) < 0.05
-            dens = 0.55 - 0.4 * pv + 0.12 * math.sin(2 * math.pi * (u * 2 + v))
-            hole = not edge and ((i * 7 + j * 13) % 11) / 11 < dens and ((i + j) % 2 == 0 or cell > 0.1)
+            dens = 0.8 - 0.55 * pv + 0.15 * math.sin(2 * math.pi * (u * 2 + v))
+            hole = not edge and (i + j) % 2 == 0 and ((i * 7 + j * 13) % 11) / 11 < dens
             if hole:
                 continue
             me.quad([(ox + x0, -0.06, oz + z0), (ox + x0 + cell, -0.06, oz + z0), (ox + x0 + cell, -0.06, oz + z0 + cell), (ox + x0, -0.06, oz + z0 + cell)], white)
@@ -370,7 +371,7 @@ def leoforos_wall(ox, oz):
 FW, FH, ST = 16.0, 6.2, 3.1
 # The plain patch every facade tile keeps (no pipe, patch, column or vent): the roofs read this one texel
 # (look/groundKit.ts ROOF_UV), so a roof is the block's plaster and never a slice of the wall's features
-ROOF_X, ROOF_Z = 15.0, 4.52
+ROOF_X, ROOF_Z = 15.2, 4.52
 
 
 def facade_tlv(ox, oz, tile):
@@ -384,7 +385,7 @@ def facade_tlv(ox, oz, tile):
     me.box(ox, ox + FW, 0.0, 0.3, oz, oz + FH, P)
     for f in range(2):
         z = oz + f * ST
-        me.box(ox, ox + FW, -0.05, 0.0, z - 0.09, z + 0.09, B)             # the slab band
+        me.box(ox, ox + FW, -0.14, 0.0, z - 0.12, z + 0.12, B)             # the slab band, deep enough to cast its line
         me.box(ox, ox + 9.6, -0.025, 0.0, z + 0.86, z + 0.92, B)           # the sill course (stops where a later
         me.box(ox + 10.4, ox + FW, -0.025, 0.0, z + 0.86, z + 0.92, B)     # owner cut it back)
     for x0 in (3.62, 11.3):                                                 # two rainwater pipes and their clamps
@@ -398,10 +399,10 @@ def facade_tlv(ox, oz, tile):
 
 
 def facade_ath(ox, oz, tile):
-    """Athens, the polykatoikia (1960s-80s): the concrete frame shows, the slab edge a deep band at every storey and its
-    columns, the infill in rough off-white render, a drip groove under each slab. Four bays that differ: a column at the
-    party line and one at 10 m, the soil pipe and the flats' gas line, an electricity box, a conduit run along a slab.
-    No air-conditioner is baked (the game hangs its units beside its own windows)."""
+    """Athens, the polykatoikia (1960s-80s): the slab edge a deep band at every storey, the infill in rough off-white
+    render, a drip groove under each slab, the soil pipe and the flats' gas line, a conduit run along a slab. No column is
+    baked (a 4 m column would run into the game's windows, which keep their own 2.7 m rhythm; the game stands the frame's
+    columns at the block's corners), no box or lamp that would repeat on every tile, no air-conditioner."""
     me = Mesh(f'{tile}-hi@{int(round(ox / FW))},{int(round(oz / FH))}')
     P, C, DARK = MAT['plaster'], MAT['concrete'], MAT['dark']
     me.box(ox, ox + FW, 0.0, 0.3, oz, oz + FH, P)
@@ -409,12 +410,8 @@ def facade_ath(ox, oz, tile):
         z = oz + f * ST
         me.box(ox, ox + FW, -0.06, 0.0, z - 0.16, z + 0.16, C)             # the slab edge
         me.box(ox, ox + FW, -0.07, -0.06, z - 0.16, z - 0.13, DARK)        # its drip groove
-    for x0, w in ((0.0, 0.44), (10.0, 0.4)):                                # the frame's columns
-        me.box(ox + x0 - w / 2, ox + x0 + w / 2, -0.08, 0.0, oz, oz + FH, C)
     me.box(ox + 5.1, ox + 5.16, -0.08, -0.02, oz, oz + FH, DARK)           # a soil pipe
     me.box(ox + 5.3, ox + 5.34, -0.06, -0.02, oz, oz + FH, DARK)           # and the flats' gas line
-    me.box(ox + 12.9, ox + 13.4, -0.12, 0.0, oz + 1.1, oz + 1.75, DARK)    # the electricity box
-    me.box(ox + 13.1, ox + 13.14, -0.05, -0.01, oz, oz + 1.1, DARK)        # its cable down
     me.box(ox + 10.3, ox + FW, -0.1, -0.06, oz + ST + 0.22, oz + ST + 0.26, DARK)  # a conduit along the slab
     return me.done()
 
@@ -454,7 +451,7 @@ TILES = {
     'bloom-skin': (6.0, 6.0, bloom_skin),
     'bloom-frame': (6.0, 6.0, bloom_frame),
     'terrace-soffit': (6.0, 6.0, terrace_soffit),
-    'bloom-skin-coarse': (6.0, 6.0, lambda ox, oz: bloom_skin(ox, oz, 0.15, 'bloom-skin-coarse')),
+    'bloom-skin-coarse': (6.0, 6.0, lambda ox, oz: bloom_skin(ox, oz, 0.25, 'bloom-skin-coarse')),
     'leoforos-wall': (12.0, 12.0, leoforos_wall),
     'ac-unit': (0.8, 0.55, ac_unit_tile),
     'tlv-wall': (FW, FH, lambda ox, oz: facade_tlv(ox, oz, 'tlv-wall')),
@@ -468,9 +465,10 @@ MAT = {}
 def materials(tile):
     MAT.clear()
     if tile.startswith('bloom-skin'):
-        # the real cladding reads light: a pale skin, and the stand behind its holes in shade, not in black
-        MAT['clad'] = pbr('clad', 'Metal049A', tint=(0.96, 0.96, 0.95), repeat=6, size=6, rough=0.45, metal=0.0)
-        MAT['frame-dark'] = pbr('frame-dark', 'Concrete034', tint=(0.6, 0.6, 0.61), repeat=3, size=6)
+        # the real cladding reads light, and the stand behind its holes in deep shade: the contrast is what carries the
+        # punched pattern to a phone's screen from the gate
+        MAT['clad'] = pbr('clad', 'Metal049A', tint=(0.97, 0.97, 0.96), repeat=6, size=6, rough=0.45, metal=0.0)
+        MAT['frame-dark'] = pbr('frame-dark', 'Concrete034', tint=(0.3, 0.3, 0.32), repeat=3, size=6)
     elif tile == 'ac-unit':
         MAT['ac'] = pbr('ac', 'PaintedPlaster017', tint=(0.86, 0.86, 0.84), repeat=1, size=(0.8, 0.55), rough=0.5)
         MAT['dark'] = flat('dark', (0.12, 0.12, 0.13), rough=0.7)
@@ -488,10 +486,10 @@ def materials(tile):
     elif tile.startswith('tlv-wall') or tile.startswith('ath-wall'):
         old = tile.endswith('-old')
         tlv = tile.startswith('tlv')
-        # drips under the vent (Tel Aviv) and the electricity box (Athens); never over the roof's plain patch
-        stains = [(0.8375, 0.851, 0.9)] if tlv else [(0.806, 0.8375, 0.177)]
+        # drips under the vent (Tel Aviv); never over the roof's plain patch
+        stains = [(0.8375, 0.851, 0.9)] if tlv else []
         g = grime_png(tile + '-grime', 8, 31 if tlv else 47, streaks=True, heavy=old, storeys=2, stains=stains)
-        dirt = (0.62, 0.6, 0.56) if old else (0.8, 0.78, 0.74)
+        dirt = ((0.56, 0.54, 0.5) if old else (0.7, 0.68, 0.63)) if tlv else ((0.62, 0.6, 0.56) if old else (0.8, 0.78, 0.74))
         sz, rep2 = (FW, FH), (4, 3)
         MAT['dark'] = flat('dark', (0.2, 0.2, 0.21), rough=0.6)
         if tile.startswith('tlv'):

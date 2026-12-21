@@ -8,7 +8,7 @@ import {existsSync, readFileSync, statSync} from 'node:fs'
 import sharp from 'sharp'
 import * as THREE from 'three'
 import {describe, expect, it} from 'vitest'
-import {FACADE_REPEAT, FACADE_TILE, GROUND_KIT, ROOF_UV, facadeKit, facadeOffset, facadeUnits, kitModel, kitModelFiles, kitSurface, kitSurfaceFiles, unitPlaces, type KitTexLoad} from '@/lib/life/rush-render/look/groundKit'
+import {FACADE_REPEAT, FACADE_TILE, GROUND_KIT, ROOF_UV, facadeKit, facadeOffset, facadeUnits, kitModel, kitModelFiles, kitSurface, kitSurfaceFiles, splitRate, unitPlaces, type KitTexLoad} from '@/lib/life/rush-render/look/groundKit'
 import {isYellow} from '@/lib/isYellow'
 
 const pub = (url: string) => 'public' + url
@@ -134,6 +134,20 @@ describe('the split units hang beside real windows', () => {
     expect(im.count).toBe(unitPlaces(wall(60, 6), true).length)
     expect((im.material as THREE.MeshStandardMaterial).map).toBeNull()
     expect(facadeUnits([], {lite: true, keep, load: fail})).toBeNull()
+  })
+  it('as many as the street\'s years had: none before 1995 (era.ts ac-split), rare to 1999, one in five after 2005', () => {
+    for (const y of [1966, 1978, 1986, 1994]) expect(splitRate(y), String(y)).toBe(0)
+    expect(splitRate(1997)).toBeGreaterThan(0); expect(splitRate(1997)).toBeLessThanOrEqual(0.06)
+    expect(splitRate(2002)).toBeGreaterThan(splitRate(1997))
+    expect(splitRate(2010)).toBeCloseTo(0.2, 2)
+    const wins = wall(60, 6), fail: KitTexLoad = (_u, _ok, no) => { no(); return new THREE.Texture() }
+    expect(unitPlaces(wins, false, splitRate(1986))).toEqual([])
+    expect(facadeUnits(wins, {lite: false, keep, load: fail, rate: splitRate(1986)})).toBeNull()
+    expect(unitPlaces(wins, false, splitRate(1997)).length).toBeLessThan(unitPlaces(wins, false, splitRate(2010)).length / 2)
+    // the district hands the street's year in, and its own box units follow the same table
+    const src = readFileSync('lib/life/rush-render/look/district.ts', 'utf8')
+    expect(src).toContain('facadeUnits(wins, {lite: x.lite, keep, loader, rate: splitRate(x.year)})')
+    expect(src).toMatch(/const acHere = acs\.filter\([^\n]*acF \* 1000\)/)
   })
 })
 

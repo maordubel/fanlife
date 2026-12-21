@@ -31,7 +31,15 @@ import {districtOf, relief, profiles} from './relief'
 import {cityOf} from '@/lib/life/hood/city'
 
 export type TownId = 'ath' | 'tlv' | 'other'
-export type Front = {s: number; zc: number; W: number; H: number; floors: number; lift?: number}
+export type Front = {s: number; zc: number; W: number; H: number; floors: number; lift?: number
+  /** the windows the wall really has (the district's): `n` across at (k + ½)·W/n, on `floors` storeys from 3.1 m (window
+   *  centre 0.6 m over each floor). With it the balconies sit on those floors and the trisim hang on those windows */
+  grid?: {n: number; floors: number}
+  /** a Tel Aviv block on pilotis whose wall the district draws (its ground floor already in shade): columns and the edge
+   *  of the first floor in front of it */
+  piloti?: boolean}
+/** a small integer hash: a front's own choices (a ribbon of balconies, a shutter's height) without a draw of the stream */
+const hz = (n: number) => { let h = Math.imul(n | 0, 0x9e3779b1); h = Math.imul(h ^ (h >>> 15), 0x85ebca6b); return (h ^ (h >>> 13)) >>> 0 }
 export type TownCtx = {
   scene: THREE.Object3D; level: Level; town: TownId; clubId: string; lite: boolean; year: number | null
   /** the town's row (townTable.ts); absent: the club's own town, else the old id's */
@@ -208,10 +216,33 @@ export function dressTown(x: TownCtx): Town {
     const awn: {px: number; y: number; z: number; s: number; w: number; k: number}[] = []
     const plants: [number, number, number][] = [], ac: [number, number, number, number][] = [], laundry: [number, number, number, number][] = [], tvs: [number, number, number, number][] = []
     const trisim: [number, number, number, number, number][] = [], round: [number, number, number, number, number][] = [], doors: [number, number, number][] = []
+    const shut: [number, number, number, number, number][] = [], shade: [number, number, number, number, number][] = [] // x y z ry h / x y z ry w
+    const cols: [number, number, number][] = [], beams: [number, number, number, number, number][] = [], corners: [number, number, number, number][] = []
     for (const f of list) {
-      const s = f.s, lift = f.lift ?? 0, fx = s * walk, ry = -s * Math.PI / 2
-      const storeys = Math.max(1, f.floors), floorY = (k: number) => lift + 4.2 + k * 3.1 // the slab under storey k+1
-      const tall = storeys >= 3
+      const s = f.s, lift = f.lift ?? 0, fx = s * walk, ry = -s * Math.PI / 2, grid = f.grid
+      // the slab under storey k+1: on the town's own street over a 4.2 m shop floor. On a real wall (grid) on its own floors;
+      // Tel Aviv's balcony band runs under each row of windows from the second up, its parapet's top just under their sills
+      // (the game's windows stand 0.6 m over the floor), so the row reads over the white band, never behind it
+      const bau = row.balconies === 'bauhaus'
+      const storeys = grid ? grid.floors + (bau ? 0 : 1) : Math.max(1, f.floors)
+      const floorY = (k: number) => grid ? (bau ? 3.1 * (k + 2) - 1.325 : 3.1 + k * 3.1) : lift + 4.2 + k * 3.1
+      const tall = storeys >= 3, key = hz(Math.round(f.zc * 10) ^ Math.round(f.W * 100) << 7)
+      // Tel Aviv's long balcony: a deep slab and a solid rendered parapet across the whole front on every floor, the
+      // International Style's horizontal band (about half the blocks, by the front's place)
+      const ribbon = row.balconies === 'bauhaus' && district !== 'ptk' && tall && f.W >= 7 && key % 100 < 55
+      if (grid && row.balconies === 'bauhaus') for (let fl = 0; fl < grid.floors; fl++) for (let k = 0; k < grid.n; k++) {
+        // trisim on the real windows: two in five, each at its own height (shut to the sill, half, a hand's width)
+        const h = hz(key + fl * 131 + k * 7)
+        if (h % 5 > 1) continue
+        shut.push([fx - s * 0.075, 3.1 * (fl + 1) + 0.6 + 0.775, f.zc - f.W / 2 + (k + 0.5) * f.W / grid.n, ry, 0.25 + (h >>> 5) % 100 / 100 * 1.25])
+      }
+      if (f.piloti && !lift) {
+        // pilotis: round columns at the front's edge, the first floor's slab edge over them
+        const n = Math.max(2, Math.round(f.W / 3.6))
+        for (let k = 0; k < n; k++) cols.push([fx - s * 0.45, 1.5, f.zc - f.W / 2 + 0.45 + k * (f.W - 0.9) / (n - 1)])
+        beams.push([fx - s * 0.35, 3.0, f.zc, ry, f.W])
+      }
+      if (row.balconies === 'poly' && district === 'ath' && tall && f.W > 3) for (const e2 of [-1, 1]) corners.push([fx - s * 0.2, f.H / 2, f.zc + e2 * (f.W / 2 - 0.24), ry])
       // the entrance: a marble frame, a lit door (not on a building raised on pilotis)
       if (!lift && f.W > 5 && r2() < 0.8) doors.push([fx, 0, f.zc + (r2() - 0.5) * f.W * 0.5])
       for (let k = 0; k < storeys - 1; k++) {
@@ -227,19 +258,26 @@ export function dressTown(x: TownCtx): Town {
             if (r2() < 0.3 * acF) ac.push([fx - s * 0.35, y + 0.42, z + 1.1, ry])
             if (r2() < 0.06) tvs.push([fx - s * 0.03, y + 1.5, z, ry])
           }
+        } else if (ribbon) {
+          const w = f.W - 1.2
+          round.push([fx - s * 0.6, y, f.zc + 0.3, ry, w]); shade.push([fx - s * 0.015, y - 0.36, f.zc + 0.3, ry, w])
+          if (!grid && r2() < 0.7) trisim.push([fx - s * 0.02, y + 1.3, f.zc, ry, w * 0.7])
+          if (r2() < 0.3) plants.push([fx - s * 1.0, y + 1.1, f.zc + (r2() - 0.5) * w * 0.8])
+          if (r2() < 0.12) laundry.push([fx - s * 0.85, y + 1.5, f.zc + (r2() - 0.5) * w * 0.6, ry])
+          if (r2() < 0.6 * acF) ac.push([fx - s * 0.32, y + 2.2, f.zc + (r2() - 0.5) * f.W * 0.8, ry])
         } else if (row.balconies === 'bauhaus') {
           // the white Bauhaus balcony: a solid rendered parapet with a rounded end; trisim half down behind it
           if (r2() < 0.7) { const w = Math.min(f.W - 1, 3.8 + r2() * 3), z = f.zc + (r2() < 0.5 ? -1 : 1) * (f.W / 2 - w / 2 - 0.4)
             if (district !== 'ptk') {
               const span = Math.min(w, f.W - 1.4)
-              if (!district) round.push([fx - s * 0.6, y, z, ry, w])
-              else if (span > 1) round.push([fx - s * 0.6, y, Math.max(f.zc - f.W / 2 + span / 2 + 0.65, z), ry, span])
+              if (!district) { round.push([fx - s * 0.6, y, z, ry, w]); shade.push([fx - s * 0.015, y - 0.36, z, ry, w]) }
+              else if (span > 1) { const zz = Math.max(f.zc - f.W / 2 + span / 2 + 0.65, z); round.push([fx - s * 0.6, y, zz, ry, span]); shade.push([fx - s * 0.015, y - 0.36, zz, ry, span]) }
             } else {
               slabs.push([fx - s * 0.6, y, z, ry, w, 1.2, 1])
             }
-            if (r2() < 0.7) trisim.push([fx - s * 0.02, y + 1.3, z - 0.2, ry, w * 0.7])
+            if (r2() < 0.7 && !grid) trisim.push([fx - s * 0.02, y + 1.3, z - 0.2, ry, w * 0.7])
             if (r2() < 0.2) laundry.push([fx - s * 0.85, y + 1.5, z, ry]); if (r2() < 0.4) plants.push([fx - s * 1.0, y + 1.1, z + w / 2 - 0.4]) }
-          else if (r2() < 0.6) trisim.push([fx - s * 0.02, y + 1.4, f.zc + (r2() - 0.5) * f.W * 0.5, ry, 1.6])
+          else if (r2() < 0.6 && !grid) trisim.push([fx - s * 0.02, y + 1.4, f.zc + (r2() - 0.5) * f.W * 0.5, ry, 1.6])
           if (r2() < 0.6 * acF) ac.push([fx - s * 0.32, y + 2.2, f.zc + (r2() - 0.5) * f.W * 0.8, ry])
           if (r2() < 0.08) tvs.push([fx - s * 0.03, y + 1.5, f.zc + (r2() - 0.5) * f.W * 0.6, ry])
         } else {
@@ -317,6 +355,17 @@ export function dressTown(x: TownCtx): Town {
     const triTex = keep(canvasTex(64, 128, g => { for (let y = 0; y < 128; y += 5) { g.fillStyle = '#d9d4c8'; g.fillRect(0, y, 64, 4); g.fillStyle = '#8f8a80'; g.fillRect(0, y + 4, 64, 1) } }))
     const triM = inst(new THREE.PlaneGeometry(1, 1), keep(new THREE.MeshStandardMaterial({map: triTex, roughness: 0.7})), trisim.length, G)
     trisim.forEach(([px, y, z, ry, w], i) => { const h = 0.6 + r2() * 1.2; put(triM, i, px, y + 1.0 - h / 2, z, ry, w, h, 1) }); triM.count = trisim.length
+    // trisim on the real windows (one draw more, only where the wall has its grid): down from the head of the window
+    if (shut.length) { const sm = inst(new THREE.PlaneGeometry(1, 1), triM.material as THREE.Material, shut.length, G); sm.name = 'town-trisim'
+      shut.forEach(([px, top, z, ry, h], i) => put(sm, i, px, top - h / 2, z, ry, 1.24, h, 1)); sm.count = shut.length }
+    // the shade a deep slab throws on the wall under it, and the pilotis' columns, slab edge and the frame's corners
+    if (shade.length) { const sh = inst(new THREE.PlaneGeometry(1, 1), keep(new THREE.MeshBasicMaterial({color: '#000000', transparent: true, opacity: 0.3, depthWrite: false})), shade.length, G); sh.name = 'town-balcony-shade'
+      shade.forEach(([px, y, z, ry, w], i) => put(sh, i, px, y, z, ry, w, 0.56, 1)); sh.count = shade.length }
+    if (cols.length) { const cm = inst(new THREE.CylinderGeometry(0.2, 0.2, 3, lite ? 8 : 12), std('#e8e3d9', {roughness: 0.7}), cols.length, G); cm.name = 'town-pilotis'
+      cols.forEach(([px, y, z], i) => put(cm, i, px, y, z)); cm.count = cols.length; cm.castShadow = !lite
+      const bm = inst(fb(1, 1, 1, 0, 0, 0), std('#e2ddd2'), beams.length, G); beams.forEach(([px, y, z, ry, w], i) => put(bm, i, px, y, z, ry, w, 0.32, 0.7)); bm.count = beams.length }
+    if (corners.length) { const km = inst(fb(1, 1, 1, 0, 0, 0), std(ok('#cdc8bd'), {roughness: 0.85}), corners.length, G); km.name = 'town-frame-corners'
+      corners.forEach(([px, y, z, ry], i) => put(km, i, px, y, z, ry, 0.46, y * 2, 0.4)); km.count = corners.length }
     // the rounded white parapet (Tel Aviv): a box with a half-cylinder at its free end, solid render
     if (round.length) {
       const body = inst(fb(1, 1, 1, 0, 0, 0), std('#e9e5dc', {roughness: 0.85}), round.length, G), end = inst(new THREE.CylinderGeometry(1, 1, 1, 18), std('#e9e5dc', {roughness: 0.85}), round.length, G)
@@ -392,7 +441,7 @@ export function dressTown(x: TownCtx): Town {
     if (wire.length) { const wg = keep(new THREE.BufferGeometry()); wg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(wire), 3)); G.add(new THREE.LineSegments(wg, keep(new THREE.LineBasicMaterial({color: '#2a2a30'})))) }
     // a match night: TVs flickering blue in a few windows
     const tvM = inst(new THREE.PlaneGeometry(1.1, 1.3), keep(new THREE.MeshBasicMaterial({map: district && tvs.length ? keep(canvasTex(192, 224, matchNight)) : null, color: '#ffffff', toneMapped: false})), tvs.length, G)
-    tvs.forEach(([px, y, z, ry], i) => put(tvM, i, px, y, z, ry)); tvM.count = tvs.length
+    tvs.forEach(([px, y, z, ry], i) => put(tvM, i, px, y, z, ry)); tvM.count = tvs.length; tvM.userData.live = true // flickers each frame: never cut into cells
     const tvK = tvs.map(() => ({v: 0.6, to: 0.6, at: 0}))
     flick = (t: number) => { windU.value = t; tvK.forEach((k, i) => { if (t > k.at) { k.to = 0.35 + rnd() * 0.9; k.at = t + 0.08 + rnd() * 0.5 } k.v += (k.to - k.v) * 0.35; tvM.setColorAt(i, C('#6f9cff').multiplyScalar(k.v)) }); if (tvM.instanceColor) tvM.instanceColor.needsUpdate = true }
   }

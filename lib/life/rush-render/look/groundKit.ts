@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 import manifest from '@/public/life/blender/manifest.json'
+import {streetKit} from '@/lib/life/hood/era'
 
 /**
  * LIFE · the grounds' Blender kit (owner, 21.12.2026: a realistic upgrade with Blender, inside the phone's budget).
@@ -94,10 +95,10 @@ export async function kitSurface(mat: THREE.MeshStandardMaterial, id: string, o:
 export const FACADE_TILE = [16, 6.2] as const
 export const FACADE_REPEAT = [4 / FACADE_TILE[0], 4 / FACADE_TILE[1]] as const
 /**
- * The roof's UV: one texel of the plain patch every facade tile keeps (ground_kit.py ROOF_X, ROOF_Z = 15.0 m, 4.52 m),
+ * The roof's UV: one texel of the plain patch every facade tile keeps (ground_kit.py ROOF_X, ROOF_Z = 15.2 m, 4.52 m),
  * so a roof is its block's plaster, flat, and never a slice of the wall's pipes, columns or streaks.
  */
-export const ROOF_UV = [15.0 / FACADE_TILE[0] / FACADE_REPEAT[0], 4.52 / FACADE_TILE[1] / FACADE_REPEAT[1]] as const
+export const ROOF_UV = [15.2 / FACADE_TILE[0] / FACADE_REPEAT[0], 4.52 / FACADE_TILE[1] / FACADE_REPEAT[1]] as const
 /** the town's wall in the kit: Tel Aviv's International Style block or the Athens polykatoikia, weathered before 2000 */
 export const facadeKit = (town: 'tlv' | 'ath', old: boolean): string => `${town}-wall${old ? '-old' : ''}`
 
@@ -118,26 +119,34 @@ export function facadeOffset(id: number): readonly [number, number] {
 }
 
 /**
- * The split units hung beside the game's own windows (never on a blank wall; never on the ground floor): about one window
- * in five, chosen by the window's place, a unit just to the side of the pane and a little below its middle. One box, one
- * draw for the whole street; its front is the baked unit (`ac-unit`), a plain light box until that arrives.
+ * The split units hung beside the game's own windows (never on a blank wall; never on the ground floor), chosen by the
+ * window's place, a unit just to the side of the pane and a little below its middle. One box, one draw for the whole
+ * street; its front is the baked unit (`ac-unit`), a plain light box until that arrives.
+ *
+ * How many follows the street's years (lib/life/hood/era.ts, `ac-split` from 1995): none before 1995, about one window in
+ * twenty to 1999, one in eight to 2004, one in five after.
  */
+export function splitRate(year: number | null | undefined): number {
+  const k = streetKit(year)
+  return k.ac !== 'ac-split' ? 0 : k.year < 2000 ? 0.05 : Math.min(0.2, k.acRate * 0.47)
+}
 export type FacadeWindow = {x: number; y: number; z: number; ry: number}
 export const UNIT_SIZE = [0.8, 0.55, 0.28] as const
-export function unitPlaces(wins: readonly FacadeWindow[], lite: boolean): {x: number; y: number; z: number; ry: number}[] {
-  const cap = lite ? 300 : 900, out: {x: number; y: number; z: number; ry: number}[] = []
+export function unitPlaces(wins: readonly FacadeWindow[], lite: boolean, rate = 0.2): {x: number; y: number; z: number; ry: number}[] {
+  const cap = lite ? 300 : 900, out: {x: number; y: number; z: number; ry: number}[] = [], cut = Math.round(rate * 1000)
+  if (cut <= 0) return out
   for (const w of wins) {
     if (out.length >= cap) break
     if (w.y < 2.5) continue
     const h = kitHash(Math.round(w.x * 10) * 73856093 ^ Math.round(w.z * 10) * 19349663 ^ Math.round(w.y * 10) * 83492791)
-    if (h % 5) continue
+    if (h % 1000 >= cut) continue
     const side = h & 32 ? 1 : -1, ax = Math.cos(w.ry) * side, az = -Math.sin(w.ry) * side, nx = Math.sin(w.ry), nz = Math.cos(w.ry)
     out.push({x: w.x + ax * 0.98 + nx * (UNIT_SIZE[2] / 2 + 0.03), y: w.y - 0.42, z: w.z + az * 0.98 + nz * (UNIT_SIZE[2] / 2 + 0.03), ry: w.ry})
   }
   return out
 }
-export function facadeUnits(wins: readonly FacadeWindow[], o: {lite: boolean; keep: Keep; load?: KitTexLoad; loader?: THREE.TextureLoader}): THREE.InstancedMesh | null {
-  const at = unitPlaces(wins, o.lite)
+export function facadeUnits(wins: readonly FacadeWindow[], o: {lite: boolean; keep: Keep; rate?: number; load?: KitTexLoad; loader?: THREE.TextureLoader}): THREE.InstancedMesh | null {
+  const at = unitPlaces(wins, o.lite, o.rate)
   if (!at.length) return null
   const g = o.keep(new THREE.BoxGeometry(...UNIT_SIZE))
   // the front (+z, the box's fifth face) wears the whole baked front; every other face one plain texel of its casing
