@@ -24,6 +24,7 @@ import {DUSK} from './dusk'
 import {facadeMetres, flowFits, flowPieces, flowSize, flowUrl, loadFlowManifest, type FlowPiece} from './flowArt'
 import {yellowBanned} from '@/lib/brand/yellowBan'
 import {instanceProp, type PropId} from './props'
+import {kitBus, kitKiosks, kitLamps, kitParked, kitShelters} from './kitDress'
 import {addSolids, kerbside, onRoad as roadAt} from '@/lib/life/hood/district/footprints'
 import {kerbDraws, streetTrees} from '@/lib/life/hood/district/streetTrees'
 import {STREET_SOLIDS} from '@/lib/life/hood/district/streetSolids'
@@ -413,10 +414,11 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   for (let i = lamps.length - 1; i >= 0; i--) if (roadAt(d, lamps[i]!.x, lamps[i]!.z, 0.2)) lamps.splice(i, 1)
   {
     const poles = new THREE.InstancedMesh(keep(new THREE.CylinderGeometry(0.07, 0.1, 6.5, 8)), keep(new THREE.MeshStandardMaterial({color: '#22252c', roughness: 0.6})), Math.max(1, lamps.length))
-    const heads = new THREE.InstancedMesh(keep(new THREE.SphereGeometry(0.22, 10, 8)), keep(new THREE.MeshBasicMaterial({color: new THREE.Color(pilot ? '#e2e8f4' : '#ffd9b8').multiplyScalar(x.night ? (pilot ? 1.35 : 3.2) : 1), toneMapped: false})), Math.max(1, lamps.length))
+    const heads = new THREE.InstancedMesh(keep(new THREE.SphereGeometry(0.22, 8, 6)), keep(new THREE.MeshBasicMaterial({color: new THREE.Color(pilot ? '#e2e8f4' : '#ffd9b8').multiplyScalar(x.night ? (pilot ? 1.35 : 3.2) : 1), toneMapped: false})), Math.max(1, lamps.length))
     const m4 = new THREE.Matrix4()
     lamps.forEach((l, i) => { poles.setMatrixAt(i, m4.makeTranslation(l.x, 3.25, l.z)); heads.setMatrixAt(i, m4.makeTranslation(l.x, 6.55, l.z)) })
     poles.count = heads.count = lamps.length; poles.computeBoundingSphere(); heads.computeBoundingSphere(); G.add(poles, heads)
+    if (lamps.length) void kitLamps(poles, x)
   }
 
   // Depth-tested light sprites share one draw, including on phones. No second scene render.
@@ -1097,8 +1099,9 @@ function dressSmiles(x: DistrictCtx, G: THREE.Group, d: District): (t: number, p
     if (ath) kSign.push({x: cx - Math.cos(ry) * (W / 2 + 0.35), y: 1.7, z: cz + Math.sin(ry) * (W / 2 + 0.35), ry: ry + Math.PI / 2, sx: 0.7, sy: 0.7, sz: 0.04})
     else for (let k = 0; k < 3; k++) stools.push({x: cx + fx * (D / 2 + 1.6 + (k % 2) * 0.7) - Math.cos(ry) * (k - 1) * 0.9, y: 0.23, z: cz + fz * (D / 2 + 1.6 + (k % 2) * 0.7) + Math.sin(ry) * (k - 1) * 0.9, sx: 0.36, sy: 0.46, sz: 0.36})
   }
-  batch(G, keep, box.clone(), std(ath ? '#6f8a6a' : '#d8cdb4', {roughness: 0.6}), kBody, !lite, 'district-kiosk')
-  batch(G, keep, box.clone(), std('#2e3236'), kRoof)
+  { const kioskPaint = std(ath ? '#6f8a6a' : '#d8cdb4', {roughness: 0.6})
+    const drawn = [...batch(G, keep, box.clone(), kioskPaint, kBody, !lite, 'district-kiosk'), ...batch(G, keep, box.clone(), std('#2e3236'), kRoof)]
+    void kitKiosks(G, x, x.town, kBody, '#' + kioskPaint.color.getHexString(), drawn) }
   batch(G, keep, box.clone(), keep(new THREE.MeshBasicMaterial({color: x.night ? '#ffd9a0' : '#2a2620'})), kHole)
   batch(G, keep, new THREE.PlaneGeometry(1, 1), keep(new THREE.MeshStandardMaterial({map: covers, roughness: 0.8, side: THREE.DoubleSide})), kRack, false, 'district-kiosk-covers')
   batch(G, keep, box.clone(), std('#eef0f2', {roughness: 0.3}), kFridge)
@@ -1548,12 +1551,14 @@ function dressBus(x: DistrictCtx, G: THREE.Group, d: District): ((t: number, rid
   const std = (c: string, o: THREE.MeshStandardMaterialParameters = {}) => keep(new THREE.MeshStandardMaterial({color: x.banned(c) ? '#8a8f99' : c, roughness: 0.7, ...o}))
   // the shelters: on the real stop's kerb, a roof, a glass back, two posts, a bench and the stop's pole
   const roofs: Put[] = [], backs: Put[] = [], posts: Put[] = [], seats: Put[] = [], poles: Put[] = [], signs: Put[] = []
+  const frames: {x: number; z: number; ry: number}[] = []
   b.stops.forEach((st, i) => {
     // where the city set the shelter (the real pole's side, on its pavement: footprints.ts placeShelters); its back to the
     // buildings, its bench and pole toward the road
     const p = at(st.d), sh = b.shelters?.[i], n0x = Math.cos(p.ry), n0z = -Math.sin(p.ry)
     const cx = sh ? sh.x : p.x + n0x * 6.5, cz = sh ? sh.z : p.z + n0z * 6.5, side = Math.sign((cx - p.x) * n0x + (cz - p.z) * n0z) || 1
     const nx = n0x * side, nz = n0z * side
+    frames.push({x: cx, z: cz, ry: p.ry + (side < 0 ? Math.PI : 0)})
     roofs.push({x: cx, y: 2.55, z: cz, ry: p.ry, sx: 1.6, sy: 0.12, sz: 3.6})
     backs.push({x: cx + nx * 0.75, y: 1.3, z: cz + nz * 0.75, ry: p.ry, sx: 0.05, sy: 2.1, sz: 3.4})
     for (const s of [-1.6, 1.6]) posts.push({x: cx + nx * 0.75 + Math.sin(p.ry) * s, y: 1.27, z: cz + nz * 0.75 + Math.cos(p.ry) * s, sx: 0.08, sy: 2.55, sz: 0.08})
@@ -1562,12 +1567,11 @@ function dressBus(x: DistrictCtx, G: THREE.Group, d: District): ((t: number, rid
     signs.push({x: cx - nx * 0.9 + Math.sin(p.ry) * 2.4, y: 2.75, z: cz - nz * 0.9 + Math.cos(p.ry) * 2.4, ry: p.ry, sx: 0.05, sy: 0.55, sz: 0.55})
   })
   const box = new THREE.BoxGeometry(1, 1, 1)
-  batch(G, keep, box.clone(), std('#3d4249', {metalness: 0.5}), roofs, !lite, 'district-bus-shelter')
+  const frame = [...batch(G, keep, box.clone(), std('#3d4249', {metalness: 0.5}), roofs, !lite, 'district-bus-shelter')]
   batch(G, keep, box.clone(), std('#9fb3c0', {transparent: true, opacity: 0.35, roughness: 0.1}), backs)
-  batch(G, keep, box.clone(), std('#3d4249', {metalness: 0.5}), posts)
-  batch(G, keep, box.clone(), std('#6b6f75', {metalness: 0.4}), seats)
-  batch(G, keep, box.clone(), std('#2b2e33'), poles)
-  batch(G, keep, box.clone(), std('#e8e3d6'), signs)
+  frame.push(...batch(G, keep, box.clone(), std('#3d4249', {metalness: 0.5}), posts), ...batch(G, keep, box.clone(), std('#6b6f75', {metalness: 0.4}), seats),
+    ...batch(G, keep, box.clone(), std('#2b2e33'), poles), ...batch(G, keep, box.clone(), std('#e8e3d6'), signs))
+  void kitShelters(G, x, frames, frame)
   // the bus: cream, a stripe in the town's colour, lit windows; it runs the line out and back and waits at each stop
   const stripe = x.town === 'tlv' ? '#a8453a' : x.town === 'ath' ? '#3a6ea8' : '#5d6b7d'
   const bus = new THREE.Group(); bus.name = 'district-bus'
@@ -1577,6 +1581,7 @@ function dressBus(x: DistrictCtx, G: THREE.Group, d: District): ((t: number, rid
   part(new THREE.BoxGeometry(2.54, 0.85, 10.2), keep(new THREE.MeshStandardMaterial({color: '#28323c', roughness: 0.1, metalness: 0.6, emissive: new THREE.Color('#ffc8a8'), emissiveIntensity: x.night ? 0.5 : 0})), 0, 2.2, 0.3)
   for (const [wx, wz] of [[-1.05, -3.8], [1.05, -3.8], [-1.05, 3.6], [1.05, 3.6]] as const) part(new THREE.CylinderGeometry(0.5, 0.5, 0.35, 14).rotateZ(Math.PI / 2), std('#17181b'), wx, 0.5, wz)
   G.add(bus)
+  void kitBus(bus, {...x, town: x.town, body: x.banned('#ece6d8') ? '#8a8f99' : '#ece6d8', stripe: x.banned(stripe) ? '#8a8f99' : stripe, night: !!x.night})
   const stopsU = b.stops.map(s => s.d), V = 8.5, WAIT = 7
   // one round trip as a timetable: drive between stops, wait at each
   const legs: {u0: number; u1: number; t0: number; t1: number}[] = []
@@ -1749,11 +1754,13 @@ function dressKerbs(x: DistrictCtx, G: THREE.Group, d: District) {
   for (const sg of [] as V[]) { if (rnd() < 0.5) continue; const ox = (rnd() < 0.5 ? -1 : 1) * 6, oz = (rnd() < 0.5 ? -1 : 1) * 6; kiosks.push({x: sg.x + ox, y: 1.25, z: sg.z + oz, sx: 1.8, sy: 2.5, sz: 1.5}); kroof.push({x: sg.x + ox, y: 2.6, z: sg.z + oz, sx: 2.6, sy: 0.12, sz: 2.2}) }
   const box = new THREE.BoxGeometry(1, 1, 1)
   const pilot = d.club === 'hapoel-tel-aviv' || d.club === 'panathinaikos'
+  // the procedural cars stand until the Blender ones arrive (kitDress.ts), at the same boxes
+  const drawnCars: THREE.Object3D[] = []
   bodies.forEach((list, i) => {
     if (!list.length) return
     const hue = paints[i]!
     if (!pilot) {
-      batch(G, keep, box.clone(), std(hue, {metalness: 0.35}), list, !lite, 'district-parked')
+      drawnCars.push(...batch(G, keep, box.clone(), std(hue, {metalness: 0.35}), list, !lite, 'district-parked'))
       return
     }
     // Normalised to the body instance. Roof follows the cabin's 15 cm offset.
@@ -1780,15 +1787,16 @@ function dressKerbs(x: DistrictCtx, G: THREE.Group, d: District) {
       }
     }
     pieces.push([new THREE.PlaneGeometry(.384,.19).translate(0,.11,.504),'#25272a'])
-    batch(G, keep, painted(pieces), std('#ffffff',{vertexColors:true,metalness:.28,roughness:.43}),list,!lite,'district-parked')
+    drawnCars.push(...batch(G, keep, painted(pieces), std('#ffffff',{vertexColors:true,metalness:.28,roughness:.43}),list,!lite,'district-parked'))
   })
   const cabin = pilot ? carCabin(old) : box.clone()
   const glass = std(pilot ? '#354b61' : '#2a3038', {roughness: 0.1, metalness: 0.6})
   if (pilot && !lite) reflectStreet(glass,false)
-  batch(G, keep, cabin, glass, cabins)
-  batch(G, keep, new THREE.CylinderGeometry(1, 1, 1, pilot ? 12 : 8), std('#141518'), wheels)
+  drawnCars.push(...batch(G, keep, cabin, glass, cabins))
+  drawnCars.push(...batch(G, keep, new THREE.CylinderGeometry(1, 1, 1, pilot ? 12 : 8), std('#141518'), wheels))
+  void kitParked(G, x, old, bodies.flatMap((list, i) => list.map(p => ({p, paint: x.banned(paints[i]!) ? '#8a8f99' : paints[i]!}))), drawnCars, x.banned('#922f29') ? '#7b6662' : '#922f29')
   if(pilot){
-    batch(G,keep,new THREE.CylinderGeometry(.57,.57,1.04,10),std(old?'#bcb8ab':'#969ca3',{metalness:.52}),wheels,false,'district-hubs')
+    drawnCars.push(...batch(G,keep,new THREE.CylinderGeometry(.57,.57,1.04,10),std(old?'#bcb8ab':'#969ca3',{metalness:.52}),wheels,false,'district-hubs'))
     // Bake one soft contact mask for the whole parked-car batch.
     const contact = canvas(64, 64, ctx => {
       const image = ctx.createImageData(64, 64)

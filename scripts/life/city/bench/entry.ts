@@ -90,6 +90,12 @@ window.__bench = {
     dress.update(0)
     list = views(d)
     await new Promise(r => setTimeout(r, 1500)) // textures arrive
+    // close looks at the street's kit (a parked car, a kiosk, a bus shelter, the bus), appended after the fixed views
+    const close = (name: string, at: THREE.Vector3, back: number, up: number, side = 0.8) => list.push({name, x: at.x + back * side, y: up, z: at.z + back, tx: at.x, ty: 0.8, tz: at.z})
+    const firstOf = (n: string) => { let p: THREE.Vector3 | null = null; scene.traverse(o => { const im = o as THREE.InstancedMesh; if (!p && im.isInstancedMesh && im.name === n && im.count) { const m = new THREE.Matrix4(); im.getMatrixAt(0, m); p = new THREE.Vector3().setFromMatrixPosition(m) } }); return p as THREE.Vector3 | null }
+    for (const [n, b, u] of [['district-parked', 5.5, 2.2], ['district-kiosk', 7, 2.4], ['district-bus-shelter', 8, 2.6]] as const) { const p = firstOf(n); if (p) close('close-' + n.slice(9), p, b, u) }
+    const bus = scene.getObjectByName('district-bus')
+    if (bus) { const p = bus.getWorldPosition(new THREE.Vector3()), ry = bus.rotation.y; list.push({name: 'close-bus', x: p.x + Math.cos(ry) * 9 + Math.sin(ry) * 7, y: 3.2, z: p.z - Math.sin(ry) * 9 + Math.cos(ry) * 7, tx: p.x, ty: 1.4, tz: p.z}) }
     return {build: Math.round(build), views: list.map(v => v.name), buildings: d.buildings.length, streets: d.streets.length}
   },
   async shot(i) {

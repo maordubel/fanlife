@@ -2627,6 +2627,26 @@
       "noteHe": "משטחי העיר: אספלט, מדרכות, טיילת, אבני ריצוף ביפו, טיח ובטון. CC0 מ־Poly Haven, הוקטנו ל־512 ב־scripts/life/city/textures.py."
     },
     {
+      "key": "life-street-vehicles",
+      "kind": "prop",
+      "origin": "procedural",
+      "folder": "public/life/vehicles",
+      "sourceUrl": null,
+      "sourceTitle": "scripts/life/blender/vehicles/build.py + pack.mjs (Blender 4.2 LTS), 21.12.2026",
+      "treatment": [
+        "bake",
+        "meshopt",
+        "encode-webp"
+      ],
+      "confidence": 2,
+      "noteHe": "המכוניות, האוטובוסים, הטרוליבוס של אתונה, פנסי הרחוב, הקיוסקים וסככות התחנה של הרחוב: נבנו בבלנדר מקוד שבמאגר הזה, בלי שום מודל או טקסטורה שהורדו, בלי מותג ובלי סמל. האור, הנורמלים והחומרים נאפו לאטלס אחד לכל חבילה; הצבע של כל מכונית הוא הצבע שלה במופע, דרך האיסורים של המועדון. הקבצים, הגדלים וה־SHA-256 ב־public/life/vehicles/manifest.json.",
+      "match": [
+        "*.glb",
+        "*.webp",
+        "manifest.json"
+      ]
+    },
+    {
       "key": "life-room-props",
       "kind": "prop",
       "origin": "free-licence",
