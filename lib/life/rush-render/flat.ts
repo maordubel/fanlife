@@ -242,7 +242,7 @@ export function dressFlat(c: Ctx): {update(sim: Sim, t: number, dt: number, endi
     // a house where everybody is meant to be asleep keeps one lamp on: the hall's, low
     const dark = !!level.house?.night && level.verb === 'sneak'
     // (no pendant mesh: seen from above with the ceiling off, a lampshade is a disc hanging in the air — the light is the lamp here)
-    const l = new THREE.PointLight('#ffd2a0', dark ? (r.id === 'hall' ? 3 : 0.6) : night ? 18 : 3.5, 11, 1.6); l.position.set((r.rect.x0 + r.rect.x1) / 2, 2.35, (r.rect.z0 + r.rect.z1) / 2); scene.add(l)
+    const l = new THREE.PointLight('#ffc3a0', dark ? (r.id === 'hall' ? 3 : 0.6) : night ? 18 : 3.5, 11, 1.6); l.position.set((r.rect.x0 + r.rect.x1) / 2, 2.35, (r.rect.z0 + r.rect.z1) / 2); scene.add(l)
   }
 
   /* the furniture: every block of the level, as what it is */
@@ -267,7 +267,7 @@ export function dressFlat(c: Ctx): {update(sim: Sim, t: number, dt: number, endi
       put(wood, cx, b.h - 0.03, cz, w, 0.06, d)
       for (const [x, z] of [[b.x0 + 0.1, b.z0 + 0.1], [b.x1 - 0.1, b.z0 + 0.1], [b.x0 + 0.1, b.z1 - 0.1], [b.x1 - 0.1, b.z1 - 0.1]] as const) put(woodD, x, (b.h - 0.06) / 2, z, 0.08, b.h - 0.06, 0.08)
       if (b.kind === 'table') for (const z of [b.z0 - 0.35, b.z1 + 0.35]) { put(woodD, cx, 0.24, z, 0.5, 0.05, 0.45); put(woodD, cx, 0.55, z + (z < cz ? -0.2 : 0.2), 0.5, 0.6, 0.05) }
-      if (b.kind === 'desk') { const lamp = new THREE.PointLight('#ffc890', night ? 6 : 1.5, 3, 2); lamp.position.set(b.x1 - 0.4, b.h + 0.5, cz); scene.add(lamp); put(steel, b.x1 - 0.4, b.h + 0.25, cz, 0.06, 0.5, 0.06, false) }
+      if (b.kind === 'desk') { const lamp = new THREE.PointLight('#ffb990', night ? 6 : 1.5, 3, 2); lamp.position.set(b.x1 - 0.4, b.h + 0.5, cz); scene.add(lamp); put(steel, b.x1 - 0.4, b.h + 0.25, cz, 0.06, 0.5, 0.06, false) }
     } else if (b.kind === 'sideboard') {
       put(wood, cx, b.h / 2, cz, w, b.h, d)
       put(woodD, cx, b.h * 0.5, b.z1 + 0.005, w - 0.1, b.h - 0.12, 0.01, false)

@@ -1,6 +1,6 @@
 import type {Level} from '../../rush/level'
 import {castEntry} from '../castBook'
-import {BUS,beside,cumOf} from './bus'
+import {cumOf,shelterOf} from './bus'
 import {roomOf,streetObject} from './direction'
 
 type Point={x:number;z:number}
@@ -31,7 +31,7 @@ export function streetIndex(level:Level){
   // Only materialise the heavier placement report on explicit QA export.
   function audit(){
     const bus=h.city?.district.bus,cum=bus?cumOf(bus.line):[]
-    const stops=bus?.stops.map((s,i)=>({number:i+1,...beside(bus.line,cum,s.d,BUS.shelter)}))??[]
+    const stops=bus?.stops.map((s,i)=>({number:i+1,...shelterOf(bus,cum,i)}))??[]
     const issues:string[]=[],seen=new Set<string>()
     function check(id:string,p:Point){
       if(seen.has(id))issues.push('duplicate '+id)

@@ -8,8 +8,10 @@ import type {District} from './build'
 type V = {x: number; z: number}
 export type BusLine = NonNullable<District['bus']>
 
-/** how far the shelter stands from the line (the kerb on the right of the way) and how fast the ride runs */
-export const BUS = {shelter: 6.5, lane: 2.2, speed: 11, minRide: 6, maxRide: 16, reach: 3.4} as const
+/** how far the shelter stands from the line (the kerb on the right of the way) and how fast the ride runs. The ride is a
+ *  short match cut, not a journey (owner, 20.12.2026: "cut walks and rides significantly"): four to nine seconds of the
+ *  bus over the real line, whatever the distance */
+export const BUS = {shelter: 6.5, lane: 2.2, speed: 11, minRide: 4, maxRide: 9, reach: 3.4} as const
 
 export function cumOf(line: V[]): number[] { const c = [0]; for (let i = 1; i < line.length; i++) c.push(c[i - 1]! + Math.hypot(line[i]!.x - line[i - 1]!.x, line[i]!.z - line[i - 1]!.z)); return c }
 
@@ -21,15 +23,22 @@ export function busAt(line: V[], cum: number[], u: number): {x: number; z: numbe
   return {x: a.x + (c.x - a.x) * k, z: a.z + (c.z - a.z) * k, ry: Math.atan2(c.x - a.x, c.z - a.z)}
 }
 
-/** a point `off` metres to the right of the way at u */
+/** a point `off` metres to the side of the way at u (positive: the side of the normal (cos ry, −sin ry), the left of the
+ *  way as the game's x and z run; a shelter takes the real pole's side through shelterOf) */
 export function beside(line: V[], cum: number[], u: number, off: number): V & {ry: number} {
   const p = busAt(line, cum, u), nx = Math.cos(p.ry), nz = -Math.sin(p.ry)
   return {x: p.x + nx * off, z: p.z + nz * off, ry: p.ry}
 }
 
+/** where stop i's shelter stands: the place the city set for it (the real pole's side, on the pavement: placeShelters),
+ *  or, on a line no city has placed, BUS.shelter to the side of the way */
+export function shelterOf(bus: BusLine, cum: number[], i: number): V & {ry: number} {
+  return bus.shelters?.[i] ?? beside(bus.line, cum, bus.stops[i]!.d, BUS.shelter)
+}
+
 /** the stop he is standing at (its index), or null */
 export function stopNear(bus: BusLine, cum: number[], x: number, z: number): number | null {
-  for (let i = 0; i < bus.stops.length; i++) { const s = beside(bus.line, cum, bus.stops[i]!.d, BUS.shelter); if (Math.hypot(s.x - x, s.z - z) < BUS.reach) return i }
+  for (let i = 0; i < bus.stops.length; i++) { const s = shelterOf(bus, cum, i); if (Math.hypot(s.x - x, s.z - z) < BUS.reach) return i }
   return null
 }
 
@@ -39,7 +48,7 @@ export function rideFrom(bus: BusLine, i: number, target?: V, cum?: number[]): {
   if (target && cum) {
     let best = Infinity
     bus.stops.forEach((s,j) => {
-      const p = beside(bus.line, cum, s.d, BUS.shelter)
+      const p = shelterOf(bus, cum, j)
       const score = Math.hypot(p.x-target.x,p.z-target.z) + 0.06*Math.abs(s.d-bus.stops[i]!.d)
       if (j !== i && score < best) { best = score; to = j }
     })

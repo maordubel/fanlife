@@ -58,7 +58,9 @@ export type District = {
   /** the ground's real outline (its stadium), for its outside walls */
   groundShape?: V[] | null
   /** the bus: its way along real roads from home's quarter to the ground, and its real stops on it (owner, 17.12.2026: public transport, a short ride in the game) */
-  bus?: {line: V[]; stops: {name: string | null; osm: number | null; at: V; d: number}[]} | null
+  bus?: {line: V[]; stops: {name: string | null; osm: number | null; at: V; d: number}[]
+    /** where each stop's shelter stands, set by the city (footprints.ts placeShelters): the real pole's side of the road, on its pavement */
+    shelters?: (V & {ry: number})[]} | null
 }
 
 const CLASS: Record<string, StreetClass> = {primary: 'primary', primary_link: 'primary', trunk: 'primary', secondary: 'secondary', secondary_link: 'secondary', tertiary: 'tertiary', tertiary_link: 'tertiary', residential: 'residential', unclassified: 'residential', living_street: 'living', pedestrian: 'pedestrian'}
