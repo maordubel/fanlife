@@ -356,7 +356,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
     const order = rt.length ? [...d.buildings].map(b => [b, far(b)] as const).sort((a, b) => a[1] - b[1]).map(e => e[0]) : d.buildings
     for (const b of order) draw(b)
     const material = keep(new THREE.MeshStandardMaterial({map: x.facadeTex, vertexColors: true, roughness: 0.95, side: THREE.DoubleSide}))
-    // Blender's facade kit (look/groundKit.ts): the town's wall, baked with its slab bands, pipes, units and the rain's
+    // Blender's facade kit (look/groundKit.ts): the town's wall, baked with its slab bands, pipes, patches and the rain's
     // streaks, over the plaster above once it arrives; each block keeps its own colour (vertex colour x the kit)
     if (x.town !== 'other') {
       void kitSurface(material, facadeKit(x.town, G.userData.pilotSurfaces && x.year != null && x.year < 2000), {lite: x.lite, keep, repeat: FACADE_REPEAT, loader})
