@@ -421,7 +421,8 @@ export function renderMaster(ctx: ClubCtx): {files: Record<string, string>; stat
       for (const id of mo.ids) out.push(`- **${said(`story.moment.${m.id}.${id}`, age)}** → said back: ${q(said(`story.moment.${m.id}.${id}.say`, age))} · card: ${q(said(`story.moment.${m.id}.${id}.after`, age))} · remembered in ${q(titleOf(mo.echo))}: ${q(said(`story.moment.${m.id}.${id}.later`, age))}`)
     }
     // the converge and the aftermath
-    out.push('', `**The one last step every way ends on:** ${stepText(m.converge, age)}`)
+    const stays = m.approaches.filter(a => a.stays).map(a => `\`${a.id}\``)
+    out.push('', `**The one last step every way ends on:** ${stepText(m.converge, age)}${stays.length ? ` (not ${stays.join(', ')}: that way ends where its own last step is)` : ''}`)
     out.push('', '**Aftermath**', '', `> ${said(`${k}.aftermath`, age)}`, '', `- **What is true afterwards, whatever he chose:** ${fxList(m.aftermath, age)}`)
     if (m.fail && m.fail.kind !== 'none') {
       const f = word(m.fail.words, age), h = m.fail.hint ? word(m.fail.hint, age) : null

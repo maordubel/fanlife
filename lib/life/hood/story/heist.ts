@@ -45,16 +45,16 @@ export type Heist = {
 export const HEISTS: readonly Heist[] = [
   // the first time in: the night is who takes you (Dad's face says you're going): who comes
   {night: 'the-way-in', word: 'neighbour', hitch: 'mate', gaveUp: 'mate', lead: 'people'},
-  // not a ticket left in the street: the ticket money
-  {night: 'no-ticket', word: 'kiosk', hitch: 'neighbour', gaveUp: 'neighbour', lead: 'money'},
+  // not a ticket left in the street, so no money buys one: the mate who found the gap in the fence
+  {night: 'no-ticket', word: 'kiosk', hitch: 'neighbour', gaveUp: 'neighbour', lead: 'people'},
   // the away list and the coach: who you travel with
   {night: 'first-away', word: 'kiosk', hitch: 'dad', gaveUp: 'neighbour', lead: 'people'},
   // what they want for a ticket: the ticket money
   {night: 'too-dear', word: 'neighbour', hitch: 'mate', gaveUp: 'dad', lead: 'money'},
   // the flag comes out of the loft: what you bring
   {night: 'the-end', word: 'kiosk', hitch: 'neighbour', gaveUp: 'dad', lead: 'thing'},
-  // abroad, passports, the lot: the fare and the ticket
-  {night: 'away-abroad', word: 'kiosk', hitch: 'neighbour', gaveUp: 'dad', lead: 'money'},
+  // abroad: "I've got your ticket, you've got mine" (the offer): who you go with
+  {night: 'away-abroad', word: 'kiosk', hitch: 'neighbour', gaveUp: 'dad', lead: 'people'},
   // the next one, we go together: who comes
   {night: 'the-promise', word: 'mate', hitch: 'neighbour', gaveUp: 'mate', lead: 'people'},
   // the new ground, nobody knows the way in: what you carry over from the old one
@@ -167,7 +167,7 @@ export function withRoad(m: Mission): Mission {
   if (!h || m.kind !== 'main' || !m.template) return m
   const hitch = talk(h.hitch, `story.s.heist.${m.id}.road`)
   const lead = `story:done:${prepId(m.id, leadOf(m.id))}`
-  return {...m, needs: {...m.needs, has: [...(m.needs?.has ?? []), lead]}, approaches: m.approaches.map(x => ({...x, steps: [...x.steps, hitch]}))}
+  return {...m, needs: {...m.needs, has: [...(m.needs?.has ?? []), lead]}, approaches: m.approaches.map(x => ({...x, steps: x.stays ? [hitch, ...x.steps] : [...x.steps, hitch]}))}
 }
 
 type S = Pick<StoryState, 'flags'>

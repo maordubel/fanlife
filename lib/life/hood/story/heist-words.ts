@@ -20,11 +20,11 @@ const NIGHT: Record<string, string> = {
   'story.heist.nobody-went-home.word': '“If they do it on Saturday, nobody in this street sleeps.”',
   // 2 · the kitchen table: why the one thing the night waits for comes first, night by night (rule life-matchday-day B)
   'story.heist.the-way-in.first': 'First time in. Who walks you through the gate comes first.',
-  'story.heist.no-ticket.first': 'Not a ticket left in the street. The money first.',
+  'story.heist.no-ticket.first': 'Not a ticket left in the street. The one who found the gap first.',
   'story.heist.first-away.first': 'The coach waits for nobody. Know who you’re going with first.',
   'story.heist.too-dear.first': 'The ticket costs more than you’ve ever held. The money first.',
   'story.heist.the-end.first': 'Derby week. The flag is ready before anything else.',
-  'story.heist.away-abroad.first': 'Abroad costs. The fare and the ticket first.',
+  'story.heist.away-abroad.first': 'Abroad, you hold his ticket and he holds yours. Who you go with first.',
   'story.heist.the-promise.first': 'You promised: the next one, together. Who comes first.',
   'story.heist.the-new-gate.first': 'A new ground. Take something of the old one in with you first.',
   'story.heist.nobody-went-home.first': 'If they do it, something has to go up. Make it first.',

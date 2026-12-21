@@ -1,5 +1,14 @@
 # LIFE — THE MASTER SCRIPT · FC St. Pauli · part 2
 
+#### The fan shop · `fan-shop-2025-interview` · age 6–9 (1984)
+
+*At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The club shop at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > **The vendor:** “Look properly. What's not here, isn't anywhere.”
+
 #### The fan shop · `fan-shop-2026-finale` · age 6–9 (1984)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
@@ -12907,11 +12916,9 @@ Every remaining English line the story prints on this club, by family, with its 
 
 ### `story.hold`
 
-- `story.hold.banner`: “Your end of the banner. Up with the whole end, on three.”
-- `story.hold.card`: “The card comes down the row. Up with the whole end, on three.”
-- `story.hold.confetti`: “A fistful of paper. Up with the whole end, on three.”
-- `story.hold.flag`: “The flag in both hands. Up with the whole end, on three.”
-- `story.hold.scarf`: “Scarf over your head. Up with the whole end, on three.”
+- `story.hold.card`: “The card comes down the row. Up with the whole end, on the count of three.”
+- `story.hold.flag`: “The flag in both hands. Up with the whole end, on the count of three.”
+- `story.hold.scarf`: “Scarf over your head. Up with the whole end, on the count of three.”
 
 ### `story.idle`
 

@@ -13624,11 +13624,9 @@ Every remaining English line the story prints on this club, by family, with its 
 
 ### `story.hold`
 
-- `story.hold.banner`: “Your end of the banner. Up with the whole end, on three.”
-- `story.hold.card`: “The card comes down the row. Up with the whole end, on three.”
-- `story.hold.confetti`: “A fistful of paper. Up with the whole end, on three.”
-- `story.hold.flag`: “The flag in both hands. Up with the whole end, on three.”
-- `story.hold.scarf`: “Scarf over your head. Up with the whole end, on three.”
+- `story.hold.card`: “The card comes down the row. Up with the whole end, on the count of three.”
+- `story.hold.flag`: “The flag in both hands. Up with the whole end, on the count of three.”
+- `story.hold.scarf`: “Scarf over your head. Up with the whole end, on the count of three.”
 
 ### `story.idle`
 

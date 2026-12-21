@@ -214,13 +214,14 @@ describe('a mission as a hood job', () => {
       for (const a of m.approaches) {
         const {job, steps, pickups} = toHoodJob(level, m, a.id)
         expect(job).toMatchObject({id: m.id, approach: a.id, giver: m.giver, from: 3, steps: steps.length, titleKey: `story.m.${m.id}.title`, offerKey: `story.m.${m.id}.offer`, againKey: `story.m.${m.id}.again`, doneKey: `story.m.${m.id}.done`})
-        expect(steps.length).toBe(a.steps.length + 1)
+        // (a way that stays where it is has no converge: no-ticket's radio ends on the kiosk's crate, rule life-matchday-day C)
+        expect(steps.length).toBe(a.steps.length + (a.stays ? 0 : 1))
         for (const s of steps) { expect(['talk', 'reach', 'collect']).toContain(s.kind); expect(Number.isFinite(s.x) && Number.isFinite(s.z) && s.r > 0, `${m.id}/${a.id}`).toBe(true); expect(s.key in STORY_WORDS).toBe(true) }
         // every pickup belongs to a collect step of THIS job
         for (const p of pickups) { expect(p.step).toBeGreaterThanOrEqual(3); expect(steps[p.step! - 3]!.kind).toBe('collect') }
         expect(steps.filter(s => s.kind === 'collect').every((_, i, all) => pickups.some(p => steps[p.step! - 3] === all[i]))).toBe(true)
         const last = steps[steps.length - 1]!
-        ends.add(`${last.kind}@${last.x},${last.z}`)
+        if (!a.stays) ends.add(`${last.kind}@${last.x},${last.z}`)
       }
       expect(ends.size, `${m.id} does not converge`).toBe(1)
     }

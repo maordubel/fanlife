@@ -18,7 +18,7 @@ export function routeOf(m: Mission, approach: string): PlaceId[] {
   const a = m.approaches.find(x => x.id === approach)
   if (!a) return []
   const out: PlaceId[] = []
-  for (const s of [...a.steps, m.converge]) { const p = s.do === 'talk' ? null : s.at; if (p && out[out.length - 1] !== p) out.push(p) }
+  for (const s of [...a.steps, ...(a.stays ? [] : [m.converge])]) { const p = s.do === 'talk' ? null : s.at; if (p && out[out.length - 1] !== p) out.push(p) }
   return out
 }
 /** the way he learned at eight: the way in on his own feet (the short cut, not Dad's hand) */

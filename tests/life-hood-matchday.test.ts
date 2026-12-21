@@ -118,7 +118,9 @@ describe('LIFE · a matchday chapter ends inside the ground (story/job.ts → en
     // (the three gate films play AT the gate and the night is then lived in the stand: arrival.ts → WALK_IN_AT_GATE)
     for (const id of ['too-dear', 'her-seat', 'six-short']) expect(inside, id).not.toContain(id)
     for (const id of inside) { const m = missionById(id)!
-      for (const a of m.approaches) { const plan = toHoodJob(level, m, a.id), last = plan.steps[plan.steps.length - 1]!
+      // (a way that stays away from the ground is not held at the barrier: no-ticket's radio, on the kiosk's crate)
+      for (const a of m.approaches) { if (!endsInside(level, m, a.id)) { expect(a.stays, `${id}/${a.id}`).toBe(true); expect(toHoodJob(level, m, a.id).steps.some(s => s.key === 'story.o.reach.barrier'), `${id}/${a.id}`).toBe(false); continue }
+        const plan = toHoodJob(level, m, a.id), last = plan.steps[plan.steps.length - 1]!
         expect(last.kind, id).toBe('reach'); expect(atBarrier(st, last.x, last.z), id).toBe(true); expect(inArea(level, last.x, last.z), id).toBe(true)
         expect(last.key).toBe('story.o.reach.barrier'); expect(storyWord(last.key)).not.toBe(last.key)
         // every earlier step is where it was: in the street

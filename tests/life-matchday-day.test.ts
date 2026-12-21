@@ -8,57 +8,72 @@
  */
 import {readFileSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
-import {accept, missionById, MISSIONS, newLife, nextMissions, resolve} from '@/lib/life/hood/story/director'
+import {accept, missionById, MISSIONS, newLife, nextMissions, resolve, stepsOf} from '@/lib/life/hood/story/director'
 import {HEISTS, VERSIONS, VERSION_NIGHTS, leadOf, leadWhy, prepId, tableFlag, versionsFor, versionOf, wasOf, wordFlag, type HeistVersion, type Need} from '@/lib/life/hood/story/heist'
 import {fastForward} from '@/lib/life/hood/story/play'
 import {withTrack} from '@/lib/life/hood/story/tracks'
-import {HAPOEL_TA} from '@/lib/life/hood/story/tracks/hapoel-tel-aviv'
 import {MODULES} from '@/lib/life/hood/story/script/modules'
-import {ACTS} from '@/lib/life/hood/story/script/types'
 import {CHALLENGES} from '@/lib/life/hood/story/challenge/table'
 import {wayAct} from '@/lib/life/hood/story/way-acts'
 import {STORY_WORDS as WORDS} from '@/lib/life/hood/story/words'
 import {canLift} from '@/lib/life/hood/display'
-import {endsInside} from '@/lib/life/hood/story/job'
 import {hoodLevel} from '@/lib/life/hood/level'
 import {filmAfter} from '@/lib/life/hood/film'
 import {CINE_AFTER} from '@/lib/life/hood/cine/films'
-import {BACK_IN_TIME, CANON_AWAY, DAY_AFTER, DAY_PHASES, HOLD_BEATS, HOLD_PROPS, HOLD_RAISED, MATCH_SCENES, MATCH_VISUALS, MD_CHAIN, NIGHT_FILMS, VISUAL_DRAWN, holdWord, isMatchScene, nightDay, raiseNow} from '@/lib/life/hood/story/matchday-day'
+import {ALWAYS_DRAWN, BACK_IN_TIME, BARRIER_BEATS, CANON_AWAY, DAY_AFTER, DAY_PHASES, HOLD_BEATS, HOLD_PROPS, MATCH_VISUALS, MD_CHAIN, NIGHT_FILMS, dayLines, heldProp, nightDay} from '@/lib/life/hood/story/matchday-day'
+import {MATCH_SCENES, arrivesAt, holdWord, isMatchScene, livedAtGround, raiseNow, sceneVisual, wayPlays} from '@/lib/life/hood/story/matchday-scenes'
+import {endsInside, holdsAtBarrier, toHoodJob} from '@/lib/life/hood/story/job'
+import {heldShown, holdPose} from '@/lib/life/rush-render/held'
+import {TRACKS, stationId} from '@/lib/life/hood/story/tracks'
 import he from '@/lib/life/hood/i18n/he.json'
 import el from '@/lib/life/hood/i18n/el.json'
 import type {StoryState} from '@/lib/life/hood/story/types'
 
 const CLUBS = ['hapoel-tel-aviv', 'panathinaikos'] as const
 const NIGHTS = HEISTS.map(h => h.night)
-/** the matchday chain MD01–MD19 (MD20–MD24 are the local pitch, not a match of the club) */
-const MD = MODULES.filter(c => /^MD(0\d|1\d)$/.test(c.scenes[0]!)).map(c => c.id)
-const HTA = HAPOEL_TA.stations.map(s => `${HAPOEL_TA.key}-${s.n}`)
-const SCENES = [...MD, ...NIGHTS, ...HTA]
+/** the matchday chain MD01–MD18 at the ground (MD19 is the morning after, at home: the chain's back-in-time, below) */
+const MD = MODULES.filter(c => /^MD(0\d|1\d)$/.test(c.scenes[0]!)).map(c => c.id).filter(id => id !== 'md19-morning')
+/** every club's stand stations, from the tracks themselves */
+const STAND = TRACKS.flatMap(t => t.stations.filter(s => s.where === 'stand').map(s => stationId(t, s)))
+const OFF_STAND = TRACKS.flatMap(t => t.stations.filter(s => s.where !== 'stand').map(s => stationId(t, s)))
+const SCENES = Object.keys(MATCH_SCENES)
 const tr = (t: unknown) => t as Record<string, string>
+const gr = (s: {do: string; at?: string}) => s.do === 'reach' && s.at === 'ground'
 
 describe('A · every match scene: something to hold up, a challenge, a match visual', () => {
-  it('declares all three for every match scene, and nothing else', () => {
-    expect(MD.length).toBe(19)
-    expect(Object.keys(MATCH_SCENES).sort()).toEqual([...SCENES].sort())
-    for (const id of SCENES) {
-      const s = MATCH_SCENES[id]!
-      expect(HOLD_PROPS, id).toContain(s.hold.prop); expect(HOLD_BEATS, id).toContain(s.hold.beat)
-      expect(ACTS as readonly string[], id).toContain(s.act); expect(MATCH_VISUALS, id).toContain(s.visual)
-      expect(isMatchScene(id)).toBe(true)
-    }
+  it('every barrier chapter, every club\'s stand station and every matchday scene at the ground has a row, and nothing else does', () => {
+    // the scenes, found from the missions without the derivation: held at the barrier, or lived at the ground on a matchday
+    const want = MISSIONS.filter(m => m.day === 'matchday' && !OFF_STAND.includes(m.id) && (holdsAtBarrier(m) || STAND.includes(m.id) || m.place === 'ground' || gr(m.converge) || m.approaches.some(a => a.steps.some(gr)))).map(m => m.id)
+    expect([...SCENES].sort()).toEqual([...new Set(want)].sort())
+    for (const id of [...MD, ...STAND, 'lead-the-way', 'the-same-step', 'their-first', 'her-seat', 'cup-the-final', 'crowd-sings-late', 'ul06-gate', ...NIGHTS.filter(n => n !== 'the-promise' && n !== 'too-dear')]) expect(isMatchScene(id), id).toBe(true)
+    expect(STAND.length).toBeGreaterThanOrEqual(20)
+    // a hall, a street stall, the radio at home: not a stand, so not a match scene
+    for (const id of ['hta-another-home', 'hta-cup-stall']) { expect(OFF_STAND).toContain(id); expect(isMatchScene(id), id).toBe(false) }
+    expect(MISSIONS.filter(livedAtGround).length).toBe(SCENES.length)
   })
 
-  it('the challenge is what the scene really plays: every way plays a game or a skill, and the declared game is one of them', () => {
+  it('declares a drawn thing on a beat the scene really has, a game it plays and a visual with a fallback that always draws', () => {
+    for (const id of SCENES) {
+      const s = MATCH_SCENES[id]!, m = missionById(id)!
+      expect(HOLD_PROPS, id).toContain(s.hold.prop); expect(HOLD_BEATS, id).toContain(s.hold.beat); expect(MATCH_VISUALS, id).toContain(s.visual)
+      // the barrier's beats only on a chapter held at the barrier; the card of the display is the card
+      expect(s.barrier, id).toBe(holdsAtBarrier(m))
+      if (BARRIER_BEATS.includes(s.hold.beat)) expect(s.barrier, `${id}: ${s.hold.beat} needs the barrier`).toBe(true)
+      else expect(s.hold.beat, id).toBe('arrival')
+      if (s.hold.beat === 'walk-out') expect(s.hold.prop, id).toBe('card')
+      // the fallback is drawn at every ground, and it is what shows on a night with no goal of ours and no song
+      expect(s.fallback, id).toBe(ALWAYS_DRAWN)
+      expect(sceneVisual(s, {goal: false, song: false}), id).toBe(ALWAYS_DRAWN)
+      if (s.visual === 'goal') expect(m.template, `${id}: a goal needs the archive's night`).toBeTruthy()
+    }
+    expect(sceneVisual(MATCH_SCENES['the-way-in']!, {goal: true, song: false})).toBe('goal')
+  })
+
+  it('the challenge is what the scene really plays: every way plays a game or can be failed, and the declared one is among them', () => {
     for (const id of SCENES) {
       const m = missionById(id)!
-      expect(m, id).toBeTruthy()
-      const played = m.approaches.map(a => {
-        const c = CHALLENGES[`${id}/${a.id}`], w = wayAct(m, a.id)
-        // a way with no step plays nothing; every match scene's way has one
-        expect(c || w, `${id}/${a.id} plays nothing`).toBeTruthy()
-        return w?.act ?? null
-      })
-      expect(played, `${id}: the declared game ${MATCH_SCENES[id]!.act}`).toContain(MATCH_SCENES[id]!.act)
+      const played = m.approaches.map(a => { const p = wayPlays(m, a.id); expect(p, `${id}/${a.id} plays nothing`).toBeTruthy(); return p })
+      expect(played, id).toContain(MATCH_SCENES[id]!.game)
     }
   })
 
@@ -67,33 +82,71 @@ describe('A · every match scene: something to hold up, a challenge, a match vis
       const m = missionById(id)!
       for (const a of m.approaches) {
         if (CHALLENGES[`${id}/${a.id}`]?.kind === 'play') continue
-        expect(wayAct(m, a.id)?.act, `${id}/${a.id}`).toBe(MATCH_SCENES[id]!.act)
+        expect(wayAct(m, a.id)?.act, `${id}/${a.id}`).toBe(MATCH_SCENES[id]!.game)
       }
     }
   })
 
-  it('the thing goes up on a beat the game raises, and the moment is drawn by what the renderer has', () => {
-    for (const [beat, h] of Object.entries(HOLD_RAISED)) expect(readFileSync(h.file, 'utf8'), `${beat}: ${h.file}`).toContain(h.hook)
-    for (const [v, h] of Object.entries(VISUAL_DRAWN)) expect(readFileSync(h.file, 'utf8'), `${v}: ${h.file}`).toContain(h.hook)
-    // the morning after keeps what he made of the night
-    for (const id of SCENES.filter(x => MATCH_SCENES[x]!.hold.beat === 'back-in-time')) expect(missionById(id)!.approaches.some(a => a.effects.some(e => 'keep' in e)), id).toBe(true)
+  it('the thing goes up on its beat: the card as it goes up, the song, the whistle, the arrival, the goal', () => {
+    const bar = MATCH_SCENES['nobody-went-home']!, street = MATCH_SCENES['md08-goal']!
+    const none = {hasScarf: true, lifted: false, chanting: false, fullTime: false, arrived: false}
+    // the card is up with the end: the card, whatever the scene's thing (never "scarf over your head" on the display)
+    expect(raiseNow({...none, scene: bar, lifted: true})).toBe('card')
+    expect(holdWord('card')).toBe('story.hold.card')
+    expect(WORDS[holdWord('card')!]).not.toMatch(/scarf/i)
+    // at the barrier: the song he leads and the whistle raise the scene's thing; off the barrier they cannot
+    expect(raiseNow({...none, scene: bar, chanting: true})).toBe(bar.hold.prop)
+    expect(raiseNow({...none, scene: bar, fullTime: true})).toBe(bar.hold.prop)
+    expect(raiseNow({...none, scene: street, chanting: true})).toBe(null)
+    // arriving at the ground raises it on any match scene; nothing before, nothing off a match scene
+    expect(raiseNow({...none, scene: street, arrived: true})).toBe('scarf')
+    expect(raiseNow({...none, scene: street})).toBe(null)
+    expect(raiseNow({...none, scene: null, lifted: true, chanting: true, fullTime: true, arrived: true})).toBe(null)
+    expect(arrivesAt({key: 'story.o.reach.ground', last: false, stays: false})).toBe(true)
+    expect(arrivesAt({key: 'story.o.talk.kiosk', last: true, stays: true})).toBe(true)
+    expect(arrivesAt({key: 'story.o.talk.kiosk', last: true, stays: false})).toBe(false)
+    // a scarf he lost or gave away is never raised: the flag goes up instead; a flag or a card is his whatever he has
+    expect(raiseNow({...none, scene: street, arrived: true, hasScarf: false})).toBe('flag')
+    expect(heldProp('scarf', false)).toBe('flag'); expect(heldProp('card', false)).toBe('card'); expect(heldProp('scarf', true)).toBe('scarf')
+    // the stand's pose: the goal with the whole end, else the raise; never on the move or riding; the flag and the card drawn in his hand
+    expect(holdPose({roarK: 0.9, raise: false, slow: true, stand: true, ride: false})).toBe('celebrate')
+    expect(holdPose({roarK: 0, raise: true, slow: true, stand: false, ride: false})).toBe('raise')
+    expect(holdPose({roarK: 0.9, raise: true, slow: false, stand: true, ride: false})).toBe(null)
+    expect(holdPose({roarK: 0, raise: true, slow: true, stand: true, ride: true})).toBe(null)
+    expect(heldShown('flag', 'raise')).toBe('flag'); expect(heldShown('card', 'celebrate')).toBe('card')
+    expect(heldShown('scarf', 'raise')).toBe(null); expect(heldShown('flag', null)).toBe(null)
     // the card comes down the row at any age on a match scene (a child too), and only once a matchday
     const flags = {}
     expect(canLift({age: 8, kicked: true, flags, dayKey: 'w1d6'})).toBe(false)
     expect(canLift({age: 8, kicked: true, flags, dayKey: 'w1d6', scene: true})).toBe(true)
     expect(canLift({age: 8, kicked: false, flags, dayKey: 'w1d6', scene: true})).toBe(false)
     expect(canLift({age: 8, kicked: true, flags: {'display:w1d6': 'clean'}, dayKey: 'w1d6', scene: true})).toBe(false)
-    // he holds it up while the card is up, while he leads the song, at full time; never off a match scene
-    expect(raiseNow({open: 'md08-goal', lifting: true, chanting: false, fullTime: false})).toBe(true)
-    expect(raiseNow({open: 'md08-goal', lifting: false, chanting: false, fullTime: true})).toBe(true)
-    expect(raiseNow({open: 'md08-goal', lifting: false, chanting: false, fullTime: false})).toBe(false)
-    expect(raiseNow({open: 'papers', lifting: true, chanting: true, fullTime: true})).toBe(false)
   })
 
   it('the words of the thing held up are in English, Hebrew and Greek, with no digit', () => {
-    for (const id of SCENES) {
-      const k = holdWord(id)!
-      for (const t of [WORDS, tr(he), tr(el)]) { expect(t[k], `${id} ${k}`).toBeTruthy(); expect(t[k], k).not.toMatch(/\d/) }
+    for (const p of HOLD_PROPS) {
+      const k = holdWord(p)!
+      for (const t of [WORDS, tr(he), tr(el)]) { expect(t[k], k).toBeTruthy(); expect(t[k], k).not.toMatch(/\d/) }
+      expect(tr(he)[k], k).toContain('בספירה לשלוש')
+    }
+  })
+
+  it('no way walks to the ground, away from it and back (its own steps, the road and the last step, as the street lays them)', () => {
+    const lvl = hoodLevel({id: 'x', skin: {strings: {}}, cast: {}, born: 1978} as never, 7)
+    let n = 0
+    for (const m of MISSIONS) for (const a of m.approaches) {
+      let keys: string[]
+      try { keys = toHoodJob(lvl, m, a.id).steps.map(s => s.key) } catch { continue } // (a person or place this street does not have)
+      n++
+      // the visits: runs of steps at the ground (the ground, then the barrier inside it, is one visit)
+      const at = keys.map(k => k === 'story.o.reach.ground' || k === 'story.o.reach.barrier')
+      const visits = at.filter((x, i) => x && !at[i - 1]).length
+      expect(visits, `${m.id}/${a.id}: ${keys.join(' > ')}`).toBeLessThanOrEqual(1)
+    }
+    expect(n).toBeGreaterThan(300)
+    for (const [id, ap] of [['no-ticket', 'fence'], ['nobody-went-home', 'the-old-step'], ['nobody-went-home', 'the-fence'], ['nobody-went-home', 'ring-them']] as const) {
+      const keys = toHoodJob(lvl, missionById(id)!, ap).steps.map(s => s.key)
+      expect(keys.filter(k => k === 'story.o.reach.ground').length, `${id}/${ap}`).toBe(1)
     }
   })
 })
@@ -126,8 +179,8 @@ function live(club: string, night: string, v: HeistVersion): HeistVersion | null
 describe('B · each big night asks for what its story is about', () => {
   it('the lead of each night, from its own story', () => {
     expect(Object.fromEntries(HEISTS.map(h => [h.night, leadOf(h.night)]))).toEqual({
-      'the-way-in': 'people', 'no-ticket': 'money', 'first-away': 'people', 'too-dear': 'money', 'the-end': 'thing',
-      'away-abroad': 'money', 'the-promise': 'people', 'the-new-gate': 'thing', 'nobody-went-home': 'thing',
+      'the-way-in': 'people', 'no-ticket': 'people', 'first-away': 'people', 'too-dear': 'money', 'the-end': 'thing',
+      'away-abroad': 'people', 'the-promise': 'people', 'the-new-gate': 'thing', 'nobody-went-home': 'thing',
     })
     // money required: no gate that night; who comes required: no radio
     for (const n of NIGHTS) {
@@ -166,31 +219,47 @@ describe('B · each big night asks for what its story is about', () => {
 const level = hoodLevel({id: 'x', skin: {strings: {}}, cast: {}, born: 1978} as never, 7)
 
 describe('C · a match night is the whole day: getting there, the gate, his place, the stand, full time, back in time', () => {
-  it('every way of every big night walks the six phases in order (the one night its canon keeps from it is named, and only that)', () => {
+  it('every way of every big night walks the six phases in order, or lives the match on the radio where the way stays away', () => {
     for (const n of NIGHTS) {
       const m = missionById(n)!
       for (const a of m.approaches) {
         const phases = nightDay(m, a.id).map(b => b.phase)
         if (CANON_AWAY[n]?.includes(a.id)) continue
-        expect(phases, `${n}/${a.id}`).toEqual([...DAY_PHASES])
+        if (a.stays) expect(nightDay(m, a.id), `${n}/${a.id}`).toEqual([{phase: 'arrival', by: 'road'}, {phase: 'stand', by: 'radio'}, {phase: 'full-time', by: 'radio'}, {phase: 'back-in-time', by: 'paper'}])
+        else expect(phases, `${n}/${a.id}`).toEqual([...DAY_PHASES])
       }
     }
+    // only no-ticket's radio stays away from the ground (no ticket, the kiosk's crate), and it never walks there
+    expect(MISSIONS.flatMap(m => m.approaches.filter(a => a.stays).map(a => `${m.id}/${a.id}`))).toEqual(['no-ticket/radio'])
+    expect(stepsOf(missionById('no-ticket')!, 'radio').some(s => gr(s as never))).toBe(false)
     // the one night still open for the owner: its canon ends the chapter at home (the club, or the promise)
     expect(Object.keys(CANON_AWAY)).toEqual(['the-promise'])
     expect(missionById('the-promise')!.converge).toEqual({do: 'reach', at: 'home'})
   })
 
-  it('what the day says is what the game does: the night is held at the barrier and lived, or its film is the stand', () => {
+  it('what the day says is what the game does, way by way: held at the barrier and lived, its film, or the radio at the kiosk', () => {
     for (const n of NIGHTS) {
       const m = missionById(n)!
       if (CANON_AWAY[n]) continue
-      if (NIGHT_FILMS[n]) expect(!!filmAfter(n) || Object.values(CINE_AFTER).includes(n), `${n}: its film`).toBe(true)
-      else expect(endsInside(level, m), `${n} is lived inside`).toBe(true)
+      for (const a of m.approaches) {
+        const by = nightDay(m, a.id).map(b => b.by)
+        if (by.includes('radio')) { expect(endsInside(level, m, a.id), `${n}/${a.id} stays at the kiosk`).toBe(false); expect(toHoodJob(level, m, a.id).steps.some(s => s.key === 'story.o.reach.barrier' || s.key === 'story.o.reach.ground'), `${n}/${a.id}`).toBe(false) }
+        else if (NIGHT_FILMS[n]) expect(!!filmAfter(n) || Object.values(CINE_AFTER).includes(n), `${n}: its film`).toBe(true)
+        else expect(endsInside(level, m, a.id), `${n}/${a.id} is lived inside`).toBe(true)
+      }
       // the morning paper with the archive's row follows a dated main matchday (feel/session.ts)
       expect([m.kind, m.day, !!m.template], n).toEqual(['main', 'matchday', true])
     }
-    // the words the night used to end on are said after it, on its card
-    for (const k of Object.values(DAY_AFTER)) expect(WORDS[k], k).toBeTruthy()
+    // the words the night used to end on are said after it, on its card: one for each way where the ways are different nights
+    for (const [n, d] of Object.entries(DAY_AFTER)) for (const a of missionById(n)!.approaches) {
+      const k = dayLines(n, a.id)
+      expect(k.length, `${n}/${a.id}`).toBe(1); expect(WORDS[k[0]!], k[0]).toBeTruthy(); expect(tr(he)[k[0]!], k[0]).toBeTruthy(); expect(tr(el)[k[0]!], k[0]).toBeTruthy()
+      if (typeof d !== 'string') expect(Object.keys(d).sort(), n).toEqual(missionById(n)!.approaches.map(x => x.id).sort())
+    }
+    // Dad's "I did the same once" is the fence's (he went over it); with Dad, and on the radio, he says something else
+    expect(dayLines('no-ticket', 'fence')).toEqual(['story.s.no-ticket.home'])
+    expect(WORDS[dayLines('no-ticket', 'ask-dad')[0]!]).not.toMatch(/the same once/)
+    expect(WORDS[dayLines('no-ticket', 'radio')[0]!]).toMatch(/crate/)
   })
 
   it('the matchday chain lives the first day in order, from the way in to the morning paper of that night', () => {

@@ -74,7 +74,8 @@ describe('the big night is a heist', () => {
     for (const h of HEISTS) {
       const m = missionById(h.night)!
       expect(WORDS[`story.s.heist.${h.night}.road`], h.night).toBeTruthy()
-      for (const a of m.approaches) expect(a.steps[a.steps.length - 1], `${h.night}.${a.id}`).toEqual({do: 'talk', who: h.hitch, say: `story.s.heist.${h.night}.road`})
+      // (a way that stays where it is meets the road first: no-ticket's radio ends on the kiosk's crate, not on the road)
+      for (const a of m.approaches) expect(a.steps[a.stays ? 0 : a.steps.length - 1], `${h.night}.${a.id}`).toEqual({do: 'talk', who: h.hitch, say: `story.s.heist.${h.night}.road`})
     }
   })
 
@@ -96,7 +97,7 @@ describe('the big night is a heist', () => {
       const after = resolve(accept(night, h.night, o.approaches[0]!.id)).state
       const want = leadOf(h.night) === 'people' ? 'inside' : 'radio'
       expect(wasOf(after.flags, h.night), h.night).toBe(want)
-      if (after.flags[`stand:goal:${h.night}`] !== undefined) expect(after.flags[`stand:goal:${h.night}`]).toBe(VERSION_HOW[want])
+      expect(after.flags[`stand:goal:${h.night}`], h.night).toBe(VERSION_HOW[want])
     }
     // a life that never sat at the table lives the night as before
     expect(versionOf(at('the-way-in'), 'the-way-in')).toBeNull()

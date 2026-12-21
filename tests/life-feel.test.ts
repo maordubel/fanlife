@@ -52,7 +52,9 @@ describe('the first half hour keeps its pacing budgets', {timeout: 300_000}, () 
     // the challenges are felt: a clock, a find, a carry, a spend or a bargain, the song on the way to the ground
     const seen = new Set(x.notes.map(n => n.what))
     for (const k of ['feel.clock.label', 'feel.carry.on', 'feel.find.hint', 'feel.n.chant', 'feel.kept', 'feel.mate.named']) expect(seen.has(k), k).toBe(true)
-    expect(x.chapters).toBeGreaterThanOrEqual(10)
+    // (nine: the first half hour now holds two big nights lived to the whistle, the way in and no ticket, about six minutes
+    // each at the barrier instead of a card at the gate; rule life-matchday-day C, owner 21.12.2026. It was ten.)
+    expect(x.chapters).toBeGreaterThanOrEqual(9)
   })
 })
 
