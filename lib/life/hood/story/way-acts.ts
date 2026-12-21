@@ -52,8 +52,8 @@ export const CHAPTER_ACTS: Readonly<Record<string, ActId | Readonly<Record<strin
   'hta-sixteen-years': {'stand-with-him': 'four-sightlines', early: 'ticket-desk', 'dads-car': 'dads-pace', elsewhere: 'radio-dial'},
   'hta-four-days': {crowd: 'find-my-people', 'the-steps': 'terrace-echo'},
   'hta-the-double': {'gate-7': 'dads-pace', 'gate-5': 'drum-tempo'},
-  // the first station of Panathinaikos, heard on the radio at home (`cinema/nights.ts`): a fresh page written as the goals
-  // come over the radio, or Dad's circle copied
+  // the first station of Panathinaikos, heard on the radio at home (`cinema/nights.ts`): Dad draws the circle on a fresh
+  // page and the goals are written as they come over the radio, or the neighbour's circle is copied (`tracks/scenes.ts`)
   'pao-circle': {'start-again': 'radio-dial', copy: 'chalk-goal'},
   'move-out': 'pocket-check', 'move-up-square': 'drawer-pull', 'move-up-across': 'drawer-pull', 'move-down': 'coin-count',
 }
@@ -103,9 +103,13 @@ export const HAND_ACTS: Readonly<Record<string, Readonly<Record<string, readonly
   'their-saturday': {'go-to-theirs': ['find-my-people', 'four-sightlines', 'encore-beat'], 'radio-in-one-ear': ['radio-dial', 'coin-count'], 'swap-with-dad': ['three-yeses', 'keepsake-give']},
   // ways the spread had filled from the place's pool with a game the moment is not (review 21.12.2026)
   'f02-colour': {wear: ['lost-scarf', 'shirt-memory', 'keepsake-give'], carry: ['pocket-check', 'lost-scarf', 'find-my-people']},
-  'own-seat': {'next-to-dad': ['ticket-desk', 'four-sightlines', 'dads-pace'], 'with-the-crew': ['find-my-people', 'ticket-desk', 'terrace-echo']},
+  'own-seat': {'next-to-dad': ['dads-pace', 'shirt-memory'], 'with-the-crew': ['find-my-people', 'ticket-desk', 'terrace-echo']},
   'drive-car-park': {'the-manual': ['programme-hunt', 'drawer-pull', 'fanzine-deadline']},
   'her-seat': {sandwiches: ['coin-count', 'pocket-check', 'late-shift']},
+  'f01-drawer': {spoon: ['drawer-pull']},
+  'bio-hall': {'the-ball': ['keepsake-give']},
+  'fen-busy-line': {tune: ['radio-dial'], 'own-up': ['phone-call', 'three-yeses']},
+  'oly-unfold': {screen: ['spot-the-shirt', 'four-sightlines'], corridor: ['terrace-echo', 'encore-beat'], phone: ['phone-call']},
   'who-holds-the-tickets': {'hand-them-out': ['three-yeses', 'ticket-desk'], 'the-young-one': ['keepsake-give', 'ticket-desk'], 'meet-at-the-corner': ['find-my-people', 'platform-run']},
 }
 
