@@ -27,7 +27,9 @@ import {advance, choose, feelOf, nodeOf, talkScript, type TalkChoice, type TalkS
 import {AIM, THREE_FLAG, ballAim, ballYours, hoodAmbient, stepAmbient, type AmbState} from '@/lib/life/hood/ambient'
 import {bagOf} from '@/lib/life/hood/bag'
 import {hudTarget, metresTo, ringProgress, routeTo} from '@/lib/life/hood/district'
-import {browserStore, DEFAULT_SETTINGS, markOpen, parseSave, readSave, readSettings, restore, snapshot, restorePrev, wasCutOff, writeSave, writeSettings, type HoodSave, type HoodSettings} from '@/lib/life/hood/save'
+import {bootPrefs, type BootPrefs} from '@/lib/life/hood/bootPrefs'
+import type {SettleReport} from '@/lib/life/rush-render/arrivals'
+import {browserStore, markOpen, parseSave, readSave, readSettings, restore, snapshot, restorePrev, wasCutOff, writeSave, writeSettings, type HoodSave, type HoodSettings} from '@/lib/life/hood/save'
 import {choose as chooseLife, claimSigned, pullLife, syncLife} from '@/lib/life/hood/cloud'
 import {CloudCard} from './CloudCard'
 import type {Quality, Stage} from '@/lib/life/rush-render/stage'
@@ -296,7 +298,11 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
   const endOpenRef = useRef(false); endOpenRef.current = endOpen
   // the kitchen table of a big night (TableCard): open from Dad's line at home, or from the HUD while the night is ahead
   const [tableOn, setTableOn] = useState(false)
-  const [settings, setSettings] = useState<HoodSettings>(DEFAULT_SETTINGS)
+  // the saved settings, the pointer and the OS's reduced motion, read before the first render (bootPrefs.ts): read later, they
+  // changed the picture's quality after the street had started building, and it was built a second time on a new canvas
+  const prefs0 = useRef<BootPrefs | null>(null)
+  if (!prefs0.current) prefs0.current = bootPrefs(typeof window === 'undefined' ? null : {store: rehearsal ? null : browserStore(), media: q => window.matchMedia(q).matches})
+  const [settings, setSettings] = useState<HoodSettings>(prefs0.current.settings)
   // the texts on the screen in his own language (lang.ts); the game, films and voices stay English. Until a table is in, English.
   const langEff: Lang = settings.lang ?? clubLang(club.id)
   const [langGen, setLangGen] = useState(0)
@@ -341,8 +347,8 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
     const src = y !== null ? club.things?.kits.find(k => k.year === y)?.src ?? null : null; stageRef.current?.setShopHeld(src ? sid : null, src) }, [heldKey, club.things])
   // his HUD layout (hud.ts): thumb side, text size, how thick the glass is; the glass and the knock's length are read every frame
   const [hudPrefs, setHudPrefs] = useState<HudPrefs>(DEFAULT_HUD), hudPrefsRef = useRef<HudPrefs>(DEFAULT_HUD), knockOf = useRef(0), nearNow = useRef(false), underRef = useRef<number | null>(null), underK = useRef<(number | null)[]>([null, null, null])
-  const [osReduced, setOsReduced] = useState(false), [touch, setTouch] = useState(false), [coarse, setCoarse] = useState(false)
-  const [bootK, setBootK] = useState(0), bootT0 = useRef(typeof performance !== 'undefined' ? performance.now() : 0), warmRep = useRef<{textures: number; programs: number; ms: number; boot: number; at: number} | null>(null)
+  const [osReduced, setOsReduced] = useState(prefs0.current.osReduced), [touch, setTouch] = useState(prefs0.current.coarse), [coarse, setCoarse] = useState(prefs0.current.coarse)
+  const [bootK, setBootK] = useState(0), bootT0 = useRef(typeof performance !== 'undefined' ? performance.now() : 0), warmRep = useRef<{textures: number; programs: number; ms: number; boot: number; at: number; /** what the card waited for (arrivals.ts) */ settle?: SettleReport | null} | null>(null)
   const [cam, setCam] = useState<'chase' | 'eyes'>('chase'), [error, setError] = useState(false), [ready, setReady] = useState(false), [bootGone, setBootGone] = useState(false), [opening, setOpening] = useState(false), openAt = useRef<number | null>(null), lastOpen = useRef<number | null>(null)
   const [sprintOn, setSprintOn] = useState(false), [ghost, setGhost] = useState(true), [stickAt, setStickAt] = useState<{x: number; y: number; dx: number; dy: number} | null>(null)
   const [jobState, setJobState] = useState<HoodRun['job']>('idle'), [objIx, setObjIx] = useState(-1)
@@ -1776,7 +1782,12 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
         const t0 = performance.now()
         // (the QA stand's `nowarm=1` keeps the old way, to measure against)
         if (probe && new URLSearchParams(window.location.search).get('nowarm') === '1') { warmRep.current = {textures: 0, programs: 0, ms: 0, boot: Math.round(performance.now() - bootT0.current), at: 0}; setBootK(1); setReady(true); setRebuilding(false); return }
-        st.warm(k => { if (alive) setBootK(0.55 + 0.45 * k) }).then(r => { if (!alive) return; warmRep.current = {...r, boot: Math.round(performance.now() - bootT0.current), at: Math.round(performance.now() - t0)}; setBootK(1); setReady(true); setRebuilding(false) }, () => { if (alive) { setReady(true); setRebuilding(false) } }) } catch (e) { /* (said aloud on the QA stand: a street that cannot be drawn is a bug to read, not a card to shrug at) */ if (probe) console.error('life:stage', e); setError(true); setRebuilding(false) }
+        // what is still on its way (the ground's and the facades' pictures, his look, the full city) is waited for a little
+        // first, so it is warmed with the rest and never arrives in front of him; never forever, never the error card
+        setBootK(0.58)
+        let settle: SettleReport | null = null
+        const settled = st.settle ? st.settle().then(r => { settle = r }, () => undefined) : Promise.resolve()
+        settled.then(() => alive ? st.warm(k => { if (alive) setBootK(0.62 + 0.38 * k) }) : Promise.reject(new Error('gone'))).then(r => { if (!alive) return; warmRep.current = {...r, settle, boot: Math.round(performance.now() - bootT0.current), at: Math.round(performance.now() - t0)}; setBootK(1); setReady(true); setRebuilding(false) }, () => { if (alive) { setReady(true); setRebuilding(false) } }) } catch (e) { /* (said aloud on the QA stand: a street that cannot be drawn is a bug to read, not a card to shrug at) */ if (probe) console.error('life:stage', e); setError(true); setRebuilding(false) }
     }).catch(() => { if (alive) { setError(true); setRebuilding(false) } })
     const onResize = () => stageRef.current?.resize(canvas.clientWidth || window.innerWidth, canvas.clientHeight || window.innerHeight)
     window.addEventListener('resize', onResize)

@@ -80,6 +80,7 @@ import {dressBoards, type Boards} from './look/boards'
 import {dressEdge} from './look/edge'
 import {dressHorizon, type Horizon} from './look/horizon'
 import {dressWideCity, type WideDress} from './look/wideCity'
+import {createArrivals, type SettleReport} from './arrivals'
 import {cityOf} from '@/lib/life/hood/city'
 import {districtOf} from './look/relief'
 import {townRow} from './look/townTable'
@@ -175,6 +176,10 @@ export type Stage = {
   /** Before the first playable frame (owner, 6.12.2026: "no loading while walking"): upload every texture in the world
    *  and compile every material's program for both lamp states (the dusk crossing never compiles mid-walk). */
   warm(onProgress?: (k: number) => void): Promise<WarmReport>
+  /** Before warm (owner's report, 21.12.2026: "the entry flickers"): wait for what is still on its way (the ground's
+   *  textures, the facades' pictures, his own look), at most `capMs`; never rejects (arrivals.ts). The full city is not
+   *  waited for: it fades in (look/wideCity.ts) */
+  settle(capMs?: number): Promise<SettleReport>
   /** the QA stand only: every shader program built so far, by name and the start of its key */
   programs(): string[]
   /** the QA stand only: every texture the scene's materials read now, by name or size */
@@ -219,6 +224,9 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   const realCity = level.place === 'street' && !!level.hood?.city?.district
   const cityClub = level.hood?.city?.district.club
   const pilotCity = realCity && (cityClub==='hapoel-tel-aviv' || cityClub==='panathinaikos')
+  /** what is still on its way when the street is built: the boot card waits for it a little (settle, arrivals.ts). Only
+   *  his own look is waited for: the others go on at the first moment nobody sees (human/swap.ts) */
+  const arrivals = createArrivals()
   const lite = quality === 'lite'
   const renderer = new THREE.WebGLRenderer({canvas, antialias: !lite && !realCity, powerPreference: 'high-performance'})
   // the sharpest the picture is ever drawn; the governor below draws it softer when frames run long (and back again)
@@ -585,8 +593,12 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     districtDress = dressDistrict({scene, district: level.hood.city.district, lots: level.hood.city.lots, night, lite, keep, rnd: seeded(spec.seed ^ 0xc17),
       roadMat: keep(ground('asphalt', new THREE.MeshStandardMaterial({map: cityTex(asphalt), roughness: wet ? 0.16 : 0.4, metalness: wet ? 0.5 : 0.2, polygonOffset: true, polygonOffsetFactor: -2}))),
       paveMat: keep(ground('slabs', new THREE.MeshStandardMaterial({map: cityTex(tile), roughness: wet ? 0.3 : 0.8}))), facadeTex: noiseTex('#ffffff', 22, [1, 1]), plaster, banned: h => bannedColour(h, skin), year: level.hood.year ?? null, town: CLUB_TOWN[spec.skin] === 'tlv' ? 'tlv' : CLUB_TOWN[spec.skin] === 'ath' ? 'ath' : 'other', glowTex, seats: level.hood.city.seats})
-    // the whole real city past the district (look/wideCity.ts, rule life-full-city): fetched after the street opens, never waited for
-    if (pilotCity) wideCity = dressWideCity({group: districtDress.group, district: level.hood.city.district, lite, banned: h => bannedColour(h, skin)})
+    // the whole real city past the district (look/wideCity.ts, rule life-full-city): fetched now, decoded and stood up in idle
+    // time, its programs built while hidden, then faded in. Not waited for by the boot card: it fades in whenever it is
+    // ready, and on a phone waiting for it would add over a second to every entry (entry probe, 21.12.2026)
+    if (pilotCity) wideCity = dressWideCity({group: districtDress.group, district: level.hood.city.district, lite, banned: h => bannedColour(h, skin), prepare: o => compileSafe(o, cam, scene)})
+    // the town's facade pictures (look/district.ts dressPictures) are laid on the walls when their files arrive
+    if (pilotCity) { const g = districtDress.group; arrivals.track('facades', () => g.children.some(c => c.name.startsWith('district-facade-'))) }
     addGround(level.goal.z - 51, pilotCity && level.hood.stand ? level.hood.stand.wallZ : level.goal.z - 7)
   } else if (level.place === 'street') {
     addRoad(level.half, level.walk)
@@ -1912,7 +1924,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     // camera
     // a jump of the hero (a save loaded, a cut, the QA stand's teleport): the lens comes with him at once, a step behind
     // and over him, instead of easing across the street through whatever walls lie between
-    if (heroWas && Math.hypot(sim.x - heroWas.x, sim.z - heroWas.z) > 6) { const dx = camPos.x - heroWas.x, dz = camPos.z - heroWas.z, d = Math.hypot(dx, dz) || 1; camPos.set(sim.x + dx / d * 2.6, camPos.y, sim.z + dz / d * 2.6); camLook.set(sim.x, 1.2, sim.z) }
+    if (heroWas && Math.hypot(sim.x - heroWas.x, sim.z - heroWas.z) > 6) { troupe?.cut(); const dx = camPos.x - heroWas.x, dz = camPos.z - heroWas.z, d = Math.hypot(dx, dz) || 1; camPos.set(sim.x + dx / d * 2.6, camPos.y, sim.z + dz / d * 2.6); camLook.set(sim.x, 1.2, sim.z) }
     heroWas = {x: sim.x, z: sim.z}
     if (sim.hits > lastHits) { shake = reduced ? 0 : 0.5; flash = 0.3; lastHits = sim.hits }
     if (sim.caught > lastCaught) { flash = 0.5; lastCaught = sim.caught }
@@ -1939,7 +1951,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
         // and it looks at HIM: in a room the picture is the boy, not the far side of a street that is not there
         const close = film.lens === 'close', ly = H.y + (child ? (close ? 1.05 : 0.85) : (close ? 1.5 : 1.25))
         c = {...c, x: A.x, y: Math.min(hmF.y + hmF.ceiling - 0.2, close ? Math.min(c.y, ly + 0.15) : c.y), z: A.z, lx: H.x + (l.x - H.x) * 0.04, ly, lz: H.z + (l.z - H.z) * 0.04} }
-      if (film.cut) { camPos.set(c.x, c.y, c.z); camLook.set(c.lx, c.ly, c.lz); cam.fov = c.fov }
+      if (film.cut) { camPos.set(c.x, c.y, c.z); camLook.set(c.lx, c.ly, c.lz); cam.fov = c.fov; troupe?.cut() }
       else { camPos.lerp(tmp.set(c.x, c.y, c.z), Math.min(1, dt * 6)); camLook.lerp(tmp3.set(c.lx, c.ly, c.lz), Math.min(1, dt * 6)); cam.fov += (c.fov - cam.fov) * Math.min(1, dt * 5) }
       cam.position.copy(camPos); cam.lookAt(camLook)
       // a single piece of his furniture between the lens and him is put away for the shot (as the chase does below)
@@ -2326,7 +2338,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       else if (cam.view?.enabled) cam.clearViewOffset() }
     if (shot && level.hood?.hall && placesDress) hallCamera(cam, level.hood.hall, shot)
     else cam.updateProjectionMatrix()
-    troupe?.update(cam.position, talkDir ? talkFace?.fig ?? null : null, portraitQA ? undefined : {reach: lensReach(cam.near), minRank: view.film ? 2 : 1})
+    troupe?.update(cam.position, talkDir ? talkFace?.fig ?? null : null, portraitQA ? undefined : {reach: lensReach(cam.near), minRank: view.film ? 2 : 1}, cam)
     if (bicycle) bicycle.visible=false
     hero.rotation.z = 0
     // the crank turns with the ground the wheels cover (a town bike's gear: about 5.3 m a turn of the pedals)
@@ -2392,7 +2404,26 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   // the loom ground (surfaces.ts): laid on when it arrives, never waited for; textures are shared by every run, so not disposed here
   let gone = false
   // the road and the pavement wear the street's own PBR sets when they load (surfaces.ts → SCN), the loom tiles otherwise
-  for (const name of Object.keys(grounds) as SurfaceName[]) if (grounds[name].length) void (SCN[name] && level.hood ? loadScn(name, lite ? 512 : 1024) : Promise.resolve(null)).then(sc => sc ? {s2: sc, scn: true} : loadSurface(name).then(s2 => ({s2, scn: false}))).then(({s2, scn}) => { if (s2 && !gone) { grounds[name].forEach(m => dressSurface(m, name, s2, wet, scn)); day?.again() } })
+  // Before the boot's warm (settle waits for them) they are laid on and compiled with everything else. One that comes later
+  // (past the card's cap) has its textures uploaded and its program built on a hidden copy first, so the swap is a
+  // change of picture and never a compile in the frame (owner's report, 21.12.2026: "the entry flickers")
+  const groundIn = (name: SurfaceName, s2: NonNullable<Awaited<ReturnType<typeof loadSurface>>>, scn: boolean) => {
+    if (gone) return
+    const lay = () => { if (gone) return; grounds[name].forEach(m => dressSurface(m, name, s2, wet, scn)); day?.again() }
+    if (!warmOn) { lay(); return }
+    for (const t of Object.values(s2)) if (t && (t as THREE.Texture).isTexture) upload(t as THREE.Texture)
+    const mats = new Set<THREE.Material>(grounds[name]), probe = new THREE.Group(), kinds = new Set<string>(), copies: THREE.Material[] = []
+    scene.traverse(o => {
+      const m = (o as THREE.Mesh).material as THREE.Material | undefined, im = (o as THREE.InstancedMesh).isInstancedMesh
+      if (!m || Array.isArray(m) || !mats.has(m) || kinds.has(m.uuid + (im ? 'i' : 'm'))) return
+      kinds.add(m.uuid + (im ? 'i' : 'm'))
+      const c = (m as THREE.MeshStandardMaterial).clone(); dressSurface(c, name, s2, wet, scn); copies.push(c)
+      probe.add(im ? new THREE.InstancedMesh((o as THREE.Mesh).geometry, c, 1) : new THREE.Mesh((o as THREE.Mesh).geometry, c))
+    })
+    probe.traverse(o => o.layers.disable(0)); probe.updateMatrixWorld(true)
+    void compileSafe(probe, cam, scene).finally(() => { probe.children.forEach(c => (c as THREE.InstancedMesh).dispose?.()); copies.forEach(c => c.dispose()); lay() })
+  }
+  for (const name of Object.keys(grounds) as SurfaceName[]) if (grounds[name].length) arrivals.track('ground-' + name, (SCN[name] && level.hood ? loadScn(name, lite ? 512 : 1024) : Promise.resolve(null)).then(sc => sc ? {s2: sc, scn: true} : loadSurface(name).then(s2 => ({s2, scn: false}))).then(({s2, scn}) => { if (s2) groundIn(name, s2, scn) }))
   // the kiln models (props.ts) take the place of the drawn pickups and bins when they arrive; the sticker keeps its printed face
   void loadProps().then(lib => {
     if (!lib || gone) return
@@ -2457,7 +2488,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       troupe.wear(f,storyLook(id,heroAge,spec.skin,lookRows) ?? (id==='mate' && heroAge>=13 ? null : row))
     }
   }
-  if (troupe && level.hood) void lookIndex().then(ix => { if (gone) return; lookRows = ix; dressHero(); dressPeople() })
+  if (troupe && level.hood) arrivals.track('looks', lookIndex().then(ix => { if (gone) return; lookRows = ix; dressHero(); dressPeople() }).then(() => troupe.dressing(hero)))
   function makeHorizon() {
     if (!level.hood || !duskDress) return
     const y = streetYear() ?? 2026, d = Math.floor(y / 5)
@@ -2527,12 +2558,12 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   const warmNew = () => {
     if (warmBusy || !warmOn) return
     lightKeeper.adopt()
-    const fresh: THREE.Object3D[] = [], texs: THREE.Texture[] = [], scanned = new Set<THREE.Material>()
+    const fresh: THREE.Object3D[] = [], texs: THREE.Texture[] = [], freshTex: THREE.Texture[] = [], scanned = new Set<THREE.Material>()
     scene.traverse(o => {
       const mat = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined
       if (!mat) return
       let isNew = false
-      for (const m of Array.isArray(mat) ? mat : [mat]) { if (!warmed.has(m)) { warmed.add(m); isNew = true } if (!scanned.has(m)) { scanned.add(m); texOf(m, texs) } }
+      for (const m of Array.isArray(mat) ? mat : [mat]) { if (!warmed.has(m)) { warmed.add(m); isNew = true; texOf(m, freshTex) } if (!scanned.has(m)) { scanned.add(m); texOf(m, texs) } }
       if (isNew) fresh.push(o)
     })
     let n = 0
@@ -2545,7 +2576,10 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     const root = new THREE.Group()
     root.children = fresh // a view of the new things for the compiler, never parented: their own parents stay theirs
     warmBusy = true
-    compileSafe(root, cam, scene).finally(() => { root.children = []; shown.forEach(o => o.layers.enable(0)); warmBusy = false })
+    // and its own pictures uploaded a few a frame before it is shown (a look's 1.4 MB, a facade's picture): shown un-uploaded,
+    // they were uploaded inside the frame that first drew them
+    compileSafe(root, cam, scene).then(async () => { let k = 0; for (const t of new Set(freshTex)) if (upload(t) && ++k % 3 === 0) await nextFrame() }).catch(() => undefined)
+      .finally(() => { root.children = []; shown.forEach(o => o.layers.enable(0)); warmBusy = false })
   }
   /** three's compileAsync, without its two traps (engine round, 15.12.2026: the soak caught both): a material whose program
    *  is gone by the time it is checked threw inside a timer ("reading 'isReady'"), and then the promise never settled, so
@@ -2584,6 +2618,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       await nextFrame()
     }
     lamps.forEach((l, i) => { l.visible = was[i]! })
+    // from here a look waits for a moment nobody sees (human/swap.ts)
+    troupe?.unseen(false)
     const info = renderer.info as THREE.WebGLInfo & {programs?: unknown[] | null}
     return {scanMs: Math.round(scanEnd - t0), uploadMs: Math.round(uploadEnd - scanEnd), compileMs: Math.round(performance.now() - uploadEnd), textures: uniq.length, programs: info.programs?.length ?? 0, ms: Math.round(performance.now() - t0)}
   }
@@ -2636,7 +2672,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   }
   const programs = () => ((renderer.info as THREE.WebGLInfo & {programs?: {name: string; cacheKey: string}[] | null}).programs ?? []).map(p => `${p.name}|${p.cacheKey.length}`)
   const textures = () => { const out = new Set<string>(); scene.traverse(o => { const mat = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined; if (mat) for (const m of Array.isArray(mat) ? mat : [mat]) { const t: THREE.Texture[] = []; texOf(m, t); for (const x of t) { const im = x.image as {width?: number; height?: number; src?: string} | null; out.add(`${x.uuid.slice(0, 6)} ${o.name || (o.parent?.name ?? '')} ${m.type} ${im?.src ? im.src.split('/').slice(-2).join('/') : `${im?.width ?? 0}x${im?.height ?? 0}`}`) } } }); return [...out] }
-  return {crowd: () => crowdNow, pick: pickAt, photo: () => { try { composer.render(); return o.canvas.toDataURL('image/jpeg', 0.86) } catch { return null } }, setShopHeld: (shop, url) => { for (const k of ['club', 'fanlife'] as const) shopDress[k]?.held(k === shop ? url : null) }, setShops: o => { for (const k of ['club', 'fanlife'] as const) { const u = o[k]; if (u) shopDress[k]?.setShirts(u) } }, warm: warmUp, programs, textures, render, resize, viewYaw, look: (dy, dp) => { lookPend += dy; lookPitch = THREE.MathUtils.clamp(lookPitch + dp, -0.45, 0.6); lookT = performance.now() / 1000 }, pet: () => { const d = pets?.dog(); return d ? {x: d.x, z: d.z, mode: d.mode} : null }, project, captionAt, setAge, setRoom: d => roomDressing?.set(d), setGone, setClock, setFamilyCar: (c, driving) => { famCar = c; famDriving = !!c && driving }, setBusRide: r => { busRide = r }, cityFocus: id => { horizonFocus = id; horizon?.focus(id) }, cityHorizon: () => horizon?.probe() ?? null, setBoards: (urls, crest) => bills?.show(urls, crest), setStickers: (list, wing) => { faces = list; faceWing = wing ?? null; faceT = 1 }, shirt: () => shirtDrawn, stickerFaces: () => stickerIx.map(i => (pickups[i]!.item.userData.face as string | null | undefined) ?? null), bills: () => bills?.probe() ?? null, people: peopleProbe, street: () => hoodDress ? {shutter: hoodDress.shut, bodies: lifeDress?.bodies() ?? {}} : null, stats, profile, portrait: p => { portraitQA = p; const f = p ? portraitFig(p.who) : null, h = humanOf(f); f?.updateWorldMatrix(true, true); if (!h) return null
+  return {crowd: () => crowdNow, pick: pickAt, photo: () => { try { composer.render(); return o.canvas.toDataURL('image/jpeg', 0.86) } catch { return null } }, setShopHeld: (shop, url) => { for (const k of ['club', 'fanlife'] as const) shopDress[k]?.held(k === shop ? url : null) }, setShops: o => { for (const k of ['club', 'fanlife'] as const) { const u = o[k]; if (u) shopDress[k]?.setShirts(u) } }, warm: warmUp, settle: (capMs?: number) => arrivals.settle(capMs), programs, textures, render, resize, viewYaw, look: (dy, dp) => { lookPend += dy; lookPitch = THREE.MathUtils.clamp(lookPitch + dp, -0.45, 0.6); lookT = performance.now() / 1000 }, pet: () => { const d = pets?.dog(); return d ? {x: d.x, z: d.z, mode: d.mode} : null }, project, captionAt, setAge, setRoom: d => roomDressing?.set(d), setGone, setClock, setFamilyCar: (c, driving) => { famCar = c; famDriving = !!c && driving }, setBusRide: r => { busRide = r }, cityFocus: id => { horizonFocus = id; horizon?.focus(id) }, cityHorizon: () => horizon?.probe() ?? null, setBoards: (urls, crest) => bills?.show(urls, crest), setStickers: (list, wing) => { faces = list; faceWing = wing ?? null; faceT = 1 }, shirt: () => shirtDrawn, stickerFaces: () => stickerIx.map(i => (pickups[i]!.item.userData.face as string | null | undefined) ?? null), bills: () => bills?.probe() ?? null, people: peopleProbe, street: () => hoodDress ? {shutter: hoodDress.shut, bodies: lifeDress?.bodies() ?? {}} : null, stats, profile, portrait: p => { portraitQA = p; const f = p ? portraitFig(p.who) : null, h = humanOf(f); f?.updateWorldMatrix(true, true); if (!h) return null
     // the face in numbers, from the posed, skinned geometry in the world (metres): skull top (Head mesh), eye line and one
     // eyeball (Eyes mesh), hair top, feet; head height = 2 × (skull top − eye line) (the eyes sit half way down a head)
     const wbox = (name: string) => { const o = h.model?.getObjectByName(name); if (!o) return null; const bx = new THREE.Box3(); o.updateWorldMatrix(true, true); o.traverse(n => { const sm = n as THREE.SkinnedMesh; if (!sm.isMesh) return; if (sm.isSkinnedMesh) { sm.computeBoundingBox(); bx.union(sm.boundingBox!.clone().applyMatrix4(sm.matrixWorld)) } else { sm.geometry.computeBoundingBox(); bx.union(sm.geometry.boundingBox!.clone().applyMatrix4(sm.matrixWorld)) } }); return bx.isEmpty() ? null : bx }
