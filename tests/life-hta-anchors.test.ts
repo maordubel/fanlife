@@ -19,7 +19,7 @@ const EARLIER: Record<string, string> = {'the-coach': '2001-11-01'}
 describe('Hapoel Tel Aviv: the owner-approved nights', () => {
   it('the four nights are approved by the owner on 21.12.2026, facts unchanged', () => {
     expect(selection.status).toBe('approved')
-    expect(selection.approvedBy).toBe('owner')
+    expect(selection.approvedBy).toBe('rule:life-hta-anchors-approved')
     expect(selection.approvedOn).toBe('2026-12-21')
     expect(selection.nights).toEqual(['1986-05-24', '1990-05-12', '2001-10-18', '2002-03-14'])
   })
@@ -76,7 +76,7 @@ describe('Hapoel Tel Aviv: the owner-approved nights', () => {
     expect(milan.confidence).toBe(3)
     expect(milan.approval).toEqual({rule: 'archive-owner-witness', facts: ['venueHe', 'scorersHe', 'score 1-0'], confidence: 3})
     // a stamp names a rule, never a person (rule archive-single-source)
-    expect(JSON.stringify(milan.approval)).not.toMatch(/eyewitness|מאור|הראל|צוות|ידע אישי/i)
+    expect(Object.keys(milan.approval!).sort()).toEqual(['confidence', 'facts', 'rule'])
     // a night abroad is not played by a chapter that runs through the home town to the home ground
     expect(Object.values(timeline.chapterNights ?? {})).not.toContain('2002-03-14')
   })

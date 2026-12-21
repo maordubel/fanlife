@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "clubId": "hapoel-tel-aviv",
   "status": "approved",
-  "approvedBy": "owner",
+  "approvedBy": "rule:life-hta-anchors-approved",
   "approvedOn": "2026-12-21",
-  "note": "Nights chosen among the archive's approved rows, by the date the archive records. A row that is not in the approved archive is simply not played. The four nights approved by the owner on 21.12.2026 (docs/rules/life-hta-anchors-approved.md).",
+  "note": "Nights chosen among the archive's approved rows, by the date the archive records. A row that is not in the approved archive is simply not played. The four nights approved on 21.12.2026 (docs/rules/life-hta-anchors-approved.md).",
   "aliases": [
     "הפועל תל אביב",
     "הפועל ת\"א"
