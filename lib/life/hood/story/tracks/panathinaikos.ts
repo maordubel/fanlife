@@ -1,15 +1,28 @@
-/** Panathinaikos — the goal Dad circled. A spring of nights in a boyhood, and the boy grown, making room for somebody younger. */
+/**
+ * Panathinaikos — the goal Dad circled. Born in 1978 (owner, 21.12.2026; rule docs/rules/life-pao-born-1978.md): the
+ * spring Dad went all the way is his memory and his drawer, never lived; the boy's own nights run from the circle at
+ * seven to the night he is the one somebody calls. The birth year is the pack's timeline (one source, never written here).
+ * The new station's walks are paid for inside the track (owner, 20.12.2026: cut walks): the copied circle and the told
+ * chair are lived where he already stands.
+ */
+import timeline from '@/club-packs/panathinaikos/life/timeline.json'
 import type {Track} from './types'
 import {get, go} from './types'
 import {both, by, t} from './kit'
 
-export const PANATHINAIKOS: Track = {club: 'panathinaikos', key: 'pao', born: 1965, stations: [
-  {n: 'circle', year: 1971, giver: ['kobi', 'dad'], place: 'home', where: 'home', day: 'matchday', verbs: ['radio-dial', 'fanzine-deadline'], keep: 'circled-note', fail: 'none',
-    ways: [{id: 'start-again', steps: [get('home', 'paper'), t('dad')]}, {id: 'copy', steps: [t('dad'), go('home')]}], choices: ['keep-page', 'throw-it']},
-  {n: 'first-to-see', year: 1971, giver: ['kobi', 'dad'], place: 'ground', where: 'stand', day: 'matchday', verbs: ['four-sightlines', 'find-my-people'], keep: 'away-note', fail: 'missed-moment',
+export const PANATHINAIKOS: Track = {club: 'panathinaikos', key: 'pao', born: timeline.birthYear, stations: [
+  // 7: an away night on the radio; Dad's own circled page from his youth comes out of the drawer, and the boy starts his
+  {n: 'circle', year: 1985, giver: ['kobi', 'dad'], place: 'home', where: 'home', day: 'matchday', verbs: ['radio-dial', 'fanzine-deadline'], keep: 'circled-note', fail: 'none',
+    ways: [{id: 'start-again', steps: [get('home', 'paper'), t('dad')]}, {id: 'copy', steps: [t('dad')]}], choices: ['keep-page', 'throw-it']},
+  // 9: at the ground with Dad, the night the away defeat is turned round
+  {n: 'first-to-see', year: 1987, giver: ['kobi', 'dad'], place: 'ground', where: 'stand', day: 'matchday', verbs: ['four-sightlines', 'find-my-people'], keep: 'away-note', fail: 'missed-moment',
     ways: [{id: 'rail', steps: [go('ground'), t('dad')], challenge: by('kickoff', 110)}, {id: 'rows', steps: [get('home', 'paper'), go('ground')]}], choices: ['his-hand', 'whole-page']},
-  {n: 'the-chair', year: 1971, giver: ['neighbour', 'neighbour'], place: 'home', where: 'home', day: 'matchday', verbs: ['four-sightlines', 'who-was-there'], keep: null, flags: ['track:pao:chair'], fail: 'none',
-    ways: [{id: 'turn', steps: [t('neighbour'), go('home')]}, {id: 'front', steps: [go('kiosk'), t('neighbour')]}], choices: ['turn-chair', 'tell-him']},
+  // 14: an away night round the neighbour's set, and out of the cup
+  {n: 'the-chair', year: 1992, giver: ['neighbour', 'neighbour'], place: 'home', where: 'home', day: 'matchday', verbs: ['four-sightlines', 'who-was-there'], keep: null, flags: ['track:pao:chair'], fail: 'none',
+    ways: [{id: 'turn', steps: [t('neighbour'), go('home')]}, {id: 'front', steps: [t('neighbour')]}], choices: ['turn-chair', 'tell-him']},
+  // 17: Dad's seat, for one night, without Dad (GOLD EXTRA: a new beat on a recorded night, no history changed)
+  {n: 'dads-seat', year: 1995, giver: ['kobi', 'dad'], place: 'ground', where: 'stand', day: 'matchday', verbs: ['ticket-desk', 'find-my-people'], keep: 'dads-card', fail: 'none',
+    ways: [{id: 'his-card', steps: [t('dad'), go('ground')]}, {id: 'early', steps: [go('ground')]}], choices: ['his-row', 'with-mates']},
   {n: 'first-look', year: 2004, giver: ['crowd-noam', 'mate'], place: 'ground', where: 'stand', day: 'matchday', verbs: ['four-sightlines', 'find-my-people'], keep: 'cup-final-ticket', fail: 'none',
     ways: [{id: 'steady', steps: [t('mate'), go('ground')]}, {id: 'front-place', steps: [go('ground'), t('mate')]}], choices: ['hold-on', 'give-place']},
   {n: 'call-me', year: 2008, giver: ['crowd-noam', 'mate'], place: 'home', where: 'home', day: 'matchday', verbs: ['radio-dial', 'late-shift'], keep: 'his-version', fail: 'soft',

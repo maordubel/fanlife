@@ -62,11 +62,13 @@ export const TRACK_SCENES: Readonly<Record<string, StationScene>> = {
   /* ── Panathinaikos: a page of circles, from the avenue to the phone ── */
   'pao-circle': {ways: {'start-again': 'A fresh page. Dad drew the circle; you wrote the rest.', copy: 'You copied the neighbour’s circle. He let you keep his pencil.'},
     back: {'keep-page': 'The page from the away night is in my pocket. One circle on it.', 'throw-it': 'I threw the page away. The neighbour kept a copy. I can’t forget that.'}},
-  'pao-first-to-see': {ways: {rail: 'At the rail under Gate {ultras} before the start. The avenue was a wall of green behind you.', rows: 'The note went down the rows and came back with every mark on it.'},
+  'pao-first-to-see': {ways: {rail: 'At the rail under Gate {ultras} before the start. A wall of green behind you.', rows: 'The note went down the rows and came back with every mark on it.'},
     missed: 'You were still on the Gate {ultras} stairs for the third. A man two rows down held up three fingers until you saw.',
     back: {'his-hand': 'I guided his hand to the circle. Tonight he guides nothing; he only watches.', 'whole-page': 'I gave him the whole page. He still keeps it in his coat.'}},
   'pao-the-chair': {ways: {turn: 'You turned the chair. The one behind saw everything you saw.', front: 'You sat in front and told it. Your voice was the screen for him.'},
-    back: {'turn-chair': 'I turned a chair for someone once. Tonight somebody turns one for me.', 'tell-him': 'I told a whole final to the man behind me. I tell things now.'}},
+    back: {'turn-chair': 'I turned a chair for someone once. Tonight somebody turns one for me.', 'tell-him': 'I told a whole night to the man behind me. I tell things now.'}},
+  'pao-dads-seat': {ways: {'his-card': 'He put the card in your hand at the door. Still warm from his pocket.', early: 'You were there before the gates opened. The old men watched you find the row.'},
+    back: {'his-row': 'I sat in Dad’s seat once. Tonight I give my place away.', 'with-mates': 'I left Dad’s seat empty once, for my mates. Tonight I keep a place for someone.'}},
   'pao-first-look': {ways: {steady: 'You held him steady in the crush. He saw it, and you saw him see it.', 'front-place': 'He had the front place. You saw the back of his head go up.'},
     back: {'hold-on': 'I held him up. He calls me first now, every time.', 'give-place': 'I gave him my place. Tonight he keeps his promise.'}},
   'pao-call-me': {ways: {'wait-call': 'The phone rang and he was shouting before you said a word.', broadcast: 'The kiosk set on the avenue. You had it a breath before he did.'},
@@ -225,16 +227,18 @@ export const TRACK_MEMORIES: readonly {key: string; when: (s: S) => boolean; to:
 /** the station after each one in its track; the last station's answer is carried to the away day with Dad */
 const NEXT: Readonly<Record<string, string>> = Object.fromEntries(TRACKS.flatMap(t => t.stations.map((s, i) => [stationId(t, s), t.stations[i + 1] ? stationId(t, t.stations[i + 1]!) : 'last-away'])))
 /** echoes further on than the next station (the two-city audit, 20.12.2026): the page kept from the first circle comes back
- *  when he makes room for the next one, and the goal missed from the stairs comes back at the turned chair */
+ *  when he makes room for the next one, the goal missed from the stairs comes back at the turned chair, and the piece on
+ *  the corner wall when he walks up alone to Dad's seat */
 const LATER: readonly {mission: string; when: (s: StoryState) => boolean; key: string; en: string}[] = [
   {mission: 'pao-the-chair', when: s => s.flags[witnessFlag('pao-first-to-see')] !== undefined, key: 'feel.cb.pao-first-to-see.missed', en: 'I missed one from the stairs once. Tonight I keep the chair turned, so nobody does.'},
+  {mission: 'pao-dads-seat', when: s => s.flags['track:pao-wall'] !== undefined, key: 'feel.cb.pao-wall.later', en: 'Our piece is still on the corner wall. Tonight I walk past it on my own.'},
   {mission: 'pao-first-look', when: s => s.flags['track:pao-circle'] === 'keep-page', key: 'feel.cb.pao-circle.keep-page.later', en: 'The page with one circle is still in my coat. Tonight I make room for him.'},
 ]
 for (const l of LATER) SCENE_WORDS[l.key] = l.en
 /** a line that names the ultras' gate has a plain twin for a club with no recorded gate number, so it never prints
  *  "Gate " with nothing after it (cinema/gate.ts → CLUB_GATES) */
 const PLAIN: Readonly<Record<string, string>> = {
-  'story.m.pao-first-to-see.aftermath.way.rail': 'At the rail behind the goal before the start. The avenue was a wall of green behind you.',
+  'story.m.pao-first-to-see.aftermath.way.rail': 'At the rail behind the goal before the start. A wall of green behind you.',
   'story.m.pao-first-to-see.aftermath.missed': 'You were still on the stairs behind the goal for the third. A man two rows down held up three fingers until you saw.',
 }
 for (const [k, v] of Object.entries(PLAIN)) SCENE_WORDS[`${k}.plain`] = v
