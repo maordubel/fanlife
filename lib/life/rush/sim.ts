@@ -137,6 +137,8 @@ const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v))
 const PACE: Record<Level['verb'], [number, number, number]> = {
   run: [6.2, 9.4, 4.6], carry: [4.6, 6.4, 3.4], sneak: [3.2, 6, 2.6], find: [4.5, 7, 3.6], drive: [19, 26, 19],
 }
+/** his walking pace on this level, metres a second (the hood's governor, hood/strut.ts, reads it) */
+export const walkPace = (level: Pick<Level, 'verb' | 'pace'>): number => PACE[level.verb][0] * level.pace
 /** a penalty in GAME seconds: what each knock costs on the clock */
 export const COST = {car: 9, throw: 8, police: 24, shove: 5, caught: 24, wrong: 12, missed: 20, trip: 3, cat: 3, mum: 4, dad: 4} as const
 /** what an extra buys, in GAME seconds */

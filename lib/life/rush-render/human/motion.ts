@@ -76,9 +76,13 @@ export function motionFor(o: {mien?: Mien; body?: CastId; look?: string}): Motio
   return m
 }
 
-/** the player walks like someone who knows his own street (owner, 19.12.2026: "a normal walk, sure of himself"): the
- *  library's easy casual walk, chest open, chin up a touch, a little weight into the step; his body's own gait over it */
+/** the player walks like someone who knows his own street (owner, 19.12.2026: "a normal walk, sure of himself"; 21.12.2026:
+ *  "slower, with confidence and swagger"): the library's easy casual walk, upright (no lean into it: he is in no hurry),
+ *  chest open, chin up a touch, the hips turning with the stride, a stride a little longer than his body's own (so a slower
+ *  step at the same pace); his body's own gait under it, and the rest of his carriage laid on by hand (heroGait.ts) */
 export function heroMotion(body?: CastId): Motion {
   const m = motionFor({body})
-  return {...m, walk: 'ual_walk', lean: m.lean + 0.02, chest: m.chest + 0.05, chin: m.chin + 0.035, swagger: m.swagger + 0.025, stride: m.stride * 1.02}
+  return {...m, walk: 'ual_walk', lean: m.lean, chest: m.chest + 0.06, chin: m.chin + 0.04, swagger: m.swagger + 0.04, stride: m.stride * HERO_STRIDE}
 }
+/** the player's stride over his body's own: 3 % longer, a slower step; the ground still turns the stride (no skating past 3 %) */
+export const HERO_STRIDE = 1.03
