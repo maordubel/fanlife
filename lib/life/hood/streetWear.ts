@@ -111,8 +111,6 @@ export type StreetWear = {
   /** metres; the build widens or narrows the body (0.93 … 1.09) */
   height: number; build: number
   female: boolean; heavy: boolean; grey: boolean
-  /** a woman of a decade that wore skirts on the street (the stand-in draws it; the skinned body wears its own) */
-  skirt: boolean
   wear: {cap?: boolean; beanie?: boolean; glasses?: boolean; square?: boolean; moustache?: boolean; beard?: boolean; hair2?: boolean}
   idle: IdleKind
   /** his own phase (0 … 1) and pace (0.82 … 1.18) through every loop he plays */
@@ -161,12 +159,11 @@ export function streetWear(seed: number, o: WearOpts): StreetWear {
   const g = r(); if (g < (grey ? 0.32 : 0.13)) { wear.glasses = true; if (r() < (d === '70s' ? 0.3 : 0.55)) wear.square = true }
   const f = r(); if (man) { if (f < era.moustache) wear.moustache = true; else if (f < era.moustache + era.beard) wear.beard = true }
   if (!o.child && r() < 0.5) wear.hair2 = true
-  const skirt = female && !o.child && r() < (d === '60s' ? 0.7 : d === '70s' ? 0.5 : d === '80s' ? 0.38 : d === '90s' ? 0.25 : 0.18)
   const idle = idleOf(r, {child: o.child, year: o.year, grey})
   const phase = r(), pace = 0.82 + r() * 0.36
   const w = Object.entries(wear).filter(([, v]) => v).map(([k]) => k).sort().join('+')
-  const key = [top, pant, skin, hair, female ? 'f' : 'm', heavy ? 'h' : '', skirt ? 's' : '', w, idle].join('|')
-  return {key, top, pants: pant, skin, hair, height, build, female, heavy, grey, skirt, wear, idle, phase, pace}
+  const key = [top, pant, skin, hair, female ? 'f' : 'm', heavy ? 'h' : '', w, idle].join('|')
+  return {key, top, pants: pant, skin, hair, height, build, female, heavy, grey, wear, idle, phase, pace}
 }
 
 /** the street's people in a row, each a person of his own: where two neighbours in the list would come out the same,

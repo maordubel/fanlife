@@ -11,7 +11,7 @@
 import {readFileSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
 import {decadeOf, isYellow, seedOf, streetRow, streetWear} from '@/lib/life/hood/streetWear'
-import {GESTURE_READ, HAND_SHAPES, gestureClip, idleStyle, idleSway, OVERLAYS, overlayPose, TINT_LIFT} from '@/lib/life/rush-render/human/bodyLanguage'
+import {GESTURE_READ, HAND_SHAPES, gestureClip, idleStyle, idleSway, JEANS_LIFT, newOverlay, OVERLAYS, overlayPose, TINT_LIFT} from '@/lib/life/rush-render/human/bodyLanguage'
 import {isYellowHex} from '@/lib/isYellow'
 
 const read = (p: string) => readFileSync(p, 'utf8')
@@ -59,10 +59,14 @@ describe('palettes by decade and town', () => {
     for (const w of row) expect(typeof w.hair).toBe('string')
     for (const w of elders) { const c = hsv(w.hair); expect(c.s, w.hair).toBeLessThan(0.12); expect(c.v).toBeGreaterThan(0.4) }
   })
-  it('skirts on a 1960s street more than on a 2010s one; never on a man', () => {
-    const skirts = (year: number) => streetRow(seeds(600), {year, club: 'panathinaikos'}).filter(w => w.skirt).length
-    expect(skirts(Y60)).toBeGreaterThan(skirts(2016) * 2)
-    for (const w of streetRow(seeds(600), {year: Y60, club: 'panathinaikos'})) if (w.skirt) expect(w.female).toBe(true)
+  it('the stand-in wears a skirt only where the body that replaces it does (nobody changes clothes at the tier swap)', async () => {
+    const {SKIRTED, drawnBody, CAST} = await import('@/lib/life/rush-render/human/kit')
+    expect([...SKIRTED]).toEqual(['girl']) // scripts/life/assets/cast.json: the girl's lace skirt; the women's bodies wear trousers
+    const cast = JSON.parse(read('scripts/life/assets/cast.json')) as {cast: {id: string}[]}
+    for (const c of cast.cast) expect(SKIRTED.includes(c.id as never), c.id).toBe(JSON.stringify(c).includes('skirt'))
+    expect(drawnBody('girl', true)).toBe('boy'); expect(drawnBody('girl', false)).toBe('girl')
+    for (const c of CAST) expect(drawnBody(c, false)).toBe(c)
+    expect(read('lib/life/rush-render/stage.ts')).toContain('skirt: SKIRTED.includes(drawnBody(cast, lite))')
   })
 })
 
@@ -124,11 +128,15 @@ describe('every gesture reads as itself', () => {
     expect(sh.clavL).toBeGreaterThan(0.15); expect(sh.clavR).toBeLessThan(-0.15) // both shoulders up (left +z, right −z: checked on the bind pose)
     expect(overlayPose('shrug', 2.0).clavL).toBeLessThan(0.02) // and down again between shrugs
     const ahead = overlayPose('point', 1, 0, 0), left = overlayPose('point', 1, 0, 1), right = overlayPose('point', 1, 0, -1)
-    expect(ahead.r![2]).toBeGreaterThan(0.5); expect(right.r![0]).toBeLessThan(ahead.r![0] - 0.3) // the arm goes where he points
-    expect(left.r).toBeUndefined(); expect(left.l![0]).toBeGreaterThan(0.6) // to his left, with his left hand
+    expect(ahead.rOn).toBe(true); expect(ahead.r[2]).toBeGreaterThan(0.5); expect(right.r[0]).toBeLessThan(ahead.r[0] - 0.3) // the arm goes where he points
+    expect(left.rOn).toBe(false); expect(left.lOn).toBe(true); expect(left.l[0]).toBeGreaterThan(0.6) // to his left, with his left hand
     const lb = [0.1, 0.2, 0.3, 0.4].map(t => overlayPose('laughBob', t).spineX); expect(Math.max(...lb) - Math.min(...lb)).toBeGreaterThan(0.02)
-    expect(overlayPose('lift', 0).r![1]).toBeGreaterThan(1.7); expect(overlayPose('offer', 0).r![2]).toBeGreaterThan(0.35)
+    expect(overlayPose('lift', 0).r[1]).toBeGreaterThan(1.7); expect(overlayPose('offer', 0).r[2]).toBeGreaterThan(0.35)
     expect(overlayPose('holdR', 0).abs).toBe(true) // hand in hand: the same height for the man and the child
+    // one pose object is filled again and again (no garbage per frame), and nothing of the last gesture is left on it
+    const out = newOverlay(); overlayPose('lift', 0, 0, 0, out); const again = overlayPose('rest', 0, 0, 0, out)
+    expect(again).toBe(out); expect(again.rOn || again.lOn).toBe(false); expect(again.ik).toBe(0)
+    expect(gestureClip('point', () => true)).toBe(gestureClip('point', () => true))
   })
   it('the renderer plays it: human.ts reads the table, lays the overlay and its hands, the laugh loops', () => {
     const h = read('lib/life/rush-render/human/human.ts')
@@ -148,7 +156,8 @@ describe('nobody moves in step', () => {
     const now = styles.map(s => idleSway(s, 12.3))
     expect(now.filter(v => v > 0.004).length).toBeGreaterThan(15); expect(now.filter(v => v < -0.004).length).toBeGreaterThan(15)
     // and some stand the kit's feet-apart scan instead of its weight shift (never the library's knees-bent game stance)
-    expect(new Set(styles.map(s => s.idle)).size).toBe(2); expect(styles.map(s => s.idle)).not.toContain('ual_idle')
+    // his idle clip stays his mien's (motion.ts): the style carries none
+    expect(Object.keys(styles[0]!)).not.toContain('idle')
   })
   it('the same person keeps his rhythm; the old stoop, a child stands straight', () => {
     expect(idleStyle(12.34, 0.5, 'father')).toEqual(idleStyle(12.34, 0.5, 'father'))
@@ -164,5 +173,48 @@ describe('colours read on the skinned body', () => {
     const h = read('lib/life/rush-render/human/human.ts')
     expect(h).toContain('TINT_LIFT.hair'); expect(h).toContain('TINT_LIFT.pants')
     expect(h).not.toMatch(/lerp\(new THREE\.Color\('#ffffff'\), 0\.45\)/)
+  })
+})
+
+describe('review fixes', () => {
+  // sRGB → linear, and the relative luminance of a colour lifted toward white in linear light (as THREE.Color.lerp does)
+  const lin = (c: number) => { const v = c / 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4) }
+  const liftedLum = (hex: string, k: number) => { const n = parseInt(hex.slice(1), 16), ch = [n >> 16 & 255, n >> 8 & 255, n & 255].map(c => lin(c) + (1 - lin(c)) * k); return 0.2126 * ch[0]! + 0.7152 * ch[1]! + 0.0722 * ch[2]! }
+  it('the player\'s undyed jeans keep the linear lift: dark trousers over the blue denim never go near-black', async () => {
+    const {PANTS} = await import('@/lib/life/rush-render/palette')
+    expect(JEANS_LIFT).toBeGreaterThanOrEqual(0.4)
+    for (const p of PANTS) expect(liftedLum(p, JEANS_LIFT), p).toBeGreaterThan(0.4)
+    expect(liftedLum('#2c3446', JEANS_LIFT)).toBeCloseTo(0.469, 2)
+    const h = read('lib/life/rush-render/human/human.ts')
+    expect(h).toContain('c.color.set(o.pants!).lerp(WHITE, JEANS_LIFT)')
+  })
+  it("a film's people wear only colours the club allows, for every club (a stranger in a rival's red was a bug)", async () => {
+    const {bannedColour} = await import('@/lib/life/rush-render/colour')
+    const {loadClub} = await import('@/lib/clubs/resolver')
+    const {clubLife} = await import('@/lib/clubs/life/pack')
+    const {cineDress} = await import('@/lib/life/hood/cine/dress')
+    const {readdirSync} = await import('node:fs')
+    let checked = 0
+    for (const id of readdirSync('club-packs')) {
+      const club = await loadClub(id); if (!club) continue
+      const skin = clubLife(club.data).skin, banned = (hx: string) => bannedColour(hx, skin)
+      const d = cineDress(skin, banned, null)
+      expect(d.people.tops.length, id).toBeGreaterThan(0); expect(d.people.pants.length, id).toBeGreaterThan(0)
+      for (const hx of [...d.people.tops, ...d.people.pants]) expect(banned(hx), `${id} ${hx}`).toBe(false)
+      checked++
+    }
+    expect(checked).toBeGreaterThanOrEqual(10)
+    const c = read('lib/life/rush-render/cine/cine.ts')
+    expect(c).not.toMatch(/TOPS\[\(i \* 3\) % TOPS\.length\]/); expect(c).not.toMatch(/PANTS\[i % PANTS\.length\]/)
+    expect(read('components/clubs/life/hood/Cine.tsx')).toContain('people: dress.people')
+  }, 120_000)
+  it('a named person stands the same way every visit: his style is seeded from what he is, never Math.random, and made once', () => {
+    const h = read('lib/life/rush-render/human/human.ts')
+    expect(h).toContain('function stableSeed(h: Human)'); expect(h).toContain('const style = styleOf(h)')
+    expect(h).not.toMatch(/idleStyle\(S\.seed/)
+    // the player keeps his own carriage
+    expect(h).toMatch(/const own = h\.o\.rank === 0 \? 0 : 1/)
+    // the street's trousers go through the policy too
+    expect(read('lib/life/rush-render/stage.ts')).toContain('pantsOk = allowed(PANTS, skin)')
   })
 })

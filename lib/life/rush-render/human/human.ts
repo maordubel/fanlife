@@ -27,7 +27,7 @@ import {inLens, lensHidden, lensHide} from '../lens'
 import {mendWrap, shirtUv} from '../../hood/shirtMap'
 import {HOLDS, type IdleKind} from '../../hood/streetWear'
 import {skinnedNext} from './skinTier'
-import {GESTURE_READ, gestureClip, idleStyle, idleSway, overlayPose, TINT_LIFT, type IdleStyle} from './bodyLanguage'
+import {GESTURE_READ, gestureClip, idleStyle, idleSway, JEANS_LIFT, newOverlay, overlayPose, TINT_LIFT, type HandAt, type IdleStyle} from './bodyLanguage'
 
 export type HumanOptions = {
   /** the top's colour (already through the colour policy), what multiplies the skin, the hair and the trousers */
@@ -56,7 +56,9 @@ export type HumanOptions = {
 }
 type Act = {a: THREE.AnimationAction; w: number; want: number; once: boolean; manual: boolean; dur: number; on: boolean}
 type Live = {sp: number; ph: number; yaw: number; yr: number; hy: number; hx: number; sx: number; sy: number; sac: number; blink: number; seed: number; fresh: boolean
-  bend: number; ikR: number; ikL: number; gName: string; gT: number; face: Float32Array; kick: number}
+  bend: number; ikR: number; ikL: number; gName: string; gT: number; face: Float32Array; kick: number
+  /** his own way of standing (bodyLanguage.ts idleStyle), made once per body from a stable seed */
+  style?: IdleStyle; styleCast?: string}
 // Seconds per blink, speech accents per second, brow lift, head cant.
 type Cadence = readonly [number, number, number, number]
 const delivery: Record<Mien,Cadence> = {
@@ -115,6 +117,30 @@ const REF_SKIN = new THREE.Color('#e6b48f')
 const DUMMY = new THREE.Object3D()
 /** a little white in the colour's own (sRGB) terms: a lerp in linear light lifts a dark colour far more than it looks */
 const tintLift = (c: THREE.Color, k: number) => c.convertLinearToSRGB().lerp(WHITE, k).convertSRGBToLinear()
+/** a stable number for a person who has no street seed (a named one): what he is made of, never Math.random, so he stands
+ *  the same way on every visit */
+function stableSeed(h: Human): number {
+  if (h.o.seed !== undefined) return h.s.seed
+  const k = [h.cast, h.o.face ?? '', h.o.leadFallback ?? '', h.o.top, h.o.hair ?? '', h.o.skin ?? '', h.o.pants ?? '', h.o.height.toFixed(2)].join('|')
+  let x = 0x811c9dc5; for (let i = 0; i < k.length; i++) { x ^= k.charCodeAt(i); x = Math.imul(x, 0x01000193) }
+  return ((x >>> 0) % 4000) / 100
+}
+/** the gesture layer's scratch: one overlay pose filled for whoever is posed, and the body being asked about its clips */
+const OV = newOverlay()
+let gAsset: CharAsset | null = null
+const hasGestureClip = (c: string) => !!gAsset?.clip(c, ARMS.has(c) ? 'arms' : 'up')
+/** a gesture's hand target in the world: metres on a 1.75 m body (or absolute metres for hand in hand) */
+function gestureAt(h: Human, p: HandAt, abs: boolean, out: THREE.Vector3) {
+  const sc = h.scale
+  if (abs) h.root.localToWorld(out.set(p[0] / sc, p[1] / sc, p[2] / sc))
+  else onBody(h.root, out, h.asset!.height * sc / 1.75, sc, p[0], p[1], p[2])
+}
+/** his idle style, made once per body (a recast makes it again) */
+function styleOf(h: Human): IdleStyle {
+  const S = h.s
+  if (!S.style || S.styleCast !== h.cast) { const seed = stableSeed(h); S.style = idleStyle(seed, h.o.phase ?? seed % 1, h.cast); S.styleCast = h.cast }
+  return S.style
+}
 
 export const humanOf = (fig: THREE.Object3D | null | undefined): Human | null => (fig?.userData as {human?: Human} | undefined)?.human ?? null
 /** is this figure drawn as a skinned person right now (and not the cheap stand-in)? */
@@ -325,7 +351,10 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
       else if (nm.endsWith('_hair') && o.hair) m.material = mat(`${a.id}|hair|${o.hair}`, src, c => { tintLift(c.color.set(o.hair!), TINT_LIFT.hair) })
       else if (nm.endsWith('_brows') && o.hair) m.material = mat(`${a.id}|brow|${o.hair}`, src, c => { tintLift(c.color.set(o.hair!), TINT_LIFT.brows) })
       else if (nm.includes('_clothes') && o.pants) { const dye = o.rank !== 0 // the player keeps his worn jeans (the indigo pass below); everybody else's trousers are dyed (finish.ts)
-        m.material = mat(`${a.id}|${nm}|${o.pants}|${dye ? 'dye' : 'jeans'}`, src, c => { tintLift(c.color.set(o.pants!), TINT_LIFT.pants); if (dye) { c.userData.dye = true; detail(c, x.lite, 'cloth') } }) }
+        m.material = mat(`${a.id}|${nm}|${o.pants}|${dye ? 'dye' : 'jeans'}`, src, c => {
+          // dyed: a little white in sRGB, the colour over the de-blued denim; undyed (the player's jeans): the old linear lift,
+          // which the blue denim needs to stay jeans and not go near-black (JEANS_LIFT)
+          if (dye) { tintLift(c.color.set(o.pants!), TINT_LIFT.pants); c.userData.dye = true; detail(c, x.lite, 'cloth') } else c.color.set(o.pants!).lerp(WHITE, JEANS_LIFT) }) }
       // Never edit shared asset materials. The troupe owns and reuses the clones.
       if (x.streetLight || a.look) {
         const finish = surface(nm)
@@ -608,7 +637,7 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   else if (st.wave) { upName = 'wave'; up = 1 }
   else if (st.carry) { upName = 'carry'; up = 1 }
   else if (st.ticket) { upName = 'talk_2'; up = 0.8 }
-  else if (gest && (gClip = gestureClip(gest, c => !!a.clip(c, ARMS.has(c) ? 'arms' : 'up')))) { upName = gClip[0]; up = gClip[1] }
+  else if (gest && (gAsset = a, gClip = gestureClip(gest, hasGestureClip))) { upName = gClip[0]; up = gClip[1] }
   // a person who talks talks with his hands too, when nothing else has them (the library's talking idle)
   else if (sit && (st.talk || (st.speak ?? 0) > 0.2) && a.clip('ual_sit_talk', 'up')) { upName = 'ual_sit_talk'; up = 0.6 }
   // seated and quiet: hands come to rest on the thighs (the library's seated idle), never hanging stiff beside the chair
@@ -622,9 +651,9 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   const lo = kickClip && !sit ? 0 : 1 - (sit ? 1 : kneel), bodyUp = (1 - full) * (1 - up)
   const pw = hasPair ? moving : 0
   // a hand on the hip, or hands held loosely in front: the captured idles of those (the rest stand his own idle, by his mien)
-  // his own style of standing (bodyLanguage.ts): a weight shift of his own period and phase, a stoop by his age, one of the two plain idles
-  const style: IdleStyle = idleStyle(S.seed, phase0, h.cast)
-  const idleWant = idleK === 'hip' ? 'idle_2' : idleK === 'loose' ? 'idle_3' : M && M.idle !== 'idle' ? M.idle : style.idle
+  // his own style of standing (bodyLanguage.ts): a weight shift of his own period and phase, a stoop by his age
+  const style = styleOf(h)
+  const idleWant = idleK === 'hip' ? 'idle_2' : idleK === 'loose' ? 'idle_3' : M && M.idle !== 'idle' ? M.idle : 'idle'
   const idleName = a.clip(idleWant, 'lo') ? idleWant : 'idle'
   want(h, idleName, 'lo', lo * (1 - moving)); want(h, walkName, 'lo', lo * moving * (1 - run) * (1 - pw)); want(h, runName, 'lo', lo * moving * run * (1 - pw))
   want(h, idleName, 'up', bodyUp * (1 - moving)); want(h, walkName, 'up', bodyUp * moving * (1 - run) * (1 - pw)); want(h, runName, 'up', bodyUp * moving * run * (1 - pw))
@@ -676,7 +705,7 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   turn(h, 'head', headX * 0.6, headY * 0.5, tilt)
   // what the gesture says over its clip (bodyLanguage.ts overlayPose): shoulders up in a shrug, the chest in a laugh, the
   // head to the hand that offers; and, standing, his own weight shift and the stoop of his years
-  const ov = gest ? overlayPose(GESTURE_READ[gest].overlay, S.gT, S.seed, st.gestureYaw ?? 0) : null
+  const ov = gest ? overlayPose(GESTURE_READ[gest].overlay, S.gT, S.seed, st.gestureYaw ?? 0, OV) : null
   // (the player keeps his own carriage, heroMotion: no stoop or sway laid on him)
   const own = h.o.rank === 0 ? 0 : 1
   const sway = idleSway(style, t) * still * (gest || sit ? 0.3 : 1) * own, stoop = sit ? 0 : style.stoop * own
@@ -706,11 +735,10 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   let ikR = 0, ikL = 0
   const self = (x: number, y: number, z: number, out: THREE.Vector3) => h.root.localToWorld(out.set(x / sc, y / sc, z / sc))
   // a gesture's hands (bodyLanguage.ts): the offer, the point, the open palms, the shrug, both up for a lift, hand in hand
-  const gk = a.height * sc / 1.75, gAt = (p: readonly [number, number, number], out: THREE.Vector3) => ov!.abs ? self(p[0], p[1], p[2], out) : onBody(h.root, out, gk, sc, p[0], p[1], p[2])
-  if (R) { h.tR.set(R.x, R.y, R.z); ikR = 1 } else if (ov?.r && ov.ik > 0) { gAt(ov.r, h.tR); ikR = ov.ik }
+  if (R) { h.tR.set(R.x, R.y, R.z); ikR = 1 } else if (ov?.rOn && ov.ik > 0) { gestureAt(h, ov.r, ov.abs, h.tR); ikR = ov.ik }
   if (cy && !R) { self(-cy.barW, cy.barY, cy.barZ, h.tR); ikR = 1 }
   if (cy && !L) { self(cy.barW, cy.barY, cy.barZ, h.tL); ikL = 1 }
-  else if (L) { h.tL.set(L.x, L.y, L.z); ikL = 1 } else if (ov?.l && ov.ik > 0) { gAt(ov.l, h.tL); ikL = ov.ik }
+  else if (L) { h.tL.set(L.x, L.y, L.z); ikL = 1 } else if (ov?.lOn && ov.ik > 0) { gestureAt(h, ov.l, ov.abs, h.tL); ikL = ov.ik }
   // his idle's hands (hood/streetWear.ts): arms folded, hands in the pockets or behind the back, the phone, the paper, the
   // coins, the ball off the kerb; in metres of his own height, right hand at −x, forward +z
   if (idleK && !R && !L && !ikR && !ikL && still > 0.02) {

@@ -75,7 +75,7 @@ import {groundFromHit, standY} from './human/footing'
 import {CAST_BOOK} from '@/lib/life/hood/castBook'
 import {heroBody} from './human/age'
 export {heroBody}
-import {charNow, type CastId} from './human/kit'
+import {charNow, drawnBody, SKIRTED, type CastId} from './human/kit'
 import {dressBoards, type Boards} from './look/boards'
 import {dressEdge} from './look/edge'
 import {dressHorizon, type Horizon} from './look/horizon'
@@ -788,7 +788,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   // a look's numbers reach the whole palette (they run 0 … 5 and 0 … 4; figure.ts now has twelve tops and eight trousers):
   // the same numbers always the same colours, on the instanced crowd, the stand-in and the skinned body alike
   const topOf = (L: Look) => tops[(L.top + 6 * (L.pants % 2)) % tops.length]!
-  const pantsOf = (L: Look) => PANTS[(L.pants + 5 * (L.tone % 2)) % PANTS.length]!
+  const pantsOk = allowed(PANTS, skin), pantsOf = (L: Look) => pantsOk[(L.pants + 5 * (L.tone % 2)) % pantsOk.length]!
   const hairOf = (L: Look) => L.grey ? HAIR[4] : L.hex?.hair ?? HAIR[(L.hair + 6 * (L.top % 2)) % HAIR.length]
   // a known person's own colours, except one the club's page may not show (rival bans apply to every pixel)
   for (const p of level.targets) if (p.look?.hex) p.look.hex = Object.fromEntries(Object.entries(p.look.hex).filter(([, h]) => h && !bannedColour(h, skin)))
@@ -870,7 +870,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     const top = L.kit ? skin.p : w.top
     return troupe!.make(cast, {top, skin: w.skin, hair: w.hair, pants: w.pants, height, child: o.child, scarf: (o.scarf ?? L.scarf) ? scarfOf : null, pack: o.pack, noBlob: o.noBlob, rank: o.rank ?? 2, drop: o.drop,
       wear: female || child ? {glasses: w.wear.glasses, square: w.wear.square, beanie: child ? w.wear.beanie : undefined} : w.wear, seed, idle: o.idle ?? w.idle, phase: w.phase, pace: w.pace, build: w.build},
-      o.rank === 3 ? nobody : () => classicFig({...L, cap: !!w.wear.cap, beard: !!w.wear.beard}, {...o, top, pants: w.pants, skinTone: w.skin, hair: w.hair, skirt: w.skirt && female ? w.pants : undefined}, seed % 1000, female))
+      o.rank === 3 ? nobody : () => classicFig({...L, cap: !!w.wear.cap, beard: !!w.wear.beard}, {...o, top, pants: w.pants, skinTone: w.skin, hair: w.hair, skirt: SKIRTED.includes(drawnBody(cast, lite)) ? w.pants : undefined}, seed % 1000, female))
   }
   const classicFig = (L: Look, o: Parameters<typeof makeFigure>[2], h: number, female: boolean) => {
     return figOf({kit: L.kit, scarf: L.scarf, cap: L.cap && !female, mustache: L.beard, hair: hairOf(L), skinTone: L.hex?.skin ?? SKIN_TONES[L.tone % SKIN_TONES.length], top: L.hex?.top ?? topOf(L), pants: L.hex?.pants ?? pantsOf(L), longSleeves: !L.kit, scale: L.size * 0.94 * kidK,

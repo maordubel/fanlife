@@ -5,8 +5,10 @@
  * rival's colour (the archive keeps our kit, not theirs, so theirs is a change kit with nothing to say).
  */
 import {readKit, type KitLook} from '../kitWear'
+import {PANTS, TOPS} from '@/lib/life/rush-render/palette'
 
-export type CineDress = {colours: {p: string; s: string}; ours: string[]; theirs: string[]; kits: [KitLook, KitLook]}
+/** `people`: the film's own people's tops and trousers, through the same policy (a stranger in a rival's red was a bug) */
+export type CineDress = {colours: {p: string; s: string}; ours: string[]; theirs: string[]; kits: [KitLook, KitLook]; people: {tops: string[]; pants: string[]}}
 const lum = (hex: string) => { const n = parseInt(hex.slice(1), 16); return (0.2126 * ((n >> 16) & 255) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255 }
 
 export function cineDress(skin: {p: string; s: string; pattern?: string}, banned: (hex: string) => boolean, ourKit: KitLook | null): CineDress {
@@ -19,5 +21,6 @@ export function cineDress(skin: {p: string; s: string; pattern?: string}, banned
   const kit = ourKit ?? (bands.length ? {...readKit('', {main: skin.p, second: skin.s}), pattern: pat!, count: bands.length, at: bands} : readKit('', {main: skin.p, second: skin.s}))
   const light = lum(kit.main) > 0.55
   const change: KitLook = {pattern: 'plain', main: light ? '#2a2c31' : '#ecebe6', second: light ? '#ecebe6' : '#2a2c31', sleeve: light ? '#2a2c31' : '#ecebe6', collar: light ? '#ecebe6' : '#2a2c31', count: 0, at: []}
-  return {colours: {p: skin.p, s: skin.s}, ours, theirs, kits: [kit, change]}
+  const people = {tops: ok([...TOPS]), pants: ok([...PANTS])}
+  return {colours: {p: skin.p, s: skin.s}, ours, theirs, kits: [kit, change], people}
 }
