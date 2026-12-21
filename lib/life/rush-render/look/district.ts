@@ -536,7 +536,8 @@ function batch(G: THREE.Group, keep: DistrictCtx['keep'], g: THREE.BufferGeometr
 function midOnly(list: THREE.InstancedMesh[]) { for (const im of list) { delete im.userData.detail; im.userData.mid = true } }
 /** how a cell leaves the lens: never (a tree's coarse shape takes over), with the trim (MID), or as a small thing (SMALL) */
 export type Fate = 'always' | 'mid' | 'small'
-export const fateOf = (o: THREE.Object3D): Fate => o.userData.lod || (typeof o.userData.detail !== 'number' && !o.userData.mid) ? 'always' : o.userData.mid ? 'mid' : 'small'
+// a coarse shape that also leaves with the trim (`lod` and `mid`: the Blender cars, kitDress.ts) is MID's
+export const fateOf = (o: THREE.Object3D): Fate => (o.userData.lod && !o.userData.mid) || (typeof o.userData.detail !== 'number' && !o.userData.mid) ? 'always' : o.userData.mid ? 'mid' : 'small'
 /** one fate for every part of one thing: the farthest-reaching part's (a tree's never, else the trim's, else the small) */
 export function shareFate(parts: THREE.Object3D[]): Fate {
   const fates = parts.map(fateOf), f: Fate = fates.includes('always') ? 'always' : fates.includes('mid') ? 'mid' : 'small'
@@ -587,7 +588,7 @@ export function cityDetail(G: THREE.Group, lite: boolean): (eye: V) => void {
   // LOD: where a tree changes to its coarse shape; MID: past it a facade's trim, a parked car, a window or a dash is a
   // pixel or two inside the haze, and its cell leaves the lens
   const LOD = lite ? 90 : 160, MID = lite ? 400 : 700
-  let list: {o: THREE.Object3D; x: number; z: number; r: number; reach: number; near: boolean; lo?: THREE.Object3D}[] = []
+  let list: {o: THREE.Object3D; x: number; z: number; r: number; reach: number; near: boolean; lo?: THREE.Object3D; cut?: number; far?: boolean}[] = []
   // rebuilt on any arrival or departure (a real piece taking over its boxes can leave the count unchanged)
   let dirty = true; const mark = () => { dirty = true }
   G.addEventListener('childadded', mark); G.addEventListener('childremoved', mark)
@@ -601,12 +602,15 @@ export function cityDetail(G: THREE.Group, lite: boolean): (eye: V) => void {
         if (!im.isInstancedMesh || (typeof r !== 'number' && !lo && !o.userData.mid)) continue
         if (!im.boundingSphere) im.computeBoundingSphere()
         const b = im.boundingSphere!
-        list.push({o, x: b.center.x, z: b.center.z, r: b.radius, reach: lo ? LOD : typeof r === 'number' ? SMALL : MID, near: was.get(o) ?? true, lo})
+        // a coarse shape that leaves with the trim (`lod` + `mid`): it changes over at LOD and is cut past MID
+        list.push({o, x: b.center.x, z: b.center.z, r: b.radius, reach: lo ? LOD : typeof r === 'number' ? SMALL : MID, near: was.get(o) ?? true, lo, cut: lo && o.userData.mid ? MID : undefined, far: true})
       }
     }
     for (const it of list) {
       const d = Math.hypot(eye.x - it.x, eye.z - it.z) - it.r, near = d < it.reach + (it.near ? HOLD : 0)
       if (near !== it.near) { it.near = near; if (near) it.o.layers.enable(0); else it.o.layers.mask = FAR_LAYER; if (it.lo) { if (near) it.lo.layers.mask = FAR_LAYER; else it.lo.layers.enable(0) } }
+      if (it.lo && it.cut !== undefined) { const seen = d < it.cut + (it.far ? HOLD : 0); if (seen !== it.far) it.far = seen
+        if (!near && !it.far) it.lo.layers.mask = FAR_LAYER; else if (!near) it.lo.layers.enable(0) }
     }
   }
 }

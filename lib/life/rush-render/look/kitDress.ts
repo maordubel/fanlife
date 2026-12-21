@@ -28,6 +28,11 @@ function fateOf(replaces: readonly THREE.Object3D[], g: THREE.BufferGeometry, mi
   return f
 }
 
+/** A phone draws the near pieces in their full shape (a parked car 460 triangles within 90 m, then its coarse 200; the
+ *  bus 1,024, a kiosk 40, a shelter 94), and only the atlas is halved: the coarse car at the kerb read as a melted box,
+ *  so the change was not seen (owner, 21.12.2026). The lamps and the moving traffic (stage.ts) keep their coarse shape.
+ *  The phone's route views stay inside its budget (city bench, BENCH_LITE=1 BENCH_BUDGET=1). */
+
 /** the parked cars: one InstancedMesh per kind of car (two or three on a street) in place of a batch per paint, the
  *  glasshouses, the wheels and the hubs. `paint` is each car's colour and `lens` the tail lamps' (the atlas's second
  *  paint), both already through the club's bans. */
@@ -38,16 +43,18 @@ export function kitParked(G: THREE.Group, x: KitCtx, old: boolean, cars: readonl
     const mix = carMix(x.year), by = new Map<CarKind, {p: Put; paint: string}[]>()
     for (const c of cars) { const k = pickKind(mix, c.p.x, c.p.z); const l = by.get(k); if (l) l.push(c); else by.set(k, [c]) }
     const geos = new Map<CarKind, THREE.BufferGeometry>()
-    for (const k of by.keys()) { const g = kit.geometry(`${k}_${lod(x.lite)}`); if (!g) return false; geos.set(k, x.keep(carIntoBox(g, old))) }
+    for (const k of by.keys()) { const g = kit.geometry(`${k}_lod0`); if (!g) return false; geos.set(k, x.keep(carIntoBox(g, old))) }
     const mat = x.keep(kitMaterial(kit.atlas, {trim: lens}))
     // the sun's shadow on a desk, as the drawn cars cast it (batch(..., !lite)): only the two pilot streets have a contact
     // mask, and a car with neither floats in daylight. It is the coarse car's (lod1, 200 triangles) on the shadow camera's
     // own layer: the near car is not drawn a second time into the map. A phone draws no sun shadow from the cars, as before
     const fate = fateOf(replaces, geos.values().next().value!, true)
     for (const [k, list] of by) {
-      const ims = instanceKit(G, geos.get(k)!, mat, list.map(c => c.p), {name: 'district-parked', colours: list.map(c => new THREE.Color(c.paint)), keep: x.keep, fate})
-      const coarse = x.lite ? undefined : kit.geometry(`${k}_lod1`)
-      if (coarse) { const sg = x.keep(carIntoBox(coarse, old)); for (const im of ims) G.add(shadowOf(im, sg, x)) }
+      // down the street the coarse car (lod1, 200 triangles) takes over by cell (cityDetail: past 160 m on a desk, 90 on a
+      // phone) and leaves with the trim past MID, as the drawn cars did
+      const coarse = kit.geometry(`${k}_lod1`), far = coarse ? x.keep(carIntoBox(coarse, old)) : undefined
+      const ims = instanceKit(G, geos.get(k)!, mat, list.map(c => c.p), {name: 'district-parked', colours: list.map(c => new THREE.Color(c.paint)), keep: x.keep, fate, far})
+      if (far && !x.lite) for (const im of ims) G.add(shadowOf(im, far, x))
     }
     gone(replaces)
     return true
@@ -93,7 +100,7 @@ export function kitLamps(poles: THREE.InstancedMesh, x: KitCtx): Promise<boolean
 export function kitKiosks(G: THREE.Group, x: KitCtx, town: string, bodies: readonly Put[], colour: string, replaces: readonly THREE.Object3D[]): Promise<boolean> {
   if (!bodies.length || (town !== 'ath' && town !== 'tlv')) return Promise.resolve(false)
   return loadKit('props', x.lite).then(kit => {
-    const g = kit?.geometry(`kiosk-${town}_${lod(x.lite)}`)
+    const g = kit?.geometry(`kiosk-${town}_lod0`)
     if (!kit || !g || dead(G)) return false
     const W = town === 'ath' ? 1.9 : 2.4, D = town === 'ath' ? 1.6 : 2
     const geo = x.keep(intoBox(g, {x: 0, y: 1.2, z: 0}, {x: W, y: 2.4, z: D}))
@@ -108,7 +115,7 @@ export function kitKiosks(G: THREE.Group, x: KitCtx, town: string, bodies: reado
 export function kitShelters(G: THREE.Group, x: KitCtx, frames: readonly {x: number; z: number; ry: number}[], replaces: readonly THREE.Object3D[]): Promise<boolean> {
   if (!frames.length) return Promise.resolve(false)
   return loadKit('props', x.lite).then(kit => {
-    const g = kit?.geometry(`shelter_${lod(x.lite)}`)
+    const g = kit?.geometry(`shelter_lod0`)
     if (!kit || !g || dead(G)) return false
     instanceKit(G, g, x.keep(kitMaterial(kit.atlas)), frames.map(f => ({x: f.x, y: 0, z: f.z, ry: f.ry})), {name: 'district-bus-shelter', shadow: !x.lite, keep: x.keep, fate: fateOf(replaces, g)})
     gone(replaces)
@@ -119,14 +126,14 @@ export function kitShelters(G: THREE.Group, x: KitCtx, frames: readonly {x: numb
 /** the bus on its line: its decade's body (Athens' trolleybus), cream with the town's stripe, windows lit at night */
 export function kitBus(bus: THREE.Group, x: KitCtx & {town: string; body: string; stripe: string; night: boolean}): Promise<boolean> {
   return loadKit('vehicles', x.lite).then(kit => {
-    const kind = busKind(x.year, x.town), g = kit?.geometry(`${kind}_${lod(x.lite)}`)
+    const kind = busKind(x.year, x.town), g = kit?.geometry(`${kind}_lod0`)
     if (!kit || !g || dead(bus)) return false
     const old = [...bus.children]
     // the windows at night: the sixties bus's tungsten bulbs warm, the later bus's and the trolleybus's tubes a cool white,
     // held low and shaded by the glass's own baked occlusion (kitMaterial) so they read as a lit interior, not a sheet
     const glow = kind === 'bus60' ? '#ffc89a' : '#dfe9e4'
     // one instance in the bus's own frame: culled by its own sphere as it runs the line, and it leaves with the trim (mid)
-    instanceKit(bus, g, x.keep(kitMaterial(kit.atlas, {trim: x.stripe, glow, glowK: x.night ? 0.3 : 0})), [{x: 0, y: 0, z: 0}], {name: 'district-bus', colours: [new THREE.Color(x.body)], shadow: !x.lite, keep: x.keep, fate: {mid: true}})
+    instanceKit(bus, g, x.keep(kitMaterial(kit.atlas, {trim: x.stripe, glow, glowK: x.night ? 0.3 : 0, band: {y0: 0.88, y1: 1.22}})), [{x: 0, y: 0, z: 0}], {name: 'district-bus', colours: [new THREE.Color(x.body)], shadow: !x.lite, keep: x.keep, fate: {mid: true}})
     gone(old)
     return true
   })

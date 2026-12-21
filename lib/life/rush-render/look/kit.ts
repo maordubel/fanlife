@@ -80,12 +80,20 @@ export function loadKit(pack: KitPack, lite: boolean): Promise<Kit | null> {
  * the albedo's alpha says so: `trim`, a bus's stripe), roughness and metalness from the orm, the baked normal; `glow` lights
  * the glass the orm marks as lit from inside (a bus's windows at night).
  */
-export function kitMaterial(atlas: KitAtlas, o: {trim?: string; glow?: THREE.ColorRepresentation; glowK?: number} = {}): THREE.MeshStandardMaterial {
+/** `band`: a livery band in the piece's own metres (y0..y1 above the road) painted in the trim colour over the body's
+ *  paint: the bus's stripe, as wide as the drawn bus's (0.35 m), where the bake's stripe was a hairline */
+export function kitMaterial(atlas: KitAtlas, o: {trim?: string; glow?: THREE.ColorRepresentation; glowK?: number; band?: {y0: number; y1: number}} = {}): THREE.MeshStandardMaterial {
   const m = new THREE.MeshStandardMaterial({map: atlas.map, roughnessMap: atlas.orm, metalnessMap: atlas.orm, normalMap: atlas.normal, roughness: 1, metalness: 1, envMapIntensity: 0.6})
   const trim = {value: new THREE.Color(o.trim ?? '#ffffff')}, glow = {value: new THREE.Color(o.glow ?? '#000000').multiplyScalar(o.glowK ?? 0)}
   m.userData.kitTrim = trim; m.userData.kitGlow = glow
+  const band = o.band ? {value: new THREE.Vector2(o.band.y0, o.band.y1)} : null
   m.onBeforeCompile = sh => {
     sh.uniforms.uKitTrim = trim; sh.uniforms.uKitGlow = glow
+    if (band) {
+      sh.uniforms.uKitBand = band
+      sh.vertexShader = 'varying float vKitY;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vKitY = position.y;')
+      sh.fragmentShader = '#define KIT_BAND\nuniform vec2 uKitBand;\nvarying float vKitY;\n' + sh.fragmentShader
+    }
     sh.fragmentShader = 'uniform vec3 uKitTrim;\nuniform vec3 uKitGlow;\n' + sh.fragmentShader
       .replace('#include <map_fragment>', '#include <map_fragment>\n float kitSecond = 1.0, kitShade = 1.0;\n #ifdef USE_MAP\n kitSecond = 1.0 - sampledDiffuseColor.a;\n kitShade = clamp( sampledDiffuseColor.g / 0.038, 0.15, 1.0 );\n kitShade *= kitShade;\n #endif\n diffuseColor.a = opacity;')
       .replace('#include <color_fragment>', '')
@@ -94,15 +102,20 @@ export function kitMaterial(atlas: KitAtlas, o: {trim?: string; glow?: THREE.Col
  float kitPaint = smoothstep( 0.7, 0.95, kitOrm.r );
  // lit glass is R 0.5 AND glossy: a mip's blend of paint (1) and trim (0) also reads 0.5, but never with glass's roughness
  float kitLit = smoothstep( 0.36, 0.44, kitOrm.r ) * ( 1.0 - smoothstep( 0.56, 0.64, kitOrm.r ) ) * ( 1.0 - smoothstep( 0.12, 0.2, kitOrm.g ) );
+ vec3 kitAlb = diffuseColor.rgb;
  #if defined( USE_COLOR )
  diffuseColor.rgb *= mix( vec3( 1.0 ), vColor.rgb, kitPaint );
  #endif
- diffuseColor.rgb *= mix( vec3( 1.0 ), uKitTrim, kitSecond );`)
+ diffuseColor.rgb *= mix( vec3( 1.0 ), uKitTrim, kitSecond );
+ #ifdef KIT_BAND
+ float kitBand = kitPaint * step( uKitBand.x, vKitY ) * step( vKitY, uKitBand.y );
+ diffuseColor.rgb = mix( diffuseColor.rgb, kitAlb * uKitTrim, kitBand );
+ #endif`)
       // the lit window follows the occlusion baked into its glass (frames, pillars, the seats' backs), squared: a lit
       // interior seen through glass, not a flat sheet of light
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += uKitGlow * kitLit * kitShade;')
   }
-  m.customProgramCacheKey = () => 'life-kit'
+  m.customProgramCacheKey = () => band ? 'life-kit-band' : 'life-kit'
   return m
 }
 
@@ -123,7 +136,7 @@ export type KitFate = {whole?: number; mid?: boolean; detail?: number}
 /** instances a piece over a list of boxes, cut by area as the district's own batches are (look/district.ts batch): a small
  *  thing (`fate.detail`) in 96 m cells, what reads at every distance (`fate.mid`, or no fate) in 192 m cells. The fate is
  *  stamped on each mesh so the district's distance cut (cityDetail) takes it as it took the meshes it replaces */
-export function instanceKit(parent: THREE.Object3D, g: THREE.BufferGeometry, m: THREE.Material, puts: readonly Put[], o: {name: string; colours?: readonly THREE.Color[]; shadow?: boolean; keep?: <T extends {dispose(): void}>(x: T) => T; fate?: KitFate}): THREE.InstancedMesh[] {
+export function instanceKit(parent: THREE.Object3D, g: THREE.BufferGeometry, m: THREE.Material, puts: readonly Put[], o: {name: string; colours?: readonly THREE.Color[]; shadow?: boolean; keep?: <T extends {dispose(): void}>(x: T) => T; fate?: KitFate; far?: THREE.BufferGeometry}): THREE.InstancedMesh[] {
   const made: THREE.InstancedMesh[] = [], cells = new Map<string, number[]>(), f = o.fate ?? {}
   const span = typeof f.detail === 'number' && !f.mid ? 96 : 192
   puts.forEach((p, i) => { const k = Math.floor(p.x / span) + ':' + Math.floor(p.z / span); const c = cells.get(k); if (c) c.push(i); else cells.set(k, [i]) })
@@ -134,6 +147,13 @@ export function instanceKit(parent: THREE.Object3D, g: THREE.BufferGeometry, m: 
     im.computeBoundingSphere(); im.castShadow = !!o.shadow; im.receiveShadow = true; im.frustumCulled = true; im.name = o.name
     if (typeof f.whole === 'number') im.userData.whole = f.whole
     if (f.mid) im.userData.mid = true; else if (typeof f.detail === 'number') im.userData.detail = f.detail
+    if (o.far) {
+      // the same instances in a coarse shape, off the lens (district.ts FAR_LAYER) until cityDetail changes the cell over
+      const lo = new THREE.InstancedMesh(o.far, m, idx.length); o.keep?.(lo as unknown as {dispose(): void})
+      lo.instanceMatrix = im.instanceMatrix; if (im.instanceColor) lo.instanceColor = im.instanceColor
+      lo.computeBoundingSphere(); lo.castShadow = im.castShadow; lo.receiveShadow = true; lo.name = o.name; lo.layers.mask = 1 << 1
+      im.userData.lod = lo; parent.add(lo)
+    }
     parent.add(im); made.push(im)
   }
   return made

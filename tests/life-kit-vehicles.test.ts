@@ -6,7 +6,7 @@ import * as THREE from 'three'
 import sharp from 'sharp'
 import {CAR_KINDS, atlasPx, busKind, carLength, carMix, lampKind, loadKit, lod, setKitLoader, SHADOW_LAYER, trafficCar, type Kit} from '@/lib/life/rush-render/look/kit'
 import {kitBus, kitKiosks, kitLamps, kitParked, kitShelters} from '@/lib/life/rush-render/look/kitDress'
-import {carPaints} from '@/lib/life/rush-render/look/district'
+import {carPaints, cityDetail, fateOf} from '@/lib/life/rush-render/look/district'
 import {isYellow, isYellowHex} from '@/lib/isYellow'
 
 /**
@@ -138,7 +138,7 @@ describe('LIFE · the Blender pieces: colour', () => {
         const cars = paints.map((h, i) => ({p: {x: i * 6, y: 0.62, z: 3, ry: 0, sx: 1.72, sy: 0.62, sz: 4.1}, paint: bannedColour(h, skin) ? '#8a8f99' : h}))
         expect(await kitParked(G, {lite: false, year: old ? 1983 : 2000, keep: <T,>(x: T) => x}, old, cars, [], bannedColour('#922f29', skin) ? '#7b6662' : '#922f29')).toBe(true)
         const c = new THREE.Color(); let n = 0
-        for (const im of G.children.filter(o => o.name === 'district-parked') as THREE.InstancedMesh[]) for (let i = 0; i < im.count; i++) { im.getColorAt(i, c); n++; expect(isYellowHex('#' + c.getHexString()), c.getHexString()).toBe(false) }
+        for (const im of G.children.filter(o => o.name === 'district-parked' && o.layers.isEnabled(0)) as THREE.InstancedMesh[]) for (let i = 0; i < im.count; i++) { im.getColorAt(i, c); n++; expect(isYellowHex('#' + c.getHexString()), c.getHexString()).toBe(false) }
         expect(n).toBe(paints.length)
         const trim = ((G.children[0] as THREE.Mesh).material as THREE.Material).userData.kitTrim.value as THREE.Color
         expect(isYellowHex('#' + trim.getHexString())).toBe(false)
@@ -167,9 +167,12 @@ describe('LIFE · the Blender pieces: when they do not arrive', () => {
     const cars = Array.from({length: 40}, (_, i) => ({p: {x: i * 6, y: 0.62, z: 3, ry: 0, sx: 1.72, sy: 0.62, sz: 4.1}, paint: i % 2 ? '#8a2f26' : '#2f4a6a'}))
     expect(await kitParked(G, ctx, true, cars, drawn)).toBe(true)
     for (const d of drawn) expect(d.parent).toBeNull()
-    const ims = G.children.filter(o => o.name === 'district-parked') as THREE.InstancedMesh[]
+    const ims = G.children.filter(o => o.name === 'district-parked' && o.layers.isEnabled(0)) as THREE.InstancedMesh[]
     const casters = G.children.filter(o => o.name === 'district-parked-shadow') as THREE.InstancedMesh[]
-    expect(ims.length + casters.length).toBe(G.children.length)
+    // each cell's coarse car, off the lens until cityDetail changes it over, sharing the instances and their paint
+    const far = ims.map(m => m.userData.lod as THREE.InstancedMesh)
+    for (const [i, lo] of far.entries()) { expect(lo.parent).toBe(G); expect(lo.layers.mask).toBe(1 << 1); expect(lo.instanceMatrix).toBe(ims[i]!.instanceMatrix); expect(lo.instanceColor).toBe(ims[i]!.instanceColor) }
+    expect(ims.length * 2 + casters.length).toBe(G.children.length)
     expect(ims.every(m => m.isInstancedMesh)).toBe(true)
     expect(ims.reduce((a, m) => a + m.count, 0)).toBe(40)
     expect(new Set(ims.map(m => m.geometry.uuid)).size).toBeLessThanOrEqual(3 * 3)   // kinds x 96 m cells
@@ -213,6 +216,18 @@ describe('LIFE · the Blender pieces: when they do not arrive', () => {
     expect(near.length).toBe(2); expect(near.reduce((a, m) => a + m.count, 0)).toBe(3)
     for (const m of near) { const lo = m.userData.lod as THREE.InstancedMesh; expect(lo.parent).toBe(G); expect(lo.layers.mask).toBe(1 << 1); expect(lo.count).toBe(m.count); expect(lo.geometry).toBe(poles.geometry); expect(lo.material).toBe(poles.material) }
     expect(G.children.length).toBe(4)
+  })
+  it('a car\'s cell: the full car near, the coarse one down the street, nothing past the trim\'s distance (cityDetail)', () => {
+    const G = new THREE.Group(), g = new THREE.BoxGeometry(1, 1, 1), m = new THREE.MeshBasicMaterial()
+    const im = new THREE.InstancedMesh(g, m, 1), lo = new THREE.InstancedMesh(g, m, 1)
+    im.setMatrixAt(0, new THREE.Matrix4()); lo.setMatrixAt(0, new THREE.Matrix4()); lo.layers.mask = 1 << 1
+    im.userData = {mid: true, lod: lo, whole: 3}; G.add(im, lo)
+    const cut = cityDetail(G, true), on = (o: THREE.Object3D) => o.layers.isEnabled(0)
+    cut({x: 10, z: 0}); expect([on(im), on(lo)]).toEqual([true, false])     // a phone: LOD 90 m
+    cut({x: 200, z: 0}); expect([on(im), on(lo)]).toEqual([false, true])
+    cut({x: 1000, z: 0}); expect([on(im), on(lo)]).toEqual([false, false])  // past MID (400 m)
+    cut({x: 10, z: 0}); expect([on(im), on(lo)]).toEqual([true, false])
+    expect(fateOf(im)).toBe('mid')   // one fate with the car's contact shadow (wholeSplit stays empty)
   })
   it('a district taken down before the pack arrives is left alone', async () => {
     const box = new THREE.BoxGeometry(1, 1, 1)
