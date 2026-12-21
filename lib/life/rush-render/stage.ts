@@ -2421,7 +2421,10 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       probe.add(im ? new THREE.InstancedMesh((o as THREE.Mesh).geometry, c, 1) : new THREE.Mesh((o as THREE.Mesh).geometry, c))
     })
     probe.traverse(o => o.layers.disable(0)); probe.updateMatrixWorld(true)
-    void compileSafe(probe, cam, scene).finally(() => { probe.children.forEach(c => (c as THREE.InstancedMesh).dispose?.()); copies.forEach(c => c.dispose()); lay() })
+    // lay first, drop the copies only after two frames: the real material must take the cached program (usedTimes 2)
+    // before the copy releases it, or three destroys it and the swap compiles in the frame after all
+    const frame = (f: () => void) => (typeof requestAnimationFrame === 'function' ? requestAnimationFrame(() => f()) : setTimeout(f, 0))
+    void compileSafe(probe, cam, scene).finally(() => { lay(); frame(() => frame(() => { probe.children.forEach(c => (c as THREE.InstancedMesh).dispose?.()); copies.forEach(c => c.dispose()) })) })
   }
   for (const name of Object.keys(grounds) as SurfaceName[]) if (grounds[name].length) arrivals.track('ground-' + name, (SCN[name] && level.hood ? loadScn(name, lite ? 512 : 1024) : Promise.resolve(null)).then(sc => sc ? {s2: sc, scn: true} : loadSurface(name).then(s2 => ({s2, scn: false}))).then(({s2, scn}) => { if (s2) groundIn(name, s2, scn) }))
   // the kiln models (props.ts) take the place of the drawn pickups and bins when they arrive; the sticker keeps its printed face
