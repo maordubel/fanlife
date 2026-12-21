@@ -21,8 +21,8 @@ blender -b --factory-startup --python scripts/life/blender/vehicles/preview.py -
 | `saloon80`, `hatch80` | parked 1975–1994; `saloon80` also drives (traffic) | ≤ 460 / ≤ 200 |
 | `saloon00`, `hatch00` | parked from 1995; `saloon00` drives | ≤ 460 / ≤ 200 |
 | `van` | one parked car in ten, every era | ≤ 460 / ≤ 200 |
-| `bus60`, `bus90` | the district's bus (Tel Aviv), before / from 1978 | ~1000 / 320 |
-| `trolley` | the district's bus in Athens (the trolleybus with its poles) | ~1070 / 320 |
+| `bus60`, `bus90` | the district's bus (Tel Aviv), before / from 1978 (windows with a cream belt and cant rail) | 1080 / 320 |
+| `trolley` | the district's bus in Athens (the trolleybus with its poles) | 1080 / 320 |
 | `lamp-old`, `lamp-new` | the pavement lamps' poles, before / from 1990 | ~85 / ~40 |
 | `kiosk-ath`, `kiosk-tlv` | the kiosks' bodies and roofs (Athens' periptero, Tel Aviv's kiosk) | 40 / 24 |
 | `shelter` | the bus shelters' frames (the glass back stays the district's transparent pane) | 94 / 47 |

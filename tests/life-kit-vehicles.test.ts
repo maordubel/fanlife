@@ -107,6 +107,8 @@ describe('LIFE · the Blender pieces: where they stand', () => {
   })
   it('the era tables: a decade\'s cars, its bus, Athens\' trolleybus, its lamps', () => {
     expect(carMix(1962).map(m => m[0])).toContain('compact60')
+    expect(carMix(1970).map(m => m[0])).not.toContain('saloon80')   // the boxy saloon is not on a sixties street
+    expect(carMix(1977).map(m => m[0])).toEqual(['compact60', 'saloon80', 'van'])
     expect(carMix(1988).map(m => m[0])).toEqual(['saloon80', 'hatch80', 'van'])
     expect(carMix(2003).map(m => m[0])).toEqual(['saloon00', 'hatch00', 'van'])
     for (const y of [1960, 1990, 2010]) expect(carMix(y).reduce((a, m) => a + m[1], 0)).toBeCloseTo(1, 6)

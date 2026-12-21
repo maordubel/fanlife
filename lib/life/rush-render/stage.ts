@@ -739,7 +739,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     if (heroCar) cars.body.setColorAt(level.cars.length, C(skin.p))
     for (const m of Object.values(cars)) { m.castShadow = !lite; m.frustumCulled = false; scene.add(m) }
     // the Blender car of the era (look/kit.ts) takes the body's place when it arrives: glass and wheels are in it
-    if (cityCar) { const c = cars; void loadKit('vehicles', lite).then(kit => { const g = kit?.geometry(`${trafficCar(level.hood?.year)}_${lod(lite)}`); if (!kit || !g) return
+    if (cityCar) { const c = cars; void loadKit('vehicles', lite).then(kit => { const g = kit?.geometry(`${trafficCar(level.hood?.year)}_${lod(lite)}`); if (!kit || !g || gone) return
       c.body.geometry = keep(intoBox(g, {x: 0, y: 0.62, z: 0}, {x: carLen, y: 0.62, z: 1.72}, Math.PI / 2)); c.body.material = keep(kitMaterial(kit.atlas, {trim: bannedColour('#922f29', skin) ? '#7b6662' : '#922f29'})); c.cab.count = 0; c.wheel.count = 0 }) }
   }
   const carObj = new THREE.Object3D(), partObj = new THREE.Object3D()

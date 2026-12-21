@@ -65,6 +65,24 @@ MATS = {
 MAT_NAMES = list(MATS)
 MI = {n: i for i, n in enumerate(MAT_NAMES)}
 
+def sky_glass(m, p):
+    """glass with the day's reflection baked in (the game has no environment map): blue-grey sky toward the top and on
+    glass that leans back, the dark street toward the foot. In the albedo, so it is lit and darkens with the scene's light"""
+    nt = m.node_tree; geo = nt.nodes.new('ShaderNodeNewGeometry')
+    pos = nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(geo.outputs['Position'], pos.inputs[0])
+    nrm = nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(geo.outputs['Normal'], nrm.inputs[0])
+    h = nt.nodes.new('ShaderNodeMapRange'); h.inputs['From Min'].default_value = 0.7; h.inputs['From Max'].default_value = 2.6
+    nt.links.new(pos.outputs['Z'], h.inputs['Value'])
+    up = nt.nodes.new('ShaderNodeMath'); up.operation = 'MULTIPLY_ADD'; up.inputs[1].default_value = 0.55; up.inputs[2].default_value = 0.0
+    nt.links.new(nrm.outputs['Z'], up.inputs[0])
+    f = nt.nodes.new('ShaderNodeMath'); f.operation = 'ADD'; f.use_clamp = True
+    nt.links.new(h.outputs['Result'], f.inputs[0]); nt.links.new(up.outputs['Value'], f.inputs[1])
+    ramp = nt.nodes.new('ShaderNodeValToRGB'); nt.links.new(f.outputs['Value'], ramp.inputs['Fac'])
+    ramp.color_ramp.elements[0].position = 0.0; ramp.color_ramp.elements[0].color = (0.075, 0.085, 0.095, 1)
+    ramp.color_ramp.elements[1].position = 1.0; ramp.color_ramp.elements[1].color = (0.34, 0.39, 0.44, 1)
+    mid = ramp.color_ramp.elements.new(0.55); mid.color = (0.16, 0.19, 0.22, 1)
+    nt.links.new(ramp.outputs['Color'], p.inputs['Base Color'])
+
 def make_materials():
     out = {}
     for n, (col, rough, metal, r, s) in MATS.items():
@@ -74,6 +92,7 @@ def make_materials():
         p.inputs['Roughness'].default_value = rough
         p.inputs['Metallic'].default_value = metal
         p.inputs['Emission Strength'].default_value = 1.0
+        if n in ('glass', 'glow'): sky_glass(m, p)
         out[n] = m
     return out
 
@@ -150,7 +169,9 @@ def loft(m, spec):
         zs.add(round(z0, 4)); zs.add(round(z1, 4))
     for zc, r in spec['wheels']:
         a = r + 0.07
-        for d in (-a - 0.04, -a * 0.72, 0.0, a * 0.72, a + 0.04): zs.add(round(zc + d, 4))
+        # a bus's arch is big in the frame: nine stations round it, not five, so its edge is a curve, not a staircase
+        ds = (-a - 0.04, -a * 0.92, -a * 0.72, -a * 0.4, 0.0, a * 0.4, a * 0.72, a * 0.92, a + 0.04) if spec.get('bus') else (-a - 0.04, -a * 0.72, 0.0, a * 0.72, a + 0.04)
+        for d in ds: zs.add(round(zc + d, 4))
     for z in spec.get('extra', []): zs.add(round(z, 4))
     for zc, w in spec.get('pillars', []): zs.add(round(zc - w / 2, 4)); zs.add(round(zc + w / 2, 4))
     zs = sorted(z for z in zs if keys[0][0] - 1e-6 <= z <= keys[-1][0] + 1e-6)
@@ -172,6 +193,8 @@ def loft(m, spec):
         sh = max(low + 0.03, yB - 0.06)
         crown = spec.get('crown', 0.035) * (1 if yR - yB > 0.25 else 0.4)
         right = [(ws, b), (wB - 0.01, rock), (wB, low), (wB, sh), (wB - 0.025, yB), (wR, yR)]
+        if spec.get('cant'):   # a bus: a cream panel between the windows' head and the roof edge (the cant rail)
+            right.insert(5, (wB - 0.03 + (wR - wB + 0.03) * 0.15, yR - spec['cant']))
         pts = right + [(0.0, yR + crown)] + [(-x, y) for (x, y) in reversed(right)]
         rings.append((z, [m.v(x, y, z) for (x, y) in pts]))
     def in_ranges(z0, z1, ranges):
@@ -179,16 +202,18 @@ def loft(m, spec):
             if z0 >= a - 1e-4 and z1 <= b + 1e-4: return mat
         return None
     pillar = lambda z0, z1: any(abs((z0 + z1) / 2 - zc) < w / 2 + 1e-4 for zc, w in spec.get('pillars', []))
-    n = 13
+    # the faces of one half-section, sill to crown; the other half mirrors them
+    half = ['rocker', 'low', 'body', 'shoulder', 'glass'] + (['cant'] if spec.get('cant') else []) + ['roof']
+    names = half + list(reversed(half))
     for (z0, r0), (z1, r1) in zip(rings, rings[1:]):
-        for q in range(n - 1):
+        for q, nm in enumerate(names):
             mat = 'paint'
-            if q in (0, n - 2): mat = spec.get('rocker', 'trim')
+            if nm == 'rocker': mat = spec.get('rocker', 'trim')
             side_glass = in_ranges(z0, z1, spec['glass_side'])
             top_glass = in_ranges(z0, z1, spec['glass_top'])
-            if q in (4, 7) and side_glass and not pillar(z0, z1): mat = side_glass
-            if q in (4, 5, 6, 7) and top_glass: mat = top_glass
-            if q == 3 or q == 8:
+            if nm == 'glass' and side_glass and not pillar(z0, z1): mat = side_glass
+            if nm in ('glass', 'roof') and top_glass: mat = top_glass
+            if nm == 'shoulder':
                 if spec.get('stripe') and in_ranges(z0, z1, [(spec['stripe'][0], spec['stripe'][1], 'stripe')]): mat = 'stripe'
             m.face([r0[q], r0[q + 1], r1[q + 1], r1[q]], mat)
     # the ends: the rear ring faces -z, the front +z
@@ -265,14 +290,14 @@ def car_spec(kind):
 def bus_spec(kind):
     L = 11.4; h = L / 2
     if kind == 'bus60':       # rounded ends, split windscreen (the sixties to the late seventies)
-        keys = [K(-h, 1.20, 2.62, 1.12, .95, .38), K(-h + .30, 1.24, 2.86, 1.22, 1.06, .36), K(h - .35, 1.24, 2.88, 1.24, 1.07, .36), K(h, 1.20, 2.66, 1.14, .96, .38)]
+        keys = [K(-h, 1.36, 2.62, 1.12, .95, .38), K(-h + .30, 1.40, 2.86, 1.22, 1.06, .36), K(h - .35, 1.40, 2.88, 1.24, 1.07, .36), K(h, 1.36, 2.66, 1.14, .96, .38)]
         stripe = (-h, h)
     else:                     # 'bus90' and 'trolley': square ends, one big windscreen
-        keys = [K(-h, 1.22, 2.90, 1.22, 1.14, .36), K(-h + .08, 1.24, 2.96, 1.25, 1.18, .34), K(h - .08, 1.24, 2.96, 1.25, 1.18, .34), K(h, 1.22, 2.92, 1.22, 1.14, .36)]
+        keys = [K(-h, 1.43, 2.90, 1.22, 1.14, .36), K(-h + .08, 1.45, 2.96, 1.25, 1.18, .34), K(h - .08, 1.45, 2.96, 1.25, 1.18, .34), K(h, 1.43, 2.92, 1.22, 1.14, .36)]
         stripe = (-h, h)
     return dict(L=L, keys=keys, wheels=[(-3.75, .50), (3.55, .50)], wheelY=.50, track=2.12, tyreW=.30, crown=.04, flank=.42, tuck=.03,
                 glass_side=[(-h + .45, h - .50, 'glow')], glass_top=[], pillars=[(z, .14) for z in np.linspace(-h + 1.3, h - 1.6, 7)],
-                extra=list(np.linspace(-h + .45, h - .5, 9)), rocker='trim', stripe=stripe, bus=True, split=kind == 'bus60', front_mat='paint', rear_mat='paint')
+                extra=list(np.linspace(-h + .45, h - .5, 9)), rocker='trim', stripe=stripe, bus=True, cant=.44 if kind == 'bus60' else .48, split=kind == 'bus60', front_mat='paint', rear_mat='paint')
 
 # ─── the high copies' details (they exist only to be baked) ───
 def end_details(m, spec, front):
@@ -284,7 +309,7 @@ def end_details(m, spec, front):
     old = spec.get('old')
     bumper = spec.get('bumper', 'trim')
     # bumper bar across the bottom of the end
-    m.box(0, b + 0.10, zf, wB * 1.9, 0.12 if old else 0.18, 0.04, bumper)
+    m.box(0, b + 0.10, zf, wB * 1.9, 0.12 if old else 0.18, 0.016 if spec.get('bus') else 0.04, bumper)
     if front:
         if spec.get('bus'):
             yR = k['yR']
@@ -336,6 +361,27 @@ def side_details(m, spec):
         zs = spec['glass_top'][0][0] + 0.12 if spec['glass_top'] else 0
         m.box(sd * (at(zs, 'wB') + 0.06), at(zs, 'yB') + 0.10, zs, 0.10, 0.08, 0.05, 'trim')
 
+def arch_liners(m, spec):
+    """the dark wheel well behind each arch (bake source only): a ray from the low arch's edge that slips past the bevelled
+    body meets the liner, not the rim or the far body, so the arch's edge reads as shadow, not a jagged pale fringe"""
+    for zc, r in spec['wheels']:
+        a = r + 0.07; wB = smooth(spec['keys'], zc, 'wB')
+        for sd in (-1, 1):
+            m.box(sd * (wB - 0.10), spec['wheelY'] + a * 0.5, zc, 0.02, a * 1.6, 2 * a + 0.12, 'trim')
+            m.box(sd * (wB - 0.06), spec['wheelY'] + a + 0.02, zc, 0.10, 0.02, 2 * a + 0.12, 'trim')
+        if spec.get('bus'):
+            # the arch's black rubber surround, a ribbon just proud of the body: what the low arch's sloped band is baked from
+            # (it read as a pale jagged fringe where the cage's rays met the bevelled paint)
+            n = 18; wB = smooth(spec['keys'], zc, 'wB') + 0.006; ra, rb = a - 0.03, a + 0.12
+            for sd in (-1, 1):
+                inner, outer = [], []
+                for i in range(n + 1):
+                    t = math.pi * i / n
+                    inner.append(m.v(sd * wB, spec['wheelY'] + math.sin(t) * ra, zc - math.cos(t) * ra))
+                    outer.append(m.v(sd * wB, spec['wheelY'] + math.sin(t) * rb, zc - math.cos(t) * rb))
+                for i in range(n):
+                    m.face([inner[i], inner[i + 1], outer[i + 1], outer[i]] if sd > 0 else [inner[i + 1], inner[i], outer[i], outer[i + 1]], 'rubber')
+
 def wheel_details(m, spec):
     for zc, r in spec['wheels']:
         for sd in (-1, 1):
@@ -371,7 +417,7 @@ def build_vehicle(name, spec, mats, kind):
     hi = Mesh(); loft(hi, spec); wheels(hi, spec, seg=24)
     if kind == 'trolley': trolley_poles(hi, spec)
     spec['doors'] = car_doors(kind)
-    end_details(hi, spec, True); end_details(hi, spec, False); side_details(hi, spec); wheel_details(hi, spec)
+    end_details(hi, spec, True); end_details(hi, spec, False); side_details(hi, spec); wheel_details(hi, spec); arch_liners(hi, spec)
     ho = hi.obj(name + '_hi', mats)
     bev = ho.modifiers.new('bevel', 'BEVEL'); bev.width = 0.035 if spec.get('bus') else 0.022; bev.segments = 3
     bev.limit_method = 'ANGLE'; bev.angle_limit = math.radians(28); bev.harden_normals = True
@@ -585,6 +631,9 @@ def main():
             if pack == 'vehicles' and not base.startswith(('bus', 'trolley')):
                 # no more triangles than the procedural car it replaces (484 on a desk): the bake carries the detail
                 dec = decimate_copy(lo, 460, base + '_tmp'); bpy.data.objects.remove(lo); lo = dec; lo.name = base + '_lod0'; lo.data.name = base + '_lod0'
+            elif pack == 'vehicles':
+                # a bus with its cant rail is a ring wider: held near a thousand (the drawn bus was one draw of boxes)
+                dec = decimate_copy(lo, 1080, base + '_tmp'); bpy.data.objects.remove(lo); lo = dec; lo.name = base + '_lod0'; lo.data.name = base + '_lod0'
             objs.append(lo)
             stats[base + '_lod0'] = tri_count(lo)
             target = 200 if pack == 'vehicles' and not base.startswith(('bus', 'trolley')) else (320 if pack == 'vehicles' else max(24, tri_count(lo) // 2))

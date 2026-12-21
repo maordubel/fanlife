@@ -18,11 +18,11 @@
   "hatch00_lod1": 199,
   "van_lod0": 459,
   "van_lod1": 200,
-  "bus60_lod0": 1024,
+  "bus60_lod0": 1079,
   "bus60_lod1": 320,
-  "bus90_lod0": 1024,
+  "bus90_lod0": 1080,
   "bus90_lod1": 320,
-  "trolley_lod0": 1070,
+  "trolley_lod0": 1079,
   "trolley_lod1": 320,
   "lamp-old_lod0": 86,
   "lamp-old_lod1": 42,
@@ -38,38 +38,38 @@
  "files": [
   {
    "file": "vehicles.glb",
-   "bytes": 189616,
-   "sha256": "e93306bfcb26a677927bdc77fc575e7d496e929f0027642b219611fc5fe7e065"
+   "bytes": 194140,
+   "sha256": "797af1dc368279b69075e5d755420bd06c04e96ded3f0a16374f3d512619e74b"
   },
   {
    "file": "vehicles-albedo-1024.webp",
-   "bytes": 56114,
-   "sha256": "4454bb4773b8f5aa67f1e7403318c8a99562bf39bcfe57078859707417fab4cf"
+   "bytes": 59158,
+   "sha256": "cf11ff620e8deb63b2aba216cbdbe1fdd9e19548d6eacbb76c820af0154709cf"
   },
   {
    "file": "vehicles-albedo-512.webp",
-   "bytes": 27448,
-   "sha256": "8702dc6ad20c1d9a9d7c36f27203e931dedaf8c7538e900a9d8f2f08e2b9e78f"
+   "bytes": 27756,
+   "sha256": "2e7046f0a08df25406a4915d38d25a93da2fb0850adf9fec0ada1c2950c2164a"
   },
   {
    "file": "vehicles-orm-1024.webp",
-   "bytes": 92922,
-   "sha256": "9a7e0e0fe4726d1ca1ca1dba39e7dad490f0878aaf52574bb36f68097f441444"
+   "bytes": 92394,
+   "sha256": "226e68d39b64cc5712ea0d4b4def82bf0a14abae1fe6a0d5d1d03b2436523d51"
   },
   {
    "file": "vehicles-orm-512.webp",
-   "bytes": 45836,
-   "sha256": "8119b8bdfae68405247cb96c0852c9e72ecdfbfe1fcd2f65870477f9360a1d72"
+   "bytes": 46310,
+   "sha256": "ab2b0e0ad298477855d25114f0e5291945c15d29c782f58a1588b332e7cdb390"
   },
   {
    "file": "vehicles-normal-1024.webp",
-   "bytes": 45998,
-   "sha256": "32796793e47565225309c2f320e492e21c1e00e375998c042524a290af79d1ce"
+   "bytes": 46148,
+   "sha256": "8b078dee89c648aa4c474fc4d00ec492890037d878fbed1001f3b02272b3b285"
   },
   {
    "file": "vehicles-normal-512.webp",
-   "bytes": 19024,
-   "sha256": "c830b3a80c68d91b87ab2956dae47f9449f97d3cc04662ecc016d1bc8fa0b8b9"
+   "bytes": 19064,
+   "sha256": "75943cc1a10c916374ffbb626ea18be894b549f1af4ab99a6971f8d3ef2685a5"
   },
   {
    "file": "props.glb",

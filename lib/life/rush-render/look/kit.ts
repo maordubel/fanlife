@@ -23,7 +23,10 @@ export type KitPack = 'vehicles' | 'props'
  *  the boxy seventies and eighties, the rounded nineties and two-thousands; a van among them) */
 export function carMix(year: number | null | undefined): [CarKind, number][] {
   const y = year ?? 1995
-  if (y < 1975) return [['compact60', 0.62], ['saloon80', 0.28], ['van', 0.10]]
+  // the boxy saloon is a late-seventies shape: before 1975 the street is the sixties' rounded cars (paint varies them),
+  // and it comes in alongside them to 1978
+  if (y < 1975) return [['compact60', 0.88], ['van', 0.12]]
+  if (y < 1978) return [['compact60', 0.45], ['saloon80', 0.45], ['van', 0.10]]
   if (y < 1995) return [['saloon80', 0.52], ['hatch80', 0.38], ['van', 0.10]]
   return [['saloon00', 0.50], ['hatch00', 0.40], ['van', 0.10]]
 }
@@ -95,7 +98,7 @@ export function kitMaterial(atlas: KitAtlas, o: {trim?: string; glow?: THREE.Col
       sh.fragmentShader = '#define KIT_BAND\nuniform vec2 uKitBand;\nvarying float vKitY;\n' + sh.fragmentShader
     }
     sh.fragmentShader = 'uniform vec3 uKitTrim;\nuniform vec3 uKitGlow;\n' + sh.fragmentShader
-      .replace('#include <map_fragment>', '#include <map_fragment>\n float kitSecond = 1.0, kitShade = 1.0;\n #ifdef USE_MAP\n kitSecond = 1.0 - sampledDiffuseColor.a;\n kitShade = clamp( sampledDiffuseColor.g / 0.038, 0.15, 1.0 );\n kitShade *= kitShade;\n #endif\n diffuseColor.a = opacity;')
+      .replace('#include <map_fragment>', '#include <map_fragment>\n float kitSecond = 1.0, kitShade = 1.0;\n #ifdef USE_MAP\n kitSecond = 1.0 - sampledDiffuseColor.a;\n kitShade = clamp( sampledDiffuseColor.g / 0.16, 0.15, 1.0 );\n kitShade *= kitShade;\n #endif\n diffuseColor.a = opacity;')
       .replace('#include <color_fragment>', '')
       .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
  vec4 kitOrm = texture2D( roughnessMap, vRoughnessMapUv );
