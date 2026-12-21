@@ -5,6 +5,8 @@ import {LIFE_ANCHORS, LIFE_TIMELINE} from '@/lib/clubs/life/packs'
 import {chapterFits, nightFor, storyNights, CHOSEN_YEARS} from '@/lib/life/hood/story/night'
 import {missionById} from '@/lib/life/hood/story'
 import {STORY_WORDS} from '@/lib/life/hood/story/words'
+import momentsFile from '@/content/manual/moments.json'
+import {TRACK_RECORDS} from '@/lib/clubs/life/tracks'
 
 /** rule life-hta-anchors-approved: the owner approved Hapoel Tel Aviv's four archive nights on 21.12.2026; a chapter the pack
  *  dates on one of them plays it only through the Fitter's archive night, READY, and its words carry no number. */
@@ -29,7 +31,11 @@ describe('Hapoel Tel Aviv: the owner-approved nights', () => {
     const chosen = timeline.chapterNights ?? {}
     const born = timeline.birthYear
     const wired = Object.entries(chosen).filter(([m]) => !EARLIER[m])
-    expect(wired.length).toBeGreaterThanOrEqual(3)
+    expect(wired.length).toBeGreaterThanOrEqual(2)
+    // a night the club's track already plays (a station) is never a chapter's too: two scenes do not share one night
+    const trackDays = new Set(Object.entries(TRACK_RECORDS).filter(([k]) => k.startsWith('hta-')).map(([, r]) => r.night?.on).filter(Boolean))
+    expect(trackDays.has('1990-05-12')).toBe(true)
+    for (const [mission, day] of Object.entries(chosen)) expect(trackDays.has(day), `${mission} ${day} is a track station's night`).toBe(false)
     const missions = Object.keys(chosen).map(id => missionById(id)!)
     const fits = chapterFits(view, born, missions, chosen)
     const nights = storyNights(view, born, undefined, chosen)
@@ -60,5 +66,18 @@ describe('Hapoel Tel Aviv: the owner-approved nights', () => {
       expect(lines.length, mission).toBeGreaterThan(0)
       for (const [k, v] of lines) expect(/\d/.test(v), k).toBe(false)
     }
+  })
+
+  it('Milan, 14.3.2002: venue and scorer settled by rule archive-owner-witness at the top confidence, and not wired to a home chapter', () => {
+    type Moment = {slug: string; happenedOn: string | null; confidence: number; venueHe?: string; scorersHe?: string[]; approval?: {rule: string; facts: string[]; confidence: number}}
+    const milan = (momentsFile.records as Moment[]).find(r => r.happenedOn === '2002-03-14')!
+    expect(milan.venueHe).toBe('ניקוסיה, קפריסין')
+    expect(milan.scorersHe).toEqual(['סרגיי קלשנקו'])
+    expect(milan.confidence).toBe(3)
+    expect(milan.approval).toEqual({rule: 'archive-owner-witness', facts: ['venueHe', 'scorersHe', 'score 1-0'], confidence: 3})
+    // a stamp names a rule, never a person (rule archive-single-source)
+    expect(JSON.stringify(milan.approval)).not.toMatch(/eyewitness|מאור|הראל|צוות|ידע אישי/i)
+    // a night abroad is not played by a chapter that runs through the home town to the home ground
+    expect(Object.values(timeline.chapterNights ?? {})).not.toContain('2002-03-14')
   })
 })
