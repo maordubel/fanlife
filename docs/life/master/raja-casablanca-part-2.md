@@ -1,5 +1,77 @@
 # LIFE — THE MASTER SCRIPT · Raja Casablanca · part 2
 
+#### `shirt-a5` · age 7–8 (2014)
+
+*At Home · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `a5:dressed`
+  > *You're in the shirt. The sleeves come down to your elbows. That's fine, you'll grow.*
+
+- **Branch 2** — when: none of (has `own:shirt85`)
+  > *On the chair: Dad's red shirt, three sizes too big for you, and next to it an ordinary shirt of yours.*
+  > *You never bought the shirt from the summer. You know exactly how much you were short.*
+  - **Put yours on and go down.** `plain` → the life remembers `wk:a5:dressed` · the life remembers `wk:a5:plain` · the life remembers `wk:knows:match`
+    > *No crest over the heart. Just you.*
+  - **Put Dad's on.** `fathers` → the life remembers `wk:a5:dressed` · the life remembers `wk:a5:fathers` · the life remembers `wk:knows:match` · Dad: fondness +1 · reputation +1
+    > *The shoulders hang down to your elbows. You rolled it up twice and went out.*
+
+- **Branch 3** — when: always
+  > *The shirt. Red, white V, crest over the heart. You bought it in the summer and still haven't worn it to a game.*
+  - **Put it on.** `wear` → the life remembers `wk:a5:dressed` · the life remembers `wk:knows:match`
+    > *The label itches at your neck. Doesn't matter.*
+  - **Put it on fast. Inside out. Don't notice.** `inside-out` → the life remembers `wk:a5:dressed` · the life remembers `wk:a5:inside-out` · the life remembers `wk:knows:match`
+    > *The seams are on the outside. You'll find out at the gate.*
+
+#### `tin-a4` · age 7–8 (2014)
+
+*At Home · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `own:shirt85`
+  > *The tin's empty. The shirt's on the chair.*
+
+- **Branch 2** — when: has `a4:tin`
+  > *The tin's empty. It's all in your pocket now, and every step jingles.*
+
+- **Branch 3** — when: always
+  > *The tin. Shake it out onto the blanket — 1 coin in coins. Thirty is still a long way off.*
+  - **Empty the lot into your pocket.** `take` → the life remembers `wk:a4:tin` · then `tin-a4-out`
+  - **Leave it. Not yet.** `leave`
+
+#### `a7-armrest` · age 8–9 (2015)
+
+*At Home · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: `life:a6:after` is `stayed`
+  > *You sit on the armrest, like on the night of the rain. He moves his elbow without looking, to make room for you.*
+  - On opening: Dad: fondness +1
+  - Then: `kobi-a7`
+
+- **Branch 2** — when: `life:a6:after` is `away`
+  > *You sit on the armrest. He raises an eyebrow — not used to you coming to sit by him.*
+  - Then: `kobi-a7`
+
+- **Branch 3** — when: always
+  > *You sit on the armrest of the armchair, by his elbow.*
+  - Then: `kobi-a7`
+
+#### `a7-gap` · age 8–9 (2015)
+
+*At Home · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *The fence, the third post, and under it a gap of dried mud — exactly as wide as an eight-year-old. Nobody looks at a kid looking at a fence.*
+  > *You don't go through. You just lie on your belly a moment and look under: steps, iron, and the quiet of a week before.*
+  > *Now you know where. And at home you still haven't asked.*
+  - On opening: the life remembers `wk:life:a7:scouted`
+
 #### `act-fan-shirt-after` · age 8–13 (2015)
 
 *At The corner · source THE WORKER `dialogueMissions` · plays on every club · one a day per person and place; each branch once, the first that holds*

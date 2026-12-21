@@ -21,6 +21,9 @@ import {TRACK_MISSIONS} from './tracks'
 import {SCRIPT_MISSIONS, actAfterSay} from './script'
 import {pace, type KeepStep} from './pace'
 import {wayAct} from './way-acts'
+import {challengeFor} from './challenge/table'
+import {hallVisit} from '../places/hallStory'
+import {LINE_HOLDS} from './pace-lines'
 
 export type LoveShape = 'inherited' | 'chosen' | 'carried' | 'handed-on'
 
@@ -59,7 +62,23 @@ export const LIFE_MISSIONS: readonly Mission[] = [...LIFE_STAGES.flatMap(s => [.
 /** the steps the pace pass keeps: a line that opens a game, and the step the way's game opens after (read on the way as it stands) */
 export const paceKeep = (m: Mission, a: Mission['approaches'][number]): KeepStep => { const at = wayAct(m, a.id)?.at
   return i => { const st = a.steps[i]; return i === at || (st?.do === 'talk' && actAfterSay(st.say) !== null) } }
-pace(LIFE_MISSIONS, paceKeep)
+/**
+ * What the deep cut must not take (pace.ts → pace's `hold`; review of #877, 21.12.2026):
+ *  · the challenge's place: a PLAY (not a pace), SNEAK, SPEND or BARGAIN opens only near its place (challenge/run.ts), so the
+ *    way's first step at that place stays;
+ *  · a hall visit: in the hall and founding chapters `reach school` is the hall door (job.ts → hallVisit);
+ *  · a walk a line of the way speaks of (pace-lines.ts, generated from the words by pace.ts → lineHolds).
+ */
+export const paceHold = (m: Mission, a: Mission['approaches'][number]): KeepStep => {
+  const c = challengeFor(m, a.id)
+  const place = !c ? null : c.kind === 'sneak' || c.kind === 'spend' || c.kind === 'bargain' ? c.at : c.kind === 'play' && c.skill !== 'pace' ? c.at : null
+  const atPlace = place ? a.steps.findIndex(s => s.do !== 'talk' && s.at === place) : -1
+  const hall = !!hallVisit(m.id), said = LINE_HOLDS[`${m.id}/${a.id}`] ?? []
+  return i => { const st = a.steps[i]
+    if (i === atPlace || said.includes(i)) return true
+    return st?.do === 'reach' && hall && st.at === 'school' }
+}
+pace(LIFE_MISSIONS, paceKeep, paceHold)
 
 export const stageById = (id: StageId): LifeStage => LIFE_STAGES.find(s => s.id === id)!
 /** the stage a given age is lived in (past forty-eight: the last one) */

@@ -1,5 +1,43 @@
 # LIFE — THE MASTER SCRIPT · AEK Athens · part 2
 
+#### The morning after · a European night · age 47 · morning
+
+> **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
+> *The morning after. The back page is pegged up on the kiosk: “Rijeka 1-2 AEK Athens”.*
+> **Pantelis:** What a night. Nobody on this street slept.
+
+- **Buy the paper and keep the back page** (needs 1 coins)
+  - You fold it so the score is on the outside.
+  - if he cannot: **Read it over somebody’s shoulder** — You read it twice over a stranger’s shoulder. He lets you. (You read the paper over a stranger’s shoulder.)
+  - what stays: “The back page is yours: “Rijeka 1-2 AEK Athens”.” · -1 coins · keeps “The back page: “Rijeka 1-2 AEK Athens”” in the Box
+
+- **Sing last night’s song down the street**
+  - The street joins in by the second line.
+  - what stays: “You sang it down the street. The street sang back.” · reputation +1
+
+- **Tell them where you were**
+  - You tell it from home: the street knew before you did.
+  - what stays: “You told it as it was.” · Pantelis +1 (bond)
+
+#### Where were you that night? · age 57 · memory
+
+> **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
+> *Years later, somebody brings it up, the way people do: 14 September 2017, “Rijeka 1-2 AEK Athens”.*
+> **Manolis:** Where were you that night?
+
+- **Tell it as it was**
+  - **Ilias:** Inside. I was inside. I can still tell you where I stood.
+  - what stays: “You told it as it was.” · reputation +1
+
+- **Name everyone who was with you** — mini-game: `who-was-there`
+  - Nobody, you came alone. Then everybody around you.
+  - after the game: clean “Every name, in order. Nobody left out.” · scrappy “You missed one. You remember him on the way home.” · missed “The names blur. The night doesn’t.”
+  - what stays: “You named everybody who was with you that night.” · nothing material
+
+- **“Around.” Leave it at that**
+  - Some nights you keep for yourself.
+  - what stays: “You kept that night to yourself.” · nothing material
+
 ### 22 August 2018 · europe · Fehervar 1-2 AEK Athens
 
 - **Source:** Fehervar 1-2 AEK Athens — AEKdata (AEKdata, https://aekdata.gr/agonas/2786-vidi-aek-1-2)

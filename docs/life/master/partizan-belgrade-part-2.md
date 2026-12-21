@@ -1,5 +1,24 @@
 # LIFE — THE MASTER SCRIPT · Partizan Belgrade · part 2
 
+#### The morning after · a European night · age 50 · morning
+
+> **HOOK (paper):** *One night, a whole back page. Somewhere in it, a line that is yours.*
+> *The morning after. The back page is pegged up on the kiosk: “HJK 1-2 Partizan”.*
+> **Dragan:** Cléo! Did you see Cléo? I’ll be saying that name till I die.
+
+- **Buy the paper and keep the back page** (needs 1 coins)
+  - You fold it so the score is on the outside.
+  - if he cannot: **Read it over somebody’s shoulder** — You read it twice over a stranger’s shoulder. He lets you. (You read the paper over a stranger’s shoulder.)
+  - what stays: “The back page is yours: “HJK 1-2 Partizan”.” · -1 coins · keeps “The back page: “HJK 1-2 Partizan”” in the Box
+
+- **Sing “Cléo” down the street**
+  - The street joins in by the second line.
+  - what stays: “You sang Cléo down the street. The street sang back.” · reputation +1
+
+- **Tell them where you were**
+  - You tell it from home: the street knew before you did.
+  - what stays: “You told it as it was.” · Dragan +1 (bond)
+
 #### Where were you that night? · age 60 · memory
 
 > **HOOK (die-hard):** *Everybody remembers that night. Far fewer remember where they stood.*

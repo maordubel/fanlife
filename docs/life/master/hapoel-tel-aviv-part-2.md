@@ -1,5 +1,81 @@
 # LIFE — THE MASTER SCRIPT · Hapoel Tel Aviv · part 2
 
+### Age 40 (2018) · His step, her door `m20-barrys-step`
+
+*Small job · Adult · given by Batya at The ground · matchday · 16:50 (afternoon)*
+
+**Open when:** the life remembers `script:F12:done`.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); the build toward kick-off. A small job of the street.
+- **Who wants what:** Batya gives it: “Twenty years on that step, and today it’s taken. Find us a spot.”
+- **What changes:** the life remembers `script:F24:batya`
+- **Playable action:** He plays “Sightlines”: Let every small one see. Before it: talk to Batya.
+- **Establishing shot:** Wide on The ground (Bloomfield Stadium on Sheerit Israel), afternoon, 16:50, 2018. Slate: Bloomfield Stadium on Sheerit Israel · afternoon · 16:50 · 2018.
+- **Blocking:** Batya at The ground; he comes in from the street side and moves by his own steps; nobody walks him there.
+- **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 16:50, the street walking toward the ground. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Years on, outside her kitchen door. What do you bring?”). During “Sightlines” the camera does not move: precision input.
+- **Important prop:** sandwich
+- **Lighting:** afternoon (16:50): the sun 22° up in the north-west; nothing lit yet: daylight only; exposure 1.12.
+- **Sound:** the street’s air (amb-street-day, 22%); the crowd bed full at the gate (30%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
+- **Outcome reaction:** The old food tub → no line: the aftermath card says it · The shirt photo → no line: the aftermath card says it · Hum the old song → no line: the aftermath card says it
+- **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
+- **Contract (§4):** hook “Twenty years on that step, and today it’s taken. Find us a spot.” · need: Batya asks it · collision “Years on, outside her kitchen door. What do you bring?” · approaches: 1 step in the first way · play: Sightlines: Let every small one see · complication: The old food tub / The shirt photo / Hum the old song · payoff the aftermath card · aftermath: the life remembers `script:F24:batya`
+
+**The offer**
+
+> **Batya:** “Twenty years on that step, and today it’s taken. Find us a spot.”
+
+- If he comes back while it is open — Batya: “The terrace. Near post.”
+- When it is done — Batya: “We can still see the post.”
+
+**How he does it (3 ways; the ones with no condition are always open)**
+
+1. **Look for a spot beside him** `step`
+   1. Talk to Batya (Home): Batya: “Slide along. Not the front. Beside me.”
+      - **Mini-game on this line:** “Sightlines” (`four-sightlines`) — Let every small one see. How: Drag people between the steps until every small one can see.
+   - **What this way changes:** the life remembers `script:F23:step` = looked
+
+2. **Go down to the front alone** `front`
+   1. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
+      - **Mini-game opens here:** “The table” (`three-yeses`) — A yes for every job. How: Drag a job to a person. They say yes only if their evening fits. Scene: A table with three jobs and three volunteers.
+   - **What this way changes:** the life remembers `script:F23:step` = front
+
+3. **Take the old tub to her door** `tub`
+   1. Fetch sandwich at Home — objective: “Pick up something to eat”
+      - **Mini-game opens here:** “The table” (`three-yeses`) — A yes for every job. How: Drag a job to a person. They say yes only if their evening fits. Scene: A table with three jobs and three volunteers.
+   - **What this way changes:** the life remembers `script:F24:door` = tub
+
+**The turn (told as it happens, after his first step)**
+
+> “Years on, outside her kitchen door. What do you bring?”
+
+- **The old food tub** `the-tub` → the life remembers `script:F24:icebreaker` = tub · Batya +1 (bond)
+- **The shirt photo** `the-photo` → the life remembers `script:F24:icebreaker` = photo
+- **Hum the old song** `the-song` → the life remembers `script:F24:icebreaker` = song · leans toward the music life — opens: “Soundcheck” (bio-music), “Two minutes to the encore” (home-encore), “The back row sings late” (crowd-sings-late), “Only a sketch” (r-create-s1)
+
+**The last word (on the last step)**
+
+> “The door opens a crack. “You better have a good story.””
+
+- **Tell her the truth** `truth` → the life remembers `script:F24:told` = truth · Batya +2 (bond)
+- **Make an excuse** `excuse` → the life remembers `script:F24:told` = excuse
+
+**The one last step every way ends on:** Talk to Batya (Home): Batya: “Same step next week.”
+
+**Aftermath**
+
+> A step kept beside a friend. A door that opened, or stayed half shut.
+
+- **What is true afterwards, whatever he chose:** the life remembers `script:F24:batya`
+
+**Every other line of this scene (variants the life chooses by what it remembers)**
+
+- `story.mem.card.m20-barrys-step.clean`: “Beside him, the near post in view.”
+- `story.mem.card.m20-barrys-step.part`: “A head or two in the way, all game.”
+- `story.s.m20-barrys-step.tub`: “She’ll want the tub back. And the truth.”
+
 ### Age 40–48 (2018) · Something I made `yonatan-recording`
 
 *Conversation · with Yonatan (the friend from the other side) · The supporters’ café · played once; a person offers at most one a week*
@@ -470,6 +546,7 @@
 2. **Walk it off first** `a-short-walk`
    1. Go to The pitch (on HaRav Kook) — objective: “To the pitch”
       - **Mini-game opens here:** “The call” (`phone-call`) — Ring before the coat goes on. How: Put a finger in the hole and turn it round to the stop. Scene: A wall phone with a dial beside a calendar.
+   2. Go to The corner (on Geula) — objective: “To the corner”
    - **What this way changes:** nothing material
 
 **The turn (told as it happens, after his first step)**
@@ -635,7 +712,7 @@
 - **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A chapter of the spine.
 - **Who wants what:** Ofir gives it: “The club’s in trouble. Proper trouble. We’re holding buckets at the gate on matchday. Ev…”
 - **What changes:** the life remembers `story:held-the-bucket` · keeps “A sticker off the bucket” in the Box
-- **Playable action:** He plays “The window”: Coins in a row against the card. Before it: fetch tin at Kiosk corner.
+- **Playable action:** He plays “The window”: Coins in a row against the card. Before it: fetch tin at Kiosk corner → reach The ground.
 - **Establishing shot:** Wide on Kiosk corner (SoGood on Luria), morning, 10:20, 2020. Slate: SoGood on Luria · morning · 10:20 · 2020.
 - **Blocking:** Ofir at Kiosk corner; he comes in from the street side and moves by his own steps; nobody walks him there.
 - **Camera plan:** Wide: Kiosk corner (SoGood on Luria) at 10:20. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Someone in the queue asks, fairly, where the money actually goes.”). During “The window” the camera does not move: precision input.
@@ -645,7 +722,7 @@
 - **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** Count it in front of everyone → no line: the aftermath card says it · Say you trust the people running it → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at Kiosk corner; the next person with something for him is marked.
-- **Contract (§4):** hook “The club’s in trouble. Proper trouble. We’re holding buckets at the gate on matchday. Ev…” · need: Ofir asks it · collision “Someone in the queue asks, fairly, where the money actually goes.” · approaches: 1 step in the first way · play: The window: Coins in a row against the card · complication: Count it in front of everyone / Say you trust the people running it · payoff the aftermath card · aftermath: the life remembers `story:held-the-bucket` · keeps “A sticker off the bucket” in the Box
+- **Contract (§4):** hook “The club’s in trouble. Proper trouble. We’re holding buckets at the gate on matchday. Ev…” · need: Ofir asks it · collision “Someone in the queue asks, fairly, where the money actually goes.” · approaches: 2 steps in the first way · play: The window: Coins in a row against the card · complication: Count it in front of everyone / Say you trust the people running it · payoff the aftermath card · aftermath: the life remembers `story:held-the-bucket` · keeps “A sticker off the bucket” in the Box
 
 **The offer**
 
@@ -659,6 +736,7 @@
 1. **Hold a bucket at the gate** `the-bucket`
    1. Fetch 2 × tin at Kiosk corner — objective: “Pick up the collection tin”
       - **Mini-game opens here:** “The window” (`coin-count`) — Coins in a row against the card. How: Drag each coin down onto the sill. A washer is not money. Scene: Coins on a window sill under a price card.
+   2. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
    - **What this way changes:** reputation +2
 
 2. **Speak at the meeting** `the-meeting`
@@ -1446,7 +1524,8 @@
 2. **Down by the fence** `the-fence`
    1. Go to The pitch (on HaRav Kook) — objective: “To the pitch”
       - **Mini-game opens here:** “The encore” (`encore-beat`) — Press on the line. How: Press when the note reaches the line, let go when it ends. Scene: A small stage, a band on its last song, the count in the drummer’s hand..
-   2. Talk to Ofir (The corner): Ofir: “I’m not missing this.” He’s still in his work boots, running to catch you.”
+   2. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
+   3. Talk to Ofir (The corner): Ofir: “I’m not missing this.” He’s still in his work boots, running to catch you.”
    - **What this way changes:** The little one +1 (bond)
 
 3. **Ring them when you lose them** `ring-them`
@@ -1808,6 +1887,7 @@
 2. **Walk past it** `walk-by`
    1. Go to The corner (on Geula) — objective: “To the corner”
       - **Mini-game opens here:** “The route” (`four-journeys`) — Reach every stop in time. How: Draw the way through every stop before the clock runs out. A bus across your line cuts it. Scene: A map with stops and a clock.
+   2. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
    - **What this way changes:** nothing material
 
 **The turn (told as it happens, after his first step)**
@@ -1869,6 +1949,7 @@
 2. **Come in by the old gate** `the-gate`
    1. Go to The corner (on Geula) — objective: “To the corner”
       - **Mini-game opens here:** “The platform” (`platform-run`) — Get to the door before it shuts. How: Drag a line through the crowd to the bus door. Missed it? Swipe up onto the other bus, or wait for a cab. Scene: A crowded bus bay at night. Our bus is pulling out; another wears the rival crest..
+   2. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
    - **What this way changes:** nothing material
 
 **The turn (told as it happens, after his first step)**
@@ -3498,7 +3579,9 @@
    - **What this way changes:** The little one +2 (bond)
 
 2. **Walk them past every place first** `walk-it-with-them`
-   1. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
+   1. Go to The pitch (on HaRav Kook) — objective: “To the pitch”
+   2. Go to School (Tel Nordau School on Shalom Aleichem) — objective: “To the school gate”
+   3. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
    - **Challenge:** PLAY with his pace at The ground beside The little one, pointing at The pitch, School. No clock; a weaker ending is a partial, never a mark against him.
    - Played clean: “You stop where they stop. They tell you the street you grew up in.”
    - Played in part: “You walked it fast. They said it was fine. It was not the same.”
@@ -3543,7 +3626,7 @@
 - **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A small job of the street.
 - **Who wants what:** Dad gives it: “Last bus is gone. Slow down. I’m not chasing the ball any more.”
 - **What changes:** keeps “The walk home at his pace” in the Box
-- **Playable action:** He plays “His pace”: Step when his foot lands. Before it: talk to Dad.
+- **Playable action:** He plays “His pace”: Step when his foot lands. Before it: reach The ground → talk to Dad.
 - **Establishing shot:** Wide on The ground (Bloomfield Stadium on Sheerit Israel), the gold hour, 17:30, 2026. Slate: Bloomfield Stadium on Sheerit Israel · the gold hour · 17:30 · 2026.
 - **Blocking:** Dad at The ground; he comes in from the street side and moves by his own steps; nobody walks him there.
 - **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 17:30. Medium: Dad and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“At the crossing he stops for breath.”). During “His pace” the camera does not move: precision input.
@@ -3553,7 +3636,7 @@
 - **Choice timing:** The offer at Dad (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Sit on the bench a while → no line: the aftermath card says it · Ask him about the old days → no line: the aftermath card says it · Call for a ride → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
-- **Contract (§4):** hook “Last bus is gone. Slow down. I’m not chasing the ball any more.” · need: Dad asks it · collision “At the crossing he stops for breath.” · approaches: 1 step in the first way · play: His pace: Step when his foot lands · complication: Sit on the bench a while / Ask him about the old days / Call for a ride · payoff the aftermath card · aftermath: keeps “The walk home at his pace” in the Box
+- **Contract (§4):** hook “Last bus is gone. Slow down. I’m not chasing the ball any more.” · need: Dad asks it · collision “At the crossing he stops for breath.” · approaches: 2 steps in the first way · play: His pace: Step when his foot lands · complication: Sit on the bench a while / Ask him about the old days / Call for a ride · payoff the aftermath card · aftermath: keeps “The walk home at his pace” in the Box
 
 **The offer**
 
@@ -3565,7 +3648,8 @@
 **How he does it (3 ways; the ones with no condition are always open)**
 
 1. **Walk beside him** `walk`
-   1. Talk to Dad (Home): Dad: “Not ahead. Not behind. Here.”
+   1. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
+   2. Talk to Dad (Home): Dad: “Not ahead. Not behind. Here.”
       - **Mini-game on this line:** “His pace” (`dads-pace`) — Step when his foot lands. How: Tap when his foot lands. Not before, not after. Then swipe up for the phone and call.
    - **What this way changes:** the life remembers `script:F27:home` = walked
 
@@ -4241,7 +4325,8 @@
    - **What this way changes:** the life remembers `script:F30:plan` = invite · Ofir +2 (bond)
 
 2. **A whole evening at home** `home`
-   1. Talk to Ofir (The corner): Ofir: “An evening in. Count what’s in the jar first.”
+   1. Go to Home (on Shalom Aleichem) — objective: “Back to the front door”
+   2. Talk to Ofir (The corner): Ofir: “An evening in. Count what’s in the jar first.”
       - **Mini-game on this line:** “The window” (`coin-count`) — Coins in a row against the card. How: Drag each coin down onto the sill. A washer is not money.
    - **What this way changes:** the life remembers `script:F30:plan` = home · +2 coins
 
@@ -4398,6 +4483,7 @@
 2. **Walk beside, let them choose** `beside`
    1. Talk to Ofir (The corner): Ofir: “I’ll pick the song. You keep the time.”
       - **Mini-game on this line:** “The terrace” (`terrace-echo`) — Listen. How: Watch the banner pulse, then tap the same rhythm back in the gap.
+   2. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
    - **What this way changes:** the life remembers `script:F31:start` = beside · Ofir +2 (bond)
 
 3. **Change the plan, for a real reason** `change`

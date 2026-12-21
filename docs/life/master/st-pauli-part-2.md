@@ -1,5 +1,73 @@
 # LIFE — THE MASTER SCRIPT · FC St. Pauli · part 2
 
+#### The man on the corner · `gig-crates-allenby-a3-hall` · age 6–7 (1984)
+
+*At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:crates-allenby`
+  > *You've done that today already. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a3-hall`
+  > *Someone's already doing it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *Two full wooden crates on the pavement, a red bottle crate under them, and he wants to shut in a quarter of an hour.*
+  - **Job: “Take them in? I'm strong.” — up to 1 coin · about 45 min** `do` · mini-game “The first shift”
+  - **Not now.** `later`
+
+#### Hinnerk · `gig-crates-kiosk-a3-hall` · age 6–7 (1984)
+
+*With Hinnerk · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Kiosk corner at 10:20 (morning), medium on Hinnerk for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:crates-kiosk`
+  > *You've done that today already. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a3-hall`
+  > *Someone's already doing it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *Hinnerk points with his chin at eight crates by the wall. “Over there. One at a time, not two.”*
+  - **Job: “Got anything to sort? To carry?” — up to 1 coin · about 50 min** `do` → Hinnerk: trust +1 · mini-game “The first shift”
+  - **Not now.** `later`
+
+#### Hinnerk · `gig-errands-rafi-a3-hall` · age 6–7 (1984)
+
+*With Hinnerk · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Kiosk corner at 10:20 (morning), medium on Hinnerk for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:errands-rafi`
+  > *You've done that today already. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a3-hall`
+  > *Someone's already doing it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *Five orders on one slip: milk for the third floor, cigarettes for the second, and at the top — what she asks for every day.*
+  - **Job: “I know all the buildings. Give it here.” — up to 1 coin · about 45 min** `do` → Hinnerk: trust +1 · mini-game “The route”
+  - **Not now.** `later`
+
+#### Mum · `gig-kitchen-help-a3-hall` · age 6–7 (1984)
+
+*With Birgit · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on Birgit for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:kitchen-help`
+  > *You've done this one today. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a3-hall`
+  > *Someone's already on it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *She doesn't ask twice. She just slides the bowl your way and waits.*
+  - **Job: peel, wash, tidy. It's not a wage — it's a thank-you. — up to 1 coin · about 25 min** `do` → Birgit: trust +1 · mini-game “Rolled cuffs”
+  - **Not now.** `later`
+
 #### The Lads in the Yard · `gig-lineup-yard-a3-hall` · age 6–7 (1984)
 
 *At School · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*

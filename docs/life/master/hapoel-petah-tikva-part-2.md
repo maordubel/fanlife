@@ -1,5 +1,76 @@
 # LIFE — THE MASTER SCRIPT · Hapoel Petah Tikva · part 2
 
+#### The lads in the yard · `act-yard-lineup-after` · age 6–13 (1990)
+
+*At School · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on School at 07:35 (morning), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: `act:yard-lineup:tier` is `away`
+  > *From the other side of the fence: “Knew it. Nobody remembers that.”*
+
+- **Branch 2** — when: `act:yard-lineup:tier` is `high`
+  > *From the other side of the fence: “All right. All right! I'll pay. But you tell me how you know.”*
+
+- **Branch 3** — when: `act:yard-lineup:tier` is `mid`
+  > *From the other side of the fence: “Half. Half a bet, half the money. That's how we do it.”*
+
+- **Branch 4** — when: always
+  > *From the other side of the fence: “No chance. It was in the paper, in big letters, and you still don't remember.”*
+
+#### `alley-a2` · age 6–7 (1990)
+
+*With Eran · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on Eran for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `a2:played`
+  > *You played. Your knee's scraped and your legs still remember.*
+
+- **Branch 2** — when: has `a2:full`
+  > **Eran:** “Full. Two-a-side and one in goal. Stand on the side, count, loser goes off.”
+  > **Gadi:** “Counting's a job too. The question is who gives it to you.”
+  - On opening: the life remembers `wk:a2:late` · Eran: fondness +1 · Gadi: fondness +1 · the life remembers `wk:ending:alley-a2` = late
+
+- **Branch 3** — when: has `a2:bread` and none of (has `a2:bread-home`)
+  > **Eran:** “Noam, you're with Ido. What's that in your hand — bread? Chuck it somewhere, we're starting.”
+  > *The bread's still warm through the paper. The wall's low, and the ball's already bouncing off it.*
+  - **Put the bread on the wall, and get in.** `wall` → the life remembers `wk:a2:bread-wall` · the life remembers `wk:a2:played` · Eran: fondness +1 · Eran remembers: first team · mini-game “The yard”
+  - **“Gadi, hold it for me?”** `amit` → the life remembers `wk:a2:bread-amit` · Gadi: fondness +1 · Gadi remembers: held the bread · the life remembers `wk:a2:played` · Eran: fondness +1 · Eran remembers: first team · mini-game “The yard”
+    > *Gadi holds it in both hands, like a keeper. “I'll count. You play.”*
+  - **Run it home first. “Two minutes!”** `home-first` → the life remembers `wk:a2:bread-home`
+    > *“Two minutes!” you shouted, and ran. Behind you Eran's already counting who's in.*
+
+- **Branch 4** — when: always
+  > **Eran:** “Noam, you're with Ido. You're at the back. No hands, and don't run away from the ball.”
+  - **Get in.** `play` → the life remembers `wk:a2:played` · Eran: fondness +1 · Eran remembers: first team · mini-game “The yard”
+  - **Stand and watch first.** `watch`
+    > *“Stand. But stand well away from the goal.”*
+
+#### `alley-look` · age 6–9 (1990)
+
+*At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *The alley between the buildings. Behind it a ball smacks a wall, and someone shouts that it was out.*
+
+#### `bed` · age 6–9 (1990)
+
+*At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `match:over` and not `found:kobi`
+  > *The bed. Car horns outside, far off, and Dad's not back yet.*
+  > *The blanket's cold on the wall side. You could wait up for him. You could also sleep.*
+  - **Sleep** `sleep` → the life remembers `wk:ending:bed` = missed
+  - **Wait up for him** `wait`
+
+- **Branch 2** — when: always
+  > *Your bed. The blanket's still warm from the night, and the pillow smells of washing powder.*
+
 #### `bottles` · age 6–9 (1990)
 
 *At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
