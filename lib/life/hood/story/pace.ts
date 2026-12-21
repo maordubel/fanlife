@@ -18,6 +18,8 @@
  * travel: it carries no line, no act and no fetch, so it is cut wherever it stands (two walks to one place are one place,
  * a walk before a line is the line). A way is never left empty: a way that is only a walk keeps its last walk. Childhood
  * keeps its walks (the first streets he learns are the story there), and so does the last chapter, which walks them back.
+ * What the deep cut holds (stages.ts → paceHold): the place a way's game is bound to (a PACE's place too: it ends there),
+ * the hall door, and a walk its words point at when the way would otherwise be somewhere else (lineHolds, review of #877).
  */
 import type {Mission, StoryStep} from './types'
 
@@ -78,23 +80,59 @@ export const DEEP_FROM = 13
  *  eight (ending.ts → LAST, WAY_IN) */
 export const WALK_IS_THE_STORY: ReadonlySet<string> = new Set(['the-way-home'])
 export const deepCut = (m: Pick<Mission, 'id' | 'age'>): boolean => m.age >= DEEP_FROM && !WALK_IS_THE_STORY.has(m.id)
+/** where a line is said: the four people of the street stand at their own spots (level.ts → people): Dad at the door, the
+ *  mate on the corner, the kiosk at its counter, the neighbour near the start of the street (no place of the story) */
+export const PERSON_PLACE: Readonly<Record<string, string>> = {dad: 'home', mate: 'corner', kiosk: 'kiosk', neighbour: 'street'}
+const placeOf = (s: StoryStep): string => s.do === 'talk' ? PERSON_PLACE[s.who] ?? s.who : s.at
 /** the places a line can name, by the place a walk goes to (English words: the canon the other languages translate) */
 const PLACE_WORDS: Readonly<Record<string, RegExp>> = {
-  ground: /\b(gates?|ground|stadium|turnstiles?|stands?|terraces?|stairs)\b/i, pitch: /\b(pitch|field|goal ?posts?)\b/i,
-  corner: /\bcorner\b/i, school: /\b(school|hall|gym|playground|court|free-throw|doorway|press)\b/i, home: /\b(home|house|kitchen|flat|door)\b/i,
-  kiosk: /\b(kiosk|counter)\b/i, station: /\b(station|platform|train)\b/i,
+  ground: /\b(gates?|ground|stadium|turnstiles?|stands?|terraces?|stairs|steps?|rails?|railing|ropes?|mic|rows?|seats?|tunnel|desk|queue|corridor|peg|hamper)\b/i,
+  pitch: /\b(pitch|field|goal ?posts?|touchline|mic)\b/i, corner: /\b(corner|wall|bench|stop|kerb)\b/i,
+  school: /\b(school|hall|gym|playground|court|free-throw|doorway|press|soundcheck|stage|mic|rows?|chairs)\b/i,
+  home: /\b(home|house|kitchen|flat|door|doorstep|window|sofa)\b/i,
+  kiosk: /\b(kiosk|counter|till)\b/i, station: /\b(station|platform|train|tunnel|stop)\b/i,
 }
-/** a line that tells him to go somewhere: the walk it speaks of is the scene */
-const MOVES = /\b(walk|walks|walking|walked|run|runs|running|ran|the long way|the other way|the back way|round the back|go round|go back|cross|across|follow|on foot|turns? you round|drive|drives|driving|ride|rides|riding|out of the window|straight to|take it to|bring it to)\b/i
+/** a line that tells him to go somewhere, or to be somewhere: the walk it speaks of is the scene */
+const MOVES = /\b(go|walk|walks|walking|walked|run|runs|running|ran|move|the long way|the other way|the back way|round the back|go round|go back|cross|across|follow|on foot|turns? you round|drive|drives|driving|ride|rides|riding|out of the window|straight to|take it to|bring it to|on the way|wait at|wait by|stay on|stay for|stay at|stand at|stand on|stand by|sit on|sit at|climb)\b/i
+/** a line that points at where it is said: "here", "from up there", "the far row" */
+const DEICTIC = /\b(here|there|from up|from down|from the|from further|further off|side|in front|front|far row|far end|far side|this side|that side|this way|that way|child[’']s height)\b/i
+const speaks = (line: string, at: string): boolean => MOVES.test(line) || DEICTIC.test(line) || !!PLACE_WORDS[at]?.test(line)
 /**
- * The walks a way's own lines speak of (indices into the way as written): a line that tells him to move keeps every walk
- * of the way; a line that names a place keeps the walk to that place ("Wrong gate, son" keeps the walk to the ground).
- * Past childhood only (childhood keeps its walks). The lines are the way's label (`story.m.<id>.a.<way>`) and its own talks. Generated into pace-lines.ts.
+ * The walks a way's own lines speak of (indices into the way as written), past childhood only (childhood keeps its walks).
+ * A walk the deep cut would take is held when the way would not be at that place without it, that is the next step still
+ * on the way (or the chapter's last word, when nothing is after it) is somewhere else, and the way's label or the line(s)
+ * said next speak of a place: a move ("Go and listen…", "Wait at the stop"), a pointer ("From here…", "Here."), or the
+ * place by name ("Take the mic", "Stay on the rail"). The chapter's own place is held the same way, line or not, when no
+ * other step of the way and not its last word is there (the last away day is at the station on every way).
+ * `keep` is what the pass holds anyway (the game's step, the challenge's place, the hall door), by index into the way as
+ * written. Generated into pace-lines.ts.
  */
-export function lineHolds(m: Pick<Mission, 'id'>, a: Pick<Mission['approaches'][number], 'id'>, steps: readonly StoryStep[], word: (k: string) => string | undefined): number[] {
-  const lines = [word(`story.m.${m.id}.a.${a.id}`) ?? '', ...steps.flatMap(s => s.do === 'talk' ? [word(s.say) ?? ''] : [])].join(' ')
-  const moves = MOVES.test(lines)
-  return steps.flatMap((s, i) => s.do === 'reach' && (moves || PLACE_WORDS[s.at]?.test(lines)) ? [i] : [])
+export function lineHolds(m: Pick<Mission, 'id' | 'place' | 'converge'>, a: Pick<Mission['approaches'][number], 'id'>, steps: readonly StoryStep[], word: (k: string) => string | undefined, keep: KeepStep = NONE, ownPlace = false): number[] {
+  const end = m.converge.do === 'talk' ? m.converge.who : null, label = word(`story.m.${m.id}.a.${a.id}`) ?? ''
+  const say = (s: StoryStep) => s.do === 'talk' ? word(s.say) ?? '' : ''
+  // the line(s) said next: the first line after the walk and the lines straight after it, or the chapter's last word
+  const next = (i: number): string => { const j = steps.findIndex((s, k) => k > i && s.do === 'talk')
+    if (j < 0) return say(m.converge)
+    const out: string[] = []; for (let k = j; k < steps.length && steps[k]!.do === 'talk'; k++) out.push(say(steps[k]!))
+    return out.join(' ') }
+  // only a walk the first pass kept (a walk to another walk was cut then, and stays cut)
+  const first = pacedIndices(steps, end, keep)
+  // the line said just before the walk, when it sends him there ("Then walk slowly the other way.")
+  const before = (i: number): string => { const j = steps.slice(0, i).map(s => s.do).lastIndexOf('talk'); return j < 0 ? '' : say(steps[j]!) }
+  const sends = (line: string, at: string) => MOVES.test(line) || !!PLACE_WORDS[at]?.test(line)
+  const said = steps.flatMap((s, i) => s.do === 'reach' && first.includes(i) && (speaks(label, s.at) || speaks(next(i), s.at) || sends(before(i), s.at)) ? [i] : [])
+  const own = ownPlace ? steps.findIndex(s => s.do === 'reach' && s.at === m.place) : -1
+  const held = new Set<number>()
+  for (;;) {
+    const ix = pacedIndices(steps, end, keep, true, i => held.has(i))
+    const elsewhere = (i: number) => { const nx = ix.find(x => x > i); return (nx === undefined ? placeOf(m.converge) : placeOf(steps[nx]!)) !== (steps[i] as {at: string}).at }
+    // from the last walk back: one walk held at a time, so the walk before it sees what is now after it
+    const i = [...said].reverse().find(i => !ix.includes(i) && elsewhere(i))
+    if (i !== undefined) { held.add(i); continue }
+    if (own >= 0 && !ix.includes(own) && placeOf(m.converge) !== m.place && !ix.some(x => steps[x]!.do !== 'talk' && placeOf(steps[x]!) === m.place)) { held.add(own); continue }
+    break
+  }
+  return [...held].sort((x, y) => x - y)
 }
 type Keeper = (m: Mission, a: Mission['approaches'][number]) => KeepStep
 /**

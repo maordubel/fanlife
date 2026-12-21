@@ -1,5 +1,16 @@
 # LIFE — THE MASTER SCRIPT · Zrinjski Mostar · part 2
 
+#### `act-bedroom-bag` · age 6–22 (2000)
+
+*At The corner · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *The bag's hanging on the chair. What's in it, what you've kept, what you're still carrying around.*
+  - **Open the bag** `open`
+  - **Not now.** `later`
+
 #### `act-bottles-after` · age 6–13 (2000)
 
 *At The corner · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*

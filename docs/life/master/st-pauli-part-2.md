@@ -1,5 +1,75 @@
 # LIFE — THE MASTER SCRIPT · FC St. Pauli · part 2
 
+#### After the Whistle · `gig-bottles-ground-a3-hall` · age 6–7 (1984)
+
+*At The ground · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The ground at 17:30 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:bottles-ground`
+  > *You've done this one today. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a3-hall`
+  > *Someone's already on it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *The crowd pours out, and the pavement under the fence is full of bottles. One bag, four bottles a trip, and the cleaners are already on their way.*
+  - **Job: collect bottles before the cleaners do — up to 1 coin · about 30 min** `do` · mini-game “The window”
+  - **Not now.** `later`
+
+#### The bin on the corner · `gig-bottles-round-a2-alley` · age 6–7 (1984)
+
+*At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:bottles-round`
+  > *You've done that today already. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a2-alley`
+  > *Someone's already doing it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *Four empties behind the bin, one rolling. You know that sound.*
+  - **Job: go round the bins. Bottles. — up to 1 coin · about 25 min** `do` · mini-game “The window”
+  - **Not now.** `later`
+
+#### The bin on the corner · `gig-bottles-round-a3-hall` · age 6–7 (1984)
+
+*At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:bottles-round`
+  > *You've done that today already. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a3-hall`
+  > *Someone's already doing it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *Four empties behind the bin, one rolling. You know that sound.*
+  - **Job: go round the bins. Bottles. — up to 1 coin · about 25 min** `do` · mini-game “The window”
+  - **Not now.** `later`
+
+#### The Chairs at the End · `gig-chairs-end-a3-hall` · age 6–7 (1984)
+
+*At The hall · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The hall at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:chairs-end`
+  > *You've done this one today. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a3-hall`
+  > *Someone's already on it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *A stack of red plastic chairs, half of them broken, and everyone who carries two carries less.*
+  - **Job: chairs first, then the water, the banner last. — up to 1 coin · about 35 min** `do-right` → the life remembers `wk:chore:order` = right · mini-game “The first shift”
+  - **Job: water first. Players before people. — up to 1 coin · about 35 min** `do-water` → the life remembers `wk:chore:order` = water · mini-game “The first shift”
+  - **Job: banner first. Let them see it from the entrance. — up to 1 coin · about 35 min** `do-banner` → the life remembers `wk:chore:order` = banner · mini-game “The first shift”
+  - **Not now.** `later`
+
 #### The man on the corner · `gig-crates-allenby-a3-hall` · age 6–7 (1984)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*

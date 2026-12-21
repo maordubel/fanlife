@@ -4,14 +4,19 @@
  * their words: node --import tsx scripts/life/story/pace-lines.ts (tests/life-pace.test.ts holds it current).
  */
 import {writeFileSync} from 'node:fs'
-import {LIFE_MISSIONS} from '../../../lib/life/hood/story/stages'
+import {LIFE_MISSIONS, challengePlace, paceHoldBase, paceKeep} from '../../../lib/life/hood/story/stages'
 import {PACE_KEEP, deepCut, lineHolds, writtenSteps} from '../../../lib/life/hood/story/pace'
 import {STORY_WORDS} from '../../../lib/life/hood/story/words'
+import type {Mission} from '../../../lib/life/hood/story/types'
 
+/** every way past childhood → the walks its lines hold, read on the mission as written (what the pass itself saw) */
 export function paceLines(): Record<string, number[]> {
   const out: Record<string, number[]> = {}
-  for (const m of LIFE_MISSIONS) { if (PACE_KEEP(m.id) || !deepCut(m)) continue
-    for (const a of m.approaches) { const h = lineHolds(m, a, writtenSteps(a), k => STORY_WORDS[k]); if (h.length) out[`${m.id}/${a.id}`] = h } }
+  for (const m0 of LIFE_MISSIONS) { if (PACE_KEEP(m0.id) || !deepCut(m0)) continue
+    const m: Mission = {...m0, approaches: m0.approaches.map(x => ({...x, steps: [...writtenSteps(x)]}))}
+    const own = m.approaches.some(a => challengePlace(m, a.id) === m.place)
+    for (const a of m.approaches) { const k = paceKeep(m, a), b = paceHoldBase(m, a)
+      const h = lineHolds(m, a, a.steps, w => STORY_WORDS[w], i => k(i) || b(i), own); if (h.length) out[`${m.id}/${a.id}`] = h } }
   return out
 }
 if (process.argv[1]?.endsWith('pace-lines.ts')) {

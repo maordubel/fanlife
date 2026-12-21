@@ -5,12 +5,12 @@
  * its own game, every fetch, every effect, challenge, choice and converge stay; the pilots keep their steps.
  */
 import {describe, expect, it} from 'vitest'
-import {LIFE_MISSIONS, paceKeep, paceHold} from '@/lib/life/hood/story/stages'
-import {deepCut, PACE_KEEP, pacedSteps, writtenSteps, layoutOf, mapStep, savedLayout, PACE_LAYOUT, FIRST_PASS_AT, lineHolds} from '@/lib/life/hood/story/pace'
+import {LIFE_MISSIONS, paceKeep, paceHold, challengePlace} from '@/lib/life/hood/story/stages'
+import {deepCut, PACE_KEEP, pacedSteps, writtenSteps, layoutOf, mapStep, savedLayout, PACE_LAYOUT, FIRST_PASS_AT, lineHolds, PERSON_PLACE} from '@/lib/life/hood/story/pace'
 import {LINE_HOLDS} from '@/lib/life/hood/story/pace-lines'
 import {challengeFor} from '@/lib/life/hood/story/challenge/table'
+import {paceLines} from '../scripts/life/story/pace-lines'
 import {hallVisit} from '@/lib/life/hood/places/hallStory'
-import {STORY_WORDS} from '@/lib/life/hood/story/words'
 import {loadStep} from '@/lib/life/hood/matchday'
 import {HAPOEL_TA} from '@/lib/life/hood/story/tracks/hapoel-tel-aviv'
 import {trackMissions} from '@/lib/life/hood/story/tracks/build'
@@ -48,19 +48,37 @@ describe('the pass', () => {
   })
 })
 
+describe('the walks the words hold (lineHolds)', () => {
+  const m = {id: 'x', place: 'pitch', converge: t('kiosk', 'end')} as const
+  const words = (label: string, lines: Record<string, string> = {}) => (k: string) => k === 'story.m.x.a.w' ? label : lines[k]
+  it('a walk the label or the next line points at stays when the next step is elsewhere; not when it is at that place', () => {
+    expect(lineHolds(m, {id: 'w'}, [r('ground'), t('neighbour', 'a')], words('Go and listen from the far row', {a: 'From here you can hear who’s late.'}))).toEqual([0])
+    expect(lineHolds(m, {id: 'w'}, [r('ground'), t('mate', 'a')], words('Take the top rope'))).toEqual([0])
+    expect(lineHolds(m, {id: 'w'}, [r('corner'), t('dad', 'a')], words('Help him', {a: 'Not ahead. Not behind. Here.'}))).toEqual([0])
+    // the mate stands on the corner: the walk to the corner is the walk to him
+    expect(lineHolds(m, {id: 'w'}, [r('corner'), t('mate', 'a')], words('Wait at the corner', {a: 'Here.'}))).toEqual([])
+    // no word of a place: travel
+    expect(lineHolds(m, {id: 'w'}, [r('ground'), t('neighbour', 'a')], words('Bring a flask', {a: 'That joke’s ours.'}))).toEqual([])
+    // a line before the walk that sends him there
+    expect(lineHolds(m, {id: 'w'}, [t('mate', 'a'), r('school')], words('Be the decoy', {a: 'Then walk slowly the other way.'}))).toEqual([1])
+  })
+})
+
 describe('the paced life', () => {
   const live = LIFE_MISSIONS.filter(m => !PACE_KEEP(m.id))
   it('every way of the life is already paced, and still has something to do', () => {
     for (const m of live) { const end = m.converge.do === 'talk' ? m.converge.who : null
-      for (const a of m.approaches) {
-        expect(pacedSteps(a.steps, end, paceKeep(m, a), deepCut(m), paceHold(m, a)), `${m.id}/${a.id}`).toEqual(a.steps)
+      // the pass, run again on the way as written (keep and hold count in the way as written), gives the way as it is
+      const as = {...m, approaches: m.approaches.map(x => ({...x, steps: [...writtenSteps(x)]}))}
+      for (const a of m.approaches) { const aw = as.approaches.find(x => x.id === a.id)!
+        expect(pacedSteps(aw.steps, end, paceKeep(as, aw), deepCut(m), paceHold(as, aw)), `${m.id}/${a.id}`).toEqual(a.steps)
         expect(a.steps.length, `${m.id}/${a.id}`).toBeGreaterThan(0)
         expect(stepsOf(m, a.id).at(-1)).toEqual(m.converge)
       } }
   })
-  it('the whole life, measured: walks 1200 → 1181 (20.12) → 948 (the deep cut, −20%: every game, hall and spoken-of walk kept), lines 850 → 683, on 1111 ways', () => {
+  it('the whole life, measured: walks 1200 → 1181 (20.12) → 1006 (the deep cut, −15%: every game’s place, hall and spoken-of walk kept), lines 850 → 683, on 1111 ways', () => {
     const ways = live.flatMap(m => m.approaches), legs = ways.flatMap(a => a.steps.filter(s => s.do !== 'talk')).length, lines = ways.flatMap(a => a.steps.filter(s => s.do === 'talk')).length
-    expect(legs).toBeLessThanOrEqual(Math.floor(1181 * 0.81))
+    expect(legs).toBeLessThanOrEqual(1006)
     expect(lines / ways.length).toBeLessThanOrEqual(0.62)
     expect(lines).toBeLessThan(legs)
   })
@@ -75,9 +93,13 @@ describe('the paced life', () => {
   })
   // the way as written, with its mission's other ways as written (wayAct and the challenge read the mission)
   const asWritten = (m: (typeof LIFE_MISSIONS)[number]) => ({...m, approaches: m.approaches.map(x => ({...x, steps: [...writtenSteps(x)]}))})
+  // every PLAY (a PACE too: it ends only when he reaches its place, playGlass.ts → glassStep), SNEAK, SPEND, BARGAIN
   const placeOf = (m: (typeof LIFE_MISSIONS)[number], a: {id: string}): string | null => { const c = challengeFor(m, a.id)
-    return !c ? null : c.kind === 'sneak' || c.kind === 'spend' || c.kind === 'bargain' ? c.at : c.kind === 'play' && c.skill !== 'pace' ? c.at : null }
-  it('a game bound to a place (PLAY but a pace, SNEAK, SPEND, BARGAIN) still has its place on the way, or as the end', () => {
+    return !c ? null : c.kind === 'sneak' || c.kind === 'spend' || c.kind === 'bargain' || c.kind === 'play' ? c.at : null }
+  it('challengePlace is the place every PLAY (a PACE included), SNEAK, SPEND and BARGAIN is bound to', () => {
+    for (const m of LIFE_MISSIONS) for (const a of m.approaches) expect(challengePlace(m, a.id), `${m.id}/${a.id}`).toBe(placeOf(m, a))
+  })
+  it('a game bound to a place (PLAY, PACE, SNEAK, SPEND, BARGAIN) still has its place on the way, or as the end', () => {
     let n = 0
     for (const m of LIFE_MISSIONS) for (const a of m.approaches) { const at = placeOf(m, a); if (!at) continue
       const was = writtenSteps(a).some(s => s.do !== 'talk' && s.at === at)
@@ -102,16 +124,44 @@ describe('the paced life', () => {
       expect(a?.steps.some(s => s.do === 'reach' && s.at === 'school'), k).toBe(true) }
   })
   it('a walk a line speaks of is kept: the walks are generated from the words, and every one is still on its way', () => {
-    const fresh: Record<string, number[]> = {}
-    for (const m of LIFE_MISSIONS) { if (PACE_KEEP(m.id) || !deepCut(m)) continue
-      for (const a of m.approaches) { const h = lineHolds(m, a, writtenSteps(a), k => STORY_WORDS[k]); if (h.length) fresh[`${m.id}/${a.id}`] = h } }
-    expect(LINE_HOLDS).toEqual(fresh)
+    expect(LINE_HOLDS).toEqual(paceLines())
     for (const [k, ix] of Object.entries(LINE_HOLDS)) { const [id, way] = k.split('/'), a = LIFE_MISSIONS.find(x => x.id === id)!.approaches.find(x => x.id === way)!
       for (const i of ix) expect(layoutOf(a).now, `${k} step ${i}`).toContain(i) }
     // the two the review named: "Wrong gate, son" keeps the walk to the ground; "walk slowly the other way" keeps its walk
     const way = (id: string, w: string) => LIFE_MISSIONS.find(x => x.id === id)!.approaches.find(x => x.id === w)!
     expect(way('the-promise', 'both-halves').steps).toContainEqual({do: 'reach', at: 'ground'})
     expect(way('their-banner', 'the-decoy').steps).toContainEqual({do: 'reach', at: 'school'})
+  })
+  it('a PACE runs to its place: the place is a step after the last line to the one he walks with (challenge/run.ts → paceAfter; the last away day: the hand Dad takes, then the station)', () => {
+    let n = 0
+    for (const m of live) for (const a of m.approaches) { const c = challengeFor(m, a.id); if (c?.kind !== 'play' || c.skill !== 'pace') continue
+      if (!writtenSteps(a).some(s => s.do !== 'talk' && s.at === c.at)) continue
+      n++
+      const from = a.steps.map(s => s.do === 'talk' && s.who === c.who).lastIndexOf(true)
+      expect(a.steps.slice(from + 1).some(s => s.do !== 'talk' && s.at === c.at) || (m.converge.do !== 'talk' && m.converge.at === c.at), `${m.id}/${a.id} at ${c.at}`).toBe(true) }
+    expect(n).toBeGreaterThan(0)
+    const away = LIFE_MISSIONS.find(x => x.id === 'last-away')!
+    expect(away.approaches.map(a => a.id)).toEqual(['hand', 'his-pace', 'the-young-one'])
+    for (const a of away.approaches) expect(a.steps, `last-away/${a.id}`).toContainEqual({do: 'reach', at: 'station'})
+    expect(away.approaches[0]!.steps).toEqual([{do: 'talk', who: 'dad', say: 'story.s.last-away.hand'}, {do: 'reach', at: 'station'}])
+  })
+  it('a walk the label or the next line points at is kept when the next step is somewhere else (review of #877, B2)', () => {
+    const named: readonly (readonly [string, string])[] = [
+      ['m22-dads-pace/wait', 'corner'], ['arc-a-drum/far-row', 'ground'], ['m14-two-jobs/rail', 'ground'], ['m16-twenty-seconds/mic', 'ground'],
+      ['m09-wind/rope', 'ground'], ['badge-yellow-lid/child-height', 'ground'], ['display-one-letter/from-the-back', 'ground'],
+      ['home-the-seat/move-a-step', 'ground'], ['press-shorter/the-breath', 'school'], ['bio-music/soundcheck', 'school'], ['f23-not-kept/alone', 'corner']]
+    for (const [k, at] of named) { const [id, way] = k.split('/'), a = LIFE_MISSIONS.find(x => x.id === id)?.approaches.find(x => x.id === way)
+      expect(a, k).toBeDefined()
+      expect(a!.steps, k).toContainEqual({do: 'reach', at}) }
+    // across the life: every walk the deep cut takes (that the first pass kept) leaves the way at the same place, or no line
+    // around it (the label, the line before, the line(s) after) speaks of a place; ~100 ways still lose a walk elsewhere
+    const placeAt = (s: StoryStep) => s.do === 'talk' ? PERSON_PLACE[s.who] : s.at
+    let elsewhere = 0
+    for (const m of live) { if (!deepCut(m)) continue
+      for (const a of m.approaches) { const w = writtenSteps(a), l = layoutOf(a)
+        if (l.first.some(i => { const s = w[i]!; if (s.do !== 'reach' || l.now.includes(i)) return false
+          const nx = l.now.find(x => x > i); return placeAt(nx === undefined ? m.converge : w[nx]!) !== s.at })) elsewhere++ } }
+    expect(elsewhere).toBeLessThanOrEqual(100)
   })
   it('a save written in an older step layout comes back on the same step of the way as it is now', () => {
     expect(savedLayout({pace: PACE_LAYOUT})).toBe('now')

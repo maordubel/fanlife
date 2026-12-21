@@ -1,5 +1,38 @@
 # LIFE — THE MASTER SCRIPT · Raja Casablanca · part 2
 
+#### Fatima · `rachel-a4` · age 7–8 (2014)
+
+*With Fatima · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on Fatima for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `a4:gave`
+  > **Fatima:** “I'll pay you back. Every coins. You hear me?”
+
+- **Branch 2** — when: has `a4:tin` and `life:a2:home` is `truth`
+  > **Fatima:** “I won't lie to you, same as you didn't lie to me about the bread. There's not much in the purse this week.”
+  > *She isn't asking. She's just saying, and closing the purse slowly.*
+  - **Hold on to your pocket and say nothing.** `keep` → the life remembers `wk:a4:kept`
+    > *She closed the purse without a sound. The coins in your pocket are heavier than they were.*
+  - **Count half out on the table. Six.** `half` (only when holds at least 1 coins) → the life remembers `wk:a4:half` · the life remembers `wk:a4:kept` · -1 coins · Fatima: fondness +1 · Fatima: trust +1 · Fatima remembers: gave half
+    > *Six coins, one by one. She didn't count them. Now the shirt's six away, and Driss shuts at seven.*
+  - **“Whatever's left after the shirt — it's yours.”** `promise` → the life remembers `wk:a4:kept` · the life remembers `wk:a4:promised-mother` · Fatima: trust +1
+    > *“We'll see,” she said, and smiled with one side of her mouth. That's the smile she keeps for kids' promises.*
+  - **Put the lot on the table.** `give` → the life remembers `wk:a4:gave` · -1 coins · Fatima: fondness +1 · Fatima remembers: gave the tin · the life remembers `wk:ending:rachel-a4` = gave
+
+- **Branch 3** — when: has `a4:tin`
+  > *Mum by her purse. The purse is open, and there isn't much in it. She didn't ask. She just looked at your pocket and then at the floor.*
+  - **Hold on to your pocket and say nothing.** `keep` → the life remembers `wk:a4:kept`
+    > *She closed the purse without a sound. The coins in your pocket are heavier than they were.*
+  - **Count half out on the table. Six.** `half` (only when holds at least 1 coins) → the life remembers `wk:a4:half` · the life remembers `wk:a4:kept` · -1 coins · Fatima: fondness +1 · Fatima: trust +1 · Fatima remembers: gave half
+    > *Six coins, one by one. She didn't count them. Now the shirt's six away, and Driss shuts at seven.*
+  - **“Whatever's left after the shirt — it's yours.”** `promise` → the life remembers `wk:a4:kept` · the life remembers `wk:a4:promised-mother` · Fatima: trust +1
+    > *“We'll see,” she said, and smiled with one side of her mouth. That's the smile she keeps for kids' promises.*
+  - **Put the lot on the table.** `give` → the life remembers `wk:a4:gave` · -1 coins · Fatima: fondness +1 · Fatima remembers: gave the tin · the life remembers `wk:ending:rachel-a4` = gave
+
+- **Branch 4** — when: always
+  > **Fatima:** “The shirt? Lovely. Just so you know — four washes and it's pink, and I'm not buying you another.”
+
 #### `shirt-a5` · age 7–8 (2014)
 
 *At Home · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*

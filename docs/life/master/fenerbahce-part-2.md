@@ -1,5 +1,43 @@
 # LIFE — THE MASTER SCRIPT · Fenerbahçe · part 2
 
+#### The morning after · a European night · age 47 · morning
+
+> **HOOK (paper):** *One night, a whole back page. Somewhere in it, a line that is yours.*
+> *The morning after. The back page is pegged up on the kiosk: “Brann 0-4 Fenerbahçe”.*
+> **Hasan:** Talisca and Kerem Aktürkoğlu! I’ll be saying those names till I die.
+
+- **Buy the paper and keep the back page** (needs 1 coins)
+  - You fold it so the score is on the outside.
+  - if he cannot: **Read it over somebody’s shoulder** — You read it twice over a stranger’s shoulder. He lets you. (You read the paper over a stranger’s shoulder.)
+  - what stays: “The back page is yours: “Brann 0-4 Fenerbahçe”.” · -1 coins · keeps “The back page: “Brann 0-4 Fenerbahçe”” in the Box
+
+- **Sing “Talisca” down the street**
+  - The street joins in by the second line.
+  - what stays: “You sang Talisca down the street. The street sang back.” · reputation +1
+
+- **Tell them where you were**
+  - You tell it from home: the street knew before you did.
+  - what stays: “You told it as it was.” · Hasan +1 (bond)
+
+#### Where were you that night? · age 57 · memory
+
+> **HOOK (die-hard):** *Everybody remembers that night. Far fewer remember where they stood.*
+> *Years later, somebody brings it up, the way people do: 11 December 2025, “Brann 0-4 Fenerbahçe”.*
+> **Emre:** Where were you that night?
+
+- **Tell it as it was**
+  - **Can:** Inside. I was inside. I can still tell you where I stood.
+  - what stays: “You told it as it was.” · reputation +1
+
+- **Name everyone who was with you** — mini-game: `who-was-there`
+  - Nobody, you came alone. Then everybody around you.
+  - after the game: clean “Every name, in order. Nobody left out.” · scrappy “You missed one. You remember him on the way home.” · missed “The names blur. The night doesn’t.”
+  - what stays: “You named everybody who was with you that night.” · nothing material
+
+- **“Around.” Leave it at that**
+  - Some nights you keep for yourself.
+  - what stays: “You kept that night to yourself.” · nothing material
+
 ### 4 November 2026 · europe · Fenerbahçe 3-2 Liverpool
 
 - **Source:** UEFA · Fenerbahçe 3-2 Liverpool · 2026-11-04 (UEFA, https://www.uefa.com/uefachampionsleague/match/2049620--)

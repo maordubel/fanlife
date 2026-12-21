@@ -1,5 +1,62 @@
 # LIFE — THE MASTER SCRIPT · Hapoel Petah Tikva · part 2
 
+#### The parliament by the fence · `act-parliament-after` · age 6–13 (1990)
+
+*At The ground · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The ground at 17:30 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: `act:parliament:tier` is `away`
+  > *A shrug by the fence, and someone says: “There you go, he doesn't know either.”*
+
+- **Branch 2** — when: `act:parliament:tier` is `high`
+  > *A second's silence. Then, from [crowd2]: “All right. All right! That's how it was.”*
+  > *A hand on your shoulder, like you scored that goal yourself.*
+
+- **Branch 3** — when: `act:parliament:tier` is `mid`
+  > *“Nearly,” from [crowd2]. “Exactly,” from [crowd1]. The argument starts all over again, with you in it this time.*
+
+- **Branch 4** — when: always
+  > *A short laugh by the fence: “That's not how it was, mate. But nice try.” And they carry on without you.*
+
+#### The lads on the pitch · `act-pitch-rumble-after` · age 6–13 (1990)
+
+*At The pitch · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The pitch at 15:40 (afternoon), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: `act:pitch-rumble:tier` is `away`
+  > *Over the cards: “Bottled it? Then you're buying.”*
+
+- **Branch 2** — when: `act:pitch-rumble:tier` is `high`
+  > *Over the cards: “No way. Your centre-back stopped everything.”*
+  > *The ice-lolly kitty passes to you, and whoever lost counts it twice just to feel something.*
+
+- **Branch 3** — when: `act:pitch-rumble:tier` is `mid`
+  > *Over the cards: “Draw. Nobody's buying, and we're both cross. That's as fair as it gets.”*
+
+- **Branch 4** — when: always
+  > *Over the cards: “Lemon lolly. And don't say I didn't warn you about that keeper.”*
+
+#### The ticket clerk · `act-ticket-poll-after` · age 6–13 (1990)
+
+*At The ground · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The ground at 17:30 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: `act:ticket-poll:tier` is `away`
+  > *The ticket clerk, through the slot: “Doesn't matter. The slip'll wait.”*
+
+- **Branch 2** — when: `act:ticket-poll:tier` is `high`
+  > *He stamps the slip with a round stamp and slides you a coin under the glass.*
+  > *The ticket clerk, through the slot: “Thanks. All the answers go in a box. What they do with them, don't ask me.”*
+
+- **Branch 3** — when: `act:ticket-poll:tier` is `mid`
+  > *The ticket clerk, through the slot: “Thanks. Next.”*
+
+- **Branch 4** — when: always
+  > *The ticket clerk, through the slot: “Thanks. Next.”*
+
 #### The lads in the yard · `act-yard-lineup-after` · age 6–13 (1990)
 
 *At School · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
