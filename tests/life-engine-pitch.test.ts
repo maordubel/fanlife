@@ -32,7 +32,7 @@ describe('the match on the pitch', () => {
   })
 })
 
-import {bowlToWorld, hallHeight, hallPlan, HALL} from '@/lib/life/hood/places/hall'
+import {bowlToWorld, hallHeight, hallPlan, HALL, rowHeight, standTop} from '@/lib/life/hood/places/hall'
 describe('the hall is climbed (owner, 15.12.2026: depth in the hall)', () => {
   const h = hallPlan(-60, 5, 40)
   it('an aisle up each stand and a walk along its top row are floor; the seats beside the aisle are solid', () => {
@@ -43,9 +43,15 @@ describe('the hall is climbed (owner, 15.12.2026: depth in the hall)', () => {
     }
   })
   it('each row is a step up: the top row is the highest, the court is none', () => {
-    const s = h.bowl.stands[0]!, u = (s.u0 + s.u1) / 2, front = bowlToWorld(h, u, s.v1 - 0.1), top = bowlToWorld(h, u, s.v0 + 0.2)
-    expect(hallHeight(h, front.x, front.z)).toBeCloseTo(HALL.y + HALL.rise)
-    expect(hallHeight(h, top.x, top.z)).toBeCloseTo(HALL.y + s.rows * HALL.rise)
+    // every long bank, whichever way it rises (S2 at −v in two flights, S1 at +v in one: Ussishkin's banks are not mirrored)
+    for (const s of h.bowl.stands.filter(b => b.face !== 'x0')) {
+      const u = (s.u0 + s.u1) / 2, lip = s.face === 'z' ? s.v1 - 0.1 : s.v0 + 0.1, back = s.face === 'z' ? s.v0 + 0.2 : s.v1 - 0.2
+      const front = bowlToWorld(h, u, lip), top = bowlToWorld(h, u, back)
+      expect(hallHeight(h, front.x, front.z), s.id).toBeCloseTo(HALL.y + rowHeight(s, 0))
+      expect(hallHeight(h, top.x, top.z), s.id).toBeCloseTo(HALL.y + standTop(s))
+      expect(standTop(s)).toBeGreaterThan(3)
+    }
+    expect(h.bowl.stands.find(b => b.id === 'near')!.rise).toBe(HALL.rise)
     expect(hallHeight(h, (h.court.x0 + h.court.x1) / 2, (h.court.z0 + h.court.z1) / 2)).toBeNull()
   })
   it('the street door opens into the corridor under the basket stand, which reaches both long banks and the court (owner, 17.12.2026)', () => {

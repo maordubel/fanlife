@@ -10,7 +10,7 @@ import {inYard, schoolRoomAt} from './places/school'
 import {inStand} from './places/stand'
 import {inShop} from './places/shop'
 import {inVenue, venueRoomAt} from './places/venue'
-import {bowlToWorld, inHall} from './places/hall'
+import {bowlToWorld, HALL_SHELL, HALL_STANDS, inHall} from './places/hall'
 import type {Way, WayRoom} from './steer'
 
 export function hoodWay(level: Level): Way {
@@ -28,7 +28,7 @@ export function hoodWay(level: Level): Way {
     for (let i = vp.rooms.length - 1; i >= 1; i--) { const a = vp.rooms[i - 1]!, edge = vp.dir > 0 ? a.z1 : a.z0, room = vp.rooms[i]!
       rooms.push({inside: (x, z) => venueRoomAt(vp, x, z) === room, door: {x: mx, z: edge}, out: {x: mx, z: edge - vp.dir * 1.0}, in: {x: mx, z: edge + vp.dir * 1.0}}) }
     rooms.push({inside: (x, z) => inVenue(vp, x, z), door: {x: vp.door.x, z: vp.door.z}, out: {x: vp.door.x, z: vp.door.z - vp.dir * 1.2}, in: {x: vp.door.x, z: vp.door.z + vp.dir * 1.0}}) }
-  if (h?.hall) { const hl = h.hall, foot = bowlToWorld(hl, -14.3, 0), top = bowlToWorld(hl, -16.4, 0)
+  if (h?.hall) { const hl = h.hall, foot = bowlToWorld(hl, HALL_STANDS[1]!.u1 + 0.7, 0), top = bowlToWorld(hl, HALL_SHELL.endE2 + 0.1, 0)
     // from the court: up E2's aisle to the corridor; then out of the gable door
     rooms.push({inside: (x, z) => inHall(hl, x, z) && z < top.z - 0.3, door: {x: top.x, z: top.z}, out: {x: top.x, z: top.z + 1.0}, in: {x: foot.x, z: foot.z}})
     rooms.push({inside: (x, z) => inHall(hl, x, z), door: {x: hl.door.x, z: hl.frontZ}, out: {x: hl.door.x, z: hl.frontZ + 1.2}, in: {x: hl.door.x, z: hl.frontZ - 1.0}}) }

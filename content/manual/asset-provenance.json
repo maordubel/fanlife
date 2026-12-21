@@ -2708,6 +2708,27 @@
         "kiosk-dog.glb",
         "manifest.json"
       ]
+    },
+    {
+      "key": "life-ussishkin-arena",
+      "kind": "backdrop",
+      "origin": "procedural",
+      "folder": "public/life/ussishkin",
+      "sourceUrl": null,
+      "sourceTitle": "FanLife LIFE • Ussishkin Arena 2003-2005, modelled in Blender by scripts/life/blender/ussishkin/ (own work, procedural node textures). Reference video traced for shape only, never shipped. Hashes in public/life/ussishkin/manifest.json",
+      "treatment": [
+        "bake",
+        "meshopt",
+        "encode-webp",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "היכל אוסישקין כפי שעמד בשנים 2003 עד 2005. נבנה בבלנדר מסקריפטים שבמאגר, עם טקסטורות פרוצדורליות בלבד. האור אפוי במפות הצבע. אין בו לוגו של אף נותן חסות. סרטי הייחוס שימשו רק למדידת צורה ואינם נשלחים.",
+      "match": [
+        "arena.glb",
+        "*.webp",
+        "manifest.json"
+      ]
     }
   ]
 }
