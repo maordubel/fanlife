@@ -53,6 +53,8 @@ const SECONDARY_INTL = 'content/manual/intl-redfans-2026-09-24.json'
 const ASIAN_FILE = 'content/manual/asian-competition-matches.json'
 /** the ויקיפועל season schedules (delta 89) — rows carry their own `scorers` (the `comments` line) */
 const SCHEDULES_FILE = 'content/manual/matches-vikipoel-2026-09-25.json'
+/** records settled by a rule, not a written source (rules archive-owner-witness and 18) — they add to a match, never mint one */
+const WITNESS_FILE = 'content/manual/owner-witness.json'
 const INTL_COMPETITIONS = new Set(['גביע-אלופות-אסיה', 'גביע-אסיה', 'גביע-האינטרטוטו', 'גביע-אופא', 'הליגה-האירופית', 'ליגת-האלופות', 'קונפרנס-ליג'])
 /** the enrichment's competition names → the archive's slugs */
 const SECONDARY_COMPETITION: Record<string, string[]> = {
@@ -102,6 +104,7 @@ export const MATCH_MASTER_INPUTS = [
   'content/manual/asian-competition-matches.json',
   'content/manual/intl-redfans-2026-09-24.json',
   'content/manual/matches-vikipoel-2026-09-25.json',
+  'content/manual/owner-witness.json',
 ] as const
 
 export function matchInputsSha(root: string, inputs: readonly string[] = MATCH_MASTER_INPUTS): string {
@@ -363,6 +366,18 @@ export function buildMatchMaster(root = process.cwd()): { out: MatchMasterFile; 
   for (const lineup of lineupDoc.records as Row[]) {
     const id = resolveMatch(lineup.matchId)
     if (id) lineupById.set(id, lineup)
+  }
+
+  // rule-settled records (owner-witness.json), by match id
+  const witnessDoc = read(WITNESS_FILE) as { rules: Record<string, Row>; records: Row[] }
+  const witnessById = new Map<string, Row[]>()
+  for (const row of witnessDoc.records) {
+    if (!registry.some((e) => e.id === row.matchId)) {
+      problems.push(`${WITNESS_FILE}: ${row.matchId} is not in the registry`)
+      continue
+    }
+    if (!witnessDoc.rules[row.rule]) problems.push(`${WITNESS_FILE}: ${row.matchId} cites an unknown rule ${row.rule}`)
+    witnessById.set(row.matchId, [...(witnessById.get(row.matchId) ?? []), row])
   }
 
   const matches: MatchRecord[] = []
@@ -640,6 +655,81 @@ export function buildMatchMaster(root = process.cwd()): { out: MatchMasterFile; 
       } else if (field !== 'opponent') {
         problems.push(`decision ${decided.conflict}: unknown field ${field}`)
       }
+    }
+    // a rule's settlement (owner-witness.json): it fills what the written sources leave open and, for the witness span,
+    // lifts the record to the top confidence; a field it disagrees on keeps the written reading in `decided.overruled`
+    for (const w of witnessById.get(entry.id) ?? []) {
+      const rule = witnessDoc.rules[w.rule]
+      if (!rule) continue
+      const day = record.playedOn.value ?? ''
+      if (w.playedOn !== day) problems.push(`${WITNESS_FILE}: ${entry.id} is dated ${w.playedOn}, the master says ${day}`)
+      if (rule.from && (day < rule.from || day > rule.to)) {
+        problems.push(`${WITNESS_FILE}: ${entry.id} (${day}) is outside the span of rule ${w.rule}`)
+        continue
+      }
+      const sourceId = cite(rule.sourceUrl, rule.sourceTitle)
+      const confidence = Number(rule.confidence)
+      const fields: string[] = []
+      // a scorer's minute (and name) can come from a written source the rule did not replace: the rule settles who scored
+      // for which side, the written source keeps the minute — the entry cites the written source, `sideSourceId` the rule
+      const ms = w.minutesSource as { title: string; url: string } | undefined
+      const minuteSourceId = ms ? cite(ms.url, ms.title) : sourceId
+      if (ms && !record.sourceIds.includes(minuteSourceId)) problems.push(`${WITNESS_FILE}: ${entry.id} minutesSource is not one of the match's own sources`)
+      if (typeof w.venueSlug === 'string') {
+        if (record.venue && record.venue !== w.venueSlug) {
+          record.decided = [...(record.decided ?? []), { field: 'venue', value: w.venueSlug, sourceId, conflict: `witness|${entry.id}|venue`, resolutionHe: String(w.noteHe ?? ''), decidedBy: `rule:${w.rule}`, decidedOn: String(w.recordedOn), overruled: [{ value: record.venue, sourceId: record.sourceIds[0] as string, file: 'content/manual/matches.json' }] }]
+        }
+        record.venue = w.venueSlug
+        record.claims = record.claims.filter((c) => c.field !== 'venue')
+        fields.push('venue')
+      }
+      if (Array.isArray(w.scorers) && w.scorers.length) {
+        const list: ScorerEntry[] = (w.scorers as Row[]).map((g) => ({
+          playerId: (personOf(g.playerSlug) ?? personOf(g.scorerNameHe))?.id ?? null,
+          nameHe: g.scorerNameHe ?? null,
+          minute: g.minute ?? null,
+          stoppage: g.stoppage ?? null,
+          penalty: g.penalty === true,
+          ownGoal: g.ownGoal === true,
+          sourceId: minuteSourceId,
+          confidence: ms ? Math.min(confidence, record.confidence) : confidence,
+          ...(ms ? { sideSourceId: sourceId } : {}),
+        }))
+        if (record.scorers.length && JSON.stringify(record.scorers.map((g) => [g.playerId, g.minute])) !== JSON.stringify(list.map((g) => [g.playerId, g.minute]))) {
+          record.decided = [...(record.decided ?? []), { field: 'scorers', value: String(w.rule), sourceId, conflict: `witness|${entry.id}|scorers`, resolutionHe: String(w.noteHe ?? ''), decidedBy: `rule:${w.rule}`, decidedOn: String(w.recordedOn), overruled: [{ value: record.scorers.map((g) => `${g.nameHe ?? '?'} ${g.minute ?? ''}`.trim()).join(' · '), sourceId: record.scorers[0]?.sourceId as string, file: 'content/manual/match-scorers.json' }] }]
+        }
+        record.scorers = list
+        record.scorersDisputed = false
+        record.claims = record.claims.filter((c) => c.field !== 'scorers' && c.field !== 'scorers.minute')
+        fields.push('scorers')
+      }
+      if (Array.isArray(w.opponentScorers) && w.opponentScorers.length) {
+        record.opponentScorers = (w.opponentScorers as Row[]).map((g) => ({ nameHe: g.scorerNameHe ?? null, playerId: personOf(g.playerSlug)?.id ?? null, minute: g.minute ?? null, clubSlug: g.clubSlug ?? null, sourceId: minuteSourceId, ...(ms ? { sideSourceId: sourceId } : {}) }))
+        fields.push('opponentScorers')
+      }
+      if (w.shootout) {
+        const so = w.shootout as Row
+        const kicks = (so.kicks as Row[]).map((k) => ({
+          order: Number(k.order),
+          clubSlug: String(k.clubSlug),
+          nameHe: k.takerNameHe ?? null,
+          playerId: personOf(k.takerSlug)?.id ?? null,
+          outcome: k.outcome as 'scored' | 'saved' | 'missed' | 'woodwork',
+          keeperId: personOf(k.keeperSlug)?.id ?? null,
+          ...(k.decisive === true ? { decisive: true } : {}),
+        }))
+        const tally = (club: string) => kicks.filter((k) => k.outcome === 'scored' && (club === US ? k.clubSlug === US : k.clubSlug !== US)).length
+        if (tally(US) !== so.ours || tally('other') !== so.theirs) problems.push(`${WITNESS_FILE}: ${entry.id} shoot-out kicks do not add up to ${so.ours}-${so.theirs}`)
+        record.shootout = { ours: Number(so.ours), theirs: Number(so.theirs), kicks, sourceId }
+        fields.push('shootout')
+      }
+      if (Array.isArray(w.matchday) && w.matchday.length) {
+        record.matchday = (w.matchday as Row[]).map((d) => ({ kind: String(d.kind), clubSlug: d.clubSlug ?? null, beforeFinalWhistle: d.beforeFinalWhistle ?? null, noteHe: String(d.noteHe), sensitive: w.sensitive === true, sourceId }))
+        fields.push('matchday')
+      }
+      record.witness = [...(record.witness ?? []), { rule: String(w.rule), tier: rule.tier as 'witness' | 'owner', fields, sourceId, recordedOn: String(w.recordedOn), noteHe: String(w.noteHe ?? '') }]
+      if (!record.sourceIds.includes(sourceId)) record.sourceIds = [...record.sourceIds, sourceId].sort(byCodePoint)
+      record.confidence = Math.max(record.confidence, confidence)
     }
     matches.push(record)
     matchById.set(record.matchId, record)

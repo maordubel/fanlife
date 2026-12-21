@@ -31,6 +31,7 @@ import {STREET_SOLIDS} from '@/lib/life/hood/district/streetSolids'
 import {laneMarks} from '@/lib/life/hood/district/laneMarks'
 import {seatProp, type StreetSeats} from '@/lib/life/hood/district/streetSeats'
 import {dressScans, scanHidden} from './scans'
+import {FACADE_REPEAT, ROOF_UV, eraAirCon, facadeKit, facadeOffset, facadeUnits, kitHash, kitModel, kitSurface, splitRate} from './groundKit'
 
 type V = {x: number; z: number}
 export type DistrictCtx = {
@@ -118,7 +119,9 @@ const geo = (pos: number[], uv: number[], idx: number[], col?: number[]) => {
 }
 
 type PicWall = {a: V; e: V; L: number; nx: number; nz: number; h: number}
-type Wall = {streetName?:string|null; a: V; e: V; L: number; nx: number; nz: number; h: number; main: boolean; storeys: number}
+type Wall = {streetName?:string|null; a: V; e: V; L: number; nx: number; nz: number; h: number; main: boolean; storeys: number
+  /** the windows the wall really has (`wn` across, `wf` floors from the first), so the town's fronts can hang on them; a Tel Aviv block on pilotis */
+  wn?: number; wf?: number; pil?: boolean}
 const inside = (p: V[], q: V) => { let o = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const a = p[i]!, b = p[j]!; if ((a.z > q.z) !== (b.z > q.z) && q.x < (b.x - a.x) * (q.z - a.z) / (b.z - a.z) + a.x) o = !o } return o }
 /** distance from a point to a polyline (its segments, not its corners) */
 const segDist = (p: V[], q: V) => { let m = Infinity; for (let i = 0; i + 1 < p.length; i++) { const a = p[i]!, b = p[i + 1]!, dx = b.x - a.x, dz = b.z - a.z, l2 = dx * dx + dz * dz || 1, t = Math.max(0, Math.min(1, ((q.x - a.x) * dx + (q.z - a.z) * dz) / l2)); m = Math.min(m, Math.hypot(a.x + dx * t - q.x, a.z + dz * t - q.z)) } return m }
@@ -299,9 +302,16 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
       const key = tileKey(p[0]!)
       if (!blocks.has(key)) blocks.set(key, {pos: [], uv: [], col: [], idx: []})
       const {pos, uv, col, idx} = blocks.get(key)!
-      const tint = C(x.plaster[Math.floor(x.rnd() * x.plaster.length)]!), plinth = tint.clone().multiplyScalar(0.62), jitter = (x.rnd() - 0.5) * 1.2
+      const tint = C(x.plaster[Math.floor(x.rnd() * x.plaster.length)]!), jitter = (x.rnd() - 0.5) * 1.2
       const h = G.userData.pilotSurfaces && b.hm ? b.h : Math.max(3.4, b.h + jitter)
+      // the kit's towns: no two blocks in one render (each block a shade lighter or darker, by its id: no draw of the random stream);
+      // a Tel Aviv block of three floors or more near the way stands on pilotis, its ground floor an open shade behind columns
+      const bh = kitHash(b.id ^ 0x5bd1e995), pil = localCity && x.town === 'tlv' && b.kind !== 'civic' && h >= 9.5 && bh % 4 === 0 && rt.length > 1 && segDist(rt, b.p[0]!) < 160
+      if (x.town !== 'other') tint.multiplyScalar(0.84 + (bh >>> 8) % 25 / 100)
+      const plinth = tint.clone().multiplyScalar(pil ? 0.3 : 0.62)
       const civic = b.kind === 'civic' ? 0.92 : 1
+      // where this block starts in the facade kit's tile (groundKit.ts): its own bay and storey, by its id
+      const [du, dv] = facadeOffset(b.id)
       // walls: each edge as a plinth band and the wall above it
       let run = 0
       for (let i = 0; i < p.length; i++) {
@@ -310,7 +320,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
           if (y1 <= y0) continue
           const k = pos.length / 3
           pos.push(a.x, y0, a.z, e.x, y0, e.z, e.x, y1, e.z, a.x, y1, a.z)
-          uv.push(run / 4, y0 / 4, (run + L) / 4, y0 / 4, (run + L) / 4, y1 / 4, run / 4, y1 / 4)
+          uv.push(run / 4 + du, y0 / 4 + dv, (run + L) / 4 + du, y0 / 4 + dv, (run + L) / 4 + du, y1 / 4 + dv, run / 4 + du, y1 / 4 + dv)
           // Stable street-level staining baked into shared vertices. No extra material or frame work.
           for(let v=0;v<4;v++){
             const q=v===0||v===3?a:e
@@ -328,12 +338,14 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
         const namedFront=/^(?:Yefet|Herbert Samuel|Sderot Jerusalem|Αλεξάνδρας|Αναστάσιου Τσόχα|Π. Κυριάκου)$/i.test(st?.name??'')
         const pic = !!st && !namedFront && h<=13 && b.kind !== 'civic' && L >= 5 && h >= 6 && picWalls.length < (x.lite ? 220 : 480)
         if (pic) picWalls.push({a, e, L, nx, nz, h})
-        if (st && b.kind !== 'civic' && !pic) walls.push({streetName:st.name,a, e, L, nx, nz, h, main: namedFront || st.cls === 'primary' || st.cls === 'secondary' || st.cls === 'tertiary' || st.kind !== 'street', storeys: Math.max(1, Math.floor((h - 1.2) / 3.1))})
+        const wall: Wall | null = st && b.kind !== 'civic' && !pic ? {streetName:st.name,a, e, L, nx, nz, h, main: namedFront || st.cls === 'primary' || st.cls === 'secondary' || st.cls === 'tertiary' || st.kind !== 'street', storeys: Math.max(1, Math.floor((h - 1.2) / 3.1)), pil} : null
+        if (wall) walls.push(wall)
         // Short visible returns and courtyard sides get a sparser rhythm than the street.
         const sideWall=localCity && !st && L>5 && h>5 && b.kind!=='civic' &&
           rt.length>1 && segDist(rt,mid)<32
         if ((st || sideWall) && !pic && wins.length < (localCity ? (x.lite ? 12000 : 20500) : (x.lite ? 9000 : 16000))) {
           const ry = Math.atan2(nx, nz), n = Math.max(1,Math.floor((L - 1) / (sideWall ? 4.4 : 2.7)))
+          if (wall) { wall.wn = n; wall.wf = Math.max(0, Math.ceil((h - (localCity ? 1.45 : 1.2)) / 3.1) - 1) }
           for (let fl = 1; fl * 3.1 + (localCity ? 1.45 : 1.2) < h; fl++) for (let k = 0; k < n; k++) {
             const t = (k + 0.5) / n, px = a.x + (e.x - a.x) * t + nx * 0.05, pz = a.z + (e.z - a.z) * t + nz * 0.05
             wins.push({x: px, y: fl * 3.1 + 0.6, z: pz, ry, lit: x.rnd() < (x.night ? 0.42 : 0.08), warm: x.rnd() < 0.7})
@@ -345,7 +357,8 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
       { const xs = p.map(q => q.x), zs = p.map(q => q.z); roofs.push({c: {x: (Math.min(...xs) + Math.max(...xs)) / 2, z: (Math.min(...zs) + Math.max(...zs)) / 2}, h, r: Math.min(Math.max(...xs) - Math.min(...xs), Math.max(...zs) - Math.min(...zs)) / 2}) }
       const tri = THREE.ShapeUtils.triangulateShape(p.map(q => new THREE.Vector2(q.x, q.z)), [])
       const k = pos.length / 3, roof = tint.clone().multiplyScalar(0.78)
-      for (const q of p) { pos.push(q.x, h, q.z); uv.push(q.x / 4, q.z / 4); col.push(roof.r, roof.g, roof.b) }
+      // the roof reads one texel of the plain patch every facade tile keeps (never a slice of the wall's pipes or bands)
+      for (const q of p) { pos.push(q.x, h, q.z); uv.push(ROOF_UV[0], ROOF_UV[1]); col.push(roof.r, roof.g, roof.b) }
       for (const t of tri) idx.push(k + t[0]!, k + t[1]!, k + t[2]!)
     }
     // nearest the way first: windows (capped) go where he walks
@@ -353,6 +366,13 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
     const order = rt.length ? [...d.buildings].map(b => [b, far(b)] as const).sort((a, b) => a[1] - b[1]).map(e => e[0]) : d.buildings
     for (const b of order) draw(b)
     const material = keep(new THREE.MeshStandardMaterial({map: x.facadeTex, vertexColors: true, roughness: 0.95, side: THREE.DoubleSide}))
+    // Blender's facade kit (look/groundKit.ts): the town's wall, baked with its slab bands, pipes, patches and the rain's
+    // streaks, over the plaster above once it arrives; each block keeps its own colour (vertex colour x the kit)
+    if (x.town !== 'other') {
+      void kitSurface(material, facadeKit(x.town, G.userData.pilotSurfaces && x.year != null && x.year < 2000), {lite: x.lite, keep, repeat: FACADE_REPEAT, loader})
+      // the split units, beside the windows the street really has, as many as the street's years had (one draw)
+      const units = facadeUnits(wins, {lite: x.lite, keep, loader, rate: splitRate(x.year)}); if (units) G.add(units)
+    }
     for (const {pos, uv, col, idx} of Array.from(blocks.values())) {
       if (!idx.length) continue
       const m = addTile(geo(pos, uv, idx, col), material, 'district-buildings')
@@ -918,6 +938,8 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
       const skinMat = skinned
         ? new THREE.MeshStandardMaterial({map:screen, color: '#f1efea', roughness: 0.6, side: THREE.DoubleSide, emissive: new THREE.Color('#fff4e0'), emissiveIntensity: x.night ? 0.35 : 0})
         : new THREE.MeshStandardMaterial({color: '#d6d2c9', map: x.cityTex?.('concrete', 1, 1) ?? null, roughness: 0.92, side: THREE.DoubleSide})
+      // Blender's cladding / bare frame, baked (look/groundKit.ts): replaces the drawn panel once it arrives
+      void kitSurface(skinMat, skinned ? 'bloom-skin' : 'bloom-frame', {lite, keep})
       const skin = new THREE.Mesh(keep(geo(pos, uv, idx)), keep(skinMat))
       skin.name = skinned ? 'district-ground-skin' : 'district-ground-frame'; skin.castShadow = !lite; envelope.add(skin)
       // the east stand's second tier (gates 7, 7/8 and 8; groundEra.ts twoTier): its face rises over the rest of the ground,
@@ -963,6 +985,7 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
         facade(wp,wu,wi,0,11,4)
         const wall = new THREE.Mesh(keep(geo(wp, wu, wi)), keep(new THREE.MeshStandardMaterial({color: '#e2ddd2', map: x.cityTex?.('concrete', 1, 1) ?? null, roughness: 0.95, side: THREE.DoubleSide})))
         wall.name = 'district-ground-wall'; wall.receiveShadow = true; envelope.add(wall)
+        void kitSurface(wall.material, 'leoforos-wall', {lite, keep, repeat: 4 / 12})
         // Projecting shelter and exposed concrete outriggers on the two long elevations.
         const beams:Put[]=[],edges:Put[]=[]
         for(let i=1;i<closed.length;i++){
@@ -1032,6 +1055,7 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
         uv.push(0, 0, L / 6, 0, L / 6, 2, 0, 2); idx.push(k, k + 1, k + 2, k, k + 2, k + 3)
       }
       const slab = new THREE.Mesh(keep(geo(pos, uv, idx)), keep(new THREE.MeshStandardMaterial({color: '#a9a397', map: x.cityTex?.('concrete', 4, 6) ?? null, roughness: 0.95, side: THREE.DoubleSide})))
+      void kitSurface(slab.material, 'terrace-soffit', {lite, keep})
       slab.name = 'district-ground-underside'; slab.castShadow = !lite; slab.receiveShadow = true; envelope.add(slab)
     }
     // 2016–2018: shut for the rebuild (groundEra.ts closed; the clubs played in Netanya): the site's hoarding round the
@@ -1067,7 +1091,7 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
       for (const [mx, mz] of [[x0 - 8, z0 - 8], [x1 + 8, z0 - 8], [x0 - 8, z1 + 8], [x1 + 8, z1 + 8]] as const) { masts.push({x: mx, y: 22, z: mz, sx: 0.9, sy: 44, sz: 0.9}); heads.push({x: mx, y: 44.5, z: mz, ry: Math.atan2((x0 + x1) / 2 - mx, (z0 + z1) / 2 - mz), sx: 4.2, sy: 2.6, sz: 0.5}) }
     }
     if (masts.length) batch(envelope, keep, new THREE.CylinderGeometry(0.35, 0.7, 1, 6), std('#c9c6bf', {metalness: 0.5, roughness: 0.5}), masts, !lite, 'district-ground-masts')
-    if (heads.length) batch(envelope, keep, box.clone(), glow('#f4f6ff', x.night ? 2.4 : 0.9), heads, false, 'district-ground-floodlights')
+    if (heads.length) void kitModel(batch(envelope, keep, box.clone(), glow('#f4f6ff', x.night ? 2.4 : 0.9), heads, false, 'district-ground-floodlights'), 'floodlight-head', {lite, keep, alive: () => !!G.parent})
   }
 }
 
@@ -1632,9 +1656,14 @@ function dressFronts(x: DistrictCtx, G: THREE.Group, walls: Wall[], roofs: {c: V
     batch(G, keep, box.clone(), std('#ffffff'), [...slabs.map(p => ({...p, c: tint('#d8d2c6')})), ...parapets.map(p => ({...p, c: tint('#eee8dc')}))], !lite, 'district-parapet') }
   })
   // the air-conditioners: the nearest ones (walls sorted by the way home) are the real unit, the rest stay boxes
-  const acCap = lite ? 60 : 160, acNear = acs.slice(0, acCap)
-  realPieces(G, keep, 'aircon', batch(G, keep, box.clone(), std('#c9c6bf'), acNear), acNear, 'district-aircon')
-  batch(G, keep, box.clone(), std('#c9c6bf'), acs.slice(acCap))
+  // as many as the street's years had (lib/life/hood/era.ts: none before the window box, rare in the 80s); picked by place,
+  // so the random stream that laid them is untouched
+  // the real piece is a split condenser (Poly Haven exterior_aircon_unit): only in the split's years; before them the boxes
+  const {here: acHere, piece: acPiece} = eraAirCon(acs, x.year)
+  const acCap = lite ? 60 : 160, acNear = acHere.slice(0, acCap)
+  const acBoxes = batch(G, keep, box.clone(), std('#c9c6bf'), acNear)
+  if (acPiece) realPieces(G, keep, 'aircon', acBoxes, acNear, 'district-aircon')
+  batch(G, keep, box.clone(), std('#c9c6bf'), acHere.slice(acCap))
   // a planter or a crate of the day's fruit at the door of some shops on the way, and the shop's stool
   realPieces(G, keep, 'planter-2', [], planters, 'district-planter')
   realPieces(G, keep, 'folding-stool', [], stools, 'district-stool')
@@ -1983,6 +2012,41 @@ function dressKerbs(x: DistrictCtx, G: THREE.Group, d: District) {
 }
 
 
+/**
+ * The town's fronts were one batch of each kind for the whole 1.8 km of dressed walls: no culling ever left a balcony out,
+ * so every view paid for every one (21.12.2026, Hapoel 2005 on a phone: 350k of the street's 760k triangles). Each batch
+ * is now cut into the district's 192 m cells and its cells leave the lens as the district's own do (cityDetail): a small
+ * thing (a plant, a unit, a peg) at SMALL, the balconies, parapets, trisim and doors with the trim at MID. A batch the town
+ * updates every frame (`userData.live`: the TVs) stays whole.
+ */
+export function townCells(G: THREE.Group, fg: THREE.Object3D, keep: DistrictCtx['keep']): number {
+  // one id for the small things' cells and one for the trim's: each a fate of its own, which the bench checks (wholeSplit)
+  const small = ++WHOLE_ID, trim = ++WHOLE_ID
+  let made = 0
+  const span = 192, m4 = new THREE.Matrix4(), p3 = new THREE.Vector3(), s3 = new THREE.Vector3(), q4 = new THREE.Quaternion(), col = new THREE.Color()
+  const ims: THREE.InstancedMesh[] = []
+  fg.traverse(o => { const im = o as THREE.InstancedMesh; if (im.isInstancedMesh && im.count > 0 && !im.userData.live) ims.push(im) })
+  for (const im of ims) {
+    const cells = new Map<string, number[]>(); let big = 0
+    for (let i = 0; i < im.count; i++) {
+      im.getMatrixAt(i, m4); m4.decompose(p3, q4, s3); big = Math.max(big, s3.x, s3.y, s3.z)
+      const k = Math.floor(p3.x / span) + ':' + Math.floor(p3.z / span), c = cells.get(k); if (c) c.push(i); else cells.set(k, [i])
+    }
+    if (!im.geometry.boundingSphere) im.geometry.computeBoundingSphere()
+    const rad = (im.geometry.boundingSphere?.radius ?? 1) * big
+    for (const idx of cells.values()) {
+      const c = keep(new THREE.InstancedMesh(im.geometry, im.material, idx.length))
+      idx.forEach((i, j) => { im.getMatrixAt(i, m4); c.setMatrixAt(j, m4); if (im.instanceColor) { im.getColorAt(i, col); c.setColorAt(j, col) } })
+      c.computeBoundingSphere(); c.castShadow = im.castShadow; c.receiveShadow = im.receiveShadow; c.frustumCulled = true
+      c.name = im.name || 'district-town-front'; c.userData.noMirror = true
+      if (rad <= 0.9) { c.userData.detail = Math.max(0.4, rad); c.userData.whole = small } else { c.userData.mid = true; c.userData.whole = trim }
+      G.add(c); made++
+    }
+    im.removeFromParent(); im.dispose()
+  }
+  return made
+}
+
 /* ───────────── the town's own fronts on the real walls: town.ts builds them on a made-up straight row (every wall laid
    end to end on one side), and each piece is then carried to its real wall by that wall's own placement ───────────── */
 function dressTownFronts(x: DistrictCtx, G: THREE.Group, walls: Wall[], d: District, frame: {tick?: (sim: V, t: number, dt: number) => void}): number {
@@ -2001,7 +2065,7 @@ function dressTownFronts(x: DistrictCtx, G: THREE.Group, walls: Wall[], d: Distr
   const up = new THREE.Vector3(0, 1, 0)
   for (const w of walls.slice(0, N)) {
     const zc = z - w.L / 2
-    list.push({s: 1, zc, W: w.L, H: w.h, floors: w.storeys})
+    list.push({s: 1, zc, W: w.L, H: w.h, floors: w.storeys, grid: w.wn ? {n: w.wn, floors: w.wf ?? 0} : undefined, piloti: w.pil})
     // the wall's placement: local x = WALK is the wall, −x is out toward the street, z runs along it
     const n = new THREE.Vector3(w.nx, 0, w.nz), t = new THREE.Vector3((w.e.x - w.a.x) / w.L, 0, (w.e.z - w.a.z) / w.L)
     if (w.nx * t.z - w.nz * t.x > 0) t.negate()
@@ -2027,6 +2091,7 @@ function dressTownFronts(x: DistrictCtx, G: THREE.Group, walls: Wall[], d: Distr
     if (ls.isLineSegments) { const a = ls.geometry.attributes.position as THREE.BufferAttribute; for (let i = 0; i < a.count; i++) { p3.fromBufferAttribute(a, i); const s = slotAt(p3.z); if (s) { p3.applyMatrix4(s.M); a.setXYZ(i, p3.x, p3.y, p3.z) } } a.needsUpdate = true; ls.geometry.computeBoundingSphere(); ls.frustumCulled = true }
   })
   root.remove(fg); G.add(fg); fg.name = 'district-town-fronts'
+  townCells(G, fg, x.keep)
   frame.tick = (sim, t, dt) => { try { town.update(sim, t, dt) } catch { /* the laundry keeps still */ } }
   return N
 }

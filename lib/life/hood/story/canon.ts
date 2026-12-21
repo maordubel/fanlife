@@ -120,7 +120,8 @@ export const CANON_WORDS: Readonly<Record<string, string>> = {
   'story.canon.cb.bus': 'Last cup, you were on the 18:30 with a banner on your knees.',
   'story.canon.cb.second-half': 'Last cup you came in at the second half. Not this time.',
   'story.canon.cb.dads-set': 'Dad watched basketball once, for you. He hasn’t mentioned it. He hasn’t forgotten.',
-  'story.canon.cb.radio': 'Last final, a small radio far away. This one you’ll see.',
+  // the cup of that final was won (settled 21.12.2026, rule archive-owner-witness): the line may now say it came home
+  'story.canon.cb.radio': 'Last final, a small radio far away, and the cup still came home. This one you’ll see.',
   'story.canon.cb.walked-ahead': 'Last final you walked in ahead of him. He remembers.',
   'story.canon.cb.ofir': 'Ofir still asks what your face looked like that night.',
   'story.canon.cb.his-hand': 'Four days ago he held on past the whistle. He hasn’t really let go.',

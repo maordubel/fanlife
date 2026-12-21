@@ -10,7 +10,7 @@ import type {Rect} from '@/lib/life/rush/level'
 import {centred} from '@/lib/life/hood/district/level'
 import {districtGates} from '@/lib/life/hood/district/standGates'
 import {behindFront, prepareFronts} from '@/lib/life/hood/district/footprints'
-import {dressDistrict, wholeSplit} from '@/lib/life/rush-render/look/district'
+import {cityGlowTexture, dressDistrict, wholeSplit} from '@/lib/life/rush-render/look/district'
 import {SHADOW_LAYER} from '@/lib/life/rush-render/look/kit'
 import {bannedColour} from '@/lib/life/rush-render/colour'
 
@@ -88,7 +88,8 @@ window.__bench = {
       roadMat: new THREE.MeshStandardMaterial({map: noise('#4a4c50'), roughness: 0.4, metalness: 0.2, polygonOffset: true, polygonOffsetFactor: -2}),
       paveMat: new THREE.MeshStandardMaterial({map: noise('#b9b2a5'), roughness: 0.8}), facadeTex: noise('#ffffff'),
       plaster: ['#e8dcc4', '#d9cbb0', '#efe6d4', '#cdbfa6'], banned: h => bannedColour(h, {policy: o.policy, rivals: o.rivals}),
-      year: o.year, town: o.town})
+      // the glow the stage hands in (stage.ts): without it the town's fronts (balconies, trisim, doors, units) are not laid
+      year: o.year, town: o.town, glowTex: cityGlowTexture()})
     const build = performance.now() - t0
     dress.update(0); cull = dress.cull
     list = views(d)

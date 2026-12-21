@@ -103,6 +103,8 @@ const SHIPPED = [
   'public/life/city',
   // 19.12.2026 — real street scans of Tel Aviv-Yafo and Athens (rule life-real-scans-cc-by; manifest.json per piece)
   'public/life/scans',
+  // 21.12.2026 — the facade kit and the grounds' kit, built and baked in Blender from CC0 ambientCG sets (scripts/life/blender)
+  'public/life/blender',
 ]
 
 const KIND = new Set([
