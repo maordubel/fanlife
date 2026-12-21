@@ -1127,8 +1127,10 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   // the supporter: his own figure, or his car
   let child = spec.age < 13
   const heroOpts = {kit: true, scarf: true, band: !child && level.verb === 'run', pack: level.verb === 'run' || level.verb === 'find', roll: level.verb === 'carry', pants: '#2f3e5e', denim: true, eyes: 1, hair: HAIR[1], skinTone: SKIN_TONES[1], child, scale: child ? 0.78 : 0.94, noBlob: level.place === 'flat'}
+  // the stand-in walks his walk too (heroGait.ts standInStrut), with less sway under reduced motion
+  const heroStandIn = () => { const f = figOf(heroOpts); Object.assign(f.userData, {hero: true, reduced}); return f }
   const body0 = level.hood ? heroBody(spec.age) : {cast: child ? 'boy' as const : spec.age < 19 ? 'teen' as const : 'father' as const, height: child ? 1.42 : 1.76, child}
-  const hero = troupe ? troupe.make(body0.cast, {leadFallback:leadFallback(spec.age), top: skin.p, height: body0.height, child, scarf: scarfOf, pack: 'pack' in body0 ? body0.pack : true, rank: 0}, () => figOf(heroOpts)) : figOf(heroOpts)
+  const hero = troupe ? troupe.make(body0.cast, {leadFallback:leadFallback(spec.age), top: skin.p, height: body0.height, child, scarf: scarfOf, pack: 'pack' in body0 ? body0.pack : true, rank: 0, hero: true, reduced}, heroStandIn) : heroStandIn()
   let bicycle: THREE.Group | undefined, scooter: THREE.Group | undefined
   // riding (owner, 19.12.2026): the pedals' turn, the lean into a bend, and the height of his hips when he stands (measured
   // now and then while he walks: the saddle brings them down to it)
