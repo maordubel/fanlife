@@ -2,6 +2,10 @@
 import json, html, sys, shutil
 sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
 from devices import s_pitch, TEAR, bug_html
+from devices2 import DEVICES
+from transitions import TRANS, pick_trans, CHAPTERS
+sys.path.insert(0, __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', 'directors_room'))
+import looks as LOOKS
 from pathlib import Path
 
 E = html.escape
@@ -14,6 +18,9 @@ def build(cues_path, specs, out_dir, vo_wav, music_mp3, meta):
     total = round(cues[-1]['end'] + 1.2, 2)
     shutil.copy(vo_wav, out / 'assets/vo.wav'); shutil.copy(music_mp3, out / 'assets/music.mp3')
     clips, tl, caps = [], [], []
+    look = meta.get('look', 'gazette'); lk = LOOKS.L[look]; hist = []
+    for f in LOOKS.fonts(look):
+        shutil.copy(f'/home/claude/fanlife/public/fonts/{f}', out / 'assets/fonts' / f)
     starts = {c['id']: c['t'] for c in cues}
     order = [c['id'] for c in cues]
     for i, c in enumerate(cues):
@@ -25,9 +32,13 @@ def build(cues_path, specs, out_dir, vo_wav, music_mp3, meta):
         nxt = next((cues[j]['t'] for j in range(i + 1, len(cues)) if cues[j]['id'] in specs), total)
         dur = round(nxt - t0 + XF, 2)
         z = 10 + i
+        if sp['type'] == 'chapter':
+            sp = dict(sp, _chapter=lk['chapter'])
         h, anim = SCENE[sp['type']](sid, sp, t0, dur, c)
         clips.append(f'<div id="{sid}" class="clip" data-start="{t0:.2f}" data-duration="{dur:.2f}" data-track-index="{i%6+1}" style="z-index:{z}">{h}</div>')
-        tl.append(f"tl.fromTo('#{sid}',{{opacity:0}},{{opacity:1,duration:{XF},ease:E}},{t0:.2f});")
+        tr = sp.get('in') or pick_trans(lk['trans'], hist, sp['type'])
+        hist.append(tr)
+        tl.append(TRANS[tr](sid, t0))
         tl.extend(anim)
         for k, ln in enumerate(c['lines']):
             cid = f'cap_{sid}_{k}'
@@ -55,6 +66,10 @@ def build(cues_path, specs, out_dir, vo_wav, music_mp3, meta):
             sc_id, li, score, mn = ev[:4]
             cc = next(x for x in cues if x['id'] == sc_id); at = (cc['lines'][li]['t'] if li is not None else cc['t']) + (ev[4] if len(ev) > 4 else 0)
             tl.append(f"tl.set('#bugsc',{{textContent:{json.dumps(score)}}},{at:.2f});tl.fromTo('#bugsc',{{scale:1.35}},{{scale:1,duration:0.5,ease:S}},{at:.2f});tl.set('#bugmin',{{textContent:{json.dumps(mn)}}},{at:.2f});")
+    if lk['overlay'] != 'grain' and meta.get('grain', True):
+        LOOKS.overlay(lk['overlay'], f"/home/claude/bi/ov_{lk['overlay']}.png")
+        shutil.copy(f"/home/claude/bi/ov_{lk['overlay']}.png", out / 'assets/ov.png')
+        clips.append(f'<div id="ovl" class="clip" data-start="0" data-duration="{total}" data-track-index="7" style="z-index:391"><img src="assets/ov.png" style="position:absolute;left:0;top:0;width:1920px;height:1080px"></div>')
     if meta.get('grain', True):
         shutil.copy('/home/claude/bi/grain.png', out / 'assets/grain.png')
         clips.append(f'<div id="grain" class="clip" data-start="0" data-duration="{total}" data-track-index="7" style="z-index:390"><img src="assets/grain.png" style="position:absolute;left:0;top:0;width:1920px;height:1080px;opacity:.08;mix-blend-mode:overlay"></div>')
@@ -78,8 +93,30 @@ def build(cues_path, specs, out_dir, vo_wav, music_mp3, meta):
     doc = TEMPLATE.replace(':root{--paper:#F4ECD8;--ink:#141414;--red:#C8102E;', meta.get('root', ':root{--paper:#F4ECD8;--ink:#141414;--red:#C8102E;')).replace('%TOTAL%', str(total)).replace('%CLIPS%', '\n'.join(clips)).replace('%CHROME%', chrome) \
         .replace('%CAPS%', '\n'.join(caps)).replace('%TL%', '\n'.join(tl)).replace('%VODUR%', str(round(cues[-1]['end'], 2)))
     if meta.get('gold'): doc = doc.replace('--gold:#E8B300', '--gold:' + meta['gold'])
+    doc = doc.replace('</style>', LOOKS.css(look) + ('' if lk['grade'] == 'bw' else '.bw{filter:none}') + '</style>', 1)
+    if lk['grade'] != 'bw':
+        grade_assets(out, specs, lk['grade'], meta.get('accent', '#C8102E'))
     (out / 'index.html').write_text(doc)
     return total
+
+
+def grade_assets(out, specs, kind, accent):
+    """The look's photo grade, applied to the picture files the specs use (OpenCV, uint8), never a CSS filter."""
+    import cv2
+    names = set()
+    for sp in specs.values():
+        for k in ('img', 'bg'):
+            if sp.get(k): names.add(sp[k])
+        for k in ('a', 'b'):
+            if isinstance(sp.get(k), dict) and sp[k].get('img'): names.add(sp[k]['img'])
+        for t in sp.get('tiles', []):
+            names.add(t['img'])
+    h = accent.lstrip('#'); bgr = (int(h[4:6], 16), int(h[2:4], 16), int(h[0:2], 16))
+    for n in names:
+        f = out / 'assets' / n
+        im = cv2.imread(str(f))
+        if im is not None:
+            cv2.imwrite(str(f), LOOKS.grade(im, kind, bgr), [cv2.IMWRITE_JPEG_QUALITY, 90])
 
 
 def fmt_cap(t):
@@ -130,6 +167,9 @@ def s_paper(sid, sp, t0, dur, c):
 
 
 def s_chapter(sid, sp, t0, dur, c):
+    v = sp.get('_chapter', 'tear')
+    if v != 'tear':
+        return CHAPTERS[v](sid, sp, t0, dur, c)
     h = f'''<div class="full" style="background:var(--ink)"><div class="full"><img class="kb bw" src="assets/{sp['img']}" style="opacity:.35"></div>
 <div class="tear" style="position:absolute;left:-40px;top:268px;width:1480px;height:430px;background:var(--paper);clip-path:{TEAR}"></div>
 <div style="position:absolute;left:140px;top:300px;color:var(--ink)">
@@ -230,6 +270,7 @@ def s_clock(sid, sp, t0, dur, c):
 
 
 SCENE = {'photo': s_photo, 'paper': s_paper, 'chapter': s_chapter, 'map': s_map, 'score': s_score, 'grid': s_grid, 'clock': s_clock, 'pitch': s_pitch}
+SCENE.update(DEVICES)
 
 
 def o_link(ov):

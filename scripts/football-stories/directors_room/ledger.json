@@ -1,0 +1,8 @@
+{"films": [
+ {"slug": "ultras_ep1", "date": "2026-12-07", "structure": "chronicle", "look": "gazette", "hook": "tiny_door"},
+ {"slug": "ultras_ep2", "date": "2026-12-14", "structure": "chronicle", "look": "gazette", "hook": "the_object"},
+ {"slug": "ultras_ep3", "date": "2026-12-17", "structure": "countdown", "look": "gazette", "hook": "unfinished_count"},
+ {"slug": "ultras_ep4", "date": "2026-12-21", "structure": "countdown", "look": "gazette", "hook": "unfinished_count"},
+ {"slug": "pao_1986", "date": "2026-12-22", "structure": "countdown", "look": "gazette", "hook": "unfinished_count"},
+ {"slug": "celtic_2017", "date": "2026-12-23", "structure": "countdown", "look": "gazette", "hook": "unfinished_count"}
+]}
