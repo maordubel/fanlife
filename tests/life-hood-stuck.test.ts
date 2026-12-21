@@ -98,7 +98,7 @@ describe('every card has a way on', () => {
   })
   it('a card with nothing to draw goes on by itself', () => {
     expect(host).toMatch(/const storyBlank = screen === 'story'/)
-    expect(host).toMatch(/useEffect\(\(\) => \{ if \(!storyBlank\) return; const t = window\.setTimeout\(nextBeat, 0\)/)
+    expect(host).toMatch(/useEffect\(\(\) => \{ if \(!storyBlank\) return; const t = window\.setTimeout\(\(\) => \{ if \(shellRef\.current\.screen === 'story'\) nextBeat\(\) \}, 0\)/)
     // every gesture id has its answer in gestureShows (an id with no card is blank and goes on)
     const gs = host.slice(host.indexOf('const gestureShows'), host.indexOf('const storyBlank'))
     for (const id of ['long-way', 'scene', 'caption', 'eye', 'trip', 'print', 'after-loss']) expect(gs, id).toContain(`'${id}'`)

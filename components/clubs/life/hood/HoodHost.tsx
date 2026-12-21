@@ -2805,7 +2805,8 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
   }
   // a card with nothing to draw goes on by itself: never a blank story screen with no way out (audit 21.12.2026)
   const storyBlank = screen === 'story' && (beat ? (beat.k === 'gesture' ? !gestureShows(beat) : beat.k !== 'watch' && !(beat.k === 'aftermath' && noteNow) && !wayHomeCard && !cardOf(beat)) : !entry)
-  useEffect(() => { if (!storyBlank) return; const t = window.setTimeout(nextBeat, 0); return () => window.clearTimeout(t) }, [storyBlank, beats, nextBeat])
+  // the last card's close already sent storyDone on its own timer: only a card still on the story screen moves on, so nextBeat never runs twice
+  useEffect(() => { if (!storyBlank) return; const t = window.setTimeout(() => { if (shellRef.current.screen === 'story') nextBeat() }, 0); return () => window.clearTimeout(t) }, [storyBlank, beats, nextBeat])
   const giverMarks: MapGiver[] = (() => { const g = giversOf(play), ppl = level.hood!.people; return [...(g.main ? [{id: g.main, kind: 'main' as const}] : []), ...g.side.map(id => ({id, kind: 'side' as const}))].flatMap(x => { const p = ppl.find(q => q.id === x.id); return p ? [{id: x.id, x: p.x, z: p.z, kind: x.kind, label: `${names[x.id] ?? ''} · ${w(x.kind === 'main' ? 'story.map.next' : 'story.map.side')}`, letter: x.kind === 'main' ? '!' : '·'}] : [] }) })()
 
   return (
