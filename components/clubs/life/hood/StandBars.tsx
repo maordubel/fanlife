@@ -69,17 +69,11 @@ export function TerraceBar({w, seed, assist, reduced, paused, onEnd, onCue, voic
   )
 }
 
-export function ConcourseBar({w, view, companion, onMeet, onEnter, looked, onLook, gate, endName, onGate}: {gate?:'family'|'ultras'; endName?:string; onGate?:(gate:'family'|'ultras')=>void; w: W; view: ConcourseView; /** the companion's name as the life calls them */ companion: string | null; looked: boolean; onLook: () => void; onMeet: () => void; onEnter: () => void}) {
+/** U15 · the concourse under the stand: look, meet whoever came with him, go up to the walkway. Which stand it is was
+ *  settled in the street, at the gate he walked through (standRoute.ts, rule life-stand-gates): nothing here chooses it. */
+export function ConcourseBar({w, view, companion, onMeet, onEnter, looked, onLook}: {w: W; view: ConcourseView; /** the companion's name as the life calls them */ companion: string | null; looked: boolean; onLook: () => void; onMeet: () => void; onEnter: () => void}) {
   return (
     <section className={css.conc} aria-label={w('hood.concourse.title')} data-life="hood-concourse">
-      {onGate && <div role="group" aria-label={w('hood.gate.choose')} style={{display:'flex',gap:6,width:'100%',pointerEvents:'auto'}}>
-        {(['family','ultras'] as const).map(id=><button type="button" key={id}
-          className={css.btn+' min-h-tap'} aria-pressed={id===gate}
-          data-life={'hood-gate-'+id} onClick={()=>onGate(id)}
-          style={{flex:1,minHeight:44,background:id===gate?'var(--lg-cream)':'var(--lg-navy)',color:id===gate?'var(--lg-navy)':'var(--lg-cream)',borderRadius:8}}>
-          {id==='family'?w('hood.gate.family'):w('hood.gate.ultras',{end:endName??''})}
-        </button>)}
-      </div>}
       <div className={css.sign} data-open={looked} data-phase={view.phase}>
         <span className={css.arrow} aria-hidden="true" />
         <b>{w(view.sign)}</b>
