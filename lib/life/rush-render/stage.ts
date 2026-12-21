@@ -2424,7 +2424,13 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     // lay first, drop the copies only after two frames: the real material must take the cached program (usedTimes 2)
     // before the copy releases it, or three destroys it and the swap compiles in the frame after all
     const frame = (f: () => void) => (typeof requestAnimationFrame === 'function' ? requestAnimationFrame(() => f()) : setTimeout(f, 0))
-    void compileSafe(probe, cam, scene).finally(() => { lay(); frame(() => frame(() => { probe.children.forEach(c => (c as THREE.InstancedMesh).dispose?.()); copies.forEach(c => c.dispose()) })) })
+    // the copies go only once every real ground material has taken its program (frames can skip the draw: a held
+    // dialogue frame, a hidden tab), capped so a material that never draws doesn't keep them for ever
+    const drop = () => { probe.children.forEach(c => (c as THREE.InstancedMesh).dispose?.()); copies.forEach(c => c.dispose()) }
+    const took = () => grounds[name].every(m => !!(renderer.properties.get(m) as {currentProgram?: unknown}).currentProgram)
+    let waitN = 0
+    const wait = () => { if (gone || took() || ++waitN > 600) drop(); else frame(wait) }
+    void compileSafe(probe, cam, scene).finally(() => { lay(); frame(wait) })
   }
   for (const name of Object.keys(grounds) as SurfaceName[]) if (grounds[name].length) arrivals.track('ground-' + name, (SCN[name] && level.hood ? loadScn(name, lite ? 512 : 1024) : Promise.resolve(null)).then(sc => sc ? {s2: sc, scn: true} : loadSurface(name).then(s2 => ({s2, scn: false}))).then(({s2, scn}) => { if (s2) groundIn(name, s2, scn) }))
   // the kiln models (props.ts) take the place of the drawn pickups and bins when they arrive; the sticker keeps its printed face
@@ -2589,7 +2595,10 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
    *  whatever awaited it (the boot's warm) waited for ever. Here a missing program counts as ready and the wait is capped. */
   const compileSafe = (obj: THREE.Object3D, c: THREE.Camera, target?: THREE.Scene, capMs = 6000): Promise<void> => {
     let mats: Set<THREE.Material>
-    try { mats = renderer.compile(obj, c, target ?? null) as unknown as Set<THREE.Material> } catch { return Promise.resolve() }
+    // compiled against the composer's own target: the frame draws through RenderPass into it (no tone mapping, linear),
+    // so a compile against the screen (ACES, sRGB) keys a different program and the frame would build its own after all
+    const prevTarget = renderer.getRenderTarget()
+    try { renderer.setRenderTarget(composer.readBuffer); mats = renderer.compile(obj, c, target ?? null) as unknown as Set<THREE.Material> } catch { return Promise.resolve() } finally { renderer.setRenderTarget(prevTarget) }
     const t0 = performance.now()
     return new Promise(res => {
       const check = () => {

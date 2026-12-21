@@ -155,7 +155,10 @@ describe('wiring (source guards)', () => {
     expect(stage).toMatch(/const groundIn = /)
     expect(stage).toMatch(/compileSafe\(probe, cam, scene\)/)
     // the real material takes the program before the copy lets it go, or three destroys it and the swap compiles in frame
-    expect(stage).toMatch(/compileSafe\(probe, cam, scene\)\.finally\(\(\) => \{ lay\(\); frame\(\(\) => frame\(\(\) => \{[^}]*copies\.forEach\(c => c\.dispose\(\)\)/)
+    expect(stage).toMatch(/compileSafe\(probe, cam, scene\)\.finally\(\(\) => \{ lay\(\); frame\(wait\) \}\)/)
+    expect(stage).toMatch(/currentProgram/)
+    // the warm compiles against the composer's target, so its programs are the ones the frame uses
+    expect(stage).toMatch(/renderer\.setRenderTarget\(composer\.readBuffer\); mats = renderer\.compile/)
     expect(stage).toMatch(/freshTex/)
   })
   it('a look goes on at once only while unseen; cuts and the camera reach the troupe', () => {
