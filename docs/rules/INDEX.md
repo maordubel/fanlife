@@ -270,6 +270,7 @@ Adding a rule: write `docs/rules/<next number>.md` and add one line here under i
 - [owner-opens-clubs](owner-opens-clubs.md) · Only the owner opens a club to the public; archive work never does (14.11.2026)
 - [archive-official-source](archive-official-source.md) · An official source approves a record on its own: league, federation, competition, or the club's own site (13.11.2026, widened 14.11.2026)
 - [archive-single-source](archive-single-source.md) · A single source is enough; approvals are bookkeeping and never reach a reader (17.11.2026)
+- [archive-owner-witness](archive-owner-witness.md) · Archive: for Hapoel Tel Aviv 1998–2013 the owner's account settles any record in doubt (top confidence; his reading wins over a written one, which stays as the other reading); stamps cite this rule, never him (21.12.2026)
 - [archive-one-night](archive-one-night.md) · One record per match night, a daily self-refreshing league feed, and the archive door every game links through (12.11.2026)
 - [shop-live-mockups.md](shop-live-mockups.md) — the first picture of a product is the product in use; gallery with thumbnails and a glass
 - [studio-club-language](studio-club-language.md) · Studio films carry on-screen text in the club's own language under the English (16.11.2026)
