@@ -572,6 +572,8 @@
 "hood.banner.step": "שלב הושלם",
 "hood.boot": "פותחים את הרחוב",
 "hood.boot.err": "הרחוב לא הצליח להיפתח במכשיר הזה.",
+"hood.boot.leave": "עזוב",
+"hood.boot.retry": "נסה שוב",
 "hood.brain.drew.1": "זה יכול היה ללכת לכל צד.",
 "hood.brain.drew.2": "לוקחים את זה. יאללה, למשחק הבא.",
 "hood.brain.lost.1": "אף מילה על אתמול.",
