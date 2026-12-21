@@ -430,7 +430,7 @@
 #### The build-up · the title · age 48 · night
 
 > **HOOK (countdown):** *The street has been counting all week. Three. Two…*
-> *All week the street talks about one thing: the title.*
+> *All week the street talks about one thing: the title against Hearts.*
 > *Nobody to ring. It doesn’t matter. A night like this, you go anyway.*
 > *16 May 2026. The kind of night people talk about for years.*
 
@@ -464,14 +464,14 @@
 
 > **HOOK (paper):** *One night, a whole back page. Somewhere in it, a line that is yours.*
 > *The morning after. The back page is pegged up on the kiosk: “Celtic win the 56th league title after beating Hearts 3-1”.*
-> **Hughie:** What a night. Nobody on this street slept.
+> **Hughie:** Read the eleven out with me: Viljami Sinisalo, Kieran Tierney, Liam Scales, Auston Trusty, Alistair Johnston, Arne Engels, Callum McGregor, Sebastian Tounekti, Benjamin Nygren, Hyun-jun Yang and Daizen Maeda. Every one of them.
 
 - **Buy the paper and keep the back page** (needs 1 coins)
   - You fold it so the score is on the outside.
   - if he cannot: **Read it over somebody’s shoulder** — You read it twice over a stranger’s shoulder. He lets you. (You read the paper over a stranger’s shoulder.)
   - what stays: “The back page is yours: “Celtic win the 56th league title after beating Hearts 3-1”.” · -1 coins · keeps “The back page: “Celtic win the 56th league title after beating Hearts 3-1”” in the Box
 
-- **Sing last night’s song down the street**
+- **Sing the eleven, name by name**
   - The street joins in by the second line.
   - what stays: “You sang it down the street. The street sang back.” · reputation +1
 

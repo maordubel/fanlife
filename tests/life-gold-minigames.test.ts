@@ -185,7 +185,7 @@ describe('the scene talks back (banter)', () => {
 describe('a game in every way (way-acts.ts)', () => {
   it('every way of every mission plays something: an act on a line, a skill, the wall, or its own game', async () => {
     const {MISSIONS} = await import('@/lib/life/hood/story/director')
-    const {wayAct, CHAPTER_ACTS} = await import('@/lib/life/hood/story/way-acts')
+    const {wayAct, CHAPTER_ACTS, HAND_ACTS} = await import('@/lib/life/hood/story/way-acts')
     const {actAfterSay} = await import('@/lib/life/hood/story/script')
     const {CHALLENGES} = await import('@/lib/life/hood/story/challenge/table')
     const plain: string[] = [], count: Record<string, number> = {}
@@ -196,8 +196,8 @@ describe('a game in every way (way-acts.ts)', () => {
       if (!own && !w && a.steps.length) plain.push(`${m.id}/${a.id}`)
     }
     expect(plain).toEqual([])
-    // the written life's chapters are chosen by hand, every one of them a real act
-    for (const m of MISSIONS.filter(q => q.kind === 'main')) if (!m.id.endsWith('-wall') && m.id !== 'the-way-in') expect(CHAPTER_ACTS[m.id], m.id).toBeTruthy()
+    // the written life's chapters are chosen by hand, every one of them a real act (one game, or a hand's list way by way)
+    for (const m of MISSIONS.filter(q => q.kind === 'main')) if (!m.id.endsWith('-wall') && m.id !== 'the-way-in') expect(CHAPTER_ACTS[m.id] ?? HAND_ACTS[m.id], m.id).toBeTruthy()
     // variety: no one game is more than a fifth of the ways
     const total = Object.values(count).reduce((a, b) => a + b, 0)
     for (const [k, n] of Object.entries(count)) expect(n / total, k).toBeLessThan(0.2)

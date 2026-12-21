@@ -25,7 +25,8 @@ import {MISSIONS, SPINE, accept, endDay, isFinished, newLife, nextMissions, reso
 import type {Cond, Effect, Mission, StoryStep} from '@/lib/life/hood/story/types'
 import {STORY_WORDS} from '@/lib/life/hood/story/words'
 import {HOOD_WORDS} from '@/lib/life/hood/words'
-import {BEFORE_SAME_AGE, CORE} from '@/lib/life/hood/story/order'
+import {CORE} from '@/lib/life/hood/story/order'
+import {kindOf, storyOrder} from '@/lib/life/hood/story/story-order'
 import {TRACKS, trackOfMission, trackFlag, withTrack, stationId} from '@/lib/life/hood/story/tracks'
 import {CHILDHOOD, CHILDHOOD_SIDES, STANDING} from '@/lib/life/hood/story/childhood'
 import {TEEN, TEEN_SIDES, TEEN_STANDING} from '@/lib/life/hood/story/teen'
@@ -183,7 +184,6 @@ function sourceOf(m: Mission): {file: string; lines: string[]} {
   if (t) { const st = t.stations.find(x => stationId(t, x) === m.id); if (st) lines.unshift(`${t.key}#${st.n} (${st.year}, ${st.where})`) }
   return {file: `lib/life/hood/${file}`, lines: [...new Set(lines)]}
 }
-const kindOf = (m: Mission): string => trackOfMission(m.id) ? 'track' : localOf(m.id) ? 'local' : CORE.includes(m.id) ? 'shared' : pathSceneOf(m.id) ? 'path' : m.prep ? 'big-night-week' : m.kind === 'main' ? 'chapter' : m.kind === 'standing' ? 'standing' : 'small-job'
 
 /* ───────────── the engine's own code: which flags it writes and reads outside the data ───────────── */
 const CODE_DIRS = ['lib/life', 'components/clubs/life', 'app/clubs']
@@ -374,12 +374,7 @@ export function buildLedger(): Ledger {
     T(`walk ${club}`)
     /* the order of the story: by age; the spine and the shared chapters in their written order; a track in its own order */
     const spineIx = new Map(SPINE.flatMap((slot, i) => slot.map(id => [id, i] as const)))
-    const coreIx = new Map(CORE.map((id, i) => [id, i]))
-    const trackIx = new Map(t.stations.map((s, i) => [stationId(t, s), i]))
-    const rank = (m: Mission) => spineIx.get(m.id) ?? coreIx.get(m.id) ?? trackIx.get(m.id) ?? 999
-    const kindRank: Record<string, number> = {chapter: 0, shared: 1, track: 2, local: 3, path: 4, 'small-job': 5, 'big-night-week': 6, standing: 7}
-    const first = (m: Mission) => (BEFORE_SAME_AGE.has(m.id) ? 0 : 1)
-    const ordered = MINE.slice().sort((a, b) => a.age - b.age || first(a) - first(b) || kindRank[kindOf(a)]! - kindRank[kindOf(b)]! || rank(a) - rank(b) || a.id.localeCompare(b.id))
+    const ordered = storyOrder(club, MINE)
     /* what opens on what */
     const opens = new Map<string, Set<string>>()
     for (const m of MINE) for (const f of [...condFlags(m.needs).filter(f => (m.needs?.has ?? []).includes(f) || (m.needs?.any ?? []).includes(f))]) for (const src of MINE) if (src.id !== m.id && missionSets(src).includes(f)) { const s = opens.get(src.id) ?? new Set(); s.add(m.id); opens.set(src.id, s) }
