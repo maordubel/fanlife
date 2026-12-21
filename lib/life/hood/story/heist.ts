@@ -212,11 +212,14 @@ export function heistAhead(s: Pick<StoryState, 'done'>, ahead: readonly Mission[
 export function heistBeat(s: Pick<StoryState, 'flags' | 'done' | 'age'>, ahead: readonly Mission[], who: PersonId): {night: string; what: 'word' | 'table'} | null {
   const h = heistAhead(s, ahead)
   if (!h || s.flags[tableFlag(h.night)]) return null
+  // the week comes with the night's own age: a boy still living an earlier chapter is not sat down for it a year early
+  const age = ahead.find(m => m.id === h.night)?.age ?? s.age
+  if (age > s.age) return null
   const heard = !!s.flags[wordFlag(h.night)]
   if (!heard && who === h.word) return {night: h.night, what: 'word'}
   // (the last night's Monday talk is had first: until then the next week starts with the word, as it always did)
   if (!heard && streetAfter(s) !== null) return null
-  return who === tableWho(ahead.find(m => m.id === h.night)?.age ?? s.age) ? {night: h.night, what: 'table'} : null
+  return who === tableWho(age) ? {night: h.night, what: 'table'} : null
 }
 
 /** THE KITCHEN TABLE as it stands this week: each of the three things open (with the ways open to him now), being

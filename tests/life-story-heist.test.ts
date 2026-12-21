@@ -142,8 +142,12 @@ describe('the big night is a heist', () => {
     const s1 = play(s0, prepId('the-way-in', 'money'), 'coupon'), v1 = tableView(s1, ahead(s1), nextMissions(s1))!
     expect(v1.items[1]).toMatchObject({state: 'done', way: 'coupon'}); expect(v1.version).toBe('radio')
     const t = storyTalk(newPlay(s1), 'dad')
-    expect(t.nodes[t.start]!.line).toBe('story.heist.table.again')
-    // the errands only at the table; the lead (the night's own step) is also Dad's own offer behind "something else"
+    // what Dad has for him comes first (the lead among it); the table is one more choice beside it, before "not now"
+    const first = t.nodes[t.start]!.choices!.map(c => String(c.effect ?? c.key))
+    expect(first).toContain('hood:table')
+    expect(first.indexOf('hood:table')).toBeGreaterThan(0)
+    expect(first.at(-1)).toBe('story.talk.later')
+    // the errands only at the table; the lead (the night's own step) is also among Dad's own offers
     const effects = Object.values(t.nodes).flatMap(n => n.choices ?? []).map(c => String(c.effect))
     expect(effects.some(e => e.includes(prepId('the-way-in', 'thing')))).toBe(false)
     expect(effects.some(e => e.startsWith(`story:accept:${prepId('the-way-in', 'people')}:`))).toBe(true)
