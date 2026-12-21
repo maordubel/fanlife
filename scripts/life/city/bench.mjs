@@ -66,6 +66,7 @@ try {
     await page.goto(base, {waitUntil: 'load'})
     if (!await page.evaluate(() => !!window.__bench)) throw new Error('bench did not load: ' + errors.join(' | '))
     const info = await page.evaluate(o => window.__bench.run(o), {club, town: TOWN[club] || 'other', year, night, lite, w, h, policy, rivals})
+    for (const t of info.split ?? []) errors.push('parts of one thing leave the lens apart: ' + t)
     const dir = path.join(out, club); mkdirSync(dir, {recursive: true})
     const views = []
     for (let i = 0; i < info.views.length; i++) {

@@ -7,7 +7,7 @@
 import {describe, expect, it} from 'vitest'
 import {readFileSync} from 'node:fs'
 import * as THREE from 'three'
-import {cityDetail} from '@/lib/life/rush-render/look/district'
+import {cityDetail, fateOf, shareFate, wholeSplit} from '@/lib/life/rush-render/look/district'
 
 const cell = (x: number, z: number, ud: Record<string, unknown>) => {
   const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial(), 2)
@@ -45,11 +45,47 @@ describe('the district leaves the lens by kind (cityDetail)', () => {
     for (const z of [200, 1200]) { cull({x: 0, z}); expect([drawn(crown), drawn(lo)]).toEqual([false, true]) }
   })
 
-  it('a piece that arrives later joins the list', () => {
-    const G = new THREE.Group(), cull = cityDetail(G, true)
+  it('a piece that arrives later joins the list, even when it replaces a box one for one', () => {
+    const G = new THREE.Group(), box = cell(0, 0, {detail: 0.6}); G.add(box)
+    const cull = cityDetail(G, true)
     cull({x: 0, z: 0})
-    const piece = cell(0, 0, {detail: 0.6}); G.add(piece)
+    const piece = cell(0, 0, {detail: 0.6}); box.removeFromParent(); G.add(piece)
     cull({x: 0, z: 500}); expect(drawn(piece)).toBe(false)
+  })
+  it('the stage leaves the cut to the dress (no second, visible-based cull)', () => {
+    const stage = readFileSync('lib/life/rush-render/stage.ts', 'utf8')
+    expect(stage).not.toMatch(/updateCityDetails|cityDetails/)
+  })
+})
+
+describe('every part of one thing shares one fate (review of #884: a kiosk roof floated where its body had gone)', () => {
+  it('a small part takes the trim’s fate when another part is big', () => {
+    const body = cell(0, 0, {detail: 1.7}), window = cell(0, 0, {detail: 0.6}), roof = cell(0, 0, {mid: true})
+    expect(shareFate([body, window, roof])).toBe('mid')
+    expect([body, window, roof].map(fateOf)).toEqual(['mid', 'mid', 'mid'])
+    const G = new THREE.Group(); G.add(body, window, roof); const cull = cityDetail(G, true)
+    for (const z of [30, 120, 300, 900]) { cull({x: 0, z}); expect(new Set([body, window, roof].map(drawn)).size).toBe(1) }
+  })
+  it('a tree’s companions (painted ring, stake, fronds) are never cut while the tree stands', () => {
+    const lo = cell(0, 0, {}), trunk = cell(0, 0, {lod: lo, detail: 1.6}), stake = cell(0, 0, {detail: 2})
+    expect(shareFate([trunk, stake])).toBe('always')
+    expect(fateOf(stake)).toBe('always')
+  })
+  it('all-small things stay small', () => {
+    const a = cell(0, 0, {detail: 0.5}), b = cell(0, 0, {detail: 0.3})
+    expect(shareFate([a, b])).toBe('small')
+  })
+  it('the bench names a thing whose parts were split', () => {
+    const G = new THREE.Group(), roof = cell(0, 0, {mid: true, whole: 7}), body = cell(0, 0, {detail: 1, whole: 7})
+    roof.name = 'district-kiosk'; G.add(roof, body)
+    expect(wholeSplit(G)).toEqual(['district-kiosk: mid + small'])
+    shareFate([roof, body]); expect(wholeSplit(G)).toEqual([])
+  })
+  it('the kiosk, the shelter, the car, the globe lamp and the shop front are each laid as one thing', () => {
+    const src = readFileSync('lib/life/rush-render/look/district.ts', 'utf8')
+    const inWhole = (needle: string) => { const at = src.indexOf(needle); expect(at, needle).toBeGreaterThan(0); const open = src.lastIndexOf('whole(() => {', at), close = src.indexOf('\n  })', open); expect(open, needle).toBeGreaterThan(0); expect(close, needle).toBeGreaterThan(at) }
+    for (const n of ["kBody, !lite, 'district-kiosk'", 'kRoof)', "stools, false, 'district-kiosk-stools'", "roofs, !lite, 'district-bus-shelter'", 'signs)',
+      "gPoles, false, 'district-globe-lamp'", 'globes)', "shops, false, 'district-shopfront'", "'district-car-contact'", 'kroof)', 'caps)', "'district-trolley-wires'"]) inWhole(n)
   })
 })
 

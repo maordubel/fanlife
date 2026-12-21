@@ -10,7 +10,7 @@ import type {Rect} from '@/lib/life/rush/level'
 import {centred} from '@/lib/life/hood/district/level'
 import {districtGates} from '@/lib/life/hood/district/standGates'
 import {behindFront, prepareFronts} from '@/lib/life/hood/district/footprints'
-import {dressDistrict} from '@/lib/life/rush-render/look/district'
+import {dressDistrict, wholeSplit} from '@/lib/life/rush-render/look/district'
 import {bannedColour} from '@/lib/life/rush-render/colour'
 
 type View = {doorDistance?: number; name: string; x: number; y: number; z: number; tx: number; ty: number; tz: number}
@@ -92,7 +92,8 @@ window.__bench = {
     dress.update(0); cull = dress.cull
     list = views(d)
     await new Promise(r => setTimeout(r, 1500)) // textures arrive
-    return {build: Math.round(build), views: list.map(v => v.name), buildings: d.buildings.length, streets: d.streets.length}
+    // every part of one thing shares one fate (a kiosk's roof never stays where its body has gone)
+    return {build: Math.round(build), views: list.map(v => v.name), buildings: d.buildings.length, streets: d.streets.length, split: wholeSplit(dress.group)}
   },
   async shot(i) {
     const v = list[i]!
