@@ -15,9 +15,22 @@
    "category": "europe",
    "matchNaturalKey": "2001/02|גביע-אופא|הפועל-תל-אביב|מילאן|רבע גמר משחק 1",
    "bodyHe": "ברבע גמר גביע אופ\"א, באצטדיון GSP בניקוסיה, סרגיי קלשצ'נקו הבקיע בדקה ה-32 מבישול של יוסי אבוקסיס — הפועל תל אביב 1 — מילאן 0. במשחק הגומלין בסן סירו הפכה מילאן את התוצאה, מילאן 2 — הפועל תל אביב 0, והעפילה במצטבר בשער אחד.",
-   "confidence": 2,
+   "confidence": 3,
    "sourceUrl": "https://www.uefa.com/uefaeuropaleague/news/0183-0eaa43ba228a-d6fe8d77e124-1000--clescenko-stuns-milan/",
-   "sourceTitle": "UEFA report"
+   "sourceTitle": "UEFA report",
+   "venueHe": "ניקוסיה, קפריסין",
+   "scorersHe": [
+    "סרגיי קלשנקו"
+   ],
+   "approval": {
+    "rule": "archive-owner-witness",
+    "facts": [
+     "venueHe",
+     "scorersHe",
+     "score 1-0"
+    ],
+    "confidence": 3
+   }
   },
   {
    "slug": "בנפיקה-2010",

@@ -3,7 +3,7 @@
  "bankVersion": 11,
  "builtFrom": {
   "playerMasterSha": "a083e81e274b0d2b",
-  "matchMasterSha": "2e7ff4279bb4eb3b"
+  "matchMasterSha": "6bb3c89eb5d601d2"
  },
  "rules": {
   "minConfidence": 2,

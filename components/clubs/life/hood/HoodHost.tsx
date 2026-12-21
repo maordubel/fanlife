@@ -20,14 +20,17 @@ import {cityLevel} from '@/lib/life/hood/district/level'
 import {BUS, beside, cumOf, droneK, shelterOf, rideFrom, rideTo, stopNear} from '@/lib/life/hood/district/bus'
 import {openStep, personNear, startHood, stepHood, type HoodEvent, type HoodRun} from '@/lib/life/hood/run'
 import {HOOD_WORDS, hoodWord, type HoodKey} from '@/lib/life/hood/words'
-import {IDLE, STEP, doorReturn, handBack, openGround, standSpot, stepTarget, streetYawAt, type Input} from '@/lib/life/rush/sim'
+import {IDLE, STEP, doorReturn, handBack, openGround, standSpot, stepTarget, streetYawAt, walkPace, type Input} from '@/lib/life/rush/sim'
+import {heroBody} from '@/lib/life/rush-render/human/age'
 import type {PersonId, PlaceId} from '@/lib/life/hood/types'
 import {accentFor, brandAccent, hotFor, cleanName, initialShell, isCrane, isFull, reduce, type Shell, type ShellEvent} from '@/lib/life/hood/shell'
 import {advance, choose, feelOf, nodeOf, talkScript, type TalkChoice, type TalkScript} from '@/lib/life/hood/talk'
 import {AIM, THREE_FLAG, ballAim, ballYours, hoodAmbient, stepAmbient, type AmbState} from '@/lib/life/hood/ambient'
 import {bagOf} from '@/lib/life/hood/bag'
 import {hudTarget, metresTo, ringProgress, routeTo} from '@/lib/life/hood/district'
-import {browserStore, DEFAULT_SETTINGS, markOpen, parseSave, readSave, readSettings, restore, snapshot, restorePrev, wasCutOff, writeSave, writeSettings, type HoodSave, type HoodSettings} from '@/lib/life/hood/save'
+import {bootPrefs, pickQuality} from '@/lib/life/hood/bootPrefs'
+import type {SettleReport} from '@/lib/life/rush-render/arrivals'
+import {browserStore, DEFAULT_SETTINGS, markOpen, parseSave, readSave, restore, snapshot, restorePrev, wasCutOff, writeSave, writeSettings, type HoodSave, type HoodSettings} from '@/lib/life/hood/save'
 import {choose as chooseLife, claimSigned, pullLife, syncLife} from '@/lib/life/hood/cloud'
 import {CloudCard} from './CloudCard'
 import type {Quality, Stage} from '@/lib/life/rush-render/stage'
@@ -206,6 +209,7 @@ import {noteFlag, noteHow, noteOf} from '@/lib/life/hood/note'
 import {BEEN, notebookOf, tracksGiver} from '@/lib/life/hood/notebook'
 import {offerNow, stepSpot} from '@/lib/life/hood/opening'
 import {stickAt as stickPush, STICK} from '@/lib/life/hood/stick'
+import {strollShare, strutStart, strutStep} from '@/lib/life/hood/strut'
 import {hoodWay} from '@/lib/life/hood/way'
 import {GUIDE, edgeAt, guideStep, isLost, newGuide, tipKey, whatNow, type Guide, type GuideEv} from '@/lib/life/hood/guide'
 import {CHANT, CHANT_BEST, canChant, chantAim, chantFlag, chantPress, chantStart, chantStep, type Chant, type ChantEvent} from '@/lib/life/hood/chant'
@@ -247,6 +251,12 @@ const lifeInstall = (w: (k: string) => string): InstallLabels => ({install: w('h
 
 // one alias map for the name plate, the face and the lips: Ofir is the mate, never the hero's child
 const SPEAKER_ALIAS: Readonly<Record<string, string>> = {kobi: 'dad', ofir: 'mate', pogi: 'hero', shopkeeper: 'kiosk'}
+/** his walk's share of the street's pace (strut.ts), worked out once per age and level, never on every fixed step */
+function strollOf(m: {age: number; level: unknown; share: number}, age: number, lv: Parameters<typeof walkPace>[0]): number {
+  if (m.age !== age || m.level !== lv) { m.age = age; m.level = lv; m.share = strollShare(heroBody(age), walkPace(lv)) }
+  return m.share
+}
+
 export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, district = null, mark = null, seed = 1, time = 'dusk', clockAt, quality, reduced = false, probe, start = 'title', people = 'human', chapterAt}: HoodHostProps) {
   if(rehearsal){chapterAt=rehearsal;start='play'}
   const takeRef=useRef<HoodSave|null>(null)
@@ -287,6 +297,10 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
   const stickPaint = useRef(false)
   const keys = useRef<Record<string, boolean>>({}), act = useRef(false), stick = useRef({id: -1, ox: 0, oy: 0, x: 0, y: 0})
   const camRef = useRef<'chase' | 'eyes'>('chase'), sprintRef = useRef(false)
+  // his own walk (strut.ts): a step or a half push is a walk, the stick held all the way rolls him up into an easy jog
+  const strutRef = useRef(strutStart()), strutIn = useRef<Input>({...IDLE})
+  // his walk's share of the street's pace, worked out once per age (and level), never on every fixed step
+  const strollMemo = useRef<{age: number; level: unknown; share: number}>({age: -1, level: null, share: 0})
   const hud = {arrow: useRef<HTMLElement | null>(null), dist: useRef<HTMLElement | null>(null), map: useRef<HTMLCanvasElement | null>(null), ring: useRef<SVGCircleElement | null>(null), clock: useRef<HTMLElement | null>(null), acts: useRef<HTMLDivElement | null>(null)}
 
   const shellRef = useRef<Shell>(initialShell)
@@ -296,7 +310,11 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
   const endOpenRef = useRef(false); endOpenRef.current = endOpen
   // the kitchen table of a big night (TableCard): open from Dad's line at home, or from the HUD while the night is ahead
   const [tableOn, setTableOn] = useState(false)
+  // the first render keeps the defaults (it must match the server's: hydration); the saved settings, the pointer and the OS's
+  // reduced motion are read in the start effect, and the picture waits for them (`prefsOn`, bootPrefs.ts): it used to start
+  // building on the defaults and be built a second time on a new canvas when the real ones came
   const [settings, setSettings] = useState<HoodSettings>(DEFAULT_SETTINGS)
+  const [prefsOn, setPrefsOn] = useState(false)
   // the texts on the screen in his own language (lang.ts); the game, films and voices stay English. Until a table is in, English.
   const langEff: Lang = settings.lang ?? clubLang(club.id)
   const [langGen, setLangGen] = useState(0)
@@ -342,7 +360,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
   // his HUD layout (hud.ts): thumb side, text size, how thick the glass is; the glass and the knock's length are read every frame
   const [hudPrefs, setHudPrefs] = useState<HudPrefs>(DEFAULT_HUD), hudPrefsRef = useRef<HudPrefs>(DEFAULT_HUD), knockOf = useRef(0), nearNow = useRef(false), underRef = useRef<number | null>(null), underK = useRef<(number | null)[]>([null, null, null])
   const [osReduced, setOsReduced] = useState(false), [touch, setTouch] = useState(false), [coarse, setCoarse] = useState(false)
-  const [bootK, setBootK] = useState(0), bootT0 = useRef(typeof performance !== 'undefined' ? performance.now() : 0), warmRep = useRef<{textures: number; programs: number; ms: number; boot: number; at: number} | null>(null)
+  const [bootK, setBootK] = useState(0), bootT0 = useRef(typeof performance !== 'undefined' ? performance.now() : 0), warmRep = useRef<{textures: number; programs: number; ms: number; boot: number; at: number; /** what the card waited for (arrivals.ts) */ settle?: SettleReport | null} | null>(null)
   const [cam, setCam] = useState<'chase' | 'eyes'>('chase'), [error, setError] = useState(false), [ready, setReady] = useState(false), [bootGone, setBootGone] = useState(false), [opening, setOpening] = useState(false), openAt = useRef<number | null>(null), lastOpen = useRef<number | null>(null)
   const [sprintOn, setSprintOn] = useState(false), [ghost, setGhost] = useState(true), [stickAt, setStickAt] = useState<{x: number; y: number; dx: number; dy: number} | null>(null)
   const [jobState, setJobState] = useState<HoodRun['job']>('idle'), [objIx, setObjIx] = useState(-1)
@@ -485,7 +503,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
   // a device whose GPU could not build the full street drops to the light one for this visit (on a new canvas: never the card)
   const [gpuDown, setGpuDown] = useState(false)
   const builtOnce = useRef(false), [rebuilding, setRebuilding] = useState(false)
-  const wantQuality: Quality = gpuDown ? 'lite' : settings.quality ?? quality ?? (coarse || district ? 'lite' : 'high')
+  const wantQuality: Quality = pickQuality({gpuDown, saved: settings.quality, asked: quality, coarse, district: !!district})
   // a new picture quality rebuilds the whole street (its own canvas and every shader), so it is taken once, when he leaves
   // the settings, behind the loading card, and never on each tap in them (owner's report, 19.12.2026: "it freezes on every
   // switch between qualities")
@@ -1704,11 +1722,15 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
   useEffect(() => {
     const memory=new Map<string,string>()
     storeRef.current = rehearsal ? {getItem:k=>memory.get(k)??null,setItem:(k,v)=>{memory.set(k,v)},removeItem:k=>{memory.delete(k)}} : browserStore()
-    setSettings(readSettings(storeRef.current))
+    // the real preferences, and the picture's quality and motion from them, in one batch: the picture effect below builds
+    // only once `prefsOn` is set, so it is built once, with these (bootPrefs.ts)
+    { const p = bootPrefs({store: storeRef.current, media: q => window.matchMedia(q).matches})
+      setSettings(p.settings); setTouch(p.coarse); setCoarse(p.coarse); setOsReduced(p.osReduced)
+      setQualityEff(pickQuality({gpuDown: false, saved: p.settings.quality, asked: quality, coarse: p.coarse, district: !!district}))
+      setReducedStage(reduced || p.settings.reduced || p.osReduced); setPrefsOn(true) }
     { const hp = readHud(storeRef.current); setHudPrefs(hp); hudPrefsRef.current = hp }
     let live = true
     loadFlow().then(m => { if (live) setFlow(m) }).catch(() => undefined)
-    try { setTouch(window.matchMedia('(pointer: coarse)').matches); setCoarse(window.matchMedia('(pointer: coarse)').matches) } catch { /* no media queries */ }
     let mq: MediaQueryList | null = null
     const f = () => setOsReduced(!!mq?.matches)
     try { mq = window.matchMedia('(prefers-reduced-motion: reduce)'); f(); mq.addEventListener('change', f) } catch { /* nothing */ }
@@ -1755,7 +1777,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
   useEffect(() => {
     let alive = true
     const canvas = canvasRef.current
-    if (!canvas) return
+    if (!canvas || !prefsOn) return
     // the people are real skinned humans: the boy and his father are fetched before the picture is built (the rest arrive
     // behind them); a kit that cannot be had leaves the code-built figures, and nothing waits on a file for ever
     setBootK(0.05)
@@ -1776,12 +1798,17 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
         const t0 = performance.now()
         // (the QA stand's `nowarm=1` keeps the old way, to measure against)
         if (probe && new URLSearchParams(window.location.search).get('nowarm') === '1') { warmRep.current = {textures: 0, programs: 0, ms: 0, boot: Math.round(performance.now() - bootT0.current), at: 0}; setBootK(1); setReady(true); setRebuilding(false); return }
-        st.warm(k => { if (alive) setBootK(0.55 + 0.45 * k) }).then(r => { if (!alive) return; warmRep.current = {...r, boot: Math.round(performance.now() - bootT0.current), at: Math.round(performance.now() - t0)}; setBootK(1); setReady(true); setRebuilding(false) }, () => { if (alive) { setReady(true); setRebuilding(false) } }) } catch (e) { /* (said aloud on the QA stand: a street that cannot be drawn is a bug to read, not a card to shrug at) */ if (probe) console.error('life:stage', e); setError(true); setRebuilding(false) }
+        // what is still on its way (the ground's and the facades' pictures, his look, the full city) is waited for a little
+        // first, so it is warmed with the rest and never arrives in front of him; never forever, never the error card
+        setBootK(0.58)
+        let settle: SettleReport | null = null
+        const settled = st.settle ? st.settle().then(r => { settle = r }, () => undefined) : Promise.resolve()
+        settled.then(() => alive ? st.warm(k => { if (alive) setBootK(0.62 + 0.38 * k) }) : Promise.reject(new Error('gone'))).then(r => { if (!alive) return; warmRep.current = {...r, settle, boot: Math.round(performance.now() - bootT0.current), at: Math.round(performance.now() - t0)}; setBootK(1); setReady(true); setRebuilding(false) }, () => { if (alive) { setReady(true); setRebuilding(false) } }) } catch (e) { /* (said aloud on the QA stand: a street that cannot be drawn is a bug to read, not a card to shrug at) */ if (probe) console.error('life:stage', e); setError(true); setRebuilding(false) }
     }).catch(() => { if (alive) { setError(true); setRebuilding(false) } })
     const onResize = () => stageRef.current?.resize(canvas.clientWidth || window.innerWidth, canvas.clientHeight || window.innerHeight)
     window.addEventListener('resize', onResize)
     return () => { alive = false; window.removeEventListener('resize', onResize); stageRef.current?.dispose(); stageRef.current = null }
-  }, [level, spec, club.skin, qualityEff, reducedStage, people, probe])
+  }, [level, spec, club.skin, qualityEff, reducedStage, people, probe, prefsOn])
   // the player's body follows the story's age: a boy, a teenager, a man (time passing is seen, not only told)
   const age = play.state.age
   useEffect(() => { if (ready) stageRef.current?.setAge(age) }, [ready, age])
@@ -1939,7 +1966,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
           const waiting = discoverCity && run.job === 'active' && !pg0 && !wk && !waypointRef.current && !feelRef.current.ch && !actOpen.current &&
             shellRef.current.screen === 'playing' ? level.steps[run.sim.step] : null
           const greet = waiting?.kind === 'talk' && Math.hypot(waiting.x-run.sim.x,waiting.z-run.sim.z)<waiting.r*.7
-          const ev = stepHood(run, driving || (discoverCity && busRef.current) || busPickRef.current !== null ? IDLE : greet ? {...IDLE,act:true} : mounted ? {...input,ride:mode} : input)
+          const ev = stepHood(run, driving || (discoverCity && busRef.current) || busPickRef.current !== null ? IDLE : greet ? {...IDLE,act:true} : mounted ? {...input,ride:mode} : input === base ? strutStep(strutRef.current, Object.assign(strutIn.current, input), STEP, strollOf(strollMemo.current, playRef.current.state.age, run.level), run.sim.stamina > 0.05) : input)
           if (cr && driving) { run.sim.x = cr.car.x; run.sim.z = cr.car.z; run.sim.heading = cr.car.heading; run.sim.vx = Math.sin(cr.car.heading) * cr.car.v; run.sim.vz = Math.cos(cr.car.heading) * cr.car.v }
           if (shellRef.current.screen === 'playing' && ambRef.current) for (const ae of stepAmbient(ambRef.current, run.sim, input.act, STEP)) {
             // three at the wall (ambient.ts): each shot is heard, and the three are counted on the glass; his best is kept

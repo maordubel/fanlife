@@ -4,7 +4,10 @@
  * Overture Maps: OpenStreetMap + ML footprints) stood up at their heights, so the street no longer ends in an empty plain
  * before the horizon's painted roofs.
  *
- * Lazy: nothing is fetched or built until the street has been open a moment, and the street never waits for it.
+ * Lazy and soft: fetched as the street is built, decoded and stood up a few milliseconds at a time in the browser's idle time
+ * (rush-render/slices.ts), its programs built while it is still hidden, then faded in (owner's report, Panathinaikos
+ * 21.12.2026: the whole city used to be built in one long task 1.5 s after opening, and to appear between two frames).
+ * Neither the boot card nor the street waits for it.
  * Cost: TWO draws. One merged, non-indexed, vertex-coloured mesh of extruded footprints (walls and a flat roof), the
  * nearest and tallest first up to a triangle budget (150k high, 60k lite); one flat mesh of the roads and parks round them.
  * Lambert + fog, no shadows. Colours: Tel Aviv's whites and plaster greys, Athens' warmer render; never a yellow (each also
@@ -12,6 +15,7 @@
  */
 import * as THREE from 'three'
 import {scanCovers} from './scans'
+import {runSliced, drain, type IdleSchedule} from '../slices'
 import type {District} from '@/lib/life/hood/district/build'
 import {loadWide, type WideCity} from '@/lib/life/hood/district/wide'
 
@@ -28,7 +32,16 @@ const ROAD = '#5d616a', PARK = '#6f8f5a', SAND = '#d9ccb0', WATER = '#4f7f9c'
 
 export type WideDress = {/** QA: what was stood up */ probe(): {buildings: number; triangles: number; ground: number} | null; dispose(): void}
 
-type Ctx = {group: THREE.Group; district: District; lite: boolean; banned: (hex: string) => boolean; /** ms after the street opens */ delay?: number}
+type Ctx = {group: THREE.Group; district: District; lite: boolean; banned: (hex: string) => boolean; /** ms after the street opens before the work starts (default: at once, in idle time) */ delay?: number
+  /** builds the meshes' programs while they are hidden (the stage's compile); without it they are shown as soon as they are stood up */
+  prepare?: (obj: THREE.Object3D) => Promise<void>
+  /** the idle-time scheduler (tests pass their own) */
+  schedule?: IdleSchedule
+  /** stand the meshes up off the camera's layer (dressWideCity shows them when their programs are built) */
+  hidden?: boolean}
+
+/** how long the full city takes to come in out of the haze, ms */
+export const WIDE_FADE_MS = 900
 
 /** the footprint's turn: +1 counter-clockwise in x/z */
 /** a triangle's corners in the order whose face looks up (+y) */
@@ -38,21 +51,70 @@ const up = (p: Float32Array, a: number, b: number, c: number): [number, number, 
 }
 const signedArea = (p: Float32Array) => { let a = 0; for (let i = 0, n = p.length / 2, j = n - 1; i < n; j = i++) a += p[j * 2]! * p[i * 2 + 1]! - p[i * 2]! * p[j * 2 + 1]!; return a / 2 }
 
-export function dressWideCity(x: Ctx): WideDress {
-  let gone = false, built: {meshes: THREE.Mesh[]; buildings: number; triangles: number; ground: number} | null = null
-  const timer = setTimeout(() => { void loadWide(x.district.club).then(c => { if (!gone && c) built = standWide(x, c) }) }, x.delay ?? 1500)
+export function dressWideCity(x: Ctx): WideDress & {/** resolves once the city stands (shown or fading in), or there is none; never rejects */ ready: Promise<void>} {
+  let gone = false, built: {meshes: THREE.Mesh[]; buildings: number; triangles: number; ground: number} | null = null, stand: {cancel(): void} | null = null, raf = 0
+  let open!: () => void
+  const ready = new Promise<void>(r => { open = r })
+  const sliced = <T,>(steps: Iterator<void, T>) => runSliced(steps, {schedule: x.schedule})
+  const start = () => {
+    // the decode is shared with the map (wide.ts's cache), so it is never cancelled: it finishes in idle time even if he leaves
+    void loadWide(x.district.club, steps => sliced(steps).done).then(c => {
+      if (gone || !c) { open(); return }
+      const run = sliced(standWideSteps({...x, hidden: true}, c)); stand = run
+      return run.done.then(async b => {
+        stand = null
+        if (gone) { drop(b.meshes); return }
+        built = b
+        await (x.prepare ? fadeReady(b.meshes, x.prepare) : Promise.resolve())
+        if (gone) return
+        fadeIn(b.meshes)
+      })
+    }).catch(() => undefined).finally(() => open())
+  }
+  const timer = x.delay ? setTimeout(start, x.delay) : null
+  if (!x.delay) start()
+  /** both programs, the fading (transparent) one and the standing (opaque) one, built before the first frame shows it */
+  const fadeReady = async (meshes: THREE.Mesh[], prepare: (o: THREE.Object3D) => Promise<void>) => {
+    const root = new THREE.Group(); root.children = meshes // a view for the compiler, never parented
+    try {
+      await prepare(root)
+      for (const m of meshes) { const mt = m.material as THREE.Material; mt.transparent = true; mt.needsUpdate = true }
+      await prepare(root)
+    } catch { /* drawn on first use instead */ } finally { root.children = [] }
+  }
+  const fadeIn = (meshes: THREE.Mesh[]) => {
+    const mats = meshes.map(m => m.material as THREE.Material)
+    for (const mt of mats) { mt.transparent = true; mt.opacity = 0; mt.depthWrite = true; mt.needsUpdate = true }
+    for (const m of meshes) m.layers.enable(0)
+    const t0 = performance.now(), raf_ = typeof requestAnimationFrame === 'function' ? requestAnimationFrame : (f: FrameRequestCallback) => setTimeout(() => f(performance.now()), 16) as unknown as number
+    const step = () => {
+      if (gone) return
+      const k = Math.min(1, (performance.now() - t0) / WIDE_FADE_MS)
+      for (const mt of mats) mt.opacity = k * k * (3 - 2 * k)
+      if (k < 1) { raf = raf_(step); return }
+      // standing: opaque again (no sorting, the program built above), as cheap as it ever was
+      for (const mt of mats) { mt.opacity = 1; mt.transparent = false; mt.needsUpdate = true }
+    }
+    raf = raf_(step)
+  }
+  const drop = (meshes: THREE.Mesh[]) => { for (const m of meshes) { m.removeFromParent(); m.geometry.dispose(); (m.material as THREE.Material).dispose() } }
   return {
+    ready,
     probe: () => built && {buildings: built.buildings, triangles: built.triangles, ground: built.ground},
     dispose() {
-      gone = true; clearTimeout(timer)
-      for (const m of built?.meshes ?? []) { m.removeFromParent(); m.geometry.dispose(); (m.material as THREE.Material).dispose() }
-      built = null
+      gone = true; if (timer) clearTimeout(timer); stand?.cancel(); stand = null
+      if (raf && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(raf)
+      drop(built?.meshes ?? [])
+      built = null; open()
     },
   }
 }
 
 /** stand the city up now (exported for the budget test; the street goes through `dressWideCity`) */
-export function standWide(x: Ctx, c: WideCity) {
+export function standWide(x: Ctx, c: WideCity) { return drain(standWideSteps(x, c)) }
+
+/** the same, as steps for the idle-time runner: it yields between small batches of footprints and ground pieces */
+export function* standWideSteps(x: Ctx, c: WideCity): Generator<void, {meshes: THREE.Mesh[]; buildings: number; triangles: number; ground: number}, void> {
   const B = x.district.bounds, R = WIDE_REACH
   const off = (px: number, pz: number) => Math.max(B.x0 - px, px - B.x1, B.z0 - pz, pz - B.z1, 0)
   const tones = (x.district.club === 'panathinaikos' ? WIDE_TONES.ath : WIDE_TONES.tlv).filter(h => !x.banned(h))
@@ -60,19 +122,24 @@ export function standWide(x: Ctx, c: WideCity) {
 
   // the nearest and the tallest first: a tower a little further out matters more than a shed by the kerb
   const pick: {i: number; score: number; n: number}[] = [], covers = scanCovers(x.district.club)
-  c.buildings.forEach((b, i) => {
-    const n = b.p.length / 2; if (n < 3) return
+  for (let i = 0; i < c.buildings.length; i++) {
+    if (i % 2000 === 1999) yield
+    const b = c.buildings[i]!
+    const n = b.p.length / 2; if (n < 3) continue
     let cx = 0, cz = 0; for (let k = 0; k < n; k++) { cx += b.p[k * 2]!; cz += b.p[k * 2 + 1]! }
-    const d = off(cx / n, cz / n); if (d > R) return
-    if (covers.some(k => Math.hypot(cx / n - k.x, cz / n - k.z) < k.r)) return // a real scan stands there (look/scans.ts)
+    const d = off(cx / n, cz / n); if (d > R) continue
+    if (covers.some(k => Math.hypot(cx / n - k.x, cz / n - k.z) < k.r)) continue // a real scan stands there (look/scans.ts)
     pick.push({i, score: d / (1 + b.h / 18), n})
-  })
+  }
+  yield
   pick.sort((a, b) => a.score - b.score)
+  yield
   const budget = x.lite ? WIDE_TRIS.lite : WIDE_TRIS.high
-  const pos: number[] = [], col: number[] = []
-  let tris = 0, count = 0
+  const pos: number[] = [], col: number[] = [], nor: number[] = []
+  let tris = 0, count = 0, seen = 0
   const tmp = new THREE.Color()
   for (const {i, n} of pick) {
+    if (++seen % 150 === 0) yield
     const b = c.buildings[i]!
     if (tris + 3 * n > budget) continue
     const p = b.p, h = Math.max(3, b.h), ccw = signedArea(p) > 0
@@ -85,23 +152,28 @@ export function standWide(x: Ctx, c: WideCity) {
       tmp.copy(base).multiplyScalar(0.74); const [r0, g0, b0] = [tmp.r, tmp.g, tmp.b]
       tmp.copy(base).multiplyScalar(0.95); const [r1, g1, b1] = [tmp.r, tmp.g, tmp.b]
       col.push(r0, g0, b0, r1, g1, b1, r0, g0, b0, r0, g0, b0, r1, g1, b1, r1, g1, b1)
+      // the wall's own flat normal (what computeVertexNormals gave this non-indexed quad, without its long pass at the end)
+      const L = Math.hypot(ez - az, ex - ax) || 1, nx = (ez - az) / L, nz = -(ex - ax) / L
+      for (let v = 0; v < 6; v++) nor.push(nx, 0, nz)
     }
     // the flat roof
     const v2 = Array.from({length: n}, (_, k) => new THREE.Vector2(p[k * 2]!, p[k * 2 + 1]!))
     const tri = THREE.ShapeUtils.triangulateShape(v2, [])
     tmp.copy(base).multiplyScalar(0.9)
     for (const t of tri) {
-      for (const k of up(p, t[0]!, t[1]!, t[2]!)) { pos.push(p[k * 2]!, h, p[k * 2 + 1]!); col.push(tmp.r, tmp.g, tmp.b) }
+      for (const k of up(p, t[0]!, t[1]!, t[2]!)) { pos.push(p[k * 2]!, h, p[k * 2 + 1]!); col.push(tmp.r, tmp.g, tmp.b); nor.push(0, 1, 0) }
     }
     tris += 2 * n + tri.length; count++
   }
+  yield
   const meshes: THREE.Mesh[] = []
   if (pos.length) {
     const g = new THREE.BufferGeometry()
-    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.computeVertexNormals()
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3))
     const m = new THREE.Mesh(g, new THREE.MeshLambertMaterial({vertexColors: true}))
-    m.name = 'wide-city'; m.castShadow = m.receiveShadow = false; m.matrixAutoUpdate = false; x.group.add(m); meshes.push(m)
+    m.name = 'wide-city'; m.castShadow = m.receiveShadow = false; m.matrixAutoUpdate = false; meshes.push(m)
   }
+  yield
 
   // the ground round them: the parks, the sand, the small water, then the roads over them (flat, a hair above the earth),
   // never inside the district (its own streets and green are there: a 10 m mask of what it covers, grown one cell)
@@ -111,14 +183,17 @@ export function standWide(x: Ctx, c: WideCity) {
     for (let t = 0; t <= k; t++) M.add(cell(a.x + (b.x - a.x) * t / k, a.z + (b.z - a.z) * t / k))
   }
   for (const b of x.district.buildings) for (const q of b.p) M.add(cell(q.x, q.z))
+  yield
   const inD = (px: number, pz: number) => { for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) if (M.has(cell(px + i * 10, pz + j * 10))) return true; return false }
   const gp: number[] = [], gc: number[] = []
   // the earth itself out to the reach, under the district's own yard (which stops 200 m past its bounds)
   { const e = new THREE.Color(x.district.club === 'panathinaikos' ? '#aaa395' : '#b3aca0'), X0 = B.x0 - R - 100, X1 = B.x1 + R + 100, Z0 = B.z0 - R - 100, Z1 = B.z1 + R + 100, y = -0.3
     gp.push(X0, y, Z0, X0, y, Z1, X1, y, Z0, X1, y, Z0, X0, y, Z1, X1, y, Z1); for (let k = 0; k < 6; k++) gc.push(e.r, e.g, e.b) }
-  const flat = (list: readonly Float32Array[], hex: string, y: number) => {
+  function* flat(list: readonly Float32Array[], hex: string, y: number) {
     const k = new THREE.Color(x.banned(hex) ? '#8a8a84' : hex)
+    let seen = 0
     for (const p of list) {
+      if (++seen % 300 === 0) yield
       const n = p.length / 2; if (n < 3) continue
       let near = false; for (let i = 0; i < n && !near; i++) near = off(p[i * 2]!, p[i * 2 + 1]!) <= R
       if (!near) continue
@@ -129,9 +204,11 @@ export function standWide(x: Ctx, c: WideCity) {
       for (const t of tri) for (const i of up(p, t[0]!, t[1]!, t[2]!)) { gp.push(p[i * 2]!, yy, p[i * 2 + 1]!); gc.push(k.r, k.g, k.b) }
     }
   }
-  flat(c.green, PARK, 0.02); flat(c.sand, SAND, 0.02); flat(c.water, WATER, 0.025)
+  yield* flat(c.green, PARK, 0.02); yield* flat(c.sand, SAND, 0.02); yield* flat(c.water, WATER, 0.025)
   const rk = new THREE.Color(ROAD)
+  let roadsSeen = 0
   for (const r of c.roads) {
+    if (++roadsSeen % 800 === 0) yield
     const p = r.p, w = r.width / 2
     for (let i = 0; i + 3 < p.length; i += 2) {
       const ax = p[i]!, az = p[i + 1]!, bx = p[i + 2]!, bz = p[i + 3]!
@@ -150,8 +227,10 @@ export function standWide(x: Ctx, c: WideCity) {
     g.setAttribute('position', new THREE.Float32BufferAttribute(gp, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(gc, 3))
     g.setAttribute('normal', new THREE.Float32BufferAttribute(new Float32Array(gp.length).map((_, i) => i % 3 === 1 ? 1 : 0), 3))
     const m = new THREE.Mesh(g, new THREE.MeshLambertMaterial({vertexColors: true, polygonOffset: true, polygonOffsetFactor: -1, side: THREE.DoubleSide}))
-    m.name = 'wide-ground'; m.castShadow = m.receiveShadow = false; m.matrixAutoUpdate = false; x.group.add(m); meshes.push(m)
+    m.name = 'wide-ground'; m.castShadow = m.receiveShadow = false; m.matrixAutoUpdate = false; meshes.push(m)
     ground = gp.length / 9
   }
+  // both at once, at the very end: a half-built city is never in the scene; hidden ones wait off the camera's layer
+  for (const m of meshes) { m.updateMatrix(); if (x.hidden) m.layers.disable(0); x.group.add(m) }
   return {meshes, buildings: count, triangles: tris, ground}
 }

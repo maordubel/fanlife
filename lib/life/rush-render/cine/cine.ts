@@ -25,6 +25,8 @@ export type CineOpts = {
   canvas: HTMLCanvasElement; film: CineFilm; lite: boolean
   /** the club's two colours (through the colour policy) and the supporters' palette */
   colours: {p: string; s: string}; ours: string[]; theirs: string[]
+  /** the film's people's tops and trousers, already through the colour policy (`hood/cine/dress.ts`) */
+  people?: {tops: readonly string[]; pants: readonly string[]}
   /** the two sides' kits of the night (ours from the kit archive, theirs a plain change kit) */
   kits: [KitLook, KitLook]
   /** words painted in the world from the club's own data: the ground's name over the gate, his end's name */
@@ -75,8 +77,10 @@ export function createCine(o: CineOpts): CineView {
     const b = heroBody(row.age), grey = row.age >= 55
     const cast: CastId = row.role === 'father' ? (row.age >= 72 ? 'grandfather' : 'father') : row.role === 'stranger' ? (i % 2 ? 'father_heavy' : 'father') : b.cast
     const height = row.role === 'father' ? (row.age >= 72 ? 1.74 : 1.8) : row.role === 'stranger' ? 1.76 : b.height
-    const top = row.id === 'hero' ? (o.heroTop?.top ?? '#7b8088') : row.coat ? '#2f3442' : row.role === 'father' ? TOPS[0] : row.role === 'friend' || row.role === 'child' ? o.colours.p : TOPS[(i * 3) % TOPS.length]!
-    const f = troupe.make(cast, {top, height, child: b.child && row.role !== 'father' && row.role !== 'stranger', scarf: row.scarf ? scarf : null, rank: row.id === 'hero' || row.id === 'dad' ? 0 : 1, hair: grey ? HAIR[4] : HAIR[i % HAIR.length], pants: PANTS[i % PANTS.length], skin: SKIN_TONES[(i * 2) % SKIN_TONES.length], noBlob: false,
+    // the people's colours only through the club's policy (`o.people`); without it, the palette's six neutral greys
+    const tops = o.people?.tops.length ? o.people.tops : TOPS.slice(0, 6), pantsL = o.people?.pants.length ? o.people.pants : PANTS.slice(0, 5)
+    const top = row.id === 'hero' ? (o.heroTop?.top ?? '#7b8088') : row.coat ? '#2f3442' : row.role === 'father' ? tops[0]! : row.role === 'friend' || row.role === 'child' ? o.colours.p : tops[(i * 3) % tops.length]!
+    const f = troupe.make(cast, {top, height, child: b.child && row.role !== 'father' && row.role !== 'stranger', scarf: row.scarf ? scarf : null, rank: row.id === 'hero' || row.id === 'dad' ? 0 : 1, hair: grey ? HAIR[4] : HAIR[i % HAIR.length], pants: pantsL[i % pantsL.length], skin: SKIN_TONES[(i * 2) % SKIN_TONES.length], noBlob: false,
       kitTex: row.id === 'hero' ? o.heroTop?.kitTex ?? null : null, trim: row.id === 'hero' ? o.heroTop?.trim : undefined}, fallback(top, b.child, b.child ? b.height / 1.5 : 1))
     scene.add(f); return f
   }
