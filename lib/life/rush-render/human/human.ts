@@ -28,6 +28,7 @@ import {mendWrap, shirtUv} from '../../hood/shirtMap'
 import {HOLDS, type IdleKind} from '../../hood/streetWear'
 import {skinnedNext} from './skinTier'
 import {GESTURE_READ, gestureClip, idleStyle, idleSway, JEANS_LIFT, newOverlay, overlayPose, TINT_LIFT, type HandAt, type IdleStyle} from './bodyLanguage'
+import {swapNow} from './swap'
 
 export type HumanOptions = {
   /** the top's colour (already through the colour policy), what multiplies the skin, the hair and the trousers */
@@ -87,8 +88,15 @@ export type Troupe = {
   recast(fig: THREE.Object3D, cast: CastId, o: Partial<HumanOptions>): void
   /** dress somebody in a LOOK (its face, hair and the clothes of its decade) when its file arrives; `null` gives him back the plain body */
   wear(fig: THREE.Object3D, look: LookRow | null): void
-  /** who is drawn as a person this frame: the nearest `max` to the eye (the player and whoever speaks first) */
-  update(eye: THREE.Vector3, speaker?: THREE.Object3D | null, lens?: {reach: number; minRank: number}): void
+  /** who is drawn as a person this frame: the nearest `max` to the eye (the player and whoever speaks first); `cam` lets a
+   *  waiting look be put on while he is out of the frame (swap.ts) */
+  update(eye: THREE.Vector3, speaker?: THREE.Object3D | null, lens?: {reach: number; minRank: number}, cam?: THREE.Camera): void
+  /** the picture is behind the boot card (`true`, the start: a look goes on at once) or open (it waits for an unseen moment) */
+  unseen(on: boolean): void
+  /** the lens cut: every look that is waiting goes on in this frame */
+  cut(): void
+  /** resolves when every look asked for so far (or only `fig`'s) has arrived or failed; the boot card's gate waits on it (arrivals.ts) */
+  dressing(fig?: THREE.Object3D): Promise<void>
   count(): {made: number; skinned: number}
   /** the soft shadows under everybody: one instanced draw, the stage adds it to its scene */
   readonly shadows: THREE.InstancedMesh
@@ -458,6 +466,10 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
 
   // who was given a look (kept across a recast: the boy grows, his look is chosen again by the stage)
   const looks = new Map<Human, LookRow>()
+  // looks that have arrived and wait for a moment nobody sees (swap.ts); the files still on their way (the boot card's gate)
+  const waiting = new Map<Human, {a: CharAsset; look: LookRow; at: number}>(), inflight = new Map<Promise<unknown>, Human>()
+  let hidden = true, cutNow = false
+  const frustum = new THREE.Frustum(), pv = new THREE.Matrix4(), bs = new THREE.Sphere()
   /** the old body goes: its clips, its bones and everything hung on them (scarf, bag, catch-lights), its shadow */
   function strip(h: Human): void {
     h.mixer?.stopAllAction(); if (h.model) { h.mixer?.uncacheRoot(h.model); h.model.traverse(n => { const sk = (n as THREE.SkinnedMesh).skeleton; if (sk) sk.dispose() }); h.root.remove(h.model) }
@@ -499,10 +511,16 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
       if (!look) { if (looks.delete(h)) { const now = charNow(h.cast) ?? charNow(STAND_IN[h.cast]); if (now) { strip(h); build(h, now) } } return }
       if (looks.get(h)?.asset === look.asset && (!h.asset || dressedAt.get(h)===period(look.asset))) return
       looks.set(h, look)
-      // never waited for: he stands in his plain body until the look is here, then changes between two frames
-      loadLook(look).then(a => { if (!gone && !h.dead && looks.get(h) === look) { strip(h); build(h, a) } }, () => { looks.delete(h) })
+      // never waited for: he stands in his plain body until the look is here; it goes on at once behind the boot card,
+      // otherwise at the next moment nobody sees (a cut, out of the frame, far away: swap.ts, checked in `update`)
+      waiting.delete(h)
+      const p = loadLook(look).then(a => { if (gone || h.dead || looks.get(h) !== look) return; if (hidden) { strip(h); build(h, a) } else waiting.set(h, {a, look, at: performance.now() / 1000}) }, () => { looks.delete(h) })
+      inflight.set(p, h); void p.finally(() => inflight.delete(p))
     },
-    update(eye, speaker, lens) {
+    unseen(on) { hidden = on },
+    cut() { cutNow = true },
+    dressing(fig) { const only = fig ? humanOf(fig) : null; return Promise.allSettled([...inflight].filter(([, h]) => !only || h === only).map(([p]) => p)).then(() => undefined) },
+    update(eye, speaker, lens, cam) {
       // rank the people by how near the eye they are (the player, then whoever is spoken to, then names, then the street)
       for (const h of all) {
         let vis = true; for (let p: THREE.Object3D | null = h.root; p; p = p.parent) if (!p.visible) { vis = false; break }
@@ -531,6 +549,19 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
         if (h.merged) { h.merged.visible = far; const u0 = (c?.userData ?? {}) as {base?: number}; h.merged.scale.setScalar((u0.base ?? 1) / (h.root.scale.x || 1)) }
         if (c) { c.visible = !(on && h.model) && !(far && h.merged); const u = c.userData as {base?: number}; u.base ??= c.scale.x; c.scale.setScalar(u.base / (h.root.scale.x || 1)) }
       })
+      // a look that waited goes on when nobody sees the change (swap.ts)
+      if (waiting.size) {
+        if (cam) { cam.updateMatrixWorld(); frustum.setFromProjectionMatrix(pv.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)) }
+        const now = performance.now() / 1000
+        for (const [h, w] of waiting) {
+          if (gone || h.dead || looks.get(h) !== w.look) { waiting.delete(h); continue }
+          h.root.getWorldPosition(v1)
+          const drawn = h.dist < 1e8, inView = drawn && (!cam || frustum.intersectsSphere(bs.set(v1.setY(v1.y + h.o.height / 2), Math.max(0.8, h.o.height * 0.7))))
+          if (!swapNow({unseen: hidden, cut: cutNow, inView, dist: drawn ? v1.distanceTo(eye) : Infinity, heldFor: now - w.at})) continue
+          waiting.delete(h); strip(h); build(h, w.a)
+        }
+      }
+      cutNow = false
       // everybody who is drawn stands on a soft shadow (nearest first, at most SHADOW_CAP)
       let n = 0
       for (const h of order) {
@@ -546,7 +577,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
     roots: () => all.map(h => h.root),
     count: () => ({made: all.length, skinned: all.filter(h => h.skinned && h.model && h.dist < 1e8).length}),
     dispose() {
-      gone = true
+      gone = true; waiting.clear(); inflight.clear()
       for (const h of all) { h.dead = true; h.mixer?.stopAllAction(); if (h.model) h.mixer?.uncacheRoot(h.model); h.model?.traverse(n => { const sk = (n as THREE.SkinnedMesh).skeleton; if (sk) sk.dispose() }); if (h.classic) (h.classic.userData as {materials?: THREE.Material[]}).materials?.forEach(m => m.dispose()) }
       portraits.forEach(g => g.dispose()); portraits.clear()
       for(const cache of characterShapes.values())cache.forEach(g=>g.dispose())
