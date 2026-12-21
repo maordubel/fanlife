@@ -41,9 +41,12 @@ export function hapoelMatches(add:Add):Fact<Entity>[]{
    return !name||s.confidence<2?[]:[{name,playerId:s.playerId,minute:s.minute,stoppage:s.stoppage,penalty:s.penalty,ownGoal:s.ownGoal}]
   })
   const refs=l?[add(l.sourceTitle||'ויקיפועל',l.sourceUrl)]:[]
-  // scorers a rule settled (owner-witness.json) cite that rule's source, not the scorers file
+  // scorers a rule settled (owner-witness.json) cite the minutes' written source and the rule that settled the sides,
+  // not the scorers file
   const settled=m.witness?.find(w=>w.fields.includes('scorers')),settledSrc=settled?sourceOf(settled.sourceId):null
-  if(scorers.length)refs.push(settledSrc?add(settledSrc.title,settledSrc.url):scorerSource)
+  const minuteSrc=settled?sourceOf(m.scorers[0]?.sourceId??''):null
+  if(scorers.length&&settledSrc){if(minuteSrc&&m.scorers[0]?.sourceId!==settled!.sourceId)refs.push(add(minuteSrc.title,minuteSrc.url));refs.push(add(settledSrc.title,settledSrc.url))}
+  else if(scorers.length)refs.push(scorerSource)
   else if(!l)refs.push(archive)
   return fact(`match-${m.matchId}`,{name:l?.titleHe||`${club(m.home)} ${m.score!.home}–${m.score!.away} ${club(m.away)}`,on:m.playedOn!.value,season:m.season,competition:club(m.competition),score:`${m.score!.home}–${m.score!.away}`,home:club(m.home),away:club(m.away),homeGoals:m.score!.home,awayGoals:m.score!.away,us:m.hapoelSide??null,...(starters.length===11?{lineup:starters,decoys}:{}),...(scorers.length?{scorers}:{})},refs)
  })

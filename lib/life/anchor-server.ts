@@ -1,5 +1,6 @@
 import 'server-only'
 
+import { resolveMatchId } from '@/lib/archive/match-master'
 import { archive } from '@/lib/game/archive'
 
 import { DEVELOPMENT_ANCHOR, type HistoricalAnchor } from './anchors'
@@ -1015,7 +1016,8 @@ function resolveSpec(key: string, spec: AnchorSpec): HistoricalAnchor {
     const atHome = row.homeClubSlug === US
     const opponentSlug = atHome ? row.awayClubSlug : row.homeClubSlug
     // the row's own ground first; where it names none, a ground a rule settled for that day (owner-witness.json)
-    const groundSlug = row.venueSlug ?? archive.settled.find((r) => r.playedOn === row.playedOn && r.venueSlug)?.venueSlug ?? null
+    const rowId = resolveMatchId(`match:${row.seasonLabel}:${row.homeClubSlug}:${row.awayClubSlug}:${row.playedOn}`)
+    const groundSlug = row.venueSlug ?? (rowId ? archive.settled.find((r) => r.matchId === rowId && r.venueSlug)?.venueSlug : null) ?? null
     const venue = groundSlug ? archive.venues.find((r) => r.slug === groundSlug && r.sport === 'football') : null
     match = {
       playedOn: row.playedOn,

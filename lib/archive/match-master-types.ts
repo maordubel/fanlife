@@ -31,6 +31,8 @@ export type ScorerEntry = {
   sourceId: SourceId
   /** the scorer row's confidence — 1 where its goals do not add up to the score */
   confidence: number
+  /** present only where a rule settled which side the goal was for while `sourceId` keeps the minute's written source */
+  sideSourceId?: SourceId
 }
 
 export type MatchEventEntry = {
@@ -92,16 +94,16 @@ export type MatchRecord = {
   decided?: MatchDecision[]
   /**
    * present only where a rule settled part of the record (`content/manual/owner-witness.json`): rule
-   * `archive-owner-witness` for Hapoel Tel Aviv 1998–2013 (tier `witness`, confidence 3), rule 18 elsewhere (tier
+   * `archive-owner-witness` for the club's 1998–2013 span (tier `witness`, confidence 3), rule 18 elsewhere (tier
    * `owner`, an ordinary source). The stamp is the rule, never a person.
    */
   witness?: { rule: string; tier: 'witness' | 'owner'; fields: string[]; sourceId: SourceId; recordedOn: string; noteHe: string }[]
-  /** the other side's goals, only where a settled record names them (Hapoel's own are `scorers`) */
-  opponentScorers?: { nameHe: string | null; playerId: string | null; minute: number | null; clubSlug: string | null; sourceId: SourceId }[]
-  /** a penalty shoot-out after the match, kick by kick as recorded; `hapoel`/`opponent` are the shoot-out's own score */
+  /** the other side's goals, only where a settled record names them (the club's own are `scorers`) */
+  opponentScorers?: { nameHe: string | null; playerId: string | null; minute: number | null; clubSlug: string | null; sourceId: SourceId; sideSourceId?: SourceId }[]
+  /** a penalty shoot-out after the match, kick by kick as recorded; `ours`/`theirs` are the shoot-out's own score, from the club's side */
   shootout?: {
-    hapoel: number
-    opponent: number
+    ours: number
+    theirs: number
     kicks: { order: number; clubSlug: string; nameHe: string | null; playerId: string | null; outcome: 'scored' | 'saved' | 'missed' | 'woodwork'; keeperId: string | null; decisive?: boolean }[]
     sourceId: SourceId
   }

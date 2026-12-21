@@ -670,6 +670,11 @@ export function buildMatchMaster(root = process.cwd()): { out: MatchMasterFile; 
       const sourceId = cite(rule.sourceUrl, rule.sourceTitle)
       const confidence = Number(rule.confidence)
       const fields: string[] = []
+      // a scorer's minute (and name) can come from a written source the rule did not replace: the rule settles who scored
+      // for which side, the written source keeps the minute — the entry cites the written source, `sideSourceId` the rule
+      const ms = w.minutesSource as { title: string; url: string } | undefined
+      const minuteSourceId = ms ? cite(ms.url, ms.title) : sourceId
+      if (ms && !record.sourceIds.includes(minuteSourceId)) problems.push(`${WITNESS_FILE}: ${entry.id} minutesSource is not one of the match's own sources`)
       if (typeof w.venueSlug === 'string') {
         if (record.venue && record.venue !== w.venueSlug) {
           record.decided = [...(record.decided ?? []), { field: 'venue', value: w.venueSlug, sourceId, conflict: `witness|${entry.id}|venue`, resolutionHe: String(w.noteHe ?? ''), decidedBy: `rule:${w.rule}`, decidedOn: String(w.recordedOn), overruled: [{ value: record.venue, sourceId: record.sourceIds[0] as string, file: 'content/manual/matches.json' }] }]
@@ -686,8 +691,9 @@ export function buildMatchMaster(root = process.cwd()): { out: MatchMasterFile; 
           stoppage: g.stoppage ?? null,
           penalty: g.penalty === true,
           ownGoal: g.ownGoal === true,
-          sourceId,
-          confidence,
+          sourceId: minuteSourceId,
+          confidence: ms ? Math.min(confidence, record.confidence) : confidence,
+          ...(ms ? { sideSourceId: sourceId } : {}),
         }))
         if (record.scorers.length && JSON.stringify(record.scorers.map((g) => [g.playerId, g.minute])) !== JSON.stringify(list.map((g) => [g.playerId, g.minute]))) {
           record.decided = [...(record.decided ?? []), { field: 'scorers', value: String(w.rule), sourceId, conflict: `witness|${entry.id}|scorers`, resolutionHe: String(w.noteHe ?? ''), decidedBy: `rule:${w.rule}`, decidedOn: String(w.recordedOn), overruled: [{ value: record.scorers.map((g) => `${g.nameHe ?? '?'} ${g.minute ?? ''}`.trim()).join(' · '), sourceId: record.scorers[0]?.sourceId as string, file: 'content/manual/match-scorers.json' }] }]
@@ -698,7 +704,7 @@ export function buildMatchMaster(root = process.cwd()): { out: MatchMasterFile; 
         fields.push('scorers')
       }
       if (Array.isArray(w.opponentScorers) && w.opponentScorers.length) {
-        record.opponentScorers = (w.opponentScorers as Row[]).map((g) => ({ nameHe: g.scorerNameHe ?? null, playerId: personOf(g.playerSlug)?.id ?? null, minute: g.minute ?? null, clubSlug: g.clubSlug ?? null, sourceId }))
+        record.opponentScorers = (w.opponentScorers as Row[]).map((g) => ({ nameHe: g.scorerNameHe ?? null, playerId: personOf(g.playerSlug)?.id ?? null, minute: g.minute ?? null, clubSlug: g.clubSlug ?? null, sourceId: minuteSourceId, ...(ms ? { sideSourceId: sourceId } : {}) }))
         fields.push('opponentScorers')
       }
       if (w.shootout) {
@@ -713,8 +719,8 @@ export function buildMatchMaster(root = process.cwd()): { out: MatchMasterFile; 
           ...(k.decisive === true ? { decisive: true } : {}),
         }))
         const tally = (club: string) => kicks.filter((k) => k.outcome === 'scored' && (club === US ? k.clubSlug === US : k.clubSlug !== US)).length
-        if (tally(US) !== so.hapoel || tally('other') !== so.opponent) problems.push(`${WITNESS_FILE}: ${entry.id} shoot-out kicks do not add up to ${so.hapoel}-${so.opponent}`)
-        record.shootout = { hapoel: Number(so.hapoel), opponent: Number(so.opponent), kicks, sourceId }
+        if (tally(US) !== so.ours || tally('other') !== so.theirs) problems.push(`${WITNESS_FILE}: ${entry.id} shoot-out kicks do not add up to ${so.ours}-${so.theirs}`)
+        record.shootout = { ours: Number(so.ours), theirs: Number(so.theirs), kicks, sourceId }
         fields.push('shootout')
       }
       if (Array.isArray(w.matchday) && w.matchday.length) {

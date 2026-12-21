@@ -28,9 +28,20 @@ describe('1 · the 1999 State Cup final (rule archive-owner-witness)', () => {
     expect(m.confidence).toBe(3)
     expect(m.witness?.map(w => [w.rule, w.tier])).toEqual([['archive-owner-witness', 'witness']])
   })
+  it('the minutes stay cited to Vikipoel; the rule settled the sides only; no venue is filled in by the rule', () => {
+    const vikipoel = 'vikipoel:e8704296', rule = m.witness![0]!.sourceId
+    expect(MM.sources[vikipoel]?.title).toMatch(/סביליה 6׳, תקוה 13׳/)
+    expect(m.scorers.map(s => [s.sourceId, s.sideSourceId])).toEqual([[vikipoel, rule]])
+    expect(m.opponentScorers?.map(s => [s.sourceId, s.sideSourceId])).toEqual([[vikipoel, rule]])
+    expect(m.shootout?.sourceId).toBe(rule)
+    expect(m.witness![0]!.fields).not.toContain('venue')
+    expect(m.venue).toBe('אצטדיון-רמת-גן')
+    const filed = (JSON.parse(readFileSync('content/manual/owner-witness.json', 'utf8')) as {records: {matchId: string; venueSlug?: string}[]}).records.find(r => r.matchId === 'm_1497e5549422')!
+    expect(filed.venueSlug).toBeUndefined()
+  })
   it('the shoot-out, kick by kick, won 3–1 with the decisive kick ours', () => {
     const so = m.shootout!
-    expect([so.hapoel, so.opponent]).toEqual([3, 1])
+    expect([so.ours, so.theirs]).toEqual([3, 1])
     expect(so.kicks.map(k => [k.nameHe, k.outcome])).toEqual([
       ['שאנדור', 'saved'], ['עידן טל', 'scored'], ['אסי דומב', 'woodwork'], ["סבסטיאן סימרוטיץ'", 'scored'],
       ['שאלוי', 'scored'], ['סלים טועמה', 'missed'], ['ניר סביליה', 'saved'], ['שמעון גרשון', 'scored'],
