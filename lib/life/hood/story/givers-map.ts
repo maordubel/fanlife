@@ -212,6 +212,7 @@ export const GIVEN_BY: Readonly<Record<string, string>> = {
   'organiser-shift': 'freddy',
   'pao-call-me': 'roma',
   'pao-circle': 'rachel',
+  'pao-dads-seat': 'crowd-dudu',
   'pao-first-look': 'crowd-inbal',
   'pao-first-to-see': 'barry',
   'par-after-the-lead': 'rachel',

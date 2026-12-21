@@ -126,7 +126,7 @@ export const TRACK_WORDS: Record<string, string> = {
   'story.m.aek-six-results.aftermath': 'Missed one of the six? She keeps a square for what she saw.', 'story.keep.six-squares': 'A page in six squares',
 
   /* panathinaikos */
-  'story.m.pao-circle.title': 'A Small Circle', 'story.m.pao-circle.offer': '“Four to them, one to us. Write it down. I’ll circle ours.”', 'story.m.pao-circle.again': '“The note.”', 'story.m.pao-circle.done': '“The away score stays the same either way.”',
+  'story.m.pao-circle.title': 'A Small Circle', 'story.m.pao-circle.offer': '“Write down every goal tonight, theirs and ours. I’ll circle ours.”', 'story.m.pao-circle.again': '“The note.”', 'story.m.pao-circle.done': '“The circle marks ours. Keep the page.”',
   'story.m.pao-circle.a.start-again': 'Start a fresh page', 'story.m.pao-circle.a.copy': 'Copy his circle', 'story.s.pao-circle.start-again': '“New page. Mine’s in the drawer, from the spring we went all the way. Same circle.”', 'story.s.pao-circle.copy': '“Round, not square. Like that.”', 'story.s.pao-circle.end': '“Keep it for the second leg.”',
   'story.m.pao-circle.c': 'The page is a mess.', 'story.m.pao-circle.c.keep-page': 'Keep it', 'story.m.pao-circle.c.throw-it': 'Throw it away',
   'story.m.pao-circle.aftermath': 'If the page went, the neighbour has a copy, and he is the first one you look for next time.', 'story.keep.circled-note': 'The circled note',
@@ -139,7 +139,7 @@ export const TRACK_WORDS: Record<string, string> = {
   'story.m.pao-the-chair.a.turn': 'Turn the chair so the one behind sees', 'story.m.pao-the-chair.a.front': 'Sit in front and tell him', 'story.s.pao-the-chair.turn': '“There. Now I can see too.”', 'story.s.pao-the-chair.front': '“Tell me. My eyes are old.”', 'story.s.pao-the-chair.end': '“Out. Mark it on the map anyway.”',
   'story.m.pao-the-chair.c': 'Too many people, one screen.', 'story.m.pao-the-chair.c.turn-chair': 'Turn the chair', 'story.m.pao-the-chair.c.tell-him': 'Tell it to him',
   'story.m.pao-the-chair.aftermath': 'Out, as recorded. The talk after goes by what he saw himself.',
-  'story.m.pao-dads-seat.title': 'Dad’s Seat', 'story.m.pao-dads-seat.offer': '“My knees won’t do the steps tonight. Take my card. Sit where I sit.”', 'story.m.pao-dads-seat.again': '“The card.”', 'story.m.pao-dads-seat.done': '“Well? From the start.”',
+  'story.m.pao-dads-seat.title': 'Dad’s Seat', 'story.m.pao-dads-seat.offer': '“I’m on the late shift tonight. Take my card. Sit where I sit.”', 'story.m.pao-dads-seat.again': '“The card.”', 'story.m.pao-dads-seat.done': '“Well? From the start.”',
   'story.m.pao-dads-seat.a.his-card': 'Take the card from his hand', 'story.m.pao-dads-seat.a.early': 'Go early and find his row', 'story.s.pao-dads-seat.his-card': '“Row and seat are on the back. Don’t lose it.”', 'story.s.pao-dads-seat.end': '“Same seat, other eyes. Tell me everything.”',
   'story.m.pao-dads-seat.c': 'The old men in his row keep his place. Your mates wave from behind the goal.', 'story.m.pao-dads-seat.c.his-row': 'Sit in his seat', 'story.m.pao-dads-seat.c.with-mates': 'Go to your mates',
   'story.m.pao-dads-seat.aftermath': 'The card goes back in his wallet. His row knows your face now.', 'story.keep.dads-card': 'Dad’s season card',

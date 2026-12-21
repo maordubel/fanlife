@@ -60,7 +60,7 @@ export const TRACK_SCENES: Readonly<Record<string, StationScene>> = {
     back: {'home-first': 'She marked the home one first. I take that with me.', 'away-first': 'She marked the away one first. Like me, she says.'}},
 
   /* ── Panathinaikos: a page of circles, from the avenue to the phone ── */
-  'pao-circle': {ways: {'start-again': 'A fresh page. Dad drew the circle; you wrote the rest.', copy: 'You copied the neighbour’s circle. He let you keep his pencil.'},
+  'pao-circle': {ways: {'start-again': 'A fresh page. Dad drew the circle; you wrote the rest.', copy: 'You copied Dad’s circle. He let you keep his pencil.'},
     back: {'keep-page': 'The page from the away night is in my pocket. One circle on it.', 'throw-it': 'I threw the page away. The neighbour kept a copy. I can’t forget that.'}},
   'pao-first-to-see': {ways: {rail: 'At the rail under Gate {ultras} before the start. A wall of green behind you.', rows: 'The note went down the rows and came back with every mark on it.'},
     missed: 'You were still on the Gate {ultras} stairs for the third. A man two rows down held up three fingers until you saw.',

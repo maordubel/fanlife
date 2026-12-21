@@ -14,12 +14,30 @@ import {rushView} from '@/lib/clubs/life/rush'
 import {storyNights} from '@/lib/life/hood/story/night'
 import {missionById} from '@/lib/life/hood/story/director'
 import {TRACK_WORDS} from '@/lib/life/hood/story/track-words'
+import {STORY_WORDS} from '@/lib/life/hood/story/words'
+import he from '@/lib/life/hood/i18n/he.json'
+import el from '@/lib/life/hood/i18n/el.json'
 import {WALLS, stationId, trackBorn, trackOf, wallId} from '@/lib/life/hood/story/tracks'
 import {LOCALS, localBorn, localNightAge} from '@/lib/life/hood/story/script/clubs'
 import type {ArchiveRef} from '@/lib/life/universal/types'
 
 const CLUB = 'panathinaikos', BORN = 1978
 const track = trackOf(CLUB)!
+
+/** a score written in words: two number words side by side or joined as a score is said ("two-nil", "three to one",
+ *  "τρία ένα"), or a number word followed by whose it is ("one to us", "ארבע להם", "ένα εμείς"); "twice, once for each" is not */
+const NUM: Record<'en' | 'he' | 'el', ReadonlySet<string>> = {
+  en: new Set(['nil', 'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']),
+  he: new Set(['אפס', 'אחד', 'אחת', 'שתיים', 'שניים', 'שלוש', 'שלושה', 'ארבע', 'ארבעה', 'חמש', 'חמישה', 'שש', 'שישה', 'שבע', 'שבעה', 'שמונה', 'תשע', 'תשעה', 'עשר', 'עשרה']),
+  el: new Set(['μηδέν', 'ένα', 'έναν', 'μία', 'δύο', 'δυο', 'τρία', 'τρεις', 'τέσσερα', 'τέσσερις', 'πέντε', 'έξι', 'επτά', 'εφτά', 'οκτώ', 'οχτώ', 'εννιά', 'εννέα', 'δέκα']),
+}
+const WHOSE: Record<'en' | 'he' | 'el', ReadonlySet<string>> = {en: new Set(['us', 'them']), he: new Set(['לנו', 'להם']), el: new Set(['εμείς', 'αυτοί', 'μας', 'τους'])}
+const JOIN: Record<'en' | 'he' | 'el', ReadonlySet<string>> = {en: new Set(['to', 'against', 'and']), he: new Set(['נגד', 'מול']), el: new Set(['προς', 'κατά', 'με'])}
+export function scoreInWords(line: string, lang: 'en' | 'he' | 'el'): boolean {
+  const w = (line.toLowerCase().match(/\p{L}+/gu) ?? []), n = NUM[lang], who = WHOSE[lang]
+  const join = JOIN[lang], at = (i: number) => w[i] ?? ''
+  return w.some((x, i) => n.has(x) && (n.has(at(i + 1)) || (join.has(at(i + 1)) && n.has(at(i + 2))) || who.has(at(i + 1)) || who.has(at(i + 2))))
+}
 
 describe('Panathinaikos: born in 1978, written once', () => {
   it('the pack timeline is the one source, owner-approved, and the track, the page and the treatments read it', () => {
@@ -68,6 +86,24 @@ describe('Panathinaikos: every station is 1978 + his age, and nothing lived come
   it('no line of the track carries a number (a date or a score reaches him only through the archive night)', () => {
     for (const [k, v] of Object.entries(TRACK_WORDS)) if (k.includes('.pao-')) expect(v, k).not.toMatch(/\d/)
   })
+
+  it('nor a score written in words, in English, Hebrew or Greek (every Panathinaikos story line)', () => {
+    // the check itself catches the line this branch replaced, in all three languages
+    expect(scoreInWords('“Four to them, one to us. Write it down.”', 'en')).toBe(true)
+    expect(scoreInWords('“ארבע להם, אחד לנו. תרשום.”', 'he')).toBe(true)
+    expect(scoreInWords('«Τέσσερα αυτοί, ένα εμείς. Γράψ\' το.»', 'el')).toBe(true)
+    expect(scoreInWords('They won three to one.', 'en')).toBe(true)
+    expect(scoreInWords('A man two rows down held up three fingers until you saw.', 'en')).toBe(false)
+    expect(scoreInWords('τα είπε δύο φορές, μία για τον καθένα σας.', 'el')).toBe(false)
+    const HE = he as Record<string, string>, EL = el as Record<string, string>
+    const keys = Object.keys(STORY_WORDS).filter(k => /\.pao-/.test(k))
+    expect(keys.length).toBeGreaterThan(50)
+    for (const k of keys) for (const [lang, v] of [['en', STORY_WORDS[k]], ['he', HE[k]], ['el', EL[k]]] as const) {
+      if (!v) continue
+      expect(v, `${lang} ${k}`).not.toMatch(/\d/)
+      expect(scoreInWords(v, lang), `${lang} ${k}: ${v}`).toBe(false)
+    }
+  })
 })
 
 describe('Panathinaikos: the shared chapters’ nights are his own years', () => {
@@ -95,6 +131,20 @@ describe('Panathinaikos: the shared chapters’ nights are his own years', () =>
       if (b.age > a.age) expect(b.on >= a.on, `${a.id} (${a.age}) ${a.on} then ${b.id} (${b.age}) ${b.on}`).toBe(true)
     }
     // the Fitter's first step is pinned off the track's own night (timeline chapterNights)
+    expect(nights['the-way-in']?.on).toBe('1986-05-28')
     expect(nights['the-way-in']?.on).not.toBe(trackNights(CLUB)['pao-first-to-see']!.on)
+  })
+
+  /** OWNER DECISION PENDING (review of #893, 21.12.2026): the 2004 cup final is the only final in the archive for his
+   *  years 2001–2005, so the shared chapter's cup-final trip and the track's own station both stand on it. The owner decides
+   *  whether the Fitter skips track nights (every club) or the two share the night. Exactly this one pair is allowed. */
+  const SHARED_NIGHT_ALLOWED: Readonly<Record<string, string>> = {'pao-first-look': 'the-promise'}
+  it('no track night is also a shared chapter’s or the treatment’s night (one named exception, waiting on the owner)', () => {
+    const others = [...Object.entries(nights).map(([id, n]) => ({id, on: n.on!})), ...LOCALS.filter(c => c.club === CLUB && LOCAL_CHOSEN[c.id]).map(c => ({id: c.id, on: LOCAL_CHOSEN[c.id]!}))]
+    const clashes: string[] = []
+    for (const [id, n] of Object.entries(trackNights(CLUB))) for (const o of others) if (o.on === n.on && SHARED_NIGHT_ALLOWED[id] !== o.id) clashes.push(`${id} = ${o.id} (${n.on})`)
+    expect(clashes).toEqual([])
+    // the exception stays real: it names a clash that exists today; when it is resolved, the entry must go
+    for (const [id, other] of Object.entries(SHARED_NIGHT_ALLOWED)) expect(nights[other]?.on, `${id}/${other}`).toBe(trackNights(CLUB)[id]!.on)
   })
 })
