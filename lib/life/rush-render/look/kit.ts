@@ -87,7 +87,7 @@ export function kitMaterial(atlas: KitAtlas, o: {trim?: string; glow?: THREE.Col
   m.onBeforeCompile = sh => {
     sh.uniforms.uKitTrim = trim; sh.uniforms.uKitGlow = glow
     sh.fragmentShader = 'uniform vec3 uKitTrim;\nuniform vec3 uKitGlow;\n' + sh.fragmentShader
-      .replace('#include <map_fragment>', '#include <map_fragment>\n float kitSecond = 1.0;\n #ifdef USE_MAP\n kitSecond = 1.0 - sampledDiffuseColor.a;\n #endif\n diffuseColor.a = opacity;')
+      .replace('#include <map_fragment>', '#include <map_fragment>\n float kitSecond = 1.0, kitShade = 1.0;\n #ifdef USE_MAP\n kitSecond = 1.0 - sampledDiffuseColor.a;\n kitShade = clamp( sampledDiffuseColor.g / 0.038, 0.15, 1.0 );\n kitShade *= kitShade;\n #endif\n diffuseColor.a = opacity;')
       .replace('#include <color_fragment>', '')
       .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
  vec4 kitOrm = texture2D( roughnessMap, vRoughnessMapUv );
@@ -98,7 +98,9 @@ export function kitMaterial(atlas: KitAtlas, o: {trim?: string; glow?: THREE.Col
  diffuseColor.rgb *= mix( vec3( 1.0 ), vColor.rgb, kitPaint );
  #endif
  diffuseColor.rgb *= mix( vec3( 1.0 ), uKitTrim, kitSecond );`)
-      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += uKitGlow * kitLit;')
+      // the lit window follows the occlusion baked into its glass (frames, pillars, the seats' backs), squared: a lit
+      // interior seen through glass, not a flat sheet of light
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += uKitGlow * kitLit * kitShade;')
   }
   m.customProgramCacheKey = () => 'life-kit'
   return m
@@ -114,15 +116,21 @@ export function intoBox(g: THREE.BufferGeometry, c: {x: number; y: number; z: nu
 
 type Put = {x: number; y: number; z: number; ry?: number; sx?: number; sy?: number; sz?: number}
 const M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), P = new THREE.Vector3(), S = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0)
-/** instances a piece over a list of boxes, cut by area (96 m, as the district's own batches) so a street culls a block at a time */
-export function instanceKit(parent: THREE.Object3D, g: THREE.BufferGeometry, m: THREE.Material, puts: readonly Put[], o: {name: string; colours?: readonly THREE.Color[]; shadow?: boolean; keep?: <T extends {dispose(): void}>(x: T) => T}): THREE.InstancedMesh[] {
-  const made: THREE.InstancedMesh[] = [], cells = new Map<string, number[]>()
-  puts.forEach((p, i) => { const k = Math.floor(p.x / 96) + ':' + Math.floor(p.z / 96); const c = cells.get(k); if (c) c.push(i); else cells.set(k, [i]) })
+export type KitFate = {whole?: number; mid?: boolean; detail?: number}
+/** instances a piece over a list of boxes, cut by area as the district's own batches are (look/district.ts batch): a small
+ *  thing (`fate.detail`) in 96 m cells, what reads at every distance (`fate.mid`, or no fate) in 192 m cells. The fate is
+ *  stamped on each mesh so the district's distance cut (cityDetail) takes it as it took the meshes it replaces */
+export function instanceKit(parent: THREE.Object3D, g: THREE.BufferGeometry, m: THREE.Material, puts: readonly Put[], o: {name: string; colours?: readonly THREE.Color[]; shadow?: boolean; keep?: <T extends {dispose(): void}>(x: T) => T; fate?: KitFate}): THREE.InstancedMesh[] {
+  const made: THREE.InstancedMesh[] = [], cells = new Map<string, number[]>(), f = o.fate ?? {}
+  const span = typeof f.detail === 'number' && !f.mid ? 96 : 192
+  puts.forEach((p, i) => { const k = Math.floor(p.x / span) + ':' + Math.floor(p.z / span); const c = cells.get(k); if (c) c.push(i); else cells.set(k, [i]) })
   for (const idx of cells.values()) {
     const im = new THREE.InstancedMesh(g, m, idx.length); o.keep?.(im as unknown as {dispose(): void})
     idx.forEach((pi, i) => { const p = puts[pi]!; im.setMatrixAt(i, M4.compose(P.set(p.x, p.y, p.z), Q.setFromAxisAngle(UP, p.ry ?? 0), S.set(p.sx ?? 1, p.sy ?? 1, p.sz ?? 1)))
       if (o.colours) im.setColorAt(i, o.colours[pi]!) })
     im.computeBoundingSphere(); im.castShadow = !!o.shadow; im.receiveShadow = true; im.frustumCulled = true; im.name = o.name
+    if (typeof f.whole === 'number') im.userData.whole = f.whole
+    if (f.mid) im.userData.mid = true; else if (typeof f.detail === 'number') im.userData.detail = f.detail
     parent.add(im); made.push(im)
   }
   return made

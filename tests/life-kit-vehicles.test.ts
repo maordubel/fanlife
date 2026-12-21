@@ -5,7 +5,7 @@ import crypto from 'node:crypto'
 import * as THREE from 'three'
 import sharp from 'sharp'
 import {CAR_KINDS, atlasPx, busKind, carLength, carMix, lampKind, loadKit, lod, setKitLoader, trafficCar, type Kit} from '@/lib/life/rush-render/look/kit'
-import {kitLamps, kitParked} from '@/lib/life/rush-render/look/kitDress'
+import {kitBus, kitKiosks, kitLamps, kitParked, kitShelters} from '@/lib/life/rush-render/look/kitDress'
 import {carPaints} from '@/lib/life/rush-render/look/district'
 import {isYellow, isYellowHex} from '@/lib/isYellow'
 
@@ -72,6 +72,11 @@ describe('LIFE · the Blender pieces: what they cost', () => {
     const oldPole = new THREE.CylinderGeometry(0.07, 0.1, 6.5, 8), oldHead = new THREE.SphereGeometry(0.22, 10, 8)
     const before = oldPole.index!.count / 3 + oldHead.index!.count / 3
     for (const k of ['lamp-old', 'lamp-new']) expect(manifest.tris[`${k}_lod0`]! + headTris, k).toBeLessThanOrEqual(before)
+    // a phone keeps the street-weight pass's own head (7 x 5); the lamp's coarse shape (42 / 40) is 16-18 triangles over its
+    // 6-sided pole (24), the lantern's cage or the post-top's hood: held there, about a thousand on a street of sixty lamps
+    const tris = (g: THREE.BufferGeometry) => g.index!.count / 3
+    const liteBefore = tris(new THREE.CylinderGeometry(0.07, 0.1, 6.5, 6)) + tris(new THREE.SphereGeometry(0.22, 7, 5))
+    for (const k of ['lamp-old', 'lamp-new']) expect(manifest.tris[`${k}_lod1`]! + tris(new THREE.SphereGeometry(0.22, 7, 5)), k).toBeLessThanOrEqual(liteBefore + 20)
   })
 })
 
@@ -123,16 +128,28 @@ describe('LIFE · the Blender pieces: colour', () => {
     const {loadClub} = await import('@/lib/clubs/resolver')
     const {clubLife} = await import('@/lib/clubs/life/pack')
     const skin = clubLife((await loadClub('hapoel-tel-aviv'))!.data).skin
-    for (const old of [true, false]) for (const h of carPaints(old)) {
-      const painted = bannedColour(h, skin) ? '#8a8f99' : h
-      expect(isYellowHex(painted), h).toBe(false)
-    }
+    // the district's own path (dressKerbs: paintOf, then kitParked), through to the colour each instance is drawn in
+    const box = new THREE.BoxGeometry(1.6, 1.4, 4).translate(0, 0.7, 0)
+    const atlas = {map: new THREE.Texture(), orm: new THREE.Texture(), normal: new THREE.Texture()}
+    setKitLoader(async () => ({pack: 'vehicles', geometry: () => box, atlas} as Kit))
+    try {
+      for (const old of [true, false]) {
+        const paints = carPaints(old), G = new THREE.Group()
+        const cars = paints.map((h, i) => ({p: {x: i * 6, y: 0.62, z: 3, ry: 0, sx: 1.72, sy: 0.62, sz: 4.1}, paint: bannedColour(h, skin) ? '#8a8f99' : h}))
+        expect(await kitParked(G, {lite: false, year: old ? 1983 : 2000, keep: <T,>(x: T) => x}, old, cars, [], bannedColour('#922f29', skin) ? '#7b6662' : '#922f29')).toBe(true)
+        const c = new THREE.Color(); let n = 0
+        for (const im of G.children as THREE.InstancedMesh[]) for (let i = 0; i < im.count; i++) { im.getColorAt(i, c); n++; expect(isYellowHex('#' + c.getHexString()), c.getHexString()).toBe(false) }
+        expect(n).toBe(paints.length)
+        const trim = ((G.children[0] as THREE.Mesh).material as THREE.Material).userData.kitTrim.value as THREE.Color
+        expect(isYellowHex('#' + trim.getHexString())).toBe(false)
+      }
+    } finally { setKitLoader(null) }
   }, 120_000)
 })
 
 describe('LIFE · the Blender pieces: when they do not arrive', () => {
   afterEach(() => setKitLoader(null))
-  const ctx = {lite: false, year: 1988, keep: <T,>(x: T) => x}
+  const ctx = {lite: false, year: 1990, keep: <T,>(x: T) => x}
   it('a pack that fails resolves to nothing, never an error, and the drawn cars and lamps stay', async () => {
     setKitLoader(() => Promise.reject(new Error('offline')))
     await expect(loadKit('vehicles', false)).resolves.toBeNull()
@@ -159,5 +176,36 @@ describe('LIFE · the Blender pieces: when they do not arrive', () => {
     // the geometry is carried into the district's unit box: the road at -1, the roof under +1.5
     ims[0]!.geometry.computeBoundingBox(); const bb = ims[0]!.geometry.boundingBox!
     expect(bb.min.y).toBeCloseTo(-1, 5); expect(bb.max.x).toBeCloseTo(0.8 / 1.72, 5)
+    // the distance cut takes them as it took the drawn cars (look/district.ts cityDetail): a car leaves with the trim
+    expect(ims.every(m => m.userData.mid === true && m.userData.detail === undefined)).toBe(true)
+    expect(ims.every(m => m.castShadow)).toBe(true)   // a desk: the sun's shadow grounds a car where no contact mask is
+  })
+  it('the pieces keep the fate of what they replace (one thing, one fate) and are cut in the district\'s cells', async () => {
+    const box = new THREE.BoxGeometry(2, 2.5, 2).translate(0, 1.25, 0)
+    const atlas = {map: new THREE.Texture(), orm: new THREE.Texture(), normal: new THREE.Texture()}
+    setKitLoader(async () => ({pack: 'props', geometry: () => box, atlas} as Kit))
+    const G = new THREE.Group(), body = new THREE.Mesh(), window = new THREE.Mesh()
+    body.userData = {whole: 7, detail: 1.6}; window.userData = {whole: 7, detail: 1.6}; G.add(body, window)
+    const kiosks = Array.from({length: 6}, (_, i) => ({x: i * 40, y: 1.2, z: 0}))
+    expect(await kitKiosks(G, {...ctx, lite: true}, 'tlv', kiosks, '#8a8f99', [body])).toBe(true)
+    const ims = G.children.filter(o => o.name === 'district-kiosk') as THREE.InstancedMesh[]
+    expect(ims.every(m => m.userData.whole === 7 && m.userData.detail === 1.6 && !m.userData.mid)).toBe(true)
+    expect(ims.length).toBe(3)   // 0..200 m in 96 m cells: a small thing's cell
+    expect(ims.every(m => !m.castShadow)).toBe(true)   // a phone
+    // nothing to inherit: a small thing by its own radius, as props.ts tags its pieces
+    const H = new THREE.Group()
+    expect(await kitShelters(H, ctx, [{x: 0, z: 0, ry: 0}], [])).toBe(true)
+    expect((H.children[0] as THREE.InstancedMesh).userData.detail).toBeCloseTo(box.boundingSphere!.radius, 5)
+  })
+  it('a district taken down before the pack arrives is left alone', async () => {
+    const box = new THREE.BoxGeometry(1, 1, 1)
+    const atlas = {map: new THREE.Texture(), orm: new THREE.Texture(), normal: new THREE.Texture()}
+    setKitLoader(async () => ({pack: 'vehicles', geometry: () => box, atlas} as Kit))
+    const G = new THREE.Group(), drawn = new THREE.Mesh(), kept: unknown[] = []; G.add(drawn); G.userData.gone = true
+    const cars = [{p: {x: 0, y: 0.62, z: 0}, paint: '#2f4a6a'}]
+    expect(await kitParked(G, {...ctx, keep: <T,>(x: T) => { kept.push(x); return x }}, true, cars, [drawn])).toBe(false)
+    expect(kept).toEqual([]); expect(G.children).toEqual([drawn])
+    const bus = new THREE.Group(); G.add(bus)
+    expect(await kitBus(bus, {...ctx, town: 'tlv', body: '#ece6d8', stripe: '#a8453a', night: true})).toBe(false)
   })
 })
