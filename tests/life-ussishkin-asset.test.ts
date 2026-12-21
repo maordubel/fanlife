@@ -32,6 +32,19 @@ describe('Ussishkin · the shipped building', () => {
     expect(manifest.brands).toMatch(/^none/)
   })
 
+  it('every textured atlas mesh keeps its UVs through gltfpack (a mesh without them draws black)', () => {
+    const glb = readFileSync(join(DIR, 'arena.glb')), n = glb.readUInt32LE(12)
+    const json = JSON.parse(glb.subarray(20, 20 + n).toString('utf8')) as {meshes: {name: string; primitives: {attributes: Record<string, number>; material?: number}[]}[]; materials: {name: string}[]}
+    const textured = new Set<string>(HALL_ATLASES)
+    let checked = 0
+    for (const m of json.meshes) for (const p of m.primitives) {
+      const name = json.materials[p.material ?? -1]?.name?.replace(/^ussk-/, '') ?? ''
+      if (!textured.has(name)) continue
+      expect(p.attributes, name).toHaveProperty('TEXCOORD_0'); checked++
+    }
+    expect(checked).toBeGreaterThanOrEqual(HALL_ATLASES.length)
+  })
+
   it('is registered in the provenance audit and the import register', () => {
     const audit = readFileSync('scripts/life/asset-provenance.mjs', 'utf8')
     expect(audit).toContain(`'${DIR}'`)

@@ -10,12 +10,12 @@
  "brands": "none: advertising boards are blank neutral panels; club identity is the runtime skin (hallBowl.ts), never baked",
  "deyellowedTexels": 0,
  "triangles": 5034,
- "bytes": 325280,
+ "bytes": 377136,
  "files": [
   {
    "file": "arena.glb",
-   "bytes": 97264,
-   "sha256": "5a510221bdfac0e9bb0694237289c35d2be7907ccfc0c514b227eb08d67efa58",
+   "bytes": 149120,
+   "sha256": "405a0a60c3cbfde7a9215ad3defd7c715f054945f35b1e5d5e41c7e76090f654",
    "triangles": 5034
   },
   {

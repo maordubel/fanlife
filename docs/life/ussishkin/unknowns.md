@@ -18,3 +18,7 @@ Open items, each with the provisional choice made and what would settle it.
 9. **Fourth video (jRIBFHcyS-E).** Not supplied, not inspected.
 10. **2005 (B) skin.** Not built; only the 2003/04 base and its neutral variants.
 11. **Real-phone frame rate.** Measured in software GL only.
+12. **E2's depth.** Six rows are built; A 01:35 and C 06:30 suggest E2's seats rise higher behind the basket than
+    that. Left as is because the corridor under E2 (owner) bounds it; the pairs show the gap.
+13. **Pair fidelity.** C 06:30, C 15:00 and C 20:30 are broadcast shots with zoom; their render cameras are placed by
+    eye, not solved, so those pairs compare layout only.

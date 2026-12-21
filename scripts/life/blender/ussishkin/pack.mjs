@@ -51,7 +51,7 @@ const record = (name, extra = {}) => {
 }
 
 // geometry
-execFileSync(gltfpack, ['-i', join(work, 'arena-raw.glb'), '-o', join(out, 'arena.glb'), '-cc', '-km', '-kn', '-noq'], {stdio: 'inherit'})
+execFileSync(gltfpack, ['-i', join(work, 'arena-raw.glb'), '-o', join(out, 'arena.glb'), '-cc', '-km', '-kn', '-kv', '-noq'], {stdio: 'inherit'})
 const tris = JSON.parse(readFileSync(join(work, 'tris.json'), 'utf8'))
 record('arena.glb', {triangles: tris.total ?? Object.values(tris).reduce((a, b) => a + b, 0)})
 
