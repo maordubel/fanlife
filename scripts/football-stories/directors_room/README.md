@@ -30,5 +30,16 @@ A film is decided in this order, and each step is a file here:
    `number` (a hero number that builds on its line).
 7. **After upload**, `treatment.record(slug, structure, look, hook, date)` adds the film to the ledger.
 
+8. **Intake** (`intake.py <pack> <slug>`): reads any owner folder — a Google Drive folder fetched by the connector
+   (`drive_unpack.py` writes each downloaded file), a ZIP, or a folder on his computer — in every pack shape seen so
+   far, renders its SVG cards, lists sources and archive requests, and drafts the brief and the fact list.
+9. **Campaigns** (`cta.py`): share / site / follow / comment, each in several wordings, rotated across films; one
+   mid-film overlay, the spoken end line and the description block. Overlays `sub`, `share`, `link` in the editor.
+10. **Package** (`package.py`): SRT, description with chapters, the campaign block, sources and credits.
+11. **Pace** (`structures.PACE`): voice speed, breaths and cut rate per structure — two films never sound alike.
+The whole flow, step by step: `.claude/skills/football-stories-pack-producer/SKILL.md`.
+
+Samples: `samples/aek78*` — THE NIGHT OF SIX (AEK 6–1 Porto, 1978) from the owner's ZIP pack: *the number*, MATCHDAY
+POSTER in AEK yellow, doctor 100/100, three Shorts with three hook kinds.
 Sample: `samples/cel_minute.py` — the same Celtic 2017 final as the countdown film, retold as *one minute,
 stretched* in the MATCHDAY POSTER look (doctor 100/100).

@@ -151,3 +151,21 @@ def available(facts):
     """Structures whose needs the brief's facts cover."""
     have = {k for k, v in facts.items() if v}
     return [s for s in S.values() if s['needs'] <= have]
+
+
+# Pace: each structure has a rhythm of its own, so two films never sound alike (voice speed, breath between lines,
+# breath between scenes, and the cut rate the editor aims for). vo_story reads PACE[structure].
+PACE = {
+ 'countdown':    dict(speed=1.06, gap=0.35, scene_gap=0.75, cuts_per_min=14),
+ 'medias_res':   dict(speed=1.10, gap=0.25, scene_gap=0.55, cuts_per_min=18),
+ 'object':       dict(speed=1.00, gap=0.45, scene_gap=0.90, cuts_per_min=10),
+ 'two_clocks':   dict(speed=1.06, gap=0.30, scene_gap=0.50, cuts_per_min=20),
+ 'trial':        dict(speed=1.02, gap=0.40, scene_gap=0.80, cuts_per_min=12),
+ 'duel':         dict(speed=1.08, gap=0.28, scene_gap=0.60, cuts_per_min=16),
+ 'wrong_answer': dict(speed=1.06, gap=0.35, scene_gap=0.70, cuts_per_min=14),
+ 'road':         dict(speed=1.04, gap=0.32, scene_gap=0.70, cuts_per_min=15),
+ 'one_minute':   dict(speed=1.02, gap=0.45, scene_gap=0.85, cuts_per_min=11),
+ 'letter':       dict(speed=0.98, gap=0.55, scene_gap=1.00, cuts_per_min=8),
+ 'number':       dict(speed=1.08, gap=0.28, scene_gap=0.60, cuts_per_min=16),
+ 'reverse':      dict(speed=1.05, gap=0.32, scene_gap=0.70, cuts_per_min=15),
+}

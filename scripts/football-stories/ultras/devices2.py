@@ -47,7 +47,7 @@ def s_object(sid, sp, t0, dur, c):
     else:
         obj = (f'<div class="obj" style="position:absolute;left:560px;top:170px;width:800px;height:600px;background:var(--paper);padding:22px;box-shadow:18px 18px 0 rgba(0,0,0,.45)">'
                f'<img src="assets/{sp["img"]}" style="width:100%;height:100%;object-fit:contain;position:static"></div>')
-    lab = f'<div class="olab stencil" style="position:absolute;left:0;right:0;top:{sp.get("labtop",760)}px;text-align:center;font-size:72px;color:var(--paper)">{E(sp.get("label",""))}</div>' if sp.get('label') else ''
+    lab = f'<div class="olab stencil" style="position:absolute;left:0;right:0;top:{sp.get("labtop",760)}px;text-align:center"><span style="font-size:72px;color:var(--paper);background:var(--ink);padding:4px 26px">{E(sp.get("label",""))}</span></div>' if sp.get('label') else ''
     bg = f'<div class="full"><img class="kb" src="assets/{sp["bg"]}" style="opacity:.28"></div>' if sp.get('bg') else ''
     h = f'<div class="full" style="background:var(--ink)">{bg}{obj}{lab}{_credit(sp)}</div>'
     an = [f"tl.fromTo('#{sid} .obj',{{y:60,rotation:{sp.get('rot',-3)},opacity:0}},{{y:0,rotation:{sp.get('rot2',-1)},opacity:1,duration:1.0,ease:S}},{t0 + 0.2:.2f});",
@@ -108,10 +108,11 @@ def s_number(sid, sp, t0, dur, c):
     """One number is the hero: it builds from `from` to `value` on its line and holds, with a label under it."""
     v = sp['value']; fr = sp.get('from', 0); li = sp.get('line', 0); a = _at(c, li, t0)
     bg = 'var(--red)' if sp.get('flood') else 'var(--ink)'
+    fg = 'var(--on-accent)' if sp.get('flood') else 'var(--paper)'
     h = (f'<div class="full" style="background:{bg}"><div style="position:absolute;left:0;right:0;top:{sp.get("top",170)}px;text-align:center">'
-         f'<div class="kick" style="color:var(--paper);font-size:34px">{E(sp.get("kicker",""))}</div>'
-         f'<div class="nv stencil" style="font-size:{sp.get("fs",460)}px;color:var(--paper)">{E(sp.get("prefix",""))}{fr}{E(sp.get("suffix",""))}</div>'
-         f'<div class="nl stencil" style="font-size:80px;color:var(--paper);opacity:0">{E(sp.get("label",""))}</div></div>{_credit(sp)}</div>')
+         f'<div class="kick" style="color:{fg};font-size:34px">{E(sp.get("kicker",""))}</div>'
+         f'<div class="nv stencil" style="font-size:{sp.get("fs",460)}px;color:{fg}">{E(sp.get("prefix",""))}{fr}{E(sp.get("suffix",""))}</div>'
+         f'<div class="nl stencil" style="font-size:80px;color:{fg};opacity:0">{E(sp.get("label",""))}</div></div>{_credit(sp)}</div>')
     run = sp.get('run', 1.6)
     an = [f"(function(){{var o={{v:{fr}}};tl.to(o,{{v:{v},duration:{run},ease:'power1.out',onUpdate:function(){{var e=document.querySelector('#{sid} .nv');if(e)e.textContent={json.dumps(sp.get('prefix',''))}+Math.round(o.v).toLocaleString('en-GB')+{json.dumps(sp.get('suffix',''))};}}}},{a:.2f});}})();",
           f"tl.to('#{sid} .nl',{{opacity:1,duration:0.6,ease:S}},{a + run:.2f});",

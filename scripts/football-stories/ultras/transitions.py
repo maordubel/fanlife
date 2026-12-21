@@ -70,8 +70,8 @@ def ch_spray(sid, sp, t0, dur, c):
 
 def ch_block(sid, sp, t0, dur, c):
     h = (f'<div class="full" style="background:var(--paper)"><div class="blk" style="position:absolute;left:0;top:0;width:1920px;height:1080px;background:var(--red)"></div>'
-         f'<div class="stencil bn" style="position:absolute;right:60px;top:40px;font-size:900px;line-height:.85;color:rgba(255,255,255,.16)">{E(sp["n"])}</div>'
-         f'<div style="position:absolute;left:140px;top:330px">{_ch_txt(sp, "#fff", "rgba(255,255,255,.85)", 200)}</div></div>')
+         f'<div class="stencil bn" style="position:absolute;right:60px;top:40px;font-size:900px;line-height:.85;color:rgba(0,0,0,.12)">{E(sp["n"])}</div>'
+         f'<div style="position:absolute;left:140px;top:330px">{_ch_txt(sp, "var(--on-accent)", "var(--on-accent)", 200)}</div></div>')
     an = [f"tl.fromTo('#{sid} .blk',{{clipPath:'inset(0% 100% 0% 0%)'}},{{clipPath:'inset(0% 0% 0% 0%)',duration:0.6,ease:'power2.inOut'}},{t0:.2f});",
           f"tl.from('#{sid} .bn',{{yPercent:20,opacity:0,duration:0.9,ease:S}},{t0 + 0.2:.2f});",
           f"tl.from('#{sid} .chT',{{y:50,opacity:0,duration:0.6,ease:S}},{t0 + 0.4:.2f});"]

@@ -45,7 +45,7 @@ def pick(brief, seed=None):
     if not cands:
         raise SystemExit('No structure fits these facts without repeating the last films — find one more fact (see FACT_KEYS).')
     cands.sort(key=lambda s: (-(brief.get('kind') in s['fits']), -len(s['needs']), rnd.random()))
-    st = cands[0]
+    st = next((s for s in cands if s['id'] == brief.get('structure')), cands[0])
     looks = [k for k in L if k not in used_l and LOOK_FIT[k](brief)] or [k for k in L if k not in used_l]
     rnd.shuffle(looks)
     looks.sort(key=lambda k: k == 'gazette')
