@@ -1,14 +1,14 @@
 {
- "day": "2026-11-22",
+ "day": "2026-12-21",
  "clubId": "celtic",
- "runUrl": "https://github.com/maordubel/fanlife/actions/runs/45018147326",
+ "runUrl": "https://github.com/maordubel/fanlife/actions/runs/50787631238",
  "added": {
-  "matches": 5985,
-  "players": 27,
-  "seasons": 11,
-  "kits": 33,
-  "lineups": 276,
-  "scorers": 155
+  "matches": 34,
+  "players": 11,
+  "seasons": 3,
+  "kits": 8,
+  "lineups": 10,
+  "scorers": 8
  },
  "heldDays": [
   "1888-11-03",
@@ -188,7 +188,11 @@
   "2013-07-31",
   "2013-08-07",
   "2013-08-20",
+  "2013-08-24",
   "2013-08-28",
+  "2013-12-29",
+  "2014-03-01",
+  "2014-04-27",
   "2014-07-15",
   "2014-07-22",
   "2014-07-30",
@@ -203,27 +207,28 @@
   "2014-12-11",
   "2015-02-19",
   "2015-02-26",
+  "2015-04-19",
   "2015-07-29",
+  "2015-08-15",
   "2015-08-19",
   "2015-08-25",
+  "2015-09-26",
+  "2015-10-28",
+  "2015-11-29",
+  "2015-12-27",
+  "2016-02-20",
+  "2016-04-02",
+  "2016-04-30",
   "2016-07-12",
   "2016-07-20",
   "2016-07-27",
   "2016-08-03",
-  "2016-08-07",
   "2016-08-17",
   "2016-08-23",
-  "2016-09-18",
   "2016-09-28",
   "2016-10-19",
   "2016-11-01",
-  "2016-11-05",
   "2016-12-06",
-  "2017-01-29",
-  "2017-02-11",
-  "2017-03-01",
-  "2017-04-02",
-  "2017-05-21",
   "2017-07-14",
   "2017-07-19",
   "2017-08-16",
@@ -234,13 +239,10 @@
   "2017-11-22",
   "2018-02-15",
   "2018-02-22",
-  "2018-08-04",
   "2018-08-23",
   "2018-08-30",
   "2018-10-04",
-  "2018-11-11",
   "2018-12-13",
-  "2019-04-06",
   "2019-07-24",
   "2019-07-30",
   "2019-08-07",
@@ -248,47 +250,30 @@
   "2019-08-22",
   "2019-08-29",
   "2019-10-03",
-  "2019-10-06",
-  "2019-11-23",
   "2019-12-12",
-  "2020-03-04",
   "2020-08-18",
-  "2020-09-19",
   "2020-09-24",
   "2020-11-05",
   "2020-11-26",
-  "2021-01-16",
-  "2021-01-20",
-  "2021-04-10",
   "2021-08-18",
   "2021-08-26",
   "2021-09-16",
-  "2021-09-19",
   "2021-09-30",
-  "2021-10-30",
   "2021-11-25",
   "2021-12-09",
   "2022-02-24",
-  "2022-03-06",
   "2022-09-14",
   "2022-10-05",
   "2022-10-11",
   "2022-10-25",
-  "2022-10-30",
-  "2022-12-21",
-  "2023-02-01",
-  "2025-10-26",
-  "2025-12-07",
-  "2026-01-25",
-  "2026-05-16",
-  "2026-05-23",
-  "2026-10-18"
+  "2026-10-18",
+  "2026-11-29"
  ],
  "steps": [
   {
    "step": "Historical archives",
    "state": "ok",
-   "info": "1937 pages read, 97 observations, 0 refused"
+   "info": "1037 pages read, 8 observations, 0 refused"
   },
   {
    "step": "UEFA match reports",
@@ -303,7 +288,7 @@
   {
    "step": "Historical results, elevens and scorers",
    "state": "ok",
-   "info": "Continued from the historical results checkpoint, up to 90 fixtures"
+   "info": "Continued from the historical results checkpoint, up to 30 fixtures"
   },
   {
    "step": "Scottish season archive",
@@ -313,12 +298,12 @@
   {
    "step": "Historical players",
    "state": "ok",
-   "info": "26 documented senior club stints"
+   "info": "11 documented senior club stints"
   },
   {
    "step": "Season archives, scoresheets and shirt metadata",
    "state": "ok",
-   "info": "11 checked seasons and 473 dated results"
+   "info": "4 checked seasons and 153 dated results"
   },
   {
    "step": "Kit archive",
@@ -326,18 +311,18 @@
    "info": "www.footballkitarchive.com: robots.txt disallows this path"
   },
   {
-   "step": "Open league season datasets",
+   "step": "Prices for newly eligible cards",
    "state": "ok",
-   "info": "142 dated results across 5 competition files; 12 historical files unavailable"
+   "info": "Existing prices preserved"
+  },
+  {
+   "step": "Head-to-head ledger",
+   "state": "ok",
+   "info": "Rebuilt the club fixture ledger"
   }
  ],
- "dataVersion": "b0e713b004a823cf",
+ "dataVersion": "ad4ad79dec691463",
  "uncertainties": [
-  {
-   "record": "celtic:daily-match-e6370eb3cf81be31f1b440bd",
-   "code": "DAILY_MATCH_CONFLICT",
-   "message": "Different opponents, home/away order or score on the same day."
-  },
   {
    "record": "celtic:daily-match-f4ea4b851facc3e116cb0e55",
    "code": "DAILY_MATCH_CONFLICT",
@@ -345,11 +330,6 @@
   },
   {
    "record": "celtic:daily-match-c653a28dc72451f408955ff4",
-   "code": "DAILY_MATCH_CONFLICT",
-   "message": "Different opponents, home/away order or score on the same day."
-  },
-  {
-   "record": "celtic:daily-match-90783c53abcd3033ce0aa9be",
    "code": "DAILY_MATCH_CONFLICT",
    "message": "Different opponents, home/away order or score on the same day."
   },
@@ -384,36 +364,6 @@
    "message": "Different opponents, home/away order or score on the same day."
   },
   {
-   "record": "celtic:daily-match-c85668d36dea1b94661632d4",
-   "code": "DAILY_MATCH_CONFLICT",
-   "message": "Different opponents, home/away order or score on the same day."
-  },
-  {
-   "record": "celtic:daily-match-cdb6ab43d8f83c4d157fa29d",
-   "code": "DAILY_MATCH_CONFLICT",
-   "message": "Different opponents, home/away order or score on the same day."
-  },
-  {
-   "record": "celtic:daily-match-4c701bff33e8a6f10026fe45",
-   "code": "DAILY_MATCH_CONFLICT",
-   "message": "Different opponents, home/away order or score on the same day."
-  },
-  {
-   "record": "celtic:daily-match-a91cfb2dea356dd5f7ae579f",
-   "code": "DAILY_MATCH_CONFLICT",
-   "message": "Different opponents, home/away order or score on the same day."
-  },
-  {
-   "record": "celtic:daily-match-ba58ca3c4d2cfbe0d8b86215",
-   "code": "DAILY_MATCH_CONFLICT",
-   "message": "Different opponents, home/away order or score on the same day."
-  },
-  {
-   "record": "celtic:daily-match-3debe6cd255c7bbdf8700be7",
-   "code": "DAILY_MATCH_CONFLICT",
-   "message": "Different opponents, home/away order or score on the same day."
-  },
-  {
    "record": "celtic:daily-match-c6a1dff54cdb4789e1a8c37f",
    "code": "DAILY_MATCH_CONFLICT",
    "message": "Different opponents, home/away order or score on the same day."
@@ -424,57 +374,7 @@
    "message": "Different opponents, home/away order or score on the same day."
   },
   {
-   "record": "celtic:daily-match-8ff1136525f5abe7fe09b77f",
-   "code": "DAILY_MATCH_CONFLICT",
-   "message": "Different opponents, home/away order or score on the same day."
-  },
-  {
    "record": "celtic:daily-match-1a971f64bcc164279ea18ce6",
-   "code": "DAILY_MATCH_CONFLICT",
-   "message": "Different opponents, home/away order or score on the same day."
-  },
-  {
-   "record": "celtic:daily-match-b3f3ec78f8250e7ff47f4d02",
-   "code": "DAILY_MATCH_CONFLICT",
-   "message": "Different opponents, home/away order or score on the same day."
-  },
-  {
-   "record": "celtic:daily-match-5b433cbe7c5bf4c855b6eb20",
-   "code": "DAILY_MATCH_CONFLICT",
-   "message": "Different opponents, home/away order or score on the same day."
-  },
-  {
-   "record": "celtic:daily-match-e558e093dc069d639250d890",
-   "code": "DAILY_MATCH_CONFLICT",
-   "message": "Different opponents, home/away order or score on the same day."
-  },
-  {
-   "record": "celtic:daily-match-8eeffe0a0d079eea53116ec0",
-   "code": "DAILY_MATCH_CONFLICT",
-   "message": "Different opponents, home/away order or score on the same day."
-  },
-  {
-   "record": "celtic:daily-match-45bd8de01955a01951d75bd0",
-   "code": "DAILY_MATCH_CONFLICT",
-   "message": "Different opponents, home/away order or score on the same day."
-  },
-  {
-   "record": "celtic:daily-match-f2110dfcda170de2bc7c2752",
-   "code": "DAILY_MATCH_CONFLICT",
-   "message": "Different opponents, home/away order or score on the same day."
-  },
-  {
-   "record": "celtic:daily-match-26391b6b7c75547e8e929225",
-   "code": "DAILY_MATCH_CONFLICT",
-   "message": "Different opponents, home/away order or score on the same day."
-  },
-  {
-   "record": "celtic:daily-match-cb61a62507be892b9b4c9529",
-   "code": "DAILY_MATCH_CONFLICT",
-   "message": "Different opponents, home/away order or score on the same day."
-  },
-  {
-   "record": "celtic:daily-match-4b004f4ee012861b50dec8c5",
    "code": "DAILY_MATCH_CONFLICT",
    "message": "Different opponents, home/away order or score on the same day."
   },
@@ -484,17 +384,7 @@
    "message": "Different opponents, home/away order or score on the same day."
   },
   {
-   "record": "celtic:daily-match-e04cb5e013f6ec9c8a589393",
-   "code": "DAILY_MATCH_CONFLICT",
-   "message": "Different opponents, home/away order or score on the same day."
-  },
-  {
    "record": "celtic:daily-match-a46ef35928123fd98fefaf3c",
-   "code": "DAILY_MATCH_CONFLICT",
-   "message": "Different opponents, home/away order or score on the same day."
-  },
-  {
-   "record": "celtic:daily-match-fd80dfda1a83a20a3b566693",
    "code": "DAILY_MATCH_CONFLICT",
    "message": "Different opponents, home/away order or score on the same day."
   },
@@ -502,27 +392,12 @@
    "record": "celtic:daily-match-25aa5271a07bfc6cdb1a6a9a",
    "code": "DAILY_MATCH_CONFLICT",
    "message": "Different opponents, home/away order or score on the same day."
-  },
-  {
-   "record": "celtic:daily-match-43bde3c2b4df95137323d2ee",
-   "code": "DAILY_MATCH_CONFLICT",
-   "message": "Different opponents, home/away order or score on the same day."
-  },
-  {
-   "record": "celtic:daily-match-8b28eba59eb5e54c1ac452fb",
-   "code": "DAILY_MATCH_CONFLICT",
-   "message": "Different opponents, home/away order or score on the same day."
-  },
-  {
-   "record": "celtic:daily-match-e92133607cdb16695168f7fc",
-   "code": "DAILY_MATCH_CONFLICT",
-   "message": "Different opponents, home/away order or score on the same day."
   }
  ],
  "featureInputs": {
-  "players": 1383,
-  "matches": 6281,
-  "seasons": 11,
-  "kits": 131
+  "players": 1381,
+  "matches": 6287,
+  "seasons": 62,
+  "kits": 136
  }
 }

@@ -599,9 +599,267 @@
    "publisher": "LiveScore",
    "access": "available",
    "checkedAt": "2026-11-22"
+  },
+  {
+   "id": "s365-4741583",
+   "title": "365Scores: Aberdeen 0-3 Celtic, 2026-12-20",
+   "url": "https://webws.365scores.com/web/game/?gameId=4741583",
+   "publisher": "365Scores",
+   "access": "available",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "ls-lu-1792893",
+   "title": "LiveScore: Aberdeen 0-3 Celtic, 2026-12-20 (line-ups)",
+   "url": "https://prod-cdn-public-api.livescore.com/v1/api/app/lineups/soccer/1792893",
+   "publisher": "LiveScore",
+   "access": "available",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "s365-4741593",
+   "title": "365Scores: Celtic 5-1 St. Johnstone, 2026-12-05",
+   "url": "https://webws.365scores.com/web/game/?gameId=4741593",
+   "publisher": "365Scores",
+   "access": "available",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "ls-lu-1792877",
+   "title": "LiveScore: Celtic 5-1 St. Johnstone, 2026-12-05 (line-ups)",
+   "url": "https://prod-cdn-public-api.livescore.com/v1/api/app/lineups/soccer/1792877",
+   "publisher": "LiveScore",
+   "access": "available",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "s365-4741601",
+   "title": "365Scores: Dundee 1-3 Celtic, 2026-12-02",
+   "url": "https://webws.365scores.com/web/game/?gameId=4741601",
+   "publisher": "365Scores",
+   "access": "available",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "ls-lu-1792854",
+   "title": "LiveScore: Dundee 1-3 Celtic, 2026-12-02 (line-ups)",
+   "url": "https://prod-cdn-public-api.livescore.com/v1/api/app/lineups/soccer/1792854",
+   "publisher": "LiveScore",
+   "access": "available",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "s365-4741605",
+   "title": "365Scores: Hearts 3-1 Celtic, 2026-11-29",
+   "url": "https://webws.365scores.com/web/game/?gameId=4741605",
+   "publisher": "365Scores",
+   "access": "available",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "ls-lu-1792868",
+   "title": "LiveScore: Hearts 3-1 Celtic, 2026-11-29 (line-ups)",
+   "url": "https://prod-cdn-public-api.livescore.com/v1/api/app/lineups/soccer/1792868",
+   "publisher": "LiveScore",
+   "access": "available",
+   "checkedAt": "2026-12-21"
   }
  ],
  "matches": [
+  {
+   "id": "a-m-2026-12-20-aberdeen-celtic",
+   "value": {
+    "name": "Aberdeen 0-3 Celtic",
+    "on": "2026-12-20",
+    "competition": "Scottish Premiership",
+    "score": "0-3",
+    "venue": null,
+    "lineup": [
+     "Sam Johnstone",
+     "Kieran Tierney",
+     "Liam Scales",
+     "Cameron Carter-Vickers",
+     "Colby Donovan",
+     "Joel van den Berg",
+     "Alex Oxlade-Chamberlain",
+     "Sebastian Tounekti",
+     "Benjamin Nygren",
+     "Hyun-jun Yang",
+     "Camilo Duran"
+    ],
+    "bench": [
+     "Dane Murray",
+     "Luke McCowan",
+     "Oliver Sorensen",
+     "James Forrest",
+     "Kasper Hogh",
+     "Viljami Sinisalo",
+     "Anthony Ralston",
+     "Jota",
+     "Shumaira Mheuka"
+    ],
+    "scorers": [
+     "Camilo Duran",
+     "Joel van den Berg",
+     "Luke McCowan"
+    ]
+   },
+   "sources": [
+    "s365-4741583",
+    "ls-lu-1792893"
+   ],
+   "researchedAt": "2026-12-21",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "notes": "Two publishers (365Scores, LiveScore) agree on date, clubs, score and the starting eleven (≥10 of 11 surnames); both print the same scorers.",
+   "confidence": 3,
+   "status": "approved",
+   "approvedAt": "2026-12-21",
+   "approvedBy": "automated:cross-source-review-league-lineups-celtic"
+  },
+  {
+   "id": "a-m-2026-12-05-celtic-st-johnstone",
+   "value": {
+    "name": "Celtic 5-1 St. Johnstone",
+    "on": "2026-12-05",
+    "competition": "Scottish Premiership",
+    "score": "5-1",
+    "venue": null,
+    "lineup": [
+     "Sam Johnstone",
+     "Kieran Tierney",
+     "Liam Scales",
+     "Dane Murray",
+     "Anthony Ralston",
+     "Joel van den Berg",
+     "Callum McGregor",
+     "Sebastian Tounekti",
+     "Luke McCowan",
+     "Hyun-jun Yang",
+     "Camilo Duran"
+    ],
+    "bench": [
+     "Auston Trusty",
+     "Alex Oxlade-Chamberlain",
+     "Benjamin Nygren",
+     "James Forrest",
+     "Shumaira Mheuka",
+     "Viljami Sinisalo",
+     "Colby Donovan",
+     "Landon Emenalo",
+     "Jota"
+    ],
+    "scorers": []
+   },
+   "sources": [
+    "s365-4741593",
+    "ls-lu-1792877"
+   ],
+   "researchedAt": "2026-12-21",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "notes": "Two publishers (365Scores, LiveScore) agree on date, clubs, score and the starting eleven (≥10 of 11 surnames).",
+   "confidence": 3,
+   "status": "approved",
+   "approvedAt": "2026-12-21",
+   "approvedBy": "automated:cross-source-review-league-lineups-celtic"
+  },
+  {
+   "id": "a-m-2026-12-02-dundee-celtic",
+   "value": {
+    "name": "Dundee 1-3 Celtic",
+    "on": "2026-12-02",
+    "competition": "Scottish Premiership",
+    "score": "1-3",
+    "venue": null,
+    "lineup": [
+     "Sam Johnstone",
+     "Kieran Tierney",
+     "Liam Scales",
+     "Cameron Carter-Vickers",
+     "Anthony Ralston",
+     "Joel van den Berg",
+     "Callum McGregor",
+     "Jota",
+     "Luke McCowan",
+     "Hyun-jun Yang",
+     "Camilo Duran"
+    ],
+    "bench": [
+     "Auston Trusty",
+     "Alex Oxlade-Chamberlain",
+     "Oliver Sorensen",
+     "James Forrest",
+     "Shumaira Mheuka",
+     "Viljami Sinisalo",
+     "Dane Murray",
+     "Colby Donovan",
+     "Sebastian Tounekti"
+    ],
+    "scorers": []
+   },
+   "sources": [
+    "s365-4741601",
+    "ls-lu-1792854"
+   ],
+   "researchedAt": "2026-12-21",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "notes": "Two publishers (365Scores, LiveScore) agree on date, clubs, score and the starting eleven (≥10 of 11 surnames).",
+   "confidence": 3,
+   "status": "approved",
+   "approvedAt": "2026-12-21",
+   "approvedBy": "automated:cross-source-review-league-lineups-celtic"
+  },
+  {
+   "id": "a-m-2026-11-29-hearts-celtic",
+   "value": {
+    "name": "Hearts 3-1 Celtic",
+    "on": "2026-11-29",
+    "competition": "Scottish Premiership",
+    "score": "3-1",
+    "venue": null,
+    "lineup": [
+     "Sam Johnstone",
+     "Kieran Tierney",
+     "Liam Scales",
+     "Cameron Carter-Vickers",
+     "Colby Donovan",
+     "Alex Oxlade-Chamberlain",
+     "Callum McGregor",
+     "Luke McCowan",
+     "Hyun-jun Yang",
+     "Camilo Duran",
+     "James Forrest"
+    ],
+    "bench": [
+     "Anthony Ralston",
+     "Oliver Sorensen",
+     "Jota",
+     "Sebastian Tounekti",
+     "Callum Osmand",
+     "Viljami Sinisalo",
+     "Auston Trusty",
+     "Joel van den Berg",
+     "Shumaira Mheuka"
+    ],
+    "scorers": [
+     "Camilo Duran"
+    ]
+   },
+   "sources": [
+    "s365-4741605",
+    "ls-lu-1792868"
+   ],
+   "researchedAt": "2026-12-21",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "notes": "Two publishers (365Scores, LiveScore) agree on date, clubs, score and the starting eleven (≥10 of 11 surnames); both print the same scorers.",
+   "confidence": 3,
+   "status": "approved",
+   "approvedAt": "2026-12-21",
+   "approvedBy": "automated:cross-source-review-league-lineups-celtic"
+  },
   {
    "id": "a-m-2026-11-21-celtic-st-mirren",
    "value": {

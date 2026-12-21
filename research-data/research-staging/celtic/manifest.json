@@ -1,22 +1,22 @@
 {
  "club": "celtic",
- "snapshotAsOf": "2026-11-22",
- "researchVersion": 4,
- "contentHash": "240b3609887a6b96a5e4ded9e66aa7fd12b73a1fb7f06a4e535873401d19ec0b",
+ "snapshotAsOf": "2026-12-21",
+ "researchVersion": 5,
+ "contentHash": "37929e6252a45429ca8aa1307ab8eadf6742e53b24f6e60e2e0a156f1b7d4259",
  "approvedForProduction": 0,
  "counts": {
-  "sources": 93,
+  "sources": 101,
   "matches": 91,
-  "archive-players": 0,
+  "archive-players": 8,
   "conflicts": 0
  },
  "collection": {
   "schemaVersion": 1,
-  "runId": "2026-11-22T11-44-40-791Z-a3d60e",
+  "runId": "2026-12-21T11-28-06-622Z-b66760",
   "state": "partial_budget",
   "historicalOnly": true,
   "completeArchiveClaim": false,
   "documents": 7052,
-  "needsParser": 4555
+  "needsParser": 4410
  }
 }

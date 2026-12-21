@@ -1697,5 +1697,43 @@
   ],
   "completeArchiveClaim": false,
   "approvedForProduction": 0
+ },
+ {
+  "schemaVersion": 1,
+  "id": "2026-12-21T11-28-06-622Z-b66760",
+  "clubId": "celtic",
+  "startedAt": "2026-12-21T11:28:06.622Z",
+  "finishedAt": "2026-12-21T11:28:42.334Z",
+  "providers": [
+   "thecelticwiki",
+   "celtic-official"
+  ],
+  "state": "partial_budget",
+  "counts": {
+   "requests": 13,
+   "documentsRead": 1037,
+   "newDocuments": 0,
+   "changedDocuments": 295,
+   "unchangedDocuments": 742,
+   "recordsExtracted": 8,
+   "blockedEndpoints": 0,
+   "budgetLeft": 9
+  },
+  "diagnostics": [
+   {
+    "code": "SOURCE_SCHEMA_CHANGED",
+    "providerId": "thecelticwiki",
+    "url": null,
+    "message": "pages: the site now reports 19333 documents (was 19320) — pages may have shifted; duplicates are merged by id."
+   },
+   {
+    "code": "BUDGET_EXHAUSTED",
+    "providerId": "*",
+    "url": null,
+    "message": "Budget used; the next run resumes from the checkpoint."
+   }
+  ],
+  "completeArchiveClaim": false,
+  "approvedForProduction": 0
  }
 ]

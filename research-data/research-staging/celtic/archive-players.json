@@ -1,1 +1,122 @@
-[]
+[
+ {
+  "id": "obs:thecelticwiki:pages:2675:player",
+  "role": "player",
+  "nameAsReported": "Quality Street Gang",
+  "seasonsAsReported": null,
+  "providerRecordKey": "thecelticwiki:pages:2675",
+  "sourceUrl": "https://www.thecelticwiki.com/players/the-playing-legends/quality-street-gang/",
+  "sourceIds": [
+   "document-4c04c74da69598b2c84a551f"
+  ],
+  "parserVersion": "celticwiki-football-v1",
+  "canonicalId": null,
+  "identityState": "unresolved",
+  "status": "candidate"
+ },
+ {
+  "id": "obs:thecelticwiki:pages:2709:player",
+  "role": "player",
+  "nameAsReported": "Dianbobo Balde",
+  "seasonsAsReported": null,
+  "providerRecordKey": "thecelticwiki:pages:2709",
+  "sourceUrl": "https://www.thecelticwiki.com/players/all-time-a-to-z-of-celtic-players/b/balde-bobo/",
+  "sourceIds": [
+   "document-de58378f847fb28b6a8ec88b"
+  ],
+  "parserVersion": "celticwiki-football-v1",
+  "canonicalId": null,
+  "identityState": "unresolved",
+  "status": "candidate"
+ },
+ {
+  "id": "obs:thecelticwiki:pages:2859:player",
+  "role": "player",
+  "nameAsReported": "Alfred James Conn",
+  "seasonsAsReported": null,
+  "providerRecordKey": "thecelticwiki:pages:2859",
+  "sourceUrl": "https://www.thecelticwiki.com/players/all-time-a-to-z-of-celtic-players/c/conn-alfie/",
+  "sourceIds": [
+   "document-561a23c510b91af8cbb347c2"
+  ],
+  "parserVersion": "celticwiki-football-v1",
+  "canonicalId": "p-dh-928259ccf12f",
+  "identityState": "linked",
+  "status": "candidate"
+ },
+ {
+  "id": "obs:thecelticwiki:pages:2966:player",
+  "role": "player",
+  "nameAsReported": "Daniel Doyle",
+  "seasonsAsReported": null,
+  "providerRecordKey": "thecelticwiki:pages:2966",
+  "sourceUrl": "https://www.thecelticwiki.com/players/all-time-a-to-z-of-celtic-players/d/doyle-daniel/",
+  "sourceIds": [
+   "document-1940867db93118528f5ae348"
+  ],
+  "parserVersion": "celticwiki-football-v1",
+  "canonicalId": "p-8e37c19671bfaf",
+  "identityState": "linked",
+  "status": "candidate"
+ },
+ {
+  "id": "obs:thecelticwiki:pages:3113:player",
+  "role": "player",
+  "nameAsReported": "Robert Hannah",
+  "seasonsAsReported": null,
+  "providerRecordKey": "thecelticwiki:pages:3113",
+  "sourceUrl": "https://www.thecelticwiki.com/players/all-time-a-to-z-of-celtic-players/h/hannah-bobby/",
+  "sourceIds": [
+   "document-2daed5f01f6decdb82060040"
+  ],
+  "parserVersion": "celticwiki-football-v1",
+  "canonicalId": "p-dh-a2f324a879f9",
+  "identityState": "linked",
+  "status": "candidate"
+ },
+ {
+  "id": "obs:thecelticwiki:pages:3121:player",
+  "role": "player",
+  "nameAsReported": "David Hay",
+  "seasonsAsReported": null,
+  "providerRecordKey": "thecelticwiki:pages:3121",
+  "sourceUrl": "https://www.thecelticwiki.com/players/all-time-a-to-z-of-celtic-players/h/hay-david/",
+  "sourceIds": [
+   "document-8d5a50f37a8e742487ca1999"
+  ],
+  "parserVersion": "celticwiki-football-v1",
+  "canonicalId": "p-dh-bc7cb61571f0",
+  "identityState": "linked",
+  "status": "candidate"
+ },
+ {
+  "id": "obs:thecelticwiki:pages:3132:player",
+  "role": "player",
+  "nameAsReported": "Stephane Henchoz",
+  "seasonsAsReported": null,
+  "providerRecordKey": "thecelticwiki:pages:3132",
+  "sourceUrl": "https://www.thecelticwiki.com/players/all-time-a-to-z-of-celtic-players/h/henchoz-stephane/",
+  "sourceIds": [
+   "document-f6c52d6750467e06e9a1b595"
+  ],
+  "parserVersion": "celticwiki-football-v1",
+  "canonicalId": "p-dh-b9693826de25",
+  "identityState": "linked",
+  "status": "candidate"
+ },
+ {
+  "id": "obs:thecelticwiki:pages:3496:player",
+  "role": "player",
+  "nameAsReported": "Mark McNally",
+  "seasonsAsReported": null,
+  "providerRecordKey": "thecelticwiki:pages:3496",
+  "sourceUrl": "https://www.thecelticwiki.com/players/all-time-a-to-z-of-celtic-players/m/mcnally-mark/",
+  "sourceIds": [
+   "document-46ab91277008fbe1dfd13d19"
+  ],
+  "parserVersion": "celticwiki-football-v1",
+  "canonicalId": "p-dh-1903d730153b",
+  "identityState": "linked",
+  "status": "candidate"
+ }
+]

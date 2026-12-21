@@ -13,24 +13,6 @@
   "evidence": [
    {
     "sourceId": "thecelticwiki",
-    "url": "https://www.thecelticwiki.com/the-photograph-library/year-by-year-pictures/60s-pictures/1968-69-pics/1968-11-30-hibernian-2-5-celtic-league-pictures/",
-    "locator": "p1",
-    "quote": "Match | 1968-69 Pictures | 1968 – 1969 | 60's Pictures | Year By Year Pictures | Picture Library",
-    "bodyHash": "e231e504b4541d2c2df4a3891674f59e315fe8908e395c4f5d2039abb3560016",
-    "fetchedAt": "2026-11-10T11:24:50.021Z",
-    "language": "en"
-   },
-   {
-    "sourceId": "thecelticwiki",
-    "url": "https://www.thecelticwiki.com/the-photograph-library/year-by-year-pictures/60s-pictures/1968-69-pics/1968-12-07-celtic-5-0-st-mirren-league-division-1-pictures/",
-    "locator": "p1",
-    "quote": "Match | 1968-69 Pictures | 1968 – 1969 | 60's Pictures | Year By Year Pictures | Picture Library",
-    "bodyHash": "e231e504b4541d2c2df4a3891674f59e315fe8908e395c4f5d2039abb3560016",
-    "fetchedAt": "2026-11-10T11:24:50.025Z",
-    "language": "en"
-   },
-   {
-    "sourceId": "thecelticwiki",
     "url": "https://www.thecelticwiki.com/the-photograph-library/year-by-year-pictures/60s-pictures/1968-69-pics/1968-12-21-celtic-1-1-kilmarnock-league-division-1-pictures/",
     "locator": "p1",
     "quote": "Match | 1968-69 Pictures | 1968 – 1969 | 60's Pictures | Year By Year Pictures | Picture Library",
@@ -82,6 +64,24 @@
     "bodyHash": "847faa373127cf979f4aa54b6ddab1a02f2236a0795e5fbd5e97db6ab40dbb75",
     "fetchedAt": "2026-11-12T11:50:31.003Z",
     "language": "en"
+   },
+   {
+    "sourceId": "thecelticwiki",
+    "url": "https://www.thecelticwiki.com/players/all-time-a-to-z-of-celtic-players/b/biggins-wayne/",
+    "locator": "p23",
+    "quote": "Possibly the lowest moment was on 1st January 1994, the traditional New Year Derby v Rangers. It could have been a welcome shot in the arm to a then floundering club, but Celtic were to go down 2-0 after only a few minutes and 3-0 after 30mins. This was the days of ‘ Sack The Board ‘, and the supporters on the terraces were at breaking-point. The team needed a turnaround and a talisman to create it, but to highlight the lack of depth at the club, Wayne Biggins was brought on at the 60min mark, and it was a task that was far beyond him. Celtic lost the match 4-2, and Wayne Biggins despite his l",
+    "bodyHash": "9861a9883c218584b11b58914edbafb0b2f7af5ee511c2a5866eaa75ca2d2c43",
+    "fetchedAt": "2026-12-21T11:28:14.179Z",
+    "language": "en"
+   },
+   {
+    "sourceId": "thecelticwiki",
+    "url": "https://www.thecelticwiki.com/players/all-time-a-to-z-of-celtic-players/g/gillan-george/",
+    "locator": "p18",
+    "quote": "“He might have been offside (certainly Rangers and Willie Woodburn in particular were convinced he was) but the referee, the sometimes controversial Mr MC Hutton, didn’t think so and Gillan ran on to a fine pass from Johnny Crum to put the ball past Jenkins in the 60th minute.”",
+    "bodyHash": "7d021c64d81296bfee9f025e3031ca24b7b8e8fe2db9ef7d47874dc6eb39b381",
+    "fetchedAt": "2026-12-21T11:28:22.646Z",
+    "language": "en"
    }
   ],
   "steps": [],
@@ -89,8 +89,8 @@
   "issues": [],
   "extractorVersion": "goals-text-1",
   "pipelineVersion": "goals-auto-1",
-  "createdAt": "2026-11-12T11:50:31.003Z",
-  "updatedAt": "2026-11-12T11:50:31.003Z"
+  "createdAt": "2026-12-21T11:28:22.646Z",
+  "updatedAt": "2026-12-21T11:28:22.646Z"
  },
  {
   "id": "ga-b62cccd6f7bbc627",
@@ -901,15 +901,6 @@
    },
    {
     "sourceId": "thecelticwiki",
-    "url": "https://www.thecelticwiki.com/players/all-time-a-to-z-of-celtic-players/l/livingstone-george/",
-    "locator": "p52",
-    "quote": "Height: 5′ 10″",
-    "bodyHash": "9aa5faa7f72a388f78bb43c3c46f1b24ef6d343a9a53e4c14df0432b9211bde1",
-    "fetchedAt": "2026-11-02T11:41:31.974Z",
-    "language": "other"
-   },
-   {
-    "sourceId": "thecelticwiki",
     "url": "https://www.thecelticwiki.com/players/all-time-a-to-z-of-celtic-players/m/macfarlane-robert/",
     "locator": "p62",
     "quote": "Height: 5′ 9",
@@ -943,6 +934,15 @@
     "bodyHash": "6ce091091a22c96af6bb94cc100c9f3853c30336335d4d2c47e35fbd152e9dc0",
     "fetchedAt": "2026-11-03T11:03:00.510Z",
     "language": "en"
+   },
+   {
+    "sourceId": "thecelticwiki",
+    "url": "https://www.thecelticwiki.com/players/all-time-a-to-z-of-celtic-players/l/livingstone-george/",
+    "locator": "p52",
+    "quote": "Height: 5′ 10″",
+    "bodyHash": "9aa5faa7f72a388f78bb43c3c46f1b24ef6d343a9a53e4c14df0432b9211bde1",
+    "fetchedAt": "2026-12-21T11:28:31.949Z",
+    "language": "other"
    }
   ],
   "steps": [],
@@ -950,8 +950,8 @@
   "issues": [],
   "extractorVersion": "goals-text-1",
   "pipelineVersion": "goals-auto-1",
-  "createdAt": "2026-11-03T11:03:00.510Z",
-  "updatedAt": "2026-11-03T11:03:00.510Z"
+  "createdAt": "2026-12-21T11:28:31.949Z",
+  "updatedAt": "2026-12-21T11:28:31.949Z"
  },
  {
   "id": "ga-eae2397426bed908",
@@ -1129,15 +1129,6 @@
   "evidence": [
    {
     "sourceId": "thecelticwiki",
-    "url": "https://www.thecelticwiki.com/players/all-time-a-to-z-of-celtic-players/a/atajic-bahrudin/",
-    "locator": "p16",
-    "quote": "Made his low-key debut as a sub in May 2013 v Dundee Utd. However, he sealed an incredible welcome to the Scottish game with a delightful debut goal against Motherwell, a chip shot over the goalkeeper in a 5-0 win in Dec 2013 in the 90th minute.",
-    "bodyHash": "efd453be8fe0e6ed63c971dbc23f7a3798fa97e88d9d02c91472dc7fff33c576",
-    "fetchedAt": "2026-10-30T10:27:51.624Z",
-    "language": "en"
-   },
-   {
-    "sourceId": "thecelticwiki",
     "url": "https://www.thecelticwiki.com/players/all-time-a-to-z-of-celtic-players/b/brogan-jim/",
     "locator": "p143",
     "quote": "Jim Brogan was not noted for goalscoring but he will always be remembered best for one particular goal. Against Rangers on January 3rd 1972, with the game at 1-1 and in the 90th minute, Harry Hood superbly controlled a ball and lobbed it across goal, where Jim stole in to glance the ball past Peter McCloy to give Celtic a highly dramatic victory.",
@@ -1198,6 +1189,15 @@
     "bodyHash": "4ea59dad75326edc9a3e0a81838954b3cdb9c5794e8f752bc279865c6c46592b",
     "fetchedAt": "2026-11-18T12:13:58.326Z",
     "language": "en"
+   },
+   {
+    "sourceId": "thecelticwiki",
+    "url": "https://www.thecelticwiki.com/players/all-time-a-to-z-of-celtic-players/b/brogan-jim/",
+    "locator": "p143",
+    "quote": "Jim Brogan was not noted for goalscoring but he will always be remembered best for one particular goal. Against Rangers on January 3rd 1972, with the game at 1-1 and in the 90th minute, Harry Hood superbly controlled a ball and lobbed it across goal, where Jim stole in to glance the ball past Peter McCloy to give Celtic a highly dramatic victory.",
+    "bodyHash": "69fb60247e2577ddffb189e5708048c9d6c92cf1c0509ae763cd0b55e2a10ab4",
+    "fetchedAt": "2026-12-21T11:28:14.186Z",
+    "language": "en"
    }
   ],
   "steps": [],
@@ -1205,8 +1205,8 @@
   "issues": [],
   "extractorVersion": "goals-text-1",
   "pipelineVersion": "goals-auto-1",
-  "createdAt": "2026-11-18T12:13:58.326Z",
-  "updatedAt": "2026-11-18T12:13:58.326Z"
+  "createdAt": "2026-12-21T11:28:14.186Z",
+  "updatedAt": "2026-12-21T11:28:14.186Z"
  },
  {
   "id": "ga-22353df6dc5d1642",
@@ -1267,6 +1267,15 @@
     "bodyHash": "b184f57c6807b4f56e666a200760a35f7d6d78da77261cba20c215acb7d991aa",
     "fetchedAt": "2026-11-02T11:41:40.753Z",
     "language": "en"
+   },
+   {
+    "sourceId": "thecelticwiki",
+    "url": "https://www.thecelticwiki.com/players/all-time-a-to-z-of-celtic-players/m/mcavennie-frank/mcavennie-frank-misc-articles/",
+    "locator": "p43",
+    "quote": "The dream move to Celtic in the summer of 1987 followed a goalshy second season at West Ham, where a burgeoning relationship with ‘Page 3′ girl Jenny Blyth took his mind off the football but kept him in the headlines. As at Upton Park, success on the pitch swiftly arrived at his new club. The proud Celt secured his place in the Parkhead pantheon by scoring two late goals in the Scottish Cup Final but there were already problems. McAvennie was commuting to London and back while playing in Glasgow to spend time with his busty lovely. Agent Bill McMurdo – who also represented George Best at the t",
+    "bodyHash": "aef46e2bb8c1d1fa2af0e648afe92fb1d5495d95a7abb6484ab7bbeef1ed221b",
+    "fetchedAt": "2026-12-21T11:28:31.962Z",
+    "language": "en"
    }
   ],
   "steps": [],
@@ -1274,8 +1283,8 @@
   "issues": [],
   "extractorVersion": "goals-text-1",
   "pipelineVersion": "goals-auto-1",
-  "createdAt": "2026-11-02T11:41:40.753Z",
-  "updatedAt": "2026-11-02T11:41:40.753Z"
+  "createdAt": "2026-12-21T11:28:31.962Z",
+  "updatedAt": "2026-12-21T11:28:31.962Z"
  },
  {
   "id": "ga-1e511041982b2a54",
@@ -1384,6 +1393,15 @@
     "bodyHash": "7e8b42d99331a044341e9a8f4ad61d36b5bb126fecb66d009146f3b7ebf20b40",
     "fetchedAt": "2026-10-30T10:27:48.700Z",
     "language": "en"
+   },
+   {
+    "sourceId": "thecelticwiki",
+    "url": "https://www.thecelticwiki.com/players/first-team-squad/christie-ryan/",
+    "locator": "p254",
+    "quote": "A highly emotional Ryan Christie dedicated Scotland’s dramatic Euro 2020 play-off final victory over Serbia to the whole nation after a nerve-shredding night.By Mark AtkinsonThursday, 12th November 2020, 10:48 pm https://www.scotsman.com/sport/football/international/emotional-ryan-christie-dedicates-scotland-win-nation-celtic-midfielder-hopes-party-3034482 The Scots prevailed on penalties in Belgrade after a 90th-minute Luka Jovic header cancelled out Christie’s 52nd minute opener.",
+    "bodyHash": "af4e26936343bc122571565ee83155860540e1b7e129bd3fa37a4dfd99b485f4",
+    "fetchedAt": "2026-12-21T11:28:10.865Z",
+    "language": "en"
    }
   ],
   "steps": [],
@@ -1391,8 +1409,8 @@
   "issues": [],
   "extractorVersion": "goals-text-1",
   "pipelineVersion": "goals-auto-1",
-  "createdAt": "2026-10-30T10:27:48.700Z",
-  "updatedAt": "2026-10-30T10:27:48.700Z"
+  "createdAt": "2026-12-21T11:28:10.865Z",
+  "updatedAt": "2026-12-21T11:28:10.865Z"
  },
  {
   "id": "ga-3196063ac7d6736e",
@@ -1414,6 +1432,15 @@
     "bodyHash": "5e11bd93d026fc1e9bb437fc25cd2367e1ed521d20682df92e76bfd2c97ef357",
     "fetchedAt": "2026-10-30T10:27:45.842Z",
     "language": "en"
+   },
+   {
+    "sourceId": "thecelticwiki",
+    "url": "https://www.thecelticwiki.com/players/first-team-squad/forrest-james/",
+    "locator": "p79",
+    "quote": "The most incredible moment was still to come though. A key frustration was his inability to grab a goal to continue his record of having scored in every season for the last 15 seasons. He even came so unlucky on occasion, even in the penultimate victory over Aberdeen. In the final league match of the season, and Celtic took the game too casually, only to end up one down to St Mirren. Despite coming close, the St Mirren keeper was having an excellent game. Then in the 94th minute of the game, Johnstone selflessly laid the ball off to Forrest instead of taking a risky shot at goal himself. Forre",
+    "bodyHash": "5d4a6ce77cc9958515cae86322386d70c674e3eed47daaa8c9bae40b8b115dcc",
+    "fetchedAt": "2026-12-21T11:28:10.874Z",
+    "language": "en"
    }
   ],
   "steps": [],
@@ -1421,8 +1448,8 @@
   "issues": [],
   "extractorVersion": "goals-text-1",
   "pipelineVersion": "goals-auto-1",
-  "createdAt": "2026-10-30T10:27:45.842Z",
-  "updatedAt": "2026-10-30T10:27:45.842Z"
+  "createdAt": "2026-12-21T11:28:10.874Z",
+  "updatedAt": "2026-12-21T11:28:10.874Z"
  },
  {
   "id": "ga-dcf6813da6dedce0",
@@ -1444,6 +1471,15 @@
     "bodyHash": "5e11bd93d026fc1e9bb437fc25cd2367e1ed521d20682df92e76bfd2c97ef357",
     "fetchedAt": "2026-10-30T10:27:45.842Z",
     "language": "en"
+   },
+   {
+    "sourceId": "thecelticwiki",
+    "url": "https://www.thecelticwiki.com/players/first-team-squad/forrest-james/",
+    "locator": "p224",
+    "quote": "Forrest might have suspected he was set for a productive afternoon when he heard Rangers were playing a midfielder at left-back. Andy Halliday tried his best but endured another traumatic outing against Celtic. The auxiliary full-back might have wished he had been withdrawn in the 40th minute once again.",
+    "bodyHash": "5d4a6ce77cc9958515cae86322386d70c674e3eed47daaa8c9bae40b8b115dcc",
+    "fetchedAt": "2026-12-21T11:28:10.874Z",
+    "language": "en"
    }
   ],
   "steps": [],
@@ -1451,8 +1487,8 @@
   "issues": [],
   "extractorVersion": "goals-text-1",
   "pipelineVersion": "goals-auto-1",
-  "createdAt": "2026-10-30T10:27:45.842Z",
-  "updatedAt": "2026-10-30T10:27:45.842Z"
+  "createdAt": "2026-12-21T11:28:10.874Z",
+  "updatedAt": "2026-12-21T11:28:10.874Z"
  },
  {
   "id": "ga-7490057b10895517",
@@ -1846,24 +1882,6 @@
    },
    {
     "sourceId": "thecelticwiki",
-    "url": "https://www.thecelticwiki.com/players/all-time-a-to-z-of-celtic-players/c/cascarino-tony/",
-    "locator": "p21",
-    "quote": "The former Millwall man was signed by the then recently appointed Bhoys boss Liam Brady for £1.1 million from Aston Villa in July 1991; Brady was formerly his agent and felt he knew him and what he could offer to the first team. At 6′ 2″ Cascarino was brought to add presence to the Hoops forward line but his record of 12 goals in 50 games for the Midlanders was far from impressive and didn’t bode well. It was to be far worse at Celtic.",
-    "bodyHash": "2ae27dda89989389086e04989bddd3c58993a5767ceab0cfc8a3c835e53bdefa",
-    "fetchedAt": "2026-10-31T09:58:03.092Z",
-    "language": "en"
-   },
-   {
-    "sourceId": "thecelticwiki",
-    "url": "https://www.thecelticwiki.com/players/all-time-a-to-z-of-celtic-players/d/de-ornelas-fernando/",
-    "locator": "p11",
-    "quote": "Height : 6′ 1″ (185cm)",
-    "bodyHash": "4650bc2e828add66bd09483699d2da07e9298624bc9886a6364a29d3a9277b5e",
-    "fetchedAt": "2026-10-31T09:58:15.293Z",
-    "language": "en"
-   },
-   {
-    "sourceId": "thecelticwiki",
     "url": "https://www.thecelticwiki.com/players/all-time-a-to-z-of-celtic-players/m/mcginn-niall/",
     "locator": "p6",
     "quote": "Height : 6′ (183cm)",
@@ -1879,6 +1897,24 @@
     "bodyHash": "de882a981662d1516c2ba918eb725809dfffa6cbbf3a59eb6bf8333649903272",
     "fetchedAt": "2026-11-03T11:03:06.542Z",
     "language": "en"
+   },
+   {
+    "sourceId": "thecelticwiki",
+    "url": "https://www.thecelticwiki.com/players/all-time-a-to-z-of-celtic-players/c/cascarino-tony/",
+    "locator": "p21",
+    "quote": "The former Millwall man was signed by the then recently appointed Bhoys boss Liam Brady for £1.1 million from Aston Villa in July 1991; Brady was formerly his agent and felt he knew him and what he could offer to the first team. At 6′ 2″ Cascarino was brought to add presence to the Hoops forward line but his record of 12 goals in 50 games for the Midlanders was far from impressive and didn’t bode well. It was to be far worse at Celtic.",
+    "bodyHash": "2ae27dda89989389086e04989bddd3c58993a5767ceab0cfc8a3c835e53bdefa",
+    "fetchedAt": "2026-12-21T11:28:16.717Z",
+    "language": "en"
+   },
+   {
+    "sourceId": "thecelticwiki",
+    "url": "https://www.thecelticwiki.com/players/all-time-a-to-z-of-celtic-players/d/de-ornelas-fernando/",
+    "locator": "p11",
+    "quote": "Height : 6′ 1″ (185cm)",
+    "bodyHash": "4650bc2e828add66bd09483699d2da07e9298624bc9886a6364a29d3a9277b5e",
+    "fetchedAt": "2026-12-21T11:28:20.117Z",
+    "language": "en"
    }
   ],
   "steps": [],
@@ -1886,8 +1922,8 @@
   "issues": [],
   "extractorVersion": "goals-text-1",
   "pipelineVersion": "goals-auto-1",
-  "createdAt": "2026-11-03T11:03:06.542Z",
-  "updatedAt": "2026-11-03T11:03:06.542Z"
+  "createdAt": "2026-12-21T11:28:20.117Z",
+  "updatedAt": "2026-12-21T11:28:20.117Z"
  },
  {
   "id": "ga-dbf5658ec20a795c",
@@ -1978,6 +2014,15 @@
     "bodyHash": "b1646a96bc5ca7fb9b999ea5fc605ac279e6e89f536380ec832118166784708e",
     "fetchedAt": "2026-10-31T09:58:03.106Z",
     "language": "en"
+   },
+   {
+    "sourceId": "thecelticwiki",
+    "url": "https://www.thecelticwiki.com/players/all-time-a-to-z-of-celtic-players/b/brogan-jim/",
+    "locator": "p36",
+    "quote": "1. A late winner in the 83rd minute against Aberdeen in October 1969 at Pittodrie when Celtic came from behind to win after Jim had gone up for a corner.",
+    "bodyHash": "69fb60247e2577ddffb189e5708048c9d6c92cf1c0509ae763cd0b55e2a10ab4",
+    "fetchedAt": "2026-12-21T11:28:14.186Z",
+    "language": "en"
    }
   ],
   "steps": [],
@@ -1985,8 +2030,8 @@
   "issues": [],
   "extractorVersion": "goals-text-1",
   "pipelineVersion": "goals-auto-1",
-  "createdAt": "2026-10-31T09:58:03.106Z",
-  "updatedAt": "2026-10-31T09:58:03.106Z"
+  "createdAt": "2026-12-21T11:28:14.186Z",
+  "updatedAt": "2026-12-21T11:28:14.186Z"
  },
  {
   "id": "ga-069d86c069a8a125",
@@ -2167,15 +2212,6 @@
    },
    {
     "sourceId": "thecelticwiki",
-    "url": "https://www.thecelticwiki.com/players/all-time-a-to-z-of-celtic-players/g/gemmell-tommy/",
-    "locator": "p43",
-    "quote": "In the match following his passing, Celtic defeated St Mirren 4-1 in a cup game. Appropriately for Tommy, a goal was scored in the 67th minute. Celtic had gone behind in this game to fight back and equalise (with that goal by an attacking fullback), and wave after wave of pressure after sustained defence from the opposition led to their collapse and Celtic’s victory. Interesting parallels to the European Cup final in 1967.",
-    "bodyHash": "0d8943d69929387be445ed21bd46e5d3b485c00abe0bb3a1d2d0f8ad9b752194",
-    "fetchedAt": "2026-11-01T10:48:17.295Z",
-    "language": "en"
-   },
-   {
-    "sourceId": "thecelticwiki",
     "url": "https://www.thecelticwiki.com/players/all-time-a-to-z-of-celtic-players/g/gemmell-tommy/gemmell-tommy-articles/",
     "locator": "p311",
     "quote": "His death comes days after the family of Billy McNeill confirmed the Lisbon Lions captain has dementia, and shortly before the 50th anniversary of Celtic’s greatest triumph. Their fans have paid tribute to their most famous team in the 67th minute of each game in recent months with a light display and song, In The Heat Of Lisbon.",
@@ -2218,6 +2254,15 @@
     "bodyHash": "2f42ad95676537f12db4371323aeaeff7cb83c6b191d96bf76f9085b675aa7c0",
     "fetchedAt": "2026-11-17T12:05:30.292Z",
     "language": "en"
+   },
+   {
+    "sourceId": "thecelticwiki",
+    "url": "https://www.thecelticwiki.com/players/all-time-a-to-z-of-celtic-players/g/gemmell-tommy/",
+    "locator": "p43",
+    "quote": "In the match following his passing, Celtic defeated St Mirren 4-1 in a cup game. Appropriately for Tommy, a goal was scored in the 67th minute. Celtic had gone behind in this game to fight back and equalise (with that goal by an attacking fullback), and wave after wave of pressure after sustained defence from the opposition led to their collapse and Celtic’s victory. Interesting parallels to the European Cup final in 1967.",
+    "bodyHash": "0d8943d69929387be445ed21bd46e5d3b485c00abe0bb3a1d2d0f8ad9b752194",
+    "fetchedAt": "2026-12-21T11:28:22.643Z",
+    "language": "en"
    }
   ],
   "steps": [],
@@ -2225,8 +2270,8 @@
   "issues": [],
   "extractorVersion": "goals-text-1",
   "pipelineVersion": "goals-auto-1",
-  "createdAt": "2026-11-17T12:05:30.292Z",
-  "updatedAt": "2026-11-17T12:05:30.292Z"
+  "createdAt": "2026-12-21T11:28:22.643Z",
+  "updatedAt": "2026-12-21T11:28:22.643Z"
  },
  {
   "id": "ga-88685149807493b8",
@@ -2620,6 +2665,15 @@
     "bodyHash": "934dab91291e77affee11ba7a8c6b762eb3a8bcc18b1a4235b126ff12c0b0ff5",
     "fetchedAt": "2026-11-02T11:41:34.779Z",
     "language": "en"
+   },
+   {
+    "sourceId": "thecelticwiki",
+    "url": "https://www.thecelticwiki.com/players/all-time-a-to-z-of-celtic-players/m/macleod-murdo/",
+    "locator": "p31",
+    "quote": "His finest season was in 1981/82 when he was an ever present, scoring an excellent 14 goals in the process. He had a purple patch in August – September 1981 when he fired in eight goals in nine games. Between September 16th and 19th he scored the winner against Juventus in the European Cup at Parkhead and four days later blasted in a by now trademark free kick in Celtic’s fine 2-0 success at Ibrox against Rangers. On March 13th 1982 Celtic were going through a sticky spell but Murdo blasted in a wonderful 25 yard volley to settle a Celtic side who ran out fine 5-2 victors against St. Mirren at",
+    "bodyHash": "4a301f5c8476ceddf3b0ff0bf4892e3351b1a0f38593ef1ffe4d332148f72609",
+    "fetchedAt": "2026-12-21T11:28:31.955Z",
+    "language": "en"
    }
   ],
   "steps": [],
@@ -2627,8 +2681,8 @@
   "issues": [],
   "extractorVersion": "goals-text-1",
   "pipelineVersion": "goals-auto-1",
-  "createdAt": "2026-11-02T11:41:34.779Z",
-  "updatedAt": "2026-11-02T11:41:34.779Z"
+  "createdAt": "2026-12-21T11:28:31.955Z",
+  "updatedAt": "2026-12-21T11:28:31.955Z"
  },
  {
   "id": "ga-f2a1cba2d245faed",
