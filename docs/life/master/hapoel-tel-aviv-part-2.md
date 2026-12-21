@@ -1564,6 +1564,8 @@
 
 *Chapter · Adult · given by Batya at The ground · matchday · 16:50 (afternoon)*
 
+**Open when:** after “Something to hold up”.
+
 **Direction**
 
 - **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); the build toward kick-off. A chapter of the spine.
@@ -1749,7 +1751,7 @@
 
 *Small job · Adult · given by Batya at Home · any day · 18:10 (sunset) · the week of “The Night Nobody Went Home”*
 
-**Open when:** the life remembers `heist:nobody-went-home:table`; not after “The Night Nobody Went Home”.
+**Open when:** not after “The Night Nobody Went Home”.
 
 **Direction**
 
@@ -8200,12 +8202,14 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.heist.stub.radio`: “By the radio”
 - `story.heist.stub.witness`: “On shift”
 - `story.heist.table`: “The kitchen table. Dad pushes the paper over. Three questions.”
-- `story.heist.table.again`: “Saturday. Three things.”
+- `story.heist.table.again`: “Saturday. One thing first.”
 - `story.heist.table.as-it-stands`: “As it stands:”
 - `story.heist.table.close`: “Up from the table”
 - `story.heist.table.doing`: “On it”
 - `story.heist.table.done`: “Done”
+- `story.heist.table.extra`: “If there’s time”
 - `story.heist.table.hud`: “The table”
+- `story.heist.table.must`: “First this”
 - `story.heist.table.open`: “Sit at the table”
 - `story.heist.table.title`: “The kitchen table”
 - `story.heist.title.money`: “The ticket money”

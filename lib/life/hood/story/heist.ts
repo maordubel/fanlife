@@ -5,7 +5,10 @@
  *   1. THE WORD: somebody in the street says it is coming (the chapter card shows the night as recorded, no result);
  *   2. THE KITCHEN TABLE: at home, three questions (money for a ticket? who comes? how do we get there?); sitting at it
  *      opens three short PREP missions in the street, any order, each a normal side mission linked to the night by its
- *      `template` and `prep`, each ending back at the table;
+ *      `template` and `prep`, each ending back at the table. Fast pace (owner, 21.12.2026): ONE of them, the night's
+ *      `lead` (what he brings, by default), is the step the night waits for; the other two are errands if there is time,
+ *      open until the night is lived and never in its way. Every prep is lived before its night (`director.ts`: a prep
+ *      is offered only while its night is the chapter ahead; it closes when the night is lived);
  *   3. THE ROAD: one hitch on the way, always a person at its centre (a talk step before the last one, never a fail);
  *   4. THE NIGHT he gets: what he prepared decides how he knows it (`matchday.ts` GoalHow): inside and seeing it; at the
  *      gate, hearing it (no money); at the kiosk with the radio (nobody to go with); on shift, a customer his witness;
@@ -34,6 +37,8 @@ export type Heist = {
   hitch: PersonId
   /** who he gave up for the night, waiting on Monday */
   gaveUp: PersonId
+  /** the one prep the night waits for (default `LEAD`); the other two are optional errands */
+  lead?: Need
 }
 
 /** seasons one and two first (1.3 the way in, 1.7 no ticket, 2.3 first away, 2.5 too dear, 2.6 the end), then the rest */
@@ -52,6 +57,15 @@ const BY_NIGHT = new Map(HEISTS.map(h => [h.night, h]))
 export const heistOf = (night: string): Heist | null => BY_NIGHT.get(night) ?? null
 
 export const prepId = (night: string, need: Need) => `${night}-${need}`
+/** the one thing at the table the night waits for, by default: what he brings to hold up (the flag, the confetti, the
+ *  radio: the fandom the night pays off). It is the one prep that does not decide which night he gets, so asking for it
+ *  takes no version away: money and who comes stay his choice, and all four nights (`versionOf`) can still be lived. */
+export const LEAD: Need = 'thing'
+export const leadOf = (night: string): Need => heistOf(night)?.lead ?? LEAD
+/** the night's required prep (not an errand, not Monday) */
+export const isLead = (m: Pick<Mission, 'id' | 'prep'>): boolean => !!m.prep && m.id === prepId(m.prep, leadOf(m.prep))
+/** a big night's prep (any of the three, not its Monday) */
+export const isPrep = (m: Pick<Mission, 'id' | 'prep'>): boolean => !!m.prep && m.id !== mondayId(m.prep)
 export const mondayId = (night: string) => `${night}-monday`
 /** the Monday talk after a big night (not one of its preps) */
 export const isMonday = (m: Pick<Mission, 'id' | 'prep'>): boolean => !!m.prep && m.id === mondayId(m.prep)
@@ -104,8 +118,9 @@ export function heistMissions(night: Mission, siblings: readonly string[] = []):
   const side = {kind: 'side', stage: night.stage as StageId, age: night.age, day: 'any', complication: null, episode: null, template: night.template, prep: night.id} as const
   const preps: Mission[] = NEEDS.map(need => ({
     ...side, id: prepId(night.id, need), giver: tableWho(night.age), place: TABLE.at,
-    // open from the table until the night is lived
-    needs: {has: [tableFlag(night.id)], not: [night.id, ...siblings].map(id => `story:done:${id}`)},
+    // the lead is the night's own step: open while the night is ahead (the table person offers it at the table, and
+    // a life that never sat there still has it); the two errands open from the table; all close when the night is lived
+    needs: {...(need === leadOf(night.id) ? {} : {has: [tableFlag(night.id)]}), not: [night.id, ...siblings].map(id => `story:done:${id}`)},
     approaches: need === 'people' && night.age >= AFTER_DAD ? [NEXT_DOOR, PREP_WAYS.people[1]!] : [...PREP_WAYS[need]],
     // every way ends back at the kitchen table
     converge: go(TABLE.at),
@@ -125,12 +140,14 @@ export function heistMissions(night: Mission, siblings: readonly string[] = []):
   return [...preps, monday]
 }
 
-/** the night with its road: one hitch, a person at its centre, a step before the last one (never a fail) */
+/** the night with its road: one hitch, a person at its centre, a step before the last one (never a fail); and the
+ *  night waits for its lead prep, so the week is always lived before the night and never more than one step of it is asked */
 export function withRoad(m: Mission): Mission {
   const h = heistOf(m.id)
   if (!h || m.kind !== 'main' || !m.template) return m
   const hitch = talk(h.hitch, `story.s.heist.${m.id}.road`)
-  return {...m, approaches: m.approaches.map(x => ({...x, steps: [...x.steps, hitch]}))}
+  const lead = `story:done:${prepId(m.id, leadOf(m.id))}`
+  return {...m, needs: {...m.needs, has: [...(m.needs?.has ?? []), lead]}, approaches: m.approaches.map(x => ({...x, steps: [...x.steps, hitch]}))}
 }
 
 type S = Pick<StoryState, 'flags'>
@@ -168,30 +185,38 @@ export function heistAhead(s: Pick<StoryState, 'done'>, ahead: readonly Mission[
 }
 
 /**
- * What a person says about the night ahead, before anything else: the one who brings the word, until it is heard; then
- * Dad at the kitchen table, until it is sat at. Null: nothing to say about it.
+ * What a person says about the night ahead, before anything else: the one who brings the word, until it is heard; Dad
+ * at the kitchen table, until it is sat at (the night waits for the table's lead, so the table never waits for the word:
+ * a boy who goes straight home is sat down there, and the table hears the word for him). Null: nothing to say about it.
  */
 export function heistBeat(s: Pick<StoryState, 'flags' | 'done' | 'age'>, ahead: readonly Mission[], who: PersonId): {night: string; what: 'word' | 'table'} | null {
   const h = heistAhead(s, ahead)
-  if (!h) return null
-  if (!s.flags[wordFlag(h.night)]) return who === h.word ? {night: h.night, what: 'word'} : null
-  if (!s.flags[tableFlag(h.night)]) return who === tableWho(ahead.find(m => m.id === h.night)?.age ?? s.age) ? {night: h.night, what: 'table'} : null
-  return null
+  if (!h || s.flags[tableFlag(h.night)]) return null
+  // the week comes with the night's own age: a boy still living an earlier chapter is not sat down for it a year early
+  const age = ahead.find(m => m.id === h.night)?.age ?? s.age
+  if (age > s.age) return null
+  const heard = !!s.flags[wordFlag(h.night)]
+  if (!heard && who === h.word) return {night: h.night, what: 'word'}
+  // (the last night's Monday talk is had first: until then the next week starts with the word, as it always did)
+  if (!heard && streetAfter(s) !== null) return null
+  return who === tableWho(age) ? {night: h.night, what: 'table'} : null
 }
 
 /** THE KITCHEN TABLE as it stands this week: each of the three things open (with the ways open to him now), being
  * done, or done (and how); and the night it adds up to so far. Null when no big night is ahead or the table is not sat at. */
-export type TableItem = {need: Need; mission: string; state: 'open' | 'doing' | 'done'; way: string | null; ways: {id: string; effect: `story:accept:${string}`}[]}
+export type TableItem = {need: Need; mission: string; state: 'open' | 'doing' | 'done'; way: string | null; ways: {id: string; effect: `story:accept:${string}`}[]; lead: boolean}
 export type TableView = {night: string; items: TableItem[]; version: HeistVersion}
 export function tableView(s: Pick<StoryState, 'flags' | 'done' | 'open'>, ahead: readonly Mission[], offers: readonly Offer[]): TableView | null {
   const h = heistAhead(s, ahead)
   if (!h || !s.flags[tableFlag(h.night)]) return null
-  const items = NEEDS.map((need): TableItem => {
-    const id = prepId(h.night, need), how = s.flags[`story:how:${id}`]
-    if (s.done.includes(id)) return {need, mission: id, state: 'done', way: typeof how === 'string' ? how : null, ways: []}
-    if (s.open?.id === id) return {need, mission: id, state: 'doing', way: s.open.approach, ways: []}
+  // the lead first (the night waits for it), then the two errands in the table's order
+  const lead = leadOf(h.night), needs = [lead, ...NEEDS.filter(n => n !== lead)]
+  const items = needs.map((need): TableItem => {
+    const id = prepId(h.night, need), how = s.flags[`story:how:${id}`], req = need === lead
+    if (s.done.includes(id)) return {need, mission: id, state: 'done', way: typeof how === 'string' ? how : null, ways: [], lead: req}
+    if (s.open?.id === id) return {need, mission: id, state: 'doing', way: s.open.approach, ways: [], lead: req}
     const o = offers.find(x => x.mission.id === id)
-    return {need, mission: id, state: 'open', way: null, ways: (o?.approaches ?? []).map(a => ({id: a.id, effect: `story:accept:${id}:${a.id}` as const}))}
+    return {need, mission: id, state: 'open', way: null, ways: (o?.approaches ?? []).map(a => ({id: a.id, effect: `story:accept:${id}:${a.id}` as const})), lead: req}
   })
   return {night: h.night, items, version: versionOf(s, h.night) ?? 'gate'}
 }

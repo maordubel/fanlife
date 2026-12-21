@@ -19,9 +19,9 @@ export function CardsQa({ card }: { card: string }) {
       {card === 'missed' && <MissedCard w={w} fail={{ kind: 'missed-moment', words: w('hood.miss.qa.line') }} onRetry={noop} onCarry={noop} />}
       {card === 'soft' && <MissedCard w={w} fail={{ kind: 'soft', words: w('hood.miss.qa.soft') }} onRetry={noop} onCarry={noop} />}
       {card === 'table' && <TableCard w={w} onPick={noop} onClose={noop} view={{ night: 'qa', version: 'gate', items: [
-        { need: 'money', mission: 'qa', state: 'done', way: 'shift', ways: [] },
-        { need: 'people', mission: 'qa', state: 'open', way: null, ways: [{ id: 'dad', effect: 'story:accept:qa' }, { id: 'mate', effect: 'story:accept:qa' }] },
-        { need: 'thing', mission: 'qa', state: 'open', way: null, ways: [{ id: 'confetti', effect: 'story:accept:qa' }] },
+        { need: 'thing', mission: 'qa', state: 'open', way: null, ways: [{ id: 'confetti', effect: 'story:accept:qa' }], lead: true },
+        { need: 'money', mission: 'qa', state: 'done', way: 'shift', ways: [], lead: false },
+        { need: 'people', mission: 'qa', state: 'open', way: null, ways: [{ id: 'dad', effect: 'story:accept:qa' }, { id: 'mate', effect: 'story:accept:qa' }], lead: false },
       ] }} />}
       {card === 'cloud' && <CloudCard w={w} onClose={noop} />}
     </div>

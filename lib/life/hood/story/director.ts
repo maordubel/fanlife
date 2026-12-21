@@ -9,7 +9,7 @@
  *   · the week walks to matchday (day 6) and starts again; a chapter moves the life on to its own age.
  * It never reads a club: the club arrives later, as a cast, a skin and (through `night.ts`) an archive night.
  */
-import {isMonday, nightEffects} from './heist'
+import {isLead, isMonday, isPrep, nightEffects} from './heist'
 import {MOVE_OUT, mustMove, weekLedger} from './grownup'
 import {LIFE_MISSIONS, LIFE_SPINE, routeOf, standingFor} from './stages'
 import {CORE, expired, heldBy, isCore, isLocal} from './order'
@@ -85,7 +85,9 @@ export function waits(state: StoryState): number {
 export function nextMissions(state: StoryState): Offer[] {
   if (state.open) { const m = BY_ID.get(state.open.id); if (m) return [offer(state, m, 'open')] }
   // (order.ts) the next main chapter waits while a shared chapter of a younger age is in front of him; a small chapter of a stage behind him has closed
-  const open = (m: Mission) => m.kind === 'side' && !state.done.includes(m.id) && m.age <= state.age && holds(state, m.needs) && !expired(state, m)
+  // (heist.ts) a big night's prep is lived in its own week: offered only while its night is the chapter ahead, never after it
+  const aheadIds = new Set(ahead(state).map(m => m.id))
+  const open = (m: Mission) => m.kind === 'side' && !state.done.includes(m.id) && m.age <= state.age && holds(state, m.needs) && !expired(state, m) && (!isPrep(m) || aheadIds.has(m.prep!))
   const held = heldBy(state, ahead(state)[0] ?? null, id => { const m = BY_ID.get(id); return !!m && open(m) })
   // (a main chapter that needs something waits for it: the way home is walked only after the trip abroad with Dad)
   // (at 25 a life still in his parents' flat leaves before the next chapter: grownup.ts)
@@ -101,8 +103,9 @@ export function nextMissions(state: StoryState): Offer[] {
   // the Monday after a big night comes first: the one he gave up for it is waiting (heist.ts)
   // the screenplay's shared chapters, then the club's own track, come first among the small jobs: its station is the story of that club (tracks/), never under the fold of a menu
   const track = (o: Offer) => o.mission.shared ? 0 : (o.mission.needs?.has ?? []).some(f => f.startsWith('track:')) ? 1 : 2
-  const monday = sides.filter(o => isMonday(o.mission)), rest = sides.filter(o => !isMonday(o.mission)).map((o, i) => ({o, i})).sort((a, b) => track(a.o) - track(b.o) || a.i - b.i).map(x => x.o)
-  return [...monday, ...main, ...rest.filter(o => !main.some(x => x.mission.id === o.mission.id)), ...standing].filter(o => o.approaches.length > 0)
+  // the one prep a big night waits for stands where the night will stand, until it is done (heist.ts → LEAD)
+  const monday = sides.filter(o => isMonday(o.mission)), lead = sides.filter(o => isLead(o.mission)), rest = sides.filter(o => !isMonday(o.mission) && !isLead(o.mission)).map((o, i) => ({o, i})).sort((a, b) => track(a.o) - track(b.o) || a.i - b.i).map(x => x.o)
+  return [...monday, ...main, ...lead, ...rest.filter(o => !main.some(x => x.mission.id === o.mission.id)), ...standing].filter(o => o.approaches.length > 0)
 }
 
 /** he said yes to a person and picked a way: the mission is open, nothing else is offered until it ends */
