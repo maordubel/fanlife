@@ -10,6 +10,8 @@ import {hoodWord} from '../../../lib/life/hood/words'
 import {castName} from '../../../lib/life/hood/cast'
 import {missionVoiceLines, VOICE_OF, VOICE_SPEED, voiceId, voiceable, type VoiceRole} from '../../../lib/life/hood/cinema'
 import {TRACKS} from '../../../lib/life/hood/story/tracks'
+import {gatedKey} from '../../../lib/life/hood/story/tracks/scenes'
+import {gateNumber} from '../../../lib/life/hood/cinema/gate'
 
 const CLUBS = TRACKS.map(t => t.club)
 const rows = new Map<string, {id: string; role: VoiceRole; voice: string; speed: number; text: string}>()
@@ -18,8 +20,10 @@ const own = (club: string, who: 'mate' | 'kiosk' | 'neighbour' | 'ilan') => cast
 
 for (const club of CLUBS) {
   for (const nb of ['neighbour', 'ilan'] as const) {
-    const vars = {mate: own(club, 'mate'), kiosk: own(club, 'kiosk'), neighbour: own(club, nb), name: ''}
-    const word = (k: string) => storyWord(k, vars)
+    // as HoodHost gives them: the club's own elder for THE WORKER's Efi, and the ultras' gate from the club's gate table
+    const ultras = gateNumber(club, 'friends-side') ?? ''
+    const vars = {mate: own(club, 'mate'), kiosk: own(club, 'kiosk'), neighbour: own(club, nb), efi: castName(club, 'efi', null, hoodWord) ?? hoodWord('hood.who.elder').toLowerCase(), ultras, name: ''}
+    const word = (k: string) => storyWord(gatedKey(k, ultras), vars)
     for (const m of LIFE_MISSIONS) for (const l of missionVoiceLines(m.id, word)) add(l.role, l.text)
   }
 }

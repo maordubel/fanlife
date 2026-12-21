@@ -81,6 +81,7 @@ import {slateDate, watchForNight, watchWord, type WatchKey} from '@/lib/life/wat
 import {knows, view} from '@/lib/life/hood/spoiler'
 import {ask as askStreet, lastLived, moodFlag, newBrain, type Reaction, type StreetCtx} from '@/lib/life/hood/streetBrain'
 import {loadStep} from '@/lib/life/hood/matchday'
+import {mapStep, savedLayout} from '@/lib/life/hood/story/pace'
 import {afterLeaving, chapterEnd, liveFlag, liveKeep, liveKept, due as liveDue, liveCue, liveLine, minuteAt, timeline, MATCH_SECONDS, BIG_MATCH_SECONDS, type LiveEv, type Timeline, type Way as LiveWay} from '@/lib/life/hood/liveMatch'
 import {chapter as chapterOf, MATCHDAY, missionById, stageOf as stageOfAge, storyWord} from '@/lib/life/hood/story'
 import {walkTo, startAt as lifeAt, applyEffect, beatsAfter, carried, closeTalk, complicationTalk, finishStory, focusOf, giversOf, keepOff, newPlay, openingBeat, planKey, stepDone, storyLevel, storyTalk, syncOffers, wantsClose, wantsComplication, type Beat, type StoryPlay} from '@/lib/life/hood/story/play'
@@ -171,6 +172,7 @@ import {CinemaLayer, type CinemaHandle} from './CinemaLayer'
 import {gateNumber, GATE_MISSIONS, halfTicket} from '@/lib/life/hood/cinema/gate'
 import {atStreetGate, districtGates as groundGates, doorGates, gateLanding} from '@/lib/life/hood/district/standGates'
 import {groundEra} from '@/lib/life/hood/district/groundEra'
+import {gatedKey} from '@/lib/life/hood/story/tracks/scenes'
 import {actCut, chapterCut, chapterOf as cinemaChapter, flashCut, FLASH_BACK_AFTER, cardGate, gateAfter, gateCut, gateOnArrive, gateOnRoute, headCut, reelGate, lostNight, meetCut, reelAct, reelColdOpen, reelKiosk, reelNight, reelReplay, reelWayHome, roadCut, stageCut, takeCut, voCut} from '@/lib/life/hood/cinema'
 import {PATHS} from '@/lib/life/hood/story/script/paths'
 import {cineDress, type CineDress} from '@/lib/life/hood/cine/dress'
@@ -546,7 +548,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
   // a line made for this talk alone (the street's own words about the club's record): printed as prepared
   const lastStreet = useRef<{who:PersonId; until:number}|null>(null)
   const saidRef = useRef<Record<string, string>>({}), talksRef = useRef<Record<string, number>>({})
-  const w = useCallback((k: string, extra: Record<string, string> = {}) => k === 'hood.name.default' ? heroDefault : k.startsWith('say:') ? saidRef.current[k] ?? '' : k.startsWith('story.') || k.startsWith('feel.') || k.startsWith('era.') ? storyWord(k, {...storyVars, ...feelVars(feelRef.current, playRef.current), ...extra}) : k.startsWith('watch.') ? watchWord(k as WatchKey, extra) : hoodWord(k, {...vars, ...(k.startsWith('dr.') || k.startsWith('ci.') ? local : {}), ...extra}), [vars, storyVars, heroDefault, local, langGen])
+  const w = useCallback((k: string, extra: Record<string, string> = {}) => k === 'hood.name.default' ? heroDefault : k.startsWith('say:') ? saidRef.current[k] ?? '' : k.startsWith('story.') || k.startsWith('feel.') || k.startsWith('era.') ? storyWord(gatedKey(k, storyVars.ultras), {...storyVars, ...feelVars(feelRef.current, playRef.current), ...extra}) : k.startsWith('watch.') ? watchWord(k as WatchKey, extra) : hoodWord(k, {...vars, ...(k.startsWith('dr.') || k.startsWith('ci.') ? local : {}), ...extra}), [vars, storyVars, heroDefault, local, langGen])
   /** a place's first-visit line (words: hood.reveal.<id>), or nothing for a place without one */
   const revealLine = (id: string): string | undefined => { const k = 'hood.reveal.' + id, v = hoodWord(k); return v && v !== k ? v : undefined }
 
@@ -655,7 +657,9 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
       const h = run.level.hood!
       h.jobs.splice(0, h.jobs.length, plan.job)
       run.job = 'active'; run.board[plan.job.id] = 'active'
-      run.sim.step = loadStep(s.step, plan.job.from, plan.job.steps)
+      // a save from an older step layout lands on the same step of the way as it is now (story/pace.ts → mapStep)
+      const way = missionById(st!.state.open!.id)?.approaches.find(x => x.id === st!.state.open!.approach), from = savedLayout(s)
+      run.sim.step = loadStep(s.step, plan.job.from, plan.job.steps, k => way ? mapStep(way, from, k) : k)
       keepOff(run, sl, p)
     } else { run.job = 'idle'; syncOffers(run, sl, p) }
     setJobState(run.job); setObjIx(openStep(run)); setWaypoint(s.waypoint); waypointRef.current = s.waypoint; setWear(s.wear); wearRef.current = s.wear

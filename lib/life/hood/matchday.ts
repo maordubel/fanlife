@@ -90,4 +90,5 @@ export const workTonight = (o: {plan: string | null | undefined; open: string | 
  * stood at its last step comes back AT its last step, the barrier: the job completes again as he stands there and the match
  * starts afresh from kick-off (or, if he walks off, the chapter finishes with nothing lived). It can never come back held.
  */
-export const loadStep = (saved: number, from: number, steps: number): number => Math.min(Math.max(saved, from), from + steps - 1)
+// a save written in an older step layout (story/pace.ts → mapStep) comes back on the same step of the way as it is now
+export const loadStep = (saved: number, from: number, steps: number, map: (k: number) => number = k => k): number => Math.min(Math.max(saved >= from ? from + map(saved - from) : saved, from), from + steps - 1)

@@ -7,7 +7,7 @@
  */
 import {describe, expect, it} from 'vitest'
 import {TRACKS, stationId, withTrack} from '@/lib/life/hood/story/tracks'
-import {TRACK_SCENES, SHARED_MISSED, SCENE_WORDS, TRACK_CALLBACKS, TRACK_MEMORIES} from '@/lib/life/hood/story/tracks/scenes'
+import {TRACK_SCENES, SHARED_MISSED, SCENE_WORDS, TRACK_CALLBACKS, TRACK_MEMORIES, gatedKey} from '@/lib/life/hood/story/tracks/scenes'
 import {remembered} from '@/lib/life/hood/story/remember'
 import {CALLBACKS, acceptVoice} from '@/lib/life/hood/story/feel/voice'
 import {hasFail, witnessFlag} from '@/lib/life/hood/story/miss'
@@ -71,6 +71,17 @@ describe('the ultras’ gate is the club’s own, read from its gate table', () 
     for (const k of named) expect(k, k).toMatch(/\.pao-/)
     expect(gateNumber('panathinaikos', 'friends-side')).toBe('13')
     for (const [k, v] of Object.entries(SCENE_WORDS)) expect(v, k).not.toMatch(/Gate \d/)
+  })
+  it('a club with no ultras’ gate number never says "Gate " with nothing after it: every such line has a plain twin', () => {
+    const HE = he as Record<string, string>, EL = el as Record<string, string>
+    for (const [k, v] of Object.entries(SCENE_WORDS).filter(([, v]) => v.includes('{ultras}'))) {
+      expect(gatedKey(k, '13'), k).toBe(k)
+      const plain = gatedKey(k, null)
+      expect(plain, k).toBe(`${k}.plain`)
+      for (const t of [SCENE_WORDS[plain], HE[plain], EL[plain]]) { expect(t, plain).toBeTruthy(); expect(t, plain).not.toMatch(/\{ultras\}|Gate\s*$|Gate\s+[^0-9A-Z]/) }
+      expect(v).toBeTruthy()
+    }
+    expect(gatedKey('story.m.pao-circle.aftermath', null)).toBe('story.m.pao-circle.aftermath')
   })
 })
 
