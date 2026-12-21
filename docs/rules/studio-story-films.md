@@ -23,3 +23,6 @@ new, updated way — including beautiful, smart, up-to-date editing."*
    RECONSTRUCTION; the live score bug follows the goals as they are spoken and never shows a score early.
 
 Toolkit: `scripts/football-stories/storyfilms/` (README) on the engine in `scripts/football-stories/ultras/`.
+
+
+**21.12.2026:** the countdown is now one structure among twelve in the directors' room (rule studio-directors-room); a film uses it only when its facts fit it and the last two films did not.
