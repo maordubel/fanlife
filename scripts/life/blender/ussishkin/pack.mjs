@@ -13,7 +13,8 @@ import sharp from 'sharp'
 const work = process.argv[2]
 if (!work) { console.error('usage: pack.mjs <work>'); process.exit(2) }
 const out = 'public/life/ussishkin'
-const gltfpack = process.env.GLTFPACK ?? '/home/user/tools/gltf/node_modules/.bin/gltfpack'
+// gltfpack is not a dependency of the app: point GLTFPACK at its binary (npm i gltfpack in any folder), else it is looked up on PATH
+const gltfpack = process.env.GLTFPACK || 'gltfpack'
 mkdirSync(out, {recursive: true})
 
 const ATLASES = ['envelope', 'roof', 'stands', 'steel', 'fixtures', 'exterior']

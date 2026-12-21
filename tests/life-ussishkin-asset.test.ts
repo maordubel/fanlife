@@ -5,7 +5,7 @@ import * as T from 'three'
 import sharp from 'sharp'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 import {isYellow} from '@/lib/isYellow'
-import {HALL, HALL_STANDS, SEAT, SEAT_VIEW, fromLip, hallHeight, hallPlan, rowDepth, rowHeight, seatBowl, bowlToWorld} from '@/lib/life/hood/places/hall'
+import {HALL, HALL_FIXTURES, HALL_STANDS, SEAT, SEAT_VIEW, fromLip, hallHeight, hallPlan, rowDepth, rowHeight, seatBowl, bowlToWorld} from '@/lib/life/hood/places/hall'
 import {ussishkinPlan} from '../scripts/life/blender/ussishkin/plan'
 import {HALL_ATLASES, HALL_NORMALS, hallTexture, hallTier, loadHallAsset, setHallAssetLoader, type HallAsset} from '@/lib/life/rush-render/look/hallAsset'
 
@@ -141,6 +141,40 @@ describe('Ussishkin · one building, many skins', () => {
     }
     vi.unstubAllGlobals()
   })
+
+  it('a rebuild keeps the building: the next bowl is built first, then the old one disposed (places.ts order)', async () => {
+    vi.stubGlobal('document', {createElement: () => fakeCanvas()})
+    vi.stubGlobal('Image', class { onload: (() => void) | null = null; set src(_v: string) {} })
+    const {buildHall} = await import('@/lib/life/rush-render/look/hallBowl')
+    const interior = new T.Group(), steel = new T.MeshBasicMaterial()
+    interior.add(new T.Mesh(new T.BoxGeometry(), steel))
+    const asset: HallAsset = {interior, exterior: new T.Group(), materials: new Map([['steel', steel]]), triangles: 12}
+    const plan = hallPlan(-60, 5, 40), kit = {ink: '#c8102e', paper: '#ffffff', name: 'Hapoel', initials: 'HTA'}
+    // walking in (no shot), then sitting at the seat (shot 'bank'): two keys, two builds
+    const first = buildHall(plan, kit, {year: 2004, night: true}, true, true, asset)
+    const second = buildHall(plan, kit, {year: 2004, night: true, shot: 'bank'}, true, true, asset)
+    expect(interior.parent).toBe(second.group)
+    first.dispose()
+    expect(interior.parent).toBe(second.group)
+    const third = buildHall(plan, kit, {year: 2004, night: true, shot: 'door'}, true, true, asset)
+    second.dispose()
+    expect(interior.parent).toBe(third.group)
+    third.dispose()
+    expect(interior.parent).toBeNull()
+    vi.unstubAllGlobals()
+  })
+})
+
+describe('Ussishkin · a failed load leaks nothing', () => {
+  it('releaseLoaded gives back textures and every mesh of a glTF scene', async () => {
+    const {releaseLoaded} = await import('@/lib/life/rush-render/look/hallAsset')
+    const tex = new T.Texture(), g = new T.BoxGeometry(), m = new T.MeshBasicMaterial(), scene = new T.Group()
+    scene.add(new T.Mesh(g, m))
+    const seen: string[] = []
+    tex.addEventListener('dispose', () => seen.push('tex')); g.addEventListener('dispose', () => seen.push('geo')); m.addEventListener('dispose', () => seen.push('mat'))
+    releaseLoaded(tex); releaseLoaded({scene}); releaseLoaded(null)
+    expect(seen.sort()).toEqual(['geo', 'mat', 'tex'])
+  })
 })
 
 describe('Ussishkin · the supporter\'s seat (B 00:00)', () => {
@@ -169,6 +203,25 @@ describe('Ussishkin · the supporter\'s seat (B 00:00)', () => {
     // facing −v (toward S2) and −u (toward E2's basket)
     expect(Math.cos(SEAT_VIEW.yaw)).toBeGreaterThan(0); expect(Math.sin(SEAT_VIEW.yaw)).toBeGreaterThan(0)
   })
+  it('the hanging red-digit board is in the seat frame where B 00:00 shows it (upper right of centre)', async () => {
+    vi.stubGlobal('document', {createElement: () => fakeCanvas()})
+    const {seatView} = await import('@/lib/life/rush-render/look/hallBowl')
+    const b = HALL_FIXTURES.boardB
+    for (const aspect of [16 / 9, 390 / 844]) {
+      const s = seatView(aspect), cam = new T.PerspectiveCamera(s.fov, aspect, 0.05, 200)
+      cam.position.set(...s.eye); cam.lookAt(s.eye[0] + s.dir[0], s.eye[1] + s.dir[1], s.eye[2] + s.dir[2]); cam.updateMatrixWorld(); cam.updateProjectionMatrix()
+      for (const du of [-b.w / 2, b.w / 2]) for (const dy of [-b.h / 2, b.h / 2]) {
+        const p = new T.Vector3(b.u + du, b.y + dy, b.v).project(cam)
+        expect(Math.abs(p.x), `aspect ${aspect.toFixed(2)} x`).toBeLessThan(1); expect(Math.abs(p.y), `aspect ${aspect.toFixed(2)} y`).toBeLessThan(1); expect(p.z).toBeLessThan(1)
+      }
+      if (aspect > 1) { // B 00:00: the board's centre at about pixel (1468, 115) of 1920 x 1080
+        const c = new T.Vector3(b.u, b.y, b.v).project(cam)
+        expect((c.x + 1) / 2 * 1920).toBeCloseTo(1468, -2); expect((1 - c.y) / 2 * 1080).toBeCloseTo(115, -2)
+      }
+    }
+    vi.unstubAllGlobals()
+  })
+
   it('a portrait screen keeps the seat and the eye, and only opens the lens', async () => {
     vi.stubGlobal('document', {createElement: () => fakeCanvas()})
     const {seatView} = await import('@/lib/life/rush-render/look/hallBowl')

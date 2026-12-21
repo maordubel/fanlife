@@ -239,7 +239,7 @@ export function dressPlaces(c: PlacesCtx): Places {
   }
 
   /* ---- Shared basketball hall: outside always, inside near its doors ---- */
-  let inside: THREE.Group | null = null, hallAt: HallPlan | null = null, asset: HallAsset | null = null
+  let inside: THREE.Group | null = null, hallAt: HallPlan | null = null, asset: HallAsset | null = null, disposed = false
   // the code-drawn outside: its own group, hidden when the Blender building (hallAsset.ts) arrives; kept if it never does
   const shell = new THREE.Group(), shellSolid: Part[] = [], shellLights: Part[] = []
   shell.name = 'hall-outside-code'
@@ -270,17 +270,18 @@ export function dressPlaces(c: PlacesCtx): Places {
     root.add(shell)
     // Ussishkin's own years get the Blender building (the same file for every club; only the skin differs)
     if (look.hall === 'ussishkin') void loadHallAsset(c.lite).then(a => {
-      if (!a || !hallAt) return
+      // the places may be gone by the time the building arrives (a new street, a left page): never add to a dead root
+      if (!a || !hallAt || disposed) return
       asset = a
       const C = hallCentre(hallAt), out = new THREE.Group()
       out.name = 'hall-outside-ussishkin'; out.position.set(C.x, HALL.y, C.z); out.rotation.y = hallAt.bowl.turn
       out.add(a.exterior); root.add(out); shell.visible = false
-      keep({dispose() { out.removeFromParent(); a.exterior.removeFromParent() }})
+      keep({dispose() { out.removeFromParent(); if (a.exterior.parent === out) a.exterior.removeFromParent() }})
       previous = ''
     })
   }
   let bowl: ReturnType<typeof buildHall> | undefined, previous = ''
-  keep({dispose() { bowl?.dispose() }})
+  keep({dispose() { disposed = true; bowl?.dispose() }})
 
   if (solid.length) { const m = mesh(keep(painted(solid)), mat, 'worker-places'); m.userData.era = tags; root.add(m) }
   if (lights.length) { const m = mesh(keep(painted(lights)), glow, 'worker-places-glow'); m.userData.era = tags; root.add(m) }

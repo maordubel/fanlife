@@ -20,7 +20,7 @@ python3 scripts/life/blender/ussishkin/fit_seat.py                            # 
 blender -b -t 4 -P scripts/life/blender/ussishkin/build.py -- <work> --size 1024   # add --no-bake for a graybox
 
 # 4. pack for the web: gltfpack (meshopt, names kept) + WebP 1024/512 + de-yellow + manifest
-node scripts/life/blender/ussishkin/pack.mjs <work>                           # -> public/life/ussishkin/
+GLTFPACK=<path to gltfpack> node scripts/life/blender/ussishkin/pack.mjs <work>  # -> public/life/ussishkin/ (gltfpack on PATH if unset)
 
 # 5. reference/render pairs and skins (Pillow for Blender's Python: pip install --target <dir> pillow; USSK_PYLIB=<dir>)
 blender -b -P scripts/life/blender/ussishkin/render_pairs.py -- <work> <frames> <out> [A0017 ... SKIN] --skin hapoel|unbranded|alternate --samples 24

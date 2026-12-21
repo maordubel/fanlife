@@ -241,6 +241,7 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
     span(F.clock.u-F.clock.w/2,F.clock.u+F.clock.w/2,F.clock.y-F.clock.h/2,F.clock.y+F.clock.h/2,-F.clock.w/2,F.clock.w/2,metal)
     for (const s of [-1,1]) rod([s*1.52,F.clock.y+F.clock.h/2,0],[s*1.52,roofY(0)-.2,0],.044,metal)
     span(F.boardB.u-F.boardB.w/2,F.boardB.u+F.boardB.w/2,F.boardB.y-F.boardB.h/2,F.boardB.y+F.boardB.h/2,F.boardB.v-.35,F.boardB.v+.05,metal)
+    for (const du of [-1,1]) rod([F.boardB.u+du*F.boardB.w*.35,F.boardB.y+F.boardB.h/2,F.boardB.v-.15],[F.boardB.u+du*F.boardB.w*.35,roofY(F.boardB.v)-.2,F.boardB.v-.15],.05,metal)
     span(F.boardE1.u-.2,E1,F.boardE1.y-F.boardE1.h/2,F.boardE1.y+F.boardE1.h/2,F.boardE1.v-F.boardE1.w/2,F.boardE1.v+F.boardE1.w/2,metal)
     // E1's white doors (A 03:37-03:41)
     for (const v of [-10.6,10.2]) span(E1-.06,E1,0,2.35,v-.9,v+.9,'#d9d6cf')
@@ -604,8 +605,9 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
   animate(0)
   return {group,animate,dispose(){
     alive=false
-    // the shared building is not ours to dispose: it leaves with the group and is reused by the next build
-    if (asset) asset.interior.removeFromParent()
+    // the shared building is not ours to dispose. The caller builds the next bowl before disposing this one, and that
+    // build has already taken the interior into its own group: only let go of it while it is still ours.
+    if (asset && asset.interior.parent === group) asset.interior.removeFromParent()
     group.removeFromParent();for(const obj of owned)obj.dispose();owned.clear()
   }}
 }

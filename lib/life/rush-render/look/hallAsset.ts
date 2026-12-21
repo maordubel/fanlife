@@ -1,5 +1,5 @@
 import * as T from 'three'
-import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
+import {GLTFLoader, type GLTF} from 'three/examples/jsm/loaders/GLTFLoader.js'
 import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 
 /**
@@ -51,17 +51,31 @@ function matcap() {
   const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t
 }
 
+/** give back the GPU-side things of a load that will not be used (a texture, or a whole glTF scene) */
+export function releaseLoaded(x: unknown) {
+  if (x instanceof T.Texture) { x.dispose(); return }
+  const scene = (x as {scene?: T.Object3D} | null)?.scene
+  scene?.traverse(o => { const m = o as T.Mesh; if (!m.isMesh) return
+    m.geometry.dispose(); for (const mat of ([] as T.Material[]).concat(m.material)) mat.dispose() })
+}
+
 async function fetchHall(tier: 512 | 1024): Promise<HallAsset | null> {
   if (typeof window === 'undefined') return null
   const tex = new T.TextureLoader()
   const take = (url: string, colour: boolean) => tex.loadAsync(url).then(t => {
     t.colorSpace = colour ? T.SRGBColorSpace : T.NoColorSpace; t.flipY = false; t.anisotropy = 4; return t
   })
-  const [gltf, ...maps] = await Promise.all([
+  // every file settles before anything is used: if one fails, the ones that did load are disposed, not leaked
+  const settled = await Promise.allSettled([
     loader().loadAsync(HALL_ASSET_ROOT + 'arena.glb'),
     ...HALL_ATLASES.map(a => take(hallTexture(a, 'color', tier), true)),
     ...(tier === 1024 ? HALL_NORMALS.map(a => take(hallTexture(a, 'normal', tier), false)) : []),
   ])
+  if (settled.some(r => r.status === 'rejected')) {
+    for (const r of settled) if (r.status === 'fulfilled') releaseLoaded(r.value)
+    return null
+  }
+  const [gltf, ...maps] = settled.map(r => (r as PromiseFulfilledResult<unknown>).value) as [GLTF, ...T.Texture[]]
   const colour = new Map(HALL_ATLASES.map((a, i) => [a, maps[i]!]))
   const normal = new Map(tier === 1024 ? HALL_NORMALS.map((a, i) => [a, maps[HALL_ATLASES.length + i]!]) : [])
   const cap = tier === 1024 ? matcap() : null

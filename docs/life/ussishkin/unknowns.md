@@ -10,7 +10,8 @@ Open items, each with the provisional choice made and what would settle it.
 4. **E1 elevation, rear facade, roof plan, number of entrances, compass orientation.** Neutral provisional geometry.
 5. **Corridor and way in under E2.** From the owner's memory (17.12.2026); no frame shows it. The way in reaches the
    floor at court level, a compromise for walking.
-6. **Scoreboard and shot-clock mounts.** Presence seen (B 00:00, C 02:00); fixings guessed.
+6. **Scoreboard and shot-clock mounts.** Presence seen (B 00:00, C 02:00); fixings guessed. The B board's depth
+   rests on an assumed 3.6 m width (its bearing is solved; its distance is not).
 7. **E2 backboard support.** Hung from the roof steel: inferred from C 06:30/12:30, not traced end to end.
 8. **Seat camera row.** The front row fits the landmarks better (1.04 % median of width) than the chosen third row
    (1.71 %), but B 00:00-00:03 shows heads and shoulders of people sitting in front of the camera, which the front row

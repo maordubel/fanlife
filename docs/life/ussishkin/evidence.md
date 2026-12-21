@@ -56,7 +56,8 @@ kept; only which bank carries which label moved. **Owner to confirm.**
 | S1 low boards; E2 alternating boards | A 03:45-03:51, 03:55 | VERIFIED (planes) | neutral panels; club words only in the Hapoel skin |
 | Bench shelter, red frame, angled glass, white chairs | C 05:30 | VERIFIED | skin (hallBowl) |
 | Backboards: E1 off the wall on a post and arms; E2 hung from the roof steel | A 03:37-03:41, C 06:30, 12:30 | VERIFIED E1, INFERRED E2 mount | traced separately, not mirrored |
-| Shot clocks above the boards; red-digit scoreboard high over S2; square clock over the centre | C 02:00, B 00:00, owner 17.12 | VERIFIED (presence), UNKNOWN (mounts) | `clock`, `boardB`, `boardE1` |
+| Shot clocks above the boards; square clock over the centre | C 02:00, owner 17.12 | VERIFIED (presence), UNKNOWN (mounts) | `clock`, `boardE1` |
+| Red-digit scoreboard hung over S2's front, toward E2 | B 00:00 (centre ~ px 1468,115, 245 px wide) | INFERRED: solved back through the seat lens for a 3.6 m board -> u -5.2, v -8.9, y 6.8 | `boardB`; test holds it in the seat frame |
 | Red/white pennants near the roof line along both banks | A 03:45-03:53, B 00:00 | VERIFIED | skin, matchday only |
 
 ## Court and skin

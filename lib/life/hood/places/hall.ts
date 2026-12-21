@@ -122,13 +122,15 @@ export const HALL_FIXTURES = {
   screenS2: {v: -8.86, u0: -20.2, u1: 10.9, h: 1.05, panel: 1.6},
   /** the suspended lamps under the roof (A 02:00, C 20:30): rows along u, columns across v */
   lamps: {u: [-17.8, -12.4, -7.0, -1.6, 3.8, 9.2, 14.2], v: [-10.5, -3.5, 3.5, 10.5], drop: 1.8},
-  /** the four-sided clock over the centre circle (owner, 17.12.2026), the red-digit board high over S2 toward E1 (B 00:00), the E1 wall board (A 03:39) */
+  /** the four-sided clock over the centre circle (owner, 17.12.2026; just above B's frame from the seat), the red-digit board hung
+   *  over S2's front toward E2 where B 00:00 shows it (centre at about pixel 1468,115 of 1920x1080, 245 px wide: solved
+   *  back through SEAT_VIEW at a 3.6 m board, docs/life/ussishkin/camera.md), the E1 wall board (A 03:39) */
   clock: {u: 0, v: 0, y: 6.4, w: 3.98, h: 1.69},
-  boardB: {u: 7.4, v: -15.9, y: 8.3, w: 4.2, h: 1.9},
+  boardB: {u: -5.2, v: -8.9, y: 6.8, w: 3.6, h: 1.6},
   boardE1: {u: 16.62, v: -4.6, y: 6.1, w: 3.9, h: 1.6},
 } as const
 
-/** the bowl's frame → the world, and back: a quarter turn so E2 (−u) faces the street (+z) and S2 (+v) is to the right */
+/** the bowl's frame → the world, and back: a quarter turn so E2 (−u) faces the street (+z); +v (S1) is world +x */
 const toWorld = (c: {x: number; z: number}, u: number, v: number) => ({x: c.x + v, z: c.z - u})
 const toBowl = (c: {x: number; z: number}, x: number, z: number) => ({u: c.z - z, v: x - c.x})
 const rect = (c: {x: number; z: number}, u0: number, u1: number, v0: number, v1: number): Rect => {

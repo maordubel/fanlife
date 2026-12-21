@@ -9,7 +9,8 @@ The skin layer here mirrors the game's own (lib/life/rush-render/look/hallBowl.t
 """
 import sys, os, math, pathlib, random
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-sys.path.append(os.environ.get('USSK_PYLIB', '/home/user/tools/blender-pylib'))  # Pillow for Blender's own Python (README)
+if os.environ.get('USSK_PYLIB'):
+    sys.path.append(os.environ['USSK_PYLIB'])  # Pillow for Blender's own Python, installed with pip --target (README)
 import bpy
 import numpy as np
 from common import P, SH, ST, FX, PLAN, srgb

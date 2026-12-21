@@ -15,3 +15,7 @@ Screens: at 16:9 the lens is B's. Wider screens keep B's horizontal field. A por
 eye, turns 0.16 rad toward the near basket, tips 0.05 rad down and opens the vertical field (at most 78 deg), so
 the hall is not flattened (`seatView` in `lib/life/rush-render/look/hallBowl.ts`). The game never cuts to a
 broadcast view during supporter play; the shot only starts when he sits still at the seat.
+
+The red-digit scoreboard is placed from the same lens: B 00:00 shows its centre at about pixel (1468, 115) and
+245 px wide. Back through `SEAT_VIEW`, a 3.6 m board sits 19.7 m deep: u -5.2, v -8.9 (over S2's front), 6.8 m up.
+`tests/life-ussishkin-asset.test.ts` keeps all four corners in the seat frame at 16:9 and in portrait.
