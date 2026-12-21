@@ -10,13 +10,13 @@ import type {Rect} from '@/lib/life/rush/level'
 import {centred} from '@/lib/life/hood/district/level'
 import {districtGates} from '@/lib/life/hood/district/standGates'
 import {behindFront, prepareFronts} from '@/lib/life/hood/district/footprints'
-import {dressDistrict} from '@/lib/life/rush-render/look/district'
+import {dressDistrict, wholeSplit} from '@/lib/life/rush-render/look/district'
 import {bannedColour} from '@/lib/life/rush-render/colour'
 
 type View = {doorDistance?: number; name: string; x: number; y: number; z: number; tx: number; ty: number; tz: number}
 type Opts = {club: string; town: 'tlv' | 'ath' | 'other'; year: number; night: boolean; lite: boolean; w: number; h: number; policy: {hue: [number, number]; minSaturation: number; minValue: number}[]; rivals: string[]}
 
-declare global { interface Window { __bench: {run(o: Opts): Promise<unknown>; shot(i: number): Promise<{view: string; stats: unknown}>; done?: boolean} } }
+declare global { interface Window { __bench: {run(o: Opts): Promise<unknown>; shot(i: number): Promise<{view: string; stats: unknown}>; profile(i: number): {key: string; calls: number; triangles: number}[]; done?: boolean} } }
 
 function seeded(s: number) { return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296 } }
 function noise(c: string): THREE.Texture {
@@ -63,7 +63,9 @@ function views(d: District): View[] {
   return out
 }
 
+let cull: ((eye: {x: number; z: number}) => void) | null = null
 let renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera, list: View[] = []
+
 
 window.__bench = {
   async run(o) {
@@ -87,20 +89,49 @@ window.__bench = {
       plaster: ['#e8dcc4', '#d9cbb0', '#efe6d4', '#cdbfa6'], banned: h => bannedColour(h, {policy: o.policy, rivals: o.rivals}),
       year: o.year, town: o.town})
     const build = performance.now() - t0
-    dress.update(0)
+    dress.update(0); cull = dress.cull
     list = views(d)
     await new Promise(r => setTimeout(r, 1500)) // textures arrive
-    return {build: Math.round(build), views: list.map(v => v.name), buildings: d.buildings.length, streets: d.streets.length}
+    // every part of one thing shares one fate (a kiosk's roof never stays where its body has gone)
+    return {build: Math.round(build), views: list.map(v => v.name), buildings: d.buildings.length, streets: d.streets.length, split: wholeSplit(dress.group)}
   },
   async shot(i) {
     const v = list[i]!
     const fog = scene.fog as THREE.FogExp2; fog.density = v.name === 'over' ? 0.0006 : 0.0026
     camera.position.set(v.x, v.y, v.z); camera.lookAt(v.tx, v.ty, v.tz); camera.updateMatrixWorld()
+    cull?.(camera.position) // the game's own detail cut, from where the lens stands
     renderer.info.reset(); renderer.info.autoReset = false
     const t0 = performance.now(); renderer.render(scene, camera); const first = performance.now() - t0
     renderer.info.reset()
     const t1 = performance.now(); for (let k = 0; k < 5; k++) renderer.render(scene, camera); const avg = (performance.now() - t1) / 5
     const r = renderer.info.render
     return {view: v.name, stats: {camera:[v.x,v.y,v.z,v.tx,v.ty,v.tz],doorDistance:v.doorDistance,calls: Math.round(r.calls / 5), triangles: Math.round(r.triangles / 5), programs: renderer.info.programs?.length ?? 0, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, firstMs: Math.round(first), submitMs: Math.round(avg * 10) / 10}}
+    },
+  /** who costs the frame: every draw the renderer makes, grouped by the mesh's name (or its nearest named parent) */
+  profile(i) {
+    const v = list[i]!
+    const fog = scene.fog as THREE.FogExp2; fog.density = v.name === 'over' ? 0.0006 : 0.0026
+    camera.position.set(v.x, v.y, v.z); camera.lookAt(v.tx, v.ty, v.tz); camera.updateMatrixWorld()
+    cull?.(camera.position) // the game's own detail cut, from where the lens stands
+    const acc = new Map<string, {calls: number; triangles: number}>()
+    const keyOf = (o: THREE.Object3D) => { let p: THREE.Object3D | null = o; const parts: string[] = []; while (p && parts.length < 2) { if (p.name) parts.push(p.name); p = p.parent } const named = parts.reverse().join('/'); if (o.name) return named; const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | THREE.MeshStandardMaterial[]; const m0 = Array.isArray(m) ? m[0] : m; return named + '/~' + o.type + ':' + ((o as THREE.Mesh).geometry?.type ?? '') + ':' + (m0?.color?.getHexString?.() ?? '') + (m0?.map ? ':tex' : '') }
+    const hooks: [THREE.Object3D, THREE.Object3D['onBeforeRender']][] = []
+    scene.traverse(o => {
+      if (!(o as THREE.Mesh).isMesh && !(o as THREE.Line).isLine && !(o as THREE.Points).isPoints) return
+      hooks.push([o, o.onBeforeRender])
+      const key = keyOf(o)
+      o.onBeforeRender = (_r, _s, _c, g, _m, grp) => {
+        const geom = g as THREE.BufferGeometry
+        let n = geom.index ? geom.index.count : (geom.attributes.position?.count ?? 0)
+        const range = grp as unknown as {count: number} | null; if (range) n = Math.min(n, range.count)
+        n = Math.min(n, geom.drawRange.count)
+        const inst = (o as THREE.InstancedMesh).isInstancedMesh ? (o as THREE.InstancedMesh).count : 1
+        const tri = (o as THREE.Mesh).isMesh ? Math.round(n / 3) * inst : 0
+        const a = acc.get(key) ?? {calls: 0, triangles: 0}; a.calls++; a.triangles += tri; acc.set(key, a)
+      }
+    })
+    renderer.render(scene, camera)
+    for (const [o, f] of hooks) o.onBeforeRender = f
+    return [...acc.entries()].map(([key, a]) => ({key, ...a})).sort((p, q) => q.calls - p.calls)
   },
 }

@@ -13,6 +13,7 @@ on:
       - 'lib/life/hood/district/**'
       - 'lib/life/rush-render/look/district.ts'
       - 'lib/life/rush-render/look/town.ts'
+      - 'lib/life/rush-render/look/props.ts'
       - 'public/life/city/**'
       - 'scripts/life/city/**'
 permissions:
@@ -35,6 +36,16 @@ jobs:
           BENCH_VIEWS: ${{ inputs.views }}
           BENCH_NIGHT: ${{ inputs.night || '0' }}
           BENCH_YEAR: ${{ inputs.year || '1995' }}
+      # the phone's budget on the walk (rule life-day-and-weight): every route view < 500 draws and < 600k triangles
+      - name: Phone budget
+        if: always()
+        run: npm run life:city-bench
+        env:
+          BENCH_OUT: /tmp/life-city-bench/lite
+          BENCH_LITE: '1'
+          BENCH_SIZE: 390x844
+          BENCH_VIEWS: route
+          BENCH_BUDGET: '1'
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: life-city-bench, path: /tmp/life-city-bench, retention-days: 14}
