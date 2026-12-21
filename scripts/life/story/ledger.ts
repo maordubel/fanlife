@@ -32,7 +32,7 @@ import {TEEN, TEEN_SIDES, TEEN_STANDING} from '@/lib/life/hood/story/teen'
 import {YOUNG, YOUNG_SIDES, YOUNG_STANDING} from '@/lib/life/hood/story/young'
 import {ADULT, ADULT_SIDES, ADULT_STANDING} from '@/lib/life/hood/story/adult'
 import {GROWN_MISSIONS} from '@/lib/life/hood/story/grownup'
-import {HEISTS, wordFlag, tableFlag, wasFlag} from '@/lib/life/hood/story/heist'
+import {HEISTS, isPrep, wordFlag, tableFlag, wasFlag} from '@/lib/life/hood/story/heist'
 import {chapterOf, localOf, actAfterSay, LOCALS, BIO_MISSIONS, CARD_MISSIONS, PATH_MISSIONS, CHAPTERS, CHAPTERS_LATE, FOUND, FAMEND, MODULES, BIOS} from '@/lib/life/hood/story/script'
 import {ARCS} from '@/lib/life/hood/story/script/arcs'
 import {pathSceneOf} from '@/lib/life/hood/story/script/paths'
@@ -379,7 +379,10 @@ export function buildLedger(): Ledger {
     const rank = (m: Mission) => spineIx.get(m.id) ?? coreIx.get(m.id) ?? trackIx.get(m.id) ?? 999
     const kindRank: Record<string, number> = {chapter: 0, shared: 1, track: 2, local: 3, path: 4, 'small-job': 5, 'big-night-week': 6, standing: 7}
     const first = (m: Mission) => (BEFORE_SAME_AGE.has(m.id) ? 0 : 1)
-    const ordered = MINE.slice().sort((a, b) => a.age - b.age || first(a) - first(b) || kindRank[kindOf(a)]! - kindRank[kindOf(b)]! || rank(a) - rank(b) || a.id.localeCompare(b.id))
+    // a big night's prep stands just before its night (the director offers it only while the night is ahead); its Monday after the night's own chain
+    const byId = new Map(MINE.map(m => [m.id, m]))
+    const anchor = (m: Mission) => (isPrep(m) && byId.get(m.prep!)) || m
+    const ordered = MINE.slice().sort((x, y) => { const a = anchor(x), b = anchor(y); return a.age - b.age || first(a) - first(b) || kindRank[kindOf(a)]! - kindRank[kindOf(b)]! || rank(a) - rank(b) || (a === x ? 1 : 0) - (b === y ? 1 : 0) || x.id.localeCompare(y.id) })
     /* what opens on what */
     const opens = new Map<string, Set<string>>()
     for (const m of MINE) for (const f of [...condFlags(m.needs).filter(f => (m.needs?.has ?? []).includes(f) || (m.needs?.any ?? []).includes(f))]) for (const src of MINE) if (src.id !== m.id && missionSets(src).includes(f)) { const s = opens.get(src.id) ?? new Set(); s.add(m.id); opens.set(src.id, s) }

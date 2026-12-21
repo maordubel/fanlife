@@ -29,7 +29,7 @@ import {MOMENTS, momentFlag} from './moments'
 import {layFinds} from './challenge/run'
 import {remembered} from './remember'
 import {isCore} from './order'
-import {heistAhead, heistBeat, heistOf, isMonday, NEEDS, tableOpenFor, tableWho, streetAfter, tableFlag, wordFlag} from './heist'
+import {heistAhead, heistBeat, heistOf, isLead, isMonday, NEEDS, tableOpenFor, tableWho, streetAfter, tableFlag, wordFlag} from './heist'
 import type {Mission, Offer, StoryEvent, StoryState} from './types'
 import {trackOfMission, withTrack} from './tracks'
 import {cardOf} from './script/cards'
@@ -166,8 +166,9 @@ function storyTalkPlain(play: StoryPlay, who: PersonId): TalkScript {
     if (m.giver !== who) return idle(who)
     return {who, start: 'a', nodes: {a: {id: 'a', who, line: `story.m.${m.id}.again`, choices: [{key: 'story.talk.carry-on', to: null}, {key: 'story.talk.drop', to: 'later', effect: 'story:drop'}]}, later}}
   }
-  // a big night's preps are offered from the kitchen table only (TableCard), never mixed into a person's other offers
-  const mine = nextMissions(play.state).filter(o => o.mission.giver === who && (!o.mission.prep || isMonday(o.mission)))
+  // a big night's errands are offered from the kitchen table only (TableCard), never mixed into a person's other offers;
+  // its lead (the step the night waits for) is the table person's own offer too, so the night is never only behind a card
+  const mine = nextMissions(play.state).filter(o => o.mission.giver === who && (!o.mission.prep || isMonday(o.mission) || isLead(o.mission)))
   const nodes: Record<string, TalkNode> = {later}
   for (const o of mine) {
     const k = `story.m.${o.mission.id}`
@@ -408,13 +409,15 @@ export function startAt(club: string | null | undefined, missionId?: string | nu
 
 export function fastForward(state: StoryState, missionId: string, cap = 200): StoryState {
   let s = state
-  // a big night's prep or Monday: the word is heard and the table sat at as soon as its night is ahead
-  const night = missionById(missionId)?.prep ?? null, track = trackOfMission(missionId), shared = !!missionById(missionId)?.shared || !!cardOf(missionId)
+  // a big night's errand or Monday: the word is heard and the table sat at as soon as its night is ahead (its lead needs no table)
+  const target = missionById(missionId), night = target && !isLead(target) ? target.prep ?? null : null, track = trackOfMission(missionId), shared = !!missionById(missionId)?.shared || !!cardOf(missionId)
   for (let i = 0; i < cap && !nextMissions(s).some(o => o.mission.id === missionId) && !isFinished(s); i++) {
     if (night && heistAhead(s, ahead(s))?.night === night && !s.flags[tableFlag(night)]) { s = {...s, flags: {...s.flags, [wordFlag(night)]: true, [tableFlag(night)]: true}}; continue }
     const offers = nextMissions(s), main = offers.find(o => o.why === 'main')
     // a club track's station: the stations before it on the same track are lived first, as they come
-    const pre = track ? offers.find(o => o.mission.id !== missionId && trackOfMission(o.mission.id) === track) : shared ? offers.find(o => o.mission.id !== missionId && !!o.mission.shared && o.mission.age <= (missionById(missionId)?.age ?? 0)) : undefined
+    // a big night waits for its lead prep: it is lived first, by its first way
+    const lead = offers.find(o => isLead(o.mission) && o.mission.prep === missionId)
+    const pre = lead ? lead : track ? offers.find(o => o.mission.id !== missionId && trackOfMission(o.mission.id) === track) : shared ? offers.find(o => o.mission.id !== missionId && !!o.mission.shared && o.mission.age <= (missionById(missionId)?.age ?? 0)) : undefined
     if (!pre && !main && waits(s) > 0) { s = endDay(s).state; continue }
     const o = pre ?? main ?? offers[0]!
     s = resolve(acceptMission(s, o.mission.id, o.approaches[0]!.id)).state
