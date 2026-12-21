@@ -12661,7 +12661,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.canon.cb.his-hand`: “Four days ago he held on past the whistle. He hasn’t really let go.”
 - `story.canon.cb.note`: “Efi still has your signed note. Folded in four, in her coat.”
 - `story.canon.cb.ofir`: “Ofir still asks what your face looked like that night.”
-- `story.canon.cb.radio`: “Last final, a small radio far away. This one you’ll see.”
+- `story.canon.cb.radio`: “Last final, a small radio far away, and the cup still came home. This one you’ll see.”
 - `story.canon.cb.second-half`: “Last cup you came in at the second half. Not this time.”
 - `story.canon.cb.steps`: “Four days ago you waved from the steps. He saw.”
 - `story.canon.cb.walked-ahead`: “Last final you walked in ahead of him. He remembers.”

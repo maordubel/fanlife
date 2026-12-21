@@ -20,7 +20,9 @@ export const RG_99_IN = 'c99:in'
  * reunite, remain divided, or share one temporary embrace. A trophy does not force
  * reconciliation.
  *
- * **No score, no scorer, no opponent's name in a line.** The archive holds 19.5.1999.
+ * **No score, no scorer, no opponent's name in a line.** The archive holds 19.5.1999: 1–1 after extra time, and
+ * (settled 21.12.2026 under rule archive-owner-witness) the shoot-out won 3–1, so the penalties and the victory this
+ * chapter plays are true. The numbers reach a screen only through the archive night, never through a line here.
  */
 
 export const KICKOFF_99 = at(20, 0)

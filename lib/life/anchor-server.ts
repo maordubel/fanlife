@@ -1,5 +1,6 @@
 import 'server-only'
 
+import { resolveMatchId } from '@/lib/archive/match-master'
 import { archive } from '@/lib/game/archive'
 
 import { DEVELOPMENT_ANCHOR, type HistoricalAnchor } from './anchors'
@@ -408,17 +409,21 @@ type AnchorSpec = {
 }
 
 const ANCHOR_SPECS: Record<string, AnchorSpec> = {
-  /** 14.9.1985 — home, Hapoel Petah Tikva, 1–1 (A5). The row is in matches.json at confidence 2. */
-  '1985-hpt': {
+  /**
+   * 28.9.1985 — home, Maccabi Yavne (A5). The row is in matches.json at confidence 2. Until 21.12.2026 A5 was dated by
+   * 14.9.1985 (1–1 v Hapoel Petah Tikva) while chapterStageA.ts said "the point of 28.9.1985 is being there"; the owner
+   * settled it for 28.9.1985 (rule 18, an ordinary owner source: 1985 is outside rule archive-owner-witness).
+   */
+  '1985-yavne': {
     sport: 'football',
     seasonLabel: '1985/86',
     competitionSlug: 'ליגה-לאומית',
-    playedOn: '1985-09-14',
+    playedOn: '1985-09-28',
     year: 1985,
-    headlineHe: 'ליגה לאומית 1985/86 — הפועל תל אביב נגד הפועל פתח תקווה',
-    placeholderHe: 'משחק הבית מול הפועל פתח תקווה, 14.9.1985',
+    headlineHe: 'ליגה לאומית 1985/86 — הפועל תל אביב נגד מכבי יבנה',
+    placeholderHe: 'משחק הבית מול מכבי יבנה, 28.9.1985',
   },
-  /** 21.12.1985 — away at Beitar Jerusalem, 3–2 to Hapoel (A6). The venue is not in the row; Maor's knowledge puts it at Ramat Gan, and the game says so as his, not as the archive's. */
+  /** 21.12.1985 — away at Beitar Jerusalem, 3–2 to Hapoel (A6). The row names no ground; the venue (Ramat Gan) is a record rule 18 settled, read from `archive.settled`. */
   '1985-bj': {
     sport: 'football',
     seasonLabel: '1985/86',
@@ -1010,7 +1015,10 @@ function resolveSpec(key: string, spec: AnchorSpec): HistoricalAnchor {
   if (row && row.playedOn && row.homeScore !== null && row.awayScore !== null) {
     const atHome = row.homeClubSlug === US
     const opponentSlug = atHome ? row.awayClubSlug : row.homeClubSlug
-    const venue = row.venueSlug ? archive.venues.find((r) => r.slug === row.venueSlug && r.sport === 'football') : null
+    // the row's own ground first; where it names none, a ground a rule settled for that day (owner-witness.json)
+    const rowId = resolveMatchId(`match:${row.seasonLabel}:${row.homeClubSlug}:${row.awayClubSlug}:${row.playedOn}`)
+    const groundSlug = row.venueSlug ?? (rowId ? archive.settled.find((r) => r.matchId === rowId && r.venueSlug)?.venueSlug : null) ?? null
+    const venue = groundSlug ? archive.venues.find((r) => r.slug === groundSlug && r.sport === 'football') : null
     match = {
       playedOn: row.playedOn,
       opponentHe: opponentNameHe(opponentSlug),
