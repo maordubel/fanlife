@@ -3586,6 +3586,7 @@
 3. **Say you can’t right now** `later`
    1. Go to Kiosk corner (SoGood on Luria) — objective: “To the kiosk corner”
       - **Mini-game opens here:** “Sort it” (`kit-detective`) — Your coins from her change. How: Drag each one onto the pile it belongs to. Scene: Things on a table above two or three piles.
+   2. Go to Home (on Shalom Aleichem) — objective: “Back to the front door”
    - **What this way changes:** the life remembers `script:F27:favour` = later · promise “the favour”: made
 
 **The turn (told as it happens, after his first step)**

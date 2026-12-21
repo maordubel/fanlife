@@ -59,6 +59,10 @@ describe('the walks the words hold (lineHolds)', () => {
     expect(lineHolds(m, {id: 'w'}, [r('corner'), t('mate', 'a')], words('Wait at the corner', {a: 'Here.'}))).toEqual([])
     // no word of a place: travel
     expect(lineHolds(m, {id: 'w'}, [r('ground'), t('neighbour', 'a')], words('Bring a flask', {a: 'That joke’s ours.'}))).toEqual([])
+    // the mission's words hold a walk only by naming its place or a route, never by a move or a pointer
+    const told = (o: Record<string, string>) => (k: string) => k === 'story.m.x.a.w' ? 'Do it' : o[k.replace('story.m.x.', '')]
+    expect(lineHolds(m, {id: 'w'}, [c('home'), r('ground'), t('neighbour', 'a')], told({offer: 'The car park behind the ground is empty.'}))).toEqual([1])
+    expect(lineHolds(m, {id: 'w'}, [c('home'), r('ground'), t('neighbour', 'a')], told({offer: 'Go on, walk it. Here.'}))).toEqual([])
     // a line before the walk that sends him there
     expect(lineHolds(m, {id: 'w'}, [t('mate', 'a'), r('school')], words('Be the decoy', {a: 'Then walk slowly the other way.'}))).toEqual([1])
   })
@@ -76,9 +80,9 @@ describe('the paced life', () => {
         expect(stepsOf(m, a.id).at(-1)).toEqual(m.converge)
       } }
   })
-  it('the whole life, measured: walks 1200 → 1181 (20.12) → 1006 (the deep cut, −15%: every game’s place, hall and spoken-of walk kept), lines 850 → 683, on 1111 ways', () => {
+  it('the whole life, measured: walks 1200 → 1181 (20.12) → 1020 (the deep cut, −14%: every game’s place, hall and spoken-of walk kept), lines 850 → 683, on 1111 ways', () => {
     const ways = live.flatMap(m => m.approaches), legs = ways.flatMap(a => a.steps.filter(s => s.do !== 'talk')).length, lines = ways.flatMap(a => a.steps.filter(s => s.do === 'talk')).length
-    expect(legs).toBeLessThanOrEqual(1006)
+    expect(legs).toBeLessThanOrEqual(1020)
     expect(lines / ways.length).toBeLessThanOrEqual(0.62)
     expect(lines).toBeLessThan(legs)
   })
@@ -153,15 +157,21 @@ describe('the paced life', () => {
     for (const [k, at] of named) { const [id, way] = k.split('/'), a = LIFE_MISSIONS.find(x => x.id === id)?.approaches.find(x => x.id === way)
       expect(a, k).toBeDefined()
       expect(a!.steps, k).toContainEqual({do: 'reach', at}) }
+    // the mission's own words name the place (review of #877, B3): the driving chain goes where its title, offer and done say
+    const at = (k: string) => { const [id, way] = k.split('/'); return LIFE_MISSIONS.find(x => x.id === id)!.approaches.find(x => x.id === way)!.steps }
+    expect(at('drive-car-park/the-manual'), 'the car park behind the ground').toContainEqual({do: 'reach', at: 'ground'})
+    expect(at('drive-the-street/the-mirror'), 'you saw the kiosk from the road').toContainEqual({do: 'reach', at: 'kiosk'})
+    expect(at('drive-the-lights/three-junctions').filter(s => s.do === 'reach'), 'three junctions, then home').toEqual([{do: 'reach', at: 'corner'}, {do: 'reach', at: 'school'}])
+    expect(at('f09-place/split'), 'a place on the terrace').toContainEqual({do: 'reach', at: 'ground'})
     // across the life: every walk the deep cut takes (that the first pass kept) leaves the way at the same place, or no line
-    // around it (the label, the line before, the line(s) after) speaks of a place; ~100 ways still lose a walk elsewhere
+    // around it (the label, the line before, the line(s) after) speaks of a place; ~86 ways still lose a walk elsewhere
     const placeAt = (s: StoryStep) => s.do === 'talk' ? PERSON_PLACE[s.who] : s.at
     let elsewhere = 0
     for (const m of live) { if (!deepCut(m)) continue
       for (const a of m.approaches) { const w = writtenSteps(a), l = layoutOf(a)
         if (l.first.some(i => { const s = w[i]!; if (s.do !== 'reach' || l.now.includes(i)) return false
           const nx = l.now.find(x => x > i); return placeAt(nx === undefined ? m.converge : w[nx]!) !== s.at })) elsewhere++ } }
-    expect(elsewhere).toBeLessThanOrEqual(100)
+    expect(elsewhere).toBeLessThanOrEqual(86)
   })
   it('a save written in an older step layout comes back on the same step of the way as it is now', () => {
     expect(savedLayout({pace: PACE_LAYOUT})).toBe('now')

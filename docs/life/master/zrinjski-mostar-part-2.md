@@ -1,5 +1,43 @@
 # LIFE — THE MASTER SCRIPT · Zrinjski Mostar · part 2
 
+#### Marko · `a7-plan` · age 6–8 (2000)
+
+*With Marko · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on Marko for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `life:a7:lied`
+  > *A knock on the glass. Marko, outside, on tiptoe.*
+  > **Marko:** “You told him my dad's taking us?! My dad works Saturdays. He knows that, your dad.”
+  > **Marko:** “Right. No choice now. How do we go?”
+  - **“Two o'clock. By the kiosk. You and me.”** `ofir` → the life remembers `wk:life:a7:plan` = ofir · Marko: fondness +1 · the life remembers `wk:a7:planned` · the life remembers `wk:ending:a7-plan` = lied
+    > *Marko presses his palm to the glass, like a stamp. “Two.”*
+  - **“With Josip. He knows which gate.”** `amit` (only when has `a7:amit-met`) → the life remembers `wk:life:a7:plan` = amit · Josip: fondness +1 · the life remembers `wk:a7:planned` · the life remembers `wk:ending:a7-plan` = lied
+    > *“Josip? Fine,” Marko said, a bit put out. “I'll find you there, then.”*
+  - **“No plan. I'm not going.”** `none` → the life remembers `wk:life:a7:plan` = none · the life remembers `wk:a7:planned` · the life remembers `wk:ending:a7-plan` = lied
+    > *Marko looked at you through the glass like you'd said something in another language, and left.*
+
+- **Branch 2** — when: has `life:a7:promised`
+  > *A knock on the glass. Marko, outside, mouthing: “Well?”*
+  > **Marko:** ““We'll see”? “We'll see” means no. Listen to me — we plan like it's a no.”
+  - **“Two o'clock. By the kiosk. You and me.”** `ofir` → the life remembers `wk:life:a7:plan` = ofir · Marko: fondness +1 · the life remembers `wk:a7:planned` · the life remembers `wk:ending:a7-plan` = promised
+    > *Marko presses his palm to the glass, like a stamp. “Two.”*
+  - **“With Josip. He knows which gate.”** `amit` (only when has `a7:amit-met`) → the life remembers `wk:life:a7:plan` = amit · Josip: fondness +1 · the life remembers `wk:a7:planned` · the life remembers `wk:ending:a7-plan` = promised
+    > *“Josip? Fine,” Marko said, a bit put out. “I'll find you there, then.”*
+  - **“No plan. I'm not going.”** `none` → the life remembers `wk:life:a7:plan` = none · the life remembers `wk:a7:planned` · the life remembers `wk:ending:a7-plan` = promised
+    > *Marko looked at you through the glass like you'd said something in another language, and left.*
+
+- **Branch 3** — when: always
+  > *A knock on the glass. Marko, outside, mouthing: “Well?”*
+  > *You shake your head. He's not disappointed. He looks like someone who was waiting for that answer.*
+  > **Marko:** “Then we go on our own. How?”
+  - **“Two o'clock. By the kiosk. You and me.”** `ofir` → the life remembers `wk:life:a7:plan` = ofir · Marko: fondness +1 · the life remembers `wk:a7:planned` · the life remembers `wk:ending:a7-plan` = refused
+    > *Marko presses his palm to the glass, like a stamp. “Two.”*
+  - **“With Josip. He knows which gate.”** `amit` (only when has `a7:amit-met`) → the life remembers `wk:life:a7:plan` = amit · Josip: fondness +1 · the life remembers `wk:a7:planned` · the life remembers `wk:ending:a7-plan` = refused
+    > *“Josip? Fine,” Marko said, a bit put out. “I'll find you there, then.”*
+  - **“No plan. I'm not going.”** `none` → the life remembers `wk:life:a7:plan` = none · the life remembers `wk:a7:planned` · the life remembers `wk:ending:a7-plan` = refused
+    > *Marko looked at you through the glass like you'd said something in another language, and left.*
+
 #### `act-bedroom-bag` · age 6–22 (2000)
 
 *At The corner · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*

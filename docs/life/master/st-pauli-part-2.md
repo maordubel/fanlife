@@ -1,5 +1,22 @@
 # LIFE — THE MASTER SCRIPT · FC St. Pauli · part 2
 
+#### The Teacher · `gig-board-classroom-a3-hall` · age 6–7 (1984)
+
+*At School · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on School at 07:35 (morning), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:board-classroom`
+  > *You've done this one today. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a3-hall`
+  > *Someone's already on it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *The classroom's empty, the dust off the cloth rises through a line of light, and the teacher writes something in a notebook.*
+  - **Job: wipe the board, straighten chairs, clean the cloths. — up to 1 coin · about 15 min** `do` → The teacher: trust +1 · mini-game “Chalk on the table”
+  - **Not now.** `later`
+
 #### After the Whistle · `gig-bottles-ground-a3-hall` · age 6–7 (1984)
 
 *At The ground · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*

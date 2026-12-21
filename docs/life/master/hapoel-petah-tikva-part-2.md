@@ -1,5 +1,20 @@
 # LIFE — THE MASTER SCRIPT · Hapoel Petah Tikva · part 2
 
+#### The parliament by the fence · `act-parliament` · age 6–23 (1990)
+
+*At The ground · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The ground at 17:30 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `act:parliament:done`
+  > *By the fence they're still arguing — [crowd1] and [crowd2], about the same goal, just as loud.*
+
+- **Branch 2** — when: always
+  > *A little group stands by the fence: [crowd1], [crowd2] and a few others. Hands in the air, one goal, three versions.*
+  > *“You! You were there, weren't you? Tell him how it went in.”*
+  - **Get into the argument** `join`
+  - **Keep walking** `later`
+
 #### The parliament by the fence · `act-parliament-after` · age 6–13 (1990)
 
 *At The ground · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*

@@ -96,13 +96,16 @@ const PLACE_WORDS: Readonly<Record<string, RegExp>> = {
 const MOVES = /\b(go|walk|walks|walking|walked|run|runs|running|ran|move|the long way|the other way|the back way|round the back|go round|go back|cross|across|follow|on foot|turns? you round|drive|drives|driving|ride|rides|riding|out of the window|straight to|take it to|bring it to|on the way|wait at|wait by|stay on|stay for|stay at|stand at|stand on|stand by|sit on|sit at|climb)\b/i
 /** a line that points at where it is said: "here", "from up there", "the far row" */
 const DEICTIC = /\b(here|there|from up|from down|from the|from further|further off|side|in front|front|far row|far end|far side|this side|that side|this way|that way|child[’']s height)\b/i
+/** words that name a route of several stops: every stop of the way is the route */
+const ROUTE = /\b(junctions|sets of lights|every stop|stop by stop|the route)\b/i
 const speaks = (line: string, at: string): boolean => MOVES.test(line) || DEICTIC.test(line) || !!PLACE_WORDS[at]?.test(line)
 /**
  * The walks a way's own lines speak of (indices into the way as written), past childhood only (childhood keeps its walks).
  * A walk the deep cut would take is held when the way would not be at that place without it, that is the next step still
  * on the way (or the chapter's last word, when nothing is after it) is somewhere else, and the way's label or the line(s)
  * said next speak of a place: a move ("Go and listen…", "Wait at the stop"), a pointer ("From here…", "Here."), or the
- * place by name ("Take the mic", "Stay on the rail"). The chapter's own place is held the same way, line or not, when no
+ * place by name ("Take the mic", "Stay on the rail"); or the mission's title, offer, done or aftermath names the place
+ * (only the place: "The car park behind the ground…") or a route of stops ("Three junctions… Then home."). The chapter's own place is held the same way, line or not, when no
  * other step of the way and not its last word is there (the last away day is at the station on every way).
  * `keep` is what the pass holds anyway (the game's step, the challenge's place, the hall door), by index into the way as
  * written. Generated into pace-lines.ts.
@@ -120,7 +123,12 @@ export function lineHolds(m: Pick<Mission, 'id' | 'place' | 'converge'>, a: Pick
   // the line said just before the walk, when it sends him there ("Then walk slowly the other way.")
   const before = (i: number): string => { const j = steps.slice(0, i).map(s => s.do).lastIndexOf('talk'); return j < 0 ? '' : say(steps[j]!) }
   const sends = (line: string, at: string) => MOVES.test(line) || !!PLACE_WORDS[at]?.test(line)
-  const said = steps.flatMap((s, i) => s.do === 'reach' && first.includes(i) && (speaks(label, s.at) || speaks(next(i), s.at) || sends(before(i), s.at)) ? [i] : [])
+  // the mission's own words (title, offer, done, aftermath) hold a walk only by naming its place ("the car park behind the
+  // ground", "you saw the kiosk from the road"), or by naming the route itself ("three junctions… then home"): never by a
+  // move or a pointer, which there speak of the whole chapter, not of this way
+  const told = ['title', 'offer', 'done', 'aftermath'].map(k => word(`story.m.${m.id}.${k}`) ?? '').join(' ')
+  const names = (at: string) => !!PLACE_WORDS[at]?.test(told) || ROUTE.test(told)
+  const said = steps.flatMap((s, i) => s.do === 'reach' && first.includes(i) && (speaks(label, s.at) || speaks(next(i), s.at) || sends(before(i), s.at) || names(s.at)) ? [i] : [])
   const own = ownPlace ? steps.findIndex(s => s.do === 'reach' && s.at === m.place) : -1
   const held = new Set<number>()
   for (;;) {
