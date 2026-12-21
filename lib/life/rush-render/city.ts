@@ -207,7 +207,7 @@ function kiosk(x: CityCtx, paint: Paint, std: Std, lit: Lit, z: number) {
   const shelf = new THREE.Mesh(keep(new THREE.PlaneGeometry(2.4, 1.9)), lit('#ffffff', night ? 1.05 : 0.85, {map: front})); shelf.rotation.y = Math.PI / 2; shelf.position.set(0.91, 1.25, 0); g.add(shelf)
   const sign = keep(canvas(512, 110, (c, w, h) => { c.fillStyle = '#1b1e26'; c.fillRect(0, 0, w, h); signMarks(c, w, h, '#f3efe6', seeded(z)) }))
   const sg = new THREE.Mesh(keep(new THREE.PlaneGeometry(2.6, 0.55)), lit('#ffffff', night ? 1.2 : 0.9, {map: sign})); sg.rotation.y = Math.PI / 2; sg.position.set(0.95, 2.85, 0); g.add(sg)
-  if (night) { const l = new THREE.PointLight('#ffd6a8', 22, 8, 1.6); l.position.set(1.8, 1.8, 0); g.add(l) }
+  if (night) { const l = new THREE.PointLight('#ffcdb0', 22, 8, 1.6); l.position.set(1.8, 1.8, 0); g.add(l) }
 }
 
 /** Mostar's ground floors: stone, lanterns in colours, rugs and copper hung out on the wall */

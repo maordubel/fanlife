@@ -29,7 +29,7 @@ import {CLUB_TOWN} from '@/lib/life/flowArtSpec'
 
 export const DUSK = {
   fog: '#8d93ad', fogDensity: 0.0074, exposure: 1.05,
-  amber: '#ffa862', cream: '#ffc79a', cool: '#a8c6ff',
+  amber: '#ffa262', cream: '#ffc29a', cool: '#a8c6ff',
 }
 export type Block = {x: number; z: number; w: number; h: number; c: string}
 export type DuskCtx = {
@@ -276,7 +276,7 @@ export function dressDusk(x: DuskCtx): Dusk {
       if (rnd() < 0.7) put(tank, ti++, s * (walk + 3 + rnd() * 4), b.h + 1.1, b.z + (rnd() - 0.5) * b.w * 0.6)
       for (let k = 0; k < 2; k++) if (rnd() < 0.8) put(acs, ai++, s * (walk + 1 + rnd() * 7), b.h + 0.5, b.z + (rnd() - 0.5) * b.w * 0.8, 1.4, 1, 1.0 + rnd())
       for (let fl = 2; fl * 3.2 + 1 < b.h; fl++) for (let k = 0; k < Math.floor(b.w / 2.6); k++) if (rnd() < 0.38 && bi < bals.count) { put(bals, bi++, s * (walk - 0.04), fl * 3.2 - 0.4, b.z + b.w / 2 - 1.3 - k * 2.6, 1, 1, s > 0 ? -1 : 1, s > 0 ? Math.PI / 2 : -Math.PI / 2) }
-      const shopC = pick([DUSK.amber, DUSK.cream, '#ffd8b4', DUSK.cool]); if (rnd() < 0.85) { q.setFromEuler(e.set(0, -s * Math.PI / 2, 0)); shops.setMatrixAt(si, m4.compose(p3.set(s * (walk - 0.03), 1.35, b.z), q, s3.set(b.w - 1.6, 2.2, 1))); shops.setColorAt(si, HDR(shopC, 0.9 + rnd() * 0.5)); si++
+      const shopC = pick([DUSK.amber, DUSK.cream, '#ffcfb4', DUSK.cool]); if (rnd() < 0.85) { q.setFromEuler(e.set(0, -s * Math.PI / 2, 0)); shops.setMatrixAt(si, m4.compose(p3.set(s * (walk - 0.03), 1.35, b.z), q, s3.set(b.w - 1.6, 2.2, 1))); shops.setColorAt(si, HDR(shopC, 0.9 + rnd() * 0.5)); si++
         // the shutter half down at dusk (or down all the way where the shop has gone home)
         const down = rnd() < 0.35 ? 2.2 : 0.6 + rnd() * 0.8; shut.setMatrixAt(hi++, m4.compose(p3.set(s * (walk - 0.05), 2.45 - down / 2, b.z), q, s3.set(b.w - 1.5, down, 1))) }
       for (let k = 0; k < Math.floor(b.w / 3); k++) { const zz = b.z - b.w / 2 + 1.5 + k * 3; if (rnd() < 0.7) { const im = rnd() < 0.5 ? awnA : awnB; const idx = im === awnA ? a1++ : a2++

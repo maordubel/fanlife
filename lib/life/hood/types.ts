@@ -21,7 +21,7 @@ export type HoodJob = {id: JobId; giver: PersonId; from: number; steps: number; 
 
 export type HoodMeta = {
   /** the real district the hood stands on (lib/life/hood/district): its streets, buildings and green, and the lots the rooms took. Absent, the made-up street. */
-  city?: {district: import('./district/build').District; lots: import('@/lib/life/rush/level').Rect[]; /** the cafés' terraces and the beach's umbrellas, with their sitters among the standers (district/streetSeats.ts) */ seats?: import('./district/streetSeats').StreetSeats}
+  city?: {district: import('./district/build').District; lots: import('@/lib/life/rush/level').Rect[]; /** plans this layout set beside their street: the lot each stood on before (where an older save may still put him), by how far it moved, and its door now */ /** which cut of the city this is: a save made on another cut is carried by `moved` */ layout?: number; moved?: {lot: import('@/lib/life/rush/level').Rect; dx: number; dz: number; door: {x: number; z: number}; face: {x: number; z: number}}[]; /** the cafés' terraces and the beach's umbrellas, with their sitters among the standers (district/streetSeats.ts) */ seats?: import('./district/streetSeats').StreetSeats}
   /** the cast book's people, where they stand (castPlace.ts) */
   cast?: import('./castPlace').CastSpot[]
   places: HoodPlace[]

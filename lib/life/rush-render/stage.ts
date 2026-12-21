@@ -31,7 +31,7 @@ import {dressRoom} from './look/room'
 import {dressSchool, type SchoolCut} from './look/school'
 import {dressCourt} from './look/court'
 import {dressPlaces, type Places} from './look/places'
-import {cityGlowTexture, dressDistrict, type DistrictDress} from './look/district'
+import {carCabin, carPaints, carShell, cityGlowTexture, dressDistrict, type DistrictDress} from './look/district'
 import {placesLook} from '@/lib/life/hood/places/worker'
 import {eraGrade} from '@/lib/life/hood/era'
 import {inShop, type ShopId} from '@/lib/life/hood/places/shop'
@@ -423,7 +423,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
 
   const addLamps = (half: number, from: number, to: number, every: number) => {
     for (let z = from; z > to; z -= every) lampZ.push(z)
-    if (dusk) { for (let k = 0; k < (lite ? 3 : 5); k++) { const pl = new THREE.PointLight('#ffa862', 40, 20, 1.6); scene.add(pl); lampLights.push(pl) } return }
+    if (dusk) { for (let k = 0; k < (lite ? 3 : 5); k++) { const pl = new THREE.PointLight('#ff9c62', 40, 20, 1.6); scene.add(pl); lampLights.push(pl) } return }
     const poles = new THREE.InstancedMesh(keep(new THREE.CylinderGeometry(0.07, 0.1, 6.5, 8)), keep(std('#22252c')), lampZ.length * 2)
     const heads = new THREE.InstancedMesh(keep(new THREE.CapsuleGeometry(0.14, 0.9, 4, 8).rotateZ(Math.PI / 2)), keep(new THREE.MeshBasicMaterial({color: C('#ffd9b8').multiplyScalar(night ? 3.2 : 1), toneMapped: false})), lampZ.length * 2)
     const pools = new THREE.InstancedMesh(keep(new THREE.PlaneGeometry(1, 1)), keep(new THREE.MeshBasicMaterial({map: glowTex, color: C('#ff9c5c').multiplyScalar(night ? 0.85 : 0), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending})), lampZ.length * 2)
@@ -703,17 +703,21 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   // (the hood keeps one more: the family car, parked by the door or driven by him: setFamilyCar)
   const famIx = level.cars.length + (heroCar ? 1 : 0), nCars = famIx + (level.hood ? 1 : 0)
   let famCar: {x: number; z: number; heading: number; colour: string} | null = null, famDriving = false, famPaint = ''
+  // the real city's moving cars wear the body its kerbs park (look/district.ts carShell), in the era's paints: one car,
+  // one look, whether it drives or stands (owner's reports, 19.12.2026: "the cars don't look the same all the time")
+  const cityCar = pilotCity && !!level.hood?.city, oldCar = (level.hood?.year ?? 2000) < 1995, carLen = oldCar ? 4.1 : 4.4
+  const carPaint = cityCar ? carPaints(oldCar).map(h => bannedColour(h, skin) ? '#8a8f99' : h) : carCols
   if (nCars) {
-    const bodyG = keep(new THREE.CapsuleGeometry(0.55, 3.3, 4, 12).rotateZ(Math.PI / 2)), cabG = keep(new THREE.CapsuleGeometry(0.45, 1.5, 4, 12).rotateZ(Math.PI / 2)), wheelG = keep(new THREE.CylinderGeometry(0.34, 0.34, 0.22, 14).rotateX(Math.PI / 2))
+    const bodyG = keep(cityCar ? carShell(oldCar).rotateY(Math.PI / 2) : new THREE.CapsuleGeometry(0.55, 3.3, 4, 12).rotateZ(Math.PI / 2)), cabG = keep(cityCar ? carCabin(oldCar).rotateY(Math.PI / 2) : new THREE.CapsuleGeometry(0.45, 1.5, 4, 12).rotateZ(Math.PI / 2)), wheelG = keep(new THREE.CylinderGeometry(0.34, 0.34, 0.22, cityCar ? 12 : 14).rotateX(Math.PI / 2))
     cars = {
-      body: new THREE.InstancedMesh(bodyG, keep(std('#ffffff', {roughness: 0.3, metalness: 0.5})), nCars),
-      cab: new THREE.InstancedMesh(cabG, keep(std('#151821', {roughness: 0.1, metalness: 0.7})), nCars),
+      body: new THREE.InstancedMesh(bodyG, keep(std('#ffffff', cityCar ? {roughness: 0.43, metalness: 0.28} : {roughness: 0.3, metalness: 0.5})), nCars),
+      cab: new THREE.InstancedMesh(cabG, keep(std(cityCar ? '#354b61' : '#151821', {roughness: 0.1, metalness: cityCar ? 0.6 : 0.7})), nCars),
       wheel: new THREE.InstancedMesh(wheelG, keep(std('#111216')), nCars * 4),
       head: new THREE.InstancedMesh(keep(new THREE.SphereGeometry(0.12, 8, 6)), keep(new THREE.MeshBasicMaterial({color: C('#fff3e4').multiplyScalar(night ? 5 : 1.4), toneMapped: false})), nCars * 2),
       tail: new THREE.InstancedMesh(box, keep(new THREE.MeshBasicMaterial({color: C(bannedColour('#ff3a2a', skin) ? '#ff9a3a' : '#ff3a2a').multiplyScalar(night ? 3 : 1.2), toneMapped: false})), nCars),
       bar: new THREE.InstancedMesh(box, keep(new THREE.MeshBasicMaterial({color: '#ffffff', toneMapped: false})), nCars * 2),
     }
-    level.cars.forEach((c, i) => cars!.body.setColorAt(i, C(c.police ? '#e9ecf2' : carCols[c.colour % carCols.length]!)))
+    level.cars.forEach((c, i) => cars!.body.setColorAt(i, C(c.police ? '#e9ecf2' : carPaint[c.colour % carPaint.length]!)))
     if (heroCar) cars.body.setColorAt(level.cars.length, C(skin.p))
     for (const m of Object.values(cars)) { m.castShadow = !lite; m.frustumCulled = false; scene.add(m) }
   }
@@ -725,10 +729,10 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       partObj.position.set(px, py, pz); partObj.scale.set(sx, sy, sz); partObj.rotation.set(0, 0, 0); partObj.updateMatrix()
       m.setMatrixAt(idx, m4.multiplyMatrices(carObj.matrix, partObj.matrix))
     }
-    put(cars.body, i, 0, 0.75, 0, 1, 0.95, 1.7)
-    put(cars.cab, i, -0.2, 1.42, 0, 1, 0.9, 1.75)
-    const wheels: [number, number][] = [[1.3, 0.82], [1.3, -0.82], [-1.3, 0.82], [-1.3, -0.82]]
-    wheels.forEach(([wx, wz], k) => put(cars!.wheel, i * 4 + k, wx, 0.34, wz))
+    if (cityCar) { put(cars.body, i, 0, 0.62, 0, carLen, 0.62, 1.72); put(cars.cab, i, -0.15, 1.22, 0, carLen * 0.52, 0.55, 1.55) }
+    else { put(cars.body, i, 0, 0.75, 0, 1, 0.95, 1.7); put(cars.cab, i, -0.2, 1.42, 0, 1, 0.9, 1.75) }
+    const wheels: [number, number][] = cityCar ? [[1.35, 0.82], [1.35, -0.82], [-1.35, 0.82], [-1.35, -0.82]] : [[1.3, 0.82], [1.3, -0.82], [-1.3, 0.82], [-1.3, -0.82]]
+    wheels.forEach(([wx, wz], k) => put(cars!.wheel, i * 4 + k, wx, cityCar ? 0.32 : 0.34, wz, cityCar ? 0.94 : 1, cityCar ? 0.94 : 1, 1))
     put(cars.head, i * 2, 2.2, 0.8, 0.55); put(cars.head, i * 2 + 1, 2.2, 0.8, -0.55)
     put(cars.tail, i, -2.18, 0.9, 0, 0.06, 0.14, 1.4)
     const on = Math.sin(t * 16) > 0
@@ -1391,7 +1395,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   }
   let occluders: THREE.Object3D[] | null = null, occGen = 0, under = false
   const talkPos = new THREE.Vector3(), talkLook = new THREE.Vector3(), talkWant = new THREE.Vector3(), talkAim = new THREE.Vector3()
-  const talkLight = new THREE.PointLight('#ffc79a', 0, 6, 1.8); if (level.hood) scene.add(talkLight)
+  const talkLight = new THREE.PointLight('#ffbf9a', 0, 6, 1.8); if (level.hood) scene.add(talkLight)
   const eyeH = () => child ? 1.2 : 1.62
 
   // QA stand only: the lens held on one person (`portrait`)
@@ -1578,7 +1582,9 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
 
     // cars
     if (cars) {
-      level.cars.forEach((c, i) => { const p = carAt(c, sim.t); placeCar(i, p.x, p.z, c.axis === 'x' ? (c.dir === 1 ? 0 : Math.PI) : Math.PI / 2, c.police, t) })
+      // a city car faces the way its lane runs (laneAt's head: 0 = toward −z; the car is drawn nose to +x), never sideways or
+      // backwards down its street (owner's reports, 19.12.2026: "cars running to the different directions")
+      level.cars.forEach((c, i) => { const p = carAt(c, sim.t); placeCar(i, p.x, p.z, c.path && p.head !== undefined ? Math.PI / 2 + p.head : c.axis === 'x' ? (c.dir === 1 ? 0 : Math.PI) : Math.PI / 2, c.police, t) })
       if (heroCar) placeCar(level.cars.length, sim.x, sim.z, Math.PI / 2 + (sim.heading - Math.PI) * -1, false, t)
       if (level.hood) {
         // a car with no place yet is parked far beyond the town (one car's triangles are nothing)

@@ -400,8 +400,8 @@ void main() {`).replace('#include <map_fragment>', `#include <map_fragment>
   const story = dressStory({scene, plan: p, kit, std, keep, lite: c.lite, put, age: c.age ?? 10, club, second})
 
   const lights: THREE.PointLight[] = [...story.lights]
-  for (const id of ['living', 'kitchen', 'room'] as const) { const q = R[id], l = new THREE.PointLight('#ffd3a0', id === 'living' ? 24 : 15, 11, 1.7); l.position.set((q.x0 + q.x1) / 2, top - 0.5, (q.z0 + q.z1) / 2); scene.add(l); lights.push(l) }
-  const hl = new THREE.PointLight('#ffd3a0', 8, 6, 1.7); hl.position.set((R.hall.x0 + R.hall.x1) / 2, top - 0.5, p.door.z); scene.add(hl); lights.push(hl)
+  for (const id of ['living', 'kitchen', 'room'] as const) { const q = R[id], l = new THREE.PointLight('#ffc3a0', id === 'living' ? 24 : 15, 11, 1.7); l.position.set((q.x0 + q.x1) / 2, top - 0.5, (q.z0 + q.z1) / 2); scene.add(l); lights.push(l) }
+  const hl = new THREE.PointLight('#ffc3a0', 8, 6, 1.7); hl.position.set((R.hall.x0 + R.hall.x1) / 2, top - 0.5, p.door.z); scene.add(hl); lights.push(hl)
   // the scarf's end caught in the door of his room (places/home.ts → doorScarfAt): a length of the club's wool hanging
   // from the jamb at a child's eye, its fringe on the boards. The first thing in the first picture.
   const doorScarf = new THREE.Group(); { const at = doorScarfAt(p), wool = keep(std(club, {roughness: 1})), band = keep(std(second, {roughness: 1}))

@@ -116,7 +116,7 @@ export function createDaylight(x: DaylightCtx): Daylight {
     if (p.mix !== null) p.m.uniforms.uMix!.value = p.mix + (0.9 - p.mix) * 0.62 * day
   }
 
-  const shade = new THREE.Color('#729dc2'), amber = new THREE.Color('#ffb07a')
+  const shade = new THREE.Color('#729dc2')
   function set(minutes: number) {
     // a quarter of a game minute is finer than the eye: skip the frames in between
     const q = Math.round(minutes * 4) / 4
@@ -133,10 +133,10 @@ export function createDaylight(x: DaylightCtx): Daylight {
     if (fog) { fog.color.copy(fogC); fog.density = light.fogDensity }
     x.hemi.color.set(light.hemiSky); x.hemi.groundColor.set(light.hemiGround); x.hemi.intensity = light.hemiK
     x.key.color.set(light.sun); x.key.intensity = light.sunK
-    // Cool open shade against warm sunlit plaster. Leave moonlight alone.
+    // Cool open shade against the sunlit plaster. Leave moonlight alone. The sun is the hour's key as it stands: no amber
+    // is mixed into it (owner, 19.12.2026: a new hour is a new key, never a tint, and no yellow in any light)
     const daylight = x.streetLight ? 1 - light.night : 0
     x.hemi.color.lerp(shade, 0.16 * daylight)
-    x.key.color.lerp(amber, 0.13 * daylight)
     x.key.intensity *= 1 + 0.06 * daylight
     dir(light.sunAz, light.sunEl, sun).multiplyScalar(32)
     x.renderer.toneMappingExposure = light.exposure

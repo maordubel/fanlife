@@ -6,7 +6,7 @@
  * puts on the picture. The hours are taken from THE WORKER's own paintings of the same street: the cool clear morning,
  * the gold afternoon with long tree shadows, the orange promenade sunset, and the deep-blue night where one lit kiosk and
  * one cold lamp carry the frame. The dusk hour is the look the street was approved in (look/dusk.ts), kept number for number.
- * Warm light is orange-amber, never yellow (rule 8).
+ * Warm light is peach and rose, never yellow, the sun's included (rule life-light-no-yellow, 19.12.2026).
  */
 
 export type DayLight = {
@@ -92,7 +92,7 @@ function mix(a: DayLight, b: DayLight, t: number): DayLight {
 
 // sunset: the horizon burns behind the stand, the first lamps come on (the promenade)
 const SUNSET: DayLight = {sky: ['#f7a26a', '#ec9684', '#b990a8', '#6f86be', '#3f5ea6', '#21407e'], fog: '#b9a39e', fogDensity: 0.0066,
-  hemiSky: '#a6b6e0', hemiGround: '#6a5450', hemiK: 0.88, sun: '#ffbc70', sunK: 2.0, sunEl: 9, sunAz: 352, sunGlow: 1.25, glowAz: 0, glowEl: 6,
+  hemiSky: '#a6b6e0', hemiGround: '#6a5450', hemiK: 0.88, sun: '#ffb47c', sunK: 2.0, sunEl: 9, sunAz: 352, sunGlow: 1.25, glowAz: 0, glowEl: 6,
   exposure: 1.1, glow: 0.55, lit: 0.6, night: 0.25, bloom: 0.3, wet: 0.6, env: 0.78, stars: 0, plate: 1.15}
 // the sun is gone: for a breath nothing casts a shadow, and in that breath the light changes sides (the sky's afterglow
 // lights the street from behind the walker, as the approved dusk has it) without a shadow seen swinging
@@ -115,7 +115,7 @@ const KEYS: readonly Key[] = [
     exposure: 1.14, glow: 0, lit: 0, night: 0, bloom: 0.14, wet: 0.08, env: 1, stars: 0, plate: 1.6},
   // the gold afternoon: a low warm sun ahead, long soft shadows on pale walls (Allenby, 1986)
   {at: H(16, 30), sky: ['#f6dcc0', '#e6d2c4', '#b4c8de', '#74a2d8', '#4a80c6', '#305fa6'], fog: '#d8cdbd', fogDensity: 0.0052,
-    hemiSky: '#c6d6ee', hemiGround: '#a2886e', hemiK: 1.45, sun: '#ffd68c', sunK: 2.9, sunEl: 24, sunAz: 330, sunGlow: 0.8, glowAz: 345, glowEl: 20,
+    hemiSky: '#c6d6ee', hemiGround: '#a2886e', hemiK: 1.45, sun: '#ffcc9e', sunK: 2.9, sunEl: 24, sunAz: 330, sunGlow: 0.8, glowAz: 345, glowEl: 20,
     exposure: 1.12, glow: 0, lit: 0.08, night: 0, bloom: 0.22, wet: 0.22, env: 0.9, stars: 0, plate: 1.4},
   {at: H(17, 50), ...SUNSET},
   {at: H(18, 12), ...GONE, sunK: 0.25, sunAz: SUNSET.sunAz, sunEl: 5},

@@ -220,7 +220,7 @@ export function dressFlow(x: FlowCtx): FlowDress {
     const q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), p3 = new THREE.Vector3(), s3 = new THREE.Vector3()
     lit.forEach((fr, k) => { q.setFromAxisAngle(up, -fr.s * Math.PI / 2); const zz = fr.zc + (rnd() - 0.5) * fr.W * 0.2, w = Math.min(5.2, fr.W * 0.5)
       shops.setMatrixAt(k, m4.compose(p3.set(fr.s * (walk - 0.025), 1.3 + fr.lift, zz), q, s3.set(w, 2.0, 1)))
-      shops.setColorAt(k, C([DUSK.amber, DUSK.cream, '#ffd8b4', DUSK.cool][Math.floor(rnd() * 4)]!).multiplyScalar(0.8 + rnd() * 0.45))
+      shops.setColorAt(k, C([DUSK.amber, DUSK.cream, '#ffcfb4', DUSK.cool][Math.floor(rnd() * 4)]!).multiplyScalar(0.8 + rnd() * 0.45))
       // its roller shutter half down at dusk
       const down = 0.5 + rnd() * 0.8; shut.setMatrixAt(k, m4.compose(p3.set(fr.s * (walk - 0.035), 2.3 + fr.lift - down / 2, zz), q, s3.set(w + 0.1, down, 1))) })
     shops.count = shut.count = lit.length; group.add(shops, shut)

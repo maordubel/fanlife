@@ -83,7 +83,7 @@ export function dressThresholds(c: {
     const lampG = lampGlass.clone() as THREE.MeshBasicMaterial; keep(lampG)
     { const lb = new THREE.Mesh(box, lampBody); lb.scale.set(0.16, 0.12, 0.2); lb.position.set(0.14, H + 0.34, 0); g.add(lb)
       const lg = new THREE.Mesh(box, lampG); lg.scale.set(0.14, 0.06, 0.16); lg.position.set(0.16, H + 0.25, 0); g.add(lg) }
-    const poolM = glowMat('#ffcf8f'), spillM = glowMat('#dfe9f2')
+    const poolM = glowMat('#ffc6a0'), spillM = glowMat('#dfe9f2')
     const pool = new THREE.Mesh(quad, poolM); pool.scale.set(2.6, 1, Math.max(2.4, d.w + 1.2)); pool.position.set(1.1, 0.02, 0); pool.renderOrder = 2; g.add(pool)
     const spill = new THREE.Mesh(quad, spillM); spill.scale.set(2.4, 1, d.w + 0.8); spill.position.set(-1.0, 0.018, 0); spill.renderOrder = 2; g.add(spill)
     live.push({d, leaves, open: 0, sink: 0, pool, spill, poolM, spillM, lampG})

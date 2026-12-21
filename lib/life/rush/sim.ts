@@ -11,7 +11,7 @@
  * singing, somebody walking with you who stops if you leave him behind, a bin that turns a steward's head.
  */
 import {carAt, cluesShown, FAVOUR_BONUS, inArea, patrolAt, routeMetres, SURGE_DAMP, viaPoint, walkerAt, type FavourKind, type Level, type PickupKind, type SearchKind} from './level'
-import {behindFront, inGreen, solidAt, treeAt} from '../hood/district/footprints'
+import {behindFront, inGreen, kerbside, onRoad, openLand, solidAt, treeAt} from '../hood/district/footprints'
 import {flatSight} from './flat'
 import {MAX_EVIDENCE, type MissionOutcome, type MissionResult, type MissionScore, type MissionSpec} from './spec'
 
@@ -203,13 +203,60 @@ function advance(level: Level, s: Sim) {
   s.events.push({k: 'step', i, next: s.step < level.steps.length ? s.step : -1})
 }
 
-/** where a body may stand: the floor and the street (and, in a real district, a park or the beach), never inside a
- *  building's footprint or a tree's trunk (owner, 18.12.2026: "you can walk through a garden, not through a tree") */
+/** where a body may stand: the floor and the street, and in a real district any open land too (a park, the beach, a
+ *  garden, an unbuilt lot: owner, 19.12.2026), never inside a building's footprint, a room's walls or a tree's trunk
+ *  (owner, 18.12.2026: "you can walk through a garden, not through a tree") */
 export function openGround(level:Level,x:number,z:number){
   const d=level.hood?.city?.district
   if(!d) return inArea(level,x,z)
   if(behindFront(d,x,z) || treeAt(d,x,z)) return false
-  return inArea(level,x,z) || (inGreen(d,x,z) && !(level.blocks ?? []).some(b => x > b.x0 - 0.3 && x < b.x1 + 0.3 && z > b.z0 - 0.3 && z < b.z1 + 0.3))
+  if(inArea(level,x,z)) return true
+  if((level.blocks ?? []).some(b => x > b.x0 - 0.3 && x < b.x1 + 0.3 && z > b.z0 - 0.3 && z < b.z1 + 0.3)) return false
+  return inGreen(d,x,z) || openLand(d,x,z)
+}
+
+/** where he may be set down near (x, z): off the asphalt onto the kerb, then onto ground a body may stand on (a film,
+ *  a ride or a new day that hands him back never leaves him in the middle of the road: owner's reports, 19.12.2026) */
+export function standSpot(level: Level, x: number, z: number): {x: number; z: number} {
+  const d = level.hood?.city?.district
+  if (!d) return openGround(level, x, z) ? {x, z} : nearestOpen(level, x, z, 20) ?? {x, z}
+  const good = (px: number, pz: number) => openGround(level, px, pz) && !onRoad(d, px, pz, 0.3)
+  const q = kerbside(d, x, z, 14, 0.6) ?? {x, z}
+  if (good(q.x, q.z)) return q
+  // the pavement first; then any open ground off the asphalt, further out
+  const ok = (px: number, pz: number) => openGround(level, px, pz) && !onRoad(d, px, pz, 0.05)
+  for (const test of [good, ok]) for (let r = 0.5; r <= 30; r += r < 8 ? 0.5 : 1) { const n = Math.max(12, Math.round(r * 6))
+    for (let k = 0; k < n; k++) { const t = k / n * Math.PI * 2, px = q.x + Math.cos(t) * r, pz = q.z + Math.sin(t) * r; if (test(px, pz)) return {x: px, z: pz} } }
+  return nearestOpen(level, q.x, q.z, 20) ?? q
+}
+
+/** the marked return point of a door (owner, 20.12.2026: every door in use bound to its address, its pavement, its side of
+ *  the street and the place he is handed back to on leaving): a step and a half out of the door, set on the pavement */
+export function doorReturn(level: Level, room: {door: {x: number; z: number}; face: {x: number; z: number}}): {x: number; z: number} {
+  // out through the door first; where that step lands on the asphalt (a kiosk's counter right on the kerb), the nearest
+  // pavement to the door itself
+  let best: {x: number; z: number} | null = null, bd = Infinity
+  for (const t of [1.6, 1, 0.5, 0]) {
+    const q = standSpot(level, room.door.x + room.face.x * t, room.door.z + room.face.z * t), dd = Math.hypot(q.x - room.door.x, q.z - room.door.z)
+    if (dd < 2.5) return q
+    if (dd < bd) { bd = dd; best = q }
+  }
+  return best!
+}
+
+/** where a body handed back by a film, a mini-game or a cut is set down: where it is, if he may stand there; out of a
+ *  room's lot (the plan he was in), at that room's marked return point (reviewer, 20.12.2026: "leaving a room puts him at
+ *  its return point"); anywhere else, the nearest pavement */
+export function handBack(level: Level, x: number, z: number): {x: number; z: number} {
+  const c = level.hood?.city
+  if (openGround(level, x, z) && !(c && onRoad(c.district, x, z, 0))) return {x, z}
+  if (c && !openGround(level, x, z)) {
+    const lot = c.lots.find(l => x > l.x0 - 0.5 && x < l.x1 + 0.5 && z > l.z0 - 0.5 && z < l.z1 + 0.5 && !(l.x1 - l.x0 > 100 && l.z1 - l.z0 > 100))
+    if (lot) { let best: (typeof c.district.rooms)[number] | null = null, bd = Infinity
+      for (const r of c.district.rooms) { const dx = Math.max(lot.x0 - r.door.x, 0, r.door.x - lot.x1), dz = Math.max(lot.z0 - r.door.z, 0, r.door.z - lot.z1), dd = Math.hypot(dx, dz); if (dd < bd) { bd = dd; best = r } }
+      if (best && bd < 6) return doorReturn(level, best) }
+  }
+  return standSpot(level, x, z)
 }
 
 /** the way the street he stands on runs (yaw, +v along it), or null off every street */
@@ -241,6 +288,8 @@ export function nearestOpen(level: Level, x: number, z: number, reach = 30): {x:
 }
 
 /** move a body by (dx, dz) inside the walkable world: along a wall when the way is shut */
+/** the turns tried along a wall, nearest the step first, either way (a step turned past 70° is no longer the step) */
+const SLIDE = [0.3, -0.3, 0.6, -0.6, 0.9, -0.9, 1.2, -1.2]
 function moveIn(level: Level, b: {x: number; z: number; vx?: number; vz?: number}, dx: number, dz: number) {
   const nx = clamp(b.x + dx, level.bounds.x0, level.bounds.x1), nz = clamp(b.z + dz, level.bounds.z0, level.bounds.z1)
   if (openGround(level, nx, nz)) { b.x = nx; b.z = nz; return }
@@ -266,8 +315,17 @@ function moveIn(level: Level, b: {x: number; z: number; vx?: number; vz?: number
       return
     }
   }
-  if (openGround(level, nx, b.z)) { b.x = nx; if (b.vz !== undefined) b.vz = 0; return }
-  if (openGround(level, b.x, nz)) { b.z = nz; if (b.vx !== undefined) b.vx = 0; return }
+  // along the wall: a slanted facade or a corner cut on the slant (most of a real city's walls) takes the step turned a
+  // little, shortened by the angle, toward the side the step already leans first; an upright face takes the part of the
+  // step that runs along it. Either way he slides along the wall he walks into instead of stopping dead (route walk, 20.12.2026)
+  const lean = Math.abs(dx) < Math.abs(dz) ? -Math.sign(dx * dz) || 1 : Math.sign(dx * dz) || 1
+  for (const a0 of SLIDE) {
+    const a = a0 * lean, c = Math.cos(a), sn = Math.sin(a), rx = (dx * c - dz * sn) * c, rz = (dx * sn + dz * c) * c
+    const px = clamp(b.x + rx, level.bounds.x0, level.bounds.x1), pz = clamp(b.z + rz, level.bounds.z0, level.bounds.z1)
+    if (openGround(level, px, pz)) { b.x = px; b.z = pz; if (b.vx !== undefined && b.vz !== undefined) { const L = Math.hypot(rx, rz) || 1, v = (b.vx * rx + b.vz * rz) / L; b.vx = rx / L * v; b.vz = rz / L * v } return }
+  }
+  if (Math.abs(dx) > 1e-6 && openGround(level, nx, b.z)) { b.x = nx; if (b.vz !== undefined) b.vz = 0; return }
+  if (Math.abs(dz) > 1e-6 && openGround(level, b.x, nz)) { b.z = nz; if (b.vx !== undefined) b.vx = 0; return }
   if (b.vx !== undefined) b.vx = 0
   if (b.vz !== undefined) b.vz = 0
 }
@@ -374,13 +432,32 @@ export function stepSim(level: Level, s: Sim, input0: Input, dt = STEP): Sim {
       const now = carAt(c, s.t), ahead = carAt({...c, held: (c.held ?? 0) - 0.25}, s.t)
       const fx = ahead.x - now.x, fz = ahead.z - now.z, fl = Math.hypot(fx, fz) || 1, rx = s.x - now.x, rz = s.z - now.z
       const along = (rx * fx + rz * fz) / fl, side = Math.abs(rx * fz - rz * fx) / fl
-      if (along > -0.5 && along < c.len / 2 + 5 && side < c.wid / 2 + 0.9) c.held = (c.held ?? 0) + dt
+      const holding = along > -0.5 && along < c.len / 2 + 5 && side < c.wid / 2 + 0.9
+      if (holding) c.held = (c.held ?? 0) + dt
+      // its body is a solid box along its lane, the same at rest and on the move: walking into it from any side (its tail,
+      // a door) he is set back out across the nearest face, never knocked and never through it (review 20.12.2026). Only
+      // its front half knocks, and only while it drives on: a car standing for him knocks nobody, its corners included
+      const p = carAt(c, s.t)
+      if (typeof p.head === 'number') {
+        const hx = -Math.sin(p.head), hz = -Math.cos(p.head), qx = s.x - p.x, qz = s.z - p.z
+        const u = qx * hx + qz * hz, v = qx * hz - qz * hx, R = 0.35, eu = c.len / 2 + R - Math.abs(u), ev = c.wid / 2 + R - Math.abs(v)
+        if (eu > 0 && ev > 0) {
+          if (!holding && u > 0 && s.stagger <= 0) { knock(s, level, 'car', p); continue }
+          // out across the nearest face that leads onto open ground (the other face beside a wall)
+          const ku = Math.sign(u) || 1, kv = Math.sign(v) || 1
+          const outU = {x: s.x + hx * eu * ku, z: s.z + hz * eu * ku, nx: hx * ku, nz: hz * ku}, outV = {x: s.x + hz * ev * kv, z: s.z - hx * ev * kv, nx: hz * kv, nz: -hx * kv}
+          const [first, second] = eu < ev ? [outU, outV] : [outV, outU], o = openGround(level, first.x, first.z) || !openGround(level, second.x, second.z) ? first : second
+          s.x = o.x; s.z = o.z
+          const vn = s.vx * o.nx + s.vz * o.nz; if (vn < 0) { s.vx -= vn * o.nx; s.vz -= vn * o.nz }
+        }
+        continue
+      }
     }
     const p = carAt(c, s.t)
     const hx = level.place === 'road' ? 1.0 : 0.45, hz = level.place === 'road' ? 2.3 : 0.45
-    // a car on a real street (the district) turns with the road: its reach is the same every way
     const reachX = c.path ? c.len / 2 + hx : (c.axis === 'x' ? c.len : c.wid) / 2 + hx, reachZ = c.path ? c.len / 2 + hz : (c.axis === 'x' ? c.wid : c.len) / 2 + hz
-    if (s.stagger <= 0 && Math.abs(p.x - s.x) < reachX && Math.abs(p.z - s.z) < reachZ) {
+    const touch = Math.abs(p.x - s.x) < reachX && Math.abs(p.z - s.z) < reachZ
+    if (s.stagger <= 0 && touch) {
       if (level.place === 'road') {
         // you ran into the back of him: you drop behind at his pace. He ran into you: you are shunted ahead at his.
         const behind = s.z > p.z

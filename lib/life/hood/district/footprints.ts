@@ -1,6 +1,6 @@
 import {carriageway, approach} from './carriageway'
-import {BUS,beside,cumOf} from './bus'
-import type {District} from './build'
+import {BUS,beside,busAt,cumOf,shelterOf} from './bus'
+import {inPoly, type District} from './build'
 import type {Rect} from '@/lib/life/rush/level'
 type V={x:number;z:number}
 // A building edge can cut through a yard even if every vertex is outside it.
@@ -30,7 +30,7 @@ export function prepareFronts(d:District,lots:Rect[]) {
   if(d.bus){
     const bus=d.bus,cum=cumOf(bus.line)
     for(const stop of bus.stops){
-      const p=beside(bus.line,cum,stop.d,BUS.shelter)
+      const p=shelterOf(bus,cum,bus.stops.indexOf(stop))
       clear.push({x0:p.x-1.6,x1:p.x+1.6,z0:p.z-1.6,z1:p.z+1.6})
     }
   }
@@ -202,5 +202,103 @@ export function fitWalks<D extends District>(d: D): D {
   // a footprint whose middle lies on the carriageway (the two maps disagreeing by a street's width) is not built
   const fitted = {...d, streets}
   const buildings = (d.buildings ?? []).filter(b => { const n = b.p.length || 1, c = b.p.reduce((a, q) => ({x: a.x + q.x / n, z: a.z + q.z / n}), {x: 0, z: 0}); return !onRoad(fitted, c.x, c.z, -0.5) })
-  return {...fitted, buildings}
+  return {...fitted, buildings: kerbBuildings(fitted, buildings)}
+}
+
+/**
+ * No wall stands on a carriageway (owner's reports, 19.12.2026: "a wall in the middle of the city", the Panathinaikos
+ * opening "a wall people walk through"): where the map's footprint and the street's simplified line disagree, a corner
+ * of the building stands out on the asphalt. Each such corner is drawn back to the kerb; a footprint whose wall still
+ * crosses the carriageway after that (an edge across the road) is not built. Pure.
+ */
+export function kerbBuildings<B extends {p: V[]}>(d: District, list: readonly B[]): B[] {
+  const out: B[] = []
+  for (const b of list) {
+    let moved = false
+    const p = b.p.map(q => { let r = q
+      for (let k = 0; k < 3; k++) { const o = onRoad(d, r.x, r.z, 0.3); if (!o) break; moved = true; r = {x: r.x + o.ox * (o.over + 0.05), z: r.z + o.oz * (o.over + 0.05)} }
+      return r })
+    const crosses = p.some((a, i) => { const c = p[(i + 1) % p.length]!, L = Math.hypot(c.x - a.x, c.z - a.z), n = Math.ceil(L)
+      for (let k = 1; k < n; k++) if (onRoad(d, a.x + (c.x - a.x) * k / n, a.z + (c.z - a.z) * k / n, -0.2)) return true
+      return false })
+    if (!crosses) out.push(moved ? {...b, p} : b)
+  }
+  return out
+}
+
+/* ───────────── open ground: grass, gardens and unbuilt land are walked across (owner's reports, 19.12.2026: "allow
+   walking on grass, gardens and open ground that is not built") ───────────── */
+type Open = {bounds: {x0: number; x1: number; z0: number; z1: number}; lots: Map<number, Rect[]>; coast: Map<number, [V, V][]>; land: number; near: Map<number, {a: V; b: V; r: number}[]>; side: Map<number, number>}
+/** how far from a street's pavement open land is still the city (front gardens, a lawn between blocks, a yard): past it is
+ *  the void beyond the fetched district, where he is brought back to a street (QA playtest: "is brought back from the void") */
+const OPEN_REACH = 30
+const opens = new WeakMap<District, Open>()
+const OC = 100, ok2 = (i: number, j: number) => i * 100_003 + j
+function coastSide(o: Open, x: number, z: number): number {
+  // asked on every step off a street: a 2 m cell well clear of the shore keeps its answer (only the last metres by the
+  // water are measured each time)
+  const key = Math.floor(x / 2) * 1_000_003 + Math.floor(z / 2), memo = o.side.get(key); if (memo !== undefined) return memo
+  let bd = Infinity, sg = 0; const i0 = Math.floor(x / OC), j0 = Math.floor(z / OC)
+  for (let i = i0 - 1; i <= i0 + 1; i++) for (let j = j0 - 1; j <= j0 + 1; j++) for (const [a, b] of o.coast.get(ok2(i, j)) ?? []) {
+    const dx = b.x - a.x, dz = b.z - a.z, L2 = dx * dx + dz * dz || 1, t = Math.max(0, Math.min(1, ((x - a.x) * dx + (z - a.z) * dz) / L2)), dd = Math.hypot(a.x + dx * t - x, a.z + dz * t - z)
+    if (dd < bd) { bd = dd; sg = Math.sign(dx * (z - a.z) - dz * (x - a.x)) }
+  }
+  const out = bd < 100 ? sg : 0
+  if (bd > 4) o.side.set(key, out)
+  return out
+}
+/** the land a body may cross off the street: inside the district, outside every room's lot (a room is entered by its
+ *  door and walked on its own floors) and on the land side of the coast */
+export function prepareOpen(d: District, lots: readonly Rect[]) {
+  const o: Open = {bounds: d.bounds, lots: new Map(), coast: new Map(), land: 0, near: new Map(), side: new Map()}
+  for (const st of d.streets ?? []) for (let i = 0; i + 1 < st.p.length; i++) { const a = st.p[i]!, b = st.p[i + 1]!, r = st.road / 2 + st.walk + OPEN_REACH, sg = {a, b, r}
+    for (let x = cell(Math.min(a.x, b.x) - r); x <= cell(Math.max(a.x, b.x) + r); x++) for (let z = cell(Math.min(a.z, b.z) - r); z <= cell(Math.max(a.z, b.z) + r); z++) { const k = x * 65536 + z, c = o.near.get(k); if (c) c.push(sg); else o.near.set(k, [sg]) } }
+  for (const l of lots) for (let i = cell(l.x0 - 0.3); i <= cell(l.x1 + 0.3); i++) for (let j = cell(l.z0 - 0.3); j <= cell(l.z1 + 0.3); j++) { const k = i * 65536 + j, b = o.lots.get(k); if (b) b.push(l); else o.lots.set(k, [l]) }
+  for (const c of d.coast ?? []) for (let i = 0; i + 1 < c.length; i++) { const a = c[i]!, b = c[i + 1]!
+    for (let x = Math.floor(Math.min(a.x, b.x) / OC); x <= Math.floor(Math.max(a.x, b.x) / OC); x++) for (let z = Math.floor(Math.min(a.z, b.z) / OC); z <= Math.floor(Math.max(a.z, b.z) / OC); z++) { const r = o.coast.get(ok2(x, z)); if (r) r.push([a, b]); else o.coast.set(ok2(x, z), [[a, b]]) } }
+  // which side of the coast is land: the side most of the rooms' doors stand on
+  o.land = Math.sign((d.rooms ?? []).reduce((s, r) => s + coastSide(o, r.door.x, r.door.z), 0))
+  opens.set(d, o)
+}
+/** open, unbuilt land here (not a street: the sim asks those first) */
+export function openLand(d: District, x: number, z: number): boolean {
+  const o = opens.get(d); if (!o) return false
+  if (x < o.bounds.x0 || x > o.bounds.x1 || z < o.bounds.z0 || z > o.bounds.z1) return false
+  let city = false
+  for (const {a, b, r} of o.near.get(cell(x) * 65536 + cell(z)) ?? []) { const dx = b.x - a.x, dz = b.z - a.z, L2 = dx * dx + dz * dz || 1, t = Math.max(0, Math.min(1, ((x - a.x) * dx + (z - a.z) * dz) / L2)); if ((a.x + dx * t - x) ** 2 + (a.z + dz * t - z) ** 2 < r * r) { city = true; break } }
+  if (!city) return false
+  for (const l of o.lots.get(cell(x) * 65536 + cell(z)) ?? []) if (x > l.x0 - 0.3 && x < l.x1 + 0.3 && z > l.z0 - 0.3 && z < l.z1 + 0.3) return false
+  if (o.land) { const s = coastSide(o, x, z); if (s && s !== o.land) return false }
+  return true
+}
+
+/**
+ * Where each bus stop's shelter stands (GIS audit, 20.12.2026: shelters on the far side of the road from the real stop,
+ * on the asphalt, or where he cannot stand). The side is the real pole's (a stop a metre or more off the line); the
+ * shelter stands on the first ground of that side that is off the carriageway and out of every building, nearest the
+ * kerb, so the waiting side of the road is the one the map, the bus and the stop's own pole all show.
+ */
+export function placeShelters(d: District, stand?: (x: number, z: number) => boolean, only?: readonly number[]): void {
+  const bus = d.bus; if (!bus?.stops.length) return
+  // a copy for the road test: the road cells are cached per district, and the city cuts its streets after this
+  const probe = {...d} as District, cum = cumOf(bus.line), near = (x: number, z: number) => d.buildings.some(b => {
+    const q = b.p[0]; return !!q && Math.abs(q.x - x) < 60 && Math.abs(q.z - z) < 60 && inPoly(b.p, {x, z}) })
+  const shelters = bus.stops.map((st, i) => {
+    if (only && !only.includes(i) && bus.shelters?.[i]) return bus.shelters[i]!
+    const p = busAt(bus.line, cum, st.d), nx = Math.cos(p.ry), nz = -Math.sin(p.ry)
+    const lean = (st.at.x - p.x) * nx + (st.at.z - p.z) * nz, sides = Math.abs(lean) >= 1 ? [Math.sign(lean), -Math.sign(lean)] : [1, -1]
+    const inside = (x: number, z: number) => x > d.bounds.x0 + 1 && x < d.bounds.x1 - 1 && z > d.bounds.z0 + 1 && z < d.bounds.z1 - 1
+    for (const s of sides) for (const du of [0, 3, -3, 6, -6, 10, -10]) {
+      const u = st.d + du, q = busAt(bus.line, cum, u), mx = Math.cos(q.ry), mz = -Math.sin(q.ry)
+      // out to the far kerb of a wide road (a stop on a median: Prof Koifman/Shenkar) on the pole's own side
+      for (let off = 1.5; off <= 26; off += 0.5) { const x = q.x + mx * s * off, z = q.z + mz * s * off
+        if (onRoad(probe, x, z, 1.2)) continue
+        if (!inside(x, z) || near(x, z)) break
+        // once the city is built: only where he can stand (not a room's lot, the ground's bowl or a trunk)
+        if (stand && !stand(x, z)) continue
+        return {x, z, ry: q.ry} }
+    }
+    return beside(bus.line, cum, st.d, BUS.shelter)
+  })
+  d.bus = {...bus, shelters}
 }
