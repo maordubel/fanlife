@@ -228,7 +228,7 @@ const EN = {
   'story.m.sunday-table.offer': '“My knees won’t do the steps much longer. Your cousin has never been. Somebody has to bring us all. I think it’s you.”',
   'story.m.sunday-table.again': '“Three seats. Together. That’s all I want.”', 'story.m.sunday-table.done': '“Three of us in a row. Like it was with my father.”',
   'story.m.sunday-table.a.three-seats': 'Buy three seats together', 'story.m.sunday-table.a.dads-pace': 'Walk up at Dad’s pace', 'story.m.sunday-table.a.the-flask': 'Fill the old flask with {neighbour}',
-  'story.m.sunday-table.c': '{mate} rings: a seat on the away coach, the same day.',
+  'story.m.sunday-table.c': '{mate} rings: the crew have a place behind the goal tonight, and it’s yours.',
   'story.m.sunday-table.c.stay-with-them': 'Stay with the family', 'story.m.sunday-table.c.bring-the-crew': 'Bring the crew to the family’s row',
   'story.m.sunday-table.aftermath': 'Three ticket stubs, one row. The small one goes in the Box.',
   'story.s.sunday-table.dad': '“Slowly. The match waits for nobody, but the steps can wait for me.”', 'story.s.sunday-table.neighbour': '“Tea, not coffee. Your father pretends he likes coffee.”', 'story.s.sunday-table.after': '“You did what I did. Now somebody will do it for you.”',
