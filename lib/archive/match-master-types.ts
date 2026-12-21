@@ -90,6 +90,23 @@ export type MatchRecord = {
    * every reading the claim held — the losing provenance stays here, never deleted.
    */
   decided?: MatchDecision[]
+  /**
+   * present only where a rule settled part of the record (`content/manual/owner-witness.json`): rule
+   * `archive-owner-witness` for Hapoel Tel Aviv 1998–2013 (tier `witness`, confidence 3), rule 18 elsewhere (tier
+   * `owner`, an ordinary source). The stamp is the rule, never a person.
+   */
+  witness?: { rule: string; tier: 'witness' | 'owner'; fields: string[]; sourceId: SourceId; recordedOn: string; noteHe: string }[]
+  /** the other side's goals, only where a settled record names them (Hapoel's own are `scorers`) */
+  opponentScorers?: { nameHe: string | null; playerId: string | null; minute: number | null; clubSlug: string | null; sourceId: SourceId }[]
+  /** a penalty shoot-out after the match, kick by kick as recorded; `hapoel`/`opponent` are the shoot-out's own score */
+  shootout?: {
+    hapoel: number
+    opponent: number
+    kicks: { order: number; clubSlug: string; nameHe: string | null; playerId: string | null; outcome: 'scored' | 'saved' | 'missed' | 'woodwork'; keeperId: string | null; decisive?: boolean }[]
+    sourceId: SourceId
+  }
+  /** what happened around the match (a pitch invasion, crowd violence): archive facts, `sensitive` ones never played as content without their own approval */
+  matchday?: { kind: string; clubSlug: string | null; beforeFinalWhistle: boolean | null; noteHe: string; sensitive: boolean; sourceId: SourceId }[]
 }
 
 export type MatchDecision = {

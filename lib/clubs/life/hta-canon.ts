@@ -60,13 +60,15 @@ export type CanonCard = {
   callback: string
   /** what the owner has to decide; the exact source conflict */
   conflict?: string
+  /** a decision the owner settled: what it settled and the RULE it is filed under (content/manual/owner-witness.json), never a person */
+  resolved?: string
 }
 
 /** the club's Hebrew names as the match master writes them, and the English the screen prints */
 export const HTA_NAMES: Readonly<Record<string, string>> = {
   'הפועל-תל-אביב': 'Hapoel Tel Aviv', 'מכבי-תל-אביב': 'Maccabi Tel Aviv', 'בית"ר-י-ם': 'Beitar Jerusalem', 'בית"ר-ירושלים': 'Beitar Jerusalem',
   'הפועל-פ"ת': 'Hapoel Petah Tikva', 'הפועל-פתח-תקווה': 'Hapoel Petah Tikva', 'הפועל-גבעתיים': 'Hapoel Givatayim', 'הפועל-גליל-עליון': 'Hapoel Galil Elyon',
-  'זימברו-קישינב': 'Zimbru Chișinău', 'הפועל-בית-שאן': 'Hapoel Beit She’an', 'בני-יהודה': 'Bnei Yehuda', 'מכבי-רמת-עמידר': 'Maccabi Ramat Amidar',
+  'זימברו-קישינב': 'Zimbru Chișinău', 'מכבי-יבנה': 'Maccabi Yavne', 'הפועל-בית-שאן': 'Hapoel Beit She’an', 'בני-יהודה': 'Bnei Yehuda', 'מכבי-רמת-עמידר': 'Maccabi Ramat Amidar',
   'היכל-אוסישקין': 'Ussishkin Hall', 'יד-אליהו': 'Yad Eliyahu', 'בלומפילד': 'Bloomfield', 'אצטדיון-רמת-גן': 'Ramat Gan Stadium', 'קישינב': 'Chișinău', 'שכונת-התקווה': 'Hatikva quarter',
   // a scorer the master lists without a player id: his name as the row writes it
   'אלי כהן': 'Eli Cohen',
@@ -90,15 +92,15 @@ export const HTA_CANON: readonly CanonCard[] = [
     canon: 'chapterStageA A4', plays: {missions: ['six-short', 'f03-window'], talks: ['efi-a4']}, status: 'implemented',
     fixtures: [], routes: [], gates: [], question: 'Twenty for the shirt, fourteen in the tin: how?', callback: 'the shirt is worn in 1985, and in a photo years later'},
   {chapter: '5A', title: 'In your shirt', direction: 'Dress and meet Dad at Gate 7, with a separate late arrival; the shirt stays meaningful.',
-    canon: 'chapterStageA A5 (anchor 1985-hpt)', plays: {missions: ['f04-round'], talks: ['a5-close']}, status: 'implemented',
-    fixtures: [f('m_5e595b0aebde', '1985-09-14', 'football', 'National League, round 1', 'Hapoel Tel Aviv', 1, 1, 'Hapoel Petah Tikva', null, [{name: 'Eli Cohen', minute: 81}])],
+    canon: 'chapterStageA A5 (anchor 1985-yavne)', plays: {missions: ['f04-round'], talks: ['a5-close']}, status: 'implemented',
+    fixtures: [f('m_0c413943fe32', '1985-09-28', 'football', 'National League, round 3', 'Hapoel Tel Aviv', 3, 0, 'Maccabi Yavne', null, [{name: 'Moshe Sinai', minute: 6}, {name: 'Yaakov Ekhoiz', minute: 18}, {name: 'Moshe Sinai', minute: 40}])],
     routes: ['inside', 'late'], gates: ['7'], question: 'Can he dress alone and be at the gate before three?', callback: '“Here’s another one”: the stub goes in the drawer',
-    conflict: 'lib/life/anchor-server.ts dates A5 by “1985-hpt” (14.9.1985, 1–1 v Hapoel Petah Tikva); lib/life/content/chapterStageA.ts says “the point of 28.9.1985 is being there” (the archive’s 28.9.1985 is 3–0 v Maccabi Yavne). The card follows the anchor until the owner says which.'},
+    resolved: 'settled 21.12.2026 (rule 18, an ordinary owner source; 1985 is outside rule archive-owner-witness): A5 starts from 28.9.1985, 3–0 v Maccabi Yavne, as chapterStageA.ts says; anchor-server.ts dates it by “1985-yavne”, no longer by 14.9.1985.'},
   {chapter: '6A', title: 'An ordinary disappointment', direction: 'Loss of signal at the canon minute; seek Liron or stay in the rain-and-radio silence.',
     canon: 'chapterStageA A6 (anchor 1985-bj)', plays: {missions: [], talks: ['radio-a6', 'radio-a6-dead', 'liron-a6', 'a6-kobi-home']}, status: 'conversation',
-    fixtures: [f('m_f44834ccc3d6', '1985-12-21', 'football', 'National League, round 9', 'Beitar Jerusalem', 2, 3, 'Hapoel Tel Aviv', null, [{name: 'Moshe Sinai', minute: 27}, {name: 'Yehuda Amar', minute: 53}, {name: 'Eli Cohen', minute: 56}])],
+    fixtures: [f('m_f44834ccc3d6', '1985-12-21', 'football', 'National League, round 9', 'Beitar Jerusalem', 2, 3, 'Hapoel Tel Aviv', 'Ramat Gan Stadium', [{name: 'Moshe Sinai', minute: 27}, {name: 'Yehuda Amar', minute: 53}, {name: 'Eli Cohen', minute: 56}])],
     routes: ['radio', 'told'], gates: [], question: 'The radio dies mid-word. Fix it, run it to Liron, or sit in the rain?', callback: 'Dad at the door, wet, and the score he brings home',
-    conflict: 'the anchor note says the venue is not in the row and “Maor’s knowledge puts it at Ramat Gan”: the card prints no venue until the owner’s word is filed as a source.'},
+    resolved: 'settled 21.12.2026 (rule 18, an ordinary owner source, filed in content/manual/owner-witness.json): the venue is Ramat Gan Stadium; the master row now carries it at confidence 2.'},
   {chapter: '7A', title: 'The week before', direction: 'Read the neighbourhood’s anxiety; ask Dad or don’t; carry the promise.',
     canon: 'chapterStageA A7', plays: {missions: [], talks: ['a7-plan', 'kobi-a7', 'ofir-a7', 'amit-a7', 'rachel-a7']}, status: 'conversation',
     fixtures: [], routes: [], gates: [], question: 'Does he ask Dad about Saturday?', callback: 'the promise made here is what 24 May 1986 keeps or breaks'},
@@ -147,17 +149,19 @@ export const HTA_CANON: readonly CanonCard[] = [
     routes: ['inside', 'work'], gates: ['5'], question: 'People, resources, principles: does he write the list?', callback: 'the page is pinned in Rafi’s window, and corrected four days before the 2000 cup final'},
   {chapter: '10B', title: 'Sixteen years', direction: 'The ride choice and the final bring back Dad’s gesture; arriving at the penalties and listening elsewhere get distinct closure.',
     canon: 'chapter1999cup (anchor 1999-cup)', plays: {missions: ['hta-sixteen-years'], talks: []}, status: 'implemented',
-    fixtures: [f('m_1497e5549422', '1999-05-19', 'football', 'State Cup final', 'Beitar Jerusalem', 1, 1, 'Hapoel Tel Aviv', 'Ramat Gan Stadium')],
+    fixtures: [f('m_1497e5549422', '1999-05-19', 'football', 'State Cup final', 'Beitar Jerusalem', 1, 1, 'Hapoel Tel Aviv', 'Ramat Gan Stadium', [{name: 'Shalom Tikva', minute: 13}], 'after extra time; Hapoel won 3–1 on penalties')],
     routes: ['inside', 'late', 'outside', 'radio', 'told'], gates: ['7', '5'], question: 'Sixteen years since the last cup: who does he ride with?', callback: 'Four Days asks how he got here (canon.ts)',
-    conflict: 'the shoot-out: lib/life/content/chapter1999cup.ts plays “the penalties” and “the victory”; the archive row (m_1497e5549422, source ויקיפועל) records 1–1 and no shoot-out score. The card says 1–1 and no more until an IFA record of the shoot-out is filed.'},
+    resolved: 'settled 21.12.2026 (rule archive-owner-witness, confidence 3): our goal Shalom Tikva 13′, theirs Nir Sevilia 6′; Hapoel won the shoot-out 3–1, Shimon Gershon’s kick decisive (kick by kick in the master’s `shootout`). The penalties and the victory chapter1999cup.ts plays are true; the score reaches the screen only through the archive night.'},
   {chapter: '11B-a', title: 'Four days', direction: 'Why the existing result is enough; how and with whom you arrive matters more than the score.',
     canon: 'chapter2000double part I (anchor 2000-title)', plays: {missions: ['hta-four-days'], talks: []}, status: 'implemented',
     fixtures: [f('m_e550af63bd72', '2000-05-13', 'football', 'Premier League, round 33 (the title decided)', 'Bnei Yehuda', 1, 1, 'Hapoel Tel Aviv', 'Hatikva quarter', [], 'final table: Hapoel Tel Aviv 85')],
-    routes: ['inside', 'late', 'outside'], gates: ['7', '5'], question: 'A draw is enough. Who is he standing beside when it is?', callback: 'the Double, four days later (canon.ts)'},
+    routes: ['inside', 'late', 'outside'], gates: ['7', '5'], question: 'A draw is enough. Who is he standing beside when it is?', callback: 'the Double, four days later (canon.ts)',
+    resolved: 'settled 21.12.2026 (rule archive-owner-witness, confidence 3): played in the Hatikva quarter, Bnei Yehuda’s ground. The pitch invasion and the fighting after it are filed as a sensitive matchday record (master `matchday`); no scene plays them until the owner approves the GOLD EXTRA proposal.'},
   {chapter: '11B-b', title: 'The Double', direction: 'Two-of-seven opportunity logic and decades of relationship effects; who is beside you on the way out, without a stat dump.',
     canon: 'chapter2000double part II (anchor 2000-cup)', plays: {missions: ['hta-the-double'], talks: []}, status: 'implemented',
     fixtures: [f('m_84f165f681f3', '2000-05-17', 'football', 'State Cup final', 'Beitar Jerusalem', 2, 2, 'Hapoel Tel Aviv', 'Ramat Gan Stadium', [{name: 'Dean Računica', minute: 85}, {name: 'Salim Toama', minute: 115}], '4–2 on penalties; 40,000')],
-    routes: ['inside', 'late', 'outside'], gates: ['7', '5'], question: 'The Double. Who walks out beside him?', callback: 'his gates since 1999 are said back on the way out (canon.ts → gateHistory)'},
+    routes: ['inside', 'late', 'outside'], gates: ['7', '5'], question: 'The Double. Who walks out beside him?', callback: 'his gates since 1999 are said back on the way out (canon.ts → gateHistory)',
+    resolved: 'settled 21.12.2026 (rule archive-owner-witness, confidence 3): the final was played at Ramat Gan Stadium.'},
 ]
 
 /** the cards a chapter's mission plays */

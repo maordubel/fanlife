@@ -32,6 +32,7 @@ import sponsorDealsFile from '@/content/manual/sponsor-deals.json'
 import sponsorsFile from '@/content/manual/sponsors.json'
 import trophiesFile from '@/content/manual/trophies.json'
 import venuesFile from '@/content/manual/venues.json'
+import ownerWitnessFile from '@/content/manual/owner-witness.json'
 import type { ReplayAction } from './replay/vocab'
 
 /**
@@ -109,6 +110,16 @@ export const archive = {
   }>(clubsFile),
   competitions: plain<{ slug: string; nameHe: string; sport?: string }>(competitionsFile),
   venues: load<{ slug: string; nameHe: string; sport?: string }>(venuesFile),
+  /**
+   * Records a RULE settled (rule archive-owner-witness for Hapoel Tel Aviv 1998–2013, rule 18 elsewhere): each row's
+   * source is its rule's, never a person. The Match Master reads the same file; a game reads it here.
+   */
+  settled: (ownerWitnessFile as unknown as { rules: Record<string, { confidence: number; sourceTitle: string; sourceUrl: string }>; records: Array<{ matchId: string; playedOn: string; rule: string; venueSlug?: string }> }).records
+    .map((row) => {
+      const rule = (ownerWitnessFile as unknown as { rules: Record<string, { confidence: number; sourceTitle: string; sourceUrl: string }> }).rules[row.rule]
+      return { matchId: row.matchId, playedOn: row.playedOn, rule: row.rule, venueSlug: row.venueSlug ?? null, confidence: rule?.confidence ?? 0, sourceTitle: rule?.sourceTitle ?? '', sourceUrl: rule?.sourceUrl ?? null }
+    })
+    .filter((row) => row.confidence >= CONFIDENCE_FLOOR),
   /**
    * The curated people plus the all-time roster, merged by slug the same way the
    * importer merges them: a curated record wins, and the roster only ever contributes

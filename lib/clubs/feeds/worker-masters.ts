@@ -1,7 +1,7 @@
 import 'server-only'
 import {createHash} from 'node:crypto'
 import kitMaster from '@/content/generated/kit-master.json'
-import {allMatches} from '@/lib/archive/match-master'
+import {allMatches,sourceOf} from '@/lib/archive/match-master'
 import {playerById, printedName } from '@/lib/archive/player-master'
 import {playableLineups} from '@/lib/game/lineup'
 import {eligibleGoalRecords} from '@/lib/game/goal'
@@ -41,7 +41,9 @@ export function hapoelMatches(add:Add):Fact<Entity>[]{
    return !name||s.confidence<2?[]:[{name,playerId:s.playerId,minute:s.minute,stoppage:s.stoppage,penalty:s.penalty,ownGoal:s.ownGoal}]
   })
   const refs=l?[add(l.sourceTitle||'ויקיפועל',l.sourceUrl)]:[]
-  if(scorers.length)refs.push(scorerSource)
+  // scorers a rule settled (owner-witness.json) cite that rule's source, not the scorers file
+  const settled=m.witness?.find(w=>w.fields.includes('scorers')),settledSrc=settled?sourceOf(settled.sourceId):null
+  if(scorers.length)refs.push(settledSrc?add(settledSrc.title,settledSrc.url):scorerSource)
   else if(!l)refs.push(archive)
   return fact(`match-${m.matchId}`,{name:l?.titleHe||`${club(m.home)} ${m.score!.home}–${m.score!.away} ${club(m.away)}`,on:m.playedOn!.value,season:m.season,competition:club(m.competition),score:`${m.score!.home}–${m.score!.away}`,home:club(m.home),away:club(m.away),homeGoals:m.score!.home,awayGoals:m.score!.away,us:m.hapoelSide??null,...(starters.length===11?{lineup:starters,decoys}:{}),...(scorers.length?{scorers}:{})},refs)
  })
