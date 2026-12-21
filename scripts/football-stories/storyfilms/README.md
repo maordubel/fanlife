@@ -6,6 +6,8 @@ own colours, from an owner handoff pack or a brief. First two: **The Day Athens 
 Olympiacos, Greek Cup final 1986) and **90 Minutes From Immortality** (Celtic 2–1 Aberdeen, Scottish Cup final 2017).
 
 ## Pipeline (session workspace `/home/claude/bi`)
+0. **Directors' room first** (`../directors_room/`, rule `studio-directors-room`): brief → treatment picks the
+   structure and look (countdown is one of twelve), three hooks, a beat sheet; the script doctor gates the voice.
 1. **Pack → draft**: `python3 pack_import.py <pack> <slug> [--steps N]` reads the owner's `scenes.json` (both pack
    shapes) and writes `<slug>.py` (a SCENES draft with the countdown slots) and `<slug>_CHECK.md` (every number and
    name to verify against two publishers, plus warnings: "derby", imagined details, quotes, rights notes).
