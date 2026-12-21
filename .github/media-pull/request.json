@@ -1,66 +1,59 @@
 {
- "c_rogic": [
-  "Tom Rogic Celtic",
-  "Tom Rogic"
+ "a_stadium": [
+  "Nikos Goumas Stadium",
+  "AEK Stadium Nea Filadelfeia",
+  "Nea Filadelfeia stadium AEK"
  ],
- "c_brown": [
-  "Scott Brown Celtic captain",
-  "Scott Brown footballer born 1985"
+ "a_fans": [
+  "AEK Athens supporters",
+  "AEK Athens fans Original 21",
+  "AEK Athens F.C. supporters"
  ],
- "c_tier": [
-  "Kieran Tierney Celtic",
-  "Kieran Tierney"
+ "a_puskas": [
+  "Ferenc Pusk\u00e1s",
+  "Ferenc Puskas coach",
+  "Pusk\u00e1s Ferenc"
  ],
- "c_arm": [
-  "Stuart Armstrong Celtic"
+ "a_bajevic": [
+  "Du\u0161an Bajevi\u0107",
+  "Dusan Bajevic"
  ],
- "c_gordon": [
-  "Craig Gordon goalkeeper Celtic"
+ "a_mavros": [
+  "Thomas Mavros"
  ],
- "c_rodg": [
-  "Brendan Rodgers Celtic manager",
-  "Brendan Rodgers"
+ "a_domazos": [
+  "Mimis Domazos",
+  "Domazos"
  ],
- "c_fans": [
-  "Celtic Park supporters",
-  "Celtic fans flags",
-  "Celtic Park Glasgow"
+ "a_nikolaou": [
+  "Lakis Nikolaou"
  ],
- "c_lisbon": [
-  "Lisbon Lions",
-  "Lisbon Lions 1967 European Cup",
-  "Celtic 1967 European Cup"
+ "a_ardizoglou": [
+  "Christos Ardizoglou"
  ],
- "c_abd": [
-  "Aberdeen F.C. supporters",
-  "Pittodrie Stadium",
-  "Aberdeen FC"
+ "a_porto": [
+  "Est\u00e1dio das Antas",
+  "Estadio das Antas Porto"
  ],
- "c_cup": [
-  "Scottish Cup trophy",
-  "Scottish Cup"
+ "a_pedroto": [
+  "Jos\u00e9 Maria Pedroto",
+  "Pedroto FC Porto"
  ],
- "p_sar": [
-  "Saravakos",
-  "Dimitris Saravakos footballer"
+ "a_portofans": [
+  "FC Porto supporters",
+  "FC Porto 1978"
  ],
- "p_oaka": [
-  "Olympic Stadium Athens",
-  "Spyros Louis Olympic stadium Athens",
-  "OAKA"
+ "a_athens": [
+  "Athens 1970s street",
+  "Athens 1978",
+  "Nea Filadelfeia Athens"
  ],
- "p_fans": [
-  "Panathinaikos supporters Gate 13",
-  "Panathinaikos fans flares",
-  "Panathinaikos FC"
+ "a_ece": [
+  "European Champion Clubs' Cup trophy",
+  "European Cup trophy"
  ],
- "p_oly": [
-  "Olympiacos fans",
-  "Karaiskakis Stadium"
- ],
- "p_ath": [
-  "Athens 1986",
-  "Athens 1980s street",
-  "Piraeus port"
+ "a_opap": [
+  "OPAP Arena",
+  "Agia Sophia Stadium AEK"
  ]
 }
