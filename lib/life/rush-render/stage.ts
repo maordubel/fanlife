@@ -1318,24 +1318,9 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   // The governor. A phone that cannot hold the frame gets a softer picture before it gets a slower game: the drawing
   // scale steps down (and the wet road's mirror is redrawn less often), and steps back up when there is room again.
   // Measured on real frames (a moving average of the time between them), never guessed from the device's name.
-  // Static detail batches live directly under the district in world coordinates.
-  // Leave the bus, moving props, skyline and building shells in their own systems.
-  const cityDetails: {mesh: THREE.InstancedMesh; x: number; z: number; range: number}[] = []
-  if (districtDress) for (const mesh of districtDress.group.children) {
-    if (!(mesh instanceof THREE.InstancedMesh) || !mesh.boundingSphere || !mesh.visible) continue
-    if (mesh.name && !/^district-(parked|hubs|car-contact|bin|balcony|awning|shopfront|parapet|bicycles|rental-scooters|crates|road-dashes|zebra|tree|tree-leaves|orange|orange-leaves|bench|fallen-oranges)$/.test(mesh.name)) continue
-    const {center, radius} = mesh.boundingSphere
-    if (radius > 115 || !Number.isFinite(radius)) continue
-    cityDetails.push({mesh, x: center.x, z: center.z, range: radius + (lite ? 115 : 180)})
-  }
+  // The district's static batches leave the lens by kind inside its own dress (look/district.ts cityDetail, from the
+  // player, every `districtDress.update`): one cut, the same one the city bench measures.
   const outerStand = pilotCity ? districtDress?.group.getObjectByName('district-stadium-exterior') : undefined
-  const updateCityDetails = () => {
-    for (let i = 0; i < cityDetails.length; i++) {
-      const item = cityDetails[i]!, dx = cam.position.x - item.x, dz = cam.position.z - item.z
-      const range = item.range + (item.mesh.visible ? 24 : 0)
-      item.mesh.visible = dx * dx + dz * dz <= range * range
-    }
-  }
   const SCALES = lite ? [1, 0.85, 0.72, 0.6, 0.5] : [1, 0.88, 0.76, 0.66, 0.56]
   let slowCityFrames = 0, gov = 0, govMs = 16.7, govHold = 0, mirrorN = lite ? 2 : 1, viewW = 1, viewH = 1, frames = 0, lastCalls = 0, lastTris = 0
   duskDress?.mirrorEvery(mirrorN)
@@ -2361,7 +2346,6 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     grade.uniforms.uSpeed!.value = view.ending ? 0 : speedFx; grade.uniforms.uHeart!.value = reduced ? 0 : heart; grade.uniforms.uFlash!.value = flash * 0.5; grade.uniforms.uTime!.value = t; grade.uniforms.uClose!.value = Math.max(closeK, view.ending ? 1 : 0)
     // something arrived this frame (a look, a passer-by, a board): built off the camera before it is ever drawn
     if (warmOn && !warmBusy && addGen !== seenGen && --warmGap <= 0) { seenGen = addGen; warmGap = 3; warmNew() }
-    if (realCity) updateCityDetails()
     // the lens feels the hits (owner, 19.12.2026): trauma from a knock, the ground going up at a goal and a hard kick,
     // played as smooth noise (summed sines, never a random jitter), squared so small ones stay small; none with reduced motion
     if (sim.stagger > 0.45 && !shookAt) { trauma = Math.min(1, trauma + 0.55); shookAt = 1 } else if (sim.stagger <= 0) shookAt = 0
