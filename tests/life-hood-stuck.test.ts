@@ -39,7 +39,7 @@ describe('a way that starts with a word opens its game when the word is said at 
     let owed = 0
     for (const key of Object.keys(sl.plans)) {
       const said = saidAtAccept(sl, key); if (!said) continue
-      const [mid, ap] = key.split('/'), m = missionById(mid!)!, ix = m.approaches.find(x => x.id === ap)!.steps.findIndex(s => s.do === 'talk' && s.say === said), wa = wayAct(m, ap)
+      const [mid, ap] = key.split('/'), m = missionById(mid!)!, ix = m.approaches.find(x => x.id === ap)!.steps.findIndex(s => s.do === 'talk' && s.say === said), wa = wayAct(m, ap!)
       if (!wa || wa.at !== ix) continue
       owed++
       if (wordAct(m, ap, said) !== wa.act) unopened.push(key)
@@ -66,7 +66,7 @@ describe('a film never waits on a screen that refused it', () => {
     expect(start).toMatch(/if \(shellRef\.current\.screen === 'film'\) return\s+filmRef\.current = null/)
     expect(start).toMatch(/while \(filmWait\.current\.length && shellRef\.current\.screen === 'playing'\)/)
     // playFilm and playBridge turn the screen only through the guarded start
-    for (const [from, to] of [['const playFilm = useCallback', 'const endFilm = useCallback'], ['const playBridge = useCallback', 'const playBridgeRef']]) {
+    for (const [from, to] of [['const playFilm = useCallback', 'const endFilm = useCallback'], ['const playBridge = useCallback', 'const playBridgeRef']] as const) {
       const body = host.slice(host.indexOf(from), host.indexOf(to))
       expect(body.length, from).toBeGreaterThan(200); expect(body, from).not.toMatch(/go\(\{t: 'film'\}\)/); expect(body, from).toMatch(/startFilm\(\)/) }
     // the last shot is started by playFilm, which waits for the street the closing card gives back
