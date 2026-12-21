@@ -191,6 +191,11 @@ export const archive = {
     /** the row's own source — read by `anchor-server.ts` so a LIFE anchor never re-types it */
     sourceTitle?: string | null
     sourceUrl?: string | null
+    /** where it was played and who scored, when the record settles them */
+    venueHe?: string | null
+    scorersHe?: string[]
+    /** the rule that approved the facts named here (bookkeeping, never shown: rule archive-single-source) */
+    approval?: {rule: string; facts: string[]; confidence: number}
   }>(momentsFile),
   manufacturers: plain<{ slug: string; nameHe: string }>(manufacturersFile),
   kitSupply: load<{

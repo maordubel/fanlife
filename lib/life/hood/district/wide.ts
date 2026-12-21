@@ -55,15 +55,23 @@ function points(v: number[], from: number, q: number, dx: number): Flat {
 
 /** the file in the level's frame */
 export function decodeWide(raw: WideRaw): WideCity {
+  const g = decodeWideSteps(raw)
+  for (;;) { const r = g.next(); if (r.done) return r.value }
+}
+
+/** the same, as steps: it yields every `every` features, so a sliced runner (rush-render/slices.ts) can decode it in the
+ *  browser's idle time instead of in one long task (20 000+ footprints: ~100 ms on a desktop, several times that on a phone) */
+export function* decodeWideSteps(raw: WideRaw, every = 300): Generator<void, WideCity, void> {
   const q = raw.q, dx = -raw.door.x
+  let n = 0
+  const buildings: WideCity['buildings'] = [], roads: WideCity['roads'] = [], water: Flat[] = [], green: Flat[] = [], sand: Flat[] = []
+  for (const s of raw.b) { const v = vdec(s); buildings.push({h: v[0]!, p: points(v, 1, q, dx)}); if (++n % every === 0) yield }
+  for (let ci = 0; ci < raw.r.length; ci++) for (const s of raw.r[ci]!) { roads.push({cls: raw.roadClass[ci] ?? 'other', width: raw.roadWidth[ci] ?? 3, p: points(vdec(s), 0, q, dx)}); if (++n % every === 0) yield }
+  for (const [src, out] of [[raw.w, water], [raw.g, green], [raw.s, sand]] as const) for (const s of src) { out.push(points(vdec(s), 0, q, dx)); if (++n % every === 0) yield }
   return {
     club: raw.club, source: raw.source, licence: raw.licence, fetched: raw.fetched,
     bounds: {x0: raw.bounds.x0 + dx, x1: raw.bounds.x1 + dx, z0: raw.bounds.z0, z1: raw.bounds.z1},
-    buildings: raw.b.map(s => { const v = vdec(s); return {h: v[0]!, p: points(v, 1, q, dx)} }),
-    roads: raw.r.flatMap((list, ci) => list.map(s => ({cls: raw.roadClass[ci] ?? 'other', width: raw.roadWidth[ci] ?? 3, p: points(vdec(s), 0, q, dx)}))),
-    water: raw.w.map(s => points(vdec(s), 0, q, dx)),
-    green: raw.g.map(s => points(vdec(s), 0, q, dx)),
-    sand: raw.s.map(s => points(vdec(s), 0, q, dx)),
+    buildings, roads, water, green, sand,
   }
 }
 
@@ -71,12 +79,13 @@ export function decodeWide(raw: WideRaw): WideCity {
 export const WIDE_CLUBS: readonly string[] = ['hapoel-tel-aviv', 'panathinaikos']
 
 const cache = new Map<string, Promise<WideCity | null>>()
-/** the club's full city, fetched once per page (the map and the street share it); null if it has none or the fetch fails */
-export function loadWide(club: string): Promise<WideCity | null> {
+/** the club's full city, fetched once per page (the map and the street share it); null if it has none or the fetch fails.
+ *  `run` decodes it in slices (the street passes its idle-time runner); without it the decode is done at once (the map). */
+export function loadWide(club: string, run?: (steps: Iterator<void, WideCity>) => Promise<WideCity>): Promise<WideCity | null> {
   if (!WIDE_CLUBS.includes(club)) return Promise.resolve(null)
   let p = cache.get(club)
   if (!p) {
-    p = fetch(`/life/city/${club}.wide.json`).then(r => r.ok ? r.json() as Promise<WideRaw> : null).then(raw => raw ? decodeWide(raw) : null).catch(() => null)
+    p = fetch(`/life/city/${club}.wide.json`).then(r => r.ok ? r.json() as Promise<WideRaw> : null).then(raw => raw ? (run ? run(decodeWideSteps(raw)) : decodeWide(raw)) : null).catch(() => null)
     p.then(v => { if (!v) cache.delete(club) }).catch(() => undefined)
     cache.set(club, p)
   }
