@@ -138,12 +138,12 @@ describe('the next step is always said', () => {
 })
 
 describe('Hebrew and Greek say the new lines too', () => {
-  it('every new key is translated, and carries the names its English carries (Greek may say “next door” without the name)', () => {
+  it('every new key is translated, and carries the names its English carries', () => {
     const dict = (l: string): Record<string, string> => JSON.parse(readFileSync(`lib/life/hood/i18n/${l}.json`, 'utf8'))
     const keys = Object.keys(W).filter(k => k.startsWith('story.pay.') || /^story\.m\.[a-z-]+-(money|people|thing|monday)\.(offer|aftermath)$/.test(k))
     for (const l of ['he', 'el']) { const d = dict(l); expect(keys.filter(k => !d[k])).toEqual([])
       const names = (t: string) => [...new Set(t.match(/\{\w+\}/g) ?? [])].sort().join()
-      expect(keys.filter(k => names(d[k]!) !== names(W[k]!) && !(l === 'el' && k.startsWith('story.pay.local-zri.')))).toEqual([]) }
+      expect(keys.filter(k => names(d[k]!) !== names(W[k]!))).toEqual([]) }
   })
 })
 
