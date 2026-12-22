@@ -474,22 +474,6 @@
   "to": 2002,
   "share": 1
  },
- "moped": {
-  "path": "street/moped",
-  "size": [
-   0.928,
-   1.66,
-   1.117
-  ],
-  "tris": [
-   12883,
-   11890,
-   11890
-  ],
-  "paints": [
-   "#ffffff"
-  ]
- },
  "news-pile-el": {
   "path": "small/news-pile-el",
   "size": [

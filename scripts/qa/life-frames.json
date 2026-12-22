@@ -1,9 +1,61 @@
 {
-  "frames": [
-    {"name": "home-living", "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=12:30", "screen": 3, "js": "(() => { const R = H.level.hood.home.rooms.living; return {x: R.x1 - 1.2, z: (R.z0+R.z1)/2 + 1.2, heading: -Math.PI/2} })()", "wait": 12000, "ui": false},
-    {"name": "home-living-desk", "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=12:30", "w": 1366, "h": 768, "js": "(() => { const R = H.level.hood.home.rooms.living; return {x: R.x1 - 1.2, z: (R.z0+R.z1)/2 + 1.2, heading: -Math.PI/2} })()", "wait": 12000, "ui": false},
-    {"name": "home-kitchen", "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=12:30", "screen": 3, "js": "(() => { const R = H.level.hood.home.rooms.kitchen; return {x: R.x1 - 1.1, z: R.z0 + 1.2, heading: -Math.PI/2} })()", "wait": 12000, "ui": false},
-    {"name": "home-room", "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=12:30", "screen": 3, "js": "(() => { const R = H.level.hood.home.rooms.room; return {x: R.x1 - 1.6, z: R.z1 - .7, heading: -Math.PI/2} })()", "wait": 12000, "ui": false},
-    {"name": "home-room-desk", "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=12:30", "w": 1366, "h": 768, "js": "(() => { const R = H.level.hood.home.rooms.room; return {x: R.x1 - 1.6, z: R.z1 - .7, heading: -Math.PI/2} })()", "wait": 12000, "ui": false}
-  ]
+ "frames": [
+  {
+   "name": "phone-cars",
+   "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=16:30",
+   "w": 390,
+   "h": 844,
+   "screen": 3,
+   "js": "({x: 182, z: -442.6, heading: -Math.PI/2 - 0.12})",
+   "wait": 15000,
+   "ui": false
+  },
+  {
+   "name": "desk-cars",
+   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=16:30",
+   "w": 1366,
+   "h": 768,
+   "js": "({x: 182, z: -442.6, heading: -Math.PI/2 - 0.12})",
+   "wait": 15000,
+   "ui": false
+  },
+  {
+   "name": "phone-market",
+   "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=16:30",
+   "w": 390,
+   "h": 844,
+   "screen": 3,
+   "js": "({x: 211, z: -409.5, heading: 0.45})",
+   "wait": 15000,
+   "ui": false
+  },
+  {
+   "name": "desk-market",
+   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=16:30",
+   "w": 1366,
+   "h": 768,
+   "js": "({x: 211, z: -409.5, heading: 0.45})",
+   "wait": 15000,
+   "ui": false
+  },
+  {
+   "name": "phone-cafe",
+   "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=16:30",
+   "w": 390,
+   "h": 844,
+   "screen": 3,
+   "js": "(r => ({x: r.door.x + r.face.x * 6.5, z: r.door.z + r.face.z * 6.5, heading: Math.atan2(-r.face.x, -r.face.z)}))(H.level.hood.city.district.rooms.find(r => r.id === 'cafe'))",
+   "wait": 15000,
+   "ui": false
+  },
+  {
+   "name": "desk-athens-rings",
+   "query": "club=panathinaikos&city=1&quality=high&clock=16:30",
+   "w": 1366,
+   "h": 768,
+   "js": "({x: -7.5, z: -517.5, heading: 0.35})",
+   "wait": 15000,
+   "ui": false
+  }
+ ]
 }
