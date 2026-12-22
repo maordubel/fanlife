@@ -59,7 +59,7 @@ def kit_mat():
     b, bn = s.tex(f'{TI}/wall-b-col.png', s.mul(w, 1 / 4)).outputs[0], s.tex(f'{TI}/wall-b-nr.png', s.mul(w, 1 / 4), True).outputs[0]
     macro = s.sep(s.tex(f'{TI}/wall-b-nr.png', s.mul(w, 1 / 23, (.37, .61, 0)), True).outputs[0])[2]
     h = s.op('ADD', s.op('MULTIPLY', s.sep(bn)[2], .45), s.op('MULTIPLY', macro, .9))    # how readily the plaster goes here
-    th = s.op('SUBTRACT', 1.13, s.op('MULTIPLY', wear, .46)); low = s.op('MULTIPLY', s.smooth(1.1, 0.0, s.up()), .12); th = s.op('SUBTRACT', th, low)
+    th = s.op('SUBTRACT', 1.17, s.op('MULTIPLY', wear, .46)); low = s.op('MULTIPLY', s.smooth(1.1, 0.0, s.up()), .12); th = s.op('SUBTRACT', th, low)
     m = s.smooth(s.op('SUBTRACT', th, .012), s.op('ADD', th, .012), h); edge = s.smooth(s.op('SUBTRACT', th, .05), th, h)
     ca = s.mix(1.0, s.mix(1.0, a, wall, 'MULTIPLY'), (1.42, 1.42, 1.42, 1), 'MULTIPLY'); ca = s.mix(s.op('MULTIPLY', edge, .28), ca, (.30, .25, .19, 1)); cb = s.mix(1.0, b, s.mix(.45, (1, 1, 1, 1), wall), 'MULTIPLY')
     st = s.smooth(.52, .78, s.sep(s.tex(f'{TI}/wall-b-nr.png', s.stretch(w), True).outputs[0])[2]); ca = s.mix(s.op('MULTIPLY', st, .20), ca, (.24, .21, .17, 1)); cw = s.mix(m, ca, cb); foot = s.op('MULTIPLY', s.smooth(.9, .0, s.up()), .42); cw = s.mix(foot, cw, (.17, .145, .12, 1)); nw = s.relief(an, .8); nb = s.relief(bn, 1.25); nm = s.N.new('ShaderNodeMix'); nm.data_type = 'VECTOR'; s.L(m, nm.inputs[0]); s.L(nw, nm.inputs[4]); s.L(nb, nm.inputs[5]); rw = s.mix(m, s.sep(an)[2], (.92, .92, .92, 1))

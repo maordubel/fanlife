@@ -158,7 +158,9 @@ describe('wiring (source guards)', () => {
     expect(stage).toMatch(/compileSafe\(probe, cam, scene\)\.finally\(\(\) => \{ want = [^;]+; lay\(\); frame\(wait\) \}\)/)
     // taken means the real material draws with a copy's program, never just "has some program" (it keeps its old one until drawn)
     expect(stage).toMatch(/want = new Set\(copies\.map\(prog\)\.filter\(Boolean\)\); lay\(\)/)
-    expect(stage).toMatch(/grounds\[name\]\.every\(m => want\.has\(prog\(m\)\)\)/)
+    // "own": the surface's materials without those that wear the city kit's ground already (look/cityKit.ts cityGround)
+    expect(stage).toMatch(/const own = grounds\[name\]\.filter\(m => !m\.userData\.cityGround\)/)
+    expect(stage).toMatch(/own\.every\(m => want\.has\(prog\(m\)\)\)/)
     // the warm compiles against the composer's target, so its programs are the ones the frame uses
     expect(stage).toMatch(/renderer\.setRenderTarget\(composer\.readBuffer\); mats = renderer\.compile/)
     expect(stage).toMatch(/freshTex/)

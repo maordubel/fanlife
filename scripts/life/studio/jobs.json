@@ -1,13 +1,1 @@
-{
- "jobs": [
-  {
-   "name": "citykit",
-   "sparse": [
-    "scripts/life/blender/city",
-    "lib/og/fonts",
-    "lib/life/rush-render/look"
-   ],
-   "run": "python3 scripts/life/studio/fetch.py polyhaven:beige_wall_001@2k polyhaven:peeling_painted_wall@2k polyhaven:white_rough_plaster@2k polyhaven:cracked_concrete_wall@2k polyhaven:rough_plaster_broken@2k polyhaven:concrete_wall_008@2k polyhaven:granular_concrete@2k polyhaven:cracked_concrete@2k polyhaven:asphalt_02@2k polyhaven:asphalt_04@2k polyhaven:marble_01@1k polyhaven:terrazzo_tiles@1k polyhaven:wood_table_worn@2k polyhaven:rusty_metal@1k polyhaven:tree_bark_03@1k\nD=scripts/life/blender/city; pip install -q numpy pillow || true\npython3 $D/signs.py $PWD /tmp/signs; python3 $D/tiles.py $SRC $OUT/tiles 2048\nblender -b --factory-startup -P $D/atlas.py -- $SRC /tmp/signs $OUT/at 2048 32 | grep -v Fra:\nrm -rf $OUT/at/raw; blender -b --factory-startup -P $D/bake.py -- $OUT/at $OUT/tiles /tmp/kit 96 1024 | grep -v Fra:\npython3 $D/pack.py $OUT/at $OUT/tiles /tmp/kit $OUT/kit\nnpx -y tsx $D/street.ts /tmp/street.json\nblender -b --factory-startup -P $D/street.py -- /tmp/street.json $OUT/at $OUT/tiles $OUT yard,row 1264 128 | grep -v Fra:"
-  }
- ]
-}
+{"jobs": []}

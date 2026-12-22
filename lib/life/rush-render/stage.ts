@@ -34,7 +34,7 @@ import {dressRoom} from './look/room'
 import {dressSchool, type SchoolCut} from './look/school'
 import {dressCourt} from './look/court'
 import {dressPlaces, type Places} from './look/places'
-import {carCabin, carPaints, carShell, cityGlowTexture, dressDistrict, type DistrictDress} from './look/district'
+import {carCabin, carPaints, carShell, cityGlowTexture, dressDistrict, HOME_SET, type DistrictDress} from './look/district'
 import {intoBox, kitMaterial, loadKit, lod, SHADOW_LAYER, trafficCar} from './look/kit'
 import {placesLook} from '@/lib/life/hood/places/worker'
 import {gpuHurt, phoneCityLadder, sharpGovernor} from './look/sharp'
@@ -235,6 +235,9 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   const pilotCity = realCity && (cityClub==='hapoel-tel-aviv' || cityClub==='panathinaikos')
   /** what is still on its way when the street is built: the boot card waits for it a little (settle, arrivals.ts). Only
    *  his own look is waited for: the others go on at the first moment nobody sees (human/swap.ts) */
+  /** he is out by his own front: the lens keeps outside the wall of the house over the flat (look/district.ts homeHouse) */
+  const offHome = (p: THREE.Vector3, sim: {x: number}) => { const h = pilotCity ? level.hood?.home : null; if (!h || sim.x <= h.wallX) return
+    const past = Math.max(0, h.rooms.room.z0 - 0.6 - p.z, p.z - h.rooms.kitchen.z1 - 0.6); if (sim.x < h.wallX + 12) p.x = Math.max(p.x, h.wallX + HOME_SET + 0.4 - past) }
   const arrivals = createArrivals()
   const lite = quality === 'lite'
   const renderer = new THREE.WebGLRenderer({canvas, antialias: !lite && !realCity, powerPreference: 'high-performance'})
@@ -1684,7 +1687,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
         // a car with no place yet is not drawn at all
         if (famCar) { if (famPaint !== famCar.colour) { famPaint = famCar.colour; carColour[famIx]!.set(famCar.colour); carOwner.fill(-1) } placeCar(famIx, famCar.x, famCar.z, Math.PI / 2 + (famCar.heading - Math.PI) * -1, false, t) }
       }
-      cars.body.count = carN; cars.cab.count = carKit ? 0 : carN; cars.wheel.count = carKit ? 0 : carN * 4; cars.head.count = carN * 2; cars.tail.count = carN; cars.bar.count = barN
+      cars.body.count = carN; cars.cab.count = carKit ? 0 : carN; cars.wheel.count = carKit ? 0 : carN * 4; cars.head.count = carN * 2; cars.tail.count = carKit && !night ? 0 : carN; /* the Blender car has its own lamps: by day the drawn strip floated behind it */ cars.bar.count = barN
       for (const m of Object.values(cars)) m.instanceMatrix.needsUpdate = true
       if (carDirty && cars.body.instanceColor) cars.body.instanceColor.needsUpdate = true
       if (barN && cars.bar.instanceColor) cars.bar.instanceColor.needsUpdate = true
@@ -2265,6 +2268,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
             rayCaster.far = Infinity } }
         pull += (pullWant - pull) * (pilotCity ? 1 - Math.exp(-dt * (pullWant < pull ? 20 : 2.8)) : Math.min(1, dt * (pullWant < pull ? 16 : 2.2)))
         if (pull < 0.995) { cam.position.lerpVectors(chest, cam.position, pull); cam.position.y += (1 - pull) * (under ? 0.2 : pilotCity ? .5 : 1.1) }
+        // beside his own front the lens stays outside the wall: he stands a step from it, too near for the line above to meet it
+        offHome(cam.position, sim)
       }
       const ahead = followCity ? rig.ahead * Math.min(1, pull) : rig.ahead
       const rigLook = new THREE.Vector3(sim.x + fx * ahead - fz * side * 0.4, floorY + rig.lookY + lookPitch * 3.2, sim.z + fz * ahead + fx * side * 0.4)
@@ -2376,7 +2381,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       }
       if (talkK > 0.002) {
         const e = talkK * talkK * (3 - 2 * talkK)
-        cam.position.lerpVectors(camPos, talkPos, e); cam.lookAt(tmp.copy(camLook).lerp(talkLook, e)); cam.fov += (talkFov - cam.fov) * e
+        cam.position.lerpVectors(camPos, talkPos, e); offHome(cam.position, sim); cam.lookAt(tmp.copy(camLook).lerp(talkLook, e)); cam.fov += (talkFov - cam.fov) * e
       }
       const darkNow = day ? day.dark : night
       talkLight.intensity = talkK * (darkNow ? (troupe ? 11 : 7) : 2)

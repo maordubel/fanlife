@@ -54,7 +54,7 @@ void kPlaster(vec2 p, vec2 dx, vec2 dy, vec3 wall, float wear, float up, out vec
   vec2 q = p * .25; vec2 qx = dx * .25, qy = dy * .25;
   vec3 a = textureGrad(kWallA, q, qx, qy).rgb, an = textureGrad(kWallAn, q, qx, qy).rgb, b = textureGrad(kWallB, q, qx, qy).rgb, bn = textureGrad(kWallBn, q, qx, qy).rgb;
   float macro = textureGrad(kWallBn, p / 23. + vec2(.37, .61), dx / 23., dy / 23.).b, run = textureGrad(kWallBn, p * vec2(1. / 3.1, 1. / 47.), dx * vec2(1. / 3.1, 1. / 47.), dy * vec2(1. / 3.1, 1. / 47.)).b;
-  float h = bn.b * .45 + macro * .9, th = 1.13 - wear * .46 - .12 * (1. - smoothstep(0., 1.1, up)), w = max(.012, fwidth(h) * .6), m = smoothstep(th - w, th + w, h);
+  float h = bn.b * .45 + macro * .9, th = 1.17 - wear * .46 - .12 * (1. - smoothstep(0., 1.1, up)), w = max(.012, fwidth(h) * .6), m = smoothstep(th - w, th + w, h);
   vec3 ca = a * wall * 1.42; ca = mix(ca, vec3(.30, .25, .19), smoothstep(th - .05, th, h) * .28); ca = mix(ca, vec3(.24, .21, .17), smoothstep(.52, .78, run) * .2);
   vec3 cb = b * mix(vec3(1.), wall, .45);
   col = mix(mix(ca, cb, m), vec3(.17, .145, .12), (1. - smoothstep(0., .9, up)) * .42);
@@ -134,6 +134,8 @@ function leafShader(m: THREE.MeshStandardMaterial) {
     // a leaf is lit as the crown it belongs to, whichever side of its card is seen, and lets a little of the sun through
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float kAoV;').replace('#include <normal_fragment_begin>', 'vec3 normal = normalize(normalize(vNormal) * .72 + (viewMatrix * vec4(0., 1., 0., 0.)).xyz * .5); vec3 nonPerturbedNormal = normal; float faceDirection = 1.;')
       .replace('#include <alphatest_fragment>', '{ vec3 ng = normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition))); diffuseColor.a *= smoothstep(.06, .34, abs(dot(ng, normalize(vViewPosition)))); }\ndiffuseColor.a *= 1. + min(.7, max(0., .5 * log2(max(dot(dFdx(vMapUv * 1024.), dFdx(vMapUv * 1024.)), dot(dFdy(vMapUv * 1024.), dFdy(vMapUv * 1024.)))))) * .35;\n#include <alphatest_fragment>\ndiffuseColor.rgb *= mix(vec3(.4, .46, .34), vec3(.8, .84, .74), kAoV);')
+      // no shine on a leaf: at the rim of a crown the sheen of a smooth ball turned whole branches white
+      .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularColor = vec3(0.); material.specularF90 = 0.;')
       .replace('#include <aomap_fragment>', SHADE('mix(.5, 1., kAoV)'))
   }
 }

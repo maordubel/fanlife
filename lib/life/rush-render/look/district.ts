@@ -186,7 +186,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   x.roadMat.polygonOffset = true; x.roadMat.polygonOffsetFactor = GROUND_OFFSET.road[0]; x.roadMat.polygonOffsetUnits = GROUND_OFFSET.road[1]
   x.roadMat.map = tex('asphalt', 7, 8); x.roadMat.color.set('#ffffff'); x.roadMat.needsUpdate = true
   x.paveMat.map = tex(x.town === 'ath' ? 'sidewalk-ath' : x.town === 'tlv' ? 'worker:panoBloomWalk3--tile' : 'sidewalk-tlv', x.town === 'ath' ? 2.4 : x.town === 'tlv' ? 2.6 : 1.6, 8); x.paveMat.color.set('#ffffff'); x.paveMat.needsUpdate = true
-  if (G.userData.pilotSurfaces) { cityGround(x.roadMat, 'road', {lite: x.lite, unit: 8, keep, tint: '#fffaf2'}); cityGround(x.paveMat, 'pave', {lite: x.lite, unit: 8, keep, tint: x.town === 'ath' ? '#fff8ec' : '#ffffff'}) }
+  if (G.userData.pilotSurfaces) { cityGround(x.roadMat, 'road', {lite: x.lite, unit: 8, keep, tint: '#e9edf4'}); cityGround(x.paveMat, 'pave', {lite: x.lite, unit: 8, keep, tint: x.town === 'ath' ? '#fff8ec' : '#ffffff'}) }
   x.facadeTex = G.userData.pilotSurfaces && x.year!=null && x.year<2000
     ? tex('weathered', 2, 4)
     : tex(x.town === 'ath' ? 'plaster-b' : 'plaster-a', 3.5, 4)
@@ -712,7 +712,7 @@ function offsetLine(p: V[], off: number): V[] {
 }
 /** points every `step` metres along a polyline, `off` to the left of travel, with the way it heads */
 /** the house over his flat: three storeys, its front a hand's breadth outside the flat's own wall, so the door is set in */
-const HOME_SET = 0.22
+export const HOME_SET = 0.22
 function homeHouse(h: NonNullable<DistrictCtx['home']>): DBuilding {
   const f = h.wallX + HOME_SET, a = h.doorZ - 1.7, e = h.doorZ + 1.7
   return {id: 77001, kind: 'flat', levels: 3, h: 9.6, hm: 'survey', p: [{x: f, z: h.z0}, {x: f, z: a}, {x: f, z: e}, {x: f, z: h.z1}, {x: h.x0 - 0.5, z: h.z1}, {x: h.x0 - 0.5, z: h.z0}]}

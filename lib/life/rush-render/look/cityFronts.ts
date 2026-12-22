@@ -153,7 +153,7 @@ export function frontPieces(w: FrontWall, given: {town: FrontTown; year: number;
   }
   if (!w.own && (manner === 'jaffa' || manner === 'washday' ? has(50, 0.4) : has(50, 0.16))) put('d_boug', dice(w.id, 51) < 0.5 ? 0.12 : n - 0.12, 0, {free: true, out: 0.02})
   for (let b = 0; b < n; b++) { put(look.roof, b + 0.5, fl * STOREY); if (!'EPp'.includes(plan[b]!)) put('d_cable', b + 0.5, 2.92) }
-  for (let f = 0; f < fl; f++) put('d_pipe', n, f * STOREY, {dx: -0.16})
+  if (!w.own) for (let f = 0; f < fl; f++) put('d_pipe', n, f * STOREY, {dx: -0.16})
   return out
 }
 
