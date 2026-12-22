@@ -1,4 +1,4 @@
-import {readFileSync} from 'node:fs'
+import {readdirSync, readFileSync} from 'node:fs'
 import {describe, expect, it, vi} from 'vitest'
 import {promptAt} from '@/lib/life/hood/hud'
 import {inkFor} from '@/lib/life/hood/shell'
@@ -57,4 +57,22 @@ describe('one family of screens', () => {
     expect(s).toMatch(/max-width: 899px\)[\s\S]*?\.stub \{ display: none; \}/)
   })
   it('the film’s bars never close on a street talk', () => { expect(readFileSync(DIR + 'HoodHost.tsx', 'utf8')).toMatch(/className=\{css\.lgBars\} data-on=\{screen === 'cutscene'\}/) })
+})
+
+describe('nothing in the interface flickers', () => {
+  it('no grain or noise moves in any LIFE stylesheet', () => {
+    const files = ['components/clubs/life', 'components/life'].flatMap(d => (readdirSync(d, {recursive: true}) as string[]).filter(f => f.endsWith('.css')).map(f => `${d}/${f}`))
+    expect(files.length).toBeGreaterThan(20)
+    const bad: string[] = []
+    for (const f of files) {
+      const s = readFileSync(f, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
+      // a texture by its name, by its picture (feTurbulence, a dither of dots or lines) or by a pattern that is slid about
+      for (const m of s.matchAll(/@keyframes\s+(\w+)\s*\{((?:[^{}]*\{[^{}]*\})*)\s*\}/g)) if (/grain|noise|dither|static/i.test(m[1]!)) bad.push(`${f} @keyframes ${m[1]}`)
+      for (const m of s.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+        const moves = /animation(?:-name)?:\s*(?!none)/.test(m[2]!)
+        if (moves && (/feTurbulence|repeating-radial-gradient/.test(m[2]!) || /grain|noise/i.test(m[1]!) || /animation[^;]*(?:grain|noise)/i.test(m[2]!))) bad.push(`${f} ${m[1]!.trim()}`)
+      }
+    }
+    expect(bad).toEqual([])
+  })
 })
