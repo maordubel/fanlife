@@ -1,0 +1,81 @@
+# LIFE · studio: Blender on GitHub's machines, many jobs at once and free, so modelling, baking and rendering never wait for
+# one small computer. Runs when a branch changes scripts/life/studio/jobs.json, and by hand. Manual: docs/life/STUDIO.md.
+# Everything a job writes to $OUT lands on the branch `life-studio/<branch>` in a folder with the job's name. Never writes to main.
+name: LIFE studio
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main, 'precheck/**', 'life-studio/**', 'life-frames/**', 'life-playtest/**', 'life-city-bench/**']
+    paths: ['scripts/life/studio/jobs.json']
+# what a job installs and runs never holds a key to the repository: only `collect`, which runs none of it, may push
+permissions:
+  contents: read
+concurrency: {group: 'life-studio-${{ github.ref }}', cancel-in-progress: false}
+env:
+  BLENDER: 4.2.9
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {names: '${{ steps.p.outputs.names }}'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: scripts/life/studio, persist-credentials: false}
+      - id: p
+        run: echo "names=$(jq -c '[.jobs[].name]' scripts/life/studio/jobs.json)" >> "$GITHUB_OUTPUT"
+  make:
+    needs: plan
+    if: needs.plan.outputs.names != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix: {name: '${{ fromJSON(needs.plan.outputs.names) }}'}
+    env: {OUT: /tmp/out, SRC: /tmp/src, NAME: '${{ matrix.name }}'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: scripts/life/studio, persist-credentials: false}
+      - name: What this job needs from the repository
+        run: |
+          mkdir -p "$OUT" "$SRC"
+          jq -r --arg n "$NAME" '.jobs[]|select(.name==$n)|(.sparse // [])[]' scripts/life/studio/jobs.json > /tmp/sparse
+          if [ -s /tmp/sparse ]; then xargs -d '\n' git sparse-checkout add < /tmp/sparse; fi
+      - uses: actions/cache@v4
+        with: {path: /opt/blender, key: 'blender-${{ env.BLENDER }}'}
+      - name: Blender
+        run: |
+          sudo mkdir -p /opt/blender && sudo chown "$USER" /opt/blender
+          if [ ! -x /opt/blender/blender ]; then
+            F="blender-${BLENDER}-linux-x64.tar.xz"; cd /tmp
+            curl -sSfLO "https://download.blender.org/release/Blender4.2/$F"
+            curl -sSfL "https://download.blender.org/release/Blender4.2/blender-${BLENDER}.sha256" | grep " $F\$" | sha256sum -c -
+            tar xJf "$F" -C /opt/blender --strip-components=1; rm "$F"
+          fi
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1 >/dev/null
+          pip install -q --break-system-packages pillow numpy
+          echo /opt/blender >> "$GITHUB_PATH"
+      - name: Make
+        run: |
+          jq -r --arg n "$NAME" '.jobs[]|select(.name==$n)|.run' scripts/life/studio/jobs.json > /tmp/run.sh
+          bash -euo pipefail /tmp/run.sh 2>&1 | tee "$OUT/log.txt" | tail -200
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'studio-${{ matrix.name }}', path: /tmp/out, retention-days: 14}
+  collect:
+    needs: make
+    if: always() && needs.make.result != 'skipped' && github.ref_name != 'main'
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: /tmp/all, pattern: 'studio-*'}
+      - name: Push what was made
+        env: {BRANCH: '${{ github.ref_name }}', TOKEN: '${{ secrets.GITHUB_TOKEN }}'}
+        run: |
+          B="life-studio/${BRANCH}"
+          cd /tmp/all && for d in studio-*; do mv "$d" "${d#studio-}"; done
+          find . -type f -size +95M -print -delete
+          git init -q && git checkout -q -b "$B"
+          git config user.name "life-studio" && git config user.email "actions@github.com"
+          git add -A && git commit -qm "studio ${GITHUB_SHA}" || exit 0
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$B"
