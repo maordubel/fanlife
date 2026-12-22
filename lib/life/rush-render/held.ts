@@ -28,11 +28,11 @@ const KIT = new WeakMap<THREE.Object3D, Kit>()
 function clubMaterial(hero: THREE.Object3D): THREE.Material {
   let m: THREE.Material | null = null, c: THREE.Material | null = null
   hero.traverse(o => { const r = (o as THREE.Mesh).userData?.role; if (r === 'scarf' && !m) m = (o as THREE.Mesh).material as THREE.Material; if (r === 'collar' && !c) c = (o as THREE.Mesh).material as THREE.Material })
-  return m ?? c ?? new THREE.MeshLambertMaterial({color: 0xffffff})
+  return m ?? c ?? new THREE.MeshLambertMaterial({color: '#ffffff'})
 }
 
 function build(hero: THREE.Object3D, hand: THREE.Object3D): Kit {
-  const club = clubMaterial(hero), pole = new THREE.MeshLambertMaterial({color: 0x8a8a8a})
+  const club = clubMaterial(hero), pole = new THREE.MeshLambertMaterial({color: '#8a8a8a'})
   // the flag: a short pole along the forearm, past the fist, and the cloth at its top (the arm is up, so "down the arm" is up)
   const flag = new THREE.Group()
   const p = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.9, 6), pole); p.position.y = -0.4; flag.add(p)

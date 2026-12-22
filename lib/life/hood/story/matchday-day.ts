@@ -69,10 +69,14 @@ export const MD_SCENE_ACTS: Readonly<Record<string, ActId>> = {
   'md15-last-stretch': 'four-journeys', 'md06-run': 'four-sightlines', 'md09-argument': 'who-was-there', 'md10-other-end': 'terrace-echo',
   'md13-board': 'kit-detective', 'md17-photo': 'one-exposure', 'md14-three-rows': 'terrace-echo',
 }
-/** the Hapoel stations that had no game of their own: the moment they are (the two radios, the board; the two gates) */
+/**
+ * The Hapoel stations that had no game of their own: the moment they are (the shift heard on Dad's radio, counting the crowd, the
+ * board; Dad's gate, the friends' drum at theirs). Not the radio dial or the terrace echo: no-ticket's radio and the
+ * seat's song come straight before them on Hapoel's order, and the same game twice within two nodes is a repeat.
+ */
 export const HTA_SCENE_ACTS: Readonly<Record<string, ActId | Readonly<Record<string, ActId>>>> = {
-  'hta-how-many': {'dads-radio': 'radio-dial', board: 'programme-hunt', radio: 'radio-dial'},
-  'hta-two-gates': {'dads-gate': 'find-my-people', 'friends-gate': 'terrace-echo'},
+  'hta-how-many': {'dads-radio': 'late-shift', board: 'programme-hunt', radio: 'coin-count'},
+  'hta-two-gates': {'dads-gate': 'find-my-people', 'friends-gate': 'drum-tempo'},
 }
 
 /* ———————————————————— C · the whole day ———————————————————— */

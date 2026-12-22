@@ -1,22 +1,5 @@
 # LIFE — THE MASTER SCRIPT · Atalanta · part 2
 
-#### The Lads in the Yard · `gig-lineup-yard-a3-hall` · age 6–7 (1984)
-
-*At School · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
-
-*Direction: wide on School at 07:35 (morning), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
-
-- **Branch 1** — when: has `gig:lineup-yard`
-  > *You've done this one today. There's more tomorrow.*
-
-- **Branch 2** — when: has `work:paid:a3-hall`
-  > *Someone's already on it today. Come back next time.*
-
-- **Branch 3** — when: always
-  > *A kid from your class leans on the fence, the paper folded under his arm: “Bet you can't remember who started?”*
-  - **Bet: take the bet — up to 1 coin · about 15 min** `do`
-  - **Not now.** `later`
-
 #### The Man at the Fan Shop · `gig-order-shop-1990` · age 6–9 (1984)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*

@@ -1,20 +1,5 @@
 # LIFE — THE MASTER SCRIPT · Hapoel Petah Tikva · part 2
 
-#### The neighbour from the third floor · `act-neighbour` · age 6–23 (1990)
-
-*At The corner · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
-
-*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
-
-- **Branch 1** — when: has `act:neighbour:done`
-  > *The neighbour's already upstairs. Her window's open and something's cooking.*
-
-- **Branch 2** — when: always
-  > *The neighbour from the third floor stands by the entrance with two cloth bags. One of them looks like a watermelon.*
-  > *She doesn't ask. She just looks at the stairs and then at you.*
-  - **Help her with the bags** `help` · mini-game “The route”
-  - **Carry on your way** `later`
-
 #### The neighbour from the third floor · `act-neighbour-after` · age 6–13 (1990)
 
 *At The corner · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*

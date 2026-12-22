@@ -126,7 +126,7 @@ export const TRACK_WORDS: Record<string, string> = {
   'story.m.aek-six-results.aftermath': 'Missed one of the six? She keeps a square for what she saw.', 'story.keep.six-squares': 'A page in six squares',
 
   /* panathinaikos */
-  'story.m.pao-circle.title': 'A Small Circle', 'story.m.pao-circle.offer': '“Four to them, one to us. Write it down. I’ll circle ours.”', 'story.m.pao-circle.again': '“The note.”', 'story.m.pao-circle.done': '“The away score stays the same either way.”',
+  'story.m.pao-circle.title': 'A Small Circle', 'story.m.pao-circle.offer': '“Write down every goal tonight, theirs and ours. I’ll circle ours.”', 'story.m.pao-circle.again': '“The note.”', 'story.m.pao-circle.done': '“The circle marks ours. Keep the page.”',
   'story.m.pao-circle.a.start-again': 'Start a fresh page', 'story.m.pao-circle.a.copy': 'Copy his circle', 'story.s.pao-circle.start-again': '“New page? Fine. Same circle.”', 'story.s.pao-circle.copy': '“Round, not square. Like that.”', 'story.s.pao-circle.end': '“Keep it for the second leg.”',
   'story.m.pao-circle.c': 'The page is a mess.', 'story.m.pao-circle.c.keep-page': 'Keep it', 'story.m.pao-circle.c.throw-it': 'Throw it away',
   'story.m.pao-circle.aftermath': 'If the page went, the neighbour has a copy, and he is the first one you look for next time.', 'story.keep.circled-note': 'The circled note',

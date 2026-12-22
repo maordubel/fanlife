@@ -1,24 +1,5 @@
 # LIFE — THE MASTER SCRIPT · Fenerbahçe · part 2
 
-#### Where were you that night? · age 56 · memory
-
-> **HOOK (die-hard):** *Everybody remembers that night. Far fewer remember where they stood.*
-> *Years later, somebody brings it up, the way people do: 28 November 2024, “Slavia Praha 1-2 Fenerbahçe”.*
-> **Emre:** Where were you that night?
-
-- **Tell it as it was**
-  - **Can:** Inside. I was inside. I can still tell you where I stood.
-  - what stays: “You told it as it was.” · reputation +1
-
-- **Name everyone who was with you** — mini-game: `who-was-there`
-  - Nobody, you came alone. Then everybody around you.
-  - after the game: clean “Every name, in order. Nobody left out.” · scrappy “You missed one. You remember him on the way home.” · missed “The names blur. The night doesn’t.”
-  - what stays: “You named everybody who was with you that night.” · nothing material
-
-- **“Around.” Leave it at that**
-  - Some nights you keep for yourself.
-  - what stays: “You kept that night to yourself.” · nothing material
-
 ### 11 December 2025 · europe · Brann 0-4 Fenerbahçe
 
 - **Source:** UEFA · Brann 0-4 Fenerbahçe · 2025-12-11 (UEFA, https://www.uefa.com/uefaeuropaleague/match/2046262--)
