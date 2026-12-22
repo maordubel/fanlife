@@ -26,23 +26,55 @@ export function fitTo(w: number, h: number, cap: number): Sized | null {
 const isLoaded = (img: unknown): img is CanvasImageSource & Sized =>
   (typeof HTMLImageElement !== 'undefined' && img instanceof HTMLImageElement) || (typeof ImageBitmap !== 'undefined' && img instanceof ImageBitmap)
 
-/** every picture the materials under `root` read, slimmed; `done` remembers the materials already looked at */
-export function slimUnder(root: THREE.Object3D, cap: number, done: WeakSet<object>): void {
+const isFile = (img: unknown): img is HTMLImageElement => typeof HTMLImageElement !== 'undefined' && img instanceof HTMLImageElement
+
+/** one small canvas, used again for every picture: a phone's browser never gives a canvas' memory back while it is held,
+ *  and one kept per picture was a second copy of everything on the card (the crash went on after the first diet) */
+let scratch: HTMLCanvasElement | null = null
+function draw(img: CanvasImageSource, to: Sized, on: HTMLCanvasElement): boolean {
+  on.width = to.width; on.height = to.height
+  const g = on.getContext('2d'); if (!g) return false
+  g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'
+  g.clearRect(0, 0, to.width, to.height); g.drawImage(img, 0, 0, to.width, to.height)
+  return true
+}
+
+/**
+ * Sends a texture to one renderer's card at a size this device can hold. The file's own picture stays the texture's source
+ * (the browser drops its pixels by itself when memory is short); only the smaller drawing is sent. `whole`: pictures already
+ * on this card at their own size, never swapped under it. True when it was made smaller.
+ */
+export function sendCut(t: THREE.Texture, cap: number, whole: WeakSet<object>, send: () => void): boolean {
+  const src = t.source as {data: unknown}, img = src.data
+  if (whole.has(src) || !cap) { send(); return false }
+  if (!isFile(img)) { const cut = slim(t, cap); send(); return cut }
+  const to = fitTo(img.width, img.height, cap)
+  if (!to || !draw(img, to, scratch ??= document.createElement('canvas'))) { send(); return false }
+  src.data = scratch
+  try { send() } finally { src.data = img }
+  return true
+}
+
+/** every loaded picture the materials under `root` read, sent cut; `done` remembers what this renderer already has */
+export function sendUnder(root: THREE.Object3D, cap: number, done: WeakSet<object>, whole: WeakSet<object>, send: (t: THREE.Texture) => void): void {
   root.traverse(o => {
     const mat = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined
     for (const m of Array.isArray(mat) ? mat : mat ? [mat] : []) {
       if (done.has(m)) continue
       let all = true
-      for (const v of Object.values(m)) if (v && (v as THREE.Texture).isTexture) { if ((v as THREE.Texture).source.data) slim(v as THREE.Texture, cap); else all = false }
+      for (const v of Object.values(m)) {
+        const t = v as THREE.Texture | null
+        if (!t || !t.isTexture || done.has(t)) continue
+        if (!t.source.data) { all = false; continue }
+        done.add(t); if (isLoaded(t.source.data)) sendCut(t, cap, whole, () => send(t))
+      }
       if (all) done.add(m) // one still waiting for its picture is looked at again
     }
   })
 }
 
 const seen = new WeakSet<object>()
-/** already on the card at its own size: never swapped under it (a later upload would write a small picture into a large place) */
-export const keepWhole = (t: THREE.Texture): void => { if (t.source.data) seen.add(t.source) }
-/** the texture's picture made to fit; textures that share a picture share the smaller one. True when it was made smaller */
+/** a decoded bitmap is replaced by its smaller drawing (it has no file to fall back on, and would stay decoded for ever) */
 export function slim(t: THREE.Texture, cap: number): boolean {
   const src = t.source as {data: unknown}
   if (seen.has(src)) return false
@@ -50,10 +82,8 @@ export function slim(t: THREE.Texture, cap: number): boolean {
   if (!isLoaded(img)) return false
   seen.add(src)
   const to = fitTo(img.width, img.height, cap); if (!to) return false
-  const c = document.createElement('canvas'); c.width = to.width; c.height = to.height
-  const g = c.getContext('2d'); if (!g) return false
-  g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'
-  g.drawImage(img, 0, 0, to.width, to.height)
+  const c = document.createElement('canvas')
+  if (!draw(img, to, c)) return false
   src.data = c
   return true
 }

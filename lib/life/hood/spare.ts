@@ -72,7 +72,7 @@ export function fell(store: Store | null, tab: string, now = Date.now()): void {
   const m = read(store, upKey); if (m?.tab === tab) learn(store, m.rung, now)
 }
 
-export type Opening = {settings: HoodSettings; /** the softest picture: the phone's own one was already too much */ spare: boolean; /** this opening is lighter than he asked for: say it once */ lowered: boolean}
+export type Opening = {settings: HoodSettings; /** the softest picture: the phone's own one was already too much */ spare: boolean; /** this opening is lighter than he asked for: say it once */ lowered: boolean; /** the rung the last page was killed under */ died: Rung | null}
 
 /** whether the picture he chose will really be used on this device: only High can be refused */
 export function highHolds(store: Store | null, s: Picked, coarse: boolean, tab: string, now = Date.now()): boolean {
@@ -87,7 +87,7 @@ export function openOn(store: Store | null, settings: HoodSettings, coarse: bool
   if (died) write(store, upKey, null)
   // (with nothing chosen, a computer would still start on High)
   const tooHigh = !highHolds(store, settings, coarse, tab, now) || (settings.quality === null && !!ceiling && ceiling !== 'high')
-  return {settings: tooHigh ? {...settings, quality: 'lite'} : settings, spare: ceiling === 'spare', lowered: tooHigh || !!died}
+  return {settings: tooHigh ? {...settings, quality: 'lite'} : settings, spare: ceiling === 'spare', lowered: tooHigh || !!died, died}
 }
 
 /** a quality chosen by hand is a new try: what was learned is forgotten */

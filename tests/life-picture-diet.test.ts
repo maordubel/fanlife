@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
 import * as THREE from 'three'
-import {fitTo, pictureCap, slim} from '@/lib/life/rush-render/look/diet'
+import {fitTo, pictureCap, sendCut, slim} from '@/lib/life/rush-render/look/diet'
 
 describe('how large a picture may be on a phone', () => {
   it('a phone holds its pictures to its rung; a desk keeps them whole', () => {
@@ -17,12 +17,28 @@ describe('how large a picture may be on a phone', () => {
   })
   it('the film over the city is the light one on a phone, cut before it is drawn, and gives its card back when it ends', () => {
     const c = readFileSync('lib/life/rush-render/cine/cine.ts', 'utf8')
-    expect(c).toMatch(/lite = o\.lite \|\| phone/); expect(c).toMatch(/slimUnder\(scene, picCap, cut\)\s+renderer\.info\.reset\(\); renderer\.render/)
+    expect(c).toMatch(/lite = o\.lite \|\| phone/); expect(c).toMatch(/sendUnder\(scene, picCap, cut, whole, [^\n]+\s+renderer\.info\.reset\(\); renderer\.render/)
     expect(c).toMatch(/renderer\.dispose\(\); try \{ renderer\.forceContextLoss\(\)/)
     expect(readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8')).toMatch(/<Cine key=\{cine\.film\.id\}/)
   })
   it('every picture passes it before it is sent to the card', () => {
     const s = readFileSync('lib/life/rush-render/stage.ts', 'utf8')
-    expect(s).toMatch(/else slim\(t, picCap\) \}\s+try \{ renderer\.initTexture\(t\)/)
+    expect(s).toMatch(/sendCut\(t, picCap, whole, \(\) => renderer\.initTexture\(t\)\)/)
+  })
+  it('a file’s picture is sent small and stays the source: no second copy is held for each one', () => {
+    class Img { width = 2048; height = 1024 }
+    const made: {width: number; height: number}[] = []
+    const g = globalThis as unknown as Record<string, unknown>, was = [g.HTMLImageElement, g.document]
+    g.HTMLImageElement = Img; g.document = {createElement: () => { const c = {width: 0, height: 0, getContext: () => ({clearRect() {}, drawImage() {}})}; made.push(c); return c }}
+    try {
+      const whole = new WeakSet<object>(), sizes: number[][] = []
+      for (let i = 0; i < 5; i++) {
+        const t = new THREE.Texture(new Img() as never), img = t.source.data
+        expect(sendCut(t, 512, whole, () => { const d = t.source.data as {width: number; height: number}; sizes.push([d.width, d.height]) })).toBe(true)
+        expect(t.source.data).toBe(img)
+      }
+      expect(sizes).toEqual(Array(5).fill([512, 256])); expect(made).toHaveLength(1)
+      const t = new THREE.Texture(new Img() as never); whole.add(t.source); expect(sendCut(t, 512, whole, () => undefined)).toBe(false)
+    } finally { g.HTMLImageElement = was[0]; g.document = was[1] }
   })
 })

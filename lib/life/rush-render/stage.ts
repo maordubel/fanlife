@@ -38,7 +38,7 @@ import {dressPlaces, type Places} from './look/places'
 import {carCabin, carPaints, carShell, cityGlowTexture, dressDistrict, type DistrictDress} from './look/district'
 import {intoBox, kitMaterial, loadKit, lod, SHADOW_LAYER, trafficCar} from './look/kit'
 import {placesLook} from '@/lib/life/hood/places/worker'
-import {keepWhole, onPhone, pictureCap, slim} from './look/diet'
+import {onPhone, pictureCap, sendCut} from './look/diet'
 import {gpuHurt, phoneCityLadder, sharpGovernor} from './look/sharp'
 import {eraGrade} from '@/lib/life/hood/era'
 import {inShop, type ShopId} from '@/lib/life/hood/places/shop'
@@ -2649,7 +2649,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   if (level.hood?.city) makeHorizon()
   /* ───────────── warming: nothing is uploaded or compiled while he walks ───────────── */
   // a material three has not built a program for yet, and the textures it reads (maps and shader uniforms)
-  const warmed = new WeakSet<THREE.Material>(), uploaded = new WeakSet<THREE.Texture>()
+  const warmed = new WeakSet<THREE.Material>(), whole = new WeakSet<object>(); let uploaded = new WeakSet<THREE.Texture>()
   const texOf = (m: THREE.Material, out: THREE.Texture[]) => {
     for (const v of Object.values(m)) if (v && (v as THREE.Texture).isTexture) out.push(v as THREE.Texture)
     const u = (m as THREE.ShaderMaterial).uniforms
@@ -2662,10 +2662,12 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     const img = t.image as {width?: number; data?: unknown} | null | undefined, rt = (t as THREE.Texture & {isRenderTargetTexture?: boolean}).isRenderTargetTexture
     if (rt || !img || (!img.width && !img.data && !(t as THREE.CubeTexture).isCubeTexture)) return false // not arrived yet: the next look takes it
     uploaded.add(t)
-    if (picCap) { if ((renderer.properties.get(t) as {__webglTexture?: unknown}).__webglTexture) keepWhole(t); else slim(t, picCap) }
-    try { renderer.initTexture(t) } catch { /* drawn on first use instead */ }
+    if (picCap && (renderer.properties.get(t) as {__webglTexture?: unknown}).__webglTexture) whole.add(t.source)
+    try { sendCut(t, picCap, whole, () => renderer.initTexture(t)) } catch { /* drawn on first use instead */ }
     return true
   }
+  // a card given back by the phone starts empty: its pictures go up cut again, never at the size of their files
+  if (picCap) { const again = () => { uploaded = new WeakSet(); const ts: THREE.Texture[] = []; scene.traverse(o => { const m = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined; if (m) for (const x of Array.isArray(m) ? m : [m]) texOf(x, ts) }); for (const t of new Set(ts)) upload(t) }; canvas.addEventListener('webglcontextrestored', again); keep({dispose: () => canvas.removeEventListener('webglcontextrestored', again)}) }
   const nextFrame = () => new Promise<void>(r => (typeof requestAnimationFrame === 'function' ? requestAnimationFrame(() => r()) : setTimeout(r, 0)))
   // what has been through it and stands on the camera: a real piece takes over from its stand-in only then (look/props.ts)
   const settled = new WeakSet<THREE.Material>()
