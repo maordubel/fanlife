@@ -57,7 +57,7 @@ def sheet(out):
         _, _, w, h = CELL[k]; im = Image.new('RGBA', (w * 2, h * 2), (182, 150, 114, 255) if k == 'price' else (222, 216, 202, 255)); d = ImageDraw.Draw(im); f = F(n * 2 - 20); x = w + d.textlength(t, font=f) / 2
         for c in t: x -= d.textlength(c, font=f); d.text((x, h), c, font=f, fill=(150, 26, 24, 255), anchor='lm'); put(grain(im, .1, 12), k)
     im = heap((150, 140, 125), 520, 7, [((66, 62, 60), .4), ((206, 200, 186), .35), ((206, 200, 186), .35), ((120, 112, 100), .5)], 1); d = ImageDraw.Draw(im)
-    for _ in range(9): x, y, a, w = R.uniform(40, 440), R.uniform(40, 440), R.random() * 3, R.uniform(14, 30); c = R.choice([(214, 208, 194), (214, 208, 194), (176, 40, 36), (150, 158, 166)]); d.polygon([(x + math.cos(a + k * 1.57) * w * (1.3 if k % 2 else .9), y + math.sin(a + k * 1.57) * w) for k in range(4)], fill=(*c, 255)); d.line((x - w * .5, y, x + w * .5, y + 4), fill=(*[int(v * .7) for v in c], 255), width=2)
+    for _ in range(9): x, y, a, w = R.uniform(40, 440), R.uniform(40, 440), R.random() * 3, R.uniform(14, 30); c = R.choice([(214, 208, 194), (206, 198, 182), (214, 208, 194), (196, 190, 178), (150, 60, 54)]); d.polygon([(x + math.cos(a + k * 1.57) * w * (1.3 if k % 2 else .9), y + math.sin(a + k * 1.57) * w) for k in range(4)], fill=(*c, 255)); d.line((x - w * .5, y, x + w * .5, y + 4), fill=(*[int(v * .7) for v in c], 255), width=2)
     put(im, 'litter'); im = Image.new('RGBA', (128, 128), (150, 40, 36, 255)); d = ImageDraw.Draw(im); [d.line((0, i * 18, 128, i * 18), fill=(208, 200, 186, 255), width=3) for i in range(8)]; [d.line((i * 18, 0, i * 18, 128), fill=(60, 64, 84, 255), width=2) for i in range(8)]; put(grain(im, .1, 9), 'pillow')
     for k, c in SW.items(): x, y, w, h = CELL[k]; ImageDraw.Draw(A).rectangle((x, y, x + w, y + h), fill=(*c, 255))
     p = pathlib.Path(out); p.mkdir(parents=True, exist_ok=True); A.save(p / 'day.png')
@@ -74,7 +74,7 @@ class Kit:
         x, y, w, h = CELL[cell]; e = 2 if w > 40 else 8; f = lambda u, v: ((x + e + (w - 2 * e) * (part[0] + part[2] * u)) / S[0], 1 - (y + e + (h - 2 * e) * (1 - part[1] - part[3] * v)) / S[1]); self.M.quad(a, b, c, d, 'day', col, n, uv=[f(0, 0), f(1, 0), f(1, 1), f(0, 1)], nor=nor)
     def box(self, c, half, ax, cell, col=(1, 1, 1), skip=()):
         X, Y, Z = (norm(v3(a)) * h for a, h in zip(ax, half))
-        for i, (n, s, t) in enumerate(((X, Z, Y), (-X, -Z, Y), (Y, X, -Z), (-Y, X, Z), (Z, -X, Y), (-Z, X, Y))):
+        for i, (n, s, t) in enumerate(((X, -Z, Y), (-X, Z, Y), (Y, X, -Z), (-Y, X, Z), (Z, X, Y), (-Z, -X, Y))):
             if i not in skip: self.q(c + n - s - t, c + n + s - t, c + n + s + t, c + n - s + t, cell, n, tuple(v * (1.0 if i == 2 else .9) for v in col))
     def tube(self, pts, r, cell, k=6, col=(1, 1, 1), cap=False):
         pts = [v3(p) for p in pts]; rs = r if isinstance(r, (list, tuple)) else [r] * len(pts); rings = []
@@ -188,12 +188,12 @@ def inside(M, G):
     own = __import__('json').loads((__import__('bowl').HERE.parents[3] / 'lib/life/hood/away/plan.json').read_text())['own']; rows, ris, dep, X, ax = own['rows'], own['riser'], own['depth'], own['x'], own['aisle']; GR = PLAN['own']['y']
     for which in ('family', 'ultras'):
         X0, Z0 = PLAN['own'][which]['at']; W = (lambda x, y, z: v3((X0 + z, GR + y, -x))) if which == 'family' else (lambda x, y, z: v3((-x, GR + y, Z0 - z))); r = W(1, 0, 0) - W(0, 0, 0); f = W(0, 0, -1) - W(0, 0, 0); M.layer = f'{which}.set'; free = lambda x: abs(x) > 1.0 and abs(abs(x) - ax) > 1.1
-        for i in range(120 if which == 'ultras' else 105):
+        for i in range(210 if which == 'ultras' else 190):
             row = int(R.integers(0, rows)); x = R.uniform(-X, X) * (.55 if i % 2 else 1); y = -(row + 1) * ris + .012; z = -(row + .5) * dep; a = R.uniform(-.5, .5); rr, ff = norm(r * math.cos(a) + f * math.sin(a)), norm(f * math.cos(a) - r * math.sin(a)); c = W(x, y, z)
-            if i % 3 or not free(x): litter(K, c + UP * .0006 * (i % 9), rr, ff, .9, .72); continue
-            k = i % 5; q = W(x, y, z + .28)
+            if i % 2 or not free(x): litter(K, c + UP * .0006 * (i % 9), rr, ff, .9, .72); continue
+            k = (i // 2) % 5; q = W(x, y, z + .28)
             if k == 0: K.box(q, (.17, .008, .13), (rr, UP, ff), 'news')
-            elif k == 1: radio(K, q, rr, ff)
+            elif k == 1: radio(K, q, -rr, -ff)
             elif k == 2: K.box(q + UP * .03, (.19, .035, .17), (rr, UP, ff), 'pillow')
             elif k == 3: K.tube([q, q + UP * .20, q + UP * .22, q + UP * .27], [.045, .045, .03, .03], 'red', 8, cap=True); K.box(q + rr * .2 + UP * .05, (.09, .05, .06), (rr, UP, ff), 'news', (.8, .74, .62))
             else: K.bottle(q, 'cola'); K.bottle(q + rr * .12, 'glass'); K.tube([q + rr * -.15, q + rr * -.15 + UP * .16], [.01, .05], 'news', 6)

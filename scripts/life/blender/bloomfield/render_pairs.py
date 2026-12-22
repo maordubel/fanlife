@@ -37,7 +37,7 @@ def obj(name, P, F, mat, U=None, C=None):
     o = bpy.data.objects.new(name, me); S.collection.objects.link(o); return o
 
 
-ERA = arg('--era', 'seats'); G = bowl.Ground(era=ERA); M = bowl.build(G, ERA); MAT = {k: material(k) for k in ('trim', 'lamp') + (('cut', 'mesh', 'day') if trim else ())}; EYE = arg('--eye'); STREET = EYE in ('street', 'gate7', 'terrace', 'gate7-day', 'gate7-front')
+ERA = arg('--era', 'seats'); G = bowl.Ground(era=ERA); EYE = arg('--eye'); M = bowl.build(G, ERA, outside=EYE not in ('family', 'ultras')); MAT = {k: material(k) for k in ('trim', 'lamp') + (('cut', 'mesh', 'day') if trim else ())}; STREET = EYE in ('street', 'gate7', 'terrace', 'gate7-day', 'gate7-front')
 PAINT = {'doors': (.30, .026, .022), 'rails': (.42, .085, .055) if arg('--rails', 'red') == 'red' else (.62, .60, .56)}                 # the runtime paints these two by the story's year
 if arg('--doors') == 'orange': PAINT['doors'] = (.52, .13, .025)
 import under
