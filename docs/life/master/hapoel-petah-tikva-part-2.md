@@ -14036,7 +14036,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.pay.prep.mate`: “Eran is coming, and the whole street knows already.”
 - `story.pay.prep.neighbour`: “Next door is coming. The good shoes are out already.”
 - `story.pay.prep.radio`: “The radio talks again. It’s by the door, with your coat.”
-- `story.pay.prep.ring`: “One ring, and Eran picks up: “I’m in.””
+- `story.pay.prep.ring`: “His voice down the line: “You remembered. The next one, together. I’m in.””
 - `story.pay.prep.shift`: “The money’s on the table. The price is the night itself, behind the counter.”
 - `story.pay.square.given`: “Eran still has your last copy. He brings it out before every away game.”
 - `story.pay.square.kept`: “The page is full. The kid you promised first still brings it up on the way to a match.”

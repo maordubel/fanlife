@@ -1,42 +1,5 @@
 # LIFE — THE MASTER SCRIPT · Raja Casablanca · part 2
 
-#### Dad · `kobi-a5` · age 7–8 (2014)
-
-*With Dad · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
-
-*Direction: wide on Home at 18:10 (sunset), medium on Dad for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
-
-- **Branch 1** — when: has `a5:kobi-left`
-  > *The car's not here. The oil stain on the tarmac is still wet.*
-
-- **Branch 2** — when: has `a5:fathers`
-  > **Dad:** “That's mine.”
-  > *He didn't tell you to take it off. He rolled your sleeve up a third time, without looking at you, and opened the door.*
-  - On opening: Dad: fondness +1 · Dad remembers: wore my shirt
-
-- **Branch 3** — when: has `a5:plain`
-  > **Dad:** “Fine. Next year.”
-  > *He said it too short, like someone who'd already worked out what it costs and didn't want you to see him working it out.*
-  - On opening: Dad: trust +1
-
-- **Branch 4** — when: `life:a5:shirt` is `stained`
-  > **Dad:** “What's that on the crest?”
-  > *He licks his thumb and rubs the stain, once. It doesn't come off. He smiles on the side of his mouth Mum can't see.*
-  > **Dad:** “Tell your mum it's from the match. It's not a lie, it's just early.”
-  - On opening: Dad: fondness +1 · Dad remembers: saw the shirt
-
-- **Branch 5** — when: `life:a5:shirt` is `lent`
-  > **Dad:** “Why's it wet down the back?”
-  > *You explain about Youssef. He doesn't ask any more. He winds the car window down, “so it dries on the way”.*
-  - On opening: Dad: fondness +1 · Dad remembers: saw the shirt
-
-- **Branch 6** — when: has `a5:dressed`
-  > *He looked at the shirt. A second too long. Then he opened the door.*
-  - On opening: Dad: fondness +1 · Dad remembers: saw the shirt
-
-- **Branch 7** — when: always
-  > **Dad:** “You're coming like that? Go and get dressed. I said a quarter of an hour, and a quarter of an hour is a quarter of an hour.”
-
 #### Dad · `kobi-a5-gate` · age 7–8 (2014)
 
 *With Dad · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
@@ -12016,7 +11979,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.pay.prep.mate`: “Youssef is coming, and the whole street knows already.”
 - `story.pay.prep.neighbour`: “Next door is coming. The good shoes are out already.”
 - `story.pay.prep.radio`: “The radio talks again. It’s by the door, with your coat.”
-- `story.pay.prep.ring`: “One ring, and Youssef picks up: “I’m in.””
+- `story.pay.prep.ring`: “His voice down the line: “You remembered. The next one, together. I’m in.””
 - `story.pay.prep.shift`: “The money’s on the table. The price is the night itself, behind the counter.”
 - `story.pay.square.given`: “Youssef still has your last copy. He brings it out before every away game.”
 - `story.pay.square.kept`: “The page is full. The kid you promised first still brings it up on the way to a match.”

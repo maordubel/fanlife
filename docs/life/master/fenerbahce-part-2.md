@@ -1,43 +1,5 @@
 # LIFE — THE MASTER SCRIPT · Fenerbahçe · part 2
 
-### 11 December 2025 · europe · Brann 0-4 Fenerbahçe
-
-- **Source:** UEFA · Brann 0-4 Fenerbahçe · 2025-12-11 (UEFA, https://www.uefa.com/uefaeuropaleague/match/2046262--)
-- **YouTube:** no recorded link.
-
-#### The build-up · a European night · age 47 · night
-
-> **HOOK (countdown):** *Days to go: five. Four. Three. Nobody sleeps properly any more…*
-> *All week the street talks about one thing: a European night against Brann.*
-> *Nobody to ring. It doesn’t matter. A night like this, you go anyway.*
-> *11 December 2025. The kind of night people talk about for years.*
-
-- **Pay in, and take one photo of the night** — mini-game: `one-exposure` (needs 3 coins)
-  - Your door. Then the corner, scarves already out. Then the kiosk, the paper under your arm. Then the gate, the steps, the stand.
-  - One frame left on the roll. You wait for the moment.
-  - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
-  - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for a European night.” · the life remembers `gn-watch` = fenerbahce-e-uefa-2046262 · the life remembers `gn-day:fenerbahce-e-uefa-2046262` = 1:1 · the life remembers `gn-age:fenerbahce-e-uefa-2046262` = 47 · the life remembers `gn-with:fenerbahce-e-uefa-2046262` = alone · the life remembers `gn-in:fenerbahce-e-uefa-2046262` = one-exposure · -3 coins · keeps “Your ticket stub: Brann 0-4 Fenerbahçe” in the Box
-
-- **Run for the last bus** — mini-game: `last-bus` (needs 1 coins)
-  - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
-  - The last bus, standing room only, scarves out of every window.
-  - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
-  - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = fenerbahce-e-uefa-2046262 · the life remembers `gn-day:fenerbahce-e-uefa-2046262` = 1:1 · the life remembers `gn-age:fenerbahce-e-uefa-2046262` = 47 · the life remembers `gn-with:fenerbahce-e-uefa-2046262` = alone · -1 coins
-
-- **Stay in with the radio** — mini-game: `radio-dial`
-  - Your kitchen. The radio, the dial, the door left open to the street.
-  - The dial between two stations until the voice comes clear.
-  - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
-  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = fenerbahce-e-uefa-2046262 · the life remembers `gn-day:fenerbahce-e-uefa-2046262` = 1:1 · the life remembers `gn-age:fenerbahce-e-uefa-2046262` = 47 · the life remembers `gn-with:fenerbahce-e-uefa-2046262` = alone
-
-- **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
-  - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
-  - A hundred others without tickets, reading the game off the roar.
-  - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
-  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = fenerbahce-e-uefa-2046262 · the life remembers `gn-day:fenerbahce-e-uefa-2046262` = 1:1 · the life remembers `gn-age:fenerbahce-e-uefa-2046262` = 47 · the life remembers `gn-with:fenerbahce-e-uefa-2046262` = alone
-
 #### The morning after · a European night · age 47 · morning
 
 > **HOOK (paper):** *One night, a whole back page. Somewhere in it, a line that is yours.*
@@ -14954,7 +14916,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.pay.prep.mate`: “Emre is coming, and the whole street knows already.”
 - `story.pay.prep.neighbour`: “Next door is coming. The good shoes are out already.”
 - `story.pay.prep.radio`: “The radio talks again. It’s by the door, with your coat.”
-- `story.pay.prep.ring`: “One ring, and Emre picks up: “I’m in.””
+- `story.pay.prep.ring`: “His voice down the line: “You remembered. The next one, together. I’m in.””
 - `story.pay.prep.shift`: “The money’s on the table. The price is the night itself, behind the counter.”
 - `story.pay.square.given`: “Emre still has your last copy. He brings it out before every away game.”
 - `story.pay.square.kept`: “The page is full. The kid you promised first still brings it up on the way to a match.”

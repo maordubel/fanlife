@@ -255,7 +255,7 @@ const EN = {
   'story.s.the-promise.kiosk': '“Two, side by side. Don’t lose his.”',
   'story.s.the-promise.mate': '“You came. Like you said. Come on, then.”',
   'story.s.the-promise.pair': '“For me? Side by side? Come on, then.”',
-  'story.m.the-promise-people.aftermath.ring': 'His voice down the line: “You remembered. The next one, together. I’m in.”',
+
   'story.s.the-promise.seat': '“Your own seat? Then I stand with you.”',
   'story.s.the-promise.after': '“The next one, together. You said it, and here we are at the whistle.”',
   'story.s.the-promise.after.gate': '“The next one, together, you said. Outside the wall still counts: we heard all of it.”',

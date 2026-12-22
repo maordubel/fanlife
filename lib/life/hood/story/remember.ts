@@ -120,7 +120,6 @@ export const MEMORIES: readonly {key: string; when: (s: S) => boolean; to: strin
   {key: 'story.m.the-promise.aftermath', when: is('heist:the-promise:was', 'gate'), to: 'story.m.the-promise.aftermath.gate'},
   {key: 'story.m.the-promise.aftermath', when: is('heist:the-promise:was', 'witness'), to: 'story.m.the-promise.aftermath.witness'},
   {key: 'story.m.the-promise.aftermath', when: on('story:long-way'), to: 'story.mem.the-promise.aftermath.long-way'},
-  {key: 'story.m.the-promise-people.aftermath', when: is('story:how:the-promise-people', 'ring'), to: 'story.m.the-promise-people.aftermath.ring'},
   {key: 'story.s.the-promise.after', when: is('heist:the-promise:was', 'gate'), to: 'story.s.the-promise.after.gate'},
   {key: 'story.s.the-promise.after', when: is('heist:the-promise:was', 'witness'), to: 'story.s.the-promise.after.witness'},
   // Pilot A: the first time in, shut out (miss.ts → WITNESS_BY_WAY): the wall is what he keeps (late is Season One's own line)

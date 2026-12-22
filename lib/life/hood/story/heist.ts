@@ -148,7 +148,7 @@ export function heistMissions(night: Mission, siblings: readonly string[] = []):
     // a life that never sat there still has it); the two errands open from the table; all close when the night is lived
     needs: {...(need === leadOf(night.id) ? {} : {has: [tableFlag(night.id)]}), not: [night.id, ...siblings].map(id => `story:done:${id}`)},
     // (two ways, both him: to his spot and his word there, or a phonecard and the phone — his voice on the line is the
-    // prep's card, remember.ts)
+    // prep's card, payoff.ts)
     approaches: need === 'people' && h.with ? [a(h.with, [...(SPOT[h.with] === TABLE.at ? [] : [go(SPOT[h.with])]), talk(h.with, `story.s.heist.${night.id}.people`)], [{bond: h.with, n: 1}]),
       a('ring', [get('kiosk', 'phonecard')], [{bond: h.with, n: 1}])]
       : need === 'people' && night.age >= AFTER_DAD ? [NEXT_DOOR, PREP_WAYS.people[1]!] : [...PREP_WAYS[need]],

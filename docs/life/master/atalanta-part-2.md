@@ -1,22 +1,5 @@
 # LIFE — THE MASTER SCRIPT · Atalanta · part 2
 
-#### The Man at the Fan Shop · `gig-order-shop-1990` · age 6–9 (1984)
-
-*At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
-
-*Direction: wide on The club shop at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
-
-- **Branch 1** — when: has `gig:order-shop`
-  > *You've done this one today. There's more tomorrow.*
-
-- **Branch 2** — when: has `work:paid:1990`
-  > *Someone's already on it today. Come back next time.*
-
-- **Branch 3** — when: always
-  > *The shopkeeper waves a note from the shop door: “A customer wants a shirt from one season, exactly as it was. You know this stuff better than me.”*
-  - **Job: take the order — up to 1 coin · about 45 min** `do`
-  - **Not now.** `later`
-
 #### The Man at the Fan Shop · `gig-order-shop-1991` · age 6–9 (1984)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
@@ -13331,7 +13314,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.pay.prep.mate`: “Luca is coming, and the whole street knows already.”
 - `story.pay.prep.neighbour`: “Next door is coming. The good shoes are out already.”
 - `story.pay.prep.radio`: “The radio talks again. It’s by the door, with your coat.”
-- `story.pay.prep.ring`: “One ring, and Luca picks up: “I’m in.””
+- `story.pay.prep.ring`: “His voice down the line: “You remembered. The next one, together. I’m in.””
 - `story.pay.prep.shift`: “The money’s on the table. The price is the night itself, behind the counter.”
 - `story.pay.square.given`: “Luca still has your last copy. He brings it out before every away game.”
 - `story.pay.square.kept`: “The page is full. The kid you promised first still brings it up on the way to a match.”
