@@ -41,13 +41,25 @@ export const BARRIER_BEATS: readonly HoldBeat[] = ['walk-out', 'song', 'goal', '
 export const heldProp = (prop: HoldProp, hasScarf: boolean): HoldProp => (prop === 'scarf' && !hasScarf ? 'flag' : prop)
 
 /**
- * The match moment on the glass. `goal` needs a goal of ours on the archive's night; `surge` needs the end in song or
- * roaring at the barrier; `floodlights` (the lit bowl and the lights over the terrace) are drawn at every ground, always,
- * so every scene falls back to them.
+ * The match moment on the glass: always a moment of the scene's own match, drawn by the renderer when it happens:
+ *  goal    — our goal on the archive's night, the end in the air (stage.ts: the live match at the barrier);
+ *  song    — the end goes up in song (stage.ts → crowdUp): with the song he leads at the barrier, and with him as he
+ *            arrives at the ground holding his thing up (`view.hood.surge`);
+ *  card    — the display's cards go up with the whole end on three (display.ts, at the barrier);
+ *  whistle — full time at the barrier (liveMatch.ts → chapterEnd 'full-time'), his thing up once more;
+ *  radio   — on a way that stays away from the ground: the bowl's floodlights over the roofs and every goal, half
+ *            time and the whistle heard on the kiosk's radio (liveMatch.ts → onTheRadio).
+ * The floodlights (the lit bowl, the lights over the terrace) are drawn at every ground and are only the runtime's
+ * fallback, for a night with no goal of ours or a moment that does not come; never a scene's declared moment.
  */
-export const MATCH_VISUALS = ['goal', 'surge', 'floodlights'] as const
+export const MATCH_VISUALS = ['goal', 'song', 'card', 'whistle', 'radio'] as const
 export type MatchVisual = typeof MATCH_VISUALS[number]
-export const ALWAYS_DRAWN: MatchVisual = 'floodlights'
+export type Drawn = MatchVisual | 'floodlights'
+export const ALWAYS_DRAWN = 'floodlights' as const
+/** the moment can happen on a way: the barrier's moments only where the way is held at the barrier, the goal only on an
+ *  archive night, the radio only on a way that stays away; the song wherever he holds his thing up at the ground */
+export const canHappen = (v: MatchVisual, way: {barrier: boolean; archive: boolean; stays: boolean}): boolean =>
+  v === 'goal' ? way.barrier && way.archive : v === 'card' || v === 'whistle' ? way.barrier : v === 'radio' ? way.stays : !way.stays
 
 /** the matchday chain's scenes play their module's own match activity (the GOLD bible's verb), not a game of the street */
 export const MD_SCENE_ACTS: Readonly<Record<string, ActId>> = {

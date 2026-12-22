@@ -20,10 +20,11 @@ import {canLift} from '@/lib/life/hood/display'
 import {hoodLevel} from '@/lib/life/hood/level'
 import {filmAfter} from '@/lib/life/hood/film'
 import {CINE_AFTER} from '@/lib/life/hood/cine/films'
-import {ALWAYS_DRAWN, BACK_IN_TIME, BARRIER_BEATS, CANON_AWAY, DAY_AFTER, DAY_PHASES, HOLD_BEATS, HOLD_PROPS, MATCH_VISUALS, MD_CHAIN, NIGHT_FILMS, dayLines, heldProp, nightDay} from '@/lib/life/hood/story/matchday-day'
-import {MATCH_SCENES, arrivesAt, holdWord, isMatchScene, livedAtGround, raiseNow, sceneVisual, wayPlays} from '@/lib/life/hood/story/matchday-scenes'
+import {ALWAYS_DRAWN, BACK_IN_TIME, BARRIER_BEATS, CANON_AWAY, DAY_AFTER, DAY_PHASES, HOLD_BEATS, HOLD_PROPS, MATCH_VISUALS, MD_CHAIN, NIGHT_FILMS, canHappen, dayLines, heldProp, nightDay} from '@/lib/life/hood/story/matchday-day'
+import {MATCH_SCENES, arrivesAt, holdWord, isMatchScene, livedAtGround, nightAtEnd, raiseNow, sceneVisual, surgeNow, visualCanHappen, visualOn, wayPlays} from '@/lib/life/hood/story/matchday-scenes'
+import {afterLeaving, onTheRadio, timeline} from '@/lib/life/hood/liveMatch'
 import {endsInside, holdsAtBarrier, toHoodJob} from '@/lib/life/hood/story/job'
-import {heldShown, holdPose} from '@/lib/life/rush-render/held'
+import {crowdUp, heldShown, holdPose} from '@/lib/life/rush-render/held'
 import {TRACKS, stationId} from '@/lib/life/hood/story/tracks'
 import he from '@/lib/life/hood/i18n/he.json'
 import el from '@/lib/life/hood/i18n/el.json'
@@ -61,12 +62,50 @@ describe('A · every match scene: something to hold up, a challenge, a match vis
       if (BARRIER_BEATS.includes(s.hold.beat)) expect(s.barrier, `${id}: ${s.hold.beat} needs the barrier`).toBe(true)
       else expect(s.hold.beat, id).toBe('arrival')
       if (s.hold.beat === 'walk-out') expect(s.hold.prop, id).toBe('card')
-      // the fallback is drawn at every ground, and it is what shows on a night with no goal of ours and no song
+      // the moment is one of its own match, never the floodlights; they are only the runtime's fallback
       expect(s.fallback, id).toBe(ALWAYS_DRAWN)
-      expect(sceneVisual(s, {goal: false, song: false}), id).toBe(ALWAYS_DRAWN)
+      expect(MATCH_VISUALS as readonly string[], id).not.toContain('floodlights')
       if (s.visual === 'goal') expect(m.template, `${id}: a goal needs the archive's night`).toBeTruthy()
     }
-    expect(sceneVisual(MATCH_SCENES['the-way-in']!, {goal: true, song: false})).toBe('goal')
+    expect(sceneVisual(MATCH_SCENES['the-way-in']!, 'with-dad', {goal: true})).toBe('goal')
+    expect(sceneVisual(MATCH_SCENES['the-way-in']!, 'with-dad', {goal: false})).toBe(ALWAYS_DRAWN)
+  })
+
+  it('the moment each scene declares can happen on every way of it (no goal seen from the kiosk\'s crate)', () => {
+    for (const id of SCENES) { const m = missionById(id)!
+      for (const a of m.approaches) expect(visualCanHappen(m, a.id), `${id}/${a.id}: ${visualOn(MATCH_SCENES[id]!, a.id)}`).toBe(true) }
+    // no-ticket: the goal through the fence and with Dad, the radio on the crate
+    const nt = MATCH_SCENES['no-ticket']!
+    expect([visualOn(nt, 'fence'), visualOn(nt, 'ask-dad'), visualOn(nt, 'radio')]).toEqual(['goal', 'goal', 'radio'])
+    // the rule itself: a goal off the barrier, the radio at the ground, the card or the whistle off the barrier cannot happen
+    expect(canHappen('goal', {barrier: false, archive: true, stays: true})).toBe(false)
+    expect(canHappen('radio', {barrier: true, archive: true, stays: false})).toBe(false)
+    expect(canHappen('card', {barrier: false, archive: true, stays: false})).toBe(false)
+    expect(canHappen('whistle', {barrier: false, archive: true, stays: false})).toBe(false)
+    expect(canHappen('song', {barrier: false, archive: false, stays: true})).toBe(false)
+    // the song as he arrives is drawn: the end goes up with him (crowd lifts above 0.25), without lifting him as a goal does
+    const up = crowdUp({goal: false, danger: 0, chant: 0, surge: surgeNow('scarf')})
+    expect(up).toBeGreaterThan(0.25); expect(up).toBeLessThan(0.75)
+    expect(crowdUp({goal: false, danger: 0, chant: 0, surge: surgeNow(null)})).toBe(0)
+    expect(crowdUp({goal: true, danger: 0, chant: 0, surge: false})).toBe(1)
+  })
+
+  it('the runtime lives no-ticket\'s radio at the kiosk to the whistle, never held at the barrier and never walked out of', () => {
+    const lvl = hoodLevel({id: 'x', skin: {strings: {}}, cast: {}, born: 1978} as never, 7)
+    const nt = missionById('no-ticket')!
+    // the decision HoodHost and the bot make when the way's steps are done (holdRef only on 'barrier')
+    expect(nightAtEnd(lvl, nt, 'radio')).toBe('radio')
+    expect(nightAtEnd(lvl, nt, 'fence')).toBe('barrier')
+    expect(nightAtEnd(lvl, nt, 'ask-dad')).toBe('barrier')
+    for (const m of MISSIONS) for (const a of m.approaches) if (nightAtEnd(lvl, m, a.id) === 'radio') expect(`${m.id}/${a.id}`).toBe('no-ticket/radio')
+    // on the radio every goal, half time and the whistle are heard; the last thing heard is the whistle, nothing is 'left'
+    const tl = timeline({factId: 'f1', title: 'X', on: '1986-05-24', year: 1986, precision: 'day', hint: '', locale: 'en', sources: [], match: {home: 'Reds', away: 'Blues', homeGoals: 2, awayGoals: 1, us: 'home', result: 'won', note: null}} as never)
+    const heard = onTheRadio(tl, 0)
+    expect(heard.map(e => e.kind)).toEqual(tl.events.map(e => e.kind))
+    expect(heard.at(-1)!.kind).toBe('end')
+    expect(heard.some(e => e.kind === 'half')).toBe(true)
+    // walking out early (afterLeaving) hears only roars and no whistle: that is not the radio's night
+    expect(afterLeaving(tl, 0).some(e => e.kind === 'end')).toBe(false)
   })
 
   it('the challenge is what the scene really plays: every way plays a game or can be failed, and the declared one is among them', () => {

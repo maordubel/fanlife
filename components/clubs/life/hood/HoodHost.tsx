@@ -85,7 +85,7 @@ import {knows, view} from '@/lib/life/hood/spoiler'
 import {ask as askStreet, lastLived, moodFlag, newBrain, type Reaction, type StreetCtx} from '@/lib/life/hood/streetBrain'
 import {loadStep} from '@/lib/life/hood/matchday'
 import {mapStep, savedLayout} from '@/lib/life/hood/story/pace'
-import {afterLeaving, chapterEnd, liveFlag, liveKeep, liveKept, due as liveDue, liveCue, liveLine, minuteAt, timeline, MATCH_SECONDS, BIG_MATCH_SECONDS, type LiveEv, type Timeline, type Way as LiveWay} from '@/lib/life/hood/liveMatch'
+import {afterLeaving, onTheRadio, chapterEnd, liveFlag, liveKeep, liveKept, due as liveDue, liveCue, liveLine, minuteAt, timeline, MATCH_SECONDS, BIG_MATCH_SECONDS, type LiveEv, type Timeline, type Way as LiveWay} from '@/lib/life/hood/liveMatch'
 import {chapter as chapterOf, MATCHDAY, missionById, stageOf as stageOfAge, storyWord} from '@/lib/life/hood/story'
 import {walkTo, startAt as lifeAt, applyEffect, beatsAfter, carried, closeTalk, complicationTalk, finishStory, focusOf, giversOf, keepOff, newPlay, openingBeat, planKey, stepDone, storyLevel, storyTalk, syncOffers, wantsClose, wantsComplication, type Beat, type StoryPlay} from '@/lib/life/hood/story/play'
 import {castFace, loadFlow, pick, PLATE_HINT, urlOf, type FlowManifest} from '@/lib/life/hood/flowRef'
@@ -116,7 +116,6 @@ import {BusSheet, BusStrip} from './BusSheet'
 import type {EntryHandoff} from '@/lib/life/entry'
 import {steerFrame, toWorld, wayTo, type SteerFrame, type Way} from '@/lib/life/hood/steer'
 import {TOLD_R, TV_DWELL, TV_R, eveningSeconds, fixtureOf, goalDue, goalFlag, isLate, knewHow, ourGoals, radioTonight, toldBy, tonightOf, tvTonight, workTonight} from '@/lib/life/hood/matchday'
-import {endsInside} from '@/lib/life/hood/story/job'
 import {afterLines, remembered} from '@/lib/life/hood/story/remember'
 import {heistLines, heistOf, TICKET_PRICE, wasOf} from '@/lib/life/hood/story/heist'
 import {endCard, LAST, LAST_SHOT} from '@/lib/life/hood/story/ending'
@@ -124,7 +123,7 @@ import {EndCard} from './EndCard'
 import {TableCard} from './TableCard'
 import {tableOpenFor, tableView} from '@/lib/life/hood/story/heist'
 import {BACK_IN_TIME, dayLines} from '@/lib/life/hood/story/matchday-day'
-import {RAISE_FOR, arrivesAt, holdWord, isMatchScene, raiseNow, sceneOfId} from '@/lib/life/hood/story/matchday-scenes'
+import {RAISE_FOR, arrivesAt, holdWord, isMatchScene, nightAtEnd, raiseNow, sceneOfId, surgeNow} from '@/lib/life/hood/story/matchday-scenes'
 import {ahead as aheadOf, applyEffects, nextMissions as offersOf} from '@/lib/life/hood/story/director'
 import {radioFlag, radioNow, seasonOnRadio} from '@/lib/life/hood/streetRadio'
 import {STREET_KEEPS, mendedOf, oldManNight, rivalAtTheEnd} from '@/lib/life/hood/streetPeople'
@@ -1317,7 +1316,12 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
           const inCine = revs.some(r => r.cine === cid && r.film === fid)
           const then = () => playCine(cid, revealThen(r => r.cine === cid || (!inCine && !!fid && r.film === fid))); if (fid && !inCine) playFilm(fid, then); else then(); return } }
       // a matchday chapter that ended at the barrier: kick-off, and the goal on a night the archive records one, then the cards
-      if (!fid && endsInside(run.level, fin.mission)) {
+      // a way that stays away from the ground (no-ticket's radio): the night is heard on the radio to the whistle, then the cards
+      const atEnd = fid ? null : nightAtEnd(run.level, fin.mission, fin.approach)
+      if (atEnd === 'radio') { const L = night ? liveFor({of: fin.mission.id, night}) : null; matchEnd.current = null
+        if (L) { const heard = onTheRadio(L.tl, L.sent); L.sent = L.tl.events.length; cards(); if (heard.length) sayLive(L, heard, 'radio', 3500) } else cards()
+        return }
+      if (atEnd === 'barrier') {
         // what of the night he has not lived yet is lived now, in order: the first goal of ours is the film (with the score as it stood),
         // the rest (goals against, half-time, the whistle) are said one after another as the cards come up
         const id = fin.mission.id, L = night ? liveFor({of: id, night}) : null, lived = matchEnd.current; matchEnd.current = null
@@ -1381,7 +1385,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
         if (e.state === 'done') {
           // a matchday chapter that ends at the barrier does not finish there: it is kick-off, and it finishes at full time or when he walks out (liveMatch.ts → chapterEnd)
           const pl = playRef.current, mid = pl.plan?.split('/')[0] ?? null, mm = mid ? missionById(mid) : null
-          if (mm && nights[mid!]?.match && endsInside(run.level, mm)) { holdRef.current = mid; outSince.current = null
+          if (mm && nights[mid!]?.match && nightAtEnd(run.level, mm, pl.plan?.split('/')[1]) === 'barrier') { holdRef.current = mid; outSince.current = null
             // the walk is over where the match begins: its glass ends as it stands and the one who walked with him is given back to the street
             if (pgRef.current) { const g = pgRef.current; pgApply.current({g, ev: [{k: 'end', result: glassLeave(g)}]}) } pgWalk.current(run) } else pendingDone.current = true
         }
@@ -2365,7 +2369,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
       stage.render(shown, {hall, cam: (playing || scr === 'dialogue') && !fm ? camRef.current : 'chase', ending: false, endT: 0, outcome: null, intro: 0, brief: isCrane(scr), film: fm?.frame ?? cold, arena: arenaRef.current, hood: {matchday: playRef.current.state.day === 6, relations: discoverCity ? playRef.current.state.flags : undefined, lens: playRef.current.plan ? focusOf(playRef.current)?.lens ?? null : null, chant: voiceRef.current, match: (() => { const Lm = liveM.current; return Lm && Lm.t0 !== null ? {tl: Lm.tl, sec: sim.t - Lm.t0} : null })(), courtBall: gameRef.current && level.hood?.court ? gameBall(gameRef.current, performance.now() / 1000, level.hood.court, sim) : threshRef.current && threshRef.current !== 'due' ? thresholdBall(threshRef.current, performance.now() / 1000) : null, doorScarf: doorScarfThere(playRef.current.state), shirt: hasThing(playRef.current.state, 'shirt'), kit: shirtRef.current, wear: wearRefK.current, way: playing ? wayRef.current : null, giver: (() => { if (!playing || playRef.current.plan) return null; const f = focusOf(playRef.current), q = f ? level.hood?.people.find(x => x.id === f.giver) : null; return q ? {x: q.x, z: q.z} : null })(), job: run.job, ...(() => { const ps = playRef.current.state, sc = sceneOfId(playRef.current.plan?.split('/')[0]), has = hasThing(ps, 'scarf'), r = raiseRef.current, up = performance.now() / 1000 < r.until
         // a scarf he lost or gave away is never put back on him: a scene with no scarf to raise raises the flag (matchday-day.ts → heldProp)
         const raised = raiseNow({scene: sc, hasScarf: has, lifted: up && r.lifted, chanting: !!chantRef.current && !chantRef.current.over, fullTime: matchEnd.current === 'full-time', arrived: up && !r.lifted})
-        return {scarf: (has && wearRef.current) || raised === 'scarf', raise: !!raised, hold: raised ?? (sc ? raiseNow({scene: sc, hasScarf: has, lifted: false, chanting: false, fullTime: false, arrived: true}) : null)} })(), street: playing ? streetNow() : null, amb: playing || scr === 'dialogue' ? a : null,
+        return {scarf: (has && wearRef.current) || raised === 'scarf', raise: !!raised, surge: surgeNow(raised), hold: raised ?? (sc ? raiseNow({scene: sc, hasScarf: has, lifted: false, chanting: false, fullTime: false, arrived: true}) : null)} })(), street: playing ? streetNow() : null, amb: playing || scr === 'dialogue' ? a : null,
         talk: tn && feel && !tk!.script.narration ? {who: tn.who, key: `${tk!.script.who}:${tn.id}:${tn.line}`, mood: feel.mood, gesture: feel.gesture ?? null, you: feel.you, shot: feel.shot, beat: feel.beat ?? null, speak: typingRef.current && (!tn.speaker || (SPEAKER_ALIAS[tn.speaker] ?? tn.speaker) === tn.who) ? 1 : 0} : null}}, live ? (isCrane(scr) && scr !== 'cutscene' && scr !== 'intro' ? Math.min(0.25, real * 2) : real) : 0)
       // the stand breathes with the ball: up as an attack nears a goal, a gasp when it comes to nothing (a goal has its own roar)
       { const cr = stage.crowd(), m = crowdBeat.current

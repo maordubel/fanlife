@@ -16,8 +16,9 @@
  */
 import {CHALLENGES} from './challenge/table'
 import {MISSIONS} from './director'
-import {holdsAtBarrier} from './job'
-import {ALWAYS_DRAWN, BARRIER_BEATS, heldProp, type HoldBeat, type HoldProp, type MatchVisual} from './matchday-day'
+import {endsInside, holdsAtBarrier} from './job'
+import type {Level} from '@/lib/life/rush/level'
+import {ALWAYS_DRAWN, BARRIER_BEATS, canHappen, heldProp, type Drawn, type HoldBeat, type HoldProp, type MatchVisual} from './matchday-day'
 import {actAfterSay} from './script'
 import {ACTS} from './script/types'
 import {TRACKS, stationId} from './tracks'
@@ -29,8 +30,10 @@ export type MatchScene = {
   /** the game the scene plays: an act id, `play:<skill>` for a way played with an ability, or the kind of a challenge that can fail */
   game: string
   visual: MatchVisual
-  /** what is drawn when the visual is not there tonight (no goal of ours, no song): always the floodlights */
-  fallback: MatchVisual
+  /** the moment on a way that lives the night differently (no-ticket's radio: the radio, not the goal) */
+  ways?: Readonly<Record<string, MatchVisual>>
+  /** what is drawn when the moment does not come tonight (no goal of ours on record): always the floodlights */
+  fallback: typeof ALWAYS_DRAWN
   /** the chapter is held at the barrier for the live match (the card, the song, the goal, the whistle are there) */
   barrier: boolean
 }
@@ -71,8 +74,10 @@ function sceneOf(m: Mission): MatchScene {
   // the scene's own game: the first way's mini-game, else what its first way can be failed on
   const plays = m.approaches.map(a => wayPlays(m, a.id))
   const game = plays.find(p => !!p && (ACTS as readonly string[]).includes(p)) ?? plays.find(Boolean) ?? ''
-  const visual: MatchVisual = barrier ? (m.template ? 'goal' : 'surge') : ALWAYS_DRAWN
-  return {hold: {prop, beat}, game, visual, fallback: ALWAYS_DRAWN, barrier}
+  // the moment of its own match: at the barrier, the moment of its beat; anywhere else, the end in song as he arrives
+  const visual: MatchVisual = !barrier ? 'song' : beat === 'walk-out' ? 'card' : beat === 'full-time' ? 'whistle' : beat === 'goal' && m.template ? 'goal' : 'song'
+  const stays = m.approaches.filter(a => a.stays)
+  return {hold: {prop, beat}, game, visual, ...(stays.length ? {ways: Object.fromEntries(stays.map(a => [a.id, 'radio' as const]))} : {}), fallback: ALWAYS_DRAWN, barrier}
 }
 
 /** every match scene of every club and its three things */
@@ -81,8 +86,19 @@ export const isMatchScene = (id: string | null | undefined): boolean => !!id && 
 export const sceneOfId = (id: string | null | undefined): MatchScene | null => (id ? MATCH_SCENES[id] ?? null : null)
 
 /** what is on the glass tonight: the scene's visual when the night has it, else the floodlights that are always drawn */
-export const sceneVisual = (s: MatchScene, tonight: {goal: boolean; song: boolean}): MatchVisual =>
-  (s.visual === 'goal' && !tonight.goal) || (s.visual === 'surge' && !tonight.song) ? s.fallback : s.visual
+export const sceneVisual = (s: MatchScene, approach: string | null | undefined, tonight: {goal: boolean}): Drawn => {
+  const v = visualOn(s, approach)
+  return v === 'goal' && !tonight.goal ? s.fallback : v
+}
+/** the scene's moment on the way he took */
+export const visualOn = (s: MatchScene, approach: string | null | undefined): MatchVisual => (approach && s.ways?.[approach]) || s.visual
+/** the moment can happen on this way (the test of rule A: a declared moment the way cannot show is a bug) */
+export const visualCanHappen = (m: Mission, approach: string): boolean => {
+  const s = MATCH_SCENES[m.id]
+  return !!s && canHappen(visualOn(s, approach), {barrier: holdsAtBarrier(m, approach), archive: !!m.template, stays: !!m.approaches.find(a => a.id === approach)?.stays})
+}
+/** the end goes up with him while he holds his thing up at the ground (stage.ts → crowdUp): the scene's song */
+export const surgeNow = (raised: HoldProp | null): boolean => !!raised
 
 /** the words of the thing he holds up (`story.hold.<prop>`) */
 export const holdWord = (prop: HoldProp | null): string | null => (prop ? `story.hold.${prop}` : null)
@@ -103,3 +119,13 @@ export const arrivesAt = (o: {key: string | null | undefined; last: boolean; sta
 /** how long the thing stays up after the card goes up or he arrives (seconds) */
 export const RAISE_FOR = 3.5
 export {BARRIER_BEATS}
+
+/**
+ * How a matchday chapter's night is lived when its way's steps are done (the runtime's one decision, HoodHost and the
+ * bot playthrough): held at the barrier for the live match ('barrier'); on a way that stays away from the ground, the
+ * match on the radio to the whistle, never held and never "walked out early" ('radio'); else nothing (null).
+ */
+export function nightAtEnd(level: Level, m: Mission, approach: string | null | undefined): 'barrier' | 'radio' | null {
+  if (endsInside(level, m, approach ?? undefined)) return 'barrier'
+  return approach && m.approaches.find(a => a.id === approach)?.stays && holdsAtBarrier(m) ? 'radio' : null
+}

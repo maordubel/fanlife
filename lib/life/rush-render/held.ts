@@ -11,6 +11,13 @@ export type HoldPose = 'celebrate' | 'raise' | null
 /** his pose in the stand: our goal raises him with the whole end; else a match scene's thing goes up when the runtime says so */
 export const holdPose = (o: {roarK: number; raise: boolean; slow: boolean; stand: boolean; ride: boolean}): HoldPose =>
   !o.slow || o.ride ? null : o.roarK > 0.75 && o.stand ? 'celebrate' : o.raise ? 'raise' : null
+/**
+ * How far the end is up: all the way at our goal (or the goal's film), else the breath near a goal, half with the song he
+ * leads, and most of the way with him as he holds his thing up at the ground on a match scene (`surge`: the scene's
+ * song, rule life-matchday-day A). Above 0.25 the terrace lifts its arms; only a goal (above 0.75) lifts him into the air.
+ */
+export const crowdUp = (o: {goal: boolean; danger: number; chant: number; surge: boolean}): number =>
+  o.goal ? 1 : Math.max(o.danger * 0.25, o.chant * 0.5, o.surge ? 0.6 : 0)
 /** the thing drawn in his hand for that pose: the flag or the card (the scarf is shown by the figure itself) */
 export const heldShown = (hold: Held | null | undefined, p: HoldPose): Exclude<Held, 'scarf'> | null => (p && hold && hold !== 'scarf' ? hold : null)
 
