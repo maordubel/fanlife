@@ -1,3 +1,4 @@
+import {MATCH_LOOK as L} from '@/lib/life/hood/acts/scenes/matchLook'
 import * as T from 'three'
 import {makeFigure,kitTexture,pose,disposeFigure} from '@/lib/life/rush-render/figure'
 import {farBodies} from '@/lib/life/rush-render/human/farBody'
@@ -6,17 +7,17 @@ import models from './crewProps.json'
 import {art,order,wave,type Round} from './crewRounds'
 import {clamp} from './crewGame'
 
-const cream='#fff4dc',dark='#202735'
+const cream=L.paper,dark=L.ink
 export function theatre(canvas:HTMLCanvasElement,s:Round,club:string,team:string,athens:boolean,still:boolean,child:boolean){
  const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'low-power'})
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(42,1,.08,85)
  const {id}=s, pitch=id==='cup'||id==='ball', stand=pitch||['drum','ties','quiz'].includes(id)
  const road=['bus','alley','march','convoy'].includes(id), bike=id==='convoy', drawing=art(id)||id==='ties'
  const desk=!stand&&!road&&!drawing&&id!=='care'
- const sky=stand?'#536785':'#bcd6e2'
+ const sky=stand?L.dusk:L.morning
  scene.background=new T.Color(sky);scene.fog=new T.FogExp2(sky,stand?.028:.038)
- scene.add(new T.HemisphereLight('#fff8eb','#9b8591',1.72))
- const sun=new T.DirectionalLight(stand?'#eef5ff':'#ffe6c9',2.1)
+ scene.add(new T.HemisphereLight(L.skylight,L.bounce,1.72))
+ const sun=new T.DirectionalLight(stand?L.floodlight:L.daylight,2.1)
  sun.position.set(-5,8,4);scene.add(sun)
  const own=new Set<T.BufferGeometry|T.Material|T.Texture>()
  function keep<A extends T.BufferGeometry|T.Material|T.Texture>(a:A){own.add(a);return a}
@@ -76,21 +77,21 @@ export function theatre(canvas:HTMLCanvasElement,s:Round,club:string,team:string
    prop('max',-1.75,0,-1.55,3.8).scale.setScalar(.7)
    for(let j=0;j<3;j++)mesh(keep(new T.CylinderGeometry(.15,.21,.115,18)),mat(j===0?team:dark),j*.45,.058,1.85)
    sign('Shelter • Volunteers',0,2.1,-3.7,4.2)
-   for(let j=-20;j<=20;j++)block('#514d4d',j*.18,1,-3.85,.024,2,.024)
+   for(let j=-20;j<=20;j++)block(L.fence,j*.18,1,-3.85,.024,2,.024)
  }
- block(pitch?'#477842':road?'#737076':stand?'#716d71':'#b49d86',0,-.105,0,75,.2,80)
+ block(pitch?L.grass:road?L.street:stand?L.concrete:L.sand,0,-.105,0,75,.2,80)
  if(!stand){
    for(const side of [-1,1])for(let row=0;row<8;row++){
      const x=side*8,z=5-row*5.2,h=7+((row*7+side+2)%5)
-     block(['#cfaf91','#dfcbb1','#ac9283'][row%3]!,x,h/2,z,5,h,5.1)
-     block('#c8b7a5',side*4.77,.08,z,1.5,.16,5.2)
+     block([L.limestone,L.stucco,L.plaster][row%3]!,x,h/2,z,5,h,5.1)
+     block(L.kerb,side*4.77,.08,z,1.5,.16,5.2)
      for(let level=0;level<3;level++){
        for(const off of [-1.4,0,1.4]){
-         block('#434554',side*5.49,1.4+level*3,z+off,.07,1.82,1.08)
-         block('#dad0c1',side*5.43,1.4+level*3,z+off,.08,1.9,.05)
+         block(L.glass,side*5.49,1.4+level*3,z+off,.07,1.82,1.08)
+         block(L.frames,side*5.43,1.4+level*3,z+off,.08,1.9,.05)
        }
        if(level||athens){
-         block('#d3bfab',side*5.05,.48+level*3,z,.94,.18,4.6)
+         block(L.balcony,side*5.05,.48+level*3,z,.94,.18,4.6)
          block(dark,side*4.64,1.26+level*3,z,.06,.05,4.6)
          for(let j=-7;j<=7;j++)block(dark,side*4.64,.9+level*3,z+j*.31,.035,.76,.035)
        }
@@ -98,23 +99,23 @@ export function theatre(canvas:HTMLCanvasElement,s:Round,club:string,team:string
      if(road){const stripe=box(cream,side*1.9,.01,z,.08,.02,2.5);stripe.name='lane';stripe.userData.z=z}
    }
    if(!road){
-     block('#baa38f',0,3,-4.2,12,6,.5)
-     for(let j=-3;j<=3;j++){block('#536371',j*1.55,3.75,-3.89,1.26,1.75,.12);block(cream,j*1.55,3.75,-3.79,.05,1.75,.1)}
+     block(L.wall,0,3,-4.2,12,6,.5)
+     for(let j=-3;j<=3;j++){block(L.shutter,j*1.55,3.75,-3.89,1.26,1.75,.12);block(cream,j*1.55,3.75,-3.79,.05,1.75,.1)}
    }
  }
  if(stand||road){
-   for(let r=0;r<8;r++)block('#958e89',0,r*.34-.17,-9-r,34,.34,1)
+   for(let r=0;r<8;r++)block(L.terrace,0,r*.34-.17,-9-r,34,.34,1)
    for(const x of [-7,7]){
      block(dark,x,4.7,-12,.18,9.4,.18)
      block(dark,x,9,-12,3,1.4,.21)
-     const glow=keep(new T.MeshBasicMaterial({color:'#fffbed'}))
+     const glow=keep(new T.MeshBasicMaterial({color:L.lamp}))
      for(let i=0;i<18;i++)mesh(sphere,glow,x+i%6*.45-1.12,8.52+Math.floor(i/6)*.46,-11.85,.17,.17,.12)
    }
    sign(club,0,1.1,-8.25,5.5)
    for(const x of [-6,6])sign(athens?'ΑΘΗΝΑ':'תל אביב',x,1.1,-8.25,5.5)
    const crowd=farBodies(640)
    keep(crowd.mesh.geometry);keep(crowd.mesh.material);scene.add(crowd.mesh)
-   const tees=[team,cream,dark,team,team,'#b5907c'].map(c=>new T.Color(c))
+   const tees=[team,cream,dark,team,team,L.faded].map(c=>new T.Color(c))
    for(let r=0;r<8;r++)for(let a=-22;a<=22;a++){
      const x=a*.64+Math.sin(a*7+r)*.09
      if(Math.abs(a)%10===6)continue
@@ -141,10 +142,10 @@ export function theatre(canvas:HTMLCanvasElement,s:Round,club:string,team:string
          for(let q=0;q<values.length;q+=3)color.toArray(values,q)
          shape.setAttribute('color',new T.BufferAttribute(values,3));parts.push(shape)
        }
-       const skin=['#ad674d','#dfab86','#93543a'][v]!,top=[team,cream,team][v]!
+       const skin=[L.olive,L.light,L.deep][v]!,top=[team,cream,team][v]!
        part(new T.CylinderGeometry(.235,.176,.62,10).scale(1,1,.69),top,0,1.13,0)
        part(new T.SphereGeometry(.142,10,8).scale(1,1.18,1),skin,0,1.63,0)
-       part(new T.SphereGeometry(.149,10,6,0,Math.PI*2,0,1.59).scale(1,1.04,1.09),['#2a1e1a','#564030','#18161a'][v]!,0,1.69,-.01)
+       part(new T.SphereGeometry(.149,10,6,0,Math.PI*2,0,1.59).scale(1,1.04,1.09),[L.hair,L.brown,L.charcoal][v]!,0,1.69,-.01)
        part(new T.TorusGeometry(.164,.045,5,12).rotateX(1.57),v===0?cream:team,0,1.43,0)
        for(const side of [-1,1]){
          part(new T.CapsuleGeometry(.08,.72,2,7),dark,side*.1,.46,0)
@@ -177,22 +178,22 @@ export function theatre(canvas:HTMLCanvasElement,s:Round,club:string,team:string
  if(pitch){
    for(const x of [-3.6,3.6])block(cream,x,1.2,-6.5,.1,2.4,.1)
    block(cream,0,2.4,-6.5,7.3,.1,.1)
-   for(let j=-20;j<=20;j++)block('#dee0cf',j*.18,1.2,-7,.012,2.4,.012)
-   for(let j=0;j<14;j++)block('#dee0cf',0,j*.18,-7,7.2,.012,.012)
-   for(let j=0;j<7;j++)block('#528349',0,.001,4-j*2,22,.008,1)
+   for(let j=-20;j<=20;j++)block(L.net,j*.18,1.2,-7,.012,2.4,.012)
+   for(let j=0;j<14;j++)block(L.net,0,j*.18,-7,7.2,.012,.012)
+   for(let j=0;j<7;j++)block(L.turf,0,.001,4-j*2,22,.008,1)
    block(cream,0,.012,-6.5,20,.02,.08);block(cream,0,.012,-2.5,11,.02,.07)
  }
  const drum=id==='drum'?mesh(keep(new T.CylinderGeometry(.48,.48,.54,32)),mat(team),.36,.98,1.1):null
  if(drum){drum.rotation.x=.64;mesh(keep(new T.CylinderGeometry(.47,.47,.03,32)),mat(cream),0,.28,0,1,1,1,drum)}
  if(desk){
-   block('#744635',0,.8,.42,3.8,.14,1.28)
+   block(L.oak,0,.8,.42,3.8,.14,1.28)
    for(let j=-1;j<=1;j+=2)block(dark,j*1.63,.37,.45,.12,.8,.85)
-   block('#4c433b',0,1.45,-1.55,5,3,.32)
-   for(let r=0;r<5;r++)for(let a=-8;a<=8;a++)block([team,cream,'#d7a07c','#675656'][Math.abs(3*a+r)%4]!,a*.27,.92+r*.34,-1.31,.235,.3,.22)
+   block(L.shelf,0,1.45,-1.55,5,3,.32)
+   for(let r=0;r<5;r++)for(let a=-8;a<=8;a++)block([team,cream,L.card,L.binding][Math.abs(3*a+r)%4]!,a*.27,.92+r*.34,-1.31,.235,.3,.22)
    sign(id==='kiosk'?(athens?'ΠΕΡΙΠΤΕΡΟ':'הקיוסק של רפי'):club,0,2.85,-1.04,4)
    for(let a=0;a<22;a++)block(a%3===0?team:cream,(a%7-3)*.32,.9+Math.floor(a/7)*.012,.22+Math.floor(a/7)*.21,.26,.02,.17)
-   if(id==='print'){block('#ddd6c9',-.84,1.18,.45,1.14,.6,.74);block(dark,-.84,1.52,.45,1.05,.05,.69)}
-   if(id==='kiosk')for(let a=0;a<5;a++)mesh(keep(new T.CylinderGeometry(.07,.07,.29,14)),mat(a%2?team:'#648479'),a*.18+.32,1.02,.58)
+   if(id==='print'){block(L.copier,-.84,1.18,.45,1.14,.6,.74);block(dark,-.84,1.52,.45,1.05,.05,.69)}
+   if(id==='kiosk')for(let a=0;a<5;a++)mesh(keep(new T.CylinderGeometry(.07,.07,.29,14)),mat(a%2?team:L.tin),a*.18+.32,1.02,.58)
  }
  if(id==='bus'){
    block(team,0,1.44,-6,3.8,2.88,1.95)
@@ -203,7 +204,7 @@ export function theatre(canvas:HTMLCanvasElement,s:Round,club:string,team:string
  const barrier=id==='bus'?box(team,0,.37,-1,1.16,.73,.63):null
  if(barrier)mesh(cube,mat(cream),0,0,.51,1,.16,.03,barrier)
  if(id==='alley'){
-   for(const x of [-1.55,1.55])block('#91745e',x,.52,-1.7,1.4,1.04,2)
+   for(const x of [-1.55,1.55])block(L.crate,x,.52,-1.7,1.4,1.04,2)
    mate.rotation.y=Math.PI/2
  }
  if(ball){
@@ -234,7 +235,7 @@ export function theatre(canvas:HTMLCanvasElement,s:Round,club:string,team:string
      }
    }
  }
- if(id==='drum'||id==='ball')for(const y of [.48,.99])block('#b7b2ac',0,y,-.6,11,.05,.06)
+ if(id==='drum'||id==='ball')for(const y of [.48,.99])block(L.rail,0,y,-.6,11,.05,.06)
  const gate=road?new T.Group():null
  if(gate){
    scene.add(gate)
@@ -244,7 +245,7 @@ export function theatre(canvas:HTMLCanvasElement,s:Round,club:string,team:string
  }
  const shade=paper(128,128)
  const grad=shade.ctx.createRadialGradient(64,64,2,64,64,64)
- grad.addColorStop(0,'rgba(27,16,23,.59)');grad.addColorStop(1,'rgba(27,16,23,0)')
+ grad.addColorStop(0,L.shadow);grad.addColorStop(1,L.fade)
  shade.ctx.fillStyle=grad;shade.ctx.fillRect(0,0,128,128);shade.m.transparent=true;shade.m.depthWrite=false
  const shadows=[...actors,...(dog?[dog]:[])].map(o=>{
    const m=mesh(plane,shade.m,0,.028,0,1.24,1.65);m.rotation.x=-Math.PI/2
