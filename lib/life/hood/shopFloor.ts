@@ -1,0 +1,84 @@
+/**
+ * LIFE · SHOPPING ON FOOT (owner, 22.12.2026: "the most realistic buying, a true experience of walking in a shop"). Pure.
+ *
+ * What stands on each display slot, and what his hands are doing. `fillSlots` puts the shop's goods on the plan's slots;
+ * `step` is the whole visit: he faces a thing, takes it, turns it, carries it to the mirror, lays it over his arm, hangs
+ * it back, puts it on the counter, pays, walks out with the bag. Money moves only in `stores.commit`, which the host calls
+ * when `paid` is stepped; real products never reach that till (rule `life-shops-apart`).
+ */
+import type {ShopId} from './places/shop'
+import type {ShopSlot, SlotKind} from './shopSlots'
+import type {Item, Store} from './stores'
+import type {GoodForm, RealGood} from './realGoods'
+import {bagAdd, bagDrop, merchantOf, NO_BAGS, openTo, type BagId, type Bags} from './merchants'
+
+export type FloorForm = GoodForm | 'shirt' | 'scarf'
+export type FloorGood = {key: string; form: FloorForm; /** null: drawn by the renderer in the club's colours */ src: string | null; real: RealGood | null; item: Item | null}
+export type Placed = {slot: ShopSlot; good: FloorGood}
+
+const TAKES: Record<SlotKind, readonly FloorForm[]> = {
+  hang: ['tee', 'hoodie', 'jacket', 'tote', 'shirt'], dress: ['hoodie', 'jacket', 'tee', 'shirt'], fold: ['tee', 'hoodie', 'jacket', 'towel', 'shirt'],
+  cap: ['cap'], shelf: ['mug', 'pillow', 'puzzle', 'case', 'book', 'sticker', 'other'], scarf: ['scarf'], frame: ['frame', 'poster'],
+}
+export const goodOfItem = (i: Item): FloorGood => ({key: i.key, form: i.type === 'shirt' ? 'shirt' : i.id, src: i.type === 'shirt' ? i.kit.src : null, real: null, item: i})
+export const goodOfReal = (r: RealGood): FloorGood => ({key: r.key, form: r.form, src: r.pic, real: r, item: null})
+/** a real product takes at most this share of a kind's slots: the store's own shelves never empty of in-game goods */
+export const REAL_SHARE = 0.5
+
+/** the goods on the slots: from eighteen the FAN LIFE store's real products take the lead slots, the shop's in-game goods the rest */
+export function fillSlots(shop: ShopId, slots: readonly ShopSlot[], store: Store, real: readonly RealGood[], age: number): Placed[] {
+  const out = new Map<string, FloorGood>(), kinds = [...new Set(slots.map(s => s.kind))]
+  const pool = shop === 'fanlife' && openTo('fanlife-real', age) ? real.map(goodOfReal) : [], used = new Set<string>()
+  for (const k of kinds) {
+    const of = slots.filter(s => s.kind === k).sort((a, b) => Number(!!b.lead) - Number(!!a.lead))
+    // a frame or a shelf has no in-game goods of its own, so real ones may fill it; a hanger, a table, a stand is shared
+    const max = k === 'frame' || k === 'shelf' ? of.length : Math.ceil(of.length * REAL_SHARE)
+    let n = 0
+    for (const s of of) { if (n >= max) break; const g = pool.find(x => !used.has(x.key) && TAKES[k].includes(x.form)); if (!g) break; used.add(g.key); out.set(s.id, g); n++ }
+  }
+  const win = store.window?.item ?? null, wall = [...(win ? [win as Item] : []), ...store.wall.filter(i => i.key !== win?.key)].filter(i => i.type === 'shirt').map(goodOfItem)
+  const acc = (id: 'scarf' | 'cap') => { const a = store.accessories.find(x => x.id === id); return a ? goodOfItem(a) : null }
+  let i = 0
+  for (const s of [...slots].sort((a, b) => Number(!!b.lead) - Number(!!a.lead))) {
+    if (out.has(s.id)) continue
+    const g = s.kind === 'scarf' ? acc('scarf') : s.kind === 'cap' || s.kind === 'shelf' ? acc('cap') : wall.length ? wall[i++ % wall.length]! : null
+    if (g) out.set(s.id, g)
+  }
+  return slots.flatMap(slot => { const good = out.get(slot.id); return good ? [{slot, good}] : [] })
+}
+
+export type View = 'floor' | 'hand' | 'details' | 'mirror' | 'counter' | 'paid' | 'terminal'
+export type Floor = {
+  view: View
+  /** what is in his hands, and the slot it came off (that slot stands empty while he has it) */ hand: {key: string; slot: string} | null
+  /** over his arm: each merchant's goods in its own bag */ bags: Bags
+  /** the slot each carried thing came off, so it goes back to its own place */ from: Readonly<Record<string, string>>
+  /** the paper bag he walks out with, and whose it is */ carrying: ShopId | null
+}
+export const FLOOR0: Floor = {view: 'floor', hand: null, bags: NO_BAGS, from: {}, carrying: null}
+export type FloorEvent =
+  | {t: 'take'; key: string; slot: string} | {t: 'back'} | {t: 'arm'; age: number} | {t: 'details'} | {t: 'close'} | {t: 'mirror'} | {t: 'counter'} | {t: 'terminal'}
+  | {t: 'drop'; key: string} | {t: 'paid'; shop: ShopId} | {t: 'left'; /** past the door: what is not paid stays */ shop: ShopId}
+
+export const bagOf = (key: string): BagId | null => merchantOf(key)?.bag ?? null
+const without = (r: Readonly<Record<string, string>>, key: string) => { const {[key]: _, ...rest} = r; return rest }
+
+export function step(f: Floor, e: FloorEvent): Floor {
+  switch (e.t) {
+    case 'take': return f.view === 'floor' && !f.hand ? {...f, view: 'hand', hand: {key: e.key, slot: e.slot}} : f
+    case 'back': return {...f, view: 'floor', hand: null}
+    case 'arm': { if (!f.hand) return f; const bag = bagOf(f.hand.key), bags = bag ? bagAdd(f.bags, bag, f.hand.key, e.age) : f.bags
+      return bags === f.bags ? {...f, view: 'floor', hand: null} : {...f, view: 'floor', hand: null, bags, from: {...f.from, [f.hand.key]: f.hand.slot}} }
+    case 'details': return f.hand ? {...f, view: 'details'} : f
+    case 'mirror': return f.view === 'counter' ? f : {...f, view: 'mirror'}
+    case 'counter': return {...f, view: 'counter'}
+    case 'terminal': return {...f, view: 'terminal'}
+    case 'close': return {...f, view: f.view === 'details' && f.hand ? 'hand' : f.view === 'mirror' && f.hand ? 'hand' : 'floor'}
+    case 'drop': { const bag = bagOf(e.key); return bag ? {...f, bags: bagDrop(f.bags, bag, e.key), from: without(f.from, e.key)} : f }
+    case 'paid': return {...f, view: 'paid', carrying: e.shop, bags: {...f.bags, [e.shop]: []}, from: Object.fromEntries(Object.entries(f.from).filter(([k]) => bagOf(k) !== e.shop))}
+    // nothing unpaid leaves the shop: the arm and the hands are empty past the door; the real list is only a list and stays
+    case 'left': return f.hand || f.bags[e.shop].length || f.view !== 'floor' ? {...f, view: 'floor', hand: null, bags: {...f.bags, [e.shop]: []}, from: Object.fromEntries(Object.entries(f.from).filter(([k]) => bagOf(k) !== e.shop))} : f
+  }
+}
+/** the slots standing empty: what is in his hands, and what is over his arm */
+export const emptied = (f: Floor): string[] => [...(f.hand ? [f.hand.slot] : []), ...Object.values(f.from)]
