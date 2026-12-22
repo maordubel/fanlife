@@ -1,0 +1,11 @@
+{
+ "frames": [
+  {
+   "name": "diag-street-gate7",
+   "query": "club=hapoel-tel-aviv&city=1&born=1977&clock=16:00&quality=lite",
+   "js": "(() => { window.__hoodShell.patch({age:11});\n const P = WebGL2RenderingContext.prototype, seen = new Set(), bad = [], use = P.useProgram;\n P.useProgram = function (p) { if (p && !seen.has(p)) { seen.add(p); if (!this.getProgramParameter(p, this.LINK_STATUS)) { const sh = this.getAttachedShaders(p) || []; const src = sh.map(s => this.getShaderSource(s) || '').join('\\n'); const defs = (src.match(/#define (SHADER_NAME \\w+|USE_[A-Z_]+|[A-Z_]+_UV \\w+|NUM_[A-Z_]+ \\d+)/g) || []).map(d => d.slice(8)).join(','); bad.push((this.getProgramInfoLog(p) || '').slice(0, 160) + ' | ' + defs.slice(0, 500) + ' | ' + sh.map(s => (this.getShaderInfoLog(s) || '').slice(0, 160)).join(' / ')) } } return use.call(this, p) };\n setTimeout(() => { let ppl = null; try { ppl = window.__hoodPeople ? window.__hoodPeople(4) : 'none' } catch (e) { ppl = String(e) } const msg = JSON.stringify({bad, n: seen.size, ppl}); for (let i = 0; i < msg.length && i < 8000; i += 270) { const part = msg.slice(i, i + 270); setTimeout(() => { throw new Error('D' + i + ':' + part) }, 0) } }, 9000);\n const D=H.level.hood.city.district,G=D.groundShape,X=G.map(p=>p.x),Z=G.map(p=>p.z),cx=(Math.min(...X)+Math.max(...X))/2,cz=(Math.min(...Z)+Math.max(...Z))/2,r=D.turn*Math.PI/180,at=(x,z,k)=>({x:x*Math.cos(r)+z*Math.sin(r)+(k?cx:0),z:-x*Math.sin(r)+z*Math.cos(r)+(k?cz:0)}); const p=at(62,8,1),d=at(-0.35,-1,0); return {x:p.x,z:p.z,heading:Math.atan2(d.x,d.z)} })()",
+   "wait": 15000,
+   "ui": false
+  }
+ ]
+}
