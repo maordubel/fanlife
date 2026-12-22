@@ -179,7 +179,7 @@ const EN = {
   'story.s.lead-the-way.dad': '“What did I tell you, your first time? Tell them that.”', 'story.s.lead-the-way.mate': '“Is that them? Small. Were we that small?”',
   /* 8 · the-banner */
   'story.m.the-banner.title': 'The Banner',
-  'story.m.the-banner.offer': '“Last home game. We should have a banner. A real one. I’ve got an idea and no paint.”',
+  'story.m.the-banner.offer': '“There’s a home game coming. We should have a banner. A real one. I’ve got an idea and no paint.”',
   'story.m.the-banner.again': '“Paint and a sheet. I’ll bring the idea.”', 'story.m.the-banner.done': '“They saw it. I swear the whole end saw it.”',
   'story.m.the-banner.a.buy-paint': 'Buy paint at the kiosk', 'story.m.the-banner.a.art-room': 'Ask at school for what the art room can spare', 'story.m.the-banner.a.old-sheets': 'Ask {neighbour} for an old sheet',
   'story.m.the-banner.c': 'It dries overnight. In the morning one letter is plainly the wrong way round.',

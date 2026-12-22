@@ -18,6 +18,11 @@ import {joinChant, newTerrace, terraceFlags} from '@/lib/life/hood/terrace'
 import {NIGHT_WORDS} from '@/lib/life/hood/story/night-words'
 import {PAYOFF_WORDS} from '@/lib/life/hood/story/payoff-words'
 import {carryOn, failOf, witnessFlag} from '@/lib/life/hood/story/miss'
+import {contextOf} from '@/scripts/life/master/build'
+import {loadClubBase} from '@/lib/clubs/resolver'
+import {englishClub} from '@/lib/clubs/english'
+import {rushView} from '@/lib/clubs/life/rush'
+import {kindsOf, sideOf} from '@/lib/life/rush/archive'
 import type {Mission, StoryState} from '@/lib/life/hood/story/types'
 
 const byId = new Map(LIFE_MISSIONS.map(m => [m.id, m]))
@@ -164,6 +169,8 @@ const LEFT_HIM: Readonly<Record<string, Is>> = {
   hpt: is('track:hpt-final:way', 'tickets'), aek: s => is('track:aek-return-it', 'halves')(s) || is('track:aek-return-it:way', 'tear')(s),
   ata: is('track:ata-dont-throw', 'give-back'), par: is('track:par-after-the-lead', 'chalk-back'),
 }
+/** the pocket thing went in halves before he meets the stranger at 27 (the box one is found at 54: two different moments) */
+const TORN_BY_THEN: Readonly<Record<string, Is>> = {aek: s => is('track:aek-return-it', 'halves')(s) || is('track:aek-return-it:way', 'tear')(s)}
 const CLAIMS: Record<string, Claim[]> = {
   'story.pay.led': [['he led the end', is('terrace:led', 'yes')], present('f17-almost')],
   'story.pay.led.late': [['he led the end', is('terrace:led', 'yes')], present('f28-their-first')],
@@ -175,7 +182,8 @@ const CLAIMS: Record<string, Claim[]> = {
   'story.pay.square.given': [['the mate got it', is('script:F06:last', 'given')]],
   'story.pay.square.kept': [['he kept it', is('script:F06:last', 'kept')], ['the kid went without', not(is('script:F06:last', 'kid'))]],
   ...Object.fromEntries(Object.entries(CLUB_THINGS).flatMap(([k, t]) => [
-    [`story.pay.f16.${k}`, [['he has it on him', holds(t.pocket)], ['he showed it', is('story:met:f16-bigger', 'show')]]],
+    [`story.pay.f16.${k}`, [['he has it on him', holds(t.pocket)], ['it is whole', not(TORN_BY_THEN[k] ?? (() => false))], ['he showed it', is('story:met:f16-bigger', 'show')]]],
+    ...(t.torn ? [[t.torn.key, [['he has half of it', TORN_BY_THEN[k]!], ['he showed it', is('story:met:f16-bigger', 'show')]]]] : []),
     [`story.pay.f29.${k}`, [['it is in his box', holds(t.box)], ['it never left him', not(LEFT_HIM[k] ?? (() => false))], ['the box was opened', not(is('script:F29:start', 'closed'))]]],
   ])),
   ...Object.fromEntries(Object.entries(LOCAL_SEEN).flatMap(([id, l]) => l.turns.map(v => [`story.pay.${id}.${v}`, [[`he chose ${v}`, is(`story:met:${id}`, v)]]]))),
@@ -187,18 +195,18 @@ const CLAIMS: Record<string, Claim[]> = {
 }
 /** read, one by one: they claim nothing about where he was, who came with him or what he still has */
 const CLAIM_NOTHING = [
-  ...['the-way-in', 'no-ticket', 'first-away', 'too-dear', 'the-end', 'away-abroad', 'the-new-gate', 'nobody-went-home'].flatMap(n => [...NEEDS.map(x => `story.m.${n}-${x}.offer`), `story.m.${n}-monday.offer`, `story.m.${n}-monday.aftermath`]),
+  ...['the-way-in', 'no-ticket', 'first-away', 'too-dear', 'the-end', 'away-abroad', 'the-new-gate', 'nobody-went-home'].flatMap(n => [...NEEDS.map(x => `story.m.${n}-${x}.offer`).filter(k => !['story.m.first-away-people.offer', 'story.m.first-away-thing.offer'].includes(k) && !k.startsWith('story.m.away-abroad-')), `story.m.${n}-monday.offer`, `story.m.${n}-monday.aftermath`]),
   'feel.v.local-hpt.accept', ...['clean', 'slip'].flatMap(k => [2, 3, 4].map(i => `feel.v.${k}.${i}`)),
   ...['f14-evening', 'f15-trusted', 'f16-bigger', 'f18-diary', 'f22-left', 'f24-elsewhere', 'f25-ordinary', 'f30-tickets', 'f31-chosen'].flatMap(id => ['offer', 'again', 'done', 'aftermath'].map(x => `story.m.${id}.${x}`)),
-  'story.m.ul04-shove.done', 'story.m.ul05-banner.done', 'story.m.m04-last-square.offer', 'story.m.ata-third-drawing.offer', 'story.m.ata-third-drawing.again', 'story.m.fen-unsent.offer',
+  'story.m.ul04-shove.done', 'story.m.ul05-banner.done', 'story.m.m04-last-square.offer', 'story.m.fen-unsent.offer',
   // the stations' own asks, turns and second voices: said while the scene is on, about what is in front of him
   'story.m.aek-return-it.c', 'story.m.aek-return-it.offer', 'story.m.aek-six-results.again', 'story.m.aek-six-results.offer', 'story.m.cel-folding-chair.c',
-  'story.m.cel-two-names.again', 'story.m.cel-two-names.offer', 'story.m.f14-evening.c', 'story.m.f15-trusted.c', 'story.m.f16-bigger.c', 'story.m.f24-elsewhere.c',
-  'story.m.f31-chosen.c', 'story.m.fen-agreed-ring.again', 'story.m.fen-agreed-ring.offer', 'story.m.fen-dads-side.again', 'story.m.fen-dads-side.offer',
-  'story.m.hpt-but-we-won.again', 'story.m.md05-kickoff.title', 'story.m.par-after-the-lead.again', 'story.m.par-after-the-lead.offer', 'story.m.par-chalk.again',
-  'story.m.par-chalk.offer', 'story.m.par-empty-side.again', 'story.m.par-empty-side.offer', 'story.m.par-when-to-cheer.c', 'story.m.par-when-to-cheer.c.mark-it',
+  'story.m.cel-two-names.again', 'story.m.cel-two-names.offer', 'story.m.f14-evening.c', 'story.m.f15-trusted.c', 'story.m.f16-bigger.c', 
+  'story.m.f31-chosen.c', 'story.m.fen-agreed-ring.again', 'story.m.fen-dads-side.again', 'story.m.fen-dads-side.offer',
+  'story.m.md05-kickoff.title', 'story.m.par-after-the-lead.again', 'story.m.par-chalk.again',
+  'story.m.par-chalk.offer', 'story.m.par-when-to-cheer.c', 'story.m.par-when-to-cheer.c.mark-it',
   'story.m.par-when-to-cheer.c.say-it', 'story.m.raj-empty-bench.c', 'story.m.raj-empty-bench.c.leave-early', 'story.m.raj-empty-bench.c.to-the-end',
-  'story.m.raj-stamp.again', 'story.m.raj-stamp.offer', 'story.m.stp-backwards.again', 'story.m.stp-backwards.offer', 'story.m.stp-black-card.again',
+  'story.m.raj-stamp.again', 'story.m.stp-backwards.again', 'story.m.stp-backwards.offer', 'story.m.stp-black-card.again',
   'story.m.stp-black-card.c.keep-whole', 'story.m.stp-black-card.c.two-postcards', 'story.m.stp-black-card.offer', 'story.m.stp-next-hands.c',
   'story.m.stp-next-hands.c.down-now', 'story.m.stp-next-hands.c.up-now', 'story.m.zri-six-marks.again', 'story.m.zri-six-marks.offer', 'story.m.zri-two-witnesses.c',
   'story.m.zri-two-witnesses.c.no-verdict', 'story.m.zri-two-witnesses.c.settle-it', 'story.m.zri-which-cup.again', 'story.m.zri-which-cup.c',
@@ -208,7 +216,112 @@ const CLAIM_NOTHING = [
   'story.s.oly-unfold.screen.mate', 'story.s.raj-changed-hand.record.kiosk', 'story.s.raj-two-sides.relay.neighbour', 'story.s.zri-two-witnesses.a-line-each',
   'story.s.zri-two-witnesses.a-line-each.neighbour',
 ]
+
+/* ── ROUND, PLACE AND FIRST TIME (second review, 22.12.2026) ─────────────────────────────────────────────────────────
+ * One shared line is said in twelve lives, and each stands on its own archive night. A line that names a round (a final,
+ * a semi), a place (abroad, away, a home game, a train, over there) or a first time may not sit in the list above as
+ * "claims nothing". Every such line of the whole story, not only the overhaul's, stands here with what it says, and is
+ * held against the night (and the earlier visits) of every club that has one. `about` is a line that is not about this
+ * life's match at all, read, with its reason. */
+const ROUND = /\b(?:semi|quarter)(?:-?finals?)?\b|\bfinals?\b(?! (?:whistle|proof|score|heat|sticker))/i
+const PLACE = /\babroad\b|\bover there\b|\bpassports?\b|\bborder\b|\bforeign\b|\banother country\b|\btrains?\b|\bto sleep on\b|\b(?:the|an|your|their) away\b(?! (?:shirt|seat))|\baway (?:end|games?|trip|match|days?|leg|night|list|one|tickets?|bus|defeat)\b|\b(?:real|first) away\b|\bhome (?:game|match|leg|end|tie)\b/i
+const FIRST = /\bfirst (?:time|match|game|away|night|visit)\b|\bnever been\b|\bnever seen (?:it|a match)\b/i
+const guarded = (t: string): boolean => ROUND.test(t) || PLACE.test(t) || FIRST.test(t)
+type Said = 'final' | 'before-final' | 'away' | 'abroad' | 'home' | 'first-inside' | 'first-away'
+/** a final whose own row names only the competition: the match that decided the 2023/24 UEFA Europa League (Dublin) */
+const RECORDED_FINAL: ReadonlySet<string> = new Set(['2024-05-22'])
+/** the lines about a night, by the scene whose night it is */
+const SAID: Readonly<Record<string, readonly [Said, string]>> = {
+  ...Object.fromEntries(['story.m.first-away-thing.offer', 'story.heist.first-away.word', 'story.miss.first-away'].map(k => [k, ['away', 'first-away']])),
+  ...Object.fromEntries(['story.m.first-away.offer', 'story.s.first-away.mate', 'story.m.first-away-people.offer', 'story.s1.S1E5.tease'].map(k => [k, ['first-away', 'first-away']])),
+  ...Object.fromEntries(['story.m.away-abroad.offer', 'story.m.away-abroad.again', 'story.m.away-abroad.done', 'story.heist.away-abroad.word', 'story.heist.away-abroad.first', 'story.s.heist.away-abroad.road',
+    'story.m.away-abroad-money.offer', 'story.m.away-abroad-people.offer', 'story.m.away-abroad-thing.offer'].map(k => [k, ['abroad', 'away-abroad']])),
+  ...Object.fromEntries(['story.m.dads-last-away.offer', 'story.m.dads-last-away.again', 'story.gold.the-armchair.let-him'].map(k => [k, ['away', 'dads-last-away']])),
+  ...Object.fromEntries(['story.s.the-promise.neighbour', 'story.heist.the-promise.word', 'story.m.the-calendar.offer.club', 'story.m.the-calendar.offer.both'].map(k => [k, ['final', 'the-promise']])),
+  'story.m.the-banner.offer': ['home', 'the-banner'], 'story.m.m24-two-tickets.title': ['away', 'dads-last-away'],
+  // the clubs' own stations
+  'story.pay.f16.pao': ['final', 'pao-first-look'], 'story.m.pao-first-look.offer': ['final', 'pao-first-look'], 'story.m.pao-first-look.aftermath.way.front-place': ['final', 'pao-first-look'], 'story.keep.cup-final-ticket': ['final', 'pao-first-look'],
+  'story.pay.f29.hpt': ['final', 'hpt-final'], 'story.keep.final-stub': ['final', 'hpt-final'], 'story.m.hpt-but-we-won.offer': ['final', 'hpt-final'], 'story.m.hpt-but-we-won.again': ['final', 'hpt-final'],
+  'story.m.hpt-scarf.done': ['before-final', 'hpt-scarf'], 'story.s.hpt-scarf.end': ['before-final', 'hpt-scarf'], 'story.keep.home-leg-ticket': ['home', 'hpt-but-we-won'], 'feel.cb.hpt-clippings.paste-one': ['away', 'hpt-rotterdam'],
+  'story.m.oly-hands-up.offer': ['final', 'oly-hands-up'], 'story.m.oly-hands-up.again': ['final', 'oly-hands-up'], 'story.m.oly-fold.offer': ['first-inside', 'oly-fold'],
+  'story.m.aek-empty-side.offer': ['away', 'aek-other-room'], 'story.m.aek-empty-side.c.keep-pencil': ['away', 'aek-other-room'],
+  'feel.cb.pao-circle.keep-page': ['away', 'pao-circle'], 'story.track.panathinaikos.link': ['away', 'pao-circle'], 'story.keep.away-note': ['away', 'pao-circle'],
+  'story.m.ata-dont-throw.offer': ['before-final', 'ata-dont-throw'], 'story.m.ata-dont-throw.aftermath.way.unfold': ['before-final', 'ata-dont-throw'], 'story.m.ata-third-drawing.offer': ['final', 'ata-third-drawing'], 'story.m.ata-third-drawing.again': ['final', 'ata-third-drawing'],
+  'story.m.par-empty-side.offer': ['before-final', 'par-empty-side'], 'story.m.par-empty-side.again': ['before-final', 'par-empty-side'], 'story.m.par-after-the-lead.offer': ['final', 'par-after-the-lead'], 'story.track.partizan-belgrade.link': ['final', 'par-after-the-lead'],
+  'story.m.fen-agreed-ring.offer': ['first-inside', 'fen-agreed-ring'], 'story.m.raj-stamp.offer': ['first-inside', 'raj-stamp'],
+  'story.canon.cb.radio': ['final', 'hta-sixteen-years'], 'story.canon.cb.walked-ahead': ['final', 'hta-sixteen-years'],
+}
+/** read, one by one: not about the match of the night he is living */
+const ABOUT: readonly [reason: string, keys: RegExp][] = [
+  ['someone else’s first time (the baby, the cousin, the small one, the next generation, the neighbour, Dad)', /^story\.(m\.(sunday-table\.offer|who-holds-the-tickets\.c|local-hpt\.offer|m23-eye-level\.aftermath|f28-their-first\.\w+|lead-the-way\.offer|her-seat\.aftermath|train-debut\.\w+|coach-rotate\.aftermath|arc-c-crest\.aftermath)|s\.(who-holds-the-tickets\.neighbour|old-photo\.dad|lead-the-way\.dad)|mem\.small-shirt\.old|end\.became\.family\.line|keep\.(hug-ticket|w-child-first-match-memory))$/],
+  ['the European away day with Dad every life ends on: it is on no archive night', /^(story\.(m\.last-(knock|away)\..+|s\.last-knock\.knock|keep\.(two-away-tickets|away-tickets|the-last-away)|promise\.the-last-away|end\.company\..+|act\.(concourse-walk|pocket-check)\..+)|feel\.cb\.(?!hpt-clippings|pao-circle|aek-)[\w-]+\.[\w-]+)$/],
+  ['away games in general, or another away day of his life, never this night', /^story\.(m\.(grounded\.offer|arc-a-raid\.offer|drive-own-car\.aftermath)|pay\.square\.(kid|given)|keep\.away-ticket|route\.away|end\.became\.traveller|gold\.flag\.scarf-abroad)$/],
+  ['the small one’s cup game, a scene that stands on no archive night', /^story\.m\.cup-the-final\.\w+$/],
+  ['both matches of a group, or the first leg’s pencil: the scene’s own object', /^(story\.m\.(aek-six-results\.c\.away-first|local-pao\.title|local-par\.again|ata-third-drawing\.done)|feel\.cb\.aek-six-results\.away-first)$/],
+  ['living or working in another country, not a match', /^story\.(m\.(r-abroad-\w+|life-adaptor|away-somewhere|bus-saturday)\..+|path\.T21|end\.became\.exile\.line|giver\.nico\.voice|keep\.w-abroad-first-home-photo)$/],
+  ['the words mean something else: a drill, a border of cloth, a mark, a car, a board, money, the street wall', /^(story\.(act\.(dust-trials\.verb|exhibition\.detail)|m\.(street-the-name\.c|hall-small-to-sew\.aftermath|open-wall\.aftermath|bio-yard\.c\.pass-it|drive-the-retest\.aftermath)|s\.drive-own-car\.cousin|narr\.new-day\.young\.2|mem\.act\.timetable\.read|keep\.yard-debut)|feel\.open\.1)$/],
+  ['he reads it from a phone, away from the ground', /^story\.m\.f24-elsewhere\.c$/],
+]
+const about = (k: string): string | undefined => ABOUT.find(([, r]) => r.test(k))?.[0]
 for (const k of CLAIM_NOTHING) CLAIMS[k] = []
+for (const k of [...Object.keys(NIGHT_WORDS), ...Object.keys(PAYOFF_WORDS)]) if (SAID[k] || about(k)) CLAIMS[k] ??= []
+
+describe('a round, a place and a first time are true on every club’s own night', () => {
+  it('no line with such a word is filed as claiming nothing, and every one in the story is held to a night or read with a reason', () => {
+    expect(CLAIM_NOTHING.filter(k => guarded(W[k]!))).toEqual([])
+    const keys = Object.keys(W).filter(k => guarded(W[k]!))
+    expect(keys.filter(k => !SAID[k] && !about(k)).map(k => `${k}: ${W[k]}`)).toEqual([])
+    expect(keys.filter(k => SAID[k] && about(k))).toEqual([])
+    expect(Object.keys(SAID).filter(k => !W[k] || !guarded(W[k]!))).toEqual([])
+    expect(ABOUT.filter(([, r]) => !keys.some(k => r.test(k))).map(a => a[0])).toEqual([])
+  })
+  it('Hebrew and Greek do not say a final, a first time or abroad where the English does not', () => {
+    const he = JSON.parse(readFileSync('lib/life/hood/i18n/he.json', 'utf8')) as Record<string, string>, el = JSON.parse(readFileSync('lib/life/hood/i18n/el.json', 'utf8')) as Record<string, string>
+    const bad: string[] = []
+    for (const [k, t] of Object.entries(W)) {
+      const h = he[k] ?? '', g = el[k] ?? ''
+      if (!/\b(?:semi|quarter|finals?|finale)\b|final/i.test(t) && (/(^|[^א-ת])[ובלמכש]?ה?גמר([^א-ת]|$)/.test(h) || /τελικ(ός|ό|ού|οί|ούς)(?![α-ωά-ώ])/i.test(g.replace(/τελικό σφύριγμα/gi, '')))) bad.push(k)
+      if (!/first|never/i.test(t) && (/פעם (ה)?ראשונה/.test(h) || /πρώτη (του |σου )?φορά/i.test(g))) bad.push(k)
+      if (!/abroad|country|foreign|border|overseas|away/i.test(t) && (/חו״ל/.test(h) || /εξωτερικ/i.test(g))) bad.push(k)
+    }
+    expect(bad).toEqual([])
+  })
+  it('every club: its archive night (round, side, Europe) and its earlier visits hold each of them', async () => {
+    const wrong: string[] = []
+    const inside = (m: Mission): boolean => m.day === 'matchday' && (m.place === 'ground' || [m.converge, ...m.approaches.flatMap(a => a.steps)].some(s => s.do === 'reach' && s.at === 'ground'))
+    for (const t of TRACKS) {
+      const {nights, id} = await contextOf(t.club), club = await loadClubBase(id), view = rushView(englishClub(club!.data))
+      const own = new Set(t.stations.map(s => stationId(t, s))), stand = new Set(t.stations.filter(s => s.where === 'stand' || s.where === 'away').map(s => stationId(t, s)))
+      const mine = (m: Mission): boolean => (own.has(m.id) ? stand.has(m.id) : !TRACKS.some(o => o.stations.some(s => stationId(o, s) === m.id)) && !m.id.startsWith('local-') && inside(m))
+      // the shared chapters he is inside for, before a given scene (his club's stations come in their own order)
+      const order = t.stations.map(s => stationId(t, s))
+      const earlier = (x: string) => LIFE_MISSIONS.filter(m => m.id !== x && mine(m) && (m.age < byId.get(x)!.age || (m.age === byId.get(x)!.age && own.has(m.id) && order.indexOf(m.id) < order.indexOf(x))))
+      // the lines a night's scene says about itself count for every club that lives it, dated or not
+      for (const [k, [says, scene]] of Object.entries(SAID)) {
+        const lives = own.has(scene) || !TRACKS.some(o => o.stations.some(s => stationId(o, s) === scene))
+        if (!lives) continue
+        const n = nights[scene], kinds = n ? kindsOf(n, view) : [], side = n ? sideOf(n, view.ownNames) : null
+        // the scoreline row may leave the round out where another row of the same day records it
+        const final = (kinds.includes('final') || (!!n?.on && view.anchors.some(a => a.on === n.on && kindsOf(a, view).includes('final'))) || RECORDED_FINAL.has(n?.on ?? '')) && !/semi|quarter|yar[ıi] final|çeyrek/i.test(n!.hint)
+        const no = (why: string) => wrong.push(`${t.key} ${k} says ${says}: ${why}`)
+        if (says === 'first-inside') { const e = earlier(scene).map(m => m.id); if (e.length) no(`already inside at ${e.join()}`) }
+        // (a derby at the other end of his own town is not a trip: only the coach nights and the away stations count)
+        if (says === 'first-away') { const e = earlier(scene).filter(m => t.stations.some(s => stationId(t, s) === m.id && s.where === 'away') || ['away-pen', 'away-day'].includes(m.template ?? '')).map(m => m.id); if (e.length) no(`already away at ${e.join()}`) }
+        if (!n) continue
+        const row = `${n.on ?? n.year} ${n.title} [${n.hint}]`
+        if (says === 'final' && !final) no(row)
+        if (says === 'before-final' && final) no(row)
+        if ((says === 'away' || says === 'first-away') && side !== 'away') no(row)
+        if (says === 'home' && side === 'away') no(row)
+        if (says === 'abroad' && (side === 'home' || !kinds.includes('europe'))) no(row)
+      }
+      // the night the whole chapter is abroad for: never one at his own ground
+      const a = nights['away-abroad']
+      if (a) expect(sideOf(a, view.ownNames), `${t.key} away-abroad ${a.title}`).not.toBe('home')
+    }
+    expect(wrong).toEqual([])
+  }, 300000)
+})
 
 const seen = new Set<string>(), lies = new Set<string>()
 const hold = (s: StoryState, keys: readonly string[]) => { for (const k of keys) { seen.add(k); for (const [says, ok] of CLAIMS[k] ?? []) if (!ok(s)) lies.add(`${k}: ${says}`) } }

@@ -199,7 +199,7 @@ export const TRACK_WORDS: Record<string, string> = {
   'story.miss.cel-way-home': 'The bus left with a seat still empty.', 'story.miss.cel-way-home.hint': '“Ask the one with the flag. He sees everybody.”',
 
   /* st-pauli */
-  'story.m.stp-backwards.title': 'What It Says Backwards', 'story.m.stp-backwards.offer': '“First time in. From here the big sign reads backwards. Learn the letters, and we make our own at home.”', 'story.m.stp-backwards.again': '“Home, and the cardboard letters. The right way round this time.”', 'story.m.stp-backwards.done': '“Read it out loud.”',
+  'story.m.stp-backwards.title': 'What It Says Backwards', 'story.m.stp-backwards.offer': '“From here the big sign reads backwards. Learn the letters, and we make our own at home.”', 'story.m.stp-backwards.again': '“Home, and the cardboard letters. The right way round this time.”', 'story.m.stp-backwards.done': '“Read it out loud.”',
   'story.m.stp-backwards.a.glue-lines': 'Match the cardboard letters by the glue lines', 'story.m.stp-backwards.a.read-aloud': 'Ask Dad to read it out', 'story.s.stp-backwards.read-aloud': '“From this side it says nothing. Turn it.”', 'story.s.stp-backwards.end': '“That letter is yours now.”',
   'story.m.stp-backwards.c': 'One letter is upside down.', 'story.m.stp-backwards.c.letter-upside-down': 'Leave it upside down', 'story.m.stp-backwards.c.straighten-it': 'Straighten it',
   'story.m.stp-backwards.aftermath': 'The upside-down letter is the child’s signature on the next print.', 'story.keep.cardboard-letter': 'A cardboard letter',

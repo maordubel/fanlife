@@ -8,7 +8,7 @@
  * from another decade is not moved into a childhood.
  */
 import {readMatch} from '@/lib/life/universal/match'
-import {readArchive, type ClubArchiveView} from '@/lib/life/rush/archive'
+import {readArchive, sideOf, type ClubArchiveView} from '@/lib/life/rush/archive'
 import {fitTemplate, type Fit} from '@/lib/life/rush/fit'
 import {templateById} from '@/lib/life/rush/templates'
 import type {ArchiveRef, MatchFacts} from '@/lib/life/universal/types'
@@ -27,6 +27,11 @@ export const CHOSEN_YEARS = 2
 
 /** the pack's own choice of night for a chapter: mission id → the ISO day (or fact id) the archive records it under (`life/timeline.json` → `chapterNights`) */
 export type ChosenNights = Readonly<Record<string, string>>
+
+/** a chapter whose every line is lived in another country stands only on a night the club played away: a home European
+ *  night is not one, and with none in its years the chapter stays personal */
+const ABROAD: ReadonlySet<string> = new Set(['away-abroad'])
+const standsOn = (m: Mission, a: ArchiveRef, own: readonly string[]): boolean => !ABROAD.has(m.id) || sideOf(a, own) !== 'home'
 
 export type ChapterNight = {dated: true; anchor: ArchiveRef; template: string} | {dated: false; anchor: null; template: string | null; why: 'no-template' | 'not-ready' | 'other-years' | 'quiet'}
 
@@ -93,7 +98,7 @@ export function chapterFits(club: ClubArchiveView, birthYear: number | null, mis
     const lo = missions.filter(o => o.age < m.age && out[o.id]?.anchor).map(o => when(out[o.id]!.anchor!)).sort().at(-1) ?? ''
     const hi = missions.filter(o => o.age > m.age && out[o.id]?.anchor).map(o => when(out[o.id]!.anchor!)).sort()[0] ?? '9999'
     // a night another chapter already stands on is not offered again: the Fitter only prefers a fresh one, the story requires it
-    const fit = fitTemplate(readArchive({...view, anchors: view.anchors.filter(a => Math.abs(a.year - at) <= YEARS_EITHER_SIDE && !taken.has(a.factId) && when(a) > lo && when(a) < hi)}), t, taken)
+    const fit = fitTemplate(readArchive({...view, anchors: view.anchors.filter(a => standsOn(m, a, view.ownNames) && Math.abs(a.year - at) <= YEARS_EITHER_SIDE && !taken.has(a.factId) && when(a) > lo && when(a) < hi)}), t, taken)
     if (fit.anchor) taken.add(fit.anchor.factId)
     out[m.id] = fit
   }

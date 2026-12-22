@@ -15238,12 +15238,12 @@ Every remaining English line the story prints on this club, by family, with its 
 ### `feel.cb`
 
 - `feel.cb.box`: “The Box is under the bed. I still open it, some nights.”
-- `feel.cb.came-late`: “The first time I came up the steps late. Today we’re there before the song.”
+- `feel.cb.came-late`: “I came up the steps late once. Today we’re there before the song.”
 - `feel.cb.dads-shirt`: “Dad’s old shirt. It still smells of his wardrobe.”
 - `feel.cb.gate-dad`: “That season I stood on his step at Gate 7, the long side. He pins the page up without asking where I’ll be.”
 - `feel.cb.gate-friends`: “That season I went in at Gate 5, behind the drum. He says he heard me from Gate 7. He didn’t. He did.”
 - `feel.cb.half-ticket`: “Half a ticket in the Box. The other half is somewhere in that crowd.”
-- `feel.cb.heard-outside`: “The first time, I only got the roar, through the wall. She gets the real thing.”
+- `feel.cb.heard-outside`: “Once, I only got the roar, through the wall. She gets the real thing.”
 - `feel.cb.owes`: “I still owe at the kiosk. They haven’t forgotten. Neither have I.”
 - `feel.cb.radio-next-door`: “Last time I heard it through her wall. Today I hear it for real.”
 - `feel.cb.secret-window`: “The window. Dad still doesn’t know. I think.”
@@ -16552,10 +16552,11 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.pay.f15.handed`: “You gave it back before anyone waited on you. The flags still came out.”
 - `story.pay.f15.made`: “On Saturday the flags came out dry. The stand doesn’t know who to thank.”
 - `story.pay.f16.aek`: “You showed him the old programme. He asked who else had signed it. You told him.”
+- `story.pay.f16.aek.half`: “You showed him half a programme. He asked who has the other half. You told him.”
 - `story.pay.f16.ask`: “He told you about his own ground: wooden seats, and the sea behind one goal. You still want to go.”
 - `story.pay.f16.ata`: “You showed him two drawings of the same night. He couldn’t tell which one was the child’s.”
 - `story.pay.f16.cel`: “You showed him a list in pencil, two names to a seat. He read every one as if he knew them.”
-- `story.pay.f16.fen`: “You showed him a card with two zeros on it. “Boring?” he asked. You told him how it sounded.”
+- `story.pay.f16.fen`: “You drew two zeros on the glass of the bus stop. “Boring?” he asked. You told him how it sounded.”
 - `story.pay.f16.group`: “Your own lot started a song. He clapped along from the bench.”
 - `story.pay.f16.hpt`: “You showed him a thread of a child’s scarf. He wound it round his finger once, and gave it back with care.”
 - `story.pay.f16.hta`: “You showed him a cup ticket gone soft in the wallet. He held it by the edges.”
@@ -16576,7 +16577,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.pay.f29.par`: “At the bottom, in the old album, a stub of chalk. It still writes.”
 - `story.pay.f29.raj`: “At the bottom, the card in two hands. He asked for a pen, and now there are three.”
 - `story.pay.f29.stp`: “At the bottom, the smeared poster. The ink ran years ago. He read it out without a mistake.”
-- `story.pay.f29.zri`: “At the bottom, the two-sided card. His side still says he stayed. Yours still says he didn’t.”
+- `story.pay.f29.zri`: “At the bottom, the two-sided card. Two memories of one comeback, back to back.”
 - `story.pay.led`: “The drummer finds you in the row. He remembers who led the end.”
 - `story.pay.led.late`: “He claps on the beat without being told. You taught the whole end that once.”
 - `story.pay.prep.buy`: “The ticket’s in the drawer. You check it twice before bed.”
