@@ -3,11 +3,12 @@
  * The list is scripts/qa/life-frames.json; changing it on a branch films it ("LIFE frames"), and the pictures land on the
  * branch `life-frames/<branch>` and as an artifact.
  *
- * One frame: {name, query, w?, h?, screen?, dpr?, js?, wait?, ui?}
+ * One frame: {name, query, w?, h?, screen?, dpr?, js?, wait?, ui?, free?}
  *   query   what follows /qa/life-world? (club, chapter, clock, quality …)
  *   screen  the screen's own pixels per CSS pixel (3 on an iPhone); dpr: what the game is told, when it must differ
  *   js      an expression run in the page that returns {x, z, heading}: where he stands (H is window.__hood)
  *   ui      false hides everything over the picture
+ *   free    false keeps a conversation that opened by itself (it is closed otherwise, because it turns the lens)
  * The sharpness governor is pinned: a software renderer's frame times say nothing about a phone's.
  */
 import {spawn} from 'node:child_process'
@@ -54,6 +55,8 @@ try {
       }
       if (f.js) await ev(js => { const H = window.__hood, at = new Function('H', `return (${js})`)(H); if (at) { const s = H.sim; s.x = at.x; s.z = at.z; s.vx = 0; s.vz = 0; if (at.heading !== undefined) s.heading = at.heading } }, f.js)
       await sleep(f.wait ?? 9000)
+      // a scene that opened by itself while he stood there turns the lens: close it, let the lens come back
+      if (f.free !== false) for (let k = 0; k < 4 && await ev(() => !!document.querySelector('[data-life="hood-talk"]')); k++) { await page.keyboard.press('Escape'); await sleep(1500) }
       if (f.ui === false) await page.addStyleTag({content: 'body *:not(:has(canvas)):not(canvas){visibility:hidden!important}'})
       await page.screenshot({path: path.join(out, `${f.name}.png`), timeout: 300000})
       const info = await ev(() => { const c = [...document.querySelectorAll('canvas')].sort((a, b) => b.width * b.height - a.width * a.height)[0], s = window.__hood.sim; return {canvas: c && [c.width, c.height], at: {x: s.x, z: s.z, heading: s.heading}, gl: window.__hoodGl?.()} })

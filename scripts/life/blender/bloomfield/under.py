@@ -53,7 +53,7 @@ def decal(M, c, r, up, w, h, cell, f, col=(1, 1, 1)):
     x, y, a, b = cell; q = [c - r * w / 2 - up * h / 2, c + r * w / 2 - up * h / 2, c + r * w / 2 + up * h / 2, c - r * w / 2 + up * h / 2]; M.quad(*q, 'cut', col, f, uv=[(x, y), (x + a, y), (x + a, y + b), (x, y + b)])
 
 
-DEC = {'wall': [(.5, .5, .25, .5), (.75, .5, .25, .5)], '7': (.5, .25, .125, .25), '5': (.625, .25, .125, .25), 'manhole': (.75, .25, .25, .25)}
+DEC = {'wall': [(.5, .5, .25, .5), (.75, .5, .25, .5)], '7': (.5, .25, .125, .25), '5': (.625, .25, .125, .25), 'manhole': (.75, .25, .25, .25), 'sticker': [(.5 + i * .125, 0, .125, .1875) for i in range(4)]}
 
 
 def rail(M, a, b, tint):
@@ -61,19 +61,28 @@ def rail(M, a, b, tint):
     M.rails.append((v3(a), v3(b)))
 
 
-def rail_model(M, lite=False, at=(v3((-1.1, 0, 0)), v3((1.1, 0, 0)))):
-    """a queue barrier of bent tube, 2.2 m: one hoop with rounded shoulders, a foot rail, uprights, two flat feet"""
-    a, b = at; d = norm(b - a); up = v3((0, 1, 0)); L = np.linalg.norm(b - a); W = (.92, .92, .92); R = .14; sd = 4 if lite else 6; n = 9 if lite else 13; pt = lambda x, y: a + d * x + up * y; arc = [(0,), (.5,), (1,)] if lite else [(0,), (.25,), (.5,), (.75,), (1,)]
-    hoop = [pt(0, .03)] + [pt(R - R * math.cos(t * math.pi / 2), 1.1 - R + R * math.sin(t * math.pi / 2)) for t, in arc] + [pt(L - R + R * math.sin(t * math.pi / 2), 1.1 - R + R * math.cos(t * math.pi / 2)) for t, in arc] + [pt(L, .03)]; side = np.cross(d, up)
-    def tube(ps, r, k):
-        rings = []
+def rail_model(M, kind='red', lite=False, at=(v3((-1.1, 0, 0)), v3((1.1, 0, 0)))):
+    """a queue barrier, 2.2 m, near-white (the year paints it). 'red': a hoop of tube with upright bars and flat feet (the
+    street pictures). 'white': heavier pipe, two cross pipes and square wire on it, bolted plates, the paint chipped to rust (gate 7's)"""
+    a, b = at; d = norm(b - a); up = v3((0, 1, 0)); L = np.linalg.norm(b - a); W = (.92, .92, .92); R = .12; sd = 5 if lite else 7; n = 9 if lite else 13; pt = lambda x, y: a + d * x + up * y; arc = (0, .5, 1) if lite else (0, .25, .5, .75, 1); side = np.cross(d, up); q0 = math.pi / 2
+    hoop = [pt(0, .02)] + [pt(R - R * math.cos(t * q0), 1.1 - R + R * math.sin(t * q0)) for t in arc] + [pt(L - R + R * math.sin(t * q0), 1.1 - R + R * math.cos(t * q0)) for t in arc] + [pt(L, .02)]
+    def tube(ps, r, k, u0=0.):
+        rings = []; run = [u0]
         for i, q in enumerate(ps):
-            t = norm((ps[min(i + 1, len(ps) - 1)] - ps[max(i - 1, 0)])); m = norm(np.cross(t, side)); rings.append([(q + (side * math.cos(2 * math.pi * j / k) + m * math.sin(2 * math.pi * j / k)) * r, side * math.cos(2 * math.pi * j / k) + m * math.sin(2 * math.pi * j / k)) for j in range(k)])
-        for A, B in zip(rings, rings[1:]):
-            for j in range(k): g = (j + 1) % k; M.quad(A[j][0], A[g][0], B[g][0], B[j][0], 'paint', W, A[j][1] + A[g][1], nor=[A[j][1], A[g][1], B[g][1], B[j][1]], u0=j * .3)
-    tube(hoop, .024, sd); tube([pt(0, .2), pt(L, .2)], .017, sd)
-    for i in range(1, n): x = L * i / n; tube([pt(x, .2), pt(x, 1.1)], .0085, 3 if lite else 4)
-    for x in (.0, L): M.box(pt(x, .012), (.03, .012, .27), (d, up, side), 'paint', W, skip=(3,))
+            t = norm(ps[min(i + 1, len(ps) - 1)] - ps[max(i - 1, 0)]); m = norm(np.cross(t, side)); w = [side * math.cos(2 * math.pi * j / k) + m * math.sin(2 * math.pi * j / k) for j in range(k)]; rings.append([(q + e * r, e) for e in w]); run.append(run[-1] + (np.linalg.norm(ps[i + 1] - q) if i + 1 < len(ps) else 0))
+        for i, (A, B) in enumerate(zip(rings, rings[1:])):
+            fo, hh = bowl.BAND['chip']; ua, ub = run[i] / bowl.TS, run[i + 1] / bowl.TS
+            for j in range(k): g = (j + 1) % k; va, vb = ((fo + .008 + (hh - .016) * x / k) / bowl.TT for x in (j, j + 1)); M.quad(A[j][0], A[g][0], B[g][0], B[j][0], 'chip', W, A[j][1] + A[g][1], nor=[A[j][1], A[g][1], B[g][1], B[j][1]], uv=[(ua, va), (ua, vb), (ub, vb), (ub, va)])
+    if kind == 'red':
+        tube(hoop, .022, sd); tube([pt(0, .2), pt(L, .2)], .017, sd, 2)
+        for i in range(1, n): x = L * i / n; tube([pt(x, .2), pt(x, 1.09)], .009, 3 if lite else 4, i * .37)
+        for x in (.0, L): M.box(pt(x, .012), (.03, .012, .27), (d, up, side), 'chip', W, skip=(3,))
+    else:
+        tube(hoop, .031, sd)
+        for i, y in enumerate((.42, .78)): tube([pt(.02, y), pt(L - .02, y)], .023, sd, 1 + i * 2)
+        for i in range(1, 15 if not lite else 8): x = L * i / (15 if not lite else 8); tube([pt(x, .1), pt(x, 1.07)], .0042, 3, i * .4)
+        for i in range(5 if not lite else 3): y = .1 + i * (.17 if not lite else .3); tube([pt(.03, y), pt(L - .03, y)], .0042, 3, i)
+        for x in (.0, L): M.box(pt(x, .008), (.075, .008, .075), (d, up, side), 'chip', W, skip=(3,))
 
 
 def door(M, c, r, o, w, h, tint, sign=None, open_=False):
@@ -87,7 +96,7 @@ def door(M, c, r, o, w, h, tint, sign=None, open_=False):
             q = c + r * (-w / 2 + lw * (i + .5)) + o * .07; g = .97 - .1 * (i % 2)
             A0, B0 = q - r * (lw / 2 - .012), q + r * (lw / 2 - .012); fo, hh = bowl.BAND['door']; u_ = ((i + int(c[0])) % 2) * 4 / bowl.TS; uv = [((u_ + yy / bowl.TS), (fo + .012 + (hh - .024) * vv) / bowl.TT) for yy, vv in ((.02, 0), (2.93, 0), (2.93, 1), (.02, 1))]
             M.quad(A0 + up * .04, A0 + up * (h - .03), B0 + up * (h - .03), B0 + up * .04, 'door', (g, g, g), o, uv=uv)
-        M.layer = keep; M.quad(c - r * w / 2 + o * .03, c + r * w / 2 + o * .03, c + r * w / 2 + up * h + o * .03, c - r * w / 2 + up * h + o * .03, 'paint', (.03, .03, .032), o)
+        M.layer = keep; M.box(c + r * .10 + up * 1.12 + o * .10, (.028, .12, .02), (r, up, o), 'steel', (.06, .06, .065), skip=(5,)); M.box(c + r * .16 + up * 1.15 + o * .135, (.085, .013, .013), (r, up, o), 'steel', (.06, .06, .065)); M.quad(c - r * w / 2 + o * .03, c + r * w / 2 + o * .03, c + r * w / 2 + up * h + o * .03, c - r * w / 2 + up * h + o * .03, 'paint', (.03, .03, .032), o)
     else: M.quad(c - r * w / 2 + o * .03, c + r * w / 2 + o * .03, c + r * w / 2 + up * h + o * .03, c - r * w / 2 + up * h + o * .03, 'paint', (.012, .012, .014), o)
     t = c + up * (h + 1.12) + o * .1
     if sign: M.box(t, (1.75, .36, .05), (r, up, o), 'panel', (.72, .70, .64), skip=(5,)); decal(M, t - r * 1.38 * (-1 if np.dot(np.cross(r, up), o) < 0 else 1) + o * .062, r if np.dot(np.cross(r, up), o) > 0 else -r, up, .66, .66, DEC[sign], o)
@@ -99,6 +108,13 @@ def build(M, G, tint, zone=None, rng=np.random.default_rng(77), pave=True, skip=
     want = {k: v3((*v,)) for k, v in U['gates'].items()}
     for i, s in enumerate(st):
         s1 = st[(i + 1) % len(st)] + (l.L if i == len(st) - 1 else 0); z = zone(s); M.layer = f'{z}.con'; base, o, u, D, mid, wide = pier(M, l, s, tint)
+        near = min((np.hypot(base[0] + o[0] * D - v[0], base[2] + o[2] * D - v[1]) for v in want.values()), default=99)
+        if near < 26:                                                                                  # stickers at eye height on the piers about the two gates (gate 7's picture)
+            lean = norm(up - o * U['lean']); M.layer = f'{z}.cut'
+            for e in (-1, 1):
+                for k in range(rng.integers(1, 4)):
+                    y = 1.45 + .62 * k + rng.random() * .2; r = o * -e; r = norm(r - lean * np.dot(r, lean)); decal(M, base + o * (mid(y) + rng.uniform(-.22, .22)) + up * y + u * e * (U['thick'] / 2 + .006), r, lean, .34, .5, DEC['sticker'][rng.integers(0, 4)], u * e)
+            M.layer = f'{z}.con'
         # the bay from this pier to the next: the slab's underside, the beams along it, the wall
         D0, D1 = l.at(s)[4], l.at(s1)[4]; w0, w1 = wall_d(D0), wall_d(D1); n = 2; sm = [s + (s1 - s) * k / n for k in range(n + 1)]; Ds = [l.at(x)[4] for x in sm]; W = [wall_d(d) for d in Ds]; L = (s1 - s) / n
         for k in range(n):

@@ -1,0 +1,13 @@
+{
+ "jobs": [
+  {
+   "name": "bloom",
+   "sparse": [
+    "scripts/life/blender/bloomfield",
+    "lib/life/hood",
+    "public/life/city"
+   ],
+   "run": "bash scripts/life/blender/bloomfield/studio.sh"
+  }
+ ]
+}

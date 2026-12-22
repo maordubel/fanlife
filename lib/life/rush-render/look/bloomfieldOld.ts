@@ -104,8 +104,7 @@ export function outsideShows(name: string, era: OldBloomfield, lite: boolean): b
   if (zone === 'roof') return era.roof
   if (zone === 'mast-old') return era.masts === 'pole'
   if (zone === 'mast-late') return era.masts === 'platform'
-  if (zone === 'rail-desk') return !lite
-  if (zone === 'rail-lite') return lite
+  if (zone.startsWith('rail-')) return zone === `rail-${era.rails}-${lite ? 'lite' : 'desk'}`
   return true
 }
 /** the paint a year puts on the doors and the queue rails (hood/bloomfield/era.ts: both are guesses, marked there) */
@@ -127,7 +126,7 @@ export function dressOldOutside(o: {envelope: T.Group; place: {x: number; z: num
     const v = new T.Vector3(), up = new T.Vector3(0, 1, 0), one = new T.Vector3(1, 1, 1), q = new T.Quaternion()
     for (const [name, mesh] of m.nodes) {
       if (name.startsWith('rail-')) {
-        if (name.startsWith('rail-desk') === o.lite) continue
+        if (!name.split('.')[0]!.endsWith(o.lite ? 'lite' : 'desk')) continue
         const spots = (RAILS as [number, number, number][]).filter(([x, z]) => { v.set(x, 0, z).applyMatrix4(g.matrix); return o.clear(v.x, v.z) })
         const inst = o.keep(new T.InstancedMesh(mesh.geometry, mesh.material, spots.length)); inst.name = name; const m4 = new T.Matrix4()
         spots.forEach(([x, z, ry], i) => inst.setMatrixAt(i, m4.compose(v.set(x, 0, z), q.setFromAxisAngle(up, ry), one).multiply(mesh.matrix))); inst.computeBoundingSphere(); inst.castShadow = !o.lite; g.add(inst); parts.push({o: inst, name}); continue

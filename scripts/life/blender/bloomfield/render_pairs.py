@@ -41,7 +41,7 @@ ERA = arg('--era', 'seats'); G = bowl.Ground(era=ERA); M = bowl.build(G, ERA); M
 PAINT = {'doors': (.30, .026, .022), 'rails': (.42, .085, .055) if arg('--rails', 'red') == 'red' else (.62, .60, .56)}                 # the runtime paints these two by the story's year
 if arg('--doors') == 'orange': PAINT['doors'] = (.52, .13, .025)
 import under
-M.layer = 'x.rails'; [under.rail_model(M, at=ab) for ab in M.rails if STREET]
+M.layer = 'x.rails'; [under.rail_model(M, arg('--rails', 'red'), at=ab) for ab in M.rails if STREET]
 for key in M.q:
     if key[1] not in MAT: continue                             # the photographs' years: seats, no crush barriers
     if key[0].split('.')[0] in {None: ('own-family', 'own-ultras'), 'street': ('own-family', 'own-ultras'), 'gate7': ('own-family', 'own-ultras'), 'terrace': ('own-family', 'own-ultras'), 'family': ('east', 'canopy', 'own-ultras'), 'ultras': ('north', 'own-family')}[EYE]: continue
