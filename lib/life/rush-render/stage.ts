@@ -39,7 +39,7 @@ import {createFleet} from './look/fleet'
 import {carCabin, carPaints, carShell, cityGlowTexture, dressDistrict, HOME_SET, type DistrictDress} from './look/district'
 import {loadKit, SHADOW_LAYER} from './look/kit'
 import {placesLook} from '@/lib/life/hood/places/worker'
-import {onPhone, pictureCap, sendCut, sendUnder} from './look/diet'
+import {lightStreet, onPhone, pictureCap, sendCut, sendUnder} from './look/diet'
 import {gpuHurt, phoneCityLadder, sharpGovernor} from './look/sharp'
 import {eraGrade} from '@/lib/life/hood/era'
 import {inShop, type ShopId} from '@/lib/life/hood/places/shop'
@@ -244,11 +244,11 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   const offHome = (p: THREE.Vector3, sim: {x: number}) => { const h = pilotCity ? level.hood?.home : null; if (!h || sim.x <= h.wallX) return
     const past = Math.max(0, h.rooms.room.z0 - 0.6 - p.z, p.z - h.rooms.kitchen.z1 - 0.6); if (sim.x < h.wallX + 12) p.x = Math.max(p.x, h.wallX + HOME_SET + 0.64 - past) }
   const arrivals = createArrivals()
-  const lite = quality === 'lite'
+  const phone = onPhone(), lite = lightStreet(quality, phone)
   const renderer = new THREE.WebGLRenderer({canvas, antialias: !lite && !realCity, powerPreference: 'high-performance'})
   // the sharpest the picture is ever drawn; the governor below draws it softer when frames run long (and back again)
   // a phone in a real city has its own ladder, above one drawn pixel per CSS pixel (look/sharp.ts)
-  const sharp = lite && realCity ? phoneCityLadder(window.devicePixelRatio, (navigator as Navigator & {deviceMemory?: number}).deviceMemory, gpuHurt()) : null
+  const sharp = lite && realCity ? phoneCityLadder(window.devicePixelRatio, (navigator as Navigator & {deviceMemory?: number}).deviceMemory, gpuHurt() || (phone && quality === 'lite')) : null
   const dprMax = sharp ? sharp.max : Math.min(window.devicePixelRatio || 1, realCity ? 1.25 : lite ? 1.25 : 1.75)
   renderer.setPixelRatio(dprMax * (sharp ? sharp.scales[sharp.start]! : 1))
   renderer.info.autoReset = false
@@ -1356,7 +1356,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   if (bloom) composer.addPass(bloom)
   // a phone's grain stands still and is a tenth as strong: only enough to keep a dusk sky from banding. Drawn anew each
   // frame at a phone's drawing scale, a grain is a whole pixel and the picture flickers
-  const phone = onPhone(), stillGrain = lite || phone
+  const stillGrain = lite || phone
   const grade = new ShaderPass({
     uniforms: {uGrain: {value: stillGrain ? 0 : 1}, uHalo: {value: 0}, uCity: {value: realCity ? 1 : 0}, tDiffuse: {value: null}, uTime: {value: 0}, uSpeed: {value: 0}, uHeart: {value: 0}, uFlash: {value: 0}, uTint: {value: C(skin.p)}, uAspect: {value: 1}, uNight: {value: dusk ? 0.55 : night ? 1 : 0}, uClose: {value: 0}, uWarm: {value: 0}, uFocus: {value: 0},
       // the grade of the street's years, measured off THE WORKER's plates of the same places (lib/life/hood/era.ts → eraGrade)
