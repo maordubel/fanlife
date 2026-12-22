@@ -51,4 +51,10 @@ describe('one family of screens', () => {
     expect(css('hud.module.css')).toMatch(/\.hud kbd \{ display: none; \}/); expect(css('kit/kit.module.css')).toMatch(/\.key \{ display: none; \}/)
   })
   it('the talk has no Latin letters on its answers', () => { expect(readFileSync(DIR + 'Talk.tsx', 'utf8')).not.toMatch(/'A', 'B', 'C'/) })
+  it('a control stands only when it can be used, and a phone’s card is a line, not a block', () => {
+    const s = css('hud.module.css')
+    expect(s).toMatch(/\.act\[data-state='locked'\] \{ display: none; \}/)
+    expect(s).toMatch(/max-width: 899px\)[\s\S]*?\.stub \{ display: none; \}/)
+  })
+  it('the film’s bars never close on a street talk', () => { expect(readFileSync(DIR + 'HoodHost.tsx', 'utf8')).toMatch(/className=\{css\.lgBars\} data-on=\{screen === 'cutscene'\}/) })
 })

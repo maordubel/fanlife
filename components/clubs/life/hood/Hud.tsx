@@ -126,13 +126,13 @@ export function Hud(p: HudProps) {
   // under a mission the way stands by its name; on a free day the line says where he is, so the way goes down to the thing to do
   const way = <span className={ui.way}><i ref={refs.arrow} aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l8 19-8-5-8 5z" /></svg></i><bdi ref={refs.dist} /></span>
   return (
-    <div ref={refs.acts} className={ui.hud} data-hidden={p.hidden} data-touch={p.touch} data-hand={p.hand ?? 'right'} data-quiet={!!p.quiet} data-life="hood-hud">
+    <div ref={refs.acts} className={ui.hud} data-near={!!p.near} data-hidden={p.hidden} data-touch={p.touch} data-hand={p.hand ?? 'right'} data-quiet={!!p.quiet} data-life="hood-hud">
       <i className={ui.atmos} aria-hidden="true" />
       {p.look && !p.hidden && <div className={ui.lookZone} aria-hidden="true" data-life="hood-look" onPointerDown={p.look.down} onPointerMove={p.look.move} onPointerUp={p.look.up} onPointerCancel={p.look.up} />}
 
       {/* ── the reading cluster: masthead + stub, the map badge beside it ── */}
       <div ref={top} className={ui.top}>
-        <div className={ui.glass + ' ' + ui.mast} dir={langDir(screenLang())} aria-live="polite" data-life="hood-job">
+        <div className={ui.glass + ' ' + ui.mast} dir={langDir(screenLang())} aria-live="polite" data-line={p.title ? 'mission' : 'free'} data-life="hood-job">
           {/* the title: LIFE's mark (a desk), the clock's tag, the mission's name, the way to it */}
           <div className={ui.head}>
             <Wordmark className={ui.mark} />
@@ -191,7 +191,6 @@ export function Hud(p: HudProps) {
               <Icon n={ICON[id]} />
               <span aria-hidden="true">{quietAct(id)}</span>
               <kbd aria-hidden="true">{HOTKEYS[id]}</kbd>
-              <i className={ui.badge} aria-hidden="true"><Icon n="lock" /></i>
             </button>
           ))}
         </div>

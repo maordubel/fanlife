@@ -1054,7 +1054,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   const beamTex = keep(canvasTex(16, 128, (g, w, h) => { const gr = g.createLinearGradient(0, h, 0, 0); gr.addColorStop(0, 'rgba(255,255,255,.9)'); gr.addColorStop(0.35, 'rgba(255,255,255,.35)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h) }))
   const beacon = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.85, 0.85, 26, 20, 1, true)), keep(new THREE.MeshBasicMaterial({map: beamTex, color: tint.clone().multiplyScalar(1.4), transparent: true, opacity: 0.5, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, toneMapped: false, fog: false})))
   beacon.position.y = 13; scene.add(beacon)
-  const halo = new THREE.Mesh(keep(new THREE.RingGeometry(1.15, 1.45, 40).rotateX(-Math.PI / 2)), keep(new THREE.MeshBasicMaterial({color: tint.clone().multiplyScalar(1.8), transparent: true, opacity: 0.8, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false})))
+  const halo = new THREE.Mesh(keep(new THREE.RingGeometry(0.82, 0.9, 48).rotateX(-Math.PI / 2)), keep(new THREE.MeshBasicMaterial({color: tint.clone().multiplyScalar(1.8), transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false})))
   scene.add(halo)
   // the game marks (owner, 18.12.2026: "LIFE's own branding, GTA-style; two arrows to mark destinations"): over the next
   // place stands LIFE's own arrow, the word stacked into a red point aimed at it (public/life/ui/life-arrow.png); over
@@ -1072,7 +1072,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   badgeTex.colorSpace = THREE.SRGBColorSpace
   // a speech mark over whoever you have to talk to
   const tag = new THREE.Sprite(keep(new THREE.SpriteMaterial({map: badgeTex, transparent: true, depthWrite: false, toneMapped: false, fog: false})))
-  tag.scale.set(0.5, 0.5, 1); tag.renderOrder = 5; scene.add(tag)
+  tag.scale.set(0.3, 0.3, 1); tag.renderOrder = 5; scene.add(tag)
 
   // things on the ground: each its own small object, turning, with a glow — the ones a step needs carry a thin light
   // (a club with no album wing: a disc in its colours on a card of the sticker's shape)
@@ -1695,27 +1695,28 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     const target = stepT ?? (view.ending ? null : view.hood?.giver ?? null)
     const curStep = level.steps[sim.step]
     // (no objective light in a film or across a conversation's lens: it is a game mark, and those are pictures of people)
-    beacon.visible = halo.visible = !!target && !(level.place === 'crowd' && curStep?.kind === 'goal') && !view.film && !view.arena && !view.hood?.talk
+    const marked = !!target && !(level.place === 'crowd' && curStep?.kind === 'goal') && !view.film && !view.arena && !view.hood?.talk
+    // ONE quiet mark at a time (owner, 22.12.2026): far off a thin thread of light says where; nearer, the arrow over the place or
+    // the badge over the person; at a place's own foot a fine ring. Nothing is ever drawn across a person.
+    const person = soft || curStep?.kind === 'talk'
+    beacon.visible = halo.visible = false
     if (target) {
       const bx = curStep?.kind === 'stop' ? curStep.x + 0.4 : target.x
       beacon.position.set(bx, level.place === 'flat' ? 2.1 : 13, target.z); beacon.scale.y = level.place === 'flat' ? 0.16 : 1; halo.position.set(bx, 0.04, target.z)
       const pulse = 1 + Math.sin(t * 3.2) * 0.12; halo.scale.set(pulse * (curStep?.kind === 'stop' ? 2.2 : 1), 1, pulse * (curStep?.kind === 'stop' ? 6 : 1))
-      ;(beacon.material as THREE.MeshBasicMaterial).opacity = soft ? 0.16 + Math.sin(t * 1.4) * 0.05 : 0.32 + Math.sin(t * 2) * 0.08
-      if (soft) { beacon.scale.x = beacon.scale.z = 0.55; halo.scale.multiplyScalar(0.7) } else beacon.scale.x = beacon.scale.z = 1
+      const far = Math.hypot(sim.x - bx, sim.z - target.z), away = Math.max(0, Math.min(1, (far - 16) / 12))
+      ;(beacon.material as THREE.MeshBasicMaterial).opacity = (0.2 + Math.sin(t * 1.4) * 0.03) * away
+      beacon.scale.x = beacon.scale.z = 0.26
+      beacon.visible = marked && away > 0; halo.visible = marked && !person && far < 16
       // (its point a hand over the head, bouncing like a game's waypoint: a drop and a little squash at the foot of it)
       const bob = Math.abs(Math.sin(t * 2.8)), squash = 1 + (1 - bob) * 0.06
       mark.position.set(bx, (level.place === 'flat' ? 1.95 : 2.3) + ARROW_H / 2 + bob * 0.16, target.z); mark.scale.set(ARROW_W * squash, ARROW_H / squash, 1)
     }
-    // (close by, the column of light would stand round the lens and wash half the picture in the club's colour, and the
-    // arrow would hang out of the frame over his head: within a few steps the place itself is the mark)
-    if (target) { const bx = curStep?.kind === 'stop' ? curStep.x + 0.4 : target.x
-      if (Math.hypot(cam.position.x - bx, cam.position.z - target.z) < 3.2) beacon.visible = false
-      mark.visible = beacon.visible && !view.ending && Math.hypot(sim.x - bx, sim.z - target.z) > 3 } else mark.visible = false
+    // (within a few steps the arrow would hang out of the frame over his head: there the ring is the mark)
+    mark.visible = !!target && marked && !person && !view.ending && Math.hypot(sim.x - mark.position.x, sim.z - mark.position.z) > 3
     const talkNpc = curStep?.kind === 'talk' ? npcs.find(n => n.step === sim.step) : null
-    tag.visible = !!talkNpc && !view.ending
+    tag.visible = !!talkNpc && !view.ending && Math.hypot(sim.x - talkNpc.x, sim.z - talkNpc.z) > 2.6   // in reach, the words beside him say it
     if (talkNpc) { tag.position.set(talkNpc.x, (talkNpc.fig.scale.y || 1) * 2.3 + Math.sin(t * 3) * 0.08, talkNpc.z) }
-    // (the arrow and the badge never stand on one head: where he must talk, the badge says it)
-    if (talkNpc && mark.visible && Math.hypot(mark.position.x - talkNpc.x, mark.position.z - talkNpc.z) < 1.5) mark.visible = false
     // something picked up bursts: a ring and a flash in the club's colour where it was
     pickups.forEach((p, i) => { if (sim.got[i] && !gotSeen[i]) { gotSeen[i] = true; const b = bursts.find(x => x.t > 0.7); if (b) { b.t = 0; b.ring.position.set(p.g.position.x, 0.05, p.g.position.z); b.flash.position.set(p.g.position.x, 0.6, p.g.position.z) } } else if (!sim.got[i]) gotSeen[i] = false })
     bursts.forEach(b => {

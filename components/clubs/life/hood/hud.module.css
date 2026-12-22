@@ -156,6 +156,7 @@ button.thing[data-whole='true'], button.thing[data-whole='true'] svg { color: va
 /* ───── one pill of round buttons (bottom end) ───── */
 .thumbs { position: absolute; inset-block-end: var(--pad-b); inset-inline-end: var(--pad-e); display: grid; justify-items: end; gap: var(--tap-gap); pointer-events: none; transition: transform var(--m-slow) var(--e-out), opacity var(--m-slow) var(--e-out); }
 .thumbs > * { pointer-events: auto; }
+@media (max-width: 899px) { .thumbs { grid-auto-flow: column; align-items: center; } }
 .hud[data-hidden='true'] .thumbs { transform: translateY(24px); opacity: 0; }
 .ride { inline-size: auto; padding-inline: 14px; border-radius: 999px; gap: 6px; grid-auto-flow: column; font-family: var(--lg-head); font-weight: 500; font-size: var(--t-sm); color: inherit; }
 .ride[data-mode='walk'] span { opacity: .85; }
@@ -178,8 +179,6 @@ button.thing[data-whole='true'], button.thing[data-whole='true'] svg { color: va
 .act > .gauge { position: absolute; inset: 0; border-radius: 50%; pointer-events: none; -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), var(--life-scene-black) calc(100% - 2px)); mask: radial-gradient(farthest-side, transparent calc(100% - 3px), var(--life-scene-black) calc(100% - 2px)); }
 .act[data-id='sprint'] > .gauge { background: conic-gradient(color-mix(in srgb, var(--lg-cream) 62%, transparent) calc(var(--gauge, 1) * 360deg), transparent 0); }
 .act > .veil { position: absolute; inset: 4px; border-radius: 50%; pointer-events: none; background: conic-gradient(color-mix(in srgb, var(--lg-cream) 34%, transparent) var(--ring, 0deg), var(--lg-cream) var(--ring, 0deg) calc(var(--ring, 0deg) + 3deg), transparent 0); opacity: 0; transition: opacity var(--m-base); }
-.act > .badge { position: absolute; inset-block-end: -3px; inset-inline-end: -1px; z-index: 2; inline-size: 18px; block-size: 18px; border-radius: 50%; display: none; place-items: center; background: var(--lg-navy); box-shadow: inset 0 0 0 1px var(--rule); }
-.act > .badge svg { inline-size: 11px; block-size: 11px; }
 
 /* states: the ring says it. The ring in the club's colour = in use, or waiting for his press; a lock = nobody in reach */
 .act[data-state='on'], .act[data-id='talk'][data-state='ready'] { --ringc: var(--club-lit); box-shadow: inset 0 0 0 3px var(--ringc), inset 0 0 0 5px var(--lg-navy), 0 0 16px color-mix(in srgb, var(--club) 65%, transparent); }
@@ -189,7 +188,7 @@ button.thing[data-whole='true'], button.thing[data-whole='true'] svg { color: va
 .act[data-state='cooling'] > .veil { opacity: 1; }
 .act[data-state='cooling'] { color: color-mix(in srgb, var(--lg-cream) 70%, transparent); }
 .act[data-state='locked'] { color: color-mix(in srgb, var(--lg-cream) 74%, transparent); }
-.act[data-state='locked'] > .badge { display: grid; }
+.act[data-state='locked'] { display: none; }
 .act[data-state='lacking'] { --ringc: var(--deny); }
 
 /* micro-interactions: grow on hover, squash on press, a flash when it comes back, a shake when it cannot */
@@ -253,6 +252,26 @@ button.thing:active, .iconBtn:active, .pause:active, .mapBtn:active { transform:
 .hud[data-hand='left'] .use[data-at='rest'] { inset-inline: var(--pad-s) auto; }
 
 /* ───── the smallest phones ───── */
+/* a phone's card is a slim line: the clock, the mission and the way, then the one thing to do; on a free day a single line.
+   What he carries is in the bag, his breath runs round the sprint button */
+@media (max-width: 899px) {
+  .mast { padding-block: 4px 5px; }
+  .head { min-block-size: 28px; }
+  .stub { display: none; }
+  .title, .title[data-long='true'] { font-size: 1.0625rem; -webkit-line-clamp: 1; }
+  .job { min-block-size: 30px; margin-block-start: 2px; padding: 3px 0; }
+  .job b { -webkit-line-clamp: 1; }
+  button.job::before { inset-block: -34px -8px; }
+  .mast[data-line='free'] { display: flex; align-items: center; gap: var(--s-2); }
+  .mast[data-line='free'] .titles { display: none; }
+  .mast[data-line='free'] .job { flex: 1; min-inline-size: 0; margin: 0; border: 0; min-block-size: 40px; }
+  .mast[data-line='free'] .job b { font-family: var(--lg-head); font-weight: var(--lg-head-w); font-size: var(--t-md); }
+  .hud { --map: 76px; }
+  .ride { inline-size: 48px; padding: 0; }
+  .ride span { display: none; }
+  /* somebody is in reach: the talk button is lit in the pill, the wheels wait; its words stand beside him, never twice */
+  .hud[data-near='true'] .ride, .use[data-at='rest'] { display: none; }
+}
 @media (max-width: 379px) {
   .hud { --map: 72px; }
   .title { font-size: var(--t-md); }
@@ -260,7 +279,7 @@ button.thing:active, .iconBtn:active, .pause:active, .mapBtn:active { transform:
   .acts { padding: 4px; }
   .stub { gap: 8px; }
 }
-@media (min-width: 420px) and (max-width: 899px) { .hud { --map: 92px; } .act { --size: 56px; } }
+@media (min-width: 420px) and (max-width: 899px) { .hud { --map: 84px; } .act { --size: 56px; } }
 
 /* ───── a phone on its side: the card narrows, one line each ───── */
 @media (orientation: landscape) and (max-height: 520px) {

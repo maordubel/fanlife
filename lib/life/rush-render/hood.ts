@@ -105,7 +105,7 @@ export function dressHood(x: HoodCtx): HoodDress {
     g.lineWidth = 8; g.strokeStyle = '#f4ead8'; g.stroke()
     g.fillStyle = '#f4ead8'; g.fillRect(r - 9, 30, 18, 42); g.beginPath(); g.arc(r, 30, 9, Math.PI, 0); g.arc(r, 72, 9, 0, Math.PI); g.fill(); g.beginPath(); g.arc(r, 94, 10, 0, Math.PI * 2); g.fill()
     const tx = keep(new THREE.CanvasTexture(c)); tx.colorSpace = THREE.SRGBColorSpace; return tx })()
-  const mark = new THREE.Sprite(keep(new THREE.SpriteMaterial({map: badge, transparent: true, depthWrite: false, toneMapped: false, fog: false}))); mark.scale.set(0.36, 0.36, 1); mark.renderOrder = 5; mark.userData.dayFixed = true; scene.add(mark)
+  const mark = new THREE.Sprite(keep(new THREE.SpriteMaterial({map: badge, transparent: true, depthWrite: false, toneMapped: false, fog: false}))); mark.scale.set(0.24, 0.24, 1); mark.renderOrder = 5; mark.userData.dayFixed = true; scene.add(mark)
   // the scarf in Dad's hands, before it goes round the boy's neck
   const scarfC = new THREE.Color(ok(skin.p, '#6b6f78')).lerp(new THREE.Color('#ffffff'), 0.12), scarfMat = std(scarfC, {roughness: 0.9, emissive: scarfC.clone(), emissiveIntensity: 0.4}), held = new THREE.Group(); held.visible = false; scene.add(held)
   const bar = new THREE.Mesh(box, scarfMat); held.add(bar)
@@ -195,8 +195,9 @@ export function dressHood(x: HoodCtx): HoodDress {
         }
       }
       const lp = talk ? undefined : figs.find(q => q.p.id === live)
-      mark.visible = !!lp && !film
-      if (lp) { const b = Math.abs(Math.sin(t * 2.8)); mark.position.set(lp.p.x, 2.3 + b * 0.1, lp.p.z); mark.scale.set(0.36 * (1 + (1 - b) * 0.05), 0.36 / (1 + (1 - b) * 0.05), 1) }
+      // in reach the prompt beside him says it (Hud.tsx → use); from afar one small badge, clear of his head
+      mark.visible = !!lp && !film && Math.hypot(sim.x - lp.p.x, sim.z - lp.p.z) > lp.p.r
+      if (lp) mark.position.set(lp.p.x, 2.24 + Math.sin(t * 1.6) * 0.03, lp.p.z)
       return faceAt
     },
   }
