@@ -1,0 +1,15 @@
+{
+ "note": "LIFE, the three away grounds: the measures the Blender build and the game both read. Frame: metres, x right, y up, z toward the street; z = 0 is the front edge of the walkway, y = 0 its floor (lib/life/hood/places/stand.ts: walkway z 0..9, tunnel z 9..20, 18 rows of 1.0 x 0.26 going down to z = -18). `field` moves the pitch from where the home ground has it (goal line z = -21, y = -5.38).",
+ "own": {"x": 23, "rows": 18, "depth": 1, "riser": 0.26, "aisle": 9, "aisleHalf": 0.8, "walk": 9, "tunnel": 11, "gateHalf": 3, "wall": 20},
+ "quarter": {"field": [0, 0, 0], "approach": {"half": 3.6, "length": 46},
+  "stands": [
+   {"id": "home-side-l", "face": "x+", "at": -38, "from": -119, "to": -29, "rows": 9, "depth": 0.85, "riser": 0.36, "y": -4.6},
+   {"id": "home-side-r", "face": "x-", "at": 38, "from": -119, "to": -33, "rows": 6, "depth": 0.9, "riser": 0.3, "y": -4.6},
+   {"id": "home-far", "face": "z+", "at": -130, "from": -30, "to": 30, "rows": 10, "depth": 0.85, "riser": 0.33, "y": -4.6}]},
+ "bowl": {"field": [0, -1.8, -34], "approach": {"half": 9, "length": 54},
+  "ring": {"cx": 0, "cz": -107, "hx": 51, "hz": 89, "r": 46, "skip": 23.5,
+   "tiers": [{"d": 0, "y": -5.0, "rows": 18, "depth": 0.95, "riser": 0.31}, {"d": 20.5, "y": 3.2, "rows": 22, "depth": 0.95, "riser": 0.42}]}},
+ "europe": {"field": [-10, -9, -8], "approach": {"half": 5, "length": 60},
+  "ring": {"cx": -10, "cz": -81, "hx": 41, "hz": 59, "r": 12, "skip": 23.5,
+   "tiers": [{"d": 0, "y": -13.2, "rows": 18, "depth": 0.8, "riser": 0.36}, {"d": 11.5, "y": -2.6, "rows": 20, "depth": 0.8, "riser": 0.52}]}}
+}
