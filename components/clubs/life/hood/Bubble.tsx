@@ -54,7 +54,7 @@ export const Bubble = memo(function Bubble({id, text, voice, ink, name, face, pr
 const noop = () => {}
 /** a line somebody lets fall as he passes: one bubble, its tail straight down at him; the host moves `at` with him */
 export const Remark = memo(function Remark({id, text, ink, dir, at}: {id: number; text: string; ink: Ink; dir: 'rtl' | 'ltr'; at: (id: number, el: HTMLElement | null) => void}) {
-  const box = useRef<HTMLDivElement>(null), tail = useRef<SVGSVGElement | null>(null)
+  const box = useRef<HTMLDivElement | null>(null), tail = useRef<SVGSVGElement | null>(null)
   useLayoutEffect(() => { const b = box.current; if (b && tail.current) tail.current.style.transform = `translate(${b.offsetWidth / 2}px, ${b.offsetHeight - 3}px) scale(.8, .13)` })
   return <div ref={el => { box.current = el; at(id, el) }} className={css.remark} dir={dir}>
     <span className="sr-only">{text}</span>
