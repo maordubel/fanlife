@@ -1,0 +1,20 @@
+.tag,.round button{font:inherit;font-weight:800;cursor:pointer;border:1px solid #fff5;background:#272932;color:#fff9e8;border-radius:8px;min-height:48px;padding:6px 12px;touch-action:manipulation}
+.tag{font-size:13px;width:100%;text-wrap:balance}
+.modal{touch-action:pan-y;margin:auto;padding:0;width:min(94vw,420px);max-height:92dvh;background:#171922;color:#fff9ea;border:1px solid #fff4;border-radius:16px;overflow:auto;overscroll-behavior:contain}
+.modal::backdrop{background:#08090de6}
+.round{padding:16px;display:grid;gap:10px;text-align:center;font:600 16px/1.3 system-ui}
+.round h2,.round p{margin:0}
+.round small{opacity:.82}
+.round progress{width:100%}
+.round canvas{max-height:24dvh;object-fit:contain}
+.grid,.lanes{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.lanes{grid-template-columns:repeat(auto-fit,minmax(70px,1fr))}
+.lanes button{min-height:76px;font-size:23px}
+.round button[aria-pressed=true]{outline:2px solid white;outline-offset:-4px;text-shadow:0 1px 3px black}
+.round button:disabled{opacity:.45}
+.round button:active{filter:brightness(1.45)}
+.round button:focus-visible,.tag:focus-visible{outline:3px solid white}
+
+.tag,.by{grid-column:1/-1;border-inline-start:5px solid var(--livery,currentColor);text-align:start;letter-spacing:.025em;padding-inline:12px}
+.by{font-size:.875rem;text-transform:uppercase}
+.tag{background:linear-gradient(115deg,var(--stub,#272932),color-mix(in srgb,var(--livery,#434456) 24%,#181922))}

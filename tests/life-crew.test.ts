@@ -1,0 +1,42 @@
+import {describe, expect, it} from 'vitest'
+import {extraBeat,fitPlan,lane,lit,marks,valid} from '@/components/clubs/life/hood/acts/crewGame'
+import {mosaic} from '@/lib/life/hood/acts/paths'
+import {missionActEffects} from '@/lib/life/hood/story/script/act-owner'
+
+describe('the end remembers the hands that made it',()=>{
+  it('uses the specific way, never every visit to the kiosk or the corner',()=>{
+    expect(extraBeat('night-thing','confetti','programme-hunt')).toBe('cut')
+    expect(extraBeat('night-thing','flag','programme-hunt')).toBeNull()
+    expect(extraBeat('the-wall','listen','radio-dial')).toBe('wall')
+    expect(extraBeat('the-wall','sandwiches','coin-count')).toBeNull()
+    expect(extraBeat('their-banner','the-long-way','four-journeys')).toBe('raid')
+    expect(extraBeat('missing-square','swap','sticker-triangle')).toBe('swap')
+  })
+  it('preserves every initial error when changing a plan, including retries',()=>{
+    for(const level of [0,1,2])for(const seed of [17,18,19]){
+      const s=mosaic(seed,level)
+      const errors=()=>s.now.map((v,i)=>v!==s.plan[i])
+      const before=errors()
+      for(const mask of [1,32768,1234,65534]){
+        fitPlan(s,mask)
+        expect(errors()).toEqual(before)
+        expect(s.plan).toEqual(s.plan.map((_,i)=>lit(mask,i)))
+      }
+    }
+    for(const v of [0,65535,-1,NaN,true,'12'])expect(valid(v)).toBe(false)
+  })
+  it('protects the first copy and the tickets',()=>{
+    const bits=(a:number[])=>a.reduce((m,i)=>m|1<<i,0)
+    expect(marks('swap',bits([3,8,10,14]))).toBe(true)
+    expect(marks('swap',bits([0,8,10,14]))).toBe(false)
+    expect(marks('cut',bits([1,3,5,6,9,10,12,14]))).toBe(true)
+    expect(marks('cut',65535)).toBe(false)
+  })
+  it('always offers a reachable section',()=>{
+    for(const k of ['pass','beat','raid'] as const)for(let t=0;t<40;t++)expect([0,1,2]).toContain(lane(k,t%6,t))
+  })
+  it('keeps the custom design alongside the original result',()=>{
+    const effects=missionActEffects('the-end',{grade:'clean',flags:{'crew:design':345},keep:null})
+    expect(effects).toContainEqual(expect.objectContaining({flag:'crew:design',v:345}))
+  })
+})
