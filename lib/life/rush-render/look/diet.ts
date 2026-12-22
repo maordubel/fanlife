@@ -8,8 +8,10 @@
  */
 import type * as THREE from 'three'
 
-/** the longest side by device: a phone's own picture, the same after it was once too much, a phone given High; a desk is never cut */
-export const pictureCap = (lite: boolean, phone: boolean, spare: boolean): number => spare ? 256 : !phone ? 0 : lite ? 512 : 1024
+/** a finger, not a mouse: a phone or a tablet */
+export const onPhone = (): boolean => typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches
+/** the longest side by device: a phone's, High or light; smaller after the picture was once too much for it; a desk is never cut */
+export const pictureCap = (phone: boolean, spare: boolean): number => spare ? 256 : phone ? 512 : 0
 
 type Sized = {width: number; height: number}
 /** the size a picture is drawn at so that its longer side is no more than `cap`, or null when it already fits */
@@ -23,6 +25,18 @@ export function fitTo(w: number, h: number, cap: number): Sized | null {
 /** a loaded picture (a file's), never one the game paints or computes */
 const isLoaded = (img: unknown): img is CanvasImageSource & Sized =>
   (typeof HTMLImageElement !== 'undefined' && img instanceof HTMLImageElement) || (typeof ImageBitmap !== 'undefined' && img instanceof ImageBitmap)
+
+/** every picture the materials under `root` read, slimmed; `done` remembers the materials already looked at */
+export function slimUnder(root: THREE.Object3D, cap: number, done: WeakSet<object>): void {
+  root.traverse(o => {
+    const mat = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined
+    for (const m of Array.isArray(mat) ? mat : mat ? [mat] : []) {
+      if (done.has(m)) continue
+      done.add(m)
+      for (const v of Object.values(m)) if (v && (v as THREE.Texture).isTexture) slim(v as THREE.Texture, cap)
+    }
+  })
+}
 
 const seen = new WeakSet<object>()
 /** the texture's picture made to fit; textures that share a picture share the smaller one. True when it was made smaller */
