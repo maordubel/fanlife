@@ -2769,6 +2769,23 @@
         "*.webp",
         "manifest.json"
       ]
+    },
+    {
+      "key": "life-crew-duels",
+      "kind": "backdrop",
+      "origin": "original-artwork",
+      "folder": "public/life/crew",
+      "sourceUrl": null,
+      "sourceTitle": "Original FanLife artwork generated with OpenAI ImageGen for the sticker and capo scenes from supplied GOLD references, 22 December 2026",
+      "treatment": [
+        "encode-webp"
+      ],
+      "confidence": 2,
+      "noteHe": "רקע מאויר למשחקי המדבקות והעידוד בתל אביב ובאתונה. אינו צילום ארכיוני.",
+      "match": [
+        "atlas.webp",
+        "athens.webp"
+      ]
     }
   ]
 }
