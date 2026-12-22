@@ -7,7 +7,11 @@ def get(url):
     return json.load(urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60))
 rows, seen = [], set()
 for q in Q:
-    u = 'https://commons.wikimedia.org/w/api.php?' + urllib.parse.urlencode({'action': 'query', 'format': 'json', 'generator': 'search', 'gsrsearch': q, 'gsrnamespace': 6, 'gsrlimit': 12, 'prop': 'imageinfo', 'iiprop': 'url|extmetadata|size', 'iiurlwidth': 1920})
+    base = {'action': 'query', 'format': 'json', 'prop': 'imageinfo', 'iiprop': 'url|extmetadata|size', 'iiurlwidth': 1920}
+    if q.startswith('File:'): base['titles'] = q
+    elif q.startswith('Category:'): base.update({'generator': 'categorymembers', 'gcmtitle': q, 'gcmtype': 'file', 'gcmlimit': 40})
+    else: base.update({'generator': 'search', 'gsrsearch': q, 'gsrnamespace': 6, 'gsrlimit': 20})
+    u = 'https://commons.wikimedia.org/w/api.php?' + urllib.parse.urlencode(base)
     try:
         pages = get(u).get('query', {}).get('pages', {})
     except Exception as e:
@@ -16,7 +20,7 @@ for q in Q:
         if p['title'] in seen: continue
         ii = p['imageinfo'][0]; md = ii.get('extmetadata', {})
         lic = md.get('LicenseShortName', {}).get('value', '')
-        if not OK.search(lic) or ii.get('width', 0) < 900: continue
+        if not OK.search(lic) or ii.get('width', 0) < 700: continue
         seen.add(p['title'])
         name = re.sub(r'[^A-Za-z0-9._-]+', '_', p['title'][5:])[:90]
         try:
