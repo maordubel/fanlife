@@ -37,6 +37,8 @@ A film is decided in this order, and each step is a file here:
    mid-film overlay, the spoken end line and the description block. Overlays `sub`, `share`, `link` in the editor.
 10. **Package** (`package.py`): SRT, description with chapters, the campaign block, sources and credits.
 11. **Pace** (`structures.PACE`): voice speed, breaths and cut rate per structure — two films never sound alike.
+12. **PRE-GAME desk** (`pregame.py fixture.json`): for a match not yet played, four house directors pitch three films
+    from checked facts only; release plan from the kick-off; `--pick N` writes the treatment. Rule `studio-pregame-desk`.
 The whole flow, step by step: `.claude/skills/football-stories-pack-producer/SKILL.md`.
 
 Samples: `samples/aek78*` — THE NIGHT OF SIX (AEK 6–1 Porto, 1978) from the owner's ZIP pack: *the number*, MATCHDAY
