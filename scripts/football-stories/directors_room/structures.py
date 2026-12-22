@@ -63,6 +63,15 @@ structure('two_clocks', 'Two clocks',
           ['two_numbers', 'match_cut'], ['split', 'score', 'photo'], 'one split frame becomes one picture', loops=2,
           fits=['rivalry', 'revenge', 'generations'])
 
+structure('owner_cut', "The owner's cut",
+          'The owner supplied the script (a production pack): his words are spoken verbatim, in his order; the director only cuts pictures to them.',
+          ['owner_pack'],
+          [('open', .1, "the pack's first scene, as written"),
+           ('body', .75, "the pack's scenes, in order, each cut into 2-4 shots"),
+           ('close', .15, "the pack's last scene and the end card")],
+          ['the_pack'], ['photo', 'number', 'score', 'split', 'paper'], 'the pack decides', loops=1,
+          fits=['owner_pack'])
+
 structure('trial', 'The trial',
           'A contested story put on trial: evidence for, evidence against, and a verdict the viewer is asked to give.',
           ['contested'],
@@ -168,4 +177,5 @@ PACE = {
  'letter':       dict(speed=0.98, gap=0.55, scene_gap=1.00, cuts_per_min=8),
  'number':       dict(speed=1.08, gap=0.28, scene_gap=0.60, cuts_per_min=16),
  'reverse':      dict(speed=1.05, gap=0.32, scene_gap=0.70, cuts_per_min=15),
+ 'owner_cut':    dict(speed=1.08, gap=0.22, scene_gap=0.40, cuts_per_min=20),
 }
