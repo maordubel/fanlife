@@ -36,6 +36,7 @@ import {dressPlaces, type Places} from './look/places'
 import {carCabin, carPaints, carShell, cityGlowTexture, dressDistrict, type DistrictDress} from './look/district'
 import {intoBox, kitMaterial, loadKit, lod, SHADOW_LAYER, trafficCar} from './look/kit'
 import {placesLook} from '@/lib/life/hood/places/worker'
+import {phoneCityLadder, SHARP_SLOW_MS} from './look/sharp'
 import {eraGrade} from '@/lib/life/hood/era'
 import {inShop, type ShopId} from '@/lib/life/hood/places/shop'
 import {dressShop, type ShopDress} from './look/shop'
@@ -237,8 +238,10 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   const lite = quality === 'lite'
   const renderer = new THREE.WebGLRenderer({canvas, antialias: !lite && !realCity, powerPreference: 'high-performance'})
   // the sharpest the picture is ever drawn; the governor below draws it softer when frames run long (and back again)
-  const dprMax = Math.min(window.devicePixelRatio || 1, realCity ? (lite ? 1 : 1.25) : lite ? 1.25 : 1.75)
-  renderer.setPixelRatio(dprMax)
+  // a phone in a real city has its own ladder, up to 2 drawn pixels per CSS pixel (look/sharp.ts)
+  const sharp = lite && realCity ? phoneCityLadder(window.devicePixelRatio, (navigator as Navigator & {deviceMemory?: number}).deviceMemory) : null
+  const dprMax = sharp ? sharp.max : Math.min(window.devicePixelRatio || 1, realCity ? 1.25 : lite ? 1.25 : 1.75)
+  renderer.setPixelRatio(dprMax * (sharp ? sharp.scales[sharp.start]! : 1))
   renderer.info.autoReset = false
   // a shader's log is read only when something is wrong in development: in play, reading it waits for the compile to finish
   // (getProgramInfoLog was a quarter of the walk's CPU, 16.12.2026)
@@ -1390,8 +1393,10 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   // The district's static batches leave the lens by kind inside its own dress (look/district.ts cityDetail, from the
   // player, every `districtDress.update`): one cut, the same one the city bench measures.
   const outerStand = pilotCity ? districtDress?.group.getObjectByName('district-stadium-exterior') : undefined
-  const SCALES = lite ? [1, 0.85, 0.72, 0.6, 0.5] : [1, 0.88, 0.76, 0.66, 0.56]
-  let slowCityFrames = 0, gov = 0, govMs = 16.7, govHold = 0, mirrorN = lite ? 2 : 1, viewW = 1, viewH = 1, frames = 0, lastCalls = 0, lastTris = 0
+  const SCALES: readonly number[] = sharp ? sharp.scales : lite ? [1, 0.85, 0.72, 0.6, 0.5] : [1, 0.88, 0.76, 0.66, 0.56]
+  // the step where a phone draws one pixel per pixel, as it did before: sharper steps than this one are the gift
+  const softFrom = sharp ? SCALES.findIndex(s => s * dprMax <= 1.01) : 0
+  let slowCityFrames = 0, gov = sharp ? sharp.start : 0, govTop = 0, govMs = 16.7, govHold = 0, mirrorN = lite ? 2 : 1, viewW = 1, viewH = 1, frames = 0, lastCalls = 0, lastTris = 0
   duskDress?.mirrorEvery(mirrorN)
   const applyScale = () => { renderer.setPixelRatio(dprMax * SCALES[gov]!); renderer.setSize(viewW, viewH, false); composer.setPixelRatio(dprMax * SCALES[gov]!); composer.setSize(viewW, viewH) }
   const govern = (ms: number) => {
@@ -1407,14 +1412,15 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     if ((globalThis as {__lifePin?: boolean}).__lifePin) { if (gov !== 0) { gov = 0; applyScale() } if (mirrorN !== 1) duskDress?.mirrorEvery(mirrorN = 1); return }
     govMs += (ms - govMs) * 0.06; frames++
     if (realCity && govMs > 55 && frames >= 3 && gov < SCALES.length - 1) {
-      gov = Math.min(gov + 2, SCALES.length - 1)
+      gov = Math.min(gov + (sharp ? 3 : 2), SCALES.length - 1); if (sharp) govTop = Math.max(govTop, Math.min(gov, softFrom))
       applyScale(); govHold = 25; govMs = 24
       return
     }
     if (frames < (realCity ? 12 : 45) || --govHold > 0) return
-    if (govMs > 24 && gov < SCALES.length - 1) { gov++; applyScale(); govHold = 50; if (gov >= 2 && mirrorN < 3) duskDress?.mirrorEvery(++mirrorN) }
+    const spare = gov < softFrom
+    if (govMs > (spare ? SHARP_SLOW_MS : 24) && gov < SCALES.length - 1) { gov++; if (spare) govTop = gov; applyScale(); govHold = 50; if (gov >= softFrom + 2 && mirrorN < 3) duskDress?.mirrorEvery(++mirrorN) }
     else if (govMs > 21 && mirrorN < 2) { duskDress?.mirrorEvery(++mirrorN); govHold = 50 }
-    else if (govMs < (pilotCity ? 17.2 : 13.5) && gov > 0 && fxTier === 0) { gov--; applyScale(); govHold = 160 }
+    else if (govMs < (pilotCity ? 17.2 : 13.5) && gov > govTop && fxTier === 0) { gov--; applyScale(); govHold = 160 }
     // the second ladder (owner, 19.12.2026: the highest quality the device holds, with smooth motion): at the bottom of the
     // resolution steps a phone still over a 30 fps frame sheds the costliest effects one at a time (edge smoothing, bloom,
     // then the shadow map redrawn every fourth frame), and wins them back, last shed first, when frames are fast again
@@ -2738,7 +2744,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     }
     return {n, skinned: sk, looks: looks.size, idles, feet}
   }
-  const stats = (): StageStats => ({failed: failed.slice(), lateWarm, programs: (renderer.info as THREE.WebGLInfo & {programs?: unknown[] | null}).programs?.length ?? 0, calls: lastCalls, triangles: lastTris, ms: Math.round(govMs * 10) / 10, fps: Math.round(1000 / Math.max(1, govMs)), scale: SCALES[gov]!, mirror: mirrorN, textures: renderer.info.memory.textures, geometries: renderer.info.memory.geometries, dry: !!day?.dry, wet: day ? Math.round(day.light.wet * 100) / 100 : undefined, lens: {x: +cam.position.x.toFixed(2), y: +cam.position.y.toFixed(2), z: +cam.position.z.toFixed(2), near: +cam.near.toFixed(2), fov: +cam.fov.toFixed(1), arm: +armK.toFixed(2)}})
+  const stats = (): StageStats => ({failed: failed.slice(), lateWarm, programs: (renderer.info as THREE.WebGLInfo & {programs?: unknown[] | null}).programs?.length ?? 0, calls: lastCalls, triangles: lastTris, ms: Math.round(govMs * 10) / 10, fps: Math.round(1000 / Math.max(1, govMs)), scale: sharp ? SCALES[gov]! * dprMax : SCALES[gov]!, mirror: mirrorN, textures: renderer.info.memory.textures, geometries: renderer.info.memory.geometries, dry: !!day?.dry, wet: day ? Math.round(day.light.wet * 100) / 100 : undefined, lens: {x: +cam.position.x.toFixed(2), y: +cam.position.y.toFixed(2), z: +cam.position.z.toFixed(2), near: +cam.near.toFixed(2), fov: +cam.fov.toFixed(1), arm: +armK.toFixed(2)}})
   /** the match the ground watches, this frame: how near a goal the ball is, for the stand's sound (HoodHost) */
   let crowdNow: {danger: number; since: number | null; phase: string} | null = null
   const pickAt = (nx: number, ny: number) => {
