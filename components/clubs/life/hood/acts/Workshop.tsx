@@ -266,8 +266,8 @@ export function Workshop({city,game,club,name,colour,mask,print,paper,still,clos
     <h2>{stage==='won'?'All together':stage==='lift'?'Pull together':games[game][0]}</h2>
     <p role="status">{tip}</p>
     <canvas width={800} height={680} className={css.action} aria-label={tip} tabIndex={0} ref={cv}/>
-    {stage==='play'&&paint&&<div className={css.tools}>{['brush','undo','clear','lift'].map((v,i)=><button type="button" key={v} onClick={()=>action.current(v)}>{['Colour','Undo','Clear',game==='wall'?'Print':'Lift'][i]}</button>)}</div>}
-    {stage==='won'&&<button type="button" onClick={()=>action.current('again')}>Play again</button>}
-    <button type="button" className={css.back} onClick={close}>{stage==='won'?'Back to the story':'Back'}</button>
+    {stage==='play'&&paint&&<div className={css.tools}>{['brush','undo','clear','lift'].map((v,i)=><button className="min-h-tap" type="button" key={v} onClick={()=>action.current(v)}>{['Colour','Undo','Clear',game==='wall'?'Print':'Lift'][i]}</button>)}</div>}
+    {stage==='won'&&<button className="min-h-tap" type="button" onClick={()=>action.current('again')}>Play again</button>}
+    <button className={'min-h-tap '+css.back} type="button" onClick={close}>{stage==='won'?'Back to the story':'Back'}</button>
   </section>
 }

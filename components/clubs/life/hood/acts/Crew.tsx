@@ -59,7 +59,7 @@ export function CrewButton({still,where}:{still:boolean;where:string}){
   const night=!!scene.city&&(kind==='beat'||kind==='flick')
   const close=()=>ref.current?.close()
   return <>
-    <button className={css.tag} type="button" onClick={()=>{setOpen(scene);ref.current?.showModal()}}>{name && name+' · '}{win?'✓ ':''}{kind==='archive'?scene.archive.file?.source:(kind==='beat'?'Terrace Leader':kind in games?games[kind as Game][0]:copy[kind][0])} ↗</button>
+    <button className={'min-h-tap '+css.tag} type="button" onClick={()=>{setOpen(scene);ref.current?.showModal()}}>{name && name+' · '}{win?'✓ ':''}{kind==='archive'?scene.archive.file?.source:(kind==='beat'?'Terrace Leader':kind in games?games[kind as Game][0]:copy[kind][0])} ↗</button>
     <dialog aria-label={copy[kind][0]} className={night?css.cinema:css.modal} ref={ref} onClose={()=>setOpen(null)}>
       {open && (night?<Night chant={kind==='beat'} city={open.city!} colour={open.colour} still={still} cue={open.cue} win={mask=>open.save({kind,mask})} close={close} face={open.archive.faces?.[0]?.src}/>
         :kind in games?<Workshop {...open} game={kind as Game} still={still} close={close} win={(mask,print)=>open.save({kind,mask,print})}/>
@@ -99,18 +99,18 @@ function Round({scene,k,close,where}:{where:string;scene:Scene;k:Beat;close:()=>
     {k==='archive'&&file?.image&&<div className={css.shirt}><img src={file.image} alt="Home shirt"/></div>}
     <p role="status">{k==='archive'&&file?(won?file.q.explain:file.q.prompt):won?after:goal}</p>
     {!won&&<>
-      {k==='archive'&&file?<div className={css.answers}>{file.q.options.map((label,i)=><button type="button" key={i} onClick={()=>i===file.q.right?done(1):warn(true)}>{label}</button>)}</div>:k==='press'?<>
+      {k==='archive'&&file?<div className={css.answers}>{file.q.options.map((label,i)=><button className="min-h-tap" type="button" key={i} onClick={()=>i===file.q.right?done(1):warn(true)}>{label}</button>)}</div>:k==='press'?<>
         <b>{turn+1}/6 · {proof[turn]}</b>
-        <div className={css.lanes}>{['Hold','Print'].map((v,i)=><button type="button" key={v} onClick={()=>choose(Boolean(i)===(proof[turn]==='QUOTE'||proof[turn]==='WITNESS'))}>{v}</button>)}</div>
-      </>:k==='memory'?<div className={css.grid}>{keeps.map((v,i)=><button type="button" key={i} disabled={lit(mask,i)} onClick={()=>flip(i)}>{pair.includes(i)||lit(mask,i)?v:'?'}</button>)}</div>
+        <div className={css.lanes}>{['Hold','Print'].map((v,i)=><button className="min-h-tap" type="button" key={v} onClick={()=>choose(Boolean(i)===(proof[turn]==='QUOTE'||proof[turn]==='WITNESS'))}>{v}</button>)}</div>
+      </>:k==='memory'?<div className={css.grid}>{keeps.map((v,i)=><button className="min-h-tap" type="button" key={i} disabled={lit(mask,i)} onClick={()=>flip(i)}>{pair.includes(i)||lit(mask,i)?v:'?'}</button>)}</div>
       :<>
-        <div className={css.grid}>{Array.from({length:16},(_,i)=><button type="button" key={i} aria-pressed={lit(mask,i)} aria-label={String(album[i])}
+        <div className={css.grid}>{Array.from({length:16},(_,i)=><button className="min-h-tap" type="button" key={i} aria-pressed={lit(mask,i)} aria-label={String(album[i])}
           style={{background:lit(mask,i)?scene.colour:undefined}} onClick={()=>{set(mask^(1<<i));warn(false)}}>
           <>{scene.archive.faces?.[album[i]!-1]&&<img className={css.face} src={scene.archive.faces[album[i]!-1]!.src} alt={scene.archive.faces[album[i]!-1]!.name}/>} {album[i]}</></button>)}</div>
-        <button type="button" onClick={()=>doubles(mask)?done(mask):warn(true)}>Trade</button>
+        <button className="min-h-tap" type="button" onClick={()=>doubles(mask)?done(mask):warn(true)}>Trade</button>
       </>}
       {miss&&<strong role="alert">{k==='archive'?'Check the archive again.':k==='press'?'Start the run again.':'Check the marked squares.'}</strong>}
     </>}
-    <button className={css.back} type="button" onClick={close}>{won?'Back to the story':'Back'}</button>
+    <button className={'min-h-tap '+css.back} type="button" onClick={close}>{won?'Back to the story':'Back'}</button>
   </div>
 }

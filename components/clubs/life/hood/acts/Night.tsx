@@ -142,8 +142,8 @@ export function Night({chant,city,colour,still,cue,win,close,face}:Props){
     <p role="status">{msg}</p>
     <div className={css.foot}>
       <span>{chant?'Swipe up on the beat · Bring all three to 78%':'Swipe up to flick · Longer swipe, more power'}</span>
-      {end&&<button type="button" onClick={()=>{finish(false);say('One more time!');replay(take+1)}}>Replay</button>}
-      <button type="button" onClick={close}>{end?'Continue':'Back'}</button>
+      {end&&<button className="min-h-tap" type="button" onClick={()=>{finish(false);say('One more time!');replay(take+1)}}>Replay</button>}
+      <button className="min-h-tap" type="button" onClick={close}>{end?'Continue':'Back'}</button>
     </div>
   </section>
 }
