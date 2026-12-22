@@ -1,8 +1,84 @@
 {
-  "frames": [
-    {"name": "street-before", "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=16:30", "screen": 3, "dpr": 1},
-    {"name": "street-after", "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=16:30", "screen": 3},
-    {"name": "dad-before", "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=16:30", "screen": 3, "dpr": 1, "js": "(p => ({x: p.x, z: p.z + 2.2, heading: Math.PI}))(H.level.hood.people.find(p => p.id === 'dad') ?? H.level.hood.people[0])"},
-    {"name": "dad-after", "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=16:30", "screen": 3, "js": "(p => ({x: p.x, z: p.z + 2.2, heading: Math.PI}))(H.level.hood.people.find(p => p.id === 'dad') ?? H.level.hood.people[0])"}
-  ]
+ "frames": [
+  {
+   "name": "phone-1230-ground",
+   "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=12:30",
+   "w": 390,
+   "h": 844,
+   "screen": 3,
+   "js": "(r => ({x: r.door.x + r.face.x * 22, z: r.door.z + r.face.z * 22, heading: Math.atan2(-r.face.x, -r.face.z)}))(H.level.hood.city.district.rooms.find(r => r.id === 'ground'))"
+  },
+  {
+   "name": "phone-1230-street",
+   "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=12:30",
+   "w": 390,
+   "h": 844,
+   "screen": 3,
+   "js": "(r => ({x: r.door.x + r.face.x * 58, z: r.door.z + r.face.z * 58, heading: Math.atan2(-r.face.x, -r.face.z)}))(H.level.hood.city.district.rooms.find(r => r.id === 'ground'))"
+  },
+  {
+   "name": "phone-1630-ground",
+   "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=16:30",
+   "w": 390,
+   "h": 844,
+   "screen": 3,
+   "js": "(r => ({x: r.door.x + r.face.x * 22, z: r.door.z + r.face.z * 22, heading: Math.atan2(-r.face.x, -r.face.z)}))(H.level.hood.city.district.rooms.find(r => r.id === 'ground'))"
+  },
+  {
+   "name": "phone-1630-street",
+   "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=16:30",
+   "w": 390,
+   "h": 844,
+   "screen": 3,
+   "js": "(r => ({x: r.door.x + r.face.x * 58, z: r.door.z + r.face.z * 58, heading: Math.atan2(-r.face.x, -r.face.z)}))(H.level.hood.city.district.rooms.find(r => r.id === 'ground'))"
+  },
+  {
+   "name": "phone-1230-kiosk",
+   "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=12:30",
+   "w": 390,
+   "h": 844,
+   "screen": 3,
+   "js": "(r => ({x: r.door.x + r.face.x * 9, z: r.door.z + r.face.z * 9, heading: Math.atan2(-r.face.x, -r.face.z)}))(H.level.hood.city.district.rooms.find(r => r.id === 'kiosk'))"
+  },
+  {
+   "name": "desk-1230-ground",
+   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=12:30",
+   "w": 1366,
+   "h": 768,
+   "screen": 2,
+   "js": "(r => ({x: r.door.x + r.face.x * 22, z: r.door.z + r.face.z * 22, heading: Math.atan2(-r.face.x, -r.face.z)}))(H.level.hood.city.district.rooms.find(r => r.id === 'ground'))"
+  },
+  {
+   "name": "desk-1230-street",
+   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=12:30",
+   "w": 1366,
+   "h": 768,
+   "screen": 2,
+   "js": "(r => ({x: r.door.x + r.face.x * 58, z: r.door.z + r.face.z * 58, heading: Math.atan2(-r.face.x, -r.face.z)}))(H.level.hood.city.district.rooms.find(r => r.id === 'ground'))"
+  },
+  {
+   "name": "desk-1840-ground",
+   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=18:40",
+   "w": 1366,
+   "h": 768,
+   "screen": 2,
+   "js": "(r => ({x: r.door.x + r.face.x * 22, z: r.door.z + r.face.z * 22, heading: Math.atan2(-r.face.x, -r.face.z)}))(H.level.hood.city.district.rooms.find(r => r.id === 'ground'))"
+  },
+  {
+   "name": "desk-1840-street",
+   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=18:40",
+   "w": 1366,
+   "h": 768,
+   "screen": 2,
+   "js": "(r => ({x: r.door.x + r.face.x * 58, z: r.door.z + r.face.z * 58, heading: Math.atan2(-r.face.x, -r.face.z)}))(H.level.hood.city.district.rooms.find(r => r.id === 'ground'))"
+  },
+  {
+   "name": "desk-1230-kiosk",
+   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=12:30",
+   "w": 1366,
+   "h": 768,
+   "screen": 2,
+   "js": "(r => ({x: r.door.x + r.face.x * 9, z: r.door.z + r.face.z * 9, heading: Math.atan2(-r.face.x, -r.face.z)}))(H.level.hood.city.district.rooms.find(r => r.id === 'kiosk'))"
+  }
+ ]
 }
