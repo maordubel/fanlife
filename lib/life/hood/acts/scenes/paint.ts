@@ -115,9 +115,9 @@ export function tabletop(g: G, W: number, H: number, o: {base?: string; lit?: st
 export function vignette(g: G, W: number, H: number, a = 0.55): void {
   g.fillStyle = rad(g, W / 2, H * 0.45, Math.min(W, H) * 0.35, Math.max(W, H) * 0.78, [[0, alpha(LOOK.shadow, 0)], [1, alpha(LOOK.shadow, a)]]); g.fillRect(0, 0, W, H)
 }
-/** film grain over the whole picture (seeded by the frame, so it crawls a little like film) */
-export function grain(g: G, W: number, H: number, frame: number, a = 0.06, n = 260): void {
-  for (let i = 0; i < n; i++) { const k = hash(frame * 13 + i), x = hash(i * 7 + frame) * W, y = k * H; g.fillStyle = alpha(k > 0.5 ? LOOK.white : LOOK.shadow, a); g.fillRect(x, y, 1.6, 1.6) }
+/** the paper grain of the whole picture. It lies still: redrawn anew each frame it reads as flicker on a phone */
+export function grain(g: G, W: number, H: number, a = 0.06, n = 260): void {
+  for (let i = 0; i < n; i++) { const k = hash(39 + i), x = hash(i * 7 + 3) * W, y = k * H; g.fillStyle = alpha(k > 0.5 ? LOOK.white : LOOK.shadow, a); g.fillRect(x, y, 1.6, 1.6) }
 }
 /** a sheet of paper lying on something: a soft shadow, a faint fibre, a lighter top edge */
 export function paper(g: G, cx: number, cy: number, w: number, h: number, o: {rot?: number; color?: string; lift?: number; r?: number} = {}): void {
