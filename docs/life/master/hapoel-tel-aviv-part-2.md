@@ -1,5 +1,87 @@
 # LIFE — THE MASTER SCRIPT · Hapoel Tel Aviv · part 2
 
+## Age 40 · 2018
+
+*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”.*
+
+### Age 40 (2018) · The place that was not kept `f23-not-kept`
+
+*Shared chapter · Adult · given by Ofir at The corner · any day · 14:00 (midday)*
+
+**Open when:** after “What is left now”.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); patience. A shared chapter of every life.
+- **Who wants what:** Ofir gives it: “He’s not coming today. His place is empty.”
+- **What changes:** the life remembers `script:F23:done` · the life remembers `script:F23:his-place` = held (when the life remembers `script:F23:place` = elsewhere) · the life remembers `script:F23:his-place` = passed-on (when the life remembers `script:F23:place` = invited) · The little one +1 (bond)
+- **Playable action:** He plays “The banner”: Lift on “up”. Before it: reach The corner.
+- **Establishing shot:** Wide on The corner (on Geula), midday, 14:00, 2018. Slate: on Geula · midday · 14:00 · 2018.
+- **Blocking:** Ofir at The corner; he comes in from the street side and moves by his own steps; nobody walks him there.
+- **Camera plan:** Wide: The corner (on Geula) at 14:00. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“A child asks to stand in the empty place.”). During “The banner” the camera does not move: precision input.
+- **Important prop:** none in his hands: the faces carry it
+- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
+- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
+- **Outcome reaction:** Tell one memory of it → no line: the aftermath card says it · Invite them to stand there → no line: the aftermath card says it · Choose another place today → no line: the aftermath card says it
+- **Handoff back to gameplay:** Control returns in the street at The corner; the next person with something for him is marked.
+- **Contract (§4):** hook “He’s not coming today. His place is empty.” · need: Ofir asks it · collision “A child asks to stand in the empty place.” · approaches: 1 step in the first way · play: The banner: Lift on “up” · complication: Tell one memory of it / Invite them to stand there / Choose another place today · payoff the aftermath card · aftermath: the life remembers `script:F23:done` · the life remembers `script:F23:his-place` = held (when the life remembers `script:F23:place` = elsewhere) · the life remembers `script:F23:his-place` = passed-on (when the life remembers `script:F23:place` = invited) · The little one +1 (bond)
+
+**The offer**
+
+> **Ofir:** “He’s not coming today. His place is empty.”
+
+- If he comes back while it is open — Ofir: “The corner. His place.”
+- When it is done — Ofir: “It stays where it belongs.”
+
+**How he does it (3 ways; the ones with no condition are always open)**
+
+1. **Message him, if you can** `call`
+   1. Go to The corner (on Geula) — objective: “To the corner”
+      - **Mini-game opens here:** “The banner” (`banner-crew`) — Lift on “up”. How: Swipe up when the light peaks. Then drag against the wind. Scene: A banner on three poles in the wind.
+   - **What this way changes:** the life remembers `script:F23:absent` = reached
+
+2. **Be with those who came** `here`
+   1. Talk to Ofir (The corner): Ofir: “We’re here. That counts.”
+   2. Go to The corner (on Geula) — objective: “To the corner”
+      - **Mini-game opens here:** “The route” (`four-journeys`) — Reach every stop in time. How: Draw the way through every stop before the clock runs out. A bus across your line cuts it. Scene: A map with stops and a clock.
+   - **What this way changes:** the life remembers `script:F23:absent` = company · Ofir +2 (bond)
+
+3. **Go on alone** `alone`
+   1. Go to The corner (on Geula) — objective: “To the corner”
+   2. Talk to Rafi (Kiosk corner): Rafi: “On your own? Look along the crowd. Someone came.”
+      - **Mini-game on this line:** “The crowd” (`find-my-people`) — Find him. How: Drag across the crowd. Tap him when you see his scarf.
+   - **What this way changes:** the life remembers `script:F23:absent` = alone
+
+**The turn (told as it happens, after his first step)**
+
+> “A child asks to stand in the empty place.”
+
+- **Tell one memory of it** `tell` → the life remembers `script:F23:place` = told · The little one +2 (bond)
+- **Invite them to stand there** `invite` → the life remembers `script:F23:place` = invited · The little one +3 (bond) · Ofir -1 (bond)
+- **Choose another place today** `elsewhere` → the life remembers `script:F23:place` = elsewhere · The little one +1 (bond) · Ofir +1 (bond)
+
+**The last word (on the last step, asked by Rachel)**
+
+> “At home, Mum, and the thing on the shelf that was his.”
+
+- **Leave it exactly where it is** `leave` → the life remembers `script:F23:thing` = left · the life remembers `script:F23:kept` = in-place
+- **Move it where you’ll see it** `move` → the life remembers `script:F23:thing` = moved · the life remembers `script:F23:kept` = near · Rachel +1 (bond)
+- **Set it aside to give back** `return` → the life remembers `script:F23:thing` = offered · promise “give it back”: made · Rachel +2 (bond)
+
+**The one last step every way ends on:** Talk to Ofir (The corner): Ofir: “He’d have wanted you here. That’s all.”
+
+**Aftermath**
+
+> Something that stayed where it was, with the person it belonged to.
+
+- **What is true afterwards, whatever he chose:** the life remembers `script:F23:done` · the life remembers `script:F23:his-place` = held (when the life remembers `script:F23:place` = elsewhere) · the life remembers `script:F23:his-place` = passed-on (when the life remembers `script:F23:place` = invited) · The little one +1 (bond)
+
+**Every other line of this scene (variants the life chooses by what it remembers)**
+
+- `story.m.f23-not-kept.offer.signed`: “Your name’s still in the window. They’ll look for you at the corner. He’s not coming today.”
+- `story.s.f23-not-kept.call`: “Send it. He’ll read it later.”
+
 ### Age 40 (2018) · The Empty Seat `the-empty-seat`
 
 *Chapter · Adult · given by Dad at The ground · matchday · 16:50 (afternoon) · quiet: he may let it go at no cost*

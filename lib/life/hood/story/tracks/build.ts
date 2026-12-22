@@ -3,12 +3,13 @@
  *
  * A station becomes a side mission of the life, open only on its own club's track (`trackFlag`), at the age the track's
  * birth year gives him in that station's year, after the station before it (a track is lived in order). Every way ends
- * on the giver's last line; the complication's answer is remembered (`track:<id>`), the Box keeps what the book says
+ * on the giver's last line (a station held at the barrier, `title-night.ts → HELD_STATIONS`, ends at its ground); the complication's answer is remembered (`track:<id>`), the Box keeps what the book says
  * stays, and the giver is a little closer for it.
  */
 import {STAGES, type Approach, type Mission, type StageId} from '../types'
 import type {Challenge} from '../challenge/table'
 import type {Station, Track} from './types'
+import {HELD_STATIONS} from '../title-night'
 
 export const trackFlag = (club: string): string => `track:${club}`
 export const stationId = (t: Pick<Track, 'key'>, s: Pick<Station, 'n'>): string => `${t.key}-${s.n}`
@@ -27,7 +28,8 @@ export function trackMissions(t: Track): Mission[] {
       needs: {has: [trackFlag(t.club), ...(prev ? [`story:done:${prev}`] : [])]},
       approaches,
       complication: {choices: s.choices.map(c => ({id: c, effects: [{flag: `track:${id}`, v: c}]}))},
-      converge: {do: 'talk', who, say: `story.s.${id}.end`},
+      // a station held at the barrier to the whistle ends at its ground (the live match follows), not with a word at home
+      converge: HELD_STATIONS.has(id) ? {do: 'reach', at: s.place} : {do: 'talk', who, say: `story.s.${id}.end`},
       aftermath: [...(s.keep ? [{keep: s.keep}] : []), ...(s.flags ?? []).map(f => ({flag: f})), {bond: who, n: 1}, {flag: `track:${id}:where`, v: s.where}],
       template: null, episode: null,
       fail: s.fail === 'none' ? {kind: 'none', words: ''} : {kind: s.fail, words: `story.miss.${id}`, hint: `story.miss.${id}.hint`},
