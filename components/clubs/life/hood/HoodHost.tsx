@@ -2263,7 +2263,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
           guideRef.current = gs.g; for (const ge of gs.ev) guideEv.current(ge)
           const ed = edgeRef.current
           if (ed && fno % 3 === 0) { const pr = gt && gd !== null && gd > 10 && !(level.hood?.home && roomAt(level.hood.home, sim.x, sim.z)) ? stage.project(gt.x, 1.7, gt.z) : null, box = ed.parentElement?.getBoundingClientRect()
-            const at = pr && box ? edgeAt({x: pr.x, y: pr.y, behind: !pr.visible}, box.width, box.height, 34) : null
+            const up = 96, low = 104, at0 = pr && box ? edgeAt({x: pr.x, y: pr.y - up, behind: !pr.visible}, box.width, box.height - up - low, 48) : null, at = at0 && {...at0, y: at0.y + up} // (between the mission card and the pill)
             ed.dataset.on = at ? 'true' : 'false'
             if (at) { ed.style.transform = `translate(${Math.round(at.x)}px, ${Math.round(at.y)}px)`; (ed.firstElementChild as HTMLElement | null)?.style.setProperty('transform', `rotate(${at.angle}rad)`)
               const lb = ed.lastElementChild as HTMLElement | null; if (lb) lb.textContent = st0 || !fm ? hoodWord('guide.edge.step', {m: String(Math.round(gd!))}) : hoodWord('guide.edge', {who: namesRef.current[fm.giver] ?? hoodWord(`hood.who.${fm.giver}`), m: String(Math.round(gd!))}) } } }
