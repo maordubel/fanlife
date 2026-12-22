@@ -16,7 +16,7 @@ export const NIGHT_WORDS: Record<string, string> = {
   'story.m.first-away-thing.offer': '“The away end is a corner of somebody else’s ground. Make something they can see from the other side.”',
   'story.m.too-dear-money.offer': '“A night like this costs what it costs, and the queue won’t wait. How do we find it?”',
   'story.m.too-dear-people.offer': '“A cup night you see alone is half a night. Who’s coming?”',
-  'story.m.too-dear-thing.offer': '“Tonight the whole end brings something. You’re not standing there with your hands in your pockets.”',
+  'story.m.too-dear-thing.offer': '“That night the whole end brings something. You’re not standing there with your hands in your pockets.”',
   'story.m.the-end-money.offer': '“Behind the goal sells first in derby week. Get the money in before they do.”',
   'story.m.the-end-people.offer': '“Behind the goal, on derby day, you want somebody there who knows your name. Who?”',
   'story.m.the-end-thing.offer': '“The old flag’s down from the loft, moths and all. What goes up on derby day?”',

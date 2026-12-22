@@ -175,7 +175,7 @@ const CLAIMS: Record<string, Claim[]> = {
   'story.pay.square.given': [['the mate got it', is('script:F06:last', 'given')]],
   'story.pay.square.kept': [['he kept it', is('script:F06:last', 'kept')], ['the kid went without', not(is('script:F06:last', 'kid'))]],
   ...Object.fromEntries(Object.entries(CLUB_THINGS).flatMap(([k, t]) => [
-    [`story.pay.f16.${k}`, [['he has it on him', holds(t.pocket)], ['he showed it', is('story:met:f16-bigger', 'show')]]],
+    [`story.pay.f16.${k}`, [['he has it on him', holds(t.pocket)], ['he showed it', is('story:met:f16-bigger', 'show')], ...(k === 'aek' ? [['it was never torn', not((s: StoryState) => s.flags['track:aek-return-it'] === 'halves' || s.flags['track:aek-return-it:way'] === 'tear')] as [string, (s: StoryState) => boolean]] : [])]],
     [`story.pay.f29.${k}`, [['it is in his box', holds(t.box)], ['it never left him', not(LEFT_HIM[k] ?? (() => false))], ['the box was opened', not(is('script:F29:start', 'closed'))]]],
   ])),
   ...Object.fromEntries(Object.entries(LOCAL_SEEN).flatMap(([id, l]) => l.turns.map(v => [`story.pay.${id}.${v}`, [[`he chose ${v}`, is(`story:met:${id}`, v)]]]))),
