@@ -107,7 +107,7 @@ def img_mat(name, path, rough=0.5, alpha=False, scale=None, normal=None, rough_m
             nt.links.new(mp.outputs['Vector'], t2.inputs['Vector'])
         if kind == 'n':
             nm = nt.nodes.new('ShaderNodeNormalMap')
-            nm.inputs['Strength'].default_value = 0.8
+            nm.inputs['Strength'].default_value = 1.4
             nt.links.new(t2.outputs['Color'], nm.inputs['Color'])
             nt.links.new(nm.outputs['Normal'], p.inputs['Normal'])
         else:
@@ -231,47 +231,62 @@ def inst(src, name, loc, rot=(0, 0, 0), scale=(1, 1, 1), m=None):
 
 
 # ------------------------------------------------------------------ the goods' templates
+def shirt_outline():
+    """the T-shirt's outline, densified every 8 mm: straight seams, the sleeve ends and the neck rounded"""
+    neck = [(0.075 * math.cos(a), 0.36 - 0.05 * math.sin(a)) for a in [math.pi * k / 12 for k in range(13)]]
+    sleeveL = [(-0.31 + 0.04 * math.cos(a), 0.14 + 0.06 * math.sin(a)) for a in [math.radians(200 - 20 * k) for k in range(0)]]
+    pts = [(0.075, 0.36), (0.19, 0.335), (0.335, 0.215), (0.3, 0.1), (0.205, 0.155), (0.215, -0.355), (-0.215, -0.355),
+           (-0.205, 0.155), (-0.3, 0.1), (-0.335, 0.215), (-0.19, 0.335), (-0.075, 0.36)] + neck[1:-1][::-1]
+    out = []
+    for k in range(len(pts)):
+        (x1, z1), (x2, z2) = pts[k], pts[(k + 1) % len(pts)]
+        n = max(1, int(math.hypot(x2 - x1, z2 - z1) / 0.008))
+        out += [(x1 + (x2 - x1) * t / n, z1 + (z2 - z1) * t / n) for t in range(n)]
+    return out
+
+
 def shirt_mesh():
-    """a T-shirt laid flat: body, sleeves down at 30°, a round neck. A 1.2 cm grid cut to the outline (clean edges, even
-    faces for the folds to bend), given its cloth's thickness by a Solidify"""
-    pts = [(-0.06, 0.36), (-0.2, 0.33), (-0.34, 0.2), (-0.28, 0.08), (-0.2, 0.15), (-0.21, -0.36), (0.21, -0.36),
-           (0.2, 0.15), (0.28, 0.08), (0.34, 0.2), (0.2, 0.33), (0.06, 0.36), (0.035, 0.33), (0.0, 0.322),
-           (-0.035, 0.33)]
-
-    def inside(x, z):
-        c = False
-        for k in range(len(pts)):
-            (x1, z1), (x2, z2) = pts[k], pts[(k + 1) % len(pts)]
-            if (z1 > z) != (z2 > z) and x < (x2 - x1) * (z - z1) / (z2 - z1) + x1:
-                c = not c
-        return c
+    """the outline filled (beauty triangles), subdivided so the folds can bend it, shaded smooth; UV across its width"""
     bm = bmesh.new()
-    st = 0.012
-    nx, nz = int(0.7 / st) + 1, int(0.74 / st) + 1
-    grid = {}
-    for i in range(nx + 1):
-        for k in range(nz + 1):
-            grid[i, k] = None
+    vs = [bm.verts.new((x, 0, z)) for x, z in shirt_outline()]
+    edges = [bm.edges.new((vs[k], vs[(k + 1) % len(vs)])) for k in range(len(vs))]
+    bmesh.ops.triangle_fill(bm, use_beauty=True, use_dissolve=False, edges=edges)
+    for _ in range(2):
+        bmesh.ops.subdivide_edges(bm, edges=[e for e in bm.edges if e.calc_length() > 0.03], cuts=1, use_grid_fill=False)
+        bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 3])
+    bmesh.ops.beautify_fill(bm, faces=bm.faces[:], edges=bm.edges[:])
+    for f in bm.faces:
+        if f.normal.y > 0:
+            f.normal_flip()
     uv = bm.loops.layers.uv.new('UVMap')
-
-    def v(i, k):
-        if grid[i, k] is None:
-            grid[i, k] = bm.verts.new((-0.35 + i * st, 0, -0.37 + k * st))
-        return grid[i, k]
-    for i in range(nx):
-        for k in range(nz):
-            cx, cz = -0.35 + (i + 0.5) * st, -0.37 + (k + 0.5) * st
-            if inside(cx, cz):
-                f = bm.faces.new((v(i, k), v(i + 1, k), v(i + 1, k + 1), v(i, k + 1)))
-                for lp in f.loops:
-                    lp[uv].uv = (lp.vert.co.x / 0.7 + 0.5, lp.vert.co.z / 0.74 + 0.5)
+    for f in bm.faces:
+        for lp in f.loops:
+            lp[uv].uv = (lp.vert.co.x / 0.7 + 0.5, lp.vert.co.z / 0.74 + 0.5)
     me = bpy.data.meshes.new('shirt')
-    bm.normal_update()
     bm.to_mesh(me)
     bm.free()
     for pg in me.polygons:
         pg.use_smooth = True
     return me
+
+
+def collar_mesh():
+    """the ribbed neckband: a flat ring 14 mm wide round the neck, standing 4 mm proud of the front"""
+    bm = bmesh.new()
+    inner, outer = [], []
+    for k in range(25):
+        a = math.pi * k / 24
+        inner.append(bm.verts.new((0.075 * math.cos(a), -0.02, 0.36 - 0.05 * math.sin(a))))
+        outer.append(bm.verts.new((0.091 * math.cos(a), -0.02, 0.36 - 0.064 * math.sin(a))))
+    for k in range(24):
+        bm.faces.new((inner[k], inner[k + 1], outer[k + 1], outer[k]))
+    me = bpy.data.meshes.new('collar')
+    bm.to_mesh(me)
+    bm.free()
+    return me
+
+
+COLLAR = collar_mesh()
 
 
 SHIRT = shirt_mesh()
@@ -287,23 +302,35 @@ def shirt(name, loc, rot, m, crest=None):
     ob.material_slots[0].link = 'OBJECT'
     ob.material_slots[0].material = m
     dp = ob.modifiers.new('folds', 'DISPLACE')
-    dp.texture, dp.strength, dp.mid_level, dp.direction = FOLDS, 0.03, 0.5, 'Y'
+    dp.texture, dp.strength, dp.mid_level, dp.direction = FOLDS, 0.022, 0.5, 'Y'
     dp.texture_coords = 'GLOBAL'
     so = ob.modifiers.new('cloth', 'SOLIDIFY')
     so.thickness, so.offset = 0.03, 0
+    trim = MATS['c.white'] if m in (MATS['c.red'], MATS['c.ink'], MATS['c.navy']) else MATS['c.red']
+    co = mesh_from(None, name + '.collar', None, (0, 0, 0), data=COLLAR)
+    if not co.material_slots:
+        co.data.materials.append(trim)
+    co.material_slots[0].link = 'OBJECT'
+    co.material_slots[0].material = trim
+    co.modifiers.new('rib', 'SOLIDIFY').thickness = 0.004
+    co.parent = ob
     if crest:
-        c = plane(name + '.crest', 0.075, 0.075, crest, (0, 0, 0), (math.pi / 2, 0, 0))
+        c = plane(name + '.crest', 0.08, 0.08, crest, (0, 0, 0), (math.pi / 2, 0, 0))
         c.parent = ob
-        c.location = (0.09, -0.012, 0.19)
+        c.location = (0.095, -0.036, 0.19)
     return ob
 
 
 def hanger(loc, rot):
+    """a wooden hanger: two shoulders sloping 14° from the middle, a chrome hook over it"""
     wood = MATS['hanger']
-    b = cyl('hanger.bar', loc, 0.009, 0.4, wood, rot=(rot[0], math.pi / 2, rot[2]), seg=8)
-    b.rotation_euler = (0, math.pi / 2, rot[2])
-    hk = cyl('hanger.hook', (loc[0], loc[1], loc[2] + 0.05), 0.003, 0.1, MATS['chrome'], seg=6)
-    return b, hk
+    yaw = rot[2]
+    for sd in (-1, 1):
+        dx, dy = math.cos(yaw) * sd * 0.1, math.sin(yaw) * sd * 0.1
+        b = cyl('hanger.arm', (loc[0] + dx, loc[1] + dy, loc[2] - 0.024), 0.011, 0.215, wood, seg=10)
+        b.rotation_euler = (0, math.pi / 2 - sd * math.radians(14), yaw)
+    hk = cyl('hanger.hook', (loc[0], loc[1], loc[2] + 0.03), 0.003, 0.07, MATS['chrome'], seg=6)
+    return hk
 
 
 def stack(name, x, y, z, n, mats, w=0.32, d=0.26, th=0.045, yaw=0.0):
@@ -381,12 +408,23 @@ def scarf(name, x, y, z, yaw, length=1.05, a=RED, b=WHITE, phase=0.0):
 
 # ------------------------------------------------------------------ materials of the room
 J = os.path.join
-img_mat('brick', J(AS, 'Bricks059_1K-JPG_Color.jpg'), scale=1.3, box=True, normal=J(AS, 'Bricks059_1K-JPG_NormalGL.jpg'),
-        rough_map=J(AS, 'Bricks059_1K-JPG_Roughness.jpg'), tint=(0.85, 0.72, 0.66))
-img_mat('timber', J(AS, 'wood_cabinet_worn_long_diff_1k.jpg'), scale=1.0, box=True, rough=0.55,
-        normal=J(AS, 'wood_cabinet_worn_long_nor_gl_1k.jpg'), tint=(0.95, 0.78, 0.62))
+
+
+def F(stem):
+    """a source in the assets folder by its name's stem, at the best resolution there (`Bricks059_*_Color.jpg`)"""
+    import glob
+    hits = sorted(glob.glob(J(AS, '**', stem), recursive=True), key=lambda f: ('4K' in f or '4k' in f, '2K' in f or '2k' in f))
+    if not hits:
+        raise SystemExit(f'missing source {stem} in {AS}')
+    return hits[-1]
+
+
+img_mat('brick', F('Bricks059_*_Color.jpg'), scale=0.5, box=True, normal=F('Bricks059_*_NormalGL.jpg'),
+        rough_map=F('Bricks059_*_Roughness.jpg'), tint=(1.0, 0.86, 0.78))
+img_mat('timber', F('wood_cabinet_worn_long_diff_*.jpg'), scale=1.0, box=True, rough=0.55,
+        normal=F('wood_cabinet_worn_long_nor_gl_*.jpg'), tint=(0.95, 0.78, 0.62))
 mat('plaster', (0.86, 0.84, 0.79), 0.92)
-mat('ceiling', (0.16, 0.155, 0.15), 0.9)
+mat('ceiling', (0.3, 0.27, 0.24), 0.9)
 mat('steel', (0.04, 0.04, 0.045), 0.42, 0.6)
 mat('chrome', (0.8, 0.8, 0.82), 0.18, 1.0)
 mat('hanger', (0.55, 0.38, 0.22), 0.5)
@@ -402,6 +440,23 @@ cotton('c.grey', (0.32, 0.32, 0.34))
 cotton('c.navy', (0.1, 0.12, 0.2))
 stripes_mat('shirt.stripes', RED, WHITE, 0.045, axis='X')
 CREST = img_mat('crest', J(REPO, 'public/club-kits/hapoel-tel-aviv/crests/keter-red.png'), alpha=True, rough=0.6)
+def marl(name, a, b, scale=900.0):
+    """two yarns spun together (grey marl, denim): fine noise between two colours, a twill's diagonal in denim"""
+    m = cotton(name, a)
+    t = m.node_tree
+    nz = t.nodes.new('ShaderNodeTexNoise')
+    nz.inputs['Scale'].default_value = scale
+    nz.inputs['Detail'].default_value = 1
+    rp = t.nodes.new('ShaderNodeValToRGB')
+    rp.color_ramp.elements[0].color = (*lin(a), 1)
+    rp.color_ramp.elements[1].color = (*lin(b), 1)
+    t.links.new(nz.outputs['Fac'], rp.inputs['Fac'])
+    t.links.new(rp.outputs['Color'], t.nodes['Principled BSDF'].inputs['Base Color'])
+    return m
+
+
+marl('c.denim', (0.12, 0.2, 0.36), (0.42, 0.5, 0.64), 700)
+marl('c.marl', (0.42, 0.42, 0.43), (0.7, 0.7, 0.7), 1200)
 SHIRTS = [MATS['c.red'], MATS['shirt.stripes'], MATS['c.white'], MATS['c.red'], MATS['c.ink']]
 
 # floor: smooth sealed concrete, a soft sheen, no pattern but a faint large-scale shade
@@ -416,15 +471,42 @@ rp.color_ramp.elements[1].color = (*lin((0.54, 0.53, 0.5)), 1)
 nt.links.new(nz.outputs['Fac'], rp.inputs['Fac'])
 nt.links.new(rp.outputs['Color'], nt.nodes['Principled BSDF'].inputs['Base Color'])
 
+# ------------------------------------------------------------------ the goods' slots (lib/life/hood/shopSlots.ts)
+# The goods he can take stand in named slots the game fills (another module draws them); the set leaves each slot EMPTY
+# and writes the list, in its own frame, to <out>-slots.json. Kinds and anchors as shopSlots.ts reads them: `hang` the
+# hook, `dress` a torso's shoulders, `fold`/`shelf`/`cap` the surface, `scarf` the rail, `frame` the picture's middle.
+# `face` is the yaw the shown side looks along (sin, cos) in the plan's (x, z) = here (x, y).
+SLOTS = []
+
+
+def slot(sid, kind, x, y, z, face, w, h, stand, lead=False, deep=0):
+    SLOTS.append({'id': sid, 'kind': kind, 'x': round(x, 3), 'y': round(y, 3), 'z': round(z, 3), 'face': round(face, 4),
+                  'w': w, 'h': h, 'stand': {'x': round(stand[0], 3), 'y': round(stand[1], 3)}, **({'lead': True} if lead else {}),
+                  **({'deep': deep} if deep else {})})
+
+
 # ------------------------------------------------------------------ the shell
-box('floor', 0, W, -0.5, L, -0.05, 0, MATS['floor'])
-box('ceiling', 0, W, -0.5, L, H, H + 0.05, MATS['ceiling'])
-box('wall.right', W, W + 0.25, -0.5, L, 0, H, MATS['brick'])
+box('floor', 0, W, -0.2, L, -0.05, 0, MATS['floor'])
+box('ceiling', 0, W, -0.2, L, H, H + 0.05, MATS['ceiling'])
+box('wall.right', W, W + 0.25, -0.2, L, 0, H, MATS['brick'])
 box('wall.back', 0, W, L, L + 0.25, 0, H, MATS['brick'])
-box('wall.front', 0, W, -0.75, -0.5, 0, H, MATS['plaster'])
+# the shopfront on the street: a window either side of the glass door (the plan's door is 1.8 m, in the middle)
+DOOR = (W / 2 - 0.9, W / 2 + 0.9)
+for (a, b) in ((0.0, 0.25), (DOOR[0] - 0.12, DOOR[0]), (DOOR[1], DOOR[1] + 0.12), (W - 0.25, W)):
+    box(f'front.pier.{a}', a, b, -0.2, 0.0, 0, H, MATS['plaster'])
+box('front.head', 0, W, -0.2, 0.0, 2.95, H, MATS['plaster'])
+for (a, b) in ((0.25, DOOR[0] - 0.12), (DOOR[1] + 0.12, W - 0.25)):
+    box(f'front.sill.{a}', a, b, -0.2, 0.0, 0, 0.45, MATS['plaster'])
+    for xx in (a, b - 0.06):
+        box(f'front.mull.{a}.{xx}', xx, xx + 0.06, -0.08, 0.0, 0.45, 2.95, MATS['frame'])
+    for zz in (0.45, 2.89):
+        box(f'front.rail.{a}.{zz}', a, b, -0.08, 0.0, zz, zz + 0.06, MATS['frame'])
+    g = box(f'win.glass.front.{a}', a, b, -0.05, -0.04, 0.45, 2.95, MATS['glass'])
+    g.visible_shadow = False
+box('front.door.head', DOOR[0], DOOR[1], -0.08, 0.0, 2.3, 2.36, MATS['frame'])
 # the window wall: plaster pillars, two tall windows in dark steel frames, a plinth under them
 WINS = [(0.5, 4.3), (4.9, 8.3)]
-for (a, b) in ((-0.5, 0.5), (4.3, 4.9), (8.3, L)):
+for (a, b) in ((-0.2, 0.5), (4.3, 4.9), (8.3, L)):
     box(f'pillar.{a}', -0.25, 0.12 if b - a < 1.0 else 0.0, a, b, 0, H, MATS['plaster'])
 for (a, b) in WINS:
     box(f'win.sill.{a}', -0.25, 0.05, a, b, 0, 0.45, MATS['plaster'])
@@ -455,38 +537,48 @@ for x, aims in ((1.5, -1), (4.9, 1)):
         y += 1.15
 
 # ------------------------------------------------------------------ the brick wall: shirts, caps, scarves, flags
-# the lower rail: shirts side-on on wooden hangers, dense, in two runs
-RX = W - 0.42
-for (a, b) in ((1.2, 5.0), (5.5, 9.0)):
-    cyl(f'rail.low.{a}', (RX, (a + b) / 2, 1.28), 0.012, b - a, MATS['chrome'], rot=(math.pi / 2, 0, 0), seg=10)
+# two rails along the brick: the upper at a man's shoulder (1.75 m), the lower stepped out at 1.02 m near the door; the
+# shirts turned to the lane and the door, one behind another
+def rail(tag, rx, rz, a, b, step, pal):
+    cyl(f'rail.{tag}', (rx, (a + b) / 2, rz), 0.012, b - a, MATS['chrome'], rot=(math.pi / 2, 0, 0), seg=10)
     for yy in (a, b):
-        box(f'rail.arm.{a}.{yy}', RX - 0.01, W, yy - 0.01, yy + 0.01, 1.26, 1.3, MATS['chrome'])
+        box(f'rail.{tag}.arm.{yy}', rx - 0.01, W, yy - 0.01, yy + 0.01, rz - 0.02, rz + 0.02, MATS['chrome'])
     y, k = a + 0.06, 0
     while y < b - 0.04:
-        m = SHIRTS[(k * 3 + int(a)) % len(SHIRTS)]
-        yaw = -math.radians(52) + rnd.uniform(-0.05, 0.05)  # turned to the lane and the door, one behind another
-        s = shirt(f'shirt.low.{a}.{k}', (RX + rnd.uniform(-0.01, 0.01), y, 0.9), (0, 0, yaw), m, crest=CREST if m != MATS['c.ink'] else None)
-        hanger((RX, y, 1.245), (0, 0, yaw))
-        y += 0.12 + rnd.uniform(-0.01, 0.015)
+        m = pal[(k * 3 + int(a)) % len(pal)]
+        yaw = -math.radians(50) + rnd.uniform(-0.06, 0.06)
+        shirt(f'shirt.{tag}.{k}', (rx + rnd.uniform(-0.01, 0.01), y, rz - 0.4), (0, 0, yaw), m, crest=CREST if m != MATS['c.ink'] else None)
+        hanger((rx, y, rz - 0.03), (0, 0, yaw))
+        y += step + rnd.uniform(-0.01, 0.015)
         k += 1
-# the upper row: shirts face-on on the wall, each on its hook, crest on the chest
+
+
+PAL = [MATS['c.red'], MATS['shirt.stripes'], MATS['c.white'], MATS['c.red'], MATS['c.ink'], MATS['c.navy'], MATS['shirt.stripes']]
+rail('hi.a', W - 0.36, 1.78, 1.2, 5.2, 0.13, PAL)
+rail('hi.b', W - 0.36, 1.78, 5.6, 9.0, 0.13, PAL)
+rail('lo', W - 0.66, 1.06, 1.3, 4.8, 0.15, PAL[::-1])
+# the face-on row high on the brick, each on its hook, crest on the chest
 y, k = 1.5, 0
-while y < 9.0:
-    m = [MATS['c.red'], MATS['shirt.stripes'], MATS['c.white']][k % 3]
-    shirt(f'shirt.up.{k}', (W - 0.07, y, 1.95), (0, 0, -math.pi / 2), m, crest=CREST)
-    hanger((W - 0.09, y, 2.3), (0, 0, -math.pi / 2))
-    cyl(f'hook.up.{k}', (W - 0.04, y, 2.32), 0.006, 0.08, MATS['chrome'], rot=(0, math.pi / 2, 0), seg=6)
+while y < 9.0:  # each hook a slot: the game hangs the goods he can take here (one hook and its chrome stay in the set)
+    cyl(f'hook.up.{k}', (W - 0.04, y, 2.45), 0.006, 0.09, MATS['chrome'], rot=(0, math.pi / 2, 0), seg=6)
+    slot(f'wall-{k + 1}', 'hang', W - 0.09, y, 2.43, -math.pi / 2, 0.64, 0.86, (W - (1.45 if y < 4.9 else 1.0), y), lead=k < 3, deep=2)
     y += 0.78
     k += 1
 # the cap shelf over them
-box('capshelf', W - 0.3, W, 1.2, 9.2, 2.42, 2.45, MATS['timber'], bevel=0.004)
+box('capshelf', W - 0.3, W, 1.2, 9.2, 2.55, 2.58, MATS['timber'], bevel=0.004)
 for k in range(16):
-    cap(f'cap.wall.{k}', W - 0.16, 1.45 + k * 0.48, 2.45, [MATS['c.red'], MATS['c.white'], MATS['c.ink']][k % 3], yaw=-math.pi / 2 + 0.2, tilt=-0.08)
+    if k < 4:
+        slot(f'cap-wall-{k + 1}', 'cap', W - 0.16, 1.45 + k * 0.48, 2.58, -math.pi / 2, 0.3, 0.3, (W - 1.45, 1.45 + k * 0.48), lead=k < 2)
+        continue
+    cap(f'cap.wall.{k}', W - 0.16, 1.45 + k * 0.48, 2.58, [MATS['c.red'], MATS['c.white'], MATS['c.ink']][k % 3], yaw=-math.pi / 2 + 0.2, tilt=-0.08)
 # scarves from a bar under the ceiling along the brick wall
 SX = W - 0.95
 cyl('scarfbar', (SX, 5.0, H - 0.25), 0.012, 8.4, MATS['steel'], rot=(math.pi / 2, 0, 0), seg=8)
 for k in range(0, 23):
     yy = 1.0 + k * 0.36
+    if k < 3:
+        slot(f'scarf-{k + 1}', 'scarf', SX, yy, H - 0.25, -math.pi / 2, 0.2, 1.1, (SX - 0.7, yy), lead=k == 0)
+        continue
     a, b = ((RED, WHITE), (WHITE, RED), (RED, (0.07, 0.07, 0.08)))[k % 3]
     scarf(f'scarf.{k}', SX, yy, H - 0.26, math.pi / 2 + rnd.uniform(-0.15, 0.15), length=0.95 + rnd.uniform(-0.12, 0.1), a=a, b=b, phase=k * 1.3)
 # flags hung from the ceiling over the lane, folds in the cloth
@@ -552,8 +644,8 @@ flag('flag.lane1', 3.3, 6.4, H - 0.1, w=1.2, h=0.7)
 
 # ------------------------------------------------------------------ the far end: the white FAN LIFE STORE wall and the counter
 box('whitewall', 1.85, 4.75, L - 0.04, L, 0.95, 3.05, MATS['whitewall'])
-FONT = bpy.data.fonts.load(J(AS, 'oswald700.ttf'))
-for text, mname, color, z, size, xo in (('FAN LIFE', None, None, 2.25, 0.62, 0.0), ('STORE', 'ink', INK, 1.45, 0.62, 0.0)):
+FONT = bpy.data.fonts.load(F('oswald700.ttf'))
+for text, mname, color, z, size, xo in (('FAN LIFE', None, None, 2.28, 0.82, 0.0), ('STORE', 'ink', INK, 1.5, 0.82, 0.0)):
     cu = bpy.data.curves.new(text, 'FONT')
     cu.body, cu.font, cu.size, cu.extrude = text, FONT, size, 0.012
     cu.align_x = 'CENTER'
@@ -564,7 +656,7 @@ for text, mname, color, z, size, xo in (('FAN LIFE', None, None, 2.25, 0.62, 0.0
     ob.data.materials.append(mat('ink', INK, 0.5))
 # "LIFE" in the club's red: a second line laid over the first's right half
 cu = bpy.data.curves.new('LIFE', 'FONT')
-cu.body, cu.font, cu.size, cu.extrude, cu.align_x = 'LIFE', FONT, 0.62, 0.014, 'LEFT'
+cu.body, cu.font, cu.size, cu.extrude, cu.align_x = 'LIFE', FONT, 0.82, 0.014, 'LEFT'
 ob = bpy.data.objects.new('LIFE', cu)
 COL.objects.link(ob)
 ob.data.materials.append(mat('red', RED, 0.5))
@@ -573,25 +665,26 @@ bpy.context.view_layer.update()
 fan = bpy.data.objects['FAN LIFE']
 fan.data.body = 'FAN'
 fan.data.align_x = 'RIGHT'
-fan.location.x = 3.3 - 0.06
-ob.location = (3.3 + 0.06, L - 0.052, 2.25)
+fan.location.x = 3.3 - 0.07
+ob.location = (3.3 + 0.07, L - 0.052, 2.28)
 # the counter: a dark front covered in stickers, a timber top, the till
 CX0, CX1, CY0, CY1 = 1.9, 4.9, 9.35, 9.95
 box('counter', CX0, CX1, CY0, CY1, 0, 1.0, MATS['counterfront'], bevel=0.01)
 box('counter.top', CX0 - 0.05, CX1 + 0.05, CY0 - 0.06, CY1 + 0.02, 1.0, 1.05, MATS['timber'], bevel=0.008)
 box('counter.kick', CX0 + 0.03, CX1 - 0.03, CY0 + 0.03, CY0 + 0.06, 0, 0.08, MATS['frame'])
 STK = sorted(os.listdir(J(REPO, 'public/album/stickers/hapoel-tel-aviv')))
-for k in range(34):
-    f = STK[k % len(STK)]
+for k in range(46):  # stuck on over the years: every angle, overlapping, thicker toward the middle
+    f = STK[(k * 7) % len(STK)]
     m = img_mat(f'sticker.{f}', J(REPO, 'public/album/stickers/hapoel-tel-aviv', f), rough=0.35)
-    sw = rnd.uniform(0.11, 0.16)
-    plane(f'sticker.{k}', sw, sw * 1.35, m, (CX0 + 0.12 + (k % 12) * 0.245 + rnd.uniform(-0.03, 0.03), CY0 - 0.002,
-                                             0.17 + (k // 12) * 0.28 + rnd.uniform(-0.04, 0.04)), (math.pi / 2, rnd.uniform(-0.3, 0.3), 0))
+    sw = rnd.uniform(0.09, 0.17)
+    x = CX0 + 0.1 + (CX1 - CX0 - 0.2) * (rnd.random() * 0.8 + rnd.random() * 0.2)
+    plane(f'sticker.{k}', sw, sw * 1.35, m, (x, CY0 - 0.002 - k * 0.0002, rnd.uniform(0.14, 0.88)),
+          (math.pi / 2, rnd.uniform(-0.75, 0.75), 0))
 box('till', 3.9, 4.35, 9.55, 9.85, 1.05, 1.17, MATS['frame'], bevel=0.01)
 scr = box('till.screen', 3.93, 4.32, 9.8, 9.83, 1.17, 1.45, MATS['frame'], bevel=0.006)
 scr.rotation_euler = (math.radians(-12), 0, 0)
 box('card', 2.4, 2.55, 9.6, 9.72, 1.05, 1.1, MATS['frame'], bevel=0.005)
-stack('counter.stack', 2.9, 9.65, 1.05, 3, [MATS['c.red'], MATS['c.white']])
+slot('counter-1', 'shelf', 2.75, 9.62, 1.05, math.pi, 0.4, 0.3, (2.75, 8.75), lead=True)
 # shelving behind the counter, left of the white wall: folded shirts and boxes
 box('backshelf.side', 0.3, 0.33, L - 0.45, L - 0.02, 0, 2.6, MATS['steel'])
 box('backshelf.side2', 1.77, 1.8, L - 0.45, L - 0.02, 0, 2.6, MATS['steel'])
@@ -599,6 +692,9 @@ for zz in (0.3, 0.85, 1.4, 1.95, 2.5):
     box(f'backshelf.{zz}', 0.3, 1.8, L - 0.45, L - 0.02, zz, zz + 0.03, MATS['timber'], bevel=0.003)
     if zz < 2.4:
         for i in range(4):
+            if zz == 1.4 and i in (1, 2):
+                slot(f'back-{i}', 'shelf', 0.5 + i * 0.37, L - 0.24, zz + 0.03, math.pi, 0.32, 0.4, (0.5 + i * 0.37, L - 1.0))
+                continue
             stack(f'bs.{zz}.{i}', 0.5 + i * 0.37, L - 0.24, zz + 0.03, rnd.randint(3, 6), [rnd.choice(SHIRTS[:3] + [MATS['c.ink']])])
     else:
         for i in range(4):
@@ -609,7 +705,7 @@ for zz in (0.3, 0.85, 1.4, 1.95, 2.5):
 PHOTOS = [J(REPO, 'public/brand/magazine/photos', f) for f in ('fans-group.webp', 'father-son.webp', 'fan-fist.webp',
           'memorabilia.webp', 'striped-shirt.webp', 'friends-walk.webp', 'dribbler.webp', 'shirt-swap.webp')]
 PHOTOS += [J(REPO, 'public/share/v3/art/terrace-crowd.webp'), J(REPO, 'public/share/v3/art/archive-objects.webp')]
-FX, FY = 0.55, 1.2
+FX, FY = 0.62, 2.6
 for zz in (0.35, 0.8, 1.25):
     shelf = box(f'fz.ledge.{zz}', FX - 0.12, FX + 0.12, FY - 0.55, FY + 0.55, zz, zz + 0.015, MATS['steel'])
     for i in range(3):
@@ -634,10 +730,13 @@ for (x, y) in ((TX0 + 0.03, TY0 + 0.03), (TX1 - 0.07, TY0 + 0.03), (TX0 + 0.03, 
 for k in range(4):
     y = TY0 + 0.4 + k * 0.82
     for j, x in enumerate((TX0 + 0.3, TX1 - 0.3)):
-        stack(f'tstack.{k}.{j}', x, y, 0.46, rnd.randint(5, 8), [[MATS['c.red'], MATS['c.white'], MATS['c.ink'], MATS['shirt.stripes']][(k + j) % 4]], yaw=math.pi / 2)
+        stack(f'tstack.{k}.{j}', x, y, 0.46, rnd.randint(5, 8), [[MATS['c.red'], MATS['c.denim'], MATS['c.white'], MATS['c.marl'], MATS['c.ink'], MATS['shirt.stripes'], MATS['c.navy']][(k * 2 + j) % 7]], yaw=math.pi / 2)
 for k in range(7):
     y = TY0 + 0.28 + k * 0.45
     for j, x in enumerate((TX0 + 0.27, TX0 + 0.6, TX1 - 0.25)):
+        if j == 2 and k < 6:
+            slot(f'table-{k + 1}', 'fold' if k % 2 == 0 else 'cap', x, y, 0.91, math.pi / 2, 0.42, 0.4, (TX1 + 0.55, y), lead=k < 2, deep=3 if k % 2 == 0 else 0)
+            continue
         mm = [MATS['c.red'], MATS['c.white'], MATS['c.ink'], MATS['c.navy'], MATS['c.red']][(k + j * 2) % 5]
         if (k + j) % 3 == 2:
             beanie(f'beanie.{k}.{j}', x, y, 0.91, mm, MATS['c.white'] if mm == MATS['c.red'] else MATS['c.red'])
@@ -652,8 +751,12 @@ for zz in (0.15, 0.6, 1.05, 1.5, 1.95, 2.35):
     if zz < 2.3:
         for i in range(6):
             yy = SY0 + 0.25 + i * 0.43
+            if zz in (1.05, 1.5) and i in (1, 3):
+                slot(f'shelf-{len([q for q in SLOTS if q["id"].startswith("shelf-")]) + 1}', 'fold', (SX0 + SX1) / 2 + 0.02, yy, zz + 0.03,
+                     math.pi / 2, 0.36, 0.4, (SX1 + 0.6, yy), deep=4)
+                continue
             stack(f'tall.{zz}.{i}', (SX0 + SX1) / 2 + 0.02, yy, zz + 0.03, rnd.randint(4, 8),
-                  [[MATS['c.red'], MATS['c.white'], MATS['c.ink'], MATS['c.grey'], MATS['shirt.stripes']][(i + int(zz * 3)) % 5]], yaw=math.pi / 2)
+                  [[MATS['c.red'], MATS['c.white'], MATS['c.denim'], MATS['c.marl'], MATS['c.ink'], MATS['shirt.stripes'], MATS['c.navy']][(i + int(zz * 3)) % 7]], yaw=math.pi / 2)
     else:
         for i in range(6):
             cap(f'tall.cap.{i}', (SX0 + SX1) / 2, SY0 + 0.25 + i * 0.43, zz + 0.03, [MATS['c.red'], MATS['c.white']][i % 2], yaw=math.pi / 2 - 0.2)
@@ -670,14 +773,63 @@ def framed(name, x, y, z, w, h, path, yaw):
     return fr
 
 
+# framed prints near the door, where he comes in: on the brick before the rails, and on the pillar between the windows
+for k2, (x, y, z, w, h, yaw) in enumerate([(W - 0.02, 0.62, 1.62, 0.5, 0.64, -math.pi / 2), (W - 0.02, 0.62, 2.35, 0.5, 0.6, -math.pi / 2),
+                                           (0.14, 4.6, 1.75, 0.42, 0.56, math.pi / 2)]):
+    framed(f'print.door.{k2}', x, y, z, w, h, PHOTOS[(k2 + 5) % len(PHOTOS)], yaw)
+# posters edge to edge on the brick over the cap shelf, behind the scarves
 k = 0
-for (x, y, z, w, h, yaw) in [(0.13, 8.9, 2.2, 0.55, 0.72, -math.pi / 2), (0.13, 9.5, 2.2, 0.55, 0.72, -math.pi / 2),
-                             (0.13, 10.1, 2.2, 0.55, 0.72, -math.pi / 2), (0.13, 8.9, 1.45, 0.55, 0.65, -math.pi / 2),
-                             (0.13, 9.5, 1.45, 0.55, 0.65, -math.pi / 2), (0.13, 10.1, 1.45, 0.55, 0.65, -math.pi / 2),
-                             (5.15, L - 0.03, 2.35, 0.62, 0.8, 0), (5.85, L - 0.03, 2.35, 0.62, 0.8, 0),
-                             (5.15, L - 0.03, 1.5, 0.62, 0.75, 0), (5.85, L - 0.03, 1.5, 0.62, 0.75, 0)]:
-    framed(f'frame.{k}', x, y, z, w, h, PHOTOS[k % len(PHOTOS)], yaw)
+yy = 1.35
+while yy < 9.1:
+    framed(f'poster.{k}', W - 0.02, yy + 0.3, 2.98, 0.56, 0.5, PHOTOS[(k + 3) % len(PHOTOS)], -math.pi / 2)
+    yy += 0.585
     k += 1
+k = 0
+for (x, y, z, w, h, yaw) in [(0.13, 8.9, 2.2, 0.55, 0.72, math.pi / 2), (0.13, 9.5, 2.2, 0.55, 0.72, math.pi / 2),
+                             (0.13, 10.1, 2.2, 0.55, 0.72, math.pi / 2), (0.13, 8.9, 1.45, 0.55, 0.65, math.pi / 2),
+                             (0.13, 9.5, 1.45, 0.55, 0.65, math.pi / 2), (0.13, 10.1, 1.45, 0.55, 0.65, math.pi / 2),
+                             (5.27, 10.0, 2.3, 0.5, 0.62, -math.pi / 2), (5.27, 10.6, 2.3, 0.5, 0.62, -math.pi / 2)]:
+    if k < 4:  # the heritage wall's pictures are his to look at and take
+        slot(f'nail-{k + 1}', 'frame', x + 0.02, y, z, yaw, w, h, (x + 1.0, y), lead=k == 0)
+    else:
+        framed(f'frame.{k}', x, y, z, w, h, PHOTOS[k % len(PHOTOS)], yaw)
+    k += 1
+
+# ------------------------------------------------------------------ the swap room's booth at the back, its curtain in the club's red
+BX0, BY0 = 5.3, 9.6
+box('booth.side', BX0, BX0 + 0.06, BY0, L, 0, 2.4, MATS['timber'], bevel=0.004)
+box('booth.head', BX0, W, BY0, BY0 + 0.06, 2.3, 2.4, MATS['timber'], bevel=0.004)
+cyl('booth.rail', ((BX0 + W) / 2, BY0 + 0.1, 2.26), 0.01, W - BX0, MATS['chrome'], rot=(0, math.pi / 2, 0), seg=8)
+bm = bmesh.new()
+nx, nz = 40, 12
+cw = W - BX0 - 0.1
+vs = [[bm.verts.new((-cw / 2 + cw * i / nx, 0.05 * math.sin(i / nx * 7 * math.pi) * (0.6 + 0.4 * j / nz), 2.24 - 2.12 * j / nz))
+       for j in range(nz + 1)] for i in range(nx + 1)]
+for i in range(nx):
+    for j in range(nz):
+        bm.faces.new((vs[i][j], vs[i + 1][j], vs[i + 1][j + 1], vs[i][j + 1]))
+cur = mesh_from(bm, 'booth.curtain', cotton('c.curtain', (0.62, 0.05, 0.12)), ((BX0 + W) / 2 + 0.03, BY0 + 0.1, 0), smooth=True)
+cur.modifiers.new('cloth', 'SOLIDIFY').thickness = 0.006
+
+# ------------------------------------------------------------------ the window torsos (the goods agent dresses them: `dress` slots)
+def torso(name, x, y, face):
+    m = mat('torso', (0.82, 0.8, 0.76), 0.55)
+    bm = bmesh.new()
+    bmesh.ops.create_uvsphere(bm, u_segments=24, v_segments=14, radius=0.5)
+    for v in bm.verts:
+        v.co.x *= 0.42
+        v.co.y *= 0.22
+        v.co.z *= 0.62
+    t = mesh_from(bm, name, m, (x, y, 1.32), (0, 0, -face), smooth=True)
+    cyl(name + '.neck', (x, y, 1.66), 0.05, 0.1, m, seg=14)
+    cyl(name + '.pole', (x, y, 0.55), 0.014, 1.0, MATS['steel'], seg=10)
+    cyl(name + '.base', (x, y, 0.02), 0.2, 0.03, MATS['steel'], seg=24)
+    return t
+
+
+for k, (x, y, f) in enumerate(((1.25, 0.55, math.pi), (W - 1.25, 0.55, math.pi), (2.85, 6.4, math.pi / 2))):
+    torso(f'torso.{k}', x, y, f)
+    slot(f'stand-{k + 1}', 'dress', x, y, 1.62, f, 0.72, 0.8, (x, y + 0.95), lead=True)
 
 # ------------------------------------------------------------------ light
 w = bpy.data.worlds.new('street')
@@ -685,14 +837,14 @@ S.world = w
 w.use_nodes = True
 wn = w.node_tree
 env = wn.nodes.new('ShaderNodeTexEnvironment')
-env.image = bpy.data.images.load(J(AS, O.get('hdri', 'urban_street_04_4k.hdr')))
+env.image = bpy.data.images.load(F(O.get('hdri', 'urban_street_04*.hdr')))
 mp = wn.nodes.new('ShaderNodeMapping')
 tcw = wn.nodes.new('ShaderNodeTexCoord')
 mp.inputs['Rotation'].default_value = (0, 0, math.radians(float(O.get('hdri_rot', 90))))
 wn.links.new(tcw.outputs['Generated'], mp.inputs['Vector'])
 wn.links.new(mp.outputs['Vector'], env.inputs['Vector'])
 wn.links.new(env.outputs['Color'], wn.nodes['Background'].inputs['Color'])
-wn.nodes['Background'].inputs['Strength'].default_value = float(O.get('sky', 0.6))
+wn.nodes['Background'].inputs['Strength'].default_value = float(O.get('sky', 1.0))
 sun = bpy.data.lights.new('sun', 'SUN')
 sun.energy, sun.angle, sun.color = float(O.get('sunk', 5.0)), math.radians(0.6), (1.0, 0.85, 0.66)
 so = bpy.data.objects.new('sun', sun)
@@ -700,12 +852,12 @@ so.rotation_euler = (Vector((0.82, 0.35, -0.42)) * -1).to_track_quat('Z', 'Y').t
 COL.objects.link(so)
 for (at, rot) in SPOTS:
     sp = bpy.data.lights.new('spot', 'SPOT')
-    sp.energy, sp.color, sp.spot_size, sp.spot_blend, sp.shadow_soft_size = float(O.get('spotk', 110)), (1.0, 0.74, 0.48), math.radians(38), 0.45, 0.03
+    sp.energy, sp.color, sp.spot_size, sp.spot_blend, sp.shadow_soft_size = float(O.get('spotk', 170)), (1.0, 0.74, 0.48), math.radians(38), 0.45, 0.03
     lo = bpy.data.objects.new('spot', sp)
     lo.location, lo.rotation_euler = at, rot
     COL.objects.link(lo)
 fill = bpy.data.lights.new('fill', 'AREA')
-fill.energy, fill.size, fill.size_y, fill.color = float(O.get('fillk', 110)), 4.0, 8.0, (1.0, 0.86, 0.7)
+fill.energy, fill.size, fill.size_y, fill.color = float(O.get('fillk', 160)), 4.0, 8.0, (1.0, 0.86, 0.7)
 fo = bpy.data.objects.new('fill', fill)
 fo.location = (3.3, 5.5, H - 0.08)
 COL.objects.link(fo)
@@ -715,8 +867,8 @@ cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam'))
 COL.objects.link(cam)
 S.camera = cam
 cam.data.lens = float(O.get('lens', 20))
-pc = Vector(tuple(map(float, O.get('cam', '3.75,0.2,1.62').split(','))))
-pl = Vector(tuple(map(float, O.get('look', '3.3,11,1.2').split(','))))
+pc = Vector(tuple(map(float, O.get('cam', '3.1,0.35,1.62').split(','))))
+pl = Vector(tuple(map(float, O.get('look', '3.2,11,1.2').split(','))))
 cam.location = pc
 cam.rotation_euler = (pl - pc).to_track_quat('-Z', 'Y').to_euler()
 S.cycles.samples = int(O.get('samples', 96))
@@ -725,8 +877,17 @@ S.cycles.max_bounces = 6
 S.render.resolution_x, S.render.resolution_y = (int(v) for v in O.get('size', '1366x768').split('x'))
 S.view_settings.view_transform = 'AgX'
 S.view_settings.look = 'AgX - Medium High Contrast'
-S.view_settings.exposure = float(O.get('exposure', 0.35))
+S.view_settings.exposure = float(O.get('exposure', 1.2))
 S.render.filepath = O.get('out', '/tmp/shop.png')
+import json  # noqa: E402
+json.dump({'frame': 'set: x across from the window wall, y in from the shopfront, z up; metres', 'room': {'W': W, 'L': L, 'H': H, 'door': DOOR},
+           'slots': SLOTS}, open(os.path.splitext(S.render.filepath)[0] + '-slots.json', 'w'), indent=1)
+print('SLOTS', len(SLOTS))
+if O.get('export'):
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import shop_export  # noqa: E402
+    shop_export.run(O, SPOTS)
+    raise SystemExit(0)
 if O.get('blend'):
     bpy.ops.wm.save_as_mainfile(filepath=O['blend'])
 bpy.ops.render.render(write_still=True)
