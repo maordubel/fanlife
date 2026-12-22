@@ -1,6 +1,8 @@
 /* LIFE · shopping on foot (ShopFloor.tsx). The shop stays the picture; this is the tag on a thing and the panel at the thumbs. Tokens only, logical properties only. */
 .root { --fl-club: var(--lg-club, var(--lg-hot, var(--lg-accent))); --fl-panel: var(--lg-panel, color-mix(in srgb, var(--lg-navy) 90%, transparent));
   position: absolute; inset: 0; z-index: 45; pointer-events: none; color: var(--lg-cream); font-family: var(--lg-body); }
+/* something in his hands, the till or a product's page: the whole layer stands above the navigation */
+.root:not([data-view='floor']) { z-index: 60; }
 .root button { pointer-events: auto; }
 .tag { position: absolute; inset: 0 auto auto 0; display: grid; gap: 1px; max-inline-size: 190px; padding-block: 9px 10px; padding-inline: 18px 14px; border-radius: 4px 10px 10px 4px; background: var(--lg-paper); color: var(--lg-ink); opacity: 0; transition: opacity .15s linear; box-shadow: 0 10px 24px -10px color-mix(in srgb, var(--life-scene-black) 80%, transparent); }
 .tag[data-on='true'] { opacity: 1; }
