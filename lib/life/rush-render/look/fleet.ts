@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import {createField, loadModel, modelOf, studioMaterial, type Field, type Item} from './field'
-import {busOf, FLEET, type FleetCar, type FleetTown} from './fleetCars'
+import {busOf, FLEET, STUDIO, type FleetCar, type FleetTown} from './fleetCars'
 
 /**
  * LIFE · the street's cars (owner, 22.12.2026): real ones of the years the street stands in, parked and driving, each at
@@ -44,6 +44,8 @@ export type Fleet = {
   /** the i-th moving car's place this frame (nose toward +z at ry 0) */
   drive(i: number, x: number, z: number, ry: number, colour?: THREE.Color): void
   begin(): void
+  /** one kind of car in one paint at given places, only while `when` is on (the police at the ground on a matchday) */
+  guard(kind: string, places: readonly {x: number; z: number; ry: number}[], colour: string, when: {on: boolean}, replaces: readonly THREE.Object3D[]): Promise<void>
   /** the moving cars have their real models (the drawn ones may stay away) */
   readonly ready: boolean
   update(cam: THREE.Camera): void
@@ -85,6 +87,14 @@ export function createFleet(o: {parent: THREE.Object3D; plates?: boolean; gone?:
       let m = movers[i]
       if (!m) { const c = carOf(i); m = movers[i] = {kind: c.id, x, z, ry, colour: colour ?? paint(c.paints[i % c.paints.length]!)}; field.moving.push(m) }
       m.x = x; m.z = z; m.ry = ry; m.off = false; if (colour) m.colour = colour
+    },
+    async guard(kind, places, colour, when, replaces) {
+      if (!places.length || !STUDIO[kind]) return
+      await all // its kind may already be in with the street's mix
+      if (!field.has(kind)) { const raw = await loadModel('vehicles/' + kind, o.lite ? 1024 : undefined); if (!raw || o.gone?.()) return
+        field.add(modelOf(kind, raw, keep(studioMaterial(raw.source, {second: lens})))) }
+      field.put(places.map(p => ({kind, x: p.x, z: p.z, ry: p.ry, colour: paint(colour), when})))
+      for (const r of replaces) r.removeFromParent()
     },
     bus(b, arrived) {
       const m = busOf(o.year); if (!m) return () => {}

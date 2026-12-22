@@ -44,6 +44,8 @@ export type DuskCtx = {
   onMirror?: (on: boolean) => void
 }
 export type Dusk = {update(sim: {x: number; z: number}, t: number, dt: number, cam: THREE.Vector3): void; resize(w: number, h: number): void
+  /** where the side streets' cars stand (look/fleet.ts parks the real ones) */
+  curb?: readonly {x: number; z: number; ry: number}[]
   /** a matchday: the club's cloth over the road comes out */
   matchday?(on: boolean): void
   /** the dome's material, the wet road's materials and the environment re-light: what the day turns (look/daylight.ts) */
@@ -536,6 +538,7 @@ export function dressDusk(x: DuskCtx): Dusk {
   const resize = (w: number, h: number) => refl.getRenderTarget().setSize(Math.max(64, Math.floor(w * mirrorScale)), Math.max(64, Math.floor(h * mirrorScale)))
   return {
     resize, front: (front.forEach(o => { o.userData.noMirror = true }), front), ground, sky: skyM, wet: [mat, ...overlays.map(o => o.material as THREE.ShaderMaterial)], bakeEnv,
+    curb: town?.curb,
     mirrorEvery(n) { mirrorN = Math.max(1, Math.min(4, Math.round(n))) },
     mirrorHold(on) { mirrorHeld = on },
     blockers: () => town?.blockers() ?? taken,

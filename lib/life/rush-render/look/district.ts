@@ -491,6 +491,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   if (matchdayG) G.add(matchdayG)
   const day = {on: false}, stalls = (matchdayG?.userData.stalls ?? []) as Spot[]
   if (matchdayG && stalls.length) void things.stand('scarves', stalls.map(q => ({...q, when: day})), matchdayG.children.filter(o => /^matchday-scarves/.test(o.name)))
+  if (matchdayG) void fleet.guard((x.year ?? 1995) >= 2010 ? 'suv-15' : 'vw-bus', (matchdayG.userData.vans ?? []) as {x: number; z: number; ry: number}[], d.club === 'panathinaikos' ? '#33466e' : '#eef0f2', day, matchdayG.children.filter(o => /^matchday-police-(van|stripe|glass|wheels|light)$/.test(o.name)))
   addSolids(simDistrict, [...SOLIDS, ...lamps.map(l => ({x: l.x, z: l.z, r: 0.1 + BODY_R}))]); SOLIDS = null; DISTRICT = null
   // the real street scans, a moment after the street opens (never waited for)
   const scans = dressScans({group: G, district: d, year: x.year, lite: x.lite, onSolid: list => addSolids(simDistrict, list.map(t => ({...t, r: t.r + BODY_R})))})

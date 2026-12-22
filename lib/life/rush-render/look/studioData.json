@@ -7,9 +7,9 @@
    1.627
   ],
   "tris": [
-   12994,
+   12996,
    2596,
-   618
+   590
   ],
   "plates": {
    "rear": [
@@ -33,6 +33,223 @@
   "to": 1994,
   "share": 1
  },
+ "bench-iron": {
+  "path": "street/bench-iron",
+  "size": [
+   1.7,
+   0.54,
+   0.806
+  ],
+  "tris": [
+   7000,
+   2821,
+   2821
+  ]
+ },
+ "bicycle-basket": {
+  "path": "street/bicycle-basket",
+  "size": [
+   0.677,
+   1.8,
+   1.114
+  ],
+  "tris": [
+   11999,
+   2609,
+   1700
+  ],
+  "paints": [
+   "#6f98a0",
+   "#8a2f26",
+   "#d8cfb8",
+   "#3f5a72"
+  ]
+ },
+ "cat-black": {
+  "path": "small/cat-black",
+  "size": [
+   0.508,
+   0.74,
+   0.559
+  ],
+  "tris": [
+   4687,
+   1000,
+   179
+  ]
+ },
+ "chairs": {
+  "path": "street/chairs",
+  "size": [
+   0.633,
+   0.626,
+   1.172
+  ],
+  "tris": [
+   5998,
+   1500,
+   973
+  ],
+  "paints": [
+   "#e3e0d6",
+   "#3f5a72",
+   "#5f6e5a"
+  ]
+ },
+ "corolla-80": {
+  "path": "vehicles/corolla-80",
+  "size": [
+   1.788,
+   4.17,
+   1.265
+  ],
+  "tris": [
+   13000,
+   2600,
+   2008
+  ],
+  "plates": {
+   "front": [
+    -2.092,
+    0.4,
+    0
+   ],
+   "rear": [
+    1.951,
+    0.68,
+    0
+   ]
+  },
+  "paints": [
+   "#e3e0d6",
+   "#a9acab",
+   "#8a2f26",
+   "#3f5a72"
+  ],
+  "from": 1984,
+  "to": 2002,
+  "share": 1.2
+ },
+ "crates-bottles": {
+  "path": "street/crates-bottles",
+  "size": [
+   0.723,
+   0.819,
+   0.4
+  ],
+  "tris": [
+   7945,
+   1900,
+   314
+  ]
+ },
+ "crates-empty": {
+  "path": "street/crates-empty",
+  "size": [
+   1.082,
+   0.418,
+   0.57
+  ],
+  "tris": [
+   4999,
+   1100,
+   292
+  ]
+ },
+ "datsun-wagon": {
+  "path": "vehicles/datsun-wagon",
+  "size": [
+   1.456,
+   4.1,
+   1.303
+  ],
+  "tris": [
+   12281,
+   2598,
+   752
+  ],
+  "plates": {
+   "rear": [
+    1.982,
+    0.556,
+    -6.1
+   ],
+   "front": [
+    -1.911,
+    0.477,
+    -20.9
+   ]
+  },
+  "paints": [
+   "#e3e0d6",
+   "#3f5a72",
+   "#b9a47e",
+   "#5f6e5a"
+  ],
+  "from": 1969,
+  "to": 1989,
+  "share": 0.9
+ },
+ "dumpster": {
+  "path": "street/dumpster",
+  "size": [
+   1.636,
+   1.319,
+   1.3
+  ],
+  "tris": [
+   1803,
+   899,
+   220
+  ]
+ },
+ "dumpster-open": {
+  "path": "street/dumpster-open",
+  "size": [
+   1.511,
+   1.599,
+   1.27
+  ],
+  "tris": [
+   1706,
+   899,
+   220
+  ]
+ },
+ "fiat-500": {
+  "path": "vehicles/fiat-500",
+  "size": [
+   1.194,
+   2.97,
+   1.204
+  ],
+  "tris": [
+   6698,
+   2600,
+   478
+  ],
+  "plates": {
+   "front": [
+    -1.476,
+    0.33,
+    0
+   ],
+   "rear": [
+    1.348,
+    0.6,
+    0
+   ]
+  },
+  "paints": [
+   "#d8cfb8",
+   "#8fa9b5",
+   "#8a2f26",
+   "#e3e0d6"
+  ],
+  "from": 1960,
+  "to": 1984,
+  "share": 0.6
+ },
  "hatch-87": {
   "path": "vehicles/hatch-87",
   "size": [
@@ -41,9 +258,9 @@
    1.296
   ],
   "tris": [
-   14000,
+   7998,
    2598,
-   476
+   478
   ],
   "plates": {
    "front": [
@@ -53,7 +270,7 @@
    ],
    "rear": [
     1.891,
-    0.62,
+    0.56,
     0
    ]
   },
@@ -67,6 +284,19 @@
   "to": 2005,
   "share": 1.4
  },
+ "kiosk-shelf-el": {
+  "path": "street/kiosk-shelf-el",
+  "size": [
+   1.62,
+   0.264,
+   1.008
+  ],
+  "tris": [
+   13408,
+   3600,
+   520
+  ]
+ },
  "kiosk-shelf-he": {
   "path": "street/kiosk-shelf-he",
   "size": [
@@ -75,8 +305,8 @@
    1.008
   ],
   "tris": [
-   13429,
-   3598,
+   13408,
+   3600,
    520
   ]
  },
@@ -114,18 +344,232 @@
   "to": 2002,
   "share": 1
  },
- "news-rack-he": {
-  "path": "street/news-rack-he",
+ "moped": {
+  "path": "street/moped",
+  "size": [
+   0.928,
+   1.66,
+   1.117
+  ],
+  "tris": [
+   12883,
+   11890,
+   11890
+  ],
+  "paints": [
+   "#ffffff"
+  ]
+ },
+ "news-pile-el": {
+  "path": "small/news-pile-el",
+  "size": [
+   0.685,
+   0.442,
+   0.341
+  ],
+  "tris": [
+   3000,
+   699,
+   119
+  ]
+ },
+ "news-pile-he": {
+  "path": "small/news-pile-he",
+  "size": [
+   0.685,
+   0.442,
+   0.341
+  ],
+  "tris": [
+   3000,
+   699,
+   119
+  ]
+ },
+ "news-rack-el": {
+  "path": "street/news-rack-el",
   "size": [
    1.142,
-   0.591,
+   0.467,
    1.634
   ],
   "tris": [
    12000,
    2600,
-   235
+   245
   ],
   "two": true
+ },
+ "news-rack-he": {
+  "path": "street/news-rack-he",
+  "size": [
+   1.142,
+   0.467,
+   1.634
+  ],
+  "tris": [
+   12000,
+   2600,
+   245
+  ],
+  "two": true
+ },
+ "payphone": {
+  "path": "street/payphone",
+  "size": [
+   0.436,
+   0.419,
+   1.75
+  ],
+  "tris": [
+   1186,
+   500,
+   139
+  ]
+ },
+ "plants-pots": {
+  "path": "street/plants-pots",
+  "size": [
+   1.329,
+   0.91,
+   0.95
+  ],
+  "tris": [
+   11999,
+   2596,
+   1499
+  ],
+  "two": true
+ },
+ "plants-tins": {
+  "path": "street/plants-tins",
+  "size": [
+   0.97,
+   0.623,
+   0.69
+  ],
+  "tris": [
+   12999,
+   2594,
+   1357
+  ],
+  "two": true
+ },
+ "pole": {
+  "path": "street/pole",
+  "size": [
+   2.831,
+   1.235,
+   9.4
+  ],
+  "tris": [
+   1674,
+   419,
+   126
+  ]
+ },
+ "renault-4": {
+  "path": "vehicles/renault-4",
+  "size": [
+   1.807,
+   3.67,
+   1.805
+  ],
+  "tris": [
+   11158,
+   2597,
+   621
+  ],
+  "plates": {
+   "front": [
+    -1.82,
+    0.42,
+    0
+   ],
+   "rear": [
+    1.743,
+    0.95,
+    0
+   ]
+  },
+  "paints": [
+   "#e3e0d6",
+   "#8fa9b5",
+   "#d8cfb8",
+   "#5f6e5a"
+  ],
+  "from": 1966,
+  "to": 1994,
+  "share": 0.9
+ },
+ "scarves": {
+  "path": "street/scarves",
+  "size": [
+   1.224,
+   0.447,
+   1.523
+  ],
+  "tris": [
+   6000,
+   1300,
+   295
+  ],
+  "two": true,
+  "paints": [
+   "#8a2f26"
+  ]
+ },
+ "scooter": {
+  "path": "street/scooter",
+  "size": [
+   0.765,
+   1.77,
+   1.082
+  ],
+  "tris": [
+   12000,
+   2599,
+   519
+  ],
+  "paints": [
+   "#8fa9b5",
+   "#e3e0d6",
+   "#8a2f26",
+   "#5f6e5a"
+  ]
+ },
+ "sedan-83": {
+  "path": "vehicles/sedan-83",
+  "size": [
+   1.67,
+   4.5,
+   1.299
+  ],
+  "tris": [
+   11998,
+   2600,
+   1032
+  ],
+  "plates": {
+   "rear": [
+    2.167,
+    0.678,
+    4.5
+   ],
+   "front": [
+    -2.236,
+    0.443,
+    -3
+   ]
+  },
+  "paints": [
+   "#a9acab",
+   "#e3e0d6",
+   "#3f5a72",
+   "#b9a47e"
+  ],
+  "from": 1983,
+  "to": 2000,
+  "share": 1
  }
 }

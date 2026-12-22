@@ -34,6 +34,7 @@ import {dressRoom} from './look/room'
 import {dressSchool, type SchoolCut} from './look/school'
 import {dressCourt} from './look/court'
 import {dressPlaces, type Places} from './look/places'
+import {createFleet} from './look/fleet'
 import {carCabin, carPaints, carShell, cityGlowTexture, dressDistrict, type DistrictDress} from './look/district'
 import {loadKit, SHADOW_LAYER} from './look/kit'
 import {placesLook} from '@/lib/life/hood/places/worker'
@@ -761,7 +762,10 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   // (a desk draws every car as it did: only the packing, which drops the bars scaled to nothing and the car at 1e5)
   const carSeen = (x: number, z: number) => { if (!lite) return true; const dx = x - carEx, dz = z - carEz, d2 = dx * dx + dz * dz; return d2 < 64 || (d2 < carFar2 && inPicture(x, 1, z, 5)) }
   /** the district's real cars drive for the drawn ones once they are in (look/fleet.ts) */
-  const fleet = () => { const f = districtDress?.fleet; return f?.ready ? f : null }
+  const laneFleet = !districtDress && level.place === 'street' && nCars && typeof window !== 'undefined'
+    ? createFleet({parent: scene, lite, year: level.hood?.year ?? null, town: /^(panathinaikos|olympiacos|aek)/.test(spec.skin) ? 'ath' : /^(hapoel|maccabi)-/.test(spec.skin) ? 'tlv' : 'other', plates: /^(panathinaikos|olympiacos|aek|hapoel-|maccabi-)/.test(spec.skin), banned: h => bannedColour(h, skin)}, keep) : null
+  if (laneFleet) void laneFleet.park(duskDress?.curb ?? [])
+  const fleet = () => { const f = districtDress?.fleet ?? laneFleet; return f?.ready ? f : null }
   const placeCar = (car: number, x: number, z: number, yaw: number, police: boolean, t: number) => {
     if (!cars || !carSeen(x, z)) return
     const f = fleet(), real = f?.car(car)
@@ -2474,7 +2478,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       // with the last place's cuts
       if ((++farTick & 7) === 0 || farAt.distanceToSquared(cam.position) > 64) { looseFar.update(cam.position); farAt.copy(cam.position) }
     }
-    districtDress?.view(cam)
+    districtDress?.view(cam); laneFleet?.update(cam)
     composer.render()
     if (jolt > 0.0005) { cam.position.x -= shX; cam.position.y -= shY; cam.rotation.z -= shR }
     lastCalls = renderer.info.render.calls; lastTris = renderer.info.render.triangles

@@ -136,6 +136,7 @@ export function groundDay(c: GroundDayCtx): THREE.Group | null {
       const r = P(0, 1.6); bar.push({...r, y: 2.25, ry: v.ry, sx: 1.2, sy: 0.12, sz: 0.25})
       for (const [lx, lz] of [[-0.95, -1.8], [0.95, -1.8], [-0.95, 1.8], [0.95, 1.8]] as const) { const p = P(lx, lz); wheels.push({...p, y: 0.34, ry: v.ry, sx: 0.24, sy: 0.68, sz: 0.68}) }
     }
+    G.userData.vans = vans.map(v => ({x: v.x, z: v.z, ry: v.ry})) // the real van stands here once it is in (district.ts)
     lay(G, box.clone(), mat(cloth.van, {metalness: 0.3, roughness: 0.45}), body, !lite, 'matchday-police-van')
     lay(G, box.clone(), mat(cloth.vanStripe), stripe, false, 'matchday-police-stripe')
     lay(G, box.clone(), mat('#1b2027', {metalness: 0.6, roughness: 0.2}), glass, false, 'matchday-police-glass')

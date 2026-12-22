@@ -18,7 +18,7 @@ const place = (club: string, town: 'tlv' | 'ath', year: number) => { const d = r
 describe('LIFE · composed scenes in the real streets', () => {
   for (const [club, town, year] of [['hapoel-tel-aviv', 'tlv', 1985], ['panathinaikos', 'ath', 1995]] as const) it(`${club}: many kinds, none in a road, a doorway or another scene`, () => {
     const {d, list} = place(club, town, year), kinds = new Set(list.map(p => p.use))
-    if (process.env.SHOW) console.log(club, list.map(p => `${p.use} ${Math.round(p.x)},${Math.round(p.z)}`).join(' | '))
+    if (process.env.SHOW) console.log(club, list.map(p => `${p.use} ${Math.round(p.x)},${Math.round(p.z)} ry${p.ry.toFixed(2)}`).join(' | '))
     expect(kinds.size).toBeGreaterThanOrEqual(5); expect(list.length).toBeGreaterThanOrEqual(8)
     for (const p of list) { expect(onRoad(d, p.x, p.z, 0)).toBeFalsy(); expect(d.rooms.every(r => Math.hypot(r.door.x - p.x, r.door.z - p.z) > 1.5)).toBe(true); expect(list.every(q => q === p || Math.hypot(q.x - p.x, q.z - p.z) >= 14)).toBe(true) }
     expect(place(club, town, year).list).toEqual(list)
