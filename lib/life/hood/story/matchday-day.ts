@@ -168,6 +168,8 @@ export const BACK_IN_TIME: Readonly<Record<string, string>> = {'md19-morning': '
 export const DAY_AFTER: Readonly<Record<string, string | Readonly<Record<string, string>>>> = {
   'no-ticket': {fence: 'story.s.no-ticket.home', 'ask-dad': 'story.s.no-ticket.home-dad', radio: 'story.s.no-ticket.home-radio'},
   'nobody-went-home': 'story.s.nobody-went-home.after',
+  // the title night (rule life-title-night-2000): the end goes over the fence and he stays, kept by the one beside him
+  'hta-four-days': {crowd: 'story.s.hta-four-days.whistle.crowd', 'the-steps': 'story.s.hta-four-days.whistle.the-steps'},
 }
 export const dayLines = (mission: string, approach?: string | null): string[] => {
   const d = DAY_AFTER[mission]
