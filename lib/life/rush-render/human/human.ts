@@ -269,7 +269,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
   }
   const dressedAt=new WeakMap<Human,number>()
   let gone = false
-  const shadeSkin = (m: THREE.MeshStandardMaterial, through = false) => applySkin(m, x.streetLight, through)
+  const shadeSkinAt = (m: THREE.MeshStandardMaterial, through = false) => applySkin(m, x.streetLight, through)
   const mat = (key: string, src: THREE.Material, edit: (m: THREE.MeshStandardMaterial) => void) => { let m = mats.get(key); if (!m) { m = src.clone(); m.name = src.name; edit(m as THREE.MeshStandardMaterial); mats.set(key, m) } return m }
   // shared small things: the scarf's cloth, a bag, a catch-light, the shadow under the feet
   const accessories=makeAccessories(keep)
@@ -349,10 +349,11 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
     loadChar(id, true).then(a => { if (!a.hi || gone || h.dead || h.cast !== cast || looks.has(h) || h.asset?.hi) return; strip(h); build(h, a) }, () => undefined)
   }
   function build(h: Human, a: CharAsset): void {
-    // the desk's high tier shares a body's id but not its pictures: its materials are cached apart
-    const aid = a.hi ? a.id + '+hi' : a.id
     forgetCarriage(h)
     if (gone || h.dead) return
+    // the high tier shares a body's id but not its pictures: its materials are cached apart, and its skin lets light through
+    const aid = a.hi ? a.id + '+hi' : a.id
+    const shadeSkin = (m: THREE.MeshStandardMaterial) => shadeSkinAt(m, !!a.hi)
     const o = h.o, model = SkeletonUtils.clone(a.scene)
     const era=period(a.id), mature=era===2
     dressedAt.set(h,era)
@@ -409,7 +410,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
       else if (nm === 'tint_top') m.material = mat(`${aid}|top|${o.top}`, src, c => { c.color.set(o.top).lerp(WHITE, 0.12); c.emissive.copy(c.color); lift(c, CLOTH_LIFT) })
       // the collar and cuffs in the scarf's second colour (the club's), or a deeper shade of the top
       else if (nm === 'tint_trim') { const tc = o.trim ?? (o.scarf ? o.scarf.s : '#' + new THREE.Color(o.top).multiplyScalar(0.62).getHexString()); m.material = mat(`${aid}|trim|${tc}`, src, c => { c.color.set(tc).lerp(WHITE, 0.1); c.emissive.copy(c.color); lift(c, CLOTH_LIFT) }) }
-      else if (nm === 'skin' && tone) m.material = mat(`${aid}|skin|${o.skin}`, src, c => { c.color.copy(tone); shadeSkin(c, !!a.hi) })
+      else if (nm === 'skin' && tone) m.material = mat(`${aid}|skin|${o.skin}`, src, c => { c.color.copy(tone); shadeSkin(c) })
       // hair, brows and trousers take their colour over the body's neutral light-grey cloth with only a little white
       // (it was 35 % and 45 % in LINEAR light, which is most of the way to grey: navy trousers came out #828589 and every head
       // the same washed grey; now a little, in the colour's own sRGB, TINT_LIFT in bodyLanguage.ts)
