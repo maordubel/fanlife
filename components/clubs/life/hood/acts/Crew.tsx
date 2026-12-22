@@ -6,29 +6,39 @@ import {End} from './End'
 import {Night} from './Night'
 import {Workshop,games,type Game} from './Workshop'
 import {album,extraBeat,keeps,lit,doubles,motif,proof,valid,type Beat} from './crewGame'
+import {lazy,Suspense} from 'react'
+import {fixtures,reels,type Id} from './crewRounds'
 import css from './Crew.module.css'
 
+const Matchday=lazy(()=>import('./Matchday'))
+type Extras={events:Id[];earned:Record<string,boolean>;record:(id:Id)=>void;boost:boolean}
 type Ticket={print?:string;kind:Beat; mask:number}
 type Props={city?:string;cue?:(s:string)=>void;archive?:Edition;act:string; plan:string; flags:Readonly<Record<string,string|number|boolean>>; club:string; colour:string; who:(id:string)=>string; finish:(r:ActResult)=>void; children:(settle:(r:ActResult)=>void)=>ReactNode}
-type Scene={city?:string;cue:(s:string)=>void;print?:string;archive:Edition;name:string;club:string;colour:string;kind:Beat|null;mask:number;custom:boolean;paper:boolean;win:Ticket|null;save:(v:Ticket)=>void}
+type Scene=Extras&{city?:string;cue:(s:string)=>void;print?:string;archive:Edition;name:string;club:string;colour:string;kind:Beat|null;mask:number;custom:boolean;paper:boolean;win:Ticket|null;save:(v:Ticket)=>void}
 const Context=createContext<Scene|null>(null)
 export const useCrew=()=>useContext(Context)
 export function Crew({city,cue=()=>{},archive={},act,plan,flags,club,colour,who,finish,children}:Props){
   const [id='',way='']=plan.split('/')
   const [win,save]=useState<Ticket|null>(null)
+  const [earned,earn]=useState<Record<string,boolean>>({})
+  const events=city?fixtures(plan,act,(archive.age??0)>=18,!!archive.row):[]
+  const extras:Extras={events,earned,record:key=>earn(prev=>({...prev,[key]:true})),
+    boost:!!(flags['crew:day:kiosk']||earned.kiosk||flags['crew:day:care']||earned.care)}
   const beat=extraBeat(id,way,act)
   const kind=archive.file&&(!beat||beat==='press')?'archive':beat
   const old=flags['crew:design']
   const mask=win?.kind==='design'||win?.kind==='wall'?win.mask:valid(old)?old:motif
   function settle(r:ActResult){
-    if(!win)return finish(r)
+    const gains=Object.fromEntries(Object.keys(earned).map(k=>['crew:day:'+k,true]))
+    if(earned.bags)gains['crew:cut']=true
+    if(!win)return finish({...r,flags:{...r.flags,...gains}})
     const memory:ActResult['flags']={['crew:'+win.kind]:win.mask || true}
     if(win.kind==='archive'&&archive.file)memory['crew:archive']=archive.file.key
     if(win.print)memory['crew:print']=win.print
     if(win.kind==='wall')memory['crew:design']=mask
-    finish({...r,flags:{...r.flags,...memory}})
+    finish({...r,flags:{...r.flags,...gains,...memory}})
   }
-  return <Context.Provider value={{archive,city,cue,print:win?.print??(typeof flags['crew:print']==='string'?flags['crew:print']:undefined),name:(id?who(id):'')||club,club,colour,kind,mask,custom:valid(old)||win?.kind==='design'||win?.kind==='wall',paper:!!flags['crew:cut']||win?.kind==='cut',win,save}}>{children(settle)}</Context.Provider>
+  return <Context.Provider value={{...extras,archive,city,cue,print:win?.print??(typeof flags['crew:print']==='string'?flags['crew:print']:undefined),name:(id?who(id):'')||club,club,colour,kind,mask,custom:valid(old)||win?.kind==='design'||win?.kind==='wall',paper:!!earned.bags||!!flags['crew:cut']||win?.kind==='cut',win,save}}>{children(settle)}</Context.Provider>
 }
 export function CrewReveal({act,still}:{act:string;still:boolean}){
   const scene=useCrew()
@@ -51,6 +61,34 @@ const copy:Record<Beat,[string,string,string]>={
   memory:['In the drawer','Turn over two at a time. Pair the four things you kept.','The song, the letter, the star and the ball.']
 }
 export function CrewButton({still,where}:{still:boolean;where:string}){
+  const scene=useCrew(), ref=useRef<HTMLDialogElement>(null)
+  const [selected,select]=useState<Id|'original'|null>(null)
+  if(!scene)return null
+  const {kind,name,win,events}=scene
+  if(events.length){
+    const close=()=>ref.current?.close()
+    const original=kind==='beat'?'Terrace Leader':kind==='archive'?scene.archive.file?.source:kind?copy[kind][0]:''
+    return <>
+      <button className={'min-h-tap '+css.tag} type="button" onClick={()=>{select(null);ref.current?.showModal()}}>
+        {Object.keys(scene.earned).length?'✓ ':''}{reels[events[0]!][0]}{events.length+Number(!!kind)>1?' + more':''} ↗
+      </button>
+      <dialog ref={ref} aria-label="Supporters" className={selected&&selected!=='original'?css.reels:css.modal} onClose={()=>select(null)}>
+        {selected==='original'?<div className={css.round}><Original still={still} where={where}/><button type="button" onClick={close}>Back to story</button></div>
+        :selected?<Suspense fallback={<button type="button" className={css.tag} onClick={close}>Loading · Back</button>}>
+          <Matchday key={selected} id={selected} {...scene} child={(scene.archive.age??18)<14} question={scene.archive.row} still={still} close={close}
+            win={drawing=>{scene.record(selected);if(drawing)scene.save({kind:selected==='wall'?'wall':'design',...drawing})}}/>
+        </Suspense>
+        :<div className={css.round}><small>{name} · {where}</small>
+          {kind&&<button type="button" onClick={()=>select('original')}>{win?'✓ ':''}{original}</button>}
+          {events.map(key=><button type="button" key={key} onClick={()=>select(key)}>{scene.earned[key]?'✓ ':''}{reels[key][0]}</button>)}
+          <button type="button" onClick={close}>Back to story</button>
+        </div>}
+      </dialog>
+    </>
+  }
+  return <Original still={still} where={where}/>
+}
+function Original({still,where}:{still:boolean;where:string}){
   const scene=useCrew(), ref=useRef<HTMLDialogElement>(null)
   const [open,setOpen]=useState<Scene|null>(null)
   if(!scene)return null
