@@ -8,7 +8,7 @@ import {describe, expect, it} from 'vitest'
 import {readFileSync} from 'node:fs'
 import * as THREE from 'three'
 import {drain, runSliced, type IdleDeadline, type IdleSchedule} from '@/lib/life/rush-render/slices'
-import {createArrivals, SETTLE_CAP_MS} from '@/lib/life/rush-render/arrivals'
+import {createArrivals, HERO_CAP_MS, SETTLE_CAP_MS} from '@/lib/life/rush-render/arrivals'
 import {swapNow, SWAP_FAR_M, SWAP_HOLD_S} from '@/lib/life/rush-render/human/swap'
 import {bootPrefs, pickQuality} from '@/lib/life/hood/bootPrefs'
 import {DEFAULT_SETTINGS, settingsKey} from '@/lib/life/hood/save'
@@ -91,6 +91,39 @@ describe('the boot card waits for what is on its way, never forever', () => {
     a.track('odd', () => { throw new Error('x') })
     expect((await a.settle()).late).toEqual([])
     expect(SETTLE_CAP_MS).toBeLessThanOrEqual(3000)
+  })
+})
+
+describe('the player opens in his own body (a slowed download)', () => {
+  // a clock whose waits also deliver the "files" due by then
+  const slow = () => { let t = 0; const due: [number, () => void][] = []
+    return {now: () => t, wait: async (ms: number) => { t += ms; for (const d of due.filter(([at]) => at <= t)) { d[1](); due.splice(due.indexOf(d), 1) } await Promise.resolve() },
+      arrive: (at: number) => new Promise<void>(r => due.push([at, r]))} }
+  it('the card holds for his look past the usual cap, and lets go when it is on', async () => {
+    const c = slow(), a = createArrivals(c)
+    a.track('ground', c.arrive(500)); a.track('looks', c.arrive(5000), HERO_CAP_MS)
+    const r = await a.settle()
+    expect(r.late).toEqual([]); expect(r.waited).toBeGreaterThanOrEqual(5000); expect(r.waited).toBeLessThan(5200)
+  })
+  it('an honest limit: a download slower than about 8 s lets the card go, and what is late is named', async () => {
+    const c = slow(), a = createArrivals(c)
+    a.track('looks', c.arrive(20000), HERO_CAP_MS); a.track('wide', c.arrive(30000))
+    const r = await a.settle()
+    expect(r.waited).toBeGreaterThanOrEqual(HERO_CAP_MS); expect(r.waited).toBeLessThan(HERO_CAP_MS + 200)
+    expect(r.late.sort()).toEqual(['looks', 'wide'])
+    expect(HERO_CAP_MS).toBeGreaterThanOrEqual(6000); expect(HERO_CAP_MS).toBeLessThanOrEqual(10000)
+  })
+  it('the others never hold the card past its usual cap', async () => {
+    const c = slow(), a = createArrivals(c)
+    a.track('people', c.arrive(6000))
+    expect((await a.settle()).waited).toBeLessThan(SETTLE_CAP_MS + 100)
+  })
+  it('the stage waits for the hero and the first voice, and the kit tries a file twice before the code-built figure', () => {
+    const stage = readFileSync('lib/life/rush-render/stage.ts', 'utf8'), kit = readFileSync('lib/life/rush-render/human/kit.ts', 'utf8')
+    expect(stage).toMatch(/arrivals\.track\('looks', [^\n]*HERO_CAP_MS\)/)
+    expect(stage).toMatch(/arrivals\.track\('first-voice', [^\n]*HERO_CAP_MS\)/)
+    expect(kit).toMatch(/loadAsync\(url\)\.catch\(\(\) => loader\(\)\.loadAsync\(url\)\)/)
+    expect(kit).toMatch(/within\(core\(\)\)\.then\(ok => ok \|\| within\(core\(\)\)\)/)
   })
 })
 
