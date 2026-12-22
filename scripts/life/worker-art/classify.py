@@ -232,36 +232,11 @@ for rank,(n,role,why) in enumerate(PICKS_TLV+PICKS_UNI):
   r=byname[n]; assert r['cls'] in('tlv','universal'),(n,r['cls']); assert r['approvedByPack'] or r['provenance'] in('life-artefacts-2026-09-17',),(n,r['provenance'])
   if role not in r['roles']: r['roles'].append(role)
   r['pick']=dict(group='tlv' if r['cls']=='tlv' else 'universal',role=role,why=why,width=SIZE[role],out=f"public/life/worker/{r['cls']}/{n}.webp")
-# film picks: short Tel Aviv clips for LIFE's chapter bridges, re-encoded (<= 8 s, <= 720p H.264, de-yellowed and
-# measured) by import.ts into public/life/worker/tlv/film/. role = where the clip belongs in the game.
-PICKS_FILM=[
- ('promenade-dusk','promenade','the sea promenade at last light: the walk to the ground along the water'),
- ('promenade-walk','promenade','people on the promenade, last light: a bridge between the street and the trip out'),
- ('promenade-95','promenade','the promenade with the city line behind: the ride along the sea'),
- ('promenade-rail-95','promenade','the promenade rail and the street across it: back into the city'),
- ('boardwalk-95','promenade','people walking the boardwalk: the way home'),
- ('street-morning','street','a street in the morning, shutters and balconies: leaving the house'),
- ('market','street','stalls, crates, people buying: the way to the kiosk and every errand'),
- ('alley-shade','street','a narrow alley, washing, shade: the alley and the pitch'),
- ('shops-95','street','an old building front and a shop: the way to the kiosk'),
- ('street-cars-95','street','a residential street, parked cars: leaving the house'),
- ('bus-street-95','street','a tree-lined street with a bus: the city on the way to the stop'),
- ('night-lights','dusk','evening lights and people out: the matchday night begins'),
- ('plaza-evening','dusk','a lit square in the evening: the years move on, the same city'),
- ('palms-evening','dusk','palms and chairs on the promenade at evening: a chapter that ended well'),
- ('sea-wall','dusk','a man walking the breakwater, a wave breaks: walking towards something big'),
- ('breakwater-95','dusk','the sea past the rail and the breakwater: before a big night'),
- ('jaffa-95','dusk','the beach with the old port on the horizon: the end of a chapter'),
- ('sea-road-95','dusk','the sea road with parked cars: the city, on the way out'),
-]
-films={os.path.basename(r['path']).rsplit('.',1)[0]:r for r in rows if r['path'].startswith('public/life/film/') and r['kind']=='video'}
-for n,role,why in PICKS_FILM:
-  r=films[n]; assert r['cls']=='tlv' and r.get('clearedForUse') and not r['blockers'],(n,r['cls'],r['blockers'])
-  r['pick']=dict(group='tlv',role=role,why=why,width=1280,out=f"public/life/worker/tlv/film/{n}.mp4",maxSeconds=8)
+# no film picks: LIFE's films come from the live engine only (rule life-films-live, 22.12.2026)
 cat=dict(version=1,source=dict(repo='maordubel/The-Worker',commit='15229a9',checkedAt='2026-11-24'),
   classes=dict(tlv='usable for Tel Aviv and Israeli-city LIFE',universal='usable for every city after colour handling',**{'hapoel-only':'Hapoel identity or canon: only inside Hapoel\'s own pack'},no='not reusable'),
   note='Every file in THE WORKER public/life, public/uss, public/kits, public/og, public/video. public/life/* is already mirrored byte-for-byte in FAN LIFE under the same paths by the LIFE upstream import; picks are the game-size LIFE copies written by scripts/life/worker-art/import.ts.',
-  entries=sorted(rows,key=lambda r:r['path']))
+  entries=sorted((r for r in rows if not r['path'].startswith(('public/life/film/','public/life/transitions/','public/life/opening/opening-film','public/life/opening/clip-'))),key=lambda r:r['path']))
 ents=cat.pop('entries')
 for e in ents:
   for k in ('w','h','yellowShare'):

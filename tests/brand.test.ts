@@ -548,14 +548,11 @@ describe('חוק הצהוב — the named exemptions, and the fence around them'
    * חריג פירושו לכתוב את הנתיב שלו כאן, ליד האחרים, ולהסביר בכניסה עצמה מי אישר ומה
    * נמדד. אותה דרישה בדיוק, עם מסר טוב יותר כשהיא נשברת.
    *
-   * שלושת הנתיבים החדשים הם נכס אחד בשלושה קבצים: שני הקידודים שכלל 30 דורש, והפוסטר.
+   * 22.12.2026: סרט הפתיחה הוסר מהמוצר (כלל life-films-live), ושלושת הנתיבים שלו ירדו איתו.
    */
   it('names exactly the approved assets, by path', () => {
     expect(YELLOW_EXEMPTIONS.map((entry) => entry.path)).toEqual([
       'public/video/intro.mp4',
-      'public/life/opening/opening-film.webm',
-      'public/life/opening/opening-film.mp4',
-      'public/life/opening/opening-film-poster.png',
       'public/brand/crests/keter-color.png',
     ])
   })
@@ -599,11 +596,9 @@ describe('חוק הצהוב — the named exemptions, and the fence around them'
     expect(yellowAllowed('public/video')).toBe(false)
     expect(yellowAllowed('public/video/intro.mp4.bak')).toBe(false)
     expect(yellowAllowed('public/video/other.mp4')).toBe(false)
-    // ...and the film's own folder is NOT exempt — three files are, and the five
-    // photographs beside them are still held to rule 8.
+    // the opening film was removed with its exemption (22.12.2026): the photographs beside it are held to rule 8
     expect(yellowAllowed('public/life/opening/')).toBe(false)
     expect(yellowAllowed('public/life/opening/born.png')).toBe(false)
-    expect(yellowAllowed('public/life/opening/clip-family.mp4')).toBe(false)
   })
 
   it('keeps the exempt asset out of every screen but the opening', () => {

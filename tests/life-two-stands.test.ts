@@ -6,7 +6,6 @@ import el from '@/lib/life/hood/i18n/el.json'
 import {screenLines, holes} from '@/lib/life/hood/i18n/lines'
 import {gateOnArrive, gateOnRoute, gateWords, halfTicket} from '@/lib/life/hood/cinema/gate'
 import {gateCut} from '@/lib/life/hood/cinema/plan'
-import {reelGate} from '@/lib/life/hood/cinema/reels'
 import {cityLevel} from '@/lib/life/hood/district/level'
 import {atStreetGate, districtGates, doorGates, gateLanding} from '@/lib/life/hood/district/standGates'
 import {hoodLevel, type HoodClub} from '@/lib/life/hood/level'
@@ -32,11 +31,8 @@ describe('the two routes reach two different stands', () => {
     expect([dad.bed, dad.cue]).toEqual(['crowd-claps', 'clap']); expect(lads.cue).toBe('sing'); expect(lads.bed).not.toBe(dad.bed)
     // what follows the match: the aftermath line and the callback the next home night
     expect(dad.after).not.toBe(lads.after); expect(dad.callback).not.toBe(lads.callback)
-    // each gate its own beat and its own entry film
+    // each gate its own beat
     expect(dad.phase).toBe('dad-side'); expect(lads.phase).toBe('friends-side')
-    expect(reelGate({phase: dad.phase, mission: 'x'})).toBe(dad.film); expect(reelGate({phase: lads.phase, mission: 'x'})).toBe(lads.film); expect(dad.film).not.toBe(lads.film)
-    const man = JSON.parse(readFileSync('public/life/reels/manifest.json', 'utf8')) as Record<string, {ms: number}>
-    for (const f of [dad.film, lads.film]) { expect(man[f]?.ms, f).toBeGreaterThan(0); expect(readFileSync(`public/life/reels/${f}.v.mp4`).length, f).toBeGreaterThan(1000) }
   })
   it('Panathinaikos: the family side unnumbered, Gate 13 at the end, and no borrowed Hapoel song', () => {
     const fam = standRoute('panathinaikos', 'family'), end = standRoute('panathinaikos', 'ultras')

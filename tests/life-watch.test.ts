@@ -17,8 +17,7 @@ describe('the watch layer\'s records', () => {
     for (const m of ALL_WATCH) {
       expect(existsSync(m.source.file), `${m.id}: ${m.source.file}`).toBe(true)
       const text = readFileSync(m.source.file, 'utf8')
-      if ('youtubeId' in m) expect(text, `${m.id} in ${m.source.file}`).toContain(m.youtubeId)
-      else expect(text, `${m.id} in ${m.source.file}`).toContain(m.id)
+      expect(text, `${m.id} in ${m.source.file}`).toContain(m.youtubeId)
     }
   })
 

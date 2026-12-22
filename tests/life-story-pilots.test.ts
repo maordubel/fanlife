@@ -8,7 +8,6 @@ import he from '@/lib/life/hood/i18n/he.json'
 import el from '@/lib/life/hood/i18n/el.json'
 import {carryOn, witnessFlag, witnessOf} from '@/lib/life/hood/story/miss'
 import {cardGate, CLUB_GATES, GATE_BEATS, GATE_MISSIONS, gateAfter, gateNumber, gateOnArrive, gateWords, type GatePhase} from '@/lib/life/hood/cinema/gate'
-import {reelGate} from '@/lib/life/hood/cinema/reels'
 import {trackNights} from '@/lib/clubs/life/tracks'
 import {gateCut} from '@/lib/life/hood/cinema/plan'
 import {KNOWING, knowledgeOf, knownBy, otherHeard, reach, sourcesOf, stageAt, heardFromKey, WHISTLE} from '@/lib/life/hood/story/knowing'
@@ -119,15 +118,6 @@ describe('Pilot B · what he knew, and from whom', () => {
     const idle = newAct('radio-dial', {seed: 7}) as Extract<ActState, {act: 'radio-dial'}>
     for (let i = 0; i < 46 * 20; i++) actStep(idle, 0.05)
     expect(idle.auto).toBeFalsy()
-  })
-  it('the night’s slate is a reel the manifest lists, and its files are on disk and small', () => {
-    const man = JSON.parse(readFileSync('public/life/reels/manifest.json', 'utf8')) as Record<string, {ms: number; v?: boolean}>
-    expect(man['night-hta-how-many']?.ms).toBeGreaterThan(0)
-    // the inside route's tear (owner: "give it a clip"): its own reel before the live beat
-    expect(man['gate-the-way-in']?.ms).toBeGreaterThan(0); expect(reelGate({phase: 'in', mission: 'the-way-in'})).toBe('gate-the-way-in'); expect(reelGate({phase: 'clock', mission: 'the-way-in'})).toBeNull()
-    for (const f of ['gate-the-way-in.v.mp4', 'gate-the-way-in.v.webm', 'gate-the-way-in.jpg']) { expect(existsSync(`public/life/reels/${f}`), f).toBe(true); expect(readFileSync(`public/life/reels/${f}`).length).toBeLessThan(100_000) }
-    for (const f of ['night-hta-how-many.v.mp4', 'night-hta-how-many.v.webm', 'night-hta-how-many.jpg']) { expect(existsSync(`public/life/reels/${f}`), f).toBe(true); expect(readFileSync(`public/life/reels/${f}`).length).toBeLessThan(200_000) }
-    expect(existsSync('scripts/life/hyperframes/radio-night/index.html')).toBe(true)
   })
   it('12 May 1990 is the archive’s night: our score at the whistle, and the other ground only once it has reached him', () => {
     const nights = trackNights('hapoel-tel-aviv'), n = nights['hta-how-many']!
