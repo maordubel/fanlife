@@ -1,0 +1,164 @@
+Beige Wall 001 | Dimitrios Savva, Rico Cilliers | CC0 1.0
+Peeling Painted Wall | Dimitrios Savva | CC0 1.0
+White Rough Plaster | Rob Tuytel | CC0 1.0
+Cracked Concrete Wall | Dimitrios Savva, Rico Cilliers | CC0 1.0
+Rough Plaster Broken | Rob Tuytel | CC0 1.0
+Concrete Wall 008 | Dario Barresi, Charlotte Baglioni | CC0 1.0
+Granular Concrete | Dario Barresi, Michael Jenkins | CC0 1.0
+Cracked Concrete | Dimitrios Savva | CC0 1.0
+Asphalt 02 | Rob Tuytel | CC0 1.0
+Asphalt 04 | Jenelle van Heerden, Sergej Majboroda | CC0 1.0
+Marble 01 | Rob Tuytel | CC0 1.0
+Terrazzo Tiles | Amal Kumar | CC0 1.0
+Wood Table Worn | Dimitrios Savva, Rico Cilliers | CC0 1.0
+Rusty Metal | Rob Tuytel | CC0 1.0
+Tree Bark 03 | Rob Tuytel | CC0 1.0
+trim 857 objects
+Blender 4.2.9 LTS (hash a10f621e649a built 2025-04-15 01:46:41)
+wrote trim-col
+wrote trim-nr
+wrote trim-paint
+leaf 6546 objects
+Saved: '/tmp/out/at/raw/trim-rough-0001.exr'
+Saved: '/tmp/out/at/raw/trim-paint-0001.exr'
+Saved: '/tmp/out/at/raw/trim-alp-0001.exr'
+Saved: '/tmp/out/at/raw/trim-nor-0001.exr'
+Saved: '/tmp/out/at/raw/trim-ao-0001.exr'
+Saved: '/tmp/out/at/raw/trim-dif-0001.exr'
+wrote leaf-col
+wrote leaf-nr
+Saved: '/tmp/out/at/raw/leaf-paint-0001.exr'
+Saved: '/tmp/out/at/raw/leaf-alp-0001.exr'
+Saved: '/tmp/out/at/raw/leaf-nor-0001.exr'
+Saved: '/tmp/out/at/raw/leaf-ao-0001.exr'
+Saved: '/tmp/out/at/raw/leaf-dif-0001.exr'
+Saved: '/tmp/out/at/raw/leaf-rough-0001.exr'
+
+Blender quit
+Error: Not freed memory blocks: 2, total unfreed memory 0.002655 MB
+t_open [368, 34]
+t_half [368, 34]
+t_shut [368, 34]
+t_roll [90, 36]
+t_roll2 [90, 36]
+t_roll3 [90, 36]
+t_small [222, 42]
+t_blank [2, 2]
+t_stair [24, 24]
+t_bal [936, 56]
+t_bal2 [1534, 94]
+t_round [1238, 184]
+t_box [528, 74]
+t_enc [48, 38]
+g_win [362, 40]
+g_bars [228, 44]
+g_door [132, 104]
+g_door2 [120, 92]
+g_home [102, 82]
+g_wood [92, 68]
+s_records [198, 118]
+s_cafe [254, 150]
+s_grocer [254, 150]
+s_barber [198, 118]
+s_kafeneio [254, 150]
+s_fournos [198, 118]
+s_books [198, 118]
+s_panto [254, 150]
+g_shutter [78, 56]
+g_pil [24, 24]
+g_arch [278, 92]
+a_bal [312, 42]
+a_balw [328, 52]
+a_ret [100, 2]
+a_win [82, 28]
+a_tentG [46, 30]
+a_tentR [46, 30]
+a_door [132, 104]
+r_par [16, 12]
+r_rail [236, 18]
+r_corn [36, 24]
+r_solar [106, 78]
+r_tank [104, 72]
+r_aerial [12, 8]
+r_wash [716, 132]
+r_hut [28, 28]
+d_ac [66, 10]
+d_wash [372, 52]
+d_sheets [222, 30]
+d_chairs [287, 140]
+d_store [143, 54]
+d_bills [6, 6]
+d_billsG [6, 6]
+d_rug [144, 16]
+d_rug2 [144, 16]
+d_pot [103, 20]
+d_pots [309, 60]
+d_trough [20, 20]
+d_vine [8, 8]
+d_boug [66, 34]
+d_planter [24, 18]
+d_cable [136, 54]
+d_pipe [62, 8]
+d_climb [30, 24]
+y_wall [12, 8]
+y_pier [24, 20]
+y_gate [128, 22]
+k_kerb [20, 20]
+k_kerbr [20, 20]
+tree_ficus [628, 188]
+tree_young [302, 92]
+tree_palm [276, 84]
+tree_cypress [192, 48]
+glb 1069 KB
+Blender 4.2.9 LTS (hash a10f621e649a built 2025-04-15 01:46:41)
+Saved: '/tmp/kit/far-col.png'
+Time: 00:01.57 (Saving: 00:00.05)
+
+Saved: '/tmp/kit/far-mask.png'
+Time: 00:01.59 (Saving: 00:00.06)
+
+baked 41 cells 43
+
+Blender quit
+wall-a-col-m.webp 1024 91 KB
+wall-a-nr-m.webp 1024 84 KB
+wall-b-col-m.webp 1024 256 KB
+wall-b-nr-m.webp 1024 152 KB
+pave-col-m.webp 1024 159 KB
+pave-nr-m.webp 1024 172 KB
+road-col-m.webp 1024 90 KB
+road-nr-m.webp 1024 97 KB
+trim-col-m.webp 1536 227 KB
+trim-nr-m.webp 1536 68 KB
+leaf-col-m.webp 1024 288 KB
+leaf-nr-m.webp 1024 123 KB
+wall-a-col-d.webp 2048 299 KB
+wall-a-nr-d.webp 2048 424 KB
+wall-b-col-d.webp 2048 1068 KB
+wall-b-nr-d.webp 2048 565 KB
+pave-col-d.webp 2048 633 KB
+pave-nr-d.webp 2048 978 KB
+road-col-d.webp 2048 522 KB
+road-nr-d.webp 2048 770 KB
+trim-col-d.webp 2048 299 KB
+trim-nr-d.webp 2048 99 KB
+leaf-col-d.webp 2048 502 KB
+leaf-nr-d.webp 1024 123 KB
+kit-ao.webp 512 8 KB
+far-col.webp 1024 53 KB
+far-mask.webp 1024 53 KB
+2992 KB on a phone
+yard 368 · row 920
+yard 72980 triangles
+Blender 4.2.9 LTS (hash a10f621e649a built 2025-04-15 01:46:41)
+Saved: '/tmp/out/yard.png'
+Time: 07:19.77 (Saving: 00:00.24)
+
+shot yard
+row 192391 triangles
+Saved: '/tmp/out/row.png'
+Time: 08:12.31 (Saving: 00:00.14)
+
+shot row
+
+Blender quit
