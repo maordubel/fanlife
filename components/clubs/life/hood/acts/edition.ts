@@ -1,3 +1,4 @@
+import routes from './crewMissions.json'
 import type {HoodThings} from '@/lib/life/hood/things'
 import type {SlipQuestion} from '@/lib/life/hood/slip'
 import {dayOK,rounds} from '@/lib/life/hood/clubRounds'
@@ -7,7 +8,7 @@ export type Edition={file?:FileCard;faces?:{name:string;src:string}[]}
 /** Only complete years before this scene. The same catalogue, player IDs and gates as ClubBreak. */
 export function edition(things:HoodThings|undefined,club:string,year:number|null,act:string,plan:string,age:number):Edition{
   if(!things||year===null||things.shelf?.club!==club)return {}
-  if(act==='tile-flick'||plan==='missing-square/play-for-it'||act==='sticker-triangle'||plan==='missing-square/swap'){
+  if(act==='tile-flick'||plan===routes.sticker+'/play-for-it'||act==='sticker-triangle'||plan===routes.sticker+'/swap'){
     const faces:{name:string;src:string}[]=[]
     for(const c of [...things.cards].filter(c=>c.from<year&&c.src).sort((a,b)=>Math.min(year-1,b.to)-Math.min(year-1,a.to))){
       if(c.src&&!faces.some(f=>f.src===c.src||f.name===c.name))faces.push({name:c.name,src:c.src})
@@ -16,9 +17,9 @@ export function edition(things:HoodThings|undefined,club:string,year:number|null
     return {faces}
   }
   const [mission='']=plan.split('/')
-  const shirt=['shirt-swap','the-window','kit-wear-it'].includes(mission)||['kit-detective','spot-the-shirt','shirt-memory','shirt-rescue'].includes(act)
-  const xi=['train-two-names','train-last-sub','the-coach'].includes(mission)||['four-sightlines','who-was-there'].includes(act)
-  const press=mission==='the-arts-page'||['fanzine-deadline','touchline-mic','print-room','one-exposure'].includes(act)||plan.endsWith('/the-fanzine')
+  const shirt=routes.shirt.includes(mission)||['kit-detective','spot-the-shirt','shirt-memory','shirt-rescue'].includes(act)
+  const xi=routes.xi.includes(mission)||['four-sightlines','who-was-there'].includes(act)
+  const press=mission===routes.press||['fanzine-deadline','touchline-mic','print-room','one-exposure'].includes(act)||plan.endsWith('/the-fanzine')
   if(!shirt&&!xi&&!press)return {}
   const options=rounds(things,club,year,'cupboard',null,club+'/'+plan+'/'+act,age)
   for(const r of options){

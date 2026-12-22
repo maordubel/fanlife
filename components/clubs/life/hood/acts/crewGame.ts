@@ -1,11 +1,12 @@
+import routes from './crewMissions.json'
 /** Extra beats belong to a way, never to the generic room that happens to host it. */
 export function extraBeat(mission: string, way: string, act: string) {
-  if (act==='tile-flick'||mission==='missing-square'&&way==='play-for-it')return 'flick'
+  if (act==='tile-flick'||mission===routes.sticker&&way==='play-for-it')return 'flick'
   if (way === 'confetti') return 'cut'
-  if (mission === 'their-banner' || act === 'raid-slip') return 'raid'
-  if (mission === 'the-wall' && way === 'listen') return 'wall'
-  if (mission === 'missing-square' && way === 'swap' || act === 'sticker-triangle') return 'swap'
-  if (act === 'tifo-mosaic' || act === 'banner-crew' || mission === 'the-end' || mission === 'the-banner') return 'design'
+  if (mission === routes.raid || act === 'raid-slip') return 'raid'
+  if (mission === routes.wall && way === 'listen') return 'wall'
+  if (mission === routes.sticker && way === 'swap' || act === 'sticker-triangle') return 'swap'
+  if (act === 'tifo-mosaic' || act === 'banner-crew' || routes.design.includes(mission)) return 'design'
   if (act === 'fanzine-deadline' || act === 'touchline-mic' || way === 'the-fanzine') return 'press'
   if (act === 'terrace-echo' || act === 'drum-tempo' || act === 'encore-beat') return 'beat'
   if (act === 'street-football' || act === 'first-touch' || act === 'penalty-wall') return 'pass'
