@@ -9,7 +9,7 @@
  ],
  "brands": "none: the boards are plain or the club's cloth; no company's name or mark",
  "deyellowedTexels": 2207,
- "bytes": 5039768,
+ "bytes": 5022694,
  "files": [
   {
    "file": "inside-terrace.glb",
@@ -146,15 +146,15 @@
   },
   {
    "file": "day-2048.webp",
-   "bytes": 195846,
-   "sha256": "b62eaf21ca8a7489740cfdd54f9a8c88d209a74790ccf47fadcfcdcef9713c22",
+   "bytes": 183314,
+   "sha256": "7ab461a3ae85c053ab7fd975165c8ebcac1b65ffbc5142bdc85a6482862e2a51",
    "kind": "day",
    "width": 2048
   },
   {
    "file": "day-1024.webp",
-   "bytes": 95522,
-   "sha256": "efc7405d10508088183b466f77e7506745521d485fad9651bc462095c9868e43",
+   "bytes": 90980,
+   "sha256": "6a2a3d25d9a56f4538fe387e14b66180e66b3c406f33dc19bb4c3d89e533d00a",
    "kind": "day",
    "width": 1024
   }

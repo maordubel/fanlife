@@ -10,7 +10,7 @@ import numpy as np
 S = (2048, 1024)
 CELL = {'b1': (0, 0, 1024, 160), 'b2': (0, 170, 1024, 160), 'b3': (0, 340, 1024, 160), 'b7': (1024, 0, 512, 160), 'stripes': (1536, 0, 512, 330), 'check': (1024, 170, 512, 330), 'half': (1536, 340, 512, 160), 'wood': (0, 512, 512, 512), 'seeds': (512, 512, 256, 256), 'sack': (768, 512, 256, 256),
         'news': (512, 768, 256, 256), 'tin': (768, 768, 256, 256), 'crate': (1024, 512, 256, 256), 'radio': (1280, 512, 256, 160), 'price': (1280, 680, 256, 120), 'till': (1280, 808, 256, 96), 'litter': (1536, 512, 512, 512), 'pillow': (1024, 768, 128, 128)}
-SW = {'white': (222, 217, 205), 'red': (168, 30, 28), 'black': (38, 38, 40), 'steel': (142, 145, 148), 'glass': (92, 128, 104), 'cola': (62, 34, 26), 'ice': (206, 220, 228), 'blue': (62, 84, 118), 'skin': (170, 128, 100), 'cream': (206, 196, 176), 'rust': (104, 66, 50), 'orange': (188, 92, 48)}
+SW = {'white': (222, 217, 205), 'red': (168, 30, 28), 'black': (38, 38, 40), 'steel': (142, 145, 148), 'glass': (92, 128, 104), 'cola': (62, 34, 26), 'ice': (206, 220, 228), 'post': (112, 110, 106), 'skin': (170, 128, 100), 'cream': (206, 196, 176), 'rust': (104, 66, 50), 'orange': (188, 92, 48)}
 for i, k in enumerate(SW): CELL[k] = (1024 + (i % 8) * 32, 904 + (i // 8) * 32, 32, 32)
 
 
@@ -128,16 +128,16 @@ def drinks(K, c, r, o):
     for y, x in ((0, .85), (.27, .87), (0, 1.32)): K.box(at(x, y + .13, .05), (.22, .13, .17), (r, UP, o), 'crate'); [K.bottle(at(x - .13 + .13 * i, y + .06, -.03 + .16 * j), 'cola') for i in range(3) for j in range(2) if (y, x) != (0, .85)]
     K.tube([at(-.55, 0, -.2), at(-.55, 2.3, -.2)], .022, 'steel'); top = at(-.55, 2.42, -.2)
     for i in range(8): a, b = i * math.pi / 4, (i + 1) * math.pi / 4; p, q = (at(-.55 + 1.15 * math.cos(t), 2.02, -.2 + 1.15 * math.sin(t)) for t in (a, b)); f = lambda x: x + (top - x) * .985; cell = 'red' if i % 2 else 'white'; K.q(p, q, f(q), f(p), cell, UP + norm(p + q - 2 * top) * .4); K.q(p - UP * .13, q - UP * .13, q, p, cell, norm((p + q) / 2 - top), (.9, .9, .9))
-    s = at(-.95, 0, .35); K.box(s + UP * .44, (.17, .015, .15), (r, UP, o), 'blue'); [K.tube([s + r * a * .16 + o * z, s - r * a * .16 + o * z + UP * .43], .011, 'steel', 4) for a in (-1, 1) for z in (-.14, .14)]
+    s = at(-.95, 0, .35); K.box(s + UP * .44, (.17, .015, .15), (r, UP, o), 'post'); [K.tube([s + r * a * .16 + o * z, s - r * a * .16 + o * z + UP * .43], .011, 'steel', 4) for a in (-1, 1) for z in (-.14, .14)]
 
 
 def turnstile(K, c, r, o):
     """a waist-high iron turnstile between its rails: a post, a head, three arms"""
     at = lambda x, y, z: c + r * x + UP * y + o * z
-    K.box(at(-.42, .5, 0), (.09, .5, .20), (r, UP, o), 'blue'); K.box(at(-.42, 1.03, 0), (.12, .035, .23), (r, UP, o), 'steel'); h = at(-.30, .88, 0); ax = norm(r * .7 + UP * -.3)
+    K.box(at(-.42, .5, 0), (.09, .5, .20), (r, UP, o), 'post'); K.box(at(-.42, 1.03, 0), (.12, .035, .23), (r, UP, o), 'steel'); h = at(-.30, .88, 0); ax = norm(r * .7 + UP * -.3)
     for a in (0, 2.094, 4.189): d = norm(r * .8 * (1 if a == 0 else .15) + UP * (0 if a == 0 else -.6) + o * (0 if a == 0 else math.copysign(.7, 3 - a))); K.tube([h, h + d * .5], .02, 'steel', 6, cap=True)
-    for z in (-.62, .62): K.tube([at(.45, 0, z), at(.45, 1.05, z)], .025, 'blue')
-    for y in (1.05, .55): K.tube([at(.45, y, -.62), at(.45, y, .62)], .022, 'blue')
+    for z in (-.62, .62): K.tube([at(.45, 0, z), at(.45, 1.05, z)], .025, 'post')
+    for y in (1.05, .55): K.tube([at(.45, y, -.62), at(.45, y, .62)], .022, 'post')
 
 
 def booth(K, c, r, o):

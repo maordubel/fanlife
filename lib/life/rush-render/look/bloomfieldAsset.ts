@@ -45,6 +45,17 @@ const REAL = LOAD
 /** test seam: a harness hands in its own loader, or null for the real one */
 export function setOldBloomfieldLoader(l: OldLoad | null) { LOAD = l ?? REAL }
 
+/** a rail's bar is 12 mm: from ten metres it is thinner than a pixel and breaks into crawling dots. Each bar is swelled along its
+ *  normal just enough to stay about a pixel wide, never by more than 2.5 cm */
+const stout = (m: T.MeshStandardMaterial) => {
+  m.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+  vec4 barAt = vec4(position, 1.0);
+  #ifdef USE_INSTANCING
+  barAt = instanceMatrix * barAt;
+  #endif
+  transformed += objectNormal * clamp(length((modelViewMatrix * barAt).xyz) * 0.0009 - 0.005, 0.0, 0.025);`) }
+  m.customProgramCacheKey = () => 'old-bloomfield-bars'; return m
+}
 /** a node's name as it was exported. The loader takes the dot out of `east.trim` (three.js sanitizes names) and keeps the
  *  original in userData; without it no zone is recognised and every year and both ends are drawn at once */
 export const nodeName = (x: T.Object3D | null | undefined): string => (typeof x?.userData.name === 'string' && x.userData.name) || x?.name || ''
@@ -53,7 +64,7 @@ export async function loadOldBloomfield(part: OldPart, o: {lite: boolean; night:
   const got = await LOAD(part, o.lite).catch(() => null)
   if (!got) return null
   const {tex} = got, nodes: OldModel['nodes'] = new Map(), materials: OldModel['materials'] = new Map()
-  const make = (name: string): T.Material => {
+  const make = (name: string, bars = false): T.Material => {
     if (name === 'lamp') return new T.MeshBasicMaterial({color: new T.Color(o.night ? '#fff1e4' : '#c9cdd2').multiplyScalar(o.night ? 3.2 : 1), toneMapped: !o.night, fog: false})
     if (name === 'bulb') return new T.MeshBasicMaterial({color: new T.Color(o.night ? '#ffe3cc' : '#d9d4cc').multiplyScalar(o.night ? 2.6 : 1), toneMapped: !o.night})
     if (name === 'day' || name === 'cloth') {
@@ -63,14 +74,15 @@ export async function loadOldBloomfield(part: OldPart, o: {lite: boolean; night:
       m.customProgramCacheKey = () => 'old-bloomfield-cloth'; return m }
     if (name === 'cut') return new T.MeshStandardMaterial({map: tex.cutout, vertexColors: true, alphaTest: 0.42, side: T.DoubleSide, roughness: 0.9})
     if (name === 'mesh') return new T.MeshStandardMaterial({map: tex.mesh, vertexColors: true, transparent: true, depthWrite: false, side: T.DoubleSide, roughness: 0.7})
-    return new T.MeshStandardMaterial({map: tex.color, normalMap: tex.normal, vertexColors: true, ...(tex.orm ? {roughnessMap: tex.orm, metalnessMap: tex.orm, roughness: 1, metalness: 1} : {roughness: 0.86, metalness: 0})})
+    const base = new T.MeshStandardMaterial({map: tex.color, normalMap: tex.normal, vertexColors: true, ...(tex.orm ? {roughnessMap: tex.orm, metalnessMap: tex.orm, roughness: 1, metalness: 1} : {roughness: 0.86, metalness: 0})})
+    return bars ? stout(base) : base
   }
   got.gltf.scene.updateMatrixWorld(true)
   got.gltf.scene.traverse(x => { const m = x as T.Mesh; if (!m.isMesh) return
     const own = nodeName(m), name = own.includes('.') ? own : nodeName(m.parent) || own, kind = (Array.isArray(m.material) ? m.material[0]! : m.material).name || 'trim'
     // the doors and the rails take the story year's paint: a material of their own
     const key = /^out-(doors|rails)/.exec(name)?.[1] ?? /-(cloth|bulb)\./.exec(name)?.[1] ?? kind
-    let mat = materials.get(key); if (!mat) { mat = o.keep(make(key === 'cloth' || key === 'bulb' ? key : kind)); mat.name = `old-bloomfield-${key}`; materials.set(key, mat) }
+    let mat = materials.get(key); if (!mat) { mat = o.keep(make(key === 'cloth' || key === 'bulb' ? key : kind, key === 'rails')); mat.name = `old-bloomfield-${key}`; materials.set(key, mat) }
     const mesh = new T.Mesh(m.geometry, mat); mesh.name = name; mesh.applyMatrix4(m.matrixWorld); if (kind === 'mesh') mesh.renderOrder = 2; nodes.set(name, mesh) })
   return {nodes, materials}
 }
