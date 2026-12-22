@@ -32,5 +32,14 @@ export const TALK_AT: Readonly<Record<string, Spot | null>> = {
 export const spotOf = (conv: string, giver: string): string | null => (conv in TALK_AT ? TALK_AT[conv]! : giver)
 /** is he standing where it is said. In a room of the flat he also hears what may be said anywhere in it */
 export const saidHere = (spot: string | null, here: string): boolean => spot !== null && (spot === here || (spot === 'at:home' && here.startsWith('at:home:')))
+/** the teller's lines that set a room round somebody who is met in the street as well: said only in that room. The talk itself stands without them */
+const lines = (room: RoomId, ...keys: string[]): Record<string, RoomId> => Object.fromEntries(keys.map(k => [`wk.${k}`, room]))
+export const LINE_AT: Readonly<Record<string, RoomId>> = {
+  ...lines('living', 'kobi-morning|b0|l1', 'kobi-morning|b1|l1', 'kobi-morning|b2|l1', 'kobi-morning|b5|l1', 'kobi-morning|b7|l0', 'kobi-refuse|b0|l1', 'tv-final-1993|b0|l0', 'tv-final-1993|b0|l4', 'tv-final-1993|b0|l5', 'r-indoors|b0|l0'),
+  ...lines('kitchen', 'rachel-kitchen|b1|l0', 'rachel-kitchen|b4|l0', 'rachel-1991|b0|l0', 'rachel-1991|b1|l1', 'rachel-1991|b2|l3', 'rachel-1991|b3|l3', 'rachel-1991|b6|l3', 'rachel-1993|b0|l1', 'g2-radio|b0|l0', 'a2-after-game|b1|l0', 'a6-kobi-home|b1|l1'),
+  ...lines('room', 'rachel-1991|b9|l4', 'rachel-1991|b10|l2', 'x-corner|b0|l0'),
+  ...lines('hall', 'rachel-1990|b5|l1', 'a6-kobi-home|b1|l0', 'a6-kobi-home|b2|l0'),
+}
+export const lineHere = (key: string, room: string | null): boolean => !(key in LINE_AT) || LINE_AT[key] === room
 /** one conversation a day at a place: the flat's rooms are one place */
 export const placeKey = (who: string): string => (who.startsWith('at:home:') ? 'at:home' : who)

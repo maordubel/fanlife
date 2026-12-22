@@ -11,7 +11,7 @@ import {ANSWERS, PASSES, STAGED, STAND_TALKS} from '@/lib/life/hood/speech/stage
 import {backlog} from '@/lib/life/hood/speech/audit'
 import {beatsOf, fits, groupsOf, onGlass, paceMs, plain, runMs, SPEECH, splitLine, wordsOf} from '@/lib/life/hood/speech/speech'
 import {balloon, headRect, place, type Mouth, type Rect} from '@/lib/life/hood/speech/balloon'
-import {saidHere, spotOf, TALK_AT} from '@/lib/life/hood/speech/where'
+import {LINE_AT, lineHere, saidHere, spotOf, TALK_AT} from '@/lib/life/hood/speech/where'
 import {setWorker, WORKER_PLACES, workerFor} from '@/lib/life/hood/story/drama/worker'
 import {ROOMS} from '@/lib/life/hood/places/home'
 import {ourSide, talkView} from '@/lib/life/hood/speech/view'
@@ -86,6 +86,12 @@ describe('LIFE · speech: the bubble', () => {
     expect(dad.slot).toBe('dock-l'); expect(dad.x).toBe(12); expect(me.slot).toBe('dock-r'); expect(place({mouth: {x: 520, y: 300, r: 20}, size, view, safe, heads: []}).slot).toBe('dock-r')
   })
   it('its tail points at the mouth', () => { const m = {x: 200, y: 420, r: 26}, p = place({mouth: m, size: {w: 160, h: 60}, view, safe, heads: [m]}); expect(p.slot).toBe('top'); expect(Math.abs(p.tail.ang)).toBeLessThan(0.2); expect(p.y + 60).toBeLessThan(m.y - m.r) })
+  it('the armchair is not told of on the pavement: a parent\'s talk drops the teller\'s room when he is not in it', () => {
+    const FURNITURE = /armchair|kitchen|ashtray|fridge|living room|on the bed|hallway|counter|transistor on|laundry basket/i
+    for (const [c, t] of Object.entries(DATA.talks)) if (t.giver === 'dad' || t.giver === 'rachel') for (const b of t.b) for (const [who, k] of b.lines ?? []) if (who === 'n' && !/on the line/.test(DATA.words[k] ?? '') && FURNITURE.test(DATA.words[k] ?? '')) expect(LINE_AT[k], `${c}: ${DATA.words[k]}`).toBeTruthy()
+    for (const k of Object.keys(LINE_AT)) expect(DATA.words[k], k).toBeTruthy()
+    expect(lineHere('wk.kobi-morning|b7|l0', null)).toBe(false); expect(lineHere('wk.kobi-morning|b7|l0', 'living')).toBe(true)
+  })
   it('beside a second face a wide line goes to his chest or his side, never loose at the top of the picture', () => {
     const m = {x: 128, y: 470, r: 34}, o = {x: 262, y: 366, r: 38}, p = place({mouth: m, size: {w: 220, h: 46}, view, safe, heads: [m, o], hero: true})
     expect(p.slot.startsWith('dock')).toBe(false); expect(p.tail.len).toBeGreaterThan(0); expect(Math.abs(p.y - m.y)).toBeLessThan(160)
