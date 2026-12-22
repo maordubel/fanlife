@@ -41,7 +41,7 @@ export const TRACK_SCENES: Readonly<Record<string, StationScene>> = {
     back: {'paste-one': 'There is a gap in the album, waiting for the away night.', letter: 'The other cutting is in a letter now. Somebody far away knows too.'}},
   'hpt-rotterdam': {ways: {wait: 'The kiosk set ran late. You heard the end before you got home.', promise: 'You kept your word at home. Dad told you the end at the door.'},
     back: {'blank-note': 'A blank note in my pocket. Tonight I fill it in.', 'wait-on': 'I stayed till it was said, last time. Tonight I want to see it.'}},
-  'hpt-but-we-won': {ways: {lead: 'You led the way in, Dad two steps behind. You won the night and still went out.', 'with-friend': 'You stood with your friend. You saw half, and heard all of it.'},
+  'hpt-but-we-won': {ways: {lead: 'You led the way in. Dad followed two steps behind and said nothing, on purpose.', 'with-friend': 'You stood with your friend. You saw half, and heard all of it.'},
     missed: 'The first one went in while you were still at the corner. You got the rest from the stand.',
     back: {tiptoe: 'I went up on my toes that night. I still do it, at every big one.', 'stay-low': 'I stayed down with him. We saw it from the gap between two coats.'}},
 
@@ -95,7 +95,7 @@ export const TRACK_SCENES: Readonly<Record<string, StationScene>> = {
   'ata-other-city': {ways: {platform: 'You read the platform from his message. He was already waving.', 'meeting-point': 'A meeting point anyone could find. Three strangers found it too.'},
     missed: 'You found each other only at half-time, by the stairs, out of breath. The first half was his to tell.',
     back: {photo: 'I sent him a photo. He sent back the other half of the stand.', voice: 'I sent him my voice. He played it back to me at full volume.'}},
-  'ata-the-window': {ways: {whistle: 'Two rooms, one whistle. Nothing slipped.', phone: 'Just the phone. You heard his room and he heard yours.'},
+  'ata-the-window': {ways: {whistle: 'You lined the two sets up by the whistle. Nothing slipped.', phone: 'Just the phone. You heard his room and he heard yours.'},
     missed: 'It reached him from you before his set got there. He muted it, and made you tell the end anyway.',
     back: {talk: 'I talked through the whole of it. This time I listen.', listen: 'We listened, both of us, a street apart. This time we are in one room.'}},
   'ata-dont-throw': {ways: {unfold: 'You opened one fold. The page still had the semi drawn on it.', sit: 'You sat with him and said nothing. He unfolded it himself.'},
@@ -127,7 +127,7 @@ export const TRACK_SCENES: Readonly<Record<string, StationScene>> = {
     back: {'lower-it': 'I lowered the sign for a kid once. Tonight he holds it.', 'hold-it': 'I held it up. The kid saw legs. That counts, he says.'}},
   'stp-black-card': {ways: {cut: 'Two cards, cut along the fold. One for the workshop, one for you.', fold: 'Folded, whole. It went flat under the stencils.'},
     back: {'two-postcards': 'Two cards. The kid from the window has the other one.', 'keep-whole': 'The poster is whole. Tonight it goes up again.'}},
-  'stp-next-hands': {ways: {'let-him': 'You let him call it. He called it late and it was right.', sign: 'Two names on the back of the sign now, an old hand and a new one.'},
+  'stp-next-hands': {ways: {'let-him': 'You let him call it. He called it late and it was right.', sign: 'Paper to sign. Two pairs of inky fingers on one sheet.'},
     back: {'up-now': 'He called it up. On the away day, Dad calls it.', 'down-now': 'He called it down. On the away day, Dad says when.'}},
 
   /* ── Partizan: the chalk ── */

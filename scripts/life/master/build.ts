@@ -16,6 +16,7 @@ import {existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync}
 import path from 'node:path'
 import {tmpdir} from 'node:os'
 import {TRACKS} from '@/lib/life/hood/story/tracks'
+import {isPilot} from '@/lib/life/hood/pilots'
 
 export const OUT_DIR = 'docs/life/master'
 /** each club's counts, between its process and the README (not committed) */
@@ -93,7 +94,7 @@ async function main(): Promise<void> {
   const i = process.argv.indexOf('--club')
   if (i > 0) { await one(process.argv[i + 1]!); return }
   if (process.argv.includes('--readme')) { readme(); return }
-  for (const t of TRACKS) execFileSync(process.execPath, ['--max-old-space-size=3000', '--require', './scripts/master/server-only.cjs', '--import', 'tsx', 'scripts/life/master/build.ts', '--club', t.club], {stdio: 'inherit'})
+  for (const t of TRACKS.filter(t => isPilot(t.club))) execFileSync(process.execPath, ['--max-old-space-size=3000', '--require', './scripts/master/server-only.cjs', '--import', 'tsx', 'scripts/life/master/build.ts', '--club', t.club], {stdio: 'inherit'})
   readme()
 }
 if (process.argv[1] && /build\.ts$/.test(process.argv[1])) main().catch(e => { console.error(e); process.exit(1) })

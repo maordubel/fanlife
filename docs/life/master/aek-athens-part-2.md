@@ -1,5 +1,159 @@
 # LIFE — THE MASTER SCRIPT · AEK Athens · part 2
 
+#### The morning after · the derby · age 46 · morning
+
+> **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
+> *The morning after. The back page is pegged up on the kiosk: “AEK Athens 1-0 Olympiacos”.*
+> **Pantelis:** What a night. Nobody on this street slept.
+
+- **Buy the paper and keep the back page** (needs 1 coins)
+  - You fold it so the score is on the outside.
+  - if he cannot: **Read it over somebody’s shoulder** — You read it twice over a stranger’s shoulder. He lets you. (You read the paper over a stranger’s shoulder.)
+  - what stays: “The back page is yours: “AEK Athens 1-0 Olympiacos”.” · -1 coins · keeps “The back page: “AEK Athens 1-0 Olympiacos”” in the Box
+
+- **Sing last night’s song down the street**
+  - The street joins in by the second line.
+  - what stays: “You sang it down the street. The street sang back.” · reputation +1
+
+- **Tell them where you were**
+  - You tell it from home: the street knew before you did.
+  - what stays: “You told it as it was.” · Pantelis +1 (bond)
+
+#### Where were you that night? · age 56 · memory
+
+> **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
+> *Years later, somebody brings it up, the way people do: 13 February 2016, “AEK Athens 1-0 Olympiacos”.*
+> **Manolis:** Where were you that night?
+
+- **Tell it as it was**
+  - **Ilias:** Inside. I was inside. I can still tell you where I stood.
+  - what stays: “You told it as it was.” · reputation +1
+
+- **Name everyone who was with you** — mini-game: `who-was-there`
+  - Nobody, you came alone. Then everybody around you.
+  - after the game: clean “Every name, in order. Nobody left out.” · scrappy “You missed one. You remember him on the way home.” · missed “The names blur. The night doesn’t.”
+  - what stays: “You named everybody who was with you that night.” · nothing material
+
+- **“Around.” Leave it at that**
+  - Some nights you keep for yourself.
+  - what stays: “You kept that night to yourself.” · nothing material
+
+### 14 September 2017 · europe · Rijeka 1-2 AEK Athens
+
+- **Source:** Rijeka 1-2 AEK Athens — AEKdata (AEKdata, https://aekdata.gr/agonas/2724-rijeka-aek-1-2)
+- **YouTube (the match):** no recorded link of this match.
+- **Our film about the club (not about this night):** https://www.youtube.com/watch?v=AWzmhu7R3hE — “54 Years Without a Win: Real Madrid in Athens | Before AEK v Real Madrid” (recorded in `scripts/football-stories/channel/real-madrid-athens/upload-meta.json`)
+
+#### The build-up · a European night · age 47 · night
+
+> **HOOK (countdown):** *Days to go: five. Four. Three. Nobody sleeps properly any more…*
+> *All week the street talks about one thing: a European night against Rijeka.*
+> *Nobody to ring. It doesn’t matter. A night like this, you go anyway.*
+> *14 September 2017. The kind of night people talk about for years.*
+
+- **Pay in, and take one photo of the night** — mini-game: `one-exposure` (needs 3 coins)
+  - Your door. Then the corner, scarves already out. Then the kiosk, the paper under your arm. Then the gate, the steps, the stand.
+  - One frame left on the roll. You wait for the moment.
+  - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
+  - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
+  - what stays: “In for a European night.” · the life remembers `gn-watch` = aek-athens-t-dh-91bf2670802b · the life remembers `gn-day:aek-athens-t-dh-91bf2670802b` = 1:1 · the life remembers `gn-age:aek-athens-t-dh-91bf2670802b` = 47 · the life remembers `gn-with:aek-athens-t-dh-91bf2670802b` = alone · the life remembers `gn-in:aek-athens-t-dh-91bf2670802b` = one-exposure · -3 coins · keeps “Your ticket stub: Rijeka 1-2 AEK Athens” in the Box
+
+- **Run for the last bus** — mini-game: `last-bus` (needs 1 coins)
+  - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
+  - The last bus, standing room only, scarves out of every window.
+  - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
+  - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = aek-athens-t-dh-91bf2670802b · the life remembers `gn-day:aek-athens-t-dh-91bf2670802b` = 1:1 · the life remembers `gn-age:aek-athens-t-dh-91bf2670802b` = 47 · the life remembers `gn-with:aek-athens-t-dh-91bf2670802b` = alone · -1 coins
+
+- **Stay in with the radio** — mini-game: `radio-dial`
+  - Your kitchen. The radio, the dial, the door left open to the street.
+  - The dial between two stations until the voice comes clear.
+  - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
+  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = aek-athens-t-dh-91bf2670802b · the life remembers `gn-day:aek-athens-t-dh-91bf2670802b` = 1:1 · the life remembers `gn-age:aek-athens-t-dh-91bf2670802b` = 47 · the life remembers `gn-with:aek-athens-t-dh-91bf2670802b` = alone
+
+- **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
+  - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
+  - A hundred others without tickets, reading the game off the roar.
+  - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
+  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = aek-athens-t-dh-91bf2670802b · the life remembers `gn-day:aek-athens-t-dh-91bf2670802b` = 1:1 · the life remembers `gn-age:aek-athens-t-dh-91bf2670802b` = 47 · the life remembers `gn-with:aek-athens-t-dh-91bf2670802b` = alone
+
+#### The morning after · a European night · age 47 · morning
+
+> **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
+> *The morning after. The back page is pegged up on the kiosk: “Rijeka 1-2 AEK Athens”.*
+> **Pantelis:** What a night. Nobody on this street slept.
+
+- **Buy the paper and keep the back page** (needs 1 coins)
+  - You fold it so the score is on the outside.
+  - if he cannot: **Read it over somebody’s shoulder** — You read it twice over a stranger’s shoulder. He lets you. (You read the paper over a stranger’s shoulder.)
+  - what stays: “The back page is yours: “Rijeka 1-2 AEK Athens”.” · -1 coins · keeps “The back page: “Rijeka 1-2 AEK Athens”” in the Box
+
+- **Sing last night’s song down the street**
+  - The street joins in by the second line.
+  - what stays: “You sang it down the street. The street sang back.” · reputation +1
+
+- **Tell them where you were**
+  - You tell it from home: the street knew before you did.
+  - what stays: “You told it as it was.” · Pantelis +1 (bond)
+
+#### Where were you that night? · age 57 · memory
+
+> **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
+> *Years later, somebody brings it up, the way people do: 14 September 2017, “Rijeka 1-2 AEK Athens”.*
+> **Manolis:** Where were you that night?
+
+- **Tell it as it was**
+  - **Ilias:** Inside. I was inside. I can still tell you where I stood.
+  - what stays: “You told it as it was.” · reputation +1
+
+- **Name everyone who was with you** — mini-game: `who-was-there`
+  - Nobody, you came alone. Then everybody around you.
+  - after the game: clean “Every name, in order. Nobody left out.” · scrappy “You missed one. You remember him on the way home.” · missed “The names blur. The night doesn’t.”
+  - what stays: “You named everybody who was with you that night.” · nothing material
+
+- **“Around.” Leave it at that**
+  - Some nights you keep for yourself.
+  - what stays: “You kept that night to yourself.” · nothing material
+
+### 22 August 2018 · europe · Fehervar 1-2 AEK Athens
+
+- **Source:** Fehervar 1-2 AEK Athens — AEKdata (AEKdata, https://aekdata.gr/agonas/2786-vidi-aek-1-2)
+- **YouTube (the match):** no recorded link of this match.
+- **Our film about the club (not about this night):** https://www.youtube.com/watch?v=AWzmhu7R3hE — “54 Years Without a Win: Real Madrid in Athens | Before AEK v Real Madrid” (recorded in `scripts/football-stories/channel/real-madrid-athens/upload-meta.json`)
+
+#### The build-up · a European night · age 48 · night
+
+> **HOOK (countdown):** *Seven days to go. Six. Five. Four. Three…*
+> *All week the street talks about one thing: a European night against Fehervar.*
+> *Nobody to ring. It doesn’t matter. A night like this, you go anyway.*
+> *22 August 2018. The kind of night people talk about for years.*
+
+- **Pay in, and take one photo of the night** — mini-game: `one-exposure` (needs 3 coins)
+  - Your door. Then the corner, scarves already out. Then the kiosk, the paper under your arm. Then the gate, the steps, the stand.
+  - One frame left on the roll. You wait for the moment.
+  - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
+  - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
+  - what stays: “In for a European night.” · the life remembers `gn-watch` = aek-athens-t-dh-d9626d26cd13 · the life remembers `gn-day:aek-athens-t-dh-d9626d26cd13` = 1:1 · the life remembers `gn-age:aek-athens-t-dh-d9626d26cd13` = 48 · the life remembers `gn-with:aek-athens-t-dh-d9626d26cd13` = alone · the life remembers `gn-in:aek-athens-t-dh-d9626d26cd13` = one-exposure · -3 coins · keeps “Your ticket stub: Fehervar 1-2 AEK Athens” in the Box
+
+- **Run for the last bus** — mini-game: `last-bus` (needs 1 coins)
+  - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
+  - The last bus, standing room only, scarves out of every window.
+  - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
+  - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = aek-athens-t-dh-d9626d26cd13 · the life remembers `gn-day:aek-athens-t-dh-d9626d26cd13` = 1:1 · the life remembers `gn-age:aek-athens-t-dh-d9626d26cd13` = 48 · the life remembers `gn-with:aek-athens-t-dh-d9626d26cd13` = alone · -1 coins
+
+- **Stay in with the radio** — mini-game: `radio-dial`
+  - Your kitchen. The radio, the dial, the door left open to the street.
+  - The dial between two stations until the voice comes clear.
+  - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
+  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = aek-athens-t-dh-d9626d26cd13 · the life remembers `gn-day:aek-athens-t-dh-d9626d26cd13` = 1:1 · the life remembers `gn-age:aek-athens-t-dh-d9626d26cd13` = 48 · the life remembers `gn-with:aek-athens-t-dh-d9626d26cd13` = alone
+
+- **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
+  - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
+  - A hundred others without tickets, reading the game off the roar.
+  - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
+  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = aek-athens-t-dh-d9626d26cd13 · the life remembers `gn-day:aek-athens-t-dh-d9626d26cd13` = 1:1 · the life remembers `gn-age:aek-athens-t-dh-d9626d26cd13` = 48 · the life remembers `gn-with:aek-athens-t-dh-d9626d26cd13` = alone
+
 #### The morning after · a European night · age 48 · morning
 
 > **HOOK (paper):** *One night, a whole back page. Somewhere in it, a line that is yours.*
@@ -14075,15 +14229,9 @@ Every remaining English line the story prints on this club, by family, with its 
 ### `feel.v`
 
 - `feel.v.clean`: “Done. Proper done.”
-- `feel.v.clean.2`: “That’s how you do it.”
-- `feel.v.clean.3`: “Wait till I tell them.”
-- `feel.v.clean.4`: “That one stays with me.”
 - `feel.v.eve`: “Tomorrow. I won’t sleep. I never sleep.”
 - `feel.v.midweek`: “The middle of the week goes slowly. Then all at once.”
 - `feel.v.slip`: “Didn’t go to plan. The good stories never do.”
-- `feel.v.slip.2`: “I’ll leave that bit out when I tell it.”
-- `feel.v.slip.3`: “Fine. Next time I start earlier.”
-- `feel.v.slip.4`: “Close. Close still counts in this street.”
 - `feel.v.stage.adult.1`: “I sound like Dad now. I don’t mind.”
 - `feel.v.stage.adult.2`: “Somebody calls me by my old nickname and I’m twelve again.”
 - `feel.v.stage.adult.3`: “Same corner. Same song. Older voice.”
@@ -14622,7 +14770,6 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.heist.a.mate`: “Find your mate”
 - `story.heist.a.neighbour`: “Ask next door”
 - `story.heist.a.radio`: “Get the radio working”
-- `story.heist.a.ring`: “Ring your mate”
 - `story.heist.a.shift`: “A shift behind the counter”
 - `story.heist.after.money`: “The money’s on the table.”
 - `story.heist.after.people`: “Nobody goes alone.”
@@ -14941,7 +15088,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.keep.two-scores`: “Two scores on one page”
 - `story.keep.two-sided-postcard`: “A two-sided card”
 - `story.keep.two-slips`: “Two slips, two legs”
-- `story.keep.two-tickets`: “Two tickets kept back for one big night”
+- `story.keep.two-tickets`: “Two tickets from the same night”
 - `story.keep.two-views`: “Two prints of the view”
 - `story.keep.two-zeros-card`: “A card with two zeros”
 - `story.keep.vendors-tray`: “The vendor’s old tray”
@@ -15060,9 +15207,9 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.mem.card.deputy.collapsed`: “The chant fell apart behind you.”
 - `story.mem.card.deputy.held`: “The young one held the beat.”
 - `story.mem.card.fare-back`: “Wallet away. Years I’ve waited.”
-- `story.mem.card.flick.bent`: “A bent corner, against the stone. The whole wall went “ooh”.”
-- `story.mem.card.flick.lost`: “His stopped nearer. He made everyone come and look.”
-- `story.mem.card.flick.won`: “Nearest the wall. He hands it over and says you moved.”
+- `story.mem.card.flick.bent`: “A bent corner, against the stone.”
+- `story.mem.card.flick.lost`: “His stopped nearer.”
+- `story.mem.card.flick.won`: “Nearest the wall.”
 - `story.mem.card.gift.copy`: “Not the real one. They will find out.”
 - `story.mem.card.gift.genuine`: “The real one, into their hands.”
 - `story.mem.card.honest.false`: “One of those was mine. We’ll talk at home.”
@@ -15260,57 +15407,6 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.path.rank.entered`: “Apprentice”
 - `story.path.rank.held`: “Responsible”
 - `story.path.rank.trusted`: “Trusted”
-
-### `story.pay`
-
-- `story.pay.f15.handed`: “You gave it back before anyone waited on you. The flags still came out.”
-- `story.pay.f15.made`: “On Saturday the flags came out dry. The stand doesn’t know who to thank.”
-- `story.pay.f16.aek`: “You showed him the old programme. He asked who else had signed it. You told him.”
-- `story.pay.f16.ask`: “He told you about his own ground: wooden seats, and the sea behind one goal. You still want to go.”
-- `story.pay.f16.ata`: “You showed him two drawings of the same night. He couldn’t tell which one was the child’s.”
-- `story.pay.f16.cel`: “You showed him a list in pencil, two names to a seat. He read every one as if he knew them.”
-- `story.pay.f16.fen`: “You showed him a card with two zeros on it. “Boring?” he asked. You told him how it sounded.”
-- `story.pay.f16.group`: “Your own lot started a song. He clapped along from the bench.”
-- `story.pay.f16.hpt`: “You showed him a thread of a child’s scarf. He wound it round his finger once, and gave it back with care.”
-- `story.pay.f16.hta`: “You showed him a cup ticket gone soft in the wallet. He held it by the edges.”
-- `story.pay.f16.oly`: “You showed him how a ticket folds so it never tears. He folded his bus ticket the same way.”
-- `story.pay.f16.pao`: “You showed him the ticket from the final. He asked who you took with you.”
-- `story.pay.f16.par`: “You showed him a photo of a board in chalk. He drew his own ground on the pavement, and you drew yours beside it.”
-- `story.pay.f16.raj`: “You showed him a postcard written in two hands. He read both of them.”
-- `story.pay.f16.stp`: “You showed him a cardboard letter from your first sign. He held it up, backwards, and grinned.”
-- `story.pay.f16.zri`: “You showed him a map gone soft at the folds. He walked to the ground on it with one finger.”
-- `story.pay.f29.aek`: “At the bottom, the programme with a white side. Still in one piece.”
-- `story.pay.f29.ata`: “At the bottom, the old notebook, and the creased page pasted in it.”
-- `story.pay.f29.cel`: “At the bottom, the page with the name of who took you. There is room under it for who you took.”
-- `story.pay.f29.fen`: “At the bottom, the tape. Next door still had something to play it on.”
-- `story.pay.f29.hpt`: “At the bottom, the ticket from the final you walked into through the tunnel. He read the seat number out loud.”
-- `story.pay.f29.hta`: “At the bottom, the page with the two halves of tickets. You started the names, and he finished them.”
-- `story.pay.f29.oly`: “At the bottom, the first folded ticket. The crease still holds.”
-- `story.pay.f29.pao`: “At the bottom, Dad’s season card. The row and the seat have rubbed away. You know them anyway.”
-- `story.pay.f29.par`: “At the bottom, in the old album, a stub of chalk. It still writes.”
-- `story.pay.f29.raj`: “At the bottom, the card in two hands. He asked for a pen, and now there are three.”
-- `story.pay.f29.stp`: “At the bottom, the smeared poster. The ink ran years ago. He read it out without a mistake.”
-- `story.pay.f29.zri`: “At the bottom, the two-sided card. His side still says he stayed. Yours still says he didn’t.”
-- `story.pay.led`: “The drummer finds you in the row. He remembers who led the end.”
-- `story.pay.led.late`: “He claps on the beat without being told. You taught the whole end that once.”
-- `story.pay.prep.buy`: “The ticket’s in the drawer. You check it twice before bed.”
-- `story.pay.prep.confetti`: “A bag of torn paper by the door. Dad found some in his tea.”
-- `story.pay.prep.coupon`: “The coupon paid. The money’s on the table, and Dad doesn’t ask.”
-- `story.pay.prep.dad`: “Dad’s coming. He pretended to think about it.”
-- `story.pay.prep.flag`: “The flag’s drying over the chairs. Nobody can sit down.”
-- `story.pay.prep.loan`: “The money’s on the table, and it isn’t yours. He won’t forget.”
-- `story.pay.prep.mate`: “Manolis is coming, and the whole street knows already.”
-- `story.pay.prep.neighbour`: “Next door is coming. The good shoes are out already.”
-- `story.pay.prep.radio`: “The radio talks again. It’s by the door, with your coat.”
-- `story.pay.prep.ring`: “His voice down the line: “You remembered. The next one, together. I’m in.””
-- `story.pay.prep.shift`: “The money’s on the table. The price is the night itself, behind the counter.”
-- `story.pay.square.given`: “Manolis still has your last copy. He brings it out before every away game.”
-- `story.pay.square.kept`: “The page is full. The kid you promised first still brings it up on the way to a match.”
-- `story.pay.square.kid`: “The kid from the kiosk wall comes to away games now. Your sticker is in his wallet.”
-- `story.pay.wall.bare`: “People still touch the corner wall on their way up. Nobody knows it’s yours.”
-- `story.pay.wall.bare.late`: “The corner wall has been painted over since. You still slow down there.”
-- `story.pay.wall.shape`: “Kids still copy your shape from the corner wall.”
-- `story.pay.wall.shape.late`: “The corner wall has been painted over since. After rain, your shape still comes through.”
 
 ### `story.promise`
 

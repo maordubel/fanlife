@@ -40,7 +40,7 @@ try {
     const settle = async () => { for (let k = 0; k < 40; k++) {
       const o = await ev(() => ({sc: window.__hoodShell.screen, talk: !!document.querySelector('[data-life="hood-talk"]'), dlg: !!document.querySelector('[role="dialog"]:not([data-life="report-panel"])')}))
       if (o && o.sc === 'playing' && !o.talk && !o.dlg) return true
-      await ev(() => { const b = [...document.querySelectorAll('button')].filter(b => b.offsetParent).find(b => /not now|continue|got it|skip|carry on|walk on|back to the street|later|close|resume/i.test(b.textContent || '')); b?.click() })
+      await ev(() => { const b = [...document.querySelectorAll('button')].filter(b => b.offsetParent).find(b => /not now|continue|got it|skip|carry on|walk on|back to the street|later|close|resume|leave/i.test(`${b.textContent || ''} ${b.getAttribute('aria-label') || ''}`)); b?.click() })
       if (o && o.sc === 'pause') await ev(() => window.__hoodShell.go({t: 'resume'}))
       await sleep(1200) } return false }
     check(club, 'reaches free play', await settle(), {})

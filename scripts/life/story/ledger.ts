@@ -54,6 +54,7 @@ import {SCENE_ACTS} from '@/lib/life/hood/acts/scenes'
 import {clubScope} from '@/scripts/life/master/render'
 import he from '@/lib/life/hood/i18n/he.json'
 import el from '@/lib/life/hood/i18n/el.json'
+import {isPilot} from '@/lib/life/hood/pilots'
 
 export const OUT_DIR = 'docs/life/ledger'
 export const BASELINE_FILE = path.join(OUT_DIR, 'baseline.json')
@@ -477,7 +478,9 @@ function walk(club: string): Set<string> {
 /* ───────────── render ───────────── */
 const cell = (s: string | null | undefined) => (s ?? '—').replace(/\|/g, '\\|').replace(/\r?\n/g, ' ')
 const clip = (s: string | null, n = 140) => (s === null ? null : s.length > n ? `${s.slice(0, n - 1)}…` : s)
-export function renderLedger(l: Ledger): Record<string, string> {
+/** written for the two pilots only (rule life-two-pilots); the checks still run over every club */
+export function renderLedger(all: Ledger): Record<string, string> {
+  const l: Ledger = {...all, clubs: all.clubs.filter(c => isPilot(c.club))}
   const files: Record<string, string> = {}
   const shared = [
     `- **Dangling reads** (a flag read, set by nothing): ${l.danglingReads.length}`, `- **Dead flags** (set, read by nothing in the data or the code): ${l.deadFlags.length}`,
