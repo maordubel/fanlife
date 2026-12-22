@@ -3,15 +3,15 @@ import bpy, numpy as np
 from common import *
 
 
-def canvas(o, size):
-    """rest position, smooth normal and part number of every covered pixel"""
+def canvas(o, size, name='was'):
+    """rest position (or another vector kept on the points), smooth normal and part number of every covered pixel"""
     m = o.data; m.calc_loop_triangles(); n = len(m.loop_triangles)
     T = np.empty(n * 3, int); m.loop_triangles.foreach_get('vertices', T); T = T.reshape(-1, 3)
     LL = np.empty(n * 3, int); m.loop_triangles.foreach_get('loops', LL); LL = LL.reshape(-1, 3)
     pi = np.empty(n, int); m.loop_triangles.foreach_get('polygon_index', pi)
     tag = np.empty(len(m.polygons), int); m.attributes['part'].data.foreach_get('value', tag); tag = tag[pi]
     uv = np.empty(len(m.loops) * 2); m.uv_layers.active.data.foreach_get('uv', uv); uv = uv.reshape(-1, 2) * size - .5
-    P = coords(o) if 'was' not in m.attributes else was(m); N = np.empty(len(P) * 3); m.vertices.foreach_get('normal', N); N = N.reshape(-1, 3)
+    P = coords(o) if name not in m.attributes else was(m, name); N = np.empty(len(P) * 3); m.vertices.foreach_get('normal', N); N = N.reshape(-1, 3)
     pos = np.zeros((size, size, 3)); nor = np.zeros((size, size, 3)); part = np.full((size, size), -1); hit = np.zeros((size, size))
     for k in range(n):
         a, b, c = uv[LL[k]]; x0, y0 = np.floor(np.minimum(np.minimum(a, b), c)).astype(int) - 1; x1, y1 = np.ceil(np.maximum(np.maximum(a, b), c)).astype(int) + 1
@@ -26,8 +26,8 @@ def canvas(o, size):
     return pos, nor, part
 
 
-def was(m):
-    a = np.empty(len(m.vertices) * 3); m.attributes['was'].data.foreach_get('vector', a); return a.reshape(-1, 3)
+def was(m, name='was'):
+    a = np.empty(len(m.vertices) * 3); m.attributes[name].data.foreach_get('vector', a); return a.reshape(-1, 3)
 
 
 def spread(img, mask, n=8):

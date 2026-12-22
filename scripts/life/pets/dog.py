@@ -244,8 +244,8 @@ def sculpt(P, ear):
     # ── head: a wedge, not a block. Narrower skull, flat cheeks, a long deep muzzle, small eyes, tall upright ears
     hd = smooth(-.03, .05, -(y + .335) + (z - .60) * .45) * smooth(.47, .50, z); mz = smooth(-.405, -.455, y); f = np.interp(z, [.50, .54, .58, .63, .68], [.84, .85, .88, .88, .82]) * (1 - mz) + 1.10 * mz
     P[:, 0] *= 1 + (f - 1) * hd; P[:, 1] += hd * np.minimum(y + .415, 0) * .26; P[:, 2] += hd * mz * (z - .565) * .10
-    P[:, 2] -= hd * np.maximum(z - .635, 0) * .20
-    e = np.clip(ear, 0, 1) * smooth(.635, .67, z); P[:, 2] += e * (z - .645) * .30; P[:, 0] -= e * np.sign(x) * (z - .645) * .22; P[:, 1] += e * (y + .345) * .60
+    P[:, 2] -= hd * (np.maximum(z - .635, 0) * .20 + 3.2 * np.maximum(np.abs(x) - .012, 0) ** 2 * smooth(.60, .64, z) * (1 - np.clip(ear * 2, 0, 1)))
+    e = np.clip(ear, 0, 1) * smooth(.635, .67, z); P[:, 2] += e * (z - .645) * .30; P[:, 0] -= e * np.sign(x) * (z - .645) * .22; P[:, 1] += e * (y + .345) * .50
     # the head set close to the shoulders
     t = (np.c_[x, y, z] - a) @ u / np.linalg.norm(b - a); return P - u * (.036 * smooth(0, 1, t))[:, None]
 

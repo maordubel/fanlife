@@ -14,7 +14,7 @@ SPHINX = both({'hips': (0, 1, -.30), 'spine1': (0, -1, .19), 'spine2': (0, -1, .
               **SPHINX_HIND, scapula=(.12, -.72, -.70), arm=(.05, .52, -.92), fore=(.02, -1, -.02), wrist=(.03, -1, -.10), toes=(.03, -1, -.03))
 
 # on the bench, head turned to the lens
-BENCH = {**SPHINX, 'neck1': (-.05, -.72, .29), 'neck2': (-.20, -.10, .34), 'head': (-1, -.16, -.10, -20), 'ear.L': (.42, .10, 1), 'ear.R': (-.15, .30, 1)}
+BENCH = {**SPHINX, 'neck1': (-.05, -.74, .36), 'neck2': (-.20, -.16, .40), 'head': (-1, -.16, -.10, -20), 'ear.L': (.42, .10, 1), 'ear.R': (-.15, .30, 1)}
 # front paws crossed over the edge, a yawn, eyes shut
 YAWN = {**SPHINX, 'neck1': (-.05, -.60, .80), 'neck2': (-.12, -.42, .90), 'head': (-.50, -.86, .16), '@jaw': (0, -.52, -1),
         'fore.L': (-.72, -.60, -.06), 'wrist.L': (-.50, -.45, -.80), 'toes.L': (-.45, -.55, -.75), 'fore.R': (.10, -1, -.22), 'wrist.R': (.06, -.85, -.55), 'toes.R': (.02, -.80, -.65),

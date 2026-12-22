@@ -13,7 +13,7 @@ FRECK, TICK, BLACK, NOSE = srgb('#b98254'), srgb('#6a625d'), srgb('#1d1a1a'), sr
 
 def main(src, out, size, folder):
     size = int(size); bpy.ops.wm.open_mainfile(filepath=src); o = next(o for o in bpy.data.objects if o.type == 'MESH'); K = np.load(src + '.npz')
-    pos, nor, part = pt.canvas(o, size); M = part >= 0; P, N, T = pos[M], nor[M], part[M]; x, y, z = P.T; nx, ny, nz = N.T; ax = np.abs(x); right = x < 0; med = -np.sign(x) * nx  # med: +1 = the inner side
+    pos, nor, part = pt.canvas(o, size); M = part >= 0; P, N, T = pos[M], nor[M], part[M]; dc = pt.canvas(o, size, 'disc')[0][M]; cap = dc[:, 0] > .5; N = np.where(cap[:, None], pt.canvas(o, size, 'wasn')[0][M], N); N /= np.linalg.norm(N, axis=1, keepdims=True) + 1e-9; x, y, z = P.T; nx, ny, nz = N.T; ax = np.abs(x); right = x < 0; med = -np.sign(x) * nx  # med: +1 = the inner side
     mix = lambda a, b, w: a + (b - a) * np.asarray(w)[:, None]
     # ── the direction of the hair: back along the body, down the legs, up the skull from the nose
     leg = 1 - smooth(.20, .30, z); hd = smooth(.0, .04, -(y + .335) + (z - .57) * .35) * (z > .45)
@@ -46,6 +46,7 @@ def main(src, out, size, folder):
     for i in range(len(TL) - 1): d_, t_, _q = segment(P, TL[i], TL[i + 1]); k = d_ < td; td[k] = d_[k]; ts[k] = i + t_[k]
     tl = ((td < .036) & (ts > .7) & (ax < .034)) * smooth(.7, 1.0, ts); hleg = hleg * (1 - tl); belly = belly * (1 - tl); tail_low = tl * smooth(4.30, 4.55, ts + edge * 12); tstrip = tl * smooth(.45, .9, -ny) * .8
     white = np.maximum.reduce([neck, belly, chestu, fleg, hleg, tail_low, tstrip])
+    dr = np.hypot(dc[:, 1], dc[:, 2]); da = np.arctan2(dc[:, 2], dc[:, 1]); low = smooth(-.0, -.45, dc[:, 2]) * smooth(.5, -.1, dc[:, 1]); white = np.where(cap, np.maximum(white * smooth(.84, .97, dr) * low, smooth(.80, .90, dr + edge * 5) * low), white)  # the thigh he lies on: brown, a thin white line along its lower front
     # ── the head: brown over each eye and cheek, ears brown, a wide white blaze, white muzzle and throat
     head = smooth(-.012, .012, -(y + .322) + (z - .57) * .30) * (z > .47) * (T == 0)
     bw = np.interp(-y, [.33, .35, .375, .395, .41, .43], [.019, .026, .033, .032, .0275, .024]) - np.where(right, 0, .003)
@@ -55,7 +56,8 @@ def main(src, out, size, folder):
     brown = soft(patch, .0045); ear = np.maximum(smooth(.632, .642, z + (ax - .06) * .5) * (ax > .050) * (y > -.40), smooth(.600, .610, z) * smooth(.062, .067, ax + (z - .60) * .2) * (y > -.375)); brown = np.maximum(brown, ear)
     white = np.where(head > .5, 1 - brown, white)
     # ── colour of the brown: deeper on the back, lighter on the flank and behind the thigh
-    up = smooth(.36, .50, z) * (1 - hd); b = mix(np.tile(GINGER, (len(P), 1)), DEEP, .80 * up * smooth(.0, .8, nz) + .25 * (big - .3)); b = mix(b, LIGHT, .45 * smooth(.35, .75, fbm(P, 6, 5)) * (1 - up) + .30 * smooth(.3, .9, ny) * (z > .2)); b = mix(b, srgb('#cda06c'), .66 * smooth(.47, .37, z) * smooth(-.24, -.02, y) * (1 - tl))
+    up = smooth(.36, .50, z) * (1 - hd); b = mix(np.tile(GINGER, (len(P), 1)), DEEP, .62 * up * smooth(.0, .8, nz) + .25 * (big - .3)); b = mix(b, LIGHT, .45 * smooth(.35, .75, fbm(P, 6, 5)) * (1 - up) + .30 * smooth(.3, .9, ny) * (z > .2)); b = mix(b, srgb('#c08a55'), .55 * smooth(.47, .37, z) * smooth(-.24, -.02, y) * (1 - tl))
+    top = cap & (dr > .93) & (da > .7) & (da < 2.6); b = np.where(cap[:, None], mix(b, b[top].mean(0) if top.any() else DEEP, .92 * smooth(.05, .78, dc[:, 2])), b)  # the lying thigh runs into the back without a step
     b = mix(b, DEEP, .45 * bump(-.400, .022, y) * bump(.612, .020, z) * hd); b = b * (1 + (streak - .5) * .11)[:, None]
     w = mix(np.tile(WHITE, (len(P), 1)), CREAM, .55 * smooth(.45, .8, fbm(P, 14, 6)) + .2 * (z < .1)); w = w * (1 + (streak - .5) * .09)[:, None]
     w = mix(w, SKIN, .42 * belly * smooth(.3, .9, -nz) + .30 * hleg * smooth(.4, .9, med) * (z > .18) + .16 * chestu * (z < .33))

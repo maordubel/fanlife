@@ -1,0 +1,107 @@
+{
+ "note": "LIFE: the family’s dog and cat, built by scripts/life/pets",
+ "animals": [
+  {
+   "id": "dubel",
+   "base": {
+    "title": "German Great Dane",
+    "author": "sujirour",
+    "url": "https://sketchfab.com/3d-models/db650c92277e4880ab445c8d25d1fe4b",
+    "licence": "CC-BY-4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "originalSha256": "0e8e185901b4948f29dc4a96e62ddc66687452b515a588741cfa36b0023103da",
+    "changes": "proportions, tail, ears, eyes, teeth, collar, skeleton, shape keys and clips rebuilt; coat painted new by code (scripts/life/pets)"
+   },
+   "files": [
+    {
+     "file": "dubel.glb",
+     "bytes": 571992,
+     "triangles": 20000,
+     "texture": 1024,
+     "clips": [
+      "idle",
+      "look",
+      "walk",
+      "trot",
+      "sit",
+      "lie-down",
+      "lying",
+      "yawn",
+      "wag"
+     ],
+     "shapes": [
+      "folded",
+      "shut",
+      "yawn"
+     ],
+     "sha256": "c72cfffd00ba1d0bb237cb670ef630e9d68cfba668319562d8c99ad3f3663566"
+    },
+    {
+     "file": "dubel-lod1.glb",
+     "bytes": 218776,
+     "triangles": 4000,
+     "texture": 512,
+     "clips": [
+      "idle",
+      "look",
+      "walk",
+      "trot",
+      "sit",
+      "lie-down",
+      "lying",
+      "yawn",
+      "wag"
+     ],
+     "shapes": [
+      "folded",
+      "shut",
+      "yawn"
+     ],
+     "sha256": "5dd014ed05281328f2a17bfc569b873a18e26af97d6669d9d87c3152325f0cd7"
+    }
+   ]
+  },
+  {
+   "id": "tul",
+   "base": {
+    "title": "3d modelling my cat: Fripouille",
+    "author": "guillaume bolis",
+    "url": "https://sketchfab.com/3d-models/0ab14bf98e754f8d90fe1bf1c84ca66c",
+    "licence": "CC-BY-4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "originalSha256": "c2762ca867fbde5319d3856b79595de5975061efb13905ff8124cfdc0923fa3e",
+    "changes": "proportions, tail, ears, eyes, teeth, collar, skeleton, shape keys and clips rebuilt; coat painted new by code (scripts/life/pets)"
+   },
+   "files": [
+    {
+     "file": "tul.glb",
+     "bytes": 485820,
+     "triangles": 13904,
+     "texture": 1024,
+     "clips": [
+      "idle",
+      "walk",
+      "sit",
+      "asleep"
+     ],
+     "shapes": [],
+     "sha256": "a61a82f37e99f302056f26f2e9a4ae44e42e32d21dd8d730c2b277f1d59b9c24"
+    },
+    {
+     "file": "tul-lod1.glb",
+     "bytes": 171312,
+     "triangles": 2779,
+     "texture": 512,
+     "clips": [
+      "idle",
+      "walk",
+      "sit",
+      "asleep"
+     ],
+     "shapes": [],
+     "sha256": "682d923f0adf3b2535afac3cc08c2ade5aee5bb55e998b819d9e77452253be73"
+    }
+   ]
+  }
+ ]
+}

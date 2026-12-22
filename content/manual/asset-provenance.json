@@ -2713,6 +2713,27 @@
       "noteHe": "הכיכר ביפו העתיקה מתוך הסריקה של Scan The City ב־arrival.space. לפי הבעלים, היוצר פרסם שהוא מתיר לקחת אותה; הקישור לפרסום עדיין חסר, ולכן הביטחון 1 עד שיתווסף."
     },
     {
+      "key": "life-family-animals-cc-by",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/pets",
+      "sourceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceTitle": "Sketchfab, CC BY 4.0 • German Great Dane by sujirour (sketchfab.com/3d-models/db650c92277e4880ab445c8d25d1fe4b) • 3d modelling my cat: Fripouille by guillaume bolis (sketchfab.com/3d-models/0ab14bf98e754f8d90fe1bf1c84ca66c); original SHA-256 per base in public/life/pets/manifest.json; reshaped, painted by code and animated by scripts/life/pets, 22.12.2026",
+      "treatment": [
+        "simplify-mesh",
+        "resize",
+        "encode-webp",
+        "meshopt"
+      ],
+      "confidence": 2,
+      "noteHe": "הכלב והחתולה של המשפחה במשחק. נבנו משני מודלים ברישיון CC BY 4.0: הצורה שונתה, הפרווה נצבעה מחדש בקוד והתנועות נוצרו למשחק. שני היוצרים מקבלים קרדיט בעמוד הקרדיטים.",
+      "match": [
+        "manifest.json",
+        "dubel*.glb",
+        "tul*.glb"
+      ]
+    },
+    {
       "key": "life-kiosk-dog",
       "kind": "prop",
       "origin": "free-licence",
