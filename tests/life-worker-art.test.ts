@@ -192,69 +192,10 @@ describe("the imported WORKER art", () => {
   }
 });
 
-describe("THE WORKER's 1989 and 1995 Tel Aviv films in LIFE (cleared for use 24.11.2026)", () => {
-  const filmEntries = catalog.entries.filter(
-    (entry) => entry.provenance === "film-1989" || entry.provenance === "film-1995",
-  );
-
-  it("carries no licence blocker any more, and records the day the films were cleared", () => {
-    expect(filmEntries.length).toBe(36);
-    for (const entry of filmEntries) {
-      expect(entry.cls, entry.path).toBe("tlv");
-      expect(entry.blockers, entry.path).not.toContain("licence-unverified");
-      expect(entry.clearedForUse, entry.path).toBe("2026-11-24");
-    }
-    expect(JSON.stringify(catalog)).not.toMatch(/licence-unverified/);
+describe("LIFE's films come from the live engine (owner, 22.12.2026)", () => {
+  it("no film of THE WORKER's is picked, imported or on disk", () => {
+    expect(films).toEqual([]);
+    expect(catalog.entries.filter((entry) => entry.path.startsWith("public/life/film/") || entry.pick?.out.endsWith(".mp4"))).toEqual([]);
+    expect(existsSync(join(ROOT, "public/life/worker/tlv/film"))).toBe(false);
   });
-
-  it("imports Tel Aviv street, promenade and dusk clips only, under tlv/film, short and small", () => {
-    expect(films.length).toBeGreaterThanOrEqual(8);
-    const picked = catalog.entries.filter((entry) => entry.pick?.out.endsWith(".mp4"));
-    expect(films.length + imported.dropped.length).toBe(picked.length);
-    for (const entry of picked) {
-      expect(entry.kind, entry.path).toBe("video");
-      expect(["promenade", "street", "dusk"], entry.path).toContain(entry.pick!.role);
-      expect(entry.pick!.out.startsWith("public/life/worker/tlv/film/"), entry.path).toBe(true);
-    }
-    for (const role of ["promenade", "street", "dusk"])
-      expect(films.some((file) => (file as Imported & { role?: string }).role === role), role).toBe(true);
-    for (const file of films) {
-      expect(file.seconds!, file.out).toBeLessThanOrEqual(8);
-      expect(file.width, file.out).toBeLessThanOrEqual(1280);
-      expect(file.height, file.out).toBeLessThanOrEqual(720);
-      expect(file.yellowMaxFrame!, file.out).toBeLessThanOrEqual(FRAME_YELLOW_CEILING);
-    }
-    const filmBytes = films.reduce((sum, file) => sum + file.bytes, 0);
-    expect(filmBytes).toBeLessThan(25 * 1024 * 1024);
-  });
-
-  for (const file of films) {
-    it(`${file.out} is H.264 MP4 on disk and its sampled frames carry no yellow`, () => {
-      const path = join(ROOT, file.out);
-      const bytes = readFileSync(path);
-      expect(bytes.length).toBe(file.bytes);
-      expect(bytes.subarray(4, 8).toString("ascii")).toBe("ftyp");
-      if (!hasFfmpeg) return; // the import measured every frame; the sample needs ffmpeg
-      const codec = execFileSync(
-        "ffprobe",
-        ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=codec_name", "-of", "csv=p=0", path],
-        { encoding: "utf8" },
-      ).trim();
-      expect(codec).toBe("h264");
-      // five frames across the clip, decoded and scanned with the same isYellow
-      const raw = execFileSync(
-        "ffmpeg",
-        ["-v", "error", "-i", path, "-vf", `fps=${(5 / (file.seconds ?? 5)).toFixed(4)}`, "-frames:v", "5", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
-        { maxBuffer: 256 * 1024 * 1024 },
-      );
-      const size = file.width * file.height * 3;
-      expect(raw.length).toBeGreaterThanOrEqual(size);
-      for (let at = 0; at + size <= raw.length; at += size) {
-        let hits = 0;
-        for (let i = at; i < at + size; i += 3)
-          if (isYellow(raw[i] as number, raw[i + 1] as number, raw[i + 2] as number)) hits += 1;
-        expect(hits / (file.width * file.height), `${file.out} frame ${at / size}`).toBeLessThanOrEqual(FRAME_YELLOW_CEILING);
-      }
-    });
-  }
 });

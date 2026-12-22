@@ -75,8 +75,6 @@ const SHIPPED = [
   // שתישאר מחוץ לביקורת הזאת: נכס תיעודי בלי שורת מקור הוא מה שהמניפסט קיים בשבילו.
   'public/life/artefacts',
   'public/life/docs',
-  'public/life/film',
-  'public/life/transitions',
   'public/life/opening',
   'public/life/sfx',
   // 6.12.2026 — the owner's own score (life-music.yml)
