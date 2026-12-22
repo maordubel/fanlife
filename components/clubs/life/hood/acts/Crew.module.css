@@ -10,10 +10,10 @@
 .grid,.lanes{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
 .lanes{grid-template-columns:repeat(auto-fit,minmax(70px,1fr))}
 .lanes button{min-height:76px;font-size:23px}
-.round button[aria-pressed=true]{outline:2px solid white;outline-offset:-4px;text-shadow:0 1px 3px black}
+.round button[aria-pressed=true]{outline:2px solid var(--lg-cream);outline-offset:-4px;text-shadow:0 1px 3px black}
 .round button:disabled{opacity:.45}
 .round button:active{filter:brightness(1.45)}
-.round button:focus-visible,.tag:focus-visible{outline:3px solid white}
+.round button:focus-visible,.tag:focus-visible{outline:3px solid var(--lg-cream)}
 
 .tag,.by{grid-column:1/-1;border-inline-start:5px solid var(--livery,currentColor);text-align:start;letter-spacing:.025em;padding-inline:12px}
 .by{font-size:.875rem;text-transform:uppercase}
@@ -54,3 +54,6 @@
 .foot button{border:1px solid currentColor;min-height:48px;color:inherit;background:transparent;font:inherit;border-radius:8px;padding:4px 14px;cursor:pointer}
 @media (orientation:portrait){.cinema{width:100vw}.night p{padding:18px}.foot{flex-wrap:wrap}.foot span{min-width:58%}}
 @media(max-height:520px) and (orientation:landscape){.modal{width:min(97vw,900px)}.round:has(.action){grid-template-columns:52% 1fr}.round .action{grid-column:1;grid-row:1/7;align-self:center}.round .mast,.round h2,.round p,.round .tools,.round .back{grid-column:2}}
+
+.reels{margin:auto;padding:0;width:min(100vw,1440px);max-width:100vw;max-height:100dvh;border:0;background:var(--lg-navy);color:var(--lg-cream);overscroll-behavior:contain}
+.reels::backdrop{background:var(--lg-navy)}
