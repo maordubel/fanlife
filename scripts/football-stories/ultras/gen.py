@@ -6,7 +6,24 @@ from devices2 import DEVICES
 from transitions import TRANS, pick_trans, CHAPTERS
 sys.path.insert(0, __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.realpath(__file__)), '..', 'directors_room'))
 import looks as LOOKS
+import os
 from pathlib import Path
+
+# Paths: the repository's own fonts; a cache for generated textures. Locally /home/claude/bi, in a runner the temp dir.
+_HERE = Path(os.path.dirname(os.path.realpath(__file__)))
+FONTS = Path(os.environ.get('FL_FONTS') or (_HERE.parents[2] / 'public' / 'fonts'))
+if not FONTS.exists():
+    FONTS = Path('/home/claude/fanlife/public/fonts')
+CACHE = Path(os.environ.get('FL_CACHE') or ('/home/claude/bi' if Path('/home/claude/bi').exists() else os.environ.get('RUNNER_TEMP', '/tmp')))
+
+
+def _grain_png():
+    p = CACHE / 'grain.png'
+    if not p.exists():
+        import numpy as np, cv2
+        g = np.random.default_rng(5).normal(128, 50, (1080, 1920)).clip(0, 255).astype(np.uint8)
+        cv2.imwrite(str(p), g)
+    return p
 
 E = html.escape
 XF = 0.8  # soft crossfade
@@ -20,7 +37,7 @@ def build(cues_path, specs, out_dir, vo_wav, music_mp3, meta):
     clips, tl, caps = [], [], []
     look = meta.get('look', 'gazette'); lk = LOOKS.L[look]; hist = []
     for f in LOOKS.fonts(look):
-        shutil.copy(f'/home/claude/fanlife/public/fonts/{f}', out / 'assets/fonts' / f)
+        (out / 'assets/fonts').mkdir(parents=True, exist_ok=True); shutil.copy(FONTS / f, out / 'assets/fonts' / f)
     starts = {c['id']: c['t'] for c in cues}
     order = [c['id'] for c in cues]
     for i, c in enumerate(cues):
@@ -67,11 +84,11 @@ def build(cues_path, specs, out_dir, vo_wav, music_mp3, meta):
             cc = next(x for x in cues if x['id'] == sc_id); at = (cc['lines'][li]['t'] if li is not None else cc['t']) + (ev[4] if len(ev) > 4 else 0)
             tl.append(f"tl.set('#bugsc',{{textContent:{json.dumps(score)}}},{at:.2f});tl.fromTo('#bugsc',{{scale:1.35}},{{scale:1,duration:0.5,ease:S}},{at:.2f});tl.set('#bugmin',{{textContent:{json.dumps(mn)}}},{at:.2f});")
     if lk['overlay'] != 'grain' and meta.get('grain', True):
-        LOOKS.overlay(lk['overlay'], f"/home/claude/bi/ov_{lk['overlay']}.png")
-        shutil.copy(f"/home/claude/bi/ov_{lk['overlay']}.png", out / 'assets/ov.png')
+        LOOKS.overlay(lk['overlay'], CACHE / f"ov_{lk['overlay']}.png")
+        shutil.copy(CACHE / f"ov_{lk['overlay']}.png", out / 'assets/ov.png')
         clips.append(f'<div id="ovl" class="clip" data-start="0" data-duration="{total}" data-track-index="7" style="z-index:391"><img src="assets/ov.png" style="position:absolute;left:0;top:0;width:1920px;height:1080px"></div>')
     if meta.get('grain', True):
-        shutil.copy('/home/claude/bi/grain.png', out / 'assets/grain.png')
+        shutil.copy(_grain_png(), out / 'assets/grain.png')
         clips.append(f'<div id="grain" class="clip" data-start="0" data-duration="{total}" data-track-index="7" style="z-index:390"><img src="assets/grain.png" style="position:absolute;left:0;top:0;width:1920px;height:1080px;opacity:.08;mix-blend-mode:overlay"></div>')
     cd = meta.get('countdown')
     if cd:
@@ -188,7 +205,7 @@ def s_chapter(sid, sp, t0, dur, c):
     return h, an
 
 
-MAP = json.load(open('/home/claude/bi/map.json'))
+MAP = json.load(open(CACHE / 'map.json')) if (CACHE / 'map.json').exists() else {'W': 1920, 'H': 1080, 'cities': {}}
 
 
 def s_map(sid, sp, t0, dur, c):
