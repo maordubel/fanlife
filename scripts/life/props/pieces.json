@@ -4,7 +4,8 @@
   "source": "ArmChair_01",
   "tris": 5400,
   "px": 1024,
-  "use": "Dad's chair in the living room, its fabric in the family's cloth"
+  "use": "Dad's chair in the living room, its fabric in the family's cloth",
+  "q": 70
  },
  {
   "id": "sofa",
@@ -37,9 +38,10 @@
  {
   "id": "vitrine",
   "source": "vintage_cabinet_01",
-  "tris": 6000,
+  "tris": 5800,
   "px": 1024,
-  "use": "the glass cabinet of the good plates (grandmother's flat, the family's living room)"
+  "use": "the glass cabinet of the good plates (grandmother's flat, the family's living room)",
+  "q": 70
  },
  {
   "id": "dresser",
@@ -53,7 +55,8 @@
   "source": "wooden_bookshelf_worn",
   "tris": 5400,
   "px": 1024,
-  "use": "stock shelves behind kiosks and in back rooms"
+  "use": "stock shelves behind kiosks and in back rooms",
+  "q": 70
  },
  {
   "id": "tv-wood",
@@ -86,7 +89,7 @@
  {
   "id": "plant",
   "source": "potted_plant_04",
-  "tris": 6000,
+  "tris": 5800,
   "px": 1024,
   "use": "a potted plant on sills and shelves"
  },
@@ -418,7 +421,8 @@
   "source": "potted_plant_02",
   "tris": 4500,
   "px": 1024,
-  "use": "a plant by the window, by the shop counter"
+  "use": "a plant by the window, by the shop counter",
+  "q": 70
  },
  {
   "id": "planter",
