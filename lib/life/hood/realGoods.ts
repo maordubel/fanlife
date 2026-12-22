@@ -70,7 +70,7 @@ export function goodsFor(club: string, open: boolean, rows: readonly ShopRow[], 
   const mine = (r: ShopRow) => r.subject === club || !!r.clubs?.includes(club), house = (r: ShopRow) => r.subject === 'fanlife'
   const ok = (r: ShopRow) => !r.id.startsWith('personal.') && !NEVER.test(r.title) && /^https:\/\//.test(r.image) && Number.isFinite(r.priceFrom) && r.priceFrom > 0 && !!r.currency
   const good = (r: ShopRow, own: boolean): RealGood => { const pic = shelfPicture(r), rest = [pic, r.image, ...(r.images ?? [])].filter((u, i, a) => !!u && a.indexOf(u) === i).slice(0, 5)
-    return {id: r.id, key: `real:${r.id}`, title: clean(r.title, 90), about: clean(r.description, 320), form: formOf(r.kind, r.title), pic: paintable(r, pic), pics: rest.map(u => (PRINTIFY.test(u) ? paintable(r, u, 800) : u)),
+    return {id: r.id, key: `real:${r.id}`, title: clean(r.title.split(' · ').filter((x, i, a) => a.indexOf(x) === i).join(' · '), 90), about: clean(r.description, 320), form: formOf(r.kind, r.title), pic: paintable(r, pic), pics: rest.map(u => (PRINTIFY.test(u) ? paintable(r, u, 800) : u)),
       price: Math.round(r.priceFrom), currency: r.currency, was: typeof r.was === 'number' && r.was > r.priceFrom ? Math.round(r.was) : null, eur: typeof r.eur === 'number' ? Math.round(r.eur) : null,
       sizes: sizesOf(r), madeIn: r.madeIn ?? null, europe: r.europe ?? null, own, href: `/shop/p/${encodeURIComponent(r.id)}`} }
   // one design printed on twenty things is not twenty things on a shelf: a turn each by form, the club's own first

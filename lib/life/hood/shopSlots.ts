@@ -53,7 +53,7 @@ export function slotsFromPlan(p: SlotPlan): ShopSlot[] {
   const rail = thing('scarves')
   if (rail) for (let i = 0; i < 3; i++) { const z = rail.z0 + 0.6 + i * (rail.z1 - rail.z0 - 1.2) / 2; add({id: `scarf-${i + 1}`, kind: 'scarf', x: rail.x0 - 0.02, y: y + 1.82, z, face: -Math.PI / 2, w: 0.2, h: 1.2, lead: i === 0, deep: 2, stand: {x: rail.x0 - 0.55, z}}) }
   const back = p.frontZ + p.dir * (p.lot.z1 - p.lot.z0)
-  for (let i = 0; i < 4; i++) add({id: `nail-${i + 1}`, kind: 'frame', x: p.lot.x0 + 0.22, y: y + 1.75, z: back - p.dir * (3.4 - i * 0.85), face: Math.PI / 2, w: 0.6, h: 0.76, lead: i === 0, stand: {x: p.lot.x0 + 1.1, z: back - p.dir * (3.4 - i * 0.85)}})
+  for (let i = 0; i < 4; i++) add({id: `nail-${i + 1}`, kind: 'frame', x: p.lot.x0 + 0.22, y: y + 1.75, z: back - p.dir * (3.9 - i * 0.72), face: Math.PI / 2, w: 0.6, h: 0.76, lead: i === 0, stand: {x: p.lot.x0 + 1.1, z: back - p.dir * (3.9 - i * 0.72)}})
   return out
 }
 

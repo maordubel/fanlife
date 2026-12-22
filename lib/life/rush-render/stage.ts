@@ -39,6 +39,8 @@ import {placesLook} from '@/lib/life/hood/places/worker'
 import {eraGrade} from '@/lib/life/hood/era'
 import {inShop, type ShopId} from '@/lib/life/hood/places/shop'
 import {dressShop, type ShopDress} from './look/shop'
+import {browser, browseStep, type Browser} from '@/lib/life/hood/browse'
+import {slotsOf} from '@/lib/life/hood/shopSlots'
 import {createShopScene, type ShopScene} from './look/shopScene'
 import {dressPets, type PetsDress} from './look/pets'
 import {dressStreetLife, type StreetLife} from './look/streetLife'
@@ -812,8 +814,10 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   const tParts = (tmpl.userData as FigureData).meshes.filter(m => !['glint', 'blob'].includes(m.userData.role as string) && !(troupe && tooSmall(m.geometry)))
   const nearOnly = tParts.map(m => !!troupe && lite && liteSkip.has(m.userData.role as string))
   const recolour = new Set(['skin', 'hair', 'pants', 'top', 'beard', 'brow'])
-  type Person = {/** seated at a café table or under a beach umbrella (hood/district/streetSeats.ts) */ sit?: boolean; x: number; z: number; face: number; look: Look; mode: 'walk' | 'stand' | 'steward' | 'rival' | 'target'; idx: number; react: number; turn: number; bubbleAt: number; hy?: number; /** what the street's brain had him do (streetBrain.ts), while `react` runs */ body?: StreetBody; /** he is inside the noticing ring: asked once as he comes in */ near?: boolean; /** hands busy at a point (rush/level Stander.work) */ work?: {x: number; z: number; y: number; kind?: string}; /** one of the cast book's people: shown only in his years; `meet` grows while the hero is near (he finishes what his hands are on, then looks up) */ cast?: {id: string; from: number; to: number; /** his age minus the hero's (castBook) */ off?: number}; meet?: number}
+  type Person = {/** a shopper's own pace (browse.ts) */ v?: number; /** seated at a café table or under a beach umbrella (hood/district/streetSeats.ts) */ sit?: boolean; x: number; z: number; face: number; look: Look; mode: 'walk' | 'stand' | 'steward' | 'rival' | 'target'; idx: number; react: number; turn: number; bubbleAt: number; hy?: number; /** what the street's brain had him do (streetBrain.ts), while `react` runs */ body?: StreetBody; /** he is inside the noticing ring: asked once as he comes in */ near?: boolean; /** hands busy at a point (rush/level Stander.work) */ work?: {x: number; z: number; y: number; kind?: string}; /** one of the cast book's people: shown only in his years; `meet` grows while the hero is near (he finishes what his hands are on, then looks up) */ cast?: {id: string; from: number; to: number; /** his age minus the hero's (castBook) */ off?: number}; meet?: number}
   const people: Person[] = []
+  // the two shops' other customers walk about while he is in there (browse.ts); the body they bump with goes with them
+  const shoppers: {id: ShopId; p: Person; b: Browser; solid: {x: number; z: number; face: number} | null}[] = []
   let clerkIs: {p: Person; was: Pick<Person, 'x' | 'z' | 'face' | 'work'>} | null = null
   const foldR = {x: 0, y: 0, z: 0}, foldL = {x: 0, y: 0, z: 0}
   level.walkers.forEach((w, i) => people.push({x: w.x, z: w.z0, face: Math.PI, look: w.look, mode: 'walk', idx: i, react: 0, turn: Math.PI, bubbleAt: -9}))
@@ -1465,7 +1469,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   const eyeH = () => child ? 1.2 : 1.62
 
   // QA stand only: the lens held on one person (`portrait`)
-  let shopLens = false
+  let shopLens = false, shopsIn: true | null = null
   let portraitQA: {who: string; yaw?: number; dist?: number; at?: 'face' | 'body'; fov?: number} | null = null
   const portraitFig = (who: string): THREE.Object3D | null => {
     if (who === 'hero') return hero
@@ -1554,6 +1558,9 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     { const c = shopping?.clerk() ?? null, w = c ? level.hood!.shops![c.shop].clerk : null
       if (clerkIs && !c) { Object.assign(clerkIs.p, clerkIs.was); clerkIs = null }
       if (c && w && !clerkIs) { const p = people.find(q => q.x === w.x && q.z === w.z); if (p) { clerkIs = {p, was: {x: p.x, z: p.z, face: p.face, work: p.work}}; p.x = c.x; p.z = c.z; p.face = p.turn = c.face; p.work = {...c.work, kind: 'fold'} } } }
+    if (level.hood?.shops && shopsIn === null) { shopsIn = true; for (const id of ['club', 'fanlife'] as const) people.forEach((p, i) => { if (p.mode === 'stand' && !p.work && !p.cast && inShop(level.hood!.shops![id], p.x, p.z)) shoppers.push({id, p, b: browser(p.x, p.z, p.face, 7919 * (i + 1)), solid: level.standers.find(s => s.x === p.x && s.z === p.z) ?? null}) }) }
+    for (const c of shoppers) { const pl = level.hood!.shops![c.id]; if (!inShop(pl, sim.x, sim.z)) { c.p.v = 0; continue }
+      browseStep(pl, slotsOf(pl), c.b, sim, shoppers.filter(o => o.id === c.id).map(o => o.b), dt); c.p.x = c.b.x; c.p.z = c.b.z; c.p.face = c.b.face; c.p.v = c.b.v; if (c.solid) { c.solid.x = c.b.x; c.solid.z = c.b.z } }
     for (let i = 0; i < people.length; i++) {
       const p = people[i]!
       if (indoors && hm && !roomAt(hm, p.x, p.z) && (p.x - hm.door.x) ** 2 + (p.z - hm.door.z) ** 2 > 36) { const gone = extras[i]; if (gone) gone.visible = false; continue }
@@ -1578,7 +1585,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       const lookedUp = !!p.cast && (p.meet ?? 0) > (response ?? (p.cast.id === 'keren' ? 2.0 : 0.8)), faceHero = p.sit ? false : response!==null && lookedUp && d2<9 ? true : p.work && !lookedUp ? false : hoodMode ? p.mode === 'rival' || (p.mode === 'stand' && (bd === 'turn' || bd === 'wave' || bd === 'glare')) : p.mode === 'stand' || p.mode === 'rival' || p.react > 0
       const yaw = faceHero && p.mode !== 'target' ? Math.atan2(sim.x - p.x, sim.z - p.z) : p.mode === 'walk' ? Math.PI : p.face
       p.turn += (yaw - p.turn) * Math.min(dt * 4, 1)
-      const standing = p.mode !== 'walk', v = standing ? 0 : level.walkers[p.idx]!.v, psc = p.look.size * kidK
+      const standing = p.mode !== 'walk', v = standing ? p.v ?? 0 : level.walkers[p.idx]!.v, psc = p.look.size * kidK
       // a stride covers the ground he covers: the phase is the distance walked over the stride's length (no sliding feet)
       J.phase = i * 1.7 + (standing ? 0 : (v * sim.t) / (psc * Math.max(0.9, Math.min(3.3, 0.85 + 0.42 * v / psc))) * Math.PI * 2)
       seedFigure(tmpl, i * 2.39)
