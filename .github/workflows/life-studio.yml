@@ -5,7 +5,7 @@ name: LIFE studio
 on:
   workflow_dispatch:
   push:
-    branches-ignore: [main, 'life-studio/**', 'life-frames/**', 'life-playtest/**', 'life-city-bench/**']
+    branches-ignore: [main, 'precheck/**', 'life-studio/**', 'life-frames/**', 'life-playtest/**', 'life-city-bench/**']
     paths: ['scripts/life/studio/jobs.json']
 permissions:
   contents: write

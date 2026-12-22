@@ -5,7 +5,7 @@ name: LIFE frames
 on:
   workflow_dispatch:
   push:
-    branches-ignore: [main, 'life-frames/**', 'life-playtest/**', 'life-city-bench/**']
+    branches-ignore: [main, 'precheck/**', 'life-frames/**', 'life-playtest/**', 'life-city-bench/**']
     paths: ['scripts/qa/life-frames.json', 'scripts/qa/life-frames.mjs']
 permissions:
   contents: write
