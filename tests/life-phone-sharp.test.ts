@@ -126,9 +126,31 @@ describe('smooth edges on a phone', () => {
     for (const [w, h] of [[663, 1435], [390, 844]] as const) pass.render(renderer as never, new WebGLRenderTarget(w, h), new WebGLRenderTarget(w, h), 0, false)
     expect(steps.map(s => s.map(Math.round))).toEqual([[663, 1435], [390, 844]])
   })
-  it('is drawn on every phone, and a phone carries no grain', async () => {
+  it('sees the soft edges of a grey city: the contrast it needs is ours, not three\'s', async () => {
+    const {phoneEdges, EDGE} = await import('@/lib/life/rush-render/look/edges')
+    const {FXAAShader} = await import('three/examples/jsm/shaders/FXAAShader.js')
+    const src = (phoneEdges().material as unknown as {fragmentShader: string}).fragmentShader
+    expect(EDGE).toBeLessThanOrEqual(0.1)
+    expect(src).toContain(`const float edgeDetectionQuality = ${EDGE};`)
+    expect(FXAAShader.fragmentShader).not.toContain(`const float edgeDetectionQuality = ${EDGE};`)
+  })
+  it('is never shed; the light picture goes straight to what it can shed, and comes straight back', async () => {
+    const {shed, restore} = await import('@/lib/life/rush-render/look/edges')
+    expect([0, 1, 2, 3].map(n => shed(n, false))).toEqual([1, 2, 3, 3])
+    expect([shed(0, true), restore(3, true)]).toEqual([3, 0])
+    expect([3, 2, 1, 0].map(n => restore(n, false))).toEqual([2, 1, 0, 0])
+  })
+  it('is drawn last on the light picture, and a phone\'s grain does not move', async () => {
     const {readFileSync} = await import('node:fs'), src = readFileSync('lib/life/rush-render/stage.ts', 'utf8')
+    const at = (s: string) => { const i = src.indexOf(s); expect(i, s).toBeGreaterThan(0); return i }
+    expect(at('if (edges) composer.addPass(edges)')).toBeGreaterThan(at('composer.addPass(new OutputPass())'))
     expect(src).toContain('const edges = lite ? phoneEdges() : null')
-    expect(src).toContain('uGrain: {value: lite ? 0 : 1}')
+    expect(src).not.toMatch(/edges\.enabled/)
+    expect(src).toContain('fract(uTime*7.)*uGrain')
+  })
+  it('a mini-game drawn on paper keeps its grain in place from frame to frame', async () => {
+    const {grain} = await import('@/lib/life/hood/acts/scenes/paint')
+    const dots = () => { const at: number[][] = []; grain({fillRect: (x: number, y: number) => at.push([x, y]), fillStyle: ''} as never, 390, 844); return at }
+    expect(dots()).toEqual(dots()); expect(new Set(dots().map(String)).size).toBeGreaterThan(200)
   })
 })

@@ -19,7 +19,7 @@ import {UnrealBloomPass} from 'three/examples/jsm/postprocessing/UnrealBloomPass
 import {ShaderPass} from 'three/examples/jsm/postprocessing/ShaderPass.js'
 import {OutputPass} from 'three/examples/jsm/postprocessing/OutputPass.js'
 import {SMAAPass} from 'three/examples/jsm/postprocessing/SMAAPass.js'
-import {phoneEdges} from './look/edges'
+import {phoneEdges, restore, shed} from './look/edges'
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
 import {carAt, walkerAt, type Level, type Look, type PickupKind} from '@/lib/life/rush/level'
@@ -1330,8 +1330,11 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   const bloomBase = dusk ? 0.32 : night ? 0.55 : 0.22
   const bloom = lite || pilotCity ? null : new UnrealBloomPass(new THREE.Vector2(256, 256), bloomBase, dusk ? 0.5 : 0.6, dusk ? 1.05 : night ? 0.9 : 1.1)
   if (bloom) composer.addPass(bloom)
+  // a phone's grain stands still and is a tenth as strong: only enough to keep a dusk sky from banding. Drawn anew each
+  // frame at a phone's drawing scale, a grain is a whole pixel and the picture flickers
+  const stillGrain = lite || (typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches)
   const grade = new ShaderPass({
-    uniforms: {uGrain: {value: lite ? 0 : 1}, uHalo: {value: 0}, uCity: {value: realCity ? 1 : 0}, tDiffuse: {value: null}, uTime: {value: 0}, uSpeed: {value: 0}, uHeart: {value: 0}, uFlash: {value: 0}, uTint: {value: C(skin.p)}, uAspect: {value: 1}, uNight: {value: dusk ? 0.55 : night ? 1 : 0}, uClose: {value: 0}, uWarm: {value: 0}, uFocus: {value: 0},
+    uniforms: {uGrain: {value: stillGrain ? 0 : 1}, uHalo: {value: 0}, uCity: {value: realCity ? 1 : 0}, tDiffuse: {value: null}, uTime: {value: 0}, uSpeed: {value: 0}, uHeart: {value: 0}, uFlash: {value: 0}, uTint: {value: C(skin.p)}, uAspect: {value: 1}, uNight: {value: dusk ? 0.55 : night ? 1 : 0}, uClose: {value: 0}, uWarm: {value: 0}, uFocus: {value: 0},
       // the grade of the street's years, measured off THE WORKER's plates of the same places (lib/life/hood/era.ts → eraGrade)
       uEraWarm: {value: level.hood ? eraGrade(level.hood.year).warm : 1}, uEraSat: {value: level.hood ? eraGrade(level.hood.year).sat : 1}, uEraLift: {value: level.hood ? eraGrade(level.hood.year).lift : 0}, uEraCon: {value: level.hood ? eraGrade(level.hood.year).con : 1}},
     vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
@@ -1372,8 +1375,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
         float beat=pow(max(0.,sin(uTime*7.5)),6.)*uHeart;
         // the vignette: a real lens falls off at the corners; a close-up tightens it
         c*=mix(1.,1.-smoothstep(.3-beat*.15,1.12-uClose*.2,r),mix(.7,.29,uCity)+uHeart*.18+uClose*.1); c=mix(c,c*uTint*1.5,beat*.25*smoothstep(.3,.9,r));
-        // grain, finer in the light (none on a phone: at its drawing scale a grain is a whole pixel, and it reads as flicker)
-        c+=uGrain*(h(dot(vUv,vec2(12.9898,78.233))+fract(uTime*7.))-.5)*mix(.035,.012,smoothstep(.0,.6,l))*(1.-.75*uCity);
+        // grain, finer in the light
+        c+=(h(dot(vUv,vec2(12.9898,78.233))+fract(uTime*7.)*uGrain)-.5)*mix(.035,.012,smoothstep(.0,.6,l))*(1.-.75*uCity)*mix(.1,1.,uGrain);
         c+=uFlash*vec3(.85,.9,1.); gl_FragColor=vec4(c,1.); }`,
   })
   composer.addPass(grade)
@@ -1427,11 +1430,11 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     // the second ladder (owner, 19.12.2026: the highest quality the device holds, with smooth motion): at the bottom of the
     // resolution steps a phone still over a 30 fps frame sheds the costliest effects one at a time (edge smoothing, bloom,
     // then the shadow map redrawn every fourth frame), and wins them back, last shed first, when frames are fast again
-    else if (gov === SCALES.length - 1 && govMs > 30 && fxTier < 3) { setFx(fxTier + 1); govHold = 60 }
-    else if (fxTier > 0 && govMs < (pilotCity ? 17.2 : 17)) { setFx(fxTier - 1); govHold = 200 }
+    else if (gov === SCALES.length - 1 && govMs > 30 && fxTier < 3) { setFx(shed(fxTier, lite)); govHold = 60 }
+    else if (fxTier > 0 && govMs < (pilotCity ? 17.2 : 17)) { setFx(restore(fxTier, lite)); govHold = 200 }
   }
   let fxTier = 0, shadowTick = 0
-  const setFx = (n: number) => { fxTier = n; if (smaa) smaa.enabled = n === 0; if (edges) edges.enabled = n < 2; if (bloom) bloom.enabled = n < 2; renderer.shadowMap.autoUpdate = n < 3; if (n < 3) renderer.shadowMap.needsUpdate = true }
+  const setFx = (n: number) => { fxTier = n; if (smaa) smaa.enabled = n === 0; if (bloom) bloom.enabled = n < 2; renderer.shadowMap.autoUpdate = n < 3; if (n < 3) renderer.shadowMap.needsUpdate = true }
 
   /* ───────────── the frame ───────────── */
   let heroWas: {x: number; z: number} | null = null
