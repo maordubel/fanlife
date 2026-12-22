@@ -1,3 +1,5 @@
+import {edition} from '@/components/clubs/life/hood/acts/edition'
+import type {HoodThings} from '@/lib/life/hood/things'
 import {describe, expect, it} from 'vitest'
 import {extraBeat,fitPlan,lane,lit,marks,valid} from '@/components/clubs/life/hood/acts/crewGame'
 import {mosaic} from '@/lib/life/hood/acts/paths'
@@ -39,4 +41,12 @@ describe('the end remembers the hands that made it',()=>{
     const effects=missionActEffects('the-end',{grade:'clean',flags:{'crew:design':345},keep:null})
     expect(effects).toContainEqual(expect.objectContaining({flag:'crew:design',v:345}))
   })
+})
+
+it('does not borrow a shirt from another club or from a season still to come',()=>{
+  const things:HoodThings={crest:null,cards:[],kits:[1991,1992,1993].map(year=>({year,season:String(year),src:String(year)})),shelf:{club:'test',version:'1',men:[],polls:[],clips:[],lineups:[],kits:true,shirts:true,quiz:false,rumble:false,legends:false}}
+  const deal=(club:string,year:number)=>edition(things,club,year,'kit-detective','shirt-swap/swap',16)
+  expect(deal('other',1995).file).toBeUndefined()
+  expect(deal('test',1993).file).toBeUndefined()
+  expect(deal('test',1994).file?.q.options).toEqual(['1993','1992','1991'])
 })

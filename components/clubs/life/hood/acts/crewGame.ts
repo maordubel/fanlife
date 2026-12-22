@@ -11,7 +11,7 @@ export function extraBeat(mission: string, way: string, act: string) {
   if (act === 'keepsake-give' || act === 'drawer-pull') return 'memory'
   return null
 }
-export type Beat = NonNullable<ReturnType<typeof extraBeat>>
+export type Beat = 'archive' | NonNullable<ReturnType<typeof extraBeat>>
 export const motif = 0x6ff6
 export const valid = (mask: unknown): mask is number => typeof mask === 'number' && Number.isInteger(mask) && mask > 0 && mask < 65535
 export const lit = (mask: number, i: number) => Boolean(mask & (1 << i))

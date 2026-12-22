@@ -188,6 +188,7 @@ import {roomDress, stubNights} from '@/lib/life/hood/room'
 import {REVEAL_FRAME_ID, albumHeld, has as hasThing, revealById, revealFlag, revealFrame, revealLength, revealShots, revealsIn, revealStamp, revealStampSub, type RevealId, type RevealShot} from '@/lib/life/hood/reveal'
 import {EntryCard, FirstHint, LifeSoFar, type EntryView} from './EntryCard'
 import {SprayWall} from './SprayWall'
+import {edition} from './acts/edition'
 import {Crew} from './acts/Crew'
 import {byOf as crewBy} from '@/lib/life/hood/story/givers'
 import {ActCard} from './ActCard'
@@ -817,6 +818,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
    *  (playtest 20.12.2026: at the pitch, the place's conversation took the screen from a mini-game half a second after it opened) */
   const actOpen = useRef(false); actOpen.current = !!playAct
   /** the mission an act was opened under: it is written there even when the mission ends in the frame the act does (audit 21.12.2026) */
+  const crewEdition = useMemo(()=>playAct ? edition(club.things ?? undefined,club.id,yearOf(club.born,play.state.age),playAct,play.plan ?? '',play.state.age) : {},[playAct,club.things,club.id,club.born,play.state.age,play.plan])
   const actMission = useRef<string | null>(null)
   useEffect(() => { actMission.current = playAct ? playRef.current.plan?.split('/')[0] ?? null : null }, [playAct])
   /** a place reached while an act was open: what the place has for him (the wall, a conversation, a meeting) waits until the act is over */
@@ -3071,7 +3073,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
       {settings.captions !== false && cap && capShowing(cap, performance.now() / 1000) && <SoundCap key={cap.key + cap.at} text={w(cap.key as HoodKey)} onGone={() => setCap(null)} />}
       {settings.perf && ready && screen !== 'pause' && screen !== 'settings' && screen !== 'help' && <PerfMeter w={w} stats={() => stageRef.current?.stats()} bootMs={warmRep.current?.boot ?? null} />}
       <Indicators w={w} items={inds} stamp={stamp} name={who => namesRef.current[who as PersonId] ?? ((CAST_WHO as readonly string[]).includes(who) ? castName(club.id, who as CastWho, packNamesOf(club), hoodWord) : null) ?? hoodWord(`hood.who.${who}`)} />
-      {playAct && screen === 'playing' && <Crew key={playAct} act={playAct} plan={play.plan ?? actMission.current ?? ''} flags={play.state.flags} colour={club.skin.p} club={club.skin.name}
+      {playAct && screen === 'playing' && <Crew archive={crewEdition} key={playAct} act={playAct} plan={play.plan ?? actMission.current ?? ''} flags={play.state.flags} colour={club.skin.p} club={club.skin.name}
         who={id => {
           const m = missionById(id)
           if (!m) return ''
