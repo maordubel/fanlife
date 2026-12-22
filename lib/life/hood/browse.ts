@@ -9,7 +9,7 @@ export type Browser = {x: number; z: number; face: number; /** seconds left befo
 export const BROWSE = {pace: 0.75, body: 0.3, way: 0.85, rest: [9, 20]} as const
 
 const next = (s: number) => { const n = (Math.imul(s ^ (s >>> 15), 0x2c1b3c6d) + 0x6d2b79f5) | 0; return {n, r: ((n ^ (n >>> 13)) >>> 0) / 4294967296} }
-const inFixture = (p: ShopPlan, x: number, z: number, m = BROWSE.body) => p.things.some(t => t.kind !== 'mirror' && x > t.x0 - m && x < t.x1 + m && z > t.z0 - m && z < t.z1 + m)
+const inFixture = (p: ShopPlan, x: number, z: number, m: number = BROWSE.body) => p.things.some(t => t.kind !== 'mirror' && x > t.x0 - m && x < t.x1 + m && z > t.z0 - m && z < t.z1 + m)
 const inRoom = (p: ShopPlan, x: number, z: number) => x > p.lot.x0 + 0.5 && x < p.lot.x1 - 0.5 && z > p.lot.z0 + 0.5 && z < p.lot.z1 - 0.5
 /** a straight way past the fixtures */
 export function clearWay(p: ShopPlan, a: {x: number; z: number}, b: {x: number; z: number}): boolean {
