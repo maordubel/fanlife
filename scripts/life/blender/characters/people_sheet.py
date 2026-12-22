@@ -59,4 +59,28 @@ for i, hp in enumerate(heads):
     at = hp + Vector((0, 0, 0.07)); eye = at + Vector((-0.35, -1.0, 0.03))
     cam.location = eye; cam.rotation_euler = (at - eye).to_track_quat('-Z', 'Y').to_euler()
     sc.render.filepath = f'{OUT}-face{i}.png'; bpy.ops.render.render(write_still=True)
+# a talk: both forearms raised in front of the chest (QA 22.12.2026: an upper arm vanished into the sleeve and the
+# forearm floated free of it in a talk), seen from the front at 3/4
+from mathutils import Matrix
+for rig in [o for o in bpy.data.objects if o.type == 'ARMATURE']:
+    for side, k in (('l', 1), ('r', -1)):
+        ua, la = rig.pose.bones.get('upperarm_' + side), rig.pose.bones.get('lowerarm_' + side)
+        if not ua or not la: continue
+        for b, world_axis, deg in ((ua, Vector((0, 0, 1)), 0), ):
+            pass
+        # in the arm's rest frame: down from the A-pose, then forward; the elbow bent up toward the chest
+        ua.rotation_mode = 'QUATERNION'; la.rotation_mode = 'QUATERNION'
+        def turn(b, axis_world, deg):
+            M = (rig.matrix_world @ b.bone.matrix_local).to_3x3().inverted()
+            b.rotation_quaternion = Quaternion(M @ axis_world, math.radians(deg)) @ b.rotation_quaternion
+        ua.rotation_quaternion = (1, 0, 0, 0); la.rotation_quaternion = (1, 0, 0, 0)
+        turn(ua, Vector((0, 1, 0)), 40 * k)       # down toward the side
+        turn(ua, Vector((1, 0, 0)), -35)          # forward
+        bpy.context.view_layer.update()
+        turn(la, Vector((1, 0, 0)), -85)          # the forearm up in front
+bpy.context.view_layer.update()
+cam.data.type = 'ORTHO'; cam.data.ortho_scale = max(n * GAP + 0.4, 2.2)
+sc.render.resolution_x = int(260 * n * GAP / 0.85 + 120); sc.render.resolution_y = int(sc.render.resolution_x * 2.3 / cam.data.ortho_scale)
+cam.location = (mid - 2.0, -7.5, 1.1); cam.rotation_euler = (math.radians(90), 0, math.radians(-15))
+sc.render.filepath = OUT + '-talk.png'; bpy.ops.render.render(write_still=True)
 print('[sheet] done', len(files))

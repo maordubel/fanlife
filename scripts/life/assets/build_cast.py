@@ -147,6 +147,49 @@ def tint_top(ob, rig, colour, sources):
     return True
 
 
+def hair_cap(hair, head):
+    """a cap under a modelled haircut, in the haircut's own colour (QA 22.12.2026: the scalp showed through the crown in
+    ragged holes, and the edge read ragged): the head's faces that the haircut covers (its surface within 2.5 cm outside
+    them), lifted 1.5 mm, joined into Hair as a second, opaque material, weighted to `head`, so the phone body has it too"""
+    from mathutils.bvhtree import BVHTree
+    dg = bpy.context.evaluated_depsgraph_get()
+    hm = hair.evaluated_get(dg).to_mesh(); hw = hair.matrix_world
+    tree = BVHTree.FromPolygons([hw @ v.co for v in hm.vertices], [p.vertices[:] for p in hm.polygons])
+    node = base_image(hair.material_slots[0].material); colour = (0.06, 0.04, 0.03)
+    if node:
+        px = np.empty(node.image.size[0] * node.image.size[1] * 4, np.float32); node.image.pixels.foreach_get(px); px = px.reshape(-1, 4)
+        sel = px[:, 3] > 0.5; colour = tuple(float(x) for x in (px[sel, :3].mean(0) if sel.any() else px[:, :3].mean(0)) * 0.8)
+    hair.evaluated_get(dg).to_mesh_clear()
+    me = head.data; mw = head.matrix_world; n3 = mw.to_3x3()
+    covered = set()
+    for v in me.vertices:
+        p = mw @ v.co; nrm = (n3 @ v.normal).normalized()
+        hit = tree.ray_cast(p + nrm * 0.001, nrm, 0.025)
+        if hit[0] is not None: covered.add(v.index)
+    import bmesh
+    bm = bmesh.new(); vmap = {}
+    for f in me.polygons:
+        if not all(i in covered for i in f.vertices): continue
+        vs = []
+        for i in f.vertices:
+            if i not in vmap:
+                v = me.vertices[i]; vmap[i] = bm.verts.new(mw @ v.co + (n3 @ v.normal).normalized() * 0.0015)
+            vs.append(vmap[i])
+        try: bm.faces.new(vs)
+        except ValueError: pass
+    if not bm.faces: bm.free(); return
+    cap_me = bpy.data.meshes.new('hair_cap'); bm.to_mesh(cap_me); bm.free()
+    for p in cap_me.polygons: p.use_smooth = True
+    m = bpy.data.materials.new('hair_cap'); m.use_nodes = True; b = m.node_tree.nodes['Principled BSDF']
+    b.inputs['Base Color'].default_value = (*colour, 1); b.inputs['Roughness'].default_value = 0.7
+    cap_me.materials.append(m)
+    cap = bpy.data.objects.new('hair_cap', cap_me); bpy.context.scene.collection.objects.link(cap)
+    g = cap.vertex_groups.new(name='head'); g.add(list(range(len(cap_me.vertices))), 1.0, 'REPLACE')
+    cap.matrix_world = hair.matrix_world.copy(); cap_me.transform(hair.matrix_world.inverted())
+    bpy.ops.object.select_all(action='DESELECT'); cap.select_set(True); hair.select_set(True); bpy.context.view_layer.objects.active = hair
+    bpy.ops.object.join()
+
+
 def grey_hair(ob, amount):
     node = base_image(ob.material_slots[0].material) if ob.material_slots else None
     if not node: return
@@ -300,6 +343,11 @@ def build(c, keep=False):
 
     root = S.ExportService.create_character_copy(bm, name_suffix='_x')
     xbm = S.ObjectService.find_object_of_type_amongst_nearest_relatives(root, 'Basemesh')
+    # a garment the look cuts (a skirt hemmed below the knee) must not take the skin its full length would hide: its mask
+    # goes, and drop_covered() later removes only what the cut garment really covers (QA 22.12.2026: Mum's shins were gone)
+    for asset in c.get('keep_skin', []):
+        for md in [m for m in xbm.modifiers if m.type == 'MASK' and asset in (m.vertex_group or '') + m.name]:
+            xbm.modifiers.remove(md); meta['notes'].append(f'mask kept off: {asset}')
     S.ExportService.bake_modifiers_remove_helpers(xbm, bake_masks=True, bake_subdiv=False, remove_helpers=True, also_proxy=True)
     for o in [rig] + meshes_of(rig): bpy.data.objects.remove(o, do_unlink=True)
     rig = root if root.type == 'ARMATURE' else xbm.parent
@@ -369,6 +417,9 @@ def build(c, keep=False):
                 sel = px[:, 3] > 0.5; mean = px[sel, :3].mean(0) if sel.any() else px[:, :3].mean(0)
                 px[:, :3] *= np.clip(np.array(c['hair_target_lin'], dtype=np.float32) / np.maximum(mean, 0.02), 0, 4)
                 im.pixels.foreach_set(px.ravel()); im.update(); im.pack(); im['life_tinted'] = 1
+    if c.get('hair_target_lin') and 'Hair' in parts and 'Head' in parts:
+        try: hair_cap(parts['Hair'], parts['Head'])
+        except Exception as e: traceback.print_exc(); meta['notes'].append(f'hair cap: {e}')
     if 'Brows' in parts:
         try: R.thicker_brows(parts['Brows'])
         except Exception as e: traceback.print_exc(); meta['notes'].append(f'brows: {e}')

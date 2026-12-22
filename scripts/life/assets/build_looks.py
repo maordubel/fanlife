@@ -100,6 +100,7 @@ def recipe(lk):
          'hairgen': lk['hair'], 'hair_colour_lin': lin3(fac['hair']), 'seed': lk.get('seed', 1), 'wear': wear, 'acc_want': tuple(want),
          'facial': {'moustache': lk.get('facial') or 'plain', 'factor': fac['facial']}}
     if lk.get('resting'): c['resting'] = lk['resting']
+    c['keep_skin'] = [g['asset'] for g in out['garments'] if g.get('hem')]
     if lk['hair'].get('asset'):   # a modelled MakeHuman haircut (CC0, fitted by MPFB like the cast's): clean, natural shapes
         c['hair'] = lk['hair']['asset']; c['hairgen'] = None; c['hair_target_lin'] = list(lin3(t['hair']))
         if lk['hair'].get('grey'): c['hair_grey'] = lk['hair']['grey']
