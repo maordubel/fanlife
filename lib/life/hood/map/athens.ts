@@ -28,17 +28,25 @@ export function unframe(d: Pick<District, 'turn' | 'origin'>, at: V = {x: 0, z: 
   return q => ({x: q.x * c - q.z * s + o.x + at.x, z: q.x * s + q.z * c + o.z + at.z})
 }
 
-export type PlanQuarter = {id: AthensId; station: {id: string; line: 1 | 2 | 3; at: V}; /** the file it is drawn from, and where that file's own origin lies on the plan */ file: string; shift: V}
+export type PlanQuarter = {id: AthensId; station: {id: string; line: 1 | 2 | 3; at: V}; /** the file it is drawn from, and where that file's own origin lies on the plan */ file: string; shift: V; /** the years its ground was not there */ gone?: readonly [number, number]}
 /** Panathinaikos' district was measured from its own middle (content/life/city/panathinaikos.osm.json) */
 const PAO_ORIGIN: LatLon = [37.9875, 23.758]
 export const PLAN: readonly PlanQuarter[] = [
   {id: AMPELOKIPOI.id, station: {...AMPELOKIPOI.station, at: onPlan(AMPELOKIPOI.station.at)}, file: '/life/city/panathinaikos.json', shift: onPlan(PAO_ORIGIN)},
-  ...QUARTERS.map(q => ({id: q.id, station: {...q.station, at: onPlan(q.station.at)}, file: quarterFile(q.id), shift: {x: 0, z: 0}})),
+  ...QUARTERS.map(q => ({id: q.id, station: {...q.station, at: onPlan(q.station.at)}, file: quarterFile(q.id), shift: {x: 0, z: 0}, ...(q.ground?.gone ? {gone: q.ground.gone} : {})})),
 ]
 /** the railway as it ran in that year */
 export const metroIn = (m: AthensRaw, year: number) => m.metro.map(l => ({line: l.line, track: l.track.filter(t => t[0] <= year).flatMap(t => t[1]), stops: l.stops.filter(s => s[2] <= year)})).filter(l => l.track.length)
 
-export type QuarterArt = {box: Box; roads: [number, string][]; walks: string; houses: string; green: string; coast: string; ground: string; route: string}
+export type QuarterArt = {box: Box; roads: [number, string][]; walks: string; houses: string; green: string; coast: string; ground: string; /** points along its walk, for the button that goes on from one to the next */ along: V[]}
+/** a line's points about every 350 metres, its two ends among them */
+function steps(p: V[]): V[] {
+  const out: V[] = []; let since = Infinity
+  p.forEach((q, i) => { if (i) since += Math.hypot(q.x - p[i - 1]!.x, q.z - p[i - 1]!.z); if (since >= 350 || i === p.length - 1) { out.push(q); since = 0 } })
+  return out
+}
+/** was the quarter's ground standing that year? */
+export const groundStood = (q: PlanQuarter, year: number): boolean => !q.gone || year < q.gone[0] || year > q.gone[1]
 /** a quarter drawn on the plan: one path per layer */
 export function quarterArt(d: District, shift: V): QuarterArt {
   const U = unframe(d, shift), r = Math.round
@@ -47,7 +55,7 @@ export function quarterArt(d: District, shift: V): QuarterArt {
   for (const s of d.streets) { if (s.road) roads.set(s.road, (roads.get(s.road) ?? '') + path(s.p)); else walks += path(s.p) }
   let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity
   for (const b of d.buildings) for (const q of b.p) { const u = U(q); x0 = Math.min(x0, u.x); x1 = Math.max(x1, u.x); z0 = Math.min(z0, u.z); z1 = Math.max(z1, u.z) }
-  return {box: {x: x0, y: z0, w: x1 - x0, h: z1 - z0}, roads: [...roads], walks, houses: d.buildings.map(b => path(b.p, true)).join(''), green: d.green.map(g => path(g.p, true)).join(''), coast: (d.coast ?? []).map(c => path(c)).join(''), ground: d.groundShape ? path(d.groundShape, true) : '', route: d.route ? path(d.route) : ''}
+  return {box: {x: x0, y: z0, w: x1 - x0, h: z1 - z0}, roads: [...roads], walks, houses: d.buildings.map(b => path(b.p, true)).join(''), green: d.green.map(g => path(g.p, true)).join(''), coast: (d.coast ?? []).map(c => path(c)).join(''), ground: d.groundShape ? path(d.groundShape, true) : '', along: steps((d.route ?? []).map(U))}
 }
 
 const get = async <T,>(url: string): Promise<T | null> => { try { const r = await fetch(url); return r.ok ? await r.json() as T : null } catch { return null } }

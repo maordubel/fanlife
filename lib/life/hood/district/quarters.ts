@@ -15,7 +15,7 @@ export type Quarter = {
   /** the station he comes up from */ station: {id: string; line: 1 | 2 | 3; at: LatLon}
   /** its usual houses, storeys from and to, where the map gives none and no mapped neighbour tells */ storeys: readonly [number, number]
   /** its old town, a ring on the map, with its own lower houses */ old?: {ring: readonly LatLon[]; storeys: readonly [number, number]}
-  /** a club's ground stands here (the real one, by the map) */ ground?: {club: 'aek-athens' | 'olympiacos'; at: LatLon}
+  /** a club's ground stands here (the real one, by the map) */ ground?: {club: 'aek-athens' | 'olympiacos'; at: LatLon; /** the years with no ground there, first and last */ gone?: readonly [number, number]}
 }
 
 export const QUARTERS: readonly Quarter[] = [
@@ -29,7 +29,7 @@ export const QUARTERS: readonly Quarter[] = [
   {id: 'kypseli', storeys: [5, 7], station: {id: 'victoria', line: 1, at: [37.9931, 23.7303]}, walk: [
     {id: 'victoria', at: [37.9931, 23.7303]}, {id: 'agios-georgios', at: [37.9977, 23.7356]}, {id: 'fokionos-negri', at: [38.0006, 23.7348]},
     {id: 'kypseli-market', at: [38.0012, 23.7377]}, {id: 'kypseli-square', at: [38.0027, 23.7415]}]},
-  {id: 'nea-filadelfeia', storeys: [3, 5], station: {id: 'perissos', line: 1, at: [38.0328, 23.7447]}, ground: {club: 'aek-athens', at: [38.0372, 23.7416]}, walk: [
+  {id: 'nea-filadelfeia', storeys: [3, 5], station: {id: 'perissos', line: 1, at: [38.0328, 23.7447]}, ground: {club: 'aek-athens', at: [38.0372, 23.7416], gone: [2004, 2021]}, walk: [
     {id: 'perissos', at: [38.0328, 23.7447]}, {id: 'aek-ground', at: [38.0363, 23.7401]}, {id: 'grove', at: [38.0412, 23.7440]}]},
   {id: 'piraeus', storeys: [4, 7], station: {id: 'piraeus-station', line: 1, at: [37.9481, 23.6432]}, ground: {club: 'olympiacos', at: [37.94611, 23.66444]}, walk: [
     {id: 'piraeus-station', at: [37.9482, 23.6424]}, {id: 'port', at: [37.9443, 23.6446]}, {id: 'municipal-theatre', at: [37.9430, 23.6470]},

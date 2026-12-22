@@ -35,7 +35,7 @@ export function CityMap({w, club, year, canTravel, onDistrict, onTravel, onClose
   const p = cityOf(club)
   const nodes = useMemo(() => (p ? cityNodes(p, year, w) : []), [p, year, w])
   const [sel, setSel] = useState<string>('ground')
-  const [quarter, setQuarter] = useState<AthensId | null>(null)
+  const [quarter, setQuarter] = useState<AthensId | null>(null), [mark, setMark] = useState<string | null>(null)
   if (!p) return null
   // Athens is drawn whole, quarter by quarter (rule life-athens-map); the other clubs of the city join after the pilots
   const athens = p.city === 'athens' && isPilot(club)
@@ -44,12 +44,12 @@ export function CityMap({w, club, year, canTravel, onDistrict, onTravel, onClose
   const g0 = km(o, groundAt(p, year).at), shores = p.water.flatMap(wa => wa.kind === 'sea' ? [{x: g0.x + Math.sin(wa.toward * Math.PI / 180) * (wa.shore + 0.5), y: g0.y + Math.cos(wa.toward * Math.PI / 180) * (wa.shore + 0.5)}] : [])
   const span = Math.max(1.2, ...[...pts, ...shores].map(q => Math.max(Math.abs(q.x), Math.abs(q.y)))) * 1.18
   const V = 100, X = (x: number) => V / 2 + (x / span) * (V / 2), Y = (y: number) => V / 2 - (y / span) * (V / 2)
-  const ring = (0.7 / span) * (V / 2), cur = nodes.find(n => n.id === sel) ?? nodes[0]!
+  const ring = (0.7 / span) * (V / 2), cur = nodes.find(n => n.id === (mark ?? sel)) ?? nodes[0]!
   return (
     <section className={css.city} aria-label={w('hood.city.title')} data-life="hood-city-map">
       <header className={css.head}><h1>{w(`city.town.${p.city}`)}</h1><small>{w('hood.city.kicker', {year: String(year)})}</small></header>
       <div className={css.body}>
-        {athens ? <AthensPlan w={w} year={year} sel={quarter} onSelect={setQuarter} /> : <svg className={css.svg} viewBox={`0 0 ${V} ${V}`} role="group" aria-label={w('hood.city.title')}>
+        {athens ? <AthensPlan w={w} year={year} sel={quarter} onSelect={id => { setQuarter(id); setMark(null) }} marks={nodes} mark={mark} onMark={setMark} /> : <svg className={css.svg} viewBox={`0 0 ${V} ${V}`} role="group" aria-label={w('hood.city.title')}>
             <rect x="0" y="0" width={V} height={V} className={css.ground} />
             {p.water.map(wa => wa.kind === 'sea'
               ? <path key={wa.id} className={css.sea} d={seaPath(wa.toward, km(o, groundAt(p, year).at), wa.shore, X, Y, V)} />
@@ -65,8 +65,8 @@ export function CityMap({w, club, year, canTravel, onDistrict, onTravel, onClose
             ))}
           </svg>}
         <aside className={css.panel}>
-          <div className={css.card} aria-live="polite">{athens ? <><b>{w(quarter ? `city.quarter.${quarter}` : 'city.town.athens')}</b><p>{w(quarter ? `city.quarter.${quarter}.line` : 'city.athens.line')}</p>{quarter && <button type="button" className={css.btn + ' min-h-tap'} onClick={() => setQuarter(null)}>{w('city.athens.whole')}</button>}</> : <><b>{cur.name}</b><p>{cur.line}</p></>}</div>
-          <ul className={css.list}>{athens ? PLAN.map(q => <li key={q.id}><button type="button" className="min-h-tap" aria-pressed={q.id === quarter} onClick={() => setQuarter(q.id)}>{w(`city.quarter.${q.id}`)}</button></li>) : nodes.map(n => <li key={n.id}><button type="button" className="min-h-tap" data-kind={n.kind} aria-pressed={n.id === sel} onClick={() => setSel(n.id)}>{n.name}</button></li>)}</ul>
+          <div className={css.card} aria-live="polite">{athens && !mark ? <><b>{w(quarter ? `city.quarter.${quarter}` : 'city.town.athens')}</b><p>{w(quarter ? `city.quarter.${quarter}.line` : 'city.athens.line')}</p></> : <><b>{cur.name}</b><p>{cur.line}</p></>}</div>
+          <ul className={athens ? css.list + ' ' + css.chips : css.list}>{athens && <li><button type="button" className="min-h-tap" aria-pressed={!mark && !quarter} onClick={() => { setMark(null); setQuarter(null) }}>{w('city.athens.whole')}</button></li>}{athens && PLAN.map(q => <li key={q.id}><button type="button" className="min-h-tap" aria-pressed={!mark && q.id === quarter} onClick={() => { setQuarter(q.id); setMark(null) }}>{w(`city.quarter.${q.id}`)}</button></li>)}{nodes.map(n => <li key={n.id}><button type="button" className="min-h-tap" data-kind={n.kind} aria-pressed={n.id === (athens ? mark : sel)} onClick={() => athens ? setMark(n.id) : setSel(n.id)}>{n.name}</button></li>)}</ul>
           {!canTravel && <p className={css.note}>{w('hood.city.travel.none')}</p>}
           <div className={css.acts}>
             <button type="button" className={css.btn + ' min-h-tap'} data-life="hood-city-district" onClick={onDistrict}>{w('hood.city.btn.district')}</button>

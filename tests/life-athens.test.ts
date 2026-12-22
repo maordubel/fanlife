@@ -2,7 +2,7 @@ import {describe, expect, it} from 'vitest'
 import {readFileSync, statSync} from 'node:fs'
 import {inPoly, nearestOn, type District} from '@/lib/life/hood/district/build'
 import {QUARTERS} from '@/lib/life/hood/district/quarters'
-import {metroIn, onPlan, PLAN, planPath, quarterArt, unframe, type AthensRaw} from '@/lib/life/hood/map/athens'
+import {groundStood, metroIn, onPlan, PLAN, planPath, quarterArt, unframe, type AthensRaw} from '@/lib/life/hood/map/athens'
 import {HOOD_WORDS as WORDS} from '@/lib/life/hood/words'
 import {auditQuarter} from '../scripts/life/city/athens-audit'
 import type {QuarterFile} from '../scripts/life/city/athens'
@@ -46,6 +46,10 @@ describe('Athens, one map (rule life-athens-map)', () => {
     // Line 3 reached the port of Piraeus in 2022, not before
     const port = PLAN.find(q => q.id === 'piraeus')!.station.at, line3 = (y: number) => metroIn(m, y).find(l => l.line === 3)!.stops.some(([x, z]) => far({x, z}, port) < 900)
     expect(line3(2021)).toBe(false); expect(line3(2022)).toBe(true)
+  })
+  it('Nea Filadelfeia has no ground between the old one and the new', () => {
+    const q = PLAN.find(p => p.id === 'nea-filadelfeia')!; expect([1990, 2003, 2004, 2021, 2022].map(y => groundStood(q, y))).toEqual([true, true, false, false, true])
+    expect(PLAN.filter(p => p.id !== 'nea-filadelfeia').every(p => groundStood(p, 2010))).toBe(true)
   })
   it('every quarter is named in the three languages', () => {
     const he = JSON.parse(readFileSync('lib/life/hood/i18n/he.json', 'utf8')) as Record<string, string>, el = JSON.parse(readFileSync('lib/life/hood/i18n/el.json', 'utf8')) as Record<string, string>
