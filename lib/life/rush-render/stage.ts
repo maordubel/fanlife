@@ -186,8 +186,8 @@ export type Stage = {
    *  and compile every material's program for both lamp states (the dusk crossing never compiles mid-walk). */
   warm(onProgress?: (k: number) => void): Promise<WarmReport>
   /** Before warm (owner's report, 21.12.2026: "the entry flickers"): wait for what is still on its way (the ground's
-   *  textures, the facades' pictures, his own look), at most `capMs`; never rejects (arrivals.ts). The full city is not
-   *  waited for: it fades in (look/wideCity.ts) */
+   *  textures, the facades' pictures), at most `capMs`; the player's and Dad's looks up to HERO_CAP_MS (rule
+   *  life-hero-waited-for); never rejects (arrivals.ts). The full city is not waited for: it fades in (look/wideCity.ts) */
   settle(capMs?: number): Promise<SettleReport>
   /** the QA stand only: every shader program built so far, by name and the start of its key */
   programs(): string[]
@@ -228,7 +228,7 @@ let addGen = 0
 { const P = THREE.Object3D.prototype as THREE.Object3D & {__lifeAdd?: boolean}
   if (!P.__lifeAdd) { const orig = P.add; P.add = function (this: THREE.Object3D, ...a: THREE.Object3D[]) { addGen++; return orig.apply(this, a) }; P.__lifeAdd = true } }
 
-export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCalendar?: () => number | null; terraceCue?: () => {time:number;section:number;level:number}; canvas: HTMLCanvasElement; level: Level; spec: MissionSpec; skin: VoxelSkin; quality: Quality; reduced: boolean; gateLabel: string; /** the hood's people: skinned humans when the kit is loaded (the default), or the code-built figures */ people?: 'human' | 'classic'}): Stage {
+export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCalendar?: () => number | null; terraceCue?: () => {time:number;section:number;level:number}; canvas: HTMLCanvasElement; level: Level; spec: MissionSpec; skin: VoxelSkin; quality: Quality; reduced: boolean; gateLabel: string; /** the player's age when the stage is built (the story's, before `setAge`: a new life is 6, a saved one his own) */ heroAge?: number; /** the hood's people: skinned humans when the kit is loaded (the default), or the code-built figures */ people?: 'human' | 'classic'}): Stage {
   const {canvas, level, spec, skin, quality, reduced} = o
   const realCity = level.place === 'street' && !!level.hood?.city?.district
   const cityClub = level.hood?.city?.district.club
@@ -1184,7 +1184,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   const heroOpts = {kit: true, scarf: true, band: !child && level.verb === 'run', pack: level.verb === 'run' || level.verb === 'find', roll: level.verb === 'carry', pants: '#2f3e5e', denim: true, eyes: 1, hair: HAIR[1], skinTone: SKIN_TONES[1], child, scale: child ? 0.78 : 0.94, noBlob: level.place === 'flat'}
   // the stand-in walks his walk too (heroGait.ts standInStrut), with less sway under reduced motion
   const heroStandIn = () => { const f = figOf(heroOpts); Object.assign(f.userData, {hero: true, reduced}); return f }
-  const body0 = level.hood ? heroBody(spec.age) : {cast: child ? 'boy' as const : spec.age < 19 ? 'teen' as const : 'father' as const, height: child ? 1.42 : 1.76, child}
+  const body0 = level.hood ? heroBody(o.heroAge ?? spec.age) : {cast: child ? 'boy' as const : spec.age < 19 ? 'teen' as const : 'father' as const, height: child ? 1.42 : 1.76, child}
   const hero = troupe ? troupe.make(body0.cast, {leadFallback:leadFallback(spec.age), top: skin.p, height: body0.height, child, scarf: scarfOf, pack: 'pack' in body0 ? body0.pack : true, rank: 0, hero: true, reduced}, heroStandIn) : heroStandIn()
   let bicycle: THREE.Group | undefined, scooter: THREE.Group | undefined
   // riding (owner, 19.12.2026): the pedals' turn, the lean into a bend, and the height of his hips when he stands (measured
@@ -2565,10 +2565,11 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     try { renderer.forceContextLoss() } catch { /* a lost context is a closed one */ }
   }
 
-  // The key people in the clothes of their decade (owner, 28.11.2026). The looks are dressed bodies of about 1.4 MB each,
-  // so nobody waits for them: the street opens on the plain bodies and each person changes when his look arrives. A phone
+  // The key people in the clothes of their decade (owner, 28.11.2026). The looks are dressed bodies of about 1.4 MB each:
+  // the boot card waits for the player's and Dad's (rule life-hero-waited-for), asked for first so nobody else competes for
+  // the line; everyone else opens on the plain body and changes when his look arrives, at a moment nobody sees. A phone
   // dresses the two faces the story is about (the boy and his father); a full machine dresses the whole street corner.
-  let lookRows: LookRow[] = [], heroAge = spec.age
+  let lookRows: LookRow[] = [], heroAge = o.heroAge ?? spec.age
   const billYear = (): number | null => (level.hood && typeof level.hood.year === 'number' ? level.hood.year + (heroAge - 11) : null)
   const decadeNow = () => (level.hood && typeof level.hood.year === 'number' ? decadeOfYear(level.hood.year + (heroAge - 11)) : null)
   // a look of a LATER decade than the street's never dresses anybody (owner, 1.12.2026: nothing out of its decade); the plain body stands in
@@ -2582,9 +2583,12 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     const options=lookRows.filter(r=>inDecade(r) && (age<19 || r.age>=18))
     troupe.wear(hero,heroLook(options, age))
   }
+  // Dad first (the first voice), then the others, who wait until the player's and Dad's looks are in or the cap is past
+  let othersDue = false
+  const order = () => [...named].filter(([id]) => id === 'dad' || othersDue).sort((a, b) => Number(b[0] === 'dad') - Number(a[0] === 'dad'))
   const dressPeople = () => {
     if(!troupe || !level.hood || !lookRows.length)return
-    for(const [id,f] of named){
+    for(const [id,f] of order()){
       const role=ROLE_OF[id]
       if(!role)continue
       if(id==='neighbour' && !neighbourBody(streetYear()).female){troupe.wear(f,null);continue}
@@ -2597,9 +2601,10 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   // code-built figure unless the files truly failed (owner, 22.12.2026); the rest come in behind the card's usual cap
   if (troupe && level.hood) {
     const dressed = lookIndex().then(ix => { if (gone) return; lookRows = ix; dressHero(); dressPeople() })
-    arrivals.track('looks', dressed.then(() => troupe.dressing(hero)), HERO_CAP_MS)
-    const dad = named.get('dad')
-    if (dad) arrivals.track('first-voice', dressed.then(() => troupe.dressing(dad)), HERO_CAP_MS)
+    const hero1 = dressed.then(() => troupe.dressing(hero)), dad = named.get('dad'), dad1 = dad ? dressed.then(() => troupe.dressing(dad)) : Promise.resolve()
+    arrivals.track('looks', hero1, HERO_CAP_MS)
+    if (dad) arrivals.track('first-voice', dad1, HERO_CAP_MS)
+    Promise.race([Promise.allSettled([hero1, dad1]), new Promise(r => setTimeout(r, HERO_CAP_MS))]).then(() => { if (gone) return; othersDue = true; dressPeople() })
   }
   function makeHorizon() {
     if (!level.hood || !duskDress) return

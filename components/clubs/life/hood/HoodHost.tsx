@@ -543,6 +543,8 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
   const hallAfter = beats[0]
   hallBeat.current = hallAfter?.k === 'aftermath' ? 'story.m.' + hallAfter.mission + '.aftermath' : null
   const yearRef = useRef(streetYear); yearRef.current = streetYear
+  // the story's age when the stage is built: the body and look the boot card waits for are his own (a new life is 6)
+  const ageNow = useRef(play.state.age); ageNow.current = play.state.age
   // the drama layer's local words (story/drama/local.ts): the club's end, district, walk, money, rival … in his year
   const local = useMemo(() => ({...FARES, ...localVars(club.id, {country: club.country, year: streetYear})}), [club.id, club.country, streetYear])
   const localRef = useRef(local); localRef.current = local
@@ -1800,7 +1802,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
     // a rebuild of a street already drawn (a quality change): the loading card comes back over it until the new one is warm
     if (builtOnce.current) setRebuilding(true)
     builtOnce.current = true
-    const humans = people === 'classic' ? Promise.resolve(false) : import('@/lib/life/rush-render/human/kit').then(k => k.preloadHumans(qualityEff === 'lite')).catch(() => false).then(ok => { if (alive) setBootK(k => Math.max(k, 0.35)); return ok })
+    const humans = people === 'classic' ? Promise.resolve(false) : import('@/lib/life/rush-render/human/kit').then(k => k.preloadHumans(qualityEff === 'lite', heroBody(ageNow.current).cast)).catch(() => false).then(ok => { if (alive) setBootK(k => Math.max(k, 0.35)); return ok })
     Promise.all([import('@/lib/life/rush-render/stage').then(m => { if (alive) setBootK(k => Math.max(k, 0.2)); return m }), humans]).then(async ([{createStage}, ok]) => {
       if (!alive) return
       setBootK(0.4)
@@ -1809,7 +1811,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
         await new Promise<void>(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)))
         if (!alive) return
       }
-      try { const mk = (q: Quality) => createStage({standView:()=>standMode.current, terraceCalendar: () => yearRef.current ?? level.hood?.year ?? 1990, terraceCue: () => terraceCue.current, canvas, level, spec, skin: club.skin, quality: q, reduced: reducedStage, gateLabel: club.skin.strings.gate ?? club.skin.strings.ground ?? '', people: ok ? 'human' : 'classic'}); let st: Stage; try { st = mk(qualityEff) } catch (e) { if (qualityEff === 'lite') throw e; if (probe) console.error('life:stage high', e); try { canvas.getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext() } catch { /* already gone */ } noteGpuHurt(); if (alive) setGpuDown(true); return /* the light street is built on a fresh canvas (the key below), never on this one's spent context */ } stageRef.current = st; st.resize(canvas.clientWidth || window.innerWidth, canvas.clientHeight || window.innerHeight); setBootK(0.55)
+      try { const mk = (q: Quality) => createStage({heroAge: ageNow.current, standView:()=>standMode.current, terraceCalendar: () => yearRef.current ?? level.hood?.year ?? 1990, terraceCue: () => terraceCue.current, canvas, level, spec, skin: club.skin, quality: q, reduced: reducedStage, gateLabel: club.skin.strings.gate ?? club.skin.strings.ground ?? '', people: ok ? 'human' : 'classic'}); let st: Stage; try { st = mk(qualityEff) } catch (e) { if (qualityEff === 'lite') throw e; if (probe) console.error('life:stage high', e); try { canvas.getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext() } catch { /* already gone */ } noteGpuHurt(); if (alive) setGpuDown(true); return /* the light street is built on a fresh canvas (the key below), never on this one's spent context */ } stageRef.current = st; st.resize(canvas.clientWidth || window.innerWidth, canvas.clientHeight || window.innerHeight); setBootK(0.55)
         // every texture uploaded and every program built behind the boot card, so nothing compiles while he walks
         const t0 = performance.now()
         // (the QA stand's `nowarm=1` keeps the old way, to measure against)
@@ -1818,7 +1820,9 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
         // first, so it is warmed with the rest and never arrives in front of him; never forever, never the error card
         setBootK(0.58)
         let settle: SettleReport | null = null
-        const settled = st.settle ? st.settle().then(r => { settle = r }, () => undefined) : Promise.resolve()
+        // the bar keeps moving while the card waits for his look (up to HERO_CAP_MS): never still for seconds
+        const creep = window.setInterval(() => { if (alive) setBootK(k => Math.min(0.618, k + 0.003)) }, 200)
+        const settled = (st.settle ? st.settle().then(r => { settle = r }, () => undefined) : Promise.resolve()).finally(() => window.clearInterval(creep))
         settled.then(() => alive ? st.warm(k => { if (alive) setBootK(0.62 + 0.38 * k) }) : Promise.reject(new Error('gone'))).then(r => { if (!alive) return; warmRep.current = {...r, settle, boot: Math.round(performance.now() - bootT0.current), at: Math.round(performance.now() - t0)}; setBootK(1); setReady(true); setRebuilding(false) }, () => { if (alive) { setReady(true); setRebuilding(false) } }) } catch (e) { /* (said aloud on the QA stand: a street that cannot be drawn is a bug to read, not a card to shrug at) */ if (probe) console.error('life:stage', e); setError(true); setRebuilding(false) }
     }).catch(() => { if (alive) { setError(true); setRebuilding(false) } })
     const onResize = () => stageRef.current?.resize(canvas.clientWidth || window.innerWidth, canvas.clientHeight || window.innerHeight)

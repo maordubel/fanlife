@@ -59,7 +59,8 @@ const CHARS = new Map<string, Promise<CharAsset>>()
 const READY = new Map<string, CharAsset>()
 let FAILED = false
 
-const manifest = () => (MANIFEST ??= fetch(ASSET_BASE + 'manifest.json').then(r => { if (!r.ok) throw new Error('manifest'); return r.json() as Promise<Manifest> }))
+// a failed manifest or clip set is asked for again next time (never a rejection kept for ever)
+const manifest = () => (MANIFEST ??= fetch(ASSET_BASE + 'manifest.json').then(r => { if (!r.ok) throw new Error('manifest'); return r.json() as Promise<Manifest> }).catch(e => { MANIFEST = null; throw e }))
 
 /** how far the body travels in one turn of a stride played in place: the planted foot's speed backwards, times the clip */
 function strideOf(scene: THREE.Object3D, clip: THREE.AnimationClip): number {
@@ -76,7 +77,8 @@ function strideOf(scene: THREE.Object3D, clip: THREE.AnimationClip): number {
 }
 
 function loadClips(): Promise<ClipSet> {
-  return (CLIPS ??= Promise.all([loader().loadAsync(ASSET_BASE + 'clips/clips.glb'), manifest()]).then(([g, m]) => {
+  if (CLIPS) return CLIPS
+  const p: Promise<ClipSet> = Promise.all([loader().loadAsync(ASSET_BASE + 'clips/clips.glb'), manifest()]).then(([g, m]) => {
     const clips = new Map(g.animations.map(a => [a.name, a] as const))
     const hip = m.assets.find(a => a.id === 'clips')?.hipHeight ?? 0.95
     const walk = clips.get('walk'), run = clips.get('run')
@@ -84,7 +86,10 @@ function loadClips(): Promise<ClipSet> {
     if (walk) cs.gaits.set('walk', {len: cs.stride.walk, dur: walk.duration}); if (run) cs.gaits.set('run', {len: cs.stride.run, dur: run.duration})
     void loadUal(cs)
     return cs
-  }))
+  })
+  // a failed clip set is asked for again next time
+  CLIPS = p; p.catch(() => { if (CLIPS === p) CLIPS = null })
+  return p
 }
 
 /** the Universal Animation Library's walks, jog and everyday actions (Quaternius, CC0), retargeted onto LIFE's skeleton
@@ -192,7 +197,7 @@ export function loadLodBody(id: CastId | LookAsset): Promise<CharAsset> { return
 
 /** the looks the pipeline built, as the manifest lists them (empty when it lists none) */
 export const lookIndex = (): Promise<LookRow[]> => manifest().then(m => (m.looks?.index ?? []).filter(r => typeof r.asset === 'string' && r.asset.startsWith('look-')), () => [])
-/** a dressed look, fetched when somebody is to wear it (about 1.4 MB each: never part of what the first frame waits for) */
+/** a dressed look, fetched when somebody is to wear it (about 1.4 MB each; the boot card waits for the player's and Dad's, rule life-hero-waited-for) */
 export function loadLook(row: LookRow): Promise<CharAsset> { return row.rig ? loadChar(row.rig).then(a=>({...a,id:row.asset,look:row})) : loadBody(row.asset, false, row) }
 
 function loadBody(id: CastId | LookAsset, lod: boolean, look?: LookRow): Promise<CharAsset> {
@@ -240,17 +245,24 @@ export const charNow = (id: CastId): CharAsset | null => READY.get(id) ?? null
 export const kitFailed = () => FAILED
 
 /**
- * Before the stage is built: the boy and his father (and the clips) must be there, the others arrive behind them.
- * Resolves false when the kit cannot be had in time (the classic figures play instead) — nothing waits on a file for ever.
+ * Before the stage is built: the player's body and his father (and the clips) must be there, the others arrive behind
+ * them (rule life-hero-waited-for). A window of `first` ms; what has not come is fetched afresh (a stalled download as
+ * well as a failed one) for `second` ms more; only then the code-built figures. Pure apart from the loader it is given.
  */
-export function preloadHumans(lite: boolean, windowMs = 8000): Promise<boolean> {
+export function bootBodies(need: readonly string[], o: {load: (id: string, fresh: boolean) => Promise<unknown>; ready: (id: string) => boolean; wait: (ms: number) => Promise<void>; first?: number; second?: number}): Promise<boolean> {
+  const all = (fresh: boolean) => Promise.all(need.filter(c => !fresh || !o.ready(c)).map(c => o.load(c, fresh))).then(() => true, () => false)
+  const within = (p: Promise<boolean>, ms: number) => Promise.race([p, o.wait(ms).then(() => need.every(o.ready))])
+  return within(all(false), o.first ?? 8000).then(ok => ok || need.every(o.ready) || within(all(true), o.second ?? 4000)).then(ok => ok || need.every(o.ready))
+}
+export function preloadHumans(lite: boolean, hero: CastId = 'boy'): Promise<boolean> {
   if (typeof window === 'undefined') return Promise.resolve(false)
-  const need: CastId[] = ['boy', 'father'], rest = (lite ? CAST_LITE : CAST).filter(c => !need.includes(c))
-  const after = () => { rest.reduce((p, c) => p.then(() => loadChar(c).then(() => undefined, () => undefined)), Promise.resolve()) }
-  const core = () => Promise.all(need.map(c => loadChar(c))).then(() => true, () => false)
-  const within = (p: Promise<boolean>) => Promise.race([p, new Promise<boolean>(res => window.setTimeout(() => res(need.every(c => READY.has(c))), windowMs))])
-  // an honest limit of about 8 s, then one more try (a failed file is fetched again); only then the code-built figures
-  return within(core()).then(ok => ok || within(core())).then(ok => { if (ok) after(); else FAILED = true; return ok })
+  const need: CastId[] = hero === 'father' ? ['father'] : [hero, 'father'], rest = (lite ? CAST_LITE : CAST).filter(c => !need.includes(c))
+  // fresh: drop what is still pending in the cache (a stalled download) and fetch it again
+  const load = (id: string, fresh: boolean) => { if (fresh && !READY.has(id)) CHARS.delete(id); return loadChar(id as CastId) }
+  return bootBodies(need, {load, ready: id => READY.has(id), wait: ms => new Promise(r => window.setTimeout(r, ms))}).then(ok => {
+    if (ok) rest.reduce((p, c) => p.then(() => loadChar(c).then(() => undefined, () => undefined)), Promise.resolve()); else FAILED = true
+    return ok
+  })
 }
 /** the bytes of the people a stage of this quality asks for (for the report and the tests) */
 export async function humanBytes(lite: boolean): Promise<number> {

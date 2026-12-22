@@ -19,7 +19,7 @@ export type Arrivals = {
   track(name: string, what: Promise<unknown> | (() => boolean), capMs?: number): void
   /** what has not arrived yet */
   pending(): string[]
-  /** resolves when everything tracked has arrived or `capMs` has passed; never rejects */
+  /** resolves when everything tracked has arrived, or `capMs` has passed (an item tracked with its own cap, the player's look, may hold it up to that cap); never rejects */
   settle(capMs?: number): Promise<SettleReport>
 }
 
