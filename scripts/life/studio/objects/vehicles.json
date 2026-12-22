@@ -1,0 +1,7 @@
+{
+ "vehicles": [
+  {"id": "lada-07", "src": "objaverse:91270dab9d1a47c7ba7ffaaf8c8b0beb", "length": 4.13, "front": "-y", "tri": 13000, "show": true, "from": 1980, "to": 2002, "paints": ["#8a2f26", "#d8cfb8", "#3f5a72"],
+   "paint": {"key": "#7a2a22", "sat": 0.45},
+   "classes": [["^Windows", "glass"], ["^Interior", "cabin"], ["^Details_Transparent", "lamp"], ["^CarBody", "paint"], ["^Bottom", "tyre"]]}
+ ]
+}
