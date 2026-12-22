@@ -93,7 +93,8 @@ const SKY_STOPS: [number, string][] = [[0, '#f0a878'], [0.045, '#d9929a'], [0.15
 export function skyMaterial() {
   return new THREE.ShaderMaterial({side: THREE.BackSide, depthWrite: false, fog: false,
     uniforms: {uC: {value: SKY_STOPS.map(s => C(s[1]))}, uS: {value: SKY_STOPS.map(s => s[0])}, uBelow: {value: C(DUSK.fog)}, uSun: {value: new THREE.Vector3(0, 0.03, -1).normalize()}, uGlow: {value: 1}, uStars: {value: 0}},
-    vertexShader: 'varying vec3 vD; void main(){ vD = position; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }',
+    // the dome stands round whatever camera draws it: only the turn of the view counts, never where it is, so a jump across the city cannot leave the lens outside it in the black
+    vertexShader: 'varying vec3 vD; void main(){ vD = position; gl_Position = projectionMatrix*vec4(mat3(modelViewMatrix)*position,1.); }',
     fragmentShader: `uniform vec3 uC[6]; uniform float uS[6]; uniform vec3 uBelow,uSun; uniform float uGlow,uStars; varying vec3 vD;
       void main(){ vec3 d=normalize(vD); float e=d.y; vec3 c=uC[0];
         for(int i=0;i<5;i++){ float t=clamp((e-uS[i])/(uS[i+1]-uS[i]),0.,1.); c=mix(c,uC[i+1],t*t*(3.-2.*t)); }

@@ -2439,12 +2439,24 @@
       "noteHe": "ערכת חזיתות העיר של LIFE: הצורות נבנו ונאפו ב־Blender בקוד הפרויקט (scripts/life/blender/city), החומרים מ־Poly Haven ברישיון CC0. השלטים והכרזות הם מילים אמיתיות בעברית וביוונית שצוירו בקוד, בלי שם עסק אמיתי ובלי סמל."
     },
     {
+      "key": "city-texture-park",
+      "kind": "backdrop",
+      "origin": "free-licence",
+      "folder": "public/life/city",
+      "match": ["tex/park.webp"],
+      "sourceUrl": "https://ambientcg.com/view?id=Ground037",
+      "sourceTitle": "ambientCG Ground037 (CC0 1.0)",
+      "treatment": ["resize", "encode-webp"],
+      "confidence": 2,
+      "noteHe": "עשב ואדמה בגינות העיר ומסביב לאצטדיון. CC0 מ־ambientCG, הגוון הוסט לירוק יבש."
+    },
+    {
       "key": "city-textures-polyhaven",
       "kind": "backdrop",
       "origin": "free-licence",
       "folder": "public/life/city",
       "match": [
-        "tex/*.webp"
+        "tex/asphalt.webp", "tex/cobble.webp", "tex/concrete.webp", "tex/mosaic.webp", "tex/plaster-a.webp", "tex/plaster-b.webp", "tex/promenade.webp", "tex/shutter.webp", "tex/sidewalk-ath.webp", "tex/sidewalk-tlv.webp", "tex/terrazzo.webp", "tex/weathered.webp"
       ],
       "sourceUrl": "https://polyhaven.com/license",
       "sourceTitle": "Poly Haven textures (CC0)",
@@ -2595,6 +2607,27 @@
       "noteHe": "היכל אוסישקין כפי שעמד בשנים 2003 עד 2005. נבנה בבלנדר מסקריפטים שבמאגר, עם טקסטורות פרוצדורליות בלבד. האור אפוי במפות הצבע. אין בו לוגו של אף נותן חסות. סרטי הייחוס שימשו רק למדידת צורה ואינם נשלחים.",
       "match": [
         "arena.glb",
+        "*.webp",
+        "manifest.json"
+      ]
+    },
+    {
+      "key": "life-bloomfield-old",
+      "kind": "backdrop",
+      "origin": "procedural",
+      "folder": "public/life/bloomfield",
+      "sourceUrl": "https://ambientcg.com/",
+      "sourceTitle": "FanLife LIFE • Bloomfield before the rebuild of 2016-2019, modelled and baked in Blender by scripts/life/blender/bloomfield/ (own geometry). Surface grain: ambientCG Concrete034, Concrete044B, PaintedPlaster017, Metal049A (CC0 1.0). Photographs measured for place and shape only, never shipped. Hashes in public/life/bloomfield/manifest.json",
+      "treatment": [
+        "bake",
+        "meshopt",
+        "encode-webp",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "אצטדיון בלומפילד לפני השיפוץ, נמדד משני תצלומי אוויר ונבנה בבלנדר מסקריפטים שבמאגר. מרקמי הבטון, הטיח והמתכת מ־ambientCG ברישיון CC0. התצלומים שימשו למדידה בלבד ואינם נשלחים. אין בו שם או סמל של אף חברה.",
+      "match": [
+        "*.glb",
         "*.webp",
         "manifest.json"
       ]

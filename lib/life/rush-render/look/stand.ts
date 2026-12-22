@@ -23,7 +23,7 @@ export type StandCtx = {
   /** registers a material as floor people stand on */ floor: (m: THREE.MeshStandardMaterial) => THREE.MeshStandardMaterial
   banned: (hex: string) => boolean
 }
-export type StandDress = {dispose?: () => void; /** the crowd breathes: called every frame; `roar` 0..1 is a goal going in; `eyeZ` where the lens stands; `hero` where he walks (they make way) */ update(t: number, roar?: number, eyeZ?: number, hero?: {x: number; y: number; z: number}, /** where the ball is on the pitch: the net it is in billows */ ball?: {x: number; z: number} | null): void; people: number}
+export type StandDress = {dispose?: () => void; /** the crowd breathes: called every frame; `roar` 0..1 is a goal going in; `eyeZ` where the lens stands; `hero` where he walks (they make way) */ update(t: number, roar?: number, eyeZ?: number, hero?: {x: number; y: number; z: number}, /** where the ball is on the pitch: the net it is in billows */ ball?: {x: number; z: number} | null, /** where the lens stands across the ground */ eyeX?: number): void; people: number}
 /** how far out in the street the lens may be and still see into the ground (the gate, the tunnel): past it the ground's
  *  own front hides every one of its people, and they were drawn all the same (73k triangles, twice with the mirror) */
 export const STAND_SEEN = 30
@@ -46,7 +46,7 @@ export function dressStand(c: StandCtx): StandDress {
 
   /* the walkway and its barrier */
   const ww = p.walkway.x1 - p.walkway.x0 + 16
-  put(keep(c.floor(std('#807c73', {roughness: 0.9}))), ww, 0.1, p.walkway.z1 - p.walkway.z0 + 0.3, 0, -0.05, (p.walkway.z0 + p.walkway.z1) / 2)
+  put(keep(c.pilotClub === 'hapoel-tel-aviv' ? std('#8b867c', {roughness: 0.95}) : c.floor(std('#807c73', {roughness: 0.9}))), ww, 0.1, p.walkway.z1 - p.walkway.z0 + 0.3, 0, -0.05, (p.walkway.z0 + p.walkway.z1) / 2)
   // the barrier, open at the two gangways (places/stand.ts → GANGWAY): three lengths of rail
   for (const [a, b] of [[-ww / 2, -GANGWAY.x - GANGWAY.half], [-GANGWAY.x + GANGWAY.half, GANGWAY.x - GANGWAY.half], [GANGWAY.x + GANGWAY.half, ww / 2]] as const) { const L = b - a, mx = (a + b) / 2; put(steel, L, 0.08, 0.08, mx, 1.08, p.railZ); put(steel, L, 0.06, 0.06, mx, 0.6, p.railZ) }
   const legs = new THREE.InstancedMesh(box, steel, Math.ceil(ww / 2.4) + 1); let li = 0
@@ -62,7 +62,7 @@ export function dressStand(c: StandCtx): StandDress {
     m4.makeScale(tw, h, t.depth).setPosition(0, y - h / 2, z); treads.setMatrixAt(i, m4)
     m4.makeScale(tw, 0.03, 0.12).setPosition(0, y + 0.015, z - t.depth / 2 + 0.06); nos.setMatrixAt(i, m4)
   }
-  treads.receiveShadow = true; scene.add(treads, nos)
+  treads.receiveShadow = true; treads.name = 'stand-treads'; nos.name = 'stand-nosing'; scene.add(treads, nos)
 
   // Match actors, painted lines, goal frames and nets share one rigid coordinate frame.
   const field = c.field ?? new THREE.Group()
@@ -145,11 +145,13 @@ export function dressStand(c: StandCtx): StandDress {
   if (c.calendar) {
     const season = terraceSeason(c)
     const calendar = c.calendar
-    return {people: 0, dispose: season.dispose, update(t, roar, eyeZ, hero, ball) {
+    return {people: 0, dispose: season.dispose, update(t, roar, eyeZ, hero, ball, eyeX = 0) {
       orient(c.standView?.()==='ultras')
       billow(t, roar ?? 0, ball)
       const yr = calendar()
-      season.update(t, yr ?? 1988, roar ?? 0, eyeZ === undefined || eyeZ < p.wallZ + STAND_SEEN, c.support?.(), eyeZ === undefined || eyeZ < p.wallZ, hero)
+      // the inside and the street share the map: beside the ground, or before its wall away from the gate, there is no inside
+      const inSet = eyeZ === undefined || (eyeZ < p.wallZ ? Math.abs(eyeX) < p.terrace.x1 + 4 : eyeZ < p.wallZ + STAND_SEEN && Math.abs(eyeX) < p.gate.w / 2 + 5)
+      season.update(t, yr ?? 1988, roar ?? 0, inSet, c.support?.(), eyeZ === undefined || eyeZ < p.wallZ, hero)
     }}
   }
   /* the people: three boxes each, instanced by block */
