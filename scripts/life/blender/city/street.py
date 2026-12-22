@@ -69,7 +69,7 @@ def kit_mat():
     iw = s.smooth(.4, .6, kind); c = s.mix(iw, cw, ct); nn = s.N.new('ShaderNodeMix'); nn.data_type = 'VECTOR'; s.L(iw, nn.inputs[0]); s.L(nm.outputs[1], nn.inputs[4]); s.L(nt, nn.inputs[5])
     glass = s.op('MULTIPLY', s.smooth(1.4, 1.6, kind), s.smooth(.45, .25, s.sep(tn)[2]))
     bs = s.N.new('ShaderNodeBsdfPrincipled'); s.L(c, bs.inputs['Base Color']); s.L(nn.outputs[1], bs.inputs['Normal']); s.L(s.mix(iw, rw, s.sep(tn)[2]), bs.inputs['Roughness'])
-    s.L(t, bs.inputs['Emission Color']); s.L(s.op('MULTIPLY', s.smooth(1.4, 1.6, kind), .42), bs.inputs['Emission Strength'])
+    s.L(t, bs.inputs['Emission Color']); s.L(s.op('MULTIPLY', s.smooth(1.4, 1.6, kind), s.op('ADD', .42, s.op('MULTIPLY', s.op('GREATER_THAN', lit, 1.5), 1.1))), bs.inputs['Emission Strength'])
     o = s.N.new('ShaderNodeOutputMaterial'); s.L(bs.outputs[0], o.inputs[0]); return s.m
 
 

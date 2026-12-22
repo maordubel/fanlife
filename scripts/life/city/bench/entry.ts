@@ -100,6 +100,8 @@ window.__bench = {
     const raw = await (await fetch(`/life/city/${o.club}.json`)).json() as District
     const d = centred(raw)
     const lots: Rect[] = d.rooms.map(r => ({x0: r.at.x - 6, x1: r.at.x + 6, z0: r.at.z - 6, z1: r.at.z + 6}))
+    const home = o.club === 'hapoel-tel-aviv' ? {wallX: 27.4, doorZ: 0.7, x0: 17.9, z0: -6.5, z1: 7.9} : o.club === 'panathinaikos' ? {wallX: -6.3, doorZ: -23.8, x0: -15.8, z0: -31, z1: -16.6} : undefined
+    if (home) lots.push({x0: home.x0 - 1, x1: home.wallX + 1, z0: home.z0, z1: home.z1})
     prepareFronts(d, lots)
     renderer = new THREE.WebGLRenderer({antialias: !o.lite, preserveDrawingBuffer: true})
     renderer.setSize(o.w, o.h); renderer.setPixelRatio(1); renderer.toneMapping = THREE.ACESFilmicToneMapping
@@ -111,7 +113,7 @@ window.__bench = {
     camera = new THREE.PerspectiveCamera(55, o.w / o.h, 0.3, 2200)
     const keep = <T extends {dispose(): void}>(x: T) => x
     const t0 = performance.now()
-    const dress = dressDistrict({scene, district: d, lots, night: o.night, lite: o.lite, keep, rnd: seeded(0xc17),
+    const dress = dressDistrict({scene, district: d, lots, night: o.night, lite: o.lite, keep, rnd: seeded(0xc17), home,
       roadMat: new THREE.MeshStandardMaterial({map: noise('#4a4c50'), roughness: 0.4, metalness: 0.2, polygonOffset: true, polygonOffsetFactor: -2}),
       paveMat: new THREE.MeshStandardMaterial({map: noise('#b9b2a5'), roughness: 0.8}), facadeTex: noise('#ffffff'),
       plaster: ['#e8dcc4', '#d9cbb0', '#efe6d4', '#cdbfa6'], banned: h => bannedColour(h, {policy: o.policy, rivals: o.rivals}),

@@ -15,14 +15,16 @@ export type Put = {m: string; x: number; y: number; z: number; ry: number; sx: n
   /** the plaster's colour, the paint of its shutters, doors and frames */ wall: string; paint: string
   /** how much of the plaster has gone, 0–1 */ wear: number
   /** metres along the front and up it, so the plaster runs on from bay to bay */ u: number; v: number
-  /** the evening's window: 0 dark, 1 lit */ lit: number
+  /** the evening's window: 0 dark, 1 lit; 2 is an open shop, its lamps on by day as well */ lit: number
   /** a piece of the wall itself: its bay and its storey (the far picture of the wall is made of these) */ cell?: readonly [bay: number, storey: number]}
 
 /** a wall seen from the street: from a to e, n its outward side */
 export type FrontWall = {id: number; a: {x: number; z: number}; e: {x: number; z: number}; nx: number; nz: number; L: number; h: number
   /** a street with shops */ main: boolean
   /** the side of a house on an alley: windows and pipes, no balcony, no door */ side?: boolean
-  /** a metre or more of clear ground outside it: a balcony may stand out */ open?: boolean}
+  /** a side with a yard outside it: it has its balconies, but no shop and no door */ yard?: boolean
+  /** a metre or more of clear ground outside it: a balcony may stand out */ open?: boolean
+  /** composed by hand: this wall's own columns and ground floor */ own?: Composed}
 export type FrontTown = 'tlv' | 'ath'
 export type Manner = 'round' | 'jaffa' | 'block' | 'rails' | 'quiet' | 'washday' | 'polyk' | 'marble'
 
@@ -66,12 +68,13 @@ export const baysOf = (L: number): number => Math.max(1, Math.round(L / BAY))
 export const storeysOf = (h: number): number => Math.max(1, Math.round(h / STOREY))
 
 /** whether a wall can carry the kit at all */
-export const fitsKit = (w: {L: number; h: number}): boolean => w.L >= 2.3 && w.h >= 3
+export const fitsKit = (w: {L: number; h: number}): boolean => w.L >= 0.3 && w.h >= 3
 
 /** a front composed by hand, for the places the story looks at: its columns, its ground floor, its colours */
 export type Composed = {plan?: string; ground?: readonly string[]; wall?: string; paint?: string; wear?: number}
 
-export function frontPieces(w: FrontWall, o: {town: FrontTown; year: number; manner?: Manner} & Composed): Put[] {
+export function frontPieces(w: FrontWall, given: {town: FrontTown; year: number; manner?: Manner} & Composed): Put[] {
+  const o = w.own ? {...given, ...w.own} : given
   const out: Put[] = []; if (!fitsKit(w)) return out
   const ath = o.town === 'ath', list = MANNERS[o.town], manner = o.manner ?? list[Math.floor(dice(w.id, 1) * list.length)]!, look = LOOK[manner]
   const n = baysOf(w.L), fl = storeysOf(w.h), sx = w.L / (n * BAY), sy = w.h / (fl * STOREY), ry = Math.atan2(w.nx, w.nz), tx = Math.cos(ry), tz = -Math.sin(ry)
@@ -81,11 +84,17 @@ export function frontPieces(w: FrontWall, o: {town: FrontTown; year: number; man
   const lift = Math.floor(dice(w.id, 5) * 40)   // where this house starts in the plaster, so no two show the same patch
   const put = (m: string, bay: number, y: number, k: {out?: number; dx?: number; flip?: boolean; free?: boolean; s?: number; paint?: string} = {}) => {
     const d = (bay * BAY + (k.dx ?? 0)) * sx, q = k.out ?? 0
-    out.push({m, x: from.x + tx * d + w.nx * q, y: y * sy, z: from.z + tz * d + w.nz * q, ry, sx: k.free ? k.s ?? 1 : sx, sy: k.free ? k.s ?? 1 : sy, flip: k.flip, wall, paint: k.paint ?? paint, wear, u: lift + bay * BAY, v: y, lit: dice(w.id, 100 + out.length), ...(BASE.test(m) ? {cell: [Math.floor(bay - (BASE2.has(m) ? 0.5 : 0)), Math.round(y / STOREY)] as const} : {})})
+    out.push({m, x: from.x + tx * d + w.nx * q, y: y * sy, z: from.z + tz * d + w.nz * q, ry, sx: k.free ? k.s ?? 1 : sx, sy: k.free ? k.s ?? 1 : sy, flip: k.flip, wall, paint: k.paint ?? paint, wear, u: lift + bay * BAY, v: y, lit: m[0] === 's' ? 2 : dice(w.id, 100 + out.length), ...(BASE.test(m) ? {cell: [Math.floor(bay - (BASE2.has(m) ? 0.5 : 0)), Math.round(y / STOREY)] as const} : {})})
   }
   const has = (salt: number, rate: number) => dice(w.id, salt) < rate
+  // a sliver of a wall (a cut corner, a step in the plan): the same plaster, a pipe down it where there is room
+  if (w.L < 2.3 && !w.own) {
+    for (let f = 0; f < fl; f++) put(w.L > 1.5 && !w.main ? 't_small' : 't_blank', 0.5, f * STOREY)
+    put(look.roof, 0.5, fl * STOREY); if (w.L > 0.8) for (let f = 0; f < fl; f++) put('d_pipe', 0.5, f * STOREY, {dx: -1.2})
+    return out
+  }
   /* the side of a house: windows here and there, the pipes, a unit */
-  if (w.side || w.open === false) {
+  if ((w.side && !w.yard) || w.open === false) {
     for (let f = 0; f < fl; f++) for (let b = 0; b < n; b++) { const r = dice(w.id, 11 + b * 3); put(r < 0.12 ? 't_blank' : r < 0.45 ? 't_small' : ath ? 'a_win' : f % 2 ? 't_shut' : 't_open', b + 0.5, f * STOREY) }
     // no bare wall beside him: bills at the height of a hand, a creeper, a cooling unit higher up
     for (let b = 0; b < n; b++) { const r = dice(w.id, 70 + b); if (r < 0.3) put(ath ? 'd_billsG' : 'd_bills', b, 1.15, {dx: 0.2, free: true, out: 0.01}); else if (r < 0.45) put('d_climb', b, 0, {free: true, out: 0.02}); if (fl > 1 && dice(w.id, 80 + b) < 0.4) put('d_ac', b + 0.5, STOREY + 0.2, {dx: 1.12, free: true}) }
@@ -131,18 +140,18 @@ export function frontPieces(w: FrontWall, o: {town: FrontTown; year: number; man
     if (wide) b++
   }
   /* the ground floor: the door under the stair (or in the middle), shops where the street has them */
-  const stair = plan.indexOf('S'), door = stair >= 0 ? stair : n > 2 ? 1 + Math.floor(dice(w.id, 13) * (n - 2)) : n === 2 ? 0 : -1
+  const stair = plan.indexOf('S'), door = stair >= 0 ? stair : n > 2 ? 1 + Math.floor(dice(w.id, 13) * (n - 2)) : n === 2 ? 0 : -1, way = w.side ? -1 : door
   const shops = ath ? ['s_kafeneio', 's_fournos', 's_books', 's_panto', 'g_shutter'] : ['s_records', 's_cafe', 's_grocer', 's_barber', 'g_shutter'], first = Math.floor(dice(w.id, 14) * shops.length)
   for (let b = 0; b < n; b++) {
     const set = o.ground?.[b]; if (set) { put(set, b + 0.5, 0); continue }
-    if (b === door) { put(ath ? 'a_door' : manner === 'jaffa' || manner === 'quiet' ? 'g_wood' : manner === 'round' || manner === 'rails' ? 'g_door' : 'g_door2', b + 0.5, 0); continue }
+    if (b === way) { put(ath ? 'a_door' : manner === 'jaffa' || manner === 'quiet' ? 'g_wood' : manner === 'round' || manner === 'rails' ? 'g_door' : 'g_door2', b + 0.5, 0); continue }
     if (w.main) { put(shops[(first + b * 2) % shops.length]!, b + 0.5, 0, {paint: pick(['#7a2f33', '#2f5a4a', '#3c5468', '#6d4a30'], w.id, 15 + b)}); continue }
     if (manner === 'block' && fl >= 3) { put('g_pil', b + 0.5, 0); continue }
     const r = dice(w.id, 30 + b * 3); put(r < 0.45 ? 'g_win' : r < 0.72 ? 'g_bars' : r < 0.84 ? 'g_shutter' : r < 0.92 && n > 2 ? 'g_arch' : 'g_win', b + 0.5, 0)
     if (r >= 0.72 && has(33 + b * 3, 0.7)) put(ath ? 'd_billsG' : 'd_bills', b + 1, 1.15, {free: true, out: 0.012, s: 0.8})
     if (r < 0.45 && has(31 + b * 3, 0.4)) put('d_planter', b, 0, {out: 0.42, dx: 0.35, free: true})
   }
-  if (manner === 'jaffa' || manner === 'washday' ? has(50, 0.4) : has(50, 0.16)) put('d_boug', dice(w.id, 51) < 0.5 ? 0.12 : n - 0.12, 0, {free: true, out: 0.02})
+  if (!w.own && (manner === 'jaffa' || manner === 'washday' ? has(50, 0.4) : has(50, 0.16))) put('d_boug', dice(w.id, 51) < 0.5 ? 0.12 : n - 0.12, 0, {free: true, out: 0.02})
   for (let b = 0; b < n; b++) { put(look.roof, b + 0.5, fl * STOREY); if (!'EPp'.includes(plan[b]!)) put('d_cable', b + 0.5, 2.92) }
   for (let f = 0; f < fl; f++) put('d_pipe', n, f * STOREY, {dx: -0.16})
   return out

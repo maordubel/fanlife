@@ -395,6 +395,15 @@ def g_door(p): doorway(p)
 @piece(side=True)
 def g_door2(p): doorway(p, 'conc', 'gdoor', 2, canopy=False)
 @piece(side=True)
+def g_home(p):
+    """his own door: the hole the flat's real door stands in, a stone frame, bells, a number, a lamp under the canopy"""
+    w, top, d, t = .69, 2.42, .24, 'marble'; p.wall([(-w, w, 0, top)]); plinth(p, -W / 2, -w - .16); plinth(p, w + .16, W / 2)
+    p.quad((-w, 0, 0), (-w, 0, -d), (-w, top, -d), (-w, top, 0), t); p.quad((w, 0, -d), (w, 0, 0), (w, top, 0), (w, top, -d), t); p.quad((-w, top, -d), (w, top, -d), (w, top, 0), (-w, top, 0), t)
+    for s in (-1, 1): a, b = sorted((s * w, s * (w + .16))); p.box(a, b, 0, top, 0, .05, t, 0, 'bu', .012)
+    p.box(-w - .2, w + .2, top, top + .16, 0, .08, t, 0, 'b', .015); p.box(-w - .4, w + .4, top + .2, top + .31, 0, .8, None, 0, 'b')
+    p.quad((-.12, top + .195, .3), (.12, top + .195, .3), (.12, top + .195, .54), (-.12, top + .195, .54), 'lamp', 0, 2)
+    p.quad((w + .03, 1.35, .052), (w + .13, 1.35, .052), (w + .13, 1.62, .052), (w + .03, 1.62, .052), 'bell'); p.box(-w - .45, -w - .25, 1.95, 2.15, 0, .015, 'white', 0, 'bf'); p.quad((-w - .45, 1.95, .016), (-w - .25, 1.95, .016), (-w - .25, 2.15, .016), (-w - .45, 2.15, .016), 'num1')
+@piece(side=True)
 def g_wood(p):
     """an old Jaffa house door, wood, with its fanlight"""
     h = (-.52, .52, .16, 2.35); p.wall([(-.52, .52, 0, 2.35)]); p.reveal((h[0], h[1], .16, 2.35), .28, 'u'); p.quad((-.52, .16, -.26), (.52, .16, -.26), (.52, 2.35, -.26), (-.52, 2.35, -.26), 'wdoor'); p.box(-.7, .7, 0, .16, -.28, .3, 'stone', 0, 'bu', .015); plinth(p, -W / 2, -.7); plinth(p, .7, W / 2)

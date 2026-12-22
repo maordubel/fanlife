@@ -237,7 +237,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   const lite = quality === 'lite'
   const renderer = new THREE.WebGLRenderer({canvas, antialias: !lite && !realCity, powerPreference: 'high-performance'})
   // the sharpest the picture is ever drawn; the governor below draws it softer when frames run long (and back again)
-  const dprMax = Math.min(window.devicePixelRatio || 1, realCity ? (lite ? 1 : 1.25) : lite ? 1.25 : 1.75)
+  const dprMax = Math.min(window.devicePixelRatio || 1, realCity ? (lite ? 1.35 : 1.25) : lite ? 1.25 : 1.75)
   renderer.setPixelRatio(dprMax)
   renderer.info.autoReset = false
   // a shader's log is read only when something is wrong in development: in play, reading it waits for the compile to finish
@@ -604,7 +604,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     const cityTex = (t: THREE.Texture) => { const c = keep(t.clone()); c.wrapS = c.wrapT = THREE.RepeatWrapping; c.repeat.set(1, 1); c.needsUpdate = true; return c }
     districtDress = dressDistrict({scene, district: level.hood.city.district, lots: level.hood.city.lots, night, lite, keep, rnd: seeded(spec.seed ^ 0xc17),
       roadMat: keep(ground('asphalt', new THREE.MeshStandardMaterial({map: cityTex(asphalt), roughness: wet ? 0.16 : 0.4, metalness: wet ? 0.5 : 0.2, polygonOffset: true, polygonOffsetFactor: -2}))),
-      paveMat: keep(ground('slabs', new THREE.MeshStandardMaterial({map: cityTex(tile), roughness: wet ? 0.3 : 0.8}))), facadeTex: noiseTex('#ffffff', 22, [1, 1]), plaster, banned: h => bannedColour(h, skin), year: level.hood.year ?? null, town: CLUB_TOWN[spec.skin] === 'tlv' ? 'tlv' : CLUB_TOWN[spec.skin] === 'ath' ? 'ath' : 'other', glowTex, seats: level.hood.city.seats, shade: phoneSun})
+      paveMat: keep(ground('slabs', new THREE.MeshStandardMaterial({map: cityTex(tile), roughness: wet ? 0.3 : 0.8}))), facadeTex: noiseTex('#ffffff', 22, [1, 1]), plaster, banned: h => bannedColour(h, skin), year: level.hood.year ?? null, town: CLUB_TOWN[spec.skin] === 'tlv' ? 'tlv' : CLUB_TOWN[spec.skin] === 'ath' ? 'ath' : 'other', glowTex, seats: level.hood.city.seats, shade: phoneSun,
+      home: level.hood.home ? {wallX: level.hood.home.wallX, doorZ: level.hood.home.door.z, x0: level.hood.home.rooms.living.x0, z0: level.hood.home.rooms.room.z0 - 0.6, z1: level.hood.home.rooms.kitchen.z1 + 0.6} : undefined})
     // the whole real city past the district (look/wideCity.ts, rule life-full-city): fetched now, decoded and stood up in idle
     // time, its programs built while hidden, then faded in. Not waited for by the boot card: it fades in whenever it is
     // ready, and on a phone waiting for it would add over a second to every entry (entry probe, 21.12.2026)

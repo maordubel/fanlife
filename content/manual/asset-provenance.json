@@ -2610,6 +2610,25 @@
       "noteHe": "אומדני גובה מאטיקה לאחר התאמת טביעות מבנים. מקור, טווח וחפיפה בכל שורה, הורדה וקרדיט בעמוד הקרדיטים."
     },
     {
+      "key": "life-city-kit",
+      "kind": "backdrop",
+      "origin": "free-licence",
+      "folder": "public/life/city",
+      "match": [
+        "kit/*.webp",
+        "kit/kit.glb",
+        "kit/kit.json"
+      ],
+      "sourceUrl": "https://polyhaven.com/license",
+      "sourceTitle": "Poly Haven textures (CC0): beige_wall_001, peeling_painted_wall, white_rough_plaster, cracked_concrete_wall, rough_plaster_broken, concrete_wall_008, granular_concrete, cracked_concrete, asphalt_02, asphalt_04, marble_01, terrazzo_tiles, wood_table_worn, rusty_metal, tree_bark_03",
+      "treatment": [
+        "resize",
+        "encode-webp"
+      ],
+      "confidence": 2,
+      "noteHe": "ערכת חזיתות העיר של LIFE: הצורות נבנו ונאפו ב־Blender בקוד הפרויקט (scripts/life/blender/city), החומרים מ־Poly Haven ברישיון CC0. השלטים והכרזות הם מילים אמיתיות בעברית וביוונית שצוירו בקוד, בלי שם עסק אמיתי ובלי סמל."
+    },
+    {
       "key": "city-textures-polyhaven",
       "kind": "backdrop",
       "origin": "free-licence",

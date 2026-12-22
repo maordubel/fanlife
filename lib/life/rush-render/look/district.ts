@@ -27,7 +27,7 @@ import {facadeMetres, flowFits, flowPieces, flowSize, flowUrl, loadFlowManifest,
 import {yellowBanned} from '@/lib/brand/yellowBan'
 import {instanceProp, type PropId} from './props'
 import {kitBus, kitKiosks, kitLamps, kitParked, kitShelters} from './kitDress'
-import {addSolids, kerbside, onRoad as roadAt} from '@/lib/life/hood/district/footprints'
+import {addSolids, behindFront, kerbside, onRoad as roadAt} from '@/lib/life/hood/district/footprints'
 import {kerbDraws, streetTrees} from '@/lib/life/hood/district/streetTrees'
 import {STREET_SOLIDS} from '@/lib/life/hood/district/streetSolids'
 import {laneMarks} from '@/lib/life/hood/district/laneMarks'
@@ -51,6 +51,8 @@ export type DistrictCtx = {
   glowTex?: THREE.Texture
   /** a phone with the sun's shadow (stage.ts phoneSun): the street's casters are laid for it too */
   shade?: boolean
+  /** his own front door (the flat behind it is look/home.ts): the house that stands over the flat is laid round it */
+  home?: {wallX: number; doorZ: number; x0: number; z0: number; z1: number}
   /** the city kit's loose pieces (its trees), set by dressDistrict for the parts drawn after it */
   pieces?: (list: KitPut[]) => void
   /** the cafés' terraces and the beach's umbrellas whose sitters the level placed (hood/district/streetSeats.ts) */
@@ -222,7 +224,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
     // the yard between streets: worn earth and paving, under the blocks
     const b = d.bounds, yard = new THREE.Mesh(keep(new THREE.PlaneGeometry(b.x1 - b.x0 + 400, b.z1 - b.z0 + 400).rotateX(-Math.PI / 2)), keep(new THREE.MeshStandardMaterial({color: '#b3aca0', map: tex(x.town === 'ath' ? 'sidewalk-ath' : x.town === 'tlv' ? 'worker:panoBloomWalk1--tile' : 'sidewalk-tlv', x.town === 'ath' ? 3 : 2, 1), roughness: 1})))
     { const m = yard.material as THREE.MeshStandardMaterial; const t = x.town === 'ath' ? 3 : x.town === 'tlv' ? 3.2 : 2; m.map?.repeat.set((b.x1 - b.x0 + 400) / t, (b.z1 - b.z0 + 400) / t) }
-    if (G.userData.pilotSurfaces) { const m = yard.material as THREE.MeshStandardMaterial; cityGround(m, 'pave', {lite: x.lite, unit: 1, keep, tint: '#e6dccb'}); for (const t of [m.map!, m.normalMap!]) t.repeat.set((b.x1 - b.x0 + 400) / 4, (b.z1 - b.z0 + 400) / 4) }
+    if (G.userData.pilotSurfaces) { const m = yard.material as THREE.MeshStandardMaterial; cityGround(m, 'pave', {lite: x.lite, unit: 1, keep, tint: '#ffffff'}); m.color.multiplyScalar(1.6); for (const t of [m.map!, m.normalMap!]) t.repeat.set((b.x1 - b.x0 + 400) / 4, (b.z1 - b.z0 + 400) / 4) }
     yard.position.set((b.x0 + b.x1) / 2, 0, (b.z0 + b.z1) / 2); yard.receiveShadow = true; G.add(yard)
   }
 
@@ -307,10 +309,10 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
       }
       return nearest
     }
-    const draw = (b: DBuilding) => {
-      let p = open(b.p); if (p.length < 3) return
+    const draw = (b: DBuilding, home?: NonNullable<DistrictCtx['home']>) => {
+      let p = home ? b.p : open(b.p); if (p.length < 3) return
       if (areaOf(p) < 0) p = [...p].reverse()
-      const c = x.lots.some(l => p.some(q => q.x > l.x0 - 1 && q.x < l.x1 + 1 && q.z > l.z0 - 1 && q.z < l.z1 + 1)); if (c) return
+      const c = !home && x.lots.some(l => p.some(q => q.x > l.x0 - 1 && q.x < l.x1 + 1 && q.z > l.z0 - 1 && q.z < l.z1 + 1)); if (c) return
       // Keep the original iteration and random stream, including the window budget.
       const key = tileKey(p[0]!)
       if (!blocks.has(key)) blocks.set(key, {pos: [], uv: [], col: [], idx: []})
@@ -332,7 +334,9 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
         if (dressed && fitsKit({L, h})) {
           const mx = (a.x + e.x) / 2, mz = (a.z + e.z) / 2, turn = inside(p, {x: mx + (e.z - a.z) / L * 0.4, z: mz - (e.x - a.x) / L * 0.4}) ? -1 : 1, nx = (e.z - a.z) / L * turn, nz = -(e.x - a.x) / L * turn
           const st = L > 3.2 ? streetAt({x: mx + nx * 3, z: mz + nz * 3}) : null
-          fronts.push({id: (b.id % 100003) * 8 + i, a, e, nx, nz, L, h, main: !!st && (st.cls === 'primary' || st.cls === 'secondary' || st.cls === 'tertiary' || st.kind !== 'street'), side: !st, open: !!st})
+          // a side with a yard outside it has balconies too
+          const yard = !st && L > 4 && [0.25, 0.5, 0.75].every(t => [1, 2.4].every(o => !behindFront(d, a.x + (e.x - a.x) * t + nx * o, a.z + (e.z - a.z) * t + nz * o)))
+          fronts.push({id: (b.id % 100003) * 8 + i, a, e, nx, nz, L, h, main: !!st && (st.cls === 'primary' || st.cls === 'secondary' || st.cls === 'tertiary' || st.kind !== 'street'), side: !st, open: !!st || yard, yard, ...(home ? homeWall(home, {x: mx, z: mz}, x.town) : {})})
           run += L; continue
         }
         for (const [y0, y1, cc] of [[0, Math.min(3, h), plinth], [Math.min(3, h), h, tint]] as const) {
@@ -376,7 +380,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
         // the front first: its colours are the house's
         fronts.sort((m, n) => Number(!!m.side) - Number(!!n.side) || n.L - m.L)
         const xs = p.map(q => q.x), zs = p.map(q => q.z), f = fronts[0]!
-        cityKit!.house(fronts, {id: b.id % 100003, x: (Math.min(...xs) + Math.max(...xs)) / 2, z: (Math.min(...zs) + Math.max(...zs)) / 2, h, r: Math.min(Math.max(...xs) - Math.min(...xs), Math.max(...zs) - Math.min(...zs)) / 2, ry: Math.atan2(f.nx, f.nz)})
+        cityKit!.house(fronts, {id: b.id % 100003, x: (Math.min(...xs) + Math.max(...xs)) / 2, z: (Math.min(...zs) + Math.max(...zs)) / 2, h, r: Math.min(Math.max(...xs) - Math.min(...xs), Math.max(...zs) - Math.min(...zs)) / 2, ry: Math.atan2(f.nx, f.nz)}, home && {manner: x.town === 'ath' ? 'marble' : 'rails', wall: '#efe1c4', paint: '#4c6b58', wear: 0.4}, home && {x0: home.x0 - 0.5, x1: home.wallX + 0.05, z0: home.z0, z1: home.z1})
       }
       // the roof (and what stands on it)
       if (!dressed) { const xs = p.map(q => q.x), zs = p.map(q => q.z); roofs.push({c: {x: (Math.min(...xs) + Math.max(...xs)) / 2, z: (Math.min(...zs) + Math.max(...zs)) / 2}, h, r: Math.min(Math.max(...xs) - Math.min(...xs), Math.max(...zs) - Math.min(...zs)) / 2}) }
@@ -390,6 +394,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
     const rt = d.route ?? [], far = (b: DBuilding) => rt.length > 1 ? segDist(rt, b.p[0]!) : 0
     const order = rt.length ? [...d.buildings].map(b => [b, far(b)] as const).sort((a, b) => a[1] - b[1]).map(e => e[0]) : d.buildings
     for (const b of order) draw(b)
+    if (cityKit && x.home) draw(homeHouse(x.home), x.home)
     const material = keep(new THREE.MeshStandardMaterial({map: x.facadeTex, vertexColors: true, roughness: 0.95, side: THREE.DoubleSide}))
     // Blender's facade kit (look/groundKit.ts): the town's wall, baked with its slab bands, pipes, patches and the rain's
     // streaks, over the plaster above once it arrives; each block keeps its own colour (vertex colour x the kit)
@@ -706,6 +711,19 @@ function offsetLine(p: V[], off: number): V[] {
   })
 }
 /** points every `step` metres along a polyline, `off` to the left of travel, with the way it heads */
+/** the house over his flat: three storeys, its front a hand's breadth outside the flat's own wall, so the door is set in */
+const HOME_SET = 0.22
+function homeHouse(h: NonNullable<DistrictCtx['home']>): DBuilding {
+  const f = h.wallX + HOME_SET, a = h.doorZ - 1.7, e = h.doorZ + 1.7
+  return {id: 77001, kind: 'flat', levels: 3, h: 9.6, hm: 'survey', p: [{x: f, z: h.z0}, {x: f, z: a}, {x: f, z: e}, {x: f, z: h.z1}, {x: h.x0 - 0.5, z: h.z1}, {x: h.x0 - 0.5, z: h.z0}]}
+}
+/** what stands in each of its walls: the way in with the stair over it, long balconies either side */
+function homeWall(h: NonNullable<DistrictCtx['home']>, m: V, town: DistrictCtx['town']): Partial<FrontWall> {
+  if (Math.abs(m.x - h.wallX - HOME_SET) > 0.05) return {}
+  const ath = town === 'ath', mid = Math.abs(m.z - h.doorZ) < 0.1
+  return {side: false, open: true, main: false, own: mid ? {plan: ath ? 'A' : 'S', ground: ['g_home']} : {plan: ath ? 'PP' : 'LL', ground: ['g_bars', 'g_win']}}
+}
+
 function every(p: V[], step: number, off: number, start = step / 2): {x: number; z: number; ry: number; nx: number; nz: number}[] {
   const out: {x: number; z: number; ry: number; nx: number; nz: number}[] = []; let carry = start
   for (let i = 0; i + 1 < p.length; i++) {

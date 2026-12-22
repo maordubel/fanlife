@@ -16,16 +16,18 @@ import {SHADOW_LAYER} from './kit'
  * packed again when he has walked a few metres; a wall that faces away from him is not in them.
  */
 const DIR = '/life/city/kit/'
-export const REACH = {lite: {near: 15, mid: 52, tree: 150}, desk: {near: 34, mid: 130, tree: 320}} as const
+export const REACH = {lite: {near: 15, mid: 52, tree: 150}, desk: {near: 24, mid: 90, tree: 240}} as const
 type Info = {cells: number; pieces: Record<string, {w: number; h: number; cell: number; tri: [number, number]}>}
 type Level = {kit?: THREE.BufferGeometry; leaf?: THREE.BufferGeometry}
 type V = {x: number; z: number}
 /** a wall as the packer sees it: its pieces, and where its four corners lie in the far mesh */
-type Stood = {w: FrontWall; puts: Put[]; vert: number; state: -1 | 0 | 1; box: Float32Array[]}
+type Stood = {w: FrontWall; puts: Put[]; vert: number; state: -2 | -1 | 0 | 1; box: Float32Array[]; hollow?: Hollow}
+/** a house he can walk into: while he is in it its own front is not drawn (the indoor lens stands where the wall is) */
+export type Hollow = {x0: number; x1: number; z0: number; z1: number}
 export type CityKit = {
   group: THREE.Group
   /** a house: the walls it shows (each edge of its plan), its roof's middle; returns the walls it took */
-  house(walls: FrontWall[], roof: {id: number; x: number; z: number; h: number; r: number; ry: number} | null, o?: Partial<Parameters<typeof frontPieces>[1]>): void
+  house(walls: FrontWall[], roof: {id: number; x: number; z: number; h: number; r: number; ry: number} | null, o?: Partial<Parameters<typeof frontPieces>[1]>, hollow?: Hollow): void
   /** loose pieces: a yard wall, a tree, a planter */
   put(p: Put[]): void
   /** after the last house: the far mesh is made and the pictures fetched */
@@ -88,7 +90,7 @@ function kitShader(m: THREE.MeshStandardMaterial, u: Uniforms) {
       } else {
         vec4 t = textureGrad(kTrim, kUv, kdx, kdy); vec3 n = textureGrad(kTrimN, kUv, kdx, kdy).rgb; float pm = clamp((1. - t.a) * 2., 0., 1.) * kK.y;
         diffuseColor.rgb = t.rgb * mix(vec3(1.), kP.rgb * 1.55, pm); kR = n.xy * 2. - 1.; kRg = n.b;
-        if (kKind > 1.5) kGlow = t.rgb * (.22 + step(1. - .62 * kLit, kP.a) * kLit * 1.5) * mix(vec3(1.), vec3(1.25, .92, .6), kLit);
+        if (kKind > 1.5) kGlow = t.rgb * mix(vec3(1.), vec3(1.2, .98, .74), step(1.5, kP.a)) * (mix(.22, .8, step(1.5, kP.a)) + step(1. - .62 * kLit, kP.a) * kLit * 1.5) * mix(vec3(1.), vec3(1.25, .92, .6), kLit);
       }`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = clamp(kRg, .06, 1.);')
       .replace('#include <normal_fragment_maps>', 'normal = kBend(-vViewPosition, normal, kUv, kR);')
@@ -130,8 +132,8 @@ function leafShader(m: THREE.MeshStandardMaterial) {
   m.onBeforeCompile = s => {
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 _kit; varying float kAoV;').replace('#include <begin_vertex>', '#include <begin_vertex>\nkAoV = _kit.z / 255.;')
     // a leaf is lit as the crown it belongs to, whichever side of its card is seen, and lets a little of the sun through
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float kAoV;').replace('#include <normal_fragment_begin>', 'vec3 normal = normalize(vNormal); vec3 nonPerturbedNormal = normal; float faceDirection = 1.;')
-      .replace('#include <alphatest_fragment>', 'diffuseColor.a *= 1. + min(1.5, max(0., .5 * log2(max(dot(dFdx(vMapUv * 1024.), dFdx(vMapUv * 1024.)), dot(dFdy(vMapUv * 1024.), dFdy(vMapUv * 1024.)))))) * .35;\n#include <alphatest_fragment>\ndiffuseColor.rgb *= mix(vec3(.34, .38, .32), vec3(1.), kAoV);')
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float kAoV;').replace('#include <normal_fragment_begin>', 'vec3 normal = normalize(normalize(vNormal) * .72 + (viewMatrix * vec4(0., 1., 0., 0.)).xyz * .5); vec3 nonPerturbedNormal = normal; float faceDirection = 1.;')
+      .replace('#include <alphatest_fragment>', '{ vec3 ng = normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition))); diffuseColor.a *= smoothstep(.06, .34, abs(dot(ng, normalize(vViewPosition)))); }\ndiffuseColor.a *= 1. + min(.7, max(0., .5 * log2(max(dot(dFdx(vMapUv * 1024.), dFdx(vMapUv * 1024.)), dot(dFdy(vMapUv * 1024.), dFdy(vMapUv * 1024.)))))) * .35;\n#include <alphatest_fragment>\ndiffuseColor.rgb *= mix(vec3(.4, .46, .34), vec3(.8, .84, .74), kAoV);')
       .replace('#include <aomap_fragment>', SHADE('mix(.5, 1., kAoV)'))
   }
 }
@@ -149,7 +151,7 @@ const loadPack = (lite: boolean) => { let p = PACKS.get(lite); if (!p) { p = LOA
 export function cityGround(m: THREE.MeshStandardMaterial, name: 'pave' | 'road', o: {lite: boolean; /** metres one step of the mesh's uv covers */ unit: number; tint?: string; keep: <T extends {dispose(): void}>(v: T) => T}) {
   const metres = name === 'pave' ? 4 : 8, tl = new THREE.TextureLoader()
   const t = (k: string, srgb: boolean) => { const x = o.keep(tl.load(`${DIR}${name}-${k}-${o.lite ? 'm' : 'd'}.webp`)); x.wrapS = x.wrapT = THREE.RepeatWrapping; x.anisotropy = 8; x.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; x.repeat.setScalar(o.unit / metres); return x }
-  m.map = t('col', true); m.normalMap = t('nr', false); m.normalScale.setScalar(0.8); m.roughnessMap = null; m.color.set(o.tint ?? '#ffffff'); if (name === 'road') m.color.multiplyScalar(1.55); m.userData.cityGround = true
+  m.map = t('col', true); m.normalMap = t('nr', false); m.normalScale.setScalar(0.8); m.roughnessMap = null; m.color.set(o.tint ?? '#ffffff'); if (name === 'road') m.color.multiplyScalar(o.lite ? 1.4 : 1.55); m.userData.cityGround = true
   // the same four metres never look the same twice: a slow stain over the paving, read from the picture's own small sizes
   m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
     { float a = texture2D(map, vMapUv * .093 + .31, 4.).g, b = texture2D(map, vMapUv * .031 + .17, 5.).g, k = (a + b) * ${name === 'pave' ? '2.35' : '9.5'}; diffuseColor.rgb *= clamp(k * k, .62, 1.4); }`) }
@@ -220,7 +222,7 @@ export function createCityKit(x: {parent: THREE.Object3D; lite: boolean; town: F
   const plan: {start: number; puts: Put[]}[] = []
   let farMesh: THREE.Mesh | null = null, hide: THREE.BufferAttribute | null = null, pack: Pack | null = null, leafMat: THREE.MeshStandardMaterial | null = null, at: V | null = null, gone = false
   const runs = new Map<string, Run>(), tally = {near: 0, mid: 0}
-  let boxes: THREE.InstancedMesh | null = null
+  let boxes: THREE.InstancedMesh | null = null, within: Hollow | null = null
   const wallQuad = (w: FrontWall, puts: Put[]) => {
     const n = baysOf(w.L), fl = storeysOf(w.h), one = puts[0]!, [r, g, b] = rgb(one.wall), [pr, pg, pb] = rgb(one.paint), top = 0.8 * w.h / (fl * STOREY), v = far.pos.length / 3, start = columns.length
     const ry = Math.atan2(w.nx, w.nz), tx = Math.cos(ry), tz = -Math.sin(ry), fwd = (w.e.x - w.a.x) * tx + (w.e.z - w.a.z) * tz >= 0, A = fwd ? w.a : w.e, E = fwd ? w.e : w.a
@@ -230,12 +232,12 @@ export function createCityKit(x: {parent: THREE.Object3D; lite: boolean; town: F
   }
   const api: CityKit = {
     group: G,
-    house(walls, roof, o) {
+    house(walls, roof, o, hollow) {
       const took: FrontWall[] = []; let first: Put | undefined
       for (const w of walls) {
         if (!fitsKit(w)) continue
         const puts = frontPieces(w, {town: x.town, year: x.year, ...o, ...(first ? {wall: first.wall, paint: first.paint, wear: first.wear} : {})}); if (!puts.length) continue
-        first ??= puts[0]; took.push(w); stood.push({w, puts, vert: wallQuad(w, puts), state: -1, box: []})
+        first ??= puts[0]; took.push(w); stood.push({w, puts, vert: wallQuad(w, puts), state: -1, box: [], hollow})
       }
       if (roof) for (const p of roofPieces(roof, x.town, x.year)) loose.push({p, m: matrixOf(p)})
     },
@@ -261,7 +263,9 @@ export function createCityKit(x: {parent: THREE.Object3D; lite: boolean; town: F
     },
     setEvening(lit) { u.kLit!.value = Math.max(0, Math.min(1, lit)) },
     update(eye) {
-      if (at && Math.hypot(at.x - eye.x, at.z - eye.z) < 2.5) return
+      const home = stood.find(s => s.hollow && eye.x > s.hollow.x0 && eye.x < s.hollow.x1 && eye.z > s.hollow.z0 && eye.z < s.hollow.z1)?.hollow ?? null
+      if (at && home === within && Math.hypot(at.x - eye.x, at.z - eye.z) < 2.5) return
+      within = home
       at = {x: eye.x, z: eye.z}; if (!pack || !leafMat) return
       for (const r of runs.values()) r.n = 0
       tally.near = tally.mid = 0
@@ -278,8 +282,8 @@ export function createCityKit(x: {parent: THREE.Object3D; lite: boolean; town: F
       let flip = false
       for (const s of stood) {
         const {a, e, nx, nz, L} = s.w, t = Math.max(0, Math.min(1, ((eye.x - a.x) * (e.x - a.x) + (eye.z - a.z) * (e.z - a.z)) / (L * L))), d = Math.hypot(a.x + (e.x - a.x) * t - eye.x, a.z + (e.z - a.z) * t - eye.z)
-        const front = (eye.x - a.x) * nx + (eye.z - a.z) * nz > -4, state = !front || d > R.mid ? -1 : d < R.near ? 0 : 1
-        if (state !== s.state && hide) { s.state = state; const v = state < 0 ? 0 : 1; for (let i = 0; i < 4; i++) hide.setX(s.vert + i, v); flip = true }
+        const front = (eye.x - a.x) * nx + (eye.z - a.z) * nz > -4, state = s.hollow && s.hollow === within ? -2 : !front || d > R.mid ? -1 : d < R.near ? 0 : 1
+        if (state !== s.state && hide) { s.state = state; const v = state === -1 ? 0 : 1; for (let i = 0; i < 4; i++) hide.setX(s.vert + i, v); flip = true }
         if (state < 0) continue
         if (!s.box.length) s.box = s.puts.map(matrixOf)
         s.puts.forEach((p, i) => {
