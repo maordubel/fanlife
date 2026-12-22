@@ -32,9 +32,9 @@ export default function Matchday(p:Props){
        if(playing.current)tick(s,dt)
        if(playing.current&&['drum','convoy','march'].includes(id)){
          const index=Math.floor(s.time/s.period+.63)
-         if(index>last.current){last.current=index;if(index)callbacks.current.cue('sticker')}
+         if(index>last.current){last.current=index;if(index)callbacks.current.cue('tick')}
        }
-       if(now-frame>=32){
+       if(now-frame>=32||s.done&&s.time>=s.lock){
          frame=now
          try{movie.draw((now-start)/1000,!playing.current?Math.max(0,1-(now-start)/2600)**2:0)}
          catch{fail(true);return}
@@ -42,7 +42,7 @@ export default function Matchday(p:Props){
        }
        if(s.done&&!ended&&s.time>=s.lock){
          ended=true
-         if(s.done==='Won'){callbacks.current.win(art(id)?drawing(s):undefined);callbacks.current.cue('crowd-roar')}
+         if(s.done==='Won')callbacks.current.cue(id==='care'?'open':'roar')
          refresh(n=>n+1);return
        }
        if(s.done&&s.time<s.lock)s.time+=dt
@@ -57,14 +57,16 @@ export default function Matchday(p:Props){
    const s=round(id,Math.floor(Math.random()*997),level,mask,print,question,boost)
    if(mode<0)Object.assign(live.current,s)
    else {live.current=s;retry(v=>v+1)}
-   playing.current=true;last.current=-1;set(level);pause(false);p.cue('objective')
+   playing.current=true;last.current=-1;set(level);pause(false);p.cue('open')
  }
  function action(b:number){
    const s=live.current
    if(mode<0||paused||s.done||s.time<s.lock)return
    if(id==='bus')s.lane=b
    const hit=play(s,b)
-   if(hit!==undefined)p.cue(hit?'sticker':'gauge-down')
+   if(s.done==='Won')p.win(art(id)?drawing(s):undefined)
+   if(hit!==undefined)p.cue(id==='cup'?'kick':!hit?'miss':id==='convoy'?'crew-horn':id==='march'?'clap':
+     id==='drum'?['crew-drum','clap','swell'][b]!:id==='bags'||id==='print'?'page':id==='kiosk'||id==='stall'?'coin':'sticker')
    refresh(v=>v+1)
  }
  function brush(e:PointerEvent<HTMLCanvasElement>){
@@ -74,17 +76,30 @@ export default function Matchday(p:Props){
    if(!c.hasPointerCapture(e.pointerId))return
    const r=c.getBoundingClientRect()
    const at=lens.current?.pick((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height)
+   live.current.cursor=-1
    if(!at){drag.current=null;return}
    const px={x:at.x*400,y:at.y*200}
    stroke(drag.current??px,px,(x,y)=>dab(live.current,{x:x/400,y:y/200}))
    drag.current=px
  }
+ function keys(e:React.KeyboardEvent<HTMLCanvasElement>){
+   if(mode<0||paused||!art(id)||live.current.done)return
+   const s=live.current
+   const offset:Record<string,number>={ArrowLeft:-1,ArrowRight:1,ArrowUp:-40,ArrowDown:40,' ':0}
+   const d=offset[e.key]
+   if(d===undefined)return
+   e.preventDefault()
+   s.cursor=Math.min(799,Math.max(0,(s.cursor<0?420:s.cursor)+d))
+   if(!d||e.shiftKey)dab(s,{x:(s.cursor%40+.5)/40,y:(Math.floor(s.cursor/40)+.5)/20})
+   s.revision++
+ }
  const s=live.current,[title,hook,after]=reels[id]
  const ended=s.done&&s.time>=s.lock
+ const locked=s.time<s.lock
  const [prompt,buttons]=s.done?['Full time',[]] as const:view(s)
- const banner=error?'3D unavailable on this device':mode<0?hook:paused?'Paused':ended?(s.done==='Won'?after:s.done):prompt
+ const banner=error?'3D unavailable on this device':mode<0?hook:paused?'Paused':ended?(s.done==='Won'?after:s.done):locked?s.feedback:prompt
  return <section className={css.reel} data-game={id} style={{'--team':colour} as React.CSSProperties}>
-   <canvas key={take} ref={cv} aria-label={title} onPointerDown={brush} onPointerMove={brush} onLostPointerCapture={()=>drag.current=null}/>
+   <canvas tabIndex={art(id)?0:-1} onKeyDown={keys} key={take} ref={cv} aria-label={title} onPointerDown={brush} onPointerMove={brush} onLostPointerCapture={()=>drag.current=null}/>
    <header><div><small>LIFE / {city==='athens'?'ATHENS':'TEL AVIV'} · {club}</small>
    <strong>{title}</strong></div>
    {mode>=0&&!ended&&!error&&<button type="button" aria-label={paused?'Resume':'Pause'} onClick={()=>pause(!paused)}>{paused?'▶':'Ⅱ'} {Math.max(0,Math.ceil(s.duration-s.time))}s</button>}
@@ -95,11 +110,11 @@ export default function Matchday(p:Props){
        <i style={{left:100*wave(s)+'%'}}/></div>}
      <div className={css.line} role="status">{mode<0&&p.name&&<b>{p.name} · </b>}{banner}</div>
      {ended&&id==='quiz'&&<div>{question?.explain}</div>}
-     {!ended&&mode>=0&&<small>{s.time<s.until?s.feedback:art(id)?'Drag on the surface':timed(id)?'Act inside the bright zone':id==='cup'?'Three kicks each • then sudden death':'Pick your move'} {s.combo>1?' x'+s.combo:''}</small>}
+     {!ended&&mode>=0&&<small>{locked?'…':s.time<s.until?s.feedback:art(id)?s.cursor>=0?'Arrows • Space to paint':'Drag on the surface':timed(id)?'Act inside the bright zone':id==='cup'?'Three kicks each • then sudden death':'Pick your move'} {s.combo>1?' x'+s.combo:''}</small>}
      <div className={css.inputs}>
        {error?<button type="button" onClick={p.close}>Return</button>:mode<0?['Easy','Normal','Hard'].map((l,i)=><button type="button" key={l} onClick={()=>start(i)}>{l}</button>):ended||paused?
        <><button type="button" onClick={()=>paused?pause(false):start(mode)}>{paused?'Resume':'Replay'}</button>
-       <button type="button" onClick={p.close}>Back to story</button></>:buttons.map((l,i)=><button type="button" key={i} onClick={()=>action(i)}>{l}</button>)}
+       <button type="button" onClick={p.close}>Back to story</button></>:buttons.map((l,i)=><button type="button" disabled={locked} key={i} onClick={()=>action(i)}>{l}</button>)}
      </div>
    </footer>
  </section>

@@ -29,18 +29,18 @@ export function fixtures(plan:string,act:string,adult:boolean,quiz:boolean){
  }
  if(id==='the-wall'&&way==='listen')list.push('wall')
  if(act==='banner-crew'||act==='tifo-mosaic'||id==='the-banner')list.push('paint','ties')
- if(act==='street-football'||act==='penalty-wall'||id==='kickabout')list.push('cup')
+ if(id!=='missing-square'&&(act==='street-football'||act==='penalty-wall'||id==='kickabout'))list.push('cup')
  if(act==='sticker-triangle'||id==='missing-square')list.push('trade')
  if(act==='print-room'||act==='leaflet-ledger'||act==='fanzine-deadline')list.push('print')
- if(way==='kiosk-first'||way==='kiosk-radio'||id==='first-away'&&way==='pack-the-bag')list.push('kiosk')
+ if(id==='first-away'&&way==='pack-the-bag')list.push('kiosk')
  if(['their-banner','night-thing','md01-turnstile'].includes(id))list.push('alley')
  if(id==='hta-cup-stall'&&way!=='tv-with-dad'||id==='the-bucket')list.push('stall')
- if(['platform-run','last-bus','bus-fare'].includes(act)&&way!=='refuse'&&id!=='the-only-bus')list.push('bus')
+ if(id==='first-away'&&way==='the-crew'||id==='md18-way-out'&&way==='friends'||id==='bio-away'&&way==='manifest')list.push('bus')
  if(['terrace-echo','encore-beat','drum-tempo'].includes(act)&&id!=='first-noise')list.push('drum')
- if(['md06-run','md03-warmup','md14-three-rows'].includes(id)||act==='four-sightlines')list.push('ball')
+ if(['md06-run','md03-warmup','md14-three-rows'].includes(id))list.push('ball')
  if(quiz&&id!=='first-noise')list.push('quiz')
  if(way==='confetti'||act==='tifo-mosaic')list.push('bags')
- if(id==='the-bucket'||way==='two-volunteers'||id==='six-short')list.push('care')
+ if(id==='the-bucket'||way==='two-volunteers')list.push('care')
  return list
 }
 export type Question={prompt:string;options:readonly string[];right:number;explain:string}
@@ -50,7 +50,7 @@ export function round(id:Id,seed:number,level:number,mask:number,print?:string,q
  const duration=(id==='quiz'?25:art(id)?60:id==='cup'?90:32)*[1.6,1,.75][level]!
  return {id,seed,level,stencil:fabric(mask,print),bits:Array<boolean>(800).fill(false),q,duration,time:0,n:0,combo:0,
  score:0,against:0,stage:0,lane:1,energy:6-level+(boost?1:0),cash:id==='trade'?6:50,stock:[3,3,3],offer:1,
- heat:0,balls:0,ink:true,last:-1,until:0,feedback:'',done:'',lock:0,shot:-1,dive:-1,flight:-2,save:false,
+ heat:0,balls:0,ink:true,last:-1,until:0,feedback:'',done:'',lock:0,shot:-1,dive:-1,flight:-2,save:false,defending:false,cursor:-1,
  period:[1.65,1.25,1][level]!,revision:0,hit:0,spill:0}
 }
 export type Round=ReturnType<typeof round>
@@ -62,7 +62,7 @@ export const onBeat=(s:Round)=>Math.abs(wave(s)-target(s))<=margin(s)
 export const coverage=(s:Round)=>Math.round(100*Math.max(0,s.hit-s.spill*.5)/Math.max(1,s.stencil.filter(Boolean).length))
 export function dab(s:Round,p:Point){
  if(!art(s.id)||s.done)return
- const r=s.id==='paint'?2:1
+ const r=s.stencil.filter(Boolean).length<40?0:s.id==='paint'?2:1
  for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++){
    const a=Math.floor(p.x*40)+x,b=Math.floor(p.y*20)+y
    if(a<0||b<0||a>=40||b>=20||x*x+y*y>r*r)continue
@@ -130,6 +130,7 @@ export function play(s:Round,b:number){
  }
  case 'cup':{
    const defending=s.balls%2===1
+   s.defending=defending
    s.shot=defending?(i+1+(s.seed+s.balls)%2)%3:b
    s.dive=defending?b:i
    s.flight=s.time;s.lock=s.time+1.05
@@ -173,7 +174,7 @@ export function play(s:Round,b:number){
    return (i===1?b===1:b===2-i)?advance(6,'Keep going'):miss('Jump centre barriers, dodge the others')
  case 'ties':s.lock=s.time+.5;return ok?advance(5,'Secure'):miss(wave(s)<target(s)?'Too loose':'Too tight')
  case 'ball':
-   s.flight=s.time;s.lock=s.time+.9;s.shot=b;s.save=ok&&i===b
+   s.flight=s.time;s.lock=s.time+.9;s.shot=b;s.dive=i;s.save=ok&&i===b
    return s.save?advance(3,'Caught!'):note('Aim for the runner in the zone',false)
  case 'quiz':s.done=b===s.q?.right?'Won':'Try again';return note(s.q?.explain??'',s.done==='Won')
  case 'bags':

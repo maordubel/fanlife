@@ -11,7 +11,7 @@ import {fixtures,reels,type Id} from './crewRounds'
 import css from './Crew.module.css'
 
 const Matchday=lazy(()=>import('./Matchday'))
-type Extras={events:Id[];earned:Record<string,boolean>;record:(id:Id)=>void;boost:boolean}
+type Extras={completed:(id:Id)=>boolean;events:Id[];earned:Record<string,boolean>;record:(id:Id)=>void;boost:boolean}
 type Ticket={print?:string;kind:Beat; mask:number}
 type Props={city?:string;cue?:(s:string)=>void;archive?:Edition;act:string; plan:string; flags:Readonly<Record<string,string|number|boolean>>; club:string; colour:string; who:(id:string)=>string; finish:(r:ActResult)=>void; children:(settle:(r:ActResult)=>void)=>ReactNode}
 type Scene=Extras&{city?:string;cue:(s:string)=>void;print?:string;archive:Edition;name:string;club:string;colour:string;kind:Beat|null;mask:number;custom:boolean;paper:boolean;win:Ticket|null;save:(v:Ticket)=>void}
@@ -19,26 +19,34 @@ const Context=createContext<Scene|null>(null)
 export const useCrew=()=>useContext(Context)
 export function Crew({city,cue=()=>{},archive={},act,plan,flags,club,colour,who,finish,children}:Props){
   const [id='',way='']=plan.split('/')
-  const [win,save]=useState<Ticket|null>(null)
+  const [win,setWin]=useState<Ticket|null>(null)
+  const [painting,paint]=useState<Ticket|null>(null)
+  function save(ticket:Ticket){
+    setWin(ticket)
+    if(ticket.kind==='design'||ticket.kind==='wall')paint(ticket)
+  }
   const [earned,earn]=useState<Record<string,boolean>>({})
   const events=city?fixtures(plan,act,(archive.age??0)>=18,!!archive.row):[]
-  const extras:Extras={events,earned,record:key=>earn(prev=>({...prev,[key]:true})),
+  const extras:Extras={completed:key=>!!(earned[key]||flags['crew:day:'+key]),events,earned,record:key=>earn(prev=>({...prev,[key]:true})),
     boost:!!(flags['crew:day:kiosk']||earned.kiosk||flags['crew:day:care']||earned.care)}
   const beat=extraBeat(id,way,act)
   const kind=archive.file&&(!beat||beat==='press')?'archive':beat
   const old=flags['crew:design']
-  const mask=win?.kind==='design'||win?.kind==='wall'?win.mask:valid(old)?old:motif
+  const mask=painting?painting.mask:valid(old)?old:motif
   function settle(r:ActResult){
     const gains=Object.fromEntries(Object.keys(earned).map(k=>['crew:day:'+k,true]))
     if(earned.bags)gains['crew:cut']=true
     if(!win)return finish({...r,flags:{...r.flags,...gains}})
     const memory:ActResult['flags']={['crew:'+win.kind]:win.mask || true}
     if(win.kind==='archive'&&archive.file)memory['crew:archive']=archive.file.key
-    if(win.print)memory['crew:print']=win.print
-    if(win.kind==='wall')memory['crew:design']=mask
+    if(painting){
+      if(painting.print)memory['crew:print']=painting.print
+      memory['crew:design']=mask
+      if(painting.kind==='wall')memory['crew:wall']=mask
+    }
     finish({...r,flags:{...r.flags,...gains,...memory}})
   }
-  return <Context.Provider value={{...extras,archive,city,cue,print:win?.print??(typeof flags['crew:print']==='string'?flags['crew:print']:undefined),name:(id?who(id):'')||club,club,colour,kind,mask,custom:valid(old)||win?.kind==='design'||win?.kind==='wall',paper:!!earned.bags||!!flags['crew:cut']||win?.kind==='cut',win,save}}>{children(settle)}</Context.Provider>
+  return <Context.Provider value={{...extras,archive,city,cue,print:painting?.print??(typeof flags['crew:print']==='string'?flags['crew:print']:undefined),name:(id?who(id):'')||club,club,colour,kind,mask,custom:valid(old)||!!painting,paper:!!earned.bags||!!flags['crew:cut']||win?.kind==='cut',win,save}}>{children(settle)}</Context.Provider>
 }
 export function CrewReveal({act,still}:{act:string;still:boolean}){
   const scene=useCrew()
@@ -70,9 +78,9 @@ export function CrewButton({still,where}:{still:boolean;where:string}){
     const original=kind==='beat'?'Terrace Leader':kind==='archive'?scene.archive.file?.source:kind?copy[kind][0]:''
     return <>
       <button className={'min-h-tap '+css.tag} type="button" onClick={()=>{select(null);ref.current?.showModal()}}>
-        {Object.keys(scene.earned).length?'✓ ':''}{reels[events[0]!][0]}{events.length+Number(!!kind)>1?' + more':''} ↗
+        {events.some(scene.completed)?'✓ ':''}{reels[events[0]!][0]}{events.length+Number(!!kind)>1?' + more':''} ↗
       </button>
-      <dialog ref={ref} aria-label="Supporters" className={selected&&selected!=='original'?css.reels:css.modal} onClose={()=>select(null)}>
+      <dialog onKeyDown={e=>e.stopPropagation()} onKeyUp={e=>e.stopPropagation()} ref={ref} aria-label="Supporters" className={selected&&selected!=='original'?css.reels:css.modal} onClose={()=>select(null)}>
         {selected==='original'?<div className={css.round}><Original still={still} where={where}/><button type="button" onClick={close}>Back to story</button></div>
         :selected?<Suspense fallback={<button type="button" className={css.tag} onClick={close}>Loading · Back</button>}>
           <Matchday key={selected} id={selected} {...scene} child={(scene.archive.age??18)<14} question={scene.archive.row} still={still} close={close}
@@ -80,7 +88,7 @@ export function CrewButton({still,where}:{still:boolean;where:string}){
         </Suspense>
         :<div className={css.round}><small>{name} · {where}</small>
           {kind&&<button type="button" onClick={()=>select('original')}>{win?'✓ ':''}{original}</button>}
-          {events.map(key=><button type="button" key={key} onClick={()=>select(key)}>{scene.earned[key]?'✓ ':''}{reels[key][0]}</button>)}
+          {events.map(key=><button type="button" key={key} onClick={()=>{scene.cue(key==='cup'?'whistle':key==='convoy'||key==='bus'?'bus':key==='drum'?'crew-drum':key==='march'?'murmur':key==='care'?'door':'page');select(key)}}>{scene.completed(key)?'✓ ':''}{reels[key][0]}</button>)}
           <button type="button" onClick={close}>Back to story</button>
         </div>}
       </dialog>
@@ -98,7 +106,7 @@ function Original({still,where}:{still:boolean;where:string}){
   const close=()=>ref.current?.close()
   return <>
     <button className={'min-h-tap '+css.tag} type="button" onClick={()=>{setOpen(scene);ref.current?.showModal()}}>{name && name+' · '}{win?'✓ ':''}{kind==='archive'?scene.archive.file?.source:(kind==='beat'?'Terrace Leader':kind in games?games[kind as Game][0]:copy[kind][0])} ↗</button>
-    <dialog aria-label={copy[kind][0]} className={night?css.cinema:css.modal} ref={ref} onClose={()=>setOpen(null)}>
+    <dialog onKeyDown={e=>e.stopPropagation()} onKeyUp={e=>e.stopPropagation()} aria-label={copy[kind][0]} className={night?css.cinema:css.modal} ref={ref} onClose={()=>setOpen(null)}>
       {open && (night?<Night chant={kind==='beat'} city={open.city!} colour={open.colour} still={still} cue={open.cue} win={mask=>open.save({kind,mask})} close={close} face={open.archive.faces?.[0]?.src}/>
         :kind in games?<Workshop {...open} game={kind as Game} still={still} close={close} win={(mask,print)=>open.save({kind,mask,print})}/>
         :<Round where={where} scene={open} k={kind} close={close}/>)}

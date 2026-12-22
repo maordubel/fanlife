@@ -301,6 +301,8 @@ export class LifeSound implements VoiceOut {
   play(cue: string) {
     if (this.real(cue)) return
     switch (cue) {
+      case 'crew-drum': this.tone(138, .22, .16, 'sine', -76); this.hiss(.045,.065,220,820,.65); break
+      case 'crew-horn': this.tone(392,.18,.04,'sawtooth'); this.tone(493,.21,.03,'triangle'); break
       case 'page': this.hiss(0.12, 0.05, 2600, 1400, 0.9); break
       case 'tick': this.tone(660, 0.06, 0.04, 'triangle'); break
       case 'door': this.tone(140, 0.16, 0.12, 'triangle', -50); this.hiss(0.14, 0.04, 500, 300, 1); break

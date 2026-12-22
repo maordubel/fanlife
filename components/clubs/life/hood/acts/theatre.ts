@@ -95,7 +95,7 @@ export function theatre(canvas:HTMLCanvasElement,s:Round,club:string,team:string
          for(let j=-7;j<=7;j++)block(dark,side*4.64,.9+level*3,z+j*.31,.035,.76,.035)
        }
      }
-     if(road)block(cream,side*1.9,.01,z,.08,.02,2.5)
+     if(road){const stripe=box(cream,side*1.9,.01,z,.08,.02,2.5);stripe.name='lane';stripe.userData.z=z}
    }
    if(!road){
      block('#baa38f',0,3,-4.2,12,6,.5)
@@ -235,6 +235,21 @@ export function theatre(canvas:HTMLCanvasElement,s:Round,club:string,team:string
    }
  }
  if(id==='drum'||id==='ball')for(const y of [.48,.99])block('#b7b2ac',0,y,-.6,11,.05,.06)
+ const gate=road?new T.Group():null
+ if(gate){
+   scene.add(gate)
+   for(const side of [-1,1])mesh(cube,mat(dark),side*2.7,1.8,0,.17,3.6,.18,gate)
+   mesh(cube,mat(team),0,3.59,0,5.55,.47,.21,gate)
+   for(let i=0;i<16;i++)mesh(cube,mat(cream),-2.52+i*.335,3.61,.12,.17,.22,.04,gate)
+ }
+ const shade=paper(128,128)
+ const grad=shade.ctx.createRadialGradient(64,64,2,64,64,64)
+ grad.addColorStop(0,'rgba(27,16,23,.59)');grad.addColorStop(1,'rgba(27,16,23,0)')
+ shade.ctx.fillStyle=grad;shade.ctx.fillRect(0,0,128,128);shade.m.transparent=true;shade.m.depthWrite=false
+ const shadows=[...actors,...(dog?[dog]:[])].map(o=>{
+   const m=mesh(plane,shade.m,0,.028,0,1.24,1.65);m.rotation.x=-Math.PI/2
+   return {o,m}
+ })
  const sheet=paper(800,400),panel=mesh(plane,sheet.m,0,1.48,0,4.8,2.4)
  panel.visible=drawing
  let revision=-1
@@ -255,15 +270,33 @@ export function theatre(canvas:HTMLCanvasElement,s:Round,club:string,team:string
    camera.aspect=w/h
    camera.setViewOffset(w,h,0,h*(w>h?(drawing?.085:pitch?.114:road||dog?.105:.065):.035),w,h)
    const intro=still?0:opening,flight=clamp((s.time-s.flight)/.72)
-   camera.position.set(intro*1.8,pitch?1.67:road?2.15:drawing?1.48:2.06,Math.max(drawing?6.6:desk?4.65:pitch?7.1:road?6.95:6.25,(drawing?6.7:desk?3.15:4.1)/camera.aspect)+intro*1.5)
+   const focus=desk?-1.24:dog?.8:drawing?-.9:pitch?1.52:road?-2.4:1.9
+   const rise=road?2.8:dog?-.8:drawing?.35:pitch?-.59:1.05
+   camera.position.set(intro*focus,(pitch?1.67:road?2.15:drawing?1.48:2.06)+rise*intro,
+     Math.max(drawing?6.6:desk?4.65:pitch?7.1:road?6.95:6.25,drawing?6.7/camera.aspect:desk?5.6/camera.aspect+1.1:pitch?10/camera.aspect-6:4.1/camera.aspect)+intro*(road?2:desk?-.9:.65))
    camera.lookAt(0,drawing?1.48:dog?.65:desk?1.25:1.12,pitch?-1:road?-.5:0)
+   if(gate){
+     const length=id==='march'||id==='bus'?6:bike?5:4
+     gate.position.z=-7.65+Math.min(s.n/length,1)*6.45
+     for(const o of scene.children)if(o.name==='lane')o.position.z=Number(o.userData.z)+(still?0:t*(bike?3.8:1.56)%5.2)
+   }
    if(scooter){hero.position.x=scooter.position.x=(s.lane-1)*1.15}
    if(dog)dog.rotation.y=-2.27+(still?0:.18*Math.sin(t*3))
+   const defending=id==='cup'&&(s.time<s.lock?s.defending:s.balls%2===1)
    if(ball){
-     const x=(s.shot-1)*2.82
-     ball.position.set(flight===1?0:x*flight,.16+Math.sin(flight*Math.PI)*(id==='ball'?3:1.35),1-(flight===1?0:7*flight))
-     mate.position.x=flight===1?(id==='ball'?(order(s)-1)*2.82:0):(id==='ball'?s.save?x:0:(s.dive-1)*2.82)*flight
-     mate.rotation.z=flight===1?0:-(s.dive-1)*Math.sin(flight*Math.PI)*.82
+     const keeper=defending?hero:mate,shooter=defending?mate:hero
+     shooter.position.set(-.62,0,1.55);shooter.rotation.set(0,Math.PI,0)
+     keeper.position.set(0,0,-6);keeper.rotation.set(0,0,0)
+     const throwing=id==='ball',moving=flight<1,x=(s.shot-1)*2.82
+     const f=moving?flight:0
+     ball.position.set(x*f,throwing?1.48+Math.sin(f*Math.PI)*1.76-.46*f:.16+Math.sin(f*Math.PI)*1.35,1-7*f)
+     if(throwing){
+       keeper.position.x=((moving?s.dive:order(s))-1)*2.82
+       if(!moving)ball.position.x=-.48
+     }else{
+       keeper.position.x=(s.dive-1)*2.82*f
+       keeper.rotation.z=-(s.dive-1)*Math.sin(f*Math.PI)*.82
+     }
    }
    if(barrier)barrier.position.x=(order(s)-1)*1.32
    if(id==='alley')mate.position.x=wave(s)*3.6-2.25
@@ -272,8 +305,9 @@ export function theatre(canvas:HTMLCanvasElement,s:Round,club:string,team:string
    if(id==='bus'&&!still&&s.lane===1)hero.position.y=.54*Math.sin(Math.PI*clamp((s.lock-s.time)/.38))
    if(id==='bus')hero.position.x=clamp(s.lock-s.time,0,.38)*3*(s.lane-1)
    actors.forEach((a,i)=>pose(a,{sit:bike,speed:road&&!bike?(id==='bus'?3:1.3):0,
-     crouch:dog?.8:0,gesture:pitch&&i===0&&flight<1?'kick':desk?'give':id==='march'?'lift':id==='drum'?'play':null,
+     crouch:dog?.8:0,gesture:id==='ball'&&i===0?'lift':id==='cup'&&i===(defending?1:0)&&flight<1?'kick':desk?'give':id==='march'?'lift':id==='drum'?'play':null,
      mood:s.combo?'smile':'neutral',celebrate:s.done==='Won'},still?0:t,.033))
+   for(const {m,o} of shadows){m.visible=o.visible;m.position.set(o.position.x+.06,.028,o.position.z-.08)}
    if(drum&&!still)drum.rotation.x=.59+wave(s)*.14
    if(drawing&&revision!==s.revision+s.n){
      revision=s.revision+s.n
@@ -287,6 +321,7 @@ export function theatre(canvas:HTMLCanvasElement,s:Round,club:string,team:string
      if(id==='ties')for(const [x,y] of [[15,15],[785,15],[400,15],[15,385],[785,385]].slice(0,s.n)){
        g.fillStyle=dark;g.beginPath();g.arc(x!,y!,12,0,7);g.fill()
      }
+     if(s.cursor>=0){g.strokeStyle=dark;g.lineWidth=4;g.strokeRect(s.cursor%40*20,Math.floor(s.cursor/40)*20,20,20)}
      sheet.map.needsUpdate=true
    }
    renderer.render(scene,camera)
@@ -294,6 +329,6 @@ export function theatre(canvas:HTMLCanvasElement,s:Round,club:string,team:string
  return {draw,pick,dispose(){
    actors.forEach(disposeFigure)
    scene.traverse(o=>{if(o instanceof T.InstancedMesh)o.dispose()})
-   own.forEach(o=>o.dispose());renderer.dispose();renderer.forceContextLoss()
+   own.forEach(o=>o.dispose());renderer.dispose();queueMicrotask(()=>{if(!canvas.isConnected)renderer.forceContextLoss()})
  }}
 }

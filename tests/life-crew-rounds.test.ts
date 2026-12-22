@@ -8,6 +8,12 @@ describe('optional matchday reels',()=>{
    expect(fixtures('md01-turnstile/help','find-my-people',false,false)).toEqual(['march','alley'])
    expect(fixtures('md01-turnstile/help','find-my-people',true,false)).toContain('convoy')
    expect(fixtures('md14-three-rows/hand','drum-tempo',true,false)).not.toContain('quiz')
+   for(const [plan,act,game] of [
+     ['bio-hall/chairs','four-sightlines','ball'],['no-ticket/fence','four-sightlines','ball'],
+     ['first-noise/kiosk-first','coin-count','kiosk'],['six-short','crate-shift','care'],
+     ['hta-cup-stall/hand-it-over','last-bus','bus'],['lead-the-way','platform-run','bus'],
+     ['missing-square/play-for-it','penalty-wall','cup']
+   ] as const)expect(fixtures(plan,act,true,true)).not.toContain(game)
    expect(fixtures('first-noise/next-door','terrace-echo',false,false)).toEqual([])
  })
  for(const id of Object.keys(reels) as Id[])it(id+' can finish on all three levels and never pays twice',()=>{
