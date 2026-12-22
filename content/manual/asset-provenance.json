@@ -2872,6 +2872,27 @@
       "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
     },
     {
+      "key": "life-studio-objects-peugeot-404-open",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "vehicles/peugeot-404-open.glb",
+        "vehicles/peugeot-404-open-lod1.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/1a4b4cfdad074045aad63afae4c1e8c7",
+      "sourceTitle": "Peugeot 404 Pick-up · Mohamed Fsili · CC BY 4.0",
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
+    },
+    {
       "key": "life-studio-objects-vw-bus",
       "kind": "prop",
       "origin": "free-licence",
@@ -2956,6 +2977,27 @@
       "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
     },
     {
+      "key": "life-studio-objects-lada-04",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "vehicles/lada-04.glb",
+        "vehicles/lada-04-lod1.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/ba563a31b4754a66a5f0e7f893145922",
+      "sourceTitle": "VAZ-2104 FREE · sMoKi · CC BY 4.0",
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
+    },
+    {
       "key": "life-studio-objects-corolla-80",
       "kind": "prop",
       "origin": "free-licence",
@@ -3019,6 +3061,27 @@
       "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
     },
     {
+      "key": "life-studio-objects-sedan-86",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "vehicles/sedan-86.glb",
+        "vehicles/sedan-86-lod1.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/5c17c582ef9549798f694b660feea42a",
+      "sourceTitle": "Japanese sedan '86 - Low poly model · Daniel Zhabotinsky · CC BY 4.0",
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
+    },
+    {
       "key": "life-studio-objects-peugeot-205",
       "kind": "prop",
       "origin": "free-licence",
@@ -3061,6 +3124,27 @@
       "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
     },
     {
+      "key": "life-studio-objects-punto-95",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "vehicles/punto-95.glb",
+        "vehicles/punto-95-lod1.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/48db6facb4b64e99b60f36b8c01185e1",
+      "sourceTitle": "(FREE) 1995 Fiat Punto GT · Karol Miklas · CC BY 4.0",
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
+    },
+    {
       "key": "life-studio-objects-saloon-98",
       "kind": "prop",
       "origin": "free-licence",
@@ -3071,6 +3155,27 @@
       ],
       "sourceUrl": "https://sketchfab.com/3d-models/72f36689982a4066b4382a7c2b5ecaa4",
       "sourceTitle": "Suzuki Esteem 1998 (Saul Goodman version) · Artem P · CC BY 4.0",
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
+    },
+    {
+      "key": "life-studio-objects-saloon-04",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "vehicles/saloon-04.glb",
+        "vehicles/saloon-04-lod1.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/e4f9463f6e004b90bb977d12f6375b9c",
+      "sourceTitle": "Renault Logan 2004 · Denis Petrushin · CC BY 4.0",
       "treatment": [
         "simplify-mesh",
         "bake",
@@ -3103,6 +3208,69 @@
       "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
     },
     {
+      "key": "life-studio-objects-hatch-12",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "vehicles/hatch-12.glb",
+        "vehicles/hatch-12-lod1.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/055ff8a21b8d4d279debca089e2fafcd",
+      "sourceTitle": "Modern Hatchback - Low Poly model · Daniel Zhabotinsky · CC BY 4.0",
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
+    },
+    {
+      "key": "life-studio-objects-suv-15",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "vehicles/suv-15.glb",
+        "vehicles/suv-15-lod1.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/7674a3bd168a451daf73fc0a33d39589",
+      "sourceTitle": "2015 Hyundai Tucson · razor24 · CC BY 4.0",
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
+    },
+    {
+      "key": "life-studio-objects-bus-65",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "vehicles/bus-65.glb",
+        "vehicles/bus-65-lod1.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/c7cb694adeea44b2accb97946fb5d5e7",
+      "sourceTitle": "Bus USSR - low · Milionna · CC BY 4.0",
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
+    },
+    {
       "key": "life-studio-objects-bus-82",
       "kind": "prop",
       "origin": "free-licence",
@@ -3124,16 +3292,16 @@
       "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
     },
     {
-      "key": "life-studio-objects-bicycle-basket",
+      "key": "life-studio-objects-bus-05",
       "kind": "prop",
       "origin": "free-licence",
       "folder": "public/life/studio",
       "match": [
-        "street/bicycle-basket.glb",
-        "street/bicycle-basket-lod1.glb"
+        "vehicles/bus-05.glb",
+        "vehicles/bus-05-lod1.glb"
       ],
-      "sourceUrl": "https://sketchfab.com/3d-models/692d4d1536f647acb6c7f652a99ecca7",
-      "sourceTitle": "family bike · kreems · CC BY 4.0",
+      "sourceUrl": "https://sketchfab.com/3d-models/eb264cd5dfe54d71b7b92c9702351338",
+      "sourceTitle": "lowpoly bus · RyanTree · CC BY 4.0",
       "treatment": [
         "simplify-mesh",
         "bake",
@@ -3145,16 +3313,16 @@
       "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
     },
     {
-      "key": "life-studio-objects-moped",
+      "key": "life-studio-objects-bicycle-basket",
       "kind": "prop",
       "origin": "free-licence",
       "folder": "public/life/studio",
       "match": [
-        "street/moped.glb",
-        "street/moped-lod1.glb"
+        "street/bicycle-basket.glb",
+        "street/bicycle-basket-lod1.glb"
       ],
-      "sourceUrl": "https://sketchfab.com/3d-models/bb7549d851784b238b917ade58dad1c5",
-      "sourceTitle": "Moped - Vespa Piaggio Bravo · Fredrik Johansen · CC BY 4.0",
+      "sourceUrl": "https://sketchfab.com/3d-models/692d4d1536f647acb6c7f652a99ecca7",
+      "sourceTitle": "family bike · kreems · CC BY 4.0",
       "treatment": [
         "simplify-mesh",
         "bake",
@@ -3720,6 +3888,45 @@
         {
           "title": "Sack_v1 · TheDrone · CC BY 4.0",
           "url": "https://sketchfab.com/3d-models/f783ecf9285e409bb0aca8b4292fe153"
+        }
+      ],
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
+    },
+    {
+      "key": "life-studio-objects-set-home",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "street/set-home.glb",
+        "street/set-home-lod1.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/1a68fc8877b847c6834ea29a7e65de7a",
+      "sourceTitle": "Potted Plant · Gonçalo Miranda · CC BY 4.0",
+      "makers": [
+        {
+          "title": "Simple Soviet Wooden Chair · Artem P · CC BY 4.0",
+          "url": "https://sketchfab.com/3d-models/30861044fa0d4d0b858cdc9eaa843af4"
+        },
+        {
+          "title": "Old Rusted Bucket v3 · GameDev Nick · CC BY 4.0",
+          "url": "https://sketchfab.com/3d-models/ca0755cc9e2d4dfd920e51b6ca9e1243"
+        },
+        {
+          "title": "Pothos Potted Plant - Money Plant · AllQuad · CC BY 4.0",
+          "url": "https://sketchfab.com/3d-models/e9832f38484f4f85b3f9081b51fa3799"
+        },
+        {
+          "title": "Broom · Shedmon · CC BY 4.0",
+          "url": "https://sketchfab.com/3d-models/fd007cd7f27648678e263c137f30a6c8"
         }
       ],
       "treatment": [

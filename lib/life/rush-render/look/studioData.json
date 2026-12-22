@@ -91,6 +91,68 @@
    160
   ]
  },
+ "bus-05": {
+  "path": "vehicles/bus-05",
+  "size": [
+   2.687,
+   9.4,
+   3.281
+  ],
+  "tris": [
+   11269,
+   3599,
+   699
+  ],
+  "plates": {
+   "front": [
+    -4.705,
+    0.55,
+    0
+   ],
+   "rear": [
+    4.693,
+    0.7,
+    0
+   ]
+  },
+  "paints": [
+   "#e3e0d6"
+  ],
+  "from": 2007,
+  "to": 2030,
+  "bus": true
+ },
+ "bus-65": {
+  "path": "vehicles/bus-65",
+  "size": [
+   3.364,
+   9.2,
+   3.401
+  ],
+  "tris": [
+   11533,
+   3199,
+   695
+  ],
+  "plates": {
+   "front": [
+    -4.603,
+    0.625,
+    -7.4
+   ],
+   "rear": [
+    4.543,
+    0.7,
+    0
+   ]
+  },
+  "paints": [
+   "#d8cfb8"
+  ],
+  "from": 1950,
+  "to": 1981,
+  "bus": true
+ },
  "bus-82": {
   "path": "vehicles/bus-82",
   "size": [
@@ -346,6 +408,40 @@
   "to": 1984,
   "share": 0.6
  },
+ "hatch-12": {
+  "path": "vehicles/hatch-12",
+  "size": [
+   1.81,
+   4.04,
+   1.517
+  ],
+  "tris": [
+   9466,
+   2600,
+   504
+  ],
+  "plates": {
+   "front": [
+    -1.97,
+    0.409,
+    -12.1
+   ],
+   "rear": [
+    1.936,
+    0.891,
+    24.3
+   ]
+  },
+  "paints": [
+   "#e3e0d6",
+   "#a9acab",
+   "#8a2f26",
+   "#7f8485"
+  ],
+  "from": 2012,
+  "to": 2030,
+  "share": 1.3
+ },
  "hatch-87": {
   "path": "vehicles/hatch-87",
   "size": [
@@ -406,6 +502,40 @@
    520
   ]
  },
+ "lada-04": {
+  "path": "vehicles/lada-04",
+  "size": [
+   1.759,
+   4.12,
+   1.45
+  ],
+  "tris": [
+   12983,
+   2599,
+   739
+  ],
+  "plates": {
+   "rear": [
+    1.906,
+    0.73,
+    26.8
+   ],
+   "front": [
+    -2.066,
+    0.459,
+    -1.2
+   ]
+  },
+  "paints": [
+   "#e3e0d6",
+   "#d8cfb8",
+   "#8a2f26",
+   "#3f5a72"
+  ],
+  "from": 1985,
+  "to": 2003,
+  "share": 0.7
+ },
  "lada-05": {
   "path": "vehicles/lada-05",
   "size": [
@@ -449,8 +579,8 @@
   ],
   "tris": [
    13000,
-   2598,
-   922
+   2600,
+   936
   ],
   "plates": {
    "rear": [
@@ -465,10 +595,10 @@
    ]
   },
   "paints": [
+   "#e3e0d6",
    "#8a2f26",
    "#d8cfb8",
-   "#3f5a72",
-   "#e3e0d6"
+   "#6a4a38"
   ],
   "from": 1982,
   "to": 2002,
@@ -622,6 +752,40 @@
   "to": 2000,
   "share": 1
  },
+ "peugeot-404-open": {
+  "path": "vehicles/peugeot-404-open",
+  "size": [
+   2.564,
+   4.62,
+   1.543
+  ],
+  "tris": [
+   12610,
+   2596,
+   2283
+  ],
+  "plates": {
+   "front": [
+    -2.302,
+    0.36,
+    0
+   ],
+   "rear": [
+    2.279,
+    0.5,
+    0
+   ]
+  },
+  "paints": [
+   "#e3e0d6",
+   "#d8cfb8",
+   "#8fa9b5",
+   "#5f6e5a"
+  ],
+  "from": 1967,
+  "to": 2000,
+  "share": 0.8
+ },
  "plants-pots": {
   "path": "street/plants-pots",
   "size": [
@@ -663,6 +827,40 @@
    126
   ]
  },
+ "punto-95": {
+  "path": "vehicles/punto-95",
+  "size": [
+   1.93,
+   3.77,
+   1.744
+  ],
+  "tris": [
+   12970,
+   2599,
+   1125
+  ],
+  "plates": {
+   "front": [
+    -1.883,
+    0.4,
+    0
+   ],
+   "rear": [
+    1.878,
+    0.62,
+    0
+   ]
+  },
+  "paints": [
+   "#e3e0d6",
+   "#8a2f26",
+   "#a9acab",
+   "#5f6e5a"
+  ],
+  "from": 1995,
+  "to": 2014,
+  "share": 0.9
+ },
  "renault-4": {
   "path": "vehicles/renault-4",
   "size": [
@@ -696,6 +894,40 @@
   "from": 1966,
   "to": 1994,
   "share": 0.9
+ },
+ "saloon-04": {
+  "path": "vehicles/saloon-04",
+  "size": [
+   1.961,
+   4.25,
+   1.535
+  ],
+  "tris": [
+   13690,
+   2598,
+   480
+  ],
+  "plates": {
+   "front": [
+    -2.122,
+    0.42,
+    0
+   ],
+   "rear": [
+    2.133,
+    0.55,
+    0
+   ]
+  },
+  "paints": [
+   "#e3e0d6",
+   "#a9acab",
+   "#7f8485",
+   "#8a2f26"
+  ],
+  "from": 2005,
+  "to": 2024,
+  "share": 1
  },
  "saloon-10": {
   "path": "vehicles/saloon-10",
@@ -869,6 +1101,40 @@
   "to": 2001,
   "share": 0.8
  },
+ "sedan-86": {
+  "path": "vehicles/sedan-86",
+  "size": [
+   1.797,
+   4.4,
+   1.344
+  ],
+  "tris": [
+   12756,
+   2600,
+   1012
+  ],
+  "plates": {
+   "rear": [
+    2.169,
+    0.42,
+    -38.8
+   ],
+   "front": [
+    -2.191,
+    0.42,
+    0
+   ]
+  },
+  "paints": [
+   "#e3e0d6",
+   "#8a2f26",
+   "#7f8485",
+   "#2b3a55"
+  ],
+  "from": 1986,
+  "to": 2004,
+  "share": 1
+ },
  "set-build": {
   "path": "street/set-build",
   "size": [
@@ -944,6 +1210,20 @@
    "#7a3830"
   ]
  },
+ "set-home": {
+  "path": "street/set-home",
+  "size": [
+   2.485,
+   0.851,
+   1.35
+  ],
+  "tris": [
+   16000,
+   3189,
+   768
+  ],
+  "two": true
+ },
  "set-market": {
   "path": "street/set-market",
   "size": [
@@ -1014,6 +1294,40 @@
    1900,
    340
   ]
+ },
+ "suv-15": {
+  "path": "vehicles/suv-15",
+  "size": [
+   2.056,
+   4.48,
+   1.641
+  ],
+  "tris": [
+   14000,
+   2598,
+   972
+  ],
+  "plates": {
+   "rear": [
+    2.216,
+    0.734,
+    7.3
+   ],
+   "front": [
+    -2.247,
+    0.444,
+    0
+   ]
+  },
+  "paints": [
+   "#e3e0d6",
+   "#a9acab",
+   "#2a2b2d",
+   "#2b3a55"
+  ],
+  "from": 2016,
+  "to": 2030,
+  "share": 1.3
  },
  "vw-bus": {
   "path": "vehicles/vw-bus",
