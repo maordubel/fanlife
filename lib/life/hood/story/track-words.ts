@@ -358,8 +358,16 @@ export const TRACK_WORDS: Record<string, string> = {
   'story.m.hta-sixteen-years.c': 'The last kick.', 'story.m.hta-sixteen-years.c.tell-it': 'Tell him', 'story.m.hta-sixteen-years.c.let-him-hear': 'Let him hear it', 'story.m.hta-sixteen-years.c.turn-away': 'Turn away with him',
   'story.m.hta-sixteen-years.aftermath': 'Whoever could not look heard it from you.', 'story.keep.cup-ticket': 'A cup ticket',
   'story.miss.hta-sixteen-years': 'The roar came while you were still at the gates.', 'story.miss.hta-sixteen-years.hint': '“The ticket’s on the shelf by the door.”',
-  'story.m.hta-four-days.title': 'Four Days', 'story.m.hta-four-days.offer': '“Find me in that crowd. You know my watch.”', 'story.m.hta-four-days.again': '“The watch.”', 'story.m.hta-four-days.done': '“There you are.”',
-  'story.m.hta-four-days.a.crowd': 'Into the crowd, find his hand', 'story.m.hta-four-days.a.the-steps': 'Watch from the steps', 'story.s.hta-four-days.crowd': '“Here!”', 'story.s.hta-four-days.the-steps': '“From up here you see everything.”', 'story.s.hta-four-days.end': '“Four days. Then the next one.”',
+  'story.m.hta-four-days.title': 'Four Days', 'story.m.hta-four-days.offer': '“The Hatikva quarter tonight. My watch strap’s gone: tape it. Then find me. You know my watch.”', 'story.m.hta-four-days.again': '“The tape. Then the watch.”', 'story.m.hta-four-days.done': '“There you are.”',
+  'story.m.hta-four-days.a.crowd': 'Into the crowd, find the taped watch', 'story.m.hta-four-days.a.the-steps': 'The away end’s steps, with the lads',
+  // the lads' word at home is only the invitation; the view and their game are at the ground, once he is there (title-night.ts → MEETS_AT_GROUND)
+  'story.s.hta-four-days.the-steps': '“Away end tonight. Top step, with us.”',
+  'story.s.hta-four-days.view': '“Top step. From up here, you see everything.”',
+  // in the closing minutes, before the whistle, the end goes over the fence: seen as the crowd moving, never a fight; he
+  // stays, kept by the one beside him (title-night.ts → titleTick), and then the whistle
+  'story.s.hta-four-days.kept.see': 'The end spills onto the grass.',
+  'story.s.hta-four-days.kept.dad': '“Not the grass. We see it from here.”',
+  'story.s.hta-four-days.kept.mate': '“Sit. Let them run. We’ve got four days.”',
   'story.m.hta-four-days.c': 'Everybody has a watch.', 'story.m.hta-four-days.c.his-hand': 'His hand', 'story.m.hta-four-days.c.from-the-steps': 'The steps',
   'story.m.hta-four-days.aftermath': 'A view from the steps is written down too.',
   'story.miss.hta-four-days': 'You found him after the whistle.', 'story.miss.hta-four-days.hint': '“Left of the gate. Always left.”',

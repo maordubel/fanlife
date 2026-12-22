@@ -9,7 +9,7 @@ import {nearby as signalAt} from '@/lib/life/hood/district/secrets'
  * `rush-render/stage.ts` the picture. This file owns the input and wires them; every string comes from `lib/life/hood/words.ts`.
  * Nothing here ends the game: a device that cannot draw the street shows a card, nothing else is a fail state.
  */
-import {leaveCompany,walkTogether,type Company} from '@/lib/life/hood/district/company'
+import {leaveBeside,leaveCompany,stayBeside,walkTogether,type Beside,type Company} from '@/lib/life/hood/district/company'
 import {clue, deadline, fare, rides, type Ride} from '@/lib/life/hood/journey'
 import {firstUse, FIRST_USE_MS, replayTips, type FirstUse} from '@/lib/life/hood/firstUse'
 import {idsOfYears, yearsOfSave} from '@/lib/life/hood/kitIds'
@@ -89,7 +89,7 @@ import {loadStep} from '@/lib/life/hood/matchday'
 import {mapStep, savedLayout} from '@/lib/life/hood/story/pace'
 import {afterLeaving, onTheRadio, chapterEnd, liveFlag, liveKeep, liveKept, due as liveDue, liveCue, liveLine, minuteAt, timeline, MATCH_SECONDS, BIG_MATCH_SECONDS, type LiveEv, type Timeline, type Way as LiveWay} from '@/lib/life/hood/liveMatch'
 import {chapter as chapterOf, MATCHDAY, missionById, stageOf as stageOfAge, storyWord} from '@/lib/life/hood/story'
-import {walkTo, startAt as lifeAt, applyEffect, beatsAfter, carried, closeTalk, complicationTalk, finishStory, focusOf, giversOf, keepOff, newPlay, openingBeat, planKey, stepDone, storyLevel, storyTalk, syncOffers, wantsClose, wantsComplication, type Beat, type StoryPlay} from '@/lib/life/hood/story/play'
+import {holdAfter, withoutDrop, walkTo, startAt as lifeAt, applyEffect, beatsAfter, carried, closeTalk, complicationTalk, finishStory, focusOf, giversOf, keepOff, newPlay, openingBeat, planKey, stepDone, storyLevel, storyTalk, syncOffers, wantsClose, wantsComplication, type Beat, type StoryPlay} from '@/lib/life/hood/story/play'
 import {castFace, loadFlow, pick, PLATE_HINT, urlOf, type FlowManifest} from '@/lib/life/hood/flowRef'
 import {CLUB_TOWN, TOWN_PEOPLE} from '@/lib/life/flowArtSpec'
 import type {ArchiveRef} from '@/lib/life/universal/types'
@@ -109,7 +109,7 @@ import {streetLine, type StreetWho} from '@/lib/life/hood/streetTalk'
 import {atBarrier, inStand, inTunnel, onWalkway, pitchCentre, walkwaySpot} from '@/lib/life/hood/places/stand'
 import {terraceFlags, type Terrace} from '@/lib/life/hood/terrace'
 import {concourseOf, metFlag} from '@/lib/life/hood/concourse'
-import {endNameKey, routeCallback, routeFlags, routeFor, routeOfMission, standAtGate, standRoute, turnBack, type Stand, type StandRoute} from '@/lib/life/hood/standRoute'
+import {awayNight, endNameKey, nightGround, routeCallback, routeFlags, routeFor, routeOfMission, standAtGate, standRoute, turnBack, type Stand, type StandRoute} from '@/lib/life/hood/standRoute'
 import {ConcourseBar, PitchBar, TerraceBar} from './StandBars'
 import {CityMap} from './CityMap'
 import {CITY_TODAY, cityOf} from '@/lib/life/hood/city'
@@ -125,7 +125,9 @@ import {EndCard} from './EndCard'
 import {TableCard} from './TableCard'
 import {tableOpenFor, tableView} from '@/lib/life/hood/story/heist'
 import {BACK_IN_TIME, dayLines} from '@/lib/life/hood/story/matchday-day'
+import {KEPT_SEE_LINE, TITLE_NIGHT, arrivalLine, besideNow, keptBack, keptFlag, keptPhase, metFlag as titleMet, titleTick, viewOwed} from '@/lib/life/hood/story/title-night'
 import {RAISE_FOR, arrivesAt, holdWord, isMatchScene, nightAtEnd, raiseNow, sceneOfId, surgeNow} from '@/lib/life/hood/story/matchday-scenes'
+import {barrierSpot} from '@/lib/life/hood/story/job'
 import {ahead as aheadOf, applyEffects, nextMissions as offersOf} from '@/lib/life/hood/story/director'
 import {radioFlag, radioNow, seasonOnRadio} from '@/lib/life/hood/streetRadio'
 import {STREET_KEEPS, mendedOf, oldManNight, rivalAtTheEnd} from '@/lib/life/hood/streetPeople'
@@ -197,7 +199,7 @@ import {ActCard} from './ActCard'
 import {ActWorld} from './acts3d/ActWorld'
 import {anchorFor, anchorInCity, def3d, isInWorld, toLocal, type ArenaFrame} from '@/lib/life/hood/acts3d'
 import {actVariant, type ActId} from '@/lib/life/hood/story/script'
-import {wayActNow, wayActVariant, wayStage, wordAct} from '@/lib/life/hood/story/way-acts'
+import {gameAfterTalk, wayActNow, wayActVariant, wayStage} from '@/lib/life/hood/story/way-acts'
 import {actLevel, type ActResult} from '@/lib/life/hood/acts/acts'
 import {missionActEffects} from '@/lib/life/hood/story/script/act-owner'
 import {reactionKey, sprayPalette, type SprayResult} from '@/lib/life/hood/spray'
@@ -278,6 +280,8 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
   const cityD = sl.level.hood?.city?.district ?? null, sights = useMemo(() => cityD ? sightsOf(cityD) : [], [cityD]), sightSeen = useRef(new Set<SightId>())
   const coastPts = useMemo(() => (cityD?.coast ?? []).flat(), [cityD])
   const companyRef=useRef<Company|null>(null)
+  /** the one beside him on the title night (district/company.ts → stayBeside, story/title-night.ts → besideNow) */
+  const besideRef=useRef<Beside|null>(null), /** the QA stand's title beat (`__hoodTitle`): who it put beside him */ qaBeside=useRef<string|null>(null)
   const rideMode = useRef<Ride>('walk')
   const [, refreshRide] = useState(0)
   const race = useRef<{id:PlaceId; left:number; half:number; close:boolean; band:number; x:number; z:number} | null>(null)
@@ -645,7 +649,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
     return () => { live = false; window.clearTimeout(cloudT.current) }
   }, [club.id, pushCloud])
   const freshRun = useCallback((p: StoryPlay = newPlay()) => {
-    leaveCompany(companyRef.current);companyRef.current=null
+    leaveCompany(companyRef.current);companyRef.current=null;leaveBeside(besideRef.current);besideRef.current=null;qaBeside.current=null
     runRef.current = startHood(level)
     gateCutAt.current = -1e9; gateNights.current.clear(); turnAt.current = -1e9
     routeRef.current = null; setRouteNow(null); standMode.current = 'family'
@@ -813,8 +817,11 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
         script = {...script, start: 'street', nodes: {...script.nodes, street: {id: 'street', who, line: 'say:street', ...(choices ? {choices} : {next: script.start})}}}
       }
     }
+    // a night held at the barrier is not left by a word (play.ts → withoutDrop)
+    if (holdRef.current) script = withoutDrop(script)
     setTalk({script, id: script.start}); go({t: 'talk'})
   }, [go, nights, club.things, club.born, slipToday, dadName, storyFor, playStory, discoverCity])
+  const openTalkRef = useRef(openTalk); openTalkRef.current = openTalk
   /** the act a step's line opened (ActCard), and the line said last */
   const [playAct, setAct] = useState<ActId | null>(null)
   /** an act open in the street (acts3d) or on its card keeps the screen 'playing': the street's own openings ask this too, never only the screen
@@ -1405,7 +1412,14 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
             if (mm && isMatchScene(mid) && arrivesAt({key: run.level.steps[e.next - 1]?.key, last: e.next === j.from + j.steps, stays: !!mm.approaches.find(x => x.id === ap)?.stays})) raiseRef.current = {until: performance.now() / 1000 + RAISE_FOR, lifted: false} }
           // the way's own game opens on the step it belongs to (way-acts.ts): the thing fetched is used, the place reached is played
           { const pl = playRef.current, [mid, ap] = (pl.plan ?? '').split('/'), mm = mid ? missionById(mid) : null, wa = wayActNow(mm, ap, e.next - 1 - j.from)
-            if (wa && mm && mm.approaches.find(x => x.id === ap)?.steps[wa.at]?.do !== 'talk' && !pl.state.flags[`act:${mid}`]) setAct(wa.act) } }
+            if (wa && mm && mm.approaches.find(x => x.id === ap)?.steps[wa.at]?.do !== 'talk' && !pl.state.flags[`act:${mid}`]) setAct(wa.act) }
+          // the title night's lads meet him at the ground (title-night.ts → MEETS_AT_GROUND): beside him on the top step, the
+          // view said there, and their game opens when it has been said (endTalk); the word at home was only the invitation
+          { const pl = playRef.current, [mid, ap] = (pl.plan ?? '').split('/'), mm = mid ? missionById(mid) : null, line = arrivalLine(mm, ap)
+            if (mm && line && run.level.steps[e.next - 1]?.key === 'story.o.reach.ground' && !pl.state.flags[titleMet(mm.id)]) {
+              setPlay({...pl, state: {...pl.state, flags: {...pl.state.flags, [titleMet(mm.id)]: 'met'}}})
+              const by = besideNow(mm, ap, {met: true, held: false, over: false}); besideRef.current = stayBeside(besideRef.current, run, by, 0)
+              if (by) openTalkRef.current(by, line) } } }
         persist()
       } else if (e.k === 'pickup') {
         // a sticker in the street is a man who wore the shirt in the year this life has reached (THE ALBUM's own stickers)
@@ -1474,11 +1488,19 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
         else if (o.night && nights[o.night]) window.setTimeout(() => { if (shellRef.current.screen === 'playing') { setBeats([{k: 'watch', mission: o.night!, night: nights[o.night!]!}]); go({t: 'story'}) } }, 900)
       } }
     { const say = sayRef.current, pl = playRef.current; sayRef.current = null
+      // the title night (title-night.ts): the kept line and the lads' view are over once their word is (a reload while
+      // either is open finds it still owed, and it is said again)
+      { const [mid, ap] = (pl.plan ?? '').split('/'), mm = mid ? missionById(mid) : null, kb = keptBack(mm, ap)
+        let fl = pl.state.flags
+        if (mm && kb && say === kb.line && keptPhase(fl, mm.id) === 'saying') fl = {...fl, [keptFlag(mm.id)]: 'said'}
+        if (mm && say && say === arrivalLine(mm, ap) && fl[titleMet(mm.id)] === 'met') fl = {...fl, [titleMet(mm.id)]: 'viewed'}
+        if (fl !== pl.state.flags) setPlay({...pl, state: {...pl.state, flags: fl}}) }
       // a step's line that opens an act, or a way that is a word with somebody: its game plays when the word is said (way-acts.ts → wordAct)
-      if (pl.plan && !pl.state.flags[`act:${pl.plan.split('/')[0]}`]) { const [mid, ap] = pl.plan.split('/'), a = wordAct(missionById(mid!) ?? null, ap, say); if (a) setAct(a) } }
+      // (a way met at the ground plays its game after the line said there, never after the invitation at home: way-acts.ts → gameAfterTalk)
+      if (pl.plan && !pl.state.flags[`act:${pl.plan.split('/')[0]}`]) { const [mid, ap] = pl.plan.split('/'), a = gameAfterTalk(missionById(mid!) ?? null, ap, say); if (a) setAct(a) } }
     window.setTimeout(persist, 0)
     afterward()
-  }, [go, persist, afterward, showBanner, w, playBridge, nights, openWorker, club.id])
+  }, [go, persist, afterward, showBanner, w, playBridge, nights, openWorker, club.id, setPlay])
   const onGo = useCallback(() => { if (!talk) return; const s = advance(talk.script, talk.id); if (s.node) setTalk({...talk, id: s.node.id}); else endTalk() }, [talk, endTalk])
   const handledTalk=useRef<typeof talk>(null)
   const onChoose = useCallback((i: number) => {
@@ -1520,7 +1542,9 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
       openAt.current = performance.now(); performance.mark('life:accept'); setOpening(true)
     } else if (a?.k === 'day') { showBanner(a.events.some(e => e.k === 'week') ? 'major' : 'minor', w(`story.day.${out.play.state.day}`), a.events.some(e => e.k === 'week') ? w('story.banner.week') : undefined); setJobState(run.job); dirty = true }
     else if (a?.k === 'skipped') { pendingDone.current = true; setJobState(run.job); dirty = true }
-    else if (a?.k === 'dropped') { missRef.current = null; setJobState(run.job); setObjIx(-1); dirty = true }
+    else if (a?.k === 'dropped') { missRef.current = null; setJobState(run.job); setObjIx(-1); dirty = true
+      // a dropped mission takes its held night with it: no full time lands later on no plan (play.ts → holdAfter)
+      if (holdRef.current && !holdAfter(a, holdRef.current)) { holdRef.current = null; matchEnd.current = null; pendingDone.current = false; outSince.current = null; setMatchMin(null) } }
     // the table sat at for the first time: it opens at once
     if (s.effect && /^story:heist:.+:table$/.test(s.effect) && out.play !== before) window.setTimeout(() => setTableOn(true), 0)
     // one save per accept: endTalk saves when the talk ends here; a talk that goes on saves once, deferred
@@ -1657,13 +1681,16 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
     const mission = pl.plan?.split('/')[0] ?? null
     // the story's own nights keep their stand whichever door he used; otherwise the gate he walked through decides
     const stand = standAtGate(gate, {age: pl.state.age, mission, approach: pl.plan?.split('/')[1] ?? null})
-    const r = standRoute(club.id, stand, {endName: endNameRef.current})
+    // a night away (the archive has us as the away side): no gate of ours to name or to play (rule life-gate-numbers)
+    const ground = nightGround(mission ? nights[mission] : null), away = ground !== 'home'
+    const r = standRoute(club.id, stand, {endName: endNameRef.current, away: ground === 'home' ? null : ground})
     routeRef.current = {night, locked: true, called: true}; standMode.current = stand; setRouteNow(r)
     setPlay({...pl, state: {...pl.state, flags: {...pl.state.flags, ...routeFlags(stand, night, mission)}}}); window.setTimeout(persist, 0)
     // the gate beat. A scripted mission (cinema/gate.ts GATE_MISSIONS) keeps its own: played already if he came in by the
     // door, or played by the 'ground' arrival as the cut lands him inside the ground's place (the stub torn, its reel, the
     // half ticket), so the route neither plays a beat over it nor marks it played. Every other night gets its stand's gate.
     if (mission && GATE_MISSIONS.includes(mission)) cue(r.cue)
+    else if (away) cue(r.cue)
     else { const gc = gateOnRoute(club.id, stand, night, r.cue, halfTicket({choice: pl.choice, flags: pl.state.flags}))
       const cn = cinemaRef.current, slot = reelGate(gc); if (cn && slot && cn.hasReel(slot)) cn.reel(slot, () => cinemaRef.current?.push(gateCut(gc))); else cn?.push(gateCut(gc)) }
     // the match cut: from the gate to the tunnel's mouth, the walkway a step ahead
@@ -1888,6 +1915,15 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
   useEffect(() => { if (probe && ready) (window as unknown as {__hoodHero?: unknown}).__hoodHero = () => { const s = runRef.current?.sim, st = stageRef.current; return st && s ? [[-0.35, 0, -0.35], [0.35, 0, 0.35], [-0.35, 1.8, 0.35], [0.35, 1.8, -0.35]].map(([dx, dy, dz]) => st.project(s.x + dx!, dy!, s.z + dz!)) : null } }, [probe, ready])
   // the test stand: arrive on a match scene where he stands (the scene's thing up, the end's song owed until the stand is in view)
   useEffect(() => { if (probe && ready) (window as unknown as {__hoodSurge?: unknown}).__hoodSurge = (id: string, at?: {x: number; z: number; heading: number}) => { if (at && runRef.current) Object.assign(runRef.current.sim, at); qaScene.current = id; raiseRef.current = {until: performance.now() / 1000 + RAISE_FOR, lifted: false}; return isMatchScene(id) } }, [probe, ready])
+  // the QA stand's title night (rule life-title-night-2000): him at the barrier, the one his way went with beside him, and
+  // the beat (the end spilling onto the grass, then the line) or the lads' view on the top step, for the frames on the runner
+  useEffect(() => { if (probe && ready) (window as unknown as {__hoodTitle?: unknown}).__hoodTitle = (way: string, what: 'kept' | 'view' = 'kept') => {
+    const m = missionById(TITLE_NIGHT), r = runRef.current, sp = barrierSpot(level), kb = keptBack(m, way), line = what === 'view' ? arrivalLine(m, way) : kb?.line
+    if (!m || !r || !sp || !kb || !line) return false
+    Object.assign(r.sim, {x: sp.x, z: sp.z, vx: 0, vz: 0, heading: Math.PI})
+    qaBeside.current = kb.by; besideRef.current = stayBeside(besideRef.current, r, kb.by, 0)
+    if (what === 'kept') { cue('roar'); raiseRef.current = {until: performance.now() / 1000 + RAISE_FOR, lifted: false}; showBanner('major', w(KEPT_SEE_LINE)) }
+    openTalkRef.current(kb.by, line); return true } }, [probe, ready]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (probe && ready) (window as unknown as {__hoodGl?: unknown}).__hoodGl = () => ({...stageRef.current?.stats(), clock: clockLabel(clockRef.current)}); if (probe && ready) (window as unknown as {__hoodProfile?: unknown}).__hoodProfile = (byCalls?: boolean) => stageRef.current?.profile(byCalls); if (probe && ready) (window as unknown as {__hoodPeople?: unknown}).__hoodPeople = (r?: number) => stageRef.current?.people(r); if (probe && ready) (window as unknown as {__hoodPick?: unknown}).__hoodPick = (x: number, y: number) => stageRef.current?.pick(x, y); if (probe && ready) { const wv = window as unknown as {__hoodPrograms?: unknown; __hoodTextures?: unknown}; wv.__hoodPrograms = () => stageRef.current?.programs(); wv.__hoodTextures = () => stageRef.current?.textures() } if (probe && ready) { (window as unknown as {__hoodBills?: unknown}).__hoodBills = () => stageRef.current?.bills(); (window as unknown as {__hoodStickers?: unknown}).__hoodStickers = () => stageRef.current?.stickerFaces(); (window as unknown as {__hoodShirt?: unknown}).__hoodShirt = () => stageRef.current?.shirt(); (window as unknown as {__hoodPortrait?: unknown}).__hoodPortrait = (p: Parameters<NonNullable<typeof stageRef.current>['portrait']>[0]) => stageRef.current?.portrait(p) ?? null } }, [probe, ready])
 
   /* the loop: fixed steps for the simulation, one picture per frame */
@@ -1961,6 +1997,12 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
           if(discoverCity && shellRef.current.screen==='playing' && !pg0 && !busRef.current && !driving){
             companyRef.current=walkTogether(companyRef.current,run,playRef.current.plan,STEP)
           }
+          // the title night (rule life-title-night-2000): the one his way went with stands beside him from where they meet
+          // (the ground, or the barrier) to the whistle, so the beat is said a step away, never across town
+          { const pl = playRef.current, [mid, ap] = (pl.plan ?? '').split('/'), hd = holdRef.current
+            const mm = mid === TITLE_NIGHT || hd === TITLE_NIGHT ? missionById(TITLE_NIGHT) : null
+            const by = qaBeside.current ?? (mm ? besideNow(mm, ap, {met: !!pl.state.flags[titleMet(TITLE_NIGHT)], held: hd === TITLE_NIGHT, over: !!matchEnd.current}) : null)
+            if (by || besideRef.current) besideRef.current = stayBeside(besideRef.current, run, by, shellRef.current.screen === 'playing' ? STEP : 0) }
           const mode = rideMode.current
           const mounted = discoverCity && mode !== 'walk' && !run.lastPlace && !insideRef.current && !wk && !pg0 &&
             !busRef.current && !driving && !input.act && !run.sim.holding && !level.escort &&
@@ -2093,13 +2135,26 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
               goalLine.current = lineOf(Lv, first, 'seen'); playFilm('the-goal', () => sayLive(Lv, [first], 'seen'), Lv.of); sayLive(Lv, evs.filter(e => e !== first), 'seen', 1200) }
             else sayLive(Lv, evs, seen ? 'seen' : 'heard')
             window.setTimeout(persist, 0) } }
+        // the lads' view still owed after a reload (title-night.ts → viewOwed): beside him again, and the line again
+        if (fno % 10 === 5 && scr === 'playing' && !filmRef.current && !actOpen.current) { const pl = playRef.current, [mid, ap] = (pl.plan ?? '').split('/'), mm = mid === TITLE_NIGHT ? missionById(mid) : null, vl = viewOwed(pl.state.flags, mm, ap)
+          if (mm && vl) { const by = besideNow(mm, ap, {met: true, held: false, over: false}); besideRef.current = stayBeside(besideRef.current, run, by, 0); if (by) openTalkRef.current(by, vl) } }
         // the chapter finishes at full time, or when he walks out of the ground with only what he has lived (liveMatch.ts → chapterEnd)
         { const hd = holdRef.current, Lh = liveM.current
           if (hd && sp && Lh && Lh.of === hd && fno % 10 === 0 && scr === 'playing') {
             if (Lh.t0 === null) Lh.t0 = sim.t   // (the kick-off of the day was spent before: the match starts now)
             const sec = sim.t - Lh.t0, inGround = inStand(sp, sim.x, sim.z) || atBarrier(sp, sim.x, sim.z)
             if (inGround) outSince.current = null; else if (outSince.current === null) outSince.current = sim.t
-            const end = chapterEnd({sec, seconds: Lh.tl.seconds, sent: Lh.sent, total: Lh.tl.events.length, outFor: outSince.current === null ? 0 : sim.t - outSince.current})
+            const outFor = outSince.current === null ? 0 : sim.t - outSince.current
+            // the title night (rule life-title-night-2000): in the closing minutes the end spills onto the grass and the one beside
+            // him keeps him where he is, a beat on the match clock (titleTick), once; the whistle waits for it
+            const kb = keptBack(missionById(hd), playRef.current.plan?.split('/')[1])
+            let end = kb ? null : chapterEnd({sec, seconds: Lh.tl.seconds, sent: Lh.sent, total: Lh.tl.events.length, outFor})
+            if (kb) { const cur = playRef.current, ph0 = keptPhase(cur.state.flags, hd)
+              const tk = titleTick({phase: ph0, sec, seconds: Lh.tl.seconds, sent: Lh.sent, total: Lh.tl.events.length, outFor, inGround, playing: true, busy: !!filmRef.current || actOpen.current || !!cineRef.current})
+              if (tk.phase && tk.phase !== ph0) { setPlay({...cur, state: {...cur.state, flags: {...cur.state.flags, [keptFlag(hd)]: tk.phase}}}); window.setTimeout(persist, 0) }
+              if (tk.do === 'see') { cue('roar'); raiseRef.current = {until: performance.now() / 1000 + RAISE_FOR, lifted: false}; showBanner('major', w(KEPT_SEE_LINE)) }
+              if (tk.do === 'say') openTalkRef.current(kb.by, kb.line)
+              end = tk.end }
             if (end) { holdRef.current = null; matchEnd.current = end; pendingDone.current = true; setMatchMin(null)
               // the walk home, once he is back in the street: only after a night lived to the whistle, and it prints nothing of it (film.ts → walkHomeOf)
               { const wh = walkHomeOf({lived: end === 'full-time', ours: Lh.tl.ours, theirs: Lh.tl.theirs}); if (wh && !bridgeSeen.current.has(`home:${Lh.key}`)) { bridgeSeen.current.add(`home:${Lh.key}`); { const s0 = playRef.current.state; bridgeQ.current.push({id: wh, out: true, until: dayIndex(s0.week, s0.day) + 1}) } } }
@@ -2121,13 +2176,14 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
             if (!rt.locked) {
               standMode.current = storyStand()
               // the callback: as he nears the ground, where he stood the last home night (once)
-              if (!rt.called && sim.z >= sp.wallZ && sim.z < sp.wallZ + 40) { rt.called = true; const last = routeCallback(st0.flags, night)
+              const awayNow = awayNight(nights[playRef.current.plan?.split('/')[0] ?? ''])
+              if (!rt.called && sim.z >= sp.wallZ && sim.z < sp.wallZ + 40) { rt.called = true; const last = awayNow ? null : routeCallback(st0.flags, night)
                 if (last) { const rc = standRoute(club.id, last, {endName: endNameRef.current}); showBanner('minor', w(rc.callback, rc.gate ? {gate: rc.gate} : undefined)) } }
               // the other real gate in the street (Gate 7 at Bloomfield, owner decision 1): the one street trigger, with every
               // guard (playing, no film, not on the bus or driving, the ground open, once a night, 5 s after a cut)
               // A gate that is not his tonight (a child at Gate 5, a story night for the other stand) turns him back toward
               // the right one with a short line (standRoute.ts turnBack); he is never let in at one and told it was the other.
-              const who = {age: st0.age, mission: playRef.current.plan?.split('/')[0] ?? null, approach: playRef.current.plan?.split('/')[1] ?? null}
+              const who = {age: st0.age, mission: playRef.current.plan?.split('/')[0] ?? null, approach: playRef.current.plan?.split('/')[1] ?? null, away: awayNow}
               const sendBack = (tb: {key: string; gate: string | null}) => { if (sim.t - turnAt.current > 6) { turnAt.current = sim.t; cue('door'); showBanner('minor', w(tb.key, tb.gate ? {gate: tb.gate} : undefined)) } }
               if (extraGate && scr === 'playing' && !filmRef.current && !busRef.current && !carRef.current?.driving && !groundShut()
                 && !gateNights.current.has(night) && sim.t - gateCutAt.current > 5 && atStreetGate(extraGate, sim.x, sim.z) && !inStand(sp, sim.x, sim.z)) {
@@ -2816,7 +2872,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
     const sl8 = b.night ? view(b.night, 'result').slate : null
     const archive = b.night && sl8 ? {kicker: w(b.approach === 'radio' || b.approach === 'next-door' ? 'story.archive.radio' : 'story.archive.paper'), date: sl8.date ? slateDate(sl8.date) : null, result: sl8.result, title: sl8.title, titleLocale: sl8.titleLocale, source: sl8.publisher ? w('story.archive.source', {publisher: sl8.publisher}) : null} : null
     const art = d.kept.map(k => (k === 'shirt' ? wornCard : null) ?? workerProp(`keep:${k}`)).find(Boolean) ?? workerDoc(b.mission, club.town)
-    return {kind: 'aftermath', kicker: w('story.aftermath'), title: w(`story.m.${b.mission}.title`), lines: [w(remembered(play.state, `story.m.${b.mission}.aftermath`)), ...afterLines(play.state, b.mission).map(k => w(k)), ...heistLines(play.state, b.mission).map(k => w(k)), ...dayLines(b.mission, b.approach).map(k => w(k)), ...(matchdayCard(play.state.flags, b.mission) ? mdText(matchdayLines(play.state.flags, b.mission, cardGate(club.id, b.mission, play.state.flags)), l => w(l.key, {...(l.vars ?? {}), ...(l.who ? {who: names[l.who] ?? w(`hood.who.${l.who}`)} : {})})) : knewHow(play.state.flags, b.mission) ? [w(`hood.knew.${knewHow(play.state.flags, b.mission)}`)] : []), ...((s0 => s0 ? [(rr => w(rr.after, rr.gate ? {gate: rr.gate} : undefined))(standRoute(club.id, s0))] : [])(routeOfMission(play.state.flags, b.mission))), ...(noteHow(play.state.flags, b.mission) ? [w(`hood.note2.${noteHow(play.state.flags, b.mission)}`)] : []), ...(momentOf(play.state, b.mission) ? [w(`story.moment.${b.mission}.${momentOf(play.state, b.mission)}.after`)] : []), ...(chips.length ? [] : [w('story.delta.none')])], chips, archive, plate: plateFor(b.mission, 1), art, paper: archive ? WORKER_PAPER : null, go: w('story.card.continue'), remember: {label: w(play.state.flags[`memory:${b.mission}`] ? 'story.card.remembered' : 'story.card.remember'), done: !!play.state.flags[`memory:${b.mission}`]}}
+    return {kind: 'aftermath', kicker: w('story.aftermath'), title: w(`story.m.${b.mission}.title`), lines: [w(remembered(play.state, `story.m.${b.mission}.aftermath`)), ...afterLines(play.state, b.mission).map(k => w(k)), ...heistLines(play.state, b.mission).map(k => w(k)), ...dayLines(b.mission, b.approach).map(k => w(k)), ...(matchdayCard(play.state.flags, b.mission) ? mdText(matchdayLines(play.state.flags, b.mission, cardGate(club.id, b.mission, play.state.flags)), l => w(l.key, {...(l.vars ?? {}), ...(l.who ? {who: names[l.who] ?? w(`hood.who.${l.who}`)} : {})})) : knewHow(play.state.flags, b.mission) ? [w(`hood.knew.${knewHow(play.state.flags, b.mission)}`)] : []), ...((s0 => s0 ? [(rr => w(rr.after, rr.gate ? {gate: rr.gate} : undefined))(standRoute(club.id, s0, {away: (g => g === 'home' ? null : g)(nightGround(nights[b.mission]))}))] : [])(routeOfMission(play.state.flags, b.mission))), ...(noteHow(play.state.flags, b.mission) ? [w(`hood.note2.${noteHow(play.state.flags, b.mission)}`)] : []), ...(momentOf(play.state, b.mission) ? [w(`story.moment.${b.mission}.${momentOf(play.state, b.mission)}.after`)] : []), ...(chips.length ? [] : [w('story.delta.none')])], chips, archive, plate: plateFor(b.mission, 1), art, paper: archive ? WORKER_PAPER : null, go: w('story.card.continue'), remember: {label: w(play.state.flags[`memory:${b.mission}`] ? 'story.card.remembered' : 'story.card.remember'), done: !!play.state.flags[`memory:${b.mission}`]}}
   }
   // THE CUT (cut.ts): a long road to the next step is an edit, offered once a second while it holds; the arrival stays his
   const [cutOk, setCutOk] = useState(false), [cutN, setCutN] = useState(0)
