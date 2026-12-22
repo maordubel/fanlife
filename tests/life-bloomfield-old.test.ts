@@ -11,7 +11,7 @@ import {outsideShows} from '@/lib/life/rush-render/look/bloomfieldOld'
 import PLAN from '@/lib/life/hood/bloomfield/plan.json'
 import ROWS from '@/lib/life/hood/bloomfield/rows.json'
 import {CLUB_GATES} from '@/lib/life/hood/cinema/gate'
-import {isYellow} from '@/lib/isYellow'
+import {isYellowHex} from '@/lib/isYellow'
 
 /** rule docs/rules/life-bloomfield-before-the-rebuild.md */
 const ROOT = join(__dirname, '..'), read = (p: string) => readFileSync(join(ROOT, p), 'utf8')
@@ -87,6 +87,6 @@ describe('what it weighs', () => {
     expect(existsSync(join(ROOT, 'public/life/bloomfield/trim-color-1024.webp'))).toBe(true)
   })
   it('paints nothing yellow', () => {
-    for (const p of ['lib/life/rush-render/look/bloomfieldOld.ts', 'lib/life/rush-render/look/bloomfieldAsset.ts', 'lib/life/hood/bloomfield/slots.ts']) for (const h of read(p).match(/#[0-9a-f]{6}/gi) ?? []) expect(isYellow(h), `${p} ${h}`).toBe(false)
+    for (const p of ['lib/life/rush-render/look/bloomfieldOld.ts', 'lib/life/rush-render/look/bloomfieldAsset.ts', 'lib/life/hood/bloomfield/slots.ts']) for (const h of read(p).match(/#[0-9a-f]{6}/gi) ?? []) expect(isYellowHex(h), `${p} ${h}`).toBe(false)
   })
 })

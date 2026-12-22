@@ -84,6 +84,11 @@ w = bpy.data.worlds.new('w'); S.world = w; w.light_settings.distance = .25
 SW = {'Concrete034': (2.0, .9), 'Concrete044B': (2.0, .9), 'PaintedPlaster017': (2.0, .35), 'Metal049A': (1.0, .25)}
 metal = np.zeros((PY, 1), 'f4'); full = {k: np.zeros((PY, PX, 3), 'f4') for k in IM}
 for name, (foot, h) in T['bands'].items():
+    rows = slice(int(np.ceil(foot / W * PX)), int((foot + h) / W * PX)); r0, r1 = max(0, int((foot - .03) / W * PX)), min(PY, int((foot + h + .03) / W * PX) + 1); keep = out / f'band-{name}-{PX}.npz'
+    if keep.exists():                                                                                    # a band already baked by a run that was stopped (delete band-*.npz to bake it again)
+        d = np.load(keep); metal[r0:r1] = float(d['metal'])
+        for k in IM: full[k][r0:r1] = d[k].astype('f4')
+        continue
     u, v, z, c, ro, mt, grain = band(name, h); nv, nu = u.shape; e = .012                               # the source runs a little past its band, so no edge bleeds
     m = bpy.data.meshes.new(name); m.vertices.add(nu * nv); m.vertices.foreach_set('co', np.stack([u, v + foot, z], -1).astype('f4').ravel()); a = np.arange(nu * nv).reshape(nv, nu); F = np.stack([a[:-1, :-1], a[:-1, 1:], a[1:, 1:], a[1:, :-1]], -1).reshape(-1, 4); m.loops.add(F.size); m.loops.foreach_set('vertex_index', F.ravel().astype('i4')); m.polygons.add(len(F)); m.polygons.foreach_set('loop_start', np.arange(0, F.size, 4, dtype='i4')); m.polygons.foreach_set('use_smooth', np.ones(len(F), bool)); m.update()
     at = m.color_attributes.new('c', 'FLOAT_COLOR', 'POINT'); at.data.foreach_set('color', np.concatenate([c, ro[..., None]], -1).astype('f4').ravel()); o = bpy.data.objects.new(name, m); S.collection.objects.link(o)
@@ -92,7 +97,6 @@ for name, (foot, h) in T['bands'].items():
     geo = NN.new('ShaderNodeNewGeometry'); mp = NN.new('ShaderNodeVectorMath'); mp.operation = 'SCALE'; mp.inputs[3].default_value = 1 / size; L.new(geo.outputs['Position'], mp.inputs[0]); L.new(mp.outputs[0], gt.inputs[0]); bw = NN.new('ShaderNodeRGBToBW'); L.new(gt.outputs[0], bw.inputs[0])
     mr = NN.new('ShaderNodeMapRange'); mr.clamp = False; mr.inputs[1].default_value = 0; mr.inputs[2].default_value = mean; mr.inputs[3].default_value = 1 - amt; mr.inputs[4].default_value = 1; L.new(bw.outputs[0], mr.inputs[0]); mx = NN.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs[0].default_value = 1; mx.clamp_result = True; L.new(vc.outputs[0], mx.inputs[6]); L.new(mr.outputs[0], mx.inputs[7]); L.new(mx.outputs[2], b.inputs['Base Color']); L.new(vc.outputs[1], b.inputs['Roughness'])
     bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); low.select_set(True); bpy.context.view_layer.objects.active = low; bk = dict(use_selected_to_active=True, cage_extrusion=.15, max_ray_distance=.5, margin=0, use_clear=True)
-    r0, r1 = max(0, int((foot - .03) / W * PX)), min(PY, int((foot + h + .03) / W * PX) + 1); rows = slice(int(np.ceil(foot / W * PX)), int((foot + h) / W * PX))
     for k in IM:
         lm.node_tree.nodes.active = tn[k]; C.samples = {'ao': SAMPLES, 'color': 4, 'normal': 4, 'rough': 4}[k]
         if k == 'color': bpy.ops.object.bake(type='DIFFUSE', pass_filter={'COLOR'}, **bk)
@@ -100,7 +104,7 @@ for name, (foot, h) in T['bands'].items():
         else: bpy.ops.object.bake(type={'ao': 'AO', 'rough': 'ROUGHNESS'}[k], **bk)
         p = np.empty(PX * PY * 4, 'f4'); IM[k].pixels.foreach_get(p); p = p.reshape(PY, PX, 4)[..., :3]; full[k][rows] = p[rows]
         full[k][r0:rows.start] = p[rows.start + 1]; full[k][rows.stop:r1] = p[rows.stop - 2]                                # gutters
-    metal[r0:r1] = mt; bpy.data.objects.remove(o, do_unlink=True); bpy.data.meshes.remove(m); print('BAND', name, round(time.time() - t0), 's', flush=True)
+    metal[r0:r1] = mt; np.savez(out / f'tmp-{name}.npz', metal=mt, **{k: full[k][r0:r1].astype('f2') for k in IM}); (out / f'tmp-{name}.npz').rename(keep); bpy.data.objects.remove(o, do_unlink=True); bpy.data.meshes.remove(m); print('BAND', name, round(time.time() - t0), 's', flush=True)
 sr = lambda x: np.where(x <= .0031308, x * 12.92, 1.055 * np.power(np.maximum(x, 1e-6), 1 / 2.4) - .055)
 ao = full['ao'][..., :1]; col = sr(np.clip(full['color'] * (.35 + .65 * ao), 0, 1)); orm = np.concatenate([ao, full['rough'][..., :1], np.repeat(metal[:, :, None], PX, 1)], -1)
 for n, a in (('color', col), ('normal', full['normal']), ('orm', orm)):
