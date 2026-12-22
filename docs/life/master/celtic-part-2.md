@@ -1,43 +1,5 @@
 # LIFE — THE MASTER SCRIPT · Celtic · part 2
 
-#### The morning after · the derby · age 41 · morning
-
-> **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
-> *The morning after. The back page is pegged up on the kiosk: “Rangers FC 0-2 Celtic FC”.*
-> **Hughie:** What a night. Nobody on this street slept.
-
-- **Buy the paper and keep the back page** (needs 1 coins)
-  - You fold it so the score is on the outside.
-  - if he cannot: **Read it over somebody’s shoulder** — You read it twice over a stranger’s shoulder. He lets you. (You read the paper over a stranger’s shoulder.)
-  - what stays: “The back page is yours: “Rangers FC 0-2 Celtic FC”.” · -1 coins · keeps “The back page: “Rangers FC 0-2 Celtic FC”” in the Box
-
-- **Sing last night’s song down the street**
-  - The street joins in by the second line.
-  - what stays: “You sang it down the street. The street sang back.” · reputation +1
-
-- **Tell them where you were**
-  - You tell it from home: the street knew before you did.
-  - what stays: “You told it as it was.” · Hughie +1 (bond)
-
-#### Where were you that night? · age 51 · memory
-
-> **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
-> *Years later, somebody brings it up, the way people do: 1 September 2019, “Rangers FC 0-2 Celtic FC”.*
-> **Callum:** Where were you that night?
-
-- **Tell it as it was**
-  - **Ewan:** Inside. I was inside. I can still tell you where I stood.
-  - what stays: “You told it as it was.” · reputation +1
-
-- **Name everyone who was with you** — mini-game: `who-was-there`
-  - Nobody, you came alone. Then everybody around you.
-  - after the game: clean “Every name, in order. Nobody left out.” · scrappy “You missed one. You remember him on the way home.” · missed “The names blur. The night doesn’t.”
-  - what stays: “You named everybody who was with you that night.” · nothing material
-
-- **“Around.” Leave it at that**
-  - Some nights you keep for yourself.
-  - what stays: “You kept that night to yourself.” · nothing material
-
 ### 12 September 2020 · rout · Ross County FC 0-5 Celtic FC
 
 - **Source:** scotland/2020-21_sco1.txt (OpenFootball contributors, https://github.com/openfootball/europe/blob/63df627f3c87ce71708f016522ea236cf74332c3/scotland/2020-21_sco1.txt)
@@ -14932,7 +14894,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.keep.two-scores`: “Two scores on one page”
 - `story.keep.two-sided-postcard`: “A two-sided card”
 - `story.keep.two-slips`: “Two slips, two legs”
-- `story.keep.two-tickets`: “Two stubs from one big night”
+- `story.keep.two-tickets`: “Two tickets kept back for one big night”
 - `story.keep.two-views`: “Two prints of the view”
 - `story.keep.two-zeros-card`: “A card with two zeros”
 - `story.keep.vendors-tray`: “The vendor’s old tray”

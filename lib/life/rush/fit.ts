@@ -56,12 +56,14 @@ const WHERE: Record<AnchorKind | ClubNeed, string> = {
   promotion: 'the league tables by season (RSSSF) plus the club\'s history page',
   ground: 'the club\'s history page plus the ground\'s own page, for the opening or move date',
   founding: 'the club museum plus the national record of the club\'s registration',
+  qualifier: 'the UEFA match centre plus RSSSF, for the round',
+  neutral: 'the UEFA match centre (the venue) plus the club\'s away-days record',
   rival: 'an owner-approved primary rival in the club identity file',
   city: 'the club identity file',
 }
 
 const satisfies = (row: ReadArchive['rows'][number], need: Need): boolean =>
-  'anchor' in need.of && need.of.anchor.some(k => row.kinds.has(k)) && (!need.day || row.ref.precision === 'day')
+  'anchor' in need.of && need.of.anchor.some(k => row.kinds.has(k)) && (!need.day || row.ref.precision === 'day') && !need.not?.some(k => row.kinds.has(k))
 
 const clubHas = (view: ClubArchiveView, need: ClubNeed): boolean =>
   need === 'rival' ? !!view.rival : need === 'ground' ? !!view.ground : !!view.city

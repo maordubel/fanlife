@@ -6,14 +6,15 @@
  */
 import {readdirSync} from 'node:fs'
 import {beforeAll, describe, expect, it} from 'vitest'
-import {loadClubBase} from '@/lib/clubs/resolver'
+import {loadClub} from '@/lib/clubs/resolver'
+import {greatRows, lifeBorn} from '@/lib/clubs/life/great'
 import {rushView} from '@/lib/clubs/life/rush'
 import {LIFE_TIMELINE} from '@/lib/clubs/life/packs'
 import {lifeNights, ownTrackNights, type LifeNights} from '@/lib/clubs/life/life-nights'
 import {trackNights} from '@/lib/clubs/life/tracks'
 import {missionById} from '@/lib/life/hood/story/director'
-import {trackBorn} from '@/lib/life/hood/story/tracks'
 import type {ArchiveRef} from '@/lib/life/universal/types'
+import {kindsOf} from '@/lib/life/rush/archive'
 
 type Timeline = {birthYear?: number; chapterNights?: Record<string, string>}
 const CLUBS = readdirSync('club-packs')
@@ -29,13 +30,15 @@ const shared = (all: Readonly<Record<string, ArchiveRef>>) => {
   return [...by.values()].filter(v => v.length > 1)
 }
 
-const lives: Record<string, LifeNights & {born: number | null}> = {}
+const lives: Record<string, LifeNights & {born: number | null; great: ReturnType<typeof greatRows>; view: ReturnType<typeof rushView>}> = {}
 beforeAll(async () => {
   for (const club of CLUBS) {
-    const c = await loadClubBase(club)
+    // what the LIFE page loads (app/clubs/[slug]/life/page.tsx → loadClub), and the nights and great nights it hands the hood
+    const c = await loadClub(club)
     if (!c) continue
-    const t = (LIFE_TIMELINE as Record<string, Timeline | undefined>)[club], b = trackBorn(club) ?? t?.birthYear, born = typeof b === 'number' ? b : null
-    lives[club] = {...lifeNights(rushView(c.data), club, born, t?.chapterNights), born}
+    const t = (LIFE_TIMELINE as Record<string, Timeline | undefined>)[club], born = lifeBorn(club)
+    const view = rushView(c.data), l = lifeNights(view, club, born, t?.chapterNights)
+    lives[club] = {...l, born, view, great: greatRows(c.data, born, undefined, l.all)}
   }
 }, 600_000)
 
@@ -75,6 +78,33 @@ describe('one match, one scene: every club', () => {
     expect(p.on).not.toBe('2004-05-08')
     expect(p.on! < '2004-05-08').toBe(true)
     expect(Math.abs(Number(p.on!.slice(0, 4)) - pao.born! - missionById('the-promise')!.age)).toBeLessThanOrEqual(1)
+  })
+
+  it('no great night of the life is a night a scene already stands on (the 2004 final is Panathinaikos\'s station, not a great night too)', () => {
+    const bad: string[] = []
+    for (const [club, l] of Object.entries(lives)) {
+      const lived = new Set(Object.values(l.all).map(matchOf))
+      for (const g of l.great) if (lived.has(matchOf(g.night))) bad.push(`${club}: ${g.kind} ${g.night.on}`)
+    }
+    expect(bad).toEqual([])
+    expect(lives['panathinaikos']!.great.some(g => g.night.on === '2004-05-08')).toBe(false)
+    // the great nights are still there: the year's next-best night takes the place
+    for (const [club, l] of Object.entries(lives)) if (l.born !== null) expect(l.great.length, club).toBeGreaterThan(0)
+  })
+
+  it('the promise is kept at the home turnstile: its night is a home night, never away, a qualifier, a final or a home tie played abroad', () => {
+    let dated = 0
+    for (const [club, l] of Object.entries(lives)) {
+      const n = l.all['the-promise']
+      if (!n) continue
+      dated++
+      const k = kindsOf(n, l.view)
+      expect(k, `${club} ${n.on} ${n.title}`).toContain('home')
+      for (const bad of ['away', 'qualifier', 'final', 'neutral'] as const) expect(k, `${club} ${n.on} ${n.title}`).not.toContain(bad)
+    }
+    expect(dated).toBeGreaterThanOrEqual(8)
+    // Hapoel Tel Aviv's 2002 UEFA Cup tie with Leeds was a home tie played in Florence: never the promise's night
+    expect(lives['hapoel-tel-aviv']!.all['the-promise']?.on).not.toBe('2002-11-14')
   })
 
   it('a station of another club\'s track is never a scene of this life (the other side of their final)', () => {

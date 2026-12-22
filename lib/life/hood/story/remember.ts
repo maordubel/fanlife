@@ -114,8 +114,13 @@ export const MEMORIES: readonly {key: string; when: (s: S) => boolean; to: strin
   // Pilot B (knowing.ts): checked against a second radio, or a stranger's word passed down the row unchecked
   {key: 'story.m.hta-how-many.aftermath', when: is('track:hta-how-many', 'check-it'), to: 'story.m.hta-how-many.aftermath.checked'},
   {key: 'story.m.hta-how-many.aftermath', when: s => s.flags['track:hta-how-many'] === 'pass-it-now' && s.flags['track:hta-how-many:way'] === 'board', to: 'story.m.hta-how-many.aftermath.rumour'},
-  // the promise: he went back out through the crowd for him, and the card after the whistle remembers it
-  {key: 'story.m.the-promise.aftermath', when: on('story:out-for-him'), to: 'story.mem.the-promise.aftermath.out'},
+  // the promise to his mate, as the night was lived (heist.ts → wasOf): at the gate, or behind the counter, there are no two
+  // stubs and no "here we are at the whistle"; inside, the long way round is remembered
+  {key: 'story.m.the-promise.aftermath', when: is('heist:the-promise:was', 'gate'), to: 'story.m.the-promise.aftermath.gate'},
+  {key: 'story.m.the-promise.aftermath', when: is('heist:the-promise:was', 'witness'), to: 'story.m.the-promise.aftermath.witness'},
+  {key: 'story.m.the-promise.aftermath', when: on('story:long-way'), to: 'story.mem.the-promise.aftermath.long-way'},
+  {key: 'story.s.the-promise.after', when: is('heist:the-promise:was', 'gate'), to: 'story.s.the-promise.after.gate'},
+  {key: 'story.s.the-promise.after', when: is('heist:the-promise:was', 'witness'), to: 'story.s.the-promise.after.witness'},
   // Pilot A: the first time in, shut out (miss.ts → WITNESS_BY_WAY): the wall is what he keeps (late is Season One's own line)
   {key: 'story.m.the-way-in.aftermath', when: is('story:witness:the-way-in', 'heard-outside'), to: 'story.mem.the-way-in.aftermath.outside'},
   {key: 'story.m.the-way-in.aftermath', when: s => !!s.flags['stand:goal:the-way-in'], to: 'story.mem.the-way-in.aftermath.goal'},
@@ -141,7 +146,8 @@ export const MEMORIES: readonly {key: string; when: (s: S) => boolean; to: strin
   {key: 'story.m.no-reserved-place.offer', when: is('story:mate', 'reminded'), to: 'story.m.no-reserved-place.offer.reminded'},
   {key: 'story.m.no-reserved-place.offer', when: on('story:mate-drifted'), to: 'story.m.no-reserved-place.offer.drifted'},
   // the club or the promise: the neighbour he promised answers a year on
-  ...(['promise', 'club', 'both'] as const).map(v => ({key: 'story.m.the-calendar.offer', when: is('story:chose', v), to: `story.m.the-calendar.offer.${v}`})),
+  // the promise to his mate (pair, door, seat); an older save's "the club, or the promise" (promise, club, both) keeps its own lines
+  ...(['pair', 'door', 'seat', 'promise', 'club', 'both'] as const).map(v => ({key: 'story.m.the-calendar.offer', when: is('story:chose', v), to: `story.m.the-calendar.offer.${v}`})),
   // he left town: the new gate knows it
   {key: 'story.m.the-new-gate.offer', when: on('story:route:far'), to: 'story.m.the-new-gate.offer.far'},
   ...GOLD_LATE,

@@ -35,6 +35,7 @@ const NIGHT: Record<string, string> = {
   'story.s.heist.too-dear.road': '“This says the other end.” The ticket’s for the far gate. He walks you round.',
   'story.s.heist.the-end.road': '“The pole!” She’s on the balcony, holding the one piece you left behind.',
   'story.s.heist.away-abroad.road': '“You’ll want this.” She’s at the door with the passport off your table.',
+  'story.s.heist.the-promise.people': '“You remembered. The next one, together. I’m in.”',
   'story.s.heist.the-promise.road': '“Wrong gate, son.” She turns you round by the sleeve, like when you were small.',
   'story.s.heist.the-new-gate.road': '“It’s not this one!” He’s found the right gate and he’s waving you over.',
   'story.s.heist.nobody-went-home.road': '“I’m not missing this.” He’s still in his work boots, running to catch you.',

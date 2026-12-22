@@ -1,5 +1,24 @@
 # LIFE — THE MASTER SCRIPT · Partizan Belgrade · part 2
 
+#### The morning after · a European night · age 48 · morning
+
+> **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
+> *The morning after. The back page is pegged up on the kiosk: “Partizan 1-0 Timişoara”.*
+> **Dragan:** Ivan Stevanović! Did you see Ivan Stevanović? I’ll be saying that name till I die.
+
+- **Buy the paper and keep the back page** (needs 1 coins)
+  - You fold it so the score is on the outside.
+  - if he cannot: **Read it over somebody’s shoulder** — You read it twice over a stranger’s shoulder. He lets you. (You read the paper over a stranger’s shoulder.)
+  - what stays: “The back page is yours: “Partizan 1-0 Timişoara”.” · -1 coins · keeps “The back page: “Partizan 1-0 Timişoara”” in the Box
+
+- **Sing “Ivan Stevanović” down the street**
+  - The street joins in by the second line.
+  - what stays: “You sang Ivan Stevanović down the street. The street sang back.” · reputation +1
+
+- **Tell them where you were**
+  - You tell it from home: the street knew before you did.
+  - what stays: “You told it as it was.” · Dragan +1 (bond)
+
 #### Where were you that night? · age 58 · memory
 
 > **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
@@ -15745,7 +15764,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.keep.two-scores`: “Two scores on one page”
 - `story.keep.two-sided-postcard`: “A two-sided card”
 - `story.keep.two-slips`: “Two slips, two legs”
-- `story.keep.two-tickets`: “Two stubs from one big night”
+- `story.keep.two-tickets`: “Two tickets kept back for one big night”
 - `story.keep.two-views`: “Two prints of the view”
 - `story.keep.two-zeros-card`: “A card with two zeros”
 - `story.keep.vendors-tray`: “The vendor’s old tray”

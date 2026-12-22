@@ -54,7 +54,10 @@ const CASES: readonly [club: string, kind: ShownMatch['kind'], why: string, fact
   ['aek-athens', 'great', 'europe', 'aek-athens:t-dh-1facb0bd9728', '1992-10-21', 'QsXnKaatfdA'],
   ['panathinaikos', 'chapter', 'the-way-in', 'panathinaikos:greek-cup-final-1986', '1986-05-28', 'umk1pXcQcuM'],
   ['panathinaikos', 'great', 'final', 'panathinaikos:greek-cup-final-1995', '1995-04-19', 'LRm6HtnOfbw'],
-  ['olympiacos', 'chapter', 'first-noise', 'olympiacos:a-m-1983-09-28-olympiacos-ajax', '1983-09-28', 'VLQwNXapYmY'],
+  // one match, one scene (rule life-one-night-one-scene): the 1983 Ajax night is the track station's own recorded night
+  // (oly-fold: its scorers, its round, the folded ticket), so the station holds it and the film follows the match there;
+  // first-noise, a chapter the Fitter dates, takes the next night of those years
+  ['olympiacos', 'chapter', 'oly-fold', 'track:oly-fold', '1983-09-28', 'VLQwNXapYmY'],
   ['olympiacos', 'great', 'title', 'olympiacos:r26-title-aek-25', '2025-04-13', '5vopZWftp-I'],
   ['atalanta', 'chapter', 'first-away', 'atalanta:at-hist-1993-05-23-c66ae1579e-moment', '1993-05-23', 'r_oCBYmQomI'],
   ['atalanta', 'great', 'derby', 'atalanta:at-hist-2001-03-18-c11a9ab600-moment', '2001-03-18', '73DzYUdHfns'],
@@ -66,7 +69,8 @@ const CASES: readonly [club: string, kind: ShownMatch['kind'], why: string, fact
   ['partizan-belgrade', 'great', 'europe', 'partizan-belgrade:e-uefa-367', '1988-10-26', 'j7ITEQdAonA'],
   ['fenerbahce', 'chapter', 'the-banner', 'fenerbahce:m-mackolik-330727-moment', '1988-03-19', 'JnsXAwKr96s'],
   ['fenerbahce', 'great', 'final', 'fenerbahce:cup-2023', '2023-06-11', 'Ekv2W0L4y_k'],
-  ['raja-casablanca', 'chapter', 'first-noise', 'raja-casablanca:m-2013-12-18-atletico-mineiro', '2013-12-18', 'urk8eaGfcQY'],
+  // the same: the Club World Cup semi-final is raj-two-sides's own recorded night, and its film follows it there
+  ['raja-casablanca', 'chapter', 'raj-two-sides', 'track:raj-two-sides', '2013-12-18', 'urk8eaGfcQY'],
   ['raja-casablanca', 'great', 'title', 'raja-casablanca:t-m-mg-ce8e1ddab8d7', '2023-08-03', '02hQlC9D6gI'],
   ['zrinjski-mostar', 'chapter', 'zri-six-marks', 'track:zri-six-marks', '2023-08-10', 'oIvh7QjDZyU'],
   ['zrinjski-mostar', 'great', 'final', 'zrinjski-mostar:r26-cup-final1-2026', '2026-05-06', '2dOO_opLk28'],

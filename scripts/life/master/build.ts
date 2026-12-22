@@ -38,9 +38,9 @@ export function readDistrict(club: string): {json: unknown; from: string; sights
 
 /** a club's context, exactly as its LIFE page hands it to the game (app/clubs/[slug]/life/page.tsx) */
 export async function contextOf(club: string): Promise<import('./render').ClubCtx> {
-  const [{loadClubBase}, {englishClub}, {clubLife}, {rushView}, {LIFE_TIMELINE}, {storyLegs}, {trackBorn}, {lifeNights}, {lifeThings}] = await Promise.all([
+  const [{loadClubBase}, {englishClub}, {clubLife}, {rushView}, {LIFE_TIMELINE}, {storyLegs}, {trackBorn}, {lifeNights}, {lifeThings}, {workerNights}] = await Promise.all([
     import('@/lib/clubs/resolver'), import('@/lib/clubs/english'), import('@/lib/clubs/life/pack'), import('@/lib/clubs/life/rush'), import('@/lib/clubs/life/packs'),
-    import('@/lib/life/hood/story/night'), import('@/lib/life/hood/story/tracks'), import('@/lib/clubs/life/life-nights'), import('@/lib/clubs/life/things')])
+    import('@/lib/life/hood/story/night'), import('@/lib/life/hood/story/tracks'), import('@/lib/clubs/life/life-nights'), import('@/lib/clubs/life/things'), import('@/lib/clubs/life/worker-nights')])
   const base = await loadClubBase(club)
   if (!base) throw new Error(`no pack for ${club}`)
   const data = englishClub(base.data)
@@ -50,11 +50,13 @@ export async function contextOf(club: string): Promise<import('./render').ClubCt
   const born = typeof birth === 'number' ? birth : null
   const view = rushView(data)
   const nights = lifeNights(view, club, born, life?.chapterNights, false).all
+  // the great nights skip every night a scene of the life stands on, THE WORKER's included, as the page does (rule life-one-night-one-scene)
+  const lived = {...nights, ...workerNights(club)}
   const d = readDistrict(club)
   return {
     id: club, name: data.identity.name, town: data.identity.city ?? null, country: data.identity.country ?? null, born,
     pack: {cast: pack.cast, given: pack.given}, nights, legs: storyLegs(view, nights),
-    great: lifeThings(data, born, MASTER_YEAR).great ?? [],
+    great: lifeThings(data, born, MASTER_YEAR, lived).great ?? [],
     cards: lifeThings(data, undefined, MASTER_YEAR).cards.map(c => ({id: c.id, name: c.name, from: c.from, to: c.to})).sort((a, b) => a.from - b.from || a.name.localeCompare(b.name)),
     district: (d?.json ?? null) as never, districtFrom: d?.from ?? null, sightWords: d?.sights ?? {},
   }

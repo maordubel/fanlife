@@ -54,15 +54,18 @@ export const MISSION_TEMPLATES: readonly MissionTemplate[] = [
     weight: {final: 3},
   },
   {
-    // the one the whole city waits for (rule life-football-first): a final first, else a European night, a title or a derby
+    // the one the whole city waits for, at home (rule life-football-first): a title decided at home first, else a European
+    // night of the competition proper, else a derby. Never a qualifier, never away, never a final (a final is played on
+    // neutral ground): the promise is kept at the home turnstile, so the night has to be at home.
     id: 'big-match', verb: 'drive', camera: 'chase', route: 'main', ages: [12, 70], clock: 480,
     hazards: ['clock', 'traffic', 'crowd', 'police'],
     needs: [
-      {of: {anchor: ['final', 'europe', 'title', 'derby']}, grade: 'critical', day: true, why: 'The big one stands on a final, a European night, a title or a derby the archive dates to the day.'},
+      {of: {anchor: ['title', 'europe', 'derby']}, grade: 'critical', day: true, not: ['qualifier', 'away', 'final', 'neutral'], why: 'The big one stands on a title, a European night or a derby at home, dated to the day; never a qualifier, an away night, a final or a home tie played abroad.'},
+      {of: {anchor: ['home']}, grade: 'critical', day: true, why: 'The promise is kept at the home turnstile: the night is a home night.'},
     ],
     title: 'The big one · {date}', brief: 'The one the whole city has waited for. Get there, get in, and be there at the whistle.',
     neutralTitle: 'The big one', neutralBrief: 'The one the whole city has waited for. Get there, get in, and be there at the whistle.',
-    weight: {final: 3, europe: 2, title: 2, derby: 1.5},
+    weight: {title: 3, europe: 2, derby: 1.5},
   },
   {
     id: 'europe-night', verb: 'find', camera: 'eyes', route: 'main', ages: [16, 70], clock: 300,

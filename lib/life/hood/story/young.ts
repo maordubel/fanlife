@@ -121,20 +121,23 @@ export const YOUNG: Mission[] = ([
     converge: talk('kiosk', 'story.s.just-there.after'),
     aftermath: [{flag: 'story:route:there'}, {flag: 'story:lean', v: 'there'}, {keep: 'same-step-stub'}],
   },
-  /* 5 — the promise: "the next big one, we go in together" (made on the last big night), kept at this one: the two of them
-     through the same turnstile and at the barrier to the whistle (owner, 22.12.2026: the mission made clear, a whole
-     matchday on a big match of the archive; rules life-football-first, life-matchday-day) */
+  /* 5 — the promise to his mate: "the next big one, we go in together" (made on the last big night), kept at this one:
+     the two of them through the same turnstile and at the barrier to the whistle (owner, 22.12.2026: the mission made
+     clear, a whole matchday on a big home match of the archive; rules life-football-first, life-matchday-day). The turn is
+     on the road, wherever he is: the police line across the road to the ground. Every way keeps the promise; the night's
+     version (inside, at the gate, behind the counter) says how (remember.ts). `story:chose` takes new values (pair, door,
+     seat): the old ones (club, promise, both) are an older save's "the club, or the promise" and keep their old lines. */
   {
     ...young, id: 'the-promise', age: 25, giver: 'kiosk', place: 'kiosk', day: 'matchday', template: 'big-match',
     approaches: [
-      // the pair the kiosk kept back, side by side: one for him
-      a('the-final', [talk('kiosk', 'story.s.the-promise.kiosk')], [{flag: 'story:chose', v: 'club'}, {rep: 1}]),
-      // to his door first, as promised, and the two of them walk there
-      a('the-promise', [go('corner'), talk('mate', 'story.s.the-promise.mate')], [{flag: 'story:chose', v: 'promise'}, {bond: 'mate', n: 2}]),
-      // his own season seat given up, to stand beside him
-      a('both-halves', [talk('mate', 'story.s.the-promise.seat')], [{flag: 'story:chose', v: 'both'}, {bond: 'mate', n: 1}, {rep: 1}], {has: ['story:own-seat']}),
+      // the pair the kiosk kept back, side by side: one for his mate
+      a('the-final', [talk('kiosk', 'story.s.the-promise.kiosk')], [{flag: 'story:chose', v: 'pair'}, {rep: 1}]),
+      // to his mate's door first, as promised, and the two of them walk there
+      a('the-promise', [go('corner'), talk('mate', 'story.s.the-promise.mate')], [{flag: 'story:chose', v: 'door'}, {bond: 'mate', n: 2}]),
+      // his own season seat given up, to stand beside his mate
+      a('both-halves', [talk('mate', 'story.s.the-promise.seat')], [{flag: 'story:chose', v: 'seat'}, {bond: 'mate', n: 1}, {rep: 1}], {has: ['story:own-seat']}),
     ],
-    complication: {choices: [{id: 'talk-him-through', effects: [{rep: 1}]}, {id: 'go-out-for-him', effects: [{bond: 'mate', n: 1}, {flag: 'story:out-for-him'}]}]},
+    complication: {choices: [{id: 'through-the-line', effects: [{rep: 1}]}, {id: 'the-long-way', effects: [{bond: 'mate', n: 1}, {flag: 'story:long-way'}]}]},
     converge: go('ground'),
     aftermath: [{keep: 'two-tickets'}, {flag: 'story:chose-once'}],
   },

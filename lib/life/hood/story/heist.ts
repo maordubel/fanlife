@@ -39,6 +39,9 @@ export type Heist = {
   gaveUp: PersonId
   /** the one prep the night waits for, chosen from the night's own story (default `LEAD`); the other two are errands */
   lead?: Need
+  /** who comes, when the night's story has already named him (the promise is to his mate): the only way of the
+   *  "who comes" prep, said in the night's own line (`story.s.heist.<night>.people`); nobody answers for him */
+  with?: PersonId
 }
 
 /** seasons one and two first (1.3 the way in, 1.7 no ticket, 2.3 first away, 2.5 too dear, 2.6 the end), then the rest */
@@ -56,7 +59,7 @@ export const HEISTS: readonly Heist[] = [
   // abroad: "I've got your ticket, you've got mine" (the offer): who you go with
   {night: 'away-abroad', word: 'kiosk', hitch: 'neighbour', gaveUp: 'dad', lead: 'people'},
   // the next one, we go together: who comes (the promise is to the mate, so Dad's seat goes to him: Dad waits on Monday)
-  {night: 'the-promise', word: 'mate', hitch: 'neighbour', gaveUp: 'dad', lead: 'people'},
+  {night: 'the-promise', word: 'mate', hitch: 'neighbour', gaveUp: 'dad', lead: 'people', with: 'mate'},
   // the new ground, nobody knows the way in: what you carry over from the old one
   {night: 'the-new-gate', word: 'kiosk', hitch: 'mate', gaveUp: 'neighbour', lead: 'thing'},
   // nobody in the street sleeps: what goes up when it happens
@@ -141,7 +144,8 @@ export function heistMissions(night: Mission, siblings: readonly string[] = []):
     // the lead is the night's own step: open while the night is ahead (the table person offers it at the table, and
     // a life that never sat there still has it); the two errands open from the table; all close when the night is lived
     needs: {...(need === leadOf(night.id) ? {} : {has: [tableFlag(night.id)]}), not: [night.id, ...siblings].map(id => `story:done:${id}`)},
-    approaches: need === 'people' && night.age >= AFTER_DAD ? [NEXT_DOOR, PREP_WAYS.people[1]!] : [...PREP_WAYS[need]],
+    approaches: need === 'people' && h.with ? [a(h.with, [...(SPOT[h.with] === TABLE.at ? [] : [go(SPOT[h.with])]), talk(h.with, `story.s.heist.${night.id}.people`)], [{bond: h.with, n: 1}])]
+      : need === 'people' && night.age >= AFTER_DAD ? [NEXT_DOOR, PREP_WAYS.people[1]!] : [...PREP_WAYS[need]],
     // every way ends back at the kitchen table
     converge: go(TABLE.at),
     aftermath: [],

@@ -9,7 +9,7 @@ import {LIFE_TIMELINE} from '@/lib/clubs/life/packs'
 import {lifeBorn} from '@/lib/clubs/life/great'
 import {TRACK_RECORDS, trackNights} from '@/lib/clubs/life/tracks'
 import {LOCAL_CHOSEN} from '@/lib/clubs/life/local-nights'
-import {loadClubBase} from '@/lib/clubs/resolver'
+import {loadClub} from '@/lib/clubs/resolver'
 import {rushView} from '@/lib/clubs/life/rush'
 import {lifeNights} from '@/lib/clubs/life/life-nights'
 import {missionById} from '@/lib/life/hood/story/director'
@@ -122,7 +122,7 @@ describe('Panathinaikos: every station is 1978 + his age, and nothing lived come
 describe('Panathinaikos: the shared chapters’ nights are his own years', () => {
   let nights: Record<string, ArchiveRef> = {}
   beforeAll(async () => {
-    const data = (await loadClubBase(CLUB))!.data
+    const data = (await loadClub(CLUB))!.data
     // the nights the life hands the hood: the stations first, then the Fitter's (lib/clubs/life/life-nights.ts)
     nights = lifeNights(rushView(data), CLUB, trackBorn(CLUB), LIFE_TIMELINE[CLUB]?.chapterNights).life
   }, 120_000)
