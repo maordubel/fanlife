@@ -21,7 +21,7 @@ import {BUS, beside, cumOf, droneK, shelterOf, rideFrom, rideTo, stopNear} from 
 import {openStep, personNear, startHood, stepHood, type HoodEvent, type HoodRun} from '@/lib/life/hood/run'
 import {HOOD_WORDS, hoodWord, type HoodKey} from '@/lib/life/hood/words'
 import {IDLE, STEP, doorReturn, handBack, openGround, standSpot, stepTarget, streetYawAt, walkPace, type Input} from '@/lib/life/rush/sim'
-import {heroBody} from '@/lib/life/rush-render/human/age'
+import {bootAge, heroBody} from '@/lib/life/rush-render/human/age'
 import type {PersonId, PlaceId} from '@/lib/life/hood/types'
 import {accentFor, brandAccent, hotFor, cleanName, initialShell, isCrane, isFull, reduce, type Shell, type ShellEvent} from '@/lib/life/hood/shell'
 import {advance, choose, feelOf, nodeOf, talkScript, type TalkChoice, type TalkScript} from '@/lib/life/hood/talk'
@@ -1802,7 +1802,9 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
     // a rebuild of a street already drawn (a quality change): the loading card comes back over it until the new one is warm
     if (builtOnce.current) setRebuilding(true)
     builtOnce.current = true
-    const humans = people === 'classic' ? Promise.resolve(false) : import('@/lib/life/rush-render/human/kit').then(k => k.preloadHumans(qualityEff === 'lite', heroBody(ageNow.current).cast)).catch(() => false).then(ok => { if (alive) setBootK(k => Math.max(k, 0.35)); return ok })
+    // the age he will open at: a save about to be continued is read now, before any body is asked for (it is restored after ready)
+    const sv = readSave(storeRef.current, club.id), openAge = bootAge({saved: sv?.story?.state.age, fresh: !sv || launchChoice?.go === 'new', now: ageNow.current })
+    const humans = people === 'classic' ? Promise.resolve(false) : import('@/lib/life/rush-render/human/kit').then(k => k.preloadHumans(qualityEff === 'lite', heroBody(openAge).cast)).catch(() => false).then(ok => { if (alive) setBootK(k => Math.max(k, 0.35)); return ok })
     Promise.all([import('@/lib/life/rush-render/stage').then(m => { if (alive) setBootK(k => Math.max(k, 0.2)); return m }), humans]).then(async ([{createStage}, ok]) => {
       if (!alive) return
       setBootK(0.4)
@@ -1811,7 +1813,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
         await new Promise<void>(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)))
         if (!alive) return
       }
-      try { const mk = (q: Quality) => createStage({heroAge: ageNow.current, standView:()=>standMode.current, terraceCalendar: () => yearRef.current ?? level.hood?.year ?? 1990, terraceCue: () => terraceCue.current, canvas, level, spec, skin: club.skin, quality: q, reduced: reducedStage, gateLabel: club.skin.strings.gate ?? club.skin.strings.ground ?? '', people: ok ? 'human' : 'classic'}); let st: Stage; try { st = mk(qualityEff) } catch (e) { if (qualityEff === 'lite') throw e; if (probe) console.error('life:stage high', e); try { canvas.getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext() } catch { /* already gone */ } noteGpuHurt(); if (alive) setGpuDown(true); return /* the light street is built on a fresh canvas (the key below), never on this one's spent context */ } stageRef.current = st; st.resize(canvas.clientWidth || window.innerWidth, canvas.clientHeight || window.innerHeight); setBootK(0.55)
+      try { const mk = (q: Quality) => createStage({heroAge: openAge, standView:()=>standMode.current, terraceCalendar: () => yearRef.current ?? level.hood?.year ?? 1990, terraceCue: () => terraceCue.current, canvas, level, spec, skin: club.skin, quality: q, reduced: reducedStage, gateLabel: club.skin.strings.gate ?? club.skin.strings.ground ?? '', people: ok ? 'human' : 'classic'}); let st: Stage; try { st = mk(qualityEff) } catch (e) { if (qualityEff === 'lite') throw e; if (probe) console.error('life:stage high', e); try { canvas.getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext() } catch { /* already gone */ } noteGpuHurt(); if (alive) setGpuDown(true); return /* the light street is built on a fresh canvas (the key below), never on this one's spent context */ } stageRef.current = st; st.resize(canvas.clientWidth || window.innerWidth, canvas.clientHeight || window.innerHeight); setBootK(0.55)
         // every texture uploaded and every program built behind the boot card, so nothing compiles while he walks
         const t0 = performance.now()
         // (the QA stand's `nowarm=1` keeps the old way, to measure against)

@@ -11,3 +11,9 @@ export function heroBody(age: number): {cast: 'boy' | 'teen' | 'father'; height:
   if (a < 19) return {cast: 'teen', height: Math.min(1.68, 1.55 + (a - 13) * 0.035), child: false, pack}
   return {cast: 'father', height: 1.78, child: false, pack}
 }
+
+/** the age the street is built at, before the player has chosen (the boot card waits for this body and look): a saved life
+ *  that will be continued opens at its own age, a new life at the story's start (rule life-hero-waited-for) */
+export function bootAge(o: {saved: number | null | undefined; fresh: boolean; now: number}): number {
+  return !o.fresh && typeof o.saved === 'number' && o.saved > 0 ? o.saved : o.now
+}

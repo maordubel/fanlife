@@ -53,14 +53,19 @@ type Manifest = {assets: {id: string; bytes: number; height?: number; hipHeight?
 
 let LOADER: GLTFLoader | null = null
 const loader = () => (LOADER ??= new GLTFLoader().setMeshoptDecoder(MeshoptDecoder))
-let MANIFEST: Promise<Manifest> | null = null
-let CLIPS: Promise<ClipSet> | null = null
+let MANIFEST: Promise<Manifest> | null = null, MANIFEST_IN = false
+let CLIPS: Promise<ClipSet> | null = null, CLIPS_IN = false
+/** a fresh try of a file: three's FileLoader joins a pending request for the same URL, so a stalled download is only
+ *  really asked for again under another URL (`?try=n`) */
+const TRIES = new Map<string, number>()
+const tried = (url: string) => { const n = TRIES.get(url); return n ? `${url}?try=${n}` : url }
+const bump = (url: string) => TRIES.set(url, (TRIES.get(url) ?? 0) + 1)
 const CHARS = new Map<string, Promise<CharAsset>>()
 const READY = new Map<string, CharAsset>()
 let FAILED = false
 
 // a failed manifest or clip set is asked for again next time (never a rejection kept for ever)
-const manifest = () => (MANIFEST ??= fetch(ASSET_BASE + 'manifest.json').then(r => { if (!r.ok) throw new Error('manifest'); return r.json() as Promise<Manifest> }).catch(e => { MANIFEST = null; throw e }))
+const manifest = () => (MANIFEST ??= fetch(tried(ASSET_BASE + 'manifest.json')).then(r => { if (!r.ok) throw new Error('manifest'); return r.json() as Promise<Manifest> }).then(m => { MANIFEST_IN = true; return m }, e => { MANIFEST = null; throw e }))
 
 /** how far the body travels in one turn of a stride played in place: the planted foot's speed backwards, times the clip */
 function strideOf(scene: THREE.Object3D, clip: THREE.AnimationClip): number {
@@ -78,13 +83,14 @@ function strideOf(scene: THREE.Object3D, clip: THREE.AnimationClip): number {
 
 function loadClips(): Promise<ClipSet> {
   if (CLIPS) return CLIPS
-  const p: Promise<ClipSet> = Promise.all([loader().loadAsync(ASSET_BASE + 'clips/clips.glb'), manifest()]).then(([g, m]) => {
+  const p: Promise<ClipSet> = Promise.all([loader().loadAsync(tried(ASSET_BASE + 'clips/clips.glb')), manifest()]).then(([g, m]) => {
     const clips = new Map(g.animations.map(a => [a.name, a] as const))
     const hip = m.assets.find(a => a.id === 'clips')?.hipHeight ?? 0.95
     const walk = clips.get('walk'), run = clips.get('run')
     const cs: ClipSet = {clips, hip, bytes: m.assets.find(a => a.id === 'clips')?.bytes ?? 0, stride: {walk: walk ? strideOf(g.scene, walk) : 1.4, run: run ? strideOf(g.scene, run) : 2.6}, gaits: new Map()}
     if (walk) cs.gaits.set('walk', {len: cs.stride.walk, dur: walk.duration}); if (run) cs.gaits.set('run', {len: cs.stride.run, dur: run.duration})
     void loadUal(cs)
+    CLIPS_IN = true
     return cs
   })
   // a failed clip set is asked for again next time
@@ -204,7 +210,7 @@ function loadBody(id: CastId | LookAsset, lod: boolean, look?: LookRow): Promise
   const cache = lod ? LODS : CHARS
   let p = cache.get(id)
   if (!p) {
-    const url = ASSET_BASE + `cast/${id}${lod ? '-lod1' : ''}.glb`
+    const url = tried(ASSET_BASE + `cast/${id}${lod ? '-lod1' : ''}.glb`)
     // one retry: a dropped connection on a phone is not a failed kit
     p = Promise.all([loader().loadAsync(url).catch(() => loader().loadAsync(url)), loadClips(), manifest()]).then(([g, cs, m]) => {
       const row = m.assets.find(a => a.id === id) ?? (look ? m.assets.find(a => a.id === (look.role === 'father' ? 'father' : look.age < 13 ? 'boy' : look.age < 19 ? 'teen' : look.role === 'mother' ? 'mother' : 'father')) : undefined)
@@ -254,12 +260,21 @@ export function bootBodies(need: readonly string[], o: {load: (id: string, fresh
   const within = (p: Promise<boolean>, ms: number) => Promise.race([p, o.wait(ms).then(() => need.every(o.ready))])
   return within(all(false), o.first ?? 8000).then(ok => ok || need.every(o.ready) || within(all(true), o.second ?? 4000)).then(ok => ok || need.every(o.ready))
 }
-export function preloadHumans(lite: boolean, hero: CastId = 'boy'): Promise<boolean> {
+/** ask again, under a new URL, for whatever of the boot has not arrived: the clips and the manifest (once a round), a body */
+function refetchShared(): void {
+  if (!CLIPS_IN) { CLIPS = null; bump(ASSET_BASE + 'clips/clips.glb') }
+  if (!MANIFEST_IN) { MANIFEST = null; bump(ASSET_BASE + 'manifest.json') }
+}
+function refetch(id: CastId): void {
+  if (READY.has(id)) return
+  CHARS.delete(id); bump(ASSET_BASE + `cast/${id}.glb`)
+}
+export function preloadHumans(lite: boolean, hero: CastId = 'boy', win: {first?: number; second?: number} = {}): Promise<boolean> {
   if (typeof window === 'undefined') return Promise.resolve(false)
   const need: CastId[] = hero === 'father' ? ['father'] : [hero, 'father'], rest = (lite ? CAST_LITE : CAST).filter(c => !need.includes(c))
-  // fresh: drop what is still pending in the cache (a stalled download) and fetch it again
-  const load = (id: string, fresh: boolean) => { if (fresh && !READY.has(id)) CHARS.delete(id); return loadChar(id as CastId) }
-  return bootBodies(need, {load, ready: id => READY.has(id), wait: ms => new Promise(r => window.setTimeout(r, ms))}).then(ok => {
+  let round = false
+  const load = (id: string, fresh: boolean) => { if (fresh && !round) { round = true; refetchShared() } if (fresh) refetch(id as CastId); return loadChar(id as CastId) }
+  return bootBodies(need, {load, ready: id => READY.has(id), wait: ms => new Promise(r => window.setTimeout(r, ms)), ...win}).then(ok => {
     if (ok) rest.reduce((p, c) => p.then(() => loadChar(c).then(() => undefined, () => undefined)), Promise.resolve()); else FAILED = true
     return ok
   })

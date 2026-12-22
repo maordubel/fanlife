@@ -126,8 +126,8 @@ describe('the player opens in his own body (a slowed download)', () => {
     expect(stage).toMatch(/arrivals\.track\('looks', hero1, HERO_CAP_MS\)/)
     expect(stage).toMatch(/arrivals\.track\('first-voice', dad1, HERO_CAP_MS\)/)
     expect(stage).toMatch(/heroAge = o\.heroAge \?\? spec\.age/)
-    expect(host).toMatch(/createStage\(\{heroAge: ageNow\.current/)
-    expect(host).toMatch(/preloadHumans\(qualityEff === 'lite', heroBody\(ageNow\.current\)\.cast\)/)
+    expect(host).toMatch(/createStage\(\{heroAge: openAge/)
+    expect(host).toMatch(/preloadHumans\(qualityEff === 'lite', heroBody\(openAge\)\.cast\)/)
   })
   it('a new life opens as the six-year-old, a saved teenager as himself, a man as Dad\'s build', () => {
     expect(heroBody(6).cast).toBe('boy'); expect(heroBody(15).cast).toBe('teen'); expect(heroBody(24).cast).toBe('father')
@@ -136,7 +136,7 @@ describe('the player opens in his own body (a slowed download)', () => {
   // bootBodies by behaviour: a fake line whose files come when the clock says so
   const line = (plan: Record<string, (fresh: boolean, t: number) => number | 'fail' | 'never'>) => {
     const c = slow(), ready = new Set<string>(), asked: string[] = []
-    const load = (id: string, fresh: boolean) => { asked.push(id + (fresh ? '!' : '')); const at = plan[id](fresh, c.now())
+    const load = (id: string, fresh: boolean) => { asked.push(id + (fresh ? '!' : '')); const at = plan[id]!(fresh, c.now())
       if (at === 'fail') return Promise.reject(new Error(id)); if (at === 'never') return new Promise(() => undefined)
       return c.arrive(at).then(() => { ready.add(id) }) }
     return {c, asked, go: () => bootBodies(Object.keys(plan), {load, ready: id => ready.has(id), wait: c.wait})}
