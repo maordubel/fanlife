@@ -10,6 +10,7 @@
 import {terraceSeason, type Support} from './terraceSeason'
 import * as THREE from 'three'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
+import {loadRoomKit, type RoomKit} from './roomKit'
 import {FRONT, GANGWAY, farY, farZ, rowY, rowZ, type StandPlan} from '@/lib/life/hood/places/stand'
 
 export type StandCtx = {
@@ -40,9 +41,26 @@ export function dressStand(c: StandCtx): StandDress {
   /* the tunnel: a floor, two walls, a low roof; the light is at the far end */
   const tz = (p.tunnel.z0 + p.wallZ) / 2, tl = p.wallZ - p.tunnel.z0
   const floorMat = keep(c.floor(std('#77736b', {roughness: 0.92})))
-  put(floorMat, p.gate.w, 0.1, tl + 2, 0, -0.05, tz + 1)
-  for (const sx of [-1, 1]) put(dark, 20, 3.4, tl, sx * (p.gate.w / 2 + 10), 1.7, tz)
-  put(dark, p.gate.w + 40, 0.5, tl, 0, 3.65, tz)
+  const tunnelDrawn = [put(floorMat, p.gate.w, 0.1, tl + 2, 0, -0.05, tz + 1)]
+  for (const sx of [-1, 1]) tunnelDrawn.push(put(dark, 20, 3.4, tl, sx * (p.gate.w / 2 + 10), 1.7, tz))
+  tunnelDrawn.push(put(dark, p.gate.w + 40, 0.5, tl, 0, 3.65, tz))
+  /* the tunnel made in Blender (roomKit.ts; scripts/life/blender/rooms/tunnel.py): block walls painted in the club's colour
+     with a band of the second, the terrace's raking beams overhead with their battens, the drain, the handrail, the light
+     baked; the ultras' end wears its stickers. The drawn tunnel stands until it arrives and stays if it fails. Its sides
+     stay as the street's dark mass beyond the tunnel's own walls (nothing of the bowl shows through) */
+  let tunnelKit: RoomKit | null = null, standGone = false
+  keep({dispose: () => { standGone = true; tunnelKit?.dispose(); tunnelKit = null }})
+  if (typeof window !== 'undefined' && p.wallZ - p.tunnel.z0 >= 10.5) void loadRoomKit('tunnel', lite, {clubP: shirts[0]!, clubS: shirts[1] ?? '#f3efe6'}).then(k => {
+    if (!k || standGone) { k?.dispose(); return }
+    tunnelKit = k; k.group.position.set(0, 0, p.wallZ); scene.add(k.group); k.group.updateMatrixWorld(true)
+    // its pieces stand loose in the scene, as the drawn tunnel did, so a phone's far cut (look/phoneCull.ts rootFar) reaches them
+    for (const m of [...k.group.children]) scene.attach(m)
+    tunnelDrawn[0]!.removeFromParent(); tunnelDrawn[3]!.removeFromParent()
+    for (const m of [tunnelDrawn[1]!, tunnelDrawn[2]!]) { m.scale.y = 3.4; m.position.x = Math.sign(m.position.x) * (p.gate.w / 2 + 10.2) }
+    tunnelEnd()
+  })
+  /** the ultras' end wears the stickers, the family stand's gate is clean */
+  const tunnelEnd = () => { const on = c.standView?.() === 'ultras'; for (const m of tunnelKit?.parts.ultras ?? []) m.visible = on }
 
   /* the walkway and its barrier */
   const ww = p.walkway.x1 - p.walkway.x0 + 16
@@ -146,6 +164,7 @@ export function dressStand(c: StandCtx): StandDress {
     const season = terraceSeason(c)
     const calendar = c.calendar
     return {people: 0, dispose: season.dispose, update(t, roar, eyeZ, hero, ball) {
+      tunnelEnd()
       orient(c.standView?.()==='ultras')
       billow(t, roar ?? 0, ball)
       const yr = calendar()
@@ -189,7 +208,7 @@ export function dressStand(c: StandCtx): StandDress {
     scene.add(m) }
   void near
   let seen = true
-  return {people: n, update(t: number, roar = 0, eyeZ?: number, hero?: {x: number; y: number; z: number}, ball?: {x: number; z: number} | null) { billow(t, roar, ball); live.uT.value = t; live.uRoar.value = roar; if (hero) live.uHero.value.set(hero.x, hero.y, hero.z)
+  return {people: n, update(t: number, roar = 0, eyeZ?: number, hero?: {x: number; y: number; z: number}, ball?: {x: number; z: number} | null) { tunnelEnd(); billow(t, roar, ball); live.uT.value = t; live.uRoar.value = roar; if (hero) live.uHero.value.set(hero.x, hero.y, hero.z)
     // layers, never `visible`: off the camera's layer while the ground's front stands between the lens and them
     const now = eyeZ === undefined || eyeZ < p.wallZ + STAND_SEEN
     if (now !== seen) { seen = now; for (const m of [body, leg, head]) m.layers.mask = now ? 1 : 2 } }}

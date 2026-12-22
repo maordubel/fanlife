@@ -13,6 +13,7 @@ import {FURNITURE, surfaceMaterial} from './surfaces'
 import {dressInterior} from './homeDetail'
 import {dressStory} from './homeStory'
 import {placeProp, type Face, type PropId, type PropPlace} from './props'
+import {flatOf, loadRoomKit, type RoomKit} from './roomKit'
 
 export type HomeCtx = {
   scene: THREE.Scene; plan: HomePlan; skin: VoxelSkin; lite: boolean
@@ -35,7 +36,8 @@ export const CUT_WALL = 0.95
 export function dressHome(c: HomeCtx): {lights: THREE.PointLight[]; /** the scarf caught in his door: hidden once he has pulled it free */ doorScarf: THREE.Object3D
   /** the one lens is filming: the ceiling off, the walls on its side (street and kitchen) cut down, what hangs on them away */ cut(on: boolean, instant?: boolean): void
   /** the flat is drawn (he is in it or near its door) */ show(on: boolean): void
-  /** the flat's own group (the phone's door cull binds to it, look/phoneCull.ts) */ group: THREE.Group} {
+  /** the flat's own group (the phone's door cull binds to it, look/phoneCull.ts) */ group: THREE.Group
+  /** the rooms made in Blender (`roomKit.ts`): true once they stand in the flat, false if this town has none or they failed */ real: Promise<boolean>} {
   const {plan: p, keep, std} = c
   // the whole flat in one group: the stage draws it only while he is in it or near its door (behind the facade it is never seen)
   const scene = new THREE.Group(); scene.name = 'home'; c.scene.add(scene)
@@ -116,9 +118,13 @@ export function dressHome(c: HomeCtx): {lights: THREE.PointLight[]; /** the scar
     }
     mesh.geometry=g
   }
+  // what the flat made in Blender takes over when it arrives (roomKit.ts): the floors, the counter, the stove, the
+  // television's cabinet, the windows, and from homeDetail the shutters, the kitchen's tiles, the skirting
+  const kitTakes: THREE.Object3D[] = [], floorsAt = mark()
   for (const id of ['hall', 'living', 'room'] as const) layFloor(look.flat.floor === 'tiles' ? tiles : boards, R[id], y - 0.06, y)
   layFloor(tiles, R.kitchen, y - 0.06, y)
   layFloor(boards, {x0: p.wallX - 0.2, x1: p.wallX + 0.9, z0: p.door.z - 0.6, z1: p.door.z + 0.6}, y - 0.06, y + 0.005)
+  kitTakes.push(...scene.children.slice(floorsAt))
 
   /* the walls, each a thin slab just outside the room it closes */
   // THE WORKER's rooms: grey-beige plaster gone dull with years (`bedroom`, `living`), not a warm cream
@@ -186,7 +192,7 @@ void main() {`).replace('#include <map_fragment>', `#include <map_fragment>
     const m = furn(b.id, b.id === 'bed' || b.id === 'table' ? kit.wood : (WOOD[b.id] ?? kit.wood))
     if (b.id === 'tv') { // the set of the decade: a cabinet set, a CRT on a stand, a bigger CRT, a flat screen
       const tv = look.flat.tv, top = y + b.h, cx = (b.x0 + b.x1) / 2, zb = b.z0 + 0.05
-      put(m, b, y, top).castShadow = true
+      kitTakes.push(put(m, b, y, top)); kitTakes[kitTakes.length - 1]!.castShadow = true
       const m0 = mark(), cab = tv === 'cabinet', w = tv === 'flat' ? 0.86 : tv === 'big-crt' ? 0.62 : 0.5, hgt = tv === 'flat' ? 0.5 : tv === 'big-crt' ? 0.5 : 0.42, dp = tv === 'flat' ? 0.05 : 0.44
       put(keep(std(cab ? '#5e3f29' : tv === 'flat' ? '#1c1d20' : '#2a2b2e', {roughness: 0.55})), {x0: cx - w / 2, x1: cx + w / 2, z0: zb, z1: zb + dp}, top, top + hgt)
       put(keep(std('#20262c', {roughness: 0.15, metalness: 0.3, emissive: new THREE.Color('#3a5068'), emissiveIntensity: 0.35})), {x0: cx - w / 2 + 0.05, x1: cx + w / 2 - (cab ? 0.14 : 0.05), z0: zb + dp, z1: zb + dp + 0.01}, top + 0.05, top + hgt - 0.05)
@@ -224,10 +230,14 @@ void main() {`).replace('#include <map_fragment>', `#include <map_fragment>
       // the family's sofa: carved arms, its cloth in the decade's colour (its back to the wall at x0, as drawn)
       swap(m0, 'sofa', {x: (b.x0 + b.x1) / 2, y, z: (b.z0 + b.z1) / 2, face: 'x+', ...own(b, 'x+'), h: 0.86, tint: kit.sofa, tintK: 0.82})
     } else if (b.id === 'counter') {
+      const k0 = mark()
       put(keep(std('#e3ddcf', {roughness: 0.85})), {...b, z0: b.z0 + 0.04, z1: b.z1 - 0.04}, y, y + b.h - 0.04); put(furn('kitchen-table', '#eef0ea'), b, y + b.h - 0.04, y + b.h)
+      kitTakes.push(...scene.children.slice(k0))
     } else if (b.id === 'stove') {
+      const k0 = mark()
       put(keep(std('#e8e4da', {roughness: 0.5})), b, y, y + b.h - 0.03); put(keep(std('#2c2c2e', {roughness: 0.4})), b, y + b.h - 0.03, y + b.h)
       put(keep(std('#cdd3cb', {roughness: 0.8})), {x0: b.x0, x1: b.x0 + 0.35, z0: b.z0, z1: b.z1}, y + 1.5, y + 2.1)
+      kitTakes.push(...scene.children.slice(k0))
     } else if (b.id === 'cupboard') {
       put(m, b, y, y + b.h).castShadow = true
       const zf = b.z1, mid = (b.x0 + b.x1) / 2, line = keep(std('#2f2018', {roughness: 0.7}))
@@ -392,11 +402,11 @@ void main() {`).replace('#include <map_fragment>', `#include <map_fragment>
 
   /* a window in the back wall of each room, lit from outside by day and from inside by night */
   const glass = keep(std('#eef3f7', {emissive: new THREE.Color('#dfe9f2'), emissiveIntensity: 0.9, roughness: 0.3}))
-  for (const id of ['living', 'kitchen', 'room'] as const) { const q = R[id], zc = (q.z0 + q.z1) / 2; put(glass, {x0: q.x0 - 0.02, x1: q.x0 + 0.02, z0: zc - 0.7, z1: zc + 0.7}, y + 1.0, y + 2.1) }
+  for (const id of ['living', 'kitchen', 'room'] as const) { const q = R[id], zc = (q.z0 + q.z1) / 2; kitTakes.push(put(glass, {x0: q.x0 - 0.02, x1: q.x0 + 0.02, z0: zc - 0.7, z1: zc + 0.7}, y + 1.0, y + 2.1)) }
 
   // the decade and the town in the rooms: windows and shutters, the dado and the kitchen's tiles, the radio, the phone,
   // the lamp, the heater, the album and the tapes (`homeDetail.ts`)
-  dressInterior({scene, plan: p, kit, std, keep, lite: c.lite, put, hang, cutWall, all})
+  kitTakes.push(...dressInterior({scene, plan: p, kit, std, keep, lite: c.lite, put, hang, cutWall, all}).kitTakes)
   // and the family who lives in them: Dad's chair, Mum's blanket, the boy's things by his age (`homeStory.ts`)
   const story = dressStory({scene, plan: p, kit, std, keep, lite: c.lite, put, age: c.age ?? 10, club, second})
 
@@ -420,7 +430,26 @@ void main() {`).replace('#include <map_fragment>', `#include <map_fragment>
     for (const w of low) { const h = w.h + (Math.min(w.h, CUT_WALL) - w.h) * e; w.m.scale.y = h; w.m.position.y = w.y0 + h / 2 }
     for (const o of away) o.visible = e < 0.5
   }
+  /* the rooms made in Blender (roomKit.ts; scripts/life/blender/rooms/flat.py): real-scale archviz of what the code drew
+     as boxes, its CC0 terrazzo, tiles and teak, its light baked. A Tel Aviv, Haifa or Petah Tikva flat and an Athens one;
+     the rest keep this flat. The desk gets LOD0, a phone LOD1 (eight draws). Never waited for: the drawn flat stands until
+     it arrives and stays if it fails. `hang.*` hangs on the walls and goes with them while the one lens films. */
+  let real: RoomKit | null = null, gone = false
+  keep({dispose: () => { gone = true; real?.dispose(); real = null }})
+  const asset = look.flat.floor === 'boards' ? null : flatOf(kit.town)
+  const realP: Promise<boolean> = !asset || typeof window === 'undefined' ? Promise.resolve(false) : loadRoomKit(asset, c.lite, {
+    clubP: club, clubS: second, floorSet: asset === 'flat-gr' ? 'terrazzo-gr' : 'terrazzo-il',
+    formica: kit.kitchen.top === 'stone' ? '#b8ada0' : kit.year < 1990 ? '#9fc4b8' : '#e3ddcc',
+    top: kit.kitchen.top === 'stone' ? '#b8ada0' : '#ebe6da', shutter: asset === 'flat-gr' ? '#4e6b57' : '#a8a196',
+  }).then(k => {
+    if (!k || gone) { k?.dispose(); return false }
+    real = k; k.group.position.set(p.wallX, y, p.door.z); scene.add(k.group)
+    for (const o of kitTakes) o.removeFromParent()
+    for (const m of k.parts.hang ?? []) { hang(m); m.visible = cutK < 0.5 }
+    return true
+  }, () => false)
+
   let shown = true
   const show = (on: boolean) => { if (on === shown) return; shown = on; scene.visible = on; for (const l of lights) l.visible = on }
-  return {lights, doorScarf, cut, show, group: scene}
+  return {lights, doorScarf, cut, show, group: scene, real: realP}
 }

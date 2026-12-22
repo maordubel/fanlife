@@ -82,6 +82,9 @@ export function shopPlan(id: ShopId, x0: number, frontZ: number, dir: 1 | -1): S
     T('counter', 'counter', 5.6, 9.4, E + F + 1.3, E + F + 2.1, 1.05),
     T('fit-seat', 'bench', 12, 12.6, 11.8, 13, .47),
     T('booth-w', 'booth', 10.0, 10.15, E + F + 0.6, D - 0.2, 2.2), T('booth-back', 'booth', 10.0, W - 0.2, D - 0.35, D - 0.2, 2.2),
+    // the walls' own fittings (rule life-visual-target §4; the room's Blender kit, scripts/life/blender/rooms/shop.py): the
+    // shelves of folded shirts either side of the way in, the ball shelf between the mirror and the booth
+    T('piles-l', 'shelf', 0.16, 0.56, 1.3, 3.9, 2.2), T('piles-r', 'shelf', W - 0.56, W - 0.16, 1.3, 4.2, 2.2), T('balls', 'shelf', W - 0.5, W - 0.16, 9.95, 11.45, 2.2),
   ]
   const at: Record<ShopUse, [number, number]> = {
     window: [1.8, 1.6], door: [5.6, 0.5], display: [4.0, 3.5], sign: [7.4, 1.0], bench: [10.4, 2.2],

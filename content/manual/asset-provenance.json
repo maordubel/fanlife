@@ -2750,6 +2750,26 @@
       ]
     },
     {
+      "key": "life-blender-rooms",
+      "kind": "backdrop",
+      "origin": "free-licence",
+      "folder": "public/life/blender",
+      "sourceUrl": "https://ambientcg.com/license",
+      "sourceTitle": "ambientCG (CC0 1.0): Tiles040, Terrazzo005, Tiles107, Concrete031, Concrete034 · Poly Haven (CC0 1.0): wood_cabinet_worn_long, and the kloofendal_48d_partly_cloudy_puresky sky for the bake only · rooms modelled and baked by scripts/life/blender/rooms/ (flat.py, tunnel.py, kit.py, pack.py; Blender 4.2 LTS), 22.12.2026",
+      "treatment": [
+        "bake",
+        "resize",
+        "encode-webp"
+      ],
+      "confidence": 2,
+      "noteHe": "חדרי LIFE מבלנדר: הדירה של המשפחה (תל אביב/חיפה/פתח תקווה ואתונה) והמנהרה מתחת ליציע. נבנו בקנה מידה אמיתי מסקריפטים שבמאגר: בלטות טרצו וסף טרצו, מטבח פורמייקה של שנות ה־70 עד ה־90 עם כיור נירוסטה ותנור אמייל, דלפק, ארון טלוויזיה מטיק, חלונות אלומיניום עם תריס גלילה (טריסול) או תריסי עץ אתונאיים, אדן שיש, משקופים, ופינת כדורגל בצבעי המועדון. האור נאפה ב־Cycles (אפור, בלי צבע) ונכפל בכל משטח. החומרים CC0 מ־ambientCG ומ־Poly Haven; כל מקור, רישיון וגודל קובץ ב־public/life/blender/rooms/manifest.json.",
+      "match": [
+        "rooms/*.webp",
+        "rooms/*.glb",
+        "rooms/manifest.json"
+      ]
+    },
+    {
       "key": "life-ussishkin-arena",
       "kind": "backdrop",
       "origin": "procedural",
