@@ -49,10 +49,10 @@ def build(A):
     z = -126.0
     while z < -14:
         d = R.uniform(9, 14); f = R.choice((3, 3, 4, 4, 5)); g = R.uniform(.4, 2.2)
-        house(A, 47.5 + R.uniform(0, 1.5), 60, z, z + d, y0, f, R.choice(COLS), ('x-', 'z+'), balcony=.45, lit=.4, dens=.42); z += d + g
+        house(A, 47.5 + R.uniform(0, 1.5), 60, z, z + d, y0, f, R.choice(COLS), ('x-', 'z+'), balcony=.45, lit=.4, dens=.42, deep=True); z += d + g
     z = -124.0
     while z < -16:
-        d = R.uniform(10, 15); f = R.choice((3, 4, 4, 5)); house(A, -72, -57 + R.uniform(-1.5, 0), z, z + d, y0, f, R.choice(COLS), ('x+', 'z+'), balcony=.35, lit=.4, dens=.38); z += d + R.uniform(.5, 2.5)
+        d = R.uniform(10, 15); f = R.choice((3, 4, 4, 5)); house(A, -72, -57 + R.uniform(-1.5, 0), z, z + d, y0, f, R.choice(COLS), ('x+', 'z+'), balcony=.35, lit=.4, dens=.38, deep=True); z += d + R.uniform(.5, 2.5)
     x = -58.0
     while x < 58:
         w = R.uniform(9, 15); f = R.choice((3, 4, 4, 5, 6)); house(A, x, x + w, -162, -149 + R.uniform(-1.5, .8), y0, f, R.choice(COLS), ('z+',), balcony=.35, lit=.45, dens=.38); x += w + R.uniform(.4, 2.5)
@@ -63,10 +63,10 @@ def build(A):
     # the houses behind our own end, over the back wall, and at its two shoulders
     x = -44.0
     while x < 44:
-        w = R.uniform(9, 13); f = R.choice((2, 3, 3)); house(A, x, x + w, 25, 36, 0, f, R.choice(COLS), ('z-',), balcony=.5, lit=.5, dens=.45); x += w + R.uniform(.4, 1.6)
+        w = R.uniform(9, 13); f = R.choice((2, 3, 3)); house(A, x, x + w, 25, 36, 0, f, R.choice(COLS), ('z-',), balcony=.5, lit=.5, dens=.45, deep=True); x += w + R.uniform(.4, 1.6)
     for s in (-1, 1):
-        house(A, *sorted((s * 27, s * 38)), -13, 3, Y, 4, R.choice(COLS), ('x-' if s > 0 else 'x+', 'z-'), balcony=.5, lit=.45, dens=.5)
-        house(A, *sorted((s * 27.5, s * 39)), 6, 19, 0, 3, R.choice(COLS), ('x-' if s > 0 else 'x+', 'z-'), balcony=.5, lit=.45, dens=.45)
+        house(A, *sorted((s * 27, s * 38)), -13, 3, Y, 4, R.choice(COLS), ('x-' if s > 0 else 'x+', 'z-'), balcony=.5, lit=.45, dens=.5, deep=True)
+        house(A, *sorted((s * 27.5, s * 39)), 6, 19, 0, 3, R.choice(COLS), ('x-' if s > 0 else 'x+', 'z-'), balcony=.5, lit=.45, dens=.45, deep=True)
     A.box(-110, 110, Y - .5, Y - .25, -200, 45, 'asphalt', (.6, .58, .56), skip='y-x+x-z+z-', dens=.1)
     # wires across, from roof to roof
     for a, b in (((-30, 9, 2), (31, 8.4, -6)), ((-52, 13, -24), (52, 12, -30)), ((48, 9, -40), (48, 9, -120))): cable(A, a, b, 1.6, 10, .035)
@@ -80,17 +80,16 @@ def way(A, P):
         z = -1 + k * 4
         A.quad((-h + .9, 0, z), (h - .9, 0, z), (h - .9, 0, z + 4), (-h + .9, 0, z + 4), 'asphalt', A.tint(.06, (.8, .78, .76)), (0, 1, 0), dens=1.2)
         for s in (-1, 1):
-            a, b = sorted((s * (h - .9), s * (h + .1)))
-            A.box(a, b, 0, .06, z, z + 4, 'paving', A.tint(.06, (.86, .84, .8)), skip='y-', dens=1.2)
+            # the pavement: cast slabs a metre long, a kerb stone in front of them
+            for m in range(4):
+                a, b = sorted((s * (h - .74), s * (h + .1))); A.quad((a, .13, z + m), (b, .13, z + m), (b, .13, z + m + .985), (a, .13, z + m + .985), 'concrete-old', A.tint(.09, (.93, .9, .86)), (0, 1, 0), dens=1.2)
+            a, b = sorted((s * (h - .9), s * (h - .74))); c = A.tint(.05, (.98, .96, .92))
+            A.quad((a, .13, z), (b, .13, z), (b, .13, z + 4), (a, .13, z + 4), 'concrete', c, (0, 1, 0), dens=1.2); x = s * (h - .9); A.quad((x, 0, z), (x, 0, z + 4), (x, .13, z + 4), (x, .13, z), 'concrete', tuple(v * .85 for v in c), (-s, 0, 0), dens=1.4)
     for s in (-1, 1):
         z = 1.2
         while z < L + 6:
-            d = R.uniform(7, 10.5); f = R.choice((2, 3, 3, 4)); x = s * (h + .05); house(A, *sorted((x, s * (h + 9))), z, z + d, 0, f, R.choice(COLS), ('x-' if s > 0 else 'x+', 'z+'), balcony=.6, lit=.5, dens=1.15)
-            # a door and its two steps, a drain pipe
-            g = (d - .8) / max(1, int((d - .8) / 2.3)); dz = z + .4 + g * R.randint(1, max(1, int((d - .8) / 2.3) - 1))
-            A.box(*sorted((x, x - s * .06)), .1, 2.2, dz - .46, dz + .46, 'metal', R.choice(((.26, .34, .32), (.36, .22, .18), (.24, .28, .38))), dens=1); A.box(*sorted((x, x - s * .1)), 2.2, 2.34, dz - .56, dz + .56, 'plaster', (.8, .78, .74), dens=1)
-            A.box(*sorted((x, x - s * .35)), 0, .14, dz - .7, dz + .7, 'concrete', (.85, .83, .8), skip='y-')
-            A.beam((x - s * .07, .1, z + d - .25), (x - s * .07, f * 3, z + d - .25), .1, col=(.6, .6, .58)); z += d + R.uniform(0, .5)
+            d = R.uniform(7, 10.5); f = R.choice((2, 3, 3, 4)); x = s * (h + .05); house(A, *sorted((x, s * (h + 9))), z, z + d, 0, f, R.choice(COLS), ('x-' if s > 0 else 'x+', 'z+'), balcony=.6, lit=.5, dens=1.15, deep=True, door=True, street=True)
+            z += d + R.uniform(0, .5)
     # the wall of the ground, its gate, the bank and the masts behind it
     for a, b in ((-14, -5), (-5, -1.7), (1.7, 5), (5, 14)): A.box(a, b, 0, 4.0, -.9, -.4, 'concrete-old', A.tint(.05, (.92, .9, .87)), skip='y-', dens=1.2)
     A.box(-1.7, 1.7, 2.9, 4.0, -.9, -.4, 'concrete-old', (.9, .88, .85), dens=1.2)
@@ -107,6 +106,11 @@ def way(A, P):
     A.box(-.16, .16, 2.7, 2.85, -.3, -.1, 'lamp', (1, .9, .74))
     for x, z in ((-9, -8), (9.5, -9)): mast(A, x, z, 0, 21, 1.4, .8, 8, (0, -60), (4, 3), leg=.12)
     for i in range(6): z = 5 + i * 8; cable(A, (-h, 6 + R.random() * 1.5, z), (h, 5.6 + R.random() * 1.5, z + R.uniform(-2, 2)), .5, 6, .03)
-    # crates, bins, a bench by the wall
-    for s, z, k in ((1, 9, .5), (-1, 21, .6), (1, 33, .5)): A.box(*sorted((s * (h - .05), s * (h - .7))), .06, .06 + k, z, z + 1.1, 'metal', (.34, .4, .42), skip='y-', dens=1.2)
-    house(A, -12, 12, L + 5, L + 14, 0, 3, CREAM, ('z-',), balcony=.5, lit=.5, dens=.7)
+    # what people leave by their doors: the game stands its own pieces there
+    for what, s, z, t, w, hh, d in (('gas-bottle', 1, 6.2, 0, .34, .95, .34), ('gas-bottle', 1, 6.62, .7, .34, .95, .34), ('gas-bottle', -1, 26.4, .3, .34, .95, .34), ('gas-bottle', -1, 26.8, 1, .34, .95, .34), ('trash-can', 1, 12.4, .2, .5, .95, .5), ('trash-can', -1, 18.2, .1, .5, .95, .5), ('trash-bag', 1, 13.05, .8, .5, .5, .5),
+            ('monobloc', -1, 11.2, -1.2, .55, .85, .55), ('monobloc', -1, 12.1, -1.9, .55, .85, .55), ('monobloc', 1, 27.4, 1.4, .55, .85, .55), ('crate', -1, 11.65, .1, .5, .32, .36), ('planter', 1, 20.1, 0, .6, .5, .5), ('potted-plant-2', 1, 20.9, 0, .4, .6, .4), ('potted-plant-2', -1, 33.4, 1, .45, .7, .45), ('planter', -1, 34.2, 0, .6, .5, .5), ('crate', 1, 34.9, .4, .5, .32, .36)):
+        A.spot(what, s * (h - .36), .13, z, (-math.pi / 2 if s > 0 else math.pi / 2) + t, w, hh, d)
+    for z in (10, 27): A.spot('manhole', R.uniform(-.8, .8), .004, z, 0, .7, .03, .7)
+    for s, z in ((-1, 8.5), (1, 24), (-1, 38)):  # a lamp on its arm from the wall
+        A.beam((s * h, 4.6, z), (s * (h - .8), 4.9, z), .05, col=(.35, .36, .38)); A.box(*sorted((s * (h - .62), s * (h - 1.05))), 4.82, 4.92, z - .1, z + .1, 'metal', (.4, .41, .43), flat=True); A.box(*sorted((s * (h - .66), s * (h - 1.0))), 4.79, 4.82, z - .08, z + .08, 'lamp', (1, .84, .62))
+    house(A, -12, 12, L + 5, L + 14, 0, 3, CREAM, ('z-',), balcony=.5, lit=.5, dens=.7, deep=True)

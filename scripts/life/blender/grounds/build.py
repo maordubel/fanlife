@@ -9,12 +9,12 @@ opt = lambda k, d: int(argv[argv.index(k) + 1]) if k in argv else d
 SIZE, SAMPLES = opt('--size', 2048), opt('--samples', 96); out.mkdir(parents=True, exist_ok=True)
 mod = importlib.import_module(which); M = mod.MOOD; A = Acc(11); mod.build(A); t0 = time.time()
 dens = {z: round(A.pack(z, SIZE), 2) for z in ('near', 'far', 'way')}
-stats = {'texels_per_metre': dens, 'tris': A.glb(out / 'raw.glb'), 'tris_lite': A.glb(out / 'raw-lite.glb', detail=False)}
+stats = {'texels_per_metre': dens, 'tris': A.glb(out / 'raw.glb'), 'tris_lite': A.glb(out / 'raw-lite.glb', detail=False), 'spots': A.spots}
 for k in ('tris', 'tris_lite'): stats[k + '_by_zone'] = {z: sum(v for n, v in stats[k].items() if n.startswith(z + '.')) for z in ('near', 'far', 'way')}
 (out / 'stats.json').write_text(json.dumps(stats, indent=1)); print('STATS', dens, stats['tris_by_zone'], stats['tris_lite_by_zone'], flush=True)
 if '--nobake' in argv: sys.exit(0)
 
-bpy.ops.wm.read_factory_settings(use_empty=True); S = bpy.context.scene; S.render.engine = 'CYCLES'; S.cycles.device = 'CPU'; S.render.threads_mode = 'FIXED'; S.render.threads = 3
+bpy.ops.wm.read_factory_settings(use_empty=True); S = bpy.context.scene; S.render.engine = 'CYCLES'; S.cycles.device = 'CPU'; S.render.threads_mode = 'FIXED'; S.render.threads = min(4, os.cpu_count() or 4)
 C = S.cycles; C.samples = SAMPLES; C.max_bounces = 5; C.diffuse_bounces = 4; C.sample_clamp_indirect = 4; C.use_adaptive_sampling = True; C.adaptive_threshold = .03
 B = lambda p: (float(p[0]), float(-p[2]), float(p[1]))
 

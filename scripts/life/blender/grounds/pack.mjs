@@ -15,13 +15,17 @@ for (const g of only.length ? only : ['quarter', 'bowl', 'europe']) {
   for (const z of ['near', 'far', 'way']) for (const px of [2048, 1024]) if (existsSync(join(from, `${z}-light.png`)))
     await sharp(join(from, `${z}-light.png`)).removeAlpha().resize(px, px, {kernel: 'lanczos3', withoutEnlargement: true}).webp({quality: px > 1024 ? 80 : 78, effort: 6}).toFile(join(to, `${z}-light-${px}.webp`))
 }
+// where the game stands its own pieces: the build says it, the game reads it
+{ const p = 'lib/life/hood/away/spots.json', all = existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : {}
+  for (const g of only.length ? only : ['quarter', 'bowl', 'europe']) all[g] = JSON.parse(readFileSync(join(work, g, 'stats.json'), 'utf8')).spots ?? {}
+  writeFileSync(p, JSON.stringify(all) + '\n') }
 const files = [], sha = b => createHash('sha256').update(b).digest('hex')
 for (const d of ['tex', 'quarter', 'bowl', 'europe']) if (existsSync(join(OUT, d))) for (const f of readdirSync(join(OUT, d)).sort()) { const b = readFileSync(join(OUT, d, f)); files.push({file: `${d}/${f}`, bytes: b.length, sha256: sha(b)}) }
-const sum = f => files.filter(x => f(x.file)).reduce((s, x) => s + x.bytes, 0), tex = lite => sum(f => f.startsWith('tex/') && (f.includes('mesh') || f.includes(lite ? '-512' : '-1024')))
+const sum = f => files.filter(x => f(x.file)).reduce((s, x) => s + x.bytes, 0), tex = lite => sum(f => f.startsWith('tex/') && (f.includes('mesh') || f.includes('wear') || f.includes(lite ? '-512' : '-1024')))
 const visit = Object.fromEntries(['quarter', 'bowl', 'europe'].map(g => [g, {phone: tex(true) + sum(f => f.startsWith(g + '/') && (f.includes('lite') || f.includes('1024'))), desk: tex(false) + sum(f => f.startsWith(g + '/') && (f.endsWith('ground.glb') || f.includes('2048')))}]))
 writeFileSync(join(OUT, 'manifest.json'), JSON.stringify({
   note: 'LIFE, the three away grounds: generic grounds of three kinds, modelled and lit in Blender by scripts/life/blender/grounds/ (README.md). No real ground is copied, no name, mark or club colour is baked in.',
   geometry: 'own work', licence: 'CC0 1.0', licenceUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
-  sources: ['Concrete034', 'Concrete044B', 'Plaster001', 'CorrugatedSteel005', 'Asphalt025C', 'PavingStones138', 'Grass004', 'Metal049A', 'RoofingTiles012A'].map(id => ({id, site: 'ambientCG', url: `https://ambientcg.com/view?id=${id}`, licence: 'CC0 1.0'})),
+  sources: ['Concrete034', 'Concrete044B', 'PaintedPlaster017', 'CorrugatedSteel005', 'Asphalt025C', 'PavingStones138', 'Grass004', 'Metal049A', 'RoofingTiles012A'].map(id => ({id, site: 'ambientCG', url: `https://ambientcg.com/view?id=${id}`, licence: 'CC0 1.0'})),
   download: visit, files}, null, 1) + '\n')
 console.log(visit)

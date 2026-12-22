@@ -1,1 +1,36 @@
-{"jobs": []}
+{
+ "jobs": [
+  {
+   "name": "quarter",
+   "sparse": [
+    "scripts/life/blender/grounds",
+    "lib/life/hood/away"
+   ],
+   "run": "cd scripts/life/blender/grounds\nblender -b --factory-startup --python build.py -- $OUT quarter --size 2048 --samples 48\nmv $OUT/quarter/* $OUT/ && rmdir $OUT/quarter"
+  },
+  {
+   "name": "bowl",
+   "sparse": [
+    "scripts/life/blender/grounds",
+    "lib/life/hood/away"
+   ],
+   "run": "cd scripts/life/blender/grounds\nblender -b --factory-startup --python build.py -- $OUT bowl --size 2048 --samples 48\nmv $OUT/bowl/* $OUT/ && rmdir $OUT/bowl"
+  },
+  {
+   "name": "europe",
+   "sparse": [
+    "scripts/life/blender/grounds",
+    "lib/life/hood/away"
+   ],
+   "run": "cd scripts/life/blender/grounds\nblender -b --factory-startup --python build.py -- $OUT europe --size 2048 --samples 48\nmv $OUT/europe/* $OUT/ && rmdir $OUT/europe"
+  },
+  {
+   "name": "trees",
+   "sparse": [
+    "scripts/life/blender/grounds",
+    "lib/life/hood/away"
+   ],
+   "run": "python3 scripts/life/studio/fetch.py polyhaven:island_tree_01@1k polyhaven:tree_small_02@1k polyhaven:jacaranda_tree@1k\nfor t in island_tree_01 tree_small_02 jacaranda_tree; do blender -b --factory-startup --python scripts/life/blender/grounds/trees.py -- $SRC/$t $OUT/$t.glb 2400 || echo FAILED $t; done"
+  }
+ ]
+}

@@ -7,7 +7,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 PLAN = json.loads((HERE.parents[3] / 'lib/life/hood/away/plan.json').read_text())
 OWN = PLAN['own']
 # metres one repeat of a surface covers
-TILE = {'concrete': 3.2, 'concrete-old': 3.0, 'plaster': 3.4, 'corrugated': 2.4, 'asphalt': 3.6, 'paving': 2.6, 'grass': 5.0,
+TILE = {'concrete': 2.1, 'concrete-old': 2.0, 'plaster': 2.4, 'corrugated': 1.6, 'asphalt': 2.0, 'paving': 2.0, 'grass': 2.6, 'shutter': 1.0,
         'metal': 2.0, 'brick': 1.9, 'roof': 2.2, 'mesh': 1.0}
 UNBAKED = {'lamp', 'glass', 'glow', 'mesh', 'pane', 'band'}
 
@@ -21,6 +21,9 @@ class Acc:
     """quads by zone ('near' the visitors' end, 'far' the rest of the ground, 'way' the approach)"""
     def __init__(self, seed=7):
         self.q, self.zone, self.dens, self.rnd = [], 'near', 1.0, random.Random(seed)
+        self.spots = {}  # where the game stands its own pieces (an air-conditioner on its wall): id -> [x, floor, z, turn, width, height, depth]
+
+    def spot(self, what, x, y, z, turn, w, h, d): self.spots.setdefault(self.zone, {}).setdefault(what, []).append([round(float(v), 3) for v in (x, y, z, turn, w, h, d)])
 
     def quad(self, a, b, c, d, mat, col=(1, 1, 1), face=None, flat=False, detail=False, dens=None, uv=None):
         p = [v3(a), v3(b), v3(c), v3(d)]
@@ -332,20 +335,90 @@ def windows(A, x0, x1, y0, z, floors, fh, face, col, lit=.35, wide=1.15, tall=1.
             elif R.random() < .3: slab(c + w - .1, c + w + .75, ya - .75, ya - .25, 0, .34, 'metal', (.8, .8, .78), flat=True)
 
 
-def house(A, x0, x1, z0, z1, y0, floors, col, faces=('z-',), fh=3.0, roofstuff=True, lit=.35, balcony=.3, mat='plaster', dens=.5, skip='y-'):
+DOORS = ((.20, .30, .27), (.33, .17, .13), (.17, .22, .34), (.30, .25, .20))
+SLATS = ((.80, .78, .72), (.38, .50, .42), (.36, .46, .56), (.66, .60, .52), (.86, .86, .84))
+
+
+def facade(A, x0, x1, y0, z, floors, fh, face, col, lit=.35, wide=1.15, tall=1.35, gap=2.35, balcony=0.0, axis='x', dens=1.0, door=False, deep=.2, top=.3, street=False):
+    """a wall with real openings: piers, reveals, a sill that sticks out, a frame, a slatted shutter part of the way down, balconies, one door at street height"""
+    R = A.rnd; u0, u1 = x0 + .35, x1 - .35; n = max(1, int((u1 - u0) / gap)); g = (u1 - u0) / n; dcol = R.randrange(n) if door else -1; slat = R.choice(SLATS)
+    P = (lambda u, y, o: (u, y, z + face * o)) if axis == 'x' else (lambda u, y, o: (z + face * o, y, u)); F = (0, 0, face) if axis == 'x' else (face, 0, 0); U = (1, 0, 0) if axis == 'x' else (0, 0, 1); neg = lambda v: tuple(-c for c in v)
+    turn = {(0, 0, 1): 0, (0, 0, -1): math.pi, (1, 0, 0): math.pi / 2, (-1, 0, 0): -math.pi / 2}[F]
+    def wall(a, b, ya, yb, foot=False):
+        """a piece of the wall; at the foot of the house the plinth's darker paint stops at 70 cm"""
+        if b - a < .01 or yb - ya < .01: return
+        for lo, hi, k in (((ya, min(yb, y0 + .7), .74), (max(ya, y0 + .7), yb, 1.0)) if foot else ((ya, yb, 1.0),)):
+            if hi - lo > .01: A.quad(P(a, lo, 0), P(b, lo, 0), P(b, hi, 0), P(a, hi, 0), 'plaster', A.tint(.025, tuple(c * k for c in col)), F, dens=dens)
+    def slab(a, b, ya, yb, o0, o1, mat, c, **k):
+        p, q = P(a, ya, o0), P(b, yb, o1); A.box(min(p[0], q[0]), max(p[0], q[0]), ya, yb, min(p[2], q[2]), max(p[2], q[2]), mat, c, **k)
+    wall(x0, x1, y0 + floors * fh, y0 + floors * fh + top)
+    for fl in range(floors):
+        yf = y0 + fl * fh; at = x0
+        for i in range(n):
+            c = u0 + (i + .5) * g; w = wide / 2; isdoor = fl == 0 and i == dcol; bal = not isdoor and fl > 0 and R.random() < balcony; small = not isdoor and not bal and R.random() < .14
+            if isdoor: w = .5; ya, yb = yf + .14, yf + 2.25
+            elif small: w = .34; ya, yb = yf + 1.45, yf + 2.2
+            else: ya, yb = yf + (.05 if bal else 1.0), yf + 1.0 + tall
+            a, b = c - w, c + w; foot = fl == 0; wall(at, a, yf, yf + fh, foot); wall(a, b, yf, ya, foot); wall(a, b, yb, yf + fh); at = b
+            sh = tuple(v * .92 for v in col)
+            A.quad(P(a, ya, 0), P(a, ya, -deep), P(a, yb, -deep), P(a, yb, 0), 'plaster', sh, U, dens=dens); A.quad(P(b, ya, 0), P(b, ya, -deep), P(b, yb, -deep), P(b, yb, 0), 'plaster', sh, neg(U), dens=dens)
+            A.quad(P(a, yb, 0), P(b, yb, 0), P(b, yb, -deep), P(a, yb, -deep), 'plaster', sh, (0, -1, 0), dens=dens); A.quad(P(a, ya, 0), P(b, ya, 0), P(b, ya, -deep), P(a, ya, -deep), 'concrete', (.8, .78, .75), (0, 1, 0), dens=dens)
+            if isdoor:
+                dc = R.choice(DOORS); A.quad(P(a, ya, -deep + .02), P(b, ya, -deep + .02), P(b, yb, -deep + .02), P(a, yb, -deep + .02), 'metal', dc, F, dens=dens)
+                for lo, hi in ((.18, .95), (1.1, 1.95)):
+                    for s0, s1 in ((-.4, -.05), (.05, .4)): slab(c + s0, c + s1, ya + lo, ya + hi, -deep + .02, -deep + .045, 'metal', tuple(v * 1.25 for v in dc), flat=True, detail=True)
+                slab(c + .36, c + .42, ya + .98, ya + 1.12, -deep + .03, -deep + .1, 'metal', (.8, .78, .7), flat=True); slab(a - .12, b + .12, yf, yf + .14, 0, .42, 'concrete', (.82, .8, .77), dens=dens, skip='y-')
+                slab(a - .3, b + .3, yb + .12, yb + .22, 0, .62, 'concrete', (.8, .78, .75), dens=dens)
+                if street: A.spot('utility-box', *P(a - .38, yf + 1.15, .1), turn, .42, .55, .2)
+                continue
+            on = R.random() < lit; k = R.uniform(.5, 1.0); warm = R.choice(((1, .80, .56), (1, .86, .68), (.96, .92, .84), (1, .76, .52))); e = R.uniform(.55, 1); lo = lambda m: tuple(min(1, v * k * m) for v in warm)
+            A.quad(P(a, ya, -deep), P(b, ya, -deep), P(b, yb, -deep), P(a, yb, -deep), 'glow' if on else 'glass', [lo(e), lo(1), lo(.62), lo(.62 * e)] if on else [(.10, .13, .17), (.12, .15, .2), (.24, .27, .33), (.2, .23, .28)], None if on else F)
+            fr = (.84, .83, .8) if R.random() < .6 else (.5, .36, .26)
+            for s0, s1 in (((a, a + .055), (c - .035, c + .035), (b - .055, b)) if not small else ((a, a + .05), (b - .05, b))): slab(s0, s1, ya, yb, -deep, -deep + .06, 'metal', fr, flat=True, skip='y-y+', detail=not street)
+            slab(a, b, ya, ya + .06, -deep, -deep + .06, 'metal', fr, flat=True, detail=True)
+            if not bal: slab(a - .07, b + .07, ya - .07, ya, -.02, .09, 'concrete', (.84, .82, .78), flat=True, detail=not street)
+            if not small and R.random() < .72:
+                h = R.choice((.22, .4, .62, .85, 1.0)) * (yb - ya); sc = slat if R.random() < .75 else R.choice(SLATS); A.quad(P(a, yb - h, -.09), P(b, yb - h, -.09), P(b, yb, -.09), P(a, yb, -.09), 'shutter', sc, F, dens=dens); slab(a, b, yb - h - .05, yb - h, -.11, -.07, 'metal', tuple(v * .8 for v in sc), flat=True, detail=not street, skip='z+' if face < 0 else 'z-')
+            if small and fl == 0 or (fl == 0 and street and R.random() < .5):
+                for m in range(int((b - a) / .13) + 1): A.beam(P(a + .03 + m * .13, ya, -.03), P(a + .03 + m * .13, yb, -.03), .02, col=(.2, .21, .22), detail=not street)  # bars on the ground floor
+            if bal:
+                solid = R.random() < .4; slab(a - .55, b + .55, yf - .12, yf + .04, 0, 1.15, 'concrete', tuple(v * .92 for v in col), dens=dens); p, q = a - .5, b + .5; o = 1.09; ir = R.choice(((.24, .26, .28), (.2, .3, .28), (.7, .69, .66)))
+                if solid: slab(p, q, yf + .04, yf + .85, o - .06, o + .04, 'plaster', col, dens=dens, skip='y-'); A.beam(P(p, yf + 1.02, o), P(q, yf + 1.02, o), .04, col=ir)
+                else:
+                    for kk in (1.0, .1): A.beam(P(p, yf + kk, o), P(q, yf + kk, o), .04, col=ir)
+                    for m in range(int((q - p) / .16) + 1): u = p + m * .16; A.beam(P(u, yf + .04, o), P(u, yf + 1, o), .018, col=ir, detail=not street)
+                for u in (p, q): A.beam(P(u, yf + 1, 0), P(u, yf + 1, o), .04, col=ir, detail=not street); A.beam(P(u, yf + .04, o), P(u, yf + 1.02, o), .035, col=ir)
+                if R.random() < .6:
+                    for m in range(R.randint(3, 6)):
+                        u = p + .12 + m * .32; hh = .5 + R.random() * .4; cc = R.choice(((.86, .85, .82), (.36, .46, .62), (.62, .6, .58), (.70, .30, .30), (.30, .32, .38), (.80, .80, .84))); ws = R.uniform(.22, .3)
+                        A.quad(P(u, yf + 1.03 - hh, o + .06), P(u + ws, yf + 1.03 - hh - .03, o + .09), P(u + ws, yf + 1.03, o + .03), P(u, yf + 1.03, o + .03), 'plaster', cc, F, dens=dens)
+                if street and R.random() < .6: A.spot('potted-plant-2', *P(R.choice((p + .3, q - .3)), yf + .04, .85), turn + R.uniform(-1, 1), .45, .6, .45)
+            elif not small and R.random() < .34:
+                ax = c + g / 2
+                if street: A.spot('aircon', *P(ax, ya - .55, .2), turn, .82, .58, .36)
+                else: slab(ax - .4, ax + .4, ya - .55, ya, 0, .34, 'metal', (.8, .8, .78), flat=True)
+                A.beam(P(ax + .3, ya - .5, .05), P(ax + .3, yf, .05), .03, col=(.72, .72, .7), detail=True)
+        wall(at, x1, yf, yf + fh, fl == 0)
+    A.beam(P(x1 - .16, y0, .06), P(x1 - .16, y0 + floors * fh + .2, .06), .1, col=(.62, .6, .57), sides=6, detail=not street)
+    for fl in range(floors): slab(x1 - .23, x1 - .09, y0 + fl * fh + 1.6, y0 + fl * fh + 1.65, 0, .13, 'metal', (.4, .4, .4), flat=True, detail=True)
+
+
+def house(A, x0, x1, z0, z1, y0, floors, col, faces=('z-',), fh=3.0, roofstuff=True, lit=.35, balcony=.3, mat='plaster', dens=.5, skip='y-', deep=False, door=False, street=False):
     """a plain walk-up of the quarter: render, windows, balconies, a flat roof with its tanks and aerials"""
     R = A.rnd; h = floors * fh + .3; y1 = y0 + h; p = .22
-    A.box(x0, x1, y0, y1, z0, z1, mat, col, skip=skip, dens=dens)
+    A.box(x0, x1, y0, y1, z0, z1, mat, col, skip=skip + (''.join(faces) if deep else ''), dens=dens)
     for a in ((x0, x1, z0, z0 + p), (x0, x1, z1 - p, z1), (x0, x0 + p, z0 + p, z1 - p), (x1 - p, x1, z0 + p, z1 - p)): A.box(a[0], a[1], y1, y1 + .75, a[2], a[3], mat, tuple(c * .95 for c in col), skip='y-', dens=dens * .7)
-    A.box(x0 - .03, x1 + .03, y0, y0 + .7, z0 - .03, z1 + .03, mat, tuple(c * .72 for c in col), skip='y-y+', dens=dens)
+    if not deep: A.box(x0 - .03, x1 + .03, y0, y0 + .7, z0 - .03, z1 + .03, mat, tuple(c * .72 for c in col), skip='y-y+', dens=dens)
     for f in faces:
         s = 1 if f[1] == '+' else -1
+        if deep:
+            z = f[0] == 'z'; facade(A, x0 if z else z0, x1 if z else z1, y0, (z1 if s > 0 else z0) if z else (x1 if s > 0 else x0), floors, fh, s, col, lit, balcony=balcony, axis='x' if z else 'z', dens=dens, door=door and f == faces[0], street=street); continue
         if f[0] == 'z': windows(A, x0 + .4, x1 - .4, y0, z1 if s > 0 else z0, floors, fh, s, col, lit, balcony=balcony)
         else: windows(A, z0 + .4, z1 - .4, y0, x1 if s > 0 else x0, floors, fh, s, col, lit, balcony=balcony, axis='z')
     if roofstuff:
         for _ in range(max(1, int((x1 - x0) * (z1 - z0) / 34))):
-            x, z = R.uniform(x0 + 1, x1 - 1), R.uniform(z0 + 1, z1 - 1); A.box(x - .5, x + .5, y1 + .9, y1 + 1.9, z - .35, z + .35, 'metal', (.88, .88, .86), flat=True)
-            for sx in (-.4, .4): A.beam((x + sx, y1, z), (x + sx, y1 + .9, z), .06, col=(.4, .4, .42))
+            x, z = R.uniform(x0 + 1, x1 - 1), R.uniform(z0 + 1, z1 - 1); A.box(x - .5, x + .5, y1 + .9, y1 + 1.9, z - .35, z + .35, 'metal', (.88, .88, .86), flat=True, skip='y-')
+            for sx in (-.4, .4): A.beam((x + sx, y1, z), (x + sx, y1 + .9, z), .06, col=(.4, .4, .42), detail=not street)
         for _ in range(2):
             x, z = R.uniform(x0 + .6, x1 - .6), R.uniform(z0 + .6, z1 - .6); A.beam((x, y1, z), (x, y1 + 3, z), .045, col=(.35, .36, .38))
             for k in (2.2, 2.6, 2.95): A.beam((x - .55, y1 + k, z), (x + .55, y1 + k, z), .025, col=(.35, .36, .38), detail=True)

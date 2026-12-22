@@ -11,6 +11,8 @@ import type {AwayGround} from '@/lib/life/hood/away/ground'
 import {GROUND_LIGHT, endSlots, farStretches, railCloths, type Slot} from '@/lib/life/hood/away/slots'
 import {AWAY_PLAN, type Strip} from '@/lib/life/hood/away/way'
 import type {StandPlan} from '@/lib/life/hood/places/stand'
+import SPOTS from '@/lib/life/hood/away/spots.json'
+import {PROPS, instanceProp, type PropId} from './props'
 import {rowBody, standCrowd, type StandCrowd} from './standCrowd'
 import {HAIR, SKIN_TONES} from '../palette'
 
@@ -29,9 +31,13 @@ const HAZE: Readonly<Record<AwayGround, number>> = {quarter: 0.3, bowl: 0.55, eu
 
 /* ───────────── the files ───────────── */
 export type GroundFiles = {scene: T.Object3D; tex: Map<string, T.Texture>; light: Map<string, T.Texture>}
-const SOLID = ['concrete', 'concrete-old', 'plaster', 'corrugated', 'asphalt', 'paving', 'grass', 'metal', 'roof'] as const
+const SOLID = ['concrete', 'concrete-old', 'plaster', 'corrugated', 'asphalt', 'paving', 'grass', 'metal', 'roof', 'shutter'] as const
+/** the build's list of where the game's own pieces stand: [x, floor, z, turn, width, height, depth] */
+type Spots = Partial<Record<'near' | 'far' | 'way', Record<string, number[][]>>>
 export const groundFiles = (g: AwayGround, lite: boolean) => ({glb: `${GROUNDS_ROOT}${g}/ground${lite ? '-lite' : ''}.glb`, light: (['near', 'far', 'way'] as const).map(z => [z, `${GROUNDS_ROOT}${g}/${z}-light-${lite ? 1024 : 2048}.webp`] as const),
-  tex: (names: readonly string[]) => names.map(n => [n, `${GROUNDS_ROOT}tex/${n}-${n === 'mesh' ? 256 : lite ? 512 : 1024}.webp`] as const)})
+  tex: (names: readonly string[]) => names.flatMap(n => { const px = n === 'mesh' ? 256 : n === 'wear' || lite ? 512 : 1024; return [[n, `${GROUNDS_ROOT}tex/${n}-${px}.webp`] as const, ...(FLAT.includes(n) ? [] : [[`${n}-n`, `${GROUNDS_ROOT}tex/${n}-n-${px}.webp`] as const])] })})
+/** surfaces with no relief map of their own */
+const FLAT = ['mesh', 'metal', 'wear']
 type Load = (g: AwayGround, lite: boolean) => Promise<GroundFiles | null>
 const CACHE = new Map<string, Promise<GroundFiles | null>>()
 let LOAD: Load = fetchGround
@@ -45,8 +51,8 @@ export function loadAwayGround(g: AwayGround, lite: boolean) {
 async function fetchGround(g: AwayGround, lite: boolean): Promise<GroundFiles | null> {
   if (typeof window === 'undefined') return null
   const f = groundFiles(g, lite), tl = new T.TextureLoader(), gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(f.glb)
-  const used = new Set<string>(); gltf.scene.traverse(o => { const m = zoneOf(o)?.mat; if (m && ((SOLID as readonly string[]).includes(m) || m === 'mesh')) used.add(m) })
-  const take = async (url: string, tile: boolean) => { const t = await tl.loadAsync(url); t.colorSpace = T.SRGBColorSpace; t.flipY = false; t.anisotropy = lite ? 4 : 8; if (tile) t.wrapS = t.wrapT = T.RepeatWrapping; else { t.channel = 1; t.generateMipmaps = true } return t }
+  const used = new Set<string>(); gltf.scene.traverse(o => { const m = zoneOf(o)?.mat; if (m && ((SOLID as readonly string[]).includes(m) || m === 'mesh')) used.add(m); if (m === 'plaster') used.add('wear') })
+  const take = async (url: string, tile: boolean) => { const t = await tl.loadAsync(url); t.colorSpace = /-n-\d|\/wear-/.test(url) ? T.NoColorSpace : T.SRGBColorSpace; t.flipY = false; t.anisotropy = lite ? 4 : 8; if (tile) t.wrapS = t.wrapT = T.RepeatWrapping; else { t.channel = 1; t.generateMipmaps = true } return t }
   const got = await Promise.allSettled([...f.tex([...used]).map(async ([n, u]) => ['tex', n, await take(u, true)] as const), ...f.light.map(async ([n, u]) => ['light', n, await take(u, false)] as const)])
   const ok = got.flatMap(r => r.status === 'fulfilled' ? [r.value] : [])
   if (ok.length < got.length) { ok.forEach(r => r[2].dispose()); gltf.scene.traverse(o => (o as T.Mesh).geometry?.dispose()); return null }
@@ -57,6 +63,29 @@ function zoneOf(o: T.Object3D): {zone: string; mat: string} | null {
   if (!(o as T.Mesh).isMesh) return null
   for (let p: T.Object3D | null = o; p; p = p.parent) { const m = /^(near|far|way)[._]?([a-z-]+)/.exec(p.name); if (m) return {zone: m[1]!, mat: m[2]!} }
   return null
+}
+
+/* ───────────── surfaces ───────────── */
+/** how much a surface gives back of the light at a low angle: worn asphalt and a kerb shine under lamps, plaster does not */
+const SHEEN: Readonly<Record<string, number>> = {asphalt: 0.34, paving: 0.22, concrete: 0.14, 'concrete-old': 0.1, corrugated: 0.3, shutter: 0.16, plaster: 0.04, grass: 0, roof: 0.08}
+/** the relief of a surface turned to the ground's own light, the paint that has let go of a wall, and the shine; the big light stays the baked one */
+function surface(m: T.MeshBasicMaterial, u: Uni, relief: T.Texture, wear: T.Texture | null, peel: number, sheen: number) {
+  m.onBeforeCompile = sh => { Object.assign(sh.uniforms, {uKey: u.uKey, uTint: u.uTint, uRelief: {value: relief}, uSheen: {value: sheen}, ...(wear ? {uWear: {value: wear}, uPeel: {value: peel}} : {})})
+    sh.vertexShader = 'varying vec3 vAt;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vAt = (modelMatrix * vec4(position, 1.0)).xyz;')
+    sh.fragmentShader = `varying vec3 vAt;\nuniform sampler2D uRelief;\nuniform vec3 uKey;\nuniform vec3 uTint;\nuniform float uSheen;\n${wear ? 'uniform sampler2D uWear;\nuniform float uPeel;\n' : ''}` + sh.fragmentShader
+      .replace('#include <map_fragment>', `#include <map_fragment>
+        vec3 px = dFdx(vAt), py = dFdy(vAt); vec2 ux = dFdx(vMapUv), uy = dFdy(vMapUv); vec3 eye = cameraPosition - vAt; float off = length(eye); eye /= off;
+        vec3 N = normalize(cross(px, py)); if (dot(N, eye) < 0.0) N = -N;
+        float det = ux.x * uy.y - uy.x * ux.y, sg = det < 0.0 ? -1.0 : 1.0; vec3 tg = normalize((px * uy.y - py * ux.y) * sg + 1e-7), bt = normalize((py * ux.x - px * uy.x) * sg + 1e-7);
+        vec2 bump = (texture2D(uRelief, vMapUv).xy * 2.0 - 1.0) * exp(-off * 0.03);
+        ${wear ? `float hh = texture2D(uWear, vMapUv * 0.31).r * 0.7 + texture2D(uWear, vMapUv * 0.083 + 0.37).r * 0.6, at = 0.80 - uPeel * 0.05 - 0.12 * smoothstep(1.6, 0.0, vAt.y);
+        float off1 = smoothstep(at, at + 0.012, hh), lip = smoothstep(at - 0.018, at, hh) - off1; bump *= 1.0 + off1 * 0.8;
+        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(dot(diffuseColor.rgb, vec3(0.333))) * vec3(0.66, 0.62, 0.57), off1 * 0.85 * uPeel) * (1.0 + lip * 0.22 * uPeel) * (0.93 + 0.14 * texture2D(uWear, vMapUv * 0.17).r);` : ''}
+        vec3 nn = normalize(N + (tg * bump.x + bt * bump.y) * 1.15), key = normalize(uKey + N * 0.45);
+        diffuseColor.rgb *= clamp(1.0 + 1.3 * (dot(nn, key) - dot(N, key)), 0.45, 1.6);
+        float shine = uSheen * (pow(1.0 - max(dot(nn, eye), 0.0), 4.0) * 0.55 + pow(max(dot(nn, normalize(key + eye)), 0.0), 28.0) * 0.6);`)
+      .replace('#include <opaque_fragment>', `outgoingLight += uTint * shine * (0.25 + dot(reflectedLight.indirectDiffuse, vec3(0.5)));\n#include <opaque_fragment>`) }
+  m.customProgramCacheKey = () => 'life-away-surface' + (wear ? '-wall' : '')
 }
 
 /* ───────────── people ───────────── */
@@ -189,9 +218,14 @@ export function awaySet(o: {scene: T.Scene; plan: StandPlan; strip: Strip | null
       else if (name === 'pane') m = new T.MeshBasicMaterial({...base, transparent: true, opacity: 0.16, depthWrite: false})
       else if (name === 'mesh') m = new T.MeshBasicMaterial({...base, map: f.tex.get('mesh') ?? null, transparent: true, depthWrite: false, opacity: 0.85})
       else m = new T.MeshBasicMaterial({...base, map: f.tex.get(name) ?? null, lightMap: f.light.get(zone) ?? null, lightMapIntensity: LIGHT[g] * Math.PI, side: T.FrontSide})
+      const relief = f.tex.get(name + '-n'); if (relief) surface(m as T.MeshBasicMaterial, u, relief, name === 'plaster' ? f.tex.get('wear') ?? null : null, g === 'quarter' ? 1 : 0.35, SHEEN[name] ?? 0.06)
       mats.set(k, m); trash.push(() => m!.dispose()); return m }
     f.scene.traverse(q => { const z = zoneOf(q); if (!z) return; const src = q as T.Mesh, m = new T.Mesh(src.geometry, mat(z.zone, z.mat)); src.updateWorldMatrix(true, false); m.applyMatrix4(src.matrixWorld)
       m.name = `away-${z.zone}-${z.mat}`; m.userData = {dayFixed: true, noMirror: true}; if (z.mat === 'mesh' || z.mat === 'pane') m.renderOrder = 3; (z.zone === 'way' ? road : end).add(m) })
+    // the pieces of the place that are the game's own: air-conditioners on their walls, gas bottles, pots, chairs by a door
+    for (const [zone, to] of [['way', road], ['near', end], ['far', end]] as const) { const bits = new T.Group(); to.add(bits); for (const [id, at] of Object.entries((SPOTS as unknown as Record<string, Spots>)[g]?.[zone] ?? {})) { if (!(PROPS as readonly string[]).includes(id)) continue
+      const some = o.lite && at.length > 14 ? at.filter((_, i) => i % Math.ceil(at.length / 14) === 0) : at
+      instanceProp(bits, id as PropId, some.map(([x, y, z, ry, sx, sy, sz]) => ({x: x!, y: y! + sy! / 2, z: z!, ry: ry!, sx: sx!, sy: sy!, sz: sz!})), {name: 'away-prop-' + id, cell: 400}, d => { trash.push(() => d.dispose()); return d }) } }
     // our end, a person a place; the way from the tunnel to the barrier and the first rows' middle belong to the engine's own people
     places = endSlots(g, {seed: o.seed}).flatMap(s => s.slots).filter(s => s.row > 1 || Math.abs(s.x) > 6.4)
     const tops = [ours.p, ours.p, ours.p, ours.p, ours.p, ours.s, ours.s, '#24262d', '#3a4152', '#a8acb4'].filter(o.allowed)
