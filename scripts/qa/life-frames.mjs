@@ -46,10 +46,13 @@ try {
     try {
       await page.goto(`${base}/qa/life-world?start=play&filmrate=0&${f.query}`, {waitUntil: 'domcontentloaded', timeout: 300000})
       await page.waitForFunction(() => !!window.__hood && !!window.__hoodShell, null, {timeout: 600000, polling: 1000})
+      // the picture is up (the software renderer takes minutes on a desk): the stage reports, and the opening screen has gone
+      await page.waitForFunction(() => !!window.__hoodGl && ![...document.querySelectorAll('[role="status"][class*="lgBoot"]')].some(e => getComputedStyle(e).opacity !== '0'), null, {timeout: 900000, polling: 1500})
       await sleep(6000)
-      for (let k = 0; k < 40; k++) {
+      let playing = false
+      for (let k = 0; k < 60; k++) {
         const o = await ev(() => ({sc: window.__hoodShell.screen, over: !!document.querySelector('[data-life="hood-talk"], [role="dialog"]:not([data-life="report-panel"])')}))
-        if (o?.sc === 'playing' && !o.over) break
+        if (o?.sc === 'playing' && !o.over) { playing = true; break }
         await ev(() => { [...document.querySelectorAll('button')].filter(b => b.offsetParent).find(b => /not now|continue|got it|skip|carry on|walk on|back to the street|later|close|resume/i.test(b.textContent || ''))?.click() })
         await sleep(1200)
       }
@@ -60,7 +63,7 @@ try {
       if (f.ui === false) await page.addStyleTag({content: 'body *:not(:has(canvas)):not(canvas){visibility:hidden!important}'})
       await page.screenshot({path: path.join(out, `${f.name}.png`), timeout: 300000})
       const info = await ev(() => { const c = [...document.querySelectorAll('canvas')].sort((a, b) => b.width * b.height - a.width * a.height)[0], s = window.__hood.sim; return {canvas: c && [c.width, c.height], at: {x: s.x, z: s.z, heading: s.heading}, gl: window.__hoodGl?.()} })
-      rep.push({...f, ...info, errors})
+      rep.push({...f, ...info, playing, errors})
     } catch (e) { rep.push({...f, fatal: String(e).slice(0, 400), errors}) } finally { await ctx.close() }
     console.log(JSON.stringify(rep.at(-1)).slice(0, 700))
   }

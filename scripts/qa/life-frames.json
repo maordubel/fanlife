@@ -1,8 +1,9 @@
 {
   "frames": [
-    {"name": "street", "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=16:30", "screen": 3, "js": "({x: 27.8, z: -14, heading: Math.PI})", "wait": 3500, "ui": false},
-    {"name": "corner", "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=16:30", "screen": 3, "js": "({x: 27.8, z: -52, heading: Math.PI})", "wait": 3500, "ui": false},
-    {"name": "way", "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=16:30", "screen": 3, "js": "({x: 27.8, z: -120, heading: Math.PI})", "wait": 3500, "ui": false},
-    {"name": "opening", "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=16:30", "screen": 3, "js": "({x: 27.8, z: 0.7, heading: Math.PI})", "wait": 3500}
+    {"name": "home-living", "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=12:30", "screen": 3, "js": "(() => { const R = H.level.hood.home.rooms.living; return {x: R.x1 - 1.2, z: (R.z0+R.z1)/2 + 1.2, heading: -Math.PI/2} })()", "wait": 12000, "ui": false},
+    {"name": "home-living-desk", "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=12:30", "w": 1366, "h": 768, "js": "(() => { const R = H.level.hood.home.rooms.living; return {x: R.x1 - 1.2, z: (R.z0+R.z1)/2 + 1.2, heading: -Math.PI/2} })()", "wait": 12000, "ui": false},
+    {"name": "home-kitchen", "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=12:30", "screen": 3, "js": "(() => { const R = H.level.hood.home.rooms.kitchen; return {x: R.x1 - 1.1, z: R.z0 + 1.2, heading: -Math.PI/2} })()", "wait": 12000, "ui": false},
+    {"name": "home-room", "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=12:30", "screen": 3, "js": "(() => { const R = H.level.hood.home.rooms.room; return {x: R.x1 - 1.6, z: R.z1 - .7, heading: -Math.PI/2} })()", "wait": 12000, "ui": false},
+    {"name": "home-room-desk", "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=12:30", "w": 1366, "h": 768, "js": "(() => { const R = H.level.hood.home.rooms.room; return {x: R.x1 - 1.6, z: R.z1 - .7, heading: -Math.PI/2} })()", "wait": 12000, "ui": false}
   ]
 }
