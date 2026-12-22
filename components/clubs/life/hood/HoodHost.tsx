@@ -2880,8 +2880,8 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
       </details>}
       <canvas key={canvasKey} ref={canvasRef} className={css.lgCanvas} data-look={lookV} aria-hidden="true" />
       <div className={css.lgVeil} data-v={screen === 'dialogue' ? 'talk' : lookV === 'title' ? 'title' : 'none'} />
-      {/* a conversation is a scene: the frame closes to a film's shape while somebody speaks */}
-      <div className={css.lgBars} data-on={screen === 'dialogue' || screen === 'cutscene'} aria-hidden="true"><i /><i /></div>
+      {/* bars belong to staged cinema only: a talk on the street keeps the whole glass (they cut 7vh off the top and the foot of a phone) */}
+      <div className={css.lgBars} data-on={screen === 'cutscene'} aria-hidden="true"><i /><i /></div>
       {/* the documentary's slate: where, when, and that it happened */}
       {busLine && (busPick !== null || busView) && (() => {
         const here = busPick ?? busView!.from, g = busPick !== null ? busGoal() : undefined, best = g ? rideFrom(busLine, here, g, busCum).to : null
