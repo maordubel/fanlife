@@ -20,7 +20,7 @@ import {canLift} from '@/lib/life/hood/display'
 import {hoodLevel} from '@/lib/life/hood/level'
 import {filmAfter} from '@/lib/life/hood/film'
 import {CINE_AFTER} from '@/lib/life/hood/cine/films'
-import {ALWAYS_DRAWN, BACK_IN_TIME, BARRIER_BEATS, CANON_AWAY, DAY_AFTER, DAY_PHASES, HOLD_BEATS, HOLD_PROPS, MATCH_VISUALS, MD_CHAIN, NIGHT_FILMS, canHappen, dayLines, heldProp, nightDay} from '@/lib/life/hood/story/matchday-day'
+import {ALWAYS_DRAWN, BACK_IN_TIME, BARRIER_BEATS, CANON_AWAY, DAY_AFTER, DAY_PHASES, HOLD_BEATS, HOLD_PROPS, MATCH_VISUALS, MD_CHAIN, MD_SCENE_ACTS, NIGHT_FILMS, canHappen, dayLines, heldProp, nightDay} from '@/lib/life/hood/story/matchday-day'
 import {MATCH_SCENES, arrivesAt, holdWord, isMatchScene, livedAtGround, nightAtEnd, raiseNow, sceneVisual, surgeNow, visualCanHappen, visualOn, wayPlays} from '@/lib/life/hood/story/matchday-scenes'
 import {afterLeaving, onTheRadio, timeline} from '@/lib/life/hood/liveMatch'
 import {endsInside, holdsAtBarrier, toHoodJob} from '@/lib/life/hood/story/job'
@@ -116,14 +116,16 @@ describe('A · every match scene: something to hold up, a challenge, a match vis
     }
   })
 
-  it('the matchday chain plays its own match activity, not a game of the street (the whistle is not a drawer)', () => {
+  it('the matchday chain plays games of the match, never a game of the street (the whistle is not a drawer)', () => {
+    // each way plays its chapter's own activity or the one #895 chose for it by hand (way-acts.ts → HAND_ACTS); the
+    // drawer, the cuff, the shirt memory and the keepsake are the home's and the street's, not the ground's
+    const STREET = ['drawer-pull', 'cuff-roll', 'shirt-memory', 'keepsake-give']
+    let own = 0
     for (const id of MD) {
       const m = missionById(id)!
-      for (const a of m.approaches) {
-        if (CHALLENGES[`${id}/${a.id}`]?.kind === 'play') continue
-        expect(wayAct(m, a.id)?.act, `${id}/${a.id}`).toBe(MATCH_SCENES[id]!.game)
-      }
+      for (const a of m.approaches) { const act = wayAct(m, a.id)?.act; if (act) expect(STREET, `${id}/${a.id}`).not.toContain(act); if (act === MD_SCENE_ACTS[id]) own++ }
     }
+    expect(own).toBeGreaterThan(0)
   })
 
   it('the thing goes up on its beat: the card as it goes up, the song, the whistle, the arrival, the goal', () => {
