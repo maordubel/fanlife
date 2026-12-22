@@ -81,7 +81,7 @@ try {
       if (only.length && !only.some(k => info.views[i].startsWith(k))) continue
       const v = await page.evaluate(k => window.__bench.shot(k), i)
       const file = `${String(i).padStart(2, '0')}-${v.view}.jpg`
-      await page.locator('canvas').screenshot({path: path.join(dir, file), type: 'jpeg', quality: 80})
+      await page.locator('canvas').screenshot({timeout: 180000, path: path.join(dir, file), type: 'jpeg', quality: 80})
       const row = {file, ...v.stats, view: v.view}
       if (profile) { const all = await page.evaluate(k => window.__bench.profile(k), i); row.top = all.slice(0, 25); row.topTriangles = [...all].sort((a, b) => b.triangles - a.triangles).slice(0, 25) }
       views.push(row)

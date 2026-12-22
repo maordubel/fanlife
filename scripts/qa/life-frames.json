@@ -4,14 +4,14 @@
    "name": "opening",
    "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=16:30",
    "screen": 3,
-   "wait": 6000,
+   "wait": 5500,
    "ui": true
   },
   {
    "name": "door",
    "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=16:30",
    "screen": 3,
-   "wait": 6000,
+   "wait": 5500,
    "ui": false,
    "js": "({x: H.level.hood.home.door.x, z: H.level.hood.home.door.z, heading: Math.PI})",
    "pick": [
@@ -45,7 +45,7 @@
    "name": "athens",
    "query": "club=panathinaikos&city=1&quality=lite&clock=16:30",
    "screen": 3,
-   "wait": 6000,
+   "wait": 5500,
    "ui": false,
    "js": "({x: H.sim.x + 5, z: H.sim.z + 2, heading: H.sim.heading})"
   },
@@ -55,7 +55,7 @@
    "w": 1366,
    "h": 768,
    "screen": 1,
-   "wait": 6000,
+   "wait": 5500,
    "ui": true
   },
   {
@@ -65,7 +65,7 @@
    "h": 768,
    "screen": 1,
    "js": "({x: 37, z: 6, heading: Math.PI})",
-   "wait": 6000,
+   "wait": 5500,
    "ui": false
   },
   {
@@ -75,7 +75,7 @@
    "h": 768,
    "screen": 1,
    "js": "({x: 160, z: 45, heading: 0.4})",
-   "wait": 6000,
+   "wait": 5500,
    "ui": false
   }
  ]
