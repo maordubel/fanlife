@@ -298,7 +298,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
   const stickPaint = useRef(false)
   const keys = useRef<Record<string, boolean>>({}), act = useRef(false), stick = useRef({id: -1, ox: 0, oy: 0, x: 0, y: 0})
   const camRef = useRef<'chase' | 'eyes'>('chase'), sprintRef = useRef(false)
-  // his own walk (strut.ts): a step or a half push is a walk, the stick held all the way rolls him up into an easy jog
+  // his own walk (strut.ts): a step, a half push or the stick held all the way is a walk; only sprint goes faster
   const strutRef = useRef(strutStart()), strutIn = useRef<Input>({...IDLE})
   // his walk's share of the street's pace, worked out once per age (and level), never on every fixed step
   const strollMemo = useRef<{age: number; level: unknown; share: number}>({age: -1, level: null, share: 0})

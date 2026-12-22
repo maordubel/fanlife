@@ -6,7 +6,7 @@ import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import {HERO_STRIDE, heroMotion, motionFor} from '@/lib/life/rush-render/human/motion'
 import {heroBody} from '@/lib/life/rush-render/human/age'
-import {HELD_MAX, OWN_PACE, STRUT, strollShare, strutStart, strutStep} from '@/lib/life/hood/strut'
+import {OWN_PACE, STRUT, strollShare, strutStart, strutStep} from '@/lib/life/hood/strut'
 import {hoodLevel} from '@/lib/life/hood/level'
 import {STEP, startSim, stepSim, walkPace} from '@/lib/life/rush/sim'
 
@@ -88,18 +88,19 @@ describe('LIFE · the player\'s walk (owner, 21.12.2026: more human, slower, sur
     expect(old.run).toBeGreaterThan(0.95)
   })
 
-  it('pushed far and held, he rolls up into an easy jog; a long way costs at most a quarter more; sprint is untouched', () => {
+  it('held all the way he stays at his walk (owner, 22.12.2026: "להישאר בהליכה רגילה"); a step off is a walk at once; sprint is untouched', () => {
     const go = (metres: number, strut: boolean, age = 30) => {
       let s = startSim(l); const z0 = s.z, g = strutStart(), share = strollShare(heroBody(age), WALK); let t = 0
-      while (Math.abs(s.z - z0) < metres && t < 120) { const inp = {x: 0, z: -1, sprint: false, act: false}; s = stepSim(l, s, strut ? strutStep(g, inp, STEP, share) : inp); t += STEP }
+      while (Math.abs(s.z - z0) < metres && t < 600) { const inp = {x: 0, z: -1, sprint: false, act: false}; s = stepSim(l, s, strut ? strutStep(g, inp, STEP, share) : inp); t += STEP }
       return {t, s}
     }
+    // the walk is not shortened to save time: a crossing takes what a human walk takes (rule life-walk-stays-a-walk), the
+    // street's old jog pace over his body's own walk pace (about 5 for a man, 8 for a boy of seven); only sprint is quicker
     for (const age of [7, 15, 30]) for (const m of [40, 150]) {
-      const before = go(m, false, age).t, after = go(m, true, age).t
-      expect(after / before, `age ${age}, ${m} m`).toBeLessThanOrEqual(1.25)
-      expect(after / before).toBeGreaterThan(1.05) // and he is slower
+      const before = go(m, false, age).t, after = go(m, true, age).t, share = strollShare(heroBody(age), WALK)
+      expect(after / before, `age ${age}, ${m} m: a walk all the way`).toBeGreaterThan(0.9 / share)
+      expect(after / before).toBeLessThan(1.15 / share)
     }
-    const held = go(150, true).s; expect(held.speed).toBeGreaterThan(STRUT.cruise * WALK * 0.97); expect(held.speed).toBeLessThan(WALK * 0.9)
     // a step off is a walk at once (the sim's grip is unchanged), and letting go is standing still
     let s = startSim(l); const g = strutStart(), share = strollShare(heroBody(30), WALK)
     for (let i = 0; i < 0.2 / STEP; i++) s = stepSim(l, s, strutStep(g, {x: 0, z: -1, sprint: false, act: false}, STEP, share))
@@ -110,24 +111,39 @@ describe('LIFE · the player\'s walk (owner, 21.12.2026: more human, slower, sur
     const sp = strutStep(strutStart(), {x: 0, z: -1, sprint: true}, STEP, share); expect(sp.z).toBe(-1)
   })
 
-  it('a long hold then easing off is a walk again at once; sprint with the legs gone is the jog, not the old pace', () => {
+  it('the stick held all the way for 3 s is still walking speed at every age, and so is a minute of it (no hold-to-jog)', () => {
+    for (const age of [7, 15, 30]) {
+      const share = strollShare(heroBody(age), WALK), pace = share * WALK, g = strutStart()
+      let s = startSim(l), top = 0
+      for (let i = 0; i < 3 / STEP; i++) { s = stepSim(l, s, strutStep(g, {x: 0, z: -1, sprint: false, act: false}, STEP, share)); if (i * STEP > 0.3) top = Math.max(top, s.speed) }
+      expect(top, `age ${age}: held 3 s`).toBeLessThan(pace * 1.05); expect(s.speed).toBeGreaterThan(pace * 0.95)
+      // the walk's own band: never the jog clip
+      const B = body(age), band = gaitBand(newBand(), s.speed, B.wLen, B.wDur, B.rLen, B.rDur, B.sc)
+      expect(band.run, `age ${age}: the walk clip`).toBeLessThan(0.05)
+      for (let i = 0; i < 60 / STEP; i++) s = stepSim(l, s, strutStep(g, {x: 0, z: -1, sprint: false, act: false}, STEP, share))
+      expect(s.speed, `age ${age}: held a minute`).toBeLessThan(pace * 1.05)
+    }
+    // the governor itself: the full push is cut to the walk on every step, never to anything faster
     const share = strollShare(heroBody(30), WALK), g = strutStart()
-    for (let i = 0; i < 60 / STEP; i++) strutStep(g, {x: 0, z: -1, sprint: false}, STEP, share)
-    expect(g.held).toBe(HELD_MAX)
-    let z = 0; for (let i = 0; i < 0.35 / STEP; i++) z = strutStep(g, {x: 0, z: -0.6, sprint: false}, STEP, share).z
-    expect(Math.abs(z)).toBeCloseTo(share, 3)
-    // in the sim: a minute held, then eased off, and within half a second he walks
-    let s = startSim(l); const g2 = strutStart()
-    for (let i = 0; i < 60 / STEP; i++) s = stepSim(l, s, strutStep(g2, {x: 0, z: -1, sprint: false, act: false}, STEP, share))
-    for (let i = 0; i < 0.5 / STEP; i++) s = stepSim(l, s, strutStep(g2, {x: 0, z: -0.6, sprint: false, act: false}, STEP, share))
-    expect(s.speed).toBeLessThan(share * WALK * 1.1)
-    // sprint held until the legs go: on the steps the legs cannot sprint he is held to his jog, not the old full pace
+    for (let i = 0; i < 3 / STEP; i++) { const o = strutStep(g, {x: 0.6, z: -0.8, sprint: false}, STEP, share); expect(Math.hypot(o.x, o.z)).toBeCloseTo(share, 5) }
+    expect(Object.keys(STRUT).sort()).toEqual(['cruise', 'stroll']) // no hold, build or push left to roll him up
+  })
+
+  it('sprint with the legs gone is the jog, not the old pace; letting go of sprint is the walk again at once', () => {
+    const share = strollShare(heroBody(30), WALK)
+    // sprint held until the legs go: on the steps the legs cannot sprint he is held to the jog, not the old full pace
     const spent = (strut: boolean) => { let r = startSim(l); const g3 = strutStart(); let sum = 0, n = 0
       for (let i = 0; i < 40 / STEP; i++) { const inp = {x: 0, z: -1, sprint: true, act: false}, can = r.stamina > 0.05
         r = stepSim(l, r, strut ? strutStep(g3, inp, STEP, share, can) : inp); if (i * STEP > 30) { sum += r.speed; n++ } }
       return {mean: sum / n} }
     expect(spent(true).mean).toBeLessThan(spent(false).mean)
     expect(strutStep(strutStart(), {x: 0, z: -1, sprint: true}, STEP, share, false).z).toBeCloseTo(-STRUT.cruise, 5)
+    // sprint for ten seconds, then the stick still held all the way: within half a second he walks
+    let s = startSim(l); const g = strutStart()
+    for (let i = 0; i < 10 / STEP; i++) s = stepSim(l, s, strutStep(g, {x: 0, z: -1, sprint: true, act: false}, STEP, share, s.stamina > 0.05))
+    expect(s.speed).toBeGreaterThan(share * WALK * 2)
+    for (let i = 0; i < 0.5 / STEP; i++) s = stepSim(l, s, strutStep(g, {x: 0, z: -1, sprint: false, act: false}, STEP, share))
+    expect(s.speed).toBeLessThan(share * WALK * 1.1)
   })
 
   it('busy and free ease into each other (no snap of the glance or the arm swing), and a new body starts afresh', () => {
