@@ -75,7 +75,7 @@ function views(d: District): View[] {
 /** where the people stand in front of every view in a `frame` bench, metres from the lens: him (the camera follows him),
  *  three passers-by inside the skinned distance, and a busy street's forty past FAR_BODY out to the haze (a matchday's walk) */
 const AT = [3.5, 7, 12, 18, ...Array.from({length: 40}, (_, k) => 26 + k * 1.6)]
-let cull: ((eye: {x: number; z: number}) => void) | null = null
+let cull: ((eye: {x: number; z: number}) => void) | null = null, view: ((cam: THREE.Camera) => void) | null = null
 let troupe: Troupe | null = null, people: THREE.Group[] = []
 /** the people in front of the lens: from 3 m out, two by two either side of the line of sight, every 1.7 m to past the haze */
 async function stand(v: View) {
@@ -118,7 +118,7 @@ window.__bench = {
       // the glow the stage hands in (stage.ts): without it the town's fronts (balconies, trisim, doors, units) are not laid
       year: o.year, town: o.town, glowTex: cityGlowTexture()})
     const build = performance.now() - t0
-    dress.update(0); cull = dress.cull
+    dress.update(0); cull = dress.cull; view = dress.view
     if (o.frame) {
       const wide = await loadWide(o.club)
       if (wide) standWide({group: dress.group, district: d, lite: o.lite, banned: h => bannedColour(h, {policy: o.policy, rivals: o.rivals})}, wide)
@@ -134,6 +134,7 @@ window.__bench = {
     }
     list = views(d)
     await new Promise(r => setTimeout(r, 1500)) // textures arrive
+    await dress.fleet.settled; await dress.things.settled(); dress.update(0)
     // close looks at the street's kit (a parked car, a kiosk, a bus shelter, the bus), appended after the fixed views
     const close = (name: string, at: THREE.Vector3, back: number, up: number, side = 0.8) => list.push({name, x: at.x + back * side, y: up, z: at.z + back, tx: at.x, ty: 0.8, tz: at.z})
     const firstOf = (n: string) => { let p: THREE.Vector3 | null = null; scene.traverse(o => { const im = o as THREE.InstancedMesh; if (!p && im.isInstancedMesh && im.name === n && im.count) { const m = new THREE.Matrix4(); im.getMatrixAt(0, m); p = new THREE.Vector3().setFromMatrixPosition(m) } }); return p as THREE.Vector3 | null }
@@ -147,7 +148,7 @@ window.__bench = {
     const v = list[i]!
     const fog = scene.fog as THREE.FogExp2; fog.density = v.name === 'over' ? 0.0006 : 0.0026
     camera.position.set(v.x, v.y, v.z); camera.lookAt(v.tx, v.ty, v.tz); camera.updateMatrixWorld()
-    cull?.(camera.position) // the game's own detail cut, from where the lens stands
+    cull?.(camera.position); view?.(camera) // the game's own detail cut, from where the lens stands
     await stand(v)
     renderer.info.reset(); renderer.info.autoReset = false
     const t0 = performance.now(); renderer.render(scene, camera); const first = performance.now() - t0
@@ -162,7 +163,7 @@ window.__bench = {
     const v = list[i]!
     const fog = scene.fog as THREE.FogExp2; fog.density = v.name === 'over' ? 0.0006 : 0.0026
     camera.position.set(v.x, v.y, v.z); camera.lookAt(v.tx, v.ty, v.tz); camera.updateMatrixWorld()
-    cull?.(camera.position) // the game's own detail cut, from where the lens stands
+    cull?.(camera.position); view?.(camera) // the game's own detail cut, from where the lens stands
     await stand(v)
     const acc = new Map<string, {calls: number; triangles: number}>()
     const keyOf = (o: THREE.Object3D) => { let p: THREE.Object3D | null = o; const parts: string[] = []; while (p && parts.length < 2) { if (p.name) parts.push(p.name); p = p.parent } const named = parts.reverse().join('/'); if (o.name) return named; const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | THREE.MeshStandardMaterial[]; const m0 = Array.isArray(m) ? m[0] : m; return named + '/~' + o.type + ':' + ((o as THREE.Mesh).geometry?.type ?? '') + ':' + (m0?.color?.getHexString?.() ?? '') + (m0?.map ? ':tex' : '') }

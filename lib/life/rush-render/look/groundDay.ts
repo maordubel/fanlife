@@ -37,6 +37,9 @@ const CLOTH: Record<string, {main: string; second: string; snack: 'seeds' | 'kou
   panathinaikos: {main: '#0b6b3a', second: '#f3efe6', snack: 'koulouri', van: '#1d2b4a', vanStripe: '#e9ecef'},
 }
 
+/** a club's matchday cloth (its scarf's two colours), or none */
+export const clothOf = (club: string): {main: string; second: string} | undefined => CLOTH[club]
+
 /** how far from the ground's middle the matchday reaches: the walk in, not the whole town */
 const NEAR = 40, FAR = 170
 
@@ -90,6 +93,8 @@ export function groundDay(c: GroundDayCtx): THREE.Group | null {
       for (let k = 0; k < 5; k++) { const p = P(-0.15 + (k % 2) * 0.3, -0.8 + k * 0.4); goods.push({...p, y: cloth.snack === 'seeds' ? 1.0 : 0.9, ry: q.ry + k, sx: 0.28, sy: cloth.snack === 'seeds' ? 0.32 : 0.06, sz: 0.28}) }
       if (night) { const p = P(0, 0); bulbs.push({...p, y: 2.3, sx: 0.12, sy: 0.12, sz: 0.12}) }
     }
+    // the real scarves hang where these do (district.ts, things.ts): off the street edge, their face to the kerb
+    G.userData.stalls = spots.map(q => ({x: q.x + q.nx * 0.82, z: q.z + q.nz * 0.82, ry: Math.atan2(q.nx, q.nz)}))
     lay(G, box.clone(), mat('#d8d2c4'), table, !lite, 'matchday-stall-table')
     lay(G, box.clone(), mat('#3b3d42', {metalness: 0.4, roughness: 0.5}), [...legs, ...poles], false, 'matchday-stall-frame')
     lay(G, box.clone(), mat(cloth.main, {side: THREE.DoubleSide}), awnA, !lite, 'matchday-stall-awning')

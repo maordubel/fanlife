@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import {createField, loadModel, modelOf, studioMaterial, type Field, type Item} from './field'
-import {FLEET, type FleetCar, type FleetTown} from './fleetCars'
+import {busOf, FLEET, type FleetCar, type FleetTown} from './fleetCars'
 
 /**
  * LIFE · the street's cars (owner, 22.12.2026): real ones of the years the street stands in, parked and driving, each at
@@ -21,9 +21,10 @@ export function plateRow(year: number | null | undefined, town: FleetTown, n: nu
 /** the cars seen in a year, the commonest first: a phone's street mixes four (each is a map of its own), a desk's six */
 export function fleetFor(year: number | null | undefined, town: FleetTown, lite: boolean): FleetCar[] {
   const y = year ?? 1995
-  const seen = FLEET.filter(c => y >= c.from && y <= c.to && (!c.towns || c.towns.includes(town)))
+  const early = Math.max(y, 1966) // the few cars of a 1950s street are the ones the 1960s still drove
+  const seen = FLEET.filter(c => early >= c.from && early <= c.to)
   // at the edge of its years a car is rarer
-  const w = (c: FleetCar) => c.share * Math.min(1, 0.4 + (y - c.from) / 6, 0.4 + (c.to - y) / 8)
+  const w = (c: FleetCar) => c.share * Math.min(1, 0.4 + (early - c.from) / 6, 0.4 + (c.to - early) / 8) * (town === 'ath' && c.id === 'fiat-500' ? 1.5 : 1)
   return [...seen].sort((a, b) => w(b) - w(a) || a.id.localeCompare(b.id)).slice(0, lite ? 4 : 6)
 }
 const hash = (x: number, z: number, k = 0) => Math.abs(Math.sin(x * 12.9898 + z * 78.233 + k * 37.719) * 43758.5453) % 1
@@ -47,15 +48,19 @@ export type Fleet = {
   readonly ready: boolean
   update(cam: THREE.Camera): void
   car(i: number): FleetCar
+  /** the year's bus: the returned call sets where it is this frame; `arrived` takes the drawn one away */
+  bus(o: {body: string; stripe: string; night: boolean}, arrived: () => void): (x: number, z: number, ry: number) => void
+  /** the cars it asked for have arrived or failed */
+  settled: Promise<boolean>
 }
 
-export function createFleet(o: {scene: THREE.Object3D; lite: boolean; year: number | null; town: FleetTown; shade?: boolean; banned: (hex: string) => boolean; budget?: number}, keep: <T extends {dispose(): void}>(x: T) => T): Fleet {
+export function createFleet(o: {parent: THREE.Object3D; plates?: boolean; gone?: () => boolean; lite: boolean; year: number | null; town: FleetTown; shade?: boolean; banned: (hex: string) => boolean; budget?: number}, keep: <T extends {dispose(): void}>(x: T) => T): Fleet {
   const mix = fleetFor(o.year, o.town, o.lite), lens = o.banned('#7e2a22') ? '#7b6662' : '#7e2a22'
-  const field = createField({name: 'fleet', lite: o.lite, budget: o.budget ?? (o.lite ? 78_000 : 240_000), reach: o.lite ? [17, 48, 190] : [38, 95, 420], shade: o.shade ?? !o.lite, contact: true}, keep)
-  o.scene.add(field.group)
+  const field = createField({name: 'fleet', lite: o.lite, budget: o.budget ?? (o.lite ? 62_000 : 240_000), reach: o.lite ? [17, 48, 190] : [38, 95, 420], shade: o.shade ?? !o.lite, contact: true}, keep)
+  o.parent.add(field.group)
   let ready = false
   const all = Promise.all(mix.map(async c => {
-    const raw = await loadModel('vehicles/' + c.id); if (!raw) return false
+    const raw = await loadModel('vehicles/' + c.id, o.lite ? 1024 : undefined); if (!raw || o.gone?.()) return false
     field.add(modelOf(c.id, raw, keep(studioMaterial(raw.source, {second: lens})))); return true
   })).then(l => { ready = l.length > 0 && l.every(Boolean); return ready })
   const paint = (hex: string) => new THREE.Color(o.banned(hex) ? '#8a8f99' : hex)
@@ -65,7 +70,7 @@ export function createFleet(o: {scene: THREE.Object3D; lite: boolean; year: numb
   return {
     field, get ready() { return ready }, car: carOf,
     async park(cars, replaces = []) {
-      if (!cars.length || !(await all)) return false
+      if (!cars.length || !(await all) || o.gone?.()) return false
       let before: {id: string; paint: string} | undefined
       field.put(cars.map(c => { const p = pickCar(mix, c.x, c.z, before); before = {id: p.car.id, paint: p.paint}
         // a hand parked it: a few centimetres and a degree off the line
@@ -80,13 +85,21 @@ export function createFleet(o: {scene: THREE.Object3D; lite: boolean; year: numb
       if (!m) { const c = carOf(i); m = movers[i] = {kind: c.id, x, z, ry, colour: colour ?? paint(c.paints[i % c.paints.length]!)}; field.moving.push(m) }
       m.x = x; m.z = z; m.ry = ry; m.off = false; if (colour) m.colour = colour
     },
+    bus(b, arrived) {
+      const m = busOf(o.year); if (!m) return () => {}
+      const it: Item = {kind: m.id, x: 0, z: 0, ry: 0, off: true, colour: new THREE.Color(b.body)}; let real = false
+      void loadModel('vehicles/' + m.id, o.lite ? 1024 : undefined).then(raw => { if (!raw || o.gone?.()) return
+        field.add({...modelOf(m.id, raw, keep(studioMaterial(raw.source, {second: b.stripe}))), far: 1.6}); field.moving.push(it); real = true; arrived() })
+      return (x, z, ry) => { it.x = x; it.z = z; it.ry = ry; it.off = !real }
+    },
+    settled: all,
     update(cam) { field.update(cam); plates() },
   }
 }
 
 /** the number plates: one draw for all of them, each car its own number from the sheet */
-function platesOf(o: {lite: boolean; year: number | null; town: FleetTown}, field: Field, keep: <T extends {dispose(): void}>(x: T) => T): () => void {
-  if (typeof window === 'undefined') return () => {}
+function platesOf(o: {plates?: boolean; lite: boolean; year: number | null; town: FleetTown}, field: Field, keep: <T extends {dispose(): void}>(x: T) => T): () => void {
+  if (typeof window === 'undefined' || o.plates === false) return () => {}
   const cap = o.lite ? 28 : 80, g = keep(new THREE.PlaneGeometry(0.52, 0.112)), cell = new THREE.InstancedBufferAttribute(new Float32Array(cap * 2), 2)
   g.setAttribute('aCell', cell)
   const tl = new THREE.TextureLoader(), map = keep(tl.load('/life/studio/vehicles/plates.webp')); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8
@@ -106,7 +119,7 @@ function platesOf(o: {lite: boolean; year: number | null; town: FleetTown}, fiel
       const row = plateRow(o.year, o.town, n), u = (n % PLATE_COLS) / PLATE_COLS, v = 1 - (row + 1) * 0.09961
       for (const [end, p] of [[1, c.plates.front], [-1, c.plates.rear]] as const) {
         if (!p) continue
-        L.makeRotationFromEuler(E.set(-p[2] * Math.PI / 180, end > 0 ? 0 : Math.PI, 0, 'YXZ')).setPosition(0, p[1], p[0])
+        L.makeRotationFromEuler(E.set(-p[2]! * Math.PI / 180, end > 0 ? 0 : Math.PI, 0, 'YXZ')).setPosition(0, p[1]!, -p[0]!)
         M.makeRotationY(it.ry ?? 0).setPosition(it.x, it.y ?? 0, it.z).multiply(L)
         im.setMatrixAt(im.count, M); cell.setXY(im.count, u, v); im.count++
       }

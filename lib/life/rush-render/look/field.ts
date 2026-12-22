@@ -14,8 +14,8 @@ import {SHADOW_LAYER} from './kit'
  * A model is two files under public/life/studio: `<id>.glb` (full shape and its three maps) and `<id>-lod1.glb` (the
  * lighter shapes, same map). One that does not arrive leaves whatever stood there before.
  */
-export type Model = {id: string; lods: THREE.BufferGeometry[]; tris: number[]; material: THREE.Material; size: THREE.Vector3; radius: number}
-export type Item = {kind: string; x: number; y?: number; z: number; ry?: number; s?: number; colour?: THREE.Color; /** set by the owner of a moving thing */ off?: boolean}
+export type Model = {id: string; lods: THREE.BufferGeometry[]; tris: number[]; material: THREE.Material; size: THREE.Vector3; radius: number; /** times the field's own reach it is seen from (a tall thing) */ far?: number}
+export type Item = {kind: string; x: number; y?: number; z: number; ry?: number; s?: number; colour?: THREE.Color; /** set by the owner of a moving thing */ off?: boolean; /** stands only while this is on */ when?: {on: boolean}}
 export type FieldOptions = {lite: boolean; /** triangles the field may lay on the lens */ budget: number; /** metres each level reads to (the last one is where the thing leaves) */ reach: readonly number[]; shade?: boolean; contact?: boolean; name: string}
 type Keep = <T extends {dispose(): void}>(x: T) => T
 
@@ -23,9 +23,10 @@ let LOADER: GLTFLoader | null = null
 const loader = () => (LOADER ??= new GLTFLoader().setMeshoptDecoder(MeshoptDecoder))
 export type Raw = {lods: THREE.BufferGeometry[]; source: THREE.MeshStandardMaterial | null}
 const CACHE = new Map<string, Promise<Raw | null>>()
-let LOAD: (path: string) => Promise<Raw | null> = fetchModel
+type Load = (path: string, px?: number) => Promise<Raw | null>
+let LOAD: Load = fetchModel
 /** test seam: a harness hands in its own loader (null puts the real one back) */
-export function setModelLoader(l: ((path: string) => Promise<Raw | null>) | null) { CACHE.clear(); LOAD = l ?? fetchModel }
+export function setModelLoader(l: Load | null) { CACHE.clear(); LOAD = l ?? fetchModel }
 
 /** a mesh's geometry in plain floats, in metres: the file's quantisation lives in its node's transform */
 function plain(m: THREE.Mesh): THREE.BufferGeometry {
@@ -39,7 +40,16 @@ function plain(m: THREE.Mesh): THREE.BufferGeometry {
   g.setIndex(m.geometry.index ? m.geometry.index.clone() : null); m.updateMatrixWorld(true); g.applyMatrix4(m.matrixWorld)
   return g
 }
-async function fetchModel(path: string): Promise<Raw | null> {
+/** a phone's map: 1024 px in the file, drawn down once so that three maps of a car do not cost 16 MB of its memory each */
+async function smaller(t: THREE.Texture | null, px: number): Promise<void> {
+  const im = t?.image as (CanvasImageSource & {width: number; height: number; close?: () => void}) | undefined
+  if (!t || !im || im.width <= px) return
+  // (as is: the second paint's share is in the alpha, so nothing may be multiplied by it on the way)
+  const small = await createImageBitmap(im as ImageBitmap, {resizeWidth: px, resizeHeight: Math.round(im.height * px / im.width), resizeQuality: 'high', premultiplyAlpha: 'none', colorSpaceConversion: 'none'}).catch(() => null)
+  if (!small) return
+  const flip = t.flipY; im.close?.(); t.image = small; t.source = new THREE.Source(small); t.flipY = flip; t.needsUpdate = true
+}
+async function fetchModel(path: string, px?: number): Promise<Raw | null> {
   if (typeof window === 'undefined') return null
   try {
     const [a, b] = await Promise.all([loader().loadAsync(`/life/studio/${path}.glb`), loader().loadAsync(`/life/studio/${path}-lod1.glb`).catch(() => null)])
@@ -47,11 +57,14 @@ async function fetchModel(path: string): Promise<Raw | null> {
     for (const g of [a, b]) { g?.scene.updateMatrixWorld(true); g?.scene.traverse(o => { if ((o as THREE.Mesh).isMesh) meshes.push(o as THREE.Mesh) }) }
     if (!meshes.length) return null
     const lods = meshes.map(plain).sort((p, q) => count(q) - count(p))
-    return {lods, source: meshes[0]!.material as THREE.MeshStandardMaterial}
+    const source = meshes[0]!.material as THREE.MeshStandardMaterial
+    // the colour keeps what is asked for, the relief and the orm half of a car's
+    if (px) await Promise.all([smaller(source.map, px), smaller(source.normalMap, 512), smaller(source.roughnessMap, 512)])
+    return {lods, source}
   } catch { return null }
 }
 /** one download a model for the whole visit; never rejects */
-export function loadModel(path: string): Promise<Raw | null> { let p = CACHE.get(path); if (!p) { p = LOAD(path).catch(() => null); CACHE.set(path, p) } return p }
+export function loadModel(path: string, px?: number): Promise<Raw | null> { let p = CACHE.get(path); if (!p) { p = LOAD(path, px).catch(() => null); CACHE.set(path, p) } return p }
 const count = (g: THREE.BufferGeometry) => (g.index ? g.index.count : g.getAttribute('position').count) / 3
 
 export function modelOf(id: string, raw: Raw, material: THREE.Material): Model {
@@ -74,7 +87,7 @@ export type Field = {
 }
 
 export function createField(o: FieldOptions, keep: Keep): Field {
-  const group = new THREE.Group(); group.name = o.name; group.matrixAutoUpdate = false
+  const group = new THREE.Group(); group.name = o.name; group.matrixAutoUpdate = false; group.userData.noMirror = true
   const models = new Map<string, Model>(), still: Item[][] = [], moving: Item[] = [], seen: {item: Item; level: number; d: number}[] = []
   const pools = new Map<string, THREE.InstancedMesh>()
   const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), P = new THREE.Vector3(), S = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0), WHITE = new THREE.Color('#ffffff')
@@ -102,9 +115,9 @@ export function createField(o: FieldOptions, keep: Keep): Field {
     fr.setFromProjectionMatrix(M.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)); eye.setFromMatrixPosition(cam.matrixWorld)
     seen.length = 0; const shade: Item[] = [], far = o.reach[o.reach.length - 1]!
     for (const list of [...still, moving]) for (const it of list) {
-      const m = models.get(it.kind); if (!m || it.off) continue
+      const m = models.get(it.kind); if (!m || it.off || it.when?.on === false) continue
       const d = Math.hypot(it.x - eye.x, it.z - eye.z), r = m.radius * (it.s ?? 1)
-      if (d > far + r) continue
+      if (d > far * (m.far ?? 1) + r) continue
       if (o.shade && d < 34) shade.push(it)
       ball.center.set(it.x, (it.y ?? 0) + m.size.y / 2, it.z); ball.radius = r
       if (d > r + 1 && !fr.intersectsSphere(ball)) continue
