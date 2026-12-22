@@ -6,7 +6,7 @@
  * pose and for the lens, and changes nothing else. Pure of React; no money, no words.
  */
 import * as THREE from 'three'
-import type {ShopId, ShopPlan} from '@/lib/life/hood/places/shop'
+import {shopKeep, type ShopId, type ShopPlan} from '@/lib/life/hood/places/shop'
 import type {FloorGood, Placed} from '@/lib/life/hood/shopFloor'
 import type {KitWear} from '@/lib/life/hood/kitWear'
 import {createShopGoods, paperBag, type GoodsColours, type ShopGoods} from './shopGoods'
@@ -41,7 +41,7 @@ export function createShopScene(o: {scene: THREE.Scene; plans: Record<ShopId, Sh
   const bags: Partial<Record<ShopId, THREE.Group>> = {}, from = new THREE.Vector3(), fromQ = new THREE.Quaternion(), want = new THREE.Vector3(), look = new THREE.Vector3(), q = new THREE.Quaternion(), m = new THREE.Matrix4(), v = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0)
   let fromF = 56, was = ''
   const spot = (p: ShopPlan) => { const c = p.things.find(t => t.kind === 'counter')!, near = p.dir > 0 ? c.z0 : c.z1, far = p.dir > 0 ? c.z1 : c.z0, till = c.x0 + (c.x1 - c.x0) * 0.62; return {c, near, far, till, top: p.y + 1.06} }
-  const glass = (p: ShopPlan) => { const g = p.things.find(t => t.kind === 'mirror')!, x = (g.x0 + g.x1) / 2, z = (g.z0 + g.z1) / 2, wide = g.x1 - g.x0 > g.z1 - g.z0, mx = (p.lot.x0 + p.lot.x1) / 2, mz = (p.lot.z0 + p.lot.z1) / 2; return {x, z, nx: wide ? 0 : Math.sign(mx - x) || 1, nz: wide ? Math.sign(mz - z) || 1 : 0} }
+  const glass = (p: ShopPlan) => { const g = p.things.find(t => t.kind === 'mirror')!, x = (g.x0 + g.x1) / 2, z = (g.z0 + g.z1) / 2, wide = g.x1 - g.x0 > g.z1 - g.z0, k = shopKeep(p), mx = (k.x0 + k.x1) / 2, mz = (k.z0 + k.z1) / 2; return {x, z, nx: wide ? 0 : Math.sign(mx - x) || 1, nz: wide ? Math.sign(mz - z) || 1 : 0} }
   const inside = (p: ShopPlan, a: THREE.Vector3, at: THREE.Vector3) => { const r = p.lot, e = 0.45; let t = 1
     for (const [c, lo, hi] of [['x', r.x0 + e, r.x1 - e], ['z', r.z0 + e, r.z1 - e]] as const) { const d = at[c] - a[c]; if (d > 0 && at[c] > hi) t = Math.min(t, (hi - a[c]) / d); if (d < 0 && at[c] < lo) t = Math.min(t, (lo - a[c]) / d) }
     if (t < 1) at.lerpVectors(a, at, Math.max(0.35, t)) }

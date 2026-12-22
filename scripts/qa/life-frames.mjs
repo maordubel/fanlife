@@ -3,13 +3,16 @@
  * The list is scripts/qa/life-frames.json; changing it on a branch films it ("LIFE frames"), and the pictures land on the
  * branch `life-frames/<branch>` and as an artifact.
  *
- * One frame: {name, query, w?, h?, screen?, dpr?, js?, wait?, ui?}
+ * One frame: {name, query, w?, h?, screen?, dpr?, js?, wait?, ui?, free?}
  *   query   what follows /qa/life-world? (club, chapter, clock, quality …)
  *   screen  the screen's own pixels per CSS pixel (3 on an iPhone); dpr: what the game is told, when it must differ
  *   js      an expression run in the page that returns {x, z, heading}: where he stands (H is window.__hood)
- *   steps   more pictures on the same page, in order: {js?, click?, drag?, wait?, shot?}; js runs with H and S (__hoodShell),
- *           click is a CSS selector pressed in the page, drag is [x0, y0, x1, y1] on the glass, shot names a picture
+ *   lang    the screen's language (en, he, el)
+ *   steps   what is done next on the same page, in order: {js?, click?, drag?, wait?, shot?}; js runs with H and S (__hoodShell),
+ *           click is a CSS selector pressed in the page, drag is [x0, y0, x1, y1] on the glass, shot names a picture;
+ *           with steps only their shots are taken
  *   ui      false hides everything over the picture
+ *   free    false keeps a conversation that opened by itself (it is closed otherwise, because it turns the lens)
  * The sharpness governor is pinned: a software renderer's frame times say nothing about a phone's.
  */
 import {spawn} from 'node:child_process'
@@ -39,37 +42,44 @@ try {
     const phone = (f.w ?? 390) < 700, quality = new URLSearchParams(f.query).get('quality') ?? (phone ? 'lite' : 'high')
     const ctx = await browser.newContext({viewport: {width: f.w ?? 390, height: f.h ?? 844}, deviceScaleFactor: f.screen ?? (phone ? 3 : 1), hasTouch: phone})
     await ctx.addCookies(cookies)
-    await ctx.addInitScript(([dpr, q]) => {
+    await ctx.addInitScript(([dpr, q, lang]) => {
       window.__lifePin = true
       if (dpr) Object.defineProperty(window, 'devicePixelRatio', {get: () => dpr})
-      try { localStorage.setItem('fanlife.life.hood.settings.v1', JSON.stringify({sound: false, quality: q, voices: false, captions: true, lang: 'en'})) } catch {}
-    }, [f.dpr ?? 0, quality])
+      try { localStorage.setItem('fanlife.life.hood.settings.v1', JSON.stringify({sound: false, quality: q, voices: false, captions: true, lang})) } catch {}
+    }, [f.dpr ?? 0, quality, f.lang ?? 'en'])
     const page = await ctx.newPage(), errors = []
     page.on('pageerror', e => errors.push(String(e).slice(0, 300)))
     const ev = (fn, a) => page.evaluate(fn, a).catch(e => { errors.push(String(e).slice(0, 200)); return null })
     try {
       await page.goto(`${base}/qa/life-world?start=play&filmrate=0&${f.query}`, {waitUntil: 'domcontentloaded', timeout: 300000})
       await page.waitForFunction(() => !!window.__hood && !!window.__hoodShell, null, {timeout: 600000, polling: 1000})
+      // the picture is up (the software renderer takes minutes on a desk): the stage reports, and the opening screen has gone
+      await page.waitForFunction(() => !!window.__hoodGl && ![...document.querySelectorAll('[role="status"][class*="lgBoot"]')].some(e => getComputedStyle(e).opacity !== '0'), null, {timeout: 900000, polling: 1500})
       await sleep(6000)
-      for (let k = 0; k < 40; k++) {
+      let playing = false
+      for (let k = 0; k < 60; k++) {
         const o = await ev(() => ({sc: window.__hoodShell.screen, over: !!document.querySelector('[data-life="hood-talk"], [role="dialog"]:not([data-life="report-panel"])')}))
-        if (o?.sc === 'playing' && !o.over) break
+        if (o?.sc === 'playing' && !o.over) { playing = true; break }
         await ev(() => { [...document.querySelectorAll('button')].filter(b => b.offsetParent).find(b => /not now|continue|got it|skip|carry on|walk on|back to the street|later|close|resume/i.test(b.textContent || ''))?.click() })
         await sleep(1200)
       }
       if (f.js) await ev(js => { const H = window.__hood, at = new Function('H', `return (${js})`)(H); if (at) { const s = H.sim; s.x = at.x; s.z = at.z; s.vx = 0; s.vz = 0; if (at.heading !== undefined) s.heading = at.heading } }, f.js)
       await sleep(f.wait ?? 9000)
+      // everything that arrived is on the camera: new things are held off it while they compile (slow in software)
+      for (let k = 0, calm = 0; k < 90 && calm < 3; k++) { calm = await ev(() => window.__hoodGl?.()?.warming === false) ? calm + 1 : 0; await sleep(2000) }
+      // a scene that opened by itself while he stood there turns the lens: close it, let the lens come back
+      if (f.free !== false) for (let k = 0; k < 4 && await ev(() => !!document.querySelector('[data-life="hood-talk"]')); k++) { await page.keyboard.press('Escape'); await sleep(1500) }
       if (f.ui === false) await page.addStyleTag({content: 'body *:not(:has(canvas)):not(canvas){visibility:hidden!important}'})
-      await page.screenshot({path: path.join(out, `${f.name}.png`), timeout: 300000})
+      if (!f.steps) await page.screenshot({path: path.join(out, `${f.name}.png`), timeout: 300000})
       for (const st of f.steps ?? []) {
-        if (st.js) await ev(js => { const r = new Function('H', 'S', js)(window.__hood, window.__hoodShell); return r === undefined ? null : JSON.parse(JSON.stringify(r)) }, st.js)
+        if (st.js) await ev(js => { new Function('H', 'S', js)(window.__hood, window.__hoodShell) }, st.js)
         if (st.click) await ev(q => { const b = document.querySelector(q); if (!b) throw new Error('nothing to press: ' + q); b.click() }, st.click)
         if (st.drag) { const [x0, y0, x1, y1] = st.drag; await page.mouse.move(x0, y0); await page.mouse.down(); await page.mouse.move((x0 + x1) / 2, (y0 + y1) / 2, {steps: 4}); await page.mouse.move(x1, y1, {steps: 4}); await page.mouse.up() }
         await sleep(st.wait ?? 4000)
         if (st.shot) await page.screenshot({path: path.join(out, `${f.name}-${st.shot}.png`), timeout: 300000})
       }
       const info = await ev(() => { const c = [...document.querySelectorAll('canvas')].sort((a, b) => b.width * b.height - a.width * a.height)[0], s = window.__hood.sim; return {canvas: c && [c.width, c.height], at: {x: s.x, z: s.z, heading: s.heading}, gl: window.__hoodGl?.()} })
-      rep.push({...f, ...info, errors})
+      rep.push({...f, ...info, playing, errors})
     } catch (e) { rep.push({...f, fatal: String(e).slice(0, 400), errors}) } finally { await ctx.close() }
     console.log(JSON.stringify(rep.at(-1)).slice(0, 700))
   }

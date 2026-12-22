@@ -1,119 +1,112 @@
 {
  "frames": [
   {
-   "name": "shop",
+   "name": "phone",
    "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=16:30",
    "screen": 2,
-   "js": "(p=>({x:p.hooks[2].x+0.95,z:p.hooks[2].z,heading:-Math.PI/2}))(H.level.hood.shops.fanlife)",
-   "wait": 4000,
-   "steps": [
-    {
-     "js": "S.patch({age:22,money:30})",
-     "wait": 30000,
-     "shot": "1-approach-room"
-    },
-    {
-     "js": "const s=H.sim,p=H.level.hood.shops.fanlife,q={x:p.hooks[2].x+0.95,z:p.hooks[2].z,h:-Math.PI/2};s.x=q.x;s.z=q.z;s.heading=q.h",
-     "wait": 5000,
-     "shot": "2-real-facing"
-    },
-    {
-     "js": "window.dispatchEvent(new KeyboardEvent('keydown',{code:'KeyE'}));setTimeout(()=>window.dispatchEvent(new KeyboardEvent('keyup',{code:'KeyE'})),120)",
-     "wait": 9000,
-     "shot": "3-real-hand"
-    },
-    {
-     "click": "[data-life=\"hood-floor-btn-details\"]",
-     "wait": 6000,
-     "shot": "4-real-product"
-    },
-    {
-     "click": "[data-life=\"hood-floor-btn-real-in\"]",
-     "wait": 3000
-    },
-    {
-     "js": "const s=H.sim,p=H.level.hood.shops.fanlife,q={x:p.hooks[1].x+0.95,z:p.hooks[1].z,h:-Math.PI/2};s.x=q.x;s.z=q.z;s.heading=q.h",
-     "wait": 6000,
-     "shot": "5-story-facing"
-    },
-    {
-     "js": "window.dispatchEvent(new KeyboardEvent('keydown',{code:'KeyE'}));setTimeout(()=>window.dispatchEvent(new KeyboardEvent('keyup',{code:'KeyE'})),120)",
-     "wait": 8000,
-     "shot": "6-in-hand"
-    },
-    {
-     "drag": [
-      300,
-      300,
-      80,
-      300
-     ],
-     "wait": 4000,
-     "shot": "7-turned"
-    },
-    {
-     "click": "[data-life=\"hood-floor-btn-mirror\"]",
-     "wait": 16000,
-     "shot": "8-mirror"
-    },
-    {
-     "click": "[data-life=\"hood-floor-btn-arm\"]",
-     "wait": 4000,
-     "shot": "9-over-arm"
-    },
-    {
-     "click": "[data-life=\"hood-floor-btn-counter\"]",
-     "wait": 16000,
-     "shot": "10-counter"
-    },
-    {
-     "click": "[data-life=\"hood-floor-btn-pay\"]",
-     "wait": 5000,
-     "shot": "11-paid"
-    },
-    {
-     "click": "[data-life=\"hood-floor-btn-bagit\"]",
-     "wait": 5000,
-     "shot": "12-bag"
-    }
-   ]
-  },
-  {
-   "name": "club",
-   "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=16:30",
-   "screen": 2,
-   "js": "(p=>({x:p.hooks[3].x+0.95,z:p.hooks[3].z,heading:-Math.PI/2}))(H.level.hood.shops.club)",
-   "wait": 20000,
-   "steps": [
-    {
-     "js": "const s=H.sim,p=H.level.hood.shops.club,q={x:p.door.x,z:p.door.z+p.dir*2.6,h:p.dir>0?0:Math.PI};s.x=q.x;s.z=q.z;s.heading=q.h",
-     "wait": 6000,
-     "shot": "1-door"
-    },
-    {
-     "js": "const s=H.sim,p=H.level.hood.shops.club,q={x:p.hooks[3].x+0.95,z:p.hooks[3].z,h:-Math.PI/2};s.x=q.x;s.z=q.z;s.heading=q.h",
-     "wait": 5000,
-     "shot": "2-facing"
-    },
-    {
-     "js": "window.dispatchEvent(new KeyboardEvent('keydown',{code:'KeyE'}));setTimeout(()=>window.dispatchEvent(new KeyboardEvent('keyup',{code:'KeyE'})),120)",
-     "wait": 8000,
-     "shot": "3-in-hand"
-    }
-   ]
-  },
-  {
-   "name": "store-door",
-   "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=16:30",
-   "w": 1366,
-   "h": 768,
-   "js": "(p=>({x:p.door.x,z:p.door.z+p.dir*2.6,heading:p.dir>0?0:Math.PI}))(H.level.hood.shops.fanlife)",
+   "js": "(p=>({x:p.hooks[1].x+Math.sin(p.hooks[1].face)*0.95,z:p.hooks[1].z+Math.cos(p.hooks[1].face)*0.95,heading:p.hooks[1].face+Math.PI}))(H.level.hood.shops.fanlife)",
    "wait": 3000,
    "steps": [
     {
      "js": "S.patch({age:22,money:30})",
+     "wait": 25000
+    },
+    {
+     "js": "const p=H.level.hood.shops.fanlife,s=H.sim,q=p.hooks[1],f=q.face;s.x=q.x+Math.sin(f)*0.95;s.z=q.z+Math.cos(f)*0.95;s.heading=f+Math.PI",
+     "wait": 9000,
+     "shot": "1-rail"
+    },
+    {
+     "js": "window.dispatchEvent(new KeyboardEvent('keydown',{code:'KeyE'}));setTimeout(()=>window.dispatchEvent(new KeyboardEvent('keyup',{code:'KeyE'})),150)",
+     "wait": 12000,
+     "shot": "2-in-hand"
+    },
+    {
+     "click": "[data-life=\"hood-floor-btn-back\"]",
+     "wait": 5000
+    },
+    {
+     "js": "const p=H.level.hood.shops.fanlife,s=H.sim,q=p.hooks[2],f=q.face;s.x=q.x+Math.sin(f)*0.95;s.z=q.z+Math.cos(f)*0.95;s.heading=f+Math.PI",
+     "wait": 8000
+    },
+    {
+     "js": "window.dispatchEvent(new KeyboardEvent('keydown',{code:'KeyE'}));setTimeout(()=>window.dispatchEvent(new KeyboardEvent('keyup',{code:'KeyE'})),150)",
+     "wait": 9000
+    },
+    {
+     "click": "[data-life=\"hood-floor-btn-details\"]",
+     "wait": 9000,
+     "shot": "3-real-size-price"
+    }
+   ]
+  },
+  {
+   "name": "phone-he",
+   "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=16:30",
+   "screen": 2,
+   "lang": "he",
+   "js": "(p=>({x:p.hooks[1].x+Math.sin(p.hooks[1].face)*0.95,z:p.hooks[1].z+Math.cos(p.hooks[1].face)*0.95,heading:p.hooks[1].face+Math.PI}))(H.level.hood.shops.fanlife)",
+   "wait": 3000,
+   "steps": [
+    {
+     "js": "S.patch({age:22,money:30})",
+     "wait": 25000
+    },
+    {
+     "js": "const p=H.level.hood.shops.fanlife,s=H.sim,q=p.hooks[1],f=q.face;s.x=q.x+Math.sin(f)*0.95;s.z=q.z+Math.cos(f)*0.95;s.heading=f+Math.PI",
+     "wait": 8000
+    },
+    {
+     "js": "window.dispatchEvent(new KeyboardEvent('keydown',{code:'KeyE'}));setTimeout(()=>window.dispatchEvent(new KeyboardEvent('keyup',{code:'KeyE'})),150)",
+     "wait": 9000
+    },
+    {
+     "click": "[data-life=\"hood-floor-btn-arm-in\"]",
+     "wait": 6000
+    },
+    {
+     "click": "[data-life=\"hood-floor-btn-counter\"]",
+     "wait": 26000,
+     "shot": "4-till"
+    }
+   ]
+  },
+  {
+   "name": "desktop",
+   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=16:30",
+   "w": 1366,
+   "h": 768,
+   "js": "(p=>({x:p.hooks[1].x+Math.sin(p.hooks[1].face)*0.95,z:p.hooks[1].z+Math.cos(p.hooks[1].face)*0.95,heading:p.hooks[1].face+Math.PI}))(H.level.hood.shops.fanlife)",
+   "wait": 3000,
+   "steps": [
+    {
+     "js": "S.patch({age:22,money:30})",
+     "wait": 50000
+    },
+    {
+     "js": "const p=H.level.hood.shops.fanlife,s=H.sim,q=p.hooks[1],f=q.face;s.x=q.x+Math.sin(f)*0.95;s.z=q.z+Math.cos(f)*0.95;s.heading=f+Math.PI",
+     "wait": 20000
+    },
+    {
+     "js": "window.dispatchEvent(new KeyboardEvent('keydown',{code:'KeyE'}));setTimeout(()=>window.dispatchEvent(new KeyboardEvent('keyup',{code:'KeyE'})),150)",
+     "wait": 20000
+    },
+    {
+     "click": "[data-life=\"hood-floor-btn-arm-in\"]",
+     "wait": 12000
+    },
+    {
+     "click": "[data-life=\"hood-floor-btn-counter\"]",
+     "wait": 60000
+    },
+    {
+     "click": "[data-life=\"hood-floor-btn-pay\"]",
+     "wait": 15000
+    },
+    {
+     "click": "[data-life=\"hood-floor-btn-bagit\"]",
      "wait": 25000,
-     "shot": "1"
+     "shot": "5-bag"
     }
    ]
   }
