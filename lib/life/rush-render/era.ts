@@ -112,7 +112,9 @@ export function dressEra(x: DressCtx): void {
   // own, shaped and painted by the decade, so the plain boxes stand down there)
   const clear = (z: number) => x.level.crossings.every(c => Math.abs(c - z) > 12) && hood.people.every(p => Math.abs(p.z - z) > 6) && Math.abs(hood.kiosk.z - z) > 6
   let k = 0
-  for (let z = -20; z > -x.level.length + 30 && !x.scene.userData.duskCars; z -= 17) {
+  // the real city parks its own decade's cars at its real kerbs (look/district.ts): there the boxes stood on the level's
+  // made-up axis, two separate draws a car (about 170 draws down a district's walk), so they stand down there as well
+  for (let z = -20; z > -x.level.length + 30 && !x.scene.userData.duskCars && !hood.city; z -= 17) {
     if (!clear(z)) continue
     const s = t.cars[k % t.cars.length]!, side = k % 2 ? 1 : -1, cx = side * (x.level.half - 1.1), paint = t.paint[k % t.paint.length]!
     put(paint, cx, 0.45, z, 1.75, s.h * (1 - s.cabin) + 0.2, s.len)

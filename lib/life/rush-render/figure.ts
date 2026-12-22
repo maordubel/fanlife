@@ -209,7 +209,13 @@ type Joints = Record<string, THREE.Object3D>
 export type Face = {eyes: THREE.Mesh[]; irises: THREE.Object3D[]; brows: THREE.Mesh[]; smile: THREE.Mesh; open: THREE.Mesh; tails: THREE.Object3D[]; lids?: THREE.Mesh[]}
 export type FigureData = {J: Joints; face: Face; meshes: THREE.Mesh[]; blink: number; phase: number; materials: THREE.Material[]; /** a child moves like a child */ child?: boolean; /** the scarf's own meshes (it can be put on) */ scarf?: THREE.Object3D[]; /** what `pose` remembers between frames */ s?: unknown}
 
+let FAR_NEXT = 0
+/** every figure `make` builds is the far figure (`far`: the same parts at about a seventh of the triangles): the troupe's
+ *  merged stand-in past MERGED_FROM metres is merged from one (human.ts), where the close-up figure was 19k triangles */
+export function farFigure<T>(make: () => T): T { FAR_NEXT++; try { return make() } finally { FAR_NEXT-- } }
+
 export function makeFigure(cloth: Cloth, kitMap: THREE.Texture, o: FigureOptions = {}): THREE.Group {
+  if (FAR_NEXT && !o.far) o = {...o, far: true}
   const g = geos(!!o.far)
   const tone = o.skinTone ?? SKIN_TONES[1], hairC = o.hair ?? HAIR[0]
   const fem = !!o.female

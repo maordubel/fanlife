@@ -383,9 +383,11 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   {
     const g = keep(new THREE.PlaneGeometry(1.15, 1.55)), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), one = new THREE.Vector3(1, 1, 1), at = new THREE.Vector3()
     // a lit window is a light: the city's night is made of them, so its cells are never cut; the dark panes leave with the trim
-    const mk = (mat: THREE.Material, list: typeof wins, lit = false) => { const cells = new Map<string, typeof wins>(); for (const w of list) { const k = Math.floor(w.x / 192) + ':' + Math.floor(w.z / 192); const cell = cells.get(k); if (cell) cell.push(w); else cells.set(k, [w]) } for (const cell of cells.values()) { const im = keep(new THREE.InstancedMesh(g, mat, cell.length)); cell.forEach((w, i) => { q.setFromAxisAngle(up, w.ry); im.setMatrixAt(i, m4.compose(at.set(w.x, w.y, w.z), q, one)) }); im.computeBoundingSphere(); if (!lit) im.userData.mid = true; G.add(im) } }
-    mk(keep(new THREE.MeshBasicMaterial({color: new THREE.Color('#ffb27a').multiplyScalar(x.night ? 1.6 : 0.9), toneMapped: false})), wins.filter(w => w.lit && w.warm), true)
-    mk(keep(new THREE.MeshBasicMaterial({color: new THREE.Color('#9ec2ff').multiplyScalar(x.night ? 1.3 : 0.8), toneMapped: false})), wins.filter(w => w.lit && !w.warm), true)
+    const mk = (mat: THREE.Material, list: typeof wins, lit = false, tone?: (w: (typeof wins)[number]) => THREE.Color) => { const cells = new Map<string, typeof wins>(); for (const w of list) { const k = Math.floor(w.x / 192) + ':' + Math.floor(w.z / 192); const cell = cells.get(k); if (cell) cell.push(w); else cells.set(k, [w]) } for (const cell of cells.values()) { const im = keep(new THREE.InstancedMesh(g, mat, cell.length)); cell.forEach((w, i) => { q.setFromAxisAngle(up, w.ry); im.setMatrixAt(i, m4.compose(at.set(w.x, w.y, w.z), q, one)); if (tone) im.setColorAt(i, tone(w)) }); im.computeBoundingSphere(); if (!lit) im.userData.mid = true; G.add(im) } }
+    // the warm and the cool lit windows share one draw a cell: the tone is each window's instance colour (two draws a cell
+    // were forty on a phone's evening walk); the material's white carries the brightness above one, as the two colours did
+    const warmLit = new THREE.Color('#ffb27a'), coolLit = new THREE.Color('#9ec2ff').multiplyScalar(x.night ? 1.3 / 1.6 : 0.8 / 0.9)
+    mk(keep(new THREE.MeshBasicMaterial({color: new THREE.Color('#ffffff').multiplyScalar(x.night ? 1.6 : 0.9), toneMapped: false})), wins.filter(w => w.lit), true, w => w.warm ? warmLit : coolLit)
     // Bake reveals, glazing, curtains and sill into the existing instanced pane.
     const pane=localCity ? canvas(96,128,g=>{
       const ath=d.club==='panathinaikos'
@@ -436,8 +438,9 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   for (let i = lamps.length - 1; i >= 0; i--) if (roadAt(d, lamps[i]!.x, lamps[i]!.z, 0.2)) lamps.splice(i, 1)
   {
     const poles = new THREE.InstancedMesh(keep(new THREE.CylinderGeometry(0.07, 0.1, 6.5, x.lite ? 6 : 8)), keep(new THREE.MeshStandardMaterial({color: '#22252c', roughness: 0.6})), Math.max(1, lamps.length))
-    // the head sits inside the Blender lamp's cage or hood (kitLamps): 8 x 6 on a desk is enough, 7 x 5 on a phone
-    const heads = new THREE.InstancedMesh(keep(new THREE.SphereGeometry(0.22, x.lite ? 7 : 8, x.lite ? 5 : 6)), keep(new THREE.MeshBasicMaterial({color: new THREE.Color(pilot ? '#e2e8f4' : '#ffd9b8').multiplyScalar(x.night ? (pilot ? 1.35 : 3.2) : 1), toneMapped: false})), Math.max(1, lamps.length))
+    // the head sits inside the Blender lamp's cage or hood (kitLamps): 8 x 6 on a desk is enough
+    // on a phone the unlit head is a flat colour inside its cage, so its silhouette is all that reads: twenty sides, not 56
+    const heads = new THREE.InstancedMesh(keep(x.lite ? new THREE.IcosahedronGeometry(0.22, 0) : new THREE.SphereGeometry(0.22, 8, 6)), keep(new THREE.MeshBasicMaterial({color: new THREE.Color(pilot ? '#e2e8f4' : '#ffd9b8').multiplyScalar(x.night ? (pilot ? 1.35 : 3.2) : 1), toneMapped: false})), Math.max(1, lamps.length))
     const m4 = new THREE.Matrix4()
     lamps.forEach((l, i) => { poles.setMatrixAt(i, m4.makeTranslation(l.x, 3.25, l.z)); heads.setMatrixAt(i, m4.makeTranslation(l.x, 6.55, l.z)) })
     poles.count = heads.count = lamps.length; poles.computeBoundingSphere(); heads.computeBoundingSphere(); G.add(poles, heads)
@@ -730,7 +733,9 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
   // a palm: its fronds stay with the trunk: one thing, one fate (whole)
   whole(() => {
   batch(G, keep, new THREE.CylinderGeometry(0.16, 0.26, 7.5, 7), std('#6e5a44'), palms, !lite, 'district-palm', new THREE.CylinderGeometry(0.16, 0.26, 7.5, 4, 1, true))
-  batch(G, keep, new THREE.ConeGeometry(0.45, 3.4, 4).rotateX(Math.PI / 2).translate(0, 0, 1.7), std('#4f7a3c', {roughness: 0.9, side: THREE.DoubleSide}), fronds, !lite)
+  // the fronds have their coarse shape too (three sides past the near distance): drawn in the trunk's 192 m cells, not in
+  // 96 m cells at every distance (a phone's walk drew 32 cells of them)
+  batch(G, keep, new THREE.ConeGeometry(0.45, 3.4, 4).rotateX(Math.PI / 2).translate(0, 0, 1.7), std('#4f7a3c', {roughness: 0.9, side: THREE.DoubleSide}), fronds, !lite, '', new THREE.ConeGeometry(0.45, 3.4, 3, 1, true).rotateX(Math.PI / 2).translate(0, 0, 1.7))
   })
   // the double-globe lamp is one thing: pole, bar and globes leave the lens together, with the facades' trim
   // the double-globe lamp: one thing, one fate (whole)

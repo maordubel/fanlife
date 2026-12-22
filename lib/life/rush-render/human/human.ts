@@ -10,7 +10,7 @@
 import * as THREE from 'three'
 import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js'
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
-import type {Pose} from '../figure'
+import {farFigure, type Pose} from '../figure'
 import {CAST_LITE, charNow, loadChar, loadLook, STAND_IN, type CastId, type CharAsset, type Layer, type LookRow} from './kit'
 import {reachTwoBone} from './ik'
 import {MOOD_ROWS, speak, U, UNITS} from './face'
@@ -30,6 +30,7 @@ import {HOLDS, type IdleKind} from '../../hood/streetWear'
 import {skinnedNext} from './skinTier'
 import {GESTURE_READ, gestureClip, idleStyle, idleSway, JEANS_LIFT, newOverlay, overlayPose, TINT_LIFT, type HandAt, type IdleStyle} from './bodyLanguage'
 import {swapNow} from './swap'
+import {FAR_BODY, farBodies} from './farBody'
 
 export type HumanOptions = {
   /** the top's colour (already through the colour policy), what multiplies the skin, the hair and the trousers */
@@ -102,9 +103,11 @@ export type Troupe = {
   cut(): void
   /** resolves when every look asked for so far (or only `fig`'s) has arrived or failed; the boot card's gate waits on it (arrivals.ts) */
   dressing(fig?: THREE.Object3D): Promise<void>
-  count(): {made: number; skinned: number}
   /** the soft shadows under everybody: one instanced draw, the stage adds it to its scene */
   readonly shadows: THREE.InstancedMesh
+  /** everybody past FAR_BODY metres who is not skinned: one instanced draw of the far body (farBody.ts), the stage adds it */
+  readonly far: THREE.InstancedMesh
+  count(): {made: number; skinned: number; far: number}
   /** every person the troupe made (the wet road's mirror keeps only the ones near him) */
   roots(): readonly THREE.Object3D[]
   dispose(): void
@@ -197,6 +200,26 @@ export function kitGeometry(src: THREE.BufferGeometry): THREE.BufferGeometry {
  */
 export const MERGED_FROM = 13
 const mergedMat = new THREE.MeshStandardMaterial({vertexColors: true, roughness: 0.82})
+/**
+ * The merged stand-in from the same figure built at the far figure's segments (figure.ts `farFigure`), posed and coloured
+ * as `c` is (its nodes paired one for one): about 2.7k triangles where merging the close-up figure gave 19k. `null` when
+ * the two do not pair (the caller merges `c` itself).
+ */
+export function mergeFar(make: () => THREE.Object3D, c: THREE.Object3D): THREE.Mesh | null {
+  let lo: THREE.Object3D
+  try { lo = farFigure(make) } catch { return null }
+  const a: THREE.Object3D[] = [], b: THREE.Object3D[] = []
+  c.traverse(o => { a.push(o) }); lo.traverse(o => { b.push(o) })
+  // (the far figure's shapes are figure.ts's shared cache: nothing of it is disposed here)
+  if (a.length !== b.length || a.length < 2 || a.some((o, i) => o.type !== b[i]!.type)) return null
+  for (let i = 0; i < a.length; i++) {
+    const p = a[i]!, q = b[i]!
+    q.position.copy(p.position); q.quaternion.copy(p.quaternion); q.scale.copy(p.scale); q.visible = p.visible
+    if ((p as THREE.Mesh).isMesh) (q as THREE.Mesh).material = (p as THREE.Mesh).material
+  }
+  return mergeFigure(lo)
+}
+
 export function mergeFigure(fig: THREE.Object3D): THREE.Mesh | null {
   fig.updateMatrixWorld(true)
   const inv = fig.matrixWorld.clone().invert(), parts: THREE.BufferGeometry[] = [], rel = new THREE.Matrix4(), col = new THREE.Color()
@@ -268,6 +291,10 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
   const blob = () => { if (!blobMat) { const tex = typeof document === 'undefined' ? null : (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); if (!g) return null; const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, x.streetLight ? 'rgba(0,0,0,.91)' : 'rgba(0,0,0,.62)'); if (x.streetLight) r.addColorStop(.23, 'rgba(0,0,0,.65)'); r.addColorStop(0.45, 'rgba(0,0,0,.36)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return keep(new THREE.CanvasTexture(c)) })()
     blobMat = keep(new THREE.MeshBasicMaterial({map: tex, color: tex ? '#ffffff' : '#000000', transparent: true, depthWrite: false, opacity: tex ? 0.7 : 0.25})); blobMat.userData.dayFixed = true } return blobMat }
   const SHADOW_CAP = 96
+  // past FAR_BODY metres a person who is not skinned is the far body (about a hundred triangles, one draw for all of them):
+  // the merged stand-in he wore there was ~22k triangles a person (look round, 22.12.2026: the phone's frame budget)
+  const farPool = farBodies(SHADOW_CAP), farFrom = x.lite ? FAR_BODY.lite : FAR_BODY.full, farTop = new WeakMap<Human, {hex: string; c: THREE.Color}>(), fq = new THREE.Quaternion(), fe = new THREE.Euler()
+  const topOf = (h: Human) => { let t = farTop.get(h); if (!t || t.hex !== h.o.top) { t = {hex: h.o.top, c: new THREE.Color(h.o.top)}; farTop.set(h, t) } return t.c }
   const shadows = new THREE.InstancedMesh(geo.blob, blob(), SHADOW_CAP); shadows.name = 'people-shadows'; shadows.count = 0; shadows.frustumCulled = false; shadows.renderOrder = 1; shadows.userData.dayFixed = true
   shadows.instanceMatrix.setUsage(THREE.DynamicDrawUsage)
   const sq = new THREE.Quaternion(), ss = new THREE.Vector3(), sp = new THREE.Vector3(), sm = new THREE.Matrix4(), up = new THREE.Vector3(0, 1, 0)
@@ -482,6 +509,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
   const waiting = new Map<Human, {a: CharAsset; look: LookRow; at: number}>(), inflight = new Map<Promise<unknown>, Human>()
   let hidden = true, cutNow = false
   const frustum = new THREE.Frustum(), pv = new THREE.Matrix4(), bs = new THREE.Sphere()
+  const lensF = new THREE.Frustum(), spv = new THREE.Matrix4(), sb = new THREE.Sphere()
   /** the old body goes: its clips, its bones and everything hung on them (scarf, bag, catch-lights), its shadow */
   function strip(h: Human): void {
     forgetCarriage(h)
@@ -542,6 +570,11 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
         h.dist = !vis ? 1e9 : rank === 0 || h.root === speaker ? -1 : v1.distanceTo(eye) + (rank === 1 ? -2 : 0) - (h.skinned ? 1.2 : 0)
       }
       const order = all.slice().sort((p, q) => p.dist - q.dist), clockNow = performance.now() / 1000
+      farPool.begin()
+      // nobody behind the lens is drawn (rule two): a skinned body's meshes are never frustum-culled (its bones move it out of
+      // its own bounds), so on a phone, where no shadow is cast, the troupe tests a body-sized sphere against the lens itself
+      const lensCut = x.lite && !!cam
+      if (lensCut) { cam!.updateMatrixWorld(); lensF.setFromProjectionMatrix(spv.multiplyMatrices(cam!.projectionMatrix, cam!.matrixWorldInverse)) }
       order.forEach((h, i) => {
         // nobody walks through the lens: a head within reach of it is not in the picture (lens.ts)
         if (lens) { const cut = h.dist < 1e8 && (h.o.rank ?? 2) >= lens.minRank && h.root !== speaker && (h.root.getWorldPosition(v1), inLens(eye, v1.x, v1.y, v1.z, h.o.height, lens.reach))
@@ -552,13 +585,22 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
         // enter and leave the skinned body at two distances and hold it half a second (skinTier.ts): no flicker at the line
         const on = skinnedNext({was: h.skinned, slot: i < x.max, dist: h.dist, lite: !!x.lite, now: clockNow, since: h.tierAt ?? -1e9})
         if (on !== h.skinned) { h.skinned = on; h.s.fresh = true; h.tierAt = clockNow }
-        if (h.model) h.model.visible = on
+        if (h.model) h.model.visible = on && !(lensCut && h.dist >= 0 && (h.root.getWorldPosition(v2), sb.center.set(v2.x, v2.y + 0.9 * h.o.height / 1.75, v2.z), sb.radius = 0.75 + 0.6 * h.o.height / 1.75, !lensF.intersectsSphere(sb)))
         // a held prop hangs off the root, so a stand-in or far-tier body must not keep the skinned body's phone floating beside it
         if (h.prop && !on) h.prop.visible = false
+        // the far body: not the player, not who is spoken to, not somebody sitting; packed into the troupe's one draw
+        if (!(on && h.model) && h.dist < 1e8 && h.dist >= 0 && (h.o.rank ?? 2) > 0 && !h.root.userData.onPave && !lensHidden(h.root) && (h.root.getWorldPosition(v1), v1.distanceTo(eye) > farFrom)) {
+          h.root.getWorldQuaternion(fq); fe.setFromQuaternion(fq, 'YXZ')
+          if (farPool.put(h, v1.x, v1.y, v1.z, fe.y, h.o.height, topOf(h))) {
+            if (h.classic) h.classic.visible = false
+            if (h.merged) h.merged.visible = false
+            return
+          }
+        }
         const c = on && h.model ? h.classic : h.dist < 1e8 ? standIn(h) : h.classic
         // the far tier: past MERGED_FROM metres a stand-in is its one merged mesh (built once, the first time it is far)
         const far = !!c && !(on && h.model) && h.dist > MERGED_FROM && h.dist < 1e8
-        if (far && c && !h.merged) { const u0 = c.userData as {base?: number}; u0.base ??= c.scale.x; const sv = c.scale.x; c.scale.setScalar(1); const mm = mergeFigure(c); c.scale.setScalar(sv); if (mm) { mm.scale.setScalar(u0.base); h.root.add(mm); h.merged = mm } }
+        if (far && c && !h.merged) { const u0 = c.userData as {base?: number}; u0.base ??= c.scale.x; const sv = c.scale.x; c.scale.setScalar(1); const mm = mergeFar(h.fallback, c) ?? mergeFigure(c); c.scale.setScalar(sv); if (mm) { mm.scale.setScalar(u0.base); h.root.add(mm); h.merged = mm } }
         if (h.merged) { h.merged.visible = far; const u0 = (c?.userData ?? {}) as {base?: number}; h.merged.scale.setScalar((u0.base ?? 1) / (h.root.scale.x || 1)) }
         if (c) { c.visible = !(on && h.model) && !(far && h.merged); const u = c.userData as {base?: number}; u.base ??= c.scale.x; c.scale.setScalar(u.base / (h.root.scale.x || 1)) }
       })
@@ -575,6 +617,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
         }
       }
       cutNow = false
+      farPool.end()
       // everybody who is drawn stands on a soft shadow (nearest first, at most SHADOW_CAP)
       let n = 0
       for (const h of order) {
@@ -587,8 +630,9 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
       shadows.count = n; shadows.instanceMatrix.needsUpdate = true
     },
     shadows,
+    far: farPool.mesh,
     roots: () => all.map(h => h.root),
-    count: () => ({made: all.length, skinned: all.filter(h => h.skinned && h.model && h.dist < 1e8).length}),
+    count: () => ({made: all.length, skinned: all.filter(h => h.skinned && h.model && h.dist < 1e8).length, far: farPool.count}),
     dispose() {
       gone = true; waiting.clear(); inflight.clear()
       for (const h of all) { h.dead = true; h.mixer?.stopAllAction(); if (h.model) h.mixer?.uncacheRoot(h.model); h.model?.traverse(n => { const sk = (n as THREE.SkinnedMesh).skeleton; if (sk) sk.dispose() }); if (h.classic) (h.classic.userData as {materials?: THREE.Material[]}).materials?.forEach(m => m.dispose()) }
@@ -596,7 +640,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
       for(const cache of characterShapes.values())cache.forEach(g=>g.dispose())
       characterShapes.clear()
       olderPortraits.forEach(g => g.dispose()); olderPortraits.clear()
-      shadows.removeFromParent(); shadows.dispose(); mats.forEach(m => m.dispose()); own.forEach(d => d.dispose()); all.length = 0
+      shadows.removeFromParent(); shadows.dispose(); farPool.dispose(); (farPool.mesh.material as THREE.Material).dispose(); farPool.mesh.geometry.dispose(); mats.forEach(m => m.dispose()); own.forEach(d => d.dispose()); all.length = 0
     },
   }
 }

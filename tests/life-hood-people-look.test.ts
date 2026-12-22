@@ -68,7 +68,7 @@ describe('hands and shadows', () => {
     expect(human).toMatch(/new THREE\.InstancedMesh\(geo\.blob, blob\(\), SHADOW_CAP\)/)
     expect(human).not.toMatch(/h\.root\.add\(bl\)/)
     expect(human).toMatch(/role === 'blob'\) n\.visible = false/)
-    expect(stage).toMatch(/if \(troupe\) scene\.add\(troupe\.shadows\)/)
+    expect(stage).toMatch(/if \(troupe\) scene\.add\(troupe\.shadows, troupe\.far\)/)
   })
 })
 

@@ -3,8 +3,9 @@
  * every frame as he or the camera moved a step. Now he takes the skinned body inside ENTER metres and gives it back only
  * past EXIT, and once he has changed he keeps what he has for HOLD seconds. Losing his place in the budget (`slot`: he is
  * no longer among the nearest `max`) or leaving the picture still hands it back at once: the budget is never overrun.
+ * A phone's lines sit inside the far body's distance (farBody.ts FAR_BODY, 25 m; they were 32/37 m, 22.12.2026).
  */
-export const SKIN_TIER = {lite: {enter: 32, exit: 37}, full: {enter: 57, exit: 63}, hold: 0.5} as const
+export const SKIN_TIER = {lite: {enter: 23, exit: 27}, full: {enter: 57, exit: 63}, hold: 0.5} as const
 
 export function skinnedNext(o: {was: boolean; slot: boolean; dist: number; lite: boolean; now: number; since: number}): boolean {
   if (!o.slot || o.dist >= 1e8) return false

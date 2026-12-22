@@ -10,6 +10,8 @@
  *   BENCH_OUT=/tmp/bench BENCH_YEAR=1990 BENCH_SIZE=390x844 BENCH_CHROME=/path/to/chrome ...
  *   BENCH_LITE=1 BENCH_SIZE=390x844 BENCH_VIEWS=route BENCH_BUDGET=1 ...   # the phone's budget: fails past it (rule life-day-and-weight)
  *   BENCH_PROFILE=1 ...                                      # per view, the heaviest mesh groups by draws and by triangles
+ *   BENCH_FRAME=1 ...                                        # the game's frame: + the full city past the district + 44 people
+ *   BENCH_LITE=1 BENCH_SIZE=390x844 BENCH_FRAME=1 BENCH_BUDGET=1 ...   # the phone's whole frame: route and gate views, fails past the budget
  *
  * Output: $BENCH_OUT/<club>/<nn>-<view>.jpg, $BENCH_OUT/report.json. Software GL: the numbers compare one commit with
  * another on the same machine; they are not a phone's frame rate (rule life-master-bible §5).
@@ -29,6 +31,10 @@ const night = process.env.BENCH_NIGHT === '1', lite = process.env.BENCH_LITE ===
 const year = Number(process.env.BENCH_YEAR || 1995)
 const only = (process.env.BENCH_VIEWS || '').split(',').filter(Boolean) // e.g. route,over,door-kiosk
 const profile = process.env.BENCH_PROFILE === '1' // per view: the 25 heaviest mesh groups by draw calls
+// the in-game frame (rule life-day-and-weight, 22.12.2026): the streets plus the full city round them and the people
+const frame = process.env.BENCH_FRAME === '1'
+/** the views the budget holds: the walk; with the whole frame, also the ground's two gates (the matchday's busiest look) */
+const gated = v => v.startsWith('route') || (frame && v.startsWith('gate-'))
 // the phone's frame budget for the walk (rule life-day-and-weight §5, 21.12.2026): every route view under both, per pass
 const BUDGET = {calls: Number(process.env.BENCH_MAX_CALLS || 500), triangles: Number(process.env.BENCH_MAX_TRIANGLES || 600000)}
 const TOWN = {'hapoel-tel-aviv': 'tlv', panathinaikos: 'ath'}
@@ -56,7 +62,7 @@ await new Promise(r => server.once('listening', r))
 const base = `http://127.0.0.1:${server.address().port}/`
 
 const browser = await chromium.launch({executablePath: process.env.BENCH_CHROME || undefined, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']})
-const report = {commit: process.env.GITHUB_SHA || null, size: `${w}x${h}`, night, lite, year, gl: 'swiftshader', clubs: {}}
+const report = {commit: process.env.GITHUB_SHA || null, size: `${w}x${h}`, night, lite, frame, year, gl: 'swiftshader', clubs: {}}
 try {
   for (const club of clubs) {
     const id = JSON.parse(readFileSync(path.join(root, 'club-packs', club, 'identity.json'), 'utf8'))
@@ -65,7 +71,7 @@ try {
     const errors = []; page.on('pageerror', e => errors.push(String(e).slice(0, 300)))
     await page.goto(base, {waitUntil: 'load'})
     if (!await page.evaluate(() => !!window.__bench)) throw new Error('bench did not load: ' + errors.join(' | '))
-    const info = await page.evaluate(o => window.__bench.run(o), {club, town: TOWN[club] || 'other', year, night, lite, w, h, policy, rivals})
+    const info = await page.evaluate(o => window.__bench.run(o), {club, town: TOWN[club] || 'other', year, night, lite, frame, w, h, policy, rivals})
     for (const t of info.split ?? []) errors.push('parts of one thing leave the lens apart: ' + t)
     const dir = path.join(out, club); mkdirSync(dir, {recursive: true})
     const views = []
@@ -86,11 +92,11 @@ try {
   }
 } finally { await browser.close(); server.close() }
 if (process.env.BENCH_BUDGET === '1') {
-  const over = Object.entries(report.clubs).flatMap(([club, c]) => c.views.filter(v => v.view.startsWith('route') && (v.calls >= BUDGET.calls || v.triangles >= BUDGET.triangles)).map(v => `${club} / ${v.view}: ${v.calls} calls, ${v.triangles} triangles`))
+  const over = Object.entries(report.clubs).flatMap(([club, c]) => c.views.filter(v => gated(v.view) && (v.calls >= BUDGET.calls || v.triangles >= BUDGET.triangles)).map(v => `${club} / ${v.view}: ${v.calls} calls, ${v.triangles} triangles`))
   report.budget = {...BUDGET, over}
   if (!lite) console.log('budget: measured on phone quality only (BENCH_LITE=1); skipped')
   else if (over.length) { console.log(`OVER the phone budget (< ${BUDGET.calls} calls, < ${BUDGET.triangles} triangles):\n  ` + over.join('\n  ')); process.exitCode = 1 }
-  else console.log(`within the phone budget: every route view < ${BUDGET.calls} calls and < ${BUDGET.triangles} triangles`)
+  else console.log(`within the phone budget: every ${frame ? 'route and gate view of the whole frame' : 'route view'} < ${BUDGET.calls} calls and < ${BUDGET.triangles} triangles`)
 }
 report.seconds = Math.round((Date.now() - t0) / 1000)
 writeFileSync(path.join(out, 'report.json'), JSON.stringify(report, null, 2))
