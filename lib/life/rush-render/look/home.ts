@@ -449,6 +449,7 @@ void main() {`).replace('#include <map_fragment>', `#include <map_fragment>
     { const v = new THREE.Mesh(keep(new THREE.PlaneGeometry(22, 22 * 624 / 1600)), keep(new THREE.MeshBasicMaterial({map: keep(new THREE.TextureLoader().load('/life/art/alley.webp', t => { t.colorSpace = THREE.SRGBColorSpace })), fog: false})))
       v.name = 'home-set-view'; v.position.set(p.wallX - 17, y + 3.2, p.door.z + 1.5); v.rotation.y = Math.PI / 2; scene.add(v) }
     for (const m of [...k.group.children]) scene.attach(m)
+    setMotion(scene, p.wallX, y, p.door.z, keep)
     for (const o of kitTakes) o.removeFromParent()
     for (const w of low) w.m.visible = false
     for (const o of away) o.visible = false
@@ -470,4 +471,34 @@ void main() {`).replace('#include <map_fragment>', `#include <map_fragment>
   let shown = true
   const show = (on: boolean) => { if (on === shown) return; shown = on; scene.visible = on; for (const l of lights) l.visible = on }
   return {lights, doorScarf, cut, show, group: scene, real: realP}
+}
+
+/* the flat set alive (home_set.py's fans and television, in Blender's own metres: bx from the facade, by = −z from the
+   door; the set stands at (wallX, y, door.z) and glTF turns Blender (x, y, z) into (x, z, −y)): the two standing fans
+   turn, the television's light flickers. Three draws, no lights. */
+const SET_FANS = [{bx: -9.5 + 0.32, by: -0.85, yaw: Math.PI / 3}, {bx: -9.5 + 0.35, by: 5.05, yaw: -Math.PI * 2 / 9}] as const
+function setMotion(scene: THREE.Group, x0: number, y: number, z0: number, keep: <T extends {dispose(): void}>(x: T) => T) {
+  const at = (bx: number, by: number, h: number) => new THREE.Vector3(x0 + bx, y + h, z0 - by)
+  const shape = new THREE.Shape()
+  for (let k = 0; k < 3; k++) { const a = (k * 2 * Math.PI) / 3; shape.moveTo(0, 0); shape.absellipse(Math.cos(a) * 0.09, Math.sin(a) * 0.09, 0.085, 0.03, 0, Math.PI * 2, false, a) }
+  const geo = keep(new THREE.ShapeGeometry(shape, 6)), m = keep(new THREE.MeshStandardMaterial({color: '#c4c9cc', metalness: 0.4, roughness: 0.4, side: THREE.DoubleSide}))
+  for (const f of SET_FANS) {
+    // the head's front in Blender is (−sin yaw, cos yaw); the blades turn 8 cm in front of the motor, 1.25 m up
+    const dx = -Math.sin(f.yaw), dy = Math.cos(f.yaw), b = new THREE.Mesh(geo, m)
+    b.position.copy(at(f.bx + 0.08 * dx, f.by + 0.08 * dy, 1.25))
+    b.lookAt(b.position.x + dx, b.position.y, b.position.z - dy)
+    b.name = 'home-set-fan'
+    const q0 = b.quaternion.clone(), spin = new THREE.Quaternion(), zAxis = new THREE.Vector3(0, 0, 1)
+    b.onBeforeRender = () => { b.quaternion.copy(q0).multiply(spin.setFromAxisAngle(zAxis, (performance.now() / 1000 * 14) % (Math.PI * 2))) }
+    scene.add(b)
+  }
+  // the television, turned to the sofa as home_set.py turns it (a prop's front at yaw 0 faces −y): a breathing light
+  const tx = -9.5 + 1.95, ty = 2.62, yaw = Math.atan2((-9.5 + 0.6) - tx, -(0.9 - ty)), dx = Math.sin(yaw), dy = -Math.cos(yaw)
+  const glow = keep(new THREE.MeshBasicMaterial({color: '#9fb8d8', transparent: true, opacity: 0.3, blending: THREE.AdditiveBlending, depthWrite: false}))
+  const sc = new THREE.Mesh(keep(new THREE.PlaneGeometry(0.36, 0.27)), glow)
+  sc.position.copy(at(tx + 0.24 * dx, ty + 0.24 * dy, 0.8))
+  sc.lookAt(sc.position.x + dx, sc.position.y, sc.position.z - dy)
+  sc.name = 'home-set-tv'
+  sc.onBeforeRender = () => { const t = performance.now() / 1000; glow.opacity = 0.22 + 0.12 * Math.sin(t * 7.3) * Math.sin(t * 2.1) + (Math.sin(t * 31) > 0.97 ? 0.15 : 0) }
+  scene.add(sc)
 }

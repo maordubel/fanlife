@@ -982,6 +982,8 @@ if O.get('export'):
     def grouping(n):
         if n.startswith('win.glass'):
             return 'glass'
+        if '.blade.' in n:
+            return 'front'  # the fans' blades turn in the game (look/home.ts setMotion), so the bake leaves them out
         if n.startswith('win.view'):
             return 'front'  # the alley plate lights the bake; the game hangs the same plate behind the windows itself
         if n.startswith(('floor', 'ceiling', 'wall', 'skirt', 'win.', 'frame.', 'door.')):
