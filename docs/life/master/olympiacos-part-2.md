@@ -123,7 +123,7 @@
 #### The build-up · the title · age 37 · night
 
 > **HOOK (countdown):** *Days to go: five. Four. Three. Nobody sleeps properly any more…*
-> *All week the street talks about one thing: the title.*
+> *All week the street talks about one thing: the title against Panthrakikos.*
 > *Nobody to ring. It doesn’t matter. A night like this, you go anyway.*
 > *15 March 2014. The kind of night people talk about for years.*
 
@@ -199,7 +199,7 @@
 #### The build-up · the title · age 38 · night
 
 > **HOOK (countdown):** *Days to go: five. Four. Three. Nobody sleeps properly any more…*
-> *All week the street talks about one thing: the title.*
+> *All week the street talks about one thing: the title against Levadiakos.*
 > *Nobody to ring. It doesn’t matter. A night like this, you go anyway.*
 > *19 April 2015. The kind of night people talk about for years.*
 
@@ -275,7 +275,7 @@
 #### The build-up · the title · age 39 · night
 
 > **HOOK (countdown):** *Days to go: five. Four. Three. Nobody sleeps properly any more…*
-> *All week the street talks about one thing: the title.*
+> *All week the street talks about one thing: the title against Veria.*
 > *Nobody to ring. It doesn’t matter. A night like this, you go anyway.*
 > *28 February 2016. The kind of night people talk about for years.*
 
