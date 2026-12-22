@@ -334,7 +334,7 @@ const EN = {
   'hood.terrace.say.join': '“Here we go. Follow the drum.”', 'hood.terrace.say.losing': '“That side! They’re losing the beat!”',
   'hood.terrace.say.on-their-own': '“Hands down. Listen to them.”', 'hood.terrace.say.full': '“The whole end. You heard that.”',
   'hood.terrace.led': 'You led the end. They will remember the boy with the beat.', 'hood.terrace.sang': 'You sang with them. The song went on.',
-  'hood.pitch.title': 'The local pitch', 'hood.pitch.pass': 'Pass', 'hood.pitch.shoot': 'Shoot', 'hood.pitch.move': 'Move', 'hood.pitch.move.how': 'stick, or WASD', 'hood.pitch.first': 'Use Pass to find a teammate, or Shoot to aim at goal.', 'hood.terrace.first': 'Match the beat shown on screen.',
+  'hood.pitch.title': 'The local pitch', 'hood.pitch.pass': 'Pass', 'hood.pitch.shoot': 'Shoot', 'hood.pitch.move': 'Move', 'hood.pitch.move.how': 'stick, or WASD', 'hood.pitch.first': 'Use Pass to find a teammate, or Shoot to aim at goal.', 'hood.terrace.one': 'The stand as one', 'hood.terrace.first': 'Match the beat shown on screen.',
   'hood.pitch.passed': 'He gives it back. Take your time.',
   // U32 the city map · U37 travel
   'hood.map.city': 'City', 'hood.city.title': 'The city', 'hood.city.kicker': 'The real city · {year}', 'hood.city.district': 'Your street (the story’s)',

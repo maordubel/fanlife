@@ -6,6 +6,7 @@
  * to be had this week. Phone: one page at a time, turned with two buttons. Desktop: the seasons down the side, the page
  * beside them. No words in code: every string is a key.
  */
+import {langDir, screenLang} from '@/lib/life/hood/lang'
 import {useEffect, useRef, useState} from 'react'
 import {sfx} from '@/lib/life/hood/sfx'
 import css from './hood.module.css'
@@ -45,7 +46,7 @@ export function AlbumScreen({w, pages, wing, crest, fresh, where, onSeen, onClos
   const left = page.all - page.got, label = (p: AlbumPage) => p.year === null ? w('hood.album.all') : p.season
   const slots = page.slots.slice(at * SPREAD, at * SPREAD + SPREAD)
   return (
-    <section className={css.lgScreen + ' ' + css.lgAlbum} data-solid="true" aria-label={w('hood.album.title')} data-life="hood-album">
+    <section className={css.lgScreen + ' ' + css.lgAlbum} dir={langDir(screenLang())} data-solid="true" aria-label={w('hood.album.title')} data-life="hood-album">
       <div className={css.lgBar}>
         <span className={css.lgBrandMark}>{w('hood.album.title')}</span>
         <button type="button" className={css.lgIconBtn} aria-label={w('hood.close')} onClick={onClose}><Icon n="close" /></button>

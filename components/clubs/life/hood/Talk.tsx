@@ -6,11 +6,12 @@ import {ObjectAction} from './ObjectAction'
 import {OPEN} from '@/lib/life/hood/accept'
 import {MINOR_CHOICE, type TalkNode} from '@/lib/life/hood/talk'
 import {Icon} from './Icons'
-import css from './hood.module.css'
+import {langDir, screenLang} from '@/lib/life/hood/lang'
+import {Key} from './kit/Kit'
+import css from './talk.module.css'
 import {useHoldLane} from './card/bus'
 
 type W = (k: string, extra?: Record<string, string>) => string
-const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F']
 
 
 /** the line, typed on (instantly when motion is reduced); returns the shown text and whether it has finished */
@@ -68,25 +69,29 @@ export function Talk({auto=false, portrait, face, node, name, w, reduced, onGo, 
     window.addEventListener('keydown', key, true)
     return () => window.removeEventListener('keydown', key, true)
   }, [])
+  const picks = choices.flatMap((c, i) => MINOR_CHOICE.test(c.key) ? [] : [i]), minors = choices.flatMap((c, i) => MINOR_CHOICE.test(c.key) ? [i] : [])
+  const answer = (i: number, role: 'pick' | 'minor') => { const c = choices[i]!; return (
+    <button key={c.key} type="button" className={css.choice + ' min-h-tap'} data-role={role} onClick={() => onChoose(i)}>
+      {role === 'minor' ? <Icon n={/other|more|else/.test(c.key) ? 'talk' : 'back'} /> : choices.length > 1 && <Key>{i + 1}</Key>}
+      <span>{w(c.key)}</span>{role === 'pick' && <Icon n="chevron" />}
+    </button>) }
   return (
-    <div className={css.lgTalk + ' z-[60]'} data-city={auto} key={node.id} role="dialog" aria-label={name} data-life="hood-talk" data-face={!!face}>
-      <div className={css.lgTalkBox} onClick={tap} data-face={!!face}>
-        <span className={css.lgPortrait2} data-who={portrait} data-face={!!face} aria-hidden="true"><i />{face ? <img src={face} alt="" decoding="async" /> : <b>{name.charAt(0)}</b>}</span>
-        <span className={css.lgPlate}>{name}</span>
-        <button type="button" className={css.lgIconBtn + ' min-h-tap ' + css.lgLeave} aria-label={w('hood.talk.leave')} onClick={e => { e.stopPropagation(); onLeave() }}><Icon n="close" /></button>
-        <p className={css.lgTalkText} aria-live="polite" aria-label={line}><span aria-hidden="true">{shown}</span>{!done && <span className={css.lgCaret} aria-hidden="true">▌</span>}</p>
-        {done && !choices.length && <p className={css.lgTapHint}>{w('hood.talk.tap')}</p>}
+    <div className={css.talk + ' z-[60]'} data-city={auto} key={node.id} role="dialog" aria-label={name} dir={langDir(screenLang())} data-life="hood-talk" data-face={!!face}>
+      <div className={css.box} onClick={tap} data-face={!!face}>
+        {face && <span className={css.face} data-who={portrait} aria-hidden="true"><img src={face} alt="" decoding="async" /></span>}
+        <div className={css.card}>
+          {name && <span className={css.lgPlate}>{name}</span>}
+          <button type="button" className={css.leave + ' min-h-tap'} aria-label={w('hood.talk.leave')} onClick={e => { e.stopPropagation(); onLeave() }}><Icon n="close" /></button>
+          <p className={css.text}><span className="sr-only" aria-live="polite">{line}</span><span aria-hidden="true">{shown}</span>{!done && <span className={css.caret} aria-hidden="true">▌</span>}</p>
+          {done && !choices.length && <p className={css.tap}>{w('hood.talk.tap')}</p>}
+        </div>
       </div>
+      {/* the answers (owner, 18.12.2026): the real ones are EQUAL, side by side when there are two, so the dress never
+          tells him which is right; the ways out ("Something else?", "Not now.") sit small at the foot */}
       {done && action ? <ObjectAction action={action} choices={choices} label={w} pick={onChoose}/> : done && choices.length > 0 && (
-        <div className={css.lgChoices} role="group" aria-label={w('hood.talk.choose')}>
-          {/* a game's answers (owner, 18.12.2026): the real answers are EQUAL cards, side by side when there are two, so
-              the dress never tells him which is right; the press lights the one he chose in the club's colour. The ways
-              out ("Something else?", "Not now.") sit small, side by side, at the foot */}
-          {(() => { const role = choices.map(c => (MINOR_CHOICE.test(c.key) ? 'minor' : 'pick'))
-            const btn = (i: number) => { const c = choices[i]!, r = role[i]!; return <button key={c.key} type="button" className={css.lgChoice} data-role={r} onClick={() => onChoose(i)}>
-              <i aria-hidden="true">{r === 'minor' ? <Icon n={/other|more|else/.test(c.key) ? 'talk' : 'back'} /> : auto ? '›' : LETTERS[i]}</i><span>{w(c.key)}</span>{r !== 'minor' && <b aria-hidden="true"><Icon n="chevron" /></b>}</button> }
-            const picks = role.flatMap((r, i) => (r === 'pick' ? [i] : [])), minors = role.flatMap((r, i) => (r === 'minor' ? [i] : []))
-            return <>{picks.length > 0 && <div className={css.lgChoicePicks} data-n={picks.length}>{picks.map(btn)}</div>}{minors.length > 0 && <div className={css.lgChoiceRow}>{minors.map(btn)}</div>}</> })()}
+        <div className={css.choices} role="group" aria-label={w('hood.talk.choose')}>
+          {picks.length > 0 && <div className={css.picks} data-n={picks.length}>{picks.map(i => answer(i, 'pick'))}</div>}
+          {minors.length > 0 && <div className={css.row}>{minors.map(i => answer(i, 'minor'))}</div>}
         </div>
       )}
     </div>

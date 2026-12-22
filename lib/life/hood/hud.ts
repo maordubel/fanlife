@@ -30,7 +30,7 @@ export type ActionView = {id: ActionId; state: ActionState; /** the ring: how mu
 /** the desktop keys, as the host's keyboard reads them (HoodHost: E, Shift, V, M, B) */
 export const HOTKEYS: Readonly<Record<ActionId, string>> = {talk: 'E', sprint: '⇧', cam: 'V', map: 'M', bag: 'B'}
 /** the phone shows four under the right thumb (round 4: the bag moved down from the top, in reach); the desk shows all five on one bar */
-export const PHONE_ACTIONS: readonly ActionId[] = ['bag', 'cam', 'talk', 'sprint']
+export const PHONE_ACTIONS: readonly ActionId[] = ['talk', 'sprint', 'cam', 'bag']
 export const DESK_ACTIONS: readonly ActionId[] = ['talk', 'sprint', 'cam', 'map', 'bag']
 
 /** the sim refuses a sprint at this breath or under (lib/life/rush/sim.ts: `s.stamina > 0.05`) */
@@ -215,3 +215,12 @@ const PART_WORD: Readonly<Record<DayPart, 'morning' | 'day' | 'evening' | 'night
 }
 /** the words key of the corner's greeting at this minute (hud-words.ts: `hud.hello.<part>`, with {name}) */
 export const greetingKey = (minutes: number): string => `hud.hello.${PART_WORD[dayPart(minutes)]}`
+
+/* ───────────── the prompt beside the thing he can use ───────────── */
+
+/** where the prompt stands on the glass: over the thing, kept off the edges, the mission card and the pill; null = rest over the pill */
+export function promptAt(p: {x: number; y: number; visible: boolean}, w: number, h: number): {x: number; y: number} | null {
+  if (!p.visible || !(w > 0) || !(h > 0) || p.x < 0 || p.x > w || p.y < 0 || p.y > h) return null
+  const side = Math.min(120, w * 0.34)
+  return {x: Math.min(w - side, Math.max(side, p.x)), y: Math.min(h * 0.74, Math.max(h * 0.27, p.y))}
+}

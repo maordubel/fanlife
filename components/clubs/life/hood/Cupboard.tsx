@@ -1,5 +1,6 @@
 'use client'
 /** LIFE · the game — the cupboard: the rail of real shirts, the shelf of what the chapters left him, the stubs of the nights he was at, the stickers. Every thing says when it came and can be lived again (`lib/life/hood/cupboard.ts`). */
+import {langDir, screenLang} from '@/lib/life/hood/lang'
 import type {Cupboard as Model, Kept} from '@/lib/life/hood/cupboard'
 import type {FilmId} from '@/lib/life/hood/film'
 import type {KioskWindow, WardrobeView} from '@/lib/life/hood/wardrobe'
@@ -21,7 +22,7 @@ export function Cupboard({rounds, w, c, crest, art, links, onBuy, onFilm, onClos
   useHoldLane()
   const things = c.shelf.filter(k => k.id !== 'shirt'), first = c.shelf.find(k => k.id === 'shirt') ?? null
   return (
-    <section className={css.lgScreen + ' ' + css.lgCup} data-solid="true" aria-label={w('hood.cup.title')} data-life="hood-cupboard">
+    <section className={css.lgScreen + ' ' + css.lgCup} dir={langDir(screenLang())} data-solid="true" aria-label={w('hood.cup.title')} data-life="hood-cupboard">
       <div className={css.lgBar}>
         <span className={css.lgBrandMark}>{w('hood.brand')}</span>
         <div className={css.lgTabs}><button type="button" className={css.lgTab} onClick={() => onTab('map')}>{w('hood.tab.map')}</button><button type="button" className={css.lgTab} onClick={() => onTab('bag')}>{w('hood.tab.bag')}</button><button type="button" className={css.lgTab} aria-current="true">{w('hood.cup.tab')}</button></div>

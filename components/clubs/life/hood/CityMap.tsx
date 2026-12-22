@@ -6,6 +6,7 @@
  * district as a dashed ring, because the street itself is the story's. Every node is a button; its card says what it is
  * that year. Phone: the map on top, the card and the actions under the thumb. Desktop: the map and a side panel.
  */
+import {langDir, screenLang} from '@/lib/life/hood/lang'
 import {useMemo, useState} from 'react'
 import {cityOf, groundAt, landmarkState, type CityProfile, type LatLon} from '@/lib/life/hood/city'
 import css from './citymap.module.css'
@@ -35,11 +36,21 @@ export function CityMap({w, club, year, canTravel, onDistrict, onTravel, onClose
   const o = p.home.at, pts = nodes.map(n => ({n, ...km(o, n.at)}))
   // the frame takes in the shore too, so a city by the sea shows its sea
   const g0 = km(o, groundAt(p, year).at), shores = p.water.flatMap(wa => wa.kind === 'sea' ? [{x: g0.x + Math.sin(wa.toward * Math.PI / 180) * (wa.shore + 0.5), y: g0.y + Math.cos(wa.toward * Math.PI / 180) * (wa.shore + 0.5)}] : [])
-  const span = Math.max(1.2, ...[...pts, ...shores].map(q => Math.max(Math.abs(q.x), Math.abs(q.y)))) * 1.18
-  const V = 100, X = (x: number) => V / 2 + (x / span) * (V / 2), Y = (y: number) => V / 2 - (y / span) * (V / 2)
+  // framed on his places, not on his house: what he can press fills the plan
+  const all = [...pts, ...shores], xs = all.map(q => q.x), ys = all.map(q => q.y), cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2
+  const span = Math.max(1.2, Math.max(...xs) - cx, Math.max(...ys) - cy) * 1.22
+  const V = 100, X = (x: number) => V / 2 + ((x - cx) / span) * (V / 2), Y = (y: number) => V / 2 - ((y - cy) / span) * (V / 2)
   const ring = (0.7 / span) * (V / 2), cur = nodes.find(n => n.id === sel) ?? nodes[0]!
+  // a name is written only where it has room (the chosen one, home and the ground first); the list below names them all
+  const boxes: {x0: number; x1: number; y0: number; y1: number}[] = [], names = new Map<string, {x: number; y: number}>()
+  for (const {n, x, y} of [...pts].sort((a, b) => +(b.n.id === sel) - +(a.n.id === sel))) {
+    const hw = n.name.length * 0.95, px = Math.min(V - hw - 1, Math.max(hw + 1, X(x)))
+    for (const dy of [7, -4.6]) { const y1 = Y(y) + dy, bx = {x0: px - hw, x1: px + hw, y0: y1 - 3.4, y1: y1 + 0.8}
+      if (boxes.some(q => q.x0 < bx.x1 && q.x1 > bx.x0 && q.y0 < bx.y1 && q.y1 > bx.y0)) continue
+      boxes.push(bx); names.set(n.id, {x: px, y: y1}); break }
+  }
   return (
-    <section className={css.city} aria-label={w('hood.city.title')} data-life="hood-city-map">
+    <section className={css.city} dir={langDir(screenLang())} aria-label={w('hood.city.title')} data-life="hood-city-map">
       <header className={css.head}><h1>{w(`city.town.${p.city}`)}</h1><small>{w('hood.city.kicker', {year: String(year)})}</small></header>
       <div className={css.body}>
         <svg className={css.svg} viewBox={`0 0 ${V} ${V}`} role="group" aria-label={w('hood.city.title')}>
@@ -53,7 +64,8 @@ export function CityMap({w, club, year, canTravel, onDistrict, onTravel, onClose
             <g key={n.id} className={css.node} data-kind={n.kind} data-on={n.id === sel} role="button" tabIndex={0} aria-label={n.name} aria-pressed={n.id === sel}
               onClick={() => setSel(n.id)} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSel(n.id) } }}>
               <circle cx={X(x)} cy={Y(y)} r={n.kind === 'ground' ? 3.4 : n.kind === 'home' ? 2.6 : 2.2} />
-              <text x={X(x)} y={Y(y) + 6.2}>{n.name}</text>
+              {names.has(n.id) && <text x={names.get(n.id)!.x} y={names.get(n.id)!.y}>{n.name}</text>}
+              <circle cx={X(x)} cy={Y(y)} r={6.6} className={css.hit} />
             </g>
           ))}
         </svg>

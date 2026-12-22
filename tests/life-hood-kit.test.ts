@@ -1,0 +1,54 @@
+import {readFileSync} from 'node:fs'
+import {describe, expect, it, vi} from 'vitest'
+import {promptAt} from '@/lib/life/hood/hud'
+import {inkFor} from '@/lib/life/hood/shell'
+import {clubLife} from '@/lib/clubs/life/pack'
+import {loadClub} from '@/lib/clubs/resolver'
+
+vi.mock('server-only', () => ({}))
+
+/** LIFE's screens to the owner's target pictures (docs/rules/life-visual-target.md, sections 6 and 7) */
+const DIR = 'components/clubs/life/hood/', css = (f: string) => readFileSync(DIR + f, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
+const lum = (h: string) => { const [r, g, b] = [1, 3, 5].map(i => { const v = parseInt(h.slice(i, i + 2), 16) / 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4 }) as [number, number, number]; return 0.2126 * r + 0.7152 * g + 0.0722 * b }
+const ratio = (a: string, b: string) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05) }
+
+describe('the prompt beside the thing', () => {
+  it('stands on the thing, clear of the edges, the mission card and the pill', () => {
+    for (const [w, h] of [[390, 844], [360, 740], [1366, 768]] as const) for (const x of [2, w / 2, w - 2]) for (const y of [2, h / 2, h - 2]) {
+      const p = promptAt({x, y, visible: true}, w, h)!, side = Math.min(120, w * 0.34)
+      expect(p.x).toBeGreaterThanOrEqual(side); expect(p.x).toBeLessThanOrEqual(w - side)
+      expect(p.y).toBeGreaterThanOrEqual(h * 0.27); expect(p.y).toBeLessThanOrEqual(h * 0.74)
+    }
+  })
+  it('rests over the pill when the thing is behind him or off the glass', () => {
+    expect(promptAt({x: 100, y: 100, visible: false}, 390, 844)).toBeNull()
+    expect(promptAt({x: -5, y: 100, visible: true}, 390, 844)).toBeNull()
+    expect(promptAt({x: 10, y: 10, visible: true}, 0, 0)).toBeNull()
+  })
+})
+
+describe('the club’s ink on paper', () => {
+  it('reads on the cream for the clubs that play', async () => {
+    for (const id of ['hapoel-tel-aviv', 'panathinaikos']) {
+      const c = await loadClub(id)
+      expect(c, id).toBeTruthy()
+      expect(ratio(inkFor(clubLife(c!.data).skin, id), '#f2e9d8'), id).toBeGreaterThanOrEqual(4.4)
+    }
+  })
+})
+
+describe('one family of screens', () => {
+  it('the kit, the HUD, the talk and the stand use tokens and logical sides only', () => {
+    for (const f of ['kit/kit.module.css', 'hud.module.css', 'talk.module.css', 'stand.module.css', 'objectAction.module.css']) {
+      const s = css(f)
+      expect(s, f).not.toMatch(/#[0-9a-f]{3,8}\b|\brgba?\(|\bhsla?\(/i)
+      expect(s, f).not.toMatch(/(?:^|[;{\s])(?:left|right|margin-left|margin-right|padding-left|padding-right)\s*:/)
+      expect(s, f).toContain('prefers-reduced-motion')
+    }
+  })
+  it('the accent comes from the club, never a fixed red', () => { expect(css('hood.module.css')).toMatch(/--lg-club: var\(--lg-hot, var\(--lg-accent\)\)/) })
+  it('a phone shows no key letters', () => {
+    expect(css('hud.module.css')).toMatch(/\.hud kbd \{ display: none; \}/); expect(css('kit/kit.module.css')).toMatch(/\.key \{ display: none; \}/)
+  })
+  it('the talk has no Latin letters on its answers', () => { expect(readFileSync(DIR + 'Talk.tsx', 'utf8')).not.toMatch(/'A', 'B', 'C'/) })
+})

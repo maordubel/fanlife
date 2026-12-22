@@ -16,6 +16,7 @@ import {sfx} from '@/lib/life/hood/sfx'
 import type {Cue} from '@/lib/life/hood/acts/touchGuide'
 import type {ActStage} from '@/lib/life/hood/acts/stage'
 import type {ActId} from '@/lib/life/hood/story/script/types'
+import {langDir, screenLang} from '@/lib/life/hood/lang'
 import css from './ActShell.module.css'
 
 type W = (k: string, extra?: Record<string, string>) => string
@@ -103,7 +104,7 @@ export function ActShell({w, act, stage, flow, hud, cue, onCommand, band, streak
 
       <div className={css.panel}>
         {phase === 'intro' && (
-          <div className={css.intro}>
+          <div className={css.intro} dir={langDir(screenLang())}>
             <p className={css.kicker}>{w('story.act.shell.kicker')}</p>
             {stage && <p className={css.where} data-life="act-where" data-set={stage.set}><PinIcon />{w(stage.label)}</p>}
             <h1 className={css.title}>{title}</h1>

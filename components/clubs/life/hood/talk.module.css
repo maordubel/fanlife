@@ -1,0 +1,63 @@
+/*
+ * LIFE · a close talk (Talk.tsx), to the owner's target picture 12 (docs/rules/life-visual-target.md, section 6): the
+ * face on a cream card with an edge in the club's colour, the words on a cream card with the name on a tag over its top
+ * edge, a round navy way out on its corner. The answers lie under the card where the thumb is, all dressed the same, so
+ * the dress never says which is right; a press lights the one he chose. The card reads in its own language's direction.
+ */
+.talk { position: absolute; inset-inline: 0; inset-block-end: 0; display: grid; gap: 12px; padding: 0 12px calc(14px + var(--lg-safe-b, 0px)); pointer-events: none; }
+.talk > * { pointer-events: auto; }
+.box { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-items: end; cursor: pointer; }
+.box[data-face='true'] { grid-template-columns: 96px minmax(0, 1fr); gap: 8px; }
+.face { position: relative; overflow: hidden; inline-size: 96px; aspect-ratio: 4 / 5; border-radius: 16px; background: linear-gradient(to bottom, var(--lg-paper), color-mix(in srgb, var(--lg-paper) 82%, var(--lg-ink))); box-shadow: inset 0 0 0 3px var(--lg-club), 0 14px 26px -12px color-mix(in srgb, var(--life-scene-black) 85%, transparent); animation: talkIn 260ms var(--lg-ease) both; }
+.face img { position: absolute; inset: 3px; inline-size: calc(100% - 6px); block-size: calc(100% - 6px); object-fit: cover; object-position: 50% 12%; border-radius: 13px; }
+.card { position: relative; min-block-size: 112px; display: grid; align-content: space-between; gap: 8px; padding: 26px 16px 12px; border-radius: 16px; background: linear-gradient(to bottom, var(--lg-paper), color-mix(in srgb, var(--lg-paper) 93%, var(--lg-ink))); color: var(--lg-ink); box-shadow: 0 18px 34px -14px color-mix(in srgb, var(--life-scene-black) 85%, transparent); animation: talkIn 260ms var(--lg-ease) 40ms both; }
+.lgPlate { position: absolute; inset-block-start: -16px; inset-inline-start: 12px; max-inline-size: calc(100% - 84px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 6px 14px 5px; border-radius: 7px; background: var(--lg-club); color: var(--lg-on-hot, var(--lg-on-accent)); box-shadow: 0 0 0 1.5px var(--lg-paper), 0 6px 12px -4px color-mix(in srgb, var(--life-scene-black) 60%, transparent); font-family: var(--lg-head); font-weight: var(--lg-head-w); font-size: 1.125rem; line-height: 1.1; letter-spacing: .03em; text-transform: uppercase; }
+.leave { position: absolute; inset-block-start: -24px; inset-inline-end: 6px; inline-size: 48px; block-size: 48px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: var(--lg-navy); color: var(--lg-cream); box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--lg-cream) 30%, transparent), 0 8px 16px -6px color-mix(in srgb, var(--life-scene-black) 80%, transparent); cursor: pointer; }
+.leave svg { inline-size: 20px; block-size: 20px; }
+.text { margin: 0; font-family: var(--lg-body); font-weight: 500; font-size: 1.125rem; line-height: 1.38; text-wrap: pretty; }
+.caret { color: var(--lg-paper-accent, var(--lg-ink)); }
+.tap { justify-self: end; margin: 0; font-size: .8125rem; font-weight: 600; letter-spacing: .02em; color: color-mix(in srgb, var(--lg-ink) 72%, var(--lg-paper)); }
+
+.choices { display: grid; gap: 8px; }
+.picks { display: grid; gap: 8px; }
+.picks[data-n='2'] { grid-template-columns: 1fr 1fr; }
+.row { display: flex; gap: 8px; }
+.row > * { flex: 1; }
+.choice { position: relative; display: flex; align-items: center; gap: 10px; min-block-size: 56px; min-inline-size: 0; padding: 10px 14px; border: 0; border-radius: 14px; background: color-mix(in srgb, var(--lg-navy) 90%, transparent); color: var(--lg-cream); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--lg-cream) 34%, transparent), inset 0 -4px 0 var(--lg-club), 0 14px 26px -14px color-mix(in srgb, var(--life-scene-black) 90%, transparent); font-family: var(--lg-head); font-weight: var(--lg-head-w); font-size: 1.125rem; line-height: 1.16; letter-spacing: .01em; text-align: start; overflow-wrap: anywhere; cursor: pointer; transition: transform 110ms var(--lg-ease), background-color .16s, box-shadow .16s; animation: talkIn 300ms var(--lg-ease) both; }
+.choice > span { flex: 1; min-inline-size: 0; }
+.choice > svg { flex: none; inline-size: 18px; block-size: 18px; opacity: .75; }
+[dir='rtl'] .choice > svg { transform: scaleX(-1); }
+.picks[data-n='2'] .choice { min-block-size: 84px; padding-block: 12px 14px; justify-content: center; text-align: center; }
+.picks[data-n='2'] .choice > svg { display: none; }
+.picks .choice:nth-child(2) { animation-delay: 60ms; }
+.choice[data-role='minor'] { min-block-size: 48px; justify-content: center; padding-block: 6px; font-weight: 500; font-size: 1rem; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lg-cream) 26%, transparent); }
+.choice[data-role='minor'] > span { flex: none; max-inline-size: 100%; }
+@media (hover: hover) and (pointer: fine) { .choice:hover { background: var(--lg-navy-3); transform: translateY(-2px); } }
+.choice:active { background: var(--lg-club); color: var(--lg-on-hot, var(--lg-on-accent)); transform: scale(.97); }
+.choice:focus-visible, .leave:focus-visible { outline: 3px solid var(--lg-cream); outline-offset: 2px; }
+
+@media (max-width: 379px) { .text { font-size: 1.0625rem; } .box[data-face='true'] { grid-template-columns: 80px minmax(0, 1fr); } .face { inline-size: 80px; } }
+/* a phone on its side: the card and the answers stand beside each other */
+@media (orientation: landscape) and (max-height: 520px) {
+  .talk:has(.choices, [data-object]) { grid-template-columns: 1.1fr 1fr; align-items: end; }
+  .picks[data-n='2'] .choice { min-block-size: 64px; }
+}
+@media (min-width: 900px) {
+  .talk { inset-inline: 8%; padding: 0 0 26px; gap: 14px; }
+  .box[data-face='true'] { grid-template-columns: 200px minmax(0, 1fr); gap: 24px; }
+  .face { inline-size: 200px; border-radius: 22px; }
+  .face img { border-radius: 19px; }
+  .card { min-block-size: 150px; padding: 34px 26px 16px; border-radius: 20px; }
+  .lgPlate { font-size: 1.5rem; padding: 8px 24px 7px; inset-block-start: -26px; inset-inline-start: 18px; }
+  .leave { inline-size: 56px; block-size: 56px; inset-block-start: -28px; }
+  .text { font-size: 1.5rem; }
+  .choices { grid-template-columns: 1fr; margin-inline-start: 0; }
+  .box[data-face='true'] ~ .choices, .box[data-face='true'] ~ [data-object] { margin-inline-start: 224px; }
+  .picks { grid-template-columns: repeat(2, 1fr); }
+  .picks[data-n='1'] { grid-template-columns: 1fr; }
+  .picks[data-n='2'] .choice { min-block-size: 68px; }
+  .choice { font-size: 1.25rem; }
+}
+@keyframes talkIn { from { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) { .talk * { animation: none !important; transition: none !important; } }
+[data-reduced='true'] .talk * { animation: none !important; transition: none !important; }

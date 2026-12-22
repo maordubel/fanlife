@@ -13,7 +13,7 @@
 
 .reportBtn {
   position: absolute; inset-block-start: calc(8px + var(--lg-safe-t, 0px)); inset-inline-end: calc(64px + var(--lg-safe-r, 0px)); z-index: 70;
-  min-block-size: 44px; min-inline-size: 44px; padding-inline: 10px; border-radius: 22px;
+  min-block-size: 48px; min-inline-size: 48px; padding-inline: 10px; border-radius: 22px;
   background: var(--lg-glass-solid); color: var(--lg-paper); border: 1px solid var(--lg-paper);
 }
 .mark { position: absolute; inset: 0; z-index: 9998; cursor: crosshair; touch-action: none; }
