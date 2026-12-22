@@ -362,6 +362,13 @@ def build(c, keep=False):
             node = base_image(parts[hn].material_slots[0].material)
             if node and not node.image.get('life_tinted'):
                 im = node.image; px = np.empty(im.size[0] * im.size[1] * 4, dtype=np.float32); im.pixels.foreach_get(px); px = px.reshape(-1, 4); px[:, :3] *= np.array(c['hair_tint'], dtype=np.float32); im.pixels.foreach_set(px.ravel()); im.update(); im.pack(); im['life_tinted'] = 1
+        if c.get('hair_target_lin'):   # a look's colour over a modelled haircut's own picture: its mean brought to the colour
+            node = base_image(parts[hn].material_slots[0].material)
+            if node and not node.image.get('life_tinted'):
+                im = node.image; px = np.empty(im.size[0] * im.size[1] * 4, dtype=np.float32); im.pixels.foreach_get(px); px = px.reshape(-1, 4)
+                sel = px[:, 3] > 0.5; mean = px[sel, :3].mean(0) if sel.any() else px[:, :3].mean(0)
+                px[:, :3] *= np.clip(np.array(c['hair_target_lin'], dtype=np.float32) / np.maximum(mean, 0.02), 0, 4)
+                im.pixels.foreach_set(px.ravel()); im.update(); im.pack(); im['life_tinted'] = 1
     if 'Brows' in parts:
         try: R.thicker_brows(parts['Brows'])
         except Exception as e: traceback.print_exc(); meta['notes'].append(f'brows: {e}')

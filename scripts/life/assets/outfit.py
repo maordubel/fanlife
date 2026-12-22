@@ -298,6 +298,38 @@ def scarf(rig, parts, colours=('#c8102e', '#f4f1ea'), child=False, name='Look_sc
     o['accessory'] = name; return o
 
 
+def flag(rig, parts, colours=('#c8102e', '#f4f1ea'), name='Look_flag'):
+    """a supporter's hand flag: a 45 cm stick in the right fist, a 30 x 20 cm cloth in two halves (tint_flag_a /
+    tint_flag_b, so a club can recolour it) with a little wave in it; all of it on `hand_r`, so it follows the hand"""
+    hb = rig.data.bones['hand_r']; M = rig.matrix_world @ hb.matrix_local
+    up = (M.to_3x3() @ Vector((0, 0, 1))).normalized()          # the fist's thumb side
+    grip = M @ Vector((0, hb.length * 0.45, 0)); base = grip - up * 0.10
+    side = up.orthogonal().normalized(); side2 = up.cross(side)
+    bm = bmesh.new(); uvl = bm.loops.layers.uv.new('UVMap'); r = 0.0045; ring0, ring1 = [], []
+    for i in range(8):
+        a = i / 8 * math.tau; off = (side * math.cos(a) + side2 * math.sin(a)) * r
+        ring0.append(bm.verts.new(base + off)); ring1.append(bm.verts.new(base + up * 0.45 + off))
+    for i in range(8): bm.faces.new((ring0[i], ring0[(i + 1) % 8], ring1[(i + 1) % 8], ring1[i])).material_index = 0
+    top = base + up * 0.45
+    out = Vector((-1 if top.x < 0 else 1, 0, 0)); out = (out - up * out.dot(up)).normalized(); n = up.cross(out).normalized()
+    W, H, cols = 0.30, 0.20, 8
+    for half in (0, 1):
+        prev = None
+        for c in range(cols + 1):
+            u = c / cols; wave = 0.014 * math.sin(u * math.pi * 2.3)
+            a = bm.verts.new(top - up * (H * half / 2) + out * (W * u) + n * wave)
+            b = bm.verts.new(top - up * (H * (half + 1) / 2) + out * (W * u) + n * wave)
+            if prev:
+                f = bm.faces.new((prev[0], a, b, prev[1])); f.material_index = 1 + half
+                for l, uv in zip(f.loops, ((u - 1 / cols, 1), (u, 1), (u, 0), (u - 1 / cols, 0))): l[uvl].uv = uv
+            prev = (a, b)
+    ms = _flat_mat('flag_stick', '#6b4a2e', rough=0.7); ma = _flat_mat('tint_flag_a', colours[0], tint='flag_a', rough=0.9); mb = _flat_mat('tint_flag_b', colours[1], tint='flag_b', rough=0.9)
+    o = _new_obj(name, bm, rig, [ms, ma, mb])
+    for m in (ma, mb): m.use_backface_culling = False
+    g = o.vertex_groups.new(name='hand_r'); g.add(list(range(len(o.data.vertices))), 1.0, 'REPLACE')
+    o['accessory'] = name; return o
+
+
 def apron(rig, parts, colour='#e8dcc4', name='Look_apron'):
     """a shop apron: bib from mid-chest, skirt to just below the knee, a flat panel in front of the body"""
     H = heights(rig); tree = _bvh([parts[n] for n in parts if n == 'Body' or n.startswith('Clothes')])

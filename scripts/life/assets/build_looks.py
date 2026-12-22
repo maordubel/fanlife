@@ -100,6 +100,9 @@ def recipe(lk):
          'hairgen': lk['hair'], 'hair_colour_lin': lin3(fac['hair']), 'seed': lk.get('seed', 1), 'wear': wear, 'acc_want': tuple(want),
          'facial': {'moustache': lk.get('facial') or 'plain', 'factor': fac['facial']}}
     if lk.get('resting'): c['resting'] = lk['resting']
+    if lk['hair'].get('asset'):   # a modelled MakeHuman haircut (CC0, fitted by MPFB like the cast's): clean, natural shapes
+        c['hair'] = lk['hair']['asset']; c['hairgen'] = None; c['hair_target_lin'] = list(lin3(t['hair']))
+        if lk['hair'].get('grey'): c['hair_grey'] = lk['hair']['grey']
 
     def part_of(parts, asset):
         return next((o for n, o in parts.items() if o.get('life_asset') == asset), None)
@@ -143,6 +146,7 @@ def recipe(lk):
                 elif x == 'apron': made['apron'] = O.apron(rig, parts)
                 elif x == 'bangles': made['bangles'] = O.bangles(rig, parts)
                 elif x == 'backpack': made['backpack'] = O.backpack(rig, parts)
+                elif x == 'flag': made['flag'] = O.flag(rig, parts)
             except Exception as e: traceback.print_exc(); meta['notes'].append(f'{x}: {e}')
         return made
 
