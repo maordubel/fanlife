@@ -60,12 +60,11 @@
     repeating-linear-gradient(90deg, var(--stripe-a) 0 22px, var(--stripe-b) 22px 30px, var(--stripe-a) 30px 52px, var(--stripe-b) 52px 60px);
   box-shadow: 0 1px 0 color-mix(in srgb, var(--life-scene-black) 25%, transparent);
 }
-/* paper grain, alive: a few steps of a fine noise moving (still when motion is reduced) */
+/* paper grain: a fine noise, always still */
 .grain {
   position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: .16; mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .7 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
   background-size: 180px 180px;
-  animation: cardGrain 1.2s steps(4) infinite;
 }
 
 .kicker { display: flex; align-items: center; gap: 10px; margin: 0; font-family: var(--lg-head); font-weight: 500; font-size: .9375rem; line-height: 1.15; color: var(--lg-on-hot, var(--lg-on-accent)); }
@@ -251,7 +250,6 @@
 @keyframes cardChapter { from { opacity: 0; transform: translateY(26px); letter-spacing: .06em; } }
 @keyframes cardBtnIn { from { opacity: 0; transform: translateY(10px); } }
 @keyframes cardDeny { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-7px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(2px); } }
-@keyframes cardGrain { 0% { background-position: 0 0; } 25% { background-position: -40px 22px; } 50% { background-position: 30px -36px; } 75% { background-position: -18px -12px; } 100% { background-position: 0 0; } }
 @keyframes cardKen { from { transform: scale(1.08); } to { transform: scale(1); } }
 @keyframes laneIn { from { opacity: 0; transform: translateY(-14px) scale(.9); } }
 @keyframes laneOut { to { opacity: 0; transform: translateY(-8px) scale(.96); } }

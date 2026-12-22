@@ -260,7 +260,8 @@ button.thing:active, .iconBtn:active, .pause:active, .mapBtn:active { transform:
   .stub { display: none; }
   .title, .title[data-long='true'] { font-size: 1.0625rem; -webkit-line-clamp: 1; }
   .job { min-block-size: 30px; margin-block-start: 2px; padding: 3px 0; }
-  .job b { -webkit-line-clamp: 1; }
+  .job b { line-height: 1.2; }
+  .head:has(.cut) .way { display: none; }
   button.job::before { inset-block: -34px -8px; }
   .mast[data-line='free'] { display: flex; align-items: center; gap: var(--s-2); }
   .mast[data-line='free'] .titles { display: none; }
