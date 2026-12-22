@@ -69,7 +69,7 @@ export const TRACK_SCENES: Readonly<Record<string, StationScene>> = {
     back: {'turn-chair': 'I turned a chair for someone once. Tonight somebody turns one for me.', 'tell-him': 'I told a whole night to the man behind me. I tell things now.'}},
   'pao-dads-seat': {ways: {'his-card': 'He put the card in your hand at the door. Still warm from his pocket.', early: 'You were there before the gates opened. The old men watched you find the row.'},
     back: {'his-row': 'I sat in Dad’s seat once. Tonight I give my place away.', 'with-mates': 'I left Dad’s seat empty once, for my mates. Tonight I keep a place for someone.'}},
-  'pao-first-look': {ways: {steady: 'You held him steady in the crush. He saw it, and you saw him see it.', 'front-place': 'He had the front place. You saw the back of his head go up.'},
+  'pao-first-look': {ways: {steady: 'You held him steady in the crush. He saw it, and you saw him see it.', 'front-place': 'He had the front place. He told you the final all the way home.'},
     back: {'hold-on': 'I held him up. He calls me first now, every time.', 'give-place': 'I gave him my place. Tonight he keeps his promise.'}},
   'pao-call-me': {ways: {'wait-call': 'The phone rang and he was shouting before you said a word.', broadcast: 'The kiosk set on the avenue. You had it a breath before he did.'},
     missed: 'The kiosk shutter came down at the anthem. He rang from his friend’s and told it twice, once for each of you.',

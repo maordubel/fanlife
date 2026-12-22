@@ -9,11 +9,9 @@ import {ClubSurface} from '@/components/clubs/ClubSurface'
 import {HoodDoor} from '@/components/clubs/life/hood/HoodDoor'
 import {rushView} from '@/lib/clubs/life/rush'
 import {LIFE_TIMELINE} from '@/lib/clubs/life/packs'
-import {storyLegs, storyNights} from '@/lib/life/hood/story/night'
+import {storyLegs} from '@/lib/life/hood/story/night'
 import {trackBorn} from '@/lib/life/hood/story/tracks'
-import {trackNights} from '@/lib/clubs/life/tracks'
-import {localNights} from '@/lib/clubs/life/local-nights'
-import {workerNights} from '@/lib/clubs/life/worker-nights'
+import {lifeNights} from '@/lib/clubs/life/life-nights'
 import {gateAccess} from '@/lib/clubs/access'
 import {shelfFor} from '@/lib/clubs/life/clubRounds'
 import {lifeThings} from '@/lib/clubs/life/things'
@@ -61,7 +59,8 @@ export default async function Page({params, searchParams}: {params: {slug: strin
   const birth = trackBorn(id) ?? life?.birthYear
   const born = typeof birth === 'number' ? birth : null
   // the Fitter's nights, and the nights the club's track stations stand on (lib/clubs/life/tracks.ts)
-  const lifeNights = storyNights(rushView(club.data), born, undefined, life?.chapterNights)
+  // (lib/clubs/life/life-nights.ts: the stations' and THE WORKER's nights first, then the Fitter's on the nights left)
+  const nights = lifeNights(rushView(club.data), id, born, life?.chapterNights)
   // and the nights the club's own screenplay scenes stand on (lib/clubs/life/local-nights.ts)
   const district = await readDistrict(id)
   if (!district || district.club !== id || !district.streets?.length || !district.rooms?.some(r => r.id === 'home' && r.door) || !district.rooms.some(r => r.id === 'ground' && r.door) || !district.route?.length) {
@@ -74,11 +73,11 @@ export default async function Page({params, searchParams}: {params: {slug: strin
     if(!available)return <main><h1>Checkpoint unavailable</h1><p>{take} requires a different route or a later decision. No save changed.</p><a href="/master/admin/director">Return to director</a></main>
   }
   // and, on THE WORKER's club, the real nights its adult screenplay's scenes are about (lib/clubs/life/worker-nights.ts)
-  const hoodNights = {...lifeNights, ...localNights(rushView(club.data), born, lifeNights), ...trackNights(id), ...workerNights(id)}
+  const hoodNights = nights.all
   return (
     <ClubSurface theme={club.data.theme} clubId={id} locale="en" tabbar={false}>
       <main id="main">
-        <HoodDoor key={take??'normal'} rehearsal={take} owner={!!adminSession()} district={district} mark={markFor(headers().get('host'), 192)} club={{id, things: {...lifeThings(club.data), shelf:shelfFor(club.data,n=>gateAccess(control,n,preview).allowed)}, skin: pack.skin, cast: pack.cast, given: pack.given, nights: hoodNights, legs: storyLegs(rushView(club.data), hoodNights), town: club.data.identity.city, born, country: club.data.identity.country}} quality={searchParams.quality === 'high' ? 'high' : searchParams.quality === 'lite' ? 'lite' : undefined} />
+        <HoodDoor key={take??'normal'} rehearsal={take} owner={!!adminSession()} district={district} mark={markFor(headers().get('host'), 192)} club={{id, things: {...lifeThings(club.data, born, undefined, nights.lived), shelf:shelfFor(club.data,n=>gateAccess(control,n,preview).allowed)}, skin: pack.skin, cast: pack.cast, given: pack.given, nights: hoodNights, legs: storyLegs(rushView(club.data), hoodNights), town: club.data.identity.city, born, country: club.data.identity.country}} quality={searchParams.quality === 'high' ? 'high' : searchParams.quality === 'lite' ? 'lite' : undefined} />
       </main>
     </ClubSurface>
   )

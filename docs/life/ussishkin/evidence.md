@@ -24,7 +24,8 @@ Status: **VERIFIED** = visible in a reference frame; **INFERRED** = from two or 
 
 **INFERRED (three views agree):** standing at E2 and looking down the court toward E1, S2 is on the left (-v) and
 S1 on the right (+v). The previous build had S1 on the left. The owner's left/right description of the hall was
-kept; only which bank carries which label moved. **Owner to confirm.**
+kept; only which bank carries which label moved. **Owner confirmed, 22.12.2026:** from the entrance facing in, the pale
+bank is on the left (rule life-ussishkin-handedness; `tests/life-ussishkin-orientation.test.ts`).
 
 ## Building
 

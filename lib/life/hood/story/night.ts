@@ -40,6 +40,14 @@ export function nightFor(m: Mission, fits: ChapterFits, birthYear: number | null
   return {dated: true, anchor: fit.anchor, template: m.template}
 }
 
+/** nights already stood on by other scenes of the same life, by mission id (the track's stations, THE WORKER's scenes) */
+export type Reserved = Readonly<Record<string, ArchiveRef>>
+/** the age a reserved scene is lived at (undefined: not known, so it binds no order) */
+export type AgeOf = (id: string) => number | undefined
+/** one club plays one match a day: a reserved night is its day (and its fact id, for a row with no day) */
+const reservedDays = (r: Reserved): Set<string> => new Set(Object.values(r).flatMap(n => [n.factId, ...(n.precision === 'day' && n.on ? [`day:${n.on}`] : [])]))
+const isReserved = (a: ArchiveRef, held: ReadonlySet<string>): boolean => held.has(a.factId) || (a.precision === 'day' && !!a.on && held.has(`day:${a.on}`))
+
 /** the club's rows as the story reads them: a scoreline row that carries no match of its own carries its reading and,
  *  where the club's record of that day names every goal (`view.recorded`), who scored and when. Rows that already carry a
  *  match, and rows that are not a scoreline, are left as recorded. Memoised per view. */
@@ -65,16 +73,21 @@ function detailed(view: ClubArchiveView): ClubArchiveView {
  * chapter is lived, so a childhood stands on the nights of that childhood, and no two chapters on the same night.
  * With no birth year on record the life has no calendar: every chapter stays personal (rules 137, 139).
  */
-export function chapterFits(club: ClubArchiveView, birthYear: number | null, missions: readonly Mission[] = CHILDHOOD, chosen: ChosenNights = {}): Record<string, Fit> {
-  const out: Record<string, Fit> = {}, view = detailed(club)
+export function chapterFits(club: ClubArchiveView, birthYear: number | null, missions: readonly Mission[] = CHILDHOOD, chosen: ChosenNights = {}, reserved: Reserved = {}, ageOf: AgeOf = () => undefined, stations: Reserved = reserved): Record<string, Fit> {
+  const out: Record<string, Fit> = {}, base = detailed(club)
   if (birthYear === null) return out
+  // a night another scene of the same life already stands on (a track station's, THE WORKER's) is never offered to a
+  // chapter: the Fitter takes the next-best night of the chapter's years instead (rule life-one-night-one-scene)
+  const held = reservedDays(reserved), lived = reservedDays(stations)
+  const view = held.size ? {...base, anchors: base.anchors.filter(a => !isReserved(a, held))} : base
   const taken = new Set<string>()
   // the nights the club's pack chose are bound first, so no other chapter takes one of them; a choice the archive
-  // does not hold, that falls outside the chapter's years or that the chapter's template cannot stand on is not a choice
+  // does not hold, that falls outside the chapter's years or that the chapter's template cannot stand on is not a choice.
+  // A choice yields to a station that lives the same night (`stations`), never to a scene that only talks of it.
   for (const m of missions) {
     const day = chosen[m.id], t = m.template && !m.quiet ? templateById(m.template) : null
     if (!day || !t) continue
-    const row = view.anchors.find(a => (a.on === day || a.factId === day) && Math.abs(a.year - birthYear - m.age) <= CHOSEN_YEARS && !taken.has(a.factId))
+    const row = base.anchors.find(a => !isReserved(a, lived) && (a.on === day || a.factId === day) && Math.abs(a.year - birthYear - m.age) <= CHOSEN_YEARS && !taken.has(a.factId))
     if (!row) continue
     const fit = fitTemplate(readArchive({...view, anchors: [row]}), t, taken)
     if (fit.state !== 'READY' || !fit.anchor) continue
@@ -90,8 +103,10 @@ export function chapterFits(club: ClubArchiveView, birthYear: number | null, mis
     const t = m.template && !m.quiet ? templateById(m.template) : null
     if (!t) continue
     const at = birthYear + m.age
-    const lo = missions.filter(o => o.age < m.age && out[o.id]?.anchor).map(o => when(out[o.id]!.anchor!)).sort().at(-1) ?? ''
-    const hi = missions.filter(o => o.age > m.age && out[o.id]?.anchor).map(o => when(out[o.id]!.anchor!)).sort()[0] ?? '9999'
+    // the reserved nights of a known age keep the order too (a station lived younger is an earlier night)
+    const kept = Object.entries(reserved).flatMap(([id, n]) => { const age = ageOf(id); return age === undefined ? [] : [{age, on: when(n)}] })
+    const lo = [...missions.filter(o => o.age < m.age && out[o.id]?.anchor).map(o => when(out[o.id]!.anchor!)), ...kept.filter(k => k.age < m.age).map(k => k.on)].sort().at(-1) ?? ''
+    const hi = [...missions.filter(o => o.age > m.age && out[o.id]?.anchor).map(o => when(out[o.id]!.anchor!)), ...kept.filter(k => k.age > m.age).map(k => k.on)].sort()[0] ?? '9999'
     // a night another chapter already stands on is not offered again: the Fitter only prefers a fresh one, the story requires it
     const fit = fitTemplate(readArchive({...view, anchors: view.anchors.filter(a => Math.abs(a.year - at) <= YEARS_EITHER_SIDE && !taken.has(a.factId) && when(a) > lo && when(a) < hi)}), t, taken)
     if (fit.anchor) taken.add(fit.anchor.factId)
@@ -110,9 +125,11 @@ function withScorers(m: MatchFacts, rec: MatchFacts | undefined): MatchFacts {
 /**
  * The nights a life stands on, ready for the hood: mission id → the archive row, exactly as approved, for every chapter
  * the Fitter dated. A chapter that is not here is personal (no date, no score). Serialisable: the page hands it to the game.
+ * `reserved`: the nights other scenes of the same life already stand on; the Fitter gives no chapter one of them. A night
+ * the pack chose yields only to `stations` (scenes that live that night), not to a scene that talks of it (THE WORKER's).
  */
-export function storyNights(view: ClubArchiveView, birthYear: number | null, missions: readonly Mission[] = LIFE_CHAPTERS, chosen: ChosenNights = {}): Record<string, ArchiveRef> {
-  const fits = chapterFits(view, birthYear, missions, chosen)
+export function storyNights(view: ClubArchiveView, birthYear: number | null, missions: readonly Mission[] = LIFE_CHAPTERS, chosen: ChosenNights = {}, reserved: Reserved = {}, ageOf: AgeOf = () => undefined, stations: Reserved = reserved): Record<string, ArchiveRef> {
+  const fits = chapterFits(view, birthYear, missions, chosen, reserved, ageOf, stations)
   const out: Record<string, ArchiveRef> = {}
   const names = [...new Set([view.name, ...view.ownNames].filter(Boolean))]
   for (const m of missions) {

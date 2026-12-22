@@ -31,7 +31,8 @@ describe('Hapoel Tel Aviv: the owner-approved nights', () => {
     const chosen = timeline.chapterNights ?? {}
     const born = timeline.birthYear
     const wired = Object.entries(chosen).filter(([m]) => !EARLIER[m])
-    expect(wired.length).toBeGreaterThanOrEqual(2)
+    // (18.10.2001, Chelsea, is THE WORKER's w-e01: no chapter takes it too, rule life-one-night-one-scene)
+    expect(wired.length).toBeGreaterThanOrEqual(1)
     // a night the club's track already plays (a station) is never a chapter's too: two scenes do not share one night
     const trackDays = new Set(Object.entries(TRACK_RECORDS).filter(([k]) => k.startsWith('hta-')).map(([, r]) => r.night?.on).filter(Boolean))
     expect(trackDays.has('1990-05-12')).toBe(true)

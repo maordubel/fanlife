@@ -125,7 +125,7 @@ export const PATH_WORDS: Record<string, string> = {
     {'before-the-doors': 'Get in before the doors', 'the-teardown': 'Come for the teardown'}, 'The song starts. The match is on somewhere too.',
     {song: 'Stay for the song', teardown: 'Carry the amp at teardown', miss: 'Miss it'}, 'A song heard, or an amp carried. Either way, they know your face.',
     {doors: '“In. Now. Stand by the wings.”', end: '“Thursday. Rehearsal. Bring ears.”'}]),
-  ...pw('home-two-bars', ['Two bars without a drum', '“Drop out for two bars. Then cue us back.”', '“Rehearsal. The back room.”', '“The gap is the song.”',
+  ...pw('home-two-bars', ['Two bars without a drum', '“Drop the drum out for two bars. Then cue the end back in with the chant.”', '“Rehearsal. The back room.”', '“The gap is the song.”',
     {'the-phrase': 'Start the phrase', 'the-hand': 'Learn the hand cue'}, 'Two bars of silence. Everyone waits on your hand.',
     {space: 'Leave the space', early: 'Come in early'}, 'Two bars of nothing, and everybody came back together.',
     {phrase: '“Start it. I’ll follow.”', hand: '“Your hand, not your voice.”', end: '“That silence was the best bit.”'}]),
@@ -193,7 +193,7 @@ export const PATH_WORDS: Record<string, string> = {
     {'first-hand': 'You saw it', audio: 'You heard it', afterwards: 'A friend told you'}, 'Ask anyone where they were. Now you have your answer.',
     {inside: '“Scarf tight. Stay near me.”', radio: '“Move the aerial. There.”', work: '“Turn to the door. Listen.”', end: '“Where were you? Tell me again.”'}]),
   /* CUP (one club’s childhood) */
-  ...pw('cup-static', ['Static on the sill', '“The aerial. Lean it to the window.”', '“Home. The radio.”', '“Hold it till the end.”',
+  ...pw('cup-static', ['Static on the sill', '“The aerial. Lean it to the window: the cup tie is on.”', '“Home. The radio.”', '“Hold it till the end.”',
     {'the-aerial': 'Hold the aerial', 'next-door': 'Knock next door'}, 'A burst of crowd, then hiss. The neighbour knocks.',
     {clear: 'Keep the signal clean', lost: 'Lose it, hear it next door'}, 'You heard it in a room full of static.',
     {aerial: '“Lean it. More. There.”', knock: '“Ours is louder. Come in.”', end: '“Don’t say it till they say it.”'}]),

@@ -52,6 +52,8 @@ export type AnchorKind =
   | 'promotion' // the club went up
   | 'ground' // a ground opened, moved, rebuilt
   | 'founding' // the club was founded
+  | 'qualifier' // a qualifying or preliminary round (a European night before the competition proper)
+  | 'neutral' // the club was the home side away from its own ground (a home tie played abroad)
 
 /** Facts about the club, not a row: whether there IS a rival, a recorded ground, a city. */
 export type ClubNeed = 'rival' | 'ground' | 'city'
@@ -68,6 +70,8 @@ export type Need = {
   grade: Grade
   /** the row must know the DAY (not only the year) — a night is a night only when the date is known */
   day?: boolean
+  /** a row of any of these kinds does not meet the need (a big home night is never an away qualifier or a neutral final) */
+  not?: AnchorKind[]
   /** why the mission needs it, in one plain line (shown on the research task) */
   why: string
   /**
