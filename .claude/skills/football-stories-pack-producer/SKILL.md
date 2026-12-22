@@ -66,3 +66,9 @@ Session workspace: `/home/claude/bi` (pictures `m*/`, shorts `vs/`, music `m1/dr
   from an earlier film, pinned question comment (watch page at 1280×900 viewport). Empty the staging branch.
 - Record the film in `directors_room/ledger.json` (`treatment.record`), write a project status doc, report in Hebrew:
   outcome, links, schedule, what was verified, what the owner must do (normally nothing).
+
+## A match that has not been played yet (PRE-GAME)
+Write `fixture.json` (home, away, competition, venue, kickoff with offset, derby, facts with sources), run
+`python3 scripts/football-stories/directors_room/pregame.py fixture.json`, send the owner the three pitches from
+`<slug>_PITCH.md`, then `--pick N`. Only checked facts (two hosts or one official source) go into the voice; the film
+ends on the open question; publish by the plan in the pitch file. Rule `studio-pregame-desk`.
