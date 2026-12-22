@@ -4,7 +4,8 @@
    "name": "hero-back-phone",
    "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=16:30",
    "screen": 3,
-   "wait": 45000
+   "wait": 45000,
+   "js": "(setInterval(() => [...document.querySelectorAll('button')].filter(b => b.offsetParent && /skip|continue|not now|got it|carry on|walk on/i.test(b.textContent || '')).forEach(b => b.click()), 1500), null)"
   },
   {
    "name": "hero-back-desk",
@@ -12,19 +13,21 @@
    "w": 1366,
    "h": 768,
    "screen": 2,
-   "wait": 45000
+   "wait": 45000,
+   "js": "(setInterval(() => [...document.querySelectorAll('button')].filter(b => b.offsetParent && /skip|continue|not now|got it|carry on|walk on/i.test(b.textContent || '')).forEach(b => b.click()), 1500), null)"
   },
   {
    "name": "hero-back-phone-evening",
    "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=18:40",
    "screen": 3,
-   "wait": 45000
+   "wait": 45000,
+   "js": "(setInterval(() => [...document.querySelectorAll('button')].filter(b => b.offsetParent && /skip|continue|not now|got it|carry on|walk on/i.test(b.textContent || '')).forEach(b => b.click()), 1500), null)"
   },
   {
    "name": "dad-phone",
    "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=16:30",
    "screen": 3,
-   "js": "(p => ({x: p.x, z: p.z + 2.2, heading: Math.PI}))(H.level.hood.people.find(p => p.id === 'dad') ?? H.level.hood.people[0])",
+   "js": "((setInterval(() => [...document.querySelectorAll('button')].filter(b => b.offsetParent && /skip|continue|not now|got it|carry on|walk on/i.test(b.textContent || '')).forEach(b => b.click()), 1500), null), (p => ({x: p.x, z: p.z + 2.2, heading: Math.PI}))(H.level.hood.people.find(p => p.id === 'dad') ?? H.level.hood.people[0]))",
    "wait": 45000
   },
   {
@@ -33,7 +36,7 @@
    "w": 1366,
    "h": 768,
    "screen": 2,
-   "js": "(p => ({x: p.x, z: p.z + 2.2, heading: Math.PI}))(H.level.hood.people.find(p => p.id === 'dad') ?? H.level.hood.people[0])",
+   "js": "((setInterval(() => [...document.querySelectorAll('button')].filter(b => b.offsetParent && /skip|continue|not now|got it|carry on|walk on/i.test(b.textContent || '')).forEach(b => b.click()), 1500), null), (p => ({x: p.x, z: p.z + 2.2, heading: Math.PI}))(H.level.hood.people.find(p => p.id === 'dad') ?? H.level.hood.people[0]))",
    "wait": 45000
   }
  ]
