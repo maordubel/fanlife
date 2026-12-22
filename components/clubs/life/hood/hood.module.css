@@ -680,7 +680,7 @@
 .lgDeskDecline { min-block-size: 48px; border: 1px solid var(--lg-line); border-radius: 999px; background: transparent; padding-inline: 16px; justify-self: start; }
 @media (min-width: 900px) {
   .lgDeskCols { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-  .lgDeskCol[data-on='false'] { display: grid; opacity: .72; }
+  .lgDeskCol[data-on='false'] { display: grid; opacity: .86; }
 }
 
 /* rows and notes set on the card's paper (U11, U38): ink, not cream */
@@ -949,6 +949,10 @@
 .lgSeg button { min-block-size: 48px; min-inline-size: 56px; padding-inline: 14px; border: 0; border-radius: 11px; background: none; color: var(--lg-cream); font-size: .9375rem; font-weight: 600; transition: background-color .18s, transform 110ms; }
 .lgSeg button[aria-checked='true'], .lgSeg button[aria-pressed='true'] { background: var(--lg-cream); color: var(--lg-navy); }
 .lgSeg button:active { transform: scale(.95); }
+/* on paper the same switch is drawn in ink */
+.lgDeskCols .lgSeg { background: color-mix(in srgb, var(--lg-ink) 10%, transparent); }
+.lgDeskCols .lgSeg button { color: var(--lg-ink); }
+.lgDeskCols .lgSeg button[aria-checked='true'] { background: var(--lg-ink); color: var(--lg-paper); }
 .lgSeg button:disabled { color: color-mix(in srgb, var(--lg-cream) 60%, transparent); }
 .lgHelpCols { display: grid; gap: 12px; max-inline-size: 52rem; }
 .lgHelpCol { display: grid; align-content: start; gap: 8px; padding: 16px 18px; border-radius: var(--lg-panel-r); background: var(--lg-panel); box-shadow: var(--lg-panel-shadow); }
