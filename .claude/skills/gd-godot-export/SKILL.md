@@ -1,5 +1,5 @@
 ---
-name: godot-export
+name: gd-godot-export
 description: >
   Exports Godot 4 projects: templates, export_presets.cfg for desktop, Web and Android,
   command-line exports and web COOP/COEP headers. Use on "No export template found", a blank web
