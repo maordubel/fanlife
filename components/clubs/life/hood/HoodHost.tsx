@@ -30,6 +30,7 @@ import {bagOf} from '@/lib/life/hood/bag'
 import {hudTarget, metresTo, ringProgress, routeTo} from '@/lib/life/hood/district'
 import {gpuHurt, noteGpuHurt} from '@/lib/life/rush-render/look/sharp'
 import {bootPrefs, pickQuality} from '@/lib/life/hood/bootPrefs'
+import {boxReport, openBox, readBox, sendBox} from '@/lib/life/hood/blackbox'
 import {BEAT_MS, chose, fell, markUp, openOn, sessionOf, tabName, type Rung} from '@/lib/life/hood/spare'
 import type {SettleReport} from '@/lib/life/rush-render/arrivals'
 import {browserStore, DEFAULT_SETTINGS, markOpen, parseSave, readSave, restore, snapshot, restorePrev, wasCutOff, writeSave, writeSettings, type HoodSave, type HoodSettings} from '@/lib/life/hood/save'
@@ -864,12 +865,14 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
   // every rebuild of the picture gets its own canvas: dispose() force-loses the old context, and a canvas keeps a lost
   // context for ever (on an iPhone, switching to high quality on the same canvas left only the error card)
   const canvasGen = useRef(0)
+  /** the black box (blackbox.ts): this opening's steps, and what to do when the picture fails */
+  const boxRef = useRef<ReturnType<typeof openBox> | null>(null), failRef = useRef<((e: unknown) => void) | null>(null)
   const canvasKey = useMemo(() => ++canvasGen.current, [level, spec, club.skin, qualityEff, reducedStage, people, probe]) // eslint-disable-line react-hooks/exhaustive-deps
   // the picture's context lost (GOLD 22): pause and save at once; three.js rebuilds on restore, the life is the canonical state
   useEffect(() => {
     const c = canvasRef.current
     if (!c) return
-    const lost = (e: Event) => { e.preventDefault(); noteGpuHurt(); if (!document.hidden && performance.now() - shownAt.current > 3000) fell(storeRef.current, tabRef.current); persist(true); if (shellRef.current.screen === 'playing') go({t: 'open', to: 'pause'}); showBanner('minor', w('hood.gl.lost')) }
+    const lost = (e: Event) => { e.preventDefault(); boxRef.current?.step('context lost', {hidden: document.hidden}); noteGpuHurt(); if (!document.hidden && performance.now() - shownAt.current > 3000) fell(storeRef.current, tabRef.current); persist(true); if (shellRef.current.screen === 'playing') go({t: 'open', to: 'pause'}); showBanner('minor', w('hood.gl.lost')) }
     const back = () => showBanner('minor', w('hood.gl.back'))
     c.addEventListener('webglcontextlost', lost); c.addEventListener('webglcontextrestored', back)
     return () => { c.removeEventListener('webglcontextlost', lost); c.removeEventListener('webglcontextrestored', back) }
@@ -1186,6 +1189,19 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
    */
   const cineRef = useRef(false), afterCine = useRef<(() => void) | null>(null), cineAt = useRef(0)
   const [cine, setCine] = useState<{film: CineFilm; dress: CineDress; year: number | null; heroTop: {top: string; trim?: string} | null} | null>(null)
+  useEffect(() => { boxRef.current?.step('screen ' + shell.screen + (cine ? ' ' + cine.film.id : '')) }, [shell.screen, cine])
+  // (after the film's own picture has closed: the two are never on the card together)
+  const inFilm = !!cine && shell.screen === 'film', redrawRef = useRef<(() => void) | null>(null)
+  useEffect(() => {
+    let back: Promise<void> | null = null
+    try { back = stageRef.current?.rest(inFilm) ?? null } catch (e) { failRef.current?.(e) }
+    if (inFilm || !back) return
+    // the loading card for the moment the street's pictures take to come back; then the still behind a panel is drawn again
+    let live = true
+    setRebuilding(true); boxRef.current?.step('street back')
+    void back.catch(e => failRef.current?.(e)).then(() => { boxRef.current?.step('street up'); redrawRef.current?.(); if (live) setRebuilding(false) })
+    return () => { live = false; setRebuilding(false) }
+  }, [inFilm])
   const playCine = useCallback((id: CineId, then: (() => void) | null) => {
     const ps = playRef.current.state, night = CINE_NIGHT[id] ? nights[CINE_NIGHT[id]!] ?? null : null
     const year = typeof club.born === 'number' ? club.born + CINE_AGE[id] : night?.year ?? null
@@ -1769,6 +1785,11 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
     { const p = bootPrefs({store: storeRef.current, media: q => window.matchMedia(q).matches})
       // a page the phone killed under this picture opens one rung lighter (spare.ts), before anything is built
       const on = openOn(storeRef.current, p.settings, p.coarse, tabRef.current = tabName(sessionOf())); p.settings = on.settings
+      // (the page before this one was killed: what it was doing goes to the owner's desk, then this opening's box begins)
+      const dev = {ua: navigator.userAgent, dpr: devicePixelRatio, viewport: [innerWidth, innerHeight] as [number, number]}
+      if (on.died && owner && !rehearsal) sendBox(boxReport(club.id, `page killed on ${on.died}`, readBox(storeRef.current), dev))
+      boxRef.current = openBox(storeRef.current)
+      failRef.current = e => { const why = String((e as Error)?.stack ?? e).slice(0, 1200); boxRef.current?.step('fail', {why}); if (owner && !rehearsal) sendBox(boxReport(club.id, 'the picture failed', readBox(storeRef.current), dev)) }
       if (on.spare) noteGpuHurt()
       if (on.lowered) { writeSettings(storeRef.current, on.settings); loweredRef.current = true }
       setSettings(p.settings); setTouch(p.coarse); setCoarse(p.coarse); setOsReduced(p.osReduced)
@@ -1839,22 +1860,25 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
     const rung: Rung = qualityEff === 'high' ? 'high' : gpuHurt() ? 'spare' : 'lite'
     const tab = tabRef.current, seen = () => markUp(storeRef.current, document.hidden ? null : rung, tab), left = () => markUp(storeRef.current, null, tab)
     const shown = () => { if (!document.hidden) shownAt.current = performance.now(); seen() }
-    seen(); const beat = window.setInterval(() => { if (!document.hidden) seen() }, BEAT_MS)
+    const box = (s: string, n?: Record<string, unknown>) => boxRef.current?.step(s, n)
+    box('picture', {rung, city: !!level.hood?.city})
+    const held = () => { const s = stageRef.current?.stats(); return {screen: shellRef.current.screen, film: cineRef.current, textures: s?.textures, geometries: s?.geometries, calls: s?.calls, tris: s?.triangles, canvas: [...document.querySelectorAll('canvas')].map(c => `${c.width}x${c.height}`).slice(0, 6), video: document.querySelectorAll('video').length, img: document.images.length} }
+    seen(); const beat = window.setInterval(() => { if (!document.hidden) { seen(); try { boxRef.current?.beat('beat', held()) } catch { /* the next one */ } } }, BEAT_MS)
     document.addEventListener('visibilitychange', shown); window.addEventListener('pagehide', left); window.addEventListener('pageshow', shown)
     // the age he will open at: a save about to be continued is read now, before any body is asked for (it is restored after ready)
     const sv = readSave(storeRef.current, club.id), openAge = bootAge({saved: sv?.story?.state.age, fresh: !sv || launchChoice?.go === 'new', now: ageNow.current })
     const humans = people === 'classic' ? Promise.resolve(false) : import('@/lib/life/rush-render/human/kit').then(k => k.preloadHumans(qualityEff === 'lite', heroBody(openAge).cast)).catch(() => false).then(ok => { if (alive) setBootK(k => Math.max(k, 0.35)); return ok })
     Promise.all([import('@/lib/life/rush-render/stage').then(m => { if (alive) setBootK(k => Math.max(k, 0.2)); return m }), humans]).then(async ([{createStage}, ok]) => {
       if (!alive) return
-      setBootK(0.4)
+      box('people', {ok}); setBootK(0.4)
       // Let the browser paint the loading status before synchronous scene assembly.
       if (level.hood?.city && !document.hidden) {
         await new Promise<void>(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)))
         if (!alive) return
       }
-      try { const mk = (q: Quality) => createStage({heroAge: openAge, standView:()=>standMode.current, terraceCalendar: () => yearRef.current ?? level.hood?.year ?? 1990, terraceCue: () => terraceCue.current, canvas, level, spec, skin: club.skin, quality: q, reduced: reducedStage, gateLabel: club.skin.strings.gate ?? club.skin.strings.ground ?? '', people: ok ? 'human' : 'classic'}); let st: Stage; try { st = mk(qualityEff) } catch (e) { if (qualityEff === 'lite') throw e; if (probe) console.error('life:stage high', e); try { canvas.getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext() } catch { /* already gone */ } noteGpuHurt(); if (alive) setGpuDown(true); return /* the light street is built on a fresh canvas (the key below), never on this one's spent context */ } stageRef.current = st; st.resize(canvas.clientWidth || window.innerWidth, canvas.clientHeight || window.innerHeight); setBootK(0.55)
+      try { const mk = (q: Quality) => createStage({heroAge: openAge, standView:()=>standMode.current, terraceCalendar: () => yearRef.current ?? level.hood?.year ?? 1990, terraceCue: () => terraceCue.current, canvas, level, spec, skin: club.skin, quality: q, reduced: reducedStage, gateLabel: club.skin.strings.gate ?? club.skin.strings.ground ?? '', people: ok ? 'human' : 'classic'}); let st: Stage; try { st = mk(qualityEff) } catch (e) { failRef.current?.(e); if (qualityEff === 'lite') throw e; if (probe) console.error('life:stage high', e); try { canvas.getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext() } catch { /* already gone */ } noteGpuHurt(); if (alive) setGpuDown(true); return /* the light street is built on a fresh canvas (the key below), never on this one's spent context */ } stageRef.current = st; st.resize(canvas.clientWidth || window.innerWidth, canvas.clientHeight || window.innerHeight); setBootK(0.55)
         // every texture uploaded and every program built behind the boot card, so nothing compiles while he walks
-        const t0 = performance.now()
+        const t0 = performance.now(); box('built')
         // (the QA stand's `nowarm=1` keeps the old way, to measure against)
         if (probe && new URLSearchParams(window.location.search).get('nowarm') === '1') { warmRep.current = {textures: 0, programs: 0, ms: 0, boot: Math.round(performance.now() - bootT0.current), at: 0}; setBootK(1); setReady(true); setRebuilding(false); return }
         // what is still on its way (the ground's and the facades' pictures, his look, the full city) is waited for a little
@@ -1864,8 +1888,8 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
         // the bar keeps moving while the card waits for his look (up to HERO_CAP_MS): never still for seconds
         const creep = window.setInterval(() => { if (alive) setBootK(k => Math.min(0.618, k + 0.003)) }, 200)
         const settled = (st.settle ? st.settle().then(r => { settle = r }, () => undefined) : Promise.resolve()).finally(() => window.clearInterval(creep))
-        settled.then(() => alive ? st.warm(k => { if (alive) setBootK(0.62 + 0.38 * k) }) : Promise.reject(new Error('gone'))).then(r => { if (!alive) return; warmRep.current = {...r, settle, boot: Math.round(performance.now() - bootT0.current), at: Math.round(performance.now() - t0)}; setBootK(1); setReady(true); setRebuilding(false) }, () => { if (alive) { setReady(true); setRebuilding(false) } }) } catch (e) { /* (said aloud on the QA stand: a street that cannot be drawn is a bug to read, not a card to shrug at) */ if (probe) console.error('life:stage', e); setError(true); setRebuilding(false) }
-    }).catch(() => { if (alive) { setError(true); setRebuilding(false) } })
+        settled.then(() => { box('settled'); return alive ? st.warm(k => { if (alive) setBootK(0.62 + 0.38 * k) }) : Promise.reject(new Error('gone')) }).then(r => { if (!alive) return; box('warm', {textures: r.textures, programs: r.programs, ms: r.ms}); if (cineRef.current) void st.rest(true); warmRep.current = {...r, settle, boot: Math.round(performance.now() - bootT0.current), at: Math.round(performance.now() - t0)}; setBootK(1); setReady(true); setRebuilding(false) }, () => { if (alive) { setReady(true); setRebuilding(false) } }) } catch (e) { /* (said aloud on the QA stand: a street that cannot be drawn is a bug to read, not a card to shrug at) */ if (probe) console.error('life:stage', e); failRef.current?.(e); setError(true); setRebuilding(false) }
+    }).catch(e => { if (alive) { failRef.current?.(e); setError(true); setRebuilding(false) } })
     const onResize = () => stageRef.current?.resize(canvas.clientWidth || window.innerWidth, canvas.clientHeight || window.innerHeight)
     window.addEventListener('resize', onResize)
     return () => { alive = false; window.clearInterval(beat); document.removeEventListener('visibilitychange', shown); window.removeEventListener('pagehide', left); window.removeEventListener('pageshow', shown); left(); window.removeEventListener('resize', onResize); stageRef.current?.dispose(); stageRef.current = null }
@@ -1946,6 +1970,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
   useEffect(() => {
     let raf = 0, last = performance.now(), acc = 0, tick = 0, ph = '', kickNow = false, capSig = '', drawn = '', fno = 0, stepGap = 0, stepIn = 0, surface = 'street', cityCallIn = 25, crowdWas = 0
     const redraw = () => { drawn = '' }
+    redrawRef.current = redraw
     window.addEventListener('resize', redraw)
     const pad = (): Input => {
       const k = keys.current

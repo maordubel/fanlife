@@ -6,7 +6,7 @@
  * a contact sheet can ask any second.
  */
 import * as THREE from 'three'
-import {onPhone, pictureCap, slimUnder} from '../look/diet'
+import {onPhone, pictureCap, sendUnder} from '../look/diet'
 import {gpuHurt} from '../look/sharp'
 import {createTroupe, humanPoint, type Troupe} from '../human/human'
 import {pose, makeFigure, kitTexture, HAIR, PANTS, SKIN_TONES, TOPS, type Pose} from '../figure'
@@ -47,7 +47,7 @@ export function createCine(o: CineOpts): CineView {
   // the film opens over a city that is still on the card, with its own people uploaded a second time: on a phone it is always
   // the light film, its pictures cut to a phone's size (look/diet.ts), and it gives everything back the moment it ends
   // (measured 22.12.2026: the opening on High held 950 MB, and what the film took stayed after it)
-  const phone = onPhone(), {canvas, film} = o, lite = o.lite || phone, picCap = pictureCap(phone, gpuHurt()), cut = new WeakSet<object>()
+  const phone = onPhone(), {canvas, film} = o, lite = o.lite || phone, picCap = pictureCap(phone, gpuHurt()), cut = new WeakSet<object>(), whole = new WeakSet<object>()
   const own: {dispose(): void}[] = []
   const keep = <T extends {dispose(): void}>(x: T) => { own.push(x); return x }
   const renderer = new THREE.WebGLRenderer({canvas, antialias: !lite, powerPreference: 'high-performance'})
@@ -177,7 +177,7 @@ export function createCine(o: CineOpts): CineView {
     }
     troupe.update(cam.position)
     if (!draw) return f
-    if (picCap) slimUnder(scene, picCap, cut)
+    if (picCap) sendUnder(scene, picCap, cut, whole, t => { try { renderer.initTexture(t) } catch { /* drawn on first use instead */ } })
     renderer.info.reset(); renderer.render(scene, cam); calls = renderer.info.render.calls; tris = renderer.info.render.triangles
     return f
   }

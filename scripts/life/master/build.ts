@@ -16,6 +16,7 @@ import {existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync}
 import path from 'node:path'
 import {tmpdir} from 'node:os'
 import {TRACKS} from '@/lib/life/hood/story/tracks'
+import {isPilot} from '@/lib/life/hood/pilots'
 
 export const OUT_DIR = 'docs/life/master'
 /** each club's counts, between its process and the README (not committed) */
@@ -74,15 +75,18 @@ async function one(club: string): Promise<void> {
 
 function readme(): void {
   type S = {club: string; name: string; born: number | null; district: boolean; scenes: number; missions: number; dramas: number; meetings: number; worker: number; checkIns: number; lines: number; choices: number; nights: number; nightsWithLink: number; nightsWithMatch: number; missing: string[]; links: string[]; files: Record<string, number>}
-  const all: S[] = TRACKS.map(t => path.join(STATS_DIR, `${t.club}.json`)).filter(existsSync).map(f => JSON.parse(readFileSync(f, 'utf8')) as S)
+  const all: S[] = TRACKS.filter(t => isPilot(t.club)).map(t => path.join(STATS_DIR, `${t.club}.json`)).filter(existsSync).map(f => JSON.parse(readFileSync(f, 'utf8')) as S)
   const kb = (n: number) => `${(n / 1024).toFixed(0)} KB`
+  const row = (s: S) => `| ${s.name} | ${s.born ?? '—'} | ${s.district ? 'real map' : 'not built yet'} | ${s.scenes} | ${s.missions} | ${s.dramas} | ${s.meetings} | ${s.worker} | ${s.checkIns} | ${s.lines} | ${s.choices} | ${s.nights} | ${s.nightsWithMatch} | ${s.nightsWithLink} | ${Object.entries(s.files).map(([f, n]) => `[${f}](${f}) (${kb(n)})`).join(' · ')} |`
+  // a club that waits for its turn keeps the row it has: its script is not rebuilt
+  const waiting = readFileSync(path.join(OUT_DIR, 'README.md'), 'utf8').split('\n').filter(l => TRACKS.some(t => !isPilot(t.club) && l.startsWith('|') && l.includes(`(${t.club}.md)`)))
   const md = ['# LIFE — THE MASTER SCRIPT', '',
     'One file per LIFE club: every scene of the life in the order it is lived (age 6 to the last away day), each with the director’s block (research manual §3 and §4), every line word for word with its speaker in the club’s own names, every way step by step (talk, fetch, go; the mini-game and where it opens; the challenge), every choice with its reply, what stays and its effects, the dated match nights with their arrival step by step and the YouTube link the watch layer resolves (or “no recorded link”), the conversations, first meetings, check-ins, player meetings, love and money, careers and routes, the endings, THE WORKER’s conversations, and every other line the street prints.', '',
     'Generated from the code that plays: `node --require ./scripts/master/server-only.cjs --import tsx scripts/life/master/build.ts` (rule `docs/rules/life-master-script.md`). `tests/life-master-script.test.ts` holds it in sync.', '',
     '| Club | Born | District | Scenes | Missions | Conversations | Meetings | WORKER talks | Check-ins | Lines | Choices | Match nights | Match film | Any film | Files |',
     '|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|',
-    ...all.map(s => `| ${s.name} | ${s.born ?? '—'} | ${s.district ? 'real map' : 'not built yet'} | ${s.scenes} | ${s.missions} | ${s.dramas} | ${s.meetings} | ${s.worker} | ${s.checkIns} | ${s.lines} | ${s.choices} | ${s.nights} | ${s.nightsWithMatch} | ${s.nightsWithLink} | ${Object.entries(s.files).map(([f, n]) => `[${f}](${f}) (${kb(n)})`).join(' · ')} |`),
-    '', `**Total:** ${all.reduce((n, s) => n + s.scenes, 0)} scenes, ${all.reduce((n, s) => n + s.lines, 0)} lines, ${all.reduce((n, s) => n + s.choices, 0)} choices, ${all.reduce((n, s) => n + s.nights, 0)} dated match nights (${all.reduce((n, s) => n + s.nightsWithMatch, 0)} with a recorded film of the match itself; ${all.reduce((n, s) => n + s.nightsWithLink, 0)} with any recorded film, our film about the club included), ${new Set(all.flatMap(s => s.links)).size} distinct YouTube links, all from \`lib/life/watch\`.`, '',
+    ...waiting, ...all.map(row),
+    '', `**The pilots** (rule \`docs/rules/life-two-pilots.md\`; the other clubs’ scripts are as they were when the work moved to the two): ${all.reduce((n, s) => n + s.scenes, 0)} scenes, ${all.reduce((n, s) => n + s.lines, 0)} lines, ${all.reduce((n, s) => n + s.choices, 0)} choices, ${all.reduce((n, s) => n + s.nights, 0)} dated match nights (${all.reduce((n, s) => n + s.nightsWithMatch, 0)} with a recorded film of the match itself; ${all.reduce((n, s) => n + s.nightsWithLink, 0)} with any recorded film, our film about the club included), ${new Set(all.flatMap(s => s.links)).size} distinct YouTube links, all from \`lib/life/watch\`.`, '',
     ...(all.some(s => s.missing.length) ? ['**Keys the game prints with no words written** (listed at the end of each file): ' + all.filter(s => s.missing.length).map(s => `${s.name} ${s.missing.length}`).join(', ') + '.', ''] : []),
   ]
   writeFileSync(path.join(OUT_DIR, 'README.md'), md.join('\n'))
@@ -93,7 +97,7 @@ async function main(): Promise<void> {
   const i = process.argv.indexOf('--club')
   if (i > 0) { await one(process.argv[i + 1]!); return }
   if (process.argv.includes('--readme')) { readme(); return }
-  for (const t of TRACKS) execFileSync(process.execPath, ['--max-old-space-size=3000', '--require', './scripts/master/server-only.cjs', '--import', 'tsx', 'scripts/life/master/build.ts', '--club', t.club], {stdio: 'inherit'})
+  for (const t of TRACKS.filter(t => isPilot(t.club))) execFileSync(process.execPath, ['--max-old-space-size=3000', '--require', './scripts/master/server-only.cjs', '--import', 'tsx', 'scripts/life/master/build.ts', '--club', t.club], {stdio: 'inherit'})
   readme()
 }
 if (process.argv[1] && /build\.ts$/.test(process.argv[1])) main().catch(e => { console.error(e); process.exit(1) })
