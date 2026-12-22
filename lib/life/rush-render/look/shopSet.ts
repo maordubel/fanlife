@@ -30,6 +30,8 @@ export const shopSetFile = (lite: boolean) => setFile('shop-fanlife', lite)
 export const shopSetMap = (group: string, map: string, lite: boolean) => setMap('shop-fanlife', group, map, lite)
 /** the family's flat as one set (scripts/life/blender/rooms/home_set.py): the same four maps on each baked group */
 export const HOME_SET_GROUPS = ['shell', 'furniture', 'dressing'] as const
+/** groups a set may also carry (baked from the next bake on) */
+const OPTIONAL_GROUPS = ['floor']
 
 export type ShopSet = {group: THREE.Group; dispose(): void; tris: number}
 
@@ -41,20 +43,33 @@ const tex = (url: string, srgb: boolean) => new Promise<THREE.Texture | null>(re
 
 /** `lit`: how bright the baked light reads (1: the median surface shows its own colour at ~0.8) */
 export const loadShopSet = (lite: boolean, lit = 1) => loadBakedSet('shop-fanlife', SHOP_SET_GROUPS, lite, lit)
-export const loadHomeSet = (lite: boolean, lit = 1) => loadBakedSet('home-flat', HOME_SET_GROUPS, lite, lit)
+export async function loadHomeSet(lite: boolean, lit = 0.85): Promise<ShopSet | null> {
+  // the flat's terrazzo (ambientCG Terrazzo005, the rooms kit's CC0 set: 1.6 m a tile) over the baked floor
+  const [color, normal] = await Promise.all([tex(`${SHOP_SET_ROOT}terrazzo-il-color-${lite ? 512 : 1024}.webp`, true), lite ? Promise.resolve(null) : tex(`${SHOP_SET_ROOT}terrazzo-il-normal-1024.webp`, false)])
+  for (const t of [color, normal]) if (t) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.channel = 1 }
+  const floor = color ? {color, normal: normal ?? undefined, metres: 1.6} : null
+  const k = await loadBakedSet('home-flat', HOME_SET_GROUPS, lite, lit, floor)
+  if (!k) { color?.dispose(); normal?.dispose() }
+  return k
+}
 
 /** a baked Blender set by its file tag and its baked groups (anything else in the file is glass or a mirror) */
-export async function loadBakedSet(tag: string, groups: readonly string[], lite: boolean, lit = 1): Promise<ShopSet | null> {
+/** a tiled floor laid over a set's `floor` group (its colour and relief at full sharpness, `metres` a tile) */
+export type FloorTiles = {color: THREE.Texture; normal?: THREE.Texture; metres: number}
+export async function loadBakedSet(tag: string, groups: readonly string[], lite: boolean, lit = 1, floorTiles?: FloorTiles | null): Promise<ShopSet | null> {
   if (typeof window === 'undefined') return null
   const maps = groups.flatMap(g => SHOP_SET_MAPS.map(m => [g, m] as const))
+  const extra = floorTiles ? OPTIONAL_GROUPS : []
   const [gltf, ...got] = await Promise.all([
     (LOADER ??= new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)).loadAsync(setFile(tag, lite)).catch(() => null),
     ...maps.map(([g, m]) => tex(setMap(tag, g, m, lite), m === 'albedo')),
   ])
   if (!gltf || got.some(t => !t)) { for (const t of got) t?.dispose(); return null }
+  const opt = await Promise.all(extra.map(g => tex(setMap(tag, g, 'light', lite), false)))
   const byGroup: Record<string, Record<string, THREE.Texture>> = {}
   maps.forEach(([g, m], i) => { (byGroup[g] ??= {})[m] = got[i]! })
-  const owned: {dispose(): void}[] = [...(got as THREE.Texture[])]
+  extra.forEach((g, i) => { const t = opt[i]; if (t) byGroup[g] = {light: t} })
+  const owned: {dispose(): void}[] = [...(got as THREE.Texture[]), ...opt.filter((t): t is THREE.Texture => !!t), ...(floorTiles ? [floorTiles.color, ...(floorTiles.normal ? [floorTiles.normal] : [])] : [])]
   const group = new THREE.Group()
   let tris = 0
   const parts: THREE.Mesh[] = []
@@ -68,8 +83,16 @@ export async function loadBakedSet(tag: string, groups: readonly string[], lite:
     tris += (geo.index ? geo.index.count : geo.attributes.position!.count) / 3
     let m: THREE.Material
     const t = byGroup[name]
-    if (t) m = new THREE.MeshStandardMaterial({map: t.albedo, lightMap: t.light, lightMapIntensity: 2 * Math.PI * 0.8 * lit,
-      normalMap: t.normal, normalScale: new THREE.Vector2(lite ? 0.6 : 1, lite ? 0.6 : 1), roughnessMap: t.rough, roughness: 1, metalness: 0})
+    if (t && name === 'floor' && floorTiles) {
+      // the floor: the tiled terrazzo at full sharpness (its own UVs from the floor's metres), only the bake's light on it
+      const pos = geo.attributes.position!, uv1 = new Float32Array(pos.count * 2), v = new THREE.Vector3()
+      for (let i = 0; i < pos.count; i++) { v.fromBufferAttribute(pos, i).applyMatrix4(src.matrixWorld); uv1[i * 2] = v.x / floorTiles.metres; uv1[i * 2 + 1] = v.z / floorTiles.metres }
+      geo.setAttribute('uv1', new THREE.BufferAttribute(uv1, 2))
+      m = new THREE.MeshLambertMaterial({map: floorTiles.color, lightMap: t.light, lightMapIntensity: 2 * Math.PI * 0.8 * lit * 0.5, normalMap: floorTiles.normal ?? null})
+    }
+    /* unlit: the baked light is the room's whole light (the live lamps and the street's sun would light it twice and burn
+       it white, frames run 51080113938); the colour reads as the Blender render's */
+    else if (t) m = new THREE.MeshBasicMaterial({map: t.albedo, lightMap: t.light, lightMapIntensity: 2 * Math.PI * 0.8 * lit})
     else if (name === 'mirror') m = new THREE.MeshStandardMaterial({color: '#c9ced2', roughness: 0.04, metalness: 1})
     else m = new THREE.MeshStandardMaterial({color: '#cfe0ea', transparent: true, opacity: 0.16, roughness: 0.05, metalness: 0.1, depthWrite: false})
     m.name = `${tag}.${name}`

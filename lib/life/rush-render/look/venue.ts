@@ -111,11 +111,11 @@ export function dressVenue(c: VenueCtx): VenueDress {
   sign.position.set(p.door.x, r0.open ? y + 2.1 : y + 2.95, fz - d * 0.2); sign.rotation.y = d > 0 ? Math.PI : 0; scene.add(sign)
   if (r0.open) for (const sd of [-1, 1]) at('#3a3d44', p.door.x + sd * (p.door.w / 2 + 0.05), fz, 0.1, 0.1, y, y + 2.5)
 
-  /* the real furniture (CC0, `props.ts`): the boxes drawn since a mark leave the instanced pack when the piece arrives */
+  /* the real furniture (CC0, `props.ts`): the boxes drawn since a mark leave the instanced pack when the piece is first drawn */
   let packed: ((list: Bx[]) => void) | null = null
   const mark = () => boxes.length
-  const swap = (m: number, id: PropId, o: Omit<PropPlace, 'replaces' | 'ready'>, end?: number) => { const drawn = boxes.slice(m, end)
-    placeProp(scene, id, {shadow: !c.lite, ...o, ready: () => { for (const b of drawn) b.gone = true; packed?.(boxes) }}, keep) }
+  const swap = (m: number, id: PropId, o: Omit<PropPlace, 'replaces' | 'shown'>, end?: number) => { const drawn = boxes.slice(m, end)
+    placeProp(scene, id, {shadow: !c.lite, ...o, shown: () => { for (const b of drawn) b.gone = true; packed?.(boxes) }}, keep) }
   const office = p.id === 'office' || p.id === 'ticket' || p.id === 'media' || p.id === 'business' || p.id === 'station'
   /* every prop of the bible where the plan stood it */
   const balls: THREE.Vector3[] = [], hung: THREE.Object3D[] = []

@@ -31,23 +31,23 @@
   },
   {
    "file": "shop-fanlife-shell-albedo-1024.webp",
-   "bytes": 82386,
-   "sha1": "362547b45f32241c"
+   "bytes": 87762,
+   "sha1": "666ffd3b329529e0"
   },
   {
    "file": "shop-fanlife-shell-albedo-512.webp",
-   "bytes": 21968,
-   "sha1": "0474cf2a0260626b"
+   "bytes": 23594,
+   "sha1": "1fcf2139be4be212"
   },
   {
    "file": "shop-fanlife-shell-light-1024.webp",
-   "bytes": 149018,
-   "sha1": "8b284abbacf54cb2"
+   "bytes": 147778,
+   "sha1": "3c152b245c625186"
   },
   {
    "file": "shop-fanlife-shell-light-512.webp",
-   "bytes": 34458,
-   "sha1": "3f6831058d547214"
+   "bytes": 34334,
+   "sha1": "6ef19d3a4035ea3b"
   },
   {
    "file": "shop-fanlife-shell-normal-1024.webp",
@@ -61,33 +61,33 @@
   },
   {
    "file": "shop-fanlife-shell-rough-1024.webp",
-   "bytes": 108154,
-   "sha1": "31f8373aad7540c7"
+   "bytes": 116008,
+   "sha1": "d8ae89e3091b4271"
   },
   {
    "file": "shop-fanlife-shell-rough-512.webp",
-   "bytes": 34132,
-   "sha1": "0f7219caec971744"
+   "bytes": 35396,
+   "sha1": "378783fd8b135eb8"
   },
   {
    "file": "shop-fanlife-fixtures-albedo-1024.webp",
-   "bytes": 69364,
-   "sha1": "049382750e209baa"
+   "bytes": 100830,
+   "sha1": "ba0a3cf24c9a8823"
   },
   {
    "file": "shop-fanlife-fixtures-albedo-512.webp",
-   "bytes": 25702,
-   "sha1": "891760fdf0badaab"
+   "bytes": 37888,
+   "sha1": "77e8a6fb8a51208e"
   },
   {
    "file": "shop-fanlife-fixtures-light-1024.webp",
-   "bytes": 255346,
-   "sha1": "694fdbee0427a0ec"
+   "bytes": 246004,
+   "sha1": "8c59baca5a35440e"
   },
   {
    "file": "shop-fanlife-fixtures-light-512.webp",
-   "bytes": 80766,
-   "sha1": "eb186bbf2707baf9"
+   "bytes": 78228,
+   "sha1": "3e8d7c7ab8729f39"
   },
   {
    "file": "shop-fanlife-fixtures-normal-1024.webp",
@@ -101,33 +101,33 @@
   },
   {
    "file": "shop-fanlife-fixtures-rough-1024.webp",
-   "bytes": 70660,
-   "sha1": "cadfce7adb8115f9"
+   "bytes": 92666,
+   "sha1": "ea87fc79d3bf6a37"
   },
   {
    "file": "shop-fanlife-fixtures-rough-512.webp",
-   "bytes": 36272,
-   "sha1": "d3c6eb9ce1163ec8"
+   "bytes": 36712,
+   "sha1": "4b434752b0568ef7"
   },
   {
    "file": "shop-fanlife-goods-albedo-1024.webp",
-   "bytes": 287656,
-   "sha1": "8f998d96fa09c08d"
+   "bytes": 369042,
+   "sha1": "fe504fece0e91c21"
   },
   {
    "file": "shop-fanlife-goods-albedo-512.webp",
-   "bytes": 109996,
-   "sha1": "1a2a0b6f9422411e"
+   "bytes": 122504,
+   "sha1": "d6a877444f177222"
   },
   {
    "file": "shop-fanlife-goods-light-1024.webp",
-   "bytes": 273874,
-   "sha1": "b6a3fbf9c283eb67"
+   "bytes": 266810,
+   "sha1": "5da9cdb16ee275a6"
   },
   {
    "file": "shop-fanlife-goods-light-512.webp",
-   "bytes": 95040,
-   "sha1": "325d0ba20c1814c3"
+   "bytes": 93786,
+   "sha1": "ac206e61f331473d"
   },
   {
    "file": "shop-fanlife-goods-normal-1024.webp",
@@ -141,13 +141,13 @@
   },
   {
    "file": "shop-fanlife-goods-rough-1024.webp",
-   "bytes": 274266,
-   "sha1": "60e1c60251f369a5"
+   "bytes": 363734,
+   "sha1": "17424e20f47539c9"
   },
   {
    "file": "shop-fanlife-goods-rough-512.webp",
-   "bytes": 109032,
-   "sha1": "61779b78f13a455f"
+   "bytes": 118856,
+   "sha1": "8b54adbc889aaadb"
   }
  ]
 }

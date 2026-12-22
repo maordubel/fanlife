@@ -4,7 +4,7 @@
    "name": "shop-mid-phone",
    "query": "club=hapoel-tel-aviv&city=1&clock=16:30&quality=lite",
    "screen": 3,
-   "js": "(() => { const p = H.level.hood.shops.fanlife, s = p.spots.find(q => q.use === 'price'); return {x: s.x, z: s.z, heading: Math.PI} })()",
+   "js": "(() => { const p = H.level.hood.shops.fanlife, w = p.clerk.work; return {x: w.x, z: w.z - p.dir * 1.2, heading: Math.PI} })()",
    "wait": 9000,
    "ui": false
   },
@@ -14,7 +14,7 @@
    "w": 1366,
    "h": 768,
    "screen": 1,
-   "js": "(() => { const p = H.level.hood.shops.fanlife, s = p.spots.find(q => q.use === 'price'); return {x: s.x, z: s.z, heading: Math.PI} })()",
+   "js": "(() => { const p = H.level.hood.shops.fanlife, w = p.clerk.work; return {x: w.x, z: w.z - p.dir * 1.2, heading: Math.PI} })()",
    "wait": 9000,
    "ui": false
   },
@@ -22,7 +22,7 @@
    "name": "home-living-phone",
    "query": "club=hapoel-tel-aviv&city=1&clock=16:30&quality=lite",
    "screen": 3,
-   "js": "(() => { const p = H.level.hood.home, r = p.rooms.living; return {x: (r.x0 + r.x1) / 2 + 1.6, z: r.z1 - 2.8, heading: Math.PI} })()",
+   "js": "(() => { const p = H.level.hood.home, r = p.rooms.living; return {x: (r.x0 + r.x1) / 2 + 0.9, z: r.z1 - 2.8, heading: Math.PI} })()",
    "wait": 9000,
    "ui": false
   },
@@ -32,7 +32,7 @@
    "w": 1366,
    "h": 768,
    "screen": 1,
-   "js": "(() => { const p = H.level.hood.home, r = p.rooms.living; return {x: (r.x0 + r.x1) / 2 + 1.6, z: r.z1 - 2.8, heading: Math.PI} })()",
+   "js": "(() => { const p = H.level.hood.home, r = p.rooms.living; return {x: (r.x0 + r.x1) / 2 + 0.9, z: r.z1 - 2.8, heading: Math.PI} })()",
    "wait": 9000,
    "ui": false
   },
@@ -40,7 +40,7 @@
    "name": "home-room-phone",
    "query": "club=hapoel-tel-aviv&city=1&clock=16:30&quality=lite",
    "screen": 3,
-   "js": "(() => { const p = H.level.hood.home, r = p.rooms.room; return {x: (r.x0 + r.x1) / 2 + 0.6, z: r.z0 + 0.9, heading: Math.PI} })()",
+   "js": "(() => { const p = H.level.hood.home, r = p.rooms.room; return {x: (r.x0 + r.x1) / 2 + 0.6, z: r.z1 - 1.0, heading: Math.PI} })()",
    "wait": 9000,
    "ui": false
   },

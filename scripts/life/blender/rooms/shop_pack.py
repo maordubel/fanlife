@@ -26,6 +26,8 @@ out.mkdir(parents=True, exist_ok=True)
 GLTFPACK = os.environ.get('GLTFPACK', '/home/user/tools/gltf/node_modules/.bin/gltfpack')
 TAG = sys.argv[2] if len(sys.argv) > 2 else 'shop-fanlife'
 GROUPS = {'shop-fanlife': ('shell', 'fixtures', 'goods'), 'home-flat': ('shell', 'furniture', 'dressing')}[TAG]
+if (SRC / f'{TAG}-floor-light.png').exists():
+    GROUPS = GROUPS + ('floor',)
 MAPS = ('albedo', 'light', 'normal', 'rough')
 meta = json.loads((SRC / f'{TAG}.json').read_text())
 files = []
@@ -33,6 +35,26 @@ files = []
 
 def rec(p):
     files.append({'file': p.name, 'bytes': p.stat().st_size, 'sha1': hashlib.sha1(p.read_bytes()).hexdigest()[:16]})
+
+
+def bleed(im, steps=24):
+    """grow each island's edge pixels outward over the empty atlas (alpha 0, or pure black when there is no alpha)"""
+    import numpy as np
+    a = np.asarray(im.convert('RGBA')).astype(np.float32)
+    rgb, al = a[..., :3], a[..., 3]
+    full = (al > 0) if (al < 255).any() else (rgb.sum(-1) > 3)
+    for _ in range(steps):
+        if full.all():
+            break
+        acc, cnt = np.zeros_like(rgb), np.zeros(full.shape, np.float32)
+        for dy, dx in ((0, 1), (0, -1), (1, 0), (-1, 0), (1, 1), (-1, -1), (1, -1), (-1, 1)):
+            sh = np.roll(np.roll(full, dy, 0), dx, 1)
+            acc += np.roll(np.roll(rgb * full[..., None], dy, 0), dx, 1)
+            cnt += sh
+        grow = (~full) & (cnt > 0)
+        rgb[grow] = acc[grow] / cnt[grow][:, None]
+        full = full | grow
+    return Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8), 'RGB')
 
 
 def yellow(im):
@@ -49,7 +71,8 @@ for lod in (0, 1):
     rec(p)
 for g in GROUPS:
     for m in MAPS:
-        im = Image.open(SRC / f'{TAG}-{g}-{m}.png')
+        src = Image.open(SRC / f'{TAG}-{g}-{m}.png')
+        im = bleed(src)
         im = im.convert('L') if m in ('light', 'rough') else im.convert('RGB')
         if m == 'albedo':
             y = yellow(im)

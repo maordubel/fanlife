@@ -1003,6 +1003,8 @@ if O.get('export'):
             return 'front'  # the fans' blades turn in the game (look/home.ts setMotion), so the bake leaves them out
         if n.startswith('win.view'):
             return 'front'  # the alley plate lights the bake; the game hangs the same plate behind the windows itself
+        if n.startswith('floor.') and n != 'floor.kitchen':
+            return 'floor'  # the game lays the tiled terrazzo at full sharpness over it and takes only the bake's light
         if n.startswith(('floor', 'ceiling', 'wall', 'skirt', 'win.', 'frame.', 'door.')):
             return 'shell'
         if n.startswith(('curtain', 'poster', 'pic.', 'pennant', 'cassette', 'scarf', 'sofa.throw', 'table.cloth', 'k.cloth', 'bed.cover',
@@ -1028,7 +1030,7 @@ if O.get('export'):
             gone += len(dead)
         bm.free()
     print('CULLED', gone, 'shell faces', flush=True)
-    shop_export.run(O, [], tag='home-flat', grouping=grouping, target={'shell': (14000, 7000), 'furniture': (90000, 38000), 'dressing': (30000, 14000)})
+    shop_export.run(O, [], tag='home-flat', grouping=grouping, target={'shell': (14000, 7000), 'floor': (400, 400), 'furniture': (90000, 38000), 'dressing': (30000, 14000)})
     raise SystemExit(0)
 bpy.ops.render.render(write_still=True)
 print('SHOT', S.render.filepath, len(bpy.data.objects), 'objects')

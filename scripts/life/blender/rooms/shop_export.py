@@ -142,6 +142,26 @@ def bake(ob, kind, px, samples, path):
     ob.data.uv_layers.active = ob.data.uv_layers['bake']
     select_only(ob)
     s.render.bake.margin = 8
+    # a metal or a glass bakes BLACK in Cycles' diffuse passes (colour x (1 - metallic) x (1 - transmission)): the TV, the
+    # lamps, the chair legs and the piping drew black in the game (frames run 51080113938). The game draws the bake unlit,
+    # so for the colour and light passes every surface is a matte one of its own colour; the material is restored after.
+    held = []
+    if kind in ('albedo', 'light'):
+        for m in ob.data.materials:
+            if m is None or not m.use_nodes:
+                continue
+            for nd in m.node_tree.nodes:
+                if nd.type != 'BSDF_PRINCIPLED':
+                    continue
+                for key in ('Metallic', 'Transmission Weight', 'Transmission'):
+                    i = nd.inputs.get(key)
+                    if i is None:
+                        continue
+                    lk = [l for l in m.node_tree.links if l.to_socket == i]
+                    held.append((m.node_tree, i, i.default_value, [(l.from_socket, i) for l in lk]))
+                    for l in lk:
+                        m.node_tree.links.remove(l)
+                    i.default_value = 0.0
     if kind == 'albedo':
         bpy.ops.object.bake(type='DIFFUSE', pass_filter={'COLOR'}, margin=8, use_clear=True)
     elif kind == 'light':
@@ -166,6 +186,10 @@ def bake(ob, kind, px, samples, path):
     img.filepath_raw = path
     img.file_format = 'PNG'
     img.save()
+    for nt, i, v, lk in held:
+        i.default_value = v
+        for fs, ts in lk:
+            nt.links.new(fs, ts)
     for nt, n, u in made:
         nt.nodes.remove(n)
         nt.nodes.remove(u)

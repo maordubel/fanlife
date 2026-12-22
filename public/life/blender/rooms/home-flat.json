@@ -29,23 +29,23 @@
   },
   {
    "file": "home-flat-shell-albedo-1024.webp",
-   "bytes": 99672,
-   "sha1": "20b4b9c767928836"
+   "bytes": 135004,
+   "sha1": "df0fab12e4a32467"
   },
   {
    "file": "home-flat-shell-albedo-512.webp",
-   "bytes": 38248,
-   "sha1": "5bb7693b2d82d6cd"
+   "bytes": 47090,
+   "sha1": "fc974f4b79ec5896"
   },
   {
    "file": "home-flat-shell-light-1024.webp",
-   "bytes": 117328,
-   "sha1": "49905be3a60c70f9"
+   "bytes": 111772,
+   "sha1": "2039a0be0861740a"
   },
   {
    "file": "home-flat-shell-light-512.webp",
-   "bytes": 33162,
-   "sha1": "bcc2d0096b241e0c"
+   "bytes": 31232,
+   "sha1": "49bffdc7e216dc1e"
   },
   {
    "file": "home-flat-shell-normal-1024.webp",
@@ -59,33 +59,33 @@
   },
   {
    "file": "home-flat-shell-rough-1024.webp",
-   "bytes": 41952,
-   "sha1": "257fd96a28147545"
+   "bytes": 72316,
+   "sha1": "1bcde949cf76e6dd"
   },
   {
    "file": "home-flat-shell-rough-512.webp",
-   "bytes": 24478,
-   "sha1": "ef5b9b29764567f4"
+   "bytes": 32226,
+   "sha1": "ed8e9fb2dbc59982"
   },
   {
    "file": "home-flat-furniture-albedo-1024.webp",
-   "bytes": 124008,
-   "sha1": "6e5a4a4b4d01a5c7"
+   "bytes": 164050,
+   "sha1": "43cb5cc6a49ed89f"
   },
   {
    "file": "home-flat-furniture-albedo-512.webp",
-   "bytes": 48646,
-   "sha1": "56e3f7870dc861c2"
+   "bytes": 64030,
+   "sha1": "020c3b3044da790d"
   },
   {
    "file": "home-flat-furniture-light-1024.webp",
-   "bytes": 106086,
-   "sha1": "1d1b70246f483d42"
+   "bytes": 102062,
+   "sha1": "9a3e7fa535faa558"
   },
   {
    "file": "home-flat-furniture-light-512.webp",
-   "bytes": 39696,
-   "sha1": "af6b225b2f91618d"
+   "bytes": 38156,
+   "sha1": "1fd8ba8b5b6677e1"
   },
   {
    "file": "home-flat-furniture-normal-1024.webp",
@@ -99,33 +99,33 @@
   },
   {
    "file": "home-flat-furniture-rough-1024.webp",
-   "bytes": 119940,
-   "sha1": "c282819f5fd869ff"
+   "bytes": 163888,
+   "sha1": "bf16ba38c2b816e4"
   },
   {
    "file": "home-flat-furniture-rough-512.webp",
-   "bytes": 47270,
-   "sha1": "cc61c40730953717"
+   "bytes": 63556,
+   "sha1": "6ea0ae039a31e115"
   },
   {
    "file": "home-flat-dressing-albedo-1024.webp",
-   "bytes": 96984,
-   "sha1": "79fc4ddbb2b24e5a"
+   "bytes": 123630,
+   "sha1": "249349912d2cb2a5"
   },
   {
    "file": "home-flat-dressing-albedo-512.webp",
-   "bytes": 39220,
-   "sha1": "ba6906a5a90b6899"
+   "bytes": 47872,
+   "sha1": "ebe3b2f370794d0d"
   },
   {
    "file": "home-flat-dressing-light-1024.webp",
-   "bytes": 123184,
-   "sha1": "3deebb5c622f9ef3"
+   "bytes": 121572,
+   "sha1": "87ff0ed2e8b98126"
   },
   {
    "file": "home-flat-dressing-light-512.webp",
-   "bytes": 33492,
-   "sha1": "4eb015498957d1af"
+   "bytes": 33124,
+   "sha1": "8b9c70fdabd8f0fc"
   },
   {
    "file": "home-flat-dressing-normal-1024.webp",
@@ -139,13 +139,13 @@
   },
   {
    "file": "home-flat-dressing-rough-1024.webp",
-   "bytes": 44602,
-   "sha1": "0e872bbcce5d2dde"
+   "bytes": 49638,
+   "sha1": "7a77544c3fb61f75"
   },
   {
    "file": "home-flat-dressing-rough-512.webp",
-   "bytes": 22254,
-   "sha1": "a1705ee12a2a03ab"
+   "bytes": 21268,
+   "sha1": "f75d5e664dafca74"
   }
  ]
 }

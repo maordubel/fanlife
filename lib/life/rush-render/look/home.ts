@@ -49,7 +49,10 @@ export function dressHome(c: HomeCtx): {lights: THREE.PointLight[]; /** the scar
   /* the real furniture (CC0, `props.ts`): what a piece of drawn furniture is made of is everything put since its mark;
      the piece takes its place when it arrives and the drawn one leaves */
   const mark = () => scene.children.length
-  const swap = (m: number, id: PropId, o: Omit<PropPlace, 'replaces'>) => placeProp(scene, id, {shadow: !c.lite, ...o, replaces: scene.children.slice(m)}, keep)
+  /* where the flat is the baked Blender set (below, `setP`), the set is the furniture: the real props the code would fetch
+     near him (look/props.ts) are not fetched, or they would stand inside the set's own */
+  const setWanted = () => typeof window !== 'undefined' && look.flat.floor !== 'boards' && flatOf(kit.town) === 'flat-il'
+  const swap = (m: number, id: PropId, o: Omit<PropPlace, 'replaces'>) => { if (!setWanted()) placeProp(scene, id, {shadow: !c.lite, ...o, replaces: scene.children.slice(m)}, keep) }
   /** the way a thing against a wall looks: away from the nearest wall of the room it stands in */
   const faceOf = (b: Rect): Face => { const cx = (b.x0 + b.x1) / 2, cz = (b.z0 + b.z1) / 2
     const r = Object.values(R).find(q => cx >= q.x0 && cx <= q.x1 && cz >= q.z0 && cz <= q.z1) ?? R.living
