@@ -6,7 +6,7 @@
  *   2. THE KITCHEN TABLE: at home, three questions (money for a ticket? who comes? how do we get there?); sitting at it
  *      opens three short PREP missions in the street, any order, each a normal side mission linked to the night by its
  *      `template` and `prep`, each ending back at the table. Fast pace (owner, 21.12.2026): ONE of them, the night's
- *      `lead` (what he brings, by default), is the step the night waits for; the other two are errands if there is time,
+ *      `lead` (chosen from the night's own story: money, people or the thing), is the step the night waits for; the other two are errands if there is time,
  *      open until the night is lived and never in its way. Every prep is lived before its night (`director.ts`: a prep
  *      is offered only while its night is the chapter ahead; it closes when the night is lived);
  *   3. THE ROAD: one hitch on the way, always a person at its centre (a talk step before the last one, never a fail);
@@ -37,31 +37,51 @@ export type Heist = {
   hitch: PersonId
   /** who he gave up for the night, waiting on Monday */
   gaveUp: PersonId
-  /** the one prep the night waits for (default `LEAD`); the other two are optional errands */
+  /** the one prep the night waits for, chosen from the night's own story (default `LEAD`); the other two are errands */
   lead?: Need
 }
 
 /** seasons one and two first (1.3 the way in, 1.7 no ticket, 2.3 first away, 2.5 too dear, 2.6 the end), then the rest */
 export const HEISTS: readonly Heist[] = [
-  {night: 'the-way-in', word: 'neighbour', hitch: 'mate', gaveUp: 'mate'},
-  {night: 'no-ticket', word: 'kiosk', hitch: 'neighbour', gaveUp: 'neighbour'},
-  {night: 'first-away', word: 'kiosk', hitch: 'dad', gaveUp: 'neighbour'},
-  {night: 'too-dear', word: 'neighbour', hitch: 'mate', gaveUp: 'dad'},
-  {night: 'the-end', word: 'kiosk', hitch: 'neighbour', gaveUp: 'dad'},
-  {night: 'away-abroad', word: 'kiosk', hitch: 'neighbour', gaveUp: 'dad'},
-  {night: 'the-promise', word: 'mate', hitch: 'neighbour', gaveUp: 'mate'},
-  {night: 'the-new-gate', word: 'kiosk', hitch: 'mate', gaveUp: 'neighbour'},
-  {night: 'nobody-went-home', word: 'kiosk', hitch: 'mate', gaveUp: 'mate'},
+  // the first time in: the night is who takes you (Dad's face says you're going): who comes
+  {night: 'the-way-in', word: 'neighbour', hitch: 'mate', gaveUp: 'mate', lead: 'people'},
+  // not a ticket left in the street, so no money buys one: the mate who found the gap in the fence
+  {night: 'no-ticket', word: 'kiosk', hitch: 'neighbour', gaveUp: 'neighbour', lead: 'people'},
+  // the away list and the coach: who you travel with
+  {night: 'first-away', word: 'kiosk', hitch: 'dad', gaveUp: 'neighbour', lead: 'people'},
+  // what they want for a ticket: the ticket money
+  {night: 'too-dear', word: 'neighbour', hitch: 'mate', gaveUp: 'dad', lead: 'money'},
+  // the flag comes out of the loft: what you bring
+  {night: 'the-end', word: 'kiosk', hitch: 'neighbour', gaveUp: 'dad', lead: 'thing'},
+  // abroad: "I've got your ticket, you've got mine" (the offer): who you go with
+  {night: 'away-abroad', word: 'kiosk', hitch: 'neighbour', gaveUp: 'dad', lead: 'people'},
+  // the next one, we go together: who comes
+  {night: 'the-promise', word: 'mate', hitch: 'neighbour', gaveUp: 'mate', lead: 'people'},
+  // the new ground, nobody knows the way in: what you carry over from the old one
+  {night: 'the-new-gate', word: 'kiosk', hitch: 'mate', gaveUp: 'neighbour', lead: 'thing'},
+  // nobody in the street sleeps: what goes up when it happens
+  {night: 'nobody-went-home', word: 'kiosk', hitch: 'mate', gaveUp: 'mate', lead: 'thing'},
 ]
 const BY_NIGHT = new Map(HEISTS.map(h => [h.night, h]))
 export const heistOf = (night: string): Heist | null => BY_NIGHT.get(night) ?? null
 
 export const prepId = (night: string, need: Need) => `${night}-${need}`
-/** the one thing at the table the night waits for, by default: what he brings to hold up (the flag, the confetti, the
- *  radio: the fandom the night pays off). It is the one prep that does not decide which night he gets, so asking for it
- *  takes no version away: money and who comes stay his choice, and all four nights (`versionOf`) can still be lived. */
+/** the one thing at the table the night waits for when a night names none: what he brings to hold up. Every big night
+ *  names its own (owner decision, 21.12.2026, rule life-matchday-day B): the money where its story is getting a ticket,
+ *  who comes where it is who you go with, the thing where it is what you bring. Asking for the money takes the gate away
+ *  that night (he has the ticket), asking for who comes takes the radio away (he has company); each version is still
+ *  lived on some night of every life (`VERSION_NIGHTS`). The table says why this one comes first (`story.heist.<night>.first`). */
 export const LEAD: Need = 'thing'
 export const leadOf = (night: string): Need => heistOf(night)?.lead ?? LEAD
+/** the versions a night can still be lived in, given its lead: money required means no gate, who comes required means no radio */
+export const versionsFor = (night: string): HeistVersion[] => {
+  const lead = leadOf(night)
+  return VERSIONS.filter(v => !(lead === 'money' && v === 'gate') && !(lead === 'people' && v === 'radio'))
+}
+/** the nights each version can be lived on */
+export const VERSION_NIGHTS: Readonly<Record<HeistVersion, readonly string[]>> = Object.fromEntries(VERSIONS.map(v => [v, HEISTS.filter(h => versionsFor(h.night).includes(v)).map(h => h.night)])) as unknown as Record<HeistVersion, readonly string[]>
+/** the table's line for why the lead comes first on this night */
+export const leadWhy = (night: string): string => `story.heist.${night}.first`
 /** the night's required prep (not an errand, not Monday) */
 export const isLead = (m: Pick<Mission, 'id' | 'prep'>): boolean => !!m.prep && m.id === prepId(m.prep, leadOf(m.prep))
 /** a big night's prep (any of the three, not its Monday) */
@@ -147,7 +167,7 @@ export function withRoad(m: Mission): Mission {
   if (!h || m.kind !== 'main' || !m.template) return m
   const hitch = talk(h.hitch, `story.s.heist.${m.id}.road`)
   const lead = `story:done:${prepId(m.id, leadOf(m.id))}`
-  return {...m, needs: {...m.needs, has: [...(m.needs?.has ?? []), lead]}, approaches: m.approaches.map(x => ({...x, steps: [...x.steps, hitch]}))}
+  return {...m, needs: {...m.needs, has: [...(m.needs?.has ?? []), lead]}, approaches: m.approaches.map(x => ({...x, steps: x.stays ? [hitch, ...x.steps] : [...x.steps, hitch]}))}
 }
 
 type S = Pick<StoryState, 'flags'>
@@ -205,7 +225,7 @@ export function heistBeat(s: Pick<StoryState, 'flags' | 'done' | 'age'>, ahead: 
 /** THE KITCHEN TABLE as it stands this week: each of the three things open (with the ways open to him now), being
  * done, or done (and how); and the night it adds up to so far. Null when no big night is ahead or the table is not sat at. */
 export type TableItem = {need: Need; mission: string; state: 'open' | 'doing' | 'done'; way: string | null; ways: {id: string; effect: `story:accept:${string}`}[]; lead: boolean}
-export type TableView = {night: string; items: TableItem[]; version: HeistVersion}
+export type TableView = {night: string; items: TableItem[]; version: HeistVersion; /** why the lead comes first tonight (a words key) */ why: string}
 export function tableView(s: Pick<StoryState, 'flags' | 'done' | 'open'>, ahead: readonly Mission[], offers: readonly Offer[]): TableView | null {
   const h = heistAhead(s, ahead)
   if (!h || !s.flags[tableFlag(h.night)]) return null
@@ -218,7 +238,7 @@ export function tableView(s: Pick<StoryState, 'flags' | 'done' | 'open'>, ahead:
     const o = offers.find(x => x.mission.id === id)
     return {need, mission: id, state: 'open', way: null, ways: (o?.approaches ?? []).map(a => ({id: a.id, effect: `story:accept:${id}:${a.id}` as const})), lead: req}
   })
-  return {night: h.night, items, version: versionOf(s, h.night) ?? 'gate'}
+  return {night: h.night, items, version: versionOf(s, h.night) ?? 'gate', why: leadWhy(h.night)}
 }
 /** the table is sat at and its night is ahead: the HUD keeps a way back to it */
 export const tableOpenFor = (s: Pick<StoryState, 'flags' | 'done'>, ahead: readonly Mission[]): string | null => { const h = heistAhead(s, ahead); return h && s.flags[tableFlag(h.night)] ? h.night : null }

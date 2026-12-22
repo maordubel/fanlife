@@ -135,6 +135,8 @@ export function chapterEnd(o: {sec: number; seconds: number; sent: number; total
  * or a groan, never a name, a minute or a tally); half-time and the whistle he did not live are not said at all.
  */
 export const afterLeaving = (tl: Timeline, sent: number): LiveEv[] => tl.events.slice(sent).filter(e => e.kind === 'goal' || e.kind === 'against')
+/** on the radio (a way that stays away from the ground: no-ticket's kiosk crate) every event is heard, to the whistle */
+export const onTheRadio = (tl: Timeline, sent: number): LiveEv[] => tl.events.slice(sent)
 
 /**
  * What a reload must not lose of tonight's match (audit 14.12, P0): how many events he has already lived, when he

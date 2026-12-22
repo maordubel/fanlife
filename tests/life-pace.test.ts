@@ -77,7 +77,8 @@ describe('the paced life', () => {
       for (const a of m.approaches) { const aw = as.approaches.find(x => x.id === a.id)!
         expect(pacedSteps(aw.steps, end, paceKeep(as, aw), deepCut(m), paceHold(as, aw)), `${m.id}/${a.id}`).toEqual(a.steps)
         expect(a.steps.length, `${m.id}/${a.id}`).toBeGreaterThan(0)
-        expect(stepsOf(m, a.id).at(-1)).toEqual(m.converge)
+        // (a way that stays where it is ends on its own last step: no-ticket's radio, on the kiosk's crate)
+        expect(stepsOf(m, a.id).at(-1)).toEqual(a.stays ? a.steps.at(-1) : m.converge)
       } }
   })
   it('the whole life, measured: walks 1200 → 1181 (20.12) → 1020 (the deep cut, −14%: every game’s place, hall and spoken-of walk kept), lines 850 → 683, on 1111 ways', () => {

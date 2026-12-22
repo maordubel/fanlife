@@ -8,6 +8,7 @@
  * no trees where green is the rival's, a police light that is never the banned family, kit and
  * pennants from the club's own skin. The skin is the same object the voxel town is painted from.
  */
+import {crowdUp, heldShown, holdPose, showHeld, standSeen, surgeTick, SURGE0, type Held} from './held'
 import * as THREE from 'three'
 import {STAND_CAMERA} from '@/lib/life/hood/standRoute'
 import {attention} from '../hood/district/direction'
@@ -26,7 +27,7 @@ import type {MissionSpec} from '@/lib/life/rush/spec'
 import {bannedColour} from './colour'
 import {dressCity} from './city'
 import {mountGate} from './look/gateExterior'
-import {dressStand} from './look/stand'
+import {dressStand, STAND_SEEN} from './look/stand'
 import {dressHome} from './look/home'
 import {dressRoom} from './look/room'
 import {dressSchool, type SchoolCut} from './look/school'
@@ -106,6 +107,9 @@ export type View = {hall?: import('../hood/places/hallStory').HallFrame; cam: 'c
   /** where to walk now to get to what he is after (`steer.ts → wayTo`): the marks on the ground at his feet point there */ way?: {x: number; z: number} | null; /** the person who has the next thing for him, when nothing is open (guide.ts): a softer light over them */ giver?: {x: number; z: number} | null
   /** he has the club's shirt (false: he is a boy in a plain top; the shirt going on is a moment, `film.ts → first-shirt`) and the season's real shirt as a picture, for the film's prop */ shirt?: boolean; kit?: string | null; /** the season he wears (lib/life/hood/kitWear.ts): his body shows its colours and pattern */ wear?: import('../hood/kitWear').KitWear | null
   /** the scarf is round his neck (the job is done and he wears it) */ scarf?: boolean
+  /** he holds his thing up now, on a match scene (story/matchday-scenes.ts → raiseNow): the card, the song, full time, the arrival */ raise?: boolean
+    /** the thing a match scene has him hold up (the scarf, a flag, the card), raised now or at our goal (rush-render/held.ts) */ hold?: Held | null
+    /** the end goes up in song with him as he holds his thing up (story/matchday-scenes.ts → surgeNow) */ surge?: boolean
   /** the scarf's end is still caught in the door of his room (tune.ts → doorScarfThere) */ doorScarf?: boolean
   /** the ball of a game on the court (courtGame.ts → gameBall) */ courtBall?: {x: number; y: number; z: number} | null
   /** how together the end is singing with him (terrace.ts → unity, 0..1): the crowd in the picture moves with it */ chant?: number
@@ -465,7 +469,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   const towers: THREE.Sprite[] = []
   let gateLight: THREE.PointLight | null = null
   let bowl: THREE.Object3D | null = null
-  let standDress: {dispose?: () => void; update(t: number, roar?: number, eyeZ?: number, hero?: {x: number; y: number; z: number}, ball?: {x: number; z: number} | null): void} | null = null, roarK = 0
+  let standDress: {dispose?: () => void; update(t: number, roar?: number, eyeZ?: number, hero?: {x: number; y: number; z: number}, ball?: {x: number; z: number} | null): void} | null = null, roarK = 0, surge = SURGE0
   let pitchMen: ((m: {tl: import('../hood/liveMatch').Timeline; sec: number} | null | undefined, t: number) => import('../hood/pitchPlay').PitchFrame | null) | null = null
   const addGround = (z: number, wallZ: number) => {
     // the inside of the ground is real beyond the gate (look/stand.ts): the bowl stands round it, a little further back
@@ -1462,7 +1466,9 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       crowdNow = pf ? {danger: pf.danger, since: pf.since, phase: pf.phase} : null
       const ourGoal = !!pf && pf.since !== null && pf.since < 4 && pf.phase === 'celebrate' && (view.hood?.match?.tl.events.filter(e => e.kind === 'goal' || e.kind === 'against').reverse().find(e => e.t <= (view.hood!.match!.sec))?.kind === 'goal')
       // (and the end bounces with the song he leads: the more together it is, the more of it is up on the beat)
-      const up = (view.film?.id === 'the-goal' && view.film.shot >= 1) || ourGoal ? 1 : Math.max(pf ? pf.danger * 0.25 : 0, (view.hood?.chant ?? 0) * 0.5)
+      // the end's song as he arrives on a match scene, owed until the lens has the stand in view, then three seconds of it (held.ts)
+      surge = surgeTick(surge, {want: !!view.hood?.surge, seen: standSeen(cam.position.z, level.hood?.stand?.wallZ, STAND_SEEN), dt})
+      const up = crowdUp({goal: (view.film?.id === 'the-goal' && view.film.shot >= 1) || ourGoal, danger: pf ? pf.danger : 0, chant: view.hood?.chant ?? 0, surge: surge.on})
       roarK += (up - roarK) * Math.min(1, dt * (up > 0.5 ? 9 : 1.2)); standDress?.update(t, roarK, cam.position.z, {x: sim.x, y: hero.position.y, z: sim.z}, pf?.ball ?? null) }
     duskDress?.matchday?.(!!view.hood?.matchday)
     districtDress?.matchday?.(!!view.hood?.matchday)
@@ -1853,7 +1859,12 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
           if (gd < 99) { const r0 = Math.atan2(gx - sim.x, gz - sim.z) - hero.rotation.y, r1 = Math.atan2(Math.sin(r0), Math.cos(r0)); if (Math.abs(r1) < 2) gy = Math.max(-1, Math.min(1, r1)) }
           const kicked = !!ambNow && ambNow.t - ambNow.kickAt < 0.5; if (kicked && ambNow!.t - ambNow!.kickAt < 0.05) hero.userData.kickShake = 1
           // our goal at the ground: the whole end goes up and he goes up with it, the scarf over his head (matchday audit 18.12.2026)
-          if (roarK > 0.75 && sp < 0.6 && standDress && !sim.ride) pose(hero, {speed: 0, celebrate: true, scarfUp: scarfOn, joy: 1}, t, dt)
+          // a match scene's thing held up (rule life-matchday-day A): the card down the row, the song he leads, the whistle, the arrival;
+          // the flag and the card are drawn in his hand (held.ts), the scarf is his own
+          const hp = holdPose({roarK, raise: !!view.hood?.raise || surge.on, slow: sp < 0.6, stand: !!standDress, ride: !!sim.ride})
+          showHeld(hero, (hero.userData as FigureData).J?.wristR, heldShown(view.hood?.hold, hp))
+          if (hp === 'celebrate') pose(hero, {speed: 0, celebrate: true, scarfUp: scarfOn || !!heldShown(view.hood?.hold, hp), joy: 1}, t, dt)
+          else if (hp === 'raise') pose(hero, {speed: 0, scarfUp: true, joy: 1}, t, dt)
           else pose(hero, {cycle: sim.ride === 'bike' ? bikeSeat() : null, speed: sim.ride ? 0 : sim.stagger > 0 ? 1 : sp, effort: sim.sprinting ? 0.7 : tired ? 0.7 : 0, panting: tired, stumble: sim.stagger > 0.5, lean: sim.ride === 'bike' ? 0.19 : sim.sprinting ? 0.1 : 0, lookY: gy, gaze: gy !== 0, lookDown: gy !== 0 && child && gd < 7 ? -0.18 : 0, mood: gy !== 0 ? 'smile' : 'warm', gesture: kicked ? 'kick' : null}, t, dt)
         }
       }

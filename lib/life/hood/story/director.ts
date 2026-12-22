@@ -213,5 +213,5 @@ export function resolve(state: StoryState, choice?: string): {state: StoryState;
 export function stepsOf(m: Mission, approachId: string) {
   const how = m.approaches.find(a => a.id === approachId)
   if (!how) throw new Error(`STORY_APPROACH: ${m.id}.${approachId}`)
-  return [...how.steps, m.converge]
+  return how.stays ? [...how.steps] : [...how.steps, m.converge]
 }

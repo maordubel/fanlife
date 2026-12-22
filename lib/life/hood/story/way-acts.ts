@@ -16,6 +16,7 @@ import {CHALLENGES} from './challenge/table'
 import {actAfterSay} from './script'
 import {byOf, giverById} from './givers'
 import {actFits, actStage, placeOfAct, placeSet, type ActStage, type SetId} from '../acts/stage'
+import {HTA_SCENE_ACTS, MD_SCENE_ACTS} from './matchday-day'
 import {SPREAD} from './way-acts-spread'
 
 export type WayAct = {act: ActId; /** the index in the way's steps after which it opens */ at: number; v?: string}
@@ -56,6 +57,9 @@ export const CHAPTER_ACTS: Readonly<Record<string, ActId | Readonly<Record<strin
   // page and the goals are written as they come over the radio, or the neighbour's circle is copied (`tracks/scenes.ts`)
   'pao-circle': {'start-again': 'radio-dial', copy: 'chalk-goal'},
   'move-out': 'pocket-check', 'move-up-square': 'drawer-pull', 'move-up-across': 'drawer-pull', 'move-down': 'coin-count',
+  // every match scene plays a game of the match itself (owner decision 21.12.2026, rule life-matchday-day A): the matchday
+  // chain's own activity where HAND_ACTS below chose none for a way (a fallback), the two Hapoel stations' moments
+  ...MD_SCENE_ACTS, ...HTA_SCENE_ACTS,
 }
 /* what a moment on the terrace is, for the hand lists below: watching it, answering it, moving through it, finding someone */
 const WATCH: readonly ActId[] = ['four-sightlines', 'spot-the-shirt', 'touchline-mic', 'find-my-people', 'programme-hunt']

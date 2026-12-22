@@ -29,6 +29,8 @@ const mod = (m: M): Chapter => ({
   close: m.close ?? null, converge: m.converge ?? go(m.place), aftermath: m.aftermath, fail: m.fail, mood: m.mood ?? 'fast', verbs: m.verbs,
   ...(m.acts ? {acts: m.acts} : {}),
 })
+// (a way at the ground has its word first and the ground after: the last step is the ground already, so a way that reached it
+// first walked out to the person and back again; rule life-matchday-day, tests/life-matchday-day.test.ts)
 const w = (id: string, steps: ScriptWay['steps'], fx: ScriptWay['fx'], more?: {needs?: Cond; challenge?: ScriptWay['challenge']}): ScriptWay => ({id, steps, fx, ...more})
 const c = (id: string, ...fx: NonNullable<ScriptChoice['fx']>): ScriptChoice => ({id, fx})
 
@@ -37,7 +39,7 @@ const CHILD: Chapter[] = [
   mod({id: 'md01-turnstile', scene: 'MD01', age: 8, giver: ['dad', 'dad'], place: 'ground', day: 'matchday', after: 'the-way-in', verbs: ['find-my-people'], fail: 'none',
     ways: [
       w('tuck', [talk('dad', s('md01-turnstile', 'tuck'))], [sf('MD01', 'in', 'own-ticket'), sf('MD01', 'scarf', 'tucked')], {challenge: {kind: 'play', skill: 'hold', at: 'ground'}}),
-      w('wait', [go('ground'), talk('dad', s('md01-turnstile', 'wait'))], [sf('MD01', 'in', 'with-dad'), {bond: 'dad', n: 1}]),
+      w('wait', [talk('dad', s('md01-turnstile', 'wait')), go('ground')], [sf('MD01', 'in', 'with-dad'), {bond: 'dad', n: 1}]),
       w('help', [talk('mate', s('md01-turnstile', 'help')), go('ground')], [sf('MD01', 'in', 'helped'), {bond: 'mate', n: 2}]),
     ],
     turn: [c('hold-gate', sf('MD01', 'gate', 'held'), {bond: 'neighbour', n: 1}), c('go-through', sf('MD01', 'gate', 'through'))],
@@ -45,7 +47,7 @@ const CHILD: Chapter[] = [
     aftermath: [sf('MD01', 'entered')]}),
   mod({id: 'md02-green', scene: 'MD02', age: 8, giver: ['dad', 'dad'], place: 'ground', day: 'matchday', after: 'md01-turnstile', mood: 'slow', verbs: ['four-sightlines'], fail: 'none',
     ways: [
-      w('follow', [go('ground'), talk('dad', s('md02-green', 'follow'))], [sf('MD02', 'spot', 'with-dad')], {challenge: {kind: 'play', skill: 'pace', at: 'ground', who: 'dad'}}),
+      w('follow', [talk('dad', s('md02-green', 'follow')), go('ground')], [sf('MD02', 'spot', 'with-dad')], {challenge: {kind: 'play', skill: 'pace', at: 'ground', who: 'dad'}}),
       w('stop', [go('ground')], [sf('MD02', 'spot', 'top-step'), sf('MD02', 'saw-pitch')]),
       w('friend', [talk('mate', s('md02-green', 'friend'))], [sf('MD02', 'spot', 'with-friend'), {bond: 'mate', n: 1}]),
     ],
@@ -62,7 +64,7 @@ const CHILD: Chapter[] = [
     close: null, aftermath: [sf('MD05', 'clock-started')]}),
   mod({id: 'md08-goal', scene: 'MD08', age: 8, giver: ['dad', 'dad'], place: 'ground', day: 'matchday', after: 'md05-kickoff', verbs: ['terrace-echo'], fail: 'none',
     ways: [
-      w('arms', [go('ground'), talk('dad', s('md08-goal', 'arms'))], [sf('MD08', 'saw', 'arms-up'), {bond: 'dad', n: 2}]),
+      w('arms', [talk('dad', s('md08-goal', 'arms')), go('ground')], [sf('MD08', 'saw', 'arms-up'), {bond: 'dad', n: 2}]),
       w('steady', [go('ground')], [sf('MD08', 'saw', 'steady')]),
       w('crowd', [talk('neighbour', s('md08-goal', 'crowd'))], [sf('MD08', 'saw', 'crowd')]),
     ],
@@ -97,7 +99,7 @@ const CHILD: Chapter[] = [
     ways: [
       w('runner', [talk('mate', s('md03-warmup', 'runner'))], [sf('MD03', 'watched', 'runner'), lean('yard')]),
       w('pattern', [go('ground')], [sf('MD03', 'watched', 'passing')]),
-      w('keeper', [go('ground'), talk('mate', s('md03-warmup', 'keeper'))], [sf('MD03', 'watched', 'keeper')]),
+      w('keeper', [talk('mate', s('md03-warmup', 'keeper')), go('ground')], [sf('MD03', 'watched', 'keeper')]),
     ],
     turn: [c('note', sf('MD03', 'noted'), {keep: 'warmup-note'}), c('let-go', sf('MD03', 'kickoff-took-it'))],
     close: null, aftermath: [sf('MD03', 'read')]}),
@@ -112,14 +114,14 @@ const CHILD: Chapter[] = [
   mod({id: 'md11-halftime', scene: 'MD11', age: 9, giver: ['kiosk', 'kiosk'], place: 'ground', day: 'matchday', after: 'md04-response', verbs: ['late-shift'], fail: 'none',
     ways: [
       w('stay', [talk('dad', s('md11-halftime', 'stay'))], [sf('MD11', 'half', 'stayed'), {bond: 'dad', n: 1}]),
-      w('buy', [go('ground'), talk('kiosk', s('md11-halftime', 'buy'))], [sf('MD11', 'half', 'bought')], {challenge: {kind: 'spend', at: 'ground', offers: [{id: 'one', units: 1, effects: [{keep: 'halftime-cup'}]}, {id: 'none', units: 0, effects: [{flag: 'feel:kept-a-coin'}]}]}}),
+      w('buy', [talk('kiosk', s('md11-halftime', 'buy')), go('ground')], [sf('MD11', 'half', 'bought')], {challenge: {kind: 'spend', at: 'ground', offers: [{id: 'one', units: 1, effects: [{keep: 'halftime-cup'}]}, {id: 'none', units: 0, effects: [{flag: 'feel:kept-a-coin'}]}]}}),
       w('concourse', [go('ground'), go('ground')], [sf('MD11', 'half', 'concourse'), promise('back-by-whistle', 'made')]),
     ],
     turn: [c('first-half', sf('MD11', 'talked', 'first-half')), c('the-queue', sf('MD11', 'talked', 'queue'))],
     close: null, aftermath: [sf('MD11', 'half-lived')]}),
   mod({id: 'md12-back', scene: 'MD12', age: 9, giver: ['mate', 'mate'], place: 'ground', day: 'matchday', after: 'md11-halftime', verbs: ['find-my-people'], fail: 'none',
     ways: [
-      w('seat', [go('ground'), talk('mate', s('md12-back', 'seat'))], [sf('MD12', 'back', 'seat'), sf('MD12', 'saw'), promise('back-by-whistle', 'kept', ['promise:back-by-whistle', 'made'])], {challenge: {kind: 'play', skill: 'pace', at: 'ground', who: 'dad'}}),
+      w('seat', [talk('mate', s('md12-back', 'seat')), go('ground')], [sf('MD12', 'back', 'seat'), sf('MD12', 'saw'), promise('back-by-whistle', 'kept', ['promise:back-by-whistle', 'made'])], {challenge: {kind: 'play', skill: 'pace', at: 'ground', who: 'dad'}}),
       w('gap', [go('ground')], [sf('MD12', 'back', 'concourse-view'), sf('MD12', 'second-hand')]),
       w('wait', [talk('mate', s('md12-back', 'wait'))], [sf('MD12', 'back', 'waited'), sf('MD12', 'second-hand'), {bond: 'mate', n: 2}]),
     ],
@@ -144,7 +146,7 @@ const CHILD: Chapter[] = [
   mod({id: 'md06-run', scene: 'MD06', age: 10, giver: ['amit', 'mate'], place: 'ground', day: 'matchday', after: 'md15-last-stretch', verbs: ['four-sightlines'], fail: 'none',
     ways: [
       w('track', [go('ground')], [sf('MD06', 'eye', 'runner')]),
-      w('zone', [go('ground'), talk('mate', s('md06-run', 'zone'))], [sf('MD06', 'eye', 'space')]),
+      w('zone', [talk('mate', s('md06-run', 'zone')), go('ground')], [sf('MD06', 'eye', 'space')]),
       w('share', [talk('mate', s('md06-run', 'share'))], [sf('MD06', 'eye', 'shared'), {bond: 'mate', n: 2}]),
     ],
     turn: [c('saw-too', {bond: 'mate', n: 1}, sf('MD06', 'agreed')), c('alone', sf('MD06', 'kept'))],
@@ -173,7 +175,7 @@ const TEEN: Chapter[] = [
     ways: [
       w('number', [go('ground')], [sf('MD13', 'read', 'number')]),
       w('sheet', [talk('mate', s('md13-board', 'sheet'))], [sf('MD13', 'read', 'checked')]),
-      w('unknown', [go('ground'), talk('neighbour', s('md13-board', 'unknown'))], [sf('MD13', 'read', 'unknown')]),
+      w('unknown', [talk('neighbour', s('md13-board', 'unknown')), go('ground')], [sf('MD13', 'read', 'unknown')]),
     ],
     turn: [c('sure', sf('MD13', 'name', 'sure')), c('wait', sf('MD13', 'name', 'waited'))],
     close: null, aftermath: [sf('MD13', 'number-first')]}),
@@ -241,7 +243,7 @@ const ULTRAS: Chapter[] = [
     ways: [
       w('club-song', [talk('mate', s('ul01-wrong-song', 'club-song'))], [sf('UL01', 'chant', 'club'), {bond: 'mate', n: 1}, lean('crew')]),
       w('quiet', [go('ground')], [sf('UL01', 'chant', 'silent')]),
-      w('move', [go('ground'), talk('neighbour', s('ul01-wrong-song', 'move'))], [sf('UL01', 'chant', 'moved'), {bond: 'neighbour', n: 1}]),
+      w('move', [talk('neighbour', s('ul01-wrong-song', 'move')), go('ground')], [sf('UL01', 'chant', 'moved'), {bond: 'neighbour', n: 1}]),
     ],
     turn: [c('crew', sf('UL01', 'crew', 'noticed')), c('others', sf('UL01', 'others', 'noticed'), {bond: 'neighbour', n: 1})],
     close: null, aftermath: [sf('UL01', 'met-the-crew')]}),
