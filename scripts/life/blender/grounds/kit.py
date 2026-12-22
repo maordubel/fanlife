@@ -336,7 +336,7 @@ def house(A, x0, x1, z0, z1, y0, floors, col, faces=('z-',), fh=3.0, roofstuff=T
     """a plain walk-up of the quarter: render, windows, balconies, a flat roof with its tanks and aerials"""
     R = A.rnd; h = floors * fh + .3; y1 = y0 + h; p = .22
     A.box(x0, x1, y0, y1, z0, z1, mat, col, skip=skip, dens=dens)
-    for a in ((x0, x1, z0, z0 + p), (x0, x1, z1 - p, z1), (x0, x0 + p, z0, z1), (x1 - p, x1, z0, z1)): A.box(a[0], a[1], y1, y1 + .75, a[2], a[3], mat, tuple(c * .95 for c in col), skip='y-', dens=dens * .7)
+    for a in ((x0, x1, z0, z0 + p), (x0, x1, z1 - p, z1), (x0, x0 + p, z0 + p, z1 - p), (x1 - p, x1, z0 + p, z1 - p)): A.box(a[0], a[1], y1, y1 + .75, a[2], a[3], mat, tuple(c * .95 for c in col), skip='y-', dens=dens * .7)
     A.box(x0 - .03, x1 + .03, y0, y0 + .7, z0 - .03, z1 + .03, mat, tuple(c * .72 for c in col), skip='y-y+', dens=dens)
     for f in faces:
         s = 1 if f[1] == '+' else -1

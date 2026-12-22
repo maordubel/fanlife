@@ -19,6 +19,10 @@ on:
       - 'lib/life/rush-render/human/**'
       - 'lib/life/rush-render/stage.ts'
       - 'public/life/city/**'
+      - 'lib/life/hood/away/**'
+      - 'lib/life/rush-render/look/awayGround.ts'
+      - 'lib/life/rush-render/look/standCrowd.ts'
+      - 'public/life/grounds/**'
       - 'scripts/life/city/**'
 permissions:
   contents: write
@@ -60,6 +64,20 @@ jobs:
           BENCH_FRAME: '1'
           BENCH_SIZE: 390x844
           BENCH_VIEWS: route,gate
+          BENCH_BUDGET: '1'
+      # the three away grounds (rule life-three-away-grounds): the road, the gate and the visitors' end with its people, on a phone
+      - name: Phone budget, away grounds
+        if: always()
+        run: npm run life:city-bench
+        env:
+          BENCH_OUT: /tmp/life-city-bench/away
+          BENCH_AWAY: only
+          BENCH_CLUBS: celtic
+          BENCH_LITE: '1'
+          BENCH_FRAME: '1'
+          BENCH_NIGHT: '1'
+          BENCH_SIZE: 390x844
+          BENCH_VIEWS: away-
           BENCH_BUDGET: '1'
       - uses: actions/upload-artifact@v4
         if: always()

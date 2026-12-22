@@ -93,7 +93,7 @@ function awayViews(which: string[]): View[] {
 async function awayShow(v: View) {
   if (!away) return
   const n = v.away ? {...v.away, rival: {p: '#1d4f9e', s: '#f4f4f0'}} : null
-  for (let i = 0; i < 400; i++) { away.update(n, 12.4, v.name.endsWith('end') ? 0.55 : 0.1, {x: v.x + 40, z: v.z}); if (!n || away.on()) break; await new Promise(r => setTimeout(r, 50)) }
+  for (let i = 0; i < 400; i++) { away.update(n, 12.4, v.name.endsWith('end') ? 0.55 : 0.1, v.name.endsWith('row') || v.name.endsWith('pitch') ? {x: v.x + (v.name.endsWith('row') ? 0.7 : -0.6), z: v.z - 2.2} : {x: v.x, z: APLAN.terrace.z0 - 8}); if (!n || away.on() && (n.phase === 'road' || scene.getObjectByName('away-near')?.children.length)) break; await new Promise(r => setTimeout(r, 50)) }
   if (n && !away.on()) throw new Error('away ground did not arrive: ' + v.name)
 }
 let cull: ((eye: {x: number; z: number}) => void) | null = null

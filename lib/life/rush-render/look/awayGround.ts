@@ -11,7 +11,7 @@ import type {AwayGround} from '@/lib/life/hood/away/ground'
 import {GROUND_LIGHT, endSlots, farStretches, railCloths, type Slot} from '@/lib/life/hood/away/slots'
 import {AWAY_PLAN, type Strip} from '@/lib/life/hood/away/way'
 import type {StandPlan} from '@/lib/life/hood/places/stand'
-import {farBodyGeometry} from '../human/farBody'
+import {rowBody, standCrowd, type StandCrowd} from './standCrowd'
 import {HAIR, SKIN_TONES} from '../palette'
 
 export const GROUNDS_ROOT = '/life/grounds/'
@@ -66,15 +66,10 @@ type Uni = {uT: {value: number}; uRoar: {value: number}; uKey: {value: T.Vector3
 
 /** our end, a body a place: the engine's own far body in our tops, arms up when the end goes up */
 function bodies(slots: readonly Slot[], tops: readonly string[], u: Uni, seed: number): T.InstancedMesh {
-  const g = farBodyGeometry(), pos = g.attributes.position!, arm = new Float32Array(pos.count)
-  for (let i = 0; i < pos.count; i++) arm[i] = Math.abs(pos.getX(i)) > 0.21 && pos.getY(i) > 0.75 ? Math.sign(pos.getX(i)) : 0
-  g.setAttribute('aArm', new T.BufferAttribute(arm, 1))
-  const m = new T.MeshBasicMaterial({vertexColors: true, toneMapped: false, fog: false})
+  const g = rowBody(), m = new T.MeshBasicMaterial({toneMapped: false, fog: false, side: T.DoubleSide})
   m.onBeforeCompile = sh => { Object.assign(sh.uniforms, u)
-    sh.vertexShader = 'attribute float aTint;\nattribute float aArm;\nattribute vec4 aWho;\nuniform float uT;\nuniform float uRoar;\nuniform vec3 uKey;\nuniform vec3 uTint;\nuniform vec3 uAmb;\n' + sh.vertexShader
-      .replace('#include <color_vertex>', `vec3 base = mix(color, instanceColor.xyz, aTint);
-        if (aTint < 0.5 && position.y > 1.66) base = vec3(aWho.z) * vec3(1.0, 0.86, 0.74); else if (aTint < 0.5 && position.y > 1.4) base = mix(vec3(0.29, 0.17, 0.11), vec3(0.82, 0.56, 0.42), aWho.y);
-        else if (aTint < 0.5) base *= 0.5 + aWho.w * 0.9;
+    sh.vertexShader = 'attribute float aPart;\nattribute float aArm;\nattribute vec4 aWho;\nuniform float uT;\nuniform float uRoar;\nuniform vec3 uKey;\nuniform vec3 uTint;\nuniform vec3 uAmb;\n' + sh.vertexShader
+      .replace('#include <color_vertex>', `vec3 base = aPart > 2.5 ? vec3(aWho.z) * vec3(1.0, 0.72, 0.52) : aPart > 1.5 ? mix(vec3(0.29, 0.17, 0.11), vec3(0.82, 0.56, 0.42), aWho.y) : aPart > 0.5 ? instanceColor.xyz : mix(vec3(0.05, 0.06, 0.09), vec3(0.09, 0.14, 0.26), aWho.w);
         vec3 wn = normalize(mat3(instanceMatrix) * normal);
         vColor = base * (uAmb * (0.62 + 0.38 * wn.y) + uTint * max(0.0, dot(wn, uKey)) * 1.05) * (0.55 + 0.45 * smoothstep(0.0, 1.35, position.y));`)
       .replace('#include <begin_vertex>', `vec3 transformed = vec3(position);
@@ -84,7 +79,7 @@ function bodies(slots: readonly Slot[], tops: readonly string[], u: Uni, seed: n
         transformed.y += abs(sin(uT * (3.1 + aWho.x) + aWho.x * 20.0)) * (0.012 + 0.11 * uRoar * step(0.3, aWho.x));`) }
   m.customProgramCacheKey = () => 'life-away-body'
   const im = new T.InstancedMesh(g, m, slots.length), who = new Float32Array(slots.length * 4), r = seeded(seed), m4 = new T.Matrix4(), q = new T.Quaternion(), up = new T.Vector3(0, 1, 0), p = new T.Vector3(), s3 = new T.Vector3(), cols = tops.map(C)
-  slots.forEach((s, i) => { const h = 0.93 + r() * 0.13, w = 0.94 + r() * 0.16; im.setMatrixAt(i, m4.compose(p.set(s.x, s.y, s.z), q.setFromAxisAngle(up, s.yaw), s3.set(w, h, w))); im.setColorAt(i, cols[Math.floor(r() * cols.length)]!); who.set([r(), r(), 0.05 + r() * r() * 0.5, r()], i * 4) })
+  slots.forEach((s, i) => { const h = 0.93 + r() * 0.13, w = 0.94 + r() * 0.16; im.setMatrixAt(i, m4.compose(p.set(s.x, s.y, s.z), q.setFromAxisAngle(up, s.yaw), s3.set(w, h, w))); im.setColorAt(i, cols[Math.floor(r() * cols.length)]!); who.set([r(), r(), 0.012 + r() * r() * r() * 0.16, r()], i * 4) })
   g.setAttribute('aWho', new T.InstancedBufferAttribute(who, 4)); im.frustumCulled = false; im.name = 'away-ours'; im.userData = {role: 'crowd', dayFixed: true}
   return im
 }
@@ -175,11 +170,11 @@ export function awaySet(o: {scene: T.Scene; plan: StandPlan; strip: Strip | null
   end.position.set(0, 0, P.terrace.z0); if (o.strip) road.position.set(o.strip.x, 0, o.strip.z)
   const u: Uni = {uT: {value: 0}, uRoar: {value: 0}, uKey: {value: new T.Vector3(0, 1, 0)}, uTint: {value: new T.Color(1, 1, 1)}, uAmb: {value: new T.Color(0.5, 0.5, 0.55)}}
   let built: string | null = null, asked: string | null = null, now: AwayNow | null = null, gone = false, sky: T.Mesh | null = null, hidden: T.Object3D[] = [], near = 0.05, lens: T.PerspectiveCamera | null = null, trash: (() => void)[] = []
-  let led: T.MeshBasicMaterial | null = null, folk: T.InstancedMesh | null = null, places: Slot[] = [], stepped: number[] = []
+  let led: T.MeshBasicMaterial | null = null, folk: T.InstancedMesh | null = null, crowd: StandCrowd | null = null, taken: readonly number[] = [], places: Slot[] = [], stepped: number[] = []
   const safe = (h: string, alt: string) => o.allowed(h) ? h : alt
   const ours = {p: safe(o.skin.p, '#8a8f99'), s: safe(o.skin.s, '#e8e6e0')}
   const key = (n: AwayNow) => `${n.ground}/${n.rival.p}/${n.rival.s}`
-  const clear = () => { trash.forEach(f => f()); trash = []; end.clear(); road.clear(); sky?.removeFromParent(); sky = null; led = null; folk = null; built = null }
+  const clear = () => { trash.forEach(f => f()); trash = []; end.clear(); road.clear(); sky?.removeFromParent(); sky = null; led = null; folk = null; crowd = null; taken = []; stepped = []; built = null }
   const own = <X extends T.Object3D>(x: X): X => { x.traverse(q => { const m = q as T.Mesh; if (m.geometry) trash.push(() => m.geometry.dispose()); if (m.material) for (const mm of ([] as T.Material[]).concat(m.material)) trash.push(() => mm.dispose()) }); return x }
 
   function build(n: AwayNow, f: GroundFiles) {
@@ -199,7 +194,9 @@ export function awaySet(o: {scene: T.Scene; plan: StandPlan; strip: Strip | null
       m.name = `away-${z.zone}-${z.mat}`; m.userData = {dayFixed: true, noMirror: true}; if (z.mat === 'mesh' || z.mat === 'pane') m.renderOrder = 3; (z.zone === 'way' ? road : end).add(m) })
     // our end, a person a place; the way from the tunnel to the barrier and the first rows' middle belong to the engine's own people
     places = endSlots(g, {seed: o.seed}).flatMap(s => s.slots).filter(s => s.row > 1 || Math.abs(s.x) > 6.4)
-    folk = own(bodies(places, [ours.p, ours.p, ours.p, ours.p, ours.s, '#24262d', '#2f333c', '#4a4e58', '#a8acb4'].filter(o.allowed), u, o.seed + 3)); end.add(folk)
+    const tops = [ours.p, ours.p, ours.p, ours.p, ours.p, ours.s, ours.s, '#24262d', '#3a4152', '#a8acb4'].filter(o.allowed)
+    folk = own(bodies(places, tops, u, o.seed + 3)); end.add(folk)
+    crowd = standCrowd({slots: places, light: L, dim: g === 'bowl' ? 0.92 : 1.05, hero: {x: 0, z: 0}, lite: o.lite, tops}); end.add(crowd.group); trash.push(crowd.dispose)
     const far = farStretches(g, {lite: o.lite, seed: o.seed})
     for (const side of ['theirs', 'ours'] as const) { const st = far.filter(s => s.side === side); if (!st.length) continue
       const c = side === 'ours' ? ours : theirs, sheet = rowSheet(c.p, c.s, g === 'europe', side === 'ours' ? 5 : 8); if (sheet) trash.push(() => sheet.dispose())
@@ -226,6 +223,13 @@ export function awaySet(o: {scene: T.Scene; plan: StandPlan; strip: Strip | null
   }
 
   const m4 = new T.Matrix4()
+  /** a real body stands there: the cheap one leaves the place, and comes back when he has moved on */
+  function yieldTo(next: readonly number[]) {
+    if (!folk) return
+    const put = (i: number, y: number) => { folk!.getMatrixAt(i, m4); m4.elements[13] = y; folk!.setMatrixAt(i, m4) }
+    for (const i of taken) put(i, places[i]!.y); for (const i of next) put(i, -500)
+    taken = next; folk.instanceMatrix.needsUpdate = true
+  }
   /** people make way for him on the rows: the two or three at his shoulder step aside, and back when he has passed */
   function makeWay(h: {x: number; z: number}) {
     if (!folk) return
@@ -249,7 +253,7 @@ export function awaySet(o: {scene: T.Scene; plan: StandPlan; strip: Strip | null
       end.visible = field.visible = n.phase === 'in'; road.visible = n.phase === 'road'
       u.uT.value = t; u.uRoar.value += (Math.min(1, roar) - u.uRoar.value) * 0.12
       if (led) { const q = 0.62 + 0.38 * Math.sin(t * 0.9); led.color.set(n.rival.p).lerp(C(n.rival.s), q > 0.9 ? (q - 0.9) * 8 : 0).multiplyScalar(1.15) }
-      if (n.phase === 'in') makeWay(hero)
+      if (n.phase === 'in') { makeWay(hero); if (crowd?.update(t, u.uRoar.value, {x: hero.x, z: hero.z - P.terrace.z0})) yieldTo(crowd.taken()) }
     },
     keepLens(cam, hero) { if (!root.visible || !now) return; const p = cam.position
       if (now.phase === 'road' && o.strip) { const h = (now.ground === 'quarter' ? 3.6 : now.ground === 'bowl' ? 16 : 10.5) - 0.35; p.x = Math.max(o.strip.x - h, Math.min(o.strip.x + h, p.x)); return }

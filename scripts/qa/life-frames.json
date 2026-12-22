@@ -1,8 +1,16 @@
 {
   "frames": [
-    {"name": "street-before", "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=16:30", "screen": 3, "dpr": 1},
-    {"name": "street-after", "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=16:30", "screen": 3},
-    {"name": "dad-before", "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=16:30", "screen": 3, "dpr": 1, "js": "(p => ({x: p.x, z: p.z + 2.2, heading: Math.PI}))(H.level.hood.people.find(p => p.id === 'dad') ?? H.level.hood.people[0])"},
-    {"name": "dad-after", "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=16:30", "screen": 3, "js": "(p => ({x: p.x, z: p.z + 2.2, heading: Math.PI}))(H.level.hood.people.find(p => p.id === 'dad') ?? H.level.hood.people[0])"}
+    {"name": "quarter-road-phone", "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=19:30", "screen": 2, "js": "(window.__hoodAway('hta-four-days','road',{x:0.6,d:-6,heading:Math.PI}),null)", "wait": 25000, "ui": false},
+    {"name": "quarter-in-phone", "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=19:30", "screen": 2, "js": "(window.__hoodAway('hta-four-days','in',{x:1.2,d:1.6,heading:Math.PI}),null)", "wait": 25000, "ui": false},
+    {"name": "quarter-end-phone", "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=19:30", "screen": 2, "js": "(window.__hoodAway('hta-four-days','in',{x:-9,d:-7,heading:2.6}),null)", "wait": 25000, "ui": false},
+    {"name": "quarter-road-desk", "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=19:30", "w": 1366, "h": 768, "screen": 2, "js": "(window.__hoodAway('hta-four-days','road',{x:0.6,d:-6,heading:Math.PI}),null)", "wait": 40000, "ui": false},
+    {"name": "quarter-in-desk", "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=19:30", "w": 1366, "h": 768, "screen": 2, "js": "(window.__hoodAway('hta-four-days','in',{x:1.2,d:1.6,heading:Math.PI}),null)", "wait": 40000, "ui": false},
+    {"name": "quarter-side-desk", "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=19:30", "w": 1366, "h": 768, "screen": 2, "js": "(window.__hoodAway('hta-four-days','in',{x:-9,d:-7,heading:1.4}),null)", "wait": 40000, "ui": false},
+    {"name": "bowl-road-phone", "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=20:30", "screen": 2, "js": "(window.__hoodAway('hta-the-double','road',{x:0.6,d:-6,heading:Math.PI}),null)", "wait": 25000, "ui": false},
+    {"name": "bowl-in-phone", "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=20:30", "screen": 2, "js": "(window.__hoodAway('hta-the-double','in',{x:1.2,d:1.6,heading:Math.PI}),null)", "wait": 25000, "ui": false},
+    {"name": "bowl-in-desk", "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=20:30", "w": 1366, "h": 768, "screen": 2, "js": "(window.__hoodAway('hta-the-double','in',{x:1.2,d:1.6,heading:Math.PI}),null)", "wait": 40000, "ui": false},
+    {"name": "europe-road-phone", "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=20:45", "screen": 2, "js": "(window.__hoodAway('the-coach','road',{x:0.6,d:-10,heading:Math.PI}),null)", "wait": 25000, "ui": false},
+    {"name": "europe-in-phone", "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=20:45", "screen": 2, "js": "(window.__hoodAway('the-coach','in',{x:1.2,d:1.6,heading:Math.PI}),null)", "wait": 25000, "ui": false},
+    {"name": "europe-in-desk", "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=20:45", "w": 1366, "h": 768, "screen": 2, "js": "(window.__hoodAway('the-coach','in',{x:1.2,d:1.6,heading:Math.PI}),null)", "wait": 40000, "ui": false}
   ]
 }

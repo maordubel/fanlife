@@ -1671,6 +1671,8 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
    */
   const awayRef = useRef<{night: string; ground: AwayGround; rival: {p: string; s: string}; phase: 'soon' | 'road' | 'in' | 'gone'; whistle: number | null; first: boolean; open: boolean; said: number; until: number} | null>(null)
   const [dip, setDip] = useState(0)
+  /** the QA stand's own night away (`__hoodAway`, probe only) */
+  const qaAway = useRef<string | null>(null)
   const awayLine = (k: string, ms = 3600) => showBanner('minor', hoodWord(`hood.away.${k}`), hoodWord(`hood.away.${k}.sub`), ms)
   const awayGo = (phase: 'road' | 'in') => {
     const a = awayRef.current, run = runRef.current, st = level.hood?.awayStrip, sp = level.hood?.stand; if (!a || !run || !st || !sp) return
@@ -1683,7 +1685,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
   /** tonight's away ground, six times a second: true while the night is away and past the meeting place (the home gates sleep) */
   const awayStep = (sim: Sim, playing: boolean): boolean => {
     const sp = level.hood?.stand, st = level.hood?.awayStrip; if (!sp || !st || !club.away) return false
-    const ps = playRef.current, tn = ps.state.day === MATCHDAY ? tonight() : null, n = tn ? club.away[tn.of] ?? null : null; let a = awayRef.current
+    const ps = playRef.current, tn = qaAway.current ? {of: qaAway.current} : ps.state.day === MATCHDAY ? tonight() : null, n = tn ? club.away[tn.of] ?? null : null; let a = awayRef.current
     const road = inStrip(st, sim.x, sim.z), stand = inStand(sp, sim.x, sim.z) || atBarrier(sp, sim.x, sim.z)
     if (a && ((a.phase === 'road' && !road) || (a.phase === 'in' && !stand) || (a.phase === 'soon' && a.night !== tn?.of))) a = awayRef.current = a.phase === 'soon' ? null : {...a, phase: 'gone'}
     if (a?.phase === 'gone' && a.night !== tn?.of) a = awayRef.current = null
@@ -1924,6 +1926,12 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
   // the QA stand only (round 4 UI): the hero's box on the glass, his feet and his head projected (the HUD must never sit on him)
   useEffect(() => { if (probe && ready) (window as unknown as {__hoodHero?: unknown}).__hoodHero = () => { const s = runRef.current?.sim, st = stageRef.current; return st && s ? [[-0.35, 0, -0.35], [0.35, 0, 0.35], [-0.35, 1.8, 0.35], [0.35, 1.8, -0.35]].map(([dx, dy, dz]) => st.project(s.x + dx!, dy!, s.z + dz!)) : null } }, [probe, ready])
   // the test stand: arrive on a match scene where he stands (the scene's thing up, the end's song owed until the stand is in view)
+  // the QA stand walks into a night away: `__hoodAway('hta-four-days', 'in', {x: 0, d: -6})`, `d` metres from the end's top (or along the road)
+  useEffect(() => { if (!probe || !ready) return; let id = 0
+    ;(window as unknown as {__hoodAway?: unknown}).__hoodAway = (night: string, phase: 'road' | 'in', at?: {x?: number; d?: number; heading?: number}) => { qaAway.current = night; window.clearInterval(id)
+      id = window.setInterval(() => { const a = awayRef.current, run = runRef.current, st = level.hood?.awayStrip, sp = level.hood?.stand; if (!run || !st || !sp || a?.night !== night || a.phase !== 'soon' || !stageRef.current?.awayReady?.(a.ground)) return
+        window.clearInterval(id); awayGo(phase); if (at) { run.sim.x = (phase === 'road' ? st.x : 0) + (at.x ?? 0); run.sim.z = (phase === 'road' ? stripStart(st).z : sp.terrace.z0) + (at.d ?? 0); if (at.heading !== undefined) run.sim.heading = at.heading } }, 200) }
+    return () => window.clearInterval(id) }, [probe, ready]) // eslint-disable-line react-hooks/exhaustive-deps -- the level is this mount's own
   useEffect(() => { if (probe && ready) (window as unknown as {__hoodSurge?: unknown}).__hoodSurge = (id: string, at?: {x: number; z: number; heading: number}) => { if (at && runRef.current) Object.assign(runRef.current.sim, at); qaScene.current = id; raiseRef.current = {until: performance.now() / 1000 + RAISE_FOR, lifted: false}; return isMatchScene(id) } }, [probe, ready])
   useEffect(() => { if (probe && ready) (window as unknown as {__hoodGl?: unknown}).__hoodGl = () => ({...stageRef.current?.stats(), clock: clockLabel(clockRef.current)}); if (probe && ready) (window as unknown as {__hoodProfile?: unknown}).__hoodProfile = (byCalls?: boolean) => stageRef.current?.profile(byCalls); if (probe && ready) (window as unknown as {__hoodPeople?: unknown}).__hoodPeople = (r?: number) => stageRef.current?.people(r); if (probe && ready) (window as unknown as {__hoodPick?: unknown}).__hoodPick = (x: number, y: number) => stageRef.current?.pick(x, y); if (probe && ready) { const wv = window as unknown as {__hoodPrograms?: unknown; __hoodTextures?: unknown}; wv.__hoodPrograms = () => stageRef.current?.programs(); wv.__hoodTextures = () => stageRef.current?.textures() } if (probe && ready) { (window as unknown as {__hoodBills?: unknown}).__hoodBills = () => stageRef.current?.bills(); (window as unknown as {__hoodStickers?: unknown}).__hoodStickers = () => stageRef.current?.stickerFaces(); (window as unknown as {__hoodShirt?: unknown}).__hoodShirt = () => stageRef.current?.shirt(); (window as unknown as {__hoodPortrait?: unknown}).__hoodPortrait = (p: Parameters<NonNullable<typeof stageRef.current>['portrait']>[0]) => stageRef.current?.portrait(p) ?? null } }, [probe, ready])
 

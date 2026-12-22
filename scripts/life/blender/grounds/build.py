@@ -103,7 +103,7 @@ def wear_nodes(ob):
         def rng(src, a, b, c, d):
             r = N.new('ShaderNodeMapRange'); r.clamp = True; [r.inputs[i + 1].__setattr__('default_value', v) for i, v in enumerate((a, b, c, d))]; Lk.new(src, r.inputs[0]); return r.outputs[0]
         def mul(x, y): u = N.new('ShaderNodeMath'); u.operation = 'MULTIPLY'; Lk.new(x, u.inputs[0]); Lk.new(y, u.inputs[1]); return u.outputs[0]
-        v = mul(mul(rng(ao.outputs['AO'], .35, .95, .58, 1.0), rng(st.outputs['Fac'], .36, .60, .70, 1.0)), rng(big.outputs['Fac'], .36, .62, .80, 1.05))
+        v = mul(mul(rng(ao.outputs['AO'], .35, .95, .58, 1.0), rng(st.outputs['Fac'], .36, .60, .78, 1.0)), rng(big.outputs['Fac'], .36, .62, .88, 1.04))
         em = N.new('ShaderNodeEmission'); Lk.new(v, em.inputs['Color']); Lk.new(em.outputs[0], N['Material Output'].inputs[0])
 
 
@@ -120,7 +120,9 @@ def smooth(a, k):
     sc = bpy.data.scenes.new('dn'); sc.use_nodes = True; nt = sc.node_tree; nt.nodes.clear(); sc.render.resolution_x = sc.render.resolution_y = SIZE; sc.render.resolution_percentage = 100; cd = bpy.data.objects.new('c', bpy.data.cameras.new('c')); sc.collection.objects.link(cd); sc.camera = cd
     i, d, o = nt.nodes.new('CompositorNodeImage'), nt.nodes.new('CompositorNodeDenoise'), nt.nodes.new('CompositorNodeComposite'); i.image = src; nt.links.new(i.outputs[0], d.inputs[0]); nt.links.new(d.outputs[0], o.inputs[0])
     sc.render.image_settings.file_format = 'OPEN_EXR'; sc.render.image_settings.color_depth = '32'; p = str(out / f'_{k}.exr'); sc.render.filepath = p; sc.view_settings.view_transform = 'Raw'; bpy.ops.render.render(write_still=True, scene=sc.name)
-    r = bpy.data.images.load(p); b = np.empty(SIZE * SIZE * 4, 'f4'); r.pixels.foreach_get(b); os.remove(p); return b.reshape(SIZE, SIZE, 4)[:, :, :3]
+    r = bpy.data.images.load(p); b = np.empty(SIZE * SIZE * 4, 'f4'); r.pixels.foreach_get(b); os.remove(p); b = b.reshape(SIZE, SIZE, 4)[:, :, :3]
+    # few samples leave blotches of colour, not of light: a texel's hue is pulled halfway to its zone's own, its brightness is kept
+    l = np.maximum(b @ np.array([.2126, .7152, .0722], 'f4'), 1e-5)[:, :, None]; on = l[:, :, 0] > .02; hue = (b[on] / l[on]).mean(axis=0) if on.any() else 1; return (b / l * .45 + hue * .55) * l
 
 
 zones = argv[argv.index('--zones') + 1].split(',') if '--zones' in argv else ['near', 'far', 'way']

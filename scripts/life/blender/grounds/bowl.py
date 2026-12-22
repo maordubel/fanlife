@@ -59,7 +59,7 @@ def build(A):
     for k in range(9): sweep(A, tr, -k * 1.15 - .05, Y - .1, -k * 1.15, Y - .1, 'metal', (.9, .88, .86), 'up', tint=0, flat=True)
     Yt = Y - .1; xs = np.linspace(-36, 36, 7); zs2 = np.linspace(-180, -34, 11)
     for a, b in zip(xs, xs[1:]):
-        for c, e in zip(zs2, zs2[1:]): A.quad((a, Yt, c), (b, Yt, c), (b, Yt, e), (a, Yt, e), 'grass', A.tint(.05, (.62, .72, .5)), (0, 1, 0), dens=.35)
+        for c, e in zip(zs2, zs2[1:]): A.quad((a, Yt, c), (b, Yt, c), (b, Yt, e), (a, Yt, e), 'grass', A.tint(.05, (.5, .65, .385)), (0, 1, 0), dens=.6)
     A.box(-13, 13, top + 3, top + 11.5, -239.6, -238.6, 'metal', (.11, .12, .14), dens=.4)
     for x in (-11, -4, 4, 11): A.beam((x, Y, -239.8), (x, top + 3, -239.8), .5, col=(.4, .41, .44))
     A.quad((-11.8, top + 4, -238.5), (11.8, top + 4, -238.5), (11.8, top + 10.5, -238.5), (-11.8, top + 10.5, -238.5), 'glow', (.05, .06, .08), (0, 0, 1))

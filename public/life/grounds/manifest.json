@@ -61,16 +61,16 @@
  ],
  "download": {
   "quarter": {
-   "phone": 1725244,
-   "desk": 4071788
+   "phone": 1717628,
+   "desk": 4047970
   },
   "bowl": {
-   "phone": 1602276,
-   "desk": 3863424
+   "phone": 1676348,
+   "desk": 4029502
   },
   "europe": {
-   "phone": 1188788,
-   "desk": 2232888
+   "phone": 1189982,
+   "desk": 2235626
   }
  },
  "files": [
@@ -171,123 +171,123 @@
   },
   {
    "file": "quarter/far-light-1024.webp",
-   "bytes": 190864,
-   "sha256": "cd8ae34c43bcbfd2a8e5d991db29f560fd856a36b4763b131c9174d3cc19b901"
+   "bytes": 190914,
+   "sha256": "238eb7fe2768c3c158c8d20554df05f763a33db057446267dd5c1a70eaec1427"
   },
   {
    "file": "quarter/far-light-2048.webp",
-   "bytes": 205982,
-   "sha256": "e02f5ada8ddf116aa3a9e32fef8c01cb75df62ed58b11b2ae6737b8ac2f89cfb"
+   "bytes": 206050,
+   "sha256": "7511b2b1933e03526d43c521e72432882ddbb0848c3594bca27cafb4044a083e"
   },
   {
    "file": "quarter/ground-lite.glb",
-   "bytes": 1108148,
-   "sha256": "1fa0def2399631375177f8c2c1a88bb1ca583d8b7fb06b8b7f00e694410f305d"
+   "bytes": 1101532,
+   "sha256": "b0114ccef9a04596091f9ba5fa1db0ab061946704a30703f8da612b8473fbe2c"
   },
   {
    "file": "quarter/ground.glb",
-   "bytes": 2611264,
-   "sha256": "ffe1b2cbcae12e068eed835ed94723a3161a50d59db4c15665074eeb1b456e2e"
+   "bytes": 2589444,
+   "sha256": "8fd7eb8eddc311139ae67516c21907255172ef143be038694358aec308039783"
   },
   {
    "file": "quarter/near-light-1024.webp",
-   "bytes": 95476,
-   "sha256": "0a048b0a40bae26ae0232fc71d199a29d19593308bf0ead2c831b7b148084348"
+   "bytes": 95480,
+   "sha256": "04f13c0ac66e7728ad98d3ede73bcdd0b45fa191d4d7ec1a2088c907f686d470"
   },
   {
    "file": "quarter/near-light-2048.webp",
-   "bytes": 104288,
-   "sha256": "5293cd1779fa552b33f83e0924c9fd9dd96ead4adef256c152e55f28bb95db26"
+   "bytes": 102694,
+   "sha256": "cda1136fbed1aa7f8b221ad5a59e0cc9d60cdae573be4a1e339782feb4e49238"
   },
   {
    "file": "quarter/way-light-1024.webp",
-   "bytes": 100760,
-   "sha256": "26ed95385e02c7ed629a80d8606bd3908e8d708b9a2b9dd7d6f6e7d8bfa75f7a"
+   "bytes": 99706,
+   "sha256": "300e3f7e2eafe3e27aa9ab914434f316a94c43c5a865f005b4a9c066f0951b51"
   },
   {
    "file": "quarter/way-light-2048.webp",
-   "bytes": 108000,
-   "sha256": "8182a0d8098a26e29553f983c73c090d0bf8a3ac64d0a8c73bdf7a137002e46c"
+   "bytes": 107528,
+   "sha256": "c4848d33792d9a2e58f5b6bfa7ac1add0ef23bdc825dd563fe57698f6205d64b"
   },
   {
    "file": "bowl/far-light-1024.webp",
-   "bytes": 160498,
-   "sha256": "15f104479dfb7882f7f97c85495fdd228f5bc9781872d375557503bd0cbe721b"
+   "bytes": 160182,
+   "sha256": "f52f6c24905b8d5b361f25539a62652320caaaa961761661c80f8142786a69c1"
   },
   {
    "file": "bowl/far-light-2048.webp",
-   "bytes": 172834,
-   "sha256": "24e8264e4759d010055ed925b661d04bc07835cb09fdb9c9107f44f8bf8ef832"
+   "bytes": 172828,
+   "sha256": "1c782c572f2ede7ba35542a0d1f3a5fbe0e5f636cfac6758053c8d9cd9271bd9"
   },
   {
    "file": "bowl/ground-lite.glb",
-   "bytes": 1021064,
-   "sha256": "952541445a3121b624fca3620b83f91edc8383d40d000af7b2077a43866e97f9"
+   "bytes": 1097664,
+   "sha256": "a086c1363407b75e9937e934807c442d97a4e9bb60dceb9b22215135f789e7c2"
   },
   {
    "file": "bowl/ground.glb",
-   "bytes": 2440588,
-   "sha256": "c8b9c25970ee511f57746b9eeee639b6e79c0fa768184108b2e48d47c2e668b4"
+   "bytes": 2609240,
+   "sha256": "27e1ad84054e745821d1043868ebba55621b388468cac014358b40553eb74aeb"
   },
   {
    "file": "bowl/near-light-1024.webp",
-   "bytes": 101516,
-   "sha256": "155605bc76719da77c69b3908e82caa46c49f95d8e2b64ce799b0074440ed251"
+   "bytes": 97972,
+   "sha256": "15389211cbda97d8d80fecc08b0b2a5c0b5b68d81deccc3343fd6cd18c374321"
   },
   {
    "file": "bowl/near-light-2048.webp",
-   "bytes": 109438,
-   "sha256": "43ee62a91452ad1884a2e002ce95171b5f81127a0420f3aeb45ecedc660da787"
+   "bytes": 105966,
+   "sha256": "936b292e353eed41eac1f6ab481636619e910d0926c23a557a40774b26350c56"
   },
   {
    "file": "bowl/way-light-1024.webp",
-   "bytes": 89202,
-   "sha256": "185113483f0c441f0f2053af9bf4ae29f498571fe148d5e2ad2d658c7ad189b4"
+   "bytes": 90534,
+   "sha256": "fe8090189e4641a78528520500cf424a9cfba87f1f3b8a3e4f485560cb7d4cf2"
   },
   {
    "file": "bowl/way-light-2048.webp",
-   "bytes": 98310,
-   "sha256": "fecf43f5c24aa577b4c3f2af2597233234b6e2bf577195becaa82c0ef4eec6f9"
+   "bytes": 99214,
+   "sha256": "357bce26e33dd030b97ad696f6ec5dc0707e258f90f7962c56f56166809f5673"
   },
   {
    "file": "europe/far-light-1024.webp",
-   "bytes": 203998,
-   "sha256": "edcc54f353370a257a904b52039e9eb4bddda494d7aeb4e42010bf944ff9e85f"
+   "bytes": 204588,
+   "sha256": "0b0e74a6abb199edd2d925f47d958736469718a46913fd3890d7cbf072d745c3"
   },
   {
    "file": "europe/far-light-2048.webp",
-   "bytes": 216686,
-   "sha256": "d26351f977c2b4066398cd234cd26caf53f9f31eff4032c3b09cc832b82a1531"
+   "bytes": 218144,
+   "sha256": "619520fda81fde9f08ff6c753fb9f996de2e0e373c21e88e41e1e96b5acf6715"
   },
   {
    "file": "europe/ground-lite.glb",
-   "bytes": 560884,
-   "sha256": "45ea88b7fc83460cd7825dcd172d49e8825d6f8717f13facb2708555d567c535"
+   "bytes": 561072,
+   "sha256": "2f0ca0c4c2b098bb09944131dcaba667fc4f39f9aa7430570fcce48c55c881b2"
   },
   {
    "file": "europe/ground.glb",
-   "bytes": 765156,
-   "sha256": "5ac850d9926f0f5a864e84e07c5fa700611b73621c1b4c6fb0ffe6812d2eba2c"
+   "bytes": 765352,
+   "sha256": "289a327803c1aee40641d8da64903cd7fbaa312dbfb67902413a47c04826e52d"
   },
   {
    "file": "europe/near-light-1024.webp",
-   "bytes": 111100,
-   "sha256": "c148c6f9916572be12708ce194ad606abcfc52cb25c4cf0f4bbd8a817725e133"
+   "bytes": 111834,
+   "sha256": "6f4b22a6c5b99ee7a4057bbe84bd79f426e55b50349c8c26a28670b099fc63b9"
   },
   {
    "file": "europe/near-light-2048.webp",
-   "bytes": 119276,
-   "sha256": "ae3c017a7ef500b6edb2095840703c52b9932a502cf6813456aae88f2d015207"
+   "bytes": 120590,
+   "sha256": "148e11746b37abfab58009bf9ebc2d4c745604d591b56a4a06493382547fc7e1"
   },
   {
    "file": "europe/way-light-1024.webp",
-   "bytes": 82810,
-   "sha256": "9bc017997ad59d63f4b751790aa301faeadd4b3a561e9fdcef507d876a19dc9b"
+   "bytes": 82492,
+   "sha256": "3a1c7959983234034b641b095f2080abcc2d9e0ed4204f1d45aebce6db7eea20"
   },
   {
    "file": "europe/way-light-2048.webp",
-   "bytes": 89516,
-   "sha256": "30dc9cd80f18124442a3c22dcc7af3cf4e10de4a80840e4f9977f6838192da57"
+   "bytes": 89286,
+   "sha256": "7b9760c727254fd7b4fed3f47a1a071a3be01f1049394515ad3110e0b20bc42b"
   }
  ]
 }
