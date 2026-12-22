@@ -16,8 +16,7 @@ export function thingFor(use: ThingUse, year: number | null | undefined, town: F
   const y = year ?? 1995, el = town === 'ath' ? 'el' : 'he', some = (...l: string[]) => (lite ? l.slice(0, 1) : l)
   switch (use) {
     case 'bicycle': return ['bicycle-basket']
-    // (the moped's thin parts hold no light shape, so a phone has the scooter)
-    case 'moped': return lite ? ['scooter'] : y < 1988 ? ['moped', 'scooter'] : ['scooter', 'moped']
+    case 'moped': return ['scooter']
     case 'bin': return ['bin-old']
     case 'dumpster': return some('dumpster-open', 'dumpster')
     case 'bench': return [town === 'ath' ? 'bench-iron' : 'bench-old']

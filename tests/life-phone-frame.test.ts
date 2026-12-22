@@ -81,7 +81,7 @@ describe('the cars are packed: only what the lens can see is drawn', () => {
   })
   it('the instances are counted each frame (body, head, tail, bars) from the cars the lens sees', () => {
     expect(stage).toMatch(/const carSeen = /)
-    expect(stage).toMatch(/cars\.body\.count = carN/)
+    expect(stage).toMatch(/const drawn = fleet\(\) \? 0 : carN; cars\.body\.count = cars\.cab\.count = drawn/) // none once the real cars are in
     expect(stage).toMatch(/cars\.bar\.count = barN/)
   })
   it('the era\'s parked boxes stand as they did on main, packed on a phone', () => {

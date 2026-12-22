@@ -20,7 +20,7 @@ function house(list: Put[], sol: number[][], q: House) {
   }
   sol.push([q.x0, q.z0, q.x1, q.z1, q.h]); list.push(...roofPieces({id: q.id, x: (q.x0 + q.x1) / 2, z: (q.z0 + q.z1) / 2, h: q.h, r: Math.min(q.x1 - q.x0, q.z1 - q.z0) / 2, ry: 0}, town))
 }
-const at = (m: string, x: number, z: number, ry = 0, s = 1, k: Partial<Put> = {}): Put => ({m, x, y: 0.1, z, ry, sx: s, sy: s, wall: '#b8ab95', paint: '#7d5231', wear: 0.66, u: 2, v: 0, lit: 0, ...k})
+function at(m: string, x: number, z: number, ry = 0, s = 1, k: Partial<Put> = {}): Put { return {m, x, y: 0.1, z, ry, sx: s, sy: s, wall: '#b8ab95', paint: '#7d5231', wear: 0.66, u: 2, v: 0, lit: 0, ...k} }
 
 { // the yard
   const p: Put[] = puts.yard = [], s: number[][] = solids.yard = []

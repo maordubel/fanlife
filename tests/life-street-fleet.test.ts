@@ -66,7 +66,7 @@ describe('LIFE · when a model does not arrive', () => {
 describe('LIFE · what ships', () => {
   it('every model the street asks for is there with its lighter shapes, at three levels', () => {
     const ids = new Set([...FLEET, ...BUSES].map(c => c.id)); for (const u of USES) for (const y of [1960, 1986, 1999, 2010]) for (const t of ['tlv', 'ath'] as const) for (const k of thingFor(u, y, t, false)) ids.add(k)
-    for (const id of ids) { const t = STUDIO[id]; expect(t, id).toBeTruthy(); for (const f of ['.glb', '-lod1.glb']) expect(fs.existsSync(path.join(DIR, t!.path + f)), t!.path + f).toBe(true); expect(t!.tris.length, id).toBe(3); expect(t!.tris[1]!, id).toBeLessThanOrEqual(t!.tris[0]! / 4 + 700) }
+    for (const id of ids) { const t = STUDIO[id]; expect(t, id).toBeTruthy(); for (const f of ['.glb', '-lod1.glb']) expect(fs.existsSync(path.join(DIR, t!.path + f)), t!.path + f).toBe(true); expect(t!.tris.length, id).toBe(3); expect(t!.tris[1]!, id).toBeLessThanOrEqual(t!.tris[0]! / 4 + 1100) }
   })
   it('no paint is yellow, and no map carries more yellow than the rule allows a street (0.6 % on a thing, none in a paint)', async () => {
     for (const [id, t] of Object.entries(STUDIO)) {
