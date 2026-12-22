@@ -19,11 +19,12 @@ from mathutils.bvhtree import BVHTree
 
 A = sys.argv[sys.argv.index('--') + 1:]
 R = next(r for r in json.load(open(A[0]))['vehicles'] if r['id'] == A[1])
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 QUICK = '--quick' in A
 PX = int(A[A.index('--px') + 1]) if '--px' in A else (512 if QUICK else 2048)
 SRC, OUT = os.environ['SRC'], os.environ['OUT']
 CLASS = ['trim', 'paint', 'glass', 'tyre', 'chrome', 'lamp', 'tail', 'amber', 'cabin', 'second', 'print', 'mixed']
-MIRROR = R.get('mirror', True)
+CAR = R.get('kind') in (None, 'bus'); MIRROR = R.get('mirror', CAR)
 
 
 def only(o):
@@ -31,12 +32,6 @@ def only(o):
 
 
 def tris(o): return sum(len(p.vertices) - 2 for p in o.data.polygons)
-
-
-def klass(name, part=''):
-    for rx, c in R['classes']:
-        if re.search(rx, name) or re.search(rx, part): return c
-    return 'trim'
 
 
 def straight(o):
@@ -47,51 +42,75 @@ def straight(o):
         c = sum((Vector(q) for q in o.bound_box), Vector()) / 8; me.transform(Matrix.Translation(c) @ Matrix.Rotation(math.radians(-d), 4, 'Z') @ Matrix.Translation(-c)); print('straight', o.name, d)
 
 
-def load():
-    bpy.ops.wm.read_factory_settings(use_empty=True)
-    f = f"{SRC}/{R['src'].split(':')[1].split('@')[0]}"
-    f = f + '.glb' if os.path.exists(f + '.glb') else next(os.path.join(f, n) for n in os.listdir(f) if n.endswith('.gltf'))
-    bpy.ops.import_scene.gltf(filepath=f); bpy.context.view_layer.update()
-    keep = []
-    for o in [o for o in bpy.data.objects if o.type == 'MESH' and o.data.polygons]:
-        if any(re.search(rx, o.name) for rx in R.get('dropParts', [])): continue
-        if R.get('onlyParts') and not any(re.search(rx, o.name) for rx in R['onlyParts']): continue
+def bring(Q):
+    """one source's meshes as plain copies in the world, each material carrying its class"""
+    old = set(bpy.data.objects); kind, ref = Q['src'].split(':'); ref = ref.split('@')[0]
+    if kind == 'own': import goods; goods.build(ref, Q.get('lang', 'he'))
+    else:
+        f = f'{SRC}/{ref}'; f = f + '.glb' if os.path.exists(f + '.glb') else next(os.path.join(f, n) for n in os.listdir(f) if n.endswith('.gltf'))
+        bpy.ops.import_scene.gltf(filepath=f)
+    bpy.context.view_layer.update(); new = [o for o in bpy.data.objects if o not in old]; keep = []
+    def cls(name, part=''): return next((c for rx, c in Q.get('classes', []) if re.search(rx, name) or re.search(rx, part)), 'trim')
+    for o in [o for o in new if o.type == 'MESH' and o.data.polygons]:
+        if any(re.search(rx, o.name) for rx in Q.get('dropParts', [])): continue
+        if Q.get('onlyParts') and not any(re.search(rx, o.name) for rx in Q['onlyParts']): continue
+        if 'within' in Q:
+            c = sum((o.matrix_world @ Vector(q) for q in o.bound_box), Vector()) / 8
+            if not all(Q['within'][0][i] <= c[i] <= Q['within'][1][i] for i in range(3)): continue
         me = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()))
         n = bpy.data.objects.new(o.name, me); bpy.context.scene.collection.objects.link(n); n.matrix_world = o.matrix_world.copy()
         me.transform(n.matrix_world); n.matrix_world = Matrix()
         if o.matrix_world.determinant() < 0: me.flip_normals()
         # its materials carry the part's class, so parts of one material can differ
-        for i, s in enumerate(o.material_slots):
-            m = s.material
-            c = klass(m.name if m else '-', o.name)
+        for i, sl in enumerate(o.material_slots):
+            m = sl.material
             if m is None: m = bpy.data.materials.new('none'); m.use_nodes = True
-            if c != klass(m.name): m = m.copy(); m['klass'] = c
-            elif 'klass' not in m: m['klass'] = c
+            c = m['klass'] if kind == 'own' else cls(m.name, o.name)
+            if m.get('klass', c) != c: m = m.copy()
+            m['klass'] = c
             if i < len(me.materials): me.materials[i] = m
+        if not me.materials: m = bpy.data.materials.new('none'); m.use_nodes = True; m['klass'] = cls('-', o.name); me.materials.append(m)
         uv = me.uv_layers.active
         if uv is None: uv = me.uv_layers.new(name='src')
         uv.name = 'src'
         for l in [l for l in me.uv_layers if l.name != 'src']: me.uv_layers.remove(l)
-        if any(re.search(rx, o.name) for rx in R.get('wheels', [])): straight(n)
+        if any(re.search(rx, o.name) for rx in Q.get('wheels', [])): straight(n)
         keep.append(n)
-    for o in [o for o in bpy.data.objects if o not in keep]: bpy.data.objects.remove(o, do_unlink=True)
+    for o in new: bpy.data.objects.remove(o, do_unlink=True)
+    if 'fit' in Q or 'at' in Q:
+        # a piece of a composition: [axis, metres] sets its size, then it stands at `at`, turned by rx, rz; `copies` repeats it
+        rot = Matrix.Rotation(math.radians(Q.get('rz', 0)), 4, 'Z') @ Matrix.Rotation(math.radians(Q.get('rx', 0)), 4, 'X') @ Matrix.Rotation(math.radians(Q.get('ry', 0)), 4, 'Y')
+        for n in keep: n.data.transform(rot)
+        v = [x.co for n in keep for x in n.data.vertices]; a, b = Vector(map(min, zip(*v))), Vector(map(max, zip(*v))); d = b - a
+        k = Q['fit'][1] / d['xyz'.index(Q['fit'][0])] if 'fit' in Q else 1; c = Vector(((a.x + b.x) / 2, (a.y + b.y) / 2, a.z)); base = Matrix.Scale(k, 4) @ Matrix.Translation(-c); more = []
+        for i, at in enumerate(Q.get('copies') or [Q.get('at', [0, 0, 0])]):
+            M = Matrix.Translation(at[:3]) @ Matrix.Rotation(math.radians(at[3] if len(at) > 3 else 0), 4, 'Z') @ Matrix.Scale(at[4] if len(at) > 4 else 1, 4) @ base
+            for n in keep: q = bpy.data.objects.new(n.name, n.data.copy()); bpy.context.scene.collection.objects.link(q); q.data.transform(M); more.append(q)
+        for n in keep: bpy.data.objects.remove(n, do_unlink=True)
+        keep = more
+    return keep
+
+
+def load():
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    keep = [o for q in (R.get('sources') or [R]) for o in bring(q)]
     bpy.ops.object.select_all(action='DESELECT')
     for o in keep: o.select_set(True)
-    bpy.context.view_layer.objects.active = keep[0]; bpy.ops.object.join(); hi = bpy.context.object; hi.name = 'hi'
+    bpy.context.view_layer.objects.active = keep[0]; len(keep) > 1 and bpy.ops.object.join(); hi = keep[0]; hi.name = 'hi'
     drop = [i for i, m in enumerate(hi.data.materials) if m and any(re.search(rx, m.name) for rx in R.get('dropMats', []))]
     bm = bmesh.new(); bm.from_mesh(hi.data)
     if drop: bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.material_index in drop], context='FACES')
     turn = {'-y': 0, 'x': -90, 'y': 180, '-x': 90}[R.get('front', '-y')] + R.get('turn', 0)
     bm.transform(Matrix.Rotation(math.radians(turn), 4, 'Z'))
     v = [x.co for x in bm.verts if x.link_faces]
-    lo, up = Vector(map(min, zip(*v))), Vector(map(max, zip(*v))); k = R['length'] / (up.y - lo.y); cx = R.get('cx', (lo.x + up.x) / 2)
+    lo, up = Vector(map(min, zip(*v))), Vector(map(max, zip(*v))); k = R['length'] / (up.y - lo.y) if 'length' in R else 1; cx = R.get('cx', (lo.x + up.x) / 2)
     S = Matrix.Diagonal((k * R.get('sx', 1), k, k * R.get('sz', 1), 1))
     bm.transform(S @ Matrix.Translation(-Vector((cx, (lo.y + up.y) / 2, lo.z))))
     # what sticks out where a badge or a source's own plate was: boxes in metres of the finished car
     # (whole loose pieces only, so no hole is left), and by itself every small piece on the centre line of bonnet, grille and lid
-    L = R['length'] / 2; off = [(Vector(a), Vector(b)) for a, b in R.get('cut', [])]; todo = set(bm.faces); gone = []
-    if R.get('badges', True): off += [(Vector((-.11, s * L - (0 if s > 0 else .12), .5)), Vector((.11, s * L + (.12 if s > 0 else 0), 1.12))) for s in (-1, 1)] + [(Vector((-.09, -L, .5)), Vector((.09, -L * .72, 1.1))), (Vector((-.09, L * .66, .5)), Vector((.09, L + .02, 1.12)))]
-    while todo:
+    L = R.get('length', 0) / 2; off = [(Vector(a), Vector(b)) for a, b in R.get('cut', [])]; todo = set(bm.faces); gone = []
+    if R.get('badges', CAR): off += [(Vector((-.11, s * L - (0 if s > 0 else .12), .5)), Vector((.11, s * L + (.12 if s > 0 else 0), 1.12))) for s in (-1, 1)] + [(Vector((-.09, -L, .5)), Vector((.09, -L * .72, 1.1))), (Vector((-.09, L * .66, .5)), Vector((.09, L + .02, 1.12)))]
+    while todo and off:
         f = todo.pop(); isl, st = [f], [f]
         while st:
             for v in st.pop().verts:
@@ -110,7 +129,7 @@ def load():
             n = f"{m.name}~{q[0]}"; k = next((i for i, x in enumerate(hi.data.materials) if x.name == n), None)
             if k is None: x = m.copy(); x.name = n; x['klass'] = q[0]; hi.data.materials.append(x); k = len(hi.data.materials) - 1
             f.material_index = k
-    plates(bm)
+    if CAR: plates(bm)
     bm.to_mesh(hi.data); bm.free(); hi.data.update()
     bpy.context.view_layer.update(); print("high", tris(hi), 'size', [round(x, 2) for x in hi.dimensions], flush=True)
     return hi
@@ -156,7 +175,7 @@ def nodes(hi):
         o = next((n for n in t.nodes if n.type == 'OUTPUT_MATERIAL'), None) or t.nodes.new('ShaderNodeOutputMaterial')
         for n in t.nodes:
             if n.type == 'TEX_IMAGE': n.interpolation = 'Linear'
-        out.append({'m': m, 't': t, 'b': b, 'o': o, 'e': t.nodes.new('ShaderNodeEmission'), 'c': m.get('klass', klass(m.name))})
+        out.append({'m': m, 't': t, 'b': b, 'o': o, 'e': t.nodes.new('ShaderNodeEmission'), 'c': m['klass']})
     return out
 
 
@@ -202,7 +221,7 @@ def mode(ns, what):
 
 def lowmesh(hi):
     lo = hi.copy(); lo.data = hi.data.copy(); lo.name = 'lod0'; bpy.context.scene.collection.objects.link(lo)
-    kl = [m.get('klass', klass(m.name)) for m in hi.data.materials]
+    kl = [m['klass'] for m in hi.data.materials]
     bm = bmesh.new(); bm.from_mesh(lo.data)
     bmesh.ops.delete(bm, geom=[f for f in bm.faces if kl[f.material_index] == 'cabin'], context='FACES')
     if R.get('hidden', True):
@@ -255,7 +274,7 @@ def unwrap(lo, kl):
     # texels go where the eye goes: the underside and the arches get a third
     bm = bmesh.new(); bm.from_mesh(lo.data); u = bm.loops.layers.uv.active; top = max(v.co.z for v in bm.verts)
     for f in bm.faces:
-        k = .3 if f.normal.z < -.75 and f.calc_center_median().z < top * .3 else 1
+        k = .3 if CAR and f.normal.z < -.75 and f.calc_center_median().z < top * .3 else 1
         if k != 1:
             for l in f.loops: l[u].uv *= k
     bm.to_mesh(lo.data); bm.free()

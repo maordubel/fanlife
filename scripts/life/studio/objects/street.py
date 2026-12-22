@@ -63,7 +63,7 @@ def car(i, M, paint, n=0):
         o.data.materials.clear(); o.data.materials.append(carmat(i, paint)); o.matrix_world = M @ o.matrix_world
         for p in o.data.polygons: p.material_index = 0
     row = 0 if r.get('to', 1990) < 1978 else 6 if r.get('from', 1980) >= 2010 else 2 + n % 4
-    for end, (y, z, lean) in json.load(open(f'{OUT}/{i}.json')).get('plates', {}).items(): plate(M, y, z, lean, (n % 4, row))
+    for end, (y, z, lean) in (json.load(open(f'{OUT}/{i}.json')).get('plates') or {}).items(): plate(M, y, z, lean, (n % 4, row))
 
 
 ground('road', (.42, .4, .37) if not os.path.isdir(f'{SRC}/Asphalt026C') else (.8, .75, .7), .85, 3, (120, 60, .1), (0, 0, -.05), 'Asphalt026C')
@@ -76,6 +76,12 @@ sun.rotation_euler = Vector((-.62, .75, -.52)).to_track_quat('-Z', 'Y').to_euler
 if VIEW == 'one':
     for k, a in enumerate((28, 152, 90)): car(ids[0], Matrix.Translation((k * 4.6 - 4.6, 0, 0)) @ Matrix.Rotation(math.radians(a), 4, 'Z'), paint(ids[0], k), k)
     cam.data.lens = 50; look((0, -15.5, 3), (0, 0, .5)); asp = .34
+elif VIEW == 'row':
+    # street things and goods side by side, each from its front three-quarter, spaced by their own width
+    J = {i: json.load(open(f'{OUT}/{i}.json'))['size'] for i in ids}; x = 0; at = []
+    for i in ids: w_ = math.hypot(J[i][0], J[i][1]) + .25 * max(1, J[i][2] * .3); at.append(x + w_ / 2); x += w_
+    for k, i in enumerate(ids): car(i, Matrix.Translation((at[k] - x / 2, 0, 0)) @ Matrix.Rotation(math.radians(24), 4, 'Z'), paint(i, k), k)
+    top = max(J[i][2] for i in ids); cam.data.lens = 60; asp = min(1.2, (top + .5) / x * 1.05 + .06); look((0, -x * 1.68 - .6, top * .5 + x * .22), (0, 0, top * .45))
 else:
     n = len(ids); per = math.ceil(n / 2) if VIEW == 'line' else 1; ang = math.radians(38)
     for k, i in enumerate(ids): car(i, Matrix.Translation(((k % per - (per - 1) / 2) * 3.3, (k // per) * 7.2, .0 if k // per == 0 else 0)) @ Matrix.Rotation(ang, 4, 'Z'), paint(i, k // per + k), k)

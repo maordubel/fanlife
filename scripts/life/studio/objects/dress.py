@@ -91,7 +91,7 @@ gl = on('glass').astype(np.float32); cabin = np.clip(C * R.get('cabin', .3), 0, 
 albedo = albedo * (1 - gl[..., None]) + cabin * gl[..., None]; rough = np.where(gl > 0, .07, rough); metal = np.where(gl > 0, 0, metal)
 W = R.get('wear', 1); top = H[hit].max()
 n1, n2, n3 = noise(1.3, 1), noise(9, 2), noise(34, 3, 3)
-up = np.clip(N[..., 2], 0, 1); low = 1 - step(.18, .78, H); cor = np.clip(1 - ao, 0, 1)
+up = np.clip(N[..., 2], 0, 1); low = 1 - step(R.get('low', .78) * .23, R.get('low', .78), H); cor = np.clip(1 - ao, 0, 1)
 fade = paint * step(.45, .95, up) * (.25 + .75 * step(.35, .7, n1)) * .2 * W
 dust = np.clip(up * .10 * step(.3, .75, n1) + low * (.25 + .9 * step(.35, .72, n2 * .6 + n1 * .4)) * .5 + cor ** 2 * .22, 0, .8) * W * (1 - gl * .55) * (.75 + .5 * n3)
 dust = np.clip(dust * (1 - .55 * on('tyre')), 0, .82) * hit; rain = step(.52, .8, noise(5, 4)) * (1 - up) * .12 * W * paint
