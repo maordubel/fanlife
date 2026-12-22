@@ -1791,6 +1791,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
       boxRef.current = openBox(storeRef.current)
       failRef.current = e => { const why = String((e as Error)?.stack ?? e).slice(0, 1200); boxRef.current?.step('fail', {why}); if (owner && !rehearsal) sendBox(boxReport(club.id, 'the picture failed', readBox(storeRef.current), dev)) }
       if (on.spare) noteGpuHurt()
+      if (on.raised && !on.lowered) writeSettings(storeRef.current, on.settings)
       if (on.lowered) { writeSettings(storeRef.current, on.settings); loweredRef.current = true }
       setSettings(p.settings); setTouch(p.coarse); setCoarse(p.coarse); setOsReduced(p.osReduced)
       setQualityEff(pickQuality({gpuDown: false, saved: p.settings.quality, asked: quality, coarse: p.coarse, district: !!district}))
