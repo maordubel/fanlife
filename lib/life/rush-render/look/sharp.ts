@@ -5,7 +5,7 @@
  * Now a phone starts at about 1.4, climbs to 1.7 when its frames are fast, and steps down as far as before when they are not.
  * It judges by half a second of frames without its longest, twice over above one pixel per pixel, so one long frame (a load, a compile, a tab coming back)
  * decides nothing, and a steady drop of every eighth frame does.
- * A step that proved too slow is left alone for a while, longer each time, so the picture never pumps between two of them.
+ * A step that proved too slow is left alone for a while, longer each time, so the picture does not keep pumping between two of them.
  */
 /** the sharpest a phone goes: about 34 MB of buffers on a 390x844 screen, against 12 before. 2 would be 47: not before a
  *  real iPhone has been measured */
@@ -36,8 +36,8 @@ const STALL_MS = 240
 const FAST_MS = 17.5
 /** near 60 frames a second is a must above one pixel per pixel; from there down the old line stands */
 const SLOW_SHARP_MS = 18, SLOW_MS = 24
-/** how long a step that failed is left alone: sharper than one pixel per pixel a minute, longer each time; softer, a moment */
-const REST_MS = 60_000, REST_SOFT_MS = 3_000
+/** how long a step that failed is left alone: sharper than one pixel per pixel a minute, softer a moment; both longer each time */
+const REST_MS = 60_000, REST_SOFT_MS = 3_000, REST_SOFT_MAX_MS = 15_000
 /** a step held this long is trusted again */
 const TRUST_MS = 120_000
 
@@ -59,7 +59,8 @@ export function sharpGovernor(l: SharpLadder, hurtNow: () => boolean = gpuHurt) 
     const to = Math.min(at + n, last)
     // every step he leaves is left alone for a while
     for (let i = at; i < to; i++) {
-      if (i < base) { until[i] = clock + REST_MS * 2 ** Math.min(fails[i]!, 4); fails[i]!++ } else until[i] = clock + REST_SOFT_MS
+      const k = 2 ** Math.min(fails[i]!++, 4)
+      until[i] = clock + (i < base ? REST_MS * k : Math.min(REST_SOFT_MS * k, REST_SOFT_MAX_MS))
     }
     move(to)
   }
@@ -87,6 +88,8 @@ export function sharpGovernor(l: SharpLadder, hurtNow: () => boolean = gpuHurt) 
       fast = 0
       const above = dpr(at) > 1.01
       if (mean <= (above ? SLOW_SHARP_MS : SLOW_MS)) { slow = 0; return at }
+      // a heavy scene (the gate, a full stand) goes straight back to one pixel per pixel; a mild one is asked twice
+      if (above && mean > SLOW_MS) { down(Math.max(1, base - at), mean); return at }
       if (above && ++slow < 2) return at
       if (at === base && clock < heldUntil && mean <= heldMs * 1.15) return at
       if (at < last) down(1, mean)
