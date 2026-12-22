@@ -1,9 +1,40 @@
 {
-  "frames": [
-    {"name": "hero-back-phone", "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=16:30", "screen": 3},
-    {"name": "hero-back-desk", "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=16:30", "w": 1366, "h": 768, "screen": 2},
-    {"name": "hero-back-phone-evening", "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=18:40", "screen": 3},
-    {"name": "dad-phone", "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=16:30", "screen": 3, "js": "(p => ({x: p.x, z: p.z + 2.2, heading: Math.PI}))(H.level.hood.people.find(p => p.id === 'dad') ?? H.level.hood.people[0])"},
-    {"name": "dad-desk", "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=16:30", "w": 1366, "h": 768, "screen": 2, "js": "(p => ({x: p.x, z: p.z + 2.2, heading: Math.PI}))(H.level.hood.people.find(p => p.id === 'dad') ?? H.level.hood.people[0])"}
-  ]
+ "frames": [
+  {
+   "name": "hero-back-phone",
+   "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=16:30",
+   "screen": 3,
+   "wait": 45000
+  },
+  {
+   "name": "hero-back-desk",
+   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=16:30",
+   "w": 1366,
+   "h": 768,
+   "screen": 2,
+   "wait": 45000
+  },
+  {
+   "name": "hero-back-phone-evening",
+   "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=18:40",
+   "screen": 3,
+   "wait": 45000
+  },
+  {
+   "name": "dad-phone",
+   "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=16:30",
+   "screen": 3,
+   "js": "(p => ({x: p.x, z: p.z + 2.2, heading: Math.PI}))(H.level.hood.people.find(p => p.id === 'dad') ?? H.level.hood.people[0])",
+   "wait": 45000
+  },
+  {
+   "name": "dad-desk",
+   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=16:30",
+   "w": 1366,
+   "h": 768,
+   "screen": 2,
+   "js": "(p => ({x: p.x, z: p.z + 2.2, heading: Math.PI}))(H.level.hood.people.find(p => p.id === 'dad') ?? H.level.hood.people[0])",
+   "wait": 45000
+  }
+ ]
 }
