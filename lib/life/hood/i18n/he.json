@@ -18181,5 +18181,21 @@
 "story.pay.led": "המתופף מוצא אותך בשורה. הוא זוכר מי הוביל את היציע.",
 "story.pay.led.late": "הוא מוחא כף בקצב בלי שאמרו לו. פעם לימדת את זה את כל היציע.",
 "story.pay.f15.made": "בשבת הדגלים יצאו יבשים. היציע לא יודע למי להודות.",
-"story.pay.f15.handed": "החזרת את זה לפני שמישהו חיכה לך. הדגלים יצאו בכל זאת."
+"story.pay.f15.handed": "החזרת את זה לפני שמישהו חיכה לך. הדגלים יצאו בכל זאת.",
+"city.quarter.ampelokipoi": "אמפלוקיפי",
+"city.quarter.exarchia": "אקסרחיה",
+"city.quarter.kentro": "מרכז העיר",
+"city.quarter.kypseli": "קיפסלי",
+"city.quarter.nea-filadelfeia": "נאה פילדלפיה",
+"city.quarter.piraeus": "פיראוס",
+"city.quarter.ampelokipoi.line": "הרחובות שלך, לאורך שדרות אלכסנדרס עד הלאופורוס.",
+"city.quarter.exarchia.line": "מאומוניה, על פני הפוליטכניון, אל הכיכר ואל מדרגות גבעת סטרפי.",
+"city.quarter.kentro.line": "תיסיו, מונסטיראקי, רחוב ארמו עד סינטגמה, וחזרה לאומוניה.",
+"city.quarter.kypseli.line": "מתחנת ויקטוריה אל העצים של פוקיונוס נגרי, השוק והכיכר.",
+"city.quarter.nea-filadelfeia.line": "מתחנת פריסוס אל הפינה של א.א.ק ואל החורשה שמאחוריה.",
+"city.quarter.piraeus.line": "הנמל, התיאטרון העירוני, פסאלימאני, והלאה לקאראיסקאקיס בנאו פאלירו.",
+"city.athens.line": "מהנמל ועד החורשה של נאה פילדלפיה. הקש על שכונה כדי לראות את הרחובות שלה. הכבישים מצוירים כפי שהם היום.",
+"city.athens.whole": "כל העיר",
+"city.athens.wait": "פותחים את המפה…",
+"city.athens.failed": "המפה לא נטענה. סגור ופתח שוב."
 }

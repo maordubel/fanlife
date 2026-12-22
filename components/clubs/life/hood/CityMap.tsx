@@ -8,6 +8,10 @@
  */
 import {useMemo, useState} from 'react'
 import {cityOf, groundAt, landmarkState, type CityProfile, type LatLon} from '@/lib/life/hood/city'
+import {isPilot} from '@/lib/life/hood/pilots'
+import {PLAN} from '@/lib/life/hood/map/athens'
+import type {AthensId} from '@/lib/life/hood/district/quarters'
+import {AthensPlan} from './AthensPlan'
 import css from './citymap.module.css'
 
 type W = (k: string, v?: Record<string, string>) => string
@@ -31,7 +35,10 @@ export function CityMap({w, club, year, canTravel, onDistrict, onTravel, onClose
   const p = cityOf(club)
   const nodes = useMemo(() => (p ? cityNodes(p, year, w) : []), [p, year, w])
   const [sel, setSel] = useState<string>('ground')
+  const [quarter, setQuarter] = useState<AthensId | null>(null)
   if (!p) return null
+  // Athens is drawn whole, quarter by quarter (rule life-athens-map); the other clubs of the city join after the pilots
+  const athens = p.city === 'athens' && isPilot(club)
   const o = p.home.at, pts = nodes.map(n => ({n, ...km(o, n.at)}))
   // the frame takes in the shore too, so a city by the sea shows its sea
   const g0 = km(o, groundAt(p, year).at), shores = p.water.flatMap(wa => wa.kind === 'sea' ? [{x: g0.x + Math.sin(wa.toward * Math.PI / 180) * (wa.shore + 0.5), y: g0.y + Math.cos(wa.toward * Math.PI / 180) * (wa.shore + 0.5)}] : [])
@@ -42,24 +49,24 @@ export function CityMap({w, club, year, canTravel, onDistrict, onTravel, onClose
     <section className={css.city} aria-label={w('hood.city.title')} data-life="hood-city-map">
       <header className={css.head}><h1>{w(`city.town.${p.city}`)}</h1><small>{w('hood.city.kicker', {year: String(year)})}</small></header>
       <div className={css.body}>
-        <svg className={css.svg} viewBox={`0 0 ${V} ${V}`} role="group" aria-label={w('hood.city.title')}>
-          <rect x="0" y="0" width={V} height={V} className={css.ground} />
-          {p.water.map(wa => wa.kind === 'sea'
-            ? <path key={wa.id} className={css.sea} d={seaPath(wa.toward, km(o, groundAt(p, year).at), wa.shore, X, Y, V)} />
-            : null)}
-          <circle cx={X(0)} cy={Y(0)} r={ring} className={css.district} />
-          <text x={X(0)} y={Y(0) - ring - 1.5} className={css.districtLabel}>{w('hood.city.district')}</text>
-          {pts.map(({n, x, y}) => (
-            <g key={n.id} className={css.node} data-kind={n.kind} data-on={n.id === sel} role="button" tabIndex={0} aria-label={n.name} aria-pressed={n.id === sel}
-              onClick={() => setSel(n.id)} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSel(n.id) } }}>
-              <circle cx={X(x)} cy={Y(y)} r={n.kind === 'ground' ? 3.4 : n.kind === 'home' ? 2.6 : 2.2} />
-              <text x={X(x)} y={Y(y) + 6.2}>{n.name}</text>
-            </g>
-          ))}
-        </svg>
+        {athens ? <AthensPlan w={w} year={year} sel={quarter} onSelect={setQuarter} /> : <svg className={css.svg} viewBox={`0 0 ${V} ${V}`} role="group" aria-label={w('hood.city.title')}>
+            <rect x="0" y="0" width={V} height={V} className={css.ground} />
+            {p.water.map(wa => wa.kind === 'sea'
+              ? <path key={wa.id} className={css.sea} d={seaPath(wa.toward, km(o, groundAt(p, year).at), wa.shore, X, Y, V)} />
+              : null)}
+            <circle cx={X(0)} cy={Y(0)} r={ring} className={css.district} />
+            <text x={X(0)} y={Y(0) - ring - 1.5} className={css.districtLabel}>{w('hood.city.district')}</text>
+            {pts.map(({n, x, y}) => (
+              <g key={n.id} className={css.node} data-kind={n.kind} data-on={n.id === sel} role="button" tabIndex={0} aria-label={n.name} aria-pressed={n.id === sel}
+                onClick={() => setSel(n.id)} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSel(n.id) } }}>
+                <circle cx={X(x)} cy={Y(y)} r={n.kind === 'ground' ? 3.4 : n.kind === 'home' ? 2.6 : 2.2} />
+                <text x={X(x)} y={Y(y) + 6.2}>{n.name}</text>
+              </g>
+            ))}
+          </svg>}
         <aside className={css.panel}>
-          <div className={css.card} aria-live="polite"><b>{cur.name}</b><p>{cur.line}</p></div>
-          <ul className={css.list}>{nodes.map(n => <li key={n.id}><button type="button" className="min-h-tap" data-kind={n.kind} aria-pressed={n.id === sel} onClick={() => setSel(n.id)}>{n.name}</button></li>)}</ul>
+          <div className={css.card} aria-live="polite">{athens ? <><b>{w(quarter ? `city.quarter.${quarter}` : 'city.town.athens')}</b><p>{w(quarter ? `city.quarter.${quarter}.line` : 'city.athens.line')}</p>{quarter && <button type="button" className={css.btn + ' min-h-tap'} onClick={() => setQuarter(null)}>{w('city.athens.whole')}</button>}</> : <><b>{cur.name}</b><p>{cur.line}</p></>}</div>
+          <ul className={css.list}>{athens ? PLAN.map(q => <li key={q.id}><button type="button" className="min-h-tap" aria-pressed={q.id === quarter} onClick={() => setQuarter(q.id)}>{w(`city.quarter.${q.id}`)}</button></li>) : nodes.map(n => <li key={n.id}><button type="button" className="min-h-tap" data-kind={n.kind} aria-pressed={n.id === sel} onClick={() => setSel(n.id)}>{n.name}</button></li>)}</ul>
           {!canTravel && <p className={css.note}>{w('hood.city.travel.none')}</p>}
           <div className={css.acts}>
             <button type="button" className={css.btn + ' min-h-tap'} data-life="hood-city-district" onClick={onDistrict}>{w('hood.city.btn.district')}</button>

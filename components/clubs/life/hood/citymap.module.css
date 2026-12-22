@@ -29,6 +29,25 @@
 .btn { min-block-size: 48px; border: 1px solid var(--lg-line); border-radius: 14px; background: var(--lg-navy-2); color: var(--lg-cream); font-family: var(--lg-head); font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; }
 .btn:disabled { opacity: .45; }
 .main { background: var(--lg-accent); border-color: var(--lg-accent); color: var(--lg-on-accent); }
+/* Athens on one plan (AthensPlan.tsx) */
+.plan { position: relative; min-block-size: 0; border-radius: 14px; overflow: hidden; }
+.planSvg { display: block; inline-size: 100%; block-size: 100%; min-block-size: 46vh; touch-action: none; user-select: none; }
+.planWait { position: absolute; inset-block-start: 40%; inset-inline: 0; margin: 0; text-align: center; font-size: .9rem; color: var(--life-map-ink); }
+.planTools { position: absolute; inset-block-end: 10px; inset-inline-end: 10px; display: grid; gap: 6px; }
+.planTools button { inline-size: 44px; min-block-size: 44px; border: 1px solid var(--lg-line); border-radius: 12px; background: var(--lg-navy); color: var(--lg-cream); font-size: 1.25rem; }
+.osm { position: absolute; inset-block-end: 4px; inset-inline-start: 8px; font-size: .68rem; color: var(--life-map-ink); }
+.line { stroke: var(--life-map-tree-dark); }
+.line[data-line='2'] { stroke: var(--life-map-signal); }
+.line[data-line='3'] { stroke: var(--life-map-sea-deep); }
+.stop { fill: var(--life-map-paper); stroke: var(--life-map-ink); stroke-width: 1; pointer-events: none; }
+.quarter { cursor: pointer; outline: none; }
+.quarterPin { pointer-events: none; }
+.quarterPin line { stroke: var(--life-map-ink); stroke-width: 1.2; }
+.quarterPin circle { fill: var(--lg-accent); stroke: var(--life-map-paper); stroke-width: 1.5; }
+.quarter text { font-size: 12px; text-anchor: middle; fill: var(--life-map-paper); font-family: var(--lg-body); font-weight: 700; }
+.quarterSign { fill: var(--life-map-ink); stroke: var(--life-map-paper); stroke-width: 1; }
+.quarter[data-on='true'] .quarterSign, .quarter:focus-visible .quarterSign { fill: var(--lg-accent); }
+.quarter[data-on='true'] text, .quarter:focus-visible text { fill: var(--lg-on-accent); }
 @media (max-height: 480px) and (orientation: landscape) { .body { grid-template-rows: none; grid-template-columns: minmax(0, 1fr) 18rem; } .svg { max-block-size: none; } }
 @media (min-width: 900px) {
   .city { padding: 28px 40px; }
