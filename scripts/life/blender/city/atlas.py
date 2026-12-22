@@ -320,7 +320,7 @@ def cutouts():
     def greens(k, cs): return [P(f'{k}{i}', col=c, rough=.45 if k == 'fic' else .6, mottle=.22) for i, c in enumerate(cs)]
     twig = P('twig', col='#5b4c3a', rough=.9)
     fic = greens('fic', ['#33491f', '#3f5a26', '#4d6b2e', '#5c7a38', '#2c401d', '#6b8440']); shr = greens('shr', ['#46602f', '#587339', '#6c8646', '#3a5128']); pal = greens('pal', ['#5a6b35', '#6b7a3f', '#4b5c2d', '#837f4c'])
-    bou = greens('bou', ['#9c2f55', '#b03e66', '#86264a', '#c45a7c']); ger = greens('ger', ['#a8322f', '#c0473d', '#8e2927'])
+    bou = greens('bou', ['#8f2b4d', '#a2385c', '#742142', '#b04d6c']); ger = greens('ger', ['#a8322f', '#c0473d', '#8e2927'])
     def spray(n, mats, L, W, twigs, per, spread, droop=0.0, origin=(.5, .02), flowers=None, fk=0.0, len_=.9, dens=1.0):
         """twigs fanned from a foot, leaves along them, some shoots off the twigs"""
         x, y, w, h = T[n]; ms = [leafmesh(L, W, m) for m in mats]; fs = [leafmesh(.045, .036, m, .3, .2) for m in flowers or []]
@@ -344,7 +344,7 @@ def cutouts():
                 for s in (-1, 1): shoot(pts[j], a + s * q.uniform(.5, .9), lim * .36, per * .45, 0)
     spray('ficusA', fic, .085, .042, 5, 22, 2.6); spray('ficusB', fic, .08, .04, 6, 20, 3.1, .02)
     spray('shrubA', shr, .075, .034, 6, 20, 2.4); spray('shrubB', shr + fic[2:4], .10, .032, 7, 18, 2.8)
-    spray('bougA', shr, .055, .03, 6, 26, 2.9, .02, flowers=bou, fk=.62); spray('bougB', shr, .055, .03, 5, 30, 1.3, .0, (.5, .02), bou, .5)
+    spray('bougA', shr, .055, .03, 6, 26, 2.9, .02, flowers=bou, fk=.5); spray('bougB', shr, .055, .03, 5, 30, 1.3, .0, (.5, .02), bou, .5)
     spray('gerA', shr, .05, .045, 7, 9, 2.6, flowers=ger, fk=.35, len_=.85); spray('gerB', shr, .05, .045, 7, 9, 2.6, flowers=bou, fk=.3, len_=.85); spray('fernA', pal[:3], .16, .022, 9, 12, 2.9, .06)
     spray('cypress', greens('cyp', ['#2f3f24', '#3a4c2b', '#465a33']), .06, .014, 9, 34, 1.5, len_=.96, dens=1.3)
     x, y, w, h = T['vine']; vm = [leafmesh(.06, .05, m) for m in shr + fic[2:4]]     # hangs from the top edge
