@@ -66,7 +66,7 @@ export const yesScene = {
       week(g, p.x * W, p.y * H + 10 * u, 28 * u, [], j.night, LOOK.inkBlue, u)
     }
     if (s.held === null && !s.done && s.t < 5) { const k = (now * 0.7) % 1; g.strokeStyle = alpha(LOOK.paper, 0.5 * (1 - k)); g.lineWidth = 4 * u; g.setLineDash([10 * u, 10 * u]); g.beginPath(); g.moveTo(W * jobX(0), H * (YES.jobY + 0.1)); g.lineTo(W * jobX(0), H * (YES.jobY + 0.1 + 0.25 * k)); g.stroke(); g.setLineDash([]) }
-    vignette(g, W, H, 0.45); grain(g, W, H, Math.floor(now * 24), 0.04)
+    vignette(g, W, H, 0.45); grain(g, W, H, 0.04)
   },
 }
 
@@ -122,7 +122,7 @@ export const deskScene = {
       verdictMark(g, W * 0.15, H * 0.56, 30 * u, true, alpha(ink.accent, 0.3 + 0.7 * (s.dx < 0 ? k : 0)))
       g.strokeStyle = alpha(LOOK.paper, 0.3 + 0.7 * (s.dx > 0 ? k : 0)); g.lineWidth = 6 * u; g.beginPath(); g.ellipse(W * 0.85, H * 0.56, 30 * u, 22 * u, 0, 0, TAU); g.stroke()
     }
-    vignette(g, W, H, 0.45); grain(g, W, H, Math.floor(now * 24), 0.04)
+    vignette(g, W, H, 0.45); grain(g, W, H, 0.04)
   },
 }
 
@@ -156,7 +156,7 @@ export const fanzineScene = {
     shade(g, 10, 6, 0.5); g.strokeStyle = LOOK.chrome; g.lineWidth = 7 * u; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -90 * u); g.moveTo(0, 0); g.lineTo(-10 * u, -88 * u); g.stroke(); noShadow(g)
     g.strokeStyle = LOOK.stampRed; g.lineWidth = 7 * u; g.beginPath(); g.arc(-8 * u, 22 * u, 16 * u, 0, TAU); g.stroke(); g.beginPath(); g.arc(14 * u, 20 * u, 16 * u, 0, TAU); g.stroke()
     g.restore()
-    vignette(g, W, H, 0.4); grain(g, W, H, Math.floor(now * 24), 0.04)
+    vignette(g, W, H, 0.4); grain(g, W, H, 0.04)
   },
 }
 
@@ -195,6 +195,6 @@ export const printScene = {
     disc(g, W / 2 + s.tilt * 30 * u, sy - 37 * u, 7 * u, lvl > 0.7 ? ink.accent : LOOK.stampRed)
     // the steady band of speed, as a hint down the right edge: two marks per second
     if (s.strokes === 0 && !s.last) { const k = (now * 0.8) % 1; g.fillStyle = alpha(LOOK.paper, 0.6 * (1 - k)); const ay = y0 + (y1 - y0) * k; g.beginPath(); g.moveTo(W * 0.08, ay + 20 * u); g.lineTo(W * 0.04, ay); g.lineTo(W * 0.12, ay); g.closePath(); g.fill() }
-    vignette(g, W, H, 0.45); grain(g, W, H, Math.floor(now * 24), 0.04)
+    vignette(g, W, H, 0.45); grain(g, W, H, 0.04)
   },
 }
