@@ -68,6 +68,8 @@ export function sharpGovernor(l: SharpLadder, hurtNow: () => boolean = gpuHurt) 
     }
     move(to)
   }
+  /** a heavy scene goes straight back to one pixel per pixel; a step only just tried, to the one that held */
+  const tooSharp = (ms: number) => down(climbed && clock - since < TRY_MS ? 1 : Math.max(1, base - at), ms)
   return {
     get at() { return at },
     step(ms: number): number {
@@ -79,6 +81,13 @@ export function sharpGovernor(l: SharpLadder, hurtNow: () => boolean = gpuHurt) 
       win.push(ms)
       // far too slow is seen in a sixth of a window
       if (win.length === 5 && Math.min(...win) > 55 && at < last) { down(3, ms); return at }
+      // a window counts frames, so a slowed phone fills it slowly: above one pixel per pixel half a second is enough to know
+      const sum = win.reduce((a, b) => a + b, 0)
+      if (win.length < WINDOW && dpr(at) > 1.01 && win.length >= 10 && sum > 500) {
+        const quick = [...win].sort((a, b) => a - b).slice(0, -2)
+        const m = quick.reduce((a, b) => a + b, 0) / quick.length
+        if (m > SLOW_MS) { tooSharp(m); return at }
+      }
       if (win.length < WINDOW) return at
       const mean = win.sort((a, b) => a - b).slice(0, WINDOW - 1).reduce((a, b) => a + b, 0) / (WINDOW - 1)
       win = []
@@ -92,9 +101,8 @@ export function sharpGovernor(l: SharpLadder, hurtNow: () => boolean = gpuHurt) 
       fast = 0
       const above = dpr(at) > 1.01
       if (mean <= (above ? SLOW_SHARP_MS : SLOW_MS)) { slow = 0; return at }
-      // a heavy scene (the gate, a full stand) goes straight back to one pixel per pixel, a step only just tried goes back to
-      // the one that held; a mild one is asked twice
-      if (above && mean > SLOW_MS) { down(climbed && clock - since < TRY_MS ? 1 : Math.max(1, base - at), mean); return at }
+      // the gate, a full stand: at once; a mildly slow window is asked twice
+      if (above && mean > SLOW_MS) { tooSharp(mean); return at }
       if (above && ++slow < 2) return at
       if (at === base && clock < heldUntil && mean <= heldMs * 1.15) return at
       if (at < last) down(1, mean)

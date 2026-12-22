@@ -83,7 +83,7 @@ describe('LIFE · the phone picks its sharpness by its real speed', () => {
   it('walking into a heavy scene gives its sharpness up at once', () => {
     const p = phone().run(60, fast)
     expect(p.now()).toBe(1.7)
-    expect(p.run(1.6, queue(d => 8 + 16 * d * d)).now()).toBeLessThanOrEqual(1)
+    expect(p.run(1.2, queue(d => 8 + 16 * d * d)).now()).toBeLessThanOrEqual(1)
   })
   it('a slow phone steps down until it holds', () => {
     expect(phone().run(30, d => vsync(4 + 20 * d * d)).now()).toBeLessThanOrEqual(0.72)
