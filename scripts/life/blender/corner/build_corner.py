@@ -288,6 +288,20 @@ def facade(name, origin, ry, width, storeys, pm, bays, seed, balcony_rows=(), sh
         put(box(f'{name}-door', (1.1, 0.08, 2.3), (cx, 0.22, 1.15 + 0.15), M['door']))
         put(box(f'{name}-doorframe', (1.36, 0.12, 2.5), (cx, 0.27, 1.25 + 0.15), M['frame']))
         put(box(f'{name}-step', (1.6, 0.45, 0.15), (cx, -0.2, 0.075), M['concrete'], bevel=0.01))
+        # the entrance at arm's length (owner's frame 12: bare boxes): panelled door, its handle and lock, a bell panel
+        # with buttons and name slots, a wall lamp on a bracket, a worn threshold and a second step
+        for pz in (0.75, 1.75):
+            put(box(f'{name}-panel{pz}', (0.8, 0.03, 0.7), (cx, 0.17, pz + 0.15), M['door'], bevel=0.008))
+        put(cyl(f'{name}-handle', 0.012, 0.14, (cx + 0.4, 0.13, 1.18), M['chrome'], rot=(0, math.pi / 2, 0), n=10))
+        put(cyl(f'{name}-rose', 0.03, 0.02, (cx + 0.42, 0.17, 1.18), M['chrome'], rot=(math.pi / 2, 0, 0), n=12))
+        put(cyl(f'{name}-lock', 0.018, 0.02, (cx + 0.42, 0.17, 1.32), M['chrome'], rot=(math.pi / 2, 0, 0), n=10))
+        put(box(f'{name}-bell', (0.16, 0.03, 0.34), (cx + 0.95, -0.015, 1.45), M['tin'], bevel=0.004))
+        for j in range(6):
+            put(box(f'{name}-bellb{j}', (0.03, 0.02, 0.03), (cx + 0.9, -0.035, 1.33 + j * 0.045), M['iron']))
+            put(box(f'{name}-belln{j}', (0.07, 0.01, 0.025), (cx + 0.97, -0.033, 1.33 + j * 0.045), M['frame']))
+        put(box(f'{name}-lampbr', (0.04, 0.3, 0.04), (cx, -0.15, 2.95), M['iron']))
+        put(cyl(f'{name}-lampsh', 0.13, 0.2, (cx, -0.3, 2.9), M['frame'], n=16))
+        put(box(f'{name}-step2', (1.9, 0.7, 0.12), (cx, -0.45, 0.0), M['concrete'], bevel=0.01))
     if shop:
         # a shop front with a rolled shutter half down
         put(box(f'{name}-shopglass', (width * 0.7, 0.04, 2.6), (width / 2, 0.3, 1.5), M['glass']))
