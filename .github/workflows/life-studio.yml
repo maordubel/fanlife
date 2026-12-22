@@ -9,7 +9,7 @@ on:
     paths: ['scripts/life/studio/jobs.json']
 permissions:
   contents: write
-concurrency: {group: 'life-studio-${{ github.ref }}', cancel-in-progress: true}
+concurrency: {group: 'life-studio-${{ github.ref }}', cancel-in-progress: false}
 env:
   BLENDER: 4.2.9
 jobs:
