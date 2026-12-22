@@ -134,8 +134,8 @@ export function ShopFloor(p: ShopFloorProps) {
       <i aria-hidden="true" /><span>{kindLine(near.good)}</span><strong>{name(near.good)}</strong><em>{near.good.real ? w('hood.floor.tag.from', {price: realPrice(near.good.real.price, near.good.real.currency, lang)}) : near.good.item!.owned ? w('hood.floor.tag.owned') : coins(near.good.item!.price)}</em>
     </div>}
     {free && shop && (floor.bags[shop].length > 0 || (shop === 'fanlife' && floor.bags.real.length > 0)) && <div className={f.arm} data-life="hood-floor-arm">
-      {floor.bags[shop].length > 0 && <button type="button" data-life="hood-floor-btn-counter" onClick={() => walk('counter')}><b>{floor.bags[shop].length}</b>{w('hood.floor.counter')}</button>}
-      {shop === 'fanlife' && floor.bags.real.length > 0 && <button type="button" data-life="hood-floor-btn-real-bag" data-real onClick={() => send({t: 'terminal'})}><b>{floor.bags.real.length}</b>{w('hood.floor.real.bag')}</button>}
+      {floor.bags[shop].length > 0 && <button type="button" data-life="hood-floor-btn-counter" onClick={() => walk('counter')} className="min-h-tap"><b>{floor.bags[shop].length}</b>{w('hood.floor.counter')}</button>}
+      {shop === 'fanlife' && floor.bags.real.length > 0 && <button type="button" data-life="hood-floor-btn-real-bag" data-real onClick={() => send({t: 'terminal'})} className="min-h-tap"><b>{floor.bags.real.length}</b>{w('hood.floor.real.bag')}</button>}
     </div>}
 
     {floor.view === 'hand' && hand && <>
@@ -145,11 +145,11 @@ export function ShopFloor(p: ShopFloorProps) {
         <header className={f.head}><div><span className={f.kind} data-real={!!hand.real}>{kindLine(hand)}</span><h2>{name(hand)}</h2></div><p className={f.price}>{cost(hand)}</p></header>
         <p className={f.fine}>{hand.real ? w('hood.floor.turn') : <>{w('hood.floor.turn')} · {w('hood.floor.pocket', {n: coins(store?.money ?? 0)})}</>}</p>
         <div className={f.acts}>
-          {hand.real ? <button type="button" data-life="hood-floor-btn-details" className={f.main} data-real onClick={() => { p.cue('click'); send({t: 'details'}) }}>{w('hood.floor.details')}</button>
-            : hand.item!.owned ? null : <button type="button" data-life="hood-floor-btn-arm-in" className={f.main} disabled={!shop || floor.bags[shop].includes(hand.key)} onClick={() => { p.cue('pickup'); send({t: 'arm', age: p.age}) }}>{w(shop && floor.bags[shop].includes(hand.key) ? 'hood.floor.arm.in' : 'hood.floor.arm')}</button>}
-          {(GARMENT.has(hand.form) || hand.form === 'scarf' || hand.form === 'cap') && <button type="button" data-life="hood-floor-btn-mirror" onClick={() => walk('mirror')}>{w('hood.floor.mirror')}</button>}
-          {!hand.real && <button type="button" data-life="hood-floor-btn-details" onClick={() => { p.cue('click'); send({t: 'details'}) }}>{w('hood.floor.details')}</button>}
-          <button type="button" data-life="hood-floor-btn-back" onClick={putBack}>{w('hood.floor.back')}</button>
+          {hand.real ? <button type="button" data-life="hood-floor-btn-details" className={f.main + ' min-h-tap'} data-real onClick={() => { p.cue('click'); send({t: 'details'}) }}>{w('hood.floor.details')}</button>
+            : hand.item!.owned ? null : <button type="button" data-life="hood-floor-btn-arm-in" className={f.main + ' min-h-tap'} disabled={!shop || floor.bags[shop].includes(hand.key)} onClick={() => { p.cue('pickup'); send({t: 'arm', age: p.age}) }}>{w(shop && floor.bags[shop].includes(hand.key) ? 'hood.floor.arm.in' : 'hood.floor.arm')}</button>}
+          {(GARMENT.has(hand.form) || hand.form === 'scarf' || hand.form === 'cap') && <button type="button" data-life="hood-floor-btn-mirror" onClick={() => walk('mirror')} className="min-h-tap">{w('hood.floor.mirror')}</button>}
+          {!hand.real && <button type="button" data-life="hood-floor-btn-details" onClick={() => { p.cue('click'); send({t: 'details'}) }} className="min-h-tap">{w('hood.floor.details')}</button>}
+          <button type="button" data-life="hood-floor-btn-back" onClick={putBack} className="min-h-tap">{w('hood.floor.back')}</button>
         </div>
       </Panel></>}
 
@@ -160,11 +160,11 @@ export function ShopFloor(p: ShopFloorProps) {
         {hand.src && <Shot src={hand.src} alt={name(hand)} none={w('hood.floor.pic.none')} />}
         {hand.item!.owned && <p className={f.fine}>{w('hood.shop.owned')}</p>}
         <div className={f.acts}>
-          {shop === 'club' && store?.window?.item.key === hand.key && store.window.hold && <button type="button" data-life="hood-floor-btn-hold" onClick={() => { if (hand.item?.type === 'shirt') p.onReserve(hand.item.kit.year) }}>{w('hood.floor.hold')}</button>}
+          {shop === 'club' && store?.window?.item.key === hand.key && store.window.hold && <button type="button" data-life="hood-floor-btn-hold" onClick={() => { if (hand.item?.type === 'shirt') p.onReserve(hand.item.kit.year) }} className="min-h-tap">{w('hood.floor.hold')}</button>}
           {shop === 'club' && store?.window?.item.key === hand.key && store.window.until !== undefined && <p className={f.fine}>{w('hood.floor.held')}</p>}
-          {shop === 'club' && <button type="button" data-life="hood-floor-btn-archive" onClick={p.onArchive}>{w('hood.floor.archive')}</button>}
-          {shop && hand.item && canPrint(hand.item, shop) && <button type="button" data-life="hood-floor-btn-print" onClick={() => { const k = hand.key; send({t: 'back'}); p.onPrint(shop, k) }}>{w('hood.floor.print')}</button>}
-          <button type="button" data-life="hood-floor-btn-close" className={f.main} onClick={close}>{w('hood.floor.close')}</button>
+          {shop === 'club' && <button type="button" data-life="hood-floor-btn-archive" onClick={p.onArchive} className="min-h-tap">{w('hood.floor.archive')}</button>}
+          {shop && hand.item && canPrint(hand.item, shop) && <button type="button" data-life="hood-floor-btn-print" onClick={() => { const k = hand.key; send({t: 'back'}); p.onPrint(shop, k) }} className="min-h-tap">{w('hood.floor.print')}</button>}
+          <button type="button" data-life="hood-floor-btn-close" className={f.main + ' min-h-tap'} onClick={close}>{w('hood.floor.close')}</button>
         </div>
       </Panel>)}
 
@@ -172,11 +172,11 @@ export function ShopFloor(p: ShopFloorProps) {
       <header className={f.head}><div><span className={f.kind} data-real={!!lead?.real}>{w('hood.floor.glass')}</span><h2>{lead ? name(lead) : w('hood.floor.glass')}</h2></div>{lead && <p className={f.price}>{cost(lead)}</p>}</header>
       <p className={f.fine}>{w(!lead ? 'hood.floor.glass.none' : lead.item?.owned ? 'hood.floor.glass.own' : 'hood.floor.glass.on')}</p>
       <div className={f.acts}>
-        {hand?.item && !hand.item.owned && shop && !floor.bags[shop].includes(hand.key) && <button type="button" data-life="hood-floor-btn-arm" className={f.main} onClick={() => { p.cue('pickup'); send({t: 'arm', age: p.age}) }}>{w('hood.floor.arm')}</button>}
-        {hand?.real && <button type="button" data-life="hood-floor-btn-details" className={f.main} data-real onClick={() => send({t: 'details'})}>{w('hood.floor.details')}</button>}
-        {hand?.item?.type === 'shirt' && hand.item.owned && <button type="button" data-life="hood-floor-btn-glass-wear" className={f.main} onClick={() => { if (hand.item?.type === 'shirt') p.onWear(hand.item.kit.year); send({t: 'back'}) }}>{w('hood.floor.glass.wear')}</button>}
-        {hand && <button type="button" data-life="hood-floor-btn-back" onClick={putBack}>{w('hood.floor.back')}</button>}
-        {!hand && <button type="button" data-life="hood-floor-btn-glass-done" className={f.main} onClick={() => send({t: 'back'})}>{w('hood.floor.glass.done')}</button>}
+        {hand?.item && !hand.item.owned && shop && !floor.bags[shop].includes(hand.key) && <button type="button" data-life="hood-floor-btn-arm" className={f.main + ' min-h-tap'} onClick={() => { p.cue('pickup'); send({t: 'arm', age: p.age}) }}>{w('hood.floor.arm')}</button>}
+        {hand?.real && <button type="button" data-life="hood-floor-btn-details" className={f.main + ' min-h-tap'} data-real onClick={() => send({t: 'details'})}>{w('hood.floor.details')}</button>}
+        {hand?.item?.type === 'shirt' && hand.item.owned && <button type="button" data-life="hood-floor-btn-glass-wear" className={f.main + ' min-h-tap'} onClick={() => { if (hand.item?.type === 'shirt') p.onWear(hand.item.kit.year); send({t: 'back'}) }}>{w('hood.floor.glass.wear')}</button>}
+        {hand && <button type="button" data-life="hood-floor-btn-back" onClick={putBack} className="min-h-tap">{w('hood.floor.back')}</button>}
+        {!hand && <button type="button" data-life="hood-floor-btn-glass-done" className={f.main + ' min-h-tap'} onClick={() => send({t: 'back'})}>{w('hood.floor.glass.done')}</button>}
       </div>
     </Panel></>}
 
@@ -186,8 +186,8 @@ export function ShopFloor(p: ShopFloorProps) {
       {bill.items.length > 0 && <dl className={f.sum}><div><dt>{w('hood.floor.total')}</dt><dd>{coins(bill.total)}</dd></div><div><dt>{w('hood.floor.left')}</dt><dd>{coins(Math.max(0, bill.after))}</dd></div></dl>}
       {bill.items.length > 0 && !bill.ok && <p className={f.fine} role="alert">{w('hood.floor.short', {n: coins(bill.total - bill.before)})}</p>}
       <div className={f.acts}>
-        {bill.items.length > 0 && <button type="button" data-life="hood-floor-btn-pay" className={f.main} disabled={!bill.ok} onClick={pay}>{w('hood.floor.pay', {n: coins(bill.total)})}</button>}
-        <button type="button" data-life="hood-floor-btn-keep" onClick={() => send({t: 'close'})}>{w('hood.floor.keep')}</button>
+        {bill.items.length > 0 && <button type="button" data-life="hood-floor-btn-pay" className={f.main + ' min-h-tap'} disabled={!bill.ok} onClick={pay}>{w('hood.floor.pay', {n: coins(bill.total)})}</button>}
+        <button type="button" data-life="hood-floor-btn-keep" onClick={() => send({t: 'close'})} className="min-h-tap">{w('hood.floor.keep')}</button>
       </div>
     </Panel>}
 
@@ -195,16 +195,16 @@ export function ShopFloor(p: ShopFloorProps) {
       <header className={f.head}><div><span className={f.kind}>{w(`hood.store.${sold.shop}`)} · {w('hood.floor.receipt')}</span><h2>{w('hood.floor.paid')}</h2></div><p className={f.price}><b>{coins(sold.total)}</b></p></header>
       <Lines items={sold.items} name={i => name({key: i.key, form: 'shirt', src: null, real: null, item: i})} coins={coins} />
       <dl className={f.sum}><div><dt>{w('hood.floor.left')}</dt><dd>{coins(sold.after)}</dd></div></dl>
-      <div className={f.acts}><button type="button" data-life="hood-floor-btn-bagit" className={f.main} onClick={leaveTill}>{w('hood.floor.bagit')}</button></div>
+      <div className={f.acts}><button type="button" data-life="hood-floor-btn-bagit" className={f.main + ' min-h-tap'} onClick={leaveTill}>{w('hood.floor.bagit')}</button></div>
     </Panel>}
 
     {floor.view === 'terminal' && <Panel label={w('hood.floor.real.title')} real life="hood-floor-terminal" tall>
       <header className={f.head}><div><span className={f.kind} data-real>{w('hood.floor.tag.real')}</span><h2>{w('hood.floor.real.bag')}</h2></div></header>
       {!goods.length ? <p className={f.fine}>{w('hood.floor.real.none')}</p> : !floor.bags.real.length ? <p className={f.fine}>{w('hood.floor.real.empty')}</p>
         : <ul className={f.reals}>{floor.bags.real.map(k => goods.find(g => g.key === k)).filter((g): g is RealGood => !!g).map(g => <li key={g.key}><img src={g.pic} alt="" width={64} height={64} decoding="async" /><span><b>{g.title}</b><em dir="ltr">{realPrice(g.price, g.currency, lang)}</em></span>
-          <button type="button" data-life="hood-floor-btn-real-buy" className={f.main} data-real onClick={() => p.onLeave(g.href)}>{w('hood.floor.real.buy')}</button><button type="button" data-life="hood-floor-btn-remove" className={f.x} aria-label={w('hood.floor.remove', {what: g.title})} onClick={() => send({t: 'drop', key: g.key})}><Cross /></button></li>)}</ul>}
+          <button type="button" data-life="hood-floor-btn-real-buy" className={f.main + ' min-h-tap'} data-real onClick={() => p.onLeave(g.href)}>{w('hood.floor.real.buy')}</button><button type="button" data-life="hood-floor-btn-remove" className={f.x + ' min-h-tap'} aria-label={w('hood.floor.remove', {what: g.title})} onClick={() => send({t: 'drop', key: g.key})}><Cross /></button></li>)}</ul>}
       {floor.bags.real.length > 0 && <p className={f.fine}>{w('hood.floor.real.sum')}</p>}
-      <div className={f.acts}><button type="button" data-life="hood-floor-btn-keep" onClick={close}>{w('hood.floor.keep')}</button></div>
+      <div className={f.acts}><button type="button" data-life="hood-floor-btn-keep" onClick={close} className="min-h-tap">{w('hood.floor.keep')}</button></div>
     </Panel>}
   </div>
 }
@@ -221,7 +221,7 @@ function Panel({label, life, real, tall, children}: {label: string; life: string
   return <section ref={box} tabIndex={-1} className={f.panel} role="dialog" aria-label={label} data-real={!!real} data-tall={!!tall} data-life={life}>{children}</section>
 }
 function Lines({items, name, coins, onDrop, dropWord}: {items: Item[]; name: (i: Item) => string; coins: (n: number) => string; onDrop?: (k: string) => void; dropWord?: (what: string) => string}) {
-  return <ul className={f.lines}>{items.map(i => <li key={i.key}>{i.type === 'shirt' ? <img src={i.kit.src} alt="" width={44} height={44} decoding="async" /> : <i data-acc={i.id} aria-hidden="true" />}<span>{name(i)}</span><b>{coins(i.price)}</b>{onDrop && <button type="button" className={f.x} aria-label={dropWord?.(name(i))} onClick={() => onDrop(i.key)}><Cross /></button>}</li>)}</ul>
+  return <ul className={f.lines}>{items.map(i => <li key={i.key}>{i.type === 'shirt' ? <img src={i.kit.src} alt="" width={44} height={44} decoding="async" /> : <i data-acc={i.id} aria-hidden="true" />}<span>{name(i)}</span><b>{coins(i.price)}</b>{onDrop && <button type="button" className={f.x + ' min-h-tap'} aria-label={dropWord?.(name(i))} onClick={() => onDrop(i.key)}><Cross /></button>}</li>)}</ul>
 }
 /** a picture with its three states: on its way, here, did not come */
 function Shot({src, alt, none}: {src: string; alt: string; none: string}) {
@@ -233,7 +233,7 @@ function RealPage({w, lang, g, inBag, canBag, onClose, onBag, onBuy}: {w: W; lan
   const [on, setOn] = useState(true), country = g.madeIn ? (() => { try { return new Intl.DisplayNames([lang], {type: 'region'}).of(g.madeIn!) ?? g.madeIn } catch { return g.madeIn } })() : null
   useEffect(() => { const s = () => setOn(navigator.onLine !== false); s(); window.addEventListener('online', s); window.addEventListener('offline', s); return () => { window.removeEventListener('online', s); window.removeEventListener('offline', s) } }, [])
   return <Panel label={g.title} real life="hood-floor-real" tall>
-    <button type="button" data-life="hood-floor-btn-close" className={f.x + ' ' + f.corner} aria-label={w('hood.floor.close')} onClick={onClose}><Cross /></button>
+    <button type="button" data-life="hood-floor-btn-close" className={f.x + ' ' + f.corner + ' min-h-tap'} aria-label={w('hood.floor.close')} onClick={onClose}><Cross /></button>
     <div className={f.gallery} style={{'--n': g.pics.length} as CSSProperties}>{g.pics.map((u, i) => <Shot key={u} src={u} alt={i ? `${g.title} ${i + 1}` : g.title} none={w('hood.floor.pic.none')} />)}</div>
     <header className={f.head}><div><span className={f.kind} data-real>{w(g.own ? 'hood.floor.real.own' : 'hood.floor.real.house')}</span><h2>{g.title}</h2></div>
       <p className={f.price}><b dir="ltr">{realPrice(g.price, g.currency, lang)}</b>{g.was !== null && <s dir="ltr">{realPrice(g.was, g.currency, lang)}</s>}</p></header>
@@ -243,7 +243,7 @@ function RealPage({w, lang, g, inBag, canBag, onClose, onBag, onBuy}: {w: W; lan
     </dl>
     {g.about && <p className={f.about} lang="en" dir="ltr">{g.about}</p>}
     <p className={f.fine}>{w(on ? 'hood.floor.real.note' : 'hood.floor.offline')}</p>
-    <div className={f.acts}><button type="button" data-life="hood-floor-btn-real-buy" className={f.main} data-real disabled={!on} onClick={onBuy}>{w('hood.floor.real.buy')}</button>
-      {canBag && <button type="button" data-life="hood-floor-btn-real-in" disabled={inBag} onClick={onBag}>{w(inBag ? 'hood.floor.real.in' : 'hood.floor.real.add')}</button>}</div>
+    <div className={f.acts}><button type="button" data-life="hood-floor-btn-real-buy" className={f.main + ' min-h-tap'} data-real disabled={!on} onClick={onBuy}>{w('hood.floor.real.buy')}</button>
+      {canBag && <button type="button" data-life="hood-floor-btn-real-in" disabled={inBag} onClick={onBag} className="min-h-tap">{w(inBag ? 'hood.floor.real.in' : 'hood.floor.real.add')}</button>}</div>
   </Panel>
 }
