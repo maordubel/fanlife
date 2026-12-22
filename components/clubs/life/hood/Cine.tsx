@@ -68,7 +68,7 @@ export function Cine({w, film, dress, signs, club, year, heroTop = null, lite, r
         }
         raf = requestAnimationFrame(tick)
       })
-    })
+    }).catch(() => { if (alive) done.current() }) // a film that cannot be built never holds the life up
     window.addEventListener('resize', fit)
     return () => { alive = false; cancelAnimationFrame(raf); window.clearTimeout(timerRef.current); window.removeEventListener('resize', fit); sound?.loop('cine', null); viewRef.current?.dispose(); viewRef.current = null }
     // a film is built once; its inputs do not change while it plays

@@ -192,7 +192,7 @@ export type Stage = {
    *  waited for: it fades in (look/wideCity.ts) */
   settle(capMs?: number): Promise<SettleReport>
   /** on a phone: the street's pictures leave the card while a film plays over it, and come back after */
-  rest(on: boolean): void
+  rest(on: boolean): Promise<void> | null
   /** the QA stand only: every shader program built so far, by name and the start of its key */
   programs(): string[]
   /** the QA stand only: every texture the scene's materials read now, by name or size */
@@ -2670,6 +2670,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     try { sendCut(t, picCap, whole, () => renderer.initTexture(t)) } catch { /* drawn on first use instead */ }
     return true
   }
+  const nextFrame = () => new Promise<void>(r => (typeof requestAnimationFrame === 'function' ? requestAnimationFrame(() => r()) : setTimeout(r, 0)))
   const streetPictures = () => { const ts: THREE.Texture[] = []; scene.traverse(o => { const m = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined; if (m) for (const x of Array.isArray(m) ? m : [m]) texOf(x, ts) }); return new Set(ts) }
   let resting = false
   const forgetCard = () => { uploaded = new WeakSet(); whole = new WeakSet() }
@@ -2677,15 +2678,21 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   if (picCap) { const again = () => { forgetCard(); if (!resting) for (const t of streetPictures()) upload(t) }; canvas.addEventListener('webglcontextrestored', again); keep({dispose: () => canvas.removeEventListener('webglcontextrestored', again)}) }
   /** a film plays over the street in a picture of its own: on a phone the street gives the card back until it ends (owner,
    *  22.12.2026: it falls in the film or in the street after it), then everything goes up again, cut, before it is drawn */
-  const rest = (on: boolean) => {
-    if (!picCap || on === resting) return
-    resting = on
-    if (on) { for (const t of streetPictures()) if (!(t as THREE.Texture & {isRenderTargetTexture?: boolean}).isRenderTargetTexture) t.dispose(); forgetCard(); composer.setSize(32, 32) }
-    else { applyScale(); for (const t of streetPictures()) upload(t) }
+  let restRun = 0
+  const rest = (on: boolean): Promise<void> | null => {
+    if (!picCap || (!on && !resting)) return null
+    const run = ++restRun
+    if (on) { resting = true; for (const t of streetPictures()) if (!(t as THREE.Texture & {isRenderTargetTexture?: boolean}).isRenderTargetTexture) t.dispose(); forgetCard(); composer.setSize(32, 32); return Promise.resolve() }
+    return (async () => {
+      await new Promise<void>(r => setTimeout(r, 250)) // the film's card is given back a moment after its picture closes
+      let n = 0
+      for (const t of streetPictures()) { if (run !== restRun) return; if (upload(t) && ++n % 6 === 0) await nextFrame() }
+      if (run === restRun) { applyScale(); resting = false } // the canvas is cleared last, and drawn again at once
+    })()
   }
+  keep({dispose: () => { restRun++ }})
   /** a person dressed since the last frame is drawn in this one (never hidden for it), so his pictures go up cut before it */
   const cutPeople = () => { if (picCap && warmOn && troupe) for (const r of troupe.roots()) if (r.visible && r.parent) sendUnder(r, picCap, uploaded, whole, t => { try { renderer.initTexture(t) } catch { /* drawn on first use instead */ } }) }
-  const nextFrame = () => new Promise<void>(r => (typeof requestAnimationFrame === 'function' ? requestAnimationFrame(() => r()) : setTimeout(r, 0)))
   // what has been through it and stands on the camera: a real piece takes over from its stand-in only then (look/props.ts)
   const settled = new WeakSet<THREE.Material>()
   scene.userData.settled = ((m) => !warmOn || settled.has(m)) as Settled

@@ -1189,7 +1189,17 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
   const [cine, setCine] = useState<{film: CineFilm; dress: CineDress; year: number | null; heroTop: {top: string; trim?: string} | null} | null>(null)
   useEffect(() => { boxRef.current?.step('screen ' + shell.screen + (cine ? ' ' + cine.film.id : '')) }, [shell.screen, cine])
   // (after the film's own picture has closed: the two are never on the card together)
-  useEffect(() => { try { stageRef.current?.rest?.(!!cine) } catch (e) { failRef.current?.(e) } }, [cine])
+  const inFilm = !!cine && shell.screen === 'film', redrawRef = useRef<(() => void) | null>(null)
+  useEffect(() => {
+    let back: Promise<void> | null = null
+    try { back = stageRef.current?.rest(inFilm) ?? null } catch (e) { failRef.current?.(e) }
+    if (inFilm || !back) return
+    // the loading card for the moment the street's pictures take to come back; then the still behind a panel is drawn again
+    let live = true
+    setRebuilding(true); boxRef.current?.step('street back')
+    void back.catch(e => failRef.current?.(e)).then(() => { boxRef.current?.step('street up'); redrawRef.current?.(); if (live) setRebuilding(false) })
+    return () => { live = false; setRebuilding(false) }
+  }, [inFilm])
   const playCine = useCallback((id: CineId, then: (() => void) | null) => {
     const ps = playRef.current.state, night = CINE_NIGHT[id] ? nights[CINE_NIGHT[id]!] ?? null : null
     const year = typeof club.born === 'number' ? club.born + CINE_AGE[id] : night?.year ?? null
@@ -1874,7 +1884,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
         setBootK(0.58)
         let settle: SettleReport | null = null
         const settled = st.settle ? st.settle().then(r => { settle = r }, () => undefined) : Promise.resolve()
-        settled.then(() => { box('settled'); return alive ? st.warm(k => { if (alive) setBootK(0.62 + 0.38 * k) }) : Promise.reject(new Error('gone')) }).then(r => { if (!alive) return; box('warm', {textures: r.textures, programs: r.programs, ms: r.ms}); warmRep.current = {...r, settle, boot: Math.round(performance.now() - bootT0.current), at: Math.round(performance.now() - t0)}; setBootK(1); setReady(true); setRebuilding(false) }, () => { if (alive) { setReady(true); setRebuilding(false) } }) } catch (e) { /* (said aloud on the QA stand: a street that cannot be drawn is a bug to read, not a card to shrug at) */ if (probe) console.error('life:stage', e); failRef.current?.(e); setError(true); setRebuilding(false) }
+        settled.then(() => { box('settled'); return alive ? st.warm(k => { if (alive) setBootK(0.62 + 0.38 * k) }) : Promise.reject(new Error('gone')) }).then(r => { if (!alive) return; box('warm', {textures: r.textures, programs: r.programs, ms: r.ms}); if (cineRef.current) void st.rest(true); warmRep.current = {...r, settle, boot: Math.round(performance.now() - bootT0.current), at: Math.round(performance.now() - t0)}; setBootK(1); setReady(true); setRebuilding(false) }, () => { if (alive) { setReady(true); setRebuilding(false) } }) } catch (e) { /* (said aloud on the QA stand: a street that cannot be drawn is a bug to read, not a card to shrug at) */ if (probe) console.error('life:stage', e); failRef.current?.(e); setError(true); setRebuilding(false) }
     }).catch(e => { if (alive) { failRef.current?.(e); setError(true); setRebuilding(false) } })
     const onResize = () => stageRef.current?.resize(canvas.clientWidth || window.innerWidth, canvas.clientHeight || window.innerHeight)
     window.addEventListener('resize', onResize)
@@ -1956,6 +1966,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
   useEffect(() => {
     let raf = 0, last = performance.now(), acc = 0, tick = 0, ph = '', kickNow = false, capSig = '', drawn = '', fno = 0, stepGap = 0, stepIn = 0, surface = 'street', cityCallIn = 25, crowdWas = 0
     const redraw = () => { drawn = '' }
+    redrawRef.current = redraw
     window.addEventListener('resize', redraw)
     const pad = (): Input => {
       const k = keys.current
