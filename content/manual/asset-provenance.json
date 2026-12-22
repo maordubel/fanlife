@@ -2664,7 +2664,7 @@
       "origin": "free-licence",
       "folder": "public/life/props",
       "sourceUrl": "https://polyhaven.com/license",
-      "sourceTitle": "Poly Haven — 43 מודלים ברישיון CC0, כל אחד מדף הפריט שלו ב־polyhaven.com/a/<שם>; הרשימה, היוצרים וה־SHA-256 של הקובץ המקורי ב־public/life/props/manifest.json. נבנה ב־scripts/life/props/build.mjs, 17.12.2026",
+      "sourceTitle": "Poly Haven — 43 מודלים ברישיון CC0, כל אחד מדף הפריט שלו ב־polyhaven.com/a/<שם>; הרשימה, היוצרים וה־SHA-256 של הקובץ המקורי ב־public/life/props/manifest.json. נבנה ב־scripts/life/props/build.mjs, 17.12.2026, ונבנה מחדש ב־22.12.2026",
       "treatment": [
         "simplify-mesh",
         "resize",

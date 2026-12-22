@@ -64,13 +64,14 @@ for (const p of PIECES) {
   const info = JSON.parse(fs.readFileSync(path.join(dir, 'info.json'), 'utf8')), tmp = `/tmp/props-${p.id}`
   const run = (...a) => execFileSync(G, a, {stdio: 'ignore'})
   run('copy', path.join(dir, gltf), `${tmp}.a.glb`); run('dedup', `${tmp}.a.glb`, `${tmp}.b.glb`); run('weld', `${tmp}.b.glb`, `${tmp}.c.glb`)
-  const ratio = Math.min(1, p.tris / info.polycount)
   // a mesh the 1% error bound will not bring down to its budget (a dense scan, a welded seam) is let looser, step by step
   const tris = async f => { let n = 0; for (const m of (await io.read(f)).getRoot().listMeshes()) for (const q of m.listPrimitives()) n += (q.getIndices()?.getCount() ?? q.getAttribute('POSITION').getCount()) / 3; return n }
+  // the budget is in triangles, and the shop's own count is often in faces of four corners: measure the file itself
+  const ratio = Math.min(1, p.tris / await tris(`${tmp}.c.glb`))
   if (ratio < 0.98) { for (const err of ['0.01', '0.04', '0.12', '0.3']) { run('simplify', `${tmp}.c.glb`, `${tmp}.d.glb`, '--ratio', String(ratio), '--error', err); if (await tris(`${tmp}.d.glb`) <= p.tris * 1.4) break } }
   else fs.copyFileSync(`${tmp}.c.glb`, `${tmp}.d.glb`)
   const built = Math.round(await tris(`${tmp}.d.glb`))
-  run('resize', `${tmp}.d.glb`, `${tmp}.e.glb`, '--width', String(p.px), '--height', String(p.px)); run('webp', `${tmp}.e.glb`, `${tmp}.f.glb`, '--quality', '82')
+  run('resize', `${tmp}.d.glb`, `${tmp}.e.glb`, '--width', String(p.px), '--height', String(p.px)); run('webp', `${tmp}.e.glb`, `${tmp}.f.glb`, '--quality', String(p.q ?? 82))
   run('meshopt', `${tmp}.f.glb`, `${tmp}.g.glb`, '--level', 'medium')
   const doc = await io.read(`${tmp}.g.glb`); let yellow = 0
   for (const m of doc.getRoot().listMaterials()) {
@@ -81,7 +82,7 @@ for (const p of PIECES) {
     const {data, info: ii} = await sharp(Buffer.from(t.getImage())).ensureAlpha().raw().toBuffer({resolveWithObject: true})
     if (p.recolour) recolour(data, p.recolour)
     const k = deyellow(data); yellow += k
-    if (k || p.recolour) t.setImage(new Uint8Array(await sharp(data, {raw: {width: ii.width, height: ii.height, channels: 4}}).webp({quality: 82}).toBuffer()))
+    if (k || p.recolour) t.setImage(new Uint8Array(await sharp(data, {raw: {width: ii.width, height: ii.height, channels: 4}}).webp({quality: p.q ?? 82}).toBuffer()))
   }
   await doc.transform(prune()); await io.write(path.join(OUT, `${p.id}.glb`), doc)
   const original = fs.readFileSync(path.join(dir, gltf))
