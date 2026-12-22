@@ -47,7 +47,7 @@ describe('the eleven club tracks', () => {
     })
     it('words for every key, short and with no year, score or club in them', () => {
       for (const m of missions) {
-        const keys = [`story.m.${m.id}.title`, `story.m.${m.id}.offer`, `story.m.${m.id}.again`, `story.m.${m.id}.done`, `story.m.${m.id}.c`, `story.m.${m.id}.aftermath`, ...m.approaches.map(a => `story.m.${m.id}.a.${a.id}`), ...m.complication!.choices.map(c => `story.m.${m.id}.c.${c.id}`), ...m.approaches.flatMap(a => a.steps.flatMap(s => s.do === 'talk' ? [s.say] : [])), (m.converge as {say: string}).say, ...m.aftermath.flatMap(e => 'keep' in e ? [`story.keep.${e.keep}`] : [])]
+        const keys = [`story.m.${m.id}.title`, `story.m.${m.id}.offer`, `story.m.${m.id}.again`, `story.m.${m.id}.done`, `story.m.${m.id}.c`, `story.m.${m.id}.aftermath`, ...m.approaches.map(a => `story.m.${m.id}.a.${a.id}`), ...m.complication!.choices.map(c => `story.m.${m.id}.c.${c.id}`), ...m.approaches.flatMap(a => a.steps.flatMap(s => s.do === 'talk' ? [s.say] : [])), ...(m.converge.do === 'talk' ? [m.converge.say] : []), ...m.aftermath.flatMap(e => 'keep' in e ? [`story.keep.${e.keep}`] : [])]
         const f = failOf(m); if (f.kind !== 'none') keys.push(f.words, f.hint!)
         for (const k of keys) {
           expect(k in STORY_WORDS, k).toBe(true)

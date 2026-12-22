@@ -1,0 +1,122 @@
+{
+ "slug": "derby2026_pregame",
+ "home": "Hapoel Tel Aviv",
+ "away": "Maccabi Tel Aviv",
+ "competition": "State Cup · round 8",
+ "venue": "Bloomfield",
+ "kickoff": "2026-12-27T20:00:00+02:00",
+ "derby": true,
+ "facts": [
+  {
+   "kind": "kickoff",
+   "text": "Sun 27.12.2026 20:00, Bloomfield; moved from Saturday at the police's request",
+   "official": true,
+   "sources": [
+    "https://www.maccabi-tlv.co.il/2026/12/",
+    "https://www.one.co.il/Article/542263.html"
+   ]
+  },
+  {
+   "kind": "context",
+   "text": "Postponed 24 hours; police expect about 27,000 fans amid large protests",
+   "sources": [
+    "https://www.one.co.il/Article/542263.html",
+    "https://0404.co.il/article/1201058"
+   ]
+  },
+  {
+   "kind": "stakes",
+   "text": "State Cup round 8, the first round with Premier League clubs",
+   "sources": [
+    "https://www.haaretz.co.il/sport/israel-soccer/2026-12-20/",
+    "https://www.i24news.co.il/news/sport/artc-0d014982"
+   ]
+  },
+  {
+   "kind": "form",
+   "text": "Maccabi arrive top of the Premier League",
+   "sources": [
+    "https://www.haaretz.co.il/sport/israel-soccer/2026-12-20/"
+   ]
+  },
+  {
+   "kind": "last_meeting",
+   "text": "29.10.2026 Toto Cup final, Bloomfield: Hapoel 3–2 Maccabi",
+   "sources": [
+    "https://jpost.com/israel-news/sports/article-913513",
+    "https://www.sportytrader.com/resultat-direct/maccabi-tel-aviv-hapoel-tel-aviv-8793414/"
+   ]
+  },
+  {
+   "kind": "meetings",
+   "text": "1933 final Maccabi 1–0; 1934 final Hapoel 3–2",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Tel_Aviv_derby",
+    "https://rsssf.org/tablesi/isracuphist.html"
+   ]
+  },
+  {
+   "kind": "meetings",
+   "text": "1.6.1983 final, Ramat Gan: Hapoel 3–2 (Ekhoiz, Sinai, Landau)",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Tel_Aviv_derby",
+    "https://sports.walla.co.il/item/3581027"
+   ]
+  },
+  {
+   "kind": "meetings",
+   "text": "1994 final: Maccabi 2–0",
+   "sources": [
+    "https://jpost.com/israel-news/sports/maccabi-tel-aviv-captures-israel-state-cup-title-670045",
+    "https://en.wikipedia.org/wiki/Tel_Aviv_derby"
+   ]
+  },
+  {
+   "kind": "meetings",
+   "text": "9.5.2001 semi-final: Maccabi 2–0, Dego 19, 23",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Tel_Aviv_derby",
+    "https://sports.walla.co.il/item/59572"
+   ]
+  },
+  {
+   "kind": "meetings",
+   "text": "14.1.2026 round of 16: 1–1, Maccabi 5–4 on penalties",
+   "sources": [
+    "https://sportsrabbi.com/en/?p=167795",
+    "https://www.maccabi-tlv.co.il/?p=333438"
+   ]
+  },
+  {
+   "kind": "decider",
+   "text": "2.6.2021 final: Hapoel equaliser deep in extra time disallowed after VAR; Maccabi 2–1 aet",
+   "sources": [
+    "https://sport1.maariv.co.il/israeli-soccer/national-cup/article/666849/",
+    "https://sports.walla.co.il/item/3439449"
+   ]
+  },
+  {
+   "kind": "streak",
+   "text": "Hapoel went from 26.4.2014 to 26.1.2026 without a derby win, broken 2–1 with two stoppage-time goals",
+   "sources": [
+    "https://sport1.maariv.co.il/israeli-soccer/ligat-haal/article/1759582/",
+    "https://sport1.maariv.co.il/israeli-soccer/ligat-haal/article/1759389/"
+   ]
+  },
+  {
+   "kind": "crossing",
+   "text": "Nir Klinger scored for Maccabi in the 1994 final and coached Hapoel in the 2021 final",
+   "sources": [
+    "https://sports.walla.co.il/item/3439449"
+   ]
+  },
+  {
+   "kind": "terrace",
+   "text": "When Hapoel are at home, gates 10–11 hold the Maccabi fans",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Tel_Aviv_derby",
+    "https://sports.walla.co.il/item/3809122"
+   ]
+  }
+ ]
+}

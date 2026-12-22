@@ -231,7 +231,7 @@ export function trackNights(club: string, missions: readonly string[] = Object.k
     // our scorers reach the live match only when every one of our goals is named (liveMatch.ts never guesses one)
     const listed = x.scorers ?? f.scorers?.map(([name, minute]) => ({name, minute}))
     const scorers = listed && listed.length === ours ? listed : null
-    out[id] = {factId: x.matchId ? `${club}:match-${x.matchId}` : `track:${id}`, title: `${x.home} ${h}-${a} ${x.away}${x.note ? ` (${x.note})` : ''}${f.venue ? `, ${f.venue}` : ''}`, on: x.on, year: Number(x.on.slice(0, 4)), precision: 'day', hint: x.hint ?? f.comp ?? '', locale: 'en',
+    out[id] = {factId: x.matchId ? `${club}:match-${x.matchId}` : `track:${id}`, title: `${x.home} ${h}-${a} ${x.away}${x.note ? ` (${x.note})` : ''}${(x.venue ?? f.venue) ? `, ${x.venue ?? f.venue}` : ''}`, on: x.on, year: Number(x.on.slice(0, 4)), precision: 'day', hint: x.hint ?? f.comp ?? '', locale: 'en',
       sources: [{title: 'archive' in x.src ? x.src.archive : bookOf(x.src.book), publisher: 'archive' in x.src ? 'FAN LIFE archive' : bookOf(x.src.book), url}, ...(x.settled ? [{title: x.settled.title, publisher: 'FAN LIFE archive', url: x.settled.url}] : [])],
       match: {home: x.home, away: x.away, homeGoals: h, awayGoals: a, us: side, result: ours > theirs ? 'won' : ours < theirs ? 'lost' : 'drew', note: x.note ?? null,
         ...(scorers ? {detail: {scorers, lineup: [], bench: []}} : {})}}

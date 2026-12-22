@@ -124,6 +124,19 @@
 ],
 "id": "beat:job-21e2ae3d-342e-4a71-bd88-877538b803f2/fanlife-football-stories-art-1970s-away-day-trio-v-e9d7e617a58dc3a3"
 },
+"02f4285beca4a4b0": {
+"caption": "A paper-cut diorama of a football stadium with empty white stands and a green pitch.",
+"people": 0,
+"faces": false,
+"place": "stadium",
+"mood": "calm",
+"avoid": [
+"match day",
+"crowd",
+"full stadium"
+],
+"id": "beat:job-5365ebf5-a509-45b8-b460-38ae70a1f6a6/paper-cut-sports-stadium-diorama-6a199dc0-508b2e08ab7e4947"
+},
 "02f500a68e11f5df": {
 "caption": "Papercraft view of a packed football stadium where red-shirted players celebrate a goal near the corner flag.",
 "people": 30,
@@ -166,6 +179,20 @@
 ],
 "id": "beat:commons-job-666f3f76-d181-45d8-8f8f-6df095055842/25876180"
 },
+"035b53d0df3247af": {
+"caption": "A white football jersey with a red diagonal sash and a sponsor logo on the chest.",
+"people": 0,
+"faces": false,
+"place": "studio",
+"era": "2010s",
+"mood": "calm",
+"text": "Zeus",
+"avoid": [
+"a player wearing the shirt",
+"a match action"
+],
+"id": "beat:job-5365ebf5-a509-45b8-b460-38ae70a1f6a6/hsk-zrinjski-2014-15-home-kit-479740-0a7ad490f6d06aa0"
+},
 "036e818d31f99a18": {
 "caption": "An empty stadium stands under a blue sky with scattered clouds during daytime.",
 "people": 0,
@@ -177,6 +204,20 @@
 "packed stands"
 ],
 "id": "beat:job-93e3cb56-36f1-4d33-8a2d-80d7653ccf8b/teddy2010-dabbe2d336bc2180"
+},
+"037bd3459666416b": {
+"caption": "A paper-art depiction of a packed football stadium under a large roof structure and floodlight.",
+"people": 100,
+"faces": false,
+"action": "watching game",
+"place": "stadium",
+"mood": "tension",
+"avoid": [
+"empty arena",
+"training session",
+"street scene"
+],
+"id": "beat:job-5365ebf5-a509-45b8-b460-38ae70a1f6a6/crowd-watching-stadium-under-flo-98db55c2-b0429d14f060561f"
 },
 "03bb4fe28fd52318": {
 "caption": "An illustrated manager wearing a flat cap and winter coat stands with arms crossed.",
@@ -1308,6 +1349,20 @@
 ],
 "id": "lib:pup-supporter-child-pose-kr"
 },
+"12befe2ebc938b2b": {
+"caption": "A layered paper art collage illustrates a cityscape surrounding a historic stone bridge over a river.",
+"people": 4,
+"faces": false,
+"action": "viewing landscape",
+"place": "city",
+"mood": "calm",
+"avoid": [
+"modern stadium",
+"football pitch",
+"player signing"
+],
+"id": "beat:job-5365ebf5-a509-45b8-b460-38ae70a1f6a6/mostar-skyline-paper-cut-diorama-9ca7d15b-e6391477fbca253a"
+},
 "12ce0e47e80fa8a4": {
 "caption": "A wide empty modern stadium overlooks snowy mountains in the distance at dusk.",
 "people": 0,
@@ -1881,6 +1936,20 @@
 ],
 "id": "beat:job-30727860-3e8b-4f77-879d-026a7cb8ac8d/11-player-escorted-22c2936eb5caf9ed"
 },
+"19f760bd2df6db23": {
+"caption": "A paper art diorama depicts people gathered near a team tour bus in a parking lot.",
+"people": 5,
+"faces": false,
+"action": "standing by bus",
+"place": "street",
+"mood": "calm",
+"avoid": [
+"match in progress",
+"historical 1930s match",
+"indoor celebration"
+],
+"id": "beat:job-5365ebf5-a509-45b8-b460-38ae70a1f6a6/men-gathered-near-tour-bus-89d4e8dd-136b1729ab09643c"
+},
 "1a13d86a7ac4a2ea": {
 "caption": "An extreme close-up abstract view of grey stadium seating rows.",
 "people": 0,
@@ -2102,6 +2171,19 @@
 "street celebration"
 ],
 "id": "beat:job-93e3cb56-36f1-4d33-8a2d-80d7653ccf8b/street10-9438769f27d6c4ff"
+},
+"1e452ee986bfeb71": {
+"caption": "A paper-cut collage of a passport and several match tickets.",
+"people": 0,
+"faces": false,
+"place": "other",
+"mood": "calm",
+"avoid": [
+"border control",
+"immigration",
+"traveling"
+],
+"id": "beat:job-5365ebf5-a509-45b8-b460-38ae70a1f6a6/passport-with-match-tickets-collage-b6332a99-aa19658e940e7126"
 },
 "1e4eee9816b88e85": {
 "caption": "A headshot portrait of a man with short dark hair and a beard wearing a light blue and white jersey.",
@@ -2699,6 +2781,22 @@
 "avoid": "celebration: never for a goal celebration or trophy lift",
 "id": "beat:job-909d0427-47c8-4b6b-91bb-5d3cc1a89ae3/soccer-players-competing-for-ball-4db300cb-2k-bf3f0893cd9ae5c2"
 },
+"26b32fa4ec0dceb9": {
+"caption": "A male footballer in a white kit celebrates with clenched fists on the pitch.",
+"people": 5,
+"faces": true,
+"action": "celebrating victory",
+"place": "pitch",
+"era": "2020s",
+"mood": "joy",
+"text": "Mta M.T. ABRAHAM GROUP",
+"avoid": [
+"losing a match",
+"referee whistle",
+"substitution"
+],
+"id": "beat:job-5365ebf5-a509-45b8-b460-38ae70a1f6a6/img-6360-594dcaad4195b933"
+},
 "26c96cc84adc9814": {
 "caption": "A headshot portrait of a man with short dark hair and a neat beard looking straight ahead.",
 "people": 1,
@@ -2989,6 +3087,20 @@
 ],
 "id": "lib:city-athens-fl1-kr"
 },
+"2b3c373cf47e81aa": {
+"caption": "A black football jersey with a red diagonal sash and branding is presented against a neutral background.",
+"people": 0,
+"faces": false,
+"place": "studio",
+"era": "2010s",
+"mood": "calm",
+"text": "ZEUS INTERAGENT Mostar",
+"avoid": [
+"real players",
+"match action"
+],
+"id": "beat:job-5365ebf5-a509-45b8-b460-38ae70a1f6a6/hsk-zrinjski-2015-16-third-kit-154127-3b16d7511b079348"
+},
 "2bd59942a6f410c6": {
 "caption": "A graphic design title card with the text The story behind the season.",
 "people": 0,
@@ -3027,6 +3139,20 @@
 "empty stands"
 ],
 "id": "beat:job-21e2ae3d-342e-4a71-bd88-877538b803f2/layer-away-end-kr-fg-png-e9ed3987-49cffa920f40dec8"
+},
+"2c1c36c1f8c1c353": {
+"caption": "A paper cut collage shows a stadium exterior with outdoor food tents and a floodlight tower.",
+"people": 8,
+"faces": false,
+"action": "walking near stadium tents",
+"place": "stadium",
+"mood": "calm",
+"avoid": [
+"indoor locker room",
+"match action",
+"trophy lift"
+],
+"id": "beat:job-5365ebf5-a509-45b8-b460-38ae70a1f6a6/paper-cut-collage-of-stadium-tents-7fc14f79-8f0eb2a5792e0ef2"
 },
 "2c7e65990a5264c4": {
 "caption": "A black short-sleeved football jersey with white stripes laid flat.",
@@ -4285,6 +4411,20 @@
 ],
 "id": "lib:ppl-drummer-fl2-kr"
 },
+"3be01047d514204d": {
+"caption": "A white football jersey with a red diagonal sash and sponsors is laid out flat.",
+"people": 0,
+"faces": false,
+"place": "studio",
+"era": "2010s",
+"mood": "calm",
+"text": "ZEUS INTERAGENT Mostar",
+"avoid": [
+"real players",
+"match action"
+],
+"id": "beat:job-5365ebf5-a509-45b8-b460-38ae70a1f6a6/hsk-zrinjski-2015-16-home-kit-154131-864a18b74a8e3cdb"
+},
 "3bf41111387a85df": {
 "caption": "Supporters wearing red scarves and tops ride inside a vintage train carriage with luggage racks overhead.",
 "people": 22,
@@ -4721,6 +4861,20 @@
 "text": "FCSG 1879 ST. GALLEN",
 "avoid": "live gameplay: graphic crest only",
 "id": "beat:job-4e8a30ef-da94-4800-88af-6895c5156986/fc-st-gallen-1879-5b0629a146b98c85"
+},
+"43aa19a5842e6e43": {
+"caption": "A red football jersey with a white diagonal sash and a sponsor logo on the chest.",
+"people": 0,
+"faces": false,
+"place": "studio",
+"era": "2010s",
+"mood": "calm",
+"text": "Zeus",
+"avoid": [
+"a player wearing the shirt",
+"a match action"
+],
+"id": "beat:job-5365ebf5-a509-45b8-b460-38ae70a1f6a6/hsk-zrinjski-2014-15-away-kit-479739-f1e48018285bc064"
 },
 "43d37ecfc40c846c": {
 "caption": "A paper cutout artwork shows a goalkeeper diving low to reach the ball near an opponent in green.",
@@ -5182,6 +5336,19 @@
 "post-match riots"
 ],
 "id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/botevgradout2026-43ee3840ad28a572"
+},
+"4a74ee154204f013": {
+"caption": "A paper-cut style illustration of a night match in a stadium with bright floodlights.",
+"people": 10,
+"faces": false,
+"action": "playing football",
+"place": "stadium",
+"mood": "tension",
+"avoid": [
+"daytime",
+"empty stadium"
+],
+"id": "beat:job-5365ebf5-a509-45b8-b460-38ae70a1f6a6/paper-cut-stadium-matchday-progr-2a151c01-5c42147acaee0047"
 },
 "4aefa0ae4dbad73b": {
 "caption": "An illustration of a player taking a shot on goal in front of a packed stadium.",
@@ -7226,6 +7393,20 @@
 ],
 "id": "beat:commons-job-6cf767b1-f956-49b9-a919-700fac1b1f02/6779472"
 },
+"6803695a71cd36c8": {
+"caption": "A black football jersey with a red diagonal sash and a sponsor logo on the chest.",
+"people": 0,
+"faces": false,
+"place": "studio",
+"era": "2010s",
+"mood": "calm",
+"text": "Zeus",
+"avoid": [
+"a player wearing the shirt",
+"a match action"
+],
+"id": "beat:job-5365ebf5-a509-45b8-b460-38ae70a1f6a6/hsk-zrinjski-2014-15-third-kit-479738-d8da36aeb1cf73f0"
+},
 "6817b147963d028d": {
 "caption": "A vintage-style trading card showing a close-up portrait of a dark-haired male footballer in a red and white Diadora kit with club crest.",
 "people": 1,
@@ -7448,6 +7629,20 @@
 ],
 "id": "beat:common/penalty-spot-close-b-n"
 },
+"6bfbff6697278d16": {
+"caption": "Silhouettes of people gathered outside a stadium illuminated by floodlights in a paper collage style.",
+"people": 25,
+"faces": false,
+"action": "gathering outside",
+"place": "stadium",
+"mood": "tension",
+"avoid": [
+"inside the stadium",
+"empty streets",
+"daylight match"
+],
+"id": "beat:job-5365ebf5-a509-45b8-b460-38ae70a1f6a6/crowd-gathered-outside-stadium-a-f6940bb7-0727b14e44aba93c"
+},
 "6c3e3fba99f725c4": {
 "caption": "A large crowd of football supporters and flares surround a stadium fence at night.",
 "people": 50,
@@ -7580,6 +7775,20 @@
 "tactical analysis"
 ],
 "id": "beat:job-93e3cb56-36f1-4d33-8a2d-80d7653ccf8b/42031944-00977cdd9300a5ed"
+},
+"6d76c4f26b51fde1": {
+"caption": "A stadium filled with silhouetted fans raising red and white scarves under stadium lights.",
+"people": 100,
+"faces": false,
+"action": "raising scarves",
+"place": "stadium",
+"mood": "defiance",
+"avoid": [
+"empty stands",
+"quiet match",
+"afternoon game"
+],
+"id": "beat:job-5365ebf5-a509-45b8-b460-38ae70a1f6a6/crowd-raising-scarves-in-stadium-ad5d1e4f-f4a925c1258188f4"
 },
 "6e17538f90688570": {
 "caption": "A blue and white sports logo featuring a profile of a Native American chief in a headdress.",
@@ -8393,6 +8602,20 @@
 ],
 "id": "beat:job-79bbd741-811c-49a5-9ddb-d5de2abd88e9/1095-home-03c1ca80eee96a73"
 },
+"77353d6578853540": {
+"caption": "A paper-crafted stadium scene at dusk with fans walking along a path next to the stands and floodlights.",
+"people": 30,
+"faces": false,
+"action": "walking to stadium",
+"place": "stadium",
+"mood": "calm",
+"avoid": [
+"match in progress",
+"empty stadium",
+"day match"
+],
+"id": "beat:job-5365ebf5-a509-45b8-b460-38ae70a1f6a6/crowd-walking-outside-stadium-622741dd-04903a10ab865067"
+},
 "7768694c8a643ced": {
 "caption": "A shirtless pitch invader confronts a yellow-shirted footballer on the field in a stylized bordered frame.",
 "people": 6,
@@ -8870,6 +9093,19 @@
 ],
 "id": "cut:common/crowd-row-away-small-b-kr"
 },
+"7e97fc660a71d558": {
+"caption": "Supporters fill the stadium stands at night under floodlights while people walk along the pitchside path.",
+"people": 20,
+"faces": true,
+"action": "walking and watching",
+"place": "stadium",
+"mood": "calm",
+"avoid": [
+"empty stadium",
+"daytime match"
+],
+"id": "beat:job-5365ebf5-a509-45b8-b460-38ae70a1f6a6/img-6351-433a6e3b5c479360"
+},
 "7f1c6828a9f1442e": {
 "caption": "A close-up portrait of a male soccer player with short dark hair and facial stubble.",
 "people": 1,
@@ -9272,6 +9508,21 @@
 "avoid": "industrial pollution",
 "id": "beat:job-d8e6ee90-a47c-49dc-8442-905b6d9ebb76/panathinaikos-fc-1999-00-away-kit-55651-c71ff6cf13a77c66"
 },
+"85e6378d05ab22b8": {
+"caption": "A vintage football jersey with a red sash hangs on a peg in a locker room.",
+"people": 1,
+"faces": false,
+"action": "hanging in locker room",
+"place": "room",
+"era": "1930s",
+"mood": "calm",
+"avoid": [
+"modern stadium",
+"fans cheering",
+"press conference"
+],
+"id": "beat:job-5365ebf5-a509-45b8-b460-38ae70a1f6a6/jersey-hanging-on-peg-8346c829-ac1356f8b80000b2"
+},
 "86250fc8e2d91f30": {
 "caption": "A club crest featuring a figure carrying a heavy stone and the year 1926 is shown.",
 "people": 0,
@@ -9546,6 +9797,21 @@
 "match action"
 ],
 "id": "beat:common/old-photo-wall-kr"
+},
+"8b66f86b9462a47d": {
+"caption": "A crowd of people walks down a cobblestone street between old buildings toward a stadium in the background.",
+"people": 40,
+"faces": false,
+"action": "walking down street",
+"place": "street",
+"era": "1950s",
+"mood": "tension",
+"avoid": [
+"modern city",
+"empty street",
+"car rally"
+],
+"id": "beat:job-5365ebf5-a509-45b8-b460-38ae70a1f6a6/crowds-walking-toward-stadium-98d8858f-ca3a432347b48720"
 },
 "8b92c671e22da8dc": {
 "caption": "A football club emblem depicts a rampant lion inside a wreath between two black scroll banners.",
@@ -10361,6 +10627,20 @@
 "prison bars"
 ],
 "id": "beat:common/programme-seller-b-kr"
+},
+"95d7c4da2f817982": {
+"caption": "A paper-cut style diorama of a football locker room with jerseys hanging in individual stalls.",
+"people": 0,
+"faces": false,
+"place": "room",
+"mood": "calm",
+"text": "4 55 99 2 9 93 7 23 6 50 95 12 10",
+"avoid": [
+"players dressing",
+"team talk",
+"celebration"
+],
+"id": "beat:job-5365ebf5-a509-45b8-b460-38ae70a1f6a6/paper-cut-sports-locker-room-dio-96d0aa68-2dff39e5c2ca0917"
 },
 "97b34dd85e34451d": {
 "caption": "A green short-sleeved football shirt with white details and sponsor text laid flat.",
@@ -11584,6 +11864,21 @@
 ],
 "id": "lib:ins-boot-strike-fl1-kr"
 },
+"aaec9b907bf92830": {
+"caption": "A paper-craft model showing a crowded football stadium stand with a green flag flying on a pole.",
+"people": 50,
+"faces": false,
+"action": "watching match",
+"place": "stadium",
+"era": "1970s",
+"mood": "joy",
+"avoid": [
+"empty stadium",
+"championship celebration",
+"riot"
+],
+"id": "beat:job-5365ebf5-a509-45b8-b460-38ae70a1f6a6/crowd-filling-sports-stadium-at-86f08385-0a47b3630b1b5eb5"
+},
 "ab0355c58ec2136e": {
 "caption": "A giant papercraft bag spilling massive wrapped sweets with three tiny silhouettes standing in front.",
 "people": 3,
@@ -11875,6 +12170,21 @@
 ],
 "id": "lib:obj-thermos-fl1-kr"
 },
+"af50f5371e85a727": {
+"caption": "A hand holds a packaged sleep mask with text printed on it.",
+"people": 1,
+"faces": false,
+"action": "holding a travel accessory",
+"place": "other",
+"era": "2020s",
+"mood": "calm",
+"text": "I HAVE TO REST BEFORE WE MAKE THE HISTORY MOSTARSKI.EUROPSKI.ZRINJSKI",
+"avoid": [
+"a medical procedure",
+"a hospital setting"
+],
+"id": "beat:job-5365ebf5-a509-45b8-b460-38ae70a1f6a6/hand-holding-sleep-mask-8c12362a-359a6d9dae037d59"
+},
 "af5287f08dd65186": {
 "caption": "A football player in a red shirt and black shorts kicks a ball with force.",
 "people": 1,
@@ -11953,6 +12263,20 @@
 "player transfers"
 ],
 "id": "lib:sup-walk-fl2-kr"
+},
+"b0614676fef46c43": {
+"caption": "A paper-cut diorama of a group of people standing together wearing scarves.",
+"people": 12,
+"faces": false,
+"action": "standing together",
+"place": "room",
+"mood": "calm",
+"avoid": [
+"match day",
+"celebration",
+"protest"
+],
+"id": "beat:job-5365ebf5-a509-45b8-b460-38ae70a1f6a6/people-holding-scarves-in-room-c5645970-79b8a199e5007ee3"
 },
 "b090365220956814": {
 "caption": "The KRC Genk club badge displaying a prominent white letter G enclosing a blue striped shield.",
@@ -12707,6 +13031,20 @@
 "modern digital speakers"
 ],
 "id": "lib:era-radio-fl1-kr"
+},
+"b99242708218368e": {
+"caption": "A paper-cut map of Europe showing travel routes between different stadium locations.",
+"people": 2,
+"faces": false,
+"action": "planning travel",
+"place": "abstract",
+"mood": "calm",
+"avoid": [
+"actual travel",
+"flight",
+"train"
+],
+"id": "beat:job-5365ebf5-a509-45b8-b460-38ae70a1f6a6/paper-map-with-travel-routes-ee4c89bd-c0832e5dae96c371"
 },
 "b9e782363011cf01": {
 "caption": "A person seen from behind sits on a bus seat wearing a red scarf.",
@@ -13820,6 +14158,21 @@
 ],
 "id": "beat:job-9de426c8-c257-4800-8f90-124a1785b7b2/newcastle-united-569584b166cac29e"
 },
+"c7980dd6930293e2": {
+"caption": "A crowd of people gathers outside a stadium at night under bright floodlights.",
+"people": 25,
+"faces": false,
+"action": "gathering outside stadium",
+"place": "stadium",
+"mood": "tension",
+"text": "HOT DOG",
+"avoid": [
+"empty stadium",
+"daytime match",
+"player interview"
+],
+"id": "beat:job-5365ebf5-a509-45b8-b460-38ae70a1f6a6/img-6356-bdf52106c4b732cb"
+},
 "c83343c717363e08": {
 "caption": "Character design sheets show multiple figures in casual wear alongside musical instruments and fan gear.",
 "people": 18,
@@ -14581,6 +14934,20 @@
 "solo fan"
 ],
 "id": "lib:layer-terrace-night-kr-fg"
+},
+"d531edda5c58bb5a": {
+"caption": "A football scarf featuring the names of two clubs lies on a light-colored wooden floor.",
+"people": 0,
+"faces": false,
+"place": "room",
+"era": "2020s",
+"mood": "calm",
+"text": "HŠK ZRINJSKI ŠK SLOVAN",
+"avoid": [
+"a match day",
+"a stadium atmosphere"
+],
+"id": "beat:job-5365ebf5-a509-45b8-b460-38ae70a1f6a6/football-scarf-on-wooden-floor-3d716428-890bc02907f3f16b"
 },
 "d5768839e7675cc9": {
 "caption": "Massive crowds approach a large, modernised football stadium with prominent floodlight towers under an overcast sky.",
@@ -15410,6 +15777,18 @@
 ],
 "id": "beat:job-4757e726-729d-4fbc-9011-5287d858d416/fk-radnicki-nis-14b4500676bf2c4f"
 },
+"e1554a1e8e247de2": {
+"caption": "A wide angle view shows an empty football pitch with a blue running track and stadium stands.",
+"people": 0,
+"faces": false,
+"place": "stadium",
+"mood": "calm",
+"avoid": [
+"crowded stands",
+"match action"
+],
+"id": "beat:job-5365ebf5-a509-45b8-b460-38ae70a1f6a6/img-5495-993d0bcea2948413"
+},
 "e1695b7a5ad82bf5": {
 "caption": "Groundsmen shovel thick snow off a red-lined football pitch inside a packed stadium during a snowstorm.",
 "people": 30,
@@ -15503,6 +15882,20 @@
 "referee whistle"
 ],
 "id": "lib:ppl-player-shot-fl2-kr"
+},
+"e28bed25cd6ab112": {
+"caption": "A red football jersey with a white diagonal sash and sponsors is displayed against a white background.",
+"people": 0,
+"faces": false,
+"place": "studio",
+"era": "2010s",
+"mood": "calm",
+"text": "ZEUS INTERAGENT Mostar",
+"avoid": [
+"real players",
+"match action"
+],
+"id": "beat:job-5365ebf5-a509-45b8-b460-38ae70a1f6a6/hsk-zrinjski-2015-16-away-kit-154121-f3db19cbe55ad27f"
 },
 "e28e071723527590": {
 "caption": "A stack of vintage newspaper pages features comic-style illustrations of a football player and match scenes.",
@@ -15902,6 +16295,19 @@
 "match action"
 ],
 "id": "beat:job-11485d34-d377-4574-8e89-fea2ac68b8e6/a5-wall-tel-aviv-b-31769e66c8bea1dd"
+},
+"e7d6ac4e3335230c": {
+"caption": "An empty stadium features red and white seating under a clear blue sky.",
+"people": 0,
+"faces": false,
+"place": "stadium",
+"mood": "calm",
+"text": "ZRINJSKI JE ZIVOT I VISE OD",
+"avoid": [
+"matchday crowd",
+"players on pitch"
+],
+"id": "beat:job-5365ebf5-a509-45b8-b460-38ae70a1f6a6/img-5493-ed6d14435e8a85a3"
 },
 "e7fc234440e07cac": {
 "caption": "A comic-book illustration depicts a plastic cup with a frothy head and red liquid inside.",
@@ -17217,6 +17623,20 @@
 "poisoning scandal investigation"
 ],
 "id": "lib:thumb-classified-laugh"
+},
+"fa86d439a373d56e": {
+"caption": "A large crowd of fans in a stadium is surrounded by stylized, paper-like clouds of red and white smoke.",
+"people": 20,
+"faces": false,
+"action": "celebrating with flares",
+"place": "terrace",
+"mood": "defiance",
+"avoid": [
+"a fire in the stadium",
+"a riot",
+"a protest"
+],
+"id": "beat:job-5365ebf5-a509-45b8-b460-38ae70a1f6a6/fans-watching-sports-stadium-match-68c65908-a8cc43579471a8eb"
 },
 "faecd85915807436": {
 "caption": "Twelve vintage football jerseys from various European clubs are displayed on a rustic wall above a collection of old boots and balls.",

@@ -102,8 +102,8 @@ export default function Matchday(p:Props){
    <canvas tabIndex={art(id)?0:-1} onKeyDown={keys} key={take} ref={cv} aria-label={title} onPointerDown={brush} onPointerMove={brush} onLostPointerCapture={()=>drag.current=null}/>
    <header><div><small>LIFE / {city==='athens'?'ATHENS':'TEL AVIV'} · {club}</small>
    <strong>{title}</strong></div>
-   {mode>=0&&!ended&&!error&&<button type="button" aria-label={paused?'Resume':'Pause'} onClick={()=>pause(!paused)}>{paused?'▶':'Ⅱ'} {Math.max(0,Math.ceil(s.duration-s.time))}s</button>}
-   <button type="button" aria-label="Close" onClick={p.close}>×</button></header>
+   {mode>=0&&!ended&&!error&&<button className="min-h-tap" type="button" aria-label={paused?'Resume':'Pause'} onClick={()=>pause(!paused)}>{paused?'▶':'Ⅱ'} {Math.max(0,Math.ceil(s.duration-s.time))}s</button>}
+   <button className="min-h-tap" type="button" aria-label="Close" onClick={p.close}>×</button></header>
    <footer>
      {mode>=0&&!paused&&!ended&&timed(id)&&<div className={css.track}>
        <span style={{left:100*Math.max(0,target(s)-margin(s))+'%',right:100*Math.max(0,1-target(s)-margin(s))+'%'}}/>
@@ -112,9 +112,9 @@ export default function Matchday(p:Props){
      {ended&&id==='quiz'&&<div>{question?.explain}</div>}
      {!ended&&mode>=0&&<small>{locked?'…':s.time<s.until?s.feedback:art(id)?s.cursor>=0?'Arrows • Space to paint':'Drag on the surface':timed(id)?'Act inside the bright zone':id==='cup'?'Three kicks each • then sudden death':'Pick your move'} {s.combo>1?' x'+s.combo:''}</small>}
      <div className={css.inputs}>
-       {error?<button type="button" onClick={p.close}>Return</button>:mode<0?['Easy','Normal','Hard'].map((l,i)=><button type="button" key={l} onClick={()=>start(i)}>{l}</button>):ended||paused?
-       <><button type="button" onClick={()=>paused?pause(false):start(mode)}>{paused?'Resume':'Replay'}</button>
-       <button type="button" onClick={p.close}>Back to story</button></>:buttons.map((l,i)=><button type="button" disabled={locked} key={i} onClick={()=>action(i)}>{l}</button>)}
+       {error?<button className="min-h-tap" type="button" onClick={p.close}>Return</button>:mode<0?['Easy','Normal','Hard'].map((l,i)=><button className="min-h-tap" type="button" key={l} onClick={()=>start(i)}>{l}</button>):ended||paused?
+       <><button className="min-h-tap" type="button" onClick={()=>paused?pause(false):start(mode)}>{paused?'Resume':'Replay'}</button>
+       <button className="min-h-tap" type="button" onClick={p.close}>Back to story</button></>:buttons.map((l,i)=><button className="min-h-tap" type="button" disabled={locked} key={i} onClick={()=>action(i)}>{l}</button>)}
      </div>
    </footer>
  </section>

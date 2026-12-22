@@ -112,7 +112,7 @@ export function theatre(canvas:HTMLCanvasElement,s:Round,club:string,team:string
      for(let i=0;i<18;i++)mesh(sphere,glow,x+i%6*.45-1.12,8.52+Math.floor(i/6)*.46,-11.85,.17,.17,.12)
    }
    sign(club,0,1.1,-8.25,5.5)
-   for(const x of [-6,6])sign(athens?'ΑΘΗΝΑ':'תל אביב',x,1.1,-8.25,5.5)
+   for(const x of [-6,6])sign(athens?'ΑΘΗΝΑ':'TEL AVIV',x,1.1,-8.25,5.5)
    const crowd=farBodies(640)
    keep(crowd.mesh.geometry);keep(crowd.mesh.material);scene.add(crowd.mesh)
    const tees=[team,cream,dark,team,team,L.faded].map(c=>new T.Color(c))
@@ -190,7 +190,7 @@ export function theatre(canvas:HTMLCanvasElement,s:Round,club:string,team:string
    for(let j=-1;j<=1;j+=2)block(dark,j*1.63,.37,.45,.12,.8,.85)
    block(L.shelf,0,1.45,-1.55,5,3,.32)
    for(let r=0;r<5;r++)for(let a=-8;a<=8;a++)block([team,cream,L.card,L.binding][Math.abs(3*a+r)%4]!,a*.27,.92+r*.34,-1.31,.235,.3,.22)
-   sign(id==='kiosk'?(athens?'ΠΕΡΙΠΤΕΡΟ':'הקיוסק של רפי'):club,0,2.85,-1.04,4)
+   sign(id==='kiosk'?(athens?'ΠΕΡΙΠΤΕΡΟ':'RAFI’S KIOSK'):club,0,2.85,-1.04,4)
    for(let a=0;a<22;a++)block(a%3===0?team:cream,(a%7-3)*.32,.9+Math.floor(a/7)*.012,.22+Math.floor(a/7)*.21,.26,.02,.17)
    if(id==='print'){block(L.copier,-.84,1.18,.45,1.14,.6,.74);block(dark,-.84,1.52,.45,1.05,.05,.69)}
    if(id==='kiosk')for(let a=0;a<5;a++)mesh(keep(new T.CylinderGeometry(.07,.07,.29,14)),mat(a%2?team:L.tin),a*.18+.32,1.02,.58)
