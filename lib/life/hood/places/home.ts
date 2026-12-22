@@ -52,10 +52,10 @@ export function homePlan(door: {x: number; z: number}, walk: number, set = false
     t('tv', X1 + 1.5, X1 + 2.4, dz - 2.9, dz - 2.4, 0.62), t('fridge', xh - 0.78, xh - 0.12, dz + 5.85, dz + 6.5, 1.65),
     t('bed', X1 + 0.15, X1 + 2.15, dz - 6.45, dz - 5.45, 0.5), t('cupboard', xh - 2.0, xh - 0.5, dz - 6.5, dz - 5.95, 2.0), t('desk', X1 + 0.15, X1 + 0.75, dz - 4.6, dz - 3.5, 0.74),
     ...(set ? [
-      // the living room: the table's four chairs, the armchair turned to the TV and its side table, the bookcase by the hall
+      // the living room: the table's four chairs, the armchair by the hall turned to the TV and its side table, the bookcase on his room's wall
       t('set-chairs-a', X1 + 2.72, X1 + 4.08, dz - 0.9, dz - 0.6, 0.9), t('set-chairs-b', X1 + 2.72, X1 + 4.08, dz + 0.5, dz + 0.8, 0.9),
-      t('set-armchair', X1 + 2.65, X1 + 3.45, dz - 2.15, dz - 1.35, 0.95), t('set-side-table', X1 + 3.54, X1 + 3.96, dz - 2.66, dz - 2.24, 1.1),
-      t('set-bookcase', xh - 0.36, xh, dz + 1.9, dz + 2.9, 1.9),
+      t('set-armchair', X1 + 5.7, X1 + 6.5, dz - 2.6, dz - 1.8, 0.95), t('set-side-table', X1 + 6.21, X1 + 6.63, dz - 2.9, dz - 2.48, 1.1),
+      t('set-bookcase', X1 + 2.6, X1 + 3.4, dz - 2.9, dz - 2.6, 1.9),
       // the kitchen: the kredenz, the stool and the basket on the long wall
       t('set-kredenz', X1 + 1.58, X1 + 3.02, dz + 6.13, dz + 6.6, 1.8), t('set-k-corner', X1 + 3.38, X1 + 4.3, dz + 6.08, dz + 6.6, 0.45),
       // the hall: the telephone table and the shoe rack

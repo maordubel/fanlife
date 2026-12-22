@@ -1,0 +1,153 @@
+{
+ "note": "LIFE \u00b7 the FAN LIFE store (shop_set.py, shop_export.py) as one Blender set, baked at 2048 px on the studio and packed by shop_pack.py. The light maps are grey (rule 8).",
+ "triangles": {
+  "0": {
+   "shell": 720,
+   "glass": 48,
+   "fixtures": 15064,
+   "goods": 85000,
+   "mirror": 12
+  },
+  "1": {
+   "shell": 720,
+   "glass": 48,
+   "fixtures": 15064,
+   "goods": 35999,
+   "mirror": 12
+  }
+ },
+ "bake": 2048,
+ "samples": 64,
+ "files": [
+  {
+   "file": "shop-fanlife-lod0.glb",
+   "bytes": 457292,
+   "sha1": "f50e2dd13cbad3b4"
+  },
+  {
+   "file": "shop-fanlife-lod1.glb",
+   "bytes": 249980,
+   "sha1": "4317371070694c78"
+  },
+  {
+   "file": "shop-fanlife-shell-albedo-1024.webp",
+   "bytes": 82386,
+   "sha1": "362547b45f32241c"
+  },
+  {
+   "file": "shop-fanlife-shell-albedo-512.webp",
+   "bytes": 21968,
+   "sha1": "0474cf2a0260626b"
+  },
+  {
+   "file": "shop-fanlife-shell-light-1024.webp",
+   "bytes": 149018,
+   "sha1": "8b284abbacf54cb2"
+  },
+  {
+   "file": "shop-fanlife-shell-light-512.webp",
+   "bytes": 34458,
+   "sha1": "3f6831058d547214"
+  },
+  {
+   "file": "shop-fanlife-shell-normal-1024.webp",
+   "bytes": 85278,
+   "sha1": "1efb98b62bf615cf"
+  },
+  {
+   "file": "shop-fanlife-shell-normal-512.webp",
+   "bytes": 16732,
+   "sha1": "6797801392720ad6"
+  },
+  {
+   "file": "shop-fanlife-shell-rough-1024.webp",
+   "bytes": 108154,
+   "sha1": "31f8373aad7540c7"
+  },
+  {
+   "file": "shop-fanlife-shell-rough-512.webp",
+   "bytes": 34132,
+   "sha1": "0f7219caec971744"
+  },
+  {
+   "file": "shop-fanlife-fixtures-albedo-1024.webp",
+   "bytes": 69364,
+   "sha1": "049382750e209baa"
+  },
+  {
+   "file": "shop-fanlife-fixtures-albedo-512.webp",
+   "bytes": 25702,
+   "sha1": "891760fdf0badaab"
+  },
+  {
+   "file": "shop-fanlife-fixtures-light-1024.webp",
+   "bytes": 255346,
+   "sha1": "694fdbee0427a0ec"
+  },
+  {
+   "file": "shop-fanlife-fixtures-light-512.webp",
+   "bytes": 80766,
+   "sha1": "eb186bbf2707baf9"
+  },
+  {
+   "file": "shop-fanlife-fixtures-normal-1024.webp",
+   "bytes": 50800,
+   "sha1": "6f241641c62f658c"
+  },
+  {
+   "file": "shop-fanlife-fixtures-normal-512.webp",
+   "bytes": 11726,
+   "sha1": "e13d492fbd2ecccc"
+  },
+  {
+   "file": "shop-fanlife-fixtures-rough-1024.webp",
+   "bytes": 70660,
+   "sha1": "cadfce7adb8115f9"
+  },
+  {
+   "file": "shop-fanlife-fixtures-rough-512.webp",
+   "bytes": 36272,
+   "sha1": "d3c6eb9ce1163ec8"
+  },
+  {
+   "file": "shop-fanlife-goods-albedo-1024.webp",
+   "bytes": 287656,
+   "sha1": "8f998d96fa09c08d"
+  },
+  {
+   "file": "shop-fanlife-goods-albedo-512.webp",
+   "bytes": 109996,
+   "sha1": "1a2a0b6f9422411e"
+  },
+  {
+   "file": "shop-fanlife-goods-light-1024.webp",
+   "bytes": 273874,
+   "sha1": "b6a3fbf9c283eb67"
+  },
+  {
+   "file": "shop-fanlife-goods-light-512.webp",
+   "bytes": 95040,
+   "sha1": "325d0ba20c1814c3"
+  },
+  {
+   "file": "shop-fanlife-goods-normal-1024.webp",
+   "bytes": 3784,
+   "sha1": "450e0819b6ace111"
+  },
+  {
+   "file": "shop-fanlife-goods-normal-512.webp",
+   "bytes": 1168,
+   "sha1": "c29900220ef5e851"
+  },
+  {
+   "file": "shop-fanlife-goods-rough-1024.webp",
+   "bytes": 274266,
+   "sha1": "60e1c60251f369a5"
+  },
+  {
+   "file": "shop-fanlife-goods-rough-512.webp",
+   "bytes": 109032,
+   "sha1": "61779b78f13a455f"
+  }
+ ]
+}

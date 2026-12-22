@@ -425,6 +425,16 @@ prop('tea-set', X1 + 0.4, Y(2.2), math.pi / 2, scale=0.45, z=0.9)
 prop('dining-table', X1 + 3.4, Y(-0.05), 0.0, size=(1.6, 1.1, 0.74))                      # plan 'table'
 
 
+def shade_lamp(name, x, y, z, r=0.22, cloth=(0.88, 0.8, 0.68)):
+    """the 1980s ceiling light: a cord, a ceiling rose and a pleated fabric shade, warm through the cloth"""
+    cyl(name + '.rose', (x, y, CEIL - 0.015), 0.06, 0.03, MATS['enamel'], seg=16)
+    cyl(name + '.cord', (x, y, (CEIL + z) / 2 + 0.1), 0.004, CEIL - z - 0.2, MATS['frame'], seg=6)
+    m = mat(name + '.cloth', cloth, 0.9, emit=(1.0, 0.82, 0.6), emit_k=0.6)
+    sh = cyl(name + '.shade', (x, y, z), r, 0.24, m, seg=28, r2=r * 0.55)
+    sh.modifiers.new('cloth', 'SOLIDIFY').thickness = 0.004
+    sh.visible_shadow = False
+
+
 def fan(name, x, y, yaw):
     """the standing fan of the plates: a weighted round foot, a chrome stem, a caged head turned to the room"""
     cyl(name + '.foot', (x, y, 0.02), 0.17, 0.04, MATS['enamel'], seg=24)
@@ -456,7 +466,7 @@ pen_m = cotton('c.pennant', RED)
 mesh_from(pb, 'pennant.living', pen_m, (X1 + 2.0, Y(-2.88), 2.05))
 plane('pennant.crest', 0.14, 0.14, pen, (X1 + 1.82, Y(-2.875), 2.05), (math.pi / 2, 0, 0))
 prop('wall-clock-phone', XH - 0.03, Y(2.1), -math.pi / 2, scale=0.8, z=1.6)
-prop('hanging-lamp', (X1 + XH) / 2, Y(0.1), 0, scale=0.55, z=CEIL - 0.74)
+shade_lamp('lamp.living', (X1 + XH) / 2, Y(0.1), CEIL - 0.85)
 
 
 # ------------------------------------------------------------------ his room (plate: bedroom90.webp)
@@ -541,7 +551,7 @@ box('counter.top', X1 + 0.88, XH - 1.58, Y(3.57), Y(3.03), 0.92, 0.96, mat('k.la
 
 mat('oak', (0.5, 0.33, 0.2), 0.45)
 mat('oak.dark', (0.3, 0.19, 0.11), 0.45)
-stripes_mat('rush', (0.72, 0.6, 0.4), (0.55, 0.43, 0.27), 0.012, axis='X', rough=0.8)
+stripes_mat('rush', (0.5, 0.4, 0.32), (0.36, 0.27, 0.2), 0.012, axis='X', rough=0.8)
 mat('lace', (0.95, 0.94, 0.9), 0.9, alpha=0.85)
 mat('china', (0.96, 0.95, 0.92), 0.15)
 mat('tumbler', (0.9, 0.95, 0.95), 0.05, alpha=0.25)
@@ -574,7 +584,7 @@ for k, c in enumerate(((0.85, 0.15, 0.16), (0.95, 0.94, 0.9))):
 framed('k.blessing', X1 + 2.3, KW + 0.02, 2.15, 0.36, 0.26, PH[0], 0)
 box('k.broom', XH - 0.6, XH - 0.57, KW + 0.12, KW + 0.09, 0.15, 1.4, MATS['oak'])
 cyl('k.bucket', (XH - 0.45, KW + 0.25, 0.14), 0.13, 0.28, mat('bucket', (0.25, 0.4, 0.62), 0.5), seg=18)
-prop('hanging-lamp', TX, TY, 0, scale=1.0, z=CEIL - 0.75, name='k.lamp')
+shade_lamp('k.lamp', TX, TY, CEIL - 0.85, r=0.2, cloth=(0.92, 0.9, 0.86))
 
 # ------------------------------------------------------------------ the family's things (the owner: clean, cared for, warm)
 
@@ -801,17 +811,18 @@ mat('walnut', (0.16, 0.09, 0.05), 0.4)
 stripes_mat('check.kitchen', (0.7, 0.08, 0.1), (0.95, 0.93, 0.88), 0.04, axis='X', rough=0.9)
 stripes_mat('rug.round', (0.5, 0.12, 0.1), (0.2, 0.25, 0.42), 0.06, axis='Y', rough=0.95)
 # living room: the father's armchair turned to the TV, a side table with a brass lamp, a dark walnut bookcase by the hall
-prop('ph:ArmChair_01', X1 + 3.05, Y(-1.75), math.radians(215), size=(0.8, 0.8, 0.95), name='armchair')
-prop('ph:side_table_01', X1 + 3.75, Y(-2.45), 0, size=(0.42, 0.42, 0.55), name='side.table')
-cyl('lamp.brass.stem', (X1 + 3.75, Y(-2.45), 0.75), 0.012, 0.4, MATS['brass'], seg=10)
-cyl('lamp.brass.shade', (X1 + 3.75, Y(-2.45), 1.0), 0.14, 0.18, mat('shade', (0.9, 0.78, 0.6), 0.8, emit=(1.0, 0.8, 0.55), emit_k=1.5), seg=20, r2=0.09)
-BKX0, BKX1 = XH - 0.36, XH - 0.02
-box('bookcase', BKX0, BKX1, Y(2.9), Y(1.9), 0, 1.9, MATS['walnut'], bevel=0.006)
+prop('ph:ArmChair_01', X1 + 6.1, Y(-2.2), math.radians(-80), size=(0.8, 0.8, 0.95), name='armchair')
+prop('ph:side_table_01', X1 + 6.42, Y(-2.69), 0, size=(0.42, 0.42, 0.55), name='side.table')
+cyl('lamp.brass.stem', (X1 + 6.42, Y(-2.69), 0.75), 0.012, 0.4, MATS['brass'], seg=10)
+cyl('lamp.brass.shade', (X1 + 6.42, Y(-2.69), 1.0), 0.14, 0.18, mat('shade', (0.9, 0.78, 0.6), 0.8, emit=(1.0, 0.8, 0.55), emit_k=1.5), seg=20, r2=0.09)
+# (against his room's wall behind the armchair: the hall side stays open, the way round the counter to the kitchen)
+BKX0, BKX1, BKY0, BKY1 = X1 + 2.6, X1 + 3.4, Y(-2.6), Y(-2.9)
+box('bookcase', BKX0, BKX1, BKY0, BKY1, 0, 1.9, MATS['walnut'], bevel=0.006)
 for r in range(4):
     zz = 0.15 + r * 0.44
-    box(f'bookcase.shelf.{r}', BKX0 - 0.01, BKX1, Y(2.88), Y(1.92), zz, zz + 0.02, MATS['walnut'])
-    books(f'books.case.{r}', (BKX0 + BKX1) / 2 - 0.02, Y(2.85), zz + 0.02, 14 if r != 2 else 8)
-prop('vase', (BKX0 + BKX1) / 2, Y(2.1), 0, scale=0.5, z=0.15 + 2 * 0.44 + 0.02, name='bookcase.vase')
+    box(f'bookcase.shelf.{r}', BKX0 + 0.02, BKX1 - 0.02, BKY0 - 0.01, BKY1, zz, zz + 0.02, MATS['walnut'])
+    books(f'books.case.{r}', BKX0 + 0.05, (BKY0 + BKY1) / 2 - 0.02, zz + 0.02, 14 if r != 2 else 8, along='x')
+prop('vase', BKX1 - 0.12, (BKY0 + BKY1) / 2, 0, scale=0.5, z=0.15 + 2 * 0.44 + 0.02, name='bookcase.vase')
 # the divider between living room and kitchen carries the household: the fruit bowl, the post, a plant, the keys
 CTX = X1 + 2.2
 cyl('div.bowl', (CTX, Y(3.3), 0.99), 0.15, 0.06, mat('bowl.enamel', (0.75, 0.1, 0.1), 0.25), seg=24, r2=0.1)
@@ -828,9 +839,16 @@ for k in range(4):
 for k in range(3):
     plane(f'div.letter.{k}', 0.22, 0.11, mat(f'letter.{k}', [(0.95, 0.94, 0.9), (0.75, 0.82, 0.9), (0.9, 0.86, 0.78)][k], 0.85),
           (CTX + 0.55, Y(3.3) + 0.02 * k, 0.962 + 0.002 * k), (0, 0, 0.3 * k))
-box('div.keys', CTX + 0.9, CTX + 0.96, Y(3.32), Y(3.26), 0.962, 0.972, MATS['brass'])
-prop('plant', CTX + 1.4, Y(3.3), 0, scale=1.3, z=0.96, name='div.plant')
+box('div.keys', CTX + 0.75, CTX + 0.81, Y(3.32), Y(3.26), 0.962, 0.972, MATS['brass'])
+prop('plant', CTX + 1.15, Y(3.3), 0, scale=1.3, z=0.96, name='div.plant')
 prop('cassette-player', CTX - 0.6, Y(3.3), 0, scale=1.2, z=0.96, name='div.radio')
+CT2 = XH - 2.4
+box('div.tray', CT2 - 0.22, CT2 + 0.22, Y(3.3) - 0.15, Y(3.3) + 0.15, 0.962, 0.975, MATS['brass'], bevel=0.004)
+for k in range(4):
+    cyl(f'div.tea.{k}', (CT2 - 0.13 + k * 0.085, Y(3.3) + (0.05 if k % 2 else -0.05), 1.02), 0.026, 0.09, MATS['tumbler'], seg=14)
+cyl('div.teapot', (CT2 + 0.1, Y(3.3) + 0.02, 1.04), 0.07, 0.13, mat('teapot', (0.62, 0.1, 0.1), 0.25), seg=20, r2=0.05)
+box('div.bread', CT2 - 0.55, CT2 - 0.3, Y(3.3) - 0.14, Y(3.3) + 0.14, 0.962, 1.06, mat('bread.cloth', (0.92, 0.9, 0.84), 0.95), bevel=0.04)
+plane('div.paper', 0.4, 0.28, img_mat('news', PH[1], rough=0.85), (CT2 + 0.45, Y(3.3) + 0.03, 0.963), (0, 0, -0.2))
 # the kitchen: a checked runner on the table, a red enamel pot set on the open shelf, a dish rack and spice shelf on the
 # long wall, the lino mat at the sink
 box('k.runner', TX - 0.62, TX + 0.62, TY - 0.2, TY + 0.2, 0.765, 0.768, MATS['check.kitchen'])
@@ -842,7 +860,7 @@ for k in range(3):
 box('k.potshelf', X1 + 4.4, X1 + 5.5, KW + 0.3, KW, 1.55, 1.58, MATS['walnut'])
 box('k.mat', KX1, KX1 + 0.6, Y(5.3), Y(4.5), 0, 0.006, MATS['rug.round'])
 prop('ph:painted_wooden_stool', X1 + 4.1, KW + 0.3, 0, size=(0.34, 0.34, 0.45), name='k.stool')
-cyl('k.basket', (X1 + 3.6, KW + 0.25, 0.12), 0.2, 0.24, mat('wicker', (0.6, 0.45, 0.25), 0.9), seg=20, r2=0.16)
+cyl('k.basket', (X1 + 3.6, KW + 0.25, 0.12), 0.2, 0.24, mat('wicker', (0.46, 0.36, 0.28), 0.9), seg=20, r2=0.16)
 for k in range(5):
     ob = bpy.data.objects.new(f'k.veg.{k}', bpy.data.meshes.new(f'k.veg.{k}'))
     bo = bmesh.new()
@@ -915,7 +933,6 @@ def wear(name, at, rot, w, h):
     return plane(name, w, h, m, at, rot)
 
 
-wear('wear.living', (X1 + 0.003, Y(0.1) + 1.25, 2.4), (math.pi / 2, 0, math.pi / 2), 0.9, 0.8)
 wear('wear.kitchen', (X1 + 0.009, KY1 - 0.32, 1.35), (math.pi / 2, 0, math.pi / 2), 0.8, 0.6)
 
 # ------------------------------------------------------------------ light: the afternoon through the back windows, the bulbs
@@ -923,7 +940,7 @@ wd = bpy.data.worlds.new('w')
 S.world = wd
 wd.use_nodes = True
 wd.node_tree.nodes['Background'].inputs['Color'].default_value = (0.75, 0.8, 0.9, 1)
-wd.node_tree.nodes['Background'].inputs['Strength'].default_value = float(O.get('sky', 0.3))
+wd.node_tree.nodes['Background'].inputs['Strength'].default_value = float(O.get('sky', 0.5))
 sun = bpy.data.lights.new('sun', 'SUN')
 sun.energy, sun.angle, sun.color = float(O.get('sunk', 16.0)), math.radians(0.6), (1.0, 0.87, 0.72)
 so = bpy.data.objects.new('sun', sun)
@@ -931,7 +948,7 @@ so.rotation_euler = (Vector((0.82, -0.22, -0.42)) * -1).to_track_quat('Z', 'Y').
 COL.objects.link(so)
 for k, (c, hw, s0, s1) in WINS.items():  # the sky through each window as a soft area light just outside it
     a = bpy.data.lights.new(f'sky.{k}', 'AREA')
-    a.shape, a.size, a.size_y, a.energy, a.color = 'RECTANGLE', 2 * hw, s1 - s0, float(O.get('winsky', 55)) * hw, (0.92, 0.95, 1.0)
+    a.shape, a.size, a.size_y, a.energy, a.color = 'RECTANGLE', 2 * hw, s1 - s0, float(O.get('winsky', 85)) * hw, (0.92, 0.95, 1.0)
     ao = bpy.data.objects.new(f'sky.{k}', a)
     ao.location = (X1 - T - 0.25, c, (s0 + s1) / 2)
     ao.rotation_euler = (0, math.pi / 2, 0)
@@ -975,7 +992,7 @@ S.cycles.max_bounces = 6
 S.render.resolution_x, S.render.resolution_y = (int(q) for q in O.get('size', '1600x900').split('x'))
 S.view_settings.view_transform = 'AgX'
 S.view_settings.look = 'AgX - Medium High Contrast'
-S.view_settings.exposure = float(O.get('exposure', 0.55))
+S.view_settings.exposure = float(O.get('exposure', 0.68))
 S.render.filepath = O.get('out', '/tmp/home.png')
 if O.get('export'):
     import shop_export  # noqa: E402

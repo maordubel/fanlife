@@ -2766,7 +2766,9 @@
       "match": [
         "rooms/*.webp",
         "rooms/*.glb",
-        "rooms/manifest.json"
+        "rooms/manifest.json",
+        "rooms/shop-fanlife.json",
+        "rooms/home-flat.json"
       ]
     },
     {
