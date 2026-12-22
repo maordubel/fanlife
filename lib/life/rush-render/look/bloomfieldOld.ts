@@ -37,9 +37,9 @@ export function oldBowl(c: Ctx) {
     const at = PLAN.own[view].at as [number, number], ground = new T.Group(); ground.rotation.y = PLAN.own[view].turn * Math.PI / 180
     ground.position.set(view === 'family' ? at[1] : at[0], -PLAN.own.y, c.plan.terrace.z0 + (view === 'family' ? -at[0] : at[1]))
     for (const [name, mesh] of m.nodes) { const zone = name.split('.')[0]!; if (HIDDEN[view].includes(zone) || (zone === 'roof' && !era.roof)) continue
-      mesh.receiveShadow = !c.lite; mesh.userData.noMirror = true; ground.add(mesh) }
+      clearer(mesh.material as T.Material); mesh.receiveShadow = !c.lite; mesh.userData.noMirror = true; ground.add(mesh) }
     // the day itself: sheets on the wall at the grass and flags on the rim, on his own steps what people brought and dropped
-    ask('matchday'); const day = parts.get('matchday'); if (day) for (const [name, mesh] of day.nodes) if (dayShows(name, view, era)) { mesh.receiveShadow = !c.lite; mesh.userData.noMirror = true; ground.add(mesh) }
+    ask('matchday'); const day = parts.get('matchday'); if (day) for (const [name, mesh] of day.nodes) if (dayShows(name, view, era)) { clearer(mesh.material as T.Material); mesh.receiveShadow = !c.lite; mesh.userData.noMirror = true; ground.add(mesh) }
     crowd = people(year, view); root.add(ground, crowd); root.visible = true
     lamps = m.materials.get('lamp') as T.MeshBasicMaterial | undefined; steps(false)
     return true
@@ -59,7 +59,7 @@ export function oldBowl(c: Ctx) {
     const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(P, 3)); g.setAttribute('uv', new T.BufferAttribute(U, 2)); g.setAttribute('normal', new T.BufferAttribute(Nn, 3)); g.setAttribute('sway', new T.BufferAttribute(S, 1)); g.setIndex(new T.BufferAttribute(I, 1))
     const key = String(seated); let mat = sheets.get(key)
     if (!mat) { mat = c.keep(new T.MeshStandardMaterial({map: c.keep(rowPicture(seated, c.colours, c.theirs ?? '#dcd9d0')), alphaTest: 0.5, side: T.DoubleSide, roughness: 0.95}))
-      mat.onBeforeCompile = sh => { sh.uniforms.uT = clock; sh.uniforms.uRoar = roar; sh.vertexShader = 'uniform float uT;\nuniform float uRoar;\nattribute float sway;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  float sTop = step(50.0, sway), sPh = sway - sTop * 100.0;\n  transformed.y += uRoar * abs(sin(uT * 6.2 + sPh)) * 0.22 + sTop * sin(uT * 1.4 + sPh) * 0.012;') }
+      mat.onBeforeCompile = sh => { thin(sh); sh.uniforms.uT = clock; sh.uniforms.uRoar = roar; sh.vertexShader = 'uniform float uT;\nuniform float uRoar;\nattribute float sway;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  float sTop = step(50.0, sway), sPh = sway - sTop * 100.0;\n  transformed.y += uRoar * abs(sin(uT * 6.2 + sPh)) * 0.22 + sTop * sin(uT * 1.4 + sPh) * 0.012;') }
       mat.customProgramCacheKey = () => 'old-bloomfield-rows'; sheets.set(key, mat) }
     const m = new T.Mesh(g, mat); m.name = 'old-bloomfield-people'; m.userData.noMirror = true; m.userData.role = 'crowd'; return m
   }
@@ -70,6 +70,15 @@ export function oldBowl(c: Ctx) {
     update(t: number, energy: number) { clock.value = t; breeze.value = t; roar.value = energy },
     dispose() { live = false; crowd?.geometry.dispose(); c.scene.remove(root) },
   }
+}
+
+/** the street's haze is made for a kilometre of town; across one pitch the air is clear, and the far stand keeps its colour */
+const HAZE = 0.32
+const thin = (sh: {fragmentShader: string}) => { sh.fragmentShader = sh.fragmentShader.replace('#include <fog_fragment>', T.ShaderChunk.fog_fragment.replace(/fogDensity/g, `(fogDensity * ${HAZE.toFixed(2)})`)) }
+function clearer(m: T.Material) {
+  if (m.userData.thinAir || (m as T.MeshBasicMaterial).fog === false) return
+  const was = m.onBeforeCompile, key = m.customProgramCacheKey?.() ?? ''; m.userData.thinAir = true
+  m.onBeforeCompile = (sh, r) => { was.call(m, sh, r); thin(sh) }; m.customProgramCacheKey = () => `${key}|thin`; m.needsUpdate = true
 }
 
 /** how many people wide the row's picture is */

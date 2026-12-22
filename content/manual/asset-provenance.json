@@ -2610,12 +2610,24 @@
       "noteHe": "אומדני גובה מאטיקה לאחר התאמת טביעות מבנים. מקור, טווח וחפיפה בכל שורה, הורדה וקרדיט בעמוד הקרדיטים."
     },
     {
+      "key": "city-texture-park",
+      "kind": "backdrop",
+      "origin": "free-licence",
+      "folder": "public/life/city",
+      "match": ["tex/park.webp"],
+      "sourceUrl": "https://ambientcg.com/view?id=Ground037",
+      "sourceTitle": "ambientCG Ground037 (CC0 1.0)",
+      "treatment": ["resize", "encode-webp"],
+      "confidence": 2,
+      "noteHe": "עשב ואדמה בגינות העיר ומסביב לאצטדיון. CC0 מ־ambientCG, הגוון הוסט לירוק יבש."
+    },
+    {
       "key": "city-textures-polyhaven",
       "kind": "backdrop",
       "origin": "free-licence",
       "folder": "public/life/city",
       "match": [
-        "tex/*.webp"
+        "tex/asphalt.webp", "tex/cobble.webp", "tex/concrete.webp", "tex/mosaic.webp", "tex/plaster-a.webp", "tex/plaster-b.webp", "tex/promenade.webp", "tex/shutter.webp", "tex/sidewalk-ath.webp", "tex/sidewalk-tlv.webp", "tex/terrazzo.webp", "tex/weathered.webp"
       ],
       "sourceUrl": "https://polyhaven.com/license",
       "sourceTitle": "Poly Haven textures (CC0)",

@@ -9,7 +9,7 @@
  ],
  "brands": "none: the boards are plain or the club's cloth; no company's name or mark",
  "deyellowedTexels": 1991,
- "bytes": 4205556,
+ "bytes": 4653514,
  "files": [
   {
    "file": "inside-terrace.glb",
@@ -79,37 +79,56 @@
    }
   },
   {
+   "file": "matchday.glb",
+   "bytes": 161300,
+   "sha256": "ea98874bbdd5f623d6df9cdf4eddefe08b17ab56eb7b592e40f1545d06468383",
+   "triangles": 10488,
+   "nodes": {
+    "cart.day": 1776,
+    "cart-bulb.lamp": 8,
+    "family.day": 1460,
+    "family-cloth.day": 120,
+    "gate.day": 1452,
+    "gate-cloth.day": 756,
+    "inside.day": 130,
+    "inside-cloth.day": 1074,
+    "tub.day": 1648,
+    "ultras.day": 1944,
+    "ultras-cloth.day": 120
+   }
+  },
+  {
    "file": "trim-color-2048.webp",
-   "bytes": 292770,
-   "sha256": "fb80de9c6ee924b6cbd998ee2b4a2f13b9af4933a1ce7e19169fb5e2e7ffa134",
+   "bytes": 281492,
+   "sha256": "6730cfb58147e458babfdfcaa383ca39dc8650d653ce302c6998fc27a2043d4e",
    "kind": "color",
    "width": 2048
   },
   {
    "file": "trim-color-1024.webp",
-   "bytes": 77538,
-   "sha256": "187471fae7e48d297b5550f6b6d263eba366b3db4a9f3b6c018630cd85cc84e9",
+   "bytes": 75800,
+   "sha256": "5c9b5ac4b38ccdffd6d722b14bc7f01795932766011f15904e4048677d897aa2",
    "kind": "color",
    "width": 1024
   },
   {
    "file": "trim-normal-2048.webp",
-   "bytes": 482152,
-   "sha256": "c2c142dd60e45989290e86598a02948f97940010812f9ce31181ad36f5c60eee",
+   "bytes": 487858,
+   "sha256": "af14a2211053293aec2b71470de3a67c94a71942889a8fa4ca08db1aaa4a152f",
    "kind": "normal",
    "width": 2048
   },
   {
    "file": "trim-normal-1024.webp",
-   "bytes": 127284,
-   "sha256": "f727637488a4408a5a3c739a3364b60bb45ef4ac0428d109fc3068df2bca0da6",
+   "bytes": 124316,
+   "sha256": "0738b1fbc0b627a56345f4dd6ab1db6885bb33f4dd23ebe24e5ae98eec34a9b5",
    "kind": "normal",
    "width": 1024
   },
   {
    "file": "trim-orm-2048.webp",
-   "bytes": 109542,
-   "sha256": "c59e8aad53a768460a7683925dd11f5c7587dc657a779301bdeb944aedad9a14",
+   "bytes": 114190,
+   "sha256": "a4c103e7c1bcb999f0a0920c4dec9153d108d44b0943589f0ff8588d2b2b044f",
    "kind": "orm",
    "width": 2048
   },
@@ -124,6 +143,20 @@
    "bytes": 5496,
    "sha256": "cb2c58743ca07abd2c0f2cd0fa33cc7f1a8c22035a48e050d6f722adcddc197f",
    "kind": "mesh"
+  },
+  {
+   "file": "day-2048.webp",
+   "bytes": 196470,
+   "sha256": "7a8113084a170515a6689ce49535bf2a95ccdffa24d3726f19dd218d99ef5f78",
+   "kind": "day",
+   "width": 2048
+  },
+  {
+   "file": "day-1024.webp",
+   "bytes": 95818,
+   "sha256": "76529f0bf2246217d2a19626579983218f4e3c91cd3c3ac5530806959873fd41",
+   "kind": "day",
+   "width": 1024
   }
  ]
 }

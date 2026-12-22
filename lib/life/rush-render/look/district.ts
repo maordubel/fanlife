@@ -257,7 +257,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
     }
     const col: Record<string, string> = {park: '#5d6f47', pitch: '#4c6e3e', playground: '#8a7a64', beach: '#e3d3ae'}
     for (const [k, a] of Object.entries(byKind)) {
-      const m = new THREE.Mesh(keep(geo(a.pos, a.pos.map((v, i) => (i % 3 === 0 ? v : v) / 6).filter((_, i) => i % 3 !== 1), a.idx)), keep(new THREE.MeshStandardMaterial({color: x.banned(col[k]!) ? '#6a6b60' : col[k], roughness: 1, polygonOffset: true, polygonOffsetFactor: -1})))
+      const m = new THREE.Mesh(keep(geo(a.pos, a.pos.map((v, i) => (i % 3 === 0 ? v : v) / 6).filter((_, i) => i % 3 !== 1), a.idx)), keep(new THREE.MeshStandardMaterial({color: k === 'park' ? '#ffffff' : x.banned(col[k]!) ? '#6a6b60' : col[k], map: k === 'park' ? tex('park', 5, 6) : null, roughness: 1, polygonOffset: true, polygonOffsetFactor: -1})))
       m.receiveShadow = true; m.name = 'district-' + k; G.add(m)
     }
   }
@@ -1083,6 +1083,15 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
       slab.name = 'district-ground-underside'; slab.castShadow = !lite; slab.receiveShadow = true; envelope.add(slab)
     }
     // old Bloomfield as it was measured (look/bloomfieldOld.ts): the model takes the place of the shell drawn above when it arrives
+    // its forecourt: worn asphalt from the piers out to the streets, laid under their pavements and over the park (the map's
+    // green runs right up to the ground's wall)
+    if (d.club === 'hapoel-tel-aviv' && !newFace) {
+      const mx = gs.reduce((a, p) => a + p.x, 0) / gs.length, mz = gs.reduce((a, p) => a + p.z, 0) / gs.length
+      const edge = gs.map(p => { const L = Math.hypot(p.x - mx, p.z - mz), k = 1 + 26 / L; return {x: mx + (p.x - mx) * k, z: mz + (p.z - mz) * k} })
+      const tri = THREE.ShapeUtils.triangulateShape(edge.map(q => new THREE.Vector2(q.x, q.z)), []), ap = new THREE.Mesh(keep(geo(edge.flatMap(q => [q.x, 0.026, q.z]), edge.flatMap(q => [q.x / 8, q.z / 8]), tri.flatMap(([a, b, c]) => [a!, c!, b!]))),
+        keep(new THREE.MeshStandardMaterial({color: '#c9c2b6', map: x.cityTex?.('asphalt', 7, 8) ?? null, roughness: 0.95, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2})))
+      ap.name = 'district-ground-forecourt'; ap.receiveShadow = true; envelope.add(ap)
+    }
     if (d.club === 'hapoel-tel-aviv' && !newFace && d.turn != null) G.userData.oldGround = dressOldOutside({envelope, day: () => (G.getObjectByName('district-matchday') as THREE.Group | undefined) ?? null, place: outsidePlace(gs, d.turn), year: x.yearNow ?? (() => x.year), night: x.night, lite, keep, alive: () => !!G.parent,
       clear: (px, pz) => !atEntrance({x: px, z: pz}, door, 1.4)})
     // 2016–2018: shut for the rebuild (groundEra.ts closed; the clubs played in Netanya): the site's hoarding round the

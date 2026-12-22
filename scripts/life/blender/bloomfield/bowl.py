@@ -426,7 +426,7 @@ def own_end(M, G, which, tint, bare=False):
     lay('con'); zf, yf = -rows * o['depth'], -rows * ris
     for a, b in split(side(-1, zf), side(1, zf)): M.quad(W(a, -GRASS, zf), W(b, -GRASS, zf), W(b, yf, zf), W(a, yf, zf), 'wall', CON, inn, u=b - a); M.quad(W(a, yf + .02, zf + .01), W(b, yf + .02, zf + .01), W(b, yf + .02, zf + .16), W(a, yf + .02, zf + .16), 'paint', PALE, up)
     zb = o["walk"]; hw = 3.95; gh, gt = o['gateHalf'], 3.1                                            # the walkway and the wall behind it
-    for a, b in split(-X - 1.4, X + 1.4): M.quad(W(a, 0, 0), W(b, 0, 0), W(b, 0, zb), W(a, 0, zb), 'wall', OLD, up, u=b - a)
+    for a, b in split(-X - 1.4, X + 1.4): [M.quad(W(a, .02, zb * k / 7), W(b, .02, zb * k / 7), W(b, .02, zb * (k + 1) / 7), W(a, .02, zb * (k + 1) / 7), 'pave', tint(OLD, .06), up, u=b - a, u0=(a * 1.3 + k * 2.1) % 8) for k in range(7)]
     for a, b in split(-X - 1.4, -gh) + split(gh, X + 1.4): M.quad(W(a, 0, zb), W(b, 0, zb), W(b, hw, zb), W(a, hw, zb), 'wall', CON, inn, u=b - a)
     M.quad(W(-gh, gt, zb), W(gh, gt, zb), W(gh, hw, zb), W(-gh, hw, zb), 'wall', CON, inn, v=(0, .1))
     if which == 'family':                                                                            # rows go on above the walkway, up to the rim of the big stand
