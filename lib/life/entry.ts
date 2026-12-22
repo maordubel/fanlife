@@ -44,11 +44,11 @@ function peekRaw(raw: string | null): SavePeek | null {
 export function peekSave(store: Pick<Storage, 'getItem'> | null, club: string): SavePeek | null {
   try { return store ? peekRaw(store.getItem(SAVE_PREFIX + club)) ?? peekRaw(store.getItem(SAVE_PREFIX + club + '.prev')) : null } catch { return null }
 }
-export type EntrySettings = {sound: boolean; music: number; quality: 'lite' | 'high' | null; reduced: boolean; captions: boolean; lang?: 'en' | 'he' | 'el'; /** see HoodSettings.phoneHigh */ phoneHigh?: boolean}
+export type EntrySettings = {sound: boolean; music: number; quality: 'lite' | 'high' | null; reduced: boolean; captions: boolean; lang?: 'en' | 'he' | 'el'}
 export function readEntrySettings(store: Pick<Storage, 'getItem'> | null): EntrySettings {
   let o: Record<string, unknown> = {}; try { o = JSON.parse(store?.getItem(SETTINGS_KEY) ?? '{}') ?? {} } catch { /* defaults */ }
   const l = o.lang
-  return {sound: o.sound !== false, music: typeof o.music === 'number' && Number.isFinite(o.music) ? Math.max(0, Math.min(1, o.music)) : 0.8, quality: o.quality === 'lite' || o.quality === 'high' ? o.quality : null, reduced: o.reduced === true, captions: o.captions !== false, ...(o.phoneHigh === true ? {phoneHigh: true} : {}), ...(l === 'en' || l === 'he' || l === 'el' ? {lang: l} : {})}
+  return {sound: o.sound !== false, music: typeof o.music === 'number' && Number.isFinite(o.music) ? Math.max(0, Math.min(1, o.music)) : 0.8, quality: o.quality === 'lite' || o.quality === 'high' ? o.quality : null, reduced: o.reduced === true, captions: o.captions !== false, ...(l === 'en' || l === 'he' || l === 'el' ? {lang: l} : {})}
 }
 /** writes the entry's settings over what is stored, keeping every other field the game keeps there (keys, voices, …) */
 export function writeEntrySettings(store: Pick<Storage, 'getItem' | 'setItem'> | null, s: EntrySettings): void {

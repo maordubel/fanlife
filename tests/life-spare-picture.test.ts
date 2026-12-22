@@ -5,7 +5,7 @@ import {DEFAULT_SETTINGS, readSettings, settingsKey, type Store} from '@/lib/lif
 import {SPARE_MS, ceilingKey, chose, fell, highHolds, markUp, openOn, tabName, upKey} from '@/lib/life/hood/spare'
 
 const store = (o: Record<string, string> = {}): Store & {o: Record<string, string>} => ({o, getItem: k => o[k] ?? null, setItem: (k, v) => { o[k] = v }, removeItem: k => { delete o[k] }})
-const high = {...DEFAULT_SETTINGS, quality: 'high' as const, phoneHigh: true}
+const high = {...DEFAULT_SETTINGS, quality: 'high' as const}
 
 const T = 1_800_000_000_000, me = 'me', open = (s: Store | null, set: typeof DEFAULT_SETTINGS, coarse = true, now = T, tab = me) => openOn(s, set, coarse, tab, now)
 const rungOf = (s: {o: Record<string, string>}) => s.o[ceilingKey] ? (JSON.parse(s.o[ceilingKey]!) as {rung: string}).rung : null
@@ -34,16 +34,16 @@ describe('a phone that could not hold the picture opens the next time with a lig
     expect(first.quality).toBe('lite'); expect(open(s, first)).toEqual({settings: first, spare: true, lowered: false})
     expect(open(s, first, true, T + SPARE_MS + 1).spare).toBe(false)
   })
-  it("a phone's High from before the guard is not carried over; a computer's is", () => {
+  it("High stays High on a phone that never fell, whenever it was chosen (owner, 22.12.2026: the light picture is not what he plays on)", () => {
     const old = {...DEFAULT_SETTINGS, quality: 'high' as const}
-    expect(open(store(), old).settings.quality).toBe('lite'); expect(open(store(), old, false).settings.quality).toBe('high')
+    expect(open(store(), old)).toEqual({settings: old, spare: false, lowered: false}); expect(open(store(), old, false).settings.quality).toBe('high')
   })
   it('a quality chosen by hand is a new try, even over a death not yet read; any other setting touched is not', () => {
     const s = store(); markUp(s, 'lite', me, T); open(s, DEFAULT_SETTINGS); expect(rungOf(s)).toBe('spare')
     expect(chose(s, high, {...high, sound: false}).quality).toBe('high'); expect(rungOf(s)).toBe('spare')
     markUp(s, 'high', me, T)
     const now = chose(s, {...DEFAULT_SETTINGS, quality: 'lite'}, {...DEFAULT_SETTINGS, quality: 'high'})
-    expect(now.phoneHigh).toBe(true); expect(rungOf(s)).toBeNull(); expect(open(s, now).settings.quality).toBe('high')
+    expect(rungOf(s)).toBeNull(); expect(open(s, now).settings.quality).toBe('high')
   })
   it('a picture lost before his eyes teaches the same, with no page killed', () => {
     const s = store(); fell(s, me); expect(rungOf(s)).toBeNull()
@@ -58,7 +58,7 @@ describe('a phone that could not hold the picture opens the next time with a lig
   })
   it('the choice survives being stored, in the game and on the entry', () => {
     const s = store({[settingsKey]: JSON.stringify(high)})
-    expect(readSettings(s).phoneHigh).toBe(true); expect(readEntrySettings(s).phoneHigh).toBe(true)
+    expect(readSettings(s).quality).toBe('high'); expect(readEntrySettings(s).quality).toBe('high')
     expect(highHolds(s, readEntrySettings(s), true, me, T)).toBe(true); markUp(s, 'high', me, T); expect(highHolds(s, readEntrySettings(s), true, me, T)).toBe(false)
   })
   it('the host learns before it builds, and marks the picture only while it is up and seen', () => {

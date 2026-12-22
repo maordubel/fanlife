@@ -7,12 +7,12 @@
  * hidden, left or closed. A mark still there, made by this window or beaten by nobody, at the next opening means the page was killed under that rung: this opening
  * stands one rung lower, and says so. Choosing High in Settings is a new try: it clears what was learned.
  *
- * A phone's High from before this file is not carried over: it was chosen when the city was a fraction of what it is now.
+ * High stays High until a page dies under it: the light picture is never where a phone is sent without a reason.
  * Pure: the store is passed in, and a browser without one simply learns nothing.
  */
 import type {HoodSettings, Store} from './save'
 
-type Picked = Pick<HoodSettings, 'quality' | 'phoneHigh'>
+type Picked = Pick<HoodSettings, 'quality'>
 
 /** heaviest first: the full picture, the phone's, and the phone's at its softest */
 export const RUNGS = ['high', 'lite', 'spare'] as const
@@ -78,7 +78,7 @@ export type Opening = {settings: HoodSettings; /** the softest picture: the phon
 export function highHolds(store: Store | null, s: Picked, coarse: boolean, tab: string, now = Date.now()): boolean {
   if (s.quality !== 'high') return true
   const ceiling = ceilingOf(store, now), died = diedOn(store, tab, now, coarse)
-  return !died && (!ceiling || ceiling === 'high') && (!coarse || !!s.phoneHigh)
+  return !died && (!ceiling || ceiling === 'high')
 }
 
 /** what this opening stands on, read once before anything is built */
@@ -90,9 +90,9 @@ export function openOn(store: Store | null, settings: HoodSettings, coarse: bool
   return {settings: tooHigh ? {...settings, quality: 'lite'} : settings, spare: ceiling === 'spare', lowered: tooHigh || !!died}
 }
 
-/** a quality chosen by hand is a new try: what was learned is forgotten; High is kept as this phone's own choice */
+/** a quality chosen by hand is a new try: what was learned is forgotten */
 export function chose<S extends Picked>(store: Store | null, was: Picked, now: S): S {
   if (now.quality === was.quality) return now
   write(store, ceilingKey, null); write(store, upKey, null)
-  return now.quality === 'high' ? {...now, phoneHigh: true} : now
+  return now
 }
