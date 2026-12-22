@@ -55,11 +55,11 @@ void kPlaster(vec2 p, vec2 dx, vec2 dy, vec3 wall, float wear, float up, out vec
   vec3 a = textureGrad(kWallA, q, qx, qy).rgb, an = textureGrad(kWallAn, q, qx, qy).rgb, b = textureGrad(kWallB, q, qx, qy).rgb, bn = textureGrad(kWallBn, q, qx, qy).rgb;
   float macro = textureGrad(kWallBn, p / 23. + vec2(.37, .61), dx / 23., dy / 23.).b, run = textureGrad(kWallBn, p * vec2(1. / 3.1, 1. / 47.), dx * vec2(1. / 3.1, 1. / 47.), dy * vec2(1. / 3.1, 1. / 47.)).b;
   float h = bn.b * .45 + macro * .9, th = 1.3 - wear * .66 - .12 * (1. - smoothstep(0., 1.1, up)), w = max(.012, fwidth(h) * .6), m = smoothstep(th - w, th + w, h);
-  a = mix(vec3(.554, .521, .453), a, mix(.4, 1., smoothstep(.1, .5, wear)));   // fresh paint covers what the old coat shows
-  vec3 ca = a * wall * 1.42; ca = mix(ca, vec3(.30, .25, .19), smoothstep(th - .05, th, h) * .28); ca = mix(ca, vec3(.24, .21, .17), smoothstep(.52, .78, run) * mix(.03, .24, smoothstep(.05, .5, wear)));
+  a = mix(vec3(.554, .521, .453), a, mix(.2, .7, smoothstep(.1, .55, wear)));   // fresh paint covers what the old coat shows
+  vec3 ca = a * wall * 1.42; ca = mix(ca, vec3(.30, .25, .19), smoothstep(th - .05, th, h) * mix(.08, .28, smoothstep(.2, .55, wear))); ca = mix(ca, vec3(.24, .21, .17), smoothstep(.52, .78, run) * mix(.03, .24, smoothstep(.05, .5, wear)));
   vec3 cb = b * mix(vec3(1.), wall, .45);
   col = mix(mix(ca, cb, m), vec3(.17, .145, .12), (1. - smoothstep(0., .9, up)) * mix(.16, .42, smoothstep(.05, .5, wear)));
-  nrm = mix((an.xy * 2. - 1.) * .8, (bn.xy * 2. - 1.) * 1.25, m); rgh = mix(an.b, .92, m);
+  nrm = mix((an.xy * 2. - 1.) * mix(.22, .8, smoothstep(.1, .6, wear)), (bn.xy * 2. - 1.) * 1.25, m); rgh = mix(an.b, .92, m);
 }
 /** a relief without tangents: the frame is read from how the surface and its picture run across the screen */
 vec3 kBend(vec3 pos, vec3 n, vec2 uv, vec2 r) {
