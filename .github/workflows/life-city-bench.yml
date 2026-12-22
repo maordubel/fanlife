@@ -8,7 +8,7 @@ on:
       night: {description: 'Night (1/0)', required: false, default: '0'}
       year: {description: 'Story year', required: false, default: '1995'}
   push:
-    branches-ignore: [main, 'life-city-bench/**']
+    branches-ignore: [main, 'precheck/**', 'life-studio/**', 'life-frames/**', 'life-city-bench/**']
     paths:
       - 'lib/life/hood/district/**'
       - 'lib/life/rush-render/look/district.ts'
