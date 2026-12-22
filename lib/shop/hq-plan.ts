@@ -3,7 +3,7 @@
  * One picture of every channel the shop sells through — the Printify line (its Pop-Up store), the full-print Printful line
  * (our own checkout) and eBay — read from their three records. Pure: no I/O, so the numbers are tested as numbers.
  */
-import type {ShopDoc} from './types'
+import {isPersonal,type ShopDoc} from './types'
 import type {PfDoc} from './printful/types'
 import type {EbayDoc} from './ebay/types'
 
@@ -26,7 +26,7 @@ export const monthOf=(iso:string)=>iso.slice(0,7)
 const DAY=864e5
 
 export function buildHq(x:{shop:ShopDoc;pf:PfDoc;ebay:EbayDoc;printifyConnected:boolean;pfConnected:boolean;ebayKeys:boolean;ebayConnected:boolean;names:(id:string)=>string},now=Date.now()):Hq{
- const {shop,pf,ebay}=x,own=shop.products.filter(p=>!p.personal)
+ const {shop,pf,ebay}=x,own=shop.products.filter(p=>!isPersonal(p))
  // every order, newest first: the Printful line's (our checkout) and eBay's; Printify's Pop-Up orders live in Printify
  const orders:HqOrder[]=[
   ...pf.orders.map(o=>({id:o.id,channel:'printful' as const,at:o.at,who:`${o.name}, ${o.country}`,total:o.paid,

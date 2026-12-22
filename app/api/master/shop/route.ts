@@ -12,7 +12,7 @@ import {draftOf,fitTitle,launchSet,NOTE,shortTitle} from '@/lib/shop/plan'
 import {KIND_SPECS} from '@/lib/shop/kinds'
 import {SUBJECT_IDS,isSubject} from '@/lib/shop/subjects'
 import {pictureById} from '@/lib/shop/library'
-import {designKey,madeInPrintify,shelfOf,KINDS,PLACES,SHADES,SIDES,SIZES,type Shelf,type AreaDesign,type ArtRef,type Kind,type ProductDesign,type ShopProduct} from '@/lib/shop/types'
+import {designKey,isPersonal,madeInPrintify,shelfOf,KINDS,PLACES,SHADES,SIDES,SIZES,type Shelf,type AreaDesign,type ArtRef,type Kind,type ProductDesign,type ShopProduct} from '@/lib/shop/types'
 export const dynamic='force-dynamic'
 export const maxDuration=120
 const SHELVES:Shelf[]=['wall','wear','gear','home','kids','small']
@@ -118,6 +118,8 @@ export async function POST(r:Request){
     await updateShop(by,`${b.off?'Took':'Put'} ${ids.length} product(s) ${b.off?'out of':'in'} ${add}`,d=>{for(const p of d.products)if(ids.includes(p.id)){const cur=new Set(p.shelves??[]);if(b.off)cur.delete(add);else if(shelfOf(p.kind,p.blueprint?.title)!==add)cur.add(add);p.shelves=[...cur]}});forgetPublicShop();break}
    case 'clone':{// the same picture and print settings on more products: new drafts beside the original, pressed by the desk
     const doc=await readShop(),src=doc.products.find(x=>x.id===id);if(!src)return json({error:'Which product?'},422)
+    // the copies would keep the `personal.` id and lose the flag — and a supporter's print is not the shop's design to sell
+    if(isPersonal(src))return json({error:'This is a supporter’s own print; it is not copied onto shop products.'},422)
     const kinds=(Array.isArray(b.kinds)?b.kinds:[]).filter((k):k is Kind=>KINDS.includes(k as Kind)&&k!=='more'),bps=blueprintsOf(b.blueprints)
     if(!(kinds.length+bps.length))return json({error:'Choose at least one product to add.'},422)
     const base=src.id.replace(/\.[^.]+$/,''),name=src.title.split(' · ')[0]!,keep=src.design?{...src.design,colors:undefined,sizes:undefined}:undefined

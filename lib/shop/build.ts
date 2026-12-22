@@ -4,7 +4,7 @@ import {BRAND_SPOTS,labelInk,variantColour,printSide,NOTE,SHARP_KEEP,areasOf,bes
 import {subjectName} from './subjects'
 import {REGISTRY} from '@/lib/master/registry'
 import {SITE_URL} from '@/lib/brand'
-import {MIN_QUALITY,madeInPrintify} from './types'
+import {MIN_QUALITY,isPersonal,madeInPrintify} from './types'
 import {original,pictureById} from './library'
 import {printify,type Printify,type PBlueprint,type PProvider} from './printify'
 import {POLICY,countryOf,inEurope,shipToEurope,shouldMove} from './europe'
@@ -99,7 +99,7 @@ export async function pressProduct(id:string,by:string):Promise<ShopProduct>{
    // a supporter's own print (16.11.2026, "personal prints load for long and fail") is drawn for the printer already — its preview is
    // only the small screen proof, so enlarging that would replace the real print file with a blown-up proof, and the 36 MP work
    // on one CPU is what ran the request out of time. It is never enlarged.
-   if(f>=1.25&&!cutout&&!p.personal){const src='library' in art?original(art.library.id):art.upload.preview,big=src?await enlarge(src,f).catch(()=>null):null
+   if(f>=1.25&&!cutout&&!isPersonal(p)){const src='library' in art?original(art.library.id):art.upload.preview,big=src?await enlarge(src,f).catch(()=>null):null
     if(big){const up=await api.upload(`x${f.toFixed(1)}-${('library' in art?art.library.name:art.upload.name).replace(/[^a-zA-Z0-9._-]/g,'-').replace(/\.\w+$/,'').slice(-60)}.${big.png?'png':'jpg'}`,big.data);pic={id:up.id,width:up.width,height:up.height};upscaled=Math.max(upscaled,Math.round(f*10)/10)}}
    sent.set(key,pic);return pic}
   // quality first, size by size (14.11.2026): only the sizes this picture prints sharp on, in the shape that suits it
@@ -165,7 +165,7 @@ export async function pressProduct(id:string,by:string):Promise<ShopProduct>{
  */
 export async function europeMoves(by:string,max=2):Promise<{moved:number;left:number;abroad:number;failed:string[]}>{
  const doc=await readShop(),out={moved:0,left:0,abroad:0,failed:[] as string[]};if(doc.settings.europeFirst===false||!doc.settings.shopId)return out
- const api=await client(),live=doc.products.filter(p=>!p.personal&&!madeInPrintify(p)&&p.status==='live'&&p.printify)
+ const api=await client(),live=doc.products.filter(p=>!isPersonal(p)&&!madeInPrintify(p)&&p.status==='live'&&p.printify)
  const got=new Map<string,KindMatch|undefined>();let looked=0
  const targetOf=async(p:ShopProduct)=>{const key=p.blueprint?`b${p.blueprint.id}`:p.kind;if(got.has(key))return got.get(key)
   let m=p.blueprint?doc.settings.picked?.[p.blueprint.id]:doc.settings.matches[p.kind]
@@ -330,7 +330,7 @@ export async function syncListing(id:string){
  const api=await client(),base=p.blueprint?p.blueprint.title.replace(/\s*\([^)]*\)/g,''):KIND_SPECS[p.kind].label
  const club=p.subject==='fanlife'?null:REGISTRY.find(c=>c.id===p.subject),list=listingOf(p,club?{name:subjectName(p.subject),city:club.city}:null,base)
  const description=p.description&&p.description!==NOTE&&!p.description.startsWith('Original supporter art from the FAN LIFE library')?p.description:list.description
- await api.update(shop,p.printify.productId,{title:p.title,description,tags:list.tags,...(p.personal?{visible:true}:{})})
+ await api.update(shop,p.printify.productId,{title:p.title,description,tags:list.tags,...(isPersonal(p)?{visible:true}:{})})
  if(p.printify.publishedAt)await api.publish(shop,p.printify.productId).catch(()=>{})
  await set(id,{description})
 }
