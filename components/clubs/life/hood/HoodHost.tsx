@@ -123,6 +123,7 @@ import {EndCard} from './EndCard'
 import {TableCard} from './TableCard'
 import {tableOpenFor, tableView} from '@/lib/life/hood/story/heist'
 import {BACK_IN_TIME, dayLines} from '@/lib/life/hood/story/matchday-day'
+import {KEPT_BACK_AFTER, keptBack} from '@/lib/life/hood/story/title-night'
 import {RAISE_FOR, arrivesAt, holdWord, isMatchScene, nightAtEnd, raiseNow, sceneOfId, surgeNow} from '@/lib/life/hood/story/matchday-scenes'
 import {ahead as aheadOf, applyEffects, nextMissions as offersOf} from '@/lib/life/hood/story/director'
 import {radioFlag, radioNow, seasonOnRadio} from '@/lib/life/hood/streetRadio'
@@ -809,6 +810,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
     }
     setTalk({script, id: script.start}); go({t: 'talk'})
   }, [go, nights, club.things, club.born, slipToday, dadName, storyFor, playStory, discoverCity])
+  const openTalkRef = useRef(openTalk); openTalkRef.current = openTalk
   /** the act a step's line opened (ActCard), and the line said last */
   const [playAct, setAct] = useState<ActId | null>(null)
   /** an act open in the street (acts3d) or on its card keeps the screen 'playing': the street's own openings ask this too, never only the screen
@@ -2094,7 +2096,11 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
             if (end) { holdRef.current = null; matchEnd.current = end; pendingDone.current = true; setMatchMin(null)
               // the walk home, once he is back in the street: only after a night lived to the whistle, and it prints nothing of it (film.ts → walkHomeOf)
               { const wh = walkHomeOf({lived: end === 'full-time', ours: Lh.tl.ours, theirs: Lh.tl.theirs}); if (wh && !bridgeSeen.current.has(`home:${Lh.key}`)) { bridgeSeen.current.add(`home:${Lh.key}`); { const s0 = playRef.current.state; bridgeQ.current.push({id: wh, out: true, until: dayIndex(s0.week, s0.day) + 1}) } } }
-              afterward() }
+              // the title night (rule life-title-night-2000): the end goes over the fence at the whistle and the one beside him
+              // keeps him where he is, a beat of its own after the surge and the roar; the mission ends when it is said (endTalk)
+              const kb = end === 'full-time' ? keptBack(missionById(hd), playRef.current.plan?.split('/')[1]) : null
+              if (kb) window.setTimeout(() => { if (shellRef.current.screen === 'playing' && pendingDone.current) openTalkRef.current(kb.by, kb.line); else afterward() }, KEPT_BACK_AFTER * 1000)
+              else afterward() }
           } }
         // the clock on the glass: the minute only, while the match is on and he is in the ground, held chapter or free matchday (liveMatch.ts → minuteAt)
         { const Lc = liveM.current

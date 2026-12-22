@@ -358,12 +358,12 @@ export const TRACK_WORDS: Record<string, string> = {
   'story.m.hta-sixteen-years.c': 'The last kick.', 'story.m.hta-sixteen-years.c.tell-it': 'Tell him', 'story.m.hta-sixteen-years.c.let-him-hear': 'Let him hear it', 'story.m.hta-sixteen-years.c.turn-away': 'Turn away with him',
   'story.m.hta-sixteen-years.aftermath': 'Whoever could not look heard it from you.', 'story.keep.cup-ticket': 'A cup ticket',
   'story.miss.hta-sixteen-years': 'The roar came while you were still at the gates.', 'story.miss.hta-sixteen-years.hint': '“The ticket’s on the shelf by the door.”',
-  'story.m.hta-four-days.title': 'Four Days', 'story.m.hta-four-days.offer': '“Find me in that crowd. You know my watch.”', 'story.m.hta-four-days.again': '“The watch.”', 'story.m.hta-four-days.done': '“There you are.”',
-  'story.m.hta-four-days.a.crowd': 'To the Hatikva quarter with Dad, find his hand', 'story.m.hta-four-days.a.the-steps': 'The away end’s steps, with the lads',
-  'story.s.hta-four-days.crowd': '“The Hatikva quarter. Their ground is small and it fills before kick-off. Left of the gate.”', 'story.s.hta-four-days.the-steps': '“The away end, top step. From up here you see everything.”', 'story.s.hta-four-days.end': '“Four days. Then the next one.”',
-  // the end goes over the fence onto the grass: seen as the crowd moving, never a fight; he stays (rule life-title-night-2000)
-  'story.s.hta-four-days.whistle.crowd': 'The end starts over the fence before the whistle. Dad’s hand closes on your collar: “From here. We see it from here.” You stay at the fence.',
-  'story.s.hta-four-days.whistle.the-steps': 'Far below, the end pours over the fence onto the grass, one moving colour. The lad sits down on the top step and pulls you down beside him: “Let them run. We’ve got four days.”',
+  'story.m.hta-four-days.title': 'Four Days', 'story.m.hta-four-days.offer': '“The Hatikva quarter. The strap on my watch has gone: tape it before we go. Then find me in that crowd. You know my watch.”', 'story.m.hta-four-days.again': '“The tape. Then the watch.”', 'story.m.hta-four-days.done': '“There you are.”',
+  'story.m.hta-four-days.a.crowd': 'Into the crowd, find the taped watch', 'story.m.hta-four-days.a.the-steps': 'The away end’s steps, with the lads',
+  'story.s.hta-four-days.the-steps': '“The away end, top step. From up here you see everything.”',
+  // at the whistle the end goes over the fence: seen as the crowd moving, never a fight; he stays, kept by the one beside him (title-night.ts)
+  'story.s.hta-four-days.kept.dad': 'The end goes over the fence before the whistle. Dad’s hand closes on your collar. “From here. We see it from here.”',
+  'story.s.hta-four-days.kept.mate': 'Far below, the end pours onto the grass. The lad pulls you down onto the top step. “Let them run. We’ve got four days.”',
   'story.m.hta-four-days.c': 'Everybody has a watch.', 'story.m.hta-four-days.c.his-hand': 'His hand', 'story.m.hta-four-days.c.from-the-steps': 'The steps',
   'story.m.hta-four-days.aftermath': 'A view from the steps is written down too.',
   'story.miss.hta-four-days': 'You found him after the whistle.', 'story.miss.hta-four-days.hint': '“Left of the gate. Always left.”',

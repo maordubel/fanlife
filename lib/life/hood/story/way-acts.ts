@@ -51,7 +51,7 @@ export const CHAPTER_ACTS: Readonly<Record<string, ActId | Readonly<Record<strin
   'hta-another-home': {'the-note': 'ticket-desk', broom: 'crate-shift', 'the-door': 'terrace-echo'},
   'hta-cup-stall': {'hand-it-over': 'last-bus', 'close-it': 'crate-shift', 'tv-with-dad': 'spot-the-shirt'},
   'hta-sixteen-years': {'stand-with-him': 'four-sightlines', early: 'ticket-desk', 'dads-car': 'dads-pace', elsewhere: 'radio-dial'},
-  'hta-four-days': {crowd: 'find-my-people', 'the-steps': 'terrace-echo'},
+  'hta-four-days': {crowd: 'find-my-people', 'the-steps': 'four-sightlines'},
   'hta-the-double': {'gate-7': 'dads-pace', 'gate-5': 'drum-tempo'},
   // the first station of Panathinaikos, heard on the radio at home (`cinema/nights.ts`): Dad draws the circle on a fresh
   // page and the goals are written as they come over the radio, or the neighbour's circle is copied (`tracks/scenes.ts`)
