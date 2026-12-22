@@ -1,7 +1,7 @@
 /* LIFE · the hood — the entry's pieces (EntryCard.tsx): the lines on the card system's paper, the one hint, the life so far. Tokens only, logical properties only. */
 /* the who card's lines on the card system's paper */
 .lines { display: grid; gap: 6px; font-family: var(--lg-body); font-size: 1rem; line-height: 1.35; list-style: none; padding: 0; margin: 0; }
-.lines li[data-first] { font-family: var(--lg-head); letter-spacing: .12em; text-transform: uppercase; font-size: .8rem; padding-block: 6px; border-block: 1px dashed color-mix(in srgb, currentColor 35%, transparent); }
+.lines li[data-first] { font-family: var(--lg-head); letter-spacing: .04em; text-transform: uppercase; font-size: .8rem; padding-block: 6px; border-block: 1px dashed color-mix(in srgb, currentColor 35%, transparent); }
 .thought { margin-block-start: 10px; font-style: italic; }
 .crest { float: inline-end; inline-size: 44px; block-size: 44px; object-fit: contain; margin-inline-start: 12px; }
 
@@ -12,13 +12,13 @@
 @media (prefers-reduced-motion: reduce) { .hint { animation: none; } }
 
 .life { display: grid; gap: 10px; }
-.kicker { font-family: var(--lg-head); font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; opacity: .7; }
+.kicker { font-family: var(--lg-head); font-size: .8125rem; letter-spacing: .04em; text-transform: uppercase; opacity: .7; }
 .none { opacity: .7; }
 .stubs { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; list-style: none; padding: 0; margin: 0; }
 .stubs li { position: relative; display: grid; gap: 4px; padding: 10px 12px 12px; border-radius: 6px; background: var(--lg-cream); color: var(--lg-navy); rotate: var(--tilt, 0deg); border-inline-start: 6px solid var(--lg-accent); }
 .stubs li[data-ground] { border-inline-start-style: dashed; }
 .stubs b { font-family: var(--lg-head); font-size: .9rem; line-height: 1.1; text-transform: uppercase; }
-.stubs span { font-family: var(--lg-head); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; opacity: .7; }
+.stubs span { font-family: var(--lg-head); font-size: .8125rem; letter-spacing: .04em; text-transform: uppercase; opacity: .7; }
 .stubs small { font-size: .8rem; line-height: 1.25; }
 
 /* GOLD 27: Show me later, a quiet button inside the hint */

@@ -24,6 +24,7 @@ import {CITY_WORDS} from './city/city-words'
 import {VENUE_WORDS} from './venue-words'
 import {BREAK_WORDS} from './break-words'
 import {BOARD_WORDS} from './acts/board-words'
+import {SPEECH_WORDS} from './speech/words'
 const EN = {
   // the play glass (playGlass.ts): a mission way played with an ability. No clock, and the weaker ending is only a different memory
   'hood.play.leave': 'Leave it', 'hood.play.n': '{n} of {of}', 'hood.play.end.clean': 'That is how it is done.', 'hood.play.end.part': 'Not quite. It will do.',
@@ -334,7 +335,7 @@ const EN = {
   'hood.terrace.say.join': '“Here we go. Follow the drum.”', 'hood.terrace.say.losing': '“That side! They’re losing the beat!”',
   'hood.terrace.say.on-their-own': '“Hands down. Listen to them.”', 'hood.terrace.say.full': '“The whole end. You heard that.”',
   'hood.terrace.led': 'You led the end. They will remember the boy with the beat.', 'hood.terrace.sang': 'You sang with them. The song went on.',
-  'hood.pitch.title': 'The local pitch', 'hood.pitch.pass': 'Pass', 'hood.pitch.shoot': 'Shoot', 'hood.pitch.move': 'Move', 'hood.pitch.move.how': 'stick, or WASD', 'hood.pitch.first': 'Use Pass to find a teammate, or Shoot to aim at goal.', 'hood.terrace.first': 'Match the beat shown on screen.',
+  'hood.pitch.title': 'The local pitch', 'hood.pitch.pass': 'Pass', 'hood.pitch.shoot': 'Shoot', 'hood.pitch.move': 'Move', 'hood.pitch.move.how': 'stick, or WASD', 'hood.pitch.first': 'Use Pass to find a teammate, or Shoot to aim at goal.', 'hood.terrace.one': 'The stand as one', 'hood.terrace.first': 'Match the beat shown on screen.',
   'hood.pitch.passed': 'He gives it back. Take your time.',
   // U32 the city map · U37 travel
   'hood.map.city': 'City', 'hood.city.title': 'The city', 'hood.city.kicker': 'The real city · {year}', 'hood.city.district': 'Your street (the story’s)',
@@ -404,7 +405,7 @@ const SIGNAL_WORDS: Record<string, string> = {
   'hood.report.sending': 'Sending…', 'hood.report.sent': 'Report saved. Claude will read it.', 'hood.report.failed': 'Not saved. Try again.',
 }
 export type HoodKey = keyof typeof EN
-export const HOOD_WORDS: Record<string, string> = {...EN, ...ENTRY_WORDS.en, ...STREET_PEOPLE_WORDS, ...castBookWords(), ...dramaWords(), ...CAST_WORDS, ...HUD_WORDS, ...MAP_WORDS, ...REVEAL_WORDS, ...CINE_WORDS, ...CINEMA_WORDS, ...DRIVE_WORDS, ...GUIDE_WORDS, ...CITY_WORDS, ...VENUE_WORDS, ...FIRST_USE_WORDS, ...PLAYER_GUIDE_WORDS, ...SIGNAL_WORDS, ...BREAK_WORDS, ...BOARD_WORDS}
+export const HOOD_WORDS: Record<string, string> = {...EN, ...ENTRY_WORDS.en, ...STREET_PEOPLE_WORDS, ...castBookWords(), ...dramaWords(), ...CAST_WORDS, ...HUD_WORDS, ...MAP_WORDS, ...REVEAL_WORDS, ...CINE_WORDS, ...CINEMA_WORDS, ...DRIVE_WORDS, ...GUIDE_WORDS, ...CITY_WORDS, ...VENUE_WORDS, ...FIRST_USE_WORDS, ...PLAYER_GUIDE_WORDS, ...SIGNAL_WORDS, ...BREAK_WORDS, ...BOARD_WORDS, ...SPEECH_WORDS}
 
 /** words that arrive later (THE WORKER's conversations, loaded on its club only: story/drama/worker.ts) */
 export const addHoodWords = (w: Record<string, string>): void => { Object.assign(HOOD_WORDS, w) }

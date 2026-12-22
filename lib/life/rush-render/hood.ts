@@ -16,13 +16,16 @@ import {dressKiosk} from './look/places'
 import {placesLook, type PlacesLook} from '@/lib/life/hood/places/worker'
 
 /** a conversation as the picture plays it: who speaks, with what face and hands, and how long this line has been on */
-export type TalkDir = {who: string; mood?: Mood; gesture?: Gesture | null; you?: Mood; shot?: 'two' | 'close'; beat?: 'scarf' | null; speak: number; tt: number}
+export type TalkDir = {who: string; mood?: Mood; gesture?: Gesture | null; you?: Mood; shot?: 'two' | 'close'; beat?: 'scarf' | null; speak: number; tt: number; /** how hard the line just heard moved him (0 … 1) */ jolt?: number}
 export type HoodDress = {
+  at(id: string): {x: number; z: number} | null
   /** returns where the face of whoever is being talked to is (for the camera), or null */
   /** the kiosk's roller shutter half down (the morning after a loss he lived: streetBrain.ts `shutterHalf`, read from `street:mood`) */
   shutter(on: boolean): void
   /** QA probe: is the shutter drawn down now */
   readonly shut: boolean
+  /** where a person of the street stands, for a bubble by his head (lib/life/hood/speech): his body, or null when he is not here */
+  figure(who: string): THREE.Group | null
   update(sim: Sim, view: {hood?: {job: 'idle' | 'active' | 'done'}}, t: number, dt: number, talk: TalkDir | null, amb: AmbState | null, child: boolean, hero?: THREE.Object3D, /** people a film is directing this frame (`View.film`): left alone here */ film?: ReadonlySet<string> | null): {x: number; y: number; z: number; fig?: THREE.Object3D} | null
 }
 export type HoodCtx = {
@@ -94,7 +97,7 @@ export function dressHood(x: HoodCtx): HoodDress {
 
   /* the people: named, solid in the sim. Each sees the boy coming, turns to him, and — in a conversation he started — comes
      a step nearer, bends to him if he is small, and says the line with his face and his hands (`talk.ts` → `feelOf`). */
-  const figs = hood.people.map(p => { const f = x.person(p.look, p.id); f.position.set(p.x, 0, p.z); f.rotation.y = Math.atan2(level.start.x - p.x, level.start.z - p.z); scene.add(f); return {p, f, ox: 0, oz: 0, lx: p.x, lz: p.z} })
+  const figs = hood.people.map(p => { const f = x.person(p.look, p.id); f.position.set(p.x, 0, p.z); f.rotation.y = Math.atan2(level.start.x - p.x, level.start.z - p.z); scene.add(f); return {p, f, ox: 0, oz: 0, lx: p.x, lz: p.z, near: false} })
   // over whoever waits to talk: LIFE's round "!" badge in the club's colour ringed in cream (the same mark as the street's,
   // stage.ts), facing the lens at every turn, never dimmed by the hour
   const badge = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d')!, r = 64
@@ -103,7 +106,7 @@ export function dressHood(x: HoodCtx): HoodDress {
     g.lineWidth = 8; g.strokeStyle = '#f4ead8'; g.stroke()
     g.fillStyle = '#f4ead8'; g.fillRect(r - 9, 30, 18, 42); g.beginPath(); g.arc(r, 30, 9, Math.PI, 0); g.arc(r, 72, 9, 0, Math.PI); g.fill(); g.beginPath(); g.arc(r, 94, 10, 0, Math.PI * 2); g.fill()
     const tx = keep(new THREE.CanvasTexture(c)); tx.colorSpace = THREE.SRGBColorSpace; return tx })()
-  const mark = new THREE.Sprite(keep(new THREE.SpriteMaterial({map: badge, transparent: true, depthWrite: false, toneMapped: false, fog: false}))); mark.scale.set(0.36, 0.36, 1); mark.renderOrder = 5; mark.userData.dayFixed = true; scene.add(mark)
+  const mark = new THREE.Sprite(keep(new THREE.SpriteMaterial({map: badge, transparent: true, depthWrite: false, toneMapped: false, fog: false}))); mark.scale.set(0.24, 0.24, 1); mark.renderOrder = 5; mark.userData.dayFixed = true; scene.add(mark)
   // the scarf in Dad's hands, before it goes round the boy's neck
   const scarfC = new THREE.Color(ok(skin.p, '#6b6f78')).lerp(new THREE.Color('#ffffff'), 0.12), scarfMat = std(scarfC, {roughness: 0.9, emissive: scarfC.clone(), emissiveIntensity: 0.4}), held = new THREE.Group(); held.visible = false; scene.add(held)
   const bar = new THREE.Mesh(box, scarfMat); held.add(bar)
@@ -115,8 +118,11 @@ export function dressHood(x: HoodCtx): HoodDress {
   void W
 
   return {
+    /** where a person of the street is drawn now (he strolls off his mark) */
+    at(id) { const q = figs.find(q => q.p.id === id); return q ? {x: q.f.position.x, z: q.f.position.z} : null },
     shutter(on) { shutterMesh.visible = on },
     get shut() { return shutterMesh.visible },
+    figure(who) { return (figs.find(q => q.p.id === who)?.f as THREE.Group | undefined) ?? null },
     update(sim, view, t, dt, talk, amb, child, hero, film) {
       const job = view.hood?.job ?? 'idle'
       const j = hood.jobs[0]!
@@ -132,7 +138,10 @@ export function dressHood(x: HoodCtx): HoodDress {
         const tall = (f.userData as {tall?: number}).tall ?? (f.scale.y || 1), small = child && tall > 0.86
         // he comes a step nearer to whoever he is talking to (never the other way round: nobody moves the player)
         let wx = 0, wz = 0
-        if (talking && d > 0.01) { const reach = small ? 0.72 : 0.92, go = d > 3.2 ? 0 : Math.max(0, Math.min(1.5, d - reach)) /* called from down the street he stays on his step: the lens is set on where he stands (stage.ts, farT) */; wx = (sim.x - p.x) / d * go; wz = (sim.z - p.z) / d * go }
+        if (!talking) q.near = false
+        if (talking && d > 0.01) { const g0 = talk?.gesture; if (g0 === 'shoulder' || g0 === 'ruffle' || g0 === 'scarfOn' || g0 === 'give' || talk?.beat) q.near = true
+          // an arm's length, unless his hands have work on the boy: any nearer and his eyes on a child read as eyes on his own hands
+          const reach = small ? (q.near ? 0.72 : 1.0) : 0.92, go = d > 3.2 ? 0 : Math.max(0, Math.min(1.5, d - reach)) /* called from down the street he stays on his step: the lens is set on where he stands (stage.ts, farT) */; wx = (sim.x - p.x) / d * go; wz = (sim.z - p.z) / d * go }
         const mx = wx - q.ox, mz = wz - q.oz, md = Math.hypot(mx, mz), stepLen = Math.min(md, 1.25 * dt)
         if (md > 0.001) { q.ox += mx / md * stepLen; q.oz += mz / md * stepLen }
         // somebody walked along the street (hood/companion.ts moves the person himself): his own movement is his stride
@@ -171,7 +180,7 @@ export function dressHood(x: HoodCtx): HoodDress {
           // his eyes are on the boy's, wherever the boy's are
           let down = kneel ? 0 : small ? (hands ? 0.14 : 0.02) : 0
           if (real && humanPoint(hero, 'eyes', cr) && humanPoint(f, 'eyes', hd)) down = Math.max(-0.5, Math.min(0.62, Math.atan2(hd.y - cr.y, Math.max(0.3, Math.hypot(hd.x - cr.x, hd.z - cr.z))) - (kneel ? 0 : small ? (hands ? 0.25 : 0.12) : 0)))
-          pose(f, {speed: mv, mood, gesture: mv > 0.3 ? null : g, gestureYaw: Math.max(-1.25, Math.min(1.25, Math.atan2(Math.sin(py), Math.cos(py)))), speak: talk.speak, bend: kneel ? 0 : small ? (hands ? 0.5 : 0.24) : 0, lookDown: down, gaze: true, reach, reachL, kneel}, t, dt)
+          pose(f, {speed: mv, mood, lean: -0.06 * (talk.jolt ?? 0), gesture: mv > 0.3 ? null : g, gestureYaw: Math.max(-1.25, Math.min(1.25, Math.atan2(Math.sin(py), Math.cos(py)))), speak: talk.speak, bend: kneel ? 0 : small ? (hands ? 0.5 : 0.24) : 0, lookDown: down * (kneel ? 1 : 0.78) - 0.1 * (talk.jolt ?? 0), gaze: true, reach, reachL, kneel}, t, dt)
           faceAt = humanPoint(f, 'head', hd) ? {x: hd.x, y: hd.y + 0.085, z: hd.z, fig: f} : {x: f.position.x, y: tall * (small ? 1.5 : 1.62), z: f.position.z, fig: f}
           if (talk.beat === 'scarf' && talk.tt > 0.2 && talk.tt < 1.75 && mv < 0.3) {
             const J = (f.userData as FigureData).J
@@ -192,8 +201,9 @@ export function dressHood(x: HoodCtx): HoodDress {
         }
       }
       const lp = talk ? undefined : figs.find(q => q.p.id === live)
-      mark.visible = !!lp && !film
-      if (lp) { const b = Math.abs(Math.sin(t * 2.8)); mark.position.set(lp.p.x, 2.3 + b * 0.1, lp.p.z); mark.scale.set(0.36 * (1 + (1 - b) * 0.05), 0.36 / (1 + (1 - b) * 0.05), 1) }
+      // in reach the prompt beside him says it (Hud.tsx → use); from afar one small badge, clear of his head
+      mark.visible = !!lp && !film && Math.hypot(sim.x - lp.p.x, sim.z - lp.p.z) > lp.p.r
+      if (lp) mark.position.set(lp.p.x, 2.24 + Math.sin(t * 1.6) * 0.03, lp.p.z)
       return faceAt
     },
   }

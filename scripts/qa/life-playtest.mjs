@@ -118,10 +118,10 @@ try {
     check(club, 'takes the bicycle from the HUD', ride && ride.m0 !== ride.m1, ride)
     for (let k = 0; k < 3; k++) { const m = await ev(() => document.querySelector('[data-life="hood-ride"]')?.getAttribute('data-mode')); if (!m || m === 'walk') break; await ev(() => document.querySelector('[data-life="hood-ride"]')?.click()); await sleep(400) }
 
-    // 8 · a conversation: the name plate is inside the screen, no raw control words
+    // 8 · a conversation: the name plate (a narrator has none: his card) is inside the screen, no raw control words
     await ev(() => { const H = window.__hood, p = H.level.hood.people.find(p => p.id === 'kiosk') ?? H.level.hood.people[0]; window.__qa.put(p.x, p.z + 1.2, Math.PI) })
     await sleep(1500); await page.keyboard.press('KeyE'); await sleep(3000)
-    const talk = await ev(() => { const t = document.querySelector('[data-life="hood-talk"]'); if (!t) return null; const pl = t.querySelector('[class*="lgPlate"]')?.getBoundingClientRect(); return {plateTop: pl ? Math.round(pl.top) : null, raw: /Hold line|Auto advance/.test(t.textContent || '')} })
+    const talk = await ev(() => { const t = document.querySelector('[data-life="hood-talk"]'); if (!t) return null; const pl = (t.querySelector('[class*="lgPlate"]') ?? t.querySelector('[data-face]'))?.getBoundingClientRect(); return {plateTop: pl ? Math.round(pl.top) : null, raw: /Hold line|Auto advance/.test(t.textContent || '')} })
     check(club, 'a conversation opens by the kiosk, laid out whole', talk && talk.plateTop !== null && talk.plateTop >= 0 && !talk.raw, talk)
     await shot('8-talk')
 
