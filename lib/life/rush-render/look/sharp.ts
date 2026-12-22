@@ -38,6 +38,8 @@ const FAST_MS = 17.5
 const SLOW_SHARP_MS = 18, SLOW_MS = 24
 /** how long a step that failed is left alone: sharper than one pixel per pixel a minute, softer a moment; both longer each time */
 const REST_MS = 60_000, REST_SOFT_MS = 3_000, REST_SOFT_MAX_MS = 15_000
+/** a sharper step that fails this soon after it was taken failed by itself, not by a heavier scene */
+const TRY_MS = 3_000
 /** a step held this long is trusted again */
 const TRUST_MS = 120_000
 
@@ -53,12 +55,14 @@ export function sharpGovernor(l: SharpLadder, hurtNow: () => boolean = gpuHurt) 
   let at = l.start, clock = 0, since = 0, win: number[] = [], stalls = 0, fast = 0, slow = 0, baseMs = 0
   // it is not the pixels that cost: until when he stays at one pixel per pixel, at what frame time, and how often it was so
   let heldUntil = 0, heldMs = 0, helds = 0
-  const move = (to: number) => { at = to; since = clock; win = []; fast = 0; slow = 0 }
+  let climbed = false
+  const move = (to: number) => { climbed = to < at; at = to; since = clock; win = []; fast = 0; slow = 0 }
   const down = (n: number, ms: number) => {
     if (at <= base) baseMs = ms
     const to = Math.min(at + n, last)
-    // every step he leaves is left alone for a while
+    // the step that failed is left alone for a while; the ones he jumped over were not tried, so only for a moment
     for (let i = at; i < to; i++) {
+      if (i > at) { until[i] = Math.max(until[i]!, clock + REST_SOFT_MS); continue }
       const k = 2 ** Math.min(fails[i]!++, 4)
       until[i] = clock + (i < base ? REST_MS * k : Math.min(REST_SOFT_MS * k, REST_SOFT_MAX_MS))
     }
@@ -88,8 +92,9 @@ export function sharpGovernor(l: SharpLadder, hurtNow: () => boolean = gpuHurt) 
       fast = 0
       const above = dpr(at) > 1.01
       if (mean <= (above ? SLOW_SHARP_MS : SLOW_MS)) { slow = 0; return at }
-      // a heavy scene (the gate, a full stand) goes straight back to one pixel per pixel; a mild one is asked twice
-      if (above && mean > SLOW_MS) { down(Math.max(1, base - at), mean); return at }
+      // a heavy scene (the gate, a full stand) goes straight back to one pixel per pixel, a step only just tried goes back to
+      // the one that held; a mild one is asked twice
+      if (above && mean > SLOW_MS) { down(climbed && clock - since < TRY_MS ? 1 : Math.max(1, base - at), mean); return at }
       if (above && ++slow < 2) return at
       if (at === base && clock < heldUntil && mean <= heldMs * 1.15) return at
       if (at < last) down(1, mean)
