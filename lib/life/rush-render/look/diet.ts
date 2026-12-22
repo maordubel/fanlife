@@ -91,3 +91,7 @@ export function slim(t: THREE.Texture, cap: number): boolean {
   src.data = c
   return true
 }
+
+/** the target's column of light is for finding him from afar: near, it lay over his face like a curtain, and the ring, the
+ *  mark and the arrows on the ground say it alone. Whole from 24 m, gone at 9. */
+export const beaconNear = (metres: number): number => Math.min(1, Math.max(0, (metres - 9) / 15))
