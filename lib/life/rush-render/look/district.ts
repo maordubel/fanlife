@@ -795,12 +795,15 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
   // a 192 m cell kept a whole block's crowns full while its nearest edge was within LOD
   batch(G, keep, new THREE.IcosahedronGeometry(0.9, 1), std('#3a5a30', {roughness: 0.95}), crowns, !lite, '', roundCrown(0.9), lite ? 96 : undefined)
   leafy(x, G, crowns, 1, x.town === 'tlv' ? ['#2e4a24', '#7d9e50'] : ['#33502a', '#87a35a'], 'district-tree-leaves')
-  batch(G, keep, new THREE.CylinderGeometry(0.12, 0.16, 1, 7), std('#eeeae2'), white)
-  batch(G, keep, new THREE.CylinderGeometry(0.1, 0.13, 6, 7), std('#5b4a3c'), orange.map(o => ({...o, y: 1.8, sx: 1, sy: 0.6, sz: 1})), false, 'district-orange-trunk')
+  // the tree's companions are never cut while it stands (one fate): on a phone in its 192 m cells, not 96 m (a draw a cell
+  // at every distance, for a ring or a stake)
+  const treeCell = lite ? 192 : undefined
+  batch(G, keep, new THREE.CylinderGeometry(0.12, 0.16, 1, 7), std('#eeeae2'), white, false, '', undefined, treeCell)
+  batch(G, keep, new THREE.CylinderGeometry(0.1, 0.13, 6, 7), std('#5b4a3c'), orange.map(o => ({...o, y: 1.8, sx: 1, sy: 0.6, sz: 1})), false, 'district-orange-trunk', undefined, treeCell)
   batch(G, keep, new THREE.IcosahedronGeometry(1.35, 1), std('#355a2c', {roughness: 0.95}), orange, !lite, 'district-orange', roundCrown(1.35))
   leafy(x, G, orange, 1.5, ['#2c4a22', '#6f9a44'], 'district-orange-leaves', '#e8a23a')
-  batch(G, keep, box.clone(), std('#4b4d52', {metalness: 0.7, roughness: 0.35}), rails, false, 'district-tram')
-  batch(G, keep, new THREE.CylinderGeometry(0.06, 0.09, 6.4, 8), std('#2f5a3c'), greenPoles)
+  batch(G, keep, box.clone(), std('#4b4d52', {metalness: 0.7, roughness: 0.35}), rails, false, 'district-tram', undefined, treeCell)
+  batch(G, keep, new THREE.CylinderGeometry(0.06, 0.09, 6.4, 8), std('#2f5a3c'), greenPoles, false, '', undefined, treeCell)
   })
 
   // Common podium and unequal towers. Orientation and bay widths are estimates.
@@ -2077,6 +2080,10 @@ export function townCells(G: THREE.Group, fg: THREE.Object3D, keep: DistrictCtx[
     }
     if (!im.geometry.boundingSphere) im.geometry.computeBoundingSphere()
     const rad = (im.geometry.boundingSphere?.radius ?? 1) * big, isSmall = rad <= 0.9
+    // on a phone the light trim (a sign, a shutter: 12 triangles or fewer) is cut in 384 m cells: it leaves with the trim at
+    // MID all the same, and a 192 m cell of signs was a draw for a handful of 2-triangle planes (64 of them on Leoforos)
+    const geoTris = (im.geometry.index ? im.geometry.index.count : im.geometry.attributes.position!.count) / 3
+    if (lite && !isSmall && geoTris <= 12) { cells.clear(); for (let i = 0; i < im.count; i++) { im.getMatrixAt(i, m4); p3.setFromMatrixPosition(m4); const k = Math.floor(p3.x / 384) + ':' + Math.floor(p3.z / 384), c = cells.get(k); if (c) c.push(i); else cells.set(k, [i]) } }
     // a piece heavy for its size has its coarse shape past the near distance (cityDetail: NEAR for a small one, LOD for trim)
     // (a phone's alone: a desk keeps every piece full in the 192 m cells)
     const coarse = lite ? coarseOf(im.geometry) : null

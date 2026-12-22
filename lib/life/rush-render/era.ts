@@ -112,14 +112,26 @@ export function dressEra(x: DressCtx): void {
   // own, shaped and painted by the decade, so the plain boxes stand down there)
   const clear = (z: number) => x.level.crossings.every(c => Math.abs(c - z) > 12) && hood.people.every(p => Math.abs(p.z - z) > 6) && Math.abs(hood.kiosk.z - z) > 6
   let k = 0
-  // on a phone the real city parks its own decade's cars at its real kerbs (look/district.ts): there the boxes stood on the
-  // level's made-up axis, two separate draws a car (about 170 draws down a district's walk), so they stand down there as well
-  for (let z = -20; z > -x.level.length + 30 && !x.scene.userData.duskCars && !(hood.city && x.lite); z -= 17) {
+  // on a phone the same boxes in two batches (body, cabin), each car's paint its instance's colour: two draws for the
+  // street, where each box was a draw of its own (about 70 down the 1986 walk; review of #898). A desk keeps its meshes
+  const packed: {body: THREE.Matrix4[]; cab: THREE.Matrix4[]; paint: string[]} | null = x.lite ? {body: [], cab: [], paint: []} : null
+  const at = (px: number, py: number, pz: number, sx: number, sy: number, sz: number) => new THREE.Matrix4().compose(new THREE.Vector3(px, py, pz), new THREE.Quaternion(), new THREE.Vector3(sx, sy, sz))
+  for (let z = -20; z > -x.level.length + 30 && !x.scene.userData.duskCars; z -= 17) {
     if (!clear(z)) continue
     const s = t.cars[k % t.cars.length]!, side = k % 2 ? 1 : -1, cx = side * (x.level.half - 1.1), paint = t.paint[k % t.paint.length]!
-    put(paint, cx, 0.45, z, 1.75, s.h * (1 - s.cabin) + 0.2, s.len)
-    put(paint, cx, 0.45 + s.h * (1 - s.cabin) + s.h * s.cabin / 2, z + s.len * (s.bonnet - 0.2) * 0.5, 1.6, s.h * s.cabin, s.len * (0.55 - s.round * 0.08))
+    const body: [number, number, number, number, number, number] = [cx, 0.45, z, 1.75, s.h * (1 - s.cabin) + 0.2, s.len]
+    const cab: [number, number, number, number, number, number] = [cx, 0.45 + s.h * (1 - s.cabin) + s.h * s.cabin / 2, z + s.len * (s.bonnet - 0.2) * 0.5, 1.6, s.h * s.cabin, s.len * (0.55 - s.round * 0.08)]
+    if (packed) { packed.body.push(at(...body)); packed.cab.push(at(...cab)); packed.paint.push(paint) }
+    else { put(paint, ...body); put(paint, ...cab) }
     k++
+  }
+  if (packed && packed.paint.length) {
+    const white = x.keep(new THREE.MeshStandardMaterial({color: '#ffffff', roughness: 0.75}))
+    for (const list of [packed.body, packed.cab]) {
+      const im = new THREE.InstancedMesh(box, white, list.length); x.keep(im as unknown as {dispose(): void})
+      list.forEach((m, i) => { im.setMatrixAt(i, m); im.setColorAt(i, new THREE.Color(packed.paint[i]!)) })
+      im.count = list.length; im.computeBoundingSphere(); im.name = 'era-cars'; x.scene.add(im)
+    }
   }
   // the phone box (or the payphone on its post) across the main street from the kiosk
   // the street's years (lib/life/hood/era.ts) decide what stands; every piece is tagged with its id

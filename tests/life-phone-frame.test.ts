@@ -84,8 +84,11 @@ describe('the cars are packed: only what the lens can see is drawn', () => {
     expect(stage).toMatch(/cars\.body\.count = carN/)
     expect(stage).toMatch(/cars\.bar\.count = barN/)
   })
-  it('the era\'s parked boxes are not laid over the real city (it parks its own decade\'s cars)', () => {
-    expect(src('lib/life/rush-render/era.ts')).toMatch(/!\(hood\.city && x\.lite\)/)
+  it('the era\'s parked boxes stand as they did on main, packed on a phone', () => {
+    const era = src('lib/life/rush-render/era.ts')
+    expect(era).not.toMatch(/hood\.city && x\.lite/)                          // the era's boxes stand as on main (review of #898)
+    expect(era).toMatch(/x\.lite \? \{body: \[\], cab: \[\], paint: \[\]\} : null/)    // on a phone packed: two draws, a car's paint its instance colour
+    expect(era).toMatch(/else \{ put\(paint, \.\.\.body\); put\(paint, \.\.\.cab\) \}/)
   })
 })
 
@@ -147,20 +150,21 @@ describe('the second round (22.12.2026): what still could not be seen, and the n
     door.update(new THREE.Vector3(0.02, 1.6, 0), false)        // in the doorway: all of it
     expect(door.culled()).toBe(0)
   })
-  it('a loose piece leaves past a distance by its size, a big one past two degrees or the haze, and comes back', () => {
+  it('a loose piece leaves only where it is a speck, a big one past the haze, and comes back', () => {
     const scene = new THREE.Scene(), mat = new THREE.MeshBasicMaterial()
     scene.fog = new THREE.FogExp2('#ffffff', 0.0026)
-    const crate = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), mat); crate.position.set(0, 0, -100)
-    const shell = new THREE.Mesh(new THREE.BoxGeometry(14, 6, 14), mat); shell.position.set(0, 0, -600)
+    const crate = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), mat); crate.position.set(0, 0, -300)
+    const shell = new THREE.Mesh(new THREE.BoxGeometry(14, 6, 14), mat); shell.position.set(0, 0, -1200)
     const sky = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), mat); sky.position.set(0, 0, -2000); sky.renderOrder = -100
     const crowd = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), mat, 2); crowd.name = 'people-far'; crowd.position.set(0, 0, -900)
     scene.add(crate, shell, sky, crowd); scene.updateMatrixWorld(true)
     const far = rootFar(scene), eye = new THREE.Vector3()
     far.update(eye)
-    expect(farReach(0.87)).toBeLessThan(100)
+    expect(farReach(0.87)).toBeGreaterThan(200)                       // a crate 95 m off is never cut (review of #898)
+    expect(farReach(0.87)).toBeLessThan(300)
     expect([crate.layers.mask, shell.layers.mask, sky.layers.mask, crowd.layers.mask]).toEqual([0, 0, 1, 1])
-    expect(bigReach(10.3, hazeOf(scene.fog))).toBeLessThan(hazeOf(scene.fog))
-    eye.set(0, 0, -150); far.update(eye)
+    expect(bigReach(10.3, hazeOf(scene.fog))).toBe(hazeOf(scene.fog))
+    eye.set(0, 0, -400); far.update(eye)
     expect([crate.layers.mask, shell.layers.mask]).toEqual([1, 1])
   })
   it('a town front heavy for its size has a coarse shape past NEAR, in cells fine enough that only the near ones are full', () => {

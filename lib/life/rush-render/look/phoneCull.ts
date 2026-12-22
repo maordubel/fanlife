@@ -7,8 +7,8 @@
  *    doorway, so a piece of it whose bounds are outside the pyramid from the lens through the doorway is not drawn. In
  *    the flat, in a film, or in the doorway itself, every piece is drawn.
  *  · SMALL THINGS FAR OFF (`rootFar`): the places' loose pieces stood straight in the scene (a stall's crates, a kiosk's
- *    boards, a bush, a sign: hundreds along a route of kilometres) leave the lens past a distance that grows with their
- *    size, as the district's small things do (look/district.ts cityDetail); a place's batches the same, by their
+ *    boards, a bush, a sign: hundreds along a route of kilometres) leave the lens where they are a speck (`farReach`:
+ *    about a quarter of a degree); a place's batches the same, by their
  *    instances' bounds. A skinned body, the people's own batches, a gameplay marker (`keepsFar`: `keepFar`, `dayFixed`,
  *    `fog: false`) and anything drawn on top (`renderOrder`, no depth test) are never touched. Past the fog's full colour (`hazeOf`) a loose piece of any size leaves as well: there it
  *    is the haze's colour and nothing else.
@@ -16,13 +16,15 @@
 import * as THREE from 'three'
 
 const ON = 1
-/** past this many metres (plus 16 m per metre of its radius) a loose piece of at most FAR_R metres leaves a phone's lens */
+/** a loose piece leaves a phone's lens only where it is a speck: under FAR_ANGLE radians of radius (about a quarter of a
+ *  degree: two or three pixels on a phone held upright), and never nearer than FAR_FROM metres. The review of #898 saw a
+ *  stall's crate and a passer-by 95 m off cut while they read plainly in the picture; at this angle they stay */
 export const FAR_FROM = 64
 export const FAR_R = 4
-export const farReach = (r: number) => FAR_FROM + 16 * Math.min(r, FAR_R)
-/** a bigger loose piece (a place's room shell, a stall's awning) leaves where it is under two degrees across (48 of its
- *  radii away), and never nearer than a small one; past the fog's full colour (`hazeOf`) anything leaves */
-export const bigReach = (r: number, haze: number) => Math.min(haze, Math.max(farReach(r), 48 * r))
+export const FAR_ANGLE = 0.004
+export const farReach = (r: number) => Math.max(FAR_FROM + 16 * Math.min(r, FAR_R), r / FAR_ANGLE)
+/** the same for a bigger piece (a place's room shell, a stall's awning), and past the fog's full colour (`hazeOf`) anything */
+export const bigReach = (r: number, haze: number) => Math.min(haze, farReach(r))
 
 const sphereOf = (m: THREE.Mesh, out: THREE.Sphere): THREE.Sphere | null => {
   const g = m.geometry; if (!g) return null
