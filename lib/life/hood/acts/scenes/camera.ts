@@ -85,6 +85,6 @@ export const cameraScene = {
     if (!s.shot && all && !blinking(s.t)) { g.strokeStyle = alpha(ink.accent, 0.6 + 0.4 * Math.sin(now * 8)); g.lineWidth = 6 * u; g.beginPath(); g.arc(bx, by, 54 * u, 0, TAU); g.stroke() }
     // the shot: the shutter's white flash, then the frame held
     if (s.shot) { const k = Math.max(0, 0.8 - (now % 1.5)); g.fillStyle = alpha(LOOK.white, k); g.fillRect(0, 0, W, vy) }
-    vignette(g, W, H, 0.35); grain(g, W, H, Math.floor(now * 24), 0.05)
+    vignette(g, W, H, 0.35); grain(g, W, H, 0.05)
   },
 }
