@@ -1,20 +1,20 @@
 {
  "frames": [
   {
-   "name": "shop-door-phone",
+   "name": "shop-mid-phone",
    "query": "club=hapoel-tel-aviv&city=1&clock=16:30&quality=lite",
    "screen": 3,
-   "js": "(() => { const p = H.level.hood.shops.fanlife, s = p.spots.find(q => q.use === 'door'); return {x: s.x, z: s.z - p.dir * -0.8, heading: p.dir > 0 ? 0 : Math.PI} })()",
+   "js": "(() => { const p = H.level.hood.shops.fanlife, s = p.spots.find(q => q.use === 'price'); return {x: s.x, z: s.z, heading: Math.PI} })()",
    "wait": 9000,
    "ui": false
   },
   {
-   "name": "shop-door-desk",
+   "name": "shop-mid-desk",
    "query": "club=hapoel-tel-aviv&city=1&clock=16:30&quality=high",
    "w": 1366,
    "h": 768,
    "screen": 1,
-   "js": "(() => { const p = H.level.hood.shops.fanlife, s = p.spots.find(q => q.use === 'door'); return {x: s.x, z: s.z - p.dir * -0.8, heading: p.dir > 0 ? 0 : Math.PI} })()",
+   "js": "(() => { const p = H.level.hood.shops.fanlife, s = p.spots.find(q => q.use === 'price'); return {x: s.x, z: s.z, heading: Math.PI} })()",
    "wait": 9000,
    "ui": false
   },
@@ -22,7 +22,7 @@
    "name": "home-living-phone",
    "query": "club=hapoel-tel-aviv&city=1&clock=16:30&quality=lite",
    "screen": 3,
-   "js": "(() => { const p = H.level.hood.home, r = p.rooms.living; return {x: r.x1 - 1.0, z: (r.z0 + r.z1) / 2, heading: -Math.PI / 2} })()",
+   "js": "(() => { const p = H.level.hood.home, r = p.rooms.living; return {x: (r.x0 + r.x1) / 2 + 1.6, z: r.z1 - 2.8, heading: Math.PI} })()",
    "wait": 9000,
    "ui": false
   },
@@ -32,7 +32,7 @@
    "w": 1366,
    "h": 768,
    "screen": 1,
-   "js": "(() => { const p = H.level.hood.home, r = p.rooms.living; return {x: r.x1 - 1.0, z: (r.z0 + r.z1) / 2, heading: -Math.PI / 2} })()",
+   "js": "(() => { const p = H.level.hood.home, r = p.rooms.living; return {x: (r.x0 + r.x1) / 2 + 1.6, z: r.z1 - 2.8, heading: Math.PI} })()",
    "wait": 9000,
    "ui": false
   },
@@ -40,7 +40,7 @@
    "name": "home-room-phone",
    "query": "club=hapoel-tel-aviv&city=1&clock=16:30&quality=lite",
    "screen": 3,
-   "js": "(() => { const p = H.level.hood.home, r = p.rooms.room; return {x: r.x1 - 1.0, z: (r.z0 + r.z1) / 2, heading: -Math.PI / 2} })()",
+   "js": "(() => { const p = H.level.hood.home, r = p.rooms.room; return {x: (r.x0 + r.x1) / 2 + 0.6, z: r.z0 + 0.9, heading: Math.PI} })()",
    "wait": 9000,
    "ui": false
   },
@@ -50,7 +50,7 @@
    "w": 1366,
    "h": 768,
    "screen": 1,
-   "js": "(() => { const p = H.level.hood.home, r = p.rooms.kitchen; return {x: r.x1 - 1.0, z: (r.z0 + r.z1) / 2, heading: -Math.PI / 2} })()",
+   "js": "(() => { const p = H.level.hood.home, r = p.rooms.kitchen; return {x: (r.x0 + r.x1) / 2 + 0.6, z: r.z0 + 0.7, heading: Math.PI} })()",
    "wait": 9000,
    "ui": false
   }

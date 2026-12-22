@@ -45,7 +45,7 @@ def yellow(im):
 
 for lod in (0, 1):
     p = out / f'{TAG}-lod{lod}.glb'
-    subprocess.run([GLTFPACK, '-i', str(SRC / p.name), '-o', str(p), '-cc', '-kn', '-km', '-vtf'], check=True, stdout=subprocess.DEVNULL)
+    subprocess.run([GLTFPACK, '-i', str(SRC / p.name), '-o', str(p), '-cc', '-kn', '-km', '-kv', '-vtf'], check=True, stdout=subprocess.DEVNULL)
     rec(p)
 for g in GROUPS:
     for m in MAPS:

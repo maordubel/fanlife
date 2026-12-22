@@ -181,6 +181,8 @@ def export(parts, path, tag='shop-fanlife'):
         me = ob.data
         for uv in [u for u in me.uv_layers if u.name != 'bake']:
             me.uv_layers.remove(uv)
+        for ca in list(me.color_attributes):  # the props' vertex colours: baked into the albedo already
+            me.color_attributes.remove(ca)
         me.materials.clear()
         m = bpy.data.materials.get(f'{tag}.' + name) or bpy.data.materials.new(f'{tag}.' + name)
         me.materials.append(m)

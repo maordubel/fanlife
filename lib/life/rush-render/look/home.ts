@@ -445,6 +445,9 @@ void main() {`).replace('#include <map_fragment>', `#include <map_fragment>
      flat kit's frame. It takes the place of the drawn walls, ceiling and furniture; the kit below is its fallback. */
   const setP: Promise<boolean> = asset !== 'flat-il' || typeof window === 'undefined' ? Promise.resolve(false) : loadHomeSet(c.lite).then(k => {
     if (!k || gone) { k?.dispose(); return false }
+    // everything the code drew in the flat before the set came (the kit, the room's dressing, the bicycle, the rails) goes
+    // dark: the set is the whole flat; only the lamps and the scarf caught in his door stay
+    const before = [...scene.children]
     homeSet = k; k.group.position.set(p.wallX, y, p.door.z); scene.add(k.group); k.group.updateMatrixWorld(true)
     { const v = new THREE.Mesh(keep(new THREE.PlaneGeometry(22, 22 * 624 / 1600)), keep(new THREE.MeshBasicMaterial({map: keep(new THREE.TextureLoader().load('/life/art/alley.webp', t => { t.colorSpace = THREE.SRGBColorSpace })), fog: false})))
       v.name = 'home-set-view'; v.position.set(p.wallX - 17, y + 3.2, p.door.z + 1.5); v.rotation.y = Math.PI / 2; scene.add(v) }
@@ -454,6 +457,7 @@ void main() {`).replace('#include <map_fragment>', `#include <map_fragment>
     for (const w of low) w.m.visible = false
     for (const o of away) o.visible = false
     away.length = 0; low.length = 0
+    for (const o of before) if (!(o as THREE.Light).isLight && o !== doorScarf) o.visible = false
     return true
   }, () => false)
   const realP: Promise<boolean> = !asset || typeof window === 'undefined' ? Promise.resolve(false) : setP.then(done => done || loadRoomKit(asset, c.lite, {

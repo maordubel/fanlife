@@ -19,13 +19,13 @@
  "files": [
   {
    "file": "home-flat-lod0.glb",
-   "bytes": 517332,
-   "sha1": "8ef473cd5228de5d"
+   "bytes": 1007720,
+   "sha1": "a7fa0e0f64fec4ae"
   },
   {
    "file": "home-flat-lod1.glb",
-   "bytes": 294764,
-   "sha1": "aa6254e3c883a81c"
+   "bytes": 562560,
+   "sha1": "6f560570dbbdf50b"
   },
   {
    "file": "home-flat-shell-albedo-1024.webp",

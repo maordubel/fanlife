@@ -1009,6 +1009,25 @@ if O.get('export'):
                          'k.calendar', 'framed', 'bulb', 'sticker', 'card.', 'clothes.', 'homework', 'newspaper', 'balc.wash', 'k.towel', 'hall.jacket', 'hall.scarf', 'lace', 'rug', 'k.runner', 'k.mat')):
             return 'dressing'
         return 'furniture'
+    # the shell's faces nobody sees (wall tops, the ceiling's back, the floor's underside, the outer faces of the outside
+    # walls) leave before the bake, so the atlas's texels go to what the camera sees
+    gone = 0
+    for ob in [o for o in bpy.context.scene.objects if o.type == 'MESH' and o.visible_get() and grouping(o.name) == 'shell']:
+        bm = bmesh.new()
+        bm.from_mesh(ob.data)
+        mw, nm = ob.matrix_world, ob.matrix_world.to_3x3().inverted().transposed()
+        dead = []
+        for f in bm.faces:
+            c, n = mw @ f.calc_center_median(), (nm @ f.normal).normalized()
+            if (n.z > 0.5 and c.z >= CEIL - 0.01) or (n.z < -0.5 and c.z <= 0.01) or (n.x < -0.5 and c.x < X1 - 0.05) \
+                    or (n.x > 0.5 and c.x > X0 - 0.01) or (n.y > 0.5 and c.y > 6.65) or (n.y < -0.5 and c.y < -6.65):
+                dead.append(f)
+        if dead and len(dead) < len(bm.faces):
+            bmesh.ops.delete(bm, geom=dead, context='FACES')
+            bm.to_mesh(ob.data)
+            gone += len(dead)
+        bm.free()
+    print('CULLED', gone, 'shell faces', flush=True)
     shop_export.run(O, [], tag='home-flat', grouping=grouping, target={'shell': (14000, 7000), 'furniture': (90000, 38000), 'dressing': (30000, 14000)})
     raise SystemExit(0)
 bpy.ops.render.render(write_still=True)
