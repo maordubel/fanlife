@@ -26,6 +26,7 @@ from setkit import *  # noqa: E402,F401,F403
 import setkit  # noqa: E402
 
 PROPS = O.get('props', '/tmp/props')
+HERO = O.get('hero', '/tmp/hero')
 X0, X1, XH, CEIL, T = 0.0, -9.5, -2.8, 2.9, 0.14
 CUT = 0.0  # every wall is whole (the chase camera films inside the rooms)
 
@@ -252,7 +253,11 @@ WALL = {'living': MATS['wall.living'], 'room': MATS['wall.room'], 'kitchen': MAT
 def prop(pid, x, y, yaw, size=None, scale=None, z=0.0, name=None):
     """a rebuilt game prop (public/life/props) on the floor at (x, y), its front turned along `yaw` (0: toward −y);
     `size` (w, d, h) fits it non-uniformly to the plan's block, `scale` uniformly"""
-    f = os.path.join(PROPS, pid + '.glb')
+    if pid.startswith('ph:'):  # a Poly Haven model (CC0) fetched by scripts/life/studio/fetch.py into --hero
+        pid = pid[3:]
+        f = os.path.join(HERO, pid, pid + '_1k.gltf')
+    else:
+        f = os.path.join(PROPS, pid + '.glb')
     if not os.path.exists(f):
         raise SystemExit(f'missing prop {pid} in {PROPS}')
     before = set(bpy.data.objects)
@@ -501,7 +506,7 @@ for k in range(3):  # cupboard doors with their knobs
     y0 = KY0 + 0.02 + k * 0.56
     box(f'k.door.{k}', KX1, KX1 + 0.015, y0, y0 + 0.54, 0.14, 0.82, MATS['enamel'], bevel=0.004)
     cyl(f'k.knob.{k}', (KX1 + 0.03, y0 + 0.47, 0.72), 0.012, 0.025, MATS['steel'], rot=(0, math.pi / 2, 0), seg=10)
-prop('stove', KX0 + 0.3, KY1 - 0.32, math.pi / 2, size=(0.6, 0.62, 0.86))
+prop('ph:electric_stove', KX0 + 0.3, KY1 - 0.32, math.pi / 2, size=(0.6, 0.62, 0.86), name='stove')
 box('k.sink', KX0 + 0.12, KX0 + 0.5, Y(4.9) - 0.32, Y(4.9) + 0.32, 0.86, 0.905, MATS['steel'])
 cyl('k.tap', (KX0 + 0.08, Y(4.9), 1.0), 0.012, 0.22, MATS['steel'], seg=10)
 for zz in range(0, 4):  # white tiles behind the run, 15 cm squares, to 1.5 m
@@ -634,7 +639,7 @@ for lx in (-0.4, 0.4):
         cyl(f'tv.leg.{lx}.{ly}', (TVX + lx, TVY + ly, 0.04), 0.015, 0.08, MATS['oak.dark'], seg=8)
 box('tv.cabinet.door', TVX - 0.42, TVX + 0.42, TVY - 0.255, TVY - 0.24, 0.12, 0.5, MATS['oak'], bevel=0.004)
 box('lace.tv', TVX - 0.36, TVX + 0.36, TVY - 0.2, TVY + 0.2, 0.55, 0.553, MATS['lace'])
-prop('tv-crt', TVX, TVY, math.atan2((X1 + 0.6) - TVX, -(Y(-0.9) - TVY)), scale=1.45, z=0.553)
+prop('ph:Television_01', TVX, TVY, math.atan2((X1 + 0.6) - TVX, -(Y(-0.9) - TVY)), size=(0.55, 0.45, 0.48), z=0.553, name='tv.set')
 prop('vase', TVX + 0.3, TVY + 0.05, 0, scale=0.55, z=0.553)
 # a wall shelf by the window: books, the radio, framed family photographs; a plant on the sill; the clock
 box('shelf.living', X1, X1 + 0.24, Y(1.0) - 0.55, Y(1.0) + 0.55, 1.62, 1.65, MATS['oak'])
@@ -672,16 +677,7 @@ for ly in (DY0 - 0.04,):
 prop('desk-lamp', DX0 + 0.2, DY1 + 0.25, math.pi / 2, scale=0.6, z=0.75)
 books('books.desk', DX0 + 0.3, DY0 - 0.35, 0.75, 6, along='y')
 chair('chair.desk', DX1 + 0.32, (DY0 + DY1) / 2, -math.pi / 2)
-ball = bpy.data.objects.new('ball', bpy.data.meshes.new('ball'))
-bmb = bmesh.new()
-bmesh.ops.create_icosphere(bmb, subdivisions=3, radius=0.11)
-bmb.to_mesh(ball.data)
-bmb.free()
-COL.objects.link(ball)
-ball.data.materials.append(stripes_mat('ball.panels', (0.95, 0.95, 0.93), (0.08, 0.08, 0.08), 0.06, axis='Z', rough=0.5))
-for pg in ball.data.polygons:
-    pg.use_smooth = True
-ball.location = (X1 + 2.6, Y(-4.9), 0.11)
+prop('ph:football', X1 + 2.6, Y(-4.9), 0.4, size=(0.22, 0.22, 0.22), name='ball')
 box('bag.school', X1 + 0.85, X1 + 1.15, Y(-3.4) - 0.36, Y(-3.4) - 0.04, 0, 0.38, MATS['leather.bag'], bevel=0.03)
 for k, yy in enumerate((Y(-5.3) + 0.12, Y(-5.3) + 0.26)):  # his football boots by the bed
     box(f'shoe.{k}', X1 + 2.25, X1 + 2.53, yy, yy + 0.1, 0, 0.09, mat('boot', (0.06, 0.06, 0.06), 0.4), bevel=0.025)
@@ -799,6 +795,99 @@ for k in range(5):
 plane('homework', 0.3, 0.21, img_mat('homework.page', PH[2], rough=0.85), (DX0 + 0.35, (DY0 + DY1) / 2 + 0.1, 0.752), (0, 0, 0.2))
 cyl('pencil', (DX0 + 0.42, (DY0 + DY1) / 2 - 0.05, 0.756), 0.004, 0.17, mat('pencil', (0.7, 0.1, 0.1), 0.5), rot=(0, math.pi / 2, 0.4), seg=6)
 
+
+# ------------------------------------------------------------------ fuller, warmer, more varied (coordinator round 3)
+mat('walnut', (0.16, 0.09, 0.05), 0.4)
+stripes_mat('check.kitchen', (0.7, 0.08, 0.1), (0.95, 0.93, 0.88), 0.04, axis='X', rough=0.9)
+stripes_mat('rug.round', (0.5, 0.12, 0.1), (0.2, 0.25, 0.42), 0.06, axis='Y', rough=0.95)
+# living room: the father's armchair turned to the TV, a side table with a brass lamp, a dark walnut bookcase by the hall
+prop('ph:ArmChair_01', X1 + 3.05, Y(-1.75), math.radians(215), size=(0.8, 0.8, 0.95), name='armchair')
+prop('ph:side_table_01', X1 + 3.75, Y(-2.45), 0, size=(0.42, 0.42, 0.55), name='side.table')
+cyl('lamp.brass.stem', (X1 + 3.75, Y(-2.45), 0.75), 0.012, 0.4, MATS['brass'], seg=10)
+cyl('lamp.brass.shade', (X1 + 3.75, Y(-2.45), 1.0), 0.14, 0.18, mat('shade', (0.9, 0.78, 0.6), 0.8, emit=(1.0, 0.8, 0.55), emit_k=1.5), seg=20, r2=0.09)
+BKX0, BKX1 = XH - 0.36, XH - 0.02
+box('bookcase', BKX0, BKX1, Y(2.9), Y(1.9), 0, 1.9, MATS['walnut'], bevel=0.006)
+for r in range(4):
+    zz = 0.15 + r * 0.44
+    box(f'bookcase.shelf.{r}', BKX0 - 0.01, BKX1, Y(2.88), Y(1.92), zz, zz + 0.02, MATS['walnut'])
+    books(f'books.case.{r}', (BKX0 + BKX1) / 2 - 0.02, Y(2.85), zz + 0.02, 14 if r != 2 else 8)
+prop('vase', (BKX0 + BKX1) / 2, Y(2.1), 0, scale=0.5, z=0.15 + 2 * 0.44 + 0.02, name='bookcase.vase')
+# the divider between living room and kitchen carries the household: the fruit bowl, the post, a plant, the keys
+CTX = X1 + 2.2
+cyl('div.bowl', (CTX, Y(3.3), 0.99), 0.15, 0.06, mat('bowl.enamel', (0.75, 0.1, 0.1), 0.25), seg=24, r2=0.1)
+for k in range(4):
+    a = k * 1.6
+    ob = bpy.data.objects.new(f'div.orange.{k}', bpy.data.meshes.new(f'div.orange.{k}'))
+    bo = bmesh.new()
+    bmesh.ops.create_icosphere(bo, subdivisions=2, radius=0.04)
+    bo.to_mesh(ob.data)
+    bo.free()
+    COL.objects.link(ob)
+    ob.data.materials.append(MATS['orange'])
+    ob.location = (CTX + 0.06 * math.cos(a), Y(3.3) + 0.06 * math.sin(a), 1.04)
+for k in range(3):
+    plane(f'div.letter.{k}', 0.22, 0.11, mat(f'letter.{k}', [(0.95, 0.94, 0.9), (0.75, 0.82, 0.9), (0.9, 0.86, 0.78)][k], 0.85),
+          (CTX + 0.55, Y(3.3) + 0.02 * k, 0.962 + 0.002 * k), (0, 0, 0.3 * k))
+box('div.keys', CTX + 0.9, CTX + 0.96, Y(3.32), Y(3.26), 0.962, 0.972, MATS['brass'])
+prop('plant', CTX + 1.4, Y(3.3), 0, scale=1.3, z=0.96, name='div.plant')
+prop('cassette-player', CTX - 0.6, Y(3.3), 0, scale=1.2, z=0.96, name='div.radio')
+# the kitchen: a checked runner on the table, a red enamel pot set on the open shelf, a dish rack and spice shelf on the
+# long wall, the lino mat at the sink
+box('k.runner', TX - 0.62, TX + 0.62, TY - 0.2, TY + 0.2, 0.765, 0.768, MATS['check.kitchen'])
+box('k.shelf.spice', X1 + 3.4, X1 + 4.3, KW + 0.16, KW, 1.55, 1.58, MATS['walnut'])
+for k in range(7):
+    cyl(f'k.spice.{k}', (X1 + 3.48 + k * 0.12, KW + 0.08, 1.64), 0.03, 0.12, mat(f'spice.{k % 3}', [(0.75, 0.2, 0.1), (0.4, 0.3, 0.15), (0.3, 0.45, 0.2)][k % 3], 0.4), seg=12)
+for k in range(3):
+    cyl(f'k.pot.{k}', (X1 + 4.6 + k * 0.32, KW + 0.17, 1.66 if k else 1.7), 0.13 - k * 0.02, 0.16 - k * 0.02, mat('pot.red', (0.68, 0.07, 0.08), 0.3), seg=24)
+box('k.potshelf', X1 + 4.4, X1 + 5.5, KW + 0.3, KW, 1.55, 1.58, MATS['walnut'])
+box('k.mat', KX1, KX1 + 0.6, Y(5.3), Y(4.5), 0, 0.006, MATS['rug.round'])
+prop('ph:painted_wooden_stool', X1 + 4.1, KW + 0.3, 0, size=(0.34, 0.34, 0.45), name='k.stool')
+cyl('k.basket', (X1 + 3.6, KW + 0.25, 0.12), 0.2, 0.24, mat('wicker', (0.6, 0.45, 0.25), 0.9), seg=20, r2=0.16)
+for k in range(5):
+    ob = bpy.data.objects.new(f'k.veg.{k}', bpy.data.meshes.new(f'k.veg.{k}'))
+    bo = bmesh.new()
+    bmesh.ops.create_icosphere(bo, subdivisions=2, radius=0.045)
+    bo.to_mesh(ob.data)
+    bo.free()
+    COL.objects.link(ob)
+    ob.data.materials.append(mat(f'veg.{k % 2}', [(0.7, 0.1, 0.06), (0.3, 0.5, 0.15)][k % 2], 0.4))
+    ob.location = (X1 + 3.6 + 0.08 * math.cos(k * 1.3), KW + 0.25 + 0.08 * math.sin(k * 1.3), 0.27)
+# his room: dense poster wall round the bed (larger, overlapping), a low pouf, a bookcase, a chair with his clothes,
+# toys and football cards on the floor, a mirror and a bag on the wardrobe
+for k in range(14):
+    f = POST[k % len(POST)] if k % 2 == 0 else STK[(k * 3 + 5) % len(STK)]
+    w = rnd.uniform(0.4, 0.62)
+    x = BX0 + 0.1 + (k % 5) * 0.42 + rnd.uniform(-0.06, 0.06)
+    z = 0.85 + (k // 5) * 0.5 + rnd.uniform(-0.06, 0.06)
+    if z > 1.55:
+        z += 0.45
+    plane(f'poster.big.{k}', w, w * 1.35, img_mat('pst.' + os.path.basename(f), f, rough=0.6), (x, Y(-6.6) - 0.012 - k * 0.0006, z),
+          (math.pi / 2, rnd.uniform(-0.1, 0.1), 0))
+prop('ph:Ottoman_01', X1 + 2.75, Y(-4.3), 0.3, size=(0.5, 0.5, 0.4), name='pouf')
+box('bookcase.room', XH - 0.32, XH - 0.02, Y(-3.9), Y(-4.8), 0, 1.5, MATS['walnut'], bevel=0.006)
+for r in range(3):
+    zz = 0.12 + r * 0.46
+    box(f'bookcase.room.shelf.{r}', XH - 0.33, XH - 0.02, Y(-3.92), Y(-4.78), zz, zz + 0.02, MATS['walnut'])
+    books(f'books.room.{r}', XH - 0.17, Y(-4.75), zz + 0.02, 12 - r * 3)
+box('box.games', XH - 0.3, XH - 0.04, Y(-4.75), Y(-4.35), 0.12 + 2 * 0.46 + 0.02, 0.12 + 2 * 0.46 + 0.1, mat('games', (0.7, 0.12, 0.1), 0.6), bevel=0.004)
+prop('ph:painted_wooden_chair_01', XH - 1.25, Y(-5.0), math.radians(150), size=(0.42, 0.42, 0.9), name='chair.clothes')
+stripes_mat('shirt.club', (0.78, 0.08, 0.1), (0.95, 0.94, 0.9), 0.05, axis='X', rough=0.9)
+plane('clothes.shirt', 0.5, 0.6, MATS['shirt.club'], (XH - 1.25, Y(-5.0) + 0.05, 0.75), (math.radians(70), 0, math.radians(150)))
+plane('clothes.jeans', 0.36, 0.7, mat('denim', (0.18, 0.24, 0.4), 0.9), (XH - 1.25, Y(-5.0), 0.49), (0, 0, math.radians(150)))
+for k in range(9):  # his football cards spilled on the rug
+    plane(f'card.{k}', 0.065, 0.09, img_mat('pst.' + os.path.basename(STK[(k * 2) % len(STK)]), STK[(k * 2) % len(STK)], rough=0.5),
+          (X1 + 1.6 + rnd.uniform(-0.35, 0.35), Y(-4.85) + rnd.uniform(-0.3, 0.3), 0.012 + k * 0.0005), (0, 0, rnd.uniform(0, 6.28)))
+for k, c in enumerate(((0.75, 0.1, 0.1), (0.2, 0.3, 0.6), (0.2, 0.45, 0.2))):  # toy cars and a tin box
+    box(f'toy.car.{k}', X1 + 2.0 + k * 0.18, X1 + 2.12 + k * 0.18, Y(-4.4), Y(-4.4) + 0.06, 0.012, 0.05, mat(f'toy.{k}', c, 0.3), bevel=0.012)
+box('toy.tin', X1 + 1.0, X1 + 1.25, Y(-4.6), Y(-4.6) + 0.18, 0.012, 0.1, mat('tin.toys', (0.15, 0.3, 0.55), 0.35), bevel=0.01)
+plane('wardrobe.poster', 0.42, 0.6, img_mat('pst.' + os.path.basename(POST[0]), POST[0], rough=0.6), ((WX0 + WX1) / 2 - 0.38, WY1 - 0.014, 1.4), (math.pi / 2, 0.04, 0))
+box('wardrobe.bag', WX1 - 0.32, WX1 - 0.04, WY1 - 0.2, WY1 - 0.04, 0.72, 1.02, mat('bag.sport', (0.65, 0.08, 0.1), 0.6), bevel=0.04)
+for k in range(5):
+    f = STK[(k * 5 + 1) % len(STK)]
+    plane(f'sticker.wardrobe.front.{k}', 0.15, 0.19, img_mat('pst.' + os.path.basename(f), f, rough=0.6),
+          ((WX0 + WX1) / 2 + 0.12 + (k % 3) * 0.17, WY1 - 0.014, 1.15 + (k // 3) * 0.3 + rnd.uniform(-0.05, 0.05)), (math.pi / 2, rnd.uniform(-0.2, 0.2), 0))
+rug('rug.room.round', X1 + 1.2, X1 + 2.1, Y(-4.4), Y(-5.3), MATS['rug.round'])
+
 # wear in two places only: by the living-room window's corner and behind the cooker (a soft grey bloom, no stains)
 def wear(name, at, rot, w, h):
     m = bpy.data.materials.get('wear') or mat('wear', (0.62, 0.58, 0.5), 0.95)
@@ -834,22 +923,22 @@ wd = bpy.data.worlds.new('w')
 S.world = wd
 wd.use_nodes = True
 wd.node_tree.nodes['Background'].inputs['Color'].default_value = (0.75, 0.8, 0.9, 1)
-wd.node_tree.nodes['Background'].inputs['Strength'].default_value = float(O.get('sky', 1.2))
+wd.node_tree.nodes['Background'].inputs['Strength'].default_value = float(O.get('sky', 0.3))
 sun = bpy.data.lights.new('sun', 'SUN')
-sun.energy, sun.angle, sun.color = float(O.get('sunk', 12.0)), math.radians(1.0), (1.0, 0.8, 0.58)
+sun.energy, sun.angle, sun.color = float(O.get('sunk', 16.0)), math.radians(1.0), (1.0, 0.8, 0.58)
 so = bpy.data.objects.new('sun', sun)
 so.rotation_euler = (Vector((0.82, -0.22, -0.42)) * -1).to_track_quat('Z', 'Y').to_euler()
 COL.objects.link(so)
 for k, (c, hw, s0, s1) in WINS.items():  # the sky through each window as a soft area light just outside it
     a = bpy.data.lights.new(f'sky.{k}', 'AREA')
-    a.shape, a.size, a.size_y, a.energy, a.color = 'RECTANGLE', 2 * hw, s1 - s0, float(O.get('winsky', 160)) * hw, (0.92, 0.95, 1.0)
+    a.shape, a.size, a.size_y, a.energy, a.color = 'RECTANGLE', 2 * hw, s1 - s0, float(O.get('winsky', 55)) * hw, (0.92, 0.95, 1.0)
     ao = bpy.data.objects.new(f'sky.{k}', a)
     ao.location = (X1 - T - 0.25, c, (s0 + s1) / 2)
     ao.rotation_euler = (0, math.pi / 2, 0)
     COL.objects.link(ao)
-for k, at in (('living', ((X1 + XH) / 2, Y(0.1), CEIL - 0.9)), ('room', ((X1 + XH) / 2, Y(-4.8), CEIL - 0.3)), ('kitchen', ((X1 + XH) / 2, Y(4.9), CEIL - 0.4)), ('hall', (-1.4, 0, CEIL - 0.3))):
+for k, at in (('living', ((X1 + XH) / 2, Y(0.1), CEIL - 1.08)), ('room', ((X1 + XH) / 2, Y(-4.8), CEIL - 0.45)), ('kitchen', (TX, TY, CEIL - 0.98)), ('hall', (-1.4, 0, CEIL - 0.3))):
     p = bpy.data.lights.new(f'lamp.{k}', 'POINT')
-    p.energy, p.color, p.shadow_soft_size = float(O.get('lampk', 140)), (1.0, 0.78, 0.52), 0.08
+    p.energy, p.color, p.shadow_soft_size = float(O.get('lampk', 35)), (1.0, 0.78, 0.52), 0.08
     po = bpy.data.objects.new(f'lamp.{k}', p)
     po.location = at
     COL.objects.link(po)
@@ -881,7 +970,7 @@ S.cycles.max_bounces = 6
 S.render.resolution_x, S.render.resolution_y = (int(q) for q in O.get('size', '1600x900').split('x'))
 S.view_settings.view_transform = 'AgX'
 S.view_settings.look = 'AgX - Medium High Contrast'
-S.view_settings.exposure = float(O.get('exposure', 0.85))
+S.view_settings.exposure = float(O.get('exposure', 0.55))
 S.render.filepath = O.get('out', '/tmp/home.png')
 if O.get('export'):
     import shop_export  # noqa: E402
