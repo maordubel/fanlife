@@ -758,7 +758,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
      the lens a car is not drawn, and a slot takes a car's paint only when another car moves into it. */
   let carN = 0, barN = 0, carDirty = false, carFar2 = 0, carEx = 0, carEz = 0
   const carOwner = Int32Array.from({length: Math.max(1, nCars)}, (_, i) => i)
-  const carSeen = (x: number, z: number) => { const dx = x - carEx, dz = z - carEz, d2 = dx * dx + dz * dz; return d2 < 64 || (d2 < carFar2 && inPicture(x, 1, z, 5)) }
+  // (a desk draws every car as it did: only the packing, which drops the bars scaled to nothing and the car at 1e5)
+  const carSeen = (x: number, z: number) => { if (!lite) return true; const dx = x - carEx, dz = z - carEz, d2 = dx * dx + dz * dz; return d2 < 64 || (d2 < carFar2 && inPicture(x, 1, z, 5)) }
   const placeCar = (car: number, x: number, z: number, yaw: number, police: boolean, t: number) => {
     if (!cars || !carSeen(x, z)) return
     const i = carN++
@@ -788,7 +789,9 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   const figOf = (opts: Parameters<typeof makeFigure>[2]) => makeFigure(cloth, kitMap, {...opts, detailed: !!districtOf(spec.skin)})
   // the hood's people are skinned humans (human/): the nearest few drawn as people, everybody else the cheap figure in the same colours
   const troupe: Troupe | null = level.hood && o.people !== 'classic' && charNow('boy') && charNow('father') ? createTroupe({max: lite ? 8 : 16, lite, year: () => streetYear(), expressive: pilotCity && !reduced, streetLight: !!districtOf(spec.skin)}) : null
-  if (troupe) scene.add(troupe.shadows, troupe.far)
+  if (troupe) scene.add(troupe.shadows)
+  // the far bodies are a phone's (a desk keeps every person as he was drawn)
+  if (troupe && lite) scene.add(troupe.far)
   // the street's year moves with the boy's age (the same sum as `decadeNow` below); read late, so the hoisted age is ready
   function heroAgeNow(): number { try { return heroAge } catch { return spec.age } }
   function streetYear(): number | null { return level.hood && typeof level.hood.year === 'number' ? level.hood.year + (heroAgeNow() - 11) : null }
@@ -800,10 +803,12 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   tmpl.updateMatrixWorld(true)
   const kidK = level.kids ? 0.78 : 1
   const tooSmall = (g: THREE.BufferGeometry) => { if (!g.boundingSphere) g.computeBoundingSphere(); return (g.boundingSphere?.radius ?? 1) < 0.0265 }
-  // on a phone with the skinned people in, the template is a figure eleven metres off or more: it leaves out the face's and
-  // the clothes' small parts as the street's instanced crowd does (look/crowd.ts `skip`), a draw call each for a pixel or two
-  const liteSkip = new Set(['iris', 'eyeW', 'brow', 'mouthOpen', 'mouth', 'belt', 'sock', 'cuff', 'hem', 'scarfB', 'lid', 'ear', 'nose'])
-  const tParts = (tmpl.userData as FigureData).meshes.filter(m => !['glint', 'blob'].includes(m.userData.role as string) && !(troupe && tooSmall(m.geometry)) && !(troupe && lite && liteSkip.has(m.userData.role as string)))
+  // on a phone with the skinned people in, the template is mostly a figure eleven metres off or more: the face's and the
+  // clothes' small parts take only whoever stands within NEAR_PARTS metres of the lens (somebody past the eight skinned
+  // bodies, or whose body is still loading), packed by count, so nobody near loses his face and nobody far costs a draw
+  const liteSkip = new Set(['iris', 'eyeW', 'brow', 'mouthOpen', 'mouth', 'belt', 'sock', 'cuff', 'hem', 'scarfB', 'lid', 'ear', 'nose']), NEAR_PARTS2 = 12 * 12
+  const tParts = (tmpl.userData as FigureData).meshes.filter(m => !['glint', 'blob'].includes(m.userData.role as string) && !(troupe && tooSmall(m.geometry)))
+  const nearOnly = tParts.map(m => !!troupe && lite && liteSkip.has(m.userData.role as string))
   const recolour = new Set(['skin', 'hair', 'pants', 'top', 'beard', 'brow'])
   type Person = {/** seated at a café table or under a beach umbrella (hood/district/streetSeats.ts) */ sit?: boolean; x: number; z: number; face: number; look: Look; mode: 'walk' | 'stand' | 'steward' | 'rival' | 'target'; idx: number; react: number; turn: number; bubbleAt: number; hy?: number; /** what the street's brain had him do (streetBrain.ts), while `react` runs */ body?: StreetBody; /** he is inside the noticing ring: asked once as he comes in */ near?: boolean; /** hands busy at a point (rush/level Stander.work) */ work?: {x: number; z: number; y: number; kind?: string}; /** one of the cast book's people: shown only in his years; `meet` grows while the hero is near (he finishes what his hands are on, then looks up) */ cast?: {id: string; from: number; to: number; /** his age minus the hero's (castBook) */ off?: number}; meet?: number}
   const people: Person[] = []
@@ -855,7 +860,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   const lensFr = new THREE.Frustum(), lensPv = new THREE.Matrix4(), lensS = new THREE.Sphere()
   const lensNow = () => { cam.updateMatrixWorld(); lensFr.setFromProjectionMatrix(lensPv.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)) }
   const inPicture = (x: number, y: number, z: number, r: number) => { lensS.center.set(x, y, z); lensS.radius = r; return lensFr.intersectsSphere(lensS) }
-  const plainFar = troupe ? farBodies(N) : null, plainFarFrom2 = (lite ? FAR_BODY.lite : FAR_BODY.full) ** 2, plainTopK = tParts.findIndex(m => m.userData.role === 'top'), plainKit = C(skin.p)
+  const plainFar = troupe && lite ? farBodies(N) : null, plainFarFrom2 = FAR_BODY.lite ** 2, plainTopK = tParts.findIndex(m => m.userData.role === 'top'), plainKit = C(skin.p)
   if (plainFar) { keep(plainFar.mesh.geometry); keep(plainFar.mesh.material as THREE.Material); scene.add(plainFar.mesh) }
   // the height of the ground under each of them (see `standOn`), read again only when he has walked on
   const pGx = new Float32Array(N).fill(1e9), pGz = new Float32Array(N).fill(1e9), pGy = new Float32Array(N)
@@ -967,8 +972,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   // the one indoor lens takes the ceiling off and cuts the walls nearest it down (look/home.ts, look/school.ts)
   let homeShow: ((on: boolean) => void) | null = null
   /** on a phone: the flat seen only through its door from the street, and the far loose pieces off the lens (look/phoneCull.ts) */
-  let flatPortal: ReturnType<typeof homePortal> | null = null, farTick = 0
-  const looseFar = rootFar(scene)
+  let flatPortal: ReturnType<typeof homePortal> | null = null, farTick = 0, homeObj: THREE.Group | null = null
+  const looseFar = rootFar(scene), farAt = new THREE.Vector3(1e9, 0, 0)
   /** the flat's lamps (by the hour: a lamp at night, low by day) and its window light (by day) */
   let homeLamps: {l: THREE.PointLight; base: number}[] = [], homeWindow: THREE.SpotLight | null = null
   let homeCut: ((on: boolean) => void) | null = null, schoolCut: ((how: SchoolCut) => void) | null = null, cutNow = ''
@@ -977,7 +982,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   const failed: {room: string; error: string}[] = []
   const builtFail = (room: string, e: unknown) => { const error = String((e as Error)?.message ?? e).slice(0, 200); failed.push({room, error}); console.warn('[LIFE] room not built:', room, error) }
   let roomDressing: ReturnType<typeof dressRoom> | null = null
-  if (level.hood?.home) { try { const hd = dressHome({look: placesLook(spec.skin, level.hood.year), year: level.hood.year, age: spec.age, scene, plan: level.hood.home, skin, lite, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin)}); doorScarf = hd.doorScarf; homeCut = hd.cut; homeShow = hd.show; homeLamps = hd.lights.map(l => ({l, base: l.intensity}))
+  if (level.hood?.home) { try { const hd = dressHome({look: placesLook(spec.skin, level.hood.year), year: level.hood.year, age: spec.age, scene, plan: level.hood.home, skin, lite, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin)}); doorScarf = hd.doorScarf; homeCut = hd.cut; homeShow = hd.show; homeObj = hd.group; homeLamps = hd.lights.map(l => ({l, base: l.intensity}))
     // the window light (ONE look): the hour's daylight through the back wall's windows, gone after dark
     const R = level.hood.home.rooms, w = new THREE.SpotLight('#e4ecff', 0, 14, 0.9, 0.8, 1.4); w.position.set(R.living.x0 + 0.3, level.hood.home.y + 2.4, (R.room.z0 + R.kitchen.z1) / 2); w.target.position.set(R.living.x1, level.hood.home.y, (R.room.z0 + R.kitchen.z1) / 2); scene.add(w, w.target); homeWindow = w
     const hp = scene.getObjectByName('home'); if (hp) roomDressing = dressRoom({parent: hp, plan: level.hood.home, club: bannedColour(skin.p, skin) ? '#8a8f99' : skin.p, second: bannedColour(skin.s, skin) ? '#f3efe6' : skin.s}); if (roomDressing) keep(roomDressing)
@@ -1039,6 +1044,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     if(st.joins && level.escort?.who==='elder' && troupe)troupe.wear(fig,storyLook('elder',32,spec.skin,[]))
     const extra: THREE.Group[] = []
     for (let k = 1; k < st.group; k++) { const a = (k / st.group) * Math.PI * 2; const f = lookFig(rlook({kit: true})); f.position.set(px + Math.cos(a) * 1.3, 0, pz + Math.sin(a) * 1.3); scene.add(f); extra.push(f) }
+    // whoever waits to talk is never cut for distance on a phone (look/phoneCull.ts keepsFar)
+    for (const f of [fig, ...extra]) f.traverse(c => { c.userData.keepFar = true })
     npcs.push({fig, step: i, extra, x: px, z: pz})
   })
   // the next place to go: a column of light and a ring on the ground, in the club's own colour
@@ -1108,7 +1115,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       if (m.map !== tex) { m.map = tex; m.emissiveMap = tex; m.needsUpdate = true; pickups[i]!.item.userData.face = c?.id ?? null } })
   }
   // what the player steers by reads the same at noon as at night: the day never dims a marker (look/daylight.ts)
-  const dayFix = (o: THREE.Object3D) => o.traverse(c => { const m = (c as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined; for (const k of Array.isArray(m) ? m : m ? [m] : []) k.userData.dayFixed = true })
+  // and a phone never cuts it for distance (look/phoneCull.ts keepsFar)
+  const dayFix = (o: THREE.Object3D) => o.traverse(c => { c.userData.keepFar = true; const m = (c as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined; for (const k of Array.isArray(m) ? m : m ? [m] : []) k.userData.dayFixed = true })
   ;[beacon, halo, tag, mark, ...pickups.map(p => p.g)].forEach(dayFix)
   // the burst when something is picked up (three in the air at once is plenty)
   const gotSeen = level.pickups.map(() => false)
@@ -1193,7 +1201,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     if (!on) { for (const o2 of heldBack) o2.layers.enable(0); heldBack.length = 0; return }
     for (const im of crowd) { im.layers.disable(0); heldBack.push(im) }
     // the far bodies are past FAR_BODY metres: never near enough to show in the wet road
-    for (const im of [plainFar?.mesh, troupe?.far]) if (im && im.layers.isEnabled(0)) { im.layers.disable(0); heldBack.push(im) }
+    if (lite) for (const im of [plainFar?.mesh, troupe?.far]) if (im && im.layers.isEnabled(0)) { im.layers.disable(0); heldBack.push(im) }
     for (const xf of extras) { if (!xf || !xf.visible) continue; const dx = xf.position.x - sim0.x, dz = xf.position.z - sim0.z; if (dx * dx + dz * dz > MIRROR_NEAR2) xf.traverse(c => { if (c.layers.isEnabled(0)) { c.layers.disable(0); heldBack.push(c) } }) }
     // every skinned person the troupe made, the same way (Dad, the kiosk man, the street's people: 66 draws, 180k triangles)
     if (troupe) for (const r of troupe.roots()) { r.getWorldPosition(mirV); const dx = mirV.x - sim0.x, dz = mirV.z - sim0.z; if (dx * dx + dz * dz > MIRROR_NEAR2) r.traverse(c => { if (c.layers.isEnabled(0)) { c.layers.disable(0); heldBack.push(c) } }) }
@@ -1201,7 +1209,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     // what does not light; a lit shop front, a door's glow, a TV stays in the wet road
     for (const c of mirrorSkip()) if (c.layers.isEnabled(0)) { c.layers.disable(0); heldBack.push(c) }
     // the full city past the district arrives after the list above was taken: it stays out of the wet road too
-    if (districtDress) for (const c of districtDress.group.children) if (c.userData.noMirror && c.name.startsWith('wide-') && c.layers.isEnabled(0)) { c.layers.disable(0); heldBack.push(c) }
+    if (districtDress && lite) for (const c of districtDress.group.children) if (c.userData.noMirror && c.name.startsWith('wide-') && c.layers.isEnabled(0)) { c.layers.disable(0); heldBack.push(c) }
   }
   const mirV = new THREE.Vector3()
   let skipList: THREE.Object3D[] | null = null
@@ -1633,7 +1641,9 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       tmpl.position.set(p.x, hoodMode ? pGy[i]! : p.mode === 'stand' ? Math.abs(Math.sin(t * 3 + i)) * 0.05 : 0, p.z); tmpl.rotation.y = p.turn
       const sc = p.look.size * kidK; tmpl.scale.set(sc, sc, sc)
       tmpl.updateMatrixWorld(true)
+      const pf2 = (p.x - cam.position.x) ** 2 + (p.z - cam.position.z) ** 2
       tParts.forEach((m, k) => {
+        if (nearOnly[k] && pf2 > NEAR_PARTS2) return
         const r = m.userData.role as string, L = p.look
         const hide = (r === 'kit' && (!L.kit || p.mode === 'rival')) || (r === 'top' && L.kit && p.mode !== 'rival') || (r === 'collar' && !L.kit) || (r === 'cap' && !L.cap) || (r === 'beard' && !L.beard) || ((r === 'scarf' || r === 'scarfB') && (!L.scarf || p.mode === 'rival')) || ((r === 'mouthOpen' || r === 'mouth') && !m.visible)
         if (hide) return
@@ -2444,9 +2454,11 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     // he is in the street, and the places' loose pieces far down the route
     if (lite) {
       const hmP = level.hood?.home
-      if (hmP && !flatPortal) { const hp = scene.getObjectByName('home'); if (hp) flatPortal = homePortal(hp, {wallX: hmP.wallX, z0: hmP.door.z - 0.6, z1: hmP.door.z + 0.6, y0: hmP.y, y1: hmP.y + 2.3}) }
+      if (hmP && homeObj && !flatPortal) flatPortal = homePortal(homeObj, {wallX: hmP.wallX, z0: hmP.door.z - 0.6, z1: hmP.door.z + 0.6, y0: hmP.y, y1: hmP.y + 2.3})
       flatPortal?.update(cam.position, !!view.film || !!(hmP && roomAt(hmP, sim.x, sim.z)))
-      if ((++farTick & 7) === 0) looseFar.update(cam.position)
+      // every eighth frame, and at once when the lens jumps (a cut, a teleport, a chapter's start): never a frame drawn
+      // with the last place's cuts
+      if ((++farTick & 7) === 0 || farAt.distanceToSquared(cam.position) > 64) { looseFar.update(cam.position); farAt.copy(cam.position) }
     }
     composer.render()
     if (jolt > 0.0005) { cam.position.x -= shX; cam.position.y -= shY; cam.rotation.z -= shR }

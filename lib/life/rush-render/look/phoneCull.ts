@@ -9,8 +9,8 @@
  *  · SMALL THINGS FAR OFF (`rootFar`): the places' loose pieces stood straight in the scene (a stall's crates, a kiosk's
  *    boards, a bush, a sign: hundreds along a route of kilometres) leave the lens past a distance that grows with their
  *    size, as the district's small things do (look/district.ts cityDetail); a place's batches the same, by their
- *    instances' bounds. A skinned body, the people's own batches and anything drawn on top (`renderOrder`, no depth
- *    test) are never touched. Past the fog's full colour (`hazeOf`) a loose piece of any size leaves as well: there it
+ *    instances' bounds. A skinned body, the people's own batches, a gameplay marker (`keepsFar`: `keepFar`, `dayFixed`,
+ *    `fog: false`) and anything drawn on top (`renderOrder`, no depth test) are never touched. Past the fog's full colour (`hazeOf`) a loose piece of any size leaves as well: there it
  *    is the haze's colour and nothing else.
  */
 import * as THREE from 'three'
@@ -68,6 +68,17 @@ export function homePortal(group: THREE.Object3D, door: Doorway): {update(eye: T
 export const hazeOf = (fog: THREE.Fog | THREE.FogExp2 | null | undefined): number =>
   !fog ? Infinity : (fog as THREE.FogExp2).isFogExp2 ? 2.4 / Math.max(1e-6, (fog as THREE.FogExp2).density) : (fog as THREE.Fog).far
 
+/**
+ * What the player steers by is never cut, however far: a marker (`userData.keepFar` on it, or `dayFixed` on it or its
+ * material: the beacon, the halo, the arrow, a pickup, a ring), anything the fog does not touch (`fog: false`: it is
+ * meant to be seen through the haze), and anything drawn on top (`renderOrder`, no depth test).
+ */
+export function keepsFar(o: THREE.Mesh): boolean {
+  if (o.userData.keepFar || o.userData.dayFixed || o.renderOrder !== 0) return true
+  const mats = ([] as THREE.Material[]).concat(o.material ?? [])
+  return mats.some(m => m.userData?.dayFixed || (m as THREE.MeshBasicMaterial).fog === false || !m.depthTest)
+}
+
 export function rootFar(scene: THREE.Object3D): {update(eye: THREE.Vector3): number; culled(): number} {
   const cut = new Set<THREE.Object3D>(), s = new THREE.Sphere()
   return {
@@ -78,8 +89,7 @@ export function rootFar(scene: THREE.Object3D): {update(eye: THREE.Vector3): num
         const im = me as unknown as THREE.InstancedMesh
         if (!me.isMesh || (me as unknown as THREE.SkinnedMesh).isSkinnedMesh || (im.isInstancedMesh && (im.count === 0 || me.name.startsWith('people-')))) continue
         if (me.layers.mask !== ON && !cut.has(me)) continue
-        const mat = me.material as THREE.Material | THREE.Material[]
-        if (me.renderOrder !== 0 || (Array.isArray(mat) ? mat.some(x => !x.depthTest) : !mat.depthTest) || me.userData.keepFar) continue
+        if (keepsFar(me)) { if (cut.delete(me)) me.layers.mask = ON; continue }
         // a batch's bounds are its instances' as they stand now (measured again each pass: one that moves is never left behind)
         const b = im.isInstancedMesh ? (im.computeBoundingSphere(), im.boundingSphere ? s.copy(im.boundingSphere).applyMatrix4(im.matrixWorld) : null) : sphereOf(me, s)
         const gap = b ? b.center.distanceTo(eye) - b.radius : 0

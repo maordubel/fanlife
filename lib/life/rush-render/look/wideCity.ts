@@ -8,8 +8,8 @@
  * (rush-render/slices.ts), its programs built while it is still hidden, then faded in (owner's report, Panathinaikos
  * 21.12.2026: the whole city used to be built in one long task 1.5 s after opening, and to appear between two frames).
  * Neither the boot card nor the street waits for it.
- * Cost: a few draws. Merged, non-indexed, vertex-coloured meshes of extruded footprints (walls and a flat roof), one per
- * WIDE_TILE square so the squares out of the lens's frustum are not drawn, the nearest and tallest first up to a triangle
+ * Cost: a few draws. Merged, non-indexed, vertex-coloured meshes of extruded footprints (walls and a flat roof), on a phone
+ * one per WIDE_TILE square so the squares out of the lens's frustum are not drawn (a desk: one mesh), the nearest and tallest first up to a triangle
  * budget (150k high, 40k lite: the farthest of the phone's 60k were inside the haze); one flat mesh of the roads and parks round them.
  * Lambert + fog, no shadows. Colours: Tel Aviv's whites and plaster greys, Athens' warmer render; never a yellow (each also
  * passes the club's own policy, `banned`).
@@ -24,9 +24,9 @@ import {loadWide, type WideCity} from '@/lib/life/hood/district/wide'
 export const WIDE_REACH = 600
 /** the side of a square of the full city's buildings drawn as one mesh (culled by the lens's frustum), metres */
 export const WIDE_TILE = 450
-/** triangle budgets for the buildings (a phone's is the nearest and tallest 30k: past them the haze has the skyline, and the
+/** triangle budgets for the buildings (a phone's is the nearest and tallest 20k: past them the haze has the skyline, and the
  *  whole frame is held under 600k, docs/rules/life-day-and-weight.md 22.12.2026) */
-export const WIDE_TRIS = {high: 150_000, lite: 30_000} as const
+export const WIDE_TRIS = {high: 150_000, lite: 20_000} as const
 /** the walls' colours (none of them yellow): Tel Aviv's Bauhaus whites and greys, Athens' warmer polykatoikia render */
 export const WIDE_TONES: Readonly<Record<'tlv' | 'ath', readonly string[]>> = {
   tlv: ['#eeebe4', '#e3e0d8', '#d7d4cd', '#cbc8c2', '#dedad2', '#c2c4c4', '#e8e6e1'],
@@ -151,7 +151,8 @@ export function* standWideSteps(x: Ctx, c: WideCity): Generator<void, {meshes: T
     const p = b.p, h = Math.max(3, b.h), ccw = signedArea(p) > 0
     const base = palette[(i * 2654435761 >>> 0) % palette.length]!
     let tx = 0, tz = 0; for (let k = 0; k < n; k++) { tx += p[k * 2]!; tz += p[k * 2 + 1]! }
-    const tk = Math.floor(tx / n / WIDE_TILE) + ':' + Math.floor(tz / n / WIDE_TILE)
+    // (a phone's alone: a desk keeps the one mesh it had)
+    const tk = x.lite ? Math.floor(tx / n / WIDE_TILE) + ':' + Math.floor(tz / n / WIDE_TILE) : 'all'
     let tile = tiles.get(tk); if (!tile) { tile = {pos: [], col: [], nor: []}; tiles.set(tk, tile) }
     const {pos, col, nor} = tile
     // walls: one quad per edge, a little darker at the foot (the street's shade)
@@ -181,10 +182,10 @@ export function* standWideSteps(x: Ctx, c: WideCity): Generator<void, {meshes: T
     if (!pos.length) continue
     const g = new THREE.BufferGeometry()
     g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3))
-    g.computeBoundingSphere()
+    if (x.lite) g.computeBoundingSphere()
     const m = new THREE.Mesh(g, new THREE.MeshLambertMaterial({vertexColors: true}))
-    // far past the street, never in its wet road's mirror (rush-render/look/detail.ts noMirrorList; the stage holds it back)
-    m.name = 'wide-city'; m.castShadow = m.receiveShadow = false; m.matrixAutoUpdate = false; m.userData.noMirror = true; meshes.push(m)
+    // on a phone, far past the street, never in its wet road's mirror (rush-render/look/detail.ts noMirrorList; the stage holds it back)
+    m.name = 'wide-city'; m.castShadow = m.receiveShadow = false; m.matrixAutoUpdate = false; if (x.lite) m.userData.noMirror = true; meshes.push(m)
   }
   yield
 
@@ -240,7 +241,7 @@ export function* standWideSteps(x: Ctx, c: WideCity): Generator<void, {meshes: T
     g.setAttribute('position', new THREE.Float32BufferAttribute(gp, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(gc, 3))
     g.setAttribute('normal', new THREE.Float32BufferAttribute(new Float32Array(gp.length).map((_, i) => i % 3 === 1 ? 1 : 0), 3))
     const m = new THREE.Mesh(g, new THREE.MeshLambertMaterial({vertexColors: true, polygonOffset: true, polygonOffsetFactor: -1, side: THREE.DoubleSide}))
-    m.userData.noMirror = true; m.geometry.computeBoundingSphere()
+    if (x.lite) { m.userData.noMirror = true; m.geometry.computeBoundingSphere() }
     m.name = 'wide-ground'; m.castShadow = m.receiveShadow = false; m.matrixAutoUpdate = false; meshes.push(m)
     ground = gp.length / 9
   }

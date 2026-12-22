@@ -87,6 +87,10 @@ async function stand(v: View) {
   troupe.update(camera.position, null, undefined, camera)
   await new Promise(r => setTimeout(r, 600))
   troupe.update(camera.position, null, undefined, camera)
+  // and once more: a body built by the second pass has its light body (human.ts lightBody) a moment later, and the
+  // frame is measured as it settles, not on the one frame between the two
+  await new Promise(r => setTimeout(r, 300))
+  troupe.update(camera.position, null, undefined, camera)
 }
 let renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera, list: View[] = []
 

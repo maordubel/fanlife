@@ -211,8 +211,14 @@ const mergedMat = new THREE.MeshStandardMaterial({vertexColors: true, roughness:
  * the two do not pair (the caller merges `c` itself).
  */
 export function mergeFar(make: () => THREE.Object3D, c: THREE.Object3D): THREE.Mesh | null {
-  let lo: THREE.Object3D
-  try { lo = farFigure(make) } catch { return null }
+  // a far figure that cannot be paired or merged is never an error in the frame: the caller merges the near one instead
+  try { return mergeFarOf(make, c) } catch (e) { warnOnce('mergeFar', e); return null }
+}
+/** one warning per place a phone's lighter body failed (the review's transient "reading 'position'", 22.12.2026) */
+const WARNED = new Set<string>()
+export function warnOnce(where: string, e: unknown): void { if (WARNED.has(where)) return; WARNED.add(where); console.warn('[LIFE] lighter body skipped:', where, String((e as Error)?.stack ?? e).slice(0, 400)) }
+function mergeFarOf(make: () => THREE.Object3D, c: THREE.Object3D): THREE.Mesh | null {
+  const lo = farFigure(make)
   const a: THREE.Object3D[] = [], b: THREE.Object3D[] = []
   c.traverse(o => { a.push(o) }); lo.traverse(o => { b.push(o) })
   // (the far figure's shapes are figure.ts's shared cache: nothing of it is disposed here)
@@ -296,9 +302,10 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
   const blob = () => { if (!blobMat) { const tex = typeof document === 'undefined' ? null : (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); if (!g) return null; const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, x.streetLight ? 'rgba(0,0,0,.91)' : 'rgba(0,0,0,.62)'); if (x.streetLight) r.addColorStop(.23, 'rgba(0,0,0,.65)'); r.addColorStop(0.45, 'rgba(0,0,0,.36)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return keep(new THREE.CanvasTexture(c)) })()
     blobMat = keep(new THREE.MeshBasicMaterial({map: tex, color: tex ? '#ffffff' : '#000000', transparent: true, depthWrite: false, opacity: tex ? 0.7 : 0.25})); blobMat.userData.dayFixed = true } return blobMat }
   const SHADOW_CAP = 96
+  // on a phone (a desk keeps the merged stand-in it had: `farFrom` is never reached there),
   // past FAR_BODY metres a person who is not skinned is the far body (about a hundred triangles, one draw for all of them):
   // the merged stand-in he wore there was ~22k triangles a person (look round, 22.12.2026: the phone's frame budget)
-  const farPool = farBodies(SHADOW_CAP), farFrom = x.lite ? FAR_BODY.lite : FAR_BODY.full, farTop = new WeakMap<Human, {hex: string; c: THREE.Color}>(), fq = new THREE.Quaternion(), fe = new THREE.Euler()
+  const farPool = farBodies(SHADOW_CAP), farFrom = x.lite ? FAR_BODY.lite : Infinity, farTop = new WeakMap<Human, {hex: string; c: THREE.Color}>(), fq = new THREE.Quaternion(), fe = new THREE.Euler()
   const topOf = (h: Human) => { let t = farTop.get(h); if (!t || t.hex !== h.o.top) { t = {hex: h.o.top, c: new THREE.Color(h.o.top)}; farTop.set(h, t) } return t.c }
   const shadows = new THREE.InstancedMesh(geo.blob, blob(), SHADOW_CAP); shadows.name = 'people-shadows'; shadows.count = 0; shadows.frustumCulled = false; shadows.renderOrder = 1; shadows.userData.dayFixed = true
   shadows.instanceMatrix.setUsage(THREE.DynamicDrawUsage)
@@ -523,7 +530,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
    * LOD's tint mask (COLOR_0: r the top, b the trim), as the full body's tint materials do; a look keeps its own colours.
    */
   function lightBody(h: Human, a: CharAsset, model: THREE.Object3D): void {
-    loadLodBody(a.id).then(l => {
+    loadLodBody(a.id).then(l => { try {
       if (gone || h.dead || h.asset !== a || h.model !== model || h.lod) return
       let src: THREE.SkinnedMesh | null = null
       l.scene.traverse(n => { if (!src && (n as THREE.SkinnedMesh).isSkinnedMesh) src = n as THREE.SkinnedMesh })
@@ -548,7 +555,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
       lm.name = 'light-body'; lm.frustumCulled = false; lm.castShadow = false; lm.visible = false
       lm.bind(new THREE.Skeleton(bones, sm.skeleton.boneInverses.map(m => m.clone())), sm.bindMatrix.clone())
       h.root.add(lm); h.lod = lm; h.lodOn = false
-    }, () => undefined)
+    } catch (e) { warnOnce('lightBody', e) } }, () => undefined)
   }
   function strip(h: Human): void {
     forgetCarriage(h)
@@ -644,7 +651,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
         const c = on && h.model ? h.classic : h.dist < 1e8 ? standIn(h) : h.classic
         // the far tier: past MERGED_FROM metres a stand-in is its one merged mesh (built once, the first time it is far)
         const far = !!c && !(on && h.model) && h.dist > MERGED_FROM && h.dist < 1e8
-        if (far && c && !h.merged) { const u0 = c.userData as {base?: number}; u0.base ??= c.scale.x; const sv = c.scale.x; c.scale.setScalar(1); const mm = mergeFar(h.fallback, c) ?? mergeFigure(c); c.scale.setScalar(sv); if (mm) { mm.scale.setScalar(u0.base); h.root.add(mm); h.merged = mm } }
+        if (far && c && !h.merged) { const u0 = c.userData as {base?: number}; u0.base ??= c.scale.x; const sv = c.scale.x; c.scale.setScalar(1); const mm = (x.lite ? mergeFar(h.fallback, c) : null) ?? mergeFigure(c); c.scale.setScalar(sv); if (mm) { mm.scale.setScalar(u0.base); h.root.add(mm); h.merged = mm } }
         if (h.merged) { h.merged.visible = far; const u0 = (c?.userData ?? {}) as {base?: number}; h.merged.scale.setScalar((u0.base ?? 1) / (h.root.scale.x || 1)) }
         if (c) { c.visible = !(on && h.model) && !(far && h.merged); const u = c.userData as {base?: number}; u.base ??= c.scale.x; c.scale.setScalar(u.base / (h.root.scale.x || 1)) }
       })

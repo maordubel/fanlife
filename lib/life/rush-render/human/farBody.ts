@@ -9,8 +9,9 @@ import * as THREE from 'three'
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import {HAIR, PANTS, SKIN_TONES} from '../palette'
 
-/** past this many metres from the lens a person who is not skinned wears the far body (a phone sooner than a desk) */
-export const FAR_BODY = {lite: 25, full: 64} as const
+/** past this many metres from the lens a person who is not skinned wears the far body: a phone's alone (a desk draws
+ *  every person as he was drawn before, review of #898) */
+export const FAR_BODY = {lite: 25} as const
 /** the far body's own height, metres (an instance scale of height / FAR_BODY_H stands him at his height) */
 export const FAR_BODY_H = 1.74
 

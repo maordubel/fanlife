@@ -11,7 +11,7 @@ import * as THREE from 'three'
 import {FAR_BODY, FAR_BODY_H, farBodies, farBodyGeometry} from '@/lib/life/rush-render/human/farBody'
 import {SKIN_TIER} from '@/lib/life/rush-render/human/skinTier'
 import {createTroupe, LOD_BODY} from '@/lib/life/rush-render/human/human'
-import {bigReach, farReach, hazeOf, homePortal, rootFar} from '@/lib/life/rush-render/look/phoneCull'
+import {bigReach, farReach, hazeOf, homePortal, keepsFar, rootFar} from '@/lib/life/rush-render/look/phoneCull'
 import {cityDetail, fateOf, townCells, wholeSplit} from '@/lib/life/rush-render/look/district'
 import {standWide, WIDE_TRIS} from '@/lib/life/rush-render/look/wideCity'
 import {decodeWide, type WideRaw} from '@/lib/life/hood/district/wide'
@@ -66,7 +66,7 @@ describe('a far person is the far body: one packed draw', () => {
   })
   it('the stage puts its plain people past FAR_BODY into the far body, and draws nobody behind the lens or past the haze', () => {
     const stage = src('lib/life/rush-render/stage.ts')
-    expect(stage).toMatch(/scene\.add\(troupe\.shadows, troupe\.far\)/)
+    expect(stage).toMatch(/if \(troupe && lite\) scene\.add\(troupe\.far\)/)
     expect(stage).toMatch(/plainFar\.put\(i,/)
     expect(stage).toMatch(/f2 > lensFar2 \|\| !inPicture\(p\.x, 0\.9, p\.z, 2\.4\)\)\) continue/)
     expect(stage).toMatch(/d2 < carFar2 && inPicture\(x, 1, z, 5\)/)
@@ -85,7 +85,7 @@ describe('the cars are packed: only what the lens can see is drawn', () => {
     expect(stage).toMatch(/cars\.bar\.count = barN/)
   })
   it('the era\'s parked boxes are not laid over the real city (it parks its own decade\'s cars)', () => {
-    expect(src('lib/life/rush-render/era.ts')).toMatch(/!hood\.city/)
+    expect(src('lib/life/rush-render/era.ts')).toMatch(/!\(hood\.city && x\.lite\)/)
   })
 })
 
@@ -168,7 +168,7 @@ describe('the second round (22.12.2026): what still could not be seen, and the n
     const pot = new THREE.InstancedMesh(new THREE.SphereGeometry(0.3, 16, 10), new THREE.MeshStandardMaterial(), 3), m = new THREE.Matrix4()
     ;[0, 40, 80].forEach((x, i) => pot.setMatrixAt(i, m.makeTranslation(x, 1, 5)))
     fg.add(pot)
-    townCells(G, fg, <T,>(o: T) => o)
+    townCells(G, fg, <T,>(o: T) => o, true)
     const full = G.children.filter(o => (o as THREE.InstancedMesh).isInstancedMesh && o.userData.lod) as THREE.InstancedMesh[]
     expect(full.length).toBe(3)                                       // 32 m cells
     for (const c of full) { expect(c.userData.lodNear).toBe(true); expect(fateOf(c)).toBe('small'); expect(tris((c.userData.lod as THREE.InstancedMesh).geometry)).toBeLessThan(tris(c.geometry) * 0.6) }
@@ -190,5 +190,77 @@ describe('the second round (22.12.2026): what still could not be seen, and the n
     expect(s).toMatch(/if \(lite\) \{\n\s+const hmP = level\.hood\?\.home/)
     expect(s).toMatch(/looseFar\.update\(cam\.position\)/)
     expect(src('lib/life/rush-render/look/phoneCull.ts')).not.toMatch(/\.visible = |setScalar\(0\)|scale\.set\(0/)
+  })
+})
+
+describe('a desk is drawn as it was on main (review of #898): every cut above is a phone\'s', () => {
+  const box = () => { const g = new THREE.Group(); g.add(new THREE.Mesh(new THREE.BoxGeometry(0.4, 1.7, 0.3), new THREE.MeshBasicMaterial())); return g }
+  it('no far body on a desk: the troupe draws nobody in its far mesh, however far', () => {
+    const troupe = createTroupe({max: 8, lite: false}), scene = new THREE.Scene(); scene.add(troupe.shadows)
+    for (let k = 0; k < 12; k++) { const f = troupe.make('father', {top: '#2a2d36', height: 1.76, rank: 2, seed: k}, box); f.position.set(0, 0, 4 + k * 12); scene.add(f) }
+    scene.updateMatrixWorld(true); troupe.update(new THREE.Vector3(0, 1.6, 0))
+    expect(troupe.far.count).toBe(0)
+    const h = src('lib/life/rush-render/human/human.ts'), stage = src('lib/life/rush-render/stage.ts')
+    expect(h).toMatch(/farFrom = x\.lite \? FAR_BODY\.lite : Infinity/)
+    expect(h).toMatch(/\(x\.lite \? mergeFar\(h\.fallback, c\) : null\) \?\? mergeFigure\(c\)/)
+    expect(stage).toMatch(/const plainFar = troupe && lite \? farBodies\(N\) : null/)
+    expect(stage).toMatch(/const carSeen = \(x: number, z: number\) => \{ if \(!lite\) return true;/)
+    troupe.dispose()
+  })
+  it('no coarse twin and no finer cells for a town front on a desk', () => {
+    const G = new THREE.Group(), fg = new THREE.Group(); G.add(fg)
+    const pot = new THREE.InstancedMesh(new THREE.SphereGeometry(0.3, 16, 10), new THREE.MeshStandardMaterial(), 3), m = new THREE.Matrix4()
+    ;[0, 40, 80].forEach((x, i) => pot.setMatrixAt(i, m.makeTranslation(x, 1, 5)))
+    fg.add(pot)
+    expect(townCells(G, fg, <T,>(o: T) => o)).toBe(1)                  // the 192 m cell main had
+    const cells = G.children.filter(o => (o as THREE.InstancedMesh).isInstancedMesh)
+    expect(cells.length).toBe(1)
+    expect(cells[0]!.userData.lod).toBeUndefined(); expect(cells[0]!.userData.lodNear).toBeUndefined()
+    const d = src('lib/life/rush-render/look/district.ts'), sc = src('lib/life/rush-render/look/scans.ts')
+    expect(d).toMatch(/const coarse = lite \? coarseOf\(im\.geometry\) : null/)
+    expect(d).toMatch(/if \(lite\) batch\(G, keep, new THREE\.ConeGeometry/)
+    expect(sc).toMatch(/small = !!x\.lite && r\.role === 'dress'/)
+  })
+  it('the full city on a desk is one mesh and stays in the wet road\'s mirror', () => {
+    const club = 'hapoel-tel-aviv'
+    const d = centred(JSON.parse(src(`public/life/city/${club}.json`)) as District), w = decodeWide(JSON.parse(src(`public/life/city/${club}.wide.json`)) as WideRaw)
+    const r = standWide({group: new THREE.Group(), district: d, lite: false, banned: () => false}, w)
+    expect(r.meshes.filter(m => m.name === 'wide-city').length).toBe(1)
+    for (const m of r.meshes) expect(m.userData.noMirror).toBeUndefined()
+    for (const m of r.meshes) { m.geometry.dispose(); (m.material as THREE.Material).dispose() }
+    const stage = src('lib/life/rush-render/stage.ts')
+    expect(stage).toMatch(/if \(districtDress && lite\) for \(const c of districtDress\.group\.children\)/)
+    expect(stage).toMatch(/if \(lite\) for \(const im of \[plainFar\?\.mesh, troupe\?\.far\]\)/)
+  })
+})
+
+describe('a phone never cuts what the player steers by (review of #898)', () => {
+  it('a marker (dayFixed), a no-fog light and a keepFar mesh stand at 2 km; a plain one of the same size is cut', () => {
+    const scene = new THREE.Scene(); scene.fog = new THREE.FogExp2('#ffffff', 0.0026)
+    const at = (m: THREE.Mesh) => { m.position.set(0, 13, -2000); scene.add(m); return m }
+    const beaconMat = new THREE.MeshBasicMaterial({transparent: true, depthWrite: false, blending: THREE.AdditiveBlending}); beaconMat.userData.dayFixed = true
+    const beacon = at(new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.85, 26, 20, 1, true), beaconMat))
+    const light = at(new THREE.Mesh(new THREE.BoxGeometry(12, 6, 1.2), new THREE.MeshBasicMaterial({fog: false})))
+    const kept = at(new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial())); kept.userData.keepFar = true
+    const halo = at(new THREE.Mesh(new THREE.RingGeometry(1.15, 1.45, 40), new THREE.MeshBasicMaterial())); halo.userData.dayFixed = true
+    const plain = at(new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial()))
+    scene.updateMatrixWorld(true)
+    const far = rootFar(scene); far.update(new THREE.Vector3())
+    expect([beacon, light, kept, halo].map(m => m.layers.mask)).toEqual([1, 1, 1, 1])
+    expect(plain.layers.mask).toBe(0)
+    expect([beacon, light, kept, halo].every(keepsFar)).toBe(true)
+  })
+  it('the stage marks its markers and whoever waits to talk keepFar, and passes again at once when the lens jumps', () => {
+    const stage = src('lib/life/rush-render/stage.ts')
+    expect(stage).toMatch(/const dayFix = \(o: THREE\.Object3D\) => o\.traverse\(c => \{ c\.userData\.keepFar = true;/)
+    expect(stage).toMatch(/for \(const f of \[fig, \.\.\.extra\]\) f\.traverse\(c => \{ c\.userData\.keepFar = true \}\)/)
+    expect(stage).toMatch(/farAt\.distanceToSquared\(cam\.position\) > 64/)
+    expect(stage).toMatch(/homePortal\(homeObj,/)
+    expect(stage).not.toMatch(/getObjectByName\('home'\); if \(hp\) flatPortal/)
+  })
+  it('a person the template draws within 12 m keeps his face on a phone (the small parts are near-only, packed by count)', () => {
+    const stage = src('lib/life/rush-render/stage.ts')
+    expect(stage).toMatch(/if \(nearOnly\[k\] && pf2 > NEAR_PARTS2\) return/)
+    expect(stage).not.toMatch(/!\(troupe && lite && liteSkip\.has/)
   })
 })
