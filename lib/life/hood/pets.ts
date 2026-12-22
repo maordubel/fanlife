@@ -63,15 +63,22 @@ export const catSpot = (p: HomePlan) => ({x: p.rooms.living.x0 + 0.6, z: p.door.
 export const newDog = (p: HomePlan): DogState => ({...dogBed(p), face: Math.PI / 2, mode: 'lie', alone: 99, ph: 0})
 const inside = (p: HomePlan, x: number, z: number) => Object.values(p.rooms).some(r => x >= r.x0 && x <= r.x1 && z >= r.z0 && z <= r.z1)
 const blocked = (p: HomePlan, x: number, z: number) => p.things.some(t => t.h > 0.3 && x > t.x0 - 0.2 && x < t.x1 + 0.2 && z > t.z0 - 0.2 && z < t.z1 + 0.2)
+/** where he sits by the hero, best first: [towards the lens, to its side], in metres */
+const SEATS = [[0.6, 0.48], [0.6, -0.48], [0.95, 0], [0.1, 0.85], [0.1, -0.85], [-0.6, 0.6], [-0.6, -0.6]] as const
+export function besideHero(s: DogState, p: HomePlan, hero: {x: number; z: number; view: number}): {x: number; z: number} | null {
+  const fx = Math.sin(hero.view), fz = Math.cos(hero.view)
+  const free = SEATS.map(([near, side]) => ({x: hero.x - fx * near - fz * side, z: hero.z - fz * near + fx * side})).filter(q => inside(p, q.x, q.z) && !blocked(p, q.x, q.z))
+  // sitting well already, he stays: a small turn of the lens does not move him
+  return (s.mode === 'sit' ? free.slice(0, 3).find(q => Math.hypot(q.x - s.x, q.z - s.z) < 0.4) && {x: s.x, z: s.z} : null) || free[0] || null
+}
 /** one step: he gets up when the hero comes in, trots to him, sits at his feet; after half a minute alone he goes back to bed.
- *  `view` (the lens's yaw): he sits on the lens's side of the hero's feet, a step in front of him, so the picture has him
- *  (a phone's narrow frame lost a dog sitting at his side). */
+ *  `view` (the way the lens looks): he sits on the lens's side of the hero's feet, half a step to one side, so the picture
+ *  has them both (a phone's narrow frame lost a dog at his side, and one beyond him was hidden behind him). */
 export function dogStep(s: DogState, p: HomePlan, hero: {x: number; z: number; view?: number} | null, dt: number): DogState {
   const here = !!hero && inside(p, hero.x, hero.z)
   const alone = here ? 0 : s.alone + dt
   let goal: {x: number; z: number} | null = here ? hero! : alone > 30 ? dogBed(p) : null, stop = here ? 1.1 : 0.05
-  if (here && hero!.view !== undefined) { const fx = hero!.x + Math.sin(hero!.view) * 0.95, fz = hero!.z + Math.cos(hero!.view) * 0.95
-    if (inside(p, fx, fz) && !blocked(p, fx, fz)) { goal = {x: fx, z: fz}; stop = 0.06 } }
+  if (here && hero!.view !== undefined) { const at = besideHero(s, p, hero as {x: number; z: number; view: number}); if (at) { goal = at; stop = 0.06 } }
   if (!goal) return {...s, alone, mode: s.mode === 'trot' ? 'sit' : s.mode, ph: s.ph + dt * 0.3}
   const dx = goal.x - s.x, dz = goal.z - s.z, d = Math.hypot(dx, dz)
   // sitting, he looks up at the hero

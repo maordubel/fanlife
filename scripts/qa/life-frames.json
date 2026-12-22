@@ -1,8 +1,9 @@
 {
   "frames": [
-    {"name": "pets-phone", "query": "club=hapoel-tel-aviv&city=1&clock=12:30&quality=lite", "screen": 3, "js": "(() => { const P = H.level.hood.home, R = P.rooms.living; return {x: R.x0 + 3.0, z: P.door.z - 0.8, heading: -Math.PI/2} })()", "wait": 30000, "ui": false},
-    {"name": "pets-desk", "query": "club=hapoel-tel-aviv&city=1&clock=12:30&quality=high", "w": 1366, "h": 768, "js": "(() => { const P = H.level.hood.home, R = P.rooms.living; return {x: R.x0 + 3.0, z: P.door.z - 0.8, heading: -Math.PI/2} })()", "wait": 30000, "ui": false},
-    {"name": "pets-near-phone", "query": "club=hapoel-tel-aviv&city=1&clock=12:30&quality=lite", "screen": 3, "js": "(() => { const P = H.level.hood.home, R = P.rooms.living; return {x: R.x0 + 1.7, z: P.door.z - 0.5, heading: -Math.PI/2} })()", "wait": 30000, "ui": false},
-    {"name": "pets-near-desk", "query": "club=hapoel-tel-aviv&city=1&clock=12:30&quality=high", "w": 1366, "h": 768, "js": "(() => { const P = H.level.hood.home, R = P.rooms.living; return {x: R.x0 + 1.7, z: P.door.z - 0.5, heading: -Math.PI/2} })()", "wait": 30000, "ui": false}
+    {"name": "home-living", "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=12:30", "screen": 3, "js": "(() => { const R = H.level.hood.home.rooms.living; return {x: R.x1 - 1.2, z: (R.z0+R.z1)/2 + 1.2, heading: -Math.PI/2} })()", "wait": 12000, "ui": false},
+    {"name": "home-living-desk", "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=12:30", "w": 1366, "h": 768, "js": "(() => { const R = H.level.hood.home.rooms.living; return {x: R.x1 - 1.2, z: (R.z0+R.z1)/2 + 1.2, heading: -Math.PI/2} })()", "wait": 12000, "ui": false},
+    {"name": "home-kitchen", "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=12:30", "screen": 3, "js": "(() => { const R = H.level.hood.home.rooms.kitchen; return {x: R.x1 - 1.1, z: R.z0 + 1.2, heading: -Math.PI/2} })()", "wait": 12000, "ui": false},
+    {"name": "home-room", "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=12:30", "screen": 3, "js": "(() => { const R = H.level.hood.home.rooms.room; return {x: R.x1 - 1.6, z: R.z1 - .7, heading: -Math.PI/2} })()", "wait": 12000, "ui": false},
+    {"name": "home-room-desk", "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=12:30", "w": 1366, "h": 768, "js": "(() => { const R = H.level.hood.home.rooms.room; return {x: R.x1 - 1.6, z: R.z1 - .7, heading: -Math.PI/2} })()", "wait": 12000, "ui": false}
   ]
 }
