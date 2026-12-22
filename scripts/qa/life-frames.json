@@ -23,6 +23,29 @@
    "wait": 6000
   },
   {
+   "name": "home-front",
+   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=16:30",
+   "js": "({x: 32.5, z: 1.5, heading: -Math.PI/2})",
+   "ui": false,
+   "screen": 3,
+   "wait": 6000
+  },
+  {
+   "name": "home-car",
+   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=16:30",
+   "js": "({x: 29.5, z: 0.2, heading: Math.PI/2.3})",
+   "ui": false,
+   "screen": 3,
+   "wait": 6000
+  },
+  {
+   "name": "pao-day",
+   "query": "club=panathinaikos&city=1&quality=high&clock=16:30",
+   "ui": false,
+   "screen": 3,
+   "wait": 6000
+  },
+  {
    "name": "pao-night",
    "query": "club=panathinaikos&city=1&quality=high&clock=20:30",
    "ui": false,

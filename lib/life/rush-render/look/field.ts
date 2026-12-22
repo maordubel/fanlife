@@ -92,6 +92,7 @@ export function createField(o: FieldOptions, keep: Keep): Field {
   const pools = new Map<string, THREE.InstancedMesh>()
   const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), P = new THREE.Vector3(), S = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0), WHITE = new THREE.Color('#ffffff')
   const fr = new THREE.Frustum(), ball = new THREE.Sphere(), eye = new THREE.Vector3(), was = new THREE.Matrix4()
+  group.userData.standing = () => still.flat()
   let dirty = true, tris = 0
   /** the instances of one kind at one level, grown when more are needed */
   function pool(key: string, g: THREE.BufferGeometry, m: THREE.Material, n: number, tint: boolean): THREE.InstancedMesh {

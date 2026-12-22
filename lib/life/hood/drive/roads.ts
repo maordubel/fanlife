@@ -10,6 +10,8 @@
  * The town's real map is never copied: this is the district the game already has, read as roads.
  */
 import type {Level} from '@/lib/life/rush/level'
+import {doorBay, homeAt, wallsOf} from '@/lib/life/hood/district/clear'
+import {isPilot} from '@/lib/life/hood/pilots'
 
 export type Side = 'left' | 'right'
 export type Axis = 'x' | 'z'
@@ -19,7 +21,7 @@ export type Road = {id: string; axis: Axis; at: number; from: number; to: number
 export type Lane = {road: string; dir: 1 | -1; /** the lane's centre on the other axis */ c: number; w: number}
 export type StopLine = {junction: number; phase: 1 | 2; road: string; dir: 1 | -1; /** the point on the lane's centre where the car stops */ x: number; z: number}
 export type Junction = {id: number; x0: number; x1: number; z0: number; z1: number; stops: StopLine[]}
-export type Bay = {x: number; z: number; axis: Axis; len: number; /** Dad's bay, by the front door */ home?: true}
+export type Bay = {x: number; z: number; axis: Axis; len: number; /** Dad's bay, by the front door */ home?: true; /** which way the car faces, where the street is not the straight one */ ry?: number}
 export type Roads = {side: Side; roads: Road[]; lanes: Lane[]; junctions: Junction[]; bays: Bay[]}
 
 /** the towns that keep left (the club's own country decides; the others keep right) */
@@ -56,7 +58,10 @@ export function roadsOf(level: Level, clubId: string | null | undefined): Roads 
   const kerbX = (side === 'right' ? 1 : -1) * (main.half - 1.1)
   for (let z = main.to - 8; z > main.from + 8; z -= 14) if (clearOf(z)) bays.push({x: kerbX, z, axis: 'z', len: 5.2})
   const door = level.hood?.door
-  if (door) { const z = Math.min(main.to - 3, door.z); bays.unshift({x: -(main.half - 1.1), z, axis: 'z', len: 5.2, home: true}) }
+  // in the real district the car waits at the real kerb nearest the door, never in a house (hood/district/clear.ts)
+  const city = level.hood?.city?.district, real = city && door && isPilot(city.club) ? doorBay(city, wallsOf(city, level.hood!.city!.lots, homeAt(level.hood!.home)), door) : null
+  if (real) bays.unshift({x: real.x, z: real.z, axis: 'z', len: 5.2, home: true, ry: real.ry})
+  else if (door) { const z = Math.min(main.to - 3, door.z); bays.unshift({x: -(main.half - 1.1), z, axis: 'z', len: 5.2, home: true}) }
   return {side, roads, lanes, junctions, bays}
 }
 

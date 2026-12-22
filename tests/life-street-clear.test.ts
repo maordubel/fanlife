@@ -1,0 +1,60 @@
+import {afterAll, beforeAll, describe, expect, it} from 'vitest'
+import fs from 'node:fs'
+import path from 'node:path'
+import * as THREE from 'three'
+import type {District} from '@/lib/life/hood/district/build'
+import {cityLevel} from '@/lib/life/hood/district/level'
+import {onRoad} from '@/lib/life/hood/district/footprints'
+import {homeCar, roadsOf} from '@/lib/life/hood/drive'
+import {homeAt, inWall, wallsOf, corners, overlap, type Foot} from '@/lib/life/hood/district/clear'
+import {hoodLevel} from '@/lib/life/hood/level'
+import {setModelLoader, type Item, type Raw} from '@/lib/life/rush-render/look/field'
+import {STUDIO} from '@/lib/life/rush-render/look/fleetCars'
+import {dressDistrict} from '@/lib/life/rush-render/look/district'
+
+/** LIFE · nothing stands in a wall (owner, 23.12.2026): the two real streets are dressed as the game dresses them, and
+ *  every car and every thing is held, at its real size and turn, against every house. */
+const g = globalThis as unknown as Record<string, unknown>, was: Record<string, unknown> = {}
+const ctx2d = (): unknown => new Proxy(function () {}, {get: (_t, k) => (k === Symbol.toPrimitive ? () => 0 : k === 'data' ? new Uint8ClampedArray(4 * 512 * 512) : k === 'width' ? 10 : ctx2d()), apply: () => ctx2d(), set: () => true})
+beforeAll(() => {
+  for (const k of ['document', 'Image']) was[k] = g[k]
+  const el = () => ({width: 1, height: 1, style: {}, getContext: () => ctx2d(), addEventListener() {}, removeEventListener() {}, setAttribute() {}})
+  g.document = {createElement: el, createElementNS: el}; g.Image = class { width = 1; height = 1 }
+  setModelLoader(async (): Promise<Raw> => ({lods: [new THREE.BoxGeometry(1, 1, 1)], source: null}))
+})
+afterAll(() => { setModelLoader(null); for (const k of Object.keys(was)) g[k] = was[k] })
+const seeded = (a: number) => () => { a = (a * 16807) % 2147483647; return a / 2147483647 }
+
+async function dressed(club: 'hapoel-tel-aviv' | 'panathinaikos', year: number, lite = true) {
+  const raw = JSON.parse(fs.readFileSync(path.resolve('public/life/city', `${club}.json`), 'utf8')) as District
+  const level = cityLevel(hoodLevel({id: club, skin: {strings: {}}, cast: {}, born: 1978} as never, 7), raw), city = level.hood!.city!, scene = new THREE.Scene(), h = level.hood!.home
+  const m = () => new THREE.MeshStandardMaterial()
+  dressDistrict({scene, district: city.district, lots: city.lots, night: false, lite, keep: x => x, rnd: seeded(99), roadMat: m(), paveMat: m(), facadeTex: new THREE.Texture(), plaster: ['#d8cdb8', '#c9b9a0'], banned: () => false, year, town: club === 'panathinaikos' ? 'ath' : 'tlv', seats: city.seats, door: level.hood!.door,
+    home: homeAt(h)} as never)
+  await new Promise(r => setTimeout(r, 50))
+  const items = (n: string): Item[] => { let l: Item[] = []; scene.traverse(o => { if (o.name === n && o.userData.standing) l = (o.userData.standing as () => Item[])() }); return l }
+  return {level, d: city.district, cars: items('fleet'), things: items('things')}
+}
+// (a pole's own size is its crossarm's, nine metres up: at the ground it is its post)
+const foot = (i: Item): Foot => { const s = i.kind === 'pole' ? [0.3, 0.3] : STUDIO[i.kind]!.size, k = i.s ?? 1; return {x: i.x, z: i.z, ry: i.ry ?? 0, hw: s[0]! / 2 * k, hl: s[1]! / 2 * k} }
+
+describe('LIFE · nothing stands in a wall', () => {
+  for (const [club, years] of [['hapoel-tel-aviv', [1984, 1999]], ['panathinaikos', [1984, 2004]]] as const) for (const year of years) it(`${club} ${year}`, async () => {
+    const {d, cars, things, level} = await dressed(club, year); expect(cars.length).toBeGreaterThan(200); expect(things.length).toBeGreaterThan(300)
+    const city = level.hood!.city!, houses = wallsOf({...d, buildings: d.buildings.filter(b => !b.y || b.y <= year || b.h < 21)}, city.lots, homeAt(level.hood!.home)), say = (i: Item) => `${i.kind} ${i.x.toFixed(1)},${i.z.toFixed(1)}`
+    expect([...cars, ...things].filter(i => inWall(houses, foot(i))).map(say)).toEqual([])
+    // (the car being mended is worked on from the road)
+    expect(things.filter(t => t.kind !== 'set-garage' && onRoad(d, t.x, t.z, 0)).map(say)).toEqual([])
+    // nothing through anything else: the kiosk's own goods stand against each other, and the mended car over its tools
+    const all = [...cars, ...things], own = /kiosk|news|bottles|chairs|crates/, on: string[] = []
+    for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) {
+      const a = all[i]!, b = all[j]!; if (Math.hypot(a.x - b.x, a.z - b.z) > 6 || own.test(a.kind) && own.test(b.kind) || [a, b].some(q => q.kind === 'set-garage') && [a, b].some(q => cars.includes(q))) continue
+      if (overlap(corners(foot(a), -0.05), corners(foot(b), -0.05))) on.push(say(a) + ' + ' + say(b))
+    }
+    expect(on).toEqual([])
+    // the family's car: at a real kerb by the door, whole on the road, and nothing else in its place
+    const door = level.hood!.door!, car = homeCar(roadsOf(level, club))!, me: Foot = {x: car.x, z: car.z, ry: car.heading, hw: 0.95, hl: 2.32}
+    expect(Math.hypot(car.x - door.x, car.z - door.z)).toBeLessThan(12); expect(inWall(houses, me, 0.2)).toBe(false); expect(corners(me, -0.1).every(q => onRoad(d, q.x, q.z, 0))).toBe(true)
+    expect(all.filter(i => overlap(corners(foot(i)), corners(me))).map(say)).toEqual([])
+  }, 60_000)
+})

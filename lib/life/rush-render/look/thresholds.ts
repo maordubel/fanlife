@@ -38,6 +38,18 @@ function glowTex(): THREE.Texture | null {
   g.fillStyle = gr; g.fillRect(0, 0, 64, 64); GLOW = new THREE.CanvasTexture(cv); return GLOW
 }
 
+/** a coir mat: short bristles in two browns, a darker bound edge (it was a flat brown board on the pavement) */
+let COIR: THREE.Texture | null = null
+function coirTex(): THREE.Texture | null {
+  if (COIR || typeof document === 'undefined') return COIR
+  const cv = document.createElement('canvas'); cv.width = 128; cv.height = 256; const g = cv.getContext('2d'); if (!g) return null
+  g.fillStyle = '#6d5540'; g.fillRect(0, 0, 128, 256)
+  for (let i = 0; i < 5200; i++) { const h = Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1, v = Math.abs(Math.sin(i * 78.233) * 43758.5453) % 1, k = Math.abs(Math.sin(i * 37.719) * 43758.5453) % 1
+    g.fillStyle = k < 0.4 ? 'rgba(42,30,20,.5)' : k < 0.8 ? 'rgba(140,112,84,.45)' : 'rgba(90,68,50,.6)'; g.fillRect(h * 128, v * 256, 1 + k, 2 + k * 3) }
+  g.strokeStyle = '#33271d'; g.lineWidth = 9; g.strokeRect(4, 4, 120, 248)
+  COIR = new THREE.CanvasTexture(cv); COIR.colorSpace = THREE.SRGBColorSpace; COIR.anisotropy = 8; return COIR
+}
+
 export function dressThresholds(c: {
   scene: THREE.Scene; doors: readonly Doorway[]; lite: boolean
   keep: <T extends {dispose(): void}>(x: T) => T
@@ -53,7 +65,7 @@ export function dressThresholds(c: {
     painted: {leaf: keep(std('#6b5a48', {roughness: 0.6})), frame: keep(std('#3a3d44', {roughness: 0.5})), pane: keep(std('#cfe0e8', {roughness: 0.1, transparent: true, opacity: 0.5}))},
     steel: {leaf: keep(std('#a8222c', {roughness: 0.5, metalness: 0.3})), frame: keep(std('#5c1a20', {roughness: 0.5, metalness: 0.3}))},
   }
-  const handle = keep(std('#c9ccd0', {roughness: 0.25, metalness: 0.85})), mat = keep(std('#4a3e33', {roughness: 1}))
+  const handle = keep(std('#c9ccd0', {roughness: 0.25, metalness: 0.85})), mat = keep(std('#ffffff', {roughness: 1, map: coirTex()}))
   const lampBody = keep(std('#2b2d31', {roughness: 0.5})), lampGlass = keep(new THREE.MeshBasicMaterial({color: '#ffe0b0', toneMapped: false}))
   type Live = {d: Doorway; leaves: {pivot: THREE.Group; sign: number}[]; open: number; sink: number; pool: THREE.Mesh; spill: THREE.Mesh; poolM: THREE.MeshBasicMaterial; spillM: THREE.MeshBasicMaterial; lampG: THREE.MeshBasicMaterial}
   const live: Live[] = []
@@ -79,7 +91,7 @@ export function dressThresholds(c: {
     // the frame round the opening, the mat outside, the lamp over it
     for (const s of [-1, 1]) { const j = new THREE.Mesh(box, m.frame); j.scale.set(0.12, H + 0.08, 0.07); j.position.set(0, (H + 0.08) / 2, s * (d.w / 2 + 0.035)); g.add(j) }
     { const l = new THREE.Mesh(box, m.frame); l.scale.set(0.12, 0.08, d.w + 0.14); l.position.set(0, H + 0.04, 0); g.add(l) }
-    { const mt = new THREE.Mesh(box, mat); mt.scale.set(0.55, 0.012, Math.min(1.4, d.w * 0.8)); mt.position.set(0.42, 0.006, 0); g.add(mt) }
+    { const mt = new THREE.Mesh(box, mat); mt.scale.set(0.45, 0.018, Math.min(1.4, d.w * 0.62)); mt.position.set(0.5, 0.009, 0); g.add(mt) }
     const lampG = lampGlass.clone() as THREE.MeshBasicMaterial; keep(lampG)
     { const lb = new THREE.Mesh(box, lampBody); lb.scale.set(0.07, 0.05, 0.2); lb.position.set(0.1, H + 0.2, 0); g.add(lb)
       const lg = new THREE.Mesh(box, lampG); lg.scale.set(0.08, 0.055, 0.15); lg.position.set(0.12, H + 0.15, 0); g.add(lg) }

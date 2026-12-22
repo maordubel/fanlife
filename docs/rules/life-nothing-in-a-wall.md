@@ -1,0 +1,8 @@
+# LIFE: nothing stands in a wall, and every edge is checked (owner, 23.12.2026)
+
+A picture showed a parked car half inside a house. Every detail and every boundary counts.
+
+1. **Every thing has its own place.** A car, a bin, a bicycle, a bench, a kiosk or a stall stands, at its real size and turn, clear of every house, of the plots the played rooms stand on and of the ground's own wall; off the road unless it belongs there; and never through another thing.
+2. **The street is laid by the rule, not corrected after.** `lib/life/hood/district/clear.ts` is where a place is found: a step or two aside, or the thing is left out. A new dresser asks it before it puts anything down.
+3. **The whole city is checked, not the picture.** `tests/life-street-clear.test.ts` dresses both pilot cities as the game does, in an early and a late year, and holds every car and thing against every wall, road and neighbour. A thing with a new way of being placed joins that test.
+4. **Then the picture is read at full size.** Before a frame is shown, its edges are looked at enlarged: what touches a wall, what floats, what is cut, what is a flat colour where a material should be.

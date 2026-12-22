@@ -29,6 +29,8 @@ export type GroundDayCtx = {
   banned: (hex: string) => boolean
   /** district.ts's instanced batcher and its walk along a polyline (passed in: they live there) */
   lay: Lay; along: Along
+  /** a place where nothing stands yet, for a stall as deep and as long as it is (the pilots' streets) */
+  free?: (q: {x: number; z: number; ry: number}) => boolean
 }
 
 /** the clubs' matchday cloth: the main colour, the second, and the trim of the stalls' tables */
@@ -72,7 +74,7 @@ export function groundDay(c: GroundDayCtx): THREE.Group | null {
       for (const side of [1, -1]) for (const q of along(s.p, 17, side * (s.road / 2 + s.walk * 0.55))) {
         const r = far(q); if (r < NEAR || r > FAR * 0.8) continue
         if (onRoad(d, q.x, q.z, 0.6) || atGate(q, 12)) continue
-        if (spots.some(o => Math.hypot(o.x - q.x, o.z - q.z) < 15)) continue
+        if (spots.some(o => Math.hypot(o.x - q.x, o.z - q.z) < 15) || c.free?.(q) === false) continue
         spots.push({...q, nx: q.nx * side, nz: q.nz * side})
       }
     }

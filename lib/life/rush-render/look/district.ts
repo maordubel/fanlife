@@ -30,8 +30,10 @@ import {yellowBanned} from '@/lib/brand/yellowBan'
 import {instanceProp, type PropId} from './props'
 import {kitKiosks, kitLamps, kitShelters} from './kitDress'
 import {createFleet, type Fleet} from './fleet'
-import {createThings, type Spot, type StreetThings} from './things'
+import {createThings, thingFor, type Spot, type StreetThings, type ThingUse} from './things'
+import {STUDIO} from './fleetCars'
 import {placeScenes} from './scenes'
+import {doorBay, HOME_SET, inWall, layStreet, wallsOf, type HomeAt, type Laid} from '@/lib/life/hood/district/clear'
 import {addSolids, behindFront, kerbside, onRoad as roadAt} from '@/lib/life/hood/district/footprints'
 import {kerbDraws, streetTrees} from '@/lib/life/hood/district/streetTrees'
 import {STREET_SOLIDS} from '@/lib/life/hood/district/streetSolids'
@@ -58,7 +60,9 @@ export type DistrictCtx = {
   /** a phone with the sun's shadow (stage.ts phoneSun): the street's casters are laid for it too */
   shade?: boolean
   /** his own front door (the flat behind it is look/home.ts): the house that stands over the flat is laid round it */
-  home?: {wallX: number; doorZ: number; x0: number; z0: number; z1: number}
+  home?: HomeAt
+  /** where his front door opens: the family's car waits by it */
+  door?: V
   /** the city kit's loose pieces (its trees), set by dressDistrict for the parts drawn after it */
   pieces?: (list: KitPut[]) => void
   /** the cafés' terraces and the beach's umbrellas whose sitters the level placed (hood/district/streetSeats.ts) */
@@ -177,7 +181,11 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   // the real cars and the real street things (fleet.ts, things.ts): the dressers below hand them their places
   const gone = () => !!G.userData.gone, scarf = clothOf(d.club), fleet = createFleet({parent: G, lite: x.lite, year: x.year, town: x.town, plates: x.town !== 'other' || /^(maccabi-haifa|hapoel-)/.test(d.club), banned: x.banned, gone}, keep)
   const things = createThings({parent: G, lite: x.lite, year: x.year, town: x.town, banned: x.banned, gone, scarf: scarf ? {a: scarf.main, b: scarf.second} : undefined}, keep)
-  FLEET = fleet; THINGS = things
+  // what is stood early (a bench, a stop, a café's table) keeps its place from what is laid after it
+  { const stand = things.stand; things.stand = (use, spots, replaces) => { if (LAID && EARLY.has(use)) { const k = STUDIO[thingFor(use, x.year, x.town, x.lite)[0] ?? '']; if (k) for (const p of spots) LAID.add({x: p.x, z: p.z, ry: p.ry ?? 0, hw: k.size[0]! / 2, hl: k.size[1]! / 2}) } return stand(use, spots, replaces) } }
+  FLEET = fleet; THINGS = things; WALLS = wallsOf(d, x.lots, x.home); LAID = G.userData.pilotSurfaces ? layStreet(d, WALLS) : null
+  // the family's car has its place by the door before anything else is laid
+  { const door = LAID && x.door ? doorBay(d, WALLS, x.door) : null; if (door) LAID!.add({...door, hl: door.hl + 0.5}) }
   // the city's own surfaces (Poly Haven, CC0; scripts/life/city/textures.py): `metres` is how much ground one tile covers
   const loader = new THREE.TextureLoader()
   // THE WORKER's own ground plates (`public/life/art/*--tile.webp`, catalogue class `tlv`: Tel Aviv only, rule life-worker-art)
@@ -533,9 +541,9 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   dressKerbs(x, G, d)
   const smiles = dressSmiles(x, G, d)
   // the ground on a matchday: stalls, police, ticket windows, the balconies' flags (groundDay.ts); hidden on other days
-  const matchdayG = groundDay({d, lite: x.lite, night: x.night, rnd: x.rnd, keep: x.keep, banned: x.banned, lay: (g, geo, m, list, sh, nm) => batch(g, x.keep, geo, m, list, sh, nm), along: every})
+  const matchdayG = groundDay({d, lite: x.lite, night: x.night, rnd: x.rnd, keep: x.keep, banned: x.banned, lay: (g, geo, m, list, sh, nm) => batch(g, x.keep, geo, m, list, sh, nm), along: every, free: LAID ? q => { const f = {x: q.x, z: q.z, ry: q.ry, hw: 1.1, hl: 1.35}; return !inWall(WALLS, f) && !LAID!.taken(f) } : undefined})
   if (matchdayG) G.add(matchdayG)
-  const day = {on: false}, stalls = (matchdayG?.userData.stalls ?? []) as Spot[]
+  const day = {on: false}, stalls = ((matchdayG?.userData.stalls ?? []) as Spot[])
   if (matchdayG && stalls.length) void things.stand('scarves', stalls.map(q => ({...q, when: day})), matchdayG.children.filter(o => /^matchday-scarves/.test(o.name)))
   if (matchdayG) void fleet.guard((x.year ?? 1995) >= 2010 ? 'suv-15' : 'vw-bus', (matchdayG.userData.vans ?? []) as {x: number; z: number; ry: number}[], d.club === 'panathinaikos' ? '#33466e' : '#eef0f2', day, matchdayG.children.filter(o => /^matchday-police-(van|stripe|glass|wheels|light)$/.test(o.name)))
   addSolids(simDistrict, [...SOLIDS, ...lamps.map(l => ({x: l.x, z: l.z, r: 0.1 + BODY_R}))]); SOLIDS = null; DISTRICT = null
@@ -559,6 +567,9 @@ type Put = {x: number; y: number; z: number; ry?: number; rx?: number; rz?: numb
 const SOLID = STREET_SOLIDS
 /** half a body's width: added to every solid so that a shoulder, not the centre of him, meets it */
 const BODY_R = 0.26
+/** what already stands on the pilots' street while it is laid (hood/district/clear.ts); null: another club's, as it was */
+let LAID: Laid | null = null, WALLS: {p: V[]}[] = []
+const EARLY: ReadonlySet<ThingUse> = new Set(['bench', 'stop', 'cafe', 'tavli', 'cat', 'payphone', 'garage'])
 let SOLIDS: {x: number; z: number; r: number}[] | null = null
 /** single-part street things that never stand on the asphalt (checked against the district being dressed) */
 const KERBSIDE = new Set(['district-bin', 'district-bench', 'district-poster-pillar', 'district-promenade-totem'])
@@ -729,7 +740,7 @@ function offsetLine(p: V[], off: number): V[] {
 }
 /** points every `step` metres along a polyline, `off` to the left of travel, with the way it heads */
 /** the house over his flat: three storeys, its front a hand's breadth outside the flat's own wall, so the door is set in */
-export const HOME_SET = 0.22
+export {HOME_SET}
 function homeHouse(h: NonNullable<DistrictCtx['home']>): DBuilding {
   const f = h.wallX + HOME_SET, a = h.doorZ - 1.7, e = h.doorZ + 1.7
   return {id: 77001, kind: 'flat', levels: 3, h: 9.6, hm: 'survey', p: [{x: f, z: h.z0}, {x: f, z: a}, {x: f, z: e}, {x: f, z: h.z1}, {x: h.x0 - 0.5, z: h.z1}, {x: h.x0 - 0.5, z: h.z0}]}
@@ -1341,7 +1352,10 @@ function dressSmiles(x: DistrictCtx, G: THREE.Group, d: District): (t: number, p
     for (const s of d.streets) { if (s.road <= 0) continue; for (let i = 0; i + 1 < s.p.length; i++) { const dd = segDist([s.p[i]!, s.p[i + 1]!], sg); if (!best || dd < best.d) best = {a: s.p[i]!, b: s.p[i + 1]!, road: s.road, walk: s.walk, d: dd} } }
     if (!best) continue
     const L = Math.hypot(best.b.x - best.a.x, best.b.z - best.a.z) || 1, dx = (best.b.x - best.a.x) / L, dz = (best.b.z - best.a.z) / L, sd = r() < 0.5 ? 1 : -1
-    const off = best.road / 2 + Math.max(1.4, best.walk * 0.55), cx = sg.x + dz * sd * off + dx * 9, cz = sg.z - dx * sd * off + dz * 9
+    const off = best.road / 2 + Math.max(1.4, best.walk * 0.55)
+    let cx = sg.x + dz * sd * off + dx * 9, cz = sg.z - dx * sd * off + dz * 9
+    // a kiosk with its racks, its shelf and its crates stands whole on the pavement or not at all
+    if (LAID) { const [spot] = LAID.settle([{x: cx, z: cz, ry: Math.atan2(dx, dz)}], (ath ? 1.6 : 2) / 2 + 0.62, (ath ? 1.9 : 2.4) / 2 + 1.12, {reach: 6}); if (!spot) continue; cx = spot.x; cz = spot.z }
     const ry = Math.atan2(dx, dz) + (sd > 0 ? -Math.PI / 2 : Math.PI / 2), fx = Math.sin(ry), fz = Math.cos(ry) // its window faces the road
     const W = ath ? 1.9 : 2.4, D = ath ? 1.6 : 2
     if ((ath || tlv) && best.walk >= 2.4 && near(sg,60)) {
@@ -1357,6 +1371,7 @@ function dressSmiles(x: DistrictCtx, G: THREE.Group, d: District): (t: number, p
     if (ath) kSign.push({x: cx - Math.cos(ry) * (W / 2 + 0.35), y: 1.7, z: cz + Math.sin(ry) * (W / 2 + 0.35), ry: ry + Math.PI / 2, sx: 0.7, sy: 0.7, sz: 0.04})
     else for (let k = 0; k < 3; k++) stools.push({x: cx + fx * (D / 2 + 1.6 + (k % 2) * 0.7) - Math.cos(ry) * (k - 1) * 0.9, y: 0.23, z: cz + fz * (D / 2 + 1.6 + (k % 2) * 0.7) + Math.sin(ry) * (k - 1) * 0.9, sx: 0.36, sy: 0.46, sz: 0.36})
   }
+  if (LAID) stools.splice(0, stools.length, ...LAID.settle(stools, 0.18, 0.18, {reach: 0.6}))
   // the kiosk: body, roof, window, fridge, awning, sign, stools: one thing, one fate (whole)
   const kioskPaint = std(ath ? '#6f8a6a' : '#d8cdb4', {roughness: 0.6}), kioskDrawn: THREE.InstancedMesh[] = [], covered: THREE.InstancedMesh[] = []
   whole(() => {
@@ -1392,6 +1407,7 @@ function dressSmiles(x: DistrictCtx, G: THREE.Group, d: District): (t: number, p
     for (const sd of [1, -1]) for (const q of every(s.p, 47, sd * (s.road / 2 + s.walk - 0.35), 13 + r() * 30)) {
       if (cats >= (lite ? 20 : 48) || !near(q, 90) || r() < 0.55) continue
       const c = Math.floor(r() * 4), sleep = r() < 0.4, ry = q.ry + (r() - 0.5) * 2.4, hx = Math.sin(ry), hz = Math.cos(ry)
+      if (LAID && (roadAt(d, q.x, q.z, 0.1) || inWall(WALLS, {x: q.x, z: q.z, hw: 0.2, hl: 0.4, ry}, 0.02) || LAID.taken({x: q.x, z: q.z, hw: 0.2, hl: 0.4, ry}))) continue
       catBody[c]!.push({x: q.x, y: sleep ? 0.14 : 0.24, z: q.z, ry, sx: 0.26, sy: sleep ? 0.16 : 0.21, sz: sleep ? 0.4 : 0.46})
       catHead[c]!.push({x: q.x + hx * (sleep ? 0.18 : 0.24), y: sleep ? 0.14 : 0.34, z: q.z + hz * (sleep ? 0.18 : 0.24), ry, sx: 0.13, sy: 0.12, sz: 0.12})
       tails[c]!.push({x: q.x - hx * 0.3, y: sleep ? 0.06 : 0.22, z: q.z - hz * 0.3, ry, rx: sleep ? Math.PI / 2 : 0.5, sx: 0.035, sy: 0.32, sz: 0.035})
@@ -1479,6 +1495,7 @@ function dressSmiles(x: DistrictCtx, G: THREE.Group, d: District): (t: number, p
     for (const st of d.streets) { if (st.road <= 0) continue; for (const sd of [1, -1]) for (const q of every(st.p, 31, sd * (st.road / 2 + 0.5), 9 + r() * 20)) { if (!near(q, 70) || r() < 0.45) continue
       if ((x.year ?? 0) >= 2018 && r() < 0.4) { scoots.push({x: q.x, y: 0.5, z: q.z, ry: q.ry + 0.6 + r(), rz: 0.18, sx: 0.12, sy: 1, sz: 0.9}); continue }
       frames.push({x: q.x, y: 0, z: q.z, ry: q.ry + (r() - 0.5) * 0.3, rz: 0.1}) } }
+    if (LAID) frames.splice(0, frames.length, ...LAID.settle(frames, 0.3, 0.88))
     // a real bicycle (two thin wheels, tubes, saddle and bars: look/scooter.ts), never a slab between two discs (it read as a wheelchair)
     void THINGS.stand('bicycle', frames.map(p => ({x: p.x, z: p.z, ry: p.ry})), batch(G, keep, bicycleGeometry('#1b1c1e', old ? '#7a2f2a' : '#3a4048'), std('#ffffff', {metalness: 0.4, roughness: 0.45, vertexColors: true}), frames, false, 'district-bicycles'))
     batch(G, keep, box.clone(), std('#2f7a5a', {metalness: 0.3}), scoots, false, 'district-rental-scooters')
@@ -1797,6 +1814,7 @@ function dressFronts(x: DistrictCtx, G: THREE.Group, walls: Wall[], roofs: {c: V
   if (acPiece) realPieces(G, keep, 'aircon', acBoxes, acNear, 'district-aircon')
   batch(G, keep, box.clone(), std('#c9c6bf'), acHere.slice(acCap))
   // a planter or a crate of the day's fruit at the door of some shops on the way, and the shop's stool
+  if (LAID) planters.splice(0, planters.length, ...LAID.settle(planters, 0.66, 0.46, {pad: 0}))
   solidsOf(UNIT_BOX, planters)
   { const foot = (p: Put) => ({x: p.x, z: p.z, ry: p.ry})
     void THINGS.stand('fruit', planters.filter(p => byPlace(p) < 0.4).map(foot)); void THINGS.stand('plants', planters.filter(p => byPlace(p) >= 0.4).map(foot)) }
@@ -2008,14 +2026,14 @@ export function carCabin(old: boolean): THREE.BufferGeometry {
  *  put under the pavement (Tel Aviv to the nineties, Athens to this day) */
 function overhead(x: DistrictCtx, G: THREE.Group, d: District, inWay: (q: V, r: number) => boolean | undefined, onRoad: (q: V, r: number, but?: District['streets'][number]) => boolean) {
   const route = d.route ?? [], near = (q: V, m: number) => route.length < 2 || segDist(route, q) < m
-  const free = (q: V, r: number) => !roadAt(d, q.x, q.z, 0.12) && !inWay(q, r) && !(SOLIDS ?? []).some(o => Math.hypot(o.x - q.x, o.z - q.z) < o.r + r) && !x.lots.some(l => q.x > l.x0 - 0.6 && q.x < l.x1 + 0.6 && q.z > l.z0 - 0.6 && q.z < l.z1 + 0.6)
+  const free = (q: V, r: number) => !roadAt(d, q.x, q.z, 0.12) && !inWay(q, r) && !(LAID && (LAID.taken({...q, hw: r * 0.7, hl: r * 0.7, ry: 0}) || inWall(WALLS, {...q, hw: r * 0.7, hl: r * 0.7, ry: 0}))) && !(SOLIDS ?? []).some(o => Math.hypot(o.x - q.x, o.z - q.z) < o.r + r) && !x.lots.some(l => q.x > l.x0 - 0.6 && q.x < l.x1 + 0.6 && q.z > l.z0 - 0.6 && q.z < l.z1 + 0.6)
   const poles: Spot[] = [], wires: number[] = [], phones: Spot[] = [], cap = x.lite ? 60 : 140
   if (x.town === 'ath' || (x.town === 'tlv' && (x.year ?? 1995) < 2000)) for (const st of d.streets) {
     if (st.road < 4 || st.road > 9.5 || st.kind === 'promenade' || st.walk < 1.2 || poles.length > cap) continue
     const sd = byPlace(st.p[0]!) < 0.5 ? 1 : -1; let last: {x: number; z: number} | null = null
     for (const q of every(st.p, 31, sd * (st.road / 2 + 0.4), 6)) {
       if (!near(q, 170) || !free(q, 0.35)) { last = null; continue }
-      poles.push({x: q.x, z: q.z, ry: q.ry + Math.PI / 2})
+      poles.push({x: q.x, z: q.z, ry: q.ry + Math.PI / 2}); LAID?.add({x: q.x, z: q.z, ry: 0, hw: 0.16, hl: 0.16})
       // three cables, each hanging in its own curve to the next pole
       if (last && Math.hypot(last.x - q.x, last.z - q.z) < 40) for (const [o, h, sag] of [[-0.5, 8.72, 0.62], [0, 8.95, 0.5], [0.5, 8.72, 0.7]] as const) for (let k = 0; k < 10; k++) for (const u of [k / 10, (k + 1) / 10])
         wires.push(last.x + (q.x - last.x) * u + q.nx * o, h - sag * 4 * u * (1 - u), last.z + (q.z - last.z) * u + q.nz * o)
@@ -2035,7 +2053,8 @@ function overhead(x: DistrictCtx, G: THREE.Group, d: District, inWay: (q: V, r: 
   if (x.town !== 'other' && (x.year ?? 1995) <= 2012) { solidsOf(UNIT_BOX, phones.map(p => ({...p, y: 0.5, sx: 0.7, sz: 0.6}))); void THINGS.stand('payphone', phones) }
   // the small scenes on the ground (scenes.ts): solid like everything that stands
   if (x.town !== 'other') {
-    const list = placeScenes(d, {year: x.year, town: x.town, lite: x.lite, free: (q, r) => free(q, r) && !phones.some(p => Math.hypot(p.x - q.x, p.z - q.z) < 1), near, along: every})
+    const list = placeScenes(d, {year: x.year, town: x.town, lite: x.lite, free: (q, r) => free(q, r) && !phones.some(p => Math.hypot(p.x - q.x, p.z - q.z) < 1), near, along: every}).filter(p => { // each at its whole size: what `free` read were points along it
+      if (!LAID) return true; const f = {x: p.x, z: p.z, ry: p.ry, hw: p.w / 2, hl: p.d / 2}; if (LAID.taken(f, -0.04) || inWall(WALLS, f, -0.04)) return false; LAID.add(f); return true })
     solidsOf(UNIT_BOX, list.map(p => ({x: p.x, y: 0.5, z: p.z, ry: p.ry, sx: p.w, sz: p.d}))); G.userData.scenes = list
     if ((globalThis as {__lifePin?: boolean}).__lifePin) (globalThis as {__lifeScenes?: unknown}).__lifeScenes = list // the film script stands before one
     // the pupils' bicycles in the school's rack
@@ -2094,6 +2113,9 @@ function dressKerbs(x: DistrictCtx, G: THREE.Group, d: District) {
         // Keep both ends out of adjoining carriageways even at unsignalled corners.
         const dx=Math.sin(q.ry)*len*.5,dz=Math.cos(q.ry)*len*.5
         if(onRoad(q,.9,s)||onRoad({x:q.x+dx,z:q.z+dz},.9,s)||onRoad({x:q.x-dx,z:q.z-dz},.9,s))continue
+        const foot={x:q.x,z:q.z,ry:q.ry,hw:.98,hl:2.32}
+        if(inWall(WALLS,foot,.05)||LAID?.taken(foot,.1))continue
+        LAID?.add(foot)
         protect(q,len/2)
       }
       bodies[ci]!.push({x: q.x, y: 0.62, z: q.z, ry: q.ry, sx: 1.72, sy: 0.62, sz: len})
@@ -2112,6 +2134,13 @@ function dressKerbs(x: DistrictCtx, G: THREE.Group, d: District) {
       if (cabinets.length < (lite ? 20 : 50) && r2() < 0.14) cabinets.push({x: q.x + Math.sin(q.ry) * 3.2, y: 0.6, z: q.z + Math.cos(q.ry) * 3.2, ry: q.ry + Math.PI / 2 * (sd > 0 ? 1 : -1), sx: 0.7, sy: 1.2, sz: 0.35})
     }
   }
+  // each on a place of its own, at the size of what is really drawn there
+  if (LAID) for (const [l, hw, hl, turn] of [[bins.filter(p => byPlace(p) < 0.3), 0.76, 0.8, Math.PI / 2], [bins.filter(p => byPlace(p) >= 0.3), 0.42, 0.36, 0], [scoot, 0.39, 0.89, 0], [cabinets, 0.36, 0.18, 0], [bags, 0.25, 0.25, 0]] as [Put[], number, number, number][]) {
+    const from = l === scoot || l === cabinets || l === bags ? l : bins, put = LAID.settle(l, hw, hl, {turn}), kinds = new Map(l.map((p, i) => [p, i]))
+    // (a bin's kind is read from its place, so one that moved to where another kind would stand is left out)
+    const ok = from === bins ? put.filter(p => (byPlace(p) < 0.3) === (hw > 0.7)) : put, rest = from.filter(p => !kinds.has(p))
+    from.splice(0, from.length, ...rest, ...ok)
+  }
   // round old Bloomfield, on the open asphalt past its kerb: cars left where there was room, clear of the gates and the roads (dressing, not a record)
   if (d.club === 'hapoel-tel-aviv' && d.groundShape && bloomfieldEra(x.year).face === 'old') {
     const gs = d.groundShape, mx = gs.reduce((a, p) => a + p.x, 0) / gs.length, mz = gs.reduce((a, p) => a + p.z, 0) / gs.length, gates = districtGates(d), len = old ? 4.1 : 4.4
@@ -2121,6 +2150,7 @@ function dressKerbs(x: DistrictCtx, G: THREE.Group, d: District) {
       const L = Math.hypot(q.x - mx, q.z - mz), nx = (q.x - mx) / L, nz = (q.z - mz) / L, p = {x: q.x + nx * 14.5, z: q.z + nz * 14.5}, ry = q.ry + (r2() - 0.5) * 0.12
       if (gates && [gates.family, gates.ultras].some(g => Math.hypot(g.x - p.x, g.z - p.z) < 24)) continue
       if (inWay(p, len / 2 + 0.5) || onRoad(p, 1.6) || [-1, 0, 1].some(k => [-1, 1].some(w => inside({x: p.x + Math.sin(ry) * len * 0.6 * k + nx * w * 1.4, z: p.z + Math.cos(ry) * len * 0.6 * k + nz * w * 1.4})))) continue
+      if (LAID) { const foot = {x: p.x, z: p.z, ry, hw: 0.98, hl: 2.32}; if (inWall(WALLS, foot, 0.05) || LAID.taken(foot, 0.1)) continue; LAID.add(foot) }
       bodies[Math.floor(r2() * paints.length)]!.push({x: p.x, y: 0.62, z: p.z, ry, sx: 1.72, sy: 0.62, sz: len})
       cabins.push({x: p.x - Math.sin(ry) * 0.15, y: 1.22, z: p.z - Math.cos(ry) * 0.15, ry, sx: 1.55, sy: 0.55, sz: len * 0.52})
       for (const [wx, wz] of [[-0.82, -1.35], [0.82, -1.35], [-0.82, 1.35], [0.82, 1.35]] as const) wheels.push({x: p.x + Math.cos(ry) * wx + Math.sin(ry) * wz, y: 0.32, z: p.z - Math.sin(ry) * wx + Math.cos(ry) * wz, ry, rz: Math.PI / 2, sx: 0.32, sy: 0.22, sz: 0.32})
@@ -2195,7 +2225,7 @@ function dressKerbs(x: DistrictCtx, G: THREE.Group, d: District) {
   })
   // the drawn cars stand until the real ones are in, at the same places (their footprints are the solid ones)
   // a car being mended where it stands: two of the street's own, up on stands, the drums and the tools on the pavement side
-  const mended = new Set((x.year ?? 1995) < 2005 && x.town !== 'other' ? coloured.filter(p => !d.route || segDist(d.route, p) < 40).sort((a, b) => byPlace(a, 3) - byPlace(b, 3)).slice(0, 2) : [])
+  const mended = new Set((x.year ?? 1995) < 2005 && x.town !== 'other' ? coloured.filter(p => (!d.route || segDist(d.route, p) < 40) && ![1, -1].some(k => LAID?.taken({x: p.x + Math.cos(p.ry ?? 0) * 1.45 * k, z: p.z - Math.sin(p.ry ?? 0) * 1.45 * k, ry: p.ry ?? 0, hw: 0.35, hl: 1.15}))).sort((a, b) => byPlace(a, 3) - byPlace(b, 3)).slice(0, 2) : [])
   void THINGS.stand('garage', [...mended].map(p => { const ry = p.ry ?? 0, road = roadAt(d, p.x + Math.cos(ry) * 1.75, p.z - Math.sin(ry) * 1.75, 0.1); return {x: p.x, z: p.z, ry: ry + (road ? Math.PI : 0)} }))
   if ((globalThis as {__lifePin?: boolean}).__lifePin) (globalThis as {__lifeParked?: unknown}).__lifeParked = coloured
   void FLEET.park(coloured.map(p => ({x: p.x, z: p.z, ry: p.ry ?? 0, y: mended.has(p) ? 0.2 : undefined})), [...drawnCars, ...G.children.filter(o => o.name === 'district-car-contact')])
