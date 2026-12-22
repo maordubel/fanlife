@@ -154,3 +154,10 @@ describe('smooth edges on a phone', () => {
     expect(dots()).toEqual(dots()); expect(new Set(dots().map(String)).size).toBeGreaterThan(200)
   })
 })
+
+describe('LIFE: no grain jumps in the interface', () => {
+  it('panels, cards and the prologue keep a still texture', () => {
+    for (const f of ['hud.module.css', 'hood.module.css', 'card/card.module.css'])
+      expect(readFileSync('components/clubs/life/hood/' + f, 'utf8'), f).not.toMatch(/animation:[^;]*grain/i)
+  })
+})
