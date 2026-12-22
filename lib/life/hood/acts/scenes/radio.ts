@@ -175,6 +175,6 @@ export const radioScene = {
     // a slide arrow under the dial until he has turned it (the first verb, before it is found)
     if (s.t < 6 && s.signal < 0.2) { const k = (now * 0.8) % 1; g.fillStyle = alpha(LOOK.paper, 0.5 * Math.sin(k * Math.PI)); const ax = W * (0.3 + 0.4 * k), ay = H * 0.955; g.beginPath(); g.moveTo(ax + 14 * u, ay); g.lineTo(ax - 6 * u, ay - 10 * u); g.lineTo(ax - 6 * u, ay + 10 * u); g.closePath(); g.fill() }
     vignette(g, W, H, 0.5)
-    grain(g, W, H, frame, 0.05)
+    grain(g, W, H, 0.05)
   },
 }

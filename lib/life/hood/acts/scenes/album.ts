@@ -173,7 +173,7 @@ export const packetScene = {
       // the arrows: doubles ←, page → (once a sticker is turned)
       if (s.stickers.some(k => k.turned && !k.sorted)) { const k = (now * 1.2) % 1; g.fillStyle = alpha(LOOK.paper, 0.6 * (1 - k)); for (const d of [-1, 1]) { const ax = W * (0.5 + d * (0.2 + 0.1 * k)), ay = H * 0.62; g.beginPath(); g.moveTo(ax + d * 18 * u, ay); g.lineTo(ax - d * 6 * u, ay - 14 * u); g.lineTo(ax - d * 6 * u, ay + 14 * u); g.closePath(); g.fill() } }
     }
-    vignette(g, W, H, 0.45); grain(g, W, H, Math.floor(now * 24), 0.04)
+    vignette(g, W, H, 0.45); grain(g, W, H, 0.04)
   },
 }
 
@@ -205,6 +205,6 @@ export const swapScene = {
       sticker(g, sx, sy + s.off * H, sw * 0.98, {club, seed: 9, rot: s.angle, lift: s.done ? 0 : 0.6})
       g.strokeStyle = alpha(straight ? ink.accent : LOOK.stampRed, 0.9); g.lineWidth = 3 * u; g.beginPath(); g.moveTo(sx - sw * 0.8, sy - sw * 0.85); g.lineTo(sx + sw * 0.8, sy - sw * 0.85); g.stroke()
     }
-    vignette(g, W, H, 0.45); grain(g, W, H, Math.floor(now * 24), 0.04)
+    vignette(g, W, H, 0.45); grain(g, W, H, 0.04)
   },
 }

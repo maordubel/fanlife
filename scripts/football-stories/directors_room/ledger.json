@@ -52,6 +52,14 @@
     "mid": "share",
     "end_line": "Send this to the one person who still argues about {thing}."
    }
+  },
+  {
+   "slug": "derby2026",
+   "date": "2026-12-24",
+   "structure": "owner_cut",
+   "look": "papercut",
+   "hook": "two_numbers",
+   "pregame": "ghosts"
   }
  ]
 }

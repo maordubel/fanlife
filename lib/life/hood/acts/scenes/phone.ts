@@ -111,6 +111,6 @@ export const phoneScene = {
     if (s.grab) { const h = holeAt(s.grab.k), a0 = Math.atan2(h.y * H - c.y, h.x * W - c.x), need = (s.grab.k + 1) * DIAL.step + 0.6; g.strokeStyle = alpha(ink.accent, 0.8); g.lineWidth = 8 * u; g.lineCap = 'round'; g.beginPath(); g.arc(c.x, c.y, R * 1.24, a0, a0 + Math.min(need, s.grab.turned)); g.stroke(); g.strokeStyle = alpha(LOOK.paper, 0.25); g.beginPath(); g.arc(c.x, c.y, R * 1.24, a0 + Math.min(need, s.grab.turned), a0 + need); g.stroke() }
     // the line rings when it goes through
     if (s.done && s.call !== 'missed') { const k = (now * 2) % 1; for (let i = 0; i < 3; i++) { g.strokeStyle = alpha(ink.accent, (1 - k) * 0.8); g.lineWidth = 5 * u; g.beginPath(); g.arc(W * 0.78, H * 0.13, (40 + (k + i * 0.33) % 1 * 90) * u, -1.2, 0.4); g.stroke() } }
-    vignette(g, W, H, 0.24); grain(g, W, H, Math.floor(now * 24), 0.04)
+    vignette(g, W, H, 0.24); grain(g, W, H, 0.04)
   },
 }
