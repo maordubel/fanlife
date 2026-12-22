@@ -7,8 +7,8 @@
  * is, as a beat of its own before the aftermath card. No fight is seen or said.
  *
  * The three lines of rule life-matchday-day, as this station plays them:
- *  A. the flag held up as he reaches the ground and again at the whistle; a challenge (the little ground fills before
- *     kick-off, and its ways' own games); the whistle as the match's own moment (the station is held at the barrier,
+ *  A. the flag held up as he reaches the ground and again at the whistle; a challenge (the ways' own games: Dad's taped
+ *     watch found in the crowd, the sightlines from the away end's top step; a missed game is the way's fail state); the whistle as the match's own moment (the station is held at the barrier,
  *     `HELD_STATIONS`, so the archive's night is lived from there to full time);
  *  B. the night's own duty before leaving (`TITLE_DUTY`): the strap of Dad's watch is gone, and he tapes it, because the
  *     watch is how he finds Dad in that crowd ("you know my watch"); no other night asks for it;

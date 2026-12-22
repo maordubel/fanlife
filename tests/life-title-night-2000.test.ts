@@ -135,7 +135,9 @@ describe('rule life-matchday-day: A, B and C', () => {
       expect(nightAtEnd(lvl, m, a), a).toBe('barrier')
     }
     expect(WAYS.map(a => wayPlays(m, a))).toContain(s.game)
-    expect(CHALLENGES[`${TITLE_NIGHT}/crowd`]).toEqual({kind: 'timed', clock: {reason: 'kickoff', seconds: 110}})
+    // a way credited to a skill carries no clock: the pressure is the people and the match (tests/life-hood-challenge)
+    for (const a of WAYS) expect(CHALLENGES[`${TITLE_NIGHT}/${a}`], a).toBeUndefined()
+    for (const a of WAYS) expect(stepsOf(m, a).length - 1, a).toBeLessThanOrEqual(2)
     // only this station is held: every other stand station keeps its word at home
     for (const t of TRACKS) for (const st of t.stations) { const id = stationId(t, st); if (id !== TITLE_NIGHT) expect(holdsAtBarrier(missionById(id)!), id).toBe(false) }
   })
