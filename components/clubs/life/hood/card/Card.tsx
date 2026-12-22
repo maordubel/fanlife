@@ -25,8 +25,6 @@ export type CardProps = {
   title?: ReactNode
   /** the painted plate behind a chapter card or a dialog */
   plate?: string | null
-  /** a short film behind a chapter card (muted, looping); never under reduced motion */
-  film?: string | null
   /** what this card is about: tints the stripe and the stamp */
   tone?: 'warm' | 'loss' | 'note' | 'win'
   /** the buttons, at the foot in the thumbs' reach */
@@ -65,8 +63,9 @@ export function LgCard(p: CardProps) {
   return (
     <section ref={box} className={c.wrap + (p.className ? ' ' + p.className : '')} data-kind={p.kind} data-wide={p.wide || undefined} data-tone={p.tone ?? 'note'} data-leaving={!!p.leaving} data-plate={!!p.plate}
       role={p.role ?? (modal ? 'dialog' : 'group')} aria-modal={modal || undefined} aria-label={p.label} data-life={p.life ?? `hood-card-${p.kind}`} style={p.style}>
-      {(p.plate || p.film) && <span className={c.plate} aria-hidden="true">
-        {p.film ? <video src={p.film} autoPlay muted loop playsInline preload="auto" poster={p.plate ?? undefined} /> : /* eslint-disable-next-line @next/next/no-img-element */ <img src={p.plate!} alt="" decoding="async" />}
+      {p.plate && <span className={c.plate} aria-hidden="true">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={p.plate} alt="" decoding="async" />
       </span>}
       {modal && <span className={c.scrim} aria-hidden="true" />}
       {p.kind === 'chapter' && <span className={c.flood} aria-hidden="true" />}

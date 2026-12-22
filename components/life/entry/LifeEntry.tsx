@@ -8,13 +8,14 @@
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
 import {useRouter} from 'next/navigation'
 import {LANGS, clubLang, langDir, type Lang} from '@/lib/life/hood/lang'
+import {chose, highHolds, sessionOf, tabName} from '@/lib/life/hood/spare'
 import {ENTRY_MUSIC as MUSIC_STEPS, LAST_KEY, cleanEntryName as cleanName, peekSave, putEntry, readEntrySettings, writeEntrySettings, type EntryClub, type EntrySettings as HoodSettings, type SavePeek as Saved} from '@/lib/life/entry'
 import {gamePath} from '@/lib/life/lock/pilots'
 import {entryWord} from '@/lib/life/entry-words'
 import {LORE_N, useLore} from './lore'
 import css from './entry.module.css'
 
-type Store = Pick<Storage, 'getItem' | 'setItem'>
+type Store = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>
 type W = (k: string, v?: Record<string, string>) => string
 const DEFAULT_SETTINGS: HoodSettings = {sound: true, music: MUSIC_STEPS.full, quality: null, reduced: false, captions: true}
 function browserStore(): Store | null { try { const s = window.localStorage; s.getItem('x'); return s } catch { return null } }
@@ -40,7 +41,8 @@ export function LifeEntry({clubs}: {clubs: EntryClub[]}) {
   // storage: the settings LIFE already uses, every club's saved life, the club chosen last time
   useEffect(() => {
     const s = browserStore(); store.current = s
-    setSettings(readEntrySettings(s))
+    // High is shown only while it will really be used (spare.ts → openOn): a phone's old choice is shown as what opens
+    const e = readEntrySettings(s); setSettings(highHolds(s, e, window.matchMedia('(pointer: coarse)').matches, tabName(sessionOf())) ? e : {...e, quality: 'lite'})
     const all: Record<string, Saved> = {}
     for (const c of clubs) { const v = peekSave(s, c.id); if (v) all[c.id] = v }
     setSaves(all)
@@ -59,7 +61,7 @@ export function LifeEntry({clubs}: {clubs: EntryClub[]}) {
   }, [club, router])
 
   const w: W = useMemo(() => (k, v) => entryWord(lang, k, v), [lang])
-  const change = useCallback((s: HoodSettings) => { setSettings(s); writeEntrySettings(store.current, s) }, [])
+  const change = useCallback((next: HoodSettings) => { const s = chose(store.current, settings, next); setSettings(s); writeEntrySettings(store.current, s) }, [settings])
 
   function scrollTo(i: number, behavior: ScrollBehavior = 'smooth') {
     const el = rail.current?.children[i] as HTMLElement | undefined

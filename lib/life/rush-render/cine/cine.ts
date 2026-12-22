@@ -6,6 +6,8 @@
  * a contact sheet can ask any second.
  */
 import * as THREE from 'three'
+import {onPhone, pictureCap, slimUnder} from '../look/diet'
+import {gpuHurt} from '../look/sharp'
 import {createTroupe, humanPoint, type Troupe} from '../human/human'
 import {pose, makeFigure, kitTexture, HAIR, PANTS, SKIN_TONES, TOPS, type Pose} from '../figure'
 import {lookIndex, type CastId, type LookRow} from '../human/kit'
@@ -42,7 +44,10 @@ const DUSK = {bg: '#46405a', fog: '#5a4d5c', fogD: 0.0075, hemiSky: '#9a94b4', h
 const NIGHT = {bg: '#0a0e17', fog: '#141b28', fogD: 0.0042, hemiSky: '#3a4a6c', hemiGround: '#1c2016', hemi: 0.85, key: '#fff4e6', keyI: 2.6, fill: 1.3}
 
 export function createCine(o: CineOpts): CineView {
-  const {canvas, film, lite} = o
+  // the film opens over a city that is still on the card, with its own people uploaded a second time: on a phone it is always
+  // the light film, its pictures cut to a phone's size (look/diet.ts), and it gives everything back the moment it ends
+  // (measured 22.12.2026: the opening on High held 950 MB, and what the film took stayed after it)
+  const phone = onPhone(), {canvas, film} = o, lite = o.lite || phone, picCap = pictureCap(phone, gpuHurt()), cut = new WeakSet<object>()
   const own: {dispose(): void}[] = []
   const keep = <T extends {dispose(): void}>(x: T) => { own.push(x); return x }
   const renderer = new THREE.WebGLRenderer({canvas, antialias: !lite, powerPreference: 'high-performance'})
@@ -172,6 +177,7 @@ export function createCine(o: CineOpts): CineView {
     }
     troupe.update(cam.position)
     if (!draw) return f
+    if (picCap) slimUnder(scene, picCap, cut)
     renderer.info.reset(); renderer.render(scene, cam); calls = renderer.info.render.calls; tris = renderer.info.render.triangles
     return f
   }
@@ -179,6 +185,6 @@ export function createCine(o: CineOpts): CineView {
     ready, frame,
     stats: () => ({calls, tris, people: crowd.count()}),
     resize(w, h) { renderer.setSize(w, h, false); cam.aspect = w / Math.max(1, h); cam.updateProjectionMatrix() },
-    dispose() { troupe.dispose(); for (const d of own) d.dispose(); renderer.dispose() },
+    dispose() { troupe.dispose(); for (const d of own) d.dispose(); renderer.dispose(); try { renderer.forceContextLoss() } catch { /* already closed */ } },
   }
 }

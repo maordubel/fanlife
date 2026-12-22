@@ -48,6 +48,7 @@ const SETTLED_ON_1_10_2026 = [
   'which-number:יום טוב עופר:2016/17', // 2 was Ofer Verta
   'which-number:קאיו:2018/19', // 21 was Moti Barshazky
   'goal-opponent:cupfinal-201', // 2010 בני יהודה, 2012 מכבי חיפה — the old answers were goals.json's error
+  'venue:2002/03:לידס', // 14.11.2002 was played in Florence (Artemio Franchi, UEFA match 70341), not at Bloomfield
 ]
 
 describe('מאסטר השאלות — every old question survives', () => {

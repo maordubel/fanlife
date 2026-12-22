@@ -30,9 +30,12 @@ describe('every core club, every mission', () => {
         if (f.anchor) {
           const recorded = own.get(f.anchor.factId)
           expect(recorded, `${id} ${f.template}`).toBeDefined()
-          const {match, sources, ...anchor} = f.anchor
+          // the view adds only what two records say: the day's recorded match, its sources, and `venue` (a home tie played
+          // abroad, from the away-days master); the row itself is as the archive holds it
+          const {match, sources, venue, ...anchor} = f.anchor
           const {match: originalMatch, sources: originalSources, ...original} = recorded!
           expect(anchor).toEqual(original)
+          expect([undefined, 'neutral']).toContain(venue)
           expect(sources).toEqual(expect.arrayContaining(originalSources))
           if (originalMatch) expect(match).toEqual(originalMatch)
           else if (match) {

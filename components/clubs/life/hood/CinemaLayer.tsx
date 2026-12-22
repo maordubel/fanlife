@@ -1,25 +1,21 @@
 'use client'
 /**
  * LIFE · CINEMA — plays the cuts of the cinema layer (lib/life/hood/cinema) over the game, the narrator's voice under
- * them, the documentary inset in the corner, and the reels (the video chat's transition films) when their files exist.
+ * them, and the documentary inset in the corner. No video file: every picture is the live one (rule life-films-live).
  * Three channels so nothing queues behind a voice: MAIN (meet, chapter, act, road, stage, flash), VO (the narrator's
- * lower third) and HEAD (the inset). Nothing here takes the controls but the inset's close and a reel's skip.
+ * lower third) and HEAD (the inset). Nothing here takes the controls but the inset's close.
  * Rule: life-cinema-layer. Words: CINEMA_WORDS (hood words).
  */
 import {useCallback, useEffect, useImperativeHandle, useRef, useState, forwardRef} from 'react'
 import css from './cinema.module.css'
 import {voicePlay, voiceStop} from '../voicePipe'
-import {CUT_CUE, cutMs, GATE, GATE_BEATS, gateWords, reelReady, reelSrc, REEL_MANIFEST, REEL_SKIP_AFTER_MS, VOICE_MANIFEST, voiceUrl, type CinemaCut, type ReelManifest, type ReelSlot} from '@/lib/life/hood/cinema'
+import {CUT_CUE, cutMs, GATE, GATE_BEATS, gateWords, VOICE_MANIFEST, voiceUrl, type CinemaCut} from '@/lib/life/hood/cinema'
 
 export type CinemaHandle = {
   /** queue a cut (null is ignored) */
   push: (c: CinemaCut | null) => void
-  /** play a reel if its file exists; `then` runs when it ends, is skipped, or at once when there is no file */
-  reel: (slot: ReelSlot | null, then: () => void) => void
   /** play these cuts in order, then `then` (a beat the host waits on: the gate, the clock); with none, `then` at once */
   beat: (cuts: readonly CinemaCut[], then: () => void) => void
-  /** whether a reel is listed (the host can choose another way when it is not) */
-  hasReel: (slot: ReelSlot | null) => boolean
   /** drop everything (a new life, leaving the game) */
   clear: () => void
   /** stop the voice at once: the film narrator (useVoice) is about to speak, and one voice speaks at a time */
@@ -38,7 +34,7 @@ type Props = {
   voicesOn: () => boolean
   /** kept for callers: one voice at a time is now the voice pipeline's rule (voicePipe.ts), so this is not called */
   onSpeak?: () => void
-  /** the score ducks under a reel (a voice ducks it through the voice pipeline) */
+  /** the score comes back up when the layer is cleared (a voice ducks it through the voice pipeline) */
   duck: (on: boolean) => void
   reduced: boolean
 }
@@ -48,10 +44,8 @@ const MAIN_KINDS = new Set(['meet', 'chapter', 'act', 'road', 'stage', 'flash', 
 
 export const CinemaLayer = forwardRef<CinemaHandle, Props>(function CinemaLayer({w, names, face, cue, soundOn, voicesOn, duck, reduced}, ref) {
   const [main, setMain] = useState<Shown | null>(null), [vo, setVo] = useState<Shown | null>(null), [head, setHead] = useState<Shown | null>(null)
-  const [reel, setReel] = useState<{slot: ReelSlot; src: string; poster: string; ms: number; canSkip: boolean} | null>(null)
   const q = useRef<CinemaCut[]>([]), busy = useRef(false), timers = useRef<number[]>([])
-  const voiceMan = useRef<Record<string, number> | null>(null), reelMan = useRef<ReelManifest | null>(null)
-  const reelThen = useRef<(() => void) | null>(null)
+  const voiceMan = useRef<Record<string, number> | null>(null)
   const ext = useRef<'webm' | 'm4a'>('m4a')
   /** what runs when a cut is over (`beat`), and the gate beat's press: pressed once, by him or by the steward */
   const thenOf = useRef(new Map<string, () => void>()), [pressed, setPressed] = useState<string | null>(null), pressedRef = useRef<string | null>(null)
@@ -60,7 +54,6 @@ export const CinemaLayer = forwardRef<CinemaHandle, Props>(function CinemaLayer(
     try { ext.current = document.createElement('audio').canPlayType('audio/webm; codecs="opus"') ? 'webm' : 'm4a' } catch { /* m4a */ }
     const get = (u: string) => fetch(u, {cache: 'force-cache'}).then(r => (r.ok ? r.json() : null)).catch(() => null)
     void get(VOICE_MANIFEST).then(m => { voiceMan.current = m ?? {} })
-    void get(REEL_MANIFEST).then(m => { reelMan.current = m ?? {} })
     const ts = timers.current
     return () => { ts.forEach(t => window.clearTimeout(t)); voiceStop('line') }
   }, [])
@@ -125,22 +118,7 @@ export const CinemaLayer = forwardRef<CinemaHandle, Props>(function CinemaLayer(
     if (!busy.current) next()
   }, [next])
 
-  const endReel = useCallback(() => { setReel(null); duck(false); const t = reelThen.current; reelThen.current = null; t?.() }, [duck])
-  const hasReel = useCallback((slot: ReelSlot | null) => !!reelReady(reelMan.current, slot), [])
-  const playReel = useCallback((slot: ReelSlot | null, then: () => void) => {
-    const e = reelReady(reelMan.current, slot)
-    if (!e || !slot || reduced) { then(); return }
-    let webm = false
-    try { webm = !!document.createElement('video').canPlayType('video/webm; codecs="vp9"') } catch { /* mp4 */ }
-    const tall = window.innerHeight > window.innerWidth, f = reelSrc(slot, e, tall, webm)
-    if (!f) { then(); return }
-    reelThen.current = then; duck(true)
-    setReel({slot, src: f.src, poster: f.poster, ms: e.ms, canSkip: false})
-    later(() => setReel(r => (r && r.slot === slot ? {...r, canSkip: true} : r)), REEL_SKIP_AFTER_MS)
-    later(() => { if (reelThen.current === then) endReel() }, e.ms + 1500)
-  }, [duck, endReel, reduced])
-
-  useImperativeHandle(ref, () => ({push, beat, reel: playReel, hasReel, clear: () => { q.current = []; thenOf.current.clear(); busy.current = false; setMain(null); setVo(null); setHead(null); voiceStop('line'); duck(false) }, hush: () => voiceStop('line')}), [push, beat, playReel, hasReel, duck])
+  useImperativeHandle(ref, () => ({push, beat, clear: () => { q.current = []; thenOf.current.clear(); busy.current = false; setMain(null); setVo(null); setHead(null); voiceStop('line'); duck(false) }, hush: () => voiceStop('line')}), [push, beat, duck])
 
   const style = (ms: number) => ({['--cn-ms' as string]: `${ms}ms`})
   const m = main?.cut
@@ -187,12 +165,6 @@ export const CinemaLayer = forwardRef<CinemaHandle, Props>(function CinemaLayer(
             <button type="button" className="min-h-tap min-w-tap" aria-label={w('cinema.skip')} onClick={() => { setHead(null); voiceStop('line') }}><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg></button>
           </figure>
         ) })()}
-      {reel && (
-        <div className={css.cnReel} style={style(reel.ms + 400)} data-life="cinema-reel">
-          <video src={reel.src} poster={reel.poster} autoPlay muted={!soundOn()} playsInline onEnded={endReel} onError={endReel} />
-          {reel.canSkip && <button type="button" className="min-h-tap" onClick={endReel}>{w('cinema.skip')}</button>}
-        </div>
-      )}
     </div>
   )
 })

@@ -13,6 +13,9 @@
  *
  * Compact on purpose (rule: hand the browser the small answer a screen needs): one night a year, the greatest, over the
  * years a life with this birth year can live (from six to seventy, never after this year), one source per row.
+ *
+ * One match, one scene (rule life-one-night-one-scene): `lived` is every night the life's scenes already stand on
+ * (`lifeNights(...).all`); a great night is never one of them (same day, or same fact), and that year's next-best is taken.
  */
 import 'server-only'
 import type {ClubData} from '@/lib/clubs/contract'
@@ -37,13 +40,15 @@ const NOT_GREAT = /friendl|testimonial|benefit|exhibition|tour match|φιλικ|
 /** the club is the subject of a title row's own sentence ("Celtic win the 56th league title …") */
 const wonBy = (title: string, names: readonly string[]) => names.filter(n => n.length >= 3).some(n => new RegExp(`^${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s+(beat|beats|defeated|won|win|wins|clinch|clinched|seal|sealed|secure|secured|reclaim|reclaimed)\\b`, 'i').test(title.trim()))
 
-export function greatRows(data: ClubData, born: number | null, now: number = new Date().getFullYear()): GreatRow[] {
+export function greatRows(data: ClubData, born: number | null, now: number = new Date().getFullYear(), lived: Readonly<Record<string, ArchiveRef>> = {}): GreatRow[] {
   if (born === null) return []
+  const held = new Set(Object.values(lived).flatMap(n => [n.factId, ...(n.precision === 'day' && n.on ? [`day:${n.on}`] : [])]))
   const view = rushView(data), read = readArchive(view), facts = lifeMatches(data)
   const names = [...new Set([view.name, ...view.ownNames].filter(Boolean))]
   const best = new Map<number, {rank: number; row: GreatRow}>()
   for (const {ref, kinds} of read.rows) {
     if (ref.precision !== 'day' || !ref.on || !ref.sources.length) continue
+    if (held.has(ref.factId) || held.has(`day:${ref.on}`)) continue
     if (ref.year < born + GREAT_FIRST_AGE || ref.year > born + GREAT_LAST_AGE || ref.year > now) continue
     if (NOT_GREAT.test(`${ref.title} ${ref.hint}`)) continue
     const fact = facts[ref.on]

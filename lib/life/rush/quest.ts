@@ -129,6 +129,7 @@ export function applyQuest(l: Level, spec: MissionSpec, r: () => number): void {
       break
     }
     case 'away-day':
+    case 'big-match':
     case 'cup-final-trip': {
       const stops = spec.template === 'away-day' ? [-330, -820] : [-520]
       for (const z of stops) {

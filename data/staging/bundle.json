@@ -545,6 +545,27 @@
         }
       },
       {
+        "slug": "ארטמיו-פרנקי",
+        "nameHe": "אצטדיון ארטמיו פרנקי",
+        "city": "פירנצה",
+        "sport": "football",
+        "aliases": [
+          "ארטמיו פרנקי",
+          "Stadio Artemio Franchi"
+        ],
+        "confidence": 2,
+        "source": {
+          "naturalKey": "manual:https://match.uefa.com/v5/matches?matchId=70341",
+          "kind": "other",
+          "title": "UEFA match centre API, H. Tel-Aviv 1-4 Leeds, 14.11.2002",
+          "url": "https://match.uefa.com/v5/matches?matchId=70341",
+          "pageTitle": null,
+          "revisionId": null,
+          "retrievedAt": null,
+          "note": null
+        }
+      },
+      {
         "slug": "סן-סירו",
         "nameHe": "סן סירו",
         "city": "מילאנו",
@@ -18680,9 +18701,9 @@
         "kickoffConfirmed": false,
         "homeClubSlug": "הפועל-תל-אביב",
         "awayClubSlug": "לידס",
-        "venueSlug": "בלומפילד",
-        "homeScore": 4,
-        "awayScore": 1,
+        "venueSlug": "ארטמיו-פרנקי",
+        "homeScore": 1,
+        "awayScore": 4,
         "status": "played",
         "wikiPage": null,
         "confidence": 2,

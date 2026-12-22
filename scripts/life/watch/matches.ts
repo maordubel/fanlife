@@ -4,8 +4,8 @@
  *   node --require ./scripts/master/server-only.cjs --import tsx scripts/life/watch/matches.ts [--json out.json]
  *
  * Per club with a LIFE (the tracks in `lib/life/hood/story/tracks`), with the birth year the LIFE page uses:
- *   chapter  the nights the page hands the hood (`storyNights` with the pack's `chapterNights`, `localNights`, `trackNights`)
- *   great    the great nights (`lib/clubs/life/great.ts → greatRows`, what `things.great` carries)
+ *   chapter  the nights the page hands the hood (`lifeNights`: the stations' nights, then `storyNights` with the pack's `chapterNights`, then `localNights`)
+ *   great    the great nights (`lib/clubs/life/great.ts → greatRows`, what `things.great` carries: never a night a scene stands on)
  * A night is "verified" when `watchForNight` answers it with a highlights row whose status is `verified` (the card's
  * own resolver, by the club and the day). Read-only: it prints, and writes JSON only when asked.
  */
@@ -14,9 +14,7 @@ import {loadClub} from '@/lib/clubs/resolver'
 import {rushView} from '@/lib/clubs/life/rush'
 import {LIFE_TIMELINE} from '@/lib/clubs/life/packs'
 import {greatRows, lifeBorn} from '@/lib/clubs/life/great'
-import {localNights} from '@/lib/clubs/life/local-nights'
-import {trackNights} from '@/lib/clubs/life/tracks'
-import {storyNights} from '@/lib/life/hood/story/night'
+import {lifeNights} from '@/lib/clubs/life/life-nights'
 import {TRACKS} from '@/lib/life/hood/story/tracks'
 import {watchForNight} from '@/lib/life/watch'
 import type {ArchiveRef} from '@/lib/life/universal/types'
@@ -36,10 +34,11 @@ export async function shownMatches(): Promise<ShownMatch[]> {
     if (!c) continue
     const view = rushView(c.data), born = lifeBorn(club)
     const life = (LIFE_TIMELINE as Record<string, {chapterNights?: Record<string, string>} | undefined>)[club]
-    const lifeN = storyNights(view, born, undefined, life?.chapterNights)
-    const nights = {...lifeN, ...localNights(view, born, lifeN), ...trackNights(club)}
+    const nights = lifeNights(view, club, born, life?.chapterNights, false).all
+    // the great nights skip every night a scene of the life stands on, THE WORKER's included (rule life-one-night-one-scene)
+    const lived = lifeNights(view, club, born, life?.chapterNights).lived
     for (const [mission, n] of Object.entries(nights)) if (n.precision === 'day') out.push(row(club, born, 'chapter', mission, n))
-    for (const g of greatRows(c.data, born)) out.push(row(club, born, 'great', g.kind, g.night))
+    for (const g of greatRows(c.data, born, undefined, lived)) out.push(row(club, born, 'great', g.kind, g.night))
   }
   return out
 }

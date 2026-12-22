@@ -35,6 +35,8 @@ const EUROPE = /european cup|champions league|uefa|cup winners|intertoto|europa 
 /** a title is read from the row's own title; its hint counts only when it says the title was won on this night */
 const TITLE = /\btitle\b|\bchampions\b(?! league)|\bchampionship\b(?![\s-]play)|league winners|won the league|אליפות|κατέκτησε το πρωτάθλημα|meisterschaft|deutscher meister|prvak/i
 const TITLE_HINT = /title (secured|sealed|clinched|won)|(clinch|seal|secur)\w* the (league )?title|championship,? sealed|won the (league|title|championship)/i
+/** a qualifying or preliminary round: the night before the competition proper (rule life-football-first: not a big night) */
+const QUALIFIER = /qualif|preliminary|pre-?round|προκριματ|מוקדמ|vorrunde|kvalifik/i
 const RELEGATION = /relegat|ירידה|ירדה|υποβιβ|abstieg|ispad/i
 const PROMOTION = /promot|עלתה|עלייה לליגת|άνοδος|aufstieg|ulazak u/i
 const GROUND = /(stadium|ground|arena|park)\b[^.]{0,40}\b(open|opens|opened|rebuilt|inaugurat|moved)|(opens|opened|inaugurates?)\b[^.]{0,40}\b(stadium|ground|arena)|אצטדיון.{0,20}(נחנך|נפתח)/i
@@ -87,13 +89,15 @@ export function kindsOf(ref: ArchiveRef, view: Pick<ClubArchiveView, 'rival' | '
   if (PROMOTION.test(text)) out.push('promotion')
   if (GROUND.test(text)) out.push('ground')
   if (FOUNDING.test(text)) out.push('founding')
+  if (isMatch && QUALIFIER.test(text)) out.push('qualifier')
+  if (ref.venue === 'neutral') out.push('neutral')
   return out
 }
 
 /** The view read once: every row with its kinds, so the Fitter counts without re-reading text. */
 export type ReadArchive = {view: ClubArchiveView; rows: {ref: ArchiveRef; kinds: Set<AnchorKind>}[]; counts: Record<AnchorKind, number>}
 
-const ALL_KINDS: readonly AnchorKind[] = ['match', 'home', 'away', 'derby', 'final', 'europe', 'title', 'relegation', 'promotion', 'ground', 'founding']
+const ALL_KINDS: readonly AnchorKind[] = ['match', 'home', 'away', 'derby', 'final', 'europe', 'title', 'relegation', 'promotion', 'ground', 'founding', 'qualifier', 'neutral']
 
 export function readArchive(view: ClubArchiveView): ReadArchive {
   const counts = Object.fromEntries(ALL_KINDS.map(k => [k, 0])) as Record<AnchorKind, number>

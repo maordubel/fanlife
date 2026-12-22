@@ -1,66 +1,5 @@
 # LIFE — THE MASTER SCRIPT · Zrinjski Mostar · part 2
 
-#### `a6-half` · age 6–8 (2000)
-
-*At Home · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
-
-*Direction: wide on Home at 18:10 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
-
-- **Branch 1** — when: always
-  > *“...in the minute...” and crackle. “...down the left, and...” and crackle. The commentary gets swallowed and comes back in the middle of a different word.*
-  > *You build the game out of halves, like a jigsaw missing the sky pieces.*
-  - On opening: the life remembers `wk:a6:half`
-
-#### `a6-torch` · age 6–8 (2000)
-
-*Reached only from another conversation (its `goto`) · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
-
-*Direction: continues the scene before it, same place, same light; ambience under the words, no music.*
-
-- **Branch 1** — when: always
-  > *Two batteries out of Dad's torch, prised out with a fingernail. You put them in the wrong way round, then the right way.*
-  > *Crackle. And then — the voice. Faint, far away, through the rain. But coming back.*
-  - **Press it to your ear. Till the final whistle.** `listen-on` → the life remembers `wk:a6:revived` · Dad remembers: took the torch batteries · the life remembers `wk:a6:listen-on`
-  - **Hear that it's alive — and turn it off.** `enough` → the life remembers `wk:a6:revived` · Dad remembers: took the torch batteries · the life remembers `wk:a6:gave-up`
-
-#### Marko · `a7-plan` · age 6–8 (2000)
-
-*With Marko · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
-
-*Direction: wide on The corner at 14:00 (midday), medium on Marko for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
-
-- **Branch 1** — when: has `life:a7:lied`
-  > *A knock on the glass. Marko, outside, on tiptoe.*
-  > **Marko:** “You told him my dad's taking us?! My dad works Saturdays. He knows that, your dad.”
-  > **Marko:** “Right. No choice now. How do we go?”
-  - **“Two o'clock. By the kiosk. You and me.”** `ofir` → the life remembers `wk:life:a7:plan` = ofir · Marko: fondness +1 · the life remembers `wk:a7:planned` · the life remembers `wk:ending:a7-plan` = lied
-    > *Marko presses his palm to the glass, like a stamp. “Two.”*
-  - **“With Josip. He knows which gate.”** `amit` (only when has `a7:amit-met`) → the life remembers `wk:life:a7:plan` = amit · Josip: fondness +1 · the life remembers `wk:a7:planned` · the life remembers `wk:ending:a7-plan` = lied
-    > *“Josip? Fine,” Marko said, a bit put out. “I'll find you there, then.”*
-  - **“No plan. I'm not going.”** `none` → the life remembers `wk:life:a7:plan` = none · the life remembers `wk:a7:planned` · the life remembers `wk:ending:a7-plan` = lied
-    > *Marko looked at you through the glass like you'd said something in another language, and left.*
-
-- **Branch 2** — when: has `life:a7:promised`
-  > *A knock on the glass. Marko, outside, mouthing: “Well?”*
-  > **Marko:** ““We'll see”? “We'll see” means no. Listen to me — we plan like it's a no.”
-  - **“Two o'clock. By the kiosk. You and me.”** `ofir` → the life remembers `wk:life:a7:plan` = ofir · Marko: fondness +1 · the life remembers `wk:a7:planned` · the life remembers `wk:ending:a7-plan` = promised
-    > *Marko presses his palm to the glass, like a stamp. “Two.”*
-  - **“With Josip. He knows which gate.”** `amit` (only when has `a7:amit-met`) → the life remembers `wk:life:a7:plan` = amit · Josip: fondness +1 · the life remembers `wk:a7:planned` · the life remembers `wk:ending:a7-plan` = promised
-    > *“Josip? Fine,” Marko said, a bit put out. “I'll find you there, then.”*
-  - **“No plan. I'm not going.”** `none` → the life remembers `wk:life:a7:plan` = none · the life remembers `wk:a7:planned` · the life remembers `wk:ending:a7-plan` = promised
-    > *Marko looked at you through the glass like you'd said something in another language, and left.*
-
-- **Branch 3** — when: always
-  > *A knock on the glass. Marko, outside, mouthing: “Well?”*
-  > *You shake your head. He's not disappointed. He looks like someone who was waiting for that answer.*
-  > **Marko:** “Then we go on our own. How?”
-  - **“Two o'clock. By the kiosk. You and me.”** `ofir` → the life remembers `wk:life:a7:plan` = ofir · Marko: fondness +1 · the life remembers `wk:a7:planned` · the life remembers `wk:ending:a7-plan` = refused
-    > *Marko presses his palm to the glass, like a stamp. “Two.”*
-  - **“With Josip. He knows which gate.”** `amit` (only when has `a7:amit-met`) → the life remembers `wk:life:a7:plan` = amit · Josip: fondness +1 · the life remembers `wk:a7:planned` · the life remembers `wk:ending:a7-plan` = refused
-    > *“Josip? Fine,” Marko said, a bit put out. “I'll find you there, then.”*
-  - **“No plan. I'm not going.”** `none` → the life remembers `wk:life:a7:plan` = none · the life remembers `wk:a7:planned` · the life remembers `wk:ending:a7-plan` = refused
-    > *Marko looked at you through the glass like you'd said something in another language, and left.*
-
 #### `act-bedroom-bag` · age 6–22 (2000)
 
 *At The corner · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
@@ -13572,6 +13511,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.heist.a.mate`: “Find your mate”
 - `story.heist.a.neighbour`: “Ask next door”
 - `story.heist.a.radio`: “Get the radio working”
+- `story.heist.a.ring`: “Ring your mate”
 - `story.heist.a.shift`: “A shift behind the counter”
 - `story.heist.after.money`: “The money’s on the table.”
 - `story.heist.after.people`: “Nobody goes alone.”
@@ -13890,7 +13830,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.keep.two-scores`: “Two scores on one page”
 - `story.keep.two-sided-postcard`: “A two-sided card”
 - `story.keep.two-slips`: “Two slips, two legs”
-- `story.keep.two-tickets`: “Two tickets from the same night”
+- `story.keep.two-tickets`: “Two tickets kept back for one big night”
 - `story.keep.two-views`: “Two prints of the view”
 - `story.keep.two-zeros-card`: “A card with two zeros”
 - `story.keep.vendors-tray`: “The vendor’s old tray”

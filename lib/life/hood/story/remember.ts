@@ -16,6 +16,7 @@ import {FUN_MEMORIES} from './script/fun'
 import {flagsAsLived} from './script/act-owner'
 import {TRACK_MEMORIES} from './tracks/scenes'
 import {CANON_AFTER} from './canon'
+import {PAYOFF_AFTER, PAYOFF_MEMORIES} from './payoff'
 
 type S = Pick<StoryState, 'flags' | 'keeps'>
 const is = (f: string, v: string | number | boolean = true) => (s: S) => s.flags[f] === v
@@ -114,6 +115,14 @@ export const MEMORIES: readonly {key: string; when: (s: S) => boolean; to: strin
   // Pilot B (knowing.ts): checked against a second radio, or a stranger's word passed down the row unchecked
   {key: 'story.m.hta-how-many.aftermath', when: is('track:hta-how-many', 'check-it'), to: 'story.m.hta-how-many.aftermath.checked'},
   {key: 'story.m.hta-how-many.aftermath', when: s => s.flags['track:hta-how-many'] === 'pass-it-now' && s.flags['track:hta-how-many:way'] === 'board', to: 'story.m.hta-how-many.aftermath.rumour'},
+  // the promise to his mate, as the night was lived (heist.ts → wasOf): at the gate, or behind the counter, there are no two
+  // stubs and no "here we are at the whistle"; inside, the long way round is remembered
+  {key: 'story.m.the-promise.aftermath', when: is('heist:the-promise:was', 'gate'), to: 'story.m.the-promise.aftermath.gate'},
+  {key: 'story.m.the-promise.aftermath', when: is('heist:the-promise:was', 'witness'), to: 'story.m.the-promise.aftermath.witness'},
+  {key: 'story.m.the-promise.aftermath', when: on('story:long-way'), to: 'story.mem.the-promise.aftermath.long-way'},
+  {key: 'story.m.the-promise-people.aftermath', when: is('story:how:the-promise-people', 'ring'), to: 'story.m.the-promise-people.aftermath.ring'},
+  {key: 'story.s.the-promise.after', when: is('heist:the-promise:was', 'gate'), to: 'story.s.the-promise.after.gate'},
+  {key: 'story.s.the-promise.after', when: is('heist:the-promise:was', 'witness'), to: 'story.s.the-promise.after.witness'},
   // Pilot A: the first time in, shut out (miss.ts → WITNESS_BY_WAY): the wall is what he keeps (late is Season One's own line)
   {key: 'story.m.the-way-in.aftermath', when: is('story:witness:the-way-in', 'heard-outside'), to: 'story.mem.the-way-in.aftermath.outside'},
   {key: 'story.m.the-way-in.aftermath', when: s => !!s.flags['stand:goal:the-way-in'], to: 'story.mem.the-way-in.aftermath.goal'},
@@ -139,7 +148,8 @@ export const MEMORIES: readonly {key: string; when: (s: S) => boolean; to: strin
   {key: 'story.m.no-reserved-place.offer', when: is('story:mate', 'reminded'), to: 'story.m.no-reserved-place.offer.reminded'},
   {key: 'story.m.no-reserved-place.offer', when: on('story:mate-drifted'), to: 'story.m.no-reserved-place.offer.drifted'},
   // the club or the promise: the neighbour he promised answers a year on
-  ...(['promise', 'club', 'both'] as const).map(v => ({key: 'story.m.the-calendar.offer', when: is('story:chose', v), to: `story.m.the-calendar.offer.${v}`})),
+  // the promise to his mate (pair, door, seat); an older save's "the club, or the promise" (promise, club, both) keeps its own lines
+  ...(['pair', 'door', 'seat', 'promise', 'club', 'both'] as const).map(v => ({key: 'story.m.the-calendar.offer', when: is('story:chose', v), to: `story.m.the-calendar.offer.${v}`})),
   // he left town: the new gate knows it
   {key: 'story.m.the-new-gate.offer', when: on('story:route:far'), to: 'story.m.the-new-gate.offer.far'},
   ...GOLD_LATE,
@@ -164,6 +174,8 @@ export const MEMORIES: readonly {key: string; when: (s: S) => boolean; to: strin
   ...TRACK_MEMORIES,
   // the ten sharpened chapters: each dilemma is heard again in the next chapter's first line (script/fun.ts)
   ...FUN_MEMORIES,
+  // the kitchen table: the way he solved it is what the card says (payoff.ts)
+  ...PAYOFF_MEMORIES,
   // the last rows (script/found.ts): who is at the door is the one his life has; Efi knows how he came to the hall
   ...(['trainee', 'partner', 'child', 'alone'] as const).map(p => ({key: 'story.m.famend-door.c', when: (s: S) => doorPerson(s.flags) === p, to: `story.m.famend-door.c.${p}`})),
   {key: 'story.m.found-morning.offer', when: on('bio:hall'), to: 'story.m.found-morning.offer.hall'},
@@ -235,6 +247,8 @@ export const AFTER: readonly {mission: string; when: (s: S) => boolean; key: str
   // the Hapoel canon stations: how he lived the night (late, outside, his gates, his way), beside the aftermath (canon.ts)
   ...CANON_AFTER,
   ...GOLD_AFTER,
+  // the wall, the club's own chapter and the club's kept thing come back (payoff.ts)
+  ...PAYOFF_AFTER,
 ]
 const kindOf = (key: string): 'child' | 'mum' | 'memory' => key.startsWith('story.child.') ? 'child' : key.startsWith('story.mum.') ? 'mum' : 'memory'
 /** at most two lines, one of a kind (one memory, one of the child's, one of Mum's), in the order written */

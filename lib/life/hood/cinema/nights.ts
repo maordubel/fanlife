@@ -1,8 +1,7 @@
 /**
  * LIFE · CINEMA — the real nights as films (the screenplay book "LIFE — The Films", the owner's plan of 15.12.2026).
- * Every club track station and every club treatment (LOCAL) that stands on a match has a night film, made outside the
- * game (the owner's video chat, brief `claude/life-reels-brief-2026-12-15.md`) and played by its reel slot
- * `night-<mission>` when the night is lived (reels.ts). Four kinds:
+ * Every club track station and every club treatment (LOCAL) that stands on a match has a night, played live by our own
+ * engine (rule life-films-live). Four kinds:
  *
  *  · stand  — he is at the ground: the staged CINE film `night` (the climb, the breath, the match, the goal or the goal
  *             against, the whistle, the walk home), at his age, with the person who gave him the night;

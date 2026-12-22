@@ -72,10 +72,12 @@ export function acceptVoice(state: StoryState, m: Mission, said: ReadonlySet<str
   for (let i = 1; i <= 3; i++) { const k = `feel.v.stage.${m.stage}.${i}`; if (!said.has(k)) return k }
   return null
 }
-/** what he says at the end: the mission's own clean / slip line, else the plain one */
-export function endVoice(m: Mission, slip: boolean): string {
-  const own = `feel.v.${m.id}.${slip ? 'slip' : 'clean'}`
-  return own in STORY_WORDS ? own : `feel.v.${slip ? 'slip' : 'clean'}`
+/** how many plain endings he has: the same words after every job is the sound of a machine */
+export const END_LINES = 4
+/** what he says at the end: the mission's own clean / slip line, else a plain one, the next in turn (`n`: what he has lived so far) */
+export function endVoice(m: Mission, slip: boolean, n = 0): string {
+  const kind = slip ? 'slip' : 'clean', own = `feel.v.${m.id}.${kind}`, i = n % END_LINES
+  return own in STORY_WORDS ? own : `feel.v.${kind}${i ? `.${i + 1}` : ''}`
 }
 
 /** the recap at the end of a stage: the ways he chose, what went in the Box, who stood by him, his Heart */

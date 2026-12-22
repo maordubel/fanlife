@@ -1587,94 +1587,6 @@
       "noteHe": "מפתח הצלילים: אורך, לולאה, תגיות ומקור לכל קובץ. לא נשמע, נקרא."
     },
     {
-      "key": "film-1989",
-      "kind": "video",
-      "origin": "archive-scan",
-      "folder": "public/life/film",
-      "match": [
-        "alley-shade.mp4",
-        "market.mp4",
-        "night-lights.mp4",
-        "palms-evening.mp4",
-        "plaza-evening.mp4",
-        "promenade-dusk.mp4",
-        "promenade-walk.mp4",
-        "sea-wall.mp4",
-        "street-morning.mp4",
-        "alley-shade.jpg",
-        "market.jpg",
-        "night-lights.jpg",
-        "palms-evening.jpg",
-        "plaza-evening.jpg",
-        "promenade-dusk.jpg",
-        "promenade-walk.jpg",
-        "sea-wall.jpg",
-        "street-morning.jpg"
-      ],
-      "sourceUrl": null,
-      "sourceTitle": "הקרדיט כפי שהוא רשום ב־public/life/film/manifest.json: \"Meir Mendelssohn, Tel Aviv 1989\"",
-      "treatment": [
-        "crop",
-        "grade",
-        "de-yellow",
-        "fade"
-      ],
-      "confidence": 1,
-      "noteHe": "תשעה מעברונים של ארבע-חמש שניות מסרט תל אביב של 1989, ותשע תמונות פוסטר שנחתכו מאמצע כל קליפ. אתה מצאת בו את הטיילת בדקה השש-עשרה. הקרדיט לצלם נשען על מה שרשום במניפסט של הריפו בלבד — אף אחד לא אימת אותו מול המקור ואין רישום של רישיון. הקול הוסר בכוונה."
-    },
-    {
-      "key": "film-1995",
-      "kind": "video",
-      "origin": "archive-scan",
-      "folder": "public/life/film",
-      "match": [
-        "boardwalk-95.mp4",
-        "breakwater-95.mp4",
-        "bus-street-95.mp4",
-        "jaffa-95.mp4",
-        "promenade-95.mp4",
-        "promenade-rail-95.mp4",
-        "sea-road-95.mp4",
-        "shops-95.mp4",
-        "street-cars-95.mp4",
-        "boardwalk-95.jpg",
-        "breakwater-95.jpg",
-        "bus-street-95.jpg",
-        "jaffa-95.jpg",
-        "promenade-95.jpg",
-        "promenade-rail-95.jpg",
-        "sea-road-95.jpg",
-        "shops-95.jpg",
-        "street-cars-95.jpg"
-      ],
-      "sourceUrl": null,
-      "sourceTitle": "המקור כפי שהוא רשום ב־public/life/film/manifest.json: \"תל אביב, 5.4.1995 — וידאו ביתי\". הסרט נמסר לצוות The Worker ב־7.9.2026",
-      "treatment": [
-        "crop",
-        "grade",
-        "de-yellow",
-        "fade"
-      ],
-      "confidence": 1,
-      "noteHe": "תשעה מעברונים לשנות התשעים, מתוך וידאו ביתי שצולם ב־5.4.1995 עם חותמת התאריך של המצלמה בפינה. החותמת נשארת — היא המקור, מודפס על התמונה בידי המצלמה שצילמה. מי צילם את הסרט לא רשום בשום מקום, וצריך את אישורך."
-    },
-    {
-      "key": "film-index",
-      "kind": "generated",
-      "origin": "procedural",
-      "folder": "public/life/film",
-      "match": [
-        "manifest.json"
-      ],
-      "sourceUrl": null,
-      "sourceTitle": "scripts/life/cut-film.py",
-      "treatment": [
-        "none"
-      ],
-      "confidence": 2,
-      "noteHe": "מפתח המעברונים: אורך, עשור, מה רואים, איפה זה משמש, וכמה צהוב נשאר. נקרא בזמן ריצה כדי לבחור קליפ לפי השנה שהמשחק נמצא בה."
-    },
-    {
       "key": "opening-paintings",
       "kind": "backdrop",
       "origin": "maor-upload",
@@ -1692,47 +1604,6 @@
       ],
       "confidence": 2,
       "noteHe": "שלושה ציורים שמתנגנים לפני שהילד בכלל נשלט: הלידה, הציור, והכתפיים. הם לא סצנה ולכן הם לא במניפסט הגרפי."
-    },
-    {
-      "key": "opening-film-2026-09-17",
-      "kind": "video",
-      "origin": "maor-upload",
-      "folder": "public/life/opening",
-      "match": [
-        "opening-film.webm",
-        "opening-film.mp4",
-        "opening-film-poster.png"
-      ],
-      "sourceUrl": null,
-      "sourceTitle": "צוות The Worker — opening-2026-09-17.mov, מסירה ישירה",
-      "treatment": [
-        "encode-webm",
-        "encode-mp4",
-        "poster-frame",
-        "quantise"
-      ],
-      "confidence": 2,
-      "noteHe": "סרט הפתיחה של משחק החיים — 21.4 שניות בשחקנים חיים, הכתוביות צרובות בתמונה. לא עבר de-yellow, בכוונה: זו יצירה של מאור ולא נכס שהצינור מייצר, וניקוי הצהוב היה צובע מחדש את שעת הזהב בסצנת העריסה. שלושת הקבצים נושאים חריג צהוב מאושר ב-lib/brand/yellowExemptions.ts, עם המדידה המלאה ב-docs/life/OPENING-FILM-2026-09-17.md. 25.9.2026: ה-WebM קודד מחדש מתוך ה-MP4 שעלה ב-23.9 (הקובץ שעלה נחתך ב-7.95 ש׳), ושני הקידודים נמדדו מחדש על כל הפריימים — הערכים ב-yellowExemptions.ts."
-    },
-    {
-      "key": "opening-clips",
-      "kind": "video",
-      "origin": "maor-upload",
-      "folder": "public/life/opening",
-      "match": [
-        "clip-family.mp4",
-        "clip-memory.mp4",
-        "clip-family-poster.png",
-        "clip-memory-poster.png"
-      ],
-      "sourceUrl": null,
-      "sourceTitle": "מסירת הפתיח של צוות The Worker — scripts/life/ingest-opening.py",
-      "treatment": [
-        "de-yellow",
-        "encode-mp4"
-      ],
-      "confidence": 2,
-      "noteHe": "שתי אנימציות קצרות ושתי תמונות הפוסטר שלהן. הן הגיעו כ־GIF של 24MB בדירוג חם ומדדו 3.6% ו־8.9% צהוב — שום דבר בצינור לא היה מסתכל עליהן, כי הסורק רץ על PNG בתיקיית הגרפיקה בלבד. הן טופלו פריים־פריים לפני הקידוד."
     },
     {
       "key": "share-templates",
@@ -2094,24 +1965,6 @@
       "noteHe": "ארבע הגזרות החדשות (2017+, 2000–2007, שנות ה-90, שנות ה-80 בשרוול ארוך) — שתי מפות אפורות לכל גזרה, בלי גוון ולכן בלי צהוב; המדידה אחרי פענוח רשומה בספר kit-templates. המסכות נכנסות כמסלולי SVG בלבד."
     },
     {
-      "key": "film-cup83-2026-09-23",
-      "kind": "video",
-      "origin": "maor-upload",
-      "folder": "public/life/film",
-      "match": [
-        "cup83-archive.mp4",
-        "cup83-archive.jpg"
-      ],
-      "sourceUrl": null,
-      "sourceTitle": "צוות The Worker — סרט הגביע 1983 שסופק למשחק החיים (מסירת DIRECT MAIN OVERLAY v2, 23.9.2026)",
-      "treatment": [
-        "encode-mp4",
-        "poster-frame"
-      ],
-      "confidence": 2,
-      "noteHe": "סרט הארכיון שמוצג מיד אחרי זיכרון 1983 האינטראקטיבי (FilmCut, מצב archive). נרשם בדלתא 87: הקבצים נכנסו לריפו בלי רשומת מקור."
-    },
-    {
       "key": "archive-dig-table",
       "kind": "backdrop",
       "origin": "maor-upload",
@@ -2356,49 +2209,6 @@
       ],
       "confidence": 2,
       "noteHe": "שני הסמלים של שערים 9 ו-10, ציור של הבעלים על רקע שחור. הוקטנו ל-1200px, נוקו מצהוב, והרקע השחור הוסר לשקיפות אמיתית (RGBA), וקודדו WebP חסר אובדן — הצהוב נמדד על הפענוח (0 פיקסלים, lib/isYellow.ts). מוצגים בתוך שערים 9 ו-10 בלבד. קובצי ה-PNG הם התאומים של אותם שני סמלים לכרטיסי השיתוף, כי satori לא קורא WebP (נוספו ב-30.9.2026)."
-    },
-    {
-      "key": "life-transitions-2026-09-30",
-      "kind": "video",
-      "origin": "maor-upload",
-      "folder": "public/life/transitions",
-      "match": [
-        "enter-stadium-a.webm",
-        "enter-stadium-b.webm",
-        "enter-stand.webm",
-        "take-ticket.webm",
-        "generic.webm",
-        "kobi-friends-road.webm",
-        "kobi-confetti.webm",
-        "player-celebrates.webm"
-      ],
-      "sourceUrl": null,
-      "sourceTitle": "סרטוני מעבר של מאור, נמסרו לפרויקט ב-30.9.2026",
-      "treatment": [
-        "de-yellow-frame-level",
-        "lossless-vp9",
-        "downscale-270x480"
-      ],
-      "confidence": 1,
-      "noteHe": "שמונה סרטוני מעבר לשלב א'. צהוב נמדד על הפריימים המפוענחים (0), הקידוד VP9 חסר אובדן כדי שהפענוח לא ימציא צהוב. מי יצר אותם נמסר בעל פה, ולכן הביטחון 1."
-    },
-    {
-      "key": "life-transitions-mp4-2026-10-01",
-      "kind": "video",
-      "origin": "maor-upload",
-      "folder": "public/life/transitions",
-      "match": [
-        "*.mp4"
-      ],
-      "sourceUrl": null,
-      "sourceTitle": "סרטוני מעבר של מאור, נמסרו לפרויקט ב-30.9.2026",
-      "treatment": [
-        "de-yellow-frame-level",
-        "encode-mp4",
-        "downscale-270x480"
-      ],
-      "confidence": 1,
-      "noteHe": "התאומים ב-h.264 של שמונת סרטוני המעבר (1.10.2026), כי iOS ומובייל לא מנגנים VP9 חסר אובדן. הצהוב נמדד על הפריימים המפוענחים (0). אותו מקור ואותו ביטחון כמו קובצי ה-WebM."
     },
     {
       "key": "fan-life-import-unresolved-art",

@@ -54,6 +54,20 @@ export const MISSION_TEMPLATES: readonly MissionTemplate[] = [
     weight: {final: 3},
   },
   {
+    // the one the whole city waits for, at home (rule life-football-first): a title decided at home first, else a European
+    // night of the competition proper, else a derby. Never a qualifier, never away, never a final (a final is played on
+    // neutral ground): the promise is kept at the home turnstile, so the night has to be at home.
+    id: 'big-match', verb: 'drive', camera: 'chase', route: 'main', ages: [12, 70], clock: 480,
+    hazards: ['clock', 'traffic', 'crowd', 'police'],
+    needs: [
+      {of: {anchor: ['title', 'europe', 'derby']}, grade: 'critical', day: true, not: ['qualifier', 'away', 'final', 'neutral'], why: 'The big one stands on a title, a European night or a derby at home, dated to the day; never a qualifier, an away night, a final or a home tie played abroad.'},
+      {of: {anchor: ['home']}, grade: 'critical', day: true, why: 'The promise is kept at the home turnstile: the night is a home night.'},
+    ],
+    title: 'The big one · {date}', brief: 'The one the whole city has waited for. Get there, get in, and be there at the whistle.',
+    neutralTitle: 'The big one', neutralBrief: 'The one the whole city has waited for. Get there, get in, and be there at the whistle.',
+    weight: {title: 3, europe: 2, derby: 1.5},
+  },
+  {
     id: 'europe-night', verb: 'find', camera: 'eyes', route: 'main', ages: [16, 70], clock: 300,
     hazards: ['clock', 'crowd', 'police', 'weather'],
     needs: [
@@ -252,6 +266,7 @@ export const TEMPLATE_HE: Readonly<Record<string, {title: string; brief: string;
   'sneak-in': {title: 'בלי כרטיס · {date}', brief: 'אין כרטיס, אין כסף, פרצה אחת בגדר. להיכנס לפני שהסדרנים מסתכלים לכיוון שלך.', neutralTitle: 'בלי כרטיס', neutralBrief: 'אין כרטיס, אין כסף, פרצה אחת בגדר. להיכנס לפני שהסדרנים מסתכלים לכיוון שלך.'},
   'away-day': {title: 'משחק חוץ · {date}', brief: 'דרך ארוכה מ{city}, רכב מלא, ופתיחה אחת. להגיע.', neutralTitle: 'משחק חוץ', neutralBrief: 'דרך ארוכה מ{city}, רכב מלא, ופתיחה אחת. להגיע.'},
   'cup-final-trip': {title: 'הגמר · {date}', brief: 'כל העיר בדרך לגמר. וגם כל מכונית שלפניך.', neutralTitle: 'הגמר', neutralBrief: 'כל העיר בדרך לגמר. וגם כל מכונית שלפניך.'},
+  'big-match': {title: 'המשחק הגדול · {date}', brief: 'המשחק שכל העיר חיכתה לו. להגיע, להיכנס, ולהיות שם בשריקה.', neutralTitle: 'המשחק הגדול', neutralBrief: 'המשחק שכל העיר חיכתה לו. להגיע, להיכנס, ולהיות שם בשריקה.'},
   'europe-night': {title: 'לילה באירופה · {date}', brief: 'עיר זרה, טלפון מת, והכרטיס של החבר שלך בכיס שלך. למצוא אותו לפני שסוגרים את השערים.', neutralTitle: 'לילה באירופה', neutralBrief: 'עיר זרה, טלפון מת, והכרטיס של החבר שלך בכיס שלך. למצוא אותו לפני שסוגרים את השערים.'},
   'title-night': {title: 'אלופים · {date}', brief: 'השריקה נשמעה ואף אחד לא הלך הביתה. אבא שלך היה ביציע; עכשיו הוא איפשהו על הדשא. למצוא אותו.', neutralTitle: 'אלופים', neutralBrief: 'השריקה נשמעה ואף אחד לא הלך הביתה. אבא שלך היה ביציע; עכשיו הוא איפשהו על הדשא. למצוא אותו.'},
   'where-you-stood': {title: 'איפה שעמדת · {date}', brief: 'כולם הולכים. לעלות בחזרה במדרגות למקום שתמיד עמדת בו, פעם אחרונה העונה.', neutralTitle: 'איפה שעמדת', neutralBrief: 'כולם הולכים. לעלות בחזרה במדרגות למקום שתמיד עמדת בו, פעם אחרונה העונה.'},
