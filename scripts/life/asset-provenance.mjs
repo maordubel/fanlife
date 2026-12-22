@@ -82,6 +82,8 @@ const SHIPPED = [
   'public/life/music',
   // 17.12.2026 — the rooms' CC0 furniture from Poly Haven (scripts/life/props/build.mjs, manifest.json per piece)
   'public/life/props',
+  // 21.12.2026 — the street's vehicles and kerb pieces, made in Blender from code (scripts/life/blender/vehicles)
+  'public/life/vehicles',
   'public/life/fauna',
   // 7.9.2026 — תבניות השיתוף, שני קבצים שמאור צייר לפי הבריף
   'public/life/share',
@@ -103,6 +105,8 @@ const SHIPPED = [
   'public/life/scans',
   // 21.12.2026 — the facade kit and the grounds' kit, built and baked in Blender from CC0 ambientCG sets (scripts/life/blender)
   'public/life/blender',
+  // 21.12.2026 — Ussishkin Arena 2003-2005, modelled and baked in Blender (scripts/life/blender/ussishkin/, manifest.json)
+  'public/life/ussishkin',
 ]
 
 const KIND = new Set([
@@ -139,7 +143,8 @@ const TREATMENT = new Set([
   'shading-map',
   // 17.12.2026 — the rooms' CC0 furniture: a mesh reduced to its triangle budget, and packed with meshopt
   'simplify-mesh', 'meshopt',
-  // 21.12.2026 — the street's Blender pieces: a detailed copy's light, normals and materials baked onto the light mesh's atlas
+  // 21.12.2026 — the street's Blender pieces: a detailed copy's light, normals and materials baked onto the light mesh's atlas;
+  // Ussishkin: light baked into the colour maps (ambient occlusion, no sun). Both a physical change to the file
   'bake',
 ])
 

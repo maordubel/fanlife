@@ -114,8 +114,9 @@ export function settleRoom(o: {lot: Rect; from: V; door: V; bands: readonly Band
   // a plan that stands clear where round 1 put it stays there
   const here = shift(o.lot, o.door.x - o.from.x, o.door.z - o.from.z)
   if (clearOfStreets(here, o.bands) && !o.others.some(q => overlaps(q, here, 1.2)) && (!o.allowed || o.allowed(here))) return null
-  // near first, a metre a step; a plan too big for the blocks round its door looks further, two metres a step
-  return settleWithin(o, o.reach ?? 34, 1) ?? (o.reach ? null : settleWithin(o, 90, 2))
+  // near first, a metre a step; a plan too big for the blocks round its door looks further, two metres a step, and a
+  // plan bigger than any block within that (Ussishkin's 40 m square, 21.12.2026) looks a few blocks further still
+  return settleWithin(o, o.reach ?? 34, 1) ?? (o.reach ? null : settleWithin(o, 90, 2) ?? settleWithin(o, 160, 2))
 }
 function settleWithin(o: {lot: Rect; from: V; door: V; bands: readonly Band[]; others: readonly Rect[]; allowed?: (r: Rect) => boolean}, reach: number, step: number): Settled | null {
   const N = outward(o.lot, o.from)

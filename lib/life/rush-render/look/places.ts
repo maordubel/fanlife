@@ -22,8 +22,9 @@ import type {Level} from '@/lib/life/rush/level'
 import type {PlacesLook} from '@/lib/life/hood/places/worker'
 import {hallStreet} from './hallStreet'
 import {buildHall} from './hallBowl'
+import {loadHallAsset, type HallAsset} from './hallAsset'
 import type {HallFrame} from '../../hood/places/hallStory'
-import type {HallPlan} from '@/lib/life/hood/places/hall'
+import {HALL, hallCentre, type HallPlan} from '@/lib/life/hood/places/hall'
 import {label, shelfShade} from './wares'
 import {painted, signMarks} from './town'
 import {streetKit, type StreetKit} from '@/lib/life/hood/era'
@@ -238,32 +239,49 @@ export function dressPlaces(c: PlacesCtx): Places {
   }
 
   /* ---- Shared basketball hall: outside always, inside near its doors ---- */
-  let inside: THREE.Group | null = null, hallAt: HallPlan | null = null
+  let inside: THREE.Group | null = null, hallAt: HallPlan | null = null, asset: HallAsset | null = null, disposed = false
+  // the code-drawn outside: its own group, hidden when the Blender building (hallAsset.ts) arrives; kept if it never does
+  const shell = new THREE.Group(), shellSolid: Part[] = [], shellLights: Part[] = []
+  shell.name = 'hall-outside-code'
   const H = hood?.hall
   if (H) {
     hallAt = H
     const {x0, x1} = H.lot, z0 = H.lot.z0, zf = H.frontZ, E = H.eaves, R = H.ridge, T = 0.3, D = H.door
     const wall = '#bdb4a3', roof = ok('#3c4941', '#434447'), zc = (z0 + zf) / 2, halfD = (zf - z0) / 2
     // the walls: the front, open at the doors; the back; the gables
-    solid.push([bx(x0, D.x - D.w / 2, 0, E, zf - T, zf), wall], [bx(D.x + D.w / 2, x1, 0, E, zf - T, zf), wall], [bx(D.x - D.w / 2, D.x + D.w / 2, 3.6, E, zf - T, zf), wall], [bx(x0, x1, 0, E, z0, z0 + T), wall])
-    solid.push([bx(x0, x0 + T, 0, E, z0, zf), wall], [bx(x1 - T, x1, 0, E, z0, zf), wall])
-    hallStreet(root, H, solid, lights, keep, ok(c.skin.p,'#413e39'), c.skin.initials, roof, ok('#566540','#666860'), c.night, c.lite, look.hall === 'ussishkin')
+    shellSolid.push([bx(x0, D.x - D.w / 2, 0, E, zf - T, zf), wall], [bx(D.x + D.w / 2, x1, 0, E, zf - T, zf), wall], [bx(D.x - D.w / 2, D.x + D.w / 2, 3.6, E, zf - T, zf), wall], [bx(x0, x1, 0, E, z0, z0 + T), wall])
+    shellSolid.push([bx(x0, x0 + T, 0, E, z0, zf), wall], [bx(x1 - T, x1, 0, E, z0, zf), wall])
+    hallStreet(shell, H, shellSolid, shellLights, keep, ok(c.skin.p,'#413e39'), c.skin.initials, roof, ok('#566540','#666860'), c.night, c.lite, look.hall === 'ussishkin')
     // the gable ends: a triangle in each end wall up to the ridge
     const gable = (x: number) => { const s = new THREE.Shape(); s.moveTo(-halfD, 0); s.lineTo(halfD, 0); s.lineTo(0, R - E); s.closePath()
       return new THREE.ExtrudeGeometry(s, {depth: T, bevelEnabled: false}).rotateY(Math.PI / 2).translate(x, E, zc) }
-    solid.push([gable(x0), wall], [gable(x1 - T), wall])
+    shellSolid.push([gable(x0), wall], [gable(x1 - T), wall])
     // the roof: two slopes to a clerestory, the clerestory's glass band, the upper roof to the ridge
     const lowRun = halfD - 4.5, lowRise = 1.5, lowLen = Math.hypot(lowRun, lowRise), aLow = Math.atan2(lowRise, lowRun)
     for (const s of [-1, 1]) {
-      solid.push([tilted(x1 - x0 + 1, 0.22, lowLen + 0.6, s * aLow, (x0 + x1) / 2, E + lowRise / 2 + 0.1, zc + s * (halfD - lowRun / 2)), roof])
-      solid.push([bx(x0, x1, E + lowRise, E + lowRise + 1.0, zc + s * 4.5 - 0.12, zc + s * 4.5 + 0.12), '#7d8288'])
-      lights.push([bx(x0 + 0.5, x1 - 0.5, E + lowRise + 0.15, E + lowRise + 0.85, zc + s * (4.5 + 0.13), zc + s * (4.5 + 0.14)), c.night ? '#e8dcc8' : '#8fa1ad'])
+      shellSolid.push([tilted(x1 - x0 + 1, 0.22, lowLen + 0.6, s * aLow, (x0 + x1) / 2, E + lowRise / 2 + 0.1, zc + s * (halfD - lowRun / 2)), roof])
+      shellSolid.push([bx(x0, x1, E + lowRise, E + lowRise + 1.0, zc + s * 4.5 - 0.12, zc + s * 4.5 + 0.12), '#7d8288'])
+      shellLights.push([bx(x0 + 0.5, x1 - 0.5, E + lowRise + 0.15, E + lowRise + 0.85, zc + s * (4.5 + 0.13), zc + s * (4.5 + 0.14)), c.night ? '#e8dcc8' : '#8fa1ad'])
       const upRun = 4.5, upRise = R - (E + lowRise + 1.0), upLen = Math.hypot(upRun, upRise)
-      solid.push([tilted(x1 - x0 + 1, 0.22, upLen + 0.5, s * Math.atan2(upRise, upRun), (x0 + x1) / 2, E + lowRise + 1.0 + upRise / 2 + 0.1, zc + s * upRun / 2), roof]) }
+      shellSolid.push([tilted(x1 - x0 + 1, 0.22, upLen + 0.5, s * Math.atan2(upRise, upRun), (x0 + x1) / 2, E + lowRise + 1.0 + upRise / 2 + 0.1, zc + s * upRun / 2), roof]) }
     inside = new THREE.Group(); inside.name = 'hall-inside'; inside.visible = false; root.add(inside)
+    if (shellSolid.length) shell.add(mesh(keep(painted(shellSolid)), mat, 'hall-outside-solid'))
+    if (shellLights.length) shell.add(mesh(keep(painted(shellLights)), glow, 'hall-outside-glow'))
+    root.add(shell)
+    // Ussishkin's own years get the Blender building (the same file for every club; only the skin differs)
+    if (look.hall === 'ussishkin') void loadHallAsset(c.lite).then(a => {
+      // the places may be gone by the time the building arrives (a new street, a left page): never add to a dead root
+      if (!a || !hallAt || disposed) return
+      asset = a
+      const C = hallCentre(hallAt), out = new THREE.Group()
+      out.name = 'hall-outside-ussishkin'; out.position.set(C.x, HALL.y, C.z); out.rotation.y = hallAt.bowl.turn
+      out.add(a.exterior); root.add(out); shell.visible = false
+      keep({dispose() { out.removeFromParent(); if (a.exterior.parent === out) a.exterior.removeFromParent() }})
+      previous = ''
+    })
   }
   let bowl: ReturnType<typeof buildHall> | undefined, previous = ''
-  keep({dispose() { bowl?.dispose() }})
+  keep({dispose() { disposed = true; bowl?.dispose() }})
 
   if (solid.length) { const m = mesh(keep(painted(solid)), mat, 'worker-places'); m.userData.era = tags; root.add(m) }
   if (lights.length) { const m = mesh(keep(painted(lights)), glow, 'worker-places-glow'); m.userData.era = tags; root.add(m) }
@@ -280,7 +298,7 @@ export function dressPlaces(c: PlacesCtx): Places {
         const dark = new THREE.Color(p).getHSL({h: 0,s: 0,l: 0}).l < .65
         const ink = ok(dark ? p : s, '#353238')
         const paper = ok(dark ? s : p, '#fff3de')
-        const next = buildHall(hallAt, {ink, paper, name, initials, crest: now.crest}, now, look.hall === 'ussishkin', c.lite)
+        const next = buildHall(hallAt, {ink, paper, name, initials, crest: now.crest}, now, look.hall === 'ussishkin', c.lite, asset)
         bowl?.dispose(); bowl = next; previous = key; inside.add(next.group)
       }
       bowl?.animate(time)

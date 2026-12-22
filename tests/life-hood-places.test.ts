@@ -58,13 +58,16 @@ describe('LIFE · THE WORKER\'s places in the 3D hood (lib/life/hood/places/work
     expect(h.court.x1 - h.court.x0).toBeCloseTo(15)
     for (const bank of h.stands) {
       const x = (bank.x0 + bank.x1) / 2, z = (bank.z0 + bank.z1) / 2
+      // every bank's middle is walkable: the long banks' middle aisle, and E2's way in under its seats (owner, 17.12.2026)
       expect(inArea(L, x, z)).toBe(true)
-      expect(hallHeight(h, x, z)).toBeGreaterThan(HALL.y)
-      if (bank.face === 'near') { // S2 rises away from the court, toward +x in the street's frame
+      expect(L.blocks.some(b => x > b.x0 && x < b.x1 && z > b.z0 && z < b.z1)).toBe(false)
+      // the seats rise: the long banks at their aisle, E2 beside the way in (under it the floor is the passage's)
+      const sx = x + (bank.face === 'x0' ? 3 : 0)
+      expect(hallHeight(h, sx, z)).toBeGreaterThan(HALL.y)
+      if (bank.face === 'near') { // S1 rises away from the court, toward +x in the street's frame
         const first = hallHeight(h, bank.x0 + HALL.row / 2, z)!
         expect(hallHeight(h, bank.x0 + 1.5 * HALL.row, z)).toBeGreaterThan(first)
       }
-      expect(L.blocks.some(b => x > b.x0 && x < b.x1 && z > b.z0 && z < b.z1)).toBe(false)
     }
     const q = hallLens(h, h.door.x, h.frontZ + 9); expect(q.z).toBeLessThan(h.frontZ)
   })
