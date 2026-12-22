@@ -18,7 +18,10 @@ export function bootPrefs(env: {store: Store | null; media: (q: string) => boole
   return {settings: readSettings(env.store), coarse: ask('(pointer: coarse)'), osReduced: ask('(prefers-reduced-motion: reduce)')}
 }
 
-/** the picture's quality, as the host chooses it (one formula for its start effect and its render) */
+/** the picture's quality, as the host chooses it (one formula for its start effect and its render). A phone (a coarse
+ *  pointer) is lite. A desk is high, in a real district too (owner, 22.12.2026: the district on a desk opened lite, so a
+ *  desk saw the phone's picture): the stage's governor softens the picture and sheds its effects when frames run long,
+ *  and a GPU that cannot build it falls back to lite (`gpuDown`). `district` is kept for the callers' one formula */
 export function pickQuality(o: {gpuDown: boolean; saved: 'lite' | 'high' | null | undefined; asked: 'lite' | 'high' | null | undefined; coarse: boolean; district: boolean}): 'lite' | 'high' {
-  return o.gpuDown ? 'lite' : o.saved ?? o.asked ?? (o.coarse || o.district ? 'lite' : 'high')
+  return o.gpuDown ? 'lite' : o.saved ?? o.asked ?? (o.coarse ? 'lite' : 'high')
 }

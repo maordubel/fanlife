@@ -17,7 +17,16 @@ export const CAR_KINDS = ['compact60', 'saloon80', 'hatch80', 'saloon00', 'hatch
 export type CarKind = (typeof CAR_KINDS)[number]
 export type BusKind = 'bus60' | 'bus90' | 'trolley'
 export type PropKind = 'lamp-old' | 'lamp-new' | 'kiosk-ath' | 'kiosk-tlv' | 'shelter'
-export type KitPack = 'vehicles' | 'props'
+export type KitPack = 'vehicles' | 'props' | HdPack
+/** the desk's high-detail packs (owner, 22.12.2026: a realistic upgrade): the near cars and the bus at 12-14k triangles
+ *  (scripts/life/blender/vehicles/build_hd.py), the facades' windows and balconies with modelled depth
+ *  (scripts/life/blender/facade_hd.py). One 2048 atlas each. Only a desk on high in a real district fetches them
+ *  (`hdTier`); a phone never does, so its frame and its download are what they were */
+export type HdPack = 'vehicles-hd' | 'facade-hd'
+export const HD_PX = 2048
+export const isHd = (p: KitPack): p is HdPack => p === 'vehicles-hd' || p === 'facade-hd'
+/** the high-detail tier: a desk (not lite) in one of the two pilot districts */
+export const hdTier = (lite: boolean, club: string | null | undefined) => !lite && (club === 'hapoel-tel-aviv' || club === 'panathinaikos')
 
 /** the cars a street of a year parks, with their shares (the decade's own shapes: the sixties' small rounded saloon,
  *  the boxy seventies and eighties, the rounded nineties and two-thousands; a van among them) */
@@ -50,6 +59,7 @@ export type KitAtlas = {map: THREE.Texture; orm: THREE.Texture; normal: THREE.Te
 export type Kit = {pack: KitPack; geometry(name: string): THREE.BufferGeometry | null; atlas: KitAtlas}
 
 const ROOT = '/life/vehicles/'
+const rootOf = (p: KitPack) => (p === 'facade-hd' ? '/life/facades/' : p === 'vehicles-hd' ? '/life/vehicles-hd/' : ROOT)
 let LOADER: GLTFLoader | null = null
 const gltf = () => (LOADER ??= new GLTFLoader().setMeshoptDecoder(MeshoptDecoder))
 const CACHE = new Map<string, Promise<Kit | null>>()
@@ -61,10 +71,10 @@ export function setKitLoader(l: Load | null) { CACHE.clear(); LOAD = l ?? fetchK
 async function fetchKit(pack: KitPack, lite: boolean): Promise<Kit | null> {
   if (typeof window === 'undefined') return null
   try {
-    const px = atlasPx(lite), tl = new THREE.TextureLoader()
-    const tex = (map: string, srgb: boolean) => tl.loadAsync(`${ROOT}${pack}-${map}-${px}.webp`).then(t => {
-      t.flipY = false; t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.anisotropy = 4; return t })
-    const [g, map, orm, normal] = await Promise.all([gltf().loadAsync(`${ROOT}${pack}.glb`), tex('albedo', true), tex('orm', false), tex('normal', false)])
+    const hd = isHd(pack), px = hd ? HD_PX : atlasPx(lite), tl = new THREE.TextureLoader(), root = rootOf(pack)
+    const tex = (map: string, srgb: boolean) => tl.loadAsync(`${root}${pack}-${map}-${px}.webp`).then(t => {
+      t.flipY = false; t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.anisotropy = hd ? 8 : 4; return t })
+    const [g, map, orm, normal] = await Promise.all([gltf().loadAsync(`${root}${pack}.glb`), tex('albedo', true), tex('orm', false), tex('normal', false)])
     const byName = new Map<string, THREE.BufferGeometry>()
     g.scene.traverse(o => { const m = o as THREE.Mesh; if (m.isMesh) byName.set(m.name, m.geometry) })
     return {pack, geometry: n => byName.get(n) ?? null, atlas: {map, orm, normal}}
@@ -72,6 +82,8 @@ async function fetchKit(pack: KitPack, lite: boolean): Promise<Kit | null> {
 }
 /** one load per pack and tier for the whole visit; never rejects */
 export function loadKit(pack: KitPack, lite: boolean): Promise<Kit | null> {
+  // a phone never fetches a high-detail pack, whoever asks
+  if (lite && isHd(pack)) return Promise.resolve(null)
   const k = pack + (lite ? ':lite' : '')
   let p = CACHE.get(k)
   if (!p) { p = LOAD(pack, lite).catch(() => null); CACHE.set(k, p) }
@@ -85,8 +97,8 @@ export function loadKit(pack: KitPack, lite: boolean): Promise<Kit | null> {
  */
 /** `band`: a livery band in the piece's own metres (y0..y1 above the road) painted in the trim colour over the body's
  *  paint: the bus's stripe, as wide as the drawn bus's (0.35 m), where the bake's stripe was a hairline */
-export function kitMaterial(atlas: KitAtlas, o: {trim?: string; glow?: THREE.ColorRepresentation; glowK?: number; band?: {y0: number; y1: number}} = {}): THREE.MeshStandardMaterial {
-  const m = new THREE.MeshStandardMaterial({map: atlas.map, roughnessMap: atlas.orm, metalnessMap: atlas.orm, normalMap: atlas.normal, roughness: 1, metalness: 1, envMapIntensity: 0.6})
+export function kitMaterial(atlas: KitAtlas, o: {trim?: string; glow?: THREE.ColorRepresentation; glowK?: number; band?: {y0: number; y1: number}; /** the high tier: the sky's reflections at full strength on paint and glass */ hd?: boolean} = {}): THREE.MeshStandardMaterial {
+  const m = new THREE.MeshStandardMaterial({map: atlas.map, roughnessMap: atlas.orm, metalnessMap: atlas.orm, normalMap: atlas.normal, roughness: 1, metalness: 1, envMapIntensity: o.hd ? 1 : 0.6})
   const trim = {value: new THREE.Color(o.trim ?? '#ffffff')}, glow = {value: new THREE.Color(o.glow ?? '#000000').multiplyScalar(o.glowK ?? 0)}
   m.userData.kitTrim = trim; m.userData.kitGlow = glow
   const band = o.band ? {value: new THREE.Vector2(o.band.y0, o.band.y1)} : null
@@ -139,9 +151,9 @@ export type KitFate = {whole?: number; mid?: boolean; detail?: number}
 /** instances a piece over a list of boxes, cut by area as the district's own batches are (look/district.ts batch): a small
  *  thing (`fate.detail`) in 96 m cells, what reads at every distance (`fate.mid`, or no fate) in 192 m cells. The fate is
  *  stamped on each mesh so the district's distance cut (cityDetail) takes it as it took the meshes it replaces */
-export function instanceKit(parent: THREE.Object3D, g: THREE.BufferGeometry, m: THREE.Material, puts: readonly Put[], o: {name: string; colours?: readonly THREE.Color[]; shadow?: boolean; keep?: <T extends {dispose(): void}>(x: T) => T; fate?: KitFate; far?: THREE.BufferGeometry}): THREE.InstancedMesh[] {
+export function instanceKit(parent: THREE.Object3D, g: THREE.BufferGeometry, m: THREE.Material, puts: readonly Put[], o: {name: string; colours?: readonly THREE.Color[]; shadow?: boolean; keep?: <T extends {dispose(): void}>(x: T) => T; fate?: KitFate; far?: THREE.BufferGeometry; /** the far shape's own material (a high-detail piece's far twin reads the 1024 atlas) */ farMat?: THREE.Material; /** cells this wide (a high-detail piece: 32 m, so only the near ones wear it) */ span?: number; /** the far shape takes over at NEAR (district.ts cityDetail `lodNear`), not at LOD */ near?: boolean; /** this mesh leaves the lens past this many metres (cityDetail `reach`) */ reach?: number}): THREE.InstancedMesh[] {
   const made: THREE.InstancedMesh[] = [], cells = new Map<string, number[]>(), f = o.fate ?? {}
-  const span = typeof f.detail === 'number' && !f.mid ? 96 : 192
+  const span = o.span ?? (typeof f.detail === 'number' && !f.mid ? 96 : 192)
   puts.forEach((p, i) => { const k = Math.floor(p.x / span) + ':' + Math.floor(p.z / span); const c = cells.get(k); if (c) c.push(i); else cells.set(k, [i]) })
   for (const idx of cells.values()) {
     const im = new THREE.InstancedMesh(g, m, idx.length); o.keep?.(im as unknown as {dispose(): void})
@@ -150,9 +162,11 @@ export function instanceKit(parent: THREE.Object3D, g: THREE.BufferGeometry, m: 
     im.computeBoundingSphere(); im.castShadow = !!o.shadow; im.receiveShadow = true; im.frustumCulled = true; im.name = o.name
     if (typeof f.whole === 'number') im.userData.whole = f.whole
     if (f.mid) im.userData.mid = true; else if (typeof f.detail === 'number') im.userData.detail = f.detail
+    if (o.near) im.userData.lodNear = true
+    if (typeof o.reach === 'number') im.userData.reach = o.reach
     if (o.far) {
       // the same instances in a coarse shape, off the lens (district.ts FAR_LAYER) until cityDetail changes the cell over
-      const lo = new THREE.InstancedMesh(o.far, m, idx.length); o.keep?.(lo as unknown as {dispose(): void})
+      const lo = new THREE.InstancedMesh(o.far, o.farMat ?? m, idx.length); o.keep?.(lo as unknown as {dispose(): void})
       lo.instanceMatrix = im.instanceMatrix; if (im.instanceColor) lo.instanceColor = im.instanceColor
       lo.computeBoundingSphere(); lo.castShadow = im.castShadow; lo.receiveShadow = true; lo.name = o.name; lo.layers.mask = 1 << 1
       im.userData.lod = lo; parent.add(lo)

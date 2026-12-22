@@ -1,0 +1,41 @@
+{
+ "generator": "scripts/life/blender/facade_hd.py (Blender 4.2 LTS, procedural: no downloaded model or texture) + pack_hd.mjs",
+ "licence": "original: generated from code in this repository, covered by the repository's own licence; no third-party model, texture, brand, badge, sign or likeness",
+ "thirdParty": "none",
+ "sources": [],
+ "tier": "desk high only (kit.ts hdTier); a phone never fetches this pack",
+ "textureMax": 2048,
+ "tris": {
+  "window-tlv_high": 2246,
+  "window-ath_high": 6160,
+  "balcony-tlv_high": 2086,
+  "window-tlv_hd0": 800,
+  "window-tlv_hd1": 399,
+  "window-ath_hd0": 1400,
+  "window-ath_hd1": 808,
+  "balcony-tlv_hd0": 899,
+  "balcony-tlv_hd1": 448
+ },
+ "files": [
+  {
+   "file": "facade-hd.glb",
+   "bytes": 79300,
+   "sha256": "a260d9656d806be935a9afbd3b6f071a658948ec3cfeaf5398e8431d55efa969"
+  },
+  {
+   "file": "facade-hd-albedo-2048.webp",
+   "bytes": 278082,
+   "sha256": "3b5fcaf9d28843e9dbfe6ac549b8dc87f6bf6c6b855db32476adad8a3fea5eb7"
+  },
+  {
+   "file": "facade-hd-orm-2048.webp",
+   "bytes": 213064,
+   "sha256": "358f2ecd8f9f94da8baa19f592a8ac2291f2524542461b0a6e08d4404e0daeb1"
+  },
+  {
+   "file": "facade-hd-normal-2048.webp",
+   "bytes": 347902,
+   "sha256": "f831af95e6d6a289650bd76685080bd24b021d9de14308565a43a19aa5765dbe"
+  }
+ ]
+}

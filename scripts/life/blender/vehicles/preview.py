@@ -9,6 +9,8 @@ from mathutils import Vector
 argv = sys.argv[sys.argv.index('--') + 1:]
 arg = lambda n, d=None: argv[argv.index(n) + 1] if n in argv else d
 SRC, OUT, PACK, LOD = arg('--src'), arg('--out'), arg('--pack', 'vehicles'), arg('--lod', '0')
+# `--suffix _hd0` previews the desk's high-detail pack (build_hd.py, facade_hd.py)
+SUFFIX = arg('--suffix', '_lod' + LOD)
 PAINTS = [(0.80, 0.12, 0.10), (0.10, 0.18, 0.36), (0.85, 0.83, 0.78), (0.30, 0.34, 0.26), (0.55, 0.55, 0.57), (0.12, 0.12, 0.13), (0.62, 0.48, 0.30), (0.75, 0.72, 0.66), (0.85, 0.82, 0.74)]
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -32,7 +34,7 @@ def material(paint):
     nm = N.new('ShaderNodeNormalMap'); L.new(tn.outputs['Color'], nm.inputs['Color']); L.new(nm.outputs['Normal'], p.inputs['Normal'])
     return m
 
-objs = sorted([o for o in bpy.context.scene.objects if o.type == 'MESH' and o.name.endswith('_lod' + LOD)], key=lambda o: o.name)
+objs = sorted([o for o in bpy.context.scene.objects if o.type == 'MESH' and o.name.endswith(SUFFIX)], key=lambda o: o.name)
 for o in bpy.context.scene.objects:
     if o.type == 'MESH' and o not in objs: o.hide_render = True
 x = 0.0

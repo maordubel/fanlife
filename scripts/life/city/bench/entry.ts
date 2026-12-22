@@ -14,7 +14,7 @@ import {centred} from '@/lib/life/hood/district/level'
 import {districtGates} from '@/lib/life/hood/district/standGates'
 import {behindFront, prepareFronts} from '@/lib/life/hood/district/footprints'
 import {cityGlowTexture, dressDistrict, wholeSplit} from '@/lib/life/rush-render/look/district'
-import {SHADOW_LAYER} from '@/lib/life/rush-render/look/kit'
+import {SHADOW_LAYER, hdTier} from '@/lib/life/rush-render/look/kit'
 import {bannedColour} from '@/lib/life/rush-render/colour'
 import {loadWide} from '@/lib/life/hood/district/wide'
 import {standWide} from '@/lib/life/rush-render/look/wideCity'
@@ -93,6 +93,7 @@ async function stand(v: View) {
   troupe.update(camera.position, null, undefined, camera)
 }
 let renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera, list: View[] = []
+let sun: THREE.DirectionalLight | null = null
 
 
 window.__bench = {
@@ -103,11 +104,13 @@ window.__bench = {
     prepareFronts(d, lots)
     renderer = new THREE.WebGLRenderer({antialias: !o.lite, preserveDrawingBuffer: true})
     renderer.setSize(o.w, o.h); renderer.setPixelRatio(1); renderer.toneMapping = THREE.ACESFilmicToneMapping
-    renderer.shadowMap.enabled = !o.lite
+    // a phone in a pilot district draws the sun's shadow too (stage.ts phoneSun): 1024, hard PCF, the game's ±18 m box
+    const shade = o.lite && hdTier(false, o.club)
+    renderer.shadowMap.enabled = !o.lite || shade; if (shade) renderer.shadowMap.type = THREE.PCFShadowMap
     document.body.appendChild(renderer.domElement)
     scene = new THREE.Scene(); scene.background = new THREE.Color(o.night ? '#0b1020' : '#bcd3e6'); scene.fog = new THREE.FogExp2(scene.background, 0.0026)
     scene.add(new THREE.HemisphereLight(0xdfe8f2, 0x4a4036, o.night ? 0.35 : 1.1))
-    const sun = new THREE.DirectionalLight(0xfff1dc, o.night ? 0.1 : 2.2); sun.position.set(120, 200, 80); sun.castShadow = !o.lite; sun.shadow.camera.layers.enable(SHADOW_LAYER); scene.add(sun)
+    sun = new THREE.DirectionalLight(0xfff1dc, o.night ? 0.1 : 2.2); sun.position.set(120, 200, 80); sun.castShadow = !o.lite || shade; Object.assign(sun.shadow.camera, {left: -18, right: 18, top: 18, bottom: -18, near: 1, far: 400}); sun.shadow.mapSize.setScalar(1024); sun.shadow.camera.layers.enable(SHADOW_LAYER); scene.add(sun)
     camera = new THREE.PerspectiveCamera(55, o.w / o.h, 0.3, 2200)
     const keep = <T extends {dispose(): void}>(x: T) => x
     const t0 = performance.now()
@@ -116,7 +119,9 @@ window.__bench = {
       paveMat: new THREE.MeshStandardMaterial({map: noise('#b9b2a5'), roughness: 0.8}), facadeTex: noise('#ffffff'),
       plaster: ['#e8dcc4', '#d9cbb0', '#efe6d4', '#cdbfa6'], banned: h => bannedColour(h, {policy: o.policy, rivals: o.rivals}),
       // the glow the stage hands in (stage.ts): without it the town's fronts (balconies, trisim, doors, units) are not laid
-      year: o.year, town: o.town, glowTex: cityGlowTexture()})
+      year: o.year, town: o.town, glowTex: cityGlowTexture(),
+      // a desk's run is the game's high tier (kit.ts hdTier: the high-detail cars, bus, windows and balconies); a phone never is
+      hd: hdTier(o.lite, o.club), shade})
     const build = performance.now() - t0
     dress.update(0); cull = dress.cull
     if (o.frame) {
@@ -147,6 +152,7 @@ window.__bench = {
     const v = list[i]!
     const fog = scene.fog as THREE.FogExp2; fog.density = v.name === 'over' ? 0.0006 : 0.0026
     camera.position.set(v.x, v.y, v.z); camera.lookAt(v.tx, v.ty, v.tz); camera.updateMatrixWorld()
+    if (sun) { sun.target.position.set(v.x, 0, v.z); sun.position.set(v.x + 30, 50, v.z + 20); sun.target.updateMatrixWorld() }
     cull?.(camera.position) // the game's own detail cut, from where the lens stands
     await stand(v)
     renderer.info.reset(); renderer.info.autoReset = false
@@ -162,6 +168,7 @@ window.__bench = {
     const v = list[i]!
     const fog = scene.fog as THREE.FogExp2; fog.density = v.name === 'over' ? 0.0006 : 0.0026
     camera.position.set(v.x, v.y, v.z); camera.lookAt(v.tx, v.ty, v.tz); camera.updateMatrixWorld()
+    if (sun) { sun.target.position.set(v.x, 0, v.z); sun.position.set(v.x + 30, 50, v.z + 20); sun.target.updateMatrixWorld() }
     cull?.(camera.position) // the game's own detail cut, from where the lens stands
     await stand(v)
     const acc = new Map<string, {calls: number; triangles: number}>()

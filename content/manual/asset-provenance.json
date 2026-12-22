@@ -2647,6 +2647,48 @@
       ]
     },
     {
+      "key": "life-street-vehicles-hd",
+      "kind": "prop",
+      "origin": "procedural",
+      "folder": "public/life/vehicles-hd",
+      "sourceUrl": null,
+      "sourceTitle": "scripts/life/blender/vehicles/build_hd.py + scripts/life/blender/pack_hd.mjs (Blender 4.2 LTS), 22.12.2026",
+      "treatment": [
+        "bake",
+        
+        "meshopt",
+        "encode-webp"
+      ],
+      "confidence": 2,
+      "noteHe": "המכוניות, האוטובוסים והטרוליבוס ברמת פירוט גבוהה (כ־12 עד 14 אלף משולשים, אטלס 2048) לשולחן העבודה באיכות גבוהה בלבד; טלפון לעולם לא מוריד אותם. נבנו בבלנדר מאותו קוד של build.py, עם עותק מפורט שנאפה (צבע עם הצללה סביבתית, נורמלים, מסכות) על הרשת של המשחק. בלי מודל או טקסטורה שהורדו, בלי מותג, סמל או לוחית קריאה. הקבצים והגדלים ב־public/life/vehicles-hd/manifest.json.",
+      "match": [
+        "*.glb",
+        "*.webp",
+        "manifest.json"
+      ]
+    },
+    {
+      "key": "life-facades-hd",
+      "kind": "prop",
+      "origin": "procedural",
+      "folder": "public/life/facades",
+      "sourceUrl": null,
+      "sourceTitle": "scripts/life/blender/facade_hd.py + scripts/life/blender/pack_hd.mjs (Blender 4.2 LTS), 22.12.2026",
+      "treatment": [
+        "bake",
+        
+        "meshopt",
+        "encode-webp"
+      ],
+      "confidence": 2,
+      "noteHe": "עומק לחזיתות בשולחן העבודה באיכות גבוהה: חלון תל אביבי עם מסגרת, אדן ותריס גלילה (תריסים) מורד למחצה, חלון אתונאי עם אדן, משקוף ותריסי עץ פתוחים, ומרפסת \"העיר הלבנה\" עם פינות מעוגלות, מעקה בנוי וצינור מתכת. נבנו בבלנדר מקוד שבמאגר הזה ונאפו על הרשת של המשחק; בלי מודל או טקסטורה שהורדו, בלי שלט ובלי כתב. טלפון לעולם לא מוריד אותם. הקבצים ב־public/life/facades/manifest.json.",
+      "match": [
+        "*.glb",
+        "*.webp",
+        "manifest.json"
+      ]
+    },
+    {
       "key": "life-room-props",
       "kind": "prop",
       "origin": "free-licence",

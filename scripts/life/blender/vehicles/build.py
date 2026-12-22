@@ -643,4 +643,5 @@ def main():
     json.dump({'res': RES, 'tris': stats}, open(os.path.join(OUT, 'stats.json'), 'w'), indent=1)
     print('STATS', json.dumps(stats), flush=True)
 
-main()
+if __name__ == "__main__":
+    main()

@@ -16,6 +16,7 @@ import {wheels} from './wheels'
 import {EffectComposer} from 'three/examples/jsm/postprocessing/EffectComposer.js'
 import {RenderPass} from 'three/examples/jsm/postprocessing/RenderPass.js'
 import {UnrealBloomPass} from 'three/examples/jsm/postprocessing/UnrealBloomPass.js'
+import {GTAOPass} from 'three/examples/jsm/postprocessing/GTAOPass.js'
 import {ShaderPass} from 'three/examples/jsm/postprocessing/ShaderPass.js'
 import {OutputPass} from 'three/examples/jsm/postprocessing/OutputPass.js'
 import {SMAAPass} from 'three/examples/jsm/postprocessing/SMAAPass.js'
@@ -34,7 +35,7 @@ import {dressSchool, type SchoolCut} from './look/school'
 import {dressCourt} from './look/court'
 import {dressPlaces, type Places} from './look/places'
 import {carCabin, carPaints, carShell, cityGlowTexture, dressDistrict, type DistrictDress} from './look/district'
-import {intoBox, kitMaterial, loadKit, lod, SHADOW_LAYER, trafficCar} from './look/kit'
+import {hdTier, intoBox, kitMaterial, loadKit, lod, SHADOW_LAYER, trafficCar} from './look/kit'
 import {placesLook} from '@/lib/life/hood/places/worker'
 import {eraGrade} from '@/lib/life/hood/era'
 import {inShop, type ShopId} from '@/lib/life/hood/places/shop'
@@ -235,9 +236,13 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
    *  his own look is waited for: the others go on at the first moment nobody sees (human/swap.ts) */
   const arrivals = createArrivals()
   const lite = quality === 'lite'
+  // the desk's high tier in a pilot district (owner, 22.12.2026: "why is the graphics level so low"): the picture drawn at
+  // the screen's own sharpness (up to 2x), a 2048 sun shadow, ground-truth ambient occlusion and a real bloom on the lamps
+  // and lit windows, and the high-detail Blender pieces (kit.ts hdTier). A phone (lite) is untouched
+  const hiTier = pilotCity && hdTier(lite, cityClub)
   const renderer = new THREE.WebGLRenderer({canvas, antialias: !lite && !realCity, powerPreference: 'high-performance'})
   // the sharpest the picture is ever drawn; the governor below draws it softer when frames run long (and back again)
-  const dprMax = Math.min(window.devicePixelRatio || 1, realCity ? (lite ? 1 : 1.25) : lite ? 1.25 : 1.75)
+  const dprMax = Math.min(window.devicePixelRatio || 1, realCity ? (lite ? 1 : hiTier ? 2 : 1.25) : lite ? 1.25 : 1.75)
   renderer.setPixelRatio(dprMax)
   renderer.info.autoReset = false
   // a shader's log is read only when something is wrong in development: in play, reading it waits for the compile to finish
@@ -250,14 +255,18 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   const night = dusk || (level.house ? level.house.night : spec.time === 'night')
   renderer.toneMappingExposure = dusk ? DUSK.exposure : night ? 1.0 : 0.92
   renderer.outputColorSpace = THREE.SRGBColorSpace
-  renderer.shadowMap.enabled = !lite
+  // a phone in a pilot district has the sun's shadow too (owner, 22.12.2026: "why is the graphics level so low"): the
+  // street read flat without it. A 1024 map over the same ±18 m box, hard-edged PCF, cast only by the street's trees, palms,
+  // buildings and the cars' coarse casters (look/district.ts `shade`)
+  const phoneSun = lite && pilotCity
+  renderer.shadowMap.enabled = !lite || phoneSun
   // ONE camera in the flat (owner, 15.12.2026): the home block's storeys stand over the flat from its ceiling up, and the
   // street's rig stands higher than that ceiling. While he is in the flat everything above its ceiling is cut away by one
   // plane (a cutaway, as a house is shown in a game); outside it the plane is far above the town. One plane always, so no
   // material ever recompiles at the door (a clipping-plane count is part of a program's key).
   const clipTop = new THREE.Plane(new THREE.Vector3(0, -1, 0), 1e6)
   renderer.clippingPlanes = [clipTop]
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap
+  renderer.shadowMap.type = phoneSun ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap
   const rnd = seeded(spec.seed ^ 0x51ed)
   const pick = <T,>(a: readonly T[]) => a[Math.floor(rnd() * a.length)]!
   const disposables: {dispose(): void}[] = []
@@ -315,7 +324,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   scene.add(hemi)
   const key = new THREE.DirectionalLight(dusk ? '#ffbe94' : night ? '#dce8ff' : '#ffdcb0', dusk ? 1.6 : night ? 0.8 : 2.9)
   if (pilotCity) key.intensity *= .88
-  key.castShadow = !lite; key.shadow.mapSize.setScalar(realCity ? 1024 : 1536)
+  key.castShadow = !lite || phoneSun; key.shadow.mapSize.setScalar(hiTier ? 2048 : realCity ? 1024 : 1536)
   Object.assign(key.shadow.camera, {left: -18, right: 18, top: 18, bottom: -18, near: 1, far: 140})
   key.shadow.bias = -0.0004; key.shadow.normalBias = 0.025; key.shadow.radius = 3
   // the Blender pieces' coarse shadow casters (look/kitDress.ts) are drawn by this camera only
@@ -601,7 +610,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     const cityTex = (t: THREE.Texture) => { const c = keep(t.clone()); c.wrapS = c.wrapT = THREE.RepeatWrapping; c.repeat.set(1, 1); c.needsUpdate = true; return c }
     districtDress = dressDistrict({scene, district: level.hood.city.district, lots: level.hood.city.lots, night, lite, keep, rnd: seeded(spec.seed ^ 0xc17),
       roadMat: keep(ground('asphalt', new THREE.MeshStandardMaterial({map: cityTex(asphalt), roughness: wet ? 0.16 : 0.4, metalness: wet ? 0.5 : 0.2, polygonOffset: true, polygonOffsetFactor: -2}))),
-      paveMat: keep(ground('slabs', new THREE.MeshStandardMaterial({map: cityTex(tile), roughness: wet ? 0.3 : 0.8}))), facadeTex: noiseTex('#ffffff', 22, [1, 1]), plaster, banned: h => bannedColour(h, skin), year: level.hood.year ?? null, town: CLUB_TOWN[spec.skin] === 'tlv' ? 'tlv' : CLUB_TOWN[spec.skin] === 'ath' ? 'ath' : 'other', glowTex, seats: level.hood.city.seats})
+      paveMat: keep(ground('slabs', new THREE.MeshStandardMaterial({map: cityTex(tile), roughness: wet ? 0.3 : 0.8}))), facadeTex: noiseTex('#ffffff', 22, [1, 1]), plaster, banned: h => bannedColour(h, skin), year: level.hood.year ?? null, town: CLUB_TOWN[spec.skin] === 'tlv' ? 'tlv' : CLUB_TOWN[spec.skin] === 'ath' ? 'ath' : 'other', glowTex, seats: level.hood.city.seats, hd: hiTier, shade: phoneSun})
     // the whole real city past the district (look/wideCity.ts, rule life-full-city): fetched now, decoded and stood up in idle
     // time, its programs built while hidden, then faded in. Not waited for by the boot card: it fades in whenever it is
     // ready, and on a phone waiting for it would add over a second to every entry (entry probe, 21.12.2026)
@@ -1323,8 +1332,12 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   // highlights (split tone), a touch more saturation, a vignette, grain — the GTA look, not a filter on top of it.
   const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, {type: THREE.HalfFloatType, samples: lite || realCity ? 0 : 4}))
   composer.addPass(new RenderPass(scene, cam))
+  // ambient occlusion on the desk's high tier: where walls meet the pavement, under the balconies and the cars, in the
+  // windows' reveals. Its normal pass draws the scene a second time; the governor sheds it first (setFx)
+  const gtao = hiTier ? new GTAOPass(scene, cam, 1, 1, undefined, {radius: 0.6, distanceExponent: 1.4, thickness: 1.2, scale: 1, samples: 12, distanceFallOff: 1, screenSpaceRadius: false}) : null
+  if (gtao) { gtao.blendIntensity = 0.85; composer.addPass(gtao) }
   const bloomBase = dusk ? 0.32 : night ? 0.55 : 0.22
-  const bloom = lite || pilotCity ? null : new UnrealBloomPass(new THREE.Vector2(256, 256), bloomBase, dusk ? 0.5 : 0.6, dusk ? 1.05 : night ? 0.9 : 1.1)
+  const bloom = lite || (pilotCity && !hiTier) ? null : new UnrealBloomPass(new THREE.Vector2(256, 256), bloomBase, dusk ? 0.5 : 0.6, dusk ? 1.05 : night ? 0.9 : 1.1)
   if (bloom) composer.addPass(bloom)
   const grade = new ShaderPass({
     uniforms: {uHalo: {value: 0}, uCity: {value: realCity ? 1 : 0}, tDiffuse: {value: null}, uTime: {value: 0}, uSpeed: {value: 0}, uHeart: {value: 0}, uFlash: {value: 0}, uTint: {value: C(skin.p)}, uAspect: {value: 1}, uNight: {value: dusk ? 0.55 : night ? 1 : 0}, uClose: {value: 0}, uWarm: {value: 0}, uFocus: {value: 0},
@@ -1422,7 +1435,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     else if (fxTier > 0 && govMs < (pilotCity ? 17.2 : 17)) { setFx(fxTier - 1); govHold = 200 }
   }
   let fxTier = 0, shadowTick = 0
-  const setFx = (n: number) => { fxTier = n; if (smaa) smaa.enabled = n === 0; if (bloom) bloom.enabled = n < 2; renderer.shadowMap.autoUpdate = n < 3; if (n < 3) renderer.shadowMap.needsUpdate = true }
+  const setFx = (n: number) => { fxTier = n; if (smaa) smaa.enabled = n === 0; if (gtao) gtao.enabled = n === 0; if (bloom) bloom.enabled = n < 2; renderer.shadowMap.autoUpdate = n < 3; if (n < 3) renderer.shadowMap.needsUpdate = true }
 
   /* ───────────── the frame ───────────── */
   let heroWas: {x: number; z: number} | null = null
@@ -2437,7 +2450,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     speedFx += (((sim.sprinting || (heroCar && sim.speed > 20)) ? 1 : sp > 4 ? 0.35 : 0) * (reduced ? 0 : 1) - speedFx) * Math.min(dt * 4, 1)
     heart += ((tired && !view.ending ? 1 : 0) - heart) * Math.min(dt * 3, 1)
     flash = Math.max(0, flash - dt * 2.4)
-    grade.uniforms.uHalo!.value = pilotCity && !lite && gov === 0 && fxTier === 0 && !reduced ? 1 : 0
+    grade.uniforms.uHalo!.value = pilotCity && !lite && !bloom && gov === 0 && fxTier === 0 && !reduced ? 1 : 0
     grade.uniforms.uSpeed!.value = view.ending ? 0 : speedFx; grade.uniforms.uHeart!.value = reduced ? 0 : heart; grade.uniforms.uFlash!.value = flash * 0.5; grade.uniforms.uTime!.value = t; grade.uniforms.uClose!.value = Math.max(closeK, view.ending ? 1 : 0)
     // something arrived this frame (a look, a passer-by, a board): built off the camera before it is ever drawn
     if (warmOn && !warmBusy && addGen !== seenGen && --warmGap <= 0) { seenGen = addGen; warmGap = 3; warmNew() }
@@ -2516,7 +2529,9 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     const wait = () => { if (gone || took() || ++waitN > 600) drop(); else frame(wait) }
     void compileSafe(probe, cam, scene).finally(() => { want = new Set(copies.map(prog).filter(Boolean)); lay(); frame(wait) })
   }
-  for (const name of Object.keys(grounds) as SurfaceName[]) if (grounds[name].length) arrivals.track('ground-' + name, (SCN[name] && level.hood ? loadScn(name, lite ? 512 : 1024) : Promise.resolve(null)).then(sc => sc ? {s2: sc, scn: true} : loadSurface(name).then(s2 => ({s2, scn: false}))).then(({s2, scn}) => { if (s2) groundIn(name, s2, scn) }))
+  // a phone in a pilot district reads the 1024 ground (owner, 22.12.2026): at the phone's sharper pixel ratio the 512
+  // asphalt and paving under his feet read blurred; it is what stands nearest the lens
+  for (const name of Object.keys(grounds) as SurfaceName[]) if (grounds[name].length) arrivals.track('ground-' + name, (SCN[name] && level.hood ? loadScn(name, lite && !phoneSun ? 512 : 1024) : Promise.resolve(null)).then(sc => sc ? {s2: sc, scn: true} : loadSurface(name).then(s2 => ({s2, scn: false}))).then(({s2, scn}) => { if (s2) groundIn(name, s2, scn) }))
   // the kiln models (props.ts) take the place of the drawn pickups and bins when they arrive; the sticker keeps its printed face
   void loadProps().then(lib => {
     if (!lib || gone) return

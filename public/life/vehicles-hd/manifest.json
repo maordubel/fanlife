@@ -1,0 +1,50 @@
+{
+ "generator": "scripts/life/blender/vehicles/build_hd.py (Blender 4.2 LTS, procedural: no downloaded model or texture) + pack_hd.mjs",
+ "licence": "original: generated from code in this repository, covered by the repository's own licence; no third-party model, texture, brand, badge, sign or likeness",
+ "thirdParty": "none",
+ "sources": [],
+ "tier": "desk high only (kit.ts hdTier); a phone never fetches this pack",
+ "textureMax": 2048,
+ "tris": {
+  "compact60_hd0": 12000,
+  "compact60_hd1": 5399,
+  "saloon80_hd0": 11999,
+  "saloon80_hd1": 5399,
+  "hatch80_hd0": 11999,
+  "hatch80_hd1": 5398,
+  "saloon00_hd0": 12000,
+  "saloon00_hd1": 5400,
+  "hatch00_hd0": 12000,
+  "hatch00_hd1": 5400,
+  "van_hd0": 12000,
+  "van_hd1": 5400,
+  "bus60_hd0": 13678,
+  "bus60_hd1": 6155,
+  "bus90_hd0": 13552,
+  "bus90_hd1": 6098,
+  "trolley_hd0": 14142,
+  "trolley_hd1": 6362
+ },
+ "files": [
+  {
+   "file": "vehicles-hd.glb",
+   "bytes": 1265764,
+   "sha256": "400ccb71bb388dbfc20489d86a391a7e6c0e4ac7f3239aac2c5af409aa843dc1"
+  },
+  {
+   "file": "vehicles-hd-albedo-2048.webp",
+   "bytes": 331938,
+   "sha256": "a4478eeb851af7f75b513e2d214cf402c0a5665db3e3b76395be632d23f2b181"
+  },
+  {
+   "file": "vehicles-hd-orm-2048.webp",
+   "bytes": 491320,
+   "sha256": "6c74d764b6e077ff4f2efa06780e42931bdb891c15fe023b358caa314b328f65"
+  },
+  {
+   "file": "vehicles-hd-normal-2048.webp",
+   "bytes": 233612,
+   "sha256": "68ae0d56aed21a546ccdf9e00de5e9c684f920f26c3a9754a6da240db2f8b96d"
+  }
+ ]
+}

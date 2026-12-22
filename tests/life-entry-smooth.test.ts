@@ -118,9 +118,9 @@ describe('the first picture is built with the real settings', () => {
     const p = bootPrefs({store: null, media: () => { throw new Error('no matchMedia') }})
     expect(p).toEqual({settings: DEFAULT_SETTINGS, coarse: false, osReduced: false})
   })
-  it('the quality formula: a phone or a district is lite unless saved or asked; a spent GPU is always lite', () => {
+  it('the quality formula: a phone is lite unless saved or asked, a desk is high in a district too; a spent GPU is always lite', () => {
     const q = (o: Partial<Parameters<typeof pickQuality>[0]>) => pickQuality({gpuDown: false, saved: null, asked: undefined, coarse: false, district: false, ...o})
-    expect(q({})).toBe('high'); expect(q({coarse: true})).toBe('lite'); expect(q({district: true})).toBe('lite')
+    expect(q({})).toBe('high'); expect(q({coarse: true})).toBe('lite'); expect(q({district: true})).toBe('high'); expect(q({district: true, coarse: true})).toBe('lite')
     expect(q({coarse: true, saved: 'high'})).toBe('high'); expect(q({asked: 'high', district: true})).toBe('high')
     expect(q({gpuDown: true, saved: 'high'})).toBe('lite')
   })

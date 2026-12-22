@@ -26,7 +26,7 @@ import {DUSK} from './dusk'
 import {facadeMetres, flowFits, flowPieces, flowSize, flowUrl, loadFlowManifest, type FlowPiece} from './flowArt'
 import {yellowBanned} from '@/lib/brand/yellowBan'
 import {instanceProp, type PropId} from './props'
-import {kitBus, kitKiosks, kitLamps, kitParked, kitShelters} from './kitDress'
+import {kitBalconies, kitBus, kitKiosks, kitLamps, kitParked, kitShelters, kitWindows} from './kitDress'
 import {addSolids, kerbside, onRoad as roadAt} from '@/lib/life/hood/district/footprints'
 import {kerbDraws, streetTrees} from '@/lib/life/hood/district/streetTrees'
 import {STREET_SOLIDS} from '@/lib/life/hood/district/streetSolids'
@@ -49,6 +49,10 @@ export type DistrictCtx = {
   glowTex?: THREE.Texture
   /** the cafés' terraces and the beach's umbrellas whose sitters the level placed (hood/district/streetSeats.ts) */
   seats?: StreetSeats
+  /** a desk on high in a pilot district (kit.ts hdTier): the high-detail cars, bus, windows and balconies (kitDress.ts) */
+  hd?: boolean
+  /** a phone in a pilot district draws the sun's shadow (stage.ts phoneSun): the trees, palms, buildings and cars cast it */
+  shade?: boolean
 }
 
 /**
@@ -253,8 +257,10 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
       for (const t of tri) a.idx.push(base + t[0]!, base + t[2]!, base + t[1]!)
     }
     const col: Record<string, string> = {park: '#5d6f47', pitch: '#4c6e3e', playground: '#8a7a64', beach: '#e3d3ae'}
+    // mown stripes and worn patches instead of one flat green (owner, 22.12.2026), on a phone too
+    const grass = Object.keys(byKind).some(k => k === 'pitch' || k === 'park') ? grassTex(x) : null
     for (const [k, a] of Object.entries(byKind)) {
-      const m = new THREE.Mesh(keep(geo(a.pos, a.pos.map((v, i) => (i % 3 === 0 ? v : v) / 6).filter((_, i) => i % 3 !== 1), a.idx)), keep(new THREE.MeshStandardMaterial({color: x.banned(col[k]!) ? '#6a6b60' : col[k], roughness: 1, polygonOffset: true, polygonOffsetFactor: -1})))
+      const m = new THREE.Mesh(keep(geo(a.pos, a.pos.map((v, i) => (i % 3 === 0 ? v : v) / 6).filter((_, i) => i % 3 !== 1), a.idx)), keep(new THREE.MeshStandardMaterial({color: new THREE.Color(x.banned(col[k]!) ? '#6a6b60' : col[k]).multiplyScalar(grass && (k === 'pitch' || k === 'park') ? 1.55 : 1), map: k === 'pitch' || k === 'park' ? grass : null, roughness: 1, polygonOffset: true, polygonOffsetFactor: -1})))
       m.receiveShadow = true; m.name = 'district-' + k; G.add(m)
     }
   }
@@ -374,6 +380,8 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
       void kitSurface(material, facadeKit(x.town, G.userData.pilotSurfaces && x.year != null && x.year < 2000), {lite: x.lite, keep, repeat: FACADE_REPEAT, loader})
       // the split units, beside the windows the street really has, as many as the street's years had (one draw)
       const units = facadeUnits(wins, {lite: x.lite, keep, loader, rate: splitRate(x.year)}); if (units) G.add(units)
+      // a desk on high: the near windows' modelled depth over the panes (the first ones laid are the nearest the walk)
+      if (x.hd) void kitWindows(G, x, x.town, wins.slice(0, 8000), x.banned('#e9e2d3') ? '#c9cbc8' : '#e9e2d3')
     }
     for (const {pos, uv, col, idx} of Array.from(blocks.values())) {
       if (!idx.length) continue
@@ -632,11 +640,13 @@ export function cityDetail(G: THREE.Group, lite: boolean): (eye: V) => void {
       list = []
       for (const o of G.children) {
         const im = o as THREE.InstancedMesh, r = o.userData.detail, lo = o.userData.lod as THREE.Object3D | undefined
-        if (!im.isInstancedMesh || (typeof r !== 'number' && !lo && !o.userData.mid)) continue
+        // `reach`: a desk's high-detail piece with its own distance (kitDress.ts: the facades' modelled windows)
+        const own = typeof o.userData.reach === 'number' ? o.userData.reach as number : undefined
+        if (!im.isInstancedMesh || (typeof r !== 'number' && !lo && !o.userData.mid && own === undefined)) continue
         if (!im.boundingSphere) im.computeBoundingSphere()
         const b = im.boundingSphere!
         // a coarse shape that leaves with the trim (`lod` + `mid`): it changes over at LOD and is cut past MID
-        list.push({o, x: b.center.x, z: b.center.z, r: b.radius, reach: lo ? (o.userData.lodNear ? NEAR : LOD) : typeof r === 'number' ? SMALL : MID, near: was.get(o) ?? true, lo, cut: lo && o.userData.mid ? MID : lo && o.userData.lodNear ? SMALL : undefined, far: true})
+        list.push({o, x: b.center.x, z: b.center.z, r: b.radius, reach: own ?? (lo ? (o.userData.lodNear ? NEAR : LOD) : typeof r === 'number' ? SMALL : MID), near: was.get(o) ?? true, lo, cut: lo && o.userData.mid ? MID : lo && o.userData.lodNear ? SMALL : undefined, far: true})
       }
     }
     for (const it of list) {
@@ -680,6 +690,8 @@ function every(p: V[], step: number, off: number, start = step / 2): {x: number;
 
 function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[]) {
   const {keep, rnd, lite} = x
+  // what casts the sun's shadow: a desk, and a phone in a pilot district (stage.ts phoneSun)
+  const cast = !lite || !!x.shade
   const std = (c: string, o: THREE.MeshStandardMaterialParameters = {}) => keep(new THREE.MeshStandardMaterial({color: x.banned(c) ? '#8a8f99' : c, roughness: 0.8, ...o}))
   const glow = (c: string, k: number) => keep(new THREE.MeshBasicMaterial({color: new THREE.Color(c).multiplyScalar(k), toneMapped: false}))
   const coast = (d.coast ?? []).flat()
@@ -742,11 +754,13 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
   const box = new THREE.BoxGeometry(1, 1, 1)
   // a palm: its fronds stay with the trunk: one thing, one fate (whole)
   whole(() => {
-  batch(G, keep, new THREE.CylinderGeometry(0.16, 0.26, 7.5, 7), std('#6e5a44'), palms, !lite, 'district-palm', new THREE.CylinderGeometry(0.16, 0.26, 7.5, 4, 1, true))
+  batch(G, keep, new THREE.CylinderGeometry(0.16, 0.26, 7.5, 7), std('#6e5a44'), palms, cast, 'district-palm', new THREE.CylinderGeometry(0.16, 0.26, 7.5, 4, 1, true))
   // on a phone the fronds have their coarse shape too (three sides past the near distance): drawn in the trunk's 192 m cells, not in
   // 96 m cells at every distance (a phone's walk drew 32 cells of them)
-  if (lite) batch(G, keep, new THREE.ConeGeometry(0.45, 3.4, 4).rotateX(Math.PI / 2).translate(0, 0, 1.7), std('#4f7a3c', {roughness: 0.9, side: THREE.DoubleSide}), fronds, !lite, '', new THREE.ConeGeometry(0.45, 3.4, 3, 1, true).rotateX(Math.PI / 2).translate(0, 0, 1.7))
-  else batch(G, keep, new THREE.ConeGeometry(0.45, 3.4, 4).rotateX(Math.PI / 2).translate(0, 0, 1.7), std('#4f7a3c', {roughness: 0.9, side: THREE.DoubleSide}), fronds, !lite)
+  // a frond is an arched card of leaflets (cut out of one painted texture), not a spike: 12 triangles near, 2 coarse
+  const frondM = std('#5d8442', {roughness: 0.85, side: THREE.DoubleSide, map: frondTex(x), alphaTest: 0.42})
+  if (lite) batch(G, keep, frondCard(6), frondM, fronds, false, '', frondCard(1))
+  else batch(G, keep, frondCard(6), frondM, fronds, true)
   })
   // the double-globe lamp is one thing: pole, bar and globes leave the lens together, with the facades' trim
   // the double-globe lamp: one thing, one fate (whole)
@@ -790,17 +804,18 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
   })
   // the trees with their painted trunks and stakes: one thing, one fate (whole)
   whole(() => {
-  batch(G, keep, new THREE.CylinderGeometry(0.18, 0.28, 3.2, 7), std('#5e4a3a'), trunks, !lite, 'district-tree', new THREE.CylinderGeometry(0.18, 0.28, 3.2, 4, 1, true))
+  batch(G, keep, new THREE.CylinderGeometry(0.18, 0.28, 3.2, 7), std('#5e4a3a'), trunks, cast, 'district-tree', new THREE.CylinderGeometry(0.18, 0.28, 3.2, 4, 1, true))
   // on a phone the street trees' crowns (80 triangles near, 20 coarse; hundreds of them) change over in 96 m cells, not 192:
   // a 192 m cell kept a whole block's crowns full while its nearest edge was within LOD
-  batch(G, keep, new THREE.IcosahedronGeometry(0.9, 1), std('#3a5a30', {roughness: 0.95}), crowns, !lite, '', roundCrown(0.9), lite ? 96 : undefined)
+  // the crown's core is lumpy and shaded darker underneath (the same 80 triangles a smooth ball had): leaves, not a sphere
+  batch(G, keep, lumpyCrown(0.9, 11), std('#3a5a30', {roughness: 0.95, vertexColors: true}), crowns, cast, '', roundCrown(0.9), lite ? 96 : undefined)
   leafy(x, G, crowns, 1, x.town === 'tlv' ? ['#2e4a24', '#7d9e50'] : ['#33502a', '#87a35a'], 'district-tree-leaves')
   // the tree's companions are never cut while it stands (one fate): on a phone in its 192 m cells, not 96 m (a draw a cell
   // at every distance, for a ring or a stake)
   const treeCell = lite ? 192 : undefined
   batch(G, keep, new THREE.CylinderGeometry(0.12, 0.16, 1, 7), std('#eeeae2'), white, false, '', undefined, treeCell)
   batch(G, keep, new THREE.CylinderGeometry(0.1, 0.13, 6, 7), std('#5b4a3c'), orange.map(o => ({...o, y: 1.8, sx: 1, sy: 0.6, sz: 1})), false, 'district-orange-trunk', undefined, treeCell)
-  batch(G, keep, new THREE.IcosahedronGeometry(1.35, 1), std('#355a2c', {roughness: 0.95}), orange, !lite, 'district-orange', roundCrown(1.35))
+  batch(G, keep, lumpyCrown(1.35, 23), std('#355a2c', {roughness: 0.95, vertexColors: true}), orange, cast, 'district-orange', roundCrown(1.35))
   leafy(x, G, orange, 1.5, ['#2c4a22', '#6f9a44'], 'district-orange-leaves', '#e8a23a')
   batch(G, keep, box.clone(), std('#4b4d52', {metalness: 0.7, roughness: 0.35}), rails, false, 'district-tram', undefined, treeCell)
   batch(G, keep, new THREE.CylinderGeometry(0.06, 0.09, 6.4, 8), std('#2f5a3c'), greenPoles, false, '', undefined, treeCell)
@@ -1119,7 +1134,10 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
 
 /** a crown's leaves as cut-out sprays round its core (town.ts' leaf edges, here per instance), `fruit` dots for the orange trees */
 function leafy(x: DistrictCtx, G: THREE.Group, list: Put[], r: number, hue: [string, string], name: string, fruit?: string) {
-  if (!list.length || x.lite) return
+  // a phone has the leaves too (owner, 22.12.2026: the trees read as green balls), fewer of them and near only: an empty far
+  // shape is never drawn (three skips a draw of no triangles), so past the phone's LOD the crown's core stands alone
+  if (!list.length || typeof document === 'undefined') return
+  const cards = x.lite ? 18 : 46
   let s = 3159; const noise = () => { s = (s * 16807) % 2147483647; return s / 2147483647 }
   const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d')!
   for (let k = 0; k < 80; k++) {
@@ -1131,14 +1149,68 @@ function leafy(x: DistrictCtx, G: THREE.Group, list: Put[], r: number, hue: [str
   const map = x.keep(new THREE.CanvasTexture(c)); map.colorSpace = THREE.SRGBColorSpace
   const pos: number[] = [], uv: number[] = [], col: number[] = [], v = new THREE.Vector3(), q = new THREE.Quaternion(), e = new THREE.Euler()
   const lo = new THREE.Color(hue[0]), hi = new THREE.Color(hue[1])
-  for (let j = 0; j < 46; j++) {
+  for (let j = 0; j < cards; j++) {
     const th = noise() * 6.283, ph = Math.acos(2 * noise() - 1), cx = Math.sin(ph) * Math.cos(th) * r, cy = Math.cos(ph) * r * 0.9, cz = Math.sin(ph) * Math.sin(th) * r
     const h = lo.clone().lerp(hi, Math.min(1, Math.max(0, 0.35 + cy / r * 0.35 + noise() * 0.25)))
     q.setFromEuler(e.set(noise() * 2 - 1, noise() * Math.PI, noise() * Math.PI)); const w = r * (0.75 + noise() * 0.5)
     for (const k of [0, 1, 3, 0, 3, 2]) { const a = k % 2, b = k >> 1; v.set((a - 0.5) * w, (b - 0.5) * w, 0).applyQuaternion(q); pos.push(cx + v.x, cy + v.y, cz + v.z); uv.push(a, b); col.push(h.r, h.g, h.b) }
   }
   const geom = new THREE.BufferGeometry(); geom.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geom.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geom.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); geom.computeVertexNormals()
-  batch(G, x.keep, geom, x.keep(new THREE.MeshStandardMaterial({map, vertexColors: true, alphaTest: 0.4, side: THREE.DoubleSide, roughness: 0.9})), list, false, name)
+  batch(G, x.keep, geom, x.keep(new THREE.MeshStandardMaterial({map, vertexColors: true, alphaTest: 0.4, side: THREE.DoubleSide, roughness: 0.9})), list, !x.lite, name, x.lite ? new THREE.BufferGeometry() : undefined, x.lite ? 96 : undefined)
+}
+
+/** a crown's core: the 80-face ball pushed in and out by a seeded lump per vertex (shared corners move together, so it stays
+ *  closed) and shaded darker underneath and inside the lumps (vertex colours): it reads as a mass of leaves, not a sphere */
+export function lumpyCrown(r: number, seed: number): THREE.BufferGeometry {
+  const g = new THREE.IcosahedronGeometry(r, 1), p = g.attributes.position!, v = new THREE.Vector3(), col: number[] = []
+  const lump = (a: number, b: number, c: number) => { const h = Math.sin(a * 12.9898 + b * 78.233 + c * 37.719 + seed) * 43758.5453; return h - Math.floor(h) }
+  for (let i = 0; i < p.count; i++) {
+    v.fromBufferAttribute(p, i); const k = lump(Math.round(v.x * 100), Math.round(v.y * 100), Math.round(v.z * 100))
+    const s = 0.82 + k * 0.36; v.multiplyScalar(s); p.setXYZ(i, v.x, v.y * 0.92, v.z)
+    const shade = Math.min(1, 0.55 + 0.3 * (v.y / r + 1) / 2 + 0.25 * (s - 0.82) / 0.36); col.push(shade, shade, shade)
+  }
+  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.computeVertexNormals()
+  return g
+}
+
+/** a palm frond: an arched card, 3.4 m along +z, drooping at its tip, `seg` sections along it */
+export function frondCard(seg: number): THREE.BufferGeometry {
+  const pos: number[] = [], uv: number[] = [], idx: number[] = []
+  for (let i = 0; i <= seg; i++) {
+    const t = i / seg, z = 3.4 * t, y = 0.55 * t - 1.25 * t * t, w = 0.62 * Math.sin(Math.PI * Math.min(1, 0.15 + t * 0.95))
+    pos.push(-w, y - 0.08 * t, z, w, y - 0.08 * t, z); uv.push(0, t, 1, t)
+    if (i) { const a = (i - 1) * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2) }
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals()
+  return g
+}
+
+/** the frond's leaflets on its rib, painted once (white leaflets, the material's green tints them), cut out by alpha */
+function frondTex(x: DistrictCtx): THREE.Texture | null {
+  if (typeof document === 'undefined') return null
+  const c = document.createElement('canvas'); c.width = 128; c.height = 256; const g = c.getContext('2d')!
+  g.strokeStyle = '#d8d2c0'; g.lineWidth = 4; g.beginPath(); g.moveTo(64, 256); g.lineTo(64, 0); g.stroke()
+  for (let k = 0; k < 34; k++) {
+    const y = 250 - k * 7.4, len = 58 * Math.sin(Math.PI * Math.min(1, 0.12 + (k / 34) * 0.95)), v = 150 + ((k * 53) % 90)
+    g.strokeStyle = `rgb(${v},${v},${v})`; g.lineWidth = 3.2
+    for (const s of [-1, 1]) { g.beginPath(); g.moveTo(64, y); g.quadraticCurveTo(64 + s * len * 0.5, y - 4, 64 + s * len, y - 16 - len * 0.2); g.stroke() }
+  }
+  const t = x.keep(new THREE.CanvasTexture(c)); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4
+  return t
+}
+
+/** the grass: mown stripes, clover and worn patches in grey (the green's colour tints it), so a pitch or a park is not
+ *  one flat green. Repeats every 6 m (the green's UVs); 256 px on a phone */
+function grassTex(x: DistrictCtx): THREE.Texture | null {
+  if (typeof document === 'undefined') return null
+  const n = x.lite ? 256 : 512, c = document.createElement('canvas'); c.width = c.height = n; const g = c.getContext('2d')!
+  let s = 7717; const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647 }
+  g.fillStyle = '#c8c8c8'; g.fillRect(0, 0, n, n)
+  g.fillStyle = 'rgba(255,255,255,0.10)'; g.fillRect(0, 0, n / 2, n)
+  for (let k = 0; k < n * 14; k++) { const v = Math.floor(150 + r() * 105); g.fillStyle = `rgba(${v},${v},${v},0.55)`; g.fillRect(r() * n, r() * n, 1, 2 + r() * 3) }
+  for (let k = 0; k < 9; k++) { const gr = g.createRadialGradient(0, 0, 0, 0, 0, n * 0.12); gr.addColorStop(0, 'rgba(120,112,96,0.35)'); gr.addColorStop(1, 'rgba(120,112,96,0)'); g.save(); g.translate(r() * n, r() * n); g.fillStyle = gr; g.fillRect(-n * 0.12, -n * 0.12, n * 0.24, n * 0.24); g.restore() }
+  const t = x.keep(new THREE.CanvasTexture(c)); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = x.lite ? 2 : 8
+  return t
 }
 
 
@@ -1571,6 +1643,8 @@ function dressFronts(x: DistrictCtx, G: THREE.Group, walls: Wall[], roofs: {c: V
   const std = (c: string, o: THREE.MeshStandardMaterialParameters = {}) => keep(new THREE.MeshStandardMaterial({color: x.banned(c) ? '#8a8f99' : c, roughness: 0.8, ...o}))
   const shops: Put[] = [], shopLit: Put[] = [], shutters: Put[] = [], slabs: Put[] = [], rails: Put[] = [], parapets: Put[] = [], acs: Put[] = [], tanks: Put[] = [], panels: Put[] = []
   const planters: Put[] = [], stools: Put[] = []
+  // a desk on high in Tel Aviv: the balconies' boxes go to a batch of their own, which the modelled balcony replaces
+  const hdBal = !!x.hd && x.town === 'tlv', bSlabs: Put[] = [], bPar: Put[] = [], hdBalc: (Put & {c: string})[] = []
   const awn: Put[][] = (AWNINGS[x.town] ?? AWNINGS.other!).map(() => [])
   const cap = lite ? 4000 : 9000
   const localFront = d.club==='hapoel-tel-aviv' || d.club==='panathinaikos'
@@ -1641,12 +1715,14 @@ function dressFronts(x: DistrictCtx, G: THREE.Group, walls: Wall[], roofs: {c: V
       } else if (w.L > 5) {
         const bays = seafront ? 1 : w.L > 11 ? 2 : 1
         for (let k = 0; k < bays; k++) if (rnd() < 0.75) { const t = bays === 1 ? 0.5 : 0.27 + k * 0.46, q = at(w, t, 0.55); const width=seafront?Math.min(10,w.L-.6):Math.min(4,w.L/bays-1)
+          const SL = hdBal ? bSlabs : slabs, PA = hdBal ? bPar : parapets
+          if (hdBal) hdBalc.push({...q, y, ry, sx: width, c: x.banned('#eee8dc') ? '#8a8f99' : '#eee8dc'})
           if(localFront && trimBudget>=4 && f<=3){
-            slabs.push({...q,y,ry,sx:width,sy:.15,sz:1.1})
-            parapets.push({...at(w,t,1.05),y:y+.55,ry,sx:width,sy:1,sz:.11})
-            for(const side of [-1,1])parapets.push({...at(w,t+side*(width-.11)/2/w.L,.55),y:y+.55,ry,sx:.11,sy:1,sz:1})
+            SL.push({...q,y,ry,sx:width,sy:.15,sz:1.1})
+            PA.push({...at(w,t,1.05),y:y+.55,ry,sx:width,sy:1,sz:.11})
+            for(const side of [-1,1])PA.push({...at(w,t+side*(width-.11)/2/w.L,.55),y:y+.55,ry,sx:.11,sy:1,sz:1})
             trimBudget-=4
-          } else parapets.push({...q,y:y+.55,ry,sx:width,sy:1.1,sz:1.1})
+          } else PA.push({...q,y:y+.55,ry,sx:width,sy:1.1,sz:1.1})
         }
         if (rnd() < 0.35) { const a = at(w, 0.1 + rnd() * 0.8, 0.3); acs.push({x: a.x, y: y + 1.6, z: a.z, ry, sx: 0.8, sy: 0.55, sz: 0.35}) }
       }
@@ -1674,7 +1750,8 @@ function dressFronts(x: DistrictCtx, G: THREE.Group, walls: Wall[], roofs: {c: V
   batch(G, keep, box.clone(), std('#2d3138', {metalness: 0.5, roughness: 0.4, transparent: true, opacity: 0.85}), rails)
   // the balconies' slabs and their parapets: one render, two tints, one batch
   { const tint = (h: string) => x.banned(h) ? '#8a8f99' : h
-    batch(G, keep, box.clone(), std('#ffffff'), [...slabs.map(p => ({...p, c: tint('#d8d2c6')})), ...parapets.map(p => ({...p, c: tint('#eee8dc')}))], !lite, 'district-parapet') }
+    batch(G, keep, box.clone(), std('#ffffff'), [...slabs.map(p => ({...p, c: tint('#d8d2c6')})), ...parapets.map(p => ({...p, c: tint('#eee8dc')}))], !lite, 'district-parapet')
+    if (hdBal) { const drawn = batch(G, keep, box.clone(), std('#ffffff'), [...bSlabs.map(p => ({...p, c: tint('#d8d2c6')})), ...bPar.map(p => ({...p, c: tint('#eee8dc')}))], true, 'district-parapet'); void kitBalconies(G, x, hdBalc, drawn) } }
   })
   // the air-conditioners: the nearest ones (walls sorted by the way home) are the real unit, the rest stay boxes
   // as many as the street's years had (lib/life/hood/era.ts: none before the window box, rare in the 80s); picked by place,
@@ -1812,7 +1889,8 @@ async function dressPictures(x: DistrictCtx, G: THREE.Group, walls: PicWall[], d
   if (!pieces.length) return
   const loader = new THREE.TextureLoader()
   const load = (url: string, srgb: boolean) => loader.loadAsync(url).then(t => { t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.anisotropy = 4; return x.keep(t) }).catch(() => null)
-  const want = x.lite ? [512, 1024] : [1024, 512]
+  // the facades stand near the lens: a phone in a pilot district reads the 1024 file too (owner, 22.12.2026)
+  const want = x.lite && !x.shade ? [512, 1024] : [1024, 512]
   const srcs = (await Promise.all(pieces.map(async p => {
     const size = flowSize(p, want); if (!size) return null
     const [map, emi] = await Promise.all([load(flowUrl(p.stem, size), true), p.files['e-512'] ? load(flowUrl(p.stem, 'e-512'), true) : null])

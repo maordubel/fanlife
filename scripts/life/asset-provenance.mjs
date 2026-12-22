@@ -84,6 +84,9 @@ const SHIPPED = [
   'public/life/props',
   // 21.12.2026 — the street's vehicles and kerb pieces, made in Blender from code (scripts/life/blender/vehicles)
   'public/life/vehicles',
+  // 22.12.2026 — the desk's high-detail cars, buses and facade pieces (scripts/life/blender/vehicles/build_hd.py, facade_hd.py)
+  'public/life/vehicles-hd',
+  'public/life/facades',
   'public/life/fauna',
   // 7.9.2026 — תבניות השיתוף, שני קבצים שמאור צייר לפי הבריף
   'public/life/share',
