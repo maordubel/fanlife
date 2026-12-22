@@ -45,6 +45,8 @@ export interface PropPlace {
   shadow?: boolean
   /** the drawn stand-ins this piece takes over: taken out of the room when it is first drawn in their place */
   replaces?: THREE.Object3D[]
+  /** called when it is first drawn in their place, for stand-ins that live in a pack (venue.ts) */
+  shown?: () => void
   /** called once it stands (to hang it with the walls, to light it) */
   ready?: (g: THREE.Group) => void
 }
@@ -83,16 +85,61 @@ export function fitScale(size: {x: number; y: number; z: number}, o: Pick<PropPl
   return want.map(v => (v ? Math.min(mean * 1.18, Math.max(mean / 1.18, v)) : mean)) as [number, number, number]
 }
 
+/** what the stage says of a material: true once it has been compiled off the camera and shown (stage.ts `warmNew`) */
+export type Settled = (m: THREE.Material) => boolean
+const rootOf = (o: THREE.Object3D) => { let r = o; while (r.parent) r = r.parent; return r }
+
 /**
- * Run `then` when the piece is first drawn on the camera. The stage holds new things off the camera while their
- * materials compile and their pictures upload (stage.ts `warmNew`); a stand-in taken away before that left a hole in
- * the room for seconds on a slow phone (frames of 22.12.2026: no television, no chairs).
+ * Run `then` when the piece is drawn on the camera for good. The stage holds new things off the camera while their
+ * materials compile and their pictures upload (stage.ts `warmNew`), and a piece can be drawn for a moment before it is
+ * held: a stand-in taken away on that moment left a hole in the room for seconds on a slow phone (frames of 22.12.2026:
+ * no television, no chairs). So a draw counts only when the scene says every material of the piece has settled; a scene
+ * that says nothing (no stage) counts the first draw.
  */
-export function onceDrawn(piece: THREE.Object3D, then: () => void): void {
-  const meshes: THREE.Mesh[] = []; piece.traverse(x => { if ((x as THREE.Mesh).isMesh) meshes.push(x as THREE.Mesh) })
+export function onceDrawn(piece: THREE.Object3D | readonly THREE.Object3D[], then: () => void): void {
+  const meshes: THREE.Mesh[] = []
+  for (const p of Array.isArray(piece) ? piece as readonly THREE.Object3D[] : [piece as THREE.Object3D]) p.traverse(x => { if ((x as THREE.Mesh).isMesh) meshes.push(x as THREE.Mesh) })
   if (!meshes.length) { then(); return }
   let done = false
-  for (const m of meshes) m.onBeforeRender = () => { if (done) return; done = true; for (const n of meshes) n.onBeforeRender = () => {}; then() }
+  const drawn = (_r: unknown, scene: THREE.Object3D | null) => {
+    if (done) return
+    const settled = scene?.userData.settled as Settled | undefined
+    // (its material is asked now, not when it arrived: the light or the hour may have given it another since)
+    if (settled) for (const n of meshes) for (const m of ([] as THREE.Material[]).concat(n.material)) if (!settled(m)) return
+    done = true
+    for (const n of meshes) n.onBeforeRender = () => {}
+    then()
+  }
+  for (const m of meshes) m.onBeforeRender = drawn as unknown as THREE.Mesh['onBeforeRender']
+}
+
+/** how near he is when a place's things are fetched: well before a door is reached on foot or by car */
+export const WAKE = 48
+type Waiting = {g: THREE.Group; go: () => void}
+let waiting: Waiting[] = []
+const keepers = new Set<THREE.Object3D>()
+/**
+ * The stage's hold on the fetching: every room of the neighbourhood is built when the stage is, and without this each of
+ * them fetched its furniture at once (8 MB of it for a street he only walks through). A place's pieces are fetched when he
+ * comes within `WAKE` metres; until then it stands in what the code drew. With no keeper a piece is fetched at once.
+ */
+export function keepProps(scene: THREE.Object3D): {near(x: number, z: number): number; end(): void} {
+  keepers.add(scene)
+  const at = new THREE.Vector3()
+  return {
+    near(x, z) {
+      if (!waiting.length) return 0
+      const rest: Waiting[] = [], now: Waiting[] = []
+      for (const w of waiting) {
+        const root = rootOf(w.g)
+        if (root !== scene) { (keepers.has(root) || !(root as THREE.Scene).isScene ? rest : now).push(w); continue }
+        w.g.getWorldPosition(at); (Math.hypot(at.x - x, at.z - z) <= WAKE ? now : rest).push(w)
+      }
+      waiting = rest; now.forEach(w => w.go())
+      return now.length
+    },
+    end() { keepers.delete(scene); waiting = keepers.size ? waiting.filter(w => rootOf(w.g) !== scene) : [] },
+  }
 }
 
 /**
@@ -103,7 +150,7 @@ export function placeProp(parent: THREE.Object3D, id: PropId, o: PropPlace, keep
   const g = new THREE.Group(); g.name = 'prop:' + id
   g.position.set(o.x, o.y, o.z); g.rotation.y = TURN[o.face ?? 'z+'] + (o.turn ?? 0)
   parent.add(g)
-  void loadProp(id).then(src => {
+  const go = () => void loadProp(id).then(src => {
     if (!src || !g.parent) return
     const piece = src.clone(true), size = src.userData.size as THREE.Vector3
     piece.scale.set(...fitScale(size, o))
@@ -114,9 +161,10 @@ export function placeProp(parent: THREE.Object3D, id: PropId, o: PropPlace, keep
       if (tint) { const paint = (mat: THREE.Material) => { const c = mat.clone() as THREE.MeshStandardMaterial; c.color.lerp(tint, k); keep?.(c); return c }
         m.material = Array.isArray(m.material) ? m.material.map(paint) : paint(m.material) } })
     g.add(piece)
-    onceDrawn(piece, () => { for (const r of o.replaces ?? []) r.removeFromParent() })
+    onceDrawn(piece, () => { for (const r of o.replaces ?? []) r.removeFromParent(); o.shown?.() })
     o.ready?.(g)
   })
+  if (keepers.size) waiting.push({g, go}); else go()
   return g
 }
 
@@ -131,10 +179,10 @@ export type PropPut = {x: number; y: number; z: number; ry?: number; sx?: number
 /**
  * A street piece stood many times in one draw per part (the district's air-conditioners, bins, cabinets): every
  * placement fills its box as `placeProp` fills a footprint, its floor on the box's floor. Returns at once; the parts
- * join `parent` when the piece arrives and `ready` then takes the drawn stand-ins away. Nothing arrives, nothing changes.
+ * join `parent` when the piece arrives and `shown` takes the drawn stand-ins away when they are first drawn. Nothing arrives, nothing changes.
  * Instances are cut by area (`cell` metres) so a long street is culled a block at a time.
  */
-export function instanceProp(parent: THREE.Object3D, id: PropId, puts: readonly PropPut[], o: {name?: string; shadow?: boolean; cell?: number; tint?: string; tintK?: number; ready?: () => void} = {}, keep?: <T extends {dispose(): void}>(x: T) => T): void {
+export function instanceProp(parent: THREE.Object3D, id: PropId, puts: readonly PropPut[], o: {name?: string; shadow?: boolean; cell?: number; tint?: string; tintK?: number; shown?: () => void} = {}, keep?: <T extends {dispose(): void}>(x: T) => T): void {
   if (!puts.length) return
   void loadProp(id).then(src => {
     if (!src || !parent) return
@@ -154,14 +202,15 @@ export function instanceProp(parent: THREE.Object3D, id: PropId, puts: readonly 
     const M = new THREE.Matrix4(), Qn = new THREE.Quaternion(), P = new THREE.Vector3(), S = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0)
     // the piece's radius at its largest placement: what the district's detail cut reads (look/district.ts cityDetail)
     let rad = 0; for (const p of puts) rad = Math.max(rad, Math.hypot(p.sx ?? size.x, p.sy ?? size.y, p.sz ?? size.z) / 2)
+    const made: THREE.Object3D[] = []
     for (const list of cells.values()) for (const part of parts) {
       const im = new THREE.InstancedMesh(part.g, part.m, list.length); keep?.(im as unknown as {dispose(): void})
       list.forEach((p, i) => { const [sx, sy, sz] = fitScale(size, {w: p.sx, h: p.sy, d: p.sz})
         im.setMatrixAt(i, M.compose(P.set(p.x, p.y - (p.sy ?? size.y * sy) / 2, p.z), Qn.setFromAxisAngle(up, p.ry ?? 0), S.set(sx, sy, sz))) })
       im.computeBoundingSphere(); im.castShadow = o.shadow ?? false; im.receiveShadow = true; im.name = o.name ?? 'prop:' + id
       if (rad > 0 && rad <= 2.6) im.userData.detail = Math.max(0.4, rad)
-      parent.add(im)
+      parent.add(im); made.push(im)
     }
-    o.ready?.()
+    if (o.shown) onceDrawn(made, o.shown)
   })
 }

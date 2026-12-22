@@ -31,6 +31,7 @@ import {mountGate} from './look/gateExterior'
 import {dressStand, STAND_SEEN} from './look/stand'
 import {dressHome} from './look/home'
 import {dressRoom} from './look/room'
+import {keepProps, type Settled} from './look/props'
 import {dressSchool, type SchoolCut} from './look/school'
 import {dressCourt} from './look/court'
 import {dressPlaces, type Places} from './look/places'
@@ -288,6 +289,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   }))
 
   const scene = new THREE.Scene()
+  // the rooms' real furniture is fetched as he comes near (look/props.ts)
+  const propKeep = keepProps(scene)
   // the number of lights never changes while he walks (lightKeeper.ts): a hidden lamp is a dark lamp, never a recompile
   const lightKeeper = createLightKeeper(scene)
   const cam = new THREE.PerspectiveCamera(56, 1, 0.05, 1600)
@@ -1392,7 +1395,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   // the hood's street turns with the clock (look/daylight.ts); a mission's own stage keeps the hour it was built for
   const day: Daylight | null = duskDress ? createDaylight({pilotCity, streetLight: !!districtOf(spec.skin), scene, renderer, sky: duskDress.sky, hemi, key, lamps: lampLights, fixed: doorLights, gate: gateLight, wet: duskDress.wet, grade: {uNight: grade.uniforms.uNight as {value: number}}, bloom, bakeEnv: duskDress.bakeEnv, dryBelow: lite ? 0.3 : undefined}) : null
   if (level.hood) detail = createDetail(scene, lite)
-  let clock = 18 * 60 + 40, scanIn = 0
+  let clock = 18 * 60 + 40, scanIn = 0, propsIn = 0
   // The governor. A phone that cannot hold the frame gets a softer picture before it gets a slower game: the drawing
   // scale steps down (and the wet road's mirror is redrawn less often), and steps back up when there is room again.
   // Measured on real frames (a moving average of the time between them), never guessed from the device's name.
@@ -1529,6 +1532,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     districtDress?.matchday?.(!!view.hood?.matchday)
     if (day) { day.set(clock); if (--scanIn <= 0) { scanIn = 120; day.scan(); detail?.scan(); skipList = null; warmNew() } }
     else if (--scanIn <= 0) { scanIn = 120; warmNew() }
+    if (--propsIn <= 0) { propsIn = 12; propKeep.near(sim.x, sim.z) }
     detail?.update(cam.position)
     horizon?.update(clock); horizon?.follow(cam.position.x, cam.position.z)
     if (vt) talkT += dt
@@ -2452,7 +2456,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     grade.uniforms.uHalo!.value = pilotCity && !lite && gov === 0 && fxTier === 0 && !reduced ? 1 : 0
     grade.uniforms.uSpeed!.value = view.ending ? 0 : speedFx; grade.uniforms.uHeart!.value = reduced ? 0 : heart; grade.uniforms.uFlash!.value = flash * 0.5; grade.uniforms.uTime!.value = t; grade.uniforms.uClose!.value = Math.max(closeK, view.ending ? 1 : 0)
     // something arrived this frame (a look, a passer-by, a board): built off the camera before it is ever drawn
-    if (warmOn && !warmBusy && addGen !== seenGen && --warmGap <= 0) { seenGen = addGen; warmGap = 3; warmNew() }
+    if (warmOn && !warmBusy && addGen !== seenGen && warmGap <= 0) { seenGen = addGen; warmGap = 3; warmNew() } else if (warmGap > 0) warmGap--
     // the lens feels the hits (owner, 19.12.2026): trauma from a knock, the ground going up at a goal and a hard kick,
     // played as smooth noise (summed sines, never a random jitter), squared so small ones stay small; none with reduced motion
     if (sim.stagger > 0.45 && !shookAt) { trauma = Math.min(1, trauma + 0.55); shookAt = 1 } else if (sim.stagger <= 0) shookAt = 0
@@ -2550,6 +2554,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
 
   function captionAt(spot: string) { const a = lifeDress?.anchor(spot); return a ? project(a.x, a.y, a.z) : null }
   function dispose() {
+    propKeep.end()
     standDress?.dispose?.()
     shirtGone = true
     bills?.dispose(); edge?.dispose(); horizon?.dispose(); wideCity?.dispose()
@@ -2658,6 +2663,9 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     return true
   }
   const nextFrame = () => new Promise<void>(r => (typeof requestAnimationFrame === 'function' ? requestAnimationFrame(() => r()) : setTimeout(r, 0)))
+  // what has been through it and stands on the camera: a real piece takes over from its stand-in only then (look/props.ts)
+  const settled = new WeakSet<THREE.Material>()
+  scene.userData.settled = ((m) => !warmOn || settled.has(m)) as Settled
   let warmBusy = false, warmOn = false, seenGen = -1, warmGap = 0, /** materials compiled off the camera after the boot card (QA) */ lateWarm = 0
   /** content that arrived since the last look (a look, a Flow face, a board): uploaded and compiled while hidden, then shown */
   const warmNew = () => {
@@ -2684,7 +2692,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     // and its own pictures uploaded a few a frame before it is shown (a look's 1.4 MB, a facade's picture): shown un-uploaded,
     // they were uploaded inside the frame that first drew them
     compileSafe(root, cam, scene).then(async () => { let k = 0; for (const t of new Set(freshTex)) if (upload(t) && ++k % 3 === 0) await nextFrame() }).catch(() => undefined)
-      .finally(() => { root.children = []; shown.forEach(o => o.layers.enable(0)); warmBusy = false })
+      .finally(() => { root.children = []; shown.forEach(o => o.layers.enable(0)); for (const o of fresh) for (const m of ([] as THREE.Material[]).concat((o as THREE.Mesh).material)) settled.add(m); warmBusy = false })
   }
   /** three's compileAsync, without its two traps (engine round, 15.12.2026: the soak caught both): a material whose program
    *  is gone by the time it is checked threw inside a timer ("reading 'isReady'"), and then the promise never settled, so
@@ -2710,7 +2718,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     warmOn = true
     lightKeeper.adopt()
     scene.updateMatrixWorld(true)
-    scene.traverse(o => { const mat = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined; if (mat) for (const m of Array.isArray(mat) ? mat : [mat]) if (!warmed.has(m)) { warmed.add(m); texOf(m, texs) } })
+    scene.traverse(o => { const mat = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined; if (mat) for (const m of Array.isArray(mat) ? mat : [mat]) if (!warmed.has(m)) { warmed.add(m); settled.add(m); texOf(m, texs) } })
     const uniq = [...new Set(texs)], scanEnd = performance.now()
     let sliceStart = scanEnd, batch = 0
     for (let i = 0; i < uniq.length; i++) { upload(uniq[i]!); if (++batch >= 12 || performance.now() - sliceStart >= 5) { onProgress?.(0.6 * (i + 1) / uniq.length); await nextFrame(); batch = 0; sliceStart = performance.now() } }

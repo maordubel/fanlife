@@ -14,7 +14,7 @@
    "originalTriangles": 5626,
    "triangles": 5400,
    "texture": 1024,
-   "bytes": 371244,
+   "bytes": 227424,
    "deyellowedTexels": 694,
    "use": "Dad's chair in the living room, its fabric in the family's cloth"
   },
@@ -31,7 +31,7 @@
    "originalTriangles": 4101,
    "triangles": 4101,
    "texture": 1024,
-   "bytes": 269156,
+   "bytes": 176748,
    "deyellowedTexels": 0,
    "use": "the living-room sofa, its fabric in the decade's velour or weave"
   },
@@ -48,7 +48,7 @@
    "originalTriangles": 2728,
    "triangles": 2728,
    "texture": 1024,
-   "bytes": 215232,
+   "bytes": 126524,
    "deyellowedTexels": 0,
    "use": "the club office and the press room"
   },
@@ -65,7 +65,7 @@
    "originalTriangles": 952,
    "triangles": 952,
    "texture": 512,
-   "bytes": 101652,
+   "bytes": 80612,
    "deyellowedTexels": 25638,
    "use": "the low table in front of the sofa, 1975-2002"
   },
@@ -82,7 +82,7 @@
    "originalTriangles": 4044,
    "triangles": 4044,
    "texture": 1024,
-   "bytes": 219392,
+   "bytes": 138244,
    "deyellowedTexels": 0,
    "use": "the low table from 2003 on"
   },
@@ -99,7 +99,7 @@
    "originalTriangles": 61096,
    "triangles": 5806,
    "texture": 1024,
-   "bytes": 386140,
+   "bytes": 288212,
    "deyellowedTexels": 6746,
    "use": "the glass cabinet of the good plates (grandmother's flat, the family's living room)"
   },
@@ -116,7 +116,7 @@
    "originalTriangles": 2227,
    "triangles": 2227,
    "texture": 1024,
-   "bytes": 263680,
+   "bytes": 193616,
    "deyellowedTexels": 1220,
    "use": "the sideboard the radio stands on, painted in the house's wood"
   },
@@ -133,7 +133,7 @@
    "originalTriangles": 10106,
    "triangles": 5400,
    "texture": 1024,
-   "bytes": 427264,
+   "bytes": 290628,
    "deyellowedTexels": 3,
    "use": "stock shelves behind kiosks and in back rooms"
   },
@@ -150,7 +150,7 @@
    "originalTriangles": 1918,
    "triangles": 1918,
    "texture": 512,
-   "bytes": 101560,
+   "bytes": 80392,
    "deyellowedTexels": 0,
    "use": "the wooden CRT, 1975-1992"
   },
@@ -167,7 +167,7 @@
    "originalTriangles": 2310,
    "triangles": 2100,
    "texture": 512,
-   "bytes": 81644,
+   "bytes": 67640,
    "deyellowedTexels": 0,
    "use": "the grey CRT, 1990-2008"
   },
@@ -184,7 +184,7 @@
    "originalTriangles": 3658,
    "triangles": 2107,
    "texture": 512,
-   "bytes": 98660,
+   "bytes": 78600,
    "deyellowedTexels": 0,
    "use": "the kitchen clock, the school clock, the office clock"
   },
@@ -201,7 +201,7 @@
    "originalTriangles": 2586,
    "triangles": 2100,
    "texture": 512,
-   "bytes": 61356,
+   "bytes": 54812,
    "deyellowedTexels": 457,
    "use": "a hanging frame; the family photograph is painted onto its glass in code"
   },
@@ -218,7 +218,7 @@
    "originalTriangles": 6097,
    "triangles": 5876,
    "texture": 1024,
-   "bytes": 443928,
+   "bytes": 270572,
    "deyellowedTexels": 92253,
    "use": "a potted plant on sills and shelves"
   },
@@ -235,7 +235,7 @@
    "originalTriangles": 2756,
    "triangles": 2100,
    "texture": 512,
-   "bytes": 92868,
+   "bytes": 80936,
    "deyellowedTexels": 3899,
    "use": "the small table beside Dad's chair"
   },
@@ -252,7 +252,7 @@
    "originalTriangles": 6362,
    "triangles": 2098,
    "texture": 512,
-   "bytes": 199444,
+   "bytes": 155220,
    "deyellowedTexels": 9883,
    "use": "cushions on the sofa from 2000 on"
   },
@@ -269,7 +269,7 @@
    "originalTriangles": 2548,
    "triangles": 2100,
    "texture": 512,
-   "bytes": 45840,
+   "bytes": 39304,
    "deyellowedTexels": 0,
    "use": "a vase on the sideboard"
   },
@@ -286,7 +286,7 @@
    "originalTriangles": 724,
    "triangles": 724,
    "texture": 512,
-   "bytes": 90976,
+   "bytes": 76104,
    "deyellowedTexels": 760,
    "use": "kitchen chairs"
   },
@@ -303,7 +303,7 @@
    "originalTriangles": 1246,
    "triangles": 1246,
    "texture": 512,
-   "bytes": 117712,
+   "bytes": 96212,
    "deyellowedTexels": 181,
    "use": "living-room and café chairs, painted"
   },
@@ -320,7 +320,7 @@
    "originalTriangles": 11416,
    "triangles": 2098,
    "texture": 512,
-   "bytes": 75132,
+   "bytes": 63752,
    "deyellowedTexels": 8,
    "use": "the enamel pot on the stove"
   },
@@ -337,7 +337,7 @@
    "originalTriangles": 5770,
    "triangles": 2100,
    "texture": 512,
-   "bytes": 54384,
+   "bytes": 43496,
    "deyellowedTexels": 7237,
    "use": "the flowered jug on the kitchen table"
   },
@@ -354,7 +354,7 @@
    "originalTriangles": 14838,
    "triangles": 5432,
    "texture": 512,
-   "bytes": 175700,
+   "bytes": 145996,
    "deyellowedTexels": 573,
    "use": "the kettle on the stove"
   },
@@ -371,7 +371,7 @@
    "originalTriangles": 3080,
    "triangles": 2098,
    "texture": 512,
-   "bytes": 82452,
+   "bytes": 70060,
    "deyellowedTexels": 4191,
    "use": "the basil pot on the kitchen sill"
   },
@@ -388,7 +388,7 @@
    "originalTriangles": 4296,
    "triangles": 2098,
    "texture": 512,
-   "bytes": 186348,
+   "bytes": 146068,
    "deyellowedTexels": 61452,
    "use": "the old leather balls in his toy box"
   },
@@ -405,7 +405,7 @@
    "originalTriangles": 470,
    "triangles": 470,
    "texture": 512,
-   "bytes": 90016,
+   "bytes": 67800,
    "deyellowedTexels": 945,
    "use": "the night table by his bed"
   },
@@ -422,7 +422,7 @@
    "originalTriangles": 13307,
    "triangles": 2709,
    "texture": 512,
-   "bytes": 166904,
+   "bytes": 133024,
    "deyellowedTexels": 1378,
    "use": "the teenager's cassette player, 1984-2002"
   },
@@ -439,7 +439,7 @@
    "originalTriangles": 2372,
    "triangles": 1926,
    "texture": 512,
-   "bytes": 101968,
+   "bytes": 75640,
    "deyellowedTexels": 1029,
    "use": "the menu board outside kiosks and the hall's kiosk"
   },
@@ -456,7 +456,7 @@
    "originalTriangles": 4348,
    "triangles": 4348,
    "texture": 512,
-   "bytes": 101120,
+   "bytes": 82688,
    "deyellowedTexels": 315,
    "use": "stock racks in shops, kiosks and stores"
   },
@@ -473,7 +473,7 @@
    "originalTriangles": 5840,
    "triangles": 3900,
    "texture": 512,
-   "bytes": 138148,
+   "bytes": 120448,
    "deyellowedTexels": 0,
    "use": "drink crates by kiosks and in stores; grey in the file, the room tints it"
   },
@@ -490,7 +490,7 @@
    "originalTriangles": 16952,
    "triangles": 2100,
    "texture": 512,
-   "bytes": 101528,
+   "bytes": 93472,
    "deyellowedTexels": 0,
    "use": "stock boxes"
   },
@@ -507,7 +507,7 @@
    "originalTriangles": 4412,
    "triangles": 2951,
    "texture": 512,
-   "bytes": 124468,
+   "bytes": 102736,
    "deyellowedTexels": 34479,
    "use": "pens and a pot on desks"
   },
@@ -524,7 +524,7 @@
    "originalTriangles": 4254,
    "triangles": 4254,
    "texture": 1024,
-   "bytes": 262472,
+   "bytes": 154708,
    "deyellowedTexels": 1898,
    "use": "standing tables in cafés and pubs"
   },
@@ -541,7 +541,7 @@
    "originalTriangles": 3356,
    "triangles": 2298,
    "texture": 512,
-   "bytes": 142208,
+   "bytes": 120620,
    "deyellowedTexels": 0,
    "use": "the white plastic chair of every kiosk, café and balcony"
   },
@@ -558,7 +558,7 @@
    "originalTriangles": 630,
    "triangles": 630,
    "texture": 512,
-   "bytes": 72908,
+   "bytes": 61216,
    "deyellowedTexels": 2,
    "use": "changing-room and hall benches"
   },
@@ -575,7 +575,7 @@
    "originalTriangles": 6532,
    "triangles": 2153,
    "texture": 512,
-   "bytes": 131848,
+   "bytes": 102692,
    "deyellowedTexels": 5827,
    "use": "kiosk and workshop stools"
   },
@@ -592,7 +592,7 @@
    "originalTriangles": 524,
    "triangles": 524,
    "texture": 512,
-   "bytes": 80712,
+   "bytes": 61760,
    "deyellowedTexels": 10,
    "use": "the small spice shelf in the kitchen"
   },
@@ -609,7 +609,7 @@
    "originalTriangles": 17850,
    "triangles": 3604,
    "texture": 512,
-   "bytes": 208840,
+   "bytes": 186808,
    "deyellowedTexels": 62,
    "use": "the bread basket"
   },
@@ -626,7 +626,7 @@
    "originalTriangles": 1634,
    "triangles": 1634,
    "texture": 512,
-   "bytes": 68324,
+   "bytes": 61124,
    "deyellowedTexels": 3021,
    "use": "a standing photograph on a night table or desk"
   },
@@ -643,7 +643,7 @@
    "originalTriangles": 600,
    "triangles": 600,
    "texture": 512,
-   "bytes": 58648,
+   "bytes": 45684,
    "deyellowedTexels": 3,
    "use": "the kitchen table, painted in the kitchen's colour"
   },
@@ -660,7 +660,7 @@
    "originalTriangles": 3410,
    "triangles": 3410,
    "texture": 512,
-   "bytes": 71540,
+   "bytes": 57644,
    "deyellowedTexels": 3685,
    "use": "a low table in his room"
   },
@@ -677,7 +677,7 @@
    "originalTriangles": 6898,
    "triangles": 3898,
    "texture": 512,
-   "bytes": 118052,
+   "bytes": 98600,
    "deyellowedTexels": 0,
    "use": "club, ticket and newspaper office desks"
   },
@@ -694,7 +694,7 @@
    "originalTriangles": 2715,
    "triangles": 2715,
    "texture": 512,
-   "bytes": 164064,
+   "bytes": 141824,
    "deyellowedTexels": 48106,
    "use": "grandmother's day bed"
   },
@@ -711,7 +711,7 @@
    "originalTriangles": 4162,
    "triangles": 3900,
    "texture": 512,
-   "bytes": 87036,
+   "bytes": 73776,
    "deyellowedTexels": 222,
    "use": "the classroom desks"
   },
@@ -728,7 +728,7 @@
    "originalTriangles": 5072,
    "triangles": 3900,
    "texture": 512,
-   "bytes": 100520,
+   "bytes": 89420,
    "deyellowedTexels": 0,
    "use": "the classroom chairs"
   },
@@ -745,7 +745,7 @@
    "originalTriangles": 16356,
    "triangles": 2698,
    "texture": 512,
-   "bytes": 116140,
+   "bytes": 97680,
    "deyellowedTexels": 0,
    "use": "the ceiling fan over the living room and the kiosk, every summer of every decade"
   },
@@ -762,7 +762,7 @@
    "originalTriangles": 8120,
    "triangles": 1599,
    "texture": 512,
-   "bytes": 81424,
+   "bytes": 66172,
    "deyellowedTexels": 618,
    "use": "the kitchen's microwave, from 1990"
   },
@@ -779,7 +779,7 @@
    "originalTriangles": 13914,
    "triangles": 3689,
    "texture": 512,
-   "bytes": 150288,
+   "bytes": 128320,
    "deyellowedTexels": 6975,
    "use": "the kitchen stove"
   },
@@ -796,7 +796,7 @@
    "originalTriangles": 10168,
    "triangles": 2180,
    "texture": 512,
-   "bytes": 215328,
+   "bytes": 164120,
    "deyellowedTexels": 11,
    "use": "the teenager's boombox, 1985-2000"
   },
@@ -813,7 +813,7 @@
    "originalTriangles": 4830,
    "triangles": 1598,
    "texture": 512,
-   "bytes": 165992,
+   "bytes": 134736,
    "deyellowedTexels": 12393,
    "use": "the cassette player by the bed, 1978-1998"
   },
@@ -830,7 +830,7 @@
    "originalTriangles": 9546,
    "triangles": 1600,
    "texture": 512,
-   "bytes": 65828,
+   "bytes": 52576,
    "deyellowedTexels": 13699,
    "use": "the pad on the sofa beside the console"
   },
@@ -847,7 +847,7 @@
    "originalTriangles": 14450,
    "triangles": 2701,
    "texture": 512,
-   "bytes": 168852,
+   "bytes": 140828,
    "deyellowedTexels": 0,
    "use": "the laptop on the desk, from 2003"
   },
@@ -865,7 +865,7 @@
    "originalTriangles": 25710,
    "triangles": 2621,
    "texture": 512,
-   "bytes": 161576,
+   "bytes": 135156,
    "deyellowedTexels": 21,
    "use": "the lamp on his homework desk"
   },
@@ -883,7 +883,7 @@
    "originalTriangles": 13006,
    "triangles": 1731,
    "texture": 512,
-   "bytes": 111808,
+   "bytes": 95652,
    "deyellowedTexels": 836,
    "use": "the alarm clock on the nightstand"
   },
@@ -900,7 +900,7 @@
    "originalTriangles": 14246,
    "triangles": 1799,
    "texture": 512,
-   "bytes": 79496,
+   "bytes": 64576,
    "deyellowedTexels": 19986,
    "use": "the hall mirror at Grandmother's"
   },
@@ -918,7 +918,7 @@
    "originalTriangles": 938,
    "triangles": 938,
    "texture": 512,
-   "bytes": 114800,
+   "bytes": 99416,
    "deyellowedTexels": 17854,
    "use": "a picture on the wall: the wedding, the old team"
   },
@@ -935,7 +935,7 @@
    "originalTriangles": 3678,
    "triangles": 1602,
    "texture": 512,
-   "bytes": 91968,
+   "bytes": 79928,
    "deyellowedTexels": 4941,
    "use": "a picture on the wall of a room or the club bar"
   },
@@ -952,7 +952,7 @@
    "originalTriangles": 2986,
    "triangles": 1600,
    "texture": 512,
-   "bytes": 82764,
+   "bytes": 74372,
    "deyellowedTexels": 2851,
    "use": "the framed photo on a shelf"
   },
@@ -969,7 +969,7 @@
    "originalTriangles": 2756,
    "triangles": 1600,
    "texture": 512,
-   "bytes": 81732,
+   "bytes": 58708,
    "deyellowedTexels": 128,
    "use": "the vase on the sideboard"
   },
@@ -986,7 +986,7 @@
    "originalTriangles": 2784,
    "triangles": 1600,
    "texture": 512,
-   "bytes": 87272,
+   "bytes": 69976,
    "deyellowedTexels": 0,
    "use": "a tall vase in the hall"
   },
@@ -1003,7 +1003,7 @@
    "originalTriangles": 69806,
    "triangles": 4493,
    "texture": 1024,
-   "bytes": 395516,
+   "bytes": 294032,
    "deyellowedTexels": 84526,
    "use": "a plant by the window, by the shop counter"
   },
@@ -1020,7 +1020,7 @@
    "originalTriangles": 8094,
    "triangles": 2699,
    "texture": 512,
-   "bytes": 141192,
+   "bytes": 116352,
    "deyellowedTexels": 5165,
    "use": "the planter box on the balcony rail"
   },
@@ -1054,7 +1054,7 @@
    "originalTriangles": 22276,
    "triangles": 2338,
    "texture": 512,
-   "bytes": 155588,
+   "bytes": 110088,
    "deyellowedTexels": 2834,
    "use": "the laundry basket, the basket of fruit"
   },
@@ -1073,7 +1073,7 @@
    "originalTriangles": 40296,
    "triangles": 3900,
    "texture": 512,
-   "bytes": 113820,
+   "bytes": 92956,
    "deyellowedTexels": 15889,
    "use": "the tea set for guests on the low table"
   },
@@ -1090,7 +1090,7 @@
    "originalTriangles": 4666,
    "triangles": 1600,
    "texture": 512,
-   "bytes": 169092,
+   "bytes": 140524,
    "deyellowedTexels": 4326,
    "use": "the fruit bowl on the kitchen table"
   },
@@ -1107,7 +1107,7 @@
    "originalTriangles": 3520,
    "triangles": 1600,
    "texture": 512,
-   "bytes": 83336,
+   "bytes": 78832,
    "deyellowedTexels": 866,
    "use": "the cutting board by the sink"
   },
@@ -1124,7 +1124,7 @@
    "originalTriangles": 4012,
    "triangles": 1600,
    "texture": 512,
-   "bytes": 115236,
+   "bytes": 104228,
    "deyellowedTexels": 262144,
    "use": "lemons in the bowl"
   },
@@ -1141,7 +1141,7 @@
    "originalTriangles": 1048,
    "triangles": 1048,
    "texture": 1024,
-   "bytes": 360124,
+   "bytes": 238356,
    "deyellowedTexels": 20942,
    "use": "the family's dining table"
   },
@@ -1158,7 +1158,7 @@
    "originalTriangles": 22013,
    "triangles": 2699,
    "texture": 1024,
-   "bytes": 219252,
+   "bytes": 123624,
    "deyellowedTexels": 815,
    "use": "the chairs round the dining table"
   },
@@ -1175,7 +1175,7 @@
    "originalTriangles": 19992,
    "triangles": 2700,
    "texture": 1024,
-   "bytes": 349844,
+   "bytes": 209556,
    "deyellowedTexels": 63,
    "use": "the plain chair at Grandmother's, in the office"
   },
@@ -1192,7 +1192,7 @@
    "originalTriangles": 8640,
    "triangles": 2434,
    "texture": 1024,
-   "bytes": 181252,
+   "bytes": 126296,
    "deyellowedTexels": 1542,
    "use": "the café's round table, the balcony table"
   },
@@ -1209,7 +1209,7 @@
    "originalTriangles": 6408,
    "triangles": 1600,
    "texture": 512,
-   "bytes": 75264,
+   "bytes": 58496,
    "deyellowedTexels": 30,
    "use": "the telephone table in the hall"
   },
@@ -1226,7 +1226,7 @@
    "originalTriangles": 4240,
    "triangles": 1799,
    "texture": 512,
-   "bytes": 90820,
+   "bytes": 75468,
    "deyellowedTexels": 2,
    "use": "the footstool by Dad's chair"
   },
@@ -1243,7 +1243,7 @@
    "originalTriangles": 11866,
    "triangles": 3599,
    "texture": 1024,
-   "bytes": 287736,
+   "bytes": 182464,
    "deyellowedTexels": 19,
    "use": "Grandfather's rocking chair on the balcony"
   },
@@ -1260,7 +1260,7 @@
    "originalTriangles": 8004,
    "triangles": 4499,
    "texture": 1024,
-   "bytes": 333284,
+   "bytes": 216636,
    "deyellowedTexels": 7589,
    "use": "the living-room sofa of the 2000s"
   },
@@ -1277,7 +1277,7 @@
    "originalTriangles": 6148,
    "triangles": 3600,
    "texture": 1024,
-   "bytes": 294228,
+   "bytes": 181500,
    "deyellowedTexels": 271,
    "use": "the club lounge, the coach's corner"
   },
@@ -1294,7 +1294,7 @@
    "originalTriangles": 8916,
    "triangles": 3598,
    "texture": 1024,
-   "bytes": 332236,
+   "bytes": 200124,
    "deyellowedTexels": 0,
    "use": "the waiting area at the club, a living room after 2005"
   },
@@ -1311,7 +1311,7 @@
    "originalTriangles": 4504,
    "triangles": 1800,
    "texture": 512,
-   "bytes": 64012,
+   "bytes": 51980,
    "deyellowedTexels": 771,
    "use": "the low table of a newer flat"
   },
@@ -1328,7 +1328,7 @@
    "originalTriangles": 2002,
    "triangles": 1799,
    "texture": 512,
-   "bytes": 81740,
+   "bytes": 73636,
    "deyellowedTexels": 0,
    "use": "the parents' bedside table"
   },
@@ -1345,7 +1345,7 @@
    "originalTriangles": 5184,
    "triangles": 2092,
    "texture": 512,
-   "bytes": 153528,
+   "bytes": 131324,
    "deyellowedTexels": 13373,
    "use": "the chest of drawers in his room"
   },
@@ -1362,7 +1362,7 @@
    "originalTriangles": 966,
    "triangles": 966,
    "texture": 512,
-   "bytes": 77140,
+   "bytes": 65828,
    "deyellowedTexels": 14669,
    "use": "a kitchen cupboard"
   },
@@ -1379,7 +1379,7 @@
    "originalTriangles": 182,
    "triangles": 182,
    "texture": 512,
-   "bytes": 89956,
+   "bytes": 67492,
    "deyellowedTexels": 0,
    "use": "a plain wall shelf"
   },
@@ -1396,7 +1396,7 @@
    "originalTriangles": 3174,
    "triangles": 2398,
    "texture": 1024,
-   "bytes": 214984,
+   "bytes": 144396,
    "deyellowedTexels": 400,
    "use": "the club shop's shelves, the kiosk's wall"
   },
@@ -1413,7 +1413,7 @@
    "originalTriangles": 49990,
    "triangles": 5356,
    "texture": 1024,
-   "bytes": 408444,
+   "bytes": 269740,
    "deyellowedTexels": 31,
    "use": "his bed, his parents' bed"
   },
@@ -1430,7 +1430,7 @@
    "originalTriangles": 5602,
    "triangles": 1797,
    "texture": 512,
-   "bytes": 72276,
+   "bytes": 59908,
    "deyellowedTexels": 4344,
    "use": "the ceiling light of a newer room"
   },
@@ -1447,7 +1447,7 @@
    "originalTriangles": 16474,
    "triangles": 2708,
    "texture": 512,
-   "bytes": 177016,
+   "bytes": 136788,
    "deyellowedTexels": 43824,
    "use": "the suitcase on top of the wardrobe, the away-day bag"
   },
@@ -1465,7 +1465,7 @@
    "originalTriangles": 2720,
    "triangles": 1600,
    "texture": 512,
-   "bytes": 92476,
+   "bytes": 86364,
    "deyellowedTexels": 5291,
    "use": "postcards on the shelf, the away-day cards"
   },
@@ -1482,7 +1482,7 @@
    "originalTriangles": 18077,
    "triangles": 1759,
    "texture": 512,
-   "bytes": 90864,
+   "bytes": 76492,
    "deyellowedTexels": 22110,
    "use": "the school binder on his desk"
   },
@@ -1499,7 +1499,7 @@
    "originalTriangles": 666,
    "triangles": 666,
    "texture": 512,
-   "bytes": 38592,
+   "bytes": 34800,
    "deyellowedTexels": 92576,
    "use": "notepads on the office desk"
   },
@@ -1516,7 +1516,7 @@
    "originalTriangles": 6176,
    "triangles": 1600,
    "texture": 512,
-   "bytes": 79096,
+   "bytes": 64376,
    "deyellowedTexels": 15,
    "use": "the coach's clipboard"
   },
@@ -1533,7 +1533,7 @@
    "originalTriangles": 4370,
    "triangles": 1634,
    "texture": 512,
-   "bytes": 128944,
+   "bytes": 106464,
    "deyellowedTexels": 3181,
    "use": "on the office desk"
   },
@@ -1550,7 +1550,7 @@
    "originalTriangles": 6800,
    "triangles": 1599,
    "texture": 512,
-   "bytes": 176356,
+   "bytes": 136140,
    "deyellowedTexels": 2327,
    "use": "the dartboard in the club bar"
   },
@@ -1567,7 +1567,7 @@
    "originalTriangles": 15864,
    "triangles": 2399,
    "texture": 512,
-   "bytes": 147164,
+   "bytes": 107332,
    "deyellowedTexels": 1533,
    "use": "the clock on the kiosk wall"
   },
@@ -1584,7 +1584,7 @@
    "originalTriangles": 11810,
    "triangles": 1598,
    "texture": 512,
-   "bytes": 115340,
+   "bytes": 95232,
    "deyellowedTexels": 495,
    "use": "Grandfather's glasses on the newspaper"
   },
@@ -1601,7 +1601,7 @@
    "originalTriangles": 18736,
    "triangles": 1599,
    "texture": 512,
-   "bytes": 77348,
+   "bytes": 66056,
    "deyellowedTexels": 1053,
    "use": "the broom in the kitchen corner, at the kiosk door"
   },
@@ -1618,7 +1618,7 @@
    "originalTriangles": 4332,
    "triangles": 1600,
    "texture": 512,
-   "bytes": 117152,
+   "bytes": 94872,
    "deyellowedTexels": 2589,
    "use": "with the broom"
   },
@@ -1635,7 +1635,7 @@
    "originalTriangles": 4624,
    "triangles": 1600,
    "texture": 512,
-   "bytes": 61924,
+   "bytes": 50152,
    "deyellowedTexels": 3832,
    "use": "on the kitchen counter, under the sink"
   },
@@ -1669,7 +1669,7 @@
    "originalTriangles": 11837,
    "triangles": 2099,
    "texture": 512,
-   "bytes": 165248,
+   "bytes": 123344,
    "deyellowedTexels": 0,
    "use": "on the balcony by the planters"
   },
@@ -1686,7 +1686,7 @@
    "originalTriangles": 9927,
    "triangles": 3724,
    "texture": 512,
-   "bytes": 196624,
+   "bytes": 166036,
    "deyellowedTexels": 131,
    "use": "the kiosk's till, the club shop's till"
   },
@@ -1703,7 +1703,7 @@
    "originalTriangles": 6576,
    "triangles": 1700,
    "texture": 512,
-   "bytes": 121344,
+   "bytes": 97176,
    "deyellowedTexels": 84,
    "use": "fruit crates at the grocer and the kiosk"
   },
@@ -1721,7 +1721,7 @@
    "originalTriangles": 5176,
    "triangles": 1598,
    "texture": 512,
-   "bytes": 121860,
+   "bytes": 95832,
    "deyellowedTexels": 1633,
    "use": "crates in the back room"
   },
@@ -1738,7 +1738,7 @@
    "originalTriangles": 1348,
    "triangles": 1348,
    "texture": 512,
-   "bytes": 85188,
+   "bytes": 73104,
    "deyellowedTexels": 0,
    "use": "tins on the kiosk's shelves"
   },
@@ -1755,7 +1755,7 @@
    "originalTriangles": 4712,
    "triangles": 1644,
    "texture": 512,
-   "bytes": 127612,
+   "bytes": 100544,
    "deyellowedTexels": 17227,
    "use": "packets on the grocer's shelves"
   },
@@ -1773,7 +1773,7 @@
    "originalTriangles": 28848,
    "triangles": 3898,
    "texture": 512,
-   "bytes": 211760,
+   "bytes": 183244,
    "deyellowedTexels": 2095,
    "use": "bottles behind the bar"
   },
@@ -1790,7 +1790,7 @@
    "originalTriangles": 6040,
    "triangles": 1599,
    "texture": 512,
-   "bytes": 69972,
+   "bytes": 57956,
    "deyellowedTexels": 0,
    "use": "the jug on the café counter"
   },
@@ -1807,7 +1807,7 @@
    "originalTriangles": 8334,
    "triangles": 1800,
    "texture": 512,
-   "bytes": 115092,
+   "bytes": 89880,
    "deyellowedTexels": 2903,
    "use": "a stool at the kiosk, in the garage"
   },
@@ -1824,7 +1824,7 @@
    "originalTriangles": 10946,
    "triangles": 2100,
    "texture": 512,
-   "bytes": 138996,
+   "bytes": 115772,
    "deyellowedTexels": 5,
    "use": "the stool in the kitchen"
   },
@@ -1841,7 +1841,7 @@
    "originalTriangles": 6324,
    "triangles": 1800,
    "texture": 512,
-   "bytes": 126560,
+   "bytes": 105616,
    "deyellowedTexels": 63,
    "use": "the old men's stools by the kiosk, for backgammon on the pavement"
   },
@@ -1858,7 +1858,7 @@
    "originalTriangles": 10210,
    "triangles": 2697,
    "texture": 1024,
-   "bytes": 464764,
+   "bytes": 301472,
    "deyellowedTexels": 26040,
    "use": "the table in the yard, at the training ground"
   },
@@ -1875,7 +1875,7 @@
    "originalTriangles": 228,
    "triangles": 228,
    "texture": 512,
-   "bytes": 52796,
+   "bytes": 39124,
    "deyellowedTexels": 256861,
    "use": "the sign in the club's corridor, the school's hall"
   },
@@ -1892,7 +1892,7 @@
    "originalTriangles": 2705,
    "triangles": 1623,
    "texture": 512,
-   "bytes": 114136,
+   "bytes": 95052,
    "deyellowedTexels": 26,
    "use": "on the corridor wall at school and at the club"
   },
@@ -1909,7 +1909,7 @@
    "originalTriangles": 9913,
    "triangles": 2210,
    "texture": 512,
-   "bytes": 218748,
+   "bytes": 171360,
    "deyellowedTexels": 1674,
    "use": "the extinguisher in the corridor"
   },
@@ -1927,7 +1927,7 @@
    "originalTriangles": 13571,
    "triangles": 2401,
    "texture": 512,
-   "bytes": 100524,
+   "bytes": 86760,
    "deyellowedTexels": 34,
    "use": "over the club's door, at the stadium, after 2000"
   },
@@ -1944,7 +1944,7 @@
    "originalTriangles": 17820,
    "triangles": 2143,
    "texture": 512,
-   "bytes": 113332,
+   "bytes": 97088,
    "deyellowedTexels": 0,
    "use": "the lights of the classroom, the changing room"
   },
@@ -1961,7 +1961,7 @@
    "originalTriangles": 8727,
    "triangles": 1738,
    "texture": 512,
-   "bytes": 130988,
+   "bytes": 102500,
    "deyellowedTexels": 0,
    "use": "the classroom screen, the club's video room"
   },
@@ -1978,7 +1978,7 @@
    "originalTriangles": 9530,
    "triangles": 2328,
    "texture": 512,
-   "bytes": 176032,
+   "bytes": 143876,
    "deyellowedTexels": 2815,
    "use": "the lamp over the kiosk's counter, over the garage bench"
   },
@@ -1995,7 +1995,7 @@
    "originalTriangles": 22893,
    "triangles": 2217,
    "texture": 512,
-   "bytes": 176476,
+   "bytes": 132900,
    "deyellowedTexels": 105,
    "use": "the lamp in the stairwell and the back room"
   },
@@ -2063,7 +2063,7 @@
    "originalTriangles": 6268,
    "triangles": 1799,
    "texture": 512,
-   "bytes": 102084,
+   "bytes": 79636,
    "deyellowedTexels": 9133,
    "use": "the junction box on a wall"
   },
@@ -2080,7 +2080,7 @@
    "originalTriangles": 30610,
    "triangles": 3795,
    "texture": 512,
-   "bytes": 99440,
+   "bytes": 78904,
    "deyellowedTexels": 170,
    "use": "the lamp post of an old street"
   },
@@ -2097,7 +2097,7 @@
    "originalTriangles": 20338,
    "triangles": 3189,
    "texture": 512,
-   "bytes": 105948,
+   "bytes": 81280,
    "deyellowedTexels": 189,
    "use": "the lamp post of a newer street"
   },
@@ -2131,7 +2131,7 @@
    "originalTriangles": 1104,
    "triangles": 1104,
    "texture": 512,
-   "bytes": 99404,
+   "bytes": 85264,
    "deyellowedTexels": 1538,
    "use": "a shop's roller shutter, closed at night"
   },
@@ -2148,7 +2148,7 @@
    "originalTriangles": 1104,
    "triangles": 1104,
    "texture": 512,
-   "bytes": 92200,
+   "bytes": 79760,
    "deyellowedTexels": 3,
    "use": "a window's roller shutter"
   },
@@ -2165,7 +2165,7 @@
    "originalTriangles": 42578,
    "triangles": 3600,
    "texture": 512,
-   "bytes": 158120,
+   "bytes": 138552,
    "deyellowedTexels": 1177,
    "use": "the barrier at the stadium gate on a match day"
   },
@@ -2182,7 +2182,7 @@
    "originalTriangles": 2880,
    "triangles": 1800,
    "texture": 512,
-   "bytes": 122772,
+   "bytes": 97928,
    "deyellowedTexels": 0,
    "use": "an old tyre in the yard"
   },
@@ -2199,7 +2199,7 @@
    "originalTriangles": 12592,
    "triangles": 4577,
    "texture": 1024,
-   "bytes": 317204,
+   "bytes": 204464,
    "deyellowedTexels": 227,
    "use": "the car under its cover in the street"
   },
@@ -2216,7 +2216,7 @@
    "originalTriangles": 5238,
    "triangles": 1799,
    "texture": 512,
-   "bytes": 105124,
+   "bytes": 87912,
    "deyellowedTexels": 152,
    "use": "the gas bottle on the balcony"
   },
@@ -2233,7 +2233,7 @@
    "originalTriangles": 844,
    "triangles": 844,
    "texture": 512,
-   "bytes": 55620,
+   "bytes": 52852,
    "deyellowedTexels": 1715,
    "use": "building work on the street"
   },
@@ -2250,7 +2250,7 @@
    "originalTriangles": 8492,
    "triangles": 2099,
    "texture": 512,
-   "bytes": 142500,
+   "bytes": 117512,
    "deyellowedTexels": 1481,
    "use": "the painter's ladder, the shop's back room"
   },
@@ -2267,7 +2267,7 @@
    "originalTriangles": 14228,
    "triangles": 3000,
    "texture": 512,
-   "bytes": 154212,
+   "bytes": 116516,
    "deyellowedTexels": 1551,
    "use": "Dad's toolbox"
   },
@@ -2284,7 +2284,7 @@
    "originalTriangles": 4668,
    "triangles": 1734,
    "texture": 512,
-   "bytes": 149112,
+   "bytes": 118744,
    "deyellowedTexels": 112,
    "use": "the light over the yard and the stadium gate"
   },
@@ -2301,7 +2301,7 @@
    "originalTriangles": 86316,
    "triangles": 2914,
    "texture": 512,
-   "bytes": 213680,
+   "bytes": 168936,
    "deyellowedTexels": 2900,
    "use": "the hydrant on the pavement"
   }
