@@ -1,0 +1,26 @@
+[
+ {
+  "id": "island_tree_01",
+  "file": "/tmp/src/island_tree_01",
+  "name": "Island Tree 01",
+  "author": "Rob Tuytel, Rico Cilliers",
+  "licence": "CC0 1.0",
+  "url": "https://polyhaven.com/a/island_tree_01"
+ },
+ {
+  "id": "tree_small_02",
+  "file": "/tmp/src/tree_small_02",
+  "name": "Tree Small 02",
+  "author": "Rico Cilliers",
+  "licence": "CC0 1.0",
+  "url": "https://polyhaven.com/a/tree_small_02"
+ },
+ {
+  "id": "jacaranda_tree",
+  "file": "/tmp/src/jacaranda_tree",
+  "name": "Jacaranda Tree",
+  "author": "Rob Tuytel, Rico Cilliers",
+  "licence": "CC0 1.0",
+  "url": "https://polyhaven.com/a/jacaranda_tree"
+ }
+]

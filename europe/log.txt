@@ -1,0 +1,75 @@
+STATS {'near': 29.42, 'far': 8.94, 'way': 21.52} {'near': 8860, 'far': 22514, 'way': 12796} {'near': 6412, 'far': 19874, 'way': 5268}
+Blender 4.2.9 LTS (hash a10f621e649a built 2025-04-15 01:46:41)
+Fra:1 Mem:351.35M (Peak 351.35M) | Time:499427:21:47.38 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | near
+Fra:1 Mem:351.45M (Peak 351.45M) | Time:499427:21:47.38 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | far
+Fra:1 Mem:356.56M (Peak 356.56M) | Time:499427:21:47.38 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:356.55M (Peak 356.56M) | Time:499427:21:47.38 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading far-lm
+Fra:1 Mem:356.55M (Peak 356.56M) | Time:499427:21:47.38 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading near-lm
+Fra:1 Mem:208.18M (Peak 208.18M) | Time:00:00.00 | Compositing
+Fra:1 Mem:208.18M (Peak 208.18M) | Time:00:00.00 | Compositing | Initializing execution
+Fra:1 Mem:208.19M (Peak 208.19M) | Time:00:00.00 | Compositing | Operation 2-6
+Fra:1 Mem:208.19M (Peak 208.19M) | Time:00:00.00 | Compositing | Operation 3-6
+Fra:1 Mem:272.25M (Peak 272.25M) | Time:00:00.00 | Compositing | Operation 4-6
+Fra:1 Mem:272.25M (Peak 272.25M) | Time:00:00.00 | Compositing | Operation 5-6
+Fra:1 Mem:272.25M (Peak 336.25M) | Time:00:03.80 | Compositing | Operation 6-6
+Fra:1 Mem:336.25M (Peak 400.25M) | Time:00:03.81 | Compositing | Operation 7-6
+Saved: '/tmp/out/europe/_near.exr'
+Time: 00:03.85 (Saving: 00:00.03)
+
+Info: Baking map saved to internal image, save it externally or pack it
+LIT europe near 367 s mean 0.457 p99 1.19
+Fra:1 Mem:545.23M (Peak 609.22M) | Time:499427:27:51.91 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | near
+Fra:1 Mem:545.65M (Peak 609.22M) | Time:499427:27:51.91 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | far
+Fra:1 Mem:548.62M (Peak 609.22M) | Time:499427:27:51.92 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:548.62M (Peak 609.22M) | Time:499427:27:51.92 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading far-lm
+Fra:1 Mem:548.62M (Peak 609.22M) | Time:499427:27:51.92 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading near-lm
+Fra:1 Mem:400.25M (Peak 400.25M) | Time:00:00.00 | Compositing
+Fra:1 Mem:400.25M (Peak 400.25M) | Time:00:00.00 | Compositing | Initializing execution
+Fra:1 Mem:400.25M (Peak 400.25M) | Time:00:00.00 | Compositing | Operation 2-6
+Fra:1 Mem:400.25M (Peak 400.25M) | Time:00:00.00 | Compositing | Operation 3-6
+Fra:1 Mem:464.31M (Peak 464.31M) | Time:00:00.00 | Compositing | Operation 4-6
+Fra:1 Mem:464.31M (Peak 464.31M) | Time:00:00.00 | Compositing | Operation 5-6
+Fra:1 Mem:464.31M (Peak 528.31M) | Time:00:03.79 | Compositing | Operation 6-6
+Fra:1 Mem:528.32M (Peak 592.31M) | Time:00:03.80 | Compositing | Operation 7-6
+Saved: '/tmp/out/europe/_far.exr'
+Time: 00:03.84 (Saving: 00:00.04)
+
+Info: Baking map saved to internal image, save it externally or pack it
+LIT europe far 643 s mean 0.44 p99 3.193
+Fra:1 Mem:739.40M (Peak 803.38M) | Time:499427:32:28.26 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | near
+Fra:1 Mem:740.09M (Peak 803.38M) | Time:499427:32:28.26 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | far
+Fra:1 Mem:741.82M (Peak 803.38M) | Time:499427:32:28.26 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:741.82M (Peak 803.38M) | Time:499427:32:28.26 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading far-lm
+Fra:1 Mem:741.82M (Peak 803.38M) | Time:499427:32:28.26 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading near-lm
+Info: Baking map saved to internal image, save it externally or pack it
+WORN europe near 735 s
+Fra:1 Mem:739.40M (Peak 1325.90M) | Time:499427:34:00.19 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | near
+Fra:1 Mem:739.82M (Peak 1325.90M) | Time:499427:34:00.19 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | far
+Fra:1 Mem:741.83M (Peak 1325.90M) | Time:499427:34:00.19 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:741.82M (Peak 1325.90M) | Time:499427:34:00.19 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading far-lm
+Fra:1 Mem:741.82M (Peak 1325.90M) | Time:499427:34:00.19 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading near-lm
+Info: Baking map saved to internal image, save it externally or pack it
+WORN europe far 806 s
+Fra:1 Mem:803.05M (Peak 1325.90M) | Time:499427:35:10.73 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | way
+Fra:1 Mem:805.14M (Peak 1325.90M) | Time:499427:35:10.73 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:805.14M (Peak 1325.90M) | Time:499427:35:10.73 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading way-lm
+Fra:1 Mem:659.04M (Peak 659.04M) | Time:00:00.00 | Compositing
+Fra:1 Mem:659.04M (Peak 659.04M) | Time:00:00.00 | Compositing | Initializing execution
+Fra:1 Mem:659.05M (Peak 659.05M) | Time:00:00.00 | Compositing | Operation 2-6
+Fra:1 Mem:659.05M (Peak 659.05M) | Time:00:00.00 | Compositing | Operation 3-6
+Fra:1 Mem:723.11M (Peak 723.11M) | Time:00:00.00 | Compositing | Operation 4-6
+Fra:1 Mem:723.11M (Peak 723.11M) | Time:00:00.00 | Compositing | Operation 5-6
+Fra:1 Mem:723.11M (Peak 787.11M) | Time:00:03.87 | Compositing | Operation 6-6
+Fra:1 Mem:787.11M (Peak 851.11M) | Time:00:03.88 | Compositing | Operation 7-6
+Saved: '/tmp/out/europe/_way.exr'
+Time: 00:03.92 (Saving: 00:00.03)
+
+Info: Baking map saved to internal image, save it externally or pack it
+LIT europe way 1132 s mean 0.332 p99 1.58
+Fra:1 Mem:998.62M (Peak 1062.60M) | Time:499427:40:37.42 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | way
+Fra:1 Mem:999.61M (Peak 1062.60M) | Time:499427:40:37.42 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:999.61M (Peak 1062.60M) | Time:499427:40:37.42 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading way-lm
+Info: Baking map saved to internal image, save it externally or pack it
+WORN europe way 1237 s
+
+Blender quit

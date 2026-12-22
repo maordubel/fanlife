@@ -1,0 +1,72 @@
+{
+ "texels_per_metre": {
+  "near": 29.42,
+  "far": 8.94,
+  "way": 21.52
+ },
+ "tris": {
+  "far.band": 100,
+  "far.concrete": 7908,
+  "far.corrugated": 220,
+  "far.glow": 200,
+  "far.grass": 272,
+  "far.lamp": 286,
+  "far.mesh": 16,
+  "far.metal": 13512,
+  "near.concrete": 2528,
+  "near.glow": 44,
+  "near.lamp": 36,
+  "near.mesh": 4,
+  "near.metal": 6224,
+  "near.pane": 24,
+  "way.asphalt": 104,
+  "way.concrete": 156,
+  "way.corrugated": 216,
+  "way.glass": 244,
+  "way.glow": 260,
+  "way.lamp": 188,
+  "way.mesh": 80,
+  "way.metal": 6164,
+  "way.paving": 52,
+  "way.plaster": 5308,
+  "way.roof": 24
+ },
+ "tris_lite": {
+  "far.band": 100,
+  "far.concrete": 7908,
+  "far.corrugated": 220,
+  "far.glow": 200,
+  "far.grass": 272,
+  "far.lamp": 286,
+  "far.mesh": 16,
+  "far.metal": 10872,
+  "near.concrete": 2528,
+  "near.glow": 44,
+  "near.lamp": 36,
+  "near.mesh": 4,
+  "near.metal": 3776,
+  "near.pane": 24,
+  "way.asphalt": 104,
+  "way.concrete": 156,
+  "way.corrugated": 216,
+  "way.glass": 244,
+  "way.glow": 260,
+  "way.lamp": 188,
+  "way.mesh": 80,
+  "way.metal": 3484,
+  "way.paving": 52,
+  "way.plaster": 460,
+  "way.roof": 24
+ },
+ "spots": {},
+ "tris_by_zone": {
+  "near": 8860,
+  "far": 22514,
+  "way": 12796
+ },
+ "tris_lite_by_zone": {
+  "near": 6412,
+  "far": 19874,
+  "way": 5268
+ }
+}

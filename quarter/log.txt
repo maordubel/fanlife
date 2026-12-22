@@ -1,0 +1,75 @@
+STATS {'near': 30.29, 'far': 13.73, 'way': 17.13} {'near': 4616, 'far': 151098, 'way': 40332} {'near': 4616, 'far': 51974, 'way': 32138}
+Blender 4.2.9 LTS (hash a10f621e649a built 2025-04-15 01:46:41)
+Fra:1 Mem:360.77M (Peak 360.77M) | Time:499427:23:49.87 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | near
+Fra:1 Mem:360.77M (Peak 360.77M) | Time:499427:23:49.87 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | far
+Fra:1 Mem:386.74M (Peak 391.35M) | Time:499427:23:49.89 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:386.74M (Peak 391.35M) | Time:499427:23:49.89 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading far-lm
+Fra:1 Mem:386.74M (Peak 391.35M) | Time:499427:23:49.89 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading near-lm
+Fra:1 Mem:225.05M (Peak 225.05M) | Time:00:00.00 | Compositing
+Fra:1 Mem:225.05M (Peak 225.05M) | Time:00:00.00 | Compositing | Initializing execution
+Fra:1 Mem:225.05M (Peak 225.05M) | Time:00:00.00 | Compositing | Operation 2-6
+Fra:1 Mem:225.05M (Peak 225.05M) | Time:00:00.00 | Compositing | Operation 3-6
+Fra:1 Mem:289.12M (Peak 289.12M) | Time:00:00.00 | Compositing | Operation 4-6
+Fra:1 Mem:289.12M (Peak 289.12M) | Time:00:00.00 | Compositing | Operation 5-6
+Fra:1 Mem:289.12M (Peak 353.12M) | Time:00:05.73 | Compositing | Operation 6-6
+Fra:1 Mem:353.12M (Peak 417.11M) | Time:00:05.73 | Compositing | Operation 7-6
+Saved: '/tmp/out/quarter/_near.exr'
+Time: 00:05.78 (Saving: 00:00.04)
+
+Info: Baking map saved to internal image, save it externally or pack it
+LIT quarter near 245 s mean 0.718 p99 1.515
+Fra:1 Mem:562.02M (Peak 627.75M) | Time:499427:27:45.23 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | near
+Fra:1 Mem:562.24M (Peak 627.75M) | Time:499427:27:45.23 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | far
+Fra:1 Mem:578.81M (Peak 627.75M) | Time:499427:27:45.25 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:578.80M (Peak 627.75M) | Time:499427:27:45.25 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading far-lm
+Fra:1 Mem:578.80M (Peak 627.75M) | Time:499427:27:45.25 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading near-lm
+Fra:1 Mem:417.11M (Peak 417.11M) | Time:00:00.00 | Compositing
+Fra:1 Mem:417.11M (Peak 417.11M) | Time:00:00.00 | Compositing | Initializing execution
+Fra:1 Mem:417.12M (Peak 417.12M) | Time:00:00.00 | Compositing | Operation 2-6
+Fra:1 Mem:417.12M (Peak 417.12M) | Time:00:00.00 | Compositing | Operation 3-6
+Fra:1 Mem:481.18M (Peak 481.18M) | Time:00:00.00 | Compositing | Operation 4-6
+Fra:1 Mem:481.18M (Peak 481.18M) | Time:00:00.00 | Compositing | Operation 5-6
+Fra:1 Mem:481.18M (Peak 545.18M) | Time:00:05.73 | Compositing | Operation 6-6
+Fra:1 Mem:545.18M (Peak 609.18M) | Time:00:05.73 | Compositing | Operation 7-6
+Saved: '/tmp/out/quarter/_far.exr'
+Time: 00:05.79 (Saving: 00:00.05)
+
+Info: Baking map saved to internal image, save it externally or pack it
+LIT quarter far 444 s mean 0.508 p99 1.568
+Fra:1 Mem:757.93M (Peak 821.91M) | Time:499427:31:04.72 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | near
+Fra:1 Mem:757.93M (Peak 821.91M) | Time:499427:31:04.72 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | far
+Fra:1 Mem:769.96M (Peak 821.91M) | Time:499427:31:04.72 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:769.96M (Peak 821.91M) | Time:499427:31:04.72 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading far-lm
+Fra:1 Mem:769.96M (Peak 821.91M) | Time:499427:31:04.72 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading near-lm
+Info: Baking map saved to internal image, save it externally or pack it
+WORN quarter near 528 s
+Fra:1 Mem:757.93M (Peak 1385.34M) | Time:499427:32:28.22 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | near
+Fra:1 Mem:757.94M (Peak 1385.34M) | Time:499427:32:28.22 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | far
+Fra:1 Mem:769.96M (Peak 1385.34M) | Time:499427:32:28.22 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:769.96M (Peak 1385.34M) | Time:499427:32:28.22 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading far-lm
+Fra:1 Mem:769.96M (Peak 1385.34M) | Time:499427:32:28.22 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading near-lm
+Info: Baking map saved to internal image, save it externally or pack it
+WORN quarter far 599 s
+Fra:1 Mem:822.40M (Peak 1385.35M) | Time:499427:33:39.83 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | way
+Fra:1 Mem:828.98M (Peak 1385.35M) | Time:499427:33:39.84 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:828.97M (Peak 1385.35M) | Time:499427:33:39.84 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading way-lm
+Fra:1 Mem:680.11M (Peak 680.11M) | Time:00:00.00 | Compositing
+Fra:1 Mem:680.11M (Peak 680.11M) | Time:00:00.00 | Compositing | Initializing execution
+Fra:1 Mem:680.11M (Peak 680.11M) | Time:00:00.00 | Compositing | Operation 2-6
+Fra:1 Mem:680.11M (Peak 680.11M) | Time:00:00.00 | Compositing | Operation 3-6
+Fra:1 Mem:744.17M (Peak 744.17M) | Time:00:00.00 | Compositing | Operation 4-6
+Fra:1 Mem:744.17M (Peak 744.17M) | Time:00:00.00 | Compositing | Operation 5-6
+Fra:1 Mem:744.17M (Peak 808.17M) | Time:00:05.89 | Compositing | Operation 6-6
+Fra:1 Mem:808.17M (Peak 872.17M) | Time:00:05.90 | Compositing | Operation 7-6
+Saved: '/tmp/out/quarter/_way.exr'
+Time: 00:05.95 (Saving: 00:00.05)
+
+Info: Baking map saved to internal image, save it externally or pack it
+LIT quarter way 882 s mean 0.336 p99 1.36
+Fra:1 Mem:1019.14M (Peak 1083.12M) | Time:499427:38:22.38 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | way
+Fra:1 Mem:1022.26M (Peak 1083.12M) | Time:499427:38:22.39 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:1022.25M (Peak 1083.12M) | Time:499427:38:22.39 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading way-lm
+Info: Baking map saved to internal image, save it externally or pack it
+WORN quarter way 974 s
+
+Blender quit
