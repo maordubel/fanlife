@@ -28,8 +28,9 @@ import {advance, choose, feelOf, nodeOf, talkScript, type TalkChoice, type TalkS
 import {AIM, THREE_FLAG, ballAim, ballYours, hoodAmbient, stepAmbient, type AmbState} from '@/lib/life/hood/ambient'
 import {bagOf} from '@/lib/life/hood/bag'
 import {hudTarget, metresTo, ringProgress, routeTo} from '@/lib/life/hood/district'
-import {noteGpuHurt} from '@/lib/life/rush-render/look/sharp'
+import {gpuHurt, noteGpuHurt} from '@/lib/life/rush-render/look/sharp'
 import {bootPrefs, pickQuality} from '@/lib/life/hood/bootPrefs'
+import {BEAT_MS, chose, fell, markUp, openOn, sessionOf, tabName, type Rung} from '@/lib/life/hood/spare'
 import type {SettleReport} from '@/lib/life/rush-render/arrivals'
 import {browserStore, DEFAULT_SETTINGS, markOpen, parseSave, readSave, restore, snapshot, restorePrev, wasCutOff, writeSave, writeSettings, type HoodSave, type HoodSettings} from '@/lib/life/hood/save'
 import {choose as chooseLife, claimSigned, pullLife, syncLife} from '@/lib/life/hood/cloud'
@@ -323,7 +324,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
   // reduced motion are read in the start effect, and the picture waits for them (`prefsOn`, bootPrefs.ts): it used to start
   // building on the defaults and be built a second time on a new canvas when the real ones came
   const [settings, setSettings] = useState<HoodSettings>(DEFAULT_SETTINGS)
-  const [prefsOn, setPrefsOn] = useState(false)
+  const [prefsOn, setPrefsOn] = useState(false), /** this opening is lighter than he asked for (spare.ts): said once, on the first screen */ loweredRef = useRef(false), tabRef = useRef(''), /** when the page was last brought back: a context lost in the background is told only then, and is no lesson */ shownAt = useRef(-1e9)
   // the texts on the screen in his own language (lang.ts); the game, films and voices stay English. Until a table is in, English.
   const langEff: Lang = settings.lang ?? clubLang(club.id)
   const [langGen, setLangGen] = useState(0)
@@ -866,7 +867,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
   useEffect(() => {
     const c = canvasRef.current
     if (!c) return
-    const lost = (e: Event) => { e.preventDefault(); noteGpuHurt(); persist(true); if (shellRef.current.screen === 'playing') go({t: 'open', to: 'pause'}); showBanner('minor', w('hood.gl.lost')) }
+    const lost = (e: Event) => { e.preventDefault(); noteGpuHurt(); if (!document.hidden && performance.now() - shownAt.current > 3000) fell(storeRef.current, tabRef.current); persist(true); if (shellRef.current.screen === 'playing') go({t: 'open', to: 'pause'}); showBanner('minor', w('hood.gl.lost')) }
     const back = () => showBanner('minor', w('hood.gl.back'))
     c.addEventListener('webglcontextlost', lost); c.addEventListener('webglcontextrestored', back)
     return () => { c.removeEventListener('webglcontextlost', lost); c.removeEventListener('webglcontextrestored', back) }
@@ -1758,7 +1759,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
       window.clearTimeout(timers.current.voice); setVoice({id: ++bannerId.current, text}); timers.current.voice = window.setTimeout(() => setVoice(null), OPEN.voiceMs)
     }
   }, [club.id, loadSave, go, w])
-  const changeSettings = useCallback((s: HoodSettings) => { setSettings(s); writeSettings(storeRef.current, s) }, [])
+  const changeSettings = useCallback((next: HoodSettings) => { const s = chose(storeRef.current, settings, next); setSettings(s); writeSettings(storeRef.current, s) }, [settings])
   const changeHud = useCallback((p: HudPrefs) => { setHudPrefs(p); hudPrefsRef.current = p; writeHud(storeRef.current, p); hud.acts.current?.style.setProperty('--lg-scrim', scrimPct(scrimNow(clockRef.current, p.glass, underRef.current))) }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   /* start: storage, preferences, the first screen */
@@ -1768,6 +1769,10 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
     // the real preferences, and the picture's quality and motion from them, in one batch: the picture effect below builds
     // only once `prefsOn` is set, so it is built once, with these (bootPrefs.ts)
     { const p = bootPrefs({store: storeRef.current, media: q => window.matchMedia(q).matches})
+      // a page the phone killed under this picture opens one rung lighter (spare.ts), before anything is built
+      const on = openOn(storeRef.current, p.settings, p.coarse, tabRef.current = tabName(sessionOf())); p.settings = on.settings
+      if (on.spare) noteGpuHurt()
+      if (on.lowered) { writeSettings(storeRef.current, on.settings); loweredRef.current = true }
       setSettings(p.settings); setTouch(p.coarse); setCoarse(p.coarse); setOsReduced(p.osReduced)
       setQualityEff(pickQuality({gpuDown: false, saved: p.settings.quality, asked: quality, coarse: p.coarse, district: !!district}))
       setReducedStage(reduced || p.settings.reduced || p.osReduced); setPrefsOn(true) }
@@ -1810,6 +1815,8 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
   useEffect(() => { if (sceneNow) firstTell('scene') }, [sceneNow, firstTell])
   useEffect(() => { if (shopNow) firstTell('shop') }, [shopNow?.shop, firstTell]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { const sc = shell.screen; if (sc === 'missed' || sc === 'map' || sc === 'cupboard' || sc === 'notebook') firstTell(sc === 'missed' ? 'miss' : sc) }, [shell.screen, firstTell])
+  // the opening is lighter than he asked for (spare.ts): said once, when there is a screen to say it on
+  useEffect(() => { if (loweredRef.current && (shell.screen === 'playing' || shell.screen === 'title')) { loweredRef.current = false; showBanner('minor', w('hood.gl.lighter')) } }, [shell.screen, showBanner, w])
   useEffect(() => { if (shell.screen !== 'boot') { const t = window.setTimeout(() => setBootGone(true), 900); return () => window.clearTimeout(t) } }, [shell.screen])
   useEffect(() => () => { window.clearTimeout(timers.current.banner); window.clearTimeout(timers.current.place) }, [])
   useEffect(() => { if (probe) { const win = window as unknown as {__hood?: unknown; __hoodShell?: unknown}; win.__hood = runRef.current; (win as unknown as {__hoodFilmT?: (t: number) => string | null}).__hoodFilmT = (t: number) => { const fm = filmRef.current; if (!fm) return null; fm.t = t; return fm.id }; (win as unknown as {__hoodFrame?: (t: number) => Promise<string | null>}).__hoodFrame = (t: number) => new Promise(res => { const fm = filmRef.current; if (!fm) { res(null); return } fm.t = t; (globalThis as {__lifePin?: boolean}).__lifePin = true
@@ -1827,6 +1834,13 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
     // a rebuild of a street already drawn (a quality change): the loading card comes back over it until the new one is warm
     if (builtOnce.current) setRebuilding(true)
     builtOnce.current = true
+    // the mark that says "this picture is up and seen" (spare.ts): taken away when the page is hidden or left, so one still
+    // there at the next opening means the phone killed the page under it
+    const rung: Rung = qualityEff === 'high' ? 'high' : gpuHurt() ? 'spare' : 'lite'
+    const tab = tabRef.current, seen = () => markUp(storeRef.current, document.hidden ? null : rung, tab), left = () => markUp(storeRef.current, null, tab)
+    const shown = () => { if (!document.hidden) shownAt.current = performance.now(); seen() }
+    seen(); const beat = window.setInterval(() => { if (!document.hidden) seen() }, BEAT_MS)
+    document.addEventListener('visibilitychange', shown); window.addEventListener('pagehide', left); window.addEventListener('pageshow', shown)
     const humans = people === 'classic' ? Promise.resolve(false) : import('@/lib/life/rush-render/human/kit').then(k => k.preloadHumans(qualityEff === 'lite')).catch(() => false).then(ok => { if (alive) setBootK(k => Math.max(k, 0.35)); return ok })
     Promise.all([import('@/lib/life/rush-render/stage').then(m => { if (alive) setBootK(k => Math.max(k, 0.2)); return m }), humans]).then(async ([{createStage}, ok]) => {
       if (!alive) return
@@ -1850,7 +1864,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
     }).catch(() => { if (alive) { setError(true); setRebuilding(false) } })
     const onResize = () => stageRef.current?.resize(canvas.clientWidth || window.innerWidth, canvas.clientHeight || window.innerHeight)
     window.addEventListener('resize', onResize)
-    return () => { alive = false; window.removeEventListener('resize', onResize); stageRef.current?.dispose(); stageRef.current = null }
+    return () => { alive = false; window.clearInterval(beat); document.removeEventListener('visibilitychange', shown); window.removeEventListener('pagehide', left); window.removeEventListener('pageshow', shown); left(); window.removeEventListener('resize', onResize); stageRef.current?.dispose(); stageRef.current = null }
   }, [level, spec, club.skin, qualityEff, reducedStage, people, probe, prefsOn])
   // the player's body follows the story's age: a boy, a teenager, a man (time passing is seen, not only told)
   const age = play.state.age
@@ -3087,7 +3101,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
       {/* the stand he came in by (standRoute.ts): its gate and where it is round the pitch, the first thing on the glass inside */}
       {routeNow && inGround && screen === 'playing' && <div className={css.lgGlass + ' ' + css.lgStandRoute} role="status" data-life="hood-stand-route" data-stand={routeNow.stand} data-zone={routeNow.zone}>{w(routeNow.label, {gate: routeNow.gate ?? '', end: endName ?? ''})}</div>}
       {matchMin !== null && screen === 'playing' && <div className={css.lgGlass + ' ' + css.lgMatchClock} role="status" data-life="hood-match-clock" data-staged={liveM.current?.tl.order !== 'recorded'}>{w('hood.md.clock', {minute: String(matchMin)})}{liveM.current && liveM.current.tl.order !== 'recorded' && <small title={w('hood.md.clock.staged.label')} aria-label={w('hood.md.clock.staged.label')}>{w('hood.md.clock.staged')}</small>}</div>}
-      {screen === 'film' && cine && <Cine w={w} film={cine.film} dress={cine.dress} year={cine.year} heroTop={cine.heroTop} club={club.id} lite={qualityEff === 'lite'} reduced={reducedEff} crest={club.things?.crest ?? null}
+      {screen === 'film' && cine && <Cine key={cine.film.id} w={w} film={cine.film} dress={cine.dress} year={cine.year} heroTop={cine.heroTop} club={club.id} lite={qualityEff === 'lite'} reduced={reducedEff} crest={club.things?.crest ?? null}
         signs={{ground: club.skin.stadium ?? null, end: null}} date={(on, y) => (on ? slateDate(on) : String(y))} sound={{play: cue, loop: (id, n, l) => { if (soundOn.current) soundRef.current?.loop(id, n, l) }}} onDone={endCine} />}
       {screen === 'film' && glass && <Film w={w} still={filmStill} scarf={{p: club.skin.p, s: club.skin.s}} glass={glass} shirt={(k => k ? {src: k.src, season: k.season} : null)(filmRef.current?.id === 'last-shot' ? nowKit : shirt)} crest={club.things?.crest ?? null} night={filmNight} goal={filmGoal} title={filmTitle?.title ?? null} bill={filmTitle?.bill ?? null} narr={narr?.text ?? null} narrKey={narr?.key ?? null} onSkip={endFilm} />}
       {screen === 'cupboard' && <Cupboard rounds={archiveBreak('cupboard',null)} w={w} c={cup} memories={Object.keys(play.state.flags).filter(k => k.startsWith('memory:') && play.state.flags[k]).map(k => ({id: k.slice(7), title: w(`story.m.${k.slice(7)}.title`)}))} given={Object.entries(play.state.flags).flatMap(([k, v]) => k.startsWith('gift:') && typeof v === 'string' ? [{thing: k.slice(5), to: names[v as PersonId] ?? w(`hood.who.${v}`)}] : [])} crest={club.things?.crest ?? null} art={id => workerProp(`keep:${id}`)} links={{album: '/album', kits: `${clubHref}/kit-archive`, archive: `${clubHref}/history`}} onBuy={onBuy} onFilm={id => playFilm(id, null)} onClose={() => { setAtKiosk(false); go({t: 'back'}) }} onTab={to => { setAtKiosk(false); go({t: 'open', to}) }} ward={ward} kiosk={atKiosk ? kioskWindow(club.things, wardState, play.state.money, play.state.week) : null} onWear={y => wardDo(st => chooseShirt(club.things, st, y))} onLucky={y => wardDo(st => setLucky(club.things, st, y))} onRetire={y => wardDo(st => retireShirt(club.things, st, y))} onAgain={y => wardDo(st => wearAgain(st, y))} realShop={realShopOf(club.id, play.state.age)} onRealShop={() => { const href = realShopOf(club.id, play.state.age); if (href) setLeave({href, saved: persist(true)}) }} canGive={id => canGive(play.state, id)} onGive={id => setGiving({thing: id, to: null})} />}

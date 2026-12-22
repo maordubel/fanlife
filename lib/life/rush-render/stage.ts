@@ -38,6 +38,7 @@ import {dressPlaces, type Places} from './look/places'
 import {carCabin, carPaints, carShell, cityGlowTexture, dressDistrict, type DistrictDress} from './look/district'
 import {intoBox, kitMaterial, loadKit, lod, SHADOW_LAYER, trafficCar} from './look/kit'
 import {placesLook} from '@/lib/life/hood/places/worker'
+import {keepWhole, onPhone, pictureCap, slim} from './look/diet'
 import {gpuHurt, phoneCityLadder, sharpGovernor} from './look/sharp'
 import {eraGrade} from '@/lib/life/hood/era'
 import {inShop, type ShopId} from '@/lib/life/hood/places/shop'
@@ -1335,7 +1336,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   if (bloom) composer.addPass(bloom)
   // a phone's grain stands still and is a tenth as strong: only enough to keep a dusk sky from banding. Drawn anew each
   // frame at a phone's drawing scale, a grain is a whole pixel and the picture flickers
-  const stillGrain = lite || (typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches)
+  const phone = onPhone(), stillGrain = lite || phone
   const grade = new ShaderPass({
     uniforms: {uGrain: {value: stillGrain ? 0 : 1}, uHalo: {value: 0}, uCity: {value: realCity ? 1 : 0}, tDiffuse: {value: null}, uTime: {value: 0}, uSpeed: {value: 0}, uHeart: {value: 0}, uFlash: {value: 0}, uTint: {value: C(skin.p)}, uAspect: {value: 1}, uNight: {value: dusk ? 0.55 : night ? 1 : 0}, uClose: {value: 0}, uWarm: {value: 0}, uFocus: {value: 0},
       // the grade of the street's years, measured off THE WORKER's plates of the same places (lib/life/hood/era.ts → eraGrade)
@@ -2654,11 +2655,14 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     const u = (m as THREE.ShaderMaterial).uniforms
     if (u) for (const x of Object.values(u)) { const v = x?.value as unknown; if (v && (v as THREE.Texture).isTexture) out.push(v as THREE.Texture); else if (Array.isArray(v)) for (const y of v) if (y && (y as THREE.Texture).isTexture) out.push(y as THREE.Texture) }
   }
+  /** the largest a loaded picture may be on this device (look/diet.ts); 0: as it is */
+  const picCap = pictureCap(phone, gpuHurt())
   const upload = (t: THREE.Texture): boolean => {
     if (uploaded.has(t)) return false
     const img = t.image as {width?: number; data?: unknown} | null | undefined, rt = (t as THREE.Texture & {isRenderTargetTexture?: boolean}).isRenderTargetTexture
     if (rt || !img || (!img.width && !img.data && !(t as THREE.CubeTexture).isCubeTexture)) return false // not arrived yet: the next look takes it
     uploaded.add(t)
+    if (picCap) { if ((renderer.properties.get(t) as {__webglTexture?: unknown}).__webglTexture) keepWhole(t); else slim(t, picCap) }
     try { renderer.initTexture(t) } catch { /* drawn on first use instead */ }
     return true
   }
