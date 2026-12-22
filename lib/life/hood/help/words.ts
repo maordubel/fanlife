@@ -68,7 +68,7 @@ export const PLAYER_GUIDE_WORDS: Record<string, string> = {
   'hood.guide.trouble.8': 'Can I play without paying? Yes.',
   'hood.guide.trouble.9': 'A purchase is never retried for you.',
   'hood.tips.skip': 'Skip tips', 'hood.tips.replay': 'Replay tips', 'hood.tips.replayed': 'Tips will show again. Your life is unchanged.',
-  'hood.gl.lost': 'The picture stopped. Your game is saved and paused.', 'hood.gl.back': 'The picture is back. Resume when you’re ready.',
+  'hood.gl.lost': 'The picture stopped. Your game is saved and paused.', 'hood.gl.lighter': 'A lighter picture, so your phone keeps the game open. Change it in Settings.', 'hood.gl.back': 'The picture is back. Resume when you’re ready.',
   'hood.keys.title': 'Your keys', 'hood.keys.change': 'Change', 'hood.keys.press': 'Press a key…', 'hood.keys.reset': 'Reset keys', 'hood.keys.note': 'Esc, Tab and the arrows always keep their jobs. A pad works too: stick walks, A uses, B runs, Start pauses.',
   'hood.keys.up': 'Walk forward', 'hood.keys.down': 'Walk back', 'hood.keys.left': 'Walk left', 'hood.keys.right': 'Walk right', 'hood.keys.interact': 'Interact', 'hood.keys.sprint': 'Run', 'hood.keys.camera': 'Change view', 'hood.keys.map': 'Map', 'hood.keys.bag': 'Kit bag', 'hood.keys.cupboard': 'Cupboard', 'hood.keys.pause': 'Pause',
   'hood.fs.title': 'Full screen', 'hood.fs.on': 'Go full screen', 'hood.fs.off': 'Leave full screen', 'hood.fs.no': 'Full screen is not available here. The game plays the same in this window.',
