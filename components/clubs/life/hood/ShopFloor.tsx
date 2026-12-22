@@ -11,6 +11,7 @@ import type {Lang} from '@/lib/life/hood/lang'
 import {bagTakes} from '@/lib/life/hood/merchants'
 import {inShop, type ShopId, type ShopPlan} from '@/lib/life/hood/places/shop'
 import {realPrice, type RealGood} from '@/lib/life/hood/realGoods'
+import {keeperSays, type KeeperEvent} from '@/lib/life/hood/keeper'
 import {emptied, fillSlots, FLOOR0, step, type Floor, type FloorEvent, type FloorGood, type Placed} from '@/lib/life/hood/shopFloor'
 import {slotFacing, slotsOf} from '@/lib/life/hood/shopSlots'
 import {checkout, type Item, type Store} from '@/lib/life/hood/stores'
@@ -29,7 +30,7 @@ export type FloorApi = {
 }
 export type ShopFloorProps = {
   w: W; lang: Lang; plans: Record<ShopId, ShopPlan>; things: HoodThings | null | undefined; skin: {p: string; s: string}
-  age: number; playing: boolean; reduced: boolean
+  age: number; /** the year he was born */ born: number; playing: boolean; reduced: boolean
   stage: () => Stage | null; at: () => {x: number; z: number; heading: number} | null
   store: (id: ShopId) => Store
   api: MutableRefObject<FloorApi | null>
@@ -50,6 +51,9 @@ export function ShopFloor(p: ShopFloorProps) {
   const [sold, setSold] = useState<{shop: ShopId; items: Item[]; total: number; after: number} | null>(null)
   const [spin, setSpin] = useState(0), [wear, setWear] = useState<KitWear | null>(null), [going, setGoing] = useState<'mirror' | 'counter' | null>(null)
   const pr = useRef(p); pr.current = p
+  // the keeper: one visit's memory (what he has said, what went back, whether anything was bought) and how often he has been here
+  const visit = useRef({said: new Set<string>(), backs: 0, bought: false}), visits = useRef<Record<ShopId, number>>({club: 0, fanlife: 0})
+  const keeper = useCallback((s: ShopId, e: KeeperEvent) => { const l = keeperSays(s, e, visit.current.said); if (l) { visit.current.said.add(l.key); pr.current.say(pr.current.w(l.key, l.extra)) } }, [])
   const nearRef = useRef<Placed | null>(null), shopRef = useRef<ShopId | null>(null), tag = useRef<HTMLDivElement | null>(null), goingRef = useRef(going); goingRef.current = going
   const drag = useRef<{id: number; x: number} | null>(null), spinRef = useRef(0), greeted = useRef<Partial<Record<ShopId, number>>>({}), bagUntil = useRef(0)
   const send = useCallback((e: FloorEvent) => { const n = step(fr.current, e); fr.current = n; setFloor(n) }, [])
@@ -71,8 +75,9 @@ export function ShopFloor(p: ShopFloorProps) {
       if (filled !== placedRef.current || last !== st) { filled = placedRef.current; last = st; for (const id of ['club', 'fanlife'] as const) st.shopping.fill(id, placedRef.current[id]) }
       const id = (['club', 'fanlife'] as const).find(k => inShop(q === pr.current ? q.plans[k] : plans[k], s.x, s.z)) ?? null
       if (id !== shopRef.current) { const was = shopRef.current; shopRef.current = id; setShop(id)
-        if (id) { q.cue('bell'); const now = performance.now(); if (now - (greeted.current[id] ?? -1e9) > 240e3) { greeted.current[id] = now; const real = id === 'fanlife' && placedRef.current.fanlife.some(x => x.good.real); window.setTimeout(() => { if (shopRef.current === id) pr.current.say(pr.current.w(`hood.floor.${id}.hello${real ? '.real' : ''}`)) }, 1400) } }
-        else if (was) { send({t: 'left', shop: was}); setGoing(null) } }
+        if (id) { q.cue('bell'); visit.current = {said: new Set(), backs: 0, bought: false}; const now = performance.now(), again = visits.current[id]++ > 0
+          if (now - (greeted.current[id] ?? -1e9) > 60e3) { greeted.current[id] = now; const real = placedRef.current[id].some(x => x.good.real); window.setTimeout(() => { if (shopRef.current === id) keeper(id, {t: 'enter', again, real}) }, 1400) } }
+        else if (was) { if (visit.current.backs > 0 && !visit.current.bought) keeper(was, {t: 'leave', bought: false}); send({t: 'left', shop: was}); setGoing(null) } }
       if (bagUntil.current && performance.now() > bagUntil.current && !id) { bagUntil.current = 0; st.shopping.bag(null) }
       const free = q.playing && !q.covered && fr.current.view === 'floor' && !fr.current.hand && !goingRef.current
       if (n % 5 === 0) { const shown = id ? st.shopping.goods[id]?.shown() : null, off = emptied(fr.current)
@@ -86,7 +91,7 @@ export function ShopFloor(p: ShopFloorProps) {
       const g = goingRef.current; if (g && id && !q.covered) { const to = goal(q.plans[id], g); if (Math.hypot(to.x - s.x, to.z - s.z) < 1.35) { setGoing(null); q.onWalk(null); send({t: g}) } }
     }
     raf = requestAnimationFrame(tick); return () => cancelAnimationFrame(raf)
-  }, [plans, send])
+  }, [plans, send, keeper])
 
   /* what his body does with it */
   const hand = floor.hand ? goodOf(floor.hand.key) : null, handSlot = floor.hand ? placed[shop ?? 'club'].find(x => x.slot.id === floor.hand!.slot)?.slot ?? null : null
@@ -101,12 +106,12 @@ export function ShopFloor(p: ShopFloorProps) {
   useEffect(() => { p.onHold(busy) }, [busy]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const take = () => { const t = nearRef.current; if (!t || fr.current.view !== 'floor') return; spinRef.current = 0; setSpin(0); p.cue('pickup'); send({t: 'take', key: t.good.key, slot: t.slot.id}); nearRef.current = null; setNear(null)
-    if (shopRef.current && GARMENT.has(t.good.form)) { const s = shopRef.current; window.setTimeout(() => { if (fr.current.view === 'hand') p.say(w(`hood.floor.${s}.try`)) }, 2600) } }
+    if (shopRef.current) { const s = shopRef.current; window.setTimeout(() => { if (fr.current.view === 'hand') keeper(s, {t: 'take', good: t.good, born: p.born}) }, 1800) } }
   p.api.current = {facing: () => nearRef.current, use: take, busy: () => fr.current.view !== 'floor', open: (s, v) => { if (shopRef.current === s) send({t: v}) }}
   const walk = (to: 'mirror' | 'counter') => { const s = shopRef.current; if (!s) return; p.cue('click'); fr.current = {...fr.current, view: 'floor'}; setFloor(fr.current); setGoing(to); p.onWalk(goal(plans[s], to)) }
   // a walk that something stopped (a chair, a person who will not move) still ends where he was going
   useEffect(() => { if (!going) return; const t = window.setTimeout(() => { if (goingRef.current === going) { setGoing(null); pr.current.onWalk(null); send({t: going}) } }, 9000); return () => window.clearTimeout(t) }, [going, send])
-  const putBack = () => { p.cue('pickup'); send({t: 'back'}) }
+  const putBack = () => { p.cue('pickup'); send({t: 'back'}); visit.current.backs++; if (shopRef.current) keeper(shopRef.current, {t: 'back', times: visit.current.backs}) }
   const close = () => { p.cue('click'); send({t: 'close'}) }
   const turn = (d: number) => { spinRef.current += d; setSpin(spinRef.current) }
 
@@ -124,7 +129,7 @@ export function ShopFloor(p: ShopFloorProps) {
   const store = shop ? (shop === 'club' ? club : fan) : null, keys = shop ? [...floor.bags[shop], ...(hand?.item && !hand.item.owned && !floor.bags[shop].includes(hand.key) ? [hand.key] : [])] : []
   const bill = store ? checkout(keys, store) : null
   const pay = () => { if (!shop || !bill?.ok) return; const b = bill; if (!p.onPay(shop, keys)) return; p.cue('coin'); setSold({shop, items: b.items, total: b.total, after: b.after}); fr.current = {...fr.current, hand: null}; send({t: 'paid', shop}); window.setTimeout(() => p.cue('page'), 700) }
-  function leaveTill() { const s = shopRef.current; if (s) { pr.current.stage()?.shopping?.bag(s); bagUntil.current = performance.now() + 90e3; p.say(w(`hood.floor.${s}.bye`)) } p.cue('pickup'); setSold(null); send({t: 'close'}) }
+  function leaveTill() { const s = shopRef.current; if (s) { pr.current.stage()?.shopping?.bag(s); bagUntil.current = performance.now() + 90e3; visit.current.bought = true; keeper(s, {t: 'leave', bought: true}) } p.cue('pickup'); setSold(null); send({t: 'close'}) }
   const drop = (k: string) => { if (fr.current.hand?.key === k) { fr.current = {...fr.current, hand: null}; setFloor(fr.current) } send({t: 'drop', key: k}); p.cue('pickup') }
 
   if (p.covered) return null

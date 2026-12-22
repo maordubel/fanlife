@@ -6,6 +6,8 @@ import {slotFacing, slotsOf, SLOTS_MAX} from '@/lib/life/hood/shopSlots'
 import {inShop, shopPlan} from '@/lib/life/hood/places/shop'
 import {commit, storeOf, type StoreCtx} from '@/lib/life/hood/stores'
 import {browser, browseStep, BROWSE} from '@/lib/life/hood/browse'
+import {keeperSays} from '@/lib/life/hood/keeper'
+import {goodOfItem} from '@/lib/life/hood/shopFloor'
 import {hoodWord} from '@/lib/life/hood/words'
 
 const kits = [1986, 1990, 1994, 1999, 2002, 2006].map(y => ({id: `k-${y}`, year: y, season: `${y}`, src: `/k/${y}.svg`}))
@@ -81,6 +83,14 @@ describe('LIFE · shopping on foot', () => {
     for (let i = 0; i < 6000; i++) { const x = b.x, z = b.z; browseStep(p, slots, b, {x: 6, z: 1}, [b], 1 / 30); walked += Math.hypot(b.x - x, b.z - z); expect(p.things.some(t => b.x > t.x0 && b.x < t.x1 && b.z > t.z0 && b.z < t.z1 && t.kind !== 'mirror')).toBe(false) }
     expect(walked).toBeGreaterThan(4)
     const c = browser(6, 5, 0, 3); for (let i = 0; i < 120; i++) browseStep(p, slots, c, {x: 6.2, z: 5}, [c], 1 / 30); expect(Math.hypot(c.x - 6.2, c.z - 5)).toBeGreaterThanOrEqual(BROWSE.way - 0.05)
+  })
+  it('the keeper says what is true of this shirt and this life, each line once a visit', () => {
+    const wall = storeOf('fanlife', ctx(30)).wall, of = (y: number) => goodOfItem(wall.find(i => i.type === 'shirt' && i.kit.year === y)!), none = new Set<string>()
+    expect(keeperSays('fanlife', {t: 'take', good: of(1994), born: 1986}, none)).toEqual({key: 'hood.floor.fanlife.then', extra: {n: '8'}})
+    expect(keeperSays('fanlife', {t: 'take', good: of(1986), born: 1990}, none)!.key).toContain('.before'); expect(keeperSays('fanlife', {t: 'take', good: of(1990), born: 1986}, none)!.key).toContain('.try')
+    expect(keeperSays('club', {t: 'enter', again: false, real: true}, none)!.key).toBe('hood.floor.club.hello'); expect(keeperSays('club', {t: 'enter', again: false, real: false}, new Set(['hood.floor.club.hello']))).toBeNull()
+    expect(keeperSays('club', {t: 'back', times: 2}, none)).toBeNull()
+    for (const s of ['club', 'fanlife'] as const) for (const k of ['again', 'then', 'before', 'own', 'undecided', 'empty']) expect(hoodWord(`hood.floor.${s}.${k}`, {n: '8'}), k).not.toContain('hood.floor')
   })
   it('every merchant’s greeting in the two shops is a written line', () => { for (const k of ['club.hello', 'fanlife.hello', 'fanlife.hello.real', 'club.try', 'fanlife.try', 'club.bye', 'fanlife.bye']) expect(hoodWord(`hood.floor.${k}`)).not.toBe(`hood.floor.${k}`) })
 })

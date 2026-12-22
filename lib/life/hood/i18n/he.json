@@ -18184,5 +18184,17 @@
 "hood.floor.club.try": "“להרים אותה מול הפנים. המראה שם.”",
 "hood.floor.fanlife.try": "“בחירה טובה. לסובב, להסתכל על התפר.”",
 "hood.floor.club.bye": "“שתתחדש.”",
-"hood.floor.fanlife.bye": "“לשמור עליה.”"
+"hood.floor.fanlife.bye": "“לשמור עליה.”",
+"hood.floor.club.again": "“שוב כאן. יופי.”",
+"hood.floor.fanlife.again": "“שוב כאן. הקיר לא זז.”",
+"hood.floor.club.then": "“העונה הזאת? גיל {n}.”",
+"hood.floor.fanlife.then": "“גיל {n}, כשהם שיחקו בה.”",
+"hood.floor.club.before": "“זאת מלפני זמנך. לשאול בבית.”",
+"hood.floor.fanlife.before": "“עוד לפני הלידה שלך. היא חיכתה.”",
+"hood.floor.club.own": "“זאת כבר בבית שלך.”",
+"hood.floor.fanlife.own": "“היא כבר גרה אצלך.”",
+"hood.floor.club.undecided": "“אפשר להוריד את כולן. בשביל זה הן כאן.”",
+"hood.floor.fanlife.undecided": "“בלי לחץ. נקפל שוב.”",
+"hood.floor.club.empty": "“אז ביום אחר.”",
+"hood.floor.fanlife.empty": "“לחזור מתי שבא. להסתכל זה חינם.”"
 }

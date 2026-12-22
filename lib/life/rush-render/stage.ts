@@ -818,7 +818,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   const people: Person[] = []
   // the two shops' other customers walk about while he is in there (browse.ts); the body they bump with goes with them
   const shoppers: {id: ShopId; p: Person; b: Browser; solid: {x: number; z: number; face: number} | null}[] = []
-  let clerkIs: {p: Person; was: Pick<Person, 'x' | 'z' | 'face' | 'work'>} | null = null
+  let greetT = 0
+  let clerkIs: {p: Person; at: 'till' | 'door'; was: Pick<Person, 'x' | 'z' | 'face' | 'work'>} | null = null
   const foldR = {x: 0, y: 0, z: 0}, foldL = {x: 0, y: 0, z: 0}
   level.walkers.forEach((w, i) => people.push({x: w.x, z: w.z0, face: Math.PI, look: w.look, mode: 'walk', idx: i, react: 0, turn: Math.PI, bubbleAt: -9}))
   // some of the walkers walk a dog, some carry their shopping (look/streetLife.ts): the hood's streets only
@@ -1555,9 +1556,14 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     // nobody walks through the lens (lens.ts): within a film only the street's people, never the cast
     const lensR = lensReach(cam.near)
     // the clerk comes to the till when he does, and goes back to the folding after
-    { const c = shopping?.clerk() ?? null, w = c ? level.hood!.shops![c.shop].clerk : null
-      if (clerkIs && !c) { Object.assign(clerkIs.p, clerkIs.was); clerkIs = null }
-      if (c && w && !clerkIs) { const p = people.find(q => q.x === w.x && q.z === w.z); if (p) { clerkIs = {p, was: {x: p.x, z: p.z, face: p.face, work: p.work}}; p.x = c.x; p.z = c.z; p.face = p.turn = c.face; p.work = {...c.work, kind: 'fold'} } } }
+    // ... and lifts his eyes from it when somebody comes in
+    { const c = shopping?.clerk() ?? null, inId = level.hood?.shops ? (['club', 'fanlife'] as const).find(id => inShop(level.hood!.shops![id], sim.x, sim.z)) ?? null : null
+      greetT = inId === null ? 0 : greetT + dt
+      const greets = !c && inId !== null && greetT < 4.5, at = c ? 'till' as const : greets ? 'door' as const : null
+      if (clerkIs && clerkIs.at !== at) { Object.assign(clerkIs.p, clerkIs.was); clerkIs = null }
+      const w = c ? level.hood!.shops![c.shop].clerk : greets && inId ? level.hood!.shops![inId].clerk : null
+      if (at && w && !clerkIs) { const p = people.find(q => q.x === w.x && q.z === w.z); if (p) { clerkIs = {p, at, was: {x: p.x, z: p.z, face: p.face, work: p.work}}; if (c) { p.x = c.x; p.z = c.z; p.face = p.turn = c.face; p.work = {...c.work, kind: 'fold'} } else p.work = undefined } }
+      if (clerkIs?.at === 'door') clerkIs.p.face = Math.atan2(sim.x - clerkIs.p.x, sim.z - clerkIs.p.z) }
     if (level.hood?.shops && shopsIn === null) { shopsIn = true; for (const id of ['club', 'fanlife'] as const) people.forEach((p, i) => { if (p.mode === 'stand' && !p.work && !p.cast && inShop(level.hood!.shops![id], p.x, p.z)) shoppers.push({id, p, b: browser(p.x, p.z, p.face, 7919 * (i + 1)), solid: level.standers.find(s => s.x === p.x && s.z === p.z) ?? null}) }) }
     for (const c of shoppers) { const pl = level.hood!.shops![c.id]; if (!inShop(pl, sim.x, sim.z)) { c.p.v = 0; continue }
       browseStep(pl, slotsOf(pl), c.b, sim, shoppers.filter(o => o.id === c.id).map(o => o.b), dt); c.p.x = c.b.x; c.p.z = c.b.z; c.p.face = c.b.face; c.p.v = c.b.v; if (c.solid) { c.solid.x = c.b.x; c.solid.z = c.b.z } }

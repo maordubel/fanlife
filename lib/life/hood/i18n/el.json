@@ -18184,5 +18184,17 @@
 "hood.floor.club.try": "“Σήκωσέ το. Ο καθρέφτης είναι εκεί.”",
 "hood.floor.fanlife.try": "“Καλή επιλογή. Γύρνα το, δες τη ραφή.”",
 "hood.floor.club.bye": "“Με γεια.”",
-"hood.floor.fanlife.bye": "“Να το προσέχεις.”"
+"hood.floor.fanlife.bye": "“Να το προσέχεις.”",
+"hood.floor.club.again": "“Πάλι εδώ. Ωραία.”",
+"hood.floor.fanlife.again": "“Πάλι εσύ. Ο τοίχος δεν κουνήθηκε.”",
+"hood.floor.club.then": "“Εκείνη τη σεζόν; Ήσουν {n}.”",
+"hood.floor.fanlife.then": "“Ήσουν {n} όταν έπαιζαν με αυτήν.”",
+"hood.floor.club.before": "“Πριν γεννηθείς αυτή. Ρώτα στο σπίτι.”",
+"hood.floor.fanlife.before": "“Δεν είχες γεννηθεί. Σε περίμενε.”",
+"hood.floor.club.own": "“Αυτή την έχεις ήδη σπίτι.”",
+"hood.floor.fanlife.own": "“Αυτή μένει ήδη μαζί σου.”",
+"hood.floor.club.undecided": "“Κατέβασέ τες όλες. Γι’ αυτό είναι εδώ.”",
+"hood.floor.fanlife.undecided": "“Χωρίς βιασύνη. Θα τις ξαναδιπλώσω.”",
+"hood.floor.club.empty": "“Μια άλλη μέρα, τότε.”",
+"hood.floor.fanlife.empty": "“Έλα όποτε θες. Το να κοιτάς είναι δωρεάν.”"
 }
