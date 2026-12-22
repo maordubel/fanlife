@@ -38,8 +38,10 @@ def obj(name, P, F, mat, U=None, C=None):
 
 
 ERA = arg('--era', 'seats'); G = bowl.Ground(era=ERA); M = bowl.build(G, ERA); MAT = {k: material(k) for k in ('trim', 'lamp') + (('cut', 'mesh') if trim else ())}; EYE = arg('--eye'); STREET = EYE in ('street', 'gate7', 'terrace')
-PAINT = {'doors': (.40, .035, .03), 'rails': (.42, .085, .055) if arg('--rails', 'red') == 'red' else (.62, .60, .56)}                 # the runtime paints these two by the story's year
+PAINT = {'doors': (.30, .026, .022), 'rails': (.42, .085, .055) if arg('--rails', 'red') == 'red' else (.62, .60, .56)}                 # the runtime paints these two by the story's year
 if arg('--doors') == 'orange': PAINT['doors'] = (.52, .13, .025)
+import under
+M.layer = 'x.rails'; [under.rail_model(M, at=ab) for ab in M.rails if STREET]
 for key in M.q:
     if key[1] not in MAT: continue                             # the photographs' years: seats, no crush barriers
     if key[0].split('.')[0] in {None: ('own-family', 'own-ultras'), 'street': ('own-family', 'own-ultras'), 'gate7': ('own-family', 'own-ultras'), 'terrace': ('own-family', 'own-ultras'), 'family': ('east', 'canopy', 'own-ultras'), 'ultras': ('north', 'own-family')}[EYE]: continue
@@ -101,8 +103,8 @@ def look(name, p, d, size, f, rise=0):
 
 sunto = lambda d: setattr(so, 'rotation_euler', Vector((d[0], -d[2], d[1])).to_track_quat('-Z', 'Y').to_euler())
 if STREET:                                                                                   # the owner's street and terrace pictures, from about where they were taken
-    P = G.l.pt; s = G.l.near(30, 74); D = G.l.at(s)[4]
-    if EYE == 'street': p = P(s, D + 2.6, 1.62); q = P(s + 26, G.l.at(s + 26)[4] + .4, 1.62); sunto((-.42, -.50, -.72)); look('street', p, q - p, (1401, 595), .72, .10)
+    P = G.l.pt; s = G.l.near(66, -44); D = G.l.at(s)[4]
+    if EYE == 'street': p = P(s, D + 2.6, 1.62); q = P(s + 26, G.l.at(s + 26)[4] + .6, 1.62); sunto((-.80, -.33, .50)); look('street', p, q - p, (1401, 595), .72, .10)
     if EYE == 'gate7':
         g = bowl.PLAN['under']['gates']['7']; s = G.l.near(*g); D = G.l.at(s)[4]; p = P(s - 9.5, D - 4.6, 1.62); q = P(s + 7, D - 7.0, 2.4); sunto((-.62, -.42, .60)); look('gate7', p, q - p, (1400, 788), .78)
     if EYE == 'terrace': sunto((.66, -.42, -.62)); look('terrace', (-14, 1.75, 4), (1, .055, -.26), (1400, 788), .78); look('terrace-end', (0, 1.6, -28), (0, .09, -1), (1400, 788), .9)

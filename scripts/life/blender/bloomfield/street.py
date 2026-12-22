@@ -41,7 +41,7 @@ def build():
     M = bowl.Mesh(); rng = np.random.default_rng(11); tint = lambda c, k=.05: tuple(np.clip(np.array(c) * (1 + (rng.random() * 2 - 1) * k), 0, 1))
     under.U['house'] = list(W.place(*keep['under']['house'])); under.build(M, G, tint, zone=lambda s: 'out'); under.house(M, G, tint)
     for q in list(M.q):                                                                                    # one name for the house's walls
-        if q[0] == 'house.con': M.q.setdefault(('out.con', q[1]), []).extend(M.q.pop(q))
+        if q[0].startswith('house.'): M.q.setdefault(('out.con', q[1]), []).extend(M.q.pop(q))
     # the rim, twice: the parapet and what stands on it
     P = l.pt; up = v3((0, 1, 0)); h = bowl.PARA
     for a, b in zip(G.st, G.st[1:]):

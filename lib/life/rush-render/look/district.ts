@@ -18,6 +18,8 @@ import {carriageway, approach} from '../../hood/district/carriageway'
 import {frontage, atEntrance as atDoorGap, leoforos} from './frontage'
 import {districtGates, GROUND_SIDES, bearingIn, type StandGate} from '@/lib/life/hood/district/standGates'
 import {groundEra} from '@/lib/life/hood/district/groundEra'
+import {outsidePlace} from '@/lib/life/hood/bloomfield/outside'
+import {dressOldOutside} from './bloomfieldOld'
 import {CLUB_GATES} from '@/lib/life/hood/cinema/gate'
 import {groundDay} from './groundDay'
 import {reflectStreet} from './vehicleFinish'
@@ -45,6 +47,7 @@ export type DistrictCtx = {
   cityTex?: (name: string, metres: number, unit: number) => THREE.Texture
   /** the street's year (the ground's look by era, the tram) and its town (which trees line the kerb) */
   year: number | null; town: 'tlv' | 'ath' | 'other'
+  /** the story's year now: the street is built once, in his childhood's year, and he grows up in it */ yearNow?: () => number | null
   /** the stage's soft glow sprite (the town's lamps and signs use it) */
   glowTex?: THREE.Texture
   /** the cafés' terraces and the beach's umbrellas whose sitters the level placed (hood/district/streetSeats.ts) */
@@ -486,7 +489,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   // the real street scans, a moment after the street opens (never waited for)
   const scans = dressScans({group: G, district: d, year: x.year, lite: x.lite, onSolid: list => addSolids(simDistrict, list.map(t => ({...t, r: t.r + BODY_R})))})
   const cull = cityDetail(G, x.lite)
-  return {group: G, lamps, setEvening, matchday: (on: boolean) => { if (matchdayG && matchdayG.visible !== on) matchdayG.visible = on }, update: (t, ride, player, delta) => { for (const m of seas) { const u = (m.material as THREE.Material).userData.time as {value: number} | undefined; if (u) u.value = t } bus?.(t, ride ?? null); const step = Math.min(.1, Math.max(0, delta ?? 1 / 60)); townFrame.tick?.(player ?? G.position, t, step); smiles(t, player, step); if (player) cull(player) }, cull, dispose() { G.userData.gone = true; scans.dispose(); x.scene.remove(G) }}
+  return {group: G, lamps, setEvening, matchday: (on: boolean) => { if (matchdayG && matchdayG.visible !== on) matchdayG.visible = on }, update: (t, ride, player, delta) => { (G.userData.oldGround as {update(): void} | undefined)?.update(); for (const m of seas) { const u = (m.material as THREE.Material).userData.time as {value: number} | undefined; if (u) u.value = t } bus?.(t, ride ?? null); const step = Math.min(.1, Math.max(0, delta ?? 1 / 60)); townFrame.tick?.(player ?? G.position, t, step); smiles(t, player, step); if (player) cull(player) }, cull, dispose() { G.userData.gone = true; scans.dispose(); x.scene.remove(G) }}
 }
 
 
@@ -1079,6 +1082,9 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
       void kitSurface(slab.material, 'terrace-soffit', {lite, keep})
       slab.name = 'district-ground-underside'; slab.castShadow = !lite; slab.receiveShadow = true; envelope.add(slab)
     }
+    // old Bloomfield as it was measured (look/bloomfieldOld.ts): the model takes the place of the shell drawn above when it arrives
+    if (d.club === 'hapoel-tel-aviv' && !newFace && d.turn != null) G.userData.oldGround = dressOldOutside({envelope, place: outsidePlace(gs, d.turn), year: x.yearNow ?? (() => x.year), night: x.night, lite, keep, alive: () => !!G.parent,
+      clear: (px, pz) => !atEntrance({x: px, z: pz}, door, 1.4)})
     // 2016–2018: shut for the rebuild (groundEra.ts closed; the clubs played in Netanya): the site's hoarding round the
     // ground on its forecourt, leaving the gates' fronts, and the gates dark
     if (era?.closed) { const hoard: Put[] = []

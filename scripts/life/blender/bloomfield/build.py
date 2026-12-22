@@ -59,5 +59,8 @@ for era in ('terrace', 'seats'):
     T[f'inside-{era}'] = write(f'inside-{era}', M, zone, lambda la: la.split('.')[1] == 'rim')
 import street
 M, W = street.build(); occlusion(M, 9.0)
-T['outside'] = write('outside', M, lambda la: (lambda z, k: f'out-{k}' if k in PAINTED else z)(*la.split('.')))
+rails = [[round(float(v), 2) for v in ((a + b) / 2)[[0, 2]]] + [round(math.atan2(-(b - a)[2], (b - a)[0]), 3)] for a, b in M.rails]; import under
+for nm, lite in (('rail-desk', False), ('rail-lite', True)): M.layer = f'{nm}.rails'; under.rail_model(M, lite)
+(out / 'rails.json').write_text(json.dumps(rails, separators=(',', ':'))); print(len(rails), 'rails')
+T['outside'] = write('outside', M, lambda la: (lambda z, k: z if z.startswith('rail-') else f'out-{k}' if k in PAINTED else z)(*la.split('.')))
 (out / 'tris.json').write_text(json.dumps(T, indent=1)); print('BUILT', round(time.time() - t0), 's')

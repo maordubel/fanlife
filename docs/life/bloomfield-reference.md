@@ -43,6 +43,27 @@ The story runs from 1983 into the 2000s, and most of its nights are 1983–2000.
 | Floodlights before the rebuild | masts at the corners; four in the game | THE WORKER art catalogue: `panoBloomWalk3` "red barriers, floodlight mast" (`docs/life/WORKER-ART-CATALOG.md`). No dated photo or text source was found, because Wikimedia rate-limited the photo reads on 20.12.2026. | low |
 | Seat and wall colours | not recorded by any source read. The owner's art `bloom80Goal` (1980s) shows red-painted terraces and railings, and `bloomOldGates` shows grey concrete with red-brown steel doors and a blue-and-white kerb. No yellow is used on Hapoel's surfaces (rule yellow-hapoel-only). | owner's art | low |
 
+## The old ground, measured from two photographs
+
+Two aerial photographs of the ground before the rebuild (one from the east, one from the south) were solved as cameras against the pitch's known lines (`scripts/life/blender/bloomfield/fit_photos.py`; the error is 1.2 pixels in each). What is marked *measured* was read through those cameras. The photographs themselves are not in the repository. Nine street and terrace pictures were used for structure, material and colour only: they look restored or redrawn, so nothing in them counts as proof of a date.
+
+| Fact | Value | How | Confidence |
+|---|---|---|---|
+| The stands | one continuous bowl; the east stand the deepest (about 18.5 m from the cross aisle to the rim), the west about 15.5 m, the south about 10 m and the north about 12 m | measured | high |
+| Seats | at half a metre a seat the measured rows hold about 13,400–13,650, against 14,413 in 2012 | measured, checked against the capacity | high |
+| Piers | massive, haunched, 6.6–7.0 m apart along the east side | measured (spacing); the profile and the lean from four street pictures that agree | high (spacing), medium (profile) |
+| The lean | the foot stands out on the pavement, the shaft leans back in toward the pitch, the arm at the top reaches out | four street pictures | medium |
+| Masts | four, behind the corners, upright; they look tilted in the photographs because of the lens. About 39 m to the top | measured | high (places), medium (height) |
+| Mast type | square tapering shaft with a wide lamp platform in both aerials; a round pole with a compact rack in the street pictures | the two sets of pictures differ, so the round pole is used before the seats and the platform after: an inference | low (the change and its year) |
+| Scoreboard | behind the halfway line of the east stand in every year before the rebuild | owner; both aerials | high |
+| Pitch fence | mesh round the grass until the works of 2000–2002 | he.wikipedia (its removal) | high |
+| Terraces | bare cream concrete with red edges before the seats | street and terrace pictures; the capacity table | medium |
+| Seats' colours | pale grey-blue in most of the bowl, a dark navy front band on the east, a royal blue block in the middle of the west (read off a faded photograph, so the shade is approximate) | the aerials | medium |
+| Gate doors | orange until 1989, red from 1990 | **a guess**: one 1980s-looking picture has orange doors, the others red | low |
+| Queue rails | white until 1999, red from 2000 | **a guess** | low |
+
+What stands in a story year is in `lib/life/hood/bloomfield/era.ts`. The folding seats of 2008 and 2010 are recorded there, but the model shows one kind of seat from 2000 on.
+
 ## The gates
 
 There are no `entrance` or `gate` nodes with a `ref` round the stadium in OSM (live Overpass query, 20.12.2026). The gate numbers come from the stands' own numbering:
@@ -90,7 +111,7 @@ There are no `entrance` or `gate` nodes with a `ref` round the stadium in OSM (l
 | Floodlights by era | Four masts at the bounding box's corners in every year, including after the rebuild. | Before the rebuild, four masts at the corners of the pitch's own frame. From 2019, no masts: two steel trusses over the long sides carry the lights (drawn as a shallow arch, after the owner's art). | fixed (low/medium confidence, see above) |
 | Gate kit | One gate kit, at the (misplaced) ultras gate. | A gate kit at each real gate: piers, lintel, canopy, turnstiles, railings, and the gate's number from `CLUB_GATES` on the pier. At the playable door the kit frames the door and leaves out the turnstiles, because the door has its own. | fixed |
 | The playable door | The ground's door is the OSM door on Sheerit Israel, at the north end. | The door stays where the real Gate 5 is (coordinator's call on owner decision 1). Gate 7 on the east is a working street entrance: on a crowd day its threshold plays the family gate's beat and cuts him to the tunnel's mouth (`doorGates`, `gateLanding`, HoodHost). | fixed |
-| The stand inside | The stand plan lays its pitch along the game's x, a touchline view from the north side. | Unchanged. The real pitch runs along the game's z, so the inside view is turned 90° from the real ground. | owner decision 2 |
+| The stand inside | The stand plan lays its pitch along the game's x, a touchline view from the north side. | The plan is unchanged: his rows, his floor, the films, the match and saved games are all laid along the game's own axes. The street and the inside are never seen together, so the bowl is turned to each stand instead: from Gate 7 the west roof is straight across and the north end on his right, from Gate 5 the east stand is on his left (`lib/life/hood/bloomfield/slots.ts`). Only the compass bearing of the walk through the tunnel is still not the real one. | fixed for the eye; the plan's turn stays owner decision 2 |
 | Scale | The district is drawn at 0.55 of real scale (`DISTRICT_SQUEEZE`), so the ground is about 104 × 98 m, against a real 198 × 188 m. | Unchanged. | owner decision 3 |
 | Bus terminus | The line ends at a designed stop with no name, by the ground. The real stadium stops (Ben Zvi Rd, Kibbutz Galuyot Rd) are not on the game's line. | Unchanged. Stop sides on the line are handled by the open city PR (`placeShelters`). | noted |
 | Cladding year | The white skin was drawn from 2019. | The bare concrete frame in 2019, the white skin from 2020 (`groundEra.skin`). | fixed |

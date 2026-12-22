@@ -31,23 +31,21 @@ def torn(img, bite, n):
 
 
 RED, WHITE_, INK = (150, 30, 26), (214, 206, 190), (44, 42, 44)
-for i in range(4):
-    c = Image.new('RGBA', (128, 256), (*(RED, WHITE_, RED, WHITE_)[i], 255)); d = ImageDraw.Draw(c); f = (WHITE_, RED, WHITE_, RED)[i]
-    if i % 2 == 0: d.ellipse((24, 50, 104, 130), outline=f, width=8); d.polygon([(64, 62), (72, 84), (94, 84), (76, 98), (82, 120), (64, 106), (46, 120), (52, 98), (34, 84), (56, 84)], fill=f)
-    else: d.rectangle((14, 40, 114, 92), fill=f); d.rectangle((14, 100, 114, 116), fill=INK)
-    for k in range(4): w = R.randint(50, 94); d.rectangle((64 - w // 2, 150 + k * 20, 64 + w // 2, 158 + k * 20), fill=f if k < 2 else INK)
-    A.paste(torn(c, 10, 2 + i), (512 + i * 128, 0))
-c = Image.new('RGBA', (256, 512), (0, 0, 0, 0))
-for _ in range(74):
-    w, h = R.randint(30, 74), R.randint(36, 96); col = R.choice([WHITE_, WHITE_, (190, 186, 176), RED, (86, 104, 128), (136, 150, 164), (168, 160, 146)]); g0 = R.uniform(.75, 1.05); p = Image.new('RGBA', (w, h), (*tuple(int(v * g0) for v in col), 255)); d = ImageDraw.Draw(p); g = R.choice([RED, INK, (60, 86, 120), WHITE_])
+for col0 in (512, 768):                                                                      # two of the pilasters' faces, papered over for years
+  c = Image.new('RGBA', (256, 512), (0, 0, 0, 0))
+  for _ in range(170):
+    w, h = R.randint(44, 96), R.randint(56, 124); col = R.choice([WHITE_, WHITE_, (190, 186, 176), RED, (86, 104, 128), (136, 150, 164), (168, 160, 146)]); g0 = R.uniform(.75, 1.05); p = Image.new('RGBA', (w, h), (*tuple(int(v * g0) for v in col), 255)); d = ImageDraw.Draw(p); g = R.choice([RED, INK, (60, 86, 120), WHITE_])
     if R.random() < .7: d.rectangle((8, h * .2, w - 10, h * .45), fill=g)
     for k in range(3): d.line((9, h * (.58 + k * .12), w - R.randint(10, 24), h * (.58 + k * .12)), fill=g, width=2)
     p = torn(p, 9, 2).rotate(R.uniform(-7, 7), expand=True); c.alpha_composite(p, (R.randint(0, max(1, 256 - p.width)), R.randint(0, max(1, 512 - p.height))))
-A.paste(c, (512, 256))
+  A.paste(c, (col0, 0))
 for i, n in enumerate('75'):
     c = Image.new('RGBA', (128, 128), (158, 28, 26, 255)); d = ImageDraw.Draw(c); d.text((64, 62), n, font=font(98), fill=(230, 226, 216), anchor='mm')
     for _ in range(26): x, y, r = R.random() * 128, R.random() * 128, R.uniform(1, 5); d.ellipse((x, y, x + r * 1.6, y + r), fill=R.choice([(120, 84, 74, 255), (176, 172, 160, 255)]))
-    A.paste(c.resize((128, 256)), (768 + i * 128, 256))
+    A.paste(c.resize((128, 256)), (512 + i * 128, 512))
+c = Image.new('RGBA', (512, 512), (90, 84, 76, 0)); d = ImageDraw.Draw(c); d.ellipse((4, 4, 508, 508), fill=(74, 70, 64, 255)); d.ellipse((30, 30, 482, 482), fill=(104, 98, 90, 255))      # a manhole's iron cover
+for k in range(-8, 9): d.line((256 + k * 28 - 190, 256 - 190, 256 + k * 28 + 190, 256 + 190), fill=(70, 66, 61, 255), width=7); d.line((256 + k * 28 + 190, 256 - 190, 256 + k * 28 - 190, 256 + 190), fill=(70, 66, 61, 255), width=7)
+d.ellipse((4, 4, 508, 508), outline=(60, 56, 52, 255), width=18); m0 = Image.new('L', (512, 512), 0); ImageDraw.Draw(m0).ellipse((4, 4, 508, 508), fill=255); c.putalpha(m0); A.paste(c.resize((256, 256), Image.LANCZOS), (768, 512))
 A.save(O / 'cutout.png')
 m = Image.new('RGBA', (512, 512), (255, 255, 255, 0)); d = ImageDraw.Draw(m)
 for k in range(-9, 19): d.line((k * 512 / 9, 0, k * 512 / 9 + 512, 512), fill=(235, 235, 235, 255), width=6); d.line((k * 512 / 9 + 512, 0, k * 512 / 9, 512), fill=(255, 255, 255, 255), width=6)

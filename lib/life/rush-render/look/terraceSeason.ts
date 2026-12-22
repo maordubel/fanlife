@@ -1,6 +1,7 @@
 import * as T from 'three'
 import {rowY, rowZ, FRONT, GANGWAY} from '@/lib/life/hood/places/stand'
 import type {StandCtx} from './stand'
+import {oldBowl} from './bloomfieldOld'
 
 type Zone = 0 | 1 | 2
 export type Support = { time: number; section: number; level: number }
@@ -339,6 +340,10 @@ export function terraceSeason(c: StandCtx) {
 
   const fill=keep(new T.DirectionalLight('#e7efff',1.72));fill.position.set(6,14,-20)
   let epoch=-1
+  // old Bloomfield, measured and modelled (look/bloomfieldOld.ts): once its bowl is up, nothing of the ground is drawn here
+  // but the people, the grass and the way in; until then, and if it never arrives, the ground drawn in code stands
+  const old=c.pilotClub==='hapoel-tel-aviv'?oldBowl({scene,plan:p,lite,night:c.night,keep,colours:[red,ivory]}):null
+  let real=false
   const athens=c.pilotClub==='panathinaikos'
   // One shared print for the two tunnel walls. Keep a legible ink plate even offline.
   let pending: HTMLImageElement | undefined
@@ -454,14 +459,26 @@ export function terraceSeason(c: StandCtx) {
       else part('rod',i*6+.8,h-.46,z,1.14,1.72,1.14,ivory,pi/2)
     }
   }
+  /** the rebuilt ground's two scoreboards, one over each goal's stand (owner; rule life-bloomfield-before-the-rebuild: before
+   *  the rebuild the one board stood at the halfway line). A dark screen in a pale frame, nothing written on it */
+  function newBoards(){
+    const g=c.plan.pitch, mid=(g.z0+g.z1)/2
+    const at:[number,number,number][]=endView?[[0,g.z1-104-46,0]]:[[-93,mid,pi/2],[93,mid,-pi/2]]
+    for(const [x,z,ry] of at){
+      part('block',x,floor+24.5,z,15.4,7.4,.7,steel,0,ry)
+      part('block',x+Math.sin(ry)*.4,floor+24.5,z+Math.cos(ry)*.4,14.6,6.6,.2,soot,0,ry)
+      for(const s of [-1,1])part('block',x+Math.cos(ry)*s*5.5,floor+14,z-Math.sin(ry)*s*5.5,.5,14,.5,steel,0,ry)
+    }
+  }
   function dress(mode:number) {
     for(const child of root.children) if(child instanceof T.InstancedMesh) child.dispose()
     for(const m of flags)m.geometry.dispose()
     root.clear();flags.length=0;seed=athens?1319:591;epoch=mode
     const modern=mode===4 && !athens, seats=mode>=2, tilt=modern?.49:.409
-    distant(athens ? Math.min(mode,3) : mode)
+    if(!real)distant(athens ? Math.min(mode,3) : mode)
     mountPrint(modern)
-    if(endView) behindGoal(modern,mode)
+    if(real) root.add(sky,fill)
+    else if(endView) behindGoal(modern,mode)
     else {
     if(athens){
       // Low covered stand with exposed ribs and alternating fascia panels.
@@ -545,6 +562,7 @@ export function terraceSeason(c: StandCtx) {
       }
     }
     }
+    if(modern&&c.pilotClub==='hapoel-tel-aviv')newBoards()
     // The tunnel and its lamps are part of the continuous walk into the ground.
     for(const side of [-1,1]){
       const x=side*(p.gate.w*.5-.035)
@@ -559,7 +577,7 @@ export function terraceSeason(c: StandCtx) {
     // The safe walking route and the engine's first two rows remain in their original places.
     for(let i=0;i<p.terrace.rows;i++){
       const y=rowY(p,i),z=rowZ(p,i)
-      for(const centre of [-GANGWAY.x,0,GANGWAY.x]){
+      if(!real)for(const centre of [-GANGWAY.x,0,GANGWAY.x]){
         part('block',centre,y+.014,z,1.14,.026,.87,modern?'#9c9b9b':'#837e76')
         part('block',centre,y+.035,z-.36,1.13,.027,.067,mode===1?red:ivory)
       }
@@ -571,7 +589,7 @@ export function terraceSeason(c: StandCtx) {
       for(let x=left+.45;x<-left;x+=step){
         if(Math.abs(x)<.79||Math.abs(Math.abs(x)-GANGWAY.x)<GANGWAY.half+.14)continue
         const occupied=rand()>(endView ? .075 : seats ? .35 : .29)
-        if(seats){
+        if(seats&&!real){
           const seatColour=modern?choice(['#9ca1aa','#aeb1b9','#d0d1cf','#444853']):choice([red,mid,chalk])
           part('seat',x,y+.39,z+.02,.506,mode===2?.328:.47,.72,seatColour)
           part('block',x,y+.22,z+.19,.094,.43,.09,steel)
@@ -583,7 +601,7 @@ export function terraceSeason(c: StandCtx) {
           Math.abs(Math.abs(x)-GANGWAY.x)<GANGWAY.half+(lite?.72:1.35))
         fans(x+rand()*.045,y,z-(seats?.205:0)+rand()*.075,mode,aisle||i<(lite?3:7))
       }
-      if(!seats&&i%4===1){
+      if(!seats&&!real&&i%4===1){
         for(const x of [-16,-8,-3.3,3.3,8,16]){
           part('rod',x,y+1.09,z+.39,.066,2.88,.066,mode===0?shadow:red,0,0,pi/2)
           for(const d of [-1,1])part('rod',x+d*1.35,y+.55,z+.39,.062,1.1,.062,steel)
@@ -605,15 +623,18 @@ export function terraceSeason(c: StandCtx) {
     update(t:number,year:number,energy:number,visible:boolean,signal?:Support,inside=true,hero?:{x:number;y:number;z:number}){
       root.visible=visible
       if(hero)heroPos.value.set(hero.x,hero.y,hero.z)
-      if(!visible)return
+      if(!visible){old?.hide();return}
       const era=athens?Math.min(3,groundEra(year)):groundEra(year)
       const end=c.standView?.()==='ultras'
-      const rebuild=era!==epoch || end!==endView
-      endView=end
+      const bowl=!!old?.show(year,end?'ultras':'family')
+      const rebuild=era!==epoch || end!==endView || bowl!==real
+      endView=end;real=bowl
       if(rebuild)dress(era)
-      sky.visible=inside;fill.visible=inside
+      // the measured ground is open to the real sky, and its fill is the masts' light: only while they are lit
+      sky.visible=inside&&!real;fill.visible=inside&&(!real||!!old?.lit())
       const time=c.reduced?0:t
       const lift=c.pilotClub&&!c.reduced?Math.min(1,Math.max(0,energy)):0
+      old?.update(time,c.reduced?0:energy)
       clock.value=time;roar.value=c.reduced?0:energy
       pulse.value.set(0,0,0)
       if(signal&&!c.reduced&&signal.section>=0&&signal.section<=2)pulse.value.setComponent(signal.section,signal.level*Math.exp(-Math.max(0,performance.now()/1000-signal.time)*2.1))
@@ -628,6 +649,6 @@ export function terraceSeason(c: StandCtx) {
         pos.needsUpdate=true;m.geometry.computeVertexNormals()
       }
     },
-    dispose(){pending=undefined;for(const m of flags)m.geometry.dispose();for(const child of root.children)if(child instanceof T.InstancedMesh)child.dispose();scene.remove(root)}
+    dispose(){pending=undefined;old?.dispose();for(const m of flags)m.geometry.dispose();for(const child of root.children)if(child instanceof T.InstancedMesh)child.dispose();scene.remove(root)}
   }
 }

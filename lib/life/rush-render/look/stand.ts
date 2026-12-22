@@ -62,7 +62,7 @@ export function dressStand(c: StandCtx): StandDress {
     m4.makeScale(tw, h, t.depth).setPosition(0, y - h / 2, z); treads.setMatrixAt(i, m4)
     m4.makeScale(tw, 0.03, 0.12).setPosition(0, y + 0.015, z - t.depth / 2 + 0.06); nos.setMatrixAt(i, m4)
   }
-  treads.receiveShadow = true; scene.add(treads, nos)
+  treads.receiveShadow = true; treads.name = 'stand-treads'; nos.name = 'stand-nosing'; scene.add(treads, nos)
 
   // Match actors, painted lines, goal frames and nets share one rigid coordinate frame.
   const field = c.field ?? new THREE.Group()

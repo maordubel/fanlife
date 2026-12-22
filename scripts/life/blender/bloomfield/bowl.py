@@ -6,8 +6,8 @@ import numpy as np
 
 HERE = pathlib.Path(__file__).resolve().parent
 PLAN = json.loads((HERE.parents[3] / 'lib/life/hood/bloomfield/plan.json').read_text())
-T = PLAN['trim']; TS = T['size']; BAND = T['bands']; K = PLAN['bank']; GRASS = PLAN['own']['y']
-CON, OLD, PALE = (.60, .565, .50), (.47, .44, .385), (.80, .77, .71)                          # weathered grey-beige; PALE is the worn edge of a stair
+T = PLAN['trim']; TS = T['size']; TT = T['tall']; BAND = T['bands']; K = PLAN['bank']; GRASS = PLAN['own']['y']
+CON, OLD, PALE = (.62, .565, .475), (.49, .445, .37), (.80, .77, .71)                          # weathered grey-beige; PALE is the worn edge of a stair
 SEAT, NAVY, ROYAL = (.40, .49, .60), (.055, .095, .20), (.03, .10, .50)     # grey-blue, the east front's dark band, the west block
 STRIP, RED, WHITE, BLUE, STEEL, SLATE, CREAM, BRICK = (.40, .17, .15), (.52, .05, .055), (.90, .90, .88), (.08, .27, .50), (.50, .52, .53), (.10, .115, .135), (.90, .83, .69), (.47, .060, .042)
 
@@ -19,7 +19,7 @@ def norm(a):
 
 class Mesh:
     """quads by layer; a layer is one node of the GLB, `zone.what`"""
-    def __init__(self): self.q, self.layer = {}, 'bowl.con'
+    def __init__(self): self.q, self.layer, self.rails = {}, 'bowl.con', []
     def quad(self, a, b, c, d, band, col=PALE, face=None, u=None, v=(0, 1), u0=0.0, uv=None, nor=None):
         """a→b runs along the band (u), a→d across it (v); `u` metres along (else measured); `v` the part of the band used"""
         p = [v3(a), v3(b), v3(c), v3(d)]; n = np.cross(p[1] - p[0], p[3] - p[0]) + np.cross(p[3] - p[2], p[1] - p[2])
@@ -27,7 +27,7 @@ class Mesh:
         given = uv; L = u if u is not None else max(np.linalg.norm(p[1] - p[0]), np.linalg.norm(p[2] - p[3]))
         if band in BAND:
             f, h = BAND[band]; e = .012; lo, hi = f + e, f + h - e; va, vb = lo + (hi - lo) * v[0], lo + (hi - lo) * v[1]
-            uv = [(u0 / TS, va / TS), ((u0 + L) / TS, va / TS), ((u0 + L) / TS, vb / TS), (u0 / TS, vb / TS)]
+            uv = [(u0 / TS, va / TT), ((u0 + L) / TS, va / TT), ((u0 + L) / TS, vb / TT), (u0 / TS, vb / TT)]
         else: H = np.linalg.norm(p[3] - p[0]); uv = [(u0, 0), (u0 + L, 0), (u0 + L, H), (u0, H)]
         uv = given or uv
         if face is not None and float(np.dot(n, v3(face))) < 0:
@@ -425,7 +425,7 @@ def own_end(M, G, which, tint, bare=False):
                     M.quad(q(c0, .48, .43), q(c1, .48, .43), q(c1, .10, .39), q(c0, .10, .39), 'seat', e, up, u=L, u0=u0, v=(0, .46)); M.quad(q(c0, .10, .39), q(c1, .10, .39), q(c1, .04, .81), q(c0, .04, .81), 'seat', e, inn, u=L, u0=u0, v=(.46, 1)); M.quad(q(c0, .04, .81), q(c1, .04, .81), q(c1, .06, .37), q(c0, .06, .37), 'seatback', e, -inn, u=L, u0=u0)
     lay('con'); zf, yf = -rows * o['depth'], -rows * ris
     for a, b in split(side(-1, zf), side(1, zf)): M.quad(W(a, -GRASS, zf), W(b, -GRASS, zf), W(b, yf, zf), W(a, yf, zf), 'wall', CON, inn, u=b - a); M.quad(W(a, yf + .02, zf + .01), W(b, yf + .02, zf + .01), W(b, yf + .02, zf + .16), W(a, yf + .02, zf + .16), 'paint', PALE, up)
-    zb = o['walk']; hw = 3.25; gh, gt = o['gateHalf'], 3.1                                            # the walkway and the wall behind it
+    zb = o["walk"]; hw = 3.95; gh, gt = o['gateHalf'], 3.1                                            # the walkway and the wall behind it
     for a, b in split(-X - 1.4, X + 1.4): M.quad(W(a, 0, 0), W(b, 0, 0), W(b, 0, zb), W(a, 0, zb), 'wall', OLD, up, u=b - a)
     for a, b in split(-X - 1.4, -gh) + split(gh, X + 1.4): M.quad(W(a, 0, zb), W(b, 0, zb), W(b, hw, zb), W(a, hw, zb), 'wall', CON, inn, u=b - a)
     M.quad(W(-gh, gt, zb), W(gh, gt, zb), W(gh, hw, zb), W(-gh, hw, zb), 'wall', CON, inn, v=(0, .1))
