@@ -8,7 +8,7 @@ on:
     branches-ignore: [main, 'precheck/**', 'life-frames/**', 'life-playtest/**', 'life-city-bench/**']
     paths: ['scripts/qa/life-frames.json', 'scripts/qa/life-frames.mjs']
 permissions:
-  contents: write
+  contents: read
 concurrency: {group: 'life-frames-${{ github.ref }}', cancel-in-progress: true}
 jobs:
   frames:
@@ -19,6 +19,7 @@ jobs:
       NEXT_PUBLIC_FAN_LIFE_EVALUATION: 'false'
     steps:
       - uses: actions/checkout@v4
+        with: {persist-credentials: false}
       - uses: actions/setup-node@v4
         with: {node-version: '22', cache: npm}
       - run: npm ci --no-audit --no-fund
@@ -30,8 +31,15 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: life-frames, path: /tmp/life-frames, retention-days: 14}
+  push:
+    needs: frames
+    if: always() && needs.frames.result != 'cancelled' && github.ref_name != 'main'
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {name: life-frames, path: /tmp/life-frames}
       - name: Push the pictures
-        if: always()
         env: {BRANCH: '${{ github.ref_name }}', TOKEN: '${{ secrets.GITHUB_TOKEN }}'}
         run: |
           B="life-frames/${BRANCH}"

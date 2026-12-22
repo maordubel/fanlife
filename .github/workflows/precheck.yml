@@ -1,5 +1,5 @@
 # Precheck: the tests a change touches, before it is pushed to a branch a person looks at. A branch `precheck/<branch>` is
-# pushed by scripts/qa/precheck.sh, run here in four parts, and removed by the script. No pull request is involved.
+# pushed by scripts/qa/precheck.sh, run here in four parts beside the checks CI starts with (types, lint, provenance, hygiene), and removed by the script. No pull request is involved.
 name: Precheck
 on:
   push:
@@ -19,3 +19,16 @@ jobs:
         with: {node-version: '22', cache: npm}
       - run: npm ci --no-audit --no-fund
       - run: bash scripts/qa/precheck-tests.sh ${{ matrix.part }}/4
+  static:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env: {NODE_OPTIONS: --max-old-space-size=6144}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22', cache: npm}
+      - run: npm ci --no-audit --no-fund
+      - run: npm run repo:hygiene
+      - run: npm run assets:provenance
+      - run: npm run typecheck
+      - run: npm run lint
