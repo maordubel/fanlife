@@ -1,4 +1,4 @@
-"""DUBEL's coat, layer by layer, from the family's photographs (seen, not cut from them).
+"""DUBEL's coat, layer by layer, painted by hand, nothing cut from a picture.
 blender -b -P dog_paint.py -- <in.blend> <out.blend> <size> <folder for the maps>"""
 import bpy, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -6,7 +6,7 @@ from common import *
 import paint as pt
 from dog_shape import TAIL
 
-GINGER, DEEP, LIGHT = srgb('#a06537'), srgb('#7e4a26'), srgb('#c48e5f')
+GINGER, DEEP, LIGHT = srgb('#ad672f'), srgb('#8a5026'), srgb('#cf9857')
 WHITE, CREAM, SKIN = srgb('#eeebe4'), srgb('#ded3c2'), srgb('#d8b2a4')
 FRECK, TICK, BLACK, NOSE = srgb('#b98254'), srgb('#6a625d'), srgb('#1d1a1a'), srgb('#2b2b2e')
 
@@ -39,9 +39,9 @@ def main(src, out, size, folder):
     zb = np.where(right, .132, .215) + .065 * smooth(.1, .8, -ny) + .10 * smooth(.0, .6, med) + np.where(right, 0, .11 * smooth(.2, .8, -ny))
     fleg = soft(zb - z, .010) * front
     hind = (y > .20) & (z < .42)
-    zh = .138 + .055 * smooth(.2, .8, -ny) + .20 * smooth(.25, .75, med) * (1 - smooth(.33, .40, z))
+    zh = .138 + .055 * smooth(.2, .8, -ny) + .11 * smooth(.35, .85, med) * (1 - smooth(.33, .40, z))
     stripe = smooth(.45, .85, -ny) * (1 - smooth(.33, .355, z)) * smooth(-.2, .3, -nz + .5)
-    hleg = np.maximum(soft(zh - z, .008), stripe * .95 * smooth(.38, .62, fbm(P, 30, 77) + .28)) * hind
+    hleg = np.maximum(soft(zh - z, .008), stripe * .55 * smooth(.38, .62, fbm(P, 30, 77) + .28)) * hind
     ts = np.zeros(len(P)); td = np.full(len(P), 9.0); TL = np.array([[0, *t] for t in TAIL])
     for i in range(len(TL) - 1): d_, t_, _q = segment(P, TL[i], TL[i + 1]); k = d_ < td; td[k] = d_[k]; ts[k] = i + t_[k]
     tl = ((td < .036) & (ts > .7) & (ax < .034)) * smooth(.7, 1.0, ts); hleg = hleg * (1 - tl); belly = belly * (1 - tl); tail_low = tl * smooth(4.30, 4.55, ts + edge * 12); tstrip = tl * smooth(.45, .9, -ny) * .8
@@ -55,25 +55,26 @@ def main(src, out, size, folder):
     brown = soft(patch, .0045); ear = np.maximum(smooth(.632, .642, z + (ax - .06) * .5) * (ax > .050) * (y > -.40), smooth(.600, .610, z) * smooth(.062, .067, ax + (z - .60) * .2) * (y > -.375)); brown = np.maximum(brown, ear)
     white = np.where(head > .5, 1 - brown, white)
     # ── colour of the brown: deeper on the back, lighter on the flank and behind the thigh
-    up = smooth(.36, .50, z) * (1 - hd); b = mix(np.tile(GINGER, (len(P), 1)), DEEP, .80 * up * smooth(.0, .8, nz) + .25 * (big - .3)); b = mix(b, LIGHT, .45 * smooth(.35, .75, fbm(P, 6, 5)) * (1 - up) + .30 * smooth(.3, .9, ny) * (z > .2)); b = mix(b, srgb('#cb9f6c'), .50 * smooth(.47, .37, z) * smooth(-.24, -.02, y) * (1 - tl))
+    up = smooth(.36, .50, z) * (1 - hd); b = mix(np.tile(GINGER, (len(P), 1)), DEEP, .80 * up * smooth(.0, .8, nz) + .25 * (big - .3)); b = mix(b, LIGHT, .45 * smooth(.35, .75, fbm(P, 6, 5)) * (1 - up) + .30 * smooth(.3, .9, ny) * (z > .2)); b = mix(b, srgb('#d6a263'), .62 * smooth(.47, .37, z) * smooth(-.24, -.02, y) * (1 - tl))
     b = mix(b, DEEP, .45 * bump(-.400, .022, y) * bump(.612, .020, z) * hd); b = b * (1 + (streak - .5) * .17)[:, None]
     w = mix(np.tile(WHITE, (len(P), 1)), CREAM, .55 * smooth(.45, .8, fbm(P, 14, 6)) + .2 * (z < .1)); w = w * (1 + (streak - .5) * .09)[:, None]
     w = mix(w, SKIN, .42 * belly * smooth(.3, .9, -nz) + .30 * hleg * smooth(.4, .9, med) * (z > .18) + .16 * chestu * (z < .33))
     # ── freckles on the white: small, soft, ginger; longer than wide, along the hair
-    Q = P - F * (P * F).sum(1, keepdims=True) * 0
+    grain = fbm(P, 330, 71); wide = smooth(.30, .62, fbm(P, 26, 72)); Q = P - F * (P * F).sum(1, keepdims=True) * 0
     def spots(sz, dens, seed, lo=.16, hi=.36):
         d, r, off = cells(P, sz, seed, dens); al = (off * F).sum(1); e = np.sqrt(np.maximum(d * d - al * al * .62, 0)); R = lo + (hi - lo) * r
-        return (1 - smooth(R * .55, R * 1.15, e + (streak - .5) * .12)) * (d < 5)
+        return (1 - smooth(R * .25, R * 1.45, e + (streak - .5) * .30 + (grain - .5) * .22)) * (d < 5)
     where = np.maximum(neck * (1 - .35 * smooth(.45, .55, z)), np.maximum(fleg, chestu * .8)) * (1 - head)
-    f1 = np.maximum(spots(.0165, .62, 41, .14, .32), .85 * spots(.0105, .45, 42, .15, .33)); f2 = spots(.027, .34, 43, .13, .26)
+    f1 = np.maximum(spots(.0118, .60, 41, .12, .40), .8 * spots(.0072, .55, 42, .15, .36)) * (.35 + .65 * wide); f2 = spots(.021, .30, 43, .10, .30)
     amt = where * np.maximum(f1 * .78, f2 * .88) + (1 - where) * np.maximum(hleg * smooth(.03, .06, z) * (1 - smooth(.15, .22, z)), 0) * f1 * .45
     low = head * (1 - brown) * (y > -.40) * (z < .60); amt = np.maximum(amt, low * .75 * np.maximum(f1, .7 * spots(.011, .45, 44)))
-    w = mix(w, mix(np.tile(FRECK, (len(P), 1)), srgb('#8d6a52'), smooth(.4, .7, fbm(P, 20, 8))), np.clip(amt, 0, 1) * .85)
+    w = mix(w, mix(np.tile(FRECK, (len(P), 1)), srgb('#8d6a52'), smooth(.4, .7, fbm(P, 20, 8))), np.clip(amt, 0, 1) * (.50 + .45 * smooth(.3, .7, grain)))
     # ticks on the blaze and the muzzle: fine, grey, closer together towards the nose and the lips
     low_l = K['lips'][~K['up']]; dlow = np.min(np.linalg.norm(P[:, None, :] - low_l[None], axis=2), axis=1); lips = K['lips'][K['up']]; dl = np.min(np.linalg.norm(P[:, None, :] - lips[None], axis=2), axis=1) if len(P) < 4e6 else np.ones(len(P))
     mz = head * (1 - brown); near = np.clip(smooth(-.435, -.485, y) * .75 + (1 - smooth(.004, .022, dl)) * .8, 0, 1)
-    tick = np.maximum(spots(.0054, .60, 51, .16, .36) * .9, spots(.0045, .75, 52, .16, .36) * near)
-    w = mix(w, TICK, mz * np.clip(tick * (.55 + .5 * near) * smooth(-.345, -.37, y) + near ** 2 * .42, 0, 1))
+    dnose = np.linalg.norm((P - [0, -.492, .553]) / [1.05, 1.35, 1.0], axis=1); fade = 1 - smooth(.012, .040, dnose + (fbm(P, 60, 53) - .5) * .022); lipg = 1 - smooth(.002, .020, dl + (fbm(P, 70, 54) - .5) * .014)
+    pep = smooth(.46, .74, fbm(P, 560, 51) + (fbm(P, 90, 56) - .5) * .5 + .22 * near - .04); pep2 = smooth(.60, .80, fbm(P, 260, 52) + (streak - .5) * .2) * smooth(.35, .6, fbm(P, 30, 55))
+    w = mix(w, srgb('#4b4848'), mz * smooth(-.345, -.37, y) * np.clip(np.maximum(pep * (.22 + .55 * near), pep2 * .55) + fade * .72 + lipg * .45, 0, .92))
     c = mix(b, w, white)
     # ── nose, lips, rims of the eyes, inner ear, pads
     rough = .62 + (streak - .5) * .22 - .06 * (1 - white); height = (h1 - .5) * .00042 + (h2 - .5) * .00050
@@ -84,11 +85,11 @@ def main(src, out, size, folder):
     rough = np.where(ns > .5, .30 + .1 * leather, rough); height = height * (1 - ns) + ns * smooth(.1, .5, leather) * -.00022
     lp = (1 - smooth(.0018, .0052, dl + (fbm(P, 160, 12) - .5) * .003)) * head; phil = (1 - smooth(.0006, .0022, ax)) * head * (y < -.475) * (z < .575); lp = np.maximum.reduce([lp, phil * .8, (1 - smooth(.0030 + .006 * smooth(.022, .034, ax), .0060 + .009 * smooth(.022, .034, ax), dlow)) * head * np.where((dl < dlow) & (nz > -.55), 0, 1)]); c = mix(c, BLACK, lp * .93); rough = rough * (1 - lp) + .5 * lp
     for k in ('eyeL', 'eyeR'):
-        e = K[k]; d = np.linalg.norm((P - e) / [1.18, 1, .92], axis=1); s = np.sign(e[0]); rim = (1 - smooth(.0116, .0162, d)) * (T == 0); tear = (1 - smooth(.0, .0042, np.linalg.norm((P - e - [-.0125 * s, -.002, -.0035]) / [1.6, 1, .8], axis=1))) * (T == 0)
+        e = K[k]; d = np.linalg.norm((P - e) / [1.18, 1, .92], axis=1); s = np.sign(e[0]); rim = (1 - smooth(.0126, .0180, d)) * (T == 0); tear = (1 - smooth(.0, .0042, np.linalg.norm((P - e - [-.0125 * s, -.002, -.0035]) / [1.6, 1, .8], axis=1))) * (T == 0)
         c = mix(c, BLACK, np.clip(np.maximum(rim, tear), 0, 1) * .95); c = mix(c, DEEP * .6, (1 - smooth(.013, .021, d)) * .45 * brown * (T == 0)); rough = np.where(rim > .5, .35, rough)
         m = T == 1; r = P - e; on = m & (np.sign(x) == s); rr = np.linalg.norm(r[:, [0, 2]] - np.array([.0010 * s, 0]), axis=1)
         iris = mix(np.tile(srgb('#3a2215'), (len(P), 1)), srgb('#120b08'), 1 - smooth(.0036, .0046, rr)); iris = mix(iris, srgb('#160e0b'), smooth(.0078, .0088, rr)); iris = mix(iris, srgb('#b9aca2'), smooth(.0092, .0100, rr)); c[on] = iris[on]; rough[on] = .06; height[on] = 0
-    inner = ear * smooth(-.15, .35, -ny * .75 + np.sign(x) * nx * .55 - .12) * (1 - smooth(.688, .70, z)) * smooth(.055, .062, ax) * smooth(-.360, -.355, y); c = mix(c, srgb('#c78f86'), inner * .72 * smooth(.25, .6, fbm(P, 60, 13) + .2)); c = mix(c, DEEP * .55, ear * smooth(.25, .5, fbm(P, 45, 14)) * inner * .35)
+    inner = ear * smooth(-.15, .35, -ny * .75 + np.sign(x) * nx * .55 - .12) * (1 - smooth(.700, .715, z)) * smooth(.055, .062, ax) * smooth(-.360, -.355, y); c = mix(c, srgb('#c78f86'), inner * .72 * smooth(.25, .6, fbm(P, 60, 13) + .2)); c = mix(c, DEEP * .55, ear * smooth(.25, .5, fbm(P, 45, 14)) * inner * .35)
     pad = smooth(.45, .75, -nz) * (z < .02) * (T == 0) * smooth(.42, .5, fbm(P, 55, 15) + .12); c = mix(c, srgb('#2a2626'), pad); rough = np.where(pad > .5, .7, rough)
     # ── the other parts
     def fill(t, col, r, h=None):
@@ -98,10 +99,6 @@ def main(src, out, size, folder):
     fill(4, mix(np.tile(srgb('#efe6d2'), (len(P), 1)), srgb('#cdb68e'), .4 * fbm(P, 90, 19)), .25); fill(5, mix(np.tile(srgb('#4a3f39'), (len(P), 1)), srgb('#8f7f70'), smooth(.4, .8, fbm(P, 110, 20))), .4)
     fill(6, srgb('#1b1b1f') * (1 + (fbm(P, 160, 23) - .4) * .6)[:, None], .48 + .2 * (fbm(P, 60, 24) - .5), (fbm(P, 420, 25) - .5) * .0006); fill(7, srgb('#cfcdc8'), .28)
     metal = (T == 7) * 1.0
-    # ── folds of skin at the neck and behind the shoulder, as relief (first photograph)
-    fold = np.zeros(len(P)); 
-    for a in (.0, .022, .047): fold += np.exp(-((y - np.interp(z, [.28, .36, .44, .50], [-.215, -.200, -.180, -.170]) - a + (fbm(P, 12, 26) - .5) * .03) / .0045) ** 2) * bump(.40, .10, z) * smooth(.05, .08, ax)
-    height -= fold * .0016 * (T == 0)
     def sheet(v, k): a = np.zeros((size, size, k)); a[M] = v if v.ndim == 2 else v[:, None]; return a
     H = pt.spread(sheet(height, 1), M, 3)[..., 0]; C = pt.spread(sheet(np.clip(c, 0, 1), 3), M, 12)
     Nm = pt.relief(o, pos, nor, np.where(M, H, 0), size, 1.0); Nm[~M] = [.5, .5, 1]; R = pt.spread(sheet(np.stack([np.ones(len(P)), np.clip(rough, .05, 1), metal], 1), 3), M, 12)

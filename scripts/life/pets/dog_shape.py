@@ -3,7 +3,7 @@ import numpy as np
 from common import *
 
 
-TAIL = [[.372, .428], [.408, .398], [.445, .335], [.470, .260], [.515, .185], [.605, .140]]  # the new tail's own line (y, z)
+TAIL = [[.362, .424], [.402, .398], [.445, .335], [.470, .260], [.515, .185], [.605, .140]]  # the new tail's own line (y, z)
 
 
 def shape(P):

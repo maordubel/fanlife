@@ -20,8 +20,8 @@ BONES = {
     'jaw': ('head', (0, -.352, .545), (0, -.465, .522)),
     'ear.L': ('head', (.068, -.345, .635), (.085, -.345, .69)),
     'lid.L': ('head', (.041, -.392, .609), (.043, -.404, .6165)),
-    'tail1': ('hips', (0, 0.372, 0.428), (0, 0.408, 0.398)),
-    'tail2': ('tail1', (0, 0.408, 0.398), (0, 0.445, 0.335)),
+    'tail1': ('hips', (0, 0.362, 0.424), (0, 0.402, 0.398)),
+    'tail2': ('tail1', (0, 0.402, 0.398), (0, 0.445, 0.335)),
     'tail3': ('tail2', (0, 0.445, 0.335), (0, 0.47, 0.26)),
     'tail4': ('tail3', (0, 0.47, 0.26), (0, 0.515, 0.185)),
     'tail5': ('tail4', (0, 0.515, 0.185), (0, 0.605, 0.14)),
@@ -71,7 +71,7 @@ def tail(bm):
         if not n: break
         loop.append(n[0])
     # close it, then draw the rump smooth
-    H = np.array([v.co for v in loop]); c = H.mean(0); rg = [loop] + [[bm.verts.new(h + (c - h) * t) for h in H] for t in (.35, .7)]; mid = bm.verts.new(c); n = len(loop); f = []
+    H = np.array([v.co for v in loop]); c = H.mean(0); rg = [loop] + [[bm.verts.new(h + (c - h) * t) for h in H] for t in (.5,)]; mid = bm.verts.new(c); n = len(loop); f = []
     for a, b in zip(rg, rg[1:]):
         for j in range(n): f.append(bm.faces.new((a[j], a[(j + 1) % n], b[(j + 1) % n], b[j])))
     f += [bm.faces.new((rg[-1][j], rg[-1][(j + 1) % n], mid)) for j in range(n)]; print('tail hole', n, 'closed'); uv = bm.loops.layers.uv.active
@@ -81,11 +81,11 @@ def tail(bm):
     bmesh.ops.recalc_face_normals(bm, faces=list(set(f) | {g for x in f for e in x.edges for g in e.link_faces}))
     q = [v for v in bm.verts if abs(v.co.x) < .062 and v.co.y > .345 and .33 < v.co.z < .475]
     for _ in range(45): bmesh.ops.smooth_vert(bm, verts=q, factor=.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)
-    n = 12
+    n = 10
     q = np.array([[0, *t] for t in TAIL]); pts = []
     for i in range(len(q) - 1):  # a smooth line through them
         p0, p1, p2, p3 = q[max(i - 1, 0)], q[i], q[i + 1], q[min(i + 2, len(q) - 1)]
-        for t in np.linspace(0, 1, 5)[:-1]: pts.append(.5 * (2 * p1 + (p2 - p0) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (3 * p1 - p0 - 3 * p2 + p3) * t ** 3))
+        for t in np.linspace(0, 1, 4)[:-1]: pts.append(.5 * (2 * p1 + (p2 - p0) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (3 * p1 - p0 - 3 * p2 + p3) * t ** 3))
     pts = np.array(pts + [q[-1]]); D = np.gradient(pts, axis=0); D /= np.linalg.norm(D, axis=1)[:, None]; m = len(pts); rad = np.interp(np.linspace(0, 1, m), [0, .12, .3, .6, .9, 1], [.031, .0255, .0195, .0155, .0115, .0070])
     rows = []; an = np.arange(n) / n * 2 * math.pi
     for k in range(m): nn = np.cross([1, 0, 0], D[k]); rows.append([bm.verts.new(pts[k] + rad[k] * (math.cos(t) * np.array([1, 0, 0]) + math.sin(t) * nn)) for t in an])
@@ -113,6 +113,8 @@ def main(src, out):
     put(o, shape(coords(o)))
     bm = bmesh.new(); bm.from_mesh(m); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-6)
     tag = bm.faces.layers.int.new('part'); new = tail(bm)
+    q = [v for v in bm.verts if abs(v.co.x) < .045 and .10 < v.co.y < .345 and v.co.z < .40]
+    for _ in range(60): bmesh.ops.smooth_vert(bm, verts=q, factor=.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)
     # eyes: their own part, pushed out a little and round
     left = set(bm.verts); comps = []
     while left:
@@ -124,7 +126,7 @@ def main(src, out):
         comps.append(c)
     eyes = {}
     for c in comps:
-        if len(c) < 200:
+        if len(c) < 200 and c[0].co.y < -.3:
             q = np.array([v.co for v in c]); ce = q.mean(0); eyes[np.sign(ce[0])] = ce
             for v in c:
                 for f in v.link_faces: f[tag] = 1
@@ -225,16 +227,44 @@ def main(src, out):
     bpy.ops.wm.save_as_mainfile(filepath=out)
 
 
+def sculpt(P, ear):
+    """the last measured change, over the finished animal: his own proportions. Skin, eyes, teeth, collar and bones all pass through it."""
+    a, b = np.array([0, -.175, .43]), np.array([0, -.325, .565]); u = (b - a) / np.linalg.norm(b - a); P = P.copy(); x, y, z = P.T.copy()
+    # ── belly level to the groin, the chest a little deeper
+    low = np.interp(y, [-.26, -.18, -.06, .06, .12, .18, .24, .30], [0, .010, .012, .018, .028, .044, .040, 0]); tr = smooth(.44, .31, z) * smooth(.215, .25, z) * (1 - smooth(.06, .10, np.abs(x)) * smooth(.16, .24, y)) * (1 - smooth(.075, .10, np.abs(x)) * (1 - smooth(-.17, -.13, y))); P[:, 2] -= low * tr
+    w = smooth(-.16, -.02, y) * (1 - smooth(.18, .30, y)) * smooth(.24, .30, z); P[:, 0] *= 1 + .10 * w
+    # ── a round full thigh
+    for s in (1, -1):
+        r = np.linalg.norm((P - [.09 * s, .33, .36]) * [1, 1, .8], axis=1); w = (1 - smooth(.05, .17, r)) * (np.sign(x) == s) * smooth(.03, .07, np.abs(x)); P[:, 0] += s * .018 * w; P[:, 1] += .016 * w * np.clip((y - .33) / .07, -1, 1)
+    # ── heavier shoulder
+    w = bump(-.17, .13, y) * bump(.36, .15, z); P[:, 0] *= 1 + .12 * w
+    # ── a full throat, the neck as thick as the skull
+    w = bump(.455, .10, z) * smooth(-.20, -.28, y - (z - .455) * -.6) * (1 - smooth(.0, .06, -(y + .39))); P[:, 1] -= .016 * w; P[:, 0] *= 1 + .10 * bump(.48, .10, z) * smooth(-.16, -.24, y) * (1 - smooth(.0, .05, -(y + .36)))
+    # ── head: a wedge, not a block. Narrower skull, flat cheeks, a long deep muzzle, small eyes, tall upright ears
+    hd = smooth(-.03, .05, -(y + .335) + (z - .60) * .45) * smooth(.47, .50, z); mz = smooth(-.405, -.455, y); f = np.interp(z, [.50, .54, .58, .63, .68], [.83, .86, .92, .98, .96]) * (1 - mz) + 1.10 * mz
+    P[:, 0] *= 1 + (f - 1) * hd; P[:, 1] += hd * np.minimum(y + .415, 0) * .26; P[:, 2] += hd * mz * (z - .565) * .10
+    e = np.clip(ear, 0, 1) * smooth(.635, .67, z); P[:, 2] += e * (z - .645) * .42; P[:, 0] -= e * np.sign(x) * (z - .645) * .22; P[:, 1] += e * (y + .345) * .35
+    # the head set close to the shoulders
+    t = (np.c_[x, y, z] - a) @ u / np.linalg.norm(b - a); return P - u * (.036 * smooth(0, 1, t))[:, None]
+
+
 def settle(o, arm):
-    """last: the neck shorter, the head set closer to the shoulders. The painter keeps the coordinates of before (attribute `was`)."""
-    P = coords(o); w = o.data.attributes.new('was', 'FLOAT_VECTOR', 'POINT'); w.data.foreach_set('vector', P.ravel())
-    a, b = np.array([0, -.175, .43]), np.array([0, -.325, .565]); u = (b - a) / np.linalg.norm(b - a)
-    def f(P): t = (P - a) @ u / np.linalg.norm(b - a); return P - u * (.036 * smooth(0, 1, t))[:, None]
-    put(o, f(P)); bpy.context.view_layer.objects.active = arm
+    """last. The painter keeps the coordinates of before (attribute `was`)."""
+    P = coords(o); w = o.data.attributes.new('was', 'FLOAT_VECTOR', 'POINT'); w.data.foreach_set('vector', P.ravel()); names = [g.name for g in o.vertex_groups]; W = rig.weights(o, names); ear = W[:, names.index('ear.L')] + W[:, names.index('ear.R')]
+    pt = np.zeros(len(P), int); fp = np.empty(len(o.data.polygons), int); o.data.attributes['part'].data.foreach_get('value', fp)
+    for p, t in zip(o.data.polygons, fp):
+        for v in p.vertices: pt[v] = t
+    eyes = {s: P[(pt == 1) & (np.sign(P[:, 0]) == s)].mean(0) for s in (1, -1)}
+    for s, e in eyes.items():  # smaller eyes, set in
+        r = np.linalg.norm(P - e, axis=1); k = (1 - smooth(.014, .032, r)) * .24; P = P + (e - P) * k[:, None] * [1, .3, 1.25]
+    put(o, sculpt(P, ear)); bpy.context.view_layer.objects.active = arm
     for x in bpy.data.objects: x.select_set(x is arm)
     bpy.ops.object.mode_set(mode='EDIT')
-    for e in arm.data.edit_bones: h, t = f(np.array([e.head[:], e.tail[:]])); e.head, e.tail = h, t
+    for e in arm.data.edit_bones: h, t = sculpt(np.array([e.head[:], e.tail[:]]), np.array([e.name[:3] == 'ear'] * 2, float)); e.head, e.tail = h, t
     bpy.ops.object.mode_set(mode='OBJECT')
+    import fold; fold.fold(o, arm); Q = coords(o); E = []
+    for s in (1, -1): k = (pt == 1) & (np.sign(Q[:, 0]) == s); E.append((Q[k].mean(0), float(np.ptp(Q[k][:, 0])) / 2))
+    fold.shut(o, E, pt, W[:, names.index('jaw')])
 
 
 def unwrap(o):
@@ -326,7 +356,7 @@ def extras(o, arm, L, up, names, ix):
     def ring(c, u, v, R1, r1, n=10, k=5):
         rr = [[c + (u * math.cos(t) + v * math.sin(t)) * (R1 + r1 * math.cos(q)) + np.cross(u, v) * r1 * math.sin(q) for q in np.linspace(0, 2 * math.pi, k, endpoint=False)] for t in np.linspace(0, 2 * math.pi, n, endpoint=False)]
         V = [p for r in rr for p in r]; F = [(i * k + j, i * k + (j + 1) % k, ((i + 1) % n) * k + (j + 1) % k, ((i + 1) % n) * k + j) for i in range(n) for j in range(k)]; return V, F
-    # the buckle sits low on his right side, the eyelets run up from it (third photograph)
+    # the buckle sits low on his right side, the eyelets run up from it
     s0 = -math.pi / 2 - .62
     for k in range(5):
         if k == 1: continue
@@ -335,6 +365,20 @@ def extras(o, arm, L, up, names, ix):
     for i in range(4):
         q0, q1 = cs[i], cs[(i + 1) % 4]; e = (q1 - q0) / np.linalg.norm(q1 - q0); g = np.cross(e, d); rr = [[q + (g * math.cos(a_) + d * math.sin(a_)) * .0014 for a_ in np.linspace(0, 2 * math.pi, 5, endpoint=False)] for q in (q0 - e * .001, q1 + e * .001)]; V, F = tube(rr); parts.append(part('buckle', V, F, 7, 'neck'))
     p, d = on(math.pi, 0, .004); V, F = ring(p + d * .011, d, sd, .0095, .0013, 14, 5); parts.append(part('ring', V, F, 7, 'neck'))
+    # a patch asleep under the skin of each thigh: lying down it becomes the one round muscle (fold.py)
+    from mathutils.bvhtree import BVHTree
+    tr_ = BVHTree.FromPolygons([tuple(v) for v in P], [tuple(p.vertices) for p in o.data.polygons]); caps = []
+    for sd, s in (('L', 1), ('R', -1)):
+        V, C, F = [], [], []; nr_, na = 6, 16
+        for i in range(nr_ + 1):
+            for j in range(1 if i == 0 else na):
+                r, t = i / nr_, 2 * math.pi * j / na; q = Vector((s * .4, .318 + .050 * r * math.cos(t), .375 + .070 * r * math.sin(t))); h = tr_.ray_cast(q, Vector((-s, 0, 0)))[0]; V.append((h.x - s * .014, q.y, q.z)); C += [s, r, t]
+        at_i = lambda i, j: 0 if i == 0 else 1 + (i - 1) * na + j % na
+        for i in range(nr_):
+            for j in range(na):
+                f = [at_i(i, j), at_i(i + 1, j), at_i(i + 1, j + 1)] + ([at_i(i, j + 1)] if i else []); F.append(f if s < 0 else f[::-1])
+        q = part('cap', V, F, 0, 'thigh.' + sd); q.data.attributes.new('cap', 'FLOAT_VECTOR', 'POINT').data.foreach_set('vector', C); parts.append(q)
+        if q.data.polygons[30].normal.x * s < 0: q.data.flip_normals()
     # weights and join
     M = len(names); Wb = rig.weights(o, names)
     for q in parts:

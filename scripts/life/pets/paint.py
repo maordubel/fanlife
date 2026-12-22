@@ -65,4 +65,11 @@ def material(o, name, col, nrm, rgh):
     def tex(i): n = t.nodes.new('ShaderNodeTexImage'); n.image = i; return n
     t.links.new(tex(col).outputs[0], b.inputs['Base Color']); n = t.nodes.new('ShaderNodeNormalMap'); t.links.new(tex(nrm).outputs[0], n.inputs[1]); t.links.new(n.outputs[0], b.inputs['Normal'])
     s = t.nodes.new('ShaderNodeSeparateColor'); t.links.new(tex(rgh).outputs[0], s.inputs[0]); t.links.new(s.outputs[1], b.inputs['Roughness']); t.links.new(s.outputs[2], b.inputs['Metallic'])
+    # short fur: a warm sheen at the edge of the body and a fringe of hairs instead of a cut line (the game's shader does the same)
+    b.inputs['Sheen Weight'].default_value = .22; b.inputs['Sheen Roughness'].default_value = .45; b.inputs['Sheen Tint'].default_value = (1, .92, .82, 1)
+    N = t.nodes.new; L = t.links.new; lw = N('ShaderNodeLayerWeight'); lw.inputs[0].default_value = .5; tc = N('ShaderNodeTexCoord'); ns = N('ShaderNodeTexNoise'); ns.inputs['Scale'].default_value = 520; ns.inputs['Detail'].default_value = 1; L(tc.outputs['Object'], ns.inputs[0])
+    ad = N('ShaderNodeMath'); ad.operation = 'MULTIPLY_ADD'; L(ns.outputs[0], ad.inputs[0]); ad.inputs[1].default_value = .34; L(lw.outputs['Facing'], ad.inputs[2])
+    mr = N('ShaderNodeMapRange'); L(ad.outputs[0], mr.inputs[0]); mr.inputs[1].default_value = .985; mr.inputs[2].default_value = 1.16; mr.inputs[3].default_value = 1; mr.inputs[4].default_value = 0
+    at = N('ShaderNodeAttribute'); at.attribute_name = 'part'; cp = N('ShaderNodeMath'); cp.operation = 'GREATER_THAN'; cp.inputs[1].default_value = .5; L(at.outputs['Fac'], cp.inputs[0]); mx = N('ShaderNodeMath'); mx.operation = 'MAXIMUM'; L(mr.outputs[0], mx.inputs[0]); L(cp.outputs[0], mx.inputs[1])
+    L(mx.outputs[0], b.inputs['Alpha'])
     o.data.materials.clear(); o.data.materials.append(m); o.data.polygons.foreach_set('material_index', [0] * len(o.data.polygons)); return m

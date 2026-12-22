@@ -54,7 +54,7 @@ def shape(P):
     e = hd * smooth(.292, .302, z); P[:, 2] -= e * (z - .295) * .22; P[:, 0] -= np.sign(x) * e * (z - .295) * .10
     # smaller, almond eyes
     for sx in (1, -1):
-        r = np.hypot(x - .0195 * sx, z - .272); w = (1 - smooth(.013, .030, r)) * smooth(-.262, -.275, y); P[:, 0] += w * (.0195 * sx - x) * .20; P[:, 2] += w * (.272 - z) * .38
+        r = np.hypot(x - .0195 * sx, z - .272); w = (1 - smooth(.013, .030, r)) * smooth(-.262, -.275, y); P[:, 0] += w * (.0195 * sx - x) * .32; P[:, 2] += w * (.272 - z) * .54
     # slimmer trunk, tucked
     b = smooth(-.16, -.10, y) * (1 - smooth(.02, .07, y)) * (z > .1); P[:, 0] *= 1 + .04 * b; P[:, 2] -= .018 * smooth(.20, .13, z) * smooth(-.15, -.08, y) * (1 - smooth(.03, .08, y)) * (np.abs(x) < .06)
     # tail a little fuller
@@ -64,8 +64,13 @@ def shape(P):
     return P
 
 
+EYES = {}
+
+
 def grow(P):
     """a young cat's head is large for her body; the painter keeps the coordinates of before (attribute `was`)"""
+    P = P.copy()
+    for e in EYES.values(): r = np.linalg.norm(P - e, axis=1); k = 1 - smooth(.0125, .027, r); P = P + (e - P) * k[:, None] * [.24, .1, .30]
     c = np.array([0, -.232, .250]); w = smooth(-.01, .03, -(P[:, 1] + .232) + (P[:, 2] - .262) * .3) * (P[:, 2] > .205); return P + (P - c) * (.14 * w)[:, None]
 
 
@@ -77,6 +82,11 @@ def main(src, out):
     if m.has_custom_normals: bpy.ops.mesh.customdata_custom_splitnormals_clear()
     put(o, shape(upright(coords(o))))
     bm = bmesh.new(); bm.from_mesh(m); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-6); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(m); bm.free()
+    # the lining behind the lips goes deeper, so the lighter mesh never lets it through
+    from mathutils.bvhtree import BVHTree
+    P = coords(o); tree = BVHTree.FromPolygons([tuple(v) for v in P], [tuple(p.vertices) for p in m.polygons]); hid = np.zeros(len(P), bool)
+    for i in np.nonzero((P[:, 1] < -.262) & (P[:, 2] > .221) & (P[:, 2] < .243) & (np.abs(P[:, 0]) < .027))[0]: hid[i] = all(tree.ray_cast(Vector(P[i]) + Vector(d) * .0004, Vector(d))[0] is not None for d in ((0, -1, 0), (0, -.8, -.6), (0, -.9, .43), (np.sign(P[i][0]) * .7, -.7, 0)))
+    P[hid, 1] += .007; put(o, P)
     # rounder: one subdivision, then back to a phone's count
     s = o.modifiers.new('s', 'SUBSURF'); s.levels = 1; bpy.ops.object.modifier_apply(modifier='s'); dc = o.modifiers.new('d', 'DECIMATE'); dc.ratio = 13200 / sum(len(p.vertices) - 2 for p in m.polygons); bpy.ops.object.modifier_apply(modifier='d')
     bm = bmesh.new(); bm.from_mesh(m); bmesh.ops.triangulate(bm, faces=bm.faces); tag = bm.faces.layers.int.new('part'); bm.to_mesh(m); bm.free()
@@ -93,8 +103,8 @@ def main(src, out):
     # eyes in the sockets
     parts = []; eyes = {}
     for sx in (1, -1):
-        c = np.array([.0195 * sx, 0, .272]); k = (np.linalg.norm((P - c)[:, [0, 2]], axis=1) < .0135) & (y < -.27); rim = P[k & (np.linalg.norm((P - c)[:, [0, 2]], axis=1) > .0075)]; r = .0100
-        ce = np.array([c[0], np.percentile(rim[:, 1], 45) + r * .80, c[2]]); eyes[sx] = ce; print('eye', sx, ce.round(4))
+        c = np.array([.0195 * sx, 0, .272]); k = (np.linalg.norm((P - c)[:, [0, 2]], axis=1) < .0135) & (y < -.27); rim = P[k & (np.linalg.norm((P - c)[:, [0, 2]], axis=1) > .0075)]; r = .0098
+        ce = np.array([c[0], np.percentile(rim[:, 1], 45) + r * .97, c[2]]); eyes[sx] = ce; print('eye', sx, ce.round(4))
         V, F = [], []
         for i in range(9):
             t = math.pi * i / 16
@@ -103,7 +113,7 @@ def main(src, out):
             for j in range(16): F.append((i * 16 + j, i * 16 + (j + 1) % 16, (i + 1) * 16 + (j + 1) % 16, (i + 1) * 16 + j))
         q = part('eye', V, F, 1, 'head'); q.data.flip_normals() if q.data.polygons[40].normal.dot(Vector(np.mean([V[i] for i in F[40]], 0) - ce)) < 0 else None; parts.append(q)
         d = np.linalg.norm((P - ce) * [.9, .7, 1.1], axis=1); w = (1 - smooth(.0105, .019, d)) * smooth(-.001, .004, z - ce[2]) * (y < -.262); kk = ix['lid.L' if sx > 0 else 'lid.R']; W = W * (1 - w)[:, None]; W[:, kk] += w
-    rig.set_weights(o, W, names); np.savez(out + '.npz', eyeL=eyes[1], eyeR=eyes[-1])
+    EYES.update(eyes); rig.set_weights(o, W, names); np.savez(out + '.npz', eyeL=eyes[1], eyeR=eyes[-1])
     # whiskers: thin, white, curved
     rng = np.random.default_rng(4)
     for sx in (1, -1):
