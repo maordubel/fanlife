@@ -23,7 +23,7 @@ export type StandCtx = {
   /** registers a material as floor people stand on */ floor: (m: THREE.MeshStandardMaterial) => THREE.MeshStandardMaterial
   banned: (hex: string) => boolean
 }
-export type StandDress = {dispose?: () => void; /** the crowd breathes: called every frame; `roar` 0..1 is a goal going in; `eyeZ` where the lens stands; `hero` where he walks (they make way) */ update(t: number, roar?: number, eyeZ?: number, hero?: {x: number; y: number; z: number}, /** where the ball is on the pitch: the net it is in billows */ ball?: {x: number; z: number} | null): void; people: number}
+export type StandDress = {dispose?: () => void; /** the crowd breathes: called every frame; `roar` 0..1 is a goal going in; `eyeZ` where the lens stands; `hero` where he walks (they make way) */ update(t: number, roar?: number, eyeZ?: number, hero?: {x: number; y: number; z: number}, /** where the ball is on the pitch: the net it is in billows */ ball?: {x: number; z: number} | null, /** where the lens stands across the ground */ eyeX?: number): void; people: number}
 /** how far out in the street the lens may be and still see into the ground (the gate, the tunnel): past it the ground's
  *  own front hides every one of its people, and they were drawn all the same (73k triangles, twice with the mirror) */
 export const STAND_SEEN = 30
@@ -145,11 +145,13 @@ export function dressStand(c: StandCtx): StandDress {
   if (c.calendar) {
     const season = terraceSeason(c)
     const calendar = c.calendar
-    return {people: 0, dispose: season.dispose, update(t, roar, eyeZ, hero, ball) {
+    return {people: 0, dispose: season.dispose, update(t, roar, eyeZ, hero, ball, eyeX = 0) {
       orient(c.standView?.()==='ultras')
       billow(t, roar ?? 0, ball)
       const yr = calendar()
-      season.update(t, yr ?? 1988, roar ?? 0, eyeZ === undefined || eyeZ < p.wallZ + STAND_SEEN, c.support?.(), eyeZ === undefined || eyeZ < p.wallZ, hero)
+      // the inside and the street share the map: beside the ground, or before its wall away from the gate, there is no inside
+      const inSet = eyeZ === undefined || (eyeZ < p.wallZ ? Math.abs(eyeX) < 54 : eyeZ < p.wallZ + STAND_SEEN && Math.abs(eyeX) < p.gate.w / 2 + 5)
+      season.update(t, yr ?? 1988, roar ?? 0, inSet, c.support?.(), eyeZ === undefined || eyeZ < p.wallZ, hero)
     }}
   }
   /* the people: three boxes each, instanced by block */

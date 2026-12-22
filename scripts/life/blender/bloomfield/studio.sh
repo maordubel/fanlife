@@ -12,4 +12,4 @@ mkdir -p /tmp/tools && (cd /tmp/tools && npm init -y >/dev/null && npm i --no-au
 GLTFPACK=/tmp/tools/node_modules/.bin/gltfpack node $D/pack.mjs $B $T
 cp -r public/life/bloomfield "$OUT/packed"; cp $T/day.png "$OUT/pictures/"; cp lib/life/hood/bloomfield/day.json lib/life/hood/bloomfield/rails.json lib/life/hood/bloomfield/rows.json "$OUT/"; cp $T/trim-color.png "$OUT/pictures/"
 R() { blender -b --factory-startup -t 0 -P $D/render_pairs.py -- "$OUT/pictures" --trim $T --samples 40 "$@" | grep -E "Error|Trace|TRIS" || true; }
-R --eye gate7 --era terrace --rails white; R --eye street --era terrace --rails red; R --eye terrace --era terrace --day; R --eye gate7-day --era terrace --rails white --day; R --eye gate7-front --era terrace --rails white --day; R --eye ultras --era terrace --day --wide --no-tall; R --eye family --era terrace --day --wide --no-tall
+R --eye street --era terrace --rails red; R --eye terrace --era terrace --day; R --eye gate7-front --era terrace --rails white --day; R --eye family --era terrace --day --wide --no-tall
