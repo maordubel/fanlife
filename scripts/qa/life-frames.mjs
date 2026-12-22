@@ -38,10 +38,14 @@ try {
   /** one conversation, beat by beat. The talk's clock is stepped by hand (Talk.tsx → __talkStep), so every beat is filmed whole */
   const filmTalk = async (page, ev, f) => {
     const t = f.talk, rows = [], imgs = []
+    // a conversation that opened by itself is not the one asked for
+    if (t.say) for (let k = 0; k < 8 && (await ev(() => !!document.querySelector('[data-life="hood-talk"]'))); k++) { await ev(() => document.querySelector('[data-life="hood-talk"] [data-leave]')?.click()); await sleep(1500) }
     await ev(() => { window.__talkStep = {ms: 0} })
     if (t.say) await ev(q => window.__hoodSay?.(q), t.say)
     for (let k = 0; k < 90 && !(await ev(() => !!document.querySelector('[data-life="hood-talk"]'))); k++) await sleep(1000)
     await sleep(3500)
+    // a software renderer is seconds behind a phone: what is landing on the glass is finished before it is filmed
+    const land = async () => { for (let k = 0; k < 3; k++) { await ev(() => { for (const a of document.getAnimations()) if (a.effect?.getComputedTiming().iterations !== Infinity) a.finish() }); await sleep(250) } }
     const look = () => ev(() => { const q = document.querySelector('[data-life="hood-talk"]'); if (!q) return null
       const W = innerWidth, H = innerHeight, rects = [...document.querySelectorAll('[data-life="hood-talk"] :is([data-beat], [data-role], [data-leave], [class*="card"], [class*="choice"]), [class*="lgBars"][data-on="true"] i')].map(e => e.getBoundingClientRect()).filter(b => b.width && b.height)
       let on = 0, all = 0; for (let y = 3; y < H; y += 6) for (let x = 3; x < W; x += 6) { all++; if (rects.some(b => x > b.left && x < b.right && y > b.top && y < b.bottom)) on++ }
@@ -51,6 +55,7 @@ try {
       if (!(await look())) break
       const old = !(await look())?.ix
       if (old) await sleep(5000)
+      await land()
       const shot = await page.screenshot({path: path.join(out, `${f.name}-${String(i + 1).padStart(2, '0')}.png`), timeout: 300000}), now = await look(); if (!now) break
       imgs.push(shot.toString('base64')); rows.push(now)
       if (now.answers.length) await ev(n => { const c = document.querySelectorAll('[data-role]'); c[Math.min(n, c.length - 1)]?.click() }, t.pick?.[asked++] ?? 0)
@@ -60,7 +65,7 @@ try {
     }
     const w = f.w ?? 390, c = await browser.newContext(), p = await c.newPage(); await p.setViewportSize({width: Math.min(6, imgs.length || 1) * (w + 8), height: 100})
     await p.setContent(`<body style="margin:0;background:#111;display:flex;flex-wrap:wrap;gap:8px">${imgs.map(x => `<img src="data:image/png;base64,${x}" style="width:${w}px">`).join('')}`); await p.waitForTimeout(500)
-    await p.screenshot({path: path.join(out, `${f.name}-sheet.jpg`), type: 'jpeg', quality: 86, fullPage: true}); await c.close()
+    await p.screenshot({path: path.join(out, `${f.name}-sheet.jpg`), type: 'jpeg', quality: 86, fullPage: true, timeout: 300000}); await c.close()
     return rows
   }
   const film = async f => {
@@ -102,13 +107,16 @@ try {
       for (let k = 0; !f.play && k < 40; k++) {
         const o = await ev(() => ({sc: window.__hoodShell.screen, over: !!document.querySelector('[data-life="hood-talk"], [role="dialog"]:not([data-life="report-panel"])')}))
         if (o?.sc === 'playing' && !o.over) break
-        await ev(() => { [...document.querySelectorAll('button')].filter(b => b.offsetParent).find(b => /not now|continue|got it|skip|carry on|walk on|back to the street|later|close|resume/i.test(b.textContent || ''))?.click() })
+        await ev(() => { [...document.querySelectorAll('button')].filter(b => b.offsetParent).find(b => /not now|continue|got it|skip|carry on|walk on|back to the street|later|close|resume/i.test(b.textContent || ''))?.click()
+          // the same in any other language: by what the button is, not by its words
+          const q = s => document.querySelector(s), box = [...document.querySelectorAll('[role="dialog"]:not([data-life="report-panel"]):not([data-life="hood-talk"])')].at(-1), bs = box ? [...box.querySelectorAll('button')].filter(b => b.offsetParent) : []
+          ;(q('[class*="lgFilmSkip"]') ?? q('[data-life="hood-talk"] [data-leave]') ?? bs.find(b => b.dataset.primary === 'true') ?? bs.at(-1))?.click() })
         await sleep(1200)
       }
       if (f.js) await ev(js => { const H = window.__hood, at = new Function('H', `return (${js})`)(H); if (at) { const s = H.sim; s.x = at.x; s.z = at.z; s.vx = 0; s.vz = 0; if (at.heading !== undefined) s.heading = at.heading } }, f.js)
       await sleep(f.wait ?? 9000)
       if (f.ui === false) await page.addStyleTag({content: 'body *:not(:has(canvas)):not(canvas){visibility:hidden!important}'})
-      if (f.talk) { rep.push({name: f.name, lang: f.lang, talk: await filmTalk(page, ev, f), errors}); return }
+      if (f.talk) { const talk = await filmTalk(page, ev, f), state = talk.length ? undefined : await ev(() => ({screen: window.__hoodShell.screen, boxes: [...document.querySelectorAll('[role="dialog"]')].map(b => (b.dataset.life ?? '') + ' ' + (b.textContent ?? '').slice(0, 120))})); if (!talk.length) await page.screenshot({path: path.join(out, `${f.name}-stuck.png`), timeout: 300000}).catch(() => {}); rep.push({name: f.name, lang: f.lang, talk, state, errors}); return }
       await page.screenshot({path: path.join(out, `${f.name}.png`), timeout: 300000})
       const info = await ev(() => { const c = [...document.querySelectorAll('canvas')].sort((a, b) => b.width * b.height - a.width * a.height)[0], s = window.__hood.sim; return {canvas: c && [c.width, c.height], at: {x: s.x, z: s.z, heading: s.heading}, gl: window.__hoodGl?.()} })
       rep.push({...f, ...info, errors})
