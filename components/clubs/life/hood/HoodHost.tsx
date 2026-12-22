@@ -174,6 +174,8 @@ import {CINE_AGE, CINE_NIGHT, CINE_SKIP_AFTER, cineFilm, cineFor} from '@/lib/li
 import {carOwner, carPaint, homeCar, mayDrive, pedalsOf, roadsOf, stepCar, stepOut, wheelAt, kmh, type CarState} from '@/lib/life/hood/drive'
 import {CinemaLayer, type CinemaHandle} from './CinemaLayer'
 import {gateNumber, GATE_MISSIONS, halfTicket} from '@/lib/life/hood/cinema/gate'
+import {AWAY_FEEL, inStrip, KEPT, keepToGate, layStrip, mayLeave, openStrip, stripGate, stripStart, throughGate} from '@/lib/life/hood/away/way'
+import type {AwayGround} from '@/lib/life/hood/away/ground'
 import {atStreetGate, districtGates as groundGates, doorGates, gateLanding} from '@/lib/life/hood/district/standGates'
 import {groundEra} from '@/lib/life/hood/district/groundEra'
 import {gatedKey} from '@/lib/life/hood/story/tracks/scenes'
@@ -265,7 +267,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
   const [canRestore,setCanRestore]=useState(false)
   const discoverCity = process.env.NEXT_PUBLIC_LIFE_DIRECTION !== 'off' && !!district && (club.id==='hapoel-tel-aviv' || club.id==='panathinaikos')
   // the street with every story plan laid in once (story/play.ts): the picture is built once, the story moves through it
-  const sl = useMemo(() => storyLevel(district ? cityLevel(hoodLevel(club, seed), district, seed) : hoodLevel(club, seed)), [club, seed, district])
+  const sl = useMemo(() => { const l = district ? cityLevel(hoodLevel(club, seed), district, seed) : hoodLevel(club, seed); return storyLevel(club.away && Object.keys(club.away).length ? layStrip(l) : l) }, [club, seed, district])
   // the city's bus (lib/life/hood/district/bus.ts): the stop he stands at, and the ride he is on
   const busLine = sl.level.hood?.city?.district.bus ?? null, busCum = useMemo(() => busLine ? cumOf(busLine.line) : [], [busLine])
   // the real district's sights (district/sights.ts): each says its line once, the first time he comes to it; the sea's
@@ -1662,6 +1664,50 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
     // the match cut: from the gate to the tunnel's mouth, the walkway a step ahead
     const at = gateLanding(sp); run.sim.x = at.x; run.sim.z = at.z; run.sim.heading = at.heading; run.sim.vx = 0; run.sim.vz = 0
   }
+  /**
+   * A NIGHT AWAY FROM HOME (rule life-three-away-grounds): the supporters meet at the ground, a cut puts him on the road to
+   * the other one, he walks it to the visitors' gate and comes out in the visitors' end. The place he stands in is read
+   * from where he is, so nothing here outlives a reload: he is back in the street, his night still open.
+   */
+  const awayRef = useRef<{night: string; ground: AwayGround; rival: {p: string; s: string}; phase: 'soon' | 'road' | 'in' | 'gone'; whistle: number | null; first: boolean; open: boolean; said: number; until: number} | null>(null)
+  const [dip, setDip] = useState(0)
+  const awayLine = (k: string, ms = 3600) => showBanner('minor', hoodWord(`hood.away.${k}`), hoodWord(`hood.away.${k}.sub`), ms)
+  const awayGo = (phase: 'road' | 'in') => {
+    const a = awayRef.current, run = runRef.current, st = level.hood?.awayStrip, sp = level.hood?.stand; if (!a || !run || !st || !sp) return
+    const at = phase === 'road' ? (openStrip(st, a.ground), stripStart(st)) : gateLanding(sp)
+    a.phase = phase; setDip(d => d + 1); run.sim.x = at.x; run.sim.z = at.z; run.sim.heading = at.heading; run.sim.vx = 0; run.sim.vz = 0
+    if (phase === 'in') { routeRef.current = {night: a.night, locked: true, called: true}; setRouteNow(null) }
+    cue(phase === 'road' ? (a.ground === 'quarter' ? 'car-door' : 'bus-door') : 'door')
+    window.setTimeout(() => awayLine(`${a.ground}.${phase === 'road' ? 'road' : 'gate'}`), phase === 'road' ? 700 : 500)
+  }
+  /** tonight's away ground, six times a second: true while the night is away and past the meeting place (the home gates sleep) */
+  const awayStep = (sim: Sim, playing: boolean): boolean => {
+    const sp = level.hood?.stand, st = level.hood?.awayStrip; if (!sp || !st || !club.away) return false
+    const ps = playRef.current, tn = ps.state.day === MATCHDAY ? tonight() : null, n = tn ? club.away[tn.of] ?? null : null; let a = awayRef.current
+    const road = inStrip(st, sim.x, sim.z), stand = inStand(sp, sim.x, sim.z) || atBarrier(sp, sim.x, sim.z)
+    if (a && ((a.phase === 'road' && !road) || (a.phase === 'in' && !stand) || (a.phase === 'soon' && a.night !== tn?.of))) a = awayRef.current = a.phase === 'soon' ? null : {...a, phase: 'gone'}
+    if (a?.phase === 'gone' && a.night !== tn?.of) a = awayRef.current = null
+    if (!a && n && tn) a = awayRef.current = {night: tn.of, ground: n.ground, rival: n.rival, phase: 'soon', whistle: null, first: false, open: false, said: -9, until: 0}
+    // left on the road with no night to walk to (a day that turned over there): back at the meeting place
+    if (road && a?.phase !== 'road') { const g = level.hood!.places.find(q => q.id === 'ground'); if (g) { const q = standSpot(level, g.x, g.z); sim.x = q.x; sim.z = q.z } return false }
+    if (!a || a.phase === 'gone') return a?.phase === 'gone' && !stand
+    if (a.phase === 'soon') {
+      const run = runRef.current!, j = run.level.hood!.jobs[0], g = level.hood!.places.find(q => q.id === 'ground'), mm = missionById(a.night)
+      const walkIn = !!mm && !!j && ps.plan?.split('/')[0] === a.night && nightAtEnd(run.level, mm, ps.plan?.split('/')[1]) === 'barrier' && run.job === 'active' && sim.step >= j.from + j.steps - 1
+      const near = !!g && Math.hypot(sim.x - g.x, sim.z - g.z) < 5, door = sim.z < sp.wallZ && inTunnel(sp, sim.x, sim.z)
+      if (playing && !filmRef.current && !busRef.current && !carRef.current?.driving && ((walkIn && near) || door) && stageRef.current?.awayReady?.(a.ground)) { awayGo('road'); return true }
+      return false
+    }
+    if (a.phase === 'road') { if (throughGate(st, sim.z)) awayGo('in'); return true }
+    // in the end: the first sight of the pitch, the whistle, and the wait behind it
+    if (!a.first && onWalkway(sp, sim.x, sim.z)) { a.first = true; awayLine(`${a.ground}.first`); cue('swell') }
+    const L = liveM.current; if (a.whistle === null && L && L.of === a.night && L.t0 !== null && sim.t - L.t0 >= L.tl.seconds) a.whistle = sim.t
+    const since = a.whistle === null ? null : sim.t - a.whistle
+    if (inTunnel(sp, sim.x, sim.z) && sim.z > sp.wallZ - 3.5 && !mayLeave(a.ground, since)) { sim.z = sp.wallZ - 4; sim.vx = 0; sim.vz = 0; if (sim.t - a.said > 7) { a.said = sim.t; cue('clang'); awayLine(`${a.ground}.kept`) } }
+    if (KEPT[a.ground] > 0 && !a.open && since !== null && since >= KEPT[a.ground]) { a.open = true; if (a.said > 0) { cue('turnstile'); showBanner('minor', hoodWord('hood.away.open'), hoodWord('hood.away.open.sub'), 3200) } }
+    if (sim.z > sp.wallZ - 0.6) { a.phase = 'gone'; setDip(d => d + 1); const g = level.hood!.places.find(q => q.id === 'ground'); if (g) { const q = standSpot(level, g.x, g.z); sim.x = q.x; sim.z = q.z; sim.heading = 0; sim.vx = 0; sim.vz = 0 } awayLine('home'); return true }
+    return true
+  }
   /** an act is over: what it left lands on the life (its flags, the grade, a keep when it makes one); the street goes on */
   const actDone = useCallback((r: ActResult) => {
     if (cinemaAct.current) { cinemaRef.current?.push(actCut(cinemaAct.current, 'out')); cinemaAct.current = null }
@@ -1802,7 +1848,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
         await new Promise<void>(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)))
         if (!alive) return
       }
-      try { const mk = (q: Quality) => createStage({standView:()=>standMode.current, terraceCalendar: () => yearRef.current ?? level.hood?.year ?? 1990, terraceCue: () => terraceCue.current, canvas, level, spec, skin: club.skin, quality: q, reduced: reducedStage, gateLabel: club.skin.strings.gate ?? club.skin.strings.ground ?? '', people: ok ? 'human' : 'classic'}); let st: Stage; try { st = mk(qualityEff) } catch (e) { if (qualityEff === 'lite') throw e; if (probe) console.error('life:stage high', e); try { canvas.getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext() } catch { /* already gone */ } if (alive) setGpuDown(true); return /* the light street is built on a fresh canvas (the key below), never on this one's spent context */ } stageRef.current = st; st.resize(canvas.clientWidth || window.innerWidth, canvas.clientHeight || window.innerHeight); setBootK(0.55)
+      try { const mk = (q: Quality) => createStage({away: () => { const a = awayRef.current; return a && a.phase !== 'gone' ? {ground: a.ground, rival: a.rival, phase: a.phase} : null }, standView:()=>standMode.current, terraceCalendar: () => yearRef.current ?? level.hood?.year ?? 1990, terraceCue: () => terraceCue.current, canvas, level, spec, skin: club.skin, quality: q, reduced: reducedStage, gateLabel: club.skin.strings.gate ?? club.skin.strings.ground ?? '', people: ok ? 'human' : 'classic'}); let st: Stage; try { st = mk(qualityEff) } catch (e) { if (qualityEff === 'lite') throw e; if (probe) console.error('life:stage high', e); try { canvas.getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext() } catch { /* already gone */ } if (alive) setGpuDown(true); return /* the light street is built on a fresh canvas (the key below), never on this one's spent context */ } stageRef.current = st; st.resize(canvas.clientWidth || window.innerWidth, canvas.clientHeight || window.innerHeight); setBootK(0.55)
         // every texture uploaded and every program built behind the boot card, so nothing compiles while he walks
         const t0 = performance.now()
         // (the QA stand's `nowarm=1` keeps the old way, to measure against)
@@ -2101,12 +2147,14 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
           if (sp && fno % 10 === 0 && scr === 'playing') {
             const sec = Lc && Lc.t0 !== null ? sim.t - Lc.t0 : -1, on = Lc && sec >= 0 && sec < Lc.tl.seconds && !matchEnd.current && (inStand(sp, sim.x, sim.z) || atBarrier(sp, sim.x, sim.z))
             setMatchMin(m0 => { const m1 = on && Lc ? minuteAt(sec, Lc.tl.seconds) : null; return m0 === m1 ? m0 : m1 }) } }
+        if (awayRef.current?.phase === 'road' && level.hood?.awayStrip) keepToGate(level.hood.awayStrip, awayRef.current.ground, sim)
         // U14 / U15: on a matchday the walkway is the terrace and the tunnel is the concourse (terrace.ts, concourse.ts)
         if (fno % 10 === 0) { const Lz = liveM.current, crowd = !!Lz || playRef.current.state.day === MATCHDAY, z = sp && crowd ? (onWalkway(sp, sim.x, sim.z) ? 'walkway' as const : inTunnel(sp, sim.x, sim.z) ? 'tunnel' as const : null) : null
           // the playable door in the shut years (groundEra.ts): the gate is fenced, so he stays on the street side of it
           if (sp && scr === 'playing' && groundShut() && sim.z < sp.wallZ && inTunnel(sp, sim.x, sim.z)) { sim.z = sp.wallZ + 1.5; sim.vx = 0; sim.vz = 0; sim.heading = 0 }
           // the two routes in (standRoute.ts): settled in the street, fixed at the gate he walks through
-          if (sp && crowd) { const st0 = playRef.current.state, night = Lz?.of ?? `w${st0.week}d${st0.day}`
+          const awayOn = !!sp && awayStep(sim, scr === 'playing')
+          if (sp && crowd && !awayOn) { const st0 = playRef.current.state, night = Lz?.of ?? `w${st0.week}d${st0.day}`
             if (routeRef.current?.night !== night) { routeRef.current = {night, locked: false, called: false}; setRouteNow(null) }
             const rt = routeRef.current
             if (!rt.locked) {
@@ -2132,7 +2180,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
                 else enterRoute(gates.door ?? standMode.current, night) }
             } }
           // no crowd today: no route, so neither its tag nor its sound reaches the empty stand
-          else if (routeRef.current) { routeRef.current = null; setRouteNow(null) }
+          else if (routeRef.current && !awayOn) { routeRef.current = null; setRouteNow(null) }
           { const ig = !!sp && (inStand(sp, sim.x, sim.z) || atBarrier(sp, sim.x, sim.z)); setInGround(v => v === ig ? v : ig) }
           setStandZone(z0 => (z0 === z ? z0 : z)); if (z === 'walkway' || !sp) walkInRef.current = null } }
       // after school hours nobody is in the yard: its children leave the level too (a stander is solid in the sim)
@@ -2208,7 +2256,9 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
         const g = level.goal, sc = soundScene({clock: clockRef.current, toGround: Math.hypot(sim.x - g.x, sim.z - g.z), matchday: playRef.current.state.day === 6, speed: sim.speed, sprinting: sim.sprinting, covered: isFull(scr) || isCrane(scr), talking: scr === 'dialogue', room: rk, town: townOfClub(club.id)})
         snd?.room(sc.room?.name ?? null, sc.room?.level ?? 0); snd?.loop('street', sc.street.name, sc.street.level); snd?.loop('ground', sc.ground?.name ?? null, sc.ground?.level ?? 0); snd?.loop('stand', sc.stand?.name ?? null, sc.stand?.level ?? 0)
         // the stand's own sound under the crowd (standRoute.ts): the long side claps, the end has its voice
-        { const rr = routeRef.current?.locked ? standRoute(club.id, standMode.current) : null; snd?.loop('route', rr && rk === 'stand' ? rr.bed : null, rr && rk === 'stand' ? 0.24 : 0) }
+        { const rr = routeRef.current?.locked ? standRoute(club.id, standMode.current) : null; const aw = awayRef.current?.phase === 'in' && rk === 'stand' ? AWAY_FEEL[awayRef.current.ground] : awayRef.current?.phase === 'road' ? {ours: 0, theirs: AWAY_FEEL[awayRef.current.ground].road} : null
+          // away, their ground's noise is the bed and our end sings over it (AWAY_FEEL); at home the stand's own voice
+          snd?.loop('route', aw ? 'crowd-real-build' : rr && rk === 'stand' ? rr.bed : null, aw ? aw.theirs : rr && rk === 'stand' ? 0.24 : 0); snd?.loop('ours', aw && aw.ours ? 'crowd-claps' : null, aw?.ours ?? 0) }
         if (crowdRose(crowdWas, sc.ground?.level ?? 0) && !(level.hood?.stand && sim.z < level.hood.stand.wallZ)) caption('crowd'); crowdWas = sc.ground?.level ?? 0
         // through the gate on a matchday: the stub torn, the bar's clack, and the ground opens up (matchday audit 18.12.2026: the turnstile was a box)
         { const inside = !!level.hood?.stand && sim.z < level.hood.stand.wallZ
@@ -2236,9 +2286,9 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
         // (lost: no progress for a while, and the way is shown to the one who has something for him: guide.ts)
         const tg0 = hudTarget(run, waypointRef.current, fm && (level.hood?.city || tracksGiver({done: playRef.current.state.done.length, looking: lookingRef.current, giver: fm.giver}) || isLost(guideRef.current)) ? fm.giver : null)
         // the waypoint points to the night's gate (rule life-stand-gates): the end's own gate when the night is the end's; the other stays open
-        const gp0 = level.hood?.places.find(q => q.id === 'ground'), tg = tg0 && extraGate && gp0 && routeRef.current && !routeRef.current.locked && standMode.current === extraGate.stand && Math.hypot(tg0.x - gp0.x, tg0.z - gp0.z) < gp0.r ? {...tg0, x: extraGate.x, z: extraGate.z} : tg0
+        const gp0 = level.hood?.places.find(q => q.id === 'ground'), tg = tg0 && extraGate && gp0 && routeRef.current && !routeRef.current.locked && standMode.current === extraGate.stand && Math.hypot(tg0.x - gp0.x, tg0.z - gp0.z) < gp0.r ? {...tg0, x: extraGate.x, z: extraGate.z} : awayRef.current?.phase === 'road' && level.hood?.awayStrip ? {kind: 'step' as const, ...stripGate(level.hood.awayStrip)} : tg0
         // the way there goes round corners and through doors (steer.ts → wayTo); the arrow turns with the PICTURE, not with him
-        const path = level.hood?.city && tg ? routeTo(level, sim, tg) : null
+        const path = level.hood?.city && tg && awayRef.current?.phase !== 'road' ? routeTo(level, sim, tg) : null
         // Look along the next few metres. Keep the existing doorway and obstacle
         // detours; aiming at a faraway destination can lead straight into a wall.
         const via = path?.find((p, i) => i > 0 && Math.hypot(p.x - sim.x, p.z - sim.z) >= 4)
@@ -3022,6 +3072,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
           onEnter={() => { const sp = level.hood?.stand; if (!sp) return; walkInRef.current = walkwaySpot(sp); showBanner('minor', w(view.enter.key)) }} />
       })()}
       {/* the stand he came in by (standRoute.ts): its gate and where it is round the pitch, the first thing on the glass inside */}
+      {dip > 0 && <div key={dip} className={css.lgDip} aria-hidden="true" />}
       {routeNow && inGround && screen === 'playing' && <div className={css.lgGlass + ' ' + css.lgStandRoute} role="status" data-life="hood-stand-route" data-stand={routeNow.stand} data-zone={routeNow.zone}>{w(routeNow.label, {gate: routeNow.gate ?? '', end: endName ?? ''})}</div>}
       {matchMin !== null && screen === 'playing' && <div className={css.lgGlass + ' ' + css.lgMatchClock} role="status" data-life="hood-match-clock" data-staged={liveM.current?.tl.order !== 'recorded'}>{w('hood.md.clock', {minute: String(matchMin)})}{liveM.current && liveM.current.tl.order !== 'recorded' && <small title={w('hood.md.clock.staged.label')} aria-label={w('hood.md.clock.staged.label')}>{w('hood.md.clock.staged')}</small>}</div>}
       {screen === 'film' && cine && <Cine w={w} film={cine.film} dress={cine.dress} year={cine.year} heroTop={cine.heroTop} club={club.id} lite={qualityEff === 'lite'} reduced={reducedEff} crest={club.things?.crest ?? null}

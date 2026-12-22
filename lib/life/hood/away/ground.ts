@@ -24,11 +24,12 @@ export type GroundClub = {id: string; /** the club's own ground, every name it i
 export type GroundNight = Pick<ArchiveRef, 'title' | 'hint' | 'on'> & {match?: ArchiveRef['match']
   /** the venue, only where a record names it */ venue?: string | null
   /** the record itself says the ground was neutral */ neutral?: boolean
+  /** the stage of the competition as the record of the match or of its goals writes it, in the record's own language */ stage?: string | null
   sport?: string | null}
 
 const fold = (s: string): string => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/ı/g, 'i').replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
 const CONTINENTAL = /\b(uefa|europa|european|champions league|conference league|cup winners|intertoto|caf|fifa|club world cup|mitropa|balkans?)\b/
-const FINAL = /\bfinals?\b/, NOT_FINAL = /\b(semi|quarter|half|1 2|1 4|ceyrek|yari) finals?\b/g
+const FINAL = /\bfinals?\b|(?:^| )גמר(?: |$)/, NOT_FINAL = /\b(semi|quarter|half|1 2|1 4|ceyrek|yari) finals?\b|(?:^| )(?:חצי|רבע|שמינית) גמר(?= |$)/g
 const LEGS = /\b(leg|legs)\b/
 /** the big open grounds the records name (a track round the pitch, or a bowl built for finals) */
 const BIG_OPEN = /\b(ramat gan|olympic stadium|olimpico|olimpiyat|hampden|ibrox)\b/
@@ -58,7 +59,7 @@ export function groundPick(club: GroundClub, night: GroundNight | null | undefin
   if (!night) return {ground: 'home', why: 'home'}
   const m = night.match ?? null
   if (night.sport === 'basketball' || (m && m.homeGoals + m.awayGoals > 60)) return {ground: null, why: 'hall'}
-  const comp = fold(`${night.hint ?? ''} ${night.title} ${m?.note ?? ''}`), venue = venueOf(night)
+  const comp = fold(`${night.hint ?? ''} ${night.title} ${m?.note ?? ''} ${night.stage ?? ''}`), venue = venueOf(night)
   const continental = CONTINENTAL.test(comp), side = m?.us ?? sideOf(night.title, club.names)
   const isFinal = FINAL.test(comp.replace(NOT_FINAL, ' ')) && !LEGS.test(comp)
   const v = venue ? fold(venue) : null, own = !!v && club.grounds.some(g => { const k = fold(g); return !!k && (v.includes(k) || k.includes(v)) })

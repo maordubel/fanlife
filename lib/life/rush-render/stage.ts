@@ -54,6 +54,8 @@ import {hallCamera} from './look/hallBowl'
 import {hallHeight, inHall} from '@/lib/life/hood/places/hall'
 import {dressThresholds, type Doorway, type Thresholds} from './look/thresholds'
 import {standHeight} from '@/lib/life/hood/places/stand'
+import {AWAY_FEEL} from '@/lib/life/hood/away/way'
+import {awaySet, type AwaySet} from './look/awayGround'
 import {dressHood, type HoodDress, type TalkDir} from './hood'
 import {createArena} from './acts/arena'
 import {dressLife, type LifeDress} from './life'
@@ -119,6 +121,8 @@ export type View = {hall?: import('../hood/places/hallStory').HallFrame; cam: 'c
   /** the night's match at the ground (liveMatch.ts): its timeline and the second of it now; the pitch plays it (pitchPlay.ts) */ match?: {tl: import('../hood/liveMatch').Timeline; sec: number} | null
   /** the street's small lives, stepped by the host (it knows the player's presses) */ amb?: AmbState | null; /** who he is to the street right now (streetBrain.ts): the passers-by ask it as he comes near */ street?: StreetCtx | null}}
 export type Stage = {
+  /** tonight's away ground is built, so the cut to it never shows an empty place (look/awayGround.ts) */
+  awayReady?(ground: import('../hood/away/ground').AwayGround): boolean
   render(sim: Sim, view: View, dt: number): void
   resize(w: number, h: number): void
   /** a world point on the glass, for the speech bubbles (DOM, never canvas text) */
@@ -226,7 +230,7 @@ let addGen = 0
 { const P = THREE.Object3D.prototype as THREE.Object3D & {__lifeAdd?: boolean}
   if (!P.__lifeAdd) { const orig = P.add; P.add = function (this: THREE.Object3D, ...a: THREE.Object3D[]) { addGen++; return orig.apply(this, a) }; P.__lifeAdd = true } }
 
-export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCalendar?: () => number | null; terraceCue?: () => {time:number;section:number;level:number}; canvas: HTMLCanvasElement; level: Level; spec: MissionSpec; skin: VoxelSkin; quality: Quality; reduced: boolean; gateLabel: string; /** the hood's people: skinned humans when the kit is loaded (the default), or the code-built figures */ people?: 'human' | 'classic'}): Stage {
+export function createStage(o: {/** tonight's away ground, when the night is played on one (look/awayGround.ts) */ away?: () => import('./look/awayGround').AwayNow | null; standView?: () => 'family' | 'ultras'; terraceCalendar?: () => number | null; terraceCue?: () => {time:number;section:number;level:number}; canvas: HTMLCanvasElement; level: Level; spec: MissionSpec; skin: VoxelSkin; quality: Quality; reduced: boolean; gateLabel: string; /** the hood's people: skinned humans when the kit is loaded (the default), or the code-built figures */ people?: 'human' | 'classic'}): Stage {
   const {canvas, level, spec, skin, quality, reduced} = o
   const realCity = level.place === 'street' && !!level.hood?.city?.district
   const cityClub = level.hood?.city?.district.club
@@ -473,6 +477,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   let bowl: THREE.Object3D | null = null
   let standDress: {dispose?: () => void; update(t: number, roar?: number, eyeZ?: number, hero?: {x: number; y: number; z: number}, ball?: {x: number; z: number} | null): void} | null = null, roarK = 0, surge = SURGE0
   let pitchMen: ((m: {tl: import('../hood/liveMatch').Timeline; sec: number} | null | undefined, t: number) => import('../hood/pitchPlay').PitchFrame | null) | null = null
+  /** the three away grounds (rule life-three-away-grounds): a club with no night away never makes one */
+  let awayS: AwaySet | null = null, menAt: {home: THREE.Group; men: THREE.Object3D[]; paint: (rival: string | null) => void} | null = null
   const addGround = (z: number, wallZ: number) => {
     // the inside of the ground is real beyond the gate (look/stand.ts): the bowl stands round it, a little further back
     const inside = level.hood?.stand ?? null
@@ -504,6 +510,10 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
         for (let i = 0; i < 22; i++) bodies.setColorAt(i, C(i < 11 ? (i === 0 ? '#3a8f5a' : ours) : (i === 11 ? '#c9a23a' : theirs)))
         const ballM = new THREE.Mesh(keep(new THREE.IcosahedronGeometry(0.22, 1)), keep(std('#f4f2ec', {roughness: 0.5})))
         bodies.visible = heads.visible = ballM.visible = false; bodies.frustumCulled = heads.frustumCulled = false; matchField.add(bodies, heads, ballM)
+        if (level.hood?.awayStrip) {
+          awayS = awaySet({scene, plan: inside, strip: level.hood.awayStrip, skin, allowed: h => !bannedColour(h, skin), lite, seed: spec.seed})
+          menAt = {home: matchField, men: [bodies, heads, ballM], paint: h => { for (let i = 12; i < 22; i++) bodies.setColorAt(i, C(h ?? theirs)); if (bodies.instanceColor) bodies.instanceColor.needsUpdate = true }}
+        }
         let played: {tl: object; p: import('../hood/pitchPlay').PitchPlay} | null = null
         pitchMen = (m, t) => {
           const on = !!m && m.sec >= 0; bodies.visible = heads.visible = ballM.visible = on
@@ -1439,6 +1449,9 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   const chest = new THREE.Vector3(), viewDir = new THREE.Vector3()
   // the marks on the ground at his feet that point the way (three chevrons; a game mark, so the day never tints them)
   const wayMarks: THREE.Mesh[] = []
+  // on an away night only people, the marks at his feet and the light stay of the street's picture (look/awayGround.ts)
+  const bodyOf = new WeakMap<THREE.Object3D, boolean>()
+  const isBody = (x: THREE.Object3D): boolean => { let b = bodyOf.get(x); if (b === undefined) { b = standers.has(x) || crowd.includes(x as THREE.InstancedMesh) || x === plainFar?.mesh || wayMarks.includes(x as THREE.Mesh); if (!b) x.traverse(c => { if ((c as THREE.SkinnedMesh).isSkinnedMesh) b = true }); if (b || x.children.length) bodyOf.set(x, b) } return b }
   { const g = keep(new THREE.BufferGeometry()); g.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0.42, 0.34, 0, -0.08, 0.2, 0, -0.2, 0, 0, 0.12, -0.2, 0, -0.2, -0.34, 0, -0.08], 3)); g.setIndex([0, 1, 3, 1, 2, 3, 0, 3, 5, 3, 4, 5]); g.computeVertexNormals()
     const col = new THREE.Color(bannedColour(skin.p, skin) ? '#ffffff' : skin.p).lerp(new THREE.Color('#ffffff'), 0.55)
     for (let i = 0; i < 3; i++) { const m = new THREE.Mesh(g, keep(new THREE.MeshBasicMaterial({color: col, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide}))); m.userData.dayFixed = true; m.renderOrder = 3; m.visible = false; scene.add(m); wayMarks.push(m) } }
@@ -1512,7 +1525,9 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       // the end's song as he arrives on a match scene, owed until the lens has the stand in view, then three seconds of it (held.ts)
       surge = surgeTick(surge, {want: !!view.hood?.surge, seen: standSeen(cam.position.z, level.hood?.stand?.wallZ, STAND_SEEN), dt})
       const up = crowdUp({goal: (view.film?.id === 'the-goal' && view.film.shot >= 1) || ourGoal, danger: pf ? pf.danger : 0, chant: view.hood?.chant ?? 0, surge: surge.on})
-      roarK += (up - roarK) * Math.min(1, dt * (up > 0.5 ? 9 : 1.2)); standDress?.update(t, roarK, cam.position.z, {x: sim.x, y: hero.position.y, z: sim.z}, pf?.ball ?? null) }
+      roarK += (up - roarK) * Math.min(1, dt * (up > 0.5 ? 9 : 1.2)); if (!awayS?.on() || awayS.on()?.phase === 'soon') standDress?.update(t, roarK, cam.position.z, {x: sim.x, y: hero.position.y, z: sim.z}, pf?.ball ?? null)
+      if (awayS) { awayS.update(o.away?.() ?? null, t, roarK, sim)
+        const an = awayS.on(), at = an ? awayS.field : menAt!.home; if (menAt!.men[0]!.parent !== at) { at.add(...menAt!.men); menAt!.paint(an && !bannedColour(an.rival.p, skin) ? an.rival.p : null) } } }
     duskDress?.matchday?.(!!view.hood?.matchday)
     districtDress?.matchday?.(!!view.hood?.matchday)
     if (day) { day.set(clock); if (--scanIn <= 0) { scanIn = 120; day.scan(); detail?.scan(); skipList = null; warmNew() } }
@@ -2258,7 +2273,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
         standK += ((onW ? 1 : 0) - standK) * Math.min(1, dt * 2.5)
         if (standK > 0.01 && sp0) { const toPitch = Math.max(0, -fz) // facing the pitch (−z): how much
           const e = standK * toPitch, py = sp0.pitch.y + 1.5, far = sim.z - (sp0.walkway.z0 - sp0.pitch.z1) - 12
-          rigLook.lerp(tmp2.set(sim.x + fx * 14, py, far), e * 0.85); cam.position.y += e * STAND_CAMERA[o.standView?.() ?? 'family'] } }
+          rigLook.lerp(tmp2.set(sim.x + fx * 14, py, far), e * 0.85); cam.position.y += e * (awayS?.on() ? AWAY_FEEL[awayS.on()!.ground].lift : STAND_CAMERA[o.standView?.() ?? 'family']) } }
+      awayS?.keepLens(cam, sim)
       // (with the arm well in, the lens looks at him, not past him: his head and shoulders stay in the picture)
       if (hmIn && armK < 0.999) { const kk = THREE.MathUtils.clamp((armK - 0.6) / 0.4, 0, 1), my = hero.position.y + (child ? 1.05 : 1.52) + 0.12; rigLook.set(sim.x + (rigLook.x - sim.x) * kk, my + (rigLook.y - my) * kk, sim.z + (rigLook.z - sim.z) * kk) }
       camLook.lerp(rigLook, followCity ? 1 - Math.exp(-11 * dt) : Math.min(dt * 6, 1)); cam.lookAt(camLook)
@@ -2460,7 +2476,9 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       // with the last place's cuts
       if ((++farTick & 7) === 0 || farAt.distanceToSquared(cam.position) > 64) { looseFar.update(cam.position); farAt.copy(cam.position) }
     }
+    awayS?.before(cam, isBody)
     composer.render()
+    awayS?.after()
     if (jolt > 0.0005) { cam.position.x -= shX; cam.position.y -= shY; cam.rotation.z -= shR }
     lastCalls = renderer.info.render.calls; lastTris = renderer.info.render.triangles
   }
@@ -2546,7 +2564,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     flowDress?.dispose()
     arena?.dispose()
     disposables.forEach(d => { try { d.dispose() } catch { /* already gone */ } })
-    crowd.forEach(im => im.dispose()); plainFar?.dispose()
+    crowd.forEach(im => im.dispose()); plainFar?.dispose(); awayS?.dispose()
     troupe?.dispose()
     composer.dispose()
     renderer.dispose()
@@ -2768,7 +2786,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   }
   const programs = () => ((renderer.info as THREE.WebGLInfo & {programs?: {name: string; cacheKey: string}[] | null}).programs ?? []).map(p => `${p.name}|${p.cacheKey.length}`)
   const textures = () => { const out = new Set<string>(); scene.traverse(o => { const mat = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined; if (mat) for (const m of Array.isArray(mat) ? mat : [mat]) { const t: THREE.Texture[] = []; texOf(m, t); for (const x of t) { const im = x.image as {width?: number; height?: number; src?: string} | null; out.add(`${x.uuid.slice(0, 6)} ${o.name || (o.parent?.name ?? '')} ${m.type} ${im?.src ? im.src.split('/').slice(-2).join('/') : `${im?.width ?? 0}x${im?.height ?? 0}`}`) } } }); return [...out] }
-  return {crowd: () => crowdNow, pick: pickAt, photo: () => { try { composer.render(); return o.canvas.toDataURL('image/jpeg', 0.86) } catch { return null } }, setShopHeld: (shop, url) => { for (const k of ['club', 'fanlife'] as const) shopDress[k]?.held(k === shop ? url : null) }, setShops: o => { for (const k of ['club', 'fanlife'] as const) { const u = o[k]; if (u) shopDress[k]?.setShirts(u) } }, warm: warmUp, settle: (capMs?: number) => arrivals.settle(capMs), programs, textures, render, resize, viewYaw, look: (dy, dp) => { lookPend += dy; lookPitch = THREE.MathUtils.clamp(lookPitch + dp, -0.45, 0.6); lookT = performance.now() / 1000 }, pet: () => { const d = pets?.dog(); return d ? {x: d.x, z: d.z, mode: d.mode} : null }, project, captionAt, setAge, setRoom: d => roomDressing?.set(d), setGone, setClock, setFamilyCar: (c, driving) => { famCar = c; famDriving = !!c && driving }, setBusRide: r => { busRide = r }, cityFocus: id => { horizonFocus = id; horizon?.focus(id) }, cityHorizon: () => horizon?.probe() ?? null, setBoards: (urls, crest) => bills?.show(urls, crest), setStickers: (list, wing) => { faces = list; faceWing = wing ?? null; faceT = 1 }, shirt: () => shirtDrawn, stickerFaces: () => stickerIx.map(i => (pickups[i]!.item.userData.face as string | null | undefined) ?? null), bills: () => bills?.probe() ?? null, people: peopleProbe, street: () => hoodDress ? {shutter: hoodDress.shut, bodies: lifeDress?.bodies() ?? {}} : null, stats, profile, portrait: p => { portraitQA = p; const f = p ? portraitFig(p.who) : null, h = humanOf(f); f?.updateWorldMatrix(true, true); if (!h) return null
+  return {awayReady: g => !!awayS?.ready(g), crowd: () => crowdNow, pick: pickAt, photo: () => { try { composer.render(); return o.canvas.toDataURL('image/jpeg', 0.86) } catch { return null } }, setShopHeld: (shop, url) => { for (const k of ['club', 'fanlife'] as const) shopDress[k]?.held(k === shop ? url : null) }, setShops: o => { for (const k of ['club', 'fanlife'] as const) { const u = o[k]; if (u) shopDress[k]?.setShirts(u) } }, warm: warmUp, settle: (capMs?: number) => arrivals.settle(capMs), programs, textures, render, resize, viewYaw, look: (dy, dp) => { lookPend += dy; lookPitch = THREE.MathUtils.clamp(lookPitch + dp, -0.45, 0.6); lookT = performance.now() / 1000 }, pet: () => { const d = pets?.dog(); return d ? {x: d.x, z: d.z, mode: d.mode} : null }, project, captionAt, setAge, setRoom: d => roomDressing?.set(d), setGone, setClock, setFamilyCar: (c, driving) => { famCar = c; famDriving = !!c && driving }, setBusRide: r => { busRide = r }, cityFocus: id => { horizonFocus = id; horizon?.focus(id) }, cityHorizon: () => horizon?.probe() ?? null, setBoards: (urls, crest) => bills?.show(urls, crest), setStickers: (list, wing) => { faces = list; faceWing = wing ?? null; faceT = 1 }, shirt: () => shirtDrawn, stickerFaces: () => stickerIx.map(i => (pickups[i]!.item.userData.face as string | null | undefined) ?? null), bills: () => bills?.probe() ?? null, people: peopleProbe, street: () => hoodDress ? {shutter: hoodDress.shut, bodies: lifeDress?.bodies() ?? {}} : null, stats, profile, portrait: p => { portraitQA = p; const f = p ? portraitFig(p.who) : null, h = humanOf(f); f?.updateWorldMatrix(true, true); if (!h) return null
     // the face in numbers, from the posed, skinned geometry in the world (metres): skull top (Head mesh), eye line and one
     // eyeball (Eyes mesh), hair top, feet; head height = 2 × (skull top − eye line) (the eyes sit half way down a head)
     const wbox = (name: string) => { const o = h.model?.getObjectByName(name); if (!o) return null; const bx = new THREE.Box3(); o.updateWorldMatrix(true, true); o.traverse(n => { const sm = n as THREE.SkinnedMesh; if (!sm.isMesh) return; if (sm.isSkinnedMesh) { sm.computeBoundingBox(); bx.union(sm.boundingBox!.clone().applyMatrix4(sm.matrixWorld)) } else { sm.geometry.computeBoundingBox(); bx.union(sm.geometry.boundingBox!.clone().applyMatrix4(sm.matrixWorld)) } }); return bx.isEmpty() ? null : bx }

@@ -10,6 +10,7 @@
  *   BENCH_OUT=/tmp/bench BENCH_YEAR=1990 BENCH_SIZE=390x844 BENCH_CHROME=/path/to/chrome ...
  *   BENCH_LITE=1 BENCH_SIZE=390x844 BENCH_VIEWS=route BENCH_BUDGET=1 ...   # the phone's budget: fails past it (rule life-day-and-weight)
  *   BENCH_PROFILE=1 ...                                      # per view, the heaviest mesh groups by draws and by triangles
+ *   BENCH_AWAY=only BENCH_LITE=1 BENCH_SIZE=390x844 BENCH_CLUBS=celtic ...   # the three away grounds alone, in seconds (the budget holds them too)
  *   BENCH_FRAME=1 ...                                        # the game's frame: + the full city past the district + 44 people
  *   BENCH_LITE=1 BENCH_SIZE=390x844 BENCH_FRAME=1 BENCH_BUDGET=1 ...   # the phone's whole frame: route and gate views, fails past the budget
  *
@@ -34,7 +35,9 @@ const profile = process.env.BENCH_PROFILE === '1' // per view: the 25 heaviest m
 // the in-game frame (rule life-day-and-weight, 22.12.2026): the streets plus the full city round them and the people
 const frame = process.env.BENCH_FRAME === '1'
 /** the views the budget holds: the walk; with the whole frame, also the ground's two gates (the matchday's busiest look) */
-const gated = v => v.startsWith('route') || (frame && v.startsWith('gate-'))
+const gated = v => v.startsWith('route') || v.startsWith('away-') || (frame && v.startsWith('gate-'))
+// the three away grounds (rule life-three-away-grounds): BENCH_AWAY=1 adds their views, BENCH_AWAY=only leaves the city out
+const away = process.env.BENCH_AWAY === 'only' ? 'only' : process.env.BENCH_AWAY === '1' ? 'too' : null
 // the phone's frame budget for the walk (rule life-day-and-weight §5, 21.12.2026): every route view under both, per pass
 const BUDGET = {calls: Number(process.env.BENCH_MAX_CALLS || 500), triangles: Number(process.env.BENCH_MAX_TRIANGLES || 600000)}
 const TOWN = {'hapoel-tel-aviv': 'tlv', panathinaikos: 'ath'}
@@ -71,7 +74,7 @@ try {
     const errors = []; page.on('pageerror', e => errors.push(String(e).slice(0, 300)))
     await page.goto(base, {waitUntil: 'load'})
     if (!await page.evaluate(() => !!window.__bench)) throw new Error('bench did not load: ' + errors.join(' | '))
-    const info = await page.evaluate(o => window.__bench.run(o), {club, town: TOWN[club] || 'other', year, night, lite, frame, w, h, policy, rivals})
+    const info = await page.evaluate(o => window.__bench.run(o), {club, town: TOWN[club] || 'other', year, night, lite, frame, away, w, h, policy, rivals})
     for (const t of info.split ?? []) errors.push('parts of one thing leave the lens apart: ' + t)
     const dir = path.join(out, club); mkdirSync(dir, {recursive: true})
     const views = []

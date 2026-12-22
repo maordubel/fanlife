@@ -3,7 +3,7 @@ from kit import *
 
 CREAM, SAND, GREY, WARM, PALE = (.93, .89, .82), (.86, .78, .68), (.78, .78, .77), (.9, .82, .76), (.95, .94, .9)
 COLS = (CREAM, SAND, GREY, WARM, PALE)
-MOOD = {'sun': (2.6, (1, .66, .42), (62, 0, 118)), 'sky': (.55, (.50, .60, .84)), 'way_sun': (2.2, (1, .66, .42), (66, 0, 205)), 'flat': (.86, .74, .66), 'scale': 1.6}
+MOOD = {'sun': (5.2, (1, .66, .42), (62, 0, 118)), 'sky': (.95, (.50, .60, .84)), 'way_sun': (4.0, (1, .66, .42), (66, 0, 205)), 'flat': (.86, .74, .66), 'scale': 1.6}
 
 
 def build(A):
@@ -16,7 +16,7 @@ def build(A):
         fence(A, (s * 23.2, 1.2, 9), (s * 23.2, 1.2, 0), 2.2)
         for i in range(0, 18, 6): fence(A, (s * 23.2, -(i + 1) * .26 + 1.1, -i), (s * 23.2, -(i + 6) * .26 + 1.1, -i - 6), 2.2)
     A.zone, A.dens = 'far', 1.0
-    pitch_ground(A, P['field'], 38, -130, -18, 'asphalt', (.72, .66, .6), cells=8)
+    pitch_ground(A, P['field'], 38, -130, -18, 'asphalt', (.82, .74, .66), cells=8, grass=(.66, .74, .46), worn=.55)
     # the perimeter wire in front of us and round the pitch
     fence(A, (-37, Y, -19.9), (37, Y, -19.9), 2.9)
     for s in (-1, 1): fence(A, (s * 37, Y, -19.9), (s * 37, Y, -128.5), 2.3)
@@ -87,7 +87,7 @@ def way(A, P):
         while z < L + 6:
             d = R.uniform(7, 10.5); f = R.choice((2, 3, 3, 4)); x = s * (h + .05); house(A, *sorted((x, s * (h + 9))), z, z + d, 0, f, R.choice(COLS), ('x-' if s > 0 else 'x+', 'z+'), balcony=.6, lit=.5, dens=1.15)
             # a door and its two steps, a drain pipe
-            dz = z + d * R.uniform(.3, .7); xx = x - s * .03
+            dz = z + d * R.uniform(.3, .7); xx = x - s * .1
             A.quad((xx, 0, dz - .5), (xx, 0, dz + .5), (xx, 2.15, dz + .5), (xx, 2.15, dz - .5), 'metal', R.choice(((.26, .34, .32), (.36, .22, .18), (.24, .28, .38))), (-s, 0, 0), dens=1)
             A.box(*sorted((x, x - s * .35)), 0, .14, dz - .7, dz + .7, 'concrete', (.85, .83, .8), skip='y-')
             A.beam((x - s * .07, .1, z + d - .25), (x - s * .07, f * 3, z + d - .25), .1, col=(.6, .6, .58)); z += d + R.uniform(0, .5)

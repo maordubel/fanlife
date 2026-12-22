@@ -30,11 +30,13 @@ export function groundNight(data: ClubData, mission: string, night: ArchiveRef):
   const w = WORKER_NIGHTS[mission], t = TRACK_RECORDS[mission]?.night, base: GroundNight = {title: night.title, hint: night.hint, on: night.on, match: night.match}
   if (w && night.factId.startsWith('worker:')) return {...base, venue: w.venue?.en ?? null, sport: w.sport}
   const said = (t as {venue?: string} | undefined)?.venue ?? TRACK_FACTS[mission]?.venue
-  if (said) return {...base, venue: said}
-  type Row = {on?: string; venue?: string | null; neutral?: boolean; sport?: string}
+  type Row = {on?: string; venue?: string | null; neutral?: boolean; sport?: string; round?: string | null}
   const rows = (data.matches ?? []).filter(f => f.status === 'approved' && f.confidence >= 2).map(f => f.value as unknown as Row).filter(v => v.on === night.on && (!v.sport || v.sport === 'football'))
   const venues = [...new Set(rows.map(r => r.venue).filter((x): x is string => typeof x === 'string' && !!x.trim()))]
-  return {...base, venue: venues.length === 1 ? venues[0]! : null, neutral: rows.some(r => r.neutral === true)}
+  // a row that names only the competition ("UEFA Europa League 2023/24") may have its goals' record say which match of it this was
+  const goals = (data.goals ?? []).filter(f => f.status === 'approved' && f.confidence >= 2).map(f => f.value as unknown as {on?: string; competition?: string}).filter(v => v.on === night.on)
+  const stage = [...new Set([...rows.map(r => r.round), ...goals.map(g => g.competition)].filter((x): x is string => typeof x === 'string'))].join(' · ') || null
+  return {...base, venue: said ?? (venues.length === 1 ? venues[0]! : null), neutral: rows.some(r => r.neutral === true), stage}
 }
 
 /** the ground of every one of a club's nights, and why (the placement table of the rule) */

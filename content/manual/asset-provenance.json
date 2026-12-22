@@ -2769,6 +2769,27 @@
         "*.webp",
         "manifest.json"
       ]
+    },
+    {
+      "key": "life-three-away-grounds",
+      "kind": "backdrop",
+      "origin": "free-licence",
+      "folder": "public/life/grounds",
+      "sourceUrl": "https://ambientcg.com/license",
+      "sourceTitle": "ambientCG (CC0 1.0): Concrete034, Concrete044B, Plaster001, CorrugatedSteel005, Asphalt025C, PavingStones138, Grass004, Metal049A, RoofingTiles012A. Geometry and light are own work, built and baked by scripts/life/blender/grounds/ (Blender 4.2 LTS), 22.12.2026. Hashes in public/life/grounds/manifest.json",
+      "treatment": [
+        "bake",
+        "meshopt",
+        "resize",
+        "encode-webp"
+      ],
+      "confidence": 2,
+      "noteHe": "שלושת מגרשי החוץ של LIFE: מגרש שכונתי, אצטדיון בטון פתוח ואצטדיון אירופי מודרני. מבנים כלליים שאינם העתק של אצטדיון אמיתי, בלי שם, בלי לוגו ובלי צבעי מועדון. המידול והתאורה עבודה עצמית, המשטחים מחומרי CC0 של ambientCG.",
+      "match": [
+        "*/*.webp",
+        "*/*.glb",
+        "manifest.json"
+      ]
     }
   ]
 }

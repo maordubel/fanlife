@@ -11,7 +11,7 @@ const [work, ...only] = process.argv.slice(2), OUT = 'public/life/grounds', gltf
 if (!work) { console.error('usage: pack.mjs <work> [ground ...]'); process.exit(2) }
 for (const g of only.length ? only : ['quarter', 'bowl', 'europe']) {
   const from = join(work, g), to = join(OUT, g); mkdirSync(to, {recursive: true})
-  for (const [a, b] of [['raw', 'ground'], ['raw-lite', 'ground-lite']]) execFileSync(gltfpack, ['-i', join(from, `${a}.glb`), '-o', join(to, `${b}.glb`), '-cc', '-km', '-kn', '-kv', '-vpf', '-vtf'], {stdio: 'ignore'})
+  for (const [a, b] of [['raw', 'ground'], ['raw-lite', 'ground-lite']]) execFileSync(gltfpack, ['-i', join(from, `${a}.glb`), '-o', join(to, `${b}.glb`), '-cc', '-km', '-kn', '-kv', '-vp', '16', '-vtf'], {stdio: 'ignore'})
   for (const z of ['near', 'far', 'way']) for (const px of [2048, 1024]) if (existsSync(join(from, `${z}-light.png`)))
     await sharp(join(from, `${z}-light.png`)).removeAlpha().resize(px, px, {kernel: 'lanczos3', withoutEnlargement: true}).webp({quality: px > 1024 ? 80 : 78, effort: 6}).toFile(join(to, `${z}-light-${px}.webp`))
 }

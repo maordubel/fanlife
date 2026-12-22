@@ -115,7 +115,7 @@ class Acc:
             for q in qs:
                 i = len(P); s = self.shade(q); uv = self.uv0(q)
                 for j in range(4):
-                    P.append(q['p'][j]); U.append(uv[j]); L.append((q['lm'][j][0], 1 - q['lm'][j][1])); C.append([int(max(0, min(1, c * s)) * 255) for c in q['col']] + [255])
+                    P.append(q['p'][j]); U.append(uv[j]); L.append((q['lm'][j][0], 1 - q['lm'][j][1])); C.append([int(max(0, min(1, c * s)) * 255) for c in (q['col'][j] if isinstance(q['col'], list) else q['col'])] + [255])
                 I += [i, i + 1, i + 2, i, i + 2, i + 3]
             pr = {'attributes': {'POSITION': put(np.array(P, 'f4'), 34962, 'VEC3', 5126, True), 'TEXCOORD_0': put(np.array(U, 'f4'), 34962, 'VEC2', 5126),
                                  'TEXCOORD_1': put(np.array(L, 'f4'), 34962, 'VEC2', 5126), 'COLOR_0': put(np.array(C, 'u1'), 34962, 'VEC4', 5121, normed=True)},
@@ -181,7 +181,7 @@ def own_end(A, y_pitch, mat='concrete', base=(1, 1, 1), barriers=True, line=None
             A.quad((a, y, z1 + .1), (b, y, z1 + .1), (b, y, z1 + .025), (a, y, z1 + .025), mat, line if al and line else nose, (0, 1, 0), dens=1.6)
             A.quad((a, y, z1 + .025), (b, y, z1 + .025), (b, y - .025, z1), (a, y - .025, z1), mat, nose, (0, 1, -1), dens=2)
             bot = y - R if i < n - 1 else y_pitch
-            A.quad((a, y - .025, z1), (b, y - .025, z1), (b, bot, z1), (a, bot, z1), mat, sc(.9, t), (0, 0, -1), dens=1.3 if i < n - 1 else .7)
+            A.quad((a, y - .025, z1), (b, y - .025, z1), (b, bot, z1), (a, bot, z1), mat, sc(.78, t), (0, 0, -1), dens=1.3 if i < n - 1 else .7)
     A.quad((-X, 0, 0), (X, 0, 0), (X, -R, 0), (-X, -R, 0), mat, base, (0, 0, -1))
     for a, b in zip(edges, edges[1:]):
         for k in range(3): A.quad((a, 0, k * 3), (b, 0, k * 3), (b, 0, k * 3 + 3), (a, 0, k * 3 + 3), mat, A.tint(.05, sc(.9)), (0, 1, 0), dens=.8)
@@ -222,11 +222,31 @@ def own_end(A, y_pitch, mat='concrete', base=(1, 1, 1), barriers=True, line=None
     A.quad((-X, back, T), (X, back, T), (X, back, W + 2), (-X, back, W + 2), mat, sc(.85), (0, 1, 0), dens=.4)
 
 
-def pitch_ground(A, field, x, z0, z1, mat, col=(1, 1, 1), y=-.12, cells=6, cx=0):
-    """the ground round the pitch (the grass itself, its lines and goals are the game's own moving field)"""
+def pitch_ground(A, field, x, z0, z1, mat, col=(1, 1, 1), y=-.12, cells=6, cx=0, grass=(.6, .78, .46), worn=.0):
+    """the ground round the pitch, and the pitch: mown bands, its lines, two goals with their nets"""
     Y = -5.38 + field[1] + y; xs = np.linspace(cx - x, cx + x, cells + 1); zs = np.linspace(z0, z1, cells + 1)
     for a, b in zip(xs, xs[1:]):
         for c, d in zip(zs, zs[1:]): A.quad((a, Y, c), (b, Y, c), (b, Y, d), (a, Y, d), mat, A.tint(.03, col), (0, 1, 0), dens=.35)
+    px, zt, zb, Y = field[0], -21 + field[2], -125 + field[2], Y + .09; n = 18
+    for i in range(n):
+        a, b = zt + (zb - zt) * i / n, zt + (zb - zt) * (i + 1) / n; k = 1.0 if i % 2 else .84
+        for j in range(4):
+            u, w = px - 36 + 18 * j, px - 18 + 18 * j; near = worn * (1 if j in (1, 2) else .3) * (1 if i in (0, 1, 8, 9, 16, 17) else .35); c = tuple(g * k * (1 - near) + m * near for g, m in zip(grass, (.62, .5, .36)))
+            A.quad((u, Y, a), (w, Y, a), (w, Y, b), (u, Y, b), 'grass', A.tint(.04, c), (0, 1, 0), dens=.6)
+    W = (.93, .94, .92); y1 = Y + .05
+    def ln(x0, z0, x1, z1, w=.16):
+        d = norm(v3((x1 - x0, 0, z1 - z0))); s = v3((-d[2], 0, d[0])) * w / 2; p, q = v3((x0, y1, z0)), v3((x1, y1, z1)); A.quad(p - s, q - s, q + s, p + s, 'metal', W, (0, 1, 0), flat=True)
+    zm = (zt + zb) / 2; ln(px - 34, zt, px + 34, zt); ln(px - 34, zb, px + 34, zb); ln(px - 34, zt, px - 34, zb); ln(px + 34, zt, px + 34, zb); ln(px - 34, zm, px + 34, zm)
+    arc = lambda cx, cz, r, t0, t1, k=24: [ln(cx + math.cos(t0 + (t1 - t0) * i / k) * r, cz + math.sin(t0 + (t1 - t0) * i / k) * r, cx + math.cos(t0 + (t1 - t0) * (i + 1) / k) * r, cz + math.sin(t0 + (t1 - t0) * (i + 1) / k) * r) for i in range(k)]
+    arc(px, zm, 9.15, 0, 2 * math.pi, 32)
+    for g, s in ((zt, -1), (zb, 1)):
+        for hw, d in ((20.16, 16.5), (9.16, 5.5)): ln(px - hw, g, px - hw, g + s * d); ln(px + hw, g, px + hw, g + s * d); ln(px - hw, g + s * d, px + hw, g + s * d)
+        arc(px, g + s * 11, 9.15, s * .925, s * (math.pi - .925), 12)
+        for x0 in (-3.66, 3.66): A.beam((px + x0, Y, g), (px + x0, Y + 2.44, g), .12, col=(.95, .95, .95)); A.beam((px + x0, Y, g - s * 2), (px + x0, Y + 2.3, g - s * .9), .05, col=(.7, .7, .72))
+        A.beam((px - 3.72, Y + 2.44, g), (px + 3.72, Y + 2.44, g), .12, col=(.95, .95, .95)); net = (.86, .87, .88)
+        A.quad((px - 3.66, Y, g - s * 2), (px + 3.66, Y, g - s * 2), (px + 3.66, Y + 2.3, g - s * .9), (px - 3.66, Y + 2.3, g - s * .9), 'mesh', net, uv=[(0, 0), (7.3, 0), (7.3, 2.4), (0, 2.4)])
+        for x0 in (-3.66, 3.66): A.quad((px + x0, Y, g), (px + x0, Y, g - s * 2), (px + x0, Y + 2.3, g - s * .9), (px + x0, Y + 2.44, g), 'mesh', net, uv=[(0, 0), (2, 0), (.9, 2.3), (0, 2.4)])
+        A.quad((px - 3.66, Y + 2.44, g), (px + 3.66, Y + 2.44, g), (px + 3.66, Y + 2.3, g - s * .9), (px - 3.66, Y + 2.3, g - s * .9), 'mesh', net, uv=[(0, 0), (7.3, 0), (7.3, .9), (0, .9)])
 
 
 def ring(R, breaks=(), nseg=7, step=9.0):
@@ -291,7 +311,9 @@ def windows(A, x0, x1, y0, z, floors, fh, face, col, lit=.35, wide=1.15, tall=1.
             bal = R.random() < balcony and fl > 0
             if bal: ya -= .95
             q = [P(c - w, ya, z + face * .02), P(c + w, ya, z + face * .02), P(c + w, yb, z + face * .02), P(c - w, yb, z + face * .02)]
-            A.quad(*q, 'glow' if on else 'glass', (1, .84, .62) if on else (.13, .16, .2), F)
+            # a lit room is never one flat colour: brighter low down by the lamp, a curtain's shade to one side, some rooms dimmer or cooler
+            k = R.uniform(.5, 1.0); warm = R.choice(((1, .80, .56), (1, .86, .68), (.96, .92, .84), (1, .76, .52))); e = R.uniform(.55, 1); lo = lambda m: tuple(min(1, v * k * m) for v in warm)
+            A.quad(*q, 'glow' if on else 'glass', [lo(e), lo(1), lo(.62), lo(.62 * e)] if on else [(.10, .13, .17), (.12, .15, .2), (.24, .27, .33), (.2, .23, .28)], F if on else None)
             slab(c - w - .08, c + w + .08, yb, yb + .1, 0, .09, 'plaster', col, flat=True, detail=detail)
             slab(c - w - .08, c + w + .08, ya - .1, ya, 0, .14, 'plaster', (.8, .78, .74), flat=True, detail=detail)
             slab(c - .03, c + .03, ya, yb, .02, .05, 'metal', (.75, .74, .7), flat=True, detail=detail)

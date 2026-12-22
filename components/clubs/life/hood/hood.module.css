@@ -893,6 +893,11 @@
 .lgStandRoute[data-stand='ultras'] { border-inline-start: 3px solid var(--lg-accent, currentColor); }
 @media (min-width: 900px) { .lgStandRoute { inset-block-start: 24px; inset-inline-start: 24px; } }
 
+/* a match cut to another ground: the picture goes to black and comes back there */
+.lgDip { position: absolute; inset: 0; background: var(--life-scene-black); pointer-events: none; opacity: 0; animation: lgDip 800ms ease-out; }
+@keyframes lgDip { 0%, 35% { opacity: 1 } 100% { opacity: 0 } }
+@media (prefers-reduced-motion: reduce) { .lgDip { animation-duration: 400ms } }
+
 /* the goal's line: the title of the goal film, large, from the first shot to the last */
 .lgFilmGoal { position: absolute; inset-inline: 0; inset-block-start: calc(24vh + var(--lg-safe-t, 0px)); margin: 0 auto; inline-size: min(100% - 32px, 34rem); text-align: center; font-family: var(--lg-head); font-size: clamp(1.375rem, 6.4vw, 2rem); line-height: 1.15; letter-spacing: .02em; text-wrap: balance; color: var(--lg-cream); text-shadow: 0 2px 16px color-mix(in srgb, var(--life-scene-black) 90%, transparent), 0 0 2px var(--life-scene-black); pointer-events: none; }
 

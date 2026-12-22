@@ -56,7 +56,7 @@ def build(A):
     pitch_ground(A, P['field'], 52, -197, -17, 'asphalt', (.74, .36, .28), cells=10)
     tr = ring({'cx': 0, 'cz': -107, 'hx': 46, 'hz': 84, 'r': 45})
     for k in range(9): sweep(A, tr, -k * 1.15 - .05, Y - .1, -k * 1.15, Y - .1, 'metal', (.9, .88, .86), 'up', tint=0, flat=True)
-    Yt = Y - .09; xs = np.linspace(-36, 36, 7); zs2 = np.linspace(-180, -34, 11)
+    Yt = Y - .1; xs = np.linspace(-36, 36, 7); zs2 = np.linspace(-180, -34, 11)
     for a, b in zip(xs, xs[1:]):
         for c, e in zip(zs2, zs2[1:]): A.quad((a, Yt, c), (b, Yt, c), (b, Yt, e), (a, Yt, e), 'grass', A.tint(.05, (.62, .72, .5)), (0, 1, 0), dens=.35)
     A.box(-13, 13, top + 3, top + 11.5, -239.6, -238.6, 'metal', (.11, .12, .14), dens=.4)

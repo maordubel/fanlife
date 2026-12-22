@@ -1,0 +1,293 @@
+{
+ "note": "LIFE, the three away grounds: generic grounds of three kinds, modelled and lit in Blender by scripts/life/blender/grounds/ (README.md). No real ground is copied, no name, mark or club colour is baked in.",
+ "geometry": "own work",
+ "licence": "CC0 1.0",
+ "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+ "sources": [
+  {
+   "id": "Concrete034",
+   "site": "ambientCG",
+   "url": "https://ambientcg.com/view?id=Concrete034",
+   "licence": "CC0 1.0"
+  },
+  {
+   "id": "Concrete044B",
+   "site": "ambientCG",
+   "url": "https://ambientcg.com/view?id=Concrete044B",
+   "licence": "CC0 1.0"
+  },
+  {
+   "id": "Plaster001",
+   "site": "ambientCG",
+   "url": "https://ambientcg.com/view?id=Plaster001",
+   "licence": "CC0 1.0"
+  },
+  {
+   "id": "CorrugatedSteel005",
+   "site": "ambientCG",
+   "url": "https://ambientcg.com/view?id=CorrugatedSteel005",
+   "licence": "CC0 1.0"
+  },
+  {
+   "id": "Asphalt025C",
+   "site": "ambientCG",
+   "url": "https://ambientcg.com/view?id=Asphalt025C",
+   "licence": "CC0 1.0"
+  },
+  {
+   "id": "PavingStones138",
+   "site": "ambientCG",
+   "url": "https://ambientcg.com/view?id=PavingStones138",
+   "licence": "CC0 1.0"
+  },
+  {
+   "id": "Grass004",
+   "site": "ambientCG",
+   "url": "https://ambientcg.com/view?id=Grass004",
+   "licence": "CC0 1.0"
+  },
+  {
+   "id": "Metal049A",
+   "site": "ambientCG",
+   "url": "https://ambientcg.com/view?id=Metal049A",
+   "licence": "CC0 1.0"
+  },
+  {
+   "id": "RoofingTiles012A",
+   "site": "ambientCG",
+   "url": "https://ambientcg.com/view?id=RoofingTiles012A",
+   "licence": "CC0 1.0"
+  }
+ ],
+ "download": {
+  "quarter": {
+   "phone": 1725244,
+   "desk": 4071788
+  },
+  "bowl": {
+   "phone": 1602276,
+   "desk": 3863424
+  },
+  "europe": {
+   "phone": 1188788,
+   "desk": 2232888
+  }
+ },
+ "files": [
+  {
+   "file": "tex/asphalt-1024.webp",
+   "bytes": 222194,
+   "sha256": "da460b53d713de6e3cbf84f3be224c8ae3b57f85870d4bda5f1cf864c676cf03"
+  },
+  {
+   "file": "tex/asphalt-512.webp",
+   "bytes": 33520,
+   "sha256": "a060046696c7bd6e2eb95f3d0616903e5e3a3141860893ada6543751d17f0cdc"
+  },
+  {
+   "file": "tex/concrete-1024.webp",
+   "bytes": 38670,
+   "sha256": "b657efbf8961dc542f841580149ce0d9d663e0927efc4c88a0d356c44b66f88b"
+  },
+  {
+   "file": "tex/concrete-512.webp",
+   "bytes": 9384,
+   "sha256": "ecf5a97d0ab92c2555e18e7d201306ab66b5fb0685f9691bf4f9d09ad0d2e0a1"
+  },
+  {
+   "file": "tex/concrete-old-1024.webp",
+   "bytes": 130460,
+   "sha256": "5b678b6fb0e092c2db292be41ec2390428118c03942bc3cb26d4c1c36fa1afd5"
+  },
+  {
+   "file": "tex/concrete-old-512.webp",
+   "bytes": 23264,
+   "sha256": "ec2940dbc134a1f06756fe80c844306f414408479aa90726b73570f9a2d7f7a6"
+  },
+  {
+   "file": "tex/corrugated-1024.webp",
+   "bytes": 97726,
+   "sha256": "553e9b8e07bd2cf7be31d17aeb4e0e10c2c391eb5d9a066ec6619553b9579b33"
+  },
+  {
+   "file": "tex/corrugated-512.webp",
+   "bytes": 18030,
+   "sha256": "f7742c6b8a653b5c306dd29ffd612fbd524ccda59e5874605e3ac808f6353c52"
+  },
+  {
+   "file": "tex/grass-1024.webp",
+   "bytes": 314234,
+   "sha256": "86e454b00c7a253dbde3ac6f3360a7504496d81666e43c9c8813f0e7d6c4d674"
+  },
+  {
+   "file": "tex/grass-512.webp",
+   "bytes": 79338,
+   "sha256": "3cd684cd834c86607be512efe658c23c90c24cbceff337510ff8af6bd95edef7"
+  },
+  {
+   "file": "tex/mesh-256.webp",
+   "bytes": 12376,
+   "sha256": "831d80d2bdcf83c59a90a1ae02405bc2b9621fe2d211260b5055114951742996"
+  },
+  {
+   "file": "tex/metal-1024.webp",
+   "bytes": 2622,
+   "sha256": "6dcfbf688260d34d6787b340ee3dc389b3b7dae001a251cd839eeb5a8037a3e0"
+  },
+  {
+   "file": "tex/metal-512.webp",
+   "bytes": 660,
+   "sha256": "7c4be955993704b49a778d3b2102f144110a5fccb3a9d02f797339da3185f9e0"
+  },
+  {
+   "file": "tex/paving-1024.webp",
+   "bytes": 113840,
+   "sha256": "7451aff0b0dad8b0a80b38b7830433b4823d766f7a5b10f8682c14154cfd9d50"
+  },
+  {
+   "file": "tex/paving-512.webp",
+   "bytes": 41354,
+   "sha256": "eaee33112ddcd76c2e235d714f1b60b631a6db8440b52fe49ad5caeee6be7f0e"
+  },
+  {
+   "file": "tex/plaster-1024.webp",
+   "bytes": 93858,
+   "sha256": "99294448e2e589c97df8781bc0518761aff98db985d9670f7946090eb3528619"
+  },
+  {
+   "file": "tex/plaster-512.webp",
+   "bytes": 8032,
+   "sha256": "1cd5e169730c8981e331e7d14ea38e68798a70b3b0c0193432d95422e10ecf8b"
+  },
+  {
+   "file": "tex/roof-1024.webp",
+   "bytes": 16274,
+   "sha256": "55ee93123e1eff01d856d5d1c2143f14400299ad93b6e13eadb1553eadfc87ff"
+  },
+  {
+   "file": "tex/roof-512.webp",
+   "bytes": 4038,
+   "sha256": "5292696b5c345d85e6c2c043095833dadfc4e3819baab3c1f1efdbc301ecd375"
+  },
+  {
+   "file": "quarter/far-light-1024.webp",
+   "bytes": 190864,
+   "sha256": "cd8ae34c43bcbfd2a8e5d991db29f560fd856a36b4763b131c9174d3cc19b901"
+  },
+  {
+   "file": "quarter/far-light-2048.webp",
+   "bytes": 205982,
+   "sha256": "e02f5ada8ddf116aa3a9e32fef8c01cb75df62ed58b11b2ae6737b8ac2f89cfb"
+  },
+  {
+   "file": "quarter/ground-lite.glb",
+   "bytes": 1108148,
+   "sha256": "1fa0def2399631375177f8c2c1a88bb1ca583d8b7fb06b8b7f00e694410f305d"
+  },
+  {
+   "file": "quarter/ground.glb",
+   "bytes": 2611264,
+   "sha256": "ffe1b2cbcae12e068eed835ed94723a3161a50d59db4c15665074eeb1b456e2e"
+  },
+  {
+   "file": "quarter/near-light-1024.webp",
+   "bytes": 95476,
+   "sha256": "0a048b0a40bae26ae0232fc71d199a29d19593308bf0ead2c831b7b148084348"
+  },
+  {
+   "file": "quarter/near-light-2048.webp",
+   "bytes": 104288,
+   "sha256": "5293cd1779fa552b33f83e0924c9fd9dd96ead4adef256c152e55f28bb95db26"
+  },
+  {
+   "file": "quarter/way-light-1024.webp",
+   "bytes": 100760,
+   "sha256": "26ed95385e02c7ed629a80d8606bd3908e8d708b9a2b9dd7d6f6e7d8bfa75f7a"
+  },
+  {
+   "file": "quarter/way-light-2048.webp",
+   "bytes": 108000,
+   "sha256": "8182a0d8098a26e29553f983c73c090d0bf8a3ac64d0a8c73bdf7a137002e46c"
+  },
+  {
+   "file": "bowl/far-light-1024.webp",
+   "bytes": 160498,
+   "sha256": "15f104479dfb7882f7f97c85495fdd228f5bc9781872d375557503bd0cbe721b"
+  },
+  {
+   "file": "bowl/far-light-2048.webp",
+   "bytes": 172834,
+   "sha256": "24e8264e4759d010055ed925b661d04bc07835cb09fdb9c9107f44f8bf8ef832"
+  },
+  {
+   "file": "bowl/ground-lite.glb",
+   "bytes": 1021064,
+   "sha256": "952541445a3121b624fca3620b83f91edc8383d40d000af7b2077a43866e97f9"
+  },
+  {
+   "file": "bowl/ground.glb",
+   "bytes": 2440588,
+   "sha256": "c8b9c25970ee511f57746b9eeee639b6e79c0fa768184108b2e48d47c2e668b4"
+  },
+  {
+   "file": "bowl/near-light-1024.webp",
+   "bytes": 101516,
+   "sha256": "155605bc76719da77c69b3908e82caa46c49f95d8e2b64ce799b0074440ed251"
+  },
+  {
+   "file": "bowl/near-light-2048.webp",
+   "bytes": 109438,
+   "sha256": "43ee62a91452ad1884a2e002ce95171b5f81127a0420f3aeb45ecedc660da787"
+  },
+  {
+   "file": "bowl/way-light-1024.webp",
+   "bytes": 89202,
+   "sha256": "185113483f0c441f0f2053af9bf4ae29f498571fe148d5e2ad2d658c7ad189b4"
+  },
+  {
+   "file": "bowl/way-light-2048.webp",
+   "bytes": 98310,
+   "sha256": "fecf43f5c24aa577b4c3f2af2597233234b6e2bf577195becaa82c0ef4eec6f9"
+  },
+  {
+   "file": "europe/far-light-1024.webp",
+   "bytes": 203998,
+   "sha256": "edcc54f353370a257a904b52039e9eb4bddda494d7aeb4e42010bf944ff9e85f"
+  },
+  {
+   "file": "europe/far-light-2048.webp",
+   "bytes": 216686,
+   "sha256": "d26351f977c2b4066398cd234cd26caf53f9f31eff4032c3b09cc832b82a1531"
+  },
+  {
+   "file": "europe/ground-lite.glb",
+   "bytes": 560884,
+   "sha256": "45ea88b7fc83460cd7825dcd172d49e8825d6f8717f13facb2708555d567c535"
+  },
+  {
+   "file": "europe/ground.glb",
+   "bytes": 765156,
+   "sha256": "5ac850d9926f0f5a864e84e07c5fa700611b73621c1b4c6fb0ffe6812d2eba2c"
+  },
+  {
+   "file": "europe/near-light-1024.webp",
+   "bytes": 111100,
+   "sha256": "c148c6f9916572be12708ce194ad606abcfc52cb25c4cf0f4bbd8a817725e133"
+  },
+  {
+   "file": "europe/near-light-2048.webp",
+   "bytes": 119276,
+   "sha256": "ae3c017a7ef500b6edb2095840703c52b9932a502cf6813456aae88f2d015207"
+  },
+  {
+   "file": "europe/way-light-1024.webp",
+   "bytes": 82810,
+   "sha256": "9bc017997ad59d63f4b751790aa301faeadd4b3a561e9fdcef507d876a19dc9b"
+  },
+  {
+   "file": "europe/way-light-2048.webp",
+   "bytes": 89516,
+   "sha256": "30dc9cd80f18124442a3c22dcc7af3cf4e10de4a80840e4f9977f6838192da57"
+  }
+ ]
+}
