@@ -18,6 +18,7 @@ for q in Q:
         print('fail', q, e); continue
     for p in sorted(pages.values(), key=lambda x: x.get('index', 0)):
         if p['title'] in seen: continue
+        if 'imageinfo' not in p: print('missing', p['title']); continue
         ii = p['imageinfo'][0]; md = ii.get('extmetadata', {})
         lic = md.get('LicenseShortName', {}).get('value', '')
         if not OK.search(lic) or ii.get('width', 0) < 700: continue
