@@ -1451,7 +1451,7 @@ export function createStage(o: {/** tonight's away ground, when the night is pla
   const wayMarks: THREE.Mesh[] = []
   // on an away night only people, the marks at his feet and the light stay of the street's picture (look/awayGround.ts)
   const bodyOf = new WeakMap<THREE.Object3D, boolean>()
-  const isBody = (x: THREE.Object3D): boolean => { let b = bodyOf.get(x); if (b === undefined) { b = standers.has(x) || crowd.includes(x as THREE.InstancedMesh) || x === plainFar?.mesh || wayMarks.includes(x as THREE.Mesh); if (!b) x.traverse(c => { if ((c as THREE.SkinnedMesh).isSkinnedMesh) b = true }); if (b || x.children.length) bodyOf.set(x, b) } return b }
+  const isBody = (x: THREE.Object3D): boolean => { let b = bodyOf.get(x); if (b === undefined) { b = standers.has(x) || (crowd as readonly THREE.Object3D[]).includes(x) || x === plainFar?.mesh || wayMarks.includes(x as THREE.Mesh); if (!b) x.traverse(c => { if ((c as THREE.SkinnedMesh).isSkinnedMesh) b = true }); if (b || x.children.length) bodyOf.set(x, b) } return b }
   { const g = keep(new THREE.BufferGeometry()); g.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0.42, 0.34, 0, -0.08, 0.2, 0, -0.2, 0, 0, 0.12, -0.2, 0, -0.2, -0.34, 0, -0.08], 3)); g.setIndex([0, 1, 3, 1, 2, 3, 0, 3, 5, 3, 4, 5]); g.computeVertexNormals()
     const col = new THREE.Color(bannedColour(skin.p, skin) ? '#ffffff' : skin.p).lerp(new THREE.Color('#ffffff'), 0.55)
     for (let i = 0; i < 3; i++) { const m = new THREE.Mesh(g, keep(new THREE.MeshBasicMaterial({color: col, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide}))); m.userData.dayFixed = true; m.renderOrder = 3; m.visible = false; scene.add(m); wayMarks.push(m) } }
