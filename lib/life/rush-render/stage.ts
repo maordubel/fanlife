@@ -83,7 +83,7 @@ import {dressBoards, type Boards} from './look/boards'
 import {dressEdge} from './look/edge'
 import {dressHorizon, type Horizon} from './look/horizon'
 import {dressWideCity, type WideDress} from './look/wideCity'
-import {createArrivals, type SettleReport} from './arrivals'
+import {createArrivals, HERO_CAP_MS, type SettleReport} from './arrivals'
 import {cityOf} from '@/lib/life/hood/city'
 import {districtOf} from './look/relief'
 import {townRow} from './look/townTable'
@@ -2581,7 +2581,14 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       troupe.wear(f,storyLook(id,heroAge,spec.skin,lookRows) ?? (id==='mate' && heroAge>=13 ? null : row))
     }
   }
-  if (troupe && level.hood) arrivals.track('looks', lookIndex().then(ix => { if (gone) return; lookRows = ix; dressHero(); dressPeople() }).then(() => troupe.dressing(hero)))
+  // the player's own look and the first to speak to him (Dad) hold the boot card up to HERO_CAP_MS; nobody opens on the
+  // code-built figure unless the files truly failed (owner, 22.12.2026); the rest come in behind the card's usual cap
+  if (troupe && level.hood) {
+    const dressed = lookIndex().then(ix => { if (gone) return; lookRows = ix; dressHero(); dressPeople() })
+    arrivals.track('looks', dressed.then(() => troupe.dressing(hero)), HERO_CAP_MS)
+    const dad = named.get('dad')
+    if (dad) arrivals.track('first-voice', dressed.then(() => troupe.dressing(dad)), HERO_CAP_MS)
+  }
   function makeHorizon() {
     if (!level.hood || !duskDress) return
     const y = streetYear() ?? 2026, d = Math.floor(y / 5)

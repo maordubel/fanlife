@@ -192,6 +192,8 @@ function dress(scene: THREE.Object3D, hi = false): void {
 
 export function loadChar(id: CastId, hi = false): Promise<CharAsset> { return hi ? loadHi(id) : loadBody(id, false) }
 const HIS = new Map<string, Promise<CharAsset>>()
+/** a load that failed leaves its cache, so the next ask fetches again */
+const forgetOnFail = (cache: Map<string, Promise<CharAsset>>, id: string, p: Promise<CharAsset>) => { p.catch(() => { if (cache.get(id) === p) cache.delete(id) }); return p }
 /** does this body have a high tier? (the manifest's `hi.ids`; false when the manifest cannot be read) */
 export const hasHi = (id: string): Promise<boolean> => manifest().then(m => !!m.hi?.ids?.includes(id), () => false)
 /** the desk's high tier of a body or a look, or the shipped body when it has none (never a phone: the caller asks only on a desk) */
@@ -219,7 +221,9 @@ function loadBody(id: CastId | LookAsset, lod: boolean, look?: LookRow, hi = fal
   const cache = lod ? LODS : hi ? HI_BODIES : CHARS
   let p = cache.get(id)
   if (!p) {
-    p = Promise.all([loader().loadAsync(ASSET_BASE + `cast/${id}${lod ? '-lod1' : hi ? '-hi' : ''}.glb`), loadClips(), manifest()]).then(([g, cs, m]) => {
+    const url = ASSET_BASE + `cast/${id}${lod ? '-lod1' : hi ? '-hi' : ''}.glb`
+    // one retry: a dropped connection on a phone is not a failed kit
+    p = Promise.all([loader().loadAsync(url).catch(() => loader().loadAsync(url)), loadClips(), manifest()]).then(([g, cs, m]) => {
       const row = m.assets.find(a => a.id === id) ?? (look ? m.assets.find(a => a.id === (look.role === 'father' ? 'father' : look.age < 13 ? 'boy' : look.age < 19 ? 'teen' : look.role === 'mother' ? 'mother' : 'father')) : undefined)
       const hip = row?.hipHeight ?? 0.95, height = row?.height ?? 1.75, k = hip / cs.hip
       if (!lod && id === 'look-friend') mendFriend(g.scene)
@@ -248,7 +252,7 @@ function loadBody(id: CastId | LookAsset, lod: boolean, look?: LookRow, hi = fal
       return a
     })
     p.catch(() => { /* the caller falls back to the classic figure */ })
-    cache.set(id, p)
+    cache.set(id, p); forgetOnFail(cache, id, p)
   }
   return p
 }
@@ -261,11 +265,14 @@ export const kitFailed = () => FAILED
  * Before the stage is built: the boy and his father (and the clips) must be there, the others arrive behind them.
  * Resolves false when the kit cannot be had in time (the classic figures play instead) — nothing waits on a file for ever.
  */
-export function preloadHumans(lite: boolean, timeoutMs = 20000): Promise<boolean> {
+export function preloadHumans(lite: boolean, windowMs = 8000): Promise<boolean> {
   if (typeof window === 'undefined') return Promise.resolve(false)
   const need: CastId[] = ['boy', 'father'], rest = (lite ? CAST_LITE : CAST).filter(c => !need.includes(c))
-  const core = Promise.all(need.map(c => loadChar(c))).then(() => { rest.reduce((p, c) => p.then(() => loadChar(c).then(() => undefined, () => undefined)), Promise.resolve()); return true }, () => { FAILED = true; return false })
-  return Promise.race([core, new Promise<boolean>(res => window.setTimeout(() => res(READY.has('boy') && READY.has('father')), timeoutMs))])
+  const after = () => { rest.reduce((p, c) => p.then(() => loadChar(c).then(() => undefined, () => undefined)), Promise.resolve()) }
+  const core = () => Promise.all(need.map(c => loadChar(c))).then(() => true, () => false)
+  const within = (p: Promise<boolean>) => Promise.race([p, new Promise<boolean>(res => window.setTimeout(() => res(need.every(c => READY.has(c))), windowMs))])
+  // an honest limit of about 8 s, then one more try (a failed file is fetched again); only then the code-built figures
+  return within(core()).then(ok => ok || within(core())).then(ok => { if (ok) after(); else FAILED = true; return ok })
 }
 /** the bytes of the people a stage of this quality asks for (for the report and the tests) */
 export async function humanBytes(lite: boolean): Promise<number> {
