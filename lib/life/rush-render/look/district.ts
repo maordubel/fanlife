@@ -29,6 +29,7 @@ import {instanceProp, type PropId} from './props'
 import {kitKiosks, kitLamps, kitShelters} from './kitDress'
 import {createFleet, type Fleet} from './fleet'
 import {createThings, type Spot, type StreetThings} from './things'
+import {placeScenes} from './scenes'
 import {addSolids, kerbside, onRoad as roadAt} from '@/lib/life/hood/district/footprints'
 import {kerbDraws, streetTrees} from '@/lib/life/hood/district/streetTrees'
 import {STREET_SOLIDS} from '@/lib/life/hood/district/streetSolids'
@@ -1735,17 +1736,17 @@ function dressFronts(x: DistrictCtx, G: THREE.Group, walls: Wall[], roofs: {c: V
    plastic one); boxes stand in until the real CC0 pieces arrive (props.ts), as everywhere else in the district. */
 function dressSeats(x: DistrictCtx, G: THREE.Group, seats: StreetSeats) {
   const {keep} = x, std = (c: string, o: THREE.MeshStandardMaterialParameters = {}) => keep(new THREE.MeshStandardMaterial({color: x.banned(c) ? '#8a8f99' : c, roughness: 0.7, ...o}))
-  const chairs: Put[] = [], tables: Put[] = [], poles: Put[] = [], canopies: Put[][] = [[], [], []], towels: Put[] = []
+  const chairs: Put[] = [], beach: Put[] = [], tables: Put[] = [], laid: (Spot & {pair: boolean})[] = [], poles: Put[] = [], canopies: Put[][] = [[], [], []], towels: Put[] = []
   const chairId = seatProp(x.year), old = chairId === 'wooden-chair'
   for (const t of seats.cafes) {
     for (const q of t.seats) chairs.push({x: q.x, y: 0.43, z: q.z, ry: q.face, sx: 0.46, sy: 0.86, sz: 0.48})
     // one round table between each pair (or before a lone sitter)
     const done: {x: number; z: number}[] = []
     for (const q of t.seats) { const tx = q.x + Math.sin(q.face) * 0.62, tz = q.z + Math.cos(q.face) * 0.62
-      if (done.some(o => Math.hypot(o.x - tx, o.z - tz) < 0.5)) continue; done.push({x: tx, z: tz}); tables.push({x: tx, y: 0.37, z: tz, ry: t.ry, sx: 0.7, sy: 0.74, sz: 0.7}) }
+      if (done.some(o => Math.hypot(o.x - tx, o.z - tz) < 0.5)) continue; done.push({x: tx, z: tz}); laid.push({x: tx, z: tz, ry: q.face, pair: t.seats.some(o => o !== q && Math.hypot(o.x - tx, o.z - tz) < 0.9)}); tables.push({x: tx, y: 0.37, z: tz, ry: t.ry, sx: 0.7, sy: 0.74, sz: 0.7}) }
   }
   seats.beach.forEach((t, i) => {
-    for (const q of t.seats) { chairs.push({x: q.x, y: 0.43, z: q.z, ry: q.face, sx: 0.46, sy: 0.86, sz: 0.48}); towels.push({x: q.x + Math.sin(q.face) * 0.9, y: 0.012, z: q.z + Math.cos(q.face) * 0.9, ry: q.face + 0.2, sx: 0.8, sy: 0.02, sz: 1.6}) }
+    for (const q of t.seats) { beach.push({x: q.x, y: 0.43, z: q.z, ry: q.face, sx: 0.46, sy: 0.86, sz: 0.48}); towels.push({x: q.x + Math.sin(q.face) * 0.9, y: 0.012, z: q.z + Math.cos(q.face) * 0.9, ry: q.face + 0.2, sx: 0.8, sy: 0.02, sz: 1.6}) }
     // the umbrella a little behind the chairs, leaning off the wind
     const ux = t.x - Math.sin(t.ry) * 0.5, uz = t.z - Math.cos(t.ry) * 0.5
     poles.push({x: ux, y: 1.1, z: uz, sx: 0.04, sy: 2.2, sz: 0.04, rx: 0.06})
@@ -1753,14 +1754,20 @@ function dressSeats(x: DistrictCtx, G: THREE.Group, seats: StreetSeats) {
   })
   // the café's table: chairs, table, umbrella, towels: one thing, one fate (whole)
   whole(() => {
-  const chairBoxes = batch(G, keep, new THREE.BoxGeometry(1, 1, 1), std(old ? '#6a4a30' : '#ece9e2'), chairs, !x.lite, 'district-seat')
-  realPieces(G, keep, chairId, chairBoxes, chairs, 'district-seat', {shadow: !x.lite})
+  const chair = (list: Put[]) => batch(G, keep, new THREE.BoxGeometry(1, 1, 1), std(old ? '#6a4a30' : '#ece9e2'), list, !x.lite, 'district-seat')
+  const chairBoxes = chair(chairs)
+  realPieces(G, keep, chairId, chair(beach), beach, 'district-seat', {shadow: !x.lite})
   // the bistro table: a round top on one stem and a weighted foot (a unit tall, scaled to the café's 0.74 m), the top wood
   // before 1990 and white enamel after, the stem dark metal
   const top = new THREE.CylinderGeometry(0.5, 0.5, 0.05, 20).translate(0, 0.475, 0), foot = new THREE.CylinderGeometry(0.26, 0.3, 0.03, 16).translate(0, -0.485, 0)
-  batch(G, keep, top, std(old ? '#7a5a3c' : '#eeebe4', {roughness: old ? 0.6 : 0.35}), tables, !x.lite, 'district-cafe-table')
-  batch(G, keep, new THREE.CylinderGeometry(0.045, 0.05, 0.95, 8), std('#2b2f36', {metalness: 0.6, roughness: 0.4}), tables, false, 'district-cafe-stem')
-  batch(G, keep, foot, std('#2b2f36', {metalness: 0.6, roughness: 0.4}), tables, false, 'district-cafe-foot')
+  const drawn = batch(G, keep, top, std(old ? '#7a5a3c' : '#eeebe4', {roughness: old ? 0.6 : 0.35}), tables, !x.lite, 'district-cafe-table')
+  drawn.push(...batch(G, keep, new THREE.CylinderGeometry(0.045, 0.05, 0.95, 8), std('#2b2f36', {metalness: 0.6, roughness: 0.4}), tables, false, 'district-cafe-stem'))
+  drawn.push(...batch(G, keep, foot, std('#2b2f36', {metalness: 0.6, roughness: 0.4}), tables, false, 'district-cafe-foot'))
+  // the real tables (street.json: set-cafe, set-tavli): marble and iron with the cups on it, and where two sit, a backgammon board
+  const board = (q: Spot & {pair: boolean}) => q.pair && byPlace(q, 5) < (x.town === 'ath' ? 0.5 : 0.35)
+  void Promise.all([[false, 'cafe'], [true, 'tavli']].map(([b, use]) => { const l = laid.filter(q => board(q) === b); return !l.length || THINGS.stand(use as 'cafe', l.map(q => ({x: q.x, z: q.z, ry: (q.ry ?? 0) + (b ? Math.PI / 2 : 0)}))) })).then(ok => {
+    if (ok.every(Boolean)) for (const o of [...chairBoxes, ...drawn]) o.removeFromParent()
+    else realPieces(G, keep, chairId, chairBoxes, chairs, 'district-seat', {shadow: !x.lite}) })
   batch(G, keep, new THREE.CylinderGeometry(1, 1, 1, 6), std('#d8d4cc', {metalness: 0.4, roughness: 0.4}), poles)
   // canvas in the beach's own colours: faded red, blue and cream, never yellow
   const CANVAS = ['#c8553d', '#3d6fb4', '#efe6d4']
@@ -1947,6 +1954,14 @@ function overhead(x: DistrictCtx, G: THREE.Group, d: District, inWay: (q: V, r: 
     for (const q of every(st.p, 150, sd * (st.road / 2 + st.walk - 0.45), 40 + byPlace(st.p[0]!, sd) * 90)) if (near(q, 90) && free(q, 0.6) && !onRoad(q, 0.7)) phones.push({x: q.x, z: q.z, ry: Math.atan2(-q.nx * sd, -q.nz * sd)})
   }
   if (x.town !== 'other' && (x.year ?? 1995) <= 2012) { solidsOf(UNIT_BOX, phones.map(p => ({...p, y: 0.5, sx: 0.7, sz: 0.6}))); void THINGS.stand('payphone', phones) }
+  // the small scenes on the ground (scenes.ts): solid like everything that stands
+  if (x.town !== 'other') {
+    const list = placeScenes(d, {year: x.year, town: x.town, lite: x.lite, free: (q, r) => free(q, r) && !phones.some(p => Math.hypot(p.x - q.x, p.z - q.z) < 1), near, along: every})
+    solidsOf(UNIT_BOX, list.map(p => ({x: p.x, y: 0.5, z: p.z, ry: p.ry, sx: p.w, sz: p.d}))); G.userData.scenes = list
+    // the pupils' bicycles in the school's rack
+    void THINGS.stand('bicycle', list.filter(p => p.use === 'school').flatMap(p => [-0.75, 0.15, 0.6].map(u => ({x: p.x + Math.cos(p.ry) * u + Math.sin(p.ry) * 0.35, z: p.z - Math.sin(p.ry) * u + Math.cos(p.ry) * 0.35, ry: p.ry + 0.06 * u}))))
+    for (const use of new Set(list.map(p => p.use))) void THINGS.stand(use, list.filter(p => p.use === use).map(p => ({x: p.x, z: p.z, ry: p.ry})))
+  }
 }
 /** the paints of the street's cars, by era (before 1995: the older palette) */
 export const carPaints = (old: boolean) => old ? ['#e8e2d2', '#8a2f26', '#2f4a6a', '#c9b48a', '#4d5a3c', '#a9a59b', '#5a4636'] : ['#d9d9d6', '#2a2c30', '#8a8f99', '#3a4a6a', '#9a2c2c', '#e8e6e0']
@@ -2085,7 +2100,10 @@ function dressKerbs(x: DistrictCtx, G: THREE.Group, d: District) {
   }
   })
   // the drawn cars stand until the real ones are in, at the same places (their footprints are the solid ones)
-  void FLEET.park(coloured.map(p => ({x: p.x, z: p.z, ry: p.ry ?? 0})), [...drawnCars, ...G.children.filter(o => o.name === 'district-car-contact')])
+  // a car being mended where it stands: two of the street's own, up on stands, the drums and the tools on the pavement side
+  const mended = new Set((x.year ?? 1995) < 2005 && x.town !== 'other' ? coloured.filter(p => !d.route || segDist(d.route, p) < 40).sort((a, b) => byPlace(a, 3) - byPlace(b, 3)).slice(0, 2) : [])
+  void THINGS.stand('garage', [...mended].map(p => { const ry = p.ry ?? 0, road = roadAt(d, p.x + Math.cos(ry) * 1.75, p.z - Math.sin(ry) * 1.75, 0.1); return {x: p.x, z: p.z, ry: ry + (road ? Math.PI : 0)} }))
+  void FLEET.park(coloured.map(p => ({x: p.x, z: p.z, ry: p.ry ?? 0, y: mended.has(p) ? 0.2 : undefined})), [...drawnCars, ...G.children.filter(o => o.name === 'district-car-contact')])
   { // a bin by the wall, and every few the big green one on its wheels, its lid to the pavement
     const big = bins.filter(p => byPlace(p) < 0.3), small = bins.filter(p => byPlace(p) >= 0.3), can = new THREE.CylinderGeometry(0.5, 0.45, 1, 10), foot = (p: Put) => ({x: p.x, z: p.z, ry: p.ry})
     void THINGS.stand('bin', small.map(foot), batch(G, keep, can, std(x.town === 'ath' ? '#5f7a5a' : '#6b6f75'), small, false, 'district-bin'))

@@ -40,7 +40,7 @@ export function pickCar(mix: readonly FleetCar[], x: number, z: number, before?:
 export type Fleet = {
   field: Field
   /** cars that stand: resolves true once every kind has its real car, and only then are the drawn ones taken away */
-  park(cars: readonly {x: number; z: number; ry: number}[], replaces?: readonly THREE.Object3D[]): Promise<boolean>
+  park(cars: readonly {x: number; z: number; ry: number; /** lifted on stands */ y?: number}[], replaces?: readonly THREE.Object3D[]): Promise<boolean>
   /** the i-th moving car's place this frame (nose toward +z at ry 0) */
   drive(i: number, x: number, z: number, ry: number, colour?: THREE.Color): void
   begin(): void
@@ -74,6 +74,7 @@ export function createFleet(o: {parent: THREE.Object3D; plates?: boolean; gone?:
       let before: {id: string; paint: string} | undefined
       field.put(cars.map(c => { const p = pickCar(mix, c.x, c.z, before); before = {id: p.car.id, paint: p.paint}
         // a hand parked it: a few centimetres and a degree off the line
+        if (c.y) return {kind: p.car.id, x: c.x, y: c.y, z: c.z, ry: c.ry, colour: paint(p.paint)}
         return {kind: p.car.id, x: c.x + (hash(c.x, c.z, 2) - 0.5) * 0.12, z: c.z + (hash(c.x, c.z, 3) - 0.5) * 0.3, ry: c.ry + (hash(c.x, c.z, 4) - 0.5) * 0.05, colour: paint(p.paint)} }))
       for (const r of replaces) r.removeFromParent()
       return true

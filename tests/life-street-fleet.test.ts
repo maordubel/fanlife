@@ -14,7 +14,7 @@ import {isYellow, isYellowHex} from '@/lib/isYellow'
 const DIR = path.resolve('public/life/studio'), keep = <T,>(x: T) => x
 const raw = (): Raw => ({lods: [40, 20, 8].map(n => new THREE.SphereGeometry(1, n, n)), source: null})
 const cam = (x = 0, z = 0) => { const c = new THREE.PerspectiveCamera(60, 1, 0.1, 500); c.position.set(x, 1.6, z); c.lookAt(x, 1, z - 10); c.updateMatrixWorld(); c.updateProjectionMatrix(); return c }
-const USES: ThingUse[] = ['bicycle', 'moped', 'bin', 'dumpster', 'bench', 'payphone', 'stop', 'pole', 'chairs', 'crates', 'fruit', 'bottles', 'plants', 'scarves', 'cat', 'rack', 'shelf', 'papers']
+const USES: ThingUse[] = ['bicycle', 'moped', 'bin', 'dumpster', 'bench', 'payphone', 'stop', 'pole', 'chairs', 'crates', 'fruit', 'bottles', 'plants', 'scarves', 'cat', 'rack', 'shelf', 'papers', 'cafe', 'tavli', 'garage', 'home', 'school', 'tyres', 'rings', 'market', 'domino', 'goal', 'building']
 afterEach(() => setModelLoader(null))
 
 describe('LIFE · the fleet by year', () => {

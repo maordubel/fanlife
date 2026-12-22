@@ -266,6 +266,25 @@ def lowmesh(hi):
         if MIRROR: d.vertex_group = 'seam'; d.vertex_group_factor = 1.0
         bpy.ops.object.modifier_apply(modifier='d')
     lo.vertex_groups.clear()
+    # a source with bare corners: every hard edge gets the small round a pressed panel or a planed board has (the standard's
+    # least shape, scripts/life/studio/check-models.mjs), so light runs along it
+    least = {'street': 950, 'small': 280}.get(R.get('kind'), 6600) // (2 if MIRROR else 1)
+    if tris(lo) < least:
+        for seg in (1, 2, 3):
+            keep = lo.data.copy(); b = lo.modifiers.new('b', 'BEVEL'); b.width = R.get('round', .006 if R.get('kind') else .012); b.segments = seg; b.limit_method = 'ANGLE'; b.angle_limit = math.radians(26); b.use_clamp_overlap = True; b.harden_normals = False
+            t = lo.modifiers.new('t', 'TRIANGULATE')
+            for m in ('b', 't'): bpy.ops.object.modifier_apply(modifier=m)
+            if tris(lo) >= least or seg == 3: break
+            lo.data = keep
+        while tris(lo) < least:
+            # broad flat panels: their longest edges are cut, the shape stays
+            bm = bmesh.new(); bm.from_mesh(lo.data); e = sorted(bm.edges, key=lambda q: -q.calc_length())[:max(40, len(bm.edges) // 6)]
+            bmesh.ops.subdivide_edges(bm, edges=e, cuts=1); bmesh.ops.triangulate(bm, faces=bm.faces); bm.to_mesh(lo.data); bm.free()
+        if MIRROR:
+            bm = bmesh.new(); bm.from_mesh(lo.data)
+            for v in bm.verts:
+                if abs(v.co.x) < 2e-3: v.co.x = 0
+            bm.to_mesh(lo.data); bm.free()
     print('low half' if MIRROR else 'low', had, '->', tris(lo), flush=True)
     return lo, kl
 

@@ -9,11 +9,13 @@ import {STUDIO, type FleetTown} from './fleetCars'
  * what drawn stand-in it replaces; the stand-in leaves only when every model of its place has arrived.
  */
 export type ThingUse = 'bicycle' | 'moped' | 'bin' | 'dumpster' | 'bench' | 'payphone' | 'stop' | 'pole' | 'chairs' | 'crates' | 'fruit' | 'bottles' | 'plants' | 'scarves' | 'cat' | 'rack' | 'shelf' | 'papers'
+  // the composed scenes (scenes.ts): one model each
+  | 'cafe' | 'tavli' | 'garage' | 'home' | 'school' | 'tyres' | 'rings' | 'market' | 'domino' | 'goal' | 'building'
 /** the models a use is shown by, in this year and town: a phone holds one of a kind where a desk mixes */
 export function thingFor(use: ThingUse, year: number | null | undefined, town: FleetTown, lite: boolean): string[] {
   const y = year ?? 1995, el = town === 'ath' ? 'el' : 'he', some = (...l: string[]) => (lite ? l.slice(0, 1) : l)
   switch (use) {
-    case 'bicycle': return y < 1990 ? some('bicycle', 'bicycle-basket') : some('bicycle-basket', 'bicycle')
+    case 'bicycle': return ['bicycle-basket']
     case 'moped': return y < 1988 ? some('moped', 'scooter') : some('scooter', 'moped')
     case 'bin': return ['bin-old']
     case 'dumpster': return some('dumpster-open', 'dumpster')
@@ -32,6 +34,8 @@ export function thingFor(use: ThingUse, year: number | null | undefined, town: F
     case 'rack': return ['news-rack-' + el]
     case 'shelf': return ['kiosk-shelf-' + el]
     case 'papers': return ['news-pile-' + el]
+    case 'building': return ['set-build']
+    case 'cafe': case 'tavli': case 'garage': case 'home': case 'school': case 'tyres': case 'rings': case 'market': case 'domino': case 'goal': return ['set-' + use]
   }
 }
 export type Spot = {x: number; y?: number; z: number; ry?: number; s?: number; /** stands only while this is on */ when?: {on: boolean}}
@@ -52,7 +56,7 @@ export function createThings(o: {parent: THREE.Object3D; lite: boolean; year: nu
   const bring = (id: string) => { let p = asked.get(id); if (!p) { p = loadModel(STUDIO[id]?.path ?? 'street/' + id, o.lite ? 512 : undefined).then(raw => { if (!raw || o.gone?.()) return false
     const mat = keep(studioMaterial(raw.source, {second: id === 'scarves' ? o.scarf?.b : undefined})); if (STUDIO[id]?.two) mat.side = THREE.DoubleSide
     // what is tall is seen from farther down the street than a cat
-    field.add({...modelOf(id, raw, mat), far: id === 'pole' ? 3 : id === 'bus-stop-old' ? 2.5 : /^dumpster/.test(id) ? 1.5 : 1}); return true }); asked.set(id, p) } return p }
+    field.add({...modelOf(id, raw, mat), far: id === 'pole' ? 3 : id === 'set-market' ? 1.8 : id === 'bus-stop-old' ? 2.5 : /^dumpster/.test(id) ? 1.5 : 1}); return true }); asked.set(id, p) } return p }
   const paint = (id: string, sp: Spot) => { if (id === 'scarves' && o.scarf) return new THREE.Color(o.scarf.a)
     const l = STUDIO[id]?.paints; if (!l?.length) return undefined
     const hex = l[Math.floor(hash(sp.x, sp.z, 5) * l.length)]!; return new THREE.Color(o.banned(hex) ? '#8a8f99' : hex) }
