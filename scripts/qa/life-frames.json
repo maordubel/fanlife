@@ -1,9 +1,58 @@
 {
-  "frames": [
-    {"name": "home-living", "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=12:30", "screen": 3, "js": "(() => { const R = H.level.hood.home.rooms.living; return {x: R.x1 - 1.2, z: (R.z0+R.z1)/2 + 1.2, heading: -Math.PI/2} })()", "wait": 12000, "ui": false},
-    {"name": "home-living-desk", "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=12:30", "w": 1366, "h": 768, "js": "(() => { const R = H.level.hood.home.rooms.living; return {x: R.x1 - 1.2, z: (R.z0+R.z1)/2 + 1.2, heading: -Math.PI/2} })()", "wait": 12000, "ui": false},
-    {"name": "home-kitchen", "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=12:30", "screen": 3, "js": "(() => { const R = H.level.hood.home.rooms.kitchen; return {x: R.x1 - 1.1, z: R.z0 + 1.2, heading: -Math.PI/2} })()", "wait": 12000, "ui": false},
-    {"name": "home-room", "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=12:30", "screen": 3, "js": "(() => { const R = H.level.hood.home.rooms.room; return {x: R.x1 - 1.6, z: R.z1 - .7, heading: -Math.PI/2} })()", "wait": 12000, "ui": false},
-    {"name": "home-room-desk", "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=12:30", "w": 1366, "h": 768, "js": "(() => { const R = H.level.hood.home.rooms.room; return {x: R.x1 - 1.6, z: R.z1 - .7, heading: -Math.PI/2} })()", "wait": 12000, "ui": false}
-  ]
+ "frames": [
+  {
+   "name": "shop-door-phone",
+   "query": "club=hapoel-tel-aviv&city=1&clock=16:30&quality=lite",
+   "screen": 3,
+   "js": "(() => { const p = H.level.hood.shops.fanlife, s = p.spots.find(q => q.use === 'door'); return {x: s.x, z: s.z - p.dir * -0.8, heading: p.dir > 0 ? 0 : Math.PI} })()",
+   "wait": 9000,
+   "ui": false
+  },
+  {
+   "name": "shop-door-desk",
+   "query": "club=hapoel-tel-aviv&city=1&clock=16:30&quality=high",
+   "w": 1366,
+   "h": 768,
+   "screen": 1,
+   "js": "(() => { const p = H.level.hood.shops.fanlife, s = p.spots.find(q => q.use === 'door'); return {x: s.x, z: s.z - p.dir * -0.8, heading: p.dir > 0 ? 0 : Math.PI} })()",
+   "wait": 9000,
+   "ui": false
+  },
+  {
+   "name": "home-living-phone",
+   "query": "club=hapoel-tel-aviv&city=1&clock=16:30&quality=lite",
+   "screen": 3,
+   "js": "(() => { const p = H.level.hood.home, r = p.rooms.living; return {x: r.x1 - 1.0, z: (r.z0 + r.z1) / 2, heading: -Math.PI / 2} })()",
+   "wait": 9000,
+   "ui": false
+  },
+  {
+   "name": "home-living-desk",
+   "query": "club=hapoel-tel-aviv&city=1&clock=16:30&quality=high",
+   "w": 1366,
+   "h": 768,
+   "screen": 1,
+   "js": "(() => { const p = H.level.hood.home, r = p.rooms.living; return {x: r.x1 - 1.0, z: (r.z0 + r.z1) / 2, heading: -Math.PI / 2} })()",
+   "wait": 9000,
+   "ui": false
+  },
+  {
+   "name": "home-room-phone",
+   "query": "club=hapoel-tel-aviv&city=1&clock=16:30&quality=lite",
+   "screen": 3,
+   "js": "(() => { const p = H.level.hood.home, r = p.rooms.room; return {x: r.x1 - 1.0, z: (r.z0 + r.z1) / 2, heading: -Math.PI / 2} })()",
+   "wait": 9000,
+   "ui": false
+  },
+  {
+   "name": "home-kitchen-desk",
+   "query": "club=hapoel-tel-aviv&city=1&clock=16:30&quality=high",
+   "w": 1366,
+   "h": 768,
+   "screen": 1,
+   "js": "(() => { const p = H.level.hood.home, r = p.rooms.kitchen; return {x: r.x1 - 1.0, z: (r.z0 + r.z1) / 2, heading: -Math.PI / 2} })()",
+   "wait": 9000,
+   "ui": false
+  }
+ ]
 }
