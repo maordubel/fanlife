@@ -191,7 +191,7 @@
 .lgStoryChips { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .lgStoryChips li { display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; border: 1px solid var(--lg-line); border-radius: 12px; background: var(--lg-glass); min-inline-size: 84px; }
 .lgStoryChips small { font-size: .8125rem; letter-spacing: .04em; text-transform: uppercase; color: var(--lg-cream-dim); }
-.lgStoryChips b { color: var(--lg-cream); font-family: var(--lg-head); font-weight: 500; font-size: 1.25rem; }
+.lgStoryChips li b { color: var(--lg-cream); font-family: var(--lg-head); font-weight: 500; font-size: 1.25rem; }
 .lgStoryChips li[data-tone='up'] b { color: var(--lg-club-ink); }
 .lgStoryChips li[data-tone='box'] { border-color: var(--lg-club-lit); }
 .lgStoryChips li[data-tone='box'] b { font-family: var(--lg-body); font-weight: 600; font-size: .9375rem; }
@@ -200,7 +200,7 @@
 .lgStoryPaper p { margin: 2px 0 0; }
 .lgStoryNext { margin-block-start: 10px; padding-block-start: 10px; border-block-start: 1px solid color-mix(in srgb, var(--lg-cream) 28%, transparent); }
 .lgStoryNext small { display: block; font-size: .8125rem; letter-spacing: .04em; text-transform: uppercase; opacity: .72; }
-.lgStoryNext b { display: block; font-family: var(--lg-head); font-size: 1.25rem; line-height: 1.1; margin-block-start: 2px; }
+.lgStoryNext b { display: block; font-family: var(--lg-head); font-size: 1.25rem; line-height: 1.1; margin-block-start: 2px; color: inherit; }
 .lgStoryNext p { margin: 4px 0 0; opacity: .86; }
 .lgStoryDate { font-weight: 700; }
 .lgStoryResult { font-family: var(--lg-head); font-size: 1.5rem; line-height: 1.05; }

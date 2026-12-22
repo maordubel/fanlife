@@ -74,7 +74,7 @@
 .title { margin: 0; font-family: var(--lg-head); font-weight: var(--lg-head-w); font-size: clamp(1.875rem, 8.4vw, 2.5rem); line-height: 1.04; text-transform: uppercase; color: var(--ink); text-wrap: balance; }
 .body { display: grid; gap: 10px; font-size: 1rem; line-height: 1.45; color: var(--ink-2); }
 .body > p { margin: 0; }
-.body :is(b, strong) { color: var(--ink); }
+:where(.body b, .body strong) { color: var(--ink); }
 
 /* the ticket stub: the actions sit under a perforated tear with a notch at each end */
 .acts {
