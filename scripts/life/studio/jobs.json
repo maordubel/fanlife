@@ -1,4 +1,5 @@
 {
+ "note": "claude/life-rooms-real: the FAN LIFE store set (scripts/life/blender/rooms/shop_set.py) rendered, then baked and exported once",
  "jobs": [
   {
    "name": "shop-render",
