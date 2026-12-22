@@ -9,6 +9,8 @@
  *   js      an expression run in the page that returns {x, z, heading}: where he stands (H is window.__hood)
  *   ui      false hides everything over the picture
  *   free    false keeps a conversation that opened by itself (it is closed otherwise, because it turns the lens)
+ *   film    {secs, fps, each}: not one picture but a run of them (<name>-0001.jpg …) on a clock the script turns itself, so
+ *           a software renderer films the game at its true speed; `each` runs before every picture (t: seconds into it)
  * The sharpness governor is pinned: a software renderer's frame times say nothing about a phone's.
  */
 import {spawn} from 'node:child_process'
@@ -63,7 +65,17 @@ try {
       // a scene that opened by itself while he stood there turns the lens: close it, let the lens come back
       if (f.free !== false) for (let k = 0; k < 4 && await ev(() => !!document.querySelector('[data-life="hood-talk"]')); k++) { await page.keyboard.press('Escape'); await sleep(1500) }
       if (f.ui === false) await page.addStyleTag({content: 'body *:not(:has(canvas)):not(canvas){visibility:hidden!important}'})
-      await page.screenshot({path: path.join(out, `${f.name}.png`), timeout: 300000})
+      if (f.film) {
+        await ev(() => { const q = []; let now = performance.now(), id = 0; const raf = window.requestAnimationFrame.bind(window)
+          performance.now = () => now; window.requestAnimationFrame = fn => { q.push([++id, fn]); return id }; window.cancelAnimationFrame = i => { const k = q.findIndex(e => e[0] === i); if (k >= 0) q.splice(k, 1) }
+          window.__tick = ms => new Promise(r => { now += ms; const run = q.splice(0); for (const [, fn] of run) fn(now); raf(() => r(run.length)) }) })
+        const {secs, fps, each} = f.film
+        for (let k = 0; k < secs * fps; k++) {
+          await ev(([js, t]) => new Function('H', 'S', 't', js)(window.__hood, window.__hoodShell, t), [each ?? '', k / fps])
+          await ev(ms => window.__tick(ms), 1000 / fps)
+          await page.screenshot({path: path.join(out, `${f.name}-${String(k + 1).padStart(4, '0')}.jpg`), type: 'jpeg', quality: 86, timeout: 300000})
+        }
+      } else await page.screenshot({path: path.join(out, `${f.name}.png`), timeout: 300000})
       const info = await ev(() => { const c = [...document.querySelectorAll('canvas')].sort((a, b) => b.width * b.height - a.width * a.height)[0], s = window.__hood.sim; return {canvas: c && [c.width, c.height], at: {x: s.x, z: s.z, heading: s.heading}, gl: window.__hoodGl?.()} })
       rep.push({...f, ...info, playing, errors})
     } catch (e) { rep.push({...f, fatal: String(e).slice(0, 400), errors}) } finally { await ctx.close() }

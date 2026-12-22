@@ -11,7 +11,7 @@
  * through the feel layer (`./`: cold open, the clock on the HUD, challenges, the inner voice, the week's rhythm).
  */
 import {rng} from '@/lib/life/rush/level'
-import {IDLE, STEP, botInput, type Input} from '@/lib/life/rush/sim'
+import {IDLE, STEP, botInput, openGround, type Input} from '@/lib/life/rush/sim'
 import type {ArchiveRef} from '@/lib/life/universal/types'
 import {startHood, stepHood, type HoodRun} from '../../run'
 import {advance, choose, nodeOf, type TalkScript} from '../../talk'
@@ -173,7 +173,7 @@ export function playthrough(o: PlaythroughOpts): FeelReport {
     const d = Math.hypot(run.sim.x - x0, run.sim.z - z0); walked += d; sinceBeat += d; if (at.cur) at.cur.walked += d
     if (fs) { const n = feelStep(fs, {run, sl, play, ev}); play = n.play; for (const x of n.notes) { notes.push(x); beat(x.k, x.what) } if (n.talk) openTalk(n.talk)
       if (n.ask && fs.ch) { const ps = play.state; glass = glassStart(n.ask, {from: run.level.hood!.people.find(q => q.id === n.ask!.who), eye: shirtEye({things: o.club.things, born: o.born ?? null, age: ps.age, week: ps.week, flags: {}}), bonds: ps.bonds, money: ps.money}); beat('challenge', `play.${n.ask.skill}.open`); if (glass.result) glassEv([{k: 'end', result: glass.result}]) }
-      if (glass) { const r = glassStep(glass, STEP, {x: run.sim.x, z: run.sim.z, sprinting: run.sim.sprinting, places: run.level.hood!.places, crossings: run.level.crossings}); glass = r.g; glassEv(r.ev) } }
+      if (glass) { const r = glassStep(glass, STEP, {x: run.sim.x, z: run.sim.z, sprinting: run.sim.sprinting, places: run.level.hood!.places, crossings: run.level.crossings, open: (x, z) => openGround(run.level, x, z)}); glass = r.g; glassEv(r.ev) } }
     for (const e of ev) {
       if (e.k === 'say' && !play.plan && e.who === target && run.sim.t - saidAt > 0.5) {
         saidAt = run.sim.t

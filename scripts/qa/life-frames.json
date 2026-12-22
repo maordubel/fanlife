@@ -1,37 +1,32 @@
 {
  "frames": [
   {
-   "name": "home-living",
-   "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=12:30",
-   "screen": 3,
-   "js": "(() => { const R = H.level.hood.home.rooms.living; return {x: R.x1 - 1.2, z: (R.z0+R.z1)/2 + 1.2, heading: -Math.PI/2} })()",
-   "wait": 12000,
-   "ui": false
+   "name": "hand-held",
+   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=16:30&chapter=the-way-in",
+   "w": 390,
+   "h": 844,
+   "screen": 2,
+   "js": "(() => { const P=H.level.hood.places.find(p=>p.id==='ground'); window.__hoodShell.hand(-61.555,-1576.97,Math.atan2(P.x-(-61.555),P.z-(-1576.97))); return null })()",
+   "wait": 15000,
+   "film": {
+    "secs": 25,
+    "fps": 10,
+    "each": "const key=(c,on)=>window.dispatchEvent(new KeyboardEvent(on?'keydown':'keyup',{code:c,key:c.slice(3).toLowerCase(),bubbles:true}));\nconst n=S.nav(), s=H.sim, p=n.press, w=n.way;\nif(t===0){window.__held=false}\nconst playing=S.screen==='playing'&&!n.film; key('KeyW',playing&&t>.4);\nif(w&&n.yaw!==null&&playing){const a=Math.atan2(w.x-s.x,w.z-s.z)-n.yaw,d=Math.atan2(Math.sin(a),Math.cos(a));key('KeyA',d>.3);key('KeyD',d<-.3)}else{key('KeyA',false);key('KeyD',false)}\nconst hold=!!(p && !p.gone && !p.over && p.t > 3.2);\nif(hold!==window.__held){window.__held=hold;const b=document.querySelector('[data-life=\"hood-play-hold\"]');if(b)b.dispatchEvent(new PointerEvent(hold?'pointerdown':'pointerup',{bubbles:true,pointerId:1}))}"
+   }
   },
   {
-   "name": "home-living-desk",
-   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=12:30",
-   "w": 1366,
-   "h": 768,
-   "js": "(() => { const R = H.level.hood.home.rooms.living; return {x: R.x1 - 1.2, z: (R.z0+R.z1)/2 + 1.2, heading: -Math.PI/2} })()",
-   "wait": 12000,
-   "ui": false
-  },
-  {
-   "name": "home-kitchen",
-   "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=12:30",
-   "screen": 3,
-   "js": "(() => { const R = H.level.hood.home.rooms.kitchen; return {x: R.x1 - 1.1, z: R.z0 + 1.2, heading: -Math.PI/2} })()",
-   "wait": 12000,
-   "ui": false
-  },
-  {
-   "name": "home-room",
-   "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=12:30",
-   "screen": 3,
-   "js": "(() => { const R = H.level.hood.home.rooms.room; return {x: R.x1 - 1.6, z: R.z1 - .7, heading: -Math.PI/2} })()",
-   "wait": 12000,
-   "ui": false
+   "name": "hand-lost",
+   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=16:30&chapter=the-way-in",
+   "w": 390,
+   "h": 844,
+   "screen": 2,
+   "js": "(() => { const P=H.level.hood.places.find(p=>p.id==='ground'); window.__hoodShell.hand(-61.555,-1576.97,Math.atan2(P.x-(-61.555),P.z-(-1576.97))); return null })()",
+   "wait": 15000,
+   "film": {
+    "secs": 25,
+    "fps": 10,
+    "each": "const key=(c,on)=>window.dispatchEvent(new KeyboardEvent(on?'keydown':'keyup',{code:c,key:c.slice(3).toLowerCase(),bubbles:true}));\nconst n=S.nav(), s=H.sim, p=n.press, w=n.way;\nif(t===0){window.__held=false}\nconst playing=S.screen==='playing'&&!n.film; key('KeyW',playing&&t>.4);\nif(w&&n.yaw!==null&&playing){const a=Math.atan2(w.x-s.x,w.z-s.z)-n.yaw,d=Math.atan2(Math.sin(a),Math.cos(a));key('KeyA',d>.3);key('KeyD',d<-.3)}else{key('KeyA',false);key('KeyD',false)}\nconst hold=!!(p && !p.gone && !p.over && p.t > 3.2 && p.wave !== 1);\nif(hold!==window.__held){window.__held=hold;const b=document.querySelector('[data-life=\"hood-play-hold\"]');if(b)b.dispatchEvent(new PointerEvent(hold?'pointerdown':'pointerup',{bubbles:true,pointerId:1}))}"
+   }
   }
  ]
 }

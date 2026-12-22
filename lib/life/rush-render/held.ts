@@ -37,6 +37,16 @@ export function surgeTick(s: Surge, o: {want: boolean; seen: boolean; dt: number
 }
 /** the lens sees the stand's crowd (look/stand.ts draws it only inside STAND_SEEN of the wall) */
 export const standSeen = (eyeZ: number, wallZ: number | undefined, seenFor: number): boolean => wallZ !== undefined && eyeZ < wallZ + seenFor
+/**
+ * Hand in hand (hood/press.ts): which of `me`'s hands takes it and where the two meet, between them at the height a grown
+ * man's hand hangs and a small boy's reaches. `yaw` is the way `me` faces. Pure.
+ */
+export const HAND_Y = 0.86
+export function handJoin(me: {x: number; y: number; z: number}, yaw: number, other: {x: number; z: number}, out: THREE.Vector3): {reach?: THREE.Vector3; reachL?: THREE.Vector3} {
+  out.set((me.x + other.x) / 2 + Math.sin(yaw) * 0.08, me.y + HAND_Y, (me.z + other.z) / 2 + Math.cos(yaw) * 0.08)
+  const right = -(other.x - me.x) * Math.cos(yaw) + (other.z - me.z) * Math.sin(yaw) > 0
+  return right ? {reach: out} : {reachL: out}
+}
 /** the thing drawn in his hand for that pose: the flag or the card (the scarf is shown by the figure itself) */
 export const heldShown = (hold: Held | null | undefined, p: HoldPose): Exclude<Held, 'scarf'> | null => (p && hold && hold !== 'scarf' ? hold : null)
 

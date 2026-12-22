@@ -30,6 +30,9 @@ const EN = {
   'hood.play.pace.title': 'Walk together', 'hood.play.pace.goal': 'Walk together · {place}', 'hood.play.pace.btn': 'Take hand', 'hood.play.pace.n': 'Crossings hand in hand: {n} of {of}',
   'hood.play.pace.ok': 'Side by side. Their pace.', 'hood.play.pace.lag': 'Slow down. Wait for them.', 'hood.play.pace.away': 'Lost each other. Walk back.',
   'hood.play.pace.cross': 'A crossing. Take the hand.', 'hood.play.pace.held': 'Hand in hand across.', 'hood.play.pace.point': 'They point. Stop a moment.',
+  // Dad's hand (press.ts): the crowd at the gate, inside the walk. His own words, short
+  'hood.play.press.title': 'Dad’s hand', 'hood.play.press.btn': 'Dad’s hand', 'hood.play.press.calm': 'Rest your hand. They are coming.', 'hood.play.press.swell': '“Now. Hold on.”', 'hood.play.press.push': '“Don’t let go!”', 'hood.play.press.gone': 'His arm is up. Get to him.',
+  'hood.play.ev.crowd': '“Everybody goes in here. Hold my hand when they push.”', 'hood.play.ev.slip': '“Here! I’m over here!”', 'hood.play.ev.clear': '“There. That’s our gate.”',
   'hood.play.hold.title': 'A steady hand', 'hood.play.hold.hint': 'Hold to pull, let go to ease. Keep it level.', 'hood.play.hold.btn': 'Hold', 'hood.play.hold.n': 'Corners dropped: {n} of {of}',
   'hood.play.aim.title': 'Three at the wall', 'hood.play.aim.hint': 'Shoot when the mark is between the posts.', 'hood.play.aim.btn': 'Shoot',
   'hood.play.tune.title': 'The dial', 'hood.play.tune.hint': 'Press when the mark is between the posts.', 'hood.play.tune.wide': 'Nearly. The voice is wider now.', 'hood.play.tune.btn': 'Hold it there',

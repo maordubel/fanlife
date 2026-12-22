@@ -3,6 +3,7 @@
  * keeps the periptero `city.ts` already builds), the school gate, the small pitch, and the named people standing in the world.
  * It only DRESSES (the level says where everything is). Every colour goes through the club's colour policy.
  */
+import {handJoin} from './held'
 import * as THREE from 'three'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
 import type {Level, Look} from '@/lib/life/rush/level'
@@ -23,7 +24,7 @@ export type HoodDress = {
   shutter(on: boolean): void
   /** QA probe: is the shutter drawn down now */
   readonly shut: boolean
-  update(sim: Sim, view: {hood?: {job: 'idle' | 'active' | 'done'}}, t: number, dt: number, talk: TalkDir | null, amb: AmbState | null, child: boolean, hero?: THREE.Object3D, /** people a film is directing this frame (`View.film`): left alone here */ film?: ReadonlySet<string> | null): {x: number; y: number; z: number; fig?: THREE.Object3D} | null
+  update(sim: Sim, view: {hood?: {job: 'idle' | 'active' | 'done'; /** Dad's hand at the gate (hood/press.ts) */ press?: import('../hood/playGlass').PressView | null}}, t: number, dt: number, talk: TalkDir | null, amb: AmbState | null, child: boolean, hero?: THREE.Object3D, /** people a film is directing this frame (`View.film`): left alone here */ film?: ReadonlySet<string> | null): {x: number; y: number; z: number; fig?: THREE.Object3D} | null
 }
 export type HoodCtx = {
   detailed?: boolean
@@ -180,15 +181,17 @@ export function dressHood(x: HoodCtx): HoodDress {
             tails.forEach((m, i) => { const h = i ? wr : wl; m.visible = true; m.position.set(h.x, h.y - 0.2, h.z); m.scale.set(0.085, 0.36, 0.03); m.rotation.y = f.rotation.y; m.rotation.x = Math.sin(t * 2 + i) * 0.08 })
           }
         } else {
-          if (pv > 0.3) turnTo(f, Math.atan2(pdx, pdz), dt, 7, 5)
+          // Dad's hand at the gate (hood/press.ts): hand in hand, or a few steps on with his arm up over the heads
+          const pr = view.hood?.press && view.hood.press.who === p.id ? view.hood.press : null, joined = pr?.held ? handJoin({x: f.position.x, y: f.position.y, z: f.position.z}, f.rotation.y, sim, rR) : null
+          if (pr?.gone && pv < 0.3) turnTo(f, to, dt, 7, 5); else if (pv > 0.3) turnTo(f, Math.atan2(pdx, pdz), dt, 7, 5)
           const nh = pv > 0.3 ? 0 : nearHim ? lookAt(f, to, dt) : 0
           const giver = live === p.id
           const hail = amb && p.id === 'kiosk' && amb.noticed.kiosk !== undefined && amb.t - amb.noticed.kiosk < 3.2
           const calls = !!amb?.captions.some(c => c.spot === p.id)
           // he sees the boy coming and smiles; a wave from far off, open arms as he gets near
           pose(f, {speed: mv, mood: !nearHim ? 'neutral' : giver || job === 'done' && p.id === j.giver ? (d < 7 ? 'smile' : 'warm') : 'warm',
-            gesture: mv > 0.3 ? null : giver && d < 14 && d > 6.5 ? 'wave' : giver && d <= 6.5 && d > p.r ? 'lift' : hail ? 'lift' : null,
-            lookY: nh, gaze: nearHim && d < 9, lookDown: small && d < 4 ? 0.22 : 0, bend: small && giver && d < 3.2 ? 0.2 : 0, speak: calls ? 1 : 0}, t, dt)
+            gesture: pr?.gone && mv < 0.3 ? 'wave' : mv > 0.3 ? null : giver && d < 14 && d > 6.5 ? 'wave' : giver && d <= 6.5 && d > p.r ? 'lift' : hail ? 'lift' : null,
+            lookY: nh, gaze: nearHim && d < 9, lookDown: small && d < 4 ? 0.22 : 0, bend: small && giver && d < 3.2 ? 0.2 : 0, speak: calls || pr?.gone ? 1 : 0, ...(joined ?? {})}, t, dt)
         }
       }
       const lp = talk ? undefined : figs.find(q => q.p.id === live)

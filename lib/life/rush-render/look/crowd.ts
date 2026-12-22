@@ -4,6 +4,7 @@
  * a dozen draw calls for the whole crowd. Walkers stream toward the ground, the rest idle facing every way.
  * Shirts come from the club's own colours through the colour policy; a rival's never appears.
  */
+import {GATHER, gatherStart, gatherStep, type Walker} from './gather'
 import * as THREE from 'three'
 import {inLens} from '../lens'
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
@@ -64,6 +65,9 @@ export function bakeLod(a: CharAsset, clip: string, at: number): {geo: THREE.Buf
 type P = {x: number; z: number; yaw: number; v: number; k: number; ph: number; sc: number; walk: boolean; d: number; col: THREE.Color; i: number; hum: boolean; tier: 0 | 1 | 2; /** the ground's height under him, and where it was read (stage.ts, `standOn`) */ gy: number; gx: number; gz: number}
 /** somebody near enough to be a person: the stage draws him as a skinned human and says whether it did */
 export type CrowdNear = (i: number, x: number, z: number, yaw: number, v: number, sc: number, col: THREE.Color) => boolean
+
+/** the crowd at the gate, as the picture needs it (hood/press.ts) */
+export type CrowdPress = {k: number; gone: boolean; dir: {x: number; z: number}; speed: number; open: (x: number, z: number) => boolean} | null
 
 export function dressCrowd(x: CrowdCtx) {
   const {scene, level, skin, lite, rnd, keep} = x
@@ -166,6 +170,9 @@ export function dressCrowd(x: CrowdCtx) {
   const far = new THREE.InstancedMesh(farGeo, mat, total); far.count = 0; far.frustumCulled = false; scene.add(far)
   for (let i = 0; i < total; i++) far.setColorAt(i, people[i]!.col)
   const farOwner = new Int16Array(total).fill(-1), owners = ims.map(it => new Int16Array(Math.max(1, it.mine.length)).fill(-1))
+  // the ones who close round him at the gate (gather.ts): walkers this crowd already has, given back to their street after
+  const pressers = people.filter(p => p.walk).slice(0, GATHER.n); let press0: Walker[] | null = null, homes: {x: number; z: number; yaw: number; v: number}[] = []
+  const pressing = new Map<P, number>(); let pdx = 0, pdz = -1, lastK = 0
   const MID2 = (lite ? 24 : 46) ** 2
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), p3 = new THREE.Vector3(), s3 = new THREE.Vector3()
   return {
@@ -174,17 +181,24 @@ export function dressCrowd(x: CrowdCtx) {
      * the instances are packed (an instance scaled to nothing still costs every one of its triangles): near the lens a
      * person has his full body, past the middle distance the low one.
      */
-    update(sim: {x: number; z: number}, t: number, dt: number, near?: CrowdNear, eye?: {x: number; z: number; fx: number; fz: number; far: number; y?: number; reach?: number}) {
+    update(sim: {x: number; z: number}, t: number, dt: number, near?: CrowdNear, eye?: {x: number; z: number; fx: number; fz: number; far: number; y?: number; reach?: number}, press?: CrowdPress) {
+      if (press && press.k > 0.01 && !press0) { press0 = gatherStart(); homes = pressers.map(p => ({x: p.x, z: p.z, yaw: p.yaw, v: p.v})) }
+      if (press0) { const dx = press?.dir.x ?? pdx, dz = press?.dir.z ?? pdz, leaving = !press || press.k < 0.3 && lastK > press.k; pdx = dx; pdz = dz; lastK = press?.k ?? 0
+        let any = false; pressing.clear()
+        pressers.forEach((p, i) => { const w = press0![i] = gatherStep(press0![i]!, i, dt, {k: press?.k ?? 0, gone: !!press?.gone, leaving, speed: press?.speed ?? 0})
+          if (!w.on) return; any = true; p.x = sim.x + dx * w.a - dz * w.b; p.z = sim.z + dz * w.a + dx * w.b; p.yaw = Math.atan2(dx, dz); p.v = w.v; if (!press || press.open(p.x, p.z)) pressing.set(p, i); else pressing.set(p, -1) })
+        if (!any) { pressers.forEach((p, i) => Object.assign(p, homes[i])); press0 = null; pressing.clear() } }
       const ex = eye?.x ?? sim.x, ez = eye?.z ?? sim.z, far2 = (eye?.far ?? 400) ** 2
       // nobody walks through the lens (lens.ts)
       const lens = eye?.reach ? {x: ex, y: eye.y ?? 1.6, z: ez} : null, reach = eye?.reach ?? 0
       let fn = 0, farDirty = false
-      for (const p of people) { if (p.walk) { p.z -= p.v * dt; p.d += p.v * dt; if (p.z < G + 12) p.z = L - 6 - rnd() * 20 }
+      for (const p of people) { const pi = pressing.get(p); if (pi !== undefined) p.d += p.v * dt
+        else if (p.walk) { p.z -= p.v * dt; p.d += p.v * dt; if (p.z < G + 12) p.z = L - 6 - rnd() * 20 }
         if (x.groundAt && Math.abs(p.gx - p.x) + Math.abs(p.gz - p.z) > 0.3) { p.gx = p.x; p.gz = p.z; p.gy = x.groundAt(p.x, p.z) }
-        const dx = p.x - sim.x, dz = p.z - sim.z; p.hum = !!near && dx * dx + dz * dz < 121 && near(p.i, Math.abs(dz) < 1.8 && Math.abs(dx) < 1.3 ? sim.x + (dx >= 0 ? 1.3 : -1.3) : p.x, p.z, p.yaw, p.v, p.sc, p.col)
+        const dx = p.x - sim.x, dz = p.z - sim.z; p.hum = !!near && (pi === undefined || pi >= 0 && pi < GATHER.near) && dx * dx + dz * dz < 121 && near(p.i, pi === undefined && Math.abs(dz) < 1.8 && Math.abs(dx) < 1.3 ? sim.x + (dx >= 0 ? 1.3 : -1.3) : p.x, p.z, p.yaw, p.v, p.sc, p.col)
         // 0 = not drawn, 1 = his own body, 2 = the far body
         const cx = p.x - ex, cz = p.z - ez, d2 = cx * cx + cz * cz
-        p.tier = p.hum || d2 > far2 || (eye && cx * eye.fx + cz * eye.fz < -4) ? 0 : d2 < MID2 ? 1 : 2
+        p.tier = p.hum || pi === -1 || d2 > far2 || (eye && cx * eye.fx + cz * eye.fz < -4) ? 0 : d2 < MID2 ? 1 : 2
         if (p.tier === 2) {
           q.setFromEuler(e.set(0, p.yaw, 0)); far.setMatrixAt(fn, m4.compose(p3.set(p.x, p.gy + (p.walk ? Math.abs(Math.sin(p.d * 2.2)) * 0.03 : 0), p.z), q, s3.set(p.sc, p.sc, p.sc)))
           if (farOwner[fn] !== p.i) { farOwner[fn] = p.i; far.setColorAt(fn, p.col); farDirty = true }
@@ -197,7 +211,7 @@ export function dressCrowd(x: CrowdCtx) {
           if (p.tier !== 1) continue
           if (v.walk) { const h = p.sc * 0.94, stride = h * Math.max(0.9, Math.min(3.3, 0.85 + 0.42 * p.v / h)), u = (p.d / stride) % 1; if (Math.floor(u * NPH) % NPH !== v.ph) continue }
           let px = p.x; const dx = px - sim.x, dz = p.z - sim.z
-          if (Math.abs(dz) < 1.8 && Math.abs(dx) < 1.3) px = sim.x + (dx >= 0 ? 1.3 : -1.3)
+          if (!pressing.has(p) && Math.abs(dz) < 1.8 && Math.abs(dx) < 1.3) px = sim.x + (dx >= 0 ? 1.3 : -1.3)
           if (lens && inLens(lens, px, p.gy, p.z, p.sc * 1.74, reach)) continue
           const bob = p.walk ? 0 : Math.sin(t * 2 + p.ph) * 0.006
           q.setFromEuler(e.set(0, p.yaw, p.walk ? 0 : Math.sin(t * 0.5 + p.ph) * 0.012)); im.setMatrixAt(n, m4.compose(p3.set(px, p.gy + bob, p.z), q, s3.set(p.sc, p.sc, p.sc)))

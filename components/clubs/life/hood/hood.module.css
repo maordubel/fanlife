@@ -964,6 +964,22 @@
 .lgPlayMeter[data-kind='pace'] span { position: absolute; inset-block: 1px; inset-inline-start: 3px; inline-size: 10px; border-radius: 999px; background: var(--lg-accent); }
 .lgPlayMeter[data-kind='pace'] i { position: absolute; inset-block: 1px; inset-inline-start: calc(16px + var(--m, 0) * (100% - 30px)); inline-size: 10px; border-radius: 999px; background: var(--lg-cream); }
 .lgPlayMeter[data-kind='pace'] u { position: absolute; inset-block-end: 0; inset-inline-start: 0; block-size: 2px; inline-size: calc(var(--p, 0) * 100%); background: color-mix(in srgb, var(--lg-cream) 60%, transparent); }
+/* Dad's hand (press.ts): the strip is his words; the button is the hand, round and under the thumb, with the grip left in it
+   as a ring; the coats close in at the edges of the picture as the crowd does */
+.lgPlay[data-press='true'] { border-color: transparent; background: none; max-block-size: none; pointer-events: none; }
+.lgPlay[data-press='true'] .lgPlayHead span { font-size: 1.1875rem; font-weight: 800; text-shadow: 0 1px 8px var(--life-scene-black), 0 0 2px var(--life-scene-black); }
+.lgPlay[data-press='true'] .lgPlayMeter { display: none; }
+.lgCrush { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: calc(var(--p, 0) * .85); background: radial-gradient(120% 78% at 50% 44%, transparent 42%, color-mix(in srgb, var(--life-scene-black) 82%, transparent) 100%); }
+.lgHand { position: relative; pointer-events: auto; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; inline-size: 92px; block-size: 92px; padding: 0; border: 0; border-radius: 999px; display: grid; place-items: center; color: var(--lg-cream); background: radial-gradient(closest-side, color-mix(in srgb, var(--life-scene-black) 78%, transparent) 82%, transparent 83%), conic-gradient(var(--lg-cream) calc(var(--m, 1) * 360deg), color-mix(in srgb, var(--lg-cream) 22%, transparent) 0); transition: transform .12s ease-out; }
+.lgHand svg { inline-size: 46px; block-size: 46px; }
+.lgHand:focus-visible { outline: 3px solid var(--lg-cream); outline-offset: 3px; }
+.lgPlay[data-grip='true'] .lgHand { transform: scale(.9); color: var(--lg-accent); }
+.lgPlay[data-press='true'][data-ok='false'] .lgHand { background: radial-gradient(closest-side, color-mix(in srgb, var(--life-scene-black) 78%, transparent) 82%, transparent 83%), conic-gradient(var(--lg-brand) calc(var(--m, 1) * 360deg), color-mix(in srgb, var(--lg-cream) 22%, transparent) 0); }
+.lgPlay[data-state='swell'][data-grip='false'] .lgHand, .lgPlay[data-state='push'][data-grip='false'] .lgHand { animation: lg-hand-call .42s ease-in-out infinite alternate; }
+.lgHand:disabled { opacity: .35; }
+@keyframes lg-hand-call { to { transform: scale(1.1); } }
+[data-reduced='true'] .lgHand { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .lgHand { animation: none !important; } }
 .lgPlay[data-ok='false'] .lgPlayMeter { border-color: var(--lg-brand); }
 .lgPlay[data-ok='false'] .lgPlayMeter i { background: var(--lg-brand); }
 .lgPlay[data-state='cross'] .lgPlayBtn:not(:disabled) { border-color: var(--lg-accent); }

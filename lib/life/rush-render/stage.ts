@@ -8,7 +8,7 @@
  * no trees where green is the rival's, a police light that is never the banned family, kit and
  * pennants from the club's own skin. The skin is the same object the voxel town is painted from.
  */
-import {crowdUp, heldShown, holdPose, showHeld, standSeen, surgeTick, SURGE0, type Held} from './held'
+import {crowdUp, handJoin, heldShown, holdPose, showHeld, standSeen, surgeTick, SURGE0, type Held} from './held'
 import * as THREE from 'three'
 import {STAND_CAMERA} from '@/lib/life/hood/standRoute'
 import {attention} from '../hood/district/direction'
@@ -22,7 +22,7 @@ import {SMAAPass} from 'three/examples/jsm/postprocessing/SMAAPass.js'
 import {phoneEdges, restore, shed} from './look/edges'
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
-import {carAt, walkerAt, type Level, type Look, type PickupKind} from '@/lib/life/rush/level'
+import {carAt, inArea, walkerAt, type Level, type Look, type PickupKind} from '@/lib/life/rush/level'
 import {patrolLook, stepTarget, type Sim} from '@/lib/life/rush/sim'
 import type {MissionSpec} from '@/lib/life/rush/spec'
 import {bannedColour} from './colour'
@@ -119,6 +119,7 @@ export type View = {hall?: import('../hood/places/hallStory').HallFrame; cam: 'c
   /** the scarf's end is still caught in the door of his room (tune.ts → doorScarfThere) */ doorScarf?: boolean
   /** the ball of a game on the court (courtGame.ts → gameBall) */ courtBall?: {x: number; y: number; z: number} | null
   /** how together the end is singing with him (terrace.ts → unity, 0..1): the crowd in the picture moves with it */ chant?: number
+  /** Dad's hand in the crowd at the gate (hood/press.ts) */ press?: import('../hood/playGlass').PressView | null
   /** the day is a matchday: the street dresses for it (the club's cloth over the road) */ matchday?: boolean
   /** the night's match at the ground (liveMatch.ts): its timeline and the second of it now; the pitch plays it (pitchPlay.ts) */ match?: {tl: import('../hood/liveMatch').Timeline; sec: number} | null
   /** the street's small lives, stepped by the host (it knows the player's presses) */ amb?: AmbState | null; /** who he is to the street right now (streetBrain.ts): the passers-by ask it as he comes near */ street?: StreetCtx | null}}
@@ -1206,6 +1207,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   let heroCast = body0.cast
   if (!heroCar) scene.add(hero)
   // the near crowd as people: whoever comes within a few steps gets a body of his own (the troupe draws the nearest it can afford)
+  let pressK = 0; const joinAt = new THREE.Vector3()
   const extras: (THREE.Group | undefined)[] = [], crowdExtras = new Map<number, THREE.Group>()
   // in the wet road's mirror a stranger past a few metres is a smear: the mirror keeps the ones close to him and lets the
   // rest go (they were being drawn twice, bone for bone). Layers, never `visible`: the frame's own loop owns `visible`.
@@ -1860,7 +1862,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       f.visible = true; f.position.set(px, f.position.y, pz); f.rotation.y = yaw; standers.add(f)
       pose(f, {speed: v, mood: i % 3 ? 'warm' : 'smile', joy: 0.6, speak: v === 0 && Math.sin(t * 0.5 + i) > 0.6 ? 1 : 0, gesture: v === 0 && Math.sin(t * 0.5 + i) > 0.6 ? 'open' : null, lookY: Math.sin(t * 0.3 + i) * 0.3}, t, dt)
       return isSkinned(f)
-    } : undefined, (cam.getWorldDirection(eyeDir), {x: cam.position.x, z: cam.position.z, fx: eyeDir.x, fz: eyeDir.z, far: Math.min(280, 1.4 / Math.max(0.003, (scene.fog as THREE.FogExp2).density)), y: cam.position.y, reach: lensReach(cam.near)}))
+    } : undefined, (cam.getWorldDirection(eyeDir), {x: cam.position.x, z: cam.position.z, fx: eyeDir.x, fz: eyeDir.z, far: Math.min(280, 1.4 / Math.max(0.003, (scene.fog as THREE.FogExp2).density)), y: cam.position.y, reach: lensReach(cam.near)}), view.hood?.press && !view.film ? {k: view.hood.press.k, gone: view.hood.press.gone, dir: view.hood.press.dir, speed: Math.hypot(sim.vx, sim.vz), open: (x, z) => inArea(level, x, z)} : null)
     flat?.update(sim, t, dt, view.ending, view.outcome, {x: camPos.x, z: camPos.z, close: closeK})
     // stewards and the ground they can see
     if (level.place !== 'flat') level.patrols.forEach((p, i) => {
@@ -1950,7 +1952,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
           showHeld(hero, (hero.userData as FigureData).J?.wristR, heldShown(view.hood?.hold, hp))
           if (hp === 'celebrate') pose(hero, {speed: 0, celebrate: true, scarfUp: scarfOn || !!heldShown(view.hood?.hold, hp), joy: 1}, t, dt)
           else if (hp === 'raise') pose(hero, {speed: 0, scarfUp: true, joy: 1}, t, dt)
-          else pose(hero, {cycle: sim.ride === 'bike' ? bikeSeat() : null, speed: sim.ride ? 0 : sim.stagger > 0 ? 1 : sp, effort: sim.sprinting ? 0.7 : tired ? 0.7 : 0, panting: tired, stumble: sim.stagger > 0.5, lean: sim.ride === 'bike' ? 0.19 : sim.sprinting ? 0.1 : 0, lookY: gy, gaze: gy !== 0, lookDown: gy !== 0 && child && gd < 7 ? -0.18 : 0, mood: gy !== 0 ? 'smile' : 'warm', gesture: kicked ? 'kick' : null}, t, dt)
+          else pose(hero, {cycle: sim.ride === 'bike' ? bikeSeat() : null, speed: sim.ride ? 0 : sim.stagger > 0 ? 1 : sp, effort: sim.sprinting ? 0.7 : tired ? 0.7 : 0, panting: tired, stumble: sim.stagger > 0.5, lean: sim.ride === 'bike' ? 0.19 : sim.sprinting ? 0.1 : 0, lookY: gy, gaze: gy !== 0, lookDown: gy !== 0 && child && gd < 7 ? -0.18 : 0, mood: gy !== 0 ? 'smile' : 'warm', gesture: kicked ? 'kick' : null, ...(view.hood?.press?.held ? handJoin(hero.position, hero.rotation.y, view.hood.press.at, joinAt) : {})}, t, dt)
         }
       }
       else pose(hero, {speed: sim.stagger > 0 ? 1 : sp, effort: sim.sprinting ? 0.9 : tired ? 0.7 : Math.min(sp / 9, 0.5), panting: tired, stumble: sim.stagger > 0.5, lean: sim.sprinting ? 0.1 : 0, carry: carrying, crouch: level.place === 'yard' && !sim.sprinting ? 0.55 : 0}, t, dt)
@@ -2155,7 +2157,10 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       // the bus ride under a drone (owner, 19.12.2026): it rises off the stop, hangs high and behind over the line so the
       // way ahead and the next shelters read, and comes down to the stop he chose (droneK: 0 at the stops, 1 mid-ride)
       const dk = busRide?.k ?? 0
-      const rig = famDriving || busRide ? {...rig0, back: rig0.back * (busRide ? 3.2 + 2.6 * dk : 2.3), high: rig0.high * (busRide ? 2.2 + 9 * dk : 1.7), ahead: busRide ? rig0.ahead + 14 * dk : rig0.ahead, fov: busRide ? rig0.fov + 6 * dk : rig0.fov} : rig0, back = rig.back, high = rig.high
+      // in the crowd at the gate the lens comes down to a small boy's height and close behind him: backs and coats all round,
+      // and it rocks a little as they push
+      const pv = view.hood?.press ?? null; pressK += ((pv && !view.film ? pv.k : 0) - pressK) * Math.min(1, dt * 2.4)
+      const rig = famDriving || busRide ? {...rig0, back: rig0.back * (busRide ? 3.2 + 2.6 * dk : 2.3), high: rig0.high * (busRide ? 2.2 + 9 * dk : 1.7), ahead: busRide ? rig0.ahead + 14 * dk : rig0.ahead, fov: busRide ? rig0.fov + 6 * dk : rig0.fov} : rig0, back = rig.back * (1 - 0.2 * pressK), high = rig.high * (1 - 0.24 * pressK)
       // (over the shoulder by as much as the screen is wide: on an upright phone the offset is narrower, so he is never at its edge)
       const side = rig.side * Math.min(1, cam.aspect)
       // the flat keeps its walls and its ceiling: he is IN a room (the lens is close enough to stay inside it, a short
@@ -2274,7 +2279,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
         if (pull < 0.995) { cam.position.lerpVectors(chest, cam.position, pull); cam.position.y += (1 - pull) * (under ? 0.2 : pilotCity ? .5 : 1.1) }
       }
       const ahead = followCity ? rig.ahead * Math.min(1, pull) : rig.ahead
-      const rigLook = new THREE.Vector3(sim.x + fx * ahead - fz * side * 0.4, floorY + rig.lookY + lookPitch * 3.2, sim.z + fz * ahead + fx * side * 0.4)
+      const rigLook = new THREE.Vector3(sim.x + fx * ahead - fz * side * 0.4, floorY + rig.lookY + 0.38 * pressK + lookPitch * 3.2 + (reduced ? 0 : Math.sin(t * 5.2) * 0.05 * (pv?.push ? pressK : 0)), sim.z + fz * ahead + fx * side * 0.4)
       // on the walkway at the top of the terrace the picture is the ground: the lens rises a little over the heads in front
       // and looks down the terrace to the pitch while he faces it (it still follows him; it only lifts its eye)
       { const sp0 = level.hood?.stand, onW = !!sp0 && sim.x >= sp0.terrace.x0 && sim.x <= sp0.terrace.x1 && sim.z >= sp0.terrace.z0 - sp0.terrace.rows * sp0.terrace.depth && sim.z <= sp0.walkway.z1
