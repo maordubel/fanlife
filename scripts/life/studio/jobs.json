@@ -1,5 +1,5 @@
 {
- "note": "claude/life-rooms-real: the FAN LIFE store set (scripts/life/blender/rooms/shop_set.py) rendered, then baked and exported once",
+ "note": "claude/life-rooms-real: the FAN LIFE store set and the family flat set, rendered and baked once each",
  "jobs": [
   {
    "name": "shop-render",
@@ -14,18 +14,6 @@
    "run": "python3 scripts/life/studio/fetch.py ambientcg:Bricks059@2K-JPG polyhaven:wood_cabinet_worn_long@2k polyhaven:urban_street_04@4k\npip install -q --break-system-packages fonttools brotli\npython3 -c \"from fontTools.ttLib import TTFont; f=TTFont('public/fonts/oswald-latin-700-normal.woff2'); f.flavor=None; f.save('$SRC/oswald700.ttf')\"\nblender -b --factory-startup -t 0 --python scripts/life/blender/rooms/shop_set.py -- --assets $SRC --out $OUT/shop-target04.png --samples 384 --size 1920x1080\nblender -b --factory-startup -t 0 --python scripts/life/blender/rooms/shop_set.py -- --assets $SRC --out $OUT/shop-door.png --samples 256 --size 1600x900 --cam 3.3,0.6,1.7 --look 3.6,8,1.3 --lens 22\nblender -b --factory-startup -t 0 --python scripts/life/blender/rooms/shop_set.py -- --assets $SRC --out $OUT/shop-window.png --samples 192 --size 1280x720 --cam 3.3,4.2,1.6 --look 3.3,0,1.25 --lens 22\nblender -b --factory-startup -t 0 --python scripts/life/blender/rooms/shop_set.py -- --assets $SRC --out $OUT/shop-mid.png --samples 256 --size 1600x900 --cam 3.6,4.6,1.7 --look 2.4,10.5,1.2 --lens 24"
   },
   {
-   "name": "shop-bake-quick",
-   "sparse": [
-    "scripts/life/blender/rooms",
-    "public/brand/magazine/photos",
-    "public/share/v3/art",
-    "public/album/stickers/hapoel-tel-aviv",
-    "public/club-kits/hapoel-tel-aviv/crests",
-    "public/fonts"
-   ],
-   "run": "python3 scripts/life/studio/fetch.py ambientcg:Bricks059@2K-JPG polyhaven:wood_cabinet_worn_long@2k polyhaven:urban_street_04@4k\npip install -q --break-system-packages fonttools brotli\npython3 -c \"from fontTools.ttLib import TTFont; f=TTFont('public/fonts/oswald-latin-700-normal.woff2'); f.flavor=None; f.save('$SRC/oswald700.ttf')\"\nblender -b --factory-startup -t 0 --python scripts/life/blender/rooms/shop_set.py -- --assets $SRC --out $OUT/quick.png --samples 16 --size 640x360 --export 1 --bake 512"
-  },
-  {
    "name": "shop-bake",
    "sparse": [
     "scripts/life/blender/rooms",
@@ -36,6 +24,30 @@
     "public/fonts"
    ],
    "run": "python3 scripts/life/studio/fetch.py ambientcg:Bricks059@2K-JPG polyhaven:wood_cabinet_worn_long@2k polyhaven:urban_street_04@4k\npip install -q --break-system-packages fonttools brotli\npython3 -c \"from fontTools.ttLib import TTFont; f=TTFont('public/fonts/oswald-latin-700-normal.woff2'); f.flavor=None; f.save('$SRC/oswald700.ttf')\"\nblender -b --factory-startup -t 0 --python scripts/life/blender/rooms/shop_set.py -- --assets $SRC --out $OUT/shop.png --samples 64 --size 640x360 --export 1 --bake 2048"
+  },
+  {
+   "name": "home-render",
+   "sparse": [
+    "scripts/life/blender/rooms",
+    "public/life/props",
+    "public/brand/magazine/photos",
+    "public/share/v3/art",
+    "public/album/stickers/hapoel-tel-aviv",
+    "public/club-kits/hapoel-tel-aviv/crests"
+   ],
+   "run": "mkdir -p /tmp/tools && (cd /tmp/tools && npm init -y >/dev/null && npm i --no-audit --no-fund @gltf-transform/core@4 @gltf-transform/extensions@4 @gltf-transform/functions@4 meshoptimizer)\nnode scripts/life/blender/rooms/unpack_props.mjs /tmp/tools/node_modules $SRC/props bed boombox bottles bowl-wood cabinet-painted cassette-player cutting-board desk-lamp dining-chair dining-table drawers dresser hanging-lamp kettle kitchen-table metal-jug nightstand-classic pillows pot sofa stove tea-set tv-wood vase wall-clock-phone\nblender -b --factory-startup -t 0 --python scripts/life/blender/rooms/home_set.py -- --props $SRC/props --out $OUT/home-living.png --samples 256 --size 1600x900 --view living\nblender -b --factory-startup -t 0 --python scripts/life/blender/rooms/home_set.py -- --props $SRC/props --out $OUT/home-room.png --samples 256 --size 1600x900 --view room\nblender -b --factory-startup -t 0 --python scripts/life/blender/rooms/home_set.py -- --props $SRC/props --out $OUT/home-kitchen.png --samples 256 --size 1600x900 --view kitchen\nblender -b --factory-startup -t 0 --python scripts/life/blender/rooms/home_set.py -- --props $SRC/props --out $OUT/home-chase-living.png --samples 256 --size 1600x900 --view chase-living\nblender -b --factory-startup -t 0 --python scripts/life/blender/rooms/home_set.py -- --props $SRC/props --out $OUT/home-chase-room.png --samples 256 --size 1600x900 --view chase-room\nblender -b --factory-startup -t 0 --python scripts/life/blender/rooms/home_set.py -- --props $SRC/props --out $OUT/home-chase-kitchen.png --samples 256 --size 1600x900 --view chase-kitchen"
+  },
+  {
+   "name": "home-bake",
+   "sparse": [
+    "scripts/life/blender/rooms",
+    "public/life/props",
+    "public/brand/magazine/photos",
+    "public/share/v3/art",
+    "public/album/stickers/hapoel-tel-aviv",
+    "public/club-kits/hapoel-tel-aviv/crests"
+   ],
+   "run": "mkdir -p /tmp/tools && (cd /tmp/tools && npm init -y >/dev/null && npm i --no-audit --no-fund @gltf-transform/core@4 @gltf-transform/extensions@4 @gltf-transform/functions@4 meshoptimizer)\nnode scripts/life/blender/rooms/unpack_props.mjs /tmp/tools/node_modules $SRC/props bed boombox bottles bowl-wood cabinet-painted cassette-player cutting-board desk-lamp dining-chair dining-table drawers dresser hanging-lamp kettle kitchen-table metal-jug nightstand-classic pillows pot sofa stove tea-set tv-wood vase wall-clock-phone\nblender -b --factory-startup -t 0 --python scripts/life/blender/rooms/home_set.py -- --props $SRC/props --out $OUT/home.png --samples 64 --export 1 --bake 2048"
   }
  ]
 }
