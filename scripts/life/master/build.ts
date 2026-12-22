@@ -8,8 +8,8 @@
  * docs/life/master/README.md. A club is a LIFE club when it has a track (lib/life/hood/story/tracks). Each club is built
  * in its own process, one after another (the compiled archives are large and the machine is shared). The club's nights
  * are the ones its LIFE page hands the game (app/clubs/[slug]/life/page.tsx): the Fitter's READY rows, the club's own
- * scenes' nights and the track's nights. The district map (PR #816, the real city) is read when the club has one:
- * from the working tree, else from the `origin/claude/life-city-walk` ref; never copied into this branch.
+ * scenes' nights and the track's nights. The district map (the real city) is read when the club has one committed on this
+ * branch; never from another ref, so the same commit always builds the same master.
  */
 import {execFileSync} from 'node:child_process'
 import {existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync} from 'node:fs'
@@ -20,22 +20,20 @@ import {TRACKS} from '@/lib/life/hood/story/tracks'
 export const OUT_DIR = 'docs/life/master'
 /** each club's counts, between its process and the README (not committed) */
 const STATS_DIR = path.join(tmpdir(), 'life-master-stats')
-const DISTRICT_REF = 'origin/claude/life-city-walk'
+/**
+ * The year the great nights are counted to (`lib/clubs/life/great.ts → greatRows`): pinned, so the master never changes
+ * by itself at New Year. Move it on with a rebuild, on purpose.
+ */
+export const MASTER_YEAR = 2026
 
-const gitShow = (p: string): string | null => {
-  try { return execFileSync('git', ['show', `${DISTRICT_REF}:${p}`], {encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore']}) } catch { return null }
-}
-/** the district JSON and the sight lines, where the club has a district (working tree first, then the PR's ref) */
+/** the district JSON and the sight lines, where the club has a district: committed files of this branch only, never another ref */
 export function readDistrict(club: string): {json: unknown; from: string; sights: Record<string, string>} | null {
   const file = `public/life/city/${club}.json`
-  const local = existsSync(file) ? readFileSync(file, 'utf8') : null
-  const text = local ?? gitShow(file)
-  if (!text) return null
-  const from = local ? `\`${file}\` (this branch)` : `\`${file}\` on \`${DISTRICT_REF}\` (PR #816)`
-  const words = existsSync('lib/life/hood/district/sights.ts') ? readFileSync('lib/life/hood/words.ts', 'utf8') : gitShow('lib/life/hood/words.ts') ?? ''
+  if (!existsSync(file)) return null
+  const words = readFileSync('lib/life/hood/words.ts', 'utf8')
   const sights: Record<string, string> = {}
   for (const m of words.matchAll(/'(hood\.sight\.[a-z-]+)':\s*'((?:[^'\\]|\\.)*)'/g)) sights[m[1]!] = m[2]!.replace(/\\'/g, '\'')
-  return {json: JSON.parse(text), from, sights}
+  return {json: JSON.parse(readFileSync(file, 'utf8')), from: `\`${file}\` (this branch)`, sights}
 }
 
 /** a club's context, exactly as its LIFE page hands it to the game (app/clubs/[slug]/life/page.tsx) */
@@ -57,8 +55,8 @@ export async function contextOf(club: string): Promise<import('./render').ClubCt
   return {
     id: club, name: data.identity.name, town: data.identity.city ?? null, country: data.identity.country ?? null, born,
     pack: {cast: pack.cast, given: pack.given}, nights, legs: storyLegs(view, nights),
-    great: lifeThings(data, born).great ?? [],
-    cards: lifeThings(data).cards.map(c => ({id: c.id, name: c.name, from: c.from, to: c.to})).sort((a, b) => a.from - b.from || a.name.localeCompare(b.name)),
+    great: lifeThings(data, born, MASTER_YEAR).great ?? [],
+    cards: lifeThings(data, undefined, MASTER_YEAR).cards.map(c => ({id: c.id, name: c.name, from: c.from, to: c.to})).sort((a, b) => a.from - b.from || a.name.localeCompare(b.name)),
     district: (d?.json ?? null) as never, districtFrom: d?.from ?? null, sightWords: d?.sights ?? {},
   }
 }

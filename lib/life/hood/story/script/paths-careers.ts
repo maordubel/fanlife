@@ -28,7 +28,7 @@ export const CAREER_SCENES: readonly PathScene[] = [
     ['coach-cones', '1', 31, AMIT, 'pitch', [['eye-level', [get('home', 'bag'), t('mate', 'cones')]], ['kneel', [go('pitch'), t('mate', 'kneel')]]],
       [['low', [sf('JOB02', 'drill', 'eye-level')]], ['fast', [sf('JOB02', 'drill', 'quick')]]], [bond('child')], 'first-touch', 'four-sightlines'],
     ['coach-rotate', '2', 32, AMIT, 'pitch', [['the-bibs', [get('home', 'cloth'), t('mate', 'bibs')]], ['the-shy-one', [go('pitch'), t('neighbour', 'shy')]]],
-      [['fair', [sf('JOB02', 'minutes', 'fair'), bond('child', 2)]], ['best', [sf('JOB02', 'minutes', 'best')]]], [], 'first-touch', 'who-was-there'],
+      [['fair', [sf('JOB02', 'minutes', 'fair'), bond('child', 2)]], ['best', [sf('JOB02', 'minutes', 'best')]]], [], 'first-touch', 'three-yeses'],
     ['coach-step-back', '3', 33, AMIT, 'pitch', [['the-touchline', [go('pitch'), t('mate', 'step')]], ['say-nothing', [go('corner'), go('pitch')]]],
       [['let-them', [sf('JOB02', 'final', 'theirs'), {rep: 2}]], ['call-it', [sf('JOB02', 'final', 'called')]]], [keep('coach-whistle')], 'first-touch', null],
   ]),
@@ -63,7 +63,7 @@ export const CAREER_SCENES: readonly PathScene[] = [
   /* JOB27 · supporter documentary producer (entry: PRESS.02) */
   ...career('JOB27', {first: 'press-cropped', until: UNTIL.life}, [
     ['doc-rebuild', '2', 31, ELDER, 'school', [['shoes-and-ticket', [get('home', 'ticket'), t('neighbour', 'rebuild')]], ['room-tone', [go('ground'), go('school')]]],
-      [['rebuild', [sf('JOB27', 'cut', 'rebuilt')]], ['blur-it', [sf('JOB27', 'cut', 'used-anyway')]]], [], 'one-exposure', 'who-was-there'],
+      [['rebuild', [sf('JOB27', 'cut', 'rebuilt')]], ['blur-it', [sf('JOB27', 'cut', 'used-anyway')]]], [], 'one-exposure', 'programme-hunt'],
     ['doc-screening', '3', 32, ELDER, 'school', [['the-screening', [go('school'), t('neighbour', 'screen')]], ['the-chairs', [get('home', 'bag'), go('school')]]],
       [['keep-dispute', [sf('JOB27', 'screen', 'both-memories'), {rep: 2}]], ['smooth-it', [sf('JOB27', 'screen', 'smoothed')]]], [keep('screening-ticket')], 'who-was-there', null],
   ]),
@@ -75,9 +75,9 @@ export const CAREER_SCENES: readonly PathScene[] = [
   /* JOB05 · kit attendant (entry: KIT.03, the practice shirt) */
   ...career('JOB05', {first: 'kit-practice-shirt', until: UNTIL.midlife}, [
     ['kit-dry-top', '2', 20, AMIT, 'ground', [['the-peg', [go('ground'), t('mate', 'peg')]], ['the-hamper', [get('home', 'cloth'), go('ground')]]],
-      [['protect', [sf('JOB05', 'top', 'kept'), {rep: 1}]], ['give-way', [sf('JOB05', 'top', 'given')]]], [], 'kit-detective', 'who-was-there'],
+      [['protect', [sf('JOB05', 'top', 'kept'), {rep: 1}]], ['give-way', [sf('JOB05', 'top', 'given')]]], [], 'kit-detective', 'shirt-memory'],
     ['kit-close-the-bag', '3', 21, AMIT, 'ground', [['count-it', [go('ground'), t('mate', 'count')]], ['the-log', [get('kiosk', 'paper'), go('ground')]]],
-      [['verified', [sf('JOB05', 'count', 'verified')]], ['short', [sf('JOB05', 'count', 'logged-short'), {rep: 1}]]], [keep('kit-log')], 'kit-detective', 'ticket-desk'],
+      [['verified', [sf('JOB05', 'count', 'verified')]], ['short', [sf('JOB05', 'count', 'logged-short'), {rep: 1}]]], [keep('kit-log')], 'kit-detective', 'kit-detective'],
   ]),
   /* JOB06 · stadium steward (entry: HOME.03, the seat that moved) */
   ...career('JOB06', {first: 'home-the-seat', until: UNTIL.life}, [
@@ -108,20 +108,20 @@ export const CAREER_SCENES: readonly PathScene[] = [
   /* JOB13 · kiosk proprietor (entry: KIT.01, the bag with a name) */
   ...career('JOB13', {first: 'kit-bag', until: UNTIL.life}, [
     ['kiosk-reserved', '2', 26, KIOSK, 'kiosk', [['two-bags', [go('kiosk'), t('kiosk', 'bags')]], ['the-shelf', [get('kiosk', 'bag', 2), go('kiosk')]]],
-      [['refuse', [sf('JOB13', 'packet', 'kept-for-the-kid'), {rep: 1}]], ['sell', [sf('JOB13', 'packet', 'sold'), {money: 2}]]], [], 'kit-detective', 'who-was-there'],
+      [['refuse', [sf('JOB13', 'packet', 'kept-for-the-kid'), {rep: 1}]], ['sell', [sf('JOB13', 'packet', 'sold'), {money: 2}]]], [], 'kit-detective', 'kit-detective'],
     ['kiosk-till', '3', 27, KIOSK, 'kiosk', [['the-till', [go('kiosk'), t('kiosk', 'till')]], ['lock-up', [go('corner'), go('kiosk')]]],
       [['reconcile', [sf('JOB13', 'till', 'balanced'), keep('kiosk-keys')]], ['tomorrow', [sf('JOB13', 'till', 'tomorrow')]]], [bond('kiosk', 2)], 'late-shift', 'late-shift'],
   ]),
   /* JOB14 · community organiser (HALL.02, CIVIC.01, then the written promise as a staffed shift) */
   ...career('JOB14', {first: 'civic-leaflet', until: UNTIL.life}, [
     ['organiser-shift', '3', 29, NEIGHBOUR, 'school', [['the-rota', [get('kiosk', 'paper'), t('neighbour', 'rota')]], ['ask-her', [go('school'), t('mate', 'ask')]]],
-      [['staffed', [sf('JOB14', 'promise', 'staffed'), {rep: 2}]], ['do-it-yourself', [sf('JOB14', 'promise', 'alone')]]], [keep('rota-sheet')], 'late-shift', 'who-was-there'],
+      [['staffed', [sf('JOB14', 'promise', 'staffed'), {rep: 2}]], ['do-it-yourself', [sf('JOB14', 'promise', 'alone')]]], [keep('rota-sheet')], 'late-shift', 'three-yeses'],
   ]),
   /* JOB16 · exhibition curator (entry: DRAW.02, the window) */
   ...career('JOB16', {first: 'draw-the-window', until: UNTIL.life}, [
     ['curator-hanger', '2', 33, ELDER, 'school', [['the-empty-hanger', [go('school'), t('neighbour', 'hanger')]], ['the-donor-note', [get('kiosk', 'paper'), go('school')]]],
-      [['story-panel', [sf('JOB16', 'refusal', 'panel')]], ['ask-again', [sf('JOB16', 'refusal', 'pressed')]]], [], 'who-was-there', 'who-was-there'],
+      [['story-panel', [sf('JOB16', 'refusal', 'panel')]], ['ask-again', [sf('JOB16', 'refusal', 'pressed')]]], [], 'who-was-there', 'exhibition'],
     ['curator-opening', '3', 34, ELDER, 'school', [['the-credits', [go('school'), t('neighbour', 'credits')]], ['the-loans', [get('home', 'bag'), go('school')]]],
-      [['on-time', [sf('JOB16', 'opening', 'on-time'), keep('exhibition-card')]], ['late', [sf('JOB16', 'opening', 'late')]]], [{rep: 1}], 'who-was-there', 'ticket-desk'],
+      [['on-time', [sf('JOB16', 'opening', 'on-time'), keep('exhibition-card')]], ['late', [sf('JOB16', 'opening', 'late')]]], [{rep: 1}], 'who-was-there', 'kit-detective'],
   ]),
 ]
