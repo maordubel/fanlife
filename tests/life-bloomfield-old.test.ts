@@ -105,6 +105,10 @@ describe('the names the loader hands over', () => {
   })
 })
 
+it('never shows the inside to somebody walking beside the ground', () => {
+  expect(read('lib/life/rush-render/look/stand.ts')).toMatch(/eyeZ < p\.wallZ \? Math\.abs\(eyeX\) < p\.terrace\.x1 \+ 4/)
+})
+
 describe('its matchday', () => {
   it('hangs its own end only, and leaves loose things on open concrete, before the seats', () => {
     const terrace = oldBloomfield(1986)!, seats = oldBloomfield(2001)!

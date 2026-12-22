@@ -150,7 +150,7 @@ export function dressStand(c: StandCtx): StandDress {
       billow(t, roar ?? 0, ball)
       const yr = calendar()
       // the inside and the street share the map: beside the ground, or before its wall away from the gate, there is no inside
-      const inSet = eyeZ === undefined || (eyeZ < p.wallZ ? Math.abs(eyeX) < 54 : eyeZ < p.wallZ + STAND_SEEN && Math.abs(eyeX) < p.gate.w / 2 + 5)
+      const inSet = eyeZ === undefined || (eyeZ < p.wallZ ? Math.abs(eyeX) < p.terrace.x1 + 4 : eyeZ < p.wallZ + STAND_SEEN && Math.abs(eyeX) < p.gate.w / 2 + 5)
       season.update(t, yr ?? 1988, roar ?? 0, inSet, c.support?.(), eyeZ === undefined || eyeZ < p.wallZ, hero)
     }}
   }
