@@ -234,6 +234,7 @@ export const SPREAD: Readonly<Record<string, ActId>> = {
   'the-news/at-home': 'pocket-check',
   'the-news/kiosk-first': 'coin-count',
   'the-promise-money/loan': 'penalty-wall',
+  'the-promise-people/ring': 'drawer-pull',
   'the-promise-thing/confetti': 'coin-count',
   'the-promise/both-halves': 'first-touch',
   'the-promise/the-promise': 'four-journeys',

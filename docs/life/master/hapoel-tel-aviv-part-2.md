@@ -6641,59 +6641,58 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - Some nights you keep for yourself.
   - what stays: “You kept that night to yourself.” · nothing material
 
-### 18 August 2010 · europe · Red Bull Salzburg 2-3 Hapoel Tel Aviv
+### 24 November 2010 · europe · The Champions League win over Benfica
 
-- **Source:** Vikipoel (in Hebrew) (Vikipoel (in Hebrew), https://wiki.red-fans.com/index.php?title=Special:CargoTables/Games)
-- **YouTube (the match):** no recorded link of this match.
-- **Our film about the club (not about this night):** https://www.youtube.com/watch?v=ckPwO6Xr8sI — “Five Days in May: Hapoel Tel Aviv’s Double” (recorded in `scripts/football-stories/channel/shorts-2026-11-02.json`)
+- **Source:** Sky Sports match report (Sky Sports match report, https://www.skysports.com/football/hap-tel-aviv-vs-benfica/report/227534)
+- **YouTube (the match):** https://www.youtube.com/watch?v=m1MPzk4M1xE — “Hapoel Tel Aviv 3-0 Benfica” (verified; recorded in `docs/life/highlights/hunt-2026-12-17-audited.md`)
 
 #### The build-up · a European night · age 32 · night
 
-> **HOOK (countdown):** *Days to go: five. Four. Three. Nobody sleeps properly any more…*
-> *All week the street talks about one thing: a European night against Red Bull Salzburg.*
+> **HOOK (countdown):** *The street has been counting all week. Three. Two…*
+> *All week the street talks about one thing: a European night against Benfica.*
 > **Ofir:** The crew meets at six. Flags, drums, the lot. You in?
-> *18 August 2010. The kind of night people talk about for years.*
+> *24 November 2010. The kind of night people talk about for years.*
 
 - **Pay in and hold up your square of the mosaic** — mini-game: `tifo-mosaic` (needs 3 coins)
   - Your door. Then the corner, scarves already out. Then the kiosk, the paper under your arm. Then the gate, the steps, the stand.
   - A coloured card on every seat. Yours is a corner.
   - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for a European night with the crew.” · the life remembers `gn-watch` = 965d9024a1f0 · the life remembers `gn-day:965d9024a1f0` = 1:1 · the life remembers `gn-age:965d9024a1f0` = 32 · the life remembers `gn-with:965d9024a1f0` = crew · the life remembers `gn-in:965d9024a1f0` = tifo-mosaic · -3 coins · Ofir +1 (bond) · keeps “Your ticket stub: Red Bull Salzburg 2-3 Hapoel Tel Aviv” in the Box
+  - what stays: “In for a European night with the crew.” · the life remembers `gn-watch` = f7411a90f92a · the life remembers `gn-day:f7411a90f92a` = 1:1 · the life remembers `gn-age:f7411a90f92a` = 32 · the life remembers `gn-with:f7411a90f92a` = crew · the life remembers `gn-in:f7411a90f92a` = tifo-mosaic · -3 coins · Ofir +1 (bond) · keeps “Your ticket stub: The Champions League win over Benfica” in the Box
 
 - **Run for the last bus with the crew** — mini-game: `last-bus` (needs 1 coins)
   - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = 965d9024a1f0 · the life remembers `gn-day:965d9024a1f0` = 1:1 · the life remembers `gn-age:965d9024a1f0` = 32 · the life remembers `gn-with:965d9024a1f0` = crew · -1 coins · Ofir +1 (bond)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = f7411a90f92a · the life remembers `gn-day:f7411a90f92a` = 1:1 · the life remembers `gn-age:f7411a90f92a` = 32 · the life remembers `gn-with:f7411a90f92a` = crew · -1 coins · Ofir +1 (bond)
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
   - The dial between two stations until the voice comes clear.
   - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
-  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = 965d9024a1f0 · the life remembers `gn-day:965d9024a1f0` = 1:1 · the life remembers `gn-age:965d9024a1f0` = 32 · the life remembers `gn-with:965d9024a1f0` = crew
+  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = f7411a90f92a · the life remembers `gn-day:f7411a90f92a` = 1:1 · the life remembers `gn-age:f7411a90f92a` = 32 · the life remembers `gn-with:f7411a90f92a` = crew
 
 - **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
   - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
   - A hundred others without tickets, reading the game off the roar.
   - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
-  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = 965d9024a1f0 · the life remembers `gn-day:965d9024a1f0` = 1:1 · the life remembers `gn-age:965d9024a1f0` = 32 · the life remembers `gn-with:965d9024a1f0` = crew
+  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = f7411a90f92a · the life remembers `gn-day:f7411a90f92a` = 1:1 · the life remembers `gn-age:f7411a90f92a` = 32 · the life remembers `gn-with:f7411a90f92a` = crew
 
 #### The morning after · a European night · age 32 · morning
 
 > **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
-> *The morning after. The back page is pegged up on the kiosk: “Red Bull Salzburg 2-3 Hapoel Tel Aviv”.*
-> **Rafi:** Vincent Enyeama, Ben Sahar and Itay Shechter! I’ll be saying those names till I die.
+> *The morning after. The back page is pegged up on the kiosk: “The Champions League win over Benfica”.*
+> **Rafi:** Eran Zahavi and Douglas da Silva! I’ll be saying those names till I die.
 
 - **Buy the paper and keep the back page** (needs 1 coins)
   - You fold it so the score is on the outside.
   - if he cannot: **Read it over somebody’s shoulder** — You read it twice over a stranger’s shoulder. He lets you. (You read the paper over a stranger’s shoulder.)
-  - what stays: “The back page is yours: “Red Bull Salzburg 2-3 Hapoel Tel Aviv”.” · -1 coins · keeps “The back page: “Red Bull Salzburg 2-3 Hapoel Tel Aviv”” in the Box
+  - what stays: “The back page is yours: “The Champions League win over Benfica”.” · -1 coins · keeps “The back page: “The Champions League win over Benfica”” in the Box
 
-- **Sing “Vincent Enyeama” down the street**
+- **Sing “Eran Zahavi” down the street**
   - The street joins in by the second line.
-  - what stays: “You sang Vincent Enyeama down the street. The street sang back.” · reputation +1
+  - what stays: “You sang Eran Zahavi down the street. The street sang back.” · reputation +1
 
 - **Tell them where you were**
   - You tell it from home: the street knew before you did.
@@ -6702,7 +6701,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 #### Where were you that night? · age 42 · memory
 
 > **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
-> *Years later, somebody brings it up, the way people do: 18 August 2010, “Red Bull Salzburg 2-3 Hapoel Tel Aviv”.*
+> *Years later, somebody brings it up, the way people do: 24 November 2010, “The Champions League win over Benfica”.*
 > **Ofir:** Where were you that night?
 
 - **Tell it as it was**
@@ -8236,6 +8235,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.heist.a.mate`: “Find your mate”
 - `story.heist.a.neighbour`: “Ask next door”
 - `story.heist.a.radio`: “Get the radio working”
+- `story.heist.a.ring`: “Ring your mate”
 - `story.heist.a.shift`: “A shift behind the counter”
 - `story.heist.after.money`: “The money’s on the table.”
 - `story.heist.after.people`: “Nobody goes alone.”

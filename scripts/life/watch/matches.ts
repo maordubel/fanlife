@@ -15,7 +15,6 @@ import {rushView} from '@/lib/clubs/life/rush'
 import {LIFE_TIMELINE} from '@/lib/clubs/life/packs'
 import {greatRows, lifeBorn} from '@/lib/clubs/life/great'
 import {lifeNights} from '@/lib/clubs/life/life-nights'
-import {workerNights} from '@/lib/clubs/life/worker-nights'
 import {TRACKS} from '@/lib/life/hood/story/tracks'
 import {watchForNight} from '@/lib/life/watch'
 import type {ArchiveRef} from '@/lib/life/universal/types'
@@ -36,8 +35,8 @@ export async function shownMatches(): Promise<ShownMatch[]> {
     const view = rushView(c.data), born = lifeBorn(club)
     const life = (LIFE_TIMELINE as Record<string, {chapterNights?: Record<string, string>} | undefined>)[club]
     const nights = lifeNights(view, club, born, life?.chapterNights, false).all
-    // the great nights skip every night a scene of the life stands on, as the page hands them (rule life-one-night-one-scene)
-    const lived = {...nights, ...workerNights(club)}
+    // the great nights skip every night a scene of the life lives (rule life-one-night-one-scene): these are those nights
+    const lived = nights
     for (const [mission, n] of Object.entries(nights)) if (n.precision === 'day') out.push(row(club, born, 'chapter', mission, n))
     for (const g of greatRows(c.data, born, undefined, lived)) out.push(row(club, born, 'great', g.kind, g.night))
   }

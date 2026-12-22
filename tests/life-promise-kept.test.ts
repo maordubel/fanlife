@@ -67,8 +67,10 @@ describe('The promise: one clear goal from the first beat', () => {
     expect(heistOf(ID)).toMatchObject({lead: 'people', word: 'mate', gaveUp: 'dad', with: 'mate'})
     // nobody answers for the mate: the week's "who comes" is him, in his own line, and no other way
     const people = heistMissions(m).find(x => x.id === prepId(ID, 'people'))!
-    expect(people.approaches.map(a => a.id)).toEqual(['mate'])
+    expect(people.approaches.map(a => a.id)).toEqual(['mate', 'ring'])
     expect(people.approaches[0]!.steps).toEqual([{do: 'reach', at: 'corner'}, {do: 'talk', who: 'mate', say: 'story.s.heist.the-promise.people'}])
+    expect(people.approaches[1]!.steps).toEqual([{do: 'talk', who: 'mate', say: 'story.s.heist.the-promise.people'}])
+    for (const t of [WORDS, HE, EL]) expect(t['story.m.the-promise-people.a.ring'], 'ring label').toBeTruthy()
   })
 
   it('every key of the chapter has words in the three languages', () => {

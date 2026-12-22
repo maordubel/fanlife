@@ -6941,7 +6941,6 @@
 "story.m.the-promise-money.done": "חזרה לשולחן.",
 "story.m.the-promise-money.offer": "“תמצא את הכסף והכרטיס שלך. איך – זה עליך.”",
 "story.m.the-promise-money.title": "הכסף לכרטיס",
-"story.m.the-promise-people.a.dad": "תשכנע את אבא",
 "story.m.the-promise-people.a.mate": "מצא את החבר שלך",
 "story.m.the-promise-people.aftermath": "אף אחד לא הולך לבד.",
 "story.m.the-promise-people.again": "“עוד על זה? השולחן יחכה.”",
@@ -18134,5 +18133,7 @@
 "story.s.heist.the-promise.people": "“זכרת. בפעם הבאה, ביחד. אני בפנים.”",
 "story.m.the-calendar.offer.door": "“הלכת ודפקת בדלת של החבר שלך באותו לילה, כמו שהבטחת. ראיתי. עכשיו תסדרו את המקרר כמו מבוגרים.”",
 "story.m.the-calendar.offer.pair": "“אתה והחבר שלך, שני הכרטיסים מהקיוסק, באותו לילה. רשמתי לעצמי. הלוח על המקרר הוא חצי של מישהו אחר עכשיו.”",
-"story.m.the-calendar.offer.seat": "“נתת לחבר שלך את המקום שלך באותו לילה. זה היה הכי אתה. תעשה ככה גם עם המקרר.”"
+"story.m.the-calendar.offer.seat": "“נתת לחבר שלך את המקום שלך באותו לילה. זה היה הכי אתה. תעשה ככה גם עם המקרר.”",
+"story.heist.a.ring": "להתקשר לחבר שלך",
+"story.m.the-promise-people.a.ring": "תתקשר לחבר שלך"
 }

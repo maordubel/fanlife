@@ -1,5 +1,24 @@
 # LIFE — THE MASTER SCRIPT · Hapoel Petah Tikva · part 2
 
+#### The lads on the pitch · `act-pitch-rumble-after` · age 6–13 (1990)
+
+*At The pitch · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The pitch at 15:40 (afternoon), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: `act:pitch-rumble:tier` is `away`
+  > *Over the cards: “Bottled it? Then you're buying.”*
+
+- **Branch 2** — when: `act:pitch-rumble:tier` is `high`
+  > *Over the cards: “No way. Your centre-back stopped everything.”*
+  > *The ice-lolly kitty passes to you, and whoever lost counts it twice just to feel something.*
+
+- **Branch 3** — when: `act:pitch-rumble:tier` is `mid`
+  > *Over the cards: “Draw. Nobody's buying, and we're both cross. That's as fair as it gets.”*
+
+- **Branch 4** — when: always
+  > *Over the cards: “Lemon lolly. And don't say I didn't warn you about that keeper.”*
+
 #### The ticket clerk · `act-ticket-poll-after` · age 6–13 (1990)
 
 *At The ground · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
@@ -13297,6 +13316,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.heist.a.mate`: “Find your mate”
 - `story.heist.a.neighbour`: “Ask next door”
 - `story.heist.a.radio`: “Get the radio working”
+- `story.heist.a.ring`: “Ring your mate”
 - `story.heist.a.shift`: “A shift behind the counter”
 - `story.heist.after.money`: “The money’s on the table.”
 - `story.heist.after.people`: “Nobody goes alone.”

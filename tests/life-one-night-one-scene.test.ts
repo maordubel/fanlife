@@ -38,7 +38,7 @@ beforeAll(async () => {
     if (!c) continue
     const t = (LIFE_TIMELINE as Record<string, Timeline | undefined>)[club], born = lifeBorn(club)
     const view = rushView(c.data), l = lifeNights(view, club, born, t?.chapterNights)
-    lives[club] = {...l, born, view, great: greatRows(c.data, born, undefined, l.all)}
+    lives[club] = {...l, born, view, great: greatRows(c.data, born, undefined, l.lived)}
   }
 }, 600_000)
 
@@ -80,10 +80,10 @@ describe('one match, one scene: every club', () => {
     expect(Math.abs(Number(p.on!.slice(0, 4)) - pao.born! - missionById('the-promise')!.age)).toBeLessThanOrEqual(1)
   })
 
-  it('no great night of the life is a night a scene already stands on (the 2004 final is Panathinaikos\'s station, not a great night too)', () => {
+  it('no great night of the life is a night a scene already lives (the 2004 final is Panathinaikos\'s station, not a great night too); THE WORKER\'s scenes only talk of theirs', () => {
     const bad: string[] = []
     for (const [club, l] of Object.entries(lives)) {
-      const lived = new Set(Object.values(l.all).map(matchOf))
+      const lived = new Set(Object.values(l.lived).map(matchOf))
       for (const g of l.great) if (lived.has(matchOf(g.night))) bad.push(`${club}: ${g.kind} ${g.night.on}`)
     }
     expect(bad).toEqual([])

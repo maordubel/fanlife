@@ -51,7 +51,10 @@ const CASES: readonly [club: string, kind: ShownMatch['kind'], why: string, fact
   ['hapoel-petah-tikva', 'chapter', 'hpt-final', 'track:hpt-final', '1992-06-09', 'AdzZ9pGy2jk'],
   ['hapoel-petah-tikva', 'great', 'final', 'hapoel-petah-tikva:r26-toto-final-ashdod', '2005-04-06', 'tsjKyhYGjWI'],
   ['aek-athens', 'chapter', 'her-seat', 'aek-athens:t-dh-2f0da084bfb2', '1981-11-22', 'aM1M2LBUPCI'],
-  ['aek-athens', 'great', 'europe', 'aek-athens:t-dh-1facb0bd9728', '1992-10-21', 'QsXnKaatfdA'],
+  // the 1992 Europe night is a chapter's own now (away-abroad lives it), so it is not a great night too: its film is
+  // answered on the chapter's card (rule life-one-night-one-scene); the great night is the 1988 European night
+  ['aek-athens', 'great', 'europe', 'aek-athens:t-dh-42eac8f6b189', '1988-09-07', 'I_q-FAW3Mw4'],
+  ['aek-athens', 'chapter', 'away-abroad', 'aek-athens:t-dh-1facb0bd9728', '1992-10-21', 'QsXnKaatfdA'],
   ['panathinaikos', 'chapter', 'the-way-in', 'panathinaikos:greek-cup-final-1986', '1986-05-28', 'umk1pXcQcuM'],
   ['panathinaikos', 'great', 'final', 'panathinaikos:greek-cup-final-1995', '1995-04-19', 'LRm6HtnOfbw'],
   // one match, one scene (rule life-one-night-one-scene): the 1983 Ajax night is the track station's own recorded night

@@ -129,7 +129,7 @@ const PREP_WAYS: Readonly<Record<Need, readonly Approach[]>> = {
 }
 /** from forty, the one talked round is next door */
 const NEXT_DOOR: Approach = a('neighbour', [talk('neighbour', 'story.s.heist.people.neighbour')], [{bond: 'neighbour', n: 1}])
-export const PREP_WAY_IDS: Readonly<Record<Need, readonly string[]>> = {money: ['coupon', 'shift', 'loan', 'buy'], people: ['dad', 'mate', 'neighbour'], thing: ['flag', 'confetti', 'radio']}
+export const PREP_WAY_IDS: Readonly<Record<Need, readonly string[]>> = {money: ['coupon', 'shift', 'loan', 'buy'], people: ['dad', 'mate', 'neighbour', 'ring'], thing: ['flag', 'confetti', 'radio']}
 
 /** where the Monday talk is had: at the person's own spot */
 const SPOT: Readonly<Record<PersonId, PlaceId>> = {dad: 'home', mate: 'corner', kiosk: 'kiosk', neighbour: 'home'}
@@ -144,7 +144,9 @@ export function heistMissions(night: Mission, siblings: readonly string[] = []):
     // the lead is the night's own step: open while the night is ahead (the table person offers it at the table, and
     // a life that never sat there still has it); the two errands open from the table; all close when the night is lived
     needs: {...(need === leadOf(night.id) ? {} : {has: [tableFlag(night.id)]}), not: [night.id, ...siblings].map(id => `story:done:${id}`)},
-    approaches: need === 'people' && h.with ? [a(h.with, [...(SPOT[h.with] === TABLE.at ? [] : [go(SPOT[h.with])]), talk(h.with, `story.s.heist.${night.id}.people`)], [{bond: h.with, n: 1}])]
+    // (two ways, both him: to his spot, or a ring from wherever he is)
+    approaches: need === 'people' && h.with ? [a(h.with, [...(SPOT[h.with] === TABLE.at ? [] : [go(SPOT[h.with])]), talk(h.with, `story.s.heist.${night.id}.people`)], [{bond: h.with, n: 1}]),
+      a('ring', [talk(h.with, `story.s.heist.${night.id}.people`)], [{bond: h.with, n: 1}])]
       : need === 'people' && night.age >= AFTER_DAD ? [NEXT_DOOR, PREP_WAYS.people[1]!] : [...PREP_WAYS[need]],
     // every way ends back at the kitchen table
     converge: go(TABLE.at),

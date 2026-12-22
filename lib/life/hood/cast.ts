@@ -389,9 +389,6 @@ export const MEMORY_FROM_FLAGS: readonly {flag: string; v?: string | boolean; wh
   {flag: 'story:mate', v: 'reminded', who: 'mate', event: 'called_first'},
   {flag: 'story:owes-kiosk', who: 'kiosk', event: 'helped_me'},
   {flag: 'story:radio', v: 'next-door', who: 'neighbour', event: 'helped_me'},
-  // an older save's "the club, or the promise" (a dinner promised next door, before 22.12.2026), as it was lived
-  {flag: 'story:chose', v: 'promise', who: 'neighbour', event: 'kept_promise'},
-  {flag: 'story:chose', v: 'club', who: 'neighbour', event: 'broke_promise'},
   // the promise to his mate, kept every way (22.12.2026): the mate remembers it
   {flag: 'story:chose', v: 'pair', who: 'mate', event: 'kept_promise'},
   {flag: 'story:chose', v: 'door', who: 'mate', event: 'kept_promise'},
