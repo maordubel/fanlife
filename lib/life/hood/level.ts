@@ -128,7 +128,7 @@ export function hoodLevel(club: HoodClub, seed: number): Level {
   for (const sp of [shops.club, shops.fanlife]) standers.push({x: sp.clerk.x, z: sp.clerk.z, face: sp.clerk.face, look: look(r, {kit: sp.id === 'club', scarf: false, cap: false}), role: 'fan', work: sp.clerk.work})
   // the older fan at the heritage case, in both shops: grey, a period scarf and a coat, his hand on the glass (GOLD §19)
   for (const sp of [shops.club, shops.fanlife]) { const er = rng(seed ^ 0x51d3 ^ (sp.id === 'club' ? 1 : 2)); standers.push({x: sp.elder.x, z: sp.elder.z, face: sp.elder.face, look: {...look(er, {kit: false, scarf: true, cap: false, beard: er() < 0.5}), grey: true}, role: 'fan', work: {...sp.elder.work, kind: 'fold'}}) }
-  for (const sp of [shops.club, shops.fanlife]) for (let i = 0; i < 3; i++) { const f = sp.rooms.floor; standers.push({x: f.x0 + 2.4 + i * 3.1, z: (f.z0 + f.z1) / 2 + (i % 2 ? 1.6 : -1.4), face: r() * 6.28, look: look(r, {kit: r() < 0.8, scarf: r() < 0.5}), role: 'fan'}) }
+  for (const sp of [shops.club, shops.fanlife]) for (let i = 0; i < 3; i++) { const f = sp.rooms.floor, b = sp.browse?.[i]; standers.push({x: b?.x ?? f.x0 + 2.4 + i * 3.1, z: b?.z ?? (f.z0 + f.z1) / 2 + (i % 2 ? 1.6 : -1.4), face: ((spin: number) => b?.face ?? spin)(r() * 6.28), look: look(r, {kit: r() < 0.8, scarf: r() < 0.5}), role: 'fan'}) }
 
   /* the rest of the bible's neighbourhood (places/venue.ts): the cafe, the workshop, the ticket office, the club office, the
      press desk, the travel hub, his adult home, his business, the training ground and the quiet square, each on a side

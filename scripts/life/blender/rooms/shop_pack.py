@@ -1,0 +1,62 @@
+"""LIFE · pack the FAN LIFE store's baked set (shop_export.py's output, from the studio) for the game.
+
+  python3 scripts/life/blender/rooms/shop_pack.py <folder with shop-fanlife-*.png, *.glb, shop-fanlife.json>
+
+Writes into public/life/blender/rooms/:
+  shop-fanlife-lod0.glb, shop-fanlife-lod1.glb     meshopt by gltfpack (float UVs kept), what look/shopSet.ts loads
+  shop-fanlife-<group>-<map>-1024.webp / -512.webp  the 2048 bakes downsized (desk / phone)
+  shop-fanlife.json                                 triangles per group and level, the files, their sizes
+Fails if any colour map leans yellow (rule 8: no yellow on Hapoel's surfaces).
+"""
+import colorsys
+import hashlib
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+from PIL import Image
+
+SRC = Path(sys.argv[1])
+root = Path(__file__).resolve().parents[4]
+out = root / 'public/life/blender/rooms'
+out.mkdir(parents=True, exist_ok=True)
+GLTFPACK = os.environ.get('GLTFPACK', '/home/user/tools/gltf/node_modules/.bin/gltfpack')
+GROUPS, MAPS = ('shell', 'fixtures', 'goods'), ('albedo', 'light', 'normal', 'rough')
+meta = json.loads((SRC / 'shop-fanlife.json').read_text())
+files = []
+
+
+def rec(p):
+    files.append({'file': p.name, 'bytes': p.stat().st_size, 'sha1': hashlib.sha1(p.read_bytes()).hexdigest()[:16]})
+
+
+def yellow(im):
+    small, n = im.convert('RGB').resize((96, 96)), 0
+    for r, g, b in small.getdata():
+        h, s, v = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)
+        n += 45 / 360 <= h <= 65 / 360 and s > 0.35 and v > 0.45
+    return n / (96 * 96)
+
+
+for lod in (0, 1):
+    p = out / f'shop-fanlife-lod{lod}.glb'
+    subprocess.run([GLTFPACK, '-i', str(SRC / p.name), '-o', str(p), '-cc', '-kn', '-km', '-vtf'], check=True, stdout=subprocess.DEVNULL)
+    rec(p)
+for g in GROUPS:
+    for m in MAPS:
+        im = Image.open(SRC / f'shop-fanlife-{g}-{m}.png')
+        im = im.convert('L') if m in ('light', 'rough') else im.convert('RGB')
+        if m == 'albedo':
+            y = yellow(im)
+            assert y < 0.002, f'{g} albedo leans yellow: {y:.4f}'
+        for px in (1024, 512):
+            p = out / f'shop-fanlife-{g}-{m}-{px}.webp'
+            im.resize((px, px), Image.LANCZOS).save(p, 'WEBP', quality=90 if m == 'normal' else 84, method=6)
+            rec(p)
+manifest = {'note': 'LIFE · the FAN LIFE store as one Blender set (scripts/life/blender/rooms/shop_set.py, shop_export.py), baked '
+                    f"at {meta['bake']} px on the studio and packed by shop_pack.py. The light maps are grey (rule 8).",
+            'triangles': meta['lods'], 'bake': meta['bake'], 'samples': meta['samples'], 'files': files}
+(out / 'shop-fanlife.json').write_text(json.dumps(manifest, indent=1) + '\n')
+print('packed', len(files), 'files', sum(f['bytes'] for f in files) // 1024, 'KB', json.dumps(meta['lods']))

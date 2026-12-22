@@ -911,6 +911,10 @@ for (x, y, z, w, h, yaw) in [(0.13, 8.9, 2.2, 0.55, 0.72, math.pi / 2), (0.13, 9
         framed(f'frame.{k}', x, y, z, w, h, PHOTOS[k % len(PHOTOS)], yaw)
     k += 1
 
+# the tall mirror on the last pillar before the heritage wall: he sees himself in the shirt (a timber frame, the glass)
+box('frame.mirror', 0.12, 0.16, 8.0, 8.6, 0.2, 2.0, MATS['timber'], bevel=0.004)
+box('mirror', 0.16, 0.17, 8.04, 8.56, 0.24, 1.96, mat('mirror.glass', (0.9, 0.92, 0.93), 0.03, metal=1.0))
+
 # ------------------------------------------------------------------ the swap room's booth at the back, its curtain in the club's red
 BX0, BY0 = 5.3, 9.6
 box('booth.side', BX0, BX0 + 0.06, BY0, L, 0, 2.4, MATS['timber'], bevel=0.004)
@@ -995,8 +999,8 @@ stack('oak.stack.0', (OX0 + OX1) / 2 - 0.17, OY0 + 0.3, 0.74, 6, [MATS['c.denim'
 stack('oak.stack.1', (OX0 + OX1) / 2 + 0.17, OY1 - 0.3, 0.74, 5, [MATS['c.marl']], yaw=-0.15)
 for k in range(3):
     stack(f'oak.low.{k}', OX0 + 0.2 + k * 0.17, (OY0 + OY1) / 2, 0.21, 4, [[MATS['c.navy'], MATS['c.red'], MATS['c.white']][k]], w=0.15, yaw=math.pi / 2)
-slot('oak-1', 'fold', (OX0 + OX1) / 2 + 0.17, OY0 + 0.3, 0.74, 0.0, 0.34, 0.3, ((OX0 + OX1) / 2, OY0 - 0.6), lead=True, deep=3)
-slot('oak-2', 'cap', (OX0 + OX1) / 2 - 0.17, OY1 - 0.3, 0.74, math.pi, 0.3, 0.25, ((OX0 + OX1) / 2, OY1 + 0.6), lead=True)
+slot('oak-1', 'fold', (OX0 + OX1) / 2 + 0.17, OY0 + 0.3, 0.74, math.pi, 0.34, 0.3, ((OX0 + OX1) / 2, OY0 - 0.6), lead=True, deep=3)
+slot('oak-2', 'cap', (OX0 + OX1) / 2 - 0.17, OY1 - 0.3, 0.74, 0.0, 0.3, 0.25, ((OX0 + OX1) / 2, OY1 + 0.6), lead=True)
 
 # ------------------------------------------------------------------ light
 w = bpy.data.worlds.new('street')

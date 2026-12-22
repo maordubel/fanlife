@@ -22,9 +22,9 @@ import os
 import bmesh
 import bpy
 
-SHELL = ('floor', 'ceiling', 'wall.', 'front.', 'pillar.', 'win.sill', 'win.head', 'win.mull', 'win.rail', 'skirt.')
+SHELL = ('floor', 'ceiling', 'ceil.', 'wall.', 'pillar.', 'win.sill', 'win.head', 'win.mull', 'win.rail', 'skirt.')
 FIXTURES = ('table', 'tall.post', 'tall.board', 'backshelf', 'counter', 'till', 'card', 'fz.', 'capshelf', 'rail.', 'spot.',
-            'scarfbar', 'frame', 'print', 'poster', 'sticker', 'whitewall', 'FAN', 'LIFE', 'STORE', 'booth.side',
+            'scarfbar', 'duct', 'tube', 'frame', 'print', 'poster', 'sticker', 'whitewall', 'FAN', 'LIFE', 'STORE', 'booth.side',
             'booth.head', 'booth.rail', 'hook.', 'torso')
 TARGET = {  # triangles per group: LOD0 (desk), LOD1 (phone); the shop alone may take 150k on the desk (owner's brief)
     'shell': (12000, 6000), 'fixtures': (45000, 20000), 'goods': (85000, 36000)}
@@ -33,6 +33,10 @@ TARGET = {  # triangles per group: LOD0 (desk), LOD1 (phone); the shop alone may
 def group_of(name):
     if name.startswith('win.glass'):
         return 'glass'
+    if name.startswith('mirror'):
+        return 'mirror'
+    if name.startswith('front.'):
+        return 'front'  # the shopfront: in the scene for the light it stops, not shipped (the street draws its own front)
     if name.startswith(SHELL):
         return 'shell'
     if name.startswith(FIXTURES) and not name.startswith('rail.hi') and not name.startswith('rail.lo'):
@@ -207,12 +211,15 @@ def run(O, spots):
     for ob in list(bpy.context.scene.objects):
         if ob.type in ('MESH', 'FONT', 'CURVE') and ob not in merged.values():
             ob.hide_render = True
-    if 'glass' in merged:
-        merged['glass'].visible_shadow = False
+    for g in ('glass', 'mirror'):
+        if g in merged:
+            merged[g].visible_shadow = False
     lod0 = {}
     for g, ob in merged.items():
-        if g == 'glass':
+        if g in ('glass', 'mirror'):
             lod0[g] = ob
+            continue
+        if g == 'front':
             continue
         tri = decimate(ob, TARGET[g][0])
         atlas(ob, 0.004 if g != 'shell' else 0.008)
@@ -227,7 +234,7 @@ def run(O, spots):
         c = ob.copy()
         c.data = ob.data.copy()
         bpy.context.scene.collection.objects.link(c)
-        if g != 'glass':
+        if g not in ('glass', 'mirror'):
             decimate(c, TARGET[g][1])
         lod1[g] = c
     meta['lods']['0'] = export(lod0, os.path.join(out, f'{tag}-lod0.glb'))

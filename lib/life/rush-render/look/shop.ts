@@ -15,6 +15,7 @@ import {surfaceMaterial} from './surfaces'
 import {placeProp} from './props'
 import {CUT_WALL} from './home'
 import {loadRoomKit, type RoomKit} from './roomKit'
+import {loadShopSet, type ShopSet} from './shopSet'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
 import type {Rect} from '@/lib/life/hood/places/lens'
 import type {ShopPlan} from '@/lib/life/hood/places/shop'
@@ -105,6 +106,8 @@ export function dressShop(c: ShopCtx): ShopDress {
   /* the things on the floor */
   const thing = (id: string) => p.things.find(t => t.id === id)!
   const shirtsAt: {x: number; y: number; z: number; face: number; w: number}[] = []
+  // the FAN LIFE store is the Blender set (look/shopSet.ts): its interior is not drawn here, only its front, walls and roof
+  if (!p.set) {
   // the shirt wall: the rail, a hanger at every hook, a shirt on every hanger (the hooks run along the left wall)
   { const r = thing('rack'); bx(timber, {x0: r.x0, x1: r.x0 + 0.05, z0: r.z0, z1: r.z1}, y, y + 2.4); bx('#9aa0a6', {x0: r.x0 + 0.3, x1: r.x0 + 0.34, z0: r.z0, z1: r.z1}, y + 1.95, y + 1.98)
     bx('#9aa0a6', {x0: r.x0 + 0.3, x1: r.x0 + 0.34, z0: r.z0, z1: r.z1}, y + 1.0, y + 1.03)
@@ -209,9 +212,10 @@ export function dressShop(c: ShopCtx): ShopDress {
     for (let i = 0; i < 9; i++) { const x=L.x0+1.2+i*1.3,z=inward(fz,6); for(let j=0;j<5;j++)at(PENNANTS[i%PENNANTS.length]!,x,z,.48-.09*j,.024,top-.24-.088*j,top-.15-.088*j); at('#514638',x,z,1.31,.026,top-.16,top-.13) }
     for (let k = 0; k < 4; k++) at(PENNANTS[(k + 2) % PENNANTS.length]!, L.x0 + 0.55, inward(fz, 1.6 + k * 0.32), 0.03, 0.26, y + 0.6 + (k % 2) * 0.4, y + 0.95 + (k % 2) * 0.4)
   }
+  }
   // the track lights: rails under the ceiling with heads on them (the room's kit brings its own: these go when it arrives)
   const trackFrom = boxes.length
-  for (const u of [3.5, 9.5]) { bx('#1b1d22', {x0: L.x0 + u - 0.03, x1: L.x0 + u + 0.03, ...zr(inward(fz, 1), inward(fz, 14))}, top - 0.12, top - 0.08); for (let v = 2; v < 14; v += 2.2) at('#1b1d22', L.x0 + u, inward(fz, v), 0.1, 0.16, top - 0.3, top - 0.12) }
+  if (!p.set) for (const u of [3.5, 9.5]) { bx('#1b1d22', {x0: L.x0 + u - 0.03, x1: L.x0 + u + 0.03, ...zr(inward(fz, 1), inward(fz, 14))}, top - 0.12, top - 0.08); for (let v = 2; v < 14; v += 2.2) at('#1b1d22', L.x0 + u, inward(fz, v), 0.1, 0.16, top - 0.3, top - 0.12) }
 
   /* all the boxes at once */
   const mat = keep(std('#ffffff', {roughness: 0.78}))
@@ -222,10 +226,10 @@ export function dressShop(c: ShopCtx): ShopDress {
   const boxesM = pack(boxes); const ceilM = pack(ceil), frontM = pack(front); frontM.userData.role = 'cut'; ceilM.userData.role = 'cut'
 
   /* the store's name on the back wall over the counter, big (GOLD_REF_04: FAN LIFE STORE; GOLD_REF_03: the club's name) */
-  { const inner = new THREE.Mesh(keep(new THREE.PlaneGeometry(4.6, 1.15)), keep(new THREE.MeshBasicMaterial({map: keep(signTexture(c.sign, fan ? '#f4f2ee' : club, fan ? '#14161a' : second)), toneMapped: false})))
+  if (!p.set) { const inner = new THREE.Mesh(keep(new THREE.PlaneGeometry(4.6, 1.15)), keep(new THREE.MeshBasicMaterial({map: keep(signTexture(c.sign, fan ? '#f4f2ee' : club, fan ? '#14161a' : second)), toneMapped: false})))
     inner.position.set(L.x0 + 7.5, y + 2.65, inward(back, -0.05)); inner.rotation.y = d > 0 ? Math.PI : 0; scene.add(inner) }
   /* the Swap Room: its lit sign over the curtain at the back (FAN LIFE's store; the curtain opens his real closet) */
-  if (fan && c.swap) { const f = p.rooms.fitting, sw = new THREE.Mesh(keep(new THREE.PlaneGeometry(1.9, 0.48)), keep(new THREE.MeshBasicMaterial({map: keep(signTexture(c.swap, '#14161a', '#ff3b5c')), toneMapped: false})))
+  if (fan && c.swap && !p.set) { const f = p.rooms.fitting, sw = new THREE.Mesh(keep(new THREE.PlaneGeometry(1.9, 0.48)), keep(new THREE.MeshBasicMaterial({map: keep(signTexture(c.swap, '#14161a', '#ff3b5c')), toneMapped: false})))
     sw.position.set((f.x0 + f.x1) / 2, y + 2.5, inward(fz, 11.0)); sw.rotation.y = d > 0 ? Math.PI : 0; scene.add(sw) }
   /* the shirts: one plane each, a plain colour until the kit drawings arrive */
   const shirtGeo = keep(new THREE.PlaneGeometry(1, 1)), shirts: THREE.Mesh[] = []
@@ -267,9 +271,19 @@ export function dressShop(c: ShopCtx): ShopDress {
      all carry something, the ceiling with its duct, tubes and spots, the baked pools of light and contact shadows, a floor
      with a sheen. It is built in the shop's own frame (u along the front, v in from it) and stands at the lot's corner;
      until it comes, and if it never does, the shop drawn here stands as it is */
-  let gone = false, kitRoom: RoomKit | null = null
-  keep({dispose: () => { gone = true; kitRoom?.dispose() }})
-  void loadRoomKit('shop', c.lite, {clubP: club, clubS: second, wallSet: fan ? 'brick' : 'paint', ceil: fan ? '#34363a' : '#eceae4', grid: fan ? '#2a2c30' : '#cfcbc2', lit: 0.9}).then(k => {
+  let gone = false, kitRoom: RoomKit | null = null, setRoom: ShopSet | null = null
+  keep({dispose: () => { gone = true; kitRoom?.dispose(); setRoom?.dispose() }})
+  if (p.set) void loadShopSet(c.lite).then(k => {
+    if (!k) return
+    if (gone) { k.dispose(); return }
+    setRoom = k
+    // the set stands on the plan's door, turned (never mirrored) to run in from the front (places/shopSet.ts setFrame)
+    k.group.position.set(p.set!.x, y, fz); k.group.rotation.y = p.set!.turn
+    scene.add(k.group); k.group.updateMatrixWorld(true)
+    for (const m of [...k.group.children]) scene.attach(m)
+    floorSlab.removeFromParent()
+  })
+  else void loadRoomKit('shop', c.lite, {clubP: club, clubS: second, wallSet: fan ? 'brick' : 'paint', ceil: fan ? '#34363a' : '#eceae4', grid: fan ? '#2a2c30' : '#cfcbc2', lit: 0.9}).then(k => {
     if (!k) return
     if (gone) { k.dispose(); return }
     kitRoom = k
