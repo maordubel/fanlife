@@ -4,6 +4,7 @@
  * and the furniture the plan names. Three warm lamps: the rooms are lit from inside whatever the hour is in the street.
  * No words of ours on anything; the one thing in the club's colour is the pennant over his bed.
  */
+import {READY} from '@/lib/life/hood/ready'
 import * as THREE from 'three'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
 import {doorScarfAt, type HomePlan, type Rect} from '@/lib/life/hood/places/home'
@@ -51,7 +52,7 @@ export function dressHome(c: HomeCtx): {lights: THREE.PointLight[]; /** the scar
   const mark = () => scene.children.length
   /* where the flat is the baked Blender set (below, `setP`), the set is the furniture: the real props the code would fetch
      near him (look/props.ts) are not fetched, or they would stand inside the set's own */
-  const setWanted = () => typeof window !== 'undefined' && look.flat.floor !== 'boards' && flatOf(kit.town) === 'flat-il'
+  const setWanted = () => READY.home && typeof window !== 'undefined' && look.flat.floor !== 'boards' && flatOf(kit.town) === 'flat-il'
   const swap = (m: number, id: PropId, o: Omit<PropPlace, 'replaces'>) => { if (!setWanted()) placeProp(scene, id, {shadow: !c.lite, ...o, replaces: scene.children.slice(m)}, keep) }
   /** the way a thing against a wall looks: away from the nearest wall of the room it stands in */
   const faceOf = (b: Rect): Face => { const cx = (b.x0 + b.x1) / 2, cz = (b.z0 + b.z1) / 2
@@ -442,7 +443,7 @@ void main() {`).replace('#include <map_fragment>', `#include <map_fragment>
      it arrives and stays if it fails. `hang.*` hangs on the walls and goes with them while the one lens films. */
   let real: RoomKit | null = null, gone = false, homeSet: ShopSet | null = null
   keep({dispose: () => { gone = true; real?.dispose(); real = null; homeSet?.dispose(); homeSet = null }})
-  const asset = look.flat.floor === 'boards' ? null : flatOf(kit.town)
+  const asset = !READY.home || look.flat.floor === 'boards' ? null : flatOf(kit.town)
   /* the Tel Aviv flat as ONE baked Blender set (look/shopSet.ts loadHomeSet; scripts/life/blender/rooms/home_set.py,
      THE WORKER's plates living, bedroom90 and kitchen): walls, ceiling, windows, furniture and dressing whole, in the
      flat kit's frame. It takes the place of the drawn walls, ceiling and furniture; the kit below is its fallback. */

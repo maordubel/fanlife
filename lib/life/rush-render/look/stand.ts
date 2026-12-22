@@ -7,6 +7,7 @@
  * Colours: shirts in the club's own two colours and cream through the colour policy; a rival's colour never appears,
  * and a club that bans green plays on the grey the engine already gives such a club. No words of ours on any cloth.
  */
+import {READY} from '@/lib/life/hood/ready'
 import {terraceSeason, type Support} from './terraceSeason'
 import * as THREE from 'three'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
@@ -50,7 +51,7 @@ export function dressStand(c: StandCtx): StandDress {
      stay as the street's dark mass beyond the tunnel's own walls (nothing of the bowl shows through) */
   let tunnelKit: RoomKit | null = null, standGone = false
   keep({dispose: () => { standGone = true; tunnelKit?.dispose(); tunnelKit = null }})
-  if (typeof window !== 'undefined' && p.wallZ - p.tunnel.z0 >= 10.5) void loadRoomKit('tunnel', lite, {clubP: shirts[0]!, clubS: shirts[1] ?? '#f3efe6'}).then(k => {
+  if (READY.stand && typeof window !== 'undefined' && p.wallZ - p.tunnel.z0 >= 10.5) void loadRoomKit('tunnel', lite, {clubP: shirts[0]!, clubS: shirts[1] ?? '#f3efe6'}).then(k => {
     if (!k || standGone) { k?.dispose(); return }
     tunnelKit = k; k.group.position.set(0, 0, p.wallZ); scene.add(k.group); k.group.updateMatrixWorld(true)
     // its pieces stand loose in the scene, as the drawn tunnel did, so a phone's far cut (look/phoneCull.ts rootFar) reaches them

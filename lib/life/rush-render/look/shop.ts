@@ -9,6 +9,7 @@
  * pennants of every colour and the FAN LIFE mark on the back wall (GOLD_REF_04/05). Plain boxes are ONE instanced mesh;
  * the shirts are planes that take the real kit drawings when the host hands them over (`setShirts`).
  */
+import {READY} from '@/lib/life/hood/ready'
 import * as THREE from 'three'
 import {roomCut, type CutRoom} from './roomCut'
 import {surfaceMaterial} from './surfaces'
@@ -283,7 +284,7 @@ export function dressShop(c: ShopCtx): ShopDress {
     for (const m of [...k.group.children]) scene.attach(m)
     floorSlab.removeFromParent()
   })
-  else void loadRoomKit('shop', c.lite, {clubP: club, clubS: second, wallSet: fan ? 'brick' : 'paint', ceil: fan ? '#34363a' : '#eceae4', grid: fan ? '#2a2c30' : '#cfcbc2', lit: 0.9}).then(k => {
+  else if (READY.shop) void loadRoomKit('shop', c.lite, {clubP: club, clubS: second, wallSet: fan ? 'brick' : 'paint', ceil: fan ? '#34363a' : '#eceae4', grid: fan ? '#2a2c30' : '#cfcbc2', lit: 0.9}).then(k => {
     if (!k) return
     if (gone) { k.dispose(); return }
     kitRoom = k

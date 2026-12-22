@@ -1,6 +1,10 @@
+import {READY} from '@/lib/life/hood/ready'
 import {describe, expect, it} from 'vitest'
 import {shopPlan, shopKeep} from '@/lib/life/hood/places/shop'
 import {SET, SET_SLOTS, SET_THINGS} from '@/lib/life/hood/places/shopSet'
+
+// this file judges the new places themselves, shown or not (lib/life/hood/ready.ts)
+READY.shop = true
 
 /** the FAN LIFE store laid out as its Blender set (rule life-visual-target §4; the coordinator's shop rules) */
 describe('the FAN LIFE store on its set', () => {

@@ -3071,27 +3071,6 @@
       "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
     },
     {
-      "key": "life-studio-objects-saloon-04",
-      "kind": "prop",
-      "origin": "free-licence",
-      "folder": "public/life/studio",
-      "match": [
-        "vehicles/saloon-04.glb",
-        "vehicles/saloon-04-lod1.glb"
-      ],
-      "sourceUrl": "https://sketchfab.com/3d-models/e4f9463f6e004b90bb977d12f6375b9c",
-      "sourceTitle": "Renault Logan 2004 · Denis Petrushin · CC BY 4.0",
-      "treatment": [
-        "simplify-mesh",
-        "bake",
-        "encode-webp",
-        "meshopt",
-        "de-yellow"
-      ],
-      "confidence": 2,
-      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
-    },
-    {
       "key": "life-studio-objects-saloon-10",
       "kind": "prop",
       "origin": "free-licence",

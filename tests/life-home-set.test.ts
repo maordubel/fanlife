@@ -1,6 +1,10 @@
+import {READY} from '@/lib/life/hood/ready'
 import {describe, expect, it} from 'vitest'
 import {homePlan, homeSetTown, onHomeFloor, roomAt} from '@/lib/life/hood/places/home'
 import {catSpot, dogBed} from '@/lib/life/hood/pets'
+
+// this file judges the new places themselves, shown or not (lib/life/hood/ready.ts)
+READY.home = true
 
 const WALK = 11, door = {x: -WALK + 0.4, z: 6.5}, p = homePlan(door, WALK, true)
 const pavement = (x: number, z: number) => x >= -WALK + 0.5 && x <= -WALK + 3 && z >= door.z - 3 && z <= door.z + 3

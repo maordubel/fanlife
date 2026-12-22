@@ -1,5 +1,9 @@
+import {READY} from '@/lib/life/hood/ready'
 import {readFileSync, existsSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
+
+// this file judges the new places themselves, shown or not (lib/life/hood/ready.ts)
+READY.home = READY.shop = true
 
 /** the packed Blender sets (scripts/life/blender/rooms/shop_pack.py → public/life/blender/rooms): every group the game
  *  lays baked maps on carries the bake's UVs, or the set draws black (frames run 51072705378) */

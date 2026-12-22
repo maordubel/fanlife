@@ -9,6 +9,7 @@
  * mission may ask for the room's own corner lens (`roomLens`) while it runs (`Mission.lens`).
  * Pure: numbers only. The level lays its floor from this; `rush-render/look/home.ts` builds it.
  */
+import {READY} from '../ready'
 import {cornerLens, followLens, type FollowLens, type Lens, type Offset, type Rect} from './lens'
 export type {Rect} from './lens'
 export type RoomId = 'hall' | 'living' | 'kitchen' | 'room'
@@ -27,7 +28,7 @@ export const HOME = {deep: 9.5, hall: 2.8, ceiling: 2.9, y: 0.16} as const
 export const ROOMS: readonly RoomId[] = ['hall', 'living', 'kitchen', 'room']
 
 /** the Israeli flat's baked Blender set (scripts/life/blender/rooms/home_set.py; look/home.ts loads it for these towns) */
-export const homeSetTown = (town: string | null | undefined) => town === 'tlv' || town === 'hfa' || town === 'ptk'
+export const homeSetTown = (town: string | null | undefined) => READY.home && (town === 'tlv' || town === 'hfa' || town === 'ptk')
 
 /** `walk` is the pavement's outer edge (the facade stands on it, west of the street); `door` is the level's own; `set`:
  *  the flat is the baked set, whose own furniture beyond the plan's blocks (ids `set-*`, drawn by the set only) he

@@ -1,7 +1,11 @@
+import {READY} from '@/lib/life/hood/ready'
 import {existsSync, readFileSync, statSync} from 'node:fs'
 import {join} from 'node:path'
 import {describe, expect, it} from 'vitest'
 import {flatOf, roomFile, roomLight, setTexture} from '@/lib/life/rush-render/look/roomKit'
+
+// this file judges the new places themselves, shown or not (lib/life/hood/ready.ts)
+READY.home = READY.shop = READY.stand = true
 
 /**
  * The rooms made in Blender (scripts/life/blender/rooms/, rule life-blender-skills-pack): every source CC0 and named,

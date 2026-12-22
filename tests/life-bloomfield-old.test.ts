@@ -1,3 +1,4 @@
+import {READY} from '@/lib/life/hood/ready'
 import {createHash} from 'node:crypto'
 import {existsSync, readFileSync} from 'node:fs'
 import {join} from 'node:path'
@@ -14,6 +15,9 @@ import PLAN from '@/lib/life/hood/bloomfield/plan.json'
 import ROWS from '@/lib/life/hood/bloomfield/rows.json'
 import {CLUB_GATES} from '@/lib/life/hood/cinema/gate'
 import {isYellowHex} from '@/lib/isYellow'
+
+// this file judges the new places themselves, shown or not (lib/life/hood/ready.ts)
+READY.stand = true
 
 /** rule docs/rules/life-bloomfield-before-the-rebuild.md */
 const ROOT = join(__dirname, '..'), read = (p: string) => readFileSync(join(ROOT, p), 'utf8')

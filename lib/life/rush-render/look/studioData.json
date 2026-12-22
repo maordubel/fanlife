@@ -895,40 +895,6 @@
   "to": 1994,
   "share": 0.9
  },
- "saloon-04": {
-  "path": "vehicles/saloon-04",
-  "size": [
-   1.961,
-   4.25,
-   1.535
-  ],
-  "tris": [
-   13690,
-   2598,
-   480
-  ],
-  "plates": {
-   "front": [
-    -2.122,
-    0.42,
-    0
-   ],
-   "rear": [
-    2.133,
-    0.55,
-    0
-   ]
-  },
-  "paints": [
-   "#e3e0d6",
-   "#a9acab",
-   "#7f8485",
-   "#8a2f26"
-  ],
-  "from": 2005,
-  "to": 2024,
-  "share": 1
- },
  "saloon-10": {
   "path": "vehicles/saloon-10",
   "size": [

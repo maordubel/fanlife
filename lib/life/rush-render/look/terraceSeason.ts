@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {READY} from '@/lib/life/hood/ready'
 import {rowY, rowZ, FRONT, GANGWAY} from '@/lib/life/hood/places/stand'
 import type {StandCtx} from './stand'
 import {oldBowl} from './bloomfieldOld'
@@ -361,7 +362,7 @@ export function terraceSeason(c: StandCtx) {
   let epoch=-1
   // old Bloomfield, measured and modelled (look/bloomfieldOld.ts): once its bowl is up, nothing of the ground is drawn here
   // but the people, the grass and the way in; until then, and if it never arrives, the ground drawn in code stands
-  const old=c.pilotClub==='hapoel-tel-aviv'?oldBowl({scene,plan:p,lite,night:c.night,keep,colours:[red,ivory]}):null
+  const old=READY.stand&&c.pilotClub==='hapoel-tel-aviv'?oldBowl({scene,plan:p,lite,night:c.night,keep,colours:[red,ivory]}):null
   let real=false
   const athens=c.pilotClub==='panathinaikos'
   // One shared print for the two tunnel walls. Keep a legible ink plate even offline.

@@ -10,6 +10,7 @@
  * The FAN LIFE store is there from the first day to the last (owner, 13.12.2026); the club shop is the club's own.
  * Pure: numbers only. The level lays its floor from this; `rush-render/look/shop.ts` builds it.
  */
+import {READY} from '@/lib/life/hood/ready'
 import {followLens, type FollowLens, type Offset, type Rect} from './lens'
 import {SET, SET_AT, SET_SLOTS, SET_THINGS, setFrame, type SetSlot} from './shopSet'
 
@@ -107,7 +108,7 @@ export function shopPlan(id: ShopId, x0: number, frontZ: number, dir: 1 | -1): S
   const lot = R(0, W, 0, D)
   const floor: Rect[] = [R(SHOP.wide / 2 - 1.25 - SHOP.door / 2, SHOP.wide / 2 - 1.25 + SHOP.door / 2, -0.8, 0.4), R(0.2, W - 0.2, 0.2, D - 0.2)]
   const plan: ShopPlan = {id, lot, frontZ, door: {...P(5.25, 0), w: SHOP.door}, dir, rooms, floor, things, spots, hooks, stands, clerk: {...P(island, E + 4.05), face: outward, work: {...P(island, E + 3.25), y: SHOP.y + 0.9}}, elder: (() => { const at = P(3.9, D - 0.95), work = P(3.05, D - 0.65); return {...at, face: Math.atan2(work.x - at.x, work.z - at.z), work: {...work, y: SHOP.y + 1.05}} })(), ceiling: SHOP.ceiling, y: SHOP.y}
-  return id === 'fanlife' ? onSet(plan, x0, frontZ, dir) : plan
+  return READY.shop && id === 'fanlife' ? onSet(plan, x0, frontZ, dir) : plan
 }
 
 /**
