@@ -15,7 +15,7 @@ for ((i = 0; i < 180; i++)); do
   [ "$ST" = completed ] || continue
   git push -q origin --delete "$B" 2>/dev/null
   [ "$CO" = success ] && { echo "precheck: PASS $SHA"; exit 0; }
-  for J in $(gh api "repos/$REPO/actions/runs/$ID/jobs" --jq '.jobs[]|select(.conclusion=="failure")|.id'); do gh api "repos/$REPO/actions/jobs/$J/logs" | sed 's/^[^ ]* //' | grep -E 'FAIL |AssertionError|Error:' | head -30; done
+  for J in $(gh api "repos/$REPO/actions/runs/$ID/jobs" --jq '.jobs[]|select(.conclusion=="failure")|.id'); do gh api "repos/$REPO/actions/jobs/$J/logs" | sed 's/^[^ ]* //' | grep -E 'FAIL |AssertionError|Error:|error TS' | head -30; done
   echo "precheck: FAILED ($CO), do not push"; exit 1
 done
 echo 'precheck: no result after an hour'; exit 1
