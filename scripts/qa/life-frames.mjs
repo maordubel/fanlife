@@ -129,6 +129,8 @@ try {
       await sleep(f.wait ?? 9000)
       // everything that arrived is on the camera: new things are held off it while they compile
       for (let k = 0, calm = 0; k < 90 && calm < 3; k++) { calm = await ev(() => window.__hoodGl?.()?.warming === false) ? calm + 1 : 0; await sleep(2000) }
+      // a scene that opened by itself while he stood there turns the lens: close it, let the lens come back (`free: false` keeps it)
+      if (f.free !== false && !f.play && !f.talk) for (let k = 0; k < 4 && await ev(() => !!document.querySelector('[data-life="hood-talk"]')); k++) { await page.keyboard.press('Escape'); await sleep(1500) }
       if (f.ui === false) await page.addStyleTag({content: 'body *:not(:has(canvas)):not(canvas){visibility:hidden!important}'})
       if (f.talk) { const talk = await filmTalk(page, ev, f), state = talk.length ? undefined : await ev(() => ({screen: window.__hoodShell.screen, boxes: [...document.querySelectorAll('[role="dialog"]')].map(b => (b.dataset.life ?? '') + ' ' + (b.textContent ?? '').slice(0, 120))})); if (!talk.length) await page.screenshot({path: path.join(out, `${f.name}-stuck.png`), timeout: 300000}).catch(() => {}); rep.push({name: f.name, lang: f.lang, talk, state, errors}); return }
       await page.screenshot({path: path.join(out, `${f.name}.png`), timeout: 300000})
