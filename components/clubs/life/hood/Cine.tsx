@@ -30,7 +30,9 @@ export function Cine({w, film, dress, signs, club, year, heroTop = null, lite, r
     const canvas = ref.current; if (!canvas) return
     let alive = true, raf = 0, t = 0, last = performance.now()
     const fit = () => viewRef.current?.resize(canvas.clientWidth || window.innerWidth, canvas.clientHeight || window.innerHeight)
-    void import('@/lib/life/rush-render/cine/cine').then(({createCine}) => {
+    // on a phone the street gives its memory back first (stage.ts → rest): the film's picture waits a few frames for it
+    const room = window.matchMedia('(pointer: coarse)').matches ? new Promise<void>(r => window.setTimeout(r, 250)) : Promise.resolve()
+    void Promise.all([import('@/lib/life/rush-render/cine/cine'), room]).then(([{createCine}]) => {
       if (!alive) return
       const v = createCine({canvas, film, lite, colours: dress.colours, ours: dress.ours, theirs: dress.theirs, kits: dress.kits, people: dress.people, signs, club, year, heroTop})
       viewRef.current = v; fit()
@@ -66,7 +68,7 @@ export function Cine({w, film, dress, signs, club, year, heroTop = null, lite, r
         }
         raf = requestAnimationFrame(tick)
       })
-    })
+    }).catch(() => { if (alive) done.current() }) // a film that cannot be built never holds the life up
     window.addEventListener('resize', fit)
     return () => { alive = false; cancelAnimationFrame(raf); window.clearTimeout(timerRef.current); window.removeEventListener('resize', fit); sound?.loop('cine', null); viewRef.current?.dispose(); viewRef.current = null }
     // a film is built once; its inputs do not change while it plays

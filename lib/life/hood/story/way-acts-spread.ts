@@ -25,7 +25,6 @@ export const SPREAD: Readonly<Record<string, ActId>> = {
   'bus-envelope/weigh-the-drawer': 'spot-the-shirt',
   'bus-the-offer/the-floor': 'ticket-desk',
   'cel-folding-chair/stand-here': 'coin-count',
-  'cel-postcard/mix': 'coin-count',
   'cel-postcard/record': 'three-yeses',
   'cel-two-names/pair': 'three-yeses',
   'cel-two-names/promised-seat': 'four-journeys',
