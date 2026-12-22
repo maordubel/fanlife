@@ -1188,6 +1188,8 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
   const cineRef = useRef(false), afterCine = useRef<(() => void) | null>(null), cineAt = useRef(0)
   const [cine, setCine] = useState<{film: CineFilm; dress: CineDress; year: number | null; heroTop: {top: string; trim?: string} | null} | null>(null)
   useEffect(() => { boxRef.current?.step('screen ' + shell.screen + (cine ? ' ' + cine.film.id : '')) }, [shell.screen, cine])
+  // (after the film's own picture has closed: the two are never on the card together)
+  useEffect(() => { try { stageRef.current?.rest?.(!!cine) } catch (e) { failRef.current?.(e) } }, [cine])
   const playCine = useCallback((id: CineId, then: (() => void) | null) => {
     const ps = playRef.current.state, night = CINE_NIGHT[id] ? nights[CINE_NIGHT[id]!] ?? null : null
     const year = typeof club.born === 'number' ? club.born + CINE_AGE[id] : night?.year ?? null

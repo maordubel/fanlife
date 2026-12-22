@@ -29,6 +29,11 @@ describe('how large a picture may be on a phone', () => {
     const s = readFileSync('lib/life/rush-render/stage.ts', 'utf8')
     expect(s).toMatch(/cutPeople\(\)\s+composer\.render\(\)/); expect(s).toMatch(/uploaded = new WeakSet\(\); whole = new WeakSet\(\)/)
   })
+  it('the street gives the card back while a film plays over it, and draws nothing until its pictures are up again', () => {
+    const s = readFileSync('lib/life/rush-render/stage.ts', 'utf8')
+    expect(s).toMatch(/if \(on\) \{ for \(const t of streetPictures\(\)\)[^\n]+t\.dispose\(\); forgetCard\(\)/); expect(s).toMatch(/if \(resting\) return/)
+    expect(readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8')).toMatch(/rest\?\.\(!!cine\)/)
+  })
   it('a file’s picture is sent small and stays the source: no second copy is held for each one', () => {
     class Img { width = 2048; height = 1024 }
     const made: {width: number; height: number}[] = []
