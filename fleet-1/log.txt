@@ -1,0 +1,11 @@
+(FREE) 1995 Fiat Punto GT | Karol Miklas | CC BY 4.0
+Asphalt 02 | Rob Tuytel | CC0 1.0
+badges off 407
+high 34539 size [1.93, 3.77, 1.74]
+low half 14243 -> 6499
+uv filled 0.46, texels a metre at 1024: 197
+lod0 12970
+lod1 2599
+lod2 1125
+DONE punto-95
+punto-95 dressed 1024 paint 0.19 glass 0.07 of the map
