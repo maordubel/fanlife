@@ -87,8 +87,8 @@ def way(A, P):
         while z < L + 6:
             d = R.uniform(7, 10.5); f = R.choice((2, 3, 3, 4)); x = s * (h + .05); house(A, *sorted((x, s * (h + 9))), z, z + d, 0, f, R.choice(COLS), ('x-' if s > 0 else 'x+', 'z+'), balcony=.6, lit=.5, dens=1.15)
             # a door and its two steps, a drain pipe
-            dz = z + d * R.uniform(.3, .7); xx = x - s * .1
-            A.quad((xx, 0, dz - .5), (xx, 0, dz + .5), (xx, 2.15, dz + .5), (xx, 2.15, dz - .5), 'metal', R.choice(((.26, .34, .32), (.36, .22, .18), (.24, .28, .38))), (-s, 0, 0), dens=1)
+            g = (d - .8) / max(1, int((d - .8) / 2.3)); dz = z + .4 + g * R.randint(1, max(1, int((d - .8) / 2.3) - 1))
+            A.box(*sorted((x, x - s * .06)), .1, 2.2, dz - .46, dz + .46, 'metal', R.choice(((.26, .34, .32), (.36, .22, .18), (.24, .28, .38))), dens=1); A.box(*sorted((x, x - s * .1)), 2.2, 2.34, dz - .56, dz + .56, 'plaster', (.8, .78, .74), dens=1)
             A.box(*sorted((x, x - s * .35)), 0, .14, dz - .7, dz + .7, 'concrete', (.85, .83, .8), skip='y-')
             A.beam((x - s * .07, .1, z + d - .25), (x - s * .07, f * 3, z + d - .25), .1, col=(.6, .6, .58)); z += d + R.uniform(0, .5)
     # the wall of the ground, its gate, the bank and the masts behind it
@@ -101,7 +101,8 @@ def way(A, P):
         A.box(*sorted((s * 1.68, s * 1.62)), .1, 2.7, -.35, 1.1, 'metal', (.3, .42, .38), dens=1)  # the gate's leaf, open
         A.beam((s * .55, 0, -.2), (s * .55, 1.05, -.2), .06, col=STEEL)
     A.quad((-1.7, 2.9, -8), (1.7, 2.9, -8), (1.7, 2.9, -.4), (-1.7, 2.9, -.4), 'concrete-old', (.6, .6, .6), (0, -1, 0))
-    A.quad((-1.7, 0, -8), (1.7, 0, -8), (1.7, 2.9, -8), (-1.7, 2.9, -8), 'glow', (.72, .66, .56), (0, 0, 1))
+    for i in range(7): A.box(-1.7, 1.7, 0, .2 * (i + 1), -5 - (i + 1) * .42, -5 - i * .42, 'concrete-old', A.tint(.04, (.85, .83, .8)), skip='y-x+x-z-', dens=1)
+    A.quad((-1.7, 1.2, -8), (1.7, 1.2, -8), (1.7, 2.9, -8), (-1.7, 2.9, -8), 'glow', [(.86, .62, .52), (.86, .62, .52), (.56, .5, .62), (.56, .5, .62)])
     A.box(-.9, .9, 3.15, 3.75, -.4, -.32, 'metal', (.88, .88, .86), dens=1)
     A.box(-.16, .16, 2.7, 2.85, -.3, -.1, 'lamp', (1, .9, .74))
     for x, z in ((-9, -8), (9.5, -9)): mast(A, x, z, 0, 21, 1.4, .8, 8, (0, -60), (4, 3), leg=.12)

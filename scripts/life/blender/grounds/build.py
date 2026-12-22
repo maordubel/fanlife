@@ -103,7 +103,7 @@ def wear_nodes(ob):
         def rng(src, a, b, c, d):
             r = N.new('ShaderNodeMapRange'); r.clamp = True; [r.inputs[i + 1].__setattr__('default_value', v) for i, v in enumerate((a, b, c, d))]; Lk.new(src, r.inputs[0]); return r.outputs[0]
         def mul(x, y): u = N.new('ShaderNodeMath'); u.operation = 'MULTIPLY'; Lk.new(x, u.inputs[0]); Lk.new(y, u.inputs[1]); return u.outputs[0]
-        v = mul(mul(rng(ao.outputs['AO'], .35, .95, .58, 1.0), rng(st.outputs['Fac'], .36, .60, .70, 1.0)), rng(big.outputs['Fac'], .36, .62, .72, 1.06))
+        v = mul(mul(rng(ao.outputs['AO'], .35, .95, .58, 1.0), rng(st.outputs['Fac'], .36, .60, .70, 1.0)), rng(big.outputs['Fac'], .36, .62, .80, 1.05))
         em = N.new('ShaderNodeEmission'); Lk.new(v, em.inputs['Color']); Lk.new(em.outputs[0], N['Material Output'].inputs[0])
 
 

@@ -16,6 +16,7 @@ def build(A):
         for a, b in ((-23, -9.8), (-9.8, -8.2), (-8.2, 0), (0, 8.2), (8.2, 9.8), (9.8, 23)):
             A.quad((a, y, z), (b, y, z), (b, y, z + .95), (a, y, z + .95), 'concrete', A.tint(.05, CON if b - a < 2 else tuple(c * .92 for c in CON)), (0, 1, 0), dens=.7)
             A.quad((a, y - .42, z), (b, y - .42, z), (b, y, z), (a, y, z), 'concrete', tuple(c * .85 for c in CON), (0, 0, -1), dens=.7)
+    for a, b in ((-23, -3), (-3, 3), (3, 23)): A.quad((a, 2.95, 8.94), (b, 2.95, 8.94), (b, 3.9, 8.94), (a, 3.9, 8.94), 'concrete', OLD, (0, 0, -1), dens=.9)
     yt = 3.9 + (n - 1) * .42; zt = 9 + n * .95
     A.box(-23.4, 23.4, yt - 1, yt + 1.3, zt, zt + .5, 'concrete', OLD, skip='y-', dens=.7); rail(A, (-23, yt + 1.3, zt + .25), (23, yt + 1.3, zt + .25), h=(.5,), step=2.6)
     rail(A, (-23, 3.9, 9.1), (-3.2, 3.9, 9.1), w=.06); rail(A, (3.2, 3.9, 9.1), (23, 3.9, 9.1), w=.06); rail(A, (-3.2, 3.9, 9.1), (3.2, 3.9, 9.1), w=.06)
@@ -75,9 +76,9 @@ def build(A):
 def way(A, P):
     """the long walk to the bowl: both crowds on one wide road, barriers down the middle of it, the raking ribs ahead"""
     A.zone, A.dens = 'way', 1.0; h, L, R = P['half'], P['length'], A.rnd; W = 34
-    xs = (-W, -22, -h, -3, 3, h, 22, W)
+    xs = (-90, -W, -22, -h, -3, 3, h, 22, W, 90)
     for a, b in zip(xs, xs[1:]):
-        for k in range(int(L / 6) + 3): A.quad((a, 0, -4 + k * 6), (b, 0, -4 + k * 6), (b, 0, 2 + k * 6), (a, 0, 2 + k * 6), 'asphalt' if abs(a + b) / 2 < 22 else 'paving', A.tint(.05, (.78, .77, .76)), (0, 1, 0), dens=.8 if abs(a + b) / 2 < h else .35)
+        for k in range(int(L / 6) + 3): A.quad((a, 0, -4 + k * 6), (b, 0, -4 + k * 6), (b, 0, 2 + k * 6), (a, 0, 2 + k * 6), 'asphalt' if abs(a + b) / 2 < 22 else 'paving', A.tint(.05, (.78, .77, .76)), (0, 1, 0), dens=.8 if abs(a + b) / 2 < h else .35 if abs(a + b) / 2 < W else .12)
     # crowd barriers: our lane down the middle, theirs outside
     for s in (-1, 1):
         for k in range(int(L / 2.5)):
@@ -86,7 +87,7 @@ def way(A, P):
             for m in range(9): A.beam((x, .22, z + m * 2.3 / 8), (x, 1.08, z + m * 2.3 / 8), .02 if 0 < m < 8 else .045, col=g, detail=0 < m < 8)
             for zz in (z + .4, z + 1.9): A.beam((x - .3, .03, zz), (x + .3, .03, zz), .05, col=g)
     # the outside of the bowl: great raking ribs, the ring beam, the stairs between them, the visitors' gate in the wall
-    n = 13; rx = np.linspace(-60, 60, n)
+    n = 12; rx = np.linspace(-60, 60, n)
     for i, x in enumerate(rx):
         w = .55
         p = [(-9, 15.5), (2.5, 17), (2.5, 15.8), (-1.5, 0), (-3.4, 0), (-9, 12)]
@@ -102,12 +103,14 @@ def way(A, P):
         if not gate: A.quad((a, 0, -4.6), (b, 0, -4.6), (b, 7.2, -4.6), (a, 7.2, -4.6), 'concrete-old', A.tint(.05, (.8, .79, .77)), (0, 0, 1), dens=.6)
         A.box((a + b) / 2 - 1.4, (a + b) / 2 + 1.4, 6.9, 6.98, -3, -2.7, 'lamp', (1, .97, .92))
     # the gate wall between the two middle ribs
-    a, b = -10.2, 10.2
+    a, b = -5.2, 5.2
+    A.quad((a, 4.4, -4.6), (b, 4.4, -4.6), (b, 7.2, -4.6), (a, 7.2, -4.6), 'concrete-old', (.7, .69, .67), (0, 0, 1), dens=.6); A.quad((a, 4.4, -4.6), (b, 4.4, -4.6), (b, 4.4, -.6), (a, 4.4, -.6), 'concrete', OLD, (0, 1, 0), dens=.6)
     for x0, x1 in ((a, -3), (3, b)): A.box(x0, x1, 0, 4.4, -.6, -.1, 'concrete', CON, skip='y-', dens=1.1)
     A.box(-3, 3, 3.1, 4.4, -.6, -.1, 'concrete', CON, dens=1.1); A.box(-2.3, 2.3, 3.4, 4.1, -.1, -.02, 'metal', (.87, .87, .87), dens=1)
-    for s in (-1, 1): A.quad((s * 3, 0, -9), (s * 3, 0, -.1), (s * 3, 3.1, -.1), (s * 3, 3.1, -9), 'concrete', (.7, .7, .7), (-s, 0, 0))
-    A.quad((-3, 0, -9), (3, 0, -9), (3, 0, -.1), (-3, 0, -.1), 'concrete', (.68, .68, .68), (0, 1, 0)); A.quad((-3, 3.1, -9), (3, 3.1, -9), (3, 3.1, -.1), (-3, 3.1, -.1), 'concrete', (.6, .6, .6), (0, -1, 0))
-    A.quad((-3, 0, -9), (3, 0, -9), (3, 3.1, -9), (-3, 3.1, -9), 'glow', (.62, .64, .68), (0, 0, 1))
+    for s in (-1, 1): A.quad((s * 3, .02, -9), (s * 3, .02, -.6), (s * 3, 3.1, -.6), (s * 3, 3.1, -9), 'concrete', (.7, .7, .7), (-s, 0, 0))
+    A.quad((-3, .02, -9), (3, .02, -9), (3, .02, -.1), (-3, .02, -.1), 'concrete', (.68, .68, .68), (0, 1, 0)); A.quad((-3, 3.08, -9), (3, 3.08, -9), (3, 3.08, -.6), (-3, 3.08, -.6), 'concrete', (.6, .6, .6), (0, -1, 0))
+    for i in range(9): A.box(-3, 3, 0, .19 * (i + 1), -5 - (i + 1) * .42, -5 - i * .42, 'concrete', A.tint(.04, CON), skip='y-x+x-z-', dens=1)
+    A.quad((-3, 1.5, -8.9), (3, 1.5, -8.9), (3, 3.1, -8.9), (-3, 3.1, -8.9), 'glow', [(.42, .5, .72), (.42, .5, .72), (.12, .18, .36), (.12, .18, .36)])
     for x in (-1.5, 0, 1.5): A.box(x - .09, x + .09, 0, 1.05, -.05, .9, 'metal', (.6, .62, .65), skip='y-', dens=1)
     A.box(-2.4, 2.4, 2.92, 3.0, -.1, .25, 'lamp', (1, .97, .92))
     for x, z in ((-30, -26), (30, -26)): mast(A, x, z, 0, 50, 5.0, 2.2, 12, (0, -110), (9, 5), leg=.34)
