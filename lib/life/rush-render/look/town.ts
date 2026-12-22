@@ -49,7 +49,7 @@ export type TownCtx = {
   /** where the dusk rig already stood something on the pavement (trees, stalls, bins, stops), so nothing lands on it */
   taken: {x: number; z: number; r: number}[]
 }
-export type Town = {/** QA probe: the town's row and how many of each of its own things stand in the street */ extras(): {town: string; made: Record<string, number>}; fronts(list: Front[]): void; /** everything now standing on the pavement (trees, bins, stops, people), for the street's paper to keep clear of */ blockers(): {x: number; z: number; r: number}[]; /** where a car stands at a side street's kerb: the real cars park there (fleet.ts) */ curb: readonly {x: number; z: number; ry: number}[]; update(sim: {x: number; z: number}, t: number, dt: number): void; dispose(): void}
+export type Town = {/** QA probe: the town's row and how many of each of its own things stand in the street */ extras(): {town: string; made: Record<string, number>}; fronts(list: Front[]): void; /** everything now standing on the pavement (trees, bins, stops, people), for the street's paper to keep clear of */ blockers(): {x: number; z: number; r: number}[]; /** where a car stands at a side street's kerb: the real cars park there (fleet.ts) */ curb: readonly {x: number; y?: number; z: number; ry: number}[]; update(sim: {x: number; z: number}, t: number, dt: number): void; dispose(): void}
 
 const C = (h: THREE.ColorRepresentation) => new THREE.Color(h)
 const fb = (w: number, h: number, d: number, px: number, py: number, pz: number) => new THREE.BoxGeometry(w, h, d).translate(px, py, pz)
@@ -455,63 +455,11 @@ export function dressTown(x: TownCtx): Town {
     for (let k = 0; k < n; k++) { const c = new THREE.Mesh(col, cm); c.position.set(s * (walk + 0.35), lift / 2, f.zc - f.W / 2 + 0.5 + k * (f.W - 1) / (n - 1)); G.add(c) }
     const bulb = new THREE.Mesh(keep(new THREE.SphereGeometry(0.08, 8, 6)), keep(new THREE.MeshBasicMaterial({color: C('#ffd2a4').multiplyScalar(3), toneMapped: false}))); bulb.position.set(s * (walk + 3), lift - 0.15, f.zc); G.add(bulb)
     const pool = new THREE.Mesh(keep(new THREE.PlaneGeometry(6, 6).rotateX(-Math.PI / 2)), keep(new THREE.MeshBasicMaterial({map: glowTex, color: C('#ffb47a').multiplyScalar(0.5), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending}))); pool.position.set(s * (walk + 2.6), 0.2, f.zc); G.add(pool)
-    const car = carMesh(r2); car.position.set(s * (walk + 2.6), 0.18, f.zc + (r2() - 0.5) * 1.5); car.rotation.y = r2() < 0.5 ? 0 : Math.PI; G.add(car)
+    curb.push({x: s * (walk + 2.6), y: 0.18, z: f.zc + (r2() - 0.5) * 1.5, ry: r2() < 0.5 ? 0 : Math.PI})
     if (r2() < 0.8) { const b = bikeMesh(); b.position.set(s * (walk + 4.4), 0.18, f.zc + f.W / 2 - 1); b.rotation.y = Math.PI / 2; G.add(b) }
   }
 
   /* ───────────── small things the town is made of ───────────── */
-  const carPaint = decade ? ERA_DRESS[decade].paint : ['#9aa0a6', '#5c6670', '#3f4650', '#d6d8da']
-  let carGeo: THREE.BufferGeometry | null = null
-  function carMesh(r2: () => number): THREE.Mesh {
-    if (!carGeo) {
-      const sh = new THREE.Shape(), boxy = decade === '70s' || decade === '80s'
-      if (boxy) sh.moveTo(-2.1, 0.32).lineTo(-2.1, 0.9).lineTo(-1.1, 0.95).lineTo(-0.8, 1.38).lineTo(0.7, 1.38).lineTo(1.05, 0.95).lineTo(2.05, 0.9).lineTo(2.05, 0.32).lineTo(-2.1, 0.32)
-      else sh.moveTo(-1.9, 0.32).lineTo(-1.9, 0.95).quadraticCurveTo(-1.85, 1.45, -1.2, 1.48).lineTo(0.4, 1.48).quadraticCurveTo(0.8, 1.45, 1.2, 1.0).lineTo(1.9, 0.9).lineTo(1.95, 0.32).lineTo(-1.9, 0.32)
-      const body = new THREE.ExtrudeGeometry(sh, {depth: 1.6, bevelEnabled: true, bevelSize: 0.08, bevelThickness: 0.08, bevelSegments: 2}).translate(0, 0, -0.8).rotateY(Math.PI / 2)
-      const wheels = [[-0.8, 1.3], [0.8, 1.3], [-0.8, -1.3], [0.8, -1.3]].map(([wx, wz]) => new THREE.CylinderGeometry(0.32, 0.32, 0.22, 12).rotateZ(Math.PI / 2).translate(wx!, 0.32, wz!))
-      const trim: [THREE.BufferGeometry, string][] = []
-      if (district) {
-        const glass = '#52697b', rubber = '#202226', alloy = '#c9c7bc'
-        for (const side of [-1, 1]) {
-          for (const z of [-1.3, 1.3]) trim.push([new THREE.CylinderGeometry(.18, .18, .025, 12).rotateZ(Math.PI / 2).translate(side * .915, .32, z), alloy])
-          for (const z of (boxy ? [-.36, .41] : [-.19, .67])) {
-            trim.push([fb(.016, boxy ? .36 : .43, boxy ? .68 : .79, side * .89, boxy ? 1.15 : 1.19, z), glass])
-            trim.push([fb(.025, .04, .15, side * .90, .85, z + .18), alloy])
-          }
-          trim.push([fb(.022, .055, 3.25, side * .89, .62, 0), rubber])
-          const end = boxy ? 2.19 : 1.99
-          trim.push([fb(.34, .15, .035, side * .61, .75, end), ok('#8b493e')])
-          trim.push([fb(.31, .035, .04, side * .61, .71, end), alloy])
-          trim.push([fb(.36, .16, .04, side * .58, .78, boxy ? -2.14 : -2.025), '#e6e5db'])
-        }
-        trim.push([fb(1.7, .115, .12, 0, .45, boxy ? 2.2 : 2), rubber])
-        trim.push([fb(.48, .135, .025, 0, .68, boxy ? 2.2 : 2), alloy])
-        trim.push([fb(1.5, .15, .12, 0, .43, boxy ? -2.14 : -2.02), rubber])
-        trim.push([fb(1.48, .49, .045, 0, 0, 0).rotateX(boxy ? .59 : .74).translate(0, boxy ? 1.19 : 1.22, boxy ? -1 : -.95), glass])
-        trim.push([fb(1.48, .45, .05, 0, 0, 0).rotateX(boxy ? -.59 : -.68).translate(0, boxy ? 1.2 : 1.29, boxy ? 1.05 : 1.83), glass])
-      }
-      // Body trim is baked into the shared mesh, including on streets without a district pack.
-      const nose=boxy?-2.145:-2.045
-      for(const side of [-1,1]){
-        trim.push([fb(.14,.06,.085,side*.94,1.016,-.87),'#272930'],
-          [fb(.135,.126,.19,side*1.03,1.057,-.87),'#33353a'],
-          [fb(.103,.087,.015,side*1.03,1.057,-.767),'#c4d2d3'])
-        if(!lite){
-          trim.push([fb(.016,.44,.015,side*.891,.716,.045),'#464548'])
-          for(const z of [-1.3,1.3]){
-            trim.push([new THREE.CylinderGeometry(.085,.085,.027,10).rotateZ(Math.PI/2).translate(side*.94,.32,z),'#484c50'])
-          }
-        }
-      }
-      trim.push([fb(.73,.204,.059,0,.745,nose),'#1c2026'],
-        [fb(1.66,.102,.127,0,.445,nose),'#2c2d31'],
-        [fb(.47,.129,.034,0,.506,nose-.068),'#e2dfd5'])
-      for(const y of [.686,.741,.796])trim.push([fb(.69,.013,.012,0,y,nose-.033),'#b2b1ad'])
-      carGeo = keep(painted([[body, '#ffffff'], ...trim, ...wheels.map(w => [w, '#141416'] as [THREE.BufferGeometry, string])]))
-    }
-    const m = new THREE.Mesh(carGeo, std(ok(carPaint[Math.floor(r2() * carPaint.length)]!), {vertexColors: true, roughness: 0.3, metalness: 0.5}))
-    return m
-  }
   let bikeGeo: THREE.BufferGeometry | null = null
   function bikeMesh(): THREE.Mesh {
     if (!bikeGeo) {
@@ -1030,7 +978,7 @@ export function dressTown(x: TownCtx): Town {
      Each kind is one painted figure under 300 triangles; every one placed is merged into its stretch of street (48 m a
      side), so a whole stretch is ONE draw, and detail.ts takes a stretch off the lens past its reach: the widest view
      draws only the stretches near the lens. Era-checked (`townExtras`), every colour through the club's policy. */
-  const extrasMade: Record<string, number> = {}, curb: {x: number; z: number; ry: number}[] = []
+  const extrasMade: Record<string, number> = {}, curb: {x: number; y?: number; z: number; ry: number}[] = []
   { const want = townExtras(row, x.year), CH = 48, chunks = new Map<string, {cx: number; cz: number; parts: THREE.BufferGeometry[]}>(), parked: {x: number; z: number}[] = []
     const place = (g: THREE.BufferGeometry, px: number, py: number, pz: number, ry: number) => {
       const s = Math.sign(px) || 1, key = `${s}:${Math.floor(pz / CH)}`; let c = chunks.get(key)
@@ -1095,7 +1043,7 @@ export function dressTown(x: TownCtx): Town {
       else { m.position.set(k.c, 0.17, pos); m.rotation.set(0, back ? 0 : Math.PI, Math.sin(t * 2 + i) * 0.05) } }) })
     // the man washing his car in the second side street: the car wet and shining, a bucket, foam on the bonnet, his arm going
     const c2 = level.crossings[1]
-    if (c2 !== undefined) { const cx = -(walk + 9), cz = c2 + 4.2, car = carMesh(rnd); car.position.set(cx, 0, cz); car.rotation.y = Math.PI / 2; (car.material as THREE.MeshStandardMaterial).roughness = 0.12; root.add(car)
+    if (c2 !== undefined) { const cx = -(walk + 9), cz = c2 + 4.2; curb.push({x: cx, z: cz, ry: Math.PI / 2})
       const man = new THREE.Mesh(keep(standing()), vc({roughness: 0.85})); man.position.set(cx + 0.6, 0.02, cz + 1.25); man.rotation.y = Math.PI; root.add(man)
       const bucket = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.17, 0.14, 0.3, 10).translate(0, 0.15, 0)), std('#5a7aa0', {roughness: 0.4})); bucket.position.set(cx - 0.6, 0.02, cz + 1.4); root.add(bucket)
       const foam = new THREE.Mesh(keep(new THREE.PlaneGeometry(1.2, 0.8).rotateX(-Math.PI / 2)), std('#f4f2ee', {roughness: 1, transparent: true, opacity: 0.85})); foam.position.set(cx + 0.5, 1.02, cz); root.add(foam)

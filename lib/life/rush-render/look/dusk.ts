@@ -45,7 +45,9 @@ export type DuskCtx = {
 }
 export type Dusk = {update(sim: {x: number; z: number}, t: number, dt: number, cam: THREE.Vector3): void; resize(w: number, h: number): void
   /** where the side streets' cars stand (look/fleet.ts parks the real ones) */
-  curb?: readonly {x: number; z: number; ry: number}[]
+  curb?: readonly {x: number; y?: number; z: number; ry: number}[]
+  /** the cars at the kerb and the slow ones: where each is now (nose toward +z at ry 0), and the call that takes the drawn ones away */
+  cars?: {at(): {x: number; z: number; ry: number}[]; hide(): void}
   /** a matchday: the club's cloth over the road comes out */
   matchday?(on: boolean): void
   /** the dome's material, the wet road's materials and the environment re-light: what the day turns (look/daylight.ts) */
@@ -539,6 +541,7 @@ export function dressDusk(x: DuskCtx): Dusk {
   return {
     resize, front: (front.forEach(o => { o.userData.noMirror = true }), front), ground, sky: skyM, wet: [mat, ...overlays.map(o => o.material as THREE.ShaderMaterial)], bakeEnv,
     curb: town?.curb,
+    cars: {at: () => cars.map(c => ({x: c.x, z: c.z, ry: c.dir < 0 ? Math.PI : 0})), hide() { for (const m of [bodyM, glassM, trimM, wheelM, headM, tailM, blobs]) if (m) m.visible = false }},
     mirrorEvery(n) { mirrorN = Math.max(1, Math.min(4, Math.round(n))) },
     mirrorHold(on) { mirrorHeld = on },
     blockers: () => town?.blockers() ?? taken,
