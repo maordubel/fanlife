@@ -18,6 +18,25 @@ export const holdPose = (o: {roarK: number; raise: boolean; slow: boolean; stand
  */
 export const crowdUp = (o: {goal: boolean; danger: number; chant: number; surge: boolean}): number =>
   o.goal ? 1 : Math.max(o.danger * 0.25, o.chant * 0.5, o.surge ? 0.6 : 0)
+/**
+ * The end's song as he arrives is owed until the stand is on screen, and then lasts SURGE_SEEN seconds of the stand being
+ * seen (the crowd is drawn only with the lens inside STAND_SEEN of the wall: look/stand.ts). Owed for SURGE_WAIT at most.
+ * `want` is the runtime's arrival on a match scene (a rising edge starts it); `seen` is the lens inside STAND_SEEN.
+ */
+export const SURGE_SEEN = 3
+export const SURGE_WAIT = 30
+export type Surge = {was: boolean; owed: number; wait: number; on: boolean}
+export const SURGE0: Surge = {was: false, owed: 0, wait: 0, on: false}
+export function surgeTick(s: Surge, o: {want: boolean; seen: boolean; dt: number}): Surge {
+  let owed = s.owed, wait = s.wait
+  if (o.want && !s.was) { owed = SURGE_SEEN; wait = SURGE_WAIT }
+  wait = Math.max(0, wait - o.dt); if (wait === 0) owed = 0
+  const on = owed > 0 && o.seen
+  if (on) owed = Math.max(0, owed - o.dt)
+  return {was: o.want, owed, wait, on}
+}
+/** the lens sees the stand's crowd (look/stand.ts draws it only inside STAND_SEEN of the wall) */
+export const standSeen = (eyeZ: number, wallZ: number | undefined, seenFor: number): boolean => wallZ !== undefined && eyeZ < wallZ + seenFor
 /** the thing drawn in his hand for that pose: the flag or the card (the scarf is shown by the figure itself) */
 export const heldShown = (hold: Held | null | undefined, p: HoldPose): Exclude<Held, 'scarf'> | null => (p && hold && hold !== 'scarf' ? hold : null)
 

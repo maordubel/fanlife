@@ -58,7 +58,7 @@ export const CHAPTER_ACTS: Readonly<Record<string, ActId | Readonly<Record<strin
   'pao-circle': {'start-again': 'radio-dial', copy: 'chalk-goal'},
   'move-out': 'pocket-check', 'move-up-square': 'drawer-pull', 'move-up-across': 'drawer-pull', 'move-down': 'coin-count',
   // every match scene plays a game of the match itself (owner decision 21.12.2026, rule life-matchday-day A): the matchday
-  // chain plays its module's own activity, the two Hapoel stations that had none play the moment they are
+  // chain's own activity where HAND_ACTS below chose none for a way (a fallback), the two Hapoel stations' moments
   ...MD_SCENE_ACTS, ...HTA_SCENE_ACTS,
 }
 /* what a moment on the terrace is, for the hand lists below: watching it, answering it, moving through it, finding someone */

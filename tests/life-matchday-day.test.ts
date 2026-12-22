@@ -24,7 +24,8 @@ import {ALWAYS_DRAWN, BACK_IN_TIME, BARRIER_BEATS, CANON_AWAY, DAY_AFTER, DAY_PH
 import {MATCH_SCENES, arrivesAt, holdWord, isMatchScene, livedAtGround, nightAtEnd, raiseNow, sceneVisual, surgeNow, visualCanHappen, visualOn, wayPlays} from '@/lib/life/hood/story/matchday-scenes'
 import {afterLeaving, onTheRadio, timeline} from '@/lib/life/hood/liveMatch'
 import {endsInside, holdsAtBarrier, toHoodJob} from '@/lib/life/hood/story/job'
-import {crowdUp, heldShown, holdPose} from '@/lib/life/rush-render/held'
+import {crowdUp, heldShown, holdPose, standSeen, surgeTick, SURGE0, SURGE_SEEN, SURGE_WAIT} from '@/lib/life/rush-render/held'
+import {STAND_SEEN} from '@/lib/life/rush-render/look/stand'
 import {TRACKS, stationId} from '@/lib/life/hood/story/tracks'
 import he from '@/lib/life/hood/i18n/he.json'
 import el from '@/lib/life/hood/i18n/el.json'
@@ -88,6 +89,20 @@ describe('A · every match scene: something to hold up, a challenge, a match vis
     expect(up).toBeGreaterThan(0.25); expect(up).toBeLessThan(0.75)
     expect(crowdUp({goal: false, danger: 0, chant: 0, surge: surgeNow(null)})).toBe(0)
     expect(crowdUp({goal: true, danger: 0, chant: 0, surge: false})).toBe(1)
+    // the song as he arrives is owed until the stand is in view, then lasts three seconds of it being seen
+    const wallZ = -334
+    expect(standSeen(wallZ + STAND_SEEN + 10, wallZ, STAND_SEEN)).toBe(false); expect(standSeen(wallZ + 12, wallZ, STAND_SEEN)).toBe(true)
+    let sg = surgeTick(SURGE0, {want: true, seen: false, dt: 0.1})
+    expect(sg.on).toBe(false)
+    for (let i = 0; i < 40; i++) sg = surgeTick(sg, {want: false, seen: false, dt: 0.1})
+    expect(sg.on).toBe(false); expect(sg.owed).toBe(SURGE_SEEN)
+    let seenOn = 0
+    for (let i = 0; i < 60; i++) { sg = surgeTick(sg, {want: false, seen: true, dt: 0.1}); if (sg.on) seenOn++ }
+    expect(seenOn).toBeGreaterThanOrEqual(29); expect(seenOn).toBeLessThanOrEqual(31); expect(sg.on).toBe(false)
+    // owed no longer than SURGE_WAIT: a stand never seen does not surge a minute later
+    sg = surgeTick(SURGE0, {want: true, seen: false, dt: 0.1})
+    for (let i = 0; i < SURGE_WAIT * 10 + 5; i++) sg = surgeTick(sg, {want: false, seen: false, dt: 0.1})
+    expect(surgeTick(sg, {want: false, seen: true, dt: 0.1}).on).toBe(false)
   })
 
   it('the runtime lives no-ticket\'s radio at the kiosk to the whistle, never held at the barrier and never walked out of', () => {
@@ -116,16 +131,20 @@ describe('A · every match scene: something to hold up, a challenge, a match vis
     }
   })
 
-  it('the matchday chain plays games of the match, never a game of the street (the whistle is not a drawer)', () => {
-    // each way plays its chapter's own activity or the one #895 chose for it by hand (way-acts.ts → HAND_ACTS); the
-    // drawer, the cuff, the shirt memory and the keepsake are the home's and the street's, not the ground's
+  it('every chapter of the matchday chain plays a game of the match on at least one way, and no way plays a game of the street', () => {
+    // the match day's own games: seeing it, singing it, finding your people in it, moving through the ground, reading it
+    const MATCH_GAMES = ['four-sightlines', 'one-exposure', 'touchline-mic', 'spot-the-shirt', 'kit-detective', 'who-was-there',
+      'terrace-echo', 'encore-beat', 'tifo-mosaic', 'banner-crew', 'find-my-people', 'concourse-walk', 'four-journeys', 'dads-pace',
+      'ticket-desk', 'programme-hunt', 'coin-count', 'lost-scarf', 'radio-dial', 'late-shift']
+    // the drawer, the cuff, the shirt memory and the keepsake are the home's and the street's, not the ground's
     const STREET = ['drawer-pull', 'cuff-roll', 'shirt-memory', 'keepsake-give']
-    let own = 0
     for (const id of MD) {
-      const m = missionById(id)!
-      for (const a of m.approaches) { const act = wayAct(m, a.id)?.act; if (act) expect(STREET, `${id}/${a.id}`).not.toContain(act); if (act === MD_SCENE_ACTS[id]) own++ }
+      const m = missionById(id)!, acts = m.approaches.map(a => wayAct(m, a.id)?.act).filter((x): x is NonNullable<typeof x> => !!x)
+      expect(acts.filter(x => MATCH_GAMES.includes(x)).length, `${id}: ${acts.join(', ')}`).toBeGreaterThan(0)
+      for (const x of acts) expect(STREET, `${id}: ${x}`).not.toContain(x)
+      // the chapter's own activity is the fallback of a way #895 chose nothing for, and is itself a game of the match
+      expect(MATCH_GAMES, id).toContain(MD_SCENE_ACTS[id])
     }
-    expect(own).toBeGreaterThan(0)
   })
 
   it('the thing goes up on its beat: the card as it goes up, the song, the whistle, the arrival, the goal', () => {

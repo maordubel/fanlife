@@ -8,11 +8,14 @@
  *    holdsAtBarrier`), every club's stand station (`tracks/*`, `where: 'stand'`), the matchday chain and every other
  *    matchday scene at the ground. A club station lived anywhere but the stand (a hall, a stall, the radio at home) is not
  *    one: there is no end to hold anything up with.
- *  - the CHALLENGE is the game its first way really plays (`way-acts.ts`, a line's own act, or the way's challenge);
+ *  - the CHALLENGE is the first mini-game its ways really play (`way-acts.ts`, a line's own act), else a challenge a way
+ *    can fail;
  *  - the HOLD is the scene's thing (the scarf unless `PROPS` says otherwise) on the scene's beat: at the barrier, the
  *    beat `BEATS` gives (the card of the display by default); anywhere else, the arrival at the ground;
- *  - the VISUAL is the goal on a night the archive holds, the end's surge at the barrier, else the floodlights; the
- *    floodlights are drawn at every ground and are every scene's fallback.
+ *  - the VISUAL is a moment of its own match on the way he took (`visualOn`): at the barrier the moment of its beat (the
+ *    goal on an archive night, the cards going up, the whistle, the song); anywhere else the end going up in song as he
+ *    arrives, once the stand is in view (`rush-render/held.ts → surgeTick`); on a way that stays away, the radio. The
+ *    floodlights are only the runtime's fallback, never a declared moment.
  */
 import {CHALLENGES} from './challenge/table'
 import {MISSIONS} from './director'

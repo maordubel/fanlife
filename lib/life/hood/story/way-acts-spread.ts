@@ -100,7 +100,6 @@ export const SPREAD: Readonly<Record<string, ActId>> = {
   'local-aek/small-pen': 'coin-count',
   'local-oly/tally': 'terrace-echo',
   'local-par/slip': 'radio-dial',
-  'm04-last-square/first-in-line': 'programme-hunt',
   'm05-gold/pocket': 'drawer-pull',
   'm06-double-knot/bolt': 'cuff-roll',
   'm09-wind/run': 'encore-beat',

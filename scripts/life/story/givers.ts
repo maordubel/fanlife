@@ -87,13 +87,6 @@ const PIN: Readonly<Record<string, string>> = {
   // the Hapoel canon stations ask in the screenplay's own mouths (rule life-playable-screenplay): Efi hands over the hall's
   // stall in 1993, Ofir (the mate) asks for the 1999 minibus, Kobi (Dad) for the crowd of 13 May and the Double's gate
   'hta-cup-stall': 'efi', 'hta-sixteen-years': 'mate', 'hta-four-days': 'dad', 'hta-the-double': 'dad',
-  // the matchday chain keeps the askers it had before its scenes played their own match games (rule life-matchday-day A:
-  // the game a scene plays is not who asks it): the coach on the first night's green and the warm-up, the flag's keeper,
-  // the old hand at the turnstile back, the whistle and the morning in the screenplay's mouths; and the five the
-  // rebalance moved with them stay where they were
-  'md02-green': 'coach', 'md03-warmup': 'coach', 'md07-flag': 'keren', 'md09-argument': 'coach', 'md12-back': 'barry',
-  'md16-whistle': 'rachel', 'md17-photo': 'crowd-dudu', 'md19-morning': 'liron',
-  'cel-folding-chair': 'barry', 'life-three-chairs': 'freddy', 'm04-last-square': 'barry', 'r-abroad-s3': 'rachel', 'agent-rank': 'freddy',
 }
 
 const words = (m: Mission): string => [m.id.replace(/-/g, ' '), STORY_WORDS[`story.m.${m.id}.title`], STORY_WORDS[`story.m.${m.id}.offer`], STORY_WORDS[`story.m.${m.id}.c`],

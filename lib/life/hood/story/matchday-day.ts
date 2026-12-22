@@ -61,7 +61,10 @@ export const ALWAYS_DRAWN = 'floodlights' as const
 export const canHappen = (v: MatchVisual, way: {barrier: boolean; archive: boolean; stays: boolean}): boolean =>
   v === 'goal' ? way.barrier && way.archive : v === 'card' || v === 'whistle' ? way.barrier : v === 'radio' ? way.stays : !way.stays
 
-/** the matchday chain's scenes play their module's own match activity (the GOLD bible's verb), not a game of the street */
+/**
+ * The matchday chain's own match activity (the GOLD bible's verb), the chapter's game: the fallback for every way of the
+ * chain that #895 did not choose a game for by hand (`way-acts.ts → HAND_ACTS` beats it), never a game of the street.
+ */
 export const MD_SCENE_ACTS: Readonly<Record<string, ActId>> = {
   'md01-turnstile': 'find-my-people', 'md02-green': 'four-sightlines', 'md05-kickoff': 'four-sightlines', 'md08-goal': 'terrace-echo',
   'md16-whistle': 'who-was-there', 'md18-way-out': 'four-journeys', 'md19-morning': 'radio-dial', 'md03-warmup': 'four-sightlines',
