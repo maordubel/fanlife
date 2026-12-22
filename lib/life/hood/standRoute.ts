@@ -69,10 +69,10 @@ export const END_FROM = 14
  * fixes the other stand. He is turned back toward the right gate with a short line; he is never let in at one gate and
  * then told he came through the other. Null: this gate is his.
  */
-export function turnBack(club: string | null | undefined, gate: Stand, o: {age: number; mission?: string | null; approach?: string | null}): {stand: Stand; key: string; gate: string | null} | null {
+export function turnBack(club: string | null | undefined, gate: Stand, o: {age: number; mission?: string | null; approach?: string | null; away?: boolean}): {stand: Stand; key: string; gate: string | null} | null {
   const want = standAtGate(gate, o)
   if (want === gate) return null
-  const n = club ? CLUB_GATES[club]?.[want] ?? null : null
+  const n = club && !o.away ? CLUB_GATES[club]?.[want] ?? null : null
   return {stand: want, key: `hood.route.turnback.${want}${n ? '.n' : ''}`, gate: n}
 }
 
@@ -87,8 +87,24 @@ export function routeFor(o: {age: number; withDad: boolean; withMates?: boolean;
 /** the end has its song: the owner's own terrace recording is Hapoel's, at Hapoel's ground only; elsewhere the end's rising voice */
 const endCue = (club: string | null | undefined) => (club === 'hapoel-tel-aviv' ? 'sing' : 'build')
 
-/** everything that differs between the two routes, for a club */
-export function standRoute(club: string | null | undefined, stand: Stand, o: {endName?: string | null} = {}): StandRoute {
+/**
+ * A night away from our ground (rule life-gate-numbers: "an away ground's gate is not ours to name"): the archive's row
+ * has us as the away side, a neutral final included. Such a night prints no gate number and no label of our own ground,
+ * and plays no gate beat of ours (HoodHost → enterRoute, the callback, the turn-back and the aftermath line).
+ */
+type NightRow = {hint?: string | null; match?: {us?: string | null; note?: string | null} | null} | null | undefined
+/** whose ground a night is on: ours, theirs, or nobody's (a one-off final at a neutral ground; a two-legged final is not) */
+export function nightGround(night: NightRow): 'home' | 'away' | 'neutral' {
+  if (!night?.match || night.match.us === 'home') return 'home'
+  const said = `${night.hint ?? ''} ${night.match.note ?? ''}`
+  return /\bfinal\b/i.test(said) && !/\b(semi|quarter|leg)\b/i.test(said) ? 'neutral' : 'away'
+}
+export const awayNight = (night: NightRow): boolean => nightGround(night) !== 'home'
+
+/** everything that differs between the two routes, for a club (`away`: a night away or at a neutral final, unnumbered,
+ *  labelled as the away end or as our end of nobody's ground; no callback is shown on such a night) */
+export function standRoute(club: string | null | undefined, stand: Stand, o: {endName?: string | null; away?: 'away' | 'neutral' | null} = {}): StandRoute {
+  if (o.away) return {...standRoute(null, stand), label: `hood.route.label.${o.away}`, after: `hood.route.after.${o.away}`}
   const gate = (club ? CLUB_GATES[club]?.[stand] : undefined) ?? null, n = gate ? '.n' : ''
   if (stand === 'family') return {
     stand, zone: 'touchline', gate, phase: 'dad-side', lift: STAND_CAMERA.family, bed: 'crowd-claps', cue: 'clap', film: 'gate-family',

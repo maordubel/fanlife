@@ -13,6 +13,7 @@ import {isLead, isMonday, isPrep, nightEffects} from './heist'
 import {MOVE_OUT, mustMove, weekLedger} from './grownup'
 import {LIFE_MISSIONS, LIFE_SPINE, routeOf, standingFor} from './stages'
 import {CORE, expired, heldBy, isCore, isLocal} from './order'
+import {keptFlag, metFlag} from './title-night'
 import {MATCHDAY, STAGES, type Approach, type Cond, type Effect, type Mission, type Offer, type StageId, type StoryEvent, type StoryState} from './types'
 export type {StoryEvent, StoryState}
 
@@ -127,7 +128,13 @@ export function skip(state: StoryState, missionId: string): {state: StoryState; 
 }
 
 /** he changed his mind before the end: the mission closes with nothing changed and is offered again */
-export const walkAway = (state: StoryState): StoryState => ({...state, open: null})
+export const walkAway = (state: StoryState): StoryState => {
+  const id = state.open?.id
+  if (!id) return {...state, open: null}
+  // the title night's beat and the lads' meeting belong to that attempt (title-night.ts): a replay plays them again
+  const flags = {...state.flags}; delete flags[keptFlag(id)]; delete flags[metFlag(id)]
+  return {...state, open: null, flags}
+}
 
 /** the week's work, the one done least often first (a stable order between equals) */
 export const rotate = (list: readonly Mission[], state: Pick<StoryState, 'times'>): Mission[] =>

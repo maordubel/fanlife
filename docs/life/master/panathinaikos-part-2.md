@@ -1,81 +1,5 @@
 # LIFE — THE MASTER SCRIPT · Panathinaikos · part 2
 
-#### The morning after · a European night · age 25 · morning
-
-> **HOOK (paper):** *One night, a whole back page. Somewhere in it, a line that is yours.*
-> *The morning after. The back page is pegged up on the kiosk: “Rangers 1–3 Panathinaikos”.*
-> **Vangelis:** What a night. Nobody on this street slept.
-
-- **Buy the paper and keep the back page** (needs 1 coins)
-  - You fold it so the score is on the outside.
-  - if he cannot: **Read it over somebody’s shoulder** — You read it twice over a stranger’s shoulder. He lets you. (You read the paper over a stranger’s shoulder.)
-  - what stays: “The back page is yours: “Rangers 1–3 Panathinaikos”.” · -1 coins · keeps “The back page: “Rangers 1–3 Panathinaikos”” in the Box
-
-- **Sing last night’s song down the street**
-  - The street joins in by the second line.
-  - what stays: “You sang it down the street. The street sang back.” · reputation +1
-
-- **Tell them where you were**
-  - You tell it from home: the street knew before you did.
-  - what stays: “You told it as it was.” · Vangelis +1 (bond)
-
-#### Where were you that night? · age 35 · memory
-
-> **HOOK (die-hard):** *Everybody remembers that night. Far fewer remember where they stood.*
-> *Years later, somebody brings it up, the way people do: 9 December 2003, “Rangers 1–3 Panathinaikos”.*
-> **Kostas:** Where were you that night?
-
-- **Tell it as it was**
-  - **Marios:** Inside. I was inside. I can still tell you where I stood.
-  - what stays: “You told it as it was.” · reputation +1
-
-- **Name everyone who was with you** — mini-game: `who-was-there`
-  - Nobody, you came alone. Then everybody around you.
-  - after the game: clean “Every name, in order. Nobody left out.” · scrappy “You missed one. You remember him on the way home.” · missed “The names blur. The night doesn’t.”
-  - what stays: “You named everybody who was with you that night.” · nothing material
-
-- **“Around.” Leave it at that**
-  - Some nights you keep for yourself.
-  - what stays: “You kept that night to yourself.” · nothing material
-
-### 7 December 2004 · europe · Panathinaikos 4–1 PSV
-
-- **Source:** UEFA match centre — official match record 79514 (UEFA, https://match.uefa.com/v5/matches?matchId=79514)
-- **YouTube:** no recorded link.
-
-#### The build-up · a European night · age 26 · night
-
-> **HOOK (countdown):** *Seven days to go. Six. Five. Four. Three…*
-> *All week the street talks about one thing: a European night against PSV.*
-> **Kostas:** The crew meets at six. Flags, drums, the lot. You in?
-> *7 December 2004. The kind of night people talk about for years.*
-
-- **Pay in and hold up your square of the mosaic** — mini-game: `tifo-mosaic` (needs 3 coins)
-  - Your door. Then the corner, scarves already out. Then the kiosk, the paper under your arm. Then the gate, the steps, the stand.
-  - A coloured card on every seat. Yours is a corner.
-  - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
-  - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for a European night with the crew.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-79514 · the life remembers `gn-day:panathinaikos-uefa-ev-79514` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-79514` = 26 · the life remembers `gn-with:panathinaikos-uefa-ev-79514` = crew · the life remembers `gn-in:panathinaikos-uefa-ev-79514` = tifo-mosaic · -3 coins · Kostas +1 (bond) · keeps “Your ticket stub: Panathinaikos 4–1 PSV” in the Box
-
-- **Run for the last bus with the crew** — mini-game: `last-bus` (needs 1 coins)
-  - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
-  - The last bus, standing room only, scarves out of every window.
-  - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
-  - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-79514 · the life remembers `gn-day:panathinaikos-uefa-ev-79514` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-79514` = 26 · the life remembers `gn-with:panathinaikos-uefa-ev-79514` = crew · -1 coins · Kostas +1 (bond)
-
-- **Stay in with the radio** — mini-game: `radio-dial`
-  - Your kitchen. The radio, the dial, the door left open to the street.
-  - The dial between two stations until the voice comes clear.
-  - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
-  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-79514 · the life remembers `gn-day:panathinaikos-uefa-ev-79514` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-79514` = 26 · the life remembers `gn-with:panathinaikos-uefa-ev-79514` = crew
-
-- **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
-  - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
-  - A hundred others without tickets, reading the game off the roar.
-  - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
-  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-79514 · the life remembers `gn-day:panathinaikos-uefa-ev-79514` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-79514` = 26 · the life remembers `gn-with:panathinaikos-uefa-ev-79514` = crew
-
 #### The morning after · a European night · age 26 · morning
 
 > **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
@@ -195,38 +119,25 @@
 - **Source:** UEFA match centre — official match record 85019 (UEFA, https://match.uefa.com/v5/matches?matchId=85019)
 - **YouTube:** no recorded link.
 
-#### The build-up · a European night · age 28 · night
+#### The build-up · a European night, away · age 28 · night
 
 > **HOOK (countdown):** *Seven days to go. Six. Five. Four. Three…*
-> *All week the street talks about one thing: a European night against Mladá Boleslav.*
+> *All week the street talks about one thing: a European night away at Mladá Boleslav.*
 > **Kostas:** The crew meets at six. Flags, drums, the lot. You in?
-> *2 November 2006. The kind of night people talk about for years.*
+> *2 November 2006. A long way from home, the kind of night people talk about for years.*
 
-- **Pay in and hold up your square of the mosaic** — mini-game: `tifo-mosaic` (needs 3 coins)
-  - Your door. Then the corner, scarves already out. Then the kiosk, the paper under your arm. Then the gate, the steps, the stand.
-  - A coloured card on every seat. Yours is a corner.
-  - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
+- **Queue for the away allocation, and make the trip with the crew** — mini-game: `ticket-desk` (needs 5 coins)
+  - Your door. Then the corner, scarves already out. Then the stop, the last bus.
+  - The away end at Mladá Boleslav: a fenced pen behind the goal, the home crowd on three sides.
+  - after the game: clean “One of the last away tickets. Two days on the road, and the away end behind the goal.” · scrappy “The last ticket in the allocation. You make the coach with a minute to spare.” · missed “The allocation sells out in front of you. You hear it at home, on the radio.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for a European night with the crew.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-85019 · the life remembers `gn-day:panathinaikos-uefa-ev-85019` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-85019` = 28 · the life remembers `gn-with:panathinaikos-uefa-ev-85019` = crew · the life remembers `gn-in:panathinaikos-uefa-ev-85019` = tifo-mosaic · -3 coins · Kostas +1 (bond) · keeps “Your ticket stub: Mladá Boleslav 0–1 Panathinaikos” in the Box
-
-- **Run for the last bus with the crew** — mini-game: `last-bus` (needs 1 coins)
-  - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
-  - The last bus, standing room only, scarves out of every window.
-  - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
-  - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-85019 · the life remembers `gn-day:panathinaikos-uefa-ev-85019` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-85019` = 28 · the life remembers `gn-with:panathinaikos-uefa-ev-85019` = crew · -1 coins · Kostas +1 (bond)
+  - what stays: “Away for a European night with the crew.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-85019 · the life remembers `gn-day:panathinaikos-uefa-ev-85019` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-85019` = 28 · the life remembers `gn-with:panathinaikos-uefa-ev-85019` = crew · the life remembers `gn-in:panathinaikos-uefa-ev-85019` = away-desk · -5 coins · Kostas +1 (bond) · keeps “Your away ticket stub: Mladá Boleslav 0–1 Panathinaikos” in the Box
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
-  - The dial between two stations until the voice comes clear.
-  - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
+  - The dial between two stations until the voice comes clear, from a ground a long way off.
+  - after the game: clean “Clear as a bell, all the way from there.” · scrappy “Crackle, then the roar of a few thousand of ours. Enough.” · missed “Static at the worst moment. The street told you before the radio did.”
   - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-85019 · the life remembers `gn-day:panathinaikos-uefa-ev-85019` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-85019` = 28 · the life remembers `gn-with:panathinaikos-uefa-ev-85019` = crew
-
-- **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
-  - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
-  - A hundred others without tickets, reading the game off the roar.
-  - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
-  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-85019 · the life remembers `gn-day:panathinaikos-uefa-ev-85019` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-85019` = 28 · the life remembers `gn-with:panathinaikos-uefa-ev-85019` = crew
 
 #### The morning after · a European night · age 28 · morning
 
@@ -727,38 +638,25 @@
 - **Source:** results-2012-2013 (Panathinaikos FC, https://www.pao.gr/en/the-matches/results/?seasons=season-2012-2013&leagues=all)
 - **YouTube:** no recorded link.
 
-#### The build-up · the derby · age 35 · night
+#### The build-up · the derby, away · age 35 · night
 
 > **HOOK (countdown):** *The street has been counting all week. Three. Two…*
-> *All week the street talks about one thing: the derby against AEK Athens.*
+> *All week the street talks about one thing: the derby away at AEK Athens.*
 > **Kostas:** The crew meets at six. Flags, drums, the lot. You in?
-> *3 March 2013. The kind of night people talk about for years.*
+> *3 March 2013. A long way from home, the kind of night people talk about for years.*
 
-- **Pay in and help carry the banner** — mini-game: `banner-crew` (needs 3 coins)
-  - Your door. Then the corner, scarves already out. Then the kiosk, the paper under your arm. Then the gate, the steps, the stand.
-  - Forty metres of cloth and six of you under it.
-  - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
+- **Queue for the away allocation, and make the trip with the crew** — mini-game: `ticket-desk` (needs 5 coins)
+  - Your door. Then the corner, scarves already out. Then the stop, the last bus.
+  - The away end at AEK Athens: a fenced pen behind the goal, the home crowd on three sides.
+  - after the game: clean “One of the last away tickets. Two days on the road, and the away end behind the goal.” · scrappy “The last ticket in the allocation. You make the coach with a minute to spare.” · missed “The allocation sells out in front of you. You hear it at home, on the radio.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for the derby with the crew.” · the life remembers `gn-watch` = panathinaikos-pa-fbbd8a7e67 · the life remembers `gn-day:panathinaikos-pa-fbbd8a7e67` = 1:1 · the life remembers `gn-age:panathinaikos-pa-fbbd8a7e67` = 35 · the life remembers `gn-with:panathinaikos-pa-fbbd8a7e67` = crew · the life remembers `gn-in:panathinaikos-pa-fbbd8a7e67` = banner-crew · -3 coins · Kostas +1 (bond) · keeps “Your ticket stub: AEK Athens 0-2 Panathinaikos” in the Box
-
-- **Run for the last bus with the crew** — mini-game: `last-bus` (needs 1 coins)
-  - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
-  - The last bus, standing room only, scarves out of every window.
-  - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
-  - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-pa-fbbd8a7e67 · the life remembers `gn-day:panathinaikos-pa-fbbd8a7e67` = 1:1 · the life remembers `gn-age:panathinaikos-pa-fbbd8a7e67` = 35 · the life remembers `gn-with:panathinaikos-pa-fbbd8a7e67` = crew · -1 coins · Kostas +1 (bond)
+  - what stays: “Away for the derby with the crew.” · the life remembers `gn-watch` = panathinaikos-pa-fbbd8a7e67 · the life remembers `gn-day:panathinaikos-pa-fbbd8a7e67` = 1:1 · the life remembers `gn-age:panathinaikos-pa-fbbd8a7e67` = 35 · the life remembers `gn-with:panathinaikos-pa-fbbd8a7e67` = crew · the life remembers `gn-in:panathinaikos-pa-fbbd8a7e67` = away-desk · -5 coins · Kostas +1 (bond) · keeps “Your away ticket stub: AEK Athens 0-2 Panathinaikos” in the Box
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
-  - The dial between two stations until the voice comes clear.
-  - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
+  - The dial between two stations until the voice comes clear, from a ground a long way off.
+  - after the game: clean “Clear as a bell, all the way from there.” · scrappy “Crackle, then the roar of a few thousand of ours. Enough.” · missed “Static at the worst moment. The street told you before the radio did.”
   - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-pa-fbbd8a7e67 · the life remembers `gn-day:panathinaikos-pa-fbbd8a7e67` = 1:1 · the life remembers `gn-age:panathinaikos-pa-fbbd8a7e67` = 35 · the life remembers `gn-with:panathinaikos-pa-fbbd8a7e67` = crew
-
-- **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
-  - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
-  - A hundred others without tickets, reading the game off the roar.
-  - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
-  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-pa-fbbd8a7e67 · the life remembers `gn-day:panathinaikos-pa-fbbd8a7e67` = 1:1 · the life remembers `gn-age:panathinaikos-pa-fbbd8a7e67` = 35 · the life remembers `gn-with:panathinaikos-pa-fbbd8a7e67` = crew
 
 #### The morning after · the derby · age 35 · morning
 
@@ -1031,38 +929,25 @@
 - **Source:** results-2017-2018 (Panathinaikos FC, https://www.pao.gr/en/the-matches/results/?seasons=season-2017-2018&leagues=all)
 - **YouTube:** no recorded link.
 
-#### The build-up · a European night · age 39 · night
+#### The build-up · a European night, away · age 39 · night
 
 > **HOOK (countdown):** *Seven days to go. Six. Five. Four. Three…*
-> *All week the street talks about one thing: a European night against Gabala FK.*
+> *All week the street talks about one thing: a European night away at Gabala FK.*
 > *Nobody to ring. It doesn’t matter. A night like this, you go anyway.*
-> *3 August 2017. The kind of night people talk about for years.*
+> *3 August 2017. A long way from home, the kind of night people talk about for years.*
 
-- **Pay in, and take one photo of the night** — mini-game: `one-exposure` (needs 3 coins)
-  - Your door. Then the corner, scarves already out. Then the kiosk, the paper under your arm. Then the gate, the steps, the stand.
-  - One frame left on the roll. You wait for the moment.
-  - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
+- **Queue for the away allocation, and make the trip** — mini-game: `ticket-desk` (needs 5 coins)
+  - Your door. Then the corner, scarves already out. Then the stop, the last bus.
+  - The away end at Gabala FK: a fenced pen behind the goal, the home crowd on three sides.
+  - after the game: clean “One of the last away tickets. Two days on the road, and the away end behind the goal.” · scrappy “The last ticket in the allocation. You make the coach with a minute to spare.” · missed “The allocation sells out in front of you. You hear it at home, on the radio.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for a European night.” · the life remembers `gn-watch` = panathinaikos-pa-ab65d829e2 · the life remembers `gn-day:panathinaikos-pa-ab65d829e2` = 1:1 · the life remembers `gn-age:panathinaikos-pa-ab65d829e2` = 39 · the life remembers `gn-with:panathinaikos-pa-ab65d829e2` = alone · the life remembers `gn-in:panathinaikos-pa-ab65d829e2` = one-exposure · -3 coins · keeps “Your ticket stub: Gabala FK 1-2 Panathinaikos” in the Box
-
-- **Run for the last bus** — mini-game: `last-bus` (needs 1 coins)
-  - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
-  - The last bus, standing room only, scarves out of every window.
-  - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
-  - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-pa-ab65d829e2 · the life remembers `gn-day:panathinaikos-pa-ab65d829e2` = 1:1 · the life remembers `gn-age:panathinaikos-pa-ab65d829e2` = 39 · the life remembers `gn-with:panathinaikos-pa-ab65d829e2` = alone · -1 coins
+  - what stays: “Away for a European night.” · the life remembers `gn-watch` = panathinaikos-pa-ab65d829e2 · the life remembers `gn-day:panathinaikos-pa-ab65d829e2` = 1:1 · the life remembers `gn-age:panathinaikos-pa-ab65d829e2` = 39 · the life remembers `gn-with:panathinaikos-pa-ab65d829e2` = alone · the life remembers `gn-in:panathinaikos-pa-ab65d829e2` = away-desk · -5 coins · keeps “Your away ticket stub: Gabala FK 1-2 Panathinaikos” in the Box
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
-  - The dial between two stations until the voice comes clear.
-  - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
+  - The dial between two stations until the voice comes clear, from a ground a long way off.
+  - after the game: clean “Clear as a bell, all the way from there.” · scrappy “Crackle, then the roar of a few thousand of ours. Enough.” · missed “Static at the worst moment. The street told you before the radio did.”
   - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-pa-ab65d829e2 · the life remembers `gn-day:panathinaikos-pa-ab65d829e2` = 1:1 · the life remembers `gn-age:panathinaikos-pa-ab65d829e2` = 39 · the life remembers `gn-with:panathinaikos-pa-ab65d829e2` = alone
-
-- **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
-  - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
-  - A hundred others without tickets, reading the game off the roar.
-  - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
-  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-pa-ab65d829e2 · the life remembers `gn-day:panathinaikos-pa-ab65d829e2` = 1:1 · the life remembers `gn-age:panathinaikos-pa-ab65d829e2` = 39 · the life remembers `gn-with:panathinaikos-pa-ab65d829e2` = alone
 
 #### The morning after · a European night · age 39 · morning
 
@@ -1183,38 +1068,25 @@
 - **Source:** results-2020-2021 (Panathinaikos FC, https://www.pao.gr/en/the-matches/results/?seasons=season-2020-2021&leagues=all)
 - **YouTube:** no recorded link.
 
-#### The build-up · the derby · age 42 · night
+#### The build-up · the derby, away · age 42 · night
 
 > **HOOK (countdown):** *The street has been counting all week. Three. Two…*
-> *All week the street talks about one thing: the derby against AEK Athens.*
+> *All week the street talks about one thing: the derby away at AEK Athens.*
 > *Nobody to ring. It doesn’t matter. A night like this, you go anyway.*
-> *6 December 2020. The kind of night people talk about for years.*
+> *6 December 2020. A long way from home, the kind of night people talk about for years.*
 
-- **Pay in, and take one photo of the night** — mini-game: `one-exposure` (needs 3 coins)
-  - Your door. Then the corner, scarves already out. Then the kiosk, the paper under your arm. Then the gate, the steps, the stand.
-  - One frame left on the roll. You wait for the moment.
-  - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
+- **Queue for the away allocation, and make the trip** — mini-game: `ticket-desk` (needs 5 coins)
+  - Your door. Then the corner, scarves already out. Then the stop, the last bus.
+  - The away end at AEK Athens: a fenced pen behind the goal, the home crowd on three sides.
+  - after the game: clean “One of the last away tickets. Two days on the road, and the away end behind the goal.” · scrappy “The last ticket in the allocation. You make the coach with a minute to spare.” · missed “The allocation sells out in front of you. You hear it at home, on the radio.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for the derby.” · the life remembers `gn-watch` = panathinaikos-pa-a96ab00e1c · the life remembers `gn-day:panathinaikos-pa-a96ab00e1c` = 1:1 · the life remembers `gn-age:panathinaikos-pa-a96ab00e1c` = 42 · the life remembers `gn-with:panathinaikos-pa-a96ab00e1c` = alone · the life remembers `gn-in:panathinaikos-pa-a96ab00e1c` = one-exposure · -3 coins · keeps “Your ticket stub: AEK Athens 1-2 Panathinaikos” in the Box
-
-- **Run for the last bus** — mini-game: `last-bus` (needs 1 coins)
-  - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
-  - The last bus, standing room only, scarves out of every window.
-  - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
-  - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-pa-a96ab00e1c · the life remembers `gn-day:panathinaikos-pa-a96ab00e1c` = 1:1 · the life remembers `gn-age:panathinaikos-pa-a96ab00e1c` = 42 · the life remembers `gn-with:panathinaikos-pa-a96ab00e1c` = alone · -1 coins
+  - what stays: “Away for the derby.” · the life remembers `gn-watch` = panathinaikos-pa-a96ab00e1c · the life remembers `gn-day:panathinaikos-pa-a96ab00e1c` = 1:1 · the life remembers `gn-age:panathinaikos-pa-a96ab00e1c` = 42 · the life remembers `gn-with:panathinaikos-pa-a96ab00e1c` = alone · the life remembers `gn-in:panathinaikos-pa-a96ab00e1c` = away-desk · -5 coins · keeps “Your away ticket stub: AEK Athens 1-2 Panathinaikos” in the Box
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
-  - The dial between two stations until the voice comes clear.
-  - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
+  - The dial between two stations until the voice comes clear, from a ground a long way off.
+  - after the game: clean “Clear as a bell, all the way from there.” · scrappy “Crackle, then the roar of a few thousand of ours. Enough.” · missed “Static at the worst moment. The street told you before the radio did.”
   - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-pa-a96ab00e1c · the life remembers `gn-day:panathinaikos-pa-a96ab00e1c` = 1:1 · the life remembers `gn-age:panathinaikos-pa-a96ab00e1c` = 42 · the life remembers `gn-with:panathinaikos-pa-a96ab00e1c` = alone
-
-- **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
-  - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
-  - A hundred others without tickets, reading the game off the roar.
-  - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
-  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-pa-a96ab00e1c · the life remembers `gn-day:panathinaikos-pa-a96ab00e1c` = 1:1 · the life remembers `gn-age:panathinaikos-pa-a96ab00e1c` = 42 · the life remembers `gn-with:panathinaikos-pa-a96ab00e1c` = alone
 
 #### The morning after · the derby · age 42 · morning
 
@@ -1487,38 +1359,25 @@
 - **Source:** UEFA match centre — official match record 2041720 (UEFA, https://match.uefa.com/v5/matches?matchId=2041720)
 - **YouTube:** no recorded link.
 
-#### The build-up · a European night · age 46 · night
+#### The build-up · a European night, away · age 46 · night
 
 > **HOOK (countdown):** *Seven days to go. Six. Five. Four. Three…*
-> *All week the street talks about one thing: a European night against Ajax.*
+> *All week the street talks about one thing: a European night away at Ajax.*
 > *Nobody to ring. It doesn’t matter. A night like this, you go anyway.*
-> *15 August 2024. The kind of night people talk about for years.*
+> *15 August 2024. A long way from home, the kind of night people talk about for years.*
 
-- **Pay in, and take one photo of the night** — mini-game: `one-exposure` (needs 3 coins)
-  - Your door. Then the corner, scarves already out. Then the kiosk, the paper under your arm. Then the gate, the steps, the stand.
-  - One frame left on the roll. You wait for the moment.
-  - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
+- **Queue for the away allocation, and make the trip** — mini-game: `ticket-desk` (needs 5 coins)
+  - Your door. Then the corner, scarves already out. Then the stop, the last bus.
+  - The away end at Ajax: a fenced pen behind the goal, the home crowd on three sides.
+  - after the game: clean “One of the last away tickets. Two days on the road, and the away end behind the goal.” · scrappy “The last ticket in the allocation. You make the coach with a minute to spare.” · missed “The allocation sells out in front of you. You hear it at home, on the radio.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for a European night.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2041720 · the life remembers `gn-day:panathinaikos-uefa-ev-2041720` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2041720` = 46 · the life remembers `gn-with:panathinaikos-uefa-ev-2041720` = alone · the life remembers `gn-in:panathinaikos-uefa-ev-2041720` = one-exposure · -3 coins · keeps “Your ticket stub: Ajax 0–1 Panathinaikos” in the Box
-
-- **Run for the last bus** — mini-game: `last-bus` (needs 1 coins)
-  - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
-  - The last bus, standing room only, scarves out of every window.
-  - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
-  - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2041720 · the life remembers `gn-day:panathinaikos-uefa-ev-2041720` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2041720` = 46 · the life remembers `gn-with:panathinaikos-uefa-ev-2041720` = alone · -1 coins
+  - what stays: “Away for a European night.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2041720 · the life remembers `gn-day:panathinaikos-uefa-ev-2041720` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2041720` = 46 · the life remembers `gn-with:panathinaikos-uefa-ev-2041720` = alone · the life remembers `gn-in:panathinaikos-uefa-ev-2041720` = away-desk · -5 coins · keeps “Your away ticket stub: Ajax 0–1 Panathinaikos” in the Box
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
-  - The dial between two stations until the voice comes clear.
-  - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
+  - The dial between two stations until the voice comes clear, from a ground a long way off.
+  - after the game: clean “Clear as a bell, all the way from there.” · scrappy “Crackle, then the roar of a few thousand of ours. Enough.” · missed “Static at the worst moment. The street told you before the radio did.”
   - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2041720 · the life remembers `gn-day:panathinaikos-uefa-ev-2041720` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2041720` = 46 · the life remembers `gn-with:panathinaikos-uefa-ev-2041720` = alone
-
-- **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
-  - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
-  - A hundred others without tickets, reading the game off the roar.
-  - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
-  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2041720 · the life remembers `gn-day:panathinaikos-uefa-ev-2041720` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2041720` = 46 · the life remembers `gn-with:panathinaikos-uefa-ev-2041720` = alone
 
 #### The morning after · a European night · age 46 · morning
 
@@ -15874,7 +15733,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.heist.was.gate`: “Outside the gate: you heard the roar before you knew whose it was.”
 - `story.heist.was.inside`: “Inside: elbows, sleeves, a roar. You saw it.”
 - `story.heist.was.radio`: “At the kiosk with the radio, the whole street leaning in.”
-- `story.heist.was.witness`: “Behind the counter. A customer came back from it and told you everything.”
+- `story.heist.was.witness`: “Behind the counter, the kiosk’s radio on the shelf beside you; a customer came back from it with the rest.”
 - `story.heist.word.ok`: “Tell Dad.”
 
 ### `story.hold`

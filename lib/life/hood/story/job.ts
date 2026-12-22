@@ -14,6 +14,7 @@ import {filmAfter} from '../film'
 import {WALK_IN_AT_GATE} from '../arrival'
 import type {Mission, StoryStep} from './types'
 import {livedVersion, NIGHT_PLACE, type HeistVersion} from './heist'
+import {HELD_STATIONS} from './title-night'
 
 /** `HoodJob` with its approach: the job id is the mission id, the approach says which steps it plays */
 export type StoryJob = HoodJob & {approach: string}
@@ -57,7 +58,7 @@ export function endsInside(level: Level, m: Mission, approach?: string): boolean
 }
 /** the same, for any ground with an inside: the chapter is held at the barrier for the live match (no level needed) */
 export function holdsAtBarrier(m: Pick<Mission, 'id' | 'kind' | 'day' | 'converge' | 'approaches'>, approach?: string): boolean {
-  if (m.kind !== 'main' || m.day !== 'matchday' || AT_THE_GATE.has(m.id) || (filmAfter(m.id) && !WALK_IN_AT_GATE.has(m.id))) return false
+  if ((m.kind !== 'main' && !HELD_STATIONS.has(m.id)) || m.day !== 'matchday' || AT_THE_GATE.has(m.id) || (filmAfter(m.id) && !WALK_IN_AT_GATE.has(m.id))) return false
   if (approach && m.approaches.find(a => a.id === approach)?.stays) return false
   const c = m.converge
   return c.do === 'reach' && c.at === 'ground'
@@ -101,6 +102,8 @@ export function toHoodJob(level: Level, m: Mission, approachId: string, version?
     const place = hood.places.find(x => x.id === s.at)
     if (!place) throw new Error(`STORY_PLACE: ${s.at}`)
     // (the gate is still a step of its own: the knot of people outside is a moment, and the walk in is not a minute of nothing)
+    // a held station's ways already reach its ground: the last step is then only the barrier inside it (no second arrival)
+    if (s.do === 'reach' && inside && i === all.length - 1 && HELD_STATIONS.has(m.id) && all[i - 1]?.do === 'reach' && (all[i - 1] as {at: string}).at === s.at) { steps.push({...BASE, kind: 'reach', x: inside.x, z: inside.z, r: inside.r, key: 'story.o.reach.barrier', say: null} as Step); return }
     if (s.do === 'reach' && inside && i === all.length - 1) { steps.push({...BASE, kind: 'reach', x: place.x, z: place.z, r: Math.min(place.r, 4), key: objectiveKey(s), say: null} as Step, {...BASE, kind: 'reach', x: inside.x, z: inside.z, r: inside.r, key: 'story.o.reach.barrier', say: null} as Step); return }
     if (s.do === 'reach') { steps.push({...BASE, kind: 'reach', x: place.x, z: place.z, r: Math.min(place.r, 4), key: objectiveKey(s), say: null} as Step); return }
     // the things lie a step apart beside the place, on the side its own steps have not used yet

@@ -13,6 +13,7 @@
  */
 import type {ActId} from './script/types'
 import type {Mission} from './types'
+import {HELD_STATIONS} from './title-night'
 
 /* ———————————————————— A · hold, challenge, visual ———————————————————— */
 
@@ -117,7 +118,9 @@ const endsAtGround = (m: NightLike, approach: string): boolean => { const w = wa
  */
 export function nightDay(m: NightLike, approach: string): DayBeat[] {
   const out: DayBeat[] = [], w = walked(m, approach)
-  if (m.kind !== 'main' || m.day !== 'matchday' || !m.template || !w) return out
+  // a club station held at the barrier (`title-night.ts → HELD_STATIONS`) is lived as a big night; its night is the track's
+  const held = HELD_STATIONS.has(m.id)
+  if ((m.kind !== 'main' && !held) || m.day !== 'matchday' || (!m.template && !held) || !w) return out
   // a way that stays away from the ground (no ticket: the kiosk's crate): no gate and no place, the match is on the radio
   // to the whistle, and the paper in the morning (the archive card says "on the radio", HoodHost → story.archive.radio)
   if (m.approaches.find(x => x.id === approach)?.stays) return [{phase: 'arrival', by: 'road'}, {phase: 'stand', by: 'radio'}, {phase: 'full-time', by: 'radio'}, {phase: 'back-in-time', by: 'paper'}]

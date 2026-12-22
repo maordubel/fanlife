@@ -10,8 +10,8 @@ import {clubLife} from '@/lib/clubs/life/pack'
 import {hoodLevel} from '@/lib/life/hood/level'
 import {storyLevel} from '@/lib/life/hood/story/play'
 import {acceptJob, startHood} from '@/lib/life/hood/run'
-import {missionById} from '@/lib/life/hood/story'
-import {wayAct, wordAct} from '@/lib/life/hood/story/way-acts'
+import {MISSIONS, missionById} from '@/lib/life/hood/story'
+import {gameAfterTalk, wayAct, wordAct} from '@/lib/life/hood/story/way-acts'
 import {initialShell, reduce, type Screen} from '@/lib/life/hood/shell'
 import {SAVE_PLACES, parseSave} from '@/lib/life/hood/save'
 import {VENUES} from '@/lib/life/hood/places/venue'
@@ -42,7 +42,7 @@ describe('a way that starts with a word opens its game when the word is said at 
       const [mid, ap] = key.split('/'), m = missionById(mid!)!, ix = m.approaches.find(x => x.id === ap)!.steps.findIndex(s => s.do === 'talk' && s.say === said), wa = wayAct(m, ap!)
       if (!wa || wa.at !== ix) continue
       owed++
-      if (wordAct(m, ap, said) !== wa.act) unopened.push(key)
+      if (wordAct(m, ap, said) !== wa.act || gameAfterTalk(m, ap, said) !== wa.act) unopened.push(key)
     }
     // (the audit found 111 such ways on each pilot club: every one of them now opens)
     expect(owed).toBeGreaterThan(50)
@@ -50,7 +50,10 @@ describe('a way that starts with a word opens its game when the word is said at 
   }, 300_000)
   it('the host hands the word said at accept to the end of the talk, and the end of the talk opens it through wordAct', () => {
     expect(host).toMatch(/if \(a\.said\) \{[^\n]*\n[^\n]*\n\s*sayRef\.current = said \}/)
-    expect(host).toMatch(/a = wordAct\(missionById\(mid!\) \?\? null, ap, say\); if \(a\) setAct\(a\)/)
+    expect(host).toMatch(/a = gameAfterTalk\(missionById\(mid!\) \?\? null, ap, say\); if \(a\) setAct\(a\)/)
+    // gameAfterTalk is wordAct on every way but the one met at the ground (title-night.ts → arrivalLine)
+    for (const m of MISSIONS) for (const a of m.approaches) for (const st of a.steps) if (st.do === 'talk' && !(m.id === 'hta-four-days' && a.id === 'the-steps'))
+      expect(gameAfterTalk(m, a.id, st.say), `${m.id}/${a.id}`).toBe(wordAct(m, a.id, st.say))
   })
 })
 

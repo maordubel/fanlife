@@ -150,6 +150,17 @@ const single = (who: PersonId, line: string): TalkScript => ({who, start: 'a', n
 const LATER: TalkChoice = {key: 'story.talk.later', to: 'later'}
 
 /**
+ * A night held at the barrier (HoodHost's hold, liveMatch.ts) is not a mission he can leave by a word: the match is on, and
+ * dropping it there would leave the hold with no plan behind it (review of #901). The talk keeps every other choice.
+ */
+export function withoutDrop(s: TalkScript): TalkScript {
+  const nodes = Object.fromEntries(Object.entries(s.nodes).map(([k, n]) => [k, n.choices ? {...n, choices: n.choices.filter(c => c.effect !== 'story:drop')} : n]))
+  return {...s, nodes}
+}
+/** the hold after a talk's effect: a dropped mission takes its held night with it (null), anything else keeps it */
+export const holdAfter = (act: {k: string} | null | undefined, hold: string | null): string | null => (act?.k === 'dropped' ? null : hold)
+
+/**
  * What `who` says when he talks to them and no step of the open mission is theirs. A giver with offers: the offer, then
  * the approaches (two always open) and "Not now"; more than one offer: a short menu first. Dad also lets him call it a day
  * while the chapter waits for matchday. During a mission its giver can be told to leave it for now. Every talk can be left.

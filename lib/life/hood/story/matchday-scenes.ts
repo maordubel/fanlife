@@ -50,7 +50,7 @@ const PROPS: Readonly<Record<string, HoldProp>> = {
 /** the beat a chapter held at the barrier raises it on, where it is not the card of the display */
 const BEATS: Readonly<Record<string, HoldBeat>> = {
   'the-way-in': 'goal', 'no-ticket': 'goal', 'first-away': 'song', 'away-abroad': 'song', 'the-new-gate': 'song',
-  'nobody-went-home': 'full-time', 'the-promise': 'goal', 'the-road': 'song', 'the-coach': 'song', 'lead-the-way': 'goal', 'the-same-step': 'full-time', 'their-first': 'goal',
+  'nobody-went-home': 'full-time', 'the-promise': 'goal', 'hta-four-days': 'full-time', 'the-road': 'song', 'the-coach': 'song', 'lead-the-way': 'goal', 'the-same-step': 'full-time', 'their-first': 'goal',
 }
 
 /** the stations lived anywhere but the stand: never match scenes, whatever their place */

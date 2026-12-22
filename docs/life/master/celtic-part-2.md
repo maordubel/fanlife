@@ -1,177 +1,5 @@
 # LIFE — THE MASTER SCRIPT · Celtic · part 2
 
-#### Where were you that night? · age 51 · memory
-
-> **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
-> *Years later, somebody brings it up, the way people do: 1 September 2019, “Rangers FC 0-2 Celtic FC”.*
-> **Callum:** Where were you that night?
-
-- **Tell it as it was**
-  - **Ewan:** Inside. I was inside. I can still tell you where I stood.
-  - what stays: “You told it as it was.” · reputation +1
-
-- **Name everyone who was with you** — mini-game: `who-was-there`
-  - Nobody, you came alone. Then everybody around you.
-  - after the game: clean “Every name, in order. Nobody left out.” · scrappy “You missed one. You remember him on the way home.” · missed “The names blur. The night doesn’t.”
-  - what stays: “You named everybody who was with you that night.” · nothing material
-
-- **“Around.” Leave it at that**
-  - Some nights you keep for yourself.
-  - what stays: “You kept that night to yourself.” · nothing material
-
-### 12 September 2020 · rout · Ross County FC 0-5 Celtic FC
-
-- **Source:** scotland/2020-21_sco1.txt (OpenFootball contributors, https://github.com/openfootball/europe/blob/63df627f3c87ce71708f016522ea236cf74332c3/scotland/2020-21_sco1.txt)
-- **YouTube (the match):** no recorded link of this match.
-- **Our film about the club (not about this night):** https://www.youtube.com/watch?v=b5eOGZzA-ec — “Eighty Thousand to Seville: Celtic’s Road to the 2003 UEFA Cup Final” (recorded in `scripts/football-stories/channel/shorts-2026-11-02.json`)
-
-#### The build-up · a night of goals · age 42 · night
-
-> **HOOK (countdown):** *The street has been counting all week. Three. Two…*
-> *All week the street talks about one thing: a night of goals against Ross County FC.*
-> *Nobody to ring. It doesn’t matter. A night like this, you go anyway.*
-> *12 September 2020. The kind of night people talk about for years.*
-
-- **Pay at the gate and get behind the drum** — mini-game: `drum-tempo` (needs 3 coins)
-  - Your door. Then the corner, scarves already out. Then the kiosk, the paper under your arm. Then the gate, the steps, the stand.
-  - Under the stand, the drum already going. You find the beat.
-  - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
-  - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for a night of goals.” · the life remembers `gn-watch` = celtic-research-20261020-4-nyt8n1 · the life remembers `gn-day:celtic-research-20261020-4-nyt8n1` = 1:1 · the life remembers `gn-age:celtic-research-20261020-4-nyt8n1` = 42 · the life remembers `gn-with:celtic-research-20261020-4-nyt8n1` = alone · the life remembers `gn-in:celtic-research-20261020-4-nyt8n1` = drum-tempo · -3 coins · keeps “Your ticket stub: Ross County FC 0-5 Celtic FC” in the Box
-
-- **Run for the last bus** — mini-game: `last-bus` (needs 1 coins)
-  - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
-  - The last bus, standing room only, scarves out of every window.
-  - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
-  - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = celtic-research-20261020-4-nyt8n1 · the life remembers `gn-day:celtic-research-20261020-4-nyt8n1` = 1:1 · the life remembers `gn-age:celtic-research-20261020-4-nyt8n1` = 42 · the life remembers `gn-with:celtic-research-20261020-4-nyt8n1` = alone · -1 coins
-
-- **Stay in with the radio** — mini-game: `radio-dial`
-  - Your kitchen. The radio, the dial, the door left open to the street.
-  - The dial between two stations until the voice comes clear.
-  - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
-  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = celtic-research-20261020-4-nyt8n1 · the life remembers `gn-day:celtic-research-20261020-4-nyt8n1` = 1:1 · the life remembers `gn-age:celtic-research-20261020-4-nyt8n1` = 42 · the life remembers `gn-with:celtic-research-20261020-4-nyt8n1` = alone
-
-- **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
-  - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
-  - A hundred others without tickets, reading the game off the roar.
-  - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
-  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = celtic-research-20261020-4-nyt8n1 · the life remembers `gn-day:celtic-research-20261020-4-nyt8n1` = 1:1 · the life remembers `gn-age:celtic-research-20261020-4-nyt8n1` = 42 · the life remembers `gn-with:celtic-research-20261020-4-nyt8n1` = alone
-
-#### The morning after · a night of goals · age 42 · morning
-
-> **HOOK (paper):** *One night, a whole back page. Somewhere in it, a line that is yours.*
-> *The morning after. The back page is pegged up on the kiosk: “Ross County FC 0-5 Celtic FC”.*
-> **Hughie:** What a night. Nobody on this street slept.
-
-- **Buy the paper and keep the back page** (needs 1 coins)
-  - You fold it so the score is on the outside.
-  - if he cannot: **Read it over somebody’s shoulder** — You read it twice over a stranger’s shoulder. He lets you. (You read the paper over a stranger’s shoulder.)
-  - what stays: “The back page is yours: “Ross County FC 0-5 Celtic FC”.” · -1 coins · keeps “The back page: “Ross County FC 0-5 Celtic FC”” in the Box
-
-- **Sing last night’s song down the street**
-  - The street joins in by the second line.
-  - what stays: “You sang it down the street. The street sang back.” · reputation +1
-
-- **Tell them where you were**
-  - You tell it from home: the street knew before you did.
-  - what stays: “You told it as it was.” · Hughie +1 (bond)
-
-#### Where were you that night? · age 52 · memory
-
-> **HOOK (die-hard):** *Everybody remembers that night. Far fewer remember where they stood.*
-> *Years later, somebody brings it up, the way people do: 12 September 2020, “Ross County FC 0-5 Celtic FC”.*
-> **Callum:** Where were you that night?
-
-- **Tell it as it was**
-  - **Ewan:** Inside. I was inside. I can still tell you where I stood.
-  - what stays: “You told it as it was.” · reputation +1
-
-- **Name everyone who was with you** — mini-game: `who-was-there`
-  - Nobody, you came alone. Then everybody around you.
-  - after the game: clean “Every name, in order. Nobody left out.” · scrappy “You missed one. You remember him on the way home.” · missed “The names blur. The night doesn’t.”
-  - what stays: “You named everybody who was with you that night.” · nothing material
-
-- **“Around.” Leave it at that**
-  - Some nights you keep for yourself.
-  - what stays: “You kept that night to yourself.” · nothing material
-
-### 2 February 2022 · derby · Celtic 3-0 TheRangers
-
-- **Source:** Celtic 3-0 TheRangers — The Celtic Wiki (The Celtic Wiki, https://www.thecelticwiki.com/2022-02-02-celtic-3-0-therangers-league/)
-- **YouTube (the match):** https://www.youtube.com/watch?v=hqNPiD2UXCw — “Celtic 3-0 TheRangers” (verified; recorded in `docs/life/highlights/hunt-2026-11-24-audited.md`)
-
-#### The build-up · the derby · age 44 · night
-
-> **HOOK (countdown):** *The street has been counting all week. Three. Two…*
-> *All week the street talks about one thing: the derby against TheRangers.*
-> *Nobody to ring. It doesn’t matter. A night like this, you go anyway.*
-> *2 February 2022. The kind of night people talk about for years.*
-
-- **Pay in, and take one photo of the night** — mini-game: `one-exposure` (needs 3 coins)
-  - Your door. Then the corner, scarves already out. Then the kiosk, the paper under your arm. Then the gate, the steps, the stand.
-  - One frame left on the roll. You wait for the moment.
-  - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
-  - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for the derby.” · the life remembers `gn-watch` = celtic-t-dh-2c5349a3a4b9 · the life remembers `gn-day:celtic-t-dh-2c5349a3a4b9` = 1:1 · the life remembers `gn-age:celtic-t-dh-2c5349a3a4b9` = 44 · the life remembers `gn-with:celtic-t-dh-2c5349a3a4b9` = alone · the life remembers `gn-in:celtic-t-dh-2c5349a3a4b9` = one-exposure · -3 coins · keeps “Your ticket stub: Celtic 3-0 TheRangers” in the Box
-
-- **Run for the last bus** — mini-game: `last-bus` (needs 1 coins)
-  - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
-  - The last bus, standing room only, scarves out of every window.
-  - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
-  - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = celtic-t-dh-2c5349a3a4b9 · the life remembers `gn-day:celtic-t-dh-2c5349a3a4b9` = 1:1 · the life remembers `gn-age:celtic-t-dh-2c5349a3a4b9` = 44 · the life remembers `gn-with:celtic-t-dh-2c5349a3a4b9` = alone · -1 coins
-
-- **Stay in with the radio** — mini-game: `radio-dial`
-  - Your kitchen. The radio, the dial, the door left open to the street.
-  - The dial between two stations until the voice comes clear.
-  - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
-  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = celtic-t-dh-2c5349a3a4b9 · the life remembers `gn-day:celtic-t-dh-2c5349a3a4b9` = 1:1 · the life remembers `gn-age:celtic-t-dh-2c5349a3a4b9` = 44 · the life remembers `gn-with:celtic-t-dh-2c5349a3a4b9` = alone
-
-- **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
-  - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
-  - A hundred others without tickets, reading the game off the roar.
-  - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
-  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = celtic-t-dh-2c5349a3a4b9 · the life remembers `gn-day:celtic-t-dh-2c5349a3a4b9` = 1:1 · the life remembers `gn-age:celtic-t-dh-2c5349a3a4b9` = 44 · the life remembers `gn-with:celtic-t-dh-2c5349a3a4b9` = alone
-
-#### The morning after · the derby · age 44 · morning
-
-> **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
-> *The morning after. The back page is pegged up on the kiosk: “Celtic 3-0 TheRangers”.*
-> **Hughie:** What a night. Nobody on this street slept.
-
-- **Buy the paper and keep the back page** (needs 1 coins)
-  - You fold it so the score is on the outside.
-  - if he cannot: **Read it over somebody’s shoulder** — You read it twice over a stranger’s shoulder. He lets you. (You read the paper over a stranger’s shoulder.)
-  - what stays: “The back page is yours: “Celtic 3-0 TheRangers”.” · -1 coins · keeps “The back page: “Celtic 3-0 TheRangers”” in the Box
-
-- **Sing last night’s song down the street**
-  - The street joins in by the second line.
-  - what stays: “You sang it down the street. The street sang back.” · reputation +1
-
-- **Tell them where you were**
-  - You tell it from home: the street knew before you did.
-  - what stays: “You told it as it was.” · Hughie +1 (bond)
-
-#### Where were you that night? · age 54 · memory
-
-> **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
-> *Years later, somebody brings it up, the way people do: 2 February 2022, “Celtic 3-0 TheRangers”.*
-> **Callum:** Where were you that night?
-
-- **Tell it as it was**
-  - **Ewan:** Inside. I was inside. I can still tell you where I stood.
-  - what stays: “You told it as it was.” · reputation +1
-
-- **Name everyone who was with you** — mini-game: `who-was-there`
-  - Nobody, you came alone. Then everybody around you.
-  - after the game: clean “Every name, in order. Nobody left out.” · scrappy “You missed one. You remember him on the way home.” · missed “The names blur. The night doesn’t.”
-  - what stays: “You named everybody who was with you that night.” · nothing material
-
-- **“Around.” Leave it at that**
-  - Some nights you keep for yourself.
-  - what stays: “You kept that night to yourself.” · nothing material
-
 ### 30 December 2023 · derby · Celtic FC 2-1 Rangers FC
 
 - **Source:** scotland/2023-24_sco1.txt (OpenFootball contributors, https://github.com/openfootball/europe/blob/63df627f3c87ce71708f016522ea236cf74332c3/scotland/2023-24_sco1.txt)
@@ -332,38 +160,25 @@
 - **YouTube (the match):** no recorded link of this match.
 - **Our film about the club (not about this night):** https://www.youtube.com/watch?v=b5eOGZzA-ec — “Eighty Thousand to Seville: Celtic’s Road to the 2003 UEFA Cup Final” (recorded in `scripts/football-stories/channel/shorts-2026-11-02.json`)
 
-#### The build-up · a night of goals · age 47 · night
+#### The build-up · a night of goals, away · age 47 · night
 
 > **HOOK (countdown):** *Seven days to go. Six. Five. Four. Three…*
-> *All week the street talks about one thing: a night of goals against Dundee United.*
+> *All week the street talks about one thing: a night of goals away at Dundee United.*
 > *Nobody to ring. It doesn’t matter. A night like this, you go anyway.*
-> *26 April 2025. The kind of night people talk about for years.*
+> *26 April 2025. A long way from home, the kind of night people talk about for years.*
 
-- **Pay at the gate and get behind the drum** — mini-game: `drum-tempo` (needs 3 coins)
-  - Your door. Then the corner, scarves already out. Then the kiosk, the paper under your arm. Then the gate, the steps, the stand.
-  - Under the stand, the drum already going. You find the beat.
-  - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
+- **Queue for the away allocation, and make the trip** — mini-game: `ticket-desk` (needs 5 coins)
+  - Your door. Then the corner, scarves already out. Then the stop, the last bus.
+  - The away end at Dundee United: a fenced pen behind the goal, the home crowd on three sides.
+  - after the game: clean “One of the last away tickets. Two days on the road, and the away end behind the goal.” · scrappy “The last ticket in the allocation. You make the coach with a minute to spare.” · missed “The allocation sells out in front of you. You hear it at home, on the radio.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for a night of goals.” · the life remembers `gn-watch` = celtic-research-20261020-b-jss0vb · the life remembers `gn-day:celtic-research-20261020-b-jss0vb` = 1:1 · the life remembers `gn-age:celtic-research-20261020-b-jss0vb` = 47 · the life remembers `gn-with:celtic-research-20261020-b-jss0vb` = alone · the life remembers `gn-in:celtic-research-20261020-b-jss0vb` = drum-tempo · -3 coins · keeps “Your ticket stub: Dundee United 0-5 Celtic FC” in the Box
-
-- **Run for the last bus** — mini-game: `last-bus` (needs 1 coins)
-  - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
-  - The last bus, standing room only, scarves out of every window.
-  - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
-  - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = celtic-research-20261020-b-jss0vb · the life remembers `gn-day:celtic-research-20261020-b-jss0vb` = 1:1 · the life remembers `gn-age:celtic-research-20261020-b-jss0vb` = 47 · the life remembers `gn-with:celtic-research-20261020-b-jss0vb` = alone · -1 coins
+  - what stays: “Away for a night of goals.” · the life remembers `gn-watch` = celtic-research-20261020-b-jss0vb · the life remembers `gn-day:celtic-research-20261020-b-jss0vb` = 1:1 · the life remembers `gn-age:celtic-research-20261020-b-jss0vb` = 47 · the life remembers `gn-with:celtic-research-20261020-b-jss0vb` = alone · the life remembers `gn-in:celtic-research-20261020-b-jss0vb` = away-desk · -5 coins · keeps “Your away ticket stub: Dundee United 0-5 Celtic FC” in the Box
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
-  - The dial between two stations until the voice comes clear.
-  - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
+  - The dial between two stations until the voice comes clear, from a ground a long way off.
+  - after the game: clean “Clear as a bell, all the way from there.” · scrappy “Crackle, then the roar of a few thousand of ours. Enough.” · missed “Static at the worst moment. The street told you before the radio did.”
   - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = celtic-research-20261020-b-jss0vb · the life remembers `gn-day:celtic-research-20261020-b-jss0vb` = 1:1 · the life remembers `gn-age:celtic-research-20261020-b-jss0vb` = 47 · the life remembers `gn-with:celtic-research-20261020-b-jss0vb` = alone
-
-- **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
-  - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
-  - A hundred others without tickets, reading the game off the roar.
-  - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
-  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = celtic-research-20261020-b-jss0vb · the life remembers `gn-day:celtic-research-20261020-b-jss0vb` = 1:1 · the life remembers `gn-age:celtic-research-20261020-b-jss0vb` = 47 · the life remembers `gn-with:celtic-research-20261020-b-jss0vb` = alone
 
 #### The morning after · a night of goals · age 47 · morning
 
@@ -14643,7 +14458,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.heist.was.gate`: “Outside the gate: you heard the roar before you knew whose it was.”
 - `story.heist.was.inside`: “Inside: elbows, sleeves, a roar. You saw it.”
 - `story.heist.was.radio`: “At the kiosk with the radio, the whole street leaning in.”
-- `story.heist.was.witness`: “Behind the counter. A customer came back from it and told you everything.”
+- `story.heist.was.witness`: “Behind the counter, the kiosk’s radio on the shelf beside you; a customer came back from it with the rest.”
 - `story.heist.word.ok`: “Tell Dad.”
 
 ### `story.hold`

@@ -5188,37 +5188,24 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 - **YouTube (the match):** no recorded link of this match.
 - **Our film about the club (not about this night):** https://www.youtube.com/watch?v=ckPwO6Xr8sI — “Five Days in May: Hapoel Tel Aviv’s Double” (recorded in `scripts/football-stories/channel/shorts-2026-11-02.json`)
 
-#### The build-up · a European night · age 8 · night
+#### The build-up · a European night, away · age 8 · night
 
 > **HOOK (countdown):** *The street has been counting all week. Three. Two…*
-> *All week the street talks about one thing: a European night against Grazer AK.*
+> *All week the street talks about one thing: a European night away at Grazer AK.*
 > **Dad:** Shoes on. I’ve waited years to take you to one like this.
-> *5 July 1986. The kind of night people talk about for years.*
+> *5 July 1986. A long way from home, the kind of night people talk about for years.*
 
-- **Queue with Dad at the ticket desk** — mini-game: `ticket-desk`
-  - Your door. Then the corner, scarves already out. Then the ticket window, the queue round the block. Then the gate, the steps, the stand.
-  - Two, please. One for him. His first one like this.
-  - after the game: clean “The last two tickets in the row. You are in.” · scrappy “The queue nearly beat you. In at the whistle.” · missed “The window shuts two in front of you. You hear it from outside, through the wall.”
-  - what stays: “In for a European night with Dad.” · the life remembers `gn-watch` = 020b67cf31a8 · the life remembers `gn-day:020b67cf31a8` = 1:1 · the life remembers `gn-age:020b67cf31a8` = 8 · the life remembers `gn-with:020b67cf31a8` = dad · the life remembers `gn-in:020b67cf31a8` = ticket-desk · Dad +1 (bond) · keeps “Your ticket stub: Grazer AK 2-3 Hapoel Tel Aviv” in the Box
-
-- **Run for the last bus with Dad** — mini-game: `last-bus` (needs 1 coins)
-  - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
-  - The last bus, standing room only, scarves out of every window.
-  - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
-  - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = 020b67cf31a8 · the life remembers `gn-day:020b67cf31a8` = 1:1 · the life remembers `gn-age:020b67cf31a8` = 8 · the life remembers `gn-with:020b67cf31a8` = dad · -1 coins · Dad +1 (bond)
+- **Queue for the away allocation, and make the trip with Dad** — mini-game: `ticket-desk`
+  - Your door. Then the corner, scarves already out. Then the stop, the last bus.
+  - The away end at Grazer AK: a fenced pen behind the goal, the home crowd on three sides.
+  - after the game: clean “One of the last away tickets. Two days on the road, and the away end behind the goal.” · scrappy “The last ticket in the allocation. You make the coach with a minute to spare.” · missed “The allocation sells out in front of you. You hear it at home, on the radio.”
+  - what stays: “Away for a European night with Dad.” · the life remembers `gn-watch` = 020b67cf31a8 · the life remembers `gn-day:020b67cf31a8` = 1:1 · the life remembers `gn-age:020b67cf31a8` = 8 · the life remembers `gn-with:020b67cf31a8` = dad · the life remembers `gn-in:020b67cf31a8` = away-desk · Dad +1 (bond) · keeps “Your away ticket stub: Grazer AK 2-3 Hapoel Tel Aviv” in the Box
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
-  - The dial between two stations until the voice comes clear.
-  - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
+  - The dial between two stations until the voice comes clear, from a ground a long way off.
+  - after the game: clean “Clear as a bell, all the way from there.” · scrappy “Crackle, then the roar of a few thousand of ours. Enough.” · missed “Static at the worst moment. The street told you before the radio did.”
   - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = 020b67cf31a8 · the life remembers `gn-day:020b67cf31a8` = 1:1 · the life remembers `gn-age:020b67cf31a8` = 8 · the life remembers `gn-with:020b67cf31a8` = dad
-
-- **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
-  - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
-  - A hundred others without tickets, reading the game off the roar.
-  - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
-  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = 020b67cf31a8 · the life remembers `gn-day:020b67cf31a8` = 1:1 · the life remembers `gn-age:020b67cf31a8` = 8 · the life remembers `gn-with:020b67cf31a8` = dad
 
 #### The morning after · a European night · age 8 · morning
 
@@ -5264,37 +5251,24 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 - **YouTube (the match):** no recorded link of this match.
 - **Our film about the club (not about this night):** https://www.youtube.com/watch?v=ckPwO6Xr8sI — “Five Days in May: Hapoel Tel Aviv’s Double” (recorded in `scripts/football-stories/channel/shorts-2026-11-02.json`)
 
-#### The build-up · the derby · age 9 · night
+#### The build-up · the derby, away · age 9 · night
 
 > **HOOK (countdown):** *Days to go: five. Four. Three. Nobody sleeps properly any more…*
-> *All week the street talks about one thing: the derby against Maccabi Tel Aviv.*
+> *All week the street talks about one thing: the derby away at Maccabi Tel Aviv.*
 > **Dad:** Shoes on. I’ve waited years to take you to one like this.
-> *31 October 1987. The kind of night people talk about for years.*
+> *31 October 1987. A long way from home, the kind of night people talk about for years.*
 
-- **Queue with Dad at the ticket desk** — mini-game: `ticket-desk`
-  - Your door. Then the corner, scarves already out. Then the ticket window, the queue round the block. Then the gate, the steps, the stand.
-  - Two, please. One for him. His first one like this.
-  - after the game: clean “The last two tickets in the row. You are in.” · scrappy “The queue nearly beat you. In at the whistle.” · missed “The window shuts two in front of you. You hear it from outside, through the wall.”
-  - what stays: “In for the derby with Dad.” · the life remembers `gn-watch` = 2e44a693bad0 · the life remembers `gn-day:2e44a693bad0` = 1:1 · the life remembers `gn-age:2e44a693bad0` = 9 · the life remembers `gn-with:2e44a693bad0` = dad · the life remembers `gn-in:2e44a693bad0` = ticket-desk · Dad +1 (bond) · keeps “Your ticket stub: Maccabi Tel Aviv 1-2 Hapoel Tel Aviv” in the Box
-
-- **Run for the last bus with Dad** — mini-game: `last-bus` (needs 1 coins)
-  - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
-  - The last bus, standing room only, scarves out of every window.
-  - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
-  - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = 2e44a693bad0 · the life remembers `gn-day:2e44a693bad0` = 1:1 · the life remembers `gn-age:2e44a693bad0` = 9 · the life remembers `gn-with:2e44a693bad0` = dad · -1 coins · Dad +1 (bond)
+- **Queue for the away allocation, and make the trip with Dad** — mini-game: `ticket-desk`
+  - Your door. Then the corner, scarves already out. Then the stop, the last bus.
+  - The away end at Maccabi Tel Aviv: a fenced pen behind the goal, the home crowd on three sides.
+  - after the game: clean “One of the last away tickets. Two days on the road, and the away end behind the goal.” · scrappy “The last ticket in the allocation. You make the coach with a minute to spare.” · missed “The allocation sells out in front of you. You hear it at home, on the radio.”
+  - what stays: “Away for the derby with Dad.” · the life remembers `gn-watch` = 2e44a693bad0 · the life remembers `gn-day:2e44a693bad0` = 1:1 · the life remembers `gn-age:2e44a693bad0` = 9 · the life remembers `gn-with:2e44a693bad0` = dad · the life remembers `gn-in:2e44a693bad0` = away-desk · Dad +1 (bond) · keeps “Your away ticket stub: Maccabi Tel Aviv 1-2 Hapoel Tel Aviv” in the Box
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
-  - The dial between two stations until the voice comes clear.
-  - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
+  - The dial between two stations until the voice comes clear, from a ground a long way off.
+  - after the game: clean “Clear as a bell, all the way from there.” · scrappy “Crackle, then the roar of a few thousand of ours. Enough.” · missed “Static at the worst moment. The street told you before the radio did.”
   - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = 2e44a693bad0 · the life remembers `gn-day:2e44a693bad0` = 1:1 · the life remembers `gn-age:2e44a693bad0` = 9 · the life remembers `gn-with:2e44a693bad0` = dad
-
-- **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
-  - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
-  - A hundred others without tickets, reading the game off the roar.
-  - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
-  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = 2e44a693bad0 · the life remembers `gn-day:2e44a693bad0` = 1:1 · the life remembers `gn-age:2e44a693bad0` = 9 · the life remembers `gn-with:2e44a693bad0` = dad
 
 #### The morning after · the derby · age 9 · morning
 
@@ -5416,37 +5390,24 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 - **YouTube (the match):** no recorded link of this match.
 - **Our film about the club (not about this night):** https://www.youtube.com/watch?v=ckPwO6Xr8sI — “Five Days in May: Hapoel Tel Aviv’s Double” (recorded in `scripts/football-stories/channel/shorts-2026-11-02.json`)
 
-#### The build-up · the derby · age 12 · night
+#### The build-up · the derby, away · age 12 · night
 
 > **HOOK (countdown):** *Days to go: five. Four. Three. Nobody sleeps properly any more…*
-> *All week the street talks about one thing: the derby against Maccabi Tel Aviv.*
+> *All week the street talks about one thing: the derby away at Maccabi Tel Aviv.*
 > **Dad:** Shoes on. I’ve waited years to take you to one like this.
-> *29 December 1990. The kind of night people talk about for years.*
+> *29 December 1990. A long way from home, the kind of night people talk about for years.*
 
-- **Queue with Dad at the ticket desk** — mini-game: `ticket-desk`
-  - Your door. Then the corner, scarves already out. Then the ticket window, the queue round the block. Then the gate, the steps, the stand.
-  - Two, please. One for him. His first one like this.
-  - after the game: clean “The last two tickets in the row. You are in.” · scrappy “The queue nearly beat you. In at the whistle.” · missed “The window shuts two in front of you. You hear it from outside, through the wall.”
-  - what stays: “In for the derby with Dad.” · the life remembers `gn-watch` = de4e8881f16f · the life remembers `gn-day:de4e8881f16f` = 1:1 · the life remembers `gn-age:de4e8881f16f` = 12 · the life remembers `gn-with:de4e8881f16f` = dad · the life remembers `gn-in:de4e8881f16f` = ticket-desk · Dad +1 (bond) · keeps “Your ticket stub: Maccabi Tel Aviv 0-1 Hapoel Tel Aviv” in the Box
-
-- **Run for the last bus with Dad** — mini-game: `last-bus` (needs 1 coins)
-  - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
-  - The last bus, standing room only, scarves out of every window.
-  - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
-  - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = de4e8881f16f · the life remembers `gn-day:de4e8881f16f` = 1:1 · the life remembers `gn-age:de4e8881f16f` = 12 · the life remembers `gn-with:de4e8881f16f` = dad · -1 coins · Dad +1 (bond)
+- **Queue for the away allocation, and make the trip with Dad** — mini-game: `ticket-desk`
+  - Your door. Then the corner, scarves already out. Then the stop, the last bus.
+  - The away end at Maccabi Tel Aviv: a fenced pen behind the goal, the home crowd on three sides.
+  - after the game: clean “One of the last away tickets. Two days on the road, and the away end behind the goal.” · scrappy “The last ticket in the allocation. You make the coach with a minute to spare.” · missed “The allocation sells out in front of you. You hear it at home, on the radio.”
+  - what stays: “Away for the derby with Dad.” · the life remembers `gn-watch` = de4e8881f16f · the life remembers `gn-day:de4e8881f16f` = 1:1 · the life remembers `gn-age:de4e8881f16f` = 12 · the life remembers `gn-with:de4e8881f16f` = dad · the life remembers `gn-in:de4e8881f16f` = away-desk · Dad +1 (bond) · keeps “Your away ticket stub: Maccabi Tel Aviv 0-1 Hapoel Tel Aviv” in the Box
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
-  - The dial between two stations until the voice comes clear.
-  - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
+  - The dial between two stations until the voice comes clear, from a ground a long way off.
+  - after the game: clean “Clear as a bell, all the way from there.” · scrappy “Crackle, then the roar of a few thousand of ours. Enough.” · missed “Static at the worst moment. The street told you before the radio did.”
   - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = de4e8881f16f · the life remembers `gn-day:de4e8881f16f` = 1:1 · the life remembers `gn-age:de4e8881f16f` = 12 · the life remembers `gn-with:de4e8881f16f` = dad
-
-- **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
-  - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
-  - A hundred others without tickets, reading the game off the roar.
-  - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
-  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = de4e8881f16f · the life remembers `gn-day:de4e8881f16f` = 1:1 · the life remembers `gn-age:de4e8881f16f` = 12 · the life remembers `gn-with:de4e8881f16f` = dad
 
 #### The morning after · the derby · age 12 · morning
 
@@ -5492,38 +5453,25 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 - **YouTube (the match):** no recorded link of this match.
 - **Our film about the club (not about this night):** https://www.youtube.com/watch?v=ckPwO6Xr8sI — “Five Days in May: Hapoel Tel Aviv’s Double” (recorded in `scripts/football-stories/channel/shorts-2026-11-02.json`)
 
-#### The build-up · the derby · age 16 · night
+#### The build-up · the derby, away · age 16 · night
 
 > **HOOK (countdown):** *Seven days to go. Six. Five. Four. Three…*
-> *All week the street talks about one thing: the derby against Maccabi Tel Aviv.*
+> *All week the street talks about one thing: the derby away at Maccabi Tel Aviv.*
 > **Ofir:** The crew meets at six. Flags, drums, the lot. You in?
-> *15 October 1994. The kind of night people talk about for years.*
+> *15 October 1994. A long way from home, the kind of night people talk about for years.*
 
-- **Pay at the gate and get behind the drum** — mini-game: `drum-tempo` (needs 3 coins)
-  - Your door. Then the corner, scarves already out. Then the kiosk, the paper under your arm. Then the gate, the steps, the stand.
-  - Under the stand, the drum already going. You find the beat.
-  - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
+- **Queue for the away allocation, and make the trip with the crew** — mini-game: `ticket-desk` (needs 5 coins)
+  - Your door. Then the corner, scarves already out. Then the stop, the last bus.
+  - The away end at Maccabi Tel Aviv: a fenced pen behind the goal, the home crowd on three sides.
+  - after the game: clean “One of the last away tickets. Two days on the road, and the away end behind the goal.” · scrappy “The last ticket in the allocation. You make the coach with a minute to spare.” · missed “The allocation sells out in front of you. You hear it at home, on the radio.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for the derby with the crew.” · the life remembers `gn-watch` = de0ff55fcc00 · the life remembers `gn-day:de0ff55fcc00` = 1:1 · the life remembers `gn-age:de0ff55fcc00` = 16 · the life remembers `gn-with:de0ff55fcc00` = crew · the life remembers `gn-in:de0ff55fcc00` = drum-tempo · -3 coins · Ofir +1 (bond) · keeps “Your ticket stub: Maccabi Tel Aviv 2-4 Hapoel Tel Aviv” in the Box
-
-- **Run for the last bus with the crew** — mini-game: `last-bus` (needs 1 coins)
-  - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
-  - The last bus, standing room only, scarves out of every window.
-  - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
-  - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = de0ff55fcc00 · the life remembers `gn-day:de0ff55fcc00` = 1:1 · the life remembers `gn-age:de0ff55fcc00` = 16 · the life remembers `gn-with:de0ff55fcc00` = crew · -1 coins · Ofir +1 (bond)
+  - what stays: “Away for the derby with the crew.” · the life remembers `gn-watch` = de0ff55fcc00 · the life remembers `gn-day:de0ff55fcc00` = 1:1 · the life remembers `gn-age:de0ff55fcc00` = 16 · the life remembers `gn-with:de0ff55fcc00` = crew · the life remembers `gn-in:de0ff55fcc00` = away-desk · -5 coins · Ofir +1 (bond) · keeps “Your away ticket stub: Maccabi Tel Aviv 2-4 Hapoel Tel Aviv” in the Box
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
-  - The dial between two stations until the voice comes clear.
-  - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
+  - The dial between two stations until the voice comes clear, from a ground a long way off.
+  - after the game: clean “Clear as a bell, all the way from there.” · scrappy “Crackle, then the roar of a few thousand of ours. Enough.” · missed “Static at the worst moment. The street told you before the radio did.”
   - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = de0ff55fcc00 · the life remembers `gn-day:de0ff55fcc00` = 1:1 · the life remembers `gn-age:de0ff55fcc00` = 16 · the life remembers `gn-with:de0ff55fcc00` = crew
-
-- **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
-  - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
-  - A hundred others without tickets, reading the game off the roar.
-  - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
-  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = de0ff55fcc00 · the life remembers `gn-day:de0ff55fcc00` = 1:1 · the life remembers `gn-age:de0ff55fcc00` = 16 · the life remembers `gn-with:de0ff55fcc00` = crew
 
 #### The morning after · the derby · age 16 · morning
 
@@ -5569,38 +5517,25 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 - **YouTube (the match):** no recorded link of this match.
 - **Our film about the club (not about this night):** https://www.youtube.com/watch?v=ckPwO6Xr8sI — “Five Days in May: Hapoel Tel Aviv’s Double” (recorded in `scripts/football-stories/channel/shorts-2026-11-02.json`)
 
-#### The build-up · the derby · age 18 · night
+#### The build-up · the derby, away · age 18 · night
 
 > **HOOK (countdown):** *Seven days to go. Six. Five. Four. Three…*
-> *All week the street talks about one thing: the derby against Maccabi Tel Aviv.*
+> *All week the street talks about one thing: the derby away at Maccabi Tel Aviv.*
 > **Ofir:** The crew meets at six. Flags, drums, the lot. You in?
-> *12 November 1996. The kind of night people talk about for years.*
+> *12 November 1996. A long way from home, the kind of night people talk about for years.*
 
-- **Pay in and help carry the banner** — mini-game: `banner-crew` (needs 3 coins)
-  - Your door. Then the corner, scarves already out. Then the kiosk, the paper under your arm. Then the gate, the steps, the stand.
-  - Forty metres of cloth and six of you under it.
-  - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
+- **Queue for the away allocation, and make the trip with the crew** — mini-game: `ticket-desk` (needs 5 coins)
+  - Your door. Then the corner, scarves already out. Then the stop, the last bus.
+  - The away end at Maccabi Tel Aviv: a fenced pen behind the goal, the home crowd on three sides.
+  - after the game: clean “One of the last away tickets. Two days on the road, and the away end behind the goal.” · scrappy “The last ticket in the allocation. You make the coach with a minute to spare.” · missed “The allocation sells out in front of you. You hear it at home, on the radio.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for the derby with the crew.” · the life remembers `gn-watch` = 159ced319df4 · the life remembers `gn-day:159ced319df4` = 1:1 · the life remembers `gn-age:159ced319df4` = 18 · the life remembers `gn-with:159ced319df4` = crew · the life remembers `gn-in:159ced319df4` = banner-crew · -3 coins · Ofir +1 (bond) · keeps “Your ticket stub: Maccabi Tel Aviv 1-3 Hapoel Tel Aviv” in the Box
-
-- **Run for the last bus with the crew** — mini-game: `last-bus` (needs 1 coins)
-  - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
-  - The last bus, standing room only, scarves out of every window.
-  - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
-  - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = 159ced319df4 · the life remembers `gn-day:159ced319df4` = 1:1 · the life remembers `gn-age:159ced319df4` = 18 · the life remembers `gn-with:159ced319df4` = crew · -1 coins · Ofir +1 (bond)
+  - what stays: “Away for the derby with the crew.” · the life remembers `gn-watch` = 159ced319df4 · the life remembers `gn-day:159ced319df4` = 1:1 · the life remembers `gn-age:159ced319df4` = 18 · the life remembers `gn-with:159ced319df4` = crew · the life remembers `gn-in:159ced319df4` = away-desk · -5 coins · Ofir +1 (bond) · keeps “Your away ticket stub: Maccabi Tel Aviv 1-3 Hapoel Tel Aviv” in the Box
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
-  - The dial between two stations until the voice comes clear.
-  - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
+  - The dial between two stations until the voice comes clear, from a ground a long way off.
+  - after the game: clean “Clear as a bell, all the way from there.” · scrappy “Crackle, then the roar of a few thousand of ours. Enough.” · missed “Static at the worst moment. The street told you before the radio did.”
   - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = 159ced319df4 · the life remembers `gn-day:159ced319df4` = 1:1 · the life remembers `gn-age:159ced319df4` = 18 · the life remembers `gn-with:159ced319df4` = crew
-
-- **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
-  - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
-  - A hundred others without tickets, reading the game off the roar.
-  - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
-  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = 159ced319df4 · the life remembers `gn-day:159ced319df4` = 1:1 · the life remembers `gn-age:159ced319df4` = 18 · the life remembers `gn-with:159ced319df4` = crew
 
 #### The morning after · the derby · age 18 · morning
 
@@ -5877,38 +5812,25 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 - **YouTube (the match):** no recorded link of this match.
 - **Our film about the club (not about this night):** https://www.youtube.com/watch?v=ckPwO6Xr8sI — “Five Days in May: Hapoel Tel Aviv’s Double” (recorded in `scripts/football-stories/channel/shorts-2026-11-02.json`)
 
-#### The build-up · the derby · age 22 · night
+#### The build-up · the derby, away · age 22 · night
 
 > **HOOK (countdown):** *Days to go: five. Four. Three. Nobody sleeps properly any more…*
-> *All week the street talks about one thing: the derby against Maccabi Tel Aviv.*
+> *All week the street talks about one thing: the derby away at Maccabi Tel Aviv.*
 > **Ofir:** The crew meets at six. Flags, drums, the lot. You in?
-> *6 November 2000. The kind of night people talk about for years.*
+> *6 November 2000. A long way from home, the kind of night people talk about for years.*
 
-- **Pay in and help carry the banner** — mini-game: `banner-crew` (needs 3 coins)
-  - Your door. Then the corner, scarves already out. Then the kiosk, the paper under your arm. Then the gate, the steps, the stand.
-  - Forty metres of cloth and six of you under it.
-  - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
+- **Queue for the away allocation, and make the trip with the crew** — mini-game: `ticket-desk` (needs 5 coins)
+  - Your door. Then the corner, scarves already out. Then the stop, the last bus.
+  - The away end at Maccabi Tel Aviv: a fenced pen behind the goal, the home crowd on three sides.
+  - after the game: clean “One of the last away tickets. Two days on the road, and the away end behind the goal.” · scrappy “The last ticket in the allocation. You make the coach with a minute to spare.” · missed “The allocation sells out in front of you. You hear it at home, on the radio.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for the derby with the crew.” · the life remembers `gn-watch` = 6ca98f22d3f7 · the life remembers `gn-day:6ca98f22d3f7` = 1:1 · the life remembers `gn-age:6ca98f22d3f7` = 22 · the life remembers `gn-with:6ca98f22d3f7` = crew · the life remembers `gn-in:6ca98f22d3f7` = banner-crew · -3 coins · Ofir +1 (bond) · keeps “Your ticket stub: Maccabi Tel Aviv 0-1 Hapoel Tel Aviv” in the Box
-
-- **Run for the last bus with the crew** — mini-game: `last-bus` (needs 1 coins)
-  - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
-  - The last bus, standing room only, scarves out of every window.
-  - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
-  - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = 6ca98f22d3f7 · the life remembers `gn-day:6ca98f22d3f7` = 1:1 · the life remembers `gn-age:6ca98f22d3f7` = 22 · the life remembers `gn-with:6ca98f22d3f7` = crew · -1 coins · Ofir +1 (bond)
+  - what stays: “Away for the derby with the crew.” · the life remembers `gn-watch` = 6ca98f22d3f7 · the life remembers `gn-day:6ca98f22d3f7` = 1:1 · the life remembers `gn-age:6ca98f22d3f7` = 22 · the life remembers `gn-with:6ca98f22d3f7` = crew · the life remembers `gn-in:6ca98f22d3f7` = away-desk · -5 coins · Ofir +1 (bond) · keeps “Your away ticket stub: Maccabi Tel Aviv 0-1 Hapoel Tel Aviv” in the Box
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
-  - The dial between two stations until the voice comes clear.
-  - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
+  - The dial between two stations until the voice comes clear, from a ground a long way off.
+  - after the game: clean “Clear as a bell, all the way from there.” · scrappy “Crackle, then the roar of a few thousand of ours. Enough.” · missed “Static at the worst moment. The street told you before the radio did.”
   - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = 6ca98f22d3f7 · the life remembers `gn-day:6ca98f22d3f7` = 1:1 · the life remembers `gn-age:6ca98f22d3f7` = 22 · the life remembers `gn-with:6ca98f22d3f7` = crew
-
-- **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
-  - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
-  - A hundred others without tickets, reading the game off the roar.
-  - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
-  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = 6ca98f22d3f7 · the life remembers `gn-day:6ca98f22d3f7` = 1:1 · the life remembers `gn-age:6ca98f22d3f7` = 22 · the life remembers `gn-with:6ca98f22d3f7` = crew
 
 #### The morning after · the derby · age 22 · morning
 
@@ -5954,38 +5876,25 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 - **YouTube (the match):** no recorded link of this match.
 - **Our film about the club (not about this night):** https://www.youtube.com/watch?v=ckPwO6Xr8sI — “Five Days in May: Hapoel Tel Aviv’s Double” (recorded in `scripts/football-stories/channel/shorts-2026-11-02.json`)
 
-#### The build-up · a European night · age 23 · night
+#### The build-up · a European night, away · age 23 · night
 
 > **HOOK (countdown):** *The street has been counting all week. Three. Two…*
-> *All week the street talks about one thing: a European night against Lokomotiv Moscow.*
+> *All week the street talks about one thing: a European night away at Lokomotiv Moscow.*
 > **Ofir:** The crew meets at six. Flags, drums, the lot. You in?
-> *4 December 2001. The kind of night people talk about for years.*
+> *4 December 2001. A long way from home, the kind of night people talk about for years.*
 
-- **Pay in and hold up your square of the mosaic** — mini-game: `tifo-mosaic` (needs 3 coins)
-  - Your door. Then the corner, scarves already out. Then the kiosk, the paper under your arm. Then the gate, the steps, the stand.
-  - A coloured card on every seat. Yours is a corner.
-  - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
+- **Queue for the away allocation, and make the trip with the crew** — mini-game: `ticket-desk` (needs 5 coins)
+  - Your door. Then the corner, scarves already out. Then the stop, the last bus.
+  - The away end at Lokomotiv Moscow: a fenced pen behind the goal, the home crowd on three sides.
+  - after the game: clean “One of the last away tickets. Two days on the road, and the away end behind the goal.” · scrappy “The last ticket in the allocation. You make the coach with a minute to spare.” · missed “The allocation sells out in front of you. You hear it at home, on the radio.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for a European night with the crew.” · the life remembers `gn-watch` = 82e3d8fc6a83 · the life remembers `gn-day:82e3d8fc6a83` = 1:1 · the life remembers `gn-age:82e3d8fc6a83` = 23 · the life remembers `gn-with:82e3d8fc6a83` = crew · the life remembers `gn-in:82e3d8fc6a83` = tifo-mosaic · -3 coins · Ofir +1 (bond) · keeps “Your ticket stub: Lokomotiv Moscow 0-1 Hapoel Tel Aviv” in the Box
-
-- **Run for the last bus with the crew** — mini-game: `last-bus` (needs 1 coins)
-  - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
-  - The last bus, standing room only, scarves out of every window.
-  - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
-  - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = 82e3d8fc6a83 · the life remembers `gn-day:82e3d8fc6a83` = 1:1 · the life remembers `gn-age:82e3d8fc6a83` = 23 · the life remembers `gn-with:82e3d8fc6a83` = crew · -1 coins · Ofir +1 (bond)
+  - what stays: “Away for a European night with the crew.” · the life remembers `gn-watch` = 82e3d8fc6a83 · the life remembers `gn-day:82e3d8fc6a83` = 1:1 · the life remembers `gn-age:82e3d8fc6a83` = 23 · the life remembers `gn-with:82e3d8fc6a83` = crew · the life remembers `gn-in:82e3d8fc6a83` = away-desk · -5 coins · Ofir +1 (bond) · keeps “Your away ticket stub: Lokomotiv Moscow 0-1 Hapoel Tel Aviv” in the Box
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
-  - The dial between two stations until the voice comes clear.
-  - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
+  - The dial between two stations until the voice comes clear, from a ground a long way off.
+  - after the game: clean “Clear as a bell, all the way from there.” · scrappy “Crackle, then the roar of a few thousand of ours. Enough.” · missed “Static at the worst moment. The street told you before the radio did.”
   - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = 82e3d8fc6a83 · the life remembers `gn-day:82e3d8fc6a83` = 1:1 · the life remembers `gn-age:82e3d8fc6a83` = 23 · the life remembers `gn-with:82e3d8fc6a83` = crew
-
-- **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
-  - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
-  - A hundred others without tickets, reading the game off the roar.
-  - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
-  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = 82e3d8fc6a83 · the life remembers `gn-day:82e3d8fc6a83` = 1:1 · the life remembers `gn-age:82e3d8fc6a83` = 23 · the life remembers `gn-with:82e3d8fc6a83` = crew
 
 #### The morning after · a European night · age 23 · morning
 
@@ -6031,38 +5940,25 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 - **YouTube (the match):** no recorded link of this match.
 - **Our film about the club (not about this night):** https://www.youtube.com/watch?v=ckPwO6Xr8sI — “Five Days in May: Hapoel Tel Aviv’s Double” (recorded in `scripts/football-stories/channel/shorts-2026-11-02.json`)
 
-#### The build-up · a European night · age 24 · night
+#### The build-up · a European night, away · age 24 · night
 
 > **HOOK (countdown):** *Seven days to go. Six. Five. Four. Three…*
-> *All week the street talks about one thing: a European night against Karnten.*
+> *All week the street talks about one thing: a European night away at Karnten.*
 > **Ofir:** The crew meets at six. Flags, drums, the lot. You in?
-> *19 September 2002. The kind of night people talk about for years.*
+> *19 September 2002. A long way from home, the kind of night people talk about for years.*
 
-- **Pay in and hold up your square of the mosaic** — mini-game: `tifo-mosaic` (needs 3 coins)
-  - Your door. Then the corner, scarves already out. Then the kiosk, the paper under your arm. Then the gate, the steps, the stand.
-  - A coloured card on every seat. Yours is a corner.
-  - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
+- **Queue for the away allocation, and make the trip with the crew** — mini-game: `ticket-desk` (needs 5 coins)
+  - Your door. Then the corner, scarves already out. Then the stop, the last bus.
+  - The away end at Karnten: a fenced pen behind the goal, the home crowd on three sides.
+  - after the game: clean “One of the last away tickets. Two days on the road, and the away end behind the goal.” · scrappy “The last ticket in the allocation. You make the coach with a minute to spare.” · missed “The allocation sells out in front of you. You hear it at home, on the radio.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for a European night with the crew.” · the life remembers `gn-watch` = 1152f194ed8e · the life remembers `gn-day:1152f194ed8e` = 1:1 · the life remembers `gn-age:1152f194ed8e` = 24 · the life remembers `gn-with:1152f194ed8e` = crew · the life remembers `gn-in:1152f194ed8e` = tifo-mosaic · -3 coins · Ofir +1 (bond) · keeps “Your ticket stub: Karnten 0-4 Hapoel Tel Aviv” in the Box
-
-- **Run for the last bus with the crew** — mini-game: `last-bus` (needs 1 coins)
-  - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
-  - The last bus, standing room only, scarves out of every window.
-  - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
-  - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = 1152f194ed8e · the life remembers `gn-day:1152f194ed8e` = 1:1 · the life remembers `gn-age:1152f194ed8e` = 24 · the life remembers `gn-with:1152f194ed8e` = crew · -1 coins · Ofir +1 (bond)
+  - what stays: “Away for a European night with the crew.” · the life remembers `gn-watch` = 1152f194ed8e · the life remembers `gn-day:1152f194ed8e` = 1:1 · the life remembers `gn-age:1152f194ed8e` = 24 · the life remembers `gn-with:1152f194ed8e` = crew · the life remembers `gn-in:1152f194ed8e` = away-desk · -5 coins · Ofir +1 (bond) · keeps “Your away ticket stub: Karnten 0-4 Hapoel Tel Aviv” in the Box
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
-  - The dial between two stations until the voice comes clear.
-  - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
+  - The dial between two stations until the voice comes clear, from a ground a long way off.
+  - after the game: clean “Clear as a bell, all the way from there.” · scrappy “Crackle, then the roar of a few thousand of ours. Enough.” · missed “Static at the worst moment. The street told you before the radio did.”
   - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = 1152f194ed8e · the life remembers `gn-day:1152f194ed8e` = 1:1 · the life remembers `gn-age:1152f194ed8e` = 24 · the life remembers `gn-with:1152f194ed8e` = crew
-
-- **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
-  - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
-  - A hundred others without tickets, reading the game off the roar.
-  - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
-  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = 1152f194ed8e · the life remembers `gn-day:1152f194ed8e` = 1:1 · the life remembers `gn-age:1152f194ed8e` = 24 · the life remembers `gn-with:1152f194ed8e` = crew
 
 #### The morning after · a European night · age 24 · morning
 
@@ -6108,38 +6004,25 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 - **YouTube (the match):** no recorded link of this match.
 - **Our film about the club (not about this night):** https://www.youtube.com/watch?v=ckPwO6Xr8sI — “Five Days in May: Hapoel Tel Aviv’s Double” (recorded in `scripts/football-stories/channel/shorts-2026-11-02.json`)
 
-#### The build-up · a European night · age 25 · night
+#### The build-up · a European night, away · age 25 · night
 
 > **HOOK (countdown):** *The street has been counting all week. Three. Two…*
-> *All week the street talks about one thing: a European night against Banants Yerevan.*
+> *All week the street talks about one thing: a European night away at Banants Yerevan.*
 > **Ofir:** The crew meets at six. Flags, drums, the lot. You in?
-> *28 August 2003. The kind of night people talk about for years.*
+> *28 August 2003. A long way from home, the kind of night people talk about for years.*
 
-- **Pay in and hold up your square of the mosaic** — mini-game: `tifo-mosaic` (needs 3 coins)
-  - Your door. Then the corner, scarves already out. Then the kiosk, the paper under your arm. Then the gate, the steps, the stand.
-  - A coloured card on every seat. Yours is a corner.
-  - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
+- **Queue for the away allocation, and make the trip with the crew** — mini-game: `ticket-desk` (needs 5 coins)
+  - Your door. Then the corner, scarves already out. Then the stop, the last bus.
+  - The away end at Banants Yerevan: a fenced pen behind the goal, the home crowd on three sides.
+  - after the game: clean “One of the last away tickets. Two days on the road, and the away end behind the goal.” · scrappy “The last ticket in the allocation. You make the coach with a minute to spare.” · missed “The allocation sells out in front of you. You hear it at home, on the radio.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for a European night with the crew.” · the life remembers `gn-watch` = 94cc8d3db607 · the life remembers `gn-day:94cc8d3db607` = 1:1 · the life remembers `gn-age:94cc8d3db607` = 25 · the life remembers `gn-with:94cc8d3db607` = crew · the life remembers `gn-in:94cc8d3db607` = tifo-mosaic · -3 coins · Ofir +1 (bond) · keeps “Your ticket stub: Banants Yerevan 1-2 Hapoel Tel Aviv” in the Box
-
-- **Run for the last bus with the crew** — mini-game: `last-bus` (needs 1 coins)
-  - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
-  - The last bus, standing room only, scarves out of every window.
-  - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
-  - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = 94cc8d3db607 · the life remembers `gn-day:94cc8d3db607` = 1:1 · the life remembers `gn-age:94cc8d3db607` = 25 · the life remembers `gn-with:94cc8d3db607` = crew · -1 coins · Ofir +1 (bond)
+  - what stays: “Away for a European night with the crew.” · the life remembers `gn-watch` = 94cc8d3db607 · the life remembers `gn-day:94cc8d3db607` = 1:1 · the life remembers `gn-age:94cc8d3db607` = 25 · the life remembers `gn-with:94cc8d3db607` = crew · the life remembers `gn-in:94cc8d3db607` = away-desk · -5 coins · Ofir +1 (bond) · keeps “Your away ticket stub: Banants Yerevan 1-2 Hapoel Tel Aviv” in the Box
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
-  - The dial between two stations until the voice comes clear.
-  - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
+  - The dial between two stations until the voice comes clear, from a ground a long way off.
+  - after the game: clean “Clear as a bell, all the way from there.” · scrappy “Crackle, then the roar of a few thousand of ours. Enough.” · missed “Static at the worst moment. The street told you before the radio did.”
   - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = 94cc8d3db607 · the life remembers `gn-day:94cc8d3db607` = 1:1 · the life remembers `gn-age:94cc8d3db607` = 25 · the life remembers `gn-with:94cc8d3db607` = crew
-
-- **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
-  - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
-  - A hundred others without tickets, reading the game off the roar.
-  - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
-  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = 94cc8d3db607 · the life remembers `gn-day:94cc8d3db607` = 1:1 · the life remembers `gn-age:94cc8d3db607` = 25 · the life remembers `gn-with:94cc8d3db607` = crew
 
 #### The morning after · a European night · age 25 · morning
 
@@ -6185,38 +6068,25 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 - **YouTube (the match):** no recorded link of this match.
 - **Our film about the club (not about this night):** https://www.youtube.com/watch?v=ckPwO6Xr8sI — “Five Days in May: Hapoel Tel Aviv’s Double” (recorded in `scripts/football-stories/channel/shorts-2026-11-02.json`)
 
-#### The build-up · a night of goals · age 26 · night
+#### The build-up · a night of goals, away · age 26 · night
 
 > **HOOK (countdown):** *Days to go: five. Four. Three. Nobody sleeps properly any more…*
-> *All week the street talks about one thing: a night of goals against Beitar Kiryat Gat.*
+> *All week the street talks about one thing: a night of goals away at Beitar Kiryat Gat.*
 > *Nobody to ring. It doesn’t matter. A night like this, you go anyway.*
-> *10 March 2004. The kind of night people talk about for years.*
+> *10 March 2004. A long way from home, the kind of night people talk about for years.*
 
-- **Pay at the gate and get behind the drum** — mini-game: `drum-tempo` (needs 3 coins)
-  - Your door. Then the corner, scarves already out. Then the kiosk, the paper under your arm. Then the gate, the steps, the stand.
-  - Under the stand, the drum already going. You find the beat.
-  - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
+- **Queue for the away allocation, and make the trip** — mini-game: `ticket-desk` (needs 5 coins)
+  - Your door. Then the corner, scarves already out. Then the stop, the last bus.
+  - The away end at Beitar Kiryat Gat: a fenced pen behind the goal, the home crowd on three sides.
+  - after the game: clean “One of the last away tickets. Two days on the road, and the away end behind the goal.” · scrappy “The last ticket in the allocation. You make the coach with a minute to spare.” · missed “The allocation sells out in front of you. You hear it at home, on the radio.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for a night of goals.” · the life remembers `gn-watch` = d745e40dd194 · the life remembers `gn-day:d745e40dd194` = 1:1 · the life remembers `gn-age:d745e40dd194` = 26 · the life remembers `gn-with:d745e40dd194` = alone · the life remembers `gn-in:d745e40dd194` = drum-tempo · -3 coins · keeps “Your ticket stub: Beitar Kiryat Gat 0-5 Hapoel Tel Aviv” in the Box
-
-- **Run for the last bus** — mini-game: `last-bus` (needs 1 coins)
-  - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
-  - The last bus, standing room only, scarves out of every window.
-  - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
-  - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = d745e40dd194 · the life remembers `gn-day:d745e40dd194` = 1:1 · the life remembers `gn-age:d745e40dd194` = 26 · the life remembers `gn-with:d745e40dd194` = alone · -1 coins
+  - what stays: “Away for a night of goals.” · the life remembers `gn-watch` = d745e40dd194 · the life remembers `gn-day:d745e40dd194` = 1:1 · the life remembers `gn-age:d745e40dd194` = 26 · the life remembers `gn-with:d745e40dd194` = alone · the life remembers `gn-in:d745e40dd194` = away-desk · -5 coins · keeps “Your away ticket stub: Beitar Kiryat Gat 0-5 Hapoel Tel Aviv” in the Box
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
-  - The dial between two stations until the voice comes clear.
-  - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
+  - The dial between two stations until the voice comes clear, from a ground a long way off.
+  - after the game: clean “Clear as a bell, all the way from there.” · scrappy “Crackle, then the roar of a few thousand of ours. Enough.” · missed “Static at the worst moment. The street told you before the radio did.”
   - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = d745e40dd194 · the life remembers `gn-day:d745e40dd194` = 1:1 · the life remembers `gn-age:d745e40dd194` = 26 · the life remembers `gn-with:d745e40dd194` = alone
-
-- **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
-  - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
-  - A hundred others without tickets, reading the game off the roar.
-  - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
-  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = d745e40dd194 · the life remembers `gn-day:d745e40dd194` = 1:1 · the life remembers `gn-age:d745e40dd194` = 26 · the life remembers `gn-with:d745e40dd194` = alone
 
 #### The morning after · a night of goals · age 26 · morning
 
@@ -6339,38 +6209,25 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 - **YouTube (the match):** no recorded link of this match.
 - **Our film about the club (not about this night):** https://www.youtube.com/watch?v=ckPwO6Xr8sI — “Five Days in May: Hapoel Tel Aviv’s Double” (recorded in `scripts/football-stories/channel/shorts-2026-11-02.json`)
 
-#### The build-up · a European night · age 28 · night
+#### The build-up · a European night, away · age 28 · night
 
 > **HOOK (countdown):** *The street has been counting all week. Three. Two…*
-> *All week the street talks about one thing: a European night against Paris Saint-Germain.*
+> *All week the street talks about one thing: a European night away at Paris Saint-Germain.*
 > **Ofir:** The crew meets at six. Flags, drums, the lot. You in?
-> *23 November 2006. The kind of night people talk about for years.*
+> *23 November 2006. A long way from home, the kind of night people talk about for years.*
 
-- **Pay in and hold up your square of the mosaic** — mini-game: `tifo-mosaic` (needs 3 coins)
-  - Your door. Then the corner, scarves already out. Then the kiosk, the paper under your arm. Then the gate, the steps, the stand.
-  - A coloured card on every seat. Yours is a corner.
-  - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
+- **Queue for the away allocation, and make the trip with the crew** — mini-game: `ticket-desk` (needs 5 coins)
+  - Your door. Then the corner, scarves already out. Then the stop, the last bus.
+  - The away end at Paris Saint-Germain: a fenced pen behind the goal, the home crowd on three sides.
+  - after the game: clean “One of the last away tickets. Two days on the road, and the away end behind the goal.” · scrappy “The last ticket in the allocation. You make the coach with a minute to spare.” · missed “The allocation sells out in front of you. You hear it at home, on the radio.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for a European night with the crew.” · the life remembers `gn-watch` = f83944420fd7 · the life remembers `gn-day:f83944420fd7` = 1:1 · the life remembers `gn-age:f83944420fd7` = 28 · the life remembers `gn-with:f83944420fd7` = crew · the life remembers `gn-in:f83944420fd7` = tifo-mosaic · -3 coins · Ofir +1 (bond) · keeps “Your ticket stub: Paris Saint-Germain 2-4 Hapoel Tel Aviv” in the Box
-
-- **Run for the last bus with the crew** — mini-game: `last-bus` (needs 1 coins)
-  - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
-  - The last bus, standing room only, scarves out of every window.
-  - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
-  - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = f83944420fd7 · the life remembers `gn-day:f83944420fd7` = 1:1 · the life remembers `gn-age:f83944420fd7` = 28 · the life remembers `gn-with:f83944420fd7` = crew · -1 coins · Ofir +1 (bond)
+  - what stays: “Away for a European night with the crew.” · the life remembers `gn-watch` = f83944420fd7 · the life remembers `gn-day:f83944420fd7` = 1:1 · the life remembers `gn-age:f83944420fd7` = 28 · the life remembers `gn-with:f83944420fd7` = crew · the life remembers `gn-in:f83944420fd7` = away-desk · -5 coins · Ofir +1 (bond) · keeps “Your away ticket stub: Paris Saint-Germain 2-4 Hapoel Tel Aviv” in the Box
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
-  - The dial between two stations until the voice comes clear.
-  - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
+  - The dial between two stations until the voice comes clear, from a ground a long way off.
+  - after the game: clean “Clear as a bell, all the way from there.” · scrappy “Crackle, then the roar of a few thousand of ours. Enough.” · missed “Static at the worst moment. The street told you before the radio did.”
   - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = f83944420fd7 · the life remembers `gn-day:f83944420fd7` = 1:1 · the life remembers `gn-age:f83944420fd7` = 28 · the life remembers `gn-with:f83944420fd7` = crew
-
-- **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
-  - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
-  - A hundred others without tickets, reading the game off the roar.
-  - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
-  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = f83944420fd7 · the life remembers `gn-day:f83944420fd7` = 1:1 · the life remembers `gn-age:f83944420fd7` = 28 · the life remembers `gn-with:f83944420fd7` = crew
 
 #### The morning after · a European night · age 28 · morning
 
@@ -6416,38 +6273,25 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 - **YouTube (the match):** no recorded link of this match.
 - **Our film about the club (not about this night):** https://www.youtube.com/watch?v=ckPwO6Xr8sI — “Five Days in May: Hapoel Tel Aviv’s Double” (recorded in `scripts/football-stories/channel/shorts-2026-11-02.json`)
 
-#### The build-up · a European night · age 29 · night
+#### The build-up · a European night, away · age 29 · night
 
 > **HOOK (countdown):** *The street has been counting all week. Three. Two…*
-> *All week the street talks about one thing: a European night against Getafe.*
+> *All week the street talks about one thing: a European night away at Getafe.*
 > **Ofir:** The crew meets at six. Flags, drums, the lot. You in?
-> *29 November 2007. The kind of night people talk about for years.*
+> *29 November 2007. A long way from home, the kind of night people talk about for years.*
 
-- **Pay in and hold up your square of the mosaic** — mini-game: `tifo-mosaic` (needs 3 coins)
-  - Your door. Then the corner, scarves already out. Then the kiosk, the paper under your arm. Then the gate, the steps, the stand.
-  - A coloured card on every seat. Yours is a corner.
-  - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
+- **Queue for the away allocation, and make the trip with the crew** — mini-game: `ticket-desk` (needs 5 coins)
+  - Your door. Then the corner, scarves already out. Then the stop, the last bus.
+  - The away end at Getafe: a fenced pen behind the goal, the home crowd on three sides.
+  - after the game: clean “One of the last away tickets. Two days on the road, and the away end behind the goal.” · scrappy “The last ticket in the allocation. You make the coach with a minute to spare.” · missed “The allocation sells out in front of you. You hear it at home, on the radio.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for a European night with the crew.” · the life remembers `gn-watch` = a601c3ffa7d2 · the life remembers `gn-day:a601c3ffa7d2` = 1:1 · the life remembers `gn-age:a601c3ffa7d2` = 29 · the life remembers `gn-with:a601c3ffa7d2` = crew · the life remembers `gn-in:a601c3ffa7d2` = tifo-mosaic · -3 coins · Ofir +1 (bond) · keeps “Your ticket stub: Getafe 1-2 Hapoel Tel Aviv” in the Box
-
-- **Run for the last bus with the crew** — mini-game: `last-bus` (needs 1 coins)
-  - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
-  - The last bus, standing room only, scarves out of every window.
-  - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
-  - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = a601c3ffa7d2 · the life remembers `gn-day:a601c3ffa7d2` = 1:1 · the life remembers `gn-age:a601c3ffa7d2` = 29 · the life remembers `gn-with:a601c3ffa7d2` = crew · -1 coins · Ofir +1 (bond)
+  - what stays: “Away for a European night with the crew.” · the life remembers `gn-watch` = a601c3ffa7d2 · the life remembers `gn-day:a601c3ffa7d2` = 1:1 · the life remembers `gn-age:a601c3ffa7d2` = 29 · the life remembers `gn-with:a601c3ffa7d2` = crew · the life remembers `gn-in:a601c3ffa7d2` = away-desk · -5 coins · Ofir +1 (bond) · keeps “Your away ticket stub: Getafe 1-2 Hapoel Tel Aviv” in the Box
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
-  - The dial between two stations until the voice comes clear.
-  - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
+  - The dial between two stations until the voice comes clear, from a ground a long way off.
+  - after the game: clean “Clear as a bell, all the way from there.” · scrappy “Crackle, then the roar of a few thousand of ours. Enough.” · missed “Static at the worst moment. The street told you before the radio did.”
   - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = a601c3ffa7d2 · the life remembers `gn-day:a601c3ffa7d2` = 1:1 · the life remembers `gn-age:a601c3ffa7d2` = 29 · the life remembers `gn-with:a601c3ffa7d2` = crew
-
-- **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
-  - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
-  - A hundred others without tickets, reading the game off the roar.
-  - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
-  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = a601c3ffa7d2 · the life remembers `gn-day:a601c3ffa7d2` = 1:1 · the life remembers `gn-age:a601c3ffa7d2` = 29 · the life remembers `gn-with:a601c3ffa7d2` = crew
 
 #### The morning after · a European night · age 29 · morning
 
@@ -6647,38 +6491,25 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 - **YouTube (the match):** no recorded link of this match.
 - **Our film about the club (not about this night):** https://www.youtube.com/watch?v=ckPwO6Xr8sI — “Five Days in May: Hapoel Tel Aviv’s Double” (recorded in `scripts/football-stories/channel/shorts-2026-11-02.json`)
 
-#### The build-up · a European night · age 32 · night
+#### The build-up · a European night, away · age 32 · night
 
 > **HOOK (countdown):** *Days to go: five. Four. Three. Nobody sleeps properly any more…*
-> *All week the street talks about one thing: a European night against Red Bull Salzburg.*
+> *All week the street talks about one thing: a European night away at Red Bull Salzburg.*
 > **Ofir:** The crew meets at six. Flags, drums, the lot. You in?
-> *18 August 2010. The kind of night people talk about for years.*
+> *18 August 2010. A long way from home, the kind of night people talk about for years.*
 
-- **Pay in and hold up your square of the mosaic** — mini-game: `tifo-mosaic` (needs 3 coins)
-  - Your door. Then the corner, scarves already out. Then the kiosk, the paper under your arm. Then the gate, the steps, the stand.
-  - A coloured card on every seat. Yours is a corner.
-  - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
+- **Queue for the away allocation, and make the trip with the crew** — mini-game: `ticket-desk` (needs 5 coins)
+  - Your door. Then the corner, scarves already out. Then the stop, the last bus.
+  - The away end at Red Bull Salzburg: a fenced pen behind the goal, the home crowd on three sides.
+  - after the game: clean “One of the last away tickets. Two days on the road, and the away end behind the goal.” · scrappy “The last ticket in the allocation. You make the coach with a minute to spare.” · missed “The allocation sells out in front of you. You hear it at home, on the radio.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for a European night with the crew.” · the life remembers `gn-watch` = 965d9024a1f0 · the life remembers `gn-day:965d9024a1f0` = 1:1 · the life remembers `gn-age:965d9024a1f0` = 32 · the life remembers `gn-with:965d9024a1f0` = crew · the life remembers `gn-in:965d9024a1f0` = tifo-mosaic · -3 coins · Ofir +1 (bond) · keeps “Your ticket stub: Red Bull Salzburg 2-3 Hapoel Tel Aviv” in the Box
-
-- **Run for the last bus with the crew** — mini-game: `last-bus` (needs 1 coins)
-  - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
-  - The last bus, standing room only, scarves out of every window.
-  - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
-  - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = 965d9024a1f0 · the life remembers `gn-day:965d9024a1f0` = 1:1 · the life remembers `gn-age:965d9024a1f0` = 32 · the life remembers `gn-with:965d9024a1f0` = crew · -1 coins · Ofir +1 (bond)
+  - what stays: “Away for a European night with the crew.” · the life remembers `gn-watch` = 965d9024a1f0 · the life remembers `gn-day:965d9024a1f0` = 1:1 · the life remembers `gn-age:965d9024a1f0` = 32 · the life remembers `gn-with:965d9024a1f0` = crew · the life remembers `gn-in:965d9024a1f0` = away-desk · -5 coins · Ofir +1 (bond) · keeps “Your away ticket stub: Red Bull Salzburg 2-3 Hapoel Tel Aviv” in the Box
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
-  - The dial between two stations until the voice comes clear.
-  - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
+  - The dial between two stations until the voice comes clear, from a ground a long way off.
+  - after the game: clean “Clear as a bell, all the way from there.” · scrappy “Crackle, then the roar of a few thousand of ours. Enough.” · missed “Static at the worst moment. The street told you before the radio did.”
   - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = 965d9024a1f0 · the life remembers `gn-day:965d9024a1f0` = 1:1 · the life remembers `gn-age:965d9024a1f0` = 32 · the life remembers `gn-with:965d9024a1f0` = crew
-
-- **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
-  - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
-  - A hundred others without tickets, reading the game off the roar.
-  - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
-  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = 965d9024a1f0 · the life remembers `gn-day:965d9024a1f0` = 1:1 · the life remembers `gn-age:965d9024a1f0` = 32 · the life remembers `gn-with:965d9024a1f0` = crew
 
 #### The morning after · a European night · age 32 · morning
 
@@ -6878,38 +6709,25 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 - **YouTube (the match):** no recorded link of this match.
 - **Our film about the club (not about this night):** https://www.youtube.com/watch?v=ckPwO6Xr8sI — “Five Days in May: Hapoel Tel Aviv’s Double” (recorded in `scripts/football-stories/channel/shorts-2026-11-02.json`)
 
-#### The build-up · a night of goals · age 35 · night
+#### The build-up · a night of goals, away · age 35 · night
 
 > **HOOK (countdown):** *Seven days to go. Six. Five. Four. Three…*
-> *All week the street talks about one thing: a night of goals against Hapoel Ramat HaSharon.*
+> *All week the street talks about one thing: a night of goals away at Hapoel Ramat HaSharon.*
 > *Nobody to ring. It doesn’t matter. A night like this, you go anyway.*
-> *26 October 2013. The kind of night people talk about for years.*
+> *26 October 2013. A long way from home, the kind of night people talk about for years.*
 
-- **Pay at the gate and get behind the drum** — mini-game: `drum-tempo` (needs 3 coins)
-  - Your door. Then the corner, scarves already out. Then the kiosk, the paper under your arm. Then the gate, the steps, the stand.
-  - Under the stand, the drum already going. You find the beat.
-  - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
+- **Queue for the away allocation, and make the trip** — mini-game: `ticket-desk` (needs 5 coins)
+  - Your door. Then the corner, scarves already out. Then the stop, the last bus.
+  - The away end at Hapoel Ramat HaSharon: a fenced pen behind the goal, the home crowd on three sides.
+  - after the game: clean “One of the last away tickets. Two days on the road, and the away end behind the goal.” · scrappy “The last ticket in the allocation. You make the coach with a minute to spare.” · missed “The allocation sells out in front of you. You hear it at home, on the radio.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for a night of goals.” · the life remembers `gn-watch` = ab0ae968ec5c · the life remembers `gn-day:ab0ae968ec5c` = 1:1 · the life remembers `gn-age:ab0ae968ec5c` = 35 · the life remembers `gn-with:ab0ae968ec5c` = alone · the life remembers `gn-in:ab0ae968ec5c` = drum-tempo · -3 coins · keeps “Your ticket stub: Hapoel Ramat HaSharon 0-5 Hapoel Tel Aviv” in the Box
-
-- **Run for the last bus** — mini-game: `last-bus` (needs 1 coins)
-  - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
-  - The last bus, standing room only, scarves out of every window.
-  - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
-  - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = ab0ae968ec5c · the life remembers `gn-day:ab0ae968ec5c` = 1:1 · the life remembers `gn-age:ab0ae968ec5c` = 35 · the life remembers `gn-with:ab0ae968ec5c` = alone · -1 coins
+  - what stays: “Away for a night of goals.” · the life remembers `gn-watch` = ab0ae968ec5c · the life remembers `gn-day:ab0ae968ec5c` = 1:1 · the life remembers `gn-age:ab0ae968ec5c` = 35 · the life remembers `gn-with:ab0ae968ec5c` = alone · the life remembers `gn-in:ab0ae968ec5c` = away-desk · -5 coins · keeps “Your away ticket stub: Hapoel Ramat HaSharon 0-5 Hapoel Tel Aviv” in the Box
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
-  - The dial between two stations until the voice comes clear.
-  - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
+  - The dial between two stations until the voice comes clear, from a ground a long way off.
+  - after the game: clean “Clear as a bell, all the way from there.” · scrappy “Crackle, then the roar of a few thousand of ours. Enough.” · missed “Static at the worst moment. The street told you before the radio did.”
   - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = ab0ae968ec5c · the life remembers `gn-day:ab0ae968ec5c` = 1:1 · the life remembers `gn-age:ab0ae968ec5c` = 35 · the life remembers `gn-with:ab0ae968ec5c` = alone
-
-- **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
-  - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
-  - A hundred others without tickets, reading the game off the roar.
-  - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
-  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = ab0ae968ec5c · the life remembers `gn-day:ab0ae968ec5c` = 1:1 · the life remembers `gn-age:ab0ae968ec5c` = 35 · the life remembers `gn-with:ab0ae968ec5c` = alone
 
 #### The morning after · a night of goals · age 35 · morning
 
@@ -7109,38 +6927,25 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 - **YouTube (the match):** no recorded link of this match.
 - **Our film about the club (not about this night):** https://www.youtube.com/watch?v=ckPwO6Xr8sI — “Five Days in May: Hapoel Tel Aviv’s Double” (recorded in `scripts/football-stories/channel/shorts-2026-11-02.json`)
 
-#### The build-up · the final · age 48 · night
+#### The build-up · the final, away · age 48 · night
 
 > **HOOK (countdown):** *Days to go: five. Four. Three. Nobody sleeps properly any more…*
-> *All week the street talks about one thing: the final against Maccabi Tel Aviv.*
+> *All week the street talks about one thing: the final away at Maccabi Tel Aviv.*
 > *Nobody to ring. It doesn’t matter. A night like this, you go anyway.*
-> *29 October 2026. The kind of night people talk about for years.*
+> *29 October 2026. A long way from home, the kind of night people talk about for years.*
 
-- **Pay in, and take one photo of the night** — mini-game: `one-exposure` (needs 3 coins)
-  - Your door. Then the corner, scarves already out. Then the kiosk, the paper under your arm. Then the gate, the steps, the stand.
-  - One frame left on the roll. You wait for the moment.
-  - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
+- **Queue for the away allocation, and make the trip** — mini-game: `ticket-desk` (needs 5 coins)
+  - Your door. Then the corner, scarves already out. Then the stop, the last bus.
+  - The away end at Maccabi Tel Aviv: a fenced pen behind the goal, the home crowd on three sides.
+  - after the game: clean “One of the last away tickets. Two days on the road, and the away end behind the goal.” · scrappy “The last ticket in the allocation. You make the coach with a minute to spare.” · missed “The allocation sells out in front of you. You hear it at home, on the radio.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for the final.” · the life remembers `gn-watch` = hapoel-tel-aviv-daily-matc-n6hm45 · the life remembers `gn-day:hapoel-tel-aviv-daily-matc-n6hm45` = 1:1 · the life remembers `gn-age:hapoel-tel-aviv-daily-matc-n6hm45` = 48 · the life remembers `gn-with:hapoel-tel-aviv-daily-matc-n6hm45` = alone · the life remembers `gn-in:hapoel-tel-aviv-daily-matc-n6hm45` = one-exposure · -3 coins · keeps “Your ticket stub: Maccabi Tel Aviv 2–3 Hapoel Tel Aviv” in the Box
-
-- **Run for the last bus** — mini-game: `last-bus` (needs 1 coins)
-  - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
-  - The last bus, standing room only, scarves out of every window.
-  - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
-  - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = hapoel-tel-aviv-daily-matc-n6hm45 · the life remembers `gn-day:hapoel-tel-aviv-daily-matc-n6hm45` = 1:1 · the life remembers `gn-age:hapoel-tel-aviv-daily-matc-n6hm45` = 48 · the life remembers `gn-with:hapoel-tel-aviv-daily-matc-n6hm45` = alone · -1 coins
+  - what stays: “Away for the final.” · the life remembers `gn-watch` = hapoel-tel-aviv-daily-matc-n6hm45 · the life remembers `gn-day:hapoel-tel-aviv-daily-matc-n6hm45` = 1:1 · the life remembers `gn-age:hapoel-tel-aviv-daily-matc-n6hm45` = 48 · the life remembers `gn-with:hapoel-tel-aviv-daily-matc-n6hm45` = alone · the life remembers `gn-in:hapoel-tel-aviv-daily-matc-n6hm45` = away-desk · -5 coins · keeps “Your away ticket stub: Maccabi Tel Aviv 2–3 Hapoel Tel Aviv” in the Box
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
-  - The dial between two stations until the voice comes clear.
-  - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
+  - The dial between two stations until the voice comes clear, from a ground a long way off.
+  - after the game: clean “Clear as a bell, all the way from there.” · scrappy “Crackle, then the roar of a few thousand of ours. Enough.” · missed “Static at the worst moment. The street told you before the radio did.”
   - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = hapoel-tel-aviv-daily-matc-n6hm45 · the life remembers `gn-day:hapoel-tel-aviv-daily-matc-n6hm45` = 1:1 · the life remembers `gn-age:hapoel-tel-aviv-daily-matc-n6hm45` = 48 · the life remembers `gn-with:hapoel-tel-aviv-daily-matc-n6hm45` = alone
-
-- **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
-  - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
-  - A hundred others without tickets, reading the game off the roar.
-  - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
-  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = hapoel-tel-aviv-daily-matc-n6hm45 · the life remembers `gn-day:hapoel-tel-aviv-daily-matc-n6hm45` = 1:1 · the life remembers `gn-age:hapoel-tel-aviv-daily-matc-n6hm45` = 48 · the life remembers `gn-with:hapoel-tel-aviv-daily-matc-n6hm45` = alone
 
 #### The morning after · the final · age 48 · morning
 
@@ -8284,7 +8089,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.heist.was.gate`: “Outside the gate: you heard the roar before you knew whose it was.”
 - `story.heist.was.inside`: “Inside: elbows, sleeves, a roar. You saw it.”
 - `story.heist.was.radio`: “At the kiosk with the radio, the whole street leaning in.”
-- `story.heist.was.witness`: “Behind the counter. A customer came back from it and told you everything.”
+- `story.heist.was.witness`: “Behind the counter, the kiosk’s radio on the shelf beside you; a customer came back from it with the rest.”
 - `story.heist.word.ok`: “Tell Dad.”
 
 ### `story.hold`
