@@ -5,7 +5,7 @@ name: LIFE playtest
 on:
   workflow_dispatch:
   push:
-    branches-ignore: [main, 'life-playtest/**', 'life-city-bench/**']
+    branches-ignore: [main, 'precheck/**', 'life-studio/**', 'life-frames/**', 'life-playtest/**', 'life-city-bench/**']
     paths:
       - 'lib/life/**'
       - 'components/clubs/life/**'
