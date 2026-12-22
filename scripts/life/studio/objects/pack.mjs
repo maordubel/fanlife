@@ -34,10 +34,11 @@ function unyellow(d) {
     const k = 0.29 * hi / c; for (let q = 0; q < 3; q++) d[i + q] = hi - (hi - d[i + q]) * k
   }
 }
-/** the named nodes alone, through gltfpack */
+/** the named nodes alone, through gltfpack (the places on the map stay plain floats: packed ones need a transform that only
+ *  gltfpack's own materials carry, and these get theirs below) */
 function shapes(src, names, tmp) {
   const {g, bin} = read(src); g.scenes[0].nodes = g.nodes.flatMap((n, i) => names.includes(n.name) ? [i] : []); delete g.materials; for (const m of g.meshes) for (const p of m.primitives) delete p.material
-  write(tmp + '.in.glb', g, bin); execFileSync(GLTFPACK, ['-i', tmp + '.in.glb', '-o', tmp + '.out.glb', '-cc', '-kn', '-kv', '-vp', '14', '-vt', '12', '-vn', '8'], {stdio: 'ignore'}); return read(tmp + '.out.glb')
+  write(tmp + '.in.glb', g, bin); execFileSync(GLTFPACK, ['-i', tmp + '.in.glb', '-o', tmp + '.out.glb', '-cc', '-kn', '-kv', '-vp', '14', '-vtf', '-vn', '8'], {stdio: 'ignore'}); return read(tmp + '.out.glb')
 }
 const data = fs.existsSync(DATA) ? JSON.parse(fs.readFileSync(DATA, 'utf8')) : {}
 for (const r of recipes) {

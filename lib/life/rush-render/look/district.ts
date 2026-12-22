@@ -2022,6 +2022,7 @@ function overhead(x: DistrictCtx, G: THREE.Group, d: District, inWay: (q: V, r: 
   if (x.town !== 'other') {
     const list = placeScenes(d, {year: x.year, town: x.town, lite: x.lite, free: (q, r) => free(q, r) && !phones.some(p => Math.hypot(p.x - q.x, p.z - q.z) < 1), near, along: every})
     solidsOf(UNIT_BOX, list.map(p => ({x: p.x, y: 0.5, z: p.z, ry: p.ry, sx: p.w, sz: p.d}))); G.userData.scenes = list
+    if ((globalThis as {__lifePin?: boolean}).__lifePin) (globalThis as {__lifeScenes?: unknown}).__lifeScenes = list // the film script stands before one
     // the pupils' bicycles in the school's rack
     void THINGS.stand('bicycle', list.filter(p => p.use === 'school').flatMap(p => [-0.75, 0.15, 0.6].map(u => ({x: p.x + Math.cos(p.ry) * u + Math.sin(p.ry) * 0.35, z: p.z - Math.sin(p.ry) * u + Math.cos(p.ry) * 0.35, ry: p.ry + 0.06 * u}))))
     for (const use of new Set(list.map(p => p.use))) void THINGS.stand(use, list.filter(p => p.use === use).map(p => ({x: p.x, z: p.z, ry: p.ry})))
@@ -2167,6 +2168,7 @@ function dressKerbs(x: DistrictCtx, G: THREE.Group, d: District) {
   // a car being mended where it stands: two of the street's own, up on stands, the drums and the tools on the pavement side
   const mended = new Set((x.year ?? 1995) < 2005 && x.town !== 'other' ? coloured.filter(p => !d.route || segDist(d.route, p) < 40).sort((a, b) => byPlace(a, 3) - byPlace(b, 3)).slice(0, 2) : [])
   void THINGS.stand('garage', [...mended].map(p => { const ry = p.ry ?? 0, road = roadAt(d, p.x + Math.cos(ry) * 1.75, p.z - Math.sin(ry) * 1.75, 0.1); return {x: p.x, z: p.z, ry: ry + (road ? Math.PI : 0)} }))
+  if ((globalThis as {__lifePin?: boolean}).__lifePin) (globalThis as {__lifeParked?: unknown}).__lifeParked = coloured
   void FLEET.park(coloured.map(p => ({x: p.x, z: p.z, ry: p.ry ?? 0, y: mended.has(p) ? 0.2 : undefined})), [...drawnCars, ...G.children.filter(o => o.name === 'district-car-contact')])
   { // a bin by the wall, and every few the big green one on its wheels, its lid to the pavement
     const big = bins.filter(p => byPlace(p) < 0.3), small = bins.filter(p => byPlace(p) >= 0.3), can = new THREE.CylinderGeometry(0.5, 0.45, 1, 10), foot = (p: Put) => ({x: p.x, z: p.z, ry: p.ry})

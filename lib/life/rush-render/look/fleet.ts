@@ -67,7 +67,7 @@ export function createFleet(o: {parent: THREE.Object3D; plates?: boolean; gone?:
   })).then(l => { ready = l.length > 0 && l.every(Boolean); return ready })
   const paint = (hex: string) => new THREE.Color(o.banned(hex) ? '#8a8f99' : hex)
   const plates = platesOf(o, field, keep)
-  const movers: Item[] = [], kinds: FleetCar[] = []
+  const movers: (Item | undefined)[] = [], kinds: FleetCar[] = []
   const carOf = (i: number) => (kinds[i] ??= pickCar(mix, i * 3.7, i * 1.3).car)
   return {
     field, get ready() { return ready }, car: carOf,
@@ -81,7 +81,7 @@ export function createFleet(o: {parent: THREE.Object3D; plates?: boolean; gone?:
       for (const r of replaces) r.removeFromParent()
       return true
     },
-    begin() { for (const m of movers) m.off = true },
+    begin() { for (const m of movers) if (m) m.off = true },
     drive(i, x, z, ry, colour) {
       if (!ready) return
       let m = movers[i]
