@@ -1,0 +1,21 @@
+{
+ "asset": "home-flat",
+ "bake": 2048,
+ "samples": 64,
+ "lods": {
+  "0": {
+   "floor": 36,
+   "shell": 1784,
+   "glass": 36,
+   "dressing": 5157,
+   "furniture": 90000
+  },
+  "1": {
+   "floor": 36,
+   "shell": 1784,
+   "glass": 36,
+   "dressing": 5157,
+   "furniture": 37999
+  }
+ }
+}

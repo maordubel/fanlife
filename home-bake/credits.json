@@ -1,0 +1,66 @@
+[
+ {
+  "id": "ArmChair_01",
+  "file": "/tmp/src/ArmChair_01",
+  "name": "Arm Chair 01",
+  "author": "Kirill Sannikov",
+  "licence": "CC0 1.0",
+  "url": "https://polyhaven.com/a/ArmChair_01"
+ },
+ {
+  "id": "Ottoman_01",
+  "file": "/tmp/src/Ottoman_01",
+  "name": "Ottoman 01",
+  "author": "Caspian Fortune",
+  "licence": "CC0 1.0",
+  "url": "https://polyhaven.com/a/Ottoman_01"
+ },
+ {
+  "id": "Television_01",
+  "file": "/tmp/src/Television_01",
+  "name": "Television 01",
+  "author": "Gabriel Radić",
+  "licence": "CC0 1.0",
+  "url": "https://polyhaven.com/a/Television_01"
+ },
+ {
+  "id": "electric_stove",
+  "file": "/tmp/src/electric_stove",
+  "name": "Electric Stove",
+  "author": "Kuutti Siitonen",
+  "licence": "CC0 1.0",
+  "url": "https://polyhaven.com/a/electric_stove"
+ },
+ {
+  "id": "football",
+  "file": "/tmp/src/football",
+  "name": "Football",
+  "author": "Amal Kumar",
+  "licence": "CC0 1.0",
+  "url": "https://polyhaven.com/a/football"
+ },
+ {
+  "id": "painted_wooden_chair_01",
+  "file": "/tmp/src/painted_wooden_chair_01",
+  "name": "Painted Wooden Chair 01",
+  "author": "Kuutti Siitonen",
+  "licence": "CC0 1.0",
+  "url": "https://polyhaven.com/a/painted_wooden_chair_01"
+ },
+ {
+  "id": "painted_wooden_stool",
+  "file": "/tmp/src/painted_wooden_stool",
+  "name": "Painted Wooden Stool",
+  "author": "Kirill Sannikov",
+  "licence": "CC0 1.0",
+  "url": "https://polyhaven.com/a/painted_wooden_stool"
+ },
+ {
+  "id": "side_table_01",
+  "file": "/tmp/src/side_table_01",
+  "name": "Side Table 01",
+  "author": "James Ray Cock",
+  "licence": "CC0 1.0",
+  "url": "https://polyhaven.com/a/side_table_01"
+ }
+]
