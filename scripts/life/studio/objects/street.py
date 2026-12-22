@@ -66,7 +66,7 @@ def car(i, M, paint, n=0):
     for end, (y, z, lean) in (json.load(open(f'{OUT}/{i}.json')).get('plates') or {}).items(): plate(M, y, z, lean, (n % 4, row))
 
 
-ground('road', (.42, .4, .37) if not os.path.isdir(f'{SRC}/Asphalt026C') else (.8, .75, .7), .85, 3, (120, 60, .1), (0, 0, -.05), 'Asphalt026C')
+ground('road', (.42, .4, .37) if not os.path.isdir(f'{SRC}/asphalt_02') else (.8, .75, .7), .85, 3, (120, 60, .1), (0, 0, -.05), 'asphalt_02')
 sun = bpy.data.objects.new('sun', bpy.data.lights.new('sun', 'SUN')); sc.collection.objects.link(sun); sun.data.energy = 4.6; sun.data.angle = .012; sun.data.color = (1, .82, .62)
 w = bpy.data.worlds.new('w'); w.use_nodes = True; sc.world = w; t = w.node_tree; s = t.nodes.new('ShaderNodeTexSky'); s.sun_disc = False; s.sun_elevation = math.radians(24); s.sun_rotation = math.radians(230); t.links.new(s.outputs[0], t.nodes['Background'].inputs[0]); t.nodes['Background'].inputs[1].default_value = .32
 cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); sc.collection.objects.link(cam); sc.camera = cam

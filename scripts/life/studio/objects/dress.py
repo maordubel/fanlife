@@ -71,6 +71,8 @@ if p.get('lum'):  # a grey source: the paint is what is light and has no colour 
     _hi, _lo = C.max(-1), C.min(-1); paint *= step(p['lum'][0] * .7, p['lum'][0], lum(C)) * (1 - step(p.get('satmax', .3), p.get('satmax', .3) + .15, (_hi - _lo) / np.maximum(_hi, 1e-4)))
 if p.get('dark'): paint *= step(p['dark'] * .5, p['dark'], lum(C))
 if p.get('metal') is not None: paint *= 1 - step(p['metal'], p['metal'] + .2, metal)
+if R.get('brown'):  # a plastic handle in a loud warm colour becomes the wooden one of the years
+    hi, lo = C.max(-1), C.min(-1); w = (hi > .3) & ((hi - lo) / np.maximum(hi, 1e-4) > .72) & (C[..., 0] >= C[..., 1]) & (C[..., 1] > C[..., 0] * .22) & (C[..., 1] > C[..., 2]); C[w] = lum(C[w])[:, None] * np.array([1.45, .95, .55]) * .7
 if R.get('mute'):  # stickers and coloured fittings the source has on its trim
     w = on('trim') | on('chrome'); hi, lo = C.max(-1), C.min(-1); w &= (hi - lo) / np.maximum(hi, 1e-4) > R['mute']; C[w] = lum(C[w])[:, None] * np.array([1.06, 1, .92])
 y = lum(C); ref = np.median(y[paint > .8]) if (paint > .8).any() else .5
