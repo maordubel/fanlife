@@ -66,8 +66,10 @@ import {LeaveCard} from './LeaveCard'
 import {GIVE_TO, canGive, give, type GiveTo} from '@/lib/life/hood/give'
 import {CardBtn, LgCard} from './card/Card'
 import {ShopModal, type ShopMode} from './ShopModal'
-import {addToBasket, commit, kindFlag, itemOf, removeFromBasket, storeOf, type ShirtItem} from '@/lib/life/hood/stores'
-import {inShop, shopUse, type ShopId, type ShopSpot} from '@/lib/life/hood/places/shop'
+import {ShopFloor, type FloorApi} from './ShopFloor'
+import {openTo} from '@/lib/life/hood/merchants'
+import {commit, kindFlag, storeOf, type ShirtItem} from '@/lib/life/hood/stores'
+import {inShop, shopUse, type ShopId, type ShopSpot, type ShopUse} from '@/lib/life/hood/places/shop'
 import {venueUse, type VenueSpot} from '@/lib/life/hood/places/venue'
 import {atTicketOffice, ticketFlag, ticketUse} from '@/lib/life/hood/places/ticketOffice'
 import {swapHref, swapRail, wearReal, type RealShirt} from '@/lib/life/hood/swapRoom'
@@ -271,6 +273,9 @@ function strollOf(m: {age: number; level: unknown; share: number}, age: number, 
   return m.share
 }
 
+/** the shop's props whose use is a thing on a slot now: taken with his hands (ShopFloor.tsx), never a card */
+const FLOOR_USES: ReadonlySet<ShopUse> = new Set(['window', 'display', 'table', 'rack', 'hanger', 'price', 'scarves', 'caps'])
+
 export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, district = null, mark = null, seed = 1, time = 'dusk', clockAt, quality, reduced = false, probe, start = 'title', people = 'human', chapterAt}: HoodHostProps) {
   if(rehearsal){chapterAt=rehearsal;start='play'}
   const takeRef=useRef<HoodSave|null>(null)
@@ -368,11 +373,8 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
   /** the cast book's person beside him (castBook.ts): his meeting once, then a gesture that remembers it */
   const castSpotRef = useRef<CastSpot | null>(null)
   const [shopNow, setShopNow] = useState<{shop: ShopId; mode: ShopMode} | null>(null)
-  const [heldKey, setHeldKey] = useState<string | null>(null)
-  const [baskets, setBaskets] = useState<Record<ShopId, string[]>>({club: [], fanlife: []})
-  // the hanger he took a shirt from hangs empty while he holds it (bible §21); hung back, or bought, it is full again
-  useEffect(() => { const m = heldKey ? /^(club|fanlife):shirt:(\d+)$/.exec(heldKey) : null, sid = m ? m[1] as ShopId : null, y = m ? Number(m[2]) : null
-    const src = y !== null ? club.things?.kits.find(k => k.year === y)?.src ?? null : null; stageRef.current?.setShopHeld(src ? sid : null, src) }, [heldKey, club.things])
+  /** shopping on foot (ShopFloor.tsx): what he faces, holds and carries; the shell's 'store' screen holds the walk while a hand is busy */
+  const floorApi = useRef<FloorApi | null>(null), floorHit = useRef(false), floorBusy = useRef(false)
   // his HUD layout (hud.ts): thumb side, text size, how thick the glass is; the glass and the knock's length are read every frame
   const [hudPrefs, setHudPrefs] = useState<HudPrefs>(DEFAULT_HUD), hudPrefsRef = useRef<HudPrefs>(DEFAULT_HUD), knockOf = useRef(0), nearNow = useRef(false), underRef = useRef<number | null>(null), underK = useRef<(number | null)[]>([null, null, null])
   const [osReduced, setOsReduced] = useState(false), [touch, setTouch] = useState(false), [coarse, setCoarse] = useState(false)
@@ -987,6 +989,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
     if (u === 'bus') { const run = runRef.current, i = run ? busStopAt(run.sim.x, run.sim.z) : null; if (!busLine || i === null || busRef.current) return
       cue('click'); if (busLine.stops.length > 2) { setBusPick(i); return }
       boardBus(i, rideFrom(busLine, i, busGoal(), busCum).to); return }
+    if (u === 'shop' && floorHit.current) { floorApi.current?.use(); return }
     if (u === 'shop') { const s = shopSpotRef.current; if (s) operateShopThing(s.shop, s.spot); return }
     if (u === 'venue') { const s = venueSpotRef.current; if (s) operateVenueThing(s); return }
     // DUBEL and TUL (hood/pets.ts): a stroke, and a line that grows up with him
@@ -2459,7 +2462,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
       // What is not seen is not drawn. Behind a full panel (pause, map, bag, a story card) the street is a still: it is
       // drawn once and kept, so a menu never runs the phone hot. The title's slow crane is drawn every other frame.
       fno++
-      if ((isFull(scr) && !arenaRef.current) || document.hidden) { if (drawn === scr) return; drawn = scr } else { drawn = ''; if (isCrane(scr) && scr !== 'cutscene' && scr !== 'intro' && fno % 2) return }
+      if ((isFull(scr) && !arenaRef.current && !(scr === 'store' && floorBusy.current)) || document.hidden) { if (drawn === scr) return; drawn = scr } else { drawn = ''; if (isCrane(scr) && scr !== 'cutscene' && scr !== 'intro' && fno % 2) return }
       // the conversation as the picture plays it: who speaks, the line's feeling, the lips while the words are typed
       const tk = scr === 'dialogue' ? talkRef.current : null, tn = tk ? nodeOf(tk.script, tk.id) : null, feel = tn ? feelOf(tn) : null
       const a = ambRef.current
@@ -2678,14 +2681,14 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
     window.clearTimeout(timers.current.what); timers.current.what = window.setTimeout(() => setWhatOn(null), 9000)
   }
   const nearPerson = nearId ? w('hood.hud.talk.to', {name: names[nearId] ?? ''}) : null
-  const nearUse = useAt === 'bus' && busLine ? (() => { const i = busStopAt(run.sim.x, run.sim.z); if (i === null) return null; if (busLine.stops.length > 2) return w('hood.bus.board'); const to = busLine.stops[rideFrom(busLine, i, busGoal(), busCum).to]!; return w('hood.bus.take', {stop: to.name ?? hoodWord('hood.bus.stop')}) })() : useAt === 'car' && carRef.current ? (() => { const cr = carRef.current!, k = String(kmh(cr.car.v)); return cr.driving ? w(Math.abs(cr.car.v) < 0.8 ? 'hood.car.out' : 'hood.car.moving', {kmh: k}) : w(mayDrive(play.state.flags) ? (carOwner(play.state.flags) === 'own' ? 'hood.car.drive.own' : 'hood.car.drive') : 'hood.car.look') })() : useAt === 'cast' && castSpotRef.current ? (() => { const id = castSpotRef.current.id, c = castEntry(id), f = c ? storyFor(id) : null; return f ? ('drama' in f ? w('dr.see', {name: castNameOf(id), title: w(`dr.${f.drama}.title`)}) : w('dr.see.street', {name: castNameOf(id)})) : c && castMeet(c, play.state.flags).kind === 'scene' ? w(`hood.scene.cb-${id}.see`, {name: castNameOf(id)}) : w('hood.cb.greet', {name: castNameOf(id)}) })() : useAt === 'shop' && shopSpotRef.current ? w(shopSpotRef.current.shop === 'fanlife' && shopSpotRef.current.spot.use === 'curtain' ? 'hood.swap.use' : `hood.shop.use.${shopSpotRef.current.spot.use}`) : useAt === 'venue' && venueSpotRef.current ? w('hood.venue.use', {what: w(`hood.venue.${venueSpotRef.current.id}`)}) : useAt === 'dog' || useAt === 'cat' ? w('hood.pet.use', {name: w(`hood.pet.${useAt === 'dog' ? 'dubel' : 'tul'}.name`)}) : useAt === 'bread' ? w('hood.bread.use') : useAt === 'camera' ? w(shooting ? 'hood.frame.press' : 'hood.frame.use') : useAt === 'display' ? w(lifting ? 'hood.display.press' : 'hood.display.use') : useAt === 'scene' && sceneNow === 'the-eye' ? w('hood.eye.see') : useAt === 'scene' && sceneNow === 'the-list' ? w('hood.trip.see') : useAt === 'chant' ? w(chanting ? 'hood.chant.keep' : 'hood.chant.use') : useAt === 'ball' ? w('hood.threshold.pass') : useAt === 'scene' ? (sceneNow ? w(`hood.scene.${sceneNow}.see`) : null) : useAt === 'court' ? w(gameOn ? 'hood.court.shoot' : 'hood.court.use') : useAt === 'desk' || useAt === 'swap' || useAt === 'bell' ? w(`hood.school.use.${useAt}`) : useAt ? w(useAt === 'table' && !morningAfter({age: play.state.age, done: play.state.done, nights, flags: play.state.flags}) ? (captionFor({age: play.state.age, done: play.state.done, nights, flags: play.state.flags}) ? 'hood.home.use.caption' : 'hood.home.use.table.none') : useAt === 'radio' && tuning ? 'hood.home.use.tune' : `hood.home.use.${useAt}`) : null
+  const nearUse = useAt === 'bus' && busLine ? (() => { const i = busStopAt(run.sim.x, run.sim.z); if (i === null) return null; if (busLine.stops.length > 2) return w('hood.bus.board'); const to = busLine.stops[rideFrom(busLine, i, busGoal(), busCum).to]!; return w('hood.bus.take', {stop: to.name ?? hoodWord('hood.bus.stop')}) })() : useAt === 'car' && carRef.current ? (() => { const cr = carRef.current!, k = String(kmh(cr.car.v)); return cr.driving ? w(Math.abs(cr.car.v) < 0.8 ? 'hood.car.out' : 'hood.car.moving', {kmh: k}) : w(mayDrive(play.state.flags) ? (carOwner(play.state.flags) === 'own' ? 'hood.car.drive.own' : 'hood.car.drive') : 'hood.car.look') })() : useAt === 'cast' && castSpotRef.current ? (() => { const id = castSpotRef.current.id, c = castEntry(id), f = c ? storyFor(id) : null; return f ? ('drama' in f ? w('dr.see', {name: castNameOf(id), title: w(`dr.${f.drama}.title`)}) : w('dr.see.street', {name: castNameOf(id)})) : c && castMeet(c, play.state.flags).kind === 'scene' ? w(`hood.scene.cb-${id}.see`, {name: castNameOf(id)}) : w('hood.cb.greet', {name: castNameOf(id)}) })() : useAt === 'shop' && floorHit.current ? w('hood.floor.use') : useAt === 'shop' && shopSpotRef.current ? w(shopSpotRef.current.shop === 'fanlife' && shopSpotRef.current.spot.use === 'curtain' ? 'hood.swap.use' : `hood.shop.use.${shopSpotRef.current.spot.use}`) : useAt === 'venue' && venueSpotRef.current ? w('hood.venue.use', {what: w(`hood.venue.${venueSpotRef.current.id}`)}) : useAt === 'dog' || useAt === 'cat' ? w('hood.pet.use', {name: w(`hood.pet.${useAt === 'dog' ? 'dubel' : 'tul'}.name`)}) : useAt === 'bread' ? w('hood.bread.use') : useAt === 'camera' ? w(shooting ? 'hood.frame.press' : 'hood.frame.use') : useAt === 'display' ? w(lifting ? 'hood.display.press' : 'hood.display.use') : useAt === 'scene' && sceneNow === 'the-eye' ? w('hood.eye.see') : useAt === 'scene' && sceneNow === 'the-list' ? w('hood.trip.see') : useAt === 'chant' ? w(chanting ? 'hood.chant.keep' : 'hood.chant.use') : useAt === 'ball' ? w('hood.threshold.pass') : useAt === 'scene' ? (sceneNow ? w(`hood.scene.${sceneNow}.see`) : null) : useAt === 'court' ? w(gameOn ? 'hood.court.shoot' : 'hood.court.use') : useAt === 'desk' || useAt === 'swap' || useAt === 'bell' ? w(`hood.school.use.${useAt}`) : useAt ? w(useAt === 'table' && !morningAfter({age: play.state.age, done: play.state.done, nights, flags: play.state.flags}) ? (captionFor({age: play.state.age, done: play.state.done, nights, flags: play.state.flags}) ? 'hood.home.use.caption' : 'hood.home.use.table.none') : useAt === 'radio' && tuning ? 'hood.home.use.tune' : `hood.home.use.${useAt}`) : null
   const placeName = place ? w(`hood.place.${place}`) : null
   const screen = shell.screen
   // the cold open is a picture of people (film.ts), so it is shown clean; with reduced motion it stays the soft crane
   const hudNear = kick ? w(shoot ? 'hood.hud.shoot' : 'hood.hud.kick') : nearPerson ?? nearUse ?? (feelHudV?.find && run.level.searches.some((q, i) => q.for === run.sim.step && !run.sim.searched[i] && Math.hypot(q.x - run.sim.x, q.z - run.sim.z) < 1.15) ? w('feel.find.search') : null)
   nearNow.current = !!hudNear
   // (the wall in the street is painted ON the picture: it is never dimmed behind its own controls — playtest r5 found the piece blurred out)
-  const lookV = screen === 'title' || screen === 'name' || (screen === 'intro' && reducedEff) || screen === 'boot' ? 'title' : isFull(screen) && !(screen === 'spray' && sprayWorld) ? 'dim' : 'none'
+  const lookV = screen === 'title' || screen === 'name' || (screen === 'intro' && reducedEff) || screen === 'boot' ? 'title' : isFull(screen) && !(screen === 'spray' && sprayWorld) && !(screen === 'store' && !shopNow) ? 'dim' : 'none'
   const introLines = COLD_OPEN.lines.map(k => w(k)), outroLines = [1, 2].map(n => w(`hood.outro.${n}`))
   const onIntroBeat = (i: number) => { const r = runRef.current!; r.sim.x = 0; r.sim.z = INTRO_Z[i] ?? INTRO_Z[0]!; r.sim.vx = 0; r.sim.vz = 0 }
   const clubHref = `/clubs/${club.id}`
@@ -2746,11 +2749,11 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
   const wardDo = (f: (st: WardState) => Record<string, string | number | boolean> | Readonly<Record<string, string | number | boolean>>) => { const r = wardRef.current; if (!r) return
     setPlay({...playRef.current, state: {...playRef.current.state, flags: {...f(r.state)}}}); window.setTimeout(persist, 0) }
   /* the two shops in the street (places/shop.ts, stores.ts): what he can use where he stands, and what it opens */
-  // walking out of the shop with a preview in hand puts it back on its hanger (nothing leaves unpaid)
-  useEffect(() => { if (!heldKey) return; const id = window.setInterval(() => { const r = runRef.current, sh = level.hood?.shops; if (r && sh && !inShop(sh.club, r.sim.x, r.sim.z) && !inShop(sh.fanlife, r.sim.x, r.sim.z)) setHeldKey(null) }, 1000); return () => window.clearInterval(id) }, [heldKey, level])
   function shopSpotAt(x: number, z: number): boolean {
     const sh = level.hood?.shops; let found: {shop: ShopId; spot: ShopSpot} | null = null
-    if (sh) for (const id of ['club', 'fanlife'] as const) { const s = shopUse(sh[id], x, z); if (s && s.use !== 'door') { found = {shop: id, spot: s}; break } }
+    // a thing on a shelf he faces owns the press (ShopFloor.tsx)
+    floorHit.current = !!floorApi.current?.facing(); if (floorHit.current) return true
+    if (sh) for (const id of ['club', 'fanlife'] as const) { const s = shopUse(sh[id], x, z); if (s && s.use !== 'door' && !FLOOR_USES.has(s.use)) { found = {shop: id, spot: s}; break } }
     shopSpotRef.current = found; return !!found
   }
   /** the bible's props in the places that were already there (places/fixtures.ts): offered after the place's own uses */
@@ -2823,18 +2826,13 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
     setLeave({href: `${clubHref}/history`, saved, kind: 'archive'})
   }
   function operateShopThing(shop: ShopId, spot: ShopSpot) {
-    const store = storeOf(shop, shopCtx()), first = store.window?.item.key ?? store.wall[0]?.key ?? store.accessories[0]?.key ?? null
     cue('click')
     switch (spot.use) {
-      case 'window': case 'display': case 'table': case 'rack': case 'hanger': case 'price': if (first) openShop(shop, {m: 'inspect', key: spot.use === 'rack' || spot.use === 'hanger' ? store.wall[0]?.key ?? first : first}); return
-      case 'scarves': openShop(shop, {m: 'inspect', key: `${shop}:acc:scarf`}); return
-      case 'caps': openShop(shop, {m: 'inspect', key: `${shop}:acc:cap`}); return
-      case 'mirror': case 'fit-mirror': case 'hook': case 'fit-bench': openShop(shop, {m: 'fitting'}); return
-      case 'return': case 'tray': setHeldKey(null); openShop(shop, {m: 'note', key: 'hood.shop.note.returned'}); return
+      case 'mirror': case 'fit-mirror': case 'hook': case 'fit-bench': floorApi.current?.open(shop, 'mirror'); return
+      case 'register': case 'bag': case 'receipt': case 'tray': case 'return': floorApi.current?.open(shop, 'counter'); return
+      case 'terminal': if (openTo('fanlife-real', playRef.current.state.age) && shop === 'fanlife') { floorApi.current?.open(shop, 'terminal'); return } floorApi.current?.open(shop, 'counter'); return
       case 'frame': openShop(shop, {m: 'heritage', i: 0}); if (shop === 'club') openPhoto(0); return
       case 'case': case 'tickets': case 'model': case 'album': case 'label': openShop(shop, {m: 'heritage', i: 0}); return
-      case 'register': case 'bag': case 'terminal': openShop(shop, {m: 'bag'}); return
-      case 'receipt': openShop(shop, {m: 'note', key: 'hood.shop.note.receipt'}); return
       // the FAN LIFE store's curtain is the Swap Room's: his real closet from the site on the rails (swapRoom.ts)
       case 'curtain': if (shop === 'fanlife') { openShop(shop, {m: 'swap'}); loadSwap(); return } openShop(shop, {m: 'note', key: 'hood.shop.note.curtain'}); return
       case 'sign': openShop(shop, {m: 'note', key: 'hood.shop.note.sign'}); return
@@ -2843,14 +2841,13 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
     }
   }
   /** U25 confirmed: one transaction — the shirts, what kind each is, the money — then saved; never a partial purchase */
-  function payShop(shop: ShopId) {
-    const r = wardRef.current; if (!r) return
-    const store = storeOf(shop, shopCtx()), out = commit(baskets[shop], store, r.state); if (!out) return
+  function payShop(shop: ShopId, keys: readonly string[]): boolean {
+    const r = wardRef.current; if (!r) return false
+    const store = storeOf(shop, shopCtx()), out = commit(keys, store, r.state); if (!out) return false
     const st = playRef.current.state
     shirtsRef.current = out.bought; setShirts(out.bought)
     setPlay({...playRef.current, state: {...st, money: out.money, flags: out.flags}})
-    setBaskets(b => ({...b, [shop]: []})); setShopNow({shop, mode: {m: 'note', key: 'hood.shop.bought'}}); cue('reveal')
-    window.setTimeout(persist, 0)
+    window.setTimeout(persist, 0); return true
   }
   const [wearK, setWearK] = useState<KitWear | null>(null)
   useEffect(() => { let on = true; if (wornY === null) { setWearK(null); return }
@@ -3153,15 +3150,21 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
         signs={{ground: club.skin.stadium ?? null, end: null}} date={(on, y) => (on ? slateDate(on) : String(y))} sound={{play: cue, loop: (id, n, l) => { if (soundOn.current) soundRef.current?.loop(id, n, l) }}} onDone={endCine} />}
       {screen === 'film' && glass && <Film w={w} still={filmStill} scarf={{p: club.skin.p, s: club.skin.s}} glass={glass} shirt={(k => k ? {src: k.src, season: k.season} : null)(filmRef.current?.id === 'last-shot' ? nowKit : shirt)} crest={club.things?.crest ?? null} night={filmNight} goal={filmGoal} title={filmTitle?.title ?? null} bill={filmTitle?.bill ?? null} narr={narr?.text ?? null} narrKey={narr?.key ?? null} onSkip={endFilm} />}
       {screen === 'cupboard' && <Cupboard rounds={archiveBreak('cupboard',null)} w={w} c={cup} memories={Object.keys(play.state.flags).filter(k => k.startsWith('memory:') && play.state.flags[k]).map(k => ({id: k.slice(7), title: w(`story.m.${k.slice(7)}.title`)}))} given={Object.entries(play.state.flags).flatMap(([k, v]) => k.startsWith('gift:') && typeof v === 'string' ? [{thing: k.slice(5), to: names[v as PersonId] ?? w(`hood.who.${v}`)}] : [])} crest={club.things?.crest ?? null} art={id => workerProp(`keep:${id}`)} links={{album: '/album', kits: `${clubHref}/kit-archive`, archive: `${clubHref}/history`}} onBuy={onBuy} onFilm={id => playFilm(id, null)} onClose={() => { setAtKiosk(false); go({t: 'back'}) }} onTab={to => { setAtKiosk(false); go({t: 'open', to}) }} ward={ward} kiosk={atKiosk ? kioskWindow(club.things, wardState, play.state.money, play.state.week) : null} onWear={y => wardDo(st => chooseShirt(club.things, st, y))} onLucky={y => wardDo(st => setLucky(club.things, st, y))} onRetire={y => wardDo(st => retireShirt(club.things, st, y))} onAgain={y => wardDo(st => wearAgain(st, y))} realShop={realShopOf(club.id, play.state.age)} onRealShop={() => { const href = realShopOf(club.id, play.state.age); if (href) setLeave({href, saved: persist(true)}) }} canGive={id => canGive(play.state, id)} onGive={id => setGiving({thing: id, to: null})} />}
-      {screen === 'store' && shopNow && (() => { const sid = shopNow.shop, store = storeOf(sid, shopCtx()), held = heldKey ? itemOf(store, heldKey) : null, wornK = ward.worn !== null ? store.wall.find(x => x.kit.year === ward.worn) ?? null : null
-        return <ShopModal w={w} store={store} mode={shopNow.mode} held={held} wearing={wornK ? {...wornK, owned: true} as ShirtItem : null} basket={baskets[sid]}
-          onMode={m => setShopNow({shop: sid, mode: m})} onAdd={k => setBaskets(b => ({...b, [sid]: addToBasket(b[sid], store, k)}))} onRemove={k => setBaskets(b => ({...b, [sid]: removeFromBasket(b[sid], k)}))}
-          onHold={y => wardDo(stt => { const h = reserveShirt(club.things, stt, playRef.current.state.money, playRef.current.state.week, playRef.current.state.day, y); return h ? {...stt.flags, ...h} : stt.flags })}
-          onHeld={setHeldKey} onEquip={y => { wardDo(stt => chooseShirt(club.things, stt, y)); setHeldKey(null); closeShop() }}
-          onConfirm={() => payShop(sid)} onArchive={() => setLeave({href: `${clubHref}/history`, saved: persist(true), kind: 'archive'})}
-          onReal={() => { const href = realShopOf(club.id, play.state.age); if (href) setLeave({href, saved: persist(true), kind: 'shop'}) }} onClose={closeShop} printOf={y => readPrint(play.state.flags, y)} onPrint={(y, p) => wardDo(stt => applyPrint(stt.flags, y, p))} myName={shell.name} onPhoto={sid === 'club' ? openPhoto : undefined}
+      {screen === 'store' && shopNow && (() => { const sid = shopNow.shop, store = storeOf(sid, shopCtx()), wornK = ward.worn !== null ? store.wall.find(x => x.kit.year === ward.worn) ?? null : null
+        return <ShopModal w={w} store={store} mode={shopNow.mode} held={null} wearing={wornK ? {...wornK, owned: true} as ShirtItem : null} basket={[]}
+          onMode={m => { if (m.m === 'inspect' || m.m === 'bag' || m.m === 'confirm' || m.m === 'fitting') closeShop(); else setShopNow({shop: sid, mode: m}) }} onAdd={() => undefined} onRemove={() => undefined} onHold={() => undefined} onHeld={() => undefined}
+          onEquip={y => { wardDo(stt => chooseShirt(club.things, stt, y)); closeShop() }} onConfirm={() => undefined} onArchive={() => setLeave({href: `${clubHref}/history`, saved: persist(true), kind: 'archive'})}
+          onReal={() => undefined} onClose={closeShop} printOf={y => readPrint(play.state.flags, y)} onPrint={(y, p) => wardDo(stt => applyPrint(stt.flags, y, p))} myName={shell.name} onPhoto={sid === 'club' ? openPhoto : undefined}
           swap={swapItems ? {s: swapItems.s, view: swapRail(club.things, swapItems.items, wardState)} : null} onWearReal={y => { wardDo(stt => wearReal(club.things, stt, y)); cue('stamp-new') }}
           onSwapLink={swapHref(play.state.age) ? () => { const href = swapHref(play.state.age); if (href) setLeave({href, saved: persist(true), kind: 'shop'}) } : undefined} /> })()}
+      {ready && level.hood?.shops && (screen === 'playing' || (screen === 'store' && !shopNow)) && !world && <ShopFloor w={w} lang={langEff} plans={level.hood.shops} things={club.things} skin={club.skin} age={play.state.age} born={wardState?.born ?? club.born ?? 1986} playing={screen === 'playing'} covered={!!shopNow || !!leave || !!archiveP} reduced={reducedEff}
+        stage={() => stageRef.current} at={() => runRef.current?.sim ?? null} store={id => storeOf(id, shopCtx())} api={floorApi}
+        onHold={v => { floorBusy.current = v; if (v) { act.current = false; if (shellRef.current.screen === 'playing') go({t: 'open', to: 'store'}) } else if (shellRef.current.screen === 'store' && !shopNow) go({t: 'back'}) }}
+        onWalk={to => { walkInRef.current = to }} onPay={payShop}
+        onReserve={y => wardDo(stt => { const h = reserveShirt(club.things, stt, playRef.current.state.money, playRef.current.state.week, playRef.current.state.day, y); return h ? {...stt.flags, ...h} : stt.flags })}
+        onWear={y => wardDo(stt => chooseShirt(club.things, stt, y))} onArchive={() => setLeave({href: `${clubHref}/history`, saved: persist(true), kind: 'archive'})} onPrint={(shop, key) => openShop(shop, {m: 'print', key})}
+        onLeave={href => setLeave({href, saved: persist(true), kind: 'shop'})} cue={cue}
+        say={text => { window.clearTimeout(timers.current.voice); setVoice({id: ++bannerId.current, text}); timers.current.voice = window.setTimeout(() => setVoice(null), OPEN.voiceMs) }} />}
       {screen === 'store' && archiveP && !leave && <ArchivePreview w={w} preview={archiveP} onChange={setArchiveP} onClose={() => setArchiveP(null)} onFull={leaveForArchive} onShown={() => { try { localStorage.removeItem(TICKET_KEY(club.id)) } catch { /* spent anyway */ } }} />}
       {photoMode && screen === 'playing' && <div className="z-[60]" data-life="hood-photo" style={{position: 'fixed', insetInline: 0, insetBlockEnd: 'calc(16px + env(safe-area-inset-bottom))', display: 'flex', justifyContent: 'center', gap: 12}}>
         {shot ? <a className="min-h-tap" href={shot} download={`life-${club.id}.jpg`} data-life="hood-photo-save" style={{display: 'grid', placeItems: 'center', minBlockSize: 48, paddingInline: 18, borderRadius: 24, background: 'var(--lg-accent)', color: 'var(--lg-on-accent)', fontWeight: 800}}>{w('hood.photo.save')}</a> : null}

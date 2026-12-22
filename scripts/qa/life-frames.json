@@ -1,9 +1,120 @@
 {
-  "frames": [
-    {"name": "390-he-two", "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=16:30&chapter=the-way-in", "lang": "he", "screen": 2, "js": "(p=>({x:p.x+.9,z:p.z+1.1,heading:Math.PI*1.2}))(H.level.hood.people.find(p=>p.id==='dad'))", "wait": 4500, "talk": {"say": {"who": "dad", "key": "story.s.the-way-in.dad"}, "n": 5}},
-    {"name": "390-he-choice", "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=16:30&chapter=open-radio", "lang": "he", "screen": 2, "js": "(p=>({x:p.x+.9,z:p.z+1.1,heading:Math.PI*1.2}))(H.level.hood.people.find(p=>p.id==='dad'))", "wait": 4500, "talk": {"say": {"who": "dad", "offer": true}, "n": 5}},
-    {"name": "1366-en-two", "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=16:30&chapter=the-way-in", "lang": "en", "w": 1366, "h": 768, "js": "(p=>({x:p.x+.9,z:p.z+1.1,heading:Math.PI*1.2}))(H.level.hood.people.find(p=>p.id==='dad'))", "wait": 4500, "talk": {"say": {"who": "dad", "offer": true}, "n": 4}},
-    {"name": "390-en-phone", "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=16:30&chapter=open-radio", "lang": "en", "screen": 2, "js": "(p=>({x:p.x+.9,z:p.z+1.1,heading:Math.PI*1.2}))(H.level.hood.people.find(p=>p.id==='dad'))", "wait": 4500, "talk": {"say": {"conv": "u-cancel", "branch": 0}, "n": 4}},
-    {"name": "390-he-remark", "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=16:30&chapter=open-radio", "lang": "he", "screen": 2, "js": "(()=>{const a=window.__hoodShell.amb(),s=a.spots.find(q=>q.id==='kiosk'&&q.lines.length)??a.spots.find(q=>q.lines.length);a.captions=[{id:++a.n,spot:s.id,key:s.lines[0],t0:a.t,until:a.t+9999}];return {x:s.x+1.4,z:s.z+3.2,heading:Math.PI*1.1}})()", "wait": 4500, "calm": true}
-  ]
+ "frames": [
+  {
+   "name": "390-he-two",
+   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=16:30&chapter=the-way-in",
+   "lang": "he",
+   "screen": 2,
+   "js": "(p=>({x:p.x+.9,z:p.z+1.1,heading:Math.PI*1.2}))(H.level.hood.people.find(p=>p.id==='dad'))",
+   "wait": 4500,
+   "talk": {
+    "say": {
+     "who": "dad",
+     "key": "story.s.the-way-in.dad"
+    },
+    "n": 5
+   }
+  },
+  {
+   "name": "390-he-choice",
+   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=16:30&chapter=open-radio",
+   "lang": "he",
+   "screen": 2,
+   "js": "(p=>({x:p.x+.9,z:p.z+1.1,heading:Math.PI*1.2}))(H.level.hood.people.find(p=>p.id==='dad'))",
+   "wait": 4500,
+   "talk": {
+    "say": {
+     "who": "dad",
+     "offer": true
+    },
+    "n": 5
+   }
+  },
+  {
+   "name": "1366-en-two",
+   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=16:30&chapter=the-way-in",
+   "lang": "en",
+   "w": 1366,
+   "h": 768,
+   "js": "(p=>({x:p.x+.9,z:p.z+1.1,heading:Math.PI*1.2}))(H.level.hood.people.find(p=>p.id==='dad'))",
+   "wait": 4500,
+   "talk": {
+    "say": {
+     "who": "dad",
+     "offer": true
+    },
+    "n": 4
+   }
+  },
+  {
+   "name": "phone-he",
+   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=16:30",
+   "screen": 2,
+   "lang": "he",
+   "js": "(p=>({x:p.hooks[1].x+Math.sin(p.hooks[1].face)*0.95,z:p.hooks[1].z+Math.cos(p.hooks[1].face)*0.95,heading:p.hooks[1].face+Math.PI}))(H.level.hood.shops.fanlife)",
+   "wait": 3000,
+   "steps": [
+    {
+     "js": "S.patch({age:22,money:30})",
+     "wait": 25000
+    },
+    {
+     "js": "const p=H.level.hood.shops.fanlife,s=H.sim,q=p.hooks[1],f=q.face;s.x=q.x+Math.sin(f)*0.95;s.z=q.z+Math.cos(f)*0.95;s.heading=f+Math.PI",
+     "wait": 8000
+    },
+    {
+     "js": "window.dispatchEvent(new KeyboardEvent('keydown',{code:'KeyE'}));setTimeout(()=>window.dispatchEvent(new KeyboardEvent('keyup',{code:'KeyE'})),150)",
+     "wait": 9000
+    },
+    {
+     "click": "[data-life=\"hood-floor-btn-arm-in\"]",
+     "wait": 6000
+    },
+    {
+     "click": "[data-life=\"hood-floor-btn-counter\"]",
+     "wait": 26000,
+     "shot": "4-till"
+    }
+   ]
+  },
+  {
+   "name": "desktop",
+   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=16:30",
+   "w": 1366,
+   "h": 768,
+   "js": "(p=>({x:p.hooks[1].x+Math.sin(p.hooks[1].face)*0.95,z:p.hooks[1].z+Math.cos(p.hooks[1].face)*0.95,heading:p.hooks[1].face+Math.PI}))(H.level.hood.shops.fanlife)",
+   "wait": 3000,
+   "steps": [
+    {
+     "js": "S.patch({age:22,money:30})",
+     "wait": 50000
+    },
+    {
+     "js": "const p=H.level.hood.shops.fanlife,s=H.sim,q=p.hooks[1],f=q.face;s.x=q.x+Math.sin(f)*0.95;s.z=q.z+Math.cos(f)*0.95;s.heading=f+Math.PI",
+     "wait": 20000
+    },
+    {
+     "js": "window.dispatchEvent(new KeyboardEvent('keydown',{code:'KeyE'}));setTimeout(()=>window.dispatchEvent(new KeyboardEvent('keyup',{code:'KeyE'})),150)",
+     "wait": 20000
+    },
+    {
+     "click": "[data-life=\"hood-floor-btn-arm-in\"]",
+     "wait": 12000
+    },
+    {
+     "click": "[data-life=\"hood-floor-btn-counter\"]",
+     "wait": 60000
+    },
+    {
+     "click": "[data-life=\"hood-floor-btn-pay\"]",
+     "wait": 15000
+    },
+    {
+     "click": "[data-life=\"hood-floor-btn-bagit\"]",
+     "wait": 25000,
+     "shot": "5-bag"
+    }
+   ]
+  }
+ ]
 }

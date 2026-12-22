@@ -3,7 +3,7 @@
  * The list is scripts/qa/life-frames.json; changing it on a branch films it ("LIFE frames"), and the pictures land on the
  * branch `life-frames/<branch>` and as an artifact.
  *
- * One frame: {name, query, w?, h?, screen?, dpr?, js?, wait?, ui?, free?, start?, lang?, play?, open?, talk?}
+ * One frame: {name, query, w?, h?, screen?, dpr?, js?, steps?, wait?, ui?, free?, start?, lang?, play?, open?, talk?}
  *   query   what follows /qa/life-world? (club, chapter, clock, quality …)
  *   screen  the screen's own pixels per CSS pixel (3 on an iPhone); dpr: what the game is told, when it must differ
  *   js      an expression run in the page that returns {x, z, heading}: where he stands (H is window.__hood)
@@ -15,11 +15,14 @@
  *   ui      false hides everything over the picture
  *   start   'title' stays on the game's title (the street is played otherwise)
  *   open    a selector pressed at the end (the map, the bag)
+ *   steps   what is done next on the same page, in order: {js?, click?, drag?, wait?, shot?}; js runs with H and S (__hoodShell),
+ *           click is a CSS selector pressed in the page, drag is [x0, y0, x1, y1] on the glass, shot names a picture;
+ *           with steps only their shots are taken
  *   free    false keeps a conversation that opened by itself (it is closed otherwise, because it turns the lens)
  * The sharpness governor is pinned: a software renderer's frame times say nothing about a phone's.
  */
 import {spawn} from 'node:child_process'
-import {mkdirSync, mkdtempSync, readFileSync, writeFileSync} from 'node:fs'
+import {cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import path from 'node:path'
 import {chromium} from 'playwright'
@@ -28,7 +31,10 @@ const KEY = 'qa-owner-key-1234567890', port = '3217', base = `http://localhost:$
 const out = process.env.QA_OUT || '/tmp/life-frames'; mkdirSync(out, {recursive: true})
 const list = JSON.parse(readFileSync(new URL('./life-frames.json', import.meta.url), 'utf8')).frames
 const sleep = ms => new Promise(r => setTimeout(r, ms))
-const server = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '-p', port], {env: {...process.env, FAN_LIFE_ADMIN_KEY: KEY, FAN_LIFE_DATA_DIR: mkdtempSync(path.join(tmpdir(), 'fanlife-f-'))}, stdio: 'ignore'})
+// what a frame needs of the site's own data (the shop's public products): scripts/qa/life-frames-data, copied, never written to
+const dataDir = mkdtempSync(path.join(tmpdir(), 'fanlife-f-')), seed = new URL('./life-frames-data', import.meta.url)
+if (existsSync(seed)) cpSync(seed, dataDir, {recursive: true})
+const server = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '-p', port], {env: {...process.env, FAN_LIFE_ADMIN_KEY: KEY, FAN_LIFE_DATA_DIR: dataDir}, stdio: 'ignore'})
 const rep = []
 let browser
 try {
@@ -139,7 +145,14 @@ try {
       if (f.ui === false) await page.addStyleTag({content: 'body *:not(:has(canvas)):not(canvas){visibility:hidden!important}'})
       if (f.talk) { const talk = await filmTalk(page, ev, f), state = talk.length ? undefined : await ev(() => ({screen: window.__hoodShell.screen, boxes: [...document.querySelectorAll('[role="dialog"]')].map(b => (b.dataset.life ?? '') + ' ' + (b.textContent ?? '').slice(0, 120))})); if (!talk.length) await page.screenshot({path: path.join(out, `${f.name}-stuck.png`), timeout: 300000}).catch(() => {}); rep.push({name: f.name, lang: f.lang, talk, state, errors}); return }
       if (f.open) { await ev(s => document.querySelector(s)?.click(), f.open); await sleep(8000) }
-      await page.screenshot({path: path.join(out, `${f.name}.png`), timeout: 300000})
+      if (!f.steps) await page.screenshot({path: path.join(out, `${f.name}.png`), timeout: 300000})
+      for (const st of f.steps ?? []) {
+        if (st.js) await ev(js => { new Function('H', 'S', js)(window.__hood, window.__hoodShell) }, st.js)
+        if (st.click) await ev(q => { const b = document.querySelector(q); if (!b) throw new Error('nothing to press: ' + q); b.click() }, st.click)
+        if (st.drag) { const [x0, y0, x1, y1] = st.drag; await page.mouse.move(x0, y0); await page.mouse.down(); await page.mouse.move((x0 + x1) / 2, (y0 + y1) / 2, {steps: 4}); await page.mouse.move(x1, y1, {steps: 4}); await page.mouse.up() }
+        await sleep(st.wait ?? 4000)
+        if (st.shot) await page.screenshot({path: path.join(out, `${f.name}-${st.shot}.png`), timeout: 300000})
+      }
       const info = await ev(() => { const c = [...document.querySelectorAll('canvas')].sort((a, b) => b.width * b.height - a.width * a.height)[0], s = window.__hood.sim; return {canvas: c && [c.width, c.height], at: {x: s.x, z: s.z, heading: s.heading}, gl: window.__hoodGl?.()} })
       rep.push({...f, ...info, errors})
     } catch (e) { rep.push({...f, fatal: String(e).slice(0, 400), errors}) } finally { await ctx.close() }
