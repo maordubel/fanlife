@@ -16,22 +16,6 @@
    "ui": false
   },
   {
-   "name": "side",
-   "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=16:30",
-   "screen": 3,
-   "js": "({x: 37, z: 6, heading: Math.PI/2})",
-   "wait": 6000,
-   "ui": false
-  },
-  {
-   "name": "corner",
-   "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=16:30",
-   "screen": 3,
-   "js": "({x: 60, z: 10, heading: Math.PI/2})",
-   "wait": 6000,
-   "ui": false
-  },
-  {
    "name": "boulevard",
    "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=16:30",
    "screen": 3,
@@ -59,37 +43,9 @@
    "ui": false
   },
   {
-   "name": "corner-desk",
-   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=16:30",
-   "w": 1366,
-   "h": 768,
-   "screen": 1,
-   "js": "({x: 60, z: 10, heading: Math.PI/2})",
-   "wait": 6000,
-   "ui": false
-  },
-  {
-   "name": "boulevard-desk",
-   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=16:30",
-   "w": 1366,
-   "h": 768,
-   "screen": 1,
-   "js": "({x: 160, z: 45, heading: 0.4})",
-   "wait": 6000,
-   "ui": false
-  },
-  {
    "name": "athens",
    "query": "club=panathinaikos&city=1&quality=lite&clock=16:30",
    "screen": 3,
-   "wait": 6000,
-   "ui": false
-  },
-  {
-   "name": "street-night",
-   "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=20:30",
-   "screen": 3,
-   "js": "({x: 37, z: 6, heading: Math.PI})",
    "wait": 6000,
    "ui": false
   }

@@ -6,7 +6,7 @@ from mathutils import Matrix, Vector
 size, cols = float(sys.argv[-2]), int(sys.argv[-1]); SRC, OUT = os.environ['SRC'], os.environ['OUT']
 bpy.ops.wm.read_factory_settings(use_empty=True)
 rows = json.load(open(f'{SRC}/credits.json')); info = []
-gx, gy = size * 1.25, size * 1.1
+gx, gy = size * 1.35, size * 1.7
 for i, r in enumerate(rows):
     f = r['file'] if r['file'].endswith('.glb') else next((os.path.join(r['file'], n) for n in os.listdir(r['file']) if n.endswith('.gltf')), None)
     if not f: continue
@@ -17,7 +17,7 @@ for i, r in enumerate(rows):
     bpy.context.view_layer.update()
     pts = [o.matrix_world @ Vector(c) for o in mesh for c in o.bound_box]
     lo, hi = Vector(map(min, zip(*pts))), Vector(map(max, zip(*pts))); d = hi - lo; k = size / max(d)
-    turn = Matrix.Rotation(math.radians(35 + (90 if d.x > d.y else 0)), 4, 'Z')
+    turn = Matrix.Rotation(math.radians(-30), 4, 'Z')  # both libraries face -y in Blender: towards the lens, a little aside
     M = Matrix.Translation((i % cols * gx, -(i // cols) * gy, 0)) @ turn @ Matrix.Scale(k, 4) @ Matrix.Translation(-Vector(((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, lo.z)))
     for o in new:
         if o.parent is None: o.matrix_world = M @ o.matrix_world
