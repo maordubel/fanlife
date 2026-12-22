@@ -46,7 +46,7 @@ export function dressStand(c: StandCtx): StandDress {
 
   /* the walkway and its barrier */
   const ww = p.walkway.x1 - p.walkway.x0 + 16
-  put(keep(c.floor(std('#807c73', {roughness: 0.9}))), ww, 0.1, p.walkway.z1 - p.walkway.z0 + 0.3, 0, -0.05, (p.walkway.z0 + p.walkway.z1) / 2)
+  put(keep(c.pilotClub === 'hapoel-tel-aviv' ? std('#8b867c', {roughness: 0.95}) : c.floor(std('#807c73', {roughness: 0.9}))), ww, 0.1, p.walkway.z1 - p.walkway.z0 + 0.3, 0, -0.05, (p.walkway.z0 + p.walkway.z1) / 2)
   // the barrier, open at the two gangways (places/stand.ts → GANGWAY): three lengths of rail
   for (const [a, b] of [[-ww / 2, -GANGWAY.x - GANGWAY.half], [-GANGWAY.x + GANGWAY.half, GANGWAY.x - GANGWAY.half], [GANGWAY.x + GANGWAY.half, ww / 2]] as const) { const L = b - a, mx = (a + b) / 2; put(steel, L, 0.08, 0.08, mx, 1.08, p.railZ); put(steel, L, 0.06, 0.06, mx, 0.6, p.railZ) }
   const legs = new THREE.InstancedMesh(box, steel, Math.ceil(ww / 2.4) + 1); let li = 0

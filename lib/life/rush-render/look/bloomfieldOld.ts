@@ -65,6 +65,8 @@ export function oldBowl(c: Ctx) {
   }
   return {
     show, hide,
+    /** bring a year's files in ahead of time; shows nothing */
+    fetch(year: number) { const era = oldBloomfield(year); if (era) { ask(era.banks === 'seats' ? 'inside-seats' : 'inside-terrace'); ask('matchday') } },
     /** the floodlights are burning (look/daylight.ts dims every lit thing by the hour) */ lit: () => !!lamps && lamps.color.r > 0.9,
     /** where the masts' heads are in the world, for their glow at night */ heads: (view: OldView) => (PLAN.masts as [number, number][]).map(([x, z]) => { const p = toStand(view, x, PLAN.mast.top - 2, z); return {x: p.x, y: p.y, z: p.z + c.plan.terrace.z0} }),
     update(t: number, energy: number) { clock.value = t; breeze.value = t; roar.value = energy },
@@ -125,7 +127,7 @@ export function dayShows(name: string, view: OldView, era: OldBloomfield): boole
   return zone.startsWith('inside') || zone === `${view}-cloth` || (zone === view && era.banks === 'terrace')
 }
 /** the drawn matchday things (look/groundDay.ts) the modelled ones take the place of */
-const DRAWN_DAY = /^matchday-(barriers|ticket-|stall-|scarves|snack)/
+const DRAWN_DAY = /^matchday-(barriers|ticket-|stall-|scarves|snack|police-)/
 /** the paint a year puts on the doors and the queue rails (hood/bloomfield/era.ts: both are guesses, marked there) */
 const PAINT = {doors: {orange: '#a8472a', red: '#8e1f1a'}, rails: {white: '#d6d3ca', red: '#a5291f'}} as const
 
