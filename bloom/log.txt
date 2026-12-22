@@ -1,0 +1,47 @@
+BAND step 15 s
+BAND riser 26 s
+BAND seat 43 s
+BAND seatback 55 s
+BAND wall 78 s
+BAND soffit 97 s
+BAND roof 114 s
+BAND panel 129 s
+BAND steel 138 s
+BAND paint 147 s
+BAND pier 170 s
+BAND door 186 s
+BAND pave 205 s
+BAND chip 213 s
+TRIM 214 s
+102 13135
+AO 28101 faces 5 s
+inside-terrace 57328 {'bowl.mesh': 540, 'bowl.trim': 23950, 'east.mesh': 102, 'east.trim': 5254, 'masts.lamp': 720, 'masts.trim': 2624, 'north.mesh': 82, 'north.trim': 3320, 'own-family.mesh': 26, 'own-family.trim': 5092, 'own-ultras.mesh': 26, 'own-ultras.trim': 4684, 'press.trim': 920, 'roof.trim': 3356, 'trees.cut': 2600, 'trees.trim': 4032}
+AO 34303 faces 12 s
+inside-seats 69326 {'bowl.trim': 30058, 'east.trim': 6702, 'masts.lamp': 1080, 'masts.trim': 4400, 'north.trim': 4276, 'own-family.trim': 6414, 'own-ultras.trim': 5628, 'press.trim': 780, 'roof.trim': 3356, 'trees.cut': 2600, 'trees.trim': 4032}
+AO 17795 faces 17 s
+289 rails
+AO 8157 faces 18 s
+matchday 16322 {'cart.day': 1776, 'cart-bulb.lamp': 8, 'family.day': 4380, 'family-cloth.day': 120, 'gate.day': 1452, 'gate-cloth.day': 756, 'inside.day': 130, 'inside-cloth.day': 1074, 'tub.day': 1648, 'ultras.day': 4858, 'ultras-cloth.day': 120}
+outside 38500 {'board.trim': 780, 'mast-late.lamp': 1080, 'mast-late.trim': 4400, 'mast-old.lamp': 720, 'mast-old.trim': 2624, 'out.cut': 188, 'out.trim': 17636, 'out-doors.trim': 296, 'rail-red-desk.trim': 284, 'rail-red-lite.trim': 148, 'rail-white-desk.trim': 316, 'rail-white-lite.trim': 170, 'roof.trim': 3356, 'seats.trim': 3240, 'terrace.mesh': 192, 'terrace.trim': 3070}
+BUILT 18 s
+Blender 4.2.9 LTS (hash a10f621e649a built 2025-04-15 01:46:41)
+
+Blender quit
+PACKED 13 files 5039768 bytes, texels moved out of yellow 2207
+inside-terrace.glb 1040020
+inside-seats.glb 1335884
+outside.glb 762248
+matchday.glb 240116
+trim-color-2048.webp 293634
+trim-color-1024.webp 79702
+trim-normal-2048.webp 502598
+trim-normal-1024.webp 130810
+trim-orm-2048.webp 119678
+cutout.webp 238214
+mesh.webp 5496
+day-2048.webp 195846
+day-1024.webp 95522
+TRIS 203790
+TRIS 224498
+TRIS 237970
+TRIS 63402

@@ -1,0 +1,162 @@
+{
+ "note": "Bloomfield before the rebuild of 2016-2019, modelled and baked in Blender by scripts/life/blender/bloomfield/ (README.md). The photographs were used to measure places and shapes; no pixel of any picture is in these files.",
+ "licence": "own geometry and bake; the concrete, plaster and metal grain is from ambientCG (CC0 1.0), see content/manual/asset-provenance.json",
+ "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+ "treatment": [
+  "bake",
+  "meshopt",
+  "encode-webp"
+ ],
+ "brands": "none: the boards are plain or the club's cloth; no company's name or mark",
+ "deyellowedTexels": 2207,
+ "bytes": 5039768,
+ "files": [
+  {
+   "file": "inside-terrace.glb",
+   "bytes": 1040020,
+   "sha256": "887a47f8ecadc70cc06a77574420e4c3cd7c24fdb079f64c71ee471794e2bebf",
+   "triangles": 57328,
+   "nodes": {
+    "bowl.mesh": 540,
+    "bowl.trim": 23950,
+    "east.mesh": 102,
+    "east.trim": 5254,
+    "masts.lamp": 720,
+    "masts.trim": 2624,
+    "north.mesh": 82,
+    "north.trim": 3320,
+    "own-family.mesh": 26,
+    "own-family.trim": 5092,
+    "own-ultras.mesh": 26,
+    "own-ultras.trim": 4684,
+    "press.trim": 920,
+    "roof.trim": 3356,
+    "trees.cut": 2600,
+    "trees.trim": 4032
+   }
+  },
+  {
+   "file": "inside-seats.glb",
+   "bytes": 1335884,
+   "sha256": "bad467e9313e6db5ff8a63a6ae136c6faa606a27c1f24263f81617cc27dad958",
+   "triangles": 69326,
+   "nodes": {
+    "bowl.trim": 30058,
+    "east.trim": 6702,
+    "masts.lamp": 1080,
+    "masts.trim": 4400,
+    "north.trim": 4276,
+    "own-family.trim": 6414,
+    "own-ultras.trim": 5628,
+    "press.trim": 780,
+    "roof.trim": 3356,
+    "trees.cut": 2600,
+    "trees.trim": 4032
+   }
+  },
+  {
+   "file": "outside.glb",
+   "bytes": 762248,
+   "sha256": "ebf2156801c1b95d53b1ddcaed7ce11f6d126b9aff05f1478a7d7a77a8aa4ff3",
+   "triangles": 38500,
+   "nodes": {
+    "board.trim": 780,
+    "mast-late.lamp": 1080,
+    "mast-late.trim": 4400,
+    "mast-old.lamp": 720,
+    "mast-old.trim": 2624,
+    "out.cut": 188,
+    "out.trim": 17636,
+    "out-doors.trim": 296,
+    "rail-red-desk.trim": 284,
+    "rail-red-lite.trim": 148,
+    "rail-white-desk.trim": 316,
+    "rail-white-lite.trim": 170,
+    "roof.trim": 3356,
+    "seats.trim": 3240,
+    "terrace.mesh": 192,
+    "terrace.trim": 3070
+   }
+  },
+  {
+   "file": "matchday.glb",
+   "bytes": 240116,
+   "sha256": "e10015f3d6168f577e25715b9bb85859d14451df42be83f4af4f91816c4fcb78",
+   "triangles": 16322,
+   "nodes": {
+    "cart.day": 1776,
+    "cart-bulb.lamp": 8,
+    "family.day": 4380,
+    "family-cloth.day": 120,
+    "gate.day": 1452,
+    "gate-cloth.day": 756,
+    "inside.day": 130,
+    "inside-cloth.day": 1074,
+    "tub.day": 1648,
+    "ultras.day": 4858,
+    "ultras-cloth.day": 120
+   }
+  },
+  {
+   "file": "trim-color-2048.webp",
+   "bytes": 293634,
+   "sha256": "32161c65d0cbed184c78ab9927e1e1fad6c3050f28ef73de6e891fda4db51bda",
+   "kind": "color",
+   "width": 2048
+  },
+  {
+   "file": "trim-color-1024.webp",
+   "bytes": 79702,
+   "sha256": "90392b7e5f92950b3bcc7559f03edd72ba1771df401f58ee2c4ebd4e24044be1",
+   "kind": "color",
+   "width": 1024
+  },
+  {
+   "file": "trim-normal-2048.webp",
+   "bytes": 502598,
+   "sha256": "f2a01e1046961a67f15685d5ef37af7f71f93e4bd7f7fa3c4d292fc288b1b567",
+   "kind": "normal",
+   "width": 2048
+  },
+  {
+   "file": "trim-normal-1024.webp",
+   "bytes": 130810,
+   "sha256": "612a5a82fff7ae155ca1eb044aca8c721e4b4a6e301300864989b7a7978d88eb",
+   "kind": "normal",
+   "width": 1024
+  },
+  {
+   "file": "trim-orm-2048.webp",
+   "bytes": 119678,
+   "sha256": "6c914a1805d3dd6e05da5f4f96dcbb4b569a4e8e677cd1bd8f72b50529e8cfe9",
+   "kind": "orm",
+   "width": 2048
+  },
+  {
+   "file": "cutout.webp",
+   "bytes": 238214,
+   "sha256": "84863285b19bf81314dcfdaa61f95f6b10b7aa5f0f310f08c8c4a47e1fff7cc0",
+   "kind": "cutout"
+  },
+  {
+   "file": "mesh.webp",
+   "bytes": 5496,
+   "sha256": "cb2c58743ca07abd2c0f2cd0fa33cc7f1a8c22035a48e050d6f722adcddc197f",
+   "kind": "mesh"
+  },
+  {
+   "file": "day-2048.webp",
+   "bytes": 195846,
+   "sha256": "b62eaf21ca8a7489740cfdd54f9a8c88d209a74790ccf47fadcfcdcef9713c22",
+   "kind": "day",
+   "width": 2048
+  },
+  {
+   "file": "day-1024.webp",
+   "bytes": 95522,
+   "sha256": "efc7405d10508088183b466f77e7506745521d485fad9651bc462095c9868e43",
+   "kind": "day",
+   "width": 1024
+  }
+ ]
+}
