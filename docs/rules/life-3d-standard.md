@@ -24,6 +24,8 @@ Owner, 22.12.2026: the graphics are nowhere near the level in polish, realism, d
 
 A model with more than 4,000 triangles comes with a lighter one for a distance (`-lod1`, a quarter or less). The whole view stays inside the phone budget of [life-visual-target](life-visual-target.md): 500 draws, 600,000 triangles. It is met by instancing, levels of detail and shared maps, never by taking the relief off.
 
+**A room and the phone** (held by `tests/life-room-props.test.ts`, which builds the rooms and counts): one room fetches at most 4 MB and draws at most 90,000 triangles; everything within 48 metres of one door at most 6.5 MB and 170 MB of pictures on the graphics card. Relief and roughness are at most 512. A place's furniture is fetched when he comes near it, and what the code drew leaves only when the real piece is on the screen.
+
 **What was here before.** 119 models were under these numbers on the day they were set: the import had shrunk their colour maps to 256 and dropped their relief maps. They are named in `scripts/life/studio/below-standard.json`. The list only gets shorter; a new model under the standard fails the test.
 
 **How a thing is made**

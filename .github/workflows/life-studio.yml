@@ -7,8 +7,9 @@ on:
   push:
     branches-ignore: [main, 'precheck/**', 'life-studio/**', 'life-frames/**', 'life-playtest/**', 'life-city-bench/**']
     paths: ['scripts/life/studio/jobs.json']
+# what a job installs and runs never holds a key to the repository: only `collect`, which runs none of it, may push
 permissions:
-  contents: write
+  contents: read
 concurrency: {group: 'life-studio-${{ github.ref }}', cancel-in-progress: false}
 env:
   BLENDER: 4.2.9
@@ -18,7 +19,7 @@ jobs:
     outputs: {names: '${{ steps.p.outputs.names }}'}
     steps:
       - uses: actions/checkout@v4
-        with: {sparse-checkout: scripts/life/studio}
+        with: {sparse-checkout: scripts/life/studio, persist-credentials: false}
       - id: p
         run: echo "names=$(jq -c '[.jobs[].name]' scripts/life/studio/jobs.json)" >> "$GITHUB_OUTPUT"
   make:
@@ -33,7 +34,7 @@ jobs:
     env: {OUT: /tmp/out, SRC: /tmp/src, NAME: '${{ matrix.name }}'}
     steps:
       - uses: actions/checkout@v4
-        with: {sparse-checkout: scripts/life/studio}
+        with: {sparse-checkout: scripts/life/studio, persist-credentials: false}
       - name: What this job needs from the repository
         run: |
           mkdir -p "$OUT" "$SRC"
@@ -44,7 +45,12 @@ jobs:
       - name: Blender
         run: |
           sudo mkdir -p /opt/blender && sudo chown "$USER" /opt/blender
-          [ -x /opt/blender/blender ] || curl -sSfL "https://download.blender.org/release/Blender4.2/blender-${BLENDER}-linux-x64.tar.xz" | tar xJ -C /opt/blender --strip-components=1
+          if [ ! -x /opt/blender/blender ]; then
+            F="blender-${BLENDER}-linux-x64.tar.xz"; cd /tmp
+            curl -sSfLO "https://download.blender.org/release/Blender4.2/$F"
+            curl -sSfL "https://download.blender.org/release/Blender4.2/blender-${BLENDER}.sha256" | grep " $F\$" | sha256sum -c -
+            tar xJf "$F" -C /opt/blender --strip-components=1; rm "$F"
+          fi
           sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1 >/dev/null
           pip install -q --break-system-packages pillow numpy
           echo /opt/blender >> "$GITHUB_PATH"
@@ -57,8 +63,9 @@ jobs:
         with: {name: 'studio-${{ matrix.name }}', path: /tmp/out, retention-days: 14}
   collect:
     needs: make
-    if: always() && needs.make.result != 'skipped'
+    if: always() && needs.make.result != 'skipped' && github.ref_name != 'main'
     runs-on: ubuntu-latest
+    permissions: {contents: write}
     steps:
       - uses: actions/download-artifact@v4
         with: {path: /tmp/all, pattern: 'studio-*'}
