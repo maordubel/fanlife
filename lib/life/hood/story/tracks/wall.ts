@@ -14,7 +14,7 @@ import {STAGES, type StageId} from '../types'
 export const WALL_PLACE = 'corner' as const
 /** by track: the station it comes after, and the year of the night it is sprayed for */
 export const WALLS: Readonly<Record<string, {after: string; year: number}>> = {
-  oly: {after: 'unfold', year: 2024}, hpt: {after: 'scarf', year: 1992}, aek: {after: 'other-room', year: 1977}, pao: {after: 'circle', year: 1971},
+  oly: {after: 'unfold', year: 2024}, hpt: {after: 'scarf', year: 1992}, aek: {after: 'other-room', year: 1977}, pao: {after: 'circle', year: 1987},
   ata: {after: 'dont-throw', year: 2024}, cel: {after: 'two-names', year: 2003}, stp: {after: 'black-card', year: 2024}, par: {after: 'empty-side', year: 1966},
   fen: {after: 'side-a', year: 2008}, raj: {after: 'stamp', year: 2013}, zri: {after: 'which-cup', year: 2023}, hta: {after: 'cup-stall', year: 1999},
 }

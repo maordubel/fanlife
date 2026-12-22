@@ -32,7 +32,7 @@ const HELD: ReadonlySet<string> = new Set(['the-way-in', 'hta-how-many', 'the-sa
 /** the screenplay's identities that are one of the street's four by another name (THE WORKER's names) */
 const IDENTITY: Readonly<Record<string, string>> = {kobi: 'dad', ofir: 'mate', shopkeeper: 'kiosk', batya: 'neighbour', pogi: 'mate'}
 /** a line only its own speaker can say */
-const OWN_MOUTH = /\b(my knees|my seat|my chair|my kitchen|my window|at my age|my armchair|my son|my boy|my scarf|my steps|from my chair|your father and i|i’m your|i am your)\b/i
+const OWN_MOUTH = /\b(my knees|my seat|my chair|my kitchen|my window|at my age|my armchair|my son|my boy|my scarf|my steps|from my chair|my card|my season card|sit where i sit|your father and i|i’m your|i am your)\b/i
 
 /** what each world is about, read in a mission's own words */
 const WORLD: Readonly<Record<Domain, RegExp>> = {

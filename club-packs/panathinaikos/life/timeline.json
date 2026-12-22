@@ -2,6 +2,9 @@
   "schemaVersion": 1,
   "clubId": "panathinaikos",
   "birthYear": 1978,
-  "status": "proposed",
-  "note": "1978: puts the radio night of the first episode on a recorded night as well; the season stands on four recorded nights. Proposed; awaiting owner approval."
+  "status": "approved",
+  "note": "Owner-approved 21.12.2026 (rule life-pao-born-1978): the Panathinaikos LIFE hero is born in 1978. This file is the one source: the club track (lib/life/hood/story/tracks/panathinaikos.ts) reads its birth year from here. The 1971 Wembley spring is Dad's memory, never lived. chapterNights: the first step is the 1986 cup final at eight, so the Fitter does not hand the shared chapter the track's own 1987 night.",
+  "chapterNights": {
+    "the-way-in": "1986-05-28"
+  }
 }
