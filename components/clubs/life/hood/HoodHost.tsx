@@ -1684,7 +1684,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
     routeRef.current = {night, locked: true, called: true}; standMode.current = stand; setRouteNow(r)
     setPlay({...pl, state: {...pl.state, flags: {...pl.state.flags, ...routeFlags(stand, night, mission)}}}); window.setTimeout(persist, 0)
     // the gate beat. A scripted mission (cinema/gate.ts GATE_MISSIONS) keeps its own: played already if he came in by the
-    // door, or played by the 'ground' arrival as the cut lands him inside the ground's place (the stub torn, its reel, the
+    // door, or played by the 'ground' arrival as the cut lands him inside the ground's place (the stub torn, the
     // half ticket), so the route neither plays a beat over it nor marks it played. Every other night gets its stand's gate.
     if (mission && GATE_MISSIONS.includes(mission)) cue(r.cue)
     else if (away) cue(r.cue)
@@ -2663,7 +2663,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
     if (afterMission) { cn.push(voCut(w(`story.m.${afterMission}.aftermath`), shell.name || null, {under5: play.state.age < 5, quiet: true})); return }
     if (was) { const m = missionById(was); if (m) cn.push(headCut(m, {spine: cinemaChapter(was) !== null, night: nightKindOf(was) !== null, lost: lostNight(nights[was])}, w)) }
   }, [afterMission, w, shell.name, play.state.age, nights])
-  // an act of the life begins (a new stage): the kiosk's story closes the last one, then the act's reel and its title
+  // an act of the life begins (a new stage): the kiosk's story closes the last one, then the act's title
   const stageNow = stageOfAge(play.state.age), stageWas = useRef<string | null>(null)
   useEffect(() => {
     // only a stage he grows into while he plays: a life loaded from a save, or the QA stand's chapter, sets it silently
