@@ -25,6 +25,10 @@ describe('how large a picture may be on a phone', () => {
     const s = readFileSync('lib/life/rush-render/stage.ts', 'utf8')
     expect(s).toMatch(/sendCut\(t, picCap, whole, \(\) => renderer\.initTexture\(t\)\)/)
   })
+  it('a person dressed in the middle of the street is cut before the frame that draws him, and an emptied card forgets what it held', () => {
+    const s = readFileSync('lib/life/rush-render/stage.ts', 'utf8')
+    expect(s).toMatch(/cutPeople\(\)\s+composer\.render\(\)/); expect(s).toMatch(/uploaded = new WeakSet\(\); whole = new WeakSet\(\)/)
+  })
   it('a file’s picture is sent small and stays the source: no second copy is held for each one', () => {
     class Img { width = 2048; height = 1024 }
     const made: {width: number; height: number}[] = []
