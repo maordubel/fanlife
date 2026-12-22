@@ -16,6 +16,7 @@ import {sfx} from '@/lib/life/hood/sfx'
 import type {Cue} from '@/lib/life/hood/acts/touchGuide'
 import type {ActStage} from '@/lib/life/hood/acts/stage'
 import type {ActId} from '@/lib/life/hood/story/script/types'
+import {CrewButton,CrewReveal} from './Crew'
 import css from './ActShell.module.css'
 
 type W = (k: string, extra?: Record<string, string>) => string
@@ -47,10 +48,11 @@ export function useActFlow(o: {reduced?: boolean; onGo?: () => void} = {}) {
 
 export type ShellOutcome = {tier: Tier; stat: {key: string; vars: Record<string, string>} | null; story: string; progress: number}
 
-export function ActShell({w, act, stage, flow, hud, cue, onCommand, band, streak = 0, outcome, canRetry, reduced = false, aspect, playfield, tapLabel, onTap, onRetry, onContinue, onLeave, hint, controls = [], onControl}: {
+export function ActShell({beforeStart,w, act, stage, flow, hud, cue, onCommand, band, streak = 0, outcome, canRetry, reduced = false, aspect, playfield, tapLabel, onTap, onRetry, onContinue, onLeave, hint, controls = [], onControl}: {
   /** the act's own controls (U35, U36): labels already in words, held or tapped, with a fill when they carry a value */
   controls?: readonly {id: string; label: string; hold?: boolean; value: number | null}[]
   onControl?: (id: string, on: boolean, cancelled?: boolean) => void
+  beforeStart?:()=>void
   w: W
   act: ActId
   /** where it is played (`acts/stage.ts`): the room behind the playfield and the line that says where he is */
@@ -95,6 +97,7 @@ export function ActShell({w, act, stage, flow, hud, cue, onCommand, band, streak
         {phase === 'play' && <Hud w={w} hud={hud} streak={streak} reduced={reduced} where="top" />}
         <div className={css.field} data-life="act-field">
           {playfield}
+          {phase==='result' && outcome?.tier==='clean' && <CrewReveal act={act} still={reduced}/>} 
           {phase === 'intro' && <div className={css.introVeil} aria-hidden="true"><span className={css.demoTag}>{w('story.act.shell.watch')}</span></div>}
           {beat && <div className={css.count} aria-live="assertive" key={beat} data-beat={beat}><span>{beat === 'go' ? w('story.act.shell.go') : beat}</span></div>}
           {phase === 'result' && outcome && <div className={css.resultVeil} aria-hidden="true" />}
@@ -104,11 +107,11 @@ export function ActShell({w, act, stage, flow, hud, cue, onCommand, band, streak
       <div className={css.panel}>
         {phase === 'intro' && (
           <div className={css.intro}>
-            <p className={css.kicker}>{w('story.act.shell.kicker')}</p>
+            <CrewButton still={reduced} where={stage?w(stage.label):title}/>
             {stage && <p className={css.where} data-life="act-where" data-set={stage.set}><PinIcon />{w(stage.label)}</p>}
             <h1 className={css.title}>{title}</h1>
             <p className={css.goal}>{first}</p>
-            <button type="button" className={'min-h-tap ' + css.play} data-life="act-play" onClick={flow.start} autoFocus><PlayIcon /><span>{w('story.act.shell.play')} · {verb}</span></button>
+            <button type="button" className={'min-h-tap ' + css.play} data-life="act-play" onClick={()=>{beforeStart?.();flow.start()}} autoFocus><PlayIcon /><span>{w('story.act.shell.play')} · {verb}</span></button>
             <button type="button" className={'min-h-tap ' + css.quiet} data-life="act-done" onClick={onLeave}>{w('story.act.leave')}</button>
           </div>
         )}
