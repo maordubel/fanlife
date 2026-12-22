@@ -233,7 +233,7 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
     ...Object.values(H.venues??{}).flatMap(v=>v?.floor??[])
   ] : base.areas.filter(a => !streetArea(a)).map(a => byNearest(a, centre(a)))
   const near = (p: V, r = 26) => Object.values(moves).some(m => Math.hypot(m.from.x - p.x, m.from.z - p.z) < r)
-  const standers = base.standers.filter(s => s.cast || s.work || near(s, 30) || (hood.stand && s.z < hood.stand.wallZ + 12)).map(s => relocate(s,s.cast?castEntry(s.cast.id)?.at:hood.awayStrip?: import('./away/way').Strip; yardKids?.includes(s)?'school':undefined))
+  const standers = base.standers.filter(s => s.cast || s.work || near(s, 30) || (hood.stand && s.z < hood.stand.wallZ + 12)).map(s => relocate(s,s.cast?castEntry(s.cast.id)?.at:hood.yardKids?.includes(s)?'school':undefined))
   const steps = base.steps.map(s => byNearest(s, s)), pickups = base.pickups.map(p => byNearest(p, p))
   const solids=new Map<string,string>()
   const rectKey=(a:Rect)=>[a.x0,a.x1,a.z0,a.z1].join('/')

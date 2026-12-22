@@ -34,6 +34,7 @@ export type HoodMeta = {
   /** the open court beside the second side street (places/court.ts) */
   court?: import('./places/court').CourtPlan
   /** the yard's children (they are among the level's standers too): the host takes them off the level after school hours (`school.ts → yardOpen`), and the picture draws them from here */
+  /** the road to an away ground, off the plan (away/way.ts); only on a club with nights away */ awayStrip?: import('./away/way').Strip
   yardKids?: import('@/lib/life/rush/level').Stander[]
   /** Shared by all clubs: the hall on the third side street, open through its doors (`places/hall.ts`, after THE WORKER's Ussishkin) */
   hall?: import('./places/hall').HallPlan
