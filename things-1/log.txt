@@ -1,0 +1,91 @@
+Bench | pinokio21 | CC BY 4.0
+Old Bicycle | Tidominer | CC BY 4.0
+Potted Plant | Gonçalo Miranda | CC BY 4.0
+Box Of Bottles | Blender3D | CC BY 4.0
+Potted Plant | laanita | CC BY 4.0
+Trash Can 02 | katykate | CC BY 4.0
+An Animated Cat | Evil_Katz | CC BY 4.0
+Vespa SS180 v091 | graphix | CC BY 4.0
+Payphone | nika.tendetnik | CC BY 4.0
+Asphalt026C | ambientCG | CC0 1.0
+prints 36
+high 55279 size [0.43, 1.78, 0.98]
+low 55279 -> 13914
+uv filled 0.29, texels a metre at 1024: 473
+lod0 13914
+lod1 13696
+lod2 13696
+DONE bicycle
+bicycle dressed 1024 paint 0.02 glass 0.00 of the map
+high 38392 size [0.76, 1.77, 1.08]
+low 26290 -> 12000
+uv filled 0.34, texels a metre at 1024: 293
+lod0 12000
+lod1 2599
+lod2 519
+DONE scooter
+scooter dressed 1024 paint 0.18 glass 0.00 of the map
+high 304 size [1.75, 0.62, 1.13]
+low 300 -> 300
+uv filled 0.59, texels a metre at 1024: 389
+lod0 300
+lod1 300
+lod2 120
+DONE bench-old
+bench-old dressed 1024 paint 0.00 glass 0.00 of the map
+high 3980 size [0.46, 0.42, 1.7]
+low 3249 -> 3249
+uv filled 0.66, texels a metre at 1024: 639
+lod0 3249
+lod1 1199
+lod2 259
+DONE payphone-old
+payphone-old dressed 1024 paint 0.00 glass 0.00 of the map
+high 696 size [0.85, 0.7, 0.78]
+low 636 -> 636
+uv filled 0.59, texels a metre at 1024: 598
+lod0 636
+lod1 600
+lod2 159
+DONE bin-old
+bin-old dressed 1024 paint 0.00 glass 0.00 of the map
+high 16308 size [0.72, 0.82, 0.4]
+low 7945 -> 7945
+uv filled 0.48, texels a metre at 1024: 370
+lod0 7945
+lod1 1900
+lod2 314
+DONE crates-bottles
+crates-bottles dressed 1024 paint 0.00 glass 0.00 of the map
+high 21456 size [1.33, 0.91, 0.95]
+low 16410 -> 11999
+uv filled 0.42, texels a metre at 1024: 372
+lod0 11999
+lod1 2596
+lod2 1499
+DONE plants-pots
+plants-pots dressed 1024 paint 0.00 glass 0.00 of the map
+high 7452 size [0.51, 0.74, 0.56]
+low 4687 -> 4687
+uv filled 0.56, texels a metre at 1024: 806
+lod0 4687
+lod1 1000
+lod2 179
+DONE cat-black
+cat-black dressed 512 paint 0.00 glass 0.00 of the map
+high 10026 size [0.68, 0.44, 0.34]
+low 3392 -> 3000
+uv filled 0.57, texels a metre at 1024: 555
+lod0 3000
+lod1 699
+lod2 119
+DONE news-pile-he
+news-pile-he dressed 512 paint 0.00 glass 0.00 of the map
+high 10026 size [0.68, 0.44, 0.34]
+low 3392 -> 3000
+uv filled 0.57, texels a metre at 1024: 555
+lod0 3000
+lod1 699
+lod2 119
+DONE news-pile-el
+news-pile-el dressed 512 paint 0.00 glass 0.00 of the map

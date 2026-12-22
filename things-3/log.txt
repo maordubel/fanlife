@@ -1,0 +1,83 @@
+Electric pole | DJMaesen | CC BY 4.0
+Potted Plant | Gonçalo Miranda | CC BY 4.0
+Trash can | bazz4r | CC BY 4.0
+Potted Plant | laanita | CC BY 4.0
+Game Ready Fruit & Vegetable Asset Pack | Meerschaum Digital | CC BY 4.0
+Payphone | DJMaesen | CC BY 4.0
+Moped - Vespa Piaggio Bravo | Fredrik Johansen | CC BY 4.0
+Pothos Potted Plant - Money Plant | AllQuad | CC BY 4.0
+cat Walk | Erina eka syaharani | CC BY 4.0
+Asphalt026C | ambientCG | CC0 1.0
+prints 36
+high 143446 size [0.93, 1.66, 1.12]
+low 109346 -> 13000
+uv filled 0.24, texels a metre at 1024: 242
+lod0 13000
+lod1 11890
+lod2 11890
+DONE moped
+moped dressed 1024 paint 0.00 glass 0.00 of the map
+high 2010 size [1.51, 1.6, 1.27]
+low 1706 -> 1706
+uv filled 0.64, texels a metre at 1024: 207
+lod0 1706
+lod1 899
+lod2 220
+DONE dumpster-open
+dumpster-open dressed 1024 paint 0.00 glass 0.00 of the map
+high 1794 size [0.44, 0.42, 1.75]
+low 1186 -> 1186
+uv filled 0.65, texels a metre at 1024: 417
+lod0 1186
+lod1 500
+lod2 139
+DONE payphone
+payphone dressed 1024 paint 0.00 glass 0.00 of the map
+high 1718 size [2.83, 1.24, 9.4]
+low 1674 -> 1674
+uv filled 0.35, texels a metre at 1024: 132
+lod0 1674
+lod1 419
+lod2 126
+DONE pole
+pole dressed 1024 paint 0.00 glass 0.00 of the map
+high 121308 size [0.99, 0.75, 0.45]
+low 84918 -> 14000
+uv filled 0.43, texels a metre at 1024: 436
+lod0 14000
+lod1 2600
+lod2 1888
+DONE crates-fruit
+crates-fruit dressed 1024 paint 0.00 glass 0.00 of the map
+high 24200 size [0.97, 0.62, 0.69]
+low 20105 -> 12999
+uv filled 0.41, texels a metre at 1024: 502
+lod0 12999
+lod1 2594
+lod2 1357
+DONE plants-tins
+plants-tins dressed 1024 paint 0.00 glass 0.00 of the map
+high 3994 size [0.43, 0.6, 0.45]
+low 1485 -> 1485
+uv filled 0.55, texels a metre at 1024: 940
+lod0 1485
+lod1 900
+lod2 180
+DONE cat-tabby
+cat-tabby dressed 512 paint 0.00 glass 0.00 of the map
+high 28520 size [1.62, 0.26, 1.01]
+low 13408 -> 13408
+uv filled 0.66, texels a metre at 1024: 262
+lod0 13408
+lod1 3600
+lod2 520
+DONE kiosk-shelf-he
+kiosk-shelf-he dressed 1024 paint 0.00 glass 0.00 of the map
+high 28520 size [1.62, 0.26, 1.01]
+low 13408 -> 13408
+uv filled 0.66, texels a metre at 1024: 262
+lod0 13408
+lod1 3600
+lod2 520
+DONE kiosk-shelf-el
+kiosk-shelf-el dressed 1024 paint 0.00 glass 0.00 of the map
