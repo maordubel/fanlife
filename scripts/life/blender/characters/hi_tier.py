@@ -44,7 +44,9 @@ SAMPLES = opt('--samples', 24)
 EYE = opt('--eye', 0.93)
 SHOT = opt('--shot', '')
 
-SUBDIV = {'Head': int(opt('--head-subdiv', 1)), 'Body': 1, 'Clothes': 1, 'Shoes': 1, 'Eyes': 2, 'Acc_glasses_round': 1, 'Acc_glasses_square': 1}
+# life-3d-standard: a person is 18,000 to 45,000 triangles and 1.7 MB; the detail lives in the maps, so only the eyes
+# (172 triangles) are subdivided unless --subdiv asks for the whole body (a film close-up, never the game)
+SUBDIV = {'Eyes': 2} if '--subdiv' not in argv else {'Head': 1, 'Body': 1, 'Clothes': 1, 'Shoes': 1, 'Eyes': 2, 'Acc_glasses_round': 1, 'Acc_glasses_square': 1}
 HAIR = ('Hair', 'Hair_hat', 'Hair2')
 
 
@@ -232,7 +234,7 @@ def inflate(obj, d):
 for n, lv in SUBDIV.items():
     if n in parts:
         subdivide(parts[n], lv)
-        if n in INFLATE: inflate(parts[n], INFLATE[n])
+        if n in INFLATE and n != 'Eyes': inflate(parts[n], INFLATE[n])
 
 
 def weld_normals(a, b, eps=1e-5):
@@ -431,7 +433,7 @@ def sculpt_hair(hair, head, lm, shell=0.0025):
     sm = tmp.modifiers.new('sm', 'SMOOTH'); sm.factor = 0.6; sm.iterations = 4
     dc = tmp.modifiers.new('dc', 'DECIMATE'); dc.ratio = 1.0
     dg = bpy.context.evaluated_depsgraph_get(); full = len(tmp.evaluated_get(dg).data.polygons)
-    dc.ratio = min(1.0, 7000 / max(full, 1)); dg.update()
+    dc.ratio = min(1.0, 4500 / max(full, 1)); dg.update()
     new = bpy.data.meshes.new_from_object(tmp.evaluated_get(dg), depsgraph=dg)
     bpy.data.objects.remove(tmp, do_unlink=True)
     new.transform(hair.matrix_world.inverted())

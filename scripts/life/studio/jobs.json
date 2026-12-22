@@ -1,0 +1,13 @@
+{
+ "jobs": [
+  {
+   "name": "hero-hi",
+   "sparse": [
+    "scripts/life/blender/characters",
+    "public/life/assets/cast",
+    "public/life/assets/manifest.json"
+   ],
+   "run": "set -e\nZ=$SRC/mh.zip\nfor host in https://files.makehumancommunity.org https://files2.makehumancommunity.org; do curl -fsSL --retry 3 --max-time 900 -o $Z $host/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip && break; done\nmkdir -p $SRC/mh && unzip -qo $Z -d $SRC/mh\nSK=$(dirname $(find $SRC/mh -name 'young_lightskinned_male_diffuse.png' | head -1))/..\nmkdir -p /tmp/gt && (cd /tmp/gt && npm init -y >/dev/null && npm i --no-audit --no-fund @gltf-transform/core@4 @gltf-transform/extensions@4 @gltf-transform/functions@4 meshoptimizer >/dev/null)\n(cd scripts/life/blender/characters && npm ls >/dev/null 2>&1 || true)\nln -sfn /tmp/gt/node_modules scripts/life/blender/characters/node_modules\nexport BLENDER=blender MH_SKINS=$SK GT=/tmp/gt HI_WORK=$SRC/work HI_FORCE=1 HI_SAMPLES=16 NODE_PATH=/tmp/gt/node_modules\nmkdir -p $HI_WORK\nbash scripts/life/blender/characters/build-hi.sh look-hta-pogi-8 look-hta-pogi-6 look-hta-pogi-12 look-hta-pogi-15 look-hta-pogi-18 look-hta-pogi-adult boy\ncp public/life/assets/cast/*-hi.glb $OUT/\nls -la $OUT"
+  }
+ ]
+}
