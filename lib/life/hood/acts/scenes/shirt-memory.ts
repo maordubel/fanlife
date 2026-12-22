@@ -114,7 +114,7 @@ registerAct<Rail>({
     // the misses and the pairs, under the rail
     for (let k = 0; k < RAIL.pairs; k++) { g.fillStyle = k < pairsOf(s) ? ink.accent : ink.line; rr(g, X(0.2 + k * 0.1) - 18 * u, Y(0.02), 36 * u, 10 * u, 5 * u); g.fill() }
     if (s.t < RAIL.lookS) { g.globalAlpha = 0.25 + 0.15 * Math.sin(now * 6); g.fillStyle = ink.cream; g.fillRect(0, Y(0.975), X(1 - s.t / RAIL.lookS), 8 * u); g.globalAlpha = 1 }
-    vignette(g, W, H, 0.45); grain(g, W, H, Math.floor(now * 24), 0.03)
+    vignette(g, W, H, 0.45); grain(g, W, H, 0.03)
   },
 })
 

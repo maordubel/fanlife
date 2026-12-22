@@ -124,4 +124,45 @@ def _credit(sp):
     return f'<div class="credit" data-layout-ignore>{E(sp["credit"])}</div>' if sp.get('credit') else ''
 
 
-DEVICES = {'split': s_split, 'object': s_object, 'quote': s_quote, 'rewind': s_rewind, 'verdict': s_verdict, 'number': s_number}
+def _bg(sid, sp, t0, dur):
+    """A background that moves: a rendered clip (its last frame held underneath) or a still with a slow push."""
+    if sp.get('clip'):
+        cl = min(dur, sp.get('clip_s', 3.2))
+        return (f'<div class="full"><img class="kb" src="assets/{sp["img"]}"></div>'
+                f'<div class="full vw"><video class="clip" id="{sid}_v" src="assets/{sp["clip"]}" muted playsinline '
+                f'data-start="{t0:.2f}" data-duration="{cl:.2f}" style="width:1920px;height:1080px;object-fit:cover"></video></div>',
+                [f"tl.fromTo('#{sid} .vw',{{scale:1.0}},{{scale:1.06,duration:{dur},ease:'none'}},{t0:.2f});",
+                 f"tl.fromTo('#{sid} .kb',{{scale:1.0}},{{scale:1.06,duration:{dur},ease:'none'}},{t0:.2f});"])
+    return (f'<div class="full"><img class="kb" src="assets/{sp["img"]}" style="object-position:{sp.get("pos","50% 50%")}"></div>',
+            [f"tl.fromTo('#{sid} .kb',{{scale:1.04}},{{scale:1.16,duration:{dur},ease:'none'}},{t0:.2f});"])
+
+
+def s_film(sid, sp, t0, dur, c):
+    """A paper-theatre clip (or still) with the line's name over it — the moving counterpart of photo."""
+    bg, an = _bg(sid, sp, t0, dur)
+    tag = ''
+    if sp.get('title'):
+        tag = (f'<div class="ptag" style="{sp.get("tagpos", "left:90px;top:200px")}"><div class="kick">{E(sp.get("kicker", ""))}</div>'
+               f'<div class="stencil" style="font-size:{sp.get("size", 160)}px">{sp["title"]}</div></div>')
+        an.append(f"tl.from('#{sid} .ptag',{{x:-60,opacity:0,duration:0.8,ease:S}},{t0 + 0.4:.2f});")
+    cr = f'<div class="credit" data-layout-ignore>{E(sp["credit"])}</div>' if sp.get('credit') else ''
+    return bg + '<div class="shade"></div>' + tag + cr, an
+
+
+def s_card(sid, sp, t0, dur, c):
+    """The owner's own graphic for this scene (owner, 22.12.2026: every picture he supplies appears). It opens the
+    scene full frame, then lifts off as a printed card — tilted, shadowed, drifting — over the scene's moving picture,
+    so his card and the animation share the frame instead of taking turns."""
+    bg, an = _bg(sid, sp, t0, dur)
+    lift = t0 + sp.get('hold', 1.6)
+    card = (f'<div class="full ocard" style="transform-origin:{sp.get("origin", "86% 78%")}">'
+            f'<img src="assets/{sp["card"]}" style="width:1920px;height:1080px;display:block;box-shadow:0 30px 80px rgba(0,0,0,.55)">'
+            f'<div style="position:absolute;inset:0;border:10px solid var(--paper)"></div></div>')
+    cr = f'<div class="credit" data-layout-ignore>{E(sp["credit"])}</div>' if sp.get('credit') else ''
+    an += [f"tl.fromTo('#{sid} .ocard',{{scale:1.08,opacity:0}},{{scale:1.0,opacity:1,duration:0.5,ease:S}},{t0:.2f});",
+           f"tl.to('#{sid} .ocard',{{scale:0.36,rotation:{sp.get('rot', -4)},x:{sp.get('dx', 30)},y:{sp.get('dy', -20)},duration:1.1,ease:'power3.inOut'}},{lift:.2f});",
+           f"tl.to('#{sid} .ocard',{{y:'-=18',rotation:'+=1.5',duration:{max(1.0, dur - (lift - t0) - 1.1):.2f},ease:'sine.inOut'}},{lift + 1.1:.2f});"]
+    return bg + '<div class="shade" style="opacity:.6"></div>' + card + cr, an
+
+
+DEVICES = {'film': s_film, 'card': s_card, 'split': s_split, 'object': s_object, 'quote': s_quote, 'rewind': s_rewind, 'verdict': s_verdict, 'number': s_number}

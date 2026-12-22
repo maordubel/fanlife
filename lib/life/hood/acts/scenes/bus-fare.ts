@@ -124,6 +124,6 @@ registerAct<Fare>({
       if (!c.washer) { g.fillStyle = alpha(LOOK.inkDark, 0.6); g.font = `700 ${Math.round(r * 0.8)}px Georgia, serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(c.v), X(c.p.x), Y(c.p.y) - (held ? 12 * u : 0)) }
     }
     if (s.out === 'missed') { g.globalAlpha = 0.5; g.fillStyle = LOOK.night; g.fillRect(0, 0, W, H); g.globalAlpha = 1 }
-    vignette(g, W, H, 0.45); grain(g, W, H, Math.floor(now * 24), 0.035)
+    vignette(g, W, H, 0.45); grain(g, W, H, 0.035)
   },
 })
