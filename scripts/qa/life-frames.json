@@ -1,8 +1,13 @@
 {
   "frames": [
-    {"name": "street-before", "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=16:30", "screen": 3, "dpr": 1},
-    {"name": "street-after", "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=16:30", "screen": 3},
-    {"name": "dad-before", "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=16:30", "screen": 3, "dpr": 1, "js": "(p => ({x: p.x, z: p.z + 2.2, heading: Math.PI}))(H.level.hood.people.find(p => p.id === 'dad') ?? H.level.hood.people[0])"},
-    {"name": "dad-after", "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=16:30", "screen": 3, "js": "(p => ({x: p.x, z: p.z + 2.2, heading: Math.PI}))(H.level.hood.people.find(p => p.id === 'dad') ?? H.level.hood.people[0])"}
+    {"name": "quarter-in-phone", "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=19:30", "screen": 2, "js": "(window.__hoodSurge('hta-four-days'),{x:1.2,z:H.level.hood.stand.terrace.z0+1.6,heading:Math.PI})", "wait": 20000, "ui": false},
+    {"name": "quarter-in-desk", "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=19:30", "w": 1366, "h": 768, "screen": 2, "js": "(window.__hoodSurge('hta-four-days'),{x:1.2,z:H.level.hood.stand.terrace.z0+1.6,heading:Math.PI})", "wait": 30000, "ui": false},
+    {"name": "quarter-road-phone", "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=19:30", "screen": 2, "js": "(g=>({x:g.x,z:g.z+7,heading:Math.PI}))(H.level.hood.places.find(p=>p.id==='ground'))", "wait": 20000, "ui": false},
+    {"name": "bowl-in-phone", "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=20:30", "screen": 2, "js": "(window.__hoodSurge('hta-the-double'),{x:1.2,z:H.level.hood.stand.terrace.z0+1.6,heading:Math.PI})", "wait": 20000, "ui": false},
+    {"name": "bowl-in-desk", "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=20:30", "w": 1366, "h": 768, "screen": 2, "js": "(window.__hoodSurge('hta-the-double'),{x:1.2,z:H.level.hood.stand.terrace.z0+1.6,heading:Math.PI})", "wait": 30000, "ui": false},
+    {"name": "bowl-road-phone", "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=20:30", "screen": 2, "js": "(g=>({x:g.x,z:g.z+7,heading:Math.PI}))(H.level.hood.places.find(p=>p.id==='ground'))", "wait": 20000, "ui": false},
+    {"name": "europe-in-phone", "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=20:45", "screen": 2, "js": "(window.__hoodSurge('the-coach'),{x:1.2,z:H.level.hood.stand.terrace.z0+1.6,heading:Math.PI})", "wait": 20000, "ui": false},
+    {"name": "europe-in-desk", "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=20:45", "w": 1366, "h": 768, "screen": 2, "js": "(window.__hoodSurge('the-coach'),{x:1.2,z:H.level.hood.stand.terrace.z0+1.6,heading:Math.PI})", "wait": 30000, "ui": false},
+    {"name": "europe-road-phone", "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=20:45", "screen": 2, "js": "(g=>({x:g.x,z:g.z+7,heading:Math.PI}))(H.level.hood.places.find(p=>p.id==='ground'))", "wait": 20000, "ui": false}
   ]
 }
