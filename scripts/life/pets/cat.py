@@ -138,6 +138,11 @@ def main(src, out):
     E = {e.name: (e.head.copy(), e.tail.copy()) for e in arm.data.edit_bones}
     for e in arm.data.edit_bones: e.head, e.tail = [Vector(v) for v in grow(np.array([E[e.name][0][:], E[e.name][1][:]])) * SCALE]
     bpy.ops.object.mode_set(mode='OBJECT'); print('cat', len(m.vertices), 'vertices', sum(len(p.vertices) - 2 for p in m.polygons), 'triangles')
+    # asleep her eyes are shut: a shape key, as the dog's
+    import fold; Q = coords(o); tag = np.zeros(len(Q), int); E = []
+    for p in m.polygons: tag[list(p.vertices)] = m.attributes['part'].data[p.index].value
+    for s in (1, -1): k = (tag == 1) & (np.sign(Q[:, 0]) == s); E.append((Q[k].mean(0), float(np.ptp(Q[k][:, 0])) / 2))
+    o.shape_key_add(name='Basis'); fold.shut(o, E, tag, sink=1.6)
     bpy.ops.wm.save_as_mainfile(filepath=out)
 
 

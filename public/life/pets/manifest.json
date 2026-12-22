@@ -75,7 +75,7 @@
    "files": [
     {
      "file": "tul.glb",
-     "bytes": 485820,
+     "bytes": 492236,
      "triangles": 13904,
      "texture": 1024,
      "clips": [
@@ -84,12 +84,14 @@
       "sit",
       "asleep"
      ],
-     "shapes": [],
-     "sha256": "a61a82f37e99f302056f26f2e9a4ae44e42e32d21dd8d730c2b277f1d59b9c24"
+     "shapes": [
+      "shut"
+     ],
+     "sha256": "d91b04dab66b09b4af79f38b3139f415a5abee141fc1ef6edbe4eb72e7a3bfc3"
     },
     {
      "file": "tul-lod1.glb",
-     "bytes": 171312,
+     "bytes": 173000,
      "triangles": 2779,
      "texture": 512,
      "clips": [
@@ -98,8 +100,10 @@
       "sit",
       "asleep"
      ],
-     "shapes": [],
-     "sha256": "682d923f0adf3b2535afac3cc08c2ade5aee5bb55e998b819d9e77452253be73"
+     "shapes": [
+      "shut"
+     ],
+     "sha256": "d628005e23a08b0c03060f0907485515bd69394f964889886c4f658127a561fe"
     }
    ]
   }

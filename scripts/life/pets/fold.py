@@ -22,13 +22,14 @@ def normals(o, V):
     return N / (np.linalg.norm(N, axis=1, keepdims=True) + 1e-12)
 
 
-def shut(o, eyes, pt, jaw):
+def shut(o, eyes, pt, jaw=None, sink=.45):
     """'shut': both lids meet in one line, the ball sinks a little. 'yawn': the open jaw is long and narrow"""
     P = coords(o); N = P.copy()
     for e, R in eyes:
-        d = P - e; r = np.linalg.norm(d * [1, .8, 1], axis=1); b = (pt == 1) & (r < R * 2.2); N[b] = e + (P[b] - e) * [.9, .8, .75] + [0, R * .45, 0]; k = (pt == 0) * (1 - smooth(R * 1.25, R * 2.3, r)); line = -R * .28 - .10 * R * np.cos(np.clip(d[:, 0] / R, -1.5, 1.5))
+        d = P - e; r = np.linalg.norm(d * [1, .8, 1], axis=1); b = (pt == 1) & (r < R * 2.2); N[b] = e + (P[b] - e) * [.9, .8, .75] + [0, R * sink, 0]; k = (pt == 0) * (1 - smooth(R * 1.25, R * 2.3, r)); line = -R * .28 - .10 * R * np.cos(np.clip(d[:, 0] / R, -1.5, 1.5))
         N[:, 2] += (line + (d[:, 2] - line) * .10 - d[:, 2]) * k; N[:, 1] += -(R * .30) * k * np.sqrt(np.clip(1 - (d[:, 0] / (R * 1.4)) ** 2, 0, 1))
     q = o.shape_key_add(name='shut'); q.data.foreach_set('co', N.ravel()); q.value = 0
+    if jaw is None: return
     N = P.copy(); N[:, 0] *= 1 - .20 * jaw; q = o.shape_key_add(name='yawn'); q.data.foreach_set('co', N.ravel()); q.value = 0
 
 

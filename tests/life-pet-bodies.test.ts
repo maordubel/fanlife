@@ -33,7 +33,7 @@ describe('the family’s dog and cat, the files', () => {
     }
   })
   it('carry every movement and shape the game plays', () => {
-    for (const f of files) { expect([...f.clips].sort(), f.file).toEqual([...(f.id === 'dubel' ? DOG_CLIPS : CAT_CLIPS)].sort()); if (f.id === 'dubel') expect(f.shapes).toEqual(['folded', 'shut', 'yawn']) }
+    for (const f of files) { expect([...f.clips].sort(), f.file).toEqual([...(f.id === 'dubel' ? DOG_CLIPS : CAT_CLIPS)].sort()); expect(f.shapes, f.file).toEqual(f.id === 'dubel' ? ['folded', 'shut', 'yawn'] : ['shut']) }
   })
   it('credit both bases by author, licence and address, and hold nothing of the workshop', () => {
     const page = readFileSync('app/credits/page.tsx', 'utf8'), register = readFileSync('docs/fanlife/import-register.md', 'utf8'), prov = readFileSync('content/manual/asset-provenance.json', 'utf8')
@@ -51,6 +51,10 @@ describe('the player of their clips', () => {
     run('lying', 3); expect(p.now).toBe('lying'); expect(b.mesh.morphTargetInfluences![0]).toBeCloseTo(1, 2)
     playPet(b, p, 'dog', 'trot', 0, 1 / 30); expect(p.now).toBe('lie-down')
     run('trot', 2); expect(p.now).toBe('trot'); expect(b.mesh.morphTargetInfluences![0]).toBeCloseTo(0, 2)
+  })
+  it('a sleeping cat has her eyes shut', () => {
+    const b = standPet(fake(CAT_CLIPS), keep)!, p = newPlay('asleep'); for (let i = 0; i < 60; i++) playPet(b, p, 'cat', 'asleep', 0, 1 / 30)
+    expect(b.mesh.morphTargetInfluences![1]).toBe(1); for (let i = 0; i < 60; i++) playPet(b, p, 'cat', 'sit', 0, 1 / 30); expect(b.mesh.morphTargetInfluences![1]).toBeLessThan(0.3)
   })
   it('turns the gait by the ground, not by the clock', () => {
     const b = standPet(fake(DOG_CLIPS), keep)!, p = newPlay('idle')

@@ -68,6 +68,9 @@ export function standPet(src: PetSource, keep: Keep, coat?: Coat, shadow = true)
 const shape = (b: PetBody, name: string, v: number) => { const i = b.mesh.morphTargetDictionary?.[name]; if (i !== undefined && b.mesh.morphTargetInfluences) b.mesh.morphTargetInfluences[i] = v }
 const ease = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t) }
 
+/** her upper lids rest a little down while she is awake: a cat at ease does not stare */
+const CALM = 0.06
+
 /** what the player of the clips remembers between frames */
 export type PetPlay = {now: string; phase: number; down: number; next: number; blink: number; yawn: number; wag: number}
 export const newPlay = (now: string): PetPlay => ({now, phase: 0, down: now === 'lying' ? 1 : 0, next: 14, blink: 3, yawn: -1, wag: 0})
@@ -98,5 +101,5 @@ export function playPet(b: PetBody, p: PetPlay, kind: 'dog' | 'cat', want: strin
   const w = (n: string) => b.act[n]?.getEffectiveWeight() ?? 0, all = Math.max(0.001, sum), y = p.yawn < 0 ? 0 : ease(0, 0.78, p.yawn) * (1 - ease(1.61, 2.21, p.yawn))
   p.blink -= dt; if (p.blink < -0.14) p.blink = 2.6 + (p.phase * 31 + p.next * 7) % 3
   shape(b, 'folded', Math.min(1, (w('lying') + w('yawn') + w('lie-down') * ease(0.55, 0.95, p.down)) / all))
-  shape(b, 'yawn', y * w('yawn') / all); shape(b, 'shut', Math.max(p.blink < 0 ? 1 : 0, y))
+  shape(b, 'yawn', y * w('yawn') / all); shape(b, 'shut', Math.max(p.blink < 0 ? 1 : 0, y, w('asleep') / all, kind === 'cat' ? CALM : 0))
 }
