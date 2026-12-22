@@ -10,6 +10,8 @@ import {slopes, localHeights} from './cityRelief'
 import {localStreet, shopSites} from './localStreet'
 import * as THREE from 'three'
 import {ImprovedNoise} from 'three/examples/jsm/math/ImprovedNoise.js'
+import {SimplifyModifier} from 'three/examples/jsm/modifiers/SimplifyModifier.js'
+import {mergeVertices} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import type {District, DBuilding} from '@/lib/life/hood/district/build'
 import type {Rect} from '@/lib/life/rush/level'
 import {carriageway, approach} from '../../hood/district/carriageway'
@@ -383,9 +385,15 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   {
     const g = keep(new THREE.PlaneGeometry(1.15, 1.55)), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), one = new THREE.Vector3(1, 1, 1), at = new THREE.Vector3()
     // a lit window is a light: the city's night is made of them, so its cells are never cut; the dark panes leave with the trim
-    const mk = (mat: THREE.Material, list: typeof wins, lit = false) => { const cells = new Map<string, typeof wins>(); for (const w of list) { const k = Math.floor(w.x / 192) + ':' + Math.floor(w.z / 192); const cell = cells.get(k); if (cell) cell.push(w); else cells.set(k, [w]) } for (const cell of cells.values()) { const im = keep(new THREE.InstancedMesh(g, mat, cell.length)); cell.forEach((w, i) => { q.setFromAxisAngle(up, w.ry); im.setMatrixAt(i, m4.compose(at.set(w.x, w.y, w.z), q, one)) }); im.computeBoundingSphere(); if (!lit) im.userData.mid = true; G.add(im) } }
-    mk(keep(new THREE.MeshBasicMaterial({color: new THREE.Color('#ffb27a').multiplyScalar(x.night ? 1.6 : 0.9), toneMapped: false})), wins.filter(w => w.lit && w.warm), true)
-    mk(keep(new THREE.MeshBasicMaterial({color: new THREE.Color('#9ec2ff').multiplyScalar(x.night ? 1.3 : 0.8), toneMapped: false})), wins.filter(w => w.lit && !w.warm), true)
+    const mk = (mat: THREE.Material, list: typeof wins, lit = false, tone?: (w: (typeof wins)[number]) => THREE.Color) => { const cells = new Map<string, typeof wins>(); for (const w of list) { const k = Math.floor(w.x / 192) + ':' + Math.floor(w.z / 192); const cell = cells.get(k); if (cell) cell.push(w); else cells.set(k, [w]) } for (const cell of cells.values()) { const im = keep(new THREE.InstancedMesh(g, mat, cell.length)); cell.forEach((w, i) => { q.setFromAxisAngle(up, w.ry); im.setMatrixAt(i, m4.compose(at.set(w.x, w.y, w.z), q, one)); if (tone) im.setColorAt(i, tone(w)) }); im.computeBoundingSphere(); if (!lit) im.userData.mid = true; G.add(im) } }
+    // on a phone the warm and the cool lit windows share one draw a cell: the tone is each window's instance colour (two draws a cell
+    // were forty on a phone's evening walk); the material's white carries the brightness above one, as the two colours did
+    const warmLit = new THREE.Color('#ffb27a'), coolLit = new THREE.Color('#9ec2ff').multiplyScalar(x.night ? 1.3 / 1.6 : 0.8 / 0.9)
+    if (x.lite) mk(keep(new THREE.MeshBasicMaterial({color: new THREE.Color('#ffffff').multiplyScalar(x.night ? 1.6 : 0.9), toneMapped: false})), wins.filter(w => w.lit), true, w => w.warm ? warmLit : coolLit)
+    else {
+      mk(keep(new THREE.MeshBasicMaterial({color: new THREE.Color('#ffb27a').multiplyScalar(x.night ? 1.6 : 0.9), toneMapped: false})), wins.filter(w => w.lit && w.warm), true)
+      mk(keep(new THREE.MeshBasicMaterial({color: new THREE.Color('#9ec2ff').multiplyScalar(x.night ? 1.3 : 0.8), toneMapped: false})), wins.filter(w => w.lit && !w.warm), true)
+    }
     // Bake reveals, glazing, curtains and sill into the existing instanced pane.
     const pane=localCity ? canvas(96,128,g=>{
       const ath=d.club==='panathinaikos'
@@ -436,8 +444,9 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   for (let i = lamps.length - 1; i >= 0; i--) if (roadAt(d, lamps[i]!.x, lamps[i]!.z, 0.2)) lamps.splice(i, 1)
   {
     const poles = new THREE.InstancedMesh(keep(new THREE.CylinderGeometry(0.07, 0.1, 6.5, x.lite ? 6 : 8)), keep(new THREE.MeshStandardMaterial({color: '#22252c', roughness: 0.6})), Math.max(1, lamps.length))
-    // the head sits inside the Blender lamp's cage or hood (kitLamps): 8 x 6 on a desk is enough, 7 x 5 on a phone
-    const heads = new THREE.InstancedMesh(keep(new THREE.SphereGeometry(0.22, x.lite ? 7 : 8, x.lite ? 5 : 6)), keep(new THREE.MeshBasicMaterial({color: new THREE.Color(pilot ? '#e2e8f4' : '#ffd9b8').multiplyScalar(x.night ? (pilot ? 1.35 : 3.2) : 1), toneMapped: false})), Math.max(1, lamps.length))
+    // the head sits inside the Blender lamp's cage or hood (kitLamps): 8 x 6 on a desk is enough
+    // on a phone the unlit head is a flat colour inside its cage, so its silhouette is all that reads: twenty sides, not 56
+    const heads = new THREE.InstancedMesh(keep(x.lite ? new THREE.IcosahedronGeometry(0.22, 0) : new THREE.SphereGeometry(0.22, 8, 6)), keep(new THREE.MeshBasicMaterial({color: new THREE.Color(pilot ? '#e2e8f4' : '#ffd9b8').multiplyScalar(x.night ? (pilot ? 1.35 : 3.2) : 1), toneMapped: false})), Math.max(1, lamps.length))
     const m4 = new THREE.Matrix4()
     lamps.forEach((l, i) => { poles.setMatrixAt(i, m4.makeTranslation(l.x, 3.25, l.z)); heads.setMatrixAt(i, m4.makeTranslation(l.x, 6.55, l.z)) })
     poles.count = heads.count = lamps.length; poles.computeBoundingSphere(); heads.computeBoundingSphere(); G.add(poles, heads)
@@ -475,7 +484,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   if (matchdayG) G.add(matchdayG)
   addSolids(simDistrict, [...SOLIDS, ...lamps.map(l => ({x: l.x, z: l.z, r: 0.1 + BODY_R}))]); SOLIDS = null; DISTRICT = null
   // the real street scans, a moment after the street opens (never waited for)
-  const scans = dressScans({group: G, district: d, year: x.year, onSolid: list => addSolids(simDistrict, list.map(t => ({...t, r: t.r + BODY_R})))})
+  const scans = dressScans({group: G, district: d, year: x.year, lite: x.lite, onSolid: list => addSolids(simDistrict, list.map(t => ({...t, r: t.r + BODY_R})))})
   const cull = cityDetail(G, x.lite)
   return {group: G, lamps, setEvening, matchday: (on: boolean) => { if (matchdayG && matchdayG.visible !== on) matchdayG.visible = on }, update: (t, ride, player, delta) => { for (const m of seas) { const u = (m.material as THREE.Material).userData.time as {value: number} | undefined; if (u) u.value = t } bus?.(t, ride ?? null); const step = Math.min(.1, Math.max(0, delta ?? 1 / 60)); townFrame.tick?.(player ?? G.position, t, step); smiles(t, player, step); if (player) cull(player) }, cull, dispose() { G.userData.gone = true; scans.dispose(); x.scene.remove(G) }}
 }
@@ -516,7 +525,7 @@ function solidsOf(g: THREE.BufferGeometry, list: Put[]) {
   }
 }
 /** `far`: a coarser shape of the same thing, drawn instead of `g` in the cells past the near distance (cityDetail) */
-function batch(G: THREE.Group, keep: DistrictCtx['keep'], g: THREE.BufferGeometry, m: THREE.Material, list: Put[], shadow = false, name = '', far?: THREE.BufferGeometry): THREE.InstancedMesh[] {
+function batch(G: THREE.Group, keep: DistrictCtx['keep'], g: THREE.BufferGeometry, m: THREE.Material, list: Put[], shadow = false, name = '', far?: THREE.BufferGeometry, cell?: number): THREE.InstancedMesh[] {
   const made: THREE.InstancedMesh[] = []
   if (!list.length) return made
   keep(g)
@@ -529,7 +538,7 @@ function batch(G: THREE.Group, keep: DistrictCtx['keep'], g: THREE.BufferGeometr
   const rad = (g.boundingSphere?.radius ?? 9) * big, detailR = FLAT.has(name) || !(rad > 0) || rad > 2.6 ? null : Math.max(0.4, rad)
   // a small thing's cell is what leaves the lens past its reach, so it stays 96 m; what is drawn at every distance (facades'
   // trim, cars, trees, ground paint) is cut in 192 m cells: a third of the draws down a long street, culling still by block
-  const span = detailR !== null && !far ? 96 : 192
+  const span = cell ?? (detailR !== null && !far ? 96 : 192)
   for (const p of list) {
     const key = Math.floor(p.x / span) + ':' + Math.floor(p.z / span)
     const cell = cells.get(key)
@@ -557,7 +566,7 @@ function midOnly(list: THREE.InstancedMesh[]) { for (const im of list) { delete 
 /** how a cell leaves the lens: never (a tree's coarse shape takes over), with the trim (MID), or as a small thing (SMALL) */
 export type Fate = 'always' | 'mid' | 'small'
 // a coarse shape that also leaves with the trim (`lod` and `mid`: the Blender cars, kitDress.ts) is MID's
-export const fateOf = (o: THREE.Object3D): Fate => (o.userData.lod && !o.userData.mid) || (typeof o.userData.detail !== 'number' && !o.userData.mid) ? 'always' : o.userData.mid ? 'mid' : 'small'
+export const fateOf = (o: THREE.Object3D): Fate => (o.userData.lod && !o.userData.mid && !o.userData.lodNear) || (typeof o.userData.detail !== 'number' && !o.userData.mid) ? 'always' : o.userData.mid ? 'mid' : 'small'
 /** one fate for every part of one thing: the farthest-reaching part's (a tree's never, else the trim's, else the small) */
 export function shareFate(parts: THREE.Object3D[]): Fate {
   const fates = parts.map(fateOf), f: Fate = fates.includes('always') ? 'always' : fates.includes('mid') ? 'mid' : 'small'
@@ -607,7 +616,11 @@ export function cityDetail(G: THREE.Group, lite: boolean): (eye: V) => void {
   const SMALL = lite ? 64 : 150, HOLD = 6
   // LOD: where a tree changes to its coarse shape; MID: past it a facade's trim, a parked car, a window or a dash is a
   // pixel or two inside the haze, and its cell leaves the lens
-  const LOD = lite ? 90 : 160, MID = lite ? 400 : 700
+  const LOD = lite ? 72 : 160, MID = lite ? 400 : 700
+  // NEAR: where a small thing heavy for its size (a town front's potted plant, 172-288 triangles, under 15 px on a phone
+  // past 16 m) changes to its coarse
+  // shape (`userData.lodNear`); it leaves the lens at SMALL as every small thing does
+  const NEAR = lite ? 16 : 48
   let list: {o: THREE.Object3D; x: number; z: number; r: number; reach: number; near: boolean; lo?: THREE.Object3D; cut?: number; far?: boolean}[] = []
   // rebuilt on any arrival or departure (a real piece taking over its boxes can leave the count unchanged)
   let dirty = true; const mark = () => { dirty = true }
@@ -623,7 +636,7 @@ export function cityDetail(G: THREE.Group, lite: boolean): (eye: V) => void {
         if (!im.boundingSphere) im.computeBoundingSphere()
         const b = im.boundingSphere!
         // a coarse shape that leaves with the trim (`lod` + `mid`): it changes over at LOD and is cut past MID
-        list.push({o, x: b.center.x, z: b.center.z, r: b.radius, reach: lo ? LOD : typeof r === 'number' ? SMALL : MID, near: was.get(o) ?? true, lo, cut: lo && o.userData.mid ? MID : undefined, far: true})
+        list.push({o, x: b.center.x, z: b.center.z, r: b.radius, reach: lo ? (o.userData.lodNear ? NEAR : LOD) : typeof r === 'number' ? SMALL : MID, near: was.get(o) ?? true, lo, cut: lo && o.userData.mid ? MID : lo && o.userData.lodNear ? SMALL : undefined, far: true})
       }
     }
     for (const it of list) {
@@ -730,7 +743,10 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
   // a palm: its fronds stay with the trunk: one thing, one fate (whole)
   whole(() => {
   batch(G, keep, new THREE.CylinderGeometry(0.16, 0.26, 7.5, 7), std('#6e5a44'), palms, !lite, 'district-palm', new THREE.CylinderGeometry(0.16, 0.26, 7.5, 4, 1, true))
-  batch(G, keep, new THREE.ConeGeometry(0.45, 3.4, 4).rotateX(Math.PI / 2).translate(0, 0, 1.7), std('#4f7a3c', {roughness: 0.9, side: THREE.DoubleSide}), fronds, !lite)
+  // on a phone the fronds have their coarse shape too (three sides past the near distance): drawn in the trunk's 192 m cells, not in
+  // 96 m cells at every distance (a phone's walk drew 32 cells of them)
+  if (lite) batch(G, keep, new THREE.ConeGeometry(0.45, 3.4, 4).rotateX(Math.PI / 2).translate(0, 0, 1.7), std('#4f7a3c', {roughness: 0.9, side: THREE.DoubleSide}), fronds, !lite, '', new THREE.ConeGeometry(0.45, 3.4, 3, 1, true).rotateX(Math.PI / 2).translate(0, 0, 1.7))
+  else batch(G, keep, new THREE.ConeGeometry(0.45, 3.4, 4).rotateX(Math.PI / 2).translate(0, 0, 1.7), std('#4f7a3c', {roughness: 0.9, side: THREE.DoubleSide}), fronds, !lite)
   })
   // the double-globe lamp is one thing: pole, bar and globes leave the lens together, with the facades' trim
   // the double-globe lamp: one thing, one fate (whole)
@@ -775,14 +791,19 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
   // the trees with their painted trunks and stakes: one thing, one fate (whole)
   whole(() => {
   batch(G, keep, new THREE.CylinderGeometry(0.18, 0.28, 3.2, 7), std('#5e4a3a'), trunks, !lite, 'district-tree', new THREE.CylinderGeometry(0.18, 0.28, 3.2, 4, 1, true))
-  batch(G, keep, new THREE.IcosahedronGeometry(0.9, 1), std('#3a5a30', {roughness: 0.95}), crowns, !lite, '', roundCrown(0.9))
+  // on a phone the street trees' crowns (80 triangles near, 20 coarse; hundreds of them) change over in 96 m cells, not 192:
+  // a 192 m cell kept a whole block's crowns full while its nearest edge was within LOD
+  batch(G, keep, new THREE.IcosahedronGeometry(0.9, 1), std('#3a5a30', {roughness: 0.95}), crowns, !lite, '', roundCrown(0.9), lite ? 96 : undefined)
   leafy(x, G, crowns, 1, x.town === 'tlv' ? ['#2e4a24', '#7d9e50'] : ['#33502a', '#87a35a'], 'district-tree-leaves')
-  batch(G, keep, new THREE.CylinderGeometry(0.12, 0.16, 1, 7), std('#eeeae2'), white)
-  batch(G, keep, new THREE.CylinderGeometry(0.1, 0.13, 6, 7), std('#5b4a3c'), orange.map(o => ({...o, y: 1.8, sx: 1, sy: 0.6, sz: 1})), false, 'district-orange-trunk')
+  // the tree's companions are never cut while it stands (one fate): on a phone in its 192 m cells, not 96 m (a draw a cell
+  // at every distance, for a ring or a stake)
+  const treeCell = lite ? 192 : undefined
+  batch(G, keep, new THREE.CylinderGeometry(0.12, 0.16, 1, 7), std('#eeeae2'), white, false, '', undefined, treeCell)
+  batch(G, keep, new THREE.CylinderGeometry(0.1, 0.13, 6, 7), std('#5b4a3c'), orange.map(o => ({...o, y: 1.8, sx: 1, sy: 0.6, sz: 1})), false, 'district-orange-trunk', undefined, treeCell)
   batch(G, keep, new THREE.IcosahedronGeometry(1.35, 1), std('#355a2c', {roughness: 0.95}), orange, !lite, 'district-orange', roundCrown(1.35))
   leafy(x, G, orange, 1.5, ['#2c4a22', '#6f9a44'], 'district-orange-leaves', '#e8a23a')
-  batch(G, keep, box.clone(), std('#4b4d52', {metalness: 0.7, roughness: 0.35}), rails, false, 'district-tram')
-  batch(G, keep, new THREE.CylinderGeometry(0.06, 0.09, 6.4, 8), std('#2f5a3c'), greenPoles)
+  batch(G, keep, box.clone(), std('#4b4d52', {metalness: 0.7, roughness: 0.35}), rails, false, 'district-tram', undefined, treeCell)
+  batch(G, keep, new THREE.CylinderGeometry(0.06, 0.09, 6.4, 8), std('#2f5a3c'), greenPoles, false, '', undefined, treeCell)
   })
 
   // Common podium and unequal towers. Orientation and bay widths are estimates.
@@ -2019,7 +2040,32 @@ function dressKerbs(x: DistrictCtx, G: THREE.Group, d: District) {
  * thing (a plant, a unit, a peg) at SMALL, the balconies, parapets, trisim and doors with the trim at MID. A batch the town
  * updates every frame (`userData.live`: the TVs) stays whole.
  */
-export function townCells(G: THREE.Group, fg: THREE.Object3D, keep: DistrictCtx['keep']): number {
+/** a town front's piece of 100 triangles or more, simplified to about a third of its vertices once (three's SimplifyModifier,
+ *  uv, normal and colour kept), or null when it is light already or does not simplify */
+const COARSE = new WeakMap<THREE.BufferGeometry, THREE.BufferGeometry | null>()
+function coarseOf(g: THREE.BufferGeometry): THREE.BufferGeometry | null {
+  if (COARSE.has(g)) return COARSE.get(g)!
+  let out: THREE.BufferGeometry | null = null
+  const tris = (x: THREE.BufferGeometry) => (x.index ? x.index.count : x.attributes.position!.count) / 3
+  if (tris(g) >= 100) {
+    try {
+      const src = g.clone(); for (const k of Object.keys(src.attributes)) if (!['position', 'normal', 'uv', 'color'].includes(k)) src.deleteAttribute(k)
+      const merged = mergeVertices(src), n = merged.attributes.position!.count
+      const lo = new SimplifyModifier().modify(merged, Math.floor(n * 0.66)); src.dispose(); merged.dispose()
+      if (tris(lo) > 0 && tris(lo) <= tris(g) * 0.6) { lo.computeBoundingSphere(); out = lo } else lo.dispose()
+    } catch { out = null }
+  }
+  COARSE.set(g, out); return out
+}
+
+/** a batch's coarse twin: the same instances in the coarse shape, off the lens until cityDetail changes them over */
+function coarseTwin(G: THREE.Group, c: THREE.InstancedMesh, coarse: THREE.BufferGeometry, keep: DistrictCtx['keep']): void {
+  const lo = keep(new THREE.InstancedMesh(coarse, c.material, c.count)); lo.instanceMatrix.copy(c.instanceMatrix); if (c.instanceColor) lo.instanceColor = c.instanceColor.clone() as THREE.InstancedBufferAttribute
+  lo.computeBoundingSphere(); lo.castShadow = false; lo.receiveShadow = c.receiveShadow; lo.name = c.name; lo.userData.noMirror = !!c.userData.noMirror; lo.layers.mask = FAR_LAYER; G.add(lo)
+  c.userData.lod = lo
+}
+
+export function townCells(G: THREE.Group, fg: THREE.Object3D, keep: DistrictCtx['keep'], lite = false): number {
   // one id for the small things' cells and one for the trim's: each a fate of its own, which the bench checks (wholeSplit)
   const small = ++WHOLE_ID, trim = ++WHOLE_ID
   let made = 0
@@ -2033,14 +2079,25 @@ export function townCells(G: THREE.Group, fg: THREE.Object3D, keep: DistrictCtx[
       const k = Math.floor(p3.x / span) + ':' + Math.floor(p3.z / span), c = cells.get(k); if (c) c.push(i); else cells.set(k, [i])
     }
     if (!im.geometry.boundingSphere) im.geometry.computeBoundingSphere()
-    const rad = (im.geometry.boundingSphere?.radius ?? 1) * big
+    const rad = (im.geometry.boundingSphere?.radius ?? 1) * big, isSmall = rad <= 0.9
+    // on a phone the light trim (a sign, a shutter: 12 triangles or fewer) is cut in 384 m cells: it leaves with the trim at
+    // MID all the same, and a 192 m cell of signs was a draw for a handful of 2-triangle planes (64 of them on Leoforos)
+    const geoTris = (im.geometry.index ? im.geometry.index.count : im.geometry.attributes.position!.count) / 3
+    if (lite && !isSmall && geoTris <= 12) { cells.clear(); for (let i = 0; i < im.count; i++) { im.getMatrixAt(i, m4); p3.setFromMatrixPosition(m4); const k = Math.floor(p3.x / 384) + ':' + Math.floor(p3.z / 384), c = cells.get(k); if (c) c.push(i); else cells.set(k, [i]) } }
+    // a piece heavy for its size has its coarse shape past the near distance (cityDetail: NEAR for a small one, LOD for trim)
+    // (a phone's alone: a desk keeps every piece full in the 192 m cells)
+    const coarse = lite ? coarseOf(im.geometry) : null
+    // on a phone a small thing's cells are the district's small ones (96 m: a cell leaves the lens as its things do); one
+    // with a coarse shape is cut finer (32 m), so only the few pots and planters beside the lens keep their full shape
+    if (lite && isSmall) { const cs = coarse ? 32 : 96; cells.clear(); for (let i = 0; i < im.count; i++) { im.getMatrixAt(i, m4); p3.setFromMatrixPosition(m4); const k = Math.floor(p3.x / cs) + ':' + Math.floor(p3.z / cs), c = cells.get(k); if (c) c.push(i); else cells.set(k, [i]) } }
     for (const idx of cells.values()) {
       const c = keep(new THREE.InstancedMesh(im.geometry, im.material, idx.length))
       idx.forEach((i, j) => { im.getMatrixAt(i, m4); c.setMatrixAt(j, m4); if (im.instanceColor) { im.getColorAt(i, col); c.setColorAt(j, col) } })
       c.computeBoundingSphere(); c.castShadow = im.castShadow; c.receiveShadow = im.receiveShadow; c.frustumCulled = true
       c.name = im.name || 'district-town-front'; c.userData.noMirror = true
-      if (rad <= 0.9) { c.userData.detail = Math.max(0.4, rad); c.userData.whole = small } else { c.userData.mid = true; c.userData.whole = trim }
+      if (isSmall) { c.userData.detail = Math.max(0.4, rad); c.userData.whole = small } else { c.userData.mid = true; c.userData.whole = trim }
       G.add(c); made++
+      if (coarse) { coarseTwin(G, c, coarse, keep); if (isSmall) c.userData.lodNear = true }
     }
     im.removeFromParent(); im.dispose()
   }
@@ -2091,7 +2148,7 @@ function dressTownFronts(x: DistrictCtx, G: THREE.Group, walls: Wall[], d: Distr
     if (ls.isLineSegments) { const a = ls.geometry.attributes.position as THREE.BufferAttribute; for (let i = 0; i < a.count; i++) { p3.fromBufferAttribute(a, i); const s = slotAt(p3.z); if (s) { p3.applyMatrix4(s.M); a.setXYZ(i, p3.x, p3.y, p3.z) } } a.needsUpdate = true; ls.geometry.computeBoundingSphere(); ls.frustumCulled = true }
   })
   root.remove(fg); G.add(fg); fg.name = 'district-town-fronts'
-  townCells(G, fg, x.keep)
+  townCells(G, fg, x.keep, x.lite)
   frame.tick = (sim, t, dt) => { try { town.update(sim, t, dt) } catch { /* the laundry keeps still */ } }
   return N
 }

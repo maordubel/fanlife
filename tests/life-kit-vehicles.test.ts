@@ -225,7 +225,7 @@ describe('LIFE · the Blender pieces: when they do not arrive', () => {
     im.setMatrixAt(0, new THREE.Matrix4()); lo.setMatrixAt(0, new THREE.Matrix4()); lo.layers.mask = 1 << 1
     im.userData = {mid: true, lod: lo, whole: 3}; G.add(im, lo)
     const cut = cityDetail(G, true), on = (o: THREE.Object3D) => o.layers.isEnabled(0)
-    cut({x: 10, z: 0}); expect([on(im), on(lo)]).toEqual([true, false])     // a phone: LOD 90 m
+    cut({x: 10, z: 0}); expect([on(im), on(lo)]).toEqual([true, false])     // a phone: LOD 72 m
     cut({x: 200, z: 0}); expect([on(im), on(lo)]).toEqual([false, true])
     cut({x: 1000, z: 0}); expect([on(im), on(lo)]).toEqual([false, false])  // past MID (400 m)
     cut({x: 10, z: 0}); expect([on(im), on(lo)]).toEqual([true, false])

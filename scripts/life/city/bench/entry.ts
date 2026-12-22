@@ -2,7 +2,10 @@
  * LIFE · the city bench, browser side. Bundled by scripts/life/city/bench.mjs (esbuild) and opened in headless Chromium:
  * draws the real district with the game's own `dressDistrict` (same code as the stage's city branch), from a set of
  * viewpoints along the walk, and reports build time, draw calls, triangles and programs per view.
- * Not the whole stage: no people, rooms, HUD or story. It answers "how does the city look and how heavy is it" in seconds.
+ * Not the whole stage: no rooms, HUD or story. It answers "how does the city look and how heavy is it" in seconds.
+ * `frame` (BENCH_FRAME=1) adds what the game's frame adds on top of the streets: the full city past the district
+ * (look/wideCity.ts, as the stage stands it) and the people (a troupe of skinned humans, human/human.ts, stood at AT in
+ * front of each view, out to past the haze, with the troupe's own tiers: skinned near, the far body past FAR_BODY).
  */
 import * as THREE from 'three'
 import type {District} from '@/lib/life/hood/district/build'
@@ -13,11 +16,16 @@ import {behindFront, prepareFronts} from '@/lib/life/hood/district/footprints'
 import {cityGlowTexture, dressDistrict, wholeSplit} from '@/lib/life/rush-render/look/district'
 import {SHADOW_LAYER} from '@/lib/life/rush-render/look/kit'
 import {bannedColour} from '@/lib/life/rush-render/colour'
+import {loadWide} from '@/lib/life/hood/district/wide'
+import {standWide} from '@/lib/life/rush-render/look/wideCity'
+import {castFor, createTroupe, type Troupe} from '@/lib/life/rush-render/human/human'
+import {CAST_LITE, loadChar} from '@/lib/life/rush-render/human/kit'
+import {kitTexture, makeFigure, type Cloth} from '@/lib/life/rush-render/figure'
 
 type View = {doorDistance?: number; name: string; x: number; y: number; z: number; tx: number; ty: number; tz: number}
-type Opts = {club: string; town: 'tlv' | 'ath' | 'other'; year: number; night: boolean; lite: boolean; w: number; h: number; policy: {hue: [number, number]; minSaturation: number; minValue: number}[]; rivals: string[]}
+type Opts = {club: string; town: 'tlv' | 'ath' | 'other'; year: number; night: boolean; lite: boolean; frame?: boolean; w: number; h: number; policy: {hue: [number, number]; minSaturation: number; minValue: number}[]; rivals: string[]}
 
-declare global { interface Window { __bench: {run(o: Opts): Promise<unknown>; shot(i: number): Promise<{view: string; stats: unknown}>; profile(i: number): {key: string; calls: number; triangles: number}[]; done?: boolean} } }
+declare global { interface Window { __bench: {run(o: Opts): Promise<unknown>; shot(i: number): Promise<{view: string; stats: unknown}>; profile(i: number): Promise<{key: string; calls: number; triangles: number}[]>; done?: boolean} } }
 
 function seeded(s: number) { return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296 } }
 function noise(c: string): THREE.Texture {
@@ -64,7 +72,26 @@ function views(d: District): View[] {
   return out
 }
 
+/** where the people stand in front of every view in a `frame` bench, metres from the lens: him (the camera follows him),
+ *  three passers-by inside the skinned distance, and a busy street's forty past FAR_BODY out to the haze (a matchday's walk) */
+const AT = [3.5, 7, 12, 18, ...Array.from({length: 40}, (_, k) => 26 + k * 1.6)]
 let cull: ((eye: {x: number; z: number}) => void) | null = null
+let troupe: Troupe | null = null, people: THREE.Group[] = []
+/** the people in front of the lens: from 3 m out, two by two either side of the line of sight, every 1.7 m to past the haze */
+async function stand(v: View) {
+  if (!troupe) return
+  const dx = v.tx - v.x, dz = v.tz - v.z, L = Math.hypot(dx, dz) || 1, fx = dx / L, fz = dz / L
+  people.forEach((f, k) => { const d = AT[k]!, side = k === 0 ? 0 : (k % 2 ? 1 : -1) * (1.2 + (k % 5) * 0.9)
+    f.position.set(v.x + fx * d - fz * side, 0, v.z + fz * d + fx * side); f.rotation.y = Math.atan2(-fx, -fz) + (k % 3 - 1) * 0.6; f.updateMatrixWorld(true) })
+  // twice, past the tier's half-second hold (skinTier.ts): the people of the last view hand their bodies back first
+  troupe.update(camera.position, null, undefined, camera)
+  await new Promise(r => setTimeout(r, 600))
+  troupe.update(camera.position, null, undefined, camera)
+  // and once more: a body built by the second pass has its light body (human.ts lightBody) a moment later, and the
+  // frame is measured as it settles, not on the one frame between the two
+  await new Promise(r => setTimeout(r, 300))
+  troupe.update(camera.position, null, undefined, camera)
+}
 let renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera, list: View[] = []
 
 
@@ -92,6 +119,19 @@ window.__bench = {
       year: o.year, town: o.town, glowTex: cityGlowTexture()})
     const build = performance.now() - t0
     dress.update(0); cull = dress.cull
+    if (o.frame) {
+      const wide = await loadWide(o.club)
+      if (wide) standWide({group: dress.group, district: d, lite: o.lite, banned: h => bannedColour(h, {policy: o.policy, rivals: o.rivals})}, wide)
+      await Promise.all(CAST_LITE.map(id => loadChar(id).catch(() => null)))
+      troupe = createTroupe({max: o.lite ? 8 : 16, lite: o.lite, expressive: true, streetLight: true, year: () => o.year})
+      scene.add(troupe.shadows, troupe.far)
+      const cloth: Cloth = {primary: '#c8102e', secondary: '#f3efe6', trim: '#1d1f24', pattern: 'plain'}, kit = kitTexture(cloth)
+      const tops = ['#c8102e', '#f3efe6', '#2a2d36', '#3a3630', '#c8102e', '#6b7c8f']
+      for (let k = 0; k < AT.length; k++) {
+        const f = troupe.make(k === 0 ? 'boy' : castFor({pick: k, female: k % 3 === 0, grey: k % 7 === 5}), {top: tops[k % tops.length]!, height: k === 0 ? 1.5 : k % 3 === 0 ? 1.64 : 1.76, rank: k === 0 ? 0 : 2, seed: k * 31}, () => makeFigure(cloth, kit, {detailed: true}))
+        scene.add(f); people.push(f)
+      }
+    }
     list = views(d)
     await new Promise(r => setTimeout(r, 1500)) // textures arrive
     // close looks at the street's kit (a parked car, a kiosk, a bus shelter, the bus), appended after the fixed views
@@ -108,19 +148,22 @@ window.__bench = {
     const fog = scene.fog as THREE.FogExp2; fog.density = v.name === 'over' ? 0.0006 : 0.0026
     camera.position.set(v.x, v.y, v.z); camera.lookAt(v.tx, v.ty, v.tz); camera.updateMatrixWorld()
     cull?.(camera.position) // the game's own detail cut, from where the lens stands
+    await stand(v)
     renderer.info.reset(); renderer.info.autoReset = false
     const t0 = performance.now(); renderer.render(scene, camera); const first = performance.now() - t0
     renderer.info.reset()
     const t1 = performance.now(); for (let k = 0; k < 5; k++) renderer.render(scene, camera); const avg = (performance.now() - t1) / 5
     const r = renderer.info.render
-    return {view: v.name, stats: {camera:[v.x,v.y,v.z,v.tx,v.ty,v.tz],doorDistance:v.doorDistance,calls: Math.round(r.calls / 5), triangles: Math.round(r.triangles / 5), programs: renderer.info.programs?.length ?? 0, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, firstMs: Math.round(first), submitMs: Math.round(avg * 10) / 10}}
+    const ppl = troupe?.count()
+    return {view: v.name, stats: {...(ppl ? {people: ppl} : {}), camera:[v.x,v.y,v.z,v.tx,v.ty,v.tz],doorDistance:v.doorDistance,calls: Math.round(r.calls / 5), triangles: Math.round(r.triangles / 5), programs: renderer.info.programs?.length ?? 0, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, firstMs: Math.round(first), submitMs: Math.round(avg * 10) / 10}}
     },
   /** who costs the frame: every draw the renderer makes, grouped by the mesh's name (or its nearest named parent) */
-  profile(i) {
+  async profile(i) {
     const v = list[i]!
     const fog = scene.fog as THREE.FogExp2; fog.density = v.name === 'over' ? 0.0006 : 0.0026
     camera.position.set(v.x, v.y, v.z); camera.lookAt(v.tx, v.ty, v.tz); camera.updateMatrixWorld()
     cull?.(camera.position) // the game's own detail cut, from where the lens stands
+    await stand(v)
     const acc = new Map<string, {calls: number; triangles: number}>()
     const keyOf = (o: THREE.Object3D) => { let p: THREE.Object3D | null = o; const parts: string[] = []; while (p && parts.length < 2) { if (p.name) parts.push(p.name); p = p.parent } const named = parts.reverse().join('/'); if (o.name) return named; const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | THREE.MeshStandardMaterial[]; const m0 = Array.isArray(m) ? m[0] : m; return named + '/~' + o.type + ':' + ((o as THREE.Mesh).geometry?.type ?? '') + ':' + (m0?.color?.getHexString?.() ?? '') + (m0?.map ? ':tex' : '') }
     const hooks: [THREE.Object3D, THREE.Object3D['onBeforeRender']][] = []

@@ -34,7 +34,8 @@ export const CUT_WALL = 0.95
 
 export function dressHome(c: HomeCtx): {lights: THREE.PointLight[]; /** the scarf caught in his door: hidden once he has pulled it free */ doorScarf: THREE.Object3D
   /** the one lens is filming: the ceiling off, the walls on its side (street and kitchen) cut down, what hangs on them away */ cut(on: boolean, instant?: boolean): void
-  /** the flat is drawn (he is in it or near its door) */ show(on: boolean): void} {
+  /** the flat is drawn (he is in it or near its door) */ show(on: boolean): void
+  /** the flat's own group (the phone's door cull binds to it, look/phoneCull.ts) */ group: THREE.Group} {
   const {plan: p, keep, std} = c
   // the whole flat in one group: the stage draws it only while he is in it or near its door (behind the facade it is never seen)
   const scene = new THREE.Group(); scene.name = 'home'; c.scene.add(scene)
@@ -421,5 +422,5 @@ void main() {`).replace('#include <map_fragment>', `#include <map_fragment>
   }
   let shown = true
   const show = (on: boolean) => { if (on === shown) return; shown = on; scene.visible = on; for (const l of lights) l.visible = on }
-  return {lights, doorScarf, cut, show}
+  return {lights, doorScarf, cut, show, group: scene}
 }

@@ -12,6 +12,7 @@ import type {Level} from '@/lib/life/rush/level'
 import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js'
 import {HAIR, PANTS, SKIN_TONES, pose, disposeFigure, type FigureData, type FigureOptions} from '../figure'
 import {loadLod, type CastId, type CharAsset} from '../human/kit'
+import {farBodyGeometry, TINT_VERTEX} from '../human/farBody'
 
 export type CrowdCtx = {
   detailed?: boolean
@@ -94,13 +95,7 @@ export function dressCrowd(x: CrowdCtx) {
     const merged = mergeGeometries(parts, false)!; parts.forEach(g => g.dispose()); return keep(merged)
   }
   const mat = keep(new THREE.MeshStandardMaterial({vertexColors: true, roughness: 0.82}))
-  mat.onBeforeCompile = sh => { sh.fragmentShader = relight(sh.fragmentShader); sh.vertexShader = 'attribute float aTint;\n' + sh.vertexShader.replace('#include <color_vertex>', `vColor = vec3(1.0);
-    #ifdef USE_COLOR
-    vColor *= color;
-    #endif
-    #ifdef USE_INSTANCING_COLOR
-    vColor.xyz = mix(vColor.xyz, vColor.xyz * instanceColor.xyz, aTint);
-    #endif`) }
+  mat.onBeforeCompile = sh => { sh.fragmentShader = relight(sh.fragmentShader); sh.vertexShader = 'attribute float aTint;\n' + sh.vertexShader.replace('#include <color_vertex>', `${TINT_VERTEX}`) }
   mat.customProgramCacheKey = () => x.detailed ? 'life-stands-lit' : 'life-stands'
   // poses: idle, talking, scarf up, two walking frames, cheering; two builds each
   const defs: {o: FigureOptions; p: Parameters<typeof pose>[1]; t: number; walk?: boolean}[] = [
@@ -167,16 +162,7 @@ export function dressCrowd(x: CrowdCtx) {
   }
   /* ---- far away a supporter is a shape in the club's colour: one low body (about a hundred triangles) for everybody past
      the middle distance, so the far end of the street costs a few thousand triangles and not a few hundred thousand ---- */
-  const farGeo = (() => {
-    const part = (g: THREE.BufferGeometry, col: string, tint: number) => { const n2 = g.toNonIndexed(); g.dispose(); const n = n2.attributes.position!.count, c = new THREE.Color(col), cs = new Float32Array(n * 3), ts = new Float32Array(n); for (let i = 0; i < n; i++) { cs.set([c.r, c.g, c.b], i * 3); ts[i] = tint } n2.setAttribute('color', new THREE.BufferAttribute(cs, 3)); n2.setAttribute('aTint', new THREE.BufferAttribute(ts, 1)); n2.deleteAttribute('uv'); return n2 }
-    const parts = [
-      part(new THREE.BoxGeometry(0.15, 0.82, 0.17).translate(-0.1, 0.41, 0), PANTS[1]!, 0), part(new THREE.BoxGeometry(0.15, 0.82, 0.17).translate(0.1, 0.41, 0), PANTS[1]!, 0),
-      part(new THREE.CylinderGeometry(0.2, 0.17, 0.6, 6).translate(0, 1.1, 0), '#ffffff', 1),
-      part(new THREE.BoxGeometry(0.09, 0.56, 0.1).translate(-0.26, 1.08, 0), '#ffffff', 1), part(new THREE.BoxGeometry(0.09, 0.56, 0.1).translate(0.26, 1.08, 0), '#ffffff', 1),
-      part(new THREE.IcosahedronGeometry(0.115, 0).translate(0, 1.58, 0), SKIN_TONES[2]!, 0), part(new THREE.BoxGeometry(0.2, 0.09, 0.2).translate(0, 1.68, -0.01), HAIR[1]!, 0),
-    ]
-    const g = mergeGeometries(parts, false)!; parts.forEach(q2 => q2.dispose()); g.computeVertexNormals(); return keep(g)
-  })()
+  const farGeo = keep(farBodyGeometry())
   const far = new THREE.InstancedMesh(farGeo, mat, total); far.count = 0; far.frustumCulled = false; scene.add(far)
   for (let i = 0; i < total; i++) far.setColorAt(i, people[i]!.col)
   const farOwner = new Int16Array(total).fill(-1), owners = ims.map(it => new Int16Array(Math.max(1, it.mine.length)).fill(-1))

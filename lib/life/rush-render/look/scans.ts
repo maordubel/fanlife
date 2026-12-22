@@ -30,6 +30,8 @@ export type ScanRow = {
 export type ScanManifest = {note: string; rows: ScanRow[]}
 
 const ROWS = (manifest as ScanManifest).rows
+/** the side of the cells a small scanned prop's copies are cut into, metres (the district's small things' cells) */
+const SCAN_CELL = 96
 export const scanRows = (club: string): ScanRow[] => ROWS.filter(r => r.club === club)
 /** the district blocks the scans stand in place of (drawn district only) */
 export function scanHidden(club: string): Set<number> { return new Set(scanRows(club).flatMap(r => r.hide)) }
@@ -47,7 +49,7 @@ export type ScanDress = {/** QA: the scans standing now */ probe(): {slug: strin
  * Stand the club's scans. Returns at once; each arrives after `delay` ms, in turn. A placed scan is one mesh per piece;
  * a prop stood many times is one instanced draw per part, every slot used (never a hidden instance).
  */
-export function dressScans(x: {group: THREE.Group; district: District; year: number | null; delay?: number; onSolid?: (list: {x: number; z: number; r: number}[]) => void}): ScanDress {
+export function dressScans(x: {group: THREE.Group; district: District; year: number | null; /** a phone: small props in cells that leave the lens */ lite?: boolean; delay?: number; onSolid?: (list: {x: number; z: number; r: number}[]) => void}): ScanDress {
   const rows = scanRows(x.district.club).filter(r => x.year == null || r.from == null || x.year >= r.from)
   const made: {slug: string; puts: number; triangles: number; objs: THREE.Object3D[]}[] = []
   const owned: {dispose(): void}[] = []
@@ -72,11 +74,20 @@ export function dressScans(x: {group: THREE.Group; district: District; year: num
         mesh.name = 'scan:' + r.slug; mesh.userData.dayWall = r.role === 'place'; mesh.updateMatrix(); mesh.matrixAutoUpdate = false
         x.group.add(mesh); objs.push(mesh)
       } else {
-        const im = new THREE.InstancedMesh(geo, m.material, r.puts.length), q = new THREE.Object3D()
-        r.puts.forEach((p, i) => { q.position.set(p.x, 0, p.z); q.rotation.set(0, p.ry, 0); q.updateMatrix(); im.setMatrixAt(i, q.matrix) })
-        im.count = r.puts.length; im.instanceMatrix.needsUpdate = true; im.computeBoundingSphere()
-        im.receiveShadow = true; im.castShadow = false; im.name = 'scan:' + r.slug
-        x.group.add(im); objs.push(im); owned.push({dispose: () => im.dispose()})
+        // on a phone a small prop (a chair, a crate) is a small thing of the street: its copies in the district's 96 m cells, each cell
+        // leaving the lens past the small things' distance (look/district.ts cityDetail), as the street's own pieces do;
+        // one instanced mesh over the whole district was drawn from anywhere (a phone's evening walk: 49k triangles of chairs)
+        const rad = Math.hypot(r.size[0], r.size[1], r.size[2]) / 2, small = !!x.lite && r.role === 'dress' && rad > 0 && rad <= 2.6
+        const cells = new Map<string, ScanPut[]>()
+        for (const p of r.puts) { const k = small ? Math.floor(p.x / SCAN_CELL) + ':' + Math.floor(p.z / SCAN_CELL) : 'all'; const c = cells.get(k); if (c) c.push(p); else cells.set(k, [p]) }
+        for (const list of cells.values()) {
+          const im = new THREE.InstancedMesh(geo, m.material, list.length), q = new THREE.Object3D()
+          list.forEach((p, i) => { q.position.set(p.x, 0, p.z); q.rotation.set(0, p.ry, 0); q.updateMatrix(); im.setMatrixAt(i, q.matrix) })
+          im.count = list.length; im.instanceMatrix.needsUpdate = true; im.computeBoundingSphere()
+          im.receiveShadow = true; im.castShadow = false; im.name = 'scan:' + r.slug
+          if (small) im.userData.detail = Math.max(0.4, rad)
+          x.group.add(im); objs.push(im); owned.push({dispose: () => im.dispose()})
+        }
       }
       tris += n * r.puts.length
     }

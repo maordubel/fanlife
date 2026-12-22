@@ -100,11 +100,14 @@ describe('the skinned body changes with hysteresis (skinTier.ts)', () => {
   })
   it('a person stepping to and fro between the two lines keeps his body; a wild swing changes at most once per hold', () => {
     const run = (amp: number, rate: number, start: boolean) => { let was = start, since = -1e9, flips = 0
-      for (let f = 0; f < 600; f++) { const now = f / 60, dist = 34.5 + Math.sin(f * rate) * amp
+      // between the two lines (the phone's tier: SKIN_TIER.lite), swinging less than half the gap
+      const mid = (SKIN_TIER.lite.enter + SKIN_TIER.lite.exit) / 2
+      for (let f = 0; f < 600; f++) { const now = f / 60, dist = mid + Math.sin(f * rate) * amp
         const on = skinnedNext({lite: true, slot: true, was, dist, now, since}); if (on !== was) { flips++; was = on; since = now } }
       return flips }
-    expect(run(2, 0.7, false)).toBe(0)
-    expect(run(2, 0.7, true)).toBe(0)
+    const within = (SKIN_TIER.lite.exit - SKIN_TIER.lite.enter) / 2 - 0.25
+    expect(run(within, 0.7, false)).toBe(0)
+    expect(run(within, 0.7, true)).toBe(0)
     expect(run(8, 2.1, false)).toBeLessThanOrEqual(10 / SKIN_TIER.hold + 1)
   })
 })

@@ -28,7 +28,7 @@ function fateOf(replaces: readonly THREE.Object3D[], g: THREE.BufferGeometry, mi
   return f
 }
 
-/** A phone draws the near pieces in their full shape (a parked car 460 triangles within 90 m, then its coarse 200; the
+/** A phone draws the near pieces in their full shape (a parked car 460 triangles within 72 m, then its coarse 200; the
  *  bus 1,024, a kiosk 40, a shelter 94), and only the atlas is halved: the coarse car at the kerb read as a melted box,
  *  so the change was not seen (owner, 21.12.2026). The lamps and the moving traffic (stage.ts) keep their coarse shape.
  *  The phone's route views stay inside its budget (city bench, BENCH_LITE=1 BENCH_BUDGET=1). */
@@ -50,7 +50,7 @@ export function kitParked(G: THREE.Group, x: KitCtx, old: boolean, cars: readonl
     // own layer: the near car is not drawn a second time into the map. A phone draws no sun shadow from the cars, as before
     const fate = fateOf(replaces, geos.values().next().value!, true)
     for (const [k, list] of by) {
-      // down the street the coarse car (lod1, 200 triangles) takes over by cell (cityDetail: past 160 m on a desk, 90 on a
+      // down the street the coarse car (lod1, 200 triangles) takes over by cell (cityDetail: past 160 m on a desk, 72 on a
       // phone) and leaves with the trim past MID, as the drawn cars did
       const coarse = kit.geometry(`${k}_lod1`), far = coarse ? x.keep(carIntoBox(coarse, old)) : undefined
       const ims = instanceKit(G, geos.get(k)!, mat, list.map(c => c.p), {name: 'district-parked', colours: list.map(c => new THREE.Color(c.paint)), keep: x.keep, fate, far})

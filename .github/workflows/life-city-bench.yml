@@ -14,6 +14,10 @@ on:
       - 'lib/life/rush-render/look/district.ts'
       - 'lib/life/rush-render/look/town.ts'
       - 'lib/life/rush-render/look/props.ts'
+      - 'lib/life/rush-render/look/wideCity.ts'
+      - 'lib/life/rush-render/look/crowd.ts'
+      - 'lib/life/rush-render/human/**'
+      - 'lib/life/rush-render/stage.ts'
       - 'public/life/city/**'
       - 'scripts/life/city/**'
 permissions:
@@ -45,6 +49,17 @@ jobs:
           BENCH_LITE: '1'
           BENCH_SIZE: 390x844
           BENCH_VIEWS: route
+          BENCH_BUDGET: '1'
+      # the phone's whole in-game frame (22.12.2026): the streets + the full city round them + 44 people (him, three passers-by near, forty far), route and gate views
+      - name: Phone budget, whole frame
+        if: always()
+        run: npm run life:city-bench
+        env:
+          BENCH_OUT: /tmp/life-city-bench/frame
+          BENCH_LITE: '1'
+          BENCH_FRAME: '1'
+          BENCH_SIZE: 390x844
+          BENCH_VIEWS: route,gate
           BENCH_BUDGET: '1'
       - uses: actions/upload-artifact@v4
         if: always()

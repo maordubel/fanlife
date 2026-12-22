@@ -70,6 +70,7 @@ import {lookIndex, type LookRow} from './human/kit'
 import {lookFor, ROLE_OF} from '@/lib/life/hood/looks'
 import {DECADES as ERA_DECADES, decadeOf as decadeOfYear} from './era'
 import {dressCrowd} from './look/crowd'
+import {FAR_BODY, farBodies} from './human/farBody'
 import {dressFlow, type FlowDress} from './look/flowStreet'
 import {castFor, createTroupe, humanOf, humanPoint, isSkinned, NEVER_WORN, neighbourBody, type Troupe} from './human/human'
 import {seedOf, signatureIdle, streetNext, type IdleKind, type StreetWear} from '@/lib/life/hood/streetWear'
@@ -94,6 +95,7 @@ import {ask as askStreet, glance, newBrain, shutterHalf, type Body as StreetBody
 import {inLens, lensHidden, lensHide, lensReach} from './lens'
 import {noMirrorList} from './look/detail'
 import {stickerFace} from './look/stickerFace'
+import {homePortal, rootFar} from './look/phoneCull'
 import {createLightKeeper} from './lightKeeper'
 import {disposeFigure, HAIR, kitTexture, makeFigure, lookAt, makeHand, PANTS, pose, seedFigure, turnTo, SKIN_TONES, TOPS, type Cloth, type FigureData, type Gesture, type Mood} from './figure'
 
@@ -725,6 +727,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   // (the hood keeps one more: the family car, parked by the door or driven by him: setFamilyCar)
   const famIx = level.cars.length + (heroCar ? 1 : 0), nCars = famIx + (level.hood ? 1 : 0)
   let famCar: {x: number; z: number; heading: number; colour: string} | null = null, famDriving = false, famPaint = ''
+  const carColour: THREE.Color[] = []
+  let carKit = false
   // the real city's moving cars wear the body its kerbs park (look/district.ts carShell), in the era's paints: one car,
   // one look, whether it drives or stands (owner's reports, 19.12.2026: "the cars don't look the same all the time")
   const cityCar = pilotCity && !!level.hood?.city, oldCar = (level.hood?.year ?? 2000) < 1995, carLen = oldCar ? 4.1 : 4.4
@@ -739,16 +743,27 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       tail: new THREE.InstancedMesh(box, keep(new THREE.MeshBasicMaterial({color: C(bannedColour('#ff3a2a', skin) ? '#ff9a3a' : '#ff3a2a').multiplyScalar(night ? 3 : 1.2), toneMapped: false})), nCars),
       bar: new THREE.InstancedMesh(box, keep(new THREE.MeshBasicMaterial({color: '#ffffff', toneMapped: false})), nCars * 2),
     }
-    level.cars.forEach((c, i) => cars!.body.setColorAt(i, C(c.police ? '#e9ecf2' : carPaint[c.colour % carPaint.length]!)))
-    if (heroCar) cars.body.setColorAt(level.cars.length, C(skin.p))
+    level.cars.forEach((c, i) => { carColour[i] = C(c.police ? '#e9ecf2' : carPaint[c.colour % carPaint.length]!) })
+    if (heroCar) carColour[level.cars.length] = C(skin.p)
+    for (let i = 0; i < nCars; i++) { carColour[i] ??= C('#ffffff'); cars.body.setColorAt(i, carColour[i]!) }
+    cars.bar.setColorAt(0, C('#333333')) // both colour attributes exist before the first compile (packed slots change them later)
     for (const m of Object.values(cars)) { m.castShadow = !lite; m.frustumCulled = false; scene.add(m) }
     // the Blender car of the era (look/kit.ts) takes the body's place when it arrives: glass and wheels are in it
     if (cityCar) { const c = cars; void loadKit('vehicles', lite).then(kit => { const g = kit?.geometry(`${trafficCar(level.hood?.year)}_${lod(lite)}`); if (!kit || !g || gone) return
-      c.body.geometry = keep(intoBox(g, {x: 0, y: 0.62, z: 0}, {x: carLen, y: 0.62, z: 1.72}, Math.PI / 2)); c.body.material = keep(kitMaterial(kit.atlas, {trim: bannedColour('#922f29', skin) ? '#7b6662' : '#922f29'})); c.cab.count = 0; c.wheel.count = 0 }) }
+      c.body.geometry = keep(intoBox(g, {x: 0, y: 0.62, z: 0}, {x: carLen, y: 0.62, z: 1.72}, Math.PI / 2)); c.body.material = keep(kitMaterial(kit.atlas, {trim: bannedColour('#922f29', skin) ? '#7b6662' : '#922f29'})); carKit = true; c.cab.count = 0; c.wheel.count = 0 }) }
   }
   const carObj = new THREE.Object3D(), partObj = new THREE.Object3D()
-  const placeCar = (i: number, x: number, z: number, yaw: number, police: boolean, t: number) => {
-    if (!cars) return
+  /* Only the cars that can be seen are drawn, packed into the first slots (life-street-weight rule 1: an instance scaled to
+     nothing still costs every triangle). The traffic is a few hundred cars over the whole district; past the haze or behind
+     the lens a car is not drawn, and a slot takes a car's paint only when another car moves into it. */
+  let carN = 0, barN = 0, carDirty = false, carFar2 = 0, carEx = 0, carEz = 0
+  const carOwner = Int32Array.from({length: Math.max(1, nCars)}, (_, i) => i)
+  // (a desk draws every car as it did: only the packing, which drops the bars scaled to nothing and the car at 1e5)
+  const carSeen = (x: number, z: number) => { if (!lite) return true; const dx = x - carEx, dz = z - carEz, d2 = dx * dx + dz * dz; return d2 < 64 || (d2 < carFar2 && inPicture(x, 1, z, 5)) }
+  const placeCar = (car: number, x: number, z: number, yaw: number, police: boolean, t: number) => {
+    if (!cars || !carSeen(x, z)) return
+    const i = carN++
+    if (carOwner[i] !== car) { carOwner[i] = car; cars.body.setColorAt(i, carColour[car]!); carDirty = true }
     carObj.position.set(x, 0, z); carObj.rotation.set(0, yaw, 0); carObj.updateMatrix()
     const put = (m: THREE.InstancedMesh, idx: number, px: number, py: number, pz: number, sx = 1, sy = 1, sz = 1) => {
       partObj.position.set(px, py, pz); partObj.scale.set(sx, sy, sz); partObj.rotation.set(0, 0, 0); partObj.updateMatrix()
@@ -760,10 +775,11 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     wheels.forEach(([wx, wz], k) => put(cars!.wheel, i * 4 + k, wx, cityCar ? 0.32 : 0.34, wz, cityCar ? 0.94 : 1, cityCar ? 0.94 : 1, 1))
     put(cars.head, i * 2, 2.2, 0.8, 0.55); put(cars.head, i * 2 + 1, 2.2, 0.8, -0.55)
     put(cars.tail, i, -2.18, 0.9, 0, 0.06, 0.14, 1.4)
-    const on = Math.sin(t * 16) > 0
-    put(cars.bar, i * 2, -0.2, 1.95, -0.38, police ? 0.3 : 0, police ? 0.16 : 0, police ? 0.55 : 0)
-    put(cars.bar, i * 2 + 1, -0.2, 1.95, 0.38, police ? 0.3 : 0, police ? 0.16 : 0, police ? 0.55 : 0)
-    if (police) { cars.bar.setColorAt(i * 2, C(on ? policeA : '#333333').multiplyScalar(on ? 6 : 1)); cars.bar.setColorAt(i * 2 + 1, C(!on ? policeB : '#333333').multiplyScalar(!on ? 6 : 1)) }
+    if (!police) return
+    // the light bar is the police car's alone: packed like the rest, never a bar scaled to nothing on every other car
+    const on = Math.sin(t * 16) > 0, b = barN; barN += 2
+    put(cars.bar, b, -0.2, 1.95, -0.38, 0.3, 0.16, 0.55); put(cars.bar, b + 1, -0.2, 1.95, 0.38, 0.3, 0.16, 0.55)
+    cars.bar.setColorAt(b, C(on ? policeA : '#333333').multiplyScalar(on ? 6 : 1)); cars.bar.setColorAt(b + 1, C(!on ? policeB : '#333333').multiplyScalar(!on ? 6 : 1))
   }
 
   /* ───────────── people ───────────── */
@@ -774,6 +790,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   // the hood's people are skinned humans (human/): the nearest few drawn as people, everybody else the cheap figure in the same colours
   const troupe: Troupe | null = level.hood && o.people !== 'classic' && charNow('boy') && charNow('father') ? createTroupe({max: lite ? 8 : 16, lite, year: () => streetYear(), expressive: pilotCity && !reduced, streetLight: !!districtOf(spec.skin)}) : null
   if (troupe) scene.add(troupe.shadows)
+  // the far bodies are a phone's (a desk keeps every person as he was drawn)
+  if (troupe && lite) scene.add(troupe.far)
   // the street's year moves with the boy's age (the same sum as `decadeNow` below); read late, so the hoisted age is ready
   function heroAgeNow(): number { try { return heroAge } catch { return spec.age } }
   function streetYear(): number | null { return level.hood && typeof level.hood.year === 'number' ? level.hood.year + (heroAgeNow() - 11) : null }
@@ -785,7 +803,12 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   tmpl.updateMatrixWorld(true)
   const kidK = level.kids ? 0.78 : 1
   const tooSmall = (g: THREE.BufferGeometry) => { if (!g.boundingSphere) g.computeBoundingSphere(); return (g.boundingSphere?.radius ?? 1) < 0.0265 }
+  // on a phone with the skinned people in, the template is mostly a figure eleven metres off or more: the face's and the
+  // clothes' small parts take only whoever stands within NEAR_PARTS metres of the lens (somebody past the eight skinned
+  // bodies, or whose body is still loading), packed by count, so nobody near loses his face and nobody far costs a draw
+  const liteSkip = new Set(['iris', 'eyeW', 'brow', 'mouthOpen', 'mouth', 'belt', 'sock', 'cuff', 'hem', 'scarfB', 'lid', 'ear', 'nose']), NEAR_PARTS2 = 12 * 12
   const tParts = (tmpl.userData as FigureData).meshes.filter(m => !['glint', 'blob'].includes(m.userData.role as string) && !(troupe && tooSmall(m.geometry)))
+  const nearOnly = tParts.map(m => !!troupe && lite && liteSkip.has(m.userData.role as string))
   const recolour = new Set(['skin', 'hair', 'pants', 'top', 'beard', 'brow'])
   type Person = {/** seated at a café table or under a beach umbrella (hood/district/streetSeats.ts) */ sit?: boolean; x: number; z: number; face: number; look: Look; mode: 'walk' | 'stand' | 'steward' | 'rival' | 'target'; idx: number; react: number; turn: number; bubbleAt: number; hy?: number; /** what the street's brain had him do (streetBrain.ts), while `react` runs */ body?: StreetBody; /** he is inside the noticing ring: asked once as he comes in */ near?: boolean; /** hands busy at a point (rush/level Stander.work) */ work?: {x: number; z: number; y: number; kind?: string}; /** one of the cast book's people: shown only in his years; `meet` grows while the hero is near (he finishes what his hands are on, then looks up) */ cast?: {id: string; from: number; to: number; /** his age minus the hero's (castBook) */ off?: number}; meet?: number}
   const people: Person[] = []
@@ -829,6 +852,16 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   const pCols = people.map((p, i) => tParts.map((_, k) => { const c = new THREE.Color(); crowd[k]!.instanceColor ? crowd[k]!.getColorAt(i, c) : c.set('#ffffff'); return c }))
   // each part packs its own instances (a cap nobody wears is not a cap scaled to nothing: life-street-weight rule 1)
   const slotOwner = tParts.map(() => new Int16Array(N).fill(-1)), partN = new Int32Array(tParts.length)
+  // with the skinned people in, whoever is past FAR_BODY metres is the far body (human/farBody.ts): one draw, ~100 triangles each
+  let lensFar2 = 1e9
+  // the lens's frustum, taken where the people and the cars are placed each frame: a phone held upright sees a narrow
+  // wedge (about 24 degrees across), so 'in front of him' is not 'in the picture'. The spheres are generous (a turn of the
+  // lens between this test and the draw never shows somebody arriving at the edge)
+  const lensFr = new THREE.Frustum(), lensPv = new THREE.Matrix4(), lensS = new THREE.Sphere()
+  const lensNow = () => { cam.updateMatrixWorld(); lensFr.setFromProjectionMatrix(lensPv.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)) }
+  const inPicture = (x: number, y: number, z: number, r: number) => { lensS.center.set(x, y, z); lensS.radius = r; return lensFr.intersectsSphere(lensS) }
+  const plainFar = troupe && lite ? farBodies(N) : null, plainFarFrom2 = FAR_BODY.lite ** 2, plainTopK = tParts.findIndex(m => m.userData.role === 'top'), plainKit = C(skin.p)
+  if (plainFar) { keep(plainFar.mesh.geometry); keep(plainFar.mesh.material as THREE.Material); scene.add(plainFar.mesh) }
   // the height of the ground under each of them (see `standOn`), read again only when he has walked on
   const pGx = new Float32Array(N).fill(1e9), pGz = new Float32Array(N).fill(1e9), pGy = new Float32Array(N)
   const duskCrowd = dusk ? dressCrowd({scene, level, skin, detailed: !!districtOf(spec.skin), lite, rnd, keep, allowed: l => allowed(l, skin), figOf, humans: !!troupe, groundAt: (gx, gz) => groundAt(gx, gz)}) : null
@@ -938,6 +971,9 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   let doorScarf: THREE.Object3D | null = null, courtBall: THREE.Mesh | null = null
   // the one indoor lens takes the ceiling off and cuts the walls nearest it down (look/home.ts, look/school.ts)
   let homeShow: ((on: boolean) => void) | null = null
+  /** on a phone: the flat seen only through its door from the street, and the far loose pieces off the lens (look/phoneCull.ts) */
+  let flatPortal: ReturnType<typeof homePortal> | null = null, farTick = 0, homeObj: THREE.Group | null = null
+  const looseFar = rootFar(scene), farAt = new THREE.Vector3(1e9, 0, 0)
   /** the flat's lamps (by the hour: a lamp at night, low by day) and its window light (by day) */
   let homeLamps: {l: THREE.PointLight; base: number}[] = [], homeWindow: THREE.SpotLight | null = null
   let homeCut: ((on: boolean) => void) | null = null, schoolCut: ((how: SchoolCut) => void) | null = null, cutNow = ''
@@ -946,7 +982,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   const failed: {room: string; error: string}[] = []
   const builtFail = (room: string, e: unknown) => { const error = String((e as Error)?.message ?? e).slice(0, 200); failed.push({room, error}); console.warn('[LIFE] room not built:', room, error) }
   let roomDressing: ReturnType<typeof dressRoom> | null = null
-  if (level.hood?.home) { try { const hd = dressHome({look: placesLook(spec.skin, level.hood.year), year: level.hood.year, age: spec.age, scene, plan: level.hood.home, skin, lite, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin)}); doorScarf = hd.doorScarf; homeCut = hd.cut; homeShow = hd.show; homeLamps = hd.lights.map(l => ({l, base: l.intensity}))
+  if (level.hood?.home) { try { const hd = dressHome({look: placesLook(spec.skin, level.hood.year), year: level.hood.year, age: spec.age, scene, plan: level.hood.home, skin, lite, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin)}); doorScarf = hd.doorScarf; homeCut = hd.cut; homeShow = hd.show; homeObj = hd.group; homeLamps = hd.lights.map(l => ({l, base: l.intensity}))
     // the window light (ONE look): the hour's daylight through the back wall's windows, gone after dark
     const R = level.hood.home.rooms, w = new THREE.SpotLight('#e4ecff', 0, 14, 0.9, 0.8, 1.4); w.position.set(R.living.x0 + 0.3, level.hood.home.y + 2.4, (R.room.z0 + R.kitchen.z1) / 2); w.target.position.set(R.living.x1, level.hood.home.y, (R.room.z0 + R.kitchen.z1) / 2); scene.add(w, w.target); homeWindow = w
     const hp = scene.getObjectByName('home'); if (hp) roomDressing = dressRoom({parent: hp, plan: level.hood.home, club: bannedColour(skin.p, skin) ? '#8a8f99' : skin.p, second: bannedColour(skin.s, skin) ? '#f3efe6' : skin.s}); if (roomDressing) keep(roomDressing)
@@ -1008,6 +1044,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     if(st.joins && level.escort?.who==='elder' && troupe)troupe.wear(fig,storyLook('elder',32,spec.skin,[]))
     const extra: THREE.Group[] = []
     for (let k = 1; k < st.group; k++) { const a = (k / st.group) * Math.PI * 2; const f = lookFig(rlook({kit: true})); f.position.set(px + Math.cos(a) * 1.3, 0, pz + Math.sin(a) * 1.3); scene.add(f); extra.push(f) }
+    // whoever waits to talk is never cut for distance on a phone (look/phoneCull.ts keepsFar)
+    for (const f of [fig, ...extra]) f.traverse(c => { c.userData.keepFar = true })
     npcs.push({fig, step: i, extra, x: px, z: pz})
   })
   // the next place to go: a column of light and a ring on the ground, in the club's own colour
@@ -1077,7 +1115,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       if (m.map !== tex) { m.map = tex; m.emissiveMap = tex; m.needsUpdate = true; pickups[i]!.item.userData.face = c?.id ?? null } })
   }
   // what the player steers by reads the same at noon as at night: the day never dims a marker (look/daylight.ts)
-  const dayFix = (o: THREE.Object3D) => o.traverse(c => { const m = (c as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined; for (const k of Array.isArray(m) ? m : m ? [m] : []) k.userData.dayFixed = true })
+  // and a phone never cuts it for distance (look/phoneCull.ts keepsFar)
+  const dayFix = (o: THREE.Object3D) => o.traverse(c => { c.userData.keepFar = true; const m = (c as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined; for (const k of Array.isArray(m) ? m : m ? [m] : []) k.userData.dayFixed = true })
   ;[beacon, halo, tag, mark, ...pickups.map(p => p.g)].forEach(dayFix)
   // the burst when something is picked up (three in the air at once is plenty)
   const gotSeen = level.pickups.map(() => false)
@@ -1161,12 +1200,16 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   mirrorPeople = on => {
     if (!on) { for (const o2 of heldBack) o2.layers.enable(0); heldBack.length = 0; return }
     for (const im of crowd) { im.layers.disable(0); heldBack.push(im) }
+    // the far bodies are past FAR_BODY metres: never near enough to show in the wet road
+    if (lite) for (const im of [plainFar?.mesh, troupe?.far]) if (im && im.layers.isEnabled(0)) { im.layers.disable(0); heldBack.push(im) }
     for (const xf of extras) { if (!xf || !xf.visible) continue; const dx = xf.position.x - sim0.x, dz = xf.position.z - sim0.z; if (dx * dx + dz * dz > MIRROR_NEAR2) xf.traverse(c => { if (c.layers.isEnabled(0)) { c.layers.disable(0); heldBack.push(c) } }) }
     // every skinned person the troupe made, the same way (Dad, the kiosk man, the street's people: 66 draws, 180k triangles)
     if (troupe) for (const r of troupe.roots()) { r.getWorldPosition(mirV); const dx = mirV.x - sim0.x, dz = mirV.z - sim0.z; if (dx * dx + dz * dz > MIRROR_NEAR2) r.traverse(c => { if (c.layers.isEnabled(0)) { c.layers.disable(0); heldBack.push(c) } }) }
     // what a dresser marked `noMirror` (the upper floors' kit, the fruit on the trees, the crowd inside the ground): only
     // what does not light; a lit shop front, a door's glow, a TV stays in the wet road
     for (const c of mirrorSkip()) if (c.layers.isEnabled(0)) { c.layers.disable(0); heldBack.push(c) }
+    // the full city past the district arrives after the list above was taken: it stays out of the wet road too
+    if (districtDress && lite) for (const c of districtDress.group.children) if (c.userData.noMirror && c.name.startsWith('wide-') && c.layers.isEnabled(0)) { c.layers.disable(0); heldBack.push(c) }
   }
   const mirV = new THREE.Vector3()
   let skipList: THREE.Object3D[] | null = null
@@ -1482,7 +1525,9 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     const heading = sim.heading
     // people
     const J = (tmpl.userData as FigureData)
-    let slotDirty = false; partN.fill(0)
+    let slotDirty = false; partN.fill(0); plainFar?.begin()
+    if (plainFar) { lensNow()
+      const f = Math.min(lite ? 170 : 280, 1.4 / Math.max(0.003, (scene.fog as THREE.FogExp2 | null)?.density ?? 0.003)); lensFar2 = f * f }
     // nobody walks between the lens and the one who speaks, or through a film's picture of two people: a passer-by who
     // would cross that line this frame is simply not in it (seen once: a stranger's head across Dad's first line)
     const lensTo = view.film ? view.film.hero : talkK > 0.4 && talkFace ? talkFace : null, lx0 = cam.position.x, lz0 = cam.position.z
@@ -1579,6 +1624,15 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
         }
       }
       if (cut) continue
+      // past FAR_BODY metres from the lens a plain person is the far body (one draw for all of them), not the template's
+      // seventy instanced parts: the same rule as the crowd's and the troupe's (human/farBody.ts)
+      if (plainFar && p.mode !== 'target') { const fx = p.x - cam.position.x, fz = p.z - cam.position.z, f2 = fx * fx + fz * fz
+        // nobody behind the lens or past the haze is drawn (rule two): his parts would cost their draws for nothing
+        if (f2 > 9 && (f2 > lensFar2 || !inPicture(p.x, 0.9, p.z, 2.4))) continue
+        if (f2 > plainFarFrom2 && !p.sit) {
+          if (hoodMode && Math.abs(pGx[i]! - p.x) + Math.abs(pGz[i]! - p.z) > 0.3) { pGx[i] = p.x; pGz[i] = p.z; pGy[i] = p.sit ? 0 : groundAt(p.x, p.z) }
+          if (plainFar.put(i, p.x, hoodMode ? pGy[i]! : 0, p.z, p.turn, 1.76 * p.look.size * kidK, p.look.kit && p.mode !== 'rival' ? plainKit : pCols[i]![plainTopK] ?? plainKit)) continue
+        } }
       const sing = p.mode === 'stand' && (hoodMode ? i % 5 === 0 && p.z < level.goal.z + 60 && Math.sin(t * 0.4 + i) > 0.2 : Math.sin(t * 2 + i) > -0.2 && level.place !== 'yard')
       const chat = hoodMode && p.mode === 'stand' && !sing && Math.sin(t * 0.55 + i * 1.3) > 0.45
       pose(tmpl, {speed: v, sit: p.sit, scarfUp: sing || bd === 'sing' || (!hoodMode && p.react > 0.6 && p.mode !== 'rival'), joy: p.mode === 'rival' ? 0 : standing || p.react > 0 ? 1 : 0.2, talk: !hoodMode && p.react > 0, speak: chat ? 1 : undefined, effort: p.mode === 'rival' ? 0.7 : 0,
@@ -1587,7 +1641,9 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       tmpl.position.set(p.x, hoodMode ? pGy[i]! : p.mode === 'stand' ? Math.abs(Math.sin(t * 3 + i)) * 0.05 : 0, p.z); tmpl.rotation.y = p.turn
       const sc = p.look.size * kidK; tmpl.scale.set(sc, sc, sc)
       tmpl.updateMatrixWorld(true)
+      const pf2 = (p.x - cam.position.x) ** 2 + (p.z - cam.position.z) ** 2
       tParts.forEach((m, k) => {
+        if (nearOnly[k] && pf2 > NEAR_PARTS2) return
         const r = m.userData.role as string, L = p.look
         const hide = (r === 'kit' && (!L.kit || p.mode === 'rival')) || (r === 'top' && L.kit && p.mode !== 'rival') || (r === 'collar' && !L.kit) || (r === 'cap' && !L.cap) || (r === 'beard' && !L.beard) || ((r === 'scarf' || r === 'scarfB') && (!L.scarf || p.mode === 'rival')) || ((r === 'mouthOpen' || r === 'mouth') && !m.visible)
         if (hide) return
@@ -1597,19 +1653,25 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       })
     }
     crowd.forEach((im, k) => { im.count = partN[k]!; im.instanceMatrix.needsUpdate = true; if (slotDirty && im.instanceColor) im.instanceColor.needsUpdate = true })
+    plainFar?.end()
 
     // cars
     if (cars) {
       // a city car faces the way its lane runs (laneAt's head: 0 = toward −z; the car is drawn nose to +x), never sideways or
       // backwards down its street (owner's reports, 19.12.2026: "cars running to the different directions")
+      lensNow()
+      carEx = cam.position.x; carEz = cam.position.z; carN = 0; barN = 0; carDirty = false
+      { const f = Math.min(lite ? 170 : 280, 1.4 / Math.max(0.003, (scene.fog as THREE.FogExp2 | null)?.density ?? 0.003)); carFar2 = f * f }
       level.cars.forEach((c, i) => { const p = carAt(c, sim.t); placeCar(i, p.x, p.z, c.path && p.head !== undefined ? Math.PI / 2 + p.head : c.axis === 'x' ? (c.dir === 1 ? 0 : Math.PI) : Math.PI / 2, c.police, t) })
       if (heroCar) placeCar(level.cars.length, sim.x, sim.z, Math.PI / 2 + (sim.heading - Math.PI) * -1, false, t)
       if (level.hood) {
-        // a car with no place yet is parked far beyond the town (one car's triangles are nothing)
-        if (famCar) { placeCar(famIx, famCar.x, famCar.z, Math.PI / 2 + (famCar.heading - Math.PI) * -1, false, t); if (famPaint !== famCar.colour) { famPaint = famCar.colour; cars.body.setColorAt(famIx, C(famCar.colour)) } }
-        else placeCar(famIx, 0, 1e5, 0, false, t)
+        // a car with no place yet is not drawn at all
+        if (famCar) { if (famPaint !== famCar.colour) { famPaint = famCar.colour; carColour[famIx]!.set(famCar.colour); carOwner.fill(-1) } placeCar(famIx, famCar.x, famCar.z, Math.PI / 2 + (famCar.heading - Math.PI) * -1, false, t) }
       }
-      for (const m of Object.values(cars)) { m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true }
+      cars.body.count = carN; cars.cab.count = carKit ? 0 : carN; cars.wheel.count = carKit ? 0 : carN * 4; cars.head.count = carN * 2; cars.tail.count = carN; cars.bar.count = barN
+      for (const m of Object.values(cars)) m.instanceMatrix.needsUpdate = true
+      if (carDirty && cars.body.instanceColor) cars.body.instanceColor.needsUpdate = true
+      if (barN && cars.bar.instanceColor) cars.bar.instanceColor.needsUpdate = true
     }
 
 
@@ -2388,6 +2450,16 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     const jolt = reduced || view.film ? 0 : trauma * trauma, shX = jolt * 0.11 * (Math.sin(t * 23.1) + Math.sin(t * 37.7 + 1.3) * 0.5), shY = jolt * 0.08 * (Math.sin(t * 29.3 + 2.1) + Math.sin(t * 41.9) * 0.5), shR = jolt * 0.02 * Math.sin(t * 19.7 + 0.7)
     if (jolt > 0.0005) { cam.position.x += shX; cam.position.y += shY; cam.rotation.z += shR }
     if (fxTier >= 3 && (++shadowTick & 3) === 0) renderer.shadowMap.needsUpdate = true
+    // a phone leaves out what cannot be seen (look/phoneCull.ts): the flat but for what shows through its open door while
+    // he is in the street, and the places' loose pieces far down the route
+    if (lite) {
+      const hmP = level.hood?.home
+      if (hmP && homeObj && !flatPortal) flatPortal = homePortal(homeObj, {wallX: hmP.wallX, z0: hmP.door.z - 0.6, z1: hmP.door.z + 0.6, y0: hmP.y, y1: hmP.y + 2.3})
+      flatPortal?.update(cam.position, !!view.film || !!(hmP && roomAt(hmP, sim.x, sim.z)))
+      // every eighth frame, and at once when the lens jumps (a cut, a teleport, a chapter's start): never a frame drawn
+      // with the last place's cuts
+      if ((++farTick & 7) === 0 || farAt.distanceToSquared(cam.position) > 64) { looseFar.update(cam.position); farAt.copy(cam.position) }
+    }
     composer.render()
     if (jolt > 0.0005) { cam.position.x -= shX; cam.position.y -= shY; cam.rotation.z -= shR }
     lastCalls = renderer.info.render.calls; lastTris = renderer.info.render.triangles
@@ -2474,7 +2546,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     flowDress?.dispose()
     arena?.dispose()
     disposables.forEach(d => { try { d.dispose() } catch { /* already gone */ } })
-    crowd.forEach(im => im.dispose())
+    crowd.forEach(im => im.dispose()); plainFar?.dispose()
     troupe?.dispose()
     composer.dispose()
     renderer.dispose()

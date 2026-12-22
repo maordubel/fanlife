@@ -170,6 +170,7 @@ export function dressLife(x: LifeCtx): LifeDress {
     pool(d.x + 2.2, d.z, 5.2, 4.2, '#ffb070', x.night ? 0.55 : 0.14) }
 
   let lastAmb: AmbState = own
+  const tickWarned = new Set<string>()
   return {
     bodies: () => ({...last}),
     update(me, amb, t, dt, street) {
@@ -183,7 +184,9 @@ export function dressLife(x: LifeCtx): LifeDress {
         if (street && d < 3 && !asked.has(s.id)) { asked.add(s.id); const r = askStreet(brain, street, {id: s.id, kind: s.kind, bond: 2}, a.t, {words: false}); if (r.body !== 'none') { react.set(s.id, {body: r.body, until: t + 2.4}); last[s.id] = r.body } }
         else if (d > 5) asked.delete(s.id)
         cur = s
-        if (on) part.tick(me, a, t, dt, p, d)
+        // one ambient piece that fails a frame never takes the frame down with it: it warns once, with its kind (the
+        // transient "reading 'position'" of the review of #898 came from a part's tick here)
+        if (on) { try { part.tick(me, a, t, dt, p, d) } catch (e) { if (!tickWarned.has(s.kind)) { tickWarned.add(s.kind); console.warn('[LIFE] ambient part skipped a frame:', s.kind, s.id, String((e as Error)?.stack ?? e).slice(0, 400)) } } }
         cur = null
       }
       for (const w of wins) { const u = Math.sin(t * 0.21 + w.ph), in_ = Math.sin(t * 0.09 + w.ph * 1.7) > -0.3; w.fig.position.x = u * 0.5; w.fig.visible = in_; w.fig.scale.x = Math.cos(t * 0.21 + w.ph) > 0 ? 1 : -1; (w.pool.material as THREE.MeshBasicMaterial).opacity = (x.night ? 0.42 : 0.12) * (in_ ? 0.82 + Math.abs(u) * 0.18 : 1) }
