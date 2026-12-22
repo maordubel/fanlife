@@ -97,7 +97,7 @@ import {townOfClub} from '@/lib/life/hood/bills'
 import {colourAt, kitSvgNow} from '../hood/kitWear'
 import {paintBackPrint, paintShirtPlain, paintShirtSvg, SHIRT_H, SHIRT_W, shirtSvg, viewBoxOf} from '../hood/shirtMap'
 import {ask as askStreet, glance, newBrain, shutterHalf, type Body as StreetBody, type StreetCtx} from '../hood/streetBrain'
-import {inLens, lensHidden, lensHide, lensReach} from './lens'
+import {inLens, inPerson, lensHidden, lensHide, lensReach} from './lens'
 import {noMirrorList} from './look/detail'
 import {stickerFace} from './look/stickerFace'
 import {homePortal, rootFar} from './look/phoneCull'
@@ -2724,9 +2724,9 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     if (!fresh.length) return
     lateWarm += fresh.length
     // held off the camera's layer (never `visible`: the game's own show/hide stays the game's; rush-render/lens.ts)
-    // a person is never taken off the picture for his new clothes: his old body has already left, so he was not there at all
-    // (frames of 22.12.2026: a room with the hero's shadow and no hero). His programs are the ones every body already uses.
-    const shown = fresh.filter(o => o.layers.isEnabled(0) && !(o as THREE.SkinnedMesh).isSkinnedMesh)
+    // a person's new part is compiled where it stands (lens.ts inPerson): half a body is worse than one compile in a frame,
+    // and the swaps that bring new parts already happen when nobody sees (human/swap.ts)
+    const shown = fresh.filter(o => o.layers.isEnabled(0) && !inPerson(o))
     shown.forEach(o => o.layers.disable(0))
     const root = new THREE.Group()
     root.children = fresh // a view of the new things for the compiler, never parented: their own parents stay theirs

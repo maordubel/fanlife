@@ -47,3 +47,11 @@ export function lensHide(o: THREE.Object3D, hide: boolean): void {
   }
 }
 export const lensHidden = (o: THREE.Object3D): boolean => !!(o.userData as Record<string, unknown>)[HELD]
+
+/** a part of a person (a skinned figure the troupe made, the player, a stand-in): never held off the camera piece by piece.
+ *  A look, a new age or a shirt gives one of his meshes a new material while the rest keep theirs; holding only that mesh
+ *  off while its program builds left him standing with no torso (frames 22.12.2026, rule life-hero-waited-for) */
+export function inPerson(o: THREE.Object3D): boolean {
+  for (let p: THREE.Object3D | null = o; p; p = p.parent) { const u = p.userData as {human?: unknown; standIn?: unknown}; if (u.human || u.standIn) return true }
+  return false
+}
