@@ -183,6 +183,7 @@ export type Level = {
   cars: Car[]
   walkers: Walker[]
   standers: Stander[]
+  /** a piece of floor outside `bounds` with its own edges (the road to an away ground: hood/away/way.ts) */ annex?: {x0: number; x1: number; z0: number; z1: number}
   patrols: Patrol[]
   targets: Target[]
   throwers: Thrower[]

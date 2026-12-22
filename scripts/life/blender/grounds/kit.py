@@ -1,0 +1,334 @@
+"""LIFE · the three away grounds: the builder's shared tools (README.md). A face accumulator with its own tiling UVs,
+its own light-map packing and its own GLB writer; Blender is used for what only it can do: the light (Cycles)."""
+import json, math, pathlib, random, struct
+import numpy as np
+
+HERE = pathlib.Path(__file__).resolve().parent
+PLAN = json.loads((HERE.parents[3] / 'lib/life/hood/away/plan.json').read_text())
+OWN = PLAN['own']
+# metres one repeat of a surface covers
+TILE = {'concrete': 3.2, 'concrete-old': 3.0, 'plaster': 3.4, 'corrugated': 2.4, 'asphalt': 3.6, 'paving': 2.6, 'grass': 5.0,
+        'metal': 2.0, 'brick': 1.9, 'roof': 2.2, 'mesh': 1.0}
+UNBAKED = {'lamp', 'glass', 'glow', 'mesh', 'pane', 'band'}
+
+
+def v3(a): return np.array(a, dtype=float)
+def norm(a):
+    n = np.linalg.norm(a); return a / n if n > 1e-9 else a
+
+
+class Acc:
+    """quads by zone ('near' the visitors' end, 'far' the rest of the ground, 'way' the approach)"""
+    def __init__(self, seed=7):
+        self.q, self.zone, self.dens, self.rnd = [], 'near', 1.0, random.Random(seed)
+
+    def quad(self, a, b, c, d, mat, col=(1, 1, 1), face=None, flat=False, detail=False, dens=None, uv=None):
+        p = [v3(a), v3(b), v3(c), v3(d)]
+        n = np.cross(p[1] - p[0], p[3] - p[0]) + np.cross(p[3] - p[2], p[1] - p[2])
+        if np.linalg.norm(n) < 1e-9: return
+        n = norm(n)
+        if face is not None and float(np.dot(n, v3(face))) < 0:
+            p = [p[0], p[3], p[2], p[1]]; n = -n
+            if uv: uv = [uv[0], uv[3], uv[2], uv[1]]
+        self.q.append({'p': p, 'n': n, 'mat': mat, 'col': col, 'zone': self.zone, 'flat': flat or mat in UNBAKED, 'detail': detail, 'dens': (dens or 1.0) * self.dens, 'uv': uv})
+
+    def box(self, x0, x1, y0, y1, z0, z1, mat, col=(1, 1, 1), skip='', **k):
+        if 'y+' not in skip: self.quad((x0, y1, z1), (x1, y1, z1), (x1, y1, z0), (x0, y1, z0), mat, col, (0, 1, 0), **k)
+        if 'y-' not in skip: self.quad((x0, y0, z0), (x1, y0, z0), (x1, y0, z1), (x0, y0, z1), mat, col, (0, -1, 0), **k)
+        if 'z+' not in skip: self.quad((x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1), mat, col, (0, 0, 1), **k)
+        if 'z-' not in skip: self.quad((x1, y0, z0), (x0, y0, z0), (x0, y1, z0), (x1, y1, z0), mat, col, (0, 0, -1), **k)
+        if 'x+' not in skip: self.quad((x1, y0, z1), (x1, y0, z0), (x1, y1, z0), (x1, y1, z1), mat, col, (1, 0, 0), **k)
+        if 'x-' not in skip: self.quad((x0, y0, z0), (x0, y0, z1), (x0, y1, z1), (x0, y1, z0), mat, col, (-1, 0, 0), **k)
+
+    def beam(self, a, b, w, mat='metal', col=(.5, .5, .52), flat=True, detail=False, sides=4):
+        a, b = v3(a), v3(b); ax = norm(b - a)
+        up = v3((0, 1, 0)) if abs(ax[1]) < .9 else v3((1, 0, 0))
+        s = norm(np.cross(ax, up)); u = norm(np.cross(s, ax)); r = w / 2 * (1.0 if sides > 4 else 1.414)
+        off = [s * math.cos(t) * r + u * math.sin(t) * r for t in [(i + .5) * 2 * math.pi / sides for i in range(sides)]]
+        for i in range(sides):
+            o, o2 = off[i], off[(i + 1) % sides]
+            self.quad(a + o, a + o2, b + o2, b + o, mat, col, o + o2, flat=flat, detail=detail)
+
+    def tint(self, k=.06, base=(1, 1, 1)):
+        g = 1 + (self.rnd.random() * 2 - 1) * k; return tuple(min(1.0, c * g) for c in base)
+
+    # ---- light-map: every baked quad its own chart, shelves, one density found so that the zone fits ----
+    def pack(self, zone, size, pad=3):
+        qs = [q for q in self.q if q['zone'] == zone and not q['flat']]
+        for q in qs:
+            p = q['p']; q['w'] = max(np.linalg.norm(p[1] - p[0]), np.linalg.norm(p[2] - p[3])); q['h'] = max(np.linalg.norm(p[3] - p[0]), np.linalg.norm(p[2] - p[1]))
+        lo, hi, best = .2, 400.0, None
+        for _ in range(24):
+            k = math.sqrt(lo * hi); r = self._try(qs, k, size, pad)
+            if r is None: hi = k
+            else: lo, best = k, (k, r)
+        k, rects = best
+        for q, (x, y, w, h, rot) in zip(qs, rects):
+            u0, v0, u1, v1 = (x + .5) / size, (y + .5) / size, (x + w - .5) / size, (y + h - .5) / size
+            q['lm'] = [(u0, v0), (u0, v1), (u1, v1), (u1, v0)] if rot else [(u0, v0), (u1, v0), (u1, v1), (u0, v1)]
+        for q in self.q:
+            if q['zone'] == zone and q['flat']: q['lm'] = [(4 / size, 4 / size)] * 4
+        return k
+
+    def _try(self, qs, k, size, pad):
+        it = []
+        for i, q in enumerate(qs):
+            s = k * q['dens']; w, h = max(2, int(math.ceil(q['w'] * s)) + 1), max(2, int(math.ceil(q['h'] * s)) + 1); rot = h > w
+            if rot: w, h = h, w
+            w = min(w, size - pad); h = min(h, size // 2)
+            it.append((h, w, i, rot))
+        it.sort(reverse=True); x, y, sh, out = 0, 12, 0, [None] * len(qs)
+        for h, w, i, rot in it:
+            if x + w + pad > size: x = 0; y += sh; sh = 0
+            if sh == 0: sh = h + pad
+            if y + h + pad > size: return None
+            out[i] = (x + 1, y + 1, w, h, rot); x += w + pad
+        return out
+
+    def uv0(self, q):
+        if q['uv']: return q['uv']
+        t, n, k = norm(q['p'][1] - q['p'][0]), q['n'], TILE.get(q['mat'], 1)
+        b = np.cross(n, t); return [(float(np.dot(p, t)) / k, float(np.dot(p, b)) / k) for p in q['p']]
+
+    def shade(self, q):
+        """what is not baked carries a plain shade of its own from the way it faces"""
+        if not q['flat'] or q['mat'] in UNBAKED: return 1.0
+        return .62 + .3 * float(q['n'][1]) + .1 * float(q['n'][0]) + .06 * float(q['n'][2])
+
+    def glb(self, path, detail=True):
+        groups = {}
+        for q in self.q:
+            if q['detail'] and not detail: continue
+            groups.setdefault((q['zone'], q['mat']), []).append(q)
+        bin_, views, acc, meshes, nodes, mats, tris = bytearray(), [], [], [], [], [], {}
+        def put(arr, target, typ, comp, mm=False, normed=False):
+            while len(bin_) % 4: bin_.append(0)
+            views.append({'buffer': 0, 'byteOffset': len(bin_), 'byteLength': arr.nbytes, 'target': target}); bin_.extend(arr.tobytes())
+            a = {'bufferView': len(views) - 1, 'componentType': comp, 'count': len(arr), 'type': typ}
+            if mm: a['min'], a['max'] = arr.min(0).tolist(), arr.max(0).tolist()
+            if normed: a['normalized'] = True
+            acc.append(a); return len(acc) - 1
+        names = sorted({m for _, m in groups})
+        for n in names: mats.append({'name': n, 'doubleSided': True})
+        for (z, m), qs in sorted(groups.items()):
+            P, U, L, C, I = [], [], [], [], []
+            for q in qs:
+                i = len(P); s = self.shade(q); uv = self.uv0(q)
+                for j in range(4):
+                    P.append(q['p'][j]); U.append(uv[j]); L.append((q['lm'][j][0], 1 - q['lm'][j][1])); C.append([int(max(0, min(1, c * s)) * 255) for c in q['col']] + [255])
+                I += [i, i + 1, i + 2, i, i + 2, i + 3]
+            pr = {'attributes': {'POSITION': put(np.array(P, 'f4'), 34962, 'VEC3', 5126, True), 'TEXCOORD_0': put(np.array(U, 'f4'), 34962, 'VEC2', 5126),
+                                 'TEXCOORD_1': put(np.array(L, 'f4'), 34962, 'VEC2', 5126), 'COLOR_0': put(np.array(C, 'u1'), 34962, 'VEC4', 5121, normed=True)},
+                  'indices': put(np.array(I, 'u4'), 34963, 'SCALAR', 5125), 'material': names.index(m)}
+            meshes.append({'name': f'{z}.{m}', 'primitives': [pr]}); nodes.append({'name': f'{z}.{m}', 'mesh': len(meshes) - 1}); tris[f'{z}.{m}'] = len(I) // 3
+        while len(bin_) % 4: bin_.append(0)
+        doc = {'asset': {'version': '2.0', 'generator': 'LIFE three away grounds'}, 'scene': 0, 'scenes': [{'nodes': list(range(len(nodes)))}], 'nodes': nodes, 'meshes': meshes, 'materials': mats, 'accessors': acc, 'bufferViews': views, 'buffers': [{'byteLength': len(bin_)}]}
+        j = json.dumps(doc, separators=(',', ':')).encode(); j += b' ' * (-len(j) % 4)
+        out = struct.pack('<III', 0x46546C67, 2, 12 + 8 + len(j) + 8 + len(bin_)) + struct.pack('<II', len(j), 0x4E4F534A) + j + struct.pack('<II', len(bin_), 0x004E4942) + bytes(bin_)
+        pathlib.Path(path).write_bytes(out); return tris
+
+
+# ───────────── shared parts ─────────────
+STEEL = (.62, .64, .67)
+
+
+def rail(A, a, b, h=(1.08, .58), step=2.2, col=STEEL, w=.05):
+    a, b = v3(a), v3(b); L = np.linalg.norm(b - a); n = max(1, round(L / step))
+    for k in h: A.beam(a + v3((0, k, 0)), b + v3((0, k, 0)), w, col=col, sides=6)
+    for i in range(n + 1): p = a + (b - a) * i / n; A.beam(p, p + v3((0, h[0], 0)), w, col=col, sides=4)
+
+
+def fence(A, a, b, h=2.4, step=2.6, col=(.45, .47, .5)):
+    """posts, a top rail and woven wire"""
+    a, b = v3(a), v3(b); L = np.linalg.norm(b - a); n = max(1, round(L / step)); up = v3((0, h, 0))
+    for i in range(n + 1): p = a + (b - a) * i / n; A.beam(p, p + up, .06, col=col)
+    A.beam(a + up, b + up, .05, col=col)
+    A.quad(a, b, b + up, a + up, 'mesh', col, uv=[(0, 0), (L, 0), (L, h), (0, h)])
+
+
+def mast(A, x, z, y0, h, w0=2.6, w1=1.2, bays=9, face=(0, 0), head=(7, 4), col=(.42, .44, .48), leg=.2):
+    """a lattice floodlight mast: four legs, a cross on every face of every bay, a rack of lamps looking at `face`"""
+    pts = lambda k: [v3((x + sx * (w0 + (w1 - w0) * k) / 2, y0 + h * k, z + sz * (w0 + (w1 - w0) * k) / 2)) for sx, sz in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+    for i in range(4): A.beam(pts(0)[i], pts(1)[i], leg, col=col)
+    for b in range(bays):
+        p, q = pts(b / bays), pts((b + 1) / bays)
+        for i in range(4):
+            j = (i + 1) % 4; A.beam(p[i], q[j], leg * .45, col=col); A.beam(p[j], q[i], leg * .45, col=col, detail=True); A.beam(q[i], q[j], leg * .5, col=col)
+    d = norm(v3((face[0] - x, 0, face[1] - z))); s = v3((-d[2], 0, d[0])); top = v3((x, y0 + h, z)); nx, ny = head
+    W, H = nx * 1.05, ny * 1.0; tilt = d * .25; c = top + v3((0, .4, 0)) + d * .7
+    for j in range(ny + 1): A.beam(c - s * W / 2 + v3((0, j, 0)) - tilt * j, c + s * W / 2 + v3((0, j, 0)) - tilt * j, .1, col=col)
+    for i in (0, nx // 2, nx): A.beam(c + s * (i / nx - .5) * W, c + s * (i / nx - .5) * W + v3((0, H, 0)) - tilt * ny, .12, col=col)
+    up = norm(v3((0, 1, 0)) - tilt)
+    for j in range(ny):
+        for i in range(nx):
+            o = c + s * ((i + .5) / nx - .5) * W + v3((0, j + .5, 0)) - tilt * (j + .5) + d * .22; r = .36
+            oc = [o + s * math.cos(t) * r + up * math.sin(t) * r for t in [(m + .5) * math.pi / 4 for m in range(8)]]
+            for f in ((0, 1, 2, 3), (0, 3, 4, 7), (4, 5, 6, 7)): A.quad(*[oc[m] for m in f], 'lamp', (1, 1, 1), d)
+    return top + v3((0, H / 2, 0)) + d
+
+
+def own_end(A, y_pitch, mat='concrete', base=(1, 1, 1), barriers=True, line=None, back=4.2, sidewall=1.2):
+    """the visitors' end every ground shares in plan: walkway, rail, 18 steps with chipped edges, aisles, the leader's platform"""
+    o = OWN; X, n, D, R = o['x'], o['rows'], o['depth'], o['riser']; A.zone = 'near'; A.dens = 1.0
+    edges = sorted({-X, X, *[s * o['aisle'] + t * o['aisleHalf'] for s in (-1, 1) for t in (-1, 1)], -20.4, -17, -13.6, 13.6, 17, 20.4, -4.1, 0, 4.1})
+    aisle = lambda a, b: any(abs((a + b) / 2 - s * o['aisle']) < o['aisleHalf'] for s in (-1, 1))
+    sc = lambda k, c=base: tuple(min(1, x * k) for x in c)
+    for i in range(n):
+        y, z0, z1 = -(i + 1) * R, -i * D, -(i + 1) * D
+        for a, b in zip(edges, edges[1:]):
+            al = aisle(a, b); t = A.tint(.05, sc(1.0 if al else .93)); nose = sc(1.12, t)
+            A.quad((a, y, z0), (b, y, z0), (b, y, z1 + .1), (a, y, z1 + .1), mat, t, (0, 1, 0))
+            A.quad((a, y, z1 + .1), (b, y, z1 + .1), (b, y, z1 + .025), (a, y, z1 + .025), mat, line if al and line else nose, (0, 1, 0), dens=1.6)
+            A.quad((a, y, z1 + .025), (b, y, z1 + .025), (b, y - .025, z1), (a, y - .025, z1), mat, nose, (0, 1, -1), dens=2)
+            bot = y - R if i < n - 1 else y_pitch
+            A.quad((a, y - .025, z1), (b, y - .025, z1), (b, bot, z1), (a, bot, z1), mat, sc(.9, t), (0, 0, -1), dens=1.3 if i < n - 1 else .7)
+    A.quad((-X, 0, 0), (X, 0, 0), (X, -R, 0), (-X, -R, 0), mat, base, (0, 0, -1))
+    for a, b in zip(edges, edges[1:]):
+        for k in range(3): A.quad((a, 0, k * 3), (b, 0, k * 3), (b, 0, k * 3 + 3), (a, 0, k * 3 + 3), mat, A.tint(.05, sc(.9)), (0, 1, 0), dens=.8)
+    g = o['aisle'], o['aisleHalf']
+    for a, b in ((-X, -g[0] - g[1]), (-g[0] + g[1], g[0] - g[1]), (g[0] + g[1], X)): rail(A, (a, 0, -.12), (b, 0, -.12), w=.06)
+    # a hand rail down each aisle, and the crush barriers between them
+    for s in (-1, 1):
+        for i in range(1, n - 1, 5):
+            x = s * (g[0] + g[1] + .06); a, b = v3((x, -(i + 1) * R, -i - .5)), v3((x, -min(n, i + 4) * R, -min(n - 1, i + 3) - .5)); u = v3((0, 1, 0))
+            A.beam(a + u, b + u, .05, col=STEEL, sides=6)
+            for p in (a, b): A.beam(p, p + u, .05, col=STEEL)
+    if barriers:
+        for i in (4, 9, 14):
+            for x in ((-20.5, -15.5), (-14, -11), (-6.2, -1.6), (1.6, 6.2), (11, 14), (15.5, 20.5)):
+                rail(A, (x[0], -(i + 1) * R, -i - .9), (x[1], -(i + 1) * R, -i - .9), h=(1.05, .7), step=1.6, w=.06)
+    # the front: a low wall, a rail with room for the cloths, and the platform the stand is led from
+    yf = -n * R; zf = -n * D
+    A.box(-X, X, y_pitch, yf + .35, zf - .22, zf, mat, sc(.95), skip='y-')
+    for a, b in ((-X, -1.7), (1.7, X)): rail(A, (a, yf + .35, zf - .11), (b, yf + .35, zf - .11), h=(.85, .45), step=1.9, w=.055)
+    py = yf + .62; A.box(-1.6, 1.6, py - .14, py, zf - 1.75, zf - .1, mat, sc(1.05), dens=1.6)
+    for x in (-1.5, 1.5):
+        A.beam((x, y_pitch, zf - 1.6), (x, py - .1, zf - 1.6), .1, col=(.45, .47, .5)); A.beam((x, y_pitch, zf - 1.6), (x, py - .1, zf - .2), .06, col=(.45, .47, .5))
+    rail(A, (-1.55, py, zf - 1.7), (1.55, py, zf - 1.7), h=(.95, .5), step=1.5, w=.05)
+    for s in (-1, 1):
+        x = s * X; xa, xb = min(x, x + s * .3), max(x, x + s * .3)
+        for i in range(n): A.box(xa, xb, y_pitch, -(i + 1) * R + sidewall, -(i + 1) * D, -i * D, mat, A.tint(.04, sc(.92)), skip='y-')
+        A.box(xa, xb, y_pitch, sidewall, 0, o['walk'], mat, sc(.92), skip='y-')
+    # the back wall of the walkway and the way in through it
+    T, W, G = o['walk'], o['wall'], o['gateHalf']; hh = 3.1
+    for s in (-1, 1):
+        for a, b in ((G, 8), (8, 15.5), (15.5, X)):
+            A.quad((s * a, 0, T), (s * b, 0, T), (s * b, back, T), (s * a, back, T), mat, A.tint(.05, sc(.9)), (0, 0, -1))
+        A.quad((s * G, 0, T), (s * G, 0, W + 2), (s * G, hh, W + 2), (s * G, hh, T), mat, sc(.8), (-s, 0, 0))
+    A.quad((-G, hh, T), (G, hh, T), (G, back, T), (-G, back, T), mat, base, (0, 0, -1))
+    A.quad((-G, hh, T), (G, hh, T), (G, hh, W + 2), (-G, hh, W + 2), mat, sc(.7), (0, -1, 0))
+    A.quad((-G, 0, T), (G, 0, T), (G, 0, W + 2), (-G, 0, W + 2), mat, sc(.75), (0, 1, 0))
+    for z in (11, 14.5, 18): A.box(-.6, .6, hh - .1, hh - .03, z - .09, z + .09, 'lamp', (1, .96, .9))
+    A.quad((-X, back, T), (X, back, T), (X, back, W + 2), (-X, back, W + 2), mat, sc(.85), (0, 1, 0), dens=.4)
+
+
+def pitch_ground(A, field, x, z0, z1, mat, col=(1, 1, 1), y=-.12, cells=6, cx=0):
+    """the ground round the pitch (the grass itself, its lines and goals are the game's own moving field)"""
+    Y = -5.38 + field[1] + y; xs = np.linspace(cx - x, cx + x, cells + 1); zs = np.linspace(z0, z1, cells + 1)
+    for a, b in zip(xs, xs[1:]):
+        for c, d in zip(zs, zs[1:]): A.quad((a, Y, c), (b, Y, c), (b, Y, d), (a, Y, d), mat, A.tint(.03, col), (0, 1, 0), dens=.35)
+
+
+def ring(R, breaks=(), nseg=7, step=9.0):
+    """the closed line of a stand round the pitch: f(d) = its points d metres out from the front (the game's slots.ts walks the same line)"""
+    cx, cz, hx, hz, r = R['cx'], R['cz'], R['hx'], R['hz'], R['r']; L = []; X, Z = hx - r, hz - r
+    def straight(a, b, n, br=()):
+        k = max(1, round(math.hypot(b[0] - a[0], b[1] - a[1]) / step)); ts = {i / k for i in range(k)}
+        ts |= {t for w in br for t in [(w - a[0]) / ((b[0] - a[0]) or 1)] if 0 < t < 1}
+        for t in sorted(ts): L.append((a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, 0, n))
+    def arc(x, z, t0):
+        for i in range(nseg): t = t0 - i / nseg * math.pi / 2; L.append((x, z, r, (math.cos(t), math.sin(t))))
+    straight((cx - X, cz + hz), (cx + X, cz + hz), (0, 1), breaks); arc(cx + X, cz + Z, math.pi / 2)
+    straight((cx + hx, cz + Z), (cx + hx, cz - Z), (1, 0)); arc(cx + X, cz - Z, 0)
+    straight((cx + X, cz - hz), (cx - X, cz - hz), (0, -1)); arc(cx - X, cz - Z, -math.pi / 2)
+    straight((cx - hx, cz - Z), (cx - hx, cz + Z), (-1, 0)); arc(cx - X, cz + Z, math.pi)
+    return lambda d: [(x + n[0] * (q + d), z + n[1] * (q + d)) for x, z, q, n in L]
+
+
+def sweep(A, f, d0, y0, d1, y1, mat, col, face, skip=None, tint=.04, **k):
+    """one band between two offsets; face 'up' | 'in' | 'down' | 'out'"""
+    a, b = f(d0), f(d1); n = len(a); m = f((d0 + d1) / 2); inn = f(-5)
+    for i in range(n):
+        j = (i + 1) % n
+        if skip and skip((m[i][0] + m[j][0]) / 2, (m[i][1] + m[j][1]) / 2): continue
+        o = v3((inn[i][0] - m[i][0], 0, inn[i][1] - m[i][1])); h = {'up': (0, 1, 0), 'down': (0, -1, 0), 'in': o, 'out': -o}[face]
+        A.quad((a[i][0], y0, a[i][1]), (a[j][0], y0, a[j][1]), (b[j][0], y1, b[j][1]), (b[i][0], y1, b[i][1]), mat, A.tint(tint, col(i) if callable(col) else col), h, **k)
+
+
+def tier(A, f, t, mat, col, skip=None, rise=None, dens=1.0, stairs=4):
+    """one bank of steps all round, a paler stair every few bays"""
+    cf = lambda i: tuple(min(1, c * (1.12 if i % stairs == 0 else 1)) for c in col)
+    for r in range(t['rows']):
+        d, y = t['d'] + r * t['depth'], t['y'] + r * t['riser']
+        sweep(A, f, d, y, d + t['depth'], y, mat, cf, 'up', skip, dens=dens)
+        sweep(A, f, d + t['depth'], y, d + t['depth'], y + t['riser'], rise or mat, tuple(c * .86 for c in col), 'in', skip, dens=dens)
+
+
+def bank(A, s, mat, col, dens=.5):
+    """a straight home stand of the plan (quarter): `face` is the way its people look"""
+    ax, sg = s['face'][0], 1 if s['face'][1] == '+' else -1; n = max(1, round((s['to'] - s['from']) / 7)); us = np.linspace(s['from'], s['to'], n + 1)
+    P = (lambda u, y, w: (w, y, u)) if ax == 'x' else (lambda u, y, w: (u, y, w)); F = (sg, 0, 0) if ax == 'x' else (0, 0, sg)
+    for r in range(s['rows']):
+        w0, w1, y = s['at'] - sg * r * s['depth'], s['at'] - sg * (r + 1) * s['depth'], s['y'] + r * s['riser']
+        for a, b in zip(us, us[1:]):
+            t = A.tint(.05, col)
+            A.quad(P(a, y, w0), P(b, y, w0), P(b, y, w1), P(a, y, w1), mat, t, (0, 1, 0), dens=dens)
+            A.quad(P(a, y - (s['riser'] if r else 1.0), w0), P(b, y - (s['riser'] if r else 1.0), w0), P(b, y, w0), P(a, y, w0), mat, tuple(c * .85 for c in t), F, dens=dens)
+    return s['at'] - sg * s['rows'] * s['depth'], s['y'] + s['rows'] * s['riser']
+
+
+def windows(A, x0, x1, y0, z, floors, fh, face, col, lit=.35, wide=1.15, tall=1.35, gap=2.3, shutters=True, balcony=0.0, axis='x', detail=True):
+    """rows of windows on a wall at `z` (axis x) looking `face` (+1/-1); some lit, some shuttered, some with a balcony"""
+    R = A.rnd; n = max(1, int((x1 - x0) / gap)); g = (x1 - x0) / n
+    P = (lambda u, y, w: (u, y, w)) if axis == 'x' else (lambda u, y, w: (w, y, u)); F = (0, 0, face) if axis == 'x' else (face, 0, 0)
+    def slab(u0, u1, ya, yb, o0, o1, mat, c, **k):
+        a, b = sorted((z + face * o0, z + face * o1))
+        if axis == 'x': A.box(u0, u1, ya, yb, a, b, mat, c, **k)
+        else: A.box(a, b, ya, yb, u0, u1, mat, c, **k)
+    for fl in range(floors):
+        for i in range(n):
+            c = x0 + (i + .5) * g; ya = y0 + fl * fh + 1.0; yb = ya + tall; on = R.random() < lit; w = wide / 2
+            bal = R.random() < balcony and fl > 0
+            if bal: ya -= .95
+            q = [P(c - w, ya, z + face * .02), P(c + w, ya, z + face * .02), P(c + w, yb, z + face * .02), P(c - w, yb, z + face * .02)]
+            A.quad(*q, 'glow' if on else 'glass', (1, .84, .62) if on else (.13, .16, .2), F)
+            slab(c - w - .08, c + w + .08, yb, yb + .1, 0, .09, 'plaster', col, flat=True, detail=detail)
+            slab(c - w - .08, c + w + .08, ya - .1, ya, 0, .14, 'plaster', (.8, .78, .74), flat=True, detail=detail)
+            slab(c - .03, c + .03, ya, yb, .02, .05, 'metal', (.75, .74, .7), flat=True, detail=detail)
+            if shutters and R.random() < .6:
+                h = R.choice((.3, .55, .8)) * tall; slab(c - w, c + w, yb - h, yb, .03, .07, 'corrugated', R.choice(((.72, .7, .64), (.5, .56, .52), (.62, .54, .46))), flat=True)
+            if bal:
+                slab(c - w - .5, c + w + .5, ya - .16, ya, 0, 1.15, 'plaster', tuple(k * .95 for k in col))
+                a, b = c - w - .45, c + w + .45; o = 1.1; ir = (.3, .31, .33)
+                for k in (1.0, .1): A.beam(P(a, ya + k, z + face * o), P(b, ya + k, z + face * o), .04, col=ir)
+                for m in range(int((b - a) / .22) + 1): u = a + m * .22; A.beam(P(u, ya, z + face * o), P(u, ya + 1, z + face * o), .02, col=ir, detail=True)
+                for u in (a, b): A.beam(P(u, ya + 1, z), P(u, ya + 1, z + face * o), .04, col=ir)
+                if R.random() < .55:
+                    for m in range(R.randint(3, 6)):
+                        u = a + .15 + m * .3; hh = .5 + R.random() * .35; cc = R.choice(((.86, .85, .82), (.4, .48, .62), (.62, .6, .58), (.75, .74, .78), (.35, .36, .4))); w1 = z + face * (o + .05)
+                        A.quad(P(u, ya + 1.0 - hh, w1), P(u + .27, ya + 1.0 - hh, w1), P(u + .27, ya + 1.02, w1), P(u, ya + 1.02, w1), 'plaster', cc, F, flat=True)
+            elif R.random() < .3: slab(c + w - .1, c + w + .75, ya - .75, ya - .25, 0, .34, 'metal', (.8, .8, .78), flat=True)
+
+
+def house(A, x0, x1, z0, z1, y0, floors, col, faces=('z-',), fh=3.0, roofstuff=True, lit=.35, balcony=.3, mat='plaster', dens=.5, skip='y-'):
+    """a plain walk-up of the quarter: render, windows, balconies, a flat roof with its tanks and aerials"""
+    R = A.rnd; h = floors * fh + .3; y1 = y0 + h; p = .22
+    A.box(x0, x1, y0, y1, z0, z1, mat, col, skip=skip, dens=dens)
+    for a in ((x0, x1, z0, z0 + p), (x0, x1, z1 - p, z1), (x0, x0 + p, z0, z1), (x1 - p, x1, z0, z1)): A.box(a[0], a[1], y1, y1 + .75, a[2], a[3], mat, tuple(c * .95 for c in col), skip='y-', dens=dens * .7)
+    A.box(x0 - .03, x1 + .03, y0, y0 + .7, z0 - .03, z1 + .03, mat, tuple(c * .72 for c in col), skip='y-y+', dens=dens)
+    for f in faces:
+        s = 1 if f[1] == '+' else -1
+        if f[0] == 'z': windows(A, x0 + .4, x1 - .4, y0, z1 if s > 0 else z0, floors, fh, s, col, lit, balcony=balcony)
+        else: windows(A, z0 + .4, z1 - .4, y0, x1 if s > 0 else x0, floors, fh, s, col, lit, balcony=balcony, axis='z')
+    if roofstuff:
+        for _ in range(max(1, int((x1 - x0) * (z1 - z0) / 34))):
+            x, z = R.uniform(x0 + 1, x1 - 1), R.uniform(z0 + 1, z1 - 1); A.box(x - .5, x + .5, y1 + .9, y1 + 1.9, z - .35, z + .35, 'metal', (.88, .88, .86), flat=True)
+            for sx in (-.4, .4): A.beam((x + sx, y1, z), (x + sx, y1 + .9, z), .06, col=(.4, .4, .42))
+        for _ in range(2):
+            x, z = R.uniform(x0 + .6, x1 - .6), R.uniform(z0 + .6, z1 - .6); A.beam((x, y1, z), (x, y1 + 3, z), .045, col=(.35, .36, .38))
+            for k in (2.2, 2.6, 2.95): A.beam((x - .55, y1 + k, z), (x + .55, y1 + k, z), .025, col=(.35, .36, .38), detail=True)
+
+
+def cable(A, a, b, sag=.8, n=7, w=.03, col=(.1, .1, .12)):
+    a, b = v3(a), v3(b); pts = [a + (b - a) * t - v3((0, sag * 4 * t * (1 - t), 0)) for t in [i / n for i in range(n + 1)]]
+    for p, q in zip(pts, pts[1:]): A.beam(p, q, w, col=col)

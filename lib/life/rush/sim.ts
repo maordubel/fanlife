@@ -293,7 +293,9 @@ export function nearestOpen(level: Level, x: number, z: number, reach = 30): {x:
 /** the turns tried along a wall, nearest the step first, either way (a step turned past 70° is no longer the step) */
 const SLIDE = [0.3, -0.3, 0.6, -0.6, 0.9, -0.9, 1.2, -1.2]
 function moveIn(level: Level, b: {x: number; z: number; vx?: number; vz?: number}, dx: number, dz: number) {
-  const nx = clamp(b.x + dx, level.bounds.x0, level.bounds.x1), nz = clamp(b.z + dz, level.bounds.z0, level.bounds.z1)
+  // (the road to an away ground lies off the plan, inside edges of its own)
+  const A = level.annex, B = A && b.x > A.x0 - 2 && b.x < A.x1 + 2 && b.z > A.z0 - 2 && b.z < A.z1 + 2 ? A : level.bounds
+  const nx = clamp(b.x + dx, B.x0, B.x1), nz = clamp(b.z + dz, B.z0, B.z1)
   if (openGround(level, nx, nz)) { b.x = nx; b.z = nz; return }
   // outside (a push, a ride or a door put him there): only a move that brings him back toward the world, never one
   // that takes him further into a building, a trunk or the void beyond the district (owner, 18.12.2026)
@@ -323,7 +325,7 @@ function moveIn(level: Level, b: {x: number; z: number; vx?: number; vz?: number
   const lean = Math.abs(dx) < Math.abs(dz) ? -Math.sign(dx * dz) || 1 : Math.sign(dx * dz) || 1
   for (const a0 of SLIDE) {
     const a = a0 * lean, c = Math.cos(a), sn = Math.sin(a), rx = (dx * c - dz * sn) * c, rz = (dx * sn + dz * c) * c
-    const px = clamp(b.x + rx, level.bounds.x0, level.bounds.x1), pz = clamp(b.z + rz, level.bounds.z0, level.bounds.z1)
+    const px = clamp(b.x + rx, B.x0, B.x1), pz = clamp(b.z + rz, B.z0, B.z1)
     if (openGround(level, px, pz)) { b.x = px; b.z = pz; if (b.vx !== undefined && b.vz !== undefined) { const L = Math.hypot(rx, rz) || 1, v = (b.vx * rx + b.vz * rz) / L; b.vx = rx / L * v; b.vz = rz / L * v } return }
   }
   if (Math.abs(dx) > 1e-6 && openGround(level, nx, b.z)) { b.x = nx; if (b.vz !== undefined) b.vz = 0; return }
