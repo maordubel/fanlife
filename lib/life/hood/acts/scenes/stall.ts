@@ -80,7 +80,7 @@ export const spotScene = {
     if (s.loupe && !s.done) { const lx = W * s.loupe.x, ly = H * s.loupe.y; loupe(g, lx, ly, W * SPOT.loupeR, 1.9, () => { tabletop(g, W, H, {cloth: true}); layer(true) }) }
     else if (!s.done && s.t < 4) beacon(g, W * SPOT.x[1], H * SPOT.y, 70 * u, now, alpha(LOOK.paper, 0.6), fx.reduced)
     if (s.done) { const x = W * shirtX(s, s.real); verdictMark(g, x, H * (SPOT.y + 0.2), 40 * u, s.found, s.found ? ink.accent : LOOK.stampRed) }
-    vignette(g, W, H, 0.45); grain(g, W, H, Math.floor(now * 24), 0.04)
+    vignette(g, W, H, 0.45); grain(g, W, H, 0.04)
   },
 }
 
@@ -128,7 +128,7 @@ export const kitScene = {
       else { paper(g, x, y, 90 * u, 64 * u, {rot: (hash(k.id) - 0.5) * 0.3, lift: held ? 1 : 0}); for (let q = 0; q < 3; q++) { g.fillStyle = alpha(LOOK.inkBlue, 0.7); g.fillRect(x - 30 * u, y - 14 * u + q * 12 * u, (40 + hash(k.id + q) * 20) * u, 4 * u) } }
       g.restore()
     }
-    vignette(g, W, H, 0.45); grain(g, W, H, Math.floor(now * 24), 0.04)
+    vignette(g, W, H, 0.45); grain(g, W, H, 0.04)
   },
 }
 
@@ -172,6 +172,6 @@ export const huntScene = {
       loupe(g, s.loupe.x * W, s.loupe.y * H, W * 0.13, 2.6, photo, {pulse: beat * (0.3 + 0.7 * warm), color: warm > 0.6 ? ink.accent : LOOK.glow})
       if (s.dwell > 0) { g.strokeStyle = ink.accent; g.lineWidth = 7 * u; g.beginPath(); g.arc(s.loupe.x * W, s.loupe.y * H, W * 0.155, -Math.PI / 2, -Math.PI / 2 + TAU * Math.min(1, s.dwell / 0.8)); g.stroke() }
     }
-    vignette(g, W, H, 0.45); grain(g, W, H, Math.floor(now * 24), 0.04)
+    vignette(g, W, H, 0.45); grain(g, W, H, 0.04)
   },
 }
