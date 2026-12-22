@@ -16,6 +16,7 @@ import {FUN_MEMORIES} from './script/fun'
 import {flagsAsLived} from './script/act-owner'
 import {TRACK_MEMORIES} from './tracks/scenes'
 import {CANON_AFTER} from './canon'
+import {PAYOFF_AFTER, PAYOFF_MEMORIES} from './payoff'
 
 type S = Pick<StoryState, 'flags' | 'keeps'>
 const is = (f: string, v: string | number | boolean = true) => (s: S) => s.flags[f] === v
@@ -173,6 +174,8 @@ export const MEMORIES: readonly {key: string; when: (s: S) => boolean; to: strin
   ...TRACK_MEMORIES,
   // the ten sharpened chapters: each dilemma is heard again in the next chapter's first line (script/fun.ts)
   ...FUN_MEMORIES,
+  // the kitchen table: the way he solved it is what the card says (payoff.ts)
+  ...PAYOFF_MEMORIES,
   // the last rows (script/found.ts): who is at the door is the one his life has; Efi knows how he came to the hall
   ...(['trainee', 'partner', 'child', 'alone'] as const).map(p => ({key: 'story.m.famend-door.c', when: (s: S) => doorPerson(s.flags) === p, to: `story.m.famend-door.c.${p}`})),
   {key: 'story.m.found-morning.offer', when: on('bio:hall'), to: 'story.m.found-morning.offer.hall'},
@@ -244,6 +247,8 @@ export const AFTER: readonly {mission: string; when: (s: S) => boolean; key: str
   // the Hapoel canon stations: how he lived the night (late, outside, his gates, his way), beside the aftermath (canon.ts)
   ...CANON_AFTER,
   ...GOLD_AFTER,
+  // the wall, the club's own chapter and the club's kept thing come back (payoff.ts)
+  ...PAYOFF_AFTER,
 ]
 const kindOf = (key: string): 'child' | 'mum' | 'memory' => key.startsWith('story.child.') ? 'child' : key.startsWith('story.mum.') ? 'mum' : 'memory'
 /** at most two lines, one of a kind (one memory, one of the child's, one of Mum's), in the order written */

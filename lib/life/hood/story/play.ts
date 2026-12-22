@@ -28,6 +28,7 @@ import {toHoodJob, walkableNear, type StoryJobPlan} from './job'
 import {MOMENTS, momentFlag} from './moments'
 import {layFinds} from './challenge/run'
 import {remembered} from './remember'
+import {STORY_WORDS} from './words'
 import {isCore} from './order'
 import {heistAhead, heistBeat, heistOf, isLead, isMonday, NEEDS, tableOpenFor, tableWho, streetAfter, tableFlag, versionOf, versionsFor, wordFlag, type HeistVersion} from './heist'
 import type {Mission, Offer, StoryEvent, StoryState} from './types'
@@ -181,6 +182,18 @@ export function storyTalk(play: StoryPlay, who: PersonId): TalkScript {
   return {...base, start: 'table-again', nodes: {...base.nodes, later: {id: 'later', who, line: 'story.talk.later.line', next: null}, 'table-again': {id: 'table-again', who, line: 'story.heist.table.again', choices: [table, LATER]}}}
 }
 
+/**
+ * What the giver says when he comes back in the middle of it and asks: the short reminder, or, when the reminder is only
+ * a place or a thing ("The card."), the ask itself, so the next step is always said in a whole line. Measured on the
+ * English source, so every language answers with the same line.
+ */
+export function reminderKey(s: Pick<StoryState, 'flags' | 'keeps'>, id: string): string {
+  const again = `story.m.${id}.again`, offer = `story.m.${id}.offer`, ask = STORY_WORDS[offer] ?? ''
+  const words = (STORY_WORDS[again] ?? '').split(/\s+/).filter(Boolean).length
+  // only a person's own ask can be said again: a narrated opening is not theirs to repeat
+  return words <= 2 && ask.startsWith('“') ? remembered(s, offer) : again
+}
+
 function storyTalkPlain(play: StoryPlay, who: PersonId): TalkScript {
   const later: TalkNode = {id: 'later', who, line: 'story.talk.later.line', next: null}
   // a big night ahead (heist.ts): the word in the street first, then the kitchen table's three questions
@@ -192,7 +205,7 @@ function storyTalkPlain(play: StoryPlay, who: PersonId): TalkScript {
   if (play.plan) {
     const m = missionById(play.plan.split('/')[0]!)!
     if (m.giver !== who) return idle(who)
-    return {who, start: 'a', nodes: {a: {id: 'a', who, line: `story.m.${m.id}.again`, choices: [{key: 'story.talk.carry-on', to: null}, {key: 'story.talk.drop', to: 'later', effect: 'story:drop'}]}, later}}
+    return {who, start: 'a', nodes: {a: {id: 'a', who, line: reminderKey(play.state, m.id), choices: [{key: 'story.talk.carry-on', to: null}, {key: 'story.talk.drop', to: 'later', effect: 'story:drop'}]}, later}}
   }
   // a big night's errands are offered from the kitchen table only (TableCard), never mixed into a person's other offers;
   // its lead (the step the night waits for) is the table person's own offer too, so the night is never only behind a card
