@@ -1,24 +1,4 @@
-{
- "jobs": [
-  {
-   "name": "cars",
-   "run": "python3 scripts/life/studio/fetch.py objaverse:48db6facb4b64e99b60f36b8c01185e1 objaverse:cb6e82e73386448fb3b4e2dd25255a5e objaverse:2f3bea70178345c8b7cc4424886f9386 objaverse:f03e5ba5e81b4562958645fe27565f3a objaverse:4e19f98e9e804a309ddd81e8b235ab88 objaverse:91270dab9d1a47c7ba7ffaaf8c8b0beb objaverse:300e85f5786f48b3abd5f8ab3851c3a1 objaverse:0d1548037b7641f2b8fb32da8556018e objaverse:83bcb308c4434646946b7ed08c154f3c objaverse:e4f9463f6e004b90bb977d12f6375b9c objaverse:e2678da920cc4be68dbc193727919ffb objaverse:5c17c582ef9549798f694b660feea42a objaverse:65f8f21ef0824e62b9fe36d17ebd8b99 objaverse:1a4b4cfdad074045aad63afae4c1e8c7 objaverse:ba563a31b4754a66a5f0e7f893145922 objaverse:cfb86acde13541a7a6e45b46183580c3 objaverse:5d071f00d81743a09b9c81deac98c76f objaverse:527949cddab34ea4b3b334b9a137d1be objaverse:eea2763894544966b76463b0923266c0\nblender -b -P scripts/life/studio/lineup.py -- 4 5"
-  },
-  {
-   "name": "home",
-   "run": "python3 scripts/life/studio/fetch.py polyhaven:Sofa_01 polyhaven:sofa_02 polyhaven:sofa_03 polyhaven:mid_century_lounge_chair polyhaven:Television_01 polyhaven:television_02 polyhaven:vintage_day_bed polyhaven:old_bed_frame polyhaven:electric_stove polyhaven:drawer_cabinet polyhaven:painted_wooden_cabinet polyhaven:painted_wooden_cabinet_02 polyhaven:wooden_bookshelf_worn polyhaven:ceiling_fan polyhaven:alarm_clock_01 polyhaven:portable_cassette_player polyhaven:side_table_01 polyhaven:dining_chair_02 polyhaven:dining_table polyhaven:SchoolChair_01 polyhaven:vintage_cabinet_01 polyhaven:desk_lamp_arm_01 polyhaven:round_wooden_table_01 polyhaven:plastic_monobloc_chair_01 polyhaven:modern_wooden_cabinet\nblender -b -P scripts/life/studio/lineup.py -- 1.6 7"
-  },
-  {
-   "name": "street",
-   "run": "python3 scripts/life/studio/fetch.py polyhaven:rollershutter_door polyhaven:rollershutter_window_01 polyhaven:rollershutter_window_02 polyhaven:rollershutter_window_03 polyhaven:street_lamp_01 polyhaven:street_lamp_02 polyhaven:modular_electricity_poles polyhaven:modular_electric_cables polyhaven:modular_street_seating polyhaven:painted_wooden_bench polyhaven:plastic_crate_01 polyhaven:plastic_crate_02 polyhaven:plastic_crate_03 polyhaven:wooden_crate_01 polyhaven:cardboard_box_01 polyhaven:korean_public_payphone_01 polyhaven:potted_plant_01 polyhaven:potted_plant_02 polyhaven:potted_plant_04 polyhaven:planter_box_01 polyhaven:planter_pot_clay polyhaven:concrete_road_barrier polyhaven:covered_car polyhaven:modular_chainlink_fence polyhaven:industrial_wall_lamp polyhaven:jacaranda_tree polyhaven:tree_small_02 polyhaven:island_tree_01\nblender -b -P scripts/life/studio/lineup.py -- 2 7"
-  },
-  {
-   "name": "props",
-   "sparse": [
-    "scripts/life/props",
-    "public/life/props"
-   ],
-   "run": "mkdir -p /tmp/tools && (cd /tmp/tools && npm init -y >/dev/null && npm i --no-audit --no-fund @gltf-transform/cli@4 @gltf-transform/core@4 @gltf-transform/extensions@4 @gltf-transform/functions@4 meshoptimizer sharp)\nnode scripts/life/props/fetch.mjs $SRC\nnode scripts/life/props/build.mjs $SRC /tmp/tools\ncp public/life/props/* $OUT/"
-  }
- ]
-}
+{"jobs": [
+ {"name": "atlas-trim", "sparse": ["scripts/life/blender/city", "lib/og/fonts"], "run": "python3 scripts/life/studio/fetch.py polyhaven:concrete_wall_008@2k polyhaven:granular_concrete@1k polyhaven:marble_01@1k polyhaven:terrazzo_tiles@1k polyhaven:wood_table_worn@2k polyhaven:rusty_metal@1k\npython3 scripts/life/blender/city/signs.py $PWD /tmp/signs\nblender -b --factory-startup -P scripts/life/blender/city/atlas.py -- $SRC /tmp/signs $OUT 2048 24 trim | grep -v Fra:\nrm -rf $OUT/raw"},
+ {"name": "atlas-leaf", "sparse": ["scripts/life/blender/city", "lib/og/fonts"], "run": "python3 scripts/life/studio/fetch.py polyhaven:tree_bark_03@1k\nblender -b --factory-startup -P scripts/life/blender/city/atlas.py -- $SRC /tmp $OUT 2048 24 leaf | grep -v Fra:\nrm -rf $OUT/raw"}
+]}
