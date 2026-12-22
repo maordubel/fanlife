@@ -11,7 +11,7 @@ const U = '/life/worker/universal', T = '/life/worker/tlv'
 /** the club's city is Tel Aviv: the Tel Aviv pictures may be used (never on any other club) */
 export const isTelAviv = (town: string | null | undefined): boolean => !!town && /tel[\s-]?aviv/i.test(town)
 /** the club's city is one of Israel's whose streets THE WORKER's Tel Aviv stills can stand for (owner, 30.11.2026: Haifa and
- *  Petah Tikva too). Only the street stills and films: never a WORKER person, never the badge, the documents stay Tel Aviv's */
+ *  Petah Tikva too). Only the street stills: never a WORKER person, never the badge, the documents stay Tel Aviv's */
 export const isIsraeliStreet = (town: string | null | undefined): boolean => isTelAviv(town) || (!!town && /haifa|peta(?:c)?h[\s-]?tikv?a/i.test(town))
 
 /** a chapter's title card and its aftermath: a room or a street that fits the chapter */
