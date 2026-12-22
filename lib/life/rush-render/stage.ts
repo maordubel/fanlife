@@ -33,6 +33,7 @@ import {dressSchool, type SchoolCut} from './look/school'
 import {dressCourt} from './look/court'
 import {dressPlaces, type Places} from './look/places'
 import {carCabin, carPaints, carShell, cityGlowTexture, dressDistrict, type DistrictDress} from './look/district'
+import {intoBox, kitMaterial, loadKit, lod, SHADOW_LAYER, trafficCar} from './look/kit'
 import {placesLook} from '@/lib/life/hood/places/worker'
 import {eraGrade} from '@/lib/life/hood/era'
 import {inShop, type ShopId} from '@/lib/life/hood/places/shop'
@@ -311,6 +312,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   key.castShadow = !lite; key.shadow.mapSize.setScalar(realCity ? 1024 : 1536)
   Object.assign(key.shadow.camera, {left: -18, right: 18, top: 18, bottom: -18, near: 1, far: 140})
   key.shadow.bias = -0.0004; key.shadow.normalBias = 0.025; key.shadow.radius = 3
+  // the Blender pieces' coarse shadow casters (look/kitDress.ts) are drawn by this camera only
+  key.shadow.camera.layers.enable(SHADOW_LAYER)
   scene.add(key, key.target)
   const SF = new THREE.Vector3(), SR = new THREE.Vector3(), SU = new THREE.Vector3(), SD = new THREE.Vector3(), UPV = new THREE.Vector3(0, 1, 0)
   const rim = new THREE.PointLight('#ffb886', night ? 6 : 2, 6, 2); scene.add(rim)
@@ -599,6 +602,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     if (pilotCity) wideCity = dressWideCity({group: districtDress.group, district: level.hood.city.district, lite, banned: h => bannedColour(h, skin), prepare: o => compileSafe(o, cam, scene)})
     // the town's facade pictures (look/district.ts dressPictures) are laid on the walls when their files arrive
     if (pilotCity) { const g = districtDress.group; arrivals.track('facades', () => g.children.some(c => c.name.startsWith('district-facade-'))) }
+    // the Blender cars, buses, lamps, kiosks and shelters (look/kitDress.ts) go on behind the card, never in front of him
+    if (pilotCity) arrivals.track('kit', Promise.all([loadKit('vehicles', lite), loadKit('props', lite)]))
     addGround(level.goal.z - 51, pilotCity && level.hood.stand ? level.hood.stand.wallZ : level.goal.z - 7)
   } else if (level.place === 'street') {
     addRoad(level.half, level.walk)
@@ -733,6 +738,9 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     level.cars.forEach((c, i) => cars!.body.setColorAt(i, C(c.police ? '#e9ecf2' : carPaint[c.colour % carPaint.length]!)))
     if (heroCar) cars.body.setColorAt(level.cars.length, C(skin.p))
     for (const m of Object.values(cars)) { m.castShadow = !lite; m.frustumCulled = false; scene.add(m) }
+    // the Blender car of the era (look/kit.ts) takes the body's place when it arrives: glass and wheels are in it
+    if (cityCar) { const c = cars; void loadKit('vehicles', lite).then(kit => { const g = kit?.geometry(`${trafficCar(level.hood?.year)}_${lod(lite)}`); if (!kit || !g || gone) return
+      c.body.geometry = keep(intoBox(g, {x: 0, y: 0.62, z: 0}, {x: carLen, y: 0.62, z: 1.72}, Math.PI / 2)); c.body.material = keep(kitMaterial(kit.atlas, {trim: bannedColour('#922f29', skin) ? '#7b6662' : '#922f29'})); c.cab.count = 0; c.wheel.count = 0 }) }
   }
   const carObj = new THREE.Object3D(), partObj = new THREE.Object3D()
   const placeCar = (i: number, x: number, z: number, yaw: number, police: boolean, t: number) => {

@@ -82,6 +82,8 @@ const SHIPPED = [
   'public/life/music',
   // 17.12.2026 — the rooms' CC0 furniture from Poly Haven (scripts/life/props/build.mjs, manifest.json per piece)
   'public/life/props',
+  // 21.12.2026 — the street's vehicles and kerb pieces, made in Blender from code (scripts/life/blender/vehicles)
+  'public/life/vehicles',
   'public/life/fauna',
   // 7.9.2026 — תבניות השיתוף, שני קבצים שמאור צייר לפי הבריף
   'public/life/share',
