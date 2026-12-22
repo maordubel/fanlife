@@ -2,7 +2,7 @@
  "frames": [
   {
    "name": "hand-held",
-   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=16:30&chapter=the-way-in",
+   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=16:30&chapter=the-way-in&filmrate=0",
    "w": 390,
    "h": 844,
    "screen": 2,
@@ -11,12 +11,13 @@
    "film": {
     "secs": 25,
     "fps": 10,
-    "each": "const key=(c,on)=>window.dispatchEvent(new KeyboardEvent(on?'keydown':'keyup',{code:c,key:c.slice(3).toLowerCase(),bubbles:true}));\nconst n=S.nav(), s=H.sim, p=n.press, w=n.way;\nif(t===0){window.__held=false}\nconst playing=S.screen==='playing'&&!n.film; key('KeyW',playing&&t>.4);\nif(w&&n.yaw!==null&&playing){const a=Math.atan2(w.x-s.x,w.z-s.z)-n.yaw,d=Math.atan2(Math.sin(a),Math.cos(a));key('KeyA',d>.3);key('KeyD',d<-.3)}else{key('KeyA',false);key('KeyD',false)}\nconst hold=!!(p && !p.gone && !p.over && p.t > 3.2);\nif(hold!==window.__held){window.__held=hold;const b=document.querySelector('[data-life=\"hood-play-hold\"]');if(b)b.dispatchEvent(new PointerEvent(hold?'pointerdown':'pointerup',{bubbles:true,pointerId:1}))}"
-   }
+    "each": "if(S.screen!=='playing'){[...document.querySelectorAll('button')].filter(b=>b.offsetParent).find(b=>/^(skip|continue)/i.test((b.textContent||'').trim()))?.click()}\nconst key=(c,on)=>window.dispatchEvent(new KeyboardEvent(on?'keydown':'keyup',{code:c,key:c.slice(3).toLowerCase(),bubbles:true}));\nconst n=S.nav(), s=H.sim, p=n.press, w=n.way;\nif(t===0){window.__held=false}\nconst playing=S.screen==='playing'&&!n.film; key('KeyW',playing&&t>.4);\nif(w&&n.yaw!==null&&playing){const a=Math.atan2(w.x-s.x,w.z-s.z)-n.yaw,d=Math.atan2(Math.sin(a),Math.cos(a));key('KeyA',d>.3);key('KeyD',d<-.3)}else{key('KeyA',false);key('KeyD',false)}\nconst hold=!!(p && !p.gone && !p.over && p.t > 3.2);\nif(hold!==window.__held){window.__held=hold;const b=document.querySelector('[data-life=\"hood-play-hold\"]');if(b)b.dispatchEvent(new PointerEvent(hold?'pointerdown':'pointerup',{bubbles:true,pointerId:1}))}"
+   },
+   "then": "const P=H.level.hood.places.find(p=>p.id==='ground'),s=H.sim; s.x=-61.555; s.z=-1576.97; s.vx=0; s.vz=0; s.heading=Math.atan2(P.x-s.x,P.z-s.z)"
   },
   {
    "name": "hand-lost",
-   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=16:30&chapter=the-way-in",
+   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=16:30&chapter=the-way-in&filmrate=0",
    "w": 390,
    "h": 844,
    "screen": 2,
@@ -25,8 +26,9 @@
    "film": {
     "secs": 25,
     "fps": 10,
-    "each": "const key=(c,on)=>window.dispatchEvent(new KeyboardEvent(on?'keydown':'keyup',{code:c,key:c.slice(3).toLowerCase(),bubbles:true}));\nconst n=S.nav(), s=H.sim, p=n.press, w=n.way;\nif(t===0){window.__held=false}\nconst playing=S.screen==='playing'&&!n.film; key('KeyW',playing&&t>.4);\nif(w&&n.yaw!==null&&playing){const a=Math.atan2(w.x-s.x,w.z-s.z)-n.yaw,d=Math.atan2(Math.sin(a),Math.cos(a));key('KeyA',d>.3);key('KeyD',d<-.3)}else{key('KeyA',false);key('KeyD',false)}\nconst hold=!!(p && !p.gone && !p.over && p.t > 3.2 && p.wave !== 1);\nif(hold!==window.__held){window.__held=hold;const b=document.querySelector('[data-life=\"hood-play-hold\"]');if(b)b.dispatchEvent(new PointerEvent(hold?'pointerdown':'pointerup',{bubbles:true,pointerId:1}))}"
-   }
+    "each": "if(S.screen!=='playing'){[...document.querySelectorAll('button')].filter(b=>b.offsetParent).find(b=>/^(skip|continue)/i.test((b.textContent||'').trim()))?.click()}\nconst key=(c,on)=>window.dispatchEvent(new KeyboardEvent(on?'keydown':'keyup',{code:c,key:c.slice(3).toLowerCase(),bubbles:true}));\nconst n=S.nav(), s=H.sim, p=n.press, w=n.way;\nif(t===0){window.__held=false}\nconst playing=S.screen==='playing'&&!n.film; key('KeyW',playing&&t>.4);\nif(w&&n.yaw!==null&&playing){const a=Math.atan2(w.x-s.x,w.z-s.z)-n.yaw,d=Math.atan2(Math.sin(a),Math.cos(a));key('KeyA',d>.3);key('KeyD',d<-.3)}else{key('KeyA',false);key('KeyD',false)}\nconst hold=!!(p && !p.gone && !p.over && p.t > 3.2 && p.wave !== 1);\nif(hold!==window.__held){window.__held=hold;const b=document.querySelector('[data-life=\"hood-play-hold\"]');if(b)b.dispatchEvent(new PointerEvent(hold?'pointerdown':'pointerup',{bubbles:true,pointerId:1}))}"
+   },
+   "then": "const P=H.level.hood.places.find(p=>p.id==='ground'),s=H.sim; s.x=-61.555; s.z=-1576.97; s.vx=0; s.vz=0; s.heading=Math.atan2(P.x-s.x,P.z-s.z)"
   }
  ]
 }

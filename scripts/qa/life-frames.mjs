@@ -11,6 +11,7 @@
  *   free    false keeps a conversation that opened by itself (it is closed otherwise, because it turns the lens)
  *   film    {secs, fps, each}: not one picture but a run of them (<name>-0001.jpg …) on a clock the script turns itself, so
  *           a software renderer films the game at its true speed; `each` runs before every picture (t: seconds into it)
+ *   then    (film) runs once, after everything before the walk was let through
  * The sharpness governor is pinned: a software renderer's frame times say nothing about a phone's.
  */
 import {spawn} from 'node:child_process'
@@ -66,6 +67,13 @@ try {
       if (f.free !== false) for (let k = 0; k < 4 && await ev(() => !!document.querySelector('[data-life="hood-talk"]')); k++) { await page.keyboard.press('Escape'); await sleep(1500) }
       if (f.ui === false) await page.addStyleTag({content: 'body *:not(:has(canvas)):not(canvas){visibility:hidden!important}'})
       if (f.film) {
+        // whatever plays before the walk (a chapter's film, a card) is let through on the real clock first
+        for (let k = 0; k < 60; k++) {
+          const free = await ev(() => window.__hoodShell.screen === 'playing' && !window.__hoodShell.nav().film)
+          if (free) { await sleep(3000); if (await ev(() => window.__hoodShell.screen === 'playing' && !window.__hoodShell.nav().film)) break }
+          await ev(() => { [...document.querySelectorAll('button')].filter(b => b.offsetParent).find(b => /^(skip|continue|carry on|got it|walk on)/i.test((b.textContent || '').trim()))?.click() }); await sleep(2500)
+        }
+        if (f.then) await ev(js => new Function('H', 'S', js)(window.__hood, window.__hoodShell), f.then)
         await ev(() => { const q = []; let now = performance.now(), id = 0; const raf = window.requestAnimationFrame.bind(window)
           performance.now = () => now; window.requestAnimationFrame = fn => { q.push([++id, fn]); return id }; window.cancelAnimationFrame = i => { const k = q.findIndex(e => e[0] === i); if (k >= 0) q.splice(k, 1) }
           window.__tick = ms => new Promise(r => { now += ms; const run = q.splice(0); for (const [, fn] of run) fn(now); raf(() => r(run.length)) }) })
