@@ -33,7 +33,7 @@ try {
   const cookies = await login.cookies(); await login.close()
   const film = async f => {
     const phone = (f.w ?? 390) < 700, quality = new URLSearchParams(f.query).get('quality') ?? (phone ? 'lite' : 'high')
-    const ctx = await browser.newContext({viewport: {width: f.w ?? 390, height: f.h ?? 844}, deviceScaleFactor: f.screen ?? (phone ? 3 : 1), hasTouch: phone})
+    const ctx = await browser.newContext({viewport: {width: f.w ?? 390, height: f.h ?? 844}, deviceScaleFactor: f.screen ?? (phone ? 3 : 1), hasTouch: phone, isMobile: phone})
     await ctx.addCookies(cookies)
     await ctx.addInitScript(([dpr, q]) => {
       window.__lifePin = true

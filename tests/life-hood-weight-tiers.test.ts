@@ -1,6 +1,7 @@
 import {readFileSync} from 'node:fs'
 import * as THREE from 'three'
 import {describe, expect, it} from 'vitest'
+import {lightStreet} from '@/lib/life/rush-render/look/diet'
 import {MERGED_FROM, mergeFigure} from '@/lib/life/rush-render/human/human'
 
 /** look round weight: a stand-in's far tier is one draw; the phone's sunny road has no mirror pass; the flat is zoned */
@@ -21,5 +22,11 @@ describe('LIFE · what the phone draws', () => {
     expect(stage).toMatch(/mirrorHold\(indoors \|\| !!day\?\.dry\)/); expect(stage).toMatch(/dryBelow: lite \? 0\.3 : undefined/)
     expect(day).toMatch(/uBase\.value = dry \? 0/)
     expect(stage).toMatch(/homeShow\?\.\(indoors/)
+  })
+  it('draws a phone its own street on High as well: the desk\'s street is for a desk', () => {
+    expect(lightStreet('high', true)).toBe(true); expect(lightStreet('lite', true)).toBe(true)
+    expect(lightStreet('high', false)).toBe(false); expect(lightStreet('lite', false)).toBe(true)
+    const stage = readFileSync('lib/life/rush-render/stage.ts', 'utf8'), host = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8')
+    expect(stage).toMatch(/lite = lightStreet\(quality, phone\)/); expect(host).toMatch(/preloadHumans\(lightStreet\(qualityEff\)/)
   })
 })

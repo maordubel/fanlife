@@ -10,6 +10,10 @@ import type * as THREE from 'three'
 
 /** a finger, not a mouse: a phone or a tablet */
 export const onPhone = (): boolean => typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches
+/** the street a device is given: a phone's own (what is behind walls left out, small things far off left out, the sunny road
+ *  without its second drawing, the sharp ladder of look/sharp.ts) on High too. High on a phone used to be the desk's street,
+ *  three to six times what a phone draws, so it fell to half its sharpness and 8 frames a second (22.12.2026) */
+export const lightStreet = (quality: 'high' | 'lite', phone = onPhone()): boolean => phone || quality === 'lite'
 /** the longest side by device: a phone's, High or light; smaller after the picture was once too much for it; a desk is never cut */
 export const pictureCap = (phone: boolean, spare: boolean): number => !phone ? 0 : spare ? 256 : 512
 
