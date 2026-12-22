@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generator": "scripts/life/assets (GitHub Actions: LIFE · character assets)",
+ "generator": "scripts/life/assets (GitHub Actions: LIFE \u00b7 character assets)",
  "skeleton": {
   "name": "MPFB2 game_engine (Unreal-mannequin names) + eye_l, eye_r",
   "bones": [
@@ -183,6 +183,210 @@
   },
   "index": [
    {
+    "id": "fan-man-00s",
+    "asset": "look-fan-man-00s",
+    "file": "cast/look-fan-man-00s.glb",
+    "lod1": "cast/look-fan-man-00s-lod1.glb",
+    "family": "universal",
+    "club": null,
+    "name": null,
+    "role": "supporter",
+    "age": 40,
+    "region": "mediterranean",
+    "decade": "00s",
+    "bytes": 1143068,
+    "tintRegions": [
+     "tint_top",
+     "tint_trim"
+    ],
+    "wear": [
+     "Look_scarf",
+     "Look_flag"
+    ],
+    "optional": []
+   },
+   {
+    "id": "fan-man-20s",
+    "asset": "look-fan-man-20s",
+    "file": "cast/look-fan-man-20s.glb",
+    "lod1": "cast/look-fan-man-20s-lod1.glb",
+    "family": "universal",
+    "club": null,
+    "name": null,
+    "role": "supporter",
+    "age": 40,
+    "region": "mediterranean",
+    "decade": "20s",
+    "bytes": 1076600,
+    "tintRegions": [
+     "tint_top",
+     "tint_trim"
+    ],
+    "wear": [
+     "Look_scarf",
+     "Look_flag"
+    ],
+    "optional": []
+   },
+   {
+    "id": "fan-man-80s",
+    "asset": "look-fan-man-80s",
+    "file": "cast/look-fan-man-80s.glb",
+    "lod1": "cast/look-fan-man-80s-lod1.glb",
+    "family": "universal",
+    "club": null,
+    "name": null,
+    "role": "supporter",
+    "age": 40,
+    "region": "mediterranean",
+    "decade": "80s",
+    "bytes": 1125392,
+    "tintRegions": [
+     "tint_top",
+     "tint_inner"
+    ],
+    "wear": [
+     "Look_scarf",
+     "Look_flag"
+    ],
+    "optional": []
+   },
+   {
+    "id": "fan-older-00s",
+    "asset": "look-fan-older-00s",
+    "file": "cast/look-fan-older-00s.glb",
+    "lod1": "cast/look-fan-older-00s-lod1.glb",
+    "family": "universal",
+    "club": null,
+    "name": null,
+    "role": "supporter",
+    "age": 64,
+    "region": "mediterranean",
+    "decade": "00s",
+    "bytes": 1201888,
+    "tintRegions": [
+     "tint_top",
+     "tint_trim"
+    ],
+    "wear": [
+     "Look_scarf"
+    ],
+    "optional": []
+   },
+   {
+    "id": "fan-older-20s",
+    "asset": "look-fan-older-20s",
+    "file": "cast/look-fan-older-20s.glb",
+    "lod1": "cast/look-fan-older-20s-lod1.glb",
+    "family": "universal",
+    "club": null,
+    "name": null,
+    "role": "supporter",
+    "age": 64,
+    "region": "mediterranean",
+    "decade": "20s",
+    "bytes": 1198728,
+    "tintRegions": [
+     "tint_top",
+     "tint_trim"
+    ],
+    "wear": [
+     "Look_scarf"
+    ],
+    "optional": []
+   },
+   {
+    "id": "fan-older-80s",
+    "asset": "look-fan-older-80s",
+    "file": "cast/look-fan-older-80s.glb",
+    "lod1": "cast/look-fan-older-80s-lod1.glb",
+    "family": "universal",
+    "club": null,
+    "name": null,
+    "role": "supporter",
+    "age": 64,
+    "region": "mediterranean",
+    "decade": "80s",
+    "bytes": 1252992,
+    "tintRegions": [
+     "tint_top",
+     "tint_trim"
+    ],
+    "wear": [
+     "Look_scarf"
+    ],
+    "optional": []
+   },
+   {
+    "id": "fan-teen-00s",
+    "asset": "look-fan-teen-00s",
+    "file": "cast/look-fan-teen-00s.glb",
+    "lod1": "cast/look-fan-teen-00s-lod1.glb",
+    "family": "universal",
+    "club": null,
+    "name": null,
+    "role": "supporter",
+    "age": 15,
+    "region": "mediterranean",
+    "decade": "00s",
+    "bytes": 1161756,
+    "tintRegions": [
+     "tint_top",
+     "tint_trim"
+    ],
+    "wear": [
+     "Look_scarf",
+     "Look_flag"
+    ],
+    "optional": []
+   },
+   {
+    "id": "fan-teen-20s",
+    "asset": "look-fan-teen-20s",
+    "file": "cast/look-fan-teen-20s.glb",
+    "lod1": "cast/look-fan-teen-20s-lod1.glb",
+    "family": "universal",
+    "club": null,
+    "name": null,
+    "role": "supporter",
+    "age": 15,
+    "region": "mediterranean",
+    "decade": "20s",
+    "bytes": 1152976,
+    "tintRegions": [
+     "tint_top",
+     "tint_trim"
+    ],
+    "wear": [
+     "Look_scarf",
+     "Look_flag"
+    ],
+    "optional": []
+   },
+   {
+    "id": "fan-teen-80s",
+    "asset": "look-fan-teen-80s",
+    "file": "cast/look-fan-teen-80s.glb",
+    "lod1": "cast/look-fan-teen-80s-lod1.glb",
+    "family": "universal",
+    "club": null,
+    "name": null,
+    "role": "supporter",
+    "age": 15,
+    "region": "mediterranean",
+    "decade": "80s",
+    "bytes": 1182524,
+    "tintRegions": [
+     "tint_top",
+     "tint_trim"
+    ],
+    "wear": [
+     "Look_scarf",
+     "Look_flag"
+    ],
+    "optional": []
+   },
+   {
     "id": "father",
     "asset": "look-father",
     "file": "cast/look-father.glb",
@@ -194,7 +398,7 @@
     "age": 38,
     "region": "mediterranean",
     "decade": "80s",
-    "bytes": 1410624,
+    "bytes": 1196180,
     "tintRegions": [
      "tint_top",
      "tint_inner",
@@ -217,7 +421,7 @@
     "age": 38,
     "region": "mediterranean",
     "decade": "00s",
-    "bytes": 1408792,
+    "bytes": 1194356,
     "tintRegions": [
      "tint_top",
      "tint_trim"
@@ -261,7 +465,7 @@
     "age": 38,
     "region": "mediterranean",
     "decade": "20s",
-    "bytes": 1389520,
+    "bytes": 1175080,
     "tintRegions": [
      "tint_top",
      "tint_trim"
@@ -283,7 +487,7 @@
     "age": 38,
     "region": "mediterranean",
     "decade": "90s",
-    "bytes": 1478492,
+    "bytes": 1264060,
     "tintRegions": [
      "tint_top",
      "tint_trim"
@@ -574,7 +778,7 @@
     "age": 38,
     "region": "mediterranean",
     "decade": "80s",
-    "bytes": 1409540,
+    "bytes": 1195424,
     "tintRegions": [
      "tint_top",
      "tint_inner",
@@ -823,7 +1027,7 @@
     "age": 36,
     "region": "mediterranean",
     "decade": "80s",
-    "bytes": 1439860,
+    "bytes": 1105516,
     "tintRegions": [
      "tint_top",
      "tint_trim"
@@ -1836,7 +2040,7 @@
    "kind": "character",
    "label": "father, about 40",
    "file": "cast/father.glb",
-   "bytes": 1536100,
+   "bytes": 1535764,
    "triangles": 33052,
    "bones": 55,
    "height": 1.7967,
@@ -3613,14 +3817,4096 @@
    "notes": []
   },
   {
+   "id": "look-fan-man-00s",
+   "kind": "character-look",
+   "label": "a supporter, man (40), 00s",
+   "file": "cast/look-fan-man-00s.glb",
+   "bytes": 1143068,
+   "triangles": 31904,
+   "bones": 55,
+   "height": 1.7954,
+   "hipHeight": 0.9517,
+   "eyes": {
+    "l": [
+     0.0306,
+     -0.1367,
+     1.6693
+    ],
+    "r": [
+     -0.0306,
+     -0.1367,
+     1.6693
+    ]
+   },
+   "meshes": {
+    "Brows": {
+     "triangles": 192,
+     "vertices": 124,
+     "morphs": 31
+    },
+    "Lashes": {
+     "triangles": 368,
+     "vertices": 250,
+     "morphs": 27
+    },
+    "Eyes": {
+     "triangles": 172,
+     "vertices": 96,
+     "morphs": 0
+    },
+    "Clothes": {
+     "triangles": 1712,
+     "vertices": 886,
+     "morphs": 0
+    },
+    "Clothes2": {
+     "triangles": 4106,
+     "vertices": 2189,
+     "morphs": 0
+    },
+    "Shoes": {
+     "triangles": 3064,
+     "vertices": 1594,
+     "morphs": 0
+    },
+    "Hair": {
+     "triangles": 3344,
+     "vertices": 1755,
+     "morphs": 0
+    },
+    "Teeth": {
+     "triangles": 1000,
+     "vertices": 670,
+     "morphs": 12
+    },
+    "Tongue": {
+     "triangles": 448,
+     "vertices": 226,
+     "morphs": 13
+    },
+    "Body": {
+     "triangles": 8190,
+     "vertices": 4217,
+     "morphs": 0
+    },
+    "Head": {
+     "triangles": 8820,
+     "vertices": 4437,
+     "morphs": 66
+    },
+    "Look_scarf": {
+     "triangles": 440,
+     "vertices": 224,
+     "morphs": 0
+    },
+    "Look_flag": {
+     "triangles": 48,
+     "vertices": 52,
+     "morphs": 0
+    }
+   },
+   "morphTargets": [
+    "browDownLeft",
+    "browDownRight",
+    "browInnerUp",
+    "browOuterUpLeft",
+    "browOuterUpRight",
+    "cheekPuff",
+    "cheekSquintLeft",
+    "cheekSquintRight",
+    "eyeBlinkLeft",
+    "eyeBlinkRight",
+    "eyeLookDownLeft",
+    "eyeLookDownRight",
+    "eyeLookInLeft",
+    "eyeLookInRight",
+    "eyeLookOutLeft",
+    "eyeLookOutRight",
+    "eyeLookUpLeft",
+    "eyeLookUpRight",
+    "eyeSquintLeft",
+    "eyeSquintRight",
+    "eyeWideLeft",
+    "eyeWideRight",
+    "jawForward",
+    "jawLeft",
+    "jawOpen",
+    "jawRight",
+    "mouthClose",
+    "mouthDimpleLeft",
+    "mouthDimpleRight",
+    "mouthFrownLeft",
+    "mouthFrownRight",
+    "mouthFunnel",
+    "mouthLeft",
+    "mouthLowerDownLeft",
+    "mouthLowerDownRight",
+    "mouthPressLeft",
+    "mouthPressRight",
+    "mouthPucker",
+    "mouthRight",
+    "mouthRollLower",
+    "mouthRollUpper",
+    "mouthShrugLower",
+    "mouthShrugUpper",
+    "mouthSmileLeft",
+    "mouthSmileRight",
+    "mouthStretchLeft",
+    "mouthStretchRight",
+    "mouthUpperUpLeft",
+    "mouthUpperUpRight",
+    "noseSneerLeft",
+    "noseSneerRight",
+    "tongueOut",
+    "viseme_PP",
+    "viseme_FF",
+    "viseme_TH",
+    "viseme_DD",
+    "viseme_kk",
+    "viseme_CH",
+    "viseme_SS",
+    "viseme_nn",
+    "viseme_RR",
+    "viseme_aa",
+    "viseme_E",
+    "viseme_I",
+    "viseme_O",
+    "viseme_U"
+   ],
+   "morphMeshes": [
+    "Brows",
+    "Lashes",
+    "Teeth",
+    "Tongue",
+    "Head"
+   ],
+   "materials": [
+    "skin",
+    "look-fan-man-00s_brows",
+    "look-fan-man-00s_clothes",
+    "look-fan-man-00s_clothes2_0",
+    "tint_top",
+    "tint_trim",
+    "look-fan-man-00s_eyes",
+    "look-fan-man-00s_hair",
+    "look-fan-man-00s_lashes",
+    "flag_stick",
+    "tint_flag_a",
+    "tint_flag_b",
+    "tint_scarf_a",
+    "tint_scarf_b",
+    "look-fan-man-00s_shoes",
+    "look-fan-man-00s_teeth",
+    "look-fan-man-00s_tongue"
+   ],
+   "textures": 12,
+   "tint": {
+    "top": true,
+    "default": [
+     0.5520114015120001,
+     0.012983032342173012,
+     0.02315336617811041
+    ],
+    "material": "tint_top",
+    "regions": [
+     "tint_top",
+     "tint_trim"
+    ]
+   },
+   "lod1": {
+    "file": "cast/look-fan-man-00s-lod1.glb",
+    "bytes": 97720,
+    "triangles": 4713,
+    "materials": 1,
+    "atlas": "512 px WebP, alpha-tested (hair)",
+    "tintMask": "COLOR_0: R = tint_top, G = tint_inner, B = tint_trim (1 = club colour), A = 1"
+   },
+   "teethTriangles": 1000,
+   "restingFace": {
+    "baked": {
+     "mouthSmileLeft": 0.1,
+     "mouthSmileRight": 0.1,
+     "cheekSquintLeft": 0.05,
+     "cheekSquintRight": 0.05,
+     "browInnerUp": 0.06
+    },
+    "recommendedIdleMix": {},
+    "note": "already folded into the base shape; leave every morph at 0 for the resting face"
+   },
+   "optionalMeshes": [],
+   "accessories": {
+    "scarf": "Look_scarf",
+    "flag": "Look_flag"
+   },
+   "sources": [
+    {
+     "file": "skins/middleage_caucasian_male/middleage_caucasian_male.mhmat",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Skin"
+    },
+    {
+     "file": "eyes/low-poly/low-poly.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Eyes"
+    },
+    {
+     "file": "eyebrows/eyebrow009/eyebrow009.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Eyebrows"
+    },
+    {
+     "file": "eyelashes/eyelashes01/eyelashes01.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Eyelashes"
+    },
+    {
+     "file": "teeth/teeth_base/teeth_base.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Teeth"
+    },
+    {
+     "file": "tongue/tongue01/tongue01.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Tongue"
+    },
+    {
+     "file": "hair/short02/short02.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Hair"
+    },
+    {
+     "file": "clothes/namuhekam_male_polo_shirt/namuhekam_male_polo_shirt.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "CC0",
+     "stated_in_pack": "CC0",
+     "author": "Namuhekam",
+     "pack": "shirts01",
+     "kind": "Clothes"
+    },
+    {
+     "file": "clothes/male_casualsuit04/male_casualsuit04.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Clothes"
+    },
+    {
+     "file": "clothes/shoes02/shoes02.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Clothes"
+    },
+    {
+     "what": "hair (hairgen.py), scarf, apron, bangles, backpack, caps, glasses, facial hair, colours, LOD, teeth reduction, brow thickening",
+     "licence": "made by script in scripts/life/assets/ (this repository), on the CC0 parts above"
+    }
+   ],
+   "licence": "CC0 1.0 (every part; see sources)",
+   "sourceUrl": "https://static.makehumancommunity.org/assets/assetpacks.html",
+   "notes": [],
+   "look": {
+    "id": "fan-man-00s",
+    "family": "universal",
+    "role": "supporter",
+    "age": 40,
+    "decade": "00s",
+    "region": "mediterranean",
+    "label": "a supporter, man (40), 00s",
+    "materials": {
+     "skin": "skin",
+     "hair": "look-fan-man-00s_hair",
+     "brows": "look-fan-man-00s_brows"
+    },
+    "tones": {
+     "skin": "#c69a77",
+     "hair": "#2b1d14",
+     "brows": "#1a120e",
+     "facial": "#2b1d14"
+    },
+    "regionVariants": {
+     "mediterranean": {
+      "tones": {
+       "skin": "#c69a77",
+       "brows": "#1a120e",
+       "hair": "#1d1511",
+       "facial": "#1d1511"
+      },
+      "baseColorFactor": {
+       "skin": [
+        0.6659,
+        0.5352,
+        0.399
+       ],
+       "hair": [
+        0.0359,
+        0.0219,
+        0.0164
+       ],
+       "brows": [
+        0.0392,
+        0.023,
+        0.0167
+       ],
+       "facial": [
+        0.0467,
+        0.0285,
+        0.0213
+       ]
+      }
+     },
+     "balkan": {
+      "tones": {
+       "skin": "#d7ae8f",
+       "brows": "#241a14",
+       "hair": "#2d2119",
+       "facial": "#2d2119"
+      },
+      "baseColorFactor": {
+       "skin": [
+        0.8013,
+        0.701,
+        0.5941
+       ],
+       "hair": [
+        0.0766,
+        0.0444,
+        0.0284
+       ],
+       "brows": [
+        0.067,
+        0.0392,
+        0.0266
+       ],
+       "facial": [
+        0.0997,
+        0.0578,
+        0.0369
+       ]
+      }
+     },
+     "north_african": {
+      "tones": {
+       "skin": "#a87657",
+       "brows": "#100b09",
+       "hair": "#120d0b",
+       "facial": "#120d0b"
+      },
+      "baseColorFactor": {
+       "skin": [
+        0.4617,
+        0.3,
+        0.2061
+       ],
+       "hair": [
+        0.0177,
+        0.0118,
+        0.0098
+       ],
+       "brows": [
+        0.0197,
+        0.0127,
+        0.0104
+       ],
+       "facial": [
+        0.023,
+        0.0153,
+        0.0127
+       ]
+      }
+     },
+     "northern_european": {
+      "tones": {
+       "skin": "#ebcab2",
+       "brows": "#5e4530",
+       "hair": "#7a5b3e",
+       "facial": "#7a5b3e"
+      },
+      "baseColorFactor": {
+       "skin": [
+        0.9796,
+        0.9781,
+        0.9629
+       ],
+       "hair": [
+        0.5684,
+        0.3055,
+        0.1407
+       ],
+       "brows": [
+        0.4252,
+        0.226,
+        0.1123
+       ],
+       "facial": [
+        0.7392,
+        0.3974,
+        0.183
+       ]
+      }
+     }
+    }
+   },
+   "wear": [
+    "Look_scarf",
+    "Look_flag"
+   ],
+   "hairTriangles": null
+  },
+  {
+   "id": "look-fan-man-20s",
+   "kind": "character-look",
+   "label": "a supporter, man (40), 20s",
+   "file": "cast/look-fan-man-20s.glb",
+   "bytes": 1076600,
+   "triangles": 29422,
+   "bones": 55,
+   "height": 1.7954,
+   "hipHeight": 0.9517,
+   "eyes": {
+    "l": [
+     0.0306,
+     -0.1367,
+     1.6693
+    ],
+    "r": [
+     -0.0306,
+     -0.1367,
+     1.6693
+    ]
+   },
+   "meshes": {
+    "Brows": {
+     "triangles": 192,
+     "vertices": 124,
+     "morphs": 31
+    },
+    "Lashes": {
+     "triangles": 368,
+     "vertices": 250,
+     "morphs": 27
+    },
+    "Eyes": {
+     "triangles": 172,
+     "vertices": 96,
+     "morphs": 0
+    },
+    "Clothes": {
+     "triangles": 3240,
+     "vertices": 1696,
+     "morphs": 0
+    },
+    "Shoes": {
+     "triangles": 3064,
+     "vertices": 1594,
+     "morphs": 0
+    },
+    "Hair": {
+     "triangles": 3344,
+     "vertices": 1755,
+     "morphs": 0
+    },
+    "Teeth": {
+     "triangles": 1000,
+     "vertices": 670,
+     "morphs": 12
+    },
+    "Tongue": {
+     "triangles": 448,
+     "vertices": 226,
+     "morphs": 13
+    },
+    "Body": {
+     "triangles": 8286,
+     "vertices": 4210,
+     "morphs": 0
+    },
+    "Head": {
+     "triangles": 8820,
+     "vertices": 4437,
+     "morphs": 66
+    },
+    "Look_scarf": {
+     "triangles": 440,
+     "vertices": 224,
+     "morphs": 0
+    },
+    "Look_flag": {
+     "triangles": 48,
+     "vertices": 52,
+     "morphs": 0
+    }
+   },
+   "morphTargets": [
+    "browDownLeft",
+    "browDownRight",
+    "browInnerUp",
+    "browOuterUpLeft",
+    "browOuterUpRight",
+    "cheekPuff",
+    "cheekSquintLeft",
+    "cheekSquintRight",
+    "eyeBlinkLeft",
+    "eyeBlinkRight",
+    "eyeLookDownLeft",
+    "eyeLookDownRight",
+    "eyeLookInLeft",
+    "eyeLookInRight",
+    "eyeLookOutLeft",
+    "eyeLookOutRight",
+    "eyeLookUpLeft",
+    "eyeLookUpRight",
+    "eyeSquintLeft",
+    "eyeSquintRight",
+    "eyeWideLeft",
+    "eyeWideRight",
+    "jawForward",
+    "jawLeft",
+    "jawOpen",
+    "jawRight",
+    "mouthClose",
+    "mouthDimpleLeft",
+    "mouthDimpleRight",
+    "mouthFrownLeft",
+    "mouthFrownRight",
+    "mouthFunnel",
+    "mouthLeft",
+    "mouthLowerDownLeft",
+    "mouthLowerDownRight",
+    "mouthPressLeft",
+    "mouthPressRight",
+    "mouthPucker",
+    "mouthRight",
+    "mouthRollLower",
+    "mouthRollUpper",
+    "mouthShrugLower",
+    "mouthShrugUpper",
+    "mouthSmileLeft",
+    "mouthSmileRight",
+    "mouthStretchLeft",
+    "mouthStretchRight",
+    "mouthUpperUpLeft",
+    "mouthUpperUpRight",
+    "noseSneerLeft",
+    "noseSneerRight",
+    "tongueOut",
+    "viseme_PP",
+    "viseme_FF",
+    "viseme_TH",
+    "viseme_DD",
+    "viseme_kk",
+    "viseme_CH",
+    "viseme_SS",
+    "viseme_nn",
+    "viseme_RR",
+    "viseme_aa",
+    "viseme_E",
+    "viseme_I",
+    "viseme_O",
+    "viseme_U"
+   ],
+   "morphMeshes": [
+    "Brows",
+    "Lashes",
+    "Teeth",
+    "Tongue",
+    "Head"
+   ],
+   "materials": [
+    "skin",
+    "look-fan-man-20s_brows",
+    "look-fan-man-20s_clothes_0",
+    "tint_top",
+    "tint_trim",
+    "look-fan-man-20s_eyes",
+    "look-fan-man-20s_hair",
+    "look-fan-man-20s_lashes",
+    "flag_stick",
+    "tint_flag_a",
+    "tint_flag_b",
+    "tint_scarf_a",
+    "tint_scarf_b",
+    "look-fan-man-20s_shoes",
+    "look-fan-man-20s_teeth",
+    "look-fan-man-20s_tongue"
+   ],
+   "textures": 11,
+   "tint": {
+    "top": true,
+    "default": [
+     0.5520114015120001,
+     0.012983032342173012,
+     0.02315336617811041
+    ],
+    "material": "tint_top",
+    "regions": [
+     "tint_top",
+     "tint_trim"
+    ]
+   },
+   "lod1": {
+    "file": "cast/look-fan-man-20s-lod1.glb",
+    "bytes": 88528,
+    "triangles": 4214,
+    "materials": 1,
+    "atlas": "512 px WebP, alpha-tested (hair)",
+    "tintMask": "COLOR_0: R = tint_top, G = tint_inner, B = tint_trim (1 = club colour), A = 1"
+   },
+   "teethTriangles": 1000,
+   "restingFace": {
+    "baked": {
+     "mouthSmileLeft": 0.1,
+     "mouthSmileRight": 0.1,
+     "cheekSquintLeft": 0.05,
+     "cheekSquintRight": 0.05,
+     "browInnerUp": 0.06
+    },
+    "recommendedIdleMix": {},
+    "note": "already folded into the base shape; leave every morph at 0 for the resting face"
+   },
+   "optionalMeshes": [],
+   "accessories": {
+    "scarf": "Look_scarf",
+    "flag": "Look_flag"
+   },
+   "sources": [
+    {
+     "file": "skins/middleage_caucasian_male/middleage_caucasian_male.mhmat",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Skin"
+    },
+    {
+     "file": "eyes/low-poly/low-poly.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Eyes"
+    },
+    {
+     "file": "eyebrows/eyebrow009/eyebrow009.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Eyebrows"
+    },
+    {
+     "file": "eyelashes/eyelashes01/eyelashes01.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Eyelashes"
+    },
+    {
+     "file": "teeth/teeth_base/teeth_base.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Teeth"
+    },
+    {
+     "file": "tongue/tongue01/tongue01.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Tongue"
+    },
+    {
+     "file": "hair/short02/short02.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Hair"
+    },
+    {
+     "file": "clothes/male_casualsuit04/male_casualsuit04.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Clothes"
+    },
+    {
+     "file": "clothes/shoes05/shoes05.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Clothes"
+    },
+    {
+     "what": "hair (hairgen.py), scarf, apron, bangles, backpack, caps, glasses, facial hair, colours, LOD, teeth reduction, brow thickening",
+     "licence": "made by script in scripts/life/assets/ (this repository), on the CC0 parts above"
+    }
+   ],
+   "licence": "CC0 1.0 (every part; see sources)",
+   "sourceUrl": "https://static.makehumancommunity.org/assets/assetpacks.html",
+   "notes": [],
+   "look": {
+    "id": "fan-man-20s",
+    "family": "universal",
+    "role": "supporter",
+    "age": 40,
+    "decade": "20s",
+    "region": "mediterranean",
+    "label": "a supporter, man (40), 20s",
+    "materials": {
+     "skin": "skin",
+     "hair": "look-fan-man-20s_hair",
+     "brows": "look-fan-man-20s_brows"
+    },
+    "tones": {
+     "skin": "#c69a77",
+     "hair": "#2b1d14",
+     "brows": "#1a120e",
+     "facial": "#2b1d14"
+    },
+    "regionVariants": {
+     "mediterranean": {
+      "tones": {
+       "skin": "#c69a77",
+       "brows": "#1a120e",
+       "hair": "#1d1511",
+       "facial": "#1d1511"
+      },
+      "baseColorFactor": {
+       "skin": [
+        0.6659,
+        0.5352,
+        0.399
+       ],
+       "hair": [
+        0.0359,
+        0.0219,
+        0.0164
+       ],
+       "brows": [
+        0.0392,
+        0.023,
+        0.0167
+       ],
+       "facial": [
+        0.0467,
+        0.0285,
+        0.0213
+       ]
+      }
+     },
+     "balkan": {
+      "tones": {
+       "skin": "#d7ae8f",
+       "brows": "#241a14",
+       "hair": "#2d2119",
+       "facial": "#2d2119"
+      },
+      "baseColorFactor": {
+       "skin": [
+        0.8013,
+        0.701,
+        0.5941
+       ],
+       "hair": [
+        0.0766,
+        0.0444,
+        0.0284
+       ],
+       "brows": [
+        0.067,
+        0.0392,
+        0.0266
+       ],
+       "facial": [
+        0.0997,
+        0.0578,
+        0.0369
+       ]
+      }
+     },
+     "north_african": {
+      "tones": {
+       "skin": "#a87657",
+       "brows": "#100b09",
+       "hair": "#120d0b",
+       "facial": "#120d0b"
+      },
+      "baseColorFactor": {
+       "skin": [
+        0.4617,
+        0.3,
+        0.2061
+       ],
+       "hair": [
+        0.0177,
+        0.0118,
+        0.0098
+       ],
+       "brows": [
+        0.0197,
+        0.0127,
+        0.0104
+       ],
+       "facial": [
+        0.023,
+        0.0153,
+        0.0127
+       ]
+      }
+     },
+     "northern_european": {
+      "tones": {
+       "skin": "#ebcab2",
+       "brows": "#5e4530",
+       "hair": "#7a5b3e",
+       "facial": "#7a5b3e"
+      },
+      "baseColorFactor": {
+       "skin": [
+        0.9796,
+        0.9781,
+        0.9629
+       ],
+       "hair": [
+        0.5684,
+        0.3055,
+        0.1407
+       ],
+       "brows": [
+        0.4252,
+        0.226,
+        0.1123
+       ],
+       "facial": [
+        0.7392,
+        0.3974,
+        0.183
+       ]
+      }
+     }
+    }
+   },
+   "wear": [
+    "Look_scarf",
+    "Look_flag"
+   ],
+   "hairTriangles": null
+  },
+  {
+   "id": "look-fan-man-80s",
+   "kind": "character-look",
+   "label": "a supporter, man (40), 80s",
+   "file": "cast/look-fan-man-80s.glb",
+   "bytes": 1125392,
+   "triangles": 30848,
+   "bones": 55,
+   "height": 1.7954,
+   "hipHeight": 0.9517,
+   "eyes": {
+    "l": [
+     0.0306,
+     -0.1367,
+     1.6693
+    ],
+    "r": [
+     -0.0306,
+     -0.1367,
+     1.6693
+    ]
+   },
+   "meshes": {
+    "Brows": {
+     "triangles": 192,
+     "vertices": 124,
+     "morphs": 31
+    },
+    "Lashes": {
+     "triangles": 368,
+     "vertices": 250,
+     "morphs": 27
+    },
+    "Eyes": {
+     "triangles": 172,
+     "vertices": 96,
+     "morphs": 0
+    },
+    "Clothes": {
+     "triangles": 5996,
+     "vertices": 3195,
+     "morphs": 0
+    },
+    "Shoes": {
+     "triangles": 3064,
+     "vertices": 1594,
+     "morphs": 0
+    },
+    "Hair": {
+     "triangles": 3344,
+     "vertices": 1755,
+     "morphs": 0
+    },
+    "Teeth": {
+     "triangles": 1000,
+     "vertices": 670,
+     "morphs": 12
+    },
+    "Tongue": {
+     "triangles": 448,
+     "vertices": 226,
+     "morphs": 13
+    },
+    "Body": {
+     "triangles": 6956,
+     "vertices": 3580,
+     "morphs": 0
+    },
+    "Head": {
+     "triangles": 8820,
+     "vertices": 4437,
+     "morphs": 66
+    },
+    "Look_scarf": {
+     "triangles": 440,
+     "vertices": 224,
+     "morphs": 0
+    },
+    "Look_flag": {
+     "triangles": 48,
+     "vertices": 52,
+     "morphs": 0
+    }
+   },
+   "morphTargets": [
+    "browDownLeft",
+    "browDownRight",
+    "browInnerUp",
+    "browOuterUpLeft",
+    "browOuterUpRight",
+    "cheekPuff",
+    "cheekSquintLeft",
+    "cheekSquintRight",
+    "eyeBlinkLeft",
+    "eyeBlinkRight",
+    "eyeLookDownLeft",
+    "eyeLookDownRight",
+    "eyeLookInLeft",
+    "eyeLookInRight",
+    "eyeLookOutLeft",
+    "eyeLookOutRight",
+    "eyeLookUpLeft",
+    "eyeLookUpRight",
+    "eyeSquintLeft",
+    "eyeSquintRight",
+    "eyeWideLeft",
+    "eyeWideRight",
+    "jawForward",
+    "jawLeft",
+    "jawOpen",
+    "jawRight",
+    "mouthClose",
+    "mouthDimpleLeft",
+    "mouthDimpleRight",
+    "mouthFrownLeft",
+    "mouthFrownRight",
+    "mouthFunnel",
+    "mouthLeft",
+    "mouthLowerDownLeft",
+    "mouthLowerDownRight",
+    "mouthPressLeft",
+    "mouthPressRight",
+    "mouthPucker",
+    "mouthRight",
+    "mouthRollLower",
+    "mouthRollUpper",
+    "mouthShrugLower",
+    "mouthShrugUpper",
+    "mouthSmileLeft",
+    "mouthSmileRight",
+    "mouthStretchLeft",
+    "mouthStretchRight",
+    "mouthUpperUpLeft",
+    "mouthUpperUpRight",
+    "noseSneerLeft",
+    "noseSneerRight",
+    "tongueOut",
+    "viseme_PP",
+    "viseme_FF",
+    "viseme_TH",
+    "viseme_DD",
+    "viseme_kk",
+    "viseme_CH",
+    "viseme_SS",
+    "viseme_nn",
+    "viseme_RR",
+    "viseme_aa",
+    "viseme_E",
+    "viseme_I",
+    "viseme_O",
+    "viseme_U"
+   ],
+   "morphMeshes": [
+    "Brows",
+    "Lashes",
+    "Teeth",
+    "Tongue",
+    "Head"
+   ],
+   "materials": [
+    "skin",
+    "look-fan-man-80s_brows",
+    "look-fan-man-80s_clothes_0",
+    "tint_top",
+    "tint_inner",
+    "look-fan-man-80s_eyes",
+    "look-fan-man-80s_hair",
+    "look-fan-man-80s_lashes",
+    "flag_stick",
+    "tint_flag_a",
+    "tint_flag_b",
+    "tint_scarf_a",
+    "tint_scarf_b",
+    "look-fan-man-80s_shoes",
+    "look-fan-man-80s_teeth",
+    "look-fan-man-80s_tongue"
+   ],
+   "textures": 11,
+   "tint": {
+    "top": true,
+    "default": [
+     0.013702083047289686,
+     0.02315336617811041,
+     0.05780543019106723
+    ],
+    "material": "tint_top",
+    "regions": [
+     "tint_top",
+     "tint_inner"
+    ]
+   },
+   "lod1": {
+    "file": "cast/look-fan-man-80s-lod1.glb",
+    "bytes": 93664,
+    "triangles": 4215,
+    "materials": 1,
+    "atlas": "512 px WebP, alpha-tested (hair)",
+    "tintMask": "COLOR_0: R = tint_top, G = tint_inner, B = tint_trim (1 = club colour), A = 1"
+   },
+   "teethTriangles": 1000,
+   "restingFace": {
+    "baked": {
+     "mouthSmileLeft": 0.1,
+     "mouthSmileRight": 0.1,
+     "cheekSquintLeft": 0.05,
+     "cheekSquintRight": 0.05,
+     "browInnerUp": 0.06
+    },
+    "recommendedIdleMix": {},
+    "note": "already folded into the base shape; leave every morph at 0 for the resting face"
+   },
+   "optionalMeshes": [],
+   "accessories": {
+    "scarf": "Look_scarf",
+    "flag": "Look_flag"
+   },
+   "sources": [
+    {
+     "file": "skins/middleage_caucasian_male/middleage_caucasian_male.mhmat",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Skin"
+    },
+    {
+     "file": "eyes/low-poly/low-poly.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Eyes"
+    },
+    {
+     "file": "eyebrows/eyebrow009/eyebrow009.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Eyebrows"
+    },
+    {
+     "file": "eyelashes/eyelashes01/eyelashes01.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Eyelashes"
+    },
+    {
+     "file": "teeth/teeth_base/teeth_base.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Teeth"
+    },
+    {
+     "file": "tongue/tongue01/tongue01.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Tongue"
+    },
+    {
+     "file": "hair/short02/short02.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Hair"
+    },
+    {
+     "file": "clothes/male_casualsuit05/male_casualsuit05.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Clothes"
+    },
+    {
+     "file": "clothes/shoes05/shoes05.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Clothes"
+    },
+    {
+     "what": "hair (hairgen.py), scarf, apron, bangles, backpack, caps, glasses, facial hair, colours, LOD, teeth reduction, brow thickening",
+     "licence": "made by script in scripts/life/assets/ (this repository), on the CC0 parts above"
+    }
+   ],
+   "licence": "CC0 1.0 (every part; see sources)",
+   "sourceUrl": "https://static.makehumancommunity.org/assets/assetpacks.html",
+   "notes": [],
+   "look": {
+    "id": "fan-man-80s",
+    "family": "universal",
+    "role": "supporter",
+    "age": 40,
+    "decade": "80s",
+    "region": "mediterranean",
+    "label": "a supporter, man (40), 80s",
+    "materials": {
+     "skin": "skin",
+     "hair": "look-fan-man-80s_hair",
+     "brows": "look-fan-man-80s_brows"
+    },
+    "tones": {
+     "skin": "#c69a77",
+     "hair": "#2b1d14",
+     "brows": "#1a120e",
+     "facial": "#2b1d14"
+    },
+    "regionVariants": {
+     "mediterranean": {
+      "tones": {
+       "skin": "#c69a77",
+       "brows": "#1a120e",
+       "hair": "#1d1511",
+       "facial": "#1d1511"
+      },
+      "baseColorFactor": {
+       "skin": [
+        0.6659,
+        0.5352,
+        0.399
+       ],
+       "hair": [
+        0.0359,
+        0.0219,
+        0.0164
+       ],
+       "brows": [
+        0.0392,
+        0.023,
+        0.0167
+       ],
+       "facial": [
+        0.0467,
+        0.0285,
+        0.0213
+       ]
+      }
+     },
+     "balkan": {
+      "tones": {
+       "skin": "#d7ae8f",
+       "brows": "#241a14",
+       "hair": "#2d2119",
+       "facial": "#2d2119"
+      },
+      "baseColorFactor": {
+       "skin": [
+        0.8013,
+        0.701,
+        0.5941
+       ],
+       "hair": [
+        0.0766,
+        0.0444,
+        0.0284
+       ],
+       "brows": [
+        0.067,
+        0.0392,
+        0.0266
+       ],
+       "facial": [
+        0.0997,
+        0.0578,
+        0.0369
+       ]
+      }
+     },
+     "north_african": {
+      "tones": {
+       "skin": "#a87657",
+       "brows": "#100b09",
+       "hair": "#120d0b",
+       "facial": "#120d0b"
+      },
+      "baseColorFactor": {
+       "skin": [
+        0.4617,
+        0.3,
+        0.2061
+       ],
+       "hair": [
+        0.0177,
+        0.0118,
+        0.0098
+       ],
+       "brows": [
+        0.0197,
+        0.0127,
+        0.0104
+       ],
+       "facial": [
+        0.023,
+        0.0153,
+        0.0127
+       ]
+      }
+     },
+     "northern_european": {
+      "tones": {
+       "skin": "#ebcab2",
+       "brows": "#5e4530",
+       "hair": "#7a5b3e",
+       "facial": "#7a5b3e"
+      },
+      "baseColorFactor": {
+       "skin": [
+        0.9796,
+        0.9781,
+        0.9629
+       ],
+       "hair": [
+        0.5684,
+        0.3055,
+        0.1407
+       ],
+       "brows": [
+        0.4252,
+        0.226,
+        0.1123
+       ],
+       "facial": [
+        0.7392,
+        0.3974,
+        0.183
+       ]
+      }
+     }
+    }
+   },
+   "wear": [
+    "Look_scarf",
+    "Look_flag"
+   ],
+   "hairTriangles": null
+  },
+  {
+   "id": "look-fan-older-00s",
+   "kind": "character-look",
+   "label": "a supporter, older man (64), 00s",
+   "file": "cast/look-fan-older-00s.glb",
+   "bytes": 1201888,
+   "triangles": 28755,
+   "bones": 55,
+   "height": 1.7272,
+   "hipHeight": 0.9127,
+   "eyes": {
+    "l": [
+     0.0296,
+     -0.1309,
+     1.61
+    ],
+    "r": [
+     -0.0296,
+     -0.1309,
+     1.61
+    ]
+   },
+   "meshes": {
+    "Brows": {
+     "triangles": 192,
+     "vertices": 124,
+     "morphs": 31
+    },
+    "Lashes": {
+     "triangles": 368,
+     "vertices": 250,
+     "morphs": 27
+    },
+    "Eyes": {
+     "triangles": 172,
+     "vertices": 96,
+     "morphs": 0
+    },
+    "Clothes": {
+     "triangles": 1712,
+     "vertices": 886,
+     "morphs": 0
+    },
+    "Shoes": {
+     "triangles": 3320,
+     "vertices": 1722,
+     "morphs": 0
+    },
+    "Hair": {
+     "triangles": 1050,
+     "vertices": 865,
+     "morphs": 0
+    },
+    "Teeth": {
+     "triangles": 999,
+     "vertices": 671,
+     "morphs": 12
+    },
+    "Clothes2": {
+     "triangles": 4164,
+     "vertices": 2126,
+     "morphs": 0
+    },
+    "Tongue": {
+     "triangles": 448,
+     "vertices": 226,
+     "morphs": 13
+    },
+    "Body": {
+     "triangles": 7062,
+     "vertices": 3663,
+     "morphs": 0
+    },
+    "Head": {
+     "triangles": 8828,
+     "vertices": 4441,
+     "morphs": 66
+    },
+    "Look_scarf": {
+     "triangles": 440,
+     "vertices": 224,
+     "morphs": 0
+    }
+   },
+   "morphTargets": [
+    "browDownLeft",
+    "browDownRight",
+    "browInnerUp",
+    "browOuterUpLeft",
+    "browOuterUpRight",
+    "cheekPuff",
+    "cheekSquintLeft",
+    "cheekSquintRight",
+    "eyeBlinkLeft",
+    "eyeBlinkRight",
+    "eyeLookDownLeft",
+    "eyeLookDownRight",
+    "eyeLookInLeft",
+    "eyeLookInRight",
+    "eyeLookOutLeft",
+    "eyeLookOutRight",
+    "eyeLookUpLeft",
+    "eyeLookUpRight",
+    "eyeSquintLeft",
+    "eyeSquintRight",
+    "eyeWideLeft",
+    "eyeWideRight",
+    "jawForward",
+    "jawLeft",
+    "jawOpen",
+    "jawRight",
+    "mouthClose",
+    "mouthDimpleLeft",
+    "mouthDimpleRight",
+    "mouthFrownLeft",
+    "mouthFrownRight",
+    "mouthFunnel",
+    "mouthLeft",
+    "mouthLowerDownLeft",
+    "mouthLowerDownRight",
+    "mouthPressLeft",
+    "mouthPressRight",
+    "mouthPucker",
+    "mouthRight",
+    "mouthRollLower",
+    "mouthRollUpper",
+    "mouthShrugLower",
+    "mouthShrugUpper",
+    "mouthSmileLeft",
+    "mouthSmileRight",
+    "mouthStretchLeft",
+    "mouthStretchRight",
+    "mouthUpperUpLeft",
+    "mouthUpperUpRight",
+    "noseSneerLeft",
+    "noseSneerRight",
+    "tongueOut",
+    "viseme_PP",
+    "viseme_FF",
+    "viseme_TH",
+    "viseme_DD",
+    "viseme_kk",
+    "viseme_CH",
+    "viseme_SS",
+    "viseme_nn",
+    "viseme_RR",
+    "viseme_aa",
+    "viseme_E",
+    "viseme_I",
+    "viseme_O",
+    "viseme_U"
+   ],
+   "morphMeshes": [
+    "Brows",
+    "Lashes",
+    "Teeth",
+    "Tongue",
+    "Head"
+   ],
+   "materials": [
+    "skin",
+    "look-fan-older-00s_brows",
+    "look-fan-older-00s_clothes",
+    "tint_top",
+    "tint_trim",
+    "look-fan-older-00s_eyes",
+    "look-fan-older-00s_hair",
+    "look-fan-older-00s_lashes",
+    "tint_scarf_a",
+    "tint_scarf_b",
+    "look-fan-older-00s_shoes",
+    "look-fan-older-00s_teeth",
+    "look-fan-older-00s_tongue"
+   ],
+   "textures": 13,
+   "tint": {
+    "top": true,
+    "default": [
+     0.14702726649759498,
+     0.10224173308810132,
+     0.0595112381629812
+    ],
+    "material": "tint_top",
+    "regions": [
+     "tint_top",
+     "tint_trim"
+    ]
+   },
+   "lod1": {
+    "file": "cast/look-fan-older-00s-lod1.glb",
+    "bytes": 107024,
+    "triangles": 4713,
+    "materials": 1,
+    "atlas": "512 px WebP, alpha-tested (hair)",
+    "tintMask": "COLOR_0: R = tint_top, G = tint_inner, B = tint_trim (1 = club colour), A = 1"
+   },
+   "teethTriangles": 999,
+   "restingFace": {
+    "baked": {
+     "mouthSmileLeft": 0.1,
+     "mouthSmileRight": 0.1,
+     "cheekSquintLeft": 0.05,
+     "cheekSquintRight": 0.05,
+     "browInnerUp": 0.06
+    },
+    "recommendedIdleMix": {},
+    "note": "already folded into the base shape; leave every morph at 0 for the resting face"
+   },
+   "optionalMeshes": [],
+   "accessories": {
+    "scarf": "Look_scarf"
+   },
+   "sources": [
+    {
+     "file": "skins/old_caucasian_male/old_caucasian_male.mhmat",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Skin"
+    },
+    {
+     "file": "eyes/low-poly/low-poly.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Eyes"
+    },
+    {
+     "file": "eyebrows/eyebrow009/eyebrow009.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Eyebrows"
+    },
+    {
+     "file": "eyelashes/eyelashes01/eyelashes01.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Eyelashes"
+    },
+    {
+     "file": "teeth/teeth_base/teeth_base.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Teeth"
+    },
+    {
+     "file": "tongue/tongue01/tongue01.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Tongue"
+    },
+    {
+     "file": "hair/short04/short04.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Hair"
+    },
+    {
+     "file": "clothes/toigo_fisherman_sweater/toigo_fisherman_sweater.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "CC0",
+     "stated_in_pack": "CC0",
+     "author": "MRT",
+     "pack": "shirts01",
+     "kind": "Clothes"
+    },
+    {
+     "file": "clothes/male_casualsuit04/male_casualsuit04.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Clothes"
+    },
+    {
+     "file": "clothes/shoes01/shoes01.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Clothes"
+    },
+    {
+     "what": "hair (hairgen.py), scarf, apron, bangles, backpack, caps, glasses, facial hair, colours, LOD, teeth reduction, brow thickening",
+     "licence": "made by script in scripts/life/assets/ (this repository), on the CC0 parts above"
+    }
+   ],
+   "licence": "CC0 1.0 (every part; see sources)",
+   "sourceUrl": "https://static.makehumancommunity.org/assets/assetpacks.html",
+   "notes": [],
+   "look": {
+    "id": "fan-older-00s",
+    "family": "universal",
+    "role": "supporter",
+    "age": 64,
+    "decade": "00s",
+    "region": "mediterranean",
+    "label": "a supporter, older man (64), 00s",
+    "materials": {
+     "skin": "skin",
+     "hair": "look-fan-older-00s_hair",
+     "brows": "look-fan-older-00s_brows"
+    },
+    "tones": {
+     "skin": "#c69a77",
+     "hair": "#9a958e",
+     "brows": "#5c5650",
+     "facial": "#9a958e"
+    },
+    "regionVariants": {
+     "mediterranean": {
+      "tones": {
+       "skin": "#c69a77",
+       "brows": "#5c5650",
+       "hair": "#9a958e",
+       "facial": "#9a958e"
+      },
+      "baseColorFactor": {
+       "skin": [
+        0.6659,
+        0.5352,
+        0.399
+       ],
+       "hair": [
+        0.9438,
+        0.8778,
+        0.79
+       ],
+       "brows": [
+        0.4065,
+        0.3535,
+        0.3047
+       ],
+       "facial": [
+        1.0,
+        1.0,
+        1.0
+       ]
+      }
+     },
+     "balkan": {
+      "tones": {
+       "skin": "#d7ae8f",
+       "brows": "#5c5650",
+       "hair": "#9a958e",
+       "facial": "#9a958e"
+      },
+      "baseColorFactor": {
+       "skin": [
+        0.8013,
+        0.701,
+        0.5941
+       ],
+       "hair": [
+        0.9438,
+        0.8778,
+        0.79
+       ],
+       "brows": [
+        0.4065,
+        0.3535,
+        0.3047
+       ],
+       "facial": [
+        1.0,
+        1.0,
+        1.0
+       ]
+      }
+     },
+     "north_african": {
+      "tones": {
+       "skin": "#a87657",
+       "brows": "#5c5650",
+       "hair": "#9a958e",
+       "facial": "#9a958e"
+      },
+      "baseColorFactor": {
+       "skin": [
+        0.4617,
+        0.3,
+        0.2061
+       ],
+       "hair": [
+        0.9438,
+        0.8778,
+        0.79
+       ],
+       "brows": [
+        0.4065,
+        0.3535,
+        0.3047
+       ],
+       "facial": [
+        1.0,
+        1.0,
+        1.0
+       ]
+      }
+     },
+     "northern_european": {
+      "tones": {
+       "skin": "#ebcab2",
+       "brows": "#5c5650",
+       "hair": "#9a958e",
+       "facial": "#9a958e"
+      },
+      "baseColorFactor": {
+       "skin": [
+        0.9796,
+        0.9781,
+        0.9629
+       ],
+       "hair": [
+        0.9438,
+        0.8778,
+        0.79
+       ],
+       "brows": [
+        0.4065,
+        0.3535,
+        0.3047
+       ],
+       "facial": [
+        1.0,
+        1.0,
+        1.0
+       ]
+      }
+     }
+    }
+   },
+   "wear": [
+    "Look_scarf"
+   ],
+   "hairTriangles": null
+  },
+  {
+   "id": "look-fan-older-20s",
+   "kind": "character-look",
+   "label": "a supporter, older man (64), 20s",
+   "file": "cast/look-fan-older-20s.glb",
+   "bytes": 1198728,
+   "triangles": 30857,
+   "bones": 55,
+   "height": 1.7272,
+   "hipHeight": 0.9127,
+   "eyes": {
+    "l": [
+     0.0296,
+     -0.1309,
+     1.61
+    ],
+    "r": [
+     -0.0296,
+     -0.1309,
+     1.61
+    ]
+   },
+   "meshes": {
+    "Brows": {
+     "triangles": 192,
+     "vertices": 124,
+     "morphs": 31
+    },
+    "Lashes": {
+     "triangles": 368,
+     "vertices": 250,
+     "morphs": 27
+    },
+    "Eyes": {
+     "triangles": 172,
+     "vertices": 96,
+     "morphs": 0
+    },
+    "Clothes": {
+     "triangles": 7168,
+     "vertices": 3708,
+     "morphs": 0
+    },
+    "Shoes": {
+     "triangles": 3064,
+     "vertices": 1594,
+     "morphs": 0
+    },
+    "Hair": {
+     "triangles": 1050,
+     "vertices": 865,
+     "morphs": 0
+    },
+    "Teeth": {
+     "triangles": 999,
+     "vertices": 671,
+     "morphs": 12
+    },
+    "Tongue": {
+     "triangles": 448,
+     "vertices": 226,
+     "morphs": 13
+    },
+    "Body": {
+     "triangles": 8128,
+     "vertices": 4145,
+     "morphs": 0
+    },
+    "Head": {
+     "triangles": 8828,
+     "vertices": 4441,
+     "morphs": 66
+    },
+    "Look_scarf": {
+     "triangles": 440,
+     "vertices": 224,
+     "morphs": 0
+    }
+   },
+   "morphTargets": [
+    "browDownLeft",
+    "browDownRight",
+    "browInnerUp",
+    "browOuterUpLeft",
+    "browOuterUpRight",
+    "cheekPuff",
+    "cheekSquintLeft",
+    "cheekSquintRight",
+    "eyeBlinkLeft",
+    "eyeBlinkRight",
+    "eyeLookDownLeft",
+    "eyeLookDownRight",
+    "eyeLookInLeft",
+    "eyeLookInRight",
+    "eyeLookOutLeft",
+    "eyeLookOutRight",
+    "eyeLookUpLeft",
+    "eyeLookUpRight",
+    "eyeSquintLeft",
+    "eyeSquintRight",
+    "eyeWideLeft",
+    "eyeWideRight",
+    "jawForward",
+    "jawLeft",
+    "jawOpen",
+    "jawRight",
+    "mouthClose",
+    "mouthDimpleLeft",
+    "mouthDimpleRight",
+    "mouthFrownLeft",
+    "mouthFrownRight",
+    "mouthFunnel",
+    "mouthLeft",
+    "mouthLowerDownLeft",
+    "mouthLowerDownRight",
+    "mouthPressLeft",
+    "mouthPressRight",
+    "mouthPucker",
+    "mouthRight",
+    "mouthRollLower",
+    "mouthRollUpper",
+    "mouthShrugLower",
+    "mouthShrugUpper",
+    "mouthSmileLeft",
+    "mouthSmileRight",
+    "mouthStretchLeft",
+    "mouthStretchRight",
+    "mouthUpperUpLeft",
+    "mouthUpperUpRight",
+    "noseSneerLeft",
+    "noseSneerRight",
+    "tongueOut",
+    "viseme_PP",
+    "viseme_FF",
+    "viseme_TH",
+    "viseme_DD",
+    "viseme_kk",
+    "viseme_CH",
+    "viseme_SS",
+    "viseme_nn",
+    "viseme_RR",
+    "viseme_aa",
+    "viseme_E",
+    "viseme_I",
+    "viseme_O",
+    "viseme_U"
+   ],
+   "morphMeshes": [
+    "Brows",
+    "Lashes",
+    "Teeth",
+    "Tongue",
+    "Head"
+   ],
+   "materials": [
+    "skin",
+    "look-fan-older-20s_brows",
+    "look-fan-older-20s_clothes_0",
+    "tint_top",
+    "tint_trim",
+    "look-fan-older-20s_eyes",
+    "look-fan-older-20s_hair",
+    "look-fan-older-20s_lashes",
+    "tint_scarf_a",
+    "tint_scarf_b",
+    "look-fan-older-20s_shoes",
+    "look-fan-older-20s_teeth",
+    "look-fan-older-20s_tongue"
+   ],
+   "textures": 11,
+   "tint": {
+    "top": true,
+    "default": [
+     0.013702083047289686,
+     0.02315336617811041,
+     0.05780543019106723
+    ],
+    "material": "tint_top",
+    "regions": [
+     "tint_top",
+     "tint_trim"
+    ]
+   },
+   "lod1": {
+    "file": "cast/look-fan-older-20s-lod1.glb",
+    "bytes": 100048,
+    "triangles": 4213,
+    "materials": 1,
+    "atlas": "512 px WebP, alpha-tested (hair)",
+    "tintMask": "COLOR_0: R = tint_top, G = tint_inner, B = tint_trim (1 = club colour), A = 1"
+   },
+   "teethTriangles": 999,
+   "restingFace": {
+    "baked": {
+     "mouthSmileLeft": 0.1,
+     "mouthSmileRight": 0.1,
+     "cheekSquintLeft": 0.05,
+     "cheekSquintRight": 0.05,
+     "browInnerUp": 0.06
+    },
+    "recommendedIdleMix": {},
+    "note": "already folded into the base shape; leave every morph at 0 for the resting face"
+   },
+   "optionalMeshes": [],
+   "accessories": {
+    "scarf": "Look_scarf"
+   },
+   "sources": [
+    {
+     "file": "skins/old_caucasian_male/old_caucasian_male.mhmat",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Skin"
+    },
+    {
+     "file": "eyes/low-poly/low-poly.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Eyes"
+    },
+    {
+     "file": "eyebrows/eyebrow009/eyebrow009.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Eyebrows"
+    },
+    {
+     "file": "eyelashes/eyelashes01/eyelashes01.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Eyelashes"
+    },
+    {
+     "file": "teeth/teeth_base/teeth_base.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Teeth"
+    },
+    {
+     "file": "tongue/tongue01/tongue01.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Tongue"
+    },
+    {
+     "file": "hair/short04/short04.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Hair"
+    },
+    {
+     "file": "clothes/male_casualsuit06/male_casualsuit06.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Clothes"
+    },
+    {
+     "file": "clothes/shoes05/shoes05.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Clothes"
+    },
+    {
+     "what": "hair (hairgen.py), scarf, apron, bangles, backpack, caps, glasses, facial hair, colours, LOD, teeth reduction, brow thickening",
+     "licence": "made by script in scripts/life/assets/ (this repository), on the CC0 parts above"
+    }
+   ],
+   "licence": "CC0 1.0 (every part; see sources)",
+   "sourceUrl": "https://static.makehumancommunity.org/assets/assetpacks.html",
+   "notes": [],
+   "look": {
+    "id": "fan-older-20s",
+    "family": "universal",
+    "role": "supporter",
+    "age": 64,
+    "decade": "20s",
+    "region": "mediterranean",
+    "label": "a supporter, older man (64), 20s",
+    "materials": {
+     "skin": "skin",
+     "hair": "look-fan-older-20s_hair",
+     "brows": "look-fan-older-20s_brows"
+    },
+    "tones": {
+     "skin": "#c69a77",
+     "hair": "#9a958e",
+     "brows": "#5c5650",
+     "facial": "#9a958e"
+    },
+    "regionVariants": {
+     "mediterranean": {
+      "tones": {
+       "skin": "#c69a77",
+       "brows": "#5c5650",
+       "hair": "#9a958e",
+       "facial": "#9a958e"
+      },
+      "baseColorFactor": {
+       "skin": [
+        0.6659,
+        0.5352,
+        0.399
+       ],
+       "hair": [
+        0.9438,
+        0.8778,
+        0.79
+       ],
+       "brows": [
+        0.4065,
+        0.3535,
+        0.3047
+       ],
+       "facial": [
+        1.0,
+        1.0,
+        1.0
+       ]
+      }
+     },
+     "balkan": {
+      "tones": {
+       "skin": "#d7ae8f",
+       "brows": "#5c5650",
+       "hair": "#9a958e",
+       "facial": "#9a958e"
+      },
+      "baseColorFactor": {
+       "skin": [
+        0.8013,
+        0.701,
+        0.5941
+       ],
+       "hair": [
+        0.9438,
+        0.8778,
+        0.79
+       ],
+       "brows": [
+        0.4065,
+        0.3535,
+        0.3047
+       ],
+       "facial": [
+        1.0,
+        1.0,
+        1.0
+       ]
+      }
+     },
+     "north_african": {
+      "tones": {
+       "skin": "#a87657",
+       "brows": "#5c5650",
+       "hair": "#9a958e",
+       "facial": "#9a958e"
+      },
+      "baseColorFactor": {
+       "skin": [
+        0.4617,
+        0.3,
+        0.2061
+       ],
+       "hair": [
+        0.9438,
+        0.8778,
+        0.79
+       ],
+       "brows": [
+        0.4065,
+        0.3535,
+        0.3047
+       ],
+       "facial": [
+        1.0,
+        1.0,
+        1.0
+       ]
+      }
+     },
+     "northern_european": {
+      "tones": {
+       "skin": "#ebcab2",
+       "brows": "#5c5650",
+       "hair": "#9a958e",
+       "facial": "#9a958e"
+      },
+      "baseColorFactor": {
+       "skin": [
+        0.9796,
+        0.9781,
+        0.9629
+       ],
+       "hair": [
+        0.9438,
+        0.8778,
+        0.79
+       ],
+       "brows": [
+        0.4065,
+        0.3535,
+        0.3047
+       ],
+       "facial": [
+        1.0,
+        1.0,
+        1.0
+       ]
+      }
+     }
+    }
+   },
+   "wear": [
+    "Look_scarf"
+   ],
+   "hairTriangles": null
+  },
+  {
+   "id": "look-fan-older-80s",
+   "kind": "character-look",
+   "label": "a supporter, older man (64), 80s",
+   "file": "cast/look-fan-older-80s.glb",
+   "bytes": 1252992,
+   "triangles": 27415,
+   "bones": 55,
+   "height": 1.7272,
+   "hipHeight": 0.9127,
+   "eyes": {
+    "l": [
+     0.0296,
+     -0.1309,
+     1.61
+    ],
+    "r": [
+     -0.0296,
+     -0.1309,
+     1.61
+    ]
+   },
+   "meshes": {
+    "Brows": {
+     "triangles": 192,
+     "vertices": 124,
+     "morphs": 31
+    },
+    "Lashes": {
+     "triangles": 368,
+     "vertices": 250,
+     "morphs": 27
+    },
+    "Eyes": {
+     "triangles": 172,
+     "vertices": 96,
+     "morphs": 0
+    },
+    "Clothes": {
+     "triangles": 4800,
+     "vertices": 2499,
+     "morphs": 0
+    },
+    "Shoes": {
+     "triangles": 3320,
+     "vertices": 1722,
+     "morphs": 0
+    },
+    "Hair": {
+     "triangles": 1050,
+     "vertices": 865,
+     "morphs": 0
+    },
+    "Teeth": {
+     "triangles": 999,
+     "vertices": 671,
+     "morphs": 12
+    },
+    "Tongue": {
+     "triangles": 448,
+     "vertices": 226,
+     "morphs": 13
+    },
+    "Body": {
+     "triangles": 6798,
+     "vertices": 3484,
+     "morphs": 0
+    },
+    "Head": {
+     "triangles": 8828,
+     "vertices": 4441,
+     "morphs": 66
+    },
+    "Look_scarf": {
+     "triangles": 440,
+     "vertices": 224,
+     "morphs": 0
+    }
+   },
+   "morphTargets": [
+    "browDownLeft",
+    "browDownRight",
+    "browInnerUp",
+    "browOuterUpLeft",
+    "browOuterUpRight",
+    "cheekPuff",
+    "cheekSquintLeft",
+    "cheekSquintRight",
+    "eyeBlinkLeft",
+    "eyeBlinkRight",
+    "eyeLookDownLeft",
+    "eyeLookDownRight",
+    "eyeLookInLeft",
+    "eyeLookInRight",
+    "eyeLookOutLeft",
+    "eyeLookOutRight",
+    "eyeLookUpLeft",
+    "eyeLookUpRight",
+    "eyeSquintLeft",
+    "eyeSquintRight",
+    "eyeWideLeft",
+    "eyeWideRight",
+    "jawForward",
+    "jawLeft",
+    "jawOpen",
+    "jawRight",
+    "mouthClose",
+    "mouthDimpleLeft",
+    "mouthDimpleRight",
+    "mouthFrownLeft",
+    "mouthFrownRight",
+    "mouthFunnel",
+    "mouthLeft",
+    "mouthLowerDownLeft",
+    "mouthLowerDownRight",
+    "mouthPressLeft",
+    "mouthPressRight",
+    "mouthPucker",
+    "mouthRight",
+    "mouthRollLower",
+    "mouthRollUpper",
+    "mouthShrugLower",
+    "mouthShrugUpper",
+    "mouthSmileLeft",
+    "mouthSmileRight",
+    "mouthStretchLeft",
+    "mouthStretchRight",
+    "mouthUpperUpLeft",
+    "mouthUpperUpRight",
+    "noseSneerLeft",
+    "noseSneerRight",
+    "tongueOut",
+    "viseme_PP",
+    "viseme_FF",
+    "viseme_TH",
+    "viseme_DD",
+    "viseme_kk",
+    "viseme_CH",
+    "viseme_SS",
+    "viseme_nn",
+    "viseme_RR",
+    "viseme_aa",
+    "viseme_E",
+    "viseme_I",
+    "viseme_O",
+    "viseme_U"
+   ],
+   "morphMeshes": [
+    "Brows",
+    "Lashes",
+    "Teeth",
+    "Tongue",
+    "Head"
+   ],
+   "materials": [
+    "skin",
+    "look-fan-older-80s_brows",
+    "look-fan-older-80s_clothes_0",
+    "tint_top",
+    "tint_trim",
+    "look-fan-older-80s_eyes",
+    "look-fan-older-80s_hair",
+    "look-fan-older-80s_lashes",
+    "tint_scarf_a",
+    "tint_scarf_b",
+    "look-fan-older-80s_shoes",
+    "look-fan-older-80s_teeth",
+    "look-fan-older-80s_tongue"
+   ],
+   "textures": 12,
+   "tint": {
+    "top": true,
+    "default": [
+     0.06847816984440017,
+     0.05126945837404324,
+     0.03688945040110004
+    ],
+    "material": "tint_top",
+    "regions": [
+     "tint_top",
+     "tint_trim"
+    ]
+   },
+   "lod1": {
+    "file": "cast/look-fan-older-80s-lod1.glb",
+    "bytes": 102616,
+    "triangles": 4212,
+    "materials": 1,
+    "atlas": "512 px WebP, alpha-tested (hair)",
+    "tintMask": "COLOR_0: R = tint_top, G = tint_inner, B = tint_trim (1 = club colour), A = 1"
+   },
+   "teethTriangles": 999,
+   "restingFace": {
+    "baked": {
+     "mouthSmileLeft": 0.1,
+     "mouthSmileRight": 0.1,
+     "cheekSquintLeft": 0.05,
+     "cheekSquintRight": 0.05,
+     "browInnerUp": 0.06
+    },
+    "recommendedIdleMix": {},
+    "note": "already folded into the base shape; leave every morph at 0 for the resting face"
+   },
+   "optionalMeshes": [],
+   "accessories": {
+    "scarf": "Look_scarf"
+   },
+   "sources": [
+    {
+     "file": "skins/old_caucasian_male/old_caucasian_male.mhmat",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Skin"
+    },
+    {
+     "file": "eyes/low-poly/low-poly.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Eyes"
+    },
+    {
+     "file": "eyebrows/eyebrow009/eyebrow009.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Eyebrows"
+    },
+    {
+     "file": "eyelashes/eyelashes01/eyelashes01.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Eyelashes"
+    },
+    {
+     "file": "teeth/teeth_base/teeth_base.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Teeth"
+    },
+    {
+     "file": "tongue/tongue01/tongue01.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Tongue"
+    },
+    {
+     "file": "hair/short04/short04.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Hair"
+    },
+    {
+     "file": "clothes/male_casualsuit03/male_casualsuit03.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Clothes"
+    },
+    {
+     "file": "clothes/shoes01/shoes01.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Clothes"
+    },
+    {
+     "what": "hair (hairgen.py), scarf, apron, bangles, backpack, caps, glasses, facial hair, colours, LOD, teeth reduction, brow thickening",
+     "licence": "made by script in scripts/life/assets/ (this repository), on the CC0 parts above"
+    }
+   ],
+   "licence": "CC0 1.0 (every part; see sources)",
+   "sourceUrl": "https://static.makehumancommunity.org/assets/assetpacks.html",
+   "notes": [],
+   "look": {
+    "id": "fan-older-80s",
+    "family": "universal",
+    "role": "supporter",
+    "age": 64,
+    "decade": "80s",
+    "region": "mediterranean",
+    "label": "a supporter, older man (64), 80s",
+    "materials": {
+     "skin": "skin",
+     "hair": "look-fan-older-80s_hair",
+     "brows": "look-fan-older-80s_brows"
+    },
+    "tones": {
+     "skin": "#c69a77",
+     "hair": "#9a958e",
+     "brows": "#5c5650",
+     "facial": "#9a958e"
+    },
+    "regionVariants": {
+     "mediterranean": {
+      "tones": {
+       "skin": "#c69a77",
+       "brows": "#5c5650",
+       "hair": "#9a958e",
+       "facial": "#9a958e"
+      },
+      "baseColorFactor": {
+       "skin": [
+        0.6659,
+        0.5352,
+        0.399
+       ],
+       "hair": [
+        0.9438,
+        0.8778,
+        0.79
+       ],
+       "brows": [
+        0.4065,
+        0.3535,
+        0.3047
+       ],
+       "facial": [
+        1.0,
+        1.0,
+        1.0
+       ]
+      }
+     },
+     "balkan": {
+      "tones": {
+       "skin": "#d7ae8f",
+       "brows": "#5c5650",
+       "hair": "#9a958e",
+       "facial": "#9a958e"
+      },
+      "baseColorFactor": {
+       "skin": [
+        0.8013,
+        0.701,
+        0.5941
+       ],
+       "hair": [
+        0.9438,
+        0.8778,
+        0.79
+       ],
+       "brows": [
+        0.4065,
+        0.3535,
+        0.3047
+       ],
+       "facial": [
+        1.0,
+        1.0,
+        1.0
+       ]
+      }
+     },
+     "north_african": {
+      "tones": {
+       "skin": "#a87657",
+       "brows": "#5c5650",
+       "hair": "#9a958e",
+       "facial": "#9a958e"
+      },
+      "baseColorFactor": {
+       "skin": [
+        0.4617,
+        0.3,
+        0.2061
+       ],
+       "hair": [
+        0.9438,
+        0.8778,
+        0.79
+       ],
+       "brows": [
+        0.4065,
+        0.3535,
+        0.3047
+       ],
+       "facial": [
+        1.0,
+        1.0,
+        1.0
+       ]
+      }
+     },
+     "northern_european": {
+      "tones": {
+       "skin": "#ebcab2",
+       "brows": "#5c5650",
+       "hair": "#9a958e",
+       "facial": "#9a958e"
+      },
+      "baseColorFactor": {
+       "skin": [
+        0.9796,
+        0.9781,
+        0.9629
+       ],
+       "hair": [
+        0.9438,
+        0.8778,
+        0.79
+       ],
+       "brows": [
+        0.4065,
+        0.3535,
+        0.3047
+       ],
+       "facial": [
+        1.0,
+        1.0,
+        1.0
+       ]
+      }
+     }
+    }
+   },
+   "wear": [
+    "Look_scarf"
+   ],
+   "hairTriangles": null
+  },
+  {
+   "id": "look-fan-teen-00s",
+   "kind": "character-look",
+   "label": "a supporter, teenager (15), 00s",
+   "file": "cast/look-fan-teen-00s.glb",
+   "bytes": 1161756,
+   "triangles": 28846,
+   "bones": 55,
+   "height": 1.5259,
+   "hipHeight": 0.792,
+   "eyes": {
+    "l": [
+     0.0286,
+     -0.1297,
+     1.4001
+    ],
+    "r": [
+     -0.0286,
+     -0.1297,
+     1.4001
+    ]
+   },
+   "meshes": {
+    "Brows": {
+     "triangles": 192,
+     "vertices": 124,
+     "morphs": 31
+    },
+    "Lashes": {
+     "triangles": 368,
+     "vertices": 250,
+     "morphs": 27
+    },
+    "Eyes": {
+     "triangles": 172,
+     "vertices": 96,
+     "morphs": 0
+    },
+    "Clothes": {
+     "triangles": 4120,
+     "vertices": 2136,
+     "morphs": 0
+    },
+    "Shoes": {
+     "triangles": 3064,
+     "vertices": 1594,
+     "morphs": 0
+    },
+    "Hair": {
+     "triangles": 3678,
+     "vertices": 2984,
+     "morphs": 0
+    },
+    "Teeth": {
+     "triangles": 1000,
+     "vertices": 671,
+     "morphs": 12
+    },
+    "Tongue": {
+     "triangles": 448,
+     "vertices": 226,
+     "morphs": 13
+    },
+    "Body": {
+     "triangles": 6568,
+     "vertices": 3352,
+     "morphs": 0
+    },
+    "Head": {
+     "triangles": 8796,
+     "vertices": 4426,
+     "morphs": 66
+    },
+    "Look_scarf": {
+     "triangles": 392,
+     "vertices": 200,
+     "morphs": 0
+    },
+    "Look_flag": {
+     "triangles": 48,
+     "vertices": 52,
+     "morphs": 0
+    }
+   },
+   "morphTargets": [
+    "browDownLeft",
+    "browDownRight",
+    "browInnerUp",
+    "browOuterUpLeft",
+    "browOuterUpRight",
+    "cheekPuff",
+    "cheekSquintLeft",
+    "cheekSquintRight",
+    "eyeBlinkLeft",
+    "eyeBlinkRight",
+    "eyeLookDownLeft",
+    "eyeLookDownRight",
+    "eyeLookInLeft",
+    "eyeLookInRight",
+    "eyeLookOutLeft",
+    "eyeLookOutRight",
+    "eyeLookUpLeft",
+    "eyeLookUpRight",
+    "eyeSquintLeft",
+    "eyeSquintRight",
+    "eyeWideLeft",
+    "eyeWideRight",
+    "jawForward",
+    "jawLeft",
+    "jawOpen",
+    "jawRight",
+    "mouthClose",
+    "mouthDimpleLeft",
+    "mouthDimpleRight",
+    "mouthFrownLeft",
+    "mouthFrownRight",
+    "mouthFunnel",
+    "mouthLeft",
+    "mouthLowerDownLeft",
+    "mouthLowerDownRight",
+    "mouthPressLeft",
+    "mouthPressRight",
+    "mouthPucker",
+    "mouthRight",
+    "mouthRollLower",
+    "mouthRollUpper",
+    "mouthShrugLower",
+    "mouthShrugUpper",
+    "mouthSmileLeft",
+    "mouthSmileRight",
+    "mouthStretchLeft",
+    "mouthStretchRight",
+    "mouthUpperUpLeft",
+    "mouthUpperUpRight",
+    "noseSneerLeft",
+    "noseSneerRight",
+    "tongueOut",
+    "viseme_PP",
+    "viseme_FF",
+    "viseme_TH",
+    "viseme_DD",
+    "viseme_kk",
+    "viseme_CH",
+    "viseme_SS",
+    "viseme_nn",
+    "viseme_RR",
+    "viseme_aa",
+    "viseme_E",
+    "viseme_I",
+    "viseme_O",
+    "viseme_U"
+   ],
+   "morphMeshes": [
+    "Brows",
+    "Lashes",
+    "Teeth",
+    "Tongue",
+    "Head"
+   ],
+   "materials": [
+    "skin",
+    "look-fan-teen-00s_brows",
+    "look-fan-teen-00s_clothes_0",
+    "tint_top",
+    "tint_trim",
+    "look-fan-teen-00s_eyes",
+    "look-fan-teen-00s_hair",
+    "look-fan-teen-00s_lashes",
+    "flag_stick",
+    "tint_flag_a",
+    "tint_flag_b",
+    "tint_scarf_a",
+    "tint_scarf_b",
+    "look-fan-teen-00s_shoes",
+    "look-fan-teen-00s_teeth",
+    "look-fan-teen-00s_tongue"
+   ],
+   "textures": 11,
+   "tint": {
+    "top": true,
+    "default": [
+     0.5520114015120001,
+     0.012983032342173012,
+     0.02315336617811041
+    ],
+    "material": "tint_top",
+    "regions": [
+     "tint_top",
+     "tint_trim"
+    ]
+   },
+   "lod1": {
+    "file": "cast/look-fan-teen-00s-lod1.glb",
+    "bytes": 102220,
+    "triangles": 4213,
+    "materials": 1,
+    "atlas": "512 px WebP, alpha-tested (hair)",
+    "tintMask": "COLOR_0: R = tint_top, G = tint_inner, B = tint_trim (1 = club colour), A = 1"
+   },
+   "teethTriangles": 1000,
+   "restingFace": {
+    "baked": {
+     "mouthSmileLeft": 0.1,
+     "mouthSmileRight": 0.1,
+     "cheekSquintLeft": 0.03,
+     "cheekSquintRight": 0.03
+    },
+    "recommendedIdleMix": {},
+    "note": "already folded into the base shape; leave every morph at 0 for the resting face"
+   },
+   "optionalMeshes": [],
+   "accessories": {
+    "scarf": "Look_scarf",
+    "flag": "Look_flag"
+   },
+   "sources": [
+    {
+     "file": "skins/young_caucasian_male/young_caucasian_male.mhmat",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Skin"
+    },
+    {
+     "file": "eyes/low-poly/low-poly.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Eyes"
+    },
+    {
+     "file": "eyebrows/eyebrow009/eyebrow009.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Eyebrows"
+    },
+    {
+     "file": "eyelashes/eyelashes01/eyelashes01.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Eyelashes"
+    },
+    {
+     "file": "teeth/teeth_base/teeth_base.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Teeth"
+    },
+    {
+     "file": "tongue/tongue01/tongue01.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Tongue"
+    },
+    {
+     "file": "hair/short01/short01.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Hair"
+    },
+    {
+     "file": "clothes/male_casualsuit02/male_casualsuit02.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Clothes"
+    },
+    {
+     "file": "clothes/shoes02/shoes02.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Clothes"
+    },
+    {
+     "what": "hair (hairgen.py), scarf, apron, bangles, backpack, caps, glasses, facial hair, colours, LOD, teeth reduction, brow thickening",
+     "licence": "made by script in scripts/life/assets/ (this repository), on the CC0 parts above"
+    }
+   ],
+   "licence": "CC0 1.0 (every part; see sources)",
+   "sourceUrl": "https://static.makehumancommunity.org/assets/assetpacks.html",
+   "notes": [],
+   "look": {
+    "id": "fan-teen-00s",
+    "family": "universal",
+    "role": "supporter",
+    "age": 15,
+    "decade": "00s",
+    "region": "mediterranean",
+    "label": "a supporter, teenager (15), 00s",
+    "materials": {
+     "skin": "skin",
+     "hair": "look-fan-teen-00s_hair",
+     "brows": "look-fan-teen-00s_brows"
+    },
+    "tones": {
+     "skin": "#d0a582",
+     "hair": "#24170f",
+     "brows": "#1a120e",
+     "facial": "#24170f"
+    },
+    "regionVariants": {
+     "mediterranean": {
+      "tones": {
+       "skin": "#d0a582",
+       "brows": "#1a120e",
+       "hair": "#3a281b",
+       "facial": "#1d1511"
+      },
+      "baseColorFactor": {
+       "skin": [
+        0.7437,
+        0.6231,
+        0.4828
+       ],
+       "hair": [
+        0.1236,
+        0.062,
+        0.032
+       ],
+       "brows": [
+        0.0392,
+        0.023,
+        0.0167
+       ],
+       "facial": [
+        0.0467,
+        0.0285,
+        0.0213
+       ]
+      }
+     },
+     "balkan": {
+      "tones": {
+       "skin": "#e0b899",
+       "brows": "#241a14",
+       "hair": "#4a3424",
+       "facial": "#2d2119"
+      },
+      "baseColorFactor": {
+       "skin": [
+        0.8789,
+        0.7938,
+        0.689
+       ],
+       "hair": [
+        0.2,
+        0.1003,
+        0.0515
+       ],
+       "brows": [
+        0.067,
+        0.0392,
+        0.0266
+       ],
+       "facial": [
+        0.0997,
+        0.0578,
+        0.0369
+       ]
+      }
+     },
+     "north_african": {
+      "tones": {
+       "skin": "#b07f5f",
+       "brows": "#100b09",
+       "hair": "#1e1611",
+       "facial": "#120d0b"
+      },
+      "baseColorFactor": {
+       "skin": [
+        0.5119,
+        0.3515,
+        0.2475
+       ],
+       "hair": [
+        0.0379,
+        0.0234,
+        0.0164
+       ],
+       "brows": [
+        0.0197,
+        0.0127,
+        0.0104
+       ],
+       "facial": [
+        0.023,
+        0.0153,
+        0.0127
+       ]
+      }
+     },
+     "northern_european": {
+      "tones": {
+       "skin": "#f0d2bb",
+       "brows": "#5e4530",
+       "hair": "#9a7650",
+       "facial": "#7a5b3e"
+      },
+      "baseColorFactor": {
+       "skin": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "hair": [
+        0.9438,
+        0.5291,
+        0.2343
+       ],
+       "brows": [
+        0.4252,
+        0.226,
+        0.1123
+       ],
+       "facial": [
+        0.7392,
+        0.3974,
+        0.183
+       ]
+      }
+     }
+    }
+   },
+   "wear": [
+    "Look_scarf",
+    "Look_flag"
+   ],
+   "hairTriangles": null
+  },
+  {
+   "id": "look-fan-teen-20s",
+   "kind": "character-look",
+   "label": "a supporter, teenager (15), 20s",
+   "file": "cast/look-fan-teen-20s.glb",
+   "bytes": 1152976,
+   "triangles": 29662,
+   "bones": 55,
+   "height": 1.5259,
+   "hipHeight": 0.792,
+   "eyes": {
+    "l": [
+     0.0286,
+     -0.1297,
+     1.4001
+    ],
+    "r": [
+     -0.0286,
+     -0.1297,
+     1.4001
+    ]
+   },
+   "meshes": {
+    "Brows": {
+     "triangles": 192,
+     "vertices": 124,
+     "morphs": 31
+    },
+    "Lashes": {
+     "triangles": 368,
+     "vertices": 250,
+     "morphs": 27
+    },
+    "Eyes": {
+     "triangles": 172,
+     "vertices": 96,
+     "morphs": 0
+    },
+    "Clothes": {
+     "triangles": 3240,
+     "vertices": 1696,
+     "morphs": 0
+    },
+    "Shoes": {
+     "triangles": 3064,
+     "vertices": 1594,
+     "morphs": 0
+    },
+    "Hair": {
+     "triangles": 3678,
+     "vertices": 2984,
+     "morphs": 0
+    },
+    "Teeth": {
+     "triangles": 1000,
+     "vertices": 671,
+     "morphs": 12
+    },
+    "Tongue": {
+     "triangles": 448,
+     "vertices": 226,
+     "morphs": 13
+    },
+    "Body": {
+     "triangles": 8264,
+     "vertices": 4201,
+     "morphs": 0
+    },
+    "Head": {
+     "triangles": 8796,
+     "vertices": 4426,
+     "morphs": 66
+    },
+    "Look_scarf": {
+     "triangles": 392,
+     "vertices": 200,
+     "morphs": 0
+    },
+    "Look_flag": {
+     "triangles": 48,
+     "vertices": 52,
+     "morphs": 0
+    }
+   },
+   "morphTargets": [
+    "browDownLeft",
+    "browDownRight",
+    "browInnerUp",
+    "browOuterUpLeft",
+    "browOuterUpRight",
+    "cheekPuff",
+    "cheekSquintLeft",
+    "cheekSquintRight",
+    "eyeBlinkLeft",
+    "eyeBlinkRight",
+    "eyeLookDownLeft",
+    "eyeLookDownRight",
+    "eyeLookInLeft",
+    "eyeLookInRight",
+    "eyeLookOutLeft",
+    "eyeLookOutRight",
+    "eyeLookUpLeft",
+    "eyeLookUpRight",
+    "eyeSquintLeft",
+    "eyeSquintRight",
+    "eyeWideLeft",
+    "eyeWideRight",
+    "jawForward",
+    "jawLeft",
+    "jawOpen",
+    "jawRight",
+    "mouthClose",
+    "mouthDimpleLeft",
+    "mouthDimpleRight",
+    "mouthFrownLeft",
+    "mouthFrownRight",
+    "mouthFunnel",
+    "mouthLeft",
+    "mouthLowerDownLeft",
+    "mouthLowerDownRight",
+    "mouthPressLeft",
+    "mouthPressRight",
+    "mouthPucker",
+    "mouthRight",
+    "mouthRollLower",
+    "mouthRollUpper",
+    "mouthShrugLower",
+    "mouthShrugUpper",
+    "mouthSmileLeft",
+    "mouthSmileRight",
+    "mouthStretchLeft",
+    "mouthStretchRight",
+    "mouthUpperUpLeft",
+    "mouthUpperUpRight",
+    "noseSneerLeft",
+    "noseSneerRight",
+    "tongueOut",
+    "viseme_PP",
+    "viseme_FF",
+    "viseme_TH",
+    "viseme_DD",
+    "viseme_kk",
+    "viseme_CH",
+    "viseme_SS",
+    "viseme_nn",
+    "viseme_RR",
+    "viseme_aa",
+    "viseme_E",
+    "viseme_I",
+    "viseme_O",
+    "viseme_U"
+   ],
+   "morphMeshes": [
+    "Brows",
+    "Lashes",
+    "Teeth",
+    "Tongue",
+    "Head"
+   ],
+   "materials": [
+    "skin",
+    "look-fan-teen-20s_brows",
+    "look-fan-teen-20s_clothes_0",
+    "tint_top",
+    "tint_trim",
+    "look-fan-teen-20s_eyes",
+    "look-fan-teen-20s_hair",
+    "look-fan-teen-20s_lashes",
+    "flag_stick",
+    "tint_flag_a",
+    "tint_flag_b",
+    "tint_scarf_a",
+    "tint_scarf_b",
+    "look-fan-teen-20s_shoes",
+    "look-fan-teen-20s_teeth",
+    "look-fan-teen-20s_tongue"
+   ],
+   "textures": 11,
+   "tint": {
+    "top": true,
+    "default": [
+     0.5520114015120001,
+     0.012983032342173012,
+     0.02315336617811041
+    ],
+    "material": "tint_top",
+    "regions": [
+     "tint_top",
+     "tint_trim"
+    ]
+   },
+   "lod1": {
+    "file": "cast/look-fan-teen-20s-lod1.glb",
+    "bytes": 100948,
+    "triangles": 4214,
+    "materials": 1,
+    "atlas": "512 px WebP, alpha-tested (hair)",
+    "tintMask": "COLOR_0: R = tint_top, G = tint_inner, B = tint_trim (1 = club colour), A = 1"
+   },
+   "teethTriangles": 1000,
+   "restingFace": {
+    "baked": {
+     "mouthSmileLeft": 0.1,
+     "mouthSmileRight": 0.1,
+     "cheekSquintLeft": 0.03,
+     "cheekSquintRight": 0.03
+    },
+    "recommendedIdleMix": {},
+    "note": "already folded into the base shape; leave every morph at 0 for the resting face"
+   },
+   "optionalMeshes": [],
+   "accessories": {
+    "scarf": "Look_scarf",
+    "flag": "Look_flag"
+   },
+   "sources": [
+    {
+     "file": "skins/young_caucasian_male/young_caucasian_male.mhmat",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Skin"
+    },
+    {
+     "file": "eyes/low-poly/low-poly.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Eyes"
+    },
+    {
+     "file": "eyebrows/eyebrow009/eyebrow009.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Eyebrows"
+    },
+    {
+     "file": "eyelashes/eyelashes01/eyelashes01.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Eyelashes"
+    },
+    {
+     "file": "teeth/teeth_base/teeth_base.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Teeth"
+    },
+    {
+     "file": "tongue/tongue01/tongue01.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Tongue"
+    },
+    {
+     "file": "hair/short01/short01.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Hair"
+    },
+    {
+     "file": "clothes/male_casualsuit04/male_casualsuit04.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Clothes"
+    },
+    {
+     "file": "clothes/shoes05/shoes05.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Clothes"
+    },
+    {
+     "what": "hair (hairgen.py), scarf, apron, bangles, backpack, caps, glasses, facial hair, colours, LOD, teeth reduction, brow thickening",
+     "licence": "made by script in scripts/life/assets/ (this repository), on the CC0 parts above"
+    }
+   ],
+   "licence": "CC0 1.0 (every part; see sources)",
+   "sourceUrl": "https://static.makehumancommunity.org/assets/assetpacks.html",
+   "notes": [],
+   "look": {
+    "id": "fan-teen-20s",
+    "family": "universal",
+    "role": "supporter",
+    "age": 15,
+    "decade": "20s",
+    "region": "mediterranean",
+    "label": "a supporter, teenager (15), 20s",
+    "materials": {
+     "skin": "skin",
+     "hair": "look-fan-teen-20s_hair",
+     "brows": "look-fan-teen-20s_brows"
+    },
+    "tones": {
+     "skin": "#d0a582",
+     "hair": "#24170f",
+     "brows": "#1a120e",
+     "facial": "#24170f"
+    },
+    "regionVariants": {
+     "mediterranean": {
+      "tones": {
+       "skin": "#d0a582",
+       "brows": "#1a120e",
+       "hair": "#3a281b",
+       "facial": "#1d1511"
+      },
+      "baseColorFactor": {
+       "skin": [
+        0.7437,
+        0.6231,
+        0.4828
+       ],
+       "hair": [
+        0.1236,
+        0.062,
+        0.032
+       ],
+       "brows": [
+        0.0392,
+        0.023,
+        0.0167
+       ],
+       "facial": [
+        0.0467,
+        0.0285,
+        0.0213
+       ]
+      }
+     },
+     "balkan": {
+      "tones": {
+       "skin": "#e0b899",
+       "brows": "#241a14",
+       "hair": "#4a3424",
+       "facial": "#2d2119"
+      },
+      "baseColorFactor": {
+       "skin": [
+        0.8789,
+        0.7938,
+        0.689
+       ],
+       "hair": [
+        0.2,
+        0.1003,
+        0.0515
+       ],
+       "brows": [
+        0.067,
+        0.0392,
+        0.0266
+       ],
+       "facial": [
+        0.0997,
+        0.0578,
+        0.0369
+       ]
+      }
+     },
+     "north_african": {
+      "tones": {
+       "skin": "#b07f5f",
+       "brows": "#100b09",
+       "hair": "#1e1611",
+       "facial": "#120d0b"
+      },
+      "baseColorFactor": {
+       "skin": [
+        0.5119,
+        0.3515,
+        0.2475
+       ],
+       "hair": [
+        0.0379,
+        0.0234,
+        0.0164
+       ],
+       "brows": [
+        0.0197,
+        0.0127,
+        0.0104
+       ],
+       "facial": [
+        0.023,
+        0.0153,
+        0.0127
+       ]
+      }
+     },
+     "northern_european": {
+      "tones": {
+       "skin": "#f0d2bb",
+       "brows": "#5e4530",
+       "hair": "#9a7650",
+       "facial": "#7a5b3e"
+      },
+      "baseColorFactor": {
+       "skin": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "hair": [
+        0.9438,
+        0.5291,
+        0.2343
+       ],
+       "brows": [
+        0.4252,
+        0.226,
+        0.1123
+       ],
+       "facial": [
+        0.7392,
+        0.3974,
+        0.183
+       ]
+      }
+     }
+    }
+   },
+   "wear": [
+    "Look_scarf",
+    "Look_flag"
+   ],
+   "hairTriangles": null
+  },
+  {
+   "id": "look-fan-teen-80s",
+   "kind": "character-look",
+   "label": "a supporter, teenager (15), 80s",
+   "file": "cast/look-fan-teen-80s.glb",
+   "bytes": 1182524,
+   "triangles": 29662,
+   "bones": 55,
+   "height": 1.5259,
+   "hipHeight": 0.792,
+   "eyes": {
+    "l": [
+     0.0286,
+     -0.1297,
+     1.4001
+    ],
+    "r": [
+     -0.0286,
+     -0.1297,
+     1.4001
+    ]
+   },
+   "meshes": {
+    "Brows": {
+     "triangles": 192,
+     "vertices": 124,
+     "morphs": 31
+    },
+    "Lashes": {
+     "triangles": 368,
+     "vertices": 250,
+     "morphs": 27
+    },
+    "Eyes": {
+     "triangles": 172,
+     "vertices": 96,
+     "morphs": 0
+    },
+    "Clothes": {
+     "triangles": 3240,
+     "vertices": 1696,
+     "morphs": 0
+    },
+    "Shoes": {
+     "triangles": 3064,
+     "vertices": 1594,
+     "morphs": 0
+    },
+    "Hair": {
+     "triangles": 3678,
+     "vertices": 2984,
+     "morphs": 0
+    },
+    "Teeth": {
+     "triangles": 1000,
+     "vertices": 671,
+     "morphs": 12
+    },
+    "Tongue": {
+     "triangles": 448,
+     "vertices": 226,
+     "morphs": 13
+    },
+    "Body": {
+     "triangles": 8264,
+     "vertices": 4201,
+     "morphs": 0
+    },
+    "Head": {
+     "triangles": 8796,
+     "vertices": 4426,
+     "morphs": 66
+    },
+    "Look_scarf": {
+     "triangles": 392,
+     "vertices": 200,
+     "morphs": 0
+    },
+    "Look_flag": {
+     "triangles": 48,
+     "vertices": 52,
+     "morphs": 0
+    }
+   },
+   "morphTargets": [
+    "browDownLeft",
+    "browDownRight",
+    "browInnerUp",
+    "browOuterUpLeft",
+    "browOuterUpRight",
+    "cheekPuff",
+    "cheekSquintLeft",
+    "cheekSquintRight",
+    "eyeBlinkLeft",
+    "eyeBlinkRight",
+    "eyeLookDownLeft",
+    "eyeLookDownRight",
+    "eyeLookInLeft",
+    "eyeLookInRight",
+    "eyeLookOutLeft",
+    "eyeLookOutRight",
+    "eyeLookUpLeft",
+    "eyeLookUpRight",
+    "eyeSquintLeft",
+    "eyeSquintRight",
+    "eyeWideLeft",
+    "eyeWideRight",
+    "jawForward",
+    "jawLeft",
+    "jawOpen",
+    "jawRight",
+    "mouthClose",
+    "mouthDimpleLeft",
+    "mouthDimpleRight",
+    "mouthFrownLeft",
+    "mouthFrownRight",
+    "mouthFunnel",
+    "mouthLeft",
+    "mouthLowerDownLeft",
+    "mouthLowerDownRight",
+    "mouthPressLeft",
+    "mouthPressRight",
+    "mouthPucker",
+    "mouthRight",
+    "mouthRollLower",
+    "mouthRollUpper",
+    "mouthShrugLower",
+    "mouthShrugUpper",
+    "mouthSmileLeft",
+    "mouthSmileRight",
+    "mouthStretchLeft",
+    "mouthStretchRight",
+    "mouthUpperUpLeft",
+    "mouthUpperUpRight",
+    "noseSneerLeft",
+    "noseSneerRight",
+    "tongueOut",
+    "viseme_PP",
+    "viseme_FF",
+    "viseme_TH",
+    "viseme_DD",
+    "viseme_kk",
+    "viseme_CH",
+    "viseme_SS",
+    "viseme_nn",
+    "viseme_RR",
+    "viseme_aa",
+    "viseme_E",
+    "viseme_I",
+    "viseme_O",
+    "viseme_U"
+   ],
+   "morphMeshes": [
+    "Brows",
+    "Lashes",
+    "Teeth",
+    "Tongue",
+    "Head"
+   ],
+   "materials": [
+    "skin",
+    "look-fan-teen-80s_brows",
+    "look-fan-teen-80s_clothes_0",
+    "tint_top",
+    "tint_trim",
+    "look-fan-teen-80s_eyes",
+    "look-fan-teen-80s_hair",
+    "look-fan-teen-80s_lashes",
+    "flag_stick",
+    "tint_flag_a",
+    "tint_flag_b",
+    "tint_scarf_a",
+    "tint_scarf_b",
+    "look-fan-teen-80s_shoes",
+    "look-fan-teen-80s_teeth",
+    "look-fan-teen-80s_tongue"
+   ],
+   "textures": 11,
+   "tint": {
+    "top": true,
+    "default": [
+     0.8879231178819663,
+     0.8631572134541023,
+     0.8069522576692516
+    ],
+    "material": "tint_top",
+    "regions": [
+     "tint_top",
+     "tint_trim"
+    ]
+   },
+   "lod1": {
+    "file": "cast/look-fan-teen-80s-lod1.glb",
+    "bytes": 102340,
+    "triangles": 4214,
+    "materials": 1,
+    "atlas": "512 px WebP, alpha-tested (hair)",
+    "tintMask": "COLOR_0: R = tint_top, G = tint_inner, B = tint_trim (1 = club colour), A = 1"
+   },
+   "teethTriangles": 1000,
+   "restingFace": {
+    "baked": {
+     "mouthSmileLeft": 0.1,
+     "mouthSmileRight": 0.1,
+     "cheekSquintLeft": 0.03,
+     "cheekSquintRight": 0.03
+    },
+    "recommendedIdleMix": {},
+    "note": "already folded into the base shape; leave every morph at 0 for the resting face"
+   },
+   "optionalMeshes": [],
+   "accessories": {
+    "scarf": "Look_scarf",
+    "flag": "Look_flag"
+   },
+   "sources": [
+    {
+     "file": "skins/young_caucasian_male/young_caucasian_male.mhmat",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Skin"
+    },
+    {
+     "file": "eyes/low-poly/low-poly.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Eyes"
+    },
+    {
+     "file": "eyebrows/eyebrow009/eyebrow009.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Eyebrows"
+    },
+    {
+     "file": "eyelashes/eyelashes01/eyelashes01.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Eyelashes"
+    },
+    {
+     "file": "teeth/teeth_base/teeth_base.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Teeth"
+    },
+    {
+     "file": "tongue/tongue01/tongue01.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Tongue"
+    },
+    {
+     "file": "hair/short01/short01.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Hair"
+    },
+    {
+     "file": "clothes/male_casualsuit04/male_casualsuit04.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Clothes"
+    },
+    {
+     "file": "clothes/shoes05/shoes05.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Clothes"
+    },
+    {
+     "what": "hair (hairgen.py), scarf, apron, bangles, backpack, caps, glasses, facial hair, colours, LOD, teeth reduction, brow thickening",
+     "licence": "made by script in scripts/life/assets/ (this repository), on the CC0 parts above"
+    }
+   ],
+   "licence": "CC0 1.0 (every part; see sources)",
+   "sourceUrl": "https://static.makehumancommunity.org/assets/assetpacks.html",
+   "notes": [],
+   "look": {
+    "id": "fan-teen-80s",
+    "family": "universal",
+    "role": "supporter",
+    "age": 15,
+    "decade": "80s",
+    "region": "mediterranean",
+    "label": "a supporter, teenager (15), 80s",
+    "materials": {
+     "skin": "skin",
+     "hair": "look-fan-teen-80s_hair",
+     "brows": "look-fan-teen-80s_brows"
+    },
+    "tones": {
+     "skin": "#d0a582",
+     "hair": "#24170f",
+     "brows": "#1a120e",
+     "facial": "#24170f"
+    },
+    "regionVariants": {
+     "mediterranean": {
+      "tones": {
+       "skin": "#d0a582",
+       "brows": "#1a120e",
+       "hair": "#3a281b",
+       "facial": "#1d1511"
+      },
+      "baseColorFactor": {
+       "skin": [
+        0.7437,
+        0.6231,
+        0.4828
+       ],
+       "hair": [
+        0.1236,
+        0.062,
+        0.032
+       ],
+       "brows": [
+        0.0392,
+        0.023,
+        0.0167
+       ],
+       "facial": [
+        0.0467,
+        0.0285,
+        0.0213
+       ]
+      }
+     },
+     "balkan": {
+      "tones": {
+       "skin": "#e0b899",
+       "brows": "#241a14",
+       "hair": "#4a3424",
+       "facial": "#2d2119"
+      },
+      "baseColorFactor": {
+       "skin": [
+        0.8789,
+        0.7938,
+        0.689
+       ],
+       "hair": [
+        0.2,
+        0.1003,
+        0.0515
+       ],
+       "brows": [
+        0.067,
+        0.0392,
+        0.0266
+       ],
+       "facial": [
+        0.0997,
+        0.0578,
+        0.0369
+       ]
+      }
+     },
+     "north_african": {
+      "tones": {
+       "skin": "#b07f5f",
+       "brows": "#100b09",
+       "hair": "#1e1611",
+       "facial": "#120d0b"
+      },
+      "baseColorFactor": {
+       "skin": [
+        0.5119,
+        0.3515,
+        0.2475
+       ],
+       "hair": [
+        0.0379,
+        0.0234,
+        0.0164
+       ],
+       "brows": [
+        0.0197,
+        0.0127,
+        0.0104
+       ],
+       "facial": [
+        0.023,
+        0.0153,
+        0.0127
+       ]
+      }
+     },
+     "northern_european": {
+      "tones": {
+       "skin": "#f0d2bb",
+       "brows": "#5e4530",
+       "hair": "#9a7650",
+       "facial": "#7a5b3e"
+      },
+      "baseColorFactor": {
+       "skin": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "hair": [
+        0.9438,
+        0.5291,
+        0.2343
+       ],
+       "brows": [
+        0.4252,
+        0.226,
+        0.1123
+       ],
+       "facial": [
+        0.7392,
+        0.3974,
+        0.183
+       ]
+      }
+     }
+    }
+   },
+   "wear": [
+    "Look_scarf",
+    "Look_flag"
+   ],
+   "hairTriangles": null
+  },
+  {
    "id": "look-father",
    "kind": "character-look",
    "label": "the father, 1980s",
    "file": "cast/look-father.glb",
-   "bytes": 1410624,
-   "triangles": 34958,
+   "bytes": 1196180,
+   "triangles": 31346,
    "bones": 55,
-   "height": 1.8379,
+   "height": 1.7995,
    "hipHeight": 0.9576,
    "eyes": {
     "l": [
@@ -3660,6 +7946,11 @@
      "vertices": 1594,
      "morphs": 0
     },
+    "Hair": {
+     "triangles": 3344,
+     "vertices": 1755,
+     "morphs": 0
+    },
     "Teeth": {
      "triangles": 1000,
      "vertices": 671,
@@ -3679,11 +7970,6 @@
      "triangles": 8820,
      "vertices": 4437,
      "morphs": 66
-    },
-    "Hair": {
-     "triangles": 6956,
-     "vertices": 7793,
-     "morphs": 0
     },
     "Acc_moustache": {
      "triangles": 536,
@@ -3776,7 +8062,7 @@
     "tint_inner",
     "tint_trim",
     "look-father_eyes",
-    "hair",
+    "look-father_hair",
     "look-father_lashes",
     "look-father_shoes",
     "look-father_teeth",
@@ -3799,7 +8085,7 @@
    },
    "lod1": {
     "file": "cast/look-father-lod1.glb",
-    "bytes": 106852,
+    "bytes": 93092,
     "triangles": 4049,
     "materials": 1,
     "atlas": "512 px WebP, alpha-tested (hair)",
@@ -3877,6 +8163,15 @@
      "kind": "Tongue"
     },
     {
+     "file": "hair/short02/short02.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Hair"
+    },
+    {
      "file": "clothes/male_casualsuit05/male_casualsuit05.mhclo",
      "licence": "CC0 1.0",
      "stated_in_file": "",
@@ -3912,7 +8207,7 @@
     "label": "the father, 1980s",
     "materials": {
      "skin": "skin",
-     "hair": "hair",
+     "hair": "look-father_hair",
      "brows": "look-father_brows",
      "facial": "acc_moustache"
     },
@@ -4048,17 +8343,17 @@
    "wear": [
     "Acc_moustache"
    ],
-   "hairTriangles": 6956
+   "hairTriangles": null
   },
   {
    "id": "look-father-00s",
    "kind": "character-look",
    "label": "the father, 2000s",
    "file": "cast/look-father-00s.glb",
-   "bytes": 1408792,
-   "triangles": 35550,
+   "bytes": 1194356,
+   "triangles": 31938,
    "bones": 55,
-   "height": 1.8379,
+   "height": 1.7995,
    "hipHeight": 0.9576,
    "eyes": {
     "l": [
@@ -4103,6 +8398,11 @@
      "vertices": 1594,
      "morphs": 0
     },
+    "Hair": {
+     "triangles": 3344,
+     "vertices": 1755,
+     "morphs": 0
+    },
     "Teeth": {
      "triangles": 1000,
      "vertices": 671,
@@ -4122,11 +8422,6 @@
      "triangles": 8820,
      "vertices": 4437,
      "morphs": 66
-    },
-    "Hair": {
-     "triangles": 6956,
-     "vertices": 7793,
-     "morphs": 0
     },
     "Acc_moustache": {
      "triangles": 536,
@@ -4219,7 +8514,7 @@
     "tint_top",
     "tint_trim",
     "look-father-00s_eyes",
-    "hair",
+    "look-father-00s_hair",
     "look-father-00s_lashes",
     "look-father-00s_shoes",
     "look-father-00s_teeth",
@@ -4241,7 +8536,7 @@
    },
    "lod1": {
     "file": "cast/look-father-00s-lod1.glb",
-    "bytes": 108444,
+    "bytes": 94776,
     "triangles": 4553,
     "materials": 1,
     "atlas": "512 px WebP, alpha-tested (hair)",
@@ -4319,6 +8614,15 @@
      "kind": "Tongue"
     },
     {
+     "file": "hair/short02/short02.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Hair"
+    },
+    {
      "file": "clothes/namuhekam_male_polo_shirt/namuhekam_male_polo_shirt.mhclo",
      "licence": "CC0 1.0",
      "stated_in_file": "CC0",
@@ -4363,7 +8667,7 @@
     "label": "the father, 2000s",
     "materials": {
      "skin": "skin",
-     "hair": "hair",
+     "hair": "look-father-00s_hair",
      "brows": "look-father-00s_brows",
      "facial": "acc_moustache"
     },
@@ -4499,7 +8803,7 @@
    "wear": [
     "Acc_moustache"
    ],
-   "hairTriangles": 6956
+   "hairTriangles": null
   },
   {
    "id": "look-father-10s",
@@ -4942,10 +9246,10 @@
    "kind": "character-look",
    "label": "the father, 2020s",
    "file": "cast/look-father-20s.glb",
-   "bytes": 1389520,
-   "triangles": 34520,
+   "bytes": 1175080,
+   "triangles": 30908,
    "bones": 55,
-   "height": 1.8379,
+   "height": 1.7995,
    "hipHeight": 0.9576,
    "eyes": {
     "l": [
@@ -4985,6 +9289,11 @@
      "vertices": 1594,
      "morphs": 0
     },
+    "Hair": {
+     "triangles": 3344,
+     "vertices": 1755,
+     "morphs": 0
+    },
     "Teeth": {
      "triangles": 1000,
      "vertices": 671,
@@ -5009,11 +9318,6 @@
      "triangles": 8820,
      "vertices": 4437,
      "morphs": 66
-    },
-    "Hair": {
-     "triangles": 6956,
-     "vertices": 7793,
-     "morphs": 0
     },
     "Acc_moustache": {
      "triangles": 536,
@@ -5105,7 +9409,7 @@
     "tint_top",
     "tint_trim",
     "look-father-20s_eyes",
-    "hair",
+    "look-father-20s_hair",
     "look-father-20s_lashes",
     "look-father-20s_shoes",
     "look-father-20s_teeth",
@@ -5127,7 +9431,7 @@
    },
    "lod1": {
     "file": "cast/look-father-20s-lod1.glb",
-    "bytes": 107164,
+    "bytes": 93392,
     "triangles": 4552,
     "materials": 1,
     "atlas": "512 px WebP, alpha-tested (hair)",
@@ -5205,6 +9509,15 @@
      "kind": "Tongue"
     },
     {
+     "file": "hair/short02/short02.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Hair"
+    },
+    {
      "file": "clothes/toigo_fisherman_sweater/toigo_fisherman_sweater.mhclo",
      "licence": "CC0 1.0",
      "stated_in_file": "CC0",
@@ -5249,7 +9562,7 @@
     "label": "the father, 2020s",
     "materials": {
      "skin": "skin",
-     "hair": "hair",
+     "hair": "look-father-20s_hair",
      "brows": "look-father-20s_brows",
      "facial": "acc_moustache"
     },
@@ -5385,17 +9698,17 @@
    "wear": [
     "Acc_moustache"
    ],
-   "hairTriangles": 6956
+   "hairTriangles": null
   },
   {
    "id": "look-father-90s",
    "kind": "character-look",
    "label": "the father, 1990s",
    "file": "cast/look-father-90s.glb",
-   "bytes": 1478492,
-   "triangles": 33198,
+   "bytes": 1264060,
+   "triangles": 29586,
    "bones": 55,
-   "height": 1.8379,
+   "height": 1.7995,
    "hipHeight": 0.9576,
    "eyes": {
     "l": [
@@ -5435,6 +9748,11 @@
      "vertices": 1594,
      "morphs": 0
     },
+    "Hair": {
+     "triangles": 3344,
+     "vertices": 1755,
+     "morphs": 0
+    },
     "Teeth": {
      "triangles": 1000,
      "vertices": 671,
@@ -5454,11 +9772,6 @@
      "triangles": 8820,
      "vertices": 4437,
      "morphs": 66
-    },
-    "Hair": {
-     "triangles": 6956,
-     "vertices": 7793,
-     "morphs": 0
     },
     "Acc_moustache": {
      "triangles": 536,
@@ -5550,7 +9863,7 @@
     "tint_top",
     "tint_trim",
     "look-father-90s_eyes",
-    "hair",
+    "look-father-90s_hair",
     "look-father-90s_lashes",
     "look-father-90s_shoes",
     "look-father-90s_teeth",
@@ -5572,7 +9885,7 @@
    },
    "lod1": {
     "file": "cast/look-father-90s-lod1.glb",
-    "bytes": 105732,
+    "bytes": 91832,
     "triangles": 4055,
     "materials": 1,
     "atlas": "512 px WebP, alpha-tested (hair)",
@@ -5650,6 +9963,15 @@
      "kind": "Tongue"
     },
     {
+     "file": "hair/short02/short02.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Hair"
+    },
+    {
      "file": "clothes/male_casualsuit03/male_casualsuit03.mhclo",
      "licence": "CC0 1.0",
      "stated_in_file": "",
@@ -5685,7 +10007,7 @@
     "label": "the father, 1990s",
     "materials": {
      "skin": "skin",
-     "hair": "hair",
+     "hair": "look-father-90s_hair",
      "brows": "look-father-90s_brows",
      "facial": "acc_moustache"
     },
@@ -5821,7 +10143,7 @@
    "wear": [
     "Acc_moustache"
    ],
-   "hairTriangles": 6956
+   "hairTriangles": null
   },
   {
    "id": "look-friend",
@@ -10630,10 +14952,10 @@
    "kind": "character-look",
    "label": "Kobi, the father (38)",
    "file": "cast/look-hta-kobi.glb",
-   "bytes": 1409540,
-   "triangles": 34928,
+   "bytes": 1195424,
+   "triangles": 31340,
    "bones": 55,
-   "height": 1.8453,
+   "height": 1.8082,
    "hipHeight": 0.9613,
    "eyes": {
     "l": [
@@ -10673,6 +14995,11 @@
      "vertices": 1594,
      "morphs": 0
     },
+    "Hair": {
+     "triangles": 3344,
+     "vertices": 1755,
+     "morphs": 0
+    },
     "Teeth": {
      "triangles": 1000,
      "vertices": 671,
@@ -10692,11 +15019,6 @@
      "triangles": 8820,
      "vertices": 4437,
      "morphs": 66
-    },
-    "Hair": {
-     "triangles": 6932,
-     "vertices": 7787,
-     "morphs": 0
     },
     "Acc_moustache": {
      "triangles": 530,
@@ -10789,7 +15111,7 @@
     "tint_inner",
     "tint_trim",
     "look-hta-kobi_eyes",
-    "hair",
+    "look-hta-kobi_hair",
     "look-hta-kobi_lashes",
     "look-hta-kobi_shoes",
     "look-hta-kobi_teeth",
@@ -10812,7 +15134,7 @@
    },
    "lod1": {
     "file": "cast/look-hta-kobi-lod1.glb",
-    "bytes": 107064,
+    "bytes": 93396,
     "triangles": 4055,
     "materials": 1,
     "atlas": "512 px WebP, alpha-tested (hair)",
@@ -10892,6 +15214,15 @@
      "kind": "Tongue"
     },
     {
+     "file": "hair/short02/short02.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Hair"
+    },
+    {
      "file": "clothes/male_casualsuit05/male_casualsuit05.mhclo",
      "licence": "CC0 1.0",
      "stated_in_file": "",
@@ -10929,7 +15260,7 @@
     "name": "Kobi",
     "materials": {
      "skin": "skin",
-     "hair": "hair",
+     "hair": "look-hta-kobi_hair",
      "brows": "look-hta-kobi_brows",
      "facial": "acc_moustache"
     },
@@ -10943,7 +15274,7 @@
    "wear": [
     "Acc_moustache"
    ],
-   "hairTriangles": 6932
+   "hairTriangles": null
   },
   {
    "id": "look-hta-neighbour",
@@ -14281,10 +18612,10 @@
    "kind": "character-look",
    "label": "the mother",
    "file": "cast/look-mother.glb",
-   "bytes": 1439860,
-   "triangles": 44857,
+   "bytes": 1105516,
+   "triangles": 35081,
    "bones": 55,
-   "height": 1.6398,
+   "height": 1.6061,
    "hipHeight": 0.8147,
    "eyes": {
     "l": [
@@ -14312,6 +18643,11 @@
     "Clothes": {
      "triangles": 3464,
      "vertices": 1810,
+     "morphs": 0
+    },
+    "Hair": {
+     "triangles": 4108,
+     "vertices": 3239,
      "morphs": 0
     },
     "Eyes": {
@@ -14348,11 +18684,6 @@
      "triangles": 8708,
      "vertices": 4379,
      "morphs": 66
-    },
-    "Hair": {
-     "triangles": 13884,
-     "vertices": 14685,
-     "morphs": 0
     },
     "Look_bangles": {
      "triangles": 864,
@@ -14442,7 +18773,7 @@
     "tint_trim",
     "look-mother_clothes2",
     "look-mother_eyes",
-    "hair",
+    "look-mother_hair",
     "look-mother_lashes",
     "look_bangles",
     "look-mother_shoes",
@@ -14465,7 +18796,7 @@
    },
    "lod1": {
     "file": "cast/look-mother-lod1.glb",
-    "bytes": 109832,
+    "bytes": 103104,
     "triangles": 4655,
     "materials": 1,
     "atlas": "512 px WebP, alpha-tested (hair)",
@@ -14543,6 +18874,15 @@
      "kind": "Tongue"
     },
     {
+     "file": "hair/long01/long01.mhclo",
+     "licence": "CC0 1.0",
+     "stated_in_file": "",
+     "stated_in_pack": "CC0",
+     "author": "makehuman_system",
+     "pack": "makehuman_system_assets",
+     "kind": "Hair"
+    },
+    {
      "file": "clothes/female_elegantsuit01/female_elegantsuit01.mhclo",
      "licence": "CC0 1.0",
      "stated_in_file": "",
@@ -14587,7 +18927,7 @@
     "label": "the mother",
     "materials": {
      "skin": "skin",
-     "hair": "hair",
+     "hair": "look-mother_hair",
      "brows": "look-mother_brows"
     },
     "tones": {
@@ -14722,7 +19062,7 @@
    "wear": [
     "Look_bangles"
    ],
-   "hairTriangles": 13884
+   "hairTriangles": null
   },
   {
    "id": "look-neighbour",
@@ -16025,7 +20365,7 @@
    "kind": "character",
    "label": "mother, about 38",
    "file": "cast/mother.glb",
-   "bytes": 1399128,
+   "bytes": 1399468,
    "triangles": 31637,
    "bones": 55,
    "height": 1.6285,
@@ -17055,27 +21395,5 @@
    "sourceUrl": "https://static.makehumancommunity.org/assets/assetpacks.html",
    "notes": []
   }
- ],
- "hi": {
-  "convention": "cast/<id>-hi.glb: the high tier of a body or a look (scripts/life/blender/characters/hi_tier.py): the same 55 bones and rest, the same morph names, node and material names; the face shaped (cheeks, jaw, nose, chin, brows), the eyes drawn in to a real size; hair one mass of 16 cut locks fused on the scalp, dark and matt; clothes drawn in to fit with ribbed edges, seams and folds in a normal picture; warm skin with a pore normal map and an ORM picture (R occlusion, G roughness, B thickness), metalness 0. A desk loads it for the player and the people with a name; a phone only for the player.",
-  "source": "the shipped CC0 MakeHuman bodies above, plus the CC0 MakeHuman skins at full size (makehuman_system_assets_cc0.zip)",
-  "ids": [
-   "boy",
-   "look-hta-pogi-12",
-   "look-hta-pogi-15",
-   "look-hta-pogi-18",
-   "look-hta-pogi-6",
-   "look-hta-pogi-8",
-   "look-hta-pogi-adult"
-  ],
-  "bytes": {
-   "boy": 3436148,
-   "look-hta-pogi-12": 3489272,
-   "look-hta-pogi-15": 3446548,
-   "look-hta-pogi-18": 3479904,
-   "look-hta-pogi-6": 3402672,
-   "look-hta-pogi-8": 3390160,
-   "look-hta-pogi-adult": 3388468
-  }
- }
+ ]
 }
