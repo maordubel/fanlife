@@ -47,11 +47,17 @@ export function walkableNear(level: Level, x: number, z: number): {x: number; z:
  * A matchday chapter that ends at the ground ends INSIDE it, at the barrier, when the ground has an inside
  * (`places/stand.ts`): kick-off and the night are what he came for. Not the chapters whose own film is the gate's
  * (the walk in with Dad, the same step, their first: those end at the gate, where their picture is taken), and not the
- * one that ends at a coach door.
+ * one that ends at a coach door. Given the way he took, not a way that stays where it is (no-ticket's radio: no ticket,
+ * no gate; the night is lived on the kiosk's crate).
  */
 const AT_THE_GATE: ReadonlySet<string> = new Set(['too-dear'])
-export function endsInside(level: Level, m: Mission): boolean {
-  if (!level.hood?.stand || m.kind !== 'main' || m.day !== 'matchday' || AT_THE_GATE.has(m.id) || (filmAfter(m.id) && !WALK_IN_AT_GATE.has(m.id))) return false
+export function endsInside(level: Level, m: Mission, approach?: string): boolean {
+  return !!level.hood?.stand && holdsAtBarrier(m, approach)
+}
+/** the same, for any ground with an inside: the chapter is held at the barrier for the live match (no level needed) */
+export function holdsAtBarrier(m: Pick<Mission, 'id' | 'kind' | 'day' | 'converge' | 'approaches'>, approach?: string): boolean {
+  if (m.kind !== 'main' || m.day !== 'matchday' || AT_THE_GATE.has(m.id) || (filmAfter(m.id) && !WALK_IN_AT_GATE.has(m.id))) return false
+  if (approach && m.approaches.find(a => a.id === approach)?.stays) return false
   const c = m.converge
   return c.do === 'reach' && c.at === 'ground'
 }
@@ -65,7 +71,7 @@ export function toHoodJob(level: Level, m: Mission, approachId: string): StoryJo
   if (!hood) throw new Error('not a hood level')
   const from = level.steps.length
   const steps: Step[] = [], pickups: Pickup[] = []
-  const all = stepsOf(m, approachId), inside = endsInside(level, m) ? barrierSpot(level) : null
+  const all = stepsOf(m, approachId), inside = endsInside(level, m, approachId) ? barrierSpot(level) : null
   all.forEach((s, i) => {
     if (s.do === 'talk') {
       const p = hood.people.find(x => x.id === s.who)

@@ -3,7 +3,7 @@
  * LIFE · the hood — THE KITCHEN TABLE (story/heist.ts; the owner's screenplay, "the big nights"). Not a menu: the
  * paper Dad pushed across, three things written on it in his hand — the money, who comes, how we get there. Each line
  * is crossed through when it is done, with how it was done written after it; an open one carries the ways it can be
- * done today; the one the night waits for is marked first, the two errands as if there is time. At the foot, the night
+ * done today; the one the night waits for is marked first, with why it comes first on this night, the two errands as if there is time. At the foot, the night
  * it adds up to so far. Round 4: a sheet of the card system (card/Card.tsx): above
  * the thumbs on a phone with the street behind it, a card at the side at a desk. Every word is a key of the story words.
  */
@@ -21,6 +21,7 @@ export function TableCard({w, view, onPick, onClose}: {w: W; view: TableView; on
           <li key={it.need} data-state={it.state} data-lead={it.lead ? 'true' : undefined}>
             <span className={c.q}>{w(`story.heist.q.${it.need}`)}</span>
             {it.state !== 'done' && <small>{w(it.lead ? 'story.heist.table.must' : 'story.heist.table.extra')}</small>}
+            {it.lead && it.state !== 'done' && <small data-life="hood-table-why">{w(view.why)}</small>}
             {it.state === 'done' && <em>{it.way ? w(`story.heist.a.${it.way}`) : w('story.heist.table.done')}</em>}
             {it.state === 'doing' && <em>{w('story.heist.table.doing')}</em>}
             {it.state === 'open' && it.ways.length > 0 && (

@@ -40,5 +40,7 @@ export function displayStep(d: Display, t: number): {d: Display; ev: DisplayEven
   return {d: n, ev}
 }
 /** a card comes down the row: old enough, the teams are out, not yet lifted this matchday */
-export const canLift = (o: {age: number; kicked: boolean; flags: Readonly<Record<string, unknown>>; dayKey: string}): boolean => o.age >= DISPLAY.from && o.kicked && !o.flags[displayFlag(o.dayKey)]
+/** (a match scene, rule life-matchday-day A: something to hold up in every one, so the card comes down the row at any age;
+ *  a child lifts it with whoever brought him) */
+export const canLift = (o: {age: number; kicked: boolean; flags: Readonly<Record<string, unknown>>; dayKey: string; scene?: boolean}): boolean => (o.age >= DISPLAY.from || !!o.scene) && o.kicked && !o.flags[displayFlag(o.dayKey)]
 export const DISPLAY_KEYS = ['hood.display.use', 'hood.display.press', 'hood.display.start', 'hood.display.start.sub', 'hood.display.label', 'hood.display.count.1', 'hood.display.count.2', 'hood.display.count.3', 'hood.display.clean', 'hood.display.clean.sub', 'hood.display.early', 'hood.display.early.sub', 'hood.display.late', 'hood.display.late.sub'] as const

@@ -1,5 +1,51 @@
 # LIFE — THE MASTER SCRIPT · FC St. Pauli · part 2
 
+#### The fan shop · `fan-shop-a3-hall` · age 6–7 (1984)
+
+*At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The club shop at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > **The vendor:** “Look properly. What's not here, isn't anywhere.”
+  > **The vendor:** “And hang on — I've got an order here I can't get round to. You know your shirts?”
+  - **Look at the rail** `rail`
+  - **Hear about the order** `order` · then `gig-order-shop-a3-hall`
+
+#### The Big Kids in the Alley · `gig-alley-coin-a3-hall` · age 6–7 (1984)
+
+*At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:alley-coin`
+  > *You've done this one today. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a3-hall`
+  > *Someone's already on it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *Two kids bigger than you, a half-coins coin on a thumbnail. “Heads or tails. One coins to get in, five if you call it.”*
+  - **Bet: one coins to get in. · about 10 min** `do` → the life remembers `wk:work:paid:a3-hall`
+  - **Not now.** `later`
+
+#### The Teacher · `gig-board-classroom-a3-hall` · age 6–7 (1984)
+
+*At School · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on School at 07:35 (morning), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:board-classroom`
+  > *You've done this one today. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a3-hall`
+  > *Someone's already on it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *The classroom's empty, the dust off the cloth rises through a line of light, and the teacher writes something in a notebook.*
+  - **Job: wipe the board, straighten chairs, clean the cloths. — up to 1 coin · about 15 min** `do` → The teacher: trust +1 · mini-game “Chalk on the table”
+  - **Not now.** `later`
+
 #### After the Whistle · `gig-bottles-ground-a3-hall` · age 6–7 (1984)
 
 *At The ground · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
@@ -12849,6 +12895,12 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.heist.was.radio`: “At the kiosk with the radio, the whole street leaning in.”
 - `story.heist.was.witness`: “Behind the counter. A customer came back from it and told you everything.”
 - `story.heist.word.ok`: “Tell Dad.”
+
+### `story.hold`
+
+- `story.hold.card`: “The card comes down the row. Up with the whole end, on the count of three.”
+- `story.hold.flag`: “Raise the flag. Up with the whole end, on the count of three.”
+- `story.hold.scarf`: “Scarf over your head. Up with the whole end, on the count of three.”
 
 ### `story.idle`
 

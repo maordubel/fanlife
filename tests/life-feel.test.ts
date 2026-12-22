@@ -52,7 +52,10 @@ describe('the first half hour keeps its pacing budgets', {timeout: 300_000}, () 
     // the challenges are felt: a clock, a find, a carry, a spend or a bargain, the song on the way to the ground
     const seen = new Set(x.notes.map(n => n.what))
     for (const k of ['feel.clock.label', 'feel.carry.on', 'feel.find.hint', 'feel.n.chant', 'feel.kept', 'feel.mate.named']) expect(seen.has(k), k).toBe(true)
-    expect(x.chapters).toBeGreaterThanOrEqual(10)
+    // (nine, it was ten: no ticket is now lived at the barrier to the whistle, rule life-matchday-day C (owner 21.12.2026).
+    // Measured on this playthrough: no-ticket/fence took 359 s here against 79 s on main, where it ended with Dad at the
+    // gate; that one night moves the tenth chapter past the half hour. The way in was already held at the barrier on main.)
+    expect(x.chapters).toBeGreaterThanOrEqual(9)
   })
 })
 

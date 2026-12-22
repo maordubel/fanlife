@@ -120,12 +120,14 @@ export const ADULT: Mission[] = ([
   {
     ...adult, id: 'nobody-went-home', age: 44, giver: 'neighbour', place: 'ground', day: 'matchday', template: 'title-night',
     approaches: [
-      a('the-old-step', [go('ground')], [{rep: 1}]),
-      a('the-fence', [go('pitch'), go('ground')], [{bond: 'child', n: 1}]),
-      a('ring-them', [get('kiosk', 'phonecard'), go('ground')], [{bond: 'child', n: 1}]),
+      // (the ground is the converge: every way walks to it once, at the end)
+      a('the-old-step', [talk('kiosk', 'story.s.nobody-went-home.step')], [{rep: 1}]),
+      a('the-fence', [go('pitch')], [{bond: 'child', n: 1}]),
+      a('ring-them', [get('kiosk', 'phonecard')], [{bond: 'child', n: 1}]),
     ],
     complication: {choices: [{id: 'lift-them', effects: [{bond: 'child', n: 2}]}, {id: 'the-old-crew', effects: [{bond: 'mate', n: 2}]}]},
-    converge: talk('neighbour', 'story.s.nobody-went-home.after'),
+    // the night is lived at the ground, to the whistle (rule life-matchday-day C); the balcony's word waits for the card after it (matchday-day.ts → DAY_AFTER)
+    converge: go('ground'),
     aftermath: [{flag: 'story:big-night'}, {keep: 'blade-of-grass'}],
   },
   /* 9 — no reserved place, but friends */

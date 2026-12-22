@@ -51,6 +51,9 @@ export type Approach = {
   steps: StoryStep[]
   /** what this way of doing it changes */
   effects: Effect[]
+  /** this way does not go on to the mission's converge: it ends where its own last step is (no-ticket's radio: the
+   * night is lived on a crate at the kiosk, never through a gate he has no ticket for) */
+  stays?: boolean
 }
 
 export type ComplicationChoice = {id: string; effects: Effect[]}

@@ -84,6 +84,7 @@ export const SPREAD: Readonly<Record<string, ActId>> = {
   'handed-on/let-them-choose': 'drawer-pull',
   'her-seat/ahead': 'pocket-check',
   'home-return-shift/the-old-ticket': 'ticket-desk',
+  'home-two-bars/the-phrase': 'banner-crew',
   'home-two-keys/the-tokens': 'phone-call',
   'hpt-clippings/ask-dad': 'radio-dial',
   'hpt-rotterdam/promise': 'drawer-pull',

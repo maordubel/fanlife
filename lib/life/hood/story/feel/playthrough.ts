@@ -188,7 +188,7 @@ export function playthrough(o: PlaythroughOpts): FeelReport {
         // every goal, half-time and full time is a beat. Between them the stand's own skills (the card, the song, the camera) are
         // what the player does; the bot counts one every STAND_SKILL seconds (modelled, not played).
         { const mid = play.plan!.split('/')[0]!, mm = missionById(mid), row = nights[mid]
-          if (mm && row?.match && endsInside(run.level, mm)) { let t = 0
+          if (mm && row?.match && endsInside(run.level, mm, play.plan!.split('/')[1])) { let t = 0
             for (const e of timeline(row).events) { for (; t + STAND_SKILL < e.t; t += STAND_SKILL) { sim += STAND_SKILL; beat('challenge', 'match:skill') } sim += e.t - t; t = e.t; beat('challenge', `match:${e.kind}`) } } }
         let pre = play
         if (fs && glass) { if (fs.ch) playDone(fs.ch, glassLeave(glass)); glass = null }

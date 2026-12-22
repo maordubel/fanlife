@@ -1571,7 +1571,7 @@
 - **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); the build toward kick-off. A chapter of the spine.
 - **Who wants what:** Batya gives it: “Big night. Bring the little one, they’re old enough. If it goes our way, hold on to them…”
 - **What changes:** the life remembers `story:big-night` · keeps “A blade of grass in a programme” in the Box
-- **Playable action:** He plays “The encore”: Press on the line. Before it: reach The ground → talk to Ofir.
+- **Playable action:** He plays “The encore”: Press on the line. Before it: talk to Rafi → talk to Ofir.
 - **Establishing shot:** Wide on The ground (Bloomfield Stadium on Sheerit Israel), afternoon, 16:50, 2022. Slate: Bloomfield Stadium on Sheerit Israel · afternoon · 16:50 · 2022.
 - **Blocking:** Batya at The ground; he comes in from the street side and moves by his own steps; nobody walks him there.
 - **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 16:50, the street walking toward the ground. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“At the whistle nobody leaves. In the noise you lose the little one fo…”). During “The encore” the camera does not move: precision input.
@@ -1593,7 +1593,7 @@
 **How he does it (3 ways; the ones with no condition are always open)**
 
 1. **From the old step** `the-old-step`
-   1. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
+   1. Talk to Rafi (Kiosk corner): Rafi: “Your old step is still there. Nobody stands on it. Go on.”
       - **Mini-game opens here:** “The encore” (`encore-beat`) — Press on the line. How: Press when the note reaches the line, let go when it ends. Scene: A small stage, a band on its last song, the count in the drummer’s hand..
    2. Talk to Ofir (The corner): Ofir: “I’m not missing this.” He’s still in his work boots, running to catch you.”
    - **What this way changes:** reputation +1
@@ -1601,15 +1601,13 @@
 2. **Down by the fence** `the-fence`
    1. Go to The pitch (on HaRav Kook) — objective: “To the pitch”
       - **Mini-game opens here:** “Trials at the dust pitch” (`dust-trials`) — Cut at each cone. How: Cut at each cone on the beat. Tackle when the ball is loose. Meet the 50/50. Sign. Scene: A dusty pitch with cones, a friend in the other bib and a coach with a clipboard..
-   2. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
-   3. Talk to Ofir (The corner): Ofir: “I’m not missing this.” He’s still in his work boots, running to catch you.”
+   2. Talk to Ofir (The corner): Ofir: “I’m not missing this.” He’s still in his work boots, running to catch you.”
    - **What this way changes:** The little one +1 (bond)
 
 3. **Ring them when you lose them** `ring-them`
    1. Fetch phonecard at Kiosk corner — objective: “Get a phonecard”
-   2. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
+   2. Talk to Ofir (The corner): Ofir: “I’m not missing this.” He’s still in his work boots, running to catch you.”
       - **Mini-game opens here:** “Sort it” (`kit-detective`) — Your coins from her change. How: Drag each one onto the pile it belongs to. Scene: Things on a table above two or three piles.
-   3. Talk to Ofir (The corner): Ofir: “I’m not missing this.” He’s still in his work boots, running to catch you.”
    - **What this way changes:** The little one +1 (bond)
 
 **The turn (told as it happens, after his first step)**
@@ -1619,7 +1617,7 @@
 - **Find them and lift them up** `lift-them` → The little one +2 (bond)
 - **Find them, then find the old crew** `the-old-crew` → Ofir +2 (bond)
 
-**The one last step every way ends on:** Talk to Batya (Home): Batya: “Was that you? On the radio, in all that? I heard you from the balcony.”
+**The one last step every way ends on:** Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
 
 **Aftermath**
 
@@ -1632,7 +1630,9 @@
 - `story.child.nobody-went-home`: “I’m here! By the rail! Here!”
 - `story.gold.nobody-went-home.lift-them`: “The night you lifted them up at the whistle: they say it is their first memory.”
 - `story.gold.nobody-went-home.the-old-crew`: “The old crew you found that night came to see it handed on. All of them.”
+- `story.heist.nobody-went-home.first`: “If they do it, something has to go up. Make it first.”
 - `story.heist.nobody-went-home.word`: “If they do it on Saturday, nobody in this street sleeps.”
+- `story.s.nobody-went-home.after`: “Was that you? On the radio, in all that? I heard you from the balcony.”
 
 ### Age 44 (2022) · The ticket money `nobody-went-home-money`
 
@@ -8220,6 +8220,12 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.heist.was.radio`: “At the kiosk with the radio, the whole street leaning in.”
 - `story.heist.was.witness`: “Behind the counter. A customer came back from it and told you everything.”
 - `story.heist.word.ok`: “Tell Dad.”
+
+### `story.hold`
+
+- `story.hold.card`: “The card comes down the row. Up with the whole end, on the count of three.”
+- `story.hold.flag`: “Raise the flag. Up with the whole end, on the count of three.”
+- `story.hold.scarf`: “Scarf over your head. Up with the whole end, on the count of three.”
 
 ### `story.idle`
 
