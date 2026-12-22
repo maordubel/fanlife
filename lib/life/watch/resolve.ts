@@ -5,8 +5,8 @@
  * to, a malformed id: null. The embed is `youtube-nocookie.com` (the same choice the Worker's cutscene made: the
  * player may be a child) and the card loads it only after a tap; the plain link goes to the film where it lives.
  */
-import {HIGHLIGHTS, OUR_FILMS, TRANSITION_CLIPS} from './data'
-import type {HighlightsMoment, OurFilmMoment, TransitionMoment, WatchAnswer, WatchMoment, WatchQuery} from './types'
+import {HIGHLIGHTS, OUR_FILMS} from './data'
+import type {HighlightsMoment, OurFilmMoment, WatchAnswer, WatchMoment, WatchQuery} from './types'
 
 const YT_ID = /^[A-Za-z0-9_-]{11}$/
 export const isYoutubeId = (id: unknown): id is string => typeof id === 'string' && YT_ID.test(id)
@@ -33,9 +33,8 @@ export function watchFor(clubId: string, q: WatchQuery): WatchAnswer | null {
   const night = day ? films.find(f => f.matchDates.includes(day)) ?? null : null
   const season = !night && day ? films.find(f => inSeason(f.season, day)) ?? null : null
   const ourFilm = night ?? season
-  const transition = hs.length || ourFilm ? TRANSITION_CLIPS.find(t => t.clubId === clubId && t.use === 'into-the-ground') ?? null : null
   if (!hs.length && !ourFilm) return null
-  return {highlights: hs[0] ?? null, moreHighlights: hs.slice(1), ourFilm, ourFilmFit: night ? 'night' : season ? 'season' : null, transition}
+  return {highlights: hs[0] ?? null, moreHighlights: hs.slice(1), ourFilm, ourFilmFit: night ? 'night' : season ? 'season' : null}
 }
 
 /**
@@ -48,23 +47,19 @@ export function watchForNight(clubId: string, night: {factId: string; on: string
   const a = night ? watchFor(clubId, {matchId: night.factId, matchDate: night.on}) : null
   if (a) return a
   const film = OUR_FILMS.find(f => f.clubId === clubId && f.form === 'film' && isYoutubeId(f.youtubeId))
-  return film ? {highlights: null, moreHighlights: [], ourFilm: film, ourFilmFit: 'club', transition: null} : null
+  return film ? {highlights: null, moreHighlights: [], ourFilm: film, ourFilmFit: 'club'} : null
 }
 
-/** the interstitial for a use, where one exists for this club (today: the Worker's clips, Hapoel Tel Aviv only) */
-export const transitionFor = (clubId: string, use: TransitionMoment['use']): TransitionMoment | null => TRANSITION_CLIPS.find(t => t.clubId === clubId && t.use === use) ?? null
-
 /** everything recorded for a club, for a library screen and for the count in a report */
-export function watchLibrary(clubId: string): {highlights: HighlightsMoment[]; films: OurFilmMoment[]; shorts: OurFilmMoment[]; transitions: TransitionMoment[]} {
+export function watchLibrary(clubId: string): {highlights: HighlightsMoment[]; films: OurFilmMoment[]; shorts: OurFilmMoment[]} {
   return {
     highlights: HIGHLIGHTS.filter(h => h.clubId === clubId),
     films: OUR_FILMS.filter(f => f.clubId === clubId && f.form === 'film'),
     shorts: OUR_FILMS.filter(f => f.clubId === clubId && f.form === 'short'),
-    transitions: TRANSITION_CLIPS.filter(t => t.clubId === clubId),
   }
 }
 
-export const ALL_WATCH: readonly WatchMoment[] = [...HIGHLIGHTS, ...OUR_FILMS, ...TRANSITION_CLIPS]
+export const ALL_WATCH: readonly WatchMoment[] = [...HIGHLIGHTS, ...OUR_FILMS]
 
 type Playable = Pick<HighlightsMoment, 'youtubeId'> & {startSeconds?: number; endSeconds?: number}
 

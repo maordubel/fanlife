@@ -50,19 +50,7 @@ export type OurFilmMoment = {
   source: WatchSource
 }
 
-export type TransitionMoment = {
-  kind: 'transition'
-  id: string
-  clubId: string
-  /** where in a chapter it plays */
-  use: 'matchday-opener' | 'into-the-ground' | 'ticket'
-  mp4: string
-  webm: string
-  ms: number
-  source: WatchSource
-}
-
-export type WatchMoment = HighlightsMoment | OurFilmMoment | TransitionMoment
+export type WatchMoment = HighlightsMoment | OurFilmMoment
 
 /** ask by the night, by an archive row id, or by a chapter id — whichever the mission has */
 export type WatchQuery = {matchDate?: string | null; matchId?: string | null; chapter?: string | null}
@@ -75,5 +63,4 @@ export type WatchAnswer = {
   /** 'night': the studio's record names this very night; 'season': the film is of the season the night falls in;
    *  'club': no film of the night or its season, so our film about the club, labelled as such (`watchForNight`) */
   ourFilmFit: 'night' | 'season' | 'club' | null
-  transition: TransitionMoment | null
 }

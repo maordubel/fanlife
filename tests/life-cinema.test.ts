@@ -10,7 +10,7 @@ import {storyWord} from '@/lib/life/hood/story/words'
 import {hoodWord} from '@/lib/life/hood/words'
 import {
   CHAPTERS, CUT_MS, FAMILIES, FILED_ACTS, NIGHT_KIND, actCut, chapterCut, chapterOf, cutMs, familyOf, firstPerson, flashCut, headCut, isSpeech, lostNight,
-  meetCut, missionVoiceLines, reelAct, reelNight, reelReady, reelSrc, roadCut, stageCut, voCut, voiceId, voiceable,
+  meetCut, missionVoiceLines, nightKindOf, roadCut, stageCut, voCut, voiceId, voiceable,
 } from '@/lib/life/hood/cinema'
 
 const word = (k: string) => (k.startsWith('story.') ? storyWord(k, {mate: 'Ofir', kiosk: 'Rafi', neighbour: 'Batya', name: ''}) : hoodWord(k))
@@ -100,22 +100,11 @@ describe('LIFE · cinema · the cuts', () => {
   })
 })
 
-describe('LIFE · cinema · the reels (the video chat’s transition films)', () => {
-  it('names a slot for every night that stands on a match, and only on a real mission', () => {
+describe('LIFE · cinema · the nights', () => {
+  it('names a kind only for a real mission that stands on a match', () => {
     const ids = new Set(LIFE_MISSIONS.map(m => m.id))
-    for (const id of Object.keys(NIGHT_KIND)) { expect(ids.has(id), id).toBe(true); expect(reelNight(id)).toBe(`night-${id}`) }
-    expect(reelNight('first-noise')).toBeNull()
-    expect(reelAct('teen')).toBe('act-teen')
-  })
-  it('plays a slot only when the manifest lists it, in the cut that fits the screen', () => {
-    expect(reelReady(null, 'cold-open')).toBeNull()
-    expect(reelReady({'cold-open': {ms: 0}}, 'cold-open')).toBeNull()
-    const e = {ms: 6000, v: true, h: true}
-    expect(reelReady({'cold-open': e}, 'cold-open')).toBe(e)
-    expect(reelSrc('cold-open', e, true, true)?.src).toBe('/life/reels/cold-open.v.webm')
-    expect(reelSrc('cold-open', e, false, false)?.src).toBe('/life/reels/cold-open.h.mp4')
-    expect(reelSrc('cold-open', {ms: 6000, h: true}, true, true)?.src).toBe('/life/reels/cold-open.h.webm')
-    expect(reelSrc('cold-open', {ms: 6000}, true, true)).toBeNull()
+    for (const id of Object.keys(NIGHT_KIND)) expect(ids.has(id), id).toBe(true)
+    expect(nightKindOf('first-noise')).toBeNull()
   })
 })
 
