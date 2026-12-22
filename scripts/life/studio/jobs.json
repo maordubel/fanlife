@@ -11,6 +11,14 @@
   {
    "name": "street",
    "run": "python3 scripts/life/studio/fetch.py polyhaven:rollershutter_door polyhaven:rollershutter_window_01 polyhaven:rollershutter_window_02 polyhaven:rollershutter_window_03 polyhaven:street_lamp_01 polyhaven:street_lamp_02 polyhaven:modular_electricity_poles polyhaven:modular_electric_cables polyhaven:modular_street_seating polyhaven:painted_wooden_bench polyhaven:plastic_crate_01 polyhaven:plastic_crate_02 polyhaven:plastic_crate_03 polyhaven:wooden_crate_01 polyhaven:cardboard_box_01 polyhaven:korean_public_payphone_01 polyhaven:potted_plant_01 polyhaven:potted_plant_02 polyhaven:potted_plant_04 polyhaven:planter_box_01 polyhaven:planter_pot_clay polyhaven:concrete_road_barrier polyhaven:covered_car polyhaven:modular_chainlink_fence polyhaven:industrial_wall_lamp polyhaven:jacaranda_tree polyhaven:tree_small_02 polyhaven:island_tree_01\nblender -b -P scripts/life/studio/lineup.py -- 2 7"
+  },
+  {
+   "name": "props",
+   "sparse": [
+    "scripts/life/props",
+    "public/life/props"
+   ],
+   "run": "mkdir -p /tmp/tools && (cd /tmp/tools && npm init -y >/dev/null && npm i --no-audit --no-fund @gltf-transform/cli@4 @gltf-transform/core@4 @gltf-transform/extensions@4 @gltf-transform/functions@4 meshoptimizer sharp)\nnode scripts/life/props/fetch.mjs $SRC\nnode scripts/life/props/build.mjs $SRC /tmp/tools\ncp public/life/props/* $OUT/"
   }
  ]
 }
