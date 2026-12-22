@@ -130,8 +130,8 @@ export const YOUNG: Mission[] = ([
   {
     ...young, id: 'the-promise', age: 25, giver: 'kiosk', place: 'kiosk', day: 'matchday', template: 'big-match',
     approaches: [
-      // the pair the kiosk kept back, side by side, paid for at the counter; then to his mate with one of them
-      a('the-final', [talk('kiosk', 'story.s.the-promise.kiosk'), go('corner'), talk('mate', 'story.s.the-promise.pair')], [{flag: 'story:chose', v: 'pair'}, {rep: 1}]),
+      // the pair the kiosk kept back, side by side, counted out at the counter; then to his mate with one of them
+      a('the-final', [talk('kiosk', 'story.s.the-promise.kiosk'), talk('mate', 'story.s.the-promise.pair')], [{flag: 'story:chose', v: 'pair'}, {rep: 1}]),
       // to his mate's door first, as promised, and the two of them walk there
       a('the-promise', [go('corner'), talk('mate', 'story.s.the-promise.mate')], [{flag: 'story:chose', v: 'door'}, {bond: 'mate', n: 2}]),
       // his own season seat given up, to stand beside his mate

@@ -88,7 +88,7 @@ import {loadStep} from '@/lib/life/hood/matchday'
 import {mapStep, savedLayout} from '@/lib/life/hood/story/pace'
 import {afterLeaving, onTheRadio, chapterEnd, liveFlag, liveKeep, liveKept, due as liveDue, liveCue, liveLine, minuteAt, timeline, MATCH_SECONDS, BIG_MATCH_SECONDS, type LiveEv, type Timeline, type Way as LiveWay} from '@/lib/life/hood/liveMatch'
 import {chapter as chapterOf, MATCHDAY, missionById, stageOf as stageOfAge, storyWord} from '@/lib/life/hood/story'
-import {walkTo, startAt as lifeAt, applyEffect, beatsAfter, carried, closeTalk, complicationTalk, finishStory, focusOf, giversOf, keepOff, newPlay, openingBeat, planKey, planWay, stepDone, storyLevel, storyTalk, syncOffers, wantsClose, wantsComplication, type Beat, type StoryPlay} from '@/lib/life/hood/story/play'
+import {walkTo, startAt as lifeAt, applyEffect, beatsAfter, carried, closeTalk, complicationTalk, finishStory, focusOf, giversOf, keepOff, newPlay, openingBeat, planKey, planWay, versionPlanKey, stepDone, storyLevel, storyTalk, syncOffers, wantsClose, wantsComplication, type Beat, type StoryPlay} from '@/lib/life/hood/story/play'
 import {castFace, loadFlow, pick, PLATE_HINT, urlOf, type FlowManifest} from '@/lib/life/hood/flowRef'
 import {CLUB_TOWN, TOWN_PEOPLE} from '@/lib/life/flowArtSpec'
 import type {ArchiveRef} from '@/lib/life/universal/types'
@@ -673,7 +673,12 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
     // a decision saved before it was played comes back with the life (a reload mid-decision: the same promise, the same keep)
     missRef.current = s.miss ?? null
     // the story: a save from before it starts the story at its beginning; an open mission comes back where it stood
-    const st = s.story, plan = st?.plan && sl.plans[st.plan] && st.state.open && planKey(st.state.open.id, st.state.open.approach) === planWay(st.plan) ? sl.plans[st.plan]! : null
+    // a big night saved before its plan followed the version (an older save: the way's own plan) is mapped once to the plan
+    // of the night as it is lived, so he never walks through a turnstile the card says he stayed outside (job.ts → stepsFor)
+    const op = s.story?.state.open, v0 = op && s.story!.plan === planKey(op.id, op.approach) && heistOf(op.id) ? versionOf(s.story!.state, op.id) : null
+    const vk = op && v0 && v0 !== 'inside' ? versionPlanKey(op.id, op.approach, v0) : null
+    const st = s.story && vk && sl.plans[vk] ? {...s.story, plan: vk} : s.story
+    const plan = st?.plan && sl.plans[st.plan] && st.state.open && planKey(st.state.open.id, st.state.open.approach) === planWay(st.plan) ? sl.plans[st.plan]! : null
     const p: StoryPlay = st ? {state: plan ? st.state : {...st.state, open: null}, plan: plan ? st!.plan : null, choice: plan ? st!.choice : null, asked: false} : newPlay()
     muteInd.current = true; setPlay(p); muteInd.current = false
     if (plan) {

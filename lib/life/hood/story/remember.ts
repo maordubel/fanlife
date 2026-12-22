@@ -119,6 +119,8 @@ export const MEMORIES: readonly {key: string; when: (s: S) => boolean; to: strin
   {key: 'story.m.the-promise.aftermath', when: is('heist:the-promise:was', 'gate'), to: 'story.m.the-promise.aftermath.gate'},
   {key: 'story.m.the-promise.aftermath', when: is('heist:the-promise:was', 'witness'), to: 'story.m.the-promise.aftermath.witness'},
   {key: 'story.m.the-promise.aftermath', when: on('story:long-way'), to: 'story.mem.the-promise.aftermath.long-way'},
+  // rung and answered, his voice on the line; rung and not answered (the phone's call missed, acts/cards.ts → dialResult), never his voice
+  {key: 'story.m.the-promise-people.aftermath', when: s => s.flags['story:how:the-promise-people'] === 'ring' && flagsAsLived('the-promise-people', s.flags as never)['script:F18:call'] === 'missed', to: 'story.m.the-promise-people.aftermath.no-answer'},
   {key: 'story.m.the-promise-people.aftermath', when: is('story:how:the-promise-people', 'ring'), to: 'story.m.the-promise-people.aftermath.ring'},
   {key: 'story.s.the-promise.after', when: is('heist:the-promise:was', 'gate'), to: 'story.s.the-promise.after.gate'},
   {key: 'story.s.the-promise.after', when: is('heist:the-promise:was', 'witness'), to: 'story.s.the-promise.after.witness'},

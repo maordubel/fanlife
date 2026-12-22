@@ -172,12 +172,14 @@ const TOLD_WITH: Record<Company, string> = {
  * when the district hands its real name in at runtime (`street`); otherwise the line stays neutral.
  */
 export type WayStep = 'home' | 'corner' | 'kiosk' | 'ticket' | 'station' | 'ground'
-export const GREAT_WAY: Readonly<Record<'desk' | 'gate' | 'bus' | 'radio' | 'outside', readonly WayStep[]>> = {
+export const GREAT_WAY: Readonly<Record<'desk' | 'gate' | 'bus' | 'radio' | 'outside' | 'trip', readonly WayStep[]>> = {
   desk: ['home', 'corner', 'ticket', 'ground'],
   gate: ['home', 'corner', 'kiosk', 'ground'],
   bus: ['home', 'corner', 'station', 'ground'],
   radio: ['home'],
   outside: ['home', 'corner', 'ground'],
+  // an away night: to the corner and the coach at the stop, and on to their ground
+  trip: ['home', 'corner', 'station'],
 }
 const STEP: Record<WayStep, string> = {
   home: 'Your door', corner: 'the corner, scarves already out', kiosk: 'the kiosk, the paper under your arm', ticket: 'the ticket window, the queue round the block',
@@ -222,6 +224,21 @@ export function nightDrama(r: GreatRow, s: State, place: string, street: string 
   const bond: Effect[] = company === 'dad' ? [{bond: 'dad', n: 1}] : company === 'mate' || company === 'crew' ? [{bond: 'mate', n: 1}] : company === 'partner' ? [{bond: 'partner', n: 1}] : company === 'child' ? [{bond: 'child', n: 1}] : []
   const pays = company !== 'dad'
   const radioShort = {label: 'No money for a ticket. Home, and the radio', lines: ln([['n', 'You count it twice. It isn’t there. Home, then, with the radio on loud.'], ['n', walkLine(GREAT_WAY.radio, street)]]), note: 'No ticket. You heard it at home, on the radio.', presence: 'radio' as const, fx: mark}
+  // a night the club played away (or on neutral ground) is an away night: the trip with the away end, or the radio at home;
+  // never the walk to the home gate, the last bus to it or the wall outside it (the card says where he was)
+  if (n.match && n.match.us !== 'home') {
+    const cost = TICKET + 2 * FARE * (company === 'child' ? 2 : 1)
+    const away: DChoice[] = [
+      {id: 'in', label: `Queue for the away allocation, and make the trip${along}`, lines: ln([['n', walkLine(GREAT_WAY.trip, street)], ['n', `The away end${opp ? ` at ${opp}` : ''}: a fenced pen behind the goal, the home crowd on three sides.`]]), note: `Away for ${KIND[r.kind]}${along}.`,
+        act: 'ticket-desk', actAfter: {clean: 'One of the last away tickets. Two days on the road, and the away end behind the goal.', scrappy: 'The last ticket in the allocation. You make the coach with a minute to spare.', missed: 'The allocation sells out in front of you. You hear it at home, on the radio.'},
+        presence: 'inside', aff: 0, trust: 0, fx: [...mark, {flag: inFlag(k), v: AWAY_DESK}, ...(pays ? [{money: -cost}] : []), ...bond, {keep: stub}], ...(pays ? {needs: {money: cost}, short: radioShort} : {})},
+      {id: 'radio', label: 'Stay in with the radio', lines: ln([['n', walkLine(GREAT_WAY.radio, street)], ['n', 'The dial between two stations until the voice comes clear, from a ground a long way off.']]), note: 'You heard it on the radio, at home.', act: 'radio-dial', presence: 'radio', aff: 0, trust: 0,
+        actAfter: {clean: 'Clear as a bell, all the way from there.', scrappy: 'Crackle, then the roar of a few thousand of ours. Enough.', missed: 'Static at the worst moment. The street told you before the radio did.'}, fx: mark},
+    ]
+    const lines = ln([['n', `All week the street talks about one thing: ${KIND[r.kind]}${opp ? ` away at ${opp}` : ' away'}.`], [sp, said], ['n', `${dayOf(n.on!)}. A long way from home, the kind of night people talk about for years.`]])
+    const drama = {id, origin: origin(r, 'night'), who: `at:${place}`, from: s.age, to: s.age, title: `The build-up · ${KIND[r.kind]}, away`, lines, choices: away, openFx: [{flag: GREAT_TODAY, v: today}] as Effect[]}
+    return {drama, words: wordsOf(drama), storyWords: {[`story.keep.${stub}`]: `Your away ticket stub: ${n.title}`}, kind: 'night', row: r}
+  }
   const choices: DChoice[] = [
     {id: 'in', label: inn.label, lines: ln([['n', walkLine(wayOf('in', inn.act), street)], ['n', inn.said]]), note: `In for ${KIND[r.kind]}${along}.`, act: inn.act, actAfter: {clean: ia[0], scrappy: ia[1], missed: ia[2]}, presence: 'inside', aff: 0, trust: 0,
       fx: [...mark, {flag: inFlag(k), v: inn.act}, ...(pays ? [{money: -TICKET * (company === 'child' ? 2 : 1)}] : []), ...bond, {keep: stub}], ...(pays ? {needs: {money: TICKET * (company === 'child' ? 2 : 1)}, short: radioShort} : {})},
@@ -315,8 +332,11 @@ export function greatAt(o: {rows: readonly GreatRow[]; born: number | null; plac
 }
 
 /** what the act did to the presence: a ticket desk missed is a night outside, a last bus missed a night on the radio; never higher */
+/** the away allocation's queue (an away night's way in): missed, he hears it at home on the radio, never outside a wall */
+export const AWAY_DESK = 'away-desk'
 export function afterAct(choice: string, tier: unknown, was: Presence, inAct: unknown = null): Presence {
   if (tier !== 'missed' || choice.endsWith('!short')) return was
+  if (choice === 'in' && inAct === AWAY_DESK) return lowerOf('radio', was)
   const now: Presence = choice === 'in' && inAct === 'ticket-desk' ? 'outside' : choice === 'bus' ? 'radio' : was
   return lowerOf(now, was)
 }

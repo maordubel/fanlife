@@ -26,7 +26,7 @@ import {actAfterSay} from './script'
 import {ACTS} from './script/types'
 import {TRACKS, stationId} from './tracks'
 import type {Mission} from './types'
-import {heistOf, NIGHT_PLACE, type HeistVersion} from './heist'
+import {livedVersion, type HeistVersion} from './heist'
 import {wayAct} from './way-acts'
 
 export type MatchScene = {
@@ -130,10 +130,10 @@ export {BARRIER_BEATS}
  * match on the radio to the whistle, never held and never "walked out early" ('radio'); else nothing (null).
  */
 export function nightAtEnd(level: Level, m: Mission, approach: string | null | undefined, version?: HeistVersion | null): 'barrier' | 'radio' | null {
-  // a big night lived outside (heist.ts → NIGHT_PLACE): at the kiosk's radio it is heard to the whistle; at the gate or
-  // behind the counter it is never held at a barrier he did not reach: the card says how he knew it
-  const out = version && heistOf(m.id) ? NIGHT_PLACE[version] : 'barrier'
-  if (out !== 'barrier') return version === 'radio' ? 'radio' : null
+  // a big night lived outside the wall (heist.ts → livedVersion, from the way AND the version): the match is still played,
+  // heard to the whistle where the card puts him — over the wall at the gate, on the kiosk's radio at its crate or counter
+  const v = livedVersion(m, approach, version ?? null)
+  if (v && v !== 'inside' && holdsAtBarrier(m)) return 'radio'
   if (endsInside(level, m, approach ?? undefined)) return 'barrier'
   return approach && m.approaches.find(a => a.id === approach)?.stays && holdsAtBarrier(m) ? 'radio' : null
 }

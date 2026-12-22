@@ -190,7 +190,7 @@ export function resolve(state: StoryState, choice?: string): {state: StoryState;
   let s = apply({...state, open: null}, how.effects, events)
   if (picked) s = apply(s, picked.effects, events)
   // a big night lands the night he prepared for (heist.ts): the version, and how he knew it
-  s = apply(s, [...m.aftermath, ...nightEffects(s, m.id)], events)
+  s = apply(s, [...m.aftermath, ...nightEffects(s, m, how.id)], events)
   s.flags[`story:how:${m.id}`] = how.id
   if (picked) s.flags[`story:met:${m.id}`] = picked.id
   // the route he leans into follows the last fork's lean (a lean, not a lock)

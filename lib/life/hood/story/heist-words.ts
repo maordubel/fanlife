@@ -71,7 +71,7 @@ const SHARED: Record<string, string> = {
   'story.heist.was.inside': 'Inside: elbows, sleeves, a roar. You saw it.',
   'story.heist.was.gate': 'Outside the gate: you heard the roar before you knew whose it was.',
   'story.heist.was.radio': 'At the kiosk with the radio, the whole street leaning in.',
-  'story.heist.was.witness': 'Behind the counter. A customer came back from it and told you everything.',
+  'story.heist.was.witness': 'Behind the counter, the kiosk’s radio on the shelf beside you; a customer came back from it with the rest.',
   'story.heist.made.flag': 'The flag went up with all the others.', 'story.heist.made.confetti': 'The confetti went up and stuck in everybody’s hair.', 'story.heist.made.radio': 'The radio held out to the last.',
   'story.heist.stub.inside': 'Inside', 'story.heist.stub.gate': 'At the gate', 'story.heist.stub.radio': 'By the radio', 'story.heist.stub.witness': 'On shift',
   // 5 · Monday

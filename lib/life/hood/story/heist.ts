@@ -195,9 +195,23 @@ export function versionOf(s: S, night: string): HeistVersion | null {
   return 'inside'
 }
 
-/** what the night lands, by version (called by the director when the night ends): the version, and how he knew it */
-export function nightEffects(s: S, night: string): Effect[] {
-  const v = versionOf(s, night)
+/**
+ * The ways whose own card already says where he was (matchday-day.ts → DAY_AFTER): no ticket over the fence, or with Dad
+ * through the front, is inside. A way that stays at the kiosk (the crate's radio) is the radio. Every other way is lived in
+ * the version he prepared for.
+ */
+const WAY_INSIDE: Readonly<Record<string, readonly string[]>> = {'no-ticket': ['fence', 'ask-dad']}
+/** the night as it is lived, from the way he took AND the version he prepared for: the place it ends, the card, the match */
+export function livedVersion(m: Pick<Mission, 'id' | 'approaches'>, approach: string | null | undefined, v: HeistVersion | null): HeistVersion | null {
+  if (!v || !heistOf(m.id)) return v
+  if (approach && m.approaches.find(a => a.id === approach)?.stays) return 'radio'
+  if (approach && WAY_INSIDE[m.id]?.includes(approach)) return 'inside'
+  return v
+}
+
+/** what the night lands, as it was lived (called by the director when the night ends): the version, and how he knew it */
+export function nightEffects(s: S, m: Pick<Mission, 'id' | 'approaches'>, approach: string | null | undefined): Effect[] {
+  const night = m.id, v = livedVersion(m, approach, versionOf(s, night))
   if (!v) return []
   return [{flag: wasFlag(night), v}, ...(s.flags[`stand:goal:${night}`] ? [] : [{flag: `stand:goal:${night}`, v: VERSION_HOW[v]}])]
 }

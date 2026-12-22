@@ -16035,7 +16035,7 @@
 "story.heist.was.inside": "בפנים: מרפקים, שרוולים, שאגה. ראית את זה.",
 "story.heist.was.gate": "מחוץ לשער: שמעת את השאגה לפני שידעת של מי היא.",
 "story.heist.was.radio": "בקיוסק ליד הרדיו, כל הרחוב נדחק פנימה.",
-"story.heist.was.witness": "מאחורי הדלפק. לקוח חזר משם וסיפר לך הכול.",
+"story.heist.was.witness": "מאחורי הדלפק, הרדיו של הקיוסק על המדף לידך; לקוח חזר משם וסיפר לך את השאר.",
 "story.heist.made.flag": "הדגל עלה עם כל השאר.",
 "story.heist.made.confetti": "הקונפטי עף ונתקע לכולם בשיער.",
 "story.heist.made.radio": "הרדיו החזיק עד הסוף.",
@@ -18137,5 +18137,6 @@
 "story.heist.a.ring": "להתקשר לחבר שלך",
 "story.m.the-promise-people.a.ring": "תתקשר לחבר שלך",
 "story.s.the-promise.pair": "“אחד בשבילי? אחד ליד השני, כמו שאמרנו. יאללה, זזים.”",
-"story.m.the-promise-people.aftermath.ring": "הקול שלו בקו: “זכרת. בפעם הבאה, ביחד. אני בפנים.”"
+"story.m.the-promise-people.aftermath.ring": "הקול שלו בקו: “זכרת. בפעם הבאה, ביחד. אני בפנים.”",
+"story.m.the-promise-people.aftermath.no-answer": "אף אחד לא ענה. בבוקר, פתק שלו מתחת לדלת: “בפעם הבאה, ביחד. אני בפנים.”"
 }

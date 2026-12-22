@@ -81,8 +81,12 @@ describe('The promise: one clear goal from the first beat', () => {
       expect(t['story.m.the-promise-people.aftermath.ring'], 'his voice on the line').toBeTruthy()
     }
     expect(remembered({flags: {'story:how:the-promise-people': 'ring'}, keeps: []} as never, 'story.m.the-promise-people.aftermath')).toBe('story.m.the-promise-people.aftermath.ring')
+    // rung and not answered: never his voice down the line
+    const missed = remembered({flags: {'story:how:the-promise-people': 'ring', 'script:F18:call': 'missed'}, keeps: []} as never, 'story.m.the-promise-people.aftermath')
+    expect(missed).toBe('story.m.the-promise-people.aftermath.no-answer')
+    for (const t of [WORDS, HE, EL]) { expect(t[missed], 'no answer').toBeTruthy(); expect(t[missed]).not.toMatch(/down the line|בקו|στη γραμμή/) }
     // the kiosk's pair is counted out at its counter, and every way reaches the mate
-    expect(wayAct(m, 'the-final')?.act).toBe('coin-count')
+    expect(wayAct(m, 'the-final')).toMatchObject({act: 'coin-count', at: 0}); expect(m.approaches.find(a => a.id === 'the-final')!.steps[0]).toMatchObject({do: 'talk', who: 'kiosk'})
     for (const a of m.approaches) expect(a.steps.some(st => st.do === 'talk' && st.who === 'mate'), a.id).toBe(true)
   })
 
@@ -164,7 +168,8 @@ describe('The promise, played for every club, every way, every version', () => {
         expect(NIGHT_PLACE[v]).toBe(v === 'inside' ? 'barrier' : v === 'gate' ? 'ground' : 'kiosk')
         expect(got!.place, `${club} ${v}/${a.id} place`).toBe(`story.o.reach.${NIGHT_PLACE[v]}`)
         expect(got!.through, `${club} ${v}/${a.id} through the turnstile`).toBe(v === 'inside')
-        expect(got!.end, `${club} ${v}/${a.id} held at the barrier`).toBe(v === 'inside' ? 'barrier' : null)
+        // the live match is played where he is: at the barrier inside, heard to the whistle at the gate or the counter
+        expect(got!.end, `${club} ${v}/${a.id} the live match`).toBe(v === 'inside' ? 'barrier' : 'radio')
         if (v === 'inside') { expect(WORDS[got!.aftermath]).toMatch(/Two stubs/); expect(got!.after.map(k => WORDS[k])).toEqual([expect.stringMatching(/here we are at the whistle/)]) }
         else {
           expect(got!.aftermath, `${club} ${v}`).toBe(`story.m.${ID}.aftermath.${v}`); expect(got!.after).toEqual([`story.s.the-promise.after.${v}`])

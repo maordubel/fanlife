@@ -22,7 +22,8 @@ import type {PersonId} from '../../types'
 import {applyEffect, beatsAfter, complicationTalk, finishStory, newPlay, openingBeat, stepDone, storyLevel, storyTalk, syncOffers, walkToTalk, wantsComplication, type Beat, type StoryLevel, type StoryPlay} from '../play'
 import {nextMissions} from '../director'
 import {timeline} from '../../liveMatch'
-import {endsInside} from '../job'
+import {nightAtEnd} from '../matchday-scenes'
+import {versionOf} from '../heist'
 import {missionById} from '../index'
 import {storyWord} from '../words'
 import {feelStart, feelStep, feelFinish, feelAfterCards, feelEffect, type FeelState, type FeelNote} from './session'
@@ -188,7 +189,7 @@ export function playthrough(o: PlaythroughOpts): FeelReport {
         // every goal, half-time and full time is a beat. Between them the stand's own skills (the card, the song, the camera) are
         // what the player does; the bot counts one every STAND_SKILL seconds (modelled, not played).
         { const mid = play.plan!.split('/')[0]!, mm = missionById(mid), row = nights[mid]
-          if (mm && row?.match && endsInside(run.level, mm, play.plan!.split('/')[1])) { let t = 0
+          if (mm && row?.match && nightAtEnd(run.level, mm, play.plan!.split('/')[1], versionOf(play.state, mid))) { let t = 0
             for (const e of timeline(row).events) { for (; t + STAND_SKILL < e.t; t += STAND_SKILL) { sim += STAND_SKILL; beat('challenge', 'match:skill') } sim += e.t - t; t = e.t; beat('challenge', `match:${e.kind}`) } } }
         let pre = play
         if (fs && glass) { if (fs.ch) playDone(fs.ch, glassLeave(glass)); glass = null }

@@ -15,6 +15,7 @@ import {trackNights} from '@/lib/clubs/life/tracks'
 import {missionById} from '@/lib/life/hood/story/director'
 import type {ArchiveRef} from '@/lib/life/universal/types'
 import {kindsOf} from '@/lib/life/rush/archive'
+import {nightDrama} from '@/lib/life/hood/story/drama/great'
 
 type Timeline = {birthYear?: number; chapterNights?: Record<string, string>}
 const CLUBS = readdirSync('club-packs')
@@ -53,6 +54,20 @@ describe('one match, one scene: every club', () => {
     expect(hta.all['w-e01']!.on).toBe('2001-10-18'); expect(hta.all['sunday-table']?.on).not.toBe('2001-10-18')
     expect(hta.all['w-c06']!.on).toBe('2010-11-24')
     expect(hta.great.map(g => g.night.on)).not.toContain('2010-11-24')
+  })
+
+  it('an away great night plays as an away night: the away allocation and the trip, or the radio; never the home gate', () => {
+    const hta = lives['hapoel-tel-aviv']!, r = hta.great.find(g => g.night.on === '2010-08-18')!
+    expect(r.night.match?.us).toBe('away')
+    const n = nightDrama(r, {age: 2010 - hta.born!, money: 10, flags: {}, bonds: {}}, 'home')
+    expect(n.drama.choices.map(c => c.id)).toEqual(['in', 'radio'])
+    const text = Object.values(n.words).join(' ')
+    expect(text).toMatch(/away end/); expect(text).not.toMatch(/last bus|outside under the lights|the gate, the steps, the stand/)
+    // every club: no away or neutral great night is offered the walk to the home gate
+    for (const [club, l] of Object.entries(lives)) for (const g of l.great) if (g.night.match && g.night.match.us !== 'home') {
+      const d = nightDrama(g, {age: g.night.year - l.born!, money: 10, flags: {}, bonds: {}}, 'home')
+      expect(d.drama.choices.map(c => c.id), `${club} ${g.night.on}`).toEqual(['in', 'radio'])
+    }
   })
 
   it('no great night of any club stands on a night of THE WORKER\'s scenes', () => {

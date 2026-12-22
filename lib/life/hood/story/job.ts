@@ -13,7 +13,7 @@ import {hallVisit} from '../places/hallStory'
 import {filmAfter} from '../film'
 import {WALK_IN_AT_GATE} from '../arrival'
 import type {Mission, StoryStep} from './types'
-import {heistOf, NIGHT_PLACE, type HeistVersion} from './heist'
+import {livedVersion, NIGHT_PLACE, type HeistVersion} from './heist'
 
 /** `HoodJob` with its approach: the job id is the mission id, the approach says which steps it plays */
 export type StoryJob = HoodJob & {approach: string}
@@ -67,10 +67,15 @@ export const barrierSpot = (level: Level): {x: number; z: number; r: number} | n
 
 export const objectiveKey = (s: StoryStep): string => s.do === 'talk' ? `story.o.talk.${s.who}` : s.do === 'reach' ? `story.o.reach.${s.at}` : `story.o.collect.${s.item}`
 
-/** the steps of a way as the night's version leaves him (heist.ts → NIGHT_PLACE): behind the kiosk's counter or at its
- *  radio, the walk ends at the kiosk; at the gate, at the ground and never through it; inside (or no version), as written */
+/** the steps of a way as the night is lived (heist.ts → livedVersion, NIGHT_PLACE): behind the kiosk's counter or at its
+ *  radio, the walk ends at the kiosk; at the gate, at the ground and never through it; inside (or no version), as written.
+ *  Only a night held at the barrier moves: a night lived elsewhere keeps its own end */
+export function livedPlace(m: Mission, approachId: string | null | undefined, version?: HeistVersion | null): 'barrier' | 'ground' | 'kiosk' {
+  const v = livedVersion(m, approachId, version ?? null)
+  return v && holdsAtBarrier(m) ? NIGHT_PLACE[v] : 'barrier'
+}
 export function stepsFor(m: Mission, approachId: string, version?: HeistVersion | null): {steps: readonly StoryStep[]; out: 'ground' | 'kiosk' | null} {
-  const all = stepsOf(m, approachId), place = version && heistOf(m.id) ? NIGHT_PLACE[version] : 'barrier'
+  const all = stepsOf(m, approachId), place = livedPlace(m, approachId, version)
   if (place === 'barrier' || all.at(-1)?.do !== 'reach') return {steps: all, out: null}
   return {steps: place === 'kiosk' ? [...all.slice(0, -1), {do: 'reach', at: 'kiosk'}] : all, out: place}
 }
