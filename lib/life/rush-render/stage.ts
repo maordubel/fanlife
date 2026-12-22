@@ -1031,7 +1031,9 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   const venueDress: Partial<Record<VenueId, VenueDress>> = {}
   for (const [id, vp] of Object.entries(level.hood?.venues ?? {}) as [VenueId, NonNullable<NonNullable<typeof level.hood>['venues']>[VenueId]][]) { if (!vp) continue; try { venueDress[id] = dressVenue({scene, plan: vp, skin, lite, night, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin), sign: hoodWord(`hood.place.${id}`)}) } catch (e) { builtFail('venue:' + id, e) /* a place that cannot be built leaves its lot to the street */ } }
   // the court beside the second side street (look/court.ts); a court that cannot be built leaves the old painted rectangle
-  if (level.hood?.court) { try { dressCourt({scene, plan: level.hood.court, skin, lite, night, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin), rnd: seeded(spec.seed ^ 5190337)}) } catch (e) { builtFail('pitch', e) } }
+  const kerbs = [...((scene.userData.kerbCars ?? []) as {x: number; z: number; ry: number}[])]
+  if (level.hood?.court) { try { kerbs.push(...dressCourt({scene, plan: level.hood.court, skin, lite, night, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin), rnd: seeded(spec.seed ^ 5190337)}).parked) } catch (e) { builtFail('pitch', e) } }
+  if (kerbs.length) void (districtDress?.fleet ?? laneFleet)?.park(kerbs)
   // every doorway's door, mat, lamp and the way-out spill (look/thresholds.ts; owner, 17.12.2026: coming in, going out, finding the way)
   let thresholds: Thresholds | null = null
   try { const hd = level.hood, doors: Doorway[] = []
@@ -1694,6 +1696,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       // backwards down its street (owner's reports, 19.12.2026: "cars running to the different directions")
       lensNow()
       carEx = cam.position.x; carEz = cam.position.z; carN = 0; barN = 0; carDirty = false; fleet()?.begin()
+      if (laneFleet?.ready && duskDress?.cars) { duskDress.cars.hide(); duskDress.cars.at().forEach((c, i) => laneFleet.drive(nCars + i, c.x, c.z, c.ry)) }
       { const f = Math.min(lite ? 170 : 280, 1.4 / Math.max(0.003, (scene.fog as THREE.FogExp2 | null)?.density ?? 0.003)); carFar2 = f * f }
       level.cars.forEach((c, i) => { const p = carAt(c, sim.t); placeCar(i, p.x, p.z, c.path && p.head !== undefined ? Math.PI / 2 + p.head : c.axis === 'x' ? (c.dir === 1 ? 0 : Math.PI) : Math.PI / 2, c.police, t) })
       if (heroCar) placeCar(level.cars.length, sim.x, sim.z, Math.PI / 2 + (sim.heading - Math.PI) * -1, false, t)

@@ -139,7 +139,7 @@ export function createField(o: FieldOptions, keep: Keep): Field {
       im.setMatrixAt(im.count, at(s.item)); im.setColorAt(im.count, s.item.colour ?? WHITE); im.count++
     }
     if (blob && flat) { const near = seen.filter(s => s.d < (o.lite ? 46 : 80)); if (near.length) { const im = pool('contact', flat, blob, near.length, false); im.renderOrder = 1
-      for (const s of near) { const m = models.get(s.item.kind)!, k = s.item.s ?? 1; im.setMatrixAt(im.count++, M.compose(P.set(s.item.x, (s.item.y ?? 0) + 0.026, s.item.z), Q.setFromAxisAngle(UP, s.item.ry ?? 0), S.set(m.size.x * k * 1.22 + 0.1, 1, m.size.z * k * 1.1 + 0.1))) } } }
+      for (const s of near) { const m = models.get(s.item.kind)!, k = s.item.s ?? 1; im.setMatrixAt(im.count++, M.compose(P.set(s.item.x, (s.item.y ?? 0) + 0.052, s.item.z), Q.setFromAxisAngle(UP, s.item.ry ?? 0), S.set(m.size.x * k * 1.22 + 0.1, 1, m.size.z * k * 1.1 + 0.1))) } } }
     // the sun's shadow comes from the lightest shape, on the shadow camera's own layer: a near car is not drawn into the map again
     if (o.shade) { const n = new Map<string, number>(); for (const it of shade) n.set(it.kind, (n.get(it.kind) ?? 0) + 1)
       for (const it of shade) { const m = models.get(it.kind)!, im = pool(m.id + ':shade', m.lods[Math.min(m.lods.length - 1, 1)]!, m.material, n.get(it.kind)!, false); im.castShadow = true; im.receiveShadow = false; im.layers.set(SHADOW_LAYER); im.setMatrixAt(im.count++, at(it)) } }
