@@ -302,8 +302,8 @@ def flag(rig, parts, colours=('#c8102e', '#f4f1ea'), name='Look_flag'):
     """a supporter's hand flag: a 45 cm stick in the right fist, a 30 x 20 cm cloth in two halves (tint_flag_a /
     tint_flag_b, so a club can recolour it) with a little wave in it; all of it on `hand_r`, so it follows the hand"""
     hb = rig.data.bones['hand_r']; M = rig.matrix_world @ hb.matrix_local
-    up = (M.to_3x3() @ Vector((0, 0, 1))).normalized()          # the fist's thumb side
-    grip = M @ Vector((0, hb.length * 0.45, 0)); base = grip - up * 0.10
+    up = Vector((0, 0, 1))   # upright with the arm hanging (the rest pose); it turns with the hand when the arm comes up
+    grip = M @ Vector((0, hb.length * 0.45, 0)); base = grip - Vector((0, 0, 0.10))
     side = up.orthogonal().normalized(); side2 = up.cross(side)
     bm = bmesh.new(); uvl = bm.loops.layers.uv.new('UVMap'); r = 0.0045; ring0, ring1 = [], []
     for i in range(8):
@@ -311,7 +311,7 @@ def flag(rig, parts, colours=('#c8102e', '#f4f1ea'), name='Look_flag'):
         ring0.append(bm.verts.new(base + off)); ring1.append(bm.verts.new(base + up * 0.45 + off))
     for i in range(8): bm.faces.new((ring0[i], ring0[(i + 1) % 8], ring1[(i + 1) % 8], ring1[i])).material_index = 0
     top = base + up * 0.45
-    out = Vector((-1 if top.x < 0 else 1, 0, 0)); out = (out - up * out.dot(up)).normalized(); n = up.cross(out).normalized()
+    out = Vector((-1 if top.x < 0 else 1, 0, 0)); n = up.cross(out).normalized()   # the cloth flies away from the body
     W, H, cols = 0.30, 0.20, 8
     for half in (0, 1):
         prev = None
