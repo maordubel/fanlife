@@ -39,7 +39,7 @@
 2. **The little one sits there now** `the-little-one`
    1. Talk to Batya (Home): Batya: “Let the little one sit there. Seats like that should be warm.”
    2. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
-      - **Mini-game opens here:** “The concourse” (`concourse-walk`) — To the steps, side by side. How: Drag through the crowd to the terrace steps. Keep Dad beside you. Scene: A foreign stadium concourse, loud and packed. Dad walks a step behind..
+      - **Mini-game opens here:** “The encore” (`encore-beat`) — Press on the line. How: Press when the note reaches the line, let go when it ends. Scene: A small stage, a band on its last song, the count in the drummer’s hand..
    - **What this way changes:** the life remembers `story:seat-beside` = child · The little one +2 (bond)
 
 3. **Take his scarf off the hook** `his-scarf`

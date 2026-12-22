@@ -49,7 +49,7 @@ export const GIVEN_BY: Readonly<Record<string, string>> = {
   'bus-one-vote': 'alex',
   'bus-saturday': 'metuki',
   'bus-the-offer': 'metuki',
-  'cel-folding-chair': 'barry',
+  'cel-folding-chair': 'crowd-aliza',
   'cel-postcard': 'freddy',
   'cel-two-names': 'freddy',
   'cel-wall': 'yaron',
