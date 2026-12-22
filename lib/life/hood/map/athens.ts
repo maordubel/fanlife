@@ -3,7 +3,7 @@
  * athens-map.py) and, when one is opened, a quarter's own streets and houses in the same metres (Omonia at the origin, x
  * east, z south, north up). Pure but for the two fetches; nothing is loaded before the plan is on the screen.
  */
-import type {District} from '../district/build'
+import {inPoly, type District} from '../district/build'
 import {AMPELOKIPOI, QUARTERS, quarterFile, type AthensId, type LatLon} from '../district/quarters'
 import {vdec} from '../district/wide'
 
@@ -53,9 +53,11 @@ export function quarterArt(d: District, shift: V): QuarterArt {
   const path = (p: readonly V[], close = false) => { let o = ''; p.forEach((q, i) => { const u = U(q); o += (i ? 'L' : 'M') + r(u.x) + ' ' + r(u.z) }); return close ? o + 'z' : o }
   const roads = new Map<number, string>(); let walks = ''
   for (const s of d.streets) { if (s.road) roads.set(s.road, (roads.get(s.road) ?? '') + path(s.p)); else walks += path(s.p) }
+  // the ground is drawn as the ground, in its own years, never as a house
+  const mid = (p: readonly V[]) => ({x: p.reduce((a, q) => a + q.x, 0) / p.length, z: p.reduce((a, q) => a + q.z, 0) / p.length}), houses = d.buildings.filter(h => !d.groundShape || !inPoly(d.groundShape, mid(h.p)))
   let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity
   for (const b of d.buildings) for (const q of b.p) { const u = U(q); x0 = Math.min(x0, u.x); x1 = Math.max(x1, u.x); z0 = Math.min(z0, u.z); z1 = Math.max(z1, u.z) }
-  return {box: {x: x0, y: z0, w: x1 - x0, h: z1 - z0}, roads: [...roads], walks, houses: d.buildings.map(b => path(b.p, true)).join(''), green: d.green.map(g => path(g.p, true)).join(''), coast: (d.coast ?? []).map(c => path(c)).join(''), ground: d.groundShape ? path(d.groundShape, true) : '', along: steps((d.route ?? []).map(U))}
+  return {box: {x: x0, y: z0, w: x1 - x0, h: z1 - z0}, roads: [...roads], walks, houses: houses.map(b => path(b.p, true)).join(''), green: d.green.map(g => path(g.p, true)).join(''), coast: (d.coast ?? []).map(c => path(c)).join(''), ground: d.groundShape ? path(d.groundShape, true) : '', along: steps((d.route ?? []).map(U))}
 }
 
 const get = async <T,>(url: string): Promise<T | null> => { try { const r = await fetch(url); return r.ok ? await r.json() as T : null } catch { return null } }

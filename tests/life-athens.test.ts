@@ -3,6 +3,8 @@ import {readFileSync, statSync} from 'node:fs'
 import {inPoly, nearestOn, type District} from '@/lib/life/hood/district/build'
 import {QUARTERS} from '@/lib/life/hood/district/quarters'
 import {groundStood, metroIn, onPlan, PLAN, planPath, quarterArt, unframe, type AthensRaw} from '@/lib/life/hood/map/athens'
+import {cityNodes} from '@/components/clubs/life/hood/CityMap'
+import {cityOf} from '@/lib/life/hood/city'
 import {HOOD_WORDS as WORDS} from '@/lib/life/hood/words'
 import {auditQuarter} from '../scripts/life/city/athens-audit'
 import type {QuarterFile} from '../scripts/life/city/athens'
@@ -50,6 +52,11 @@ describe('Athens, one map (rule life-athens-map)', () => {
   it('Nea Filadelfeia has no ground between the old one and the new', () => {
     const q = PLAN.find(p => p.id === 'nea-filadelfeia')!; expect([1990, 2003, 2004, 2021, 2022].map(y => groundStood(q, y))).toEqual([true, true, false, false, true])
     expect(PLAN.filter(p => p.id !== 'nea-filadelfeia').every(p => groundStood(p, 2010))).toBe(true)
+  })
+  it('a ground is never drawn as a house, and no place of the city map stands twice', () => {
+    const d = read<District>('athens/nea-filadelfeia'), art = quarterArt(d, {x: 0, z: 0}), n = (s: string) => s.split('M').length - 1
+    expect(n(art.houses)).toBeLessThan(d.buildings.length); expect(art.ground).not.toBe('')
+    for (const club of ['panathinaikos', 'hapoel-tel-aviv']) for (const y of [1986, 2010]) { const ids = cityNodes(cityOf(club)!, y, k => k).map(x => x.id); expect(new Set(ids).size).toBe(ids.length) }
   })
   it('every quarter is named in the three languages', () => {
     const he = JSON.parse(readFileSync('lib/life/hood/i18n/he.json', 'utf8')) as Record<string, string>, el = JSON.parse(readFileSync('lib/life/hood/i18n/el.json', 'utf8')) as Record<string, string>

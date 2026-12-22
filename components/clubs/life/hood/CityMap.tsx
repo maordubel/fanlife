@@ -28,14 +28,17 @@ export function cityNodes(p: CityProfile, year: number, w: W): Node[] {
   ]
   for (const l of p.landmarks) { const st = landmarkState(l, year); if (st === 'gone') continue; out.push({id: l.id, kind: 'landmark', at: l.at, name: w(`city.lm.${l.id}`), line: w(`city.lm.${l.id}.${st}`)}) }
   for (const f of p.features) out.push({id: f.id, kind: 'feature', at: f.at, name: w(`city.feat.${f.id}`), line: w(`hood.city.feature.${f.kind}`)})
-  return out
+  // a hill the profile names both as a feature and as a landmark is one place: the landmark, which knows its years
+  return out.filter((n, i) => out.findIndex(o => o.id === n.id) === i)
 }
 
 export function CityMap({w, club, year, canTravel, onDistrict, onTravel, onClose}: {w: W; club: string; year: number; /** the away list is up (trip.ts): Travel opens U37 */ canTravel: boolean; onDistrict: () => void; onTravel: () => void; onClose: () => void}) {
   const p = cityOf(club)
-  const nodes = useMemo(() => (p ? cityNodes(p, year, w) : []), [p, year, w])
+  // (on the plan of Athens the family's place is Home: its quarter already stands there by name)
+  const nodes = useMemo(() => (p ? cityNodes(p, year, w).map(n => n.id === 'home' && p.city === 'athens' && isPilot(club) ? {...n, name: w('hood.place.home')} : n) : []), [p, year, w, club])
   const [sel, setSel] = useState<string>('ground')
-  const [quarter, setQuarter] = useState<AthensId | null>(null), [mark, setMark] = useState<string | null>(null)
+  const [quarter, setQuarter] = useState<AthensId | null>(null), [mark, setMark] = useState<string | null>(null), [ask, setAsk] = useState(0)
+  const choose = (q: AthensId | null, m: string | null) => { setQuarter(q); setMark(m); setAsk(n => n + 1) }
   if (!p) return null
   // Athens is drawn whole, quarter by quarter (rule life-athens-map); the other clubs of the city join after the pilots
   const athens = p.city === 'athens' && isPilot(club)
@@ -49,7 +52,7 @@ export function CityMap({w, club, year, canTravel, onDistrict, onTravel, onClose
     <section className={css.city} aria-label={w('hood.city.title')} data-life="hood-city-map">
       <header className={css.head}><h1>{w(`city.town.${p.city}`)}</h1><small>{w('hood.city.kicker', {year: String(year)})}</small></header>
       <div className={css.body}>
-        {athens ? <AthensPlan w={w} year={year} sel={quarter} onSelect={id => { setQuarter(id); setMark(null) }} marks={nodes} mark={mark} onMark={setMark} /> : <svg className={css.svg} viewBox={`0 0 ${V} ${V}`} role="group" aria-label={w('hood.city.title')}>
+        {athens ? <AthensPlan w={w} year={year} sel={quarter} onSelect={id => choose(id, null)} marks={nodes} mark={mark} onMark={id => choose(quarter, id)} ask={ask} /> : <svg className={css.svg} viewBox={`0 0 ${V} ${V}`} role="group" aria-label={w('hood.city.title')}>
             <rect x="0" y="0" width={V} height={V} className={css.ground} />
             {p.water.map(wa => wa.kind === 'sea'
               ? <path key={wa.id} className={css.sea} d={seaPath(wa.toward, km(o, groundAt(p, year).at), wa.shore, X, Y, V)} />
@@ -66,7 +69,7 @@ export function CityMap({w, club, year, canTravel, onDistrict, onTravel, onClose
           </svg>}
         <aside className={css.panel}>
           <div className={css.card} aria-live="polite">{athens && !mark ? <><b>{w(quarter ? `city.quarter.${quarter}` : 'city.town.athens')}</b><p>{w(quarter ? `city.quarter.${quarter}.line` : 'city.athens.line')}</p></> : <><b>{cur.name}</b><p>{cur.line}</p></>}</div>
-          <ul className={athens ? css.list + ' ' + css.chips : css.list}>{athens && <li><button type="button" className="min-h-tap" aria-pressed={!mark && !quarter} onClick={() => { setMark(null); setQuarter(null) }}>{w('city.athens.whole')}</button></li>}{athens && PLAN.map(q => <li key={q.id}><button type="button" className="min-h-tap" aria-pressed={!mark && q.id === quarter} onClick={() => { setQuarter(q.id); setMark(null) }}>{w(`city.quarter.${q.id}`)}</button></li>)}{nodes.map(n => <li key={n.id}><button type="button" className="min-h-tap" data-kind={n.kind} aria-pressed={n.id === (athens ? mark : sel)} onClick={() => athens ? setMark(n.id) : setSel(n.id)}>{n.name}</button></li>)}</ul>
+          <ul className={athens ? css.list + ' ' + css.chips : css.list}>{athens && <li><button type="button" className="min-h-tap" aria-pressed={!mark && !quarter} onClick={() => choose(null, null)}>{w('city.athens.whole')}</button></li>}{athens && PLAN.map(q => <li key={q.id}><button type="button" className="min-h-tap" aria-pressed={!mark && q.id === quarter} onClick={() => choose(q.id, null)}>{w(`city.quarter.${q.id}`)}</button></li>)}{nodes.map(n => <li key={n.id}><button type="button" className="min-h-tap" data-kind={n.kind} aria-pressed={n.id === (athens ? mark : sel)} onClick={() => athens ? choose(quarter, n.id) : setSel(n.id)}>{n.name}</button></li>)}</ul>
           {!canTravel && <p className={css.note}>{w('hood.city.travel.none')}</p>}
           <div className={css.acts}>
             <button type="button" className={css.btn + ' min-h-tap'} data-life="hood-city-district" onClick={onDistrict}>{w('hood.city.btn.district')}</button>

@@ -19,7 +19,7 @@ const WIDTH: Record<string, number> = {motorway: 34, trunk: 32, primary: 26, sec
 /** where each name stands from its station: the three of the middle to the west, one under the other, Ampelokipoi to the east */
 const SIDE: Partial<Record<AthensId, readonly [number, number]>> = {kypseli: [-86, -22], exarchia: [-86, -4], kentro: [-76, 20], ampelokipoi: [0, -24]}
 
-export function AthensPlan({w, year, sel, onSelect, marks, mark, onMark}: {w: W; year: number; sel: AthensId | null; onSelect: (id: AthensId) => void; marks: readonly PlanMark[]; mark: string | null; onMark: (id: string) => void}) {
+export function AthensPlan({w, year, sel, onSelect, marks, mark, onMark, ask}: {w: W; /** counts every choice, so the same name asked for again frames the view again */ ask: number; year: number; sel: AthensId | null; onSelect: (id: AthensId) => void; marks: readonly PlanMark[]; mark: string | null; onMark: (id: string) => void}) {
   const [raw, setRaw] = useState<AthensRaw | null>(null), [failed, setFailed] = useState(false)
   const [open, setOpen] = useState<{id: AthensId; art: QuarterArt} | null>(null)
   // a quarter on its way, or one that did not come (the button asks again)
@@ -73,8 +73,8 @@ export function AthensPlan({w, year, sel, onSelect, marks, mark, onMark}: {w: W;
   const pan = (dx: number, dy: number) => turn(a => ({...a, x: a.x + dx / a.s, y: a.y + dy / a.s}))
   const key = (e: React.KeyboardEvent) => { const d = ({ArrowLeft: [-60, 0], ArrowRight: [60, 0], ArrowUp: [0, -60], ArrowDown: [0, 60]} as Record<string, [number, number]>)[e.key]; if (d) { e.preventDefault(); pan(d[0], d[1]) } }
   const goOn = () => { const l = open?.art.along; if (!l?.length) return; along.current = (along.current + 1) % l.length; const q = l[along.current]!; turn(a => ({x: q.x, y: q.z, s: Math.max(a.s, 0.8)})) }
-  // a landmark chosen by name comes to the middle, near enough for its own name to stand
-  useEffect(() => { const m = marks.find(q => q.id === mark); if (m) { const g = onPlan(m.at); turn(a => ({x: g.x, y: g.z, s: Math.max(a.s, 0.11)})) } else if (!sel) setV(null) }, [mark, !raw])  // eslint-disable-line react-hooks/exhaustive-deps
+  // a landmark chosen by name comes to the middle, near enough for its own name to stand; any other choice frames itself
+  useEffect(() => { along.current = -1; const m = marks.find(q => q.id === mark), g = m && onPlan(m.at); if (g) turn(a => ({x: g.x, y: g.z, s: Math.max(a.s, 0.11)})); else setV(null) }, [ask, mark, !raw])  // eslint-disable-line react-hooks/exhaustive-deps
   const zoomRef = useRef(zoom); zoomRef.current = zoom
   useEffect(() => { const el = box.current; if (!el) return; const f = (e: WheelEvent) => { e.preventDefault(); const r = el.getBoundingClientRect(); zoomRef.current(Math.exp(-e.deltaY * 0.0015), e.clientX - r.left, e.clientY - r.top) }; el.addEventListener('wheel', f, {passive: false}); return () => el.removeEventListener('wheel', f) }, [])
   const move = (e: React.PointerEvent) => {
