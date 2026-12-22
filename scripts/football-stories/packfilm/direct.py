@@ -291,7 +291,7 @@ def run(pack_dir: Path, out: Path, club: str, opp: str, crest: str | None, opp_c
         v = specs.get(sid, {})
         if v.get('type') in ('photo', 'card') and str(v.get('img', '')).startswith('__plate:') and v['img'][8:] not in seen:
             seen.add(v['img'][8:]); hero.append(v['img'][8:])
-    clips = render_clips(hero[:int(os.environ.get('PACK_CLIPS', '4'))], pdir, colours or {}, log)
+    clips = render_clips(hero[:int(os.environ.get('PACK_CLIPS', '3'))], pdir, colours or {}, log)
     for sid, v in specs.items():
         n = str(v.get('img', ''))[8:] if str(v.get('img', '')).startswith('__plate:') else None
         if n in clips:
@@ -374,7 +374,7 @@ def render_plates(names, pdir: Path, colours: dict, log):
     subprocess.run([sys.executable, str(HERE / 'post.py'), str(pdir), str(pdir / 'post')], check=True)
 
 
-def render_clips(names, pdir: Path, colours: dict, log, frames=96):
+def render_clips(names, pdir: Path, colours: dict, log, frames=64):
     """Moving cameras for the hero shots (stage.py, 1280x720, 3.2 s): the clip plays, its last frame holds."""
     py = os.environ.get('BLENDER_PY') or _blender_python(log)
     env = {**os.environ, 'PLATES_COLOURS': json.dumps(colours)}
@@ -383,7 +383,7 @@ def render_clips(names, pdir: Path, colours: dict, log, frames=96):
         mp4 = pdir / f'{n}.mp4'
         if not mp4.exists():
             fr = pdir / f'frames_{n}'
-            r = subprocess.run([py, str(HERE / 'stage.py'), n, str(fr), '1280', '720', '8', f'--frames={frames}'], env=env, capture_output=True, text=True)
+            r = subprocess.run([py, str(HERE / 'stage.py'), n, str(fr), '1280', '720', '6', f'--frames={frames}'], env=env, capture_output=True, text=True)
             if r.returncode:
                 log(f'Clip {n} did not render; the still holds'); continue
             subprocess.run(['ffmpeg', '-y', '-v', 'error', '-framerate', '30', '-i', str(fr / '%04d.png'), '-c:v', 'libx264', '-crf', '17',
