@@ -11,15 +11,21 @@
  *  - Near (his own end): `SlotSection[]`, a slot a person; `side` picks the colours, `seated` the pose.
  *  - Far (every other stand): `Stretch[]`, a few metres of one row drawn as one picture of many people, since nobody
  *    can tell one figure from another at that distance and a phone cannot pay for them.
+ *  - Optional for whoever draws the people: `Slot.role` (where the ground wants its set pieces), `seated` on a section or a
+ *    stretch, and `light` on the whole (the baked light's main direction and colour, so people match the concrete).
  *  - Everything is seeded: the same seed, the same crowd.
  */
 import type {AwayGround} from './ground'
 import PLAN from './plan.json'
 
-export type Slot = {x: number; y: number; z: number; /** which way he faces (0 looks along +z, so π looks at the pitch) */ yaw: number; row: number; /** along the row, metres */ d: number}
+/** a set piece the ground asks for at a place: a drum, a flag on its pole, a scarf held up, whoever leads the end */
+export type SlotRole = 'drum' | 'flag' | 'scarf' | 'capo'
+export type Slot = {x: number; y: number; z: number; /** which way he faces (0 looks along +z, so π looks at the pitch) */ yaw: number; row: number; /** along the row, metres */ d: number; role?: SlotRole}
+/** the light a ground is baked in: a unit vector from the ground toward its main light, and that light's colour */
+export type GroundLight = {key: readonly [number, number, number]; tint: string}
 export type SlotSection = {id: string; side: 'ours' | 'theirs'; seated: boolean; slots: Slot[]}
 /** a stretch of one row of the far stands: people `width` metres wide are drawn on it as one picture */
-export type Stretch = {side: 'ours' | 'theirs'; x: number; y: number; z: number; yaw: number; width: number; row: number; /** 0 front .. 1 back */ up: number; tier: number}
+export type Stretch = {side: 'ours' | 'theirs'; x: number; y: number; z: number; yaw: number; width: number; row: number; /** 0 front .. 1 back */ up: number; tier: number; /** sitting; absent: they stand */ seated?: boolean}
 
 const O = PLAN.own
 const rng = (seed: number) => { let s = (seed >>> 0) % 2147483647 || 77; return () => (s = (s * 16807) % 2147483647) / 2147483647 }
@@ -34,11 +40,23 @@ export function endSlots(ground: AwayGround, o: {seed?: number; /** how full, 0.
       if (r() > fill) continue
       slots.push({x: x + (r() - 0.5) * 0.1, y: -(row + 1) * O.riser, z: -(row + 0.5) * O.depth + (r() - 0.5) * 0.12, yaw: Math.PI + (r() - 0.5) * 0.35 - x * 0.006, row, d: x - x0})
     }
-    return {id, side: 'ours' as const, seated, slots}
+    return {id, side: 'ours' as const, seated, slots: withRoles(id, slots, ground, (o.seed ?? 1) + 31 + x0)}
   })
 }
+/** the set pieces: two drums low in the middle, by whoever leads; flags spread over the upper rows, fewer where the end is
+ *  a caged block of seats; scarves held up here and there. Its own stream, so the places never move when the roles change. */
+function withRoles(id: string, slots: Slot[], ground: AwayGround, seed: number): Slot[] {
+  const r = rng(Math.abs(Math.round(seed * 97)) + 1), set = (row: number, x: number, role: SlotRole) => {
+    let best: Slot | null = null; for (const s of slots) if (s.row === row && !s.role && (!best || Math.abs(s.x - x) < Math.abs(best.x - x))) best = s
+    if (best) best.role = role }
+  if (id === 'centre') { set(O.rows - 2, -1.6, 'drum'); set(O.rows - 2, 1.6, 'drum') }
+  const x0 = slots[0]?.x ?? 0, w = (slots.length ? Math.max(...slots.map(s => s.d)) : 0)
+  for (const [row, k] of ground === 'europe' ? [[7, 0.5]] as const : [[5, 0.22], [8, 0.72], [12, 0.4]] as const) set(row, x0 + w * k, 'flag')
+  for (const s of slots) if (!s.role && r() < 0.05) s.role = 'scarf'
+  return slots
+}
 /** the place above the front row, over the rail, his back to the pitch: whoever leads the end */
-export const leaderSpot = () => ({x: 0, y: -O.rows * O.riser + 0.62, z: -O.rows * O.depth - 0.9, yaw: 0})
+export const leaderSpot = (): Slot => ({x: 0, y: -O.rows * O.riser + 0.62, z: -O.rows * O.depth - 0.9, yaw: 0, row: O.rows, d: 0, role: 'capo'})
 /** where cloths hang on the front rail: between the aisles, the platform left clear */
 export const railCloths = (): {x0: number; x1: number; y: number; z: number}[] => {
   const y = -O.rows * O.riser + 1.2, z = -O.rows * O.depth - 0.11
@@ -81,10 +99,15 @@ export function farStretches(ground: AwayGround, o: {lite: boolean; seed?: numbe
       if (Math.abs(p.x) < R.skip + w / 2 && p.z > -34) continue          // our own end, and what lies under it out of sight
       if (ground === 'bowl' && between(p.z)) continue
       if (r() < (ground === 'europe' ? 0.03 : 0.07)) continue
-      out.push({side: ground === 'bowl' ? bowlSide(p.z) : 'theirs', x: p.x, y: t.y + row * t.riser, z: p.z, yaw: Math.atan2(-p.nx, -p.nz), width: w, row, up: row / t.rows, tier})
+      out.push({side: ground === 'bowl' ? bowlSide(p.z) : 'theirs', x: p.x, y: t.y + row * t.riser, z: p.z, yaw: Math.atan2(-p.nx, -p.nz), width: w, row, up: row / t.rows, tier, seated: ground === 'europe'})
     }
   })
   return out
 }
+/** the light of each ground as its bake has it (scripts/life/blender/grounds/: MOOD): a low sun over the houses, the masts'
+ *  wash off the infield, the white strip under the roof's edge */
+export const GROUND_LIGHT: Readonly<Record<AwayGround, GroundLight>> = {
+  quarter: {key: [0.78, 0.47, -0.41], tint: '#ffd6b8'}, bowl: {key: [0, 0.5, -0.866], tint: '#dbe4ff'}, europe: {key: [0, 0.93, -0.368], tint: '#f2f7ff'},
+}
 /** the whole ground for whoever places people: our end person by person, the far stands by stretch */
-export const awaySlots = (ground: AwayGround, o: {lite: boolean; seed?: number}) => ({ours: endSlots(ground, {seed: o.seed}), far: farStretches(ground, o), leader: leaderSpot()})
+export const awaySlots = (ground: AwayGround, o: {lite: boolean; seed?: number}) => ({ours: endSlots(ground, {seed: o.seed}), far: farStretches(ground, o), leader: leaderSpot(), light: GROUND_LIGHT[ground]})
