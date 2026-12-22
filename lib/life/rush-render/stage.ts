@@ -94,6 +94,7 @@ import {ask as askStreet, glance, newBrain, shutterHalf, type Body as StreetBody
 import {inLens, lensHidden, lensHide, lensReach} from './lens'
 import {noMirrorList} from './look/detail'
 import {stickerFace} from './look/stickerFace'
+import {homePortal, rootFar} from './look/phoneCull'
 import {createLightKeeper} from './lightKeeper'
 import {disposeFigure, HAIR, kitTexture, makeFigure, lookAt, makeHand, PANTS, pose, seedFigure, turnTo, SKIN_TONES, TOPS, type Cloth, type FigureData, type Gesture, type Mood} from './figure'
 
@@ -961,6 +962,9 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   let doorScarf: THREE.Object3D | null = null, courtBall: THREE.Mesh | null = null
   // the one indoor lens takes the ceiling off and cuts the walls nearest it down (look/home.ts, look/school.ts)
   let homeShow: ((on: boolean) => void) | null = null
+  /** on a phone: the flat seen only through its door from the street, and the far loose pieces off the lens (look/phoneCull.ts) */
+  let flatPortal: ReturnType<typeof homePortal> | null = null, farTick = 0
+  const looseFar = rootFar(scene)
   /** the flat's lamps (by the hour: a lamp at night, low by day) and its window light (by day) */
   let homeLamps: {l: THREE.PointLight; base: number}[] = [], homeWindow: THREE.SpotLight | null = null
   let homeCut: ((on: boolean) => void) | null = null, schoolCut: ((how: SchoolCut) => void) | null = null, cutNow = ''
@@ -2425,6 +2429,14 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     const jolt = reduced || view.film ? 0 : trauma * trauma, shX = jolt * 0.11 * (Math.sin(t * 23.1) + Math.sin(t * 37.7 + 1.3) * 0.5), shY = jolt * 0.08 * (Math.sin(t * 29.3 + 2.1) + Math.sin(t * 41.9) * 0.5), shR = jolt * 0.02 * Math.sin(t * 19.7 + 0.7)
     if (jolt > 0.0005) { cam.position.x += shX; cam.position.y += shY; cam.rotation.z += shR }
     if (fxTier >= 3 && (++shadowTick & 3) === 0) renderer.shadowMap.needsUpdate = true
+    // a phone leaves out what cannot be seen (look/phoneCull.ts): the flat but for what shows through its open door while
+    // he is in the street, and the places' loose pieces far down the route
+    if (lite) {
+      const hmP = level.hood?.home
+      if (hmP && !flatPortal) { const hp = scene.getObjectByName('home'); if (hp) flatPortal = homePortal(hp, {wallX: hmP.wallX, z0: hmP.door.z - 0.6, z1: hmP.door.z + 0.6, y0: hmP.y, y1: hmP.y + 2.3}) }
+      flatPortal?.update(cam.position, !!view.film || !!(hmP && roomAt(hmP, sim.x, sim.z)))
+      if ((++farTick & 7) === 0) looseFar.update(cam.position)
+    }
     composer.render()
     if (jolt > 0.0005) { cam.position.x -= shX; cam.position.y -= shY; cam.rotation.z -= shR }
     lastCalls = renderer.info.render.calls; lastTris = renderer.info.render.triangles

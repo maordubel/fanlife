@@ -24,8 +24,9 @@ import {loadWide, type WideCity} from '@/lib/life/hood/district/wide'
 export const WIDE_REACH = 600
 /** the side of a square of the full city's buildings drawn as one mesh (culled by the lens's frustum), metres */
 export const WIDE_TILE = 450
-/** triangle budgets for the buildings */
-export const WIDE_TRIS = {high: 150_000, lite: 40_000} as const
+/** triangle budgets for the buildings (a phone's is the nearest and tallest 30k: past them the haze has the skyline, and the
+ *  whole frame is held under 600k, docs/rules/life-day-and-weight.md 22.12.2026) */
+export const WIDE_TRIS = {high: 150_000, lite: 30_000} as const
 /** the walls' colours (none of them yellow): Tel Aviv's Bauhaus whites and greys, Athens' warmer polykatoikia render */
 export const WIDE_TONES: Readonly<Record<'tlv' | 'ath', readonly string[]>> = {
   tlv: ['#eeebe4', '#e3e0d8', '#d7d4cd', '#cbc8c2', '#dedad2', '#c2c4c4', '#e8e6e1'],

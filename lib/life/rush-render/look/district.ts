@@ -10,6 +10,8 @@ import {slopes, localHeights} from './cityRelief'
 import {localStreet, shopSites} from './localStreet'
 import * as THREE from 'three'
 import {ImprovedNoise} from 'three/examples/jsm/math/ImprovedNoise.js'
+import {SimplifyModifier} from 'three/examples/jsm/modifiers/SimplifyModifier.js'
+import {mergeVertices} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import type {District, DBuilding} from '@/lib/life/hood/district/build'
 import type {Rect} from '@/lib/life/rush/level'
 import {carriageway, approach} from '../../hood/district/carriageway'
@@ -560,7 +562,7 @@ function midOnly(list: THREE.InstancedMesh[]) { for (const im of list) { delete 
 /** how a cell leaves the lens: never (a tree's coarse shape takes over), with the trim (MID), or as a small thing (SMALL) */
 export type Fate = 'always' | 'mid' | 'small'
 // a coarse shape that also leaves with the trim (`lod` and `mid`: the Blender cars, kitDress.ts) is MID's
-export const fateOf = (o: THREE.Object3D): Fate => (o.userData.lod && !o.userData.mid) || (typeof o.userData.detail !== 'number' && !o.userData.mid) ? 'always' : o.userData.mid ? 'mid' : 'small'
+export const fateOf = (o: THREE.Object3D): Fate => (o.userData.lod && !o.userData.mid && !o.userData.lodNear) || (typeof o.userData.detail !== 'number' && !o.userData.mid) ? 'always' : o.userData.mid ? 'mid' : 'small'
 /** one fate for every part of one thing: the farthest-reaching part's (a tree's never, else the trim's, else the small) */
 export function shareFate(parts: THREE.Object3D[]): Fate {
   const fates = parts.map(fateOf), f: Fate = fates.includes('always') ? 'always' : fates.includes('mid') ? 'mid' : 'small'
@@ -610,7 +612,10 @@ export function cityDetail(G: THREE.Group, lite: boolean): (eye: V) => void {
   const SMALL = lite ? 64 : 150, HOLD = 6
   // LOD: where a tree changes to its coarse shape; MID: past it a facade's trim, a parked car, a window or a dash is a
   // pixel or two inside the haze, and its cell leaves the lens
-  const LOD = lite ? 90 : 160, MID = lite ? 400 : 700
+  const LOD = lite ? 72 : 160, MID = lite ? 400 : 700
+  // NEAR: where a small thing heavy for its size (a town front's potted plant, 172-288 triangles) changes to its coarse
+  // shape (`userData.lodNear`); it leaves the lens at SMALL as every small thing does
+  const NEAR = lite ? 24 : 48
   let list: {o: THREE.Object3D; x: number; z: number; r: number; reach: number; near: boolean; lo?: THREE.Object3D; cut?: number; far?: boolean}[] = []
   // rebuilt on any arrival or departure (a real piece taking over its boxes can leave the count unchanged)
   let dirty = true; const mark = () => { dirty = true }
@@ -626,7 +631,7 @@ export function cityDetail(G: THREE.Group, lite: boolean): (eye: V) => void {
         if (!im.boundingSphere) im.computeBoundingSphere()
         const b = im.boundingSphere!
         // a coarse shape that leaves with the trim (`lod` + `mid`): it changes over at LOD and is cut past MID
-        list.push({o, x: b.center.x, z: b.center.z, r: b.radius, reach: lo ? LOD : typeof r === 'number' ? SMALL : MID, near: was.get(o) ?? true, lo, cut: lo && o.userData.mid ? MID : undefined, far: true})
+        list.push({o, x: b.center.x, z: b.center.z, r: b.radius, reach: lo ? (o.userData.lodNear ? NEAR : LOD) : typeof r === 'number' ? SMALL : MID, near: was.get(o) ?? true, lo, cut: lo && o.userData.mid ? MID : lo && o.userData.lodNear ? SMALL : undefined, far: true})
       }
     }
     for (const it of list) {
@@ -2024,6 +2029,31 @@ function dressKerbs(x: DistrictCtx, G: THREE.Group, d: District) {
  * thing (a plant, a unit, a peg) at SMALL, the balconies, parapets, trisim and doors with the trim at MID. A batch the town
  * updates every frame (`userData.live`: the TVs) stays whole.
  */
+/** a town front's piece of 100 triangles or more, simplified to about a third of its vertices once (three's SimplifyModifier,
+ *  uv, normal and colour kept), or null when it is light already or does not simplify */
+const COARSE = new WeakMap<THREE.BufferGeometry, THREE.BufferGeometry | null>()
+function coarseOf(g: THREE.BufferGeometry): THREE.BufferGeometry | null {
+  if (COARSE.has(g)) return COARSE.get(g)!
+  let out: THREE.BufferGeometry | null = null
+  const tris = (x: THREE.BufferGeometry) => (x.index ? x.index.count : x.attributes.position!.count) / 3
+  if (tris(g) >= 100) {
+    try {
+      const src = g.clone(); for (const k of Object.keys(src.attributes)) if (!['position', 'normal', 'uv', 'color'].includes(k)) src.deleteAttribute(k)
+      const merged = mergeVertices(src), n = merged.attributes.position!.count
+      const lo = new SimplifyModifier().modify(merged, Math.floor(n * 0.66)); src.dispose(); merged.dispose()
+      if (tris(lo) > 0 && tris(lo) <= tris(g) * 0.6) { lo.computeBoundingSphere(); out = lo } else lo.dispose()
+    } catch { out = null }
+  }
+  COARSE.set(g, out); return out
+}
+
+/** a batch's coarse twin: the same instances in the coarse shape, off the lens until cityDetail changes them over */
+function coarseTwin(G: THREE.Group, c: THREE.InstancedMesh, coarse: THREE.BufferGeometry, keep: DistrictCtx['keep']): void {
+  const lo = keep(new THREE.InstancedMesh(coarse, c.material, c.count)); lo.instanceMatrix.copy(c.instanceMatrix); if (c.instanceColor) lo.instanceColor = c.instanceColor.clone() as THREE.InstancedBufferAttribute
+  lo.computeBoundingSphere(); lo.castShadow = false; lo.receiveShadow = c.receiveShadow; lo.name = c.name; lo.userData.noMirror = !!c.userData.noMirror; lo.layers.mask = FAR_LAYER; G.add(lo)
+  c.userData.lod = lo
+}
+
 export function townCells(G: THREE.Group, fg: THREE.Object3D, keep: DistrictCtx['keep']): number {
   // one id for the small things' cells and one for the trim's: each a fate of its own, which the bench checks (wholeSplit)
   const small = ++WHOLE_ID, trim = ++WHOLE_ID
@@ -2038,14 +2068,20 @@ export function townCells(G: THREE.Group, fg: THREE.Object3D, keep: DistrictCtx[
       const k = Math.floor(p3.x / span) + ':' + Math.floor(p3.z / span), c = cells.get(k); if (c) c.push(i); else cells.set(k, [i])
     }
     if (!im.geometry.boundingSphere) im.geometry.computeBoundingSphere()
-    const rad = (im.geometry.boundingSphere?.radius ?? 1) * big
+    const rad = (im.geometry.boundingSphere?.radius ?? 1) * big, isSmall = rad <= 0.9
+    // a piece heavy for its size has its coarse shape past the near distance (cityDetail: NEAR for a small one, LOD for trim)
+    const coarse = coarseOf(im.geometry)
+    // a small thing's cells are the district's small ones (96 m: a cell leaves the lens as its things do); one with a coarse
+    // shape is cut finer (32 m), so only the few pots and planters beside the lens keep their full shape
+    if (isSmall) { const cs = coarse ? 32 : 96; cells.clear(); for (let i = 0; i < im.count; i++) { im.getMatrixAt(i, m4); p3.setFromMatrixPosition(m4); const k = Math.floor(p3.x / cs) + ':' + Math.floor(p3.z / cs), c = cells.get(k); if (c) c.push(i); else cells.set(k, [i]) } }
     for (const idx of cells.values()) {
       const c = keep(new THREE.InstancedMesh(im.geometry, im.material, idx.length))
       idx.forEach((i, j) => { im.getMatrixAt(i, m4); c.setMatrixAt(j, m4); if (im.instanceColor) { im.getColorAt(i, col); c.setColorAt(j, col) } })
       c.computeBoundingSphere(); c.castShadow = im.castShadow; c.receiveShadow = im.receiveShadow; c.frustumCulled = true
       c.name = im.name || 'district-town-front'; c.userData.noMirror = true
-      if (rad <= 0.9) { c.userData.detail = Math.max(0.4, rad); c.userData.whole = small } else { c.userData.mid = true; c.userData.whole = trim }
+      if (isSmall) { c.userData.detail = Math.max(0.4, rad); c.userData.whole = small } else { c.userData.mid = true; c.userData.whole = trim }
       G.add(c); made++
+      if (coarse) { coarseTwin(G, c, coarse, keep); if (isSmall) c.userData.lodNear = true }
     }
     im.removeFromParent(); im.dispose()
   }

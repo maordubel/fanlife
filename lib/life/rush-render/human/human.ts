@@ -11,7 +11,7 @@ import * as THREE from 'three'
 import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js'
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import {farFigure, type Pose} from '../figure'
-import {CAST_LITE, charNow, loadChar, loadLook, STAND_IN, type CastId, type CharAsset, type Layer, type LookRow} from './kit'
+import {CAST_LITE, charNow, loadChar, loadLodBody, loadLook, STAND_IN, type CastId, type CharAsset, type Layer, type LookRow} from './kit'
 import {reachTwoBone} from './ik'
 import {MOOD_ROWS, speak, U, UNITS} from './face'
 import {castWear, type Mien} from './castWear'
@@ -86,6 +86,8 @@ export type Human = {
   mem: {b: THREE.Object3D; base: THREE.Quaternion; last: THREE.Quaternion}[]; morph: {inf: number[]; i: number}[][]; mouth: THREE.Object3D[]; tails: THREE.Object3D[]; /** the stand-in's far tier, one merged mesh (`mergeFigure`) */ merged?: THREE.Mesh | null; /** what reads only up close (brows, lashes, eyes, mouth, catch-lights): off the camera's layer past FINE metres */ fine: THREE.Object3D[]; far: boolean; pack: THREE.Object3D | null; scarf: THREE.Object3D[]; blob: THREE.Object3D | null
   /** what his idle has in his hand (a phone, a paper, a camera) or bounces (a ball): one small mesh, posed after the arms */
   prop?: THREE.Mesh | null
+  /** his light body (`<asset>-lod1.glb`, ~4k triangles) on his own bones, drawn instead of the full one past LOD_BODY metres on a phone */
+  lod?: THREE.SkinnedMesh | null; lodOn?: boolean
   s: Live; /** the head bone's scale this body was given (`headScale`) */ headK?: number; skinned: boolean; /** when (seconds) he last changed between the skinned body and the stand-in */ tierAt?: number; dist: number; tR: THREE.Vector3; tL: THREE.Vector3; scale: number; dead: boolean
 }
 export type Troupe = {
@@ -199,6 +201,9 @@ export function kitGeometry(src: THREE.BufferGeometry): THREE.BufferGeometry {
  * does not move its arms, which nobody sees past MERGED_FROM metres. Its parts' maps are not carried (a far shirt is its colour).
  */
 export const MERGED_FROM = 13
+/** past this many metres a phone draws a skinned person's light body (his asset's LOD1 on his own bones, ~4k triangles
+ *  where the full body is ~25-30k); the near ones, whoever he talks to and the player keep the full body */
+export const LOD_BODY = 12
 const mergedMat = new THREE.MeshStandardMaterial({vertexColors: true, roughness: 0.82})
 /**
  * The merged stand-in from the same figure built at the far figure's segments (figure.ts `farFigure`), posed and coloured
@@ -368,6 +373,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
         else if (n.name === 'Hair' && (n as THREE.Mesh).isMesh) n.visible = !a.id.startsWith('look-hta-ofir-') && !two && !(hat && hasHat)
       }) }
     h.asset = a; h.model = model
+    if (x.lite && (o.rank ?? 2) > 0) lightBody(h, a, model)
     h.scale = clamp(o.height / a.height, o.child ? 0.62 : 0.9, o.child ? 1.12 : 1.1)
     h.root.scale.setScalar(h.scale)
     // his build: the same body a little broader or slighter (a street of one body, told apart by more than its shirt)
@@ -511,8 +517,42 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
   const frustum = new THREE.Frustum(), pv = new THREE.Matrix4(), bs = new THREE.Sphere()
   const lensF = new THREE.Frustum(), spv = new THREE.Matrix4(), sb = new THREE.Sphere()
   /** the old body goes: its clips, its bones and everything hung on them (scarf, bag, catch-lights), its shadow */
+  /**
+   * His light body on a phone (owner's budget, 22.12.2026): the asset's LOD1 (one ~4k-triangle mesh, the same 55 bones)
+   * bound to his own skeleton, so it plays exactly what his full body plays. A cast body takes his top and trim through the
+   * LOD's tint mask (COLOR_0: r the top, b the trim), as the full body's tint materials do; a look keeps its own colours.
+   */
+  function lightBody(h: Human, a: CharAsset, model: THREE.Object3D): void {
+    loadLodBody(a.id).then(l => {
+      if (gone || h.dead || h.asset !== a || h.model !== model || h.lod) return
+      let src: THREE.SkinnedMesh | null = null
+      l.scene.traverse(n => { if (!src && (n as THREE.SkinnedMesh).isSkinnedMesh) src = n as THREE.SkinnedMesh })
+      if (!src) return
+      const sm = src as THREE.SkinnedMesh, bones: THREE.Bone[] = []
+      for (const b of sm.skeleton.bones) { const mine = model.getObjectByName(b.name) as THREE.Bone | undefined; if (!mine) return; bones.push(mine) }
+      const map = (sm.material as THREE.MeshStandardMaterial).map ?? null, o = h.o
+      const top = a.look ? '#ffffff' : '#' + new THREE.Color(o.top).lerp(WHITE, 0.12).getHexString()
+      const trim = a.look ? '#ffffff' : o.trim ?? (o.scarf ? o.scarf.s : '#' + new THREE.Color(o.top).multiplyScalar(0.62).getHexString())
+      const key = `lod|${map?.uuid ?? 'none'}|${top}|${trim}`
+      let mat = mats.get(key)
+      if (!mat) {
+        const m = keep(new THREE.MeshStandardMaterial({map, vertexColors: true, roughness: 0.85}))
+        const uTop = {value: new THREE.Color(top)}, uTrim = {value: new THREE.Color(trim)}
+        m.onBeforeCompile = sh => { sh.uniforms.uTop = uTop; sh.uniforms.uTrim = uTrim
+          sh.vertexShader = 'uniform vec3 uTop;\nuniform vec3 uTrim;\n' + sh.vertexShader.replace('#include <color_vertex>', `#include <color_vertex>
+          vColor.rgb = mix(vec3(1.0), uTop, color.r) * mix(vec3(1.0), uTrim, color.b);`) }
+        m.customProgramCacheKey = () => 'life-lod-body'
+        mats.set(key, m); mat = m
+      }
+      const lm = new THREE.SkinnedMesh(sm.geometry, mat)
+      lm.name = 'light-body'; lm.frustumCulled = false; lm.castShadow = false; lm.visible = false
+      lm.bind(new THREE.Skeleton(bones, sm.skeleton.boneInverses.map(m => m.clone())), sm.bindMatrix.clone())
+      h.root.add(lm); h.lod = lm; h.lodOn = false
+    }, () => undefined)
+  }
   function strip(h: Human): void {
     forgetCarriage(h)
+    if (h.lod) { h.lod.skeleton.dispose(); h.lod.removeFromParent(); h.lod = null; h.lodOn = false }
     h.mixer?.stopAllAction(); if (h.model) { h.mixer?.uncacheRoot(h.model); h.model.traverse(n => { const sk = (n as THREE.SkinnedMesh).skeleton; if (sk) sk.dispose() }); h.root.remove(h.model) }
     if (h.blob) h.root.remove(h.blob)
     Object.assign(h, {asset: null, model: null, mixer: null, acts: new Map(), b: {}, qb: {}, qi: {}, mem: [], morph: [], mouth: [], fine: [], far: false, tails: [], pack: null, scarf: [], blob: null})
@@ -585,7 +625,11 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
         // enter and leave the skinned body at two distances and hold it half a second (skinTier.ts): no flicker at the line
         const on = skinnedNext({was: h.skinned, slot: i < x.max, dist: h.dist, lite: !!x.lite, now: clockNow, since: h.tierAt ?? -1e9})
         if (on !== h.skinned) { h.skinned = on; h.s.fresh = true; h.tierAt = clockNow }
-        if (h.model) h.model.visible = on && !(lensCut && h.dist >= 0 && (h.root.getWorldPosition(v2), sb.center.set(v2.x, v2.y + 0.9 * h.o.height / 1.75, v2.z), sb.radius = 0.75 + 0.6 * h.o.height / 1.75, !lensF.intersectsSphere(sb)))
+        // past LOD_BODY metres a phone draws his light body on the same bones (one draw, ~4k triangles) instead of the full one
+        if (h.lod) { const d = h.dist >= 0 ? (h.root.getWorldPosition(v2), v2.distanceTo(eye)) : 0; h.lodOn = h.dist >= 0 && d > LOD_BODY + (h.lodOn ? -0.6 : 0.6) }
+        { const shown = on && !(lensCut && h.dist >= 0 && (h.root.getWorldPosition(v2), sb.center.set(v2.x, v2.y + 0.9 * h.o.height / 1.75, v2.z), sb.radius = 0.75 + 0.6 * h.o.height / 1.75, !lensF.intersectsSphere(sb)))
+          if (h.model) h.model.visible = shown && !(h.lod && h.lodOn)
+          if (h.lod) h.lod.visible = shown && !!h.lodOn }
         // a held prop hangs off the root, so a stand-in or far-tier body must not keep the skinned body's phone floating beside it
         if (h.prop && !on) h.prop.visible = false
         // the far body: not the player, not who is spoken to, not somebody sitting; packed into the troupe's one draw

@@ -10,7 +10,9 @@ import {readFileSync} from 'node:fs'
 import * as THREE from 'three'
 import {FAR_BODY, FAR_BODY_H, farBodies, farBodyGeometry} from '@/lib/life/rush-render/human/farBody'
 import {SKIN_TIER} from '@/lib/life/rush-render/human/skinTier'
-import {createTroupe} from '@/lib/life/rush-render/human/human'
+import {createTroupe, LOD_BODY} from '@/lib/life/rush-render/human/human'
+import {bigReach, farReach, hazeOf, homePortal, rootFar} from '@/lib/life/rush-render/look/phoneCull'
+import {cityDetail, fateOf, townCells, wholeSplit} from '@/lib/life/rush-render/look/district'
 import {standWide, WIDE_TRIS} from '@/lib/life/rush-render/look/wideCity'
 import {decodeWide, type WideRaw} from '@/lib/life/hood/district/wide'
 import {centred} from '@/lib/life/hood/district/level'
@@ -126,5 +128,67 @@ describe('the bench gates the whole frame', () => {
     const step = ci.slice(ci.indexOf('Phone budget, whole frame'))
     for (const k of [/BENCH_LITE: '1'/, /BENCH_FRAME: '1'/, /BENCH_SIZE: 390x844/, /BENCH_BUDGET: '1'/, /BENCH_VIEWS: route,gate/]) expect(step).toMatch(k)
     for (const p of ['lib/life/rush-render/human/**', 'lib/life/rush-render/look/wideCity.ts', 'lib/life/rush-render/stage.ts']) expect(ci).toContain(`'${p}'`)
+  })
+})
+
+describe('the second round (22.12.2026): what still could not be seen, and the near cast lighter at a distance', () => {
+  it('the flat is drawn from the street only where its open doorway shows it, and whole from inside', () => {
+    const home = new THREE.Group(), box = new THREE.BoxGeometry(1, 1, 1), mat = new THREE.MeshBasicMaterial()
+    // the facade is x = 0, the flat at x < 0; the doorway is z -0.6..0.6, 0..2.3 m high
+    const hall = new THREE.Mesh(box, mat); hall.position.set(-2, 1, 0)
+    const corner = new THREE.Mesh(box, mat); corner.position.set(-3, 1, -6)
+    const frame = new THREE.Mesh(box, mat); frame.position.set(0, 1, 1)
+    home.add(hall, corner, frame)
+    const door = homePortal(home, {wallX: 0, z0: -0.6, z1: 0.6, y0: 0, y1: 2.3})
+    door.update(new THREE.Vector3(6, 1.6, 0), false)
+    expect([hall.layers.mask, corner.layers.mask, frame.layers.mask]).toEqual([1, 0, 1])
+    door.update(new THREE.Vector3(6, 1.6, 0), true)            // in the flat or a film: all of it
+    expect([hall.layers.mask, corner.layers.mask, frame.layers.mask]).toEqual([1, 1, 1])
+    door.update(new THREE.Vector3(0.02, 1.6, 0), false)        // in the doorway: all of it
+    expect(door.culled()).toBe(0)
+  })
+  it('a loose piece leaves past a distance by its size, a big one past two degrees or the haze, and comes back', () => {
+    const scene = new THREE.Scene(), mat = new THREE.MeshBasicMaterial()
+    scene.fog = new THREE.FogExp2('#ffffff', 0.0026)
+    const crate = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), mat); crate.position.set(0, 0, -100)
+    const shell = new THREE.Mesh(new THREE.BoxGeometry(14, 6, 14), mat); shell.position.set(0, 0, -600)
+    const sky = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), mat); sky.position.set(0, 0, -2000); sky.renderOrder = -100
+    const crowd = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), mat, 2); crowd.name = 'people-far'; crowd.position.set(0, 0, -900)
+    scene.add(crate, shell, sky, crowd); scene.updateMatrixWorld(true)
+    const far = rootFar(scene), eye = new THREE.Vector3()
+    far.update(eye)
+    expect(farReach(0.87)).toBeLessThan(100)
+    expect([crate.layers.mask, shell.layers.mask, sky.layers.mask, crowd.layers.mask]).toEqual([0, 0, 1, 1])
+    expect(bigReach(10.3, hazeOf(scene.fog))).toBeLessThan(hazeOf(scene.fog))
+    eye.set(0, 0, -150); far.update(eye)
+    expect([crate.layers.mask, shell.layers.mask]).toEqual([1, 1])
+  })
+  it('a town front heavy for its size has a coarse shape past NEAR, in cells fine enough that only the near ones are full', () => {
+    const G = new THREE.Group(), fg = new THREE.Group(); G.add(fg)
+    const pot = new THREE.InstancedMesh(new THREE.SphereGeometry(0.3, 16, 10), new THREE.MeshStandardMaterial(), 3), m = new THREE.Matrix4()
+    ;[0, 40, 80].forEach((x, i) => pot.setMatrixAt(i, m.makeTranslation(x, 1, 5)))
+    fg.add(pot)
+    townCells(G, fg, <T,>(o: T) => o)
+    const full = G.children.filter(o => (o as THREE.InstancedMesh).isInstancedMesh && o.userData.lod) as THREE.InstancedMesh[]
+    expect(full.length).toBe(3)                                       // 32 m cells
+    for (const c of full) { expect(c.userData.lodNear).toBe(true); expect(fateOf(c)).toBe('small'); expect(tris((c.userData.lod as THREE.InstancedMesh).geometry)).toBeLessThan(tris(c.geometry) * 0.6) }
+    const cull = cityDetail(G, true), drawn = (o: THREE.Object3D) => o.layers.isEnabled(0)
+    cull({x: 0, z: 0})
+    expect(full.map(c => [drawn(c), drawn(c.userData.lod as THREE.Object3D)])).toEqual([[true, false], [false, true], [false, false]])
+    expect(wholeSplit(G)).toEqual([])
+  })
+  it('a skinned person past LOD_BODY on a phone is his light body on his own bones; the player and the near keep the full one', () => {
+    expect(LOD_BODY).toBeGreaterThanOrEqual(12); expect(LOD_BODY).toBeLessThan(SKIN_TIER.lite.enter)
+    const h = src('lib/life/rush-render/human/human.ts')
+    expect(h).toMatch(/if \(x\.lite && \(o\.rank \?\? 2\) > 0\) lightBody\(h, a, model\)/)
+    expect(h).toMatch(/new THREE\.Skeleton\(bones/)
+    expect(h).toMatch(/h\.model\.visible = shown && !\(h\.lod && h\.lodOn\)/)
+    expect(src('lib/life/rush-render/human/kit.ts')).toMatch(/export function loadLodBody/)
+  })
+  it('the stage runs both culls on a phone only, by the camera layer', () => {
+    const s = src('lib/life/rush-render/stage.ts')
+    expect(s).toMatch(/if \(lite\) \{\n\s+const hmP = level\.hood\?\.home/)
+    expect(s).toMatch(/looseFar\.update\(cam\.position\)/)
+    expect(src('lib/life/rush-render/look/phoneCull.ts')).not.toMatch(/\.visible = |setScalar\(0\)|scale\.set\(0/)
   })
 })

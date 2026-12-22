@@ -185,6 +185,8 @@ export function loadChar(id: CastId): Promise<CharAsset> { return loadBody(id, f
 const LODS = new Map<string, Promise<CharAsset>>()
 /** the far body (`cast/<id>-lod1.glb`: the same skeleton and clips, one ~4k-triangle mesh, the tint regions in COLOR_0) */
 export function loadLod(id: CastId): Promise<CharAsset> { return loadBody(id, true) }
+/** the light body of a cast body or a dressed look (`<id>-lod1.glb`): what the troupe draws between LOD_BODY and the skinned tier's edge */
+export function loadLodBody(id: CastId | LookAsset): Promise<CharAsset> { return loadBody(id, true) }
 
 /** the looks the pipeline built, as the manifest lists them (empty when it lists none) */
 export const lookIndex = (): Promise<LookRow[]> => manifest().then(m => (m.looks?.index ?? []).filter(r => typeof r.asset === 'string' && r.asset.startsWith('look-')), () => [])
