@@ -1,10 +1,11 @@
+import {MATCH_LOOK} from '@/lib/life/hood/acts/scenes/matchLook'
 /** All activities use the primary supplied by LIFE. The city labels the venue, never the shirt. */
 export function matchdayTheme(colour:string,city?:string,club?:string){
  const hex=colour.trim().replace(/^#/,'')
- const primary=/^[a-f0-9]{6}$/i.test(hex)?'#'+hex:/^[a-f0-9]{3}$/i.test(hex)?'#'+hex.split('').map(x=>x+x).join(''):'#455569'
+ const primary=/^[a-f0-9]{6}$/i.test(hex)?'#'+hex:/^[a-f0-9]{3}$/i.test(hex)?'#'+hex.split('').map(x=>x+x).join(''):MATCH_LOOK.ink
  const rgb=[1,3,5].map(i=>parseInt(primary.slice(i,i+2),16))
  const light=rgb.reduce((sum,c,i)=>sum+[.2126,.7152,.0722][i]!*(c<=10?c/3294.6:((c/255+.055)/1.055)**2.4),0)
- const ink=light>.179?'#000000':'#ffffff'
+ const ink=light>.179?MATCH_LOOK.onLight:MATCH_LOOK.onDark
  const label=city==='athens'?'ATHENS':city==='atlas'?'TEL AVIV':club?.toUpperCase()||'MATCHDAY'
  return {primary,ink,label,rgb,vars:{'--team':primary,'--on-team':ink}}
 }

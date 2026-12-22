@@ -74,9 +74,9 @@ describe('LIFE · the life remembers (the writer\'s pass)', () => {
   })
 
   it('the giver says the remembered offer in the street', () => {
-    const s = at('the-calendar'); expect(s.flags['story:chose']).toBe('club')
+    const s = at('the-calendar'); expect(s.flags['story:chose']).toBe('pair')
     const t = storyTalk(newPlay(s), 'neighbour')
-    expect(Object.values(t.nodes).map(n => n.line)).toContain('story.m.the-calendar.offer.club')
+    expect(Object.values(t.nodes).map(n => n.line)).toContain('story.m.the-calendar.offer.pair')
   })
 
   it('the ending is the right age: nobody small at forty-eight, and the neighbour has a last scene', () => {

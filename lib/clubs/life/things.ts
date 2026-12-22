@@ -15,6 +15,7 @@ import type {CardThing, HoodThings, KitThing, StickerWing} from '@/lib/life/hood
 import {archiveIndex, findRecord, seasonSquad} from '@/lib/archive-index'
 import {greatRows, lifeBorn} from './great'
 import {greatToWire} from '@/lib/life/hood/story/drama/great'
+import type {ArchiveRef} from '@/lib/life/universal/types'
 
 /**
  * What a club already owns that LIFE plays with (owner, 28.11.2026): its crest (`lib/clubs/crest.ts`), its home shirts by
@@ -30,8 +31,9 @@ const CLUBS = albumClubs as unknown as Record<string, {name: string; primary: st
 /** THE ALBUM's wing of the club, exactly as `lib/album/server.ts → openWings` prints it */
 export const lifeWing = (id: string): StickerWing => ({id, name: CLUBS[id]?.name ?? id, primary: CLUBS[id]?.primary ?? '#1b1b1b', on: CLUBS[id]?.on ?? '#FFFFFF', initials: CLUBS[id]?.initials ?? id.slice(0, 2).toUpperCase(), code: CLUBS[id]?.code ?? id.slice(0, 3).toUpperCase(), crest: crestFor(id)})
 
-/** `born`: the hero's birth year (the great nights are sent for the years that life can live); the LIFE page's own by default */
-export function lifeThings(club: ClubData, born: number | null = lifeBorn(club.identity.id), now?: number): HoodThings {
+/** `born`: the hero's birth year (the great nights are sent for the years that life can live); the LIFE page's own by default.
+ *  `lived`: the nights the life's scenes stand on (`lifeNights(...).all`): no great night is one of them (rule life-one-night-one-scene) */
+export function lifeThings(club: ClubData, born: number | null = lifeBorn(club.identity.id), now?: number, lived: Readonly<Record<string, ArchiveRef>> = {}): HoodThings {
   const id = club.identity.id
   const byYear = new Map<number, KitThing>()
   for (const {kit: k, id: kitId, assets} of clubKitIndex(club).records) {
@@ -50,7 +52,7 @@ export function lifeThings(club: ClubData, born: number | null = lifeBorn(club.i
     return [{id: `${id}:${r.slot}`, code: stickerCode(wing.code, r.slot), name: r.name, from: r.from, to: typeof r.to === 'number' ? r.to : r.from, src, kit: r.kit ?? null, era: r.era ?? ''}]
   })
   const kits = [...byYear.values()].sort((a, b) => a.year - b.year)
-  return {crest: crestFor(id), kits, cards: withBest(id, [...cards, ...squadCards(id, cards, kits)]), quiz: lifeQuiz(club), wing, great: greatToWire(greatRows(club, born, now))}
+  return {crest: crestFor(id), kits, cards: withBest(id, [...cards, ...squadCards(id, cards, kits)]), quiz: lifeQuiz(club), wing, great: greatToWire(greatRows(club, born, now, lived))}
 }
 
 /**

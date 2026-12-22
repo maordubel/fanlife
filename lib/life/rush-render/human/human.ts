@@ -599,7 +599,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
       if (!look) { if (looks.delete(h)) { const now = charNow(h.cast) ?? charNow(STAND_IN[h.cast]); if (now) { strip(h); build(h, now) } } return }
       if (looks.get(h)?.asset === look.asset && (!h.asset || dressedAt.get(h)===period(look.asset))) return
       looks.set(h, look)
-      // never waited for: he stands in his plain body until the look is here; it goes on at once behind the boot card,
+      // the boot card waits for the player's and the first voice's look (life-hero-waited-for); for anyone else he stands in his plain body until the look is here; it goes on at once behind the boot card,
       // otherwise at the next moment nobody sees (a cut, out of the frame, far away: swap.ts, checked in `update`)
       waiting.delete(h)
       const p = loadLook(look).then(a => { if (gone || h.dead || looks.get(h) !== look) return; if (hidden) { strip(h); build(h, a) } else waiting.set(h, {a, look, at: performance.now() / 1000}) }, () => { looks.delete(h) })

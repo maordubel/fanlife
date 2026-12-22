@@ -246,8 +246,6 @@ export type StoryCardView = {
   archive: {kicker: string; date: string | null; result: string | null; title: string | null; titleLocale: string | null; source: string | null} | null
   /** the painted Flow plate behind it, when the manifest has one */
   plate: string | null
-  /** a short street film behind a time card (Tel Aviv's own, muted, looping); never when motion is reduced */
-  film?: string | null
   /** a painted thing beside it: what went in the Box, the bus ticket, the paper */
   art?: string | null
   /** the paper the archive's line is printed on */
@@ -267,7 +265,7 @@ export function StoryCard({view, onGo, onRemember, reduced = false, extra}: {ext
     window.addEventListener('keydown', key, true); return () => window.removeEventListener('keydown', key, true)
   }, [view.remember, onRemember])
   return (
-    <LgCard kind="chapter" label={view.title} kicker={view.kicker} title={view.title} plate={view.plate} film={view.film && !reduced ? view.film : null} life="hood-story"
+    <LgCard kind="chapter" label={view.title} kicker={view.kicker} title={view.title} plate={view.plate} life="hood-story"
       tone={view.kind === 'aftermath' ? 'warm' : 'note'} key={view.title}
       actions={<>{view.remember && onRemember && <CardBtn quiet onClick={onRemember} disabled={view.remember.done} life="hood-story-remember">{view.remember.label}</CardBtn>}<CardBtn primary onClick={onGo}>{view.go}</CardBtn></>}>
       {view.lines.map((l, i) => <p key={i}>{l}</p>)}

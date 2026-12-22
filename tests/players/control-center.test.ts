@@ -37,7 +37,7 @@ describe('the desk lists every man, base next to effective',()=>{
   const per=await Promise.all(['celtic','aek-athens','hapoel-tel-aviv','hapoel-petah-tikva','olympiacos','panathinaikos','st-pauli','zrinjski-mostar'].map(c=>listPlayers({clubs:[c],limit:10})))
   for(const p of per)expect(p.total).toBeGreaterThan(20)
   expect(l.decades.length).toBeGreaterThan(3)
- })
+ },180000) // reads every club's archive from disk: about 60 s alone, more beside other files on a runner (22.12.2026)
  it('search finds a man by his English name, his original name or his id, never by a fuzzy match',async()=>{
   const r=await pick(x=>x.name.includes(' '));const byName=await listPlayers({clubs:[CLUB],q:r.name});expect(byName.rows.some(x=>x.id===r.id)).toBe(true)
   const byId=await listPlayers({clubs:[CLUB],q:r.id});expect(byId.rows.some(x=>x.id===r.id)).toBe(true)

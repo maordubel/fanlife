@@ -38,6 +38,7 @@ import {dressPlaces, type Places} from './look/places'
 import {carCabin, carPaints, carShell, cityGlowTexture, dressDistrict, type DistrictDress} from './look/district'
 import {intoBox, kitMaterial, loadKit, lod, SHADOW_LAYER, trafficCar} from './look/kit'
 import {placesLook} from '@/lib/life/hood/places/worker'
+import {onPhone, pictureCap, sendCut, sendUnder} from './look/diet'
 import {gpuHurt, phoneCityLadder, sharpGovernor} from './look/sharp'
 import {eraGrade} from '@/lib/life/hood/era'
 import {inShop, type ShopId} from '@/lib/life/hood/places/shop'
@@ -86,7 +87,7 @@ import {dressBoards, type Boards} from './look/boards'
 import {dressEdge} from './look/edge'
 import {dressHorizon, type Horizon} from './look/horizon'
 import {dressWideCity, type WideDress} from './look/wideCity'
-import {createArrivals, type SettleReport} from './arrivals'
+import {createArrivals, HERO_CAP_MS, type SettleReport} from './arrivals'
 import {cityOf} from '@/lib/life/hood/city'
 import {districtOf} from './look/relief'
 import {townRow} from './look/townTable'
@@ -187,9 +188,11 @@ export type Stage = {
    *  and compile every material's program for both lamp states (the dusk crossing never compiles mid-walk). */
   warm(onProgress?: (k: number) => void): Promise<WarmReport>
   /** Before warm (owner's report, 21.12.2026: "the entry flickers"): wait for what is still on its way (the ground's
-   *  textures, the facades' pictures, his own look), at most `capMs`; never rejects (arrivals.ts). The full city is not
-   *  waited for: it fades in (look/wideCity.ts) */
+   *  textures, the facades' pictures), at most `capMs`; the player's and Dad's looks up to HERO_CAP_MS (rule
+   *  life-hero-waited-for); never rejects (arrivals.ts). The full city is not waited for: it fades in (look/wideCity.ts) */
   settle(capMs?: number): Promise<SettleReport>
+  /** on a phone: the street's pictures leave the card while a film plays over it, and come back after */
+  rest(on: boolean): Promise<void> | null
   /** the QA stand only: every shader program built so far, by name and the start of its key */
   programs(): string[]
   /** the QA stand only: every texture the scene's materials read now, by name or size */
@@ -229,7 +232,7 @@ let addGen = 0
 { const P = THREE.Object3D.prototype as THREE.Object3D & {__lifeAdd?: boolean}
   if (!P.__lifeAdd) { const orig = P.add; P.add = function (this: THREE.Object3D, ...a: THREE.Object3D[]) { addGen++; return orig.apply(this, a) }; P.__lifeAdd = true } }
 
-export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCalendar?: () => number | null; terraceCue?: () => {time:number;section:number;level:number}; canvas: HTMLCanvasElement; level: Level; spec: MissionSpec; skin: VoxelSkin; quality: Quality; reduced: boolean; gateLabel: string; /** the hood's people: skinned humans when the kit is loaded (the default), or the code-built figures */ people?: 'human' | 'classic'}): Stage {
+export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCalendar?: () => number | null; terraceCue?: () => {time:number;section:number;level:number}; canvas: HTMLCanvasElement; level: Level; spec: MissionSpec; skin: VoxelSkin; quality: Quality; reduced: boolean; gateLabel: string; /** the player's age when the stage is built (the story's, before `setAge`: a new life is 6, a saved one his own) */ heroAge?: number; /** the hood's people: skinned humans when the kit is loaded (the default), or the code-built figures */ people?: 'human' | 'classic'}): Stage {
   const {canvas, level, spec, skin, quality, reduced} = o
   const realCity = level.place === 'street' && !!level.hood?.city?.district
   const cityClub = level.hood?.city?.district.club
@@ -795,12 +798,14 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   const sim0 = {x: 0, z: 0}
   const figOf = (opts: Parameters<typeof makeFigure>[2]) => makeFigure(cloth, kitMap, {...opts, detailed: !!districtOf(spec.skin)})
   // the hood's people are skinned humans (human/): the nearest few drawn as people, everybody else the cheap figure in the same colours
-  const troupe: Troupe | null = level.hood && o.people !== 'classic' && charNow('boy') && charNow('father') ? createTroupe({max: lite ? 8 : 16, lite, year: () => streetYear(), expressive: pilotCity && !reduced, streetLight: !!districtOf(spec.skin)}) : null
+  // the player's own body and his father's must be loaded (a teenager preloads teen and father, never the boy)
+  const troupe: Troupe | null = level.hood && o.people !== 'classic' && charNow(heroBody(o.heroAge ?? spec.age).cast) && charNow('father') ? createTroupe({max: lite ? 8 : 16, lite, year: () => streetYear(), expressive: pilotCity && !reduced, streetLight: !!districtOf(spec.skin)}) : null
   if (troupe) scene.add(troupe.shadows)
   // the far bodies are a phone's (a desk keeps every person as he was drawn)
   if (troupe && lite) scene.add(troupe.far)
-  // the street's year moves with the boy's age (the same sum as `decadeNow` below); read late, so the hoisted age is ready
-  function heroAgeNow(): number { try { return heroAge } catch { return spec.age } }
+  // the street's year moves with the boy's age (the same sum as `decadeNow` below); read late, so the hoisted age is ready;
+  // while the stage is still being built it is the saved age, never the mission's own: a saved man's neighbour is Batya from the first picture
+  function heroAgeNow(): number { try { return heroAge } catch { return o.heroAge ?? spec.age } }
   function streetYear(): number | null { return level.hood && typeof level.hood.year === 'number' ? level.hood.year + (heroAgeNow() - 11) : null }
   const scarfOf = {p: skin.p, s: bannedColour(skin.s, skin) ? '#f3efe6' : skin.s}
   const nobody = () => new THREE.Group()
@@ -1183,12 +1188,13 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   })
 
   // the supporter: his own figure, or his car
-  let child = spec.age < 13
+  const age0 = o.heroAge ?? spec.age
+  let child = age0 < 13
   const heroOpts = {kit: true, scarf: true, band: !child && level.verb === 'run', pack: level.verb === 'run' || level.verb === 'find', roll: level.verb === 'carry', pants: '#2f3e5e', denim: true, eyes: 1, hair: HAIR[1], skinTone: SKIN_TONES[1], child, scale: child ? 0.78 : 0.94, noBlob: level.place === 'flat'}
   // the stand-in walks his walk too (heroGait.ts standInStrut), with less sway under reduced motion
   const heroStandIn = () => { const f = figOf(heroOpts); Object.assign(f.userData, {hero: true, reduced}); return f }
-  const body0 = level.hood ? heroBody(spec.age) : {cast: child ? 'boy' as const : spec.age < 19 ? 'teen' as const : 'father' as const, height: child ? 1.42 : 1.76, child}
-  const hero = troupe ? troupe.make(body0.cast, {leadFallback:leadFallback(spec.age), top: skin.p, height: body0.height, child, scarf: scarfOf, pack: 'pack' in body0 ? body0.pack : true, rank: 0, hero: true, reduced}, heroStandIn) : heroStandIn()
+  const body0 = level.hood ? heroBody(o.heroAge ?? spec.age) : {cast: child ? 'boy' as const : age0 < 19 ? 'teen' as const : 'father' as const, height: child ? 1.42 : 1.76, child}
+  const hero = troupe ? troupe.make(body0.cast, {leadFallback:leadFallback(age0), top: skin.p, height: body0.height, child, scarf: scarfOf, pack: 'pack' in body0 ? body0.pack : true, rank: 0, hero: true, reduced}, heroStandIn) : heroStandIn()
   let bicycle: THREE.Group | undefined, scooter: THREE.Group | undefined
   // riding (owner, 19.12.2026): the pedals' turn, the lean into a bend, and the height of his hips when he stands (measured
   // now and then while he walks: the saddle brings them down to it)
@@ -1335,7 +1341,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   if (bloom) composer.addPass(bloom)
   // a phone's grain stands still and is a tenth as strong: only enough to keep a dusk sky from banding. Drawn anew each
   // frame at a phone's drawing scale, a grain is a whole pixel and the picture flickers
-  const stillGrain = lite || (typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches)
+  const phone = onPhone(), stillGrain = lite || phone
   const grade = new ShaderPass({
     uniforms: {uGrain: {value: stillGrain ? 0 : 1}, uHalo: {value: 0}, uCity: {value: realCity ? 1 : 0}, tDiffuse: {value: null}, uTime: {value: 0}, uSpeed: {value: 0}, uHeart: {value: 0}, uFlash: {value: 0}, uTint: {value: C(skin.p)}, uAspect: {value: 1}, uNight: {value: dusk ? 0.55 : night ? 1 : 0}, uClose: {value: 0}, uWarm: {value: 0}, uFocus: {value: 0},
       // the grade of the street's years, measured off THE WORKER's plates of the same places (lib/life/hood/era.ts → eraGrade)
@@ -1503,6 +1509,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     lastAim = {cam: cam.position.toArray().map(v => +v.toFixed(2)), look: look.toArray().map(v => +v.toFixed(2)), base: base.toArray().map(v => +v.toFixed(2)), vis: f.visible && !lensHidden(f), skinned: !!h?.model && !!h.skinned}
   }
   function render(sim: Sim, view: View, dtReal: number) {
+    if (resting) return
     // the conversation's own clock: a new line starts it again; the scarf going on is held a little longer than life
     const vt = view.hood?.talk ?? null
     if ((vt?.key ?? '') !== talkKey) { talkKey = vt?.key ?? ''; talkT = 0; shotKey = '' }
@@ -2476,6 +2483,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       // with the last place's cuts
       if ((++farTick & 7) === 0 || farAt.distanceToSquared(cam.position) > 64) { looseFar.update(cam.position); farAt.copy(cam.position) }
     }
+    cutPeople()
     composer.render()
     if (jolt > 0.0005) { cam.position.x -= shX; cam.position.y -= shY; cam.rotation.z -= shR }
     lastCalls = renderer.info.render.calls; lastTris = renderer.info.render.triangles
@@ -2570,10 +2578,11 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     try { renderer.forceContextLoss() } catch { /* a lost context is a closed one */ }
   }
 
-  // The key people in the clothes of their decade (owner, 28.11.2026). The looks are dressed bodies of about 1.4 MB each,
-  // so nobody waits for them: the street opens on the plain bodies and each person changes when his look arrives. A phone
+  // The key people in the clothes of their decade (owner, 28.11.2026). The looks are dressed bodies of about 1.4 MB each:
+  // the boot card waits for the player's and Dad's (rule life-hero-waited-for), asked for first so nobody else competes for
+  // the line; everyone else opens on the plain body and changes when his look arrives, at a moment nobody sees. A phone
   // dresses the two faces the story is about (the boy and his father); a full machine dresses the whole street corner.
-  let lookRows: LookRow[] = [], heroAge = spec.age
+  let lookRows: LookRow[] = [], heroAge = o.heroAge ?? spec.age
   const billYear = (): number | null => (level.hood && typeof level.hood.year === 'number' ? level.hood.year + (heroAge - 11) : null)
   const decadeNow = () => (level.hood && typeof level.hood.year === 'number' ? decadeOfYear(level.hood.year + (heroAge - 11)) : null)
   // a look of a LATER decade than the street's never dresses anybody (owner, 1.12.2026: nothing out of its decade); the plain body stands in
@@ -2587,9 +2596,12 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     const options=lookRows.filter(r=>inDecade(r) && (age<19 || r.age>=18))
     troupe.wear(hero,heroLook(options, age))
   }
+  // Dad first (the first voice), then the others, who wait until the player's and Dad's looks are in or the cap is past
+  let othersDue = false
+  const order = () => [...named].filter(([id]) => id === 'dad' || othersDue).sort((a, b) => Number(b[0] === 'dad') - Number(a[0] === 'dad'))
   const dressPeople = () => {
     if(!troupe || !level.hood || !lookRows.length)return
-    for(const [id,f] of named){
+    for(const [id,f] of order()){
       const role=ROLE_OF[id]
       if(!role)continue
       if(id==='neighbour' && !neighbourBody(streetYear()).female){troupe.wear(f,null);continue}
@@ -2598,7 +2610,15 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       troupe.wear(f,storyLook(id,heroAge,spec.skin,lookRows) ?? (id==='mate' && heroAge>=13 ? null : row))
     }
   }
-  if (troupe && level.hood) arrivals.track('looks', lookIndex().then(ix => { if (gone) return; lookRows = ix; dressHero(); dressPeople() }).then(() => troupe.dressing(hero)))
+  // the player's own look and the first to speak to him (Dad) hold the boot card up to HERO_CAP_MS; nobody opens on the
+  // code-built figure unless the files truly failed (owner, 22.12.2026); the rest come in behind the card's usual cap
+  if (troupe && level.hood) {
+    const dressed = lookIndex().then(ix => { if (gone) return; lookRows = ix; dressHero(); dressPeople() })
+    const hero1 = dressed.then(() => troupe.dressing(hero)), dad = named.get('dad'), dad1 = dad ? dressed.then(() => troupe.dressing(dad)) : Promise.resolve()
+    arrivals.track('looks', hero1, HERO_CAP_MS)
+    if (dad) arrivals.track('first-voice', dad1, HERO_CAP_MS)
+    Promise.race([Promise.allSettled([hero1, dad1]), new Promise(r => setTimeout(r, HERO_CAP_MS))]).then(() => { if (gone) return; othersDue = true; dressPeople() })
+  }
   function makeHorizon() {
     if (!level.hood || !duskDress) return
     const y = streetYear() ?? 2026, d = Math.floor(y / 5)
@@ -2648,21 +2668,46 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   if (level.hood?.city) makeHorizon()
   /* ───────────── warming: nothing is uploaded or compiled while he walks ───────────── */
   // a material three has not built a program for yet, and the textures it reads (maps and shader uniforms)
-  const warmed = new WeakSet<THREE.Material>(), uploaded = new WeakSet<THREE.Texture>()
+  const warmed = new WeakSet<THREE.Material>(); let uploaded = new WeakSet<object>(), whole = new WeakSet<object>()
   const texOf = (m: THREE.Material, out: THREE.Texture[]) => {
     for (const v of Object.values(m)) if (v && (v as THREE.Texture).isTexture) out.push(v as THREE.Texture)
     const u = (m as THREE.ShaderMaterial).uniforms
     if (u) for (const x of Object.values(u)) { const v = x?.value as unknown; if (v && (v as THREE.Texture).isTexture) out.push(v as THREE.Texture); else if (Array.isArray(v)) for (const y of v) if (y && (y as THREE.Texture).isTexture) out.push(y as THREE.Texture) }
   }
+  /** the largest a loaded picture may be on this device (look/diet.ts); 0: as it is */
+  const picCap = pictureCap(phone, gpuHurt())
   const upload = (t: THREE.Texture): boolean => {
     if (uploaded.has(t)) return false
     const img = t.image as {width?: number; data?: unknown} | null | undefined, rt = (t as THREE.Texture & {isRenderTargetTexture?: boolean}).isRenderTargetTexture
     if (rt || !img || (!img.width && !img.data && !(t as THREE.CubeTexture).isCubeTexture)) return false // not arrived yet: the next look takes it
     uploaded.add(t)
-    try { renderer.initTexture(t) } catch { /* drawn on first use instead */ }
+    if (picCap && (renderer.properties.get(t) as {__webglTexture?: unknown}).__webglTexture) whole.add(t.source)
+    try { sendCut(t, picCap, whole, () => renderer.initTexture(t)) } catch { /* drawn on first use instead */ }
     return true
   }
   const nextFrame = () => new Promise<void>(r => (typeof requestAnimationFrame === 'function' ? requestAnimationFrame(() => r()) : setTimeout(r, 0)))
+  const streetPictures = () => { const ts: THREE.Texture[] = []; scene.traverse(o => { const m = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined; if (m) for (const x of Array.isArray(m) ? m : [m]) texOf(x, ts) }); return new Set(ts) }
+  let resting = false
+  const forgetCard = () => { uploaded = new WeakSet(); whole = new WeakSet() }
+  // a card given back by the phone starts empty: its pictures go up cut again, never at the size of their files
+  if (picCap) { const again = () => { forgetCard(); if (!resting) for (const t of streetPictures()) upload(t) }; canvas.addEventListener('webglcontextrestored', again); keep({dispose: () => canvas.removeEventListener('webglcontextrestored', again)}) }
+  /** a film plays over the street in a picture of its own: on a phone the street gives the card back until it ends (owner,
+   *  22.12.2026: it falls in the film or in the street after it), then everything goes up again, cut, before it is drawn */
+  let restRun = 0
+  const rest = (on: boolean): Promise<void> | null => {
+    if (!picCap || (!on && !resting)) return null
+    const run = ++restRun
+    if (on) { resting = true; for (const t of streetPictures()) if (!(t as THREE.Texture & {isRenderTargetTexture?: boolean}).isRenderTargetTexture) t.dispose(); forgetCard(); composer.setSize(32, 32); return Promise.resolve() }
+    return (async () => {
+      await new Promise<void>(r => setTimeout(r, 250)) // the film's card is given back a moment after its picture closes
+      let n = 0
+      for (const t of streetPictures()) { if (run !== restRun) return; if (upload(t) && ++n % 6 === 0) await nextFrame() }
+      if (run === restRun) { applyScale(); resting = false } // the canvas is cleared last, and drawn again at once
+    })()
+  }
+  keep({dispose: () => { restRun++ }})
+  /** a person dressed since the last frame is drawn in this one (never hidden for it), so his pictures go up cut before it */
+  const cutPeople = () => { if (picCap && warmOn && troupe) for (const r of troupe.roots()) if (r.visible && r.parent) sendUnder(r, picCap, uploaded, whole, t => { try { renderer.initTexture(t) } catch { /* drawn on first use instead */ } }) }
   // what has been through it and stands on the camera: a real piece takes over from its stand-in only then (look/props.ts)
   const settled = new WeakSet<THREE.Material>()
   scene.userData.settled = ((m) => !warmOn || settled.has(m)) as Settled
@@ -2790,7 +2835,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   }
   const programs = () => ((renderer.info as THREE.WebGLInfo & {programs?: {name: string; cacheKey: string}[] | null}).programs ?? []).map(p => `${p.name}|${p.cacheKey.length}`)
   const textures = () => { const out = new Set<string>(); scene.traverse(o => { const mat = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined; if (mat) for (const m of Array.isArray(mat) ? mat : [mat]) { const t: THREE.Texture[] = []; texOf(m, t); for (const x of t) { const im = x.image as {width?: number; height?: number; src?: string} | null; out.add(`${x.uuid.slice(0, 6)} ${o.name || (o.parent?.name ?? '')} ${m.type} ${im?.src ? im.src.split('/').slice(-2).join('/') : `${im?.width ?? 0}x${im?.height ?? 0}`}`) } } }); return [...out] }
-  return {crowd: () => crowdNow, pick: pickAt, photo: () => { try { composer.render(); return o.canvas.toDataURL('image/jpeg', 0.86) } catch { return null } }, setShopHeld: (shop, url) => { for (const k of ['club', 'fanlife'] as const) shopDress[k]?.held(k === shop ? url : null) }, setShops: o => { for (const k of ['club', 'fanlife'] as const) { const u = o[k]; if (u) shopDress[k]?.setShirts(u) } }, warm: warmUp, settle: (capMs?: number) => arrivals.settle(capMs), programs, textures, render, resize, viewYaw, look: (dy, dp) => { lookPend += dy; lookPitch = THREE.MathUtils.clamp(lookPitch + dp, -0.45, 0.6); lookT = performance.now() / 1000 }, pet: () => { const d = pets?.dog(); return d ? {x: d.x, z: d.z, mode: d.mode} : null }, project, captionAt, setAge, setRoom: d => roomDressing?.set(d), setGone, setClock, setFamilyCar: (c, driving) => { famCar = c; famDriving = !!c && driving }, setBusRide: r => { busRide = r }, cityFocus: id => { horizonFocus = id; horizon?.focus(id) }, cityHorizon: () => horizon?.probe() ?? null, setBoards: (urls, crest) => bills?.show(urls, crest), setStickers: (list, wing) => { faces = list; faceWing = wing ?? null; faceT = 1 }, shirt: () => shirtDrawn, stickerFaces: () => stickerIx.map(i => (pickups[i]!.item.userData.face as string | null | undefined) ?? null), bills: () => bills?.probe() ?? null, people: peopleProbe, street: () => hoodDress ? {shutter: hoodDress.shut, bodies: lifeDress?.bodies() ?? {}} : null, stats, profile, portrait: p => { portraitQA = p; const f = p ? portraitFig(p.who) : null, h = humanOf(f); f?.updateWorldMatrix(true, true); if (!h) return null
+  return {crowd: () => crowdNow, pick: pickAt, photo: () => { try { composer.render(); return o.canvas.toDataURL('image/jpeg', 0.86) } catch { return null } }, setShopHeld: (shop, url) => { for (const k of ['club', 'fanlife'] as const) shopDress[k]?.held(k === shop ? url : null) }, setShops: o => { for (const k of ['club', 'fanlife'] as const) { const u = o[k]; if (u) shopDress[k]?.setShirts(u) } }, warm: warmUp, rest, settle: (capMs?: number) => arrivals.settle(capMs), programs, textures, render, resize, viewYaw, look: (dy, dp) => { lookPend += dy; lookPitch = THREE.MathUtils.clamp(lookPitch + dp, -0.45, 0.6); lookT = performance.now() / 1000 }, pet: () => { const d = pets?.dog(); return d ? {x: d.x, z: d.z, mode: d.mode} : null }, project, captionAt, setAge, setRoom: d => roomDressing?.set(d), setGone, setClock, setFamilyCar: (c, driving) => { famCar = c; famDriving = !!c && driving }, setBusRide: r => { busRide = r }, cityFocus: id => { horizonFocus = id; horizon?.focus(id) }, cityHorizon: () => horizon?.probe() ?? null, setBoards: (urls, crest) => bills?.show(urls, crest), setStickers: (list, wing) => { faces = list; faceWing = wing ?? null; faceT = 1 }, shirt: () => shirtDrawn, stickerFaces: () => stickerIx.map(i => (pickups[i]!.item.userData.face as string | null | undefined) ?? null), bills: () => bills?.probe() ?? null, people: peopleProbe, street: () => hoodDress ? {shutter: hoodDress.shut, bodies: lifeDress?.bodies() ?? {}} : null, stats, profile, portrait: p => { portraitQA = p; const f = p ? portraitFig(p.who) : null, h = humanOf(f); f?.updateWorldMatrix(true, true); if (!h) return null
     // the face in numbers, from the posed, skinned geometry in the world (metres): skull top (Head mesh), eye line and one
     // eyeball (Eyes mesh), hair top, feet; head height = 2 × (skull top − eye line) (the eyes sit half way down a head)
     const wbox = (name: string) => { const o = h.model?.getObjectByName(name); if (!o) return null; const bx = new THREE.Box3(); o.updateWorldMatrix(true, true); o.traverse(n => { const sm = n as THREE.SkinnedMesh; if (!sm.isMesh) return; if (sm.isSkinnedMesh) { sm.computeBoundingBox(); bx.union(sm.boundingBox!.clone().applyMatrix4(sm.matrixWorld)) } else { sm.geometry.computeBoundingBox(); bx.union(sm.geometry.boundingBox!.clone().applyMatrix4(sm.matrixWorld)) } }); return bx.isEmpty() ? null : bx }

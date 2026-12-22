@@ -1,0 +1,53 @@
+import {readFileSync} from 'node:fs'
+import {describe, expect, it} from 'vitest'
+import * as THREE from 'three'
+import {fitTo, pictureCap, sendCut, slim} from '@/lib/life/rush-render/look/diet'
+
+describe('how large a picture may be on a phone', () => {
+  it('a phone holds its pictures to its rung; a desk keeps them whole', () => {
+    expect(pictureCap(true, false)).toBe(512); expect(pictureCap(true, true)).toBe(256); expect(pictureCap(false, false)).toBe(0); expect(pictureCap(false, true)).toBe(0)
+  })
+  it('a larger picture keeps its shape, a smaller one is left alone', () => {
+    expect(fitTo(2048, 1024, 512)).toEqual({width: 512, height: 256}); expect(fitTo(4096, 2, 512)).toEqual({width: 512, height: 1})
+    expect(fitTo(512, 512, 512)).toBeNull(); expect(fitTo(0, 0, 512)).toBeNull(); expect(fitTo(2048, 2048, NaN)).toBeNull()
+  })
+  it('a picture the game paints or computes is never touched', () => {
+    const t = new THREE.DataTexture(new Uint8Array(4 * 1024 * 2), 1024, 2), was = t.image
+    expect(slim(t, 512)).toBe(false); expect(t.image).toBe(was)
+  })
+  it('the film over the city is the light one on a phone, cut before it is drawn, and gives its card back when it ends', () => {
+    const c = readFileSync('lib/life/rush-render/cine/cine.ts', 'utf8')
+    expect(c).toMatch(/lite = o\.lite \|\| phone/); expect(c).toMatch(/sendUnder\(scene, picCap, cut, whole, [^\n]+\s+renderer\.info\.reset\(\); renderer\.render/)
+    expect(c).toMatch(/renderer\.dispose\(\); try \{ renderer\.forceContextLoss\(\)/)
+    expect(readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8')).toMatch(/<Cine key=\{cine\.film\.id\}/)
+  })
+  it('every picture passes it before it is sent to the card', () => {
+    const s = readFileSync('lib/life/rush-render/stage.ts', 'utf8')
+    expect(s).toMatch(/sendCut\(t, picCap, whole, \(\) => renderer\.initTexture\(t\)\)/)
+  })
+  it('a person dressed in the middle of the street is cut before the frame that draws him, and an emptied card forgets what it held', () => {
+    const s = readFileSync('lib/life/rush-render/stage.ts', 'utf8')
+    expect(s).toMatch(/cutPeople\(\)\s+composer\.render\(\)/); expect(s).toMatch(/uploaded = new WeakSet\(\); whole = new WeakSet\(\)/)
+  })
+  it('the street gives the card back while a film plays over it, and draws nothing until its pictures are up again', () => {
+    const s = readFileSync('lib/life/rush-render/stage.ts', 'utf8')
+    expect(s).toMatch(/if \(on\) \{ resting = true; for \(const t of streetPictures\(\)\)[^\n]+t\.dispose\(\); forgetCard\(\)/); expect(s).toMatch(/if \(resting\) return/)
+    expect(readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8')).toMatch(/rest\(inFilm\)/); expect(s).toMatch(/applyScale\(\); resting = false/)
+  })
+  it('a file’s picture is sent small and stays the source: no second copy is held for each one', () => {
+    class Img { width = 2048; height = 1024 }
+    const made: {width: number; height: number}[] = []
+    const g = globalThis as unknown as Record<string, unknown>, was = [g.HTMLImageElement, g.document]
+    g.HTMLImageElement = Img; g.document = {createElement: () => { const c = {width: 0, height: 0, getContext: () => ({clearRect() {}, drawImage() {}})}; made.push(c); return c }}
+    try {
+      const whole = new WeakSet<object>(), sizes: number[][] = []
+      for (let i = 0; i < 5; i++) {
+        const t = new THREE.Texture(new Img() as never), img = t.source.data
+        expect(sendCut(t, 512, whole, () => { const d = t.source.data as {width: number; height: number}; sizes.push([d.width, d.height]) })).toBe(true)
+        expect(t.source.data).toBe(img)
+      }
+      expect(sizes).toEqual(Array(5).fill([512, 256])); expect(made).toHaveLength(1)
+      const t = new THREE.Texture(new Img() as never); whole.add(t.source); expect(sendCut(t, 512, whole, () => undefined)).toBe(false)
+    } finally { g.HTMLImageElement = was[0]; g.document = was[1] }
+  })
+})

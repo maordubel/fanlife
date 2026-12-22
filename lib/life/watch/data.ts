@@ -10,7 +10,7 @@
  * `tests/life-watch.test.ts` opens every `source.file` and fails if the id is not in it. To add a row: record the
  * link in its home file first, then cite that file here. Never type an id that no file holds.
  */
-import type {HighlightsMoment, OurFilmMoment, TransitionMoment} from './types'
+import type {HighlightsMoment, OurFilmMoment} from './types'
 import {HUNT_VERIFIED} from './hunt'
 
 const HTA = 'hapoel-tel-aviv'
@@ -61,18 +61,4 @@ export const OUR_FILMS: readonly OurFilmMoment[] = [
   film('zrinjski-az-2023-short', 'zrinjski-mostar', 'SpAE5gLJ7lY', 'short', 'Nil–three at half-time. Then this. #Zrinjski #Shorts', [], '2023/24', '2026-11-03', `${CH}/zrinjski-az-2023/upload-meta.json`, '`published.short`; title from channel/zrinjski-az-2023/shorts.json'),
   film('real-madrid-in-athens', 'aek-athens', 'AWzmhu7R3hE', 'film', '54 Years Without a Win: Real Madrid in Athens | Before AEK v Real Madrid', [], null, '2026-11-04', `${CH}/real-madrid-athens/upload-meta.json`, '`published.film`; a film about a city’s record, filed under AEK because its own title names the AEK match; tied to no single night'),
   film('real-madrid-in-athens-short', 'aek-athens', 'jFABdCJfsDM', 'short', '54 Years Without a Win: Real Madrid in Athens | Before AEK v Real Madrid · Short', [], null, '2026-11-04', `${CH}/real-madrid-athens/upload-meta.json`, '`published.short`; the record gives the Short no title of its own, so it is labelled with its film’s title'),
-]
-
-const TR = 'lib/life/transitions.ts'
-const tr = (id: string, use: TransitionMoment['use'], ms: number): TransitionMoment =>
-  ({kind: 'transition', id, clubId: HTA, use, mp4: `/life/transitions/${id}.mp4`, webm: `/life/transitions/${id}.webm`, ms, source: {file: TR, note: `TRANSITIONS[${id}]: one of the clips the owner supplied on 30.9.2026 for the Worker; a cut, not a fact`}})
-
-/**
- * The interstitials that exist today: the Worker's own clips, so Hapoel Tel Aviv only. Every other club has none
- * until the studio delivers the clips the story asks for (`scripts/football-stories/life/transition-requests.json`).
- */
-export const TRANSITION_CLIPS: readonly TransitionMoment[] = [
-  tr('enter-stadium-a', 'matchday-opener', 2917),
-  tr('enter-stand', 'into-the-ground', 2417),
-  tr('take-ticket', 'ticket', 1750),
 ]

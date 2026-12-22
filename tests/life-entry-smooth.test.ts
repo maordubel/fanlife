@@ -8,7 +8,7 @@ import {describe, expect, it} from 'vitest'
 import {readFileSync} from 'node:fs'
 import * as THREE from 'three'
 import {drain, runSliced, type IdleDeadline, type IdleSchedule} from '@/lib/life/rush-render/slices'
-import {createArrivals, SETTLE_CAP_MS} from '@/lib/life/rush-render/arrivals'
+import {createArrivals, HERO_CAP_MS, SETTLE_CAP_MS} from '@/lib/life/rush-render/arrivals'
 import {swapNow, SWAP_FAR_M, SWAP_HOLD_S} from '@/lib/life/rush-render/human/swap'
 import {bootPrefs, pickQuality} from '@/lib/life/hood/bootPrefs'
 import {DEFAULT_SETTINGS, settingsKey} from '@/lib/life/hood/save'
@@ -16,6 +16,9 @@ import {decodeWide, decodeWideSteps, type WideRaw} from '@/lib/life/hood/distric
 import {standWide, standWideSteps} from '@/lib/life/rush-render/look/wideCity'
 import {centred} from '@/lib/life/hood/district/level'
 import type {District} from '@/lib/life/hood/district/build'
+import {bootBodies} from '@/lib/life/rush-render/human/kit'
+import {heroBody} from '@/lib/life/rush-render/human/age'
+import {newLife} from '@/lib/life/hood/story/director'
 
 const src = (p: string) => readFileSync(p, 'utf8')
 
@@ -91,6 +94,71 @@ describe('the boot card waits for what is on its way, never forever', () => {
     a.track('odd', () => { throw new Error('x') })
     expect((await a.settle()).late).toEqual([])
     expect(SETTLE_CAP_MS).toBeLessThanOrEqual(3000)
+  })
+})
+
+describe('the player opens in his own body (a slowed download)', () => {
+  // a clock whose waits also deliver the "files" due by then
+  const slow = () => { let t = 0; const due: [number, () => void][] = []
+    return {now: () => t, wait: async (ms: number) => { t += ms; for (const d of due.filter(([at]) => at <= t)) { d[1](); due.splice(due.indexOf(d), 1) } await Promise.resolve() },
+      arrive: (at: number) => new Promise<void>(r => due.push([at, r]))} }
+  it('the card holds for his look past the usual cap, and lets go when it is on', async () => {
+    const c = slow(), a = createArrivals(c)
+    a.track('ground', c.arrive(500)); a.track('looks', c.arrive(5000), HERO_CAP_MS)
+    const r = await a.settle()
+    expect(r.late).toEqual([]); expect(r.waited).toBeGreaterThanOrEqual(5000); expect(r.waited).toBeLessThan(5200)
+  })
+  it('an honest limit: a download slower than about 8 s lets the card go, and what is late is named', async () => {
+    const c = slow(), a = createArrivals(c)
+    a.track('looks', c.arrive(20000), HERO_CAP_MS); a.track('wide', c.arrive(30000))
+    const r = await a.settle()
+    expect(r.waited).toBeGreaterThanOrEqual(HERO_CAP_MS); expect(r.waited).toBeLessThan(HERO_CAP_MS + 200)
+    expect(r.late.sort()).toEqual(['looks', 'wide'])
+    expect(HERO_CAP_MS).toBeGreaterThanOrEqual(6000); expect(HERO_CAP_MS).toBeLessThanOrEqual(10000)
+  })
+  it('the others never hold the card past its usual cap', async () => {
+    const c = slow(), a = createArrivals(c)
+    a.track('people', c.arrive(6000))
+    expect((await a.settle()).waited).toBeLessThan(SETTLE_CAP_MS + 100)
+  })
+  it('the stage waits for the hero and the first voice, at the story\'s own age', () => {
+    const stage = readFileSync('lib/life/rush-render/stage.ts', 'utf8'), host = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8')
+    expect(stage).toMatch(/arrivals\.track\('looks', hero1, HERO_CAP_MS\)/)
+    expect(stage).toMatch(/arrivals\.track\('first-voice', dad1, HERO_CAP_MS\)/)
+    expect(stage).toMatch(/heroAge = o\.heroAge \?\? spec\.age/)
+    // read before `heroAge` exists (the neighbour, the street's year): the saved age too, or a saved man meets Ilan after 2000
+    expect(stage).toMatch(/function heroAgeNow\(\): number \{ try \{ return heroAge \} catch \{ return o\.heroAge \?\? spec\.age \} \}/)
+    expect(stage).not.toMatch(/catch \{ return spec\.age \}/)
+    expect(host).toMatch(/createStage\(\{heroAge: openAge/)
+    expect(host).toMatch(/preloadHumans\(qualityEff === 'lite', heroBody\(openAge\)\.cast\)/)
+  })
+  it('a new life opens as the six-year-old, a saved teenager as himself, a man as Dad\'s build', () => {
+    expect(heroBody(6).cast).toBe('boy'); expect(heroBody(15).cast).toBe('teen'); expect(heroBody(24).cast).toBe('father')
+    expect(newLife().age).toBe(6)
+  })
+  // bootBodies by behaviour: a fake line whose files come when the clock says so
+  const line = (plan: Record<string, (fresh: boolean, t: number) => number | 'fail' | 'never'>) => {
+    const c = slow(), ready = new Set<string>(), asked: string[] = []
+    const load = (id: string, fresh: boolean) => { asked.push(id + (fresh ? '!' : '')); const at = plan[id]!(fresh, c.now())
+      if (at === 'fail') return Promise.reject(new Error(id)); if (at === 'never') return new Promise(() => undefined)
+      return c.arrive(at).then(() => { ready.add(id) }) }
+    return {c, asked, go: () => bootBodies(Object.keys(plan), {load, ready: id => ready.has(id), wait: c.wait})}
+  }
+  it('a slow line: the bodies come within the first window and the stage opens on them', async () => {
+    const l = line({boy: () => 5000, father: () => 6000})
+    expect(await l.go()).toBe(true); expect(l.asked).toEqual(['boy', 'father'])
+  })
+  it('a stalled download is fetched afresh in the second window', async () => {
+    const l = line({boy: f => f ? 9000 : 'never', father: () => 1000})
+    expect(await l.go()).toBe(true); expect(l.asked).toEqual(['boy', 'father', 'boy!'])
+  })
+  it('a failed file is fetched again, and the second window does not fail at once', async () => {
+    let n = 0; const l = line({boy: () => (n++ ? 3000 : 'fail'), father: () => 500})
+    expect(await l.go()).toBe(true); expect(n).toBe(2)
+  })
+  it('a dead line: the code-built figures after both windows, about 12 s, never for ever', async () => {
+    const l = line({boy: () => 'never', father: () => 'never'})
+    expect(await l.go()).toBe(false); expect(l.c.now()).toBeLessThanOrEqual(12000)
   })
 })
 

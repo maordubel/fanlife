@@ -28,8 +28,9 @@ import {toHoodJob, walkableNear, type StoryJobPlan} from './job'
 import {MOMENTS, momentFlag} from './moments'
 import {layFinds} from './challenge/run'
 import {remembered} from './remember'
+import {STORY_WORDS} from './words'
 import {isCore} from './order'
-import {heistAhead, heistBeat, heistOf, isLead, isMonday, NEEDS, tableOpenFor, tableWho, streetAfter, tableFlag, wordFlag} from './heist'
+import {heistAhead, heistBeat, heistOf, isLead, isMonday, NEEDS, tableOpenFor, tableWho, streetAfter, tableFlag, versionOf, versionsFor, wordFlag, type HeistVersion} from './heist'
 import type {Mission, Offer, StoryEvent, StoryState} from './types'
 import {trackOfMission, withTrack} from './tracks'
 import {cardOf} from './script/cards'
@@ -42,6 +43,10 @@ const WAYS = new WeakMap<object, Way>()
 registerAskSource(nextMissions)
 
 export const planKey = (mission: string, approach: string): string => `${mission}/${approach}`
+/** a big night's plan as its version leaves him (`job.ts → stepsFor`): the same way, ending where the card says he was */
+export const versionPlanKey = (mission: string, approach: string, version: HeistVersion): string => `${planKey(mission, approach)}/${version}`
+/** the mission and way a plan key is for (a version's plan is still that way) */
+export const planWay = (key: string): string => key.split('/').slice(0, 2).join('/')
 
 /** the hood's level with every story plan in it, and where each plan's steps and things are */
 export type StoryLevel = {level: Level; plans: Readonly<Record<string, StoryJobPlan>>; picks: Readonly<Record<string, readonly number[]>>; /** stickers lying about the street whatever the mission: THE ALBUM's own, found in free roam (things.ts) */ free: readonly number[]}
@@ -62,6 +67,12 @@ export function storyLevel(base: Level): StoryLevel {
     const plan = toHoodJob(level, m, a.id), at = level.pickups.length
     level.steps.push(...plan.steps); level.pickups.push(...plan.pickups)
     plans[planKey(m.id, a.id)] = plan; picks[planKey(m.id, a.id)] = plan.pickups.map((_, i) => at + i)
+    // a big night outside the wall ends at the gate or the kiosk, never at the barrier (the version is known when he sets off)
+    if (heistOf(m.id)) for (const v of versionsFor(m.id)) if (v !== 'inside') {
+      const vp = toHoodJob(level, m, a.id, v), vat = level.pickups.length, k = versionPlanKey(m.id, a.id, v)
+      level.steps.push(...vp.steps); level.pickups.push(...vp.pickups)
+      plans[k] = vp; picks[k] = vp.pickups.map((_, i) => vat + i)
+    }
   }
   // stickers on the pavements: nobody sends him for them, he comes across them half way along the walks he is sent on
   const free: number[] = []
@@ -171,6 +182,18 @@ export function storyTalk(play: StoryPlay, who: PersonId): TalkScript {
   return {...base, start: 'table-again', nodes: {...base.nodes, later: {id: 'later', who, line: 'story.talk.later.line', next: null}, 'table-again': {id: 'table-again', who, line: 'story.heist.table.again', choices: [table, LATER]}}}
 }
 
+/**
+ * What the giver says when he comes back in the middle of it and asks: the short reminder, or, when the reminder is only
+ * a place or a thing ("The card."), the ask itself, so the next step is always said in a whole line. Measured on the
+ * English source, so every language answers with the same line.
+ */
+export function reminderKey(s: Pick<StoryState, 'flags' | 'keeps'>, id: string): string {
+  const again = `story.m.${id}.again`, offer = `story.m.${id}.offer`, ask = STORY_WORDS[offer] ?? ''
+  const words = (STORY_WORDS[again] ?? '').split(/\s+/).filter(Boolean).length
+  // only a person's own ask can be said again: a narrated opening is not theirs to repeat
+  return words <= 2 && ask.startsWith('“') ? remembered(s, offer) : again
+}
+
 function storyTalkPlain(play: StoryPlay, who: PersonId): TalkScript {
   const later: TalkNode = {id: 'later', who, line: 'story.talk.later.line', next: null}
   // a big night ahead (heist.ts): the word in the street first, then the kitchen table's three questions
@@ -182,7 +205,7 @@ function storyTalkPlain(play: StoryPlay, who: PersonId): TalkScript {
   if (play.plan) {
     const m = missionById(play.plan.split('/')[0]!)!
     if (m.giver !== who) return idle(who)
-    return {who, start: 'a', nodes: {a: {id: 'a', who, line: `story.m.${m.id}.again`, choices: [{key: 'story.talk.carry-on', to: null}, {key: 'story.talk.drop', to: 'later', effect: 'story:drop'}]}, later}}
+    return {who, start: 'a', nodes: {a: {id: 'a', who, line: reminderKey(play.state, m.id), choices: [{key: 'story.talk.carry-on', to: null}, {key: 'story.talk.drop', to: 'later', effect: 'story:drop'}]}, later}}
   }
   // a big night's errands are offered from the kitchen table only (TableCard), never mixed into a person's other offers;
   // its lead (the step the night waits for) is the table person's own offer too, so the night is never only behind a card
@@ -264,7 +287,8 @@ export function applyEffect(run: HoodRun, sl: StoryLevel, play: StoryPlay, effec
   if (!effect?.startsWith('story:')) return {play, act: null}
   const [, what, a, b] = effect.split(':')
   if (what === 'accept' && a && b && !play.plan) {
-    const key = planKey(a, b), plan = sl.plans[key], m = missionById(a)
+    const v = heistOf(a) ? versionOf(play.state, a) : null, vk = v && v !== 'inside' ? versionPlanKey(a, b, v) : null
+    const key = vk && sl.plans[vk] ? vk : planKey(a, b), plan = sl.plans[key], m = missionById(a)
     if (!plan || !m) return {play, act: null}
     const state = acceptMission(play.state, a, b)
     const next: StoryPlay = {state, plan: key, choice: null, asked: false}

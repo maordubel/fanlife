@@ -39,8 +39,6 @@ export type StandRoute = {
   bed: string
   /** the one cue as he comes through the gate (components/clubs/life/sound.ts) */
   cue: string
-  /** the reel slot of this gate's entry film (cinema/reels.ts; plays only once the manifest lists it) */
-  film: string
   /** word keys: the stand's label on the glass, the aftermath line, the callback the next home night */
   label: string
   after: string
@@ -107,13 +105,13 @@ export function standRoute(club: string | null | undefined, stand: Stand, o: {en
   if (o.away) return {...standRoute(null, stand), label: `hood.route.label.${o.away}`, after: `hood.route.after.${o.away}`}
   const gate = (club ? CLUB_GATES[club]?.[stand] : undefined) ?? null, n = gate ? '.n' : ''
   if (stand === 'family') return {
-    stand, zone: 'touchline', gate, phase: 'dad-side', lift: STAND_CAMERA.family, bed: 'crowd-claps', cue: 'clap', film: 'gate-family',
+    stand, zone: 'touchline', gate, phase: 'dad-side', lift: STAND_CAMERA.family, bed: 'crowd-claps', cue: 'clap',
     label: `hood.route.label.family${n}`, after: `hood.route.after.family${n}`, callback: `hood.route.callback.family${n}`,
   }
   // the end: its number where recorded; otherwise its sourced name; otherwise "behind the goal"
   const named = !gate && !!o.endName
   return {
-    stand, zone: 'behind-goal', gate, phase: 'friends-side', lift: STAND_CAMERA.ultras, bed: 'crowd-real-build', cue: endCue(club), film: 'gate-ultras',
+    stand, zone: 'behind-goal', gate, phase: 'friends-side', lift: STAND_CAMERA.ultras, bed: 'crowd-real-build', cue: endCue(club),
     label: `hood.route.label.ultras${n || (named ? '.end' : '')}`, after: `hood.route.after.ultras${n}`, callback: `hood.route.callback.ultras${n}`,
   }
 }

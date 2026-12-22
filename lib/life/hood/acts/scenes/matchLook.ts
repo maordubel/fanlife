@@ -11,6 +11,8 @@ export const MATCH_LOOK = {
   water: '#3e809a',
   tongue: '#eb8586',
   paper: '#fff4dc',
+  onDark: '#ffffff',
+  onLight: '#000000',
   ink: '#202735',
   dusk: '#536785',
   morning: '#bcd6e2',

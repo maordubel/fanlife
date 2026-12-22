@@ -379,6 +379,21 @@
 ],
 "id": "lib:era-newspaper-front-fl2-kr"
 },
+"05a87684be3b2562": {
+"caption": "A group of women in white shirts take a selfie with a smartphone in an outdoor setting.",
+"people": 4,
+"faces": false,
+"action": "taking a photo",
+"place": "other",
+"era": "2020s",
+"mood": "joy",
+"avoid": [
+"football match",
+"stadium",
+"protest"
+],
+"id": "beat:job-5365ebf5-a509-45b8-b460-38ae70a1f6a6/supporters-taking-smartphone-photo-2b116bd2-6f6129becff26198"
+},
 "05abf6137130fa31": {
 "caption": "A white football jersey with a checkered pattern and black sponsor text BTB Be The Bank displayed on the front.",
 "people": 0,
@@ -1120,6 +1135,19 @@
 ],
 "id": "beat:job-21e2ae3d-342e-4a71-bd88-877538b803f2/eintracht-frankfurt-9544c9addbb0e566"
 },
+"0e2cb22ce5724361": {
+"caption": "A monochrome papercraft scene shows an old town at night with an arched bridge and stadium floodlights glowing in the distance.",
+"people": 1,
+"faces": false,
+"action": "person looking over town",
+"place": "city",
+"mood": "tension",
+"avoid": [
+"a daytime sunny tourist walk",
+"an indoor press conference"
+],
+"id": "beat:job-5365ebf5-a509-45b8-b460-38ae70a1f6a6/rooftops-at-night-with-stadium-0291355d-3a1ff6000b0a5166"
+},
 "0e446e783cbac218": {
 "caption": "Paper cutout artwork depicts a football match in a packed stadium with fans cheering.",
 "people": 11,
@@ -1715,6 +1743,19 @@
 ],
 "id": "lib:ppl-family-four-kr"
 },
+"17e0abc07c6b9e78": {
+"caption": "A layered papercraft artwork depicting an arched stone bridge over a turquoise river with small figures on the banks and bridge.",
+"people": 10,
+"faces": false,
+"action": "people relaxing by river",
+"place": "city",
+"mood": "calm",
+"avoid": [
+"a specific historical tourist riot",
+"a bridge construction documentary"
+],
+"id": "beat:job-5365ebf5-a509-45b8-b460-38ae70a1f6a6/people-relaxing-by-river-bridge-6f9b6453-7f27e096582d9e9f"
+},
 "17e42f1788c659de": {
 "caption": "A football club crest featuring a shield split red and black with white symbols and a football.",
 "people": 0,
@@ -1810,6 +1851,20 @@
 "players celebrating on the pitch"
 ],
 "id": "beat:job-79bbd741-811c-49a5-9ddb-d5de2abd88e9/1096-home-69bc33797703b320"
+},
+"18a538ce6ad96f5e": {
+"caption": "A crowd of supporters in a stadium bowl cheers under bright floodlights.",
+"people": 20,
+"faces": false,
+"action": "cheering",
+"place": "stadium",
+"mood": "joy",
+"avoid": [
+"grief",
+"defeat",
+"empty stadium"
+],
+"id": "beat:job-5365ebf5-a509-45b8-b460-38ae70a1f6a6/supporters-cheering-in-stadium-bowl-b4ebcbe8-886c8246fa7d5902"
 },
 "18acc6dfe74a4b69": {
 "caption": "An illustrated vintage document features a football player kicking a ball with decorative headers and a signature at the bottom.",
@@ -1988,6 +2043,18 @@
 "live match action"
 ],
 "id": "beat:job-10b046ba-e799-4336-a23e-f46760b1a7e9/42074476-6c0723d77fc31589"
+},
+"1a6de2e4124d81d1": {
+"caption": "A papercraft diorama depicts an empty football pitch with a goal net and stands under a cloudy sky.",
+"people": 0,
+"faces": false,
+"place": "pitch",
+"mood": "calm",
+"avoid": [
+"a crowded cup final celebration",
+"a nighttime concert event"
+],
+"id": "beat:job-5365ebf5-a509-45b8-b460-38ae70a1f6a6/soccer-field-in-paper-diorama-6a68182d-a347582888b54ac6"
 },
 "1a6e138d871c0173": {
 "caption": "A vintage newspaper clipping displaying a headline about a football match result between Celtic and Rangers.",
@@ -4086,6 +4153,20 @@
 ],
 "id": "beat:job-4757e726-729d-4fbc-9011-5287d858d416/fc-rapid-1923-2acfc80d4ba32547"
 },
+"371b88b13622e515": {
+"caption": "A group of football players stands in a huddle on a pitch under a dramatic, cloudy sky.",
+"people": 15,
+"faces": false,
+"action": "huddling",
+"place": "pitch",
+"mood": "tension",
+"avoid": [
+"celebration",
+"victory",
+"sunny day"
+],
+"id": "beat:job-5365ebf5-a509-45b8-b460-38ae70a1f6a6/soccer-players-huddled-on-pitch-932093bb-0f31b2e4a331fcdd"
+},
 "373360d40b2a5292": {
 "caption": "A blurred close-up of a football club crest on a red and black background.",
 "people": 0,
@@ -4982,6 +5063,19 @@
 "historical travelogue"
 ],
 "id": "beat:common/tr-page-turn-b-n"
+},
+"44bce6dea9dcb41b": {
+"caption": "A papercraft bedside table holds a vintage hotel key and a matchbook against a backdrop of a stadium.",
+"people": 0,
+"faces": false,
+"action": "hotel key resting on table",
+"place": "room",
+"era": "1970s",
+"mood": "calm",
+"avoid": [
+"prison bars: never for a transfer or a signing"
+],
+"id": "beat:job-5365ebf5-a509-45b8-b460-38ae70a1f6a6/vintage-hotel-key-on-table-a172e15f-af0aa8489073af2f"
 },
 "44fc5c810b77ad50": {
 "caption": "Two framed 3D paper-cut artworks depicting a football stadium filled with fans holding a banner reading 'The Rising Sun Over Europe'.",
@@ -7048,6 +7142,19 @@
 "a professional musician"
 ],
 "id": "lib:ppl-drummer-kr"
+},
+"62df8503629d99da": {
+"caption": "A papercut illustration of a football player in a white shirt with a red sash flexing his arms in celebration before a crowd and camera.",
+"people": 5,
+"faces": false,
+"action": "player celebrating to camera",
+"place": "stadium",
+"mood": "joy",
+"avoid": [
+"a player sitting injured on the turf",
+"a referee handing out bookings"
+],
+"id": "beat:job-5365ebf5-a509-45b8-b460-38ae70a1f6a6/soccer-player-celebrating-on-pitch-b43d8b16-e635e6cb71a0a377"
 },
 "630cd674376ad797": {
 "caption": "Footballers in white and blue kits celebrate a goal on the pitch in an empty stadium.",
@@ -9715,6 +9822,19 @@
 "avoid": "live match action: graphic crest only",
 "id": "beat:job-4e8a30ef-da94-4800-88af-6895c5156986/asteras-tripoli-fc01b2f430deea7f"
 },
+"89010ad3760c03c7": {
+"caption": "The official circular badge of HŠK Zrinjski Mostar featuring a red and white checkered shield and floral wreath.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "defiance",
+"text": "HRVATSKI ŠPORTSKI KLUB MOSTAR ZRINJSKI 1905",
+"avoid": [
+"live match photos",
+"crowd celebrations"
+],
+"id": "beat:job-5365ebf5-a509-45b8-b460-38ae70a1f6a6/zrinjski-mostar-be7c4ef2d4904057"
+},
 "8908ce0ba13df3eb": {
 "caption": "A man in a suit stands facing away while holding files.",
 "people": 1,
@@ -9996,6 +10116,18 @@
 "warm weather training"
 ],
 "id": "beat:common/training-rain-kr"
+},
+"8d811951986388a9": {
+"caption": "A papercut crest featuring a red and white checkered shield with a red diagonal sash, surrounded by laurel leaves and a ribbon.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"avoid": [
+"a live match action shot",
+"a player signing a contract"
+],
+"id": "beat:job-5365ebf5-a509-45b8-b460-38ae70a1f6a6/red-checkerboard-paper-cut-shiel-748f0911-de7b23d1552ca925"
 },
 "8da07f536c3ad132": {
 "caption": "A layered paper emblem features a green three-leaf shamrock framed by concentric green and black rings.",
@@ -10642,6 +10774,19 @@
 ],
 "id": "beat:job-5365ebf5-a509-45b8-b460-38ae70a1f6a6/paper-cut-sports-locker-room-dio-96d0aa68-2dff39e5c2ca0917"
 },
+"96c0a59cfaeae719": {
+"caption": "A simple black outline of a circle on a pale cream background with tiny text in the centre.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"text": "Zrinjski Mono",
+"avoid": [
+"real match action",
+"stadium views"
+],
+"id": "beat:job-5365ebf5-a509-45b8-b460-38ae70a1f6a6/zrinjski-crest-mono-512-0f8322beecd4f106"
+},
 "97b34dd85e34451d": {
 "caption": "A green short-sleeved football shirt with white details and sponsor text laid flat.",
 "people": 0,
@@ -10896,6 +11041,20 @@
 "dismemberment"
 ],
 "id": "lib:pup-old-man-kr"
+},
+"9cae96f9acf63d8f": {
+"caption": "A person in a dark coat stands on a terrace looking out at a stadium filled with spectators.",
+"people": 1,
+"faces": false,
+"action": "watching",
+"place": "terrace",
+"mood": "calm",
+"avoid": [
+"protest",
+"riot",
+"empty stadium"
+],
+"id": "beat:job-5365ebf5-a509-45b8-b460-38ae70a1f6a6/supporter-on-stadium-terrace-0f5b3855-f0c0a52fdb81ff89"
 },
 "9cdeed86cc199c4c": {
 "caption": "An illustrated football spins rapidly with stylized motion lines and red graphic accents.",
@@ -12430,6 +12589,19 @@
 ],
 "id": "beat:hapoel-tel-aviv-1999-00/collage-certificate-scarf"
 },
+"b22e95bb7a063d7d": {
+"caption": "A papercraft airport terminal interior shows a crowd walking toward large windows with airplanes visible outside.",
+"people": 20,
+"faces": false,
+"action": "walking through terminal",
+"place": "other",
+"mood": "tension",
+"avoid": [
+"prison bars: never for a transfer or a signing",
+"players arriving at the stadium"
+],
+"id": "beat:job-5365ebf5-a509-45b8-b460-38ae70a1f6a6/supporters-walking-through-airpo-154db03e-c81a8e34f4d9a214"
+},
 "b23190062a839d58": {
 "caption": "A yellow and blue shield crest depicts a muscular mythological figure carrying a massive stone.",
 "people": 1,
@@ -12457,6 +12629,19 @@
 "historical photo"
 ],
 "id": "beat:job-79bbd741-811c-49a5-9ddb-d5de2abd88e9/leeds-united-e6a455269484ba86"
+},
+"b29ec9757c26fdbd": {
+"caption": "A papercraft model depicts a stadium exterior at night with floodlights illuminating a parked team bus.",
+"people": 15,
+"faces": false,
+"action": "team bus parked outside stadium",
+"place": "stadium",
+"mood": "tension",
+"avoid": [
+"prison bars: never for a transfer or a signing",
+"fans boarding a flight"
+],
+"id": "beat:job-5365ebf5-a509-45b8-b460-38ae70a1f6a6/team-bus-parked-outside-stadium-f136188d-dd81d068c0de9eda"
 },
 "b2b381d54f2c1051": {
 "caption": "Black and white portrait of a balding man with a stern expression wearing a suit and patterned necktie.",
@@ -13325,6 +13510,19 @@
 "crowd celebrations"
 ],
 "id": "beat:job-93e3cb56-36f1-4d33-8a2d-80d7653ccf8b/12075978-b08b633029b0df51"
+},
+"bc8c98b46f9d0842": {
+"caption": "A papercut illustration of a group of football players celebrating a goal on the pitch under floodlights in front of cheering fans.",
+"people": 10,
+"faces": false,
+"action": "players celebrating goal",
+"place": "stadium",
+"mood": "joy",
+"avoid": [
+"a referee showing a red card",
+"a silent training session"
+],
+"id": "beat:job-5365ebf5-a509-45b8-b460-38ae70a1f6a6/players-celebrating-goal-under-f-c65bb804-f625c325beb1c710"
 },
 "bc9ad63c2b2e977a": {
 "caption": "An illustrated supporter in a red jacket leaps vertically with arms raised.",
@@ -14409,6 +14607,30 @@
 ],
 "id": "beat:hapoel-tel-aviv-1999-00/stadium-model-overhead"
 },
+"ccbd85c81af0dac2": {
+"caption": "A plain white icon with the text Zrinjski App Icon in the center.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"text": "Zrinjski App Icon",
+"avoid": [
+"actual photograph of fans"
+],
+"id": "beat:job-5365ebf5-a509-45b8-b460-38ae70a1f6a6/zrinjski-app-icon-512-4d7909cb83457be1"
+},
+"ccc89abcb5e0173c": {
+"caption": "A plain circular crest outline with the text Zrinjski Crest inside.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"text": "Zrinjski Crest",
+"avoid": [
+"actual photograph of fans"
+],
+"id": "beat:job-5365ebf5-a509-45b8-b460-38ae70a1f6a6/zrinjski-crest-full-1024-34b54667f8985e21"
+},
 "cd28eb4b75376c5a": {
 "caption": "An extreme close-up of dark grey stadium concrete texture.",
 "people": 0,
@@ -14516,6 +14738,19 @@
 "black and white archival footage"
 ],
 "id": "beat:job-302cbed5-9ef4-4d42-a7c3-6969a933bdc2/20260621-180232-chatgpt-image-jun-21-2026-06-02-30-3b72c3e7e7610658"
+},
+"ce35f078560a9d66": {
+"caption": "A group of players in red kits practice on a field under a clear blue sky.",
+"people": 10,
+"faces": false,
+"action": "training",
+"place": "pitch",
+"mood": "calm",
+"avoid": [
+"match day",
+"stadium atmosphere"
+],
+"id": "beat:job-5365ebf5-a509-45b8-b460-38ae70a1f6a6/soccer-players-practicing-on-field-b699c7c7-3c2f0a3e9e7e8813"
 },
 "ce4b5d136063f220": {
 "caption": "A graphic collage styled like an investigation board with blank polaroid frames, red strings, and cutouts of football players.",
@@ -15029,6 +15264,18 @@
 "actual match highlights"
 ],
 "id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/hapoel-tel-aviv-8ba1b880f0d1cba6"
+},
+"d66671497d457504": {
+"caption": "A papercraft white and red sports scarf lies flat above a miniature group of supporters.",
+"people": 12,
+"faces": false,
+"action": "displaying sports scarf",
+"place": "other",
+"mood": "joy",
+"avoid": [
+"prison bars: never for a transfer or a signing"
+],
+"id": "beat:job-5365ebf5-a509-45b8-b460-38ae70a1f6a6/white-knitted-sports-scarf-isolated-f255e539-107e1508fd39990b"
 },
 "d67cf5bddb0e96fb": {
 "caption": "A young fan with painted cheeks jumps in the air with fists raised in celebration.",
@@ -18001,6 +18248,19 @@
 "referee whistle"
 ],
 "id": "beat:job-30727860-3e8b-4f77-879d-026a7cb8ac8d/05-touchline-wide-503b6d53aa528f4e"
+},
+"ff41334e1527d27a": {
+"caption": "A wide view of a football stadium at night with players gathered in the center circle.",
+"people": 20,
+"faces": false,
+"action": "pre-match lineup",
+"place": "stadium",
+"mood": "calm",
+"avoid": [
+"crowd cheering",
+"goal celebration"
+],
+"id": "beat:job-5365ebf5-a509-45b8-b460-38ae70a1f6a6/soccer-players-on-stadium-pitch-218fae9a-9fb1e842c249f343"
 },
 "ff455ee2c1ba5ece": {
 "caption": "A collection of green and white stickers featuring Celtic-themed symbols including a football, scarf, megaphone, and archway.",

@@ -32,12 +32,9 @@ import type { LifeState, LocationId } from '../types'
  */
 export type ChapterStage = 'A' | 'B' | 'C'
 
-import type { TransitionKey } from '@/lib/life/transitions'
 
 export type Bridge = {
-  /** a clip played over the game before the card — Maor's cuts, 30.9.2026 */
-  clip?: TransitionKey
-  /** a season documentary plays in place of the clip (A7) */
+  /** a season documentary plays before the card (A7) */
   docu?: boolean
   /** the big word on the card — a month, a year, a place */
   titleHe: string
@@ -113,7 +110,7 @@ export const CHAPTERS: readonly ChapterDef[] = [
     minute: MIN(15, 40),
     start: { location: 'home', spawn: 'start' },
     next: 'a4-shirt',
-    bridge: { clip: 'generic', titleHe: '1984', subHe: 'השכונה נהיית משחק', ms: 2600 },
+    bridge: { titleHe: '1984', subHe: 'השכונה נהיית משחק', ms: 2600 },
     anchorKey: '1986',
     hudDateHe: 'אביב 1984',
     playable: true,
@@ -139,7 +136,7 @@ export const CHAPTERS: readonly ChapterDef[] = [
     minute: MIN(9, 30),
     start: { location: 'bedroom', spawn: 'start' },
     next: 'a5-first',
-    bridge: { clip: 'generic', titleHe: 'ספטמבר 1985', subHe: 'פחית עם חריץ', ms: 2600 },
+    bridge: { titleHe: 'ספטמבר 1985', subHe: 'פחית עם חריץ', ms: 2600 },
     anchorKey: '1986',
     hudDateHe: 'תחילת ספטמבר 1985',
     playable: true,
@@ -155,7 +152,7 @@ export const CHAPTERS: readonly ChapterDef[] = [
     minute: MIN(13, 0),
     start: { location: 'bedroom', spawn: 'start' },
     next: 'a6-radio',
-    bridge: { clip: 'enter-stadium-a', titleHe: '28.9.1985', subHe: 'שבת · בית', ms: 2600 },
+    bridge: { titleHe: '28.9.1985', subHe: 'שבת · בית', ms: 2600 },
     anchorKey: '1985-yavne',
     hudDateHe: '28 בספטמבר 1985',
     playable: true,
@@ -171,7 +168,7 @@ export const CHAPTERS: readonly ChapterDef[] = [
     minute: MIN(14, 0),
     start: { location: 'home', spawn: 'start' },
     next: 'a7-week',
-    bridge: { clip: 'kobi-friends-road', titleHe: 'חורף 1985', subHe: 'שבת · חוץ', ms: 2600 },
+    bridge: { titleHe: 'חורף 1985', subHe: 'שבת · חוץ', ms: 2600 },
     anchorKey: '1985-bj',
     hudDateHe: '21 בדצמבר 1985',
     playable: true,
@@ -203,7 +200,7 @@ export const CHAPTERS: readonly ChapterDef[] = [
     minute: MIN(12, 35),
     start: { location: 'bedroom', spawn: 'start' },
     next: '1990',
-    bridge: { clip: 'take-ticket', titleHe: '1986', subHe: 'שבת', ms: 2400 },
+    bridge: { titleHe: '1986', subHe: 'שבת', ms: 2400 },
     anchorKey: '1986',
     entry: (state) => {
       // (Director V3 §11, 24.9.2026) the house key is no longer handed over on entry to

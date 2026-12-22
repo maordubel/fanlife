@@ -132,9 +132,11 @@ describe('the paced life', () => {
     expect(LINE_HOLDS).toEqual(paceLines())
     for (const [k, ix] of Object.entries(LINE_HOLDS)) { const [id, way] = k.split('/'), a = LIFE_MISSIONS.find(x => x.id === id)!.approaches.find(x => x.id === way)!
       for (const i of ix) expect(layoutOf(a).now, `${k} step ${i}`).toContain(i) }
-    // the two the review named: "Wrong gate, son" keeps the walk to the ground; "walk slowly the other way" keeps its walk
+    // the two the review named: "Wrong gate, son" keeps the walk to the ground (since 22.12.2026 every way of the promise
+    // ends at the ground, so the walk is its last step); "walk slowly the other way" keeps its walk
     const way = (id: string, w: string) => LIFE_MISSIONS.find(x => x.id === id)!.approaches.find(x => x.id === w)!
-    expect(way('the-promise', 'both-halves').steps).toContainEqual({do: 'reach', at: 'ground'})
+    expect(LIFE_MISSIONS.find(x => x.id === 'the-promise')!.converge).toEqual({do: 'reach', at: 'ground'})
+    expect(way('the-promise', 'both-halves').steps.at(-1)).toEqual({do: 'talk', who: 'neighbour', say: 'story.s.heist.the-promise.road'})
     expect(way('their-banner', 'the-decoy').steps).toContainEqual({do: 'reach', at: 'school'})
   })
   it('a PACE runs to its place: the place is a step after the last line to the one he walks with (challenge/run.ts → paceAfter; the last away day: the hand Dad takes, then the station)', () => {

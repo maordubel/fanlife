@@ -17,6 +17,7 @@ import {fitClub, type Fit} from '@/lib/life/rush/fit'
 import type {RushDoor} from '@/lib/life/rush/call'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
 import {readMatch} from '@/lib/life/universal/match'
+import awayDaysMaster from '@/content/generated/away-days-master.json'
 
 type Named = {name?: unknown; aliases?: unknown; role?: unknown; city?: unknown}
 
@@ -92,6 +93,17 @@ export function recordedDetails(data: Pick<ClubData, 'matches' | 'goals'>, names
   return out
 }
 
+/** Hapoel Tel Aviv's home ties played abroad (the away-days master: the designated home side, physically abroad, e.g. the
+ *  2002 UEFA Cup ties in Florence and Sofia): the day is a home row in the archive but not a night at the home ground */
+const HOME_ABROAD: Readonly<Record<string, ReadonlySet<string>>> = {
+  'hapoel-tel-aviv': new Set(((awayDaysMaster as unknown as {visits?: {playedOn?: string; designatedSide?: string; physicallyAbroad?: boolean}[]}).visits ?? [])
+    .filter(v => v.designatedSide === 'HOME' && v.physicallyAbroad && v.playedOn).map(v => v.playedOn!)),
+}
+const withVenue = (club: string, anchors: ArchiveRef[]): ArchiveRef[] => {
+  const abroad = HOME_ABROAD[club]
+  return abroad?.size ? anchors.map(a => (a.precision === 'day' && a.on && abroad.has(a.on) ? {...a, venue: 'neutral' as const} : a)) : anchors
+}
+
 export function rushView(data: ClubData): ClubArchiveView {
   const rival = approved(data.rivals as {status: string; confidence: number; value: Named}[] | null)[0]
   const ground = approved(data.stadiums as {status: string; confidence: number; value: Named}[] | null)
@@ -108,7 +120,7 @@ export function rushView(data: ClubData): ClubArchiveView {
       : null,
     // the pack's recorded home ground, else the ground the club's sourced world file names (two publishers, rule 100)
     ground: ground ? String(ground.name) : clubWorld(data.identity.id)?.ground?.name ?? null,
-    anchors: withRecordedMatch(data, lifeAnchors(data)),
+    anchors: withVenue(data.identity.id, withRecordedMatch(data, lifeAnchors(data))),
     recorded: recordedDetails(data, spellingsOf(data.identity.name, data.identity.id), data.identity.id),
   }
 }

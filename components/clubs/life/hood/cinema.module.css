@@ -1,5 +1,5 @@
 /* LIFE · CINEMA — the layer that plays the game as the screenplay book's film (rule life-cinema-layer).
-   Over the game, never in its way: pointer events pass through, except the inset's and the reel's own buttons.
+   Over the game, never in its way: pointer events pass through, except the inset's own button.
    Tokens only, logical properties only. Reduced motion: every cut is a held frame (no movement). */
 .cnLayer { position: absolute; inset: 0; pointer-events: none; z-index: 85; overflow: hidden; font-family: var(--lg-head); color: var(--lg-cream); }
 
@@ -98,11 +98,6 @@
 .cnGate[data-phase$='side'][data-done] .cnGateThing i:last-child { transform: translateX(30px); opacity: .4; }
 @keyframes cnPulse { to { transform: scale(1.04); } }
 @keyframes cnShake { 50% { transform: translateX(2px) scale(1.04); } }
-
-/* REEL — a transition video from the video chat (reels.ts): letterboxed, skippable after its first second */
-.cnReel { pointer-events: auto; position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; background: var(--life-scene-black); animation: cnFadeHold var(--cn-ms) ease both; }
-.cnReel video { inline-size: 100%; block-size: 100%; object-fit: cover; }
-.cnReel button { position: absolute; inset-block-start: calc(10px + var(--lg-safe-t)); inset-inline-end: 12px; min-block-size: 44px; min-inline-size: 64px; padding-inline: 14px; border-radius: 22px; border: 1px solid var(--lg-line); background: var(--lg-glass); color: var(--lg-cream-dim); letter-spacing: .14em; text-transform: uppercase; font-size: .75rem; }
 
 @keyframes cnFreeze { 0%, 88% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes cnFlash { from { opacity: .85; } to { opacity: 0; } }
