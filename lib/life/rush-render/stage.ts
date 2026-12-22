@@ -244,7 +244,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   const renderer = new THREE.WebGLRenderer({canvas, antialias: !lite && !realCity, powerPreference: 'high-performance'})
   // the sharpest the picture is ever drawn; the governor below draws it softer when frames run long (and back again)
   // a phone in a real city has its own ladder, above one drawn pixel per CSS pixel (look/sharp.ts)
-  const sharp = lite && realCity ? phoneCityLadder(window.devicePixelRatio, (navigator as Navigator & {deviceMemory?: number}).deviceMemory, gpuHurt() || (phone && quality === 'lite')) : null
+  const sharp = lite && realCity ? phoneCityLadder(window.devicePixelRatio, (navigator as Navigator & {deviceMemory?: number}).deviceMemory, gpuHurt()) : null
   const dprMax = sharp ? sharp.max : Math.min(window.devicePixelRatio || 1, realCity ? 1.25 : lite ? 1.25 : 1.75)
   renderer.setPixelRatio(dprMax * (sharp ? sharp.scales[sharp.start]! : 1))
   renderer.info.autoReset = false
