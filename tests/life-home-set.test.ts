@@ -1,5 +1,6 @@
 import {describe, expect, it} from 'vitest'
 import {homePlan, homeSetTown, onHomeFloor, roomAt} from '@/lib/life/hood/places/home'
+import {catSpot, dogBed} from '@/lib/life/hood/pets'
 
 const WALK = 11, door = {x: -WALK + 0.4, z: 6.5}, p = homePlan(door, WALK, true)
 const pavement = (x: number, z: number) => x >= -WALK + 0.5 && x <= -WALK + 3 && z >= door.z - 3 && z <= door.z + 3
@@ -29,5 +30,15 @@ describe('LIFE · the flat as the baked set: its own furniture is solid (places/
   it('still lets him walk from the pavement to every named spot with room for his body', () => {
     const from = {x: -WALK + 1.5, z: door.z}
     for (const [name, s] of Object.entries(p.spots)) expect(reach(from, s), name).toBe(true)
+  })
+  it('keeps the dog\'s bed floor (1.1 x 0.8 m) free beside the sofa and his way to it open', () => {
+    const b = dogBed(p), hit = p.things.filter(t => t.x0 < b.x + 0.55 && t.x1 > b.x - 0.55 && t.z0 < b.z + 0.4 && t.z1 > b.z - 0.4)
+    expect(hit.map(t => t.id)).toEqual([])
+    expect(reach({x: -WALK + 1.5, z: door.z}, b)).toBe(true)
+  })
+  it('leaves the cat her end of the sofa', () => {
+    const c = catSpot(p), sofa = p.things.find(t => t.id === 'sofa')!
+    expect(c.x > sofa.x0 && c.x < sofa.x1 && c.z > sofa.z0 && c.z < sofa.z1).toBe(true)
+    expect(p.things.filter(t => t.id.startsWith('set-') && c.x > t.x0 && c.x < t.x1 && c.z > t.z0 && c.z < t.z1)).toEqual([])
   })
 })

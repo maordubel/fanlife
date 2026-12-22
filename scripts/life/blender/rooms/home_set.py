@@ -418,7 +418,7 @@ frame('frame.hall', XH, XH + T, Y(1.1), Y(-1.1), 2.1, False)
 prop('sofa', X1 + 0.6, Y(-0.9), math.pi / 2, size=(2.4, 0.88, 0.86))                     # plan 'sofa': under the window
 throw = cotton('c.crochet', (0.8, 0.74, 0.62))
 box('sofa.throw', X1 + 0.18, X1 + 0.45, Y(-0.9) - 1.0, Y(-0.9) + 1.0, 0.78, 0.82, throw, bevel=0.02)       # over its back
-prop('pillows', X1 + 0.55, Y(-0.9) - 0.7, math.pi / 2, scale=0.55, z=0.42)
+prop('pillows', X1 + 0.55, Y(-0.9) + 0.7, math.pi / 2, scale=0.55, z=0.42)  # the street end: the window end is TUL's (pets.ts catSpot)
 prop('dresser', X1 + 0.42, Y(1.9), math.pi / 2, size=(1.3, 0.55, 0.9))                    # plan 'sideboard'
 prop('vase', X1 + 0.35, Y(1.6), 0, scale=0.8, z=0.9)
 prop('tea-set', X1 + 0.4, Y(2.2), math.pi / 2, scale=0.45, z=0.9)
@@ -779,7 +779,7 @@ box('hall.mirror', XH + 0.24, XH + 0.66, Y(1.1) - 0.014, Y(1.1) - 0.012, 1.14, 1
 cyl('cup.coffee', (DTX - 0.3, DTY + 0.1, 0.79), 0.035, 0.08, MATS['china'], seg=16)
 cyl('cup.coffee.in', (DTX - 0.3, DTY + 0.1, 0.826), 0.031, 0.002, mat('coffee', (0.12, 0.07, 0.04), 0.1), seg=16)
 cyl('ashtray', (X1 + 1.5, Y(-0.9) - 0.05, 0.02), 0.07, 0.03, mat('ashtray.glass', (0.6, 0.45, 0.25), 0.1, alpha=0.6), seg=16)
-box('knitting', X1 + 0.6, X1 + 0.85, Y(0.1) + 0.5, Y(0.1) + 0.75, 0.46, 0.5, mat('wool.knit', (0.7, 0.12, 0.14), 1.0), bevel=0.03)
+box('knitting', X1 + 0.6, X1 + 0.85, Y(-1.65), Y(-1.65) + 0.25, 0.46, 0.5, mat('wool.knit', (0.7, 0.12, 0.14), 1.0), bevel=0.03)
 for k in range(5):
     a = k * 1.25
     ob = bpy.data.objects.new(f'orange.{k}', bpy.data.meshes.new(f'orange.{k}'))

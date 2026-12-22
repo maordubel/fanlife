@@ -1,6 +1,7 @@
 """LIFE · pack the FAN LIFE store's baked set (shop_export.py's output, from the studio) for the game.
 
-  python3 scripts/life/blender/rooms/shop_pack.py <folder with shop-fanlife-*.png, *.glb, shop-fanlife.json>
+  python3 scripts/life/blender/rooms/shop_pack.py <folder with shop-fanlife-*.png, *.glb, shop-fanlife.json> [tag]
+  (tag home-flat packs the family flat's set, groups shell/furniture/dressing, the same way)
 
 Writes into public/life/blender/rooms/:
   shop-fanlife-lod0.glb, shop-fanlife-lod1.glb     meshopt by gltfpack (float UVs kept), what look/shopSet.ts loads
@@ -23,8 +24,10 @@ root = Path(__file__).resolve().parents[4]
 out = root / 'public/life/blender/rooms'
 out.mkdir(parents=True, exist_ok=True)
 GLTFPACK = os.environ.get('GLTFPACK', '/home/user/tools/gltf/node_modules/.bin/gltfpack')
-GROUPS, MAPS = ('shell', 'fixtures', 'goods'), ('albedo', 'light', 'normal', 'rough')
-meta = json.loads((SRC / 'shop-fanlife.json').read_text())
+TAG = sys.argv[2] if len(sys.argv) > 2 else 'shop-fanlife'
+GROUPS = {'shop-fanlife': ('shell', 'fixtures', 'goods'), 'home-flat': ('shell', 'furniture', 'dressing')}[TAG]
+MAPS = ('albedo', 'light', 'normal', 'rough')
+meta = json.loads((SRC / f'{TAG}.json').read_text())
 files = []
 
 
@@ -41,22 +44,23 @@ def yellow(im):
 
 
 for lod in (0, 1):
-    p = out / f'shop-fanlife-lod{lod}.glb'
+    p = out / f'{TAG}-lod{lod}.glb'
     subprocess.run([GLTFPACK, '-i', str(SRC / p.name), '-o', str(p), '-cc', '-kn', '-km', '-vtf'], check=True, stdout=subprocess.DEVNULL)
     rec(p)
 for g in GROUPS:
     for m in MAPS:
-        im = Image.open(SRC / f'shop-fanlife-{g}-{m}.png')
+        im = Image.open(SRC / f'{TAG}-{g}-{m}.png')
         im = im.convert('L') if m in ('light', 'rough') else im.convert('RGB')
         if m == 'albedo':
             y = yellow(im)
             assert y < 0.002, f'{g} albedo leans yellow: {y:.4f}'
         for px in (1024, 512):
-            p = out / f'shop-fanlife-{g}-{m}-{px}.webp'
+            p = out / f'{TAG}-{g}-{m}-{px}.webp'
             im.resize((px, px), Image.LANCZOS).save(p, 'WEBP', quality=90 if m == 'normal' else 84, method=6)
             rec(p)
-manifest = {'note': 'LIFE · the FAN LIFE store as one Blender set (scripts/life/blender/rooms/shop_set.py, shop_export.py), baked '
+WHAT = {'shop-fanlife': 'the FAN LIFE store (shop_set.py', 'home-flat': 'the family flat (home_set.py'}[TAG]
+manifest = {'note': f'LIFE · {WHAT}, shop_export.py) as one Blender set, baked '
                     f"at {meta['bake']} px on the studio and packed by shop_pack.py. The light maps are grey (rule 8).",
             'triangles': meta['lods'], 'bake': meta['bake'], 'samples': meta['samples'], 'files': files}
-(out / 'shop-fanlife.json').write_text(json.dumps(manifest, indent=1) + '\n')
+(out / f'{TAG}.json').write_text(json.dumps(manifest, indent=1) + '\n')
 print('packed', len(files), 'files', sum(f['bytes'] for f in files) // 1024, 'KB', json.dumps(meta['lods']))
