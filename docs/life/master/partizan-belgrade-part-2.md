@@ -15496,6 +15496,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.keep.cup-final-ticket`: “A cup final ticket”
 - `story.keep.cup-programme`: “The cup programme”
 - `story.keep.cup-ticket`: “A cup ticket”
+- `story.keep.dads-card`: “Dad’s season card”
 - `story.keep.dads-pace`: “The walk home at his pace”
 - `story.keep.dads-rail`: “His rail, under his name”
 - `story.keep.dead-radio`: “A dead radio of your own to listen to”

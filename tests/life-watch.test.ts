@@ -52,7 +52,7 @@ const CASES: readonly [club: string, kind: ShownMatch['kind'], why: string, fact
   ['hapoel-petah-tikva', 'great', 'final', 'hapoel-petah-tikva:r26-toto-final-ashdod', '2005-04-06', 'tsjKyhYGjWI'],
   ['aek-athens', 'chapter', 'her-seat', 'aek-athens:t-dh-2f0da084bfb2', '1981-11-22', 'aM1M2LBUPCI'],
   ['aek-athens', 'great', 'europe', 'aek-athens:t-dh-1facb0bd9728', '1992-10-21', 'QsXnKaatfdA'],
-  ['panathinaikos', 'chapter', 'away-abroad', 'panathinaikos:uefa-ev-4096', '1986-10-01', '4_EEFmfI9q4'],
+  ['panathinaikos', 'chapter', 'the-way-in', 'panathinaikos:greek-cup-final-1986', '1986-05-28', 'umk1pXcQcuM'],
   ['panathinaikos', 'great', 'final', 'panathinaikos:greek-cup-final-1995', '1995-04-19', 'LRm6HtnOfbw'],
   ['olympiacos', 'chapter', 'first-noise', 'olympiacos:a-m-1983-09-28-olympiacos-ajax', '1983-09-28', 'VLQwNXapYmY'],
   ['olympiacos', 'great', 'title', 'olympiacos:r26-title-aek-25', '2025-04-13', '5vopZWftp-I'],

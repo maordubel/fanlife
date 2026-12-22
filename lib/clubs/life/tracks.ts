@@ -54,9 +54,11 @@ export const TRACK_RECORDS: Readonly<Record<string, TrackStationRecord>> = {
   'aek-return-it': {night: n('1977-04-20', 'AEK Athens', 0, 1, 'Juventus', A(AEK + 'wave-auto.json')), films: [m('gBvlE6IqwPw')]},
   'aek-six-results': {night: n('2002-10-02', 'AEK Athens', 3, 3, 'Real Madrid', A(AEK + 'wave-auto.json')), films: [m('uHzfcMchnyg'), ours('_W-P6QSj3Fs')]},
 
-  'pao-circle': {night: n('1971-04-14', 'Crvena Zvezda', 4, 1, 'Panathinaikos', A(PAO + 'wave-auto.json')), films: [m('yO5ZCU9ZOmU'), ours('4PWugcU8r6U')]},
-  'pao-first-to-see': {night: n('1971-04-28', 'Panathinaikos', 3, 0, 'Crvena Zvezda', A(PAO + 'wave-auto.json')), films: [m('QEMxE54X5vQ'), ours('4PWugcU8r6U')]},
-  'pao-the-chair': {night: n('1971-06-02', 'Ajax', 2, 0, 'Panathinaikos', A(PAO + 'wave-auto.json')), films: [m('gPwWxwqmOXY')]},
+  // born 1978 (rule life-pao-born-1978): the 1971 spring is Dad's memory, so its films come only as labelled context
+  'pao-circle': {night: n('1985-03-06', 'IFK Göteborg', 0, 1, 'Panathinaikos', A(PAO + 'wave-auto.json')), films: [m('Q_Rm3i0jF3o'), ctx('gPwWxwqmOXY')]},
+  'pao-first-to-see': {night: n('1987-12-09', 'Panathinaikos', 5, 1, 'Honvéd', A(PAO + 'wave-auto.json')), films: [ctx('QEMxE54X5vQ')]},
+  'pao-the-chair': {night: n('1992-11-04', 'Juventus', 0, 0, 'Panathinaikos', A(PAO + 'wave-auto.json')), films: [ctx('q6osXPVz58Q')]},
+  'pao-dads-seat': {night: n('1995-11-22', 'Panathinaikos', 2, 0, 'AaB', A(PAO + 'wave-auto.json')), films: [ctx('i2y8uy2gx54')]},
   'pao-first-look': {night: n('2004-05-08', 'Panathinaikos', 3, 1, 'Olympiacos', A(PAO + 'wave-parity-2026-10-06.json')), films: [m('g048UokW2iI'), ours('4rdUKojVOiE')]},
   'pao-call-me': {night: n('2008-11-26', 'Inter', 0, 1, 'Panathinaikos', A(PAO + 'wave-auto.json')), films: [m('pZOWhTlmkac'), ours('qK2p4-7SC5U')]},
 
@@ -146,9 +148,11 @@ export const TRACK_FACTS: Readonly<Record<string, TrackFacts>> = {
   'aek-leaves-early': {scorers: [['Thomas Mavros', 8], ['Thomas Mavros', 65], ['Mimis Papaioannou', 82]]},
   'aek-return-it': {},
   'aek-six-results': {comp: 'UEFA Champions League', scorers: [['Vasilis Tsiartas', 6], ['Christos Maladenis', 25], ['Demis Nikolaidis', 28]]},
-  'pao-circle': {scorers: [['Aristidis Kamaras', 55]]},
-  'pao-first-to-see': {scorers: [['Antonis Antoniadis', 1], ['Antonis Antoniadis', 54], ['Aristidis Kamaras', 65]]},
+  'pao-circle': {scorers: [['Dimitrios Saravakos', 50]]},
+  'pao-first-to-see': {scorers: [['Evangelos Vlachos', 22], ['Evangelos Vlachos', 37], ['Konstantinos Antoniou', 55], ['Konstantinos Mavridis', 65], ['Kostas Batsinilas', 82]]},
+  // the row files the 1992 UEFA Cup night under the later competition's name, so no label is printed
   'pao-the-chair': {},
+  'pao-dads-seat': {comp: 'UEFA Champions League', scorers: [['Alexandros Alexoudis', 1], ['Georgios Georgiadis', 38]]},
   'pao-first-look': {comp: 'Greek Cup final'},
   'pao-call-me': {comp: 'UEFA Champions League', scorers: [['Josu Sarriegi', 69]]},
   'ata-first-page': {comp: 'European Cup Winners\' Cup', scorers: [['Oliviero Garlini', 39]]},
