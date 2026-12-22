@@ -8,6 +8,6 @@ export function tick(run:MarchRun,dt:number,dx:number,dy:number,fast:boolean):vo
 export function count(run:MarchRun):number
 export function retry(run:MarchRun):void
 export function ignite(run:MarchRun):void
-export const goal:number
+export declare const goal:number
 export function clamp(v:number,l:number,h:number):number
 export function follower(run:MarchRun,index:number):{x:number;y:number;d:number}
