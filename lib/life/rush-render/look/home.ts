@@ -190,6 +190,7 @@ void main() {`).replace('#include <map_fragment>', `#include <map_fragment>
     swap(m0, piece, {x, y, z, face, turn: ((x * 7.3 + z * 3.1) % 1 - 0.5) * 0.22, h: 0.92, w: 0.44, d: 0.48, ...(tint ? {tint, tintK: 0.8} : {})}) }
   const darkM0 = keep(std('#2a2622', {roughness: 0.7}))
   for (const b of p.things) {
+    if (b.id.startsWith('set-')) continue // the baked set draws its own furniture
     const m = furn(b.id, b.id === 'bed' || b.id === 'table' ? kit.wood : (WOOD[b.id] ?? kit.wood))
     if (b.id === 'tv') { // the set of the decade: a cabinet set, a CRT on a stand, a bigger CRT, a flat screen
       const tv = look.flat.tv, top = y + b.h, cx = (b.x0 + b.x1) / 2, zb = b.z0 + 0.05
@@ -270,6 +271,7 @@ void main() {`).replace('#include <map_fragment>', `#include <map_fragment>
   const fabric = keep(std('#917564', {roughness:.98}))
   const binding = keep(std(club, {roughness:.86}))
   for (const b of p.things) {
+    if (b.id.startsWith('set-')) continue
     if (b.id === 'sofa') {
       const pitch = (b.z1-b.z0-.32)/3
       for(let i=0;i<3;i++){
@@ -444,6 +446,8 @@ void main() {`).replace('#include <map_fragment>', `#include <map_fragment>
   const setP: Promise<boolean> = asset !== 'flat-il' || typeof window === 'undefined' ? Promise.resolve(false) : loadHomeSet(c.lite).then(k => {
     if (!k || gone) { k?.dispose(); return false }
     homeSet = k; k.group.position.set(p.wallX, y, p.door.z); scene.add(k.group); k.group.updateMatrixWorld(true)
+    { const v = new THREE.Mesh(keep(new THREE.PlaneGeometry(22, 22 * 624 / 1600)), keep(new THREE.MeshBasicMaterial({map: keep(new THREE.TextureLoader().load('/life/art/alley.webp', t => { t.colorSpace = THREE.SRGBColorSpace })), fog: false})))
+      v.name = 'home-set-view'; v.position.set(p.wallX - 17, y + 3.2, p.door.z + 1.5); v.rotation.y = Math.PI / 2; scene.add(v) }
     for (const m of [...k.group.children]) scene.attach(m)
     for (const o of kitTakes) o.removeFromParent()
     for (const w of low) w.m.visible = false

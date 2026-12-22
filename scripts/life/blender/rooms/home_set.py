@@ -220,10 +220,10 @@ def cement_tiles(name, a, b, size=0.25, rough=0.4):
     return m
 
 
-plaster('wall.living', (0.84, 0.76, 0.62), (0.78, 0.7, 0.57), (0.7, 0.66, 0.58), peel=-1.0)
-plaster('wall.room', (0.82, 0.76, 0.64), (0.76, 0.7, 0.58), (0.7, 0.66, 0.58), peel=-1.0)
-plaster('wall.kitchen', (0.9, 0.87, 0.78), (0.85, 0.82, 0.73), (0.7, 0.68, 0.62), peel=-1.0, dado=(1.45, (0.5, 0.63, 0.68)))
-plaster('wall.hall', (0.86, 0.8, 0.68), (0.8, 0.74, 0.62), (0.7, 0.66, 0.58), peel=-1.0)
+plaster('wall.living', (0.86, 0.83, 0.77), (0.81, 0.78, 0.72), (0.7, 0.66, 0.58), peel=-1.0)
+plaster('wall.room', (0.85, 0.82, 0.77), (0.8, 0.77, 0.72), (0.7, 0.66, 0.58), peel=-1.0)
+plaster('wall.kitchen', (0.9, 0.88, 0.83), (0.85, 0.83, 0.78), (0.7, 0.68, 0.62), peel=-1.0, dado=(1.45, (0.5, 0.63, 0.68)))
+plaster('wall.hall', (0.85, 0.82, 0.76), (0.8, 0.77, 0.71), (0.7, 0.66, 0.58), peel=-1.0)
 plaster('ceiling', (0.92, 0.9, 0.85), (0.88, 0.86, 0.8), (0.8, 0.78, 0.74), peel=-1.0)
 terrazzo('floor.terrazzo', (0.7, 0.67, 0.62), [(0.92, 0.9, 0.86), (0.3, 0.29, 0.28), (0.6, 0.56, 0.5), (0.5, 0.36, 0.3), (0.78, 0.75, 0.7), (0.22, 0.22, 0.24)], scale=95, rough=0.42)
 cement_tiles('floor.kitchen', (0.86, 0.85, 0.82), (0.55, 0.55, 0.54))
@@ -366,11 +366,11 @@ def window(k):
     g = box(f'win.glass.{k}', x - 0.005, x + 0.005, c - hw, c + hw, s0, s1, MATS['glass'])
     g.visible_shadow = False
     # the trisol behind the glass, two-thirds down: slats 5 cm with the light between them, the sky above
-    zt = s1 - (s1 - s0) * 0.55
+    zt = s0 + 0.02
     z = s1 - 0.02
     while z > zt:
         box(f'win.slat.{k}.{z:.2f}', X1 - T - 0.08, X1 - T - 0.06, c - hw, c + hw, z - 0.045, z, MATS['blind'])
-        z -= 0.055
+        z -= 0.085
     box(f'win.box.{k}', X1 - T - 0.12, X1 - T - 0.02, c - hw - 0.05, c + hw + 0.05, s1, s1 + 0.15, MATS['paint.white'])
     # sheer curtains either side, on a rod, gathered in folds
     cyl(f'win.rod.{k}', (X1 + 0.08, c, s1 + 0.12), 0.01, 2 * hw + 0.6, MATS['brass'], rot=(math.pi / 2, 0, 0), seg=8)
@@ -870,10 +870,10 @@ for r in range(3):
     box(f'bookcase.room.shelf.{r}', XH - 0.33, XH - 0.02, Y(-3.92), Y(-4.78), zz, zz + 0.02, MATS['walnut'])
     books(f'books.room.{r}', XH - 0.17, Y(-4.75), zz + 0.02, 12 - r * 3)
 box('box.games', XH - 0.3, XH - 0.04, Y(-4.75), Y(-4.35), 0.12 + 2 * 0.46 + 0.02, 0.12 + 2 * 0.46 + 0.1, mat('games', (0.7, 0.12, 0.1), 0.6), bevel=0.004)
-prop('ph:painted_wooden_chair_01', XH - 1.25, Y(-5.0), math.radians(150), size=(0.42, 0.42, 0.9), name='chair.clothes')
+prop('ph:painted_wooden_chair_01', X1 + 0.45, Y(-3.3), math.radians(-90), size=(0.42, 0.42, 0.9), name='chair.clothes')
 stripes_mat('shirt.club', (0.78, 0.08, 0.1), (0.95, 0.94, 0.9), 0.05, axis='X', rough=0.9)
-plane('clothes.shirt', 0.5, 0.6, MATS['shirt.club'], (XH - 1.25, Y(-5.0) + 0.05, 0.75), (math.radians(70), 0, math.radians(150)))
-plane('clothes.jeans', 0.36, 0.7, mat('denim', (0.18, 0.24, 0.4), 0.9), (XH - 1.25, Y(-5.0), 0.49), (0, 0, math.radians(150)))
+plane('clothes.shirt', 0.5, 0.6, MATS['shirt.club'], (X1 + 0.4, Y(-3.3), 0.75), (math.radians(70), 0, math.radians(-90)))
+plane('clothes.jeans', 0.36, 0.7, mat('denim', (0.18, 0.24, 0.4), 0.9), (X1 + 0.45, Y(-3.3), 0.49), (0, 0, math.radians(-90)))
 for k in range(9):  # his football cards spilled on the rug
     plane(f'card.{k}', 0.065, 0.09, img_mat('pst.' + os.path.basename(STK[(k * 2) % len(STK)]), STK[(k * 2) % len(STK)], rough=0.5),
           (X1 + 1.6 + rnd.uniform(-0.35, 0.35), Y(-4.85) + rnd.uniform(-0.3, 0.3), 0.012 + k * 0.0005), (0, 0, rnd.uniform(0, 6.28)))
@@ -925,7 +925,7 @@ wd.use_nodes = True
 wd.node_tree.nodes['Background'].inputs['Color'].default_value = (0.75, 0.8, 0.9, 1)
 wd.node_tree.nodes['Background'].inputs['Strength'].default_value = float(O.get('sky', 0.3))
 sun = bpy.data.lights.new('sun', 'SUN')
-sun.energy, sun.angle, sun.color = float(O.get('sunk', 16.0)), math.radians(1.0), (1.0, 0.8, 0.58)
+sun.energy, sun.angle, sun.color = float(O.get('sunk', 16.0)), math.radians(0.6), (1.0, 0.87, 0.72)
 so = bpy.data.objects.new('sun', sun)
 so.rotation_euler = (Vector((0.82, -0.22, -0.42)) * -1).to_track_quat('Z', 'Y').to_euler()
 COL.objects.link(so)
@@ -942,6 +942,11 @@ for k, at in (('living', ((X1 + XH) / 2, Y(0.1), CEIL - 1.08)), ('room', ((X1 + 
     po = bpy.data.objects.new(f'lamp.{k}', p)
     po.location = at
     COL.objects.link(po)
+    up = bpy.data.lights.new(f'lamp.up.{k}', 'POINT')
+    up.energy, up.color, up.shadow_soft_size = float(O.get('lampk', 35)) * 0.35, (1.0, 0.8, 0.58), 0.3
+    uo = bpy.data.objects.new(f'lamp.up.{k}', up)
+    uo.location = (at[0], at[1], CEIL - 0.25)
+    COL.objects.link(uo)
 
 # ------------------------------------------------------------------ cameras: the plates' and the game's own chase rig
 VIEWS = {
@@ -977,10 +982,12 @@ if O.get('export'):
     def grouping(n):
         if n.startswith('win.glass'):
             return 'glass'
+        if n.startswith('win.view'):
+            return 'front'  # the alley plate lights the bake; the game hangs the same plate behind the windows itself
         if n.startswith(('floor', 'ceiling', 'wall', 'skirt', 'win.', 'frame.', 'door.')):
             return 'shell'
         if n.startswith(('curtain', 'poster', 'pic.', 'pennant', 'cassette', 'scarf', 'sofa.throw', 'table.cloth', 'k.cloth', 'bed.cover',
-                         'k.calendar', 'framed', 'bulb')):
+                         'k.calendar', 'framed', 'bulb', 'sticker', 'card.', 'clothes.', 'homework', 'newspaper', 'balc.wash', 'k.towel', 'hall.jacket', 'hall.scarf', 'lace', 'rug', 'k.runner', 'k.mat')):
             return 'dressing'
         return 'furniture'
     shop_export.run(O, [], tag='home-flat', grouping=grouping, target={'shell': (14000, 7000), 'furniture': (90000, 38000), 'dressing': (30000, 14000)})

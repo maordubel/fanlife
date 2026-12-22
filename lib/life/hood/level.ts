@@ -10,7 +10,8 @@
  * The walkable world is the union of rects (`areas`); every mover is a function of time (`level.ts`). Club-agnostic:
  * the club arrives as its skin and its cast (first names only where the pack has them). No fact, date or score here.
  */
-import {homePlan} from './places/home'
+import {homePlan, homeSetTown} from './places/home'
+import {CLUB_TOWN} from '@/lib/life/flowArtSpec'
 import {schoolPlan, yardChildren} from './places/school'
 import {courtPlan} from './places/court'
 import {HALL, hallPlan} from './places/hall'
@@ -112,7 +113,7 @@ export function hoodLevel(club: HoodClub, seed: number): Level {
 
   for (const w of frontRows(plan, r)) standers.push({x: w.x, z: w.z, face: w.face, look: look(r, {kit: r() < 0.9, scarf: r() < 0.6}), role: 'fan'})
 
-  const flat = homePlan(door, walk)
+  const flat = homePlan(door, walk, homeSetTown(CLUB_TOWN[club.id]))
   // Every club shares the architecture. Only Tel Aviv can resolve the historic plates.
   const hall = hallPlan(crossings[2]!, sideW, side)
 
