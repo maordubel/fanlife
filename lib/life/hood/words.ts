@@ -110,7 +110,7 @@ const EN = {
   'hood.away.quarter.gate': 'Visitors’ gate', 'hood.away.quarter.gate.sub': 'One narrow door. They look at the ticket twice.',
   'hood.away.quarter.first': 'Their ground', 'hood.away.quarter.first.sub': 'The houses lean over the pitch. Every balcony is watching.',
   'hood.away.quarter.kept': 'Not yet.', 'hood.away.quarter.kept.sub': 'Visitors wait until the streets are clear.',
-  'hood.away.bowl.road': 'Two crowds, one road.', 'hood.away.bowl.road.sub': 'A barrier down the middle, and the concrete ahead.',
+  'hood.away.bowl.road': 'Two crowds, one road.', 'hood.away.bowl.road.sub': 'Barriers between you, and the concrete ahead.',
   'hood.away.bowl.gate': 'Your half of the bowl', 'hood.away.bowl.gate.sub': 'Up the ramp, and up again.',
   'hood.away.bowl.first': 'Half of it is yours.', 'hood.away.bowl.first.sub': 'The other half is a long way across the track.',
   'hood.away.europe.road': 'Stay together.', 'hood.away.europe.road.sub': 'They walk you from the station to the ground, between the barriers.',
