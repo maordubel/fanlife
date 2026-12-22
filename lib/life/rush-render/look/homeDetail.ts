@@ -25,11 +25,15 @@ export type InteriorCtx = {
 }
 
 /** the pieces built, by name: the test and the shots read it */
-export type InteriorBuilt = {pieces: string[]}
+export type InteriorBuilt = {pieces: string[]
+  /** what the flat made in Blender takes over when it arrives (`roomKit.ts`): the windows and their shutters, the kitchen's
+   *  tiles and sink, the painted contact shadows (the bake has the real ones) and the skirting */
+  kitTakes: THREE.Object3D[]}
 
 export function dressInterior(c: InteriorCtx): InteriorBuilt {
   const {plan: p, kit, std, keep, put, hang, cutWall, all, lite} = c
-  const pieces: string[] = []
+  const pieces: string[] = [], kitTakes: THREE.Object3D[] = []
+  const mark = () => c.scene.children.length, takeFrom = (m: number) => kitTakes.push(...c.scene.children.slice(m))
   const y = p.y, R = p.rooms, L = R.living, K = R.kitchen, H = R.hall, B = R.room
   const env = roomEnv()
   const mat = (hex: string, o: THREE.MeshStandardMaterialParameters = {}) => keep(std(hex, {roughness: 0.6, ...(env ? {envMap: env, envMapIntensity: 0.4} : {}), ...o}))
@@ -41,6 +45,7 @@ export function dressInterior(c: InteriorCtx): InteriorBuilt {
   /* the windows: a frame and a cross bar round each pane, and the town's shutters */
   const frameM = mat(kit.window === 'trisim' || kit.window === 'louvre' ? '#e8e4da' : '#f1efe8', {roughness: 0.5})
   const shutterM = kit.window === 'louvre' ? mat('#4e6b57', {roughness: 0.7}) : kit.window === 'leaf' ? mat('#5d4632', {roughness: 0.75}) : mat('#8a7a64', {roughness: 0.8})
+  const windowsAt = mark()
   for (const id of ['living', 'kitchen', 'room'] as const) {
     const q = R[id], zc = (q.z0 + q.z1) / 2, x = q.x0 + 0.02, y0 = y + 1.0, y1 = y + 2.1, z0 = zc - 0.7, z1 = zc + 0.7
     const bar = (r: Rect, a: number, b: number) => hang(put(frameM, r, a, b))
@@ -63,6 +68,7 @@ export function dressInterior(c: InteriorCtx): InteriorBuilt {
     }
     pieces.push(`window-${kit.window}`)
   }
+  takeFrom(windowsAt)
 
   /* the oil-painted dado, to a child's shoulder, round the living room and the hall (the kitchen keeps its own) */
   if (kit.walls.dado && kit.walls.dadoH > 0) {
@@ -79,6 +85,7 @@ export function dressInterior(c: InteriorCtx): InteriorBuilt {
   }
 
   /* the kitchen's tiles behind the stove and the worktop */
+  const kitchenAt = mark()
   { const tile = kit.kitchen.tile, kind = tile === 'zellige' ? 'zellige' : tile === 'brick' ? 'tile-brick' : 'tile-square'
     const tint = tile === 'zellige' ? '#3f7a86' : tile === 'band' ? '#f0ece2' : '#f2efe8'
     const tm = keep(surfaceMaterial(std, kind, tint, {lite, repeat: [8, 2], scale: 0.7}))
@@ -94,9 +101,11 @@ export function dressInterior(c: InteriorCtx): InteriorBuilt {
       put(chrome, {x0: st.x0 + 0.04, x1: st.x0 + 0.24, z0: sz + 0.22, z1: sz + 0.26}, top + 0.27, top + 0.3)
       if (!lite) for (let k = 0; k < 4; k++) put(cream, {x0: st.x0 + 0.2 + k * 0.05, x1: st.x0 + 0.21 + k * 0.05, z0: sz - 0.32, z1: sz - 0.08}, top, top + 0.2)
       pieces.push('sink') } }
+  takeFrom(kitchenAt)
 
   /* contact: a soft shadow on the floor under every piece of furniture, and the skirting where the floor meets the wall
      (terrazzo skirting round the Mediterranean, a painted board in the north) — what makes a box stand on a floor */
+  const contactAt = mark()
   if (typeof document !== 'undefined') {
     const cv = document.createElement('canvas'); cv.width = cv.height = 64; const g = cv.getContext('2d')
     if (g) { const gr = g.createRadialGradient(32, 32, 4, 32, 32, 32); gr.addColorStop(0, 'rgba(0,0,0,0.55)'); gr.addColorStop(0.6, 'rgba(0,0,0,0.3)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64)
@@ -116,6 +125,7 @@ export function dressInterior(c: InteriorCtx): InteriorBuilt {
     ]
     for (const r of runs) put(skirt, r, y, y + hgt)
     pieces.push('skirting') }
+  takeFrom(contactAt)
 
   /* the radio of the decade on the sideboard, beside the family's albums */
   if (sb) {
@@ -204,5 +214,5 @@ export function dressInterior(c: InteriorCtx): InteriorBuilt {
         : turned(new THREE.CylinderGeometry(0.22, 0.22, 0.22, 20, 1, true), mat('#d9cfbd', {roughness: 1, emissive: new THREE.Color('#e2b69c'), emissiveIntensity: 0.35, side: THREE.DoubleSide}), lx, top - 0.71, lz)
       hang(shade); pieces.push(kit.lamp) }
   }
-  return {pieces}
+  return {pieces, kitTakes}
 }

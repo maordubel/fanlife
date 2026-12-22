@@ -11,6 +11,7 @@
  * Pure: numbers only. The level lays its floor from this; `rush-render/look/shop.ts` builds it.
  */
 import {followLens, type FollowLens, type Offset, type Rect} from './lens'
+import {SET, SET_AT, SET_SLOTS, SET_THINGS, setFrame, type SetSlot} from './shopSet'
 
 export type ShopId = 'club' | 'fanlife'
 export type ShopRoom = 'entrance' | 'floor' | 'heritage' | 'counter' | 'fitting'
@@ -37,6 +38,10 @@ export type ShopPlan = {
   /** the older fan of the heritage corner (GOLD §18, §19 "touches fabric, recognizes verified item"): at the ticket case, a hand on the glass */ elder: {x: number; z: number; face: number; work: {x: number; z: number; y: number}}
   ceiling: number
   y: number
+  /** the FAN LIFE store: the Blender set stands here (look/shopSet.ts), turned to run in from the front */ set?: {x: number; turn: number}
+  /** where he can walk and the lens may go: the set's own walls, inside the lot */ inner?: Rect
+  /** where the shop's customers browse (the characters stand there; clear of the lanes' middles) */ browse?: {x: number; z: number; face: number}[]
+  /** the goods' places, world metres (hood/shopSlots.ts reads them; at most 44) */ slots?: (Omit<SetSlot, 'stand'> & {stand: {x: number; z: number}})[]
 }
 
 /** the bible's footprints (§18): entrance 5×4, floor 9×7, fitting 3×3, counter 5×3, heritage 5×4 — one interior 13 × 15 m */
@@ -82,6 +87,9 @@ export function shopPlan(id: ShopId, x0: number, frontZ: number, dir: 1 | -1): S
     T('counter', 'counter', 5.6, 9.4, E + F + 1.3, E + F + 2.1, 1.05),
     T('fit-seat', 'bench', 12, 12.6, 11.8, 13, .47),
     T('booth-w', 'booth', 10.0, 10.15, E + F + 0.6, D - 0.2, 2.2), T('booth-back', 'booth', 10.0, W - 0.2, D - 0.35, D - 0.2, 2.2),
+    // the walls' own fittings (rule life-visual-target §4; the room's Blender kit, scripts/life/blender/rooms/shop.py): the
+    // shelves of folded shirts either side of the way in, the ball shelf between the mirror and the booth
+    T('piles-l', 'shelf', 0.16, 0.56, 1.3, 3.9, 2.2), T('piles-r', 'shelf', W - 0.56, W - 0.16, 1.3, 4.2, 2.2), T('balls', 'shelf', W - 0.5, W - 0.16, 9.95, 11.45, 2.2),
   ]
   const at: Record<ShopUse, [number, number]> = {
     window: [1.8, 1.6], door: [5.6, 0.5], display: [4.0, 3.5], sign: [7.4, 1.0], bench: [10.4, 2.2],
@@ -98,7 +106,38 @@ export function shopPlan(id: ShopId, x0: number, frontZ: number, dir: 1 | -1): S
   const stands = [{...P(1.8, 0.7), face: outward}, {...P(11.2, 0.7), face: outward}, {...P(4.0, 2.6), face: inward}]
   const lot = R(0, W, 0, D)
   const floor: Rect[] = [R(SHOP.wide / 2 - 1.25 - SHOP.door / 2, SHOP.wide / 2 - 1.25 + SHOP.door / 2, -0.8, 0.4), R(0.2, W - 0.2, 0.2, D - 0.2)]
-  return {id, lot, frontZ, door: {...P(5.25, 0), w: SHOP.door}, dir, rooms, floor, things, spots, hooks, stands, clerk: {...P(island, E + 4.05), face: outward, work: {...P(island, E + 3.25), y: SHOP.y + 0.9}}, elder: (() => { const at = P(3.9, D - 0.95), work = P(3.05, D - 0.65); return {...at, face: Math.atan2(work.x - at.x, work.z - at.z), work: {...work, y: SHOP.y + 1.05}} })(), ceiling: SHOP.ceiling, y: SHOP.y}
+  const plan: ShopPlan = {id, lot, frontZ, door: {...P(5.25, 0), w: SHOP.door}, dir, rooms, floor, things, spots, hooks, stands, clerk: {...P(island, E + 4.05), face: outward, work: {...P(island, E + 3.25), y: SHOP.y + 0.9}}, elder: (() => { const at = P(3.9, D - 0.95), work = P(3.05, D - 0.65); return {...at, face: Math.atan2(work.x - at.x, work.z - at.z), work: {...work, y: SHOP.y + 1.05}} })(), ceiling: SHOP.ceiling, y: SHOP.y}
+  return id === 'fanlife' ? onSet(plan, x0, frontZ, dir) : plan
+}
+
+/**
+ * The FAN LIFE store laid out as its Blender set (places/shopSet.ts, scripts/life/blender/rooms/shop_set.py): a narrow
+ * shop 6.6 × 11 m inside the lot, its door on the plan's door. Every bible prop keeps its id and use, moved to where the
+ * set has it; the fixtures he walks round, the hooks, stands, clerk and elder, and the goods' slots come from the set.
+ */
+function onSet(p: ShopPlan, x0: number, frontZ: number, dir: 1 | -1): ShopPlan {
+  const f = setFrame(x0, frontZ, dir), y = SHOP.y
+  const P = (sx: number, sy: number) => ({x: f.X(sx), z: f.Z(sy)})
+  const inner = f.rect(0.14, SET.W - 0.05, 0.1, SET.L - 0.05)
+  const things: ShopThing[] = SET_THINGS.map(t => ({...f.rect(t.x0, t.x1, t.y0, t.y1), id: t.id, kind: t.kind, h: t.h}))
+  const spots: ShopSpot[] = p.spots.map(s => { const at = SET_AT[s.use]; return at ? {...s, ...P(at[0], at[1])} : s })
+  const rooms: Record<ShopRoom, Rect> = {
+    entrance: f.rect(0.14, SET.W - 0.05, 0.1, 1.9), floor: f.rect(0.14, SET.W - 0.05, 1.9, 8.2), heritage: f.rect(0.14, 1.85, 8.2, SET.L - 0.05),
+    counter: f.rect(1.85, 5.3, 8.2, SET.L - 0.05), fitting: f.rect(5.3, SET.W - 0.05, 8.2, SET.L - 0.05),
+  }
+  const slots = SET_SLOTS.map(s => ({...s, ...P(s.x, s.y), y: y + s.z, face: f.yaw(s.face), stand: P(s.stand.x, s.stand.y)}))
+  const hooks = SET_SLOTS.filter(s => s.kind === 'hang').map(s => ({...P(s.x, s.y), face: f.yaw(s.face)}))
+  const out = f.yaw(Math.PI), inw = f.yaw(0)
+  const stands = [{...P(1.2, 0.35), face: out}, {...P(SET.W - 1.2, 0.35), face: out}, {...P(3.78, 6.55), face: inw}]
+  // the clerk folds stock at the table by the way in (GOLD §21), on its window side, clear of the lane
+  const work = P(1.4, 4.3), at = P(0.82, 4.3), eAt = P(1.0, 9.2), eWork = P(0.2, 9.2)
+  const door = P((SET.door[0] + SET.door[1]) / 2, 0)
+  const browse = [{...P(4.75, 2.3), face: f.yaw(Math.PI / 2)}, {...P(2.8, 4.7), face: f.yaw(-Math.PI / 2)}, {...P(3.78, 7.6), face: f.yaw(Math.PI)}]
+  return {...p, inner, rooms, things, spots, hooks, stands, slots, browse, set: f.place, door: {...door, w: SET.door[1] - SET.door[0]},
+    floor: [f.rect(SET.door[0], SET.door[1], -0.8, 0.4), inner],
+    clerk: {...at, face: f.yaw(Math.PI / 2), work: {...work, y: y + 0.9}},
+    elder: {...eAt, face: Math.atan2(eWork.x - eAt.x, eWork.z - eAt.z), work: {...eWork, y: y + 1.6}},
+    ceiling: SET.H}
 }
 
 const inside = (q: Rect, x: number, z: number) => x >= q.x0 && x <= q.x1 && z >= q.z0 && z <= q.z1
@@ -115,7 +154,7 @@ export function shopUse(p: ShopPlan, x: number, z: number): ShopSpot | null {
 
 /** the one lens inside a shop (rule life-one-lens-at-home): from the street's side, high over the cut front, following him */
 export const SHOP_LENS: Offset = {dx: 0.5, dy: 2.9, dz: 4.8, look: 1.25, fov: 62}
-export const shopKeep = (p: ShopPlan): Rect => ({x0: p.lot.x0 + 0.5, x1: p.lot.x1 - 0.5, z0: p.lot.z0 + 0.5, z1: p.lot.z1 - 0.5})
+export const shopKeep = (p: ShopPlan): Rect => { const r = p.inner ?? p.lot; return {x0: r.x0 + 0.5, x1: r.x1 - 0.5, z0: r.z0 + 0.5, z1: r.z1 - 0.5} }
 export function shopLens(p: ShopPlan, at: {x: number; z: number}, far = 1): FollowLens {
   const o = p.dir > 0 ? {...SHOP_LENS, dz: -SHOP_LENS.dz} : SHOP_LENS
   return followLens(shopKeep(p), p.y, at, o, far)
