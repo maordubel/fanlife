@@ -1,44 +1,5 @@
 # LIFE — THE MASTER SCRIPT · Olympiacos · part 2
 
-### 10 March 2013 · title · Olympiacos beat AEK Athens 3-0 at home to clinch the league title
-
-- **Source:** Olympiacos clinches Greek title (Hurriyet Daily News, https://hurriyetdailynews.com/olympiacos-clinches-greek-title-42743)
-- **YouTube (the match):** no recorded link of this match.
-- **Our film about the club (not about this night):** https://www.youtube.com/watch?v=-ozy76t1ByM — “Three Goals Down at Home. Then They Won the Whole Thing.” (recorded in `scripts/football-stories/channel/olympiacos-2023-24/youtube.json`)
-
-#### The build-up · the title · age 36 · night
-
-> **HOOK (countdown):** *Seven days to go. Six. Five. Four. Three…*
-> *All week the street talks about one thing: the title.*
-> *Nobody to ring. It doesn’t matter. A night like this, you go anyway.*
-> *10 March 2013. The kind of night people talk about for years.*
-
-- **Pay in, and take one photo of the night** — mini-game: `one-exposure` (needs 3 coins)
-  - Your door. Then the corner, scarves already out. Then the kiosk, the paper under your arm. Then the gate, the steps, the stand.
-  - One frame left on the roll. You wait for the moment.
-  - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
-  - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for the title.” · the life remembers `gn-watch` = olympiacos-r26-title-aek-13 · the life remembers `gn-day:olympiacos-r26-title-aek-13` = 1:1 · the life remembers `gn-age:olympiacos-r26-title-aek-13` = 36 · the life remembers `gn-with:olympiacos-r26-title-aek-13` = alone · the life remembers `gn-in:olympiacos-r26-title-aek-13` = one-exposure · -3 coins · keeps “Your ticket stub: Olympiacos beat AEK Athens 3-0 at home to clinch the league title” in the Box
-
-- **Run for the last bus** — mini-game: `last-bus` (needs 1 coins)
-  - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
-  - The last bus, standing room only, scarves out of every window.
-  - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
-  - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = olympiacos-r26-title-aek-13 · the life remembers `gn-day:olympiacos-r26-title-aek-13` = 1:1 · the life remembers `gn-age:olympiacos-r26-title-aek-13` = 36 · the life remembers `gn-with:olympiacos-r26-title-aek-13` = alone · -1 coins
-
-- **Stay in with the radio** — mini-game: `radio-dial`
-  - Your kitchen. The radio, the dial, the door left open to the street.
-  - The dial between two stations until the voice comes clear.
-  - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
-  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = olympiacos-r26-title-aek-13 · the life remembers `gn-day:olympiacos-r26-title-aek-13` = 1:1 · the life remembers `gn-age:olympiacos-r26-title-aek-13` = 36 · the life remembers `gn-with:olympiacos-r26-title-aek-13` = alone
-
-- **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
-  - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
-  - A hundred others without tickets, reading the game off the roar.
-  - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
-  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = olympiacos-r26-title-aek-13 · the life remembers `gn-day:olympiacos-r26-title-aek-13` = 1:1 · the life remembers `gn-age:olympiacos-r26-title-aek-13` = 36 · the life remembers `gn-with:olympiacos-r26-title-aek-13` = alone
-
 #### The morning after · the title · age 36 · morning
 
 > **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*

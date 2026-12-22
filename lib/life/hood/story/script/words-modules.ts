@@ -158,7 +158,7 @@ export const MODULE_WORDS: Record<string, string> = {
     c: '“That’s mine. Look at the name.”', cc: {check: 'Ask if he’s all right', walk: 'Walk on'},
     after: 'People remember what you actually did.',
     s: {return: '“Thanks. My dad’s. Thanks.”', beside: '“Easy. We’re going. Come on.”'}}),
-  ...ch('ul04-shove', {title: 'One shove too many', offer: 'A shove, then space between people. A steward is looking over.', again: 'Outside the ground.', done: 'Still in one piece. You know where you stood.',
+  ...ch('ul04-shove', {title: 'One shove too many', offer: 'A shove. A gap. A steward looks over.', again: 'Outside the ground.', done: 'In one piece. You know where you stood.',
     a: {distance: 'Walk away', steward: 'Call the steward', beside: 'Stay by {mate} without joining in'},
     c: '“Fine. I heard you.”', cc: {heard: 'Leave it there', row: 'Keep the row going'},
     after: 'The space between people is a choice.',

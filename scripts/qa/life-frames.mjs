@@ -80,7 +80,7 @@ try {
       imgs.push(shot.toString('base64')); rows.push(now)
       if (now.answers.length) await ev(n => { const c = document.querySelectorAll('[data-role]'); c[Math.min(n, c.length - 1)]?.click() }, t.pick?.[asked++] ?? 0)
       else if (old) await ev(() => document.querySelector('[data-life="hood-talk"] [data-face]')?.click())
-      else for (let k = 0; k < 60; k++) { await ev(() => { window.__talkStep.ms += 110 }); await sleep(120); const s = await look(); if (!s || s.sig !== now.sig) break }
+      else for (let k = 0; k < 60; k++) { await ev(() => { window.__talkStep.ms = 110 }); await sleep(120); const s = await look(); if (!s || s.sig !== now.sig) break }
       await sleep(1600)
     }
     const w = f.w ?? 390, c = await browser.newContext(), p = await c.newPage(); await p.setViewportSize({width: Math.min(6, imgs.length || 1) * (w + 8), height: 100})

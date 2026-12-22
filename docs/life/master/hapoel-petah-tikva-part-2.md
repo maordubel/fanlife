@@ -1,54 +1,5 @@
 # LIFE — THE MASTER SCRIPT · Hapoel Petah Tikva · part 2
 
-#### The neighbour from the third floor · `act-neighbour` · age 6–23 (1990)
-
-*At The corner · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
-
-*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
-
-- **Branch 1** — when: has `act:neighbour:done`
-  > *The neighbour's already upstairs. Her window's open and something's cooking.*
-
-- **Branch 2** — when: always
-  > *The neighbour from the third floor stands by the entrance with two cloth bags. One of them looks like a watermelon.*
-  > *She doesn't ask. She just looks at the stairs and then at you.*
-  - **Help her with the bags** `help` · mini-game “The route”
-  - **Carry on your way** `later`
-
-#### The neighbour from the third floor · `act-neighbour-after` · age 6–13 (1990)
-
-*At The corner · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
-
-*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
-
-- **Branch 1** — when: `act:neighbour:gift` is `money`
-  > *She slips a coin into your pocket and pushes your hand back when you try to give it back.*
-
-- **Branch 2** — when: `act:neighbour:gift` is `food`
-  > *She doesn't give money. She gives a plate, covered with a tea towel. “Eat. You're skinny.”*
-
-- **Branch 3** — when: always
-  > *She doesn't say thank you. She says: “I owe you one.” And means it.*
-
-#### `act-papers-after` · age 6–13 (1990)
-
-*At The corner · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
-
-*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
-
-- **Branch 1** — when: `act:papers:tier` is `away`
-  > *The man at the stand takes the bundle back without a word. “Fine. Me, as usual.”*
-
-- **Branch 2** — when: `act:papers:tier` is `high`
-  > *The man at the stand doesn't look up: “Not one letterbox had to wait. Your way's better than mine.”*
-  > *He pays, and adds one paper for you. “Read it. You deliver them, after all.”*
-
-- **Branch 3** — when: `act:papers:tier` is `mid`
-  > *“They all got there,” he says. “A bit roundabout, but they got there.”*
-
-- **Branch 4** — when: always
-  > *“Half the buildings got theirs after coffee. Next time think about the route before you run.”*
-
 #### The parliament by the fence · `act-parliament` · age 6–23 (1990)
 
 *At The ground · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*

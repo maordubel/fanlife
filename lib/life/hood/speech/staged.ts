@@ -30,6 +30,10 @@ export const STAGED: Readonly<Record<string, readonly Beat[]>> = {
   'story.s.the-way-in.neighbour': [b('neighbour', 'early.1', {mood: 'warm', gesture: 'nod'}), b('hero', 'early.2', {}), b('neighbour', 'early.3', {mood: 'smile'}), b('neighbour', 'early.4', {as: 'whisper', mood: 'smile', gesture: 'shrug'})],
   'story.m.the-way-in.c': [b('crowd', 'queue.1', {as: 'shout'}), b('crowd', 'queue.2', {as: 'shout', over: true}), b('hero', 'queue.3', {as: 'thought'})],
 
+  /* ── the promise kept: the man at the kiosk has two tickets and a good memory; at the whistle his friend says it back ── */
+  'story.m.the-promise.offer': [b('kiosk', 'promise.1', {mood: 'smile', gesture: 'give', prop: 'ticket'}), b('hero', 'promise.2', {}), b('kiosk', 'promise.3', {mood: 'warm', gesture: 'point', shot: 'close'}), b('kiosk', 'promise.4', {mood: 'smile', gesture: 'nod'})],
+  'story.s.the-promise.after': [b('mate', 'whistle.1', {mood: 'warm', gesture: 'shoulder'}), b('mate', 'whistle.2', {mood: 'laugh', gesture: 'cheer'})],
+
   /* ── in the stand, a song starting (the derby's own talk): it grows over them, and they shout over it ── */
   'wk.derby:chant|b0|l0': [b('crowd', 'chant.1', {as: 'chant', loud: 1}), b('crowd', 'chant.2', {as: 'chant', loud: 2}), b('crowd', 'chant.3', {as: 'chant', loud: 3})],
   'wk.derby:chant|b0|l1': [b('crowd', 'chant.3', {as: 'chant', loud: 3}), b('mate', 'chant.mate', {as: 'shout', over: true, mood: 'laugh', gesture: 'cheer'}), b('hero', 'chant.hero', {as: 'shout', over: true}), b('mate', 'chant.mate2', {as: 'shout', cut: true, mood: 'laugh'})],

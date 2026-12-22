@@ -20,10 +20,10 @@ export const FUN_WORDS: Record<string, string> = {
   'story.s.f12-face.quiet': '“It’s marked from the tape. Clean it gently, then fold it right.”',
   'story.s.f18-diary.keep': '“The diary’s in the stuck drawer. Pull on two, then write it in.”', 'story.s.f18-diary.end': '“Whatever you chose, say it to her face.”',
   'story.s.f21-place.follow': '“The new stop. Read me the board: the last one still running.”', 'story.s.f21-place.end': '“Mark it on the map. Then it exists.”',
-  'story.s.f22-left.off': '“Switch it off? The radio’s on the phone-in. Find the music.”', 'story.s.f22-left.end': '“Lights off. It’ll still be there tomorrow.”',
+  'story.s.f22-left.off': '“It’s only the phone-in. Find some music.”', 'story.s.f22-left.end': '“Lights off. It’ll still be there tomorrow.”',
   'story.s.f23-not-kept.alone': '“On your own? Look along the crowd. Someone came.”', 'story.s.f23-not-kept.end': '“He’d have wanted you here. That’s all.”',
   'story.s.f26-one-evening.after': '“Late rush at the hatch. Count the float with me.”', 'story.s.f26-one-evening.not': '“Not tonight? Fair. It’ll ask again.”', 'story.s.f26-one-evening.end': '“One evening. You came.”',
-  'story.s.f30-tickets.home': '“An evening in. Count what’s in the jar first.”', 'story.s.f30-tickets.self': '“Your own way there. Read the board: the last one that still gets you there.”',
+  'story.s.f30-tickets.home': '“An evening in. Count the jar first.”', 'story.s.f30-tickets.self': '“Your own way. Find the last one there.”',
   'story.s.f32-road.lead': '“Lead the song on the way, then. We’ll answer.”', 'story.s.f32-road.linger': '“The chalk squares are still on the old wall. One more go?”', 'story.s.f32-road.end': '“Home. Same door as always.”',
   // the echoes: the next chapter's first line remembers the dilemma (script/fun.ts)
   'story.m.f08-table.offer.tall': '“The new boy heard your story about the yard. The big version. He wants to hear it from you.”',

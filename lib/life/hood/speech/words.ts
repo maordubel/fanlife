@@ -84,4 +84,10 @@ export const SPEECH_WORDS: Record<string, string> = {
   'sp.chant.help.3': '…I’ve heard *worse*.',
   'sp.chant.clap.1': '*Clapping?* That’s it?',
   'sp.chant.clap.2': 'Leave him. He’s on the *beat*.',
+  'sp.promise.1': 'Two. Side by *side*.',
+  'sp.promise.2': 'Who’s the other one for?',
+  'sp.promise.3': 'Your mate. The next one, *together*.',
+  'sp.promise.4': 'Get him in with you.',
+  'sp.whistle.1': 'The next one, *together*. You said it.',
+  'sp.whistle.2': 'And here we are. At the *whistle*.',
 }

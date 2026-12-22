@@ -1,57 +1,5 @@
 # LIFE — THE MASTER SCRIPT · Raja Casablanca · part 2
 
-#### The neighbour from the third floor · `gig-shopping-neighbour-a4-shirt` · age 7–8 (2014)
-
-*At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
-
-*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
-
-- **Branch 1** — when: has `gig:shopping-neighbour`
-  > *You've done that today already. There's more tomorrow.*
-
-- **Branch 2** — when: has `work:paid:a4-shirt`
-  > *Someone's already doing it today. Come back next time.*
-
-- **Branch 3** — when: always
-  > *Two cloth bags, one with a watermelon. She didn't say thanks at first, she said “hold it from underneath”.*
-  - **Job: “Need a hand? That's heavy.” — up to 1 coin · about 20 min** `do` · mini-game “The route”
-  - **Not now.** `later`
-
-#### The neighbour from the third floor · `gig-shopping-neighbour-a5-first` · age 7–8 (2014)
-
-*At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
-
-*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
-
-- **Branch 1** — when: has `gig:shopping-neighbour`
-  > *You've done that today already. There's more tomorrow.*
-
-- **Branch 2** — when: has `work:paid:a5-first`
-  > *Someone's already doing it today. Come back next time.*
-
-- **Branch 3** — when: always
-  > *Two cloth bags, one with a watermelon. She didn't say thanks at first, she said “hold it from underneath”.*
-  - **Job: “Need a hand? That's heavy.” — up to 1 coin · about 20 min** `do` · mini-game “The route”
-  - **Not now.** `later`
-
-#### Dad · `kobi-a4` · age 7–8 (2014)
-
-*With Dad · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
-
-*Direction: wide on Home at 18:10 (sunset), medium on Dad for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
-
-- **Branch 1** — when: has `a4:kobi`
-  > **Dad:** “We talked about this. Before seven, he said?”
-
-- **Branch 2** — when: always
-  > **Dad:** “Still on about that shirt?”
-  - **“I'm buying it.”** `buying` → the life remembers `wk:a4:kobi` · the life remembers `wk:a4:kobi-knows` · Dad: fondness +1
-    > *He nodded. From him, that's a compliment.*
-  - **“I've nearly got it.”** `almost` → the life remembers `wk:a4:kobi` · the life remembers `wk:a4:kobi-knows` · Dad: fondness +1
-    > *“Nearly's a lot,” he said, and went back to the paper.*
-  - **“Forget it.”** `leave` → the life remembers `wk:a4:kobi` · the life remembers `wk:a4:kobi-knows`
-    > *He forgot it. But he'd seen the empty tin on the bed.*
-
 #### Dad · `kobi-a5` · age 7–8 (2014)
 
 *With Dad · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*

@@ -193,8 +193,8 @@ export const PATH_WORDS: Record<string, string> = {
     {'first-hand': 'You saw it', audio: 'You heard it', afterwards: 'A friend told you'}, 'Ask anyone where they were. Now you have your answer.',
     {inside: '“Scarf tight. Stay near me.”', radio: '“Move the aerial. There.”', work: '“Turn to the door. Listen.”', end: '“Where were you? Tell me again.”'}]),
   /* CUP (one club’s childhood) */
-  ...pw('cup-static', ['Static on the sill', '“The aerial. Lean it to the window: the cup tie is on.”', '“Home. The radio.”', '“Hold it till the end.”',
-    {'the-aerial': 'Hold the aerial', 'next-door': 'Knock next door'}, 'A burst of crowd, then hiss. The neighbour knocks.',
+  ...pw('cup-static', ['Static on the sill', '“The aerial. To the window! The cup’s on.”', '“Home. The radio.”', '“Hold it till the end.”',
+    {'the-aerial': 'Hold the aerial', 'next-door': 'Knock next door'}, 'A roar, then hiss. The neighbour knocks.',
     {clear: 'Keep the signal clean', lost: 'Lose it, hear it next door'}, 'You heard it in a room full of static.',
     {aerial: '“Lean it. More. There.”', knock: '“Ours is louder. Come in.”', end: '“Don’t say it till they say it.”'}]),
   ...pw('cup-the-final', ['The cup final', '“Follow my programme. Don’t lose me.”', '“The ground. Stay close.”', '“Some views you give away.”',
