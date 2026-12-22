@@ -20,23 +20,23 @@ describe('a phone that could not hold the picture opens the next time with a lig
   })
   it('a page left, closed or hidden leaves no mark: nothing is lowered', () => {
     const s = store(); markUp(s, 'high', me, T); markUp(s, null, me)
-    expect(open(s, high)).toEqual({settings: high, spare: false, lowered: false})
+    expect(open(s, high)).toEqual({settings: high, spare: false, lowered: false, died: null})
   })
   it('the game open in another window is not a death, and its mark is left alone; one nobody beats any more is', () => {
     const s = store(); markUp(s, 'high', 'other', T - 2000)
-    expect(open(s, high)).toEqual({settings: high, spare: false, lowered: false}); expect(s.o[upKey]).toBeDefined()
+    expect(open(s, high)).toEqual({settings: high, spare: false, lowered: false, died: null}); expect(s.o[upKey]).toBeDefined()
     markUp(s, null, me); expect(s.o[upKey]).toBeDefined()
-    expect(open(s, high, false, T + 3000)).toEqual({settings: high, spare: false, lowered: false}) // a desk's neighbour may be a slow one
+    expect(open(s, high, false, T + 3000)).toEqual({settings: high, spare: false, lowered: false, died: null}) // a desk's neighbour may be a slow one
     expect(open(s, high, true, T + 3000).settings.quality).toBe('lite') // a phone has no neighbour: reopened in a new tab after a kill
   })
   it('what was learned holds at later openings and is said once; the softest rung is tried again after a week', () => {
     const s = store(); markUp(s, 'lite', me, T); const first = open(s, DEFAULT_SETTINGS, false).settings
-    expect(first.quality).toBe('lite'); expect(open(s, first)).toEqual({settings: first, spare: true, lowered: false})
+    expect(first.quality).toBe('lite'); expect(open(s, first)).toEqual({settings: first, spare: true, lowered: false, died: null})
     expect(open(s, first, true, T + SPARE_MS + 1).spare).toBe(false)
   })
   it("High stays High on a phone that never fell, whenever it was chosen (owner, 22.12.2026: the light picture is not what he plays on)", () => {
     const old = {...DEFAULT_SETTINGS, quality: 'high' as const}
-    expect(open(store(), old)).toEqual({settings: old, spare: false, lowered: false}); expect(open(store(), old, false).settings.quality).toBe('high')
+    expect(open(store(), old)).toEqual({settings: old, spare: false, lowered: false, died: null}); expect(open(store(), old, false).settings.quality).toBe('high')
   })
   it('a quality chosen by hand is a new try, even over a death not yet read; any other setting touched is not', () => {
     const s = store(); markUp(s, 'lite', me, T); open(s, DEFAULT_SETTINGS); expect(rungOf(s)).toBe('spare')
