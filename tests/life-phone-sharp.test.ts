@@ -17,6 +17,8 @@ function phone(o: {dpr?: number; hurt?: () => boolean} = {}) {
 }
 const vsync = (ms: number) => Math.max(1, Math.ceil(ms / V - 1e-6)) * V
 const fast = () => V
+/** a queue of frames: what one frame leaves over is paid by the next, so a 20 ms frame shows as 17, 17, 17, 17, 33 */
+const queue = (cost: (dpr: number) => number) => { let owed = 0; return (d: number) => { const c = cost(d); if (c <= V) { owed = 0; return V } owed += c - V; let n = 1; while (owed >= V) { owed -= V; n++ } return n * V } }
 
 describe('LIFE · a phone draws the real streets sharp (owner, 22.12.2026)', () => {
   it('an iPhone opens sharper than one pixel per pixel and may climb', () => {
@@ -47,7 +49,10 @@ describe('LIFE · the phone picks its sharpness by its real speed', () => {
   it('a stall while loading, or a long frame now and then, costs nothing', () => {
     expect(phone().run(60, (_, i) => i === 1 ? 250 : V).seen).toEqual([1.4, 1.7])
     expect(phone().run(120, (_, i) => i % 1200 === 1100 ? 100 : V).seen).toEqual([1.4, 1.7])
-    expect(phone().run(60, (_, i) => i % 10 ? V : 2 * V).seen).toEqual([1.4, 1.7])
+    expect(phone().run(60, (_, i) => i % 25 ? V : 2 * V).seen).toEqual([1.4, 1.7])
+  })
+  it('two long frames together cost nothing', () => {
+    expect(phone().run(60, (_, i) => i === 400 || i === 405 ? 90 : V).seen).toEqual([1.4, 1.7])
   })
   it('a bad start is not for ever', () => {
     const p = phone().run(1, () => 250)
@@ -58,6 +63,22 @@ describe('LIFE · the phone picks its sharpness by its real speed', () => {
     const p = phone().run(600, d => vsync(6 + 4.5 * d * d))
     expect(p.now()).toBe(1.4)
     expect(p.seen.length).toBeLessThan(12)
+  })
+  it('a phone that drops every few frames does not call itself fast', () => {
+    expect(phone().run(300, queue(d => 9 + 5 * d * d)).now()).toBeLessThanOrEqual(1.15)
+    // (16.8 ms at 1.4: it holds that one, and not 1.7)
+    expect(phone().run(300, queue(d => 6 + 5.5 * d * d)).now()).toBe(1.4)
+    expect(phone().run(300, queue(d => 10 + 7 * d * d)).now()).toBeLessThanOrEqual(1)
+  })
+  it('a heavy moment does not leave it softer than one pixel per pixel for long', () => {
+    for (const heavy of [0.35, 0.84, 6]) expect(phone().run(heavy, () => 70).run(16, fast).now()).toBeGreaterThanOrEqual(1)
+  })
+  it('held at one pixel per pixel, it still steps down when the scene gets heavier, and never holds a sharper step', () => {
+    const p = phone().run(20, () => 2 * V)
+    expect(p.now()).toBe(1)
+    expect(p.run(20, d => vsync(48 * d * d)).now()).toBeLessThan(0.8)
+    const q = phone().run(30, () => 2 * V).run(120, d => d > 1.2 ? 2 * V : V)
+    expect(q.now()).toBeLessThanOrEqual(1.15)
   })
   it('a slow phone steps down until it holds', () => {
     expect(phone().run(30, d => vsync(4 + 20 * d * d)).now()).toBeLessThanOrEqual(0.72)

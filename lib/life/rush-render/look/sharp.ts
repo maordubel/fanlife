@@ -3,7 +3,8 @@
  * In Tel Aviv and Athens a phone was held to one drawn pixel per CSS pixel: about a ninth of an iPhone's screen, stretched
  * over the rest. Every model and texture was smeared by it, whatever its own quality.
  * Now a phone starts at about 1.4, climbs to 1.7 when its frames are fast, and steps down as far as before when they are not.
- * It judges by the middle frame of half a second, so one long frame (a load, a compile, a tab coming back) decides nothing.
+ * It judges by half a second of frames without its longest, twice over above one pixel per pixel, so one long frame (a load, a compile, a tab coming back)
+ * decides nothing, and a steady drop of every eighth frame does.
  * A step that proved too slow is left alone for a while, longer each time, so the picture never pumps between two of them.
  */
 /** the sharpest a phone goes: about 34 MB of buffers on a 390x844 screen, against 12 before. 2 would be 47: not before a
@@ -33,9 +34,12 @@ const WINDOW = 30
 /** a frame this long is a stall, not the device's speed, unless it keeps coming (the host hands over 250 at most) */
 const STALL_MS = 240
 const FAST_MS = 17.5
-/** over 50 frames a second is a must above one pixel per pixel; below it the old line stands */
-const SLOW_SHARP_MS = 20, SLOW_MS = 24
-const REST_MS = 60_000
+/** near 60 frames a second is a must above one pixel per pixel; from there down the old line stands */
+const SLOW_SHARP_MS = 18, SLOW_MS = 24
+/** how long a step that failed is left alone: sharper than one pixel per pixel a minute, longer each time; softer, a moment */
+const REST_MS = 60_000, REST_SOFT_MS = 3_000
+/** a step held this long is trusted again */
+const TRUST_MS = 120_000
 
 /**
  * Which step of the ladder to draw at. `step` takes the time between two frames and returns the step to use. Pure: it keeps
@@ -46,41 +50,49 @@ export function sharpGovernor(l: SharpLadder, hurtNow: () => boolean = gpuHurt) 
   const base = Math.max(0, l.scales.findIndex((_, i) => dpr(i) <= 1.01))
   const spare = Math.max(0, l.scales.findIndex((_, i) => dpr(i) <= LOW_MEMORY_DPR + 0.01))
   const until = l.scales.map(() => 0), fails = l.scales.map(() => 0)
-  let at = l.start, clock = 0, win: number[] = [], stalls = 0, fast = 0, baseMs = 0, settled = 0
-  const down = (n: number) => {
-    // every step from here up to the one he came from is left alone for a while
+  let at = l.start, clock = 0, since = 0, win: number[] = [], stalls = 0, fast = 0, slow = 0, baseMs = 0
+  // it is not the pixels that cost: until when he stays at one pixel per pixel, at what frame time, and how often it was so
+  let heldUntil = 0, heldMs = 0, helds = 0
+  const move = (to: number) => { at = to; since = clock; win = []; fast = 0; slow = 0 }
+  const down = (n: number, ms: number) => {
+    if (at <= base) baseMs = ms
     const to = Math.min(at + n, last)
-    for (let i = at; i < to; i++) { until[i] = clock + REST_MS * 2 ** Math.min(fails[i]!, 4); fails[i]!++ }
-    at = to; win = []; fast = 0
+    // every step he leaves is left alone for a while
+    for (let i = at; i < to; i++) {
+      if (i < base) { until[i] = clock + REST_MS * 2 ** Math.min(fails[i]!, 4); fails[i]!++ } else until[i] = clock + REST_SOFT_MS
+    }
+    move(to)
   }
   return {
     get at() { return at },
     step(ms: number): number {
-      if (hurtNow() && at < spare) { at = spare; win = [] }
+      if (hurtNow() && at < spare) move(spare)
       if (ms <= 0) { stalls = 0; return at }
       clock += ms
-      if (ms >= STALL_MS) { if (++stalls >= 3 && at < last) { down(2); stalls = 0 } return at }
+      if (ms >= STALL_MS) { if (++stalls >= 3 && at < last) { down(2, ms); stalls = 0 } return at }
       stalls = 0
       win.push(ms)
       // far too slow is seen in a sixth of a window
-      if (win.length === 5 && Math.min(...win) > 55 && at < last) { down(3); return at }
+      if (win.length === 5 && Math.min(...win) > 55 && at < last) { down(3, ms); return at }
       if (win.length < WINDOW) return at
-      const mid = win.sort((a, b) => a - b)[WINDOW >> 1]!
+      const mean = win.sort((a, b) => a - b).slice(0, WINDOW - 1).reduce((a, b) => a + b, 0) / (WINDOW - 1)
       win = []
-      if (at <= base) baseMs = mid
-      if (mid > (dpr(at) > 1.01 ? SLOW_SHARP_MS : SLOW_MS)) {
-        fast = 0
-        if (clock < settled && mid <= baseMs * 1.2) return at
-        if (at < last) down(1)
-        // softer all the way and not faster: it is not the pixels that cost (a phone in Low Power Mode is held to 30 frames
-        // whatever it draws), so it goes back to one pixel per pixel and stays there a while
-        else if (at > base && baseMs > 0 && mid > baseMs * 0.92) { at = base; settled = clock + REST_MS * 4 }
+      if (mean <= FAST_MS) {
+        heldUntil = 0; slow = 0
+        if (clock - since > TRUST_MS) { fails[at] = 0; helds = 0 }
+        const up = at - 1
+        if (++fast >= 3 && up >= 0 && clock >= until[up]! && !(hurtNow() && up < spare)) move(up)
         return at
       }
-      if (mid <= FAST_MS) {
-        const up = at - 1
-        if (++fast >= 3 && up >= 0 && clock >= until[up]! && !(hurtNow() && up < spare)) { at = up; fast = 0 }
-      } else fast = 0
+      fast = 0
+      const above = dpr(at) > 1.01
+      if (mean <= (above ? SLOW_SHARP_MS : SLOW_MS)) { slow = 0; return at }
+      if (above && ++slow < 2) return at
+      if (at === base && clock < heldUntil && mean <= heldMs * 1.15) return at
+      if (at < last) down(1, mean)
+      // softer all the way and not faster: it is not the pixels that cost (a phone in Low Power Mode is held to 30 frames
+      // whatever it draws), so it goes back to one pixel per pixel and stays there, longer each time
+      else if (at > base && baseMs > 0 && mean > baseMs * 0.92) { heldMs = mean; heldUntil = clock + REST_MS * 4 * 2 ** Math.min(helds++, 3); move(base) }
       return at
     },
   }
