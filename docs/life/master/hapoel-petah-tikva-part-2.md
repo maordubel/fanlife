@@ -1,5 +1,103 @@
 # LIFE — THE MASTER SCRIPT · Hapoel Petah Tikva · part 2
 
+#### The waiter · `act-cafe-shift-after` · age 6–13 (1990)
+
+*At The hall · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The hall at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: `act:cafe-shift:tier` is `away`
+  > *Table four carries on arguing without you. The waiter hands you the broom without a word.*
+
+- **Branch 2** — when: `act:cafe-shift:tier` is `high`
+  > *Table four goes quiet. One of them takes out a coin, looks at it, and puts it down by your glass.*
+  > *The waiter smiles with half his mouth: “Come next week too. With a memory like that I don't need a radio.”*
+
+- **Branch 3** — when: `act:cafe-shift:tier` is `mid`
+  > *Half the table's right, half the table's cross. The tip's small, and the argument goes on without you.*
+
+- **Branch 4** — when: always
+  > *They laugh, not quite at you. “Kid, that night you were still playing in the sandpit.”*
+  > *The waiter hands you a cloth for the next table. A shift's a shift.*
+
+#### `act-fan-shirt` · age 6–18 (1990)
+
+*At The corner · source THE WORKER `dialogueMissions` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `mission:fan-shirt-first-90:done`
+  > *The shirt's hanging on the chair, drying. Tomorrow it's on your back.*
+
+- **Branch 2** — when: always
+  > *On the chair — an old white shirt of Dad's. Mum left it there with a marker and a note: “He doesn't wear it. Just not on the table.”*
+  > *A shirt from the shop costs more than what's in the tin. A shirt of your own costs an hour.*
+  - **Uncap the marker** `do`
+  - **Not now.** `later`
+
+#### `act-kitchen-archive` · age 6–23 (1990)
+
+*At The corner · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *A pile of old newspapers by the wall, tied with string. Mum's been saying to chuck them out for a month.*
+  - **Dig through the pile** `dig`
+  - **Not now.** `later`
+
+#### `act-kitchen-archive-after` · age 6–13 (1990)
+
+*At The corner · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: `act:kitchen-archive:tier` is `away`
+  > *The string goes back into its knot. The pile can wait another month.*
+
+- **Branch 2** — when: `act:kitchen-archive:tier` is `high`
+  > *A few clippings come out of the pile and go into your box. Mum watches and says nothing.*
+
+- **Branch 3** — when: `act:kitchen-archive:tier` is `mid`
+  > *One clipping stays in your pocket. The rest goes back on the pile.*
+
+- **Branch 4** — when: always
+  > *You read, you put it back. Reading's something too.*
+
+#### Dad · `act-lounge-xi-after` · age 6–13 (1990)
+
+*With Dad · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on Dad for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: `act:lounge-xi:tier` is `away`
+  > **Dad:** “Half a line-up. Me too, Saturdays, in front of the radio.”
+
+- **Branch 2** — when: `act:lounge-xi:tier` is `high`
+  > **Dad:** “Those ones I saw. How do you even know them?”
+  > *He starts telling you about one of them, and doesn't stop till Mum calls you to eat.*
+
+- **Branch 3** — when: `act:lounge-xi:tier` is `mid`
+  > **Dad:** “Half mine, half yours. That's how it should be in this house.”
+
+- **Branch 4** — when: always
+  > **Dad:** “All yours, none of mine. That's fine too. You'll tell your son about them.”
+
+#### The neighbour from the third floor · `act-neighbour` · age 6–23 (1990)
+
+*At The corner · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `act:neighbour:done`
+  > *The neighbour's already upstairs. Her window's open and something's cooking.*
+
+- **Branch 2** — when: always
+  > *The neighbour from the third floor stands by the entrance with two cloth bags. One of them looks like a watermelon.*
+  > *She doesn't ask. She just looks at the stairs and then at you.*
+  - **Help her with the bags** `help` · mini-game “The route”
+  - **Carry on your way** `later`
+
 #### The neighbour from the third floor · `act-neighbour-after` · age 6–13 (1990)
 
 *At The corner · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
@@ -12843,9 +12941,15 @@ Every remaining English line the story prints on this club, by family, with its 
 ### `feel.v`
 
 - `feel.v.clean`: “Done. Proper done.”
+- `feel.v.clean.2`: “That’s how you do it.”
+- `feel.v.clean.3`: “Wait till I tell them.”
+- `feel.v.clean.4`: “Nobody clapped. I heard it anyway.”
 - `feel.v.eve`: “Tomorrow. I won’t sleep. I never sleep.”
 - `feel.v.midweek`: “The middle of the week goes slowly. Then all at once.”
 - `feel.v.slip`: “Didn’t go to plan. The good stories never do.”
+- `feel.v.slip.2`: “I’ll leave that bit out when I tell it.”
+- `feel.v.slip.3`: “Fine. Next time I start earlier.”
+- `feel.v.slip.4`: “Close. Close still counts in this street.”
 - `feel.v.stage.adult.1`: “I sound like Dad now. I don’t mind.”
 - `feel.v.stage.adult.2`: “Somebody calls me by my old nickname and I’m twelve again.”
 - `feel.v.stage.adult.3`: “Same corner. Same song. Older voice.”
@@ -13821,9 +13925,9 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.mem.card.deputy.collapsed`: “The chant fell apart behind you.”
 - `story.mem.card.deputy.held`: “The young one held the beat.”
 - `story.mem.card.fare-back`: “Wallet away. Years I’ve waited.”
-- `story.mem.card.flick.bent`: “A bent corner, against the stone.”
-- `story.mem.card.flick.lost`: “His stopped nearer.”
-- `story.mem.card.flick.won`: “Nearest the wall.”
+- `story.mem.card.flick.bent`: “A bent corner, against the stone. The whole wall went “ooh”.”
+- `story.mem.card.flick.lost`: “His stopped nearer. He made everyone come and look.”
+- `story.mem.card.flick.won`: “Nearest the wall. He hands it over and says you moved.”
 - `story.mem.card.gift.copy`: “Not the real one. They will find out.”
 - `story.mem.card.gift.genuine`: “The real one, into their hands.”
 - `story.mem.card.honest.false`: “One of those was mine. We’ll talk at home.”
@@ -14021,6 +14125,54 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.path.rank.entered`: “Apprentice”
 - `story.path.rank.held`: “Responsible”
 - `story.path.rank.trusted`: “Trusted”
+
+### `story.pay`
+
+- `story.pay.f16.aek`: “You showed him the old programme. He asked who else had signed it. You told him, the whole way back.”
+- `story.pay.f16.ask`: “He told you about his own ground: wooden seats, and the sea behind one goal. You still want to go.”
+- `story.pay.f16.ata`: “You showed him two drawings of the same night. He couldn’t tell which one was the child’s.”
+- `story.pay.f16.cel`: “You showed him a list in pencil, two names to a seat. He read every one as if he knew them.”
+- `story.pay.f16.fen`: “You showed him a card with two zeros on it. “Boring?” he asked. You told him how it sounded.”
+- `story.pay.f16.group`: “Your own lot sang all the way back. He waved from the stop, on the beat.”
+- `story.pay.f16.hpt`: “You showed him a thread of a child’s scarf. He wound it round his finger once, and gave it back with care.”
+- `story.pay.f16.hta`: “You showed him a cup ticket gone soft in the wallet. He held it by the edges.”
+- `story.pay.f16.oly`: “You showed him how a ticket folds so it never tears. He folded his bus ticket the same way.”
+- `story.pay.f16.pao`: “You showed him the note that went down the rows behind the goal. He counted the thumbprints.”
+- `story.pay.f16.par`: “You showed him a photo of a board in chalk. He drew his own ground on the pavement, and you drew yours beside it.”
+- `story.pay.f16.raj`: “You showed him the postcards, in order. He bought one at the stop and wrote it there and then.”
+- `story.pay.f16.stp`: “You showed him a cardboard letter from your first sign. He held it up, backwards, and grinned.”
+- `story.pay.f16.zri`: “You showed him a map gone soft at the folds. He walked to the ground on it with one finger.”
+- `story.pay.f29.aek`: “At the bottom, the programme with a white side. All these years, and you kept it white.”
+- `story.pay.f29.ata`: “At the bottom, the page with the crease. You flattened it with your hand, like that night.”
+- `story.pay.f29.cel`: “At the bottom, the page with the name of who took you. There is room under it for who you took.”
+- `story.pay.f29.fen`: “At the bottom, the tape. He found a player for it next door: Dad’s voice, then the whistle.”
+- `story.pay.f29.hpt`: “At the bottom, the ticket from the final you walked into through the tunnel. He read the seat number out loud.”
+- `story.pay.f29.hta`: “At the bottom, the page with the two halves of tickets. You started the names, and he finished them.”
+- `story.pay.f29.oly`: “At the bottom, the first folded ticket. The crease still holds.”
+- `story.pay.f29.pao`: “At the bottom, Dad’s season card. The row and the seat have rubbed away. You know them anyway.”
+- `story.pay.f29.par`: “At the bottom, a stub of chalk. He drew a line on the box lid with it, just to see. It still writes.”
+- `story.pay.f29.raj`: “At the bottom, the card in two hands. He asked for a pen, and now there are three.”
+- `story.pay.f29.stp`: “At the bottom, the smeared poster. The ink ran years ago. He read it out without a mistake.”
+- `story.pay.f29.zri`: “At the bottom, the two-sided card. His side still says he stayed. Yours still says he didn’t.”
+- `story.pay.led`: “Before kick-off the drummer finds you in the row. He remembers who led the end.”
+- `story.pay.led.late`: “He claps on the beat without being told. You taught the whole end that once.”
+- `story.pay.prep.buy`: “The ticket’s in the drawer. You check it twice before bed.”
+- `story.pay.prep.confetti`: “A bag of torn paper by the door. Dad found some in his tea.”
+- `story.pay.prep.coupon`: “The coupon paid. The money’s on the table, and Dad doesn’t ask.”
+- `story.pay.prep.dad`: “Dad’s coming. He pretended to think about it.”
+- `story.pay.prep.flag`: “The flag’s drying over the chairs. Nobody can sit down.”
+- `story.pay.prep.loan`: “The money’s on the table, and it isn’t yours. He won’t forget.”
+- `story.pay.prep.mate`: “Eran is coming, and the whole street knows already.”
+- `story.pay.prep.neighbour`: “Next door is coming. The good shoes are out already.”
+- `story.pay.prep.radio`: “The radio talks again. It’s by the door, with your coat.”
+- `story.pay.prep.shift`: “The money’s on the table. The price is the night itself, behind the counter.”
+- `story.pay.square.given`: “Eran still has your last copy. He brings it out before every away game.”
+- `story.pay.square.kept`: “The page is full. The kid you promised first still brings it up on the way to a match.”
+- `story.pay.square.kid`: “The kid from the kiosk wall comes to away games now. Your sticker is in his wallet.”
+- `story.pay.wall.bare`: “That week people touched the corner wall on their way up. Nobody knew it was yours.”
+- `story.pay.wall.bare.late`: “The corner wall has been painted over since. You still slow down there on the way up, and tonight somebody asked why.”
+- `story.pay.wall.shape`: “That week two kids were copying your shape in the dust under the corner wall.”
+- `story.pay.wall.shape.late`: “The corner wall has been painted over since. After rain, your shape still comes through.”
 
 ### `story.promise`
 

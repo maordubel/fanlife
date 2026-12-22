@@ -71,6 +71,7 @@ export const SPREAD: Readonly<Record<string, ActId>> = {
   'fen-agreed-ring/three-sounds': 'programme-hunt',
   'fen-breaths/between-kicks': 'radio-dial',
   'fen-breaths/hand-the-line': 'pocket-check',
+  'fen-unsent/call-now': 'phone-call',
   'first-away-money/buy': 'drawer-pull',
   'first-away-money/coupon': 'spot-the-shirt',
   'first-away-money/shift': 'kit-detective',
