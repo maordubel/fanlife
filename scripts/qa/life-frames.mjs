@@ -8,8 +8,10 @@
  *   screen  the screen's own pixels per CSS pixel (3 on an iPhone); dpr: what the game is told, when it must differ
  *   js      an expression run in the page that returns {x, z, heading}: where he stands (H is window.__hood)
  *   lang    the screen's language (en, he, el)
- *   steps   what is done next on the same page, in order: {js?, click?, drag?, wait?, shot?}; js runs with H and S (__hoodShell),
+ *   steps   what is done next on the same page, in order: {js?, clear?, click?, drag?, wait?, shot?}; js runs with H and S (__hoodShell),
  *           click is a CSS selector pressed in the page, drag is [x0, y0, x1, y1] on the glass, shot names a picture;
+ *           clear closes whatever the story opened over the walk (a film, a card, a talk); a press that finds nothing fails
+ *           the frame and leaves a picture `-stuck`;
  *           with steps only their shots are taken
  *   ui      false hides everything over the picture
  *   free    false keeps a conversation that opened by itself (it is closed otherwise, because it turns the lens)
@@ -60,7 +62,7 @@ try {
       for (let k = 0; k < 60; k++) {
         const o = await ev(() => ({sc: window.__hoodShell.screen, over: !!document.querySelector('[data-life="hood-talk"], [role="dialog"]:not([data-life="report-panel"])')}))
         if (o?.sc === 'playing' && !o.over) { playing = true; break }
-        await ev(() => { [...document.querySelectorAll('button')].filter(b => b.offsetParent).find(b => /not now|continue|got it|skip|carry on|walk on|back to the street|later|close|resume/i.test(b.textContent || ''))?.click() })
+        await ev(() => { [...document.querySelectorAll('button')].filter(b => b.offsetParent).find(b => /not now|continue|got it|skip|carry on|walk on|back to the street|later|close|resume|המשך|דלג|לא עכשיו|הבנתי|סגור|סגירה|להמשיך/i.test(b.textContent || ''))?.click() })
         await sleep(1200)
       }
       if (f.js) await ev(js => { const H = window.__hood, at = new Function('H', `return (${js})`)(H); if (at) { const s = H.sim; s.x = at.x; s.z = at.z; s.vx = 0; s.vz = 0; if (at.heading !== undefined) s.heading = at.heading } }, f.js)
@@ -73,7 +75,13 @@ try {
       if (!f.steps) await page.screenshot({path: path.join(out, `${f.name}.png`), timeout: 300000})
       for (const st of f.steps ?? []) {
         if (st.js) await ev(js => { new Function('H', 'S', js)(window.__hood, window.__hoodShell) }, st.js)
-        if (st.click) await ev(q => { const b = document.querySelector(q); if (!b) throw new Error('nothing to press: ' + q); b.click() }, st.click)
+        if (st.clear) for (let k = 0, calm = 0; k < 90 && calm < 4; k++) {
+          calm = await ev(() => { const free = window.__hoodShell.screen === 'playing' && !document.querySelector('[data-life="hood-talk"], [data-life="hood-film"], [role="dialog"]:not([data-life="report-panel"])'); if (!free) [...document.querySelectorAll('button')].filter(b => b.offsetParent).find(b => /not now|continue|got it|skip|carry on|walk on|back to the street|later|close|resume|המשך|דלג|לא עכשיו|הבנתי|סגור|סגירה|להמשיך/i.test((b.textContent || '') + (b.getAttribute('aria-label') || '')))?.click(); return free }) ? calm + 1 : 0
+          if (!calm && k % 6 === 5) await page.keyboard.press('Escape')
+          await sleep(1200)
+        }
+        if (st.click && !await ev(q => !!document.querySelector(q), st.click)) { await page.screenshot({path: path.join(out, `${f.name}-stuck.png`), timeout: 300000}); throw new Error(`nothing to press: ${st.click} on ${await ev(() => window.__hoodShell.screen + ' ' + (document.querySelector('[data-life="hood-floor"]')?.getAttribute('data-view') ?? 'no floor'))}`) }
+        if (st.click) await ev(q => { document.querySelector(q)?.click() }, st.click)
         if (st.drag) { const [x0, y0, x1, y1] = st.drag; await page.mouse.move(x0, y0); await page.mouse.down(); await page.mouse.move((x0 + x1) / 2, (y0 + y1) / 2, {steps: 4}); await page.mouse.move(x1, y1, {steps: 4}); await page.mouse.up() }
         await sleep(st.wait ?? 4000)
         if (st.shot) await page.screenshot({path: path.join(out, `${f.name}-${st.shot}.png`), timeout: 300000})

@@ -9,7 +9,11 @@
    "steps": [
     {
      "js": "S.patch({age:22,money:30})",
-     "wait": 25000
+     "wait": 9000
+    },
+    {
+     "clear": true,
+     "wait": 4000
     },
     {
      "js": "const p=H.level.hood.shops.fanlife,s=H.sim,q=p.hooks[1],f=q.face;s.x=q.x+Math.sin(f)*0.95;s.z=q.z+Math.cos(f)*0.95;s.heading=f+Math.PI",
@@ -50,7 +54,11 @@
    "steps": [
     {
      "js": "S.patch({age:22,money:30})",
-     "wait": 25000
+     "wait": 9000
+    },
+    {
+     "clear": true,
+     "wait": 4000
     },
     {
      "js": "const p=H.level.hood.shops.fanlife,s=H.sim,q=p.hooks[1],f=q.face;s.x=q.x+Math.sin(f)*0.95;s.z=q.z+Math.cos(f)*0.95;s.heading=f+Math.PI",
@@ -81,7 +89,11 @@
    "steps": [
     {
      "js": "S.patch({age:22,money:30})",
-     "wait": 50000
+     "wait": 9000
+    },
+    {
+     "clear": true,
+     "wait": 4000
     },
     {
      "js": "const p=H.level.hood.shops.fanlife,s=H.sim,q=p.hooks[1],f=q.face;s.x=q.x+Math.sin(f)*0.95;s.z=q.z+Math.cos(f)*0.95;s.heading=f+Math.PI",
