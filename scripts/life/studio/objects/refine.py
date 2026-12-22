@@ -72,12 +72,22 @@ def bring(Q):
         if not me.materials: m = bpy.data.materials.new('none'); m.use_nodes = True; m['klass'] = cls('-', o.name); me.materials.append(m)
         uv = me.uv_layers.active
         if uv is None: uv = me.uv_layers.new(name='src')
+        # parts that share one material and differ only by their place on its map: [material, u0, v0, u1, v1, class], v from the top
+        for rx, u0, v0, u1, v1, c in Q.get('regions', []):
+            made = {}
+            for f in me.polygons:
+                m = me.materials[f.material_index]
+                if m is None or not re.search(rx, m.name.split('|')[0]): continue
+                q = sum((uv.data[l].uv for l in f.loop_indices), Vector((0, 0))) / f.loop_total
+                if u0 <= q.x % 1 <= u1 and v0 <= (1 - q.y) % 1 <= v1:
+                    if m.name not in made: n2 = m.copy(); n2.name = f'{m.name}|{c}'; n2['klass'] = c; me.materials.append(n2); made[m.name] = len(me.materials) - 1
+                    f.material_index = made[m.name]
         uv.name = 'src'
-        for l in [l for l in me.uv_layers if l.name != 'src']: me.uv_layers.remove(l)
+        for name in [l.name for l in me.uv_layers if l.name != 'src']: me.uv_layers.remove(me.uv_layers[name])
         if any(re.search(rx, o.name) for rx in Q.get('wheels', [])): straight(n)
         keep.append(n)
     for o in new: bpy.data.objects.remove(o, do_unlink=True)
-    if 'fit' in Q or 'at' in Q:
+    if 'fit' in Q or 'at' in Q or 'copies' in Q:
         # a piece of a composition: [axis, metres] sets its size, then it stands at `at`, turned by rx, rz; `copies` repeats it
         rot = Matrix.Rotation(math.radians(Q.get('rz', 0)), 4, 'Z') @ Matrix.Rotation(math.radians(Q.get('rx', 0)), 4, 'X') @ Matrix.Rotation(math.radians(Q.get('ry', 0)), 4, 'Y')
         for n in keep: n.data.transform(rot)
@@ -156,6 +166,7 @@ def plates(bm):
             end = 'front' if a.y < 0 else 'rear'
             if d.x > .4 or end in PLATES or R.get('plates') != 'keep':
                 n = max((q.normal * (1 if q.normal.y * a.y > 0 else -1) * q.calc_area() for q in isl), key=lambda x: x.length); n = n.normalized()
+                if abs(n.z) > .75: continue  # a flat lid or a lip, not a plate
                 y = a.y if a.y < 0 else b.y
                 if end not in PLATES or abs(y) > abs(PLATES[end][0]): PLATES[end] = [round((a.y + b.y) / 2 + (-.012 if a.y < 0 else .012), 3), round((a.z + b.z) / 2, 3), round(math.degrees(math.asin(max(-1, min(1, n.z)))), 1)]
                 print('plate off', end, [round(x, 2) for x in d], PLATES[end]); bmesh.ops.delete(bm, geom=isl, context='FACES')
@@ -163,7 +174,7 @@ def plates(bm):
     for end, z in R.get('plate', {}).items():
         if end in PLATES: continue
         s = -1 if end == 'front' else 1; h = [tree.ray_cast(Vector((x, s * 9, z + dz)), Vector((0, -s, 0)))[0] for x in (-.2, 0, .2) for dz in (-.045, .045)]
-        y = max(abs(q.y) for q in h if q); PLATES[end] = [round(s * (y + .008), 3), z, 0]
+        y = max([abs(q.y) for q in h if q and abs(q.y) > L * .7] or [L]); PLATES[end] = [round(s * (y + .008), 3), z, 0]
 
 
 def nodes(hi):

@@ -7,7 +7,7 @@
 Every file is followed by a line in $SRC/credits.json {id, name, author, licence, url}; a licence that is not CC0 or CC BY
 stops the job. A model that ships in the game copies its line into content/manual/asset-provenance.json.
 """
-import gzip, io, json, os, sys, urllib.request, zipfile
+import gzip, io, json, os, sys, time, urllib.request, zipfile
 
 SRC = os.environ.get('SRC', '/tmp/src'); os.makedirs(SRC, exist_ok=True)
 HF = 'https://huggingface.co/datasets/allenai/objaverse/resolve/main/'
@@ -15,7 +15,11 @@ OK = {'cc0': 'CC0 1.0', 'by': 'CC BY 4.0'}
 
 
 def get(url):
-    return urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'asset-fetch/1.0'}), timeout=180).read()
+    for wait in (5, 20, 60, 0):   # a machine's network can be slow to answer: four tries, then the real error
+        try: return urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'asset-fetch/1.0'}), timeout=180).read()
+        except OSError:
+            if not wait: raise
+            time.sleep(wait)
 
 
 def objaverse(uid):

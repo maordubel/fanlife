@@ -38,7 +38,7 @@ def ground(name, col, rough, scale, size, loc, ref=None, up=(0, 0, 0)):
             x = tex(t, f, data); x.projection = 'BOX'; x.projection_blend = .1; t.links.new(mp.outputs[0], x.inputs[0])
             if s == 'Normal': n = t.nodes.new('ShaderNodeNormalMap'); t.links.new(x.outputs[0], n.inputs[1]); t.links.new(n.outputs[0], b.inputs[s])
             elif s == 'Base Color': h = t.nodes.new('ShaderNodeMix'); h.data_type = 'RGBA'; h.blend_type = 'MULTIPLY'; h.inputs[0].default_value = 1; h.inputs[7].default_value = (*col, 1); t.links.new(x.outputs[0], h.inputs[6]); t.links.new(h.outputs[2], b.inputs[s])
-            else: t.links.new(x.outputs[0], b.inputs[s])
+            else: k = t.nodes.new('ShaderNodeMapRange'); k.inputs[3].default_value = .62; k.inputs[4].default_value = .98; t.links.new(x.outputs[0], k.inputs[0]); t.links.new(k.outputs[0], b.inputs[s])
     else:
         z = t.nodes.new('ShaderNodeTexNoise'); z.inputs['Scale'].default_value = 3; z.inputs['Detail'].default_value = 8; t.links.new(mp.outputs[0], z.inputs[0]); r = t.nodes.new('ShaderNodeMix'); r.data_type = 'RGBA'; r.inputs[6].default_value = (*[c * .7 for c in col], 1); r.inputs[7].default_value = (*[min(1, c * 1.25) for c in col], 1); t.links.new(z.outputs[0], r.inputs[0]); t.links.new(r.outputs[2], b.inputs['Base Color'])
     o.data.materials.append(m); return o
@@ -74,8 +74,9 @@ look = lambda e, t: (setattr(cam, 'location', e), setattr(cam, 'rotation_euler',
 paint = lambda i, k=0: (lambda p: p[k % len(p)])(next(v for v in V if v['id'] == i).get('paints', ['#8a2f26']))
 sun.rotation_euler = Vector((-.62, .75, -.52)).to_track_quat('-Z', 'Y').to_euler()
 if VIEW == 'one':
-    for k, a in enumerate((28, 152, 90)): car(ids[0], Matrix.Translation((k * 4.6 - 4.6, 0, 0)) @ Matrix.Rotation(math.radians(a), 4, 'Z'), paint(ids[0], k), k)
-    cam.data.lens = 50; look((0, -15.5, 3), (0, 0, .5)); asp = .34
+    L = json.load(open(f'{OUT}/{ids[0]}.json'))['size'][1] / 4.3
+    for k, a in enumerate((28, 152, 90)): car(ids[0], Matrix.Translation((k * 4.6 * L - 4.6 * L, 0, 0)) @ Matrix.Rotation(math.radians(a), 4, 'Z'), paint(ids[0], k), k)
+    cam.data.lens = 50; look((0, -15.5 * L, 3 * L), (0, 0, .5 * L)); asp = .34
 elif VIEW == 'row':
     # street things and goods side by side, each from its front three-quarter, spaced by their own width
     J = {i: json.load(open(f'{OUT}/{i}.json'))['size'] for i in ids}; x = 0; at = []

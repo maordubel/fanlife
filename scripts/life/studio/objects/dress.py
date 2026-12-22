@@ -41,7 +41,7 @@ def noise(f, s=0, oct=4):
 
 C = np.clip(g['colour'][..., :3], 0, 1); rough = np.clip(g['rm'][..., 0], .04, 1); metal = np.clip(g['rm'][..., 1], 0, 1); ao = np.clip(g['ao'], 0, 1)
 # panes a source only painted dark: above the waist and black
-if R.get('panes'): kl = np.where((H > R['panes']['z']) & (H < R['panes'].get('top', 9)) & (np.abs(N[..., 2]) < .85) & (lum(C) < R['panes']['lum']) & (on('trim') | on('paint')), CLASS.index('glass'), kl)
+if R.get('panes'): kl = np.where((H > R['panes']['z']) & (H < R['panes'].get('top', 9)) & (np.abs(N[..., 2]) < .85) & (lum(C) < R['panes']['lum']) & np.logical_or.reduce([on(c) for c in R['panes'].get('of', ['trim', 'paint'])]), CLASS.index('glass'), kl)
 # a source whose tyres are the colour of its rims: rubber beyond the rim's radius
 if R.get('rim'):
     w = on('tyre')
@@ -64,10 +64,15 @@ if p.get('key') or R.get('band'):
         return (1 - step(p.get('near', 18), p.get('far', 32), d)) * step(p.get('sat', .4) * .8, p.get('sat', .4) * 1.2, sat)
     if R.get('band'): sec = like(R['band']) * paint; paint = paint - sec
     if p.get('key'): paint *= like(p)
+    if p.get('rest'):
+        pk = p.get('key') or R['band']['key']  # where the source's paint is worn to a tint of itself, the primer shows: no hue of the old paint is left
+        w = on('paint') & (paint + sec < .6); h, sat = hue(C); w &= (np.abs((h - hue(lin(pk)[None, :])[0] + 180) % 360 - 180) < 75) & (sat > .08); C[w] = lum(C[w])[:, None] * np.array([1.12, 1, .86])
 if p.get('lum'):  # a grey source: the paint is what is light and has no colour of its own
     _hi, _lo = C.max(-1), C.min(-1); paint *= step(p['lum'][0] * .7, p['lum'][0], lum(C)) * (1 - step(p.get('satmax', .3), p.get('satmax', .3) + .15, (_hi - _lo) / np.maximum(_hi, 1e-4)))
 if p.get('dark'): paint *= step(p['dark'] * .5, p['dark'], lum(C))
 if p.get('metal') is not None: paint *= 1 - step(p['metal'], p['metal'] + .2, metal)
+if R.get('mute'):  # stickers and coloured fittings the source has on its trim
+    w = on('trim') | on('chrome'); hi, lo = C.max(-1), C.min(-1); w &= (hi - lo) / np.maximum(hi, 1e-4) > R['mute']; C[w] = lum(C[w])[:, None] * np.array([1.06, 1, .92])
 y = lum(C); ref = np.median(y[paint > .8]) if (paint > .8).any() else .5
 shade = np.clip(y / max(ref, 1e-3), .35, 1.25) ** p.get('keep', .6)
 body = (np.clip(shade, 0, 1.12) * .88)[..., None] * np.ones(3, np.float32)

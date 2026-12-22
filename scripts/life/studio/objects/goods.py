@@ -203,5 +203,143 @@ def scarves(k):
         for q, m in ((0, A), (1, B)): fs = [[j * 9 + c, j * 9 + c + 1, j * 9 + c + 10, j * 9 + c + 9] for j in range(n) for c in range(8) if (j // 4) % 2 == q]; k.add(vs, fs, Matrix(), m); k.add([(a, b + .005, c) for a, b, c in vs], [f[::-1] for f in fs], Matrix(), m)
 
 
+# ── the pieces of the composed scenes (the set-… recipes in street.json) ──
+def bistro(k, M=None, r=.32):
+    """the small cafe table: a round marble top with a metal rim on a cast foot"""
+    M = M or T(); f = mat('iron', '#33373a', .5, .7); top = mat('marble', '#d3cec3', .28)
+    k.lathe([(0, .708), (r - .012, .708), (r, .714), (r, .728), (r - .006, .735), (r - .02, .738), (0, .738)], M, top, 44); k.lathe([(r - .004, .706), (r + .005, .706), (r + .005, .729), (r - .001, .729)], M, f, 44)
+    k.lathe([(0, .085), (.05, .09), (.034, .12), (.024, .2), (.028, .4), (.024, .6), (.03, .66), (.1, .685), (.13, .7), (0, .7)], M, f, 20)
+    for i in range(3):
+        a = math.radians(i * 120 + 20); c, q = math.cos(a), math.sin(a); k.tube([tuple(M @ Vector((c * u, q * u, z))) for u, z in ((.03, .13), (.1, .115), (.17, .07), (.22, .02), (.25, .012))], .014, f, 9)
+
+
+def board_table(k, a=.72, b=.72, h=.72):
+    w = mat('wood-table', '#6e5138', .62)
+    for i in range(6): k.slab((a, b / 6 - .004, .022), T(0, -b / 2 + b / 6 * (i + .5), h - .022), w, r=.003)
+    for x in (-1, 1): k.slab((.02, b - .12, .07), T(x * (a / 2 - .06), 0, h - .092), w, r=.002)
+    for y in (-1, 1): k.slab((a - .12, .02, .07), T(0, y * (b / 2 - .06), h - .092), w, r=.002)
+    for x in (-1, 1):
+        for y in (-1, 1): k.slab((.045, .045, h - .022), T(x * (a / 2 - .06), y * (b / 2 - .06), 0), w, r=.004)
+
+
+def cup(k, M):
+    w = mat('china', '#e6e1d6', .22); k.lathe([(0, 0), (.03, 0), (.055, .008), (.062, .013), (.055, .012), (.03, .006), (0, .006)], M, w, 24)
+    k.lathe([(0, .008), (.02, .008), (.024, .016), (.032, .05), (.034, .06), (.0315, .06), (.03, .053)], M, w, 22); k.lathe([(.0305, .053), (0, .0535)], M, mat('coffee', '#2b1a10', .15), 20)
+    k.tube([tuple(M @ Vector(v)) for v in ((.031, 0, .05), (.045, 0, .048), (.047, 0, .034), (.028, 0, .024))], .003, w, 6)
+
+
+def glass(k, M, tea=True):
+    c = mat('tea', '#7c3a17', .08) if tea else mat('water', '#a9bab8', .06); r = mat('rim', '#c7d0cd', .08)
+    k.lathe([(0, 0), (.024, 0), (.0265, .012), (.0315, .074)], M, c, 18); k.lathe([(.0315, .074), (.033, .09), (.0312, .09), (.0302, .075), (0, .075)], M, r, 18)
+
+
+def tray(k, M, r=.17): k.lathe([(0, 0), (r - .02, 0), (r, .014), (r + .006, .015), (r, .018), (r - .018, .005), (0, .006)], M, mat('tin', '#9a9b97', .35, .85), 36)
+
+
+def ashtray(k, M):
+    k.lathe([(0, 0), (.045, 0), (.052, .02), (.046, .022), (.038, .008), (0, .008)], M, mat('tin', '#9a9b97', .35, .85), 22)
+    for i in range(3): k.tube([tuple(M @ Vector((.01 * i - .012, -.02, .012))), tuple(M @ Vector((.018 - .012 * i, .022, .016)))], .0036, mat('stub', '#d8d2c4', .9), 6)
+
+
+def pack(k, M, n): k.slab((.056, .024, .088), M @ T(0, -.044, .012, rx=-90), None, face=f'pack{n}', side='own', r=.0022)
+
+
+def cafe(k):
+    """two coffees, two waters, the day's paper"""
+    bistro(k); cup(k, T(-.13, -.12, .738, rz=30)); cup(k, T(.15, .1, .738, rz=200)); glass(k, T(-.02, -.19, .738), False); glass(k, T(.2, -.04, .738), False); ashtray(k, T(.04, .03, .738))
+    k.paper('paper1', T(-.14, .1, .746, rz=24) @ T(0, -.13, 0, rx=-90), .2, .27, .01, .004)
+
+
+def tavli(k):
+    board_table(k, .8, .66); tray(k, T(-.29, -.19, .72), .085); glass(k, T(-.32, -.21, .726)); glass(k, T(.32, .22, .72)); glass(k, T(-.26, -.16, .726), False); ashtray(k, T(.3, -.22, .72)); pack(k, T(.35, -.06, .72, rz=20), 3)
+
+
+def domino(k):
+    """four old friends' game: the tiles run in a line over the table, two hands still stand"""
+    board_table(k, .86, .86); w, d = mat('bone', '#ddd5c2', .3), mat('pip', '#1d1b19', .5); z = .72
+    P = {0: (), 1: ((0, 0),), 2: ((-1, -1), (1, 1)), 3: ((-1, -1), (0, 0), (1, 1)), 4: ((-1, -1), (1, 1), (-1, 1), (1, -1)), 5: ((-1, -1), (1, 1), (-1, 1), (1, -1), (0, 0)), 6: ((-1, -1), (-1, 0), (-1, 1), (1, -1), (1, 0), (1, 1))}
+    def tile(M, a, b):
+        k.slab((.024, .048, .008), M, w, r=.0022); k.slab((.021, .0014, .0006), M @ T(0, 0, .0079), d, r=.0002)
+        for v, y in ((a, .012), (b, -.012)):
+            for px, py in P[v]: k.lathe([(.0021, .0079), (.0019, .0084), (0, .0085)], M @ T(px * .0058, y + py * .0058, 0), d, 6)
+    x, a, L = -.24, 3, [6, 4, 4, 1, 5, 5, 2, 0, 3, 3]
+    for b in L: double = a == b; x += .013 if double else .025; tile(T(x, .06, z, rz=0 if double else 90), b if double else a, b); x += .013 if double else .025; a = b
+    for i in range(5): tile(T(-.05 + i * .027, -.34, z + .024, rx=78), i, 6 - i)
+    for i in range(4): tile(T(.06 - i * .027, .34, z + .024, rx=78, rz=180), i + 2, i)
+    for i in range(7): tile(T(.27 + k.rnd.random() * .07, -.1 + i * .036, z, rz=k.rnd.random() * 180), 0, 0)
+    glass(k, T(-.32, -.27, z)); glass(k, T(.33, .3, z)); glass(k, T(-.3, .3, z)); cup(k, T(.3, -.3, z, rz=140)); ashtray(k, T(-.34, .02, z)); pack(k, T(.12, -.23, z, rz=-30), 1)
+
+
+def drum(k, M, key='drum', col='#4a5c66', h=.88, r=.29):
+    p = [(0, .03), (r - .02, .03), (r - .012, 0), (r, .004), (r, .02)]
+    for z in (.3, .59): p += [(r - .004, z - .03), (r + .008, z - .012), (r + .008, z + .012), (r - .004, z + .03)]
+    k.lathe(p + [(r, h - .02), (r + .004, h - .008), (r - .012, h), (r - .02, h - .02), (0, h - .02)], M, mat(key, col, .6, .3), 36); k.lathe([(.032, h - .02), (.03, h - .004), (0, h - .004)], M @ T(.16, .08, 0), mat('iron', '#33373a', .5, .7), 12)
+
+
+def stand(k, M):
+    f = mat('stand', '#6d3a2c', .55, .5)
+    for a in range(4): c, s = math.cos(math.radians(45 + a * 90)), math.sin(math.radians(45 + a * 90)); k.tube([tuple(M @ Vector((c * .13, s * .13, 0))), tuple(M @ Vector((c * .03, s * .03, .24)))], .011, f, 8)
+    k.tube([tuple(M @ Vector((x, y, .03))) for x, y in ((.085, .085), (-.085, .085), (-.085, -.085), (.085, -.085), (.085, .085))], .006, f, 6); k.lathe([(0, .2), (.03, .2), (.03, .25), (.018, .25), (.018, .31), (.036, .32), (.036, .335), (0, .335)], M, f, 14)
+
+
+def wrench(k, M):
+    m = mat('steel', '#8f9192', .35, .9); k.slab((.018, .2, .007), M, m, r=.002); k.lathe([(.009, 0), (.019, 0), (.019, .009), (.009, .009), (.009, 0)], M @ T(0, .11, -.001), m, 12); k.slab((.034, .03, .008), M @ T(0, -.11, 0), m, r=.004)
+
+
+def garage(k):
+    """round a car on its stands: the oil drums, tins, the basin with the old oil, the tools on a sheet of newspaper"""
+    for x in (-.52, .52):
+        for y in (-1.02, 1.02): stand(k, T(x, y, 0))
+    drum(k, T(1.62, .95, 0)); drum(k, T(1.72, .33, 0, rz=70), 'drum-b', '#6e4a3a')
+    for i, (x, y, r, h) in enumerate(((1.52, .9, .055, .15), (1.7, 1.03, .05, .12), (1.66, .3, .06, .17))): tin(k, T(x, y, .86), f'tin{i}', r, h)
+    k.lathe([(0, 0), (.2, 0), (.24, .07), (.25, .072), (.232, .066), (.195, .012), (0, .012)], T(.1, -.2, 0), mat('iron', '#33373a', .5, .7), 32); k.lathe([(.21, .03), (0, .031)], T(.1, -.2, 0), mat('oil', '#14100c', .06), 28)
+    k.paper('paper0', T(1.3, -.45, .006, rz=18) @ T(0, -.2, 0, rx=-90), .56, .4, .003, .002)
+    for i in range(5): wrench(k, T(1.12 + i * .07, -.38 + (i % 2) * .03, .012, rz=12 + i * 9))
+
+
+def tyre(k, M, r=.29, w=.17):
+    t = mat('rubber', '#22211f', .9); p = [(r * .62, -w * .4), (r * .66, -w * .48), (r * .8, -w * .52), (r * .94, -w * .46), (r, -w * .36), (r, -w * .13), (r - .008, -w * .12), (r - .008, -w * .08), (r, -w * .07), (r, w * .07), (r - .008, w * .08), (r - .008, w * .12), (r, w * .13), (r, w * .36), (r * .94, w * .46), (r * .8, w * .52), (r * .66, w * .48), (r * .62, w * .4), (r * .6, 0), (r * .62, -w * .4)]
+    k.lathe(p, M @ T(0, 0, w * .52), t, 40)
+    for i in range(40):
+        for q, z in ((0, .16), (4, .72)): k.slab((.008, .05, .03), M @ T(0, 0, w * z, rz=i * 9 + q) @ T(r - .002, 0, 0), t, r=.001)
+
+
+def tyres(k):
+    for i in range(4): tyre(k, T((k.rnd.random() - .5) * .05, (k.rnd.random() - .5) * .05, i * .178, rz=i * 40))
+    tyre(k, T(.32, -.12, .285, ry=76, rz=-32)); tyre(k, T(.62, .3, 0, rz=30))
+
+
+def rings(k):
+    """the ring seller's stand: a tray on crossed legs, the sesame rings threaded in towers"""
+    w, g, s, f = mat('wood-stand', '#7b5a3c', .6), mat('ring', '#8d5c36', .8), mat('seed', '#d6bd94', .8), mat('iron', '#33373a', .5, .7)
+    for y in (-.2, .2):
+        for x in (-1, 1): k.tube([(x * .36, y, 0), (-x * .36, y, .78)], .014, w, 9)
+    for x in (-.36, .36): k.tube([(x, -.2, .78), (x, .2, .78)], .012, w)
+    k.slab((.98, .56, .03), T(0, 0, .785), w)
+    for a, b in (((.98, .02), (0, -.27)), ((.98, .02), (0, .27)), ((.02, .52), (-.48, 0)), ((.02, .52), (.48, 0))): k.slab((*a, .07), T(*b, .815), w)
+    for i in range(4):
+        for j in range(2):
+            x, y = -.345 + i * .23, -.125 + j * .25; k.tube([(x, y, .81), (x, y, 1.18)], .006, f, 8)
+            for n in range(12 - (i * 3 + j * 5) % 7):
+                z = .832 + n * .027; dx, dy = (k.rnd.random() - .5) * .014, (k.rnd.random() - .5) * .014; R0, q = .082 + k.rnd.random() * .006, .0145
+                k.lathe([(R0 + q * math.cos(a * math.pi / 3), q * math.sin(a * math.pi / 3)) for a in range(-3, 4)], T(x + dx, y + dy, z, rx=(k.rnd.random() - .5) * 6), g, 18)
+                for _ in range(10): a, e = k.rnd.random() * 6.283, .3 + k.rnd.random() * 1.6; k.slab((.005, .003, .002), T(x + dx + (R0 + q * math.cos(e)) * math.cos(a), y + dy + (R0 + q * math.cos(e)) * math.sin(a), z + q * math.sin(e) - .001, rz=k.rnd.random() * 180), s, r=.0005)
+
+
+def heap(k):
+    """the crates in front of the market stall, some two high"""
+    for x, y, z, a in ((-.62, -.62, 0, 3), (-.05, -.64, 0, -2), (.55, -.6, 0, 4), (-.62, -.62, .29, -3), (.55, -.6, .29, 1)): crate(k, T(x, y, z, rz=a))
+
+
+def scales(k):
+    """the counter scale: two pans on an iron beam, its weights beside it"""
+    f, b = mat('iron', '#33373a', .5, .7), mat('brass', '#8d6f45', .4, .8); k.slab((.34, .14, .05), T(), f, r=.012); k.slab((.05, .05, .1), T(0, 0, .05), f, r=.01); k.slab((.36, .02, .025), T(0, 0, .13), f, r=.006)
+    for x in (-1, 1): k.lathe([(0, .144), (.02, .144), (.092, .16), (.128, .195), (.125, .195), (.09, .165), (.02, .15), (0, .15)], T(x * .17, 0, 0), b, 28)
+    for i, r in enumerate((.026, .021, .017, .013)): k.lathe([(0, 0), (r, 0), (r, r * 1.8), (r * .4, r * 2), (r * .5, r * 2.6), (0, r * 2.7)], T(.27 + i * .055, -.02, 0), b, 14)
+
+
+def basin(k): k.lathe([(0, 0), (.16, 0), (.21, .12), (.225, .124), (.21, .128), (.198, .118), (.152, .012), (0, .012)], T(), mat('basin', '#7f9aa3', .5), 36); k.lathe([(.182, .07), (0, .071)], T(), mat('water', '#8fa09d', .06), 28)
+
+
 def build(name, lang='he'):
     MATS.clear(); k = Made(lang); globals()[name.replace('-', '_')](k); return k.done(name)
