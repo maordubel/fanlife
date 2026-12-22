@@ -13,7 +13,7 @@ SCENES = [
  # 2 SUNDAY
  ("sunday", ["Sunday night, eight o'clock.", "Hapoel against Maccabi, in the State Cup."]),
  ("moved", ["It was meant to be Saturday.", "The police asked for one more day, to keep twenty-seven thousand people safe."]),
- ("form", ["Maccabi arrive top of the league.", "Hapoel arrive with October still fresh."]),
+ ("form", ["Maccabi arrive top of the league.", "Hapoel arrive second, with October still fresh."]),
  # 3 BEFORE THE STATE
  ("old", ["This fight is older than the country.", "In 1933, Maccabi won the cup final, one–nil."]),
  ("answer", ["A year later, Hapoel answered.", "Three–two."]),
