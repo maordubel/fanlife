@@ -240,7 +240,8 @@ describe('no line says what the save denies', () => {
         hold(s, [remembered(s, `story.m.${id}.offer`)])
         s = resolve({...s, open: {id, approach: way}}).state
         const card = remembered(s, `story.m.${id}.aftermath`)
-        expect(card, id).toBe(`story.pay.prep.${way}`); hold(s, [card])
+        // a night may have its own words for a way (the promise, rung from the kiosk)
+        expect([`story.pay.prep.${way}`, `story.m.${id}.aftermath.${way}`], id).toContain(card); hold(s, [card])
       }
       for (const n of ends(s, h.night, false)) {
         lived.add(`${wasOf(n.flags, h.night)}`); if (who) lived.add(who)
