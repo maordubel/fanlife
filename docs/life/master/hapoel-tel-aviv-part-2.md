@@ -7120,59 +7120,59 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - Some nights you keep for yourself.
   - what stays: “You kept that night to yourself.” · nothing material
 
-### 29 October 2026 · final · Maccabi Tel Aviv 2–3 Hapoel Tel Aviv
+### 6 August 2026 · europe · Hapoel Tel Aviv 2-0 GKS Katowice
 
-- **Source:** 365Scores: Maccabi Tel Aviv 2-3 Hapoel Tel Aviv, 2026-10-29 (365Scores, https://webws.365scores.com/web/game/?gameId=4815899)
+- **Source:** Vikipoel (in Hebrew) (Vikipoel (in Hebrew), https://wiki.red-fans.com/index.php?title=Special:CargoTables/Games)
 - **YouTube (the match):** no recorded link of this match.
 - **Our film about the club (not about this night):** https://www.youtube.com/watch?v=ckPwO6Xr8sI — “Five Days in May: Hapoel Tel Aviv’s Double” (recorded in `scripts/football-stories/channel/shorts-2026-11-02.json`)
 
-#### The build-up · the final · age 48 · night
+#### The build-up · a European night · age 48 · night
 
-> **HOOK (countdown):** *Days to go: five. Four. Three. Nobody sleeps properly any more…*
-> *All week the street talks about one thing: the final against Maccabi Tel Aviv.*
+> **HOOK (countdown):** *Seven days to go. Six. Five. Four. Three…*
+> *All week the street talks about one thing: a European night against GKS Katowice.*
 > *Nobody to ring. It doesn’t matter. A night like this, you go anyway.*
-> *29 October 2026. The kind of night people talk about for years.*
+> *6 August 2026. The kind of night people talk about for years.*
 
 - **Pay in, and take one photo of the night** — mini-game: `one-exposure` (needs 3 coins)
   - Your door. Then the corner, scarves already out. Then the kiosk, the paper under your arm. Then the gate, the steps, the stand.
   - One frame left on the roll. You wait for the moment.
   - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for the final.” · the life remembers `gn-watch` = hapoel-tel-aviv-daily-matc-n6hm45 · the life remembers `gn-day:hapoel-tel-aviv-daily-matc-n6hm45` = 1:1 · the life remembers `gn-age:hapoel-tel-aviv-daily-matc-n6hm45` = 48 · the life remembers `gn-with:hapoel-tel-aviv-daily-matc-n6hm45` = alone · the life remembers `gn-in:hapoel-tel-aviv-daily-matc-n6hm45` = one-exposure · -3 coins · keeps “Your ticket stub: Maccabi Tel Aviv 2–3 Hapoel Tel Aviv” in the Box
+  - what stays: “In for a European night.” · the life remembers `gn-watch` = e9b432a61d86 · the life remembers `gn-day:e9b432a61d86` = 1:1 · the life remembers `gn-age:e9b432a61d86` = 48 · the life remembers `gn-with:e9b432a61d86` = alone · the life remembers `gn-in:e9b432a61d86` = one-exposure · -3 coins · keeps “Your ticket stub: Hapoel Tel Aviv 2-0 GKS Katowice” in the Box
 
 - **Run for the last bus** — mini-game: `last-bus` (needs 1 coins)
   - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = hapoel-tel-aviv-daily-matc-n6hm45 · the life remembers `gn-day:hapoel-tel-aviv-daily-matc-n6hm45` = 1:1 · the life remembers `gn-age:hapoel-tel-aviv-daily-matc-n6hm45` = 48 · the life remembers `gn-with:hapoel-tel-aviv-daily-matc-n6hm45` = alone · -1 coins
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = e9b432a61d86 · the life remembers `gn-day:e9b432a61d86` = 1:1 · the life remembers `gn-age:e9b432a61d86` = 48 · the life remembers `gn-with:e9b432a61d86` = alone · -1 coins
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
   - The dial between two stations until the voice comes clear.
   - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
-  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = hapoel-tel-aviv-daily-matc-n6hm45 · the life remembers `gn-day:hapoel-tel-aviv-daily-matc-n6hm45` = 1:1 · the life remembers `gn-age:hapoel-tel-aviv-daily-matc-n6hm45` = 48 · the life remembers `gn-with:hapoel-tel-aviv-daily-matc-n6hm45` = alone
+  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = e9b432a61d86 · the life remembers `gn-day:e9b432a61d86` = 1:1 · the life remembers `gn-age:e9b432a61d86` = 48 · the life remembers `gn-with:e9b432a61d86` = alone
 
 - **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
   - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
   - A hundred others without tickets, reading the game off the roar.
   - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
-  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = hapoel-tel-aviv-daily-matc-n6hm45 · the life remembers `gn-day:hapoel-tel-aviv-daily-matc-n6hm45` = 1:1 · the life remembers `gn-age:hapoel-tel-aviv-daily-matc-n6hm45` = 48 · the life remembers `gn-with:hapoel-tel-aviv-daily-matc-n6hm45` = alone
+  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = e9b432a61d86 · the life remembers `gn-day:e9b432a61d86` = 1:1 · the life remembers `gn-age:e9b432a61d86` = 48 · the life remembers `gn-with:e9b432a61d86` = alone
 
-#### The morning after · the final · age 48 · morning
+#### The morning after · a European night · age 48 · morning
 
 > **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
-> *The morning after. The back page is pegged up on the kiosk: “Maccabi Tel Aviv 2–3 Hapoel Tel Aviv”.*
-> **Rafi:** What a night. Nobody on this street slept.
+> *The morning after. The back page is pegged up on the kiosk: “Hapoel Tel Aviv 2-0 GKS Katowice”.*
+> **Rafi:** Stav Turiel and Roy Alkokin! I’ll be saying those names till I die.
 
 - **Buy the paper and keep the back page** (needs 1 coins)
   - You fold it so the score is on the outside.
   - if he cannot: **Read it over somebody’s shoulder** — You read it twice over a stranger’s shoulder. He lets you. (You read the paper over a stranger’s shoulder.)
-  - what stays: “The back page is yours: “Maccabi Tel Aviv 2–3 Hapoel Tel Aviv”.” · -1 coins · keeps “The back page: “Maccabi Tel Aviv 2–3 Hapoel Tel Aviv”” in the Box
+  - what stays: “The back page is yours: “Hapoel Tel Aviv 2-0 GKS Katowice”.” · -1 coins · keeps “The back page: “Hapoel Tel Aviv 2-0 GKS Katowice”” in the Box
 
-- **Sing last night’s song down the street**
+- **Sing “Stav Turiel” down the street**
   - The street joins in by the second line.
-  - what stays: “You sang it down the street. The street sang back.” · reputation +1
+  - what stays: “You sang Stav Turiel down the street. The street sang back.” · reputation +1
 
 - **Tell them where you were**
   - You tell it from home: the street knew before you did.
@@ -7181,7 +7181,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 #### Where were you that night? · age 58 · memory
 
 > **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
-> *Years later, somebody brings it up, the way people do: 29 October 2026, “Maccabi Tel Aviv 2–3 Hapoel Tel Aviv”.*
+> *Years later, somebody brings it up, the way people do: 6 August 2026, “Hapoel Tel Aviv 2-0 GKS Katowice”.*
 > **Ofir:** Where were you that night?
 
 - **Tell it as it was**

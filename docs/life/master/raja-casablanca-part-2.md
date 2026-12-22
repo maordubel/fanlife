@@ -1,5 +1,53 @@
 # LIFE — THE MASTER SCRIPT · Raja Casablanca · part 2
 
+#### Dad · `kobi-a5-gate` · age 7–8 (2014)
+
+*With Dad · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on Dad for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: `life:a1:scarf` is `held` and none of (has `a5:scarf-again`)
+  > **Dad:** “Stand next to me, don't move. If you lose me — here, by this railing. Not at another gate.”
+  > *His scarf hangs right in front of your eyes. The same scratchy wool. Without thinking you grab an end, like on his shoulders back then.*
+  > **Dad:** “Still remember, eh?”
+  - On opening: the life remembers `wk:a5:scarf-again` · Dad: fondness +1
+
+- **Branch 2** — when: always
+  > **Dad:** “Stand next to me, don't move. If you lose me — here, by this railing. Not at another gate.”
+  - On opening: Dad: fondness +1
+
+#### Youssef · `ofir-a5` · age 7–8 (2014)
+
+*With Youssef · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on Youssef for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `a5:street-done`
+  > **Youssef:** “Go on, your dad's beeping. Shout for me too.”
+
+- **Branch 2** — when: has `own:shirt85`
+  > **Youssef:** “Whoa. Yours? Really yours?”
+  > **Karim:** “It's two sizes too big for him.”
+  > **Youssef:** “Shh. Amine — let me try it on. Just a minute.”
+  - **“No. It's mine.”** `keep` → the life remembers `wk:a5:street-done` · the life remembers `wk:life:a5:shirt` = kept · Youssef: fondness +1
+    > *Youssef shrugged. “Tight-arse.” Then, quieter: “Nice.”*
+  - **“Just a minute.”** `lend` → the life remembers `wk:a5:street-done` · the life remembers `wk:life:a5:shirt` = lent · Youssef: fondness +1 · Youssef: trust +1 · Youssef remembers: wore your shirt
+    > *Youssef ran a whole lap round the bin in it, arms in the air, shouting names. He gave it back sweaty down the back and said “thanks” like a grown-up.*
+  - **Have one kick with them. In the shirt.** `ball` → the life remembers `wk:a5:street-done` · the life remembers `wk:life:a5:shirt` = stained · Youssef: fondness +1
+    > *One kick, one fall — and a smear of dust on your belly, right on the crest. You shook it. It stayed.*
+
+- **Branch 3** — when: has `a5:fathers`
+  > **Karim:** “That's your dad's? It comes down to your knees.”
+  > **Youssef:** “Shh. That's the best one on the street. Amine, don't roll it up any more. Like that.”
+  - On opening: the life remembers `wk:a5:street-done` · Youssef: fondness +1
+
+- **Branch 4** — when: always
+  > **Youssef:** “You're going like that? No red?”
+  > *He takes a red wool string with a pompom off his neck, a little kid's scarf, and holds it out.*
+  - **Take it.** `take` → the life remembers `wk:a5:street-done` · the life remembers `wk:life:a5:shirt` = ofir-scarf · Youssef: fondness +1 · Youssef remembers: lent me red
+    > *“Give it back after.” He didn't mean for you to give it back.*
+  - **“No need.”** `no` → the life remembers `wk:a5:street-done`
+
 #### Fatima · `rachel-a4` · age 7–8 (2014)
 
 *With Fatima · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*

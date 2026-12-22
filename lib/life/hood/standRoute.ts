@@ -69,10 +69,10 @@ export const END_FROM = 14
  * fixes the other stand. He is turned back toward the right gate with a short line; he is never let in at one gate and
  * then told he came through the other. Null: this gate is his.
  */
-export function turnBack(club: string | null | undefined, gate: Stand, o: {age: number; mission?: string | null; approach?: string | null}): {stand: Stand; key: string; gate: string | null} | null {
+export function turnBack(club: string | null | undefined, gate: Stand, o: {age: number; mission?: string | null; approach?: string | null; away?: boolean}): {stand: Stand; key: string; gate: string | null} | null {
   const want = standAtGate(gate, o)
   if (want === gate) return null
-  const n = club ? CLUB_GATES[club]?.[want] ?? null : null
+  const n = club && !o.away ? CLUB_GATES[club]?.[want] ?? null : null
   return {stand: want, key: `hood.route.turnback.${want}${n ? '.n' : ''}`, gate: n}
 }
 
@@ -87,8 +87,16 @@ export function routeFor(o: {age: number; withDad: boolean; withMates?: boolean;
 /** the end has its song: the owner's own terrace recording is Hapoel's, at Hapoel's ground only; elsewhere the end's rising voice */
 const endCue = (club: string | null | undefined) => (club === 'hapoel-tel-aviv' ? 'sing' : 'build')
 
-/** everything that differs between the two routes, for a club */
-export function standRoute(club: string | null | undefined, stand: Stand, o: {endName?: string | null} = {}): StandRoute {
+/**
+ * A night away from our ground (rule life-gate-numbers: "an away ground's gate is not ours to name"): the archive's row
+ * has us as the away side, a neutral final included. Such a night prints no gate number and no label of our own ground,
+ * and plays no gate beat of ours (HoodHost → enterRoute, the callback, the turn-back and the aftermath line).
+ */
+export const awayNight = (night: {match?: {us?: string | null} | null} | null | undefined): boolean => !!night?.match && night.match.us !== 'home'
+
+/** everything that differs between the two routes, for a club (`away`: a night away, unnumbered and labelled as the away end) */
+export function standRoute(club: string | null | undefined, stand: Stand, o: {endName?: string | null; away?: boolean} = {}): StandRoute {
+  if (o.away) return {...standRoute(null, stand), label: 'hood.route.label.away', after: 'hood.route.after.away', callback: 'hood.route.callback.away'}
   const gate = (club ? CLUB_GATES[club]?.[stand] : undefined) ?? null, n = gate ? '.n' : ''
   if (stand === 'family') return {
     stand, zone: 'touchline', gate, phase: 'dad-side', lift: STAND_CAMERA.family, bed: 'crowd-claps', cue: 'clap', film: 'gate-family',

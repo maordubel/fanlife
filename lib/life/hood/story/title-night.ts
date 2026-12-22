@@ -1,24 +1,31 @@
 /**
- * LIFE · the hood — THE TITLE NIGHT (owner decision 22.12.2026, rule docs/rules/life-title-night-2000.md). Pure data.
+ * LIFE · the hood — THE TITLE NIGHT (owner decision 22.12.2026, rule docs/rules/life-title-night-2000.md). Pure.
  *
  * Hapoel Tel Aviv's station 11B-a (`hta-four-days`, `tracks/hapoel-tel-aviv.ts`): the small ground in the Hatikva quarter
- * where a draw is enough. The night is in the game; the end going over the fence onto the grass is seen only as the crowd
- * moving (the end's surge and its roar at the whistle), and he never goes with it: the one beside him keeps him where he
- * is, as a beat of its own before the aftermath card. No fight is seen or said.
+ * where a draw is enough. The night is in the game. The end going over the fence onto the grass, in the closing minutes and
+ * before the whistle (the archive's order), is seen only as the crowd moving (the end's surge and its roar), and he never
+ * goes with it: the one beside him keeps him where he is, as a beat of its own, and then the whistle. No fight is seen or said.
  *
  * The three lines of rule life-matchday-day, as this station plays them:
  *  A. the flag held up as he reaches the ground and again at the whistle; a challenge (the ways' own games: Dad's taped
- *     watch found in the crowd, the sightlines from the away end's top step; a missed game is the way's fail state); the whistle as the match's own moment (the station is held at the barrier,
- *     `HELD_STATIONS`, so the archive's night is lived from there to full time);
+ *     watch found in the crowd, the sightlines from the away end's top step once he is there; a missed game is the way's
+ *     fail state); the whistle as the match's own moment (the station is held at the barrier, `HELD_STATIONS`, so the
+ *     archive's night is lived from there to full time);
  *  B. the night's own duty before leaving (`TITLE_DUTY`): the strap of Dad's watch is gone, and he tapes it, because the
  *     watch is how he finds Dad in that crowd ("you know my watch"); no other night asks for it;
  *  C. the whole day, phase by phase (`matchday-day.ts → nightDay`, which lives a held station like a big night), back in
  *     time through the archive's row of the night, which reaches the story only as the station's night
  *     (`lib/clubs/life/tracks.ts → trackNights`, the Fitter's gate): the date, the score and the ground are the row's.
+ *
+ * The beat is a state the match moves through (`titleTick`), never a timer: it reads the match clock, which stands still
+ * while he is paused, in a menu or in a word, so nothing is lost there; it plays once (its phase is kept in the life's
+ * flags, `keptFlag`, so a load brings back the phase of that save and a quit leaves nothing running); and the whistle
+ * waits for it while he is in the ground.
  */
 import type {PersonId} from '../types'
 import type {PickupKind} from '@/lib/life/rush/level'
 import type {Mission} from './types'
+import {chapterEnd, minuteAt, type ChapterEnd} from '../liveMatch'
 
 export const TITLE_NIGHT = 'hta-four-days'
 
@@ -43,14 +50,57 @@ export const companyOn = (m: Pick<Mission, 'giver' | 'approaches'>, approach: st
   return (t && t.do === 'talk' ? t.who : m.giver) as PersonId
 }
 
-/** the beat at the whistle on a title night: who keeps him back and the line (null: not this night, or nobody named) */
+/** the beat on a title night: who keeps him back, where, and the line (null: not this night, or nobody named) */
 export function keptBack(m: Pick<Mission, 'id' | 'giver' | 'approaches'> | null | undefined, approach: string | null | undefined): {by: PersonId; at: 'fence' | 'stand'; line: string} | null {
   if (!m || m.id !== TITLE_NIGHT) return null
   const by = companyOn(m, approach), k = KEPT_OUT[by]
   return k ? {by, ...k} : null
 }
-/** how long after the whistle the beat comes: the end's surge and the roar first (seconds) */
-export const KEPT_BACK_AFTER = 1.4
+/** what he sees first, as the end spills onto the grass (a line of its own, before anybody speaks) */
+export const KEPT_SEE_LINE = 'story.s.hta-four-days.kept.see'
+/** the beat's two moments on the match clock (minutes): the end spills onto the grass, then the one beside him speaks.
+ *  Both come before the whistle (the archive: the end went over before full time), and the whistle waits for them. */
+export const KEPT_SEE_MINUTE = 87, KEPT_SAY_MINUTE = 88
+/** the beat's phase in the life's flags: nothing yet, seen (the end has spilled), said (the line, once) */
+export const keptFlag = (mission: string) => `title:kept:${mission}`
+export type KeptPhase = 'seen' | 'said'
+export const keptPhase = (flags: Readonly<Record<string, unknown>>, mission: string): KeptPhase | null => {
+  const v = flags[keptFlag(mission)]; return v === 'seen' || v === 'said' ? v : null
+}
+
+/**
+ * One look at the held title night (HoodHost, while the chapter is held): what the beat does now and whether the chapter
+ * ends. `playing` false (paused, the map, the bag, a word, a film): nothing moves, and the clock it reads has not moved
+ * either. `busy` (a game or a film over the street): the beat waits. The whistle waits for the line while he is in the
+ * ground; walking out is still walking out (`left`), and no beat is owed to the street.
+ */
+export function titleTick(o: {phase: KeptPhase | null; sec: number; seconds: number; sent: number; total: number; outFor: number; inGround: boolean; playing: boolean; busy: boolean}): {phase: KeptPhase | null; do: 'see' | 'say' | null; end: ChapterEnd | null} {
+  if (!o.playing) return {phase: o.phase, do: null, end: null}
+  const minute = minuteAt(o.sec, o.seconds)
+  const d = o.busy || !o.inGround || o.phase === 'said' ? null : !o.phase ? (minute >= KEPT_SEE_MINUTE ? 'see' as const : null) : minute >= KEPT_SAY_MINUTE ? 'say' as const : null
+  const phase: KeptPhase | null = d === 'see' ? 'seen' : d === 'say' ? 'said' : o.phase
+  // the line is said in this look: the chapter goes on until the word is over
+  if (d === 'say') return {phase, do: d, end: null}
+  const end = chapterEnd({sec: o.sec, seconds: o.seconds, sent: o.sent, total: o.total, outFor: o.outFor})
+  return {phase, do: d, end: end === 'full-time' && o.inGround && phase !== 'said' ? null : end}
+}
+
+/** the company that meets him at the ground (the lads, on the away end's top step), by who it is, and the line said there:
+ *  beside him from his arrival. Dad meets him at the barrier (his watch found in the crowd). */
+export const MEETS_AT_GROUND: Readonly<Partial<Record<PersonId, string>>> = {mate: 'story.s.hta-four-days.view'}
+/** the line said where the way's company meets him at the ground (null: this way meets him at the barrier); the way's
+ *  game opens when it has been said, not at the word at home, which is only the invitation */
+export const arrivalLine = (m: Pick<Mission, 'id' | 'giver' | 'approaches'> | null | undefined, approach: string | null | undefined): string | null =>
+  m?.id === TITLE_NIGHT && m.approaches.some(a => a.id === approach) ? MEETS_AT_GROUND[companyOn(m, approach)] ?? null : null
+/** the flag of the meeting at the ground (kept in the life's flags, so a load knows where they met) */
+export const metFlag = (mission: string) => `title:met:${mission}`
+
+/** who stands beside him now on a title night (null: nobody is brought): from the ground for a way met there, from the
+ *  barrier otherwise, and to the whistle; the one his way went with, the same company the beat and the card name */
+export function besideNow(m: Pick<Mission, 'id' | 'giver' | 'approaches'> | null | undefined, approach: string | null | undefined, o: {met: boolean; held: boolean; over: boolean}): PersonId | null {
+  if (!m || m.id !== TITLE_NIGHT || o.over) return null
+  return o.held || (o.met && !!arrivalLine(m, approach)) ? companyOn(m, approach) : null
+}
 
 /** rule B on this night: the duty before leaving, the first step of every way (the strap of Dad's watch, taped at home) */
 export const TITLE_DUTY: {do: 'collect'; at: 'home'; item: PickupKind} = {do: 'collect', at: 'home', item: 'tape'}

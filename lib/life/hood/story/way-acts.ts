@@ -18,6 +18,7 @@ import {byOf, giverById} from './givers'
 import {actFits, actStage, placeOfAct, placeSet, type ActStage, type SetId} from '../acts/stage'
 import {HTA_SCENE_ACTS, MD_SCENE_ACTS} from './matchday-day'
 import {SPREAD} from './way-acts-spread'
+import {arrivalLine} from './title-night'
 
 export type WayAct = {act: ActId; /** the index in the way's steps after which it opens */ at: number; v?: string}
 
@@ -295,6 +296,16 @@ export function wordAct(m: Pick<Mission, 'id' | 'approaches' | 'giver' | 'place'
   if (own || !say || !m || !approachId) return own
   const ix = m.approaches.find(x => x.id === approachId)?.steps.findIndex(st => st.do === 'talk' && st.say === say) ?? -1
   return ix >= 0 ? wayActNow(m, approachId, ix)?.act ?? null : null
+}
+
+/**
+ * The game a talk's end opens (HoodHost → endTalk): a way whose company meets him at the ground (title-night.ts →
+ * arrivalLine) plays its game after the line said there, never after the invitation at home; every other way as `wordAct`.
+ */
+export function gameAfterTalk(m: Pick<Mission, 'id' | 'approaches' | 'giver' | 'place'> | null, approachId: string | undefined, say: string | null | undefined): ActId | null {
+  const arr = arrivalLine(m, approachId)
+  if (!arr) return wordAct(m, approachId, say)
+  return m && approachId && say === arr ? wayAct(m, approachId)?.act ?? null : null
 }
 
 /** the variant the way's game plays in (a card act opened by a chapter of the written life) */
