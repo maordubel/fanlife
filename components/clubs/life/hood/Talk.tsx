@@ -1,99 +1,185 @@
 'use client'
-/** LIFE · the game — a conversation: name plate, typed-on text low on the picture, tap to go on, A / B choices, always leavable. */
-import {useCallback, useEffect, useRef, useState} from 'react'
+/**
+ * LIFE · the game — a conversation (rule life-speech): bubbles by the heads that speak, over the living street. It plays on by itself at
+ * speaking pace; a tap goes to the next beat, a held finger runs fast, Escape (or the small door in the corner) walks away. The hero
+ * answers in his own bubble. Logic: lib/life/hood/speech; which lines are rewritten: speech/staged.ts.
+ */
+import {useCallback, useEffect, useMemo, useRef, useState, type CSSProperties} from 'react'
 import {actionFor} from '@/lib/life/hood/district/actions'
 import {ObjectAction} from './ObjectAction'
-import {OPEN} from '@/lib/life/hood/accept'
 import {MINOR_CHOICE, type TalkNode} from '@/lib/life/hood/talk'
+import {headRect, place, type Mouth, type Rect, type Slot} from '@/lib/life/hood/speech/balloon'
+import {ANSWERS, PASSES, stagedBeats} from '@/lib/life/hood/speech/staged'
+import {beatsOf, nextIn, onGlass, paceMs, plain, SPEECH, type Act, type Beat} from '@/lib/life/hood/speech/speech'
 import {Icon} from './Icons'
+import {Bubble, Thing, type Ink} from './Bubble'
 import {langDir, screenLang} from '@/lib/life/hood/lang'
 import {Key} from './kit/Kit'
 import css from './talk.module.css'
 import {useHoldLane} from './card/bus'
 
 type W = (k: string, extra?: Record<string, string>) => string
+/** the beat being said, for the picture: whose lips, what his hands do, what the lens holds */
+export type Said = {who: string; beat: Beat; ix: number; staged: boolean; /** what he does with his own body as he answers */ act?: Act}
 
-
-/** the line, typed on (instantly when motion is reduced); returns the shown text and whether it has finished */
-function useTyped(text: string, instant: boolean): {shown: string; done: boolean; finish: () => void} {
-  const [n, setN] = useState(instant ? text.length : 0)
-  useEffect(() => {
-    if (instant) { setN(text.length); return }
-    setN(0)
-    const t = window.setInterval(() => setN(c => { if (c >= text.length) { window.clearInterval(t); return c } return c + 1 }), OPEN.typeMs)
-    return () => window.clearInterval(t)
-  }, [text, instant])
-  return {shown: text.slice(0, n), done: n >= text.length, finish: () => setN(text.length)}
+const G = {fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round'} as const
+/** an answer he gives with his body: a hand held out, two hands together, a nod, a closed mouth, his back */
+function ActGlyph({n}: {n: Act}) {
+  return <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><g {...G}>{
+    n === 'give' ? <path d="M4 20l5-4 6 1h5a2 2 0 0 1 0 4h-5M14 21l8-1 5-4a2 2 0 0 1 2.5 3L22 26H11l-4-2H4M16 11V4M12.5 7.5L16 4l3.5 3.5" />
+    : n === 'clap' ? <path d="M11 27l-5-6 1-9 3 5M21 27l5-6-1-9-3 5M16 9l-4 9 4 8 4-8zM16 5V2M9 7L7 4.5M23 7l2-2.5" />
+    : n === 'nod' ? <><circle cx="16" cy="13" r="7" /><path d="M16 23v6M12.5 26l3.5 3.5 3.5-3.5" /></>
+    : n === 'silent' ? <><circle cx="16" cy="16" r="11" /><path d="M11 20h10M12 13h.1M20 13h.1" /></>
+    : <path d="M14 5h-8v22h8M18 10l7 6-7 6M25 16H12" />}</g></svg>
 }
 
-export function Talk({auto=false, portrait, face, node, name, w, reduced, onGo, onChoose, onLeave, onTyping}: {auto?: boolean; portrait: string; /** a painted face for a generic person (THE WORKER's universal portraits) */ face?: string | null; node: TalkNode; name: string; w: W; reduced: boolean; onGo: () => void; onChoose: (i: number) => void; onLeave: () => void; /** the words are being typed (the speaker's lips move in the picture) */ onTyping?: (typing: boolean) => void}) {
+export function Talk({auto = false, narration = false, portrait, face, node, name, w, reduced, at, faceOf, nameOf, sideOf, onGo, onChoose, onLeave, onTyping, onSaid}: {
+  auto?: boolean; /** nobody in the picture says this line: the teller does */ narration?: boolean; portrait: string; /** the speaker's painted face, for a voice that is not in the picture */ face?: string | null; node: TalkNode; name: string; w: W; reduced: boolean
+  /** where somebody's mouth is on the glass now (stage.ts → voiceAt), or null when it is not in the picture */ at?: (who: string) => Mouth | null
+  faceOf?: (who: string) => string | null; nameOf?: (who: string) => string; /** is he of the hero's own side: his edge is the club's */ sideOf?: (who: string) => boolean
+  onGo: () => void; onChoose: (i: number) => void; onLeave: () => void; /** the speaker's lips */ onTyping?: (typing: boolean) => void; onSaid?: (s: Said | null) => void}) {
   useHoldLane()
-  const line = w(node.line)
-  const {shown, done, finish} = useTyped(line, reduced)
-  const typing = useRef(onTyping); typing.current = onTyping
-  useEffect(() => { typing.current?.(!done); return () => typing.current?.(false) }, [done])
+  const line = w(node.line), staged = stagedBeats(node.line), speaker = node.speaker ?? (narration ? 'n' : node.who)
+  const say = useCallback((b: Beat) => b.key ? w(b.key) : b.text ?? '', [w])
+  const own = useMemo<readonly Beat[]>(() => staged ?? beatsOf(speaker, line), [staged, speaker, line])
   const choices = node.choices ?? []
-  const action=auto?actionFor(choices):null
-  const st = useRef({done, choices: choices.length, onGo, onChoose, finish})
-  st.current = {done, choices: choices.length, onGo, onChoose, finish}
-  // Keep the entire cast and every decision. Let uninterrupted speech play like subtitles, in every town (owner,
-  // 18.12.2026: "not a game full of boring speech bubbles"): a line with no choice reads and moves on by itself; a tap only hurries it
+  // his answer is said, and answered, before it takes effect: the run of beats that follows a pick
+  const [answer, setAnswer] = useState<{i: number; beats: readonly Beat[]; act?: Act} | null>(null), beats = answer?.beats ?? own
+  const [ix, setIx] = useState(0), last = ix >= beats.length - 1, open = !answer && choices.length > 0 && last
+  const action = auto && !staged ? actionFor(choices) : null
+  const done = useRef(false), root = useRef<HTMLDivElement>(null)
+
+  /* ── the clock of the talk: one frame loop moves the beats on and puts the bubbles where the heads are ── */
+  const hold = useRef(false), st = useRef({beats, ix, open, answer, last}); st.current = {beats, ix, open, answer, last}
+  const fn = useRef({onGo, onChoose, onLeave, onTyping, onSaid, at, say}); fn.current = {onGo, onChoose, onLeave, onTyping, onSaid, at, say}
+  const next = useCallback(() => {
+    const s = st.current; if (done.current) return
+    if (!s.last) { setIx(s.ix + 1); return }
+    if (s.answer) { done.current = true; fn.current.onChoose(s.answer.i); return }
+    if (!s.open) { done.current = true; fn.current.onGo() }
+  }, [])
+  const pick = useCallback((i: number) => {
+    if (done.current || st.current.answer) return
+    const c = choices[i]; if (!c) return
+    const a = ANSWERS[c.key]
+    if (!a) { done.current = true; onChoose(i); return }
+    st.current.answer = {i, beats: []}
+    setAnswer({i, act: a.act, beats: [...(a.act && a.act !== 'give' ? [] : [{who: 'hero', key: a.key, as: a.as ?? 'talk'} as Beat]), ...(a.reply ?? [])]}); setIx(0)
+  }, [choices, onChoose])
+  useEffect(() => { if (answer && !answer.beats.length && !done.current) { done.current = true; onChoose(answer.i) } }, [answer, onChoose])
+  // a line whose words went into the one before it, with nothing to answer: straight on
+  useEffect(() => { if (!own.length && !choices.length && !done.current) { done.current = true; fn.current.onGo() } }, [own, choices.length])
+
+  const boxes = useRef<Record<string, {el: HTMLDivElement | null; tail: SVGSVGElement | null; slot: Slot | null; flip?: number}>>({}), [docks, setDocks] = useState<Readonly<Record<string, boolean>>>({}), docksNow = useRef(docks); docksNow.current = docks
+  const shown = onGlass(beats, ix), run = answer ? 'a' : 'q'
+  const passes = !reduced ? PASSES[node.line] : undefined, passTo = passes ? choices.findIndex(c => c.key === passes.to) : -1
+  const passEl = useRef<HTMLDivElement>(null), pickRef = useRef(pick); pickRef.current = pick
   useEffect(() => {
-    if (!done || reduced || choices.length) return
-    let id: number | undefined
-    const schedule = () => {
-      window.clearTimeout(id)
-      if (document.hidden) return
-      const pause = /[.…!?;·]$/.test(line.trim()) ? 320 : 0
-      id = window.setTimeout(() => {
-        if (!document.hidden && st.current.done && !st.current.choices) st.current.onGo()
-      }, Math.max(1650, line.length * 52) + pause)
+    const b = beats[ix]; if (!b) { fn.current.onSaid?.(null); return }
+    fn.current.onSaid?.({who: b.who, beat: b, ix: answer ? 100 + ix : ix, staged: !!staged, act: answer?.act})
+    let raf = 0, was = performance.now(), t = 0, waited = 0, lips = false
+    const text = fn.current.say(b), full = paceMs(text, b), len = nextIn(text, b, beats[ix + 1]), mouth = b.as !== 'aside' && b.as !== 'thought' && b.as !== 'chant' && b.as !== 'radio'
+    const frame = (now: number) => {
+      raf = requestAnimationFrame(frame)
+      const dt = document.hidden ? 0 : Math.min(120, now - was); was = now
+      t += dt * (hold.current ? SPEECH.fast : 1)
+      const l = mouth && t < full * SPEECH.lips; if (l !== lips) { lips = l; fn.current.onTyping?.(l) }
+      // with reduced motion nothing moves on by itself: he goes on when he has read it
+      if (t >= len && (!reduced || hold.current) && !st.current.open) { next(); return }
+      if (st.current.open && passTo >= 0) { waited += dt; if (passEl.current) passEl.current.style.transform = `scaleX(${Math.max(0, 1 - waited / passes!.ms)})`; if (waited >= passes!.ms) { pickRef.current(passTo); return } }
+      lay()
     }
-    schedule()
-    document.addEventListener('visibilitychange', schedule)
-    return () => { window.clearTimeout(id); document.removeEventListener('visibilitychange', schedule) }
-  }, [node.id, node.line, line, done, reduced, choices.length, portrait])
-  const tap = useCallback(() => { const s = st.current; if (!s.done) s.finish(); else if (!s.choices) s.onGo() }, [])
+    const lay = () => {
+      const el = root.current; if (!el) return
+      const view = {w: el.clientWidth, h: el.clientHeight}, foot = el.querySelector<HTMLElement>('[data-foot]'), cs = getSafe(el)
+      const safe = {t: cs.t, b: Math.max(cs.b, foot ? foot.offsetHeight + 14 + cs.b : cs.b + 18), l: 12, r: 12}
+      const where = fn.current.at, who = [...new Set(['hero', node.who, ...onGlass(st.current.beats, st.current.ix).map(k => st.current.beats[k]!.who)])]
+      const mouths = Object.fromEntries(who.map(k => [k, where?.(k) ?? null])), heads = Object.values(mouths).filter((m): m is Mouth => !!m && m.r > 5), taken: Rect[] = []
+      // the one speaking now is placed first; the voice he talks over makes room
+      for (const k of [...onGlass(st.current.beats, st.current.ix)].reverse()) {
+        const q = st.current.beats[k]!, bx = boxes.current[run + k]; if (!bx?.el) continue
+        const size = {w: bx.el.offsetWidth, h: bx.el.offsetHeight}
+        if (q.as === 'chant') { const top = heads.length ? Math.min(...heads.map(m => headRect(m).y)) : view.h * 0.5; bx.el.style.transform = `translate(${Math.round((view.w - size.w) / 2)}px, ${Math.round(Math.max(cs.t + 34, Math.min(view.h * 0.3, top - size.h - 120)))}px)`; continue }
+        if (q.as === 'aside') { bx.el.style.transform = `translate(${Math.round((view.w - size.w) / 2)}px, ${Math.round(view.h - safe.b - size.h)}px)`; taken.push({x: (view.w - size.w) / 2, y: view.h - safe.b - size.h, ...size}); continue }
+        const p = place({mouth: mouths[q.who] ?? null, size, view, safe, heads, bodies: mouths.hero ? [mouths.hero] : [], taken, last: bx.slot, hero: q.who === 'hero'})
+        taken.push({x: p.x, y: p.y, ...size})
+        bx.el.style.transform = `translate(${Math.round(p.x)}px, ${Math.round(p.y)}px)`
+        // a voice is put on the edge (with its face) or taken off it only once it has settled there: a lens on its way in never flips it
+        { const off = p.slot === 'dock-l' || p.slot === 'dock-r', id = run + k, is = docksNow.current[id], now = performance.now()
+          if (is === undefined || is === off) { bx.flip = undefined; if (is === undefined) { docksNow.current = {...docksNow.current, [id]: off}; setDocks(docksNow.current) } }
+          else if (bx.flip === undefined) bx.flip = now; else if (now - bx.flip > 220) { bx.flip = undefined; docksNow.current = {...docksNow.current, [id]: off}; setDocks(docksNow.current) } }
+        if (bx.slot !== p.slot) { bx.slot = p.slot; bx.el.dataset.slot = p.slot }
+        if (bx.tail) bx.tail.style.transform = `translate(${p.tail.x.toFixed(1)}px, ${p.tail.y.toFixed(1)}px) rotate(${p.tail.ang.toFixed(3)}rad) scale(1, ${(p.tail.len / 100).toFixed(3)})`
+      }
+    }
+    lay(); raf = requestAnimationFrame(frame)
+    return () => { cancelAnimationFrame(raf); if (lips) fn.current.onTyping?.(false) }
+  }, [beats, ix, reduced, staged, run]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => () => { fn.current.onSaid?.(null); fn.current.onTyping?.(false) }, [])
+
+  /* ── his thumb and his keys ── */
+  const press = useRef({t: 0, y: 0, id: 0})
+  const down = (e: React.PointerEvent) => { press.current = {t: performance.now(), y: e.clientY, id: window.setTimeout(() => { hold.current = true }, SPEECH.holdMs)} }
+  const up = () => { window.clearTimeout(press.current.id); const long = hold.current; hold.current = false; return long }
+  const long = useRef(false)
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       const s = st.current, t = e.target as HTMLElement | null
       if (e.isComposing || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || t?.isContentEditable || t?.closest('input,textarea,select')) return
-      if (e.repeat) { if (e.code === 'Enter' || e.code === 'Space') e.preventDefault(); return }
-      const idx = e.code === 'KeyA' ? 0 : e.code === 'KeyB' ? 1 : e.code === 'KeyC' ? 2 : e.code === 'KeyD' ? 3 : /^Digit[1-6]$/.test(e.code) ? Number(e.code.slice(5)) - 1 : -1
-      if (idx >= 0 && s.done && idx < s.choices) { e.preventDefault(); e.stopPropagation(); s.onChoose(idx); return }
-      if (e.code === 'Enter' || e.code === 'Space' || e.code === 'KeyE') {
-        if (t && t.tagName === 'BUTTON') return
-        e.preventDefault(); e.stopPropagation(); if (!s.done) s.finish(); else if (!s.choices) s.onGo()
-      }
+      // an answer already given is never lost by walking away on its last word
+      if (e.code === 'Escape' && s.answer && !done.current) { e.preventDefault(); e.stopPropagation(); done.current = true; fn.current.onChoose(s.answer.i); return }
+      const go = e.code === 'Enter' || e.code === 'Space' || e.code === 'KeyE'
+      if (e.repeat) { if (go) { e.preventDefault(); hold.current = true } return }
+      const i = e.code === 'KeyA' ? 0 : e.code === 'KeyB' ? 1 : e.code === 'KeyC' ? 2 : e.code === 'KeyD' ? 3 : /^Digit[1-6]$/.test(e.code) ? Number(e.code.slice(5)) - 1 : -1
+      if (i >= 0 && s.open && i < choices.length) { e.preventDefault(); e.stopPropagation(); pickRef.current(i); return }
+      if (go) { if (t?.closest('[data-role], [data-leave]')) return; e.preventDefault(); e.stopPropagation(); next() }
     }
-    window.addEventListener('keydown', key, true)
-    return () => window.removeEventListener('keydown', key, true)
-  }, [])
+    const off = () => { hold.current = false }
+    window.addEventListener('keydown', key, true); window.addEventListener('keyup', off, true); window.addEventListener('blur', off)
+    return () => { window.removeEventListener('keydown', key, true); window.removeEventListener('keyup', off, true); window.removeEventListener('blur', off) }
+  }, [next, choices.length])
+
   const picks = choices.flatMap((c, i) => MINOR_CHOICE.test(c.key) ? [] : [i]), minors = choices.flatMap((c, i) => MINOR_CHOICE.test(c.key) ? [i] : [])
-  const answer = (i: number, role: 'pick' | 'minor') => { const c = choices[i]!; return (
-    <button key={c.key} type="button" className={css.choice + ' min-h-tap'} data-role={role} onClick={() => onChoose(i)}>
-      {role === 'minor' ? <Icon n={/other|more|else/.test(c.key) ? 'talk' : 'back'} /> : choices.length > 1 && <Key>{i + 1}</Key>}
-      <span>{w(c.key)}</span>{role === 'pick' && <Icon n="chevron" />}
+  const wide = picks.length === 2 && picks.every(i => w(ANSWERS[choices[i]!.key]?.key ?? choices[i]!.key).length <= 18)
+  const reply = (i: number, role: 'pick' | 'minor', n: number) => { const c = choices[i]!, a = ANSWERS[c.key]; return (
+    <button key={c.key} type="button" className={css.choice + ' min-h-tap'} data-role={role} data-act={a?.act} style={{'--n': n} as CSSProperties} onClick={() => pick(i)}>
+      {role === 'minor' ? <Icon n={/other|more|else/.test(c.key) ? 'talk' : 'leave'} /> : <Key>{i + 1}</Key>}
+      {a?.act && <span className={css.act}><ActGlyph n={a.act} /></span>}{a?.prop && <span className={css.act}><Thing n={a.prop} /></span>}
+      <span>{plain(w(a?.key ?? c.key))}</span>
     </button>) }
+  const inkOf = (who: string): Ink => who === 'hero' ? 'hero' : (sideOf ? sideOf(who) : who === 'dad' || who === 'mum' || who === 'mate') ? 'side' : 'other'
+  // read once, whole: every beat of the line, with who says it
+  const spoken = useMemo(() => own.filter(b => b.as !== 'chant').map(b => { const n = b.who === 'n' || b.who === 'crowd' || b.who === 'radio' ? '' : nameOf ? nameOf(b.who) : b.who === speaker ? name : ''; return (n ? n + ': ' : '') + plain(say(b)) }).join(' '), [own, say, nameOf, name, speaker])
+  const told = answer?.beats.filter(b => b.as !== 'chant').map(b => plain(say(b))).join(' ') ?? ''
   return (
-    <div className={css.talk + ' z-[60]'} data-city={auto} key={node.id} role="dialog" aria-label={name} dir={langDir(screenLang())} data-life="hood-talk" data-face={!!face}>
-      <div className={css.box} onClick={tap} data-face={!!face}>
-        {face && <span className={css.face} data-who={portrait} aria-hidden="true"><img src={face} alt="" decoding="async" /></span>}
-        <div className={css.card}>
-          {name && <span className={css.lgPlate}>{name}</span>}
-          <button type="button" className={css.leave + ' min-h-tap'} aria-label={w('hood.talk.leave')} onClick={e => { e.stopPropagation(); onLeave() }}><Icon n="close" /></button>
-          <p className={css.text}><span className="sr-only" aria-live="polite">{line}</span><span aria-hidden="true">{shown}</span>{!done && <span className={css.caret} aria-hidden="true">▌</span>}</p>
-          {done && !choices.length && <p className={css.tap}>{w('hood.talk.tap')}</p>}
-        </div>
+    <div ref={root} className={css.talk + ' z-[60]'} data-city={auto} data-reduced={reduced} role="dialog" aria-label={name || w('hood.amb.label')} data-life="hood-talk" data-staged={!!staged} data-ix={ix}>
+      <p className="sr-only" aria-live="polite" dir={langDir(screenLang())}>{answer ? told : spoken}</p>
+      {/* the whole picture is the way on: a tap for the next beat, a held finger to run */}
+      <button type="button" className={css.on + ' min-h-tap'} data-face={!!face} aria-label={w('hood.talk.tap')} onPointerDown={down} onPointerUp={() => { long.current = up() }} onPointerCancel={() => { long.current = up() }} onPointerLeave={() => { up() }}
+        onClick={() => { if (long.current) { long.current = false; return } next() }} />
+      <div className={css.air} dir={langDir(screenLang())}>
+        {shown.map(k => { const b = beats[k]!, id = run + k, voice = b.as ?? 'talk', docked = (docks[id] ?? !at?.(b.who)) && b.who !== 'crowd' && b.who !== 'n' && b.who !== 'radio' && voice !== 'aside' && voice !== 'thought'
+          const f = docked ? faceOf ? faceOf(b.who) : b.who === speaker ? face ?? null : null : null
+          const nm = b.who === 'hero' || b.who === 'n' || b.who === 'crowd' || b.who === 'radio' || voice === 'aside' ? null : docked || (k === 0 && !answer) ? (nameOf ? nameOf(b.who) : name) : null
+          return <Bubble key={id} id={id} text={say(b)} voice={voice} ink={inkOf(b.who)} name={nm || null} face={f} prop={b.prop} loud={b.loud} cut={b.cut && k < ix}
+            root={el => { (boxes.current[id] ??= {el: null, tail: null, slot: null}).el = el }} tail={el => { (boxes.current[id] ??= {el: null, tail: null, slot: null}).tail = el }} /> })}
       </div>
-      {/* the answers (owner, 18.12.2026): the real ones are EQUAL, side by side when there are two, so the dress never
-          tells him which is right; the ways out ("Something else?", "Not now.") sit small at the foot */}
-      {done && action ? <ObjectAction action={action} choices={choices} label={w} pick={onChoose}/> : done && choices.length > 0 && (
-        <div className={css.choices} role="group" aria-label={w('hood.talk.choose')}>
-          {picks.length > 0 && <div className={css.picks} data-n={picks.length}>{picks.map(i => answer(i, 'pick'))}</div>}
-          {minors.length > 0 && <div className={css.row}>{minors.map(i => answer(i, 'minor'))}</div>}
-        </div>
-      )}
+      <button type="button" className={css.leave + ' min-h-tap'} data-leave="" aria-label={w('hood.talk.leave')} onClick={() => { if (answer && !done.current) { done.current = true; onChoose(answer.i) } else onLeave() }}><Icon n="leave" /></button>
+      {open && <div className={css.foot} data-foot="" dir={langDir(screenLang())}>
+        {action ? <ObjectAction action={action} choices={choices} label={w} pick={pick} /> : <div className={css.choices} role="group" aria-label={w('hood.talk.choose')}>
+          {picks.length > 0 && <div className={css.picks} data-wide={wide}>{picks.map((i, n) => reply(i, 'pick', n))}</div>}
+          {passTo >= 0 && <div className={css.pass} aria-hidden="true"><div ref={passEl} /></div>}
+          {minors.length > 0 && <div className={css.row}>{minors.map((i, n) => reply(i, 'minor', picks.length + n))}</div>}
+        </div>}
+      </div>}
     </div>
   )
+}
+
+/** the picture's safe edges, read off the talk's own padding (env insets and the film's bars live in the sheet) */
+const SAFE = new WeakMap<HTMLElement, {w: number; h: number; t: number; b: number}>()
+function getSafe(el: HTMLElement): {t: number; b: number} {
+  const c = SAFE.get(el); if (c && c.w === el.clientWidth && c.h === el.clientHeight) return c
+  const s = getComputedStyle(el), v = {w: el.clientWidth, h: el.clientHeight, t: parseFloat(s.paddingTop) || 0, b: parseFloat(s.paddingBottom) || 0}
+  SAFE.set(el, v); return v
 }

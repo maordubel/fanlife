@@ -23,6 +23,8 @@ export type HoodDress = {
   shutter(on: boolean): void
   /** QA probe: is the shutter drawn down now */
   readonly shut: boolean
+  /** where a person of the street stands, for a bubble by his head (lib/life/hood/speech): his body, or null when he is not here */
+  figure(who: string): THREE.Group | null
   update(sim: Sim, view: {hood?: {job: 'idle' | 'active' | 'done'}}, t: number, dt: number, talk: TalkDir | null, amb: AmbState | null, child: boolean, hero?: THREE.Object3D, /** people a film is directing this frame (`View.film`): left alone here */ film?: ReadonlySet<string> | null): {x: number; y: number; z: number; fig?: THREE.Object3D} | null
 }
 export type HoodCtx = {
@@ -117,6 +119,7 @@ export function dressHood(x: HoodCtx): HoodDress {
   return {
     shutter(on) { shutterMesh.visible = on },
     get shut() { return shutterMesh.visible },
+    figure(who) { return (figs.find(q => q.p.id === who)?.f as THREE.Group | undefined) ?? null },
     update(sim, view, t, dt, talk, amb, child, hero, film) {
       const job = view.hood?.job ?? 'idle'
       const j = hood.jobs[0]!

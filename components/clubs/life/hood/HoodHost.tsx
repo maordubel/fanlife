@@ -45,7 +45,7 @@ import {afterPick, castBookName, castEntry, castHere, castMeet} from '@/lib/life
 import {localVars} from '@/lib/life/hood/story/drama/local'
 import {DRAMAS, FARES, dramaActDone, dramaById, lineKey, dramaChoose, dramaFor, dramaScript, dramaStay, parseDramaEffect, type DramaOutcome} from '@/lib/life/hood/story/drama'
 import {dramaFace} from '@/lib/life/hood/story/drama/faces'
-import {WORKER_PLACES, loadWorker, workerDrama, workerFor, workerNext} from '@/lib/life/hood/story/drama/worker'
+import {WORKER_PLACES, loadWorker, workerDrama, workerFor, workerNext, workerTalkNow} from '@/lib/life/hood/story/drama/worker'
 import {registerBuilt} from '@/lib/life/hood/story/drama'
 import {addHoodWords} from '@/lib/life/hood/words'
 import {addStoryWords} from '@/lib/life/hood/story/words'
@@ -75,7 +75,9 @@ import {fixtureUse} from '@/lib/life/hood/places/fixtures'
 import {DEFAULT_HUD, denyFor, greetingKey, promptAt, readHud, scrimNow, scrimPct, TEXT_SCALE, writeHud, type HudPrefs} from '@/lib/life/hood/hud'
 import {measureUnder} from './glassProbe'
 import {wearLivery} from '@/lib/club-livery'
-import {Talk} from './Talk'
+import {Talk, type Said} from './Talk'
+import {STAND_TALKS} from '@/lib/life/hood/speech/staged'
+import {ourSide, talkView} from '@/lib/life/hood/speech/view'
 import {Boot, Cinematic, NameEntry, Pause, Settings, StoryCard, Title, type StoryCardView} from './Screens'
 import {MapScreen, type MapGiver} from './MapScreen'
 import {cityBeat} from '@/lib/life/hood/city/beats'
@@ -827,6 +829,8 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
     const g = greatWatch(greatRowsOf(club.things?.great), playRef.current.state.flags); if (!g) return
     setPlay({...playRef.current, state: applyEffects(playRef.current.state, g.fx).state}); addStoryWords(g.storyWords); window.setTimeout(persist, 0)
     if (g.night) { setBeats([{k: 'watch', mission: g.mission, night: g.night}]); go({t: 'story'}) } }, [playAct, talk, shell.screen]) // eslint-disable-line react-hooks/exhaustive-deps
+  /** the beat being said (Talk.tsx → onSaid): whose lips and hands the picture moves (rule life-speech) */
+  const saidNow = useRef<Said | null>(null)
   const [standZone, setStandZone] = useState<'walkway' | 'tunnel' | null>(null), [concLooked, setConcLooked] = useState(false), [cityOpen, setCityOpen] = useState(false)
   const walkInRef = useRef<{x: number; z: number} | null>(null)
   /** a physical act is played in the street (acts3d): where, and the frame the stage draws it from (null: the street's own camera) */
@@ -1641,6 +1645,21 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
     return {who, near: (!!pg && pg.skill === 'pace') || (!!p && Math.hypot(p.x - run.sim.x, p.z - run.sim.z) < 8)}
   }
   useEffect(() => { setConcLooked(false) }, [standZone])
+  // a conversation that belongs to the stand (speech/staged.ts → STAND_TALKS) is played there on a matchday, as he stands at the
+  // barrier: his mate comes up beside him for it, and goes back to his own corner when he walks out
+  useEffect(() => {
+    if (standZone !== 'walkway' || !workerOn) return
+    let c: Carrier | null = null
+    const id = window.setInterval(() => {
+      const run = runRef.current, st = playRef.current.state
+      if (!run || st.day !== 6 || shellRef.current.screen !== 'playing' || filmRef.current || actOpen.current || pgCarry.current) return
+      const f = workerTalkNow(STAND_TALKS, st, club.id); if (!f) { window.clearInterval(id); return }
+      window.clearInterval(id)
+      if (!c && f.who in namesRef.current) { c = carry(f.who, run.level.hood?.people ?? [], run.level.standers); if (c) carryTo(c, run.sim.x + (run.sim.x > 8 ? -1.15 : 1.15), run.sim.z + 0.15) }
+      openWorker(f)
+    }, 1600)
+    return () => { window.clearInterval(id); if (c) carryHome(c) }
+  }, [standZone, workerOn, club.id, openWorker])
   /** the night's stand as the story and the company have it, before any gate (the waypoint and the street dressing follow it) */
   const storyStand = (): Stand => { const pl = playRef.current, comp = companionNow()
     return routeFor({age: pl.state.age, withDad: comp?.who === 'dad', withMates: comp ? comp.who === 'mate' : undefined, mission: pl.plan?.split('/')[0] ?? null, approach: pl.plan?.split('/')[1] ?? null}) }
@@ -2380,7 +2399,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
         // a scarf he lost or gave away is never put back on him: a scene with no scarf to raise raises the flag (matchday-day.ts → heldProp)
         const raised = raiseNow({scene: sc, hasScarf: has, lifted: up && r.lifted, chanting: !!chantRef.current && !chantRef.current.over, fullTime: matchEnd.current === 'full-time', arrived: up && !r.lifted})
         return {scarf: (has && wearRef.current) || raised === 'scarf', raise: !!raised, surge: surgeNow(raised), hold: raised ?? (sc ? raiseNow({scene: sc, hasScarf: has, lifted: false, chanting: false, fullTime: false, arrived: true}) : null)} })(), street: playing ? streetNow() : null, amb: playing || scr === 'dialogue' ? a : null,
-        talk: tn && feel && !tk!.script.narration ? {who: tn.who, key: `${tk!.script.who}:${tn.id}:${tn.line}`, mood: feel.mood, gesture: feel.gesture ?? null, you: feel.you, shot: feel.shot, beat: feel.beat ?? null, speak: typingRef.current && (!tn.speaker || (SPEAKER_ALIAS[tn.speaker] ?? tn.speaker) === tn.who) ? 1 : 0} : null}}, live ? (isCrane(scr) && scr !== 'cutscene' && scr !== 'intro' ? Math.min(0.25, real * 2) : real) : 0)
+        talk: tn && feel && !tk!.script.narration ? talkView(tk!.script.who, tn, feel, saidNow.current, typingRef.current) : null}}, live ? (isCrane(scr) && scr !== 'cutscene' && scr !== 'intro' ? Math.min(0.25, real * 2) : real) : 0)
       // the stand breathes with the ball: up as an attack nears a goal, a gasp when it comes to nothing (a goal has its own roar)
       { const cr = stage.crowd(), m = crowdBeat.current
         if (cr && cr.phase === 'play') {
@@ -2657,6 +2676,9 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
   speakerRef.current = speakerName
   function speakerFace(sp: string): string | null { sp = SPEAKER_ALIAS[sp] ?? sp; return sp === 'n' ? null : sp in names ? faceOf(sp) : sp.startsWith('player:') ? playerFace(club.things?.cards ?? [], sp) : dramaFace(club.id, sp, play.state.age) }
   function wd(k: string, extra: Record<string, string> = {}): string { return w(k, {...FARES, ...extra}) }
+  /** a voice of a beat (rule life-speech): the crowd, the radio and the teller have no name and no face of their own */
+  function voiceName(who: string): string { return who === 'crowd' || who === 'radio' ? '' : speakerName(who) || (names[who] ?? '') }
+  function voiceFace(who: string): string | null { return who === 'crowd' || who === 'radio' || who === 'n' ? null : speakerFace(who) }
   function castNameOf(id: string): string { const c = castEntry(id); return c ? castBookName(club.id, c, hoodWord) ?? hoodWord(`hood.cb.${id}.role`) : id }
   /** DUBEL in reach (wherever he has trotted to) or TUL on the sofa */
   function petUseAt(hp: NonNullable<NonNullable<typeof level.hood>['home']>, x: number, z: number): 'dog' | 'cat' | null {
@@ -2879,9 +2901,9 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
         <a className="block min-h-tap" href="/master/admin/director">Director</a>
       </details>}
       <canvas key={canvasKey} ref={canvasRef} className={css.lgCanvas} data-look={lookV} aria-hidden="true" />
-      <div className={css.lgVeil} data-v={screen === 'dialogue' ? 'talk' : lookV === 'title' ? 'title' : 'none'} />
-      {/* a conversation is a scene: the frame closes to a film's shape while somebody speaks */}
-      <div className={css.lgBars} data-on={screen === 'dialogue' || screen === 'cutscene'} aria-hidden="true"><i /><i /></div>
+      <div className={css.lgVeil} data-v={lookV === 'title' ? 'title' : 'none'} />
+      {/* a film is a scene: the frame closes to a film's shape. A conversation keeps the whole street (rule life-speech) */}
+      <div className={css.lgBars} data-on={screen === 'cutscene'} aria-hidden="true"><i /><i /></div>
       {/* the documentary's slate: where, when, and that it happened */}
       {busLine && (busPick !== null || busView) && (() => {
         const here = busPick ?? busView!.from, g = busPick !== null ? busGoal() : undefined, best = g ? rideFrom(busLine, here, g, busCum).to : null
@@ -2928,7 +2950,8 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
       {screen === 'playing' && hint && !hintLater.current && <FirstHint text={hint.text} step={hint.step} later={w('hood.hint.later')} onLater={() => { hintLater.current = true; setHint(h => (h ? {...h} : h)) }} />}
       {screen === 'intro' && <Cinematic lines={introLines} w={w} reduced={reducedEff} ms={COLD_OPEN.ms} onBeat={onIntroBeat} onDone={finishIntro} />}
       {screen === 'cutscene' && <Cinematic lines={outroLines} w={w} reduced={reducedEff} ms={3000} onDone={() => go({t: 'cutDone'})} />}
-      {screen === 'dialogue' && talkNode && <Talk auto={discoverCity} portrait={talkNode.who} face={talkNode.speaker ? speakerFace(talkNode.speaker) : talk!.script.narration ? null : faceOf(talkNode.who)} key={`${talk!.script.who}-${talkNode.id}`} node={talkNode} name={talkNode.speaker ? speakerName(talkNode.speaker) : talk!.script.narration ? w('story.complication') : names[talkNode.who] ?? ''} w={talkNode.speaker ? wd : w} reduced={reducedEff} onGo={onGo} onChoose={onChoose} onLeave={endTalk} onTyping={v => { typingRef.current = v }} />}
+      {screen === 'dialogue' && talkNode && <Talk auto={discoverCity} narration={!!talk!.script.narration} portrait={talkNode.who} face={talkNode.speaker ? speakerFace(talkNode.speaker) : talk!.script.narration ? null : faceOf(talkNode.who)} key={`${talk!.script.who}-${talkNode.id}`} node={talkNode} name={talkNode.speaker ? speakerName(talkNode.speaker) : talk!.script.narration ? w('story.complication') : names[talkNode.who] ?? ''} w={talkNode.speaker ? wd : w} reduced={reducedEff} onGo={onGo} onChoose={onChoose} onLeave={endTalk} onTyping={v => { typingRef.current = v }}
+        onSaid={s => { saidNow.current = s }} at={q => stageRef.current?.voiceAt(SPEAKER_ALIAS[q] ?? q) ?? null} nameOf={voiceName} faceOf={voiceFace} sideOf={ourSide} />}
       {screen === 'playing' && caps.length > 0 && <div className={css.lgCaps} role="log" aria-label={w('hood.amb.label')}>{caps.map(c => <p key={c.id} ref={el => { capEls.current[c.id] = el }} className={css.lgCap}>{w(c.key)}</p>)}</div>}
       {screen === 'pause' && <Pause welcome={backRef.current} captions={settings.captions !== false} onCaptions={() => changeSettings({...settings, captions: settings.captions === false})} onPeople={() => setPeopleOpen(true)} onShops={() => setHub(true)} onPhoto={() => { setShot(null); setPhotoMode(true); go({t: 'resume'}) }} unsaved={unsaved} thought={thoughtText(play)} onCupboard={() => go({t: 'open', to: 'cupboard'})} w={w} mark={mark} crest={club.things?.crest ?? null} club={club.skin.name} name={shell.name} onResume={() => go({t: 'resume'})} onMap={() => { setMapKey(k => k + 1); go({t: 'open', to: 'map'}) }} onBag={() => go({t: 'open', to: 'bag'})} onSettings={() => go({t: 'open', to: 'settings'})} onHelp={() => go({t: 'open', to: 'help'})} onQuit={() => { persist(true); setSavedName(shell.name); if (launchChoice) window.location.replace('/life'); else go({t: 'quit'}) }} cloud={cloud} onCloud={() => setCloudOpen(true)} />}
       {screen === 'settings' && <Settings w={w} s={settings} quality={wantQuality} onChange={changeSettings} onBack={() => go({t: 'back'})} hud={part => <HudSettings w={w} p={hudPrefs} onReplay={() => { replayTips(storeRef.current as never); hintLater.current = false; if (hudPrefs.tips === 'off') changeHud({...hudPrefs, tips: 'on'}) }} onChange={changeHud} part={part} />} keys={<><FullscreenRow w={w} /><KeyBindsRow w={w} binds={settings.keys ?? {}} onChange={b => changeSettings({...settings, keys: b})} /></>} />}

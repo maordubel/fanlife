@@ -113,6 +113,15 @@ export function workerFor(o: {who: string; club: string; state: S; any?: boolean
   }
   return null
 }
+/** a conversation of these that can be played now, whoever gives it: one that belongs to a place and not to a chance meeting (the
+ *  stand's own: speech/staged.ts). The day's one-conversation limit is not asked: this one is not a visit to that person */
+export function workerTalkNow(convs: readonly string[], state: S, club: string): {conv: string; branch: number; who: string} | null {
+  for (const conv of convs) {
+    const t = DATA?.talks[conv]; if (!t || state.age < t.from || state.age > t.to || !playsOn(conv, t, club)) continue
+    const b = branchNow(t, conv, state); if (b !== null) return {conv, branch: b, who: t.giver}
+  }
+  return null
+}
 /** a choice's effects, made the hood's own: a relationship step is a bond (the street) or fondness / trust (anyone else) */
 function own(fx: readonly WEffect[] | undefined, s: S): Effect[] {
   const out: Effect[] = []

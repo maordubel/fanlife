@@ -56,7 +56,6 @@
 .lgCanvas[data-look='dim'] { filter: blur(8px) brightness(.42); transform: scale(1.03); }
 .lgVeil { position: absolute; inset: 0; pointer-events: none; transition: opacity .5s; }
 .lgVeil[data-v='title'] { background: linear-gradient(to top, var(--lg-navy) 4%, color-mix(in srgb, var(--lg-navy) 78%, transparent) 42%, color-mix(in srgb, var(--lg-navy) 18%, transparent) 100%); }
-.lgVeil[data-v='talk'] { background: linear-gradient(to top, color-mix(in srgb, var(--lg-navy) 92%, transparent) 0, transparent 46%); }
 .lgVeil[data-v='none'] { opacity: 0; }
 
 /* ───── motion ───── */

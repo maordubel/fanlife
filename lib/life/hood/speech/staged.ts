@@ -1,0 +1,66 @@
+/**
+ * LIFE · the hood — the conversations that have been REWRITTEN as speech (rule life-speech). Data only.
+ *
+ * A row stands on the words key of a line the script already has: the script keeps its nodes, its choices, their order and
+ * their effects, and only the way the line is said is new. A line whose words went into another row is an empty one.
+ * An answer keeps its place and its effect; its row gives it the hero's own words, a thing he does instead, and what is
+ * said back.
+ */
+import type {TalkScript} from '../talk'
+import type {Act, Beat, Prop} from './speech'
+
+export type Answer = {/** what he says, in his words */ key: string; /** something he does instead of saying it */ act?: Act; prop?: Prop; /** how he says it */ as?: Beat['as']; /** what comes back before it takes effect */ reply?: readonly Beat[]}
+const b = (who: string, key: string, o: Partial<Beat> = {}): Beat => ({who, key: `sp.${key}`, ...o})
+
+export const STAGED: Readonly<Record<string, readonly Beat[]>> = {
+  /* ── the opening, at home: his bed, and a voice through the wall that gives him somewhere to be ── */
+  'wk.bed|b1|l0': [b('hero', 'bed.1', {as: 'thought'}), b('hero', 'bed.2', {as: 'thought', cut: true}), b('dad', 'bed.3', {as: 'shout', over: true}), b('hero', 'bed.4', {as: 'thought'})],
+  /* the radio (OPEN.02): the match is on, the voice drowns, and Dad runs out of hands */
+  'story.m.open-radio.offer': [b('radio', 'radio.1', {as: 'radio', cut: true}), b('dad', 'radio.2', {as: 'shout', over: true, mood: 'worried', gesture: 'shrug'}), b('dad', 'radio.3', {mood: 'worried', gesture: 'open'}), b('dad', 'radio.4', {mood: 'smile', gesture: 'point', prop: 'radio'})],
+  'story.m.open-radio.again': [b('dad', 'radio.again', {as: 'shout', mood: 'laugh', gesture: 'point'})],
+  'story.s.open-radio.aerial': [b('dad', 'aerial.1', {gesture: 'point', mood: 'neutral'}), b('dad', 'aerial.2', {as: 'shout', mood: 'worried'}), b('hero', 'aerial.3', {shot: 'close'}), b('dad', 'aerial.4', {mood: 'laugh', shot: 'two'})],
+  'story.s.open-radio.sill': [b('dad', 'sill.1', {gesture: 'point', mood: 'warm'}), b('hero', 'sill.2', {}), b('dad', 'sill.3', {as: 'whisper', mood: 'smile', gesture: 'nod'})],
+  'story.m.open-radio.c': [b('radio', 'cable.1', {as: 'radio', cut: true}), b('dad', 'cable.2', {as: 'shout', over: true, mood: 'surprised', gesture: 'point'}), b('dad', 'cable.3', {mood: 'worried'})],
+  'story.s.open-radio.end': [b('dad', 'found.1', {as: 'whisper', mood: 'surprised', gesture: 'nod'}), b('dad', 'found.2', {mood: 'smile'}), b('hero', 'found.3', {shot: 'close'}), b('dad', 'found.4', {as: 'whisper', mood: 'proud', gesture: 'ruffle', shot: 'close'})],
+
+  /* ── with Dad, on the way to a match (S1E3): two tickets, a hand, a place to meet, and the song that is already on ── */
+  'story.m.the-way-in.offer': [b('dad', 'two.1', {mood: 'smile', gesture: 'give', prop: 'ticket'}), b('hero', 'two.2', {}), b('dad', 'two.3', {mood: 'smile', gesture: 'shrug'}), b('hero', 'two.4', {as: 'whisper', shot: 'close'}), b('dad', 'two.5', {mood: 'proud', gesture: 'shoulder', shot: 'two'})],
+  'story.s.the-way-in.dad': [b('dad', 'road.1', {mood: 'warm', gesture: 'open'}), b('hero', 'road.2', {shot: 'close'}), b('dad', 'road.3', {mood: 'laugh', gesture: 'shoulder', shot: 'two'}), b('hero', 'road.4', {}), b('dad', 'road.5', {mood: 'neutral', gesture: 'point'}), b('dad', 'road.6', {as: 'shout', mood: 'laugh', gesture: 'cheer'})],
+  'story.s.the-way-in.mate': [b('mate', 'cutway.1', {as: 'whisper', mood: 'smile', gesture: 'point'}), b('hero', 'cutway.2', {}), b('mate', 'cutway.3', {as: 'shout', mood: 'laugh', gesture: 'wave'})],
+  'story.s.the-way-in.neighbour': [b('neighbour', 'early.1', {mood: 'warm', gesture: 'nod'}), b('hero', 'early.2', {}), b('neighbour', 'early.3', {mood: 'smile'}), b('neighbour', 'early.4', {as: 'whisper', mood: 'smile', gesture: 'shrug'})],
+  'story.m.the-way-in.c': [b('crowd', 'queue.1', {as: 'shout'}), b('crowd', 'queue.2', {as: 'shout', over: true}), b('hero', 'queue.3', {as: 'thought'})],
+
+  /* ── in the stand, a song starting (the derby's own talk): it grows over them, and they shout over it ── */
+  'wk.derby:chant|b0|l0': [b('crowd', 'chant.1', {as: 'chant', loud: 1}), b('crowd', 'chant.2', {as: 'chant', loud: 2}), b('crowd', 'chant.3', {as: 'chant', loud: 3})],
+  'wk.derby:chant|b0|l1': [b('crowd', 'chant.3', {as: 'chant', loud: 3}), b('mate', 'chant.mate', {as: 'shout', over: true, mood: 'laugh', gesture: 'cheer'}), b('hero', 'chant.hero', {as: 'shout', over: true}), b('mate', 'chant.mate2', {as: 'shout', cut: true, mood: 'laugh'}), b('veteran', 'chant.old', {over: true})],
+  'wk.derby:chant|b0|l2': [], 'wk.derby:chant|b0|l3': [],
+  'wk.derby:chant|b0|c:join|e3.text': [b('crowd', 'chant.3', {as: 'chant', loud: 3}), b('mate', 'chant.join.1', {as: 'shout', over: true, mood: 'laugh', gesture: 'cheer'}), b('veteran', 'chant.join.2', {})],
+  'wk.derby:chant|b0|c:help|e3.text': [b('crowd', 'chant.2', {as: 'chant', loud: 2}), b('hero', 'chant.help.1', {as: 'whisper', over: true}), b('mate', 'chant.help.2', {as: 'shout', mood: 'proud', gesture: 'cheer'}), b('veteran', 'chant.help.3', {})],
+}
+
+export const ANSWERS: Readonly<Record<string, Answer>> = {
+  'story.m.open-radio.a.aerial': {key: 'sp.radio.a.aerial', act: 'give', reply: [b('dad', 'radio.a.aerial.r', {mood: 'smile', gesture: 'give'})]},
+  'story.m.open-radio.a.sill': {key: 'sp.radio.a.sill', reply: [b('dad', 'radio.a.sill.r', {mood: 'surprised', cut: true})]},
+  'story.m.open-radio.c.higher': {key: 'sp.cable.higher', reply: [b('dad', 'cable.higher.r', {as: 'whisper', mood: 'worried'})]},
+  'story.m.open-radio.c.mum-holds': {key: 'sp.cable.mum', as: 'shout', reply: [b('dad', 'cable.mum.r', {mood: 'laugh', gesture: 'laugh'})]},
+  'story.m.open-radio.c.save-it': {key: 'sp.cable.save', reply: [b('dad', 'cable.save.r', {mood: 'warm', gesture: 'thumb'})]},
+  'story.m.the-way-in.a.with-dad': {key: 'sp.two.dad', reply: [b('dad', 'two.dad.r', {mood: 'laugh', gesture: 'ruffle'})]},
+  'story.m.the-way-in.a.short-cut': {key: 'sp.two.mate', reply: [b('dad', 'two.mate.r', {mood: 'warm', gesture: 'point'})]},
+  'story.m.the-way-in.a.old-hand': {key: 'sp.two.early', reply: [b('dad', 'two.early.r', {mood: 'smile', gesture: 'thumb'})]},
+  'story.m.the-way-in.c.wait': {key: 'sp.queue.wait'},
+  'story.m.the-way-in.c.squeeze': {key: 'sp.queue.squeeze', as: 'shout'},
+  'wk.derby:chant|b0|c:join': {key: 'sp.chant.join', as: 'shout'},
+  'wk.derby:chant|b0|c:help': {key: 'sp.chant.help', as: 'whisper'},
+  'wk.derby:chant|b0|c:clap': {key: 'sp.chant.clap', act: 'clap', reply: [b('mate', 'chant.clap.1', {as: 'shout', mood: 'laugh', gesture: 'shrug'}), b('veteran', 'chant.clap.2', {})]},
+}
+
+/** small banter that time may answer: the line it stands on → the answer the moment falls to. A real decision is never here */
+export const PASSES: Readonly<Record<string, {to: string; ms: number}>> = {'wk.derby:chant|b0|l3': {to: 'wk.derby:chant|b0|c:clap', ms: 9000}}
+
+/** a talk of THE WORKER's that happens in the stand is played there when he stands in it (the host opens it on the walkway) */
+export const STAND_TALKS: readonly string[] = ['derby:chant']
+
+/** the beats of a line, or null when it has not been rewritten */
+export const stagedBeats = (key: string): readonly Beat[] | null => STAGED[key] ?? null
+/** is this whole conversation rewritten: every line it can say */
+export const isStaged = (s: TalkScript): boolean => Object.values(s.nodes).every(n => !!STAGED[n.line])
