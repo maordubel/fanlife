@@ -6,6 +6,7 @@
  * One frame: {name, query, w?, h?, screen?, dpr?, js?, wait?, ui?, free?}
  *   query   what follows /qa/life-world? (club, chapter, clock, quality …)
  *   screen  the screen's own pixels per CSS pixel (3 on an iPhone); dpr: what the game is told, when it must differ
+ *   pick    points [across, down] in 0-1 whose things are named in report.json
  *   js      an expression run in the page that returns {x, z, heading}: where he stands (H is window.__hood)
  *   ui      false hides everything over the picture
  *   free    false keeps a conversation that opened by itself (it is closed otherwise, because it turns the lens)
@@ -63,7 +64,9 @@ try {
       if (f.ui === false) await page.addStyleTag({content: 'body *:not(:has(canvas)):not(canvas){visibility:hidden!important}'})
       await page.screenshot({path: path.join(out, `${f.name}.png`), timeout: 300000})
       const info = await ev(() => { const c = [...document.querySelectorAll('canvas')].sort((a, b) => b.width * b.height - a.width * a.height)[0], s = window.__hood.sim; return {canvas: c && [c.width, c.height], at: {x: s.x, z: s.z, heading: s.heading}, gl: window.__hoodGl?.()} })
-      rep.push({...f, ...info, playing, errors})
+      // `pick`: what stands under these points of the picture (0-1 across, 0-1 down), nearest first: a thing that looks wrong gets its name
+      const picked = f.pick ? await ev(pts => pts.map(([x, y]) => window.__hoodPick?.(x * 2 - 1, 1 - y * 2) ?? null), f.pick) : undefined
+      rep.push({...f, ...info, picked, playing, errors})
     } catch (e) { rep.push({...f, fatal: String(e).slice(0, 400), errors}) } finally { await ctx.close() }
     console.log(JSON.stringify(rep.at(-1)).slice(0, 700))
   }

@@ -237,7 +237,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
    *  his own look is waited for: the others go on at the first moment nobody sees (human/swap.ts) */
   /** he is out by his own front: the lens keeps outside the wall of the house over the flat (look/district.ts homeHouse) */
   const offHome = (p: THREE.Vector3, sim: {x: number}) => { const h = pilotCity ? level.hood?.home : null; if (!h || sim.x <= h.wallX) return
-    const past = Math.max(0, h.rooms.room.z0 - 0.6 - p.z, p.z - h.rooms.kitchen.z1 - 0.6); if (sim.x < h.wallX + 12) p.x = Math.max(p.x, h.wallX + HOME_SET + 0.4 - past) }
+    const past = Math.max(0, h.rooms.room.z0 - 0.6 - p.z, p.z - h.rooms.kitchen.z1 - 0.6); if (sim.x < h.wallX + 12) p.x = Math.max(p.x, h.wallX + HOME_SET + 0.64 - past) }
   const arrivals = createArrivals()
   const lite = quality === 'lite'
   const renderer = new THREE.WebGLRenderer({canvas, antialias: !lite && !realCity, powerPreference: 'high-performance'})
@@ -2044,7 +2044,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
         c = {...c, x: A.x, y: Math.min(hmF.y + hmF.ceiling - 0.2, close ? Math.min(c.y, ly + 0.15) : c.y), z: A.z, lx: H.x + (l.x - H.x) * 0.04, ly, lz: H.z + (l.z - H.z) * 0.04} }
       if (film.cut) { camPos.set(c.x, c.y, c.z); camLook.set(c.lx, c.ly, c.lz); cam.fov = c.fov; troupe?.cut() }
       else { camPos.lerp(tmp.set(c.x, c.y, c.z), Math.min(1, dt * 6)); camLook.lerp(tmp3.set(c.lx, c.ly, c.lz), Math.min(1, dt * 6)); cam.fov += (c.fov - cam.fov) * Math.min(1, dt * 5) }
-      cam.position.copy(camPos); cam.lookAt(camLook)
+      cam.position.copy(camPos); offHome(cam.position, sim); cam.lookAt(camLook)
       // a single piece of his furniture between the lens and him is put away for the shot (as the chase does below)
       for (const o of seeThrough) o.visible = true
       seeThrough.length = 0

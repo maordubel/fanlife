@@ -186,7 +186,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   x.roadMat.polygonOffset = true; x.roadMat.polygonOffsetFactor = GROUND_OFFSET.road[0]; x.roadMat.polygonOffsetUnits = GROUND_OFFSET.road[1]
   x.roadMat.map = tex('asphalt', 7, 8); x.roadMat.color.set('#ffffff'); x.roadMat.needsUpdate = true
   x.paveMat.map = tex(x.town === 'ath' ? 'sidewalk-ath' : x.town === 'tlv' ? 'worker:panoBloomWalk3--tile' : 'sidewalk-tlv', x.town === 'ath' ? 2.4 : x.town === 'tlv' ? 2.6 : 1.6, 8); x.paveMat.color.set('#ffffff'); x.paveMat.needsUpdate = true
-  if (G.userData.pilotSurfaces) { cityGround(x.roadMat, 'road', {lite: x.lite, unit: 8, keep, tint: '#e9edf4'}); cityGround(x.paveMat, 'pave', {lite: x.lite, unit: 8, keep, tint: x.town === 'ath' ? '#fff8ec' : '#ffffff'}) }
+  if (G.userData.pilotSurfaces) { cityGround(x.roadMat, 'road', {lite: x.lite, unit: 8, keep, tint: '#d6dfec'}); cityGround(x.paveMat, 'pave', {lite: x.lite, unit: 8, keep, tint: x.town === 'ath' ? '#fff8ec' : '#ffffff'}) }
   x.facadeTex = G.userData.pilotSurfaces && x.year!=null && x.year<2000
     ? tex('weathered', 2, 4)
     : tex(x.town === 'ath' ? 'plaster-b' : 'plaster-a', 3.5, 4)
