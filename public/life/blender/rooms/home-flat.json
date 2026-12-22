@@ -2,16 +2,18 @@
  "note": "LIFE \u00b7 the family flat (home_set.py, shop_export.py) as one Blender set, baked at 2048 px on the studio and packed by shop_pack.py. The light maps are grey (rule 8).",
  "triangles": {
   "0": {
-   "shell": 2164,
+   "floor": 36,
+   "shell": 1784,
    "glass": 36,
    "dressing": 5157,
-   "furniture": 89999
+   "furniture": 90000
   },
   "1": {
-   "shell": 2164,
+   "floor": 36,
+   "shell": 1784,
    "glass": 36,
    "dressing": 5157,
-   "furniture": 38000
+   "furniture": 37999
   }
  },
  "bake": 2048,
@@ -19,113 +21,113 @@
  "files": [
   {
    "file": "home-flat-lod0.glb",
-   "bytes": 1007720,
-   "sha1": "a7fa0e0f64fec4ae"
+   "bytes": 981852,
+   "sha1": "cdd875c6eeb2d7c2"
   },
   {
    "file": "home-flat-lod1.glb",
-   "bytes": 562560,
-   "sha1": "6f560570dbbdf50b"
+   "bytes": 542408,
+   "sha1": "d9086a29238bbea5"
   },
   {
    "file": "home-flat-shell-albedo-1024.webp",
-   "bytes": 135004,
-   "sha1": "df0fab12e4a32467"
+   "bytes": 92608,
+   "sha1": "771a398c9e584c8b"
   },
   {
    "file": "home-flat-shell-albedo-512.webp",
-   "bytes": 47090,
-   "sha1": "fc974f4b79ec5896"
+   "bytes": 35998,
+   "sha1": "83308bb8b7f6da42"
   },
   {
    "file": "home-flat-shell-light-1024.webp",
-   "bytes": 111772,
-   "sha1": "2039a0be0861740a"
+   "bytes": 194002,
+   "sha1": "628596ecf52460df"
   },
   {
    "file": "home-flat-shell-light-512.webp",
-   "bytes": 31232,
-   "sha1": "49bffdc7e216dc1e"
+   "bytes": 50206,
+   "sha1": "f38b862daa1c4df8"
   },
   {
    "file": "home-flat-shell-normal-1024.webp",
-   "bytes": 2468,
-   "sha1": "1f87cc8c424a08c4"
+   "bytes": 2758,
+   "sha1": "ceaa7cf5c2a62da4"
   },
   {
    "file": "home-flat-shell-normal-512.webp",
-   "bytes": 616,
-   "sha1": "f6d71f26f6bc40d6"
+   "bytes": 670,
+   "sha1": "13a41fcdc9c669e5"
   },
   {
    "file": "home-flat-shell-rough-1024.webp",
-   "bytes": 72316,
-   "sha1": "1bcde949cf76e6dd"
+   "bytes": 51618,
+   "sha1": "060da165c288a4a0"
   },
   {
    "file": "home-flat-shell-rough-512.webp",
-   "bytes": 32226,
-   "sha1": "ed8e9fb2dbc59982"
+   "bytes": 22790,
+   "sha1": "7e3240ace60bcb74"
   },
   {
    "file": "home-flat-furniture-albedo-1024.webp",
-   "bytes": 164050,
-   "sha1": "43cb5cc6a49ed89f"
+   "bytes": 169804,
+   "sha1": "52e29865d851a3b9"
   },
   {
    "file": "home-flat-furniture-albedo-512.webp",
-   "bytes": 64030,
-   "sha1": "020c3b3044da790d"
+   "bytes": 64954,
+   "sha1": "52dd63fd2fd2f765"
   },
   {
    "file": "home-flat-furniture-light-1024.webp",
-   "bytes": 102062,
-   "sha1": "9a3e7fa535faa558"
+   "bytes": 110116,
+   "sha1": "ac405f28a037bfd2"
   },
   {
    "file": "home-flat-furniture-light-512.webp",
-   "bytes": 38156,
-   "sha1": "1fd8ba8b5b6677e1"
+   "bytes": 40042,
+   "sha1": "f50321126b513fae"
   },
   {
    "file": "home-flat-furniture-normal-1024.webp",
-   "bytes": 31066,
-   "sha1": "e6153f168d25f912"
+   "bytes": 43708,
+   "sha1": "596452bddb855a54"
   },
   {
    "file": "home-flat-furniture-normal-512.webp",
-   "bytes": 13480,
-   "sha1": "52bb412759e6e75f"
+   "bytes": 18624,
+   "sha1": "f59aacc7591b34f9"
   },
   {
    "file": "home-flat-furniture-rough-1024.webp",
-   "bytes": 163888,
-   "sha1": "bf16ba38c2b816e4"
+   "bytes": 159868,
+   "sha1": "b004847d80ef45a8"
   },
   {
    "file": "home-flat-furniture-rough-512.webp",
-   "bytes": 63556,
-   "sha1": "6ea0ae039a31e115"
+   "bytes": 61272,
+   "sha1": "04255ccdef077eba"
   },
   {
    "file": "home-flat-dressing-albedo-1024.webp",
-   "bytes": 123630,
-   "sha1": "249349912d2cb2a5"
+   "bytes": 120790,
+   "sha1": "425ccc7310c4da10"
   },
   {
    "file": "home-flat-dressing-albedo-512.webp",
-   "bytes": 47872,
-   "sha1": "ebe3b2f370794d0d"
+   "bytes": 45418,
+   "sha1": "c7de7ec6a196f5a4"
   },
   {
    "file": "home-flat-dressing-light-1024.webp",
-   "bytes": 121572,
-   "sha1": "87ff0ed2e8b98126"
+   "bytes": 257612,
+   "sha1": "5ee9ce7152d1da68"
   },
   {
    "file": "home-flat-dressing-light-512.webp",
-   "bytes": 33124,
-   "sha1": "8b9c70fdabd8f0fc"
+   "bytes": 65720,
+   "sha1": "c8467d20a0030ba0"
   },
   {
    "file": "home-flat-dressing-normal-1024.webp",
@@ -146,6 +148,46 @@
    "file": "home-flat-dressing-rough-512.webp",
    "bytes": 21268,
    "sha1": "f75d5e664dafca74"
+  },
+  {
+   "file": "home-flat-floor-albedo-1024.webp",
+   "bytes": 327594,
+   "sha1": "bfe332af8a54e9f4"
+  },
+  {
+   "file": "home-flat-floor-albedo-512.webp",
+   "bytes": 58306,
+   "sha1": "6cba781e68869ae8"
+  },
+  {
+   "file": "home-flat-floor-light-1024.webp",
+   "bytes": 112580,
+   "sha1": "cd97a450833292e1"
+  },
+  {
+   "file": "home-flat-floor-light-512.webp",
+   "bytes": 19086,
+   "sha1": "7654ba3842d01d11"
+  },
+  {
+   "file": "home-flat-floor-normal-1024.webp",
+   "bytes": 1946,
+   "sha1": "614b10c5e70a3ec7"
+  },
+  {
+   "file": "home-flat-floor-normal-512.webp",
+   "bytes": 548,
+   "sha1": "794abce649defe5f"
+  },
+  {
+   "file": "home-flat-floor-rough-1024.webp",
+   "bytes": 9162,
+   "sha1": "b7182b648b54ff30"
+  },
+  {
+   "file": "home-flat-floor-rough-512.webp",
+   "bytes": 4330,
+   "sha1": "6a4c4b8b817bd5d7"
   }
  ]
 }

@@ -5,6 +5,8 @@ import {describe, expect, it} from 'vitest'
  *  lays baked maps on carries the bake's UVs, or the set draws black (frames run 51072705378) */
 const ROOT = 'public/life/blender/rooms/'
 const SETS = {'shop-fanlife': ['shell', 'fixtures', 'goods'], 'home-flat': ['shell', 'furniture', 'dressing']} as const
+/** groups that take only the bake's light (the flat's floor: the tiled terrazzo is laid over it in game, shopSet.ts) */
+const LIGHT_ONLY = {'shop-fanlife': [], 'home-flat': ['floor']} as Record<string, string[]>
 
 function gltfJson(file: string): {meshes: {primitives: {attributes: Record<string, number>; material?: number}[]}[]; materials: {name: string}[]} {
   const b = readFileSync(file), n = b.readUInt32LE(12)
@@ -19,12 +21,13 @@ describe('LIFE · the baked sets are packed whole', () => {
       const j = gltfJson(file), seen = new Set<string>()
       for (const m of j.meshes) for (const p of m.primitives) {
         const name = j.materials[p.material ?? -1]?.name.replace(`${tag}.`, '') ?? ''
-        if (!(groups as readonly string[]).includes(name)) continue
+        if (![...groups, ...LIGHT_ONLY[tag]!].includes(name)) continue
         seen.add(name)
         expect(Object.keys(p.attributes), `${tag}.${name}`).toContain('TEXCOORD_0')
       }
-      expect([...seen].sort()).toEqual([...groups].sort())
+      expect([...seen].sort()).toEqual([...groups, ...LIGHT_ONLY[tag]!].sort())
       for (const g of groups) for (const map of ['albedo', 'light', 'normal', 'rough']) for (const px of [1024, 512]) expect(existsSync(`${ROOT}${tag}-${g}-${map}-${px}.webp`), `${g} ${map} ${px}`).toBe(true)
+      for (const g of LIGHT_ONLY[tag]!) for (const px of [1024, 512]) expect(existsSync(`${ROOT}${tag}-${g}-light-${px}.webp`), `${g} light ${px}`).toBe(true)
     })
   }
 })
