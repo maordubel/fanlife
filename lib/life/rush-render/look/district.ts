@@ -728,7 +728,7 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
   const gateDoor=d.rooms.find(r=>r.id==='ground')?.door
   const onApproach=(q:V,r:number)=>approach(gateDoor,q,r)
   const trunks: Put[] = [], crowns: Put[] = [], white: Put[] = [], orange: Put[] = [], rails: Put[] = [], greenPoles: Put[] = []
-  const palm = (px0: number, pz0: number, h = 7.5) => { const at = kerbside(d, px0, pz0); if (!at) return; const px = at.x, pz = at.z; const lean = (rnd() - 0.5) * 0.12; palms.push({x: px, y: h / 2, z: pz, rz: lean, sy: h / 7.5}); for (let k = 0; k < 8; k++) fronds.push({x: px - lean * h, y: h, z: pz, rx: -0.5 + (k % 2) * 0.25, ry: k * Math.PI / 4 + rnd() * 0.3, sy: 0.25}) }
+  const palm = (px0: number, pz0: number, h = 7.5) => { const at = kerbside(d, px0, pz0); if (!at) return; const px = at.x, pz = at.z; const lean = (rnd() - 0.5) * 0.12; if (x.pieces) { x.pieces([{m: 'tree_palm', x: px, y: 0, z: pz, ry: px + pz, sx: h / 9, sy: h / 9, wall: '#ffffff', paint: '#ffffff', wear: 0, u: 0, v: 0, lit: 0}]); return } palms.push({x: px, y: h / 2, z: pz, rz: lean, sy: h / 7.5}); for (let k = 0; k < 8; k++) fronds.push({x: px - lean * h, y: h, z: pz, rx: -0.5 + (k % 2) * 0.25, ry: k * Math.PI / 4 + rnd() * 0.3, sy: 0.25}) }
   const proms = d.streets.filter(s => s.kind === 'promenade')
   // the promenade's warm stone, over the city's grey slabs
   {

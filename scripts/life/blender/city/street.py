@@ -69,7 +69,7 @@ def kit_mat():
     iw = s.smooth(.4, .6, kind); c = s.mix(iw, cw, ct); nn = s.N.new('ShaderNodeMix'); nn.data_type = 'VECTOR'; s.L(iw, nn.inputs[0]); s.L(nm.outputs[1], nn.inputs[4]); s.L(nt, nn.inputs[5])
     glass = s.op('MULTIPLY', s.smooth(1.4, 1.6, kind), s.smooth(.45, .25, s.sep(tn)[2]))
     bs = s.N.new('ShaderNodeBsdfPrincipled'); s.L(c, bs.inputs['Base Color']); s.L(nn.outputs[1], bs.inputs['Normal']); s.L(s.mix(iw, rw, s.sep(tn)[2]), bs.inputs['Roughness'])
-    s.L(t, bs.inputs['Emission Color']); s.L(s.op('MULTIPLY', s.smooth(1.4, 1.6, kind), .22), bs.inputs['Emission Strength'])
+    s.L(t, bs.inputs['Emission Color']); s.L(s.op('MULTIPLY', s.smooth(1.4, 1.6, kind), .42), bs.inputs['Emission Strength'])
     o = s.N.new('ShaderNodeOutputMaterial'); s.L(bs.outputs[0], o.inputs[0]); return s.m
 
 
@@ -100,7 +100,7 @@ def ground_mat(name, metres, tint=1.0, bump=1.0):
 def chip(m):
     """the kerb's old red paint, half of it gone"""
     s = Net.__new__(Net); s.m = m; s.N = m.node_tree.nodes; s.L = m.node_tree.links.new; b = next(n for n in s.N if n.type == 'BSDF_PRINCIPLED'); c = b.inputs['Base Color'].links[0].from_socket
-    uv = s.N.new('ShaderNodeUVMap'); uv.uv_map = 'uv'; h = s.sep(s.tex(f'{TI}/wall-b-nr.png', s.mul(uv.outputs[0], 1 / 1.7), True).outputs[0])[2]; s.L(s.mix(s.op('MULTIPLY', s.smooth(.56, .46, h), .85), c, (.30, .035, .03, 1)), b.inputs['Base Color'])
+    uv = s.N.new('ShaderNodeUVMap'); uv.uv_map = 'uv'; h = s.sep(s.tex(f'{TI}/wall-b-nr.png', s.mul(uv.outputs[0], 1 / 1.7), True).outputs[0])[2]; s.L(s.mix(s.op('MULTIPLY', s.smooth(.54, .47, h), .7), c, (.24, .04, .034, 1)), b.inputs['Base Color'])
 
 
 MESH = {}

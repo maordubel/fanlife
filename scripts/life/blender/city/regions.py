@@ -14,11 +14,14 @@ TRIM = {
     'stair': (0.9, 1.55), 'floor': (0.6, 0.6), 'wood': (0.6, 0.6), 'woodP': (0.6, 0.6), 'cloth0': (0.6, 0.6), 'cloth1': (0.6, 0.6), 'cloth2': (0.6, 0.6), 'cloth3': (0.6, 0.6), 'cloth4': (0.6, 0.6),
     'ac': (0.85, 0.6), 'acs': (0.3, 0.6), 'meter': (0.6, 0.8), 'terra': (0.4, 0.4), 'white': (0.4, 0.4), 'metalD': (0.4, 0.4), 'metalG': (0.4, 0.4), 'rust': (0.4, 0.4), 'dark': (0.3, 0.3), 'soil': (0.3, 0.3), 'bell': (0.18, 0.36), 'lamp': (0.25, 0.25),
     'num0': (0.2, 0.2), 'num1': (0.2, 0.2), 'num2': (0.2, 0.2), 'num3': (0.2, 0.2), 'num4': (0.2, 0.2), 'num5': (0.2, 0.2),
+    'poster0': (0.6, 0.85), 'poster1': (0.6, 0.85), 'poster2': (0.6, 0.85), 'poster3': (0.6, 0.85),
     'sign0': (2.0, 0.35), 'sign1': (2.0, 0.35), 'sign2': (2.0, 0.35), 'sign3': (2.0, 0.35), 'sign4': (2.0, 0.35), 'sign5': (2.0, 0.35), 'sign6': (2.0, 0.35), 'sign7': (2.0, 0.35),
 }
 # real words only: Hebrew for Tel Aviv, Greek for Athens (text, ground, ink)
 SIGNS = [('תקליטים', '#e9e2d2', '#a3272c'), ('קפה', '#7c2730', '#efe6d4'), ('מכולת', '#e6e3da', '#244a7c'), ('מספרה', '#2f4d47', '#ece5d3'),
          ('ΚΑΦΕΝΕΙΟ', '#e8e1d0', '#23436b'), ('ΦΟΥΡΝΟΣ', '#7a4a2c', '#f0e8d6'), ('ΒΙΒΛΙΟΠΩΛΕΙΟ', '#e9e4d8', '#3a3a3a'), ('ΠΑΝΤΟΠΩΛΕΙΟ', '#2f5146', '#ece5d3')]
+# bills pasted on the walls: cinema and a concert in Hebrew, cinema and theatre in Greek (word, ground, ink, second ink)
+POSTERS = [('קולנוע', '#d8cdb2', '#7c2a2a', '#26394f'), ('הופעה', '#2c4a55', '#e6dcc4', '#b2553a'), ('ΣΙΝΕΜΑ', '#cfc3a6', '#24405c', '#8a3a2c'), ('ΘΕΑΤΡΟ', '#6d2b2f', '#e8dfca', '#1f2326')]
 NUMBERS = ['96', '14', '7', '31', '22', '58']
 
 CUT = {  # the leaf atlas, all with alpha but the bark

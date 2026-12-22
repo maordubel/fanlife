@@ -226,7 +226,7 @@ def trim():
         for i in range(k):
             c = cs[i % len(cs)]; a, b = x - .01 + (w + .02) * i / k, x - .01 + (w + .02) * (i + 1) / k
             grid(a, b, y - .01, y + h + .01, 40 // k + 2, 24, lambda X, Y: .008 * math.sin(X * 31 + 2 * math.sin(Y * 3)) + .004 * math.sin(X * 67 + Y * 5), P('cl' + c, col=c, rough=.95, mottle=.12))
-    for n, cs in (('awnR', ['#8c2f33']), ('awnG', ['#dcd6c6', '#4f6b58'])):
+    for n, cs in (('awnR', ['#73282c']), ('awnG', ['#dcd6c6', '#4f6b58'])):
         x, y, w, h = r(n); k = 1 if len(cs) == 1 else 8
         for i in range(k):
             c = cs[i % len(cs)]; grid(x - .01 + (w + .02) * i / k, x - .01 + (w + .02) * (i + 1) / k, y - .01, y + h + .01, 24 // k + 2, 30, lambda X, Y: .006 * math.sin(Y * 11 + X * 2) + .002 * math.sin(X * 40), P('aw' + c, col=c, rough=.92, mottle=.2, streak=.35, dirt=.2))
@@ -252,6 +252,8 @@ def trim():
     for c in ((x, x + .03, y, y + h), (x + w - .03, x + w, y, y + h), (x, x + w, y, y + .03), (x, x + w, y + h - .03, y + h)): box(*c, 0, .045, galv)
     for i in range(6):
         x, y, w, h = r(f'num{i}'); plane(x, x + w, y, y + h, .006, P(f'num{i}', image=f'{SIGNS}/num{i}.png', rough=.3, mottle=.1, dirt=.25))
+    for i in range(4):
+        x, y, w, h = r(f'poster{i}'); plane(x, x + w, y, y + h, .004, P(f'poster{i}', image=f'{SIGNS}/poster{i}.png', rough=.75, mottle=.22, streak=.3, dirt=.35))
     for i in range(8):
         x, y, w, h = r(f'sign{i}'); m = P(f'sign{i}', image=f'{SIGNS}/sign{i}.png', rough=.45, mottle=.16, streak=.4, dirt=.3); plane(x, x + w, y, y + h, .02, m); f = P('signf', col='#77706a', rough=.5, wear=.3, dirt=.4)
         for c in ((x, x + .014, y, y + h), (x + w - .014, x + w, y, y + h), (x, x + w, y, y + .014), (x, x + w, y + h - .014, y + h)): box(*c, 0, .035, f, .002)

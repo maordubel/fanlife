@@ -147,8 +147,8 @@ def ground():
     for px, py, pw, ph in ((.08, .1, .13, .62), (.42, .55, .5, .11), (.66, .08, .2, .2)):
         pm = np.maximum(pm, (step(0, 6, xx + w2 - px * N) * step(0, 6, (px + pw) * N - xx - w2) * step(0, 6, yy + w2 - py * N) * step(0, 6, (py + ph) * N - yy - w2)))
     lay = step(.44, .62, noise(4, 401, 5)); b, bn = mix(b, a * 1.12, lay * .8), mix(bn, an, lay * .8)
-    col, n = mix(b, a * .8, pm), mix(bn, an, pm)
-    ed = np.clip(blur(pm, 2) * (1 - blur(pm, 2)) * 4, 0, 1); col *= (1 - .45 * ed)[..., None]
+    col, n = mix(b, a * .95, pm), mix(bn, an, pm)
+    ed = np.clip(blur(pm, 2) * (1 - blur(pm, 2)) * 4, 0, 1); col *= (1 - .3 * ed)[..., None]
     oil = step(.62, .9, noise(6, 410)); col *= (1 - .25 * oil)[..., None]; col *= (.9 + .2 * noise(10, 411))[..., None]
     save('road', col, n * 1.1, .9 - .18 * oil)
 

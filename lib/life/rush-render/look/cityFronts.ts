@@ -86,7 +86,9 @@ export function frontPieces(w: FrontWall, o: {town: FrontTown; year: number; man
   const has = (salt: number, rate: number) => dice(w.id, salt) < rate
   /* the side of a house: windows here and there, the pipes, a unit */
   if (w.side || w.open === false) {
-    for (let f = 0; f < fl; f++) for (let b = 0; b < n; b++) { const r = dice(w.id, 11 + b * 3); put(r < 0.34 ? 't_blank' : r < 0.6 ? 't_small' : ath ? 'a_win' : f % 2 ? 't_shut' : 't_open', b + 0.5, f * STOREY) }
+    for (let f = 0; f < fl; f++) for (let b = 0; b < n; b++) { const r = dice(w.id, 11 + b * 3); put(r < 0.12 ? 't_blank' : r < 0.45 ? 't_small' : ath ? 'a_win' : f % 2 ? 't_shut' : 't_open', b + 0.5, f * STOREY) }
+    // no bare wall beside him: bills at the height of a hand, a creeper, a cooling unit higher up
+    for (let b = 0; b < n; b++) { const r = dice(w.id, 70 + b); if (r < 0.3) put(ath ? 'd_billsG' : 'd_bills', b, 1.15, {dx: 0.2, free: true, out: 0.01}); else if (r < 0.45) put('d_climb', b, 0, {free: true, out: 0.02}); if (fl > 1 && dice(w.id, 80 + b) < 0.4) put('d_ac', b + 0.5, STOREY + 0.2, {dx: 1.12, free: true}) }
     for (let b = 0; b < n; b++) put(manner === 'jaffa' ? 'r_par' : look.roof, b + 0.5, fl * STOREY)
     if (n > 1) put('d_cable', 0.5, 2.85)
     return out
@@ -100,6 +102,8 @@ export function frontPieces(w: FrontWall, o: {town: FrontTown; year: number; man
     else if (r < 0.55) put(r < 0.48 ? 'd_rug2' : 'd_rug', b, y - (iron ? 0.02 : 0.07), {out: depth, dx: -wide * 0.4, free: true})
     else if (!iron && r < 0.8) put('d_vine', b, y + 0.93, {out: depth + 0.02, dx: wide * 0.45, free: true})
     if (has(s + 1, 0.75)) put(pick(['d_pots', 'd_pot', 'd_pots'], w.id, s + 2), b, y, {out: depth - 0.42, dx: wide * (has(s + 3, 0.5) ? 0.62 : -0.55), free: true})
+    // somebody lives here: chairs and a small table, or the crate and the broom, at the other end from the pots
+    const seat = dice(w.id, s + 6); if (iron && depth >= 1 && seat < 0.62) put(seat < 0.42 ? 'd_chairs' : 'd_store', b, y, {out: depth - 0.5, dx: -wide * (has(s + 3, 0.5) ? 0.45 : -0.45), free: true})
     if (iron && has(s + 4, 0.35)) put('d_trough', b, y + 0.62, {out: depth + 0.12, dx: wide * 0.5, free: true})
   }
   for (let b = 0; b < n; b++) {
@@ -115,10 +119,10 @@ export function frontPieces(w: FrontWall, o: {town: FrontTown; year: number; man
         case 'E': if (f % 3 === 2 && has(s, 0.4)) { put('t_box', at, y); life(at, y, 1.05, 1.1, false, s) } else put('t_enc', at, y); unit(at, y - 0.8, s + 5); break
         case 'S': put('t_stair', at, y); break
         case 's': put('t_small', at, y); break
-        case 'K': put('t_roll', at, y); unit(at, y + 0.25, s + 5); break
+        case 'K': put(pick(['t_roll', 't_roll2', 't_roll3', 't_roll'], w.id, s + 8), at, y); unit(at, y + 0.25, s + 5); break
         case 'P': case 'p': {
           put(c === 'P' ? 'a_bal' : 'a_balw', at, y); const r = dice(w.id, s + 9); if (r < 0.34) put(r < 0.2 ? 'a_tentG' : 'a_tentR', at, y)
-          if (r > 0.45) put(pick(['d_pots', 'd_pot', 'd_pots', 'd_trough'], w.id, s + 2), at, y + 0, {out: 1.05, dx: 0.9, free: true}); if (r > 0.8) put('d_wash', at, y, {out: 1.35, free: true, s: 0.95})
+          if (r > 0.45) put(pick(['d_pots', 'd_pot', 'd_pots', 'd_trough'], w.id, s + 2), at, y + 0, {out: 1.05, dx: 0.9, free: true}); if (r > 0.3 && r < 0.62) put('d_chairs', at, y, {out: 0.62, dx: -0.75, free: true}); if (r > 0.8) put('d_wash', at, y, {out: 1.35, free: true, s: 0.95})
           if (!'Pp'.includes(plan[b - 1] ?? '-')) put('a_ret', b, y, {dx: 0.02}); if (!'Pp'.includes(c2 ?? '-')) put('a_ret', b + 1, y, {dx: -0.02}); unit(at, y + 0.02, s + 5); break }
         case 'A': put('a_win', at, y); unit(at, y + 0.1, s + 5); break
         default: put(wins[(f + b + Math.floor(dice(w.id, 9) * 4)) % 4]!, at, y); unit(at, y + 0.2, s + 5); if (has(s + 6, 0.22)) put('d_trough', at, y + 0.95, {out: 0.16, free: true})
@@ -135,6 +139,7 @@ export function frontPieces(w: FrontWall, o: {town: FrontTown; year: number; man
     if (w.main) { put(shops[(first + b * 2) % shops.length]!, b + 0.5, 0, {paint: pick(['#7a2f33', '#2f5a4a', '#3c5468', '#6d4a30'], w.id, 15 + b)}); continue }
     if (manner === 'block' && fl >= 3) { put('g_pil', b + 0.5, 0); continue }
     const r = dice(w.id, 30 + b * 3); put(r < 0.45 ? 'g_win' : r < 0.72 ? 'g_bars' : r < 0.84 ? 'g_shutter' : r < 0.92 && n > 2 ? 'g_arch' : 'g_win', b + 0.5, 0)
+    if (r >= 0.72 && has(33 + b * 3, 0.7)) put(ath ? 'd_billsG' : 'd_bills', b + 1, 1.15, {free: true, out: 0.012, s: 0.8})
     if (r < 0.45 && has(31 + b * 3, 0.4)) put('d_planter', b, 0, {out: 0.42, dx: 0.35, free: true})
   }
   if (manner === 'jaffa' || manner === 'washday' ? has(50, 0.4) : has(50, 0.16)) put('d_boug', dice(w.id, 51) < 0.5 ? 0.12 : n - 0.12, 0, {free: true, out: 0.02})
@@ -144,14 +149,16 @@ export function frontPieces(w: FrontWall, o: {town: FrontTown; year: number; man
 }
 
 /** what stands on a roof: the sun boilers and the aerials (Tel Aviv), tanks and washing, the stair's head */
-export function roofPieces(r: {id: number; x: number; z: number; h: number; r: number; ry: number}, town: FrontTown): Put[] {
+export function roofPieces(r: {id: number; x: number; z: number; h: number; r: number; ry: number}, town: FrontTown, year = 1990): Put[] {
   const out: Put[] = [], base = {wall: '#e6dfd0', paint: '#8a6a48', wear: 0.3, u: 3, v: 0, lit: 0, sx: 1, sy: 1}
   if (r.r < 2.4) return out
   const c = Math.cos(r.ry), s = Math.sin(r.ry), put = (m: string, u: number, v: number, turn = 0) => out.push({...base, m, x: r.x + c * u + s * v, y: r.h, z: r.z - s * u + c * v, ry: r.ry + turn})
   const k = Math.max(0, r.r - 1.7)
+  // the sun boiler: one house in twenty in 1967, most of them once the law of 1980 had put one on every new roof
+  const sun = town === 'tlv' ? Math.min(0.9, Math.max(0.05, 0.05 + (year - 1967) * 0.037)) : Math.min(0.35, Math.max(0, (year - 1974) * 0.03))
   if (r.r > 3.4) put('r_hut', -k * 0.35, k * 0.1, dice(r.id, 60) < 0.5 ? 0 : Math.PI)
-  if (dice(r.id, 61) < (town === 'tlv' ? 0.9 : 0.35)) put('r_solar', k * 0.6, k * 0.55, 0.1)
-  if (dice(r.id, 62) < (town === 'tlv' ? 0.45 : 0.1) && r.r > 4) put('r_solar', k * 0.62, -k * 0.35, -0.08)
+  if (dice(r.id, 61) < sun) put('r_solar', k * 0.6, k * 0.55, 0.1)
+  if (dice(r.id, 62) < sun * 0.5 && r.r > 4) put('r_solar', k * 0.62, -k * 0.35, -0.08)
   if (dice(r.id, 63) < 0.4) put('r_tank', -k * 0.7, -k * 0.7)
   if (dice(r.id, 64) < 0.85) put('r_aerial', k * 0.2, k * 0.85, dice(r.id, 65) * 3)
   if (dice(r.id, 66) < 0.5) put('r_aerial', -k * 0.8, k * 0.7, dice(r.id, 67) * 3)

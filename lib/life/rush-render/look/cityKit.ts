@@ -88,7 +88,7 @@ function kitShader(m: THREE.MeshStandardMaterial, u: Uniforms) {
       } else {
         vec4 t = textureGrad(kTrim, kUv, kdx, kdy); vec3 n = textureGrad(kTrimN, kUv, kdx, kdy).rgb; float pm = clamp((1. - t.a) * 2., 0., 1.) * kK.y;
         diffuseColor.rgb = t.rgb * mix(vec3(1.), kP.rgb * 1.55, pm); kR = n.xy * 2. - 1.; kRg = n.b;
-        if (kKind > 1.5) kGlow = t.rgb * (.10 + step(1. - .62 * kLit, kP.a) * kLit * 1.5) * mix(vec3(1.), vec3(1.25, .92, .6), kLit);
+        if (kKind > 1.5) kGlow = t.rgb * (.22 + step(1. - .62 * kLit, kP.a) * kLit * 1.5) * mix(vec3(1.), vec3(1.25, .92, .6), kLit);
       }`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = clamp(kRg, .06, 1.);')
       .replace('#include <normal_fragment_maps>', 'normal = kBend(-vViewPosition, normal, kUv, kR);')
@@ -149,7 +149,7 @@ const loadPack = (lite: boolean) => { let p = PACKS.get(lite); if (!p) { p = LOA
 export function cityGround(m: THREE.MeshStandardMaterial, name: 'pave' | 'road', o: {lite: boolean; /** metres one step of the mesh's uv covers */ unit: number; tint?: string; keep: <T extends {dispose(): void}>(v: T) => T}) {
   const metres = name === 'pave' ? 4 : 8, tl = new THREE.TextureLoader()
   const t = (k: string, srgb: boolean) => { const x = o.keep(tl.load(`${DIR}${name}-${k}-${o.lite ? 'm' : 'd'}.webp`)); x.wrapS = x.wrapT = THREE.RepeatWrapping; x.anisotropy = 8; x.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; x.repeat.setScalar(o.unit / metres); return x }
-  m.map = t('col', true); m.normalMap = t('nr', false); m.normalScale.setScalar(0.8); m.roughnessMap = null; m.color.set(o.tint ?? '#ffffff'); m.userData.cityGround = true
+  m.map = t('col', true); m.normalMap = t('nr', false); m.normalScale.setScalar(0.8); m.roughnessMap = null; m.color.set(o.tint ?? '#ffffff'); if (name === 'road') m.color.multiplyScalar(1.55); m.userData.cityGround = true
   // the same four metres never look the same twice: a slow stain over the paving, read from the picture's own small sizes
   m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
     { float a = texture2D(map, vMapUv * .093 + .31, 4.).g, b = texture2D(map, vMapUv * .031 + .17, 5.).g, k = (a + b) * ${name === 'pave' ? '2.35' : '9.5'}; diffuseColor.rgb *= clamp(k * k, .62, 1.4); }`) }
@@ -237,7 +237,7 @@ export function createCityKit(x: {parent: THREE.Object3D; lite: boolean; town: F
         const puts = frontPieces(w, {town: x.town, year: x.year, ...o, ...(first ? {wall: first.wall, paint: first.paint, wear: first.wear} : {})}); if (!puts.length) continue
         first ??= puts[0]; took.push(w); stood.push({w, puts, vert: wallQuad(w, puts), state: -1, box: []})
       }
-      if (roof) for (const p of roofPieces(roof, x.town)) loose.push({p, m: matrixOf(p)})
+      if (roof) for (const p of roofPieces(roof, x.town, x.year)) loose.push({p, m: matrixOf(p)})
     },
     put(list) { for (const p of list) loose.push({p, m: matrixOf(p)}) },
     async finish() {
@@ -288,7 +288,7 @@ export function createCityKit(x: {parent: THREE.Object3D; lite: boolean; town: F
           lay(p, s.box[i]!, l); if (d < 30) cast(p)
         })
       }
-      for (const {p, m} of loose) { const d = Math.hypot(p.x - eye.x, p.z - eye.z), tree = TREE.test(p.m), small = /^[dyk]_/.test(p.m); if (d > (tree || !small ? R.tree : p.m[0] === 'k' ? R.mid * 0.8 : R.mid)) continue; lay(p, m, d < R.near && p.y < 6 ? 0 : 1); if (d < 24) cast(p) }
+      for (const {p, m} of loose) { const d = Math.hypot(p.x - eye.x, p.z - eye.z), tree = TREE.test(p.m), small = /^[dyk]_/.test(p.m); if (d > (tree ? R.tree : !small ? R.tree * 0.75 : p.m[0] === 'k' ? R.mid * 0.8 : R.mid)) continue; lay(p, m, d < R.near && p.y < 6 ? 0 : 1); if (d < 24) cast(p) }
       for (const r of runs.values()) r.close()
       if (flip && hide) hide.needsUpdate = true
       if (x.shadow) {

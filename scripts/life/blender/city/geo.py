@@ -2,6 +2,18 @@
 LIFE · the city kit's pieces, as plain geometry (no Blender needed): bays of a front (one window wide, one storey high), what
 hangs on them, what stands on the roofs, the street's trees. Every piece in two levels: 0 near, 1 down the street.
 
+What stood on these streets, looked up before it was laid (22.12.2026), and what it became here:
+- closing the balcony in began in Israel in the late fifties and swept the sixties and seventies (from the book "Balconies: Past,
+  Present, Future", ynet.co.il/architecture/article/byldwdtpd; glass or plastic slats: jpost.com, "The balcony"): t_enc, t_roll
+- one house in twenty had a sun boiler in 1967, the law of 1980 put one on every new house (en.wikipedia.org/wiki/Solar_power_in_Israel;
+  solarthermalworld.org/news/israel-front-runner-solar-building-code-strong-impact-market): r_solar, by the year (cityFronts.ts)
+- Jerusalem Boulevard, laid in 1915, was the cafes' and cinemas' street of Jaffa (calcalist.co.il/local/articles/0,7340,L-3660268,00.html;
+  timeout.co.il, "a hundred years of culture"): shops under the flats, cinema bills on the walls (d_bills)
+- Athens: concrete flats with stepped balconies, built for a share of the flats from the fifties to the late seventies, shops on the
+  ground floor (bloomberg.com/news/features/2020-07-15/the-design-history-of-athens-iconic-apartments; goethe.de/ins/gr/en/kul/kue/apa.html;
+  tanea.gr, 27.7.2020): a_*, s_kafeneio, s_fournos
+No source was found for the colours of the awnings or the marble of the doors: those are drawn from the reference pictures.
+
 Frame of a piece: x along the wall (centred), y up from its floor, z out to the street, the wall's face at z = 0. Metres.
 A vertex carries: position, normal, uv, and what it is made of (`kind`):
   0 wall   the plaster; uv is metres on the wall, the shader lays the two plaster maps (tiles.py) and the peeling between them
@@ -218,7 +230,7 @@ class Piece:
 
 
 # whole pictures, never cropped
-PICTURE = {'shop1', 'shop2', 'shop3', 'rollg', 'gdoor', 'wdoor', 'glassD', 'leafD', 'solar', 'rollw', 'leafA', 'leafB', 'glassA', 'glassB', 'glassC', 'panelP', 'stair', 'ac', 'acs', 'meter', 'bell', 'lamp', *[f'num{i}' for i in range(6)], *[f'sign{i}' for i in range(8)]}
+PICTURE = {*[f'poster{i}' for i in range(4)], 'shop1', 'shop2', 'shop3', 'rollg', 'gdoor', 'wdoor', 'glassD', 'leafD', 'solar', 'rollw', 'leafA', 'leafB', 'glassA', 'glassB', 'glassC', 'panelP', 'stair', 'ac', 'acs', 'meter', 'bell', 'lamp', *[f'num{i}' for i in range(6)], *[f'sign{i}' for i in range(8)]}
 KIT = {}
 def piece(w=W, h=H, **k):
     def deco(fn):
@@ -248,6 +260,11 @@ def pipe(p, x, z=.075, r=.05, tex='metalG', y0=0, y1=H):
 
 
 # ------------------------------------------------------------ Tel Aviv and Jaffa: the storeys above
+def roll(p, y):
+    """the seventies' window: a wide pane, a plastic shutter in its box, let down to `y`: every flat its own height"""
+    h = (-.85, .85, 1.0, 2.35); p.wall([h]); p.reveal(h, .18, 'u' if p.lod else ''); p.pane(h, .15, 'glassA'); p.sill(h, .06, 'conc')
+    for a, b in ((-.85, 0), (0, .85)): p.quad((a, y, -.06), (b, y, -.06), (b, 2.35, -.06), (a, 2.35, -.06), 'rollw', 1.0, None, (0, 0, .75, (2.35 - y) / 1.3))
+    p.box(-.85, .85, y - .03, y + .01, -.08, -.045, 'white', 0, 'blr')
 @piece(stack=True, side=True)
 def t_open(p): p.wall([WIN]); window(p, a=168, b=152)
 
@@ -258,11 +275,11 @@ def t_half(p): p.wall([WIN]); window(p, glass='glassB', a=118, b=4, leaf='leafB'
 def t_shut(p): p.wall([WIN]); window(p, glass='glassB', a=2, b=9, leaf='leafB')
 
 @piece(stack=True, side=True)
-def t_roll(p):
-    """the seventies' window: a wide pane, a plastic shutter half down in its box"""
-    h = (-.85, .85, 1.0, 2.35); p.wall([h]); p.reveal(h, .18, 'u' if p.lod else ''); p.pane(h, .15, 'glassA'); p.sill(h, .06, 'conc')
-    for a, b in ((-.85, 0), (0, .85)): p.quad((a, 1.72, -.06), (b, 1.72, -.06), (b, 2.35, -.06), (a, 2.35, -.06), 'rollw', 1.0, None, (0, 0, .75, .5))
-    p.box(-.85, .85, 1.69, 1.73, -.08, -.045, 'white', 0, 'blr')
+def t_roll(p): roll(p, 1.72)
+@piece(stack=True, side=True)
+def t_roll2(p): roll(p, 1.2)
+@piece(stack=True, side=True)
+def t_roll3(p): roll(p, 2.12)
 
 @piece(stack=True, side=True)
 def t_small(p):
@@ -363,10 +380,10 @@ def g_bars(p):
 
 def doorway(p, trim='stone', dtex='gdoor', num=0, w=.72, top=2.72, canopy=True):
     """the house's door: two steps, a frame of stone, the door set half a metre in, bells, number, a lamp"""
-    y0 = .3; h = (-w, w, y0, top); p.wall([(-w, w, 0, top)]); plinth(p, -W / 2, -w - .2); plinth(p, w + .2, W / 2); d = .5
+    y0 = .3; h = (-w, w, y0, top); p.wall([(-w, w, 0, top)]); plinth(p, -W / 2, -w - .2); plinth(p, w + .2, W / 2); d = .36
     x0, x1 = h[0], h[1]
     p.quad((x0, y0, 0), (x0, y0, -d), (x0, top, -d), (x0, top, 0), trim); p.quad((x1, y0, -d), (x1, y0, 0), (x1, top, 0), (x1, top, -d), trim); p.quad((x0, top, -d), (x1, top, -d), (x1, top, 0), (x0, top, 0), None)
-    p.quad((x0, y0, -d), (x1, y0, -d), (x1, top, -d), (x0, top, -d), dtex, 1.0, 1); p.quad((x0, y0, .02), (x1, y0, .02), (x1, y0, -d), (x0, y0, -d), trim)
+    p.quad((x0, y0, -d), (x1, y0, -d), (x1, top, -d), (x0, top, -d), dtex, 1.0, 2); p.quad((x0, y0, .02), (x1, y0, .02), (x1, y0, -d), (x0, y0, -d), trim)
     p.box(x0 - .2, x1 + .2, .15, .3, -.0, .04, trim, 0, 'b', .015); p.box(x0 - .28, x1 + .28, 0, .15, 0, .38, trim, 0, 'bu', .015)
     for s in (-1, 1): a, b = sorted((s * w, s * (w + .2))); p.box(a, b, .3, top, 0, .06, trim, 0, 'bu', .015)
     p.box(x0 - .24, x1 + .24, top, top + .2, 0, .09, trim, 0, 'b', .02)
@@ -554,6 +571,35 @@ def d_wash(p):
 def d_sheets(p):
     p.tube([(-1.35, .98, .16), (1.35, .98, .16)], .004, 'metalD', 3)
     for k, (a, b, h, c) in enumerate(((-1.25, .05, 1.2, 0), (.1, .72, .8, 3), (.78, 1.3, .95, 0))): p.cloth(a, b, .97, h, .17, f'cloth{c}', .05, k + 5)
+def chair(p, x, z, turn, tex='wood'):
+    """a folding balcony chair: slatted seat and back on a bent iron frame"""
+    c, s = math.cos(turn), math.sin(turn); at = lambda u, y, v: (x + c * u + s * v, y, z - s * u + c * v)
+    def slab(u0, u1, a, b, t=.02):   # a board between the points a and b (y, v), t thick
+        for k in (0, 1):
+            q = [at(u0, a[0] - k * t, a[1]), at(u1, a[0] - k * t, a[1]), at(u1, b[0] - k * t, b[1]), at(u0, b[0] - k * t, b[1])]; p.quad(*(q if k else q[::-1]), tex, 0)
+    for k in range(4 if p.lod == 0 else 1): v = -.2 + (.105 * k if p.lod == 0 else 0); slab(-.2, .2, (.44, v), (.44, v + (.09 if p.lod == 0 else .4)))
+    for k in range(3 if p.lod == 0 else 1): y = .56 + .11 * k; slab(-.2, .2, (y, -.22 - k * .02), (y + (.085 if p.lod == 0 else .3), -.235 - k * .02))
+    for u in (-.21, .21): p.tube([at(u, 0, .2), at(u, .44, -.02), at(u, .86, -.27)], .011, 'metalD', 4 if p.lod == 0 else 3); p.tube([at(u, 0, -.24), at(u, .43, .18)], .011, 'metalD', 4 if p.lod == 0 else 3)
+@piece(w=1.6, h=1)
+def d_chairs(p):
+    """somebody sat here a minute ago: two chairs, a small table, a glass and a pot of basil"""
+    chair(p, -.5, 0, .5); chair(p, .52, .02, -.6, 'woodP'); p.box(-.2, .2, .5, .525, -.2, .2, 'wood', 0, 'bu')
+    for x in (-.16, .16): p.tube([(x, 0, -.15), (x, .5, .15)], .012, 'metalD', 3); p.tube([(x, 0, .15), (x, .5, -.15)], .012, 'metalD', 3)
+    p.pot(.07, .525, -.04, .05, .1); p.bush((.07, .6, -.04), .17, .24, 'shrubB', 3, 8)
+@piece(w=1.4, h=1.6)
+def d_store(p):
+    """what a balcony keeps: a crate, a broom against the wall, a bucket"""
+    p.box(-.5, -.02, 0, .3, -.17, .17, 'wood', 0, 'u', .012); p.box(-.45, -.1, .3, .52, -.14, .12, 'conc', 0, 'u', .01); p.tube([(.12, .05, .1), (.2, 1.35, -.14)], .012, 'wood', 4); p.box(.0, .26, 0, .09, .05, .14, 'cloth1', 0, 'u')
+    p.pot(.45, 0, .0, .13, .27)
+@piece(w=2.4, h=1.1)
+def d_bills(p): bills(p, (0, 1, 0))
+@piece(w=2.4, h=1.1)
+def d_billsG(p): bills(p, (2, 3, 2))
+def bills(p, which):
+    """bills pasted one over the other on a wall, never quite straight"""
+    for k, i in enumerate(which):
+        x, y, t = -.68 + k * .66, (.05, -.02, .09)[k], (.03, -.045, .02)[k]; c, s = math.cos(t), math.sin(t); z = .006 + .004 * k
+        f = lambda u, v: (x + c * u - s * v, .5 + y + s * u + c * v, z); p.quad(f(-.3, -.42), f(.3, -.42), f(.3, .42), f(-.3, .42), f'poster{i}', 0)
 @piece(w=1.4, h=.8)
 def d_rug(p): p.cloth(-.6, .6, 1.0, .85, .06, 'cloth4', .012, 9); p.cloth(-.6, .6, 1.0, .4, -.03, 'cloth4', .012, 9)
 @piece(w=1.4, h=.8)
