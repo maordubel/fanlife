@@ -22,6 +22,6 @@ export default function March(p:Props){
        close:()=>latest.current.close(),win:()=>latest.current.win()})
    }catch{fail(true)}
  },[club,colour,city,still])
- if(failed)return <button type="button" onClick={p.close}>Back to story</button>
+ if(failed)return <button className="min-h-tap px-4" type="button" onClick={p.close}>Back to story</button>
  return <div ref={node} role="group" aria-label="The March" tabIndex={0}/>
 }
