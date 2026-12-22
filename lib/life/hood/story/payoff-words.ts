@@ -58,6 +58,7 @@ export const PAYOFF_WORDS: Record<string, string> = {
   'story.pay.prep.buy': 'The ticket’s in the drawer. You check it twice before bed.',
   'story.pay.prep.dad': 'Dad’s coming. He pretended to think about it.',
   'story.pay.prep.mate': '{mate} is coming, and the whole street knows already.',
+  'story.pay.prep.ring': 'His voice down the line: “You remembered. The next one, together. I’m in.”',
   'story.pay.prep.neighbour': 'Next door is coming. The good shoes are out already.',
   'story.pay.prep.flag': 'The flag’s drying over the chairs. Nobody can sit down.',
   'story.pay.prep.confetti': 'A bag of torn paper by the door. Dad found some in his tea.',
