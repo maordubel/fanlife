@@ -6,10 +6,9 @@ import { ClubSurface } from '@/components/clubs/ClubSurface'
 import { clubLife } from '@/lib/clubs/life/pack'
 import { rushView } from '@/lib/clubs/life/rush'
 import { LIFE_TIMELINE } from '@/lib/clubs/life/packs'
-import { storyLegs, storyNights } from '@/lib/life/hood/story/night'
+import { storyLegs } from '@/lib/life/hood/story/night'
 import { trackBorn } from '@/lib/life/hood/story/tracks'
-import { trackNights } from '@/lib/clubs/life/tracks'
-import { localNights } from '@/lib/clubs/life/local-nights'
+import { lifeNights } from '@/lib/clubs/life/life-nights'
 import { loadClub } from '@/lib/clubs/resolver'
 import { qaAllowed } from '@/lib/qa'
 import { lifeThings } from '@/lib/clubs/life/things'
@@ -41,10 +40,11 @@ export default async function LifeWorldQaPage({ searchParams }: { searchParams: 
   // the nights the Fitter dated for this club's childhood, over the years its proposed birth year puts them in
   const life = (LIFE_TIMELINE as Record<string, { birthYear?: number; chapterNights?: Record<string, string> } | undefined>)[club.data.identity.id]
   const birth = trackBorn(club.data.identity.id) ?? life?.birthYear
-  const lifeNights = storyNights(rushView(club.data), typeof birth === 'number' ? birth : null, undefined, life?.chapterNights)
-  const nights = {...lifeNights, ...localNights(rushView(club.data), typeof birth === 'number' ? birth : null, lifeNights), ...trackNights(club.data.identity.id)}, legs = storyLegs(rushView(club.data), nights)
+  const nights = lifeNights(rushView(club.data), club.data.identity.id, typeof birth === 'number' ? birth : null, life?.chapterNights, false).all, legs = storyLegs(rushView(club.data), nights)
+  // the great nights skip every night a scene stands on, THE WORKER's included, as the page does (rule life-one-night-one-scene)
+  const lived = lifeNights(rushView(club.data), club.data.identity.id, typeof birth === 'number' ? birth : null, life?.chapterNights).lived
   const stand = (
-    <WorldQa district={district} mark={FANLIFE_LOGO[192]} club={{ id: club.data.identity.id, things: lifeThings(club.data, Number(searchParams.born) > 1900 ? Number(searchParams.born) : typeof birth === 'number' ? birth : null), skin: pack.skin, cast: pack.cast, given: pack.given, nights, legs, town: club.data.identity.city, born: Number(searchParams.born) > 1900 ? Number(searchParams.born) : typeof birth === 'number' ? birth : null, country: club.data.identity.country }} chapterAt={searchParams.chapter} seed={Number(searchParams.seed ?? 1) || 1} time={searchParams.time === 'night' ? 'night' : searchParams.time === 'day' ? 'day' : 'dusk'} clockAt={clockOf(searchParams.clock)} quality={searchParams.quality === 'high' ? 'high' : searchParams.quality === 'lite' ? 'lite' : undefined} start={searchParams.start === 'play' ? 'play' : 'title'} people={searchParams.people === 'classic' ? 'classic' : 'human'} />
+    <WorldQa district={district} mark={FANLIFE_LOGO[192]} club={{ id: club.data.identity.id, things: lifeThings(club.data, Number(searchParams.born) > 1900 ? Number(searchParams.born) : typeof birth === 'number' ? birth : null, undefined, lived), skin: pack.skin, cast: pack.cast, given: pack.given, nights, legs, town: club.data.identity.city, born: Number(searchParams.born) > 1900 ? Number(searchParams.born) : typeof birth === 'number' ? birth : null, country: club.data.identity.country }} chapterAt={searchParams.chapter} seed={Number(searchParams.seed ?? 1) || 1} time={searchParams.time === 'night' ? 'night' : searchParams.time === 'day' ? 'day' : 'dusk'} clockAt={clockOf(searchParams.clock)} quality={searchParams.quality === 'high' ? 'high' : searchParams.quality === 'lite' ? 'lite' : undefined} start={searchParams.start === 'play' ? 'play' : 'title'} people={searchParams.people === 'classic' ? 'classic' : 'human'} />
   )
   return (
     <ClubSurface theme={club.data.theme} clubId={club.data.identity.id} locale="en" tabbar={false}>

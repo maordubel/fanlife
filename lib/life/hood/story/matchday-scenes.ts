@@ -26,6 +26,7 @@ import {actAfterSay} from './script'
 import {ACTS} from './script/types'
 import {TRACKS, stationId} from './tracks'
 import type {Mission} from './types'
+import {heistOf, NIGHT_PLACE, type HeistVersion} from './heist'
 import {wayAct} from './way-acts'
 
 export type MatchScene = {
@@ -49,7 +50,7 @@ const PROPS: Readonly<Record<string, HoldProp>> = {
 /** the beat a chapter held at the barrier raises it on, where it is not the card of the display */
 const BEATS: Readonly<Record<string, HoldBeat>> = {
   'the-way-in': 'goal', 'no-ticket': 'goal', 'first-away': 'song', 'away-abroad': 'song', 'the-new-gate': 'song',
-  'nobody-went-home': 'full-time', 'hta-four-days': 'full-time', 'the-road': 'song', 'the-coach': 'song', 'lead-the-way': 'goal', 'the-same-step': 'full-time', 'their-first': 'goal',
+  'nobody-went-home': 'full-time', 'hta-four-days': 'full-time', 'the-promise': 'goal', 'the-road': 'song', 'the-coach': 'song', 'lead-the-way': 'goal', 'the-same-step': 'full-time', 'their-first': 'goal',
 }
 
 /** the stations lived anywhere but the stand: never match scenes, whatever their place */
@@ -128,7 +129,11 @@ export {BARRIER_BEATS}
  * bot playthrough): held at the barrier for the live match ('barrier'); on a way that stays away from the ground, the
  * match on the radio to the whistle, never held and never "walked out early" ('radio'); else nothing (null).
  */
-export function nightAtEnd(level: Level, m: Mission, approach: string | null | undefined): 'barrier' | 'radio' | null {
+export function nightAtEnd(level: Level, m: Mission, approach: string | null | undefined, version?: HeistVersion | null): 'barrier' | 'radio' | null {
+  // a big night lived outside (heist.ts → NIGHT_PLACE): at the kiosk's radio it is heard to the whistle; at the gate or
+  // behind the counter it is never held at a barrier he did not reach: the card says how he knew it
+  const out = version && heistOf(m.id) ? NIGHT_PLACE[version] : 'barrier'
+  if (out !== 'barrier') return version === 'radio' ? 'radio' : null
   if (endsInside(level, m, approach ?? undefined)) return 'barrier'
   return approach && m.approaches.find(a => a.id === approach)?.stays && holdsAtBarrier(m) ? 'radio' : null
 }

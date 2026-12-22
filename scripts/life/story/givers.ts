@@ -87,6 +87,12 @@ const PIN: Readonly<Record<string, string>> = {
   // the Hapoel canon stations ask in the screenplay's own mouths (rule life-playable-screenplay): Efi hands over the hall's
   // stall in 1993, Ofir (the mate) asks for the 1999 minibus, Kobi (Dad) for the crowd of 13 May and the Double's gate
   'hta-cup-stall': 'efi', 'hta-sixteen-years': 'mate', 'hta-four-days': 'dad', 'hta-the-double': 'dad',
+  // the story overhaul (22.12.2026) rewrote words, not people: whoever asked before still asks
+  'street-two-homes': 'neighbour',
+  'aek-leaves-early': 'crowd-aliza', 'aek-return-it': 'veteran', 'ata-first-page': 'amit', 'fanzine-proof': 'amit', 'fen-side-a':
+  'crowd-shani', 'hpt-but-we-won': 'usher', 'hpt-rotterdam': 'barry', 'liaison-explain': 'metuki', 'md18-way-out': 'neighbour', 'oly-unfold':
+  'crowd-maya', 'pao-call-me': 'roma', 'pao-first-look': 'crowd-inbal', 'par-after-the-lead': 'rachel', 'r-comm-s1': 'crowd-inbal',
+  'raj-empty-bench': 'rachel', 'raj-stamp': 'rachel', 'stp-backwards': 'amit', 'zri-two-witnesses': 'crowd-shani',
 }
 
 const words = (m: Mission): string => [m.id.replace(/-/g, ' '), STORY_WORDS[`story.m.${m.id}.title`], STORY_WORDS[`story.m.${m.id}.offer`], STORY_WORDS[`story.m.${m.id}.c`],

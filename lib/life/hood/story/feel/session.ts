@@ -189,7 +189,7 @@ export function feelFinish(fs: FeelState, o: Ctx): {play: StoryPlay; notes: Feel
   if (out.slip) fx.push({flag: `feel:slip:${m.id}`, v: out.why ?? true})
   if (ch && played) fx.push({flag: `feel:play:${m.id}`, v: part ? 'part' : 'clean'})
   const pw = ch && played ? playWord(ch.key, played) : null
-  const v = pw && pw in STORY_WORDS ? pw : endVoice(m, out.slip)
+  const v = pw && pw in STORY_WORDS ? pw : endVoice(m, out.slip, o.play.state.done.length)
   const notes: FeelNote[] = ch || m.kind === 'main' ? [note('voice', v, {show: 'caption', sound: out.slip ? undefined : 'stamp-pass'})] : []
   if (!fx.length) return {play: o.play, notes, slip: out.slip}
   return {play: {...o.play, state: applyEffects(o.play.state, fx).state}, notes, slip: out.slip}

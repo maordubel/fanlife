@@ -68,7 +68,7 @@ describe('the cast and the fallback', () => {
   })
   it('the code-built figure stays: the default is human, `people=classic` and a kit that fails keep the old one', () => {
     const stage = src('lib/life/rush-render/stage.ts'), host = src('components/clubs/life/hood/HoodHost.tsx'), fig = src('lib/life/rush-render/figure.ts')
-    expect(stage).toContain("o.people !== 'classic' && charNow('boy') && charNow('father')")
+    expect(stage).toContain("o.people !== 'classic' && charNow(heroBody(o.heroAge ?? spec.age).cast) && charNow('father')")
     expect(host).toContain("people: ok ? 'human' : 'classic'")
     expect(fig).toContain('if (hp) { hp(fig, st, t, dt, pose); return }')
     expect(src('app/qa/life-world/page.tsx')).toContain("searchParams.people === 'classic'")
