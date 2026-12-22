@@ -84,7 +84,7 @@ describe('3 · 13.5.2000 in the Hatikva quarter (rule archive-owner-witness)', (
     expect(m.matchday?.every(d => d.sensitive)).toBe(true)
     expect(m.matchday?.[0]?.beforeFinalWhistle).toBe(true)
   })
-  it('no story line plays the fighting (it waits for the owner as a GOLD EXTRA proposal)', () => {
+  it('no story line plays the fighting (rule life-title-night-2000: the night is in, he is kept out)', () => {
     for (const [k, v] of Object.entries(CANON_WORDS)) expect(v, k).not.toMatch(/invasion|violence|fight/i)
   })
 })

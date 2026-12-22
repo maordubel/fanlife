@@ -6,7 +6,7 @@
  */
 import type {Track} from './types'
 import {get, go} from './types'
-import {both, by, careful, t} from './kit'
+import {by, careful, t} from './kit'
 
 export const HAPOEL_TA: Track = {club: 'hapoel-tel-aviv', key: 'hta', born: 1978, stations: [
   {n: 'how-many', year: 1990, giver: ['amit', 'mate'], place: 'ground', where: 'stand', day: 'matchday', verbs: ['fanzine-deadline', 'radio-dial'], keep: 'double-board', fail: 'soft',
@@ -33,9 +33,14 @@ export const HAPOEL_TA: Track = {club: 'hapoel-tel-aviv', key: 'hta', born: 1978
   {n: 'sixteen-years', year: 1999, giver: ['ofir', 'mate'], place: 'ground', where: 'stand', day: 'matchday', verbs: ['penalty-wall', 'four-sightlines'], keep: 'cup-ticket', fail: 'soft',
     ways: [{id: 'stand-with-him', steps: [t('mate'), go('ground')], challenge: careful(2)}, {id: 'early', steps: [t('kiosk'), go('ground')]}, {id: 'dads-car', steps: [t('dad'), go('ground')]}, {id: 'elsewhere', steps: [t('neighbour'), go('home')]}], choices: ['tell-it', 'let-him-hear', 'turn-away']},
   // 11B-a (2000): a small ground in the Hatikva quarter, where a draw is enough. How and with whom he arrives matters more
-  // than the score: Dad's hand among the Gate 7 men, or the steps with the Gate 5 lot.
+  // than the score: Dad's hand among the Gate 7 men, or the away end's steps with the Gate 5 lot. First the night's duty
+  // (the strap of Dad's watch is gone: he tapes it, the watch he finds Dad by), then across town to the ground: Dad's
+  // taped watch found in the crowd, or the away end's top step with the lads (their word at home is the invitation; the view and the sightlines
+  // game come at the ground). Held at the barrier to the whistle (`title-night.ts → HELD_STATIONS`); when the end goes over
+  // the fence in the closing minutes he stays where he is, kept by the one beside him (rule life-title-night-2000): never on
+  // the grass, no fight seen.
   {n: 'four-days', year: 2000, giver: ['kobi', 'dad'], place: 'ground', where: 'stand', day: 'matchday', verbs: ['find-my-people', 'four-sightlines'], keep: null, flags: ['track:hta:his-watch'], fail: 'soft',
-    ways: [{id: 'crowd', steps: [t('mate'), t('dad')], challenge: both('mate', 'dad')}, {id: 'the-steps', steps: [t('mate'), go('ground')]}], choices: ['his-hand', 'from-the-steps']},
+    ways: [{id: 'crowd', steps: [get('home', 'tape'), go('ground')], challenge: careful(2)}, {id: 'the-steps', steps: [get('home', 'tape'), t('mate')]}], choices: ['his-hand', 'from-the-steps']},
   // 11B-b (2000): the cup final four days later, lived (it was a page at home). Which gate he goes in by (Gate 7 with Dad,
   // Gate 5 with the lads); the page of two half-tickets, and where Mum lets it hang, is what the next day keeps. The Double recalls his gates.
   {n: 'the-double', year: 2000, giver: ['kobi', 'dad'], place: 'ground', where: 'stand', day: 'matchday', verbs: ['find-my-people', 'who-was-there'], keep: 'double-page', fail: 'soft',
