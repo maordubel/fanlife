@@ -19,8 +19,8 @@ def img(p, data=False):
 
 def material(name, col=(1, 1, 1)):
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; N, L = nt.nodes, nt.links; b = N['Principled BSDF']; b.inputs['Roughness'].default_value = .85; b.inputs['Base Color'].default_value = (*col, 1)
-    if name in ('cut', 'mesh'):
-        t = N.new('ShaderNodeTexImage'); t.image = img(pathlib.Path(trim) / f'{"cutout" if name == "cut" else "mesh"}.png'); a = N.new('ShaderNodeVertexColor'); a.layer_name = 'Col'; mx = N.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs[0].default_value = 1; L.new(t.outputs[0], mx.inputs[6]); L.new(a.outputs[0], mx.inputs[7]); L.new(mx.outputs[2], b.inputs['Base Color']); L.new(t.outputs[1], b.inputs['Alpha'])
+    if name in ('cut', 'mesh', 'day'):
+        t = N.new('ShaderNodeTexImage'); t.image = img(pathlib.Path(trim) / f'{"cutout" if name == "cut" else name}.png'); a = N.new('ShaderNodeVertexColor'); a.layer_name = 'Col'; mx = N.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs[0].default_value = 1; L.new(t.outputs[0], mx.inputs[6]); L.new(a.outputs[0], mx.inputs[7]); L.new(mx.outputs[2], b.inputs['Base Color']); L.new(t.outputs[1], b.inputs['Alpha'])
     if name in ('trim', 'lamp'):
         a = N.new('ShaderNodeVertexColor'); a.layer_name = 'Col'; src = a.outputs[0]
         if trim and name == 'trim':
@@ -37,14 +37,24 @@ def obj(name, P, F, mat, U=None, C=None):
     o = bpy.data.objects.new(name, me); S.collection.objects.link(o); return o
 
 
-ERA = arg('--era', 'seats'); G = bowl.Ground(era=ERA); M = bowl.build(G, ERA); MAT = {k: material(k) for k in ('trim', 'lamp') + (('cut', 'mesh') if trim else ())}; EYE = arg('--eye'); STREET = EYE in ('street', 'gate7', 'terrace')
+ERA = arg('--era', 'seats'); G = bowl.Ground(era=ERA); M = bowl.build(G, ERA); MAT = {k: material(k) for k in ('trim', 'lamp') + (('cut', 'mesh', 'day') if trim else ())}; EYE = arg('--eye'); STREET = EYE in ('street', 'gate7', 'terrace', 'gate7-day', 'gate7-front')
 PAINT = {'doors': (.30, .026, .022), 'rails': (.42, .085, .055) if arg('--rails', 'red') == 'red' else (.62, .60, .56)}                 # the runtime paints these two by the story's year
 if arg('--doors') == 'orange': PAINT['doors'] = (.52, .13, .025)
 import under
 M.layer = 'x.rails'; [under.rail_model(M, arg('--rails', 'red'), at=ab) for ab in M.rails if STREET]
+if '--day' in argv and trim:                                      # what the day puts there; the barrow and the tub stood where the game stands them
+    import life
+    D_ = bowl.Mesh(); life.inside(D_, bowl.Ground(era='terrace')); L_ = life.street(D_, G.l, under.U['gates'])
+    for k, q in D_.q.items():
+        z = k[0].split('.')[0]
+        if (EYE in ('family', 'ultras') and z in ('gate', 'cart', 'tub', 'family' if EYE == 'ultras' else 'ultras')) or (EYE not in ('family', 'ultras') and z in ('family', 'ultras')): continue
+        spots = L_['put'].get(z)
+        if spots is None: M.q[('day' + k[0], k[1])] = q; continue
+        for x, zz, ry in spots:
+            c, s_ = math.cos(ry), math.sin(ry); T_ = lambda p: np.array([x + p[0] * c + p[2] * s_, p[1] + .03, zz - p[0] * s_ + p[2] * c]); R_ = lambda n: np.array([n[0] * c + n[2] * s_, n[1], -n[0] * s_ + n[2] * c]); M.q.setdefault(('day' + k[0], k[1]), []).extend([([T_(p) for p in a], b, c_, None if n is None else [R_(v) for v in n]) for a, b, c_, n in q])
 for key in M.q:
     if key[1] not in MAT: continue                             # the photographs' years: seats, no crush barriers
-    if key[0].split('.')[0] in {None: ('own-family', 'own-ultras'), 'street': ('own-family', 'own-ultras'), 'gate7': ('own-family', 'own-ultras'), 'terrace': ('own-family', 'own-ultras'), 'family': ('east', 'canopy', 'own-ultras'), 'ultras': ('north', 'own-family')}[EYE]: continue
+    if key[0].split('.')[0] in {None: ('own-family', 'own-ultras'), 'gate7-day': ('own-family', 'own-ultras'), 'gate7-front': ('own-family', 'own-ultras'), 'street': ('own-family', 'own-ultras'), 'gate7': ('own-family', 'own-ultras'), 'terrace': ('own-family', 'own-ultras'), 'family': ('east', 'canopy', 'own-ultras'), 'ultras': ('north', 'own-family')}[EYE]: continue
     if ERA == 'terrace' and key[0].startswith('roof') and '--roof' not in argv: continue
     P, U, C, I, _ = M.arrays(key); k = key[0].split('.')[1]; C = C * PAINT[k] if k in PAINT else C; obj(key[0], P, I.reshape(-1, 6)[:, [0, 1, 2, 5]], MAT[key[1]], U, C)
 print('TRIS', sum(M.tris().values()), flush=True)
@@ -107,9 +117,11 @@ if STREET:                                                                      
     if EYE == 'street': p = P(s, D + 2.6, 1.62); q = P(s + 26, G.l.at(s + 26)[4] + .6, 1.62); sunto((-.80, -.33, .50)); look('street', p, q - p, (1401, 595), .72, .10)
     if EYE == 'gate7':
         g = bowl.PLAN['under']['gates']['7']; s = G.l.near(*g); D = G.l.at(s)[4]; p = P(s - 9.5, D - 4.6, 1.62); q = P(s + 7, D - 7.0, 2.4); sunto((-.62, -.42, .60)); look('gate7', p, q - p, (1400, 788), .78)
+    if EYE in ('gate7-day', 'gate7-front'):
+        g = bowl.PLAN['under']['gates']['7']; s = G.l.near(*g); D = G.l.at(s)[4]; sunto((-.80, -.40, .42)); front = EYE == 'gate7-front'; p = P(s - (4 if front else 13), D + (13 if front else 4.6), 1.62); q = P(s + (1 if front else 9), D - (4 if front else 1.4), 2.7); look(EYE, p, q - p, (1400, 788), .72)
     if EYE == 'terrace': sunto((.66, -.42, -.62)); look('terrace', (-14, 1.75, 4), (1, .055, -.26), (1400, 788), .78); look('terrace-end', (0, 1.6, -28), (0, .09, -1), (1400, 788), .9)
 elif EYE:
-    eye(EYE, (585, 1266))
+    if '--no-tall' not in argv: eye(EYE, (585, 1266))
     if '--wide' in argv: eye(EYE, (1366, 768))
 else:
     for k, c in json.loads((bowl.HERE / 'cameras.json').read_text()).items():

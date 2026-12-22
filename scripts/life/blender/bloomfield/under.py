@@ -13,6 +13,11 @@ soffit = lambda d: K['y'] - TH + d * SL
 wall_d = lambda D: max(3.6, D - U['wall'])
 
 
+def face(y):
+    """how far out from the rim's line a pier's street face stands at a height"""
+    return -U['foot'] - U['lean'] * y + (U['wide'][0] + (U['wide'][1] - U['wide'][0]) * min(1, y / 7)) / 2
+
+
 def stations(l):
     n = round(l.L / U['every']); s0 = l.near(68, U['every'] / 2); return [(s0 + l.L * i / n) % l.L for i in range(n)]
 

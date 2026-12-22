@@ -4,10 +4,10 @@ import {join} from 'node:path'
 import {describe, expect, it} from 'vitest'
 import {BLOOMFIELD_REBUILT, BLOOMFIELD_WEST_ROOF} from '@/lib/life/hood/district/groundEra'
 import {oldBloomfield} from '@/lib/life/hood/bloomfield/era'
-import {BLOOMFIELD_SEATS, farRows, oldBloomfieldSlots, ownRows, toStand, turnStand} from '@/lib/life/hood/bloomfield/slots'
+import {BLOOMFIELD_SEATS, farRows, oldBloomfieldSlots, oldGatePeople, ownRows, toStand, turnStand} from '@/lib/life/hood/bloomfield/slots'
 import {outsidePlace} from '@/lib/life/hood/bloomfield/outside'
 import {bearingIn} from '@/lib/life/hood/district/standGates'
-import {outsideShows} from '@/lib/life/rush-render/look/bloomfieldOld'
+import {dayShows, outsideShows} from '@/lib/life/rush-render/look/bloomfieldOld'
 import PLAN from '@/lib/life/hood/bloomfield/plan.json'
 import ROWS from '@/lib/life/hood/bloomfield/rows.json'
 import {CLUB_GATES} from '@/lib/life/hood/cinema/gate'
@@ -88,5 +88,22 @@ describe('what it weighs', () => {
   })
   it('paints nothing yellow', () => {
     for (const p of ['lib/life/rush-render/look/bloomfieldOld.ts', 'lib/life/rush-render/look/bloomfieldAsset.ts', 'lib/life/hood/bloomfield/slots.ts']) for (const h of read(p).match(/#[0-9a-f]{6}/gi) ?? []) expect(isYellowHex(h), `${p} ${h}`).toBe(false)
+  })
+})
+
+describe('its matchday', () => {
+  it('hangs its own end only, and leaves loose things on open concrete, before the seats', () => {
+    const terrace = oldBloomfield(1986)!, seats = oldBloomfield(2001)!
+    expect(dayShows('inside-cloth.day', 'family', terrace)).toBe(true)
+    expect(dayShows('ultras-cloth.day', 'family', terrace)).toBe(false)
+    expect(dayShows('family.day', 'family', terrace)).toBe(true)
+    expect(dayShows('family.day', 'family', seats)).toBe(false)
+    for (const n of ['gate.day', 'gate-cloth.day', 'cart.day', 'cart-bulb.lamp', 'tub.day']) expect(dayShows(n, 'ultras', terrace), n).toBe(false)
+  })
+  it('gives the crowd a place at the gates: sellers, a queue, fathers with a child up', () => {
+    const at = oldGatePeople({x: 10, z: 20, ry: 0.3}), n = (r: string) => at.filter(p => p.role === r).length
+    expect(n('sellers')).toBeGreaterThanOrEqual(6); expect(n('queue')).toBeGreaterThanOrEqual(20); expect(n('shoulders')).toBeGreaterThanOrEqual(4)
+    // nobody inside anybody
+    for (const [i, a] of at.entries()) for (const b of at.slice(i + 1)) expect(Math.hypot(a.x - b.x, a.z - b.z)).toBeGreaterThan(0.45)
   })
 })

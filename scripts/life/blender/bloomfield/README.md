@@ -25,3 +25,5 @@ GLTFPACK=<gltfpack> node $D/pack.mjs <work>/build <work>/trim
 The ambientCG folder holds Concrete034, Concrete044B, PaintedPlaster017 and Metal049A (CC0 1.0), one folder each.
 
 Nodes are `<zone>.<material>`; the game shows zones by year and by the stand he is in (`lib/life/rush-render/look/bloomfieldOld.ts`). Doors and rails are near-white here and painted by the year at run time.
+
+**Matchday** (`life.py` → `day.png`, `matchday.glb`, `lib/life/hood/bloomfield/day.json`): the barrow and the tub are modelled once and stood by the game; round each gate a ticket hut, three turnstiles, two sheets between the piers, litter; inside, sheets on the wall at the grass, flags on the rim, and on his own steps cushions, radios, flasks, newspapers and shells. `day.json` also holds where the sellers, the queue and the fathers with a child up stand (`oldGatePeople` in slots.ts); the people themselves are the crowd's.

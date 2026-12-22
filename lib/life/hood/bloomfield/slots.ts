@@ -8,6 +8,7 @@
  * right; from behind the north goal the west is on his right and the big east stand on his left. `toStand` is that turn.
  */
 import {endSlots, leaderSpot, type GroundLight, type Slot, type SlotSection, type Stretch} from '../away/slots'
+import DAY from './day.json'
 import PLAN from './plan.json'
 import ROWS from './rows.json'
 
@@ -67,3 +68,12 @@ export function oldBloomfieldLight(view: OldView, night: boolean): GroundLight {
 /** the whole ground for whoever places people */
 export const oldBloomfieldSlots = (view: OldView, year: number, o: {lite: boolean; seed?: number; night?: boolean}) =>
   ({ours: ownRows(view, year, {seed: o.seed}), far: farRows(view, year, o), leader: view === 'ultras' ? leaderSpot() : null, light: oldBloomfieldLight(view, !!o.night)})
+
+export type GateRole = 'sellers' | 'queue' | 'shoulders' | 'guard'
+/** where a matchday's people stand round gates 7 and 5, in the street's own frame: the sellers behind their barrows, the
+ *  queue to the turnstiles and the ticket window, fathers with a child on their shoulders, a man at the turnstile. The
+ *  things they stand by are modelled (scripts/life/blender/bloomfield/life.py); the people are the crowd's own. `yaw` 0 faces +z. */
+export function oldGatePeople(place: {x: number; z: number; ry: number}): {role: GateRole; x: number; z: number; yaw: number}[] {
+  const c = Math.cos(place.ry), s = Math.sin(place.ry)
+  return (Object.entries(DAY.people) as [GateRole, number[][]][]).flatMap(([role, at]) => at.map(([x = 0, z = 0, yaw = 0]) => ({role, x: place.x + x * c + z * s, z: place.z - x * s + z * c, yaw: yaw + place.ry})))
+}

@@ -12,7 +12,7 @@ argv = sys.argv[sys.argv.index('--') + 1:]; out = pathlib.Path(argv[0]); out.mkd
 # a fixed set of directions over the half sphere, weighted by the cosine
 DIR = [(math.sqrt((i + .5) / RAYS) * math.cos(i * 2.39996), math.sqrt((i + .5) / RAYS) * math.sin(i * 2.39996), math.sqrt(1 - (i + .5) / RAYS)) for i in range(RAYS)]
 PAINTED = ('doors', 'rails')                                                                          # coloured by the story's year at run time: nodes of their own
-THIN = ('fence', 'rails', 'steel', 'lamps', 'mesh', 'leaf', 'cut', 'wood', 'boards')                   # cast nothing, take one coarse sample a face
+THIN = ('cloth', 'fence', 'rails', 'steel', 'lamps', 'mesh', 'leaf', 'cut', 'wood', 'boards')                   # cast nothing, take one coarse sample a face
 
 
 def occlusion(M, reach):
@@ -63,5 +63,9 @@ rails = [[round(float(v), 2) for v in ((a + b) / 2)[[0, 2]]] + [round(math.atan2
 for kind in ('red', 'white'):
     for lod, lite in (('desk', False), ('lite', True)): M.layer = f'rail-{kind}-{lod}.rails'; under.rail_model(M, kind, lite)
 (out / 'rails.json').write_text(json.dumps(rails, separators=(',', ':'))); print(len(rails), 'rails')
+# matchday (life.py): what stands and hangs there on the day, in its own file, so the building stays the building
+import life, under
+G = bowl.Ground(era='terrace'); D = bowl.Mesh(); life.inside(D, G); day = life.street(D, W.line, under.U['gates']); occlusion(D, 1.2); (out / 'day.json').write_text(json.dumps(day, separators=(',', ':')))
+T['matchday'] = write('matchday', D, lambda la: la.replace('.set', '').replace('.', '-'))
 T['outside'] = write('outside', M, lambda la: (lambda z, k: z if z.startswith('rail-') else f'out-{k}' if k in PAINTED else z)(*la.split('.')))
 (out / 'tris.json').write_text(json.dumps(T, indent=1)); print('BUILT', round(time.time() - t0), 's')

@@ -74,6 +74,8 @@ export function groundDay(c: GroundDayCtx): THREE.Group | null {
       }
     }
     spots.sort((a, b) => far(a) - far(b)); spots.length = Math.min(spots.length, cap)
+    // facing the walk: a modelled barrow may take a drawn stall's place (look/bloomfieldOld.ts)
+    G.userData.stalls = spots.map(q => ({x: q.x, z: q.z, ry: Math.atan2(q.nx, q.nz)}))
     const table: GroundPut[] = [], legs: GroundPut[] = [], awnA: GroundPut[] = [], awnB: GroundPut[] = [], poles: GroundPut[] = [], scA: GroundPut[] = [], scB: GroundPut[] = [], goods: GroundPut[] = [], bulbs: GroundPut[] = []
     for (const q of spots) {
       const s = Math.sin(q.ry), co = Math.cos(q.ry)

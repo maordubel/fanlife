@@ -2,7 +2,7 @@
 // node scripts/life/blender/bloomfield/pack.mjs <build dir> <trim dir>
 // *-raw.glb -> gltfpack (meshopt, names kept) -> public/life/bloomfield/*.glb; the trim sheet -> WebP 2048 wide (desk) and
 // 1024 (phone, no orm); the cut-outs and the mesh once. Every texel is checked against lib/isYellow's band and pulled out
-// of it (no yellow on Hapoel's surfaces). Also lib/life/hood/bloomfield/rails.json. Writes manifest.json.
+// of it (no yellow on Hapoel's surfaces). Also lib/life/hood/bloomfield/rails.json and day.json. Writes manifest.json.
 import {execFileSync} from 'node:child_process'
 import {createHash} from 'node:crypto'
 import {mkdirSync, readFileSync, writeFileSync} from 'node:fs'
@@ -26,7 +26,7 @@ async function clean(file) {
 }
 
 const tris = JSON.parse(readFileSync(join(work, 'tris.json'), 'utf8'))
-for (const p of ['inside-terrace', 'inside-seats', 'outside']) {
+for (const p of ['inside-terrace', 'inside-seats', 'outside', 'matchday']) {
   // -kn keeps the nodes apart (the year switches them); -vpf: positions as floats, so a metre stays a metre with no scale on the node
   execFileSync(gltfpack, ['-i', join(work, `${p}-raw.glb`), '-o', join(out, `${p}.glb`), '-cc', '-km', '-kn', '-kv', '-vpf', '-vtf'], {stdio: 'inherit'})
   record(`${p}.glb`, {triangles: Object.values(tris[p]).reduce((a, b) => a + b, 0), nodes: tris[p]})
@@ -35,6 +35,8 @@ const color = await clean(join(trim, 'trim-color.png'))
 for (const [kind, src, q] of [['color', color, 82], ['normal', join(trim, 'trim-normal.png'), 86], ['orm', join(trim, 'trim-orm.png'), 76]]) for (const w of kind === 'orm' ? [2048] : [2048, 1024]) {
   const file = `trim-${kind}-${w}.webp`; await sharp(src).removeAlpha().resize(w, w * 1.5, {kernel: 'lanczos3'}).webp({quality: w === 1024 ? q - 4 : q, effort: 6}).toFile(join(out, file)); record(file, {kind, width: w}) }
 for (const n of ['cutout', 'mesh']) { await sharp(await clean(join(trim, `${n}.png`))).webp({quality: 82, alphaQuality: 90, effort: 6}).toFile(join(out, `${n}.webp`)); record(`${n}.webp`, {kind: n}) }
+for (const w of [2048, 1024]) { const file = `day-${w}.webp`; await sharp(await clean(join(trim, 'day.png'))).resize(w, w / 2, {kernel: 'lanczos3'}).webp({quality: 84, alphaQuality: 90, exact: true, effort: 6}).toFile(join(out, file)); record(file, {kind: 'day', width: w}) }
+writeFileSync('lib/life/hood/bloomfield/day.json', readFileSync(join(work, 'day.json')))
 writeFileSync('lib/life/hood/bloomfield/rails.json', readFileSync(join(work, 'rails.json')))
 
 const bytes = files.reduce((s, f) => s + f.bytes, 0)

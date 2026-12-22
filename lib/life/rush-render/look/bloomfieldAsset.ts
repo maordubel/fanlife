@@ -10,13 +10,17 @@ import {releaseLoaded} from './hallAsset'
  * Nothing waits for it: the ground drawn in code stands until a part has arrived, and stays if it never does.
  */
 export const OLD_BLOOMFIELD_ROOT = '/life/bloomfield/'
-export type OldPart = 'inside-terrace' | 'inside-seats' | 'outside'
+export type OldPart = 'inside-terrace' | 'inside-seats' | 'outside' | 'matchday'
 export type OldModel = {/** one mesh a node, by its name */ nodes: Map<string, T.Mesh>; materials: Map<string, T.Material>}
 export const trimFile = (kind: 'color' | 'normal' | 'orm', lite: boolean) => `${OLD_BLOOMFIELD_ROOT}trim-${kind}-${lite ? 1024 : 2048}.webp`
 
 let LOADER: GLTFLoader | null = null
 const loader = () => (LOADER ??= new GLTFLoader().setMeshoptDecoder(MeshoptDecoder))
 type Loaded = {gltf: GLTF; tex: Record<string, T.Texture>}
+/** the drawn sheet of the day's things (hand-painted cloth, planks, sacks, newspaper) */
+export const dayFile = (lite: boolean) => `${OLD_BLOOMFIELD_ROOT}day-${lite ? 1024 : 2048}.webp`
+/** one clock for all the cloth that hangs in the ground: whoever shows it moves it on */
+export const breeze = {value: 0}
 export type OldLoad = (part: OldPart, lite: boolean) => Promise<Loaded | null>
 const settle = async <X,>(ps: Promise<X>[]): Promise<X[] | null> => {
   const s = await Promise.allSettled(ps)
@@ -30,9 +34,13 @@ const textures = (lite: boolean) => { let p = TEX.get(lite)
       t.flipY = false; t.colorSpace = n === 'normal' || n === 'orm' ? T.NoColorSpace : T.SRGBColorSpace; t.wrapS = T.RepeatWrapping; t.wrapT = n === 'mesh' ? T.RepeatWrapping : T.ClampToEdgeWrapping; t.anisotropy = lite ? 4 : 8; return t }))).then(ts => ts && Object.fromEntries(ts.map((t, i) => [names[i]!, t])))
     TEX.set(lite, p); void p.then(t => { if (!t) TEX.delete(lite) }) }
   return p }
+const DAY = new Map<boolean, Promise<Record<string, T.Texture> | null>>()
+const daySheet = (lite: boolean) => { let p = DAY.get(lite)
+  if (!p) { p = new T.TextureLoader().loadAsync(dayFile(lite)).then(t => { t.flipY = false; t.colorSpace = T.SRGBColorSpace; t.anisotropy = lite ? 4 : 8; return {day: t} }, () => null); DAY.set(lite, p); void p.then(t => { if (!t) DAY.delete(lite) }) }
+  return p }
 const GLB = new Map<OldPart, Promise<GLTF | null>>()
 const model = (part: OldPart) => { let p = GLB.get(part); if (!p) { p = loader().loadAsync(`${OLD_BLOOMFIELD_ROOT}${part}.glb`).catch(() => null); GLB.set(part, p); void p.then(g => { if (!g) GLB.delete(part) }) } return p }
-let LOAD: OldLoad = async (part, lite) => { if (typeof window === 'undefined') return null; const [gltf, tex] = await Promise.all([model(part), textures(lite)]); return gltf && tex ? {gltf, tex} : null }
+let LOAD: OldLoad = async (part, lite) => { if (typeof window === 'undefined') return null; const [gltf, tex] = await Promise.all([model(part), part === 'matchday' ? daySheet(lite) : textures(lite)]); return gltf && tex ? {gltf, tex} : null }
 const REAL = LOAD
 /** test seam: a harness hands in its own loader, or null for the real one */
 export function setOldBloomfieldLoader(l: OldLoad | null) { LOAD = l ?? REAL }
@@ -43,7 +51,13 @@ export async function loadOldBloomfield(part: OldPart, o: {lite: boolean; night:
   if (!got) return null
   const {tex} = got, nodes: OldModel['nodes'] = new Map(), materials: OldModel['materials'] = new Map()
   const make = (name: string): T.Material => {
-    if (name === 'lamp') return new T.MeshBasicMaterial({color: new T.Color(o.night ? '#f4f7ff' : '#c9cdd2').multiplyScalar(o.night ? 3.2 : 1), toneMapped: !o.night, fog: false})
+    if (name === 'lamp') return new T.MeshBasicMaterial({color: new T.Color(o.night ? '#fff1e4' : '#c9cdd2').multiplyScalar(o.night ? 3.2 : 1), toneMapped: !o.night, fog: false})
+    if (name === 'bulb') return new T.MeshBasicMaterial({color: new T.Color(o.night ? '#ffe3cc' : '#d9d4cc').multiplyScalar(o.night ? 2.6 : 1), toneMapped: !o.night})
+    if (name === 'day' || name === 'cloth') {
+      const m = new T.MeshStandardMaterial({map: tex.day, vertexColors: true, alphaTest: 0.4, side: T.DoubleSide, roughness: 0.88}); if (name === 'day') return m
+      // hung cloth breathes: a slow wave that grows from the tied edge is not known per corner, so the whole sheet moves a little
+      m.onBeforeCompile = sh => { sh.uniforms.uBreeze = breeze; sh.vertexShader = 'uniform float uBreeze;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  transformed += objectNormal * (sin(uBreeze * 2.1 + position.x * 1.7 + position.z * 1.3) * 0.045 + sin(uBreeze * 3.7 + position.y * 2.3 + position.x) * 0.02);') }
+      m.customProgramCacheKey = () => 'old-bloomfield-cloth'; return m }
     if (name === 'cut') return new T.MeshStandardMaterial({map: tex.cutout, vertexColors: true, alphaTest: 0.42, side: T.DoubleSide, roughness: 0.9})
     if (name === 'mesh') return new T.MeshStandardMaterial({map: tex.mesh, vertexColors: true, transparent: true, depthWrite: false, side: T.DoubleSide, roughness: 0.7})
     return new T.MeshStandardMaterial({map: tex.color, normalMap: tex.normal, vertexColors: true, ...(tex.orm ? {roughnessMap: tex.orm, metalnessMap: tex.orm, roughness: 1, metalness: 1} : {roughness: 0.86, metalness: 0})})
@@ -52,8 +66,8 @@ export async function loadOldBloomfield(part: OldPart, o: {lite: boolean; night:
   got.gltf.scene.traverse(x => { const m = x as T.Mesh; if (!m.isMesh) return
     const name = m.name || m.parent?.name || '', kind = (Array.isArray(m.material) ? m.material[0]! : m.material).name || 'trim'
     // the doors and the rails take the story year's paint: a material of their own
-    const key = /^out-(doors|rails)/.exec(name)?.[1] ?? kind
-    let mat = materials.get(key); if (!mat) { mat = o.keep(make(kind)); mat.name = `old-bloomfield-${key}`; materials.set(key, mat) }
+    const key = /^out-(doors|rails)/.exec(name)?.[1] ?? /-(cloth|bulb)\./.exec(name)?.[1] ?? kind
+    let mat = materials.get(key); if (!mat) { mat = o.keep(make(key === 'cloth' || key === 'bulb' ? key : kind)); mat.name = `old-bloomfield-${key}`; materials.set(key, mat) }
     const mesh = new T.Mesh(m.geometry, mat); mesh.name = name; mesh.applyMatrix4(m.matrixWorld); if (kind === 'mesh') mesh.renderOrder = 2; nodes.set(name, mesh) })
   return {nodes, materials}
 }
