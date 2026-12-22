@@ -1497,7 +1497,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     talkLens = vt ? cutTo(talkLens, vt.at ?? vt.key, vt.want ?? null) : null
     hitT += dtReal; if ((vt?.hit ?? '') !== hitKey) { hitKey = vt?.hit ?? ''; if (hitKey) hitT = 0 }
     // a short start back and a settle, in whoever hears it
-    const jolt = vt && !reduced && hitT > 0.12 && hitT < 1.1 ? Math.sin(Math.min(1, (hitT - 0.12) / 0.98) * Math.PI) : 0
+    const start1 = vt && !reduced && hitT > 0.12 && hitT < 1.1 ? Math.sin(Math.min(1, (hitT - 0.12) / 0.98) * Math.PI) : 0
     const beat = vt?.beat === 'scarf'
     const slow = beat && !reduced && talkT > 0.9 && talkT < 3.1 ? 0.5 : 1
     const dt = dtReal * slow
@@ -1527,7 +1527,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     detail?.update(cam.position)
     horizon?.update(clock); horizon?.follow(cam.position.x, cam.position.z)
     if (vt) talkT += dt
-    const talkDir: TalkDir | null = vt ? {who: vt.who, mood: vt.mood, gesture: vt.gesture, you: vt.you, shot: vt.shot, beat: vt.beat, speak: vt.speak, tt: talkT, jolt: vt.mine ? jolt : 0} : null
+    const talkDir: TalkDir | null = vt ? {who: vt.who, mood: vt.mood, gesture: vt.gesture, you: vt.you, shot: vt.shot, beat: vt.beat, speak: vt.speak, tt: talkT, jolt: vt.mine ? start1 : 0} : null
     t += dt
     const heading = sim.heading
     // people
@@ -1918,7 +1918,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
         if (talkDir) {
           const tt = talkT, you: Mood = beat ? (tt < 1.7 ? 'surprised' : tt < 4.3 ? 'smile' : tt < 7 ? 'laugh' : 'proud') : talkDir.you ?? 'warm'
           const up = talkFace ? Math.atan2(talkFace.y - (child ? 1.12 : 1.55), Math.max(0.4, Math.hypot(talkFace.x - sim.x, talkFace.z - sim.z))) : 0
-          pose(hero, {speed: 0, mood: you, gaze: true, speak: vt?.mine ?? 0, lean: vt?.mine ? 0 : -0.07 * jolt, lookDown: -0.08 * (vt?.mine ? 0 : jolt) - Math.min(0.5, up) + (beat && tt > 1.2 && tt < 2.6 ? 0.25 : 0), joy: 0.6, gesture: beat && tt > 7.4 ? 'thumb' : vt?.hands ?? null}, t, dt)
+          pose(hero, {speed: 0, mood: you, gaze: true, speak: vt?.mine ?? 0, lean: vt?.mine ? 0 : -0.07 * start1, lookDown: -0.08 * (vt?.mine ? 0 : start1) - Math.min(0.5, up) + (beat && tt > 1.2 && tt < 2.6 ? 0.25 : 0), joy: 0.6, gesture: beat && tt > 7.4 ? 'thumb' : vt?.hands ?? null}, t, dt)
         } else {
           // he looks at whoever calls to him and at the people he knows as he passes them
           let gx = 0, gz = 0, gd = 99
