@@ -74,7 +74,7 @@ describe('The promise: one clear goal from the first beat', () => {
     expect(people.approaches.map(a => a.id)).toEqual(['mate', 'ring'])
     expect(people.approaches[0]!.steps).toEqual([{do: 'reach', at: 'corner'}, {do: 'talk', who: 'mate', say: 'story.s.heist.the-promise.people'}])
     // ringing him is the phone: a card from the kiosk and the dial, and his voice on the line is what the week keeps
-    expect(people.approaches[1]!.steps).toEqual([{do: 'collect', at: 'kiosk', item: 'phonecard'}])
+    expect(people.approaches[1]!.steps).toEqual([{do: 'collect', at: 'kiosk', item: 'phonecard', n: 1}])
     expect(wayAct(people, 'ring')?.act).toBe('phone-call')
     for (const t of [WORDS, HE, EL]) {
       expect(t['story.m.the-promise-people.a.ring'], 'ring label').toBeTruthy()
