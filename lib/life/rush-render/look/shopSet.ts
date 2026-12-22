@@ -88,7 +88,7 @@ export async function loadBakedSet(tag: string, groups: readonly string[], lite:
       const pos = geo.attributes.position!, uv1 = new Float32Array(pos.count * 2), v = new THREE.Vector3()
       for (let i = 0; i < pos.count; i++) { v.fromBufferAttribute(pos, i).applyMatrix4(src.matrixWorld); uv1[i * 2] = v.x / floorTiles.metres; uv1[i * 2 + 1] = v.z / floorTiles.metres }
       geo.setAttribute('uv1', new THREE.BufferAttribute(uv1, 2))
-      m = new THREE.MeshLambertMaterial({map: floorTiles.color, lightMap: t.light, lightMapIntensity: 2 * Math.PI * 0.8 * lit * 0.5, normalMap: floorTiles.normal ?? null})
+      m = new THREE.MeshLambertMaterial({map: floorTiles.color, lightMap: t.light, lightMapIntensity: 2 * Math.PI * 0.8 * lit * 0.5, ...(floorTiles.normal ? {normalMap: floorTiles.normal} : {})})
     }
     /* unlit: the baked light is the room's whole light (the live lamps and the street's sun would light it twice and burn
        it white, frames run 51080113938); the colour reads as the Blender render's */
