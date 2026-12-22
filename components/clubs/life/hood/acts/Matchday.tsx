@@ -4,10 +4,15 @@ import {stroke,type Point} from './crewGame'
 import {round,reels,dab,art,play,view,drawing,tick,margin,target,timed,wave,type Id,type Question} from './crewRounds'
 import {theatre} from './theatre'
 import {closeUp,direct} from './closeUp'
+import Stand from './Stand'
 import css from './Matchday.module.css'
 
 type Props={id:Id;club:string;colour:string;city?:string;name:string;still:boolean;child:boolean;mask:number;print?:string;question?:Question;boost:boolean;cue:(v:string)=>void;close:()=>void;win:(v?:{mask:number;print:string})=>void}
 export default function Matchday(p:Props){
+ if(p.id==='drum'&&p.city==='atlas')return <Stand {...p}/>
+ return <RoundView {...p}/>
+}
+function RoundView(p:Props){
  const {id,still,city,club,colour,child,mask,print,question,boost}=p
  const hands=direct(id)
  const [mode,set]=useState(-1),[take,retry]=useState(0),[paused,pause]=useState(false),[error,fail]=useState(false)

@@ -1,0 +1,21 @@
+.stand{isolation:isolate;position:relative;width:100%;height:min(100dvh,980px);overflow:hidden;background:var(--lg-navy) url('/life/terrace/stand.webp') center center/cover no-repeat;color:var(--lg-cream);font:700 16px/1.12 system-ui;direction:ltr;user-select:none;touch-action:none}
+.stand canvas{position:absolute;inset:0;width:100%;height:100%;outline:none}
+.stand header,.stand footer,.score{position:absolute;left:0;right:0;pointer-events:none;text-shadow:0 2px 6px var(--lg-navy)}
+.stand header,.stand header div+div,.stand footer div,.score div{display:flex;align-items:center;gap:8px}
+.stand header{top:0;justify-content:space-between;padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 60px max(16px,env(safe-area-inset-left));background:linear-gradient(var(--lg-navy),transparent)}
+.stand small{font-size:11px;letter-spacing:.11em}
+.stand strong{display:block;font:italic 900 clamp(22px,3.8vw,42px)/1.1 Arial,sans-serif;letter-spacing:-.03em;text-transform:uppercase}
+.stand button{color:inherit;background:color-mix(in srgb,var(--lg-navy) 83%,transparent);pointer-events:auto;font:inherit;border:1px solid color-mix(in srgb,currentColor 40%,transparent);min-height:48px;min-width:48px;border-radius:26px;cursor:pointer}
+.stand footer{text-align:center;bottom:0;padding:52px 10px max(12px,env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--lg-navy))}
+.stand footer div,.score div{justify-content:center}
+.stand footer button{padding:10px 24px;background:var(--lg-cream);color:var(--lg-navy)}
+.stand footer button:active{transform:scale(.94)}
+.stand p{margin:0 auto 12px;font-size:clamp(15px,2vw,21px)}
+.score{text-align:center;top:10px;left:50%;width:310px;transform:translateX(-50%)}
+.score span,.score b{font-size:14px;min-width:60px;border-radius:6px;padding:8px;background:color-mix(in srgb,var(--lg-navy) 86%,transparent)}
+.score div{margin:5px 0 7px;gap:4px}
+.score b{padding:4px 10px}
+.score span[data-lit=now]{background:var(--lg-cream);color:var(--lg-navy);text-shadow:none}
+.score span[data-lit=hit]{background:var(--team,var(--lg-navy))}
+@media(max-width:680px){.score{top:calc(79px + env(safe-area-inset-top))}.stand header{padding-inline:10px}.stand header small{font-size:9px}.stand footer small{letter-spacing:0}.stand footer button{padding-inline:15px}}
+@media(max-height:400px) and (max-width:680px){.score{top:59px}.score small{display:none}.stand header{padding-block:5px 20px}.stand header strong{font-size:18px}}

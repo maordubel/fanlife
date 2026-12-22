@@ -33,3 +33,7 @@ The Worker’s dossier, wall and floodlight language informs the compact fact ca
 - In the print room, give the player a sheet, a bag and a row to supply. Slice across the dotted line, sweep loose paper into the bag and seal it. The five rows are distribution targets, never a claim about historical attendance. Keep the saved paper reveal in the stand.
 - In the stand, give the supporter the drum. Centre and rim have distinct sounds. A rising hand calls the crowd. The pulse follows a contracting ring. Keep the referee, match events and score independent of performance.
 - Preserve direct manipulation and a keyboard path (1, 2, 3 with focus). Keep a still camera for reduced motion. Check the first touch, an interrupted gesture, the outcome, replay and the next story beat on both pilot clubs when revising a scene.
+
+### Tel Aviv • Lead the Stand
+
+The Tel Aviv drum overrides the general rising-hand exercise. The stand goes quiet and the player answers three four-beat calls. Show the drum skin, the rim and the stand in one frame. Use Space for the centre and Enter for the rim. Keep each response tied to the same four notes the crowd just played. A missed phrase never changes the match. Do not assign this fictional dusk ground to a named historical fixture as documentary evidence. The generated backplate in public/life/terrace/stand.webp is artwork for Tel Aviv only. Never reuse its colours in Athens. The foreground drum, sticks, cloth and paper run in Three.js. This scene does not simulate the match or the people in the backdrop.
