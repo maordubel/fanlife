@@ -1,0 +1,46 @@
+{
+ "frames": [
+  {
+   "name": "street",
+   "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=16:30",
+   "screen": 3,
+   "js": "({x: 27.8, z: -14, heading: Math.PI})",
+   "wait": 15000,
+   "ui": false
+  },
+  {
+   "name": "corner",
+   "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=16:30",
+   "screen": 3,
+   "js": "({x: 27.8, z: -52, heading: Math.PI})",
+   "wait": 15000,
+   "ui": false
+  },
+  {
+   "name": "opening",
+   "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=16:30",
+   "screen": 3,
+   "js": "({x: 27.8, z: 0.7, heading: Math.PI})",
+   "wait": 15000
+  },
+  {
+   "name": "street-desk",
+   "query": "club=hapoel-tel-aviv&city=1&clock=16:30",
+   "screen": 1,
+   "js": "({x: 27.8, z: -14, heading: Math.PI})",
+   "wait": 12000,
+   "ui": false,
+   "w": 1366,
+   "h": 768
+  },
+  {
+   "name": "opening-desk",
+   "query": "club=hapoel-tel-aviv&city=1&clock=16:30",
+   "screen": 1,
+   "js": "({x: 27.8, z: 0.7, heading: Math.PI})",
+   "wait": 12000,
+   "w": 1366,
+   "h": 768
+  }
+ ]
+}
