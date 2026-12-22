@@ -2353,7 +2353,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
           guideRef.current = gs.g; for (const ge of gs.ev) guideEv.current(ge)
           const ed = edgeRef.current
           if (ed && fno % 3 === 0) { const pr = gt && gd !== null && gd > 10 && !(level.hood?.home && roomAt(level.hood.home, sim.x, sim.z)) ? stage.project(gt.x, 1.7, gt.z) : null, box = ed.parentElement?.getBoundingClientRect()
-            const at = pr && box ? edgeAt({x: pr.x, y: pr.y, behind: !pr.visible}, box.width, box.height, 34) : null
+            const up = 96, low = 104, at0 = pr && box ? edgeAt({x: pr.x, y: pr.y - up, behind: !pr.visible}, box.width, box.height - up - low, 48) : null, at = at0 && {...at0, y: at0.y + up} // (between the mission card and the pill)
             ed.dataset.on = at ? 'true' : 'false'
             if (at) { ed.style.transform = `translate(${Math.round(at.x)}px, ${Math.round(at.y)}px)`; (ed.firstElementChild as HTMLElement | null)?.style.setProperty('transform', `rotate(${at.angle}rad)`)
               const lb = ed.lastElementChild as HTMLElement | null; if (lb) lb.textContent = st0 || !fm ? hoodWord('guide.edge.step', {m: String(Math.round(gd!))}) : hoodWord('guide.edge', {who: namesRef.current[fm.giver] ?? hoodWord(`hood.who.${fm.giver}`), m: String(Math.round(gd!))}) } } }
@@ -2372,7 +2372,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
         }
         // the prompt stands beside the person in reach; for a thing, just ahead of him, where his hand is
         { const el = hud.use.current
-          if (el) { const q = np ? personNear(run) : null, ux = q ? q.x : sim.x + Math.sin(sim.heading) * 0.8, uz = q ? q.z : sim.z + Math.cos(sim.heading) * 0.8
+          if (el) { const near = np ? personNear(run) : null, q = near && (stage.personAt(near.id) ?? near), ux = q ? q.x : sim.x + Math.sin(sim.heading) * 0.8, uz = q ? q.z : sim.z + Math.cos(sim.heading) * 0.8
             const pr = stage.project(ux, q ? 1.95 : 1.35, uz), box = el.parentElement?.getBoundingClientRect(), at = box && camRef.current !== 'eyes' ? promptAt(pr, box.width, box.height) : null
             el.dataset.at = at ? 'thing' : 'rest'; if (at) el.style.transform = `translate(${Math.round(at.x)}px, ${Math.round(at.y)}px)` } }
         const by = !!ambRef.current && !np && ballYours(ambRef.current, sim)
@@ -2994,7 +2994,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
       <div style={{display: 'contents', visibility: photoMode ? 'hidden' : undefined}} data-life="hood-hud-wrap">
       <Hud
         opening={openingShows({since: openAt.current, now: openAt.current === null ? 0 : performance.now(), live: false, screen})} w={w} refs={hud} hidden={screen !== 'playing' || !!world} touch={touch} cam={cam} sprintOn={sprintOn} ride={discoverCity && !insideRef.current ? {mode: rideMode.current, onNext: () => { const all = rides(streetYear), i = all.indexOf(rideMode.current); rideMode.current = all[(i + 1) % all.length]!; refreshRide(n => n + 1) }} : undefined} ghost={coach && ghost && !pgView} onCoachOk={() => setCoach(false)} learn={!!hint && hint.step === 'walk' && !hintLater.current}
-        title={active ? w(job!.titleKey) : undefined} steps={active ? {n: objIx - job!.from + 1, of: job!.steps} : null} kicker={kicker} objective={objective} free={!active} hasTarget={!!hudTarget(run, waypoint, tracked ? focus!.giver : null)} onNotebook={whatNowTap}
+        title={active ? w(job!.titleKey) : undefined} steps={active ? {n: objIx - job!.from + 1, of: job!.steps} : null} kicker={active && !openNight ? '' : kicker} objective={objective} free={!active} hasTarget={!!hudTarget(run, waypoint, tracked ? focus!.giver : null)} onNotebook={whatNowTap}
         place={placeName} banner={banner} near={hudNear} cash={play.state.money} stickAt={stickAt}
         onMap={() => go({t: 'open', to: 'map'})} onPause={() => { persist(); go({t: 'open', to: 'pause'}) }} onBag={() => go({t: 'open', to: 'bag'})} onCam={() => setCam(c => c === 'chase' ? 'eyes' : 'chase')}
         onTalk={() => { act.current = true }} onSprint={setSprintOn} onTable={!play.plan && tableOpenFor(play.state, aheadOf(play.state)) ? () => setTableOn(true) : undefined}

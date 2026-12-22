@@ -3,7 +3,7 @@
  * The list is scripts/qa/life-frames.json; changing it on a branch films it ("LIFE frames"), and the pictures land on the
  * branch `life-frames/<branch>` and as an artifact.
  *
- * One frame: {name, query, w?, h?, screen?, dpr?, js?, wait?, ui?, lang?, play?, talk?}
+ * One frame: {name, query, w?, h?, screen?, dpr?, js?, wait?, ui?, free?, start?, lang?, play?, open?, talk?}
  *   query   what follows /qa/life-world? (club, chapter, clock, quality …)
  *   screen  the screen's own pixels per CSS pixel (3 on an iPhone); dpr: what the game is told, when it must differ
  *   js      an expression run in the page that returns {x, z, heading}: where he stands (H is window.__hood)
@@ -13,6 +13,9 @@
  *           ({who, key} · {conv, branch} · {comp}: window.__hoodSay; left out, the street opens it by itself), `n` frames at the most,
  *           `pick` the answer taken each time one is asked. report.json gets, per frame, the words on the glass and the share it covers
  *   ui      false hides everything over the picture
+ *   start   'title' stays on the game's title (the street is played otherwise)
+ *   open    a selector pressed at the end (the map, the bag)
+ *   free    false keeps a conversation that opened by itself (it is closed otherwise, because it turns the lens)
  * The sharpness governor is pinned: a software renderer's frame times say nothing about a phone's.
  */
 import {spawn} from 'node:child_process'
@@ -65,6 +68,8 @@ try {
       const old = !(await look())?.ix
       if (old) await sleep(5000)
       await land()
+      // the first picture after a change can be the one before it (the renderer is a beat behind): thrown away
+      await page.screenshot({timeout: 300000}); await land()
       const shot = await page.screenshot({path: path.join(out, `${f.name}-${String(i + 1).padStart(2, '0')}.png`), timeout: 300000}), now = await look(); if (!now) break
       imgs.push(shot.toString('base64')); rows.push(now)
       if (now.answers.length) await ev(n => { const c = document.querySelectorAll('[data-role]'); c[Math.min(n, c.length - 1)]?.click() }, t.pick?.[asked++] ?? 0)
@@ -90,7 +95,7 @@ try {
     page.on('pageerror', e => errors.push(String(e).slice(0, 300)))
     const ev = (fn, a) => page.evaluate(fn, a).catch(e => { errors.push(String(e).slice(0, 200)); return null })
     try {
-      await page.goto(`${base}/qa/life-world?start=play&filmrate=0&${f.query}`, {waitUntil: 'domcontentloaded', timeout: 300000})
+      await page.goto(`${base}/qa/life-world?start=${f.start ?? 'play'}&filmrate=0&${f.query}`, {waitUntil: 'domcontentloaded', timeout: 300000})
       await page.waitForFunction(() => !!window.__hood && !!window.__hoodShell, null, {timeout: 600000, polling: 1000})
       // the picture is up (the software renderer takes minutes on a desk): the stage reports, and the opening screen has gone
       await page.waitForFunction(() => !!window.__hoodGl && ![...document.querySelectorAll('[role="status"][class*="lgBoot"]')].some(e => getComputedStyle(e).opacity !== '0'), null, {timeout: 900000, polling: 1500})
@@ -115,7 +120,7 @@ try {
         await sleep(1600)
       }
       await ev(() => document.querySelector('[class*="coach"] button')?.click())
-      for (let k = 0; !f.play && k < 40; k++) {
+      for (let k = 0; !f.play && !f.start && k < 40; k++) {
         const o = await ev(() => ({sc: window.__hoodShell.screen, over: !!document.querySelector('[data-life="hood-talk"], [role="dialog"]:not([data-life="report-panel"])')}))
         if (o?.sc === 'playing' && !o.over) break
         await ev(() => { [...document.querySelectorAll('button')].filter(b => b.offsetParent).find(b => /not now|continue|got it|skip|carry on|walk on|back to the street|later|close|resume/i.test(b.textContent || ''))?.click()
@@ -133,6 +138,7 @@ try {
       if (f.free !== false && !f.play && !f.talk) for (let k = 0; k < 4 && await ev(() => !!document.querySelector('[data-life="hood-talk"]')); k++) { await page.keyboard.press('Escape'); await sleep(1500) }
       if (f.ui === false) await page.addStyleTag({content: 'body *:not(:has(canvas)):not(canvas){visibility:hidden!important}'})
       if (f.talk) { const talk = await filmTalk(page, ev, f), state = talk.length ? undefined : await ev(() => ({screen: window.__hoodShell.screen, boxes: [...document.querySelectorAll('[role="dialog"]')].map(b => (b.dataset.life ?? '') + ' ' + (b.textContent ?? '').slice(0, 120))})); if (!talk.length) await page.screenshot({path: path.join(out, `${f.name}-stuck.png`), timeout: 300000}).catch(() => {}); rep.push({name: f.name, lang: f.lang, talk, state, errors}); return }
+      if (f.open) { await ev(s => document.querySelector(s)?.click(), f.open); await sleep(8000) }
       await page.screenshot({path: path.join(out, `${f.name}.png`), timeout: 300000})
       const info = await ev(() => { const c = [...document.querySelectorAll('canvas')].sort((a, b) => b.width * b.height - a.width * a.height)[0], s = window.__hood.sim; return {canvas: c && [c.width, c.height], at: {x: s.x, z: s.z, heading: s.heading}, gl: window.__hoodGl?.()} })
       rep.push({...f, ...info, errors})

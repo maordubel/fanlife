@@ -319,7 +319,7 @@ button.thing:active, .iconBtn:active, .pause:active, .mapBtn:active { transform:
   .pause { inline-size: 52px; block-size: 52px; }
   .hud kbd { position: absolute; z-index: 3; display: grid; place-items: center; min-inline-size: 22px; block-size: 22px; padding-inline: 5px; border-radius: 5px; background: var(--lg-cream); color: var(--lg-navy); box-shadow: 0 2px 5px color-mix(in srgb, var(--life-scene-black) 45%, transparent); font-family: var(--lg-body); font-weight: 700; font-style: normal; font-size: .75rem; line-height: 1; text-transform: none; }
   .mapBtn > kbd { inset-block-end: 6px; inset-inline-end: 4px; }
-  .pause > kbd { inset-block-end: -2px; inset-inline-end: -8px; }
+  .pause > kbd { inset-block-end: -4px; inset-inline-end: -14px; }
   .act > kbd { inset-block-start: -5px; inset-inline-end: -3px; }
   .use > button > kbd { position: static; flex: none; min-inline-size: 26px; block-size: 26px; }
   .use > button > i { display: none; }

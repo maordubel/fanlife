@@ -137,7 +137,7 @@ export function Hud(p: HudProps) {
           <div className={ui.head}>
             <Wordmark className={ui.mark} />
             <b className={ui.clock} ref={refs.clock} aria-label={w('hood.hud.time')}>17:40</b>
-            <div className={ui.titles}><p className={ui.title} data-long={!p.title}>{p.title ?? p.kicker}</p>{p.title && <p className={ui.sub}>{p.kicker}</p>}</div>
+            <div className={ui.titles}><p className={ui.title} data-long={!p.title}>{p.title ?? p.kicker}</p>{p.title && p.kicker && <p className={ui.sub}>{p.kicker}</p>}</div>
             {p.title && way}
             {p.onCut && <button type="button" className={ui.cut + ' min-h-tap'} onClick={p.onCut} aria-label={w('hood.hud.cut.label')} data-life="hood-cut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l7 7-7 7M12 5l7 7-7 7" /></svg><span>{w('hood.hud.cut')}</span></button>}
           </div>

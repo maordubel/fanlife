@@ -6,7 +6,7 @@
 .root {
   --navy: var(--life-scene-navy); --navy-2: var(--life-scene-navy-raised); --cream: var(--life-scene-cream);
   --dim: color-mix(in srgb, var(--cream) 78%, transparent); --line: color-mix(in srgb, var(--cream) 16%, transparent);
-  --head: 'Oswald', 'Weekly Greek Caps', 'Life Hebrew Head', Impact, 'Arial Narrow', sans-serif; --body: var(--mag-body, system-ui, sans-serif);
+  --head: 'Life Latin Head', 'Weekly Greek Caps', 'Life Hebrew Head', Impact, 'Arial Narrow', sans-serif; --body: var(--mag-body, system-ui, sans-serif);
   --glow: color-mix(in srgb, var(--club) 55%, transparent); --ease: cubic-bezier(.2, .8, .2, 1);
   position: relative; min-block-size: 100dvh; display: grid; grid-template-rows: auto 1fr auto; gap: 8px; overflow: hidden;
   padding: calc(12px + env(safe-area-inset-top, 0px)) 16px calc(16px + env(safe-area-inset-bottom, 0px));

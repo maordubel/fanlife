@@ -43,8 +43,8 @@ export async function paintEndCard(o: {format: Format; line: string; ask: string
   if (!ctx) return null
   const paper = token('--life-scene-awning-cream', END_CARD_INK.paper), ink = token('--life-scene-navy', END_CARD_INK.ink), accent = o.accent || token('--life-scene-car-red', END_CARD_INK.accent)
   // the signboard's face in every script: the same stack as the game's heads
-  const HEAD = `'Oswald', 'Weekly Greek Caps', 'Life Hebrew Head', 'Arial Narrow', sans-serif`, BODY = `'Heebo', 'Noto Sans', system-ui, sans-serif`
-  await Promise.all(["600 60px 'Oswald'", "800 60px 'Weekly Greek Caps'", "800 60px 'Life Hebrew Head'"].map(f => document.fonts?.load(f, o.line + o.ask).catch(() => null)))
+  const HEAD = `'Life Latin Head', 'Weekly Greek Caps', 'Life Hebrew Head', 'Arial Narrow', sans-serif`, BODY = `'Heebo', 'Noto Sans', system-ui, sans-serif`
+  await Promise.all(["800 60px 'Life Latin Head'", "800 60px 'Weekly Greek Caps'", "800 60px 'Life Hebrew Head'"].map(f => document.fonts?.load(f, o.line + o.ask).catch(() => null)))
   if (o.page) {
     const img = new Image(); img.src = o.page
     await img.decode().catch(() => null)
