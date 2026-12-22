@@ -42,6 +42,8 @@ const LEANS = new Set(('a an the of in on at to by for with from into onto over 
   + 'ο η το οι τα του της των τον την τους τις ένας μια ένα σε στο στη στον στην στα στις στους με από για χωρίς πριν μετά και ή αλλά ότι που πως αν να θα δεν μην είναι ήταν μου σου μας σας όπως σαν κάθε').split(' '))
 /** words that open a new breath: a break may come before one */
 const OPENS = new Set('and but or so because when while if until before after where who that which with without from into in on at to for like between behind than as כי אבל או אם כש עד עם בלי לפני אחרי בין ליד מול כמו על και αλλά ή γιατί όταν αν που να με χωρίς από σε στο στη στον στην πριν μετά για σαν'.split(' '))
+/** a line not rewritten yet may run a word over sooner than leave its tail in a bubble of its own; still two short lines on a phone */
+export const snug = (s: string): boolean => fits(s) || (wordsOf(s) <= SPEECH.words + 1 && plain(s).length <= 54)
 const CLOSERS = /^(?:it|you|they|this|that|these|those|is|was|not|can|do|did|does|all|any|some|how|what|אותי|אתה|אני|זה|לא|יש|אין|יותר|כבר|הוא|היא|הם|אותך)$/
 const bare = (w: string): string => w.toLowerCase().replace(/[^\p{L}\p{N}’']/gu, '')
 /** a long line as beats: by its sentences, then its commas and dashes, then where a person would breathe; no word lost. A line with no
@@ -50,7 +52,7 @@ export function splitLine(text: string): string[] {
   const t = text.trim(); if (!t) return []
   const out: string[] = []
   const cut = (s: string): string[] => {
-    if (fits(s)) return [s]
+    if (snug(s)) return [s]
     const mid = s.length / 2
     let at = -1, best = Infinity
     for (const m of s.matchAll(/\s+(?:[–—-]\s+)?/g)) {

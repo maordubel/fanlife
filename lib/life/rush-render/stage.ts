@@ -2355,14 +2355,21 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
             const near1 = Math.min(dR, child ? 1 : 0.92), fx = hx + ax * near1, fz = hz + az * near1
             const his = shot === 'close', sx = his ? hx : fx, sy = his ? hh : talkFace.y, sz = his ? hz : fz, ex = his ? fx : hx, ez = his ? fz : hz, sgn = his ? 1 : -1
             const tall = his ? (child ? MEDIUM.child : MEDIUM.adult) : MEDIUM.adult, side = his || !child ? MEDIUM.side.adult : MEDIUM.side.child, y = his ? sy + (child ? 0.2 : 0.04) : child ? hh + 0.1 : sy - 0.02
-            const tries: [number, number][] = []
-            for (const k of [1, 0.8, 0.6]) for (const sg of [pref, -pref]) tries.push([ex + sgn * ax * MEDIUM.back * k + px * sg * side, ez + sgn * az * MEDIUM.back * k + pz * sg * side])
-            // no room behind him: from the side, then half in front of the face
-            for (const r of [2.1, 1.6]) for (const q of [0.25, -0.5]) for (const sg of [pref, -pref]) tries.push([sx + sgn * ax * r * q + px * sg * r, sz + sgn * az * r * q + pz * sg * r])
-            for (const [x, z] of tries) if (free(x, z)) { talkWant.set(x, y, z); hit = true; break }
+            // hard: inside something, through a wall of the flat, or something across his face. Soft: a post or a corner near the glass
+            const near0 = (x: number, z: number, m: number) => level.blocks.some(b => x > b.x0 - m && x < b.x1 + m && z > b.z0 - m && z < b.z1 + m)
+            let best = Infinity
+            const look = (x: number, z: number, cost: number) => {
+              if (cost >= best || near0(x, z, 0.12) || (hmT && (!roomAt(hmT, x, z) || x > hmT.wallX - 0.3))) return
+              if (blocked(sx, sy, sz, x, y, z) || blocked(x, y, z, sx, sy, sz)) return
+              const c = cost + (near0(x, z, 0.45) ? 0.6 : 0)
+              if (c < best) { best = c; talkWant.set(x, y, z); hit = true }
+            }
+            for (const [i, k] of [1, 0.8, 0.6].entries()) for (const sg of [pref, -pref]) look(ex + sgn * ax * MEDIUM.back * k + px * sg * side, ez + sgn * az * MEDIUM.back * k + pz * sg * side, i * 0.3 + (sg === pref ? 0 : 0.1))
+            // no room behind him: from the side of the face, half in front of it, nearer and nearer
+            for (const [i, r] of [1.9, 1.4, 1].entries()) for (const sg of [pref, -pref]) look(sx + sgn * ax * r * 0.7 + px * sg * r * 0.72, sz + sgn * az * r * 0.7 + pz * sg * r * 0.72, 1 + i * 0.3)
             if (hit) {
               const d = talkWant.distanceTo(tmp.set(sx, sy, sz))
-              talkFov = Math.max(20, Math.min(58, THREE.MathUtils.radToDeg(2 * Math.atan(tall / 2 / d)))); talkAim.set(sx, sy + 0.06, sz)
+              talkFov = Math.max(20, Math.min(70, THREE.MathUtils.radToDeg(2 * Math.atan(tall / 2 / d)))); talkAim.set(sx, sy + 0.06, sz)
               talkPos.copy(talkWant); talkLook.copy(talkAim)
             }
             talkMed = hit

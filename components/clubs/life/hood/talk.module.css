@@ -9,21 +9,28 @@
 .on:focus-visible { outline: 3px solid var(--lg-cream); outline-offset: -8px; }
 .air { position: absolute; inset: 0; pointer-events: none; }
 
+/* a remark in the street: the same bubble, smaller, over whoever let it fall; the game goes on */
+.remark { position: absolute; inset: 0 auto auto 0; --say: calc(.9375rem * var(--hud-scale, 1)); transition: opacity .2s; }
+.remark .bubble { position: relative; }
+.remark .words { padding: 7px 13px 8px; max-inline-size: min(13.5rem, 58vw); }
+
 /* ───── one bubble ───── */
 /* (the frame loop writes physical pixels from the picture's own corner, so the anchor is physical in either reading direction) */
-.bubble, .chant { position: absolute; inset-block-start: 0; left: 0; will-change: transform; }
+.bubble, .chant { position: absolute; inset: 0 auto auto 0; will-change: transform; }
 .bubble { --fill: var(--lg-paper); --edge: var(--lg-ink); --word: var(--lg-ink); --hard: var(--lg-paper-accent, var(--lg-ink)); --w: 2.25; }
 .bubble[data-ink='side'] { --edge: var(--lg-club); }
 .bubble[data-ink='hero'] { --fill: var(--lg-club); --edge: var(--lg-paper); --word: var(--lg-on-hot, var(--lg-on-accent)); --hard: var(--lg-on-hot, var(--lg-on-accent)); }
 .pop { position: relative; display: flex; align-items: center; gap: 0; transform-origin: 50% 100%; animation: pop .15s cubic-bezier(.2, 1.5, .4, 1) both; filter: drop-shadow(0 6px 10px color-mix(in srgb, var(--life-scene-black) 34%, transparent)); }
 .bubble[data-slot='top-l'] .pop { transform-origin: 86% 100%; } .bubble[data-slot='top-r'] .pop { transform-origin: 14% 100%; }
 .bubble[data-slot='left'] .pop, .bubble[data-slot='dock-r'] .pop { transform-origin: 100% 60%; } .bubble[data-slot='right'] .pop, .bubble[data-slot='dock-l'] .pop { transform-origin: 0 60%; }
-.shape { position: absolute; inset-block-start: 0; left: 0; overflow: visible; pointer-events: none; }
-.tail { position: absolute; inset-block-start: 0; left: 0; overflow: visible; transform-origin: 0 0; pointer-events: none; }
+.shape { position: absolute; inset: 0 auto auto 0; overflow: visible; pointer-events: none; }
+.tail { position: absolute; inset: 0 auto auto 0; overflow: visible; transform-origin: 0 0; pointer-events: none; }
 .fill { fill: var(--fill); }
 .edge { fill: none; stroke: var(--edge); stroke-width: var(--w); stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .words { position: relative; display: flex; align-items: center; gap: 10px; inline-size: max-content; max-inline-size: min(15.5rem, 64vw); min-inline-size: 3.25rem; padding: 11px 17px 12px; }
 .words p { position: relative; }
+/* a word here is a box of its own, so a line has no letters to read its direction from: it takes the language's, never a guess */
+.talk .words p, .talk .words p *, .talk .chant p, .talk .chant p *, .remark .words p, .remark .words p * { unicode-bidi: isolate; direction: inherit; }
 .words p, .chant p { margin: 0; color: var(--word); font-family: var(--lg-body); font-weight: 600; font-size: var(--say); line-height: 1.2; text-align: center; text-wrap: balance; flex: 1; }
 .word { display: inline-block; white-space: nowrap; }
 .group { animation: land .15s var(--lg-ease) both; animation-delay: var(--at, 40ms); }

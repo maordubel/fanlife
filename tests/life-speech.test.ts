@@ -9,7 +9,7 @@ import {DATA} from '@/lib/life/hood/story/drama/worker-talks.gen'
 import {SPEECH_WORDS} from '@/lib/life/hood/speech/words'
 import {ANSWERS, PASSES, STAGED, STAND_TALKS} from '@/lib/life/hood/speech/staged'
 import {backlog} from '@/lib/life/hood/speech/audit'
-import {beatsOf, fits, groupsOf, onGlass, paceMs, plain, runMs, SPEECH, splitLine, wordsOf} from '@/lib/life/hood/speech/speech'
+import {beatsOf, fits, groupsOf, onGlass, paceMs, plain, runMs, snug, SPEECH, splitLine, wordsOf} from '@/lib/life/hood/speech/speech'
 import {balloon, headRect, place, type Mouth, type Rect} from '@/lib/life/hood/speech/balloon'
 import {cutTo, type Lens} from '@/lib/life/hood/speech/view'
 import {sceneOf, seen, tellerSays} from '@/lib/life/hood/speech/teller'
@@ -50,7 +50,7 @@ describe('LIFE · speech: a line is said, not read (rule life-speech)', () => {
   })
   it('a line that is not rewritten yet is still said in beats, with no word lost', () => {
     for (const v of Object.values({...HOOD_WORDS, ...STORY_WORDS, ...DATA.words}).filter(v => v.length > 40).slice(0, 4000)) {
-      const p = splitLine(v); expect(p.join(' ').replace(/\s+/g, ' ')).toBe(v.trim().replace(/\s+/g, ' ')); for (const s of p) expect(fits(s) || !/\s/.test(s), s).toBe(true)
+      const p = splitLine(v); expect(p.join(' ').replace(/\s+/g, ' ')).toBe(v.trim().replace(/\s+/g, ' ')); for (const s of p) expect(snug(s) || !/\s/.test(s), s).toBe(true)
     }
     expect(beatsOf('dad', '“Two tickets on the table. Count them. Two. You’re coming with me today.”').map(b => b.text)).toEqual(['Two tickets on the table.', 'Count them. Two.', 'You’re coming with me today.'])
     expect(beatsOf('n', 'A door.')[0]!.as).toBe('aside')
@@ -104,7 +104,8 @@ describe('LIFE · speech: the bubble', () => {
     expect(tellerSays(talk, word, null)).toEqual([['dad', 'x']]); expect(seen('He folds the paper in half.')).toBe(true); expect(seen('She takes something out of her purse, puts it in your palm.')).toBe(false)
   })
   it('a line breaks where a person breathes, never on a preposition', () => {
-    expect(splitLine("You'd vanish between people's legs in two seconds.")).toEqual(["You'd vanish between people's legs", 'in two seconds.'])
+    expect(splitLine("You'd vanish between people's legs in two seconds.")).toEqual(["You'd vanish between people's legs in two seconds."])
+    expect(splitLine('Before the match it is already clear that two scoreboards matter tonight.').every(p => p.split(' ').length > 2)).toBe(true)
     expect(splitLine('He stubs the cigarette out in the ashtray and rests the paper on his knee.')).toEqual(['He stubs the cigarette out in the ashtray', 'and rests the paper on his knee.'])
     for (const t of Object.values(DATA.words)) { const ps = splitLine(t); ps.slice(0, -1).forEach(p => expect(p, t).not.toMatch(/(^|\s)(the|a|an|of|in|to|with|between|and|your|his|her)$/i)) }
   })

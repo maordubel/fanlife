@@ -32,5 +32,8 @@ export const TALK_AT: Readonly<Record<string, Spot | null>> = {
 export const spotOf = (conv: string, giver: string): string | null => (conv in TALK_AT ? TALK_AT[conv]! : giver)
 /** is he standing where it is said. In a room of the flat he also hears what may be said anywhere in it */
 export const saidHere = (spot: string | null, here: string): boolean => spot !== null && (spot === here || (spot === 'at:home' && here.startsWith('at:home:')))
+/** the conversations held on a telephone: whoever is at the other end is heard, never seen, even when he also stands in the street */
+const PHONE: ReadonlySet<string> = new Set(['phone-1990', 'uc-phone-1990', 't-call-home', 'u-cancel', 'c10-call', 'c10-callback', 'p-report-phone', 'f-walk-phone', 'i-call', 'i-call-now', 'x-call'])
+export const onPhone = (lineKey: string): boolean => lineKey.startsWith('wk.') && PHONE.has(lineKey.slice(3).split('|')[0]!)
 /** one conversation a day at a place: the flat's rooms are one place */
 export const placeKey = (who: string): string => (who.startsWith('at:home:') ? 'at:home' : who)

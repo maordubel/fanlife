@@ -8,6 +8,7 @@ import {useCallback, useEffect, useMemo, useRef, useState, type CSSProperties} f
 import {actionFor} from '@/lib/life/hood/district/actions'
 import {ObjectAction} from './ObjectAction'
 import {MINOR_CHOICE, type TalkNode} from '@/lib/life/hood/talk'
+import {onPhone} from '@/lib/life/hood/speech/where'
 import {headRect, place, type Mouth, type Rect, type Slot} from '@/lib/life/hood/speech/balloon'
 import {ANSWERS, PASSES, stagedBeats} from '@/lib/life/hood/speech/staged'
 import {beatsOf, nextIn, onGlass, paceMs, plain, SPEECH, type Act, type Beat} from '@/lib/life/hood/speech/speech'
@@ -41,7 +42,7 @@ export function Talk({auto = false, narration = false, portrait, face, node, nam
   useHoldLane()
   const line = w(node.line), staged = stagedBeats(node.line), speaker = node.speaker ?? (narration ? 'n' : node.who)
   const say = useCallback((b: Beat) => b.key ? w(b.key) : b.text ?? '', [w])
-  const own = useMemo<readonly Beat[]>(() => staged ?? beatsOf(speaker, line), [staged, speaker, line])
+  const own = useMemo<readonly Beat[]>(() => staged ?? beatsOf(speaker, line).map(q => q.who !== 'hero' && q.who !== 'n' && onPhone(node.line) ? {...q, as: 'phone' as const} : q), [staged, speaker, line, node.line])
   const choices = node.choices ?? []
   // his answer is said, and answered, before it takes effect: the run of beats that follows a pick
   const [answer, setAnswer] = useState<{i: number; beats: readonly Beat[]; act?: Act} | null>(null), beats = answer?.beats ?? own
@@ -103,7 +104,7 @@ export function Talk({auto = false, narration = false, portrait, face, node, nam
         const size = {w: bx.el.offsetWidth, h: bx.el.offsetHeight}
         if (q.as === 'chant') { const top = heads.length ? Math.min(...heads.map(m => headRect(m).y)) : view.h * 0.5; bx.el.style.transform = `translate(${Math.round((view.w - size.w) / 2)}px, ${Math.round(Math.max(cs.t + 34, Math.min(view.h * 0.3, top - size.h - 120)))}px)`; continue }
         if (q.as === 'aside') { bx.el.style.transform = `translate(${Math.round((view.w - size.w) / 2)}px, ${Math.round(view.h - safe.b - size.h)}px)`; taken.push({x: (view.w - size.w) / 2, y: view.h - safe.b - size.h, ...size}); continue }
-        const p = place({mouth: mouths[q.who] ?? null, size, view, safe, heads, bodies: mouths.hero ? [mouths.hero] : [], taken, last: bx.slot, hero: q.who === 'hero', ...(q.as === 'thought' ? {gap: 34} : {})})
+        const p = place({mouth: q.as === 'phone' ? null : mouths[q.who] ?? null, size, view, safe, heads, bodies: mouths.hero ? [mouths.hero] : [], taken, last: bx.slot, hero: q.who === 'hero', ...(q.as === 'thought' ? {gap: 34} : {})})
         taken.push({x: p.x, y: p.y, ...size})
         bx.el.style.transform = `translate(${Math.round(p.x)}px, ${Math.round(p.y)}px)`
         // a voice is put on the edge (with its face) or taken off it only once it has settled there: a lens on its way in never flips it
@@ -160,7 +161,7 @@ export function Talk({auto = false, narration = false, portrait, face, node, nam
       <button type="button" className={css.on + ' min-h-tap'} data-face={!!face} aria-label={w('hood.talk.tap')} onPointerDown={down} onPointerUp={() => { long.current = up() }} onPointerCancel={() => { long.current = up() }} onPointerLeave={() => { up() }}
         onClick={() => { if (long.current) { long.current = false; return } next() }} />
       <div className={css.air} dir={langDir(screenLang())}>
-        {shown.map(k => { const b = beats[k]!, id = run + k, voice = b.as ?? 'talk', docked = (docks[id] ?? !at?.(b.who)) && b.who !== 'crowd' && b.who !== 'n' && b.who !== 'radio' && voice !== 'aside' && voice !== 'thought'
+        {shown.map(k => { const b = beats[k]!, id = run + k, voice = b.as ?? 'talk', docked = (voice === 'phone' || (docks[id] ?? !at?.(b.who))) && b.who !== 'crowd' && b.who !== 'n' && b.who !== 'radio' && voice !== 'aside' && voice !== 'thought'
           const f = docked ? faceOf ? faceOf(b.who) : b.who === speaker ? face ?? null : null : null
           const nm = b.who === 'hero' || b.who === 'n' || b.who === 'crowd' || b.who === 'radio' || voice === 'aside' ? null : docked || (k === 0 && !answer) ? (nameOf ? nameOf(b.who) : name) : null
           return <Bubble key={id} id={id} text={say(b)} voice={voice} ink={inkOf(b.who)} name={nm || null} face={f} prop={b.prop} loud={b.loud} cut={b.cut && k < ix}

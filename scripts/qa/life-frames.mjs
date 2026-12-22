@@ -39,7 +39,12 @@ try {
   const filmTalk = async (page, ev, f) => {
     const t = f.talk, rows = [], imgs = []
     // a conversation that opened by itself is not the one asked for
-    if (t.say) for (let k = 0; k < 8 && (await ev(() => !!document.querySelector('[data-life="hood-talk"]'))); k++) { await ev(() => document.querySelector('[data-life="hood-talk"] [data-leave]')?.click()); await sleep(1500) }
+    if (t.say) for (let k = 0, calm = 0; k < 30 && calm < 3; k++) {
+      calm = (await ev(() => { const q = s => document.querySelector(s), box = [...document.querySelectorAll('[role="dialog"]:not([data-life="report-panel"]):not([data-life="hood-talk"])')].at(-1)
+        const bs = box ? [...box.querySelectorAll('button')].filter(b => b.offsetParent) : [], b = q('[data-life="hood-talk"] [data-leave]') ?? q('[class*="lgFilmSkip"]') ?? bs.find(b => b.dataset.primary === 'true') ?? bs.at(-1)
+        b?.click(); return !b && window.__hoodShell.screen === 'playing' })) ? calm + 1 : 0
+      await sleep(1300)
+    }
     await ev(() => { window.__talkStep = {ms: 0} })
     if (t.say) await ev(q => window.__hoodSay?.(q), t.say)
     for (let k = 0; k < 90 && !(await ev(() => !!document.querySelector('[data-life="hood-talk"]'))); k++) await sleep(1000)
@@ -83,6 +88,8 @@ try {
     try {
       await page.goto(`${base}/qa/life-world?start=play&filmrate=0&${f.query}`, {waitUntil: 'domcontentloaded', timeout: 300000})
       await page.waitForFunction(() => !!window.__hood && !!window.__hoodShell, null, {timeout: 600000, polling: 1000})
+      // the picture is up (the software renderer takes minutes on a desk): the stage reports, and the opening screen has gone
+      await page.waitForFunction(() => !!window.__hoodGl && ![...document.querySelectorAll('[role="status"][class*="lgBoot"]')].some(e => getComputedStyle(e).opacity !== '0'), null, {timeout: 900000, polling: 1500})
       await sleep(6000)
       // plays the opening on by its own buttons, in any language, until what the frame is for is on the glass
       for (let k = 0; f.play && k < 90; k++) {
@@ -115,6 +122,8 @@ try {
       }
       if (f.js) await ev(js => { const H = window.__hood, at = new Function('H', `return (${js})`)(H); if (at) { const s = H.sim; s.x = at.x; s.z = at.z; s.vx = 0; s.vz = 0; if (at.heading !== undefined) s.heading = at.heading } }, f.js)
       await sleep(f.wait ?? 9000)
+      // everything that arrived is on the camera: new things are held off it while they compile
+      for (let k = 0, calm = 0; k < 90 && calm < 3; k++) { calm = await ev(() => window.__hoodGl?.()?.warming === false) ? calm + 1 : 0; await sleep(2000) }
       if (f.ui === false) await page.addStyleTag({content: 'body *:not(:has(canvas)):not(canvas){visibility:hidden!important}'})
       if (f.talk) { const talk = await filmTalk(page, ev, f), state = talk.length ? undefined : await ev(() => ({screen: window.__hoodShell.screen, boxes: [...document.querySelectorAll('[role="dialog"]')].map(b => (b.dataset.life ?? '') + ' ' + (b.textContent ?? '').slice(0, 120))})); if (!talk.length) await page.screenshot({path: path.join(out, `${f.name}-stuck.png`), timeout: 300000}).catch(() => {}); rep.push({name: f.name, lang: f.lang, talk, state, errors}); return }
       await page.screenshot({path: path.join(out, `${f.name}.png`), timeout: 300000})

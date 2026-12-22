@@ -30,6 +30,7 @@ LOOK_FIT = {'broadcast': lambda b: 1975 <= b.get('year', 0) <= 1999, 'almanac': 
             'dossier': lambda b: b['facts'].get('contested') or b['facts'].get('myth'),
             'terrace': lambda b: b.get('kind') in ('ultras', 'rivalry', 'away_days'),
             'poster': lambda b: b['facts'].get('hero_number') or b.get('kind') in ('final', 'record'),
+            'papercut': lambda b: bool(b.get('owner_pack')) or b['facts'].get('no_archive'),
             'gazette': lambda b: True}
 
 
