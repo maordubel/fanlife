@@ -17057,15 +17057,25 @@
   }
  ],
  "hi": {
-  "convention": "cast/<id>-hi.glb: the desk's high tier of a body or a look (scripts/life/blender/characters/hi_tier.py): the same 55 bones and rest, the same morph names, node and material names; head, body, clothes and shoes subdivided once, eyes twice and drawn in to a real size; hair one sculpted mass seated on the skull; skin with a 2048 px picture, a pore normal map and an ORM picture (R occlusion, G roughness, B thickness for light through thin skin), metalness 0. A desk loads it for the player and the people with a name; a phone never does.",
+  "convention": "cast/<id>-hi.glb: the high tier of a body or a look (scripts/life/blender/characters/hi_tier.py): the same 55 bones and rest, the same morph names, node and material names; the face shaped (cheeks, jaw, nose, chin, brows), the eyes drawn in to a real size; hair one mass of 16 cut locks fused on the scalp, dark and matt; clothes drawn in to fit with ribbed edges, seams and folds in a normal picture; warm skin with a pore normal map and an ORM picture (R occlusion, G roughness, B thickness), metalness 0. A desk loads it for the player and the people with a name; a phone only for the player.",
   "source": "the shipped CC0 MakeHuman bodies above, plus the CC0 MakeHuman skins at full size (makehuman_system_assets_cc0.zip)",
   "ids": [
    "boy",
-   "look-hta-pogi-8"
+   "look-hta-pogi-12",
+   "look-hta-pogi-15",
+   "look-hta-pogi-18",
+   "look-hta-pogi-6",
+   "look-hta-pogi-8",
+   "look-hta-pogi-adult"
   ],
   "bytes": {
-   "boy": 3874052,
-   "look-hta-pogi-8": 3805048
+   "boy": 3436148,
+   "look-hta-pogi-12": 3489272,
+   "look-hta-pogi-15": 3446548,
+   "look-hta-pogi-18": 3479904,
+   "look-hta-pogi-6": 3402672,
+   "look-hta-pogi-8": 3390160,
+   "look-hta-pogi-adult": 3388468
   }
  }
 }

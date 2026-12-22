@@ -1,6 +1,6 @@
 /**
  * LIFE · the people's high tier (scripts/life/blender/characters, human/kit.ts) and the real bodies beside the lens in the
- * hall (look/standPeople.ts). A desk dresses the player and the people with a name in `<id>-hi.glb`; a phone never loads it.
+ * hall (look/standPeople.ts). A desk dresses the player and the people with a name in `<id>-hi.glb`; a phone loads it for the player alone.
  * The high tier must be the same person on the same skeleton: every bone with the same rest, the same morph names, the
  * same node and material names the game looks up, and the skin as a real material (normal, occlusion, roughness, metal 0).
  */
@@ -46,10 +46,10 @@ describe('the high tier', () => {
       expect(s.pbrMetallicRoughness?.metallicFactor ?? 1, id).toBe(0)
     }
   })
-  it('is a desk\'s only: a phone never asks for it', () => {
+  it('a phone asks for it only for the player', () => {
     const human = src('lib/life/rush-render/human/human.ts')
-    expect(human).toMatch(/loadLook\(look, !x\.lite\)/)
-    expect(human).toMatch(/!x\.lite && o\.hero/)
+    expect(human).toMatch(/loadLook\(look, !x\.lite \|\| !!h\.o\.hero\)/)
+    expect(human).toMatch(/if \(o\.hero\) heroHi/)
   })
 })
 

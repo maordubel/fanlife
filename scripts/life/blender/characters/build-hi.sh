@@ -13,7 +13,7 @@ for id in "${ids[@]}"; do
   [ -s "$CAST/$id-hi.glb" ] && [ -z "${HI_FORCE:-}" ] && { echo "skip $id"; continue; }
   node "$HERE/unpack.mjs" "$CAST/$id.glb" "$WORK/$id.raw.glb"
   "$BLENDER" -b --factory-startup --python-exit-code 1 -P "$HERE/hi_tier.py" -- "$WORK/$id.raw.glb" "$WORK/$id-hi.glb" \
-      --skins "$MH_SKINS" --size "${HI_SIZE:-2048}" --samples "${HI_SAMPLES:-16}" 2>&1 | grep -E '^\[hi\]|Error|Traceback' || true
+      --skins "$MH_SKINS" --size "${HI_SIZE:-1024}" --samples "${HI_SAMPLES:-16}" 2>&1 | grep -E '^\[hi\]|Error|Traceback' || true
   [ -s "$WORK/$id-hi.glb" ] || { echo "::error::$id failed"; continue; }
   (cd "$GT" && node pack-hi.mjs "$WORK/$id-hi.glb" "$CAST/$id-hi.glb")
   rm -f "$WORK/$id.raw.glb" "$WORK/$id-hi.glb"

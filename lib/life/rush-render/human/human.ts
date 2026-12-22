@@ -584,7 +584,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
       if (now) build(h, now)
       else loadChar(id).then(a => build(h, a), () => loadChar(STAND_IN[cast]).then(a => build(h, a), () => { standIn(h) }))
       // on a desk the player's own body comes up to its high tier when it arrives (never waited for), unless a look has him
-      if (!x.lite && o.hero) heroHi(h, cast, id)
+      if (o.hero) heroHi(h, cast, id)
       return root
     },
     recast(fig, cast, patch) {
@@ -598,7 +598,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
       const id = x.lite && !CAST_LITE.includes(cast) ? STAND_IN[cast] : charNow(cast) ? cast : charNow(STAND_IN[cast]) ? STAND_IN[cast] : cast, now = charNow(id)
       if (now) build(h, now)
       else loadChar(id).then(a => { if (h.cast === cast && !h.model) build(h, a) }, () => undefined)
-      if (!x.lite && o.hero) heroHi(h, cast, id)
+      if (o.hero) heroHi(h, cast, id)
       // a body that changed (the boy grew) is dressed again in whatever look he was given
       const lk = looks.get(h); if (lk) loadLook(lk, !x.lite).then(a => { if (!gone && !h.dead && looks.get(h) === lk && h.cast === cast) { strip(h); build(h, a) } }, () => undefined)
     },
@@ -611,7 +611,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
       // otherwise at the next moment nobody sees (a cut, out of the frame, far away: swap.ts, checked in `update`)
       waiting.delete(h)
       // a desk dresses the people with a name in the look's high tier (kit.ts loadLook: the shipped look when it has none)
-      const p = loadLook(look, !x.lite).then(a => { if (gone || h.dead || looks.get(h) !== look) return; if (hidden) { strip(h); build(h, a) } else waiting.set(h, {a, look, at: performance.now() / 1000}) }, () => { looks.delete(h) })
+      const p = loadLook(look, !x.lite || !!h.o.hero).then(a => { if (gone || h.dead || looks.get(h) !== look) return; if (hidden) { strip(h); build(h, a) } else waiting.set(h, {a, look, at: performance.now() / 1000}) }, () => { looks.delete(h) })
       inflight.set(p, h); void p.finally(() => inflight.delete(p))
     },
     unseen(on) { hidden = on },
