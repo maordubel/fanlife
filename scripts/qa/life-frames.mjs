@@ -3,10 +3,15 @@
  * The list is scripts/qa/life-frames.json; changing it on a branch films it ("LIFE frames"), and the pictures land on the
  * branch `life-frames/<branch>` and as an artifact.
  *
- * One frame: {name, query, w?, h?, screen?, dpr?, js?, wait?, ui?}
+ * One frame: {name, query, w?, h?, screen?, dpr?, js?, wait?, ui?, lang?, play?, talk?}
  *   query   what follows /qa/life-world? (club, chapter, clock, quality …)
  *   screen  the screen's own pixels per CSS pixel (3 on an iPhone); dpr: what the game is told, when it must differ
  *   js      an expression run in the page that returns {x, z, heading}: where he stands (H is window.__hood)
+ *   lang    the language of the screen (en, he, el …; en when it is left out)
+ *   play    'talk' · 'choice' · 'act' · 'mission' plays the chapter on by its own buttons until that is on the glass (then `js` places him)
+ *   talk    {say?, n?, pick?}: a conversation filmed beat by beat, `<name>-01.png` … and one sheet of them all. `say` opens it
+ *           ({who, key} · {conv, branch} · {comp}: window.__hoodSay; left out, the street opens it by itself), `n` frames at the most,
+ *           `pick` the answer taken each time one is asked. report.json gets, per frame, the words on the glass and the share it covers
  *   ui      false hides everything over the picture
  * The sharpness governor is pinned: a software renderer's frame times say nothing about a phone's.
  */
@@ -30,15 +35,43 @@ try {
   await lp.goto(base + '/master/login', {waitUntil: 'load'}); await lp.fill('#owner-key', KEY)
   await Promise.all([lp.waitForURL(u => !String(u).includes('/login'), {timeout: 120000}), lp.click('button[type=submit]')])
   const cookies = await login.cookies(); await login.close()
+  /** one conversation, beat by beat. The talk's clock is stepped by hand (Talk.tsx → __talkStep), so every beat is filmed whole */
+  const filmTalk = async (page, ev, f) => {
+    const t = f.talk, rows = [], imgs = []
+    await ev(() => { window.__talkStep = {ms: 0} })
+    if (t.say) await ev(q => window.__hoodSay?.(q), t.say)
+    for (let k = 0; k < 90 && !(await ev(() => !!document.querySelector('[data-life="hood-talk"]'))); k++) await sleep(1000)
+    await sleep(3500)
+    const look = () => ev(() => { const q = document.querySelector('[data-life="hood-talk"]'); if (!q) return null
+      const W = innerWidth, H = innerHeight, rects = [...document.querySelectorAll('[data-life="hood-talk"] :is([data-beat], [data-role], [data-leave], [class*="card"], [class*="choice"]), [class*="lgBars"][data-on="true"] i')].map(e => e.getBoundingClientRect()).filter(b => b.width && b.height)
+      let on = 0, all = 0; for (let y = 3; y < H; y += 6) for (let x = 3; x < W; x += 6) { all++; if (rects.some(b => x > b.left && x < b.right && y > b.top && y < b.bottom)) on++ }
+      const words = [...q.querySelectorAll('[data-beat] p, [class*="text"] [aria-hidden="true"]')].map(e => (e.textContent || '').trim()), roles = [...q.querySelectorAll('[data-role]')]
+      return {sig: `${q.dataset.ix}|${[...q.querySelectorAll('[data-beat]')].map(e => e.dataset.beat)}|${roles.length}|${words[0] ?? ''}`, ix: q.dataset.ix, words, answers: roles.map(e => e.textContent.trim()), cover: Math.round(on / all * 1000) / 10} })
+    for (let i = 0, asked = 0; i < (t.n ?? 16); i++) {
+      if (!(await look())) break
+      const old = !(await look())?.ix
+      if (old) await sleep(5000)
+      const shot = await page.screenshot({path: path.join(out, `${f.name}-${String(i + 1).padStart(2, '0')}.png`), timeout: 300000}), now = await look(); if (!now) break
+      imgs.push(shot.toString('base64')); rows.push(now)
+      if (now.answers.length) await ev(n => { const c = document.querySelectorAll('[data-role]'); c[Math.min(n, c.length - 1)]?.click() }, t.pick?.[asked++] ?? 0)
+      else if (old) await ev(() => document.querySelector('[data-life="hood-talk"] [data-face]')?.click())
+      else for (let k = 0; k < 60; k++) { await ev(() => { window.__talkStep.ms += 110 }); await sleep(120); const s = await look(); if (!s || s.sig !== now.sig) break }
+      await sleep(1600)
+    }
+    const w = f.w ?? 390, c = await browser.newContext(), p = await c.newPage(); await p.setViewportSize({width: Math.min(6, imgs.length || 1) * (w + 8), height: 100})
+    await p.setContent(`<body style="margin:0;background:#111;display:flex;flex-wrap:wrap;gap:8px">${imgs.map(x => `<img src="data:image/png;base64,${x}" style="width:${w}px">`).join('')}`); await p.waitForTimeout(500)
+    await p.screenshot({path: path.join(out, `${f.name}-sheet.jpg`), type: 'jpeg', quality: 86, fullPage: true}); await c.close()
+    return rows
+  }
   const film = async f => {
     const phone = (f.w ?? 390) < 700, quality = new URLSearchParams(f.query).get('quality') ?? (phone ? 'lite' : 'high')
     const ctx = await browser.newContext({viewport: {width: f.w ?? 390, height: f.h ?? 844}, deviceScaleFactor: f.screen ?? (phone ? 3 : 1), hasTouch: phone})
     await ctx.addCookies(cookies)
-    await ctx.addInitScript(([dpr, q]) => {
+    await ctx.addInitScript(([dpr, q, lang]) => {
       window.__lifePin = true
       if (dpr) Object.defineProperty(window, 'devicePixelRatio', {get: () => dpr})
-      try { localStorage.setItem('fanlife.life.hood.settings.v1', JSON.stringify({sound: false, quality: q, voices: false, captions: true, lang: 'en'})) } catch {}
-    }, [f.dpr ?? 0, quality])
+      try { localStorage.setItem('fanlife.life.hood.settings.v1', JSON.stringify({sound: false, quality: q, voices: false, captions: true, lang})) } catch {}
+    }, [f.dpr ?? 0, quality, f.lang ?? 'en'])
     const page = await ctx.newPage(), errors = []
     page.on('pageerror', e => errors.push(String(e).slice(0, 300)))
     const ev = (fn, a) => page.evaluate(fn, a).catch(e => { errors.push(String(e).slice(0, 200)); return null })
@@ -46,7 +79,27 @@ try {
       await page.goto(`${base}/qa/life-world?start=play&filmrate=0&${f.query}`, {waitUntil: 'domcontentloaded', timeout: 300000})
       await page.waitForFunction(() => !!window.__hood && !!window.__hoodShell, null, {timeout: 600000, polling: 1000})
       await sleep(6000)
-      for (let k = 0; k < 40; k++) {
+      // plays the opening on by its own buttons, in any language, until what the frame is for is on the glass
+      for (let k = 0; f.play && k < 90; k++) {
+        const got = await ev(() => { const q = s => document.querySelector(s), hud = q('[data-life="hood-hud"]')
+          return {film: !!q('[class*="lgFilmSkip"]'), act: !!q('[data-life="act-play"]'), talk: !!q('[data-life="hood-talk"]'), choice: !!q('[data-life="hood-talk"] [data-role]'), dialog: !!q('[role="dialog"]:not([data-life="report-panel"])'), mission: hud?.dataset.hidden === 'false' && !!q('[data-life="hood-job"] [class*="sub"]')} })
+        if (!got) break
+        const clear = !got.film && !got.act && !got.talk && !got.dialog
+        if (f.play === 'mission' ? got.mission && clear : got[f.play]) break
+        await ev(() => { const q = s => document.querySelector(s), seen = b => b.offsetParent
+          const skip = q('[class*="lgFilmSkip"]'), leave = q('[data-life="act-done"]'), talk = q('[data-life="hood-talk"]'), use = q('[data-life="hood-use"] button'), box = [...document.querySelectorAll('[role="dialog"]:not([data-life="report-panel"])')].at(-1)
+          if (skip) return skip.click()
+          if (leave) return leave.click()
+          if (talk) return (talk.querySelector('[data-role]') ?? talk.querySelector('[data-face]'))?.click()
+          const bs = box ? [...box.querySelectorAll('button')].filter(seen) : [...document.querySelectorAll('button')].filter(b => seen(b) && !b.closest('[data-life="hood-hud"]') && /coach/i.test(b.parentElement?.className ?? ''))
+          if (box) return (bs.find(b => b.dataset.primary === 'true') ?? bs.at(-1))?.click()
+          if (use) return use.click()
+          const H = window.__hood, P = H.level.hood.people, p = P.find(x => x.id === window.__hoodShell.giver) ?? P[0], s = H.sim
+          s.x = p.x + 0.9; s.z = p.z + 1.3; s.vx = 0; s.vz = 0; s.heading = Math.PI * 1.2 })
+        await sleep(1600)
+      }
+      await ev(() => document.querySelector('[class*="coach"] button')?.click())
+      for (let k = 0; !f.play && k < 40; k++) {
         const o = await ev(() => ({sc: window.__hoodShell.screen, over: !!document.querySelector('[data-life="hood-talk"], [role="dialog"]:not([data-life="report-panel"])')}))
         if (o?.sc === 'playing' && !o.over) break
         await ev(() => { [...document.querySelectorAll('button')].filter(b => b.offsetParent).find(b => /not now|continue|got it|skip|carry on|walk on|back to the street|later|close|resume/i.test(b.textContent || ''))?.click() })
@@ -55,6 +108,7 @@ try {
       if (f.js) await ev(js => { const H = window.__hood, at = new Function('H', `return (${js})`)(H); if (at) { const s = H.sim; s.x = at.x; s.z = at.z; s.vx = 0; s.vz = 0; if (at.heading !== undefined) s.heading = at.heading } }, f.js)
       await sleep(f.wait ?? 9000)
       if (f.ui === false) await page.addStyleTag({content: 'body *:not(:has(canvas)):not(canvas){visibility:hidden!important}'})
+      if (f.talk) { rep.push({name: f.name, lang: f.lang, talk: await filmTalk(page, ev, f), errors}); return }
       await page.screenshot({path: path.join(out, `${f.name}.png`), timeout: 300000})
       const info = await ev(() => { const c = [...document.querySelectorAll('canvas')].sort((a, b) => b.width * b.height - a.width * a.height)[0], s = window.__hood.sim; return {canvas: c && [c.width, c.height], at: {x: s.x, z: s.z, heading: s.heading}, gl: window.__hoodGl?.()} })
       rep.push({...f, ...info, errors})
