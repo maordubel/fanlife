@@ -1,5 +1,7 @@
 # LIFE · one lens at home (1.12.2026)
 
+> **22.12.2026:** points 1 to 4 (the fixed `homeLens`, its follow, the cut-down walls and the off ceiling while it films) were replaced by the owner's 15.12.2026 decision "one camera everywhere", rule `life-one-camera-everywhere` (points 2, 3 and 5 there; recorded in #816, commit 0282b1173): the flat is filmed by the chase rig's close room rig and keeps its walls and ceiling. `homeLens` and its test remain but no longer run in play. Point 5 (a mission's lens) is likewise governed by that rule.
+
 The owner: "Movement inside the home is very, very strange and hard. Make one fixed kind of camera. The camera may change only in a mission, according to the mission." The cause, measured: each room had its own corner lens (`roomLens`), which cut when he crossed a doorway or the far corner changed, and because the stick reads against the picture (rule life-stick-follows-the-picture) every cut turned the controls.
 
 1. **Indoors there is one lens per place** (`places/lens.ts → followLens`): the flat (`homeLens`, from over the street side, a little toward the kitchen) and the school (`schoolLens`, from the yard's side). A fixed offset from the point it looks at, a high three-quarter view (40–70° down), the same angle in every room.

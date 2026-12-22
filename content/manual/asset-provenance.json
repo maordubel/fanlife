@@ -2755,7 +2755,7 @@
       "origin": "free-licence",
       "folder": "public/life/blender",
       "sourceUrl": "https://ambientcg.com/license",
-      "sourceTitle": "ambientCG (CC0 1.0): Tiles040, Terrazzo005, Tiles107, Concrete031, Concrete034 · Poly Haven (CC0 1.0): wood_cabinet_worn_long, and the kloofendal_48d_partly_cloudy_puresky sky for the bake only · rooms modelled and baked by scripts/life/blender/rooms/ (flat.py, tunnel.py, kit.py, pack.py; Blender 4.2 LTS), 22.12.2026",
+      "sourceTitle": "ambientCG (CC0 1.0): Tiles040, Terrazzo005, Tiles107, Concrete031, Concrete034, Bricks059 · Poly Haven (CC0 1.0): wood_cabinet_worn_long, and the kloofendal_48d_partly_cloudy_puresky and urban_street_04 skies for the bake only · the FAN LIFE store set (shop_set.py, shop_export.py, shop_pack.py) with FAN LIFE's own magazine photographs, album stickers and the club crest from this repository and the Oswald font (SIL Open Font Licence, public/fonts) for its words · rooms modelled and baked by scripts/life/blender/rooms/ (flat.py, tunnel.py, kit.py, pack.py; Blender 4.2 LTS), 22.12.2026",
       "treatment": [
         "bake",
         "resize",

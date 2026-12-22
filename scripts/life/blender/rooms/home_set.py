@@ -1,0 +1,616 @@
+"""LIFE · the family's flat as one Blender set (rule life-visual-target §1; THE WORKER's plates living.webp, bedroom90.webp,
+kitchen.webp): the living room, his room and the kitchen of a Tel Aviv block, walls and ceiling whole, as the game's close
+chase camera sees them (rule life-one-camera-everywhere: the flat keeps its walls and its ceiling).
+
+  blender -b --factory-startup --python scripts/life/blender/rooms/home_set.py -- --assets <dir> --props <dir> \
+      --out /tmp/home.png [--view living|room|kitchen|chase-living|chase-room|chase-kitchen] [--samples 96] [--size 1600x900]
+      [--export 1 --bake 2048]
+
+--props holds the game's own rebuilt pieces (public/life/props) unpacked by unpack_props.mjs; --assets the CC0 sources.
+The frame is the flat kit's (flat.py): the front door's sill at the origin, the facade along x = 0, the rooms toward −x,
+the plan's z as −y (lib/life/hood/places/home.ts → homePlan; HOME.deep 9.5, hall 2.8, ceiling 2.9). Every piece of
+furniture stands on a block the plan already has, so nothing he walks into moves.
+
+The plates, read: terrazzo (balatot) floors, plaster walls gone grey with damp and peeling in patches, a wooden front
+door, the sofa under the big window with a crocheted throw, the television in its teak cabinet, a standing fan, the
+kitchen's painted dado and square cement tiles, the old fridge, the table with its checked cloth, the bare bulb; his room
+red with the club, posters edge to edge over the bed, a shelf of cassettes, a scarf on the door.
+"""
+import glob
+import math
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from setkit import *  # noqa: E402,F401,F403
+import setkit  # noqa: E402
+
+PROPS = O.get('props', '/tmp/props')
+X0, X1, XH, CEIL, T = 0.0, -9.5, -2.8, 2.9, 0.14
+CUT = 0.0  # every wall is whole (the chase camera films inside the rooms)
+
+
+def Y(z):
+    return -z
+
+
+# ------------------------------------------------------------------ materials
+def plaster(name, base, stain, peel_under, rough=0.9, peel=0.5, dado=None):
+    """old plaster: a cloud of damp (darker, a little green-grey) over the paint, the paint gone in patches where the
+    grey render shows through, a lip of relief round each patch; `dado` (height, colour) paints the wall's foot"""
+    m = mat(name, base, rough)
+    t = m.node_tree
+    N, Lk = t.nodes, t.links
+    bsdf = N['Principled BSDF']
+    tc = N.new('ShaderNodeNewGeometry')  # world position: the merged groups keep their pattern in the bake
+
+    def noise(scale, detail=5, r=0.6):
+        n = N.new('ShaderNodeTexNoise')
+        n.inputs['Scale'].default_value, n.inputs['Detail'].default_value, n.inputs['Roughness'].default_value = scale, detail, r
+        Lk.new(tc.outputs['Position'], n.inputs['Vector'])
+        return n
+
+    def ramp(fac, a, b, p0, p1):
+        r = N.new('ShaderNodeValToRGB')
+        r.color_ramp.elements[0].position, r.color_ramp.elements[1].position = p0, p1
+        r.color_ramp.elements[0].color, r.color_ramp.elements[1].color = (*lin(a), 1), (*lin(b), 1)
+        Lk.new(fac, r.inputs['Fac'])
+        return r
+
+    def mix(a, b, fac):
+        x = N.new('ShaderNodeMix')
+        x.data_type = 'RGBA'
+        Lk.new(fac, x.inputs['Factor'])
+        Lk.new(a, x.inputs[6])
+        Lk.new(b, x.inputs[7])
+        return x.outputs[2]
+
+    paint = (base if not dado else None)
+    col = ramp(noise(0.9, 6).outputs['Fac'], stain, base, 0.32, 0.62).outputs['Color']
+    if dado:
+        sep = N.new('ShaderNodeSeparateXYZ')
+        Lk.new(tc.outputs['Position'], sep.inputs[0])
+        lt = N.new('ShaderNodeMath')
+        lt.operation, lt.inputs[1].default_value = 'LESS_THAN', dado[0]
+        Lk.new(sep.outputs['Z'], lt.inputs[0])
+        dcol = ramp(noise(1.3, 5).outputs['Fac'], tuple(c * 0.8 for c in dado[1]), dado[1], 0.3, 0.65).outputs['Color']
+        col = mix(col, dcol, lt.outputs[0])
+    pn = noise(1.6, 8, 0.7)
+    holes = ramp(pn.outputs['Fac'], (0, 0, 0), (1, 1, 1), 0.5 + 0.2 * (1 - peel), 0.52 + 0.2 * (1 - peel))
+    under = ramp(noise(25, 3).outputs['Fac'], tuple(c * 0.85 for c in peel_under), peel_under, 0.3, 0.7).outputs['Color']
+    col = mix(col, under, holes.outputs['Color'])
+    fine = ramp(noise(60, 2).outputs['Fac'], (0.9, 0.9, 0.9), (1, 1, 1), 0.3, 0.7).outputs['Color']
+    mm = N.new('ShaderNodeMix')
+    mm.data_type, mm.blend_type = 'RGBA', 'MULTIPLY'
+    mm.inputs['Factor'].default_value = 1
+    Lk.new(col, mm.inputs[6])
+    Lk.new(fine, mm.inputs[7])
+    Lk.new(mm.outputs[2], bsdf.inputs['Base Color'])
+    bp = N.new('ShaderNodeBump')
+    bp.inputs['Strength'].default_value, bp.inputs['Distance'].default_value = 0.6, 0.003
+    Lk.new(holes.outputs['Color'], bp.inputs['Height'])
+    Lk.new(bp.outputs['Normal'], bsdf.inputs['Normal'])
+    return m
+
+
+def terrazzo(name, matrix, chips, scale=90.0, rough=0.35):
+    """balatot: a grey cement matrix full of stone chips (voronoi cells, each its own stone), ground and sealed"""
+    m = mat(name, matrix, rough)
+    t = m.node_tree
+    N, Lk = t.nodes, t.links
+    tc = N.new('ShaderNodeNewGeometry')  # world position: the merged groups keep their pattern in the bake
+    vr = N.new('ShaderNodeTexVoronoi')
+    vr.inputs['Scale'].default_value = scale
+    vr.inputs['Randomness'].default_value = 1.0
+    Lk.new(tc.outputs['Position'], vr.inputs['Vector'])
+    # the chip's colour from its cell's random colour, through a ramp of the stones
+    sep = N.new('ShaderNodeSeparateColor')
+    Lk.new(vr.outputs['Color'], sep.inputs[0])
+    rp = N.new('ShaderNodeValToRGB')
+    rp.color_ramp.interpolation = 'CONSTANT'
+    els = rp.color_ramp.elements
+    els[0].color = (*lin(chips[0]), 1)
+    for k, c in enumerate(chips[1:], 1):
+        e = els.new(k / len(chips))
+        e.color = (*lin(c), 1)
+    Lk.new(sep.outputs[0], rp.inputs['Fac'])
+    # where a cell is a chip and where the matrix shows: the distance to the cell's edge
+    ed = N.new('ShaderNodeTexVoronoi')
+    ed.feature, ed.inputs['Scale'].default_value = 'DISTANCE_TO_EDGE', scale
+    Lk.new(tc.outputs['Position'], ed.inputs['Vector'])
+    gate = N.new('ShaderNodeMath')
+    gate.operation, gate.inputs[1].default_value = 'GREATER_THAN', 0.09
+    Lk.new(ed.outputs['Distance'], gate.inputs[0])
+    x = N.new('ShaderNodeMix')
+    x.data_type = 'RGBA'
+    Lk.new(gate.outputs[0], x.inputs['Factor'])
+    x.inputs[6].default_value = (*lin(matrix), 1)
+    Lk.new(rp.outputs['Color'], x.inputs[7])
+    # the tiles' joints (20 cm squares) and a worn, uneven sheen
+    sxyz = N.new('ShaderNodeSeparateXYZ')
+    Lk.new(tc.outputs['Position'], sxyz.inputs[0])
+    lines = []
+    for ax in ('X', 'Y'):
+        pp = N.new('ShaderNodeMath')
+        pp.operation, pp.inputs[1].default_value = 'PINGPONG', 0.1
+        Lk.new(sxyz.outputs[ax], pp.inputs[0])
+        lt = N.new('ShaderNodeMath')
+        lt.operation, lt.inputs[1].default_value = 'LESS_THAN', 0.0012
+        Lk.new(pp.outputs[0], lt.inputs[0])
+        lines.append(lt.outputs[0])
+    mx = N.new('ShaderNodeMath')
+    mx.operation = 'MAXIMUM'
+    Lk.new(lines[0], mx.inputs[0])
+    Lk.new(lines[1], mx.inputs[1])
+    j = N.new('ShaderNodeMix')
+    j.data_type = 'RGBA'
+    Lk.new(mx.outputs[0], j.inputs['Factor'])
+    Lk.new(x.outputs[2], j.inputs[6])
+    j.inputs[7].default_value = (*lin(tuple(c * 0.7 for c in matrix)), 1)
+    Lk.new(j.outputs[2], t.nodes['Principled BSDF'].inputs['Base Color'])
+    nz = N.new('ShaderNodeTexNoise')
+    nz.inputs['Scale'].default_value = 0.7
+    Lk.new(tc.outputs['Position'], nz.inputs['Vector'])
+    mr = N.new('ShaderNodeMapRange')
+    Lk.new(nz.outputs['Fac'], mr.inputs[0])
+    mr.inputs[3].default_value, mr.inputs[4].default_value = rough - 0.12, rough + 0.18
+    Lk.new(mr.outputs[0], t.nodes['Principled BSDF'].inputs['Roughness'])
+    return m
+
+
+def cement_tiles(name, a, b, size=0.25, rough=0.4):
+    """the kitchen's cement tiles: plain squares, a small grey diamond where four corners meet, worn"""
+    m = mat(name, a, rough)
+    t = m.node_tree
+    N, Lk = t.nodes, t.links
+    tc = N.new('ShaderNodeNewGeometry')  # world position: the merged groups keep their pattern in the bake
+    mp = N.new('ShaderNodeMapping')
+    mp.inputs['Scale'].default_value = (1 / size, 1 / size, 1 / size)
+    Lk.new(tc.outputs['Position'], mp.inputs['Vector'])
+    sep = N.new('ShaderNodeSeparateXYZ')
+    Lk.new(mp.outputs[0], sep.inputs[0])
+    fr = []
+    for ax in ('X', 'Y'):
+        f = N.new('ShaderNodeMath')
+        f.operation = 'PINGPONG'
+        f.inputs[1].default_value = 0.5
+        Lk.new(sep.outputs[ax], f.inputs[0])
+        fr.append(f)
+    add = N.new('ShaderNodeMath')
+    add.operation = 'ADD'
+    Lk.new(fr[0].outputs[0], add.inputs[0])
+    Lk.new(fr[1].outputs[0], add.inputs[1])
+    dia = N.new('ShaderNodeMath')
+    dia.operation, dia.inputs[1].default_value = 'LESS_THAN', 0.16
+    Lk.new(add.outputs[0], dia.inputs[0])
+    mn = N.new('ShaderNodeMath')
+    mn.operation = 'MINIMUM'
+    Lk.new(fr[0].outputs[0], mn.inputs[0])
+    Lk.new(fr[1].outputs[0], mn.inputs[1])
+    gr = N.new('ShaderNodeMath')
+    gr.operation, gr.inputs[1].default_value = 'LESS_THAN', 0.012
+    Lk.new(mn.outputs[0], gr.inputs[0])
+    x = N.new('ShaderNodeMix')
+    x.data_type = 'RGBA'
+    Lk.new(dia.outputs[0], x.inputs['Factor'])
+    x.inputs[6].default_value = (*lin(a), 1)
+    x.inputs[7].default_value = (*lin(b), 1)
+    g = N.new('ShaderNodeMix')
+    g.data_type = 'RGBA'
+    Lk.new(gr.outputs[0], g.inputs['Factor'])
+    Lk.new(x.outputs[2], g.inputs[6])
+    g.inputs[7].default_value = (*lin(tuple(c * 0.6 for c in a)), 1)
+    nz = N.new('ShaderNodeTexNoise')
+    nz.inputs['Scale'].default_value = 1.2
+    Lk.new(tc.outputs['Position'], nz.inputs['Vector'])
+    wear = N.new('ShaderNodeValToRGB')
+    wear.color_ramp.elements[0].color, wear.color_ramp.elements[1].color = (*lin((0.8, 0.79, 0.76)), 1), (1, 1, 1, 1)
+    Lk.new(nz.outputs['Fac'], wear.inputs['Fac'])
+    mm = N.new('ShaderNodeMix')
+    mm.data_type, mm.blend_type = 'RGBA', 'MULTIPLY'
+    mm.inputs['Factor'].default_value = 1
+    Lk.new(g.outputs[2], mm.inputs[6])
+    Lk.new(wear.outputs['Color'], mm.inputs[7])
+    Lk.new(mm.outputs[2], t.nodes['Principled BSDF'].inputs['Base Color'])
+    bp = N.new('ShaderNodeBump')
+    bp.inputs['Strength'].default_value, bp.inputs['Distance'].default_value, bp.invert = 0.4, 0.002, True
+    Lk.new(gr.outputs[0], bp.inputs['Height'])
+    Lk.new(bp.outputs['Normal'], t.nodes['Principled BSDF'].inputs['Normal'])
+    return m
+
+
+plaster('wall.living', (0.66, 0.64, 0.6), (0.5, 0.5, 0.47), (0.55, 0.54, 0.52), peel=0.45)
+plaster('wall.room', (0.6, 0.59, 0.56), (0.45, 0.45, 0.43), (0.52, 0.51, 0.5), peel=0.5)
+plaster('wall.kitchen', (0.82, 0.81, 0.77), (0.66, 0.66, 0.62), (0.6, 0.6, 0.58), peel=0.35, dado=(1.45, (0.55, 0.64, 0.66)))
+plaster('wall.hall', (0.7, 0.68, 0.63), (0.55, 0.54, 0.5), (0.58, 0.57, 0.55), peel=0.3)
+plaster('ceiling', (0.86, 0.85, 0.82), (0.74, 0.73, 0.7), (0.76, 0.75, 0.72), peel=-0.6)
+terrazzo('floor.terrazzo', (0.6, 0.58, 0.55), [(0.9, 0.89, 0.86), (0.25, 0.24, 0.24), (0.55, 0.52, 0.48), (0.42, 0.3, 0.26), (0.72, 0.7, 0.66), (0.18, 0.18, 0.2)])
+terrazzo('floor.room', (0.5, 0.49, 0.47), [(0.82, 0.8, 0.78), (0.2, 0.2, 0.2), (0.48, 0.45, 0.42), (0.36, 0.26, 0.24), (0.62, 0.6, 0.56)], scale=110)
+cement_tiles('floor.kitchen', (0.86, 0.85, 0.82), (0.55, 0.55, 0.54))
+mat('frame', (0.14, 0.11, 0.09), 0.5)
+mat('whitewall', (0.92, 0.9, 0.86), 0.8)
+mat('door.wood', (0.36, 0.22, 0.13), 0.55)
+mat('paint.white', (0.86, 0.85, 0.8), 0.4)
+mat('alu', (0.8, 0.81, 0.82), 0.35, metal=1.0)
+mat('steel', (0.72, 0.72, 0.72), 0.3, metal=1.0)
+mat('brass', (0.72, 0.56, 0.3), 0.3, metal=1.0)
+mat('glass', (0.92, 0.95, 0.97), 0.03, alpha=0.1)
+mat('sky', (0.95, 0.96, 0.98), 0.9, emit=(1.0, 0.98, 0.94), emit_k=2.5)
+mat('blind', (0.78, 0.76, 0.7), 0.6)
+mat('sheer', (0.9, 0.87, 0.8), 0.9, alpha=0.6)
+mat('enamel', (0.88, 0.86, 0.8), 0.25)
+mat('enamel.blue', (0.52, 0.6, 0.62), 0.45)
+mat('rubber', (0.04, 0.04, 0.04), 0.6)
+mat('bulb', (1, 0.95, 0.85), 0.3, emit=(1, 0.86, 0.62), emit_k=8)
+cotton('c.red', RED)
+cotton('c.white', WHITE)
+cotton('c.crochet', (0.8, 0.74, 0.62))
+stripes_mat('cloth.check', (0.62, 0.18, 0.16), (0.9, 0.87, 0.8), 0.04)
+WALL = {'living': MATS['wall.living'], 'room': MATS['wall.room'], 'kitchen': MATS['wall.kitchen'], 'hall': MATS['wall.hall']}
+
+
+# ------------------------------------------------------------------ the game's own pieces
+def prop(pid, x, y, yaw, size=None, scale=None, z=0.0, name=None):
+    """a rebuilt game prop (public/life/props) on the floor at (x, y), its front turned along `yaw` (0: toward −y);
+    `size` (w, d, h) fits it non-uniformly to the plan's block, `scale` uniformly"""
+    f = os.path.join(PROPS, pid + '.glb')
+    if not os.path.exists(f):
+        raise SystemExit(f'missing prop {pid} in {PROPS}')
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=f)
+    new = [o for o in bpy.data.objects if o not in before]
+    meshes = [o for o in new if o.type == 'MESH']
+    for o in new:
+        if o.name not in COL.objects:
+            try:
+                COL.objects.link(o)
+            except RuntimeError:
+                pass
+    bpy.context.view_layer.update()
+    mn, mx = [1e9] * 3, [-1e9] * 3
+    for o in meshes:
+        for c in o.bound_box:
+            w = o.matrix_world @ Vector(c)
+            for i in range(3):
+                mn[i], mx[i] = min(mn[i], w[i]), max(mx[i], w[i])
+    dims = [mx[i] - mn[i] for i in range(3)]
+    s = (size[0] / dims[0], size[1] / dims[1], size[2] / dims[2]) if size else (scale or 1.0,) * 3
+    root = bpy.data.objects.new(name or f'prop.{pid}', None)
+    COL.objects.link(root)
+    for o in new:
+        if o.parent is None:
+            o.parent = root
+            o.location -= Vector(((mn[0] + mx[0]) / 2, (mn[1] + mx[1]) / 2, mn[2]))
+    root.scale = s
+    root.rotation_euler = (0, 0, yaw)
+    root.location = (x, y, z)
+    for o in meshes:
+        o.name = (name or f'prop.{pid}') + '.' + o.name
+    return root
+
+
+# ------------------------------------------------------------------ the shell
+def wall(name, x0, x1, y0, y1, m, z0=0.0, z1=CEIL, holes=()):
+    """a wall as boxes round its holes (each hole (along0, along1, z0, z1) along its long side)"""
+    along_x = (x1 - x0) > (y1 - y0)
+    a0, a1 = (x0, x1) if along_x else (y0, y1)
+    cuts = sorted(holes)
+    pos = a0
+    pieces = []
+    for (h0, h1, hz0, hz1) in cuts:
+        if h0 > pos:
+            pieces.append((pos, h0, z0, z1))
+        if hz0 > z0:
+            pieces.append((h0, h1, z0, hz0))
+        if hz1 < z1:
+            pieces.append((h0, h1, hz1, z1))
+        pos = h1
+    if pos < a1:
+        pieces.append((pos, a1, z0, z1))
+    for k, (p0, p1, q0, q1) in enumerate(pieces):
+        if along_x:
+            box(f'{name}.{k}', p0, p1, y0, y1, q0, q1, m)
+        else:
+            box(f'{name}.{k}', x0, x1, p0, p1, q0, q1, m)
+
+
+R = {'hall': (XH, X0, Y(1.1), Y(-1.1)), 'living': (X1, XH, Y(3.2), Y(-3.0)), 'kitchen': (X1, XH, Y(6.6), Y(3.2)), 'room': (X1, XH, Y(-3.0), Y(-6.6))}
+for k, (x0, x1, y0, y1) in R.items():
+    fm = MATS['floor.kitchen'] if k == 'kitchen' else MATS['floor.room'] if k == 'room' else MATS['floor.terrazzo']
+    box(f'floor.{k}', x0, x1, y0, y1, -0.05, 0, fm)
+box('ceiling', X1 - T, X0, Y(6.6) - T, Y(-6.6) + T, CEIL, CEIL + 0.06, MATS['ceiling'])
+# windows on the back wall (x = X1), each room's in its middle: (centre y, half width, sill, head)
+WINS = {'living': (Y(0.1), 0.95, 0.85, 2.3), 'room': (Y(-4.8), 0.6, 1.0, 2.15), 'kitchen': (Y(4.9), 0.55, 1.1, 2.1)}
+# the back wall: one per room, its own paint, the window cut out
+for k in ('kitchen', 'living', 'room'):
+    _, _, y0, y1 = R[k]
+    c, hw, s0, s1 = WINS[k]
+    wall(f'wall.back.{k}', X1 - T, X1, y0, y1, WALL[k], holes=[(c - hw, c + hw, s0, s1)])
+# the far walls of the kitchen (y = −6.6) and his room (y = +6.6), the side toward the hall (x = XH) with its openings
+wall('wall.kfar', X1 - T, XH + T, Y(6.6) - T, Y(6.6), WALL['kitchen'])
+wall('wall.rfar', X1 - T, XH + T, Y(-6.6), Y(-6.6) + T, WALL['room'])
+wall('wall.xh.k', XH, XH + T, Y(6.6), Y(3.2), WALL['kitchen'])
+wall('wall.xh.l', XH, XH + T, Y(3.2), Y(1.1), WALL['living'])
+wall('wall.xh.l2', XH, XH + T, Y(-1.1), Y(-3.0), WALL['living'])
+wall('wall.xh.r', XH, XH + T, Y(-3.0), Y(-6.6), WALL['room'])
+# the hall: its two side walls and the facade with the front door (1.2 m, the plan's door at z = 0)
+wall('wall.hall.a', XH, X0, Y(1.1), Y(1.1) + T, WALL['hall'])
+wall('wall.hall.b', XH, X0, Y(-1.1) - T, Y(-1.1), WALL['hall'])
+wall('wall.facade', X0 - T, X0, Y(1.1), Y(-1.1), WALL['hall'], holes=[(-0.5, 0.5, 0, 2.1)])
+# the wall between the living room and his room, with his doorway (plan z −3.1 … −2.9, the gap x −5.1 … −3.9)
+wall('wall.part', X1, XH, Y(-2.9), Y(-3.1), WALL['living'], holes=[(XH - 2.3, XH - 1.1, 0, 2.05)])
+# over the breakfast counter between the living room and the kitchen: the header over the whole opening
+box('wall.counter.head', X1, XH, Y(3.25), Y(3.15), 2.1, CEIL, WALL['living'])
+# skirting: a terrazzo strip 8 cm high round every room
+for k, (x0, x1, y0, y1) in R.items():
+    if k == 'hall':
+        continue
+    box(f'skirt.{k}.b', x0, x0 + 0.012, y0, y1, 0, 0.08, MATS['floor.terrazzo'])
+    box(f'skirt.{k}.s0', x0, x1, y0, y0 + 0.012, 0, 0.08, MATS['floor.terrazzo'])
+    box(f'skirt.{k}.s1', x0, x1, y1 - 0.012, y1, 0, 0.08, MATS['floor.terrazzo'])
+
+
+# ------------------------------------------------------------------ windows: aluminium sliders, the trisol, sheers
+def window(k):
+    c, hw, s0, s1 = WINS[k]
+    x = X1 - T / 2
+    box(f'win.sill.{k}', X1 - 0.02, X1 + 0.06, c - hw - 0.05, c + hw + 0.05, s0 - 0.03, s0, MATS['enamel'], bevel=0.004)  # marble
+    for yy in (c - hw, c, c + hw - 0.04):
+        box(f'win.mull.{k}.{yy}', x - 0.03, x + 0.03, yy, yy + 0.04, s0, s1, MATS['alu'])
+    for zz in (s0, s1 - 0.04):
+        box(f'win.rail.{k}.{zz}', x - 0.03, x + 0.03, c - hw, c + hw, zz, zz + 0.04, MATS['alu'])
+    g = box(f'win.glass.{k}', x - 0.005, x + 0.005, c - hw, c + hw, s0, s1, MATS['glass'])
+    g.visible_shadow = False
+    # the trisol behind the glass, two-thirds down: slats 5 cm with the light between them, the sky above
+    box(f'win.sky.{k}', X1 - T - 0.2, X1 - T - 0.19, c - hw, c + hw, s0, s1, MATS['sky'])
+    zt = s1 - (s1 - s0) * 0.55
+    z = s1 - 0.02
+    while z > zt:
+        box(f'win.slat.{k}.{z:.2f}', X1 - T - 0.08, X1 - T - 0.06, c - hw, c + hw, z - 0.045, z, MATS['blind'])
+        z -= 0.055
+    box(f'win.box.{k}', X1 - T - 0.12, X1 - T - 0.02, c - hw - 0.05, c + hw + 0.05, s1, s1 + 0.15, MATS['paint.white'])
+    # sheer curtains either side, on a rod, gathered in folds
+    cyl(f'win.rod.{k}', (X1 + 0.08, c, s1 + 0.12), 0.01, 2 * hw + 0.6, MATS['brass'], rot=(math.pi / 2, 0, 0), seg=8)
+    for sd in (-1, 1):
+        bm = bmesh.new()
+        nx, nz = 26, 10
+        w = 0.42
+        vs = [[bm.verts.new((0.03 * math.sin(i / nx * 9 * math.pi), sd * w * i / nx, -(s1 + 0.1) * j / nz)) for j in range(nz + 1)] for i in range(nx + 1)]
+        for i in range(nx):
+            for j in range(nz):
+                bm.faces.new((vs[i][j], vs[i + 1][j], vs[i + 1][j + 1], vs[i][j + 1]))
+        ob = mesh_from(bm, f'curtain.{k}.{sd}', MATS['sheer'], (X1 + 0.1, c + sd * (hw + 0.28) - sd * w, s1 + 0.1), smooth=True)
+        ob.visible_shadow = True
+
+
+for k in WINS:
+    window(k)
+
+# door frames (painted wood) and doors: his room's, the front door (wood, brass lock, spy hole)
+def frame(name, x0, x1, y0, y1, h, along_x):
+    if along_x:
+        box(name + '.l', x0 - 0.07, x0, y0 - 0.02, y1 + 0.02, 0, h + 0.07, MATS['paint.white'])
+        box(name + '.r', x1, x1 + 0.07, y0 - 0.02, y1 + 0.02, 0, h + 0.07, MATS['paint.white'])
+        box(name + '.h', x0 - 0.07, x1 + 0.07, y0 - 0.02, y1 + 0.02, h, h + 0.07, MATS['paint.white'])
+    else:
+        box(name + '.l', x0 - 0.02, x1 + 0.02, y0 - 0.07, y0, 0, h + 0.07, MATS['paint.white'])
+        box(name + '.r', x0 - 0.02, x1 + 0.02, y1, y1 + 0.07, 0, h + 0.07, MATS['paint.white'])
+        box(name + '.h', x0 - 0.02, x1 + 0.02, y0 - 0.07, y1 + 0.07, h, h + 0.07, MATS['paint.white'])
+
+
+frame('frame.room', XH - 2.3, XH - 1.1, Y(-2.9), Y(-3.1), 2.05, True)
+# his door stands open against the wall, the club's scarf over it
+d = box('door.room', 0, 0.82, -0.02, 0.02, 0, 2.02, MATS['door.wood'], bevel=0.004)
+d.location, d.rotation_euler = (XH - 2.28, Y(-3.1) + 0.04, 0), (0, 0, math.radians(95))
+frame('frame.front', X0 - T, X0, -0.5, 0.5, 2.1, False)
+box('door.front', X0 - T + 0.02, X0 - 0.02, -0.48, 0.48, 0.0, 2.08, MATS['door.wood'], bevel=0.006)
+for zz in (0.35, 1.2):  # the front door's panels
+    box(f'door.front.panel.{zz}', X0 - T - 0.004, X0 - T + 0.02, -0.36, 0.36, zz, zz + 0.62, MATS['door.wood'], bevel=0.01)
+cyl('door.front.knob', (X0 - T - 0.04, 0.38, 1.0), 0.025, 0.06, MATS['brass'], rot=(0, math.pi / 2, 0), seg=14)
+box('door.front.lock', X0 - T - 0.02, X0 - T, 0.34, 0.42, 1.08, 1.24, MATS['brass'])
+cyl('door.front.spy', (X0 - T - 0.01, 0.0, 1.55), 0.012, 0.02, MATS['brass'], rot=(0, math.pi / 2, 0), seg=10)
+# the hall's opening into the living room: a frame
+frame('frame.hall', XH, XH + T, Y(1.1), Y(-1.1), 2.1, False)
+
+
+# ------------------------------------------------------------------ the living room (plate: living.webp)
+prop('sofa', X1 + 0.6, Y(-0.9), math.pi / 2, size=(2.4, 0.88, 0.86))                     # plan 'sofa': under the window
+throw = cotton('c.crochet', (0.8, 0.74, 0.62))
+box('sofa.throw', X1 + 0.18, X1 + 0.45, Y(-0.9) - 1.0, Y(-0.9) + 1.0, 0.78, 0.82, throw, bevel=0.02)       # over its back
+prop('pillows', X1 + 0.55, Y(-0.9) - 0.7, math.pi / 2, scale=0.55, z=0.42)
+prop('dresser', X1 + 0.42, Y(1.9), math.pi / 2, size=(1.3, 0.55, 0.9))                    # plan 'sideboard'
+prop('vase', X1 + 0.35, Y(1.6), 0, scale=0.8, z=0.9)
+prop('tea-set', X1 + 0.4, Y(2.2), math.pi / 2, scale=0.45, z=0.9)
+prop('tv-wood', X1 + 1.95, Y(-2.65), 0.0, size=(0.9, 0.5, 0.62))                          # plan 'tv': against his wall
+prop('dining-table', X1 + 3.4, Y(-0.05), 0.0, size=(1.6, 1.1, 0.74))                      # plan 'table'
+for sd in (-1, 1):
+    prop('dining-chair', X1 + 3.4 + sd * 0.95, Y(-0.05), -sd * math.pi / 2 + math.pi, size=(0.44, 0.5, 0.95), name=f'chair.l.{sd}')
+box('table.cloth', X1 + 2.7, X1 + 4.1, Y(-0.05) - 0.38, Y(-0.05) + 0.38, 0.74, 0.745, MATS['c.crochet'])
+prop('bowl-wood', X1 + 3.4, Y(-0.05), 0, scale=1.6, z=0.745)
+
+
+def fan(name, x, y, yaw):
+    """the standing fan of the plates: a weighted round foot, a chrome stem, a caged head turned to the room"""
+    cyl(name + '.foot', (x, y, 0.02), 0.17, 0.04, MATS['enamel'], seg=24)
+    cyl(name + '.stem', (x, y, 0.62), 0.012, 1.2, MATS['steel'], seg=10)
+    h = cyl(name + '.motor', (x, y, 1.25), 0.06, 0.12, MATS['enamel'], seg=18)
+    h.rotation_euler = (math.pi / 2, 0, yaw)
+    cage = mat('fan.cage', (0.75, 0.76, 0.78), 0.35, metal=1.0, alpha=0.35)
+    for dz in (-0.13, -0.05):  # the cage's front and back, a fine chrome grille seen as a veil
+        c = cyl(f'{name}.cage.{dz}', (0, 0, 0), 0.2, 0.004, cage, seg=40)
+        c.parent = h
+        c.location = (0, 0, dz)
+    for k in range(3):
+        b = box(f'{name}.blade.{k}', -0.025, 0.025, 0, 0.17, -0.002, 0.002, mat('fan.blade', (0.75, 0.78, 0.8), 0.4))
+        b.parent = h
+        b.location = (0, 0, -0.08)
+        b.rotation_euler = (0, 0.25, 2 * math.pi * k / 3)
+
+
+fan('fan.living', X1 + 0.32, Y(0.85), math.radians(60))
+# on the walls: two small frames either side of the window, the club's pennant on his wall, a clock, the ceiling lamp
+PH = [os.path.join(REPO, 'public/brand/magazine/photos', f) for f in ('father-son.webp', 'fans-group.webp', 'fan-fist.webp')]
+framed('pic.l.0', X1 + 0.02, Y(-1.5), 1.75, 0.3, 0.38, PH[0], math.pi / 2)
+framed('pic.l.1', X1 + 0.02, Y(1.7), 1.7, 0.28, 0.36, PH[1], math.pi / 2)
+pen = img_mat('pennant', os.path.join(REPO, 'public/club-kits/hapoel-tel-aviv/crests/keter-red.png'), alpha=True, rough=0.8)
+pb = bmesh.new()
+pv = [pb.verts.new(p) for p in ((-0.32, 0, 0.11), (0.32, 0, 0.0), (-0.32, 0, -0.11))]
+pb.faces.new(pv)
+pen_m = cotton('c.pennant', RED)
+mesh_from(pb, 'pennant.living', pen_m, (X1 + 2.0, Y(-2.88), 2.05))
+plane('pennant.crest', 0.14, 0.14, pen, (X1 + 1.82, Y(-2.875), 2.05), (math.pi / 2, 0, 0))
+prop('wall-clock-phone', XH - 0.03, Y(2.1), -math.pi / 2, scale=0.8, z=1.6)
+prop('hanging-lamp', (X1 + XH) / 2, Y(0.1), 0, scale=0.55, z=CEIL - 0.74)
+
+
+# ------------------------------------------------------------------ his room (plate: bedroom90.webp)
+prop('bed', X1 + 1.15, Y(-5.95), math.pi / 2, size=(2.0, 0.95, 0.55))                     # plan 'bed': along the far wall
+box('bed.cover', X1 + 0.18, X1 + 2.08, Y(-5.95) - 0.5, Y(-5.95) + 0.5, 0.28, 0.58, MATS['c.red'], bevel=0.03)
+prop('nightstand-classic', X1 + 2.45, Y(-6.25), 0, size=(0.45, 0.38, 0.6))
+prop('desk-lamp', X1 + 2.45, Y(-6.3), math.pi, scale=0.55, z=0.6)
+prop('drawers', X1 + 0.45, Y(-4.05), math.pi / 2, size=(1.05, 0.58, 0.78))                # plan 'desk'
+prop('cassette-player', X1 + 0.4, Y(-3.8), math.pi / 2, scale=1.4, z=0.78)
+prop('cabinet-painted', XH - 1.25, Y(-6.22), math.pi, size=(1.45, 0.52, 2.0))            # plan 'cupboard'
+fan('fan.room', X1 + 0.35, Y(-5.0) + 0.05, math.radians(-40))
+# the shelf over the bed with his cassettes and the radio, posters and cuttings edge to edge on the far wall
+box('shelf.room', X1 + 0.15, X1 + 2.3, Y(-6.6) - 0.14, Y(-6.6) - 0.36, 1.62, 1.65, MATS['door.wood'])
+for k in range(22):
+    x = X1 + 0.25 + k * 0.045
+    box(f'cassette.{k}', x, x + 0.016, Y(-6.6) - 0.16, Y(-6.6) - 0.27, 1.65, 1.76, mat(f'cas.{k % 4}', [(0.1, 0.1, 0.1), (0.75, 0.1, 0.12), (0.85, 0.85, 0.82), (0.2, 0.25, 0.4)][k % 4], 0.4))
+prop('boombox', X1 + 1.75, Y(-6.6) - 0.26, math.pi, scale=0.6, z=1.65)
+STK = sorted(glob.glob(os.path.join(REPO, 'public/album/stickers/hapoel-tel-aviv/*.webp')))
+POST = PH + [os.path.join(REPO, 'public/share/v3/art/terrace-crowd.webp')]
+rr = rnd
+for k in range(16):  # posters and cuttings over the bed and beside it, at slight angles, overlapping
+    x = X1 + 0.3 + (k % 8) * 0.36 + rr.uniform(-0.05, 0.05)
+    z = 2.05 + (k // 8) * 0.45 + rr.uniform(-0.06, 0.06)
+    f = POST[k % len(POST)] if k % 3 == 0 else STK[(k * 5) % len(STK)]
+    w = rr.uniform(0.24, 0.36)
+    p = plane(f'poster.room.{k}', w, w * 1.3, img_mat('pst.' + os.path.basename(f), f, rough=0.6), (x, Y(-6.6) - 0.145 + k * 0.0004, z),
+              (math.pi / 2, rr.uniform(-0.12, 0.12), 0))
+for k in range(8):  # and on the back wall by the window
+    f = STK[(k * 3 + 1) % len(STK)]
+    w = rr.uniform(0.2, 0.3)
+    plane(f'poster.back.{k}', w, w * 1.3, img_mat('pst.' + os.path.basename(f), f, rough=0.6),
+          (X1 + 0.002 + k * 0.0003, Y(-4.8) + (1 if k % 2 else -1) * (0.8 + (k // 2) * 0.3), 1.5 + (k % 3) * 0.35), (math.pi / 2, rr.uniform(-0.15, 0.15), math.pi / 2))
+# the scarf over his open door
+stripes_mat('scarf.bars', RED, WHITE, 0.07, axis='Y')
+sc = plane('scarf.door', 0.2, 1.1, MATS['scarf.bars'], (XH - 2.3 + 0.03, Y(-3.1) + 0.12, 1.35), (math.pi / 2, 0, math.radians(95)))
+sc.modifiers.new('wool', 'SOLIDIFY').thickness = 0.006
+cyl('bulb.room', ((X1 + XH) / 2, Y(-4.8), CEIL - 0.25), 0.03, 0.06, MATS['bulb'], seg=12)
+cyl('bulb.room.cord', ((X1 + XH) / 2, Y(-4.8), CEIL - 0.11), 0.004, 0.22, MATS['rubber'], seg=6)
+
+
+# ------------------------------------------------------------------ the kitchen (plate: kitchen.webp)
+# the run under the window on the back wall (plan 'stove': x X1+0.15 … X1+0.8, z 4.0 … 6.3): painted cupboards, a
+# drawer stack, a laminate top, white tiles behind it, the sink and its tap
+KX0, KX1, KY0, KY1 = X1 + 0.02, X1 + 0.65, Y(6.3), Y(4.0)
+box('k.run', KX0, KX1, KY0, KY1 - 0.62, 0.1, 0.86, MATS['enamel'], bevel=0.006)
+box('k.kick', KX0, KX1 - 0.05, KY0, KY1, 0, 0.1, MATS['rubber'])
+box('k.top', KX0, KX1 + 0.03, KY0 - 0.02, KY1 + 0.02, 0.86, 0.9, mat('k.laminate', (0.82, 0.8, 0.74), 0.35), bevel=0.004)
+for k in range(3):  # cupboard doors with their knobs
+    y0 = KY0 + 0.02 + k * 0.56
+    box(f'k.door.{k}', KX1, KX1 + 0.015, y0, y0 + 0.54, 0.14, 0.82, MATS['enamel'], bevel=0.004)
+    cyl(f'k.knob.{k}', (KX1 + 0.03, y0 + 0.47, 0.72), 0.012, 0.025, MATS['steel'], rot=(0, math.pi / 2, 0), seg=10)
+prop('stove', KX0 + 0.3, KY1 - 0.32, math.pi / 2, size=(0.6, 0.62, 0.86))
+box('k.sink', KX0 + 0.12, KX0 + 0.5, Y(4.9) - 0.32, Y(4.9) + 0.32, 0.86, 0.905, MATS['steel'])
+cyl('k.tap', (KX0 + 0.08, Y(4.9), 1.0), 0.012, 0.22, MATS['steel'], seg=10)
+for zz in range(0, 4):  # white tiles behind the run, 15 cm squares, to 1.5 m
+    box(f'k.tiles.{zz}', X1 - 0.002, X1 + 0.006, KY0, KY1, 0.9 + zz * 0.15, 0.9 + zz * 0.15 + 0.148, mat('k.tile', (0.9, 0.9, 0.88), 0.15))
+prop('kettle', KX0 + 0.3, KY1 - 0.32, math.pi / 2, scale=0.8, z=0.86)
+prop('cutting-board', KX0 + 0.25, Y(5.6), math.pi / 2, scale=1.0, z=0.9)
+prop('metal-jug', KX0 + 0.25, Y(5.9), 0, scale=1.0, z=0.9)
+prop('bottles', X1 + 0.05, Y(4.9), math.pi / 2, scale=0.55, z=1.1)   # on the sill
+# the tall painted cupboard in the corner by the fridge, and the fridge: a rounded enamel box with its chrome handle
+prop('cabinet-painted', XH - 1.25, Y(6.3), 0, size=(0.9, 0.5, 2.1))
+FX0, FX1, FY0, FY1 = XH - 0.78, XH - 0.12, Y(6.5), Y(5.85)
+fr = box('fridge', FX0, FX1, FY0, FY1, 0.06, 1.62, MATS['enamel'], bevel=0.07, seg=6)
+box('fridge.foot', FX0 + 0.05, FX1 - 0.05, FY0 + 0.05, FY1 - 0.05, 0, 0.06, MATS['rubber'])
+box('fridge.handle', FX0 + 0.05, FX0 + 0.2, FY1, FY1 + 0.04, 1.15, 1.2, MATS['steel'], bevel=0.01)
+box('fridge.seam', FX0 + 0.02, FX1 - 0.02, FY1, FY1 + 0.003, 1.28, 1.29, MATS['frame'])
+# the kitchen table under its checked cloth, two wooden chairs (plan 'kitchen-table')
+TX, TY = X1 + 2.85, Y(5.0)
+prop('kitchen-table', TX, TY, 0, size=(1.25, 0.95, 0.74))
+box('k.cloth', TX - 0.68, TX + 0.68, TY - 0.52, TY + 0.52, 0.74, 0.745, MATS['cloth.check'])
+for sd, yy in ((-1, TY + 0.55), (1, TY - 0.55)):
+    prop('dining-chair', TX + sd * 0.3, yy, 0 if sd > 0 else math.pi, size=(0.42, 0.45, 0.92), name=f'chair.k.{sd}')
+prop('pot', TX, TY, 0, scale=0.9, z=0.745)
+# the calendar on the side wall, the bare bulb on its flex, the pipe along the wall
+plane('k.calendar', 0.36, 0.5, img_mat('cal', PH[2], rough=0.7), (XH - 0.01, Y(4.3), 1.6), (math.pi / 2, 0, -math.pi / 2))
+cyl('bulb.kitchen', ((X1 + XH) / 2, Y(4.9), CEIL - 0.35), 0.03, 0.06, MATS['bulb'], seg=12)
+cyl('bulb.kitchen.cord', ((X1 + XH) / 2, Y(4.9), CEIL - 0.16), 0.004, 0.32, MATS['rubber'], seg=6)
+cyl('k.pipe', (X1 + 0.05, Y(5.4), 2.55), 0.012, 2.0, MATS['steel'], rot=(math.pi / 2, 0, 0), seg=8)
+# the breakfast counter between the kitchen and the living room (plan 'counter')
+box('counter', X1 + 0.9, XH - 1.6, Y(3.55), Y(3.05), 0, 0.92, MATS['enamel'], bevel=0.006)
+box('counter.top', X1 + 0.88, XH - 1.58, Y(3.57), Y(3.03), 0.92, 0.96, mat('k.laminate', (0.82, 0.8, 0.74), 0.35), bevel=0.004)
+
+
+# ------------------------------------------------------------------ light: the afternoon through the back windows, the bulbs
+wd = bpy.data.worlds.new('w')
+S.world = wd
+wd.use_nodes = True
+wd.node_tree.nodes['Background'].inputs['Color'].default_value = (0.75, 0.8, 0.9, 1)
+wd.node_tree.nodes['Background'].inputs['Strength'].default_value = float(O.get('sky', 0.6))
+sun = bpy.data.lights.new('sun', 'SUN')
+sun.energy, sun.angle, sun.color = float(O.get('sunk', 4.0)), math.radians(1.2), (1.0, 0.88, 0.72)
+so = bpy.data.objects.new('sun', sun)
+so.rotation_euler = (Vector((0.75, -0.25, -0.45)) * -1).to_track_quat('Z', 'Y').to_euler()
+COL.objects.link(so)
+for k, (c, hw, s0, s1) in WINS.items():  # the sky through each window as a soft area light just outside it
+    a = bpy.data.lights.new(f'sky.{k}', 'AREA')
+    a.shape, a.size, a.size_y, a.energy, a.color = 'RECTANGLE', 2 * hw, s1 - s0, float(O.get('winsky', 90)) * hw, (0.92, 0.95, 1.0)
+    ao = bpy.data.objects.new(f'sky.{k}', a)
+    ao.location = (X1 - T - 0.25, c, (s0 + s1) / 2)
+    ao.rotation_euler = (0, math.pi / 2, 0)
+    COL.objects.link(ao)
+for k, at in (('living', ((X1 + XH) / 2, Y(0.1), CEIL - 0.9)), ('room', ((X1 + XH) / 2, Y(-4.8), CEIL - 0.3)), ('kitchen', ((X1 + XH) / 2, Y(4.9), CEIL - 0.4)), ('hall', (-1.4, 0, CEIL - 0.3))):
+    p = bpy.data.lights.new(f'lamp.{k}', 'POINT')
+    p.energy, p.color, p.shadow_soft_size = float(O.get('lampk', 60)), (1.0, 0.82, 0.6), 0.05
+    po = bpy.data.objects.new(f'lamp.{k}', p)
+    po.location = at
+    COL.objects.link(po)
+
+# ------------------------------------------------------------------ cameras: the plates' and the game's own chase rig
+VIEWS = {
+    # the plates: from the opposite wall, eye height, a wide lens
+    'living': ((XH - 0.35, Y(-0.4), 1.45), (X1, Y(0.0), 1.25), 18),
+    'room': ((XH - 0.4, Y(-3.6), 1.45), (X1 + 1.2, Y(-6.6), 1.2), 18),
+    'kitchen': ((XH - 0.3, Y(3.5), 1.45), (X1, Y(5.4), 1.15), 18),
+    # the game's room rig (rule life-one-camera-everywhere: close behind him at eye height): 2.65 m back, 1.96 m up,
+    # him walking toward the back wall from the hall side of each room
+    'chase-living': ((XH - 0.3, Y(0.6), 2.12), (XH - 4.3, Y(0.4), 1.08), 22),
+    'chase-room': ((XH - 0.35, Y(-4.6), 2.12), (XH - 4.4, Y(-5.0), 1.08), 22),
+    'chase-kitchen': ((XH - 0.3, Y(4.7), 2.12), (XH - 4.2, Y(5.0), 1.08), 22),
+}
+v = O.get('view', 'living')
+(cp, lk, lens) = VIEWS[v]
+cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam'))
+COL.objects.link(cam)
+S.camera = cam
+cam.data.lens = float(O.get('lens', lens))
+cam.location = Vector(cp)
+cam.rotation_euler = (Vector(lk) - Vector(cp)).to_track_quat('-Z', 'Y').to_euler()
+cam.data.clip_start = 0.05
+S.cycles.samples = int(O.get('samples', 96))
+S.cycles.use_denoising = True
+S.cycles.max_bounces = 6
+S.render.resolution_x, S.render.resolution_y = (int(q) for q in O.get('size', '1600x900').split('x'))
+S.view_settings.view_transform = 'AgX'
+S.view_settings.look = 'AgX - Medium High Contrast'
+S.view_settings.exposure = float(O.get('exposure', 0.8))
+S.render.filepath = O.get('out', '/tmp/home.png')
+if O.get('export'):
+    import shop_export  # noqa: E402
+    def grouping(n):
+        if n.startswith('win.glass'):
+            return 'glass'
+        if n.startswith(('floor', 'ceiling', 'wall', 'skirt', 'win.', 'frame.', 'door.')):
+            return 'shell'
+        if n.startswith(('curtain', 'poster', 'pic.', 'pennant', 'cassette', 'scarf', 'sofa.throw', 'table.cloth', 'k.cloth', 'bed.cover',
+                         'k.calendar', 'framed', 'bulb')):
+            return 'dressing'
+        return 'furniture'
+    shop_export.run(O, [], tag='home-flat', grouping=grouping, target={'shell': (14000, 7000), 'furniture': (90000, 38000), 'dressing': (30000, 14000)})
+    raise SystemExit(0)
+bpy.ops.render.render(write_still=True)
+print('SHOT', S.render.filepath, len(bpy.data.objects), 'objects')

@@ -14,6 +14,7 @@ import {dressInterior} from './homeDetail'
 import {dressStory} from './homeStory'
 import {placeProp, type Face, type PropId, type PropPlace} from './props'
 import {flatOf, loadRoomKit, type RoomKit} from './roomKit'
+import {loadHomeSet, type ShopSet} from './shopSet'
 
 export type HomeCtx = {
   scene: THREE.Scene; plan: HomePlan; skin: VoxelSkin; lite: boolean
@@ -434,10 +435,23 @@ void main() {`).replace('#include <map_fragment>', `#include <map_fragment>
      as boxes, its CC0 terrazzo, tiles and teak, its light baked. A Tel Aviv, Haifa or Petah Tikva flat and an Athens one;
      the rest keep this flat. The desk gets LOD0, a phone LOD1 (eight draws). Never waited for: the drawn flat stands until
      it arrives and stays if it fails. `hang.*` hangs on the walls and goes with them while the one lens films. */
-  let real: RoomKit | null = null, gone = false
-  keep({dispose: () => { gone = true; real?.dispose(); real = null }})
+  let real: RoomKit | null = null, gone = false, homeSet: ShopSet | null = null
+  keep({dispose: () => { gone = true; real?.dispose(); real = null; homeSet?.dispose(); homeSet = null }})
   const asset = look.flat.floor === 'boards' ? null : flatOf(kit.town)
-  const realP: Promise<boolean> = !asset || typeof window === 'undefined' ? Promise.resolve(false) : loadRoomKit(asset, c.lite, {
+  /* the Tel Aviv flat as ONE baked Blender set (look/shopSet.ts loadHomeSet; scripts/life/blender/rooms/home_set.py,
+     THE WORKER's plates living, bedroom90 and kitchen): walls, ceiling, windows, furniture and dressing whole, in the
+     flat kit's frame. It takes the place of the drawn walls, ceiling and furniture; the kit below is its fallback. */
+  const setP: Promise<boolean> = asset !== 'flat-il' || typeof window === 'undefined' ? Promise.resolve(false) : loadHomeSet(c.lite).then(k => {
+    if (!k || gone) { k?.dispose(); return false }
+    homeSet = k; k.group.position.set(p.wallX, y, p.door.z); scene.add(k.group); k.group.updateMatrixWorld(true)
+    for (const m of [...k.group.children]) scene.attach(m)
+    for (const o of kitTakes) o.removeFromParent()
+    for (const w of low) w.m.visible = false
+    for (const o of away) o.visible = false
+    away.length = 0; low.length = 0
+    return true
+  }, () => false)
+  const realP: Promise<boolean> = !asset || typeof window === 'undefined' ? Promise.resolve(false) : setP.then(done => done || loadRoomKit(asset, c.lite, {
     clubP: club, clubS: second, floorSet: asset === 'flat-gr' ? 'terrazzo-gr' : 'terrazzo-il',
     formica: kit.kitchen.top === 'stone' ? '#b8ada0' : kit.year < 1990 ? '#9fc4b8' : '#e3ddcc',
     top: kit.kitchen.top === 'stone' ? '#b8ada0' : '#ebe6da', shutter: asset === 'flat-gr' ? '#4e6b57' : '#a8a196',
@@ -447,7 +461,7 @@ void main() {`).replace('#include <map_fragment>', `#include <map_fragment>
     for (const o of kitTakes) o.removeFromParent()
     for (const m of k.parts.hang ?? []) { hang(m); m.visible = cutK < 0.5 }
     return true
-  }, () => false)
+  }, () => false))
 
   let shown = true
   const show = (on: boolean) => { if (on === shown) return; shown = on; scene.visible = on; for (const l of lights) l.visible = on }

@@ -172,7 +172,7 @@ def bake(ob, kind, px, samples, path):
     return path
 
 
-def export(parts, path):
+def export(parts, path, tag='shop-fanlife'):
     """each part as one mesh, one plain material named after it, only the `bake` UV (the game lays the maps by name)"""
     for o in bpy.context.scene.objects:
         o.select_set(False)
@@ -182,11 +182,11 @@ def export(parts, path):
         for uv in [u for u in me.uv_layers if u.name != 'bake']:
             me.uv_layers.remove(uv)
         me.materials.clear()
-        m = bpy.data.materials.get('shop-fanlife.' + name) or bpy.data.materials.new('shop-fanlife.' + name)
+        m = bpy.data.materials.get(f'{tag}.' + name) or bpy.data.materials.new(f'{tag}.' + name)
         me.materials.append(m)
         for pg in me.polygons:
             pg.material_index = 0
-        ob.name = me.name = 'shop-fanlife.' + name
+        ob.name = me.name = f'{tag}.' + name
         me.calc_loop_triangles()
         tris[name] = len(me.loop_triangles)
         ob.select_set(True)
@@ -196,14 +196,15 @@ def export(parts, path):
     return tris
 
 
-def run(O, spots):
+def run(O, spots, tag='shop-fanlife', grouping=None, target=None):
+    """`grouping(name)` names each object's group (default: the shop's); `target` the triangles per group {g: (lod0, lod1)}"""
+    grouping, target = grouping or group_of, target or TARGET
     out = os.path.dirname(os.path.abspath(O.get('out', '/tmp/out/shop.png')))
     px, samples = int(O.get('bake', 2048)), int(O.get('samples', 96))
-    tag = 'shop-fanlife'
     groups = {}
     for ob in list(bpy.context.scene.objects):
         if ob.type in ('MESH', 'FONT') and ob.visible_get():
-            groups.setdefault(group_of(ob.name), []).append(ob)
+            groups.setdefault(grouping(ob.name), []).append(ob)
     meta = {'asset': tag, 'bake': px, 'samples': samples, 'lods': {}}
     merged = {g: bake_mesh(obs, f'{tag}.{g}') for g, obs in groups.items()}
     # the merged groups replace their sources for the bake: the sources leave the render (a coincident copy would shade
@@ -221,7 +222,7 @@ def run(O, spots):
             continue
         if g == 'front':
             continue
-        tri = decimate(ob, TARGET[g][0])
+        tri = decimate(ob, target[g][0])
         atlas(ob, 0.004 if g != 'shell' else 0.008)
         for kind, smp in (('albedo', 1), ('light', samples), ('normal', 1), ('rough', 1)):
             bake(ob, kind, px, smp, os.path.join(out, f'{tag}-{g}-{kind}.png'))
@@ -235,9 +236,9 @@ def run(O, spots):
         c.data = ob.data.copy()
         bpy.context.scene.collection.objects.link(c)
         if g not in ('glass', 'mirror'):
-            decimate(c, TARGET[g][1])
+            decimate(c, target[g][1])
         lod1[g] = c
-    meta['lods']['0'] = export(lod0, os.path.join(out, f'{tag}-lod0.glb'))
-    meta['lods']['1'] = export(lod1, os.path.join(out, f'{tag}-lod1.glb'))
+    meta['lods']['0'] = export(lod0, os.path.join(out, f'{tag}-lod0.glb'), tag)
+    meta['lods']['1'] = export(lod1, os.path.join(out, f'{tag}-lod1.glb'), tag)
     json.dump(meta, open(os.path.join(out, f'{tag}.json'), 'w'), indent=1)
     print('EXPORTED', json.dumps(meta), flush=True)

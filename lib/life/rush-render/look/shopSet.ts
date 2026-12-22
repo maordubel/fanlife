@@ -24,8 +24,12 @@ import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 export const SHOP_SET_ROOT = '/life/blender/rooms/'
 export const SHOP_SET_GROUPS = ['shell', 'fixtures', 'goods'] as const
 export const SHOP_SET_MAPS = ['albedo', 'light', 'normal', 'rough'] as const
-export const shopSetFile = (lite: boolean) => `${SHOP_SET_ROOT}shop-fanlife-lod${lite ? 1 : 0}.glb`
-export const shopSetMap = (group: string, map: string, lite: boolean) => `${SHOP_SET_ROOT}shop-fanlife-${group}-${map}-${lite ? 512 : 1024}.webp`
+export const setFile = (tag: string, lite: boolean) => `${SHOP_SET_ROOT}${tag}-lod${lite ? 1 : 0}.glb`
+export const setMap = (tag: string, group: string, map: string, lite: boolean) => `${SHOP_SET_ROOT}${tag}-${group}-${map}-${lite ? 512 : 1024}.webp`
+export const shopSetFile = (lite: boolean) => setFile('shop-fanlife', lite)
+export const shopSetMap = (group: string, map: string, lite: boolean) => setMap('shop-fanlife', group, map, lite)
+/** the family's flat as one set (scripts/life/blender/rooms/home_set.py): the same four maps on each baked group */
+export const HOME_SET_GROUPS = ['shell', 'furniture', 'dressing'] as const
 
 export type ShopSet = {group: THREE.Group; dispose(): void; tris: number}
 
@@ -36,12 +40,16 @@ const tex = (url: string, srgb: boolean) => new Promise<THREE.Texture | null>(re
 }, undefined, () => res(null)))
 
 /** `lit`: how bright the baked light reads (1: the median surface shows its own colour at ~0.8) */
-export async function loadShopSet(lite: boolean, lit = 1): Promise<ShopSet | null> {
+export const loadShopSet = (lite: boolean, lit = 1) => loadBakedSet('shop-fanlife', SHOP_SET_GROUPS, lite, lit)
+export const loadHomeSet = (lite: boolean, lit = 1) => loadBakedSet('home-flat', HOME_SET_GROUPS, lite, lit)
+
+/** a baked Blender set by its file tag and its baked groups (anything else in the file is glass or a mirror) */
+export async function loadBakedSet(tag: string, groups: readonly string[], lite: boolean, lit = 1): Promise<ShopSet | null> {
   if (typeof window === 'undefined') return null
-  const maps = SHOP_SET_GROUPS.flatMap(g => SHOP_SET_MAPS.map(m => [g, m] as const))
+  const maps = groups.flatMap(g => SHOP_SET_MAPS.map(m => [g, m] as const))
   const [gltf, ...got] = await Promise.all([
-    (LOADER ??= new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)).loadAsync(shopSetFile(lite)).catch(() => null),
-    ...maps.map(([g, m]) => tex(shopSetMap(g, m, lite), m === 'albedo')),
+    (LOADER ??= new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)).loadAsync(setFile(tag, lite)).catch(() => null),
+    ...maps.map(([g, m]) => tex(setMap(tag, g, m, lite), m === 'albedo')),
   ])
   if (!gltf || got.some(t => !t)) { for (const t of got) t?.dispose(); return null }
   const byGroup: Record<string, Record<string, THREE.Texture>> = {}
@@ -53,7 +61,7 @@ export async function loadShopSet(lite: boolean, lit = 1): Promise<ShopSet | nul
   gltf.scene.updateMatrixWorld(true)
   gltf.scene.traverse(o => { if ((o as THREE.Mesh).isMesh) parts.push(o as THREE.Mesh) })
   for (const src of parts) {
-    const name = (Array.isArray(src.material) ? src.material[0]! : src.material).name.replace(/^shop-fanlife\./, '')
+    const name = (Array.isArray(src.material) ? src.material[0]! : src.material).name.replace(`${tag}.`, '')
     if (name === 'front') continue
     const geo = src.geometry
     owned.push(geo)
@@ -64,7 +72,7 @@ export async function loadShopSet(lite: boolean, lit = 1): Promise<ShopSet | nul
       normalMap: t.normal, normalScale: new THREE.Vector2(lite ? 0.6 : 1, lite ? 0.6 : 1), roughnessMap: t.rough, roughness: 1, metalness: 0})
     else if (name === 'mirror') m = new THREE.MeshStandardMaterial({color: '#c9ced2', roughness: 0.04, metalness: 1})
     else m = new THREE.MeshStandardMaterial({color: '#cfe0ea', transparent: true, opacity: 0.16, roughness: 0.05, metalness: 0.1, depthWrite: false})
-    m.name = 'shop-fanlife.' + name
+    m.name = `${tag}.${name}`
     owned.push(m)
     const mesh = new THREE.Mesh(geo, m)
     src.matrixWorld.decompose(mesh.position, mesh.quaternion, mesh.scale)
