@@ -15,7 +15,7 @@ const NIGHT: Record<string, string> = {
   'story.heist.too-dear.word': '“The final. Have you seen what they want for a ticket?”',
   'story.heist.the-end.word': '“Derby week. The flag comes out of the loft for this one.”',
   'story.heist.away-abroad.word': '“Abroad. A real away. Passports, the lot.”',
-  'story.heist.the-promise.word': '“Another final. You said, last time: the next one, we go together.”',
+  'story.heist.the-promise.word': '“The big one is coming. You said, last time: the next one, we go together. I’m holding you to it.”',
   'story.heist.the-new-gate.word': '“The new ground opens. Nobody knows the way in yet.”',
   'story.heist.nobody-went-home.word': '“If they do it on Saturday, nobody in this street sleeps.”',
   // 2 · the kitchen table: why the one thing the night waits for comes first, night by night (rule life-matchday-day B)

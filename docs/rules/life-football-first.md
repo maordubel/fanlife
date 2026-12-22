@@ -1,0 +1,14 @@
+## life-football-first · LIFE: every mission, errand and scene is tied to a big match and football atmosphere; "The promise" kept at the match (22.12.2026)
+
+Owner, 22.12.2026, on "The promise": "המשימה הזו לא ברורה, לשפר אותה, ובכללי תמיד להקפיד לחבר הכל למשחקים גדולים ולאווירת כדורגל" (the mission is unclear, improve it; and always tie everything to big matches and football atmosphere).
+
+**The general line.** Every mission, errand and scene is tied to a match, a ground, a club object or a matchday. A chapter is lived around a match; an errand is the week before one, a thing of the club, or the match's own words. `lib/life/hood/story/football-first.ts → footballLink` says how each is tied; `tests/life-football-first.test.ts` holds every chapter to one and names the side missions with none yet (42 of 473 on 22.12.2026, work, home and the hall's founding). The list only shrinks: a new mission with no tie fails, and fixing one takes it off. Six were tied on 22.12.2026 through their own words (after a loss, the day after the match, the team page's last sticker, the sticker doubles, the drum and the chant, the cup tie on the radio).
+- A tie is real, never decoration: the match's day, its archive night through the Fitter, its ground, a thing he holds or keeps, or words that are the match's. No date or score is typed into words to make one (rule life-true-story-package).
+
+**"The promise" (`the-promise`, age 25).** Before, "the club, or the promise": a ticket against a dinner elsewhere, ending at home, the one big night that was not a whole day (`CANON_AWAY`). Now:
+- *The goal in one line, from the first beat:* the kiosk kept two tickets side by side, "you promised him the next one together. Get him in with you."
+- *The promise, made and kept around the match:* made on the last big night ("the next one, we go together", the mate's word in the street the week before), kept at this one: the two of them through the same turnstile, at the barrier to the whistle, where he says "The next one, together". The people lead stays (who comes). Dad's seat goes to the mate, so Dad waits on Monday.
+- *A big match of the archive:* the new Fitter template `big-match` (a final first, else a European night, a title, a derby; dated to the day). Never a typed date.
+- *A full matchday (rule life-matchday-day A/B/C):* every way ends at the ground and is held at the barrier: the day, the road, the gate, his place, the stand, the whistle, back in time with the paper. He raises his scarf at our goal; the challenge is the way's game and the phone call when the mate is stuck in the crowd outside; the visual is the goal. `CANON_AWAY` is empty.
+- Ways: the pair from the kiosk; to his door first; his own season seat given to stand beside him (with his own seat). The card after the whistle remembers going back out for him.
+- Played for every club, every way and every version in `tests/life-promise-kept.test.ts`.

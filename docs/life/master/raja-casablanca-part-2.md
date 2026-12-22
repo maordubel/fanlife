@@ -11563,7 +11563,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.keep.two-scores`: “Two scores on one page”
 - `story.keep.two-sided-postcard`: “A two-sided card”
 - `story.keep.two-slips`: “Two slips, two legs”
-- `story.keep.two-tickets`: “Two tickets from the same night”
+- `story.keep.two-tickets`: “Two stubs from one big night”
 - `story.keep.two-views`: “Two prints of the view”
 - `story.keep.two-zeros-card`: “A card with two zeros”
 - `story.keep.vendors-tray`: “The vendor’s old tray”

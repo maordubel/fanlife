@@ -95,12 +95,11 @@ export type DayBeat = {phase: DayPhase; by: DayBy}
 /** the big nights whose stand is a film of its own (an away pen, a cup final far from home: the home stand cannot stand in) */
 export const NIGHT_FILMS: Readonly<Record<string, string>> = {'first-away': 'first-away', 'too-dear': 'cup-final'}
 /**
- * The one big night that is not yet the whole day, because its canon decides otherwise and only the owner can change a
- * canonical choice: "the night you choose: the club, or the promise" (young.ts). Its chapter ends at home, so on the ways
- * that go to the final he reaches the gate and the night is not held in the stand; on the promise he does not go. Open
- * for the owner (rule life-matchday-day). Every way of every other big night is the whole day.
+ * The big nights whose canon keeps him from the ground on some ways (only the owner changes a canonical choice). None
+ * since 22.12.2026: "the club, or the promise" became the promise kept at the match (young.ts, rule life-football-first);
+ * every way of every big night is the whole day. Kept, empty, so a future exception is written here and tested.
  */
-export const CANON_AWAY: Readonly<Record<string, readonly string[]>> = {'the-promise': ['the-final', 'the-promise', 'both-halves']}
+export const CANON_AWAY: Readonly<Record<string, readonly string[]>> = {}
 
 type NightLike = Pick<Mission, 'id' | 'kind' | 'day' | 'template' | 'converge' | 'approaches'>
 const atGround = (s: Mission['converge']): boolean => s.do === 'reach' && s.at === 'ground'
@@ -168,6 +167,8 @@ export const BACK_IN_TIME: Readonly<Record<string, string>> = {'md19-morning': '
 export const DAY_AFTER: Readonly<Record<string, string | Readonly<Record<string, string>>>> = {
   'no-ticket': {fence: 'story.s.no-ticket.home', 'ask-dad': 'story.s.no-ticket.home-dad', radio: 'story.s.no-ticket.home-radio'},
   'nobody-went-home': 'story.s.nobody-went-home.after',
+  // the promise kept: what he says at the whistle, the two of them still at the barrier
+  'the-promise': 'story.s.the-promise.after',
 }
 export const dayLines = (mission: string, approach?: string | null): string[] => {
   const d = DAY_AFTER[mission]

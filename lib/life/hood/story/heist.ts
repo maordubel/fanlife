@@ -55,8 +55,8 @@ export const HEISTS: readonly Heist[] = [
   {night: 'the-end', word: 'kiosk', hitch: 'neighbour', gaveUp: 'dad', lead: 'thing'},
   // abroad: "I've got your ticket, you've got mine" (the offer): who you go with
   {night: 'away-abroad', word: 'kiosk', hitch: 'neighbour', gaveUp: 'dad', lead: 'people'},
-  // the next one, we go together: who comes
-  {night: 'the-promise', word: 'mate', hitch: 'neighbour', gaveUp: 'mate', lead: 'people'},
+  // the next one, we go together: who comes (the promise is to the mate, so Dad's seat goes to him: Dad waits on Monday)
+  {night: 'the-promise', word: 'mate', hitch: 'neighbour', gaveUp: 'dad', lead: 'people'},
   // the new ground, nobody knows the way in: what you carry over from the old one
   {night: 'the-new-gate', word: 'kiosk', hitch: 'mate', gaveUp: 'neighbour', lead: 'thing'},
   // nobody in the street sleeps: what goes up when it happens

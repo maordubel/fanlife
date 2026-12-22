@@ -11,7 +11,7 @@ import {TRACK_RECORDS, trackNights} from '@/lib/clubs/life/tracks'
 import {LOCAL_CHOSEN} from '@/lib/clubs/life/local-nights'
 import {loadClubBase} from '@/lib/clubs/resolver'
 import {rushView} from '@/lib/clubs/life/rush'
-import {storyNights} from '@/lib/life/hood/story/night'
+import {lifeNights} from '@/lib/clubs/life/life-nights'
 import {missionById} from '@/lib/life/hood/story/director'
 import {TRACK_WORDS} from '@/lib/life/hood/story/track-words'
 import {GIVEN_BY} from '@/lib/life/hood/story/givers-map'
@@ -123,7 +123,8 @@ describe('Panathinaikos: the shared chapters’ nights are his own years', () =>
   let nights: Record<string, ArchiveRef> = {}
   beforeAll(async () => {
     const data = (await loadClubBase(CLUB))!.data
-    nights = storyNights(rushView(data), trackBorn(CLUB), undefined, LIFE_TIMELINE[CLUB]?.chapterNights)
+    // the nights the life hands the hood: the stations first, then the Fitter's (lib/clubs/life/life-nights.ts)
+    nights = lifeNights(rushView(data), CLUB, trackBorn(CLUB), LIFE_TIMELINE[CLUB]?.chapterNights).life
   }, 120_000)
 
   it('every night the Fitter gives is after he is born and within two years of his age in the chapter', () => {
@@ -148,16 +149,13 @@ describe('Panathinaikos: the shared chapters’ nights are his own years', () =>
     expect(nights['the-way-in']?.on).not.toBe(trackNights(CLUB)['pao-first-to-see']!.on)
   })
 
-  /** OWNER DECISION PENDING (review of #893, 21.12.2026): the 2004 cup final is the only final in the archive for his
-   *  years 2001–2005, so the shared chapter's cup-final trip and the track's own station both stand on it. The owner decides
-   *  whether the Fitter skips track nights (every club) or the two share the night. Exactly this one pair is allowed. */
-  const SHARED_NIGHT_ALLOWED: Readonly<Record<string, string>> = {'pao-first-look': 'the-promise'}
-  it('no track night is also a shared chapter’s or the treatment’s night (one named exception, waiting on the owner)', () => {
+  /** Settled 22.12.2026 (rule life-one-night-one-scene): the Fitter skips a night a station of the same life already
+   *  lives, so the shared chapter takes the next big night of his years and the station keeps the 2004 cup final. */
+  it('no track night is also a shared chapter’s or the treatment’s night', () => {
     const others = [...Object.entries(nights).map(([id, n]) => ({id, on: n.on!})), ...LOCALS.filter(c => c.club === CLUB && LOCAL_CHOSEN[c.id]).map(c => ({id: c.id, on: LOCAL_CHOSEN[c.id]!}))]
     const clashes: string[] = []
-    for (const [id, n] of Object.entries(trackNights(CLUB))) for (const o of others) if (o.on === n.on && SHARED_NIGHT_ALLOWED[id] !== o.id) clashes.push(`${id} = ${o.id} (${n.on})`)
+    for (const [id, n] of Object.entries(trackNights(CLUB))) for (const o of others) if (o.on === n.on) clashes.push(`${id} = ${o.id} (${n.on})`)
     expect(clashes).toEqual([])
-    // the exception stays real: it names a clash that exists today; when it is resolved, the entry must go
-    for (const [id, other] of Object.entries(SHARED_NIGHT_ALLOWED)) expect(nights[other]?.on, `${id}/${other}`).toBe(trackNights(CLUB)[id]!.on)
+    expect(trackNights(CLUB)['pao-first-look']!.on).toBe('2004-05-08')
   })
 })

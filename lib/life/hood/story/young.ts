@@ -121,16 +121,21 @@ export const YOUNG: Mission[] = ([
     converge: talk('kiosk', 'story.s.just-there.after'),
     aftermath: [{flag: 'story:route:there'}, {flag: 'story:lean', v: 'there'}, {keep: 'same-step-stub'}],
   },
-  /* 5 — the night you choose: the club, or the promise */
+  /* 5 — the promise: "the next big one, we go in together" (made on the last big night), kept at this one: the two of them
+     through the same turnstile and at the barrier to the whistle (owner, 22.12.2026: the mission made clear, a whole
+     matchday on a big match of the archive; rules life-football-first, life-matchday-day) */
   {
-    ...young, id: 'the-promise', age: 25, giver: 'kiosk', place: 'kiosk', day: 'matchday', template: 'cup-final-trip',
+    ...young, id: 'the-promise', age: 25, giver: 'kiosk', place: 'kiosk', day: 'matchday', template: 'big-match',
     approaches: [
-      a('the-final', [go('ground')], [{flag: 'story:chose', v: 'club'}, {rep: 2}]),
-      a('the-promise', [talk('neighbour', 'story.s.the-promise.neighbour')], [{flag: 'story:chose', v: 'promise'}, {bond: 'neighbour', n: 1}]),
-      a('both-halves', [get('kiosk', 'phonecard'), go('ground')], [{flag: 'story:chose', v: 'both'}], {has: ['story:own-seat']}),
+      // the pair the kiosk kept back, side by side: one for him
+      a('the-final', [talk('kiosk', 'story.s.the-promise.kiosk')], [{flag: 'story:chose', v: 'club'}, {rep: 1}]),
+      // to his door first, as promised, and the two of them walk there
+      a('the-promise', [go('corner'), talk('mate', 'story.s.the-promise.mate')], [{flag: 'story:chose', v: 'promise'}, {bond: 'mate', n: 2}]),
+      // his own season seat given up, to stand beside him
+      a('both-halves', [talk('mate', 'story.s.the-promise.seat')], [{flag: 'story:chose', v: 'both'}, {bond: 'mate', n: 1}, {rep: 1}], {has: ['story:own-seat']}),
     ],
-    complication: {choices: [{id: 'answer', effects: [{flag: 'story:answered-the-phone'}]}, {id: 'let-it-ring', effects: [{rep: 1}]}]},
-    converge: go('home'),
+    complication: {choices: [{id: 'talk-him-through', effects: [{rep: 1}]}, {id: 'go-out-for-him', effects: [{bond: 'mate', n: 1}, {flag: 'story:out-for-him'}]}]},
+    converge: go('ground'),
     aftermath: [{keep: 'two-tickets'}, {flag: 'story:chose-once'}],
   },
   /* 6 — the fixture list on the fridge */

@@ -114,6 +114,8 @@ export const MEMORIES: readonly {key: string; when: (s: S) => boolean; to: strin
   // Pilot B (knowing.ts): checked against a second radio, or a stranger's word passed down the row unchecked
   {key: 'story.m.hta-how-many.aftermath', when: is('track:hta-how-many', 'check-it'), to: 'story.m.hta-how-many.aftermath.checked'},
   {key: 'story.m.hta-how-many.aftermath', when: s => s.flags['track:hta-how-many'] === 'pass-it-now' && s.flags['track:hta-how-many:way'] === 'board', to: 'story.m.hta-how-many.aftermath.rumour'},
+  // the promise: he went back out through the crowd for him, and the card after the whistle remembers it
+  {key: 'story.m.the-promise.aftermath', when: on('story:out-for-him'), to: 'story.mem.the-promise.aftermath.out'},
   // Pilot A: the first time in, shut out (miss.ts → WITNESS_BY_WAY): the wall is what he keeps (late is Season One's own line)
   {key: 'story.m.the-way-in.aftermath', when: is('story:witness:the-way-in', 'heard-outside'), to: 'story.mem.the-way-in.aftermath.outside'},
   {key: 'story.m.the-way-in.aftermath', when: s => !!s.flags['stand:goal:the-way-in'], to: 'story.mem.the-way-in.aftermath.goal'},

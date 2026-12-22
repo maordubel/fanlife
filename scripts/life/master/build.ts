@@ -38,9 +38,9 @@ export function readDistrict(club: string): {json: unknown; from: string; sights
 
 /** a club's context, exactly as its LIFE page hands it to the game (app/clubs/[slug]/life/page.tsx) */
 export async function contextOf(club: string): Promise<import('./render').ClubCtx> {
-  const [{loadClubBase}, {englishClub}, {clubLife}, {rushView}, {LIFE_TIMELINE}, {storyNights, storyLegs}, {trackBorn}, {trackNights}, {localNights}, {lifeThings}] = await Promise.all([
+  const [{loadClubBase}, {englishClub}, {clubLife}, {rushView}, {LIFE_TIMELINE}, {storyLegs}, {trackBorn}, {lifeNights}, {lifeThings}] = await Promise.all([
     import('@/lib/clubs/resolver'), import('@/lib/clubs/english'), import('@/lib/clubs/life/pack'), import('@/lib/clubs/life/rush'), import('@/lib/clubs/life/packs'),
-    import('@/lib/life/hood/story/night'), import('@/lib/life/hood/story/tracks'), import('@/lib/clubs/life/tracks'), import('@/lib/clubs/life/local-nights'), import('@/lib/clubs/life/things')])
+    import('@/lib/life/hood/story/night'), import('@/lib/life/hood/story/tracks'), import('@/lib/clubs/life/life-nights'), import('@/lib/clubs/life/things')])
   const base = await loadClubBase(club)
   if (!base) throw new Error(`no pack for ${club}`)
   const data = englishClub(base.data)
@@ -49,8 +49,7 @@ export async function contextOf(club: string): Promise<import('./render').ClubCt
   const birth = trackBorn(club) ?? life?.birthYear
   const born = typeof birth === 'number' ? birth : null
   const view = rushView(data)
-  const lifeNights = storyNights(view, born, undefined, life?.chapterNights)
-  const nights = {...lifeNights, ...localNights(view, born, lifeNights), ...trackNights(club)}
+  const nights = lifeNights(view, club, born, life?.chapterNights, false).all
   const d = readDistrict(club)
   return {
     id: club, name: data.identity.name, town: data.identity.city ?? null, country: data.identity.country ?? null, born,

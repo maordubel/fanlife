@@ -4,10 +4,8 @@ import type { Metadata } from 'next'
 import { clubLife } from '@/lib/clubs/life/pack'
 import { rushView } from '@/lib/clubs/life/rush'
 import { LIFE_TIMELINE } from '@/lib/clubs/life/packs'
-import { storyNights } from '@/lib/life/hood/story/night'
 import { trackBorn } from '@/lib/life/hood/story/tracks'
-import { trackNights } from '@/lib/clubs/life/tracks'
-import { localNights } from '@/lib/clubs/life/local-nights'
+import { lifeNights } from '@/lib/clubs/life/life-nights'
 import { loadClub } from '@/lib/clubs/resolver'
 import { qaAllowed } from '@/lib/qa'
 import { lifeThings } from '@/lib/clubs/life/things'
@@ -33,8 +31,7 @@ export default async function LifeCineQaPage({ searchParams }: { searchParams: R
   const life = (LIFE_TIMELINE as Record<string, { birthYear?: number; chapterNights?: Record<string, string> } | undefined>)[id]
   const birth = trackBorn(id) ?? life?.birthYear
   const born = typeof birth === 'number' ? birth : null
-  const lifeNights = storyNights(rushView(club.data), born, undefined, life?.chapterNights)
-  const nights = { ...lifeNights, ...localNights(rushView(club.data), born, lifeNights), ...trackNights(id) }
+  const nights = lifeNights(rushView(club.data), id, born, life?.chapterNights, false).all
   const film = (CINE_IDS as readonly string[]).includes(searchParams.film ?? '') ? searchParams.film as CineId : 'first-match'
   const world = clubWorld(id)
   return (

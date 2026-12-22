@@ -47,7 +47,7 @@ describe('A · every match scene: something to hold up, a challenge, a match vis
     // the scenes, found from the missions without the derivation: held at the barrier, or lived at the ground on a matchday
     const want = MISSIONS.filter(m => m.day === 'matchday' && !OFF_STAND.includes(m.id) && (holdsAtBarrier(m) || STAND.includes(m.id) || m.place === 'ground' || gr(m.converge) || m.approaches.some(a => a.steps.some(gr)))).map(m => m.id)
     expect([...SCENES].sort()).toEqual([...new Set(want)].sort())
-    for (const id of [...MD, ...STAND, 'lead-the-way', 'the-same-step', 'their-first', 'her-seat', 'cup-the-final', 'crowd-sings-late', 'ul06-gate', ...NIGHTS.filter(n => n !== 'the-promise' && n !== 'too-dear')]) expect(isMatchScene(id), id).toBe(true)
+    for (const id of [...MD, ...STAND, 'lead-the-way', 'the-same-step', 'their-first', 'her-seat', 'cup-the-final', 'crowd-sings-late', 'ul06-gate', ...NIGHTS.filter(n => n !== 'too-dear')]) expect(isMatchScene(id), id).toBe(true)
     expect(STAND.length).toBeGreaterThanOrEqual(20)
     // a hall, a street stall, the radio at home: not a stand, so not a match scene
     for (const id of ['hta-another-home', 'hta-cup-stall']) { expect(OFF_STAND).toContain(id); expect(isMatchScene(id), id).toBe(false) }
@@ -292,9 +292,13 @@ describe('C · a match night is the whole day: getting there, the gate, his plac
     // only no-ticket's radio stays away from the ground (no ticket, the kiosk's crate), and it never walks there
     expect(MISSIONS.flatMap(m => m.approaches.filter(a => a.stays).map(a => `${m.id}/${a.id}`))).toEqual(['no-ticket/radio'])
     expect(stepsOf(missionById('no-ticket')!, 'radio').some(s => gr(s as never))).toBe(false)
-    // the one night still open for the owner: its canon ends the chapter at home (the club, or the promise)
-    expect(Object.keys(CANON_AWAY)).toEqual(['the-promise'])
-    expect(missionById('the-promise')!.converge).toEqual({do: 'reach', at: 'home'})
+    // no night is open any more: the promise is kept at the match (owner, 22.12.2026, rule life-football-first), every
+    // way of it ends at the ground and is held at the barrier to the whistle
+    expect(Object.keys(CANON_AWAY)).toEqual([])
+    const promise = missionById('the-promise')!
+    expect(promise.converge).toEqual({do: 'reach', at: 'ground'})
+    for (const a of promise.approaches) { expect(holdsAtBarrier(promise, a.id), a.id).toBe(true); expect(nightDay(promise, a.id).map(b => b.phase), a.id).toEqual([...DAY_PHASES]) }
+    expect(dayLines('the-promise')).toEqual(['story.s.the-promise.after'])
   })
 
   it('what the day says is what the game does, way by way: held at the barrier and lived, its film, or the radio at the kiosk', () => {

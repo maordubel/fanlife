@@ -1,5 +1,39 @@
 # LIFE — THE MASTER SCRIPT · Zrinjski Mostar · part 2
 
+#### `a5-close` · age 6–8 (2000)
+
+*Reached only from another conversation (its `goto`) · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: continues the scene before it, same place, same light; ambience under the words, no music.*
+
+- **Branch 1** — when: has `a5:late` · he lives it: late
+  > *Behind the railing they're already shouting “Red, Red”. It's started without you.*
+  - On opening: the life remembers `wk:ending:a5-close` = late
+
+- **Branch 2** — when: has `a5:kobi-left` · he lives it: inside
+  > *You went in alone. Nobody put a hand on your shoulder, and nobody stopped you either. You're in the shirt, and inside everyone's in the shirt, and that's enough.*
+  - On opening: reputation +1 · the life remembers `wk:ending:a5-close` = there
+
+- **Branch 3** — when: `life:a5:shirt` is `ofir-scarf` · he lives it: inside
+  > *Dad puts a hand on your shoulder and steers you inside. In an ordinary shirt, with Marko's little scarf round your neck — and that's enough for someone by the fence to say “little red”.*
+  - On opening: reputation +1 · Marko: fondness +1 · the life remembers `wk:ending:a5-close` = there
+
+- **Branch 4** — when: has `a5:plain` · he lives it: inside
+  > *Dad puts a hand on your shoulder and steers you inside, before the first shout. You're in an ordinary shirt, and nobody looks at it but you.*
+  - On opening: reputation +1 · the life remembers `wk:ending:a5-close` = there
+
+- **Branch 5** — when: has `a5:fathers` · he lives it: inside
+  > *Dad puts a hand on your shoulder and steers you inside. You're in his shirt, rolled up three times, and someone by the fence said “got a little one, have you” and he didn't answer.*
+  - On opening: reputation +1 · reputation +1 · the life remembers `wk:ending:a5-close` = there
+
+- **Branch 6** — when: `life:a5:shirt` is `stained` · he lives it: inside
+  > *Dad puts a hand on your shoulder and steers you inside. You've got alley dust on the crest, and next to you is a man in a faded shirt with a stain ten years old. He looks at yours and nods, like he knows.*
+  - On opening: reputation +1 · the life remembers `wk:ending:a5-close` = there
+
+- **Branch 7** — when: always · he lives it: inside
+  > *Dad puts a hand on your shoulder and steers you inside, before the first shout. You're in the shirt. Nobody laughs.*
+  - On opening: reputation +1 · the life remembers `wk:ending:a5-close` = there
+
 #### `a6-half` · age 6–8 (2000)
 
 *At Home · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
@@ -13890,7 +13924,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.keep.two-scores`: “Two scores on one page”
 - `story.keep.two-sided-postcard`: “A two-sided card”
 - `story.keep.two-slips`: “Two slips, two legs”
-- `story.keep.two-tickets`: “Two tickets from the same night”
+- `story.keep.two-tickets`: “Two stubs from one big night”
 - `story.keep.two-views`: “Two prints of the view”
 - `story.keep.two-zeros-card`: “A card with two zeros”
 - `story.keep.vendors-tray`: “The vendor’s old tray”
