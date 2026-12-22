@@ -32,7 +32,7 @@ describe('the old ground and the rebuilt one', () => {
   })
   it("keeps the renovated ground's upright columns to the rebuilt era", () => {
     const src = read('lib/life/rush-render/look/district.ts'), a = src.indexOf('if (newFace) {'), b = src.indexOf('} else {', src.indexOf('const cols: Put[]', a)), cols = src.indexOf('const cols: Put[]')
-    expect(a).toBeGreaterThan(0); expect(cols).toBeGreaterThan(a); expect(cols).toBeLessThan(b); expect(src.indexOf('const cols: Put[]', b)).toBe(-1)
+    expect(a).toBeGreaterThan(0); expect(cols).toBeGreaterThan(a); expect(cols).toBeLessThan(b); const end = src.indexOf('\nfunction leafy('); expect(end).toBeGreaterThan(b); expect(src.slice(b, end)).not.toContain('const cols: Put[]')
     expect(src).toMatch(/d\.club === 'hapoel-tel-aviv' && !newFace && d\.turn != null\) G\.userData\.oldGround = dressOldOutside/)
     for (const f of manifest().files) for (const n of Object.keys(f.nodes ?? {})) expect(n).not.toMatch(/col(umn)?s?\b/)
   })

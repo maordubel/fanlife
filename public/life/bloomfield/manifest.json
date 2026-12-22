@@ -1,0 +1,129 @@
+{
+ "note": "Bloomfield before the rebuild of 2016-2019, modelled and baked in Blender by scripts/life/blender/bloomfield/ (README.md). The photographs were used to measure places and shapes; no pixel of any picture is in these files.",
+ "licence": "own geometry and bake; the concrete, plaster and metal grain is from ambientCG (CC0 1.0), see content/manual/asset-provenance.json",
+ "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+ "treatment": [
+  "bake",
+  "meshopt",
+  "encode-webp"
+ ],
+ "brands": "none: the boards are plain or the club's cloth; no company's name or mark",
+ "deyellowedTexels": 1991,
+ "bytes": 4205556,
+ "files": [
+  {
+   "file": "inside-terrace.glb",
+   "bytes": 919936,
+   "sha256": "535911274e1746f92e1707c8d5cb572fa51ba2fc9dd0f1921bac43f40a3e5edc",
+   "triangles": 49384,
+   "nodes": {
+    "bowl.mesh": 540,
+    "bowl.trim": 23950,
+    "east.mesh": 102,
+    "east.trim": 5254,
+    "masts.lamp": 720,
+    "masts.trim": 2624,
+    "north.mesh": 82,
+    "north.trim": 3320,
+    "own-family.mesh": 26,
+    "own-family.trim": 2608,
+    "own-ultras.mesh": 26,
+    "own-ultras.trim": 2144,
+    "press.trim": 920,
+    "roof.trim": 3356,
+    "trees.cut": 2392,
+    "trees.trim": 1320
+   }
+  },
+  {
+   "file": "inside-seats.glb",
+   "bytes": 1215256,
+   "sha256": "127790644b4cfca2390c2e3b82abc29c3f8746c3ab62f1eb0b23ed67de3e6ab4",
+   "triangles": 62234,
+   "nodes": {
+    "bowl.trim": 30058,
+    "east.trim": 6702,
+    "masts.lamp": 1080,
+    "masts.trim": 4400,
+    "north.trim": 4276,
+    "own-family.trim": 4398,
+    "own-ultras.trim": 3472,
+    "press.trim": 780,
+    "roof.trim": 3356,
+    "trees.cut": 2392,
+    "trees.trim": 1320
+   }
+  },
+  {
+   "file": "outside.glb",
+   "bytes": 762248,
+   "sha256": "ebf2156801c1b95d53b1ddcaed7ce11f6d126b9aff05f1478a7d7a77a8aa4ff3",
+   "triangles": 38500,
+   "nodes": {
+    "board.trim": 780,
+    "mast-late.lamp": 1080,
+    "mast-late.trim": 4400,
+    "mast-old.lamp": 720,
+    "mast-old.trim": 2624,
+    "out.cut": 188,
+    "out.trim": 17636,
+    "out-doors.trim": 296,
+    "rail-red-desk.trim": 284,
+    "rail-red-lite.trim": 148,
+    "rail-white-desk.trim": 316,
+    "rail-white-lite.trim": 170,
+    "roof.trim": 3356,
+    "seats.trim": 3240,
+    "terrace.mesh": 192,
+    "terrace.trim": 3070
+   }
+  },
+  {
+   "file": "trim-color-2048.webp",
+   "bytes": 292770,
+   "sha256": "fb80de9c6ee924b6cbd998ee2b4a2f13b9af4933a1ce7e19169fb5e2e7ffa134",
+   "kind": "color",
+   "width": 2048
+  },
+  {
+   "file": "trim-color-1024.webp",
+   "bytes": 77538,
+   "sha256": "187471fae7e48d297b5550f6b6d263eba366b3db4a9f3b6c018630cd85cc84e9",
+   "kind": "color",
+   "width": 1024
+  },
+  {
+   "file": "trim-normal-2048.webp",
+   "bytes": 482152,
+   "sha256": "c2c142dd60e45989290e86598a02948f97940010812f9ce31181ad36f5c60eee",
+   "kind": "normal",
+   "width": 2048
+  },
+  {
+   "file": "trim-normal-1024.webp",
+   "bytes": 127284,
+   "sha256": "f727637488a4408a5a3c739a3364b60bb45ef4ac0428d109fc3068df2bca0da6",
+   "kind": "normal",
+   "width": 1024
+  },
+  {
+   "file": "trim-orm-2048.webp",
+   "bytes": 109542,
+   "sha256": "c59e8aad53a768460a7683925dd11f5c7587dc657a779301bdeb944aedad9a14",
+   "kind": "orm",
+   "width": 2048
+  },
+  {
+   "file": "cutout.webp",
+   "bytes": 213334,
+   "sha256": "d4a4b706641c38afc0350fb9b7d9c830b4908c0a2119dbc8dcef6a8dde7be1e1",
+   "kind": "cutout"
+  },
+  {
+   "file": "mesh.webp",
+   "bytes": 5496,
+   "sha256": "cb2c58743ca07abd2c0f2cd0fa33cc7f1a8c22035a48e050d6f722adcddc197f",
+   "kind": "mesh"
+  }
+ ]
+}
