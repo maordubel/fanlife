@@ -81,8 +81,9 @@ def img(name, path=None, size=None, data=False):
     if data: im.colorspace_settings.name = 'Non-Color'
     return im
 photo = {k: img('ph_' + k, PHOTO / f'{k}.png') for k in ('face', 'skin', 'hair', 'top', 'trousers')}
-CLASS = {'skin': 'skin', 'tint_top': 'top', 'look-hta-pogi-8_clothes_0': 'trousers', 'tint_inner': 'top'}
-FLAT = {'tint_trim': meta['flat']['trim'], 'look-hta-pogi-8_brows': [0.07, 0.045, 0.03]}
+CLASS = {'skin': 'skin', 'look-hta-pogi-8_clothes_0': 'trousers'}
+FLAT = {'look-hta-pogi-8_brows': [0.07, 0.045, 0.03]}
+CLOTH = {'tint_top', 'tint_trim'}
 TINT = {'look-hta-pogi-8_shoes': meta['flat']['shoes']}
 for o in parts.values():
     for uvn, cam in (('proj', cam_f), ('projb', cam_b)):
@@ -91,11 +92,36 @@ for o in parts.values():
         md.aspect_x, md.aspect_y = (W / H, 1) if W > H else (1, H / W)
     o.data.uv_layers.active = o.data.uv_layers[0]
     o['is_head'] = 1.0 if o.name == 'Head' else 0.0
+# the shirt as one cloth (coordinator, 22.12.2026: front and back projections met in pale pinched patches at the shoulders):
+# one red sampled from the photo, the knit's own light and dark, and the cloth's folds from its own occlusion
+RED = [c ** 2.2 for c in meta['red']]
+log('shirt red (linear)', [round(c, 3) for c in RED])
+TRIM = [c ** 2.2 for c in meta['flat']['trim']]; CREAM = [c ** 2.2 for c in meta['flat']['shoes']]
+# the sleeve reaches mid upper arm (the look's shirt stops at the shoulder): painted on the arm's skin, with its white cuff
+body = parts['Body']; bv = verts(body)
+sleeve = np.zeros(len(bv)); cuff = np.zeros(len(bv))
+for side in ('l', 'r'):
+    b = pb['upperarm_' + side]; hd = np.array(rig.matrix_world @ b.head); tl = np.array(rig.matrix_world @ b.tail)
+    ax = tl - hd; ln = np.linalg.norm(ax); ax /= ln
+    g = body.vertex_groups.get('upperarm_' + side)
+    w = np.zeros(len(bv))
+    if g:
+        for v in body.data.vertices:
+            for ge in v.groups:
+                if ge.group == g.index: w[v.index] = ge.weight
+    t = ((bv - hd) @ ax) / ln
+    on = w > 0.25
+    sleeve[on & (t < 0.40)] = 1.0
+    cuff[on & (t >= 0.40) & (t < 0.47)] = 1.0
+for nm_, arr in (('sleeve', sleeve), ('cuff', cuff)):
+    at = body.data.attributes.new(nm_, 'FLOAT', 'POINT'); at.data.foreach_set('value', arr.astype(np.float32))
+log('sleeve verts', int(sleeve.sum()), 'cuff verts', int(cuff.sum()))
+sh = verts(parts['Shoes']); FOOTX = float(np.abs(sh[:, 0]).mean())
 baked = {}
 def principled(m): return next((n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'), None)
 def setup(m):
     """the bake picture of one material: what it shows from the photo, through the front and back projections"""
-    if m.name not in CLASS and m.name not in FLAT and m.name not in TINT: return None  # eyes, lashes, teeth keep their own
+    if m.name not in CLASS and m.name not in FLAT and m.name not in TINT and m.name not in CLOTH: return None  # eyes, lashes, teeth keep their own
     nt = m.node_tree; N = nt.nodes; L = nt.links
     out = next(n for n in N if n.type == 'OUTPUT_MATERIAL')
     src_tex = next((n for n in N if n.type == 'TEX_IMAGE' and n.image and any(l.to_node.type == 'BSDF_PRINCIPLED' and l.to_socket.name == 'Base Color' for l in n.outputs[0].links)), None)
@@ -104,7 +130,49 @@ def setup(m):
         if n.type == 'OUTPUT_MATERIAL' and n != bake_out: n.is_active_output = False
     bake_out.is_active_output = True; L.new(emit.outputs[0], bake_out.inputs['Surface'])
     name = m.name
-    if name in CLASS:
+    def rgb(c): n_ = N.new('ShaderNodeRGB'); n_.outputs[0].default_value = (*c, 1); return n_.outputs[0]
+    def mix(fac, a, b, blend='MIX'):
+        n_ = N.new('ShaderNodeMix'); n_.data_type = 'RGBA'; n_.blend_type = blend
+        if isinstance(fac, float): n_.inputs['Factor'].default_value = fac
+        else: L.new(fac, n_.inputs['Factor'])
+        for i, x in ((6, a), (7, b)):
+            if isinstance(x, (list, tuple)): n_.inputs[i].default_value = (*x, 1)
+            else: L.new(x, n_.inputs[i])
+        return n_.outputs[2]
+    def math_(op, a, b=None, clamp=False):
+        n_ = N.new('ShaderNodeMath'); n_.operation = op; n_.use_clamp = clamp
+        for i, x in ((0, a), (1, b)):
+            if x is None: continue
+            if isinstance(x, (int, float)): n_.inputs[i].default_value = x
+            else: L.new(x, n_.inputs[i])
+        return n_.outputs[0]
+    def pos(i): g_ = N.new('ShaderNodeNewGeometry'); sp_ = N.new('ShaderNodeSeparateXYZ'); L.new(g_.outputs['Position'], sp_.inputs[0]); return sp_.outputs[i]
+    def nrm_(i): g_ = N.new('ShaderNodeNewGeometry'); sp_ = N.new('ShaderNodeSeparateXYZ'); L.new(g_.outputs['Normal'], sp_.inputs[0]); return sp_.outputs[i]
+    def cloth():
+        """the shirt's red with the knit and the folds (occlusion)"""
+        c = rgb(RED)
+        if knit is not None: c = mix(0.28, c, knit, 'MULTIPLY')
+        ao = N.new('ShaderNodeAmbientOcclusion'); ao.samples = 16; ao.inputs['Distance'].default_value = 0.05
+        shade = mix(math_('ADD', math_('MULTIPLY', ao.outputs['AO'], 0.4), 0.6), [0.0, 0.0, 0.0], [1, 1, 1])  # 0.6 in a fold, 1 in the open
+        return mix(1.0, c, shade, 'MULTIPLY')
+    knit = src_tex.outputs[0] if (src_tex and name == 'tint_top') else None
+    if name == 'tint_top':
+        L.new(cloth(), emit.inputs['Color'])
+    elif name == 'tint_trim':  # the collar stays white; the old short sleeve's cuff, now inside the longer sleeve, is the cloth
+        knit = None
+        far = math_('GREATER_THAN', math_('ABSOLUTE', pos(0)), 0.10)
+        L.new(mix(far, rgb(TRIM), cloth()), emit.inputs['Color'])
+    elif name in TINT:  # canvas shoes: rubber sole and its tan stripe, cream canvas, white laces over the instep
+        zs = math_('SUBTRACT', pos(2), float(zmin))
+        canvas = mix(0.45, src_tex.outputs[0], CREAM) if src_tex else rgb(CREAM)
+        sole = math_('LESS_THAN', zs, 0.022); stripe = math_('MULTIPLY', math_('GREATER_THAN', zs, 0.022), math_('LESS_THAN', zs, 0.029))
+        lacezone = math_('MULTIPLY', math_('MULTIPLY', math_('GREATER_THAN', nrm_(2), 0.45), math_('GREATER_THAN', zs, 0.035)),
+                         math_('LESS_THAN', math_('ABSOLUTE', math_('SUBTRACT', math_('ABSOLUTE', pos(0)), FOOTX)), 0.013))
+        laces = math_('MULTIPLY', lacezone, math_('GREATER_THAN', math_('SINE', math_('MULTIPLY', pos(1), 420.0)), 0.2))
+        gap = math_('MULTIPLY', lacezone, math_('LESS_THAN', math_('SINE', math_('MULTIPLY', pos(1), 420.0)), -0.6))
+        c = mix(sole, canvas, [0.93, 0.92, 0.88]); c = mix(stripe, c, [0.36, 0.22, 0.12]); c = mix(gap, c, [0.35, 0.33, 0.30]); c = mix(laces, c, [0.97, 0.97, 0.95])
+        L.new(c, emit.inputs['Color'])
+    elif name in CLASS:
         def proj(k, uvn, flip):
             uv = N.new('ShaderNodeUVMap'); uv.uv_map = uvn; t = N.new('ShaderNodeTexImage'); t.image = photo[k]; t.extension = 'EXTEND'
             if flip:
@@ -122,22 +190,25 @@ def setup(m):
         geo = N.new('ShaderNodeNewGeometry'); sep = N.new('ShaderNodeSeparateXYZ'); L.new(geo.outputs['Normal'], sep.inputs[0])
         ramp = N.new('ShaderNodeMapRange'); ramp.inputs['From Min'].default_value = 0.25; ramp.inputs['From Max'].default_value = -0.2
         L.new(sep.outputs[1], ramp.inputs['Value'])  # normal.y < 0: facing the front camera (he faces -Y)
-        mix = N.new('ShaderNodeMix'); mix.data_type = 'RGBA'; L.new(ramp.outputs[0], mix.inputs['Factor'])
-        L.new(back, mix.inputs[6]); L.new(front, mix.inputs[7]); L.new(mix.outputs[2], emit.inputs['Color'])
+        mixn = N.new('ShaderNodeMix'); mixn.data_type = 'RGBA'; L.new(ramp.outputs[0], mixn.inputs['Factor'])
+        L.new(back, mixn.inputs[6]); L.new(front, mixn.inputs[7]); res = mixn.outputs[2]
+        if name == 'skin':
+            bright = N.new('ShaderNodeBrightContrast'); bright.inputs['Bright'].default_value = 0.035; L.new(res, bright.inputs['Color'])
+            res = bright.outputs[0]                                     # the skin a step lighter (coordinator)
+            a1 = N.new('ShaderNodeAttribute'); a1.attribute_name = 'sleeve'; a2 = N.new('ShaderNodeAttribute'); a2.attribute_name = 'cuff'
+            knit = None; res = mix(a1.outputs['Fac'], res, cloth()); res = mix(a2.outputs['Fac'], res, rgb(TRIM))
+        L.new(res, emit.inputs['Color'])
     elif name in FLAT:
         emit.inputs['Color'].default_value = (*FLAT[name], 1)
         if src_tex:  # keep the knit's light and dark
             mul = N.new('ShaderNodeMix'); mul.data_type = 'RGBA'; mul.blend_type = 'MULTIPLY'; mul.inputs['Factor'].default_value = 0.35
             mul.inputs[6].default_value = (*FLAT[name], 1); L.new(src_tex.outputs[0], mul.inputs[7]); L.new(mul.outputs[2], emit.inputs['Color'])
-    elif name in TINT and src_tex:
-        mix = N.new('ShaderNodeMix'); mix.data_type = 'RGBA'; mix.inputs['Factor'].default_value = 0.55
-        L.new(src_tex.outputs[0], mix.inputs[6]); mix.inputs[7].default_value = (*TINT[name], 1); L.new(mix.outputs[2], emit.inputs['Color'])
     else: return None
     tgt = N.new('ShaderNodeTexImage'); tgt.image = img('hero_' + name, size=SIZE); N.active = tgt
     baked[name] = (tgt.image, src_tex, out, bake_out, emit)
     return tgt
 for m in {s.material for o in parts.values() for s in o.material_slots if s.material}: setup(m)
-sc.render.engine = 'CYCLES'; sc.cycles.samples = 1; sc.cycles.device = 'CPU'
+sc.render.engine = 'CYCLES'; sc.cycles.samples = 16; sc.cycles.device = 'CPU'
 bpy.ops.object.select_all(action='DESELECT')
 todo = [o for o in parts.values() if any(s.material and s.material.name in baked for s in o.material_slots)]
 for o in todo: o.select_set(True)
@@ -178,104 +249,137 @@ for o in parts.values():
 for b in pb: b.rotation_quaternion = (1, 0, 0, 0)
 bpy.context.view_layer.update()
 
-# ------------------------------------------------------------------------------------------------ 4. hair: cards over a dark cap
+# ------------------------------------------------------------------------------------------------ 4. hair: a modelled volume of locks
+# (coordinator, 22.12.2026: dense, wavy, dark brown, with volume and a clean outline; no see-through crown. Ragged cards
+#  over a cap showed the scalp.) The scalp above the hairline is lifted into a shell of thick locks: a volume that rises
+#  toward the crown and the back, grooved into locks that fall from the crown and wave, opaque, with strand relief in its
+#  pictures. A few short cards only at the hairline and the nape soften the outline.
+from mathutils import noise as mnoise
 head = parts['Head']; hv = verts(head)
 browz = eyez + 0.022
-def strands(n=512):
-    """a 2x2 atlas of hair clumps: many fine strands, tapered tips, darker roots, a few lighter hairs"""
-    a = np.zeros((n, n, 4), np.float32); rng = np.random.default_rng(3); h2 = n // 2
-    for q in range(4):
-        ox, oy = (q % 2) * h2, (q // 2) * h2
-        for s in range(140 + 40 * q):
-            x0 = rng.uniform(0.08, 0.92) * h2; amp = rng.uniform(1, 5); ph = rng.uniform(0, 6.3); length = rng.uniform(0.6, 1.0)
-            wv = rng.uniform(0.7, 1.6); shade = rng.uniform(0.6, 1.25)
-            for y in range(int(h2 * length)):
-                t = y / h2; x = x0 + amp * math.sin(t * 9 * wv + ph) + (t ** 2) * rng.normal(0, 0.3)
-                xi = int(ox + x); yi = oy + y
-                if 0 <= xi < n and 0 <= yi < n:
-                    taper = 1 - max(0, (t - length * 0.7) / (length * 0.3 + 1e-6))
-                    c = np.array([0.075, 0.048, 0.032]) * shade * (0.75 + 0.5 * t)
-                    al = 0.9 * taper
-                    a[yi, xi, :3] = a[yi, xi, :3] * (1 - al) + c * al; a[yi, xi, 3] = max(a[yi, xi, 3], al)
-                    if xi + 1 < n: a[yi, xi + 1, :3] = c * 0.8; a[yi, xi + 1, 3] = max(a[yi, xi + 1, 3], al * 0.5)
-    im = img('hero_hair_strands', size=n); im.alpha_mode = 'STRAIGHT'; im.pixels.foreach_set(a[::-1].ravel()); return im
-hair_im = strands()
-hm = bpy.data.materials.new('hair'); hm.use_nodes = True; N = hm.node_tree.nodes; L = hm.node_tree.links; bs = N['Principled BSDF']
-t = N.new('ShaderNodeTexImage'); t.image = hair_im; L.new(t.outputs['Color'], bs.inputs['Base Color']); L.new(t.outputs['Alpha'], bs.inputs['Alpha'])
-bs.inputs['Roughness'].default_value = 0.42; bs.inputs['Metallic'].default_value = 0.0
-hm.blend_method = 'HASHED'; hm.use_backface_culling = False
-cap_m = bpy.data.materials.new('hair_cap'); cap_m.use_nodes = True; cap_m.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (0.045, 0.028, 0.019, 1)
-cap_m.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = 0.6
-# the cap: the scalp's faces above the brow line and behind the face, pushed out 3 mm
+y0 = hv[:, 1].min()
+def on_scalp(p):
+    if p[1] < y0 + 0.05: return p[2] > browz + 0.010          # the forehead: hair starts above the brow
+    if p[1] < y0 + 0.09: return p[2] > eyez + 0.008           # the temples
+    return p[2] > eyez - 0.080                               # behind the ears, down to the nape
 bm = bmesh.new(); bm.from_mesh(head.data); bm.verts.ensure_lookup_table()
-mwh = head.matrix_world; ev = hv
-face_c = Vector((0, ev[:, 1].min(), eyez))
-def on_scalp(i):
-    p = ev[i]
-    y0 = ev[:, 1].min()
-    if p[1] < y0 + 0.05: return p[2] > browz + 0.012          # the forehead: hair starts above the brow
-    if p[1] < y0 + 0.09: return p[2] > eyez + 0.01           # the temples
-    return p[2] > eyez - 0.075                               # behind the ears, down to the nape
-keep = [f for f in bm.faces if all(on_scalp(v.index) for v in f.verts)]
-cap_bm = bmesh.new(); vm = {}
+mw3 = head.matrix_world.to_3x3()
+keep = [f for f in bm.faces if all(on_scalp(hv[v.index]) for v in f.verts)]
+sb = bmesh.new(); vm = {}
 for f in keep:
     vs = []
     for v_ in f.verts:
-        if v_.index not in vm:
-            p = Vector(ev[v_.index]); nrm = (mwh.to_3x3() @ v_.normal).normalized()
-            vm[v_.index] = cap_bm.verts.new(p + nrm * 0.003)
+        if v_.index not in vm: vm[v_.index] = sb.verts.new(Vector(hv[v_.index]))
         vs.append(vm[v_.index])
-    try: cap_bm.faces.new(vs)
+    try: sb.faces.new(vs)
     except ValueError: pass
-cap_me = bpy.data.meshes.new('Hair'); cap_bm.to_mesh(cap_me); cap_bm.free(); bm.free()
-cap_me.materials.append(cap_m)
-cap = bpy.data.objects.new('Hair', cap_me); sc.collection.objects.link(cap)
-cap_me.calc_loop_triangles()
-cv = np.array([v.co[:] for v in cap_me.vertices]); crown = Vector((0, cv[:, 1].mean() + 0.01, cv[:, 2].max()))
-bvh = BVHTree.FromObject(cap, dg())
-tris = [(tuple(t.vertices), t.area) for t in cap_me.loop_triangles]; areas = np.array([a for _, a in tris]); areas /= areas.sum()
-cards = bmesh.new(); uvl = cards.loops.layers.uv.new('UVMap')
-def card(p, nrm, layer):
-    flow = (p - crown); flow -= nrm * flow.dot(nrm)
-    if flow.length < 1e-4: flow = Vector((0, -1, 0))
-    flow.normalize(); grav = Vector((0, 0, -1)); grav -= nrm * grav.dot(nrm)
-    if grav.length > 1e-4: flow = (flow * 0.6 + grav.normalized() * 0.4).normalized()
-    if p.y < cv[:, 1].min() + 0.045: flow = (Vector((random.uniform(-0.5, 0.5), -0.25, -1))).normalized()  # the fringe falls forward and down  # the fringe falls forward
-    side = nrm.cross(flow).normalized()
-    L_ = random.uniform(0.035, 0.06) * (1.0 + 0.15 * layer); w_ = random.uniform(0.02, 0.032)
-    front = p.y < cv[:, 1].min() + 0.045
-    if front: L_ = min(L_, max(0.012, p.z - (browz + 0.004)))  # the fringe stops above the brows: the face stays open
-    lift = 0.002 + 0.0035 * layer; curl = random.uniform(0.004, 0.009); ph = random.uniform(0, 6.3); segs = 5
-    q = random.randrange(4); u0, v0 = (q % 2) * 0.5, (q // 2) * 0.5
-    rows = []
-    for i in range(segs + 1):
-        t_ = i / segs
-        c = p + nrm * (lift + 0.005 * t_ * (1 + 0.5 * layer) * math.sin(t_ * 2.4)) + flow * (L_ * t_) + side * (curl * math.sin(ph + t_ * 7.5)) + nrm * curl * 0.6 * math.cos(ph + t_ * 7.5)
-        ww = w_ * (1 - 0.35 * t_)
-        a_ = cards.verts.new(c - side * ww / 2); b_ = cards.verts.new(c + side * ww / 2); rows.append((a_, b_, t_))
-    for i in range(segs):
-        f = cards.faces.new((rows[i][0], rows[i][1], rows[i + 1][1], rows[i + 1][0]))
-        for lp, (uu, vv) in zip(f.loops, ((0, rows[i][2]), (1, rows[i][2]), (1, rows[i + 1][2]), (0, rows[i + 1][2]))):
-            lp[uvl].uv = (u0 + 0.5 * uu, v0 + 0.5 * (1 - vv))
-for layer, count in ((0, 220), (1, 160), (2, 90)):
-    for k in range(count):
-        ti = np.random.choice(len(tris), p=areas); (a_, b_, c_), _ = tris[ti]
-        r1, r2 = random.random(), random.random()
-        if r1 + r2 > 1: r1, r2 = 1 - r1, 1 - r2
-        p = Vector(cv[a_]) * (1 - r1 - r2) + Vector(cv[b_]) * r1 + Vector(cv[c_]) * r2
-        loc, nrm, _, _ = bvh.find_nearest(p)
-        if loc is None: continue
-        if nrm.dot(loc - Vector((0, cv[:, 1].mean(), cv[:, 2].mean()))) < 0: nrm = -nrm
-        card(loc, nrm, layer)
-cards_me = bpy.data.meshes.new('Hair_cards'); cards.to_mesh(cards_me); cards.free(); cards_me.materials.append(hm)
-cards_o = bpy.data.objects.new('Hair_cards', cards_me); sc.collection.objects.link(cards_o)
-bpy.ops.object.select_all(action='DESELECT'); cap.select_set(True); cards_o.select_set(True); bpy.context.view_layer.objects.active = cap
-bpy.ops.object.join(); hair = cap
+bm.free()
+bmesh.ops.subdivide_edges(sb, edges=sb.edges[:], cuts=1, use_grid_fill=True, smooth=0.6)
+bmesh.ops.recalc_face_normals(sb, faces=sb.faces[:])
+sb.normal_update()
+P = np.array([v.co[:] for v in sb.verts]); ctr = Vector((P[:, 0].mean(), P[:, 1].mean() + 0.005, P[:, 2].min() + 0.02))
+crown = Vector((0, P[:, 1].mean() + 0.012, P[:, 2].max()))
+zlo, zhi = P[:, 2].min(), P[:, 2].max()
+edge = {v for e in sb.edges if e.is_boundary for v in e.verts}
+# how far each vertex is from the hairline (rings), so the volume grows from a clean edge
+dist = {v: (0 if v in edge else 99) for v in sb.verts}
+frontier = list(edge)
+for ring in range(1, 8):
+    nxt = []
+    for v in frontier:
+        for e in v.link_edges:
+            o = e.other_vert(v)
+            if dist[o] > ring: dist[o] = ring; nxt.append(o)
+    frontier = nxt
+LOCKS = 22
+uv_of = {}
+for v in sb.verts:
+    p = v.co; n = v.normal.copy()
+    if n.dot(p - ctr) < 0: n = -n
+    d = p - crown; az = math.atan2(d.x, -d.y)            # around the head, 0 at the face
+    pol = (p - ctr).angle(Vector((0, 0, 1)))               # from the crown down
+    h = (p.z - zlo) / max(zhi - zlo, 1e-4)
+    back = max(0.0, (p.y - y0 - 0.06) / 0.1)
+    vol = 0.010 + 0.016 * h ** 0.8 + 0.006 * min(back, 1.0)  # rises toward the crown and the back
+    grow = min(dist[v], 4) / 4.0
+    lock = math.cos(az * LOCKS / 2 + 1.7 * mnoise.noise(Vector((p.x, p.y, p.z)) * 18) + pol * 2.2)  # locks winding as they fall
+    wave = mnoise.noise(Vector((az * 1.3, pol * 7.0, 0.3)))
+    off = 0.0015 + grow * (vol + 0.006 * lock + 0.005 * wave)
+    v.co = p + n * off
+    uv_of[v] = ((az / (2 * math.pi) + 0.5) * 3.0, pol / math.pi * 2.0)
+uvl = sb.loops.layers.uv.new('UVMap')
+for f in sb.faces:
+    us = [uv_of[l.vert][0] for l in f.loops]
+    for l in f.loops:
+        u, w = uv_of[l.vert]
+        if max(us) - min(us) > 1.5 and u < 1.5: u += 3.0     # no stretched face across the seam at the back
+        l[uvl].uv = (u, w)
+for f in sb.faces: f.smooth = True
+shell_me = bpy.data.meshes.new('Hair'); sb.to_mesh(shell_me); sb.free()
+# strand relief: fine strands running down the locks (v), in clumps, lighter tips at the crown's sheen
+def hair_pics(n=512):
+    rng = np.random.default_rng(5)
+    x = np.arange(n)
+    rows = np.zeros(n)
+    for f, a in ((3, 0.35), (11, 0.25), (37, 0.2), (97, 0.12), (211, 0.08)):
+        rows += a * np.sin(2 * np.pi * (x * f / n) + rng.uniform(0, 6.3))
+    rows += 0.15 * rng.normal(size=n)
+    hgt = np.tile(rows, (n, 1))
+    wav = (np.sin(np.arange(n)[:, None] / n * 2 * np.pi * 4) * 6).astype(int)  # the strands wave along their length
+    hgt = np.stack([np.roll(hgt[i], wav[i, 0]) for i in range(n)])
+    hgt = (hgt - hgt.min()) / (hgt.max() - hgt.min())
+    base = np.array([0.135, 0.085, 0.052])                     # dark brown, as the picture (not black)
+    col = base[None, None, :] * (0.62 + 0.7 * hgt[..., None])
+    gx = np.roll(hgt, -1, 1) - np.roll(hgt, 1, 1)
+    nrm = np.dstack([-gx * 2.2, np.zeros_like(hgt), np.ones_like(hgt)]); nrm /= np.linalg.norm(nrm, axis=2, keepdims=True)
+    rough = 0.55 + 0.2 * (1 - hgt)
+    c = img('hero_hair', size=n); c.pixels.foreach_set(np.dstack([col, np.ones_like(hgt)]).astype(np.float32).ravel())
+    nm = img('hero_hair_n', size=n, data=True); nm.pixels.foreach_set(np.dstack([nrm * 0.5 + 0.5, np.ones_like(hgt)]).astype(np.float32).ravel())
+    orm = img('hero_hair_orm', size=n, data=True); orm.pixels.foreach_set(np.dstack([np.ones_like(hgt), rough, np.zeros_like(hgt), np.ones_like(hgt)]).astype(np.float32).ravel())
+    return c, nm, orm
+hc, hn, ho = hair_pics()
+hm = bpy.data.materials.new('hair'); hm.use_nodes = True; N = hm.node_tree.nodes; L = hm.node_tree.links; bs = N['Principled BSDF']
+t = N.new('ShaderNodeTexImage'); t.image = hc; L.new(t.outputs['Color'], bs.inputs['Base Color'])
+tn = N.new('ShaderNodeTexImage'); tn.image = hn; nmap = N.new('ShaderNodeNormalMap'); L.new(tn.outputs[0], nmap.inputs['Color']); L.new(nmap.outputs[0], bs.inputs['Normal'])
+to = N.new('ShaderNodeTexImage'); to.image = ho; sp = N.new('ShaderNodeSeparateColor'); L.new(to.outputs[0], sp.inputs[0]); L.new(sp.outputs[1], bs.inputs['Roughness'])
+bs.inputs['Metallic'].default_value = 0.0
+shell_me.materials.append(hm)
+hair = bpy.data.objects.new('Hair', shell_me); sc.collection.objects.link(hair)
+# a few short cards at the hairline and the nape only: a soft edge, never the crown
+def strands(n=256):
+    a = np.zeros((n, n, 4), np.float32); rng = np.random.default_rng(3)
+    for s in range(90):
+        x0 = rng.uniform(0.1, 0.9) * n; amp = rng.uniform(1, 3); ph = rng.uniform(0, 6.3); length = rng.uniform(0.6, 1.0)
+        for y in range(int(n * length)):
+            t_ = y / n; xi = int(x0 + amp * math.sin(t_ * 8 + ph))
+            if 0 <= xi < n:
+                al = 0.9 * (1 - max(0, (t_ - length * 0.6) / (length * 0.4 + 1e-6)))
+                a[y, xi, :3] = np.array([0.105, 0.068, 0.044]) * rng.uniform(0.7, 1.2); a[y, xi, 3] = max(a[y, xi, 3], al)
+    im = img('hero_hair_edge', size=n); im.alpha_mode = 'STRAIGHT'; im.pixels.foreach_set(a[::-1].ravel()); return im
+em = bpy.data.materials.new('hair_edge'); em.use_nodes = True; N = em.node_tree.nodes; L = em.node_tree.links; bs = N['Principled BSDF']
+t = N.new('ShaderNodeTexImage'); t.image = strands(); L.new(t.outputs['Color'], bs.inputs['Base Color']); L.new(t.outputs['Alpha'], bs.inputs['Alpha'])
+bs.inputs['Roughness'].default_value = 0.45; em.blend_method = 'HASHED'; em.use_backface_culling = False
+shell_me.materials.append(em)
+cb = bmesh.new(); cb.from_mesh(shell_me); cuv = cb.loops.layers.uv.active
+bnd = [e for e in cb.edges if e.is_boundary]
+random.shuffle(bnd)
+for e in bnd[:70]:
+    a_, b_ = e.verts; mid = (a_.co + b_.co) / 2; nrm = ((a_.normal + b_.normal) / 2).normalized()
+    if nrm.dot(mid - ctr) < 0: nrm = -nrm
+    down = Vector((0, 0, -1)); down -= nrm * down.dot(nrm); down = down.normalized() if down.length > 1e-4 else Vector((0, 0, -1))
+    if mid.y < y0 + 0.05: L_ = min(0.018, max(0.006, mid.z - browz - 0.002))   # the fringe's edge stays above the brows
+    else: L_ = random.uniform(0.014, 0.028)
+    side = (b_.co - a_.co).normalized() * 0.012
+    q = [cb.verts.new(mid - side + nrm * 0.004), cb.verts.new(mid + side + nrm * 0.004),
+         cb.verts.new(mid + side + down * L_ + nrm * 0.002), cb.verts.new(mid - side + down * L_ + nrm * 0.002)]
+    f = cb.faces.new(q); f.material_index = 1; f.smooth = True
+    for lp, uv in zip(f.loops, ((0, 1), (1, 1), (1, 0), (0, 0))): lp[cuv].uv = uv
+cb.to_mesh(shell_me); cb.free()
 hair.parent = rig; hair.matrix_parent_inverse = rig.matrix_world.inverted()
 hg = hair.vertex_groups.new(name='head'); hg.add(list(range(len(hair.data.vertices))), 1.0, 'REPLACE')
 md = hair.modifiers.new('rig', 'ARMATURE'); md.object = rig
 parts['Hair'] = hair
-log('hair: cap + cards,', len(hair.data.polygons), 'faces')
+log('hair: shell of locks,', len(hair.data.polygons), 'faces')
 
 tri = sum(len(p.vertices) - 2 for o in parts.values() for p in o.data.polygons)
 log('triangles', tri)

@@ -80,5 +80,6 @@ from scipy.signal import find_peaks
 pk, _ = find_peaks(ndimage.gaussian_filter1d(band, 2), distance=6)
 pk = sorted(pk, key=lambda i: -band[i])[:2]
 meta['eye_y'] = int(cy - ry * 0.7 + (max(pk) if pk else band.argmax()))
+meta['red'] = [float(np.median(im[cls['top']][:, c])) for c in range(3)]  # the shirt's one red (hero_photo.py paints it as one cloth)
 json.dump(meta, open(out / 'meta.json', 'w'), indent=1)
 print(json.dumps(meta))
