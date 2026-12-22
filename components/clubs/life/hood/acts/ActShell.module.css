@@ -392,3 +392,20 @@
 
 /* the Play button says 'Play · <verb>' on one line, whatever the language (a verb of a word, test-held) */
 .intro .play span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-inline-size: 0; }
+
+/* The same club-coloured ticket edge on every set. Leave the live camera and hit plane untouched. */
+.shell[data-phase=intro] .panel { overflow-y:auto; touch-action:pan-y; justify-content:safe center }
+.shell[data-phase=intro] .where { grid-column:1/-1 }
+.shell:not([data-live]) .field {
+  border-radius:9px;
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--lg-cream) 26%,transparent),
+    0 4px 0 var(--livery),0 18px 34px -12px var(--lg-navy);
+}
+.shell:not([data-live]) .field::after {
+  content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  box-shadow:inset 0 1px 0 color-mix(in srgb,var(--lg-cream) 45%,transparent),inset 0 -12px 24px -16px var(--lg-navy)
+}
+@media(max-width:959px){
+  .shell[data-phase=intro] .panel .intro {gap:5px}
+  .shell[data-phase=intro] .where {padding-block:3px}
+}
