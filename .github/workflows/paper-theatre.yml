@@ -11,9 +11,22 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shot: [empty_wide, empty_dark, seats_close, tunnel, penalty, net_goal, header, kick, celebrate, matchball, bergamo]
+        include:
+          - {name: r_empty_dark, shot: empty_dark, colours: '{"stand":"#4a4a52","stand2":"#2a2a30","hero":"#d7262e","hero2":"#f4f1ea","rival":"#f5c400","rival2":"#1c3f94","keeper":"#2bb673"}'}
+          - {name: r_empty_wide, shot: empty_wide, colours: '{"stand":"#4a4a52","stand2":"#2a2a30","hero":"#d7262e","hero2":"#f4f1ea","rival":"#f5c400","rival2":"#1c3f94","keeper":"#2bb673"}'}
+          - {name: r_seats_close, shot: seats_close, colours: '{"stand":"#4a4a52","stand2":"#2a2a30","hero":"#d7262e","hero2":"#f4f1ea","rival":"#f5c400","rival2":"#1c3f94","keeper":"#2bb673"}'}
+          - {name: r_tunnel, shot: tunnel, colours: '{"stand":"#4a4a52","stand2":"#2a2a30","hero":"#d7262e","hero2":"#f4f1ea","rival":"#f5c400","rival2":"#1c3f94","keeper":"#2bb673"}'}
+          - {name: r_penalty, shot: penalty, colours: '{"stand":"#4a4a52","stand2":"#2a2a30","hero":"#d7262e","hero2":"#f4f1ea","rival":"#f5c400","rival2":"#1c3f94","keeper":"#2bb673"}'}
+          - {name: r_net_goal, shot: net_goal, colours: '{"stand":"#4a4a52","stand2":"#2a2a30","hero":"#d7262e","hero2":"#f4f1ea","rival":"#f5c400","rival2":"#1c3f94","keeper":"#2bb673"}'}
+          - {name: r_kick, shot: kick, colours: '{"stand":"#4a4a52","stand2":"#2a2a30","hero":"#d7262e","hero2":"#f4f1ea","rival":"#f5c400","rival2":"#1c3f94","keeper":"#2bb673"}'}
+          - {name: r_celebrate, shot: celebrate, colours: '{"stand":"#4a4a52","stand2":"#2a2a30","hero":"#d7262e","hero2":"#f4f1ea","rival":"#f5c400","rival2":"#1c3f94","keeper":"#2bb673"}'}
+          - {name: r_header, shot: header, colours: '{"stand":"#4a4a52","stand2":"#2a2a30","hero":"#d7262e","hero2":"#f4f1ea","rival":"#f5c400","rival2":"#1c3f94","keeper":"#2bb673"}'}
+          - {name: y_celebrate, shot: celebrate, colours: '{"stand":"#4a4a52","stand2":"#2a2a30","hero":"#f5c400","hero2":"#1c3f94","rival":"#d7262e","rival2":"#f4f1ea","keeper":"#2bb673"}'}
+          - {name: y_net_goal, shot: net_goal, colours: '{"stand":"#4a4a52","stand2":"#2a2a30","hero":"#f5c400","hero2":"#1c3f94","rival":"#d7262e","rival2":"#f4f1ea","keeper":"#2bb673"}'}
+          - {name: y_penalty, shot: penalty, colours: '{"stand":"#4a4a52","stand2":"#2a2a30","hero":"#f5c400","hero2":"#1c3f94","rival":"#d7262e","rival2":"#f4f1ea","keeper":"#2bb673"}'}
+          - {name: y_kick, shot: kick, colours: '{"stand":"#4a4a52","stand2":"#2a2a30","hero":"#f5c400","hero2":"#1c3f94","rival":"#d7262e","rival2":"#f4f1ea","keeper":"#2bb673"}'}
     env:
-      PLATES_COLOURS: '{"stand":"#e8641e","stand2":"#b84a14","hero":"#1e4fa0","hero2":"#101820","rival":"#f3efe6","rival2":"#16161a","keeper":"#d9e021"}'
+      PLATES_COLOURS: ${{ matrix.colours }}
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: scripts/football-stories/packfilm, sparse-checkout-cone-mode: true}
@@ -22,7 +35,7 @@ jobs:
       - run: pip install -q bpy && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libsm6 libxkbcommon0 > /dev/null
       - run: |
           python scripts/football-stories/packfilm/stage.py ${{ matrix.shot }} frames 1280 720 8 --frames=96
-          ffmpeg -y -v error -framerate 30 -i frames/%04d.png -c:v libx264 -preset slow -crf 17 -pix_fmt yuv420p ${{ matrix.shot }}.mp4
-          python scripts/football-stories/packfilm/stage.py ${{ matrix.shot }} ${{ matrix.shot }}.png 1920 1080 24 --frames=96
+          ffmpeg -y -v error -framerate 30 -i frames/%04d.png -c:v libx264 -preset slow -crf 17 -pix_fmt yuv420p ${{ matrix.name }}.mp4
+          python scripts/football-stories/packfilm/stage.py ${{ matrix.shot }} ${{ matrix.name }}.png 1920 1080 24 --frames=96
       - uses: actions/upload-artifact@v4
-        with: {name: '${{ matrix.shot }}', path: '${{ matrix.shot }}.*'}
+        with: {name: '${{ matrix.name }}', path: '${{ matrix.name }}.*'}
