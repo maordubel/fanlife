@@ -397,6 +397,9 @@ export type ArchiveRef = {
   sources: {title: string; publisher: string; url: string | null}[]
   /** present only when the title is a scoreline this build could read with certainty */
   match?: MatchFacts
+  /** `neutral`: the club was the home side but did not play at its own ground (a home tie played abroad, recorded by the
+   *  away-days master): never staged at the home turnstile */
+  venue?: 'neutral'
 }
 
 /* ───────────── a club's life, composed ───────────── */

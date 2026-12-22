@@ -294,13 +294,13 @@
    "playedOn": "2002-11-14",
    "homeClubSlug": "הפועל-תל-אביב",
    "awayClubSlug": "לידס",
-   "homeScore": 4,
-   "awayScore": 1,
-   "venueSlug": "בלומפילד",
+   "homeScore": 1,
+   "awayScore": 4,
+   "venueSlug": null,
    "status": "played",
    "confidence": 2,
-   "sourceUrl": "https://wiki.red-fans.com/",
-   "sourceTitle": "ויקיפועל — מסמך המחקר של צוות The Worker, 1.9.2026"
+   "sourceUrl": "https://match.uefa.com/v5/matches?matchId=70341",
+   "sourceTitle": "UEFA — match centre API, H. Tel-Aviv 1-4 Leeds, 14.11.2002, Stadio Artemio Franchi, Florence"
   },
   {
    "seasonLabel": "2010/11",

@@ -1,73 +1,5 @@
 # LIFE — THE MASTER SCRIPT · Hapoel Petah Tikva · part 2
 
-#### The neighbour from the third floor · `act-neighbour-after` · age 6–13 (1990)
-
-*At The corner · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
-
-*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
-
-- **Branch 1** — when: `act:neighbour:gift` is `money`
-  > *She slips a coin into your pocket and pushes your hand back when you try to give it back.*
-
-- **Branch 2** — when: `act:neighbour:gift` is `food`
-  > *She doesn't give money. She gives a plate, covered with a tea towel. “Eat. You're skinny.”*
-
-- **Branch 3** — when: always
-  > *She doesn't say thank you. She says: “I owe you one.” And means it.*
-
-#### `act-papers-after` · age 6–13 (1990)
-
-*At The corner · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
-
-*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
-
-- **Branch 1** — when: `act:papers:tier` is `away`
-  > *The man at the stand takes the bundle back without a word. “Fine. Me, as usual.”*
-
-- **Branch 2** — when: `act:papers:tier` is `high`
-  > *The man at the stand doesn't look up: “Not one letterbox had to wait. Your way's better than mine.”*
-  > *He pays, and adds one paper for you. “Read it. You deliver them, after all.”*
-
-- **Branch 3** — when: `act:papers:tier` is `mid`
-  > *“They all got there,” he says. “A bit roundabout, but they got there.”*
-
-- **Branch 4** — when: always
-  > *“Half the buildings got theirs after coffee. Next time think about the route before you run.”*
-
-#### The parliament by the fence · `act-parliament` · age 6–23 (1990)
-
-*At The ground · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
-
-*Direction: wide on The ground at 17:30 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
-
-- **Branch 1** — when: has `act:parliament:done`
-  > *By the fence they're still arguing — [crowd1] and [crowd2], about the same goal, just as loud.*
-
-- **Branch 2** — when: always
-  > *A little group stands by the fence: [crowd1], [crowd2] and a few others. Hands in the air, one goal, three versions.*
-  > *“You! You were there, weren't you? Tell him how it went in.”*
-  - **Get into the argument** `join`
-  - **Keep walking** `later`
-
-#### The parliament by the fence · `act-parliament-after` · age 6–13 (1990)
-
-*At The ground · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
-
-*Direction: wide on The ground at 17:30 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
-
-- **Branch 1** — when: `act:parliament:tier` is `away`
-  > *A shrug by the fence, and someone says: “There you go, he doesn't know either.”*
-
-- **Branch 2** — when: `act:parliament:tier` is `high`
-  > *A second's silence. Then, from [crowd2]: “All right. All right! That's how it was.”*
-  > *A hand on your shoulder, like you scored that goal yourself.*
-
-- **Branch 3** — when: `act:parliament:tier` is `mid`
-  > *“Nearly,” from [crowd2]. “Exactly,” from [crowd1]. The argument starts all over again, with you in it this time.*
-
-- **Branch 4** — when: always
-  > *A short laugh by the fence: “That's not how it was, mate. But nice try.” And they carry on without you.*
-
 #### The lads on the pitch · `act-pitch-rumble-after` · age 6–13 (1990)
 
 *At The pitch · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
@@ -13384,6 +13316,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.heist.a.mate`: “Find your mate”
 - `story.heist.a.neighbour`: “Ask next door”
 - `story.heist.a.radio`: “Get the radio working”
+- `story.heist.a.ring`: “Ring your mate”
 - `story.heist.a.shift`: “A shift behind the counter”
 - `story.heist.after.money`: “The money’s on the table.”
 - `story.heist.after.people`: “Nobody goes alone.”
@@ -13702,7 +13635,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.keep.two-scores`: “Two scores on one page”
 - `story.keep.two-sided-postcard`: “A two-sided card”
 - `story.keep.two-slips`: “Two slips, two legs”
-- `story.keep.two-tickets`: “Two tickets from the same night”
+- `story.keep.two-tickets`: “Two tickets kept back for one big night”
 - `story.keep.two-views`: “Two prints of the view”
 - `story.keep.two-zeros-card`: “A card with two zeros”
 - `story.keep.vendors-tray`: “The vendor’s old tray”

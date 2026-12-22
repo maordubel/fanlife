@@ -40,7 +40,8 @@ export function localNights(view: ClubArchiveView, birthYear: number | null, tak
   // the Fitter's years are his real age on the night (a companion's scene is younger than the life's first age)
   const mine = LOCAL_MISSIONS.filter(m => localOf(m.id)?.club === view.clubId && LOCAL_CHOSEN[m.id]).map(m => ({...m, age: localNightAge(localOf(m.id)!)}))
   if (!mine.length) return {}
-  const used = new Set(Object.values(taken).map(n => n.factId))
+  // one club plays one match a day: a night is taken by its fact id or by its day
+  const used = new Set(Object.values(taken).flatMap(n => [n.factId, ...(n.precision === 'day' && n.on ? [`day:${n.on}`] : [])]))
   const nights = storyNights(view, birthYear, mine, LOCAL_CHOSEN)
-  return Object.fromEntries(Object.entries(nights).filter(([id, n]) => (n.on === LOCAL_CHOSEN[id] || n.factId === LOCAL_CHOSEN[id]) && !used.has(n.factId)))
+  return Object.fromEntries(Object.entries(nights).filter(([id, n]) => (n.on === LOCAL_CHOSEN[id] || n.factId === LOCAL_CHOSEN[id]) && !used.has(n.factId) && !(n.precision === 'day' && n.on && used.has(`day:${n.on}`))))
 }

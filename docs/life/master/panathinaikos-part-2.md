@@ -38,55 +38,54 @@
   - Some nights you keep for yourself.
   - what stays: “You kept that night to yourself.” · nothing material
 
-### 8 May 2004 · final · Panathinaikos 3–1 Olympiacos
+### 7 December 2004 · europe · Panathinaikos 4–1 PSV
 
-- **Source:** Greece Cup 2003/04 (RSSSF, https://rsssf.org/tablesg/grkcup04.html)
-- **YouTube (the match):** https://www.youtube.com/watch?v=vITSMWfLUm8 — “Panathinaikos 3–1 Olympiacos” (verified; recorded in `docs/life/highlights/hunt-2026-11-24-audited.md`)
-- **More of the same night:** https://www.youtube.com/watch?v=g048UokW2iI — “Panathinaikos 3-1 Olympiacos” (recorded in `docs/life/highlights/hunt-2026-12-17-audited.md`)
+- **Source:** UEFA match centre — official match record 79514 (UEFA, https://match.uefa.com/v5/matches?matchId=79514)
+- **YouTube:** no recorded link.
 
-#### The build-up · the final · age 26 · night
+#### The build-up · a European night · age 26 · night
 
-> **HOOK (countdown):** *The street has been counting all week. Three. Two…*
-> *All week the street talks about one thing: the final against Olympiacos.*
+> **HOOK (countdown):** *Seven days to go. Six. Five. Four. Three…*
+> *All week the street talks about one thing: a European night against PSV.*
 > **Kostas:** The crew meets at six. Flags, drums, the lot. You in?
-> *8 May 2004. The kind of night people talk about for years.*
+> *7 December 2004. The kind of night people talk about for years.*
 
 - **Pay in and hold up your square of the mosaic** — mini-game: `tifo-mosaic` (needs 3 coins)
   - Your door. Then the corner, scarves already out. Then the kiosk, the paper under your arm. Then the gate, the steps, the stand.
   - A coloured card on every seat. Yours is a corner.
   - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for the final with the crew.” · the life remembers `gn-watch` = panathinaikos-greek-cup-final-2004 · the life remembers `gn-day:panathinaikos-greek-cup-final-2004` = 1:1 · the life remembers `gn-age:panathinaikos-greek-cup-final-2004` = 26 · the life remembers `gn-with:panathinaikos-greek-cup-final-2004` = crew · the life remembers `gn-in:panathinaikos-greek-cup-final-2004` = tifo-mosaic · -3 coins · Kostas +1 (bond) · keeps “Your ticket stub: Panathinaikos 3–1 Olympiacos” in the Box
+  - what stays: “In for a European night with the crew.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-79514 · the life remembers `gn-day:panathinaikos-uefa-ev-79514` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-79514` = 26 · the life remembers `gn-with:panathinaikos-uefa-ev-79514` = crew · the life remembers `gn-in:panathinaikos-uefa-ev-79514` = tifo-mosaic · -3 coins · Kostas +1 (bond) · keeps “Your ticket stub: Panathinaikos 4–1 PSV” in the Box
 
 - **Run for the last bus with the crew** — mini-game: `last-bus` (needs 1 coins)
   - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-greek-cup-final-2004 · the life remembers `gn-day:panathinaikos-greek-cup-final-2004` = 1:1 · the life remembers `gn-age:panathinaikos-greek-cup-final-2004` = 26 · the life remembers `gn-with:panathinaikos-greek-cup-final-2004` = crew · -1 coins · Kostas +1 (bond)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-79514 · the life remembers `gn-day:panathinaikos-uefa-ev-79514` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-79514` = 26 · the life remembers `gn-with:panathinaikos-uefa-ev-79514` = crew · -1 coins · Kostas +1 (bond)
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
   - The dial between two stations until the voice comes clear.
   - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
-  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-greek-cup-final-2004 · the life remembers `gn-day:panathinaikos-greek-cup-final-2004` = 1:1 · the life remembers `gn-age:panathinaikos-greek-cup-final-2004` = 26 · the life remembers `gn-with:panathinaikos-greek-cup-final-2004` = crew
+  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-79514 · the life remembers `gn-day:panathinaikos-uefa-ev-79514` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-79514` = 26 · the life remembers `gn-with:panathinaikos-uefa-ev-79514` = crew
 
 - **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
   - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
   - A hundred others without tickets, reading the game off the roar.
   - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
-  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-greek-cup-final-2004 · the life remembers `gn-day:panathinaikos-greek-cup-final-2004` = 1:1 · the life remembers `gn-age:panathinaikos-greek-cup-final-2004` = 26 · the life remembers `gn-with:panathinaikos-greek-cup-final-2004` = crew
+  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-79514 · the life remembers `gn-day:panathinaikos-uefa-ev-79514` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-79514` = 26 · the life remembers `gn-with:panathinaikos-uefa-ev-79514` = crew
 
-#### The morning after · the final · age 26 · morning
+#### The morning after · a European night · age 26 · morning
 
-> **HOOK (paper):** *One night, a whole back page. Somewhere in it, a line that is yours.*
-> *The morning after. The back page is pegged up on the kiosk: “Panathinaikos 3–1 Olympiacos”.*
+> **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
+> *The morning after. The back page is pegged up on the kiosk: “Panathinaikos 4–1 PSV”.*
 > **Vangelis:** What a night. Nobody on this street slept.
 
 - **Buy the paper and keep the back page** (needs 1 coins)
   - You fold it so the score is on the outside.
   - if he cannot: **Read it over somebody’s shoulder** — You read it twice over a stranger’s shoulder. He lets you. (You read the paper over a stranger’s shoulder.)
-  - what stays: “The back page is yours: “Panathinaikos 3–1 Olympiacos”.” · -1 coins · keeps “The back page: “Panathinaikos 3–1 Olympiacos”” in the Box
+  - what stays: “The back page is yours: “Panathinaikos 4–1 PSV”.” · -1 coins · keeps “The back page: “Panathinaikos 4–1 PSV”” in the Box
 
 - **Sing last night’s song down the street**
   - The street joins in by the second line.
@@ -98,8 +97,8 @@
 
 #### Where were you that night? · age 36 · memory
 
-> **HOOK (die-hard):** *Everybody remembers that night. Far fewer remember where they stood.*
-> *Years later, somebody brings it up, the way people do: 8 May 2004, “Panathinaikos 3–1 Olympiacos”.*
+> **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
+> *Years later, somebody brings it up, the way people do: 7 December 2004, “Panathinaikos 4–1 PSV”.*
 > **Kostas:** Where were you that night?
 
 - **Tell it as it was**
@@ -15827,6 +15826,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.heist.a.mate`: “Find your mate”
 - `story.heist.a.neighbour`: “Ask next door”
 - `story.heist.a.radio`: “Get the radio working”
+- `story.heist.a.ring`: “Ring your mate”
 - `story.heist.a.shift`: “A shift behind the counter”
 - `story.heist.after.money`: “The money’s on the table.”
 - `story.heist.after.people`: “Nobody goes alone.”
@@ -16145,7 +16145,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.keep.two-scores`: “Two scores on one page”
 - `story.keep.two-sided-postcard`: “A two-sided card”
 - `story.keep.two-slips`: “Two slips, two legs”
-- `story.keep.two-tickets`: “Two tickets from the same night”
+- `story.keep.two-tickets`: “Two tickets kept back for one big night”
 - `story.keep.two-views`: “Two prints of the view”
 - `story.keep.two-zeros-card`: “A card with two zeros”
 - `story.keep.vendors-tray`: “The vendor’s old tray”

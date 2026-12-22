@@ -119,7 +119,6 @@ export const LINE_HOLDS: Readonly<Record<string, readonly number[]>> = {
   "the-far-job/walk-the-streets": [1],
   "the-older-lot/walk-them": [1],
   "the-only-bus/another-way": [1],
-  "the-promise/both-halves": [1],
   "the-room/the-letter": [1],
   "the-steps/fetch-the-scarf": [1],
   "their-banner/the-decoy": [1],

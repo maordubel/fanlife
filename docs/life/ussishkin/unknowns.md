@@ -5,7 +5,8 @@ Open items, each with the provisional choice made and what would settle it.
 1. **True footprint and every dimension.** All numbers are estimates on a 28 x 15 m court hypothesis
    (`dimensions.md`). A plan, a photo with a known object, or an original supporter's correction settles them.
 2. **Bank labels (S1/S2 handedness).** Three views put S2 on the left looking from E2 to E1; the earlier build had it
-   the other way. Owner to confirm.
+   the other way. Settled by the owner, 22.12.2026: from the entrance, the pale bank (S2) is on the left (rule
+   life-ussishkin-handedness, pinned by `tests/life-ussishkin-orientation.test.ts`).
 3. **Which flank carries the big advertising panels (A 00:08).** Put on the -v flank, frames only.
 4. **E1 elevation, rear facade, roof plan, number of entrances, compass orientation.** Neutral provisional geometry.
 5. **Corridor and way in under E2.** From the owner's memory (17.12.2026); no frame shows it. The way in reaches the
