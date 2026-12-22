@@ -5,13 +5,6 @@
    "sparse": [
     "lib/og/fonts"
    ],
-   "run": "O=scripts/life/studio/objects; J=$O/vehicles.json\npython3 scripts/life/studio/fetch.py objaverse:48db6facb4b64e99b60f36b8c01185e1 polyhaven:asphalt_02\npython3 $O/plates.py $OUT/plates.png\nfor i in punto-95; do\n blender -b --factory-startup -P $O/refine.py -- $J $i --px 2048 2>&1 | grep -E \"^(high|low|uv|lod|plate|piece|DONE|badges|straight)|Error|line [0-9]\" || true\n python3 $O/dress.py $J $i --size 1024 || continue\n blender -b --factory-startup -P $O/street.py -- $J one --ids $i --px 1800 --spp 32 --name one-$i 2>&1 | grep -E \"Error|line [0-9]\" || true\ndone\nrm -f $OUT/plates*.png"
-  },
-  {
-   "name": "fleet-2",
-   "sparse": [
-    "lib/og/fonts"
-   ],
    "run": "O=scripts/life/studio/objects; J=$O/vehicles.json\npython3 scripts/life/studio/fetch.py objaverse:e4f9463f6e004b90bb977d12f6375b9c polyhaven:asphalt_02\npython3 $O/plates.py $OUT/plates.png\nfor i in saloon-04; do\n blender -b --factory-startup -P $O/refine.py -- $J $i --px 2048 2>&1 | grep -E \"^(high|low|uv|lod|plate|piece|DONE|badges|straight)|Error|line [0-9]\" || true\n python3 $O/dress.py $J $i --size 1024 || continue\n blender -b --factory-startup -P $O/street.py -- $J one --ids $i --px 1800 --spp 32 --name one-$i 2>&1 | grep -E \"Error|line [0-9]\" || true\ndone\nrm -f $OUT/plates*.png"
   }
  ]

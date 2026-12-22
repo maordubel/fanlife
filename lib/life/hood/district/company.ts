@@ -1,4 +1,4 @@
-import {carry,carryHome,carryTo,companionStart,companionStep,type Carrier,type Companion} from '../companion'
+import {carry,carryHome,carryTo,companionStart,companionStep,COMPANION,type Carrier,type Companion} from '../companion'
 import type {HoodRun} from '../run'
 import type {Step} from '../../rush/level'
 import {streetObject} from './direction'
@@ -41,3 +41,33 @@ export function walkTogether(c:Company|null,run:HoodRun,plan:string|null,dt:numb
   for(const {step} of c.bindings){step.x=x;step.z=z}
   return c
 }
+
+/** a step off his shoulder, across the way he faces (along the barrier, or along the step he stands on) */
+export const besideOf=(sim:{x:number;z:number;heading:number})=>({x:sim.x+Math.cos(sim.heading)*COMPANION.side,z:sim.z-Math.sin(sim.heading)*COMPANION.side})
+
+/**
+ * The one beside him on a held night (story/title-night.ts → besideNow): the hood's own person is taken to his shoulder
+ * where they meet him, follows him there on the existing trail solver, and goes home when nobody is beside him any more
+ * (the whistle, a fresh run, a load). No second figure is made, and the talk's lens finds them a step away, not down the street.
+ */
+export type Beside={run:HoodRun;who:string;actor:Carrier;trail:Companion}
+const markBeside=(run:HoodRun,who:string,on:boolean)=>{ const p=run.level.hood?.people.find(q=>q.id===who); if(p) p.beside=on||undefined }
+export function stayBeside(c:Beside|null,run:HoodRun,who:string|null,dt:number):Beside|null{
+  if(c && (c.run!==run || c.who!==who)){ leaveBeside(c); c=null }
+  if(!who) return null
+  const {level,sim}=run
+  if(!c){
+    const actor=carry(who,level.hood?.people??[],level.standers)
+    if(!actor) return null
+    const at=besideOf(sim)
+    c={run,who,actor,trail:{...companionStart(at),heading:sim.heading}}
+    // at his shoulder they are company, not a conversation: the press stays his (the cards, the chant, the camera)
+    markBeside(run,who,true)
+  }
+  c.trail.vWalk=Math.max(c.trail.vWalk,Math.min(11,sim.speed*1.14),4)
+  if(dt>0) c.trail=companionStep(c.trail,dt,sim,'dad')
+  carryTo(c.actor,c.trail.x,c.trail.z)
+  return c
+}
+/** nobody beside him any more (a fresh run, a load, a quit): the person goes home */
+export function leaveBeside(c:Beside|null){ if(c){ carryHome(c.actor); markBeside(c.run,c.who,false) } }

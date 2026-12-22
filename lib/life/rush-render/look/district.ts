@@ -661,13 +661,13 @@ export function cityDetail(G: THREE.Group, lite: boolean): (eye: V) => void {
     }
   }
 }
-/** the real piece (CC0, props.ts) over the nearest `cap` of a batch's boxes: the boxes stand until it arrives, and the
+/** the real piece (CC0, props.ts) over the nearest `cap` of a batch's boxes: the boxes stand until it is drawn, and the
  *  rest of the street keeps its boxes (a piece costs its triangles per instance; the near ones are the ones seen) */
 function realPieces(G: THREE.Group, keep: DistrictCtx['keep'], id: PropId, boxes: THREE.InstancedMesh[], list: Put[], name: string, o: {tint?: string; tintK?: number; shadow?: boolean} = {}) {
   if (!list.length) return
   // a piece with no stand-in boxes is solid through its own footprint (the boxes' batch already gave theirs)
   if (!boxes.length && SOLID.has(name)) solidsOf(UNIT_BOX, list)
-  instanceProp(G, id, list, {name, ...o, ready: () => { for (const b of boxes) b.removeFromParent() }}, keep)
+  instanceProp(G, id, list, {name, ...o, shown: () => { for (const b of boxes) b.removeFromParent() }}, keep)
 }
 /** a polyline moved `off` to the left of travel, a vertex for each of its own (the two segments' normals averaged) */
 function offsetLine(p: V[], off: number): V[] {

@@ -9,6 +9,7 @@
  *
  *   node scripts/life/props/fetch.mjs <download-dir> only-missing-glb
  *   node scripts/life/props/build.mjs <download-dir> <tools-dir>
+ *   node scripts/life/props/fit-textures.mjs <tools-dir>      (relief and roughness to half the colour's size)
  *
  * Per file: 1k glTF → dedup + weld → simplify to the triangle budget → textures resized (1024 for the
  * big pieces, 512 for the small) → WebP, relief and roughness kept on every piece (rule life-3d-standard) → meshopt →

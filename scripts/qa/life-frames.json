@@ -34,7 +34,7 @@
    "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=13:30",
    "w": 1366,
    "h": 768,
-   "js": "((s) => ({x: s.x + Math.sin(s.ry + 0.35) * 4.5, z: s.z + Math.cos(s.ry + 0.35) * 4.5, heading: s.ry + 0.35 + Math.PI}))(window.__lifeScenes.find(s => s.use === 'school'))",
+   "js": "((s) => ({x: s.x + Math.sin(s.ry + 0.35) * 4.5, z: s.z + Math.cos(s.ry + 0.35) * 4.5, heading: s.ry + 0.35 + Math.PI}))(['school', 'home', 'domino', 'goal', 'tyres'].map(u => window.__lifeScenes.find(s => s.use === u)).find(Boolean))",
    "wait": 15000,
    "ui": false
   },
