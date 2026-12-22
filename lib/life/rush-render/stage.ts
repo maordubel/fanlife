@@ -38,7 +38,7 @@ import {dressPlaces, type Places} from './look/places'
 import {carCabin, carPaints, carShell, cityGlowTexture, dressDistrict, type DistrictDress} from './look/district'
 import {intoBox, kitMaterial, loadKit, lod, SHADOW_LAYER, trafficCar} from './look/kit'
 import {placesLook} from '@/lib/life/hood/places/worker'
-import {onPhone, pictureCap, slim} from './look/diet'
+import {keepWhole, onPhone, pictureCap, slim} from './look/diet'
 import {gpuHurt, phoneCityLadder, sharpGovernor} from './look/sharp'
 import {eraGrade} from '@/lib/life/hood/era'
 import {inShop, type ShopId} from '@/lib/life/hood/places/shop'
@@ -2662,7 +2662,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     const img = t.image as {width?: number; data?: unknown} | null | undefined, rt = (t as THREE.Texture & {isRenderTargetTexture?: boolean}).isRenderTargetTexture
     if (rt || !img || (!img.width && !img.data && !(t as THREE.CubeTexture).isCubeTexture)) return false // not arrived yet: the next look takes it
     uploaded.add(t)
-    if (picCap) slim(t, picCap)
+    if (picCap) { if ((renderer.properties.get(t) as {__webglTexture?: unknown}).__webglTexture) keepWhole(t); else slim(t, picCap) }
     try { renderer.initTexture(t) } catch { /* drawn on first use instead */ }
     return true
   }

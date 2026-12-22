@@ -2,54 +2,68 @@ import {readFileSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
 import {readEntrySettings} from '@/lib/life/entry'
 import {DEFAULT_SETTINGS, readSettings, settingsKey, type Store} from '@/lib/life/hood/save'
-import {ceilingKey, chose, fell, highHolds, markUp, openOn, upKey} from '@/lib/life/hood/spare'
+import {SPARE_MS, STALE_MS, ceilingKey, chose, fell, highHolds, markUp, openOn, tabName, upKey} from '@/lib/life/hood/spare'
 
 const store = (o: Record<string, string> = {}): Store & {o: Record<string, string>} => ({o, getItem: k => o[k] ?? null, setItem: (k, v) => { o[k] = v }, removeItem: k => { delete o[k] }})
 const high = {...DEFAULT_SETTINGS, quality: 'high' as const, phoneHigh: true}
 
+const T = 1_800_000_000_000, me = 'me', open = (s: Store | null, set: typeof DEFAULT_SETTINGS, coarse = true, now = T, tab = me) => openOn(s, set, coarse, tab, now)
+const rungOf = (s: {o: Record<string, string>}) => s.o[ceilingKey] ? (JSON.parse(s.o[ceilingKey]!) as {rung: string}).rung : null
+
 describe('a phone that could not hold the picture opens the next time with a lighter one', () => {
   it('a page killed under High opens on the light picture, then on the softest, and never lower', () => {
-    const s = store(); markUp(s, 'high')
-    const a = openOn(s, high, true)
+    const s = store(); markUp(s, 'high', me, T)
+    const a = open(s, high)
     expect(a).toMatchObject({spare: false, lowered: true}); expect(a.settings.quality).toBe('lite')
-    markUp(s, 'lite'); expect(openOn(s, a.settings, true)).toMatchObject({spare: true, lowered: true})
-    markUp(s, 'spare'); expect(openOn(s, a.settings, true)).toMatchObject({spare: true, lowered: true})
+    markUp(s, 'lite', me, T); expect(open(s, a.settings)).toMatchObject({spare: true, lowered: true})
+    markUp(s, 'spare', me, T); expect(open(s, a.settings)).toMatchObject({spare: true, lowered: true})
   })
   it('a page left, closed or hidden leaves no mark: nothing is lowered', () => {
-    const s = store(); markUp(s, 'high'); markUp(s, null)
-    expect(openOn(s, high, true)).toEqual({settings: high, spare: false, lowered: false})
+    const s = store(); markUp(s, 'high', me, T); markUp(s, null, me)
+    expect(open(s, high)).toEqual({settings: high, spare: false, lowered: false})
   })
-  it('what was learned holds at every later opening, and is said only once', () => {
-    const s = store(); markUp(s, 'lite'); const first = openOn(s, DEFAULT_SETTINGS, false).settings
-    expect(first.quality).toBe('lite'); expect(openOn(s, first, true)).toEqual({settings: first, spare: true, lowered: false})
+  it('the game open in another window is not a death, and its mark is left alone; one nobody beats any more is', () => {
+    const s = store(); markUp(s, 'high', 'other', T - 2000)
+    expect(open(s, high)).toEqual({settings: high, spare: false, lowered: false}); expect(s.o[upKey]).toBeDefined()
+    markUp(s, null, me); expect(s.o[upKey]).toBeDefined()
+    expect(open(s, high, true, T + STALE_MS).settings.quality).toBe('lite')
+  })
+  it('what was learned holds at later openings and is said once; the softest rung is tried again after a week', () => {
+    const s = store(); markUp(s, 'lite', me, T); const first = open(s, DEFAULT_SETTINGS, false).settings
+    expect(first.quality).toBe('lite'); expect(open(s, first)).toEqual({settings: first, spare: true, lowered: false})
+    expect(open(s, first, true, T + SPARE_MS + 1).spare).toBe(false)
   })
   it("a phone's High from before the guard is not carried over; a computer's is", () => {
     const old = {...DEFAULT_SETTINGS, quality: 'high' as const}
-    expect(openOn(store(), old, true).settings.quality).toBe('lite'); expect(openOn(store(), old, false).settings.quality).toBe('high')
+    expect(open(store(), old).settings.quality).toBe('lite'); expect(open(store(), old, false).settings.quality).toBe('high')
   })
-  it('High chosen by hand is a new try, and any other setting touched is not', () => {
-    const s = store({[ceilingKey]: 'spare'})
-    expect(chose(s, high, {...high, sound: false}).quality).toBe('high'); expect(s.o[ceilingKey]).toBe('spare')
+  it('a quality chosen by hand is a new try, even over a death not yet read; any other setting touched is not', () => {
+    const s = store(); markUp(s, 'lite', me, T); open(s, DEFAULT_SETTINGS); expect(rungOf(s)).toBe('spare')
+    expect(chose(s, high, {...high, sound: false}).quality).toBe('high'); expect(rungOf(s)).toBe('spare')
+    markUp(s, 'high', me, T)
     const now = chose(s, {...DEFAULT_SETTINGS, quality: 'lite'}, {...DEFAULT_SETTINGS, quality: 'high'})
-    expect(now.phoneHigh).toBe(true); expect(s.o[ceilingKey]).toBeUndefined(); expect(openOn(s, now, true).settings.quality).toBe('high')
+    expect(now.phoneHigh).toBe(true); expect(rungOf(s)).toBeNull(); expect(open(s, now).settings.quality).toBe('high')
   })
   it('a picture lost before his eyes teaches the same, with no page killed', () => {
-    const s = store(); fell(s); expect(s.o[ceilingKey]).toBeUndefined()
-    markUp(s, 'high'); fell(s); markUp(s, null); expect(openOn(s, high, true).settings.quality).toBe('lite')
+    const s = store(); fell(s, me); expect(rungOf(s)).toBeNull()
+    markUp(s, 'high', me, T); fell(s, me, T); markUp(s, null, me); expect(open(s, high).settings.quality).toBe('lite')
   })
-  it('no storage, or a refused one, still opens', () => {
+  it('no storage, a refused one or a garbled mark still opens', () => {
     const bad: Store = {getItem: () => { throw new Error('x') }, setItem: () => { throw new Error('x') }, removeItem: () => { throw new Error('x') }}
-    for (const s of [null, bad]) { markUp(s, 'high'); fell(s); expect(openOn(s, high, false).settings.quality).toBe('high') }
+    for (const s of [null, bad, store({[upKey]: 'high', [ceilingKey]: '{'})]) { fell(s, me); expect(open(s, high, false).settings.quality).toBe('high') }
+  })
+  it('a window keeps its name when the browser reloads it', () => {
+    const s = store(); expect(tabName(s)).toBe(tabName(s)); expect(tabName(store({[upKey]: 'kept'}))).toBe('kept'); expect(tabName(null)).toBeTruthy()
   })
   it('the choice survives being stored, in the game and on the entry', () => {
     const s = store({[settingsKey]: JSON.stringify(high)})
     expect(readSettings(s).phoneHigh).toBe(true); expect(readEntrySettings(s).phoneHigh).toBe(true)
-    expect(highHolds(s, readEntrySettings(s), true)).toBe(true); s.o[upKey] = 'high'; expect(highHolds(s, readEntrySettings(s), true)).toBe(false)
+    expect(highHolds(s, readEntrySettings(s), true, me, T)).toBe(true); markUp(s, 'high', me, T); expect(highHolds(s, readEntrySettings(s), true, me, T)).toBe(false)
   })
   it('the host learns before it builds, and marks the picture only while it is up and seen', () => {
     const h = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8')
     expect(h.indexOf('openOn(storeRef.current')).toBeLessThan(h.indexOf('setPrefsOn(true)'))
-    expect(h).toMatch(/markUp\(storeRef\.current, document\.hidden \? null : rung\)/)
+    expect(h).toMatch(/markUp\(storeRef\.current, document\.hidden \? null : rung, tab\)/)
     expect(h).toMatch(/addEventListener\('pagehide', left\)/)
   })
 })

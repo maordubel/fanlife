@@ -5,7 +5,7 @@ import {fitTo, pictureCap, slim} from '@/lib/life/rush-render/look/diet'
 
 describe('how large a picture may be on a phone', () => {
   it('a phone holds its pictures to its rung; a desk keeps them whole', () => {
-    expect(pictureCap(true, false)).toBe(512); expect(pictureCap(true, true)).toBe(256); expect(pictureCap(false, false)).toBe(0)
+    expect(pictureCap(true, false)).toBe(512); expect(pictureCap(true, true)).toBe(256); expect(pictureCap(false, false)).toBe(0); expect(pictureCap(false, true)).toBe(0)
   })
   it('a larger picture keeps its shape, a smaller one is left alone', () => {
     expect(fitTo(2048, 1024, 512)).toEqual({width: 512, height: 256}); expect(fitTo(4096, 2, 512)).toEqual({width: 512, height: 1})
@@ -23,6 +23,6 @@ describe('how large a picture may be on a phone', () => {
   })
   it('every picture passes it before it is sent to the card', () => {
     const s = readFileSync('lib/life/rush-render/stage.ts', 'utf8')
-    expect(s).toMatch(/if \(picCap\) slim\(t, picCap\)\s+try \{ renderer\.initTexture\(t\)/)
+    expect(s).toMatch(/else slim\(t, picCap\) \}\s+try \{ renderer\.initTexture\(t\)/)
   })
 })

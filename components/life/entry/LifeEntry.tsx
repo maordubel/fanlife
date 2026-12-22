@@ -8,7 +8,7 @@
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
 import {useRouter} from 'next/navigation'
 import {LANGS, clubLang, langDir, type Lang} from '@/lib/life/hood/lang'
-import {chose, highHolds} from '@/lib/life/hood/spare'
+import {chose, highHolds, sessionOf, tabName} from '@/lib/life/hood/spare'
 import {ENTRY_MUSIC as MUSIC_STEPS, LAST_KEY, cleanEntryName as cleanName, peekSave, putEntry, readEntrySettings, writeEntrySettings, type EntryClub, type EntrySettings as HoodSettings, type SavePeek as Saved} from '@/lib/life/entry'
 import {gamePath} from '@/lib/life/lock/pilots'
 import {entryWord} from '@/lib/life/entry-words'
@@ -42,7 +42,7 @@ export function LifeEntry({clubs}: {clubs: EntryClub[]}) {
   useEffect(() => {
     const s = browserStore(); store.current = s
     // High is shown only while it will really be used (spare.ts → openOn): a phone's old choice is shown as what opens
-    const e = readEntrySettings(s); setSettings(highHolds(s, e, window.matchMedia('(pointer: coarse)').matches) ? e : {...e, quality: 'lite'})
+    const e = readEntrySettings(s); setSettings(highHolds(s, e, window.matchMedia('(pointer: coarse)').matches, tabName(sessionOf())) ? e : {...e, quality: 'lite'})
     const all: Record<string, Saved> = {}
     for (const c of clubs) { const v = peekSave(s, c.id); if (v) all[c.id] = v }
     setSaves(all)

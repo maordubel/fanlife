@@ -30,7 +30,7 @@ import {bagOf} from '@/lib/life/hood/bag'
 import {hudTarget, metresTo, ringProgress, routeTo} from '@/lib/life/hood/district'
 import {gpuHurt, noteGpuHurt} from '@/lib/life/rush-render/look/sharp'
 import {bootPrefs, pickQuality} from '@/lib/life/hood/bootPrefs'
-import {chose, fell, markUp, openOn, type Rung} from '@/lib/life/hood/spare'
+import {BEAT_MS, chose, fell, markUp, openOn, sessionOf, tabName, type Rung} from '@/lib/life/hood/spare'
 import type {SettleReport} from '@/lib/life/rush-render/arrivals'
 import {browserStore, DEFAULT_SETTINGS, markOpen, parseSave, readSave, restore, snapshot, restorePrev, wasCutOff, writeSave, writeSettings, type HoodSave, type HoodSettings} from '@/lib/life/hood/save'
 import {choose as chooseLife, claimSigned, pullLife, syncLife} from '@/lib/life/hood/cloud'
@@ -324,7 +324,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
   // reduced motion are read in the start effect, and the picture waits for them (`prefsOn`, bootPrefs.ts): it used to start
   // building on the defaults and be built a second time on a new canvas when the real ones came
   const [settings, setSettings] = useState<HoodSettings>(DEFAULT_SETTINGS)
-  const [prefsOn, setPrefsOn] = useState(false), /** this opening is lighter than he asked for (spare.ts): said once, on the first screen */ loweredRef = useRef(false)
+  const [prefsOn, setPrefsOn] = useState(false), /** this opening is lighter than he asked for (spare.ts): said once, on the first screen */ loweredRef = useRef(false), tabRef = useRef(''), /** when the page was last brought back: a context lost in the background is told only then, and is no lesson */ shownAt = useRef(-1e9)
   // the texts on the screen in his own language (lang.ts); the game, films and voices stay English. Until a table is in, English.
   const langEff: Lang = settings.lang ?? clubLang(club.id)
   const [langGen, setLangGen] = useState(0)
@@ -867,7 +867,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
   useEffect(() => {
     const c = canvasRef.current
     if (!c) return
-    const lost = (e: Event) => { e.preventDefault(); noteGpuHurt(); if (!document.hidden) fell(storeRef.current); persist(true); if (shellRef.current.screen === 'playing') go({t: 'open', to: 'pause'}); showBanner('minor', w('hood.gl.lost')) }
+    const lost = (e: Event) => { e.preventDefault(); noteGpuHurt(); if (!document.hidden && performance.now() - shownAt.current > 3000) fell(storeRef.current, tabRef.current); persist(true); if (shellRef.current.screen === 'playing') go({t: 'open', to: 'pause'}); showBanner('minor', w('hood.gl.lost')) }
     const back = () => showBanner('minor', w('hood.gl.back'))
     c.addEventListener('webglcontextlost', lost); c.addEventListener('webglcontextrestored', back)
     return () => { c.removeEventListener('webglcontextlost', lost); c.removeEventListener('webglcontextrestored', back) }
@@ -1770,7 +1770,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
     // only once `prefsOn` is set, so it is built once, with these (bootPrefs.ts)
     { const p = bootPrefs({store: storeRef.current, media: q => window.matchMedia(q).matches})
       // a page the phone killed under this picture opens one rung lighter (spare.ts), before anything is built
-      const on = openOn(storeRef.current, p.settings, p.coarse); p.settings = on.settings
+      const on = openOn(storeRef.current, p.settings, p.coarse, tabRef.current = tabName(sessionOf())); p.settings = on.settings
       if (on.spare) noteGpuHurt()
       if (on.lowered) { writeSettings(storeRef.current, on.settings); loweredRef.current = true }
       setSettings(p.settings); setTouch(p.coarse); setCoarse(p.coarse); setOsReduced(p.osReduced)
@@ -1837,8 +1837,10 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
     // the mark that says "this picture is up and seen" (spare.ts): taken away when the page is hidden or left, so one still
     // there at the next opening means the phone killed the page under it
     const rung: Rung = qualityEff === 'high' ? 'high' : gpuHurt() ? 'spare' : 'lite'
-    const seen = () => markUp(storeRef.current, document.hidden ? null : rung), left = () => markUp(storeRef.current, null)
-    seen(); document.addEventListener('visibilitychange', seen); window.addEventListener('pagehide', left); window.addEventListener('pageshow', seen)
+    const tab = tabRef.current, seen = () => markUp(storeRef.current, document.hidden ? null : rung, tab), left = () => markUp(storeRef.current, null, tab)
+    const shown = () => { if (!document.hidden) shownAt.current = performance.now(); seen() }
+    seen(); const beat = window.setInterval(() => { if (!document.hidden) seen() }, BEAT_MS)
+    document.addEventListener('visibilitychange', shown); window.addEventListener('pagehide', left); window.addEventListener('pageshow', shown)
     const humans = people === 'classic' ? Promise.resolve(false) : import('@/lib/life/rush-render/human/kit').then(k => k.preloadHumans(qualityEff === 'lite')).catch(() => false).then(ok => { if (alive) setBootK(k => Math.max(k, 0.35)); return ok })
     Promise.all([import('@/lib/life/rush-render/stage').then(m => { if (alive) setBootK(k => Math.max(k, 0.2)); return m }), humans]).then(async ([{createStage}, ok]) => {
       if (!alive) return
@@ -1862,7 +1864,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
     }).catch(() => { if (alive) { setError(true); setRebuilding(false) } })
     const onResize = () => stageRef.current?.resize(canvas.clientWidth || window.innerWidth, canvas.clientHeight || window.innerHeight)
     window.addEventListener('resize', onResize)
-    return () => { alive = false; document.removeEventListener('visibilitychange', seen); window.removeEventListener('pagehide', left); window.removeEventListener('pageshow', seen); left(); window.removeEventListener('resize', onResize); stageRef.current?.dispose(); stageRef.current = null }
+    return () => { alive = false; window.clearInterval(beat); document.removeEventListener('visibilitychange', shown); window.removeEventListener('pagehide', left); window.removeEventListener('pageshow', shown); left(); window.removeEventListener('resize', onResize); stageRef.current?.dispose(); stageRef.current = null }
   }, [level, spec, club.skin, qualityEff, reducedStage, people, probe, prefsOn])
   // the player's body follows the story's age: a boy, a teenager, a man (time passing is seen, not only told)
   const age = play.state.age

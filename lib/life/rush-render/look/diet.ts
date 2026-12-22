@@ -11,7 +11,7 @@ import type * as THREE from 'three'
 /** a finger, not a mouse: a phone or a tablet */
 export const onPhone = (): boolean => typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches
 /** the longest side by device: a phone's, High or light; smaller after the picture was once too much for it; a desk is never cut */
-export const pictureCap = (phone: boolean, spare: boolean): number => spare ? 256 : phone ? 512 : 0
+export const pictureCap = (phone: boolean, spare: boolean): number => !phone ? 0 : spare ? 256 : 512
 
 type Sized = {width: number; height: number}
 /** the size a picture is drawn at so that its longer side is no more than `cap`, or null when it already fits */
@@ -32,13 +32,16 @@ export function slimUnder(root: THREE.Object3D, cap: number, done: WeakSet<objec
     const mat = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined
     for (const m of Array.isArray(mat) ? mat : mat ? [mat] : []) {
       if (done.has(m)) continue
-      done.add(m)
-      for (const v of Object.values(m)) if (v && (v as THREE.Texture).isTexture) slim(v as THREE.Texture, cap)
+      let all = true
+      for (const v of Object.values(m)) if (v && (v as THREE.Texture).isTexture) { if ((v as THREE.Texture).source.data) slim(v as THREE.Texture, cap); else all = false }
+      if (all) done.add(m) // one still waiting for its picture is looked at again
     }
   })
 }
 
 const seen = new WeakSet<object>()
+/** already on the card at its own size: never swapped under it (a later upload would write a small picture into a large place) */
+export const keepWhole = (t: THREE.Texture): void => { if (t.source.data) seen.add(t.source) }
 /** the texture's picture made to fit; textures that share a picture share the smaller one. True when it was made smaller */
 export function slim(t: THREE.Texture, cap: number): boolean {
   const src = t.source as {data: unknown}
