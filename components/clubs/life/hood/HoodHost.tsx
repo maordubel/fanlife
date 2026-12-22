@@ -2282,7 +2282,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
         }
         // the prompt stands beside the person in reach; for a thing, just ahead of him, where his hand is
         { const el = hud.use.current
-          if (el) { const q = np ? personNear(run) : null, ux = q ? q.x : sim.x + Math.sin(sim.heading) * 0.8, uz = q ? q.z : sim.z + Math.cos(sim.heading) * 0.8
+          if (el) { const near = np ? personNear(run) : null, q = near && (stage.personAt(near.id) ?? near), ux = q ? q.x : sim.x + Math.sin(sim.heading) * 0.8, uz = q ? q.z : sim.z + Math.cos(sim.heading) * 0.8
             const pr = stage.project(ux, q ? 1.95 : 1.35, uz), box = el.parentElement?.getBoundingClientRect(), at = box && camRef.current !== 'eyes' ? promptAt(pr, box.width, box.height) : null
             el.dataset.at = at ? 'thing' : 'rest'; if (at) el.style.transform = `translate(${Math.round(at.x)}px, ${Math.round(at.y)}px)` } }
         const by = !!ambRef.current && !np && ballYours(ambRef.current, sim)
@@ -2901,7 +2901,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
       <div style={{display: 'contents', visibility: photoMode ? 'hidden' : undefined}} data-life="hood-hud-wrap">
       <Hud
         opening={openingShows({since: openAt.current, now: openAt.current === null ? 0 : performance.now(), live: false, screen})} w={w} refs={hud} hidden={screen !== 'playing' || !!world} touch={touch} cam={cam} sprintOn={sprintOn} ride={discoverCity && !insideRef.current ? {mode: rideMode.current, onNext: () => { const all = rides(streetYear), i = all.indexOf(rideMode.current); rideMode.current = all[(i + 1) % all.length]!; refreshRide(n => n + 1) }} : undefined} ghost={coach && ghost && !pgView} onCoachOk={() => setCoach(false)} learn={!!hint && hint.step === 'walk' && !hintLater.current}
-        title={active ? w(job!.titleKey) : undefined} steps={active ? {n: objIx - job!.from + 1, of: job!.steps} : null} kicker={kicker} objective={objective} free={!active} hasTarget={!!hudTarget(run, waypoint, tracked ? focus!.giver : null)} onNotebook={whatNowTap}
+        title={active ? w(job!.titleKey) : undefined} steps={active ? {n: objIx - job!.from + 1, of: job!.steps} : null} kicker={active && !openNight ? '' : kicker} objective={objective} free={!active} hasTarget={!!hudTarget(run, waypoint, tracked ? focus!.giver : null)} onNotebook={whatNowTap}
         place={placeName} banner={banner} near={hudNear} cash={play.state.money} stickAt={stickAt}
         onMap={() => go({t: 'open', to: 'map'})} onPause={() => { persist(); go({t: 'open', to: 'pause'}) }} onBag={() => go({t: 'open', to: 'bag'})} onCam={() => setCam(c => c === 'chase' ? 'eyes' : 'chase')}
         onTalk={() => { act.current = true }} onSprint={setSprintOn} onTable={!play.plan && tableOpenFor(play.state, aheadOf(play.state)) ? () => setTableOn(true) : undefined}

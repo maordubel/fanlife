@@ -18,6 +18,7 @@ import {placesLook, type PlacesLook} from '@/lib/life/hood/places/worker'
 /** a conversation as the picture plays it: who speaks, with what face and hands, and how long this line has been on */
 export type TalkDir = {who: string; mood?: Mood; gesture?: Gesture | null; you?: Mood; shot?: 'two' | 'close'; beat?: 'scarf' | null; speak: number; tt: number}
 export type HoodDress = {
+  at(id: string): {x: number; z: number} | null
   /** returns where the face of whoever is being talked to is (for the camera), or null */
   /** the kiosk's roller shutter half down (the morning after a loss he lived: streetBrain.ts `shutterHalf`, read from `street:mood`) */
   shutter(on: boolean): void
@@ -115,6 +116,8 @@ export function dressHood(x: HoodCtx): HoodDress {
   void W
 
   return {
+    /** where a person of the street is drawn now (he strolls off his mark) */
+    at(id) { const q = figs.find(q => q.p.id === id); return q ? {x: q.f.position.x, z: q.f.position.z} : null },
     shutter(on) { shutterMesh.visible = on },
     get shut() { return shutterMesh.visible },
     update(sim, view, t, dt, talk, amb, child, hero, film) {

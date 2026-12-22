@@ -3,13 +3,16 @@
  * The list is scripts/qa/life-frames.json; changing it on a branch films it ("LIFE frames"), and the pictures land on the
  * branch `life-frames/<branch>` and as an artifact.
  *
- * One frame: {name, query, w?, h?, screen?, dpr?, js?, wait?, ui?, lang?, play?}
+ * One frame: {name, query, w?, h?, screen?, dpr?, js?, wait?, ui?, free?, start?, lang?, play?, open?}
  *   query   what follows /qa/life-world? (club, chapter, clock, quality …)
  *   screen  the screen's own pixels per CSS pixel (3 on an iPhone); dpr: what the game is told, when it must differ
  *   js      an expression run in the page that returns {x, z, heading}: where he stands (H is window.__hood)
+ *   ui      false hides everything over the picture
+ *   start   'title' stays on the game's title (the street is played otherwise)
  *   lang    the language of the screen (en, he, el …; en when it is left out)
  *   play    'talk' · 'choice' · 'act' · 'mission' plays the chapter on by its own buttons until that is on the glass (then `js` places him)
- *   ui      false hides everything over the picture
+ *   open    a selector pressed at the end (the map, the bag)
+ *   free    false keeps a conversation that opened by itself (it is closed otherwise, because it turns the lens)
  * The sharpness governor is pinned: a software renderer's frame times say nothing about a phone's.
  */
 import {spawn} from 'node:child_process'
@@ -45,13 +48,15 @@ try {
     page.on('pageerror', e => errors.push(String(e).slice(0, 300)))
     const ev = (fn, a) => page.evaluate(fn, a).catch(e => { errors.push(String(e).slice(0, 200)); return null })
     try {
-      await page.goto(`${base}/qa/life-world?start=play&filmrate=0&${f.query}`, {waitUntil: 'domcontentloaded', timeout: 300000})
+      await page.goto(`${base}/qa/life-world?start=${f.start ?? 'play'}&filmrate=0&${f.query}`, {waitUntil: 'domcontentloaded', timeout: 300000})
       await page.waitForFunction(() => !!window.__hood && !!window.__hoodShell, null, {timeout: 600000, polling: 1000})
+      // the picture is up (the software renderer takes minutes on a desk): the stage reports, and the opening screen has gone
+      await page.waitForFunction(() => !!window.__hoodGl && ![...document.querySelectorAll('[role="status"][class*="lgBoot"]')].some(e => getComputedStyle(e).opacity !== '0'), null, {timeout: 900000, polling: 1500})
       await sleep(6000)
       // plays the opening on by its own buttons, in any language, until what the frame is for is on the glass
       for (let k = 0; f.play && k < 90; k++) {
         const got = await ev(() => { const q = s => document.querySelector(s), hud = q('[data-life="hood-hud"]')
-          return {film: !!q('[class*="lgFilmSkip"]'), act: !!q('[data-life="act-play"]'), talk: !!q('[data-life="hood-talk"]'), choice: !!q('[data-life="hood-talk"] [data-role]'), dialog: !!q('[role="dialog"]:not([data-life="report-panel"])'), mission: hud?.dataset.hidden === 'false' && !!q('[data-life="hood-job"] [class*="sub"]')} })
+          return {film: !!q('[class*="lgFilmSkip"]'), act: !!q('[data-life="act-play"]'), talk: !!q('[data-life="hood-talk"]'), choice: !!q('[data-life="hood-talk"] [data-role]'), dialog: !!q('[role="dialog"]:not([data-life="report-panel"])'), mission: hud?.dataset.hidden === 'false' && !!q('[data-life="hood-job"][data-line="mission"]')} })
         if (!got) break
         const clear = !got.film && !got.act && !got.talk && !got.dialog
         if (f.play === 'mission' ? got.mission && clear : got[f.play]) break
@@ -68,18 +73,24 @@ try {
         await sleep(1600)
       }
       await ev(() => document.querySelector('[class*="coach"] button')?.click())
-      for (let k = 0; !f.play && k < 40; k++) {
+      let playing = false
+      for (let k = 0; !f.play && !f.start && k < 60; k++) {
         const o = await ev(() => ({sc: window.__hoodShell.screen, over: !!document.querySelector('[data-life="hood-talk"], [role="dialog"]:not([data-life="report-panel"])')}))
-        if (o?.sc === 'playing' && !o.over) break
+        if (o?.sc === 'playing' && !o.over) { playing = true; break }
         await ev(() => { [...document.querySelectorAll('button')].filter(b => b.offsetParent).find(b => /not now|continue|got it|skip|carry on|walk on|back to the street|later|close|resume/i.test(b.textContent || ''))?.click() })
         await sleep(1200)
       }
       if (f.js) await ev(js => { const H = window.__hood, at = new Function('H', `return (${js})`)(H); if (at) { const s = H.sim; s.x = at.x; s.z = at.z; s.vx = 0; s.vz = 0; if (at.heading !== undefined) s.heading = at.heading } }, f.js)
       await sleep(f.wait ?? 9000)
+      // everything that arrived is on the camera: new things are held off it while they compile (slow in software)
+      for (let k = 0, calm = 0; k < 90 && calm < 3; k++) { calm = await ev(() => window.__hoodGl?.()?.warming === false) ? calm + 1 : 0; await sleep(2000) }
+      // a scene that opened by itself while he stood there turns the lens: close it, let the lens come back
+      if (f.free !== false && (!f.play || f.play === 'mission')) for (let k = 0; k < 4 && await ev(() => !!document.querySelector('[data-life="hood-talk"]')); k++) { await page.keyboard.press('Escape'); await sleep(1500) }
+      if (f.open) { await ev(s => document.querySelector(s)?.click(), f.open); await sleep(8000) }
       if (f.ui === false) await page.addStyleTag({content: 'body *:not(:has(canvas)):not(canvas){visibility:hidden!important}'})
       await page.screenshot({path: path.join(out, `${f.name}.png`), timeout: 300000})
       const info = await ev(() => { const c = [...document.querySelectorAll('canvas')].sort((a, b) => b.width * b.height - a.width * a.height)[0], s = window.__hood.sim; return {canvas: c && [c.width, c.height], at: {x: s.x, z: s.z, heading: s.heading}, gl: window.__hoodGl?.()} })
-      rep.push({...f, ...info, errors})
+      rep.push({...f, ...info, playing, errors})
     } catch (e) { rep.push({...f, fatal: String(e).slice(0, 400), errors}) } finally { await ctx.close() }
     console.log(JSON.stringify(rep.at(-1)).slice(0, 700))
   }

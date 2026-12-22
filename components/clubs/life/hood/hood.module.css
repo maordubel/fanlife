@@ -16,8 +16,9 @@
   --lg-brand: var(--life-scene-brand-default);
   --lg-accent: var(--lg-brand);
   --lg-on-accent: var(--lg-navy);
-  /* one signboard voice in every script: Oswald, Greek Fira Extra Condensed, condensed Noto Hebrew. Never a thin or a faked weight */
-  --lg-head: 'Oswald', 'Weekly Greek Caps', 'Life Hebrew Head', 'Archivo', Impact, 'Arial Narrow', sans-serif;
+  /* one signboard voice in every script: condensed Archivo, Greek Fira Extra Condensed, condensed Noto Hebrew. Never a thin or a faked weight */
+  word-spacing: .06em;
+  --lg-head: 'Life Latin Head', 'Weekly Greek Caps', 'Life Hebrew Head', 'Archivo', Impact, 'Arial Narrow', sans-serif;
   --lg-head-w: 600;
   --lg-body: var(--mag-body, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif);
   --lg-r: 18px;
@@ -778,6 +779,10 @@
 .lgStickGhost[data-learn='true'] { opacity: 1; animation: lgStickBreathe 1.6s var(--lg-ease) infinite; }
 .lgStickGhost[data-learn='true'] i { animation: lgStickPush 1.6s var(--lg-ease) infinite; }
 .lgStickGhost b { display: none; }
+/* a narrow phone: the resting stick and the pill never touch */
+@media (max-width: 419px) { .lgStickGhost { inline-size: 104px; block-size: 104px; inset-inline-start: 16px; } .lgStickGhost[data-hand='left'] { inset-inline: auto 16px; } .lgStickGhost i { inset: 30px; } }
+/* a big card of the street has the word: what is in reach waits behind it */
+.lgRoot:has([data-life='hood-lane'] > [data-major='true']) [data-life='hood-use'] { opacity: 0; pointer-events: none; }
 .lgStickGhost[data-learn='true'] b { display: block; position: absolute; inset-inline-start: 50%; inset-block-start: 50%; inline-size: 26px; block-size: 26px; margin: -13px; border-radius: 50%; border: 3px solid var(--lg-accent); animation: lgStickPush 1.6s var(--lg-ease) infinite; }
 @keyframes lgStickPush { 0%, 15% { transform: translateY(0) } 55%, 70% { transform: translateY(-34px) } 100% { transform: translateY(0) } }
 @keyframes lgStickBreathe { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--lg-accent) 45%, transparent) } 50% { box-shadow: 0 0 0 14px color-mix(in srgb, var(--lg-accent) 0%, transparent) } }
