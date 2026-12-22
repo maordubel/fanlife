@@ -29,6 +29,7 @@ import {AIM, THREE_FLAG, ballAim, ballYours, hoodAmbient, stepAmbient, type AmbS
 import {bagOf} from '@/lib/life/hood/bag'
 import {hudTarget, metresTo, ringProgress, routeTo} from '@/lib/life/hood/district'
 import {gpuHurt, noteGpuHurt} from '@/lib/life/rush-render/look/sharp'
+import {lightStreet} from '@/lib/life/rush-render/look/diet'
 import {bootPrefs, pickQuality} from '@/lib/life/hood/bootPrefs'
 import {boxReport, openBox, readBox, sendBox} from '@/lib/life/hood/blackbox'
 import {BEAT_MS, chose, fell, markUp, openOn, sessionOf, tabName, type Rung} from '@/lib/life/hood/spare'
@@ -525,7 +526,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
   const [reducedStage, setReducedStage] = useState(reducedEff)
   useEffect(() => { if (reducedEff !== reducedStage && shell.screen !== 'settings') setReducedStage(reducedEff) }, [reducedEff, reducedStage, shell.screen])
   // the street's small lives: one state per street and picture quality (the picture draws the same spots)
-  const amb = useMemo(() => hoodAmbient(level, qualityEff === 'lite'), [level, qualityEff])
+  const amb = useMemo(() => hoodAmbient(level, lightStreet(qualityEff)), [level, qualityEff])
   ambRef.current = amb; talkRef.current = talk
   // (the brain's memory is stamped on the ambient clock: a new clock, a new memory)
   useEffect(() => { brainRef.current = newBrain() }, [amb])
@@ -1866,7 +1867,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
     document.addEventListener('visibilitychange', shown); window.addEventListener('pagehide', left); window.addEventListener('pageshow', shown)
     // the age he will open at: a save about to be continued is read now, before any body is asked for (it is restored after ready)
     const sv = readSave(storeRef.current, club.id), openAge = bootAge({saved: sv?.story?.state.age, fresh: !sv || launchChoice?.go === 'new', now: ageNow.current })
-    const humans = people === 'classic' ? Promise.resolve(false) : import('@/lib/life/rush-render/human/kit').then(k => k.preloadHumans(qualityEff === 'lite', heroBody(openAge).cast)).catch(() => false).then(ok => { if (alive) setBootK(k => Math.max(k, 0.35)); return ok })
+    const humans = people === 'classic' ? Promise.resolve(false) : import('@/lib/life/rush-render/human/kit').then(k => k.preloadHumans(lightStreet(qualityEff), heroBody(openAge).cast)).catch(() => false).then(ok => { if (alive) setBootK(k => Math.max(k, 0.35)); return ok })
     Promise.all([import('@/lib/life/rush-render/stage').then(m => { if (alive) setBootK(k => Math.max(k, 0.2)); return m }), humans]).then(async ([{createStage}, ok]) => {
       if (!alive) return
       box('people', {ok}); setBootK(0.4)
