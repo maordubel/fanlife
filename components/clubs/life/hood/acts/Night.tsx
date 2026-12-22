@@ -30,10 +30,10 @@ export function Night({chant,city,colour,still,cue,win,close,face}:Props){
       if(success){handlers.current.win(chant?Math.min(...rows):ours);handlers.current.cue('crowd-roar')}
       say(chant?'Hear that? The whole stand is singing.':success?'That last square is yours. Look after it.':'Best of three again? I’ll give you another shot.')
     }
-    function sing(i:number){
-      if(done||used===Math.floor(time/period))return
-      section=i;used=Math.floor(time/period)
-      const accuracy=1-Math.abs(phase()-.73)*4
+    function sing(i:number,at=time){
+      if(done||used===Math.floor(at/period))return
+      section=i;used=Math.floor(at/period)
+      const accuracy=1-Math.abs(at%period/period-.73)*4
       rows=rally(rows,i,accuracy);glow=accuracy>.45?time+380:0
       handlers.current.cue(accuracy>.45?'sticker':'gauge-down')
       const weakest=rows.indexOf(Math.min(...rows))
@@ -60,7 +60,11 @@ export function Night({chant,city,colour,still,cue,win,close,face}:Props){
       if(e.pointerId!==id)return
       move(e);id=-1
       if(e.type==='pointercancel'){held=-1;return}
-      if(chant){held=-1;if(dy-e.clientY>12)sing(section)}
+      if(chant){
+        // Judge the start of the gesture, with a short lead-in for swiping into the beat.
+        if(dy-e.clientY>12)sing(section,clamp(Math.floor(held/period)*period+.73*period,held,Math.min(time,held+160)))
+        held=-1
+      }
       else launch()
     }
     function key(e:KeyboardEvent){
@@ -102,7 +106,7 @@ export function Night({chant,city,colour,still,cue,win,close,face}:Props){
         if(held>=0&&!swiped)power=clamp((time-held)/1250)
         const reach=flight>=0?guess:slide(held>=0?power:.74,aim).reach
         const pos=(u:number)=>({x:313+u*(118+aim*222),y:361-u*89})
-        const r=pos(1-opponent/220)
+        const r={x:423,y:361-(1-opponent/220)*89}
         card(r.x+73,r.y,.63,-.18,true)
         if(flight<0&&!done){
           for(let j=0;j<=22;j++){
@@ -137,7 +141,7 @@ export function Night({chant,city,colour,still,cue,win,close,face}:Props){
     </div>
     <p role="status">{msg}</p>
     <div className={css.foot}>
-      <span>{chant?'Choose a section · Swipe up on the beat':'Swipe up to flick · Longer swipe, more power'}</span>
+      <span>{chant?'Swipe up on the beat · Bring all three to 78%':'Swipe up to flick · Longer swipe, more power'}</span>
       {end&&<button type="button" onClick={()=>{finish(false);say('One more time!');replay(take+1)}}>Replay</button>}
       <button type="button" onClick={close}>{end?'Continue':'Back'}</button>
     </div>

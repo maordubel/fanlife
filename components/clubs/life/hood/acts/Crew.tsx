@@ -40,13 +40,13 @@ export function CrewReveal({act,still}:{act:string;still:boolean}){
 const copy:Record<Beat,[string,string,string]>={
   flick:['The Last Square','Flick towards the wall.','Best of three.'],
   archive:['Check the archive','Check your facts before the next scene.','Filed in the club archive.'],
-  design:['Design the end','Turn the squares. Five people lift each colour in a row.','Your design is ready for the end.'],
+  design:['Design the end','Paint the sheet and raise both sides together.','Your design is ready for the end.'],
   wall:['Leave a mark','Paint the wall by the corner. Keep a stencil for the next banner.','The crew kept your stencil.'],
-  cut:['Paper from the kiosk','Cut along the dotted squares. Leave the ticket stubs intact.','Look up when the end lifts its cards.'],
+  cut:['Paper from the kiosk','Slice the paper. Keep your tickets intact.','Look up when the end lifts its cards.'],
   swap:['Schoolyard doubles','Keep the first of each number. Give your mate the four doubles.','Four doubles for the next break.'],
-  raid:['Derby night','Find your mate under the moving flag six times. The choice to leave it is still yours.','Back together. The flag can wait.'],
-  beat:['Lead the chant','Answer the lit section six times before its voice fades.','Three blocks singing together.'],
-  pass:['One touch','Pick out the free shirt six times as the defence shifts.','Six passes. Everyone got a touch.'],
+  raid:['Derby night','Weave through the crowd to reach three flags. The choice to leave it is still yours.','Back together. The flag can wait.'],
+  beat:['Lead the chant','Bring every section up to 78%.','Three blocks singing together.'],
+  pass:['One touch','Find the free shirt three times as the defence shifts.','Six passes. Everyone got a touch.'],
   press:['Hold the front page','Send only what you can back up. Keep rumours out of the match report.','Two witnesses and two quotes made the cut.'],
   memory:['In the drawer','Turn over two at a time. Pair the four things you kept.','The song, the letter, the star and the ball.']
 }
