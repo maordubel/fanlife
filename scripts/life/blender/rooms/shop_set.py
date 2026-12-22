@@ -424,7 +424,6 @@ img_mat('brick', F('Bricks059_*_Color.jpg'), scale=0.5, box=True, normal=F('Bric
 img_mat('timber', F('wood_cabinet_worn_long_diff_*.jpg'), scale=1.0, box=True, rough=0.55,
         normal=F('wood_cabinet_worn_long_nor_gl_*.jpg'), tint=(0.95, 0.78, 0.62))
 mat('plaster', (0.86, 0.84, 0.79), 0.92)
-mat('ceiling', (0.3, 0.27, 0.24), 0.9)
 mat('steel', (0.04, 0.04, 0.045), 0.42, 0.6)
 mat('chrome', (0.8, 0.8, 0.82), 0.18, 1.0)
 mat('hanger', (0.55, 0.38, 0.22), 0.5)
@@ -459,17 +458,115 @@ marl('c.denim', (0.12, 0.2, 0.36), (0.42, 0.5, 0.64), 700)
 marl('c.marl', (0.42, 0.42, 0.43), (0.7, 0.7, 0.7), 1200)
 SHIRTS = [MATS['c.red'], MATS['shirt.stripes'], MATS['c.white'], MATS['c.red'], MATS['c.ink']]
 
-# floor: smooth sealed concrete, a soft sheen, no pattern but a faint large-scale shade
-fl = mat('floor', (0.5, 0.49, 0.47), 0.3)
-nt = fl.node_tree
-nz = nt.nodes.new('ShaderNodeTexNoise')
-nz.inputs['Scale'].default_value = 0.35
-nz.inputs['Detail'].default_value = 3
-rp = nt.nodes.new('ShaderNodeValToRGB')
-rp.color_ramp.elements[0].color = (*lin((0.44, 0.43, 0.41)), 1)
-rp.color_ramp.elements[1].color = (*lin((0.54, 0.53, 0.5)), 1)
-nt.links.new(nz.outputs['Fac'], rp.inputs['Fac'])
-nt.links.new(rp.outputs['Color'], nt.nodes['Principled BSDF'].inputs['Base Color'])
+# floor: sealed concrete, as a shop's floor is after years of feet: cloudy stains, hairline cracks, saw-cut joints every
+# 2.4 m, the sheen uneven (a soft reflection where it was polished by walking, duller at the edges). World coordinates
+# (Object, the merged group sits at the origin), so the pattern survives the bake.
+def concrete(name, base, dark, light, rough, joints=2.4, cracks=True):
+    m = mat(name, base, rough)
+    t = m.node_tree
+    N, L_ = t.nodes, t.links
+    bsdf = N['Principled BSDF']
+    tc = N.new('ShaderNodeTexCoord')
+
+    def noise(scale, detail=4, rough_=0.55):
+        n = N.new('ShaderNodeTexNoise')
+        n.inputs['Scale'].default_value, n.inputs['Detail'].default_value, n.inputs['Roughness'].default_value = scale, detail, rough_
+        L_.new(tc.outputs['Object'], n.inputs['Vector'])
+        return n
+
+    def ramp(fac, a, b, p0=0.0, p1=1.0):
+        r = N.new('ShaderNodeValToRGB')
+        r.color_ramp.elements[0].position, r.color_ramp.elements[1].position = p0, p1
+        r.color_ramp.elements[0].color, r.color_ramp.elements[1].color = (*lin(a), 1), (*lin(b), 1)
+        L_.new(fac, r.inputs['Fac'])
+        return r
+
+    def mix(a, b, fac, mode='MULTIPLY'):
+        x = N.new('ShaderNodeMix')
+        x.data_type, x.blend_type = 'RGBA', mode
+        L_.new(fac, x.inputs['Factor'])
+        L_.new(a, x.inputs[6])
+        L_.new(b, x.inputs[7])
+        return x.outputs[2]
+
+    cloud = ramp(noise(0.6, 5).outputs['Fac'], dark, light, 0.3, 0.72)
+    fine = ramp(noise(40, 3).outputs['Fac'], (0.86, 0.86, 0.86), (1, 1, 1), 0.35, 0.7)
+    col = mix(cloud.outputs['Color'], fine.outputs['Color'], N.new('ShaderNodeValue').outputs[0])
+    col.node.inputs['Factor'].default_value = 1.0
+    stain = ramp(noise(1.7, 6, 0.7).outputs['Fac'], (0.72, 0.68, 0.62), (1, 1, 1), 0.6, 0.68)
+    col = mix(col, stain.outputs['Color'], N.new('ShaderNodeValue').outputs[0])
+    col.node.inputs['Factor'].default_value = 1.0
+    height = []
+    if cracks:  # hairlines: the voronoi cells' edges, thin, wandering, only where a second noise allows
+        vr = N.new('ShaderNodeTexVoronoi')
+        vr.feature, vr.inputs['Scale'].default_value = 'DISTANCE_TO_EDGE', 0.9
+        wob = noise(3, 2)
+        mv = N.new('ShaderNodeVectorMath')
+        mv.operation, mv.inputs[3].default_value = 'SCALE', 0.12
+        L_.new(wob.outputs['Color'], mv.inputs[0])
+        add = N.new('ShaderNodeVectorMath')
+        add.operation = 'ADD'
+        L_.new(tc.outputs['Object'], add.inputs[0])
+        L_.new(mv.outputs[0], add.inputs[1])
+        L_.new(add.outputs[0], vr.inputs['Vector'])
+        crack = ramp(vr.outputs['Distance'], (0.45, 0.43, 0.4), (1, 1, 1), 0.0, 0.012)
+        gate = ramp(noise(0.8, 2).outputs['Fac'], (1, 1, 1), (0, 0, 0), 0.5, 0.56)
+        cm = N.new('ShaderNodeMix')
+        cm.data_type, cm.blend_type = 'RGBA', 'LIGHTEN'
+        L_.new(gate.outputs['Color'], cm.inputs['Factor'])
+        cm.inputs['Factor'].default_value = 1
+        L_.new(crack.outputs['Color'], cm.inputs[6])
+        cm.inputs[7].default_value = (1, 1, 1, 1)
+        L_.new(gate.outputs['Color'], cm.inputs[7])
+        col = mix(col, cm.outputs[2], N.new('ShaderNodeValue').outputs[0])
+        col.node.inputs['Factor'].default_value = 1.0
+        height.append(cm.outputs[2])
+    if joints:  # saw cuts: 6 mm grooves on a 2.4 m grid
+        sep = N.new('ShaderNodeSeparateXYZ')
+        L_.new(tc.outputs['Object'], sep.inputs[0])
+        lines = []
+        for ax in ('X', 'Y'):
+            md = N.new('ShaderNodeMath')
+            md.operation = 'PINGPONG'
+            md.inputs[1].default_value = joints / 2
+            L_.new(sep.outputs[ax], md.inputs[0])
+            lt = N.new('ShaderNodeMath')
+            lt.operation = 'LESS_THAN'
+            lt.inputs[1].default_value = 0.003
+            L_.new(md.outputs[0], lt.inputs[0])
+            lines.append(lt.outputs[0])
+        mx = N.new('ShaderNodeMath')
+        mx.operation = 'MAXIMUM'
+        L_.new(lines[0], mx.inputs[0])
+        L_.new(lines[1], mx.inputs[1])
+        jr = ramp(mx.outputs[0], (1, 1, 1), (0.42, 0.4, 0.38))
+        col = mix(col, jr.outputs['Color'], N.new('ShaderNodeValue').outputs[0])
+        col.node.inputs['Factor'].default_value = 1.0
+        height.append(jr.outputs['Color'])
+    L_.new(col, bsdf.inputs['Base Color'])
+    rr = N.new('ShaderNodeMapRange')
+    L_.new(noise(0.45, 3).outputs['Fac'], rr.inputs[0])
+    rr.inputs[1].default_value, rr.inputs[2].default_value = 0.3, 0.7
+    rr.inputs[3].default_value, rr.inputs[4].default_value = rough - 0.12, rough + 0.14
+    L_.new(rr.outputs[0], bsdf.inputs['Roughness'])
+    if height:
+        bp = N.new('ShaderNodeBump')
+        bp.inputs['Strength'].default_value, bp.inputs['Distance'].default_value = 0.35, 0.002
+        hv = height[0]
+        for h2 in height[1:]:
+            hm = N.new('ShaderNodeMix')
+            hm.data_type, hm.blend_type = 'RGBA', 'MULTIPLY'
+            hm.inputs['Factor'].default_value = 1
+            L_.new(hv, hm.inputs[6])
+            L_.new(h2, hm.inputs[7])
+            hv = hm.outputs[2]
+        L_.new(hv, bp.inputs['Height'])
+        L_.new(bp.outputs['Normal'], bsdf.inputs['Normal'])
+    return m
+
+
+concrete('floor', (0.5, 0.48, 0.45), (0.36, 0.345, 0.32), (0.56, 0.54, 0.5), 0.3)
+concrete('ceiling', (0.36, 0.34, 0.31), (0.26, 0.245, 0.225), (0.42, 0.4, 0.37), 0.85, joints=0, cracks=False)
 
 # ------------------------------------------------------------------ the goods' slots (lib/life/hood/shopSlots.ts)
 # The goods he can take stand in named slots the game fills (another module draws them); the set leaves each slot EMPTY
@@ -518,6 +615,25 @@ for (a, b) in WINS:
     g = box(f'win.glass.{a}', -0.05, -0.04, a, b, 0.45, 2.95, MATS['glass'])
     g.visible_shadow = False
 box('skirt.r', W - 0.015, W, 0, L, 0, 0.12, MATS['frame'])
+
+# the ceiling as in target 04: the slab with downstand beams across it, painted the same warm grey, a spiral duct along
+# the brick side over the rails (its belly at 2.98 m, above the game's follow lens at 3.06 m only where it is not), its
+# drops and grilles, and the electrician's tubes and boxes running along the rails
+for k, yb in enumerate((1.9, 4.3, 6.7, 9.1)):
+    box(f'ceil.beam.{k}', 0, W, yb - 0.15, yb + 0.15, H - 0.2, H, MATS['ceiling'], bevel=0.01)
+DX, DZ, DR = W - 0.7, H - 0.2, 0.16
+duct = cyl('duct', (DX, L / 2, DZ), DR, L - 0.1, MATS['steel'], rot=(math.pi / 2, 0, 0), seg=28)
+for k in range(int((L - 0.2) / 0.6)):  # the spiral seam's ridges
+    cyl(f'duct.seam.{k}', (DX, 0.2 + k * 0.6, DZ), DR + 0.006, 0.02, MATS['steel'], rot=(math.pi / 2, 0, 0), seg=28)
+for k, yd in enumerate((3.1, 5.5, 7.9)):
+    box(f'duct.grille.{k}', DX - 0.17, DX + 0.17, yd - 0.12, yd + 0.12, DZ - DR - 0.01, DZ - DR + 0.03, MATS['frame'])
+    for g in range(6):
+        box(f'duct.vane.{k}.{g}', DX - 0.15, DX + 0.15, yd - 0.1 + g * 0.04, yd - 0.09 + g * 0.04, DZ - DR - 0.016, DZ - DR - 0.008, MATS['steel'])
+    cyl(f'duct.strap.{k}', (DX, yd + 0.6, DZ + DR / 2 + 0.06), 0.006, DR, MATS['steel'], seg=6)
+for k, (xt, r) in enumerate(((1.35, 0.012), (1.65, 0.016), (4.75, 0.012), (0.4, 0.02))):
+    cyl(f'tube.{k}', (xt, L / 2, H - 0.035 - r), r, L - 0.3, MATS['steel'], rot=(math.pi / 2, 0, 0), seg=8)
+    for y in (2.2, 5.0, 7.8):
+        box(f'tube.box.{k}.{y}', xt - 0.06, xt + 0.06, y - 0.06, y + 0.06, H - 0.09, H - 0.005, MATS['steel'], bevel=0.004)
 
 # the ceiling's rails and the warm spots on them
 SPOTS = []
@@ -573,14 +689,14 @@ for k in range(16):
     cap(f'cap.wall.{k}', W - 0.16, 1.45 + k * 0.48, 2.58, [MATS['c.red'], MATS['c.white'], MATS['c.ink']][k % 3], yaw=-math.pi / 2 + 0.2, tilt=-0.08)
 # scarves from a bar under the ceiling along the brick wall
 SX = W - 0.95
-cyl('scarfbar', (SX, 5.0, H - 0.25), 0.012, 8.4, MATS['steel'], rot=(math.pi / 2, 0, 0), seg=8)
+cyl('scarfbar', (SX, 5.0, H - 0.44), 0.012, 8.4, MATS['steel'], rot=(math.pi / 2, 0, 0), seg=8)
 for k in range(0, 23):
     yy = 1.0 + k * 0.36
     if k < 3:
-        slot(f'scarf-{k + 1}', 'scarf', SX, yy, H - 0.25, -math.pi / 2, 0.2, 1.1, (SX - 0.7, yy), lead=k == 0)
+        slot(f'scarf-{k + 1}', 'scarf', SX, yy, H - 0.44, -math.pi / 2, 0.2, 1.1, (SX - 0.7, yy), lead=k == 0)
         continue
     a, b = ((RED, WHITE), (WHITE, RED), (RED, (0.07, 0.07, 0.08)))[k % 3]
-    scarf(f'scarf.{k}', SX, yy, H - 0.26, math.pi / 2 + rnd.uniform(-0.15, 0.15), length=0.95 + rnd.uniform(-0.12, 0.1), a=a, b=b, phase=k * 1.3)
+    scarf(f'scarf.{k}', SX, yy, H - 0.45, math.pi / 2 + rnd.uniform(-0.15, 0.15), length=0.95 + rnd.uniform(-0.12, 0.1), a=a, b=b, phase=k * 1.3)
 # flags hung from the ceiling over the lane, folds in the cloth
 FLAG = img_mat('flag', J(REPO, 'public/club-kits/hapoel-tel-aviv/crests/keter-red.png'), rough=0.85)
 
@@ -811,25 +927,76 @@ for i in range(nx):
 cur = mesh_from(bm, 'booth.curtain', cotton('c.curtain', (0.62, 0.05, 0.12)), ((BX0 + W) / 2 + 0.03, BY0 + 0.1, 0), smooth=True)
 cur.modifiers.new('cloth', 'SOLIDIFY').thickness = 0.006
 
-# ------------------------------------------------------------------ the window torsos (the goods agent dresses them: `dress` slots)
-def torso(name, x, y, face):
-    m = mat('torso', (0.82, 0.8, 0.76), 0.55)
-    bm = bmesh.new()
-    bmesh.ops.create_uvsphere(bm, u_segments=24, v_segments=14, radius=0.5)
-    for v in bm.verts:
-        v.co.x *= 0.42
-        v.co.y *= 0.22
-        v.co.z *= 0.62
-    t = mesh_from(bm, name, m, (x, y, 1.32), (0, 0, -face), smooth=True)
-    cyl(name + '.neck', (x, y, 1.66), 0.05, 0.1, m, seg=14)
-    cyl(name + '.pole', (x, y, 0.55), 0.014, 1.0, MATS['steel'], seg=10)
-    cyl(name + '.base', (x, y, 0.02), 0.2, 0.03, MATS['steel'], seg=24)
-    return t
+# ------------------------------------------------------------------ the window busts, dressed, facing the street
+def bust(name, x, y, face, shirt_m, trim):
+    """a dress form from rings: waist 0.72 m round, chest 0.92, shoulders rounded into the neck; dressed from the waist to
+    the neck in the shirt, short sleeves on the shoulders, the neck and its cap in the form's linen, on a turned pole"""
+    linen, steel = mat('form.linen', (0.2, 0.19, 0.18), 0.85), MATS['steel']
+    prof = [(0.0, 0.135, 0.095), (0.08, 0.13, 0.092), (0.2, 0.15, 0.1), (0.32, 0.17, 0.115), (0.4, 0.178, 0.12),
+            (0.46, 0.18, 0.118), (0.5, 0.17, 0.105), (0.53, 0.13, 0.085), (0.55, 0.075, 0.06)]  # z, half width, half depth
+    neck = [(0.55, 0.055, 0.05), (0.66, 0.05, 0.048), (0.69, 0.035, 0.032), (0.7, 0.0, 0.0)]
+
+    def lathe(rings, nm, m, z0):
+        bm = bmesh.new()
+        seg = 32
+        rows = []
+        for (z, a, b) in rings:
+            if a == 0:
+                rows.append([bm.verts.new((0, 0, z))])
+                continue
+            rows.append([bm.verts.new((a * math.cos(2 * math.pi * k / seg) * (1 + 0.08 * max(0, math.sin(2 * math.pi * k / seg))),
+                                       b * math.sin(2 * math.pi * k / seg), z)) for k in range(seg)])
+        for r0, r1 in zip(rows, rows[1:]):
+            if len(r1) == 1:
+                for k in range(seg):
+                    bm.faces.new((r0[k], r0[(k + 1) % seg], r1[0]))
+            else:
+                for k in range(seg):
+                    bm.faces.new((r0[k], r0[(k + 1) % seg], r1[(k + 1) % seg], r1[k]))
+        bm.faces.new(rows[0][::-1]) if len(rows[0]) > 1 else None
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+        ob = mesh_from(bm, nm, m, (x, y, z0), (0, 0, face + math.pi / 2), smooth=True)
+        ob.modifiers.new('sub', 'SUBSURF').levels = 1
+        return ob
+
+    lathe(prof, name, shirt_m, 1.05)
+    lathe(neck, name + '.neck', linen, 1.05)
+    for sd in (-1, 1):  # short sleeves: tapered tubes from the shoulder, hanging a little out
+        ax, ay = math.cos(face + math.pi / 2) * sd, math.sin(face + math.pi / 2) * sd
+        sl = cyl(name + f'.sleeve.{sd}', (x + ax * 0.2, y + ay * 0.2, 1.05 + 0.43), 0.065, 0.17, shirt_m, seg=20, r2=0.075)
+        sl.rotation_euler = (0, sd * math.radians(-62), face + math.pi / 2)
+        sl.modifiers.new('sub', 'SUBSURF').levels = 1
+        for pg in sl.data.polygons:
+            pg.use_smooth = True
+    # the front faces the street (-y): the collar's rib round the neck, the crest over the heart
+    ring = mesh_from(None, name + '.collar', trim, (x, y - 0.075, 1.05 + 0.555 - 0.36 * 0.55), (0, 0, 0), data=COLLAR.copy())
+    ring.data.materials.clear()
+    ring.data.materials.append(trim)
+    ring.scale = (0.68, 1, 0.55)
+    ring.modifiers.new('rib', 'SOLIDIFY').thickness = 0.004
+    plane(name + '.crest', 0.075, 0.075, CREST, (x + 0.075, y - 0.127, 1.42), (math.pi / 2, 0, 0))
+    cyl(name + '.pole', (x, y, 0.53), 0.014, 1.04, steel, seg=12)
+    cyl(name + '.base', (x, y, 0.015), 0.19, 0.03, steel, seg=28, r2=0.17)
 
 
-for k, (x, y, f) in enumerate(((1.25, 0.55, math.pi), (W - 1.25, 0.55, math.pi), (2.85, 6.4, math.pi / 2))):
-    torso(f'torso.{k}', x, y, f)
-    slot(f'stand-{k + 1}', 'dress', x, y, 1.62, f, 0.72, 0.8, (x, y + 0.95), lead=True)
+# in the shopfront's windows, their backs to the shop, dressed in this season's home and away
+bust('bust.0', 1.2, 0.35, 0.0, MATS['c.red'], MATS['c.white'])
+bust('bust.1', W - 1.2, 0.35, 0.0, MATS['shirt.stripes'], MATS['c.red'])
+
+# ------------------------------------------------------------------ 4. the middle: a low oak table for the new arrivals
+# 1.1 x 0.75, 0.74 high (the counter shows over it from the door); lanes: 2.4 m to the tall shelving, 1.75 m to the rail
+OX0, OX1, OY0, OY1 = 3.4, 4.15, 6.0, 7.1
+oak = MATS['timber']
+box('oak.top', OX0, OX1, OY0, OY1, 0.7, 0.74, oak, bevel=0.006)
+for (lx, ly) in ((OX0 + 0.05, OY0 + 0.05), (OX1 - 0.09, OY0 + 0.05), (OX0 + 0.05, OY1 - 0.09), (OX1 - 0.09, OY1 - 0.09)):
+    box(f'oak.leg.{lx}.{ly}', lx, lx + 0.04, ly, ly + 0.04, 0, 0.7, oak)
+box('oak.shelf', OX0 + 0.06, OX1 - 0.06, OY0 + 0.06, OY1 - 0.06, 0.18, 0.21, oak, bevel=0.003)
+stack('oak.stack.0', (OX0 + OX1) / 2 - 0.17, OY0 + 0.3, 0.74, 6, [MATS['c.denim']], yaw=0.2)
+stack('oak.stack.1', (OX0 + OX1) / 2 + 0.17, OY1 - 0.3, 0.74, 5, [MATS['c.marl']], yaw=-0.15)
+for k in range(3):
+    stack(f'oak.low.{k}', OX0 + 0.2 + k * 0.17, (OY0 + OY1) / 2, 0.21, 4, [[MATS['c.navy'], MATS['c.red'], MATS['c.white']][k]], w=0.15, yaw=math.pi / 2)
+slot('oak-1', 'fold', (OX0 + OX1) / 2 + 0.17, OY0 + 0.3, 0.74, 0.0, 0.34, 0.3, ((OX0 + OX1) / 2, OY0 - 0.6), lead=True, deep=3)
+slot('oak-2', 'cap', (OX0 + OX1) / 2 - 0.17, OY1 - 0.3, 0.74, math.pi, 0.3, 0.25, ((OX0 + OX1) / 2, OY1 + 0.6), lead=True)
 
 # ------------------------------------------------------------------ light
 w = bpy.data.worlds.new('street')
@@ -846,9 +1013,9 @@ wn.links.new(mp.outputs['Vector'], env.inputs['Vector'])
 wn.links.new(env.outputs['Color'], wn.nodes['Background'].inputs['Color'])
 wn.nodes['Background'].inputs['Strength'].default_value = float(O.get('sky', 1.0))
 sun = bpy.data.lights.new('sun', 'SUN')
-sun.energy, sun.angle, sun.color = float(O.get('sunk', 5.0)), math.radians(0.6), (1.0, 0.85, 0.66)
+sun.energy, sun.angle, sun.color = float(O.get('sunk', 7.0)), math.radians(0.6), (1.0, 0.85, 0.66)
 so = bpy.data.objects.new('sun', sun)
-so.rotation_euler = (Vector((0.82, 0.35, -0.42)) * -1).to_track_quat('Z', 'Y').to_euler()
+so.rotation_euler = (Vector((0.86, 0.3, -0.4)) * -1).to_track_quat('Z', 'Y').to_euler()  # low, from the window side, falling across the floor to the table and the rail
 COL.objects.link(so)
 for (at, rot) in SPOTS:
     sp = bpy.data.lights.new('spot', 'SPOT')
@@ -867,8 +1034,8 @@ cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam'))
 COL.objects.link(cam)
 S.camera = cam
 cam.data.lens = float(O.get('lens', 20))
-pc = Vector(tuple(map(float, O.get('cam', '3.1,0.35,1.62').split(','))))
-pl = Vector(tuple(map(float, O.get('look', '3.2,11,1.2').split(','))))
+pc = Vector(tuple(map(float, O.get('cam', '4.45,1.25,1.62').split(','))))
+pl = Vector(tuple(map(float, O.get('look', '3.3,11,1.15').split(','))))
 cam.location = pc
 cam.rotation_euler = (pl - pc).to_track_quat('-Z', 'Y').to_euler()
 S.cycles.samples = int(O.get('samples', 96))
