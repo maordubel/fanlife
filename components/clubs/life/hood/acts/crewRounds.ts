@@ -1,3 +1,4 @@
+import missions from './matchdayMissions.json'
 import {clamp,fabric,blocks,pack,type Point} from './crewGame'
 
 export const reels={
@@ -12,7 +13,7 @@ export const reels={
  alley:['Through the Alleys','Keep those scarves dry and together.','Every scarf made it through.'],
  stall:['The Folding Table','Six supporters. One last rush.','Packed before the whistle.'],
  bus:['Last Bus','The doors are closing.','Someone saved you a seat.'],
- drum:['Drum Conductor','They’re slipping out of time.','Listen. Even the far end is answering.'],
+ drum:['Lead the Stand','They’re slipping out of time.','Listen. Even the far end is answering.'],
  ties:['Raise the Banner','One loose corner and they’ll never read it.','Look up. That’s your work.'],
  ball:['Back in Play','The winger wants it back. Now.','Straight into waiting hands.'],
  quiz:['Row Four','A wager in the stand. Who remembers?','The archive settles it.'],
@@ -23,24 +24,24 @@ export type Id=keyof typeof reels
 export function fixtures(plan:string,act:string,adult:boolean,quiz:boolean){
  const [id='',way]=plan.split('/')
  const list:Id[]=[]
- if(['the-same-step','md01-turnstile','the-road'].includes(id)||id==='first-away'&&way==='the-crew'||id==='hta-four-days'&&way==='crowd'){
+ if([missions.theSameStep,missions.md01Turnstile,missions.theRoad].includes(id)||id===missions.firstAway&&way===missions.theCrew||id===missions.htaFourDays&&way==='crowd'){
    list.push('march')
    if(adult)list.push('convoy')
  }
- if(id==='the-wall'&&way==='listen')list.push('wall')
- if(act==='banner-crew'||act==='tifo-mosaic'||id==='the-banner')list.push('paint','ties')
- if(id!=='missing-square'&&(act==='street-football'||act==='penalty-wall'||id==='kickabout'))list.push('cup')
- if(act==='sticker-triangle'||id==='missing-square')list.push('trade')
+ if(id===missions.theWall&&way==='listen')list.push('wall')
+ if(act==='banner-crew'||act==='tifo-mosaic'||id===missions.theBanner)list.push('paint','ties')
+ if(id!==missions.missingSquare&&(act==='street-football'||act==='penalty-wall'||id===missions.kickabout))list.push('cup')
+ if(act==='sticker-triangle'||id===missions.missingSquare)list.push('trade')
  if(act==='print-room'||act==='leaflet-ledger'||act==='fanzine-deadline')list.push('print')
- if(id==='first-away'&&way==='pack-the-bag')list.push('kiosk')
- if(['their-banner','night-thing','md01-turnstile'].includes(id))list.push('alley')
- if(id==='hta-cup-stall'&&way!=='tv-with-dad'||id==='the-bucket')list.push('stall')
- if(id==='first-away'&&way==='the-crew'||id==='md18-way-out'&&way==='friends'||id==='bio-away'&&way==='manifest')list.push('bus')
- if(['terrace-echo','encore-beat','drum-tempo'].includes(act)&&id!=='first-noise')list.push('drum')
- if(['md06-run','md03-warmup','md14-three-rows'].includes(id))list.push('ball')
- if(quiz&&id!=='first-noise')list.push('quiz')
+ if(id===missions.firstAway&&way==='pack-the-bag')list.push('kiosk')
+ if([missions.theirBanner,missions.nightThing,missions.md01Turnstile].includes(id))list.push('alley')
+ if(id===missions.htaCupStall&&way!=='tv-with-dad'||id===missions.theBucket)list.push('stall')
+ if(id===missions.firstAway&&way===missions.theCrew||id===missions.md18WayOut&&way==='friends'||id===missions.bioAway&&way==='manifest')list.push('bus')
+ if(['terrace-echo','encore-beat','drum-tempo'].includes(act)&&id!==missions.firstNoise)list.push('drum')
+ if([missions.md06Run,missions.md03Warmup,missions.md14ThreeRows].includes(id))list.push('ball')
+ if(quiz&&id!==missions.firstNoise)list.push('quiz')
  if(way==='confetti'||act==='tifo-mosaic')list.push('bags')
- if(id==='the-bucket'||way==='two-volunteers')list.push('care')
+ if(id===missions.theBucket||way==='two-volunteers')list.push('care')
  return list
 }
 export type Question={prompt:string;options:readonly string[];right:number;explain:string}

@@ -4,12 +4,13 @@ import {stroke,type Point} from './crewGame'
 import {round,reels,dab,art,play,view,drawing,tick,margin,target,timed,wave,type Id,type Question} from './crewRounds'
 import {theatre} from './theatre'
 import {closeUp,direct} from './closeUp'
+import {matchdayTheme} from './matchdayTheme'
 import Stand from './Stand'
 import css from './Matchday.module.css'
 
 type Props={id:Id;club:string;colour:string;city?:string;name:string;still:boolean;child:boolean;mask:number;print?:string;question?:Question;boost:boolean;cue:(v:string)=>void;close:()=>void;win:(v?:{mask:number;print:string})=>void}
 export default function Matchday(p:Props){
- if(p.id==='drum'&&p.city==='atlas')return <Stand {...p}/>
+ if(p.id==='drum')return <Stand {...p}/>
  return <RoundView {...p}/>
 }
 function RoundView(p:Props){
@@ -114,7 +115,7 @@ function RoundView(p:Props){
  const locked=s.time<s.lock
  const [prompt,buttons]=s.done?['Full time',[]] as const:view(s)
  const banner=error?'3D unavailable on this device':mode<0?hook:paused?'Paused':ended?(s.done==='Won'?after:s.done):locked?s.feedback:prompt
- return <section className={hands?css.reel+" "+css.direct:css.reel} data-game={id} style={{'--team':colour} as React.CSSProperties}>
+ return <section className={hands?css.reel+" "+css.direct:css.reel} data-game={id} style={matchdayTheme(colour,city,club).vars as React.CSSProperties}>
    <canvas tabIndex={hands||art(id)?0:-1} onKeyDown={keys} key={take} ref={cv} aria-label={title} onPointerDown={brush} onPointerMove={brush} onPointerUp={hands?brush:undefined} onPointerCancel={hands?brush:undefined} onLostPointerCapture={()=>drag.current=null}/>
    <header><div><small>LIFE / {city==='athens'?'ATHENS':'TEL AVIV'} · {club}</small>
    <strong>{title}</strong></div>

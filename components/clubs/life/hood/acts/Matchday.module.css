@@ -7,7 +7,7 @@
 .reel small{display:block;font:700 12px/1.45 system-ui;color:var(--lg-cream);letter-spacing:.03em}
 .reel header small{font-size:10px}
 .reel button{pointer-events:auto;font:inherit;min-height:50px;min-width:48px;cursor:pointer;background:color-mix(in srgb,var(--lg-navy) 96%,transparent);border-radius:9px;border:1px solid color-mix(in srgb,var(--lg-cream) 50%,transparent);color:inherit;padding:6px;touch-action:manipulation;overflow-wrap:anywhere}
-.reel button:active,.reel button:focus-visible{background:var(--team);border-color:var(--lg-cream)}
+.reel button:active,.reel button:focus-visible{background:var(--team);color:var(--on-team);border-color:var(--lg-cream)}
 .inputs{margin:9px auto 0;display:flex;max-width:620px;gap:8px;flex-wrap:wrap}
 .inputs button{flex:1 1 25%;background:var(--lg-cream);color:var(--lg-navy);font-size:clamp(14px,2.1vw,18px)}
 .inputs button:active,.inputs button:focus-visible{color:var(--lg-cream)}

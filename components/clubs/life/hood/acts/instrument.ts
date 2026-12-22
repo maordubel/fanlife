@@ -1,7 +1,7 @@
 import * as T from 'three'
 import {MATCH_LOOK as C} from '@/lib/life/hood/acts/scenes/matchLook'
 
-export function instrument(canvas:HTMLCanvasElement,team:string,still:boolean){
+export function instrument(canvas:HTMLCanvasElement,team:string,still:boolean,label:string){
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(45,1,.1,65)
  camera.position.z=12
  const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'})
@@ -31,7 +31,7 @@ export function instrument(canvas:HTMLCanvasElement,team:string,still:boolean){
    for(let i=0;i<68000;i++){g.globalAlpha=rand()*.19;g.fillStyle=i%2?C.oak:C.paper;g.fillRect(rand()*1024,rand()*1024,1+rand()*2,rand()*3)}
    g.globalAlpha=.5;g.strokeStyle=C.brown;g.lineWidth=3
    for(const r of [412,421,475,480]){g.beginPath();g.arc(512,512,r,0,7);g.stroke()}
-   g.fillStyle=C.ink;g.textAlign='center';g.font='900 47px Georgia';g.fillText('TEL AVIV',512,195)
+   g.fillStyle=C.ink;g.textAlign='center';g.font='900 47px Georgia';g.fillText(label,512,195,500)
    g.globalAlpha=.72;g.fillStyle=team;g.font='italic 900 138px Impact,Arial';g.fillText('LIFE',512,555)
    g.fillRect(368,582,278,8)
    g.font='900 34px Arial';g.fillStyle=C.ink;g.fillText('THE  TERRACE',508,647)
@@ -59,6 +59,16 @@ export function instrument(canvas:HTMLCanvasElement,team:string,still:boolean){
    add(h,new T.CylinderGeometry(.11,.105,.94,16),black,0,.52)
    for(const y of [.94,1.04,3.55])add(h,new T.CylinderGeometry(.112,.112,.045,12),brass,0,y)
    add(h,new T.SphereGeometry(.21,24,16),felt,0,3.84).scale.y=1.27
+   const skin=hold(new T.MeshStandardMaterial({color:0xb26b4a,roughness:.78}))
+   const joint=hold(new T.SphereGeometry(1,16,12))
+   function grip(x:number,y:number,z:number,w:number,l:number,d:number){
+     const piece=add(h,joint,skin,x*side,y,z);piece.scale.set(w,l,d);return piece
+   }
+   grip(.135,.56,.035,.23,.365,.216)
+   for(let j=0;j<4;j++)grip(-.05,.34+j*.139,.125,.211-j*.009,.083,.115).rotation.z=side*.09
+   grip(.055,.784,.211,.115,.245,.097).rotation.z=side*.78
+   add(h,new T.CylinderGeometry(.206,.32,1.64,16),skin,.14,-.47,.05)
+   for(const [j,mat] of [red,felt,red].entries())add(h,new T.CylinderGeometry(.252,.256,.078,16),mat,.14,.14-j*.079,.05)
    h.position.set(side*3.48,-4.18,2.1)
    return h
  })
@@ -79,6 +89,55 @@ export function instrument(canvas:HTMLCanvasElement,team:string,still:boolean){
  flakes.frustumCulled=false;scene.add(flakes)
  const particles=Array.from({length:118},(_,i)=>{flakes.setColorAt(i,new T.Color(i%3?C.paper:team));return [rand(),rand(),rand()] as const})
  const tmp=new T.Object3D()
+ // A single instanced mesh for two banks of supporters, including raised arms.
+ const bank=hold(new T.InstancedMesh(hold(new T.SphereGeometry(1,10,7)),hold(new T.MeshStandardMaterial({roughness:.93})),48*10))
+ bank.frustumCulled=false;scene.add(bank)
+ bank.scale.set(.52,.56,.63);bank.position.y=-1.05
+ bank.material.transparent=true
+ bank.material.onBeforeCompile=shader=>{
+   shader.vertexShader="varying float terraceAlpha;\n"+shader.vertexShader.replace("#include <project_vertex>", `
+     #include <project_vertex>
+     vec3 crowdPos = (modelMatrix * instanceMatrix * vec4(position,1.)).xyz;
+     terraceAlpha = smoothstep(-3.48,-2.83,crowdPos.y)*(1.-smoothstep(4.2,6.45,abs(crowdPos.x)));
+   `)
+   shader.fragmentShader="varying float terraceAlpha;\n"+shader.fragmentShader.replace("#include <opaque_fragment>", `
+     diffuseColor.a *= terraceAlpha;
+     #include <opaque_fragment>
+   `)
+ }
+ const fans=Array.from({length:48},(_,i)=>{
+   const shirt=new T.Color(i%5===0?C.card:i%3?team:C.ink).multiplyScalar(.33)
+   const skin=new T.Color(i%2?0x894936:0x663124)
+   const hair=new T.Color(i%4?0x24191a:0x48302a)
+   ;[shirt,skin,hair,i%3?new T.Color(team):new T.Color(C.card),shirt,skin,skin,shirt,skin,skin].forEach((c,j)=>bank.setColorAt(i*10+j,c))
+   return {side:i%2?1:-1,row:Math.floor(i/24),col:Math.floor(i%24/2),phase:rand()*6.28,size:.85+.24*rand()}
+ })
+ function terrace(time:number,energy:number){
+   let index=0
+   function part(x:number,y:number,z:number,w:number,h:number,d:number,angle=0){
+     tmp.position.set(x,y,z);tmp.rotation.set(0,0,angle);tmp.scale.set(w,h,d)
+     tmp.updateMatrix();bank.setMatrixAt(index++,tmp.matrix)
+   }
+   for(const {side,row,col,phase,size} of fans){
+     const wave=still?0:Math.sin(time*5+phase*.28+col*.25)
+     const x=side*(5.65+col*.74+row*.36)+wave*.04
+     const y=-3.63-row*.64+size*.28+wave*(.025+energy*.14),z=-6+row*1.35
+     part(x,y,z,.48,.84,.29)
+     part(x,y+.77*size,z,.228,.3,.223)
+     part(x,y+.83*size,z+.045,.238,.27,.215)
+     part(x,y+.52*size,z+.09,.313,.107,.243,wave*.08)
+     for(const s of [-1,1]){
+       const a=.46+phase*.28-energy*.75+wave*.22
+       const dx=s*Math.sin(a)*.52,dy=Math.cos(a)*.52,bx=x+s*.32
+       part(bx+dx*.5,y+.33+dy*.5,z,.127,.34,.134,-s*a)
+       const elbow=bx+dx,ey=y+.33+dy,tilt=a*.6-.32
+       const fx=s*Math.sin(tilt)*.5,fy=Math.cos(tilt)*.5
+       part(elbow+fx*.5,ey+fy*.5,z,.079,.32,.084,-s*tilt)
+       part(elbow+fx,ey+fy,z,.108,.13,.101,-s*tilt)
+     }
+   }
+   tmp.scale.setScalar(1);bank.instanceMatrix.needsUpdate=true
+ }
  const light=new T.DirectionalLight(C.floodlight,2.65);light.position.set(-5,7,3)
  const flare=new T.DirectionalLight(team,1.4);flare.position.set(6,2,-3)
  scene.add(light,flare,new T.HemisphereLight(C.skylight,C.brown,1.35))
@@ -102,8 +161,12 @@ export function instrument(canvas:HTMLCanvasElement,team:string,still:boolean){
    ring.visible=zone>=0;ring.scale.setScalar((zone===1?2.16:1.04)*(1+(still?0:Math.min(.5,Math.abs(beat)*.7))))
    for(const [i,m] of mallets.entries()){
      const side=i===0?-1:1,hit=still?0:Math.max(0,1-(t-strikes[i]!)*5)
-     m.scale.setScalar(k);m.position.set(side*3.41*k,-2.24-2.15*k-4*f,2.3*k)
-     m.rotation.order='ZXY';m.rotation.z=side*(.81+(rims[i]?-.28:.17)*hit);m.rotation.x=-.26-.36*hit+(still?0:.05*Math.sin(t*5+i))
+     m.scale.setScalar(k);m.position.set(side*3.36*k,-2.24-1.10*k-4*f,2.3*k)
+     m.rotation.order='ZXY';m.rotation.z=side*(.87+(rims[i]?-.32:.26)*hit);m.rotation.x=-.39-(rims[i] ? .49 : .26)*hit+(still?0:.05*Math.sin(t*5+i)*(1-hit))
+     // Keep the felt head tangent to the tilted drum skin at impact.
+     const y=-1.10+3.84*Math.cos(m.rotation.x)*Math.cos(m.rotation.z)
+     const depth=2.3+3.84*Math.sin(m.rotation.x)
+     m.position.z+=k*Math.max(0,(.255-y*Math.sin(.83))/Math.cos(.83)-depth)
    }
    for(const {side,root,attr,base,fabric} of flags){
      root.position.set(side*Math.min(9.6,5*camera.aspect),-1.42+side*.4,-4)
@@ -115,6 +178,7 @@ export function instrument(canvas:HTMLCanvasElement,team:string,still:boolean){
      }
      attr.needsUpdate=true;fabric.geometry.computeVertexNormals()
    }
+   terrace(t,still?0:Math.max(energy,1-(t-shower)*.6))
    const age=t-shower
    flakes.count=still||age>3?0:particles.length
    for(let i=0;i<flakes.count;i++){
