@@ -126,6 +126,9 @@ describe('the player opens in his own body (a slowed download)', () => {
     expect(stage).toMatch(/arrivals\.track\('looks', hero1, HERO_CAP_MS\)/)
     expect(stage).toMatch(/arrivals\.track\('first-voice', dad1, HERO_CAP_MS\)/)
     expect(stage).toMatch(/heroAge = o\.heroAge \?\? spec\.age/)
+    // read before `heroAge` exists (the neighbour, the street's year): the saved age too, or a saved man meets Ilan after 2000
+    expect(stage).toMatch(/function heroAgeNow\(\): number \{ try \{ return heroAge \} catch \{ return o\.heroAge \?\? spec\.age \} \}/)
+    expect(stage).not.toMatch(/catch \{ return spec\.age \}/)
     expect(host).toMatch(/createStage\(\{heroAge: openAge/)
     expect(host).toMatch(/preloadHumans\(qualityEff === 'lite', heroBody\(openAge\)\.cast\)/)
   })

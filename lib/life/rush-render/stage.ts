@@ -797,8 +797,9 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   if (troupe) scene.add(troupe.shadows)
   // the far bodies are a phone's (a desk keeps every person as he was drawn)
   if (troupe && lite) scene.add(troupe.far)
-  // the street's year moves with the boy's age (the same sum as `decadeNow` below); read late, so the hoisted age is ready
-  function heroAgeNow(): number { try { return heroAge } catch { return spec.age } }
+  // the street's year moves with the boy's age (the same sum as `decadeNow` below); read late, so the hoisted age is ready;
+  // while the stage is still being built it is the saved age, never the mission's own: a saved man's neighbour is Batya from the first picture
+  function heroAgeNow(): number { try { return heroAge } catch { return o.heroAge ?? spec.age } }
   function streetYear(): number | null { return level.hood && typeof level.hood.year === 'number' ? level.hood.year + (heroAgeNow() - 11) : null }
   const scarfOf = {p: skin.p, s: bannedColour(skin.s, skin) ? '#f3efe6' : skin.s}
   const nobody = () => new THREE.Group()
