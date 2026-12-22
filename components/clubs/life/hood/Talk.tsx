@@ -103,7 +103,7 @@ export function Talk({auto = false, narration = false, portrait, face, node, nam
         const size = {w: bx.el.offsetWidth, h: bx.el.offsetHeight}
         if (q.as === 'chant') { const top = heads.length ? Math.min(...heads.map(m => headRect(m).y)) : view.h * 0.5; bx.el.style.transform = `translate(${Math.round((view.w - size.w) / 2)}px, ${Math.round(Math.max(cs.t + 34, Math.min(view.h * 0.3, top - size.h - 120)))}px)`; continue }
         if (q.as === 'aside') { bx.el.style.transform = `translate(${Math.round((view.w - size.w) / 2)}px, ${Math.round(view.h - safe.b - size.h)}px)`; taken.push({x: (view.w - size.w) / 2, y: view.h - safe.b - size.h, ...size}); continue }
-        const p = place({mouth: mouths[q.who] ?? null, size, view, safe, heads, bodies: mouths.hero ? [mouths.hero] : [], taken, last: bx.slot, hero: q.who === 'hero'})
+        const p = place({mouth: mouths[q.who] ?? null, size, view, safe, heads, bodies: mouths.hero ? [mouths.hero] : [], taken, last: bx.slot, hero: q.who === 'hero', ...(q.as === 'thought' ? {gap: 34} : {})})
         taken.push({x: p.x, y: p.y, ...size})
         bx.el.style.transform = `translate(${Math.round(p.x)}px, ${Math.round(p.y)}px)`
         // a voice is put on the edge (with its face) or taken off it only once it has settled there: a lens on its way in never flips it

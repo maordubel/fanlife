@@ -86,6 +86,10 @@ describe('LIFE · speech: the bubble', () => {
     expect(dad.slot).toBe('dock-l'); expect(dad.x).toBe(12); expect(me.slot).toBe('dock-r'); expect(place({mouth: {x: 520, y: 300, r: 20}, size, view, safe, heads: []}).slot).toBe('dock-r')
   })
   it('its tail points at the mouth', () => { const m = {x: 200, y: 420, r: 26}, p = place({mouth: m, size: {w: 160, h: 60}, view, safe, heads: [m]}); expect(p.slot).toBe('top'); expect(Math.abs(p.tail.ang)).toBeLessThan(0.2); expect(p.y + 60).toBeLessThan(m.y - m.r) })
+  it('beside a second face a wide line goes to his chest or his side, never loose at the top of the picture', () => {
+    const m = {x: 128, y: 470, r: 34}, o = {x: 262, y: 366, r: 38}, p = place({mouth: m, size: {w: 220, h: 46}, view, safe, heads: [m, o], hero: true})
+    expect(p.slot.startsWith('dock')).toBe(false); expect(p.tail.len).toBeGreaterThan(0); expect(Math.abs(p.y - m.y)).toBeLessThan(160)
+  })
   it('every voice has its own shape', () => { const v = (['talk', 'shout', 'thought', 'radio', 'phone'] as const).map(k => balloon(k, 180, 60)); expect(new Set(v).size).toBe(5); for (const d of v) { expect(d).toMatch(/^M.*Z$/); expect(d).not.toMatch(/NaN/) } })
 })
 

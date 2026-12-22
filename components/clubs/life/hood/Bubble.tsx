@@ -34,13 +34,13 @@ export const Bubble = memo(function Bubble({id, text, voice, ink, name, face, pr
   return (
     <div ref={root} className={css.bubble} data-voice={voice} data-ink={ink} data-cut={cut} data-beat={id} data-docked={!!face} aria-hidden="true" style={{'--last': groups.length * SPEECH.groupMs + 'ms'} as CSSProperties}>
       <div className={css.pop}>
-        {d && voice !== 'aside' && <svg className={css.shape} width={size.w} height={size.h} focusable="false"><path className={css.fill} d={d} /><path className={css.edge} d={d} /></svg>}
-        {/* the tail over the body: its fill opens the body's edge, its own edge is an open line, so one outline runs round both */}
-        {voice !== 'aside' && <svg ref={tail} className={css.tail} width="1" height="1" focusable="false">
-          {voice === 'thought' ? <g><circle className={css.fill} cx="0" cy="26" r="6.5" /><circle className={css.fill} cx="2" cy="58" r="4.2" /><circle className={css.fill} cx="0" cy="86" r="2.8" /></g> : <><path className={css.fill} d={t! + 'Z'} /><path className={css.edge} d={t!} /></>}
-        </svg>}
         {face && <span className={css.face}><img src={face} alt="" decoding="async" /></span>}
         <div ref={box} className={css.words}>
+        {d && voice !== 'aside' && <svg className={css.shape} width={size.w} height={size.h} focusable="false"><path className={css.fill} d={d} /><path className={css.edge} d={d} /></svg>}
+        {/* the tail over the body: its fill opens the body's edge, its own edge is an open line, so one outline runs round both */}
+        {voice !== 'aside' && !face && <svg ref={tail} className={css.tail} width="1" height="1" focusable="false">
+          {voice === 'thought' ? <g><circle className={css.fill} cx="0" cy="26" r="6.5" /><circle className={css.fill} cx="2" cy="58" r="4.2" /><circle className={css.fill} cx="0" cy="86" r="2.8" /></g> : <><path className={css.fill} d={t! + 'Z'} /><path className={css.edge} d={t!} /></>}
+        </svg>}
           {name && <span className={css.name}>{name}</span>}
           <p>{words}</p>
           {prop && <span className={css.prop}><Thing n={prop} /></span>}

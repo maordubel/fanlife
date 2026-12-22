@@ -18,11 +18,12 @@
 .pop { position: relative; display: flex; align-items: center; gap: 0; transform-origin: 50% 100%; animation: pop .24s cubic-bezier(.2, 1.5, .4, 1) both; filter: drop-shadow(0 6px 10px color-mix(in srgb, var(--life-scene-black) 34%, transparent)); }
 .bubble[data-slot='top-l'] .pop { transform-origin: 86% 100%; } .bubble[data-slot='top-r'] .pop { transform-origin: 14% 100%; }
 .bubble[data-slot='left'] .pop, .bubble[data-slot='dock-r'] .pop { transform-origin: 100% 60%; } .bubble[data-slot='right'] .pop, .bubble[data-slot='dock-l'] .pop { transform-origin: 0 60%; }
-.shape { position: absolute; inset-block-end: 0; inset-inline-end: 0; overflow: visible; pointer-events: none; }
+.shape { position: absolute; inset-block-start: 0; left: 0; overflow: visible; pointer-events: none; }
 .tail { position: absolute; inset-block-start: 0; left: 0; overflow: visible; transform-origin: 0 0; pointer-events: none; }
 .fill { fill: var(--fill); }
 .edge { fill: none; stroke: var(--edge); stroke-width: var(--w); stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .words { position: relative; display: flex; align-items: center; gap: 10px; inline-size: max-content; max-inline-size: min(15.5rem, 64vw); min-inline-size: 3.25rem; padding: 11px 17px 12px; }
+.words p { position: relative; }
 .words p, .chant p { margin: 0; color: var(--word); font-family: var(--lg-body); font-weight: 600; font-size: var(--say); line-height: 1.2; text-align: center; text-wrap: balance; flex: 1; }
 .word { display: inline-block; white-space: nowrap; }
 .group { animation: land .15s var(--lg-ease) both; animation-delay: calc(var(--g) * 95ms + 40ms); }
@@ -31,7 +32,7 @@
 /* who it is, on a tag over the edge, the first time he is heard and whenever he is not in the picture */
 .name { position: absolute; inset-block-start: -13px; inset-inline-start: 14px; z-index: 1; padding: 3px 9px 2px; border-radius: 6px; background: var(--edge); color: var(--lg-paper); font-family: var(--lg-head); font-weight: var(--lg-head-w, 600); font-size: calc(.8125rem * var(--hud-scale, 1)); line-height: 1.2; white-space: nowrap; }
 .bubble[data-ink='side'] .name { color: var(--lg-on-hot, var(--lg-on-accent)); }
-.prop { flex: none; inline-size: 44px; color: var(--hard); animation: hand .34s cubic-bezier(.2, 1.5, .4, 1) both; animation-delay: var(--last, 200ms); }
+.prop { position: relative; flex: none; inline-size: 44px; color: var(--hard); animation: hand .34s cubic-bezier(.2, 1.5, .4, 1) both; animation-delay: var(--last, 200ms); }
 .prop svg { display: block; inline-size: 100%; }
 /* a voice from outside the picture: his face at the edge he is on */
 .face { position: relative; flex: none; z-index: 1; order: -1; inline-size: 66px; block-size: 80px; margin-inline-end: 8px; overflow: hidden; border-radius: 15px; background: linear-gradient(to bottom, var(--lg-paper), color-mix(in srgb, var(--lg-paper) 80%, var(--lg-ink))); box-shadow: 0 0 0 2.5px var(--edge); }
@@ -72,8 +73,8 @@
 .foot { position: absolute; inset-inline: 0; inset-block-end: 0; padding: 0 12px calc(12px + var(--lg-safe-b, 0px)); pointer-events: none; }
 .foot button, .foot [data-object] { pointer-events: auto; }
 .choices { display: grid; gap: 8px; max-inline-size: 34rem; margin-inline: auto; }
-.picks { display: grid; gap: 8px; }
-.picks[data-wide='true'] { grid-template-columns: 1fr 1fr; }
+.picks { display: grid; gap: 8px; inline-size: 100%; max-inline-size: 20rem; margin-inline: auto; }
+.picks[data-wide='true'] { grid-template-columns: 1fr 1fr; max-inline-size: none; }
 .choice { position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; min-block-size: 54px; min-inline-size: 0; padding: 8px 18px; border: 0; border-radius: 27px; background: var(--lg-paper); color: var(--lg-ink); box-shadow: inset 0 0 0 2.25px var(--lg-club), 0 8px 16px -8px color-mix(in srgb, var(--life-scene-black) 70%, transparent); font-family: var(--lg-body); font-weight: 650; font-size: calc(1.0625rem * var(--hud-scale, 1)); line-height: 1.15; text-align: center; cursor: pointer; touch-action: manipulation; animation: up .22s cubic-bezier(.2, 1.3, .4, 1) both; animation-delay: calc(var(--n) * 45ms); }
 .act { flex: none; display: grid; place-items: center; inline-size: 30px; color: var(--lg-paper-accent, var(--lg-ink)); }
 .act svg { inline-size: 100%; }
@@ -110,13 +111,13 @@
   .words { max-inline-size: 21rem; padding: 14px 22px 15px; } .face { inline-size: 104px; block-size: 126px; border-radius: 20px; }
   .bubble[data-voice='shout'] .words, .bubble[data-docked='true'] .words { max-inline-size: 23rem; }
   .chant[data-loud='2'] { --big: 5rem; } .chant[data-loud='3'] { --big: 7.5rem; }
-  .foot { padding-block-end: 28px; } .picks { grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); } .choices { max-inline-size: 52rem; }
+  .foot { padding-block-end: 28px; } .picks { grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); max-inline-size: none; } .choices { max-inline-size: 52rem; }
   .leave { inset-block-start: 14px; inset-inline-end: 14px; }
 }
 /* a phone on its side: the answers stand in one row at the foot */
 @media (orientation: landscape) and (max-height: 520px) {
   .talk { padding-block: 10px; --say: calc(1rem * var(--hud-scale, 1)); }
-  .choices { max-inline-size: 46rem; grid-template-columns: 1fr auto; align-items: end; } .picks { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); } .pass { grid-column: 1 / -1; }
+  .choices { max-inline-size: 46rem; grid-template-columns: 1fr auto; align-items: end; } .picks { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); max-inline-size: none; } .pass { grid-column: 1 / -1; }
   .chant[data-loud='3'] { --big: 3.2rem; }
 }
 

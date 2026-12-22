@@ -10,7 +10,7 @@ import type {Voice} from './speech'
 /** a mouth on the glass and the size of its head */
 export type Mouth = {x: number; y: number; r: number}
 export type Rect = {x: number; y: number; w: number; h: number}
-export type Slot = 'top' | 'top-l' | 'top-r' | 'left' | 'right' | 'dock-l' | 'dock-r'
+export type Slot = 'top' | 'top-l' | 'top-r' | 'left' | 'right' | 'under' | 'dock-l' | 'dock-r'
 export type Placed = {x: number; y: number; slot: Slot; tail: {x: number; y: number; ang: number; len: number}}
 export type Safe = {t: number; b: number; l: number; r: number}
 
@@ -26,26 +26,30 @@ export const inPicture = (m: Mouth | null, view: {w: number; h: number}, safe: S
 /** the edge a voice with no mouth in the picture comes from */
 export const dockSide = (m: Mouth | null, view: {w: number}, hero: boolean): 'dock-l' | 'dock-r' => m ? (m.x < view.w / 2 ? 'dock-l' : 'dock-r') : hero ? 'dock-r' : 'dock-l'
 
-export function place(o: {mouth: Mouth | null; size: {w: number; h: number}; view: {w: number; h: number}; safe: Safe; heads: readonly Mouth[]; bodies?: readonly Mouth[]; taken?: readonly Rect[]; last?: Slot | null; hero?: boolean}): Placed {
+export function place(o: {mouth: Mouth | null; size: {w: number; h: number}; view: {w: number; h: number}; safe: Safe; heads: readonly Mouth[]; bodies?: readonly Mouth[]; taken?: readonly Rect[]; last?: Slot | null; hero?: boolean; /** clear air between the head and the bubble (a thought floats higher) */ gap?: number}): Placed {
   const {size: s, view, safe} = o, clampX = (x: number) => Math.max(safe.l, Math.min(view.w - safe.r - s.w, x)), clampY = (y: number) => Math.max(safe.t, Math.min(view.h - safe.b - s.h, y))
   if (inPicture(o.mouth, view, safe)) {
-    const m = o.mouth, gap = 16
+    const m = o.mouth, gap = o.gap ?? 16
     const at: Record<Exclude<Slot, 'dock-l' | 'dock-r'>, [number, number]> = {
       'top': [m.x - s.w / 2, m.y - m.r * 1.55 - gap - s.h], 'top-l': [m.x - s.w * 0.86, m.y - m.r * 1.55 - gap - s.h], 'top-r': [m.x - s.w * 0.14, m.y - m.r * 1.55 - gap - s.h],
-      'left': [m.x - m.r * 1.2 - gap - s.w, m.y - s.h * 0.72], 'right': [m.x + m.r * 1.2 + gap, m.y - s.h * 0.72]}
+      'left': [m.x - m.r * 1.2 - gap - s.w, m.y - s.h * 0.72], 'right': [m.x + m.r * 1.2 + gap, m.y - s.h * 0.72],
+      // the last resort beside a second face: at his chest, the tail going up
+      'under': [m.x - s.w / 2, m.y + m.r * 1.5 + gap]}
     let best: {slot: Slot; x: number; y: number; cost: number} | null = null
-    for (const [slot, [x0, y0]] of Object.entries(at) as [Slot, [number, number]][]) {
+    // a voice talked over is lifted above the bubble that took its place, never thrown to the edge of the picture
+    const tries: [Slot, number, number][] = [...(Object.entries(at) as [Slot, [number, number]][]).map(([k, [x, y]]): [Slot, number, number] => [k, x, y]), ...(o.taken ?? []).flatMap((q): [Slot, number, number][] => [['top', m.x - s.w / 2, q.y - s.h - 10], ['top', m.x - s.w / 2, q.y + q.h + 10]])]
+    for (const [slot, x0, y0] of tries) {
       const x = clampX(x0), y = clampY(y0), box = {x, y, w: s.w, h: s.h}
       // never over a face, never over another bubble
       if (o.heads.some(q => hit(box, headRect(q), 4) > 0) || (o.taken ?? []).some(q => hit(box, q, 6) > 0)) continue
-      const cost = Math.hypot(x - x0, y - y0) + (o.bodies ?? []).reduce((a, q) => a + hit(box, bodyRect(q)) / 40, 0) + (slot === o.last ? -46 : 0) + (slot === 'top' ? 0 : 6)
+      const cost = Math.hypot(x - x0, y - y0) + (o.bodies ?? []).reduce((a, q) => a + hit(box, bodyRect(q)) / 40, 0) + (slot === o.last ? -46 : 0) + (slot === 'top' ? 0 : slot === 'under' ? 40 : 6) + Math.max(0, m.y - m.r * 1.55 - gap - s.h - y) * 0.4
       if (!best || cost < best.cost) best = {slot, x, y, cost}
     }
     if (best) {
       const side = best.slot === 'left' || best.slot === 'right', inset = Math.min(26, s.w / 3)
-      const fx = side ? (best.slot === 'left' ? best.x + s.w - 3 : best.x + 3) : Math.max(best.x + inset, Math.min(best.x + s.w - inset, m.x)), fy = side ? Math.max(best.y + 16, Math.min(best.y + s.h - 16, m.y)) : best.y + s.h - 3
+      const fx = side ? (best.slot === 'left' ? best.x + s.w - 3 : best.x + 3) : Math.max(best.x + inset, Math.min(best.x + s.w - inset, m.x)), fy = side ? Math.max(best.y + 16, Math.min(best.y + s.h - 16, m.y)) : best.slot === 'under' ? best.y + 3 : best.y + s.h - 3
       // the tail stops short of the skin: at the hair from above, at the cheek from the side
-      const dx = m.x - fx, dy = m.y - fy, d = Math.hypot(dx, dy) || 1, len = Math.max(12, Math.min(84, d - m.r * (side ? 1.05 : 1.45)))
+      const dx = m.x - fx, dy = m.y - fy, d = Math.hypot(dx, dy) || 1, len = Math.max(12, Math.min(84, d - m.r * (side || best.slot === 'under' ? 1.05 : 1.45)))
       return {x: best.x, y: best.y, slot: best.slot, tail: {x: fx - best.x, y: fy - best.y, ang: Math.atan2(dy, dx) - Math.PI / 2, len}}
     }
   }
