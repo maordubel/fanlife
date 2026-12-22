@@ -172,7 +172,7 @@ import {trackOfMission} from '@/lib/life/hood/story/tracks'
 import {localOf} from '@/lib/life/hood/story/script/clubs'
 import {ARRIVAL_FLAG, arrivalDue, WALK_IN_AT_GATE, walkInFlag} from '@/lib/life/hood/arrival'
 import {CUT_MS, cutDue, cutSpot} from '@/lib/life/hood/cut'
-import {clubLang, langDir, loadLang, setScreenLang, type Lang} from '@/lib/life/hood/lang'
+import {clubLang, langDir, loadLang, screenLang, setScreenLang, type Lang} from '@/lib/life/hood/lang'
 import {Cine} from './Cine'
 import {CINE_AGE, CINE_NIGHT, CINE_SKIP_AFTER, cineFilm, cineFor} from '@/lib/life/hood/cine/films'
 import {carOwner, carPaint, homeCar, mayDrive, pedalsOf, roadsOf, stepCar, stepOut, wheelAt, kmh, type CarState} from '@/lib/life/hood/drive'
@@ -1610,7 +1610,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
       return
     }
     open()
-  }, [freshRun, go, persist, chapterAt, club, sl, level, playCine, heroDefault, dadName, w])
+  }, [freshRun, go, persist, chapterAt, club, sl, level, playCine, heroDefault, dadName, townSaid, w])
   const startNew = useCallback((raw: string) => { go({t: 'name', name: cleanName(raw)}) }, [go])
   /** the entry card is answered: a new life wakes to Dad calling him by name and the first goal, taught by doing; a continued life carries on */
   const entryGo = useCallback(() => {
