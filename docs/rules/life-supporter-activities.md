@@ -26,3 +26,10 @@ Owner brief, 22 December 2026. Applies to screenplay revisions, missions, free p
 ## Craft references
 
 The Worker’s dossier, wall and floodlight language informs the compact fact card, stencil and timing strip. The Patapon creator interview on PlayStation Blog (1 August 2017) describes divided attention and difficult rhythm cues. Keep a single visible target during a response. Use Three.js instancing for the repeated terrace, offline Blender geometry for the scooter and rescue dog, and the LIFE actor rig for foreground actions. The selected fixtures are elective GOLD EXTRA scenes.
+
+## Direct play and camera continuity
+
+- Open on a concrete need. At the shelter, Max waits by two bowls. The player brings him water and food and strokes his forehead twice. Never put this care under a countdown or treat it as adoption. Keep Max's pace legible through his ears, gaze and tail. A volunteer visit can help the next endurance round.
+- In the print room, give the player a sheet, a bag and a row to supply. Slice across the dotted line, sweep loose paper into the bag and seal it. The five rows are distribution targets, never a claim about historical attendance. Keep the saved paper reveal in the stand.
+- In the stand, give the supporter the drum. Centre and rim have distinct sounds. A rising hand calls the crowd. The pulse follows a contracting ring. Keep the referee, match events and score independent of performance.
+- Preserve direct manipulation and a keyboard path (1, 2, 3 with focus). Keep a still camera for reduced motion. Check the first touch, an interrupted gesture, the outcome, replay and the next story beat on both pilot clubs when revising a scene.

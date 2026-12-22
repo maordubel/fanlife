@@ -20,3 +20,13 @@
 .reel[data-game=quiz] footer{max-height:70%;overflow:auto;pointer-events:auto}
 .reel[data-game=quiz] .inputs button{flex-basis:45%}
 @media(max-width:500px){.reel header small{font-size:9px}.reel header div{padding:7px}.inputs button{font-size:14px}.reel footer{padding-bottom:max(18px,env(safe-area-inset-bottom))}}
+
+.direct header div{background:transparent;border:0;box-shadow:none;text-shadow:0 2px 6px var(--lg-navy);padding:4px 8px}
+.direct header{background:linear-gradient(var(--lg-navy),transparent)}
+.direct header button{border-radius:28px}
+.direct footer{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+.direct .line{background:transparent;font-weight:800}
+.direct .inputs:empty{display:none}
+.direct canvas{outline:none}
+.direct footer{background:linear-gradient(transparent,color-mix(in srgb,var(--lg-navy) 90%,transparent) 48%,var(--lg-navy))}
+.direct .line{padding-top:12px}

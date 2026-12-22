@@ -1,5 +1,15 @@
 /** Neutral materials for the optional supporter scenes. The shirt, ink and signs take the active club colour. */
 export const MATCH_LOOK = {
+  skyLightTint: '#674831',
+  brass: '#e1b274',
+  skyNight: '#15263c',
+  leaf: '#9d9a64',
+  pine: '#50563e',
+  fur: '#de9a4b',
+  chestnut: '#844021',
+  nose: '#25191a',
+  water: '#3e809a',
+  tongue: '#eb8586',
   paper: '#fff4dc',
   ink: '#202735',
   dusk: '#536785',

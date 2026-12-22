@@ -41,3 +41,19 @@ describe('optional matchday reels',()=>{
    }
  })
 })
+
+describe('direct play',()=>{
+ it('allows Max to wait and accepts a gentle visit outside the rhythm window',()=>{
+   const s=round('care',5,1,1)
+   tick(s,125)
+   expect(s.done).toBe('')
+   expect(play(s,0)).toBe(true)
+   expect(play(s,1)).toBeUndefined()
+ })
+ it('keeps cutting, filling and sealing in order without a beat',()=>{
+   const s=round('bags',5,1,1)
+   expect(play(s,1)).toBe(false)
+   for(const action of [0,1,2])expect(play(s,action)).toBe(true)
+   expect(s.n).toBe(1)
+ })
+})

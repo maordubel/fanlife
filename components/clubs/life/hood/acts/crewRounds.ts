@@ -76,13 +76,14 @@ export function dab(s:Round,p:Point){
 }
 export const drawing=(s:Round)=>({mask:blocks(s.bits),print:pack(s.bits)})
 const lanes=['Left','Centre','Right'],goods=['Scarf','Shirt','Stickers'],needs=['Seeds','Soda','Soda','Programme']
-const calls=[0,0,1,2,0,1,0,2],drums=['Drum','Clap','Lift'],care=['Water','Feed','Brush','Brush']
+const calls=[0,0,1,2,0,1,0,2],drums=['Centre','Rim','Lift']
+export const drumCall=(s:Round)=>calls[s.n%8]!
 export function view(s:Round):[string,readonly string[]]{
  const i=order(s),side=lanes[i]!
  switch(s.id){
  case 'march':return ['Answer '+side+' on the beat · '+s.n+'/6',lanes]
  case 'convoy':return [lanes[s.lane]+' → '+side+' • honk on beat · '+s.n+'/5',['Left','Honk','Right']]
- case 'drum':return [drums[calls[s.n%8]!]+' on beat · '+s.n+'/8',drums]
+ case 'drum':return [drums[calls[s.n%8]!]+' on the pulse · '+s.n+'/8',drums]
  case 'cup':return [(s.stage?'Final vs Old Guard':'Semi vs Juniors')+' · '+s.score+'–'+s.against+' · '+(s.balls%2?'Dive':'Shoot')+' away from '+side,lanes]
  case 'wall':case 'paint':return [(s.id==='wall'?'Trace the tag':'Roll over the stencil')+' · '+coverage(s)+'% / 65%', [s.ink?'Eraser':'Paint','Clear','Finish']]
  case 'trade':return [['Badge','Keeper','Foil'][i]+' costs '+[2,1,3][i]+' · offer '+s.offer+' of '+s.cash,['Add','Counter','Deal']]
@@ -94,14 +95,14 @@ export function view(s:Round):[string,readonly string[]]{
  case 'ties':return [['Top left','Top right','Centre','Bottom left','Bottom right'][s.n]+' · tie in zone · '+s.n+'/5',['Fasten']]
  case 'ball':return ['Throw '+side+' in zone · '+s.n+'/3',lanes]
  case 'quiz':return [s.q?.prompt??'',s.q?.options??[]]
- case 'bags':return [['Cut in the zone','Fill the bag','Tie the bag'][s.stage]+' · '+s.n+'/5',['Cut','Fill','Tie']]
- case 'care':return [care[s.n]+' when calm · '+s.n+'/4',['Water','Feed','Brush']]
+ case 'bags':return [['Slice across the dotted line','Sweep the pieces into the bag','Swipe across the gold seal'][s.stage]+' · '+s.n+'/5',['Cut','Fill','Tie']]
+ case 'care':return [(s.n===0?'Bring Max the water bowl':s.n===1?'Slide the food to Max':'Stroke his forehead slowly')+' · '+s.n+'/4',['Water','Feed','Brush']]
  }
 }
 export function tick(s:Round,dt:number){
  if(s.done)return
  s.time+=dt
- if(s.time>=s.duration)s.done='Time up'
+ if(s.id!=='care'&&s.time>=s.duration)s.done='Time up'
 }
 export function play(s:Round,b:number){
  if(s.done||s.time<s.lock||b<0||!Number.isInteger(b)||b>=view(s)[1].length)return
@@ -178,11 +179,11 @@ export function play(s:Round,b:number){
    return s.save?advance(3,'Caught!'):note('Aim for the runner in the zone',false)
  case 'quiz':s.done=b===s.q?.right?'Won':'Try again';return note(s.q?.explain??'',s.done==='Won')
  case 'bags':
-   if(b!==s.stage||!b&&!ok)return note('Watch the cutting line',false)
+   if(b!==s.stage)return note('Watch the cutting line',false)
    s.stage=(s.stage+1)%3
    return s.stage?note(b?'Full':'Cut',true):advance(5,'Packed')
  case 'care':
    s.lock=s.time+.6
-   return ok&&b===Math.min(s.n,2)?advance(4,'Good boy!'):note('Give him a moment',false)
+   return b===Math.min(s.n,2)?advance(4,'Good boy!'):note('Give him a moment',false)
  }
 }
