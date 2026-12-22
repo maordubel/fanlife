@@ -361,8 +361,6 @@ def window(k):
     g = box(f'win.glass.{k}', x - 0.005, x + 0.005, c - hw, c + hw, s0, s1, MATS['glass'])
     g.visible_shadow = False
     # the trisol behind the glass, two-thirds down: slats 5 cm with the light between them, the sky above
-    sk = box(f'win.sky.{k}', X1 - T - 0.2, X1 - T - 0.19, c - hw, c + hw, s0, s1, MATS['sky'])
-    sk.visible_shadow = False
     zt = s1 - (s1 - s0) * 0.55
     z = s1 - 0.02
     while z > zt:
@@ -485,7 +483,8 @@ for k in range(8):  # and on the back wall by the window
           (X1 + 0.002 + k * 0.0003, Y(-4.8) + (1 if k % 2 else -1) * (0.8 + (k // 2) * 0.3), 1.5 + (k % 3) * 0.35), (math.pi / 2, rr.uniform(-0.15, 0.15), math.pi / 2))
 # the scarf over his open door
 stripes_mat('scarf.bars', RED, WHITE, 0.07, axis='Y')
-sc = plane('scarf.door', 0.2, 1.1, MATS['scarf.bars'], (XH - 2.9, Y(-3.1) + 0.1, 1.45), (math.pi / 2, 0, math.pi))
+sc = plane('scarf.door', 0.2, 1.1, MATS['scarf.bars'], (XH - 2.55, Y(-3.0) + 0.03, 1.45), (math.pi / 2, 0, math.pi))
+cyl('scarf.hook', (XH - 2.55, Y(-3.0) + 0.02, 2.0), 0.008, 0.04, MATS['brass'], rot=(math.pi / 2, 0, 0), seg=8)
 sc.modifiers.new('wool', 'SOLIDIFY').thickness = 0.006
 cyl('bulb.room', ((X1 + XH) / 2, Y(-4.8), CEIL - 0.25), 0.03, 0.06, MATS['bulb'], seg=12)
 cyl('bulb.room.cord', ((X1 + XH) / 2, Y(-4.8), CEIL - 0.11), 0.004, 0.22, MATS['rubber'], seg=6)
@@ -534,7 +533,7 @@ box('counter.top', X1 + 0.88, XH - 1.58, Y(3.57), Y(3.03), 0.92, 0.96, mat('k.la
 
 
 
-# ------------------------------------------------------------------ the family's things (the owner: clean, cared for, warm)
+
 mat('oak', (0.5, 0.33, 0.2), 0.45)
 mat('oak.dark', (0.3, 0.19, 0.11), 0.45)
 stripes_mat('rush', (0.72, 0.6, 0.4), (0.55, 0.43, 0.27), 0.012, axis='X', rough=0.8)
@@ -545,6 +544,34 @@ mat('ticking', (0.9, 0.88, 0.82), 0.85)
 stripes_mat('kilim', (0.62, 0.16, 0.12), (0.86, 0.78, 0.62), 0.09, axis='Y', rough=0.95)
 stripes_mat('rug.room', (0.22, 0.26, 0.4), (0.8, 0.76, 0.68), 0.12, axis='X', rough=0.95)
 mat('leather.bag', (0.16, 0.22, 0.36), 0.6)
+# the kitchen's long wall: the glass-fronted kredenz with the good plates, an open rack over it, the calendar from the
+# grocer, a framed blessing for the home, towels on the rail, a broom and bucket in the corner
+KW = Y(6.6)
+KR0, KR1 = X1 + 1.6, X1 + 3.0
+box('k.kredenz', KR0, KR1, KW + 0.45, KW, 0.05, 0.85, MATS['paint.white'], bevel=0.008)
+box('k.kredenz.top', KR0 - 0.02, KR1 + 0.02, KW + 0.47, KW, 0.85, 0.88, MATS['oak'], bevel=0.004)
+box('k.kredenz.back', KR0 + 0.05, KR1 - 0.05, KW + 0.02, KW, 0.88, 1.75, MATS['paint.white'])
+for xx in (KR0 + 0.05, KR1 - 0.08):
+    box(f'k.kredenz.side.{xx:.2f}', xx, xx + 0.03, KW + 0.3, KW, 0.88, 1.75, MATS['paint.white'], bevel=0.004)
+box('k.kredenz.crown', KR0 + 0.03, KR1 - 0.03, KW + 0.33, KW, 1.75, 1.8, MATS['paint.white'], bevel=0.006)
+box('k.kredenz.glass', KR0 + 0.08, KR1 - 0.08, KW + 0.302, KW + 0.31, 0.95, 1.68, MATS['glass'])
+for r, zz in enumerate((1.0, 1.32)):
+    box(f'k.kredenz.shelf.{r}', KR0 + 0.07, KR1 - 0.07, KW + 0.28, KW, zz - 0.015, zz, MATS['paint.white'])
+    for k in range(7):
+        pl = cyl(f'k.plate.{r}.{k}', (KR0 + 0.17 + k * 0.17, KW + 0.12, zz + 0.11), 0.1, 0.012, MATS['china'] if (k + r) % 3 else mat('china.blue', (0.35, 0.45, 0.7), 0.15), rot=(math.pi / 2 - 0.25, 0, 0), seg=24)
+for k in range(2):
+    box(f'k.kredenz.door.{k}', KR0 + 0.04 + k * 0.7, KR0 + 0.68 + k * 0.7, KW + 0.45, KW + 0.462, 0.12, 0.8, MATS['paint.white'], bevel=0.008)
+    cyl(f'k.kredenz.knob.{k}', (KR0 + 0.62 + k * 0.14, KW + 0.475, 0.5), 0.012, 0.025, MATS['brass'], rot=(math.pi / 2, 0, 0), seg=10)
+prop('tea-set', (KR0 + KR1) / 2, KW + 0.25, 0, scale=0.9, z=0.88, name='k.teaset')
+box('k.rail', X1 + 3.3, X1 + 3.9, KW + 0.04, KW, 1.05, 1.07, MATS['steel'])
+for k, c in enumerate(((0.85, 0.15, 0.16), (0.95, 0.94, 0.9))):
+    plane(f'k.towel.{k}', 0.24, 0.42, mat(f'towel.{k}', c, 0.95), (X1 + 3.45 + k * 0.3, KW + 0.05, 0.86), (math.pi / 2, 0, 0))
+framed('k.blessing', X1 + 2.3, KW + 0.02, 2.15, 0.36, 0.26, PH[0], 0)
+box('k.broom', XH - 0.6, XH - 0.57, KW + 0.12, KW + 0.09, 0.15, 1.4, MATS['oak'])
+cyl('k.bucket', (XH - 0.45, KW + 0.25, 0.14), 0.13, 0.28, mat('bucket', (0.25, 0.4, 0.62), 0.5), seg=18)
+prop('hanging-lamp', TX, TY, 0, scale=1.0, z=CEIL - 0.75, name='k.lamp')
+
+# ------------------------------------------------------------------ the family's things (the owner: clean, cared for, warm)
 
 
 def chair(name, x, y, yaw):
@@ -667,12 +694,110 @@ for k, (a, b) in enumerate(((WX0 + 0.03, (WX0 + WX1) / 2 - 0.005), ((WX0 + WX1) 
         box(f'wardrobe.panel.{k}.{zz}', a + 0.06, b - 0.06, WY1 - 0.012, WY1, zz, zz + 0.78, MATS['paint.white'], bevel=0.01)
     cyl(f'wardrobe.knob.{k}', (b - 0.05 if k == 0 else a + 0.05, WY1 - 0.02, 1.05), 0.014, 0.03, MATS['brass'], rot=(math.pi / 2, 0, 0), seg=10)
 
+
+# his room's door wall and the wardrobe's side: pennants, the team photo, his timetable on a cork board, a mirror,
+# stickers on the wardrobe side where a boy sticks them
+for k in range(4):
+    pp = bmesh.new()
+    v1, v2, v3 = pp.verts.new((0, 0, 0.12)), pp.verts.new((0, 0, -0.12)), pp.verts.new((0, 0.5, 0))
+    pp.faces.new((v1, v2, v3))
+    pen = mesh_from(pp, f'pennant.room.{k}', mat(f'pen.{k % 2}', (0.78, 0.08, 0.1) if k % 2 == 0 else (0.95, 0.94, 0.9), 0.8),
+                    (X1 + 0.5 + k * 0.62, Y(-3.0) + 0.012, 2.25 - (k % 2) * 0.06))
+    pen.rotation_euler = (0, 0.12 * (k - 1.5), -math.pi / 2)
+framed('pic.team', X1 + 1.3, Y(-3.0) + 0.02, 1.65, 0.5, 0.34, os.path.join(REPO, 'public/share/v3/art/terrace-crowd.webp'), math.pi)
+box('cork', X1 + 2.1, X1 + 2.7, Y(-3.0), Y(-3.0) + 0.02, 1.2, 1.65, mat('cork', (0.62, 0.45, 0.28), 0.9), bevel=0.005)
+for k in range(4):
+    plane(f'cork.note.{k}', 0.12, 0.15, mat(f'note.{k}', [(0.95, 0.94, 0.9), (0.8, 0.85, 0.95), (0.95, 0.8, 0.8), (0.9, 0.9, 0.85)][k], 0.8),
+          (X1 + 2.22 + k * 0.13, Y(-3.0) + 0.024, 1.43 + (k % 2) * 0.1), (math.pi / 2, rnd.uniform(-0.2, 0.2), math.pi))
+for k in range(6):
+    f = STK[(k * 7 + 2) % len(STK)]
+    plane(f'sticker.wardrobe.{k}', 0.16, 0.2, img_mat('pst.' + os.path.basename(f), f, rough=0.6),
+          (WX1 + 0.002, WY1 + 0.06 + (k % 3) * 0.17, 1.0 + (k // 3) * 0.32 + rnd.uniform(-0.05, 0.05)), (math.pi / 2, rnd.uniform(-0.2, 0.2), math.pi / 2))
+
 # the kitchen: rush chairs at the table, a plant and a radio on the sill side, jars
 for k, (cx, cy, yaw) in enumerate(((TX - 0.3, TY - 0.6, 0.0), (TX + 0.3, TY + 0.6, math.pi))):
     chair(f'chair.k.{k}', cx, cy, yaw)
 prop('plant', X1 + 0.05, Y(4.9) + 0.4, 0, scale=1.4, z=1.1, name='plant.kitchen')
 for k in range(3):
     cyl(f'jar.{k}', (KX0 + 0.2, Y(5.2) - k * 0.14, 0.97), 0.05, 0.14, MATS['tumbler'], seg=16)
+
+
+# ------------------------------------------------------------------ beyond the walls: the yard balcony, the alley, the hall
+# out of the back windows: the block's narrow service balcony (laundry, a tin of geraniums, the gas bottle) and, across
+# the yard, the alley's houses with their own balconies (public/life/art/alley.webp, THE WORKER plate, in-repo)
+VIEW = os.path.join(REPO, 'public/life/art/alley.webp')
+vm = bpy.data.materials.new('view.alley')
+vm.use_nodes = True
+vt = vm.node_tree
+vt.nodes.clear()
+vo = vt.nodes.new('ShaderNodeOutputMaterial')
+vi = vt.nodes.new('ShaderNodeTexImage')
+vi.image = bpy.data.images.load(VIEW)
+ve = vt.nodes.new('ShaderNodeEmission')
+ve.inputs['Strength'].default_value = float(O.get('viewk', 1.6))
+vt.links.new(vi.outputs['Color'], ve.inputs['Color'])
+vt.links.new(ve.outputs['Emission'], vo.inputs['Surface'])
+MATS['view.alley'] = vm
+vw = plane('win.view', 22.0, 22.0 * 624 / 1600, vm, (X1 - 7.5, Y(1.5), 3.2), (math.pi / 2, 0, -math.pi / 2))
+vw.visible_shadow = False
+vw.visible_diffuse = False
+# the balcony outside the living room and his room: a slab, a low rail, a line of washing, plants
+BX = X1 - T
+box('balc.slab', BX - 1.3, BX, Y(1.2), Y(-6.2), -0.08, 0.0, mat('balc.tile', (0.62, 0.58, 0.52), 0.6))
+box('balc.rail.top', BX - 1.32, BX - 1.26, Y(1.2), Y(-6.2), 0.95, 0.98, MATS['alu'])
+k = 0
+yy = Y(1.2)
+while yy > Y(-6.2):
+    box(f'balc.bar.{k}', BX - 1.31, BX - 1.28, yy - 0.015, yy, 0.0, 0.95, MATS['alu'])
+    yy -= 0.12
+    k += 1
+cyl('balc.line', (BX - 0.7, Y(-2.4), 1.85), 0.004, 7.0, MATS['alu'], rot=(math.pi / 2, 0, 0), seg=6)
+WASH = [(0.85, 0.12, 0.14), (0.95, 0.95, 0.93), (0.3, 0.4, 0.6), (0.9, 0.86, 0.7), (0.95, 0.95, 0.93), (0.6, 0.1, 0.12)]
+for k, yy in enumerate((Y(0.6), Y(0.1), Y(-0.45), Y(-1.1), Y(-4.3), Y(-4.95))):
+    w = rnd.uniform(0.35, 0.6)
+    plane(f'balc.wash.{k}', w, rnd.uniform(0.45, 0.7), mat(f'wash.{k}', WASH[k], 0.95), (BX - 0.7, yy, 1.55), (math.pi / 2, 0, math.pi / 2 + rnd.uniform(-0.1, 0.1)))
+for k, yy in enumerate((Y(-0.9), Y(0.9), Y(-5.3))):
+    cyl(f'balc.tin.{k}', (BX - 1.15, yy, 0.12), 0.11, 0.24, mat('tin', (0.55, 0.5, 0.42), 0.4), seg=16)
+    prop('plant', BX - 1.15, yy, 0, scale=1.5, z=0.24, name=f'balc.plant.{k}')
+cyl('balc.gas', (BX - 0.3, Y(1.0), 0.45), 0.15, 0.9, mat('gas', (0.72, 0.7, 0.66), 0.4), seg=20)
+
+# the hall: the front door's mezuzah, coat hooks with his father's jacket and his scarf, the telephone on its little table,
+# the shoe rack, a mirror and the meter box
+cyl('hall.mezuzah', (X0 - T - 0.02, Y(0.62), 1.55), 0.012, 0.12, MATS['brass'], seg=8)
+box('hall.hooks', XH + 0.6, XH + 1.6, Y(-1.1) - 0.03, Y(-1.1), 1.7, 1.76, MATS['oak'])
+plane('hall.jacket', 0.5, 0.75, mat('jacket', (0.25, 0.22, 0.2), 0.9), (XH + 0.85, Y(-1.1) - 0.06, 1.35), (math.pi / 2, 0, 0))
+plane('hall.scarf', 0.18, 1.0, MATS['scarf.bars'], (XH + 1.35, Y(-1.1) - 0.05, 1.25), (math.pi / 2, 0.05, 0))
+box('hall.phone.table', XH + 0.25, XH + 0.65, Y(1.1) + 0.3, Y(1.1), 0, 0.75, MATS['oak'], bevel=0.006)
+box('hall.phone', XH + 0.33, XH + 0.57, Y(1.1) + 0.24, Y(1.1) + 0.06, 0.75, 0.84, mat('phone.bakelite', (0.85, 0.82, 0.74), 0.3), bevel=0.02)
+box('hall.phone.book', XH + 0.3, XH + 0.6, Y(1.1) + 0.27, Y(1.1) + 0.03, 0.5, 0.53, mat('book.phone', (0.25, 0.35, 0.55), 0.7))
+box('hall.shoes', X0 - 0.95, X0 - 0.25, Y(1.1) + 0.3, Y(1.1), 0, 0.5, MATS['oak'], bevel=0.005)
+for k in range(3):
+    box(f'hall.shoe.{k}', X0 - 0.9 + k * 0.22, X0 - 0.72 + k * 0.22, Y(1.1) + 0.3, Y(1.1) + 0.6, 0, 0.08, mat('shoe', (0.15, 0.1, 0.08), 0.5), bevel=0.02)
+box('hall.meter', X0 - 0.6, X0 - 0.2, Y(-1.1) - 0.12, Y(-1.1), 1.7, 2.2, MATS['paint.white'], bevel=0.008)
+fm2 = box('hall.mirror.frame', -0.25, 0.25, -0.012, 0.0, -0.35, 0.35, MATS['oak'], bevel=0.004)
+fm2.location = (XH + 0.45, Y(1.1) - 0.0, 1.45)
+box('hall.mirror', XH + 0.24, XH + 0.66, Y(1.1) - 0.014, Y(1.1) - 0.012, 1.14, 1.76, mat('mirror', (0.9, 0.9, 0.9), 0.02, metal=1.0))
+
+# things in use a minute ago: his father's coffee and the ashtray by the sofa, his mother's knitting, oranges in the bowl,
+# a pot on the cooker with its lid ajar, his homework open on the desk, the match on the radio
+cyl('cup.coffee', (DTX - 0.3, DTY + 0.1, 0.79), 0.035, 0.08, MATS['china'], seg=16)
+cyl('cup.coffee.in', (DTX - 0.3, DTY + 0.1, 0.826), 0.031, 0.002, mat('coffee', (0.12, 0.07, 0.04), 0.1), seg=16)
+cyl('ashtray', (X1 + 1.5, Y(-0.9) - 0.05, 0.02), 0.07, 0.03, mat('ashtray.glass', (0.6, 0.45, 0.25), 0.1, alpha=0.6), seg=16)
+box('knitting', X1 + 0.6, X1 + 0.85, Y(0.1) + 0.5, Y(0.1) + 0.75, 0.46, 0.5, mat('wool.knit', (0.7, 0.12, 0.14), 1.0), bevel=0.03)
+for k in range(5):
+    a = k * 1.25
+    ob = bpy.data.objects.new(f'orange.{k}', bpy.data.meshes.new(f'orange.{k}'))
+    bo = bmesh.new()
+    bmesh.ops.create_icosphere(bo, subdivisions=2, radius=0.04)
+    bo.to_mesh(ob.data)
+    bo.free()
+    COL.objects.link(ob)
+    ob.data.materials.append(mat('orange', (0.9, 0.42, 0.06), 0.45))
+    for pg in ob.data.polygons:
+        pg.use_smooth = True
+    ob.location = (DTX + 0.06 * math.cos(a), DTY + 0.06 * math.sin(a), 0.8 + (0.03 if k == 4 else 0))
+plane('homework', 0.3, 0.21, img_mat('homework.page', PH[2], rough=0.85), (DX0 + 0.35, (DY0 + DY1) / 2 + 0.1, 0.752), (0, 0, 0.2))
+cyl('pencil', (DX0 + 0.42, (DY0 + DY1) / 2 - 0.05, 0.756), 0.004, 0.17, mat('pencil', (0.7, 0.1, 0.1), 0.5), rot=(0, math.pi / 2, 0.4), seg=6)
 
 # wear in two places only: by the living-room window's corner and behind the cooker (a soft grey bloom, no stains)
 def wear(name, at, rot, w, h):
@@ -711,7 +836,7 @@ wd.use_nodes = True
 wd.node_tree.nodes['Background'].inputs['Color'].default_value = (0.75, 0.8, 0.9, 1)
 wd.node_tree.nodes['Background'].inputs['Strength'].default_value = float(O.get('sky', 1.2))
 sun = bpy.data.lights.new('sun', 'SUN')
-sun.energy, sun.angle, sun.color = float(O.get('sunk', 7.0)), math.radians(1.0), (1.0, 0.8, 0.58)
+sun.energy, sun.angle, sun.color = float(O.get('sunk', 12.0)), math.radians(1.0), (1.0, 0.8, 0.58)
 so = bpy.data.objects.new('sun', sun)
 so.rotation_euler = (Vector((0.82, -0.22, -0.42)) * -1).to_track_quat('Z', 'Y').to_euler()
 COL.objects.link(so)
