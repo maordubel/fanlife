@@ -46,3 +46,6 @@ content/life/city/wide-src/
 
 # LIFE city audit GeoPackage (scripts/life/city/gis-audit.py writes it beside the committed .qgz)
 docs/life/gis/*.gpkg
+
+# studio agents keep their own notes here; never the repository's
+.claude/agent-memory/
