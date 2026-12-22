@@ -19,7 +19,7 @@ import {withTrack, TRACKS, stationId} from '@/lib/life/hood/story/tracks'
 import {STORY_WORDS as WORDS} from '@/lib/life/hood/story/words'
 import {MATCH_SCENES, nightAtEnd, raiseNow, visualCanHappen, visualOn, wayPlays, arrivesAt, holdWord} from '@/lib/life/hood/story/matchday-scenes'
 import {DAY_AFTER, DAY_PHASES, canHappen, nightDay} from '@/lib/life/hood/story/matchday-day'
-import {HELD_STATIONS, KEPT_OUT, KEPT_SAY_MINUTE, KEPT_SEE_LINE, KEPT_SEE_MINUTE, MEETS_AT_GROUND, NO_FIGHT, TITLE_DUTY, TITLE_NIGHT, arrivalLine, besideNow, keptBack, keptFlag, keptPhase, titleTick, type KeptPhase} from '@/lib/life/hood/story/title-night'
+import {HELD_STATIONS, KEPT_OUT, KEPT_SAY_MINUTE, KEPT_SEE_LINE, KEPT_SEE_MINUTE, MEETS_AT_GROUND, NO_FIGHT, TITLE_DUTY, TITLE_NIGHT, arrivalLine, besideNow, keptBack, keptFlag, keptPhase, metFlag, titleTick, viewOwed, type KeptPhase} from '@/lib/life/hood/story/title-night'
 import {HEISTS, PREP_WAY_IDS, heistMissions} from '@/lib/life/hood/story/heist'
 import {placeOfAct} from '@/lib/life/hood/acts/stage'
 import {barrierSpot, endsInside, holdsAtBarrier, toHoodJob} from '@/lib/life/hood/story/job'
@@ -32,9 +32,12 @@ import {TRACK_RECORDS, trackNights} from '@/lib/clubs/life/tracks'
 import {HTA_CANON} from '@/lib/clubs/life/hta-canon'
 import {due, minuteAt, timeline, MATCH_SECONDS} from '@/lib/life/hood/liveMatch'
 import {leaveBeside, stayBeside} from '@/lib/life/hood/district/company'
-import {awayNight, standRoute, turnBack} from '@/lib/life/hood/standRoute'
+import {personNear} from '@/lib/life/hood/run'
+import {holdAfter, storyTalk, withoutDrop} from '@/lib/life/hood/story/play'
+import {walkAway} from '@/lib/life/hood/story/director'
+import {awayNight, nightGround, standRoute, turnBack} from '@/lib/life/hood/standRoute'
 import {CLUB_GATES, cardGate} from '@/lib/life/hood/cinema/gate'
-import {hoodWord} from '@/lib/life/hood/words'
+import {HOOD_WORDS, hoodWord} from '@/lib/life/hood/words'
 import {setScreenLang} from '@/lib/life/hood/lang'
 import type {HoodRun} from '@/lib/life/hood/run'
 import he from '@/lib/life/hood/i18n/he.json'
@@ -66,7 +69,8 @@ function run(at: (tick: number, minute: number) => {playing?: boolean; busy?: bo
   let sec = 0, sent = 0, phase = phase0, talking = 0, end: string | null = null
   for (let tick = 0; tick < 5000 && !end; tick++) {
     const o = at(tick, minuteAt(sec, MATCH_SECONDS)), playing = (o.playing ?? true) && talking === 0
-    if (talking > 0) talking--
+    // the word ends (HoodHost → endTalk writes `said`)
+    if (talking > 0 && --talking === 0) phase = 'said'
     if (playing) { sec += 0.5; sent += due(tl, sent, sec).length }
     const r = titleTick({phase, sec, seconds: MATCH_SECONDS, sent, total: tl.events.length, outFor: o.inGround === false ? 5 : 0, inGround: o.inGround ?? true, playing, busy: o.busy ?? false})
     phase = r.phase
@@ -141,6 +145,8 @@ describe('the beat: the end spills over in the closing minutes, he is kept back,
   it('plays exactly once, and a load brings back the save\'s phase (said: never again; seen: the line still owed)', () => {
     expect(run(() => ({}), 'said').ks).toEqual(['full-time'])
     expect(run(() => ({}), 'seen').ks).toEqual(['say', 'full-time'])
+    // a reload while the line was open: it is said again, then the whistle
+    expect(run(() => ({}), 'saying').ks).toEqual(['say', 'full-time'])
     expect(keptPhase({[keptFlag(TITLE_NIGHT)]: 'said'}, TITLE_NIGHT)).toBe('said')
     expect(keptPhase({}, TITLE_NIGHT)).toBe(null)
     // looking again and again once it is said changes nothing
@@ -199,6 +205,49 @@ describe('the beat: the end spills over in the closing minutes, he is kept back,
   })
 })
 
+describe('during the held match the company does not own the press, and nothing leaves a held night half-done', () => {
+  it('the one beside him is never the person in reach: the press stays his (the cards, the chant, the camera)', () => {
+    const bar = barrierSpot(lvl)!, sim = {x: bar.x, z: bar.z, heading: Math.PI, speed: 0, vx: 0, vz: 0}
+    const r = {level: lvl, sim} as unknown as HoodRun
+    for (const who of ['dad', 'mate'] as const) {
+      const p = lvl.hood!.people.find(q => q.id === who)!
+      const c = stayBeside(null, r, who, 0)
+      // well inside the talk radius, and still nobody in reach
+      expect(Math.hypot(p.x - sim.x, p.z - sim.z)).toBeLessThan(p.r)
+      expect(personNear(r)?.id ?? null, who).not.toBe(who)
+      leaveBeside(c)
+      expect(p.beside, who).toBeFalsy()
+      // the same person standing there on any other night is in reach as ever
+      const home = {x: p.x, z: p.z}; p.x = sim.x + 1; p.z = sim.z
+      expect(personNear(r)?.id).toBe(who)
+      p.x = home.x; p.z = home.z
+    }
+  })
+  it('no word of a held night offers to drop it; a drop takes its hold with it; walking away forgets the beat and the meeting', () => {
+    const s = fastForward(withTrack(newLife(), 'hapoel-tel-aviv'), TITLE_NIGHT)
+    const play = {state: accept(s, TITLE_NIGHT, 'the-steps'), plan: `${TITLE_NIGHT}/the-steps`, choice: null, asked: false}
+    const effects = (t: ReturnType<typeof storyTalk>) => Object.values(t.nodes).flatMap(n => (n.choices ?? []).map(c => c.effect))
+    const talk = storyTalk(play as never, 'dad')
+    expect(effects(talk)).toContain('story:drop')
+    expect(effects(withoutDrop(talk))).not.toContain('story:drop')
+    expect(Object.keys(withoutDrop(talk).nodes)).toEqual(Object.keys(talk.nodes))
+    expect(holdAfter({k: 'dropped'}, TITLE_NIGHT)).toBe(null)
+    expect(holdAfter({k: 'day'}, TITLE_NIGHT)).toBe(TITLE_NIGHT)
+    const st = {...play.state, flags: {...play.state.flags, [keptFlag(TITLE_NIGHT)]: 'said', [metFlag(TITLE_NIGHT)]: 'viewed', other: 1}}
+    const back = walkAway(st)
+    expect(back.open).toBe(null)
+    expect(back.flags[keptFlag(TITLE_NIGHT)]).toBeUndefined()
+    expect(back.flags[metFlag(TITLE_NIGHT)]).toBeUndefined()
+    expect(back.flags.other).toBe(1)
+  }, 120_000)
+  it('a reload while the lads\' view is open finds it owed, and once said it is not owed again', () => {
+    expect(viewOwed({[metFlag(TITLE_NIGHT)]: 'met'}, m, 'the-steps')).toBe('story.s.hta-four-days.view')
+    expect(viewOwed({[metFlag(TITLE_NIGHT)]: 'viewed'}, m, 'the-steps')).toBe(null)
+    expect(viewOwed({}, m, 'the-steps')).toBe(null)
+    expect(viewOwed({[metFlag(TITLE_NIGHT)]: 'met'}, m, 'crowd')).toBe(null)
+  })
+})
+
 describe('the lads meet him at the ground: the word at home is the invitation, the view and the game are there', () => {
   it('the invitation opens no game; the view line, said at the ground, opens the way\'s game', () => {
     const steps = m.approaches.find(a => a.id === 'the-steps')!.steps, invite = steps.find(s => s.do === 'talk')!
@@ -231,10 +280,12 @@ describe('an away night prints no gate number and no label of our own ground (ru
         for (const [id, n] of Object.entries(nights)) {
           if (!awayNight(n)) { home++; continue }
           away++
+          const g = nightGround(n) as 'away' | 'neutral'
           for (const stand of ['family', 'ultras'] as const) {
-            const r = standRoute(t.club, stand, {endName: 'The Home End', away: true})
+            const r = standRoute(t.club, stand, {endName: 'The Home End', away: g})
             expect(r.gate, `${t.club}/${id}`).toBe(null)
-            expect([r.label, r.after, r.callback].every(k => !k.endsWith('.n') && k.includes('.away')), `${t.club}/${id}`).toBe(true)
+            expect([r.label, r.after].every(k => !k.endsWith('.n') && k.endsWith(`.${g}`)), `${t.club}/${id}`).toBe(true)
+            expect(r.callback.endsWith('.n'), `${t.club}/${id}`).toBe(false)
             expect(turnBack(t.club, stand === 'family' ? 'ultras' : 'family', {age: 11, away: true})?.gate ?? null, `${t.club}/${id}`).toBe(null)
             for (const [lang, table] of [['en', {}], ['he', he], ['el', el]] as const) {
               setScreenLang(lang, table as Record<string, string>)
@@ -250,6 +301,14 @@ describe('an away night prints no gate number and no label of our own ground (ru
     expect(away).toBeGreaterThan(20)
     expect(home).toBeGreaterThan(20)
     expect(awayNight(night)).toBe(true)
+    // the title night is theirs; the cup final four days later is nobody's ground, and is not called the away end
+    expect(nightGround(night)).toBe('away')
+    expect(nightGround(trackNights('hapoel-tel-aviv', ['hta-the-double'])['hta-the-double'])).toBe('neutral')
+    expect(standRoute('hapoel-tel-aviv', 'ultras', {away: 'neutral'}).label).toBe('hood.route.label.neutral')
+    expect(hoodWord('hood.route.label.neutral')).not.toMatch(/away/i)
+    // a two-legged final is home and away
+    expect(nightGround({hint: 'CAF Confederation Cup final, 1st leg', match: {us: 'away'}})).toBe('away')
+    expect('hood.route.callback.away' in HOOD_WORDS).toBe(false)
     // a home night keeps its recorded gate
     expect(standRoute('hapoel-tel-aviv', 'family').gate).toBe(CLUB_GATES['hapoel-tel-aviv']!.family)
     expect(awayNight(null)).toBe(false)

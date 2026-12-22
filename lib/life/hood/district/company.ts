@@ -51,8 +51,9 @@ export const besideOf=(sim:{x:number;z:number;heading:number})=>({x:sim.x+Math.c
  * (the whistle, a fresh run, a load). No second figure is made, and the talk's lens finds them a step away, not down the street.
  */
 export type Beside={run:HoodRun;who:string;actor:Carrier;trail:Companion}
+const markBeside=(run:HoodRun,who:string,on:boolean)=>{ const p=run.level.hood?.people.find(q=>q.id===who); if(p) p.beside=on||undefined }
 export function stayBeside(c:Beside|null,run:HoodRun,who:string|null,dt:number):Beside|null{
-  if(c && (c.run!==run || c.who!==who)){ carryHome(c.actor); c=null }
+  if(c && (c.run!==run || c.who!==who)){ leaveBeside(c); c=null }
   if(!who) return null
   const {level,sim}=run
   if(!c){
@@ -60,6 +61,8 @@ export function stayBeside(c:Beside|null,run:HoodRun,who:string|null,dt:number):
     if(!actor) return null
     const at=besideOf(sim)
     c={run,who,actor,trail:{...companionStart(at),heading:sim.heading}}
+    // at his shoulder they are company, not a conversation: the press stays his (the cards, the chant, the camera)
+    markBeside(run,who,true)
   }
   c.trail.vWalk=Math.max(c.trail.vWalk,Math.min(11,sim.speed*1.14),4)
   if(dt>0) c.trail=companionStep(c.trail,dt,sim,'dad')
@@ -67,4 +70,4 @@ export function stayBeside(c:Beside|null,run:HoodRun,who:string|null,dt:number):
   return c
 }
 /** nobody beside him any more (a fresh run, a load, a quit): the person goes home */
-export function leaveBeside(c:Beside|null){ if(c) carryHome(c.actor) }
+export function leaveBeside(c:Beside|null){ if(c){ carryHome(c.actor); markBeside(c.run,c.who,false) } }

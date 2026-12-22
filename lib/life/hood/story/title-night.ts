@@ -61,11 +61,12 @@ export const KEPT_SEE_LINE = 'story.s.hta-four-days.kept.see'
 /** the beat's two moments on the match clock (minutes): the end spills onto the grass, then the one beside him speaks.
  *  Both come before the whistle (the archive: the end went over before full time), and the whistle waits for them. */
 export const KEPT_SEE_MINUTE = 87, KEPT_SAY_MINUTE = 88
-/** the beat's phase in the life's flags: nothing yet, seen (the end has spilled), said (the line, once) */
+/** the beat's phase in the life's flags: nothing yet, seen (the end has spilled), saying (the line is open), said (the
+ *  word is over: HoodHost's endTalk writes it). A reload while the line is open finds `saying` and opens it again. */
 export const keptFlag = (mission: string) => `title:kept:${mission}`
-export type KeptPhase = 'seen' | 'said'
+export type KeptPhase = 'seen' | 'saying' | 'said'
 export const keptPhase = (flags: Readonly<Record<string, unknown>>, mission: string): KeptPhase | null => {
-  const v = flags[keptFlag(mission)]; return v === 'seen' || v === 'said' ? v : null
+  const v = flags[keptFlag(mission)]; return v === 'seen' || v === 'saying' || v === 'said' ? v : null
 }
 
 /**
@@ -77,8 +78,8 @@ export const keptPhase = (flags: Readonly<Record<string, unknown>>, mission: str
 export function titleTick(o: {phase: KeptPhase | null; sec: number; seconds: number; sent: number; total: number; outFor: number; inGround: boolean; playing: boolean; busy: boolean}): {phase: KeptPhase | null; do: 'see' | 'say' | null; end: ChapterEnd | null} {
   if (!o.playing) return {phase: o.phase, do: null, end: null}
   const minute = minuteAt(o.sec, o.seconds)
-  const d = o.busy || !o.inGround || o.phase === 'said' ? null : !o.phase ? (minute >= KEPT_SEE_MINUTE ? 'see' as const : null) : minute >= KEPT_SAY_MINUTE ? 'say' as const : null
-  const phase: KeptPhase | null = d === 'see' ? 'seen' : d === 'say' ? 'said' : o.phase
+  const d = o.busy || !o.inGround || o.phase === 'said' ? null : !o.phase ? (minute >= KEPT_SEE_MINUTE ? 'see' as const : null) : o.phase === 'saying' || minute >= KEPT_SAY_MINUTE ? 'say' as const : null
+  const phase: KeptPhase | null = d === 'see' ? 'seen' : d === 'say' ? 'saying' : o.phase
   // the line is said in this look: the chapter goes on until the word is over
   if (d === 'say') return {phase, do: d, end: null}
   const end = chapterEnd({sec: o.sec, seconds: o.seconds, sent: o.sent, total: o.total, outFor: o.outFor})
@@ -92,8 +93,12 @@ export const MEETS_AT_GROUND: Readonly<Partial<Record<PersonId, string>>> = {mat
  *  game opens when it has been said, not at the word at home, which is only the invitation */
 export const arrivalLine = (m: Pick<Mission, 'id' | 'giver' | 'approaches'> | null | undefined, approach: string | null | undefined): string | null =>
   m?.id === TITLE_NIGHT && m.approaches.some(a => a.id === approach) ? MEETS_AT_GROUND[companyOn(m, approach)] ?? null : null
-/** the flag of the meeting at the ground (kept in the life's flags, so a load knows where they met) */
+/** the meeting at the ground in the life's flags: `met` (they are beside him, the line is owed: a reload opens it again)
+ *  and `viewed` (the line is said, and the way's game has opened) */
 export const metFlag = (mission: string) => `title:met:${mission}`
+/** the view line still owed where the lads met him (null: not met, or already said) */
+export const viewOwed = (flags: Readonly<Record<string, unknown>>, m: Pick<Mission, 'id' | 'giver' | 'approaches'> | null | undefined, approach: string | null | undefined): string | null =>
+  m && flags[metFlag(m.id)] === 'met' ? arrivalLine(m, approach) : null
 
 /** who stands beside him now on a title night (null: nobody is brought): from the ground for a way met there, from the
  *  barrier otherwise, and to the whistle; the one his way went with, the same company the beat and the card name */

@@ -92,11 +92,19 @@ const endCue = (club: string | null | undefined) => (club === 'hapoel-tel-aviv' 
  * has us as the away side, a neutral final included. Such a night prints no gate number and no label of our own ground,
  * and plays no gate beat of ours (HoodHost → enterRoute, the callback, the turn-back and the aftermath line).
  */
-export const awayNight = (night: {match?: {us?: string | null} | null} | null | undefined): boolean => !!night?.match && night.match.us !== 'home'
+type NightRow = {hint?: string | null; match?: {us?: string | null; note?: string | null} | null} | null | undefined
+/** whose ground a night is on: ours, theirs, or nobody's (a one-off final at a neutral ground; a two-legged final is not) */
+export function nightGround(night: NightRow): 'home' | 'away' | 'neutral' {
+  if (!night?.match || night.match.us === 'home') return 'home'
+  const said = `${night.hint ?? ''} ${night.match.note ?? ''}`
+  return /\bfinal\b/i.test(said) && !/\b(semi|quarter|leg)\b/i.test(said) ? 'neutral' : 'away'
+}
+export const awayNight = (night: NightRow): boolean => nightGround(night) !== 'home'
 
-/** everything that differs between the two routes, for a club (`away`: a night away, unnumbered and labelled as the away end) */
-export function standRoute(club: string | null | undefined, stand: Stand, o: {endName?: string | null; away?: boolean} = {}): StandRoute {
-  if (o.away) return {...standRoute(null, stand), label: 'hood.route.label.away', after: 'hood.route.after.away', callback: 'hood.route.callback.away'}
+/** everything that differs between the two routes, for a club (`away`: a night away or at a neutral final, unnumbered,
+ *  labelled as the away end or as our end of nobody's ground; no callback is shown on such a night) */
+export function standRoute(club: string | null | undefined, stand: Stand, o: {endName?: string | null; away?: 'away' | 'neutral' | null} = {}): StandRoute {
+  if (o.away) return {...standRoute(null, stand), label: `hood.route.label.${o.away}`, after: `hood.route.after.${o.away}`}
   const gate = (club ? CLUB_GATES[club]?.[stand] : undefined) ?? null, n = gate ? '.n' : ''
   if (stand === 'family') return {
     stand, zone: 'touchline', gate, phase: 'dad-side', lift: STAND_CAMERA.family, bed: 'crowd-claps', cue: 'clap', film: 'gate-family',
