@@ -26,9 +26,13 @@ def band(name, h):
     if name == 'step':
         wear = np.clip(N(.35, .1) + .15, 0, 1); z -= sm(.045, 0, v) ** 2 * (.012 + .03 * wear * (N(.06, .05, 1.2) > .1)); z += N(.03, .03, 1.1) * .0007 + N(.5, .5) * .002; z -= joint(2.0, .006) * .012
         base = .56 + .10 * N(.9, .5) + .05 * N(.05, .05, 1.1); base *= 1 - .34 * sm(h - .12, h, v) * (1 + .4 * N(.3, .1)); base *= 1 + .16 * sm(.07, .0, v); base *= 1 - .3 * np.clip(N(.18, .16, 1.9) - .45, 0, 1) * 2; c *= base[..., None] * np.array([1.0, .975, .93]); c *= (1 - .45 * joint(2.0, .012))[..., None]; ro -= .1 * np.clip(N(.4, .4), 0, 1)
+        old = np.clip(N(1.3, .5, 1.6) - .40, 0, 1) * 1.5; c *= 1 - (old * .34)[..., None] * np.array([.8, 1.0, 1.18])                                        # forty years of feet, rain and drink: wide brown stains, a grey crust along the back, gum, spalled lips with the stones showing
+        c *= 1 - (.30 * np.clip(N(.35, .12, 1.3) - .35, 0, 1) * sm(h * .35, h, v) * 2)[..., None]; gum = np.clip((N(.028, .028, .8) - .83) * 14, 0, 1) * (N(.9, .6) > .45); c *= 1 - .45 * gum[..., None]
+        lip = np.clip((N(.10, .06, 1.4) + .5 * np.exp(-v / .035) - .92) * 9, 0, 1); z -= .009 * lip; c = c * (1 - .55 * lip[..., None]) + .55 * lip[..., None] * np.array([.47, .43, .37]) * (.8 + .5 * N(.02, .02, 1.))[..., None]
+        ck = np.exp(-((N(1.6, 1.0, 1.9) - .5) / .006) ** 2) * (N(1.1, .8) > .52); z -= .003 * ck; c *= 1 - .5 * ck[..., None]
     elif name == 'riser':
         z += .0016 * np.sign(np.sin(v * 2 * np.pi / .1)) * 0 + joint(.1, .003, v) * .002 + N(.4, .02) * .0012 + N(.03, .03, 1.1) * .0006; z -= joint(2.0, .006) * .01
-        drip = np.clip(N(.05, .9, 1.4), 0, 1); base = .47 + .07 * N(.7, .3); base *= 1 - .4 * drip * sm(0, h, v); base *= 1 - .35 * sm(.09, 0, v); c *= base[..., None] * np.array([1, .97, .92])
+        drip = np.clip(N(.05, .9, 1.4), 0, 1); base = .47 + .07 * N(.7, .3); base *= 1 - .4 * drip * sm(0, h, v); base *= 1 - .35 * sm(.09, 0, v); c *= base[..., None] * np.array([1, .97, .92]); c *= 1 - (.4 * np.clip(N(1.1, .3, 1.5) - .42, 0, 1) * 1.5)[..., None] * np.array([.8, 1., 1.15])
     elif name == 'wall':
         z += joint(.2, .003, v) * .0022 + N(.6, .02) * .0012 + N(.03, .03, 1.1) * .0006 + N(1.2, .8) * .004; z -= joint(2.0, .009) * .016
         for a in (.5, 1.5):

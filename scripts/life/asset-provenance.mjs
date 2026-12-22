@@ -67,6 +67,7 @@ const MANIFEST = join(ROOT, 'content/manual/asset-provenance.json')
  * being named here rather than by being forgotten.
  */
 const SHIPPED = [
+  'public/life/crew',
   'public/brand/gates',
   'public/life/art',
   // 17.9.2026 — עשרה חפצים סרוקים. התיקייה נפרדת מ-`art` כי היא התיקייה היחידה תחת

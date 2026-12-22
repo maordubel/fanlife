@@ -1061,7 +1061,7 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
         let n = 0; for (const q of every(closed, 1, 0)) { const o = out(q); if(atEntrance({x:q.x+q.nx*o*7.2,z:q.z+q.nz*o*7.2},door,.6))continue; (n++ % 2 ? kerb : kerbB).push({x: q.x + q.nx * o * 7.2, y: 0.09, z: q.z + q.nz * o * 7.2, ry: q.ry, sx: 0.3, sy: 0.18, sz: 1}) }
         batch(envelope, keep, box.clone(), std('#9a2c24', {metalness: 0.3, roughness: 0.55}), doors, false, 'district-ground-doors')
         batch(envelope, keep, box.clone(), std('#e8e6e0'), kerb, false, 'district-ground-kerb')
-        batch(envelope, keep, box.clone(), std('#2d4f8e'), kerbB, false)
+        batch(envelope, keep, box.clone(), std('#8d8a84'), kerbB, false, 'district-ground-kerb')
         // the roof's blue edge over the stand, seen from the street (bloomOldStand, bloomOldEnd): from 1993, over the west
         // stand alone (gates 13, 1 and 2; groundEra.ts); before it no stand had a roof
         const fp: number[] = [], fu: number[] = [], fi: number[] = []

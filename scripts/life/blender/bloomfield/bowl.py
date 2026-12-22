@@ -416,8 +416,9 @@ def own_end(M, G, which, tint, bare=False):
     for r in range(rows):
         z1, y = -r * o['depth'], -(r + 1) * ris; z0 = z1 - o['depth']
         for x0, x1, stair in spans((z0 + z1) / 2):
-            for a, b in split(x0, x1):
-                t = tint(CS if stair else CT, .07); u0 = (a * 1.37) % 8; lay('con'); ri = tint(BRICK, .1) if bare and (stair or rows - 1 - r in bands) else tuple(k * .92 for k in t)
+            for a, b in split(x0, x1, .4 if stair and bare else 2.0):
+                worn = tint(tuple(k + (g - k) * (.62 if abs((a + b) / 2 - (x0 + x1) / 2) < .3 else .12) for k, g in zip(CS, CT)), .05) if stair and bare else None                 # paint walked off the middle of the stair
+                t = worn or tint(CS if stair else CT, .07 if stair else .13); u0 = (a * 1.37) % 8; lay('con'); ri = tint(BRICK, .1) if bare and (stair or rows - 1 - r in bands) else tuple(k * .92 for k in t)
                 M.quad(W(a, y, z0), W(b, y, z0), W(b, y, z1), W(a, y, z1), 'step', t, up, u=b - a, u0=u0); M.quad(W(a, y, z1), W(b, y, z1), W(b, y + ris, z1), W(a, y + ris, z1), 'riser', foot(ri, .5 if bare else .7), inn, u=b - a, u0=u0)
                 if stair: M.quad(W(a, y + ris / 2, z1 - .42), W(b, y + ris / 2, z1 - .42), W(b, y + ris / 2, z1), W(a, y + ris / 2, z1), 'step', BRICK if bare else PALE, up, u=b - a, v=(0, .5)); M.quad(W(a, y, z1 - .42), W(b, y, z1 - .42), W(b, y + ris / 2, z1 - .42), W(a, y + ris / 2, z1 - .42), 'riser', CS, inn, u=b - a, v=(0, .5))
                 elif b - a > .6 and not bare:
@@ -469,9 +470,12 @@ def trees(M, tall=1):
     for tx, tz, H in PLAN['trees']:
         H *= tall
         M.layer = 'trees.wood'; bark = tuple(np.array((.74, .66, .56)) * rng.uniform(.85, 1.1)); base = v3((tx, 0, tz)); fork = v3((tx + rng.uniform(-.6, .6), H * rng.uniform(.26, .36), tz + rng.uniform(-.6, .6)))
-        def limb(a, b, w0, w1):
-            ax = norm(b - a); s = norm(np.cross(ax, (0.3, .1, 1))); t = np.cross(s, ax); ring = lambda p, w: [p + (s * math.cos(k * 2 * math.pi / 5) + t * math.sin(k * 2 * math.pi / 5)) * w for k in range(5)]; A, B = ring(a, w0), ring(b, w1)
-            nn = lambda k: norm(A[k % 5] - a); [M.quad(A[k], A[(k + 1) % 5], B[(k + 1) % 5], B[k], 'panel', bark, (A[k] + A[(k + 1) % 5]) / 2 - a, u=.5, u0=k * .5, nor=[nn(k), nn(k + 1), nn(k + 1), nn(k)]) for k in range(5)]
+        def limb(a, b, w0, w1, n=7):
+            ax = norm(b - a); s = norm(np.cross(ax, (0.3, .1, 1))); t = np.cross(s, ax); L = np.linalg.norm(b - a); kink = (s * rng.uniform(-1, 1) + t * rng.uniform(-1, 1)) * L * .07; at = lambda f: a + (b - a) * f + kink * math.sin(math.pi * f)
+            e = [s * math.cos(k * 2 * math.pi / n) + t * math.sin(k * 2 * math.pi / n) for k in range(n + 1)]
+            for f0, f1 in ((0, .5), (.5, 1)):                                                                 # a bent limb; its bark runs along it, stained and peeling (the piers' sheet)
+                A, B = [at(f0) + x * (w0 + (w1 - w0) * f0) for x in e], [at(f1) + x * (w0 + (w1 - w0) * f1) for x in e]
+                for k in range(n): M.quad(A[k], B[k], B[k + 1], A[k + 1], 'pier', bark, e[k] + e[k + 1], u=min(L * .5, 2.4), u0=2.75 + f0 * 4.8, v=(k / n, (k + 1) / n), nor=[e[k], e[k], e[k + 1], e[k + 1]])
         limb(base - v3((0, .2, 0)), fork, .034 * H, .024 * H); n = rng.integers(3, 5); tips = []; a0 = rng.uniform(0, 6.28)
         for i in range(n):
             an = a0 + i * 6.283 / n + rng.uniform(-.4, .4); r = H * rng.uniform(.13, .24); m = fork + v3((math.cos(an) * r * .5, H * rng.uniform(.18, .26), math.sin(an) * r * .5)); e = fork + v3((math.cos(an) * r, H * rng.uniform(.40, .58), math.sin(an) * r)); limb(fork, m, .017 * H, .012 * H); limb(m, e, .012 * H, .006 * H); tips.append((e, H * .17))

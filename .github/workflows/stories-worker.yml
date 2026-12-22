@@ -57,6 +57,11 @@ jobs:
           npm ci --no-audit --no-fund
           npm install --no-save --no-audit --no-fund world-atlas@2
           npm run clubs:precompile
+      # Python 3.13 is the PAPER THEATRE's Blender (pip bpy, installed on the first pack film: packfilm/direct.py);
+      # 3.12 stays the default interpreter for the studio.
+      - if: steps.peek.outputs.next != ''
+        uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
       - if: steps.peek.outputs.next != ''
         uses: actions/setup-python@v5
         with: {python-version: '3.12'}
