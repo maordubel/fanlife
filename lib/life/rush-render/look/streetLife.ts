@@ -2,7 +2,7 @@
  * LIFE · the street's own life on the city's pavements (owner, 19.12.2026: "people walking their dogs, people with
  * shopping bags, everything that makes a living stage"). Not new people: the street's walkers already there, some of
  * them now with a dog on a lead beside them or a shopping bag in each hand.
- *   · dogs: a small pool of real dogs (the family dog's own build, look/pets.ts) handed to the nearest dog walkers,
+ *   · dogs: a small pool of real dogs (the family dog's own light body in other coats, look/petBody.ts; the drawn build until it comes) handed to the nearest dog walkers,
  *     recoated per owner; the lead runs from his hand to the collar; they trot when he walks;
  *   · bags: one instanced batch (white, blue and striped carrier bags), swinging a little from the hand.
  * Day only for most of it (a few late dog walkers after dark). Cost: a fixed pool, nothing per walker beyond a number.
@@ -10,6 +10,8 @@
 import * as THREE from 'three'
 import {walkerAt, type Level} from '@/lib/life/rush/level'
 import {buildDog} from './pets'
+import {loadPet, newPlay, playPet, standPet, type PetBody} from './petBody'
+import {onceDrawn} from './props'
 import type {Pet} from '@/lib/life/hood/pets'
 
 type Keep = <T extends {dispose(): void}>(x: T) => T
@@ -35,10 +37,10 @@ export function dressStreetLife(c: {scene: THREE.Scene; level: Level; keep: Keep
   const POOL = Math.min(dogOf.length, c.lite ? 3 : 6)
   const pool = Array.from({length: POOL}, (_, k) => {
     const coat = COATS[k % COATS.length]!, d = buildDog(c.keep, {id: `street-dog-${k}`, kind: 'dog', name: '', coat, ears: k % 3 === 0 ? 'cropped' : 'natural', size: 0.8, family: false})
-    d.g.name = 'street-dog'; d.g.visible = false; group.add(d.g)
+    const at = new THREE.Group(); at.name = 'street-dog'; at.visible = false; at.add(d.g); group.add(at)
     const lead = new THREE.Line(c.keep(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()])), c.keep(new THREE.LineBasicMaterial({color: '#2b2622'})))
     lead.frustumCulled = false; lead.visible = false; group.add(lead)
-    return {d, lead, owner: -1, ph: k * 0.37}
+    return {d, at, coat, lead, owner: -1, ph: k * 0.37, body: null as PetBody | null, asked: false, play: newPlay('walk'), x: 0, z: 0, t: 0}
   })
 
   /* the bags: one instanced batch, two per walker */
@@ -66,13 +68,19 @@ export function dressStreetLife(c: {scene: THREE.Scene; level: Level; keep: Keep
       }
       shown = 0
       for (const p of pool) {
-        const on = p.owner >= 0; p.d.g.visible = on; p.lead.visible = on
+        const on = p.owner >= 0; p.at.visible = on; p.lead.visible = on
         if (!on) continue
         shown++
         const w = along(p.owner, t), rx = w.fz, rz = -w.fx
         // the dog a lead's length ahead and to the side; trotting while his owner walks
         const dx = w.x + w.fx * 0.75 + rx * 0.45, dz = w.z + w.fz * 0.75 + rz * 0.45
-        p.d.g.position.set(dx, 0.02, dz); p.d.g.rotation.y = Math.atan2(w.fx, w.fz)
+        p.at.position.set(dx, 0.02, dz); p.at.rotation.y = Math.atan2(w.fx, w.fz)
+        // the real body, asked for once a dog walks within sight of the hero
+        if (!p.asked && Math.hypot(dx - cam.x, dz - cam.z) < 26) { p.asked = true
+          void loadPet('dubel-lod1').then(src => { const b = src && standPet(src, c.keep, p.coat, !c.lite); if (!b) return
+            b.group.scale.setScalar(0.8); p.at.add(b.group); onceDrawn(b.group, () => { p.d.g.visible = false }); p.body = b }) }
+        const metres = Math.hypot(dx - p.x, dz - p.z), dt = Math.min(0.1, Math.max(0, t - p.t)); p.x = dx; p.z = dz; p.t = t
+        if (p.body) playPet(p.body, p.play, 'dog', w.moving ? 'walk' : 'idle', metres < 1 ? metres / 0.8 : 0, dt, 0.4)
         p.ph += 0.016 * 2.6
         const sw = Math.sin(p.ph * Math.PI * 2) * 0.5 * (w.moving ? 1 : 0)
         p.d.legs.forEach((leg, k) => { leg.rotation.x = k === 0 || k === 3 ? sw : -sw })

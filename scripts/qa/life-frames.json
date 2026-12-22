@@ -2,71 +2,18 @@
  "frames": [
   {
    "name": "opening",
-   "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=16:30",
+   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=16:30",
    "screen": 3,
    "wait": 6000,
    "ui": true
   },
   {
    "name": "door",
-   "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=16:30",
+   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=16:30",
    "screen": 3,
    "wait": 6000,
    "ui": false,
-   "js": "({x: H.level.hood.home.door.x, z: H.level.hood.home.door.z, heading: Math.PI})",
-   "pick": [
-    [
-     0.1,
-     0.4
-    ],
-    [
-     0.3,
-     0.4
-    ],
-    [
-     0.38,
-     0.35
-    ],
-    [
-     0.41,
-     0.4
-    ],
-    [
-     0.41,
-     0.6
-    ],
-    [
-     0.45,
-     0.4
-    ]
-   ]
-  },
-  {
-   "name": "athens",
-   "query": "club=panathinaikos&city=1&quality=lite&clock=16:30",
-   "screen": 3,
-   "wait": 6000,
-   "ui": false,
-   "js": "({x: H.sim.x + 5, z: H.sim.z + 2, heading: H.sim.heading})"
-  },
-  {
-   "name": "opening-desk",
-   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=16:30",
-   "w": 1366,
-   "h": 768,
-   "screen": 1,
-   "wait": 6000,
-   "ui": true
-  },
-  {
-   "name": "street-desk",
-   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=16:30",
-   "w": 1366,
-   "h": 768,
-   "screen": 1,
-   "js": "({x: 37, z: 6, heading: Math.PI})",
-   "wait": 6000,
-   "ui": false
+   "js": "({x: H.level.hood.home.door.x, z: H.level.hood.home.door.z, heading: Math.PI})"
   },
   {
    "name": "boulevard",
@@ -76,6 +23,103 @@
    "screen": 1,
    "js": "({x: 160, z: 45, heading: 0.4})",
    "wait": 6000,
+   "ui": false
+  },
+  {
+   "name": "phone-gate7-1986-day",
+   "query": "club=hapoel-tel-aviv&city=1&born=1975&clock=16:40&quality=high",
+   "js": "(() => { const S=window.__hoodShell,y=H.level.hood.year; S.patch({age:11+1986-y,day:6}); S.stand('family'); const s=H.level.hood.stand; const at_={x:0,z:s.walkway.z0+2.4,heading:Math.PI}; const put=()=>{ const q=H.sim; q.x=at_.x; q.z=at_.z; q.vx=0; q.vz=0; q.heading=at_.heading }; setInterval(()=>{ if(document.querySelector('[data-life=hood-talk]')) document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',code:'Escape',bubbles:true})) },1200); setTimeout(put,60000); return at_ })()",
+   "wait": 85000,
+   "ui": false
+  },
+  {
+   "name": "phone-street-gate7-1986-day",
+   "query": "club=hapoel-tel-aviv&city=1&born=1975&clock=10:30&quality=high",
+   "js": "(() => { const S=window.__hoodShell,y=H.level.hood.year; S.patch({age:11+1986-y,day:6}); const D=H.level.hood.city.district,G=D.groundShape,X=G.map(p=>p.x),Z=G.map(p=>p.z),cx=(Math.min(...X)+Math.max(...X))/2,cz=(Math.min(...Z)+Math.max(...Z))/2,r=D.turn*Math.PI/180,at=(x,z,k)=>({x:x*Math.cos(r)+z*Math.sin(r)+(k?cx:0),z:-x*Math.sin(r)+z*Math.cos(r)+(k?cz:0)}); const p=at(65,-24,1),d=at(-.56,.83,0); const at_={x:p.x,z:p.z,heading:Math.atan2(d.x,d.z)}; const put=()=>{ const q=H.sim; q.x=at_.x; q.z=at_.z; q.vx=0; q.vz=0; q.heading=at_.heading }; setInterval(()=>{ if(document.querySelector('[data-life=hood-talk]')) document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',code:'Escape',bubbles:true})) },1200); setTimeout(put,60000); return at_ })()",
+   "wait": 85000,
+   "ui": false
+  },
+  {
+   "name": "phone-gate5-2001-night",
+   "query": "club=hapoel-tel-aviv&city=1&born=1990&clock=20:45&quality=high",
+   "js": "(() => { const S=window.__hoodShell,y=H.level.hood.year; S.patch({age:11+2001-y,day:6}); S.stand('ultras'); const s=H.level.hood.stand; const at_={x:0,z:s.walkway.z0+2.4,heading:Math.PI}; const put=()=>{ const q=H.sim; q.x=at_.x; q.z=at_.z; q.vx=0; q.vz=0; q.heading=at_.heading }; setInterval(()=>{ if(document.querySelector('[data-life=hood-talk]')) document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',code:'Escape',bubbles:true})) },1200); setTimeout(put,60000); return at_ })()",
+   "wait": 85000,
+   "ui": false
+  },
+  {
+   "name": "phone-cars",
+   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=13:30",
+   "w": 390,
+   "h": 844,
+   "screen": 3,
+   "js": "(() => { const L = window.__lifeParked, n = c => L.filter(o => Math.hypot(o.x - c.x, o.z - c.z) < 22).length, c = [...L].sort((a, b) => n(b) - n(a))[0], near = L.filter(o => Math.hypot(o.x - c.x, o.z - c.z) < 22), mx = near.reduce((s, o) => s + o.x, 0) / near.length, mz = near.reduce((s, o) => s + o.z, 0) / near.length, u = c.ry ?? 0, sx = Math.sin(u), sz = Math.cos(u), x = c.x - sx * 7 + sz * 3.2, z = c.z - sz * 7 - sx * 3.2; return {x, z, heading: Math.atan2(mx + sx * 4 - x, mz + sz * 4 - z)} })()",
+   "wait": 15000,
+   "ui": false
+  },
+  {
+   "name": "phone-market",
+   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=13:30",
+   "w": 390,
+   "h": 844,
+   "screen": 3,
+   "js": "((s) => ({x: s.x + Math.sin(s.ry + 0.35) * 4.5, z: s.z + Math.cos(s.ry + 0.35) * 4.5, heading: s.ry + 0.35 + Math.PI}))(window.__lifeScenes.find(s => s.use === 'market'))",
+   "wait": 15000,
+   "ui": false
+  },
+  {
+   "name": "hero-back-phone",
+   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=16:30",
+   "screen": 3,
+   "wait": 45000,
+   "js": "(setInterval(() => [...document.querySelectorAll('button')].filter(b => b.offsetParent && /skip|continue|not now|got it|carry on|walk on/i.test(b.textContent || '')).forEach(b => b.click()), 1500), null)"
+  },
+  {
+   "name": "dad-phone",
+   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=16:30",
+   "screen": 3,
+   "js": "((setInterval(() => [...document.querySelectorAll('button')].filter(b => b.offsetParent && /skip|continue|not now|got it|carry on|walk on/i.test(b.textContent || '')).forEach(b => b.click()), 1500), null), (p => ({x: p.x, z: p.z + 2.2, heading: Math.PI}))(H.level.hood.people.find(p => p.id === 'dad') ?? H.level.hood.people[0]))",
+   "wait": 45000
+  },
+  {
+   "name": "shop-mid-phone",
+   "query": "club=hapoel-tel-aviv&city=1&clock=16:30&quality=high",
+   "screen": 3,
+   "js": "(() => { const p = H.level.hood.shops.fanlife, s = p.spots.find(q => q.use === 'price'); return {x: s.x, z: s.z, heading: Math.PI} })()",
+   "wait": 10000,
+   "ui": false
+  },
+  {
+   "name": "home-living-phone",
+   "query": "club=hapoel-tel-aviv&city=1&clock=16:30&quality=high",
+   "screen": 3,
+   "js": "(() => { const p = H.level.hood.home, r = p.rooms.living; return {x: (r.x0 + r.x1) / 2 + 0.9, z: r.z1 - 2.8, heading: Math.PI} })()",
+   "wait": 10000,
+   "ui": false
+  },
+  {
+   "name": "home-room-phone",
+   "query": "club=hapoel-tel-aviv&city=1&clock=16:30&quality=high",
+   "screen": 3,
+   "js": "(() => { const p = H.level.hood.home, r = p.rooms.room; return {x: (r.x0 + r.x1) / 2 + 0.6, z: r.z1 - 1.0, heading: Math.PI} })()",
+   "wait": 10000,
+   "ui": false
+  },
+  {
+   "name": "home-kitchen-desk",
+   "query": "club=hapoel-tel-aviv&city=1&clock=16:30&quality=high",
+   "w": 1366,
+   "h": 768,
+   "screen": 1,
+   "js": "(() => { const p = H.level.hood.home, r = p.rooms.kitchen; return {x: (r.x0 + r.x1) / 2 + 0.6, z: r.z0 + 1.3, heading: Math.PI} })()",
+   "wait": 10000,
+   "ui": false
+  },
+  {
+   "name": "pets-phone",
+   "query": "club=hapoel-tel-aviv&city=1&clock=12:30&quality=high",
+   "screen": 3,
+   "js": "(() => { const P = H.level.hood.home, R = P.rooms.living; return {x: R.x0 + 1.5, z: P.door.z + 1.3, heading: Math.PI} })()",
+   "wait": 30000,
    "ui": false
   }
  ]
