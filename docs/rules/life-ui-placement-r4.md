@@ -19,3 +19,4 @@ The direction and its critique: `docs/life/ui-critique-r4.md`. This rule is what
 - **On a phone a question stands on the thumbs' edge** (a dialog rises from the foot), at a desk it sits in the middle.
 - Tokens only (`--lg-*`), logical properties, words from the words files, reduced motion drops every movement and keeps
   every state.
+- **22.12.2026:** where the mission card, map, pause and buttons stand is now set by [life-visual-target](life-visual-target.md), point 6. The rest of this rule stands.
