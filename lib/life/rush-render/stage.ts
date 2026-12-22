@@ -2319,10 +2319,10 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       // matters, round to the side so both of them are in the picture. The lens takes the side that has room (never a facade,
       // never the kiosk), eases in and out, and with reduced motion it cuts.
       const on = talkDir && talkFace && view.cam === 'chase' ? 1 : 0
-      talkK = reduced ? on : talkK + (on - talkK) * Math.min(1, dtReal * (on ? 2.4 : 2.0))
+      talkK = reduced || (window as unknown as {__talkStep?: object}).__talkStep /* a talk stepped by hand (the frames job) has no seconds to ease in */ ? on : talkK + (on - talkK) * Math.min(1, dtReal * (on ? 2.4 : 2.0))
       if (on && talkFace) {
         // (a line called from afar is never the reverse shot: the boy is not there to be looked at)
-        const farT = Math.hypot(talkFace.x - sim.x, talkFace.z - sim.z) > 3.2, shot = farT ? 'two' : vt?.beat ? talkDir!.shot ?? 'two' : talkLens?.on === 'hero' ? 'close' : 'two', medium = cam.aspect < 0.8 && !farT && !vt?.beat, key = talkKey + shot + (farT ? ':far' : '')
+        const farT = Math.hypot(talkFace.x - sim.x, talkFace.z - sim.z) > 3.2, shot = farT ? 'two' : vt?.beat ? talkDir!.shot ?? 'two' : talkLens?.on === 'hero' ? 'close' : 'two', medium = !farT && !vt?.beat, key = talkKey + shot + (farT ? ':far' : '')
         // somebody calling to him from down the street (the first line of the game is Dad, eight metres off) is still a
         // close shot of the one who speaks: the lens stands where the boy WOULD stand for a talk, on the line between them
         const dR = Math.hypot(talkFace.x - sim.x, talkFace.z - sim.z) || 1, ax = (talkFace.x - sim.x) / dR, az = (talkFace.z - sim.z) / dR, px = az, pz = -ax
@@ -2359,14 +2359,14 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
             talkPos.copy(talkWant); talkLook.copy(talkAim)
           } else {
           let hit = false
-          // an upright phone: a medium shot over the shoulder of the one who listens onto the face that speaks (or hears it). Head to
+          // a medium shot over the shoulder of the one who listens onto the face that speaks (or hears it). Head to
           // waist fills the height, the face stands in the upper third with the bubble over it; the boy's side of it is low, looking up.
           // The angle follows the distance the street leaves, so one face is always the same size
           if (medium) {
             // (he may still be on his way over: the lens is set for where he will stand, an arm's length off, and `talkLook` rides on his face)
             const near1 = Math.min(dR, child ? 1 : 0.92), fx = hx + ax * near1, fz = hz + az * near1
             const his = shot === 'close', sx = his ? hx : fx, sy = his ? hh : talkFace.y, sz = his ? hz : fz, ex = his ? fx : hx, ez = his ? fz : hz, sgn = his ? 1 : -1
-            const tall = his ? (child ? MEDIUM.child : MEDIUM.adult) : MEDIUM.adult, side = his || !child ? MEDIUM.side.adult : MEDIUM.side.child, y = his ? sy + (child ? 0.2 : 0.04) : child ? hh + 0.1 : sy - 0.02
+            const wide = cam.aspect >= 0.8, tall = (his && child ? MEDIUM.child : MEDIUM.adult) * (wide ? MEDIUM.wide : 1), man = his || !child ? 'adult' as const : 'child' as const, side = MEDIUM.side[man], back = MEDIUM.back[man], y = his ? sy + (child ? 0.2 : 0.04) : child ? hh + 0.1 : sy - 0.02
             // hard: inside something, through a wall of the flat, or something across his face. Soft: a post or a corner near the glass
             const near0 = (x: number, z: number, m: number) => level.blocks.some(b => x > b.x0 - m && x < b.x1 + m && z > b.z0 - m && z < b.z1 + m)
             let best = Infinity
@@ -2376,12 +2376,12 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
               const c = cost + (near0(x, z, 0.45) ? 0.6 : 0)
               if (c < best) { best = c; talkWant.set(x, y, z); hit = true }
             }
-            for (const [i, k] of [1, 0.8, 0.6].entries()) for (const sg of [pref, -pref]) look(ex + sgn * ax * MEDIUM.back * k + px * sg * side, ez + sgn * az * MEDIUM.back * k + pz * sg * side, i * 0.3 + (sg === pref ? 0 : 0.1))
+            for (const [i, k] of [1, 0.8, 0.6].entries()) for (const sg of [pref, -pref]) look(ex + sgn * ax * back * k + px * sg * side, ez + sgn * az * back * k + pz * sg * side, i * 0.3 + (sg === pref ? 0 : 0.1))
             // no room behind him: from the side of the face, half in front of it, nearer and nearer
             for (const [i, r] of [1.9, 1.4, 1].entries()) for (const sg of [pref, -pref]) look(sx + sgn * ax * r * 0.7 + px * sg * r * 0.72, sz + sgn * az * r * 0.7 + pz * sg * r * 0.72, 1 + i * 0.3)
             if (hit) {
               const d = talkWant.distanceTo(tmp.set(sx, sy, sz))
-              talkFov = Math.max(20, Math.min(70, THREE.MathUtils.radToDeg(2 * Math.atan(tall / 2 / d)))); talkAim.set(sx, sy + 0.06, sz)
+              talkFov = Math.max(20, Math.min(70, THREE.MathUtils.radToDeg(2 * Math.atan(tall / 2 / d)))); talkAim.set(sx, sy + (wide ? -0.2 : 0.06), sz)
               talkPos.copy(talkWant); talkLook.copy(talkAim)
             }
             talkMed = hit
@@ -2405,7 +2405,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
           }
           }
         }
-        if (medium && talkMed) { const h0 = shot === 'close', q = Math.min(1, dtReal * 4); talkLook.lerp(tmp.set(h0 ? hx : talkFace.x, (h0 ? hh : talkFace.y) + 0.06, h0 ? hz : talkFace.z), q) }
+        if (medium && talkMed) { const h0 = shot === 'close', q = Math.min(1, dtReal * 4); talkLook.lerp(tmp.set(h0 ? hx : talkFace.x, (h0 ? hh : talkFace.y) + (cam.aspect >= 0.8 ? -0.2 : 0.06), h0 ? hz : talkFace.z), q) }
         talkLight.position.set(mx + (talkPos.x - mx) * 0.45, troupe ? talkFace.y + 0.35 : 2.3, mz + (talkPos.z - mz) * 0.45)
       }
       if (talkK > 0.002) {

@@ -80,6 +80,7 @@ import {Talk, type Said} from './Talk'
 import {Remark} from './Bubble'
 import {unquote} from '@/lib/life/hood/speech/speech'
 import {STAND_TALKS} from '@/lib/life/hood/speech/staged'
+import {onPhone} from '@/lib/life/hood/speech/where'
 import {ourSide, talkView} from '@/lib/life/hood/speech/view'
 import {Boot, Cinematic, NameEntry, Pause, Settings, StoryCard, Title, type StoryCardView} from './Screens'
 import {MapScreen, type MapGiver} from './MapScreen'
@@ -2420,7 +2421,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
         // a scarf he lost or gave away is never put back on him: a scene with no scarf to raise raises the flag (matchday-day.ts → heldProp)
         const raised = raiseNow({scene: sc, hasScarf: has, lifted: up && r.lifted, chanting: !!chantRef.current && !chantRef.current.over, fullTime: matchEnd.current === 'full-time', arrived: up && !r.lifted})
         return {scarf: (has && wearRef.current) || raised === 'scarf', raise: !!raised, surge: surgeNow(raised), hold: raised ?? (sc ? raiseNow({scene: sc, hasScarf: has, lifted: false, chanting: false, fullTime: false, arrived: true}) : null)} })(), street: playing ? streetNow() : null, amb: playing || scr === 'dialogue' ? a : null,
-        talk: tn && feel && !tk!.script.narration ? talkView(tk!.script.who, tn, feel, saidNow.current, typingRef.current) : null}}, live ? (isCrane(scr) && scr !== 'cutscene' && scr !== 'intro' ? Math.min(0.25, real * 2) : real) : 0)
+        talk: tn && feel && !tk!.script.narration && !onPhone(tn.line) ? talkView(tk!.script.who, tn, feel, saidNow.current, typingRef.current) : null}}, live ? (isCrane(scr) && scr !== 'cutscene' && scr !== 'intro' ? Math.min(0.25, real * 2) : real) : 0)
       // the stand breathes with the ball: up as an attack nears a goal, a gasp when it comes to nothing (a goal has its own roar)
       { const cr = stage.crowd(), m = crowdBeat.current
         if (cr && cr.phase === 'play') {

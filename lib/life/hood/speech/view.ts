@@ -31,7 +31,7 @@ export function cutTo(was: Lens | null, at: string, want: Face | null): Lens {
   return want && want !== was.on && was.held >= 2 ? {on: want, at, held: 1} : {on: was.on, at, held: was.held + 1}
 }
 /** how much of the picture's height one person is given: head to waist, room over his head for the bubble (metres) */
-export const MEDIUM = {adult: 1.4, child: 1.12, /** the lens stands behind the one who listens, and to his side */ back: 1.1, side: {child: 0.55, adult: 0.8}} as const
+export const MEDIUM = {adult: 1.4, child: 1.12, /** a wide screen has room for the two of them */ wide: 1.3, /** the lens stands behind the one who listens, and to his side: further round a grown man, whose arms move */ back: {child: 1.1, adult: 0.8}, side: {child: 0.55, adult: 1.2}} as const
 
 /** the few he talks to who are not of his own side: a friend from the other club, a guest's host, a man at a gate, a voice in a queue */
 const NOT_OURS: ReadonlySet<string> = new Set(['yonatan', 'fan-azoulay', 'fan-erez-haifa', 'shlomi-tattoo', 'usher', 'vendor', 'teacher', 'crowd', 'radio', 'n'])

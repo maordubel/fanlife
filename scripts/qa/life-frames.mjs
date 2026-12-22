@@ -35,22 +35,26 @@ try {
   await lp.goto(base + '/master/login', {waitUntil: 'load'}); await lp.fill('#owner-key', KEY)
   await Promise.all([lp.waitForURL(u => !String(u).includes('/login'), {timeout: 120000}), lp.click('button[type=submit]')])
   const cookies = await login.cookies(); await login.close()
-  /** one conversation, beat by beat. The talk's clock is stepped by hand (Talk.tsx → __talkStep), so every beat is filmed whole */
-  const filmTalk = async (page, ev, f) => {
-    const t = f.talk, rows = [], imgs = []
-    // a conversation that opened by itself is not the one asked for
-    if (t.say) for (let k = 0, calm = 0; k < 30 && calm < 3; k++) {
+  /** nothing over the street: a card, a film, a talk that opened by itself is walked on from, in any language */
+  const clear = async ev => {
+    for (let k = 0, calm = 0; k < 30 && calm < 3; k++) {
       calm = (await ev(() => { const q = s => document.querySelector(s), box = [...document.querySelectorAll('[role="dialog"]:not([data-life="report-panel"]):not([data-life="hood-talk"])')].at(-1)
         const bs = box ? [...box.querySelectorAll('button')].filter(b => b.offsetParent) : [], b = q('[data-life="hood-talk"] [data-leave]') ?? q('[class*="lgFilmSkip"]') ?? bs.find(b => b.dataset.primary === 'true') ?? bs.at(-1)
         b?.click(); return !b && window.__hoodShell.screen === 'playing' })) ? calm + 1 : 0
       await sleep(1300)
     }
+  }
+  /** one conversation, beat by beat. The talk's clock is stepped by hand (Talk.tsx → __talkStep), so every beat is filmed whole */
+  const filmTalk = async (page, ev, f) => {
+    const t = f.talk, rows = [], imgs = []
+    // a conversation that opened by itself is not the one asked for
+    if (t.say) await clear(ev)
     await ev(() => { window.__talkStep = {ms: 0} })
     if (t.say) await ev(q => window.__hoodSay?.(q), t.say)
     for (let k = 0; k < 90 && !(await ev(() => !!document.querySelector('[data-life="hood-talk"]'))); k++) await sleep(1000)
     await sleep(3500)
     // a software renderer is seconds behind a phone: what is landing on the glass is finished before it is filmed
-    const land = async () => { for (let k = 0; k < 3; k++) { await ev(() => { for (const a of document.getAnimations()) if (a.effect?.getComputedTiming().iterations !== Infinity) a.finish() }); await sleep(250) } }
+    const land = async () => { for (let k = 0; k < 3; k++) { await ev(() => { for (const a of document.getAnimations()) if (a.effect?.getComputedTiming().iterations !== Infinity) a.finish() }); await ev(() => new Promise(r => { let n = 4; const f = () => --n ? requestAnimationFrame(f) : r(); requestAnimationFrame(f) })); await sleep(250) } }
     const look = () => ev(() => { const q = document.querySelector('[data-life="hood-talk"]'); if (!q) return null
       const W = innerWidth, H = innerHeight, rects = [...document.querySelectorAll('[data-life="hood-talk"] :is([data-beat], [data-role], [data-leave], [class*="card"], [class*="choice"]), [class*="lgBars"][data-on="true"] i')].map(e => e.getBoundingClientRect()).filter(b => b.width && b.height)
       let on = 0, all = 0; for (let y = 3; y < H; y += 6) for (let x = 3; x < W; x += 6) { all++; if (rects.some(b => x > b.left && x < b.right && y > b.top && y < b.bottom)) on++ }
@@ -120,7 +124,8 @@ try {
           ;(q('[class*="lgFilmSkip"]') ?? q('[data-life="hood-talk"] [data-leave]') ?? bs.find(b => b.dataset.primary === 'true') ?? bs.at(-1))?.click() })
         await sleep(1200)
       }
-      if (f.js) await ev(js => { const H = window.__hood, at = new Function('H', `return (${js})`)(H); if (at) { const s = H.sim; s.x = at.x; s.z = at.z; s.vx = 0; s.vz = 0; if (at.heading !== undefined) s.heading = at.heading } }, f.js)
+      const stand = async () => { if (f.js) await ev(js => { const H = window.__hood, at = new Function('H', `return (${js})`)(H); if (at) { const s = H.sim; s.x = at.x; s.z = at.z; s.vx = 0; s.vz = 0; if (at.heading !== undefined) s.heading = at.heading } }, f.js) }
+      await stand(); if (f.calm) { await sleep(4000); await clear(ev); await stand() }
       await sleep(f.wait ?? 9000)
       // everything that arrived is on the camera: new things are held off it while they compile
       for (let k = 0, calm = 0; k < 90 && calm < 3; k++) { calm = await ev(() => window.__hoodGl?.()?.warming === false) ? calm + 1 : 0; await sleep(2000) }
