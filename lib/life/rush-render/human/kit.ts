@@ -221,7 +221,7 @@ export function loadLodBody(id: CastId | LookAsset): Promise<CharAsset> { return
 
 /** the looks the pipeline built, as the manifest lists them (empty when it lists none) */
 export const lookIndex = (): Promise<LookRow[]> => manifest().then(m => (m.looks?.index ?? []).filter(r => typeof r.asset === 'string' && r.asset.startsWith('look-')), () => [])
-/** a dressed look, fetched when somebody is to wear it (about 1.4 MB each: never part of what the first frame waits for) */
+/** a dressed look, fetched when somebody is to wear it (about 1.4 MB each: the boot card waits for the player's and Dad's, rule life-hero-waited-for) */
 export function loadLook(row: LookRow, hi = false): Promise<CharAsset> {
   if (row.rig) return loadChar(row.rig, hi).then(a=>({...a,id:row.asset,look:row}))
   return hi ? loadHi(row.asset, row).catch(() => loadBody(row.asset, false, row)) : loadBody(row.asset, false, row)
