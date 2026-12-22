@@ -123,7 +123,7 @@ import {EndCard} from './EndCard'
 import {TableCard} from './TableCard'
 import {tableOpenFor, tableView} from '@/lib/life/hood/story/heist'
 import {BACK_IN_TIME, dayLines} from '@/lib/life/hood/story/matchday-day'
-import {KEPT_SEE_LINE, TITLE_NIGHT, arrivalLine, besideNow, keptBack, keptFlag, keptPhase, metFlag, titleTick} from '@/lib/life/hood/story/title-night'
+import {KEPT_SEE_LINE, TITLE_NIGHT, arrivalLine, besideNow, keptBack, keptFlag, keptPhase, metFlag as titleMet, titleTick} from '@/lib/life/hood/story/title-night'
 import {RAISE_FOR, arrivesAt, holdWord, isMatchScene, nightAtEnd, raiseNow, sceneOfId, surgeNow} from '@/lib/life/hood/story/matchday-scenes'
 import {barrierSpot} from '@/lib/life/hood/story/job'
 import {ahead as aheadOf, applyEffects, nextMissions as offersOf} from '@/lib/life/hood/story/director'
@@ -1411,8 +1411,8 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
           // the title night's lads meet him at the ground (title-night.ts → MEETS_AT_GROUND): beside him on the top step, the
           // view said there, and their game opens when it has been said (endTalk); the word at home was only the invitation
           { const pl = playRef.current, [mid, ap] = (pl.plan ?? '').split('/'), mm = mid ? missionById(mid) : null, line = arrivalLine(mm, ap)
-            if (mm && line && run.level.steps[e.next - 1]?.key === 'story.o.reach.ground' && !pl.state.flags[metFlag(mm.id)]) {
-              setPlay({...pl, state: {...pl.state, flags: {...pl.state.flags, [metFlag(mm.id)]: true}}})
+            if (mm && line && run.level.steps[e.next - 1]?.key === 'story.o.reach.ground' && !pl.state.flags[titleMet(mm.id)]) {
+              setPlay({...pl, state: {...pl.state, flags: {...pl.state.flags, [titleMet(mm.id)]: true}}})
               const by = besideNow(mm, ap, {met: true, held: false, over: false}); besideRef.current = stayBeside(besideRef.current, run, by, 0)
               if (by) openTalkRef.current(by, line) } } }
         persist()
@@ -1987,7 +1987,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
           // (the ground, or the barrier) to the whistle, so the beat is said a step away, never across town
           { const pl = playRef.current, [mid, ap] = (pl.plan ?? '').split('/'), hd = holdRef.current
             const mm = mid === TITLE_NIGHT || hd === TITLE_NIGHT ? missionById(TITLE_NIGHT) : null
-            const by = qaBeside.current ?? (mm ? besideNow(mm, ap, {met: !!pl.state.flags[metFlag(TITLE_NIGHT)], held: hd === TITLE_NIGHT, over: !!matchEnd.current}) : null)
+            const by = qaBeside.current ?? (mm ? besideNow(mm, ap, {met: !!pl.state.flags[titleMet(TITLE_NIGHT)], held: hd === TITLE_NIGHT, over: !!matchEnd.current}) : null)
             if (by || besideRef.current) besideRef.current = stayBeside(besideRef.current, run, by, shellRef.current.screen === 'playing' ? STEP : 0) }
           const mode = rideMode.current
           const mounted = discoverCity && mode !== 'walk' && !run.lastPlace && !insideRef.current && !wk && !pg0 &&
@@ -2134,7 +2134,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
             let end = kb ? null : chapterEnd({sec, seconds: Lh.tl.seconds, sent: Lh.sent, total: Lh.tl.events.length, outFor})
             if (kb) { const cur = playRef.current, ph0 = keptPhase(cur.state.flags, hd)
               const tk = titleTick({phase: ph0, sec, seconds: Lh.tl.seconds, sent: Lh.sent, total: Lh.tl.events.length, outFor, inGround, playing: true, busy: !!filmRef.current || actOpen.current || !!cineRef.current})
-              if (tk.phase !== ph0) { setPlay({...cur, state: {...cur.state, flags: {...cur.state.flags, [keptFlag(hd)]: tk.phase}}}); window.setTimeout(persist, 0) }
+              if (tk.phase && tk.phase !== ph0) { setPlay({...cur, state: {...cur.state, flags: {...cur.state.flags, [keptFlag(hd)]: tk.phase}}}); window.setTimeout(persist, 0) }
               if (tk.do === 'see') { cue('roar'); raiseRef.current = {until: performance.now() / 1000 + RAISE_FOR, lifted: false}; showBanner('major', w(KEPT_SEE_LINE)) }
               if (tk.do === 'say') openTalkRef.current(kb.by, kb.line)
               end = tk.end }
