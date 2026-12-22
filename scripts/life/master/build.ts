@@ -50,8 +50,8 @@ export async function contextOf(club: string): Promise<import('./render').ClubCt
   const born = typeof birth === 'number' ? birth : null
   const view = rushView(data)
   const nights = lifeNights(view, club, born, life?.chapterNights, false).all
-  // the great nights skip every night a scene of the life lives, as the page does (rule life-one-night-one-scene)
-  const lived = nights
+  // the great nights skip every night a scene of the life stands on, THE WORKER's included, as the page does (rule life-one-night-one-scene)
+  const lived = lifeNights(view, club, born, life?.chapterNights).lived
   const d = readDistrict(club)
   return {
     id: club, name: data.identity.name, town: data.identity.city ?? null, country: data.identity.country ?? null, born,

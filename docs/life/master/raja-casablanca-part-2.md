@@ -1,5 +1,21 @@
 # LIFE — THE MASTER SCRIPT · Raja Casablanca · part 2
 
+#### Dad · `kobi-a5-gate` · age 7–8 (2014)
+
+*With Dad · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on Dad for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: `life:a1:scarf` is `held` and none of (has `a5:scarf-again`)
+  > **Dad:** “Stand next to me, don't move. If you lose me — here, by this railing. Not at another gate.”
+  > *His scarf hangs right in front of your eyes. The same scratchy wool. Without thinking you grab an end, like on his shoulders back then.*
+  > **Dad:** “Still remember, eh?”
+  - On opening: the life remembers `wk:a5:scarf-again` · Dad: fondness +1
+
+- **Branch 2** — when: always
+  > **Dad:** “Stand next to me, don't move. If you lose me — here, by this railing. Not at another gate.”
+  - On opening: Dad: fondness +1
+
 #### Youssef · `ofir-a5` · age 7–8 (2014)
 
 *With Youssef · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*

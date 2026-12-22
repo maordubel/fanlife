@@ -47,7 +47,7 @@ describe('the watch layer\'s records', () => {
 })
 
 /** per club with a LIFE: a chapter night (club, 'chapter', mission, fact id, day, film) and a great night (kind) */
-const CASES: readonly [club: string, kind: ShownMatch['kind'], why: string, factId: string, on: string, youtubeId: string][] = [
+const CASES: readonly [club: string, kind: ShownMatch['kind'] | 'worker', why: string, factId: string, on: string, youtubeId: string][] = [
   ['hapoel-petah-tikva', 'chapter', 'hpt-final', 'track:hpt-final', '1992-06-09', 'AdzZ9pGy2jk'],
   ['hapoel-petah-tikva', 'great', 'final', 'hapoel-petah-tikva:r26-toto-final-ashdod', '2005-04-06', 'tsjKyhYGjWI'],
   ['aek-athens', 'chapter', 'her-seat', 'aek-athens:t-dh-2f0da084bfb2', '1981-11-22', 'aM1M2LBUPCI'],
@@ -78,7 +78,9 @@ const CASES: readonly [club: string, kind: ShownMatch['kind'], why: string, fact
   ['zrinjski-mostar', 'chapter', 'zri-six-marks', 'track:zri-six-marks', '2023-08-10', 'oIvh7QjDZyU'],
   ['zrinjski-mostar', 'great', 'final', 'zrinjski-mostar:r26-cup-final1-2026', '2026-05-06', '2dOO_opLk28'],
   ['hapoel-tel-aviv', 'chapter', 'the-coach', '3fdcc645773b', '2001-11-01', 'wmPD39lvx4U'],
-  ['hapoel-tel-aviv', 'great', 'europe', 'f7411a90f92a', '2010-11-24', 'm1MPzk4M1xE'],
+  // Benfica, 24.11.2010, is THE WORKER's w-c06 night: not a great night too (rule life-one-night-one-scene). Its film still
+  // resolves for that night; Hapoel has no other verified home night of 2010, so that year's great night has no film
+  ['hapoel-tel-aviv', 'worker', 'w-c06', 'f7411a90f92a', '2010-11-24', 'm1MPzk4M1xE'],
 ]
 
 describe('every club\'s nights resolve to their verified film', () => {
@@ -100,6 +102,7 @@ describe('every club\'s nights resolve to their verified film', () => {
       const clubs = new Set(shown.map(s => s.club))
       expect(new Set(CASES.map(c => c[0]))).toEqual(clubs)
       for (const [club, kind, why, factId, on, youtubeId] of CASES) {
+        if (kind === 'worker') { expect(shown.some(x => x.club === club && x.kind === 'great' && x.on === on), `${club} ${why} ${on} is not a great night`).toBe(false); continue }
         const s = shown.find(x => x.club === club && x.kind === kind && x.why === why && x.on === on)
         expect(s, `${club} ${kind} ${why} ${on}`).toBeTruthy()
         expect(s!.factId).toBe(factId)

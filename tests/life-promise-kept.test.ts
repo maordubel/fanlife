@@ -8,12 +8,14 @@
 import {readFileSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
 import {accept, missionById, newLife, nextMissions, resolve} from '@/lib/life/hood/story/director'
-import {heistMissions, heistOf, leadOf, prepId, tableFlag, versionsFor, wasOf, wordFlag, type HeistVersion, type Need} from '@/lib/life/hood/story/heist'
+import {heistMissions, heistOf, leadOf, NIGHT_PLACE, prepId, tableFlag, versionOf, versionsFor, wasOf, wordFlag, type HeistVersion, type Need} from '@/lib/life/hood/story/heist'
 import {fastForward} from '@/lib/life/hood/story/play'
 import {withTrack} from '@/lib/life/hood/story/tracks'
 import {CANON_AWAY, DAY_PHASES, dayLines, nightDay} from '@/lib/life/hood/story/matchday-day'
 import {MATCH_SCENES, visualCanHappen, wayPlays} from '@/lib/life/hood/story/matchday-scenes'
 import {holdsAtBarrier, toHoodJob} from '@/lib/life/hood/story/job'
+import {wayAct} from '@/lib/life/hood/story/way-acts'
+import {nightAtEnd} from '@/lib/life/hood/story/matchday-scenes'
 import {hoodLevel} from '@/lib/life/hood/level'
 import {templateById, TEMPLATE_HE} from '@/lib/life/rush/templates'
 import {footballLink} from '@/lib/life/hood/story/football-first'
@@ -46,8 +48,10 @@ function live(club: string, v: HeistVersion, way: string, seat: boolean) {
   if (seat) s = {...s, flags: {...s.flags, 'story:own-seat': true}}
   const o = nextMissions(s).find(x => x.mission.id === ID)
   if (!o || !o.approaches.some(a => a.id === way)) return null
+  // where the walk leaves him: the plan the host walks for this version (play.ts → versionPlanKey), and how the night ends
+  const v0 = versionOf(s, ID), keys = toHoodJob(level, m, way, v0).steps.map(st => st.key)
   const r = resolve(accept(s, ID, way)).state
-  return {was: wasOf(r.flags, ID), chose: r.flags['story:chose'], keeps: r.keeps, aftermath: remembered(r, `story.m.${ID}.aftermath`), after: dayLines(ID, way).map(k => remembered(r, k))}
+  return {place: keys.at(-1)!, through: keys.includes('story.o.reach.barrier'), end: nightAtEnd(level, m, way, v0), was: wasOf(r.flags, ID), chose: r.flags['story:chose'], keeps: r.keeps, aftermath: remembered(r, `story.m.${ID}.aftermath`), after: dayLines(ID, way).map(k => remembered(r, k))}
 }
 
 describe('The promise: one clear goal from the first beat', () => {
@@ -69,8 +73,17 @@ describe('The promise: one clear goal from the first beat', () => {
     const people = heistMissions(m).find(x => x.id === prepId(ID, 'people'))!
     expect(people.approaches.map(a => a.id)).toEqual(['mate', 'ring'])
     expect(people.approaches[0]!.steps).toEqual([{do: 'reach', at: 'corner'}, {do: 'talk', who: 'mate', say: 'story.s.heist.the-promise.people'}])
-    expect(people.approaches[1]!.steps).toEqual([{do: 'talk', who: 'mate', say: 'story.s.heist.the-promise.people'}])
-    for (const t of [WORDS, HE, EL]) expect(t['story.m.the-promise-people.a.ring'], 'ring label').toBeTruthy()
+    // ringing him is the phone: a card from the kiosk and the dial, and his voice on the line is what the week keeps
+    expect(people.approaches[1]!.steps).toEqual([{do: 'collect', at: 'kiosk', item: 'phonecard'}])
+    expect(wayAct(people, 'ring')?.act).toBe('phone-call')
+    for (const t of [WORDS, HE, EL]) {
+      expect(t['story.m.the-promise-people.a.ring'], 'ring label').toBeTruthy()
+      expect(t['story.m.the-promise-people.aftermath.ring'], 'his voice on the line').toBeTruthy()
+    }
+    expect(remembered({flags: {'story:how:the-promise-people': 'ring'}, keeps: []} as never, 'story.m.the-promise-people.aftermath')).toBe('story.m.the-promise-people.aftermath.ring')
+    // the kiosk's pair is counted out at its counter, and every way reaches the mate
+    expect(wayAct(m, 'the-final')?.act).toBe('coin-count')
+    for (const a of m.approaches) expect(a.steps.some(st => st.do === 'talk' && st.who === 'mate'), a.id).toBe(true)
   })
 
   it('every key of the chapter has words in the three languages', () => {
@@ -147,6 +160,11 @@ describe('The promise, played for every club, every way, every version', () => {
         expect(got!.chose, `${club} ${v}/${a.id}`).toBe(a.id === 'the-final' ? 'pair' : a.id === 'the-promise' ? 'door' : 'seat')
         expect(got!.keeps, `${club} ${v}/${a.id}`).toContain('two-tickets')
         // what the card says is the night he had: two stubs and the whistle only inside
+        // and he ends where the card says he was: at the barrier only inside; at the gate outside the wall; behind the counter
+        expect(NIGHT_PLACE[v]).toBe(v === 'inside' ? 'barrier' : v === 'gate' ? 'ground' : 'kiosk')
+        expect(got!.place, `${club} ${v}/${a.id} place`).toBe(`story.o.reach.${NIGHT_PLACE[v]}`)
+        expect(got!.through, `${club} ${v}/${a.id} through the turnstile`).toBe(v === 'inside')
+        expect(got!.end, `${club} ${v}/${a.id} held at the barrier`).toBe(v === 'inside' ? 'barrier' : null)
         if (v === 'inside') { expect(WORDS[got!.aftermath]).toMatch(/Two stubs/); expect(got!.after.map(k => WORDS[k])).toEqual([expect.stringMatching(/here we are at the whistle/)]) }
         else {
           expect(got!.aftermath, `${club} ${v}`).toBe(`story.m.${ID}.aftermath.${v}`); expect(got!.after).toEqual([`story.s.the-promise.after.${v}`])

@@ -15979,7 +15979,7 @@
 "story.keep.one-way-ticket": "כרטיס לכיוון אחד",
 "story.keep.three-seats": "שלושה ספחים מאותה שורה",
 "story.keep.same-step-stub": "עוד ספח מאותה מדרגה",
-"story.keep.two-tickets": "שני כרטיסים ששמרו לערב גדול אחד",
+"story.keep.two-tickets": "שני כרטיסים שנשמרו לערב גדול אחד",
 "story.keep.fridge-list": "לוח המשחקים מהמקרר",
 "story.keep.first-new-ticket": "הכרטיס הראשון בשער החדש",
 "story.keep.small-shirt": "חולצה קטנטנה",
@@ -18135,5 +18135,7 @@
 "story.m.the-calendar.offer.pair": "“אתה והחבר שלך, שני הכרטיסים מהקיוסק, באותו לילה. רשמתי לעצמי. הלוח על המקרר הוא חצי של מישהו אחר עכשיו.”",
 "story.m.the-calendar.offer.seat": "“נתת לחבר שלך את המקום שלך באותו לילה. זה היה הכי אתה. תעשה ככה גם עם המקרר.”",
 "story.heist.a.ring": "להתקשר לחבר שלך",
-"story.m.the-promise-people.a.ring": "תתקשר לחבר שלך"
+"story.m.the-promise-people.a.ring": "תתקשר לחבר שלך",
+"story.s.the-promise.pair": "“אחד בשבילי? אחד ליד השני, כמו שאמרנו. יאללה, זזים.”",
+"story.m.the-promise-people.aftermath.ring": "הקול שלו בקו: “זכרת. בפעם הבאה, ביחד. אני בפנים.”"
 }

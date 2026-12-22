@@ -1,5 +1,24 @@
 # LIFE — THE MASTER SCRIPT · Celtic · part 2
 
+#### Where were you that night? · age 51 · memory
+
+> **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
+> *Years later, somebody brings it up, the way people do: 1 September 2019, “Rangers FC 0-2 Celtic FC”.*
+> **Callum:** Where were you that night?
+
+- **Tell it as it was**
+  - **Ewan:** Inside. I was inside. I can still tell you where I stood.
+  - what stays: “You told it as it was.” · reputation +1
+
+- **Name everyone who was with you** — mini-game: `who-was-there`
+  - Nobody, you came alone. Then everybody around you.
+  - after the game: clean “Every name, in order. Nobody left out.” · scrappy “You missed one. You remember him on the way home.” · missed “The names blur. The night doesn’t.”
+  - what stays: “You named everybody who was with you that night.” · nothing material
+
+- **“Around.” Leave it at that**
+  - Some nights you keep for yourself.
+  - what stays: “You kept that night to yourself.” · nothing material
+
 ### 12 September 2020 · rout · Ross County FC 0-5 Celtic FC
 
 - **Source:** scotland/2020-21_sco1.txt (OpenFootball contributors, https://github.com/openfootball/europe/blob/63df627f3c87ce71708f016522ea236cf74332c3/scotland/2020-21_sco1.txt)

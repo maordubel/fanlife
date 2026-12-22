@@ -26,8 +26,8 @@ export type LifeNights = {
   fixed: Record<string, ArchiveRef>
   /** every scene's night, by mission (or drama) id */
   all: Record<string, ArchiveRef>
-  /** the nights the life's scenes LIVE (chapters, treatments, stations): THE WORKER's scenes only talk of theirs. The great
-   *  nights skip these (rule life-one-night-one-scene) */
+  /** the nights a scene of the life stands on (chapters, treatments, stations, THE WORKER's scenes): the great nights skip
+   *  every one of them (rule life-one-night-one-scene) */
   lived: Record<string, ArchiveRef>
 }
 
@@ -49,6 +49,6 @@ export function lifeNights(view: ClubArchiveView, club: string, born: number | n
   const track = ownTrackNights(club), fixed = {...track, ...workerFootball(club)}
   const life = storyNights(view, born, undefined, chosen, fixed, id => missionById(id)?.age, track)
   const locals = localNights(view, born, {...life, ...fixed})
-  const lived = {...life, ...locals, ...track}
-  return {life, fixed, lived, all: {...lived, ...(worker ? workerNights(club) : {})}}
+  const all = {...life, ...locals, ...track, ...(worker ? workerNights(club) : {})}
+  return {life, fixed, lived: all, all}
 }

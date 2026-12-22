@@ -77,6 +77,9 @@ const l = (...xs: (ActId | readonly ActId[])[]): readonly ActId[] => [...new Set
  * plays (a skill on the terrace) keeps it.
  */
 export const HAND_ACTS: Readonly<Record<string, Readonly<Record<string, readonly ActId[]>>>> = {
+  // the promise: the pair is counted out at the kiosk's counter; the mate is rung from the phone with a card
+  'the-promise': {'the-final': ['coin-count']},
+  'the-promise-people': {ring: ['phone-call']},
   'md01-turnstile': {wait: l('dads-pace', 'concourse-walk', MOVE), help: l('pocket-check', FIND)},
   'md02-green': {stop: l('four-sightlines', WATCH), friend: l(FIND, 'spot-the-shirt')},
   'md05-kickoff': {pitch: ['four-sightlines', 'spot-the-shirt', 'touchline-mic', 'one-exposure', 'find-my-people'], dad: l('dads-pace', 'four-sightlines', WATCH), terrace: l('lost-scarf', 'terrace-echo', ANSWER)},

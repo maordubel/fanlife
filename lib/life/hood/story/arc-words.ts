@@ -254,6 +254,8 @@ const EN = {
   'story.mem.the-promise.aftermath.long-way': 'The long way round, running the last street with two tickets in your fist. Two stubs, torn at the same turnstile.',
   'story.s.the-promise.kiosk': '“Two, side by side, like you asked. Don’t lose his.”',
   'story.s.the-promise.mate': '“You came to the door. Like you said you would. Come on, then.”',
+  'story.s.the-promise.pair': '“One for me? Side by side, like we said. Come on, then.”',
+  'story.m.the-promise-people.aftermath.ring': 'His voice down the line: “You remembered. The next one, together. I’m in.”',
   'story.s.the-promise.seat': '“Your own seat? For me? Then I stand where you stand, all night.”',
   'story.s.the-promise.after': '“The next one, together. You said it, and here we are at the whistle.”',
   'story.s.the-promise.after.gate': '“The next one, together, you said. Outside the wall still counts: we heard all of it.”',

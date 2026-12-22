@@ -20,7 +20,6 @@ type Timeline = {birthYear?: number; chapterNights?: Record<string, string>}
 const CLUBS = readdirSync('club-packs')
 /** a night the owner chose for a chapter (`chapterNights`, approved) that a WORKER scene also talks of: the chapter lives it,
  *  the WORKER scene is a conversation about it afterwards. Named here for the owner; nothing else may share. */
-const OWNER_CHOSEN_SHARED: Readonly<Record<string, readonly string[]>> = {'hapoel-tel-aviv': ['sunday-table', 'w-e01']}
 
 /** one club plays one match a day: the same day (or, with no day, the same fact) is the same match */
 const matchOf = (n: ArchiveRef) => (n.precision === 'day' && n.on ? n.on : n.factId)
@@ -45,17 +44,22 @@ beforeAll(async () => {
 describe('one match, one scene: every club', () => {
   it('every club with a pack is checked', () => { expect(Object.keys(lives).length).toBeGreaterThanOrEqual(12) })
 
-  it('no two scenes of one life stand on the same match (the owner\'s named choice aside)', () => {
+  it('no two scenes of one life stand on the same match, THE WORKER\'s scenes included, with no exception', () => {
     const bad: string[] = []
-    for (const [club, l] of Object.entries(lives)) for (const ids of shared(l.all)) {
-      const ok = OWNER_CHOSEN_SHARED[club]
-      if (!(ok && ids.length === ok.length && ids.every(i => ok.includes(i)))) bad.push(`${club}: ${ids.join(' = ')}`)
-    }
+    for (const [club, l] of Object.entries(lives)) for (const ids of shared(l.all)) bad.push(`${club}: ${ids.join(' = ')}`)
     expect(bad).toEqual([])
-    // the exception stays real and is the owner's own choice: the pack names the night for the chapter
+    // THE WORKER keeps its nights: Chelsea for w-e01, Benfica for w-c06; the chapter and the great night take others
     const hta = lives['hapoel-tel-aviv']!
-    expect(hta.all['sunday-table']!.on).toBe('2001-10-18'); expect(hta.all['w-e01']!.on).toBe('2001-10-18')
-    expect((LIFE_TIMELINE as Record<string, Timeline>)['hapoel-tel-aviv']!.chapterNights!['sunday-table']).toBe('2001-10-18')
+    expect(hta.all['w-e01']!.on).toBe('2001-10-18'); expect(hta.all['sunday-table']?.on).not.toBe('2001-10-18')
+    expect(hta.all['w-c06']!.on).toBe('2010-11-24')
+    expect(hta.great.map(g => g.night.on)).not.toContain('2010-11-24')
+  })
+
+  it('no great night of any club stands on a night of THE WORKER\'s scenes', () => {
+    for (const [club, l] of Object.entries(lives)) {
+      const worker = new Set(Object.keys(l.all).filter(id => id.startsWith('w-')).map(id => matchOf(l.all[id]!)))
+      for (const g of l.great) expect(worker.has(matchOf(g.night)), `${club} ${g.night.on}`).toBe(false)
+    }
   })
 
   it('no shared chapter is given a night a station of its own club lives, and the chapters keep the order they are lived', () => {

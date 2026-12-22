@@ -35,8 +35,8 @@ export async function shownMatches(): Promise<ShownMatch[]> {
     const view = rushView(c.data), born = lifeBorn(club)
     const life = (LIFE_TIMELINE as Record<string, {chapterNights?: Record<string, string>} | undefined>)[club]
     const nights = lifeNights(view, club, born, life?.chapterNights, false).all
-    // the great nights skip every night a scene of the life lives (rule life-one-night-one-scene): these are those nights
-    const lived = nights
+    // the great nights skip every night a scene of the life stands on, THE WORKER's included (rule life-one-night-one-scene)
+    const lived = lifeNights(view, club, born, life?.chapterNights).lived
     for (const [mission, n] of Object.entries(nights)) if (n.precision === 'day') out.push(row(club, born, 'chapter', mission, n))
     for (const g of greatRows(c.data, born, undefined, lived)) out.push(row(club, born, 'great', g.kind, g.night))
   }

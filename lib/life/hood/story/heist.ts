@@ -27,6 +27,9 @@ export type HeistVersion = 'inside' | 'gate' | 'radio' | 'witness'
 export const VERSIONS: readonly HeistVersion[] = ['inside', 'gate', 'radio', 'witness']
 /** how each version knows the night (the six ways of knowing in `matchday.ts`) */
 export const VERSION_HOW: Readonly<Record<HeistVersion, GoalHow>> = {inside: 'seen', gate: 'heard', radio: 'radio', witness: 'work'}
+/** where the night leaves him, by version (the walk ends where the card says he was): inside at the barrier; with no
+ *  money at the ground's gate, outside the wall; with nobody to go with, at the kiosk's radio; on shift, behind its counter */
+export const NIGHT_PLACE: Readonly<Record<HeistVersion, 'barrier' | 'ground' | 'kiosk'>> = {inside: 'barrier', gate: 'ground', radio: 'kiosk', witness: 'kiosk'}
 
 export type Heist = {
   /** the chapter (a main mission with a night template) */
@@ -144,9 +147,10 @@ export function heistMissions(night: Mission, siblings: readonly string[] = []):
     // the lead is the night's own step: open while the night is ahead (the table person offers it at the table, and
     // a life that never sat there still has it); the two errands open from the table; all close when the night is lived
     needs: {...(need === leadOf(night.id) ? {} : {has: [tableFlag(night.id)]}), not: [night.id, ...siblings].map(id => `story:done:${id}`)},
-    // (two ways, both him: to his spot, or a ring from wherever he is)
+    // (two ways, both him: to his spot and his word there, or a phonecard and the phone — his voice on the line is the
+    // prep's card, remember.ts)
     approaches: need === 'people' && h.with ? [a(h.with, [...(SPOT[h.with] === TABLE.at ? [] : [go(SPOT[h.with])]), talk(h.with, `story.s.heist.${night.id}.people`)], [{bond: h.with, n: 1}]),
-      a('ring', [talk(h.with, `story.s.heist.${night.id}.people`)], [{bond: h.with, n: 1}])]
+      a('ring', [get('kiosk', 'phonecard')], [{bond: h.with, n: 1}])]
       : need === 'people' && night.age >= AFTER_DAD ? [NEXT_DOOR, PREP_WAYS.people[1]!] : [...PREP_WAYS[need]],
     // every way ends back at the kitchen table
     converge: go(TABLE.at),
