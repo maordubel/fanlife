@@ -77,4 +77,10 @@ describe('LIFE · what ships', () => {
       expect(y / (data.length / 3), id).toBeLessThan(0.006)
     }
   }, 120_000)
+  it('every shape carries its places on the map as they are: packed ones draw as one flat dark colour (seen in the game, 22.12.2026)', () => {
+    for (const t of Object.values(STUDIO)) for (const f of ['.glb', '-lod1.glb']) {
+      const b = fs.readFileSync(path.join(DIR, t.path + f)), g = JSON.parse(b.toString('utf8', 20, 20 + b.readUInt32LE(12))) as {meshes: {primitives: {attributes: Record<string, number>}[]}[]; accessors: {componentType: number}[]}
+      for (const m of g.meshes) for (const p of m.primitives) expect(g.accessors[p.attributes.TEXCOORD_0!]!.componentType, t.path + f).toBe(5126)
+    }
+  })
 })

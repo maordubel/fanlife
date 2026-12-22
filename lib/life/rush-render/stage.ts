@@ -782,8 +782,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     const wheels: [number, number][] = cityCar ? [[1.35, 0.82], [1.35, -0.82], [-1.35, 0.82], [-1.35, -0.82]] : [[1.3, 0.82], [1.3, -0.82], [-1.3, 0.82], [-1.3, -0.82]]
     wheels.forEach(([wx, wz], k) => put(cars!.wheel, i * 4 + k, wx, cityCar ? 0.32 : 0.34, wz, cityCar ? 0.94 : 1, cityCar ? 0.94 : 1, 1))
     // the lit lamps sit in the real car's own
-    const nose = real ? real.size[1]! / 2 : 2.2, lampY = real ? real.size[2]! * 0.43 : 0.8, lampZ = real ? real.size[0]! * 0.36 : 0.55
-    put(cars.head, i * 2, nose - (real ? 0.1 : 0), lampY, lampZ); put(cars.head, i * 2 + 1, nose - (real ? 0.1 : 0), lampY, -lampZ)
+    const nose = real ? real.size[1]! / 2 : 2.2, lampY = real ? real.size[2]! * 0.43 : 0.8, lampZ = real ? real.size[0]! * 0.36 : 0.55, lampR = real ? 0.6 : 1
+    put(cars.head, i * 2, nose - (real ? 0.1 : 0), lampY, lampZ, lampR, lampR, lampR); put(cars.head, i * 2 + 1, nose - (real ? 0.1 : 0), lampY, -lampZ, lampR, lampR, lampR)
     put(cars.tail, i, -nose + 0.02, real ? lampY + 0.06 : 0.9, 0, real ? 0.03 : 0.06, real ? 0.07 : 0.14, real ? 1.3 : 1.4)
     if (!police) return
     // the light bar is the police car's alone: packed like the rest, never a bar scaled to nothing on every other car

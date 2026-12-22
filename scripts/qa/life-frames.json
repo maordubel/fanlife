@@ -2,58 +2,58 @@
  "frames": [
   {
    "name": "phone-cars",
-   "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=16:30",
+   "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=13:30",
    "w": 390,
    "h": 844,
    "screen": 3,
-   "js": "({x: 182, z: -442.6, heading: -Math.PI/2 - 0.12})",
+   "js": "(() => { const L = window.__lifeParked, n = c => L.filter(o => Math.hypot(o.x - c.x, o.z - c.z) < 22).length, c = [...L].sort((a, b) => n(b) - n(a))[0], near = L.filter(o => Math.hypot(o.x - c.x, o.z - c.z) < 22), mx = near.reduce((s, o) => s + o.x, 0) / near.length, mz = near.reduce((s, o) => s + o.z, 0) / near.length, u = c.ry ?? 0, sx = Math.sin(u), sz = Math.cos(u), x = c.x - sx * 7 + sz * 3.2, z = c.z - sz * 7 - sx * 3.2; return {x, z, heading: Math.atan2(mx + sx * 4 - x, mz + sz * 4 - z)} })()",
    "wait": 15000,
    "ui": false
   },
   {
    "name": "desk-cars",
-   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=16:30",
+   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=13:30",
    "w": 1366,
    "h": 768,
-   "js": "({x: 182, z: -442.6, heading: -Math.PI/2 - 0.12})",
+   "js": "(() => { const L = window.__lifeParked, n = c => L.filter(o => Math.hypot(o.x - c.x, o.z - c.z) < 22).length, c = [...L].sort((a, b) => n(b) - n(a))[0], near = L.filter(o => Math.hypot(o.x - c.x, o.z - c.z) < 22), mx = near.reduce((s, o) => s + o.x, 0) / near.length, mz = near.reduce((s, o) => s + o.z, 0) / near.length, u = c.ry ?? 0, sx = Math.sin(u), sz = Math.cos(u), x = c.x - sx * 7 + sz * 3.2, z = c.z - sz * 7 - sx * 3.2; return {x, z, heading: Math.atan2(mx + sx * 4 - x, mz + sz * 4 - z)} })()",
    "wait": 15000,
    "ui": false
   },
   {
    "name": "phone-market",
-   "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=16:30",
+   "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=13:30",
    "w": 390,
    "h": 844,
    "screen": 3,
-   "js": "({x: 211, z: -409.5, heading: 0.45})",
+   "js": "((s) => ({x: s.x + Math.sin(s.ry + 0.35) * 4.5, z: s.z + Math.cos(s.ry + 0.35) * 4.5, heading: s.ry + 0.35 + Math.PI}))(window.__lifeScenes.find(s => s.use === 'market'))",
    "wait": 15000,
    "ui": false
   },
   {
-   "name": "desk-market",
-   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=16:30",
+   "name": "desk-school",
+   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=13:30",
    "w": 1366,
    "h": 768,
-   "js": "({x: 211, z: -409.5, heading: 0.45})",
-   "wait": 15000,
-   "ui": false
-  },
-  {
-   "name": "phone-cafe",
-   "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=16:30",
-   "w": 390,
-   "h": 844,
-   "screen": 3,
-   "js": "(r => ({x: r.door.x + r.face.x * 6.5, z: r.door.z + r.face.z * 6.5, heading: Math.atan2(-r.face.x, -r.face.z)}))(H.level.hood.city.district.rooms.find(r => r.id === 'cafe'))",
+   "js": "((s) => ({x: s.x + Math.sin(s.ry + 0.35) * 4.5, z: s.z + Math.cos(s.ry + 0.35) * 4.5, heading: s.ry + 0.35 + Math.PI}))(window.__lifeScenes.find(s => s.use === 'school'))",
    "wait": 15000,
    "ui": false
   },
   {
    "name": "desk-athens-rings",
-   "query": "club=panathinaikos&city=1&quality=high&clock=16:30",
+   "query": "club=panathinaikos&city=1&quality=high&clock=13:30",
    "w": 1366,
    "h": 768,
-   "js": "({x: -7.5, z: -517.5, heading: 0.35})",
+   "js": "((s) => ({x: s.x + Math.sin(s.ry + 0.35) * 4, z: s.z + Math.cos(s.ry + 0.35) * 4, heading: s.ry + 0.35 + Math.PI}))(window.__lifeScenes.find(s => s.use === 'rings'))",
+   "wait": 15000,
+   "ui": false
+  },
+  {
+   "name": "phone-athens-cars",
+   "query": "club=panathinaikos&city=1&quality=lite&clock=13:30",
+   "w": 390,
+   "h": 844,
+   "screen": 3,
+   "js": "(() => { const L = window.__lifeParked, n = c => L.filter(o => Math.hypot(o.x - c.x, o.z - c.z) < 22).length, c = [...L].sort((a, b) => n(b) - n(a))[0], near = L.filter(o => Math.hypot(o.x - c.x, o.z - c.z) < 22), mx = near.reduce((s, o) => s + o.x, 0) / near.length, mz = near.reduce((s, o) => s + o.z, 0) / near.length, u = c.ry ?? 0, sx = Math.sin(u), sz = Math.cos(u), x = c.x - sx * 7 + sz * 3.2, z = c.z - sz * 7 - sx * 3.2; return {x, z, heading: Math.atan2(mx + sx * 4 - x, mz + sz * 4 - z)} })()",
    "wait": 15000,
    "ui": false
   }
