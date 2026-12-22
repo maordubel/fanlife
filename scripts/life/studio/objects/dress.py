@@ -13,10 +13,11 @@ import numpy as np
 from PIL import Image
 A = sys.argv[1:]; R = next(r for r in json.load(open(A[0]))['vehicles'] if r['id'] == A[1]); OUT = os.environ['OUT']
 SIZE = int(A[A.index('--size') + 1]) if '--size' in A else 1024
-raw = np.load(f"{OUT}/{R['id']}-raw.npz"); g = {k: raw[k].astype(np.float32)[::-1] for k in raw.files}
-PX = g['colour'].shape[0]; hit = g['class'][..., 3] > .5
+raw = np.load(f"{OUT}/{R['id']}-raw.npz"); PX = raw['colour'].shape[0]; big = lambda a: np.repeat(np.repeat(a, PX // a.shape[0], 0), PX // a.shape[0], 1)
+g = {k: big(raw[k])[::-1].astype(np.float32) / (1 if raw[k].dtype != np.uint8 or k == 'klass' else 255) for k in raw.files}
+g['colour'] **= 2.2; hit = g['hit'] > .5
 CLASS = ['trim', 'paint', 'glass', 'tyre', 'chrome', 'lamp', 'tail', 'amber', 'cabin', 'second', 'print']
-kl = np.where(hit, np.clip((g['class'][..., 0] * 16).astype(int), 0, len(CLASS) - 1), 0); on = lambda n: kl == CLASS.index(n)
+kl = np.where(hit, np.clip(g['klass'].astype(int), 0, len(CLASS) - 1), 0); on = lambda n: kl == CLASS.index(n)
 lum = lambda c: c[..., 0] * .2126 + c[..., 1] * .7152 + c[..., 2] * .0722
 lin = lambda h: np.array([(int(h[i:i + 2], 16) / 255) for i in (1, 3, 5)], np.float32) ** 2.2
 step = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
@@ -38,16 +39,33 @@ def noise(f, s=0, oct=4):
     return (out / tot).astype(np.float32)
 
 
-C = np.clip(g['colour'][..., :3], 0, 1); rough = np.clip(g['rm'][..., 1], .04, 1); metal = np.clip(g['rm'][..., 2], 0, 1); ao = np.clip(g['ao'][..., 0], 0, 1)
+C = np.clip(g['colour'][..., :3], 0, 1); rough = np.clip(g['rm'][..., 0], .04, 1); metal = np.clip(g['rm'][..., 1], 0, 1); ao = np.clip(g['ao'], 0, 1)
+# panes a source only painted dark: above the waist and black
+if R.get('panes'): kl = np.where((H > R['panes']['z']) & (H < R['panes'].get('top', 9)) & (np.abs(N[..., 2]) < .85) & (lum(C) < R['panes']['lum']) & (on('trim') | on('paint')), CLASS.index('glass'), kl)
+# a source whose tyres are the colour of its rims: rubber beyond the rim's radius
+if R.get('rim'):
+    w = on('tyre')
+    for e in (-1, 1):
+        q = w & (P[..., 1] * e > 0); c = [(P[q][:, i].min() + P[q][:, i].max()) / 2 for i in (1, 2)]
+        o = q & (np.hypot(P[..., 1] - c[0], P[..., 2] - c[1]) > R['rim']); C[o] = lin('#262422') * (.6 + .8 * lum(C[o]) / max(np.median(lum(C[o])), 1e-3))[:, None]; rough[o] = .92; metal[o] = 0
+# lettering and emblems in the source's map: that patch is bare paint, and flat
+for lo, up in R.get('wipe', []):
+    w = hit & (np.abs(P[..., 0]) >= lo[0]) & (np.abs(P[..., 0]) <= up[0]) & (P[..., 1] >= lo[1]) & (P[..., 1] <= up[1]) & (H >= lo[2]) & (H <= up[2]) & on('paint')
+    if w.any(): C[w] = np.percentile(C[w], 60, axis=0); g['normal'][w, :3] = (.5, .5, 1); metal[w] = 0
 # which texels are the body's paint: its class, and where a source paints everything in one map, the ones near its paint's hue
 paint = on('paint').astype(np.float32)
-p = R.get('paint', {})
-if p.get('key'):
+p = R.get('paint', {}); sec = np.zeros_like(paint)
+if p.get('key') or R.get('band'):
     def hue(c):
         hi, lo = c.max(-1), c.min(-1); d = np.maximum(hi - lo, 1e-5); r, gg, b = c[..., 0], c[..., 1], c[..., 2]
         return np.where(hi == r, (gg - b) / d % 6, np.where(hi == gg, (b - r) / d + 2, (r - gg) / d + 4)) * 60, d / np.maximum(hi, 1e-4)
-    k, _ = hue(lin(p['key'])[None, :]); h, sat = hue(C); d = np.abs((h - k + 180) % 360 - 180)
-    paint *= (1 - step(p.get('near', 18), p.get('far', 32), d)) * step(p.get('sat', .4) * .8, p.get('sat', .4) * 1.2, sat)
+    def like(p):
+        k, _ = hue(lin(p['key'])[None, :]); h, sat = hue(C); d = np.abs((h - k + 180) % 360 - 180)
+        return (1 - step(p.get('near', 18), p.get('far', 32), d)) * step(p.get('sat', .4) * .8, p.get('sat', .4) * 1.2, sat)
+    if R.get('band'): sec = like(R['band']) * paint; paint = paint - sec
+    if p.get('key'): paint *= like(p)
+if p.get('lum'):  # a grey source: the paint is what is light and has no colour of its own
+    _hi, _lo = C.max(-1), C.min(-1); paint *= step(p['lum'][0] * .7, p['lum'][0], lum(C)) * (1 - step(p.get('satmax', .3), p.get('satmax', .3) + .15, (_hi - _lo) / np.maximum(_hi, 1e-4)))
 if p.get('dark'): paint *= step(p['dark'] * .5, p['dark'], lum(C))
 if p.get('metal') is not None: paint *= 1 - step(p['metal'], p['metal'] + .2, metal)
 y = lum(C); ref = np.median(y[paint > .8]) if (paint > .8).any() else .5
@@ -63,6 +81,7 @@ for c, (h, r, m) in T.items():
         col[w] = lin(h) * (np.clip(y[w] / max(np.median(y[w]), 1e-3), .4, 1.6)[:, None] ** .5 if w.any() and not R.get('flat') else 1)
     if r is not None and (R.get('flat') or c in R.get('look', {})): rough[w] = r; metal[w] = m
 if R.get('flat'): rough[on('trim')] = .62
+if sec.any(): col = col * (1 - sec[..., None]) + (np.clip(y / max(np.median(y[sec > .5]), 1e-3), .4, 1.3) ** .6 * .8)[..., None] * sec[..., None]
 tail = on('tail').astype(np.float32)
 if tail.any() and not R.get('look', {}).get('tail'): col[tail > 0] = (np.clip(y[tail > 0] / max(np.median(y[tail > 0]), 1e-3), .3, 1.5) * .62)[:, None]
 albedo = col * (1 - paint[..., None]) + body * paint[..., None]
@@ -82,7 +101,7 @@ takes = body[..., 0] * paint * (1 - fade * .45) * (1 - dust) * occ
 other = (albedo * (1 - paint[..., None]) + np.array([.8, .79, .76]) * (paint * fade * .28)[..., None]) * (1 - dust[..., None]) + DUST * (.75 + .5 * n2[..., None]) * dust[..., None]
 other = other * occ[..., None]; albedo = other + takes[..., None]; mask = np.clip(takes / np.maximum(lum(albedo), 1e-4), 0, 1)
 rough = np.clip(rough + (.95 - rough) * dust + fade * .25 + (n3 - .5) * .08 * (1 - gl), .05, 1); metal = metal * (1 - dust)
-second = (tail + on('second')) * (1 - dust * .8)
+second = (tail + sec + on('second')) * (1 - dust * .8)
 nrm = g['normal'][..., :3] * 2 - 1; bump = (n3 - .5)
 nrm[..., :2] *= R.get('relief', 1.0); nrm[..., 0] += np.gradient(bump, axis=1) * .25 * (1 - gl); nrm[..., 1] -= np.gradient(bump, axis=0) * .25 * (1 - gl)
 nrm[~hit] = (0, 0, 1); nrm /= np.linalg.norm(nrm, axis=-1, keepdims=True) + 1e-6

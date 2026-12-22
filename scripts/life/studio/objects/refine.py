@@ -22,7 +22,7 @@ R = next(r for r in json.load(open(A[0]))['vehicles'] if r['id'] == A[1])
 QUICK = '--quick' in A
 PX = int(A[A.index('--px') + 1]) if '--px' in A else (512 if QUICK else 2048)
 SRC, OUT = os.environ['SRC'], os.environ['OUT']
-CLASS = ['trim', 'paint', 'glass', 'tyre', 'chrome', 'lamp', 'tail', 'amber', 'cabin', 'second', 'print']
+CLASS = ['trim', 'paint', 'glass', 'tyre', 'chrome', 'lamp', 'tail', 'amber', 'cabin', 'second', 'print', 'mixed']
 MIRROR = R.get('mirror', True)
 
 
@@ -37,6 +37,14 @@ def klass(name, part=''):
     for rx, c in R['classes']:
         if re.search(rx, name) or re.search(rx, part): return c
     return 'trim'
+
+
+def straight(o):
+    """a wheel left turned by its maker is set straight ahead: its axle is the way most of its broad faces look"""
+    me = o.data; best = max(range(0, 180, 2), key=lambda a: sum(p.area * abs(p.normal.x * math.cos(math.radians(a)) + p.normal.y * math.sin(math.radians(a))) ** 8 for p in me.polygons))
+    axis = 0 if R.get('front', '-y') in ('-y', 'y') else 90; d = (best - axis + 90) % 180 - 90
+    if 3 < abs(d) < 45:
+        c = sum((Vector(q) for q in o.bound_box), Vector()) / 8; me.transform(Matrix.Translation(c) @ Matrix.Rotation(math.radians(-d), 4, 'Z') @ Matrix.Translation(-c)); print('straight', o.name, d)
 
 
 def load():
@@ -64,6 +72,7 @@ def load():
         if uv is None: uv = me.uv_layers.new(name='src')
         uv.name = 'src'
         for l in [l for l in me.uv_layers if l.name != 'src']: me.uv_layers.remove(l)
+        if any(re.search(rx, o.name) for rx in R.get('wheels', [])): straight(n)
         keep.append(n)
     for o in [o for o in bpy.data.objects if o not in keep]: bpy.data.objects.remove(o, do_unlink=True)
     bpy.ops.object.select_all(action='DESELECT')
@@ -79,8 +88,28 @@ def load():
     S = Matrix.Diagonal((k * R.get('sx', 1), k, k * R.get('sz', 1), 1))
     bm.transform(S @ Matrix.Translation(-Vector((cx, (lo.y + up.y) / 2, lo.z))))
     # what sticks out where a badge or a source's own plate was: boxes in metres of the finished car
-    for a, b in R.get('cut', []):
-        bmesh.ops.delete(bm, geom=[f for f in bm.faces if all(a[i] <= f.calc_center_median()[i] <= b[i] for i in range(3))], context='FACES')
+    # (whole loose pieces only, so no hole is left), and by itself every small piece on the centre line of bonnet, grille and lid
+    L = R['length'] / 2; off = [(Vector(a), Vector(b)) for a, b in R.get('cut', [])]; todo = set(bm.faces); gone = []
+    if R.get('badges', True): off += [(Vector((-.11, s * L - (0 if s > 0 else .12), .5)), Vector((.11, s * L + (.12 if s > 0 else 0), 1.12))) for s in (-1, 1)] + [(Vector((-.09, -L, .5)), Vector((.09, -L * .72, 1.1))), (Vector((-.09, L * .66, .5)), Vector((.09, L + .02, 1.12)))]
+    while todo:
+        f = todo.pop(); isl, st = [f], [f]
+        while st:
+            for v in st.pop().verts:
+                for n in v.link_faces:
+                    if n in todo: todo.discard(n); st.append(n); isl.append(n)
+        vs = [v.co for q in isl for v in q.verts]; a, b = Vector(map(min, zip(*vs))), Vector(map(max, zip(*vs)))
+        if any(all(p[i] <= a[i] and b[i] <= q[i] for i in range(3)) for p, q in off): gone += isl
+    if gone: print('badges off', len(gone)); bmesh.ops.delete(bm, geom=gone, context='FACES')
+    # faces that are another class than their material says (a tail lens inside a painted map): [class, lo, hi, (only from)]
+    for q in R.get('mark', []):
+        for f in bm.faces:
+            c = f.calc_center_median(); c.x = abs(c.x)
+            if not all(q[1][i] <= c[i] <= q[2][i] for i in range(3)): continue
+            m = hi.data.materials[f.material_index]
+            if m['klass'] == q[0] or (len(q) > 3 and m['klass'] != q[3]): continue
+            n = f"{m.name}~{q[0]}"; k = next((i for i, x in enumerate(hi.data.materials) if x.name == n), None)
+            if k is None: x = m.copy(); x.name = n; x['klass'] = q[0]; hi.data.materials.append(x); k = len(hi.data.materials) - 1
+            f.material_index = k
     plates(bm)
     bm.to_mesh(hi.data); bm.free(); hi.data.update()
     bpy.context.view_layer.update(); print("high", tris(hi), 'size', [round(x, 2) for x in hi.dimensions], flush=True)
@@ -103,7 +132,7 @@ def plates(bm):
                 for n in v.link_faces:
                     if n in todo: todo.discard(n); st.append(n)
         vs = [v.co for q in isl for v in q.verts]; a, b = Vector(map(min, zip(*vs))), Vector(map(max, zip(*vs))); d = b - a
-        if R.get('show') and abs(a.x + b.x) < .06: print('piece', len(isl), [round(x, 2) for x in (*a, *b)])
+        if R.get('show') and abs(a.x + b.x) < .06 and abs(a.y + b.y) / 2 > L * .8 and d.x < .7: print('piece', len(isl), [round(x, 2) for x in (*a, *b)])
         if .26 < d.x < .62 and .07 < math.hypot(d.z, d.y) < .2 and d.y < .14 and abs(a.x + b.x) < .08 and abs((a.y + b.y) / 2) > L * .78 and a.z < 1.05:
             end = 'front' if a.y < 0 else 'rear'
             if d.x > .4 or end in PLATES or R.get('plates') != 'keep':
@@ -113,6 +142,7 @@ def plates(bm):
                 print('plate off', end, [round(x, 2) for x in d], PLATES[end]); bmesh.ops.delete(bm, geom=isl, context='FACES')
     tree = BVHTree.FromBMesh(bm)
     for end, z in R.get('plate', {}).items():
+        if end in PLATES: continue
         s = -1 if end == 'front' else 1; h = [tree.ray_cast(Vector((x, s * 9, z + dz)), Vector((0, -s, 0)))[0] for x in (-.2, 0, .2) for dz in (-.045, .045)]
         y = max(abs(q.y) for q in h if q); PLATES[end] = [round(s * (y + .008), 3), z, 0]
 
@@ -139,6 +169,10 @@ def feed(n, socket, default):
     return v.outputs[0]
 
 
+def solid(n):
+    q = n['t'].nodes.new('ShaderNodeMath'); q.operation = 'GREATER_THAN'; q.inputs[1].default_value = R.get('solid', .9); n['t'].links.new(feed(n, 'Alpha', 1), q.inputs[0]); return q.outputs[0]
+
+
 def mode(ns, what):
     for n in ns:
         t, e, o = n['t'], n['e'], n['o']
@@ -147,9 +181,14 @@ def mode(ns, what):
         if what == 'colour':
             if n['c'] == 'glass': tr = t.nodes.new('ShaderNodeBsdfTransparent'); surf = tr.outputs[0]
             else: t.links.new(feed(n, 'Base Color', None), e.inputs[0])
+            if n['c'] == 'mixed': tr = t.nodes.new('ShaderNodeBsdfTransparent'); mx = t.nodes.new('ShaderNodeMixShader'); t.links.new(solid(n), mx.inputs[0]); t.links.new(tr.outputs[0], mx.inputs[1]); t.links.new(e.outputs[0], mx.inputs[2]); surf = mx.outputs[0]
         elif what == 'pane':
             if n['c'] != 'glass': e.inputs[0].default_value = (0, 0, 0, 1)
             else: t.links.new(feed(n, 'Base Color', None), e.inputs[0])
+        elif what == 'class' and n['c'] == 'mixed':
+            # one material holds the panes and what frames them: its alpha tells which is which
+            a, b = (CLASS.index(x) / 16 + 1 / 32 for x in ('glass', R.get('mixed', 'trim'))); q = t.nodes.new('ShaderNodeMath'); q.operation = 'MULTIPLY_ADD'
+            t.links.new(solid(n), q.inputs[0]); q.inputs[1].default_value = b - a; q.inputs[2].default_value = a; t.links.new(q.outputs[0], e.inputs[0])
         elif what == 'class': v = CLASS.index(n['c']) / 16 + 1 / 32; e.inputs[0].default_value = (v, v, v, 1)
         elif what == 'rm':
             c = t.nodes.new('ShaderNodeCombineColor'); t.links.new(feed(n, 'Metallic', 0), c.inputs[2]); t.links.new(feed(n, 'Roughness', 0), c.inputs[1]); t.links.new(c.outputs[0], e.inputs[0])
@@ -238,7 +277,7 @@ def bake(hi, lo, ns):
     for a in ('camera', 'diffuse', 'glossy', 'transmission', 'volume_scatter', 'shadow'): setattr(lo, 'visible_' + a, False)
     bpy.ops.mesh.primitive_plane_add(size=30); ground = bpy.context.object; ground.data.materials.append(bpy.data.materials.new('g'))
     ex = R.get('cage', .012); raw = {}
-    for key, kind, n in (('colour', 'EMIT', 4), ('pane', 'EMIT', 1), ('class', 'EMIT', 1), ('rm', 'EMIT', 2), ('pos', 'EMIT', 1), ('facing', 'EMIT', 1), ('normal', 'NORMAL', 4), ('ao', 'AO', 8 if QUICK else 48)):
+    for key, kind, n in (('colour', 'EMIT', 4), ('class', 'EMIT', 1), ('rm', 'EMIT', 2), ('pos', 'EMIT', 1), ('facing', 'EMIT', 1), ('normal', 'NORMAL', 4), ('ao', 'AO', 8 if QUICK else 48)):
         mode(ns, 'shade' if kind in ('NORMAL', 'AO') else key)
         ground.hide_render = kind != 'AO'
         im = bpy.data.images.new(key, PX, PX, alpha=True, float_buffer=True); im.colorspace_settings.name = 'Non-Color'
@@ -267,7 +306,7 @@ def finish(lo):
     out = [lo]
     for i, n in enumerate(R.get('lods', [2600, 480]), 1):
         o = lo.copy(); o.data = lo.data.copy(); o.name = f'lod{i}'; bpy.context.scene.collection.objects.link(o); only(o)
-        d = o.modifiers.new('d', 'DECIMATE'); d.ratio = min(1, n / tris(lo)); d.use_symmetry = MIRROR; d.symmetry_axis = 'X'; bpy.ops.object.modifier_apply(modifier='d'); smooth(o, 50); out.append(o)
+        d = o.modifiers.new('d', 'DECIMATE'); d.ratio = min(1, n / tris(lo)); d.use_symmetry = MIRROR; d.symmetry_axis = 'X'; bpy.ops.object.modifier_apply(modifier='d'); o.data.validate(); smooth(o, 50); out.append(o)
     bpy.ops.object.select_all(action='DESELECT')
     for o in out:
         o.select_set(True); o.data.name = o.name
@@ -279,6 +318,7 @@ def finish(lo):
 
 hi = load(); ns = nodes(hi); lo, kl = lowmesh(hi); smooth(lo, R.get('smooth', 42)); unwrap(lo, kl)
 raw = bake(hi, lo, ns); size = [round(x, 3) for x in hi.dimensions]; st = finish(lo)
-np.savez_compressed(f"{OUT}/{R['id']}-raw.npz", **raw)
+half = lambda a: a[::2, ::2]; u8 = lambda a: (np.clip(a.astype(np.float32), 0, 1) * 255 + .5).astype(np.uint8)
+np.savez_compressed(f"{OUT}/{R['id']}-raw.npz", colour=u8(np.clip(raw['colour'][..., :3].astype(np.float32), 0, 1) ** (1 / 2.2)), klass=(raw['class'][..., 0] * 16).astype(np.uint8), hit=raw['class'][..., 3] > .5, normal=u8(raw['normal'][..., :3]), rm=u8(raw['rm'][..., 1:3]), ao=u8(half(raw['ao'][..., 0])), facing=u8(half(raw['facing'][..., :3])), pos=half(raw['pos'][..., :3]))
 json.dump({'id': R['id'], 'size': size, 'tris': st, 'plates': PLATES, 'mirror': MIRROR, 'px': PX}, open(f"{OUT}/{R['id']}.json", 'w'))
 print('DONE', R['id'], flush=True)
