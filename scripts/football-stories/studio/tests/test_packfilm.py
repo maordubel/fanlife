@@ -42,6 +42,16 @@ class PackLane(unittest.TestCase):
         self.assertEqual(specs[scenes[-1][0]]['type'], 'paper')           # the last line is the bookend
         self.assertIn('cta', specs)
 
+    def test_every_owner_picture_and_card_appears(self):
+        p = pack.from_script_md(SAMPLE)
+        cards = {i: f'/x/graphics/{i + 1:02d}.svg' for i in range(11)}
+        photos = [{'file': f'/x/photo{i}.jpg'} for i in range(9)]
+        scenes, specs, notes = direct.plan(p, 'Atalanta', 'Valencia', None, None, photos, cards)
+        used = {v.get('card', '')[7:] for v in specs.values()} | {str(v.get('img', ''))[7:] for v in specs.values()}
+        self.assertTrue(all(c in used for c in cards.values()))
+        self.assertTrue(all(ph['file'] in used for ph in photos))
+        self.assertEqual(notes['missing_owner_pictures'], [])
+
 
 if __name__ == '__main__':
     unittest.main()

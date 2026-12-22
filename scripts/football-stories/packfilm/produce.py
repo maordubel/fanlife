@@ -49,17 +49,19 @@ def make(job_dir: Path, brief: dict, palette, log) -> dict:
     src = work / 'pack'; src.mkdir(exist_ok=True)
     p = detect(job_dir)
     (src / 'SCRIPT.md').write_text(_as_md(p))
+    graphics = _pack_graphics(job_dir, brief, src, log)   # the pack's own svg/png cards, by name
     club = getattr(palette, 'club_name', None) or brief.get('club_name') or brief.get('club_id', '').replace('-', ' ').title()
     opp = brief.get('opponent_name') or (brief.get('opponent') or '').replace('-', ' ').title() or _other_side(p, club)
     photos = []
     rows = json.loads((job_dir / 'drive-pack.json').read_text()).get('files', []) if (job_dir / 'drive-pack.json').exists() else []
     for r in rows:
-        if r.get('targeted') and r.get('photo'):
-            photos.append({'file': str(job_dir / 'drive-art' / r['file']), 'credit': 'Archive photo · owner pack'})
+        if r.get('targeted'):   # every picture in the owner's folder appears (owner, 22.12.2026) — photo or drawing
+            photos.append({'file': str(job_dir / 'drive-art' / r['file']), 'credit': 'Photo · owner pack' if r.get('photo') else 'Owner pack'})
     accent = getattr(palette, 'primary', None) or '#C8102E'
     colours = {'hero': accent, 'stand': accent, 'stand2': _darker(accent), 'mate': '#17150f', 'rival': '#f6f1e4'}
     r = direct.run(src, work, club, opp, _crest(brief.get('club_id')), _crest(brief.get('opponent')), accent,
-                   photos=photos, colours=colours, log=log)
+                   photos=photos, colours=colours, log=log,
+                   cards={i: graphics[Path(sc['asset']).name] for i, sc in enumerate(p['scenes']) if sc.get('asset') and Path(sc['asset']).name in graphics})
     from studio.hyperframes.render import hf_render
     pic = work / 'picture.mp4'
     hf_render(r['film'], pic, 30, log)
@@ -85,19 +87,44 @@ def make(job_dir: Path, brief: dict, palette, log) -> dict:
                                                   'tags': ['football stories', 'football history', club, opp, 'FanLife', 'European nights'],
                                                   'category': 'Sports', 'category_id': '17', 'default_language': 'en'}, ensure_ascii=False, indent=1))
     words_ok = ' '.join(s['voiceover'] for s in p['scenes']) == ' '.join(l['text'] for c in r['cues'] for l in c['lines'])
-    qa = {'ok': words_ok, 'checks': [{'name': "owner's script spoken verbatim", 'ok': words_ok, 'detail': f"{len(p['scenes'])} scenes"},
+    pics_ok = not r['missing_owner_pictures']
+    qa = {'ok': words_ok and pics_ok, 'checks': [{'name': "owner's script spoken verbatim", 'ok': words_ok, 'detail': f"{len(p['scenes'])} scenes"},
+                                     {'name': "every owner picture appears", 'ok': pics_ok, 'detail': ', '.join(r['missing_owner_pictures']) or f'{len(photos)} pictures, {len(graphics)} graphics'},
                                      {'name': 'pictures generated for this film', 'ok': True, 'detail': 'paper theatre plates in the club colours'}],
           'cannot_prove': ['archive rights: no archive photograph is used unless the owner supplied it'], 'rights': 'original',
           'render_minutes': None}
     (out / 'qa.json').write_text(json.dumps(qa, indent=1))
     (job_dir / 'voice.json').write_text(json.dumps({'provider': 'kokoro'}))
     log(f'Pack film: {r["total"]:.0f}s · verbatim={words_ok}')
-    return {'state': 'needs_review' if not words_ok else 'ready'}
+    return {'state': 'needs_review' if not (words_ok and pics_ok) else 'ready'}
 
 
 def _darker(h):
     h = h.lstrip('#'); r, g, b = (int(h[i:i + 2], 16) for i in (0, 2, 4))
     return '#%02x%02x%02x' % (int(r * .78), int(g * .78), int(b * .78))
+
+
+def _pack_graphics(job_dir: Path, brief: dict, dest: Path, log) -> dict:
+    """Download every file of the owner's selected Drive folder that the picture scan skips (svg cards, json), so the
+    pack's graphics reach the film. → {file name: local path}."""
+    out = {}
+    try:
+        from studio import drive_scan, drive_sync
+        import urllib.request
+        pinned = drive_scan.drive_id(brief.get('drive_folder'))
+        if not pinned:
+            return out
+        tree = drive_scan.live_tree(pinned, log, deadline_s=120, prefix=f'selected-{pinned}', strict=False)
+        for f in tree['files']:
+            if re.search(r'\.(svg|png|jpe?g|webp)$', f['name'], re.I):
+                p = dest / 'graphics' / f['name']; p.parent.mkdir(parents=True, exist_ok=True)
+                if not p.exists():
+                    with urllib.request.urlopen(drive_sync.URL.format(id=f['id']), timeout=120) as r:
+                        p.write_bytes(r.read())
+                out[f['name']] = str(p)
+    except Exception as e:  # noqa: BLE001 — reported; the qa check fails if a picture is then missing
+        log(f'Pack graphics: {type(e).__name__}: {e}')
+    return out
 
 
 def _ts(t):

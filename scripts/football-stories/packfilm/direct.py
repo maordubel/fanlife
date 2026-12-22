@@ -54,7 +54,7 @@ PLATE_RULES = [
     (r'empty|silence|supporters?|stands|seats|terraces|roar|applaud|nobody', 'seats_close'),
     (r'drove|shot\b|kick|answered|finished|player|performance', 'kick'),
 ]
-PLATES = ['empty_wide', 'kick', 'penalty', 'net_goal', 'header', 'matchball', 'bergamo', 'tunnel', 'empty_dark', 'seats_close']
+PLATES = ['empty_wide', 'kick', 'penalty', 'net_goal', 'header', 'matchball', 'bergamo', 'tunnel', 'empty_dark', 'seats_close', 'celebrate']
 
 
 def num(x: str) -> int:
@@ -118,7 +118,7 @@ def K(s, col='var(--red)'):
     return f'<div class="kick" style="color:{col}">{s}</div>'
 
 
-def plan(p: dict, club: str, opp: str, crest: str | None, opp_crest: str | None, photos: list[dict]) -> tuple[list, dict, dict]:
+def plan(p: dict, club: str, opp: str, crest: str | None, opp_crest: str | None, photos: list[dict], cards: dict | None = None) -> tuple[list, dict, dict]:
     """→ SCENES [(id, [lines])], specs {id: spec}, notes for the score (hits)."""
     scenes, specs, hits = [], {}, []
     last_pic = None
@@ -139,6 +139,13 @@ def plan(p: dict, club: str, opp: str, crest: str | None, opp_crest: str | None,
             m_ord = ORDGOAL.search(text)
             if re.search(r'goal|scored|strike|struck|net|equali|header|headed|lifted|lob', text, re.I):
                 hits.append(sid)
+            # the owner's graphic for this scene opens it, then lifts off as a card over the scene's moving picture
+            if hi == 0 and cards and si in cards:
+                specs[sid] = {'type': 'card', 'card': '__file:' + cards[si], 'img': '__plate:' + plate_for(text, last_pic),
+                              'credit': "Graphic: the owner's production pack", 'hold': 1.4 if k > 1 else 2.2, 'rot': -4 if k % 2 else 3,
+                              'origin': '86% 78%' if k % 2 else '14% 78%'}
+                last_pic = specs[sid]['img'][8:]
+                continue
             if si == n_scene - 1 and hi == len(shots) - 1:
                 last_line = lines[-1]
                 specs[sid] = {'type': 'paper', 'dark': True, 'img': '__plate:empty_wide', 'imgop': .25, 'align': 'center', 'pad': '240px 90px',
@@ -188,10 +195,20 @@ def plan(p: dict, club: str, opp: str, crest: str | None, opp_crest: str | None,
             specs[sid] = {'type': 'photo', 'img': '__plate:' + plate, 'credit': 'Illustration: FanLife paper theatre (Blender) · not an archive photograph',
                           'kb': ['in', 'left', 'up', 'right', 'out'][k % 5], 'title': E(title.upper()).replace(' ', '<br>', 1) if len(title) > 14 else E(title.upper()),
                           'kicker': E(kicker), 'size': 240 if len(title) < 10 else (180 if len(title) < 18 else 140)}
+    unused = [ph for ph in photos if ph['file'] not in used_photos]
+    slots = [sid for sid, _ in scenes if specs[sid]['type'] == 'photo' and str(specs[sid]['img']).startswith('__plate:')] + \
+            [sid for sid, _ in scenes if specs[sid]['type'] == 'paper' and sid != scenes[-1][0]]
+    for ph, sid in zip(unused, slots):
+        sp = specs[sid]
+        title = sp.get('title') or (proper(' '.join(dict(scenes)[sid])) or '').upper()
+        specs[sid] = {'type': 'photo', 'img': '__file:' + ph['file'], 'credit': ph.get('credit') or 'Photo · owner pack', 'kb': 'in',
+                      'title': title, 'kicker': sp.get('kicker', ''), 'size': sp.get('size', 180), 'pos': ph.get('pos', '50% 40%')}
+        used_photos.add(ph['file'])
+    notes_missing = [ph['file'] for ph in photos if ph['file'] not in used_photos]
     specs['cta'] = {'type': 'paper', 'align': 'center', 'pad': '230px 100px', 'rows': [
         (K('SHARE · COMMENT · SUBSCRIBE'), 0, ''), (T('SEND IT TO THE ONE<br>WHO REMEMBERS<br>THIS NIGHT', 120, 'var(--ink)'), 0, ''),
         (T('WHICH NIGHT DOES YOUR CLUB STILL TALK ABOUT? 👇', 52, 'var(--paper)', 'background:var(--red);display:inline-block;padding:8px 22px'), 0, 'margin-top:30px')]}
-    return scenes, specs, {'hits': hits}
+    return scenes, specs, {'hits': hits, 'missing_owner_pictures': notes_missing}
 
 
 def voice(scenes, out: Path, say: dict, pace: dict, slow_after: set) -> tuple[Path, Path]:
@@ -237,13 +254,22 @@ def srt(cues, path: Path, vtt=False):
 
 
 def run(pack_dir: Path, out: Path, club: str, opp: str, crest: str | None, opp_crest: str | None, accent: str,
-        plates_dir: Path | None = None, photos: list[dict] | None = None, colours: dict | None = None, log=print) -> dict:
+        plates_dir: Path | None = None, photos: list[dict] | None = None, colours: dict | None = None, log=print,
+        cards: dict | None = None) -> dict:
     out.mkdir(parents=True, exist_ok=True)
     p = PACK.find(PACK.read_folder(pack_dir))
     if not p:
         raise ValueError('No production pack (SCRIPT.md with **Voiceover:** or scenes.json) in ' + str(pack_dir))
     log(f'Pack: "{p["title"]}" · {len(p["scenes"])} scenes · {sum(len(s["voiceover"].split()) for s in p["scenes"])} words, spoken verbatim')
-    scenes, specs, notes = plan(p, club, opp, crest, opp_crest, photos or [])
+    if cards is None:   # the pack's own graphics, by each scene's "Graphic:" line (svg/png beside the script)
+        cards = {}
+        for i, sc in enumerate(p['scenes']):
+            a = sc.get('asset')
+            if a and (Path(pack_dir) / a).exists():
+                cards[i] = str(Path(pack_dir) / a)
+    scenes, specs, notes = plan(p, club, opp, crest, opp_crest, photos or [], cards)
+    if notes['missing_owner_pictures']:
+        log('Owner pictures without a shot: ' + ', '.join(notes['missing_owner_pictures']))
     from structures import PACE
     pace = PACE['owner_cut']
     first_of_scene = set()
@@ -260,6 +286,18 @@ def run(pack_dir: Path, out: Path, club: str, opp: str, crest: str | None, opp_c
     need = sorted({v['img'][8:] for v in specs.values() if str(v.get('img', '')).startswith('__plate:')} | {'empty_wide'})
     pdir = plates_dir or (out / 'plates')
     render_plates(need, pdir, colours or {}, log)
+    hero, seen = [], set()
+    for sid, _ in scenes:
+        v = specs.get(sid, {})
+        if v.get('type') in ('photo', 'card') and str(v.get('img', '')).startswith('__plate:') and v['img'][8:] not in seen:
+            seen.add(v['img'][8:]); hero.append(v['img'][8:])
+    clips = render_clips(hero[:int(os.environ.get('PACK_CLIPS', '4'))], pdir, colours or {}, log)
+    for sid, v in specs.items():
+        n = str(v.get('img', ''))[8:] if str(v.get('img', '')).startswith('__plate:') else None
+        if n in clips:
+            v['clip'] = '__clip:' + n
+            if v['type'] == 'photo':
+                v['type'] = 'film'
     film = out / 'film'
     if film.exists():
         shutil.rmtree(film)
@@ -275,7 +313,7 @@ def run(pack_dir: Path, out: Path, club: str, opp: str, crest: str | None, opp_c
         if c and (REPO / 'public/universe-crests' / f'{c}.png').exists():
             shutil.copy(REPO / 'public/universe-crests' / f'{c}.png', A / f'{c}.png')
     for sid, sp in specs.items():
-        for key in ('img',):
+        for key in ('img', 'card'):
             v = sp.get(key)
             if isinstance(v, str) and v.startswith('__plate:'):
                 name = v[8:] + '.jpg'
@@ -283,8 +321,16 @@ def run(pack_dir: Path, out: Path, club: str, opp: str, crest: str | None, opp_c
                     _jpg(pdir / 'post' / (v[8:] + '.png'), A / name)
                 sp[key] = name
             elif isinstance(v, str) and v.startswith('__file:'):
-                src = Path(v[7:]); name = 'p_' + re.sub(r'[^A-Za-z0-9]+', '', src.stem)[:24] + '.jpg'
-                _jpg(src, A / name); sp[key] = name
+                src = Path(v[7:])
+                if src.suffix.lower() == '.svg':
+                    name = 'g_' + re.sub(r'[^A-Za-z0-9]+', '', src.stem)[:24] + '.svg'; shutil.copy(src, A / name)
+                else:
+                    name = 'p_' + re.sub(r'[^A-Za-z0-9]+', '', src.stem)[:24] + '.jpg'; _jpg(src, A / name)
+                sp[key] = name
+        if str(sp.get('clip', '')).startswith('__clip:'):
+            n = sp['clip'][7:]
+            shutil.copy(clips[n][0], A / f'{n}.mp4'); _jpg(clips[n][1], A / f'{n}_last.jpg')
+            sp['clip'] = f'{n}.mp4'; sp['img'] = f'{n}_last.jpg'
         for key in ('ca', 'cb'):
             if sp.get(key):
                 sp[key] = sp[key] + '.png'
@@ -305,7 +351,7 @@ def run(pack_dir: Path, out: Path, club: str, opp: str, crest: str | None, opp_c
     subprocess.run([sys.executable, str(HERE / 'score.py'), str(out), str(out / 'mcues.json')], check=True)
     gen.build(str(cues_p), specs, str(film), str(vo), str(out / 'score.wav'), meta)
     log('Edit: ' + str(film / 'index.html'))
-    return {'pack': p, 'cues': cues, 'total': total, 'film': film}
+    return {'pack': p, 'cues': cues, 'total': total, 'film': film, 'missing_owner_pictures': notes['missing_owner_pictures']}
 
 
 def _jpg(src: Path, dst: Path):
@@ -317,15 +363,37 @@ def render_plates(names, pdir: Path, colours: dict, log):
     pdir.mkdir(parents=True, exist_ok=True); (pdir / 'post').mkdir(exist_ok=True)
     py = os.environ.get('BLENDER_PY') or _blender_python(log)
     env = {**os.environ, 'PLATES_COLOURS': json.dumps(colours)}
-    W, H, S = os.environ.get('PLATES_SIZE', '1600x900x16').split('x')
+    W, H, S = os.environ.get('PLATES_SIZE', '1920x1080x20').split('x')
     for n in names:
         if (pdir / f'{n}.png').exists():
             continue
-        r = subprocess.run([py, str(HERE / 'plates.py'), n, str(pdir / f'{n}.png'), W, H, S], env=env, capture_output=True, text=True)
+        r = subprocess.run([py, str(HERE / 'stage.py'), n, str(pdir / f'{n}.png'), W, H, S], env=env, capture_output=True, text=True)
         if r.returncode or not (pdir / f'{n}.png').exists():
             raise RuntimeError(f'plate {n} did not render: {r.stderr[-400:]}')
         log(f'Plate: {n}')
     subprocess.run([sys.executable, str(HERE / 'post.py'), str(pdir), str(pdir / 'post')], check=True)
+
+
+def render_clips(names, pdir: Path, colours: dict, log, frames=96):
+    """Moving cameras for the hero shots (stage.py, 1280x720, 3.2 s): the clip plays, its last frame holds."""
+    py = os.environ.get('BLENDER_PY') or _blender_python(log)
+    env = {**os.environ, 'PLATES_COLOURS': json.dumps(colours)}
+    done = {}
+    for n in names:
+        mp4 = pdir / f'{n}.mp4'
+        if not mp4.exists():
+            fr = pdir / f'frames_{n}'
+            r = subprocess.run([py, str(HERE / 'stage.py'), n, str(fr), '1280', '720', '8', f'--frames={frames}'], env=env, capture_output=True, text=True)
+            if r.returncode:
+                log(f'Clip {n} did not render; the still holds'); continue
+            subprocess.run(['ffmpeg', '-y', '-v', 'error', '-framerate', '30', '-i', str(fr / '%04d.png'), '-c:v', 'libx264', '-crf', '17',
+                            '-pix_fmt', 'yuv420p', str(mp4)], check=True)
+            shutil.rmtree(fr, ignore_errors=True)
+        last = pdir / f'{n}_last.jpg'
+        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-sseof', '-0.1', '-i', str(mp4), '-frames:v', '1', '-vf', 'scale=1920:1080', str(last)], check=True)
+        done[n] = (mp4, last)
+        log(f'Clip: {n}')
+    return done
 
 
 def _blender_python(log) -> str:

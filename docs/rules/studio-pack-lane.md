@@ -8,3 +8,14 @@ Owner, 22.12.2026, after the studio turned his Atalanta–Valencia 2020 pack int
 - Sound: `packfilm/score.py` writes an original score (felt piano, pulse where the story turns) and the ball strikes, nets and whistles; no crowd roar unless the pack asks.
 - The look is the directors' room `papercut` (PAPER THEATRE); the structure `owner_cut`.
 - The blender-skills set (github.com/arjun988/blender-skills, MIT) is installed in `.claude/skills` for plate work; `asset-optimization` is renamed `blender-asset-optimization` to keep the existing skill.
+
+## Every owner picture appears (owner, 22.12.2026)
+
+"Every picture I upload to Drive must appear, smartly combined with the animation." In every lane:
+- the pack lane: each scene's own graphic (the pack's `Graphic:` line, svg or png) opens its scene full frame and lifts off as a printed card over the scene's moving picture (`ultras/devices2.py` `card`); every other picture in his folder is given a shot (`direct.plan`), and qa.json fails "every owner picture appears" if one is left out — the film then waits for review instead of being ready;
+- the DOCU lane already marks every picture of a selected Drive folder required (`media_assets.require_file`); keep it so;
+- hand-made films (the directors' room, story films, WALLCHART): the producer lists the owner's files and ticks each against the specs before rendering.
+
+Real pictures connect the story to reality: when the owner's folder has none, the producer adds licensed photographs of the real people and places (Wikimedia Commons, CC/PD, credited on screen and in the description) before any generated picture. Agency or UEFA match photos are never used without a licence.
+
+The animation (`packfilm/stage.py`): a properly built night stadium (mown grass, seats with backs and aisles, roof, ad boards, floodlight banks), rounded 3D players in the club's colours, and a camera move on every hero shot (clips rendered in Actions; the last frame holds under the rest of the shot).
