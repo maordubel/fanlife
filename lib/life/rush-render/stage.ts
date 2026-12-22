@@ -19,6 +19,7 @@ import {UnrealBloomPass} from 'three/examples/jsm/postprocessing/UnrealBloomPass
 import {ShaderPass} from 'three/examples/jsm/postprocessing/ShaderPass.js'
 import {OutputPass} from 'three/examples/jsm/postprocessing/OutputPass.js'
 import {SMAAPass} from 'three/examples/jsm/postprocessing/SMAAPass.js'
+import {phoneEdges} from './look/edges'
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
 import {carAt, walkerAt, type Level, type Look, type PickupKind} from '@/lib/life/rush/level'
@@ -1330,11 +1331,11 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   const bloom = lite || pilotCity ? null : new UnrealBloomPass(new THREE.Vector2(256, 256), bloomBase, dusk ? 0.5 : 0.6, dusk ? 1.05 : night ? 0.9 : 1.1)
   if (bloom) composer.addPass(bloom)
   const grade = new ShaderPass({
-    uniforms: {uHalo: {value: 0}, uCity: {value: realCity ? 1 : 0}, tDiffuse: {value: null}, uTime: {value: 0}, uSpeed: {value: 0}, uHeart: {value: 0}, uFlash: {value: 0}, uTint: {value: C(skin.p)}, uAspect: {value: 1}, uNight: {value: dusk ? 0.55 : night ? 1 : 0}, uClose: {value: 0}, uWarm: {value: 0}, uFocus: {value: 0},
+    uniforms: {uGrain: {value: lite ? 0 : 1}, uHalo: {value: 0}, uCity: {value: realCity ? 1 : 0}, tDiffuse: {value: null}, uTime: {value: 0}, uSpeed: {value: 0}, uHeart: {value: 0}, uFlash: {value: 0}, uTint: {value: C(skin.p)}, uAspect: {value: 1}, uNight: {value: dusk ? 0.55 : night ? 1 : 0}, uClose: {value: 0}, uWarm: {value: 0}, uFocus: {value: 0},
       // the grade of the street's years, measured off THE WORKER's plates of the same places (lib/life/hood/era.ts → eraGrade)
       uEraWarm: {value: level.hood ? eraGrade(level.hood.year).warm : 1}, uEraSat: {value: level.hood ? eraGrade(level.hood.year).sat : 1}, uEraLift: {value: level.hood ? eraGrade(level.hood.year).lift : 0}, uEraCon: {value: level.hood ? eraGrade(level.hood.year).con : 1}},
     vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-    fragmentShader: `uniform sampler2D tDiffuse; uniform float uHalo,uCity,uTime,uSpeed,uFlash,uAspect,uHeart,uNight,uClose,uWarm,uFocus,uEraWarm,uEraSat,uEraLift,uEraCon; uniform vec3 uTint; varying vec2 vUv;
+    fragmentShader: `uniform sampler2D tDiffuse; uniform float uGrain,uHalo,uCity,uTime,uSpeed,uFlash,uAspect,uHeart,uNight,uClose,uWarm,uFocus,uEraWarm,uEraSat,uEraLift,uEraCon; uniform vec3 uTint; varying vec2 vUv;
       float h(float n){ return fract(sin(n)*43758.5453); }
       void main(){ vec2 p=vUv-.5; p.x*=uAspect; float r=length(p); vec2 dir=normalize(vUv-.5+1e-5);
         // a lens: a hair of colour fringing at the edge always, more at speed
@@ -1371,8 +1372,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
         float beat=pow(max(0.,sin(uTime*7.5)),6.)*uHeart;
         // the vignette: a real lens falls off at the corners; a close-up tightens it
         c*=mix(1.,1.-smoothstep(.3-beat*.15,1.12-uClose*.2,r),mix(.7,.29,uCity)+uHeart*.18+uClose*.1); c=mix(c,c*uTint*1.5,beat*.25*smoothstep(.3,.9,r));
-        // grain, finer in the light
-        c+=(h(dot(vUv,vec2(12.9898,78.233))+fract(uTime*7.))-.5)*mix(.035,.012,smoothstep(.0,.6,l))*(1.-.75*uCity);
+        // grain, finer in the light (none on a phone: at its drawing scale a grain is a whole pixel, and it reads as flicker)
+        c+=uGrain*(h(dot(vUv,vec2(12.9898,78.233))+fract(uTime*7.))-.5)*mix(.035,.012,smoothstep(.0,.6,l))*(1.-.75*uCity);
         c+=uFlash*vec3(.85,.9,1.); gl_FragColor=vec4(c,1.); }`,
   })
   composer.addPass(grade)
@@ -1381,6 +1382,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   // display colour, so the approved dusk grade and tone are untouched (rendering polish guide, 19.12.2026)
   const smaa = realCity && !lite ? new SMAAPass(1, 1) : null
   if (smaa) composer.addPass(smaa)
+  const edges = lite ? phoneEdges() : null
+  if (edges) composer.addPass(edges)
 
   /* ───────────── the day, and what a frame may cost ───────────── */
   // the hood's street turns with the clock (look/daylight.ts); a mission's own stage keeps the hour it was built for
@@ -1428,7 +1431,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     else if (fxTier > 0 && govMs < (pilotCity ? 17.2 : 17)) { setFx(fxTier - 1); govHold = 200 }
   }
   let fxTier = 0, shadowTick = 0
-  const setFx = (n: number) => { fxTier = n; if (smaa) smaa.enabled = n === 0; if (bloom) bloom.enabled = n < 2; renderer.shadowMap.autoUpdate = n < 3; if (n < 3) renderer.shadowMap.needsUpdate = true }
+  const setFx = (n: number) => { fxTier = n; if (smaa) smaa.enabled = n === 0; if (edges) edges.enabled = n < 2; if (bloom) bloom.enabled = n < 2; renderer.shadowMap.autoUpdate = n < 3; if (n < 3) renderer.shadowMap.needsUpdate = true }
 
   /* ───────────── the frame ───────────── */
   let heroWas: {x: number; z: number} | null = null

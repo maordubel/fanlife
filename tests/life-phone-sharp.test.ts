@@ -116,3 +116,19 @@ describe('LIFE · the phone picks its sharpness by its real speed', () => {
     expect(stage).toContain('const sharp = lite && realCity ? phoneCityLadder(')
   })
 })
+
+describe('smooth edges on a phone', () => {
+  it('measures its step off the picture it reads, at whatever scale the governor draws', async () => {
+    const {phoneEdges} = await import('@/lib/life/rush-render/look/edges')
+    const {WebGLRenderTarget} = await import('three')
+    const pass = phoneEdges(), steps: number[][] = []
+    const renderer = {setRenderTarget() {}, clear() {}, render() { const r = (pass.material as unknown as {uniforms: {resolution: {value: {x: number; y: number}}}}).uniforms.resolution.value; steps.push([1 / r.x, 1 / r.y]) }}
+    for (const [w, h] of [[663, 1435], [390, 844]] as const) pass.render(renderer as never, new WebGLRenderTarget(w, h), new WebGLRenderTarget(w, h), 0, false)
+    expect(steps.map(s => s.map(Math.round))).toEqual([[663, 1435], [390, 844]])
+  })
+  it('is drawn on every phone, and a phone carries no grain', async () => {
+    const {readFileSync} = await import('node:fs'), src = readFileSync('lib/life/rush-render/stage.ts', 'utf8')
+    expect(src).toContain('const edges = lite ? phoneEdges() : null')
+    expect(src).toContain('uGrain: {value: lite ? 0 : 1}')
+  })
+})
