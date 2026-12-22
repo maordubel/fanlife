@@ -20,7 +20,7 @@ import {useHoldLane} from './card/bus'
 
 type W = (k: string, extra?: Record<string, string>) => string
 /** the beat being said, for the picture: whose lips, what his hands do, what the lens holds */
-export type Said = {who: string; beat: Beat; ix: number; staged: boolean; /** what he does with his own body as he answers */ act?: Act}
+export type Said = {who: string; beat: Beat; ix: number; staged: boolean; /** it carries the word that hits */ hit?: boolean; /** what he does with his own body as he answers */ act?: Act}
 
 const G = {fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round'} as const
 /** an answer he gives with his body: a hand held out, two hands together, a nod, a closed mouth, his back */
@@ -76,7 +76,7 @@ export function Talk({auto = false, narration = false, portrait, face, node, nam
   const passEl = useRef<HTMLDivElement>(null), pickRef = useRef(pick); pickRef.current = pick
   useEffect(() => {
     const b = beats[ix]; if (!b) { fn.current.onSaid?.(null); return }
-    fn.current.onSaid?.({who: b.who, beat: b, ix: answer ? 100 + ix : ix, staged: !!staged, act: answer?.act})
+    fn.current.onSaid?.({who: b.who, beat: b, ix: answer ? 100 + ix : ix, staged: !!staged, act: answer?.act, hit: b.as !== 'chant' && b.as !== 'aside' && fn.current.say(b).includes('*')})
     let raf = 0, was = performance.now(), t = 0, waited = 0, lips = false
     const text = fn.current.say(b), full = paceMs(text, b), len = nextIn(text, b, beats[ix + 1]), mouth = b.as !== 'aside' && b.as !== 'thought' && b.as !== 'chant' && b.as !== 'radio'
     const frame = (now: number) => {

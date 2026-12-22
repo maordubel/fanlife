@@ -27,7 +27,7 @@ export type Prop = 'ticket' | 'scarf' | 'radio' | 'coin' | 'ball'
 export type Act = 'nod' | 'silent' | 'give' | 'clap' | 'walk'
 
 export const SPEECH = {/** words in one bubble */ words: 8, /** and characters: two short lines at 390 px */ chars: 46, /** words of an answer */ answer: 6, /** a held finger */ fast: 3.2, holdMs: 260,
-  base: 420, perWord: 225, full: 170, min: 820, max: 2900, /** the next voice comes in at this part of the line it talks over */ over: 0.5, /** a line that is cut off */ cut: 0.72, /** the lips move for this part of the beat */ lips: 0.74, /** a group of words lands after the one before */ groupMs: 95, group: 3} as const
+  base: 420, /** a breath held at “…” inside a line: what comes after it lands late */ held: 420, perWord: 225, full: 170, min: 820, max: 2900, /** the next voice comes in at this part of the line it talks over */ over: 0.5, /** a line that is cut off */ cut: 0.72, /** the lips move for this part of the beat */ lips: 0.74, /** a group of words lands after the one before */ groupMs: 95, group: 3} as const
 
 const HARD = /\*([^*]+)\*/g
 export const plain = (s: string): string => s.replace(HARD, '$1')
@@ -36,7 +36,16 @@ export const unquote = (s: string): string => s.replace(/[“”"«»]/g, '').re
 export const wordsOf = (s: string): number => plain(s).split(/\s+/).filter(w => /[\p{L}\p{N}]/u.test(w)).length
 export const fits = (s: string): boolean => wordsOf(s) <= SPEECH.words && plain(s).length <= SPEECH.chars
 
-/** a long line as beats: by its sentences, then its commas and dashes, then its middle; never over the limit, no word lost */
+/** little words nobody stops on: a break never comes after one (an article, a preposition, a conjunction, “your”, “is”) */
+const LEANS = new Set(('a an the of in on at to by for with from into onto over under between behind before after without against through and or but nor so if as than that who which when while because until where what how my your his her its our their this these those every some any no not is are was were be been have has had do does did will would can could should may might must i you he she it we they '
+  + 'את של על אל עם בלי בין לפני אחרי מול ליד תחת מעל כמו כי אם או אבל גם רק לא אין יש זה זאת הוא היא אני אתה הם מה מי איך כל עד כבר הכי יותר '
+  + 'ο η το οι τα του της των τον την τους τις ένας μια ένα σε στο στη στον στην στα στις στους με από για χωρίς πριν μετά και ή αλλά ότι που πως αν να θα δεν μην είναι ήταν μου σου μας σας όπως σαν κάθε').split(' '))
+/** words that open a new breath: a break may come before one */
+const OPENS = new Set('and but or so because when while if until before after where who that which with without from into in on at to for like between behind than as כי אבל או אם כש עד עם בלי לפני אחרי בין ליד מול כמו על και αλλά ή γιατί όταν αν που να με χωρίς από σε στο στη στον στην πριν μετά για σαν'.split(' '))
+const CLOSERS = /^(?:it|you|they|this|that|these|those|is|was|not|can|do|did|does|all|any|some|how|what|אותי|אתה|אני|זה|לא|יש|אין|יותר|כבר|הוא|היא|הם|אותך)$/
+const bare = (w: string): string => w.toLowerCase().replace(/[^\p{L}\p{N}’']/gu, '')
+/** a long line as beats: by its sentences, then its commas and dashes, then where a person would breathe; no word lost. A line with no
+ *  such place is said whole, a word or two over the limit, sooner than broken on a preposition (the audit lists it for its rewrite) */
 export function splitLine(text: string): string[] {
   const t = text.trim(); if (!t) return []
   const out: string[] = []
@@ -44,10 +53,17 @@ export function splitLine(text: string): string[] {
     if (fits(s)) return [s]
     const mid = s.length / 2
     let at = -1, best = Infinity
-    const seek = (re: RegExp, cost: number) => { for (const m of s.matchAll(re)) { const i = m.index! + m[0].length; if (i < 3 || i > s.length - 3) continue; const c = Math.abs(i - mid) + cost; if (c < best) { best = c; at = i } } }
-    seek(/[,;:]\s+|\s[–—-]\s+/g, 0); if (at < 0 || best > mid * 0.7) seek(/\s+/g, mid * 0.35)
+    for (const m of s.matchAll(/\s+(?:[–—-]\s+)?/g)) {
+      const i = m.index! + m[0].length, left = s.slice(0, m.index!), was = left.split(/\s+/).pop()!, now = s.slice(i).split(/\s+/)[0]!
+      if (wordsOf(left) < 2 || wordsOf(s.slice(i)) < 2) continue
+      const stop = /[,;:]$/.test(was) || m[0].trim() !== '', opens = OPENS.has(bare(now)) || /^(?:וה|ומ|ול|וש|כש|שה|של|ש|ו)[א-ת]{2}/.test(now)
+      // (“…be you / who decides”: a name or a “you” may close a breath when a new one opens)
+      if (!stop && LEANS.has(bare(was)) && !(opens && CLOSERS.test(bare(was)))) continue
+      const c = Math.abs(i - mid) + (stop ? 0 : opens ? mid * 0.35 : mid * 0.95)
+      if (c < best) { best = c; at = i }
+    }
     if (at < 0) return [s]
-    return [...cut(s.slice(0, at).trim()), ...cut(s.slice(at).trim())]
+    return [...cut(s.slice(0, at).replace(/\s+[–—-]?\s*$/, m => /[–—-]/.test(m) ? m.trimEnd() : '')), ...cut(s.slice(at).trim())]
   }
   for (const s of t.split(/(?<=[.!?…;·])\s+/u)) for (const p of cut(s)) {
     const last = out[out.length - 1]
@@ -58,7 +74,7 @@ export function splitLine(text: string): string[] {
 }
 
 /** how a line that is not staged yet is said: the teller's low words, a short cry, or plain talk */
-export const voiceOf = (who: string, s: string): Voice => who === 'n' ? 'aside' : /!$/.test(s) && wordsOf(s) <= 5 ? 'shout' : 'talk'
+export const voiceOf = (who: string, s: string): Voice => who === 'n' ? 'aside' : /!$/.test(s) && wordsOf(s) <= 5 ? 'shout' : /^(…|\.\.\.|\(|p+sst|sh+h)/i.test(s) ? 'whisper' : 'talk'
 
 /** a plain line of the script as beats */
 export const beatsOf = (who: string, text: string): Beat[] => splitLine(unquote(text)).map(s => ({who, text: s, as: voiceOf(who, s)}))
@@ -102,4 +118,10 @@ export function groupsOf(text: string): Word[][] {
   }
   shut()
   return out
+}
+
+/** when each group lands, in ms from the bubble's own start: a breath after the one before, a held one after “…” */
+export function landsAt(groups: readonly Word[][]): number[] {
+  let t = 40
+  return groups.map((g, i) => { if (i) { t += SPEECH.groupMs; const was = groups[i - 1]!.at(-1)!.at(-1)!.t; if (/(?:…|\.\.\.)$/.test(was)) t += SPEECH.held } return t })
 }

@@ -11,7 +11,9 @@ import {ANSWERS, PASSES, STAGED, STAND_TALKS} from '@/lib/life/hood/speech/stage
 import {backlog} from '@/lib/life/hood/speech/audit'
 import {beatsOf, fits, groupsOf, onGlass, paceMs, plain, runMs, SPEECH, splitLine, wordsOf} from '@/lib/life/hood/speech/speech'
 import {balloon, headRect, place, type Mouth, type Rect} from '@/lib/life/hood/speech/balloon'
-import {LINE_AT, lineHere, saidHere, spotOf, TALK_AT} from '@/lib/life/hood/speech/where'
+import {cutTo, type Lens} from '@/lib/life/hood/speech/view'
+import {sceneOf, seen, tellerSays} from '@/lib/life/hood/speech/teller'
+import {saidHere, spotOf, TALK_AT} from '@/lib/life/hood/speech/where'
 import {setWorker, WORKER_PLACES, workerFor} from '@/lib/life/hood/story/drama/worker'
 import {ROOMS} from '@/lib/life/hood/places/home'
 import {ourSide, talkView} from '@/lib/life/hood/speech/view'
@@ -86,11 +88,31 @@ describe('LIFE · speech: the bubble', () => {
     expect(dad.slot).toBe('dock-l'); expect(dad.x).toBe(12); expect(me.slot).toBe('dock-r'); expect(place({mouth: {x: 520, y: 300, r: 20}, size, view, safe, heads: []}).slot).toBe('dock-r')
   })
   it('its tail points at the mouth', () => { const m = {x: 200, y: 420, r: 26}, p = place({mouth: m, size: {w: 160, h: 60}, view, safe, heads: [m]}); expect(p.slot).toBe('top'); expect(Math.abs(p.tail.ang)).toBeLessThan(0.2); expect(p.y + 60).toBeLessThan(m.y - m.r) })
-  it('the armchair is not told of on the pavement: a parent\'s talk drops the teller\'s room when he is not in it', () => {
-    const FURNITURE = /armchair|kitchen|ashtray|fridge|living room|on the bed|hallway|counter|transistor on|laundry basket/i
-    for (const [c, t] of Object.entries(DATA.talks)) if (t.giver === 'dad' || t.giver === 'rachel') for (const b of t.b) for (const [who, k] of b.lines ?? []) if (who === 'n' && !/on the line/.test(DATA.words[k] ?? '') && FURNITURE.test(DATA.words[k] ?? '')) expect(LINE_AT[k], `${c}: ${DATA.words[k]}`).toBeTruthy()
-    for (const k of Object.keys(LINE_AT)) expect(DATA.words[k], k).toBeTruthy()
-    expect(lineHere('wk.kobi-morning|b7|l0', null)).toBe(false); expect(lineHere('wk.kobi-morning|b7|l0', 'living')).toBe(true)
+  it('the teller is silent about what the picture shows, whoever is talking: no room he is not in, no hands, one line a scene', () => {
+    const word = (k: string) => DATA.words[k] ?? '', ROOMS = /armchair|kitchen|ashtray|fridge|living room|on the bed|hallway|classroom|turnstile|on the bus|airport|the platform/i
+    let kept = 0, waits = 0
+    for (const [c, t] of Object.entries(DATA.talks)) for (const b of t.b) {
+      const all = b.lines ?? [], out = tellerSays(all, word, null), told = out.filter(([w, k]) => w === 'n' && !/^[“"]|fictional/.test(word(k)))
+      expect(out.filter(([w]) => w !== 'n'), c).toEqual(all.filter(([w]) => w !== 'n'))
+      if (!all.some(([w]) => w !== 'n')) { waits += all.some(([, k]) => sceneOf(word(k)) !== undefined) ? 1 : 0; continue }
+      expect(told.length, c).toBeLessThanOrEqual(1); kept += told.length
+      for (const [, k] of told) expect(ROOMS.test(word(k)), `${c}: ${word(k)}`).toBe(false)
+    }
+    // the scenes nobody speaks in that tell of another place: the list to rewrite, and it only gets shorter
+    expect(kept).toBeGreaterThan(20); expect(waits).toBeLessThanOrEqual(113)
+    const chair = 'wk.kobi-morning|b7|l0', talk = [['n', chair], ['dad', 'x']] as const
+    expect(tellerSays(talk, word, null)).toEqual([['dad', 'x']]); expect(seen('He folds the paper in half.')).toBe(true); expect(seen('She takes something out of her purse, puts it in your palm.')).toBe(false)
+  })
+  it('a line breaks where a person breathes, never on a preposition', () => {
+    expect(splitLine("You'd vanish between people's legs in two seconds.")).toEqual(["You'd vanish between people's legs", 'in two seconds.'])
+    expect(splitLine('He stubs the cigarette out in the ashtray and rests the paper on his knee.')).toEqual(['He stubs the cigarette out in the ashtray', 'and rests the paper on his knee.'])
+    for (const t of Object.values(DATA.words)) { const ps = splitLine(t); ps.slice(0, -1).forEach(p => expect(p, t).not.toMatch(/(^|\s)(the|a|an|of|in|to|with|between|and|your|his|her)$/i)) }
+  })
+  it('the lens holds a face for two beats before it cuts, and an outside voice never moves it', () => {
+    const run = (ws: ('hero' | 'other' | null)[]) => { let l: Lens | null = null; return ws.map((w, i) => (l = cutTo(l, `b${i}`, w)).on) }
+    expect(run(['other', 'hero', 'other', 'hero', 'hero', 'other'])).toEqual(['other', 'other', 'other', 'hero', 'hero', 'other'])
+    expect(run(['hero', null, null])).toEqual(['hero', 'hero', 'hero'])
+    const l = cutTo(null, 'a', 'hero'); expect(cutTo(l, 'a', 'other')).toBe(l)
   })
   it('beside a second face a wide line goes to his chest or his side, never loose at the top of the picture', () => {
     const m = {x: 128, y: 470, r: 34}, o = {x: 262, y: 366, r: 38}, p = place({mouth: m, size: {w: 220, h: 46}, view, safe, heads: [m, o], hero: true})

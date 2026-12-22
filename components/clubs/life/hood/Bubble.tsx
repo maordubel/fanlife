@@ -3,7 +3,7 @@
  *  place comes from outside, as a transform on the two refs; nothing here measures or moves in a frame. */
 import {memo, useLayoutEffect, useMemo, useRef, useState, type CSSProperties} from 'react'
 import {balloon, TAIL} from '@/lib/life/hood/speech/balloon'
-import {groupsOf, SPEECH, type Prop, type Voice} from '@/lib/life/hood/speech/speech'
+import {groupsOf, landsAt, wordsOf, type Prop, type Voice} from '@/lib/life/hood/speech/speech'
 import css from './talk.module.css'
 
 const S = {fill: 'none', stroke: 'currentColor', strokeWidth: 2.4, strokeLinecap: 'round', strokeLinejoin: 'round'} as const
@@ -28,11 +28,12 @@ export const Bubble = memo(function Bubble({id, text, voice, ink, name, face, pr
     read(); let live = true; void document.fonts?.ready.then(() => { if (live) read() })
     return () => { live = false }
   }, [text, name, face])
-  const words = groups.map((g, i) => <span key={i} className={css.group} style={{'--g': i} as CSSProperties}>{g.map((w, k) => <span key={k}><span className={css.word}>{w.map((p, j) => p.hard ? <b key={j}>{p.t}</b> : <span key={j}>{p.t}</span>)}</span>{' '}</span>)}</span>)
+  const lands = useMemo(() => landsAt(groups), [groups])
+  const words = groups.map((g, i) => <span key={i} className={css.group} style={{'--g': i, '--at': lands[i] + 'ms'} as CSSProperties}>{g.map((w, k) => <span key={k}><span className={css.word}>{w.map((p, j) => p.hard ? <b key={j}>{p.t}</b> : <span key={j}>{p.t}</span>)}</span>{' '}</span>)}</span>)
   if (voice === 'chant') return <div ref={root} className={css.chant} data-loud={loud ?? 2} data-beat={id} aria-hidden="true"><p>{words}</p></div>
   const d = size.w ? balloon(voice, size.w, size.h, seed) : '', t = voice === 'aside' || voice === 'thought' ? null : TAIL[voice]
   return (
-    <div ref={root} className={css.bubble} data-voice={voice} data-ink={ink} data-cut={cut} data-beat={id} data-docked={!!face} aria-hidden="true" style={{'--last': groups.length * SPEECH.groupMs + 'ms'} as CSSProperties}>
+    <div ref={root} className={css.bubble} data-voice={voice} data-ink={ink} data-cut={cut} data-beat={id} data-docked={!!face} data-short={wordsOf(text) <= 2} aria-hidden="true" style={{'--last': (lands.at(-1) ?? 0) + 95 + 'ms'} as CSSProperties}>
       <div className={css.pop}>
         {face && <span className={css.face}><img src={face} alt="" decoding="async" /></span>}
         <div ref={box} className={css.words}>

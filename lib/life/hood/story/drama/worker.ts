@@ -11,7 +11,8 @@
  */
 import type {Cond, Effect, StoryState} from '../types'
 import type {ActId} from '../script/types'
-import {lineHere, placeKey, saidHere, spotOf} from '../../speech/where'
+import {tellerSays} from '../../speech/teller'
+import {placeKey, saidHere, spotOf} from '../../speech/where'
 import type {DChoice, DLine, Drama, Presence} from './types'
 
 export const WORKER_CLUB = 'hapoel-tel-aviv'
@@ -145,12 +146,12 @@ export const WORKER_NOTE_WORDS: Readonly<Record<string, string>> = {
 }
 /** a conversation's branch as a drama: lines with their speakers, the choices that hold now, a choice's toasts as the
  * picture's own lines after it. `openFx`: what the branch itself leaves (and that it was lived), landed on opening. */
-export function workerDrama(conv: string, branch: number, s: S, /** the room of the flat he is in, null in the street; left out: every line */ room?: string | null): (Drama & {openFx: Effect[]; openNext?: string; openAct?: ActId}) | null {
+export function workerDrama(conv: string, branch: number, s: S, /** where he is (the flat's room, a place's id, null in the street): the teller says only what that picture does not; left out: every line */ here?: string | null): (Drama & {openFx: Effect[]; openNext?: string; openAct?: ActId}) | null {
   const t = DATA?.talks[conv], b = t?.b[branch]
   if (!t || !b) return null
   const id = workerDramaId(conv, branch)
-  const all = b.lines ?? [], here = room === undefined ? all : all.filter(([, k]) => lineHere(k, room))
-  const lines: DLine[] = (here.length ? here : all).map(([w, key]) => ({who: w, text: '', key}))
+  const all = b.lines ?? [], said = here === undefined ? all : tellerSays(all, k => DATA!.words[k] ?? '', here)
+  const lines: DLine[] = said.map(([w, key]) => ({who: w, text: '', key}))
   for (const k of b.toasts ?? []) lines.push({who: 'n', text: '', key: k})
   const choices: DChoice[] = (b.choices ?? []).filter(c => wkHolds(c.when, s)).map(c => ({
     id: c.id, label: '', key: c.key, note: '', noteKey: noteOf(c.fx, c.pres), fx: own(c.fx, s), aff: 0, trust: 0,

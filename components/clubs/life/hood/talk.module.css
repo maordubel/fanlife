@@ -15,7 +15,7 @@
 .bubble { --fill: var(--lg-paper); --edge: var(--lg-ink); --word: var(--lg-ink); --hard: var(--lg-paper-accent, var(--lg-ink)); --w: 2.25; }
 .bubble[data-ink='side'] { --edge: var(--lg-club); }
 .bubble[data-ink='hero'] { --fill: var(--lg-club); --edge: var(--lg-paper); --word: var(--lg-on-hot, var(--lg-on-accent)); --hard: var(--lg-on-hot, var(--lg-on-accent)); }
-.pop { position: relative; display: flex; align-items: center; gap: 0; transform-origin: 50% 100%; animation: pop .24s cubic-bezier(.2, 1.5, .4, 1) both; filter: drop-shadow(0 6px 10px color-mix(in srgb, var(--life-scene-black) 34%, transparent)); }
+.pop { position: relative; display: flex; align-items: center; gap: 0; transform-origin: 50% 100%; animation: pop .15s cubic-bezier(.2, 1.5, .4, 1) both; filter: drop-shadow(0 6px 10px color-mix(in srgb, var(--life-scene-black) 34%, transparent)); }
 .bubble[data-slot='top-l'] .pop { transform-origin: 86% 100%; } .bubble[data-slot='top-r'] .pop { transform-origin: 14% 100%; }
 .bubble[data-slot='left'] .pop, .bubble[data-slot='dock-r'] .pop { transform-origin: 100% 60%; } .bubble[data-slot='right'] .pop, .bubble[data-slot='dock-l'] .pop { transform-origin: 0 60%; }
 .shape { position: absolute; inset-block-start: 0; left: 0; overflow: visible; pointer-events: none; }
@@ -26,9 +26,9 @@
 .words p { position: relative; }
 .words p, .chant p { margin: 0; color: var(--word); font-family: var(--lg-body); font-weight: 600; font-size: var(--say); line-height: 1.2; text-align: center; text-wrap: balance; flex: 1; }
 .word { display: inline-block; white-space: nowrap; }
-.group { animation: land .15s var(--lg-ease) both; animation-delay: calc(var(--g) * 95ms + 40ms); }
-.word { animation: land .15s var(--lg-ease) both; animation-delay: calc(var(--g) * 95ms + 40ms); }
-.word b { display: inline-block; font-weight: 800; font-size: 1.14em; color: var(--hard); animation: hit .3s cubic-bezier(.2, 1.8, .4, 1) both; animation-delay: calc(var(--g) * 95ms + 40ms); }
+.group { animation: land .15s var(--lg-ease) both; animation-delay: var(--at, 40ms); }
+.word { animation: land .15s var(--lg-ease) both; animation-delay: var(--at, 40ms); }
+.word b { display: inline-block; font-weight: 800; font-size: 1.24em; color: var(--hard); animation: hit .3s cubic-bezier(.2, 1.8, .4, 1) both; animation-delay: var(--at, 40ms); }
 /* who it is, on a tag over the edge, the first time he is heard and whenever he is not in the picture */
 .name { position: absolute; inset-block-start: -13px; inset-inline-start: 14px; z-index: 1; padding: 3px 9px 2px; border-radius: 6px; background: var(--edge); color: var(--lg-paper); font-family: var(--lg-head); font-weight: var(--lg-head-w, 600); font-size: calc(.8125rem * var(--hud-scale, 1)); line-height: 1.2; white-space: nowrap; }
 .bubble[data-ink='side'] .name { color: var(--lg-on-hot, var(--lg-on-accent)); }
@@ -41,15 +41,18 @@
 /* cut off by the next one: knocked aside, still half there */
 .bubble[data-cut='true'] .pop { animation: knock .2s var(--lg-ease) both; }
 
+/* a word or two said plainly is worth more of the picture than a sentence */
+.bubble[data-short='true'][data-voice='talk'] p { font-size: calc(var(--say) * 1.22); }
+
 /* ───── the voices ───── */
 .bubble[data-voice='whisper'] { --fill: color-mix(in srgb, var(--lg-paper) 88%, transparent); --w: 1.75; }
 .bubble[data-voice='whisper'][data-ink='hero'] { --fill: color-mix(in srgb, var(--lg-club) 88%, var(--lg-ink)); }
 .bubble[data-voice='whisper'] .edge { stroke-dasharray: 1.5 6; }
 .bubble[data-voice='whisper'] .words { padding: 9px 15px 10px; }
-.bubble[data-voice='whisper'] p { font-weight: 500; font-size: calc(var(--say) * .9); }
+.bubble[data-voice='whisper'] p { font-weight: 500; font-size: calc(var(--say) * .84); }
 .bubble[data-voice='shout'] .words { padding: 16px 24px 17px; max-inline-size: min(17rem, 72vw); }
-.bubble[data-voice='shout'] p { font-family: var(--lg-head); font-weight: 700; font-size: calc(var(--say) * 1.28); line-height: 1.08; }
-.bubble[data-voice='shout'] .pop { animation: burst .32s cubic-bezier(.2, 1.7, .4, 1) both; }
+.bubble[data-voice='shout'] p { font-family: var(--lg-head); font-weight: 700; font-size: calc(var(--say) * 1.45); line-height: 1.05; }
+.bubble[data-voice='shout'] .pop { animation: burst .2s cubic-bezier(.2, 1.7, .4, 1) both; }
 .bubble[data-voice='shout'] .name { inset-block-start: -18px; }
 .bubble[data-voice='thought'] { --edge: transparent; --fill: color-mix(in srgb, var(--lg-paper) 93%, transparent); --word: var(--lg-ink); --hard: var(--lg-paper-accent, var(--lg-ink)); }
 .bubble[data-voice='thought'] p { font-weight: 500; font-size: calc(var(--say) * .97); }

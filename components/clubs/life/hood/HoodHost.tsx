@@ -753,7 +753,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
     dramaRef.current = {id: d.id, out: d.choices.length ? null : {fx: [], act: d.openAct ?? null, bridge: null, noteKey: '', night: null, drama: d.id, choice: '', ...(d.openNext ? {next: d.openNext} : {})}}; sayRef.current = null
     setTalk({script, id: script.start}); go({t: 'talk'}); window.setTimeout(persist, 0)
   }, [go, persist, setPlay, hooked])
-  const openWorker = useCallback((w: {conv: string; branch: number}) => { const r = runRef.current, hp = r?.level.hood?.home, d = workerDrama(w.conv, w.branch, playRef.current.state, hp ? roomAt(hp, r!.sim.x, r!.sim.z) : null); if (d) openBuilt(d) }, [openBuilt])
+  const openWorker = useCallback((w: {conv: string; branch: number}) => { const r = runRef.current, hp = r?.level.hood?.home, d = workerDrama(w.conv, w.branch, playRef.current.state, (hp ? roomAt(hp, r!.sim.x, r!.sim.z) : null) ?? atPlaceRef.current ?? null); if (d) openBuilt(d) }, [openBuilt])
   /** a chance meeting with one of the club's own players, here, today (story/drama/players.ts) */
   const meetHere = useCallback((place: string): boolean => {
     if (!['ground', 'corner', 'kiosk', 'pitch', 'hall'].includes(place) || !club.things?.cards.length) return false
