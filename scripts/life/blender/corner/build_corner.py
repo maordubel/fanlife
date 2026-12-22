@@ -158,6 +158,7 @@ M = {
     'door': wood('door', hexc('#6a4a32')), 'concrete': mat('concrete', hexc('#8c877e'), 0.9),
     'scarf': stripes('scarf', hexc('#b31b1b'), hexc('#f2efe8'), 6.0),
 }
+CLOTH = [hexc(h) for h in ('#efece4', '#e4dfd4', '#d8d2c6', '#c9c4bb', '#8fa3b8', '#5b6f86', '#a65a4e', '#7d8a6a', '#b8a9a0', '#f4f2ee', '#6a6f78')]
 GOODS = [hexc(h) for h in ('#c62828', '#1e5aa8', '#2e7d32', '#e65100', '#6a1b9a', '#ad1457', '#00838f', '#f5f5f5', '#bf360c', '#283593')]
 
 # ───────────── geometry helpers ─────────────
@@ -258,7 +259,7 @@ def facade(name, origin, ry, width, storeys, pm, bays, seed, balcony_rows=(), sh
                 xx = bx0 + j * bwid / n; put(box(f'{name}-bal{s}{j}', (0.018, 0.018, 0.88), (xx, by - 0.55, rz + 0.56), M['iron']))
             # washing on a line across the front, and a pot or two
             tube(f'{name}-line{s}', [(bx0 + 0.1, by - 0.62, rz + 1.25), (bx1 - 0.1, by - 0.62, rz + 1.25)], 0.006, M['iron'], sag=0.08)
-            cloths = [hexc(h) for h in ('#f2f0ea', '#e9e5dc', '#2f5d8a', '#a83232', '#d9d4ca', '#56708a')]
+            cloths = CLOTH
             xx = bx0 + 0.3
             while xx < bx1 - 0.6:
                 cw, ch = r.uniform(0.35, 0.8), r.uniform(0.5, 0.9)
@@ -309,24 +310,33 @@ def facade(name, origin, ry, width, storeys, pm, bays, seed, balcony_rows=(), sh
     return root
 
 # ───────────── the street: asphalt, kerb with thickness, jointed and broken paving ─────────────
-box('road', (10, 44, 0.2), (11, 16, -0.1), M['asphalt'])
+box('road', (10, 44, 0.2), (7.25, 16, -0.1), M['asphalt'])
 for j in range(44):
-    k = box(f'kerb{j}', (0.3, 0.98, 0.32), (6.1, -5.5 + j, 0.02), M['kerb'], bevel=0.03)
+    k = box(f'kerb{j}', (0.3, 0.98, 0.32), (2.1, -5.5 + j, 0.02), M['kerb'], bevel=0.03)
     k.rotation_euler = (rnd.uniform(-0.01, 0.01), rnd.uniform(-0.015, 0.015), rnd.uniform(-0.01, 0.01))
-# the paving: one slab at a time, a few cracked in two, tilted or missing (the bed shows)
-box('bed', (16, 44, 0.1), (-2, 16, 0.07), M['concrete'])
-# large pale slabs, 0.6 m, as on the street to old Bloomfield (owner's reference 08/09)
-for ix in range(26):
-    for iy in range(74):
-        x, y = -9.7 + ix * 0.6 + 0.3, -5.7 + iy * 0.6 + 0.3
-        if x > 5.9: continue
-        if rnd.random() < 0.015: continue
-        tilt = (rnd.uniform(-0.02, 0.02), rnd.uniform(-0.02, 0.02), 0) if rnd.random() < 0.08 else (0, 0, 0)
-        z = 0.15 + rnd.uniform(-0.006, 0.006)
-        if rnd.random() < 0.04:
-            for h in (-1, 1): box(f'pv{ix}-{iy}{h}', (0.285, 0.585, 0.05), (x + h * 0.15, y, z), M[rnd.choice(('pave', 'pave2', 'pave3', 'pave4'))], rot=(rnd.uniform(-0.03, 0.03), rnd.uniform(-0.03, 0.03), 0), bevel=0.006)
-        else:
-            box(f'pv{ix}-{iy}', (0.585, 0.585, 0.05), (x, y, z), M[rnd.choice(('pave', 'pave', 'pave2', 'pave3', 'pave4'))], rot=tilt, bevel=0.006)
+# the paving: worn stones of uneven length in uneven rows, dark open joints, dips, broken corners, each its own tone
+# within one warm grey (target 07; never blue or pink)
+def stone(name, c):
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; N, L = nt.nodes, nt.links; b = P(nt)
+    tc = N.new('ShaderNodeTexCoord'); nz = N.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 9; nz.inputs['Detail'].default_value = 10
+    L.new(tc.outputs['Object'], nz.inputs['Vector'])
+    mx = N.new('ShaderNodeMixRGB'); mx.blend_type = 'MULTIPLY'; mx.inputs['Fac'].default_value = 0.4; mx.inputs['Color1'].default_value = (*c, 1)
+    L.new(nz.outputs['Color'], mx.inputs['Color2']); L.new(mx.outputs['Color'], b.inputs['Base Color']); setin(b, 'Roughness', 0.9)
+    bump = N.new('ShaderNodeBump'); bump.inputs['Strength'].default_value = 0.5; L.new(nz.outputs['Fac'], bump.inputs['Height']); L.new(bump.outputs['Normal'], b.inputs['Normal'])
+    return m
+STONES = [stone(f'stone{i}', hexc(h)) for i, h in enumerate(('#a39a8b', '#968d7f', '#b0a693', '#8b8376', '#a89d88', '#9d9384'))]
+box('bed', (10, 44, 0.1), (-3, 16, 0.07), mat('joint', hexc('#3e3a35'), 0.95))
+y = -5.8
+while y < 30:
+    rh = rnd.uniform(0.5, 0.75); x = -8.0
+    while x < 1.9:
+        rl = min(rnd.uniform(0.55, 1.0), 1.92 - x)
+        if rnd.random() > 0.02:
+            z = 0.15 + rnd.uniform(-0.012, 0.004)
+            st = box(f'pv{x:.2f}_{y:.2f}', (rl - 0.035, rh - 0.035, 0.05), (x + rl / 2, y + rh / 2, z), rnd.choice(STONES),
+                     rot=(rnd.uniform(-0.012, 0.012), rnd.uniform(-0.012, 0.012), rnd.uniform(-0.01, 0.01)), bevel=0.012)
+        x += rl
+    y += rh
 # join the paving into one mesh (thousands of objects render slowly and export as one draw anyway)
 bpy.ops.object.select_all(action='DESELECT')
 pv = [o for o in COL.objects if o.name.startswith('pv')]
@@ -334,26 +344,36 @@ for o in pv: o.select_set(True)
 bpy.context.view_layer.objects.active = pv[0]; bpy.ops.object.join(); pv[0].name = 'paving'
 
 # ───────────── the buildings of the corner ─────────────
-facade('bldA', (-1.5, 15.5, 0), 0, 13.5, 3, M['plasterA'], 5, 11, balcony_rows=(1,), door_bay=2)
-facade('bldB', (-9.0, 4.0, 0), math.pi / 2, 11.0, 3, M['plasterB'], 4, 23, balcony_rows=(0, 1, 2), shop=False, door_bay=None)
-facade('bldC', (-9.0, 28.0, 0), 0, 8.0, 4, M['plasterC'], 3, 37, balcony_rows=(1, 2, 3), shop=True)
+facade('bldA', (0.2, 8.6, 0), 0, 10.0, 3, M['plasterA'], 4, 11, balcony_rows=(1,), door_bay=1)
+facade('bldB', (-4.0, -3.0, 0), math.pi / 2, 9.5, 2, M['plasterB'], 3, 23, balcony_rows=(0, 1), shop=False, door_bay=None)
+facade('bldC', (-4.5, 15.0, 0), 0, 4.5, 4, M['plasterC'], 2, 37, balcony_rows=(1, 2, 3), shop=False)
 # the walls' bodies behind the facades (closed, so light and shadow are right)
-box('bodyA', (13.5, 10, 13.5), (5.25, 20.85, 6.75), M['plasterA'])
-box('bodyB', (10, 11, 13.0), (-14.35, 9.5, 6.5), M['plasterB'])
-box('bodyC', (8, 10, 16.0), (-5, 33.35, 8), M['plasterC'])
+box('bodyA', (10, 8, 10.4), (5.2, 12.95, 5.2), M['plasterA'])
+box('bodyB', (8, 9.5, 7.3), (-8.35, 1.75, 3.65), M['plasterB'])
+box('bodyC', (4.5, 6, 13.4), (-2.25, 18.35, 6.7), M['plasterC'])
+# the alley's side walls between the houses, washing strung across it
+box('alleyL', (0.4, 8.5, 9.0), (-4.2, 10.8, 4.5), M['plasterB'])
+for j, zz in enumerate((4.2, 5.6, 7.1)):
+    tube(f'alleyline{j}', [(-4.0, 9.5 + j * 1.6, zz), (0.2, 9.0 + j * 1.6, zz + 0.2)], 0.006, M['iron'], sag=0.25)
+    xx = -3.7
+    while xx < -0.4:
+        cw, ch = rnd.uniform(0.3, 0.9), rnd.uniform(0.4, 1.0)
+        c = plane(f'alleycloth{j}{xx:.1f}', cw, ch, (xx + cw / 2, 9.4 + j * 1.6, zz - 0.25 - ch / 2 + 0.1 * math.sin(xx)), mat(f'ac{j}{xx:.1f}', rnd.choice(CLOTH), 0.95), rot=(math.pi / 2, 0, rnd.uniform(-0.08, 0.08)), subdiv=4)
+        xx += cw + rnd.uniform(0.1, 0.5)
 # cables sagging across the street and between the houses
 for a, b, s in [((-8.7, 6, 9.5), (-1.2, 15.4, 8.8), 0.6), ((-8.7, 9, 9.0), (12, 15.4, 9.8), 1.1), ((-8.7, 12, 10.2), (4, 15.4, 10.4), 0.8), ((14, 0, 8), (14, 30, 8), 0.9)]:
     tube(f'cable{a}', [a, b], 0.012, M['iron'], sag=s)
 cyl('pole', 0.13, 9, (14.2, 6, 4.5), M['timber'], n=10)   # a timber pole carrying the wires (reference 08)
 
 # ───────────── the low plaster wall, its coping broken in places ─────────────
-box('lowwall', (6.5, 0.45, 1.55), (2.2, 10.2, 0.92), M['wall'], bevel=0.04)
-box('lowwall2', (0.45, 5.0, 1.55), (5.25, 12.6, 0.92), M['wall'], bevel=0.04)
-for j in range(7):
-    if rnd.random() < 0.8: box(f'coping{j}', (0.92, 0.55, 0.1), (-0.65 + j * 0.95, 10.2, 1.75), M['concrete'], rot=(0, rnd.uniform(-0.02, 0.02), 0), bevel=0.02)
+box('lowwall', (3.4, 0.6, 1.5), (0.2, 6.2, 0.9), M['wall'], bevel=0.04)
+box('pier', (0.7, 0.75, 1.8), (1.95, 6.2, 1.05), M['wall'], bevel=0.04)
+box('pierCap', (0.82, 0.86, 0.1), (1.95, 6.2, 2.0), M['concrete'], bevel=0.02)
+for j in range(4):
+    if rnd.random() < 0.85: box(f'coping{j}', (0.84, 0.72, 0.09), (-1.25 + j * 0.86, 6.2, 1.7), M['concrete'], rot=(0, rnd.uniform(-0.02, 0.02), 0), bevel=0.02)
 
 # ───────────── the kiosk ─────────────
-K = Vector((-4.6, 6.4, 0.15))
+K = Vector((-2.4, 2.4, 0.15))
 KIOSK_FIRST = len(COL.objects)
 box('k-body', (3.2, 2.6, 2.5), K + Vector((0, 0.4, 1.25)), M['kiosk'], bevel=0.03)
 box('k-hole', (2.9, 0.3, 1.25), K + Vector((0, -0.85, 1.75)), M['kioskIn'])
@@ -363,18 +383,23 @@ box('k-base', (3.25, 0.5, 1.05), K + Vector((0, -1.0, 0.52)), M['kiosk'], bevel=
 aw = plane('k-awning', 3.9, 1.9, K + Vector((0, -1.4, 2.75)), M['tin'], rot=(0.28, 0, 0), subdiv=40)
 for v in aw.data.vertices: v.co.z += 0.025 * math.sin(v.co.x * 60)
 box('k-roof', (3.5, 2.9, 0.12), K + Vector((0, 0.4, 2.56)), M['tin'])
+for px in (-1.85, 1.85): cyl(f'k-post{px}', 0.035, 2.6, K + Vector((px, -2.2, 1.3)), M['iron'], n=10)
+box('k-fascia', (3.95, 0.06, 0.24), K + Vector((0, -2.25, 2.52)), M['kiosk'], bevel=0.01)
+box('k-sign', (1.6, 0.05, 0.5), K + Vector((0, -0.92, 3.0)), mat('signplate', hexc('#e8e2d4'), 0.6), bevel=0.01)
+box('k-glass', (1.4, 0.5, 0.45), K + Vector((-0.7, -1.15, 1.35)), mat('kglass', hexc('#9fb3b8'), 0.05), bevel=0.01)
+box('k-till', (0.36, 0.3, 0.2), K + Vector((0.9, -1.0, 1.22)), M['ac'], bevel=0.01)
 # shelves packed with snacks and boxes (colours away from yellow), papers clipped on strings, scarves hanging
-for row in range(3):
-    zr = 1.5 + row * 0.33
+for row in range(4):
+    zr = 1.3 + row * 0.3
     box(f'k-shelf{row}', (2.8, 0.35, 0.03), K + Vector((0, -0.55, zr)), M['kioskIn'])
     x = -1.35
     while x < 1.35:
         w = rnd.uniform(0.07, 0.16); h = rnd.uniform(0.12, 0.26)
         box(f'k-g{row}{x:.2f}', (w, 0.14, h), K + Vector((x + w / 2, -0.62, zr + h / 2 + 0.015)), mat(f'good{rnd.randrange(10)}', rnd.choice(GOODS), 0.45))
         x += w + 0.012
-for j in range(16):
-    x = -1.45 + j * 0.19; c = rnd.choice(GOODS)
-    p = plane(f'k-pack{j}', 0.15, 0.22, K + Vector((x, -1.42, 2.25 - (j % 2) * 0.25)), mat(f'pack{j % 10}', c, 0.35), rot=(math.pi / 2 - 0.1, 0, rnd.uniform(-0.1, 0.1)))
+for j in range(34):
+    x = -1.6 + (j % 17) * 0.19; c = rnd.choice(GOODS)
+    p = plane(f'k-pack{j}', 0.15, 0.22, K + Vector((x, -1.42 - 0.6 * (j // 17), 2.3 - (j % 3) * 0.24)), mat(f'pack{j % 10}', c, 0.35), rot=(math.pi / 2 - 0.1, 0, rnd.uniform(-0.1, 0.1)))
 tube('k-string', [K + Vector((-1.6, -1.45, 2.38)), K + Vector((1.6, -1.45, 2.38))], 0.004, M['iron'], sag=0.04)
 for j in range(6):
     plane(f'k-paper{j}', 0.38, 0.55, K + Vector((-1.5 + j * 0.5, -1.27, 0.7)), M['paper'], rot=(math.pi / 2, 0, rnd.uniform(-0.06, 0.06)))
@@ -388,7 +413,7 @@ kroot = link(bpy.data.objects.new('kiosk', None)); kroot.location = K
 for o in list(COL.objects)[KIOSK_FIRST:]:
     if o is kroot or o.parent: continue
     o.parent = kroot; o.matrix_parent_inverse = Matrix.Translation(K).inverted()
-kroot.rotation_euler = (0, 0, math.radians(55))
+kroot.rotation_euler = (0, 0, math.radians(90))
 
 # ───────────── the bicycle, leaning on the wall ─────────────
 def bicycle(loc, rz):
@@ -408,7 +433,7 @@ def bicycle(loc, rz):
     tube('stem', [(0.42, 0, 0.84), (0.38, 0, 1.0)], 0.015, M['chrome']).parent = root
     tube('bars', [(0.38, -0.25, 1.02), (0.38, 0.25, 1.02)], 0.013, M['chrome']).parent = root
     cyl('crankd', 0.09, 0.02, (0, 0.03, 0.3), M['chrome'], rot=(math.pi / 2, 0, 0)).parent = root
-bicycle((3.6, 9.6, 0.15), 0.0)
+bicycle((0.6, 5.62, 0.17), 0.0)
 
 # ───────────── light: a low warm sun with long shadows, the sky's fill ─────────────
 w = bpy.data.worlds.new('sky'); sc.world = w; w.use_nodes = True
@@ -420,15 +445,19 @@ w.node_tree.nodes['Background'].inputs['Strength'].default_value = 0.22 if DUSK 
 sun = bpy.data.lights.new('sun', 'SUN'); sun.energy = 2.4 if DUSK else 3.6; sun.angle = math.radians(1.2)
 sun.color = (1.0, 0.62, 0.38) if DUSK else (1.0, 0.82, 0.66)   # orange-amber, never yellow (rule 8)
 so = link(bpy.data.objects.new('sun', sun))
-el = math.radians(7 if DUSK else 21); az = math.radians(40 if DUSK else 58)   # azimuth from +x, counter-clockwise: low over the road ahead, so the wall, kiosk and pole throw long shadows toward the lens
+el = math.radians(7 if DUSK else 16); az = math.radians(115 if DUSK else 118)   # azimuth from +x, counter-clockwise: low over the road behind the lens on the right, the fronts lit warm, shadows long to the back-left
 Ldir = Vector((math.cos(el) * math.cos(az), math.cos(el) * math.sin(az), math.sin(el)))
 so.rotation_euler = (-Ldir).to_track_quat('-Z', 'Y').to_euler()
 sky.sun_elevation = el; sky.sun_rotation = math.atan2(Ldir.x, Ldir.y)
 
 # ───────────── target 07's camera: low, along the pavement, the kiosk on the left ─────────────
 cam = bpy.data.cameras.new('cam'); cam.lens = 24; co = link(bpy.data.objects.new('cam', cam)); sc.camera = co
-co.location = (1.6, 0.2, 1.3); co.rotation_euler = Euler((math.radians(88), 0, math.radians(16)))
-cam.lens = 20
+co.location = (0.5, -1.6, 1.1); co.rotation_euler = Euler((math.radians(88), 0, math.radians(8)))
+cam.lens = 24
+# two stand-in children for scale (target 07): one crouching at 0.8 m, one sitting at 0.7 m
+for nm, (cx, cy, hh) in {'kid1': (0.2, 1.6, 0.8), 'kid2': (1.2, 3.6, 0.7)}.items():
+    cyl(nm, 0.17, hh - 0.2, (cx, cy, 0.15 + (hh - 0.2) / 2), mat('kidshirt', hexc('#b93a32'), 0.8))
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.11, location=(cx, cy, 0.15 + hh - 0.08)); hd = bpy.context.active_object; hd.data.materials.append(mat('kidskin', hexc('#c99a7a'), 0.6))
 sc.view_settings.exposure = -0.2
 sc.view_settings.view_transform = 'AgX' if 'AgX' in [i.name for i in bpy.types.ColorManagedViewSettings.bl_rna.properties['view_transform'].enum_items] else 'Filmic'
 sc.view_settings.look = 'None'
