@@ -161,7 +161,7 @@ export function frontPieces(w: FrontWall, given: {town: FrontTown; year: number;
     if (b === way) { put(ath ? 'a_door' : manner === 'jaffa' || manner === 'quiet' ? 'g_wood' : manner === 'round' || manner === 'rails' ? 'g_door' : 'g_door2', b + 0.5, 0); continue }
     if (w.main) { put(shops[(first + b * 2) % shops.length]!, b + 0.5, 0, {paint: pick(['#7a2f33', '#2f5a4a', '#3c5468', '#6d4a30'], w.id, 15 + b)}); continue }
     // a side street has its grocer or its barber too, one to a house here and there
-    if (!w.side && w.open !== false && !w.own && n > 2 && b === (way === 0 ? n - 1 : 0) && has(52, 0.4)) { put(shops[first === 4 ? 0 : first]!, b + 0.5, 0, {paint: pick(['#7a2f33', '#2f5a4a', '#3c5468', '#6d4a30'], w.id, 15 + b)}); continue }
+    if (!w.side && !w.own && n > 2 && b === (way === 0 ? n - 1 : 0) && has(52, 0.4)) { put(shops[first === 4 ? 0 : first]!, b + 0.5, 0, {paint: pick(['#7a2f33', '#2f5a4a', '#3c5468', '#6d4a30'], w.id, 15 + b)}); continue }
     if (manner === 'block' && fl >= 3) { put('g_pil', b + 0.5, 0); continue }
     const r = dice(w.id, 30 + b * 3); put(r < 0.45 ? 'g_win' : r < 0.72 ? 'g_bars' : r < 0.84 ? 'g_shutter' : r < 0.92 && n > 2 ? 'g_arch' : 'g_win', b + 0.5, 0)
     if (r >= 0.72 && has(33 + b * 3, 0.7)) put(ath ? 'd_billsG' : 'd_bills', b + 1, 1.15, {free: true, out: 0.012, s: 0.8})
