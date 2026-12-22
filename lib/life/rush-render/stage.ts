@@ -36,7 +36,7 @@ import {dressPlaces, type Places} from './look/places'
 import {carCabin, carPaints, carShell, cityGlowTexture, dressDistrict, type DistrictDress} from './look/district'
 import {intoBox, kitMaterial, loadKit, lod, SHADOW_LAYER, trafficCar} from './look/kit'
 import {placesLook} from '@/lib/life/hood/places/worker'
-import {phoneCityLadder, SHARP_SLOW_MS} from './look/sharp'
+import {gpuHurt, phoneCityLadder, sharpGovernor} from './look/sharp'
 import {eraGrade} from '@/lib/life/hood/era'
 import {inShop, type ShopId} from '@/lib/life/hood/places/shop'
 import {dressShop, type ShopDress} from './look/shop'
@@ -101,7 +101,7 @@ import {createLightKeeper} from './lightKeeper'
 import {disposeFigure, HAIR, kitTexture, makeFigure, lookAt, makeHand, PANTS, pose, seedFigure, turnTo, SKIN_TONES, TOPS, type Cloth, type FigureData, type Gesture, type Mood} from './figure'
 
 export type Quality = 'high' | 'lite'
-export type View = {hall?: import('../hood/places/hallStory').HallFrame; cam: 'chase' | 'eyes'; ending: boolean; endT: number; outcome: 'good' | 'ok' | 'slip' | null; intro: number; /** the briefing: the place seen from a slow crane before the run */ brief?: boolean; /** a film moment (`lib/life/hood/film.ts`): the camera and the people do what the frame says, nothing else moves them */ film?: import('../hood/film').FilmFrame | null; /** a physical act played in the street (`lib/life/hood/acts3d`): its lens, his body and its props */ arena?: import('../hood/acts3d/types').ArenaFrame | null; /** the hood: how the job stands (the marker over whoever gives or takes it) */ hood?: {job: 'idle' | 'active' | 'done';
+export type View = {hall?: import('../hood/places/hallStory').HallFrame; cam: 'chase' | 'eyes'; ending: boolean; endT: number; outcome: 'good' | 'ok' | 'slip' | null; intro: number; /** the briefing: the place seen from a slow crane before the run */ brief?: boolean; /** the host draws every second frame on purpose (the title's crane): `dt` is two frames long */ halved?: boolean; /** a film moment (`lib/life/hood/film.ts`): the camera and the people do what the frame says, nothing else moves them */ film?: import('../hood/film').FilmFrame | null; /** a physical act played in the street (`lib/life/hood/acts3d`): its lens, his body and its props */ arena?: import('../hood/acts3d/types').ArenaFrame | null; /** the hood: how the job stands (the marker over whoever gives or takes it) */ hood?: {job: 'idle' | 'active' | 'done';
   /** the running mission asked for the room's own corner lens indoors (`Mission.lens`); otherwise one lens per place */
   relations?: Readonly<Record<string,unknown>>
   lens?: 'corner' | null
@@ -238,8 +238,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   const lite = quality === 'lite'
   const renderer = new THREE.WebGLRenderer({canvas, antialias: !lite && !realCity, powerPreference: 'high-performance'})
   // the sharpest the picture is ever drawn; the governor below draws it softer when frames run long (and back again)
-  // a phone in a real city has its own ladder, up to 2 drawn pixels per CSS pixel (look/sharp.ts)
-  const sharp = lite && realCity ? phoneCityLadder(window.devicePixelRatio, (navigator as Navigator & {deviceMemory?: number}).deviceMemory) : null
+  // a phone in a real city has its own ladder, above one drawn pixel per CSS pixel (look/sharp.ts)
+  const sharp = lite && realCity ? phoneCityLadder(window.devicePixelRatio, (navigator as Navigator & {deviceMemory?: number}).deviceMemory, gpuHurt()) : null
   const dprMax = sharp ? sharp.max : Math.min(window.devicePixelRatio || 1, realCity ? 1.25 : lite ? 1.25 : 1.75)
   renderer.setPixelRatio(dprMax * (sharp ? sharp.scales[sharp.start]! : 1))
   renderer.info.autoReset = false
@@ -1394,9 +1394,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   // player, every `districtDress.update`): one cut, the same one the city bench measures.
   const outerStand = pilotCity ? districtDress?.group.getObjectByName('district-stadium-exterior') : undefined
   const SCALES: readonly number[] = sharp ? sharp.scales : lite ? [1, 0.85, 0.72, 0.6, 0.5] : [1, 0.88, 0.76, 0.66, 0.56]
-  // the step where a phone draws one pixel per pixel, as it did before: sharper steps than this one are the gift
-  const softFrom = sharp ? SCALES.findIndex(s => s * dprMax <= 1.01) : 0
-  let slowCityFrames = 0, gov = sharp ? sharp.start : 0, govTop = 0, govMs = 16.7, govHold = 0, mirrorN = lite ? 2 : 1, viewW = 1, viewH = 1, frames = 0, lastCalls = 0, lastTris = 0
+  const sharpGov = sharp ? sharpGovernor(sharp) : null
+  let slowCityFrames = 0, gov = sharp ? sharp.start : 0, govMs = 16.7, govHold = 0, mirrorN = lite ? 2 : 1, viewW = 1, viewH = 1, frames = 0, lastCalls = 0, lastTris = 0
   duskDress?.mirrorEvery(mirrorN)
   const applyScale = () => { renderer.setPixelRatio(dprMax * SCALES[gov]!); renderer.setSize(viewW, viewH, false); composer.setPixelRatio(dprMax * SCALES[gov]!); composer.setSize(viewW, viewH) }
   const govern = (ms: number) => {
@@ -1410,17 +1409,18 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     } else slowCityFrames = 0
     // (a QA film is drawn at one scale, the mirror every frame: a recording never shimmers between frames)
     if ((globalThis as {__lifePin?: boolean}).__lifePin) { if (gov !== 0) { gov = 0; applyScale() } if (mirrorN !== 1) duskDress?.mirrorEvery(mirrorN = 1); return }
+    // a phone in a real city: its own ladder picks the sharpness; the mirror and the effects below follow as before
+    if (sharpGov) { const g = sharpGov.step(ms); if (g !== gov) { if (g > gov && SCALES[g]! * dprMax < 0.75 && mirrorN < 3) duskDress?.mirrorEvery(++mirrorN); gov = g; applyScale(); govHold = 50 } if (ms >= 240) return }
     govMs += (ms - govMs) * 0.06; frames++
-    if (realCity && govMs > 55 && frames >= 3 && gov < SCALES.length - 1) {
-      gov = Math.min(gov + (sharp ? 3 : 2), SCALES.length - 1); if (sharp) govTop = Math.max(govTop, Math.min(gov, softFrom))
+    if (!sharpGov && realCity && govMs > 55 && frames >= 3 && gov < SCALES.length - 1) {
+      gov = Math.min(gov + 2, SCALES.length - 1)
       applyScale(); govHold = 25; govMs = 24
       return
     }
     if (frames < (realCity ? 12 : 45) || --govHold > 0) return
-    const spare = gov < softFrom
-    if (govMs > (spare ? SHARP_SLOW_MS : 24) && gov < SCALES.length - 1) { gov++; if (spare) govTop = gov; applyScale(); govHold = 50; if (gov >= softFrom + 2 && mirrorN < 3) duskDress?.mirrorEvery(++mirrorN) }
+    if (!sharpGov && govMs > 24 && gov < SCALES.length - 1) { gov++; applyScale(); govHold = 50; if (gov >= 2 && mirrorN < 3) duskDress?.mirrorEvery(++mirrorN) }
     else if (govMs > 21 && mirrorN < 2) { duskDress?.mirrorEvery(++mirrorN); govHold = 50 }
-    else if (govMs < (pilotCity ? 17.2 : 13.5) && gov > govTop && fxTier === 0) { gov--; applyScale(); govHold = 160 }
+    else if (!sharpGov && govMs < (pilotCity ? 17.2 : 13.5) && gov > 0 && fxTier === 0) { gov--; applyScale(); govHold = 160 }
     // the second ladder (owner, 19.12.2026: the highest quality the device holds, with smooth motion): at the bottom of the
     // resolution steps a phone still over a 30 fps frame sheds the costliest effects one at a time (edge smoothing, bloom,
     // then the shadow map redrawn every fourth frame), and wins them back, last shed first, when frames are fast again
@@ -1501,7 +1501,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     const slow = beat && !reduced && talkT > 0.9 && talkT < 3.1 ? 0.5 : 1
     const dt = dtReal * slow
     renderer.info.reset()
-    if (dtReal > 0 && (realCity || !view.brief)) govern(dtReal * 1000)
+    if (dtReal > 0 && (realCity || !view.brief)) govern(dtReal * (sharpGov && view.halved ? 500 : 1000))
     schoolDress?.update(clock)
     // the way: three marks on the ground in front of him, pointing where to walk now
     { const wy = view.hood?.way, show = !!wy && !view.film && !view.arena && !view.hood?.talk && !view.ending && Math.hypot(wy.x - sim.x, wy.z - sim.z) > 3.2

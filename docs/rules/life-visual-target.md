@@ -2,7 +2,7 @@
 
 Owner, 22.12.2026: the graphics level is very low and not approved; raise realism and the UI by several levels. Fifteen target pictures were supplied the same day for the screens, the rooms and the characters. This file is what they ask for.
 
-**The gate.** A change to LIFE's picture or screens is merged only after real in-game frames (phone and desktop, HUD and hero in the shot) were put beside the target picture of the same kind and read as the same game. "Better than before" is not enough. A render from Blender is not proof.
+**The gate.** A change to LIFE's picture or screens is merged only after real in-game frames (phone and desktop, HUD and hero in the shot) were put beside the target picture of the same kind and read as the same game. "Better than before" is not enough. A render from Blender is not proof. A technical step that does not claim to reach the target (a sharper drawing scale, a cheaper light) may go in on its own before and after frames, and says so.
 
 1. **Style.** A stylised person in a believable world: clean, slightly simplified people; real materials, real light and real wear around them.
 2. **Characters.**
@@ -20,10 +20,11 @@ Owner, 22.12.2026: the graphics level is very low and not approved; raise realis
    - Staff behind the till and customers doing something.
 5. **The stand.** Hundreds of separate people in clear sections, with different clothes and poses: arms up, scarves stretched, clapping, a drummer, large flags with cloth folds, banners on the railing, floodlights in haze. The leader stands above them with their back to us.
 6. **Screens.**
-   - One family of panels: deep navy, slightly see-through, rounded corners, a thin light edge. Condensed capitals in cream for titles, a plain face for the text, club red as the only accent.
-   - Top start: the mission card (title, one line, up to three steps with counts, a thin status row). Top end: a round map with the pause button under it. Bottom end: one pill of round buttons with icon and label; the one in use has a red ring. On a desk each button carries its key; on a phone it does not.
-   - Speech is one line low in the middle, the speaker's name first, on a dark strip. Close talks use the portrait, the red name tag and the cream card. Story moments use cinema bars.
+   - One family of panels: deep navy, slightly see-through, rounded corners, a thin light edge. Condensed capitals in cream for titles, a plain face for the text, one accent: the club's own colour (`accentFor`; red is Hapoel's).
+   - Top start: the mission card (title, one line, up to three steps with counts, a thin status row). Top end: a round map with the pause button under it. Bottom end: one pill of round buttons with icon and label; the one in use has a ring in the accent. On a desk each button carries its key; on a phone it does not.
+   - This arrangement replaces the one in [life-ui-placement-r4](life-ui-placement-r4.md). The rest of that rule stands: the middle 60% is the street's, nothing covers the hero, three layouts (portrait, landscape, desk), targets of 48px with 8px between, one card queue.
+   - Speech is one line low in the middle, the speaker's name first, on a dark strip. Close talks use the portrait, the accent name tag and the cream card. Story moments use cinema bars.
    - A thing that can be used says so beside itself ("Browse scarves"), never in a list elsewhere.
    - Mini-games are played in the world: an aim path on the ground, a curved power meter by the hand, the score in the card. The stand game: a share for each section above it, a beat line with the timing zone, a ring for the crowd's unity.
-7. **What is not taken from the pictures.** Their unreadable or invented lettering (signs are real Hebrew or Greek), words that LIFE has not written, platform claims and counts, round balloon trees, black empty walls, film grain, and yellow or amber anywhere on a Hapoel surface (names and meters are cream and red). Other clubs' badges appear only where the game already has them.
+7. **What is not taken from the pictures.** Their unreadable or invented lettering (signs are real Hebrew or Greek), words that LIFE has not written, platform claims and counts, round balloon trees, black empty walls, film grain, and yellow or amber anywhere on a Hapoel surface (names and meters there are cream and red). Other clubs' badges appear only where the game already has them.
 8. The phone frame budget stands. Detail comes from baked maps, instancing and levels of detail, not from dropping the phone back to flat.
