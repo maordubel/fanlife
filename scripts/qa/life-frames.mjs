@@ -53,39 +53,41 @@ try {
       // the picture is up (the software renderer takes minutes on a desk): the stage reports, and the opening screen has gone
       await page.waitForFunction(() => !!window.__hoodGl && ![...document.querySelectorAll('[role="status"][class*="lgBoot"]')].some(e => getComputedStyle(e).opacity !== '0'), null, {timeout: 900000, polling: 1500})
       await sleep(6000)
-      // plays the opening on by its own buttons, in any language, until what the frame is for is on the glass
-      for (let k = 0; f.play && k < 90; k++) {
-        const got = await ev(() => { const q = s => document.querySelector(s), hud = q('[data-life="hood-hud"]')
-          return {film: !!q('[class*="lgFilmSkip"]'), act: !!q('[data-life="act-play"]'), talk: !!q('[data-life="hood-talk"]'), choice: !!q('[data-life="hood-talk"] [data-role]'), dialog: !!q('[role="dialog"]:not([data-life="report-panel"])'), mission: hud?.dataset.hidden === 'false' && !!q('[data-life="hood-job"][data-line="mission"]')} })
-        if (!got) break
-        const clear = !got.film && !got.act && !got.talk && !got.dialog
-        if (f.play === 'mission' ? got.mission && clear : got[f.play]) break
-        await ev(() => { const q = s => document.querySelector(s), seen = b => b.offsetParent
-          const skip = q('[class*="lgFilmSkip"]'), leave = q('[data-life="act-done"]'), talk = q('[data-life="hood-talk"]'), use = q('[data-life="hood-use"] button'), box = [...document.querySelectorAll('[role="dialog"]:not([data-life="report-panel"])')].at(-1)
-          if (skip) return skip.click()
-          if (leave) return leave.click()
-          if (talk) return (talk.querySelector('[data-role]') ?? talk.querySelector('[data-face]'))?.click()
-          const bs = box ? [...box.querySelectorAll('button')].filter(seen) : [...document.querySelectorAll('button')].filter(b => seen(b) && !b.closest('[data-life="hood-hud"]') && /coach/i.test(b.parentElement?.className ?? ''))
-          if (box) return (bs.find(b => b.dataset.primary === 'true') ?? bs.at(-1))?.click()
-          if (use) return use.click()
-          const H = window.__hood, P = H.level.hood.people, p = P.find(x => x.id === window.__hoodShell.giver) ?? P[0], s = H.sim
-          s.x = p.x + 0.9; s.z = p.z + 1.3; s.vx = 0; s.vz = 0; s.heading = Math.PI * 1.2 })
-        await sleep(1600)
+      // what is on the glass, and one press onward by the game's own buttons, in any language
+      const want = f.play === 'mission' || !f.play ? 'clear' : f.play
+      const glass = () => ev(() => { const q = s => document.querySelector(s), hud = q('[data-life="hood-hud"]')
+        const g = {film: !!q('[class*="lgFilmSkip"], [data-life="hood-cine"]') || window.__hoodShell.screen === 'film', act: !!q('[data-life="act-play"]'), talk: !!q('[data-life="hood-talk"]'), choice: !!q('[data-life="hood-talk"] [data-role]'), dialog: !!q('[role="dialog"]:not([data-life="report-panel"]):not([data-life="hood-talk"])')}
+        return {...g, clear: !g.film && !g.act && !g.talk && !g.dialog && window.__hoodShell.screen === 'playing', mission: hud?.dataset.hidden === 'false' && !!q('[data-life="hood-job"][data-line="mission"]')} })
+      const onward = async () => { if ((await glass())?.film) await page.keyboard.press('Escape'); await ev(() => { const q = s => document.querySelector(s), seen = b => b.offsetParent
+        const skip = q('[class*="lgFilmSkip"]'), leave = q('[data-life="act-done"]'), talk = q('[data-life="hood-talk"]'), use = q('[data-life="hood-use"] button'), box = [...document.querySelectorAll('[role="dialog"]:not([data-life="report-panel"])')].at(-1)
+        if (skip) return skip.click()
+        if (leave) return leave.click()
+        if (talk) return (talk.querySelector('[data-role]') ?? talk.querySelector('[data-face]'))?.click()
+        const bs = box ? [...box.querySelectorAll('button')].filter(seen) : []
+        if (box) return (bs.find(b => b.dataset.cardPrimary === 'true' || b.dataset.primary === 'true') ?? bs.at(-1))?.click()
+        return use?.click() }) }
+      const toGiver = () => ev(() => { const H = window.__hood, P = H.level.hood.people, p = P.find(x => x.id === window.__hoodShell.giver) ?? P[0], s = H.sim
+        s.x = p.x + 0.9; s.z = p.z + 1.3; s.vx = 0; s.vz = 0; s.heading = Math.PI * 1.2 })
+      for (let k = 0; f.play && k < 120; k++) {
+        const g = await glass(); if (!g) break
+        if (f.play === 'mission' ? g.mission && g.clear : g[f.play]) break
+        if (g.clear) await toGiver()
+        await onward(); await sleep(1600)
       }
       await ev(() => document.querySelector('[class*="coach"] button')?.click())
       let playing = false
-      for (let k = 0; !f.play && !f.start && k < 60; k++) {
-        const o = await ev(() => ({sc: window.__hoodShell.screen, over: !!document.querySelector('[data-life="hood-talk"], [role="dialog"]:not([data-life="report-panel"])')}))
-        if (o?.sc === 'playing' && !o.over) { playing = true; break }
-        await ev(() => { [...document.querySelectorAll('button')].filter(b => b.offsetParent).find(b => /not now|continue|got it|skip|carry on|walk on|back to the street|later|close|resume/i.test(b.textContent || ''))?.click() })
-        await sleep(1200)
-      }
-      if (f.js) await ev(js => { const H = window.__hood, at = new Function('H', `return (${js})`)(H); if (at) { const s = H.sim; s.x = at.x; s.z = at.z; s.vx = 0; s.vz = 0; if (at.heading !== undefined) s.heading = at.heading } }, f.js)
+      for (let k = 0; !f.play && !f.start && k < 60; k++) { if ((await glass())?.clear) { playing = true; break } await onward(); await sleep(1200) }
+      const place = async () => { if (f.js) await ev(js => { const H = window.__hood, at = new Function('H', `return (${js})`)(H); if (at) { const s = H.sim; s.x = at.x; s.z = at.z; s.vx = 0; s.vz = 0; if (at.heading !== undefined) s.heading = at.heading } }, f.js) }
+      await place()
       await sleep(f.wait ?? 9000)
       // everything that arrived is on the camera: new things are held off it while they compile (slow in software)
       for (let k = 0, calm = 0; k < 90 && calm < 3; k++) { calm = await ev(() => window.__hoodGl?.()?.warming === false) ? calm + 1 : 0; await sleep(2000) }
-      // a scene that opened by itself while he stood there turns the lens: close it, let the lens come back
-      if (f.free !== false && (!f.play || f.play === 'mission')) for (let k = 0; k < 4 && await ev(() => !!document.querySelector('[data-life="hood-talk"]')); k++) { await page.keyboard.press('Escape'); await sleep(1500) }
+      // a film, a card or a talk that opened by itself meanwhile is passed, and he is put back; a frame is taken of what it is for
+      if (f.free !== false && !f.start) for (let k = 0, calm = 0; k < 90 && calm < 2; k++) {
+        const ok = (await glass())?.[want]; calm = ok ? calm + 1 : 0
+        if (!ok) { if (want !== 'clear' && (await glass())?.clear) await toGiver(); await onward(); await sleep(1600); await place() } else await sleep(2500)
+        playing = want === 'clear' && !!ok
+      }
       if (f.open) { await ev(s => document.querySelector(s)?.click(), f.open); await sleep(8000) }
       if (f.ui === false) await page.addStyleTag({content: 'body *:not(:has(canvas)):not(canvas){visibility:hidden!important}'})
       await page.screenshot({path: path.join(out, `${f.name}.png`), timeout: 300000})

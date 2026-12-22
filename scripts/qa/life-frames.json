@@ -2,7 +2,7 @@
   "frames": [
     {"name": "390-he-hud", "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=16:30", "lang": "he", "play": "mission", "js": "(p=>({x:p.x+.9,z:p.z+1.6,heading:Math.PI*1.17}))(H.level.hood.people.find(p=>p.id==='dad'))"},
     {"name": "1366-en-hud", "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=16:30", "w": 1366, "h": 768, "play": "mission", "js": "(p=>({x:p.x+.9,z:p.z+1.6,heading:Math.PI*1.17}))(H.level.hood.people.find(p=>p.id==='dad'))"},
-    {"name": "390-en-title", "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=16:30", "start": "title"},
+    {"name": "1366-el-hud", "query": "club=panathinaikos&city=1&quality=high&clock=16:30", "w": 1366, "h": 768, "lang": "el", "play": "mission", "js": "(p=>({x:p.x+.9,z:p.z+1.6,heading:Math.PI*1.17}))(H.level.hood.people.find(p=>p.id==='dad'))"},
     {"name": "390-el-act", "query": "club=panathinaikos&city=1&quality=lite&clock=16:30", "lang": "el", "play": "act"},
     {"name": "1366-he-map", "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=16:30", "w": 1366, "h": 768, "lang": "he", "open": "[data-life=\"hood-act-map\"]"},
     {"name": "390-en-bag", "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=16:30", "open": "[data-life=\"hood-act-bag\"]"}
