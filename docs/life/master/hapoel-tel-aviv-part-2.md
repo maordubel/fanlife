@@ -789,7 +789,7 @@
 **Direction**
 
 - **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); patience. A shared chapter of every life.
-- **Who wants what:** Ofir gives it: “First Saturday without your place in the stand. What do you do with it?”
+- **Who wants what:** Ofir gives it: “A Saturday away from the ground. What do you do with it?”
 - **What changes:** keeps “Something from the other years” in the Box
 - **Playable action:** He plays “The loupe”: Find the odd seam. Before it: fetch paper at Kiosk corner → reach Home.
 - **Establishing shot:** Wide on Home (on Shalom Aleichem), the gold hour, 18:10, 2020. Slate: on Shalom Aleichem · the gold hour · 18:10 · 2020.
@@ -801,11 +801,11 @@
 - **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Call right now → no line: the aftermath card says it · Ask for another time → no line: the aftermath card says it · Carry on with your day → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
-- **Contract (§4):** hook “First Saturday without your place in the stand. What do you do with it?” · need: Ofir asks it · collision “A message from the stand: it has already started over there.” · approaches: 2 steps in the first way · play: The loupe: Find the odd seam · complication: Call right now / Ask for another time / Carry on with your day · payoff the aftermath card · aftermath: keeps “Something from the other years” in the Box
+- **Contract (§4):** hook “A Saturday away from the ground. What do you do with it?” · need: Ofir asks it · collision “A message from the stand: it has already started over there.” · approaches: 2 steps in the first way · play: The loupe: Find the odd seam · complication: Call right now / Ask for another time / Carry on with your day · payoff the aftermath card · aftermath: keeps “Something from the other years” in the Box
 
 **The offer**
 
-> **Ofir:** “First Saturday without your place in the stand. What do you do with it?”
+> **Ofir:** “A Saturday away from the ground. What do you do with it?”
 
 - If he comes back while it is open — Ofir: “Your Saturday. Decide.”
 - When it is done — Ofir: “The other years were years too.”
@@ -1639,7 +1639,7 @@
 
 **Aftermath**
 
-> Nothing happened till kick-off, and you would not give it back.
+> Nothing happened, and you would not give it back.
 
 - **What is true afterwards, whatever he chose:** the life remembers `script:F25:done`
 
@@ -1897,7 +1897,7 @@
 **Direction**
 
 - **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A small job of the street.
-- **Who wants what:** Ofir gives it: “You had my door key in your pocket all night. I danced on my own doorstep till it got li…”
+- **Who wants what:** Ofir gives it: “You still have my door key. I’ve been going in by the window.”
 - **What changes:** nothing material: what he chose is remembered
 - **Playable action:** He plays “The terrace”: Listen. Before it: talk to Ofir.
 - **Establishing shot:** Wide on The corner (on Geula), midday, 14:00, 2022. Slate: on Geula · midday · 14:00 · 2022.
@@ -1909,11 +1909,11 @@
 - **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (none written); then the one last step.
 - **Outcome reaction:** the aftermath card says what stayed
 - **Handoff back to gameplay:** Control returns in the street at The corner; the next person with something for him is marked.
-- **Contract (§4):** hook “You had my door key in your pocket all night. I danced on my own doorstep till it got li…” · need: Ofir asks it · collision none written · approaches: 1 step in the first way · play: The terrace: Listen · complication: none · payoff the aftermath card · aftermath: remembered by the life
+- **Contract (§4):** hook “You still have my door key. I’ve been going in by the window.” · need: Ofir asks it · collision none written · approaches: 1 step in the first way · play: The terrace: Listen · complication: none · payoff the aftermath card · aftermath: remembered by the life
 
 **The offer**
 
-> **Ofir:** “You had my door key in your pocket all night. I danced on my own doorstep till it got light.”
+> **Ofir:** “You still have my door key. I’ve been going in by the window.”
 
 - If he comes back while it is open — Ofir: “Well? I’m listening.”
 - When it is done — Ofir: “Said.”
@@ -1934,7 +1934,7 @@
 
 **Aftermath**
 
-> He took the key back and danced a bit more, to show you what you missed.
+> He took the key back, and sang all the way up the stairs.
 
 - **What is true afterwards, whatever he chose:** nothing material
 
@@ -4478,7 +4478,7 @@
 
 > **Ofir:** “One more big match, and this time somebody has to plan it. Whose evening is it?”
 
-- If he comes back while it is open — Ofir: “The kitchen. Who comes to the match, and how we get there.”
+- If he comes back while it is open — Ofir: “The kitchen. One big match, and it needs one plan.”
 - When it is done — Ofir: “No prize for preparing. Only the choosing.”
 
 **How he does it (3 ways; the ones with no condition are always open)**
@@ -4519,7 +4519,7 @@
 
 **Aftermath**
 
-> Names, seats, and a way there that everyone can manage. It’s on the fridge.
+> The plan is on the fridge. One more big match, and it is yours.
 
 - **What is true afterwards, whatever he chose:** keeps “The plan” in the Box · the life remembers `script:F30:pace` = everyone (when the life remembers `script:F30:way` = easy) · the life remembers `script:F30:pace` = child-led (when the life remembers `script:F30:way` = shared) · Ofir +1 (bond)
 
@@ -4635,7 +4635,7 @@
 > **Ofir:** “This is the match we picked. All of us, one gate, one song. You lead or I do?”
 
 - If he comes back while it is open — Ofir: “The ground. The evening we chose.”
-- When it is done — Ofir: “You picked it, and you got us all in. Now sing.”
+- When it is done — Ofir: “You picked it. Now sing.”
 
 **How he does it (3 ways; the ones with no condition are always open)**
 
@@ -7717,7 +7717,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `feel.v.clean`: “Done. Proper done.”
 - `feel.v.clean.2`: “That’s how you do it.”
 - `feel.v.clean.3`: “Wait till I tell them.”
-- `feel.v.clean.4`: “Nobody clapped. I heard it anyway.”
+- `feel.v.clean.4`: “That one stays with me.”
 - `feel.v.eve`: “Tomorrow. I won’t sleep. I never sleep.”
 - `feel.v.midweek`: “The middle of the week goes slowly. Then all at once.”
 - `feel.v.slip`: “Didn’t go to plan. The good stories never do.”
@@ -8939,33 +8939,35 @@ Every remaining English line the story prints on this club, by family, with its 
 
 ### `story.pay`
 
-- `story.pay.f16.aek`: “You showed him the old programme. He asked who else had signed it. You told him, the whole way back.”
+- `story.pay.f15.handed`: “You gave it back before anyone waited on you. The flags still came out.”
+- `story.pay.f15.made`: “On Saturday the flags came out dry. The stand doesn’t know who to thank.”
+- `story.pay.f16.aek`: “You showed him the old programme. He asked who else had signed it. You told him.”
 - `story.pay.f16.ask`: “He told you about his own ground: wooden seats, and the sea behind one goal. You still want to go.”
 - `story.pay.f16.ata`: “You showed him two drawings of the same night. He couldn’t tell which one was the child’s.”
 - `story.pay.f16.cel`: “You showed him a list in pencil, two names to a seat. He read every one as if he knew them.”
 - `story.pay.f16.fen`: “You showed him a card with two zeros on it. “Boring?” he asked. You told him how it sounded.”
-- `story.pay.f16.group`: “Your own lot sang all the way back. He waved from the stop, on the beat.”
+- `story.pay.f16.group`: “Your own lot started a song. He clapped along from the bench.”
 - `story.pay.f16.hpt`: “You showed him a thread of a child’s scarf. He wound it round his finger once, and gave it back with care.”
 - `story.pay.f16.hta`: “You showed him a cup ticket gone soft in the wallet. He held it by the edges.”
 - `story.pay.f16.oly`: “You showed him how a ticket folds so it never tears. He folded his bus ticket the same way.”
-- `story.pay.f16.pao`: “You showed him the note that went down the rows behind the goal. He counted the thumbprints.”
+- `story.pay.f16.pao`: “You showed him the ticket from the final. He asked who you took with you.”
 - `story.pay.f16.par`: “You showed him a photo of a board in chalk. He drew his own ground on the pavement, and you drew yours beside it.”
-- `story.pay.f16.raj`: “You showed him the postcards, in order. He bought one at the stop and wrote it there and then.”
+- `story.pay.f16.raj`: “You showed him a postcard written in two hands. He read both of them.”
 - `story.pay.f16.stp`: “You showed him a cardboard letter from your first sign. He held it up, backwards, and grinned.”
 - `story.pay.f16.zri`: “You showed him a map gone soft at the folds. He walked to the ground on it with one finger.”
-- `story.pay.f29.aek`: “At the bottom, the programme with a white side. All these years, and you kept it white.”
-- `story.pay.f29.ata`: “At the bottom, the page with the crease. You flattened it with your hand, like that night.”
+- `story.pay.f29.aek`: “At the bottom, the programme with a white side. Still in one piece.”
+- `story.pay.f29.ata`: “At the bottom, the old notebook, and the creased page pasted in it.”
 - `story.pay.f29.cel`: “At the bottom, the page with the name of who took you. There is room under it for who you took.”
-- `story.pay.f29.fen`: “At the bottom, the tape. He found a player for it next door: Dad’s voice, then the whistle.”
+- `story.pay.f29.fen`: “At the bottom, the tape. Next door still had something to play it on.”
 - `story.pay.f29.hpt`: “At the bottom, the ticket from the final you walked into through the tunnel. He read the seat number out loud.”
 - `story.pay.f29.hta`: “At the bottom, the page with the two halves of tickets. You started the names, and he finished them.”
 - `story.pay.f29.oly`: “At the bottom, the first folded ticket. The crease still holds.”
 - `story.pay.f29.pao`: “At the bottom, Dad’s season card. The row and the seat have rubbed away. You know them anyway.”
-- `story.pay.f29.par`: “At the bottom, a stub of chalk. He drew a line on the box lid with it, just to see. It still writes.”
+- `story.pay.f29.par`: “At the bottom, in the old album, a stub of chalk. It still writes.”
 - `story.pay.f29.raj`: “At the bottom, the card in two hands. He asked for a pen, and now there are three.”
 - `story.pay.f29.stp`: “At the bottom, the smeared poster. The ink ran years ago. He read it out without a mistake.”
 - `story.pay.f29.zri`: “At the bottom, the two-sided card. His side still says he stayed. Yours still says he didn’t.”
-- `story.pay.led`: “Before kick-off the drummer finds you in the row. He remembers who led the end.”
+- `story.pay.led`: “The drummer finds you in the row. He remembers who led the end.”
 - `story.pay.led.late`: “He claps on the beat without being told. You taught the whole end that once.”
 - `story.pay.prep.buy`: “The ticket’s in the drawer. You check it twice before bed.”
 - `story.pay.prep.confetti`: “A bag of torn paper by the door. Dad found some in his tea.”
@@ -8980,9 +8982,9 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.pay.square.given`: “Ofir still has your last copy. He brings it out before every away game.”
 - `story.pay.square.kept`: “The page is full. The kid you promised first still brings it up on the way to a match.”
 - `story.pay.square.kid`: “The kid from the kiosk wall comes to away games now. Your sticker is in his wallet.”
-- `story.pay.wall.bare`: “That week people touched the corner wall on their way up. Nobody knew it was yours.”
-- `story.pay.wall.bare.late`: “The corner wall has been painted over since. You still slow down there on the way up, and tonight somebody asked why.”
-- `story.pay.wall.shape`: “That week two kids were copying your shape in the dust under the corner wall.”
+- `story.pay.wall.bare`: “People still touch the corner wall on their way up. Nobody knows it’s yours.”
+- `story.pay.wall.bare.late`: “The corner wall has been painted over since. You still slow down there.”
+- `story.pay.wall.shape`: “Kids still copy your shape from the corner wall.”
 - `story.pay.wall.shape.late`: “The corner wall has been painted over since. After rain, your shape still comes through.”
 
 ### `story.promise`

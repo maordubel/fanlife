@@ -7,16 +7,22 @@
  *   · the club's kept thing: shown to a stranger at the bus stop (f16-bigger, the way he answered), found in the box (f29);
  *   · the kitchen table: the prep's card says the way it was solved, not the same line on every big night.
  *   · the last sticker of the page (M04), and the end he led on a match night (terrace.ts).
+ * A line that says he was there, went, refused or still has a thing asks the save first (`gone`, `there`): the test
+ * `life-story-overhaul` holds a table of what every line claims and lives every combination against it.
  * Every line reads a flag or a keep the story already writes; words in `payoff-words.ts`. No club, date or score here.
  *
  * GOLD EXTRA (not in the owner's book): the callbacks below; the book's own scenes are only read.
  */
 import {HEISTS, NEEDS, PREP_WAY_IDS, prepId} from './heist'
+import {witnessFlag} from './miss'
 import type {StoryState} from './types'
 
 type S = Pick<StoryState, 'flags' | 'keeps'>
 type After = {mission: string; when: (s: S) => boolean; key: string}
-const met = (id: string, v: string) => (s: S): boolean => s.flags[`story:met:${id}`] === v
+const flag = (f: string, v: string) => (s: S): boolean => s.flags[f] === v
+const met = (id: string, v: string) => flag(`story:met:${id}`, v)
+/** he was there for all of it: the night was not missed and carried on from (miss.ts) */
+const there = (id: string) => (s: S): boolean => s.flags[witnessFlag(id)] === undefined
 
 /** the station (or shared chapter) after the wall, by track: where the street says what it did with the piece */
 export const WALL_SEEN: Readonly<Record<string, string>> = {
@@ -32,11 +38,11 @@ export const LOCAL_SEEN: Readonly<Record<string, {on: string; turns: readonly [s
   'local-oly': {on: 'oly-dont-throw', turns: ['swap', 'keep-count']},
 }
 /** the club's thing he has in his pocket in his twenties, and the one at the bottom of the box in his fifties */
-export const CLUB_THINGS: Readonly<Record<string, {pocket: string; box: string}>> = {
-  oly: {pocket: 'folded-ticket', box: 'folded-ticket'}, hpt: {pocket: 'scarf-thread', box: 'final-stub'}, aek: {pocket: 'signed-programme', box: 'white-side-programme'},
-  pao: {pocket: 'away-note', box: 'dads-card'}, ata: {pocket: 'two-drawings', box: 'creased-page'}, cel: {pocket: 'pencil-list', box: 'album-page'},
-  stp: {pocket: 'cardboard-letter', box: 'smeared-poster'}, par: {pocket: 'board-photo', box: 'chalk'}, fen: {pocket: 'two-zeros-card', box: 'the-tape'},
-  raj: {pocket: 'first-postcard', box: 'postcard-two-hands'}, zri: {pocket: 'paper-map', box: 'two-sided-postcard'}, hta: {pocket: 'cup-ticket', box: 'double-page'},
+export const CLUB_THINGS: Readonly<Record<string, {pocket: string; box: string; /** where the box one went on some lives: given, swapped, torn or in Dad's wallet, so it is not in his box */ gone?: (s: S) => boolean}>> = {
+  oly: {pocket: 'folded-ticket', box: 'folded-ticket', gone: s => flag('track:oly-fold', 'give')(s) || flag('track:oly-dont-throw', 'swap')(s) || flag('track:oly-dont-throw:way', 'old-ticket')(s)}, hpt: {pocket: 'scarf-thread', box: 'final-stub', gone: flag('track:hpt-final:way', 'tickets')}, aek: {pocket: 'signed-programme', box: 'white-side-programme', gone: s => flag('track:aek-return-it', 'halves')(s) || flag('track:aek-return-it:way', 'tear')(s)},
+  pao: {pocket: 'cup-final-ticket', box: 'dads-card'}, ata: {pocket: 'two-drawings', box: 'creased-page', gone: flag('track:ata-dont-throw', 'give-back')}, cel: {pocket: 'pencil-list', box: 'album-page'},
+  stp: {pocket: 'cardboard-letter', box: 'smeared-poster'}, par: {pocket: 'board-photo', box: 'chalk', gone: s => !flag('track:par-after-the-lead', 'chalk-hidden')(s)}, fen: {pocket: 'two-zeros-card', box: 'the-tape'},
+  raj: {pocket: 'postcard-two-hands', box: 'postcard-two-hands'}, zri: {pocket: 'paper-map', box: 'two-sided-postcard'}, hta: {pocket: 'cup-ticket', box: 'double-page'},
 }
 const has = (k: string) => (s: S): boolean => s.keeps.includes(k)
 
@@ -47,14 +53,18 @@ export const PAYOFF_AFTER: readonly After[] = [
   // the stranger at the stop: he shows him the club's thing, or asks about his, or stays with his own lot
   ...Object.entries(CLUB_THINGS).map(([k, t]): After => ({mission: 'f16-bigger', when: s => met('f16-bigger', 'show')(s) && has(t.pocket)(s), key: `story.pay.f16.${k}`})),
   ...(['ask', 'group'] as const).map((v): After => ({mission: 'f16-bigger', when: met('f16-bigger', v), key: `story.pay.f16.${v}`})),
-  ...Object.entries(CLUB_THINGS).map(([k, t]): After => ({mission: 'f29-open-page', when: has(t.box), key: `story.pay.f29.${k}`})),
+  ...Object.entries(CLUB_THINGS).map(([k, t]): After => ({mission: 'f29-open-page', when: s => has(t.box)(s) && !t.gone?.(s) && s.flags['script:F29:start'] !== 'closed', key: `story.pay.f29.${k}`})),
   // the last sticker of the page (M04): who got it is known on the road to a match
   ...(['kid', 'given', 'kept'] as const).map((v): After => ({mission: 'f10-way', when: s => s.flags['script:F06:last'] === v, key: `story.pay.square.${v}`})),
   // he led all three sections of the end (terrace.ts, U14): the drummer remembers, and one day somebody else's first match has the beat
-  {mission: 'f17-almost', when: s => s.flags['terrace:led'] === 'yes', key: 'story.pay.led'},
-  {mission: 'f28-their-first', when: s => s.flags['terrace:led'] === 'yes', key: 'story.pay.led.late'},
+  {mission: 'f17-almost', when: s => s.flags['terrace:led'] === 'yes' && there('f17-almost')(s), key: 'story.pay.led'},
+  {mission: 'f28-their-first', when: s => s.flags['terrace:led'] === 'yes' && there('f28-their-first')(s), key: 'story.pay.led.late'},
 ]
 
-/** a prep's card says how he solved it (the way he took), on every big night */
-export const PAYOFF_MEMORIES: readonly {key: string; when: (s: S) => boolean; to: string}[] = HEISTS.flatMap(h => NEEDS.flatMap(n => PREP_WAY_IDS[n].map(w => (
-  {key: `story.m.${prepId(h.night, n)}.aftermath`, when: (s: S) => s.flags[`story:how:${prepId(h.night, n)}`] === w, to: `story.pay.prep.${w}`}))))
+/** a prep's card says how he solved it (the way he took), on every big night; the flag store's says whether he kept it */
+export const PAYOFF_MEMORIES: readonly {key: string; when: (s: S) => boolean; to: string}[] = [
+  {key: 'story.m.f15-trusted.aftermath', when: flag('script:F15:way', 'handed'), to: 'story.pay.f15.handed'},
+  {key: 'story.m.f15-trusted.aftermath', when: s => s.flags['script:F15:made'] === true, to: 'story.pay.f15.made'},
+  ...HEISTS.flatMap(h => NEEDS.flatMap(n => PREP_WAY_IDS[n].map(w => (
+  {key: `story.m.${prepId(h.night, n)}.aftermath`, when: (s: S) => s.flags[`story:how:${prepId(h.night, n)}`] === w, to: `story.pay.prep.${w}`})))),
+]
