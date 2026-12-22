@@ -9,6 +9,9 @@ import {HALL, HALL_FIXTURES, HALL_STANDS, SEAT, SEAT_VIEW, fromLip, hallHeight, 
 import {ussishkinPlan} from '../scripts/life/blender/ussishkin/plan'
 import {HALL_ATLASES, HALL_NORMALS, hallTexture, hallTier, loadHallAsset, setHallAssetLoader, type HallAsset} from '@/lib/life/rush-render/look/hallAsset'
 
+// The hall's own era (2003-2005): a frame for the picture, not a memory stamped on the life's timeline (see life-guards).
+const HALL_SEASON = 2004
+
 // the rooms' props fetch over the network; the hall's skin only places them
 vi.mock('@/lib/life/rush-render/look/props', () => ({placeProp: () => new T.Group()}))
 
@@ -121,14 +124,14 @@ describe('Ussishkin · one building, many skins', () => {
     const steel = new T.MeshBasicMaterial(), stands = new T.MeshBasicMaterial({color: '#ffffff'})
     interior.add(new T.Mesh(new T.BoxGeometry(), steel), new T.Mesh(new T.BoxGeometry(), stands))
     const asset: HallAsset = {interior, exterior, materials: new Map<string, T.MeshBasicMaterial>([['steel', steel], ['stands', stands]]), triangles: 24}
-    const plan = hallPlan(-60, 5, 40), frame = {year: 2004, night: true, shot: 'bank' as const}
+    const plan = hallPlan(-60, 5, 40), frame = {year: HALL_SEASON, night: true, shot: 'bank' as const}
     const hapoel = buildHall(plan, {ink: '#c8102e', paper: '#ffffff', name: 'Hapoel', initials: 'HTA'}, frame, true, true, asset)
     expect(hapoel.group.name).toBe('hall-bowl-ussishkin')
     expect(interior.parent).toBe(hapoel.group)
     const red = steel.color.getHexString()
     hapoel.dispose()
     expect(interior.parent).toBeNull()
-    const other = buildHall(plan, {ink: '#1a3d8f', paper: '#ffffff', name: 'Other', initials: 'OTH'}, {...frame, year: 2004}, false, true, asset)
+    const other = buildHall(plan, {ink: '#1a3d8f', paper: '#ffffff', name: 'Other', initials: 'OTH'}, {...frame, year: HALL_SEASON}, false, true, asset)
     expect(interior.parent).toBe(other.group)
     expect(steel.color.getHexString()).not.toBe(red)
     // the hall drawn in code only when no building came
@@ -151,12 +154,12 @@ describe('Ussishkin · one building, many skins', () => {
     const asset: HallAsset = {interior, exterior: new T.Group(), materials: new Map([['steel', steel]]), triangles: 12}
     const plan = hallPlan(-60, 5, 40), kit = {ink: '#c8102e', paper: '#ffffff', name: 'Hapoel', initials: 'HTA'}
     // walking in (no shot), then sitting at the seat (shot 'bank'): two keys, two builds
-    const first = buildHall(plan, kit, {year: 2004, night: true}, true, true, asset)
-    const second = buildHall(plan, kit, {year: 2004, night: true, shot: 'bank'}, true, true, asset)
+    const first = buildHall(plan, kit, {year: HALL_SEASON, night: true}, true, true, asset)
+    const second = buildHall(plan, kit, {year: HALL_SEASON, night: true, shot: 'bank'}, true, true, asset)
     expect(interior.parent).toBe(second.group)
     first.dispose()
     expect(interior.parent).toBe(second.group)
-    const third = buildHall(plan, kit, {year: 2004, night: true, shot: 'door'}, true, true, asset)
+    const third = buildHall(plan, kit, {year: HALL_SEASON, night: true, shot: 'door'}, true, true, asset)
     second.dispose()
     expect(interior.parent).toBe(third.group)
     third.dispose()
