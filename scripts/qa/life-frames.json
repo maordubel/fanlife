@@ -5,154 +5,39 @@
    "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=16:30",
    "screen": 3,
    "wait": 5000,
-   "ui": true,
+   "ui": true
+  },
+  {
+   "name": "door",
+   "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=16:30",
+   "screen": 3,
+   "wait": 5000,
+   "ui": false,
+   "js": "({x: H.level.hood.home.door.x, z: H.level.hood.home.door.z, heading: Math.PI})",
    "pick": [
     [
-     0.02,
+     0.1,
      0.4
     ],
     [
-     0.08,
-     0.4
-    ],
-    [
-     0.14,
-     0.4
-    ],
-    [
-     0.2,
-     0.4
-    ],
-    [
-     0.26,
-     0.4
-    ],
-    [
-     0.32,
+     0.3,
      0.4
     ],
     [
      0.38,
-     0.4
-    ],
-    [
-     0.44,
-     0.4
-    ],
-    [
-     0.5,
-     0.4
-    ],
-    [
-     0.56,
-     0.4
-    ],
-    [
-     0.62,
-     0.4
-    ],
-    [
-     0.68,
-     0.4
-    ]
-   ]
-  },
-  {
-   "name": "opening-desk",
-   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=16:30",
-   "w": 1366,
-   "h": 768,
-   "screen": 1,
-   "wait": 5000,
-   "ui": true,
-   "pick": [
-    [
-     0.02,
-     0.5
-    ],
-    [
-     0.07,
-     0.5
-    ],
-    [
-     0.12,
-     0.5
-    ],
-    [
-     0.17,
-     0.5
-    ],
-    [
-     0.22,
-     0.5
-    ],
-    [
-     0.27,
-     0.5
-    ],
-    [
-     0.32,
-     0.5
-    ],
-    [
-     0.37,
-     0.5
-    ],
-    [
-     0.42,
-     0.5
-    ],
-    [
-     0.47,
-     0.5
-    ],
-    [
-     0.52,
-     0.5
-    ],
-    [
-     0.57,
-     0.5
-    ],
-    [
-     0.62,
-     0.5
-    ]
-   ]
-  },
-  {
-   "name": "street-desk",
-   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=16:30",
-   "w": 1366,
-   "h": 768,
-   "screen": 1,
-   "js": "({x: 37, z: 6, heading: Math.PI})",
-   "wait": 5000,
-   "ui": false,
-   "pick": [
-    [
-     0.24,
-     0.66
-    ],
-    [
-     0.28,
-     0.67
-    ],
-    [
-     0.32,
-     0.69
-    ],
-    [
-     0.36,
-     0.7
+     0.35
     ],
     [
      0.41,
-     0.72
+     0.4
     ],
     [
-     0.1,
-     0.9
+     0.41,
+     0.6
+    ],
+    [
+     0.45,
+     0.4
     ]
    ]
   },
@@ -162,33 +47,36 @@
    "screen": 3,
    "wait": 5000,
    "ui": false,
-   "js": "({x: H.sim.x + 5, z: H.sim.z + 2, heading: H.sim.heading})",
-   "pick": [
-    [
-     0.02,
-     0.4
-    ],
-    [
-     0.2,
-     0.51
-    ],
-    [
-     0.22,
-     0.52
-    ],
-    [
-     0.24,
-     0.52
-    ],
-    [
-     0.9,
-     0.38
-    ],
-    [
-     0.51,
-     0.45
-    ]
-   ]
+   "js": "({x: H.sim.x + 5, z: H.sim.z + 2, heading: H.sim.heading})"
+  },
+  {
+   "name": "opening-desk",
+   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=16:30",
+   "w": 1366,
+   "h": 768,
+   "screen": 1,
+   "wait": 5000,
+   "ui": true
+  },
+  {
+   "name": "street-desk",
+   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=16:30",
+   "w": 1366,
+   "h": 768,
+   "screen": 1,
+   "js": "({x: 37, z: 6, heading: Math.PI})",
+   "wait": 5000,
+   "ui": false
+  },
+  {
+   "name": "boulevard",
+   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=16:30",
+   "w": 1366,
+   "h": 768,
+   "screen": 1,
+   "js": "({x: 160, z: 45, heading: 0.4})",
+   "wait": 5000,
+   "ui": false
   }
  ]
 }

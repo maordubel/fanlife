@@ -49,7 +49,7 @@ export type TownCtx = {
   /** where the dusk rig already stood something on the pavement (trees, stalls, bins, stops), so nothing lands on it */
   taken: {x: number; z: number; r: number}[]
 }
-export type Town = {/** QA probe: the town's row and how many of each of its own things stand in the street */ extras(): {town: string; made: Record<string, number>}; fronts(list: Front[]): void; /** everything now standing on the pavement (trees, bins, stops, people), for the street's paper to keep clear of */ blockers(): {x: number; z: number; r: number}[]; update(sim: {x: number; z: number}, t: number, dt: number): void; dispose(): void}
+export type Town = {/** QA probe: the town's row and how many of each of its own things stand in the street */ extras(): {town: string; made: Record<string, number>}; fronts(list: Front[]): void; /** everything now standing on the pavement (trees, bins, stops, people), for the street's paper to keep clear of */ blockers(): {x: number; z: number; r: number}[]; /** where a car stands at a side street's kerb: the real cars park there (fleet.ts) */ curb: readonly {x: number; z: number; ry: number}[]; update(sim: {x: number; z: number}, t: number, dt: number): void; dispose(): void}
 
 const C = (h: THREE.ColorRepresentation) => new THREE.Color(h)
 const fb = (w: number, h: number, d: number, px: number, py: number, pz: number) => new THREE.BoxGeometry(w, h, d).translate(px, py, pz)
@@ -1030,7 +1030,7 @@ export function dressTown(x: TownCtx): Town {
      Each kind is one painted figure under 300 triangles; every one placed is merged into its stretch of street (48 m a
      side), so a whole stretch is ONE draw, and detail.ts takes a stretch off the lens past its reach: the widest view
      draws only the stretches near the lens. Era-checked (`townExtras`), every colour through the club's policy. */
-  const extrasMade: Record<string, number> = {}
+  const extrasMade: Record<string, number> = {}, curb: {x: number; z: number; ry: number}[] = []
   { const want = townExtras(row, x.year), CH = 48, chunks = new Map<string, {cx: number; cz: number; parts: THREE.BufferGeometry[]}>(), parked: {x: number; z: number}[] = []
     const place = (g: THREE.BufferGeometry, px: number, py: number, pz: number, ry: number) => {
       const s = Math.sign(px) || 1, key = `${s}:${Math.floor(pz / CH)}`; let c = chunks.get(key)
@@ -1047,7 +1047,7 @@ export function dressTown(x: TownCtx): Town {
       return null }
     for (const ex of want) { const body = ex.body.map(c => ok(c)), flat = ex.kind === 'shutterGhost' || ex.kind === 'notice'
       let made = 0
-      for (let k = 0; k < ex.n; k++) { const at = spot(flat ? 'flat' : ex.place); if (!at) continue; const g = extraGeo(ex.kind, body, rnd); place(g, at.x, at.y, at.z, at.ry); g.dispose(); made++ }
+      for (let k = 0; k < ex.n; k++) { const at = spot(flat ? 'flat' : ex.place); if (!at) continue; if (ex.place === 'side') { curb.push({x: at.x, z: at.z, ry: at.ry}); made++; continue } const g = extraGeo(ex.kind, body, rnd); place(g, at.x, at.y, at.z, at.ry); g.dispose(); made++ }
       extrasMade[ex.kind] = (extrasMade[ex.kind] ?? 0) + made }
     const mat = vc({roughness: 0.82})
     chunks.forEach(c => { const g = keep(mergeGeometries(c.parts)!); c.parts.forEach(p => p.dispose()); const m = new THREE.Mesh(g, mat); m.name = 'town-extras'; m.position.set(c.cx, 0, c.cz); m.userData.detail = 0.7; m.receiveShadow = true; root.add(m) })
@@ -1137,7 +1137,7 @@ export function dressTown(x: TownCtx): Town {
   function keepDispose(f: () => void) { keep({dispose: f}) }
 
   return {
-    extras: () => ({town: row.town, made: {...extrasMade}}),
+    extras: () => ({town: row.town, made: {...extrasMade}}), curb,
     fronts, blockers: () => taken,
     update(sim, t, dt) { flick(t); for (const f of ticks) f(t, dt, sim) },
     dispose() { x.scene.remove(root) },

@@ -35,8 +35,9 @@ import {keepProps, type Settled} from './look/props'
 import {dressSchool, type SchoolCut} from './look/school'
 import {dressCourt} from './look/court'
 import {dressPlaces, type Places} from './look/places'
+import {createFleet} from './look/fleet'
 import {carCabin, carPaints, carShell, cityGlowTexture, dressDistrict, HOME_SET, type DistrictDress} from './look/district'
-import {intoBox, kitMaterial, loadKit, lod, SHADOW_LAYER, trafficCar} from './look/kit'
+import {loadKit, SHADOW_LAYER} from './look/kit'
 import {placesLook} from '@/lib/life/hood/places/worker'
 import {gpuHurt, phoneCityLadder, sharpGovernor} from './look/sharp'
 import {eraGrade} from '@/lib/life/hood/era'
@@ -623,7 +624,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     // the town's facade pictures (look/district.ts dressPictures) are laid on the walls when their files arrive
     if (pilotCity) { const g = districtDress.group; arrivals.track('facades', () => g.children.some(c => c.name.startsWith('district-facade-'))) }
     // the Blender cars, buses, lamps, kiosks and shelters (look/kitDress.ts) go on behind the card, never in front of him
-    if (pilotCity) arrivals.track('kit', Promise.all([loadKit('vehicles', lite), loadKit('props', lite)]))
+    if (pilotCity) { arrivals.track('kit', loadKit('props', lite)); arrivals.track('cars', districtDress.fleet.settled) }
     addGround(level.goal.z - 51, pilotCity && level.hood.stand ? level.hood.stand.wallZ : level.goal.z - 7)
   } else if (level.place === 'street') {
     addRoad(level.half, level.walk)
@@ -742,7 +743,6 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   const famIx = level.cars.length + (heroCar ? 1 : 0), nCars = famIx + (level.hood ? 1 : 0)
   let famCar: {x: number; z: number; heading: number; colour: string} | null = null, famDriving = false, famPaint = ''
   const carColour: THREE.Color[] = []
-  let carKit = false
   // the real city's moving cars wear the body its kerbs park (look/district.ts carShell), in the era's paints: one car,
   // one look, whether it drives or stands (owner's reports, 19.12.2026: "the cars don't look the same all the time")
   const cityCar = pilotCity && !!level.hood?.city, oldCar = (level.hood?.year ?? 2000) < 1995, carLen = oldCar ? 4.1 : 4.4
@@ -762,9 +762,6 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     for (let i = 0; i < nCars; i++) { carColour[i] ??= C('#ffffff'); cars.body.setColorAt(i, carColour[i]!) }
     cars.bar.setColorAt(0, C('#333333')) // both colour attributes exist before the first compile (packed slots change them later)
     for (const m of Object.values(cars)) { m.castShadow = !lite; m.frustumCulled = false; scene.add(m) }
-    // the Blender car of the era (look/kit.ts) takes the body's place when it arrives: glass and wheels are in it
-    if (cityCar) { const c = cars; void loadKit('vehicles', lite).then(kit => { const g = kit?.geometry(`${trafficCar(level.hood?.year)}_${lod(lite)}`); if (!kit || !g || gone) return
-      c.body.geometry = keep(intoBox(g, {x: 0, y: 0.62, z: 0}, {x: carLen, y: 0.62, z: 1.72}, Math.PI / 2)); c.body.material = keep(kitMaterial(kit.atlas, {trim: bannedColour('#922f29', skin) ? '#7b6662' : '#922f29'})); carKit = true; c.cab.count = 0; c.wheel.count = 0 }) }
   }
   const carObj = new THREE.Object3D(), partObj = new THREE.Object3D()
   /* Only the cars that can be seen are drawn, packed into the first slots (life-street-weight rule 1: an instance scaled to
@@ -774,8 +771,15 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   const carOwner = Int32Array.from({length: Math.max(1, nCars)}, (_, i) => i)
   // (a desk draws every car as it did: only the packing, which drops the bars scaled to nothing and the car at 1e5)
   const carSeen = (x: number, z: number) => { if (!lite) return true; const dx = x - carEx, dz = z - carEz, d2 = dx * dx + dz * dz; return d2 < 64 || (d2 < carFar2 && inPicture(x, 1, z, 5)) }
+  /** the district's real cars drive for the drawn ones once they are in (look/fleet.ts) */
+  const laneFleet = !districtDress && level.place === 'street' && nCars && typeof window !== 'undefined'
+    ? createFleet({parent: scene, lite, year: level.hood?.year ?? null, town: /^(panathinaikos|olympiacos|aek)/.test(spec.skin) ? 'ath' : /^(hapoel|maccabi)-/.test(spec.skin) ? 'tlv' : 'other', plates: /^(panathinaikos|olympiacos|aek|hapoel-|maccabi-)/.test(spec.skin), banned: h => bannedColour(h, skin)}, keep) : null
+  if (laneFleet) void laneFleet.park(duskDress?.curb ?? [])
+  const fleet = () => { const f = districtDress?.fleet ?? laneFleet; return f?.ready ? f : null }
   const placeCar = (car: number, x: number, z: number, yaw: number, police: boolean, t: number) => {
     if (!cars || !carSeen(x, z)) return
+    const f = fleet(), real = f?.car(car)
+    if (f) f.drive(car, x, z, yaw + Math.PI / 2, car === famIx || police ? carColour[car] : undefined)
     const i = carN++
     if (carOwner[i] !== car) { carOwner[i] = car; cars.body.setColorAt(i, carColour[car]!); carDirty = true }
     carObj.position.set(x, 0, z); carObj.rotation.set(0, yaw, 0); carObj.updateMatrix()
@@ -787,12 +791,14 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     else { put(cars.body, i, 0, 0.75, 0, 1, 0.95, 1.7); put(cars.cab, i, -0.2, 1.42, 0, 1, 0.9, 1.75) }
     const wheels: [number, number][] = cityCar ? [[1.35, 0.82], [1.35, -0.82], [-1.35, 0.82], [-1.35, -0.82]] : [[1.3, 0.82], [1.3, -0.82], [-1.3, 0.82], [-1.3, -0.82]]
     wheels.forEach(([wx, wz], k) => put(cars!.wheel, i * 4 + k, wx, cityCar ? 0.32 : 0.34, wz, cityCar ? 0.94 : 1, cityCar ? 0.94 : 1, 1))
-    put(cars.head, i * 2, 2.2, 0.8, 0.55); put(cars.head, i * 2 + 1, 2.2, 0.8, -0.55)
-    put(cars.tail, i, -2.18, 0.9, 0, 0.06, 0.14, 1.4)
+    // the lit lamps sit in the real car's own
+    const nose = real ? real.size[1]! / 2 : 2.2, lampY = real ? real.size[2]! * 0.43 : 0.8, lampZ = real ? real.size[0]! * 0.36 : 0.55
+    put(cars.head, i * 2, nose - (real ? 0.1 : 0), lampY, lampZ); put(cars.head, i * 2 + 1, nose - (real ? 0.1 : 0), lampY, -lampZ)
+    put(cars.tail, i, -nose + 0.02, real ? lampY + 0.06 : 0.9, 0, real ? 0.03 : 0.06, real ? 0.07 : 0.14, real ? 1.3 : 1.4)
     if (!police) return
     // the light bar is the police car's alone: packed like the rest, never a bar scaled to nothing on every other car
-    const on = Math.sin(t * 16) > 0, b = barN; barN += 2
-    put(cars.bar, b, -0.2, 1.95, -0.38, 0.3, 0.16, 0.55); put(cars.bar, b + 1, -0.2, 1.95, 0.38, 0.3, 0.16, 0.55)
+    const on = Math.sin(t * 16) > 0, b = barN, top = real ? real.size[2]! + 0.06 : 1.95; barN += 2
+    put(cars.bar, b, -0.2, top, -0.38, 0.3, 0.16, 0.55); put(cars.bar, b + 1, -0.2, top, 0.38, 0.3, 0.16, 0.55)
     cars.bar.setColorAt(b, C(on ? policeA : '#333333').multiplyScalar(on ? 6 : 1)); cars.bar.setColorAt(b + 1, C(!on ? policeB : '#333333').multiplyScalar(!on ? 6 : 1))
   }
 
@@ -1683,7 +1689,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       // a city car faces the way its lane runs (laneAt's head: 0 = toward −z; the car is drawn nose to +x), never sideways or
       // backwards down its street (owner's reports, 19.12.2026: "cars running to the different directions")
       lensNow()
-      carEx = cam.position.x; carEz = cam.position.z; carN = 0; barN = 0; carDirty = false
+      carEx = cam.position.x; carEz = cam.position.z; carN = 0; barN = 0; carDirty = false; fleet()?.begin()
       { const f = Math.min(lite ? 170 : 280, 1.4 / Math.max(0.003, (scene.fog as THREE.FogExp2 | null)?.density ?? 0.003)); carFar2 = f * f }
       level.cars.forEach((c, i) => { const p = carAt(c, sim.t); placeCar(i, p.x, p.z, c.path && p.head !== undefined ? Math.PI / 2 + p.head : c.axis === 'x' ? (c.dir === 1 ? 0 : Math.PI) : Math.PI / 2, c.police, t) })
       if (heroCar) placeCar(level.cars.length, sim.x, sim.z, Math.PI / 2 + (sim.heading - Math.PI) * -1, false, t)
@@ -1691,7 +1697,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
         // a car with no place yet is not drawn at all
         if (famCar) { if (famPaint !== famCar.colour) { famPaint = famCar.colour; carColour[famIx]!.set(famCar.colour); carOwner.fill(-1) } placeCar(famIx, famCar.x, famCar.z, Math.PI / 2 + (famCar.heading - Math.PI) * -1, false, t) }
       }
-      cars.body.count = carN; cars.cab.count = carKit ? 0 : carN; cars.wheel.count = carKit ? 0 : carN * 4; cars.head.count = carN * 2; cars.tail.count = carKit && !night ? 0 : carN; /* the Blender car has its own lamps: by day the drawn strip floated behind it */ cars.bar.count = barN
+      const drawn = fleet() ? 0 : carN; cars.body.count = cars.cab.count = drawn; cars.wheel.count = drawn * 4; /* by day a real car's own lamps are enough */ const lit = night || !fleet(); cars.head.count = lit ? carN * 2 : 0; cars.tail.count = lit ? carN : 0; cars.bar.count = barN
       for (const m of Object.values(cars)) m.instanceMatrix.needsUpdate = true
       if (carDirty && cars.body.instanceColor) cars.body.instanceColor.needsUpdate = true
       if (barN && cars.bar.instanceColor) cars.bar.instanceColor.needsUpdate = true
@@ -2485,6 +2491,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       // with the last place's cuts
       if ((++farTick & 7) === 0 || farAt.distanceToSquared(cam.position) > 64) { looseFar.update(cam.position); farAt.copy(cam.position) }
     }
+    districtDress?.view(cam); laneFleet?.update(cam)
     composer.render()
     if (jolt > 0.0005) { cam.position.x -= shX; cam.position.y -= shY; cam.rotation.z -= shR }
     lastCalls = renderer.info.render.calls; lastTris = renderer.info.render.triangles

@@ -33,7 +33,8 @@ export const STEP_GAP = 6.5
  * Where a new life gets the stick (owner, 18.12.2026: "a hook, not standing oddly at an odd angle in a room; something
  * that helps a first-time player connect, understand and want to play"): out on the street, his father in front of him a
  * short walk away and in the picture, the camera behind his shoulder with room for it. A ring round the father is
- * searched: walkable, outside the flat, open behind him (where the lens stands), nearest his own door.
+ * searched: walkable, outside the flat, open behind him (where the lens stands), the street running on behind his
+ * father, nearest his own door.
  */
 export function stepSpot(o: {door: {x: number; z: number}; giver: {x: number; z: number}; ok: (x: number, z: number) => boolean; inside?: (x: number, z: number) => boolean}): {x: number; z: number; heading: number} {
   const free = (x: number, z: number) => o.ok(x, z) && !(o.inside?.(x, z))
@@ -44,7 +45,9 @@ export function stepSpot(o: {door: {x: number; z: number}; giver: {x: number; z:
     // the walk to him is open, and so is the ground behind him where the camera stands
     let line = 0; for (const t of [0.25, 0.5, 0.75]) if (free(o.giver.x + ux * r * t, o.giver.z + uz * r * t)) line++
     let back = 0; for (const b of [1.5, 3, 4.5]) if (free(x + ux * b, z + uz * b)) back++
-    const score = line * 3 + back * 2 - Math.hypot(x - o.door.x, z - o.door.z) * 0.05 - Math.abs(r - STEP_GAP) * 0.5
+    // and past his father the picture runs on down the street, not into a wall a step behind him
+    let past = 0; for (const p of [3, 7, 12, 18]) { if (!free(o.giver.x - ux * p, o.giver.z - uz * p)) break; past++ }
+    const score = line * 3 + back * 2 + past * 1.2 - Math.hypot(x - o.door.x, z - o.door.z) * 0.05 - Math.abs(r - STEP_GAP) * 0.5
     if (!best || score > best.score) best = {x, z, score}
   }
   const at = best ?? {x: o.giver.x, z: o.giver.z + STEP_GAP}

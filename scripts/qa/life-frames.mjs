@@ -63,6 +63,8 @@ try {
       for (let k = 0, calm = 0; k < 90 && calm < 3; k++) { calm = await ev(() => window.__hoodGl?.()?.warming === false) ? calm + 1 : 0; await sleep(2000) }
       // a scene that opened by itself while he stood there turns the lens: close it, let the lens come back
       if (f.free !== false) for (let k = 0; k < 4 && await ev(() => !!document.querySelector('[data-life="hood-talk"]')); k++) { await page.keyboard.press('Escape'); await sleep(1500) }
+      // a film that opened by itself (an arrival) is on his face, not on the place: let it end, then film
+      for (let k = 0, on = 0; k < 90 && on < 2; k++) { on = await ev(() => window.__hoodShell?.screen === 'playing') ? on + 1 : 0; if (on < 2) { if (!on) { await page.keyboard.press('Escape'); await ev(() => [...document.querySelectorAll('button')].filter(b => b.offsetParent).find(b => /skip|continue|got it|resume|later|close/i.test(b.textContent || ''))?.click()) } await sleep(on ? 2500 : 1200) } }
       if (f.ui === false) await page.addStyleTag({content: 'body *:not(:has(canvas)):not(canvas){visibility:hidden!important}'})
       await page.screenshot({path: path.join(out, `${f.name}.png`), timeout: 300000})
       const info = await ev(() => { const c = [...document.querySelectorAll('canvas')].sort((a, b) => b.width * b.height - a.width * a.height)[0], s = window.__hood.sim; return {canvas: c && [c.width, c.height], at: {x: s.x, z: s.z, heading: s.heading}, gl: window.__hoodGl?.()} })

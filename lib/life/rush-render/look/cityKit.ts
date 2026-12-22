@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
-import {BAY, STOREY, baysOf, fitsKit, frontPieces, roofPieces, storeysOf, type FrontTown, type FrontWall, type Put} from './cityFronts'
+import {BAY, STOREY, baysOf, coatAge, coatOf, fitsKit, frontPieces, roofPieces, sheetOf, storeysOf, type FrontTown, type FrontWall, type Put} from './cityFronts'
 import {SHADOW_LAYER} from './kit'
 
 /**
@@ -54,10 +54,11 @@ void kPlaster(vec2 p, vec2 dx, vec2 dy, vec3 wall, float wear, float up, out vec
   vec2 q = p * .25; vec2 qx = dx * .25, qy = dy * .25;
   vec3 a = textureGrad(kWallA, q, qx, qy).rgb, an = textureGrad(kWallAn, q, qx, qy).rgb, b = textureGrad(kWallB, q, qx, qy).rgb, bn = textureGrad(kWallBn, q, qx, qy).rgb;
   float macro = textureGrad(kWallBn, p / 23. + vec2(.37, .61), dx / 23., dy / 23.).b, run = textureGrad(kWallBn, p * vec2(1. / 3.1, 1. / 47.), dx * vec2(1. / 3.1, 1. / 47.), dy * vec2(1. / 3.1, 1. / 47.)).b;
-  float h = bn.b * .45 + macro * .9, th = 1.17 - wear * .46 - .12 * (1. - smoothstep(0., 1.1, up)), w = max(.012, fwidth(h) * .6), m = smoothstep(th - w, th + w, h);
-  vec3 ca = a * wall * 1.42; ca = mix(ca, vec3(.30, .25, .19), smoothstep(th - .05, th, h) * .28); ca = mix(ca, vec3(.24, .21, .17), smoothstep(.52, .78, run) * .2);
+  float h = bn.b * .45 + macro * .9, th = 1.3 - wear * .66 - .12 * (1. - smoothstep(0., 1.1, up)), w = max(.012, fwidth(h) * .6), m = smoothstep(th - w, th + w, h);
+  a = mix(vec3(.554, .521, .453), a, mix(.4, 1., smoothstep(.1, .5, wear)));   // fresh paint covers what the old coat shows
+  vec3 ca = a * wall * 1.42; ca = mix(ca, vec3(.30, .25, .19), smoothstep(th - .05, th, h) * .28); ca = mix(ca, vec3(.24, .21, .17), smoothstep(.52, .78, run) * mix(.03, .24, smoothstep(.05, .5, wear)));
   vec3 cb = b * mix(vec3(1.), wall, .45);
-  col = mix(mix(ca, cb, m), vec3(.17, .145, .12), (1. - smoothstep(0., .9, up)) * .42);
+  col = mix(mix(ca, cb, m), vec3(.17, .145, .12), (1. - smoothstep(0., .9, up)) * mix(.16, .42, smoothstep(.05, .5, wear)));
   nrm = mix((an.xy * 2. - 1.) * .8, (bn.xy * 2. - 1.) * 1.25, m); rgh = mix(an.b, .92, m);
 }
 /** a relief without tangents: the frame is read from how the surface and its picture run across the screen */
@@ -153,7 +154,7 @@ const loadPack = (lite: boolean) => { let p = PACKS.get(lite); if (!p) { p = LOA
 export function cityGround(m: THREE.MeshStandardMaterial, name: 'pave' | 'road', o: {lite: boolean; /** metres one step of the mesh's uv covers */ unit: number; tint?: string; keep: <T extends {dispose(): void}>(v: T) => T}) {
   const metres = name === 'pave' ? 4 : 8, tl = new THREE.TextureLoader()
   const t = (k: string, srgb: boolean) => { const x = o.keep(tl.load(`${DIR}${name}-${k}-${o.lite ? 'm' : 'd'}.webp`)); x.wrapS = x.wrapT = THREE.RepeatWrapping; x.anisotropy = 8; x.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; x.repeat.setScalar(o.unit / metres); return x }
-  m.map = t('col', true); m.normalMap = t('nr', false); m.normalScale.setScalar(0.8); m.roughnessMap = null; m.color.set(o.tint ?? '#ffffff'); if (name === 'road') m.color.multiplyScalar(o.lite ? 1.4 : 1.55); m.userData.cityGround = true
+  m.map = t('col', true); m.normalMap = t('nr', false); m.normalScale.setScalar(0.8); m.roughnessMap = null; m.color.set(o.tint ?? '#ffffff'); if (name === 'road') m.color.multiplyScalar(o.lite ? 1.4 : 1.55); else { m.color.r *= 2.35; m.color.g *= 2.45; m.color.b *= 2.65 } /* the baked tiles are wet-dark: the street's are pale concrete */ m.userData.cityGround = true
   // the same four metres never look the same twice: a slow stain over the paving, read from the picture's own small sizes
   m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
     { float a = texture2D(map, vMapUv * .093 + .31, 4.).g, b = texture2D(map, vMapUv * .031 + .17, 5.).g, k = (a + b) * ${name === 'pave' ? '2.35' : '9.5'}; diffuseColor.rgb *= clamp(k * k, .62, 1.4); }`) }
@@ -222,23 +223,28 @@ export function createCityKit(x: {parent: THREE.Object3D; lite: boolean; town: F
   // the far wall: position, normal, colours, the bays' grid
   const far = {pos: [] as number[], nor: [] as number[], wall: [] as number[], paint: [] as number[], grid: [] as number[], uv: [] as number[], idx: [] as number[]}, columns: number[][] = []
   const plan: {start: number; puts: Put[]}[] = []
+  const coats: {x: number; z: number; wall: string}[] = []
   let farMesh: THREE.Mesh | null = null, hide: THREE.BufferAttribute | null = null, pack: Pack | null = null, leafMat: THREE.MeshStandardMaterial | null = null, at: V | null = null, gone = false
   const runs = new Map<string, Run>(), tally = {near: 0, mid: 0}
   let boxes: THREE.InstancedMesh | null = null, within: Hollow | null = null
   const wallQuad = (w: FrontWall, puts: Put[]) => {
-    const n = baysOf(w.L), fl = storeysOf(w.h), one = puts[0]!, [r, g, b] = rgb(one.wall), [pr, pg, pb] = rgb(one.paint), top = 0.8 * w.h / (fl * STOREY), v = far.pos.length / 3, start = columns.length
+    const n = baysOf(w.L), fl = storeysOf(w.h), one = puts[0]!, sheet = sheetOf(puts.find(p => p.cell) ?? one), [r, g, b] = rgb(one.wall), [pr, pg, pb] = rgb(one.paint), top = 0.8 * w.h / (fl * STOREY), v = far.pos.length / 3, start = columns.length
     const ry = Math.atan2(w.nx, w.nz), tx = Math.cos(ry), tz = -Math.sin(ry), fwd = (w.e.x - w.a.x) * tx + (w.e.z - w.a.z) * tz >= 0, A = fwd ? w.a : w.e, E = fwd ? w.e : w.a
     for (let i = 0; i < n; i++) columns.push([])
-    for (const [q, gx] of [[A, 0], [E, n], [E, n], [A, 0]] as const) { const hi = far.pos.length / 3 - v > 1; far.pos.push(q.x, hi ? w.h + top : 0, q.z); far.nor.push(w.nx, 0, w.nz); far.wall.push(r, g, b, one.wear); far.paint.push(pr, pg, pb, one.lit); far.grid.push(gx, hi ? fl + 0.8 / STOREY : 0, start, 0); far.uv.push(one.u - one.u % 1 + gx * BAY, hi ? fl * STOREY + 0.8 : 0) }
+    for (const [q, gx] of [[A, 0], [E, n], [E, n], [A, 0]] as const) { const hi = far.pos.length / 3 - v > 1; far.pos.push(q.x, hi ? w.h + top : 0, q.z); far.nor.push(w.nx, 0, w.nz); far.wall.push(r, g, b, one.wear); far.paint.push(pr, pg, pb, one.lit); far.grid.push(gx, hi ? fl + 0.8 / STOREY : 0, start, 0); far.uv.push(sheet.u + gx * BAY, sheet.v + (hi ? fl * STOREY + 0.8 : 0)) }
     far.idx.push(v, v + 1, v + 2, v, v + 2, v + 3); plan.push({start, puts}); return v
   }
   const api: CityKit = {
     group: G,
     house(walls, roof, o, hollow) {
       const took: FrontWall[] = []; let first: Put | undefined
+      // its own coat of paint, unlike the houses round it, and its own years since the painters
+      const lead = walls.find(fitsKit), c = lead && {x: walls.reduce((s, w) => s + w.a.x, 0) / walls.length, z: walls.reduce((s, w) => s + w.a.z, 0) / walls.length}
+      const coat = lead && c ? {wall: coatOf(lead.id, x.town, coats.filter(q => Math.hypot(q.x - c.x, q.z - c.z) < 38).map(q => q.wall)), wear: coatAge(lead.id)} : {}
+      if (c && coat.wall) coats.push({...c, wall: coat.wall})
       for (const w of walls) {
         if (!fitsKit(w)) continue
-        const puts = frontPieces(w, {town: x.town, year: x.year, ...o, ...(first ? {wall: first.wall, paint: first.paint, wear: first.wear} : {})}); if (!puts.length) continue
+        const puts = frontPieces(w, {town: x.town, year: x.year, ...coat, ...o, ...(first ? {wall: first.wall, paint: first.paint, wear: first.wear} : {})}); if (!puts.length) continue
         first ??= puts[0]; took.push(w); stood.push({w, puts, vert: wallQuad(w, puts), state: -1, box: [], hollow})
       }
       if (roof) for (const p of roofPieces(roof, x.town, x.year)) loose.push({p, m: matrixOf(p)})

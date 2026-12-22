@@ -1776,7 +1776,9 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
         const r=runRef.current!,m=offersOf(p.state).find(o=>o.mission.id===rehearsal)?.mission
         const at=r.level.hood?.places.find(a=>a.id===m?.place)
         if(at){r.sim.x=at.x;r.sim.z=at.z}
-      }
+      } else { // the first picture is the game's own: on the pavement, his father before him (opening.ts)
+        const r = runRef.current!, home = r.level.hood?.home, dad = r.level.hood?.people.find(q => q.id === 'dad')
+        if (home && dad && !chapterAt) { const st = stepSpot({door: home.door, giver: dad, ok: (x, z) => openGround(r.level, x, z), inside: (x, z) => roomAt(home, x, z) !== null}); r.sim.x = st.x; r.sim.z = st.z; r.sim.heading = st.heading } }
       feelRef.current = feelStart({club, born: club.born ?? null, name: shellRef.current.name, run: runRef.current!, sl, play: p}).feel; if(!rehearsal){setBeats([openingBeat(p.state)]); go({t: 'story'})} }
   }, [ready, club, go, start, chapterAt, freshRun, sl, doContinue, startNew, launchChoice])
   // the moments explained the first time (firstUse.ts): a choice that stays, a shop, a missed moment, the map, the cupboard, the notebook
