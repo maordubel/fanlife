@@ -78,9 +78,9 @@ describe('The promise: one clear goal from the first beat', () => {
     expect(wayAct(people, 'ring')?.act).toBe('phone-call')
     for (const t of [WORDS, HE, EL]) {
       expect(t['story.m.the-promise-people.a.ring'], 'ring label').toBeTruthy()
-      expect(t['story.m.the-promise-people.aftermath.ring'], 'his voice on the line').toBeTruthy()
+      expect(t['story.pay.prep.ring'], 'his voice on the line').toBeTruthy()
     }
-    expect(remembered({flags: {'story:how:the-promise-people': 'ring'}, keeps: []} as never, 'story.m.the-promise-people.aftermath')).toBe('story.m.the-promise-people.aftermath.ring')
+    expect(remembered({flags: {'story:how:the-promise-people': 'ring'}, keeps: []} as never, 'story.m.the-promise-people.aftermath')).toBe('story.pay.prep.ring')
     // the kiosk's pair is counted out at its counter, and every way reaches the mate
     expect(wayAct(m, 'the-final')?.act).toBe('coin-count')
     for (const a of m.approaches) expect(a.steps.some(st => st.do === 'talk' && st.who === 'mate'), a.id).toBe(true)

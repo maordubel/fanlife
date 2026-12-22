@@ -1,22 +1,5 @@
 # LIFE — THE MASTER SCRIPT · Raja Casablanca · part 2
 
-#### The neighbour from the third floor · `gig-shopping-neighbour-a4-shirt` · age 7–8 (2014)
-
-*At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
-
-*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
-
-- **Branch 1** — when: has `gig:shopping-neighbour`
-  > *You've done that today already. There's more tomorrow.*
-
-- **Branch 2** — when: has `work:paid:a4-shirt`
-  > *Someone's already doing it today. Come back next time.*
-
-- **Branch 3** — when: always
-  > *Two cloth bags, one with a watermelon. She didn't say thanks at first, she said “hold it from underneath”.*
-  - **Job: “Need a hand? That's heavy.” — up to 1 coin · about 20 min** `do` · mini-game “The route”
-  - **Not now.** `later`
-
 #### The neighbour from the third floor · `gig-shopping-neighbour-a5-first` · age 7–8 (2014)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
@@ -12068,6 +12051,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.pay.prep.mate`: “Youssef is coming, and the whole street knows already.”
 - `story.pay.prep.neighbour`: “Next door is coming. The good shoes are out already.”
 - `story.pay.prep.radio`: “The radio talks again. It’s by the door, with your coat.”
+- `story.pay.prep.ring`: “His voice down the line: “You remembered. The next one, together. I’m in.””
 - `story.pay.prep.shift`: “The money’s on the table. The price is the night itself, behind the counter.”
 - `story.pay.square.given`: “Youssef still has your last copy. He brings it out before every away game.”
 - `story.pay.square.kept`: “The page is full. The kid you promised first still brings it up on the way to a match.”
