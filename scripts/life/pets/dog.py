@@ -240,10 +240,12 @@ def sculpt(P, ear):
     w = bump(-.17, .13, y) * bump(.36, .15, z); P[:, 0] *= 1 + .12 * w
     # ── a full throat, the neck as thick as the skull
     w = bump(.455, .10, z) * smooth(-.20, -.28, y - (z - .455) * -.6) * (1 - smooth(.0, .06, -(y + .39))); P[:, 1] -= .016 * w; P[:, 0] *= 1 + .10 * bump(.48, .10, z) * smooth(-.16, -.24, y) * (1 - smooth(.0, .05, -(y + .36)))
+    w = bump(.385, .085, z) * smooth(-.19, -.27, y) * (1 - smooth(.07, .11, np.abs(x))); P[:, 1] -= .026 * w
     # ── head: a wedge, not a block. Narrower skull, flat cheeks, a long deep muzzle, small eyes, tall upright ears
-    hd = smooth(-.03, .05, -(y + .335) + (z - .60) * .45) * smooth(.47, .50, z); mz = smooth(-.405, -.455, y); f = np.interp(z, [.50, .54, .58, .63, .68], [.83, .86, .92, .98, .96]) * (1 - mz) + 1.10 * mz
+    hd = smooth(-.03, .05, -(y + .335) + (z - .60) * .45) * smooth(.47, .50, z); mz = smooth(-.405, -.455, y); f = np.interp(z, [.50, .54, .58, .63, .68], [.84, .85, .88, .88, .82]) * (1 - mz) + 1.10 * mz
     P[:, 0] *= 1 + (f - 1) * hd; P[:, 1] += hd * np.minimum(y + .415, 0) * .26; P[:, 2] += hd * mz * (z - .565) * .10
-    e = np.clip(ear, 0, 1) * smooth(.635, .67, z); P[:, 2] += e * (z - .645) * .42; P[:, 0] -= e * np.sign(x) * (z - .645) * .22; P[:, 1] += e * (y + .345) * .35
+    P[:, 2] -= hd * np.maximum(z - .635, 0) * .20
+    e = np.clip(ear, 0, 1) * smooth(.635, .67, z); P[:, 2] += e * (z - .645) * .30; P[:, 0] -= e * np.sign(x) * (z - .645) * .22; P[:, 1] += e * (y + .345) * .60
     # the head set close to the shoulders
     t = (np.c_[x, y, z] - a) @ u / np.linalg.norm(b - a); return P - u * (.036 * smooth(0, 1, t))[:, None]
 

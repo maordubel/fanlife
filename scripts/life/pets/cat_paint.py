@@ -6,8 +6,8 @@ from common import *
 import paint as pt
 from cat import TAIL
 
-GREY, LIGHT, DARK, BLACK = srgb('#a3a29d'), srgb('#d6d1c8'), srgb('#4a4c4c'), srgb('#222427')
-BEIGE, WHITE, PINK = srgb('#c0ae97'), srgb('#efece6'), srgb('#cf9a92')
+GREY, LIGHT, DARK, BLACK = srgb('#878a8d'), srgb('#c3c3c1'), srgb('#3b3f43'), srgb('#222427')
+BEIGE, WHITE, PINK = srgb('#a89c8c'), srgb('#efece6'), srgb('#cf9a92')
 
 
 def main(src, out, size, folder):
@@ -17,19 +17,19 @@ def main(src, out, size, folder):
     def hair(a, l, seed):
         s = noise(P, [l, l, a], seed); d = noise(P, [a, l, l], seed + 5); g = noise(P, [a, a, l], seed + 7); leg = 1 - smooth(.10, .14, z)
         w1, w2, w3 = np.abs(nx) ** 3 * (1 - leg), np.abs(nz) ** 3 * (1 - leg) + .02, leg; return (s * w1 + d * w2 + g * w3) / (w1 + w2 + w3)
-    h1, h2 = hair(1600, 230, 1), hair(800, 120, 2); st = .55 * h1 + .45 * h2; rag = (hair(500, 110, 3) - .5) * .010 + (fbm(P, 60, 4) - .5) * .012
+    h1, h2 = hair(1600, 480, 1), hair(900, 300, 2); st = .55 * h1 + .45 * h2; rag = (hair(500, 110, 3) - .5) * .010 + (fbm(P, 60, 4) - .5) * .012
     hd = smooth(.0, .02, -(y + .228) + (z - .262) * .3) * (z > .215)
     ty = np.array(TAIL); tail = np.zeros(len(P)); s = np.zeros(len(P)); A = np.c_[np.zeros(len(ty)), ty]; best = np.full(len(P), 9.0)
     for i in range(len(A) - 1):
         d, t, q = segment(P, A[i], A[i + 1]); k = d < best; best[k] = d[k]; s[k] = (i + t[k]) / (len(A) - 1)
     tail = ((y > .122) & (best < .032) & (z > .07)) * smooth(.118, .135, y)
     # ── ground: silver, warmer low on the flank, paler to the belly
-    low = smooth(.232, .165, z + rag) * (1 - hd); c = mix(np.tile(GREY, (len(P), 1)), LIGHT, .9 * low * smooth(.095, .125, z)); c = mix(c, BEIGE, .38 * smooth(.35, .7, fbm(P, 16, 6)) * (1 - low * .5))
+    low = smooth(.232, .165, z + rag) * (1 - hd); c = mix(np.tile(GREY, (len(P), 1)), LIGHT, .85 * low * smooth(.095, .125, z)); c = mix(c, BEIGE, .38 * smooth(.35, .7, fbm(P, 16, 6)) * (1 - low * .5))
     c = mix(c, DARK, .34 * smooth(-.165, -.20, y) * smooth(.215, .235, z) * (1 - hd)); c = mix(c, DARK, .16 * tail)
     c = mix(c, DARK, .34 * smooth(.205, .258, z + rag) * (1 - hd) * (1 - tail))
     # ── stripes round the ribs, broken into spots, thicker towards the back; one dark line along the spine
-    wob = (fbm(P, 22, 8) - .5) * .030 + .10 * (z - .2) * np.where(y > .02, -.9, .35); ph = (y + wob) / .0245
-    tri = np.abs(ph - np.round(ph)) * 2; row = np.round(ph); brk = fbm(np.c_[row * .37 + right * .13, z, 0 * z] , 62, 9) * .6 + fbm(P, 70, 19) * .4; width = .38 - .16 * low + .14 * smooth(.235, .26, z)
+    wob = (fbm(P, 15, 8) - .5) * .075 + (fbm(P, 48, 28) - .5) * .022 + .10 * (z - .2) * np.where(y > .02, -.9, .35); ph = (y + wob) / .0245
+    tri = np.abs(ph - np.round(ph)) * 2; row = np.round(ph); brk = fbm(np.c_[row * .37 + right * .13, z, 0 * z] , 62, 9) * .6 + fbm(P, 70, 19) * .4; width = .20 + .42 * noise(np.c_[row * .71 + right * .4, z * 14, 0 * z], 1, 29) - .16 * low + .14 * smooth(.235, .26, z)
     body = (1 - hd) * (1 - tail) * (z > .10); str_ = (1 - smooth(width - .42, width + .46, tri + (brk - .5) * 2.4 + (st - .5) * .45)) * smooth(.128, .185, z - .045 * smooth(.02, .08, y) * -1) * body
     spine = (1 - smooth(.006, .016, ax + rag * .6)) * smooth(.2, .7, nz) * body * (z > .22); str_ = np.maximum(str_, spine * .85)
     # legs: bands

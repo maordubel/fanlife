@@ -71,6 +71,7 @@ def grow(P):
     """a young cat's head is large for her body; the painter keeps the coordinates of before (attribute `was`)"""
     P = P.copy()
     for e in EYES.values(): r = np.linalg.norm(P - e, axis=1); k = 1 - smooth(.0125, .027, r); P = P + (e - P) * k[:, None] * [.24, .1, .30]
+    x, y, z = P.T.copy(); P[:, 2] += np.clip(.2415 - z, 0, .03) * .42 * smooth(-.246, -.275, y) * (z > .205); P[:, 0] *= 1 - .16 * smooth(.250, .232, z) * smooth(-.235, -.27, y) * (z > .205)
     c = np.array([0, -.232, .250]); w = smooth(-.01, .03, -(P[:, 1] + .232) + (P[:, 2] - .262) * .3) * (P[:, 2] > .205); return P + (P - c) * (.14 * w)[:, None]
 
 

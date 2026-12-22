@@ -6,7 +6,7 @@ from common import *
 import paint as pt
 from dog_shape import TAIL
 
-GINGER, DEEP, LIGHT = srgb('#ad672f'), srgb('#8a5026'), srgb('#cf9857')
+GINGER, DEEP, LIGHT = srgb('#a25a2f'), srgb('#74391d'), srgb('#c79a68')
 WHITE, CREAM, SKIN = srgb('#eeebe4'), srgb('#ded3c2'), srgb('#d8b2a4')
 FRECK, TICK, BLACK, NOSE = srgb('#b98254'), srgb('#6a625d'), srgb('#1d1a1a'), srgb('#2b2b2e')
 
@@ -24,7 +24,7 @@ def main(src, out, size, folder):
         w1 = np.abs(nx) ** 3 * (1 - leg); w2 = leg * (np.abs(nx) + np.abs(ny)) ** 2; w3 = np.abs(nz) ** 3 + .02
         lg = noise(P, [across, across, along], seed + 7); s = noise(P, [along, along, across], seed + 9)
         return (s * w1 + lg * w2 + c * w3) / (w1 + w2 + w3)
-    h1, h2 = hair(1100, 150, 1), hair(600, 80, 2); streak = .6 * h1 + .4 * h2
+    h1, h2 = hair(1150, 430, 1), hair(700, 270, 2); streak = .6 * h1 + .4 * h2
     big = fbm(P, 9, 11); edge = (hair(420, 80, 21) - .5) * .0075 + (fbm(P, 40, 31) - .5) * .016 + (fbm(P, 130, 32) - .5) * .006   # ragged border, along the hair
     soft = lambda d, w=.006: smooth(-w, w, d + edge)      # d > 0 is inside
     # ── WHITE, area by area (d = metres inside)
@@ -55,8 +55,8 @@ def main(src, out, size, folder):
     brown = soft(patch, .0045); ear = np.maximum(smooth(.632, .642, z + (ax - .06) * .5) * (ax > .050) * (y > -.40), smooth(.600, .610, z) * smooth(.062, .067, ax + (z - .60) * .2) * (y > -.375)); brown = np.maximum(brown, ear)
     white = np.where(head > .5, 1 - brown, white)
     # ── colour of the brown: deeper on the back, lighter on the flank and behind the thigh
-    up = smooth(.36, .50, z) * (1 - hd); b = mix(np.tile(GINGER, (len(P), 1)), DEEP, .80 * up * smooth(.0, .8, nz) + .25 * (big - .3)); b = mix(b, LIGHT, .45 * smooth(.35, .75, fbm(P, 6, 5)) * (1 - up) + .30 * smooth(.3, .9, ny) * (z > .2)); b = mix(b, srgb('#d6a263'), .62 * smooth(.47, .37, z) * smooth(-.24, -.02, y) * (1 - tl))
-    b = mix(b, DEEP, .45 * bump(-.400, .022, y) * bump(.612, .020, z) * hd); b = b * (1 + (streak - .5) * .17)[:, None]
+    up = smooth(.36, .50, z) * (1 - hd); b = mix(np.tile(GINGER, (len(P), 1)), DEEP, .80 * up * smooth(.0, .8, nz) + .25 * (big - .3)); b = mix(b, LIGHT, .45 * smooth(.35, .75, fbm(P, 6, 5)) * (1 - up) + .30 * smooth(.3, .9, ny) * (z > .2)); b = mix(b, srgb('#cda06c'), .66 * smooth(.47, .37, z) * smooth(-.24, -.02, y) * (1 - tl))
+    b = mix(b, DEEP, .45 * bump(-.400, .022, y) * bump(.612, .020, z) * hd); b = b * (1 + (streak - .5) * .11)[:, None]
     w = mix(np.tile(WHITE, (len(P), 1)), CREAM, .55 * smooth(.45, .8, fbm(P, 14, 6)) + .2 * (z < .1)); w = w * (1 + (streak - .5) * .09)[:, None]
     w = mix(w, SKIN, .42 * belly * smooth(.3, .9, -nz) + .30 * hleg * smooth(.4, .9, med) * (z > .18) + .16 * chestu * (z < .33))
     # ── freckles on the white: small, soft, ginger; longer than wide, along the hair

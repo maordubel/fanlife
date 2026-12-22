@@ -4,6 +4,7 @@ import bpy
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 from common import *
+from scipy.spatial import cKDTree
 import rig, dog_poses
 
 # the thigh's outline over the folded leg, seen from the side: (forward of the rump, above the ground), in body lengths
@@ -46,17 +47,23 @@ def fold(o, arm):
     for s in (1, -1):  # the knee well forward, over the flank: one soft push, so nothing tears
         kn = np.array([rump - .315 * L, z0 + .235 * L]); f = np.exp(-(np.linalg.norm(V[:, 1:] - kn, axis=1) / .085) ** 2) * smooth(.045, .085, s * V[:, 0]) * (1 - fore); V[:, 1] -= .034 * f; V[:, 2] += .012 * f
     nr = normals(o, V); n0 = normals(o, P)
-    patch = np.zeros_like(V)
+    patch = np.zeros_like(V); was = np.empty(len(P) * 3); o.data.attributes['was'].data.foreach_get('vector', was); was = was.reshape(-1, 3)
     for s, sd in ((1, '.L'), (-1, '.R')):  # every outer skin inside the outline rises to one dome; thigh on top, flank and shin just under it
         th, sh, hk = g('thigh' + sd), g('shin' + sd), g('hock' + sd, 'foot' + sd); d = V[:, 1:] - c; r = np.linalg.norm(d, axis=1) / er(np.arctan2(d[:, 1], d[:, 0])); X = np.percentile(s * V[th > .6][:, 0], 94)
+        k = smooth(.4, .8, th + sh) * smooth(.02, .05, s * V[:, 0]) * smooth(.88, .96, r) * (cap[:, 0] == 0); V[:, 1:] += (c + d * (.90 / np.maximum(r, .5))[:, None] - V[:, 1:]) * k[:, None]; r = np.where(k > .5, .9, r)  # nothing of the leg looks out past the patch
         dome = X * (.50 + .47 * np.sqrt(np.clip(1 - np.clip(r, 0, 1) ** 2.6, 0, 1))) - .0012 * sh - .002 * np.clip(trunk, 0, 1); F = [tuple(p.vertices) for p in o.data.polygons]
         for turn in range(4):  # whatever an eye at the side can see, creases too
             tree = BVHTree.FromPolygons([tuple(v) for v in V], F); see = np.zeros(len(V))
             for i in np.nonzero((r < 1.34) & (s * V[:, 0] > -.03) & (tail < .05) & (hk < .6))[0]: see[i] = tree.ray_cast(Vector(V[i]) + Vector((s * .0015, 0, 0)), Vector((s, 0, 0)))[0] is None
             k = np.clip(rig.relax(o, see[:, None], np.ones(len(V)), 2)[:, 0] * 1.6, 0, 1) * (1 - smooth(.92, 1.30, r)) * (1 - smooth(.2, .6, hk)); V[:, 0] += s * (dome - s * V[:, 0]) * k * np.where(dome > s * V[:, 0], 1, .85)
-        on = cap[:, 0] == s; q = cap[on]; rr, t = q[:, 1], q[:, 2]; t = np.arctan2(np.sin(t), np.cos(t)); R = er(t) * np.minimum(rr * 1.12, 1.09); patch[on] = np.c_[s * (X * (.54 + .53 * np.sqrt(np.clip(1 - rr ** 2.6, 0, 1))) + .004 - .055 * smooth(.86, 1, rr)), c[0] + R * np.cos(t), np.maximum(c[1] + R * np.sin(t), z0 + .002)]
+        on = cap[:, 0] == s; q = cap[on]; rr, t = q[:, 1], q[:, 2]; t = np.arctan2(np.sin(t), np.cos(t)); R = er(t) * np.minimum(rr * 1.12, 1.09); Y = c[0] + R * np.cos(t); Z = np.maximum(c[1] + R * np.sin(t), z0 + .002); X0 = X * (.54 + .53 * np.sqrt(np.clip(1 - rr ** 2.6, 0, 1))) + .004
+        main = [f for f in F if cap[f[0], 0] == 0]; tree = BVHTree.FromPolygons([tuple(v) for v in V], main); idx = np.nonzero(on)[0]; vis = np.nonzero((see > 0) & (cap[:, 0] == 0) & (sh + hk < .25) & (s * V[:, 0] > .02) & (fore < .2))[0]; kd = cKDTree(V[vis][:, 1:]); j = vis[kd.query(np.c_[Y, Z])[1]]
+        for a, i in enumerate(idx):  # the rim runs out into the skin it lies on
+            h = tree.ray_cast(Vector((s * .5, Y[a], Z[a])), Vector((-s, 0, 0)))[0]; e = s * h[0] - .0025 if h is not None and s * h[0] > .02 else X0[a] - .05; w = smooth(.62, .98, rr[a]); patch[i] = (s * (X0[a] * (1 - w) + e * w), Y[a], Z[a])
+        was[idx] = was[j]
         k = smooth(.3, .8, hk); V[:, 0] -= s * .022 * k; V[:, 2] -= k * max(0, z[hk > .7].min() - z0)
     V[:, 2] = np.maximum(V[:, 2], np.minimum(V0[:, 2], z0))
     D = V - V0; D = rig.relax(o, D, np.clip((np.abs(D).max(1) > 1e-5) * 1.0 + (leg + trunk > .2) * .6, 0, 1), 2); V = V0 + D; on = cap[:, 0] != 0; V[on] = patch[on]; D = V - V0
+    was = rig.relax(o, was, on * .9, 5); o.data.attributes['was'].data.foreach_set('vector', was.ravel())
     o.shape_key_add(name='Basis'); key = o.shape_key_add(name='folded'); N = inside(M, p.rest, W, names, V); N[np.linalg.norm(D, axis=1) < 1e-5] = P[np.linalg.norm(D, axis=1) < 1e-5]; key.data.foreach_set('co', N.ravel()); key.value = 0
     print('folded: moved', int((np.linalg.norm(D, axis=1) > .002).sum()), 'most', round(float(np.linalg.norm(D, axis=1).max()), 3))
