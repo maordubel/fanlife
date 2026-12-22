@@ -43,7 +43,7 @@ export interface PropPlace {
   /** multiply every colour toward this one (the family's cloth, the house's paint) by `tintK` (default .75) */
   tint?: string; tintK?: number
   shadow?: boolean
-  /** the drawn stand-ins this piece takes over: taken out of the room when it arrives */
+  /** the drawn stand-ins this piece takes over: taken out of the room when it is first drawn in their place */
   replaces?: THREE.Object3D[]
   /** called once it stands (to hang it with the walls, to light it) */
   ready?: (g: THREE.Group) => void
@@ -84,6 +84,18 @@ export function fitScale(size: {x: number; y: number; z: number}, o: Pick<PropPl
 }
 
 /**
+ * Run `then` when the piece is first drawn on the camera. The stage holds new things off the camera while their
+ * materials compile and their pictures upload (stage.ts `warmNew`); a stand-in taken away before that left a hole in
+ * the room for seconds on a slow phone (frames of 22.12.2026: no television, no chairs).
+ */
+export function onceDrawn(piece: THREE.Object3D, then: () => void): void {
+  const meshes: THREE.Mesh[] = []; piece.traverse(x => { if ((x as THREE.Mesh).isMesh) meshes.push(x as THREE.Mesh) })
+  if (!meshes.length) { then(); return }
+  let done = false
+  for (const m of meshes) m.onBeforeRender = () => { if (done) return; done = true; for (const n of meshes) n.onBeforeRender = () => {}; then() }
+}
+
+/**
  * Stand a piece in a room. Returns its group at once (empty until the piece arrives) so the caller can
  * hang it, hide it with the room or move it like anything else it drew.
  */
@@ -102,7 +114,7 @@ export function placeProp(parent: THREE.Object3D, id: PropId, o: PropPlace, keep
       if (tint) { const paint = (mat: THREE.Material) => { const c = mat.clone() as THREE.MeshStandardMaterial; c.color.lerp(tint, k); keep?.(c); return c }
         m.material = Array.isArray(m.material) ? m.material.map(paint) : paint(m.material) } })
     g.add(piece)
-    for (const r of o.replaces ?? []) r.removeFromParent()
+    onceDrawn(piece, () => { for (const r of o.replaces ?? []) r.removeFromParent() })
     o.ready?.(g)
   })
   return g
