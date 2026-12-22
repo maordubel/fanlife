@@ -11,6 +11,7 @@
  */
 import type {Cond, Effect, StoryState} from '../types'
 import type {ActId} from '../script/types'
+import {placeKey, saidHere, spotOf} from '../../speech/where'
 import type {DChoice, DLine, Drama, Presence} from './types'
 
 export const WORKER_CLUB = 'hapoel-tel-aviv'
@@ -105,9 +106,9 @@ const today = (s: S) => `${s.week ?? 0}:${s.day ?? ''}`
 /** THE WORKER's conversation this person (or this place: `at:<place>`) has for him now; one a day each */
 export function workerFor(o: {who: string; club: string; state: S; any?: boolean}): {conv: string; branch: number} | null {
   if (!DATA) return null
-  if (!o.any && o.state.flags[workerDayFlag(o.who)] === today(o.state)) return null
+  if (!o.any && o.state.flags[workerDayFlag(placeKey(o.who))] === today(o.state)) return null
   for (const [conv, t] of Object.entries(DATA.talks)) {
-    if (t.giver !== o.who || o.state.age < t.from || o.state.age > t.to || !playsOn(conv, t, o.club)) continue
+    if (!saidHere(spotOf(conv, t.giver), o.who) || o.state.age < t.from || o.state.age > t.to || !playsOn(conv, t, o.club)) continue
     const b = branchNow(t, conv, o.state)
     if (b !== null) return {conv, branch: b}
   }
@@ -155,7 +156,7 @@ export function workerDrama(conv: string, branch: number, s: S): (Drama & {openF
     lines: (c.toasts ?? []).map(k => ({who: 'n', text: '', key: k})), ...(c.act ? {act: c.act} : {}), ...(c.pres ? {presence: c.pres} : {}), ...(c.next && DATA!.talks[c.next] ? {next: c.next} : {}),
   }))
   const mark = [...played(s, conv), branch].join(',')
-  const openFx: Effect[] = [...own(b.fx, s), {flag: playedFlag(conv), v: mark}, ...(s.week !== undefined ? [{flag: workerDayFlag(t.giver), v: today(s)}] : [])]
+  const openFx: Effect[] = [...own(b.fx, s), {flag: playedFlag(conv), v: mark}, ...(s.week !== undefined ? [{flag: workerDayFlag(placeKey(spotOf(conv, t.giver) ?? t.giver)), v: today(s)}] : [])]
   if (b.pres) openFx.push({flag: `pres:${id}`, v: b.pres})
   return {id, origin: [`the-worker:lib/life/content/${t.src}.ts#${conv}`], who: t.giver, from: t.from, to: t.to, title: '', titleKey: `wk.${conv}|name`, lines, choices,
     openFx, ...(b.next && DATA!.talks[b.next] ? {openNext: b.next} : {}), ...(b.act ? {openAct: b.act} : {})}
@@ -168,5 +169,5 @@ export function workerNext(conv: string, s: S, club: string = WORKER_CLUB): {con
   return b === null ? null : {conv, branch: b}
 }
 /** the cast book's places a conversation may be THERE at (`at:<place>`), for the host's arrival hook */
-export const WORKER_PLACES: readonly string[] = ['home', 'kiosk', 'corner', 'school', 'pitch', 'ground', 'hall', 'club-store']
+export const WORKER_PLACES: readonly string[] = ['home', 'kiosk', 'corner', 'school', 'pitch', 'ground', 'hall', 'club-store', 'workshop', 'media', 'office']
 export type {Cond}

@@ -81,7 +81,9 @@ export function Talk({auto = false, narration = false, portrait, face, node, nam
     const text = fn.current.say(b), full = paceMs(text, b), len = nextIn(text, b, beats[ix + 1]), mouth = b.as !== 'aside' && b.as !== 'thought' && b.as !== 'chant' && b.as !== 'radio'
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame)
-      const dt = document.hidden ? 0 : Math.min(120, now - was); was = now
+      let dt = document.hidden ? 0 : Math.min(120, now - was); was = now
+      // (the frames job steps the talk by hand: a software renderer's seconds are not a phone's)
+      const step = (window as unknown as {__talkStep?: {ms: number}}).__talkStep; if (step) { dt = Math.min(120, step.ms); step.ms -= dt }
       t += dt * (hold.current ? SPEECH.fast : 1)
       const l = mouth && t < full * SPEECH.lips; if (l !== lips) { lips = l; fn.current.onTyping?.(l) }
       // with reduced motion nothing moves on by itself: he goes on when he has read it

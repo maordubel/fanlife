@@ -32,8 +32,10 @@ export const STAGED: Readonly<Record<string, readonly Beat[]>> = {
 
   /* ── in the stand, a song starting (the derby's own talk): it grows over them, and they shout over it ── */
   'wk.derby:chant|b0|l0': [b('crowd', 'chant.1', {as: 'chant', loud: 1}), b('crowd', 'chant.2', {as: 'chant', loud: 2}), b('crowd', 'chant.3', {as: 'chant', loud: 3})],
-  'wk.derby:chant|b0|l1': [b('crowd', 'chant.3', {as: 'chant', loud: 3}), b('mate', 'chant.mate', {as: 'shout', over: true, mood: 'laugh', gesture: 'cheer'}), b('hero', 'chant.hero', {as: 'shout', over: true}), b('mate', 'chant.mate2', {as: 'shout', cut: true, mood: 'laugh'}), b('veteran', 'chant.old', {over: true})],
-  'wk.derby:chant|b0|l2': [], 'wk.derby:chant|b0|l3': [],
+  'wk.derby:chant|b0|l1': [b('crowd', 'chant.3', {as: 'chant', loud: 3}), b('mate', 'chant.mate', {as: 'shout', over: true, mood: 'laugh', gesture: 'cheer'}), b('hero', 'chant.hero', {as: 'shout', over: true}), b('mate', 'chant.mate2', {as: 'shout', cut: true, mood: 'laugh'})],
+  'wk.derby:chant|b0|l2': [],
+  // (the end sings on while he makes up his mind)
+  'wk.derby:chant|b0|l3': [b('crowd', 'chant.3', {as: 'chant', loud: 3}), b('veteran', 'chant.old', {over: true})],
   'wk.derby:chant|b0|c:join|e3.text': [b('crowd', 'chant.3', {as: 'chant', loud: 3}), b('mate', 'chant.join.1', {as: 'shout', over: true, mood: 'laugh', gesture: 'cheer'}), b('veteran', 'chant.join.2', {})],
   'wk.derby:chant|b0|c:help|e3.text': [b('crowd', 'chant.2', {as: 'chant', loud: 2}), b('hero', 'chant.help.1', {as: 'whisper', over: true}), b('mate', 'chant.help.2', {as: 'shout', mood: 'proud', gesture: 'cheer'}), b('veteran', 'chant.help.3', {})],
 }

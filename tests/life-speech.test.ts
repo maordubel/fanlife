@@ -1,3 +1,4 @@
+import {readFileSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
 import heS from '@/lib/life/hood/i18n/speech.he.json'
 import elS from '@/lib/life/hood/i18n/speech.el.json'
@@ -10,6 +11,9 @@ import {ANSWERS, PASSES, STAGED, STAND_TALKS} from '@/lib/life/hood/speech/stage
 import {backlog} from '@/lib/life/hood/speech/audit'
 import {beatsOf, fits, groupsOf, onGlass, paceMs, plain, runMs, SPEECH, splitLine, wordsOf} from '@/lib/life/hood/speech/speech'
 import {balloon, headRect, place, type Mouth, type Rect} from '@/lib/life/hood/speech/balloon'
+import {saidHere, spotOf, TALK_AT} from '@/lib/life/hood/speech/where'
+import {setWorker, WORKER_PLACES, workerFor} from '@/lib/life/hood/story/drama/worker'
+import {ROOMS} from '@/lib/life/hood/places/home'
 import {ourSide, talkView} from '@/lib/life/hood/speech/view'
 
 const ALL: Record<string, string> = {...STORY_WORDS, ...HOOD_WORDS, ...DATA.words}
@@ -93,4 +97,26 @@ describe('LIFE · speech: the picture follows the beat', () => {
     expect(v('dad').mood).toBe('laugh'); expect(v('hero').mood).toBe('warm'); expect(v('dad').punch).toBeTruthy()
   })
   it('a guest from the other side does not wear the club’s edge', () => { expect(ourSide('dad')).toBe(true); expect(ourSide('fan-azoulay')).toBe(false); expect(ourSide('crowd')).toBe(false) })
+})
+
+describe('LIFE · speech: a line about a thing is said where the thing is', () => {
+  const life = (age: number, flags: Record<string, unknown> = {}) => ({age, week: 1, day: 2, flags, money: 0, keeps: [], bonds: {dad: 0, mate: 0, kiosk: 0, neighbour: 0}}) as never
+  it('every conversation that came over as “at home” has its own place, and that place is one the game can stand him in', () => {
+    const at = Object.entries(DATA.talks).filter(([, t]) => t.giver === 'at:home').map(([c]) => c)
+    expect(at.filter(c => !(c in TALK_AT))).toEqual([]); expect(Object.keys(TALK_AT).filter(c => !DATA.talks[c])).toEqual([])
+    const known = new Set(['at:home', ...ROOMS.map(r => `at:home:${r}`), ...WORKER_PLACES.map(p => `at:${p}`)])
+    expect(Object.entries(TALK_AT).filter(([, s]) => s !== null && !known.has(s))).toEqual([])
+  })
+  it('his bed is spoken of in his room, and nowhere else: not on the pavement by the door, not in the kitchen', () => {
+    setWorker(DATA as never)
+    const said = (who: string) => { const f = workerFor({who, club: 'hapoel-tel-aviv', state: life(6)}); return f?.conv ?? null }
+    expect(said('at:home:room')).toBe('bed')
+    for (const [c, t] of Object.entries(DATA.talks)) if (/\bbed\b|pillow/i.test(DATA.words[(t.b[0]!.lines ?? [])[0]?.[1] ?? ''] ?? '') && t.giver === 'at:home') expect(spotOf(c, t.giver), c).toBe('at:home:room')
+    for (const r of ['hall', 'living', 'kitchen']) expect(spotOf(said(`at:home:${r}`) ?? '', 'x')).not.toBe('at:home:room')
+    expect(saidHere('at:home:room', 'at:home')).toBe(false); expect(saidHere('at:home', 'at:home:kitchen')).toBe(true); expect(saidHere(null, 'at:home')).toBe(false)
+  })
+  it('the host asks what home holds only from a room of the flat', () => {
+    const host = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8')
+    expect(host).not.toMatch(/storyFor\('at:home'\)/); expect(host.match(/storyFor\('home'\)/g)).toHaveLength(1); expect(host).toMatch(/homeTalkRef\.current\(roomAt\(/)
+  })
 })
