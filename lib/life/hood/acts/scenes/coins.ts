@@ -74,6 +74,6 @@ export const coinsScene = {
       if (land > 0) { g.globalAlpha = land; g.fillStyle = ink.accent; g.font = `700 ${Math.round(42 * u)}px Georgia, serif`; g.textAlign = 'center'; g.fillText('+' + String(c.v), x, y - r - 30 * u * (1 - land)); g.globalAlpha = 1 }
     }
     // the washer goes back with a dull clink: a cross over it for a beat
-    vignette(g, W, H, 0.45); grain(g, W, H, Math.floor(now * 24), 0.04)
+    vignette(g, W, H, 0.45); grain(g, W, H, 0.04)
   },
 }
