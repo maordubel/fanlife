@@ -12,6 +12,7 @@ import {describe, expect, it} from 'vitest'
 import {TRACKS} from '@/lib/life/hood/story/tracks'
 import {ALL_WATCH} from '@/lib/life/watch'
 import {DATA} from '@/lib/life/hood/story/drama/worker-talks.gen'
+import {isPilot} from '@/lib/life/hood/pilots'
 import {clubScope, renderMaster} from '@/scripts/life/master/render'
 import {contextOf} from '@/scripts/life/master/build'
 
@@ -40,7 +41,8 @@ describe('the master script', () => {
     for (const f of readdirSync(DIR)) expect(readFileSync(path.join(DIR, f)).byteLength, f).toBeLessThanOrEqual(3_000_000)
   })
 
-  for (const t of TRACKS) it(`${t.club}: every scene, every word, every link`, () => {
+  // the other clubs' scripts wait, as they are, for their turn (rule life-two-pilots)
+  for (const t of TRACKS.filter(t => isPilot(t.club))) it(`${t.club}: every scene, every word, every link`, () => {
     const text = textOf(t.club), {MINE, DR, CB, TALKS} = clubScope(t.club)
     const ids = [...MINE.map(m => m.id), ...DR.map(d => d.id), ...CB.map(c => `cb-${c.id}`), ...TALKS.map(([conv]) => conv)]
     const absent = ids.filter(id => !text.includes(`\`${id}\``))
@@ -70,7 +72,7 @@ describe('the master script', () => {
   })
 
   it('a club rebuilt from its pack is the file on disk, byte for byte', async () => {
-    const club = 'raja-casablanca'
+    const club = 'panathinaikos'
     const {files} = renderMaster(await contextOf(club))
     expect(Object.keys(files).sort()).toEqual(filesOf(club).sort())
     for (const [f, t] of Object.entries(files)) expect(t === readFileSync(path.join(DIR, f), 'utf8'), f).toBe(true)

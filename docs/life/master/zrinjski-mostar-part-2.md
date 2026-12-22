@@ -1,39 +1,5 @@
 # LIFE — THE MASTER SCRIPT · Zrinjski Mostar · part 2
 
-#### `a5-close` · age 6–8 (2000)
-
-*Reached only from another conversation (its `goto`) · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
-
-*Direction: continues the scene before it, same place, same light; ambience under the words, no music.*
-
-- **Branch 1** — when: has `a5:late` · he lives it: late
-  > *Behind the railing they're already shouting “Red, Red”. It's started without you.*
-  - On opening: the life remembers `wk:ending:a5-close` = late
-
-- **Branch 2** — when: has `a5:kobi-left` · he lives it: inside
-  > *You went in alone. Nobody put a hand on your shoulder, and nobody stopped you either. You're in the shirt, and inside everyone's in the shirt, and that's enough.*
-  - On opening: reputation +1 · the life remembers `wk:ending:a5-close` = there
-
-- **Branch 3** — when: `life:a5:shirt` is `ofir-scarf` · he lives it: inside
-  > *Dad puts a hand on your shoulder and steers you inside. In an ordinary shirt, with Marko's little scarf round your neck — and that's enough for someone by the fence to say “little red”.*
-  - On opening: reputation +1 · Marko: fondness +1 · the life remembers `wk:ending:a5-close` = there
-
-- **Branch 4** — when: has `a5:plain` · he lives it: inside
-  > *Dad puts a hand on your shoulder and steers you inside, before the first shout. You're in an ordinary shirt, and nobody looks at it but you.*
-  - On opening: reputation +1 · the life remembers `wk:ending:a5-close` = there
-
-- **Branch 5** — when: has `a5:fathers` · he lives it: inside
-  > *Dad puts a hand on your shoulder and steers you inside. You're in his shirt, rolled up three times, and someone by the fence said “got a little one, have you” and he didn't answer.*
-  - On opening: reputation +1 · reputation +1 · the life remembers `wk:ending:a5-close` = there
-
-- **Branch 6** — when: `life:a5:shirt` is `stained` · he lives it: inside
-  > *Dad puts a hand on your shoulder and steers you inside. You've got alley dust on the crest, and next to you is a man in a faded shirt with a stain ten years old. He looks at yours and nods, like he knows.*
-  - On opening: reputation +1 · the life remembers `wk:ending:a5-close` = there
-
-- **Branch 7** — when: always · he lives it: inside
-  > *Dad puts a hand on your shoulder and steers you inside, before the first shout. You're in the shirt. Nobody laughs.*
-  - On opening: reputation +1 · the life remembers `wk:ending:a5-close` = there
-
 #### `a6-half` · age 6–8 (2000)
 
 *At Home · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
@@ -13065,15 +13031,9 @@ Every remaining English line the story prints on this club, by family, with its 
 ### `feel.v`
 
 - `feel.v.clean`: “Done. Proper done.”
-- `feel.v.clean.2`: “That’s how you do it.”
-- `feel.v.clean.3`: “Wait till I tell them.”
-- `feel.v.clean.4`: “That one stays with me.”
 - `feel.v.eve`: “Tomorrow. I won’t sleep. I never sleep.”
 - `feel.v.midweek`: “The middle of the week goes slowly. Then all at once.”
 - `feel.v.slip`: “Didn’t go to plan. The good stories never do.”
-- `feel.v.slip.2`: “I’ll leave that bit out when I tell it.”
-- `feel.v.slip.3`: “Fine. Next time I start earlier.”
-- `feel.v.slip.4`: “Close. Close still counts in this street.”
 - `feel.v.stage.adult.1`: “I sound like Dad now. I don’t mind.”
 - `feel.v.stage.adult.2`: “Somebody calls me by my old nickname and I’m twelve again.”
 - `feel.v.stage.adult.3`: “Same corner. Same song. Older voice.”
@@ -13612,7 +13572,6 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.heist.a.mate`: “Find your mate”
 - `story.heist.a.neighbour`: “Ask next door”
 - `story.heist.a.radio`: “Get the radio working”
-- `story.heist.a.ring`: “Ring your mate”
 - `story.heist.a.shift`: “A shift behind the counter”
 - `story.heist.after.money`: “The money’s on the table.”
 - `story.heist.after.people`: “Nobody goes alone.”
@@ -13931,7 +13890,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.keep.two-scores`: “Two scores on one page”
 - `story.keep.two-sided-postcard`: “A two-sided card”
 - `story.keep.two-slips`: “Two slips, two legs”
-- `story.keep.two-tickets`: “Two tickets kept back for one big night”
+- `story.keep.two-tickets`: “Two tickets from the same night”
 - `story.keep.two-views`: “Two prints of the view”
 - `story.keep.two-zeros-card`: “A card with two zeros”
 - `story.keep.vendors-tray`: “The vendor’s old tray”
@@ -14050,9 +14009,9 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.mem.card.deputy.collapsed`: “The chant fell apart behind you.”
 - `story.mem.card.deputy.held`: “The young one held the beat.”
 - `story.mem.card.fare-back`: “Wallet away. Years I’ve waited.”
-- `story.mem.card.flick.bent`: “A bent corner, against the stone. The whole wall went “ooh”.”
-- `story.mem.card.flick.lost`: “His stopped nearer. He made everyone come and look.”
-- `story.mem.card.flick.won`: “Nearest the wall. He hands it over and says you moved.”
+- `story.mem.card.flick.bent`: “A bent corner, against the stone.”
+- `story.mem.card.flick.lost`: “His stopped nearer.”
+- `story.mem.card.flick.won`: “Nearest the wall.”
 - `story.mem.card.gift.copy`: “Not the real one. They will find out.”
 - `story.mem.card.gift.genuine`: “The real one, into their hands.”
 - `story.mem.card.honest.false`: “One of those was mine. We’ll talk at home.”
@@ -14250,57 +14209,6 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.path.rank.entered`: “Apprentice”
 - `story.path.rank.held`: “Responsible”
 - `story.path.rank.trusted`: “Trusted”
-
-### `story.pay`
-
-- `story.pay.f15.handed`: “You gave it back before anyone waited on you. The flags still came out.”
-- `story.pay.f15.made`: “On Saturday the flags came out dry. The stand doesn’t know who to thank.”
-- `story.pay.f16.aek`: “You showed him the old programme. He asked who else had signed it. You told him.”
-- `story.pay.f16.ask`: “He told you about his own ground: wooden seats, and the sea behind one goal. You still want to go.”
-- `story.pay.f16.ata`: “You showed him two drawings of the same night. He couldn’t tell which one was the child’s.”
-- `story.pay.f16.cel`: “You showed him a list in pencil, two names to a seat. He read every one as if he knew them.”
-- `story.pay.f16.fen`: “You showed him a card with two zeros on it. “Boring?” he asked. You told him how it sounded.”
-- `story.pay.f16.group`: “Your own lot started a song. He clapped along from the bench.”
-- `story.pay.f16.hpt`: “You showed him a thread of a child’s scarf. He wound it round his finger once, and gave it back with care.”
-- `story.pay.f16.hta`: “You showed him a cup ticket gone soft in the wallet. He held it by the edges.”
-- `story.pay.f16.oly`: “You showed him how a ticket folds so it never tears. He folded his bus ticket the same way.”
-- `story.pay.f16.pao`: “You showed him the ticket from the final. He asked who you took with you.”
-- `story.pay.f16.par`: “You showed him a photo of a board in chalk. He drew his own ground on the pavement, and you drew yours beside it.”
-- `story.pay.f16.raj`: “You showed him a postcard written in two hands. He read both of them.”
-- `story.pay.f16.stp`: “You showed him a cardboard letter from your first sign. He held it up, backwards, and grinned.”
-- `story.pay.f16.zri`: “You showed him a map gone soft at the folds. He walked to the ground on it with one finger.”
-- `story.pay.f29.aek`: “At the bottom, the programme with a white side. Still in one piece.”
-- `story.pay.f29.ata`: “At the bottom, the old notebook, and the creased page pasted in it.”
-- `story.pay.f29.cel`: “At the bottom, the page with the name of who took you. There is room under it for who you took.”
-- `story.pay.f29.fen`: “At the bottom, the tape. Next door still had something to play it on.”
-- `story.pay.f29.hpt`: “At the bottom, the ticket from the final you walked into through the tunnel. He read the seat number out loud.”
-- `story.pay.f29.hta`: “At the bottom, the page with the two halves of tickets. You started the names, and he finished them.”
-- `story.pay.f29.oly`: “At the bottom, the first folded ticket. The crease still holds.”
-- `story.pay.f29.pao`: “At the bottom, Dad’s season card. The row and the seat have rubbed away. You know them anyway.”
-- `story.pay.f29.par`: “At the bottom, in the old album, a stub of chalk. It still writes.”
-- `story.pay.f29.raj`: “At the bottom, the card in two hands. He asked for a pen, and now there are three.”
-- `story.pay.f29.stp`: “At the bottom, the smeared poster. The ink ran years ago. He read it out without a mistake.”
-- `story.pay.f29.zri`: “At the bottom, the two-sided card. His side still says he stayed. Yours still says he didn’t.”
-- `story.pay.led`: “The drummer finds you in the row. He remembers who led the end.”
-- `story.pay.led.late`: “He claps on the beat without being told. You taught the whole end that once.”
-- `story.pay.prep.buy`: “The ticket’s in the drawer. You check it twice before bed.”
-- `story.pay.prep.confetti`: “A bag of torn paper by the door. Dad found some in his tea.”
-- `story.pay.prep.coupon`: “The coupon paid. The money’s on the table, and Dad doesn’t ask.”
-- `story.pay.prep.dad`: “Dad’s coming. He pretended to think about it.”
-- `story.pay.prep.flag`: “The flag’s drying over the chairs. Nobody can sit down.”
-- `story.pay.prep.loan`: “The money’s on the table, and it isn’t yours. He won’t forget.”
-- `story.pay.prep.mate`: “Marko is coming, and the whole street knows already.”
-- `story.pay.prep.neighbour`: “Next door is coming. The good shoes are out already.”
-- `story.pay.prep.radio`: “The radio talks again. It’s by the door, with your coat.”
-- `story.pay.prep.ring`: “His voice down the line: “You remembered. The next one, together. I’m in.””
-- `story.pay.prep.shift`: “The money’s on the table. The price is the night itself, behind the counter.”
-- `story.pay.square.given`: “Marko still has your last copy. He brings it out before every away game.”
-- `story.pay.square.kept`: “The page is full. The kid you promised first still brings it up on the way to a match.”
-- `story.pay.square.kid`: “The kid from the kiosk wall comes to away games now. Your sticker is in his wallet.”
-- `story.pay.wall.bare`: “People still touch the corner wall on their way up. Nobody knows it’s yours.”
-- `story.pay.wall.bare.late`: “The corner wall has been painted over since. You still slow down there.”
-- `story.pay.wall.shape`: “Kids still copy your shape from the corner wall.”
-- `story.pay.wall.shape.late`: “The corner wall has been painted over since. After rain, your shape still comes through.”
 
 ### `story.promise`
 
