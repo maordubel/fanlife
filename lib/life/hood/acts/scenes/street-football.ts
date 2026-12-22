@@ -158,6 +158,6 @@ registerAct<Street>({
     g.globalAlpha = 1
     // what the last ball did, stamped where it ended
     if (s.last && s.t - s.last.at < 0.8) verdictMark(g, X(clamp(s.last.x, 0.1, 0.9)), Y(STREET.line - 0.06), 34 * u, s.last.kind === 'goal', s.last.kind === 'goal' ? ink.accent : ink.cream, Math.min(1, (s.t - s.last.at) * 4))
-    vignette(g, W, H, 0.4); grain(g, W, H, Math.floor(now * 24), 0.035)
+    vignette(g, W, H, 0.4); grain(g, W, H, 0.035)
   },
 })

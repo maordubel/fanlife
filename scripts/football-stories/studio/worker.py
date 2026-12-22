@@ -424,7 +424,14 @@ def run_once(st: Studio, root: Path, log) -> bool:
         if drive:
             pb['drive_dir'] = str(drive)
             pb['drive_pack'] = str(jd / 'drive-pack.json')
-        result = pipeline.run(jd, pb, Palette.from_json(job['palette']), progress=progress)
+        # the owner's production pack (SCRIPT.md with **Voiceover:** / scenes.json): his words, verbatim, on the paper
+        # theatre — never handed to the writers (owner, 22.12.2026; packfilm/produce.py, rule studio-pack-lane)
+        from packfilm import produce as packfilm
+        if drive and packfilm.detect(jd):
+            progress('script', 0.1, 'Your production pack: the film is made from your script, word for word')
+            result = packfilm.make(jd, pb, Palette.from_json(job['palette']), log)
+        else:
+            result = pipeline.run(jd, pb, Palette.from_json(job['palette']), progress=progress)
         if result.get('state') == 'review' and result.get('editorial'):
             review = result['editorial']
             publish_review_images(st, jid, jd, review, log)

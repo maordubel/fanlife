@@ -69,7 +69,7 @@ export const drawerScene = {
     }
     // the gap round the drawer: how far it has given, as light coming out from inside
     g.fillStyle = rad(g, dx, dy, 10, W * 0.5, [[0, alpha(LOOK.glowSoft, 0.1 * out)], [1, alpha(LOOK.glowSoft, 0)]]); g.fillRect(0, 0, W, H)
-    vignette(g, W, H, 0.5); grain(g, W, H, Math.floor(now * 24), 0.04)
+    vignette(g, W, H, 0.5); grain(g, W, H, 0.04)
   },
 }
 
@@ -138,6 +138,6 @@ export const pocketScene = {
     // the things on the table (the one in his fingers lifted)
     const order = [...s.items].filter(k => !k.in).sort((a, b) => (a.id === s.held ? 1 : 0) - (b.id === s.held ? 1 : 0))
     for (const k of order) thing(g, k.kind, k.p.x * W, k.p.y * H - (k.id === s.held ? 12 * u : 0), 64 * u, ink, k.id, k.id === s.held ? 1 : 0)
-    vignette(g, W, H, 0.45); grain(g, W, H, Math.floor(now * 24), 0.04)
+    vignette(g, W, H, 0.45); grain(g, W, H, 0.04)
   },
 }
