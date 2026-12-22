@@ -69,6 +69,17 @@ def build(A):
     R = A.rnd
     for i in range(34):
         a = i / 34 * 2 * math.pi; r = R.uniform(215, 260); x, z = math.cos(a) * r, -107 + math.sin(a) * r; w = R.uniform(9, 18); house(A, x - w, x + w, z - 8, z + 8, Y, R.choice((6, 8, 9, 11)), (.5, .52, .58), (('z+' if z < -107 else 'z-') if abs(z + 107) > abs(x) else ('x-' if x > 0 else 'x+'),), roofstuff=False, balcony=0, lit=.35, dens=.06)
+    # the hills behind the city, a few windows lit on them, and the flags all round the rim: one half ours, one half theirs
+    HR, seg = 345, 96; hy = lambda a: Y + 30 + 26 * math.sin(a * 2 + 1.1) ** 2 + 14 * math.sin(a * 5 + .4) + 5 * math.sin(a * 13)
+    for i in range(seg):
+        a0, a1 = [k / seg * 2 * math.pi for k in (i, i + 1)]; p, q = [(math.cos(a) * HR, math.sin(a) * HR - 107) for a in (a0, a1)]
+        A.quad((p[0], Y, p[1]), (q[0], Y, q[1]), (q[0], hy(a1), q[1]), (p[0], hy(a0), p[1]), 'glass', [(.085, .115, .23), (.085, .115, .23), (.045, .066, .15), (.045, .066, .15)], (-p[0], 0, -107 - p[1]))
+        for _ in range(3):
+            t = R.random(); x, z = p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t; y = Y + (hy(a0) - Y) * R.uniform(.45, .93); u = norm(v3((q[0] - p[0], 0, q[1] - p[1]))) * .5; e = R.uniform(.4, .9)
+            c = v3((x * .985, y, (z + 107) * .985 - 107)); A.quad(c - u, c + u, c + u + v3((0, .8, 0)), c - u + v3((0, .8, 0)), 'glow', (.95 * e, .78 * e, .5 * e), None, detail=_ > 0)
+    for i in range(0, len(rim), 2):
+        if not own(*rim[i]): A.spot('!ours' if rim[i][1] > -107 else '!theirs', rim[i][0], top + 1.2, rim[i][1], 0, 2.6, 1, 1)
+    A.zone = 'near'; litter(A, on_steps(A), 90); A.zone = 'far'
     A.box(-280, 280, Y - .6, Y - .4, -390, 170, 'asphalt', (.35, .36, .38), skip='y-x+x-z+z-', dens=.05)
     way(A, P['approach'])
 
@@ -117,6 +128,21 @@ def way(A, P):
     for s in (-1, 1):
         for k in range(4):
             z = 8 + k * 15; x = s * 14; A.beam((x, 0, z), (x, 8.2, z), .16, col=(.3, .31, .34)); A.beam((x, 8.2, z), (x - s * 1.8, 8.6, z), .1, col=(.3, .31, .34)); A.box(*sorted((x - s * 1.4, x - s * 2.3)), 8.5, 8.6, z - .15, z + .15, 'lamp', (1, .82, .6))
+        for k in range(4): flagpole(A, s * 11.6, 7 + k * 12.5, 0, 9.5, 'ours' if s < 0 else 'theirs', k % 3)
+        for k in range(3): A.piece('coach', s * (29.5 + k * .2), 0, 9 + k * 15.5, .28 * s, 2.87, 2.88, 11.76)
+        for k in range(12): A.spot('@tree-' + 'ab'[k % 2], s * R.uniform(37, 62), 0, -6 + k * 6 + R.uniform(-2, 2), R.uniform(0, 3), *([R.uniform(7.5, 11)] * 3))
+        # both crowds on the one road, each on its own side of the barriers
+        for k in range(44): A.spot('~ours' if s < 0 else '~theirs', s * R.uniform(11.4, 21.5), 0, 4 + R.random() * 48, math.pi + R.uniform(-.5, .5), 1, 1, 1)
         for k in range(6):  # low planters and trunks along the edge
-            z = 4 + k * 10; x = s * 24; A.box(x - 1, x + 1, 0, .6, z - 1, z + 1, 'concrete', OLD, skip='y-', dens=.7)
+            z = 4 + k * 10; x = s * 24; A.box(x - 1, x + 1, 0, .6, z - 1, z + 1, 'concrete', OLD, skip='y-', dens=.7); A.spot('@tree-b', x, .5, z, R.uniform(0, 3), 6.4, 6.4, 6.4)
+    # the sellers: a table for each colour, a cart, a van with its hatch up, umbrellas over them
+    scarf_table(A, -7.7, 22, 1, 'ours'); scarf_table(A, 7.7, 34, -1, 'theirs')
+    for x, z in ((-7.9, 22.2), (7.9, 34.2), (7.6, 16)): A.piece('umbrella', x, 0, z, 0, 2.9, 2.72, 2.9, lift=2.2)
+    A.piece('cart', 7.4, 0, 16.2, -math.pi / 2, 1.38, 2.3, 1.83); A.spot('!solid', 7.4, 0, 16.2, 0, 1.3, 1, 1); A.spot('~theirs', 8.2, 0, 17.8, -math.pi / 2, 1, 1, 1)
+    A.piece('foodvan', -14.6, 0, 27, 0, 2.17, 2.38, 4.5)
+    for x, z in ((-8.3, 9), (8.3, 9), (-8.3, 40), (8.3, 44)): A.spot('trash-can', x, 0, z, 0, .5, .95, .5)
+    for s, z in ((-1, 14), (1, 26), (-1, 44)):  # programmes and drinks on folded crates
+        for k in range(3): A.spot('crate', s * 8.35, .32 * k, z, .1 * k, .5, .32, .36)
+        A.spot('!solid', s * 8.35, 0, z, 0, .6, 1, 1); A.spot('monobloc', s * 8.3, 0, z + 1.1, -math.pi / 2 * s, .55, .85, .55)
+    litter(A, lambda: (R.uniform(-8.4, 8.4), .003, R.uniform(1, 50)), 60, .3)
     for i in range(12): x = -110 + i * 20; house(A, x, x + 14, L + 34, L + 46, 0, R.choice((5, 7, 8)), (.6, .62, .66), ('z-',), roofstuff=False, balcony=0, lit=.4, dens=.12)

@@ -23,8 +23,8 @@ export function nearest(slots: readonly Slot[], hero: {x: number; z: number}, n:
 export type StandCrowd = {group: T.Group; /** the places drawn here, by index: the caller draws nobody there */ taken: () => readonly number[]
   /** he moved, or the end rose; true when `taken` changed */ update(t: number, roar: number, hero: {x: number; z: number}): boolean; dispose(): void}
 
-export function standCrowd(o: {slots: readonly Slot[]; light: GroundLight; dim: number; hero: {x: number; z: number}; lite: boolean; tops: readonly string[]; load?: (id: CastId) => Promise<CharAsset>}): StandCrowd {
-  const group = new T.Group(), N = o.lite ? CROWD_NEAR.lite : CROWD_NEAR.desk, trash: {dispose(): void}[] = [], uT = {value: 0}, uRoar = {value: 0}
+export function standCrowd(o: {slots: readonly Slot[]; light: GroundLight; dim: number; hero: {x: number; z: number}; lite: boolean; tops: readonly string[]; /** the tops of one place's own side, where a road has several */ topsOf?: (i: number) => readonly string[] | undefined; /** fewer than the stand's */ most?: number; load?: (id: CastId) => Promise<CharAsset>}): StandCrowd {
+  const group = new T.Group(), N = Math.min(o.most ?? 1e9, o.lite ? CROWD_NEAR.lite : CROWD_NEAR.desk), trash: {dispose(): void}[] = [], uT = {value: 0}, uRoar = {value: 0}
   group.name = 'away-near'; let alive = true, taken: number[] = [], at = {x: 1e9, z: 1e9}, rose = -1, dirty = true
   const sets = new Map<string, T.InstancedMesh[]>(), cols = o.tops.map(h => new T.Color(h)), light = new T.Color(o.light.tint).multiplyScalar(o.dim)
   const seedOf = (i: number) => { const s = Math.sin(i * 91.7 + 13.1) * 43758.5453; return s - Math.floor(s) }
@@ -45,7 +45,7 @@ export function standCrowd(o: {slots: readonly Slot[]; light: GroundLight; dim: 
           im.setColorAt(0, cols[0]!); trash.push(p.geo, m, im); group.add(im); return im })) } })
     dirty = sets.size > 0
   })
-  const m4 = new T.Matrix4(), q = new T.Quaternion(), up = new T.Vector3(0, 1, 0), p3 = new T.Vector3(), s3 = new T.Vector3()
+  const one = new T.Color(), m4 = new T.Matrix4(), q = new T.Quaternion(), up = new T.Vector3(0, 1, 0), p3 = new T.Vector3(), s3 = new T.Vector3()
   return {group, taken: () => taken,
     update(t, roar, hero) {
       uT.value = t; uRoar.value = roar
@@ -54,7 +54,7 @@ export function standCrowd(o: {slots: readonly Slot[]; light: GroundLight; dim: 
       for (const l of sets.values()) for (const im of l) im.count = 0
       const keys = [...sets.keys()]
       for (const i of taken) { const s = o.slots[i]!, r = seedOf(i), pose = r < (high ? 0.8 : 0.3) ? 'up' : 'down', want = `${IDS[Math.floor(seedOf(i + 0.5) * IDS.length)]!}|${pose}`, l = sets.get(want) ?? sets.get(keys[0]!)!
-        const h = 0.95 + seedOf(i + 0.2) * 0.1, c = cols[Math.floor(seedOf(i + 0.7) * cols.length)]!
+        const h = 0.95 + seedOf(i + 0.2) * 0.1, own = o.topsOf?.(i), c = own ? one.set(own[Math.floor(seedOf(i + 0.7) * own.length)]!) : cols[Math.floor(seedOf(i + 0.7) * cols.length)]!
         for (const im of l) { im.setMatrixAt(im.count, m4.compose(p3.set(s.x, s.y, s.z), q.setFromAxisAngle(up, s.yaw + (r - 0.5) * 0.5), s3.setScalar(h))); im.setColorAt(im.count, c); im.count++ } }
       for (const l of sets.values()) for (const im of l) { im.visible = im.count > 0; im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true }
       return true

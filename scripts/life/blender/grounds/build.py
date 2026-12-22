@@ -24,7 +24,7 @@ def material(name, zone, img):
     m = bpy.data.materials.new(f'{zone}.{name}'); m.use_nodes = True; nt = m.node_tree; N, Lk = nt.nodes, nt.links; b = N['Principled BSDF']; b.inputs['Roughness'].default_value = .9
     if name == 'lamp' or name == 'glow' or name == 'band':
         em = N.new('ShaderNodeEmission'); em.inputs['Color'].default_value = (1, .85, .65, 1) if name == 'glow' else (.9, .95, 1, 1); em.inputs['Strength'].default_value = {'lamp': 6, 'glow': .8, 'band': 1.2}[name]; Lk.new(em.outputs[0], N['Material Output'].inputs[0])
-    elif name == 'mesh' or name == 'pane':
+    elif name in ('mesh', 'pane', 'ours', 'theirs'):
         tr = N.new('ShaderNodeBsdfTransparent'); Lk.new(tr.outputs[0], N['Material Output'].inputs[0])
     else: b.inputs['Base Color'].default_value = (*[{'grass': (.12, .2, .07), 'asphalt': (.2, .2, .2), 'metal': (.4, .4, .42), 'roof': (.3, .3, .33)}.get(name, (.5, .48, .46))][0], 1)
     t = N.new('ShaderNodeTexImage'); t.image = img; t.name = 'bake'; N.active = t; t.select = True
@@ -32,7 +32,7 @@ def material(name, zone, img):
 
 
 def zone_object(zone, img):
-    qs = [q for q in A.q if q['zone'] == zone]; mats = sorted({q['mat'] for q in qs}); V = np.array([B(p) for q in qs for p in q['p']], 'f4')
+    qs = [q for q in A.q if q['zone'] == zone and not q.get('ghost')]; mats = sorted({q['mat'] for q in qs}); V = np.array([B(p) for q in qs for p in q['p']], 'f4')
     me = bpy.data.meshes.new(zone); n = len(qs); me.vertices.add(n * 4); me.loops.add(n * 4); me.polygons.add(n); me.vertices.foreach_set('co', V.ravel()); me.loops.foreach_set('vertex_index', np.arange(n * 4, dtype='i4'))
     me.polygons.foreach_set('loop_start', np.arange(0, n * 4, 4, dtype='i4'))
     for k in mats: me.materials.append(material(k, zone, img))
@@ -58,7 +58,7 @@ def world(k, col):
 
 
 def lights(way):
-    world(*M['sky']); s = M.get('way_sun') if way else M.get('sun')
+    world(*(M.get('way_sky', M['sky']) if way else M['sky'])); s = M.get('way_sun') if way else M.get('sun')
     if s: sun(*s)
     if which == 'bowl' and not way:
         for x, z in ((-66, -8), (66, -8), (-92, -196), (92, -196)):
@@ -76,15 +76,17 @@ def lights(way):
         for x, z in ((-52, -24), (52, -30), (-52, -124), (52, -124)): light('SPOT', (x, 18, z), 24000, (1, .95, .88), 1, (0, -5, -73), 100)
     if way:
         L = PLAN[which]['approach']['length']
-        if which == 'quarter': light('POINT', (0, 2.5, .3), 90, (1, .8, .55), .2); light('POINT', (0, 2.4, -4), 60, (1, .85, .65), .3)
+        if which == 'quarter': light('POINT', (0, 2.5, .3), 90, (1, .8, .55), .2); light('POINT', (0, 2.4, -4), 60, (1, .85, .65), .3); [light('POINT', (sx * 2.75, 4.7, z), 130, (1, .74, .48), .12) for sx, z in ((-1, 8.5), (1, 24), (-1, 38))]
         if which == 'bowl':
             for sx in (-1, 1):
                 for k in range(4): light('POINT', (sx * 12, 8.2, 8 + k * 15), 1500, (1, .78, .54), .3)
             for x in (-15, -5, 5, 15, 25, -25): light('POINT', (x, 6.4, -2.6), 420, (1, .93, .84), .4)
+            for x, y, z in ((-7.4, 2.3, 22), (7.4, 2.3, 34), (-13.4, 2.3, 27), (7.2, 2.3, 16)): light('POINT', (x, y, z), 130, (1, .74, .46), .2)
             light('AREA', (0, 2.8, .6), 160, (1, .95, .88), 4, (0, 0, 3)); light('POINT', (0, 2.6, -5), 120, (1, .95, .88), .3); light('AREA', (0, 45, -24), 30000, (.9, .95, 1), 14, (0, 0, 40))
         if which == 'europe':
             for sx in (-1, 1):
                 for k in range(5): light('POINT', (sx * 9.7, 7.5, 6 + k * 13), 1200, (1, .82, .6), .25)
+            for x, y, z, e in ((-6.6, 2.4, 22, 260), (-8.3, 2.5, 26.5, 90)): light('POINT', (x, y, z), e, (1, .72, .42), .25)  # the stall's own bulbs
             light('AREA', (0, 15, 4), 9000, (.8, .88, 1), 40, (0, 0, 16)); light('AREA', (0, 3.2, -.4), 220, (.95, .97, 1), 5, (0, 0, 2)); light('POINT', (0, 2.8, -5), 260, (.95, .97, 1), .4)
     return
 
@@ -93,7 +95,7 @@ def wear_nodes(ob):
     """the second pass: the wear, as a plain multiplier (emission), never lit"""
     for m in ob.data.materials:
         nt = m.node_tree; N, Lk = nt.nodes, nt.links
-        if m.name.split('.')[1] in ('lamp', 'glow', 'band', 'mesh', 'pane'): continue
+        if m.name.split('.')[1] in ('lamp', 'glow', 'band', 'mesh', 'pane', 'ours', 'theirs'): continue
         ao = N.new('ShaderNodeAmbientOcclusion'); ao.inputs['Distance'].default_value = .55; ao.samples = 12
         geo = N.new('ShaderNodeNewGeometry'); sep = N.new('ShaderNodeSeparateXYZ'); Lk.new(geo.outputs['Position'], sep.inputs[0]); comb = N.new('ShaderNodeCombineXYZ')
         for i, k in enumerate((1.7, 1.7, .16)):
@@ -103,7 +105,8 @@ def wear_nodes(ob):
         def rng(src, a, b, c, d):
             r = N.new('ShaderNodeMapRange'); r.clamp = True; [r.inputs[i + 1].__setattr__('default_value', v) for i, v in enumerate((a, b, c, d))]; Lk.new(src, r.inputs[0]); return r.outputs[0]
         def mul(x, y): u = N.new('ShaderNodeMath'); u.operation = 'MULTIPLY'; Lk.new(x, u.inputs[0]); Lk.new(y, u.inputs[1]); return u.outputs[0]
-        v = mul(mul(rng(ao.outputs['AO'], .35, .95, .58, 1.0), rng(st.outputs['Fac'], .36, .60, .78, 1.0)), rng(big.outputs['Fac'], .36, .62, .88, 1.04))
+        soft = m.name.split('.')[1] == 'plaster'  # a painted wall is dirty, not burnt: its peeling is the game's own mask
+        v = mul(mul(rng(ao.outputs['AO'], .35, .95, .62 if soft else .58, 1.0), rng(st.outputs['Fac'], .36, .60, .88 if soft else .78, 1.0)), rng(big.outputs['Fac'], .36, .62, .95 if soft else .88, 1.02 if soft else 1.04))
         em = N.new('ShaderNodeEmission'); Lk.new(v, em.inputs['Color']); Lk.new(em.outputs[0], N['Material Output'].inputs[0])
 
 

@@ -8,6 +8,7 @@ import type {Level, Stander} from '@/lib/life/rush/level'
 import {look, rng} from '@/lib/life/rush/level'
 import type {AwayGround} from './ground'
 import PLAN from './plan.json'
+import SPOTS from './spots.json'
 
 export {PLAN as AWAY_PLAN}
 /** how far beyond the plan's edge the strip lies: past every lens, and past the wide city drawn round a club's streets */
@@ -29,8 +30,9 @@ export function layStrip(level: Level): Level {
 
 /** open the strip at tonight's width and length (the rect is the level's own area, so the sim reads it at once) */
 export function openStrip(s: Strip, g: AwayGround): void {
-  const a = PLAN[g].approach
-  s.rect.x0 = s.x - a.half + 0.75; s.rect.x1 = s.x + a.half - 0.75; s.rect.z1 = s.z + a.length - 3
+  // (the narrow street's pavements belong to the pots, the chairs and the gas bottles)
+  const a = PLAN[g].approach, edge = g === 'quarter' ? 1.05 : 0.75
+  s.rect.x0 = s.x - a.half + edge; s.rect.x1 = s.x + a.half - edge; s.rect.z1 = s.z + a.length - 3
 }
 export const inStrip = (s: Strip | null | undefined, x: number, z: number): boolean => !!s && x > s.rect.x0 - 2 && x < s.rect.x1 + 2 && z > s.rect.z0 - 2 && z < s.rect.z1 + 2
 /** where the match cut sets him down: the far end of the road, his face to the ground */
@@ -40,9 +42,12 @@ export const stripGate = (s: Strip) => ({x: s.x, z: s.z - 1.4, r: 2})
 /** through the visitors' gate, a step into the passage behind it */
 export const throughGate = (s: Strip, z: number): boolean => z < s.z - 1
 /** the wall the gate is cut in: the road is wider than the opening, so he slides along the wall to it */
+/** what stands on the road itself (a seller's cart, a scarf table, a scooter), as the build put it: x, z, radius */
+export const roadSolids = (g: AwayGround): readonly (readonly [number, number, number])[] => ((SPOTS as unknown as Record<string, {way?: Record<string, number[][]>}>)[g]?.way?.['!solid'] ?? []).map(a => [a[0]!, a[2]!, a[4]!] as const)
 export function keepToGate(s: Strip, g: AwayGround, b: {x: number; z: number}): void {
   const half = g === 'quarter' ? 1.35 : 2.6
   if (b.z < s.z + 0.35 && Math.abs(b.x - s.x) > half) { if (b.z > s.z - 0.35) b.z = s.z + 0.35; else b.x = s.x + Math.sign(b.x - s.x) * half }
+  for (const [x, z, r] of roadSolids(g)) { const dx = b.x - s.x - x, dz = b.z - s.z - z, d = Math.hypot(dx, dz) || 1e-3; if (d < r) { b.x += dx / d * (r - d); b.z += dz / d * (r - d) } }
 }
 
 /** the visitors are kept in after the whistle (seconds on his clock): not at the bowl, where two halves leave by two sides */

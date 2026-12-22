@@ -17,9 +17,9 @@
    "licence": "CC0 1.0"
   },
   {
-   "id": "Plaster001",
+   "id": "PaintedPlaster017",
    "site": "ambientCG",
-   "url": "https://ambientcg.com/view?id=Plaster001",
+   "url": "https://ambientcg.com/view?id=PaintedPlaster017",
    "licence": "CC0 1.0"
   },
   {
@@ -59,18 +59,101 @@
    "licence": "CC0 1.0"
   }
  ],
+ "pieces": [
+  {
+   "file": "bits/cart.glb",
+   "name": "Street Food Vendor Challenge - Kokorec",
+   "author": "Berk Gedik",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "url": "https://sketchfab.com/3d-models/141db37d07fc4ccba84ab5f38a8181b5",
+   "changed": "made lighter, repainted without lettering, one colour map"
+  },
+  {
+   "file": "bits/scooter.glb",
+   "name": "Old Scooter",
+   "author": "Nadia Ribitis",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "url": "https://sketchfab.com/3d-models/5e9b5072b2224ba982366490ad5f31d9",
+   "changed": "made lighter, repainted without lettering, one colour map"
+  },
+  {
+   "file": "bits/coach.glb",
+   "name": "Generic Town Bus",
+   "author": "own.guest",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "url": "https://sketchfab.com/3d-models/14fe03d792914d51b6c6250b393c44fd",
+   "changed": "made lighter, repainted without lettering, one colour map"
+  },
+  {
+   "file": "bits/van.glb",
+   "name": "British van - Low poly model",
+   "author": "Daniel Zhabotinsky",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "url": "https://sketchfab.com/3d-models/1c9a72bc6c77450194ad55c4b7ff7b5b",
+   "changed": "made lighter, repainted without lettering, one colour map"
+  },
+  {
+   "file": "bits/foodvan.glb",
+   "name": "French delivery van",
+   "author": "Daniel Zhabotinsky",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "url": "https://sketchfab.com/3d-models/a350a422d200485ea57778dc42139edc",
+   "changed": "made lighter, repainted without lettering, one colour map"
+  },
+  {
+   "file": "bits/tram.glb",
+   "name": "Soviet tram x-series",
+   "author": "Net Med",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "url": "https://sketchfab.com/3d-models/dd4aeab12b4b4c3891156d7662b79cc2",
+   "changed": "made lighter, repainted without lettering, one colour map"
+  },
+  {
+   "file": "bits/umbrella.glb",
+   "name": "White outdoor Umbrella",
+   "author": "Ngo.Phuoc.Truong",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "url": "https://sketchfab.com/3d-models/d6c9705a4f8e421ea473196ab9910088",
+   "changed": "made lighter, repainted without lettering, one colour map"
+  },
+  {
+   "file": "bits/tree-a",
+   "name": "Tree Small 02",
+   "author": "Rico Cilliers",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://polyhaven.com/a/tree_small_02",
+   "changed": "rendered from three sides to crossed cards"
+  },
+  {
+   "file": "bits/tree-b",
+   "name": "Island Tree 01",
+   "author": "Rob Tuytel, Rico Cilliers",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://polyhaven.com/a/island_tree_01",
+   "changed": "rendered from three sides to crossed cards"
+  }
+ ],
  "download": {
   "quarter": {
-   "phone": 1717628,
-   "desk": 4047970
+   "phone": 3061568,
+   "desk": 6668698
   },
   "bowl": {
-   "phone": 1676348,
-   "desk": 4029502
+   "phone": 2481398,
+   "desk": 6050100
   },
   "europe": {
-   "phone": 1189982,
-   "desk": 2235626
+   "phone": 2092074,
+   "desk": 4283388
   }
  },
  "files": [
@@ -85,6 +168,16 @@
    "sha256": "a060046696c7bd6e2eb95f3d0616903e5e3a3141860893ada6543751d17f0cdc"
   },
   {
+   "file": "tex/asphalt-n-1024.webp",
+   "bytes": 275144,
+   "sha256": "c09cd1b3539b05183aefce1ab7eabf0a6f4a753ed512bf99729fa63cb5192c43"
+  },
+  {
+   "file": "tex/asphalt-n-512.webp",
+   "bytes": 5472,
+   "sha256": "b8f58229d61fe1b45ee26b061e008ab99c125d2a4f80ee12571ad94ceb374f62"
+  },
+  {
    "file": "tex/concrete-1024.webp",
    "bytes": 38670,
    "sha256": "b657efbf8961dc542f841580149ce0d9d663e0927efc4c88a0d356c44b66f88b"
@@ -93,6 +186,16 @@
    "file": "tex/concrete-512.webp",
    "bytes": 9384,
    "sha256": "ecf5a97d0ab92c2555e18e7d201306ab66b5fb0685f9691bf4f9d09ad0d2e0a1"
+  },
+  {
+   "file": "tex/concrete-n-1024.webp",
+   "bytes": 79690,
+   "sha256": "61aefe0c851e77bcb7a81685115c63ab3a3bf071f52066f6f706fc18384cc8bc"
+  },
+  {
+   "file": "tex/concrete-n-512.webp",
+   "bytes": 19628,
+   "sha256": "d9d8e1d727ab6af9f5491eae5c137ecfde68fbbffb4c243c13490a9af6ed1603"
   },
   {
    "file": "tex/concrete-old-1024.webp",
@@ -105,6 +208,16 @@
    "sha256": "ec2940dbc134a1f06756fe80c844306f414408479aa90726b73570f9a2d7f7a6"
   },
   {
+   "file": "tex/concrete-old-n-1024.webp",
+   "bytes": 79160,
+   "sha256": "d9221114e6d3dfa949c838dc500796f7ab8f266d266ad658e6a63bd579e4d158"
+  },
+  {
+   "file": "tex/concrete-old-n-512.webp",
+   "bytes": 6804,
+   "sha256": "ea092b37679999bea62958a4d7e932eb2eb657884118257d970e1a34769b3d07"
+  },
+  {
    "file": "tex/corrugated-1024.webp",
    "bytes": 97726,
    "sha256": "553e9b8e07bd2cf7be31d17aeb4e0e10c2c391eb5d9a066ec6619553b9579b33"
@@ -115,6 +228,16 @@
    "sha256": "f7742c6b8a653b5c306dd29ffd612fbd524ccda59e5874605e3ac808f6353c52"
   },
   {
+   "file": "tex/corrugated-n-1024.webp",
+   "bytes": 21984,
+   "sha256": "78e95192eba8a027b8e248a7a415f7c492eaeae0d172fdee7f7071094eacdefa"
+  },
+  {
+   "file": "tex/corrugated-n-512.webp",
+   "bytes": 3996,
+   "sha256": "575ee477aa4466a81d8a04524e22fcd72e0126f90326c33c22ffcb5d054171a3"
+  },
+  {
    "file": "tex/grass-1024.webp",
    "bytes": 314234,
    "sha256": "86e454b00c7a253dbde3ac6f3360a7504496d81666e43c9c8813f0e7d6c4d674"
@@ -123,6 +246,16 @@
    "file": "tex/grass-512.webp",
    "bytes": 79338,
    "sha256": "3cd684cd834c86607be512efe658c23c90c24cbceff337510ff8af6bd95edef7"
+  },
+  {
+   "file": "tex/grass-n-1024.webp",
+   "bytes": 409682,
+   "sha256": "bc330881f170d7278fabd958f0fa023ea914b9930be0b31bbdb10e9e0864b068"
+  },
+  {
+   "file": "tex/grass-n-512.webp",
+   "bytes": 70406,
+   "sha256": "c0c5ae76a7b2eb92bbaa94556498f673c928a35db34eaa97446f1423a1f50d43"
   },
   {
    "file": "tex/mesh-256.webp",
@@ -150,14 +283,34 @@
    "sha256": "eaee33112ddcd76c2e235d714f1b60b631a6db8440b52fe49ad5caeee6be7f0e"
   },
   {
+   "file": "tex/paving-n-1024.webp",
+   "bytes": 79442,
+   "sha256": "e55f245f42b1ce8200886380803f333546dba72cfaa33c1097d3efadc196a5fe"
+  },
+  {
+   "file": "tex/paving-n-512.webp",
+   "bytes": 23352,
+   "sha256": "274ebbbd279287726490be0d17efe5b6cbea07753b796047e6fac01d8ef6176d"
+  },
+  {
    "file": "tex/plaster-1024.webp",
-   "bytes": 93858,
-   "sha256": "99294448e2e589c97df8781bc0518761aff98db985d9670f7946090eb3528619"
+   "bytes": 53984,
+   "sha256": "0ae1f73eebd310652ec2e2583895f3c38678a76b3c8370ab9691e88c2f691312"
   },
   {
    "file": "tex/plaster-512.webp",
-   "bytes": 8032,
-   "sha256": "1cd5e169730c8981e331e7d14ea38e68798a70b3b0c0193432d95422e10ecf8b"
+   "bytes": 11656,
+   "sha256": "fcb2c7826fd0f4dc1a5f2b2491c3981e93777a36fbae444befeb4de054892a8c"
+  },
+  {
+   "file": "tex/plaster-n-1024.webp",
+   "bytes": 213120,
+   "sha256": "4a4598a686d8204e88c69d689cd5d5d096703b2908071f1e3224ce5e1d1cea55"
+  },
+  {
+   "file": "tex/plaster-n-512.webp",
+   "bytes": 70634,
+   "sha256": "6464a3cb5fd19697ea847787a0a2869a5a6361e0f630649365a9a01da17d76f5"
   },
   {
    "file": "tex/roof-1024.webp",
@@ -170,124 +323,214 @@
    "sha256": "5292696b5c345d85e6c2c043095833dadfc4e3819baab3c1f1efdbc301ecd375"
   },
   {
+   "file": "tex/roof-n-1024.webp",
+   "bytes": 48674,
+   "sha256": "82092a6cf615fa95fc6060cf2e6489ab2e83cba451dd018c229e9563d374ed41"
+  },
+  {
+   "file": "tex/roof-n-512.webp",
+   "bytes": 16598,
+   "sha256": "f1f08d4977bacf8c38dfa9ca9226cac613a357a9a9476a013e5a9271487ee256"
+  },
+  {
+   "file": "tex/shutter-1024.webp",
+   "bytes": 28366,
+   "sha256": "8a6a561ab33ca8f72a28b2510b34276283ce56f5bf4ddb1dad55986e35bd4139"
+  },
+  {
+   "file": "tex/shutter-512.webp",
+   "bytes": 16910,
+   "sha256": "c9d8f54daa5560b01e691070c5a8a24ccaf44d4afe1b326b94234b082c093711"
+  },
+  {
+   "file": "tex/shutter-n-1024.webp",
+   "bytes": 10322,
+   "sha256": "fb92f62df4157bd16c28e0c6f323ad4cb9a49f156dec9f770227d15d74c58449"
+  },
+  {
+   "file": "tex/shutter-n-512.webp",
+   "bytes": 3116,
+   "sha256": "dd1eb40d807e27d2a20a991193acae8db1e978d0bd90839cc752fa067c787fe9"
+  },
+  {
+   "file": "tex/wear-512.webp",
+   "bytes": 17472,
+   "sha256": "d869eb26c4315ca84d97e148c15130315b924a820a2ff36a6e97f5a5e46cb462"
+  },
+  {
+   "file": "bits/cart.glb",
+   "bytes": 222760,
+   "sha256": "668e387c7983bd12b771c482ec2ab8c9da3fcfba7b81bfa27ab4770e364febd0"
+  },
+  {
+   "file": "bits/coach.glb",
+   "bytes": 73916,
+   "sha256": "e30e2b7e6dad634599483a2fde35e7449a1a8a43bfbac81d4067d3d61e5ded04"
+  },
+  {
+   "file": "bits/foodvan.glb",
+   "bytes": 65236,
+   "sha256": "6a82a8fa123c43a39e69029d846e2a88cda9a541104bc339c53cff130af826e2"
+  },
+  {
+   "file": "bits/scooter.glb",
+   "bytes": 61664,
+   "sha256": "4e44bd8121c0ceaeea411f018b38d9e77006bdaa2a7e4f9abef107f77e6ce2ac"
+  },
+  {
+   "file": "bits/tram.glb",
+   "bytes": 202928,
+   "sha256": "32c50d92254e0141eeaa053f107d7bdcc978c079b83b19967c72dd061b07eaf0"
+  },
+  {
+   "file": "bits/tree-a-256.webp",
+   "bytes": 69730,
+   "sha256": "18b4090fb15814e58f5748f24c4507e5d3bfb0e2f7cc8ce47b64e566c5ea132a"
+  },
+  {
+   "file": "bits/tree-a-512.webp",
+   "bytes": 186030,
+   "sha256": "2519383c595f53fecb4141a752e20d83a2a4ccf0d773e67c3f6a666e5e2ead99"
+  },
+  {
+   "file": "bits/tree-b-256.webp",
+   "bytes": 75620,
+   "sha256": "198f59d30086c1674248f614adaaf0851ced0f4f5837e096b6195cb385179078"
+  },
+  {
+   "file": "bits/tree-b-512.webp",
+   "bytes": 205420,
+   "sha256": "cb30762a0a88e443fed83107ed3755443487cd4cb002b38ad2d36e0cd3778d14"
+  },
+  {
+   "file": "bits/umbrella.glb",
+   "bytes": 20576,
+   "sha256": "a2c678dd4418b7a3152c54508feac982fcceac08249b48c4e5147f1b2a4540c6"
+  },
+  {
+   "file": "bits/van.glb",
+   "bytes": 77452,
+   "sha256": "45a0db36c500d1387a730c46f8ee1024df653bd5eb4381c24434eb4a5b161edf"
+  },
+  {
    "file": "quarter/far-light-1024.webp",
-   "bytes": 190914,
-   "sha256": "238eb7fe2768c3c158c8d20554df05f763a33db057446267dd5c1a70eaec1427"
+   "bytes": 236452,
+   "sha256": "19151ea5644436e84327d1a6004bb45b86e6d618da9c35c7aae79e2e0e06fef5"
   },
   {
    "file": "quarter/far-light-2048.webp",
-   "bytes": 206050,
-   "sha256": "7511b2b1933e03526d43c521e72432882ddbb0848c3594bca27cafb4044a083e"
+   "bytes": 251124,
+   "sha256": "682664d1dcf4941e1c63721dffe805418ba91cc5d3f31c32cf2de8a59a391e24"
   },
   {
    "file": "quarter/ground-lite.glb",
-   "bytes": 1101532,
-   "sha256": "b0114ccef9a04596091f9ba5fa1db0ab061946704a30703f8da612b8473fbe2c"
+   "bytes": 1598740,
+   "sha256": "7c37650ec9b53ba13b25883454e7bf598e95f720bdc68c3f870ca98c2caa7f6d"
   },
   {
    "file": "quarter/ground.glb",
-   "bytes": 2589444,
-   "sha256": "8fd7eb8eddc311139ae67516c21907255172ef143be038694358aec308039783"
+   "bytes": 3150828,
+   "sha256": "fdf881ddde5aac5d998d05442d7fed22fe16f8524904fe3a14485da22e7dd2d4"
   },
   {
    "file": "quarter/near-light-1024.webp",
-   "bytes": 95480,
-   "sha256": "04f13c0ac66e7728ad98d3ede73bcdd0b45fa191d4d7ec1a2088c907f686d470"
+   "bytes": 86250,
+   "sha256": "08eed7ba94d7e3150a40c5eb287516ebe3cf8d29f8863ea3380461e8c44197d0"
   },
   {
    "file": "quarter/near-light-2048.webp",
-   "bytes": 102694,
-   "sha256": "cda1136fbed1aa7f8b221ad5a59e0cc9d60cdae573be4a1e339782feb4e49238"
+   "bytes": 93548,
+   "sha256": "dd4baa6c27b8b0d12f8c7d678ebaedb9d6b0f2d7dfc94188f8e51ef8bdaf89f6"
   },
   {
    "file": "quarter/way-light-1024.webp",
-   "bytes": 99706,
-   "sha256": "300e3f7e2eafe3e27aa9ab914434f316a94c43c5a865f005b4a9c066f0951b51"
+   "bytes": 144892,
+   "sha256": "3fda027a555de6f204b9084909b178579aa450460451d1dce7d932f2c1376bf1"
   },
   {
    "file": "quarter/way-light-2048.webp",
-   "bytes": 107528,
-   "sha256": "c4848d33792d9a2e58f5b6bfa7ac1add0ef23bdc825dd563fe57698f6205d64b"
+   "bytes": 154436,
+   "sha256": "a9c3a84b0e7005343a5ce816b20d6dc02fdc902eac2b2b390e1a42886a700b5e"
   },
   {
    "file": "bowl/far-light-1024.webp",
-   "bytes": 160182,
-   "sha256": "f52f6c24905b8d5b361f25539a62652320caaaa961761661c80f8142786a69c1"
+   "bytes": 161430,
+   "sha256": "7e86c48f4e2b8b305c272508ca0d173df6a711775c878cf2403ff7b783776d42"
   },
   {
    "file": "bowl/far-light-2048.webp",
-   "bytes": 172828,
-   "sha256": "1c782c572f2ede7ba35542a0d1f3a5fbe0e5f636cfac6758053c8d9cd9271bd9"
+   "bytes": 171316,
+   "sha256": "c486ea660bc16a18b9833e299e285bac0804778ab5ee5c9a3b3302c850cc815d"
   },
   {
    "file": "bowl/ground-lite.glb",
-   "bytes": 1097664,
-   "sha256": "a086c1363407b75e9937e934807c442d97a4e9bb60dceb9b22215135f789e7c2"
+   "bytes": 1124344,
+   "sha256": "b9198e5ca9219da5cadfb8acf81e86ca869eae90093b6c5837731ef1c750caca"
   },
   {
    "file": "bowl/ground.glb",
-   "bytes": 2609240,
-   "sha256": "27e1ad84054e745821d1043868ebba55621b388468cac014358b40553eb74aeb"
+   "bytes": 2643788,
+   "sha256": "5202c778fc65e8d92a962e9ee3f90de4fe01f2105a70132591a8feb900a3622f"
   },
   {
    "file": "bowl/near-light-1024.webp",
-   "bytes": 97972,
-   "sha256": "15389211cbda97d8d80fecc08b0b2a5c0b5b68d81deccc3343fd6cd18c374321"
+   "bytes": 95762,
+   "sha256": "62e9fb12596b2722a3a7e4e8004a0dcbf4ce07e8a580e4df58bad776c91cd5ac"
   },
   {
    "file": "bowl/near-light-2048.webp",
-   "bytes": 105966,
-   "sha256": "936b292e353eed41eac1f6ab481636619e910d0926c23a557a40774b26350c56"
+   "bytes": 105328,
+   "sha256": "6188d212346c035a1095bd996fc8d8c788fdd750e2284318bd35d77ec408b0e3"
   },
   {
    "file": "bowl/way-light-1024.webp",
-   "bytes": 90534,
-   "sha256": "fe8090189e4641a78528520500cf424a9cfba87f1f3b8a3e4f485560cb7d4cf2"
+   "bytes": 84016,
+   "sha256": "9158abe570710417fa00b0202dabd9cd30b9bedbce31a89ebdecfe74d11a5aa1"
   },
   {
    "file": "bowl/way-light-2048.webp",
-   "bytes": 99214,
-   "sha256": "357bce26e33dd030b97ad696f6ec5dc0707e258f90f7962c56f56166809f5673"
+   "bytes": 90294,
+   "sha256": "882e6fc078aabf4fc3a86171b9633ad07f7bb1e39530ab6fc3fe4fd4c831d42d"
   },
   {
    "file": "europe/far-light-1024.webp",
-   "bytes": 204588,
-   "sha256": "0b0e74a6abb199edd2d925f47d958736469718a46913fd3890d7cbf072d745c3"
+   "bytes": 215862,
+   "sha256": "6438e4719b2c17b4e9233c842aa028923a96b8ec0cc66da45638fb56150e298b"
   },
   {
    "file": "europe/far-light-2048.webp",
-   "bytes": 218144,
-   "sha256": "619520fda81fde9f08ff6c753fb9f996de2e0e373c21e88e41e1e96b5acf6715"
+   "bytes": 228990,
+   "sha256": "466ae6cd14c2beef94698eb31c5d9b96e68e0bba8a33c3fad2d8a2218d4fd43e"
   },
   {
    "file": "europe/ground-lite.glb",
-   "bytes": 561072,
-   "sha256": "2f0ca0c4c2b098bb09944131dcaba667fc4f39f9aa7430570fcce48c55c881b2"
+   "bytes": 652184,
+   "sha256": "9f8edd9f84a952ed7b66c73821fda54c30b408f56b1f92b2a870fa7cc5482d48"
   },
   {
    "file": "europe/ground.glb",
-   "bytes": 765352,
-   "sha256": "289a327803c1aee40641d8da64903cd7fbaa312dbfb67902413a47c04826e52d"
+   "bytes": 905040,
+   "sha256": "ccb8d729661190ab277096abf81fe00e8c4686ee88bcae5beb932321d6f3f053"
   },
   {
    "file": "europe/near-light-1024.webp",
-   "bytes": 111834,
-   "sha256": "6f4b22a6c5b99ee7a4057bbe84bd79f426e55b50349c8c26a28670b099fc63b9"
+   "bytes": 117998,
+   "sha256": "b9a5c39098356c1d75ef2cabfd022a49c44ea99df10d9e1566de1ec050be1e5b"
   },
   {
    "file": "europe/near-light-2048.webp",
-   "bytes": 120590,
-   "sha256": "148e11746b37abfab58009bf9ebc2d4c745604d591b56a4a06493382547fc7e1"
+   "bytes": 127808,
+   "sha256": "eeed3b73613736d03cc6ef1bd9df68aa29ddb6969f67072d647a15b5c67d06e9"
   },
   {
    "file": "europe/way-light-1024.webp",
-   "bytes": 82492,
-   "sha256": "3a1c7959983234034b641b095f2080abcc2d9e0ed4204f1d45aebce6db7eea20"
+   "bytes": 102294,
+   "sha256": "22ef593a3ae6c45265b29eaee6778917cef963b4b30fb1e70c40a6c353e229fe"
   },
   {
    "file": "europe/way-light-2048.webp",
-   "bytes": 89286,
-   "sha256": "7b9760c727254fd7b4fed3f47a1a071a3be01f1049394515ad3110e0b20bc42b"
+   "bytes": 110586,
+   "sha256": "e0e9c114677efe85c39b3f505509c06eb1587fce5dab32fb70e14c3dac35b6bc"
   }
  ]
 }

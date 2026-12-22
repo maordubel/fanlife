@@ -9,7 +9,7 @@ OWN = PLAN['own']
 # metres one repeat of a surface covers
 TILE = {'concrete': 2.1, 'concrete-old': 2.0, 'plaster': 2.4, 'corrugated': 1.6, 'asphalt': 2.0, 'paving': 2.0, 'grass': 2.6, 'shutter': 1.0,
         'metal': 2.0, 'brick': 1.9, 'roof': 2.2, 'mesh': 1.0}
-UNBAKED = {'lamp', 'glass', 'glow', 'mesh', 'pane', 'band'}
+UNBAKED = {'lamp', 'glass', 'glow', 'mesh', 'pane', 'band', 'ours', 'theirs'}
 
 
 def v3(a): return np.array(a, dtype=float)
@@ -25,7 +25,7 @@ class Acc:
 
     def spot(self, what, x, y, z, turn, w, h, d): self.spots.setdefault(self.zone, {}).setdefault(what, []).append([round(float(v), 3) for v in (x, y, z, turn, w, h, d)])
 
-    def quad(self, a, b, c, d, mat, col=(1, 1, 1), face=None, flat=False, detail=False, dens=None, uv=None):
+    def quad(self, a, b, c, d, mat, col=(1, 1, 1), face=None, flat=False, detail=False, dens=None, uv=None, ghost=False):
         p = [v3(a), v3(b), v3(c), v3(d)]
         n = np.cross(p[1] - p[0], p[3] - p[0]) + np.cross(p[3] - p[2], p[1] - p[2])
         if np.linalg.norm(n) < 1e-9: return
@@ -33,7 +33,7 @@ class Acc:
         if face is not None and float(np.dot(n, v3(face))) < 0:
             p = [p[0], p[3], p[2], p[1]]; n = -n
             if uv: uv = [uv[0], uv[3], uv[2], uv[1]]
-        self.q.append({'p': p, 'n': n, 'mat': mat, 'col': col, 'zone': self.zone, 'flat': flat or mat in UNBAKED, 'detail': detail, 'dens': (dens or 1.0) * self.dens, 'uv': uv})
+        self.q.append({'p': p, 'n': n, 'mat': mat, 'col': col, 'zone': self.zone, 'flat': flat or mat in UNBAKED, 'detail': detail, 'dens': (dens or 1.0) * self.dens, 'uv': uv, 'ghost': ghost})
 
     def box(self, x0, x1, y0, y1, z0, z1, mat, col=(1, 1, 1), skip='', **k):
         if 'y+' not in skip: self.quad((x0, y1, z1), (x1, y1, z1), (x1, y1, z0), (x0, y1, z0), mat, col, (0, 1, 0), **k)
@@ -42,6 +42,19 @@ class Acc:
         if 'z-' not in skip: self.quad((x1, y0, z0), (x0, y0, z0), (x0, y1, z0), (x1, y1, z0), mat, col, (0, 0, -1), **k)
         if 'x+' not in skip: self.quad((x1, y0, z1), (x1, y0, z0), (x1, y1, z0), (x1, y1, z1), mat, col, (1, 0, 0), **k)
         if 'x-' not in skip: self.quad((x0, y0, z0), (x0, y0, z1), (x0, y1, z1), (x0, y1, z0), mat, col, (-1, 0, 0), **k)
+
+    def cast(self, x0, x1, y0, y1, z0, z1):
+        """the shadow of a thing the game itself stands there: seen by the light, never by him"""
+        n = len(self.q); self.box(x0, x1, y0, y1, z0, z1, 'concrete', flat=True)
+        for q in self.q[n:]: q['cast'] = True
+
+    def piece(self, what, x, y, z, turn, w, h, d, lift=.0):
+        """one of the matchday pieces (pieces.py) or trees: its place for the game, its shadow for the light"""
+        self.spot('@' + what, x, y, z, turn, w, h, d); a, b = (d, w) if abs(math.sin(turn)) > .7 else (w, d); self.cast(x - a * .46, x + a * .46, y + lift, y + h * .9, z - b * .46, z + b * .46)
+
+    def cloth(self, a, b, c, d, side, k=0):
+        """a cloth in one side's colours, which the game paints: a is its top left, then round"""
+        v0, v1 = k / 3 + .01, (k + 1) / 3 - .01; self.quad(a, b, c, d, side, (.92, .92, .92), None, uv=[(0, v1), (0, v0), (1, v0), (1, v1)])
 
     def beam(self, a, b, w, mat='metal', col=(.5, .5, .52), flat=True, detail=False, sides=4):
         a, b = v3(a), v3(b); ax = norm(b - a)
@@ -101,7 +114,7 @@ class Acc:
     def glb(self, path, detail=True):
         groups = {}
         for q in self.q:
-            if q['detail'] and not detail: continue
+            if q.get('cast') or (q['detail'] and not detail): continue
             groups.setdefault((q['zone'], q['mat']), []).append(q)
         bin_, views, acc, meshes, nodes, mats, tris = bytearray(), [], [], [], [], [], {}
         def put(arr, target, typ, comp, mm=False, normed=False):
@@ -236,9 +249,9 @@ def pitch_ground(A, field, x, z0, z1, mat, col=(1, 1, 1), y=-.12, cells=6, cx=0,
         for j in range(4):
             u, w = px - 36 + 18 * j, px - 18 + 18 * j; near = worn * (1 if j in (1, 2) else .3) * (1 if i in (0, 1, 8, 9, 16, 17) else .35); c = tuple(g * k * (1 - near) + m * near for g, m in zip(grass, (.62, .5, .36)))
             A.quad((u, Y, a), (w, Y, a), (w, Y, b), (u, Y, b), 'grass', A.tint(.04, c), (0, 1, 0), dens=.6)
-    W = (.93, .94, .92); y1 = Y + .05
+    W = (.93, .94, .92); y1 = Y + .02
     def ln(x0, z0, x1, z1, w=.16):
-        d = norm(v3((x1 - x0, 0, z1 - z0))); s = v3((-d[2], 0, d[0])) * w / 2; p, q = v3((x0, y1, z0)), v3((x1, y1, z1)); A.quad(p - s, q - s, q + s, p + s, 'metal', W, (0, 1, 0), flat=True)
+        d = norm(v3((x1 - x0, 0, z1 - z0))); s = v3((-d[2], 0, d[0])) * w / 2; p, q = v3((x0, y1, z0)), v3((x1, y1, z1)); A.quad(p - s, q - s, q + s, p + s, 'metal', W, (0, 1, 0), flat=True, ghost=True)
     zm = (zt + zb) / 2; ln(px - 34, zt, px + 34, zt); ln(px - 34, zb, px + 34, zb); ln(px - 34, zt, px - 34, zb); ln(px + 34, zt, px + 34, zb); ln(px - 34, zm, px + 34, zm)
     arc = lambda cx, cz, r, t0, t1, k=24: [ln(cx + math.cos(t0 + (t1 - t0) * i / k) * r, cz + math.sin(t0 + (t1 - t0) * i / k) * r, cx + math.cos(t0 + (t1 - t0) * (i + 1) / k) * r, cz + math.sin(t0 + (t1 - t0) * (i + 1) / k) * r) for i in range(k)]
     arc(px, zm, 9.15, 0, 2 * math.pi, 32)
@@ -339,7 +352,7 @@ DOORS = ((.20, .30, .27), (.33, .17, .13), (.17, .22, .34), (.30, .25, .20))
 SLATS = ((.80, .78, .72), (.38, .50, .42), (.36, .46, .56), (.66, .60, .52), (.86, .86, .84))
 
 
-def facade(A, x0, x1, y0, z, floors, fh, face, col, lit=.35, wide=1.15, tall=1.35, gap=2.35, balcony=0.0, axis='x', dens=1.0, door=False, deep=.2, top=.3, street=False):
+def facade(A, x0, x1, y0, z, floors, fh, face, col, lit=.35, wide=1.15, tall=1.35, gap=2.35, balcony=0.0, axis='x', dens=1.0, door=False, deep=.2, top=.3, street=False, shutters=.72, plinth=True):
     """a wall with real openings: piers, reveals, a sill that sticks out, a frame, a slatted shutter part of the way down, balconies, one door at street height"""
     R = A.rnd; u0, u1 = x0 + .35, x1 - .35; n = max(1, int((u1 - u0) / gap)); g = (u1 - u0) / n; dcol = R.randrange(n) if door else -1; slat = R.choice(SLATS)
     P = (lambda u, y, o: (u, y, z + face * o)) if axis == 'x' else (lambda u, y, o: (z + face * o, y, u)); F = (0, 0, face) if axis == 'x' else (face, 0, 0); U = (1, 0, 0) if axis == 'x' else (0, 0, 1); neg = lambda v: tuple(-c for c in v)
@@ -359,7 +372,7 @@ def facade(A, x0, x1, y0, z, floors, fh, face, col, lit=.35, wide=1.15, tall=1.3
             if isdoor: w = .5; ya, yb = yf + .14, yf + 2.25
             elif small: w = .34; ya, yb = yf + 1.45, yf + 2.2
             else: ya, yb = yf + (.05 if bal else 1.0), yf + 1.0 + tall
-            a, b = c - w, c + w; foot = fl == 0; wall(at, a, yf, yf + fh, foot); wall(a, b, yf, ya, foot); wall(a, b, yb, yf + fh); at = b
+            a, b = c - w, c + w; foot = plinth and fl == 0; wall(at, a, yf, yf + fh, foot); wall(a, b, yf, ya, foot); wall(a, b, yb, yf + fh); at = b
             sh = tuple(v * .92 for v in col)
             A.quad(P(a, ya, 0), P(a, ya, -deep), P(a, yb, -deep), P(a, yb, 0), 'plaster', sh, U, dens=dens); A.quad(P(b, ya, 0), P(b, ya, -deep), P(b, yb, -deep), P(b, yb, 0), 'plaster', sh, neg(U), dens=dens)
             A.quad(P(a, yb, 0), P(b, yb, 0), P(b, yb, -deep), P(a, yb, -deep), 'plaster', sh, (0, -1, 0), dens=dens); A.quad(P(a, ya, 0), P(b, ya, 0), P(b, ya, -deep), P(a, ya, -deep), 'concrete', (.8, .78, .75), (0, 1, 0), dens=dens)
@@ -377,9 +390,9 @@ def facade(A, x0, x1, y0, z, floors, fh, face, col, lit=.35, wide=1.15, tall=1.3
             for s0, s1 in (((a, a + .055), (c - .035, c + .035), (b - .055, b)) if not small else ((a, a + .05), (b - .05, b))): slab(s0, s1, ya, yb, -deep, -deep + .06, 'metal', fr, flat=True, skip='y-y+', detail=not street)
             slab(a, b, ya, ya + .06, -deep, -deep + .06, 'metal', fr, flat=True, detail=True)
             if not bal: slab(a - .07, b + .07, ya - .07, ya, -.02, .09, 'concrete', (.84, .82, .78), flat=True, detail=not street)
-            if not small and R.random() < .72:
+            if not small and R.random() < shutters:
                 h = R.choice((.22, .4, .62, .85, 1.0)) * (yb - ya); sc = slat if R.random() < .75 else R.choice(SLATS); A.quad(P(a, yb - h, -.09), P(b, yb - h, -.09), P(b, yb, -.09), P(a, yb, -.09), 'shutter', sc, F, dens=dens); slab(a, b, yb - h - .05, yb - h, -.11, -.07, 'metal', tuple(v * .8 for v in sc), flat=True, detail=not street, skip='z+' if face < 0 else 'z-')
-            if small and fl == 0 or (fl == 0 and street and R.random() < .5):
+            if plinth and small and fl == 0 or (fl == 0 and street and R.random() < .5):
                 for m in range(int((b - a) / .13) + 1): A.beam(P(a + .03 + m * .13, ya, -.03), P(a + .03 + m * .13, yb, -.03), .02, col=(.2, .21, .22), detail=not street)  # bars on the ground floor
             if bal:
                 solid = R.random() < .4; slab(a - .55, b + .55, yf - .12, yf + .04, 0, 1.15, 'concrete', tuple(v * .92 for v in col), dens=dens); p, q = a - .5, b + .5; o = 1.09; ir = R.choice(((.24, .26, .28), (.2, .3, .28), (.7, .69, .66)))
@@ -392,13 +405,14 @@ def facade(A, x0, x1, y0, z, floors, fh, face, col, lit=.35, wide=1.15, tall=1.3
                     for m in range(R.randint(3, 6)):
                         u = p + .12 + m * .32; hh = .5 + R.random() * .4; cc = R.choice(((.86, .85, .82), (.36, .46, .62), (.62, .6, .58), (.70, .30, .30), (.30, .32, .38), (.80, .80, .84))); ws = R.uniform(.22, .3)
                         A.quad(P(u, yf + 1.03 - hh, o + .06), P(u + ws, yf + 1.03 - hh - .03, o + .09), P(u + ws, yf + 1.03, o + .03), P(u, yf + 1.03, o + .03), 'plaster', cc, F, dens=dens)
+                if street and R.random() < .3: A.spot('~theirs', *P(c, yf + .04, .62), turn, 1, 1, 1)
                 if street and R.random() < .6: A.spot('potted-plant-2', *P(R.choice((p + .3, q - .3)), yf + .04, .85), turn + R.uniform(-1, 1), .45, .6, .45)
-            elif not small and R.random() < .34:
+            elif plinth and not small and R.random() < .34:
                 ax = c + g / 2
                 if street: A.spot('aircon', *P(ax, ya - .55, .2), turn, .82, .58, .36)
                 else: slab(ax - .4, ax + .4, ya - .55, ya, 0, .34, 'metal', (.8, .8, .78), flat=True)
                 A.beam(P(ax + .3, ya - .5, .05), P(ax + .3, yf, .05), .03, col=(.72, .72, .7), detail=True)
-        wall(at, x1, yf, yf + fh, fl == 0)
+        wall(at, x1, yf, yf + fh, plinth and fl == 0)
     A.beam(P(x1 - .16, y0, .06), P(x1 - .16, y0 + floors * fh + .2, .06), .1, col=(.62, .6, .57), sides=6, detail=not street)
     for fl in range(floors): slab(x1 - .23, x1 - .09, y0 + fl * fh + 1.6, y0 + fl * fh + 1.65, 0, .13, 'metal', (.4, .4, .4), flat=True, detail=True)
 
@@ -427,3 +441,53 @@ def house(A, x0, x1, z0, z1, y0, floors, col, faces=('z-',), fh=3.0, roofstuff=T
 def cable(A, a, b, sag=.8, n=7, w=.03, col=(.1, .1, .12)):
     a, b = v3(a), v3(b); pts = [a + (b - a) * t - v3((0, sag * 4 * t * (1 - t), 0)) for t in [i / n for i in range(n + 1)]]
     for p, q in zip(pts, pts[1:]): A.beam(p, q, w, col=col)
+
+
+def bunting(A, a, b, side, sag=.7, n=22, size=.3):
+    """small flags on a line from wall to wall"""
+    a, b = v3(a), v3(b); at = lambda t: a + (b - a) * t - v3((0, 4 * sag * t * (1 - t), 0)); cable(A, a, b, sag, 7, .018)
+    u = norm(v3(((b - a)[0], 0, (b - a)[2])))
+    for i in range(n):
+        p = at((i + .5) / n); q = p + u * size * .8; dn = v3((0, -size, 0)); k = i % 2; e = .02 if k else .52
+        A.quad(p, p + dn + u * size * .12, q + dn - u * size * .12, q, side, (.9, .9, .9), None, uv=[(e, .3), (e, .2), (e + .02, .2), (e + .02, .3)] if 0 else [(.13 * k + .04, .5), (.13 * k + .04, .42), (.13 * k + .08, .42), (.13 * k + .08, .5)])
+
+
+def scarf_table(A, x, z, face, side):
+    """a seller's table: a cloth over it, folded goods, a rail of scarves over his head (face: the way it looks along x)"""
+    A.box(x - .42, x + .42, .7, .76, z - 1.1, z + 1.1, 'metal', (.7, .68, .64)); X = x + face * .43
+    A.cloth((X, .75, z - 1.12), (X, .12, z - 1.12), (X, .12, z + 1.12), (X, .75, z + 1.12), side, 0)
+    for zz in (z - 1.12, z + 1.12): A.beam((x - face * .4, 0, zz), (x - face * .4, 2.25, zz), .05, col=(.45, .46, .48))
+    A.beam((x - face * .4, 2.22, z - 1.15), (x - face * .4, 2.22, z + 1.15), .04, col=(.45, .46, .48)); X = x - face * .38
+    for i in range(9):
+        zz = z - 1.02 + i * .235; h = .95 + A.rnd.random() * .15; A.cloth((X, 2.24, zz), (X, 2.24 - h, zz), (X + face * .01, 2.24 - h, zz + .17), (X, 2.24, zz + .17), side, (0, 2, 0, 1)[i % 4])
+    for i in range(7): zz = z - .95 + i * .29; A.cloth((x - .1, .80, zz), (x + .28, .80, zz), (x + .28, .80, zz + .22), (x - .1, .80, zz + .22), side, i % 3)
+    for i in range(3): A.box(x - .34, x - .04, .76, .84 + .05 * i, z - .9 + i * .62, z - .5 + i * .62, 'metal', ((.86, .85, .82), (.3, .32, .38), (.6, .6, .62))[i], flat=True)
+    A.cast(x - .4, x + .4, 0, .76, z - 1.1, z + 1.1); A.spot('!solid', x, 0, z, 0, 1.25, 1, 1)
+    A.spot('~' + side, x - face * .95, 0, z + .2, math.pi / 2 * face, 1, 1, 1)
+
+
+def flagpole(A, x, z, y, h, side, k=0, w=2.4):
+    A.beam((x, y, z), (x, y + h, z), .09, col=(.78, .79, .8), sides=6); A.box(x - .25, x + .25, y, y + .3, z - .25, z + .25, 'concrete', (.8, .8, .78), skip='y-')
+    A.cloth((x + .06, y + h - .1, z), (x + .06, y + h - w * .62, z), (x + w * .9, y + h - w * .74, z + .3), (x + w * .9, y + h - .25, z + .3), side, k)
+
+
+def litter(A, spots, n, near=.25):
+    """what is left on the ground: cups, a leaflet, the shells of sunflower seeds"""
+    R = A.rnd
+    for _ in range(n):
+        x, y, z = spots(); t = R.random()
+        if t < .72:  # shells, a small heap where somebody stood
+            for _ in range(9):
+                a, b = x + R.gauss(0, near), z + R.uniform(-.2, .2); r = R.uniform(0, 3); c, s = math.cos(r) * .012, math.sin(r) * .012; k = R.choice(((.16, .15, .14), (.72, .68, .6), (.5, .46, .4)))
+                A.quad((a - c - s * .5, y + .006, b - s + c * .5), (a + c - s * .5, y + .006, b + s + c * .5), (a + c + s * .5, y + .006, b + s - c * .5), (a - c + s * .5, y + .006, b - s - c * .5), 'metal', k, (0, 1, 0), flat=True, ghost=True, detail=_ % 3 > 0)
+        elif t < .88: A.beam((x, y + .035, z), (x + .09, y + .035, z + R.uniform(-.05, .05)), .06, col=(.9, .89, .86), sides=6)
+        else: r = R.uniform(0, 3); c, s = math.cos(r) * .1, math.sin(r) * .1; A.quad((x - c, y + .008, z - s), (x - s, y + .008, z + c), (x + c, y + .012, z + s), (x + s, y + .008, z - c), 'metal', (.86, .85, .8), (0, 1, 0), flat=True, ghost=True)
+
+
+def on_steps(A):
+    """a place on our own steps or the walkway, off the aisles' middle"""
+    def at():
+        R = A.rnd; x = R.uniform(-22, 22)
+        if R.random() < .3: return x, 0, R.uniform(.5, 8)
+        r = R.randrange(18); return x, -(r + 1) * .26, -r - R.uniform(.15, .85)
+    return at

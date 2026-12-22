@@ -1,9 +1,10 @@
 """The quarter's ground: small, low and tight among the houses. Low sun, long shadows, windows coming on."""
 from kit import *
 
-CREAM, SAND, GREY, WARM, PALE = (.93, .89, .82), (.86, .78, .68), (.78, .78, .77), (.9, .82, .76), (.95, .94, .9)
-COLS = (CREAM, SAND, GREY, WARM, PALE)
-MOOD = {'sun': (5.2, (1, .66, .42), (62, 0, 118)), 'sky': (.95, (.50, .60, .84)), 'way_sun': (4.0, (1, .66, .42), (66, 0, 205)), 'flat': (.86, .74, .66), 'scale': 1.6}
+CREAM, SAND, GREY, WARM, PALE = (1.0, .95, .86), (.96, .85, .73), (.88, .87, .84), (.98, .80, .70), (1.0, .99, .95)
+ROSE, SKYB, MINT = (.94, .72, .64), (.74, .83, .88), (.78, .87, .79)
+COLS = (CREAM, SAND, GREY, WARM, PALE, CREAM, ROSE, SKYB, MINT)
+MOOD = {'sun': (5.2, (1, .66, .42), (62, 0, 118)), 'sky': (.95, (.50, .60, .84)), 'way_sun': (6.0, (1, .68, .44), (65, 0, 250)), 'way_sky': (1.7, (.62, .66, .84)), 'flat': (.86, .74, .66), 'scale': 1.6}
 
 
 def build(A):
@@ -16,7 +17,7 @@ def build(A):
         fence(A, (s * 23.2, 1.2, 9), (s * 23.2, 1.2, 0), 2.2)
         for i in range(0, 18, 6): fence(A, (s * 23.2, -(i + 1) * .26 + 1.1, -i), (s * 23.2, -(i + 6) * .26 + 1.1, -i - 6), 2.2)
     A.zone, A.dens = 'far', 1.0
-    pitch_ground(A, P['field'], 38, -130, -18, 'asphalt', (.82, .74, .66), cells=8, grass=(.66, .74, .46), worn=.55)
+    pitch_ground(A, P['field'], 38, -130, -18, 'asphalt', (.82, .74, .66), cells=8, grass=(.55, .72, .43), worn=.55)
     # the perimeter wire in front of us and round the pitch
     fence(A, (-37, Y, -19.9), (37, Y, -19.9), 2.9)
     for s in (-1, 1): fence(A, (s * 37, Y, -19.9), (s * 37, Y, -128.5), 2.3)
@@ -68,6 +69,10 @@ def build(A):
         house(A, *sorted((s * 27, s * 38)), -13, 3, Y, 4, R.choice(COLS), ('x-' if s > 0 else 'x+', 'z-'), balcony=.5, lit=.45, dens=.5, deep=True)
         house(A, *sorted((s * 27.5, s * 39)), 6, 19, 0, 3, R.choice(COLS), ('x-' if s > 0 else 'x+', 'z-'), balcony=.5, lit=.45, dens=.45, deep=True)
     A.box(-110, 110, Y - .5, Y - .25, -200, 45, 'asphalt', (.6, .58, .56), skip='y-x+x-z+z-', dens=.1)
+    # the neighbours watch from their roofs, their own flags over them; trees in the yards
+    for x in (-51, -37, -24, -9, 6, 17, 31, 44): A.spot('!theirs', x + R.uniform(-2, 2), y0 + 12.4, -150.5, 0, 1.6, 1, 1)
+    for x, z, s in ((-41, -133, 7), (41, -134, 8), (-24, 22.6, 6), (-12, 22.8, 5.2), (16, 22.7, 6.4), (30, 22.5, 7), (43.6, -121, 6), (-54.5, -30, 7), (43.5, -20, 7.5)): A.spot('@tree-' + ('a' if s > 6.5 else 'b'), x, 0 if z > 0 else Y, z, R.uniform(0, 3), s, s, s)
+    A.zone = 'near'; litter(A, on_steps(A), 120); A.zone = 'far'
     # wires across, from roof to roof
     for a, b in (((-30, 9, 2), (31, 8.4, -6)), ((-52, 13, -24), (52, 12, -30)), ((48, 9, -40), (48, 9, -120))): cable(A, a, b, 1.6, 10, .035)
     way(A, P['approach'])
@@ -80,6 +85,7 @@ def way(A, P):
         z = -1 + k * 4
         A.quad((-h + .9, 0, z), (h - .9, 0, z), (h - .9, 0, z + 4), (-h + .9, 0, z + 4), 'asphalt', A.tint(.06, (.8, .78, .76)), (0, 1, 0), dens=1.2)
         for s in (-1, 1):
+            a, b = sorted((s * (h - .8), s * (h + .1))); A.quad((a, .118, z), (b, .118, z), (b, .118, z + 4), (a, .118, z + 4), 'concrete-old', (.3, .29, .28), (0, 1, 0), dens=.4)
             # the pavement: cast slabs a metre long, a kerb stone in front of them
             for m in range(4):
                 a, b = sorted((s * (h - .74), s * (h + .1))); A.quad((a, .13, z + m), (b, .13, z + m), (b, .13, z + m + .985), (a, .13, z + m + .985), 'concrete-old', A.tint(.09, (.93, .9, .86)), (0, 1, 0), dens=1.2)
@@ -110,7 +116,19 @@ def way(A, P):
     for what, s, z, t, w, hh, d in (('gas-bottle', 1, 6.2, 0, .34, .95, .34), ('gas-bottle', 1, 6.62, .7, .34, .95, .34), ('gas-bottle', -1, 26.4, .3, .34, .95, .34), ('gas-bottle', -1, 26.8, 1, .34, .95, .34), ('trash-can', 1, 12.4, .2, .5, .95, .5), ('trash-can', -1, 18.2, .1, .5, .95, .5), ('trash-bag', 1, 13.05, .8, .5, .5, .5),
             ('monobloc', -1, 11.2, -1.2, .55, .85, .55), ('monobloc', -1, 12.1, -1.9, .55, .85, .55), ('monobloc', 1, 27.4, 1.4, .55, .85, .55), ('crate', -1, 11.65, .1, .5, .32, .36), ('planter', 1, 20.1, 0, .6, .5, .5), ('potted-plant-2', 1, 20.9, 0, .4, .6, .4), ('potted-plant-2', -1, 33.4, 1, .45, .7, .45), ('planter', -1, 34.2, 0, .6, .5, .5), ('crate', 1, 34.9, .4, .5, .32, .36)):
         A.spot(what, s * (h - .36), .13, z, (-math.pi / 2 if s > 0 else math.pi / 2) + t, w, hh, d)
+    # the street is dressed for tonight: small flags from wall to wall, cloths from the windows, a cart of hot food, scooters
+    for z in (9.5, 17, 25, 33.5): bunting(A, (-h, 5.0 + R.random() * .5, z), (h, 5.1 + R.random() * .5, z + R.uniform(-1.5, 1.5)), 'theirs')
+    for i, (s, z) in enumerate(((-1, 13.6), (1, 16.8), (-1, 24.4), (1, 30.2), (-1, 36.5), (1, 6.8))):
+        x = s * (h - .03); y = 4.4 if i % 2 else 4.9; A.cloth((x, y, z - .75), (x, y - 1.05, z - .75), (x - s * .05, y - 1.05, z + .75), (x, y, z + .75), 'theirs', i % 3)
+    A.piece('cart', 2.3, 0, 17.2, -math.pi / 2, 1.38, 2.3, 1.83); A.spot('!solid', 2.35, 0, 17.2, 0, 1.15, 1, 1); A.spot('~theirs', 3.05, .13, 19.7, -math.pi / 2, 1, 1, 1)
+    for x, z, t in ((-2.45, 14.6, .12), (-2.5, 15.9, -.05), (2.5, 31.4, 3.2)): A.piece('scooter', x, 0, z, t, .71, 1.31, 1.75); A.spot('!solid', x, 0, z, 0, .75, 1, 1)
+    A.piece('van', 1.75, 0, 46.8, .06, 1.84, 1.88, 4.6)
+    litter(A, lambda: (R.uniform(-2.5, 2.5), .003, R.uniform(1, 40)), 46, .2)
     for z in (10, 27): A.spot('manhole', R.uniform(-.8, .8), .004, z, 0, .7, .03, .7)
+    # a road mended many times: patches over old trenches, the gutter's darker line, a drain
+    for x0, z0, w, d, k in ((-1.9, 4.2, 1.5, 2.6, .62), (.3, 9.4, .7, 7.5, .72), (-2.3, 15.6, 2.0, 1.4, 1.14), (.9, 19.5, 1.6, 1.8, .6), (-1.5, 22.8, .6, 9.0, .7), (.2, 29.6, 2.2, 1.3, 1.12), (-2.2, 35, 1.7, 2.4, .64), (.7, 38.2, .8, 6.0, .74)):
+        A.quad((x0, .006, z0), (x0 + w, .006, z0), (x0 + w, .006, z0 + d), (x0, .006, z0 + d), 'asphalt', (.8 * k, .78 * k, .77 * k), (0, 1, 0), dens=1.2)
+    for s in (-1, 1): a, b = sorted((s * (h - .9), s * (h - 1.2))); A.quad((a, .005, -.3), (b, .005, -.3), (b, .005, L + 5), (a, .005, L + 5), 'concrete-old', (.62, .6, .58), (0, 1, 0), dens=1)
     for s, z in ((-1, 8.5), (1, 24), (-1, 38)):  # a lamp on its arm from the wall
         A.beam((s * h, 4.6, z), (s * (h - .8), 4.9, z), .05, col=(.35, .36, .38)); A.box(*sorted((s * (h - .62), s * (h - 1.05))), 4.82, 4.92, z - .1, z + .1, 'metal', (.4, .41, .43), flat=True); A.box(*sorted((s * (h - .66), s * (h - 1.0))), 4.79, 4.82, z - .08, z + .08, 'lamp', (1, .84, .62))
     house(A, -12, 12, L + 5, L + 14, 0, 3, CREAM, ('z-',), balcony=.5, lit=.5, dens=.7, deep=True)

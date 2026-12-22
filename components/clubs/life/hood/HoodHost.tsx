@@ -1195,6 +1195,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
    */
   const playBridge = useCallback((b: BridgeAsk) => {
     const run = runRef.current, hood = level.hood; if (!run || !hood || filmRef.current || cineRef.current) return /* one film at a time */
+    if (awayRef.current?.phase === 'road' || awayRef.current?.phase === 'in') return // the bridges are filmed on his own street and his own gate: none of them on another ground
     // a bridge opens only over the street: asked over a card or a panel, it waits in the queue for the street (audit 21.12.2026)
     if (shellRef.current.screen !== 'playing') { bridgeQ.current.unshift(b); return }
     const ps = playRef.current.state, st = hood.stand, hero = {x: run.sim.x, z: run.sim.z}, home = b.id.startsWith('walk-home')

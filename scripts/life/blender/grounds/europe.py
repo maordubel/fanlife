@@ -31,6 +31,10 @@ def build(A):
         for y in (5.4, 7.4): A.beam((a, y, 9), (a + 4.6, y, 9), .08, col=(.7, .72, .76))
     A.box(-23, 23, 3.4, 3.65, 8.6, 9.2, 'metal', WHITE, dens=.8); A.box(-23, 23, 9.4, 10.0, 8.8, 9.4, 'metal', WHITE, dens=.6)
     for s in (-1, 1): A.box(*sorted((s * 3.3, s * 7.9)), 2.45, 3.1, 8.88, 8.97, 'glow', (.1, .13, .2))
+    # the net over our front rail, from post to post: nothing leaves this block
+    for i in range(10):
+        a, b = -23 + i * 4.6, -18.4 + i * 4.6; A.quad((a, -3.3, -18.35), (b, -3.3, -18.35), (b, 1.9, -18.35), (a, 1.9, -18.35), 'mesh', (.42, .45, .5), (0, 0, 1), uv=[(0, 0), (9.2, 0), (9.2, 10.4), (0, 10.4)]); A.beam((a, -4.6, -18.35), (a, 1.95, -18.35), .07, col=(.5, .53, .58))
+    A.beam((23, -4.6, -18.35), (23, 1.95, -18.35), .07, col=(.5, .53, .58)); A.beam((-23, 1.92, -18.35), (23, 1.92, -18.35), .05, col=(.5, .53, .58)); litter(A, on_steps(A), 60)
     A.zone, A.dens = 'far', 1.0
     own = lambda x, z: abs(x) < Rg['skip'] - .1 and z > -30
     pitch_ground(A, P['field'], 41.5, -141, -21, 'grass', (.5, .62, .42), cells=8, cx=-10)
@@ -82,18 +86,47 @@ def way(A, P):
             z = 1.6 + k * 3; x = s * h; g = (.5, .53, .58); A.quad((x, .1, z), (x, .1, z + 2.9), (x, 2.0, z + 2.9), (x, 2.0, z), 'mesh', (.62, .65, .7), (-s, 0, 0), uv=[(0, 0), (2.9, 0), (2.9, 1.9), (0, 1.9)])
             for zz in (z, z + 2.9): A.beam((x, 0, zz), (x, 2.05, zz), .06, col=g)
             A.beam((x, 2.02, z), (x, 2.02, z + 2.9), .05, col=g); A.beam((x, .1, z), (x, .1, z + 2.9), .05, col=g); A.beam((x, 1.6, z + 1.4), (x + s * .9, .02, z + 1.4), .045, col=g)
+    # what others left on the way in before us: stickers on every post, in every colour, ours among them
+    for s in (-1, 1):
+        for k in range(int(L / 3)):
+            for _ in range(R.choice((0, 1, 2, 3))):
+                y, z, w, t = R.uniform(.6, 1.75), 1.6 + k * 3 + R.choice((-.05, .0)), R.uniform(.035, .05), R.uniform(-.012, .012); x = s * (h - .046); c = R.choice(((.86, .86, .84), (.2, .36, .3), (.24, .3, .5), (.6, .6, .62), (.16, .17, .2)))
+                A.quad((x, y, z - w + .02), (x, y, z + w + .02), (x, y + w * 2.6 + t, z + w + .02), (x, y + w * 2.6, z - w + .02), 'ours' if _ == 0 and k % 3 == 0 else 'metal', (.9, .9, .9) if _ == 0 and k % 3 == 0 else c, (-s, 0, 0), flat=True, uv=[(.02, .1), (.1, .1), (.1, .2), (.02, .2)] if _ == 0 and k % 3 == 0 else None)
+    # the line that walks us in, a man every few metres, their vans behind them; the tram that waits, the stall that does not
+    for s in (-1, 1):
+        for k in range(11): A.spot('~guard', s * 6.35, 0, 4 + k * 4.9 + (2.4 if s > 0 else 0), -math.pi / 2 * s, 1, 1, 1)
+    A.piece('tram', 7.6, 0, 33, 0, 3.29, 5.28, 13.58)
+    A.piece('foodvan', -8.6, 0, 22, 0, 2.17, 2.38, 4.5); A.piece('umbrella', -8.4, 0, 27, 0, 2.9, 2.72, 2.9, lift=2.2)
+    A.box(-7.5, -7.44, 1.15, 1.95, 21.0, 23.2, 'glow', (1, .80, .54)); A.quad((-7.44, 2.0, 20.8), (-7.44, 2.0, 23.4), (-6.5, 2.35, 23.4), (-6.5, 2.35, 20.8), 'corrugated', (.8, .78, .74), (0, 1, 0), dens=.6); A.box(-7.45, -7.05, 1.05, 1.1, 20.9, 23.3, 'metal', (.75, .76, .78)); A.box(-7.4, -6.6, 1.98, 2.02, 21.2, 23, 'lamp', (1, .82, .56))
+    for z in (26.6, 27.6): A.beam((-8.4, 0, z + .6), (-8.4, 1.05, z + .6), .06, col=(.5, .5, .52)); A.box(-8.75, -8.05, 1.05, 1.1, z + .25, z + .95, 'metal', (.72, .7, .66))
+    for z in (21.5, 26.9, 28.2): A.spot('~theirs', -6.9 if z < 25 else -9.3, 0, z, -math.pi / 2 if z < 25 else .6, 1, 1, 1)
+    for z, x in ((8, -8.6), (13.4, -8.7), (12, 8.7)): A.piece('van', x, 0, z, 0, 1.84, 1.88, 4.6)
+    for x, t in ((-7.2, 0), (6.2, 0)): A.piece('coach', x, 0, L + 5.5, math.pi / 2, 2.87, 2.88, 11.76)
+    for s in (-1, 1):
+        for k in range(5): A.spot('@tree-b', s * 13.4, .12, 9 + k * 12, R.uniform(0, 3), 7.2, 7.2, 7.2)
+    for s in (-1, 1): # flags of the house on the way, high on the lamp posts
+        for k in range(5): x = s * 11.7; z = 6 + k * 13; A.cloth((x, 6.6, z + .12), (x, 4.6, z + .12), (x, 4.6, z + .92), (x, 6.6, z + .92), 'theirs', k % 3)
+    litter(A, lambda: (R.uniform(-4.4, 4.4), .003, R.uniform(1, 54)), 34, .15)
     # stone fronts of the avenue: tall windows, a cornice, shops shut under them
     ST = ((.72, .71, .7), (.66, .68, .72), (.76, .72, .7), (.6, .61, .64))
     for s in (-1, 1):
         z = 14.0
         while z < L + 10:
             d = R.uniform(12, 17); fl = R.choice((4, 5, 5)); c = R.choice(ST); x = s * 16; xa, xb = sorted((x, s * 27)); H = 4.6 + fl * 3.5
-            A.box(xa, xb, 0, H, z, z + d, 'plaster', c, skip='y-', dens=.55); windows(A, z + .5, z + d - .5, 4.2, x, fl, 3.5, -s, c, .4, wide=1.15, tall=2.0, gap=2.5, shutters=False, axis='z')
+            A.box(xa, xb, 0, H, z, z + d, 'plaster', c, skip='y-' + ('x-' if s > 0 else 'x+'), dens=.55)
+            facade(A, z, z + d, 4.2, x, fl, 3.5, -s, c, .4, wide=1.15, tall=2.0, gap=2.5, balcony=.12, axis='z', dens=.7, shutters=.12, plinth=False, deep=.24, top=.4)
             for y, w, t in ((4.4, .35, .3), (H - .5, .6, .5), (4.4 + 3.5, .15, .16)): A.box(*sorted((x, x - s * w)), y, y + t, z, z + d, 'plaster', tuple(min(1, k * 1.08) for k in c), dens=.7)
             n = int(d / 3.4)
             for k in range(n):
-                a = z + (k + .5) * d / n; A.box(*sorted((x, x - s * .06)), .1, 3.4, a - 1.25, a + 1.25, 'corrugated' if R.random() < .6 else 'metal', (.38, .4, .43), dens=.8)
-                if R.random() < .4: A.quad((x - s * .09, 1, a - 1.1), (x - s * .09, 1, a + 1.1), (x - s * .09, 3.2, a + 1.1), (x - s * .09, 3.2, a - 1.1), 'glow', (.86, .74, .56), (-s, 0, 0))
+                a = z + (k + .5) * d / n; q = x + s * .38; g = d / n / 2; pier = tuple(v * .86 for v in c)
+                # a shop set in between two piers: its shutter down, or a lit window over a stall riser
+                for u0, u1 in ((a - g, a - 1.25), (a + 1.25, a + g)): A.box(*sorted((x, q)), 0, 3.4, u0, u1, 'concrete', pier, skip='y-' + ('x+' if s > 0 else 'x-'), dens=.8)
+                A.box(*sorted((x, q)), 3.4, 4.2, a - g, a + g, 'concrete', pier, skip='x+' if s > 0 else 'x-', dens=.8)
+                if R.random() < .55: A.quad((q, 0, a - 1.25), (q, 0, a + 1.25), (q, 3.4, a + 1.25), (q, 3.4, a - 1.25), 'shutter', R.choice(((.5, .53, .58), (.36, .42, .46), (.6, .58, .55))), (-s, 0, 0), dens=.8)
+                else:
+                    A.box(*sorted((q, q - s * .1)), 0, .6, a - 1.25, a + 1.25, 'concrete', (.42, .42, .45), dens=.8); A.quad((q, .6, a - 1.25), (q, .6, a + 1.25), (q, 3.4, a + 1.25), (q, 3.4, a - 1.25), 'glow', [(.84, .70, .5), (.84, .70, .5), (.6, .5, .38), (.6, .5, .38)], (-s, 0, 0))
+                    for u in (a - 1.22, a, a + 1.22): A.box(*sorted((q, q - s * .07)), .6, 3.4, u - .03, u + .03, 'metal', (.2, .22, .25), flat=True)
+                    A.box(*sorted((q, q - s * .07)), 2.6, 2.68, a - 1.25, a + 1.25, 'metal', (.2, .22, .25), flat=True)
             if R.random() < .7: # a mansard
                 A.quad((x, H, z), (x, H, z + d), (x + s * 2, H + 3, z + d), (x + s * 2, H + 3, z), 'roof', (.42, .44, .5), (-s, 1, 0), dens=.5); A.quad((x + s * 2, H + 3, z), (x + s * 2, H + 3, z + d), (xb if s > 0 else xa, H + 3, z + d), (xb if s > 0 else xa, H + 3, z), 'roof', (.4, .42, .46), (0, 1, 0), dens=.2)
             z += d

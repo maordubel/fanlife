@@ -511,7 +511,7 @@ export function createStage(o: {/** tonight's away ground, when the night is pla
         const ballM = new THREE.Mesh(keep(new THREE.IcosahedronGeometry(0.22, 1)), keep(std('#f4f2ec', {roughness: 0.5})))
         bodies.visible = heads.visible = ballM.visible = false; bodies.frustumCulled = heads.frustumCulled = false; matchField.add(bodies, heads, ballM)
         if (level.hood?.awayStrip) {
-          awayS = awaySet({scene, plan: inside, strip: level.hood.awayStrip, skin, allowed: h => !bannedColour(h, skin), lite, seed: spec.seed})
+          awayS = awaySet({scene, plan: inside, strip: level.hood.awayStrip, skin, allowed: h => !bannedColour(h, skin), lite, seed: spec.seed, stood: level.standers})
           menAt = {home: matchField, men: [bodies, heads, ballM], paint: h => { for (let i = 12; i < 22; i++) bodies.setColorAt(i, C(h ?? theirs)); if (bodies.instanceColor) bodies.instanceColor.needsUpdate = true }}
         }
         let played: {tl: object; p: import('../hood/pitchPlay').PitchPlay} | null = null
@@ -1638,7 +1638,7 @@ export function createStage(o: {/** tonight's away ground, when the night is pla
           }
         }
       }
-      if (cut) continue
+      if (cut || (p.mode === 'stand' && awayS?.on()?.phase === 'in')) continue   // (an away end draws its own crowd: only the real bodies round him are the street's)
       // past FAR_BODY metres from the lens a plain person is the far body (one draw for all of them), not the template's
       // seventy instanced parts: the same rule as the crowd's and the troupe's (human/farBody.ts)
       if (plainFar && p.mode !== 'target') { const fx = p.x - cam.position.x, fz = p.z - cam.position.z, f2 = fx * fx + fz * fz
