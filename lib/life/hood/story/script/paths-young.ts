@@ -134,7 +134,7 @@ export const YOUNG_SCENES: readonly PathScene[] = [
   {id: 'home-two-keys', scenes: ['HOME.07'], age: 27, giver: NEIGHBOUR, place: 'home', after: 'home-a-sentence', has: ['script:HOME.06:partner'], until: UNTIL.thirties, mood: 'slow', verbs: ['who-was-there'],
     ways: [['the-calendar', [get('kiosk', 'paper'), t('neighbour', 'calendar')]], ['the-tokens', [go('home'), t('neighbour', 'tokens')]]],
     turn: [['together', [sf('HOME.07', 'home', 'shared'), keep('second-key')]], ['separate', [sf('HOME.07', 'home', 'separate')]], ['again', [sf('HOME.07', 'home', 'renegotiated')]]],
-    aftermath: [...opens('T20')], acts: {calendar: 'who-was-there'}},
+    aftermath: [...opens('T20')], acts: {calendar: 'three-yeses'}},
   {id: 'home-small-boots', scenes: ['HOME.08'], age: 30, giver: NEIGHBOUR, place: 'home', until: UNTIL.thirties, mood: 'slow', verbs: ['who-was-there'],
     ways: [['the-table', [go('home'), t('neighbour', 'table')]], ['the-laces', [get('home', 'shoes'), go('home')]]],
     turn: [['parent', [sf('HOME.08', 'house', 'parent'), ...opens('T23')]], ['mentor', [sf('HOME.08', 'house', 'mentor'), ...opens('T18')]], ['as-it-is', [sf('HOME.08', 'house', 'quiet')]]],
@@ -146,7 +146,7 @@ export const YOUNG_SCENES: readonly PathScene[] = [
   {id: 'home-second-lid', scenes: ['HOME.10'], age: 34, giver: DAD, place: 'home', open: [...openedBy('T04', 'T23', 'T25'), 'script:HOME.08:house'], until: UNTIL.thirties, mood: 'slow', verbs: ['who-was-there'],
     ways: [['sit', [go('home'), t('dad', 'sit')]], ['the-box', [get('kiosk', 'tin'), t('dad', 'box')]]],
     turn: [['eat', [sf('HOME.10', 'meal', 'stayed'), bond('dad', 2)]], ['smaller-box', [sf('HOME.10', 'meal', 'smaller'), bond('dad', 1)]], ['return-it', [sf('HOME.10', 'meal', 'returned'), {flag: 'promise:the-lid', v: 'made'}]]],
-    aftermath: [keep('recipe-card')], acts: {sit: 'who-was-there'}},
+    aftermath: [keep('recipe-card')], acts: {sit: 'cup-table'}},
 
   /* ── DRAW · earned, seen, kept, given (F08–F29): the kiosk's jackets cup and the window ── */
   {id: 'draw-jackets-cup', scenes: ['DRAW.01'], age: 14, giver: KIOSK, place: 'pitch', open: [...leans('kiosk', 'yard'), 'story:done:kit-bag'], until: UNTIL.thirties, mood: 'fast', verbs: ['penalty-wall'],
@@ -156,7 +156,7 @@ export const YOUNG_SCENES: readonly PathScene[] = [
   {id: 'draw-the-window', scenes: ['DRAW.02'], age: 22, giver: KIOSK, place: 'kiosk', after: 'draw-jackets-cup', until: UNTIL.thirties, mood: 'slow', verbs: ['who-was-there'],
     ways: [['the-label', [go('kiosk'), t('kiosk', 'label')]], ['the-holder', [t('mate', 'holder'), go('kiosk')]]],
     turn: [['own', [sf('DRAW.02', 'show', 'own'), ...opens('JOB16', 'JOB09')]], ['agrees', [sf('DRAW.02', 'show', 'loan'), {flag: 'promise:return-loan', v: 'made'}, ...opens('JOB16')]], ['declines', [sf('DRAW.02', 'show', 'panel')]]],
-    aftermath: [{rep: 1}], acts: {label: 'who-was-there'}},
+    aftermath: [{rep: 1}], acts: {label: 'kit-detective'}},
 
   /* ── STREET · a street that carries on (any open afternoon) ── */
   {id: 'street-five-marks', scenes: ['STREET.01'], age: 21, giver: MATE, place: 'corner', until: UNTIL.midlife, mood: 'slow', verbs: ['print-room'],
@@ -182,7 +182,7 @@ export const YOUNG_SCENES: readonly PathScene[] = [
   {id: 'street-two-homes', scenes: ['STREET.06'], age: 33, giver: NEIGHBOUR, place: 'school', open: ['script:HOME.08:house', ...openedBy('T18', 'T23', 'T25')], until: UNTIL.midlife, mood: 'slow', verbs: ['who-was-there'],
     ways: [['pin-the-date', [get('kiosk', 'paper'), t('neighbour', 'date')]], ['ask-them', [go('school'), t('neighbour', 'ask')]]],
     turn: [['attend', [sf('STREET.06', 'date', 'kept'), {flag: 'promise:their-day', v: 'kept'}, bond('child', 2)]], ['tell', [sf('STREET.06', 'date', 'told'), bond('child', 1)]], ['forget', [sf('STREET.06', 'date', 'forgot'), {flag: 'promise:their-day', v: 'broken'}]]],
-    aftermath: [], acts: {date: 'who-was-there'}},
+    aftermath: [], acts: {date: 'chalk-goal'}},
   {id: 'street-two-witnesses', scenes: ['STREET.07'], age: 29, giver: NEIGHBOUR, place: 'home', open: ['script:HOME.07:home', ...openedBy('T20')], until: UNTIL.midlife, mood: 'slow', verbs: ['who-was-there'],
     ways: [['two-calendars', [get('kiosk', 'paper'), t('neighbour', 'calendars')]], ['a-quiet-meal', [go('home'), t('mate', 'meal')]]],
     turn: [['yes', [sf('STREET.07', 'together', 'married'), keep('two-rings')]], ['partners', [sf('STREET.07', 'together', 'partners')]], ['separate', [sf('STREET.07', 'together', 'separate')]]],

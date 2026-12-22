@@ -1,6 +1,348 @@
 # LIFE — THE MASTER SCRIPT · Panathinaikos · part 2
 
-#### The morning after · a European night · age 25 · morning
+### 4 November 1999 · europe · Panathinaikos 1–0 GAK
+
+- **Source:** UEFA match centre — official match record 57268 (UEFA, https://match.uefa.com/v5/matches?matchId=57268)
+- **YouTube:** no recorded link.
+
+#### The build-up · a European night · age 34 · night
+
+> **HOOK (countdown):** *Days to go: five. Four. Three. Nobody sleeps properly any more…*
+> *All week the street talks about one thing: a European night against GAK.*
+> **Kostas:** The crew meets at six. Flags, drums, the lot. You in?
+> *4 November 1999. The kind of night people talk about for years.*
+
+- **Pay in and hold up your square of the mosaic** — mini-game: `tifo-mosaic` (needs 3 coins)
+  - Your door. Then the corner, scarves already out. Then the kiosk, the paper under your arm. Then the gate, the steps, the stand.
+  - A coloured card on every seat. Yours is a corner.
+  - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
+  - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
+  - what stays: “In for a European night with the crew.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-57268 · the life remembers `gn-day:panathinaikos-uefa-ev-57268` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-57268` = 34 · the life remembers `gn-with:panathinaikos-uefa-ev-57268` = crew · the life remembers `gn-in:panathinaikos-uefa-ev-57268` = tifo-mosaic · -3 coins · Kostas +1 (bond) · keeps “Your ticket stub: Panathinaikos 1–0 GAK” in the Box
+
+- **Run for the last bus with the crew** — mini-game: `last-bus` (needs 1 coins)
+  - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
+  - The last bus, standing room only, scarves out of every window.
+  - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
+  - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-57268 · the life remembers `gn-day:panathinaikos-uefa-ev-57268` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-57268` = 34 · the life remembers `gn-with:panathinaikos-uefa-ev-57268` = crew · -1 coins · Kostas +1 (bond)
+
+- **Stay in with the radio** — mini-game: `radio-dial`
+  - Your kitchen. The radio, the dial, the door left open to the street.
+  - The dial between two stations until the voice comes clear.
+  - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
+  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-57268 · the life remembers `gn-day:panathinaikos-uefa-ev-57268` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-57268` = 34 · the life remembers `gn-with:panathinaikos-uefa-ev-57268` = crew
+
+- **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
+  - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
+  - A hundred others without tickets, reading the game off the roar.
+  - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
+  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-57268 · the life remembers `gn-day:panathinaikos-uefa-ev-57268` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-57268` = 34 · the life remembers `gn-with:panathinaikos-uefa-ev-57268` = crew
+
+#### The morning after · a European night · age 34 · morning
+
+> **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
+> *The morning after. The back page is pegged up on the kiosk: “Panathinaikos 1–0 GAK”.*
+> **Vangelis:** What a night. Nobody on this street slept.
+
+- **Buy the paper and keep the back page** (needs 1 coins)
+  - You fold it so the score is on the outside.
+  - if he cannot: **Read it over somebody’s shoulder** — You read it twice over a stranger’s shoulder. He lets you. (You read the paper over a stranger’s shoulder.)
+  - what stays: “The back page is yours: “Panathinaikos 1–0 GAK”.” · -1 coins · keeps “The back page: “Panathinaikos 1–0 GAK”” in the Box
+
+- **Sing last night’s song down the street**
+  - The street joins in by the second line.
+  - what stays: “You sang it down the street. The street sang back.” · reputation +1
+
+- **Tell them where you were**
+  - You tell it from home: the street knew before you did.
+  - what stays: “You told it as it was.” · Vangelis +1 (bond)
+
+#### Where were you that night? · age 44 · memory
+
+> **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
+> *Years later, somebody brings it up, the way people do: 4 November 1999, “Panathinaikos 1–0 GAK”.*
+> **Kostas:** Where were you that night?
+
+- **Tell it as it was**
+  - **Marios:** Inside. I was inside. I can still tell you where I stood.
+  - what stays: “You told it as it was.” · reputation +1
+
+- **Name everyone who was with you** — mini-game: `who-was-there`
+  - Nobody, you came alone. Then everybody around you.
+  - after the game: clean “Every name, in order. Nobody left out.” · scrappy “You missed one. You remember him on the way home.” · missed “The names blur. The night doesn’t.”
+  - what stays: “You named everybody who was with you that night.” · nothing material
+
+- **“Around.” Leave it at that**
+  - Some nights you keep for yourself.
+  - what stays: “You kept that night to yourself.” · nothing material
+
+### 8 November 2000 · europe · Panathinaikos 3–1 Juventus
+
+- **Source:** UEFA match centre — official match record 65971 (UEFA, https://match.uefa.com/v5/matches?matchId=65971)
+- **YouTube:** no recorded link.
+
+#### The build-up · a European night · age 35 · night
+
+> **HOOK (countdown):** *Days to go: five. Four. Three. Nobody sleeps properly any more…*
+> *All week the street talks about one thing: a European night against Juventus.*
+> **Kostas:** The crew meets at six. Flags, drums, the lot. You in?
+> *8 November 2000. The kind of night people talk about for years.*
+
+- **Pay in and hold up your square of the mosaic** — mini-game: `tifo-mosaic` (needs 3 coins)
+  - Your door. Then the corner, scarves already out. Then the kiosk, the paper under your arm. Then the gate, the steps, the stand.
+  - A coloured card on every seat. Yours is a corner.
+  - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
+  - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
+  - what stays: “In for a European night with the crew.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-65971 · the life remembers `gn-day:panathinaikos-uefa-ev-65971` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-65971` = 35 · the life remembers `gn-with:panathinaikos-uefa-ev-65971` = crew · the life remembers `gn-in:panathinaikos-uefa-ev-65971` = tifo-mosaic · -3 coins · Kostas +1 (bond) · keeps “Your ticket stub: Panathinaikos 3–1 Juventus” in the Box
+
+- **Run for the last bus with the crew** — mini-game: `last-bus` (needs 1 coins)
+  - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
+  - The last bus, standing room only, scarves out of every window.
+  - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
+  - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-65971 · the life remembers `gn-day:panathinaikos-uefa-ev-65971` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-65971` = 35 · the life remembers `gn-with:panathinaikos-uefa-ev-65971` = crew · -1 coins · Kostas +1 (bond)
+
+- **Stay in with the radio** — mini-game: `radio-dial`
+  - Your kitchen. The radio, the dial, the door left open to the street.
+  - The dial between two stations until the voice comes clear.
+  - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
+  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-65971 · the life remembers `gn-day:panathinaikos-uefa-ev-65971` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-65971` = 35 · the life remembers `gn-with:panathinaikos-uefa-ev-65971` = crew
+
+- **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
+  - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
+  - A hundred others without tickets, reading the game off the roar.
+  - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
+  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-65971 · the life remembers `gn-day:panathinaikos-uefa-ev-65971` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-65971` = 35 · the life remembers `gn-with:panathinaikos-uefa-ev-65971` = crew
+
+#### The morning after · a European night · age 35 · morning
+
+> **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
+> *The morning after. The back page is pegged up on the kiosk: “Panathinaikos 3–1 Juventus”.*
+> **Vangelis:** What a night. Nobody on this street slept.
+
+- **Buy the paper and keep the back page** (needs 1 coins)
+  - You fold it so the score is on the outside.
+  - if he cannot: **Read it over somebody’s shoulder** — You read it twice over a stranger’s shoulder. He lets you. (You read the paper over a stranger’s shoulder.)
+  - what stays: “The back page is yours: “Panathinaikos 3–1 Juventus”.” · -1 coins · keeps “The back page: “Panathinaikos 3–1 Juventus”” in the Box
+
+- **Sing last night’s song down the street**
+  - The street joins in by the second line.
+  - what stays: “You sang it down the street. The street sang back.” · reputation +1
+
+- **Tell them where you were**
+  - You tell it from home: the street knew before you did.
+  - what stays: “You told it as it was.” · Vangelis +1 (bond)
+
+#### Where were you that night? · age 45 · memory
+
+> **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
+> *Years later, somebody brings it up, the way people do: 8 November 2000, “Panathinaikos 3–1 Juventus”.*
+> **Kostas:** Where were you that night?
+
+- **Tell it as it was**
+  - **Marios:** Inside. I was inside. I can still tell you where I stood.
+  - what stays: “You told it as it was.” · reputation +1
+
+- **Name everyone who was with you** — mini-game: `who-was-there`
+  - Nobody, you came alone. Then everybody around you.
+  - after the game: clean “Every name, in order. Nobody left out.” · scrappy “You missed one. You remember him on the way home.” · missed “The names blur. The night doesn’t.”
+  - what stays: “You named everybody who was with you that night.” · nothing material
+
+- **“Around.” Leave it at that**
+  - Some nights you keep for yourself.
+  - what stays: “You kept that night to yourself.” · nothing material
+
+### 24 October 2001 · europe · Panathinaikos 2–0 Schalke
+
+- **Source:** UEFA match centre — official match record 68183 (UEFA, https://match.uefa.com/v5/matches?matchId=68183)
+- **YouTube:** no recorded link.
+
+#### The build-up · a European night · age 36 · night
+
+> **HOOK (countdown):** *Seven days to go. Six. Five. Four. Three…*
+> *All week the street talks about one thing: a European night against Schalke.*
+> *Nobody to ring. It doesn’t matter. A night like this, you go anyway.*
+> *24 October 2001. The kind of night people talk about for years.*
+
+- **Pay in, and take one photo of the night** — mini-game: `one-exposure` (needs 3 coins)
+  - Your door. Then the corner, scarves already out. Then the kiosk, the paper under your arm. Then the gate, the steps, the stand.
+  - One frame left on the roll. You wait for the moment.
+  - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
+  - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
+  - what stays: “In for a European night.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-68183 · the life remembers `gn-day:panathinaikos-uefa-ev-68183` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-68183` = 36 · the life remembers `gn-with:panathinaikos-uefa-ev-68183` = alone · the life remembers `gn-in:panathinaikos-uefa-ev-68183` = one-exposure · -3 coins · keeps “Your ticket stub: Panathinaikos 2–0 Schalke” in the Box
+
+- **Run for the last bus** — mini-game: `last-bus` (needs 1 coins)
+  - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
+  - The last bus, standing room only, scarves out of every window.
+  - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
+  - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-68183 · the life remembers `gn-day:panathinaikos-uefa-ev-68183` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-68183` = 36 · the life remembers `gn-with:panathinaikos-uefa-ev-68183` = alone · -1 coins
+
+- **Stay in with the radio** — mini-game: `radio-dial`
+  - Your kitchen. The radio, the dial, the door left open to the street.
+  - The dial between two stations until the voice comes clear.
+  - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
+  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-68183 · the life remembers `gn-day:panathinaikos-uefa-ev-68183` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-68183` = 36 · the life remembers `gn-with:panathinaikos-uefa-ev-68183` = alone
+
+- **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
+  - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
+  - A hundred others without tickets, reading the game off the roar.
+  - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
+  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-68183 · the life remembers `gn-day:panathinaikos-uefa-ev-68183` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-68183` = 36 · the life remembers `gn-with:panathinaikos-uefa-ev-68183` = alone
+
+#### The morning after · a European night · age 36 · morning
+
+> **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
+> *The morning after. The back page is pegged up on the kiosk: “Panathinaikos 2–0 Schalke”.*
+> **Vangelis:** What a night. Nobody on this street slept.
+
+- **Buy the paper and keep the back page** (needs 1 coins)
+  - You fold it so the score is on the outside.
+  - if he cannot: **Read it over somebody’s shoulder** — You read it twice over a stranger’s shoulder. He lets you. (You read the paper over a stranger’s shoulder.)
+  - what stays: “The back page is yours: “Panathinaikos 2–0 Schalke”.” · -1 coins · keeps “The back page: “Panathinaikos 2–0 Schalke”” in the Box
+
+- **Sing last night’s song down the street**
+  - The street joins in by the second line.
+  - what stays: “You sang it down the street. The street sang back.” · reputation +1
+
+- **Tell them where you were**
+  - You tell it from home: the street knew before you did.
+  - what stays: “You told it as it was.” · Vangelis +1 (bond)
+
+#### Where were you that night? · age 46 · memory
+
+> **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
+> *Years later, somebody brings it up, the way people do: 24 October 2001, “Panathinaikos 2–0 Schalke”.*
+> **Kostas:** Where were you that night?
+
+- **Tell it as it was**
+  - **Marios:** Inside. I was inside. I can still tell you where I stood.
+  - what stays: “You told it as it was.” · reputation +1
+
+- **Name everyone who was with you** — mini-game: `who-was-there`
+  - Nobody, you came alone. Then everybody around you.
+  - after the game: clean “Every name, in order. Nobody left out.” · scrappy “You missed one. You remember him on the way home.” · missed “The names blur. The night doesn’t.”
+  - what stays: “You named everybody who was with you that night.” · nothing material
+
+- **“Around.” Leave it at that**
+  - Some nights you keep for yourself.
+  - what stays: “You kept that night to yourself.” · nothing material
+
+### 14 November 2002 · europe · Panathinaikos 4–1 Fenerbahçe
+
+- **Source:** UEFA match centre — official match record 70307 (UEFA, https://match.uefa.com/v5/matches?matchId=70307)
+- **YouTube:** no recorded link.
+
+#### The build-up · a European night · age 37 · night
+
+> **HOOK (countdown):** *Seven days to go. Six. Five. Four. Three…*
+> *All week the street talks about one thing: a European night against Fenerbahçe.*
+> *Nobody to ring. It doesn’t matter. A night like this, you go anyway.*
+> *14 November 2002. The kind of night people talk about for years.*
+
+- **Pay in, and take one photo of the night** — mini-game: `one-exposure` (needs 3 coins)
+  - Your door. Then the corner, scarves already out. Then the kiosk, the paper under your arm. Then the gate, the steps, the stand.
+  - One frame left on the roll. You wait for the moment.
+  - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
+  - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
+  - what stays: “In for a European night.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-70307 · the life remembers `gn-day:panathinaikos-uefa-ev-70307` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-70307` = 37 · the life remembers `gn-with:panathinaikos-uefa-ev-70307` = alone · the life remembers `gn-in:panathinaikos-uefa-ev-70307` = one-exposure · -3 coins · keeps “Your ticket stub: Panathinaikos 4–1 Fenerbahçe” in the Box
+
+- **Run for the last bus** — mini-game: `last-bus` (needs 1 coins)
+  - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
+  - The last bus, standing room only, scarves out of every window.
+  - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
+  - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-70307 · the life remembers `gn-day:panathinaikos-uefa-ev-70307` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-70307` = 37 · the life remembers `gn-with:panathinaikos-uefa-ev-70307` = alone · -1 coins
+
+- **Stay in with the radio** — mini-game: `radio-dial`
+  - Your kitchen. The radio, the dial, the door left open to the street.
+  - The dial between two stations until the voice comes clear.
+  - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
+  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-70307 · the life remembers `gn-day:panathinaikos-uefa-ev-70307` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-70307` = 37 · the life remembers `gn-with:panathinaikos-uefa-ev-70307` = alone
+
+- **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
+  - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
+  - A hundred others without tickets, reading the game off the roar.
+  - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
+  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-70307 · the life remembers `gn-day:panathinaikos-uefa-ev-70307` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-70307` = 37 · the life remembers `gn-with:panathinaikos-uefa-ev-70307` = alone
+
+#### The morning after · a European night · age 37 · morning
+
+> **HOOK (paper):** *One night, a whole back page. Somewhere in it, a line that is yours.*
+> *The morning after. The back page is pegged up on the kiosk: “Panathinaikos 4–1 Fenerbahçe”.*
+> **Vangelis:** Nikos Liberopoulos, Giannis Goumas, Jan Michaelsen and Krzysztof Warzycha! I’ll be saying those names till I die.
+
+- **Buy the paper and keep the back page** (needs 1 coins)
+  - You fold it so the score is on the outside.
+  - if he cannot: **Read it over somebody’s shoulder** — You read it twice over a stranger’s shoulder. He lets you. (You read the paper over a stranger’s shoulder.)
+  - what stays: “The back page is yours: “Panathinaikos 4–1 Fenerbahçe”.” · -1 coins · keeps “The back page: “Panathinaikos 4–1 Fenerbahçe”” in the Box
+
+- **Sing “Nikos Liberopoulos” down the street**
+  - The street joins in by the second line.
+  - what stays: “You sang Nikos Liberopoulos down the street. The street sang back.” · reputation +1
+
+- **Tell them where you were**
+  - You tell it from home: the street knew before you did.
+  - what stays: “You told it as it was.” · Vangelis +1 (bond)
+
+#### Where were you that night? · age 47 · memory
+
+> **HOOK (die-hard):** *Everybody remembers that night. Far fewer remember where they stood.*
+> *Years later, somebody brings it up, the way people do: 14 November 2002, “Panathinaikos 4–1 Fenerbahçe”.*
+> **Kostas:** Where were you that night?
+
+- **Tell it as it was**
+  - **Marios:** Inside. I was inside. I can still tell you where I stood.
+  - what stays: “You told it as it was.” · reputation +1
+
+- **Name everyone who was with you** — mini-game: `who-was-there`
+  - Nobody, you came alone. Then everybody around you.
+  - after the game: clean “Every name, in order. Nobody left out.” · scrappy “You missed one. You remember him on the way home.” · missed “The names blur. The night doesn’t.”
+  - what stays: “You named everybody who was with you that night.” · nothing material
+
+- **“Around.” Leave it at that**
+  - Some nights you keep for yourself.
+  - what stays: “You kept that night to yourself.” · nothing material
+
+### 9 December 2003 · europe · Rangers 1–3 Panathinaikos
+
+- **Source:** UEFA match centre — official match record 73377 (UEFA, https://match.uefa.com/v5/matches?matchId=73377)
+- **YouTube:** no recorded link.
+
+#### The build-up · a European night · age 38 · night
+
+> **HOOK (countdown):** *The street has been counting all week. Three. Two…*
+> *All week the street talks about one thing: a European night against Rangers.*
+> *Nobody to ring. It doesn’t matter. A night like this, you go anyway.*
+> *9 December 2003. The kind of night people talk about for years.*
+
+- **Pay in, and take one photo of the night** — mini-game: `one-exposure` (needs 3 coins)
+  - Your door. Then the corner, scarves already out. Then the kiosk, the paper under your arm. Then the gate, the steps, the stand.
+  - One frame left on the roll. You wait for the moment.
+  - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
+  - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
+  - what stays: “In for a European night.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-73377 · the life remembers `gn-day:panathinaikos-uefa-ev-73377` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-73377` = 38 · the life remembers `gn-with:panathinaikos-uefa-ev-73377` = alone · the life remembers `gn-in:panathinaikos-uefa-ev-73377` = one-exposure · -3 coins · keeps “Your ticket stub: Rangers 1–3 Panathinaikos” in the Box
+
+- **Run for the last bus** — mini-game: `last-bus` (needs 1 coins)
+  - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
+  - The last bus, standing room only, scarves out of every window.
+  - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
+  - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-73377 · the life remembers `gn-day:panathinaikos-uefa-ev-73377` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-73377` = 38 · the life remembers `gn-with:panathinaikos-uefa-ev-73377` = alone · -1 coins
+
+- **Stay in with the radio** — mini-game: `radio-dial`
+  - Your kitchen. The radio, the dial, the door left open to the street.
+  - The dial between two stations until the voice comes clear.
+  - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
+  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-73377 · the life remembers `gn-day:panathinaikos-uefa-ev-73377` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-73377` = 38 · the life remembers `gn-with:panathinaikos-uefa-ev-73377` = alone
+
+- **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
+  - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
+  - A hundred others without tickets, reading the game off the roar.
+  - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
+  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-73377 · the life remembers `gn-day:panathinaikos-uefa-ev-73377` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-73377` = 38 · the life remembers `gn-with:panathinaikos-uefa-ev-73377` = alone
+
+#### The morning after · a European night · age 38 · morning
 
 > **HOOK (paper):** *One night, a whole back page. Somewhere in it, a line that is yours.*
 > *The morning after. The back page is pegged up on the kiosk: “Rangers 1–3 Panathinaikos”.*
@@ -19,7 +361,7 @@
   - You tell it from home: the street knew before you did.
   - what stays: “You told it as it was.” · Vangelis +1 (bond)
 
-#### Where were you that night? · age 35 · memory
+#### Where were you that night? · age 48 · memory
 
 > **HOOK (die-hard):** *Everybody remembers that night. Far fewer remember where they stood.*
 > *Years later, somebody brings it up, the way people do: 9 December 2003, “Rangers 1–3 Panathinaikos”.*
@@ -44,40 +386,40 @@
 - **YouTube (the match):** https://www.youtube.com/watch?v=vITSMWfLUm8 — “Panathinaikos 3–1 Olympiacos” (verified; recorded in `docs/life/highlights/hunt-2026-11-24-audited.md`)
 - **More of the same night:** https://www.youtube.com/watch?v=g048UokW2iI — “Panathinaikos 3-1 Olympiacos” (recorded in `docs/life/highlights/hunt-2026-12-17-audited.md`)
 
-#### The build-up · the final · age 26 · night
+#### The build-up · the final · age 39 · night
 
 > **HOOK (countdown):** *The street has been counting all week. Three. Two…*
 > *All week the street talks about one thing: the final against Olympiacos.*
-> **Kostas:** The crew meets at six. Flags, drums, the lot. You in?
+> *Nobody to ring. It doesn’t matter. A night like this, you go anyway.*
 > *8 May 2004. The kind of night people talk about for years.*
 
-- **Pay in and hold up your square of the mosaic** — mini-game: `tifo-mosaic` (needs 3 coins)
+- **Pay in, and take one photo of the night** — mini-game: `one-exposure` (needs 3 coins)
   - Your door. Then the corner, scarves already out. Then the kiosk, the paper under your arm. Then the gate, the steps, the stand.
-  - A coloured card on every seat. Yours is a corner.
+  - One frame left on the roll. You wait for the moment.
   - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for the final with the crew.” · the life remembers `gn-watch` = panathinaikos-greek-cup-final-2004 · the life remembers `gn-day:panathinaikos-greek-cup-final-2004` = 1:1 · the life remembers `gn-age:panathinaikos-greek-cup-final-2004` = 26 · the life remembers `gn-with:panathinaikos-greek-cup-final-2004` = crew · the life remembers `gn-in:panathinaikos-greek-cup-final-2004` = tifo-mosaic · -3 coins · Kostas +1 (bond) · keeps “Your ticket stub: Panathinaikos 3–1 Olympiacos” in the Box
+  - what stays: “In for the final.” · the life remembers `gn-watch` = panathinaikos-greek-cup-final-2004 · the life remembers `gn-day:panathinaikos-greek-cup-final-2004` = 1:1 · the life remembers `gn-age:panathinaikos-greek-cup-final-2004` = 39 · the life remembers `gn-with:panathinaikos-greek-cup-final-2004` = alone · the life remembers `gn-in:panathinaikos-greek-cup-final-2004` = one-exposure · -3 coins · keeps “Your ticket stub: Panathinaikos 3–1 Olympiacos” in the Box
 
-- **Run for the last bus with the crew** — mini-game: `last-bus` (needs 1 coins)
+- **Run for the last bus** — mini-game: `last-bus` (needs 1 coins)
   - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-greek-cup-final-2004 · the life remembers `gn-day:panathinaikos-greek-cup-final-2004` = 1:1 · the life remembers `gn-age:panathinaikos-greek-cup-final-2004` = 26 · the life remembers `gn-with:panathinaikos-greek-cup-final-2004` = crew · -1 coins · Kostas +1 (bond)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-greek-cup-final-2004 · the life remembers `gn-day:panathinaikos-greek-cup-final-2004` = 1:1 · the life remembers `gn-age:panathinaikos-greek-cup-final-2004` = 39 · the life remembers `gn-with:panathinaikos-greek-cup-final-2004` = alone · -1 coins
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
   - The dial between two stations until the voice comes clear.
   - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
-  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-greek-cup-final-2004 · the life remembers `gn-day:panathinaikos-greek-cup-final-2004` = 1:1 · the life remembers `gn-age:panathinaikos-greek-cup-final-2004` = 26 · the life remembers `gn-with:panathinaikos-greek-cup-final-2004` = crew
+  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-greek-cup-final-2004 · the life remembers `gn-day:panathinaikos-greek-cup-final-2004` = 1:1 · the life remembers `gn-age:panathinaikos-greek-cup-final-2004` = 39 · the life remembers `gn-with:panathinaikos-greek-cup-final-2004` = alone
 
 - **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
   - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
   - A hundred others without tickets, reading the game off the roar.
   - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
-  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-greek-cup-final-2004 · the life remembers `gn-day:panathinaikos-greek-cup-final-2004` = 1:1 · the life remembers `gn-age:panathinaikos-greek-cup-final-2004` = 26 · the life remembers `gn-with:panathinaikos-greek-cup-final-2004` = crew
+  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-greek-cup-final-2004 · the life remembers `gn-day:panathinaikos-greek-cup-final-2004` = 1:1 · the life remembers `gn-age:panathinaikos-greek-cup-final-2004` = 39 · the life remembers `gn-with:panathinaikos-greek-cup-final-2004` = alone
 
-#### The morning after · the final · age 26 · morning
+#### The morning after · the final · age 39 · morning
 
 > **HOOK (paper):** *One night, a whole back page. Somewhere in it, a line that is yours.*
 > *The morning after. The back page is pegged up on the kiosk: “Panathinaikos 3–1 Olympiacos”.*
@@ -96,7 +438,7 @@
   - You tell it from home: the street knew before you did.
   - what stays: “You told it as it was.” · Vangelis +1 (bond)
 
-#### Where were you that night? · age 36 · memory
+#### Where were you that night? · age 49 · memory
 
 > **HOOK (die-hard):** *Everybody remembers that night. Far fewer remember where they stood.*
 > *Years later, somebody brings it up, the way people do: 8 May 2004, “Panathinaikos 3–1 Olympiacos”.*
@@ -120,40 +462,40 @@
 - **Source:** UEFA match centre — official match record 81713 (UEFA, https://match.uefa.com/v5/matches?matchId=81713)
 - **YouTube:** no recorded link.
 
-#### The build-up · a European night · age 27 · night
+#### The build-up · a European night · age 40 · night
 
 > **HOOK (countdown):** *Seven days to go. Six. Five. Four. Three…*
 > *All week the street talks about one thing: a European night against Werder Bremen.*
-> **Kostas:** The crew meets at six. Flags, drums, the lot. You in?
+> *Nobody to ring. It doesn’t matter. A night like this, you go anyway.*
 > *27 September 2005. The kind of night people talk about for years.*
 
-- **Pay in and hold up your square of the mosaic** — mini-game: `tifo-mosaic` (needs 3 coins)
+- **Pay in, and take one photo of the night** — mini-game: `one-exposure` (needs 3 coins)
   - Your door. Then the corner, scarves already out. Then the kiosk, the paper under your arm. Then the gate, the steps, the stand.
-  - A coloured card on every seat. Yours is a corner.
+  - One frame left on the roll. You wait for the moment.
   - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for a European night with the crew.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-81713 · the life remembers `gn-day:panathinaikos-uefa-ev-81713` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-81713` = 27 · the life remembers `gn-with:panathinaikos-uefa-ev-81713` = crew · the life remembers `gn-in:panathinaikos-uefa-ev-81713` = tifo-mosaic · -3 coins · Kostas +1 (bond) · keeps “Your ticket stub: Panathinaikos 2–1 Werder Bremen” in the Box
+  - what stays: “In for a European night.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-81713 · the life remembers `gn-day:panathinaikos-uefa-ev-81713` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-81713` = 40 · the life remembers `gn-with:panathinaikos-uefa-ev-81713` = alone · the life remembers `gn-in:panathinaikos-uefa-ev-81713` = one-exposure · -3 coins · keeps “Your ticket stub: Panathinaikos 2–1 Werder Bremen” in the Box
 
-- **Run for the last bus with the crew** — mini-game: `last-bus` (needs 1 coins)
+- **Run for the last bus** — mini-game: `last-bus` (needs 1 coins)
   - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-81713 · the life remembers `gn-day:panathinaikos-uefa-ev-81713` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-81713` = 27 · the life remembers `gn-with:panathinaikos-uefa-ev-81713` = crew · -1 coins · Kostas +1 (bond)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-81713 · the life remembers `gn-day:panathinaikos-uefa-ev-81713` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-81713` = 40 · the life remembers `gn-with:panathinaikos-uefa-ev-81713` = alone · -1 coins
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
   - The dial between two stations until the voice comes clear.
   - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
-  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-81713 · the life remembers `gn-day:panathinaikos-uefa-ev-81713` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-81713` = 27 · the life remembers `gn-with:panathinaikos-uefa-ev-81713` = crew
+  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-81713 · the life remembers `gn-day:panathinaikos-uefa-ev-81713` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-81713` = 40 · the life remembers `gn-with:panathinaikos-uefa-ev-81713` = alone
 
 - **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
   - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
   - A hundred others without tickets, reading the game off the roar.
   - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
-  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-81713 · the life remembers `gn-day:panathinaikos-uefa-ev-81713` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-81713` = 27 · the life remembers `gn-with:panathinaikos-uefa-ev-81713` = crew
+  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-81713 · the life remembers `gn-day:panathinaikos-uefa-ev-81713` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-81713` = 40 · the life remembers `gn-with:panathinaikos-uefa-ev-81713` = alone
 
-#### The morning after · a European night · age 27 · morning
+#### The morning after · a European night · age 40 · morning
 
 > **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
 > *The morning after. The back page is pegged up on the kiosk: “Panathinaikos 2–1 Werder Bremen”.*
@@ -172,7 +514,7 @@
   - You tell it from home: the street knew before you did.
   - what stays: “You told it as it was.” · Vangelis +1 (bond)
 
-#### Where were you that night? · age 37 · memory
+#### Where were you that night? · age 50 · memory
 
 > **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
 > *Years later, somebody brings it up, the way people do: 27 September 2005, “Panathinaikos 2–1 Werder Bremen”.*
@@ -196,40 +538,40 @@
 - **Source:** UEFA match centre — official match record 85019 (UEFA, https://match.uefa.com/v5/matches?matchId=85019)
 - **YouTube:** no recorded link.
 
-#### The build-up · a European night · age 28 · night
+#### The build-up · a European night · age 41 · night
 
 > **HOOK (countdown):** *Seven days to go. Six. Five. Four. Three…*
 > *All week the street talks about one thing: a European night against Mladá Boleslav.*
-> **Kostas:** The crew meets at six. Flags, drums, the lot. You in?
+> *Nobody to ring. It doesn’t matter. A night like this, you go anyway.*
 > *2 November 2006. The kind of night people talk about for years.*
 
-- **Pay in and hold up your square of the mosaic** — mini-game: `tifo-mosaic` (needs 3 coins)
+- **Pay in, and take one photo of the night** — mini-game: `one-exposure` (needs 3 coins)
   - Your door. Then the corner, scarves already out. Then the kiosk, the paper under your arm. Then the gate, the steps, the stand.
-  - A coloured card on every seat. Yours is a corner.
+  - One frame left on the roll. You wait for the moment.
   - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for a European night with the crew.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-85019 · the life remembers `gn-day:panathinaikos-uefa-ev-85019` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-85019` = 28 · the life remembers `gn-with:panathinaikos-uefa-ev-85019` = crew · the life remembers `gn-in:panathinaikos-uefa-ev-85019` = tifo-mosaic · -3 coins · Kostas +1 (bond) · keeps “Your ticket stub: Mladá Boleslav 0–1 Panathinaikos” in the Box
+  - what stays: “In for a European night.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-85019 · the life remembers `gn-day:panathinaikos-uefa-ev-85019` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-85019` = 41 · the life remembers `gn-with:panathinaikos-uefa-ev-85019` = alone · the life remembers `gn-in:panathinaikos-uefa-ev-85019` = one-exposure · -3 coins · keeps “Your ticket stub: Mladá Boleslav 0–1 Panathinaikos” in the Box
 
-- **Run for the last bus with the crew** — mini-game: `last-bus` (needs 1 coins)
+- **Run for the last bus** — mini-game: `last-bus` (needs 1 coins)
   - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-85019 · the life remembers `gn-day:panathinaikos-uefa-ev-85019` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-85019` = 28 · the life remembers `gn-with:panathinaikos-uefa-ev-85019` = crew · -1 coins · Kostas +1 (bond)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-85019 · the life remembers `gn-day:panathinaikos-uefa-ev-85019` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-85019` = 41 · the life remembers `gn-with:panathinaikos-uefa-ev-85019` = alone · -1 coins
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
   - The dial between two stations until the voice comes clear.
   - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
-  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-85019 · the life remembers `gn-day:panathinaikos-uefa-ev-85019` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-85019` = 28 · the life remembers `gn-with:panathinaikos-uefa-ev-85019` = crew
+  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-85019 · the life remembers `gn-day:panathinaikos-uefa-ev-85019` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-85019` = 41 · the life remembers `gn-with:panathinaikos-uefa-ev-85019` = alone
 
 - **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
   - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
   - A hundred others without tickets, reading the game off the roar.
   - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
-  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-85019 · the life remembers `gn-day:panathinaikos-uefa-ev-85019` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-85019` = 28 · the life remembers `gn-with:panathinaikos-uefa-ev-85019` = crew
+  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-85019 · the life remembers `gn-day:panathinaikos-uefa-ev-85019` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-85019` = 41 · the life remembers `gn-with:panathinaikos-uefa-ev-85019` = alone
 
-#### The morning after · a European night · age 28 · morning
+#### The morning after · a European night · age 41 · morning
 
 > **HOOK (paper):** *One night, a whole back page. Somewhere in it, a line that is yours.*
 > *The morning after. The back page is pegged up on the kiosk: “Mladá Boleslav 0–1 Panathinaikos”.*
@@ -248,7 +590,7 @@
   - You tell it from home: the street knew before you did.
   - what stays: “You told it as it was.” · Vangelis +1 (bond)
 
-#### Where were you that night? · age 38 · memory
+#### Where were you that night? · age 51 · memory
 
 > **HOOK (die-hard):** *Everybody remembers that night. Far fewer remember where they stood.*
 > *Years later, somebody brings it up, the way people do: 2 November 2006, “Mladá Boleslav 0–1 Panathinaikos”.*
@@ -272,40 +614,40 @@
 - **Source:** UEFA match centre — official match record 301657 (UEFA, https://match.uefa.com/v5/matches?matchId=301657)
 - **YouTube:** no recorded link.
 
-#### The build-up · a European night · age 29 · night
+#### The build-up · a European night · age 42 · night
 
 > **HOOK (countdown):** *Days to go: five. Four. Three. Nobody sleeps properly any more…*
 > *All week the street talks about one thing: a European night against Lokomotiv Moskva.*
-> **Kostas:** The crew meets at six. Flags, drums, the lot. You in?
+> *Nobody to ring. It doesn’t matter. A night like this, you go anyway.*
 > *5 December 2007. The kind of night people talk about for years.*
 
-- **Pay in and hold up your square of the mosaic** — mini-game: `tifo-mosaic` (needs 3 coins)
+- **Pay in, and take one photo of the night** — mini-game: `one-exposure` (needs 3 coins)
   - Your door. Then the corner, scarves already out. Then the kiosk, the paper under your arm. Then the gate, the steps, the stand.
-  - A coloured card on every seat. Yours is a corner.
+  - One frame left on the roll. You wait for the moment.
   - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for a European night with the crew.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-301657 · the life remembers `gn-day:panathinaikos-uefa-ev-301657` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-301657` = 29 · the life remembers `gn-with:panathinaikos-uefa-ev-301657` = crew · the life remembers `gn-in:panathinaikos-uefa-ev-301657` = tifo-mosaic · -3 coins · Kostas +1 (bond) · keeps “Your ticket stub: Panathinaikos 2–0 Lokomotiv Moskva” in the Box
+  - what stays: “In for a European night.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-301657 · the life remembers `gn-day:panathinaikos-uefa-ev-301657` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-301657` = 42 · the life remembers `gn-with:panathinaikos-uefa-ev-301657` = alone · the life remembers `gn-in:panathinaikos-uefa-ev-301657` = one-exposure · -3 coins · keeps “Your ticket stub: Panathinaikos 2–0 Lokomotiv Moskva” in the Box
 
-- **Run for the last bus with the crew** — mini-game: `last-bus` (needs 1 coins)
+- **Run for the last bus** — mini-game: `last-bus` (needs 1 coins)
   - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-301657 · the life remembers `gn-day:panathinaikos-uefa-ev-301657` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-301657` = 29 · the life remembers `gn-with:panathinaikos-uefa-ev-301657` = crew · -1 coins · Kostas +1 (bond)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-301657 · the life remembers `gn-day:panathinaikos-uefa-ev-301657` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-301657` = 42 · the life remembers `gn-with:panathinaikos-uefa-ev-301657` = alone · -1 coins
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
   - The dial between two stations until the voice comes clear.
   - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
-  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-301657 · the life remembers `gn-day:panathinaikos-uefa-ev-301657` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-301657` = 29 · the life remembers `gn-with:panathinaikos-uefa-ev-301657` = crew
+  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-301657 · the life remembers `gn-day:panathinaikos-uefa-ev-301657` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-301657` = 42 · the life remembers `gn-with:panathinaikos-uefa-ev-301657` = alone
 
 - **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
   - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
   - A hundred others without tickets, reading the game off the roar.
   - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
-  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-301657 · the life remembers `gn-day:panathinaikos-uefa-ev-301657` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-301657` = 29 · the life remembers `gn-with:panathinaikos-uefa-ev-301657` = crew
+  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-301657 · the life remembers `gn-day:panathinaikos-uefa-ev-301657` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-301657` = 42 · the life remembers `gn-with:panathinaikos-uefa-ev-301657` = alone
 
-#### The morning after · a European night · age 29 · morning
+#### The morning after · a European night · age 42 · morning
 
 > **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
 > *The morning after. The back page is pegged up on the kiosk: “Panathinaikos 2–0 Lokomotiv Moskva”.*
@@ -324,7 +666,7 @@
   - You tell it from home: the street knew before you did.
   - what stays: “You told it as it was.” · Vangelis +1 (bond)
 
-#### Where were you that night? · age 39 · memory
+#### Where were you that night? · age 52 · memory
 
 > **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
 > *Years later, somebody brings it up, the way people do: 5 December 2007, “Panathinaikos 2–0 Lokomotiv Moskva”.*
@@ -348,40 +690,40 @@
 - **Source:** UEFA match centre — official match record 302779 (UEFA, https://match.uefa.com/v5/matches?matchId=302779)
 - **YouTube:** no recorded link.
 
-#### The build-up · a European night · age 30 · night
+#### The build-up · a European night · age 43 · night
 
 > **HOOK (countdown):** *Days to go: five. Four. Three. Nobody sleeps properly any more…*
 > *All week the street talks about one thing: a European night against Anorthosis.*
-> **Kostas:** The crew meets at six. Flags, drums, the lot. You in?
+> *Nobody to ring. It doesn’t matter. A night like this, you go anyway.*
 > *9 December 2008. The kind of night people talk about for years.*
 
-- **Pay in and hold up your square of the mosaic** — mini-game: `tifo-mosaic` (needs 3 coins)
+- **Pay in, and take one photo of the night** — mini-game: `one-exposure` (needs 3 coins)
   - Your door. Then the corner, scarves already out. Then the kiosk, the paper under your arm. Then the gate, the steps, the stand.
-  - A coloured card on every seat. Yours is a corner.
+  - One frame left on the roll. You wait for the moment.
   - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for a European night with the crew.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-302779 · the life remembers `gn-day:panathinaikos-uefa-ev-302779` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-302779` = 30 · the life remembers `gn-with:panathinaikos-uefa-ev-302779` = crew · the life remembers `gn-in:panathinaikos-uefa-ev-302779` = tifo-mosaic · -3 coins · Kostas +1 (bond) · keeps “Your ticket stub: Panathinaikos 1–0 Anorthosis” in the Box
+  - what stays: “In for a European night.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-302779 · the life remembers `gn-day:panathinaikos-uefa-ev-302779` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-302779` = 43 · the life remembers `gn-with:panathinaikos-uefa-ev-302779` = alone · the life remembers `gn-in:panathinaikos-uefa-ev-302779` = one-exposure · -3 coins · keeps “Your ticket stub: Panathinaikos 1–0 Anorthosis” in the Box
 
-- **Run for the last bus with the crew** — mini-game: `last-bus` (needs 1 coins)
+- **Run for the last bus** — mini-game: `last-bus` (needs 1 coins)
   - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-302779 · the life remembers `gn-day:panathinaikos-uefa-ev-302779` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-302779` = 30 · the life remembers `gn-with:panathinaikos-uefa-ev-302779` = crew · -1 coins · Kostas +1 (bond)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-302779 · the life remembers `gn-day:panathinaikos-uefa-ev-302779` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-302779` = 43 · the life remembers `gn-with:panathinaikos-uefa-ev-302779` = alone · -1 coins
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
   - The dial between two stations until the voice comes clear.
   - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
-  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-302779 · the life remembers `gn-day:panathinaikos-uefa-ev-302779` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-302779` = 30 · the life remembers `gn-with:panathinaikos-uefa-ev-302779` = crew
+  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-302779 · the life remembers `gn-day:panathinaikos-uefa-ev-302779` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-302779` = 43 · the life remembers `gn-with:panathinaikos-uefa-ev-302779` = alone
 
 - **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
   - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
   - A hundred others without tickets, reading the game off the roar.
   - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
-  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-302779 · the life remembers `gn-day:panathinaikos-uefa-ev-302779` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-302779` = 30 · the life remembers `gn-with:panathinaikos-uefa-ev-302779` = crew
+  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-302779 · the life remembers `gn-day:panathinaikos-uefa-ev-302779` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-302779` = 43 · the life remembers `gn-with:panathinaikos-uefa-ev-302779` = alone
 
-#### The morning after · a European night · age 30 · morning
+#### The morning after · a European night · age 43 · morning
 
 > **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
 > *The morning after. The back page is pegged up on the kiosk: “Panathinaikos 1–0 Anorthosis”.*
@@ -400,7 +742,7 @@
   - You tell it from home: the street knew before you did.
   - what stays: “You told it as it was.” · Vangelis +1 (bond)
 
-#### Where were you that night? · age 40 · memory
+#### Where were you that night? · age 53 · memory
 
 > **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
 > *Years later, somebody brings it up, the way people do: 9 December 2008, “Panathinaikos 1–0 Anorthosis”.*
@@ -424,40 +766,40 @@
 - **Source:** UEFA match centre — official match record 2000905 (UEFA, https://match.uefa.com/v5/matches?matchId=2000905)
 - **YouTube:** no recorded link.
 
-#### The build-up · a European night · age 31 · night
+#### The build-up · a European night · age 44 · night
 
 > **HOOK (countdown):** *Seven days to go. Six. Five. Four. Three…*
 > *All week the street talks about one thing: a European night against Dinamo Bucureşti.*
-> **Kostas:** The crew meets at six. Flags, drums, the lot. You in?
+> *Nobody to ring. It doesn’t matter. A night like this, you go anyway.*
 > *16 December 2009. The kind of night people talk about for years.*
 
-- **Pay in and hold up your square of the mosaic** — mini-game: `tifo-mosaic` (needs 3 coins)
+- **Pay in, and take one photo of the night** — mini-game: `one-exposure` (needs 3 coins)
   - Your door. Then the corner, scarves already out. Then the kiosk, the paper under your arm. Then the gate, the steps, the stand.
-  - A coloured card on every seat. Yours is a corner.
+  - One frame left on the roll. You wait for the moment.
   - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for a European night with the crew.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2000905 · the life remembers `gn-day:panathinaikos-uefa-ev-2000905` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2000905` = 31 · the life remembers `gn-with:panathinaikos-uefa-ev-2000905` = crew · the life remembers `gn-in:panathinaikos-uefa-ev-2000905` = tifo-mosaic · -3 coins · Kostas +1 (bond) · keeps “Your ticket stub: Panathinaikos 3–0 Dinamo Bucureşti” in the Box
+  - what stays: “In for a European night.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2000905 · the life remembers `gn-day:panathinaikos-uefa-ev-2000905` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2000905` = 44 · the life remembers `gn-with:panathinaikos-uefa-ev-2000905` = alone · the life remembers `gn-in:panathinaikos-uefa-ev-2000905` = one-exposure · -3 coins · keeps “Your ticket stub: Panathinaikos 3–0 Dinamo Bucureşti” in the Box
 
-- **Run for the last bus with the crew** — mini-game: `last-bus` (needs 1 coins)
+- **Run for the last bus** — mini-game: `last-bus` (needs 1 coins)
   - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2000905 · the life remembers `gn-day:panathinaikos-uefa-ev-2000905` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2000905` = 31 · the life remembers `gn-with:panathinaikos-uefa-ev-2000905` = crew · -1 coins · Kostas +1 (bond)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2000905 · the life remembers `gn-day:panathinaikos-uefa-ev-2000905` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2000905` = 44 · the life remembers `gn-with:panathinaikos-uefa-ev-2000905` = alone · -1 coins
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
   - The dial between two stations until the voice comes clear.
   - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
-  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2000905 · the life remembers `gn-day:panathinaikos-uefa-ev-2000905` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2000905` = 31 · the life remembers `gn-with:panathinaikos-uefa-ev-2000905` = crew
+  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2000905 · the life remembers `gn-day:panathinaikos-uefa-ev-2000905` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2000905` = 44 · the life remembers `gn-with:panathinaikos-uefa-ev-2000905` = alone
 
 - **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
   - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
   - A hundred others without tickets, reading the game off the roar.
   - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
-  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2000905 · the life remembers `gn-day:panathinaikos-uefa-ev-2000905` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2000905` = 31 · the life remembers `gn-with:panathinaikos-uefa-ev-2000905` = crew
+  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2000905 · the life remembers `gn-day:panathinaikos-uefa-ev-2000905` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2000905` = 44 · the life remembers `gn-with:panathinaikos-uefa-ev-2000905` = alone
 
-#### The morning after · a European night · age 31 · morning
+#### The morning after · a European night · age 44 · morning
 
 > **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
 > *The morning after. The back page is pegged up on the kiosk: “Panathinaikos 3–0 Dinamo Bucureşti”.*
@@ -476,7 +818,7 @@
   - You tell it from home: the street knew before you did.
   - what stays: “You told it as it was.” · Vangelis +1 (bond)
 
-#### Where were you that night? · age 41 · memory
+#### Where were you that night? · age 54 · memory
 
 > **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
 > *Years later, somebody brings it up, the way people do: 16 December 2009, “Panathinaikos 3–0 Dinamo Bucureşti”.*
@@ -500,40 +842,40 @@
 - **Source:** Greece 2009/10 (RSSSF, https://rsssf.org/tablesg/grk2010.html)
 - **YouTube (the match):** https://www.youtube.com/watch?v=ga0QJEqVZag — “Panathinaikos 1–0 Aris” (verified; recorded in `docs/life/highlights/hunt-2026-11-24-audited.md`)
 
-#### The build-up · the final · age 32 · night
+#### The build-up · the final · age 45 · night
 
 > **HOOK (countdown):** *The street has been counting all week. Three. Two…*
 > *All week the street talks about one thing: the final against Aris.*
-> **Kostas:** The crew meets at six. Flags, drums, the lot. You in?
+> *Nobody to ring. It doesn’t matter. A night like this, you go anyway.*
 > *24 April 2010. The kind of night people talk about for years.*
 
-- **Pay in and hold up your square of the mosaic** — mini-game: `tifo-mosaic` (needs 3 coins)
+- **Pay in, and take one photo of the night** — mini-game: `one-exposure` (needs 3 coins)
   - Your door. Then the corner, scarves already out. Then the kiosk, the paper under your arm. Then the gate, the steps, the stand.
-  - A coloured card on every seat. Yours is a corner.
+  - One frame left on the roll. You wait for the moment.
   - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for the final with the crew.” · the life remembers `gn-watch` = panathinaikos-greek-cup-final-2010 · the life remembers `gn-day:panathinaikos-greek-cup-final-2010` = 1:1 · the life remembers `gn-age:panathinaikos-greek-cup-final-2010` = 32 · the life remembers `gn-with:panathinaikos-greek-cup-final-2010` = crew · the life remembers `gn-in:panathinaikos-greek-cup-final-2010` = tifo-mosaic · -3 coins · Kostas +1 (bond) · keeps “Your ticket stub: Panathinaikos 1–0 Aris” in the Box
+  - what stays: “In for the final.” · the life remembers `gn-watch` = panathinaikos-greek-cup-final-2010 · the life remembers `gn-day:panathinaikos-greek-cup-final-2010` = 1:1 · the life remembers `gn-age:panathinaikos-greek-cup-final-2010` = 45 · the life remembers `gn-with:panathinaikos-greek-cup-final-2010` = alone · the life remembers `gn-in:panathinaikos-greek-cup-final-2010` = one-exposure · -3 coins · keeps “Your ticket stub: Panathinaikos 1–0 Aris” in the Box
 
-- **Run for the last bus with the crew** — mini-game: `last-bus` (needs 1 coins)
+- **Run for the last bus** — mini-game: `last-bus` (needs 1 coins)
   - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-greek-cup-final-2010 · the life remembers `gn-day:panathinaikos-greek-cup-final-2010` = 1:1 · the life remembers `gn-age:panathinaikos-greek-cup-final-2010` = 32 · the life remembers `gn-with:panathinaikos-greek-cup-final-2010` = crew · -1 coins · Kostas +1 (bond)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-greek-cup-final-2010 · the life remembers `gn-day:panathinaikos-greek-cup-final-2010` = 1:1 · the life remembers `gn-age:panathinaikos-greek-cup-final-2010` = 45 · the life remembers `gn-with:panathinaikos-greek-cup-final-2010` = alone · -1 coins
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
   - The dial between two stations until the voice comes clear.
   - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
-  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-greek-cup-final-2010 · the life remembers `gn-day:panathinaikos-greek-cup-final-2010` = 1:1 · the life remembers `gn-age:panathinaikos-greek-cup-final-2010` = 32 · the life remembers `gn-with:panathinaikos-greek-cup-final-2010` = crew
+  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-greek-cup-final-2010 · the life remembers `gn-day:panathinaikos-greek-cup-final-2010` = 1:1 · the life remembers `gn-age:panathinaikos-greek-cup-final-2010` = 45 · the life remembers `gn-with:panathinaikos-greek-cup-final-2010` = alone
 
 - **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
   - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
   - A hundred others without tickets, reading the game off the roar.
   - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
-  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-greek-cup-final-2010 · the life remembers `gn-day:panathinaikos-greek-cup-final-2010` = 1:1 · the life remembers `gn-age:panathinaikos-greek-cup-final-2010` = 32 · the life remembers `gn-with:panathinaikos-greek-cup-final-2010` = crew
+  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-greek-cup-final-2010 · the life remembers `gn-day:panathinaikos-greek-cup-final-2010` = 1:1 · the life remembers `gn-age:panathinaikos-greek-cup-final-2010` = 45 · the life remembers `gn-with:panathinaikos-greek-cup-final-2010` = alone
 
-#### The morning after · the final · age 32 · morning
+#### The morning after · the final · age 45 · morning
 
 > **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
 > *The morning after. The back page is pegged up on the kiosk: “Panathinaikos 1–0 Aris”.*
@@ -552,7 +894,7 @@
   - You tell it from home: the street knew before you did.
   - what stays: “You told it as it was.” · Vangelis +1 (bond)
 
-#### Where were you that night? · age 42 · memory
+#### Where were you that night? · age 55 · memory
 
 > **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
 > *Years later, somebody brings it up, the way people do: 24 April 2010, “Panathinaikos 1–0 Aris”.*
@@ -576,40 +918,40 @@
 - **Source:** results-2011-2012 (Panathinaikos FC, https://www.pao.gr/en/the-matches/results/?seasons=season-2011-2012&leagues=all)
 - **YouTube:** no recorded link.
 
-#### The build-up · a European night · age 33 · night
+#### The build-up · a European night · age 46 · night
 
 > **HOOK (countdown):** *Days to go: five. Four. Three. Nobody sleeps properly any more…*
 > *All week the street talks about one thing: a European night against Maccabi Tel Aviv.*
-> **Kostas:** The crew meets at six. Flags, drums, the lot. You in?
+> *Nobody to ring. It doesn’t matter. A night like this, you go anyway.*
 > *25 August 2011. The kind of night people talk about for years.*
 
-- **Pay in and hold up your square of the mosaic** — mini-game: `tifo-mosaic` (needs 3 coins)
+- **Pay in, and take one photo of the night** — mini-game: `one-exposure` (needs 3 coins)
   - Your door. Then the corner, scarves already out. Then the kiosk, the paper under your arm. Then the gate, the steps, the stand.
-  - A coloured card on every seat. Yours is a corner.
+  - One frame left on the roll. You wait for the moment.
   - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for a European night with the crew.” · the life remembers `gn-watch` = panathinaikos-pa-7a60b8c914 · the life remembers `gn-day:panathinaikos-pa-7a60b8c914` = 1:1 · the life remembers `gn-age:panathinaikos-pa-7a60b8c914` = 33 · the life remembers `gn-with:panathinaikos-pa-7a60b8c914` = crew · the life remembers `gn-in:panathinaikos-pa-7a60b8c914` = tifo-mosaic · -3 coins · Kostas +1 (bond) · keeps “Your ticket stub: Panathinaikos 2-1 Maccabi Tel Aviv” in the Box
+  - what stays: “In for a European night.” · the life remembers `gn-watch` = panathinaikos-pa-7a60b8c914 · the life remembers `gn-day:panathinaikos-pa-7a60b8c914` = 1:1 · the life remembers `gn-age:panathinaikos-pa-7a60b8c914` = 46 · the life remembers `gn-with:panathinaikos-pa-7a60b8c914` = alone · the life remembers `gn-in:panathinaikos-pa-7a60b8c914` = one-exposure · -3 coins · keeps “Your ticket stub: Panathinaikos 2-1 Maccabi Tel Aviv” in the Box
 
-- **Run for the last bus with the crew** — mini-game: `last-bus` (needs 1 coins)
+- **Run for the last bus** — mini-game: `last-bus` (needs 1 coins)
   - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-pa-7a60b8c914 · the life remembers `gn-day:panathinaikos-pa-7a60b8c914` = 1:1 · the life remembers `gn-age:panathinaikos-pa-7a60b8c914` = 33 · the life remembers `gn-with:panathinaikos-pa-7a60b8c914` = crew · -1 coins · Kostas +1 (bond)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-pa-7a60b8c914 · the life remembers `gn-day:panathinaikos-pa-7a60b8c914` = 1:1 · the life remembers `gn-age:panathinaikos-pa-7a60b8c914` = 46 · the life remembers `gn-with:panathinaikos-pa-7a60b8c914` = alone · -1 coins
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
   - The dial between two stations until the voice comes clear.
   - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
-  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-pa-7a60b8c914 · the life remembers `gn-day:panathinaikos-pa-7a60b8c914` = 1:1 · the life remembers `gn-age:panathinaikos-pa-7a60b8c914` = 33 · the life remembers `gn-with:panathinaikos-pa-7a60b8c914` = crew
+  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-pa-7a60b8c914 · the life remembers `gn-day:panathinaikos-pa-7a60b8c914` = 1:1 · the life remembers `gn-age:panathinaikos-pa-7a60b8c914` = 46 · the life remembers `gn-with:panathinaikos-pa-7a60b8c914` = alone
 
 - **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
   - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
   - A hundred others without tickets, reading the game off the roar.
   - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
-  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-pa-7a60b8c914 · the life remembers `gn-day:panathinaikos-pa-7a60b8c914` = 1:1 · the life remembers `gn-age:panathinaikos-pa-7a60b8c914` = 33 · the life remembers `gn-with:panathinaikos-pa-7a60b8c914` = crew
+  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-pa-7a60b8c914 · the life remembers `gn-day:panathinaikos-pa-7a60b8c914` = 1:1 · the life remembers `gn-age:panathinaikos-pa-7a60b8c914` = 46 · the life remembers `gn-with:panathinaikos-pa-7a60b8c914` = alone
 
-#### The morning after · a European night · age 33 · morning
+#### The morning after · a European night · age 46 · morning
 
 > **HOOK (paper):** *One night, a whole back page. Somewhere in it, a line that is yours.*
 > *The morning after. The back page is pegged up on the kiosk: “Panathinaikos 2-1 Maccabi Tel Aviv”.*
@@ -628,7 +970,7 @@
   - You tell it from home: the street knew before you did.
   - what stays: “You told it as it was.” · Vangelis +1 (bond)
 
-#### Where were you that night? · age 43 · memory
+#### Where were you that night? · age 56 · memory
 
 > **HOOK (die-hard):** *Everybody remembers that night. Far fewer remember where they stood.*
 > *Years later, somebody brings it up, the way people do: 25 August 2011, “Panathinaikos 2-1 Maccabi Tel Aviv”.*
@@ -652,40 +994,40 @@
 - **Source:** UEFA match centre — official match record 2010005 (UEFA, https://match.uefa.com/v5/matches?matchId=2010005)
 - **YouTube:** no recorded link.
 
-#### The build-up · a European night · age 34 · night
+#### The build-up · a European night · age 47 · night
 
 > **HOOK (countdown):** *The street has been counting all week. Three. Two…*
 > *All week the street talks about one thing: a European night against Maribor.*
-> **Kostas:** The crew meets at six. Flags, drums, the lot. You in?
+> *Nobody to ring. It doesn’t matter. A night like this, you go anyway.*
 > *22 November 2012. The kind of night people talk about for years.*
 
-- **Pay in and hold up your square of the mosaic** — mini-game: `tifo-mosaic` (needs 3 coins)
+- **Pay in, and take one photo of the night** — mini-game: `one-exposure` (needs 3 coins)
   - Your door. Then the corner, scarves already out. Then the kiosk, the paper under your arm. Then the gate, the steps, the stand.
-  - A coloured card on every seat. Yours is a corner.
+  - One frame left on the roll. You wait for the moment.
   - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for a European night with the crew.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2010005 · the life remembers `gn-day:panathinaikos-uefa-ev-2010005` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2010005` = 34 · the life remembers `gn-with:panathinaikos-uefa-ev-2010005` = crew · the life remembers `gn-in:panathinaikos-uefa-ev-2010005` = tifo-mosaic · -3 coins · Kostas +1 (bond) · keeps “Your ticket stub: Panathinaikos 1–0 Maribor” in the Box
+  - what stays: “In for a European night.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2010005 · the life remembers `gn-day:panathinaikos-uefa-ev-2010005` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2010005` = 47 · the life remembers `gn-with:panathinaikos-uefa-ev-2010005` = alone · the life remembers `gn-in:panathinaikos-uefa-ev-2010005` = one-exposure · -3 coins · keeps “Your ticket stub: Panathinaikos 1–0 Maribor” in the Box
 
-- **Run for the last bus with the crew** — mini-game: `last-bus` (needs 1 coins)
+- **Run for the last bus** — mini-game: `last-bus` (needs 1 coins)
   - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2010005 · the life remembers `gn-day:panathinaikos-uefa-ev-2010005` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2010005` = 34 · the life remembers `gn-with:panathinaikos-uefa-ev-2010005` = crew · -1 coins · Kostas +1 (bond)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2010005 · the life remembers `gn-day:panathinaikos-uefa-ev-2010005` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2010005` = 47 · the life remembers `gn-with:panathinaikos-uefa-ev-2010005` = alone · -1 coins
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
   - The dial between two stations until the voice comes clear.
   - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
-  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2010005 · the life remembers `gn-day:panathinaikos-uefa-ev-2010005` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2010005` = 34 · the life remembers `gn-with:panathinaikos-uefa-ev-2010005` = crew
+  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2010005 · the life remembers `gn-day:panathinaikos-uefa-ev-2010005` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2010005` = 47 · the life remembers `gn-with:panathinaikos-uefa-ev-2010005` = alone
 
 - **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
   - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
   - A hundred others without tickets, reading the game off the roar.
   - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
-  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2010005 · the life remembers `gn-day:panathinaikos-uefa-ev-2010005` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2010005` = 34 · the life remembers `gn-with:panathinaikos-uefa-ev-2010005` = crew
+  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2010005 · the life remembers `gn-day:panathinaikos-uefa-ev-2010005` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2010005` = 47 · the life remembers `gn-with:panathinaikos-uefa-ev-2010005` = alone
 
-#### The morning after · a European night · age 34 · morning
+#### The morning after · a European night · age 47 · morning
 
 > **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
 > *The morning after. The back page is pegged up on the kiosk: “Panathinaikos 1–0 Maribor”.*
@@ -704,7 +1046,7 @@
   - You tell it from home: the street knew before you did.
   - what stays: “You told it as it was.” · Vangelis +1 (bond)
 
-#### Where were you that night? · age 44 · memory
+#### Where were you that night? · age 57 · memory
 
 > **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
 > *Years later, somebody brings it up, the way people do: 22 November 2012, “Panathinaikos 1–0 Maribor”.*
@@ -728,40 +1070,40 @@
 - **Source:** results-2012-2013 (Panathinaikos FC, https://www.pao.gr/en/the-matches/results/?seasons=season-2012-2013&leagues=all)
 - **YouTube:** no recorded link.
 
-#### The build-up · the derby · age 35 · night
+#### The build-up · the derby · age 48 · night
 
 > **HOOK (countdown):** *The street has been counting all week. Three. Two…*
 > *All week the street talks about one thing: the derby against AEK Athens.*
-> **Kostas:** The crew meets at six. Flags, drums, the lot. You in?
+> *Nobody to ring. It doesn’t matter. A night like this, you go anyway.*
 > *3 March 2013. The kind of night people talk about for years.*
 
-- **Pay in and help carry the banner** — mini-game: `banner-crew` (needs 3 coins)
+- **Pay in, and take one photo of the night** — mini-game: `one-exposure` (needs 3 coins)
   - Your door. Then the corner, scarves already out. Then the kiosk, the paper under your arm. Then the gate, the steps, the stand.
-  - Forty metres of cloth and six of you under it.
+  - One frame left on the roll. You wait for the moment.
   - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for the derby with the crew.” · the life remembers `gn-watch` = panathinaikos-pa-fbbd8a7e67 · the life remembers `gn-day:panathinaikos-pa-fbbd8a7e67` = 1:1 · the life remembers `gn-age:panathinaikos-pa-fbbd8a7e67` = 35 · the life remembers `gn-with:panathinaikos-pa-fbbd8a7e67` = crew · the life remembers `gn-in:panathinaikos-pa-fbbd8a7e67` = banner-crew · -3 coins · Kostas +1 (bond) · keeps “Your ticket stub: AEK Athens 0-2 Panathinaikos” in the Box
+  - what stays: “In for the derby.” · the life remembers `gn-watch` = panathinaikos-pa-fbbd8a7e67 · the life remembers `gn-day:panathinaikos-pa-fbbd8a7e67` = 1:1 · the life remembers `gn-age:panathinaikos-pa-fbbd8a7e67` = 48 · the life remembers `gn-with:panathinaikos-pa-fbbd8a7e67` = alone · the life remembers `gn-in:panathinaikos-pa-fbbd8a7e67` = one-exposure · -3 coins · keeps “Your ticket stub: AEK Athens 0-2 Panathinaikos” in the Box
 
-- **Run for the last bus with the crew** — mini-game: `last-bus` (needs 1 coins)
+- **Run for the last bus** — mini-game: `last-bus` (needs 1 coins)
   - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-pa-fbbd8a7e67 · the life remembers `gn-day:panathinaikos-pa-fbbd8a7e67` = 1:1 · the life remembers `gn-age:panathinaikos-pa-fbbd8a7e67` = 35 · the life remembers `gn-with:panathinaikos-pa-fbbd8a7e67` = crew · -1 coins · Kostas +1 (bond)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-pa-fbbd8a7e67 · the life remembers `gn-day:panathinaikos-pa-fbbd8a7e67` = 1:1 · the life remembers `gn-age:panathinaikos-pa-fbbd8a7e67` = 48 · the life remembers `gn-with:panathinaikos-pa-fbbd8a7e67` = alone · -1 coins
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
   - The dial between two stations until the voice comes clear.
   - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
-  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-pa-fbbd8a7e67 · the life remembers `gn-day:panathinaikos-pa-fbbd8a7e67` = 1:1 · the life remembers `gn-age:panathinaikos-pa-fbbd8a7e67` = 35 · the life remembers `gn-with:panathinaikos-pa-fbbd8a7e67` = crew
+  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-pa-fbbd8a7e67 · the life remembers `gn-day:panathinaikos-pa-fbbd8a7e67` = 1:1 · the life remembers `gn-age:panathinaikos-pa-fbbd8a7e67` = 48 · the life remembers `gn-with:panathinaikos-pa-fbbd8a7e67` = alone
 
 - **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
   - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
   - A hundred others without tickets, reading the game off the roar.
   - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
-  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-pa-fbbd8a7e67 · the life remembers `gn-day:panathinaikos-pa-fbbd8a7e67` = 1:1 · the life remembers `gn-age:panathinaikos-pa-fbbd8a7e67` = 35 · the life remembers `gn-with:panathinaikos-pa-fbbd8a7e67` = crew
+  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-pa-fbbd8a7e67 · the life remembers `gn-day:panathinaikos-pa-fbbd8a7e67` = 1:1 · the life remembers `gn-age:panathinaikos-pa-fbbd8a7e67` = 48 · the life remembers `gn-with:panathinaikos-pa-fbbd8a7e67` = alone
 
-#### The morning after · the derby · age 35 · morning
+#### The morning after · the derby · age 48 · morning
 
 > **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
 > *The morning after. The back page is pegged up on the kiosk: “AEK Athens 0-2 Panathinaikos”.*
@@ -780,7 +1122,7 @@
   - You tell it from home: the street knew before you did.
   - what stays: “You told it as it was.” · Vangelis +1 (bond)
 
-#### Where were you that night? · age 45 · memory
+#### Where were you that night? · age 58 · memory
 
 > **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
 > *Years later, somebody brings it up, the way people do: 3 March 2013, “AEK Athens 0-2 Panathinaikos”.*
@@ -804,7 +1146,7 @@
 - **Source:** greek-cups (Panathinaikos institutional, https://www.pao.gr/en/history/greek-cups/)
 - **YouTube (the match):** https://www.youtube.com/watch?v=L9n-PQWrXaY — “Cup won with a big win over PAOK” (verified; recorded in `docs/life/highlights/hunt-2026-11-24-audited.md`)
 
-#### The build-up · the final · age 36 · night
+#### The build-up · the final · age 49 · night
 
 > **HOOK (countdown):** *The street has been counting all week. Three. Two…*
 > *All week the street talks about one thing: the final against PAOK.*
@@ -816,28 +1158,28 @@
   - One frame left on the roll. You wait for the moment.
   - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for the final.” · the life remembers `gn-watch` = panathinaikos-t-6e663ebb1ab1 · the life remembers `gn-day:panathinaikos-t-6e663ebb1ab1` = 1:1 · the life remembers `gn-age:panathinaikos-t-6e663ebb1ab1` = 36 · the life remembers `gn-with:panathinaikos-t-6e663ebb1ab1` = alone · the life remembers `gn-in:panathinaikos-t-6e663ebb1ab1` = one-exposure · -3 coins · keeps “Your ticket stub: Cup won with a big win over PAOK” in the Box
+  - what stays: “In for the final.” · the life remembers `gn-watch` = panathinaikos-t-6e663ebb1ab1 · the life remembers `gn-day:panathinaikos-t-6e663ebb1ab1` = 1:1 · the life remembers `gn-age:panathinaikos-t-6e663ebb1ab1` = 49 · the life remembers `gn-with:panathinaikos-t-6e663ebb1ab1` = alone · the life remembers `gn-in:panathinaikos-t-6e663ebb1ab1` = one-exposure · -3 coins · keeps “Your ticket stub: Cup won with a big win over PAOK” in the Box
 
 - **Run for the last bus** — mini-game: `last-bus` (needs 1 coins)
   - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-t-6e663ebb1ab1 · the life remembers `gn-day:panathinaikos-t-6e663ebb1ab1` = 1:1 · the life remembers `gn-age:panathinaikos-t-6e663ebb1ab1` = 36 · the life remembers `gn-with:panathinaikos-t-6e663ebb1ab1` = alone · -1 coins
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-t-6e663ebb1ab1 · the life remembers `gn-day:panathinaikos-t-6e663ebb1ab1` = 1:1 · the life remembers `gn-age:panathinaikos-t-6e663ebb1ab1` = 49 · the life remembers `gn-with:panathinaikos-t-6e663ebb1ab1` = alone · -1 coins
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
   - The dial between two stations until the voice comes clear.
   - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
-  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-t-6e663ebb1ab1 · the life remembers `gn-day:panathinaikos-t-6e663ebb1ab1` = 1:1 · the life remembers `gn-age:panathinaikos-t-6e663ebb1ab1` = 36 · the life remembers `gn-with:panathinaikos-t-6e663ebb1ab1` = alone
+  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-t-6e663ebb1ab1 · the life remembers `gn-day:panathinaikos-t-6e663ebb1ab1` = 1:1 · the life remembers `gn-age:panathinaikos-t-6e663ebb1ab1` = 49 · the life remembers `gn-with:panathinaikos-t-6e663ebb1ab1` = alone
 
 - **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
   - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
   - A hundred others without tickets, reading the game off the roar.
   - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
-  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-t-6e663ebb1ab1 · the life remembers `gn-day:panathinaikos-t-6e663ebb1ab1` = 1:1 · the life remembers `gn-age:panathinaikos-t-6e663ebb1ab1` = 36 · the life remembers `gn-with:panathinaikos-t-6e663ebb1ab1` = alone
+  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-t-6e663ebb1ab1 · the life remembers `gn-day:panathinaikos-t-6e663ebb1ab1` = 1:1 · the life remembers `gn-age:panathinaikos-t-6e663ebb1ab1` = 49 · the life remembers `gn-with:panathinaikos-t-6e663ebb1ab1` = alone
 
-#### The morning after · the final · age 36 · morning
+#### The morning after · the final · age 49 · morning
 
 > **HOOK (paper):** *One night, a whole back page. Somewhere in it, a line that is yours.*
 > *The morning after. The back page is pegged up on the kiosk: “Cup won with a big win over PAOK”.*
@@ -856,7 +1198,7 @@
   - You tell it from home: the street knew before you did.
   - what stays: “You told it as it was.” · Vangelis +1 (bond)
 
-#### Where were you that night? · age 46 · memory
+#### Where were you that night? · age 59 · memory
 
 > **HOOK (die-hard):** *Everybody remembers that night. Far fewer remember where they stood.*
 > *Years later, somebody brings it up, the way people do: 26 April 2014, “Cup won with a big win over PAOK”.*
@@ -880,7 +1222,7 @@
 - **Source:** UEFA match centre — official match record 2015625 (UEFA, https://match.uefa.com/v5/matches?matchId=2015625)
 - **YouTube:** no recorded link.
 
-#### The build-up · a European night · age 37 · night
+#### The build-up · a European night · age 50 · night
 
 > **HOOK (countdown):** *Days to go: five. Four. Three. Nobody sleeps properly any more…*
 > *All week the street talks about one thing: a European night against Club Brugge.*
@@ -892,28 +1234,28 @@
   - One frame left on the roll. You wait for the moment.
   - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for a European night.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2015625 · the life remembers `gn-day:panathinaikos-uefa-ev-2015625` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2015625` = 37 · the life remembers `gn-with:panathinaikos-uefa-ev-2015625` = alone · the life remembers `gn-in:panathinaikos-uefa-ev-2015625` = one-exposure · -3 coins · keeps “Your ticket stub: Panathinaikos 2–1 Club Brugge” in the Box
+  - what stays: “In for a European night.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2015625 · the life remembers `gn-day:panathinaikos-uefa-ev-2015625` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2015625` = 50 · the life remembers `gn-with:panathinaikos-uefa-ev-2015625` = alone · the life remembers `gn-in:panathinaikos-uefa-ev-2015625` = one-exposure · -3 coins · keeps “Your ticket stub: Panathinaikos 2–1 Club Brugge” in the Box
 
 - **Run for the last bus** — mini-game: `last-bus` (needs 1 coins)
   - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2015625 · the life remembers `gn-day:panathinaikos-uefa-ev-2015625` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2015625` = 37 · the life remembers `gn-with:panathinaikos-uefa-ev-2015625` = alone · -1 coins
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2015625 · the life remembers `gn-day:panathinaikos-uefa-ev-2015625` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2015625` = 50 · the life remembers `gn-with:panathinaikos-uefa-ev-2015625` = alone · -1 coins
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
   - The dial between two stations until the voice comes clear.
   - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
-  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2015625 · the life remembers `gn-day:panathinaikos-uefa-ev-2015625` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2015625` = 37 · the life remembers `gn-with:panathinaikos-uefa-ev-2015625` = alone
+  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2015625 · the life remembers `gn-day:panathinaikos-uefa-ev-2015625` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2015625` = 50 · the life remembers `gn-with:panathinaikos-uefa-ev-2015625` = alone
 
 - **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
   - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
   - A hundred others without tickets, reading the game off the roar.
   - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
-  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2015625 · the life remembers `gn-day:panathinaikos-uefa-ev-2015625` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2015625` = 37 · the life remembers `gn-with:panathinaikos-uefa-ev-2015625` = alone
+  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2015625 · the life remembers `gn-day:panathinaikos-uefa-ev-2015625` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2015625` = 50 · the life remembers `gn-with:panathinaikos-uefa-ev-2015625` = alone
 
-#### The morning after · a European night · age 37 · morning
+#### The morning after · a European night · age 50 · morning
 
 > **HOOK (paper):** *One night, a whole back page. Somewhere in it, a line that is yours.*
 > *The morning after. The back page is pegged up on the kiosk: “Panathinaikos 2–1 Club Brugge”.*
@@ -932,7 +1274,7 @@
   - You tell it from home: the street knew before you did.
   - what stays: “You told it as it was.” · Vangelis +1 (bond)
 
-#### Where were you that night? · age 47 · memory
+#### Where were you that night? · age 60 · memory
 
 > **HOOK (die-hard):** *Everybody remembers that night. Far fewer remember where they stood.*
 > *Years later, somebody brings it up, the way people do: 28 July 2015, “Panathinaikos 2–1 Club Brugge”.*
@@ -956,7 +1298,7 @@
 - **Source:** results-2016-2017 (Panathinaikos FC, https://www.pao.gr/en/the-matches/results/?seasons=season-2016-2017&leagues=all)
 - **YouTube:** no recorded link.
 
-#### The build-up · a European night · age 38 · night
+#### The build-up · a European night · age 51 · night
 
 > **HOOK (countdown):** *Days to go: five. Four. Three. Nobody sleeps properly any more…*
 > *All week the street talks about one thing: a European night against Brondby IF.*
@@ -968,28 +1310,28 @@
   - One frame left on the roll. You wait for the moment.
   - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for a European night.” · the life remembers `gn-watch` = panathinaikos-pa-ccd218a1e4 · the life remembers `gn-day:panathinaikos-pa-ccd218a1e4` = 1:1 · the life remembers `gn-age:panathinaikos-pa-ccd218a1e4` = 38 · the life remembers `gn-with:panathinaikos-pa-ccd218a1e4` = alone · the life remembers `gn-in:panathinaikos-pa-ccd218a1e4` = one-exposure · -3 coins · keeps “Your ticket stub: Panathinaikos 3-0 Brondby IF” in the Box
+  - what stays: “In for a European night.” · the life remembers `gn-watch` = panathinaikos-pa-ccd218a1e4 · the life remembers `gn-day:panathinaikos-pa-ccd218a1e4` = 1:1 · the life remembers `gn-age:panathinaikos-pa-ccd218a1e4` = 51 · the life remembers `gn-with:panathinaikos-pa-ccd218a1e4` = alone · the life remembers `gn-in:panathinaikos-pa-ccd218a1e4` = one-exposure · -3 coins · keeps “Your ticket stub: Panathinaikos 3-0 Brondby IF” in the Box
 
 - **Run for the last bus** — mini-game: `last-bus` (needs 1 coins)
   - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-pa-ccd218a1e4 · the life remembers `gn-day:panathinaikos-pa-ccd218a1e4` = 1:1 · the life remembers `gn-age:panathinaikos-pa-ccd218a1e4` = 38 · the life remembers `gn-with:panathinaikos-pa-ccd218a1e4` = alone · -1 coins
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-pa-ccd218a1e4 · the life remembers `gn-day:panathinaikos-pa-ccd218a1e4` = 1:1 · the life remembers `gn-age:panathinaikos-pa-ccd218a1e4` = 51 · the life remembers `gn-with:panathinaikos-pa-ccd218a1e4` = alone · -1 coins
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
   - The dial between two stations until the voice comes clear.
   - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
-  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-pa-ccd218a1e4 · the life remembers `gn-day:panathinaikos-pa-ccd218a1e4` = 1:1 · the life remembers `gn-age:panathinaikos-pa-ccd218a1e4` = 38 · the life remembers `gn-with:panathinaikos-pa-ccd218a1e4` = alone
+  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-pa-ccd218a1e4 · the life remembers `gn-day:panathinaikos-pa-ccd218a1e4` = 1:1 · the life remembers `gn-age:panathinaikos-pa-ccd218a1e4` = 51 · the life remembers `gn-with:panathinaikos-pa-ccd218a1e4` = alone
 
 - **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
   - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
   - A hundred others without tickets, reading the game off the roar.
   - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
-  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-pa-ccd218a1e4 · the life remembers `gn-day:panathinaikos-pa-ccd218a1e4` = 1:1 · the life remembers `gn-age:panathinaikos-pa-ccd218a1e4` = 38 · the life remembers `gn-with:panathinaikos-pa-ccd218a1e4` = alone
+  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-pa-ccd218a1e4 · the life remembers `gn-day:panathinaikos-pa-ccd218a1e4` = 1:1 · the life remembers `gn-age:panathinaikos-pa-ccd218a1e4` = 51 · the life remembers `gn-with:panathinaikos-pa-ccd218a1e4` = alone
 
-#### The morning after · a European night · age 38 · morning
+#### The morning after · a European night · age 51 · morning
 
 > **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
 > *The morning after. The back page is pegged up on the kiosk: “Panathinaikos 3-0 Brondby IF”.*
@@ -1008,7 +1350,7 @@
   - You tell it from home: the street knew before you did.
   - what stays: “You told it as it was.” · Vangelis +1 (bond)
 
-#### Where were you that night? · age 48 · memory
+#### Where were you that night? · age 61 · memory
 
 > **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
 > *Years later, somebody brings it up, the way people do: 18 August 2016, “Panathinaikos 3-0 Brondby IF”.*
@@ -1032,7 +1374,7 @@
 - **Source:** results-2017-2018 (Panathinaikos FC, https://www.pao.gr/en/the-matches/results/?seasons=season-2017-2018&leagues=all)
 - **YouTube:** no recorded link.
 
-#### The build-up · a European night · age 39 · night
+#### The build-up · a European night · age 52 · night
 
 > **HOOK (countdown):** *Seven days to go. Six. Five. Four. Three…*
 > *All week the street talks about one thing: a European night against Gabala FK.*
@@ -1044,28 +1386,28 @@
   - One frame left on the roll. You wait for the moment.
   - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for a European night.” · the life remembers `gn-watch` = panathinaikos-pa-ab65d829e2 · the life remembers `gn-day:panathinaikos-pa-ab65d829e2` = 1:1 · the life remembers `gn-age:panathinaikos-pa-ab65d829e2` = 39 · the life remembers `gn-with:panathinaikos-pa-ab65d829e2` = alone · the life remembers `gn-in:panathinaikos-pa-ab65d829e2` = one-exposure · -3 coins · keeps “Your ticket stub: Gabala FK 1-2 Panathinaikos” in the Box
+  - what stays: “In for a European night.” · the life remembers `gn-watch` = panathinaikos-pa-ab65d829e2 · the life remembers `gn-day:panathinaikos-pa-ab65d829e2` = 1:1 · the life remembers `gn-age:panathinaikos-pa-ab65d829e2` = 52 · the life remembers `gn-with:panathinaikos-pa-ab65d829e2` = alone · the life remembers `gn-in:panathinaikos-pa-ab65d829e2` = one-exposure · -3 coins · keeps “Your ticket stub: Gabala FK 1-2 Panathinaikos” in the Box
 
 - **Run for the last bus** — mini-game: `last-bus` (needs 1 coins)
   - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-pa-ab65d829e2 · the life remembers `gn-day:panathinaikos-pa-ab65d829e2` = 1:1 · the life remembers `gn-age:panathinaikos-pa-ab65d829e2` = 39 · the life remembers `gn-with:panathinaikos-pa-ab65d829e2` = alone · -1 coins
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-pa-ab65d829e2 · the life remembers `gn-day:panathinaikos-pa-ab65d829e2` = 1:1 · the life remembers `gn-age:panathinaikos-pa-ab65d829e2` = 52 · the life remembers `gn-with:panathinaikos-pa-ab65d829e2` = alone · -1 coins
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
   - The dial between two stations until the voice comes clear.
   - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
-  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-pa-ab65d829e2 · the life remembers `gn-day:panathinaikos-pa-ab65d829e2` = 1:1 · the life remembers `gn-age:panathinaikos-pa-ab65d829e2` = 39 · the life remembers `gn-with:panathinaikos-pa-ab65d829e2` = alone
+  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-pa-ab65d829e2 · the life remembers `gn-day:panathinaikos-pa-ab65d829e2` = 1:1 · the life remembers `gn-age:panathinaikos-pa-ab65d829e2` = 52 · the life remembers `gn-with:panathinaikos-pa-ab65d829e2` = alone
 
 - **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
   - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
   - A hundred others without tickets, reading the game off the roar.
   - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
-  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-pa-ab65d829e2 · the life remembers `gn-day:panathinaikos-pa-ab65d829e2` = 1:1 · the life remembers `gn-age:panathinaikos-pa-ab65d829e2` = 39 · the life remembers `gn-with:panathinaikos-pa-ab65d829e2` = alone
+  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-pa-ab65d829e2 · the life remembers `gn-day:panathinaikos-pa-ab65d829e2` = 1:1 · the life remembers `gn-age:panathinaikos-pa-ab65d829e2` = 52 · the life remembers `gn-with:panathinaikos-pa-ab65d829e2` = alone
 
-#### The morning after · a European night · age 39 · morning
+#### The morning after · a European night · age 52 · morning
 
 > **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
 > *The morning after. The back page is pegged up on the kiosk: “Gabala FK 1-2 Panathinaikos”.*
@@ -1084,7 +1426,7 @@
   - You tell it from home: the street knew before you did.
   - what stays: “You told it as it was.” · Vangelis +1 (bond)
 
-#### Where were you that night? · age 49 · memory
+#### Where were you that night? · age 62 · memory
 
 > **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
 > *Years later, somebody brings it up, the way people do: 3 August 2017, “Gabala FK 1-2 Panathinaikos”.*
@@ -1108,7 +1450,7 @@
 - **Source:** results-2019-2020 (Panathinaikos FC, https://www.pao.gr/en/the-matches/results/?seasons=season-2019-2020&leagues=all)
 - **YouTube:** no recorded link.
 
-#### The build-up · the derby · age 41 · night
+#### The build-up · the derby · age 54 · night
 
 > **HOOK (countdown):** *The street has been counting all week. Three. Two…*
 > *All week the street talks about one thing: the derby against AEK Athens.*
@@ -1120,28 +1462,28 @@
   - One frame left on the roll. You wait for the moment.
   - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for the derby.” · the life remembers `gn-watch` = panathinaikos-pa-747ba4d0f1 · the life remembers `gn-day:panathinaikos-pa-747ba4d0f1` = 1:1 · the life remembers `gn-age:panathinaikos-pa-747ba4d0f1` = 41 · the life remembers `gn-with:panathinaikos-pa-747ba4d0f1` = alone · the life remembers `gn-in:panathinaikos-pa-747ba4d0f1` = one-exposure · -3 coins · keeps “Your ticket stub: Panathinaikos 3-2 AEK Athens” in the Box
+  - what stays: “In for the derby.” · the life remembers `gn-watch` = panathinaikos-pa-747ba4d0f1 · the life remembers `gn-day:panathinaikos-pa-747ba4d0f1` = 1:1 · the life remembers `gn-age:panathinaikos-pa-747ba4d0f1` = 54 · the life remembers `gn-with:panathinaikos-pa-747ba4d0f1` = alone · the life remembers `gn-in:panathinaikos-pa-747ba4d0f1` = one-exposure · -3 coins · keeps “Your ticket stub: Panathinaikos 3-2 AEK Athens” in the Box
 
 - **Run for the last bus** — mini-game: `last-bus` (needs 1 coins)
   - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-pa-747ba4d0f1 · the life remembers `gn-day:panathinaikos-pa-747ba4d0f1` = 1:1 · the life remembers `gn-age:panathinaikos-pa-747ba4d0f1` = 41 · the life remembers `gn-with:panathinaikos-pa-747ba4d0f1` = alone · -1 coins
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-pa-747ba4d0f1 · the life remembers `gn-day:panathinaikos-pa-747ba4d0f1` = 1:1 · the life remembers `gn-age:panathinaikos-pa-747ba4d0f1` = 54 · the life remembers `gn-with:panathinaikos-pa-747ba4d0f1` = alone · -1 coins
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
   - The dial between two stations until the voice comes clear.
   - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
-  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-pa-747ba4d0f1 · the life remembers `gn-day:panathinaikos-pa-747ba4d0f1` = 1:1 · the life remembers `gn-age:panathinaikos-pa-747ba4d0f1` = 41 · the life remembers `gn-with:panathinaikos-pa-747ba4d0f1` = alone
+  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-pa-747ba4d0f1 · the life remembers `gn-day:panathinaikos-pa-747ba4d0f1` = 1:1 · the life remembers `gn-age:panathinaikos-pa-747ba4d0f1` = 54 · the life remembers `gn-with:panathinaikos-pa-747ba4d0f1` = alone
 
 - **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
   - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
   - A hundred others without tickets, reading the game off the roar.
   - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
-  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-pa-747ba4d0f1 · the life remembers `gn-day:panathinaikos-pa-747ba4d0f1` = 1:1 · the life remembers `gn-age:panathinaikos-pa-747ba4d0f1` = 41 · the life remembers `gn-with:panathinaikos-pa-747ba4d0f1` = alone
+  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-pa-747ba4d0f1 · the life remembers `gn-day:panathinaikos-pa-747ba4d0f1` = 1:1 · the life remembers `gn-age:panathinaikos-pa-747ba4d0f1` = 54 · the life remembers `gn-with:panathinaikos-pa-747ba4d0f1` = alone
 
-#### The morning after · the derby · age 41 · morning
+#### The morning after · the derby · age 54 · morning
 
 > **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
 > *The morning after. The back page is pegged up on the kiosk: “Panathinaikos 3-2 AEK Athens”.*
@@ -1160,7 +1502,7 @@
   - You tell it from home: the street knew before you did.
   - what stays: “You told it as it was.” · Vangelis +1 (bond)
 
-#### Where were you that night? · age 51 · memory
+#### Where were you that night? · age 64 · memory
 
 > **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
 > *Years later, somebody brings it up, the way people do: 10 November 2019, “Panathinaikos 3-2 AEK Athens”.*
@@ -1184,7 +1526,7 @@
 - **Source:** results-2020-2021 (Panathinaikos FC, https://www.pao.gr/en/the-matches/results/?seasons=season-2020-2021&leagues=all)
 - **YouTube:** no recorded link.
 
-#### The build-up · the derby · age 42 · night
+#### The build-up · the derby · age 55 · night
 
 > **HOOK (countdown):** *The street has been counting all week. Three. Two…*
 > *All week the street talks about one thing: the derby against AEK Athens.*
@@ -1196,28 +1538,28 @@
   - One frame left on the roll. You wait for the moment.
   - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for the derby.” · the life remembers `gn-watch` = panathinaikos-pa-a96ab00e1c · the life remembers `gn-day:panathinaikos-pa-a96ab00e1c` = 1:1 · the life remembers `gn-age:panathinaikos-pa-a96ab00e1c` = 42 · the life remembers `gn-with:panathinaikos-pa-a96ab00e1c` = alone · the life remembers `gn-in:panathinaikos-pa-a96ab00e1c` = one-exposure · -3 coins · keeps “Your ticket stub: AEK Athens 1-2 Panathinaikos” in the Box
+  - what stays: “In for the derby.” · the life remembers `gn-watch` = panathinaikos-pa-a96ab00e1c · the life remembers `gn-day:panathinaikos-pa-a96ab00e1c` = 1:1 · the life remembers `gn-age:panathinaikos-pa-a96ab00e1c` = 55 · the life remembers `gn-with:panathinaikos-pa-a96ab00e1c` = alone · the life remembers `gn-in:panathinaikos-pa-a96ab00e1c` = one-exposure · -3 coins · keeps “Your ticket stub: AEK Athens 1-2 Panathinaikos” in the Box
 
 - **Run for the last bus** — mini-game: `last-bus` (needs 1 coins)
   - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-pa-a96ab00e1c · the life remembers `gn-day:panathinaikos-pa-a96ab00e1c` = 1:1 · the life remembers `gn-age:panathinaikos-pa-a96ab00e1c` = 42 · the life remembers `gn-with:panathinaikos-pa-a96ab00e1c` = alone · -1 coins
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-pa-a96ab00e1c · the life remembers `gn-day:panathinaikos-pa-a96ab00e1c` = 1:1 · the life remembers `gn-age:panathinaikos-pa-a96ab00e1c` = 55 · the life remembers `gn-with:panathinaikos-pa-a96ab00e1c` = alone · -1 coins
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
   - The dial between two stations until the voice comes clear.
   - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
-  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-pa-a96ab00e1c · the life remembers `gn-day:panathinaikos-pa-a96ab00e1c` = 1:1 · the life remembers `gn-age:panathinaikos-pa-a96ab00e1c` = 42 · the life remembers `gn-with:panathinaikos-pa-a96ab00e1c` = alone
+  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-pa-a96ab00e1c · the life remembers `gn-day:panathinaikos-pa-a96ab00e1c` = 1:1 · the life remembers `gn-age:panathinaikos-pa-a96ab00e1c` = 55 · the life remembers `gn-with:panathinaikos-pa-a96ab00e1c` = alone
 
 - **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
   - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
   - A hundred others without tickets, reading the game off the roar.
   - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
-  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-pa-a96ab00e1c · the life remembers `gn-day:panathinaikos-pa-a96ab00e1c` = 1:1 · the life remembers `gn-age:panathinaikos-pa-a96ab00e1c` = 42 · the life remembers `gn-with:panathinaikos-pa-a96ab00e1c` = alone
+  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-pa-a96ab00e1c · the life remembers `gn-day:panathinaikos-pa-a96ab00e1c` = 1:1 · the life remembers `gn-age:panathinaikos-pa-a96ab00e1c` = 55 · the life remembers `gn-with:panathinaikos-pa-a96ab00e1c` = alone
 
-#### The morning after · the derby · age 42 · morning
+#### The morning after · the derby · age 55 · morning
 
 > **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
 > *The morning after. The back page is pegged up on the kiosk: “AEK Athens 1-2 Panathinaikos”.*
@@ -1236,7 +1578,7 @@
   - You tell it from home: the street knew before you did.
   - what stays: “You told it as it was.” · Vangelis +1 (bond)
 
-#### Where were you that night? · age 52 · memory
+#### Where were you that night? · age 65 · memory
 
 > **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
 > *Years later, somebody brings it up, the way people do: 6 December 2020, “AEK Athens 1-2 Panathinaikos”.*
@@ -1260,7 +1602,7 @@
 - **Source:** results-2020-2021 (Panathinaikos FC, https://www.pao.gr/en/the-matches/results/?seasons=season-2020-2021&leagues=all)
 - **YouTube:** no recorded link.
 
-#### The build-up · the derby · age 43 · night
+#### The build-up · the derby · age 56 · night
 
 > **HOOK (countdown):** *Days to go: five. Four. Three. Nobody sleeps properly any more…*
 > *All week the street talks about one thing: the derby against Olympiacos.*
@@ -1272,28 +1614,28 @@
   - One frame left on the roll. You wait for the moment.
   - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for the derby.” · the life remembers `gn-watch` = panathinaikos-pa-6a6e557ef5 · the life remembers `gn-day:panathinaikos-pa-6a6e557ef5` = 1:1 · the life remembers `gn-age:panathinaikos-pa-6a6e557ef5` = 43 · the life remembers `gn-with:panathinaikos-pa-6a6e557ef5` = alone · the life remembers `gn-in:panathinaikos-pa-6a6e557ef5` = one-exposure · -3 coins · keeps “Your ticket stub: Panathinaikos 2-1 Olympiacos” in the Box
+  - what stays: “In for the derby.” · the life remembers `gn-watch` = panathinaikos-pa-6a6e557ef5 · the life remembers `gn-day:panathinaikos-pa-6a6e557ef5` = 1:1 · the life remembers `gn-age:panathinaikos-pa-6a6e557ef5` = 56 · the life remembers `gn-with:panathinaikos-pa-6a6e557ef5` = alone · the life remembers `gn-in:panathinaikos-pa-6a6e557ef5` = one-exposure · -3 coins · keeps “Your ticket stub: Panathinaikos 2-1 Olympiacos” in the Box
 
 - **Run for the last bus** — mini-game: `last-bus` (needs 1 coins)
   - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-pa-6a6e557ef5 · the life remembers `gn-day:panathinaikos-pa-6a6e557ef5` = 1:1 · the life remembers `gn-age:panathinaikos-pa-6a6e557ef5` = 43 · the life remembers `gn-with:panathinaikos-pa-6a6e557ef5` = alone · -1 coins
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-pa-6a6e557ef5 · the life remembers `gn-day:panathinaikos-pa-6a6e557ef5` = 1:1 · the life remembers `gn-age:panathinaikos-pa-6a6e557ef5` = 56 · the life remembers `gn-with:panathinaikos-pa-6a6e557ef5` = alone · -1 coins
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
   - The dial between two stations until the voice comes clear.
   - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
-  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-pa-6a6e557ef5 · the life remembers `gn-day:panathinaikos-pa-6a6e557ef5` = 1:1 · the life remembers `gn-age:panathinaikos-pa-6a6e557ef5` = 43 · the life remembers `gn-with:panathinaikos-pa-6a6e557ef5` = alone
+  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-pa-6a6e557ef5 · the life remembers `gn-day:panathinaikos-pa-6a6e557ef5` = 1:1 · the life remembers `gn-age:panathinaikos-pa-6a6e557ef5` = 56 · the life remembers `gn-with:panathinaikos-pa-6a6e557ef5` = alone
 
 - **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
   - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
   - A hundred others without tickets, reading the game off the roar.
   - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
-  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-pa-6a6e557ef5 · the life remembers `gn-day:panathinaikos-pa-6a6e557ef5` = 1:1 · the life remembers `gn-age:panathinaikos-pa-6a6e557ef5` = 43 · the life remembers `gn-with:panathinaikos-pa-6a6e557ef5` = alone
+  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-pa-6a6e557ef5 · the life remembers `gn-day:panathinaikos-pa-6a6e557ef5` = 1:1 · the life remembers `gn-age:panathinaikos-pa-6a6e557ef5` = 56 · the life remembers `gn-with:panathinaikos-pa-6a6e557ef5` = alone
 
-#### The morning after · the derby · age 43 · morning
+#### The morning after · the derby · age 56 · morning
 
 > **HOOK (paper):** *One night, a whole back page. Somewhere in it, a line that is yours.*
 > *The morning after. The back page is pegged up on the kiosk: “Panathinaikos 2-1 Olympiacos”.*
@@ -1312,7 +1654,7 @@
   - You tell it from home: the street knew before you did.
   - what stays: “You told it as it was.” · Vangelis +1 (bond)
 
-#### Where were you that night? · age 53 · memory
+#### Where were you that night? · age 66 · memory
 
 > **HOOK (die-hard):** *Everybody remembers that night. Far fewer remember where they stood.*
 > *Years later, somebody brings it up, the way people do: 14 February 2021, “Panathinaikos 2-1 Olympiacos”.*
@@ -1336,7 +1678,7 @@
 - **Source:** results-2022-2023 (Panathinaikos FC, https://www.pao.gr/en/the-matches/results/?seasons=season-2022-2023&leagues=all)
 - **YouTube:** no recorded link.
 
-#### The build-up · the derby · age 44 · night
+#### The build-up · the derby · age 57 · night
 
 > **HOOK (countdown):** *Seven days to go. Six. Five. Four. Three…*
 > *All week the street talks about one thing: the derby against AEK Athens.*
@@ -1348,28 +1690,28 @@
   - One frame left on the roll. You wait for the moment.
   - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for the derby.” · the life remembers `gn-watch` = panathinaikos-pa-23c56c4fa1 · the life remembers `gn-day:panathinaikos-pa-23c56c4fa1` = 1:1 · the life remembers `gn-age:panathinaikos-pa-23c56c4fa1` = 44 · the life remembers `gn-with:panathinaikos-pa-23c56c4fa1` = alone · the life remembers `gn-in:panathinaikos-pa-23c56c4fa1` = one-exposure · -3 coins · keeps “Your ticket stub: Panathinaikos 2-1 AEK Athens” in the Box
+  - what stays: “In for the derby.” · the life remembers `gn-watch` = panathinaikos-pa-23c56c4fa1 · the life remembers `gn-day:panathinaikos-pa-23c56c4fa1` = 1:1 · the life remembers `gn-age:panathinaikos-pa-23c56c4fa1` = 57 · the life remembers `gn-with:panathinaikos-pa-23c56c4fa1` = alone · the life remembers `gn-in:panathinaikos-pa-23c56c4fa1` = one-exposure · -3 coins · keeps “Your ticket stub: Panathinaikos 2-1 AEK Athens” in the Box
 
 - **Run for the last bus** — mini-game: `last-bus` (needs 1 coins)
   - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-pa-23c56c4fa1 · the life remembers `gn-day:panathinaikos-pa-23c56c4fa1` = 1:1 · the life remembers `gn-age:panathinaikos-pa-23c56c4fa1` = 44 · the life remembers `gn-with:panathinaikos-pa-23c56c4fa1` = alone · -1 coins
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-pa-23c56c4fa1 · the life remembers `gn-day:panathinaikos-pa-23c56c4fa1` = 1:1 · the life remembers `gn-age:panathinaikos-pa-23c56c4fa1` = 57 · the life remembers `gn-with:panathinaikos-pa-23c56c4fa1` = alone · -1 coins
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
   - The dial between two stations until the voice comes clear.
   - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
-  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-pa-23c56c4fa1 · the life remembers `gn-day:panathinaikos-pa-23c56c4fa1` = 1:1 · the life remembers `gn-age:panathinaikos-pa-23c56c4fa1` = 44 · the life remembers `gn-with:panathinaikos-pa-23c56c4fa1` = alone
+  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-pa-23c56c4fa1 · the life remembers `gn-day:panathinaikos-pa-23c56c4fa1` = 1:1 · the life remembers `gn-age:panathinaikos-pa-23c56c4fa1` = 57 · the life remembers `gn-with:panathinaikos-pa-23c56c4fa1` = alone
 
 - **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
   - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
   - A hundred others without tickets, reading the game off the roar.
   - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
-  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-pa-23c56c4fa1 · the life remembers `gn-day:panathinaikos-pa-23c56c4fa1` = 1:1 · the life remembers `gn-age:panathinaikos-pa-23c56c4fa1` = 44 · the life remembers `gn-with:panathinaikos-pa-23c56c4fa1` = alone
+  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-pa-23c56c4fa1 · the life remembers `gn-day:panathinaikos-pa-23c56c4fa1` = 1:1 · the life remembers `gn-age:panathinaikos-pa-23c56c4fa1` = 57 · the life remembers `gn-with:panathinaikos-pa-23c56c4fa1` = alone
 
-#### The morning after · the derby · age 44 · morning
+#### The morning after · the derby · age 57 · morning
 
 > **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
 > *The morning after. The back page is pegged up on the kiosk: “Panathinaikos 2-1 AEK Athens”.*
@@ -1388,7 +1730,7 @@
   - You tell it from home: the street knew before you did.
   - what stays: “You told it as it was.” · Vangelis +1 (bond)
 
-#### Where were you that night? · age 54 · memory
+#### Where were you that night? · age 67 · memory
 
 > **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
 > *Years later, somebody brings it up, the way people do: 11 September 2022, “Panathinaikos 2-1 AEK Athens”.*
@@ -1412,7 +1754,7 @@
 - **Source:** UEFA match centre — official match record 2039197 (UEFA, https://match.uefa.com/v5/matches?matchId=2039197)
 - **YouTube:** no recorded link.
 
-#### The build-up · a European night · age 45 · night
+#### The build-up · a European night · age 58 · night
 
 > **HOOK (countdown):** *Seven days to go. Six. Five. Four. Three…*
 > *All week the street talks about one thing: a European night against Villarreal.*
@@ -1424,28 +1766,28 @@
   - One frame left on the roll. You wait for the moment.
   - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for a European night.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2039197 · the life remembers `gn-day:panathinaikos-uefa-ev-2039197` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2039197` = 45 · the life remembers `gn-with:panathinaikos-uefa-ev-2039197` = alone · the life remembers `gn-in:panathinaikos-uefa-ev-2039197` = one-exposure · -3 coins · keeps “Your ticket stub: Panathinaikos 2–0 Villarreal” in the Box
+  - what stays: “In for a European night.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2039197 · the life remembers `gn-day:panathinaikos-uefa-ev-2039197` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2039197` = 58 · the life remembers `gn-with:panathinaikos-uefa-ev-2039197` = alone · the life remembers `gn-in:panathinaikos-uefa-ev-2039197` = one-exposure · -3 coins · keeps “Your ticket stub: Panathinaikos 2–0 Villarreal” in the Box
 
 - **Run for the last bus** — mini-game: `last-bus` (needs 1 coins)
   - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2039197 · the life remembers `gn-day:panathinaikos-uefa-ev-2039197` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2039197` = 45 · the life remembers `gn-with:panathinaikos-uefa-ev-2039197` = alone · -1 coins
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2039197 · the life remembers `gn-day:panathinaikos-uefa-ev-2039197` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2039197` = 58 · the life remembers `gn-with:panathinaikos-uefa-ev-2039197` = alone · -1 coins
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
   - The dial between two stations until the voice comes clear.
   - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
-  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2039197 · the life remembers `gn-day:panathinaikos-uefa-ev-2039197` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2039197` = 45 · the life remembers `gn-with:panathinaikos-uefa-ev-2039197` = alone
+  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2039197 · the life remembers `gn-day:panathinaikos-uefa-ev-2039197` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2039197` = 58 · the life remembers `gn-with:panathinaikos-uefa-ev-2039197` = alone
 
 - **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
   - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
   - A hundred others without tickets, reading the game off the roar.
   - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
-  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2039197 · the life remembers `gn-day:panathinaikos-uefa-ev-2039197` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2039197` = 45 · the life remembers `gn-with:panathinaikos-uefa-ev-2039197` = alone
+  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2039197 · the life remembers `gn-day:panathinaikos-uefa-ev-2039197` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2039197` = 58 · the life remembers `gn-with:panathinaikos-uefa-ev-2039197` = alone
 
-#### The morning after · a European night · age 45 · morning
+#### The morning after · a European night · age 58 · morning
 
 > **HOOK (paper):** *One night, a whole back page. Somewhere in it, a line that is yours.*
 > *The morning after. The back page is pegged up on the kiosk: “Panathinaikos 2–0 Villarreal”.*
@@ -1464,7 +1806,7 @@
   - You tell it from home: the street knew before you did.
   - what stays: “You told it as it was.” · Vangelis +1 (bond)
 
-#### Where were you that night? · age 55 · memory
+#### Where were you that night? · age 68 · memory
 
 > **HOOK (die-hard):** *Everybody remembers that night. Far fewer remember where they stood.*
 > *Years later, somebody brings it up, the way people do: 21 September 2023, “Panathinaikos 2–0 Villarreal”.*
@@ -1488,7 +1830,7 @@
 - **Source:** UEFA match centre — official match record 2041720 (UEFA, https://match.uefa.com/v5/matches?matchId=2041720)
 - **YouTube:** no recorded link.
 
-#### The build-up · a European night · age 46 · night
+#### The build-up · a European night · age 59 · night
 
 > **HOOK (countdown):** *Seven days to go. Six. Five. Four. Three…*
 > *All week the street talks about one thing: a European night against Ajax.*
@@ -1500,28 +1842,28 @@
   - One frame left on the roll. You wait for the moment.
   - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for a European night.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2041720 · the life remembers `gn-day:panathinaikos-uefa-ev-2041720` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2041720` = 46 · the life remembers `gn-with:panathinaikos-uefa-ev-2041720` = alone · the life remembers `gn-in:panathinaikos-uefa-ev-2041720` = one-exposure · -3 coins · keeps “Your ticket stub: Ajax 0–1 Panathinaikos” in the Box
+  - what stays: “In for a European night.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2041720 · the life remembers `gn-day:panathinaikos-uefa-ev-2041720` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2041720` = 59 · the life remembers `gn-with:panathinaikos-uefa-ev-2041720` = alone · the life remembers `gn-in:panathinaikos-uefa-ev-2041720` = one-exposure · -3 coins · keeps “Your ticket stub: Ajax 0–1 Panathinaikos” in the Box
 
 - **Run for the last bus** — mini-game: `last-bus` (needs 1 coins)
   - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2041720 · the life remembers `gn-day:panathinaikos-uefa-ev-2041720` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2041720` = 46 · the life remembers `gn-with:panathinaikos-uefa-ev-2041720` = alone · -1 coins
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2041720 · the life remembers `gn-day:panathinaikos-uefa-ev-2041720` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2041720` = 59 · the life remembers `gn-with:panathinaikos-uefa-ev-2041720` = alone · -1 coins
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
   - The dial between two stations until the voice comes clear.
   - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
-  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2041720 · the life remembers `gn-day:panathinaikos-uefa-ev-2041720` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2041720` = 46 · the life remembers `gn-with:panathinaikos-uefa-ev-2041720` = alone
+  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2041720 · the life remembers `gn-day:panathinaikos-uefa-ev-2041720` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2041720` = 59 · the life remembers `gn-with:panathinaikos-uefa-ev-2041720` = alone
 
 - **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
   - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
   - A hundred others without tickets, reading the game off the roar.
   - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
-  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2041720 · the life remembers `gn-day:panathinaikos-uefa-ev-2041720` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2041720` = 46 · the life remembers `gn-with:panathinaikos-uefa-ev-2041720` = alone
+  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2041720 · the life remembers `gn-day:panathinaikos-uefa-ev-2041720` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2041720` = 59 · the life remembers `gn-with:panathinaikos-uefa-ev-2041720` = alone
 
-#### The morning after · a European night · age 46 · morning
+#### The morning after · a European night · age 59 · morning
 
 > **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
 > *The morning after. The back page is pegged up on the kiosk: “Ajax 0–1 Panathinaikos”.*
@@ -1540,7 +1882,7 @@
   - You tell it from home: the street knew before you did.
   - what stays: “You told it as it was.” · Vangelis +1 (bond)
 
-#### Where were you that night? · age 56 · memory
+#### Where were you that night? · age 69 · memory
 
 > **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
 > *Years later, somebody brings it up, the way people do: 15 August 2024, “Ajax 0–1 Panathinaikos”.*
@@ -1564,7 +1906,7 @@
 - **Source:** results-2025-2026 (Panathinaikos FC, https://www.pao.gr/en/the-matches/results/?seasons=season-2025-2026&leagues=all)
 - **YouTube:** no recorded link.
 
-#### The build-up · a European night · age 47 · night
+#### The build-up · a European night · age 60 · night
 
 > **HOOK (countdown):** *Days to go: five. Four. Three. Nobody sleeps properly any more…*
 > *All week the street talks about one thing: a European night against SK Sturm Graz.*
@@ -1576,28 +1918,28 @@
   - One frame left on the roll. You wait for the moment.
   - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for a European night.” · the life remembers `gn-watch` = panathinaikos-pa-0429672006 · the life remembers `gn-day:panathinaikos-pa-0429672006` = 1:1 · the life remembers `gn-age:panathinaikos-pa-0429672006` = 47 · the life remembers `gn-with:panathinaikos-pa-0429672006` = alone · the life remembers `gn-in:panathinaikos-pa-0429672006` = one-exposure · -3 coins · keeps “Your ticket stub: Panathinaikos 2-1 SK Sturm Graz” in the Box
+  - what stays: “In for a European night.” · the life remembers `gn-watch` = panathinaikos-pa-0429672006 · the life remembers `gn-day:panathinaikos-pa-0429672006` = 1:1 · the life remembers `gn-age:panathinaikos-pa-0429672006` = 60 · the life remembers `gn-with:panathinaikos-pa-0429672006` = alone · the life remembers `gn-in:panathinaikos-pa-0429672006` = one-exposure · -3 coins · keeps “Your ticket stub: Panathinaikos 2-1 SK Sturm Graz” in the Box
 
 - **Run for the last bus** — mini-game: `last-bus` (needs 1 coins)
   - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-pa-0429672006 · the life remembers `gn-day:panathinaikos-pa-0429672006` = 1:1 · the life remembers `gn-age:panathinaikos-pa-0429672006` = 47 · the life remembers `gn-with:panathinaikos-pa-0429672006` = alone · -1 coins
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-pa-0429672006 · the life remembers `gn-day:panathinaikos-pa-0429672006` = 1:1 · the life remembers `gn-age:panathinaikos-pa-0429672006` = 60 · the life remembers `gn-with:panathinaikos-pa-0429672006` = alone · -1 coins
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
   - The dial between two stations until the voice comes clear.
   - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
-  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-pa-0429672006 · the life remembers `gn-day:panathinaikos-pa-0429672006` = 1:1 · the life remembers `gn-age:panathinaikos-pa-0429672006` = 47 · the life remembers `gn-with:panathinaikos-pa-0429672006` = alone
+  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-pa-0429672006 · the life remembers `gn-day:panathinaikos-pa-0429672006` = 1:1 · the life remembers `gn-age:panathinaikos-pa-0429672006` = 60 · the life remembers `gn-with:panathinaikos-pa-0429672006` = alone
 
 - **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
   - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
   - A hundred others without tickets, reading the game off the roar.
   - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
-  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-pa-0429672006 · the life remembers `gn-day:panathinaikos-pa-0429672006` = 1:1 · the life remembers `gn-age:panathinaikos-pa-0429672006` = 47 · the life remembers `gn-with:panathinaikos-pa-0429672006` = alone
+  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-pa-0429672006 · the life remembers `gn-day:panathinaikos-pa-0429672006` = 1:1 · the life remembers `gn-age:panathinaikos-pa-0429672006` = 60 · the life remembers `gn-with:panathinaikos-pa-0429672006` = alone
 
-#### The morning after · a European night · age 47 · morning
+#### The morning after · a European night · age 60 · morning
 
 > **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
 > *The morning after. The back page is pegged up on the kiosk: “Panathinaikos 2-1 SK Sturm Graz”.*
@@ -1616,7 +1958,7 @@
   - You tell it from home: the street knew before you did.
   - what stays: “You told it as it was.” · Vangelis +1 (bond)
 
-#### Where were you that night? · age 57 · memory
+#### Where were you that night? · age 70 · memory
 
 > **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
 > *Years later, somebody brings it up, the way people do: 27 November 2025, “Panathinaikos 2-1 SK Sturm Graz”.*
@@ -1640,7 +1982,7 @@
 - **Source:** UEFA match centre — official match record 2048120 (UEFA, https://match.uefa.com/v5/matches?matchId=2048120)
 - **YouTube:** no recorded link.
 
-#### The build-up · a European night · age 48 · night
+#### The build-up · a European night · age 61 · night
 
 > **HOOK (countdown):** *The street has been counting all week. Three. Two…*
 > *All week the street talks about one thing: a European night against Real Betis.*
@@ -1652,28 +1994,28 @@
   - One frame left on the roll. You wait for the moment.
   - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for a European night.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2048120 · the life remembers `gn-day:panathinaikos-uefa-ev-2048120` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2048120` = 48 · the life remembers `gn-with:panathinaikos-uefa-ev-2048120` = alone · the life remembers `gn-in:panathinaikos-uefa-ev-2048120` = one-exposure · -3 coins · keeps “Your ticket stub: Panathinaikos 1–0 Real Betis” in the Box
+  - what stays: “In for a European night.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2048120 · the life remembers `gn-day:panathinaikos-uefa-ev-2048120` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2048120` = 61 · the life remembers `gn-with:panathinaikos-uefa-ev-2048120` = alone · the life remembers `gn-in:panathinaikos-uefa-ev-2048120` = one-exposure · -3 coins · keeps “Your ticket stub: Panathinaikos 1–0 Real Betis” in the Box
 
 - **Run for the last bus** — mini-game: `last-bus` (needs 1 coins)
   - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2048120 · the life remembers `gn-day:panathinaikos-uefa-ev-2048120` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2048120` = 48 · the life remembers `gn-with:panathinaikos-uefa-ev-2048120` = alone · -1 coins
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2048120 · the life remembers `gn-day:panathinaikos-uefa-ev-2048120` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2048120` = 61 · the life remembers `gn-with:panathinaikos-uefa-ev-2048120` = alone · -1 coins
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
   - The dial between two stations until the voice comes clear.
   - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
-  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2048120 · the life remembers `gn-day:panathinaikos-uefa-ev-2048120` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2048120` = 48 · the life remembers `gn-with:panathinaikos-uefa-ev-2048120` = alone
+  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2048120 · the life remembers `gn-day:panathinaikos-uefa-ev-2048120` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2048120` = 61 · the life remembers `gn-with:panathinaikos-uefa-ev-2048120` = alone
 
 - **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
   - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
   - A hundred others without tickets, reading the game off the roar.
   - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
-  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2048120 · the life remembers `gn-day:panathinaikos-uefa-ev-2048120` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2048120` = 48 · the life remembers `gn-with:panathinaikos-uefa-ev-2048120` = alone
+  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2048120 · the life remembers `gn-day:panathinaikos-uefa-ev-2048120` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2048120` = 61 · the life remembers `gn-with:panathinaikos-uefa-ev-2048120` = alone
 
-#### The morning after · a European night · age 48 · morning
+#### The morning after · a European night · age 61 · morning
 
 > **HOOK (paper):** *One night, a whole back page. Somewhere in it, a line that is yours.*
 > *The morning after. The back page is pegged up on the kiosk: “Panathinaikos 1–0 Real Betis”.*
@@ -1692,7 +2034,7 @@
   - You tell it from home: the street knew before you did.
   - what stays: “You told it as it was.” · Vangelis +1 (bond)
 
-#### Where were you that night? · age 58 · memory
+#### Where were you that night? · age 71 · memory
 
 > **HOOK (die-hard):** *Everybody remembers that night. Far fewer remember where they stood.*
 > *Years later, somebody brings it up, the way people do: 12 March 2026, “Panathinaikos 1–0 Real Betis”.*
@@ -2022,7 +2364,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 
 823 conversations, 1763 branches. Each is THERE with its person or at its place, in its years; the first branch whose condition holds plays, once. Lines with a name are filled with this club’s own people (`fillPorted`); THE WORKER’s “red” is this club’s “green”.
 
-#### `a1-after-kobi` · age 6–8 (1984)
+#### `a1-after-kobi` · age 6–8 (1971)
 
 *Reached only from another conversation (its `goto`) · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2038,7 +2380,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - On opening: the life remembers `wk:own:tickets-1983` = kobi
   - Then: `a1-stub`
 
-#### `a1-crowd` · age 6–8 (1984)
+#### `a1-crowd` · age 6–8 (1971)
 
 *Reached only from another conversation (its `goto`) · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2050,7 +2392,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Reach your hands up to the noise.** `reach` → the life remembers `wk:life:a1:body` = reach · reputation +1 · mini-game “The drawer”
   - **Cover your ears.** `ears` → the life remembers `wk:life:a1:body` = protect · mini-game “The drawer”
 
-#### `a1-goal` · age 6–8 (1984)
+#### `a1-goal` · age 6–8 (1971)
 
 *At Home · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2063,7 +2405,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - On opening: reputation +1 · Dad remembers: shoulders
   - Then: `a1-kobi`
 
-#### `a1-home` · age 6–8 (1984)
+#### `a1-home` · age 6–8 (1971)
 
 *Reached only from another conversation (its `goto`) · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2080,7 +2422,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *You didn't choose to go there. What's left you from it — that's yours now.*
   - On opening: the life remembers `wk:life:a1:done`
 
-#### Dad · `a1-kobi` · age 6–8 (1984)
+#### Dad · `a1-kobi` · age 6–8 (1971)
 
 *With Dad · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2101,7 +2443,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Point back at the pitch. “Again.”** `again` → the life remembers `wk:life:a1:instinct` · the life remembers `wk:life:a1:instinct` = terrace · then `a1-after-kobi`
   - **“What happened?”** `what-happened` → the life remembers `wk:life:a1:instinct` · the life remembers `wk:life:a1:instinct` = question · Dad: fondness +1 · then `a1-after-kobi`
 
-#### `a1-red` · age 6–8 (1984)
+#### `a1-red` · age 6–8 (1971)
 
 *Reached only from another conversation (its `goto`) · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2112,7 +2454,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *It nearly disappears under somebody's shoe.*
   - Mini-game: “Sort it” (`kit-detective`) — Your coins from her change
 
-#### `a1-stub` · age 6–8 (1984)
+#### `a1-stub` · age 6–8 (1971)
 
 *Reached only from another conversation (its `goto`) · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2126,7 +2468,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Don't take it. Your hands are full.** `refuse-stub` → Dad: trust +1 · then `a1-home`
   - **Ask what it is.** `ask-stub` → the life remembers `wk:own:stub-1983` · the life remembers `wk:life:a1:stub` · Dad remembers: stub · then `a1-home`
 
-#### `a2-after-game` · age 6–8 (1984)
+#### `a2-after-game` · age 6–8 (1971)
 
 *With Maria · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2163,7 +2505,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *Nearly dark. The bread's home, your legs ache, and it felt like something you'd want again tomorrow.*
   - On opening: the life remembers `wk:a2:done` · the life remembers `wk:ending:a2-after-game` = played
 
-#### `a2-scrap` · age 6–9 (1984)
+#### `a2-scrap` · age 6–9 (1971)
 
 *At Home · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2176,7 +2518,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 2** — when: always
   > *A bed, a blanket, and a wall. Nothing under the pillow.*
 
-#### `a3-leaving` · age 6–8 (1984)
+#### `a3-leaving` · age 6–8 (1971)
 
 *Reached only from another conversation (its `goto`) · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2192,7 +2534,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > **Ilias:** “There's another one next week.”
   - On opening: the life remembers `wk:a3:done` · the life remembers `wk:life:knows:hall` · Ilias: fondness +1 · the life remembers `wk:ending:a3-leaving` = hall
 
-#### `a3-queue` · age 6–7 (1984)
+#### `a3-queue` · age 6–7 (1971)
 
 *At Home · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2203,7 +2545,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - On opening: the life remembers `wk:a3:queued`
   - Then: `usher-a3`
 
-#### `a4-promise-home` · age 6–8 (1984)
+#### `a4-promise-home` · age 6–8 (1971)
 
 *Reached only from another conversation (its `goto`) · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2221,7 +2563,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *Home, the bag in one hand and your pocket jingling on the other side.*
   - On opening: the life remembers `wk:ending:a4-promise-home` = shirt
 
-#### `a5-close` · age 6–8 (1984)
+#### `a5-close` · age 6–8 (1971)
 
 *Reached only from another conversation (its `goto`) · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2255,7 +2597,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *Dad puts a hand on your shoulder and steers you inside, before the first shout. You're in the shirt. Nobody laughs.*
   - On opening: reputation +1 · the life remembers `wk:ending:a5-close` = there
 
-#### `a6-half` · age 6–8 (1984)
+#### `a6-half` · age 6–8 (1971)
 
 *At Home · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2266,7 +2608,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *You build the game out of halves, like a jigsaw missing the sky pieces.*
   - On opening: the life remembers `wk:a6:half`
 
-#### `a6-torch` · age 6–8 (1984)
+#### `a6-torch` · age 6–8 (1971)
 
 *Reached only from another conversation (its `goto`) · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2278,7 +2620,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Press it to your ear. Till the final whistle.** `listen-on` → the life remembers `wk:a6:revived` · Dad remembers: took the torch batteries · the life remembers `wk:a6:listen-on`
   - **Hear that it's alive — and turn it off.** `enough` → the life remembers `wk:a6:revived` · Dad remembers: took the torch batteries · the life remembers `wk:a6:gave-up`
 
-#### Kostas · `a7-plan` · age 6–8 (1984)
+#### Kostas · `a7-plan` · age 6–8 (1971)
 
 *With Kostas · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2316,7 +2658,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **“No plan. I'm not going.”** `none` → the life remembers `wk:life:a7:plan` = none · the life remembers `wk:a7:planned` · the life remembers `wk:ending:a7-plan` = refused
     > *Kostas looked at you through the glass like you'd said something in another language, and left.*
 
-#### `act-bedroom-bag` · age 6–22 (1984)
+#### `act-bedroom-bag` · age 6–22 (1971)
 
 *At The corner · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2327,7 +2669,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Open the bag** `open`
   - **Not now.** `later`
 
-#### `act-bottles-after` · age 6–13 (1984)
+#### `act-bottles-after` · age 6–13 (1971)
 
 *At The corner · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2345,7 +2687,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 4** — when: always
   > *The bag split down the middle, and the cleaners were quick. Next time, cash them in earlier.*
 
-#### The waiter · `act-cafe-shift-after` · age 6–13 (1984)
+#### The waiter · `act-cafe-shift-after` · age 6–13 (1971)
 
 *At The hall · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2365,7 +2707,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *They laugh, not quite at you. “Kid, that night you were still playing in the sandpit.”*
   > *The waiter hands you a cloth for the next table. A shift's a shift.*
 
-#### `act-fan-shirt` · age 6–18 (1984)
+#### `act-fan-shirt` · age 6–18 (1971)
 
 *At The corner · source THE WORKER `dialogueMissions` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2380,7 +2722,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Uncap the marker** `do`
   - **Not now.** `later`
 
-#### `act-kitchen-archive` · age 6–23 (1984)
+#### `act-kitchen-archive` · age 6–23 (1971)
 
 *At The corner · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2391,7 +2733,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Dig through the pile** `dig`
   - **Not now.** `later`
 
-#### `act-kitchen-archive-after` · age 6–13 (1984)
+#### `act-kitchen-archive-after` · age 6–13 (1971)
 
 *At The corner · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2409,7 +2751,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 4** — when: always
   > *You read, you put it back. Reading's something too.*
 
-#### Dad · `act-lounge-xi-after` · age 6–13 (1984)
+#### Dad · `act-lounge-xi-after` · age 6–13 (1971)
 
 *With Dad · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2428,7 +2770,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 4** — when: always
   > **Dad:** “All yours, none of mine. That's fine too. You'll tell your son about them.”
 
-#### The neighbour from the third floor · `act-neighbour` · age 6–23 (1984)
+#### The neighbour from the third floor · `act-neighbour` · age 6–23 (1971)
 
 *At The corner · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2443,7 +2785,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Help her with the bags** `help` · mini-game “The route”
   - **Carry on your way** `later`
 
-#### The neighbour from the third floor · `act-neighbour-after` · age 6–13 (1984)
+#### The neighbour from the third floor · `act-neighbour-after` · age 6–13 (1971)
 
 *At The corner · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2458,7 +2800,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 3** — when: always
   > *She doesn't say thank you. She says: “I owe you one.” And means it.*
 
-#### `act-papers-after` · age 6–13 (1984)
+#### `act-papers-after` · age 6–13 (1971)
 
 *At The corner · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2477,7 +2819,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 4** — when: always
   > *“Half the buildings got theirs after coffee. Next time think about the route before you run.”*
 
-#### The parliament by the fence · `act-parliament` · age 6–23 (1984)
+#### The parliament by the fence · `act-parliament` · age 6–23 (1971)
 
 *At The ground · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2492,7 +2834,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Get into the argument** `join`
   - **Keep walking** `later`
 
-#### The parliament by the fence · `act-parliament-after` · age 6–13 (1984)
+#### The parliament by the fence · `act-parliament-after` · age 6–13 (1971)
 
 *At The ground · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2511,7 +2853,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 4** — when: always
   > *A short laugh by the fence: “That's not how it was, mate. But nice try.” And they carry on without you.*
 
-#### The lads on the pitch · `act-pitch-rumble-after` · age 6–13 (1984)
+#### The lads on the pitch · `act-pitch-rumble-after` · age 6–13 (1971)
 
 *At The pitch · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2530,7 +2872,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 4** — when: always
   > *Over the cards: “Lemon lolly. And don't say I didn't warn you about that keeper.”*
 
-#### The ticket clerk · `act-ticket-poll-after` · age 6–13 (1984)
+#### The ticket clerk · `act-ticket-poll-after` · age 6–13 (1971)
 
 *At The ground · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2549,7 +2891,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 4** — when: always
   > *The ticket clerk, through the slot: “Thanks. Next.”*
 
-#### The lads in the yard · `act-yard-lineup-after` · age 6–13 (1984)
+#### The lads in the yard · `act-yard-lineup-after` · age 6–13 (1971)
 
 *At School · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2567,7 +2909,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 4** — when: always
   > *From the other side of the fence: “No chance. It was in the paper, in big letters, and you still don't remember.”*
 
-#### `alley-a2` · age 6–7 (1984)
+#### `alley-a2` · age 6–7 (1971)
 
 *With Kostas · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2596,7 +2938,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Stand and watch first.** `watch`
     > *“Stand. But stand well away from the goal.”*
 
-#### `alley-look` · age 6–9 (1984)
+#### `alley-look` · age 6–9 (1971)
 
 *At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2605,7 +2947,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *The alley between the buildings. Behind it a ball smacks a wall, and someone shouts that it was out.*
 
-#### `bed` · age 6–9 (1984)
+#### `bed` · age 6–9 (1971)
 
 *At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2620,7 +2962,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 2** — when: always
   > *Your bed. The blanket's still warm from the night, and the pillow smells of washing powder.*
 
-#### `bottles` · age 6–9 (1984)
+#### `bottles` · age 6–9 (1971)
 
 *At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2633,7 +2975,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 2** — when: always
   > *An empty crate by the door.*
 
-#### `coffee-table` · age 6–9 (1984)
+#### `coffee-table` · age 6–9 (1971)
 
 *At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2643,7 +2985,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *A low table: a full ashtray, an upturned coffee cup, and a half-open packet of cigarettes.*
   > *Mum cleans the whole flat. This table she doesn't touch.*
 
-#### `desk` · age 6–9 (1984)
+#### `desk` · age 6–9 (1971)
 
 *At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2658,7 +3000,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 2** — when: always
   > *An open drawer, a broken pencil, and a bit of sand blown in from the window.*
 
-#### Ilias · `efi-a3-arch` · age 6–7 (1984)
+#### Ilias · `efi-a3-arch` · age 6–7 (1971)
 
 *At The hall · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2672,7 +3014,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *Inside the arch it's cool and dark, and at the far end, light. And from there, like distant rain: a ball on a wooden floor.*
   - On opening: the life remembers `wk:a3:arch` · Ilias: fondness +1
 
-#### Ilias · `efi-a3-hall` · age 6–7 (1984)
+#### Ilias · `efi-a3-hall` · age 6–7 (1971)
 
 *At The hall · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2692,7 +3034,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *He said it like someone showing you his house, not like someone who'd brought you somewhere.*
   - On opening: the life remembers `wk:a3:shown`
 
-#### `family-photo` · age 6–9 (1984)
+#### `family-photo` · age 6–9 (1971)
 
 *At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2702,7 +3044,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *A black-and-white photo: young Dad with no moustache, Yaakov next to him, and someone else you don't know.*
   > *Behind them a fence, and above the fence something big that didn't fit in the picture.*
 
-#### The fan shop · `fan-shop-2000-bridge` · age 6–9 (1984)
+#### The fan shop · `fan-shop-2000-bridge` · age 6–9 (1971)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2711,7 +3053,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > **The vendor:** “Look properly. What's not here, isn't anywhere.”
 
-#### The fan shop · `fan-shop-2000-team` · age 6–9 (1984)
+#### The fan shop · `fan-shop-2000-team` · age 6–9 (1971)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2720,7 +3062,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > **The vendor:** “Look properly. What's not here, isn't anywhere.”
 
-#### The fan shop · `fan-shop-2002-desk` · age 6–9 (1984)
+#### The fan shop · `fan-shop-2002-desk` · age 6–9 (1971)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2729,7 +3071,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > **The vendor:** “Look properly. What's not here, isn't anywhere.”
 
-#### The fan shop · `fan-shop-2006-desk` · age 6–9 (1984)
+#### The fan shop · `fan-shop-2006-desk` · age 6–9 (1971)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2738,7 +3080,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > **The vendor:** “Look properly. What's not here, isn't anywhere.”
 
-#### The fan shop · `fan-shop-2007-key` · age 6–9 (1984)
+#### The fan shop · `fan-shop-2007-key` · age 6–9 (1971)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2747,7 +3089,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > **The vendor:** “Look properly. What's not here, isn't anywhere.”
 
-#### The fan shop · `fan-shop-2007-registered` · age 6–9 (1984)
+#### The fan shop · `fan-shop-2007-registered` · age 6–9 (1971)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2756,7 +3098,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > **The vendor:** “Look properly. What's not here, isn't anywhere.”
 
-#### The fan shop · `fan-shop-2007-table` · age 6–9 (1984)
+#### The fan shop · `fan-shop-2007-table` · age 6–9 (1971)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2765,7 +3107,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > **The vendor:** “Look properly. What's not here, isn't anywhere.”
 
-#### The fan shop · `fan-shop-2009-up` · age 6–9 (1984)
+#### The fan shop · `fan-shop-2009-up` · age 6–9 (1971)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2774,7 +3116,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > **The vendor:** “Look properly. What's not here, isn't anywhere.”
 
-#### The fan shop · `fan-shop-2010-cup` · age 6–9 (1984)
+#### The fan shop · `fan-shop-2010-cup` · age 6–9 (1971)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2783,7 +3125,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > **The vendor:** “Look properly. What's not here, isn't anywhere.”
 
-#### The fan shop · `fan-shop-2010-qualify` · age 6–9 (1984)
+#### The fan shop · `fan-shop-2010-qualify` · age 6–9 (1971)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2792,7 +3134,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > **The vendor:** “Look properly. What's not here, isn't anywhere.”
 
-#### The fan shop · `fan-shop-2011-people` · age 6–9 (1984)
+#### The fan shop · `fan-shop-2011-people` · age 6–9 (1971)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2801,7 +3143,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > **The vendor:** “Look properly. What's not here, isn't anywhere.”
 
-#### The fan shop · `fan-shop-2012-cups` · age 6–9 (1984)
+#### The fan shop · `fan-shop-2012-cups` · age 6–9 (1971)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2810,7 +3152,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > **The vendor:** “Look properly. What's not here, isn't anywhere.”
 
-#### The fan shop · `fan-shop-2013-household` · age 6–9 (1984)
+#### The fan shop · `fan-shop-2013-household` · age 6–9 (1971)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2819,7 +3161,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > **The vendor:** “Look properly. What's not here, isn't anywhere.”
 
-#### The fan shop · `fan-shop-2015-newhall` · age 6–9 (1984)
+#### The fan shop · `fan-shop-2015-newhall` · age 6–9 (1971)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2828,7 +3170,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > **The vendor:** “Look properly. What's not here, isn't anywhere.”
 
-#### The fan shop · `fan-shop-2016-crisis` · age 6–9 (1984)
+#### The fan shop · `fan-shop-2016-crisis` · age 6–9 (1971)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2837,7 +3179,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > **The vendor:** “Look properly. What's not here, isn't anywhere.”
 
-#### The fan shop · `fan-shop-2017-after` · age 6–9 (1984)
+#### The fan shop · `fan-shop-2017-after` · age 6–9 (1971)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2846,7 +3188,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > **The vendor:** “Look properly. What's not here, isn't anywhere.”
 
-#### The fan shop · `fan-shop-2017-distance` · age 6–9 (1984)
+#### The fan shop · `fan-shop-2017-distance` · age 6–9 (1971)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2855,7 +3197,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > **The vendor:** “Look properly. What's not here, isn't anywhere.”
 
-#### The fan shop · `fan-shop-2018-return` · age 6–9 (1984)
+#### The fan shop · `fan-shop-2018-return` · age 6–9 (1971)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2864,7 +3206,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > **The vendor:** “Look properly. What's not here, isn't anywhere.”
 
-#### The fan shop · `fan-shop-2021-losses` · age 6–9 (1984)
+#### The fan shop · `fan-shop-2021-losses` · age 6–9 (1971)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2873,7 +3215,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > **The vendor:** “Look properly. What's not here, isn't anywhere.”
 
-#### The fan shop · `fan-shop-2021-promises` · age 6–9 (1984)
+#### The fan shop · `fan-shop-2021-promises` · age 6–9 (1971)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2882,7 +3224,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > **The vendor:** “Look properly. What's not here, isn't anywhere.”
 
-#### The fan shop · `fan-shop-2023-abroad` · age 6–9 (1984)
+#### The fan shop · `fan-shop-2023-abroad` · age 6–9 (1971)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2891,7 +3233,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > **The vendor:** “Look properly. What's not here, isn't anywhere.”
 
-#### The fan shop · `fan-shop-2023-quiet` · age 6–9 (1984)
+#### The fan shop · `fan-shop-2023-quiet` · age 6–9 (1971)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2900,7 +3242,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > **The vendor:** “Look properly. What's not here, isn't anywhere.”
 
-#### The fan shop · `fan-shop-2023-tournament` · age 6–9 (1984)
+#### The fan shop · `fan-shop-2023-tournament` · age 6–9 (1971)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2909,7 +3251,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > **The vendor:** “Look properly. What's not here, isn't anywhere.”
 
-#### The fan shop · `fan-shop-2023-visit` · age 6–9 (1984)
+#### The fan shop · `fan-shop-2023-visit` · age 6–9 (1971)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2918,7 +3260,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > **The vendor:** “Look properly. What's not here, isn't anywhere.”
 
-#### The fan shop · `fan-shop-2024-home` · age 6–9 (1984)
+#### The fan shop · `fan-shop-2024-home` · age 6–9 (1971)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2927,7 +3269,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > **The vendor:** “Look properly. What's not here, isn't anywhere.”
 
-#### The fan shop · `fan-shop-2024-lina` · age 6–9 (1984)
+#### The fan shop · `fan-shop-2024-lina` · age 6–9 (1971)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2936,7 +3278,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > **The vendor:** “Look properly. What's not here, isn't anywhere.”
 
-#### The fan shop · `fan-shop-2024-terrace` · age 6–9 (1984)
+#### The fan shop · `fan-shop-2024-terrace` · age 6–9 (1971)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2945,7 +3287,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > **The vendor:** “Look properly. What's not here, isn't anywhere.”
 
-#### The fan shop · `fan-shop-2025-abroad` · age 6–9 (1984)
+#### The fan shop · `fan-shop-2025-abroad` · age 6–9 (1971)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2954,7 +3296,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > **The vendor:** “Look properly. What's not here, isn't anywhere.”
 
-#### The fan shop · `fan-shop-2025-eurocup` · age 6–9 (1984)
+#### The fan shop · `fan-shop-2025-eurocup` · age 6–9 (1971)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2963,7 +3305,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > **The vendor:** “Look properly. What's not here, isn't anywhere.”
 
-#### The fan shop · `fan-shop-2025-interview` · age 6–9 (1984)
+#### The fan shop · `fan-shop-2025-interview` · age 6–9 (1971)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2972,7 +3314,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > **The vendor:** “Look properly. What's not here, isn't anywhere.”
 
-#### The fan shop · `fan-shop-2026-finale` · age 6–9 (1984)
+#### The fan shop · `fan-shop-2026-finale` · age 6–9 (1971)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2981,7 +3323,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > **The vendor:** “Look properly. What's not here, isn't anywhere.”
 
-#### The fan shop · `fan-shop-a3-hall` · age 6–7 (1984)
+#### The fan shop · `fan-shop-a3-hall` · age 6–7 (1971)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -2993,7 +3335,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Look at the rail** `rail`
   - **Hear about the order** `order` · then `gig-order-shop-a3-hall`
 
-#### The Big Kids in the Alley · `gig-alley-coin-a3-hall` · age 6–7 (1984)
+#### The Big Kids in the Alley · `gig-alley-coin-a3-hall` · age 6–7 (1971)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3010,7 +3352,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Bet: one coins to get in. · about 10 min** `do` → the life remembers `wk:work:paid:a3-hall`
   - **Not now.** `later`
 
-#### The Teacher · `gig-board-classroom-a3-hall` · age 6–7 (1984)
+#### The Teacher · `gig-board-classroom-a3-hall` · age 6–7 (1971)
 
 *At School · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3027,7 +3369,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: wipe the board, straighten chairs, clean the cloths. — up to 1 coin · about 15 min** `do` → The teacher: trust +1 · mini-game “Chalk on the table”
   - **Not now.** `later`
 
-#### After the Whistle · `gig-bottles-ground-a3-hall` · age 6–7 (1984)
+#### After the Whistle · `gig-bottles-ground-a3-hall` · age 6–7 (1971)
 
 *At The ground · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3044,7 +3386,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: collect bottles before the cleaners do — up to 1 coin · about 30 min** `do` · mini-game “The window”
   - **Not now.** `later`
 
-#### The bin on the corner · `gig-bottles-round-a2-alley` · age 6–7 (1984)
+#### The bin on the corner · `gig-bottles-round-a2-alley` · age 6–7 (1971)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3061,7 +3403,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: go round the bins. Bottles. — up to 1 coin · about 25 min** `do` · mini-game “The window”
   - **Not now.** `later`
 
-#### The bin on the corner · `gig-bottles-round-a3-hall` · age 6–7 (1984)
+#### The bin on the corner · `gig-bottles-round-a3-hall` · age 6–7 (1971)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3078,7 +3420,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: go round the bins. Bottles. — up to 1 coin · about 25 min** `do` · mini-game “The window”
   - **Not now.** `later`
 
-#### The Chairs at the End · `gig-chairs-end-a3-hall` · age 6–7 (1984)
+#### The Chairs at the End · `gig-chairs-end-a3-hall` · age 6–7 (1971)
 
 *At The hall · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3097,7 +3439,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: banner first. Let them see it from the entrance. — up to 1 coin · about 35 min** `do-banner` → the life remembers `wk:chore:order` = banner · mini-game “The first shift”
   - **Not now.** `later`
 
-#### The man on the corner · `gig-crates-allenby-a3-hall` · age 6–7 (1984)
+#### The man on the corner · `gig-crates-allenby-a3-hall` · age 6–7 (1971)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3114,7 +3456,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Take them in? I'm strong.” — up to 1 coin · about 45 min** `do` · mini-game “The first shift”
   - **Not now.** `later`
 
-#### Vangelis · `gig-crates-kiosk-a3-hall` · age 6–7 (1984)
+#### Vangelis · `gig-crates-kiosk-a3-hall` · age 6–7 (1971)
 
 *With Vangelis · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3131,7 +3473,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Got anything to sort? To carry?” — up to 1 coin · about 50 min** `do` → Vangelis: trust +1 · mini-game “The first shift”
   - **Not now.** `later`
 
-#### Vangelis · `gig-errands-rafi-a3-hall` · age 6–7 (1984)
+#### Vangelis · `gig-errands-rafi-a3-hall` · age 6–7 (1971)
 
 *With Vangelis · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3148,7 +3490,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “I know all the buildings. Give it here.” — up to 1 coin · about 45 min** `do` → Vangelis: trust +1 · mini-game “The route”
   - **Not now.** `later`
 
-#### Mum · `gig-kitchen-help-a3-hall` · age 6–7 (1984)
+#### Mum · `gig-kitchen-help-a3-hall` · age 6–7 (1971)
 
 *With Maria · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3165,7 +3507,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: peel, wash, tidy. It's not a wage — it's a thank-you. — up to 1 coin · about 25 min** `do` → Maria: trust +1 · mini-game “Rolled cuffs”
   - **Not now.** `later`
 
-#### The Lads in the Yard · `gig-lineup-yard-a3-hall` · age 6–7 (1984)
+#### The Lads in the Yard · `gig-lineup-yard-a3-hall` · age 6–7 (1971)
 
 *At School · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3182,7 +3524,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Bet: take the bet — up to 1 coin · about 15 min** `do`
   - **Not now.** `later`
 
-#### The Man at the Fan Shop · `gig-order-shop-1990` · age 6–9 (1984)
+#### The Man at the Fan Shop · `gig-order-shop-1990` · age 6–9 (1971)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3199,7 +3541,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: take the order — up to 1 coin · about 45 min** `do`
   - **Not now.** `later`
 
-#### The Man at the Fan Shop · `gig-order-shop-1991` · age 6–9 (1984)
+#### The Man at the Fan Shop · `gig-order-shop-1991` · age 6–9 (1971)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3216,7 +3558,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: take the order — up to 1 coin · about 45 min** `do`
   - **Not now.** `later`
 
-#### The Man at the Fan Shop · `gig-order-shop-1993-cup` · age 6–9 (1984)
+#### The Man at the Fan Shop · `gig-order-shop-1993-cup` · age 6–9 (1971)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3233,7 +3575,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: take the order — up to 1 coin · about 45 min** `do`
   - **Not now.** `later`
 
-#### The Man at the Fan Shop · `gig-order-shop-1993-galil` · age 6–9 (1984)
+#### The Man at the Fan Shop · `gig-order-shop-1993-galil` · age 6–9 (1971)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3250,7 +3592,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: take the order — up to 1 coin · about 45 min** `do`
   - **Not now.** `later`
 
-#### The Man at the Fan Shop · `gig-order-shop-1995-sinai` · age 6–9 (1984)
+#### The Man at the Fan Shop · `gig-order-shop-1995-sinai` · age 6–9 (1971)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3267,7 +3609,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: take the order — up to 1 coin · about 45 min** `do`
   - **Not now.** `later`
 
-#### The Man at the Fan Shop · `gig-order-shop-1996-army` · age 6–9 (1984)
+#### The Man at the Fan Shop · `gig-order-shop-1996-army` · age 6–9 (1971)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3284,7 +3626,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: take the order — up to 1 coin · about 45 min** `do`
   - **Not now.** `later`
 
-#### The Man at the Fan Shop · `gig-order-shop-1997-basket` · age 6–9 (1984)
+#### The Man at the Fan Shop · `gig-order-shop-1997-basket` · age 6–9 (1971)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3301,7 +3643,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: take the order — up to 1 coin · about 45 min** `do`
   - **Not now.** `later`
 
-#### The Man at the Fan Shop · `gig-order-shop-1998-laces` · age 6–9 (1984)
+#### The Man at the Fan Shop · `gig-order-shop-1998-laces` · age 6–9 (1971)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3318,7 +3660,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: take the order — up to 1 coin · about 45 min** `do`
   - **Not now.** `later`
 
-#### The Man at the Fan Shop · `gig-order-shop-1999-basket` · age 6–9 (1984)
+#### The Man at the Fan Shop · `gig-order-shop-1999-basket` · age 6–9 (1971)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3335,7 +3677,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: take the order — up to 1 coin · about 45 min** `do`
   - **Not now.** `later`
 
-#### The Man at the Fan Shop · `gig-order-shop-1999-cup` · age 6–9 (1984)
+#### The Man at the Fan Shop · `gig-order-shop-1999-cup` · age 6–9 (1971)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3352,7 +3694,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: take the order — up to 1 coin · about 45 min** `do`
   - **Not now.** `later`
 
-#### The Man at the Fan Shop · `gig-order-shop-2000-double` · age 6–9 (1984)
+#### The Man at the Fan Shop · `gig-order-shop-2000-double` · age 6–9 (1971)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3369,7 +3711,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: take the order — up to 2 coins · about 45 min** `do`
   - **Not now.** `later`
 
-#### The Man at the Fan Shop · `gig-order-shop-2000-title` · age 6–9 (1984)
+#### The Man at the Fan Shop · `gig-order-shop-2000-title` · age 6–9 (1971)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3386,7 +3728,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: take the order — up to 2 coins · about 45 min** `do`
   - **Not now.** `later`
 
-#### The Man at the Fan Shop · `gig-order-shop-a3-hall` · age 6–9 (1984)
+#### The Man at the Fan Shop · `gig-order-shop-a3-hall` · age 6–9 (1971)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3403,7 +3745,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: take the order — up to 1 coin · about 45 min** `do`
   - **Not now.** `later`
 
-#### The news stand · `gig-papers-round-a3-hall` · age 6–7 (1984)
+#### The news stand · `gig-papers-round-a3-hall` · age 6–7 (1971)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3420,7 +3762,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Can I deliver? I know all the buildings.” — up to 1 coin · about 45 min** `do`
   - **Not now.** `later`
 
-#### The Big Kids on the Pitch · `gig-penalty-contest-a2-alley` · age 6–7 (1984)
+#### The Big Kids on the Pitch · `gig-penalty-contest-a2-alley` · age 6–7 (1971)
 
 *At The pitch · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3434,7 +3776,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Five kicks. No money — for the name.** `do`
   - **Not now.** `later`
 
-#### The Big Kids on the Pitch · `gig-penalty-contest-a3-hall` · age 6–7 (1984)
+#### The Big Kids on the Pitch · `gig-penalty-contest-a3-hall` · age 6–7 (1971)
 
 *At The pitch · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3448,7 +3790,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Five kicks. No money — for the name.** `do`
   - **Not now.** `later`
 
-#### The Lads on the Pitch · `gig-rumble-pitch-a3-hall` · age 6–7 (1984)
+#### The Lads on the Pitch · `gig-rumble-pitch-a3-hall` · age 6–7 (1971)
 
 *At The pitch · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3465,7 +3807,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Bet: take the bet — up to 1 coin · about 30 min** `do`
   - **Not now.** `later`
 
-#### The Stall on the Way · `gig-seeds-route-a3-hall` · age 6–7 (1984)
+#### The Stall on the Way · `gig-seeds-route-a3-hall` · age 6–7 (1971)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3482,7 +3824,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: sell seeds to people walking to the match. — up to 1 coin · about 30 min** `do` · mini-game “The window”
   - **Not now.** `later`
 
-#### The Box of Scarves · `gig-sell-scarves-a3-hall` · age 6–7 (1984)
+#### The Box of Scarves · `gig-sell-scarves-a3-hall` · age 6–7 (1971)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3499,7 +3841,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: stand with the box before they go in. — up to 1 coin · about 40 min** `do` · mini-game “The window”
   - **Not now.** `later`
 
-#### The neighbour from the third floor · `gig-shopping-neighbour-a2-alley` · age 6–7 (1984)
+#### The neighbour from the third floor · `gig-shopping-neighbour-a2-alley` · age 6–7 (1971)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3516,7 +3858,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Need a hand? That's heavy.” — up to 1 coin · about 20 min** `do` · mini-game “The route”
   - **Not now.** `later`
 
-#### The waiter · `gig-sweep-allenby-a3-hall` · age 6–7 (1984)
+#### The waiter · `gig-sweep-allenby-a3-hall` · age 6–7 (1971)
 
 *At The hall · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3533,7 +3875,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Sweep up before they get here?” — up to 1 coin · about 40 min** `do`
   - **Not now.** `later`
 
-#### The doorman · `gig-sweep-hall-a3-hall` · age 6–7 (1984)
+#### The doorman · `gig-sweep-hall-a3-hall` · age 6–7 (1971)
 
 *At The pitch · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3550,7 +3892,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Can I clean? After the game.” — up to 1 coin · about 70 min** `do` → The usher: trust +1 · mini-game “The counter”
   - **Not now.** `later`
 
-#### The Car Park Under the Building · `gig-wash-cars-a3-hall` · age 6–7 (1984)
+#### The Car Park Under the Building · `gig-wash-cars-a3-hall` · age 6–7 (1971)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3567,7 +3909,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: wash two cars. Bucket, sponge, cash. — up to 1 coin · about 60 min** `do` · mini-game “The old shirt”
   - **Not now.** `later`
 
-#### `gutter-coin` · age 6–9 (1984)
+#### `gutter-coin` · age 6–9 (1971)
 
 *At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3579,7 +3921,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *You got 1 coin*
   - On opening: +1 coins · the life remembers `wk:found:coin`
 
-#### Vangelis from the kiosk · `kiosk-bottles` · age 6–9 (1984)
+#### Vangelis from the kiosk · `kiosk-bottles` · age 6–9 (1971)
 
 *With Vangelis · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3591,7 +3933,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *You got 1 coin*
   - On opening: +1 coins · the life remembers `wk:chore:done`
 
-#### Vangelis from the kiosk · `kiosk-card` · age 6–9 (1984)
+#### Vangelis from the kiosk · `kiosk-card` · age 6–9 (1971)
 
 *With Vangelis · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3601,7 +3943,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *A small paper packet, red, with a ball printed on it. You tear the corner with your teeth.*
   > **Vangelis:** “Don't open it on my counter. And bring me your doubles, I'm collecting for my grandson.”
 
-#### `kiosk-counter` · age 6–9 (1984)
+#### `kiosk-counter` · age 6–9 (1971)
 
 *At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3610,7 +3952,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *A sticky counter, a tin box of coins, and a fan that doesn't work.*
 
-#### `kiosk-look` · age 6–9 (1984)
+#### `kiosk-look` · age 6–9 (1971)
 
 *At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3619,7 +3961,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *Papers, gum, fizzy drinks. The red sign's faded by the sun.*
 
-#### Vangelis from the kiosk · `kiosk-man` · age 6–9 (1984)
+#### Vangelis from the kiosk · `kiosk-man` · age 6–9 (1971)
 
 *With Vangelis · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3632,7 +3974,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **A Supergoal packet. 1 coin.** `card` (only when holds at least 1 coins) · then `kiosk-card`
   - **Just looking.** `nothing`
 
-#### Vangelis from the kiosk · `kiosk-paper` · age 6–9 (1984)
+#### Vangelis from the kiosk · `kiosk-paper` · age 6–9 (1971)
 
 *With Vangelis · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3644,7 +3986,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *Paper*
   - On opening: -1 coins
 
-#### Dad · `kobi-found` · age 6–9 (1984)
+#### Dad · `kobi-found` · age 6–9 (1971)
 
 *With Dad · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3695,7 +4037,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - On opening: the life remembers `wk:found:kobi` · Dad: fondness +1 · keeps “Something he gave you to keep” in the Box
   - Then: `kobi-shoulders-1986`
 
-#### Dad · `kobi-morning` · age 6–9 (1984)
+#### Dad · `kobi-morning` · age 6–9 (1971)
 
 *With Dad · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3747,7 +4089,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **You're still not taking me?** `match` · then `kobi-refuse`
   - **Nothing.** `nothing` → Dad: fondness +1
 
-#### Dad · `kobi-out-late` · age 6–9 (1984)
+#### Dad · `kobi-out-late` · age 6–9 (1971)
 
 *With Dad · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3762,7 +4104,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *He says it into your neck, not to you.*
   - On opening: the life remembers `wk:found:kobi` · Dad: fondness +1 · Dad: fondness +1 · Dad: fondness +1 · Dad remembers: came anyway · keeps “Something he gave you to keep” in the Box · the life remembers `wk:ending:kobi-out-late` = late
 
-#### Dad · `kobi-refuse` · age 6–9 (1984)
+#### Dad · `kobi-refuse` · age 6–9 (1971)
 
 *With Dad · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3776,7 +4118,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **I promise.** `promise` → the life remembers `wk:asked:ticket` · Dad: trust +1 · Dad remembers: promised to wait
   - **Don't answer.** `silence` → the life remembers `wk:asked:ticket` · Dad: fondness +1 · Dad remembers: would not promise
 
-#### Dad · `kobi-shirt-gift-a4` · age 6–8 (1984)
+#### Dad · `kobi-shirt-gift-a4` · age 6–8 (1971)
 
 *With Dad · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3798,7 +4140,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - On opening: the life remembers `wk:a4:kobi-gifted-shirt` · the life remembers `wk:life:first-shirt:gift` · the life remembers `proof:gift_received` · Dad remembers: first shirt gift · Dad remembers: npc · Dad: fondness +1 · reputation +1 · reputation +1 · Vangelis remembers: bought shirt · the life remembers `wk:a4:done`
   - Then: `a4-promise-home`
 
-#### Dad · `kobi-shoulders-1986` · age 6–9 (1984)
+#### Dad · `kobi-shoulders-1986` · age 6–9 (1971)
 
 *With Dad · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3831,7 +4173,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > **Dad:** “Hold on tight, Marios.”
   - On opening: the life remembers `wk:life:a8:shoulders` = held · the life remembers `wk:ending:kobi-shoulders-1986` = home
 
-#### Sotiris next door · `neighbour` · age 6–9 (1984)
+#### Sotiris next door · `neighbour` · age 6–9 (1971)
 
 *With Sotiris · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3846,7 +4188,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > **Sotiris:** “Tell your mum the water's back.”
   > **Sotiris:** “And don't cross the main road on your own. Hear me?”
 
-#### Kostas · `ofir-ground` · age 6–9 (1984)
+#### Kostas · `ofir-ground` · age 6–9 (1971)
 
 *With Kostas · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3862,7 +4204,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *You're in*
   - On opening: the life remembers `wk:entry:granted` · the life remembers `wk:entry:ofir` · Kostas: fondness +1
 
-#### Kostas · `ofir-knows` · age 6–9 (1984)
+#### Kostas · `ofir-knows` · age 6–9 (1971)
 
 *With Kostas · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3875,7 +4217,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > **Kostas:** “So we'll sort it.”
   - On opening: Kostas: fondness +1 · the life remembers `wk:ofir:knows`
 
-#### Kostas · `ofir-matchday` · age 6–9 (1984)
+#### Kostas · `ofir-matchday` · age 6–9 (1971)
 
 *With Kostas · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3887,7 +4229,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > **Kostas:** “I'll catch you up there. Follow the people and don't stop halfway.”
   - On opening: the life remembers `wk:route:known` · the life remembers `wk:knows:match` · Kostas: fondness +1
 
-#### Kostas · `ofir-pitch` · age 6–9 (1984)
+#### Kostas · `ofir-pitch` · age 6–9 (1971)
 
 *With Kostas · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3898,7 +4240,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > **Kostas:** “Go in through the alley. You first, I'll come after you.”
   - On opening: Kostas: fondness +1 · the life remembers `wk:knows:pitch`
 
-#### `pitch-ball` · age 6–9 (1984)
+#### `pitch-ball` · age 6–9 (1971)
 
 *At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3912,7 +4254,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Play** `play` · mini-game “The yard”
   - **Leave it** `no`
 
-#### `poster-cup` · age 6–21 (1984)
+#### `poster-cup` · age 6–21 (1971)
 
 *At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3922,7 +4264,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *By the bed, at eye level when you're lying down: the cup holders. Eleven red shirts in one row.*
   > *At the bottom it says “Souvenir poster”, as if someone thought you could forget.*
 
-#### Maria · `rachel-a2` · age 6–7 (1984)
+#### Maria · `rachel-a2` · age 6–7 (1971)
 
 *With Maria · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3939,7 +4281,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **“After the match, okay?”** `after` → the life remembers `wk:a2:errand` · the life remembers `wk:a2:after` · Maria: fondness +1
     > *“After the match there's no bread.” She said it to your back.*
 
-#### Maria · `rachel-chore` · age 6–9 (1984)
+#### Maria · `rachel-chore` · age 6–9 (1971)
 
 *With Maria · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3950,7 +4292,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > **Maria:** “And no running with glass in your hand.”
   - On opening: the life remembers `wk:chore:bottles` · Maria: fondness +1
 
-#### Maria · `rachel-doorway` · age 6–9 (1984)
+#### Maria · `rachel-doorway` · age 6–9 (1971)
 
 *With Maria · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3963,7 +4305,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > **Maria:** “If anything happens — you stand in one place and don't move till he finds you. Hear me?”
   - On opening: the life remembers `wk:knows:gate7` · Maria: fondness +1
 
-#### `rafi-a4-counter` · age 6–8 (1984)
+#### `rafi-a4-counter` · age 6–8 (1971)
 
 *Reached only from another conversation (its `goto`) · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3975,7 +4317,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *Before he gets to thirty — a voice behind you.*
   - On opening: the life remembers `proof:first_shirt_bought`
 
-#### `route-banner` · age 6–9 (1984)
+#### `route-banner` · age 6–9 (1971)
 
 *At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3984,7 +4326,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *A bedsheet tied to the fence. Red, dirty, and someone's sewn crooked white letters on it.*
 
-#### Fan · `route-fan` · age 6–9 (1984)
+#### Fan · `route-fan` · age 6–9 (1971)
 
 *At The ground · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -3994,7 +4336,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > **A fan:** “Where you running to, little one? There's time yet.”
   > *He laughs and moves you off the road with one hand.*
 
-#### `route-shelter` · age 6–9 (1984)
+#### `route-shelter` · age 6–9 (1971)
 
 *At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -4007,7 +4349,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 2** — when: always
   > *A bus stop with a tin roof and three benches. Someone carved something there and someone else rubbed out half of it.*
 
-#### `route-shortcut` · age 6–9 (1984)
+#### `route-shortcut` · age 6–9 (1971)
 
 *At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -4026,7 +4368,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *A narrow gap between two houses, full of crates. Maybe it leads somewhere, maybe not.*
   > *You don't know the other side well enough to go in alone.*
 
-#### `sideboard-drawer` · age 6–9 (1984)
+#### `sideboard-drawer` · age 6–9 (1971)
 
 *At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -4044,7 +4386,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
     > *An old sticker fell out from between the pages.*
   - **Shut the drawer.** `leave`
 
-#### Steward · `steward` · age 6–9 (1984)
+#### Steward · `steward` · age 6–9 (1971)
 
 *With The usher · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -4057,7 +4399,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > **The usher:** “Kid. You don't go in alone. Find whoever brought you and come back with them.”
   > *He's not cruel and he's not soft. He's been standing here since morning.*
 
-#### `street-pole` · age 6–9 (1984)
+#### `street-pole` · age 6–9 (1971)
 
 *At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -4072,7 +4414,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *A lamppost covered in stickers. One of them's red, and torn right where it says when.*
   > *Someone tore it on purpose, or the rain did. There's no way to know.*
 
-#### Fan · `terrace-fan` · age 6–9 (1984)
+#### Fan · `terrace-fan` · age 6–9 (1971)
 
 *At The ground · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -4084,7 +4426,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 2** — when: always
   > **A fan:** “Get up on the step, kid. From down there all you see is backs.”
 
-#### `terrace-rail` · age 6–9 (1984)
+#### `terrace-rail` · age 6–9 (1971)
 
 *At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -4093,7 +4435,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *The railing's cold and shaking a bit. Not from the wind.*
 
-#### `tin-a4-out` · age 6–8 (1984)
+#### `tin-a4-out` · age 6–8 (1971)
 
 *Reached only from another conversation (its `goto`) · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -4103,7 +4445,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *The coins are in your pocket, and the pocket jingles with every step. It's not a shirt yet. It's a start.*
   - On opening: the life remembers `wk:a4:tin`
 
-#### Steward · `usher-a3` · age 6–7 (1984)
+#### Steward · `usher-a3` · age 6–7 (1971)
 
 *With The usher · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -4119,7 +4461,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Say nothing and look at the floor.** `quiet` → the life remembers `wk:entry:granted`
     > *“Shy. Fine. Ilias, he with you?” Ilias said yes.*
 
-#### Steward · `usher-a3-hall` · age 6–7 (1984)
+#### Steward · `usher-a3-hall` · age 6–7 (1971)
 
 *With The usher · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -4137,7 +4479,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
     > *Twelve pairs of shoulders pass over your head, a smell of liniment and rubber. The last one pats you on the head without looking.*
   - **“Just watching.”** `no`
 
-#### `wall-writing` · age 6–9 (1984)
+#### `wall-writing` · age 6–9 (1971)
 
 *At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -4148,7 +4490,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *You can't read fast yet, and this one you know by heart.*
   - On opening: reputation +1
 
-#### `window` · age 6–9 (1984)
+#### `window` · age 6–9 (1971)
 
 *At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -4162,7 +4504,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *Saturday noon. A cat on a fence, one car, and washing on every balcony.*
   > *You know this street by its sounds, even with your eyes shut.*
 
-#### `a5-kickoff` · age 7–8 (1985)
+#### `a5-kickoff` · age 7–8 (1972)
 
 *At Home · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -4178,7 +4520,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Shout “Red” with everyone.** `shout` → the life remembers `wk:a5:closed` · the life remembers `wk:a5:shouted` · then `a5-close`
   - **Hold the railing with both hands.** `hold` → the life remembers `wk:a5:closed` · then `a5-close`
 
-#### `a5-turnstile` · age 7–8 (1985)
+#### `a5-turnstile` · age 7–8 (1972)
 
 *At Home · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -4191,7 +4533,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *The turnstile's taller than you. Dad puts a hand on your shoulder and pushes with you, once. It clanks, and you're on the other side.*
   - On opening: Dad: fondness +1
 
-#### Old supporter · `barry-a5` · age 7–8 (1985)
+#### Old supporter · `barry-a5` · age 7–8 (1972)
 
 *With The old fan · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -4200,7 +4542,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > **The old fan:** “Seven, are you? Your dad stood right here at exactly that height. Ask him if he remembers the name of the man who sold him sunflower seeds.”
 
-#### `bottles-a4` · age 7–8 (1985)
+#### `bottles-a4` · age 7–8 (1972)
 
 *At Home · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -4213,7 +4555,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *Five deposit bottles by the bin. Somebody couldn't be bothered going to Vangelis.*
   - **Collect them.** `collect` · mini-game “The window”
 
-#### The Big Kids in the Alley · `gig-alley-coin-a4-shirt` · age 7–8 (1985)
+#### The Big Kids in the Alley · `gig-alley-coin-a4-shirt` · age 7–8 (1972)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -4230,7 +4572,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Bet: one coins to get in. · about 10 min** `do` → the life remembers `wk:work:paid:a4-shirt`
   - **Not now.** `later`
 
-#### The Big Kids in the Alley · `gig-alley-coin-a5-first` · age 7–8 (1985)
+#### The Big Kids in the Alley · `gig-alley-coin-a5-first` · age 7–8 (1972)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -4247,7 +4589,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Bet: one coins to get in. · about 10 min** `do` → the life remembers `wk:work:paid:a5-first`
   - **Not now.** `later`
 
-#### The bin on the corner · `gig-bottles-round-a4-shirt` · age 7–8 (1985)
+#### The bin on the corner · `gig-bottles-round-a4-shirt` · age 7–8 (1972)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -4264,7 +4606,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: go round the bins. Bottles. — up to 1 coin · about 25 min** `do` · mini-game “The window”
   - **Not now.** `later`
 
-#### The bin on the corner · `gig-bottles-round-a5-first` · age 7–8 (1985)
+#### The bin on the corner · `gig-bottles-round-a5-first` · age 7–8 (1972)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -4281,7 +4623,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: go round the bins. Bottles. — up to 1 coin · about 25 min** `do` · mini-game “The window”
   - **Not now.** `later`
 
-#### The man on the corner · `gig-crates-allenby-a4-shirt` · age 7–8 (1985)
+#### The man on the corner · `gig-crates-allenby-a4-shirt` · age 7–8 (1972)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -4298,7 +4640,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Take them in? I'm strong.” — up to 1 coin · about 45 min** `do` · mini-game “The first shift”
   - **Not now.** `later`
 
-#### The man on the corner · `gig-crates-allenby-a5-first` · age 7–8 (1985)
+#### The man on the corner · `gig-crates-allenby-a5-first` · age 7–8 (1972)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -4315,7 +4657,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Take them in? I'm strong.” — up to 1 coin · about 45 min** `do` · mini-game “The first shift”
   - **Not now.** `later`
 
-#### Vangelis · `gig-crates-kiosk-a5-first` · age 7–8 (1985)
+#### Vangelis · `gig-crates-kiosk-a5-first` · age 7–8 (1972)
 
 *With Vangelis · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -4332,7 +4674,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Got anything to sort? To carry?” — up to 1 coin · about 50 min** `do` → Vangelis: trust +1 · mini-game “The first shift”
   - **Not now.** `later`
 
-#### Vangelis · `gig-errands-rafi-a4-shirt` · age 7–8 (1985)
+#### Vangelis · `gig-errands-rafi-a4-shirt` · age 7–8 (1972)
 
 *With Vangelis · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -4349,7 +4691,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “I know all the buildings. Give it here.” — up to 1 coin · about 45 min** `do` → Vangelis: trust +1 · mini-game “The route”
   - **Not now.** `later`
 
-#### Vangelis · `gig-errands-rafi-a5-first` · age 7–8 (1985)
+#### Vangelis · `gig-errands-rafi-a5-first` · age 7–8 (1972)
 
 *With Vangelis · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -4366,7 +4708,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “I know all the buildings. Give it here.” — up to 1 coin · about 45 min** `do` → Vangelis: trust +1 · mini-game “The route”
   - **Not now.** `later`
 
-#### The news stand · `gig-papers-round-a4-shirt` · age 7–8 (1985)
+#### The news stand · `gig-papers-round-a4-shirt` · age 7–8 (1972)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -4383,7 +4725,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Can I deliver? I know all the buildings.” — up to 1 coin · about 45 min** `do` · mini-game “The loupe”
   - **Not now.** `later`
 
-#### The news stand · `gig-papers-round-a5-first` · age 7–8 (1985)
+#### The news stand · `gig-papers-round-a5-first` · age 7–8 (1972)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -4400,7 +4742,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Can I deliver? I know all the buildings.” — up to 1 coin · about 45 min** `do` · mini-game “The loupe”
   - **Not now.** `later`
 
-#### The Big Kids on the Pitch · `gig-penalty-contest-a4-shirt` · age 7–8 (1985)
+#### The Big Kids on the Pitch · `gig-penalty-contest-a4-shirt` · age 7–8 (1972)
 
 *At The pitch · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -4414,7 +4756,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Five kicks. No money — for the name.** `do`
   - **Not now.** `later`
 
-#### The Big Kids on the Pitch · `gig-penalty-contest-a5-first` · age 7–8 (1985)
+#### The Big Kids on the Pitch · `gig-penalty-contest-a5-first` · age 7–8 (1972)
 
 *At The pitch · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -4428,7 +4770,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Five kicks. No money — for the name.** `do`
   - **Not now.** `later`
 
-#### The Stall on the Way · `gig-seeds-route-a5-first` · age 7–8 (1985)
+#### The Stall on the Way · `gig-seeds-route-a5-first` · age 7–8 (1972)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -4445,7 +4787,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: sell seeds to people walking to the match. — up to 1 coin · about 30 min** `do` · mini-game “The window”
   - **Not now.** `later`
 
-#### The neighbour from the third floor · `gig-shopping-neighbour-a4-shirt` · age 7–8 (1985)
+#### The neighbour from the third floor · `gig-shopping-neighbour-a4-shirt` · age 7–8 (1972)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -4462,7 +4804,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Need a hand? That's heavy.” — up to 1 coin · about 20 min** `do` · mini-game “The route”
   - **Not now.** `later`
 
-#### The neighbour from the third floor · `gig-shopping-neighbour-a5-first` · age 7–8 (1985)
+#### The neighbour from the third floor · `gig-shopping-neighbour-a5-first` · age 7–8 (1972)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -4479,7 +4821,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Need a hand? That's heavy.” — up to 1 coin · about 20 min** `do` · mini-game “The route”
   - **Not now.** `later`
 
-#### Dad · `kobi-a4` · age 7–8 (1985)
+#### Dad · `kobi-a4` · age 7–8 (1972)
 
 *With Dad · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -4497,7 +4839,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **“Forget it.”** `leave` → the life remembers `wk:a4:kobi` · the life remembers `wk:a4:kobi-knows`
     > *He forgot it. But he'd seen the empty tin on the bed.*
 
-#### Dad · `kobi-a5` · age 7–8 (1985)
+#### Dad · `kobi-a5` · age 7–8 (1972)
 
 *With Dad · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -4534,7 +4876,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 7** — when: always
   > **Dad:** “You're coming like that? Go and get dressed. I said a quarter of an hour, and a quarter of an hour is a quarter of an hour.”
 
-#### Dad · `kobi-a5-gate` · age 7–8 (1985)
+#### Dad · `kobi-a5-gate` · age 7–8 (1972)
 
 *With Dad · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -4550,7 +4892,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > **Dad:** “Stand next to me, don't move. If you lose me — here, by this railing. Not at another gate.”
   - On opening: Dad: fondness +1
 
-#### Kostas · `ofir-a5` · age 7–8 (1985)
+#### Kostas · `ofir-a5` · age 7–8 (1972)
 
 *With Kostas · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -4582,7 +4924,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
     > *“Give it back after.” He didn't mean for you to give it back.*
   - **“No need.”** `no` → the life remembers `wk:a5:street-done`
 
-#### Maria · `rachel-a4` · age 7–8 (1985)
+#### Maria · `rachel-a4` · age 7–8 (1972)
 
 *With Maria · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -4615,7 +4957,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 4** — when: always
   > **Maria:** “The shirt? Lovely. Just so you know — four washes and it's pink, and I'm not buying you another.”
 
-#### `shirt-a5` · age 7–8 (1985)
+#### `shirt-a5` · age 7–8 (1972)
 
 *At Home · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -4639,7 +4981,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Put it on fast. Inside out. Don't notice.** `inside-out` → the life remembers `wk:a5:dressed` · the life remembers `wk:a5:inside-out` · the life remembers `wk:knows:match`
     > *The seams are on the outside. You'll find out at the gate.*
 
-#### `tin-a4` · age 7–8 (1985)
+#### `tin-a4` · age 7–8 (1972)
 
 *At Home · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -4656,7 +4998,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Empty the lot into your pocket.** `take` → the life remembers `wk:a4:tin` · then `tin-a4-out`
   - **Leave it. Not yet.** `leave`
 
-#### `a7-armrest` · age 8–9 (1986)
+#### `a7-armrest` · age 8–9 (1973)
 
 *At Home · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -4675,7 +5017,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *You sit on the armrest of the armchair, by his elbow.*
   - Then: `kobi-a7`
 
-#### `a7-gap` · age 8–9 (1986)
+#### `a7-gap` · age 8–9 (1973)
 
 *At Home · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -4687,7 +5029,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *Now you know where. And at home you still haven't asked.*
   - On opening: the life remembers `wk:life:a7:scouted`
 
-#### `act-fan-shirt-after` · age 8–13 (1986)
+#### `act-fan-shirt-after` · age 8–13 (1973)
 
 *At The corner · source THE WORKER `dialogueMissions` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -4712,7 +5054,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 5** — when: always
   > *It looks like a stain with intent. Mum: “Lovely. Wash it yourself.” — and that's not a no.*
 
-#### Kostas · `act-friend-shirt-after` · age 8–13 (1986)
+#### Kostas · `act-friend-shirt-after` · age 8–13 (1973)
 
 *With Kostas · source THE WORKER `dialogueMissions` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -4731,7 +5073,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 4** — when: always
   > **Kostas:** “Mate, you've hung it upside down. Never mind — I'll wear it upside down.”
 
-#### Ilias · `act-hall-confetti-after` · age 8–13 (1986)
+#### Ilias · `act-hall-confetti-after` · age 8–13 (1973)
 
 *With Ilias · source THE WORKER `dialogueMissions` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -4750,7 +5092,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 4** — when: always
   > **Ilias:** “Mate, those aren't flakes, those are pages. Never mind. From up there it all looks the same.”
 
-#### Dad · `act-lounge-xi` · age 8–23 (1986)
+#### Dad · `act-lounge-xi` · age 8–23 (1973)
 
 *With Dad · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -4765,7 +5107,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Build a line-up with Dad** `build`
   - **Later.** `later`
 
-#### Kostas · `act-wall-stencil-after` · age 8–13 (1986)
+#### Kostas · `act-wall-stencil-after` · age 8–13 (1973)
 
 *With Kostas · source THE WORKER `dialogueMissions` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -4784,7 +5126,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 4** — when: always
   > **Kostas:** “Mate, it looks like the wall sneezed. Come on before the kiosk comes out to look.”
 
-#### Pavlos · `amit-a7` · age 8–9 (1986)
+#### Pavlos · `amit-a7` · age 8–9 (1973)
 
 *With Pavlos · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -4799,7 +5141,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *He tore out the page and gave it you. “Keep it. Don't fold it in the middle.”*
   - On opening: the life remembers `wk:a7:knows` · the life remembers `wk:a7:amit-met` · Pavlos: fondness +1
 
-#### Pavlos · `amit-kiosk` · age 8–9 (1986)
+#### Pavlos · `amit-kiosk` · age 8–9 (1973)
 
 *With Pavlos · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -4819,7 +5161,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *Pavlos's counting coins by the counter, and Vangelis waits with the patience of someone who's seen this before.*
   > **Pavlos:** “The paper costs more than yesterday. I swear to you.”
 
-#### Pavlos · `amit-street` · age 8–9 (1986)
+#### Pavlos · `amit-street` · age 8–9 (1973)
 
 *With Pavlos · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -4854,7 +5196,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Look over his shoulder.** `read`
   - **Later.** `go`
 
-#### Sotiris · `batya-ticket-1986` · age 8–9 (1986)
+#### Sotiris · `batya-ticket-1986` · age 8–9 (1973)
 
 *With Sotiris · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -4867,7 +5209,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *A ticket. Someone bought it for you*
   - On opening: the life remembers `wk:entry:granted` · the life remembers `wk:entry:ticket` · the life remembers `wk:entry:batya` · reputation +1
 
-#### Kostas · `bf-ofir-street` · age 8–12 (1986)
+#### Kostas · `bf-ofir-street` · age 8–12 (1973)
 
 *With Kostas · source THE WORKER `dialogueBloomfield` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -4885,7 +5227,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > **Kostas:** “That for the steward? Then get a move on. When he opens, he opens, and doesn't ask who was first.”
   - On opening: the life remembers `wk:city:ofir`
 
-#### The seed seller · `bf-vendor-seeds` · age 8–12 (1986)
+#### The seed seller · `bf-vendor-seeds` · age 8–12 (1973)
 
 *At The corner · source THE WORKER `dialogueBloomfield` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -4907,7 +5249,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *The bag's warm on the bottom.*
   - On opening: the life remembers `wk:city:vendor`
 
-#### `cb-banner-seen` · age 8–13 (1986)
+#### `cb-banner-seen` · age 8–13 (1973)
 
 *At The corner · source THE WORKER `dialogueMissions` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -4918,7 +5260,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *Someone behind you, in a voice you don't recognise: “That's ours.”*
   - On opening: the life remembers `wk:own:cb:banner:heard`
 
-#### `cb-friend-shirt-seen` · age 8–13 (1986)
+#### `cb-friend-shirt-seen` · age 8–13 (1973)
 
 *At The corner · source THE WORKER `dialogueMissions` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -4929,7 +5271,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *Someone asks him where he bought it. He points at you without turning round.*
   - On opening: the life remembers `proof:creation_proof` · the life remembers `wk:own:cb:shirt:ofir:heard` · Kostas: fondness +1
 
-#### Ilias · `efi-a3-meet` · age 8 (1986)
+#### Ilias · `efi-a3-meet` · age 8 (1973)
 
 *With Ilias · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -4949,7 +5291,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **“Basketball's for girls.”** `girls` → the life remembers `wk:life:efi:deferred` · Ilias: cooler · Ilias remembers: said that in
     > *He didn't answer. He went to the wall with the orange ball and carried on alone.*
 
-#### `fence-look` · age 8–16 (1986)
+#### `fence-look` · age 8–16 (1973)
 
 *At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -4959,7 +5301,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *Through the fence you can see a strip of grass and the edge of a stand.*
   > *The noise from inside doesn't sound like people. It sounds like weather.*
 
-#### `gap-1986` · age 8–9 (1986)
+#### `gap-1986` · age 8–9 (1973)
 
 *With The usher · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -4981,7 +5323,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - On opening: the life remembers `wk:entry:caught`
   - Then: `gate-veteran`
 
-#### Dad with a kid · `gate-family` · age 8–9 (1986)
+#### Dad with a kid · `gate-family` · age 8–9 (1973)
 
 *At The ground · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5009,7 +5351,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *A dad and son queuing for the turnstile. The dad's holding two tickets and looking straight ahead.*
   > *You can't get a word out, and the queue moves.*
 
-#### `gate-seven` · age 8–16 (1986)
+#### `gate-seven` · age 8–16 (1973)
 
 *At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5019,7 +5361,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *Gate Seven. Dad stands there every Saturday, same spot, with Yaakov.*
   > *From here it looks a lot smaller than you imagined.*
 
-#### `gate-turnstile` · age 8–16 (1986)
+#### `gate-turnstile` · age 8–16 (1973)
 
 *At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5029,7 +5371,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *An iron turnstile, taller than you. Everyone who goes in pushes it once and it clanks.*
   > *Kids go through with a grown-up, under his arm. A steward watches and says nothing.*
 
-#### The Big Kids in the Alley · `gig-alley-coin-1986` · age 8–9 (1986)
+#### The Big Kids in the Alley · `gig-alley-coin-1986` · age 8–9 (1973)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5046,7 +5388,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Bet: one coins to get in. · about 10 min** `do` → the life remembers `wk:work:paid:1986`
   - **Not now.** `later`
 
-#### The Big Kids in the Alley · `gig-alley-coin-a6-radio` · age 8–9 (1986)
+#### The Big Kids in the Alley · `gig-alley-coin-a6-radio` · age 8–9 (1973)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5063,7 +5405,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Bet: one coins to get in. · about 10 min** `do` → the life remembers `wk:work:paid:a6-radio`
   - **Not now.** `later`
 
-#### The Big Kids in the Alley · `gig-alley-coin-a7-week` · age 8–9 (1986)
+#### The Big Kids in the Alley · `gig-alley-coin-a7-week` · age 8–9 (1973)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5080,7 +5422,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Bet: one coins to get in. · about 10 min** `do` → the life remembers `wk:work:paid:a7-week`
   - **Not now.** `later`
 
-#### The bin on the corner · `gig-bottles-round-1986` · age 8–9 (1986)
+#### The bin on the corner · `gig-bottles-round-1986` · age 8–9 (1973)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5097,7 +5439,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: go round the bins. Bottles. — up to 1 coin · about 25 min** `do` · mini-game “The window”
   - **Not now.** `later`
 
-#### The bin on the corner · `gig-bottles-round-a6-radio` · age 8–9 (1986)
+#### The bin on the corner · `gig-bottles-round-a6-radio` · age 8–9 (1973)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5114,7 +5456,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: go round the bins. Bottles. — up to 1 coin · about 25 min** `do` · mini-game “The window”
   - **Not now.** `later`
 
-#### The bin on the corner · `gig-bottles-round-a7-week` · age 8–9 (1986)
+#### The bin on the corner · `gig-bottles-round-a7-week` · age 8–9 (1973)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5131,7 +5473,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: go round the bins. Bottles. — up to 1 coin · about 25 min** `do` · mini-game “The window”
   - **Not now.** `later`
 
-#### The man on the corner · `gig-crates-allenby-1986` · age 8–9 (1986)
+#### The man on the corner · `gig-crates-allenby-1986` · age 8–9 (1973)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5148,7 +5490,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Take them in? I'm strong.” — up to 1 coin · about 45 min** `do` · mini-game “The first shift”
   - **Not now.** `later`
 
-#### The man on the corner · `gig-crates-allenby-a6-radio` · age 8–9 (1986)
+#### The man on the corner · `gig-crates-allenby-a6-radio` · age 8–9 (1973)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5165,7 +5507,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Take them in? I'm strong.” — up to 1 coin · about 45 min** `do` · mini-game “The first shift”
   - **Not now.** `later`
 
-#### The man on the corner · `gig-crates-allenby-a7-week` · age 8–9 (1986)
+#### The man on the corner · `gig-crates-allenby-a7-week` · age 8–9 (1973)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5182,7 +5524,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Take them in? I'm strong.” — up to 1 coin · about 45 min** `do` · mini-game “The first shift”
   - **Not now.** `later`
 
-#### Vangelis · `gig-crates-kiosk-1986` · age 8–9 (1986)
+#### Vangelis · `gig-crates-kiosk-1986` · age 8–9 (1973)
 
 *With Vangelis · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5199,7 +5541,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Got anything to sort? To carry?” — up to 1 coin · about 50 min** `do` → Vangelis: trust +1 · mini-game “The first shift”
   - **Not now.** `later`
 
-#### Vangelis · `gig-crates-kiosk-a6-radio` · age 8–9 (1986)
+#### Vangelis · `gig-crates-kiosk-a6-radio` · age 8–9 (1973)
 
 *With Vangelis · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5216,7 +5558,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Got anything to sort? To carry?” — up to 1 coin · about 50 min** `do` → Vangelis: trust +1 · mini-game “The first shift”
   - **Not now.** `later`
 
-#### Vangelis · `gig-crates-kiosk-a7-week` · age 8–9 (1986)
+#### Vangelis · `gig-crates-kiosk-a7-week` · age 8–9 (1973)
 
 *With Vangelis · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5233,7 +5575,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Got anything to sort? To carry?” — up to 1 coin · about 50 min** `do` → Vangelis: trust +1 · mini-game “The first shift”
   - **Not now.** `later`
 
-#### Vangelis · `gig-errands-rafi-1986` · age 8–9 (1986)
+#### Vangelis · `gig-errands-rafi-1986` · age 8–9 (1973)
 
 *With Vangelis · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5250,7 +5592,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “I know all the buildings. Give it here.” — up to 1 coin · about 45 min** `do` → Vangelis: trust +1 · mini-game “The route”
   - **Not now.** `later`
 
-#### Vangelis · `gig-errands-rafi-a6-radio` · age 8–9 (1986)
+#### Vangelis · `gig-errands-rafi-a6-radio` · age 8–9 (1973)
 
 *With Vangelis · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5267,7 +5609,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “I know all the buildings. Give it here.” — up to 1 coin · about 45 min** `do` → Vangelis: trust +1 · mini-game “The route”
   - **Not now.** `later`
 
-#### Vangelis · `gig-errands-rafi-a7-week` · age 8–9 (1986)
+#### Vangelis · `gig-errands-rafi-a7-week` · age 8–9 (1973)
 
 *With Vangelis · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5284,7 +5626,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “I know all the buildings. Give it here.” — up to 1 coin · about 45 min** `do` → Vangelis: trust +1 · mini-game “The route”
   - **Not now.** `later`
 
-#### The news stand · `gig-papers-round-1986` · age 8–9 (1986)
+#### The news stand · `gig-papers-round-1986` · age 8–9 (1973)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5301,7 +5643,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Can I deliver? I know all the buildings.” — up to 1 coin · about 45 min** `do` · mini-game “The loupe”
   - **Not now.** `later`
 
-#### The news stand · `gig-papers-round-a6-radio` · age 8–9 (1986)
+#### The news stand · `gig-papers-round-a6-radio` · age 8–9 (1973)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5318,7 +5660,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Can I deliver? I know all the buildings.” — up to 1 coin · about 45 min** `do` · mini-game “The loupe”
   - **Not now.** `later`
 
-#### The news stand · `gig-papers-round-a7-week` · age 8–9 (1986)
+#### The news stand · `gig-papers-round-a7-week` · age 8–9 (1973)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5335,7 +5677,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Can I deliver? I know all the buildings.” — up to 1 coin · about 45 min** `do` · mini-game “The loupe”
   - **Not now.** `later`
 
-#### The Big Kids on the Pitch · `gig-penalty-contest-1986` · age 8–9 (1986)
+#### The Big Kids on the Pitch · `gig-penalty-contest-1986` · age 8–9 (1973)
 
 *At The pitch · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5349,7 +5691,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Five kicks. No money — for the name.** `do`
   - **Not now.** `later`
 
-#### The Big Kids on the Pitch · `gig-penalty-contest-a6-radio` · age 8–9 (1986)
+#### The Big Kids on the Pitch · `gig-penalty-contest-a6-radio` · age 8–9 (1973)
 
 *At The pitch · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5363,7 +5705,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Five kicks. No money — for the name.** `do`
   - **Not now.** `later`
 
-#### The Big Kids on the Pitch · `gig-penalty-contest-a7-week` · age 8–9 (1986)
+#### The Big Kids on the Pitch · `gig-penalty-contest-a7-week` · age 8–9 (1973)
 
 *At The pitch · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5377,7 +5719,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Five kicks. No money — for the name.** `do`
   - **Not now.** `later`
 
-#### The Stall on the Way · `gig-seeds-route-1986` · age 8–9 (1986)
+#### The Stall on the Way · `gig-seeds-route-1986` · age 8–9 (1973)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5394,7 +5736,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: sell seeds to people walking to the match. — up to 1 coin · about 30 min** `do` · mini-game “The window”
   - **Not now.** `later`
 
-#### The Stall on the Way · `gig-seeds-route-a6-radio` · age 8–9 (1986)
+#### The Stall on the Way · `gig-seeds-route-a6-radio` · age 8–9 (1973)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5411,7 +5753,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: sell seeds to people walking to the match. — up to 1 coin · about 30 min** `do` · mini-game “The window”
   - **Not now.** `later`
 
-#### The Stall on the Way · `gig-seeds-route-a7-week` · age 8–9 (1986)
+#### The Stall on the Way · `gig-seeds-route-a7-week` · age 8–9 (1973)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5428,7 +5770,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: sell seeds to people walking to the match. — up to 1 coin · about 30 min** `do` · mini-game “The window”
   - **Not now.** `later`
 
-#### The neighbour from the third floor · `gig-shopping-neighbour-1986` · age 8–9 (1986)
+#### The neighbour from the third floor · `gig-shopping-neighbour-1986` · age 8–9 (1973)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5445,7 +5787,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Need a hand? That's heavy.” — up to 1 coin · about 20 min** `do` · mini-game “The route”
   - **Not now.** `later`
 
-#### The neighbour from the third floor · `gig-shopping-neighbour-a6-radio` · age 8–9 (1986)
+#### The neighbour from the third floor · `gig-shopping-neighbour-a6-radio` · age 8–9 (1973)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5462,7 +5804,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Need a hand? That's heavy.” — up to 1 coin · about 20 min** `do` · mini-game “The route”
   - **Not now.** `later`
 
-#### The neighbour from the third floor · `gig-shopping-neighbour-a7-week` · age 8–9 (1986)
+#### The neighbour from the third floor · `gig-shopping-neighbour-a7-week` · age 8–9 (1973)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5479,7 +5821,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Need a hand? That's heavy.” — up to 1 coin · about 20 min** `do` · mini-game “The route”
   - **Not now.** `later`
 
-#### Despina · `keren-street` · age 8–9 (1986)
+#### Despina · `keren-street` · age 8–9 (1973)
 
 *With Despina · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5497,7 +5839,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
     > *A red scarf, folded in four, inside your shirt.*
   - **Keep going.** `nothing`
 
-#### Despina · `keren-terrace` · age 8–9 (1986)
+#### Despina · `keren-terrace` · age 8–9 (1973)
 
 *With Despina · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5509,7 +5851,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *She says it like it's a downside. You hear it differently.*
   - On opening: reputation +1
 
-#### Dad · `kobi-a7` · age 8–9 (1986)
+#### Dad · `kobi-a7` · age 8–9 (1973)
 
 *With Dad · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5556,7 +5898,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - On opening: the life remembers `wk:a7:knows` · the life remembers `wk:a7:heard-radio`
   - Then: `kobi-a7`
 
-#### `look-class-board` · age 8–13 (1986)
+#### `look-class-board` · age 8–13 (1973)
 
 *At The ground · source THE WORKER `dialoguePanoramas` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5565,7 +5907,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *Chalk on a green board. She's writing something that'll be in the test, and you're writing something else.*
 
-#### `look-class-notebook` · age 8–13 (1986)
+#### `look-class-notebook` · age 8–13 (1973)
 
 *At The ground · source THE WORKER `dialoguePanoramas` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5574,7 +5916,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *A maths exercise book, and on the page there's no maths — there's a line-up with arrows. A note folded in four has landed on it.*
 
-#### `look-class-windows` · age 8–13 (1986)
+#### `look-class-windows` · age 8–13 (1973)
 
 *At The ground · source THE WORKER `dialoguePanoramas` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5583,7 +5925,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *The light comes in in stripes. Outside someone's bouncing a ball on tarmac, and you can hear every bounce from here.*
 
-#### `look-derby-cream` · age 8–13 (1986)
+#### `look-derby-cream` · age 8–13 (1973)
 
 *At The ground · source THE WORKER `dialoguePanoramas` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5592,7 +5934,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *It's full opposite too, and they're not singing — they're waiting. The air between the two stands is smoke, seeds and hot dogs.*
 
-#### `look-derby-stand` · age 8–13 (1986)
+#### `look-derby-stand` · age 8–13 (1973)
 
 *At The ground · source THE WORKER `dialoguePanoramas` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5601,7 +5943,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *The red wall moves. Not people — a wall. When it breathes, the roof breathes with it.*
 
-#### `look-gate-road` · age 8–13 (1986)
+#### `look-gate-road` · age 8–13 (1973)
 
 *At The ground · source THE WORKER `dialoguePanoramas` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5610,7 +5952,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *The road you came by. More people arriving. Nobody's going the other way.*
 
-#### `look-gate-tickets` · age 8–13 (1986)
+#### `look-gate-tickets` · age 8–13 (1973)
 
 *At The ground · source THE WORKER `dialoguePanoramas` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5619,7 +5961,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *Someone's hand holds two tickets up above the heads, as if that answers a question.*
 
-#### `look-kitchen-chair` · age 8–13 (1986)
+#### `look-kitchen-chair` · age 8–13 (1973)
 
 *At The ground · source THE WORKER `dialoguePanoramas` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5628,7 +5970,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *Dad's chair, pushed back. He's got up for a moment, and the pencil's lying on the table, on our line.*
 
-#### `look-kitchen-window` · age 8–13 (1986)
+#### `look-kitchen-window` · age 8–13 (1973)
 
 *At The ground · source THE WORKER `dialoguePanoramas` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5637,7 +5979,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *The shutter's half open. Up from the street comes someone else's radio, talking about exactly the same thing.*
 
-#### `look-morning-bag` · age 8–13 (1986)
+#### `look-morning-bag` · age 8–13 (1973)
 
 *At The ground · source THE WORKER `dialoguePanoramas` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5646,7 +5988,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *The bag's shut now, and the zip's caught on something soft. You don't open it to check.*
 
-#### `look-morning-shutter` · age 8–13 (1986)
+#### `look-morning-shutter` · age 8–13 (1973)
 
 *At The ground · source THE WORKER `dialoguePanoramas` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5655,7 +5997,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *Seven in the morning, white light through the slats. Sunday looks exactly like Sunday.*
 
-#### `look-morning-wall` · age 8–13 (1986)
+#### `look-morning-wall` · age 8–13 (1973)
 
 *At The ground · source THE WORKER `dialoguePanoramas` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5664,7 +6006,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *The wall by the door is full of tickets. Yesterday you added another one, and you don't remember when you found the time.*
 
-#### `look-reveal-lights` · age 8–13 (1986)
+#### `look-reveal-lights` · age 8–13 (1973)
 
 *At The ground · source THE WORKER `dialoguePanoramas` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5673,7 +6015,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *Four pylons taller than your building, and all of them off. This day will be over before it gets dark.*
 
-#### `look-reveal-pitch` · age 8–13 (1986)
+#### `look-reveal-pitch` · age 8–13 (1973)
 
 *At The ground · source THE WORKER `dialoguePanoramas` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5684,7 +6026,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *The grass is cut short, and nobody's stepped on it yet. Down there is where it'll happen.*
   - On opening: the life remembers `wk:looked:pitch`
 
-#### `look-reveal-terrace` · age 8–13 (1986)
+#### `look-reveal-terrace` · age 8–13 (1973)
 
 *At The ground · source THE WORKER `dialoguePanoramas` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5695,7 +6037,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *Dad's in there somewhere, among those backs. Or not.*
   - On opening: the life remembers `wk:looked:terrace`
 
-#### `look-reveal-tunnel` · age 8–13 (1986)
+#### `look-reveal-tunnel` · age 8–13 (1973)
 
 *At The ground · source THE WORKER `dialoguePanoramas` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5704,7 +6046,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *The darkness you came out of. It's cold in there, smells of wet concrete, and you've no intention of going back.*
 
-#### `look-terrace-pitch` · age 8–13 (1986)
+#### `look-terrace-pitch` · age 8–13 (1973)
 
 *At The ground · source THE WORKER `dialoguePanoramas` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5713,7 +6055,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *Between the backs you can see a strip of grass, and in it, sometimes, a ball.*
 
-#### `look-terrace-radio` · age 8–13 (1986)
+#### `look-terrace-radio` · age 8–13 (1973)
 
 *At The ground · source THE WORKER `dialoguePanoramas` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5722,7 +6064,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *Someone's pressing a transistor to his ear. Whatever he hears, everyone round him knows half a second later.*
 
-#### `look-terrace-scarves` · age 8–13 (1986)
+#### `look-terrace-scarves` · age 8–13 (1973)
 
 *At The ground · source THE WORKER `dialoguePanoramas` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5731,7 +6073,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *Scarves above the heads like washing on a line. It's hot, and nobody takes them off.*
 
-#### `look-uss-cream` · age 8–13 (1986)
+#### `look-uss-cream` · age 8–13 (1973)
 
 *At The ground · source THE WORKER `dialoguePanoramas` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5740,7 +6082,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *The stand opposite is lighter, and in the middle of it a block of dark seats someone replaced once. On match days it's full too.*
 
-#### `m00-hold` · age 8–13 (1986)
+#### `m00-hold` · age 8–13 (1973)
 
 *At The ground · source THE WORKER `dialogueMatch` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5752,7 +6094,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Watch the referee's arm. Where's the clock.** `clock` → the life remembers `wk:m00:clock`
   - **Sing. Give your mouth something to do.** `sing` → the life remembers `wk:m00:sang`
 
-#### `m00-stand` · age 8–13 (1986)
+#### `m00-stand` · age 8–13 (1973)
 
 *At The ground · source THE WORKER `dialogueMatch` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5763,7 +6105,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Whoever turned up. That's enough.** `someone` → the life remembers `wk:m00:someone`
   - **The fence. Nobody.** `fence` → the life remembers `wk:m00:fence`
 
-#### `m86-breath` · age 8–13 (1986)
+#### `m86-breath` · age 8–13 (1973)
 
 *At The ground · source THE WORKER `dialogueMatch` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5775,7 +6117,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Shout with everyone.** `shout` → the life remembers `wk:m86:shouted`
   - **Grab the hand of whoever's next to you.** `hand` → the life remembers `wk:m86:held`
 
-#### `m86-stand` · age 8–13 (1986)
+#### `m86-stand` · age 8–13 (1973)
 
 *At The ground · source THE WORKER `dialogueMatch` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5787,7 +6129,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **On the step, among the grown-ups.** `step` → the life remembers `wk:m86:step`
   - **Look for Dad.** `look` → the life remembers `wk:m86:looked`
 
-#### `m98-listen` · age 8–13 (1986)
+#### `m98-listen` · age 8–13 (1973)
 
 *At The ground · source THE WORKER `dialogueMatch` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5799,7 +6141,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Start a song. Make them stop asking.** `sing` → the life remembers `wk:m98:sang`
   - **Keep quiet. Watch the pitch.** `quiet` → the life remembers `wk:m98:quiet`
 
-#### `m98-where` · age 8–13 (1986)
+#### `m98-where` · age 8–13 (1973)
 
 *At The ground · source THE WORKER `dialogueMatch` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5811,7 +6153,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **On the transistor. That's where it's coming from.** `radio` → the life remembers `wk:m98:radio`
   - **Make room for him, so he can hear better.** `room` → the life remembers `wk:m98:room`
 
-#### `m99-behind` · age 8–13 (1986)
+#### `m99-behind` · age 8–13 (1973)
 
 *At The ground · source THE WORKER `dialogueMatch` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5823,7 +6165,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Stay put. Breathe.** `stay` → the life remembers `wk:m99:stayed`
   - **A hand on the silent one's shoulder.** `shoulder` → the life remembers `wk:m99:shoulder`
 
-#### `m99-scarf` · age 8–13 (1986)
+#### `m99-scarf` · age 8–13 (1973)
 
 *At The ground · source THE WORKER `dialogueMatch` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5835,7 +6177,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Join the song.** `song` → the life remembers `wk:m99:song`
   - **Look at the other end instead.** `watch` → the life remembers `wk:m99:watched`
 
-#### Kostas · `ofir-a7` · age 8–9 (1986)
+#### Kostas · `ofir-a7` · age 8–9 (1973)
 
 *With Kostas · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5848,7 +6190,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **“Depends on my dad.”** `dad` → the life remembers `wk:a7:knows`
     > *“Depends on Dad.” He said it in your voice and didn't laugh.*
 
-#### Maria · `rachel-a7` · age 8–9 (1986)
+#### Maria · `rachel-a7` · age 8–9 (1973)
 
 *With Maria · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5870,7 +6212,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 4** — when: always
   > **Maria:** “Next Saturday? Don't start with me. That's between you and your dad.”
 
-#### `radio-a6` · age 8–9 (1986)
+#### `radio-a6` · age 8–9 (1973)
 
 *At Home · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5896,7 +6238,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Take it to the window and look for signal.** `window` → the life remembers `wk:a6:on` · the life remembers `wk:a6:window` · mini-game “The platform”
     > *By the window there's a bit less crackle. A bit.*
 
-#### `route-conflict-of-interest` · age 8–12 (1986)
+#### `route-conflict-of-interest` · age 8–12 (1973)
 
 *At The corner · source THE WORKER `routes` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5910,7 +6252,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Carry on, and write who you are at the top of every column** `disclose_and_pay`
     > *Some readers stayed. Some stopped believing you, and that stays on the record.*
 
-#### `route-offer-CREATOR-apex` · age 8–12 (1986)
+#### `route-offer-CREATOR-apex` · age 8–12 (1973)
 
 *At The corner · source THE WORKER `routes` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5926,7 +6268,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 2** — when: always
   > *You've already settled that.*
 
-#### `route-offer-CREATOR-entry` · age 8–12 (1986)
+#### `route-offer-CREATOR-entry` · age 8–12 (1973)
 
 *At The corner · source THE WORKER `routes` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5942,7 +6284,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 2** — when: always
   > *You've already settled that.*
 
-#### `route-offer-CREATOR-practice` · age 8–12 (1986)
+#### `route-offer-CREATOR-practice` · age 8–12 (1973)
 
 *At The corner · source THE WORKER `routes` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5958,7 +6300,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 2** — when: always
   > *You've already settled that.*
 
-#### `route-offer-JOURNALIST-apex` · age 8–12 (1986)
+#### `route-offer-JOURNALIST-apex` · age 8–12 (1973)
 
 *At The corner · source THE WORKER `routes` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5974,7 +6316,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 2** — when: always
   > *You've already settled that.*
 
-#### `route-offer-JOURNALIST-entry` · age 8–12 (1986)
+#### `route-offer-JOURNALIST-entry` · age 8–12 (1973)
 
 *At The corner · source THE WORKER `routes` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -5990,7 +6332,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 2** — when: always
   > *You've already settled that.*
 
-#### `route-offer-JOURNALIST-practice` · age 8–12 (1986)
+#### `route-offer-JOURNALIST-practice` · age 8–12 (1973)
 
 *At The corner · source THE WORKER `routes` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6006,7 +6348,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 2** — when: always
   > *You've already settled that.*
 
-#### `route-offer-OWNER-apex` · age 8–12 (1986)
+#### `route-offer-OWNER-apex` · age 8–12 (1973)
 
 *At The corner · source THE WORKER `routes` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6022,7 +6364,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 2** — when: always
   > *You've already settled that.*
 
-#### `route-offer-OWNER-entry` · age 8–12 (1986)
+#### `route-offer-OWNER-entry` · age 8–12 (1973)
 
 *At The corner · source THE WORKER `routes` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6038,7 +6380,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 2** — when: always
   > *You've already settled that.*
 
-#### `route-offer-OWNER-practice` · age 8–12 (1986)
+#### `route-offer-OWNER-practice` · age 8–12 (1973)
 
 *At The corner · source THE WORKER `routes` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6054,7 +6396,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 2** — when: always
   > *You've already settled that.*
 
-#### `route-offer-TRAVELLER-apex` · age 8–12 (1986)
+#### `route-offer-TRAVELLER-apex` · age 8–12 (1973)
 
 *At The corner · source THE WORKER `routes` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6070,7 +6412,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 2** — when: always
   > *You've already settled that.*
 
-#### `route-offer-TRAVELLER-entry` · age 8–12 (1986)
+#### `route-offer-TRAVELLER-entry` · age 8–12 (1973)
 
 *At The corner · source THE WORKER `routes` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6086,7 +6428,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 2** — when: always
   > *You've already settled that.*
 
-#### `route-offer-TRAVELLER-practice` · age 8–12 (1986)
+#### `route-offer-TRAVELLER-practice` · age 8–12 (1973)
 
 *At The corner · source THE WORKER `routes` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6102,7 +6444,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 2** — when: always
   > *You've already settled that.*
 
-#### `route-offer-ULTRAS-apex` · age 8–12 (1986)
+#### `route-offer-ULTRAS-apex` · age 8–12 (1973)
 
 *At The corner · source THE WORKER `routes` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6118,7 +6460,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 2** — when: always
   > *You've already settled that.*
 
-#### `route-offer-ULTRAS-entry` · age 8–12 (1986)
+#### `route-offer-ULTRAS-entry` · age 8–12 (1973)
 
 *At The corner · source THE WORKER `routes` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6134,7 +6476,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 2** — when: always
   > *You've already settled that.*
 
-#### `route-offer-ULTRAS-practice` · age 8–12 (1986)
+#### `route-offer-ULTRAS-practice` · age 8–12 (1973)
 
 *At The corner · source THE WORKER `routes` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6150,7 +6492,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 2** — when: always
   > *You've already settled that.*
 
-#### `route-offer-USSISHKIN_FOUNDER-apex` · age 8–12 (1986)
+#### `route-offer-USSISHKIN_FOUNDER-apex` · age 8–12 (1973)
 
 *At The corner · source THE WORKER `routes` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6166,7 +6508,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 2** — when: always
   > *You've already settled that.*
 
-#### `route-offer-USSISHKIN_FOUNDER-entry` · age 8–12 (1986)
+#### `route-offer-USSISHKIN_FOUNDER-entry` · age 8–12 (1973)
 
 *At The corner · source THE WORKER `routes` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6182,7 +6524,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 2** — when: always
   > *You've already settled that.*
 
-#### `route-offer-USSISHKIN_FOUNDER-practice` · age 8–12 (1986)
+#### `route-offer-USSISHKIN_FOUNDER-practice` · age 8–12 (1973)
 
 *At The corner · source THE WORKER `routes` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6198,7 +6540,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 2** — when: always
   > *You've already settled that.*
 
-#### `route-word-gets-around` · age 8–12 (1986)
+#### `route-word-gets-around` · age 8–12 (1973)
 
 *At The corner · source THE WORKER `routes` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6212,7 +6554,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 2** — when: always
   > *Two people talking by the counter. Not about you.*
 
-#### `route-work-in-use` · age 8–12 (1986)
+#### `route-work-in-use` · age 8–12 (1973)
 
 *At The corner · source THE WORKER `routes` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6226,7 +6568,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 2** — when: always
   > *Ordinary noise.*
 
-#### The ticket man · `ticket-window` · age 8–9 (1986)
+#### The ticket man · `ticket-window` · age 8–9 (1973)
 
 *At The ground · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6245,7 +6587,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > **The cashier:** “Fifteen for a child.”
   > *You count in your pocket without taking your hand out. It's not enough, and counting again won't change that.*
 
-#### Vangelis · `vendor-cart-1986` · age 8–9 (1986)
+#### Vangelis · `vendor-cart-1986` · age 8–9 (1973)
 
 *With Vangelis · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6264,7 +6606,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *They sent you home. But the gate's still open.*
   - On opening: the life remembers `wk:entry:sent-home`
 
-#### The shopkeeper · `act-shop-order-after` · age 12–13 (1990)
+#### The shopkeeper · `act-shop-order-after` · age 12–13 (1977)
 
 *With The vendor · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6283,7 +6625,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 4** — when: always
   > **The vendor:** “That's not his season, mate. I'll fix it. Watch how.”
 
-#### The ticket clerk · `act-ticket-poll` · age 12–29 (1990)
+#### The ticket clerk · `act-ticket-poll` · age 12–29 (1977)
 
 *At The ground · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6298,7 +6640,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Answer** `answer`
   - **Not now.** `later`
 
-#### `allenby-cafe` · age 12–13 (1990)
+#### `allenby-cafe` · age 12–13 (1977)
 
 *At The corner · source THE WORKER `dialogueAllenby` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6312,7 +6654,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *A red awning, small tables, and chairs nobody's sat on yet today.*
   > *A waiter lines them up straight, and in five minutes someone will move one and ruin it for him.*
 
-#### The man on the corner · `allenby-records` · age 12–13 (1990)
+#### The man on the corner · `allenby-records` · age 12–13 (1977)
 
 *At The corner · source THE WORKER `dialogueAllenby` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6332,7 +6674,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > **The vendor:** “You again. Come in, the rail's at the back.”
   > *He wipes the counter with the same cloth he wipes records with, and that's probably not right.*
 
-#### `allenby-sign` · age 12–13 (1990)
+#### `allenby-sign` · age 12–13 (1977)
 
 *At The corner · source THE WORKER `dialogueAllenby` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6348,7 +6690,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *Three streets meet here and none of them is your street. This is the city, and it doesn't wait for you.*
   - On opening: the life remembers `wk:saw:allenby-sign`
 
-#### `allenby-window` · age 12–13 (1990)
+#### `allenby-window` · age 12–13 (1977)
 
 *At The corner · source THE WORKER `dialogueAllenby` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6362,7 +6704,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *The window's full row on row, and one bulb hangs in the middle throwing light back off the sleeves.*
   > *You press your nose to the glass. From inside someone looks back at you and doesn't tell you to move.*
 
-#### Pavlos · `amit-1990` · age 12–13 (1990)
+#### Pavlos · `amit-1990` · age 12–13 (1977)
 
 *With Pavlos · source THE WORKER `dialogue1990` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6378,7 +6720,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
     > *“From someone.” He said it just as sure. Now you know what that sureness is worth.*
   - **Let him count.** `let`
 
-#### `bed-1990` · age 12–14 (1990)
+#### `bed-1990` · age 12–14 (1977)
 
 *At The corner · source THE WORKER `dialogue1990` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6387,7 +6729,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *The bed. The poster above it changed hands a year ago, and its corners are already peeling from the damp.*
 
-#### `drawer-1990` · age 12–13 (1990)
+#### `drawer-1990` · age 12–13 (1977)
 
 *At The corner · source THE WORKER `dialogue1990` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6402,7 +6744,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
     > *The scarf*
   - **Leave it. Too hot today.** `leave`
 
-#### The fan shop · `fan-shop-1990` · age 12–13 (1990)
+#### The fan shop · `fan-shop-1990` · age 12–13 (1977)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6414,7 +6756,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Look at the rail** `rail`
   - **Hear about the order** `order` · then `gig-order-shop-1990`
 
-#### The Big Kids in the Alley · `gig-alley-coin-1990` · age 12–13 (1990)
+#### The Big Kids in the Alley · `gig-alley-coin-1990` · age 12–13 (1977)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6431,7 +6773,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Bet: one coins to get in. · about 10 min** `do` → the life remembers `wk:work:paid:1990`
   - **Not now.** `later`
 
-#### After the Whistle · `gig-bottles-ground-1990` · age 12–13 (1990)
+#### After the Whistle · `gig-bottles-ground-1990` · age 12–13 (1977)
 
 *At The ground · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6448,7 +6790,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: collect bottles before the cleaners do — up to 1 coin · about 30 min** `do` · mini-game “The window”
   - **Not now.** `later`
 
-#### The bin on the corner · `gig-bottles-round-1990` · age 12–13 (1990)
+#### The bin on the corner · `gig-bottles-round-1990` · age 12–13 (1977)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6465,7 +6807,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: go round the bins. Bottles. — up to 1 coin · about 25 min** `do` · mini-game “The window”
   - **Not now.** `later`
 
-#### The man on the corner · `gig-crates-allenby-1990` · age 12–13 (1990)
+#### The man on the corner · `gig-crates-allenby-1990` · age 12–13 (1977)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6482,7 +6824,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Take them in? I'm strong.” — up to 1 coin · about 45 min** `do` · mini-game “The first shift”
   - **Not now.** `later`
 
-#### Vangelis · `gig-crates-kiosk-1990` · age 12–13 (1990)
+#### Vangelis · `gig-crates-kiosk-1990` · age 12–13 (1977)
 
 *With Vangelis · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6499,7 +6841,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Got anything to sort? To carry?” — up to 1 coin · about 50 min** `do` → Vangelis: trust +1 · mini-game “The first shift”
   - **Not now.** `later`
 
-#### Vangelis · `gig-errands-rafi-1990` · age 12–13 (1990)
+#### Vangelis · `gig-errands-rafi-1990` · age 12–13 (1977)
 
 *With Vangelis · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6516,7 +6858,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “I know all the buildings. Give it here.” — up to 1 coin · about 45 min** `do` → Vangelis: trust +1 · mini-game “The route”
   - **Not now.** `later`
 
-#### The Lads in the Yard · `gig-lineup-yard-1990` · age 12–13 (1990)
+#### The Lads in the Yard · `gig-lineup-yard-1990` · age 12–13 (1977)
 
 *At School · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6533,7 +6875,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Bet: take the bet — up to 1 coin · about 15 min** `do`
   - **Not now.** `later`
 
-#### The news stand · `gig-papers-round-1990` · age 12–13 (1990)
+#### The news stand · `gig-papers-round-1990` · age 12–13 (1977)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6550,7 +6892,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Can I deliver? I know all the buildings.” — up to 1 coin · about 45 min** `do`
   - **Not now.** `later`
 
-#### The Big Kids on the Pitch · `gig-penalty-contest-1990` · age 12–13 (1990)
+#### The Big Kids on the Pitch · `gig-penalty-contest-1990` · age 12–13 (1977)
 
 *At The pitch · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6564,7 +6906,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Five kicks. No money — for the name.** `do`
   - **Not now.** `later`
 
-#### The Lads on the Pitch · `gig-rumble-pitch-1990` · age 12–13 (1990)
+#### The Lads on the Pitch · `gig-rumble-pitch-1990` · age 12–13 (1977)
 
 *At The pitch · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6581,7 +6923,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Bet: take the bet — up to 1 coin · about 30 min** `do`
   - **Not now.** `later`
 
-#### The Stall on the Way · `gig-seeds-route-1990` · age 12–13 (1990)
+#### The Stall on the Way · `gig-seeds-route-1990` · age 12–13 (1977)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6598,7 +6940,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: sell seeds to people walking to the match. — up to 1 coin · about 30 min** `do` · mini-game “The window”
   - **Not now.** `later`
 
-#### The Box of Scarves · `gig-sell-scarves-1990` · age 12–13 (1990)
+#### The Box of Scarves · `gig-sell-scarves-1990` · age 12–13 (1977)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6615,7 +6957,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: stand with the box before they go in. — up to 1 coin · about 40 min** `do` · mini-game “The window”
   - **Not now.** `later`
 
-#### The waiter · `gig-sweep-allenby-1990` · age 12–13 (1990)
+#### The waiter · `gig-sweep-allenby-1990` · age 12–13 (1977)
 
 *At The hall · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6632,7 +6974,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Sweep up before they get here?” — up to 1 coin · about 40 min** `do`
   - **Not now.** `later`
 
-#### The Car Park Under the Building · `gig-wash-cars-1990` · age 12–13 (1990)
+#### The Car Park Under the Building · `gig-wash-cars-1990` · age 12–13 (1977)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6649,7 +6991,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: wash two cars. Bucket, sponge, cash. — up to 1 coin · about 60 min** `do` · mini-game “The old shirt”
   - **Not now.** `later`
 
-#### Vangelis from the kiosk · `kiosk-man-1990` · age 12–13 (1990)
+#### Vangelis from the kiosk · `kiosk-man-1990` · age 12–13 (1977)
 
 *With Vangelis · source THE WORKER `dialogue1990` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6674,7 +7016,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *The first half's true. The second half is what everyone says, so it sounds like information.*
   - On opening: the life remembers `wk:rumor:home`
 
-#### Dad · `kobi-found-1990` · age 12–13 (1990)
+#### Dad · `kobi-found-1990` · age 12–13 (1977)
 
 *With Dad · source THE WORKER `dialogue1990` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6692,7 +7034,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *Home. On foot, together.*
   - On opening: the life remembers `wk:found:kobi` · Dad: fondness +1 · Dad: fondness +1 · reputation +1 · Dad remembers: 1990 found
 
-#### `net-half-1990` · age 12 (1990)
+#### `net-half-1990` · age 12 (1977)
 
 *At The corner · source THE WORKER `dialogue1990` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6705,7 +7047,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **No. Watch the terrace.** `watch` → the life remembers `wk:net:noted`
     > *The terrace does the sums for you. In different voices, with different scores.*
 
-#### Dad · `net-note-kobi-1990` · age 12 (1990)
+#### Dad · `net-note-kobi-1990` · age 12 (1977)
 
 *With Dad · source THE WORKER `dialogue1990` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6735,7 +7077,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 4** — when: always
   > **Dad:** “Finish it at home. Now watch the grass.”
 
-#### `phone-1990` · age 12–13 (1990)
+#### `phone-1990` · age 12–13 (1977)
 
 *With Kostas · source THE WORKER `dialogue1990` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6755,7 +7097,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 3** — when: always
   > *The phone's silent. At this hour everyone's already out on the street.*
 
-#### `photo-1990` · age 12–13 (1990)
+#### `photo-1990` · age 12–13 (1977)
 
 *At The corner · source THE WORKER `dialogue1990` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6765,7 +7107,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *The photo on the sideboard. You're five, on someone's shoulders, seeing mostly heads.*
   > *Today you can see over most heads. Not over Dad's.*
 
-#### `poster-1990` · age 12–13 (1990)
+#### `poster-1990` · age 12–13 (1977)
 
 *At The corner · source THE WORKER `dialogue1990` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6774,7 +7116,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *A notice on the post, stuck over a notice over a notice. “Final round”. Someone's written on it in marker: everyone.*
 
-#### `radio-table-1990` · age 12–13 (1990)
+#### `radio-table-1990` · age 12–13 (1977)
 
 *With Dad · source THE WORKER `dialogue1990` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6790,7 +7132,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > **Dad:** “Leave it. At four it'll start talking, and even then not about everything.”
   - On opening: the life remembers `wk:knows:radio` · the life remembers `proof:verified_report`
 
-#### Fan with a radio · `radio-walker-1990` · age 12–13 (1990)
+#### Fan with a radio · `radio-walker-1990` · age 12–13 (1977)
 
 *At The ground · source THE WORKER `dialogue1990` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6801,7 +7143,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > **A fan with a radio:** “Nothing's started yet, not here and not there. At four. Follow the reds, kid.”
   - On opening: the life remembers `wk:saw:radio-walker`
 
-#### `route-stream-1990` · age 12–13 (1990)
+#### `route-stream-1990` · age 12–13 (1977)
 
 *At The corner · source THE WORKER `dialogue1990` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6810,7 +7152,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *More red than any Saturday, and every third person has a transistor in his hand. People who don't usually come are coming today.*
 
-#### Steward · `steward-1990` · age 12 (1990)
+#### Steward · `steward-1990` · age 12 (1977)
 
 *With The usher · source THE WORKER `dialogue1990` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6838,7 +7180,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > **The usher:** “Ticket. No ticket — no gate. Today least of all.”
   > *He's not cruel. Today there are just more people than places, and he's not the one counting.*
 
-#### `table-1990` · age 12–13 (1990)
+#### `table-1990` · age 12–13 (1977)
 
 *At The corner · source THE WORKER `dialogue1990` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6860,7 +7202,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
     > *Dad: “Not sure.” You: “Sure.” He doesn't argue with you. That's worse.*
   - **Ask Dad.** `ask` · then `kobi-table-1990`
 
-#### The ticket man · `ticket-window-1990` · age 12–13 (1990)
+#### The ticket man · `ticket-window-1990` · age 12–13 (1977)
 
 *At The ground · source THE WORKER `dialogue1990` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6879,7 +7221,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > **The cashier:** “Thirty for a child. Today.”
   > *You count again, in your pocket, without taking your hand out. It doesn't get any bigger.*
 
-#### `uc-cart-1990` · age 12–13 (1990)
+#### `uc-cart-1990` · age 12–13 (1977)
 
 *At The corner · source THE WORKER `dialogue1990` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6895,7 +7237,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *A cart with a parasol. You haven't got a coins, and the vendor knows it before you open your mouth.*
   - On opening: the life remembers `wk:uc:cart`
 
-#### `uc-lanes-1990` · age 12–13 (1990)
+#### `uc-lanes-1990` · age 12–13 (1977)
 
 *At The corner · source THE WORKER `dialogue1990` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6906,7 +7248,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *You count it twice. More people than tickets.*
   - On opening: the life remembers `wk:uc:lanes`
 
-#### Maria · `uc-phone-1990` · age 12–13 (1990)
+#### Maria · `uc-phone-1990` · age 12–13 (1977)
 
 *With Maria · source THE WORKER `dialogue1990` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6937,7 +7279,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 4** — when: always
   > *You haven't got a token, and you haven't got a coins to buy one. The phone behind the post is waiting for someone else.*
 
-#### Vendor · `vendor-1990` · age 12–13 (1990)
+#### Vendor · `vendor-1990` · age 12–13 (1977)
 
 *At The corner · source THE WORKER `dialogue1990` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6952,7 +7294,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 2** — when: always
   > **A seller:** “No money, no seeds. The noise here's free, and there's plenty of it today.”
 
-#### Pavlos · `amit-yard` · age 13–14 (1991)
+#### Pavlos · `amit-yard` · age 13–14 (1978)
 
 *With Pavlos · source THE WORKER `dialogue1991` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6964,7 +7306,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *He explains it like an engineer. He's twelve and a half.*
   - On opening: the life remembers `wk:knows:early`
 
-#### `class-bag` · age 13–14 (1991)
+#### `class-bag` · age 13–14 (1978)
 
 *At The corner · source THE WORKER `dialogue1991` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6974,7 +7316,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *The bag between your feet. A maths book, a pencil case, and the end of a red scarf you shove back in every morning.*
   > *It always pokes out. You don't really try any more.*
 
-#### `class-window` · age 13–14 (1991)
+#### `class-window` · age 13–14 (1978)
 
 *At The corner · source THE WORKER `dialogue1991` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -6984,7 +7326,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *The windows are high, and from your seat you can only see sky and a corner of roof.*
   > *It's built like that on purpose. So you don't look outside.*
 
-#### `derby:chant` · age 13 (1991)
+#### `derby:chant` · age 13 (1978)
 
 *With Kostas · source THE WORKER `dialogue1991` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -7001,7 +7343,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
     > *You whisper to him. He repeats it after you far too loud. The old-timer raises an eyebrow and doesn't correct him.*
   - **Just clap.** `clap` → the life remembers `wk:chant:quiet`
 
-#### Kostas · `derby:friend` · age 13–14 (1991)
+#### Kostas · `derby:friend` · age 13–14 (1978)
 
 *With Kostas · source THE WORKER `dialogue1991` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -7017,7 +7359,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > **Kostas:** “Look at that. Look!”
   > *You don't get to see what. Everyone stands up at the same moment, you too, and you're shouting with everyone.*
 
-#### The fan shop · `fan-shop-1991` · age 13–14 (1991)
+#### The fan shop · `fan-shop-1991` · age 13–14 (1978)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -7029,7 +7371,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Look at the rail** `rail`
   - **Hear about the order** `order` · then `gig-order-shop-1991`
 
-#### The Big Kids in the Alley · `gig-alley-coin-1991` · age 13–14 (1991)
+#### The Big Kids in the Alley · `gig-alley-coin-1991` · age 13–14 (1978)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -7046,7 +7388,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Bet: one coins to get in. · about 10 min** `do` → the life remembers `wk:work:paid:1991`
   - **Not now.** `later`
 
-#### The Teacher · `gig-board-classroom-1991` · age 13–14 (1991)
+#### The Teacher · `gig-board-classroom-1991` · age 13–14 (1978)
 
 *With The teacher · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -7063,7 +7405,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: wipe the board, straighten chairs, clean the cloths. — up to 1 coin · about 15 min** `do` → The teacher: trust +1 · mini-game “Chalk on the table”
   - **Not now.** `later`
 
-#### After the Whistle · `gig-bottles-ground-1991` · age 13–14 (1991)
+#### After the Whistle · `gig-bottles-ground-1991` · age 13–14 (1978)
 
 *At The ground · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -7080,7 +7422,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: collect bottles before the cleaners do — up to 1 coin · about 30 min** `do` · mini-game “The window”
   - **Not now.** `later`
 
-#### The bin on the corner · `gig-bottles-round-1991` · age 13–14 (1991)
+#### The bin on the corner · `gig-bottles-round-1991` · age 13–14 (1978)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -7097,7 +7439,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: go round the bins. Bottles. — up to 1 coin · about 25 min** `do` · mini-game “The window”
   - **Not now.** `later`
 
-#### The Chairs at the End · `gig-chairs-end-1991` · age 13–14 (1991)
+#### The Chairs at the End · `gig-chairs-end-1991` · age 13–14 (1978)
 
 *At The hall · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -7116,7 +7458,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: banner first. Let them see it from the entrance. — up to 1 coin · about 35 min** `do-banner` → the life remembers `wk:chore:order` = banner · mini-game “The first shift”
   - **Not now.** `later`
 
-#### The man on the corner · `gig-crates-allenby-1991` · age 13–14 (1991)
+#### The man on the corner · `gig-crates-allenby-1991` · age 13–14 (1978)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -7133,7 +7475,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Take them in? I'm strong.” — up to 1 coin · about 45 min** `do` · mini-game “The first shift”
   - **Not now.** `later`
 
-#### Vangelis · `gig-crates-kiosk-1991` · age 13–14 (1991)
+#### Vangelis · `gig-crates-kiosk-1991` · age 13–14 (1978)
 
 *With Vangelis · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -7150,7 +7492,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Got anything to sort? To carry?” — up to 1 coin · about 50 min** `do` → Vangelis: trust +1 · mini-game “The first shift”
   - **Not now.** `later`
 
-#### Vangelis · `gig-errands-rafi-1991` · age 13–14 (1991)
+#### Vangelis · `gig-errands-rafi-1991` · age 13–14 (1978)
 
 *With Vangelis · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -7167,7 +7509,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “I know all the buildings. Give it here.” — up to 1 coin · about 45 min** `do` → Vangelis: trust +1 · mini-game “The route”
   - **Not now.** `later`
 
-#### The Free-Throw Line · `gig-hoops-contest-1991` · age 13–14 (1991)
+#### The Free-Throw Line · `gig-hoops-contest-1991` · age 13–14 (1978)
 
 *At The pitch · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -7181,7 +7523,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Five shots from the line. Sink them — king of the break.** `do`
   - **Not now.** `later`
 
-#### The Lads in the Yard · `gig-lineup-yard-1991` · age 13–14 (1991)
+#### The Lads in the Yard · `gig-lineup-yard-1991` · age 13–14 (1978)
 
 *At School · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -7198,7 +7540,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Bet: take the bet — up to 1 coin · about 15 min** `do`
   - **Not now.** `later`
 
-#### The news stand · `gig-papers-round-1991` · age 13–14 (1991)
+#### The news stand · `gig-papers-round-1991` · age 13–14 (1978)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -7215,7 +7557,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Can I deliver? I know all the buildings.” — up to 1 coin · about 45 min** `do`
   - **Not now.** `later`
 
-#### The Big Kids on the Pitch · `gig-penalty-contest-1991` · age 13–14 (1991)
+#### The Big Kids on the Pitch · `gig-penalty-contest-1991` · age 13–14 (1978)
 
 *At The pitch · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -7229,7 +7571,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Five kicks. No money — for the name.** `do`
   - **Not now.** `later`
 
-#### The Lads on the Pitch · `gig-rumble-pitch-1991` · age 13–14 (1991)
+#### The Lads on the Pitch · `gig-rumble-pitch-1991` · age 13–14 (1978)
 
 *At The pitch · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -7246,7 +7588,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Bet: take the bet — up to 1 coin · about 30 min** `do`
   - **Not now.** `later`
 
-#### The Stall on the Way · `gig-seeds-route-1991` · age 13–14 (1991)
+#### The Stall on the Way · `gig-seeds-route-1991` · age 13–14 (1978)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -7263,7 +7605,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: sell seeds to people walking to the match. — up to 1 coin · about 30 min** `do` · mini-game “The window”
   - **Not now.** `later`
 
-#### The Box of Scarves · `gig-sell-scarves-1991` · age 13–14 (1991)
+#### The Box of Scarves · `gig-sell-scarves-1991` · age 13–14 (1978)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -7280,7 +7622,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: stand with the box before they go in. — up to 1 coin · about 40 min** `do` · mini-game “The window”
   - **Not now.** `later`
 
-#### The waiter · `gig-sweep-allenby-1991` · age 13–14 (1991)
+#### The waiter · `gig-sweep-allenby-1991` · age 13–14 (1978)
 
 *At The hall · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -7297,7 +7639,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Sweep up before they get here?” — up to 1 coin · about 40 min** `do`
   - **Not now.** `later`
 
-#### The Car Park Under the Building · `gig-wash-cars-1991` · age 13–14 (1991)
+#### The Car Park Under the Building · `gig-wash-cars-1991` · age 13–14 (1978)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -7314,7 +7656,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: wash two cars. Bucket, sponge, cash. — up to 1 coin · about 60 min** `do` · mini-game “The old shirt”
   - **Not now.** `later`
 
-#### `hall-rail` · age 13–14 (1991)
+#### `hall-rail` · age 13–14 (1978)
 
 *At The corner · source THE WORKER `dialogue1991` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -7325,7 +7667,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *From here to the white line is less than a metre. Whoever slides over the line lands almost in your arms.*
   - On opening: reputation +1
 
-#### `hall-spot` · age 13–14 (1991)
+#### `hall-spot` · age 13–14 (1978)
 
 *At The corner · source THE WORKER `dialogue1991` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -7343,7 +7685,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 3** — when: always
   > *A concrete step, worn down in the middle by feet. Above you a tin roof that drips when it rains, and nobody moves because of it.*
 
-#### Vendor · `hall-vendor` · age 13–14 (1991)
+#### Vendor · `hall-vendor` · age 13–14 (1978)
 
 *At The corner · source THE WORKER `dialogue1991` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -7364,7 +7706,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > **A seller:** “No money, no nothing, kid. Standing next to it and smelling — that's free.”
   > *You stand next to it and smell.*
 
-#### `homework-1991` · age 13–14 (1991)
+#### `homework-1991` · age 13–14 (1978)
 
 *At The corner · source THE WORKER `dialogue1991` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -7383,7 +7725,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Write something that looks like answers.** `fake` → the life remembers `wk:hw:faked`
     > *Lines filled in neat handwriting. If nobody looks closely, it works.*
 
-#### Despina · `keren-class` · age 13–14 (1991)
+#### Despina · `keren-class` · age 13–14 (1978)
 
 *With Despina · source THE WORKER `dialogue1991` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -7404,7 +7746,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > **Despina:** “Stop moving. She's looking our way.”
   > *You freeze. She isn't looking. Despina laughs without a sound.*
 
-#### Despina · `keren-yard` · age 13–14 (1991)
+#### Despina · `keren-yard` · age 13–14 (1978)
 
 *With Despina · source THE WORKER `dialogue1991` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -7416,7 +7758,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > **Despina:** “I know.”
   > *She doesn't say it nastily. That's worse.*
 
-#### Dad · `kobi-1991` · age 13–14 (1991)
+#### Dad · `kobi-1991` · age 13–14 (1978)
 
 *With Dad · source THE WORKER `dialogue1991` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -7441,7 +7783,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > **Marios:** “It was something.”
   > **Dad:** “Then it was something.”
 
-#### `note-1991` · age 13–14 (1991)
+#### `note-1991` · age 13–14 (1978)
 
 *At The corner · source THE WORKER `dialogue1991` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -7470,7 +7812,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *A piece of paper folded in four on your desk. You didn't see who sent it.*
   - On opening: the life remembers `wk:note:read`
 
-#### Kostas · `ofir-afternoon-1991` · age 13–14 (1991)
+#### Kostas · `ofir-afternoon-1991` · age 13–14 (1978)
 
 *With Kostas · source THE WORKER `dialogue1991` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -7501,7 +7843,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *It's not really comforting, but it's something.*
   - On opening: Kostas: fondness +1
 
-#### Kostas · `ofir-yard` · age 13–14 (1991)
+#### Kostas · `ofir-yard` · age 13–14 (1978)
 
 *With Kostas · source THE WORKER `dialogue1991` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -7537,7 +7879,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > **Kostas:** “So that's it, sorted. Tonight.”
   - On opening: the life remembers `wk:plan:tonight`
 
-#### `street-night-1991` · age 13–14 (1991)
+#### `street-night-1991` · age 13–14 (1978)
 
 *At The corner · source THE WORKER `dialogue1991` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -7550,7 +7892,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 2** — when: always
   > *The street at night is shorter than the street by day. Exactly the same street.*
 
-#### The teacher · `teacher-1991` · age 13–14 (1991)
+#### The teacher · `teacher-1991` · age 13–14 (1978)
 
 *With The teacher · source THE WORKER `dialogue1991` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -7573,7 +7915,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > **The teacher:** “We're in the middle of a sentence.”
   > *Right. You're not.*
 
-#### Steward · `usher-night` · age 13–14 (1991)
+#### Steward · `usher-night` · age 13–14 (1978)
 
 *At The ground · source THE WORKER `dialogue1991` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -7593,7 +7935,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > **The usher:** “Get in early if you want to see anything. After that it's a wall of people.”
   - On opening: the life remembers `wk:knows:early`
 
-#### `uss-basket` · age 13–15 (1991)
+#### `uss-basket` · age 13–15 (1978)
 
 *At The hall · source THE WORKER `dialogueUssishkin` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -7604,7 +7946,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *Someone shoots. The ball goes in without touching the iron. He doesn't look to see if you saw.*
   - On opening: the life remembers `wk:uss:basket`
 
-#### `uss-queue` · age 13–14 (1991)
+#### `uss-queue` · age 13–14 (1978)
 
 *At The corner · source THE WORKER `dialogue1991` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -7616,7 +7958,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *You don't know his name. He knows yours. That's how it is here.*
   - On opening: reputation +1 · the life remembers `wk:uss:known`
 
-#### `uss-stand` · age 13–15 (1991)
+#### `uss-stand` · age 13–15 (1978)
 
 *At The hall · source THE WORKER `dialogueUssishkin` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -7632,7 +7974,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *They say teams come in here already ten down. Now there are only seats, and someone's forgotten a cap.*
   - On opening: the life remembers `wk:saw:stand`
 
-#### `uss-windows` · age 13–15 (1991)
+#### `uss-windows` · age 13–15 (1978)
 
 *At The hall · source THE WORKER `dialogueUssishkin` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -7648,7 +7990,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *Rust stains on the tin, and marks on the concrete below them. When it rains, whoever sits here gets soaked.*
   - On opening: the life remembers `wk:saw:windows`
 
-#### `yard-ball` · age 13–14 (1991)
+#### `yard-ball` · age 13–14 (1978)
 
 *At The corner · source THE WORKER `dialogue1991` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -7664,7 +8006,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
     > *One game. Then another. Then the bell, and you're sweating through the lesson.*
   - **Watch from the side.** `watch`
 
-#### Kostas · `act-friend-shirt` · age 15–22 (1993)
+#### Kostas · `act-friend-shirt` · age 15–22 (1980)
 
 *With Kostas · source THE WORKER `dialogueMissions` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -7685,7 +8027,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Take the shirt** `help`
   - **Not this time.** `later`
 
-#### `after-bus-1993` · age 15–16 (1993)
+#### `after-bus-1993` · age 15–16 (1980)
 
 *At The hall · source THE WORKER `chapter1993cup` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -7696,7 +8038,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - On opening: Ilias: fondness +1 · the life remembers `wk:after:group`
   - Then: `close-1993`
 
-#### `after-close` · age 15–16 (1993)
+#### `after-close` · age 15–16 (1980)
 
 *Reached only from another conversation (its `goto`) · source THE WORKER `chapter1993galil` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -7718,7 +8060,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *You walked home. Three of Ilias's sentences in your head, and one he didn't finish.*
   - On opening: the life remembers `wk:after:done` · the life remembers `wk:ending:after-close` = heard
 
-#### `after-efi` · age 15–16 (1993)
+#### `after-efi` · age 15–16 (1980)
 
 *Reached only from another conversation (its `goto`) · source THE WORKER `chapter1993galil` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -7762,7 +8104,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - On opening: Ilias: cooler
   - Then: `after-soko`
 
-#### Kostas · `after-ofir-1993` · age 15–16 (1993)
+#### Kostas · `after-ofir-1993` · age 15–16 (1980)
 
 *With Kostas · source THE WORKER `chapter1993cup` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -7773,7 +8115,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - On opening: Kostas: fondness +1 · the life remembers `wk:after:ofir`
   - Then: `close-1993`
 
-#### `after-soko` · age 15–16 (1993)
+#### `after-soko` · age 15–16 (1980)
 
 *Reached only from another conversation (its `goto`) · source THE WORKER `chapter1993galil` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -7788,7 +8130,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Why does it matter what really happened?** `why` → Loukas: fondness +1 · then `after-close`
     > *“Because the defeat's real. The cup's real. Forget one, and you'll forget both.”*
 
-#### Pavlos · `amit-1993` · age 15–16 (1993)
+#### Pavlos · `amit-1993` · age 15–16 (1980)
 
 *With Pavlos · source THE WORKER `chapter1993cup` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -7800,7 +8142,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > **Marios:** “Thanks, Pavlos.”
   > **Pavlos:** “I'm just saying.”
 
-#### `bs-papers-1993` · age 15–16 (1993)
+#### `bs-papers-1993` · age 15–16 (1980)
 
 *At The hall · source THE WORKER `chapter1993cup` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -7817,7 +8159,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *The evening papers on the stand. You haven't got a spare coins, and you know exactly why.*
   - On opening: the life remembers `wk:bs:papers`
 
-#### `bs-phone-1993` · age 15–16 (1993)
+#### `bs-phone-1993` · age 15–16 (1980)
 
 *At The hall · source THE WORKER `chapter1993cup` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -7831,7 +8173,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
     > *“At Ilias's. Fine.” She didn't ask anything else. That was worse than if she had.*
   - **(Pick up and put it down. Later.)** `hang` → the life remembers `wk:bs:phone` · the life remembers `wk:life:1993:call` = none
 
-#### `close-1993` · age 15–16 (1993)
+#### `close-1993` · age 15–16 (1980)
 
 *Reached only from another conversation (its `goto`) · source THE WORKER `chapter1993cup` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -7874,7 +8216,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *You got off at the corner and walked the rest alone. An open window, a radio on a balcony, someone laughing on the second floor. The street heard. You were there.*
   - On opening: the life remembers `wk:walked:home` · the life remembers `wk:ending:close-1993` = inside
 
-#### Ilias · `efi-galil` · age 15–16 (1993)
+#### Ilias · `efi-galil` · age 15–16 (1980)
 
 *With Ilias · source THE WORKER `chapter1993galil` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -7893,7 +8235,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 4** — when: always
   > **Ilias:** “First to three wins. And we're at home first. What could happen.”
 
-#### The fan shop · `fan-shop-1993-cup` · age 15–16 (1993)
+#### The fan shop · `fan-shop-1993-cup` · age 15–16 (1980)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -7905,7 +8247,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Look at the rail** `rail`
   - **Hear about the order** `order` · then `gig-order-shop-1993-cup`
 
-#### The fan shop · `fan-shop-1993-galil` · age 15–16 (1993)
+#### The fan shop · `fan-shop-1993-galil` · age 15–16 (1980)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -7917,7 +8259,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Look at the rail** `rail`
   - **Hear about the order** `order` · then `gig-order-shop-1993-galil`
 
-#### `g2-end` · age 15–16 (1993)
+#### `g2-end` · age 15–16 (1980)
 
 *Reached only from another conversation (its `goto`) · source THE WORKER `chapter1993galil` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -7933,7 +8275,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > **Marios:** “I'm going on Sunday.”
   > **Dad:** “Good.”
 
-#### `g2-radio` · age 15–16 (1993)
+#### `g2-radio` · age 15–16 (1980)
 
 *With Dad · source THE WORKER `chapter1993galil` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -7949,7 +8291,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Run to the phone. Ilias.** `call` → the life remembers `wk:g2:phone` · Ilias: fondness +1 · then `g2-end`
   - **Turn it off. Can't take it.** `off` → the life remembers `wk:g2:off` · then `g2-end`
 
-#### `g2-radio-on` · age 15–16 (1993)
+#### `g2-radio-on` · age 15–16 (1980)
 
 *At The corner · source THE WORKER `chapter1993galil` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -7960,7 +8302,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Stay. Homework, and Dad by the radio.** `home` → the life remembers `wk:g2:chose` · the life remembers `wk:g2:home` · Dad: fondness +1
   - **Not yet.** `later`
 
-#### `g4-bus-home` · age 15–16 (1993)
+#### `g4-bus-home` · age 15–16 (1980)
 
 *Reached only from another conversation (its `goto`) · source THE WORKER `chapter1993galil` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -7970,7 +8312,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *The bus back. Quiet as a classroom in an exam.*
   - Then: `g4-unsolved`
 
-#### `g4-done` · age 15–16 (1993)
+#### `g4-done` · age 15–16 (1980)
 
 *Reached only from another conversation (its `goto`) · source THE WORKER `chapter1993galil` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -7980,7 +8322,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *The cup was real. And so was this. One doesn't wipe out the other, but tonight they're both sitting on your chest together.*
   - Then: `g4-cut`
 
-#### Kostas · `g4-ofir` · age 15–16 (1993)
+#### Kostas · `g4-ofir` · age 15–16 (1980)
 
 *With Kostas · source THE WORKER `chapter1993galil` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -7995,7 +8337,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Thirty coins. We're going.** `car` (only when holds at least 2 coins) → -2 coins · the life remembers `wk:g4:decided` · the life remembers `wk:g4:car` · Kostas: fondness +1 · then `g4-car`
   - **Not this time.** `no`
 
-#### Ilias · `g4-p-efi` · age 15–16 (1993)
+#### Ilias · `g4-p-efi` · age 15–16 (1980)
 
 *With Ilias · source THE WORKER `chapter1993galil` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8009,7 +8351,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - On opening: Ilias: fondness +1 · Ilias: trust +1 · Ilias remembers: sat with me north
   - Then: `g4-three`
 
-#### `g4-radio` · age 15–16 (1993)
+#### `g4-radio` · age 15–16 (1980)
 
 *At The corner · source THE WORKER `chapter1993galil` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8023,7 +8365,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Stay. Listen.** `radio` → the life remembers `wk:g4:decided` · the life remembers `wk:went:galil-radio` · then `g4-radio-night`
   - **Not yet.** `not-yet`
 
-#### `g4-radio-night` · age 15–16 (1993)
+#### `g4-radio-night` · age 15–16 (1980)
 
 *Reached only from another conversation (its `goto`) · source THE WORKER `chapter1993galil` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8035,7 +8377,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *Then the silence. The long one. The commentator took one breath, and said it.*
   - Then: `g4-done`
 
-#### The Big Kids in the Alley · `gig-alley-coin-1993-cup` · age 15–16 (1993)
+#### The Big Kids in the Alley · `gig-alley-coin-1993-cup` · age 15–16 (1980)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8052,7 +8394,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Bet: one coins to get in. · about 10 min** `do` → the life remembers `wk:work:paid:1993-cup`
   - **Not now.** `later`
 
-#### The Big Kids in the Alley · `gig-alley-coin-1993-galil` · age 15–16 (1993)
+#### The Big Kids in the Alley · `gig-alley-coin-1993-galil` · age 15–16 (1980)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8069,7 +8411,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Bet: one coins to get in. · about 10 min** `do` → the life remembers `wk:work:paid:1993-galil`
   - **Not now.** `later`
 
-#### The Teacher · `gig-board-classroom-1993-cup` · age 15–16 (1993)
+#### The Teacher · `gig-board-classroom-1993-cup` · age 15–16 (1980)
 
 *With The teacher · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8086,7 +8428,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: wipe the board, straighten chairs, clean the cloths. — up to 1 coin · about 15 min** `do` → The teacher: trust +1 · mini-game “Chalk on the table”
   - **Not now.** `later`
 
-#### The Teacher · `gig-board-classroom-1993-galil` · age 15–16 (1993)
+#### The Teacher · `gig-board-classroom-1993-galil` · age 15–16 (1980)
 
 *With The teacher · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8103,7 +8445,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: wipe the board, straighten chairs, clean the cloths. — up to 1 coin · about 15 min** `do` → The teacher: trust +1 · mini-game “Chalk on the table”
   - **Not now.** `later`
 
-#### After the Whistle · `gig-bottles-ground-1993-cup` · age 15–16 (1993)
+#### After the Whistle · `gig-bottles-ground-1993-cup` · age 15–16 (1980)
 
 *At The ground · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8120,7 +8462,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: collect bottles before the cleaners do — up to 1 coin · about 30 min** `do` · mini-game “The window”
   - **Not now.** `later`
 
-#### After the Whistle · `gig-bottles-ground-1993-galil` · age 15–16 (1993)
+#### After the Whistle · `gig-bottles-ground-1993-galil` · age 15–16 (1980)
 
 *At The ground · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8137,7 +8479,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: collect bottles before the cleaners do — up to 1 coin · about 30 min** `do` · mini-game “The window”
   - **Not now.** `later`
 
-#### The bin on the corner · `gig-bottles-round-1993-cup` · age 15–16 (1993)
+#### The bin on the corner · `gig-bottles-round-1993-cup` · age 15–16 (1980)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8154,7 +8496,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: go round the bins. Bottles. — up to 1 coin · about 25 min** `do` · mini-game “The window”
   - **Not now.** `later`
 
-#### The Chairs at the End · `gig-chairs-end-1993-cup` · age 15–16 (1993)
+#### The Chairs at the End · `gig-chairs-end-1993-cup` · age 15–16 (1980)
 
 *At The hall · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8173,7 +8515,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: banner first. Let them see it from the entrance. — up to 1 coin · about 35 min** `do-banner` → the life remembers `wk:chore:order` = banner · mini-game “The first shift”
   - **Not now.** `later`
 
-#### The Chairs at the End · `gig-chairs-end-1993-galil` · age 15–16 (1993)
+#### The Chairs at the End · `gig-chairs-end-1993-galil` · age 15–16 (1980)
 
 *At The hall · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8192,7 +8534,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: banner first. Let them see it from the entrance. — up to 1 coin · about 35 min** `do-banner` → the life remembers `wk:chore:order` = banner · mini-game “The first shift”
   - **Not now.** `later`
 
-#### The man on the corner · `gig-crates-allenby-1993-cup` · age 15–16 (1993)
+#### The man on the corner · `gig-crates-allenby-1993-cup` · age 15–16 (1980)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8209,7 +8551,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Take them in? I'm strong.” — up to 1 coin · about 45 min** `do` · mini-game “The first shift”
   - **Not now.** `later`
 
-#### The man on the corner · `gig-crates-allenby-1993-galil` · age 15–16 (1993)
+#### The man on the corner · `gig-crates-allenby-1993-galil` · age 15–16 (1980)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8226,7 +8568,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Take them in? I'm strong.” — up to 1 coin · about 45 min** `do` · mini-game “The first shift”
   - **Not now.** `later`
 
-#### Vangelis · `gig-crates-kiosk-1993-cup` · age 15–16 (1993)
+#### Vangelis · `gig-crates-kiosk-1993-cup` · age 15–16 (1980)
 
 *With Vangelis · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8243,7 +8585,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Got anything to sort? To carry?” — up to 1 coin · about 50 min** `do` → Vangelis: trust +1 · mini-game “The first shift”
   - **Not now.** `later`
 
-#### Vangelis · `gig-crates-kiosk-1993-galil` · age 15–16 (1993)
+#### Vangelis · `gig-crates-kiosk-1993-galil` · age 15–16 (1980)
 
 *With Vangelis · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8260,7 +8602,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Got anything to sort? To carry?” — up to 1 coin · about 50 min** `do` → Vangelis: trust +1 · mini-game “The first shift”
   - **Not now.** `later`
 
-#### Vangelis · `gig-errands-rafi-1993-cup` · age 15–16 (1993)
+#### Vangelis · `gig-errands-rafi-1993-cup` · age 15–16 (1980)
 
 *With Vangelis · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8277,7 +8619,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “I know all the buildings. Give it here.” — up to 1 coin · about 45 min** `do` → Vangelis: trust +1 · mini-game “The route”
   - **Not now.** `later`
 
-#### Vangelis · `gig-errands-rafi-1993-galil` · age 15–16 (1993)
+#### Vangelis · `gig-errands-rafi-1993-galil` · age 15–16 (1980)
 
 *With Vangelis · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8294,7 +8636,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “I know all the buildings. Give it here.” — up to 1 coin · about 45 min** `do` → Vangelis: trust +1 · mini-game “The route”
   - **Not now.** `later`
 
-#### Mum · `gig-kitchen-help-1993-cup` · age 15–16 (1993)
+#### Mum · `gig-kitchen-help-1993-cup` · age 15–16 (1980)
 
 *With Maria · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8311,7 +8653,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: peel, wash, tidy. It's not a wage — it's a thank-you. — up to 1 coin · about 25 min** `do` → Maria: trust +1 · mini-game “Rolled cuffs”
   - **Not now.** `later`
 
-#### Mum · `gig-kitchen-help-1993-galil` · age 15–16 (1993)
+#### Mum · `gig-kitchen-help-1993-galil` · age 15–16 (1980)
 
 *With Maria · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8328,7 +8670,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: peel, wash, tidy. It's not a wage — it's a thank-you. — up to 1 coin · about 25 min** `do` → Maria: trust +1 · mini-game “Rolled cuffs”
   - **Not now.** `later`
 
-#### The Lads in the Yard · `gig-lineup-yard-1993-cup` · age 15–16 (1993)
+#### The Lads in the Yard · `gig-lineup-yard-1993-cup` · age 15–16 (1980)
 
 *At School · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8345,7 +8687,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Bet: take the bet — up to 1 coin · about 15 min** `do`
   - **Not now.** `later`
 
-#### The Lads in the Yard · `gig-lineup-yard-1993-galil` · age 15–16 (1993)
+#### The Lads in the Yard · `gig-lineup-yard-1993-galil` · age 15–16 (1980)
 
 *At School · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8362,7 +8704,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Bet: take the bet — up to 1 coin · about 15 min** `do`
   - **Not now.** `later`
 
-#### The news stand · `gig-papers-round-1993-cup` · age 15–16 (1993)
+#### The news stand · `gig-papers-round-1993-cup` · age 15–16 (1980)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8379,7 +8721,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Can I deliver? I know all the buildings.” — up to 1 coin · about 45 min** `do`
   - **Not now.** `later`
 
-#### The news stand · `gig-papers-round-1993-galil` · age 15–16 (1993)
+#### The news stand · `gig-papers-round-1993-galil` · age 15–16 (1980)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8396,7 +8738,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Can I deliver? I know all the buildings.” — up to 1 coin · about 45 min** `do`
   - **Not now.** `later`
 
-#### The Big Kids on the Pitch · `gig-penalty-contest-1993-cup` · age 15–16 (1993)
+#### The Big Kids on the Pitch · `gig-penalty-contest-1993-cup` · age 15–16 (1980)
 
 *At The pitch · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8410,7 +8752,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Five kicks. No money — for the name.** `do`
   - **Not now.** `later`
 
-#### The Big Kids on the Pitch · `gig-penalty-contest-1993-galil` · age 15–16 (1993)
+#### The Big Kids on the Pitch · `gig-penalty-contest-1993-galil` · age 15–16 (1980)
 
 *At The pitch · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8424,7 +8766,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Five kicks. No money — for the name.** `do`
   - **Not now.** `later`
 
-#### The Lads on the Pitch · `gig-rumble-pitch-1993-cup` · age 15–16 (1993)
+#### The Lads on the Pitch · `gig-rumble-pitch-1993-cup` · age 15–16 (1980)
 
 *At The pitch · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8441,7 +8783,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Bet: take the bet — up to 1 coin · about 30 min** `do`
   - **Not now.** `later`
 
-#### The Lads on the Pitch · `gig-rumble-pitch-1993-galil` · age 15–16 (1993)
+#### The Lads on the Pitch · `gig-rumble-pitch-1993-galil` · age 15–16 (1980)
 
 *At The pitch · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8458,7 +8800,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Bet: take the bet — up to 1 coin · about 30 min** `do`
   - **Not now.** `later`
 
-#### The Stall on the Way · `gig-seeds-route-1993-cup` · age 15–16 (1993)
+#### The Stall on the Way · `gig-seeds-route-1993-cup` · age 15–16 (1980)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8475,7 +8817,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: sell seeds to people walking to the match. — up to 1 coin · about 30 min** `do` · mini-game “The window”
   - **Not now.** `later`
 
-#### The Stall on the Way · `gig-seeds-route-1993-galil` · age 15–16 (1993)
+#### The Stall on the Way · `gig-seeds-route-1993-galil` · age 15–16 (1980)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8492,7 +8834,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: sell seeds to people walking to the match. — up to 1 coin · about 30 min** `do` · mini-game “The window”
   - **Not now.** `later`
 
-#### The Box of Scarves · `gig-sell-scarves-1993-cup` · age 15–16 (1993)
+#### The Box of Scarves · `gig-sell-scarves-1993-cup` · age 15–16 (1980)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8509,7 +8851,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: stand with the box before they go in. — up to 1 coin · about 40 min** `do` · mini-game “The window”
   - **Not now.** `later`
 
-#### The Box of Scarves · `gig-sell-scarves-1993-galil` · age 15–16 (1993)
+#### The Box of Scarves · `gig-sell-scarves-1993-galil` · age 15–16 (1980)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8526,7 +8868,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: stand with the box before they go in. — up to 1 coin · about 40 min** `do` · mini-game “The window”
   - **Not now.** `later`
 
-#### The waiter · `gig-sweep-allenby-1993-cup` · age 15–16 (1993)
+#### The waiter · `gig-sweep-allenby-1993-cup` · age 15–16 (1980)
 
 *At The hall · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8543,7 +8885,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Sweep up before they get here?” — up to 1 coin · about 40 min** `do`
   - **Not now.** `later`
 
-#### The waiter · `gig-sweep-allenby-1993-galil` · age 15–16 (1993)
+#### The waiter · `gig-sweep-allenby-1993-galil` · age 15–16 (1980)
 
 *At The hall · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8560,7 +8902,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Sweep up before they get here?” — up to 1 coin · about 40 min** `do`
   - **Not now.** `later`
 
-#### The doorman · `gig-sweep-hall-1993-cup` · age 15–16 (1993)
+#### The doorman · `gig-sweep-hall-1993-cup` · age 15–16 (1980)
 
 *At The pitch · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8577,7 +8919,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Can I clean? After the game.” — up to 1 coin · about 70 min** `do` → The usher: trust +1 · mini-game “The counter”
   - **Not now.** `later`
 
-#### The doorman · `gig-sweep-hall-1993-galil` · age 15–16 (1993)
+#### The doorman · `gig-sweep-hall-1993-galil` · age 15–16 (1980)
 
 *At The pitch · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8594,7 +8936,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Can I clean? After the game.” — up to 1 coin · about 70 min** `do` → The usher: trust +1 · mini-game “The counter”
   - **Not now.** `later`
 
-#### The Car Park Under the Building · `gig-wash-cars-1993-cup` · age 15–16 (1993)
+#### The Car Park Under the Building · `gig-wash-cars-1993-cup` · age 15–16 (1980)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8611,7 +8953,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: wash two cars. Bucket, sponge, cash. — up to 1 coin · about 60 min** `do` · mini-game “The old shirt”
   - **Not now.** `later`
 
-#### The Car Park Under the Building · `gig-wash-cars-1993-galil` · age 15–16 (1993)
+#### The Car Park Under the Building · `gig-wash-cars-1993-galil` · age 15–16 (1980)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8628,7 +8970,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: wash two cars. Bucket, sponge, cash. — up to 1 coin · about 60 min** `do` · mini-game “The old shirt”
   - **Not now.** `later`
 
-#### Dad · `kobi-1993` · age 15–16 (1993)
+#### Dad · `kobi-1993` · age 15–16 (1980)
 
 *With Dad · source THE WORKER `chapter1993cup` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8648,7 +8990,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **I don't know yet.** `dont-know`
     > *“Then go and find out,” he said, and went back to the paper.*
 
-#### `redbox` · age 15–16 (1993)
+#### `redbox` · age 15–16 (1980)
 
 *At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8659,7 +9001,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Open the box** `open` → the life remembers `wk:open:redbox`
   - **Leave it shut** `shut`
 
-#### `ride-1993-window` · age 15–16 (1993)
+#### `ride-1993-window` · age 15–16 (1980)
 
 *Reached only from another conversation (its `goto`) · source THE WORKER `chapter1993cup` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8680,7 +9022,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *Behind one building and another: a white arena, huge, lights on every side. Ilias presses his forehead to the glass like a kid, and you're next to him, like a kid.*
   - Then: `hall-1993`
 
-#### `tv-1993` · age 15–16 (1993)
+#### `tv-1993` · age 15–16 (1980)
 
 *At The hall · source THE WORKER `chapter1993cup` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8692,7 +9034,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 2** — when: always
   > *The telly. Tonight one of the channels will show the arena, and whoever stays here will see it small, white and flickering.*
 
-#### `tv-final-1993` · age 15–16 (1993)
+#### `tv-final-1993` · age 15–16 (1980)
 
 *With Dad · source THE WORKER `chapter1993cup` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8708,7 +9050,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Get up next to him.** `stand` → Dad: fondness +1 · Dad remembers: stood by tv
   - **Stay in the chair. Don't move. So nothing happens.** `sit`
 
-#### Pavlos · `amit-sinai` · age 17–18 (1995)
+#### Pavlos · `amit-sinai` · age 17–18 (1982)
 
 *With Pavlos · source THE WORKER `chapter1995sinai` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8717,7 +9059,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > **Pavlos:** “I'm not saying anything. The paper's saying it. Read it yourself, it's more convincing.”
 
-#### The fan shop · `fan-shop-1995-sinai` · age 17–18 (1995)
+#### The fan shop · `fan-shop-1995-sinai` · age 17–18 (1982)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8729,7 +9071,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Look at the rail** `rail`
   - **Hear about the order** `order` · then `gig-order-shop-1995-sinai`
 
-#### The Big Kids in the Alley · `gig-alley-coin-1995-sinai` · age 17–18 (1995)
+#### The Big Kids in the Alley · `gig-alley-coin-1995-sinai` · age 17–18 (1982)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8746,7 +9088,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Bet: one coins to get in. · about 10 min** `do` → the life remembers `wk:work:paid:1995-sinai`
   - **Not now.** `later`
 
-#### The Teacher · `gig-board-classroom-1995-sinai` · age 17–18 (1995)
+#### The Teacher · `gig-board-classroom-1995-sinai` · age 17–18 (1982)
 
 *With The teacher · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8763,7 +9105,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: wipe the board, straighten chairs, clean the cloths. — up to 1 coin · about 15 min** `do` → The teacher: trust +1 · mini-game “Chalk on the table”
   - **Not now.** `later`
 
-#### After the Whistle · `gig-bottles-ground-1995-sinai` · age 17–18 (1995)
+#### After the Whistle · `gig-bottles-ground-1995-sinai` · age 17–18 (1982)
 
 *At The ground · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8780,7 +9122,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: collect bottles before the cleaners do — up to 1 coin · about 30 min** `do` · mini-game “The window”
   - **Not now.** `later`
 
-#### The Chairs at the End · `gig-chairs-end-1995-sinai` · age 17–18 (1995)
+#### The Chairs at the End · `gig-chairs-end-1995-sinai` · age 17–18 (1982)
 
 *At The hall · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8799,7 +9141,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: banner first. Let them see it from the entrance. — up to 1 coin · about 35 min** `do-banner` → the life remembers `wk:chore:order` = banner · mini-game “The first shift”
   - **Not now.** `later`
 
-#### The man on the corner · `gig-crates-allenby-1995-sinai` · age 17–18 (1995)
+#### The man on the corner · `gig-crates-allenby-1995-sinai` · age 17–18 (1982)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8816,7 +9158,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Take them in? I'm strong.” — up to 1 coin · about 45 min** `do` · mini-game “The first shift”
   - **Not now.** `later`
 
-#### Vangelis · `gig-crates-kiosk-1995-sinai` · age 17–18 (1995)
+#### Vangelis · `gig-crates-kiosk-1995-sinai` · age 17–18 (1982)
 
 *With Vangelis · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8833,7 +9175,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Got anything to sort? To carry?” — up to 1 coin · about 50 min** `do` → Vangelis: trust +1 · mini-game “The first shift”
   - **Not now.** `later`
 
-#### Vangelis · `gig-errands-rafi-1995-sinai` · age 17–18 (1995)
+#### Vangelis · `gig-errands-rafi-1995-sinai` · age 17–18 (1982)
 
 *With Vangelis · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8850,7 +9192,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “I know all the buildings. Give it here.” — up to 1 coin · about 45 min** `do` → Vangelis: trust +1 · mini-game “The route”
   - **Not now.** `later`
 
-#### Mum · `gig-kitchen-help-1995-sinai` · age 17–18 (1995)
+#### Mum · `gig-kitchen-help-1995-sinai` · age 17–18 (1982)
 
 *With Maria · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8867,7 +9209,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: peel, wash, tidy. It's not a wage — it's a thank-you. — up to 1 coin · about 25 min** `do` → Maria: trust +1 · mini-game “Rolled cuffs”
   - **Not now.** `later`
 
-#### The Lads in the Yard · `gig-lineup-yard-1995-sinai` · age 17–18 (1995)
+#### The Lads in the Yard · `gig-lineup-yard-1995-sinai` · age 17–18 (1982)
 
 *At School · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8884,7 +9226,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Bet: take the bet — up to 1 coin · about 15 min** `do`
   - **Not now.** `later`
 
-#### The news stand · `gig-papers-round-1995-sinai` · age 17–18 (1995)
+#### The news stand · `gig-papers-round-1995-sinai` · age 17–18 (1982)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8901,7 +9243,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Can I deliver? I know all the buildings.” — up to 1 coin · about 45 min** `do`
   - **Not now.** `later`
 
-#### The Big Kids on the Pitch · `gig-penalty-contest-1995-sinai` · age 17–18 (1995)
+#### The Big Kids on the Pitch · `gig-penalty-contest-1995-sinai` · age 17–18 (1982)
 
 *At The pitch · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8915,7 +9257,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Five kicks. No money — for the name.** `do`
   - **Not now.** `later`
 
-#### The Lads on the Pitch · `gig-rumble-pitch-1995-sinai` · age 17–18 (1995)
+#### The Lads on the Pitch · `gig-rumble-pitch-1995-sinai` · age 17–18 (1982)
 
 *At The pitch · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8932,7 +9274,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Bet: take the bet — up to 1 coin · about 30 min** `do`
   - **Not now.** `later`
 
-#### The Stall on the Way · `gig-seeds-route-1995-sinai` · age 17–18 (1995)
+#### The Stall on the Way · `gig-seeds-route-1995-sinai` · age 17–18 (1982)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8949,7 +9291,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: sell seeds to people walking to the match. — up to 1 coin · about 30 min** `do` · mini-game “The window”
   - **Not now.** `later`
 
-#### The Box of Scarves · `gig-sell-scarves-1995-sinai` · age 17–18 (1995)
+#### The Box of Scarves · `gig-sell-scarves-1995-sinai` · age 17–18 (1982)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8966,7 +9308,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: stand with the box before they go in. — up to 1 coin · about 40 min** `do` · mini-game “The window”
   - **Not now.** `later`
 
-#### The waiter · `gig-sweep-allenby-1995-sinai` · age 17–18 (1995)
+#### The waiter · `gig-sweep-allenby-1995-sinai` · age 17–18 (1982)
 
 *At The hall · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -8983,7 +9325,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Sweep up before they get here?” — up to 1 coin · about 40 min** `do`
   - **Not now.** `later`
 
-#### The doorman · `gig-sweep-hall-1995-sinai` · age 17–18 (1995)
+#### The doorman · `gig-sweep-hall-1995-sinai` · age 17–18 (1982)
 
 *At The pitch · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9000,7 +9342,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Can I clean? After the game.” — up to 1 coin · about 70 min** `do` → The usher: trust +1 · mini-game “The counter”
   - **Not now.** `later`
 
-#### The Car Park Under the Building · `gig-wash-cars-1995-sinai` · age 17–18 (1995)
+#### The Car Park Under the Building · `gig-wash-cars-1995-sinai` · age 17–18 (1982)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9017,7 +9359,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: wash two cars. Bucket, sponge, cash. — up to 1 coin · about 60 min** `do` · mini-game “The old shirt”
   - **Not now.** `later`
 
-#### Dad · `kobi-sinai-1994` · age 17–18 (1995)
+#### Dad · `kobi-sinai-1994` · age 17–18 (1982)
 
 *With Dad · source THE WORKER `chapter1995sinai` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9029,7 +9371,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > **Dad:** “And tonight he was a bad coach. Both things, in the same head. Get used to it, that's life.”
   - On opening: Dad: fondness +1 · Dad remembers: two things one head
 
-#### Kostas · `ofir-sinai` · age 17–18 (1995)
+#### Kostas · `ofir-sinai` · age 17–18 (1982)
 
 *With Kostas · source THE WORKER `chapter1995sinai` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9044,7 +9386,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 3** — when: always
   > **Kostas:** “Seeds? Have some, have some. It's going to be a long night.”
 
-#### `poster-1994` · age 17–18 (1995)
+#### `poster-1994` · age 17–18 (1982)
 
 *At The corner · source THE WORKER `chapter1995sinai` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9057,7 +9399,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
     > *You turned off the light and he kept smiling. That's what posters do.*
   - **Go out to the lounge. Ask Dad what he thinks.** `kobi` · then `kobi-sinai-1994`
 
-#### `poster-look` · age 17–18 (1995)
+#### `poster-look` · age 17–18 (1982)
 
 *At The corner · source THE WORKER `chapter1995sinai` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9072,7 +9414,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 3** — when: always
   > *Number seven. Young, with a ball, smiling. Hanging there since you were eight.*
 
-#### Vangelis from the kiosk · `rafi-sinai` · age 17–18 (1995)
+#### Vangelis from the kiosk · `rafi-sinai` · age 17–18 (1982)
 
 *With Vangelis · source THE WORKER `chapter1995sinai` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9087,7 +9429,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 3** — when: always
   > **Vangelis:** “The radio on the counter, as always. Kick-off's at seven. Shift your elbow, there are people here who buy things.”
 
-#### `s1-after` · age 17–18 (1995)
+#### `s1-after` · age 17–18 (1982)
 
 *Reached only from another conversation (its `goto`) · source THE WORKER `chapter1995sinai` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9103,7 +9445,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *The lad in the door left. Kostas got up after him. Vangelis switched off the radio and said “good night” in an end-of-shift voice.*
   > *You walked home with a sentence you didn't say. It's heavier than a sentence you do.*
 
-#### `s1-radio` · age 17–18 (1995)
+#### `s1-radio` · age 17–18 (1982)
 
 *At The corner · source THE WORKER `chapter1995sinai` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9118,7 +9460,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Say nothing. Not tonight.** `quiet` → the life remembers `wk:s1:argued` · the life remembers `wk:s1:heard` · then `s1-after`
   - **“Maybe he's right.”** `agree` → the life remembers `wk:s1:argued` · the life remembers `wk:s1:heard` · Kostas: fondness +1 · then `s1-after`
 
-#### Young fan · `s2-fan` · age 17–18 (1995)
+#### Young fan · `s2-fan` · age 17–18 (1982)
 
 *At The ground · source THE WORKER `chapter1995sinai` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9132,7 +9474,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > **A young fan:** “Cover-schmover. He should go.”
   - On opening: the life remembers `wk:s2:v:fan` · Kostas: fondness +1
 
-#### `s2-paper` · age 17–18 (1995)
+#### `s2-paper` · age 17–18 (1982)
 
 *With Pavlos · source THE WORKER `chapter1995sinai` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9146,7 +9488,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *Pavlos opens a paper on the counter, at a page that was already folded there. The table needs no explaining.*
   - On opening: the life remembers `wk:s2:v:paper`
 
-#### `s2-poster` · age 17–18 (1995)
+#### `s2-poster` · age 17–18 (1982)
 
 *At The corner · source THE WORKER `chapter1995sinai` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9158,7 +9500,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Fold it. Into the drawer.** `fold` → the life remembers `wk:life:poster:drawer` · the life remembers `wk:s2:done` · the life remembers `wk:s2:poster`
   - **Take it down.** `tear` → the life remembers `wk:life:poster:gone` · the life remembers `wk:s2:done` · the life remembers `wk:s2:poster`
 
-#### Young fan · `s3-banner-96` · age 17–18 (1995)
+#### Young fan · `s3-banner-96` · age 17–18 (1982)
 
 *At The ground · source THE WORKER `chapter1995sinai` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9174,7 +9516,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **“Not that. Not me.”** `no`
     > *“Fine. Watch how other people do it.”*
 
-#### `s3-room` · age 17–18 (1995)
+#### `s3-room` · age 17–18 (1982)
 
 *Reached only from another conversation (its `goto`) · source THE WORKER `chapter1995sinai` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9199,7 +9541,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **“I still love the player. On the coach — ask me in ten years.”** `memory` → the life remembers `wk:life:sinai:reconciled` · the life remembers `wk:ending:s3-room` = doubting
   - **“He's not the answer any more.”** `broken` → the life remembers `wk:life:sinai:broken` · reputation +1 · the life remembers `wk:ending:s3-room` = torn
 
-#### Old-timer · `s3-seven-96` · age 17–18 (1995)
+#### Old-timer · `s3-seven-96` · age 17–18 (1982)
 
 *At The ground · source THE WORKER `chapter1995sinai` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9214,7 +9556,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Stand next to him. Without saying anything.** `stand` → the life remembers `wk:s3:g:done` · the life remembers `wk:life:sinai:gate` = defended · then `s3-seven-stood`
   - **Don't get involved.** `away`
 
-#### Old-timer · `s3-seven-stood` · age 17–18 (1995)
+#### Old-timer · `s3-seven-stood` · age 17–18 (1982)
 
 *At The ground · source THE WORKER `chapter1995sinai` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9226,7 +9568,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > **Marios:** “So was I.”
   > *He looks at you like you're too young for that. Then he works out the sums, and smiles.*
 
-#### `s3-wall-96` · age 17–18 (1995)
+#### `s3-wall-96` · age 17–18 (1982)
 
 *At The corner · source THE WORKER `chapter1995sinai` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9248,7 +9590,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *Home, before the gate shut. The wall's waiting, as always.*
   - Then: `s3-room`
 
-#### `s3-watch-96` · age 17–18 (1995)
+#### `s3-watch-96` · age 17–18 (1982)
 
 *At The corner · source THE WORKER `chapter1995sinai` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9262,7 +9604,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *And the steward, looking at his watch, then at the cloth, then at his watch again. You take all of it down in your head.*
   - On opening: the life remembers `wk:s3:g:done` · the life remembers `wk:life:sinai:gate` = watched
 
-#### `a2-banner` · age 18–19 (1996)
+#### `a2-banner` · age 18–19 (1983)
 
 *At The ground · source THE WORKER `chapter1996army` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9276,7 +9618,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *The paint's still wet. There's red left on your hand.*
   - On opening: the life remembers `wk:a2:banner` · Vasilis: trust +1
 
-#### `a3-bench` · age 18–19 (1996)
+#### `a3-bench` · age 18–19 (1983)
 
 *At The ground · source THE WORKER `chapter1996army` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9295,7 +9637,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *The driver looked at the clock. You looked at the bus.*
   - On opening: the life remembers `wk:a3:bench`
 
-#### `a3-timetable` · age 18–19 (1996)
+#### `a3-timetable` · age 18–19 (1983)
 
 *At The ground · source THE WORKER `chapter1996army` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9309,7 +9651,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Run and look for another platform.** `other` → the life remembers `wk:a3:decided` · the life remembers `wk:life:bus:searched` · then `a3-searched`
   - **Not now.** `not-yet`
 
-#### `a3-walk-away` · age 18–19 (1996)
+#### `a3-walk-away` · age 18–19 (1983)
 
 *At The ground · source THE WORKER `chapter1996army` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9324,7 +9666,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - On opening: the life remembers `wk:a3:decided` · the life remembers `wk:life:bus:refused` · reputation +1
   - Then: `a3-refused`
 
-#### `a5-north-1` · age 18–19 (1996)
+#### `a5-north-1` · age 18–19 (1983)
 
 *Reached only from another conversation (its `goto`) · source THE WORKER `chapter1996army` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9336,7 +9678,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Stay at the junction alone.** `alone` · then `a5-north-2`
   - **Stick with the third one and try together.** `pair` → reputation +1 · The big man with the hall keys: fondness +1 · then `a5-north-2`
 
-#### `a5-north-2` · age 18–19 (1996)
+#### `a5-north-2` · age 18–19 (1983)
 
 *Reached only from another conversation (its `goto`) · source THE WORKER `chapter1996army` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9348,7 +9690,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *One of them said “You hitched here?” and then said nothing, and that was the best thing you heard all winter.*
   - On opening: the life remembers `wk:life:north:hitched` · reputation +1 · reputation +1 · The big man with the hall keys remembers: hitched north · the life remembers `wk:a5:done` · the life remembers `wk:ending:a5-north-2` = road
 
-#### `a5-pickup-1` · age 18–19 (1996)
+#### `a5-pickup-1` · age 18–19 (1983)
 
 *Reached only from another conversation (its `goto`) · source THE WORKER `chapter1996army` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9360,7 +9702,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Go to the gate and say you're short.** `ask` · then `a5-pickup-2`
   - **Go home and tell nobody.** `home` → the life remembers `wk:a5:done` · the life remembers `wk:ending:a5-pickup-1` = home
 
-#### `a5-pickup-2` · age 18–19 (1996)
+#### `a5-pickup-2` · age 18–19 (1983)
 
 *Reached only from another conversation (its `goto`) · source THE WORKER `chapter1996army` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9372,7 +9714,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *The driver asked why you were in a hurry. Nobody answered him.*
   - On opening: the life remembers `wk:life:carried:taxi` · the life remembers `wk:owe:stand` · the life remembers `wk:debt:a5-pickup-2` = 2 · reputation +1 · Vasilis remembers: stand paid my taxi · the life remembers `wk:a5:done` · the life remembers `wk:ending:a5-pickup-2` = road
 
-#### The fan shop · `fan-shop-1996-army` · age 18–19 (1996)
+#### The fan shop · `fan-shop-1996-army` · age 18–19 (1983)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9384,7 +9726,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Look at the rail** `rail`
   - **Hear about the order** `order` · then `gig-order-shop-1996-army`
 
-#### The Big Kids in the Alley · `gig-alley-coin-1996-army` · age 18–19 (1996)
+#### The Big Kids in the Alley · `gig-alley-coin-1996-army` · age 18–19 (1983)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9401,7 +9743,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Bet: one coins to get in. · about 10 min** `do` → the life remembers `wk:work:paid:1996-army`
   - **Not now.** `later`
 
-#### The Teacher · `gig-board-classroom-1996-army` · age 18–19 (1996)
+#### The Teacher · `gig-board-classroom-1996-army` · age 18–19 (1983)
 
 *With The teacher · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9418,7 +9760,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: wipe the board, straighten chairs, clean the cloths. — up to 1 coin · about 15 min** `do` → The teacher: trust +1 · mini-game “Chalk on the table”
   - **Not now.** `later`
 
-#### After the Whistle · `gig-bottles-ground-1996-army` · age 18–19 (1996)
+#### After the Whistle · `gig-bottles-ground-1996-army` · age 18–19 (1983)
 
 *At The ground · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9435,7 +9777,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: collect bottles before the cleaners do — up to 1 coin · about 30 min** `do` · mini-game “The window”
   - **Not now.** `later`
 
-#### The Chairs at the End · `gig-chairs-end-1996-army` · age 18–19 (1996)
+#### The Chairs at the End · `gig-chairs-end-1996-army` · age 18–19 (1983)
 
 *At The hall · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9454,7 +9796,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: banner first. Let them see it from the entrance. — up to 1 coin · about 35 min** `do-banner` → the life remembers `wk:chore:order` = banner · mini-game “The first shift”
   - **Not now.** `later`
 
-#### The man on the corner · `gig-crates-allenby-1996-army` · age 18–19 (1996)
+#### The man on the corner · `gig-crates-allenby-1996-army` · age 18–19 (1983)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9471,7 +9813,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Take them in? I'm strong.” — up to 1 coin · about 45 min** `do` · mini-game “The first shift”
   - **Not now.** `later`
 
-#### Vangelis · `gig-crates-kiosk-1996-army` · age 18–19 (1996)
+#### Vangelis · `gig-crates-kiosk-1996-army` · age 18–19 (1983)
 
 *With Vangelis · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9488,7 +9830,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Got anything to sort? To carry?” — up to 1 coin · about 50 min** `do` → Vangelis: trust +1 · mini-game “The first shift”
   - **Not now.** `later`
 
-#### Vangelis · `gig-errands-rafi-1996-army` · age 18–19 (1996)
+#### Vangelis · `gig-errands-rafi-1996-army` · age 18–19 (1983)
 
 *With Vangelis · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9505,7 +9847,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “I know all the buildings. Give it here.” — up to 1 coin · about 45 min** `do` → Vangelis: trust +1 · mini-game “The route”
   - **Not now.** `later`
 
-#### Mum · `gig-kitchen-help-1996-army` · age 18–19 (1996)
+#### Mum · `gig-kitchen-help-1996-army` · age 18–19 (1983)
 
 *With Maria · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9522,7 +9864,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: peel, wash, tidy. It's not a wage — it's a thank-you. — up to 1 coin · about 25 min** `do` → Maria: trust +1 · mini-game “Rolled cuffs”
   - **Not now.** `later`
 
-#### The news stand · `gig-papers-round-1996-army` · age 18–19 (1996)
+#### The news stand · `gig-papers-round-1996-army` · age 18–19 (1983)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9539,7 +9881,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Can I deliver? I know all the buildings.” — up to 1 coin · about 45 min** `do`
   - **Not now.** `later`
 
-#### The Big Kids on the Pitch · `gig-penalty-contest-1996-army` · age 18–19 (1996)
+#### The Big Kids on the Pitch · `gig-penalty-contest-1996-army` · age 18–19 (1983)
 
 *At The pitch · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9553,7 +9895,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Five kicks. No money — for the name.** `do`
   - **Not now.** `later`
 
-#### The Platform · `gig-platform-bags-1996-army` · age 18–19 (1996)
+#### The Platform · `gig-platform-bags-1996-army` · age 18–19 (1983)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9570,7 +9912,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: help people get their bags onto the bus. — up to 1 coin · about 25 min** `do` · mini-game “The platform”
   - **Not now.** `later`
 
-#### The Lads on the Pitch · `gig-rumble-pitch-1996-army` · age 18–19 (1996)
+#### The Lads on the Pitch · `gig-rumble-pitch-1996-army` · age 18–19 (1983)
 
 *At The pitch · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9587,7 +9929,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Bet: take the bet — up to 1 coin · about 30 min** `do`
   - **Not now.** `later`
 
-#### The Stall on the Way · `gig-seeds-route-1996-army` · age 18–19 (1996)
+#### The Stall on the Way · `gig-seeds-route-1996-army` · age 18–19 (1983)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9604,7 +9946,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: sell seeds to people walking to the match. — up to 1 coin · about 30 min** `do` · mini-game “The window”
   - **Not now.** `later`
 
-#### The Box of Scarves · `gig-sell-scarves-1996-army` · age 18–19 (1996)
+#### The Box of Scarves · `gig-sell-scarves-1996-army` · age 18–19 (1983)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9621,7 +9963,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: stand with the box before they go in. — up to 1 coin · about 40 min** `do` · mini-game “The window”
   - **Not now.** `later`
 
-#### The waiter · `gig-sweep-allenby-1996-army` · age 18–19 (1996)
+#### The waiter · `gig-sweep-allenby-1996-army` · age 18–19 (1983)
 
 *At The hall · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9638,7 +9980,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Sweep up before they get here?” — up to 1 coin · about 40 min** `do`
   - **Not now.** `later`
 
-#### The doorman · `gig-sweep-hall-1996-army` · age 18–19 (1996)
+#### The doorman · `gig-sweep-hall-1996-army` · age 18–19 (1983)
 
 *At The pitch · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9655,7 +9997,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Can I clean? After the game.” — up to 1 coin · about 70 min** `do` → The usher: trust +1 · mini-game “The counter”
   - **Not now.** `later`
 
-#### The Car Park Under the Building · `gig-wash-cars-1996-army` · age 18–19 (1996)
+#### The Car Park Under the Building · `gig-wash-cars-1996-army` · age 18–19 (1983)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9672,7 +10014,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: wash two cars. Bucket, sponge, cash. — up to 1 coin · about 60 min** `do` · mini-game “The old shirt”
   - **Not now.** `later`
 
-#### `pack-socks` · age 18–19 (1996)
+#### `pack-socks` · age 18–19 (1983)
 
 *At The ground · source THE WORKER `chapter1996army` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9685,7 +10027,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *Three pairs on the table, folded the way only she folds them — one inside the other, like a ball. You put them in the side pocket of the bag.*
   - On opening: the life remembers `wk:a1:pack:socks` · Maria: fondness +1
 
-#### Maria · `rachel-army-curfew` · age 18–19 (1996)
+#### Maria · `rachel-army-curfew` · age 18–19 (1983)
 
 *With Maria · source THE WORKER `chapter1996army` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9702,7 +10044,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **“I'm not promising.”** `honest` → the life remembers `wk:a1:packed` · Maria: trust -1
     > *She wasn't angry. She knew.*
 
-#### `route-check-budget` · age 18–29 (1996)
+#### `route-check-budget` · age 18–29 (1983)
 
 *At The corner · source THE WORKER `routes` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9716,7 +10058,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 2** — when: always
   > *The numbers on the table add up. It took a quarter of an hour and nothing in the house will change because of it today.*
 
-#### `route-distance-offer` · age 18–29 (1996)
+#### `route-distance-offer` · age 18–29 (1983)
 
 *At The corner · source THE WORKER `routes` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9732,7 +10074,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 2** — when: always
   > *That's already happened.*
 
-#### `route-help-team` · age 18–29 (1996)
+#### `route-help-team` · age 18–29 (1983)
 
 *At The corner · source THE WORKER `routes` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9746,7 +10088,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 2** — when: always
   > *You took it and you finished it. That's the only difference between taking a job and volunteering.*
 
-#### `route-make-work` · age 18–29 (1996)
+#### `route-make-work` · age 18–29 (1983)
 
 *At The corner · source THE WORKER `routes` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9760,7 +10102,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 2** — when: always
   > *It's finished and lying in the corner. Now it's a thing, not an intention.*
 
-#### `route-organize-group` · age 18–29 (1996)
+#### `route-organize-group` · age 18–29 (1983)
 
 *At The corner · source THE WORKER `routes` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9774,7 +10116,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 2** — when: always
   > *Everyone's here, and on time. Nobody will thank you for it, and that's fine.*
 
-#### `route-plan-journey` · age 18–29 (1996)
+#### `route-plan-journey` · age 18–29 (1983)
 
 *At The corner · source THE WORKER `routes` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9788,7 +10130,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 2** — when: always
   > *The route's written down, with times you checked and a price you saw with your own eyes.*
 
-#### `route-proof-create` · age 18–29 (1996)
+#### `route-proof-create` · age 18–29 (1983)
 
 *At The corner · source THE WORKER `routes` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9802,7 +10144,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Keep it with you** `keep`
     > *It stayed in the box, and that's perfectly fine.*
 
-#### `route-proof-travel` · age 18–29 (1996)
+#### `route-proof-travel` · age 18–29 (1983)
 
 *At The corner · source THE WORKER `routes` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9816,7 +10158,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Let them sort themselves out** `leave` → reputation -1
     > *You made it. Not everyone did.*
 
-#### `route-verify-report` · age 18–29 (1996)
+#### `route-verify-report` · age 18–29 (1983)
 
 *At The corner · source THE WORKER `routes` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9830,7 +10172,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 2** — when: always
   > *The two papers are still on the shelf. You already know which one was right.*
 
-#### `route-work-commitment` · age 18–29 (1996)
+#### `route-work-commitment` · age 18–29 (1983)
 
 *At The corner · source THE WORKER `routes` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9844,7 +10186,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 2** — when: always
   > *The hours are on the board, in someone else's handwriting, with your name next to them.*
 
-#### `route-write-account` · age 18–29 (1996)
+#### `route-write-account` · age 18–29 (1983)
 
 *At The corner · source THE WORKER `routes` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9858,7 +10200,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 2** — when: always
   > *The page is full. Someone's already taken it to read.*
 
-#### `sign-creditor` · age 18–19 (1996)
+#### `sign-creditor` · age 18–19 (1983)
 
 *At The ground · source THE WORKER `chapter1996army` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9873,7 +10215,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *You walked past them slower than you needed to, and it didn't help.*
   - On opening: the life remembers `wk:saw:creditor`
 
-#### `sign-paper` · age 18–19 (1996)
+#### `sign-paper` · age 18–19 (1983)
 
 *At The ground · source THE WORKER `chapter1996army` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9887,7 +10229,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *You don't know what brackets round a number mean. You know nobody puts them there for nothing.*
   - On opening: the life remembers `wk:saw:figures`
 
-#### `sign-shelf` · age 18–19 (1996)
+#### `sign-shelf` · age 18–19 (1983)
 
 *With Vangelis · source THE WORKER `chapter1996army` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9901,7 +10243,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > **Vangelis:** “They didn't deliver this week. Or last week. I don't ask why, they don't answer.”
   - On opening: the life remembers `wk:saw:shelf`
 
-#### Ticket clerk · `sign-tickets` · age 18–19 (1996)
+#### Ticket clerk · `sign-tickets` · age 18–19 (1983)
 
 *At The ground · source THE WORKER `chapter1996army` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9917,7 +10259,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
     > *She looked at you a second and said “how old are you?” then smiled and didn't answer.*
   - **Don't ask.** `go` → the life remembers `wk:saw:tickets`
 
-#### Steward · `sign-two-jobs` · age 18–19 (1996)
+#### Steward · `sign-two-jobs` · age 18–19 (1983)
 
 *At The ground · source THE WORKER `chapter1996army` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9931,7 +10273,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > **The usher:** “Both. They didn't add to mine, they took it off someone else.”
   - On opening: the life remembers `wk:saw:twojobs`
 
-#### `sign-window` · age 18–19 (1996)
+#### `sign-window` · age 18–19 (1983)
 
 *At The ground · source THE WORKER `chapter1996army` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9945,7 +10287,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *Under the sheet someone wrote something short in pen, then crossed it out. You can see the crossing-out better than the word.*
   - On opening: the life remembers `wk:saw:window`
 
-#### The fan shop · `fan-shop-1997-basket` · age 19–20 (1997)
+#### The fan shop · `fan-shop-1997-basket` · age 19–20 (1984)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9957,7 +10299,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Look at the rail** `rail`
   - **Hear about the order** `order` · then `gig-order-shop-1997-basket`
 
-#### The Big Kids in the Alley · `gig-alley-coin-1997-basket` · age 19–20 (1997)
+#### The Big Kids in the Alley · `gig-alley-coin-1997-basket` · age 19–20 (1984)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9974,7 +10316,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Bet: one coins to get in. · about 10 min** `do` → the life remembers `wk:work:paid:1997-basket`
   - **Not now.** `later`
 
-#### The Teacher · `gig-board-classroom-1997-basket` · age 19–20 (1997)
+#### The Teacher · `gig-board-classroom-1997-basket` · age 19–20 (1984)
 
 *With The teacher · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -9991,7 +10333,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: wipe the board, straighten chairs, clean the cloths. — up to 1 coin · about 15 min** `do` → The teacher: trust +1 · mini-game “Chalk on the table”
   - **Not now.** `later`
 
-#### After the Whistle · `gig-bottles-ground-1997-basket` · age 19–20 (1997)
+#### After the Whistle · `gig-bottles-ground-1997-basket` · age 19–20 (1984)
 
 *At The ground · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10008,7 +10350,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: collect bottles before the cleaners do — up to 1 coin · about 30 min** `do` · mini-game “The window”
   - **Not now.** `later`
 
-#### The Chairs at the End · `gig-chairs-end-1997-basket` · age 19–20 (1997)
+#### The Chairs at the End · `gig-chairs-end-1997-basket` · age 19–20 (1984)
 
 *At The hall · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10027,7 +10369,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: banner first. Let them see it from the entrance. — up to 1 coin · about 35 min** `do-banner` → the life remembers `wk:chore:order` = banner · mini-game “The first shift”
   - **Not now.** `later`
 
-#### The man on the corner · `gig-crates-allenby-1997-basket` · age 19–20 (1997)
+#### The man on the corner · `gig-crates-allenby-1997-basket` · age 19–20 (1984)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10044,7 +10386,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Take them in? I'm strong.” — up to 1 coin · about 45 min** `do` · mini-game “The first shift”
   - **Not now.** `later`
 
-#### Vangelis · `gig-crates-kiosk-1997-basket` · age 19–20 (1997)
+#### Vangelis · `gig-crates-kiosk-1997-basket` · age 19–20 (1984)
 
 *With Vangelis · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10061,7 +10403,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Got anything to sort? To carry?” — up to 1 coin · about 50 min** `do` → Vangelis: trust +1 · mini-game “The first shift”
   - **Not now.** `later`
 
-#### Vangelis · `gig-errands-rafi-1997-basket` · age 19–20 (1997)
+#### Vangelis · `gig-errands-rafi-1997-basket` · age 19–20 (1984)
 
 *With Vangelis · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10078,7 +10420,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “I know all the buildings. Give it here.” — up to 1 coin · about 45 min** `do` → Vangelis: trust +1 · mini-game “The route”
   - **Not now.** `later`
 
-#### Mum · `gig-kitchen-help-1997-basket` · age 19–20 (1997)
+#### Mum · `gig-kitchen-help-1997-basket` · age 19–20 (1984)
 
 *With Maria · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10095,7 +10437,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: peel, wash, tidy. It's not a wage — it's a thank-you. — up to 1 coin · about 25 min** `do` → Maria: trust +1 · mini-game “Rolled cuffs”
   - **Not now.** `later`
 
-#### The Big Kids on the Pitch · `gig-penalty-contest-1997-basket` · age 19–20 (1997)
+#### The Big Kids on the Pitch · `gig-penalty-contest-1997-basket` · age 19–20 (1984)
 
 *At The pitch · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10109,7 +10451,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Five kicks. No money — for the name.** `do`
   - **Not now.** `later`
 
-#### The Lads on the Pitch · `gig-rumble-pitch-1997-basket` · age 19–20 (1997)
+#### The Lads on the Pitch · `gig-rumble-pitch-1997-basket` · age 19–20 (1984)
 
 *At The pitch · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10126,7 +10468,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Bet: take the bet — up to 1 coin · about 30 min** `do`
   - **Not now.** `later`
 
-#### The Stall on the Way · `gig-seeds-route-1997-basket` · age 19–20 (1997)
+#### The Stall on the Way · `gig-seeds-route-1997-basket` · age 19–20 (1984)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10143,7 +10485,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: sell seeds to people walking to the match. — up to 1 coin · about 30 min** `do` · mini-game “The window”
   - **Not now.** `later`
 
-#### The Box of Scarves · `gig-sell-scarves-1997-basket` · age 19–20 (1997)
+#### The Box of Scarves · `gig-sell-scarves-1997-basket` · age 19–20 (1984)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10160,7 +10502,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: stand with the box before they go in. — up to 1 coin · about 40 min** `do` · mini-game “The window”
   - **Not now.** `later`
 
-#### The Waiter · `gig-sweep-allenby-1997-basket` · age 19–20 (1997)
+#### The Waiter · `gig-sweep-allenby-1997-basket` · age 19–20 (1984)
 
 *At The hall · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10177,7 +10519,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Sweep up before they get here?” — up to 1 coin · about 40 min** `do`
   - **Not now.** `later`
 
-#### The doorman · `gig-sweep-hall-1997-basket` · age 19–20 (1997)
+#### The doorman · `gig-sweep-hall-1997-basket` · age 19–20 (1984)
 
 *At The pitch · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10194,7 +10536,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Can I clean? After the game.” — up to 1 coin · about 70 min** `do` → The usher: trust +1 · mini-game “The counter”
   - **Not now.** `later`
 
-#### The Car Park Under the Building · `gig-wash-cars-1997-basket` · age 19–20 (1997)
+#### The Car Park Under the Building · `gig-wash-cars-1997-basket` · age 19–20 (1984)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10211,7 +10553,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: wash two cars. Bucket, sponge, cash. — up to 1 coin · about 60 min** `do` · mini-game “The old shirt”
   - **Not now.** `later`
 
-#### `route-proof-business` · age 19–23 (1997)
+#### `route-proof-business` · age 19–23 (1984)
 
 *At The corner · source THE WORKER `routes` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10233,7 +10575,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
     > *They agreed. They also wrote it down.*
   - **Tomorrow** `later`
 
-#### `route-proof-report` · age 19–23 (1997)
+#### `route-proof-report` · age 19–23 (1984)
 
 *At The corner · source THE WORKER `routes` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10248,7 +10590,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
     > *A week later someone shows you why it wasn't true.*
   - **Leave it to one side** `drop`
 
-#### The fan shop · `fan-shop-1998-laces` · age 20–21 (1998)
+#### The fan shop · `fan-shop-1998-laces` · age 20–21 (1985)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10260,7 +10602,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Look at the rail** `rail`
   - **Hear about the order** `order` · then `gig-order-shop-1998-laces`
 
-#### The Big Kids in the Alley · `gig-alley-coin-1998-laces` · age 20–21 (1998)
+#### The Big Kids in the Alley · `gig-alley-coin-1998-laces` · age 20–21 (1985)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10277,7 +10619,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Bet: one coins to get in. · about 10 min** `do` → the life remembers `wk:work:paid:1998-laces`
   - **Not now.** `later`
 
-#### The Teacher · `gig-board-classroom-1998-laces` · age 20 (1998)
+#### The Teacher · `gig-board-classroom-1998-laces` · age 20 (1985)
 
 *With The teacher · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10294,7 +10636,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: wipe the board, straighten chairs, clean the cloths. — up to 1 coin · about 15 min** `do` → The teacher: trust +1 · mini-game “Chalk on the table”
   - **Not now.** `later`
 
-#### After the Whistle · `gig-bottles-ground-1998-laces` · age 20–21 (1998)
+#### After the Whistle · `gig-bottles-ground-1998-laces` · age 20–21 (1985)
 
 *At The ground · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10311,7 +10653,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: collect bottles before the cleaners do — up to 1 coin · about 30 min** `do` · mini-game “The window”
   - **Not now.** `later`
 
-#### The Chairs at the End · `gig-chairs-end-1998-laces` · age 20–21 (1998)
+#### The Chairs at the End · `gig-chairs-end-1998-laces` · age 20–21 (1985)
 
 *At The hall · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10330,7 +10672,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: banner first. Let them see it from the entrance. — up to 1 coin · about 35 min** `do-banner` → the life remembers `wk:chore:order` = banner · mini-game “The first shift”
   - **Not now.** `later`
 
-#### The man on the corner · `gig-crates-allenby-1998-laces` · age 20–21 (1998)
+#### The man on the corner · `gig-crates-allenby-1998-laces` · age 20–21 (1985)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10347,7 +10689,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Take them in? I'm strong.” — up to 1 coin · about 45 min** `do` · mini-game “The first shift”
   - **Not now.** `later`
 
-#### Vangelis · `gig-crates-kiosk-1998-laces` · age 20–21 (1998)
+#### Vangelis · `gig-crates-kiosk-1998-laces` · age 20–21 (1985)
 
 *With Vangelis · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10364,7 +10706,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Got anything to sort? To carry?” — up to 1 coin · about 50 min** `do` → Vangelis: trust +1 · mini-game “The first shift”
   - **Not now.** `later`
 
-#### Vangelis · `gig-errands-rafi-1998-laces` · age 20–21 (1998)
+#### Vangelis · `gig-errands-rafi-1998-laces` · age 20–21 (1985)
 
 *With Vangelis · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10381,7 +10723,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “I know all the buildings. Give it here.” — up to 1 coin · about 45 min** `do` → Vangelis: trust +1 · mini-game “The route”
   - **Not now.** `later`
 
-#### Mum · `gig-kitchen-help-1998-laces` · age 20–21 (1998)
+#### Mum · `gig-kitchen-help-1998-laces` · age 20–21 (1985)
 
 *With Maria · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10398,7 +10740,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: peel, wash, tidy. It's not a wage — it's a thank-you. — up to 1 coin · about 25 min** `do` → Maria: trust +1 · mini-game “Rolled cuffs”
   - **Not now.** `later`
 
-#### The Big Kids on the Pitch · `gig-penalty-contest-1998-laces` · age 20–21 (1998)
+#### The Big Kids on the Pitch · `gig-penalty-contest-1998-laces` · age 20–21 (1985)
 
 *At The pitch · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10412,7 +10754,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Five kicks. No money — for the name.** `do`
   - **Not now.** `later`
 
-#### The Lads on the Pitch · `gig-rumble-pitch-1998-laces` · age 20–21 (1998)
+#### The Lads on the Pitch · `gig-rumble-pitch-1998-laces` · age 20–21 (1985)
 
 *At The pitch · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10429,7 +10771,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Bet: take the bet — up to 1 coin · about 30 min** `do`
   - **Not now.** `later`
 
-#### The Stall on the Way · `gig-seeds-route-1998-laces` · age 20–21 (1998)
+#### The Stall on the Way · `gig-seeds-route-1998-laces` · age 20–21 (1985)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10446,7 +10788,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: sell seeds to people walking to the match. — up to 1 coin · about 30 min** `do` · mini-game “The window”
   - **Not now.** `later`
 
-#### The Box of Scarves · `gig-sell-scarves-1998-laces` · age 20–21 (1998)
+#### The Box of Scarves · `gig-sell-scarves-1998-laces` · age 20–21 (1985)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10463,7 +10805,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: stand with the box before they go in. — up to 1 coin · about 40 min** `do` · mini-game “The window”
   - **Not now.** `later`
 
-#### The Waiter · `gig-sweep-allenby-1998-laces` · age 20–21 (1998)
+#### The Waiter · `gig-sweep-allenby-1998-laces` · age 20–21 (1985)
 
 *At The hall · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10480,7 +10822,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Sweep up before they get here?” — up to 1 coin · about 40 min** `do`
   - **Not now.** `later`
 
-#### The doorman · `gig-sweep-hall-1998-laces` · age 20–21 (1998)
+#### The doorman · `gig-sweep-hall-1998-laces` · age 20–21 (1985)
 
 *At The pitch · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10497,7 +10839,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Can I clean? After the game.” — up to 1 coin · about 70 min** `do` → The usher: trust +1 · mini-game “The counter”
   - **Not now.** `later`
 
-#### The Car Park Under the Building · `gig-wash-cars-1998-laces` · age 20–21 (1998)
+#### The Car Park Under the Building · `gig-wash-cars-1998-laces` · age 20–21 (1985)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10514,7 +10856,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: wash two cars. Bucket, sponge, cash. — up to 1 coin · about 60 min** `do` · mini-game “The old shirt”
   - **Not now.** `later`
 
-#### Dad · `kobi-laces` · age 20–21 (1998)
+#### Dad · `kobi-laces` · age 20–21 (1985)
 
 *With Dad · source THE WORKER `chapter1998laces` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10533,7 +10875,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **“It's ours. I know it.”** `sure` → Dad: fondness +1
     > *He looked at you like someone who hasn't lost enough yet.*
 
-#### `l1-laces` · age 20–21 (1998)
+#### `l1-laces` · age 20–21 (1985)
 
 *At The ground · source THE WORKER `chapter1998laces` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10550,7 +10892,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *Nobody answers. Behind you the stand is still singing.*
   - On opening: the life remembers `wk:m98:laces`
 
-#### `l1-radio-end` · age 20–21 (1998)
+#### `l1-radio-end` · age 20–21 (1985)
 
 *At The ground · source THE WORKER `chapter1998laces` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10561,7 +10903,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *You knew you were supposed to feel something big. Mostly you felt that you weren't there.*
   - On opening: the life remembers `wk:went:laces-radio` · the life remembers `wk:l1:cut`
 
-#### `l1-ten-home` · age 20–21 (1998)
+#### `l1-ten-home` · age 20–21 (1985)
 
 *At The ground · source THE WORKER `chapter1998laces` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10571,7 +10913,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *Home. To Dad. He's in the armchair, the radio off on the table, and he doesn't ask.*
   - On opening: Dad: fondness +1 · the life remembers `wk:l1:cut`
 
-#### Kostas · `l1-ten-ofir` · age 20–21 (1998)
+#### Kostas · `l1-ten-ofir` · age 20–21 (1985)
 
 *With Kostas · source THE WORKER `chapter1998laces` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10585,7 +10927,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Sit next to Kostas. Don't move.** `stay` → Kostas: fondness +1 · Kostas remembers: stayed with me · the life remembers `wk:l1:cut`
   - **One more moment.** `not-yet`
 
-#### `l2-after` · age 20–21 (1998)
+#### `l2-after` · age 20–21 (1985)
 
 *Reached only from another conversation (its `goto`) · source THE WORKER `chapter1998laces` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10607,7 +10949,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - On opening: the life remembers `wk:l2:done`
   - Then: `l2-close`
 
-#### `l2-tayeb` · age 20 (1998)
+#### `l2-tayeb` · age 20 (1985)
 
 *With The teacher · source THE WORKER `chapter1998laces` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10621,7 +10963,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Take your bag and walk out.** `leave` · then `l2-after`
   - **Keep quiet. Write the word down.** `silent` → the life remembers `wk:l2:silent` · then `l2-after`
 
-#### Kostas · `ofir-laces` · age 20–21 (1998)
+#### Kostas · `ofir-laces` · age 20–21 (1985)
 
 *With Kostas · source THE WORKER `chapter1998laces` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10635,7 +10977,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > **Pavlos:** “He feels. I count. The gap is one point, and both of them have a match. There's a difference.”
   - On opening: Kostas: fondness +1
 
-#### Maria · `rachel-laces` · age 20–21 (1998)
+#### Maria · `rachel-laces` · age 20–21 (1985)
 
 *With Maria · source THE WORKER `chapter1998laces` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10650,7 +10992,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > **Maria:** “Your dad's been walking around with the radio since this morning. Don't ask him anything, he won't answer.”
   > **Maria:** “And eat something first. Uniform or no uniform, in this house we eat before a match.”
 
-#### `route-proof-lead` · age 20–22 (1998)
+#### `route-proof-lead` · age 20–22 (1985)
 
 *At The corner · source THE WORKER `routes` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10665,7 +11007,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
     > *The flags went up. Whoever rolled them up afterwards was someone else.*
   - **Not tonight** `away`
 
-#### Dad · `c99-kobi-hug` · age 21–22 (1999)
+#### Dad · `c99-kobi-hug` · age 21–22 (1986)
 
 *With Dad · source THE WORKER `chapter1999cup` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10690,7 +11032,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *He didn't say anything. Sixteen years, and his hand on the back of your neck like it was on your leg back then.*
   - On opening: the life remembers `wk:c99:over` · the life remembers `wk:life:cup99:together` · the life remembers `wk:ending:c99-kobi-hug` = together
 
-#### `c99-match` · age 21–22 (1999)
+#### `c99-match` · age 21–22 (1986)
 
 *At The ground · source THE WORKER `chapter1999cup` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10704,7 +11046,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *Then the referee looks at his watch, and you know what that means.*
   - Then: `c99-pens`
 
-#### `c99-seat` · age 21–22 (1999)
+#### `c99-seat` · age 21–22 (1986)
 
 *Reached only from another conversation (its `goto`) · source THE WORKER `chapter1999cup` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10716,7 +11058,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - On opening: the life remembers `proof:ticket_used` · Ilias: fondness +1
   - Then: `c99-bus`
 
-#### Ilias · `efi-cup99` · age 21–22 (1999)
+#### Ilias · `efi-cup99` · age 21–22 (1986)
 
 *With Ilias · source THE WORKER `chapter1999cup` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10734,7 +11076,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **“It's yours too. I've got a seat, and sixty coins.”** `seat` (only when holds at least 4 coins) · then `efi-cup99-seat`
   - **Don't argue with him.** `leave`
 
-#### Ilias · `efi-cup99-93` · age 21–22 (1999)
+#### Ilias · `efi-cup99-93` · age 21–22 (1986)
 
 *With Ilias · source THE WORKER `chapter1999cup` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10749,7 +11091,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **“And I've got a seat. And sixty coins. Come.”** `seat` (only when holds at least 4 coins) · then `efi-cup99-seat`
   - **Leave it there.** `enough`
 
-#### Ilias · `efi-cup99-seat` · age 21–22 (1999)
+#### Ilias · `efi-cup99-seat` · age 21–22 (1986)
 
 *With Ilias · source THE WORKER `chapter1999cup` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10762,7 +11104,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > **Ilias:** “(Folds the ticket in four and puts it in his shirt pocket.) See you there, then.”
   - On opening: -4 coins · the life remembers `wk:c99:seat-efi` · the life remembers `proof:ticket_shared` · Ilias: fondness +1 · reputation +1
 
-#### The fan shop · `fan-shop-1999-basket` · age 21–22 (1999)
+#### The fan shop · `fan-shop-1999-basket` · age 21–22 (1986)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10774,7 +11116,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Look at the rail** `rail`
   - **Hear about the order** `order` · then `gig-order-shop-1999-basket`
 
-#### The fan shop · `fan-shop-1999-cup` · age 21–22 (1999)
+#### The fan shop · `fan-shop-1999-cup` · age 21–22 (1986)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10786,7 +11128,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Look at the rail** `rail`
   - **Hear about the order** `order` · then `gig-order-shop-1999-cup`
 
-#### The Big Kids in the Alley · `gig-alley-coin-1999-basket` · age 21–22 (1999)
+#### The Big Kids in the Alley · `gig-alley-coin-1999-basket` · age 21–22 (1986)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10803,7 +11145,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Bet: one coins to get in. · about 10 min** `do` → the life remembers `wk:work:paid:1999-basket`
   - **Not now.** `later`
 
-#### The Big Kids in the Alley · `gig-alley-coin-1999-cup` · age 21–22 (1999)
+#### The Big Kids in the Alley · `gig-alley-coin-1999-cup` · age 21–22 (1986)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10820,7 +11162,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Bet: one coins to get in. · about 10 min** `do` → the life remembers `wk:work:paid:1999-cup`
   - **Not now.** `later`
 
-#### The Teacher · `gig-board-classroom-1999-basket` · age 21–22 (1999)
+#### The Teacher · `gig-board-classroom-1999-basket` · age 21–22 (1986)
 
 *At School · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10837,7 +11179,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: wipe the board, straighten chairs, clean the cloths. — up to 1 coin · about 15 min** `do` → The teacher: trust +1 · mini-game “Chalk on the table”
   - **Not now.** `later`
 
-#### The Teacher · `gig-board-classroom-1999-cup` · age 21–22 (1999)
+#### The Teacher · `gig-board-classroom-1999-cup` · age 21–22 (1986)
 
 *At School · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10854,7 +11196,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: wipe the board, straighten chairs, clean the cloths. — up to 1 coin · about 15 min** `do` → The teacher: trust +1 · mini-game “Chalk on the table”
   - **Not now.** `later`
 
-#### After the Whistle · `gig-bottles-ground-1999-basket` · age 21–22 (1999)
+#### After the Whistle · `gig-bottles-ground-1999-basket` · age 21–22 (1986)
 
 *At The ground · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10871,7 +11213,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: collect bottles before the cleaners do — up to 1 coin · about 30 min** `do` · mini-game “The window”
   - **Not now.** `later`
 
-#### After the Whistle · `gig-bottles-ground-1999-cup` · age 21–22 (1999)
+#### After the Whistle · `gig-bottles-ground-1999-cup` · age 21–22 (1986)
 
 *At The ground · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10888,7 +11230,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: collect bottles before the cleaners do — up to 1 coin · about 30 min** `do` · mini-game “The window”
   - **Not now.** `later`
 
-#### The Chairs at the End · `gig-chairs-end-1999-basket` · age 21–22 (1999)
+#### The Chairs at the End · `gig-chairs-end-1999-basket` · age 21–22 (1986)
 
 *At The hall · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10907,7 +11249,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: banner first. Let them see it from the entrance. — up to 1 coin · about 35 min** `do-banner` → the life remembers `wk:chore:order` = banner · mini-game “The first shift”
   - **Not now.** `later`
 
-#### The Chairs at the End · `gig-chairs-end-1999-cup` · age 21–22 (1999)
+#### The Chairs at the End · `gig-chairs-end-1999-cup` · age 21–22 (1986)
 
 *At The hall · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10926,7 +11268,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: banner first. Let them see it from the entrance. — up to 1 coin · about 35 min** `do-banner` → the life remembers `wk:chore:order` = banner · mini-game “The first shift”
   - **Not now.** `later`
 
-#### The man on the corner · `gig-crates-allenby-1999-basket` · age 21–22 (1999)
+#### The man on the corner · `gig-crates-allenby-1999-basket` · age 21–22 (1986)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10943,7 +11285,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Take them in? I'm strong.” — up to 1 coin · about 45 min** `do` · mini-game “The first shift”
   - **Not now.** `later`
 
-#### The man on the corner · `gig-crates-allenby-1999-cup` · age 21–22 (1999)
+#### The man on the corner · `gig-crates-allenby-1999-cup` · age 21–22 (1986)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10960,7 +11302,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Take them in? I'm strong.” — up to 1 coin · about 45 min** `do` · mini-game “The first shift”
   - **Not now.** `later`
 
-#### Vangelis · `gig-crates-kiosk-1999-basket` · age 21–22 (1999)
+#### Vangelis · `gig-crates-kiosk-1999-basket` · age 21–22 (1986)
 
 *With Vangelis · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10977,7 +11319,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Got anything to sort? To carry?” — up to 1 coin · about 50 min** `do` → Vangelis: trust +1 · mini-game “The first shift”
   - **Not now.** `later`
 
-#### Vangelis · `gig-crates-kiosk-1999-cup` · age 21–22 (1999)
+#### Vangelis · `gig-crates-kiosk-1999-cup` · age 21–22 (1986)
 
 *With Vangelis · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -10994,7 +11336,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Got anything to sort? To carry?” — up to 1 coin · about 50 min** `do` → Vangelis: trust +1 · mini-game “The first shift”
   - **Not now.** `later`
 
-#### Vangelis · `gig-errands-rafi-1999-basket` · age 21–22 (1999)
+#### Vangelis · `gig-errands-rafi-1999-basket` · age 21–22 (1986)
 
 *With Vangelis · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11011,7 +11353,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “I know all the buildings. Give it here.” — up to 1 coin · about 45 min** `do` → Vangelis: trust +1 · mini-game “The route”
   - **Not now.** `later`
 
-#### Vangelis · `gig-errands-rafi-1999-cup` · age 21–22 (1999)
+#### Vangelis · `gig-errands-rafi-1999-cup` · age 21–22 (1986)
 
 *With Vangelis · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11028,7 +11370,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “I know all the buildings. Give it here.” — up to 1 coin · about 45 min** `do` → Vangelis: trust +1 · mini-game “The route”
   - **Not now.** `later`
 
-#### Mum · `gig-kitchen-help-1999-basket` · age 21–22 (1999)
+#### Mum · `gig-kitchen-help-1999-basket` · age 21–22 (1986)
 
 *With Maria · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11045,7 +11387,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: peel, wash, tidy. It's not a wage — it's a thank-you. — up to 1 coin · about 25 min** `do` → Maria: trust +1 · mini-game “Rolled cuffs”
   - **Not now.** `later`
 
-#### Mum · `gig-kitchen-help-1999-cup` · age 21–22 (1999)
+#### Mum · `gig-kitchen-help-1999-cup` · age 21–22 (1986)
 
 *With Maria · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11062,7 +11404,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: peel, wash, tidy. It's not a wage — it's a thank-you. — up to 1 coin · about 25 min** `do` → Maria: trust +1 · mini-game “Rolled cuffs”
   - **Not now.** `later`
 
-#### The Big Kids on the Pitch · `gig-penalty-contest-1999-basket` · age 21–22 (1999)
+#### The Big Kids on the Pitch · `gig-penalty-contest-1999-basket` · age 21–22 (1986)
 
 *At The pitch · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11076,7 +11418,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Five kicks. No money — for the name.** `do`
   - **Not now.** `later`
 
-#### The Big Kids on the Pitch · `gig-penalty-contest-1999-cup` · age 21–22 (1999)
+#### The Big Kids on the Pitch · `gig-penalty-contest-1999-cup` · age 21–22 (1986)
 
 *At The pitch · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11090,7 +11432,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Five kicks. No money — for the name.** `do`
   - **Not now.** `later`
 
-#### The Lads on the Pitch · `gig-rumble-pitch-1999-basket` · age 21–22 (1999)
+#### The Lads on the Pitch · `gig-rumble-pitch-1999-basket` · age 21–22 (1986)
 
 *At The pitch · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11107,7 +11449,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Bet: take the bet — up to 1 coin · about 30 min** `do`
   - **Not now.** `later`
 
-#### The Lads on the Pitch · `gig-rumble-pitch-1999-cup` · age 21–22 (1999)
+#### The Lads on the Pitch · `gig-rumble-pitch-1999-cup` · age 21–22 (1986)
 
 *At The pitch · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11124,7 +11466,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Bet: take the bet — up to 1 coin · about 30 min** `do`
   - **Not now.** `later`
 
-#### The Stall on the Way · `gig-seeds-route-1999-basket` · age 21–22 (1999)
+#### The Stall on the Way · `gig-seeds-route-1999-basket` · age 21–22 (1986)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11141,7 +11483,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: sell seeds to people walking to the match. — up to 1 coin · about 30 min** `do` · mini-game “The window”
   - **Not now.** `later`
 
-#### The Stall on the Way · `gig-seeds-route-1999-cup` · age 21–22 (1999)
+#### The Stall on the Way · `gig-seeds-route-1999-cup` · age 21–22 (1986)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11158,7 +11500,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: sell seeds to people walking to the match. — up to 1 coin · about 30 min** `do` · mini-game “The window”
   - **Not now.** `later`
 
-#### The Box of Scarves · `gig-sell-scarves-1999-basket` · age 21–22 (1999)
+#### The Box of Scarves · `gig-sell-scarves-1999-basket` · age 21–22 (1986)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11175,7 +11517,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: stand with the box before they go in. — up to 1 coin · about 40 min** `do` · mini-game “The window”
   - **Not now.** `later`
 
-#### The Box of Scarves · `gig-sell-scarves-1999-cup` · age 21–22 (1999)
+#### The Box of Scarves · `gig-sell-scarves-1999-cup` · age 21–22 (1986)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11192,7 +11534,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: stand with the box before they go in. — up to 1 coin · about 40 min** `do` · mini-game “The window”
   - **Not now.** `later`
 
-#### The Waiter · `gig-sweep-allenby-1999-basket` · age 21–22 (1999)
+#### The Waiter · `gig-sweep-allenby-1999-basket` · age 21–22 (1986)
 
 *At The hall · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11209,7 +11551,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Sweep up before they get here?” — up to 1 coin · about 40 min** `do`
   - **Not now.** `later`
 
-#### The Waiter · `gig-sweep-allenby-1999-cup` · age 21–22 (1999)
+#### The Waiter · `gig-sweep-allenby-1999-cup` · age 21–22 (1986)
 
 *At The hall · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11226,7 +11568,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Sweep up before they get here?” — up to 1 coin · about 40 min** `do`
   - **Not now.** `later`
 
-#### The doorman · `gig-sweep-hall-1999-basket` · age 21–22 (1999)
+#### The doorman · `gig-sweep-hall-1999-basket` · age 21–22 (1986)
 
 *At The pitch · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11243,7 +11585,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Can I clean? After the game.” — up to 1 coin · about 70 min** `do` → The usher: trust +1 · mini-game “The counter”
   - **Not now.** `later`
 
-#### The doorman · `gig-sweep-hall-1999-cup` · age 21–22 (1999)
+#### The doorman · `gig-sweep-hall-1999-cup` · age 21–22 (1986)
 
 *At The pitch · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11260,7 +11602,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Can I clean? After the game.” — up to 1 coin · about 70 min** `do` → The usher: trust +1 · mini-game “The counter”
   - **Not now.** `later`
 
-#### The Car Park Under the Building · `gig-wash-cars-1999-basket` · age 21–22 (1999)
+#### The Car Park Under the Building · `gig-wash-cars-1999-basket` · age 21–22 (1986)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11277,7 +11619,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: wash two cars. Bucket, sponge, cash. — up to 1 coin · about 60 min** `do` · mini-game “The old shirt”
   - **Not now.** `later`
 
-#### The Car Park Under the Building · `gig-wash-cars-1999-cup` · age 21–22 (1999)
+#### The Car Park Under the Building · `gig-wash-cars-1999-cup` · age 21–22 (1986)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11294,7 +11636,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: wash two cars. Bucket, sponge, cash. — up to 1 coin · about 60 min** `do` · mini-game “The old shirt”
   - **Not now.** `later`
 
-#### Kostas · `ofir-cup99` · age 21–22 (1999)
+#### Kostas · `ofir-cup99` · age 21–22 (1986)
 
 *With Kostas · source THE WORKER `chapter1999cup` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11308,7 +11650,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **“Like the old days.”** `go` (only when holds at least 1 coins) → -1 coins · the life remembers `wk:c99:route` · the life remembers `wk:c99:with-ofir` · the life remembers `wk:arrived:late` · Kostas: fondness +1
   - **“Not this time.”** `no`
 
-#### `rg-gate-99` · age 21–22 (1999)
+#### `rg-gate-99` · age 21–22 (1986)
 
 *At The ground · source THE WORKER `chapter1999cup` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11322,26 +11664,26 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *Body against body, the smell of sunflower seeds and burnt rubber. The ticket man tears half a ticket without looking, and someone behind shoves you in with his knee.*
   - On opening: the life remembers `wk:c99:in`
 
-#### Sotiris · `a-fixed` · age 22–46 (2000)
+#### Sotiris · `a-fixed` · age 22–46 (1987)
 
-*With Foteini · source THE WORKER `chapterWindows` · plays on every club · one a day per person and place; each branch once, the first that holds*
+*With Sotiris · source THE WORKER `chapterWindows` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
-*Direction: wide on on Θεοφάνους at 18:10 (sunset), medium on Foteini for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+*Direction: wide on on Θεοφάνους at 18:10 (sunset), medium on Sotiris for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
 
 - **Branch 1** — when: `a:shelf` is `straight`
-  > **Foteini:** “Straight?”
+  > **Sotiris:** “Straight?”
   > **Marios:** “For the wall.”
-  > **Foteini:** “The wall's old. Show some respect.”
+  > **Sotiris:** “The wall's old. Show some respect.”
   > *Sotiris: “Straight?” — “For the wall.” — Sotiris: “The wall's old. Show some respect.”*
   - On opening: the life remembers `wk:a:fixed` · the life remembers `proof:home_project` · the life remembers `wk:ending:a-fixed` = fixed
 
 - **Branch 2** — when: always
-  > **Foteini:** “It's standing.”
+  > **Sotiris:** “It's standing.”
   > **Marios:** “A bit crooked.”
-  > **Foteini:** “So are you lot. And you're still standing.”
+  > **Sotiris:** “So are you lot. And you're still standing.”
   - On opening: the life remembers `wk:a:fixed` · the life remembers `wk:ending:a-fixed` = fixed
 
-#### `abroad-door` · age 22–26 (2000)
+#### `abroad-door` · age 22–26 (1987)
 
 *At Home · source THE WORKER `rooms2000Looks` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11350,7 +11692,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *Outside, the city, and not really yours yet. Tonight's at home.*
 
-#### `abroad-laptop` · age 22–26 (2000)
+#### `abroad-laptop` · age 22–26 (1987)
 
 *At Home · source THE WORKER `rooms2000Looks` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11359,7 +11701,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *The laptop open on the table. What's on the screen is work, and what's in the second tab — home.*
 
-#### `abroad-phone` · age 22–26 (2000)
+#### `abroad-phone` · age 22–26 (1987)
 
 *At Home · source THE WORKER `rooms2000Looks` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11368,7 +11710,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *The phone on the coffee table. The time on it is the time here, and it doesn't feel like it yet.*
 
-#### `abroad-tv` · age 22–26 (2000)
+#### `abroad-tv` · age 22–26 (1987)
 
 *At Home · source THE WORKER `rooms2000Looks` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11377,7 +11719,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *An old telly that came with the flat. The broadcast arrives a few seconds late — Dad hears a goal before you.*
 
-#### Dad · `b-box` · age 22–23 (2000)
+#### Dad · `b-box` · age 22–23 (1987)
 
 *With Dad · source THE WORKER `chapter2000bridge` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11396,7 +11738,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **(Close it.)** `private` → the life remembers `wk:b:box` · the life remembers `wk:b:theme` = private
     > *Dad: “We don't have to open everything tonight.”*
 
-#### `b-box-lid` · age 22–23 (2000)
+#### `b-box-lid` · age 22–23 (1987)
 
 *At The corner · source THE WORKER `chapter2000bridge` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11406,7 +11748,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *The Box on the shelf. You took it down, and the lid creaked the way it's creaked since you were eight.*
   - On opening: the life remembers `wk:open:redbox`
 
-#### `b-close` · age 22–23 (2000)
+#### `b-close` · age 22–23 (1987)
 
 *At The corner · source THE WORKER `chapter2000bridge` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11424,7 +11766,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *You sat outside the kiosk until Vangelis closed, then a bit longer, on the pavement.*
   - On opening: the life remembers `wk:ending:b-close` = people
 
-#### Maria · `b-home` · age 22–23 (2000)
+#### Maria · `b-home` · age 22–23 (1987)
 
 *With Maria · source THE WORKER `chapter2000bridge` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11441,7 +11783,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **“I'm going to bed.”** `rest` → the life remembers `wk:b:night` · the life remembers `wk:b:with` = rest
     > *Maria: “Fine. Tomorrow it'll still be a Double.”*
 
-#### Vangelis · `b-kiosk` · age 22–23 (2000)
+#### Vangelis · `b-kiosk` · age 22–23 (1987)
 
 *With Vangelis · source THE WORKER `chapter2000bridge` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11459,7 +11801,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **“I'm free tonight. Come on.”** `evening` → the life remembers `wk:b:commit` · the life remembers `wk:b:commitKind` = people · the life remembers `wk:life:team` · Pavlos: fondness +1
     > *Vangelis: “Then sit on the customers' side.”*
 
-#### Dad · `b-kobi` · age 22–23 (2000)
+#### Dad · `b-kobi` · age 22–23 (1987)
 
 *With Dad · source THE WORKER `chapter2000bridge` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11470,7 +11812,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > **Marios:** “From the gate I know the way. The rest I make up.”
   - On opening: Dad remembers: bridge night
 
-#### Maria · `b-rachel` · age 22–23 (2000)
+#### Maria · `b-rachel` · age 22–23 (1987)
 
 *With Maria · source THE WORKER `chapter2000bridge` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11481,7 +11823,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > **Marios:** “That's a slightly longer story.”
   - On opening: Maria remembers: bridge night
 
-#### `community-board` · age 22–26 (2000)
+#### `community-board` · age 22–26 (1987)
 
 *At Home · source THE WORKER `rooms2000Looks` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11490,7 +11832,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *A corkboard: a duty rota, the phone number of whoever has the key, and a note: “Who took the marker?”.*
 
-#### `community-kettle` · age 22–26 (2000)
+#### `community-kettle` · age 22–26 (1987)
 
 *At Home · source THE WORKER `rooms2000Looks` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11499,7 +11841,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *A kettle and paper cups. Whoever comes first boils the water, and that's the whole ceremony.*
 
-#### `d-bed-afternoon` · age 22–23 (2000)
+#### `d-bed-afternoon` · age 22–23 (1987)
 
 *At The ground · source THE WORKER `chapter2000double` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11513,7 +11855,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Actually sleep.** `sleep` → the life remembers `wk:d:pick1:sleep` · the life remembers `wk:d:did`
   - **Not now.** `later`
 
-#### `d-box` · age 22–23 (2000)
+#### `d-box` · age 22–23 (1987)
 
 *Reached only from another conversation (its `goto`) · source THE WORKER `chapter2000double` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11528,7 +11870,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *Everything on the table. Stubs, notes, cuttings. Not much paper, for all of that.*
   - On opening: the life remembers `wk:d:did`
 
-#### `d-box-afternoon` · age 22–23 (2000)
+#### `d-box-afternoon` · age 22–23 (1987)
 
 *At The ground · source THE WORKER `chapter2000double` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11542,7 +11884,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Go up to your room and open the Box.** `box` → reputation +1 · the life remembers `wk:d:pick1:box` · then `d-box`
   - **Not now.** `later`
 
-#### `d-home-afternoon` · age 22–23 (2000)
+#### `d-home-afternoon` · age 22–23 (1987)
 
 *At The ground · source THE WORKER `chapter2000double` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11556,7 +11898,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Sit with Mum and Dad without talking about the final.** `family` → Dad: fondness +1 · Maria: fondness +1 · the life remembers `wk:d:pick1:family` · the life remembers `wk:d:did`
   - **Not now.** `later`
 
-#### `d-kiosk-afternoon` · age 22–23 (2000)
+#### `d-kiosk-afternoon` · age 22–23 (1987)
 
 *At The ground · source THE WORKER `chapter2000double` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11567,7 +11909,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Take a shift. The final costs money.** `work` (only when none of (has `d:pick1:work`)) · mini-game “The counter”
   - **Not now.** `later`
 
-#### `d-match` · age 22–23 (2000)
+#### `d-match` · age 22–23 (1987)
 
 *At The ground · source THE WORKER `chapter2000double` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11578,7 +11920,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Breathe. Watch. This time to the end.** `breathe` · then `d-pens`
   - **Hold on to whoever's next to you.** `hold` · then `d-pens`
 
-#### `d-next-afternoon` · age 22–23 (2000)
+#### `d-next-afternoon` · age 22–23 (1987)
 
 *At The ground · source THE WORKER `chapter2000double` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11593,7 +11935,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *Tuesday. One more afternoon left before the final.*
   - On opening: the life remembers `wk:d:did` = false · the life remembers `wk:d:pick1`
 
-#### `d-page` · age 22–23 (2000)
+#### `d-page` · age 22–23 (1987)
 
 *Reached only from another conversation (its `goto`) · source THE WORKER `chapter2000double` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11604,7 +11946,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *You add a small note in the margin and leave the source next to it. Not winning an argument; leaving a more reliable trace.*
   - On opening: reputation +1 · the life remembers `wk:d:pick1:page` · the life remembers `wk:d:did`
 
-#### `d-walk` · age 22–23 (2000)
+#### `d-walk` · age 22–23 (1987)
 
 *At The ground · source THE WORKER `chapter2000double` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11622,7 +11964,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *Who's next to you.*
   - Then: `d-family`
 
-#### The fan shop · `fan-shop-2000-double` · age 22–23 (2000)
+#### The fan shop · `fan-shop-2000-double` · age 22–23 (1987)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11634,7 +11976,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Look at the rail** `rail`
   - **Hear about the order** `order` · then `gig-order-shop-2000-double`
 
-#### The fan shop · `fan-shop-2000-title` · age 22–23 (2000)
+#### The fan shop · `fan-shop-2000-title` · age 22–23 (1987)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11646,7 +11988,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Look at the rail** `rail`
   - **Hear about the order** `order` · then `gig-order-shop-2000-title`
 
-#### The Big Kids in the Alley · `gig-alley-coin-2000-double` · age 22–23 (2000)
+#### The Big Kids in the Alley · `gig-alley-coin-2000-double` · age 22–23 (1987)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11663,7 +12005,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Bet: one coins to get in. · about 10 min** `do` → the life remembers `wk:work:paid:2000-double`
   - **Not now.** `later`
 
-#### The Big Kids in the Alley · `gig-alley-coin-2000-title` · age 22–23 (2000)
+#### The Big Kids in the Alley · `gig-alley-coin-2000-title` · age 22–23 (1987)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11680,7 +12022,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Bet: one coins to get in. · about 10 min** `do` → the life remembers `wk:work:paid:2000-title`
   - **Not now.** `later`
 
-#### The Teacher · `gig-board-classroom-2000-double` · age 22–23 (2000)
+#### The Teacher · `gig-board-classroom-2000-double` · age 22–23 (1987)
 
 *At School · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11697,7 +12039,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: wipe the board, straighten chairs, clean the cloths. — up to 1 coin · about 15 min** `do` → The teacher: trust +1 · mini-game “Chalk on the table”
   - **Not now.** `later`
 
-#### The Teacher · `gig-board-classroom-2000-title` · age 22–23 (2000)
+#### The Teacher · `gig-board-classroom-2000-title` · age 22–23 (1987)
 
 *At School · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11714,7 +12056,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: wipe the board, straighten chairs, clean the cloths. — up to 1 coin · about 15 min** `do` → The teacher: trust +1 · mini-game “Chalk on the table”
   - **Not now.** `later`
 
-#### After the Whistle · `gig-bottles-ground-2000-double` · age 22–23 (2000)
+#### After the Whistle · `gig-bottles-ground-2000-double` · age 22–23 (1987)
 
 *At The ground · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11731,7 +12073,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: collect bottles before the cleaners do — up to 1 coin · about 30 min** `do` · mini-game “The window”
   - **Not now.** `later`
 
-#### After the Whistle · `gig-bottles-ground-2000-title` · age 22–23 (2000)
+#### After the Whistle · `gig-bottles-ground-2000-title` · age 22–23 (1987)
 
 *At The ground · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11748,7 +12090,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: collect bottles before the cleaners do — up to 1 coin · about 30 min** `do` · mini-game “The window”
   - **Not now.** `later`
 
-#### The Chairs at the End · `gig-chairs-end-2000-double` · age 22–23 (2000)
+#### The Chairs at the End · `gig-chairs-end-2000-double` · age 22–23 (1987)
 
 *At The hall · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11767,7 +12109,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: banner first. Let them see it from the entrance. — up to 1 coin · about 35 min** `do-banner` → the life remembers `wk:chore:order` = banner · mini-game “The first shift”
   - **Not now.** `later`
 
-#### The Chairs at the End · `gig-chairs-end-2000-title` · age 22–23 (2000)
+#### The Chairs at the End · `gig-chairs-end-2000-title` · age 22–23 (1987)
 
 *At The hall · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11786,7 +12128,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: banner first. Let them see it from the entrance. — up to 1 coin · about 35 min** `do-banner` → the life remembers `wk:chore:order` = banner · mini-game “The first shift”
   - **Not now.** `later`
 
-#### The man on the corner · `gig-crates-allenby-2000-double` · age 22–23 (2000)
+#### The man on the corner · `gig-crates-allenby-2000-double` · age 22–23 (1987)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11803,7 +12145,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Take them in? I'm strong.” — up to 1 coin · about 45 min** `do` · mini-game “The first shift”
   - **Not now.** `later`
 
-#### The man on the corner · `gig-crates-allenby-2000-title` · age 22–23 (2000)
+#### The man on the corner · `gig-crates-allenby-2000-title` · age 22–23 (1987)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11820,7 +12162,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Take them in? I'm strong.” — up to 1 coin · about 45 min** `do` · mini-game “The first shift”
   - **Not now.** `later`
 
-#### Vangelis · `gig-crates-kiosk-2000-double` · age 22–23 (2000)
+#### Vangelis · `gig-crates-kiosk-2000-double` · age 22–23 (1987)
 
 *With Vangelis · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11837,7 +12179,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Got anything to sort? To carry?” — up to 1 coin · about 50 min** `do` → Vangelis: trust +1 · mini-game “The first shift”
   - **Not now.** `later`
 
-#### Vangelis · `gig-crates-kiosk-2000-title` · age 22–23 (2000)
+#### Vangelis · `gig-crates-kiosk-2000-title` · age 22–23 (1987)
 
 *With Vangelis · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11854,7 +12196,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Got anything to sort? To carry?” — up to 1 coin · about 50 min** `do` → Vangelis: trust +1 · mini-game “The first shift”
   - **Not now.** `later`
 
-#### Vangelis · `gig-errands-rafi-2000-double` · age 22–23 (2000)
+#### Vangelis · `gig-errands-rafi-2000-double` · age 22–23 (1987)
 
 *With Vangelis · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11871,7 +12213,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “I know all the buildings. Give it here.” — up to 1 coin · about 45 min** `do` → Vangelis: trust +1 · mini-game “The route”
   - **Not now.** `later`
 
-#### Vangelis · `gig-errands-rafi-2000-title` · age 22–23 (2000)
+#### Vangelis · `gig-errands-rafi-2000-title` · age 22–23 (1987)
 
 *With Vangelis · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11888,7 +12230,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “I know all the buildings. Give it here.” — up to 1 coin · about 45 min** `do` → Vangelis: trust +1 · mini-game “The route”
   - **Not now.** `later`
 
-#### Mum · `gig-kitchen-help-2000-double` · age 22–23 (2000)
+#### Mum · `gig-kitchen-help-2000-double` · age 22–23 (1987)
 
 *With Maria · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11905,7 +12247,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: peel, wash, tidy. It's not a wage — it's a thank-you. — up to 1 coin · about 25 min** `do` → Maria: trust +1 · mini-game “Rolled cuffs”
   - **Not now.** `later`
 
-#### Mum · `gig-kitchen-help-2000-title` · age 22–23 (2000)
+#### Mum · `gig-kitchen-help-2000-title` · age 22–23 (1987)
 
 *With Maria · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11922,7 +12264,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: peel, wash, tidy. It's not a wage — it's a thank-you. — up to 1 coin · about 25 min** `do` → Maria: trust +1 · mini-game “Rolled cuffs”
   - **Not now.** `later`
 
-#### The Big Kids on the Pitch · `gig-penalty-contest-2000-double` · age 22–23 (2000)
+#### The Big Kids on the Pitch · `gig-penalty-contest-2000-double` · age 22–23 (1987)
 
 *At The pitch · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11936,7 +12278,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Five kicks. No money — for the name.** `do`
   - **Not now.** `later`
 
-#### The Big Kids on the Pitch · `gig-penalty-contest-2000-title` · age 22–23 (2000)
+#### The Big Kids on the Pitch · `gig-penalty-contest-2000-title` · age 22–23 (1987)
 
 *At The pitch · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11950,7 +12292,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Five kicks. No money — for the name.** `do`
   - **Not now.** `later`
 
-#### The Stall on the Way · `gig-seeds-route-2000-double` · age 22–23 (2000)
+#### The Stall on the Way · `gig-seeds-route-2000-double` · age 22–23 (1987)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11967,7 +12309,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: sell seeds to people walking to the match. — up to 1 coin · about 30 min** `do` · mini-game “The window”
   - **Not now.** `later`
 
-#### The Stall on the Way · `gig-seeds-route-2000-title` · age 22–23 (2000)
+#### The Stall on the Way · `gig-seeds-route-2000-title` · age 22–23 (1987)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -11984,7 +12326,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: sell seeds to people walking to the match. — up to 1 coin · about 30 min** `do` · mini-game “The window”
   - **Not now.** `later`
 
-#### The Box of Scarves · `gig-sell-scarves-2000-double` · age 22–23 (2000)
+#### The Box of Scarves · `gig-sell-scarves-2000-double` · age 22–23 (1987)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12001,7 +12343,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: stand with the box before they go in. — up to 1 coin · about 40 min** `do` · mini-game “The window”
   - **Not now.** `later`
 
-#### The Box of Scarves · `gig-sell-scarves-2000-title` · age 22–23 (2000)
+#### The Box of Scarves · `gig-sell-scarves-2000-title` · age 22–23 (1987)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12018,7 +12360,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: stand with the box before they go in. — up to 1 coin · about 40 min** `do` · mini-game “The window”
   - **Not now.** `later`
 
-#### The Waiter · `gig-sweep-allenby-2000-double` · age 22–23 (2000)
+#### The Waiter · `gig-sweep-allenby-2000-double` · age 22–23 (1987)
 
 *At The hall · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12035,7 +12377,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Sweep up before they get here?” — up to 2 coins · about 40 min** `do`
   - **Not now.** `later`
 
-#### The Waiter · `gig-sweep-allenby-2000-title` · age 22–23 (2000)
+#### The Waiter · `gig-sweep-allenby-2000-title` · age 22–23 (1987)
 
 *At The hall · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12052,7 +12394,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Sweep up before they get here?” — up to 2 coins · about 40 min** `do`
   - **Not now.** `later`
 
-#### The doorman · `gig-sweep-hall-2000-double` · age 22–23 (2000)
+#### The doorman · `gig-sweep-hall-2000-double` · age 22–23 (1987)
 
 *At The pitch · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12069,7 +12411,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Can I clean? After the game.” — up to 2 coins · about 70 min** `do` → The usher: trust +1 · mini-game “The counter”
   - **Not now.** `later`
 
-#### The doorman · `gig-sweep-hall-2000-title` · age 22–23 (2000)
+#### The doorman · `gig-sweep-hall-2000-title` · age 22–23 (1987)
 
 *At The pitch · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12086,7 +12428,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: “Can I clean? After the game.” — up to 2 coins · about 70 min** `do` → The usher: trust +1 · mini-game “The counter”
   - **Not now.** `later`
 
-#### The Car Park Under the Building · `gig-wash-cars-2000-double` · age 22–23 (2000)
+#### The Car Park Under the Building · `gig-wash-cars-2000-double` · age 22–23 (1987)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12103,7 +12445,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: wash two cars. Bucket, sponge, cash. — up to 2 coins · about 60 min** `do` · mini-game “The old shirt”
   - **Not now.** `later`
 
-#### The Car Park Under the Building · `gig-wash-cars-2000-title` · age 22–23 (2000)
+#### The Car Park Under the Building · `gig-wash-cars-2000-title` · age 22–23 (1987)
 
 *At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12120,7 +12462,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Job: wash two cars. Bucket, sponge, cash. — up to 2 coins · about 60 min** `do` · mini-game “The old shirt”
   - **Not now.** `later`
 
-#### `hallnew-balls` · age 22–26 (2000)
+#### `hallnew-balls` · age 22–26 (1987)
 
 *At Home · source THE WORKER `rooms2000Looks` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12129,7 +12471,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *A ball cage. Half of them too soft, and the pump's with whoever didn't turn up.*
 
-#### `hallnew-key` · age 22–26 (2000)
+#### `hallnew-key` · age 22–26 (1987)
 
 *At Home · source THE WORKER `rooms2000Looks` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12138,7 +12480,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *One key, on a lanyard, hanging by the doors. First in opens up, last out locks.*
 
-#### `jaffa-bustan` · age 22–47 (2000)
+#### `jaffa-bustan` · age 22–47 (1987)
 
 *At The corner · source THE WORKER `chapterFriends` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12147,7 +12489,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *A café, shutter down. The tables inside, the chairs upside down on them.*
 
-#### `jaffa-cafe` · age 22–47 (2000)
+#### `jaffa-cafe` · age 22–47 (1987)
 
 *At The corner · source THE WORKER `chapterFriends` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12156,7 +12498,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *Café Jaffna. A sign in three languages, a tall blue door, and nobody inside is in a hurry.*
 
-#### `jaffa-kiosk` · age 22–47 (2000)
+#### `jaffa-kiosk` · age 22–47 (1987)
 
 *At The corner · source THE WORKER `chapterFriends` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12165,7 +12507,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *A green kiosk covered in old posters. Like Vangelis's kiosk, except nobody here knows you.*
 
-#### `jaffa-shutters` · age 22–47 (2000)
+#### `jaffa-shutters` · age 22–47 (1987)
 
 *At The corner · source THE WORKER `chapterFriends` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12174,7 +12516,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *The kiosk on the boulevard, shut. In an hour they'll open it, and then this boulevard will be a different place.*
 
-#### `jaffa-tower` · age 22–47 (2000)
+#### `jaffa-tower` · age 22–47 (1987)
 
 *At The corner · source THE WORKER `chapterFriends` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12183,7 +12525,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *The clock tower, in the middle of the square. This is where people meet, because you can't miss it — even if you landed two hours ago.*
 
-#### Kostas · `k-told` · age 22–46 (2000)
+#### Kostas · `k-told` · age 22–46 (1987)
 
 *With Kostas · source THE WORKER `chapterWindows` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12201,7 +12543,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **“Not a decade. Just slowing down.”** `slower` → the life remembers `wk:k:told` · the life remembers `wk:life:football` = balanced
     > *Kostas: “Then you don't need to give it a name.” — “I just wanted you to know.”*
 
-#### Dad · `kobi-title` · age 22–23 (2000)
+#### Dad · `kobi-title` · age 22–23 (1987)
 
 *With Dad · source THE WORKER `chapter2000double` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12216,7 +12558,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **“I'll get there on my own.”** `later`
     > *“On your own.” He looked at you for a long moment.*
 
-#### `m86-after` · age 22–46 (2000)
+#### `m86-after` · age 22–46 (1987)
 
 *Reached only from another conversation (its `goto`) · source THE WORKER `threads` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12242,7 +12584,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *In the evening you told Dad. He said “So what if they weren't”. You didn't understand that for years.*
   - On opening: the life remembers `wk:m86:done` · Dad: trust +1
 
-#### `m86-yard` · age 22–46 (2000)
+#### `m86-yard` · age 22–46 (1987)
 
 *At The corner · source THE WORKER `threads` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12257,7 +12599,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Keep quiet. Let him tell it.** `silent` → the life remembers `wk:m86:silent` · then `m86-after`
   - **“I was there. You weren't.”** `boast` → Kostas: fondness +1 · the life remembers `wk:m86:boasted` · then `m86-after`
 
-#### `port-board` · age 22–26 (2000)
+#### `port-board` · age 22–26 (1987)
 
 *At Home · source THE WORKER `rooms2000Looks` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12266,7 +12608,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *The departures board. Names of cities you only know from draws.*
 
-#### `promenade-steps` · age 22–47 (2000)
+#### `promenade-steps` · age 22–47 (1987)
 
 *At The corner · source THE WORKER `chapterFriends` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12275,7 +12617,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *Stone steps down to the sand. You sit on them with your back to the city, and that's the whole idea.*
 
-#### `redbox-abroad` · age 22–26 (2000)
+#### `redbox-abroad` · age 22–26 (1987)
 
 *At Home · source THE WORKER `rooms2000Looks` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12286,7 +12628,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Open it** `open` → the life remembers `wk:open:redbox`
   - **Leave it** `shut`
 
-#### `redbox-shelf` · age 22–35 (2000)
+#### `redbox-shelf` · age 22–35 (1987)
 
 *At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12297,7 +12639,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Take it down and open it** `open` → the life remembers `wk:open:redbox`
   - **Leave it on the shelf** `shut`
 
-#### `scarf-kid-2000` · age 22–46 (2000)
+#### `scarf-kid-2000` · age 22–46 (1987)
 
 *At The corner · source THE WORKER `threads` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12316,7 +12658,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *He goes looking for it from someone else. And that's fine. That's how it gets passed on.*
   - On opening: reputation +1
 
-#### `scarf-kobi-86` · age 22–46 (2000)
+#### `scarf-kobi-86` · age 22–46 (1987)
 
 *With Dad · source THE WORKER `threads` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12328,7 +12670,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *That's all he said. It was too long for you and dragged on the ground.*
   - On opening: the life remembers `wk:scarf:given` · Dad: fondness +1 · reputation +1 · Dad remembers: gave me the scarf
 
-#### `scarf-ofir-98` · age 22–46 (2000)
+#### `scarf-ofir-98` · age 22–46 (1987)
 
 *At The corner · source THE WORKER `threads` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12344,7 +12686,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 2** — when: always
   > *The scarf isn't yours any more.*
 
-#### `store-shelves` · age 22–26 (2000)
+#### `store-shelves` · age 22–26 (1987)
 
 *At Home · source THE WORKER `rooms2000Looks` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12353,7 +12695,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *Balls in nets, cones, a rolled-up flag. Team gear and stand gear on the same shelves, and nobody gets confused about whose is whose.*
 
-#### The boss · `t-boss` · age 22–23 (2000)
+#### The boss · `t-boss` · age 22–23 (1987)
 
 *At The corner · source THE WORKER `chapter2000double` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12366,7 +12708,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **“No. Not today.”** `no` → the life remembers `wk:life:quit:2000`
     > *He hung up. You didn't know if you had a job on Sunday.*
 
-#### `t-call` · age 22–23 (2000)
+#### `t-call` · age 22–23 (1987)
 
 *Reached only from another conversation (its `goto`) · source THE WORKER `chapter2000double` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12377,7 +12719,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Take the mobile. Call home.** `call` · then `t-call-home`
   - **No. Stay here, inside this.** `stay` → the life remembers `wk:life:title:call` = stayed
 
-#### Maria · `t-call-home` · age 22–23 (2000)
+#### Maria · `t-call-home` · age 22–23 (1987)
 
 *With Maria · source THE WORKER `chapter2000double` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12396,7 +12738,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > **Dad:** “Bring yourself home. I'm waiting up.”
   - On opening: the life remembers `wk:life:title:call` = home · Dad: fondness +1 · Dad remembers: called home
 
-#### `t-close` · age 22–23 (2000)
+#### `t-close` · age 22–23 (1987)
 
 *At The ground · source THE WORKER `chapter2000double` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12406,7 +12748,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *No credits. Four more days to the Cup final.*
   - On opening: the life remembers `wk:t:over` · the life remembers `wk:ending:t-close` = inside
 
-#### `t-confirm` · age 22–23 (2000)
+#### `t-confirm` · age 22–23 (1987)
 
 *Reached only from another conversation (its `goto`) · source THE WORKER `chapter2000double` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12424,7 +12766,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - On opening: the life remembers `wk:t:confirmed`
   - Then: `t-champions`
 
-#### `t-shift` · age 22–23 (2000)
+#### `t-shift` · age 22–23 (1987)
 
 *Reached only from another conversation (its `goto`) · source THE WORKER `chapter2000double` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12435,7 +12777,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *Champions. You weren't there. Four more days.*
   - On opening: the life remembers `wk:t:over` · the life remembers `wk:ending:t-shift` = working
 
-#### `t-src-phone` · age 22–23 (2000)
+#### `t-src-phone` · age 22–23 (1987)
 
 *At The ground · source THE WORKER `chapter2000double` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12454,7 +12796,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *One source. One more — and it's not a rumour anymore.*
   - On opening: the life remembers `wk:t:src:phone`
 
-#### `t-src-radio` · age 22–23 (2000)
+#### `t-src-radio` · age 22–23 (1987)
 
 *At The ground · source THE WORKER `chapter2000double` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12477,7 +12819,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *One more moment. Try again.*
   - On opening: the life remembers `wk:t:src:radio-half`
 
-#### Kostas · `y-after` · age 22–42 (2000)
+#### Kostas · `y-after` · age 22–42 (1987)
 
 *With Kostas · source THE WORKER `chapterTeam` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12503,7 +12845,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **(Sit down with Kostas. My decision hurt him.)** `repair` (only when `y:guestWho` is `metuki`) → the life remembers `wk:y:after` · the life remembers `wk:y:afterKind` = repair · Kostas: fondness +1 · Kostas: trust +1
   - **(Set a personal target for next time.)** `goal` → the life remembers `wk:y:after` · the life remembers `wk:y:afterKind` = goal · the life remembers `wk:life:team:goal` = assist_guest
 
-#### `y-close` · age 22–42 (2000)
+#### `y-close` · age 22–42 (1987)
 
 *At The corner · source THE WORKER `chapterTeam` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12525,7 +12867,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *The photo came out with someone's eyes shut. You left it like that.*
   - On opening: the life remembers `wk:ending:y-close` = photo
 
-#### Ilias · `y-match` · age 22–42 (2000)
+#### Ilias · `y-match` · age 22–42 (1987)
 
 *With Ilias · source THE WORKER `chapterTeam` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12550,7 +12892,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **(Drop out before the match — and hand over the responsibility by agreement.)** `withdraw` → the life remembers `wk:y:match` · the life remembers `wk:y:intent` = withdrew · Ilias: fondness +1 · the life remembers `proof:handover`
     > *Ilias: “We'll carry on. We'll talk later.” — “Good luck. I don't vanish without saying.”*
 
-#### Kostas · `y-name` · age 22–42 (2000)
+#### Kostas · `y-name` · age 22–42 (1987)
 
 *With Kostas · source THE WORKER `chapterTeam` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12569,7 +12911,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **(Not play this time — help only if they ask.)** `social` → the life remembers `wk:y:name` · the life remembers `wk:life:team:name` = עוד התקפה אחת · the life remembers `wk:life:team:role` = social
     > *Kostas: “You can just come along too.” — “Save me a seat after the match.”*
 
-#### The fan shop · `fan-shop-2001-terrace` · age 23–24 (2001)
+#### The fan shop · `fan-shop-2001-terrace` · age 23–24 (1988)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12578,7 +12920,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > **The vendor:** “Look properly. What's not here, isn't anywhere.”
 
-#### Interviewer · `j-archive` · age 23–47 (2001)
+#### Interviewer · `j-archive` · age 23–47 (1988)
 
 *At The corner · source THE WORKER `chapterCareer` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12594,7 +12936,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **(My column — marked as opinion.)** `opinion` → the life remembers `wk:life:interview:item` = opinion · then `j-asked`
     > *Interviewer: “It says ‘opinion’ on it in big letters.” — “Because someone once didn't tell the difference.”*
 
-#### Pavlos · `j-deadline` · age 23–47 (2001)
+#### Pavlos · `j-deadline` · age 23–47 (1988)
 
 *With Pavlos · source THE WORKER `chapterCareer` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12620,7 +12962,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **(Spike it. I've got nothing else I can stand behind.)** `now-kill` → the life remembers `wk:j:board` · the life remembers `wk:j:first` · the life remembers `wk:life:desk:first` = killed · the life remembers `wk:ending:j-deadline` = killed
     > *Pavlos: “Spiking it is a decision too. Just don't make a habit of it.”*
 
-#### `j-ev-notes` · age 23–47 (2001)
+#### `j-ev-notes` · age 23–47 (1988)
 
 *At The corner · source THE WORKER `chapterCareer` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12631,7 +12973,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *Card: I saw — testimony. Marked as testimony, not fact.*
   - On opening: the life remembers `wk:j:ev:notes`
 
-#### `j-ev-phone` · age 23–47 (2001)
+#### `j-ev-phone` · age 23–47 (1988)
 
 *At The corner · source THE WORKER `chapterCareer` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12642,7 +12984,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *Card: I heard — not checked. Who wrote it, and how does he know?*
   - On opening: the life remembers `wk:j:ev:phone`
 
-#### `j-ev-tape` · age 23–47 (2001)
+#### `j-ev-tape` · age 23–47 (1988)
 
 *At The corner · source THE WORKER `chapterCareer` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12653,7 +12995,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *Card: fact — sourced, on tape.*
   - On opening: the life remembers `wk:j:ev:tape`
 
-#### `j-second` · age 23–47 (2001)
+#### `j-second` · age 23–47 (1988)
 
 *At The corner · source THE WORKER `chapterCareer` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12665,7 +13007,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *Card: fact — second source, list in hand. The rumour didn't hold up against it.*
   - On opening: the life remembers `wk:j:second`
 
-#### `j2-arrive` · age 23–47 (2001)
+#### `j2-arrive` · age 23–47 (1988)
 
 *At The corner · source THE WORKER `chapterCareer` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12679,7 +13021,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *On your desk, a brown envelope, no name and no stamp. Someone pushed it under the door.*
   - On opening: the life remembers `wk:j2:arrive`
 
-#### `j2-call` · age 23–47 (2001)
+#### `j2-call` · age 23–47 (1988)
 
 *At The corner · source THE WORKER `chapterCareer` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12692,7 +13034,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *Pavlos: “Now the reader can see what changed.” — “And I have to live with them seeing it.”*
   - On opening: the life remembers `wk:j:fix` · the life remembers `wk:life:desk:j2` = called · the life remembers `proof:public_correction` · the life remembers `wk:ending:j2-call` = called
 
-#### `j2-envelope` · age 23–47 (2001)
+#### `j2-envelope` · age 23–47 (1988)
 
 *At The corner · source THE WORKER `chapterCareer` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12703,7 +13045,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *If it's true — it's a front page. If it isn't — it's another letter, four years from now, on somebody's desk.*
   - On opening: the life remembers `wk:j2:read`
 
-#### `j2-letter` · age 23–47 (2001)
+#### `j2-letter` · age 23–47 (1988)
 
 *At The corner · source THE WORKER `chapterCareer` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12714,7 +13056,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *Signed: the clerk, from the ticket office by the arch. And under it, in blue pen — a phone number.*
   - On opening: the life remembers `wk:j2:read`
 
-#### Pavlos · `j2-scoop` · age 23–47 (2001)
+#### Pavlos · `j2-scoop` · age 23–47 (1988)
 
 *With Pavlos · source THE WORKER `chapterCareer` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12731,7 +13073,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **(Hold the piece — there's not enough to go on.)** `hold` → the life remembers `wk:j:fix` · the life remembers `wk:life:desk:held` · the life remembers `wk:life:desk:j2` = held · the life remembers `wk:ending:j2-scoop` = held
     > *Pavlos: “It won't run today.” — “Better it doesn't run like this.”*
 
-#### `t-task-flags` · age 23–24 (2001)
+#### `t-task-flags` · age 23–24 (1988)
 
 *At The corner · source THE WORKER `chapterCareer` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12747,7 +13089,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *The flags are up. Your shoulders will remember it tomorrow.*
   - On opening: the life remembers `wk:t:task:flags`
 
-#### The fan shop · `fan-shop-2002-europe` · age 24–25 (2002)
+#### The fan shop · `fan-shop-2002-europe` · age 24–25 (1989)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12756,7 +13098,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > **The vendor:** “Look properly. What's not here, isn't anywhere.”
 
-#### `passport-e03` · age 24–25 (2002)
+#### `passport-e03` · age 24–25 (1989)
 
 *At Home · source THE WORKER `rooms2000Looks` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12765,7 +13107,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *A blue passport on the kitchen table. New, and not a single stamp on the pages inside.*
 
-#### Pavlos · `q-drum` · age 27–47 (2005)
+#### Pavlos · `q-drum` · age 27–47 (1992)
 
 *With Pavlos · source THE WORKER `chapterCombos` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12784,7 +13126,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **(Start three tasks to work back into the role.)** `again` → the life remembers `wk:q:drum` · the life remembers `wk:life:terrace:return` = requalification · the life remembers `wk:life:RETURN_LEADERSHIP_CONTRACTS`
     > *Pavlos: “First go back to being someone people can plan with.” — “Fair. What's needed on Thursday?”*
 
-#### Kostas · `q-evening` · age 27–47 (2005)
+#### Kostas · `q-evening` · age 27–47 (1992)
 
 *With Kostas · source THE WORKER `chapterCombos` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12803,7 +13145,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **“Not today. Let's meet over something that isn't a match.”** `other` → the life remembers `wk:q:evening` · the life remembers `wk:life:ofir:next` = nonfootball
     > *Kostas: “So what do we talk about?” — “Start with how you are. We'll go from there.”*
 
-#### Pavlos · `q-week` · age 27–47 (2005)
+#### Pavlos · `q-week` · age 27–47 (1992)
 
 *With Pavlos · source THE WORKER `chapterCombos` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12835,28 +13177,28 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **(For now — work or home; the role's on hold.)** `pause` → the life remembers `wk:q:week` · the life remembers `wk:life:schedule` = pause_public_roles · the life remembers `wk:life:CONSENSUAL_ROLE_HANDOVER`
     > *“What you've already taken on, we'll wrap up together.” — “What I haven't taken on yet, I won't promise.”*
 
-#### Sotiris · `batya-06` · age 28–29 (2006)
+#### Sotiris · `batya-06` · age 28–29 (1993)
 
-*With Foteini · source THE WORKER `batya` · plays on every club · one a day per person and place; each branch once, the first that holds*
+*With Sotiris · source THE WORKER `batya` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
-*Direction: wide on on Θεοφάνους at 18:10 (sunset), medium on Foteini for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+*Direction: wide on on Θεοφάνους at 18:10 (sunset), medium on Sotiris for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
 
 - **Branch 1** — when: has `life:batya:banitsa`
-  > **Foteini:** “Still here? Banitsa doesn't get warmer from being stared at.”
+  > **Sotiris:** “Still here? Banitsa doesn't get warmer from being stared at.”
 
 - **Branch 2** — when: always
-  > **Foteini:** “Come here, skinny. Banitsa. With cheese, no excuses.”
+  > **Sotiris:** “Come here, skinny. Banitsa. With cheese, no excuses.”
   > **Marios:** “For me?”
-  > **Foteini:** “For the boys. The players. Not one of them calls, but they all eat.”
-  > **Foteini:** “And what's left — is yours. You're one of my boys too, just from the stand.”
-  - **(Take a piece, and eat it standing up.)** `eat` → the life remembers `wk:life:batya:banitsa` = ate · Foteini: fondness +1
+  > **Sotiris:** “For the boys. The players. Not one of them calls, but they all eat.”
+  > **Sotiris:** “And what's left — is yours. You're one of my boys too, just from the stand.”
+  - **(Take a piece, and eat it standing up.)** `eat` → the life remembers `wk:life:batya:banitsa` = ate · Sotiris: fondness +1
     > *Sotiris: “Standing, like a horse. But you ate.”*
-  - **(Take the tray inside, to the players.)** `carry` → the life remembers `wk:life:batya:banitsa` = carried · Foteini: fondness +1
+  - **(Take the tray inside, to the players.)** `carry` → the life remembers `wk:life:batya:banitsa` = carried · Sotiris: fondness +1
     > *Sotiris: “Tell them it's from me. And to get back in time to defend, the little bastards.”*
-  - **“I'm not hungry.”** `no` → the life remembers `wk:life:batya:banitsa` = refused · Foteini: fondness +1
+  - **“I'm not hungry.”** `no` → the life remembers `wk:life:batya:banitsa` = refused · Sotiris: fondness +1
     > *Sotiris: “Hungry, nobody asks.” — A piece wrapped in a napkin lands in your pocket.*
 
-#### The fan shop · `fan-shop-2006-home` · age 28–29 (2006)
+#### The fan shop · `fan-shop-2006-home` · age 28–29 (1993)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12865,7 +13207,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > **The vendor:** “Look properly. What's not here, isn't anywhere.”
 
-#### `h-close` · age 28–29 (2006)
+#### `h-close` · age 28–29 (1993)
 
 *At The hall · source THE WORKER `chapter2006home` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12883,7 +13225,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *You walked to the corner and then one more, and then Ilias said he'd carry on alone.*
   - On opening: the life remembers `wk:ending:h-close` = walk
 
-#### `workshop-radio` · age 28–29 (2006)
+#### `workshop-radio` · age 28–29 (1993)
 
 *At Home · source THE WORKER `rooms2000Looks` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12892,7 +13234,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *A transistor radio opened up on the workbench, the batteries to one side. Like the one that used to sit on the kitchen table.*
 
-#### `u-crates` · age 29–30 (2007)
+#### `u-crates` · age 29–30 (1994)
 
 *At The hall · source THE WORKER `chapter2007founding` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12902,7 +13244,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *The crates are still by the doors, the way they arrived. Tomorrow at eight someone will be looking through them.*
   - **(Carry. One crate at a time, to the cage.)** `carry` · mini-game “Sort it”
 
-#### `u-loss-close` · age 29–30 (2007)
+#### `u-loss-close` · age 29–30 (1994)
 
 *At The hall · source THE WORKER `chapter2007founding` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12932,7 +13274,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *A month between the two. One registered, one demolished, and you stood there till it got dark.*
   - On opening: the life remembers `wk:u:done` · the life remembers `wk:life:place:ussishkin` = demolished · the life remembers `wk:life:uss:there` · the life remembers `wk:ending:u-loss-close` = together
 
-#### `u-notes` · age 29–30 (2007)
+#### `u-notes` · age 29–30 (1994)
 
 *At The hall · source THE WORKER `chapter2007founding` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12942,7 +13284,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *Paper and pen, on the bench. Tomorrow at eight someone who wasn't here yesterday will be standing in front of it.*
   - **(Write. Go to each thing and write down where it is.)** `write` · mini-game “The counter”
 
-#### `u-pin` · age 29–30 (2007)
+#### `u-pin` · age 29–30 (1994)
 
 *With Grigoris · source THE WORKER `chapter2007founding` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12962,7 +13304,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *The page stayed blank. You pinned it up anyway — so someone would know there'd been a place for a list here.*
   - On opening: the life remembers `wk:u:key` · the life remembers `wk:u:keyKind` = half
 
-#### `u-up-close` · age 29–30 (2007)
+#### `u-up-close` · age 29–30 (1994)
 
 *At The hall · source THE WORKER `chapter2007founding` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12984,7 +13326,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *The photo came out well, and everyone's in it.*
   - On opening: the life remembers `wk:u:done` · the life remembers `wk:ending:u-up-close` = active
 
-#### Dad · `x-call` · age 30–47 (2008)
+#### Dad · `x-call` · age 30–47 (1995)
 
 *With Dad · source THE WORKER `chapterAbroad` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -12999,7 +13341,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **(Ask to move the call — by agreement.)** `move` → the life remembers `wk:x:call` · the life remembers `wk:life:abroad:call` = renegotiated
     > *Dad: “I'm free tomorrow.” — “Tomorrow, then. Today I'm meeting people here.”*
 
-#### `x-close` · age 30–47 (2008)
+#### `x-close` · age 30–47 (1995)
 
 *At The corner · source THE WORKER `chapterAbroad` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13017,7 +13359,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *The evening ended quietly. In this city, it doesn't feel like being alone any more.*
   - On opening: the life remembers `wk:ending:x-close` = mine
 
-#### Maria · `x-corner` · age 30–47 (2008)
+#### Maria · `x-corner` · age 30–47 (1995)
 
 *With Maria · source THE WORKER `chapterAbroad` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13031,7 +13373,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **(Nothing. Everything stays here, with an address — and a reason to come back.)** `none` → the life remembers `wk:life:abroad:corner` = none · Maria: fondness +1
     > *Maria: “Then I'll keep it.” — “You always keep things.” — “Somebody has to.”*
 
-#### `x-leave` · age 30–47 (2008)
+#### `x-leave` · age 30–47 (1995)
 
 *At The corner · source THE WORKER `chapterAbroad` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13047,7 +13389,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **(Unpaid leave. The money — not the quarter.)** `unpaid` (only when holds at least 40 coins) → the life remembers `wk:x:leave` · the life remembers `wk:life:finale:leave` = unpaid · -40 coins
     > *Approved straight away. Unpaid leave always gets approved straight away.*
 
-#### `x-phone` · age 30–47 (2008)
+#### `x-phone` · age 30–47 (1995)
 
 *At The corner · source THE WORKER `chapterAbroad` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13061,7 +13403,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **(Write: “We'll see how the evening goes here.”)** `maybe` → the life remembers `wk:x:phone`
     > *Dad: “Fine. Let me know.”*
 
-#### Despina · `x-sea` · age 30–47 (2008)
+#### Despina · `x-sea` · age 30–47 (1995)
 
 *With Despina · source THE WORKER `chapterAbroad` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13089,7 +13431,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **(Take nothing. The sea stays here, with an address.)** `nothing` → the life remembers `wk:x:sea` · the life remembers `wk:life:abroad:carry` = none · Despina remembers: x01 last evening · the life remembers `wk:ending:x-sea` = move
     > *Despina: “That's an answer too.” — “It's the answer I can carry.”*
 
-#### Dad · `x-suitcase` · age 30–47 (2008)
+#### Dad · `x-suitcase` · age 30–47 (1995)
 
 *With Dad · source THE WORKER `chapterAbroad` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13108,7 +13450,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **(Decide, for now, to stay.)** `stay` → the life remembers `wk:x:suitcase` · the life remembers `wk:life:abroad:plan` = not_now · the life remembers `wk:ending:x-suitcase` = stay
     > *Maria: “Is that your decision?” — “Yes. For now.” — “Then that's enough.”*
 
-#### Despina · `c10-call` · age 32–33 (2010)
+#### Despina · `c10-call` · age 32–33 (1997)
 
 *With Despina · source THE WORKER `chapter2010champions` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13141,7 +13483,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **(Steer the conversation back to the score.)** `result` → the life remembers `wk:c10:call` · Despina: fondness -1 · the life remembers `wk:c10:kerenUnheard`
     > *Despina: “Then call when you want to talk to me.”*
 
-#### Despina · `c10-callback` · age 32–33 (2010)
+#### Despina · `c10-callback` · age 32–33 (1997)
 
 *With Despina · source THE WORKER `chapter2010champions` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13158,7 +13500,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **(Not tonight. He won't ask.)** `skip` → the life remembers `wk:c10:callback` · Despina: trust -1
     > *Despina didn't call the next day. Or the day after.*
 
-#### Kostas · `c10-lis-anthem` · age 32–33 (2010)
+#### Kostas · `c10-lis-anthem` · age 32–33 (1997)
 
 *With Kostas · source THE WORKER `chapter2010champions` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13178,7 +13520,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **(Text him: “Listen on telly. Later.”)** `later` → the life remembers `wk:c10:lisAnthem` · the life remembers `wk:c10:lisPhone` = later
     > *Dad: “Heard. Safe home.” — Three words, and he doesn't text.*
 
-#### `c10-lis-banner` · age 32–33 (2010)
+#### `c10-lis-banner` · age 32–33 (1997)
 
 *At The corner · source THE WORKER `chapter2010champions` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13187,7 +13529,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *Our flag on the railing, small against all the red around it. It doesn't need to be big.*
 
-#### Kostas · `c10-lis-rail` · age 32–33 (2010)
+#### Kostas · `c10-lis-rail` · age 32–33 (1997)
 
 *With Kostas · source THE WORKER `chapter2010champions` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13200,7 +13542,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **(Leave him the flag and photograph him under it.)** `photo` → the life remembers `wk:c10:lisRail` = photo · the life remembers `wk:own:photo:lisbon2010`
     > *Kostas, the flag, and the roof above them. The photo comes out dark, and it's good.*
 
-#### `c10-lyon-scarf` · age 32–33 (2010)
+#### `c10-lyon-scarf` · age 32–33 (1997)
 
 *At The corner · source THE WORKER `chapter2010champions` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13209,7 +13551,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *Your scarf, wet, next to someone else's cloth. By the end of the night it'll weigh twice as much.*
 
-#### `c10-salz-banner` · age 32–33 (2010)
+#### `c10-salz-banner` · age 32–33 (1997)
 
 *At The corner · source THE WORKER `chapter2010champions` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13218,7 +13560,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *The flag on the railing, as far from home as a flag can be.*
 
-#### `c10-salz-call` · age 32–33 (2010)
+#### `c10-salz-call` · age 32–33 (1997)
 
 *At The corner · source THE WORKER `chapter2010champions` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13233,7 +13575,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **(Switch it off. This evening is only here.)** `off` → the life remembers `wk:c10:salzCalled`
     > *The phone's in your pocket. Kostas: “Finally, all of you is here.”*
 
-#### Kostas · `c10-salz-find` · age 32–33 (2010)
+#### Kostas · `c10-salz-find` · age 32–33 (1997)
 
 *With Kostas · source THE WORKER `chapter2010champions` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13245,7 +13587,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > **Kostas:** “And that's why I was right. Look at them — everyone came.”
   - On opening: the life remembers `wk:c10:salzFound` · Kostas: fondness +1
 
-#### Kostas · `c10-salz-rail` · age 32–33 (2010)
+#### Kostas · `c10-salz-rail` · age 32–33 (1997)
 
 *With Kostas · source THE WORKER `chapter2010champions` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13259,7 +13601,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **(Hold it over your head. So they see it at home on telly.)** `hold` → the life remembers `wk:c10:salzRail` = held
     > *Your arms ache after five minutes. You don't put them down.*
 
-#### Kostas · `d10-call` · age 32–33 (2010)
+#### Kostas · `d10-call` · age 32–33 (1997)
 
 *With Kostas · source THE WORKER `chapter2010double` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13278,7 +13620,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **(Put the phone in your pocket.)** `here` → the life remembers `wk:d10:call` · Kostas: fondness +1
     > *Kostas: “Put the phone in your pocket.” — “It's already fallen twice.”*
 
-#### Kostas · `d10-call-away` · age 32–33 (2010)
+#### Kostas · `d10-call-away` · age 32–33 (1997)
 
 *With Kostas · source THE WORKER `chapter2010double` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13297,7 +13639,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **(Put the phone in your pocket and hug Kostas.)** `here` → the life remembers `wk:d10:call` · Kostas: fondness +1
     > *Kostas: “Put the phone in your pocket.” — “It's already fallen twice.”*
 
-#### `d10-cloth` · age 32–33 (2010)
+#### `d10-cloth` · age 32–33 (1997)
 
 *At The corner · source THE WORKER `chapter2010double` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13311,7 +13653,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
     > *Double knot. The cloth stops shaking.*
   - **(Leave it. Whoever hung it — can tie it.)** `leave` → the life remembers `wk:d10:cloth` · the life remembers `wk:d10:clothKind` = left
 
-#### Ilias · `d10-cup` · age 32–33 (2010)
+#### Ilias · `d10-cup` · age 32–33 (1997)
 
 *With Ilias · source THE WORKER `chapter2010double` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13328,7 +13670,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
     > *Kostas: “Whoever jumps first knocks the table over.” — “Move it now, then.”*
   - **“Tell me when it's over. Not halfway.”** `later` → the life remembers `wk:d10:cup` · the life remembers `wk:d10:cupKind` = late · he lives it: late
 
-#### Kostas · `d10-derby` · age 32–33 (2010)
+#### Kostas · `d10-derby` · age 32–33 (1997)
 
 *With Kostas · source THE WORKER `chapter2010double` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13348,7 +13690,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **(Check what's really left. No exclamation marks.)** `check` → the life remembers `wk:d10:derby`
     > *Pavlos: “No exclamation marks?” — “We ran out today.”*
 
-#### Pavlos · `d10-math` · age 32–33 (2010)
+#### Pavlos · `d10-math` · age 32–33 (1997)
 
 *With Pavlos · source THE WORKER `chapter2010double` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13366,7 +13708,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
     > *Dad: “Healthy decision.” — “From you?”*
   - **(Help Kostas with the banner.)** `banner` · mini-game “The banner”
 
-#### Maria · `d10-morning` · age 32–33 (2010)
+#### Maria · `d10-morning` · age 32–33 (1997)
 
 *With Maria · source THE WORKER `chapter2010double` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13383,7 +13725,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **(Go back to sleep a bit longer.)** `sleep` → the life remembers `wk:d10:morning`
     > *Maria: “Go. The story's not going anywhere.” — “This time I know.”*
 
-#### Kostas · `d10-pickup` · age 32–33 (2010)
+#### Kostas · `d10-pickup` · age 32–33 (1997)
 
 *With Kostas · source THE WORKER `chapter2010double` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13394,7 +13736,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > **Kostas:** “The boss asked if it was urgent. I said it's a title.”
   > **Miltos:** “Now pray for the Ayalon.”
 
-#### `d10-scarf` · age 32–33 (2010)
+#### `d10-scarf` · age 32–33 (1997)
 
 *At The corner · source THE WORKER `chapter2010double` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13406,7 +13748,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 2** — when: always
   > *Your scarf, between someone else's cloth and the grass.*
 
-#### `d10-spot` · age 32–33 (2010)
+#### `d10-spot` · age 32–33 (1997)
 
 *At The corner · source THE WORKER `chapter2010double` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13419,7 +13761,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **(At the back, next to Pavlos and the phone.)** `phone` → the life remembers `wk:d10:spot` · the life remembers `wk:d10:spotAt` = phone · Pavlos: fondness +1
     > *Pavlos holds the phone up over the heads. Half the pitch is hidden from you.*
 
-#### Pavlos · `d10-title` · age 32–33 (2010)
+#### Pavlos · `d10-title` · age 32–33 (1997)
 
 *With Pavlos · source THE WORKER `chapter2010double` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13454,7 +13796,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **(Stay next to Dad.)** `beside` → the life remembers `wk:d10:title` · Dad: fondness +1
     > *Dad: “Don't go for a minute.” — “I'm here.”*
 
-#### Pavlos · `d10-title-away` · age 32–33 (2010)
+#### Pavlos · `d10-title-away` · age 32–33 (1997)
 
 *With Pavlos · source THE WORKER `chapter2010double` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13488,7 +13830,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **(Answer Dad: “I'm here.”)** `beside` → the life remembers `wk:d10:title` · Dad: fondness +1
     > *Dad: “Don't go for a minute.” — “I'm here.”*
 
-#### The fan shop · `fan-shop-2010-anthem` · age 32–33 (2010)
+#### The fan shop · `fan-shop-2010-anthem` · age 32–33 (1997)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13497,7 +13839,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > **The vendor:** “Look properly. What's not here, isn't anywhere.”
 
-#### The fan shop · `fan-shop-2010-friends` · age 32–33 (2010)
+#### The fan shop · `fan-shop-2010-friends` · age 32–33 (1997)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13506,7 +13848,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > **The vendor:** “Look properly. What's not here, isn't anywhere.”
 
-#### The fan shop · `fan-shop-2010-teddy` · age 32–33 (2010)
+#### The fan shop · `fan-shop-2010-teddy` · age 32–33 (1997)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13515,7 +13857,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > **The vendor:** “Look properly. What's not here, isn't anywhere.”
 
-#### `i-bed` · age 32–33 (2010)
+#### `i-bed` · age 32–33 (1997)
 
 *At The corner · source THE WORKER `chapterFriends` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13525,7 +13867,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *The sofa in the living room: newspapers, a remote, Dad's coat, a box nobody remembers what's in. For two you need all of it.*
   - **(Clear it. Item by item.)** `clear` · mini-game “The first shift”
 
-#### `phone-c05` · age 32–33 (2010)
+#### `phone-c05` · age 32–33 (1997)
 
 *At Home · source THE WORKER `rooms2000Looks` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13534,7 +13876,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *The phone on the table, the screen still lit after the call.*
 
-#### `hh-diary` · age 33–34 (2011)
+#### `hh-diary` · age 33–34 (1998)
 
 *With Despina · source THE WORKER `chapter2011family` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13564,7 +13906,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **“This suits me for now.”** `as-is` → the life remembers `wk:hh:diary` · the life remembers `wk:hh:home` = own_place
     > *Despina: “Totally fine.” — “I was waiting for you to argue.” — “Not about this.”*
 
-#### Dad · `hh-first` · age 33–34 (2011)
+#### Dad · `hh-first` · age 33–34 (1998)
 
 *With Dad · source THE WORKER `chapter2011family` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13584,7 +13926,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **(Cancel a night out in time — and explain to the lads.)** `home` → the life remembers `wk:hh:first` · the life remembers `wk:life:child` · the life remembers `wk:life:family:firstEvening` = home · the life remembers `proof:first_evening` · the life remembers `wk:ending:hh-first` = parent
     > *Kostas: “Look after yourself. We'll manage.” — “Send a photo.” — “Just of the score?”*
 
-#### `hh-fridge` · age 33–34 (2011)
+#### `hh-fridge` · age 33–34 (1998)
 
 *With Despina · source THE WORKER `chapter2011family` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13612,7 +13954,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 6** — when: always
   > *Thursday night. The diary on the fridge: five evenings ticked, and two lines crossed out.*
 
-#### `hh-parent` · age 33–34 (2011)
+#### `hh-parent` · age 33–34 (1998)
 
 *At Home · source THE WORKER `chapter2011family` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13638,7 +13980,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **(Leave the question open. Without deciding alone about two people's lives.)** `later` → the life remembers `wk:hh:parent` · the life remembers `wk:hh:intent` = undecided · the life remembers `wk:ending:hh-parent` = separate
   - **“This suits me. And it's not a sad story.”** `content` → the life remembers `wk:hh:parent` · the life remembers `wk:hh:intent` = no · the life remembers `wk:ending:hh-parent` = separate
 
-#### `hh-week-pair-mon` · age 33–34 (2011)
+#### `hh-week-pair-mon` · age 33–34 (1998)
 
 *Reached only from another conversation (its `goto`) · source THE WORKER `chapter2011family` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13647,7 +13989,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *Monday. Kostas wrote in the group that there's a game Monday — and whoever's not coming, say so.*
 
-#### `hh-week-pair-sun` · age 33–34 (2011)
+#### `hh-week-pair-sun` · age 33–34 (1998)
 
 *Reached only from another conversation (its `goto`) · source THE WORKER `chapter2011family` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13656,7 +13998,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *Sunday. Three lines in the diary, and one evening.*
 
-#### `hh-week-pair-thu` · age 33–34 (2011)
+#### `hh-week-pair-thu` · age 33–34 (1998)
 
 *Reached only from another conversation (its `goto`) · source THE WORKER `chapter2011family` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13665,7 +14007,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *Thursday. Maria's already bought fish.*
 
-#### `hh-week-pair-wed` · age 33–34 (2011)
+#### `hh-week-pair-wed` · age 33–34 (1998)
 
 *Reached only from another conversation (its `goto`) · source THE WORKER `chapter2011family` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13678,7 +14020,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 2** — when: always
   > *Wednesday. Everyone wants Wednesday.*
 
-#### `hh-week-resume` · age 33–34 (2011)
+#### `hh-week-resume` · age 33–34 (1998)
 
 *At Home · source THE WORKER `chapter2011family` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13724,7 +14066,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *The diary on the fridge. The week's still half empty, and the pen's still hanging on its string.*
   - Then: `hh-week-solo-thu`
 
-#### `hh-week-solo-mon` · age 33–34 (2011)
+#### `hh-week-solo-mon` · age 33–34 (1998)
 
 *Reached only from another conversation (its `goto`) · source THE WORKER `chapter2011family` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13733,7 +14075,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *Monday. Kostas wrote in the group that there's a game Monday — and whoever's not coming, say so.*
 
-#### `hh-week-solo-sun` · age 33–34 (2011)
+#### `hh-week-solo-sun` · age 33–34 (1998)
 
 *Reached only from another conversation (its `goto`) · source THE WORKER `chapter2011family` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13742,7 +14084,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *Sunday. Three lines in the diary, and one evening.*
 
-#### `hh-week-solo-thu` · age 33–34 (2011)
+#### `hh-week-solo-thu` · age 33–34 (1998)
 
 *Reached only from another conversation (its `goto`) · source THE WORKER `chapter2011family` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13751,7 +14093,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *Thursday. Maria's already bought fish.*
 
-#### `hh-week-solo-wed` · age 33–34 (2011)
+#### `hh-week-solo-wed` · age 33–34 (1998)
 
 *Reached only from another conversation (its `goto`) · source THE WORKER `chapter2011family` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13760,7 +14102,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *Wednesday. Everyone wants Wednesday.*
 
-#### `l-close` · age 33–34 (2011)
+#### `l-close` · age 33–34 (1998)
 
 *At Home · source THE WORKER `chapter2011family` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13778,7 +14120,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *Three new numbers in the phone, and they all answer.*
   - On opening: the life remembers `wk:l:done` · the life remembers `wk:ending:l-close` = friends
 
-#### The fan shop · `fan-shop-2012-five` · age 34–35 (2012)
+#### The fan shop · `fan-shop-2012-five` · age 34–35 (1999)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13787,7 +14129,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > **The vendor:** “Look properly. What's not here, isn't anywhere.”
 
-#### The fan shop · `fan-shop-2012-terrace` · age 34–35 (2012)
+#### The fan shop · `fan-shop-2012-terrace` · age 34–35 (1999)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13796,7 +14138,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > **The vendor:** “Look properly. What's not here, isn't anywhere.”
 
-#### Pavlos · `n-arrive-amit` · age 34–35 (2012)
+#### Pavlos · `n-arrive-amit` · age 34–35 (1999)
 
 *With Pavlos · source THE WORKER `chapter2012growth` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13818,7 +14160,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > **Marios:** “Give us a box.”
   - **(Carry. One box at a time, to the van.)** `carry` → the life remembers `wk:n:arrived` · the life remembers `wk:life:promise:2012` = kept · mini-game “The first shift”
 
-#### Pavlos · `n-boxes` · age 34–35 (2012)
+#### Pavlos · `n-boxes` · age 34–35 (1999)
 
 *With Pavlos · source THE WORKER `chapter2012growth` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13832,7 +14174,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > **Pavlos:** “They don't carry themselves up.”
   - **(Carry. One box at a time, to the van.)** `carry` · mini-game “The first shift”
 
-#### `n-close` · age 34–35 (2012)
+#### `n-close` · age 34–35 (1999)
 
 *At The hall · source THE WORKER `chapter2012growth` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13862,7 +14204,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *You heard about the final from someone else. The evening — no.*
   - On opening: the life remembers `wk:n:done` · the life remembers `wk:ending:n-close` = elsewhere
 
-#### The phone · `n-echo` · age 34–35 (2012)
+#### The phone · `n-echo` · age 34–35 (1999)
 
 *At Home · source THE WORKER `chapter2012growth` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13906,7 +14248,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > **Pavlos:** “Another party? Give me a time, and I'll believe it.”
   - On opening: the life remembers `wk:n:echo`
 
-#### `n-fridge` · age 34–35 (2012)
+#### `n-fridge` · age 34–35 (1999)
 
 *At The hall · source THE WORKER `chapter2012growth` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13918,7 +14260,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *Maria: “You're telling me now, so we can work around it.” — “I'm writing that sentence down.”*
   - On opening: the life remembers `wk:n:fridge` · the life remembers `proof:planned_commitment` · Maria: trust +1
 
-#### `n-page-money` · age 34–35 (2012)
+#### `n-page-money` · age 34–35 (1999)
 
 *At The hall · source THE WORKER `chapter2012growth` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13929,7 +14271,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *You looked for the clause about a losing year. There isn't one. There's a gap between clause 7 and clause 8.*
   - On opening: the life remembers `wk:n:page:money`
 
-#### The phone · `n-pressure` · age 34–35 (2012)
+#### The phone · `n-pressure` · age 34–35 (1999)
 
 *At Home · source THE WORKER `chapter2012growth` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13975,7 +14317,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **(Write “I'm on my way.” And stay.)** `lie` → the life remembers `wk:life:promise:2012` = lied
     > *“I'm on my way.” Sent. The phone went back in the pocket, and the game came back to the front.*
 
-#### `n-table` · age 34–35 (2012)
+#### `n-table` · age 34–35 (1999)
 
 *At The hall · source THE WORKER `chapter2012growth` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13985,7 +14327,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *You sat down. Your plate was already on the table, and someone poured you water without asking.*
   - On opening: the life remembers `wk:n:sat`
 
-#### Dad · `n-tv` · age 34–35 (2012)
+#### Dad · `n-tv` · age 34–35 (1999)
 
 *With Dad · source THE WORKER `chapter2012growth` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -13997,7 +14339,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > **Dad:** “Don't rush the transfer of ownership.”
   - On opening: the life remembers `wk:n:watching` · Dad: fondness +1
 
-#### `n-whistle` · age 34–35 (2012)
+#### `n-whistle` · age 34–35 (1999)
 
 *At The hall · source THE WORKER `chapter2012growth` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14015,7 +14357,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *The whistle. Third in a row. Everyone around is jumping, and the phone in your pocket is too quiet.*
   - On opening: the life remembers `wk:n:whistle`
 
-#### The phone · `n-word` · age 34–35 (2012)
+#### The phone · `n-word` · age 34–35 (1999)
 
 *At Home · source THE WORKER `chapter2012growth` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14039,7 +14381,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **“After the whistle. Five past nine — if that's OK with you. If not, I'll come at half eight.”** `whistle` → the life remembers `wk:n:word` · the life remembers `wk:life:promise:2012:said` = whistle · the life remembers `wk:promise:cups2012`
     > *“Five past nine. Not quarter past.” — “Five past nine.”*
 
-#### `rehearsal-drums` · age 34–35 (2012)
+#### `rehearsal-drums` · age 34–35 (1999)
 
 *At Home · source THE WORKER `rooms2000Looks` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14048,7 +14390,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *Drums, and one broken stick on the rug. In this room you start quiet, otherwise you can't hear who's out of tune.*
 
-#### `nr-check` · age 37–38 (2015)
+#### `nr-check` · age 37–38 (2002)
 
 *At The hall · source THE WORKER `chapter2015newhall` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14059,7 +14401,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *And underneath, handwritten: “The road to the car park closes after matches — exit by the back gate.” A way in, and a way round.*
   - On opening: the life remembers `wk:nr:checked`
 
-#### `nr-do-confetti` · age 37–38 (2015)
+#### `nr-do-confetti` · age 37–38 (2002)
 
 *At The hall · source THE WORKER `chapter2015newhall` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14071,7 +14413,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
     > *Three red rows. The fourth ran out halfway, and it looks deliberate.*
   - **(Not now.)** `later`
 
-#### Ilias · `nr-do-families` · age 37–38 (2015)
+#### Ilias · `nr-do-families` · age 37–38 (2002)
 
 *With Ilias · source THE WORKER `chapter2015newhall` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14085,7 +14427,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
     > *An hour on the door. By the end you could answer “where are the toilets” without thinking.*
   - **(Not now.)** `later`
 
-#### Dad · `nr-route` · age 37–38 (2015)
+#### Dad · `nr-route` · age 37–38 (2002)
 
 *With Dad · source THE WORKER `chapter2015newhall` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14102,7 +14444,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **(This time we watch with him at home.)** `sofa` → the life remembers `wk:nr:route` · Dad: fondness +1 · the life remembers `wk:ending:nr-route` = sofa
   - **“I'm getting there on my own. I told you in advance.”** `solo` → the life remembers `wk:nr:route` · the life remembers `wk:nr:temporaryHome` = solo · the life remembers `wk:attend:nr-route` = True · the life remembers `wk:ending:nr-route` = solo · he lives it: inside
 
-#### Dad · `p-choice` · age 38–39 (2016)
+#### Dad · `p-choice` · age 38–39 (2003)
 
 *With Dad · source THE WORKER `chapter2016collapse` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14116,7 +14458,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > **Dad:** “Yeah. But today I'm asking you.”
   - On opening: the life remembers `wk:p:asked`
 
-#### `p-do-central` · age 38–39 (2016)
+#### `p-do-central` · age 38–39 (2003)
 
 *At The corner · source THE WORKER `chapter2016collapse` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14128,7 +14470,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
     > *Dad: “Then we'll check when the next match is.” — “And we won't take the whole Saturday on ourselves.”*
   - **(Not yet.)** `not-yet`
 
-#### `p-do-peripheral` · age 38–39 (2016)
+#### `p-do-peripheral` · age 38–39 (2003)
 
 *At The corner · source THE WORKER `chapter2016collapse` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14140,7 +14482,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
     > *Dad: “Sometimes, then.” — “You're not angry?” — “I'm asking if you're coming to eat.”*
   - **(Not yet.)** `not-yet`
 
-#### Ilias · `p-invite` · age 38–39 (2016)
+#### Ilias · `p-invite` · age 38–39 (2003)
 
 *With Ilias · source THE WORKER `chapter2016collapse` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14159,7 +14501,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **“Not this time. Call even without a tournament.”** `call` → the life remembers `wk:p:invite` · the life remembers `wk:life:returnInvite` = call_only · the life remembers `wk:ending:p-invite` = distance
     > *Ilias: “Tomorrow?” — “Tomorrow's good.”*
 
-#### `p-src-news` · age 38–39 (2016)
+#### `p-src-news` · age 38–39 (2003)
 
 *At The corner · source THE WORKER `chapter2016collapse` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14173,7 +14515,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *And on the second line, smaller: the club keeps playing during the proceedings.*
   - On opening: the life remembers `wk:p:src:news`
 
-#### Kostas · `p-src-rumour` · age 38–39 (2016)
+#### Kostas · `p-src-rumour` · age 38–39 (2003)
 
 *With Kostas · source THE WORKER `chapter2016collapse` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14189,7 +14531,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > **Kostas:** “Someone who heard.”
   - On opening: the life remembers `wk:p:src:rumour`
 
-#### Kostas · `r-cup` · age 40–41 (2018)
+#### Kostas · `r-cup` · age 40–41 (2005)
 
 *With Kostas · source THE WORKER `chapter2018return` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14250,7 +14592,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **“Oh come on. It's not the end of the world.”** `shrink` → the life remembers `wk:r:cup` · Kostas: fondness -1 · the life remembers `wk:r:cup2021` = dismissed_feeling
     > *Kostas: “If it's nothing to you, don't decide it's nothing to me.” — “Fair. I put that badly.”*
 
-#### `r-final` · age 40–41 (2018)
+#### `r-final` · age 40–41 (2005)
 
 *At The corner · source THE WORKER `chapter2018return` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14266,7 +14608,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **(Look at Kostas, not the screen.)** `ofir` → the life remembers `wk:r:final` · the life remembers `wk:life:cup2021:watched` = ofir · Kostas: trust +1
     > *You saw the end on his face. That was clear enough.*
 
-#### Dad · `r-indoors` · age 40–41 (2018)
+#### Dad · `r-indoors` · age 40–41 (2005)
 
 *With Dad · source THE WORKER `chapter2018return` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14285,7 +14627,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **(Finish something of mine, outside football.)** `personal` → the life remembers `wk:r:indoors` · the life remembers `proof:creation_proof`
     > *Despina: “What were you working on?” — “Something that doesn't depend on the ninetieth minute.” — “Sounds almost suspicious.”*
 
-#### Dad · `r-signs` · age 40–41 (2018)
+#### Dad · `r-signs` · age 40–41 (2005)
 
 *With Dad · source THE WORKER `chapter2018return` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14302,7 +14644,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **(Come with the one who remembers something else.)** `keren` → the life remembers `wk:r:signs` · Despina: fondness +1 · the life remembers `wk:attend:r-signs` = True · the life remembers `wk:ending:r-signs` = other · he lives it: inside
   - **“You stay. Tell me when you're back.”** `stay` → the life remembers `wk:r:signs` · Dad: fondness +1 · the life remembers `wk:ending:r-signs` = told · he lives it: late
 
-#### `album-a02` · age 41–42 (2019)
+#### `album-a02` · age 41–42 (2006)
 
 *At Home · source THE WORKER `rooms2000Looks` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14311,7 +14653,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *The album open on the kitchen table. In the photo Pavlos found, everyone's there — except you.*
 
-#### The fan shop · `fan-shop-2019-armchair` · age 41–42 (2019)
+#### The fan shop · `fan-shop-2019-armchair` · age 41–42 (2006)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14320,7 +14662,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > **The vendor:** “Look properly. What's not here, isn't anywhere.”
 
-#### `mug-a01` · age 41–42 (2019)
+#### `mug-a01` · age 41–42 (2006)
 
 *At Home · source THE WORKER `rooms2000Looks` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14329,7 +14671,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *Two mugs on the table. One has a crack. That one's yours.*
 
-#### `remote-a01` · age 41–42 (2019)
+#### `remote-a01` · age 41–42 (2006)
 
 *At Home · source THE WORKER `rooms2000Looks` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14338,7 +14680,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *The remote on the coffee table, on his side. Nobody touches it without asking.*
 
-#### The fan shop · `fan-shop-2021-suitcase` · age 43–44 (2021)
+#### The fan shop · `fan-shop-2021-suitcase` · age 43–44 (2008)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14347,7 +14689,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > **The vendor:** “Look properly. What's not here, isn't anywhere.”
 
-#### `pr-close` · age 43–44 (2021)
+#### `pr-close` · age 43–44 (2008)
 
 *At Home · source THE WORKER `chapter2021promises` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14373,7 +14715,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *The talk ended late, and nobody looked at the clock.*
   - On opening: the life remembers `wk:ending:pr-close` = kept
 
-#### `pr-evening` · age 43–44 (2021)
+#### `pr-evening` · age 43–44 (2008)
 
 *With Despina · source THE WORKER `chapter2021promises` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14402,7 +14744,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **(Get up halfway. There's a match, and you can still make the second half.)** `leave` → the life remembers `wk:pr:evened` · the life remembers `wk:life:promise2021` = left
     > *You made the second half. The evening — no. On the way home the only message on your phone was from her: “Home yet?”*
 
-#### The kid · `pr-first` · age 43–44 (2021)
+#### The kid · `pr-first` · age 43–44 (2008)
 
 *At Home · source THE WORKER `chapter2021promises` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14421,7 +14763,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **“You stay till the end. That's how it is.”** `must` → the life remembers `wk:pr:first` · the life remembers `wk:pr:firstMatch` = declined · the life remembers `wk:pr:childPressured`
     > *The kid: “Then I don't want to come.” — “Fine. We won't go like that.”*
 
-#### `pr-his` · age 43–44 (2021)
+#### `pr-his` · age 43–44 (2008)
 
 *At Home · source THE WORKER `chapter2021promises` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14432,7 +14774,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *Saturday, 17:00, the schoolyard. And in pen, in his handwriting: “Till 18:15. If there's no extra time.”*
   - On opening: the life remembers `wk:pr:saw:his`
 
-#### `pr-nosat` · age 43–44 (2021)
+#### `pr-nosat` · age 43–44 (2008)
 
 *At Home · source THE WORKER `chapter2021promises` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14443,7 +14785,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *“I waited by the fence.”*
   - On opening: the life remembers `wk:pr:scarf` · the life remembers `wk:pr:sat` = none · the life remembers `wk:life:saturday` = missed · the life remembers `wk:life:miss:2021-child-saturday` = late
 
-#### `pr-promise` · age 43–44 (2021)
+#### `pr-promise` · age 43–44 (2008)
 
 *With Despina · source THE WORKER `chapter2021promises` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14470,7 +14812,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **(Keep the meeting. No rush.)** `meet` → the life remembers `wk:pr:promise` · the life remembers `wk:pr:kind` = kept · the life remembers `wk:pr:evening` · Despina: fondness +1 · Despina: trust +1 · the life remembers `proof:promise_kept`
     > *Despina: “Remember I asked how you were?” — “Now I've got an answer.”*
 
-#### `pr-whistle-late` · age 43–44 (2021)
+#### `pr-whistle-late` · age 43–44 (2008)
 
 *At Home · source THE WORKER `chapter2021promises` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14480,7 +14822,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *The evening ended on the way. You heard the final whistle on the radio of a passing taxi.*
   - On opening: the life remembers `wk:pr:scarf`
 
-#### `promenade-bench` · age 43–44 (2021)
+#### `promenade-bench` · age 43–44 (2008)
 
 *At The corner · source THE WORKER `chapterFriends` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14489,7 +14831,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *A wooden bench facing the road, not the sea. Whoever sits on it is waiting for someone, not for the sunset.*
 
-#### `promenade-hut` · age 43–44 (2021)
+#### `promenade-hut` · age 43–44 (2008)
 
 *At The corner · source THE WORKER `chapterFriends` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14498,7 +14840,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *The lifeguard hut, shut for the evening. The flag's still up, and nobody's going in the water.*
 
-#### `suitcase-x01` · age 43–44 (2021)
+#### `suitcase-x01` · age 43–44 (2008)
 
 *At Home · source THE WORKER `rooms2000Looks` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14508,7 +14850,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *An open suitcase on the floor of your parents' living room. Half clothes, half space.*
   > *What goes in it hasn't been decided yet, and everyone in the room knows it.*
 
-#### `z-collide` · age 45–46 (2023)
+#### `z-collide` · age 45–46 (2010)
 
 *At The corner · source THE WORKER `chapter2023late` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14543,7 +14885,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **(Stay to the end. Tomorrow will sort itself out.)** `night` → the life remembers `wk:z:collide` · the life remembers `wk:life:eurocup:night` = night:work
     > *At eight you opened the presentation with a voice from the stand. Nobody said a thing. Everyone saw.*
 
-#### Ilias · `z-glad` · age 45–46 (2023)
+#### Ilias · `z-glad` · age 45–46 (2010)
 
 *With Ilias · source THE WORKER `chapter2023late` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14573,7 +14915,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **“Because both are true.”** `both` → the life remembers `wk:z:glad` · the life remembers `wk:life:eurocup:feeling` = both · Ilias: fondness +1
     > *Ilias: “That's the worst answer.” — “And the truest.” — “Yeah.”*
 
-#### `z-invite` · age 45–46 (2023)
+#### `z-invite` · age 45–46 (2010)
 
 *At The corner · source THE WORKER `chapter2023late` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14584,7 +14926,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > **Marios:** “We're two short. Today, at the pitch, at six.”
   - On opening: the life remembers `wk:z:invited`
 
-#### `z-kit` · age 45–46 (2023)
+#### `z-kit` · age 45–46 (2010)
 
 *At The corner · source THE WORKER `chapter2023late` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14596,7 +14938,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **(Play with what there is. Bibs to whoever turns up first.)** `as-is` → the life remembers `wk:z:kit` = none
     > *Three bibs for five. Kostas took two, “one spare”.*
 
-#### Dad · `z-role` · age 45–46 (2023)
+#### Dad · `z-role` · age 45–46 (2010)
 
 *With Dad · source THE WORKER `chapter2023late` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14615,7 +14957,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **(Come only for the get-together after.)** `social` → the life remembers `wk:z:role` · the life remembers `wk:z:tournament` = social
     > *Kostas: “That needs a warm-up too?” — “Depends what we're eating.”*
 
-#### Dad · `z-rotate` · age 45–46 (2023)
+#### Dad · `z-rotate` · age 45–46 (2010)
 
 *With Dad · source THE WORKER `chapter2023late` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14626,7 +14968,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > **Marios:** “So say.”
   > **Dad:** “First you say who comes off first. That I want to hear from you.”
 
-#### Dad · `z-up` · age 45–46 (2023)
+#### Dad · `z-up` · age 45–46 (2010)
 
 *With Dad · source THE WORKER `chapter2023late` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14654,7 +14996,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **(Just ask if he wants to. Without promising money.)** `ask` → the life remembers `wk:z:up` · the life remembers `wk:life:finale` · the life remembers `wk:life:finalePlan` = needed · Dad: trust +1 · the life remembers `wk:ending:z-up` = ask
     > *Dad: “We don't have to settle everything now.” — “I just wanted to know if you want to.” — “I want to.”*
 
-#### `h24-card-1` · age 46–47 (2024)
+#### `h24-card-1` · age 46–47 (2011)
 
 *At Home · source THE WORKER `chapter2024home` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14667,7 +15009,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **(Pin it under “Signed”.)** `signed` · then `h24-card-2`
   - **(Pin it under “Approved”.)** `approved` · then `h24-card-2`
 
-#### `h24-card-2` · age 46–47 (2024)
+#### `h24-card-2` · age 46–47 (2011)
 
 *Reached only from another conversation (its `goto`) · source THE WORKER `chapter2024home` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14680,7 +15022,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **(Pin it under “Signed”.)** `signed` · then `h24-card-3`
   - **(Pin it under “Approved”.)** `approved` · then `h24-card-3`
 
-#### `h24-card-3` · age 46–47 (2024)
+#### `h24-card-3` · age 46–47 (2011)
 
 *Reached only from another conversation (its `goto`) · source THE WORKER `chapter2024home` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14693,7 +15035,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **(Pin it under “Signed”.)** `signed` → the life remembers `wk:h24:c3` · then `h24-card-4`
   - **(Pin it under “Approved”.)** `approved` · then `h24-card-4`
 
-#### `h24-card-4` · age 46–47 (2024)
+#### `h24-card-4` · age 46–47 (2011)
 
 *Reached only from another conversation (its `goto`) · source THE WORKER `chapter2024home` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14706,7 +15048,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **(Pin it under “Signed”.)** `signed` · then `h24-card-done`
   - **(Pin it under “Approved”.)** `approved` → the life remembers `wk:h24:c4` · then `h24-card-done`
 
-#### Kostas · `h24-card-done` · age 46–47 (2024)
+#### Kostas · `h24-card-done` · age 46–47 (2011)
 
 *With Kostas · source THE WORKER `chapter2024home` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14724,7 +15066,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > **Kostas:** “Doesn't matter. Everyone pins it before. That's why there's a board.”
   - On opening: the life remembers `wk:h24:board`
 
-#### `h24-door` · age 46–47 (2024)
+#### `h24-door` · age 46–47 (2011)
 
 *Reached only from another conversation (its `goto`) · source THE WORKER `chapter2024home` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14737,7 +15079,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **(Turn round.)** `back` → the life remembers `wk:life:menora:2025` = turned · the life remembers `wk:ending:h24-door` = turned · he lives it: late
     > *On the way home you heard the noise from inside. You didn't turn round again.*
 
-#### Ilias · `h24-efi-menora` · age 46–47 (2024)
+#### Ilias · `h24-efi-menora` · age 46–47 (2011)
 
 *With Ilias · source THE WORKER `chapter2024home` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14752,7 +15094,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **“Home is who comes.”** `who-comes` → the life remembers `wk:h24:efi-menora` · Ilias: fondness +1
     > *Ilias looks at the three empty rows next to him. “Then not everyone's come yet.”*
 
-#### `h24-faces` · age 46–47 (2024)
+#### `h24-faces` · age 46–47 (2011)
 
 *At Home · source THE WORKER `chapter2024home` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14772,7 +15114,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *Ilias, by the aisle, is the only one here who knows you by name.*
   - On opening: the life remembers `wk:h24:faces` = efi
 
-#### `h24-find-seat` · age 46–47 (2024)
+#### `h24-find-seat` · age 46–47 (2011)
 
 *At Home · source THE WORKER `chapter2024home` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14784,7 +15126,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *Your place. You can sit — or stand a moment longer.*
   - On opening: the life remembers `wk:h24:seat`
 
-#### The fan shop · `fan-shop-2025-owner` · age 47–48 (2025)
+#### The fan shop · `fan-shop-2025-owner` · age 47–48 (2012)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14793,7 +15135,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > **The vendor:** “Look properly. What's not here, isn't anywhere.”
 
-#### `flat-fridge` · age 47–48 (2025)
+#### `flat-fridge` · age 47–48 (2012)
 
 *At Home · source THE WORKER `rooms2000Looks` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14803,7 +15145,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *The diary on the fridge. Weeks in two colours of marker, and notes stuck over them at an angle.*
   > *One evening a week is written in pen, not pencil. That one doesn't get rubbed out any more.*
 
-#### `flat-table` · age 47–48 (2025)
+#### `flat-table` · age 47–48 (2012)
 
 *At Home · source THE WORKER `rooms2000Looks` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14812,7 +15154,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *The dining table. Four chairs, and usually two of them are holding coats.*
 
-#### `flat-window` · age 47–48 (2025)
+#### `flat-window` · age 47–48 (2012)
 
 *At Home · source THE WORKER `rooms2000Looks` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14821,7 +15163,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *The kitchen shutter, half open. The same light as in your parents' place, from a different angle.*
 
-#### `newsroom-board` · age 47–48 (2025)
+#### `newsroom-board` · age 47–48 (2012)
 
 *At Home · source THE WORKER `rooms2000Looks` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14830,7 +15172,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *Newspaper cuttings on the board. Some with a red circle: what needs checking again, before and not after.*
 
-#### `newsroom-screen` · age 47–48 (2025)
+#### `newsroom-screen` · age 47–48 (2012)
 
 *At Home · source THE WORKER `rooms2000Looks` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14839,7 +15181,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *The draft open on the screen. The cursor blinking at the end of the sentence it's still not sure of.*
 
-#### Pavlos · `o-brief` · age 47 (2025)
+#### Pavlos · `o-brief` · age 47 (2012)
 
 *With Pavlos · source THE WORKER `chapterOwner` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14861,7 +15203,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > **Despina:** “Half eight at mine. You remember, or am I cooking for myself?”
   - On opening: the life remembers `wk:o:brief`
 
-#### `office-board` · age 47–48 (2025)
+#### `office-board` · age 47–48 (2012)
 
 *At Home · source THE WORKER `rooms2000Looks` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14870,7 +15212,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *Figures in marker on the board. On the bottom line, in small writing: “And what about Monday?”*
 
-#### `office-window` · age 47–48 (2025)
+#### `office-window` · age 47–48 (2012)
 
 *At Home · source THE WORKER `rooms2000Looks` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14879,7 +15221,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > *The city from above. An office on a high floor doesn't change what you hear from the stand.*
 
-#### `redbox-flat` · age 47–48 (2025)
+#### `redbox-flat` · age 47–48 (2012)
 
 *At Home · source THE WORKER `rooms2000Looks` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14890,7 +15232,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **Take it down and open it** `open` → the life remembers `wk:open:redbox`
   - **Leave it on the shelf** `shut`
 
-#### Sotiris · `batya-26` · age 48 (2026)
+#### Sotiris · `batya-26` · age 48 (2013)
 
 *With Foteini · source THE WORKER `batya` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14907,7 +15249,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **(Ask her what it's like there.)** `ask` → the life remembers `wk:life:batya:road` = asked · Foteini: fondness +1
     > *Sotiris: “Mountains, and people who shout like here. You'll feel at home — just ask twice where the toilets are.”*
 
-#### Dad · `f-leg-bag` · age 48 (2026)
+#### Dad · `f-leg-bag` · age 48 (2013)
 
 *With Dad · source THE WORKER `chapter2026finale` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14921,7 +15263,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **(Let him carry it. Take it only when he stops.)** `let` → the life remembers `wk:life:finale:carried` = let
     > *Dad: “I'll tell you when.” — “Tell me.”*
 
-#### Pavlos · `f-money` · age 48 (2026)
+#### Pavlos · `f-money` · age 48 (2013)
 
 *With Pavlos · source THE WORKER `chapter2026finale` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14940,7 +15282,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **(First a savings and work plan. Then we sign off.)** `prepare` → the life remembers `wk:f:money` · the life remembers `wk:f:funding` = preparation
     > *Pavlos: “You pick days for them, you don't raffle money.” — “And at the end you check it's all really free.”*
 
-#### Dad · `f-name` · age 48 (2026)
+#### Dad · `f-name` · age 48 (2013)
 
 *With Dad · source THE WORKER `chapter2026finale` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14959,7 +15301,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **(Leave the titles at home — and check we've both got tickets.)** `family` → the life remembers `wk:f:name` · the life remembers `wk:life:finale:introduction` = family · Dad: fondness +1
     > *Dad: “You've got mine?” — “Yeah.” — “Strange.” — “Get used to it a bit.”*
 
-#### `f-pace-seen` · age 48 (2026)
+#### `f-pace-seen` · age 48 (2013)
 
 *At The ground · source THE WORKER `chapter2026finale` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14970,7 +15312,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *He didn't look back to see if you'd seen. But you saw.*
   - On opening: the life remembers `wk:f:saw:pace`
 
-#### Dad · `f-road` · age 48 (2026)
+#### Dad · `f-road` · age 48 (2013)
 
 *With Dad · source THE WORKER `chapter2026finale` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -14996,7 +15338,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - **(Walk together — and let him choose where we stop.)** `together` → the life remembers `wk:f:road` · Dad: fondness +1 · the life remembers `wk:f:pace` = together · mini-game “The platform”
     > *Dad: “We'll sit here a minute.” — “There's still time.” — “Even better, then.”*
 
-#### `f-walk-road` · age 48 (2026)
+#### `f-walk-road` · age 48 (2013)
 
 *At The ground · source THE WORKER `chapter2026finale` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -15006,7 +15348,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *The street empties slowly. He walks at his own pace, and you don't need to think about it any more — your legs already know.*
   - On opening: the life remembers `wk:f:walked`
 
-#### Dad · `f-walk-shirt` · age 48 (2026)
+#### Dad · `f-walk-shirt` · age 48 (2013)
 
 *With Dad · source THE WORKER `chapter2026finale` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -15040,7 +15382,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > **Dad:** “You came without a shirt?”
   > **Marios:** “I came with you. That's colour enough.”
 
-#### Dad · `f-walk-step` · age 48 (2026)
+#### Dad · `f-walk-step` · age 48 (2013)
 
 *With Dad · source THE WORKER `chapter2026finale` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -15064,7 +15406,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > **Marios:** “I don't remember.”
   > **Dad:** “I remember enough for both of us.”
 
-#### The fan shop · `fan-shop-2026-plan` · age 48 (2026)
+#### The fan shop · `fan-shop-2026-plan` · age 48 (2013)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -15073,7 +15415,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 - **Branch 1** — when: always
   > **The vendor:** “Look properly. What's not here, isn't anywhere.”
 
-#### `tickets-f01` · age 48 (2026)
+#### `tickets-f01` · age 48 (2013)
 
 *At Home · source THE WORKER `rooms2000Looks` · plays on every club · one a day per person and place; each branch once, the first that holds*
 
@@ -15947,7 +16289,6 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.keep.cup-final-ticket`: “A cup final ticket”
 - `story.keep.cup-programme`: “The cup programme”
 - `story.keep.cup-ticket`: “A cup ticket”
-- `story.keep.dads-card`: “Dad’s season card”
 - `story.keep.dads-pace`: “The walk home at his pace”
 - `story.keep.dads-rail`: “His rail, under his name”
 - `story.keep.dead-radio`: “A dead radio of your own to listen to”

@@ -297,7 +297,7 @@ export const CHAPTERS_LATE: readonly Chapter[] = [
       {id: 'private', fx: [sf('F32', 'end', 'private')]},
       {id: 'look', fx: [sf('F32', 'end', 'looked')]}]},
     converge: talk('mate', s('f32-road', 'end')), aftermath: [{keep: 'the-road-home'}, {flag: 'script:F32:carried', v: 'handed-on', when: ['script:F32:stay', 'handed']}, {flag: 'script:F32:carried', v: 'kept', when: ['script:F32:stay', 'kept']}, {bond: 'mate', n: 1}],
-    acts: {[s('f32-road', 'lead')]: 'terrace-echo', [s('f32-road', 'linger')]: 'penalty-wall'}},
+    acts: {[s('f32-road', 'lead')]: 'four-journeys', [s('f32-road', 'linger')]: 'penalty-wall'}},
 
   /* LAST.01 + LAST.02 — the knock: two away tickets, and the handover of whatever he does on Saturdays */
   {id: 'last-knock', scenes: ['LAST.01', 'LAST.02'], age: 60, giver: ['dad', 'dad'], place: 'home', day: 'any', after: 'f32-road', mood: 'slow', verbs: ['ticket-desk'], fail: 'none',
@@ -325,6 +325,7 @@ export const CHAPTERS_LATE: readonly Chapter[] = [
       {id: 'pocket', fx: [sf('LAST', 'table', 'pocket'), {keep: 'the-last-ticket'}]}]},
     converge: talk('dad', s('last-away', 'end')),
     aftermath: [{flag: 'story:last-away-with-dad'}, {keep: 'the-last-away'}, promise('the-last-away', 'kept', ['promise:the-last-away', 'made']), promise('bring-it-back', 'kept', ['promise:bring-it-back', 'made'])],
-    acts: {[s('last-away', 'hand')]: 'terrace-echo', [s('last-away', 'pace')]: 'terrace-echo', [s('last-away', 'young')]: 'terrace-echo'}},
+    // the hand that names who was there, Dad's pace, the view given to the young one (audit 21.12.2026: the song three nodes running)
+    acts: {[s('last-away', 'hand')]: 'who-was-there', [s('last-away', 'pace')]: 'dads-pace', [s('last-away', 'young')]: 'four-sightlines'}},
 ]
 

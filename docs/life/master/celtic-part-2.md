@@ -1,24 +1,5 @@
 # LIFE — THE MASTER SCRIPT · Celtic · part 2
 
-#### The morning after · the derby · age 41 · morning
-
-> **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
-> *The morning after. The back page is pegged up on the kiosk: “Rangers FC 0-2 Celtic FC”.*
-> **Hughie:** What a night. Nobody on this street slept.
-
-- **Buy the paper and keep the back page** (needs 1 coins)
-  - You fold it so the score is on the outside.
-  - if he cannot: **Read it over somebody’s shoulder** — You read it twice over a stranger’s shoulder. He lets you. (You read the paper over a stranger’s shoulder.)
-  - what stays: “The back page is yours: “Rangers FC 0-2 Celtic FC”.” · -1 coins · keeps “The back page: “Rangers FC 0-2 Celtic FC”” in the Box
-
-- **Sing last night’s song down the street**
-  - The street joins in by the second line.
-  - what stays: “You sang it down the street. The street sang back.” · reputation +1
-
-- **Tell them where you were**
-  - You tell it from home: the street knew before you did.
-  - what stays: “You told it as it was.” · Hughie +1 (bond)
-
 #### Where were you that night? · age 51 · memory
 
 > **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
