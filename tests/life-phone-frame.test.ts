@@ -222,7 +222,8 @@ describe('a desk is drawn as it was on main (review of #898): every cut above is
     expect(cells[0]!.userData.lod).toBeUndefined(); expect(cells[0]!.userData.lodNear).toBeUndefined()
     const d = src('lib/life/rush-render/look/district.ts'), sc = src('lib/life/rush-render/look/scans.ts')
     expect(d).toMatch(/const coarse = lite \? coarseOf\(im\.geometry\) : null/)
-    expect(d).toMatch(/if \(lite\) batch\(G, keep, new THREE\.ConeGeometry/)
+    // a palm's fronds: the coarse card past the near distance on a phone only (frondCard(1)); a desk keeps the one shape
+    expect(d).toMatch(/const fr = lite \? batch\(G, keep, frondCard\(6\), frondM, fronds, false, '', frondCard\(1\)\) : batch\(G, keep, frondCard\(6\), frondM, fronds, true\)/)
     expect(sc).toMatch(/small = !!x\.lite && r\.role === 'dress'/)
   })
   it('the full city on a desk is one mesh and stays in the wet road\'s mirror', () => {

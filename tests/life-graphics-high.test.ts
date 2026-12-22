@@ -83,7 +83,9 @@ describe('LIFE · high tier: who gets it', () => {
     expect(s).toMatch(/const bloom = lite \|\| \(pilotCity && !hiTier\) \? null/)
     // the governor sheds the occlusion first, with the edge smoothing
     expect(s).toMatch(/if \(gtao\) gtao\.enabled = n === 0/)
-    expect(s).toMatch(/seats: level\.hood\.city\.seats, hd: hiTier\}/)
+    expect(s).toMatch(/seats: level\.hood\.city\.seats, hd: hiTier, shade: phoneSun\}/)
+    // the phone's sun: a pilot district only, hard PCF
+    expect(s).toMatch(/const phoneSun = lite && pilotCity/)
   })
 })
 

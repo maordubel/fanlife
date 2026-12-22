@@ -758,9 +758,11 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
   // on a phone the fronds have their coarse shape too (three sides past the near distance): drawn in the trunk's 192 m cells, not in
   // 96 m cells at every distance (a phone's walk drew 32 cells of them)
   // a frond is an arched card of leaflets (cut out of one painted texture), not a spike: 12 triangles near, 2 coarse
-  const frondM = std('#5d8442', {roughness: 0.85, side: THREE.DoubleSide, map: frondTex(x), alphaTest: 0.42})
-  if (lite) batch(G, keep, frondCard(6), frondM, fronds, false, '', frondCard(1))
-  else batch(G, keep, frondCard(6), frondM, fronds, true)
+  const frondM = std('#6f9a52', {roughness: 0.85, side: THREE.DoubleSide, map: frondTex(x), alphaTest: 0.42})
+  const fr = lite ? batch(G, keep, frondCard(6), frondM, fronds, false, '', frondCard(1)) : batch(G, keep, frondCard(6), frondM, fronds, true)
+  // a card does not take the shadow map: its own arch would shade it black (acne along a surface the sun grazes)
+  for (const m of fr) { m.receiveShadow = false; const lo = m.userData.lod as THREE.Object3D | undefined; if (lo) lo.receiveShadow = false }
+  for (const o of G.children) if ((o as THREE.InstancedMesh).material === frondM) o.receiveShadow = false
   })
   // the double-globe lamp is one thing: pole, bar and globes leave the lens together, with the facades' trim
   // the double-globe lamp: one thing, one fate (whole)
