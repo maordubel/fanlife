@@ -7,7 +7,9 @@ import {oldBloomfield} from '@/lib/life/hood/bloomfield/era'
 import {BLOOMFIELD_SEATS, farRows, oldBloomfieldSlots, oldGatePeople, ownRows, toStand, turnStand} from '@/lib/life/hood/bloomfield/slots'
 import {outsidePlace} from '@/lib/life/hood/bloomfield/outside'
 import {bearingIn} from '@/lib/life/hood/district/standGates'
-import {dayShows, outsideShows} from '@/lib/life/rush-render/look/bloomfieldOld'
+import {PropertyBinding} from 'three'
+import {nodeName} from '@/lib/life/rush-render/look/bloomfieldAsset'
+import {dayShows, HIDDEN, outsideShows} from '@/lib/life/rush-render/look/bloomfieldOld'
 import PLAN from '@/lib/life/hood/bloomfield/plan.json'
 import ROWS from '@/lib/life/hood/bloomfield/rows.json'
 import {CLUB_GATES} from '@/lib/life/hood/cinema/gate'
@@ -88,6 +90,18 @@ describe('what it weighs', () => {
   })
   it('paints nothing yellow', () => {
     for (const p of ['lib/life/rush-render/look/bloomfieldOld.ts', 'lib/life/rush-render/look/bloomfieldAsset.ts', 'lib/life/hood/bloomfield/slots.ts']) for (const h of read(p).match(/#[0-9a-f]{6}/gi) ?? []) expect(isYellowHex(h), `${p} ${h}`).toBe(false)
+  })
+})
+
+describe('the names the loader hands over', () => {
+  it('still tell the zone after three.js has taken the dot out of them', () => {
+    const loaded = (n: string) => ({name: PropertyBinding.sanitizeNodeName(n), userData: {name: n}}) as unknown as Parameters<typeof nodeName>[0]
+    expect(PropertyBinding.sanitizeNodeName('east.trim')).toBe('easttrim')
+    const zones = (f: string) => Object.keys(manifest().files.find(x => x.file === f)!.nodes!).map(n => nodeName(loaded(n)).split('.')[0])
+    for (const f of ['inside-terrace.glb', 'inside-seats.glb']) for (const z of [...HIDDEN.family, ...HIDDEN.ultras, 'roof']) expect(zones(f), `${f} ${z}`).toContain(z)
+    const shown = Object.keys(manifest().files.find(x => x.file === 'outside.glb')!.nodes!).filter(n => outsideShows(nodeName(loaded(n)), oldBloomfield(1986)!, true)).map(n => n.split('.')[0])
+    expect(shown).toContain('mast-old'); for (const z of ['mast-late', 'roof', 'seats']) expect(shown).not.toContain(z)
+    expect(read('lib/life/rush-render/look/bloomfieldAsset.ts')).toMatch(/const own = nodeName\(m\)/)
   })
 })
 

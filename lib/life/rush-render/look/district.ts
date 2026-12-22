@@ -17,7 +17,7 @@ import type {Rect} from '@/lib/life/rush/level'
 import {carriageway, approach} from '../../hood/district/carriageway'
 import {frontage, atEntrance as atDoorGap, leoforos} from './frontage'
 import {districtGates, GROUND_SIDES, bearingIn, type StandGate} from '@/lib/life/hood/district/standGates'
-import {groundEra} from '@/lib/life/hood/district/groundEra'
+import {bloomfieldEra, groundEra} from '@/lib/life/hood/district/groundEra'
 import {outsidePlace} from '@/lib/life/hood/bloomfield/outside'
 import {dressOldOutside} from './bloomfieldOld'
 import {CLUB_GATES} from '@/lib/life/hood/cinema/gate'
@@ -1089,7 +1089,7 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
       const mx = gs.reduce((a, p) => a + p.x, 0) / gs.length, mz = gs.reduce((a, p) => a + p.z, 0) / gs.length
       const edge = gs.map(p => { const L = Math.hypot(p.x - mx, p.z - mz), k = 1 + 26 / L; return {x: mx + (p.x - mx) * k, z: mz + (p.z - mz) * k} })
       const tri = THREE.ShapeUtils.triangulateShape(edge.map(q => new THREE.Vector2(q.x, q.z)), []), ap = new THREE.Mesh(keep(geo(edge.flatMap(q => [q.x, 0.026, q.z]), edge.flatMap(q => [q.x / 8, q.z / 8]), tri.flatMap(([a, b, c]) => [a!, c!, b!]))),
-        keep(new THREE.MeshStandardMaterial({color: '#c9c2b6', map: x.cityTex?.('asphalt', 7, 8) ?? null, roughness: 0.95, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2})))
+        keep(new THREE.MeshStandardMaterial({color: '#c6c6c4', map: x.cityTex?.('asphalt', 7, 8) ?? null, roughness: 0.95, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2})))
       ap.name = 'district-ground-forecourt'; ap.receiveShadow = true; envelope.add(ap)
     }
     if (d.club === 'hapoel-tel-aviv' && !newFace && d.turn != null) G.userData.oldGround = dressOldOutside({envelope, day: () => (G.getObjectByName('district-matchday') as THREE.Group | undefined) ?? null, place: outsidePlace(gs, d.turn), year: x.yearNow ?? (() => x.year), night: x.night, lite, keep, alive: () => !!G.parent,
@@ -1963,6 +1963,20 @@ function dressKerbs(x: DistrictCtx, G: THREE.Group, d: District) {
       else if (rnd() < 0.6) scoot.push({x: q.x, y: 0.55, z: q.z, ry: q.ry + 0.3, sx: 0.45, sy: 0.75, sz: 1.5})
       // the electricity company's cabinet against the wall, a few metres on
       if (cabinets.length < (lite ? 20 : 50) && r2() < 0.14) cabinets.push({x: q.x + Math.sin(q.ry) * 3.2, y: 0.6, z: q.z + Math.cos(q.ry) * 3.2, ry: q.ry + Math.PI / 2 * (sd > 0 ? 1 : -1), sx: 0.7, sy: 1.2, sz: 0.35})
+    }
+  }
+  // round old Bloomfield, on the open asphalt past its kerb: cars left where there was room, clear of the gates and the roads (dressing, not a record)
+  if (d.club === 'hapoel-tel-aviv' && d.groundShape && bloomfieldEra(x.year).face === 'old') {
+    const gs = d.groundShape, mx = gs.reduce((a, p) => a + p.x, 0) / gs.length, mz = gs.reduce((a, p) => a + p.z, 0) / gs.length, gates = districtGates(d), len = old ? 4.1 : 4.4
+    const inside = (q: V) => d.buildings.some(b => { let c = false; b.p.forEach((a, i) => { const e = b.p[(i + b.p.length - 1) % b.p.length]!; if (a.z > q.z !== e.z > q.z && q.x < (e.x - a.x) * (q.z - a.z) / (e.z - a.z) + a.x) c = !c }); return c })
+    for (const q of every([...gs, gs[0]!], 5.4, 0)) {
+      if (r2() < 0.45) continue
+      const L = Math.hypot(q.x - mx, q.z - mz), nx = (q.x - mx) / L, nz = (q.z - mz) / L, p = {x: q.x + nx * 14.5, z: q.z + nz * 14.5}, ry = q.ry + (r2() - 0.5) * 0.12
+      if (gates && [gates.family, gates.ultras].some(g => Math.hypot(g.x - p.x, g.z - p.z) < 24)) continue
+      if (inWay(p, len / 2 + 0.5) || onRoad(p, 1.6) || [-1, 0, 1].some(k => [-1, 1].some(w => inside({x: p.x + Math.sin(ry) * len * 0.6 * k + nx * w * 1.4, z: p.z + Math.cos(ry) * len * 0.6 * k + nz * w * 1.4})))) continue
+      bodies[Math.floor(r2() * paints.length)]!.push({x: p.x, y: 0.62, z: p.z, ry, sx: 1.72, sy: 0.62, sz: len})
+      cabins.push({x: p.x - Math.sin(ry) * 0.15, y: 1.22, z: p.z - Math.cos(ry) * 0.15, ry, sx: 1.55, sy: 0.55, sz: len * 0.52})
+      for (const [wx, wz] of [[-0.82, -1.35], [0.82, -1.35], [-0.82, 1.35], [0.82, 1.35]] as const) wheels.push({x: p.x + Math.cos(ry) * wx + Math.sin(ry) * wz, y: 0.32, z: p.z - Math.sin(ry) * wx + Math.cos(ry) * wz, ry, rz: Math.PI / 2, sx: 0.32, sy: 0.22, sz: 0.32})
     }
   }
   // a kiosk at the corner nearest each crossing with lights (the periptero is Athens' own)

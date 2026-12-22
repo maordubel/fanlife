@@ -45,6 +45,9 @@ const REAL = LOAD
 /** test seam: a harness hands in its own loader, or null for the real one */
 export function setOldBloomfieldLoader(l: OldLoad | null) { LOAD = l ?? REAL }
 
+/** a node's name as it was exported. The loader takes the dot out of `east.trim` (three.js sanitizes names) and keeps the
+ *  original in userData; without it no zone is recognised and every year and both ends are drawn at once */
+export const nodeName = (x: T.Object3D | null | undefined): string => (typeof x?.userData.name === 'string' && x.userData.name) || x?.name || ''
 /** a part, with materials of its own that the caller owns (geometry and textures are shared by the whole visit); null when anything fails */
 export async function loadOldBloomfield(part: OldPart, o: {lite: boolean; night: boolean; keep: <X extends {dispose(): void}>(x: X) => X}): Promise<OldModel | null> {
   const got = await LOAD(part, o.lite).catch(() => null)
@@ -64,7 +67,7 @@ export async function loadOldBloomfield(part: OldPart, o: {lite: boolean; night:
   }
   got.gltf.scene.updateMatrixWorld(true)
   got.gltf.scene.traverse(x => { const m = x as T.Mesh; if (!m.isMesh) return
-    const name = m.name || m.parent?.name || '', kind = (Array.isArray(m.material) ? m.material[0]! : m.material).name || 'trim'
+    const own = nodeName(m), name = own.includes('.') ? own : nodeName(m.parent) || own, kind = (Array.isArray(m.material) ? m.material[0]! : m.material).name || 'trim'
     // the doors and the rails take the story year's paint: a material of their own
     const key = /^out-(doors|rails)/.exec(name)?.[1] ?? /-(cloth|bulb)\./.exec(name)?.[1] ?? kind
     let mat = materials.get(key); if (!mat) { mat = o.keep(make(key === 'cloth' || key === 'bulb' ? key : kind)); mat.name = `old-bloomfield-${key}`; materials.set(key, mat) }
