@@ -1,7 +1,7 @@
 import {edition} from '@/components/clubs/life/hood/acts/edition'
 import type {HoodThings} from '@/lib/life/hood/things'
 import {describe, expect, it} from 'vitest'
-import {extraBeat,fitPlan,lane,lit,marks,valid} from '@/components/clubs/life/hood/acts/crewGame'
+import {extraBeat,fitPlan,blocks,fabric,pack,pull,slide,rally,lit,doubles,valid} from '@/components/clubs/life/hood/acts/crewGame'
 import {mosaic} from '@/lib/life/hood/acts/paths'
 import {missionActEffects} from '@/lib/life/hood/story/script/act-owner'
 
@@ -29,13 +29,17 @@ describe('the end remembers the hands that made it',()=>{
   })
   it('protects the first copy and the tickets',()=>{
     const bits=(a:number[])=>a.reduce((m,i)=>m|1<<i,0)
-    expect(marks('swap',bits([3,8,10,14]))).toBe(true)
-    expect(marks('swap',bits([0,8,10,14]))).toBe(false)
-    expect(marks('cut',bits([1,3,5,6,9,10,12,14]))).toBe(true)
-    expect(marks('cut',65535)).toBe(false)
+    expect(doubles(bits([3,8,10,14]))).toBe(true)
+    expect(doubles(bits([0,8,10,14]))).toBe(false)
   })
-  it('always offers a reachable section',()=>{
-    for(const k of ['pass','beat','raid'] as const)for(let t=0;t<40;t++)expect([0,1,2]).toContain(lane(k,t%6,t))
+  it('keeps the exact painting while projecting a four by four pattern',()=>{
+    const pixels=fabric(4178);pixels[730]=true
+    expect(fabric(0,pack(pixels))).toEqual(pixels)
+    expect(blocks(pixels)).toBe(4178)
+    expect(pull(0,0,0,400)).toEqual([.35,0])
+    expect(slide(1,0).cm).toBeNull()
+    expect(slide(.87,0).cm).toBeLessThan(19)
+    expect(rally([70,60,45],2,1)).toEqual([68,58,73])
   })
   it('keeps the custom design alongside the original result',()=>{
     const effects=missionActEffects('the-end',{grade:'clean',flags:{'crew:design':345},keep:null})

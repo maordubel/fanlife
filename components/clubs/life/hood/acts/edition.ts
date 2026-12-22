@@ -7,13 +7,13 @@ export type Edition={file?:FileCard;faces?:{name:string;src:string}[]}
 /** Only complete years before this scene. The same catalogue, player IDs and gates as ClubBreak. */
 export function edition(things:HoodThings|undefined,club:string,year:number|null,act:string,plan:string,age:number):Edition{
   if(!things||year===null||things.shelf?.club!==club)return {}
-  if(act==='sticker-triangle'||plan==='missing-square/swap'){
+  if(act==='tile-flick'||plan==='missing-square/play-for-it'||act==='sticker-triangle'||plan==='missing-square/swap'){
     const faces:{name:string;src:string}[]=[]
     for(const c of [...things.cards].filter(c=>c.from<year&&c.src).sort((a,b)=>Math.min(year-1,b.to)-Math.min(year-1,a.to))){
       if(c.src&&!faces.some(f=>f.src===c.src||f.name===c.name))faces.push({name:c.name,src:c.src})
       if(faces.length===12)return {faces}
     }
-    return {}
+    return {faces}
   }
   const [mission='']=plan.split('/')
   const shirt=['shirt-swap','the-window','kit-wear-it'].includes(mission)||['kit-detective','spot-the-shirt','shirt-memory','shirt-rescue'].includes(act)

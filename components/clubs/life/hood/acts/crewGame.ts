@@ -1,5 +1,6 @@
 /** Extra beats belong to a way, never to the generic room that happens to host it. */
 export function extraBeat(mission: string, way: string, act: string) {
+  if (act==='tile-flick'||mission==='missing-square'&&way==='play-for-it')return 'flick'
   if (way === 'confetti') return 'cut'
   if (mission === 'their-banner' || act === 'raid-slip') return 'raid'
   if (mission === 'the-wall' && way === 'listen') return 'wall'
@@ -22,17 +23,44 @@ export function fitPlan(state: {plan:boolean[]; now:boolean[]}, mask:number) {
     if (v !== lit(mask,i)) { state.plan[i] = !v; state.now[i] = !state.now[i] }
   })
 }
-export const papers = [1, 3, 5, 6, 9, 10, 12, 14]
-export const album = [7, 11, 4, 7, 9, 5, 10, 2, 4, 3, 10, 8, 6, 1, 9, 12]
+export const album = [7,11,4,7,9,5,10,2,4,3,10,8,6,1,9,12]
 export const proof = ['WITNESS','RUMOUR','QUOTE','GUESS','WITNESS','QUOTE']
-export const rhythm = [0,2,1,1,0,2]
 export const keeps = ['♫','✉','★','⚽','✉','⚽','♫','★']
-export function lane(k: Beat, turn:number, tick:number) {
-  const pos = Math.floor(tick / 4) + turn * 2
-  return k === 'beat' ? rhythm[turn % rhythm.length] : k === 'raid' ? [0,1,2,1][pos % 4] : [1,0,2,0,1,2][pos % 6]
+export const doubles = (mask:number) => album.every((v,i)=>lit(mask,i)===(album.indexOf(v)!==i))
+export type Point={x:number;y:number}
+export const clamp=(n:number,lo=0,hi=1)=>Math.min(hi,Math.max(lo,n))
+export const cells=40*20
+export function fabric(mask:number,code?:unknown){
+  if(typeof code==='string' && /^[a-f0-9]{200}$/.test(code))
+    return Array.from({length:cells},(_,i)=>lit(parseInt(code[i>>2]!,16),i%4))
+  return Array.from({length:cells},(_,i)=>lit(mask,Math.floor(i/200)*4+Math.floor(i%40/10)))
 }
-export const disputed = (k:Beat) => k === 'raid' || k === 'beat' || k === 'pass'
-export function marks(k:Beat, mask:number) {
-  return k === 'cut' ? papers.every(i=>lit(mask,i)) && mask === papers.reduce((m,i)=>m|(1<<i),0)
-    : k === 'swap' ? album.every((v,i)=>lit(mask,i)===(album.indexOf(v)!==i)) : valid(mask)
+export function pack(bits:boolean[]){
+  let code=''
+  for(let i=0;i<cells;i+=4)code+=bits.slice(i,i+4).reduce((m,v,j)=>v?m|1<<j:m,0).toString(16)
+  return code
+}
+/** Project the painting onto the existing puzzle. Keep fine lines even on mostly blank cloth. */
+export function blocks(bits:boolean[]){
+  const sums=Array<number>(16).fill(0)
+  bits.forEach((v,i)=>{if(v){const j=Math.floor(i/200)*4+Math.floor(i%40/10);sums[j]=sums[j]!+1}})
+  const mid=(Math.max(...sums)+Math.min(...sums))/2
+  return sums.reduce((m,n,i)=>n>mid?m|1<<i:m,0)
+}
+export function stroke(from:Point,to:Point,hit:(x:number,y:number)=>void){
+  const n=Math.max(1,Math.ceil(Math.hypot(to.x-from.x,to.y-from.y)/4))
+  for(let i=0;i<=n;i++)hit(from.x+(to.x-from.x)*i/n,from.y+(to.y-from.y)*i/n)
+}
+export const pull=(left:number,right:number,side:number,distance:number)=>{
+  const d=clamp(distance/270,0,.42)
+  return [clamp(left+(side?0:d),0,right+.35),clamp(right+(side?d:0),0,left+.35)].map(x=>clamp(x)) as [number,number]
+}
+
+/** A sliding card loses speed to friction. Overshooting the wall voids the throw. */
+export function slide(power:number,aim:number){
+  const reach=1.27*clamp(power)**2*Math.cos(aim)
+  return {reach,cm:reach>=1?null:Math.round((1-reach)*220)}
+}
+export function rally(rows:number[],i:number,accuracy:number){
+  return rows.map((n,j)=>clamp(n+(i===j?(accuracy>.45?14+Math.round(accuracy*14):-10):-2),0,100))
 }
