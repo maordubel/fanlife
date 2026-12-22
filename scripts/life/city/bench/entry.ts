@@ -23,7 +23,7 @@ import {CAST_LITE, loadChar} from '@/lib/life/rush-render/human/kit'
 import {kitTexture, makeFigure, type Cloth} from '@/lib/life/rush-render/figure'
 
 type View = {doorDistance?: number; name: string; x: number; y: number; z: number; tx: number; ty: number; tz: number}
-type Opts = {club: string; town: 'tlv' | 'ath' | 'other'; year: number; night: boolean; lite: boolean; frame?: boolean; w: number; h: number; policy: {hue: [number, number]; minSaturation: number; minValue: number}[]; rivals: string[]}
+type Opts = {at?: number[][]; sun?: [number, number, number]; club: string; town: 'tlv' | 'ath' | 'other'; year: number; night: boolean; lite: boolean; frame?: boolean; w: number; h: number; policy: {hue: [number, number]; minSaturation: number; minValue: number}[]; rivals: string[]}
 
 declare global { interface Window { __bench: {run(o: Opts): Promise<unknown>; shot(i: number): Promise<{view: string; stats: unknown}>; profile(i: number): Promise<{key: string; calls: number; triangles: number}[]>; done?: boolean} } }
 
@@ -133,6 +133,7 @@ window.__bench = {
       }
     }
     list = views(d)
+    for (const [i, a] of (o.at ?? []).entries()) list.push({name: 'at-' + i, x: a[0]!, y: a[1]!, z: a[2]!, tx: a[3]!, ty: a[4]!, tz: a[5]!})
     await new Promise(r => setTimeout(r, 1500)) // textures arrive
     // close looks at the street's kit (a parked car, a kiosk, a bus shelter, the bus), appended after the fixed views
     const close = (name: string, at: THREE.Vector3, back: number, up: number, side = 0.8) => list.push({name, x: at.x + back * side, y: up, z: at.z + back, tx: at.x, ty: 0.8, tz: at.z})

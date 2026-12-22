@@ -601,6 +601,17 @@ def y_gate(p):
     for x in (-.5, .5): p.tube([(x, .05, 0), (x, 1.5, 0)], .018, 'metalD', 5)
     p.rail(-.5, .5, 0, 1.35, y=.08, pitch=.1)
 
+def kerb(p, tex, paint):
+    """two metres of kerb: two stones, their upper edge worn round"""
+    for a, b, j in ((-1, .02, .0), (.03, 1, .004)):
+        for z0, z1, s in ((-.085, .085, 1),):
+            t, c = .105 + j, .022; p.quad((a, 0, z1), (b, 0, z1), (b, t - c, z1), (a, t - c, z1), tex, paint); p.quad((a, t - c, z1), (b, t - c, z1), (b, t, z1 - c), (a, t, z1 - c), tex, paint); p.quad((a, t, z1 - c), (b, t, z1 - c), (b, t, z0 + c), (a, t, z0 + c), tex, paint)
+            p.quad((b, t - c, z0), (a, t - c, z0), (a, t, z0 + c), (b, t, z0 + c), tex, paint); p.quad((b, 0, z0), (a, 0, z0), (a, t - c, z0), (b, t - c, z0), tex, paint)
+@piece(w=2, h=.2)
+def k_kerb(p): kerb(p, 'stone', 0)
+@piece(w=2, h=.2)
+def k_kerbr(p): kerb(p, 'woodP', .8)
+
 # ------------------------------------------------------------ trees
 def crown(p, blobs, n0, n1, texs, size, seed):
     """cards on the skin of a few balls, facing out and drooping a little; lit as the balls they stand on"""

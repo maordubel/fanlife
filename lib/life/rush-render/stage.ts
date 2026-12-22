@@ -250,14 +250,17 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   const night = dusk || (level.house ? level.house.night : spec.time === 'night')
   renderer.toneMappingExposure = dusk ? DUSK.exposure : night ? 1.0 : 0.92
   renderer.outputColorSpace = THREE.SRGBColorSpace
-  renderer.shadowMap.enabled = !lite
+  // a phone in a pilot district has the sun's shadow too: the street read flat without it. A 1024 map over the same ±18 m box,
+  // hard-edged PCF, cast only by what the district lays for it (its trees, its houses, the city kit's balconies and awnings)
+  const phoneSun = lite && pilotCity
+  renderer.shadowMap.enabled = !lite || phoneSun
   // ONE camera in the flat (owner, 15.12.2026): the home block's storeys stand over the flat from its ceiling up, and the
   // street's rig stands higher than that ceiling. While he is in the flat everything above its ceiling is cut away by one
   // plane (a cutaway, as a house is shown in a game); outside it the plane is far above the town. One plane always, so no
   // material ever recompiles at the door (a clipping-plane count is part of a program's key).
   const clipTop = new THREE.Plane(new THREE.Vector3(0, -1, 0), 1e6)
   renderer.clippingPlanes = [clipTop]
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap
+  renderer.shadowMap.type = phoneSun ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap
   const rnd = seeded(spec.seed ^ 0x51ed)
   const pick = <T,>(a: readonly T[]) => a[Math.floor(rnd() * a.length)]!
   const disposables: {dispose(): void}[] = []
@@ -315,7 +318,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   scene.add(hemi)
   const key = new THREE.DirectionalLight(dusk ? '#ffbe94' : night ? '#dce8ff' : '#ffdcb0', dusk ? 1.6 : night ? 0.8 : 2.9)
   if (pilotCity) key.intensity *= .88
-  key.castShadow = !lite; key.shadow.mapSize.setScalar(realCity ? 1024 : 1536)
+  key.castShadow = !lite || phoneSun; key.shadow.mapSize.setScalar(realCity ? 1024 : 1536)
   Object.assign(key.shadow.camera, {left: -18, right: 18, top: 18, bottom: -18, near: 1, far: 140})
   key.shadow.bias = -0.0004; key.shadow.normalBias = 0.025; key.shadow.radius = 3
   // the Blender pieces' coarse shadow casters (look/kitDress.ts) are drawn by this camera only
@@ -601,7 +604,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     const cityTex = (t: THREE.Texture) => { const c = keep(t.clone()); c.wrapS = c.wrapT = THREE.RepeatWrapping; c.repeat.set(1, 1); c.needsUpdate = true; return c }
     districtDress = dressDistrict({scene, district: level.hood.city.district, lots: level.hood.city.lots, night, lite, keep, rnd: seeded(spec.seed ^ 0xc17),
       roadMat: keep(ground('asphalt', new THREE.MeshStandardMaterial({map: cityTex(asphalt), roughness: wet ? 0.16 : 0.4, metalness: wet ? 0.5 : 0.2, polygonOffset: true, polygonOffsetFactor: -2}))),
-      paveMat: keep(ground('slabs', new THREE.MeshStandardMaterial({map: cityTex(tile), roughness: wet ? 0.3 : 0.8}))), facadeTex: noiseTex('#ffffff', 22, [1, 1]), plaster, banned: h => bannedColour(h, skin), year: level.hood.year ?? null, town: CLUB_TOWN[spec.skin] === 'tlv' ? 'tlv' : CLUB_TOWN[spec.skin] === 'ath' ? 'ath' : 'other', glowTex, seats: level.hood.city.seats})
+      paveMat: keep(ground('slabs', new THREE.MeshStandardMaterial({map: cityTex(tile), roughness: wet ? 0.3 : 0.8}))), facadeTex: noiseTex('#ffffff', 22, [1, 1]), plaster, banned: h => bannedColour(h, skin), year: level.hood.year ?? null, town: CLUB_TOWN[spec.skin] === 'tlv' ? 'tlv' : CLUB_TOWN[spec.skin] === 'ath' ? 'ath' : 'other', glowTex, seats: level.hood.city.seats, shade: phoneSun})
     // the whole real city past the district (look/wideCity.ts, rule life-full-city): fetched now, decoded and stood up in idle
     // time, its programs built while hidden, then faded in. Not waited for by the boot card: it fades in whenever it is
     // ready, and on a phone waiting for it would add over a second to every entry (entry probe, 21.12.2026)
@@ -2489,11 +2492,13 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   // (past the card's cap) has its textures uploaded and its program built on a hidden copy first, so the swap is a
   // change of picture and never a compile in the frame (owner's report, 21.12.2026: "the entry flickers")
   const groundIn = (name: SurfaceName, s2: NonNullable<Awaited<ReturnType<typeof loadSurface>>>, scn: boolean) => {
+    // the two towns' street has its own ground already (look/cityKit.ts cityGround)
+    const own = grounds[name].filter(m => !m.userData.cityGround); if (!own.length) return
     if (gone) return
-    const lay = () => { if (gone) return; grounds[name].forEach(m => dressSurface(m, name, s2, wet, scn)); day?.again() }
+    const lay = () => { if (gone) return; own.forEach(m => dressSurface(m, name, s2, wet, scn)); day?.again() }
     if (!warmOn) { lay(); return }
     for (const t of Object.values(s2)) if (t && (t as THREE.Texture).isTexture) upload(t as THREE.Texture)
-    const mats = new Set<THREE.Material>(grounds[name]), probe = new THREE.Group(), kinds = new Set<string>(), copies: THREE.Material[] = []
+    const mats = new Set<THREE.Material>(own), probe = new THREE.Group(), kinds = new Set<string>(), copies: THREE.Material[] = []
     scene.traverse(o => {
       const m = (o as THREE.Mesh).material as THREE.Material | undefined, im = (o as THREE.InstancedMesh).isInstancedMesh
       if (!m || Array.isArray(m) || !mats.has(m) || kinds.has(m.uuid + (im ? 'i' : 'm'))) return
@@ -2512,7 +2517,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     // that until its next draw
     const prog = (m: THREE.Material) => (renderer.properties.get(m) as {currentProgram?: unknown}).currentProgram
     let want = new Set<unknown>(), waitN = 0
-    const took = () => grounds[name].every(m => want.has(prog(m)))
+    const took = () => own.every(m => want.has(prog(m)))
     const wait = () => { if (gone || took() || ++waitN > 600) drop(); else frame(wait) }
     void compileSafe(probe, cam, scene).finally(() => { want = new Set(copies.map(prog).filter(Boolean)); lay(); frame(wait) })
   }

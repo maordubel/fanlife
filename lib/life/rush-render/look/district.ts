@@ -33,6 +33,8 @@ import {STREET_SOLIDS} from '@/lib/life/hood/district/streetSolids'
 import {laneMarks} from '@/lib/life/hood/district/laneMarks'
 import {seatProp, type StreetSeats} from '@/lib/life/hood/district/streetSeats'
 import {dressScans, scanHidden} from './scans'
+import {cityGround, createCityKit, type CityKit} from './cityKit'
+import {fitsKit, type FrontWall, type Put as KitPut} from './cityFronts'
 import {FACADE_REPEAT, ROOF_UV, eraAirCon, facadeKit, facadeOffset, facadeUnits, kitHash, kitModel, kitSurface, splitRate} from './groundKit'
 
 type V = {x: number; z: number}
@@ -47,6 +49,10 @@ export type DistrictCtx = {
   year: number | null; town: 'tlv' | 'ath' | 'other'
   /** the stage's soft glow sprite (the town's lamps and signs use it) */
   glowTex?: THREE.Texture
+  /** a phone with the sun's shadow (stage.ts phoneSun): the street's casters are laid for it too */
+  shade?: boolean
+  /** the city kit's loose pieces (its trees), set by dressDistrict for the parts drawn after it */
+  pieces?: (list: KitPut[]) => void
   /** the cafés' terraces and the beach's umbrellas whose sitters the level placed (hood/district/streetSeats.ts) */
   seats?: StreetSeats
 }
@@ -178,6 +184,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   x.roadMat.polygonOffset = true; x.roadMat.polygonOffsetFactor = GROUND_OFFSET.road[0]; x.roadMat.polygonOffsetUnits = GROUND_OFFSET.road[1]
   x.roadMat.map = tex('asphalt', 7, 8); x.roadMat.color.set('#ffffff'); x.roadMat.needsUpdate = true
   x.paveMat.map = tex(x.town === 'ath' ? 'sidewalk-ath' : x.town === 'tlv' ? 'worker:panoBloomWalk3--tile' : 'sidewalk-tlv', x.town === 'ath' ? 2.4 : x.town === 'tlv' ? 2.6 : 1.6, 8); x.paveMat.color.set('#ffffff'); x.paveMat.needsUpdate = true
+  if (G.userData.pilotSurfaces) { cityGround(x.roadMat, 'road', {lite: x.lite, unit: 8, keep, tint: '#fffaf2'}); cityGround(x.paveMat, 'pave', {lite: x.lite, unit: 8, keep, tint: x.town === 'ath' ? '#fff8ec' : '#ffffff'}) }
   x.facadeTex = G.userData.pilotSurfaces && x.year!=null && x.year<2000
     ? tex('weathered', 2, 4)
     : tex(x.town === 'ath' ? 'plaster-b' : 'plaster-a', 3.5, 4)
@@ -215,6 +222,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
     // the yard between streets: worn earth and paving, under the blocks
     const b = d.bounds, yard = new THREE.Mesh(keep(new THREE.PlaneGeometry(b.x1 - b.x0 + 400, b.z1 - b.z0 + 400).rotateX(-Math.PI / 2)), keep(new THREE.MeshStandardMaterial({color: '#b3aca0', map: tex(x.town === 'ath' ? 'sidewalk-ath' : x.town === 'tlv' ? 'worker:panoBloomWalk1--tile' : 'sidewalk-tlv', x.town === 'ath' ? 3 : 2, 1), roughness: 1})))
     { const m = yard.material as THREE.MeshStandardMaterial; const t = x.town === 'ath' ? 3 : x.town === 'tlv' ? 3.2 : 2; m.map?.repeat.set((b.x1 - b.x0 + 400) / t, (b.z1 - b.z0 + 400) / t) }
+    if (G.userData.pilotSurfaces) { const m = yard.material as THREE.MeshStandardMaterial; cityGround(m, 'pave', {lite: x.lite, unit: 1, keep, tint: '#e6dccb'}); for (const t of [m.map!, m.normalMap!]) t.repeat.set((b.x1 - b.x0 + 400) / 4, (b.z1 - b.z0 + 400) / 4) }
     yard.position.set((b.x0 + b.x1) / 2, 0, (b.z0 + b.z1) / 2); yard.receiveShadow = true; G.add(yard)
   }
 
@@ -262,6 +270,9 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   /* the buildings: each footprint raised to its storeys, its plaster, a darker plinth, its windows on the street side */
   const erosion=new ImprovedNoise()
   const localCity=d.club==='panathinaikos'||d.club==='hapoel-tel-aviv'
+  // the houses of the two towns wear Blender's city kit (look/cityKit.ts): fronts with depth beside him, their own picture down
+  // the street; what stands here for them is the roof only. A civic block and the other towns keep the raised footprint
+  const cityKit: CityKit | null = localCity ? createCityKit({parent: G, lite: x.lite, town: x.town === 'ath' ? 'ath' : 'tlv', year: x.year ?? 1990, night: x.night, shadow: !x.lite || !!x.shade, keep}) : null
   const wins: {x: number; y: number; z: number; ry: number; lit: boolean; warm: boolean}[] = []
   const walls: Wall[] = [], roofs: {c: V; h: number; r: number}[] = [], picWalls: PicWall[] = []
   {
@@ -315,9 +326,15 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
       // where this block starts in the facade kit's tile (groundKit.ts): its own bay and storey, by its id
       const [du, dv] = facadeOffset(b.id)
       // walls: each edge as a plinth band and the wall above it
-      let run = 0
+      let run = 0; const fronts: FrontWall[] = [], dressed = !!cityKit && b.kind !== 'civic'
       for (let i = 0; i < p.length; i++) {
         const a = p[i]!, e = p[(i + 1) % p.length]!, L = Math.hypot(e.x - a.x, e.z - a.z); if (L < 0.05) continue
+        if (dressed && fitsKit({L, h})) {
+          const mx = (a.x + e.x) / 2, mz = (a.z + e.z) / 2, turn = inside(p, {x: mx + (e.z - a.z) / L * 0.4, z: mz - (e.x - a.x) / L * 0.4}) ? -1 : 1, nx = (e.z - a.z) / L * turn, nz = -(e.x - a.x) / L * turn
+          const st = L > 3.2 ? streetAt({x: mx + nx * 3, z: mz + nz * 3}) : null
+          fronts.push({id: (b.id % 100003) * 8 + i, a, e, nx, nz, L, h, main: !!st && (st.cls === 'primary' || st.cls === 'secondary' || st.cls === 'tertiary' || st.kind !== 'street'), side: !st, open: !!st})
+          run += L; continue
+        }
         for (const [y0, y1, cc] of [[0, Math.min(3, h), plinth], [Math.min(3, h), h, tint]] as const) {
           if (y1 <= y0) continue
           const k = pos.length / 3
@@ -355,8 +372,14 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
         }
         run += L
       }
+      if (fronts.length) {
+        // the front first: its colours are the house's
+        fronts.sort((m, n) => Number(!!m.side) - Number(!!n.side) || n.L - m.L)
+        const xs = p.map(q => q.x), zs = p.map(q => q.z), f = fronts[0]!
+        cityKit!.house(fronts, {id: b.id % 100003, x: (Math.min(...xs) + Math.max(...xs)) / 2, z: (Math.min(...zs) + Math.max(...zs)) / 2, h, r: Math.min(Math.max(...xs) - Math.min(...xs), Math.max(...zs) - Math.min(...zs)) / 2, ry: Math.atan2(f.nx, f.nz)})
+      }
       // the roof (and what stands on it)
-      { const xs = p.map(q => q.x), zs = p.map(q => q.z); roofs.push({c: {x: (Math.min(...xs) + Math.max(...xs)) / 2, z: (Math.min(...zs) + Math.max(...zs)) / 2}, h, r: Math.min(Math.max(...xs) - Math.min(...xs), Math.max(...zs) - Math.min(...zs)) / 2}) }
+      if (!dressed) { const xs = p.map(q => q.x), zs = p.map(q => q.z); roofs.push({c: {x: (Math.min(...xs) + Math.max(...xs)) / 2, z: (Math.min(...zs) + Math.max(...zs)) / 2}, h, r: Math.min(Math.max(...xs) - Math.min(...xs), Math.max(...zs) - Math.min(...zs)) / 2}) }
       const tri = THREE.ShapeUtils.triangulateShape(p.map(q => new THREE.Vector2(q.x, q.z)), [])
       const k = pos.length / 3, roof = tint.clone().multiplyScalar(0.78)
       // the roof reads one texel of the plain patch every facade tile keeps (never a slice of the wall's pipes or bands)
@@ -411,6 +434,21 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
     mk(keep(new THREE.MeshStandardMaterial({map:pane,color:localCity?(x.night?'#656b76':'#ffffff'):(x.night?'#2a2f3c':'#5d6b7d'),roughness:localCity ? .47 : .2,metalness:localCity ? .12 : .5})), wins.filter(w => !w.lit))
   }
 
+  void cityKit?.finish()
+  if (cityKit) {
+    x.pieces = list => cityKit.put(list)
+    // the kerb's stones, two metres each, along the roads he walks by; none across another road's mouth
+    const near = d.route ?? [], stones: KitPut[] = []
+    if (near.length > 1) for (const s of d.streets) {
+      if (s.road <= 0 || !s.p.some(q => segDist(near, q) < 90)) continue
+      for (const sd of [1, -1]) for (const q of every(s.p, 2, sd * (s.road / 2 + 0.07), 1)) {
+        if (segDist(near, q) > 70 || roadAt(d, q.x + q.nx * sd * 0.35, q.z + q.nz * sd * 0.35, 0)) continue
+        const red = x.town === 'tlv' && kitHash(s.id * 7 + (sd > 0 ? 1 : 0)) % 5 === 0 && Math.floor((q.x + q.z) / 4) % 2 === 0
+        stones.push({m: red ? 'k_kerbr' : 'k_kerb', x: q.x, y: 0, z: q.z, ry: q.ry + Math.PI / 2, sx: 1, sy: 1, wall: '#ffffff', paint: '#a8453a', wear: 0, u: 0, v: 0, lit: 0})
+      }
+    }
+    cityKit.put(stones)
+  }
   // the walls nearest the walk wear the town's own fronts (town.ts: its balconies, awnings, shutters, doors, laundry,
   // plants and units, built for the made-up street), carried onto the real walls; the rest the light ones below
   const townFrame: {tick?: (sim: V, t: number, dt: number) => void} = {}
@@ -485,7 +523,8 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   addSolids(simDistrict, [...SOLIDS, ...lamps.map(l => ({x: l.x, z: l.z, r: 0.1 + BODY_R}))]); SOLIDS = null; DISTRICT = null
   // the real street scans, a moment after the street opens (never waited for)
   const scans = dressScans({group: G, district: d, year: x.year, lite: x.lite, onSolid: list => addSolids(simDistrict, list.map(t => ({...t, r: t.r + BODY_R})))})
-  const cull = cityDetail(G, x.lite)
+  const detail = cityDetail(G, x.lite), cull = (eye: V) => { detail(eye); cityKit?.update(eye) }
+  if (cityKit) { const was = setEvening; setEvening = lit => { was?.(lit); cityKit.setEvening(lit) } }
   return {group: G, lamps, setEvening, matchday: (on: boolean) => { if (matchdayG && matchdayG.visible !== on) matchdayG.visible = on }, update: (t, ride, player, delta) => { for (const m of seas) { const u = (m.material as THREE.Material).userData.time as {value: number} | undefined; if (u) u.value = t } bus?.(t, ride ?? null); const step = Math.min(.1, Math.max(0, delta ?? 1 / 60)); townFrame.tick?.(player ?? G.position, t, step); smiles(t, player, step); if (player) cull(player) }, cull, dispose() { G.userData.gone = true; scans.dispose(); x.scene.remove(G) }}
 }
 
@@ -729,6 +768,12 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
   // tree, Athens' bitter orange (its crown above a head: the underside about 2.1 m), a palm; never in a room's lot or a house
   for (let k = kerbDraws(d, x.town); k > 0; k--) rnd()
   for (const t of streetTrees(d, x.lots, x.town)) {
+    // Blender's trees where the kit stands: a forked trunk and a crown of leaves, not a ball (scripts/life/blender/city/geo.py)
+    if (x.pieces) {
+      const m = t.kind === 'palm' ? 'tree_palm' : t.kind === 'orange' ? 'tree_young' : t.k < 0.8 ? 'tree_young' : 'tree_ficus', s = t.kind === 'palm' ? t.k / 9 : t.kind === 'orange' ? 0.95 : Math.min(1.15, 0.86 * t.k)
+      x.pieces([{m, x: t.x, y: 0, z: t.z, ry: (t.u ?? t.x) * 6.28, sx: s, sy: s, wall: '#ffffff', paint: '#ffffff', wear: 0, u: 0, v: 0, lit: 0}])
+      if (t.kind === 'orange') white.push({x: t.x, y: 0.5, z: t.z, sx: 1, sy: 1, sz: 1}); if (t.pole) greenPoles.push({x: t.pole.x, y: 3.2, z: t.pole.z}); continue
+    }
     if (t.kind === 'palm') palm(t.x, t.z, t.k)
     else if (t.kind === 'orange') { white.push({x: t.x, y: 0.5, z: t.z, sx: 1, sy: 1, sz: 1}); orange.push({x: t.x, y: 3.6, z: t.z, sx: 1.1, sy: 1, sz: 1.1}) }
     else { const k = t.k; trunks.push({x: t.x, y: 2 * k, z: t.z, sy: 1.25 * k}); crowns.push(t.r > 0 ? {x: t.x, y: 5.2 * k, z: t.z, ry: t.u * 6.28, sx: t.r * 0.85, sy: t.r * 0.6, sz: t.r * 0.85} : {x: t.x, y: 5.4 * k, z: t.z, ry: t.u * 6.28, sx: 2.5 * k, sy: 1.6 * k, sz: 2.5 * k}) }

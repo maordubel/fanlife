@@ -9,6 +9,7 @@
  *   BENCH_CLUBS=panathinaikos BENCH_NIGHT=1 BENCH_LITE=1 npm run life:city-bench
  *   BENCH_OUT=/tmp/bench BENCH_YEAR=1990 BENCH_SIZE=390x844 BENCH_CHROME=/path/to/chrome ...
  *   BENCH_LITE=1 BENCH_SIZE=390x844 BENCH_VIEWS=route BENCH_BUDGET=1 ...   # the phone's budget: fails past it (rule life-day-and-weight)
+ *   BENCH_AT="27.8,1.7,0,20,3,-10;…" BENCH_VIEWS=at ...       # looks of your own: the lens x,y,z and what it looks at x,y,z
  *   BENCH_PROFILE=1 ...                                      # per view, the heaviest mesh groups by draws and by triangles
  *   BENCH_FRAME=1 ...                                        # the game's frame: + the full city past the district + 44 people
  *   BENCH_LITE=1 BENCH_SIZE=390x844 BENCH_FRAME=1 BENCH_BUDGET=1 ...   # the phone's whole frame: route and gate views, fails past the budget
@@ -37,6 +38,7 @@ const frame = process.env.BENCH_FRAME === '1'
 const gated = v => v.startsWith('route') || (frame && v.startsWith('gate-'))
 // the phone's frame budget for the walk (rule life-day-and-weight §5, 21.12.2026): every route view under both, per pass
 const BUDGET = {calls: Number(process.env.BENCH_MAX_CALLS || 500), triangles: Number(process.env.BENCH_MAX_TRIANGLES || 600000)}
+const at = (process.env.BENCH_AT || '').split(';').filter(Boolean).map(l => l.split(',').map(Number))
 const TOWN = {'hapoel-tel-aviv': 'tlv', panathinaikos: 'ath'}
 const t0 = Date.now()
 mkdirSync(out, {recursive: true})
@@ -68,10 +70,10 @@ try {
     const id = JSON.parse(readFileSync(path.join(root, 'club-packs', club, 'identity.json'), 'utf8'))
     const policy = id.colorPolicy?.legacyRules ?? [], rivals = id.colorPolicy?.rivalForbiddenColors ?? id.rivalForbiddenColors ?? []
     const page = await browser.newPage({viewport: {width: w, height: h}})
-    const errors = []; page.on('pageerror', e => errors.push(String(e).slice(0, 300)))
+    const errors = []; page.on('pageerror', e => errors.push(String(e).slice(0, 300))); page.on('console', m => { if (m.type() === 'error' && /shader|program|THREE/i.test(m.text())) errors.push(m.text().slice(0, 900)) })
     await page.goto(base, {waitUntil: 'load'})
     if (!await page.evaluate(() => !!window.__bench)) throw new Error('bench did not load: ' + errors.join(' | '))
-    const info = await page.evaluate(o => window.__bench.run(o), {club, town: TOWN[club] || 'other', year, night, lite, frame, w, h, policy, rivals})
+    const info = await page.evaluate(o => window.__bench.run(o), {club, town: TOWN[club] || 'other', year, at, night, lite, frame, w, h, policy, rivals})
     for (const t of info.split ?? []) errors.push('parts of one thing leave the lens apart: ' + t)
     const dir = path.join(out, club); mkdirSync(dir, {recursive: true})
     const views = []
@@ -87,7 +89,7 @@ try {
     const calls = views.map(v => v.calls).sort((a, b) => a - b), tris = views.map(v => v.triangles).sort((a, b) => a - b)
     report.clubs[club] = {buildMs: info.build, buildings: info.buildings, streets: info.streets, errors,
       maxCalls: calls.at(-1), medianCalls: calls[calls.length >> 1], maxTriangles: tris.at(-1), views}
-    console.log(`${club}: build ${info.build} ms · ${views.length} views · calls ≤ ${calls.at(-1)} · tris ≤ ${tris.at(-1)} · errors ${errors.length}`)
+    console.log(`${club}: build ${info.build} ms · ${views.length} views · calls ≤ ${calls.at(-1)} · tris ≤ ${tris.at(-1)} · errors ${errors.length}`); for (const e of errors.slice(0, 3)) console.log(e)
     await page.close()
   }
 } finally { await browser.close(); server.close() }

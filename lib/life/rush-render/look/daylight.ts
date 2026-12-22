@@ -142,11 +142,14 @@ export function createDaylight(x: DaylightCtx): Daylight {
     x.renderer.toneMappingExposure = light.exposure
     if (x.pilotCity) {
       // Soft skylight in narrow streets. Preserve the direction of the sun and the night cycle.
-      x.hemi.intensity += .23 + .17 * light.night + .24 * light.night * (1 - light.night)
+      // the midday sun stands out of the shade: less skylight and a stronger key while the sun is high, faded out by night 0.4,
+      // so the approved dusk (night 0.55) and the night are as they were
+      const noon = Math.max(0, 1 - light.night * 2.5)
+      x.hemi.intensity += .23 + .17 * light.night + .24 * light.night * (1 - light.night) - .14 * noon
       // Keep warm pavement bounce in sunlight, preserve cool shadows after dark.
       x.hemi.groundColor.lerp(bounce,.34 * (1 - light.night))
       x.hemi.groundColor.lerp(twilightBounce,.24 * light.night)
-      x.key.intensity *= 1 - .16 * daylight
+      x.key.intensity *= 1 - .16 * daylight + .2 * noon * daylight
       x.renderer.toneMappingExposure *= 1 + .06 * light.night
     }
     x.scene.environmentIntensity = light.env

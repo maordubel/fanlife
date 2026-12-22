@@ -7,13 +7,16 @@
  * (scripts/life/blender/city/street.py) is laid by this same file, so the picture and the game are one street.
  */
 export const BAY = 3.4, STOREY = 3.1
+/** the pieces that are the wall (one a bay and a storey), and those of them two bays wide */
+const BASE = /^(?:t_|g_|s_|r_|a_(?!tent|ret))/, BASE2 = new Set(['t_bal2', 't_round'])
 
 /** a placed piece: `m` its name in the kit, standing at x, y, z, facing `ry` (its +z), stretched sx along the wall and sy up */
 export type Put = {m: string; x: number; y: number; z: number; ry: number; sx: number; sy: number; flip?: boolean
   /** the plaster's colour, the paint of its shutters, doors and frames */ wall: string; paint: string
   /** how much of the plaster has gone, 0–1 */ wear: number
   /** metres along the front and up it, so the plaster runs on from bay to bay */ u: number; v: number
-  /** the evening's window: 0 dark, 1 lit */ lit: number}
+  /** the evening's window: 0 dark, 1 lit */ lit: number
+  /** a piece of the wall itself: its bay and its storey (the far picture of the wall is made of these) */ cell?: readonly [bay: number, storey: number]}
 
 /** a wall seen from the street: from a to e, n its outward side */
 export type FrontWall = {id: number; a: {x: number; z: number}; e: {x: number; z: number}; nx: number; nz: number; L: number; h: number
@@ -78,7 +81,7 @@ export function frontPieces(w: FrontWall, o: {town: FrontTown; year: number; man
   const lift = Math.floor(dice(w.id, 5) * 40)   // where this house starts in the plaster, so no two show the same patch
   const put = (m: string, bay: number, y: number, k: {out?: number; dx?: number; flip?: boolean; free?: boolean; s?: number; paint?: string} = {}) => {
     const d = (bay * BAY + (k.dx ?? 0)) * sx, q = k.out ?? 0
-    out.push({m, x: from.x + tx * d + w.nx * q, y: y * sy, z: from.z + tz * d + w.nz * q, ry, sx: k.free ? k.s ?? 1 : sx, sy: k.free ? k.s ?? 1 : sy, flip: k.flip, wall, paint: k.paint ?? paint, wear, u: lift + bay * BAY, v: y, lit: dice(w.id, 100 + out.length)})
+    out.push({m, x: from.x + tx * d + w.nx * q, y: y * sy, z: from.z + tz * d + w.nz * q, ry, sx: k.free ? k.s ?? 1 : sx, sy: k.free ? k.s ?? 1 : sy, flip: k.flip, wall, paint: k.paint ?? paint, wear, u: lift + bay * BAY, v: y, lit: dice(w.id, 100 + out.length), ...(BASE.test(m) ? {cell: [Math.floor(bay - (BASE2.has(m) ? 0.5 : 0)), Math.round(y / STOREY)] as const} : {})})
   }
   const has = (salt: number, rate: number) => dice(w.id, salt) < rate
   /* the side of a house: windows here and there, the pipes, a unit */
