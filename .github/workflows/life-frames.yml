@@ -1,0 +1,49 @@
+# LIFE · frames: films the list in scripts/qa/life-frames.json in the real game (Chromium, production build), for pictures
+# a person judges beside the visual target. Runs when a branch changes the list or the script, and by hand.
+# Pictures + report.json: branch `life-frames/<branch>` + artifact.
+name: LIFE frames
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main, 'precheck/**', 'life-frames/**', 'life-playtest/**', 'life-city-bench/**']
+    paths: ['scripts/qa/life-frames.json', 'scripts/qa/life-frames.mjs']
+permissions:
+  contents: read
+concurrency: {group: 'life-frames-${{ github.ref }}', cancel-in-progress: true}
+jobs:
+  frames:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      NODE_OPTIONS: --max-old-space-size=9216
+      NEXT_PUBLIC_FAN_LIFE_EVALUATION: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22', cache: npm}
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Film
+        run: node scripts/qa/life-frames.mjs
+        env: {QA_OUT: /tmp/life-frames}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: life-frames, path: /tmp/life-frames, retention-days: 14}
+  push:
+    needs: frames
+    if: always() && needs.frames.result != 'cancelled' && github.ref_name != 'main'
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {name: life-frames, path: /tmp/life-frames}
+      - name: Push the pictures
+        env: {BRANCH: '${{ github.ref_name }}', TOKEN: '${{ secrets.GITHUB_TOKEN }}'}
+        run: |
+          B="life-frames/${BRANCH}"
+          mkdir -p /tmp/life-frames && cd /tmp/life-frames && git init -q && git checkout -q -b "$B"
+          git config user.name "life-frames" && git config user.email "actions@github.com"
+          git add -A && git commit -qm "frames ${GITHUB_SHA}" || exit 0
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$B"
