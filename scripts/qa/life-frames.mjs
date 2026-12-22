@@ -64,7 +64,7 @@ try {
       if (f.free !== false) for (let k = 0; k < 4 && await ev(() => !!document.querySelector('[data-life="hood-talk"]')); k++) { await page.keyboard.press('Escape'); await sleep(1500) }
       if (f.ui === false) await page.addStyleTag({content: 'body *:not(:has(canvas)):not(canvas){visibility:hidden!important}'})
       await page.screenshot({path: path.join(out, `${f.name}.png`), timeout: 300000})
-      const info = await ev(() => { const c = [...document.querySelectorAll('canvas')].sort((a, b) => b.width * b.height - a.width * a.height)[0], s = window.__hood.sim; return {canvas: c && [c.width, c.height], at: {x: s.x, z: s.z, heading: s.heading}, gl: window.__hoodGl?.()} })
+      const info = await ev(() => { const c = [...document.querySelectorAll('canvas')].sort((a, b) => b.width * b.height - a.width * a.height)[0], s = window.__hood.sim; return {canvas: c && [c.width, c.height], at: {x: s.x, z: s.z, heading: s.heading}, gl: window.__hoodGl?.(), profile: (() => { try { return {tris: window.__hoodProfile?.(false)?.slice(0, 45), calls: window.__hoodProfile?.(true)?.slice(0, 45)} } catch { return null } })()} })
       rep.push({...f, ...info, playing, errors})
     } catch (e) { rep.push({...f, fatal: String(e).slice(0, 400), errors}) } finally { await ctx.close() }
     console.log(JSON.stringify(rep.at(-1)).slice(0, 700))
