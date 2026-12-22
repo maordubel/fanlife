@@ -2,7 +2,7 @@ import {readFileSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
 import {readEntrySettings} from '@/lib/life/entry'
 import {DEFAULT_SETTINGS, readSettings, settingsKey, type Store} from '@/lib/life/hood/save'
-import {SPARE_MS, STALE_MS, ceilingKey, chose, fell, highHolds, markUp, openOn, tabName, upKey} from '@/lib/life/hood/spare'
+import {SPARE_MS, ceilingKey, chose, fell, highHolds, markUp, openOn, tabName, upKey} from '@/lib/life/hood/spare'
 
 const store = (o: Record<string, string> = {}): Store & {o: Record<string, string>} => ({o, getItem: k => o[k] ?? null, setItem: (k, v) => { o[k] = v }, removeItem: k => { delete o[k] }})
 const high = {...DEFAULT_SETTINGS, quality: 'high' as const, phoneHigh: true}
@@ -26,7 +26,8 @@ describe('a phone that could not hold the picture opens the next time with a lig
     const s = store(); markUp(s, 'high', 'other', T - 2000)
     expect(open(s, high)).toEqual({settings: high, spare: false, lowered: false}); expect(s.o[upKey]).toBeDefined()
     markUp(s, null, me); expect(s.o[upKey]).toBeDefined()
-    expect(open(s, high, true, T + STALE_MS).settings.quality).toBe('lite')
+    expect(open(s, high, false, T + 3000)).toEqual({settings: high, spare: false, lowered: false}) // a desk's neighbour may be a slow one
+    expect(open(s, high, true, T + 3000).settings.quality).toBe('lite') // a phone has no neighbour: reopened in a new tab after a kill
   })
   it('what was learned holds at later openings and is said once; the softest rung is tried again after a week', () => {
     const s = store(); markUp(s, 'lite', me, T); const first = open(s, DEFAULT_SETTINGS, false).settings

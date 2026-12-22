@@ -21,6 +21,8 @@ export type Rung = typeof RUNGS[number]
 export const upKey = 'fanlife.life.hood.up.v1', ceilingKey = 'fanlife.life.hood.ceiling.v1'
 /** a mark beaten this long ago is nobody's: the window that made it is gone (a live one beats every `BEAT_MS`) */
 export const BEAT_MS = 3_000, STALE_MS = 12_000
+/** a phone shows one window: a mark one beat old in another window's name is a page that was killed, not a neighbour */
+export const STALE_PHONE_MS = 4_500
 /** the softest rung is tried again after a while: one bad day does not leave a phone on it for ever */
 export const SPARE_MS = 7 * 86_400_000
 
@@ -51,9 +53,9 @@ export function markUp(store: Store | null, on: Rung | null, tab: string, now = 
   if (read(store, upKey)?.tab === tab) write(store, upKey, null)
 }
 /** the rung a page was killed under: this window's own mark, or one no living window beats any more */
-function diedOn(store: Store | null, tab: string, now: number): Rung | null {
-  const m = read(store, upKey)
-  return m && (m.tab === tab || now - m.at > STALE_MS || m.at > now + STALE_MS) ? m.rung : null
+function diedOn(store: Store | null, tab: string, now: number, coarse: boolean): Rung | null {
+  const m = read(store, upKey), stale = coarse ? STALE_PHONE_MS : STALE_MS
+  return m && (m.tab === tab || now - m.at > stale || m.at > now + stale) ? m.rung : null
 }
 function ceilingOf(store: Store | null, now: number): Rung | null {
   const c = read(store, ceilingKey)
@@ -75,13 +77,13 @@ export type Opening = {settings: HoodSettings; /** the softest picture: the phon
 /** whether the picture he chose will really be used on this device: only High can be refused */
 export function highHolds(store: Store | null, s: Picked, coarse: boolean, tab: string, now = Date.now()): boolean {
   if (s.quality !== 'high') return true
-  const ceiling = ceilingOf(store, now), died = diedOn(store, tab, now)
+  const ceiling = ceilingOf(store, now), died = diedOn(store, tab, now, coarse)
   return !died && (!ceiling || ceiling === 'high') && (!coarse || !!s.phoneHigh)
 }
 
 /** what this opening stands on, read once before anything is built */
 export function openOn(store: Store | null, settings: HoodSettings, coarse: boolean, tab: string, now = Date.now()): Opening {
-  const died = diedOn(store, tab, now), ceiling = died ? learn(store, died, now) : ceilingOf(store, now)
+  const died = diedOn(store, tab, now, coarse), ceiling = died ? learn(store, died, now) : ceilingOf(store, now)
   if (died) write(store, upKey, null)
   // (with nothing chosen, a computer would still start on High)
   const tooHigh = !highHolds(store, settings, coarse, tab, now) || (settings.quality === null && !!ceiling && ceiling !== 'high')
