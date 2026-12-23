@@ -76,7 +76,7 @@ function clean(markup) {
 
 const browser = await chromium.launch({executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox']}).catch(() => chromium.launch())
 const page = await browser.newPage({viewport: {width: 340, height: 340}, deviceScaleFactor: 6}); await page.setContent(`<style>${CSS}body{margin:0;background:transparent}</style><svg id="s" width="340" height="340" viewBox="0 0 340 340" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"></svg><span style="font-family:'Shirt Sans'">Aא</span><span style="font-family:'Shirt Tall'">Aאα</span>`); await page.evaluate(() => document.fonts.ready.then(() => document.querySelectorAll('span').forEach(s => s.remove())))
-const PRINTED = new Map(read(OUT + 'marks/.print.json', []))
+const PRINTED = new Map(read(ROOT + 'scripts/kits/worn/prints.json', []))
 /** print a mark: its file, its ink box in the drawing's pixels */
 async function print(kind, markup) {
   const body = clean(markup); if (!/<(path|image|text|rect|polygon|circle)/.test(body)) return null
@@ -130,5 +130,5 @@ const INDEX = ROOT + 'content/generated/kits-worn.json', index = read(INDEX, {})
 for (const club of clubs) { const {kits} = read(OUT + club + '.json'), has = new Set(read(ROOT + `content/generated/kit-svgs/${club}.json`, {kits: []}).kits.map(k => k.id))
   index[club] = {count: kits.length, checked: kits.filter(k => k.grade === 'checked').map(k => k.id), added: kits.filter(k => !has.has(k.id)).map(({id, season, year, slot, svg, tags}) => ({id, season, year, slot, src: svg, tags}))} }
 writeFileSync(INDEX, JSON.stringify(Object.fromEntries(Object.entries(index).sort(([a], [b]) => a.localeCompare(b))), null, 1) + '\n')
-writeFileSync(OUT + 'marks/.print.json', JSON.stringify([...PRINTED])); console.log(total, 'shirts,', new Set([...PRINTED.values()].filter(Boolean).map(p => p.f)).size, 'marks')
+writeFileSync(ROOT + 'scripts/kits/worn/prints.json', JSON.stringify([...PRINTED])); console.log(total, 'shirts,', new Set([...PRINTED.values()].filter(Boolean).map(p => p.f)).size, 'marks')
 await browser.close()
