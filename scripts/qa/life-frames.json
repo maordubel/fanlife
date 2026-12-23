@@ -5,42 +5,42 @@
    "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=16:30&chapter=pay-back",
    "ui": false,
    "screen": 3,
-   "wait": 9000
+   "wait": 8000
   },
   {
    "name": "hta-shirt-8-lite",
    "query": "club=hapoel-tel-aviv&city=1&quality=lite&clock=16:30&chapter=pay-back",
    "ui": false,
    "screen": 3,
-   "wait": 9000
+   "wait": 8000
   },
   {
    "name": "hta-shirt-12-high",
    "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=16:30&chapter=no-ticket",
    "ui": false,
    "screen": 3,
-   "wait": 9000
+   "wait": 8000
   },
   {
    "name": "pao-shirt-8-high",
    "query": "club=panathinaikos&city=1&quality=high&clock=16:30&chapter=pay-back",
    "ui": false,
    "screen": 3,
-   "wait": 9000
+   "wait": 8000
   },
   {
    "name": "pao-shirt-8-lite",
    "query": "club=panathinaikos&city=1&quality=lite&clock=16:30&chapter=pay-back",
    "ui": false,
    "screen": 3,
-   "wait": 9000
+   "wait": 8000
   },
   {
    "name": "pao-shirt-12-high",
    "query": "club=panathinaikos&city=1&quality=high&clock=16:30&chapter=no-ticket",
    "ui": false,
    "screen": 3,
-   "wait": 9000
+   "wait": 8000
   }
  ]
 }

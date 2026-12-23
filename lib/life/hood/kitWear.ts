@@ -155,7 +155,7 @@ export function kitWearOf(k: {id?: string; year: number; season: string; src: st
 export function loadKitWear(things: HoodThings | null | undefined, year: number | null, fb: KitFallback, get: (url: string) => Promise<string> = url => fetch(url).then(r => { if (!r.ok) throw new Error('kit'); return r.text() })): Promise<KitWear | null> {
   const k = kitOfYear(things, year); if (!k) return Promise.resolve(null)
   let p = CACHE.get(k.src)
-  if (!p) { p = Promise.all([/\.svg(\?|$)/.test(k.src) ? get(k.src).catch(() => null) : null, k.worn ? loadWorn(k.worn) : null]).then(([s, w]) => kitWearOf(k, s, fb, w)).then(w => { NOW.set(k.src, w); return w }); CACHE.set(k.src, p) }
+  if (!p) { p = Promise.all([/\.svg(\?|$)/.test(k.src) ? get(k.src).catch(() => null) : null, k.book ? loadWorn(k.book) : null]).then(([s, w]) => kitWearOf(k, s, fb, w)).then(w => { NOW.set(k.src, w); return w }); CACHE.set(k.src, p) }
   return p
 }
 /** the shirt if it is already read (a frame never waits) */

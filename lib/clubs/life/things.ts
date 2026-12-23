@@ -44,10 +44,10 @@ export function lifeThings(club: ClubData, born: number | null = lifeBorn(club.i
     // the season's first home shirt, unless another home shirt of that season was checked against its original (lib/kit/worn)
     const drawing = src && /\/svg\/([^/]+)\.svg/.exec(src)?.[1], checked = !!drawing && !!book?.checked.includes(drawing)
     if (!Number.isFinite(year) || !src || (byYear.has(year) && (sure.has(year) || !checked))) continue
-    byYear.set(year, {id: kitId, year, season: k.season, src, worn: `${id}/${drawing}`}); if (checked) sure.add(year)
+    byYear.set(year, {id: kitId, year, season: k.season, src, book: `${id}/${drawing}`}); if (checked) sure.add(year)
   }
   // the owner's own drawings of home shirts the archive has no card of (the owner is a source)
-  for (const k of book?.added ?? []) if (k.slot === 'home' && !sure.has(k.year)) { byYear.set(k.year, {id: `${id}:${k.id}`, year: k.year, season: k.season, src: k.src, worn: `${id}/${k.id}`}); sure.add(k.year) }
+  for (const k of book?.added ?? []) if (k.slot === 'home' && !sure.has(k.year)) { byYear.set(k.year, {id: `${id}:${k.id}`, year: k.year, season: k.season, src: k.src, book: `${id}/${k.id}`}); sure.add(k.year) }
   const wing = lifeWing(id)
   const cards: CardThing[] = (WINGS[id] ?? []).flatMap(r => {
     if (typeof r.from !== 'number') return []

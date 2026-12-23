@@ -41,7 +41,7 @@ describe('the kit book: every shirt taken apart once (docs/rules/kit-worn-book.m
   it('LIFE wears the record, and a plain shirt when there is none', async () => {
     _forgetKits(); _forgetBooks(); const b = book('panathinaikos'), k = homeOf(b.kits, 1995)!
     expect((await loadWorn('panathinaikos/' + k.id, async () => b))?.id).toBe(k.id)
-    const FB = {main: '#00874f', second: '#ffffff'}, t = (worn?: string) => ({crest: null, cards: [], kits: [{year: 1995, season: '1995/96', src: worn ? k.svg : '/none.svg', worn}]})
+    const FB = {main: '#00874f', second: '#ffffff'}, t = (worn?: string) => ({crest: null, cards: [], kits: [{year: 1995, season: '1995/96', src: worn ? k.svg : "/none.svg", book: worn}]})
     const w = await loadKitWear(t('panathinaikos/' + k.id), 1995, FB, async () => readFileSync('public' + k.svg, 'utf8')); expect(w!.worn.id).toBe(k.id); expect(w!.main).toBe(k.base)
     const n = await loadKitWear(t(), 1995, FB, async () => { throw new Error('gone') }); expect(n!.worn.base).toBe(FB.main); expect(n!.worn.marks).toEqual([])
     expect(lookOfWorn({...k, front: [['hoops', '#ffffff', 0.05, 0.05]]}, FB).pattern).toBe('hoops')
