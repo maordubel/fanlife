@@ -92,7 +92,8 @@ export function CityLandmark({l, beat}: {l: FrameLandmark; beat?: boolean}) {
 export function LandmarkArt({l}: {l: Pick<FrameLandmark, 'glyph' | 'state'>}) {
   const d = drawing(l.glyph, l.state); if (!d) return null
   const k = Math.min(100 / (d.w * 2 + 8), 52 / (d.h + 4))
-  return <g transform={`translate(60 ${58}) scale(${k} ${-k})`} className={css.cInk}>{d.parts.map((p, i) => <polygon key={i} points={p.pts.map(([x, y]) => `${x},${y}`).join(' ')} className={TONE[p.tone]} />)}</g>
+  return <g transform={`translate(60 ${58}) scale(${k} ${-k})`} className={css.cInk}><LandmarkParts parts={d.parts} /></g>
 }
+export const LandmarkParts = ({parts}: {parts: NonNullable<ReturnType<typeof drawing>>['parts']}) => <>{parts.map((p, i) => <polygon key={i} points={p.pts.map(([x, y]) => `${x},${y}`).join(' ')} className={TONE[p.tone]} />)}</>
 
 export type {CityFrame}

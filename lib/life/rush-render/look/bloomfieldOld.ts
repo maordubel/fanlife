@@ -22,6 +22,8 @@ export const HIDDEN: Readonly<Record<OldView, readonly string[]>> = {family: ['e
 export function oldBowl(c: Ctx) {
   const root = new T.Group(); root.name = 'old-bloomfield'; root.visible = false; c.scene.add(root)
   const parts = new Map<OldPart, OldModel | null>(), asked = new Set<OldPart>(); let live = true, shown = '', crowd: T.Mesh | null = null
+  /** a match is on: its people and what they brought (the sheets, the flags, the shells on the steps) are there */
+  let dayOn = true; const dayThings: T.Object3D[] = []
   const clock = {value: 0}, roar = {value: 0}
   const ask = (p: OldPart) => { if (asked.has(p)) return; asked.add(p)
     void loadOldBloomfield(p, c).then(m => { if (live) parts.set(p, m) }) }
@@ -33,14 +35,14 @@ export function oldBowl(c: Ctx) {
     const part: OldPart = era.banks === 'seats' ? 'inside-seats' : 'inside-terrace'; ask(part)
     const m = parts.get(part); if (!m) { hide(); return false }
     const key = `${part}:${view}:${era.roof}:${!!parts.get('matchday')}`; if (key === shown) { if (!root.visible) { root.visible = true; steps(false) } return true }
-    shown = key; root.clear(); crowd?.geometry.dispose()
+    shown = key; root.clear(); dayThings.length = 0; crowd?.geometry.dispose()
     const at = PLAN.own[view].at as [number, number], ground = new T.Group(); ground.rotation.y = PLAN.own[view].turn * Math.PI / 180
     ground.position.set(view === 'family' ? at[1] : at[0], -PLAN.own.y, c.plan.terrace.z0 + (view === 'family' ? -at[0] : at[1]))
     for (const [name, mesh] of m.nodes) { const zone = name.split('.')[0]!; if (HIDDEN[view].includes(zone) || (zone === 'roof' && !era.roof)) continue
       clearer(mesh.material as T.Material); mesh.receiveShadow = !c.lite; mesh.userData.noMirror = true; ground.add(mesh) }
     // the day itself: sheets on the wall at the grass and flags on the rim, on his own steps what people brought and dropped
-    ask('matchday'); const day = parts.get('matchday'); if (day) for (const [name, mesh] of day.nodes) if (dayShows(name, view, era)) { clearer(mesh.material as T.Material); mesh.receiveShadow = !c.lite; mesh.userData.noMirror = true; ground.add(mesh) }
-    crowd = people(year, view); root.add(ground, crowd); root.visible = true
+    ask('matchday'); const day = parts.get('matchday'); if (day) for (const [name, mesh] of day.nodes) if (dayShows(name, view, era)) { clearer(mesh.material as T.Material); mesh.receiveShadow = !c.lite; mesh.userData.noMirror = true; mesh.visible = dayOn; dayThings.push(mesh); ground.add(mesh) }
+    crowd = people(year, view); crowd.visible = dayOn; root.add(ground, crowd); root.visible = true
     lamps = m.materials.get('lamp') as T.MeshBasicMaterial | undefined; steps(false)
     return true
   }
@@ -65,6 +67,7 @@ export function oldBowl(c: Ctx) {
   }
   return {
     show, hide,
+    day(on: boolean) { if (on === dayOn) return; dayOn = on; if (crowd) crowd.visible = on; for (const o of dayThings) o.visible = on },
     /** bring a year's files in ahead of time; shows nothing */
     fetch(year: number) { const era = oldBloomfield(year); if (era) { ask(era.banks === 'seats' ? 'inside-seats' : 'inside-terrace'); ask('matchday') } },
     /** the floodlights are burning (look/daylight.ts dims every lit thing by the hour) */ lit: () => !!lamps && lamps.color.r > 0.9,

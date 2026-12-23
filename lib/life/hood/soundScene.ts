@@ -11,6 +11,7 @@
  */
 import {isDark, lightAt, wrapDay} from './daylight'
 import {callsAt, cityOf} from './city'
+import {groundFull} from './groundDay'
 import {TOWN_PEOPLE, type LifeTown} from '@/lib/life/flowArtSpec'
 
 export type SoundScene = {street: {name: string; level: number}; ground: {name: string; level: number} | null; /** the full ground, heard only at the gate and inside: the owner's own ground recording over the far crowd */ stand: {name: string; level: number} | null; /** seconds between his footfalls, or 0 when he stands */ stepEvery: number
@@ -144,7 +145,7 @@ export function soundScene(o: {clock: number; /** how far he is from the ground'
   const street = {name: dark || lit > 0.4 ? 'amb-street-dusk' : 'amb-street-day', level: 0.36 * duck * late * rt.street}
   const room = rt.name ? {name: rt.name, level: rt.level * duck} : null
   // the crowd gathers from the gold hour and is gone an hour and a half into the night
-  const on = o.matchday && m >= H(16) && m <= H(21, 45)
+  const on = groundFull({matchday: o.matchday, clock: m})
   const near = Math.max(0, Math.min(1, 1 - o.toGround / 300))
   // behind walls the far crowd is dulled with the street (never below a whisper on a matchday evening)
   const ground = on ? {name: 'crowd-bed', level: Math.max(0.02, near ** 1.7 * 0.5 * (rt.indoor ? Math.max(0.4, rt.street) : 1)) * duck} : null

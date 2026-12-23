@@ -130,7 +130,7 @@ export type View = {hall?: import('../hood/places/hallStory').HallFrame; cam: 'c
   /** the scarf's end is still caught in the door of his room (tune.ts → doorScarfThere) */ doorScarf?: boolean
   /** the ball of a game on the court (courtGame.ts → gameBall) */ courtBall?: {x: number; y: number; z: number} | null
   /** how together the end is singing with him (terrace.ts → unity, 0..1): the crowd in the picture moves with it */ chant?: number
-  /** the day is a matchday: the street dresses for it (the club's cloth over the road) */ matchday?: boolean
+  /** the day is a matchday: the street dresses for it (the club's cloth over the road) */ matchday?: boolean; /** there are people in the ground now (hood/groundDay.ts); false = bare steps and an empty pitch */ groundFull?: boolean
   /** the night's match at the ground (liveMatch.ts): its timeline and the second of it now; the pitch plays it (pitchPlay.ts) */ match?: {tl: import('../hood/liveMatch').Timeline; sec: number} | null
   /** the street's small lives, stepped by the host (it knows the player's presses) */ amb?: AmbState | null; /** who he is to the street right now (streetBrain.ts): the passers-by ask it as he comes near */ street?: StreetCtx | null}}
 export type Stage = {
@@ -506,7 +506,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   let bowl: THREE.Object3D | null = null
   let standDress: {dispose?: () => void; update(t: number, roar?: number, eyeZ?: number, hero?: {x: number; y: number; z: number}, ball?: {x: number; z: number} | null, eyeX?: number): void} | null = null, roarK = 0, surge = SURGE0
   /** who on the steps is out of a film's picture (between its lens and its people, or gone home), and whether the steps hold real people yet */
-  let terraceHide: import('./look/terracePeople').TerraceHide | null = null, peopled: 0 | 1 | 2 = 0
+  let terraceHide: import('./look/terracePeople').TerraceHide | null = null, peopled: 0 | 1 | 2 = 0, groundQuiet = false
   let pitchMen: ((m: {tl: import('../hood/liveMatch').Timeline; sec: number} | null | undefined, t: number) => import('../hood/pitchPlay').PitchFrame | null) | null = null
   const addGround = (z: number, wallZ: number) => {
     // the inside of the ground is real beyond the gate (look/stand.ts): the bowl stands round it, a little further back
@@ -530,7 +530,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       const matchField = new THREE.Group()
       matchField.name = 'matchday-field'
       scene.add(matchField)
-      standDress = dressStand({eye: cam, hide: () => terraceHide, peopled: how => { peopled = how }, field:matchField, standView:o.standView, pilotClub: pilotCity ? cityClub : undefined, calendar: o.terraceCalendar?.() != null ? o.terraceCalendar : pilotCity ? () => level.hood?.year ?? 1988 : undefined, support: o.terraceCue, reduced, scene, plan: inside, skin, lite, night, rnd: standRnd, keep, std, floor: standFloor, banned: h => bannedColour(h, skin)})
+      standDress = dressStand({eye: cam, quiet: () => groundQuiet, hide: () => terraceHide, peopled: how => { peopled = how }, field:matchField, standView:o.standView, pilotClub: pilotCity ? cityClub : undefined, calendar: o.terraceCalendar?.() != null ? o.terraceCalendar : pilotCity ? () => level.hood?.year ?? 1988 : undefined, support: o.terraceCue, reduced, scene, plan: inside, skin, lite, night, rnd: standRnd, keep, std, floor: standFloor, banned: h => bannedColour(h, skin)})
       // the match on the pitch (pitchPlay.ts): twenty-two shapes in two colours and a ball, played from the night's timeline
       { const ours = bannedColour(skin.p, skin) ? '#8a8f99' : skin.p, lum = (h: string) => { const c = C(h); return c.r * 0.3 + c.g * 0.59 + c.b * 0.11 }
         const theirs = lum(ours) > 0.5 ? '#23252b' : '#efe9dc'
@@ -545,7 +545,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
         let played: {tl: object; p: import('../hood/pitchPlay').PitchPlay} | null = null
         pitchMen = (m, t) => {
           const on = !!m && m.sec >= 0; ballM.visible = on; bodies.visible = heads.visible = on && !squad.up
-          if (!on && squad.up) { if (cam.position.z < inside.wallZ) squad.lay(warmUpMen(mid.x, mid.z, reduced ? 0 : t), inside.pitch.y, t); else squad.hide() }
+          if (!on && squad.up) { if (cam.position.z < inside.wallZ && !groundQuiet) squad.lay(warmUpMen(mid.x, mid.z, reduced ? 0 : t), inside.pitch.y, t); else squad.hide() }
           if (!on || !m) return null
           if (!played || played.tl !== m.tl) played = {tl: m.tl, p: pitchPlay(m.tl, {x0: inside.pitch.x0, x1: inside.pitch.x1, z0: inside.pitch.z0, z1: inside.pitch.z1}, 11)}
           const f = pitchAt(played.p, m.sec), y = inside.pitch.y
@@ -1618,6 +1618,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
         if (show) { const d = 2.1 + i * 1.15; m.scale.setScalar(1.7); m.position.set(sim.x + Math.sin(a) * d, hero.position.y + 0.05, sim.z + Math.cos(a) * d); m.rotation.y = a } }) }
     // a goal: the whole ground goes up while the goal's film is past its first shot, and comes down after it
     { // the crowd lives the match it watches: in the air at our goal (and at the goal's film), a breath held near a goal
+      groundQuiet = view.hood?.groundFull === false
       const pf = pitchMen?.(view.hood?.match, t) ?? null
       crowdNow = pf ? {danger: pf.danger, since: pf.since, phase: pf.phase} : null
       const ourGoal = !!pf && pf.since !== null && pf.since < 4 && pf.phase === 'celebrate' && (view.hood?.match?.tl.events.filter(e => e.kind === 'goal' || e.kind === 'against').reverse().find(e => e.t <= (view.hood!.match!.sec))?.kind === 'goal')

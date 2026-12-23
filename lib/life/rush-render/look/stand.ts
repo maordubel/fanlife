@@ -16,7 +16,7 @@ import {FRONT, GANGWAY, farY, farZ, rowY, rowZ, type StandPlan} from '@/lib/life
 
 export type StandCtx = {
   /** the lens: who on the steps is near it is drawn whole (terracePeople.ts) */ eye?: THREE.Camera
-  /** who a film has taken out of its picture; told how ready the ground is (0 not yet, 1 real people on the steps, 2 and the measured ground round them) */ hide?: () => import('./terracePeople').TerraceHide | null; peopled?: (how: 0 | 1 | 2) => void
+  /** who a film has taken out of its picture; told how ready the ground is (0 not yet, 1 real people on the steps, 2 and the measured ground round them) */ hide?: () => import('./terracePeople').TerraceHide | null; peopled?: (how: 0 | 1 | 2) => void; /** no match today: the steps are empty (hood/groundDay.ts) */ quiet?: () => boolean
   field?: THREE.Group
   standView?: () => 'family' | 'ultras'
   pilotClub?: string
@@ -215,6 +215,6 @@ export function dressStand(c: StandCtx): StandDress {
   let seen = true
   return {people: n, update(t: number, roar = 0, eyeZ?: number, hero?: {x: number; y: number; z: number}, ball?: {x: number; z: number} | null) { tunnelEnd(); billow(t, roar, ball); live.uT.value = t; live.uRoar.value = roar; if (hero) live.uHero.value.set(hero.x, hero.y, hero.z)
     // layers, never `visible`: off the camera's layer while the ground's front stands between the lens and them
-    const now = eyeZ === undefined || eyeZ < p.wallZ + STAND_SEEN
+    const now = !c.quiet?.() && (eyeZ === undefined || eyeZ < p.wallZ + STAND_SEEN)
     if (now !== seen) { seen = now; for (const m of [body, leg, head]) m.layers.mask = now ? 1 : 2 } }}
 }

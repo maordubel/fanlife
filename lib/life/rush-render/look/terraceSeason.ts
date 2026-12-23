@@ -17,6 +17,7 @@ export function groundEra(year:number) {
 type Form = 'block'|'round'|'torso'|'seat'|'rod'|'head'|'glow'|'lamp'
 type Item = {m:T.Matrix4; c:T.Color; lean:number; zone:number}
 const pi=Math.PI
+const NOBODY={out:()=>true}
 /** Attached to the existing matchday stand. World positions use the live gate and pitch plan. */
 export function terraceSeason(c: StandCtx) {
   const {scene,plan:p,skin,keep,lite}=c, pitch=p.pitch
@@ -190,6 +191,8 @@ export function terraceSeason(c: StandCtx) {
       part('block',x,y+1.85*tall,z-.122,.89,.029,.012,ivory,0,0,0,phase,zone)
     }
   }
+  /** no match: nobody on the steps, no cloth on the rails, no flags (owner, 23.12.2026) */
+  let quiet=false
   const crowdCanvas=document.createElement('canvas')
   crowdCanvas.width=2048;crowdCanvas.height=384
   const cg=crowdCanvas.getContext('2d')!
@@ -200,7 +203,24 @@ export function terraceSeason(c: StandCtx) {
     const sheet=new T.Mesh(pane,bank);sheet.position.set(x,y,z);sheet.rotation.order='YXZ'
     sheet.rotation.set(rx,ry,0,'YXZ');sheet.scale.set(w,h,1);sheet.userData.noMirror=true;root.add(sheet)
   }
+  /** the far banks as they are with nobody in them: rows of bare concrete, or of folded seats, and the stairs between */
+  function bare(mode:number){
+    const nr=mode===4?36:23,step=384/nr
+    cg.fillStyle=mode>=2?'#7f8386':'#a39e94';cg.fillRect(0,0,2048,384)
+    for(let i=0;i<nr;i++){
+      const y=(i+.95)*step
+      cg.fillStyle=mode>=2?'#5d6166':'#857f75';cg.fillRect(0,y-4,2048,5)
+      cg.fillStyle='#c9c4b8';cg.fillRect(0,y+1,2048,2)
+      for(let j=0;j<229;j++){
+        const x=j*9
+        if(j%(athens?46:38)<3){cg.fillStyle='#b9b4a9';cg.fillRect(x,y-step,10,step-1);continue}
+        if(mode>=2){cg.fillStyle=(Math.floor(j/(athens?46:38))+(i>nr*.6?1:0))%3?red:ivory;cg.fillRect(x+1,y-step*.62,6.6,step*.42);cg.fillStyle='rgba(8,10,14,.28)';cg.fillRect(x+1,y-step*.26,6.6,1.6)}
+      }
+    }
+    crowdTex.needsUpdate=true
+  }
   function distant(mode:number) {
+    if(quiet){bare(mode);return}
     cg.fillStyle='#25262a';cg.fillRect(0,0,2048,384)
     const nr=mode===4?36:23
     for(let i=0;i<nr;i++){
@@ -666,7 +686,10 @@ export function terraceSeason(c: StandCtx) {
       const bowl=!!old?.show(year,end?'ultras':'family')
       const rebuild=era!==epoch || end!==endView || bowl!==real
       endView=end;real=bowl;yearNow=year
-      if(rebuild)dress(era)
+      const q=!!c.quiet?.(),turned=q!==quiet;quiet=q
+      if(rebuild)dress(era);else if(turned&&!real)distant(athens?Math.min(era,3):era)
+      if(rebuild||turned){plainRoot.visible=!quiet&&!people?.up;for(const m of flags)m.visible=!quiet}
+      old?.day(!quiet)
       // the measured ground is open to the real sky, and its fill is the masts' light: only while they are lit
       sky.visible=inside&&!real;fill.visible=inside&&(!real||!!old?.lit())
       const time=c.reduced?0:t
@@ -675,7 +698,7 @@ export function terraceSeason(c: StandCtx) {
       clock.value=time;roar.value=c.reduced?0:energy
       pulse.value.set(0,0,0)
       if(signal&&!c.reduced&&signal.section>=0&&signal.section<=2)pulse.value.setComponent(signal.section,signal.level*Math.exp(-Math.max(0,performance.now()/1000-signal.time)*2.1))
-      if(people&&c.eye){people.update(c.eye,c.hide?.() ?? null);c.peopled?.(!people.up?0:old&&!real?1:2)}
+      if(people&&c.eye){people.update(c.eye,quiet?NOBODY:c.hide?.() ?? null);c.peopled?.(!people.up?0:old&&!real?1:2)}
       if(c.reduced&&!rebuild)return
       for(const m of flags){
         const {dir,w,base}=m.userData
