@@ -1,0 +1,678 @@
+{
+  "summary": {
+    "hapoel-tel-aviv": {
+      "views": 12,
+      "submitMsP50": 2.3,
+      "submitMsP95": 4.8,
+      "callsP95": 269,
+      "trianglesP95": 558170
+    },
+    "panathinaikos": {
+      "views": 9,
+      "submitMsP50": 2.4,
+      "submitMsP95": 4.1,
+      "callsP95": 247,
+      "trianglesP95": 308016
+    }
+  },
+  "measurement": "Per-view CPU submission in software GL, not device frame time",
+  "commit": "eb5016915b71a01064a4421dd0f36b4d836a1784",
+  "baseline": null,
+  "hard": [],
+  "warn": [
+    "panathinaikos / gate-ultras check exposure and contrast"
+  ],
+  "metrics": [
+    {
+      "club": "hapoel-tel-aviv",
+      "file": "00-route-0.jpg",
+      "people": {
+        "made": 44,
+        "skinned": 4,
+        "far": 40
+      },
+      "camera": [
+        21.964638427155787,
+        3.9000000000000004,
+        5.909993774402605,
+        26.451205242814048,
+        1.7,
+        -19.699979248008685
+      ],
+      "calls": 269,
+      "triangles": 558170,
+      "programs": 46,
+      "geometries": 242,
+      "textures": 98,
+      "firstMs": 1132,
+      "submitMs": 4.8,
+      "view": "route-0",
+      "brightness": 0.383,
+      "contrast": 0.178,
+      "saturation": 0.294,
+      "blackPct": 3.393,
+      "whitePct": 0,
+      "delta": null
+    },
+    {
+      "club": "hapoel-tel-aviv",
+      "file": "01-route-1.jpg",
+      "people": {
+        "made": 44,
+        "skinned": 4,
+        "far": 40
+      },
+      "camera": [
+        220.7366853430006,
+        3.9000000000000004,
+        65.79988784775256,
+        220.57771552333122,
+        1.7,
+        39.800373840824776
+      ],
+      "calls": 262,
+      "triangles": 460672,
+      "programs": 49,
+      "geometries": 256,
+      "textures": 106,
+      "firstMs": 61,
+      "submitMs": 2.7,
+      "view": "route-1",
+      "brightness": 0.371,
+      "contrast": 0.312,
+      "saturation": 0.145,
+      "blackPct": 0.268,
+      "whitePct": 0.014,
+      "delta": null
+    },
+    {
+      "club": "hapoel-tel-aviv",
+      "file": "02-route-2.jpg",
+      "people": {
+        "made": 44,
+        "skinned": 4,
+        "far": 40
+      },
+      "camera": [
+        225.1584729014612,
+        3.9000000000000004,
+        -304.8162675677086,
+        227.0717569951293,
+        1.7,
+        -330.74577477430466
+      ],
+      "calls": 241,
+      "triangles": 435783,
+      "programs": 49,
+      "geometries": 262,
+      "textures": 119,
+      "firstMs": 43,
+      "submitMs": 3.1,
+      "view": "route-2",
+      "brightness": 0.453,
+      "contrast": 0.33,
+      "saturation": 0.153,
+      "blackPct": 0.345,
+      "whitePct": 0.007,
+      "delta": null
+    },
+    {
+      "club": "hapoel-tel-aviv",
+      "file": "03-route-3.jpg",
+      "people": {
+        "made": 44,
+        "skinned": 4,
+        "far": 40
+      },
+      "camera": [
+        226.26198115561547,
+        3.9000000000000004,
+        -668.2089124000889,
+        231.19339614794848,
+        1.7,
+        -693.7369586663701
+      ],
+      "calls": 167,
+      "triangles": 304198,
+      "programs": 50,
+      "geometries": 263,
+      "textures": 122,
+      "firstMs": 21,
+      "submitMs": 3,
+      "view": "route-3",
+      "brightness": 0.382,
+      "contrast": 0.291,
+      "saturation": 0.223,
+      "blackPct": 0.939,
+      "whitePct": 0.01,
+      "delta": null
+    },
+    {
+      "club": "hapoel-tel-aviv",
+      "file": "04-route-4.jpg",
+      "people": {
+        "made": 44,
+        "skinned": 4,
+        "far": 40
+      },
+      "camera": [
+        198.66582564569202,
+        3.9000000000000004,
+        -1003.308171036594,
+        203.5805811810266,
+        1.7,
+        -1028.8394298780202
+      ],
+      "calls": 167,
+      "triangles": 323348,
+      "programs": 50,
+      "geometries": 264,
+      "textures": 125,
+      "firstMs": 10,
+      "submitMs": 2.2,
+      "view": "route-4",
+      "brightness": 0.33,
+      "contrast": 0.312,
+      "saturation": 0.153,
+      "blackPct": 0.576,
+      "whitePct": 0.003,
+      "delta": null
+    },
+    {
+      "club": "hapoel-tel-aviv",
+      "file": "05-route-5.jpg",
+      "people": {
+        "made": 44,
+        "skinned": 4,
+        "far": 40
+      },
+      "camera": [
+        213.73898795606223,
+        3.9000000000000004,
+        -1242.6906426722394,
+        209.2367068131259,
+        1.7,
+        -1268.2978577592019
+      ],
+      "calls": 154,
+      "triangles": 342352,
+      "programs": 51,
+      "geometries": 267,
+      "textures": 129,
+      "firstMs": 24,
+      "submitMs": 2.8,
+      "view": "route-5",
+      "brightness": 0.441,
+      "contrast": 0.341,
+      "saturation": 0.143,
+      "blackPct": 0.536,
+      "whitePct": 0,
+      "delta": null
+    },
+    {
+      "club": "hapoel-tel-aviv",
+      "file": "06-route-6.jpg",
+      "people": {
+        "made": 44,
+        "skinned": 4,
+        "far": 40
+      },
+      "camera": [
+        306.31084063981655,
+        3.9000000000000004,
+        -1342.0266736314895,
+        287.6305312006114,
+        1.7,
+        -1360.1110878950353
+      ],
+      "calls": 155,
+      "triangles": 319292,
+      "programs": 51,
+      "geometries": 274,
+      "textures": 133,
+      "firstMs": 14,
+      "submitMs": 2.5,
+      "view": "route-6",
+      "brightness": 0.439,
+      "contrast": 0.238,
+      "saturation": 0.328,
+      "blackPct": 0.892,
+      "whitePct": 0.01,
+      "delta": null
+    },
+    {
+      "club": "hapoel-tel-aviv",
+      "file": "07-route-7.jpg",
+      "people": {
+        "made": 44,
+        "skinned": 4,
+        "far": 40
+      },
+      "camera": [
+        393.94591738231213,
+        3.9000000000000004,
+        -1504.772448716928,
+        369.0469420589596,
+        1.7,
+        -1512.2585042769065
+      ],
+      "calls": 173,
+      "triangles": 340589,
+      "programs": 51,
+      "geometries": 277,
+      "textures": 133,
+      "firstMs": 5,
+      "submitMs": 2.1,
+      "view": "route-7",
+      "brightness": 0.546,
+      "contrast": 0.228,
+      "saturation": 0.229,
+      "blackPct": 0.427,
+      "whitePct": 0.004,
+      "delta": null
+    },
+    {
+      "club": "hapoel-tel-aviv",
+      "file": "08-route-8.jpg",
+      "people": {
+        "made": 44,
+        "skinned": 4,
+        "far": 40
+      },
+      "camera": [
+        309.84197199438654,
+        3.9000000000000004,
+        -1549.132022216261,
+        284.5267600187115,
+        1.7,
+        -1555.0599259457963
+      ],
+      "calls": 144,
+      "triangles": 350080,
+      "programs": 51,
+      "geometries": 277,
+      "textures": 133,
+      "firstMs": 4,
+      "submitMs": 2,
+      "view": "route-8",
+      "brightness": 0.543,
+      "contrast": 0.238,
+      "saturation": 0.19,
+      "blackPct": 0.34,
+      "whitePct": 0.002,
+      "delta": null
+    },
+    {
+      "club": "hapoel-tel-aviv",
+      "file": "09-route-9.jpg",
+      "people": {
+        "made": 44,
+        "skinned": 4,
+        "far": 40
+      },
+      "camera": [
+        161.12162659963815,
+        3.9000000000000004,
+        -1572.693625439087,
+        136.32791133453958,
+        1.7,
+        -1580.5212485363766
+      ],
+      "calls": 186,
+      "triangles": 372296,
+      "programs": 51,
+      "geometries": 280,
+      "textures": 136,
+      "firstMs": 12,
+      "submitMs": 2,
+      "view": "route-9",
+      "brightness": 0.38,
+      "contrast": 0.272,
+      "saturation": 0.202,
+      "blackPct": 0.384,
+      "whitePct": 0,
+      "delta": null
+    },
+    {
+      "club": "hapoel-tel-aviv",
+      "file": "33-gate-family.jpg",
+      "people": {
+        "made": 44,
+        "skinned": 4,
+        "far": 40
+      },
+      "camera": [
+        -75.10267743508189,
+        2.9,
+        -1654.719688359849,
+        -53.10714513573347,
+        4.7,
+        -1655.1630379604128
+      ],
+      "calls": 157,
+      "triangles": 328796,
+      "programs": 51,
+      "geometries": 283,
+      "textures": 137,
+      "firstMs": 6,
+      "submitMs": 2.3,
+      "view": "gate-family",
+      "brightness": 0.261,
+      "contrast": 0.23,
+      "saturation": 0.286,
+      "blackPct": 17.874,
+      "whitePct": 0,
+      "delta": null
+    },
+    {
+      "club": "hapoel-tel-aviv",
+      "file": "34-gate-ultras.jpg",
+      "people": {
+        "made": 44,
+        "skinned": 4,
+        "far": 40
+      },
+      "camera": [
+        3.227480042154638,
+        2.9,
+        -1582.4378042640337,
+        2.7841304415907953,
+        4.7,
+        -1604.4333365633822
+      ],
+      "calls": 184,
+      "triangles": 339938,
+      "programs": 51,
+      "geometries": 284,
+      "textures": 137,
+      "firstMs": 5,
+      "submitMs": 2.1,
+      "view": "gate-ultras",
+      "brightness": 0.388,
+      "contrast": 0.263,
+      "saturation": 0.264,
+      "blackPct": 8.531,
+      "whitePct": 0,
+      "delta": null
+    },
+    {
+      "club": "panathinaikos",
+      "file": "00-route-0.jpg",
+      "people": {
+        "made": 44,
+        "skinned": 4,
+        "far": 40
+      },
+      "camera": [
+        1.1948089434240887,
+        3.9000000000000004,
+        6.899077832601978,
+        1.6506368552530382,
+        1.7,
+        -19.09692610867326
+      ],
+      "calls": 247,
+      "triangles": 308016,
+      "programs": 44,
+      "geometries": 187,
+      "textures": 130,
+      "firstMs": 1275,
+      "submitMs": 4.1,
+      "view": "route-0",
+      "brightness": 0.432,
+      "contrast": 0.215,
+      "saturation": 0.251,
+      "blackPct": 1.466,
+      "whitePct": 0.004,
+      "delta": null
+    },
+    {
+      "club": "panathinaikos",
+      "file": "01-route-1.jpg",
+      "people": {
+        "made": 44,
+        "skinned": 4,
+        "far": 40
+      },
+      "camera": [
+        -88.49972320132527,
+        3.9000000000000004,
+        -3.390453518612084,
+        -82.00092266224912,
+        1.7,
+        -28.565154937959715
+      ],
+      "calls": 200,
+      "triangles": 249077,
+      "programs": 44,
+      "geometries": 194,
+      "textures": 135,
+      "firstMs": 13,
+      "submitMs": 2.8,
+      "view": "route-1",
+      "brightness": 0.382,
+      "contrast": 0.323,
+      "saturation": 0.129,
+      "blackPct": 0.361,
+      "whitePct": 0.002,
+      "delta": null
+    },
+    {
+      "club": "panathinaikos",
+      "file": "02-route-2.jpg",
+      "people": {
+        "made": 44,
+        "skinned": 4,
+        "far": 40
+      },
+      "camera": [
+        -76.9945720670824,
+        3.9000000000000004,
+        -38.315767991956015,
+        -70.08475977639202,
+        1.7,
+        -63.38077336014663
+      ],
+      "calls": 198,
+      "triangles": 249015,
+      "programs": 44,
+      "geometries": 194,
+      "textures": 135,
+      "firstMs": 5,
+      "submitMs": 2.1,
+      "view": "route-2",
+      "brightness": 0.389,
+      "contrast": 0.323,
+      "saturation": 0.128,
+      "blackPct": 0.221,
+      "whitePct": 0,
+      "delta": null
+    },
+    {
+      "club": "panathinaikos",
+      "file": "03-route-3.jpg",
+      "people": {
+        "made": 44,
+        "skinned": 4,
+        "far": 40
+      },
+      "camera": [
+        -12.260453380231885,
+        3.9000000000000004,
+        -288.1056556624827,
+        -11.131822065893715,
+        1.7,
+        -314.0811477917244
+      ],
+      "calls": 206,
+      "triangles": 248509,
+      "programs": 44,
+      "geometries": 200,
+      "textures": 139,
+      "firstMs": 12,
+      "submitMs": 2.5,
+      "view": "route-3",
+      "brightness": 0.33,
+      "contrast": 0.289,
+      "saturation": 0.142,
+      "blackPct": 0.624,
+      "whitePct": 0.001,
+      "delta": null
+    },
+    {
+      "club": "panathinaikos",
+      "file": "04-route-4.jpg",
+      "people": {
+        "made": 44,
+        "skinned": 4,
+        "far": 40
+      },
+      "camera": [
+        8.076159006332068,
+        3.9000000000000004,
+        -369.50258655714913,
+        7.312803312226441,
+        1.7,
+        -395.4913781428362
+      ],
+      "calls": 199,
+      "triangles": 226977,
+      "programs": 45,
+      "geometries": 205,
+      "textures": 148,
+      "firstMs": 30,
+      "submitMs": 3.3,
+      "view": "route-4",
+      "brightness": 0.337,
+      "contrast": 0.28,
+      "saturation": 0.152,
+      "blackPct": 0.3,
+      "whitePct": 0.001,
+      "delta": null
+    },
+    {
+      "club": "panathinaikos",
+      "file": "05-route-5.jpg",
+      "people": {
+        "made": 44,
+        "skinned": 4,
+        "far": 40
+      },
+      "camera": [
+        34.02835455195514,
+        3.9000000000000004,
+        -466.67249596534595,
+        27.83881816014954,
+        1.7,
+        -491.92501344884676
+      ],
+      "calls": 178,
+      "triangles": 203113,
+      "programs": 47,
+      "geometries": 212,
+      "textures": 153,
+      "firstMs": 31,
+      "submitMs": 1.9,
+      "view": "route-5",
+      "brightness": 0.348,
+      "contrast": 0.29,
+      "saturation": 0.177,
+      "blackPct": 0.596,
+      "whitePct": 0.001,
+      "delta": null
+    },
+    {
+      "club": "panathinaikos",
+      "file": "06-route-6.jpg",
+      "people": {
+        "made": 44,
+        "skinned": 4,
+        "far": 40
+      },
+      "camera": [
+        83.59937656689993,
+        3.9000000000000004,
+        -599.0135083325873,
+        57.60207811033351,
+        1.7,
+        -599.3883055580424
+      ],
+      "calls": 152,
+      "triangles": 184943,
+      "programs": 47,
+      "geometries": 222,
+      "textures": 153,
+      "firstMs": 6,
+      "submitMs": 1.9,
+      "view": "route-6",
+      "brightness": 0.268,
+      "contrast": 0.222,
+      "saturation": 0.187,
+      "blackPct": 1.752,
+      "whitePct": 0.002,
+      "delta": null
+    },
+    {
+      "club": "panathinaikos",
+      "file": "30-gate-family.jpg",
+      "people": {
+        "made": 44,
+        "skinned": 4,
+        "far": 40
+      },
+      "camera": [
+        54.43511606210615,
+        2.9,
+        -581.8122656010873,
+        33.085649839703876,
+        4.7,
+        -587.1226603150898
+      ],
+      "calls": 158,
+      "triangles": 196906,
+      "programs": 47,
+      "geometries": 226,
+      "textures": 153,
+      "firstMs": 3,
+      "submitMs": 1.8,
+      "view": "gate-family",
+      "brightness": 0.391,
+      "contrast": 0.234,
+      "saturation": 0.323,
+      "blackPct": 7.719,
+      "whitePct": 0,
+      "delta": null
+    },
+    {
+      "club": "panathinaikos",
+      "file": "31-gate-ultras.jpg",
+      "people": {
+        "made": 44,
+        "skinned": 4,
+        "far": 40
+      },
+      "camera": [
+        -20.28526951425647,
+        2.9,
+        -522.2363078307601,
+        -14.974874800254085,
+        4.7,
+        -543.5857740531624
+      ],
+      "calls": 183,
+      "triangles": 211125,
+      "programs": 47,
+      "geometries": 226,
+      "textures": 153,
+      "firstMs": 4,
+      "submitMs": 2.4,
+      "view": "gate-ultras",
+      "brightness": 0.452,
+      "contrast": 0.064,
+      "saturation": 0.183,
+      "blackPct": 0,
+      "whitePct": 0,
+      "delta": null
+    }
+  ]
+}
