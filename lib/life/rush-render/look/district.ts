@@ -33,7 +33,7 @@ import {createFleet, type Fleet} from './fleet'
 import {createThings, thingFor, type Spot, type StreetThings, type ThingUse} from './things'
 import {STUDIO} from './fleetCars'
 import {placeScenes} from './scenes'
-import {doorBay, HOME_SET, inWall, layStreet, wallsOf, type HomeAt, type Laid} from '@/lib/life/hood/district/clear'
+import {corners as footCorners, doorBay, HOME_SET, inWall, layStreet, wallsOf, type HomeAt, type Laid} from '@/lib/life/hood/district/clear'
 import {addSolids, behindFront, kerbside, onRoad as roadAt} from '@/lib/life/hood/district/footprints'
 import {kerbDraws, streetTrees} from '@/lib/life/hood/district/streetTrees'
 import {STREET_SOLIDS} from '@/lib/life/hood/district/streetSolids'
@@ -2119,7 +2119,7 @@ function dressKerbs(x: DistrictCtx, G: THREE.Group, d: District) {
     if (s.road < 6.5 || s.kind === 'promenade' || s.cls === 'primary') continue
     // parked where the traffic leaves room: a one-way street, or a road wide enough for both
     const park = s.oneway || s.road >= 12
-    for (const sd of park ? [1, -1] : []) for (const q of every(s.p, 6.2, sd * (s.road / 2 - 1.0), 3 + rnd() * 3)) {
+    for (const sd of park ? [1, -1] : []) for (const q of every(s.p, 6.2, sd * (s.road / 2 - (LAID ? 1.12 : 1.0)), 3 + rnd() * 3)) {
       if (n >= cap) break
       if (rnd() < 0.42) continue
       const ci = Math.floor(rnd() * paints.length), len = old ? 4.1 : 4.4
@@ -2129,6 +2129,8 @@ function dressKerbs(x: DistrictCtx, G: THREE.Group, d: District) {
         const dx=Math.sin(q.ry)*len*.5,dz=Math.cos(q.ry)*len*.5
         if(onRoad(q,.9,s)||onRoad({x:q.x+dx,z:q.z+dz},.9,s)||onRoad({x:q.x-dx,z:q.z-dz},.9,s))continue
         const foot={x:q.x,z:q.z,ry:q.ry,hw:.98,hl:2.32}
+        // whole on the road, all four corners: none with a wheel over the kerb where the street bends
+        if(LAID&&!footCorners({...foot,hw:.92}).every(c=>roadAt(d,c.x,c.z,0)))continue
         if(inWall(WALLS,foot,.05)||LAID?.taken(foot,.1))continue
         LAID?.add(foot)
         protect(q,len/2)

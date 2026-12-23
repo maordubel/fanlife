@@ -45,6 +45,8 @@ describe('LIFE · nothing stands in a wall', () => {
     expect([...cars, ...things].filter(i => inWall(houses, foot(i))).map(say)).toEqual([])
     // (the car being mended is worked on from the road)
     expect(things.filter(t => t.kind !== 'set-garage' && onRoad(d, t.x, t.z, 0)).map(say)).toEqual([])
+    // a car at the kerb is on the road with all four corners (the ground's own car park is off it, on purpose)
+    expect(cars.filter(c => onRoad(d, c.x, c.z, 0.5) && corners({...foot(c), hw: Math.min(0.9, foot(c).hw)}, -0.03).some(q => !onRoad(d, q.x, q.z, 0))).map(say)).toEqual([])
     // nothing through anything else: the kiosk's own goods stand against each other, and the mended car over its tools
     const all = [...cars, ...things], own = /kiosk|news|bottles|chairs|crates/, on: string[] = []
     for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) {
