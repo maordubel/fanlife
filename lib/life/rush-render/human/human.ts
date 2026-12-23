@@ -626,7 +626,8 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
     wear(fig, look) {
       const h = humanOf(fig); if (!h || gone || h.dead) return
       if (!look) { if (looks.delete(h)) { const now = charNow(h.cast) ?? charNow(STAND_IN[h.cast]); if (now) { strip(h); build(h, now) } } return }
-      if (looks.get(h)?.asset === look.asset && (!h.asset || dressedAt.get(h)===period(look.asset))) return
+      // asked again while it is on its way, it is not fetched a second time (asked every frame, it never went on: 23.12.2026)
+      if (looks.get(h)?.asset === look.asset && (!h.asset || waiting.has(h) || [...inflight.values()].includes(h) || dressedAt.get(h)===period(look.asset))) return
       looks.set(h, look)
       // the boot card waits for the player's and the first voice's look (life-hero-waited-for); for anyone else he stands in his plain body until the look is here; it goes on at once behind the boot card,
       // otherwise at the next moment nobody sees (a cut, out of the frame, far away: swap.ts, checked in `update`)
@@ -987,8 +988,8 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   S.ikR += (ikR - S.ikR) * ez(4.5); S.ikL += (ikL - S.ikL) * ez(4.5)
   if (S.ikR > 0.01 || S.ikL > 0.01) {
     h.root.updateWorldMatrix(true, false); h.model.updateMatrixWorld(true)
-    if (S.ikR > 0.01) reachTwoBone(h.b.upperarm_r!, h.b.lowerarm_r!, h.b.hand_r!, h.tR, S.ikR * S.ikR * (3 - 2 * S.ikR))
-    if (S.ikL > 0.01) reachTwoBone(h.b.upperarm_l!, h.b.lowerarm_l!, h.b.hand_l!, h.tL, S.ikL * S.ikL * (3 - 2 * S.ikL))
+    if (S.ikR > 0.01) reachTwoBone(h.b.upperarm_r!, h.b.lowerarm_r!, h.b.hand_r!, h.tR, S.ikR * S.ikR * (3 - 2 * S.ikR), 0.985, st.hang)
+    if (S.ikL > 0.01) reachTwoBone(h.b.upperarm_l!, h.b.lowerarm_l!, h.b.hand_l!, h.tL, S.ikL * S.ikL * (3 - 2 * S.ikL), 0.985, st.hang)
     if (cy && !R) gripBars(h, 'r', S.ikR); if (cy && !L) gripBars(h, 'l', S.ikL)
   }
 

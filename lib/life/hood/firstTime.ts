@@ -84,7 +84,7 @@ const shots: Shot[] = [
   // 4 THE OLD MAN: the set at his ear, a finger up: wait
   {dur: 2.2, lens: 'close', cue: 'build', roar: 0.2, air: {smoke: 0.8, shells: 0.2}, at: (k, g) => { const o = at(g, 0.05, -1.15), f = fwd(g), fall = ramp(0.68, 0.9, k), R = g.r
     return {cam: lens(g, 0.95, -0.5, 1.0, 0.05, -1.15, 1.5, g.tall ? 40 : 30), hero: actor(g.H, f, {mood: 'surprised', look: pt(o, 1.5)}), other: actor(dadAt(g), f, {mood: 'neutral'}),
-      more: [{...actor(o, f, {mood: fall > 0.5 ? 'worried' : 'surprised', look: pt(at(g, 6, 1), mix(1.9, 0.6, fall)), handR: pt(add(add(o, R, 0.13), g.u, 0.02), 1.46), grip: 0.55}), who: OLD}]} }},
+      more: [{...actor(o, f, {mood: fall > 0.5 ? 'worried' : 'surprised', look: pt(at(g, 6, 1), mix(1.9, 0.6, fall)), handR: pt(add(add(o, R, 0.14), g.u, 0.03), 1.44), grip: 0.55, hang: 1}), who: OLD}]} }},
   // 5 AND IT ALL COMES DOWN ON HIM: the man behind, the whole of him
   {dur: 2, lens: 'close', cue: 'miss', roar: 0.62, fx: {time: 'slam'}, at: (k, g) => { const m = at(g, -0.95, -0.25), f = fwd(g), up = ramp(0, 0.18, k), shake = Math.sin(k * 60) * 0.012 * (1 - k)
     return {cam: lens(g, 0.7, -0.05 + shake, 0.98 + shake, -0.95, -0.22, 1.62, g.tall ? 52 : 40), hero: actor(at(g, 0, 0.45), f, {mood: 'surprised', look: pt(m, 1.9)}), other: actor(at(g, 0, 1.0), f, {mood: 'surprised', speak: 1}),
