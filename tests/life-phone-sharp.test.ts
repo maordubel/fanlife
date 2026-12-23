@@ -21,7 +21,7 @@ const fast = () => V
 const low = (ms: number) => Math.max(2, Math.ceil(ms / V - 1e-6)) * V
 
 describe('LIFE · a phone draws the real streets sharp (owner, 22 and 23.12.2026)', () => {
-  it('an iPhone opens sharp and may climb; no phone is ever drawn under one pixel per pixel', () => {
+  it('an iPhone opens at its sharpest; no phone is ever drawn under one pixel per pixel', () => {
     const l = phoneCityLadder(3)
     expect(l.max).toBe(PHONE_CITY_DPR); expect(drawn(l)[l.start]).toBe(PHONE_OPEN_DPR)
     for (const dpr of [1, 1.5, 2, 2.625, 3]) {
@@ -39,19 +39,19 @@ describe('LIFE · a phone draws the real streets sharp (owner, 22 and 23.12.2026
 })
 
 describe('LIFE · the phone picks its sharpness by its real speed', () => {
-  it('a fast phone climbs once and stays', () => { expect(phone().run(60, fast).seen).toEqual([1.7, 2]) })
-  it('a phone in Low Power Mode (30 frames whatever it draws) is as sharp as any', () => { expect(phone().run(120, () => low(12)).seen).toEqual([1.7, 2]) })
+  it('a fast phone stays at the sharpest', () => { expect(phone().run(60, fast).seen).toEqual([1.7]) })
+  it('a phone in Low Power Mode (30 frames whatever it draws) is as sharp as any', () => { expect(phone().run(120, () => low(12)).seen).toEqual([1.7]) })
   it('the owner\'s own phone, 23.12.2026: 59 ms at any sharpness is not the pixels, so it stays sharp and rarely asks', () => {
     const p = phone().run(600, () => 59.3)
     expect(p.now()).toBe(1.7); expect(p.seen.length).toBeLessThan(14)
   })
   it('a stall while loading, long frames now and then, cost nothing', () => {
     for (const f of [(_: number, i: number) => i < 3 ? 250 : V, (_: number, i: number) => i % 1200 === 1100 ? 100 : V, (_: number, i: number) => i % 25 ? V : 2 * V, (_: number, i: number) => i === 400 || i === 405 ? 90 : V])
-      expect(phone().run(120, f).seen).toEqual([1.7, 2])
+      expect(phone().run(120, f).seen).toEqual([1.7])
   })
   it('a phone that cannot hold the sharpest step settles below it and does not pump', () => {
-    const p = phone().run(900, d => vsync(8 + 8 * d * d))
-    expect(p.now()).toBe(1.7); expect(p.seen.length).toBeLessThan(16)
+    const p = phone().run(900, d => vsync(12 + 10 * d * d))
+    expect(p.now()).toBe(1.4); expect(p.seen.length).toBeLessThan(16)
   })
   it('a phone whose pixels do cost comes down until it holds 30, and no further', () => {
     const p = phone().run(40, d => vsync(6 + 15 * d * d))
@@ -59,8 +59,8 @@ describe('LIFE · the phone picks its sharpness by its real speed', () => {
     expect(phone().run(60, d => vsync(10 + 60 * d * d)).now()).toBe(1)
   })
   it('a heavy moment gives it back', () => {
-    expect(phone().run(6, () => 70).run(200, fast).now()).toBe(2)
-    expect(phone().run(1, () => 250).run(200, fast).now()).toBe(2)
+    expect(phone().run(6, () => 70).run(200, fast).now()).toBe(1.7)
+    expect(phone().run(1, () => 250).run(200, fast).now()).toBe(1.7)
   })
   it('a picture lost once comes back softer at the next frame', () => {
     let hurt = false
@@ -88,8 +88,8 @@ describe('smooth edges on a phone', () => {
     const src = readFileSync('lib/life/rush-render/stage.ts', 'utf8'), grade = src.slice(src.indexOf('fragmentShader: `uniform sampler2D tDiffuse')), body = grade.slice(0, grade.indexOf('`,'))
     expect(onScreen(body)).toMatch(/tonemapping_fragment>\s*#include <colorspace_fragment>/)
     expect(() => onScreen('void main(){}')).toThrow()
-    const gl = (ext: boolean, n: number) => ({MAX_SAMPLES: 1, getExtension: () => ext ? {} : null, getParameter: () => n}) as never
-    expect([canSmooth(gl(true, SAMPLES)), canSmooth(gl(false, 8)), canSmooth(gl(true, 2))]).toEqual([true, false, false])
+    const gl = (ext: boolean, n: number) => ({getExtension: () => ext ? {} : null, getInternalformatParameter: () => new Int32Array(n ? [n, 2] : [])}) as never
+    expect([canSmooth(gl(true, SAMPLES)), canSmooth(gl(false, 8)), canSmooth(gl(true, 2)), canSmooth(gl(true, 0))]).toEqual([true, false, false, false])
     const leaf = new T.MeshStandardMaterial({alphaTest: .4}), hair = new T.MeshStandardMaterial({alphaTest: .25}); hair.alphaToCoverage = true
     plainCutouts(new T.Group().add(new T.Mesh(undefined, leaf), new T.Mesh(undefined, hair)), new WeakSet())
     expect([leaf.alphaToCoverage, hair.alphaToCoverage]).toEqual([false, false])
@@ -143,5 +143,29 @@ describe('LIFE: the shadow under the feet is over the ground', () => {
     const {FOOT_SHADOW} = await import('@/lib/life/rush-render/human/human'), src = readFileSync('lib/life/rush-render/look/district.ts', 'utf8')
     const laid = [...src.matchAll(/ribbon\(s\.p, [^,]+(?:\+[^,]+)?, (0\.0\d+),/g)].map(m => +m[1]!)
     expect(laid.length).toBeGreaterThanOrEqual(4); expect(FOOT_SHADOW.street).toBeGreaterThan(Math.max(...laid))
+  })
+})
+
+describe('LIFE: the phone\'s picture pass', () => {
+  it('draws the street into its target, then the grade on the screen, at the size and sharpness it is told', async () => {
+    const {createPhonePost} = await import('@/lib/life/rush-render/look/phonePost'), T = await import('three')
+    let on: unknown = null; const drawn: [unknown, unknown][] = [], scene = new T.Scene(), cam = new T.PerspectiveCamera()
+    const r = {getPixelRatio: () => 1.7, getRenderTarget: () => on, setRenderTarget: (t: unknown) => { on = t }, clear() {}, render: (s: unknown) => { drawn.push([s, on]) }}
+    const grade = {uniforms: {tDiffuse: {value: null as unknown}}, material: new T.ShaderMaterial({fragmentShader: 'void main(){ vec3 c=vec3(0.); gl_FragColor=vec4(c,1.); }'})}
+    const post = createPhonePost(r as never, scene, cam, grade as never), t = post.readBuffer
+    post.setSize(390, 765); expect([t.width, t.height, t.samples]).toEqual([663, 1300, 4])
+    post.setPixelRatio(1); expect([t.width, t.height]).toEqual([390, 765])
+    post.render(); expect(drawn.length).toBe(2); expect(drawn[0]).toEqual([scene, t]); expect(drawn[1]![1]).toBeNull(); expect(grade.uniforms.tDiffuse.value).toBe(t.texture)
+    let gone = false; t.addEventListener('dispose', () => { gone = true }); post.dispose(); expect(gone).toBe(true)
+  })
+  it('a face gives back part of the light\'s colour, in both of its shaders', async () => {
+    const {shadeSkin, SKIN_CALM} = await import('@/lib/life/rush-render/human/skin'), T = await import('three')
+    for (const edge of [false, true]) {
+      const m = shadeSkin(new T.MeshStandardMaterial(), edge), sh = {uniforms: {}, vertexShader: '', fragmentShader: T.ShaderLib.physical.fragmentShader}
+      m.onBeforeCompile(sh as never, null as never); expect(sh.fragmentShader).toContain(`outgoingLight, ${SKIN_CALM.toFixed(2)})`)
+    }
+  })
+  it('effects that fail when they come back wait longer each time', () => {
+    expect(readFileSync('lib/life/rush-render/stage.ts', 'utf8')).toContain('frames - fxAt > fxRest')
   })
 })

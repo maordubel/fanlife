@@ -3,22 +3,26 @@
  * improved version"). A phone keeps a page open for days: a tab left on LIFE went on playing the version it was opened with,
  * and the owner judged a street that had been replaced. The page knows which version it is (the server writes it in), and
  * asks the live site when it opens and whenever it is looked at again; another version there opens the game anew.
- * The save is already written by then (a hidden page saves). Asked once per version, so it can never go round.
+ * The save is already written by then (a hidden page saves). Opened anew once per version (every one tried is
+ * kept, so two versions answering in turn while one replaces the other cannot send it round), and a late answer is dropped.
  */
 const KEY = 'fanlife.life.fresh.v1'
 
-/** should this page be opened anew? `tried`: the version it was last opened anew for */
+/** an answer later than this finds him playing: it waits for the next look */
+export const LATE_MS = 4_000
+
+/** should this page be opened anew? `tried`: every version it was opened anew for */
 export const isStale = (mine: string | null | undefined, live: string | null | undefined, tried: string | null): boolean =>
-  !!mine && !!live && live.slice(0, 12) !== mine.slice(0, 12) && tried !== live.slice(0, 12)
+  !!mine && !!live && live.slice(0, 12) !== mine.slice(0, 12) && !(tried ?? '').split(',').includes(live.slice(0, 12))
 
 export async function stale(mine: string | null | undefined): Promise<boolean> {
   if (!mine) return false
   try {
-    const r = await fetch('/api/version', {cache: 'no-store'}); if (!r.ok) return false
+    const r = await fetch('/api/version', {cache: 'no-store', signal: AbortSignal.timeout(LATE_MS)}); if (!r.ok) return false
     const live = ((await r.json()) as {sha?: string | null}).sha
     let tried: string | null = null; try { tried = sessionStorage.getItem(KEY) } catch { /* asked every time */ }
     if (!isStale(mine, live, tried)) return false
-    try { sessionStorage.setItem(KEY, live!.slice(0, 12)) } catch { return false }
+    try { sessionStorage.setItem(KEY, [...(tried ? tried.split(',') : []), live!.slice(0, 12)].slice(-12).join(',')) } catch { return false }
     return true
   } catch { return false }
 }

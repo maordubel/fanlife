@@ -5,7 +5,7 @@
  * a pixel, so they broke up and swam at every step. Here the street is drawn into ONE smoothed target (4 samples a pixel) and the grade, the film tone and the display colour are one pass from it to the screen.
  *
  * Memory: the composer kept two half-float targets with a depth each (24 bytes a pixel). This keeps one, packed (11-11-10
- * floats, 4 bytes) with its samples: 36 bytes a pixel, about 43 MB at 780 x 1530. A phone whose picture was already lost
+ * floats, 4 bytes) with its samples and the depth three gives each side: 40 bytes a pixel, about 34 MB at 663 x 1300 (1.7). A phone whose picture was already lost
  * once, or whose browser cannot draw into it, stays with the composer.
  */
 import * as THREE from 'three'
@@ -26,8 +26,9 @@ export type PhonePost = {
 }
 
 /** may this browser draw the packed target with samples? */
-export const canSmooth = (gl: Pick<WebGL2RenderingContext, 'getExtension' | 'getParameter' | 'MAX_SAMPLES'>): boolean => {
-  try { return !!gl.getExtension('EXT_color_buffer_float') && Number(gl.getParameter(gl.MAX_SAMPLES)) >= SAMPLES } catch { return false }
+export const canSmooth = (gl: Pick<WebGL2RenderingContext, 'getExtension' | 'getInternalformatParameter' | 'RENDERBUFFER' | 'R11F_G11F_B10F' | 'SAMPLES'>): boolean => {
+  // asked of this very format: a card may smooth plain pictures and not this one, and the street would be black
+  try { return !!gl.getExtension('EXT_color_buffer_float') && Math.max(0, ...Array.from(gl.getInternalformatParameter(gl.RENDERBUFFER, gl.R11F_G11F_B10F, gl.SAMPLES) as Int32Array)) >= SAMPLES } catch { return false }
 }
 
 /** the grade's own shader, ending on the screen instead of in another buffer */

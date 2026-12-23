@@ -9,6 +9,7 @@ describe('LIFE · the version played is the version live (owner, 23.12.2026)', (
     expect(isStale('3bd28e253aaa', '4fb8bd9c1216', null)).toBe(true)
     expect(isStale('4fb8bd9c1216', '4fb8bd9c1216dff0df01', null)).toBe(false)
     expect(isStale('3bd28e253aaa', '4fb8bd9c1216', '4fb8bd9c1216')).toBe(false)
+    expect(isStale('4fb8bd9c1216', '3bd28e253aaa', '4fb8bd9c1216,3bd28e253aaa')).toBe(false) // two versions answering in turn
     expect(isStale(null, '4fb8bd9c1216', null)).toBe(false); expect(isStale('3bd28e253aaa', null, null)).toBe(false)
   })
   it('both doors ask, with the version the server wrote in', () => {

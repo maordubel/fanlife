@@ -7,18 +7,19 @@
  * the 33 ms as "too many pixels" and gave its sharpness up to the last step, and no frame came faster for it.
  *
  * So sharpness comes first now, and 30 frames a second is a good street:
- *  · it starts at 1.7 and may climb to 2; · it gives a step up only when frames run under about 25 a second;
+ *  · it starts at 1.7, its sharpest: 2 has not been measured on a real iPhone, and a page that asks for too much is closed;
+ *  · it gives a step up only when frames run under about 25 a second;
  *  · and only if that HELPS: a softer picture that is no faster was never the cost, so the sharp one comes back and stays.
  *  · It never goes under one drawn pixel per CSS pixel. (What else may be shed is stage.ts's: shadows, the mirror.)
  */
-/** the sharpest a phone goes (look/phonePost.ts says what that weighs) */
-export const PHONE_CITY_DPR = 2
+/** the sharpest a phone goes (look/phonePost.ts says what that weighs); 2 only after the owner's phone has said how 1.7 ran */
+export const PHONE_CITY_DPR = 1.7
 /** where a phone opens */
 export const PHONE_OPEN_DPR = 1.7
 /** a device with little memory (Android says; an iPhone does not), and any device whose picture was already lost once */
 export const LOW_MEMORY_DPR = 1.25
 /** drawn pixels per CSS pixel, sharpest first */
-export const PHONE_CITY_STEPS = [2, 1.7, 1.4, 1.2, 1] as const
+export const PHONE_CITY_STEPS = [1.7, 1.4, 1.2, 1] as const
 
 export type SharpLadder = {max: number; scales: readonly number[]; start: number}
 

@@ -1450,7 +1450,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     // (a QA film is drawn at one scale, the mirror every frame: a recording never shimmers between frames)
     if ((globalThis as {__lifePin?: boolean}).__lifePin) { if (gov !== 0) { gov = 0; applyScale() } if (mirrorN !== 1) duskDress?.mirrorEvery(mirrorN = 1); return }
     // a phone in a real city: its own ladder picks the sharpness; the mirror and the effects below follow as before
-    if (sharpGov) { const g = sharpGov.step(ms); if (g !== gov) { if (g > gov && SCALES[g]! * dprMax < 0.75 && mirrorN < 3) duskDress?.mirrorEvery(++mirrorN); gov = g; applyScale(); govHold = 50 } if (ms >= 240) return }
+    if (sharpGov) { const g = sharpGov.step(ms); if (g !== gov) { if (g > gov && SCALES[g]! * dprMax <= 1.2 && mirrorN < 3) duskDress?.mirrorEvery(++mirrorN); gov = g; applyScale(); govHold = 50 } if (ms >= 240) return }
     govMs += (ms - govMs) * 0.06; frames++
     if (!sharpGov && realCity && govMs > 55 && frames >= 3 && gov < SCALES.length - 1) {
       gov = Math.min(gov + 2, SCALES.length - 1)
@@ -1464,10 +1464,11 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     // the second ladder (owner, 19.12.2026: the highest quality the device holds, with smooth motion): at the bottom of the
     // resolution steps a phone still over a 30 fps frame sheds the costliest effects one at a time (edge smoothing, bloom,
     // then the shadow map redrawn every fourth frame), and wins them back, last shed first, when frames are fast again
-    else if (sharpGov ? govMs > 45 && fxTier < 3 : gov === SCALES.length - 1 && govMs > 30 && fxTier < 3) { setFx(shed(fxTier, lite)); govHold = 60 }
-    else if (fxTier > 0 && govMs < (sharpGov ? 36 : pilotCity ? 17.2 : 17)) { setFx(restore(fxTier, lite)); govHold = 200 }
+    else if (sharpGov ? govMs > 45 && fxTier < 3 : gov === SCALES.length - 1 && govMs > 30 && fxTier < 3) { if (frames - fxAt < 900) fxRest = Math.min(fxRest * 2, 12_800); else fxRest = 200; setFx(shed(fxTier, lite)); fxAt = frames; govHold = 60 }
+    // (won back and lost again at once: each try waits twice as long, so the shadows never come and go for ever)
+    else if (fxTier > 0 && (!sharpGov || frames - fxAt > fxRest) && govMs < (sharpGov ? 36 : pilotCity ? 17.2 : 17)) { setFx(restore(fxTier, lite)); fxAt = frames; govHold = 200 }
   }
-  let fxTier = 0, shadowTick = 0
+  let fxTier = 0, shadowTick = 0, /** when the effects last changed, and how long they stay off before they are tried again (frames) */ fxAt = -900, fxRest = 200
   /** what a frame costs the processor before it is drawn, and what handing it to the card costs (the owner's report says which) */
   let cpuMs = 0, drawMs = 0, updAt = 0
   const setFx = (n: number) => { fxTier = n; if (smaa) smaa.enabled = n === 0; if (bloom) bloom.enabled = n < 2; renderer.shadowMap.autoUpdate = n < 3; if (n < 3) renderer.shadowMap.needsUpdate = true }

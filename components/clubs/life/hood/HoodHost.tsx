@@ -1869,7 +1869,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     const howItRan = () => {
       if (!owner || rehearsal || !build || shellRef.current.screen !== 'playing' || ++ran !== RAN_BEATS) return
       try { if (storeRef.current?.getItem(ranKey) === build) return; storeRef.current?.setItem(ranKey, build) } catch { return }
-      sendBox(ranReport(club.id, build, stageRef.current?.stats() ?? null, {ua: navigator.userAgent, dpr: devicePixelRatio, viewport: [innerWidth, innerHeight]}))
+      if (owner && !rehearsal) sendBox(ranReport(club.id, build, stageRef.current?.stats() ?? null, {ua: navigator.userAgent, dpr: devicePixelRatio, viewport: [innerWidth, innerHeight]}))
     }
     seen(); const beat = window.setInterval(() => { if (!document.hidden) { seen(); howItRan(); try { boxRef.current?.beat('beat', held()) } catch { /* the next one */ } } }, BEAT_MS)
     document.addEventListener('visibilitychange', shown); window.addEventListener('pagehide', left); window.addEventListener('pageshow', shown)
