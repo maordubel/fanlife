@@ -1,7 +1,7 @@
 import type {ActId} from '../story/script/types'
 import type {ActState} from './acts'
 import type {Act3dState} from '../acts3d/types'
-import type {ChantS} from '../acts3d/chant'
+import {ripe, type ChantS} from '../acts3d/chant'
 import {radioSignal, type Radio} from './acts'
 import {powerBand, kickCharge, type KickS} from '../acts3d/kick'
 import {touching, type FriskS} from '../acts3d/frisk'
@@ -51,7 +51,7 @@ export function liveCue(id:ActId,state:ActState|Act3dState,selected=false,tr?:Tr
     }
     case 'drawer-pull':{const f=offset(t,.9),hit=f<=.22-.03*s.level;return cue(hit?L('drawer-now'):L('drawer-wait'),hit,1-f*2,[L('pull')])}
     case 'packet-open':return s.open?cue(L('packet-reveal')):cue(L('packet-seam'),false,s.seam)
-    case 'terrace-echo':{const c=state as ChantS;return cue(L(p==='call'?'echo-listen':p==='rest'?'echo-ready':c.i===0?'echo-turn':'echo-go'),p==='answer')}
+    case 'terrace-echo':{if((state as {kind?:string}).kind!=='chant')return cue(base);const c=state as ChantS;return cue(L(c.phase==='rest'?'echo-ready':ripe(c)?'echo-go':c.phase==='hold'?'echo-hold':c.round===0?'echo-turn':'echo-sweep'),ripe(c))}
     case 'last-bus':case 'four-journeys':{const r=state as RunS;return cue(L(r.pal.fetch?'run-back':r.winded?'run-breath':r.t>=r.depart?'run-door':canFetch(r)?'run-pal':r.v>5&&r.v<15?'run-dodge':'run'),r.winded||canFetch(r),undefined,['←',L('run-jump'),'→'])}
     case 'shirt-rescue':return cue(Math.abs(s.tilt)<.12?L('carry-level'):s.tilt>0?L('carry-right'):L('carry-left'),Math.abs(s.tilt)<.12,1-Math.abs(s.tilt)/.62)
     case 'banner-crew':{const f=callOff(state as RopeS);return cue(f<ROPE.window?L('rope-now'):L('rope-ring'),f<ROPE.window,1-f*2,[L('pull')])}

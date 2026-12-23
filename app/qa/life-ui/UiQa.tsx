@@ -27,7 +27,6 @@ import { ShopModal } from '@/components/clubs/life/hood/ShopModal'
 import { Slip } from '@/components/clubs/life/hood/Slip'
 import { TableCard } from '@/components/clubs/life/hood/TableCard'
 import { AimPath, PowerArc } from '@/components/clubs/life/hood/kit/Kit'
-import { TerraceBar } from '@/components/clubs/life/hood/StandBars'
 import { Talk } from '@/components/clubs/life/hood/Talk'
 import { TravelSheet } from '@/components/clubs/life/hood/TravelSheet'
 import {CardBtn} from '@/components/clubs/life/hood/card/Card'
@@ -118,7 +117,7 @@ function One({ club, district, mark, screen, touch, reduced, accent }: { club: H
     case 'talk': { const who = (next?.giver ?? 'dad') as 'dad', script = storyTalk(newPlay(state), who), node = arg === 'line' ? { id: 'l', who, line: `story.idle.${who}`, next: null } : script.nodes[script.start]!
       return <Talk portrait={who} auto={arg === 'city'} node={node as TalkNode} name={names[who] ?? ''} w={w} reduced onGo={noop} onChoose={noop} onLeave={noop} /> }
     case 'play': return <>{hud({ quiet: true })}<PlayGlass w={w} view={glassView(glassStart({ skill: (arg ?? 'hold') as 'hold', at: 'ground' }, { money: 42, bonds: state.bonds }))} onPress={noop} onHold={noop} onPick={noop} onLeave={noop} /></>
-    case 'stand': return <>{hud({ quiet: true })}<TerraceBar w={w} seed={7} paused={false} assist={false} reduced={reduced} onEnd={noop} /></>
+    case 'stand': return hud()
     case 'aim': return <>{hud({ quiet: true })}<div className={css.lgAim} data-in="true" style={{ '--aim': .12, '--zone': .26 } as CSSProperties}><AimPath className={css.lgAimPath} /><PowerArc className={css.lgAimArc} /></div></>
     case 'missed': return <MissedCard w={w} fail={{ kind: 'missed-moment', words: w('hood.miss.qa.line') }} onRetry={noop} onCarry={noop} />
     case 'gesture': return <GestureCard w={w} view={LONG_WAY_VIEW} onPick={noop} />

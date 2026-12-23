@@ -997,6 +997,14 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   if (level.hood) { try { lifeDress = dressLife({scene, keep, level, lite, night, primary: skin.p, secondary: skin.s, glowTex, lookFig: (L, o) => lookFig(L, o), rlook}) } catch { lifeDress = null } }
   const named = new Map<string, THREE.Group>()
   let filmKid: THREE.Group | null = null
+  /** the people round him in his row (acts3d/chant.ts): a handful of real bodies, each a person of his own, on their own steps */
+  const rowFans = new Map<string, THREE.Group>()
+  const rowFan = (who: string): THREE.Group | null => {
+    const i = Number(who.slice(4)); if (!troupe || (lite && i > 2)) return null
+    let f = rowFans.get(who)
+    if (!f) { const seed = seedOf(i, 0x7e44), w = nextWear(seed, false); f = troupe.make(castFor({female: w.female, grey: w.grey, heavy: w.heavy, pick: i}), {top: i % 2 ? w.top : skin.p, skin: w.skin, hair: w.hair, pants: w.pants, height: w.height, scarf: i % 3 ? scarfOf : null, rank: 2, wear: w.female ? {glasses: w.wear.glasses, square: w.wear.square} : w.wear, seed, idle: 'talk', phase: w.phase, pace: w.pace, build: w.build}, nobody); scene.add(f); rowFans.set(who, f) }
+    return f
+  }
   // the shirt: plain until it is his; the season's real shirt held up in a film (a plane with the kit's own picture)
   const PLAIN_TOP = pilotCity ? '#ede5d7' : '#7b8088'
   const leadFallback = (age:number) => pilotCity
@@ -1966,6 +1974,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     // the supporter
     const sp = sim.speed
     const tired = sim.stamina < 0.25
+    if (rowFans.size && !(af?.scene.k === 'chant' && af.scene.row)) rowFans.forEach(f => { f.visible = false })
     if (filmKid) filmKid.visible = !!film && film.cast.some(c => c.who === 'kid')
     // the shirt is on him once it is his — in its own film, from the cut after he has held it up
     if (doorScarf) doorScarf.visible = view.hood?.doorScarf !== false
@@ -2014,7 +2023,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       put(hero, wa.hero); hero.visible = true
       // the man at the gate: one body in a steward's bib, made the first time an act has a gate
       if (!gateMan && troupe && wa.cast.some(c => c.who === 'steward')) { gateMan = troupe.make(castFor({female: false, grey: false, heavy: true, pick: 3}), {top: '#1d222b', pants: '#1d222b', height: 1.84, scarf: null, rank: 1, steward: true, drop: ['Acc_glasses_round']}, () => figOf({kit: false, vest: true, top: '#22262f', longSleeves: true, pants: '#22262f', hair: HAIR[2], hairStyle: 'short', skinTone: SKIN_TONES[3]})); scene.add(gateMan); named.set('steward', gateMan) }
-      for (const c of wa.cast) { const f = named.get(c.who); if (f) { f.visible = true; put(f, c) } }
+      for (const c of wa.cast) { const f = c.who.startsWith('row:') ? rowFan(c.who) : named.get(c.who); if (f) { f.visible = true; put(f, c); if (rowFans.has(c.who)) { standers.delete(f); f.position.y = c.y } } }
       // what they hold goes into the hands as they are now (after the pose)
       arena.hold(af, (who, side, at, axis) => humanGrip(who === 'hero' ? hero : named.get(who), side, at, axis))
     } else if (!heroCar) {

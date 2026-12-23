@@ -50,6 +50,8 @@ export const PAYOFF_AFTER: readonly After[] = [
   // he led all three sections of the end (terrace.ts, U14): the drummer remembers, and one day somebody else's first match has the beat
   {mission: 'f17-almost', when: s => s.flags['terrace:led'] === 'yes' && there('f17-almost')(s), key: 'story.pay.led'},
   {mission: 'f28-their-first', when: s => s.flags['terrace:led'] === 'yes' && there('f28-their-first')(s), key: 'story.pay.led.late'},
+  // what he answered when the megaphone was held out (call.ts, drama/megaphone.ts)
+  ...(['row', 'gave', 'passed'] as const).map((v): After => ({mission: 'f28-their-first', when: s => s.flags['end:role'] === v && there('f28-their-first')(s), key: `story.pay.end.${v}`})),
 ]
 
 /** a prep's card says how he solved it (the way he took), on every big night; the flag store's says whether he kept it */

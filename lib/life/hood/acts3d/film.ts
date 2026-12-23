@@ -13,6 +13,7 @@
  */
 import type {MusicTrack} from '../music'
 import type {SfxName} from '../sfx'
+import type {ChantS} from './chant'
 import type {FriskS} from './frisk'
 import {FRISK, GATE_V, IN_END} from './frisk'
 import {KICK3, type KickS} from './kick'
@@ -64,7 +65,12 @@ export function entryOf(s: Act3dState): FilmShot[] {
       shot(1.7, [v3(2.1, 1.1, 2.3), v3(0, 1.5, 0.2), 42], [v3(1.8, 1.15, 2.0), v3(0, 1.6, 0.25), 39], 'tick'),
       shot(2.1, [v3(-5.4, 1.5, -1.2), v3(1, 3.4, 9), 46], [v3(-4.2, 2.3, -2.4), v3(0.6, 3.6, 9), 48], 'crowd-swell'),
     ]
-    case 'chant': return [
+    case 'chant': return !(s as ChantS).lead ? [
+      // along the row: nobody is singing
+      shot(1.8, [v3(2.6, 2.9, 3.6), v3(-0.6, 2.7, 6), 42], [v3(1.7, 2.95, 3.3), v3(-0.6, 2.8, 6), 40], 'tick'),
+      // and his face among them
+      shot(2.1, [v3(-0.5, 3.0, 2.9), v3(0.1, 2.95, 6), 40], [v3(-0.25, 2.95, 3.5), v3(0.05, 2.95, 6), 36], 'crowd-swell'),
+    ] : [
       // the drum first
       shot(1.7, [v3(3.5, 1.2, -1.3), v3(1.2, 1.2, 1.3), 42], [v3(3.1, 1.3, -0.9), v3(1.2, 1.3, 1.3), 39], 'bounce'),
       // and him with the end over him, waiting for somebody to start
@@ -103,6 +109,7 @@ export function exitOf(s: Act3dState, hero: L3, good: boolean): FilmShot[] {
       : [shot(8, [v3(0.3, IN_END.y + 1.6, IN_END.v - 4.8), v3(0, IN_END.y + 1.6, IN_END.v), 50], [v3(-1.9, IN_END.y + 3.1, IN_END.v - 7.6), v3(0, IN_END.y + 1.5, IN_END.v + 1), 52])]
   }
   // the banner and the end are the picture: away and up, so all of it is in
+  if (s.kind === 'chant' && !(s as ChantS).lead) return [shot(8, [v3(0.4, 3, 2.4), v3(0, 2.9, 6), 48], good ? [v3(-1.4, 4.2, -3.4), v3(0, 3.1, 8), 54] : [v3(-0.8, 2.9, 0.8), v3(0, 2.8, 6), 48])]
   if (s.kind === 'rope' || s.kind === 'chant') return good
     ? [shot(8, [at(1.5, 1.2, -2.6), at(0, 2.2, 5), 52], [at(-1.2, 3.6, -7.5), at(0, 2.7, 9), 56])]
     : [shot(8, [at(-1.1, 1.75, -2.2), at(0, 1.4, 2), 46], [at(-1.7, 1.9, -4.6), at(0, 1.5, 4), 46])]
@@ -151,7 +158,8 @@ export function airOf(s: Act3dState, phase: string): FilmAir | null {
     // led away: it gets further from him; searched: everything else goes quiet
     return {name: 'crowd-real-murmur', level: f.phase === 'led' ? 0.05 : f.phase === 'search' ? 0.09 : 0.18}
   }
-  if (k === 'chant') return {name: phase === 'result' ? 'crowd-real-after' : 'crowd-real-murmur', level: 0.4}
+  // the end is as loud as he has raised it: quiet while they sit, and the roof when he lets go
+  if (k === 'chant') { const c = s as ChantS; return phase === 'result' ? {name: 'crowd-real-after', level: 0.4} : {name: c.roar > 0.55 ? 'crowd-real-build' : 'crowd-real-murmur', level: 0.12 + 0.6 * c.roar} }
   if (k === 'rope') return {name: phase === 'result' ? 'crowd-real-build' : 'crowd-real-murmur', level: 0.36}
   return null
 }

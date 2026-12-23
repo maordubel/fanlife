@@ -415,7 +415,7 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
   }
   function drawChant(s: ChantScene, f: ArenaFrame) {
     drawWall(null)
-    end.update({lift: s.lift, roar: s.roar, wait: s.wait, dim: s.call, drum: s.drum, showDrum: true, t: f.t, still: f.still})
+    end.update({lift: s.lift, roar: s.roar, wait: s.wait, dim: s.call, drum: s.drum, showDrum: !s.row, t: f.t, still: f.still, ...(s.row ? {clear: [{x: -f.hero.at.u, z: f.hero.at.v}, ...f.cast.map(c => ({x: -c.at.u, z: c.at.v}))]} : {})})
   }
   function drawSpray(s: SprayScene) {
     drawWall(s.wall)
@@ -489,7 +489,7 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
       return {pos: new THREE.Vector3(p.x, y0 + f.cam.at.y, p.z), look: new THREE.Vector3(l.x, y0 + f.cam.look.y, l.z), fov: f.cam.fov - 3.5 * push, rate: f.cam.rate}
     },
     // the step he stands on in the end is his own floor
-    floor: f => (f.scene.k === 'frisk' ? (f.scene.set === 'end' ? f.hero.at.y : 0) : f.scene.k === 'kick' && slab ? FLOOR : null),
+    floor: f => (f.scene.k === 'frisk' ? (f.scene.set === 'end' ? f.hero.at.y : 0) : f.scene.k === 'chant' && f.scene.row ? f.hero.at.y : f.scene.k === 'kick' && slab ? FLOOR : null),
     hold(f, grip) {
       const s = f.scene, L = (g: THREE.Object3D, p: THREE.Vector3) => g.worldToLocal(p)
       if (s.k === 'frisk' && s.flare) {

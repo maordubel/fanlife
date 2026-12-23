@@ -13,7 +13,7 @@ import {KICK3, dive, drawnWay, guessOf, kickInput, kickStart, strike, kickStep, 
 import {carryStart, carryStep, carryInput, carryTap, type CarryS} from '@/lib/life/hood/acts3d/carry'
 import {RUN, canFetch, fetchPal, runHold, runStart, runStep, stride, runTap, type RunS} from '@/lib/life/hood/acts3d/run'
 import {ropeStart, ropeStep, pull, beatOf, type RopeS} from '@/lib/life/hood/acts3d/rope'
-import {beatS, CHANT, chantStart, chantStep, chantTap, dueAt, lead, partAt, waiting, type ChantS} from '@/lib/life/hood/acts3d/chant'
+import {allUp, CHANT, chantInput, chantStart, chantStep, chantTap, ripe, waiting, type ChantS} from '@/lib/life/hood/acts3d/chant'
 import {rayAt, touchOn, glassOf} from '@/lib/life/hood/acts3d/project'
 import {ACTS3D_WORDS} from '@/lib/life/hood/acts3d/words'
 import {newAct, actResult, actTap, actStep, actDone} from '@/lib/life/hood/acts/acts'
@@ -179,37 +179,42 @@ describe('acts3d · the rope and the chant', () => {
     const b = ropeStart({level: 0, act: 'banner-crew', seed: 1}); ropeStep(b, beatOf(b) * 0.5); pull(b)
     expect(b.off).toBe(1); expect(Math.abs(b.tilt)).toBeGreaterThan(0)
   })
-  /** plays every song: `off` seconds away from the beat, `miss` the song he gets wrong */
-  const sing = (off = 0, miss = -1) => {
-    const s = chantStart({level: 0, act: 'terrace-echo', seed: 1}) as ChantS
+  /** he leads every song: up, across the end, held until the drum stops (or let go `early`), and left alone in the song `lazy` */
+  const conduct = (o: {early?: boolean; lazy?: number; still?: boolean} = {}) => {
+    const s = chantStart({level: 0, act: 'terrace-echo', seed: 1}) as ChantS; let k = 0
     for (let g = 0; !s.done && g < 20000; g++) {
-      chantStep(s, 1 / 120); if (s.phase !== 'answer') continue
-      const due = dueAt(s), want = s.pattern[s.i]!.part
-      if (due === null ? s.phaseT > 2 : s.phaseT >= due + off) lead(s, s.round === miss ? ((want + 1) % 3) as 0 : want)
+      chantStep(s, 1 / 60); if (s.phase === 'rest' || s.round === o.lazy) { k = 0; continue }
+      if (!s.hand) { k = 0; chantInput(s, {k: 'down', p: {x: 0.5, y: 0.75}}) }
+      if (s.phase === 'raise') { k += 1 / 60; chantInput(s, {k: 'move', p: {x: o.still || s.round === 0 ? 0.5 : 0.5 + 0.34 * Math.sin(k * 4), y: 0.75 - Math.min(0.32, k * 0.8)}}) }
+      else if (o.early || ripe(s)) chantInput(s, {k: 'up', p: {x: 0.5, y: 0.4}})
     }
     return s
   }
-  it('he leads the end: the same parts in the same order, in his own time, and every song that held is the flag the story reads', () => {
-    const s = sing(); expect(s.inTime).toBe(s.rounds)
+  it('he leads the end with his hands: raise, hold, let go; every song that roared is the flag the story reads', () => {
+    const s = conduct(); expect(s.inTime).toBe(s.rounds); expect(s.loud).toBe(s.rounds)
     expect(def3d('terrace-echo').result(s)).toMatchObject({grade: 'clean', tier: 'clean', flags: {'script:F09:echo': s.rounds}})
-    // a little late is still a song; a part out of order is not, and the next one helps him
-    expect(sing(CHANT.window * 0.7).inTime).toBe(s.rounds)
-    const m = sing(0, 1); expect(m.inTime).toBe(m.rounds - 1); expect(def3d('terrace-echo').stars(m)).toBe(2)
+    // let go before the drum stops and they only half roar; a song nobody led dies, and the others still count
+    const e = conduct({early: true}); expect(e.inTime).toBe(e.rounds); expect(def3d('terrace-echo').stars(e)).toBe(2)
+    const m = conduct({lazy: 1}); expect(m.inTime).toBe(m.rounds - 1); expect(def3d('terrace-echo').stars(m)).toBe(2)
   })
-  it('nobody is hurried into the first point, a wrong part ends the song, and only a helped song shows who is next', () => {
+  it('the first song is understood by moving a finger up once; from the second he has to reach all of them', () => {
     const s = chantStart({level: 0, act: 'terrace-echo', seed: 4}) as ChantS
-    while (s.phase === 'call') chantStep(s, 1 / 60)
-    for (let t = 0; t < CHANT.patience - 1; t += 1 / 60) chantStep(s, 1 / 60)
-    expect(s.phase).toBe('answer'); expect(waiting(s)).toBe(s.pattern[0]!.part)
-    lead(s, ((s.pattern[0]!.part + 1) % 3) as 0); expect(s.phase).toBe('rest'); expect(s.inTime).toBe(0); expect(s.help).toBe(true); expect(s.call?.good).toBe(false)
-    expect([partAt(0.1), partAt(0.5), partAt(0.9)]).toEqual([0, 1, 2]); expect(beatS({round: 3, rounds: 4})).toBeLessThan(beatS({round: 0, rounds: 4}))
+    chantInput(s, {k: 'down', p: {x: 0.5, y: 0.75}}); for (let t = 0; t < 1.5 && s.phase === 'raise'; t += 1 / 60) { chantInput(s, {k: 'move', p: {x: 0.5, y: 0.4}}); chantStep(s, 1 / 60) }
+    expect(s.phase).toBe('hold')
+    const st = conduct({still: true}); expect(st.inTime).toBe(1)
+    const two = chantStart({level: 0, act: 'terrace-echo', seed: 4}) as ChantS; two.round = 1
+    chantInput(two, {k: 'down', p: {x: 0.2, y: 0.75}}); for (let t = 0; t < 1; t += 1 / 60) { chantInput(two, {k: 'move', p: {x: 0.34, y: 0.4}}); chantStep(two, 1 / 60) }
+    expect(two.lift[0]).toBeGreaterThan(0.6); expect(two.lift[2]).toBeLessThan(0.1); expect(waiting(two)).toBe(2)
   })
-  it('a leap is seen: the part he points at goes up and comes down, and the whole end is up when the song is won', () => {
+  it('nobody is hurried and no tap is on a beat: a finger lifted too soon only sits them down, held too long his arms give', () => {
     const s = chantStart({level: 0, act: 'terrace-echo', seed: 2}) as ChantS
-    while (s.phase === 'call') chantStep(s, 1 / 60)
-    const p = s.pattern[0]!.part; lead(s, p); expect(s.lift[p]).toBe(1); for (let k = 0; k < 40; k++) chantStep(s, 1 / 60); expect(s.lift[p]).toBeLessThan(0.2)
+    for (let t = 0; t < CHANT.patience; t += 1 / 60) chantStep(s, 1 / 60)
+    expect(s.phase).toBe('raise')
+    chantInput(s, {k: 'down', p: {x: 0.5, y: 0.75}}); chantInput(s, {k: 'up', p: {x: 0.5, y: 0.75}}); expect(s.phase).toBe('raise'); expect(s.inTime).toBe(0)
+    const h = chantStart({level: 0, act: 'terrace-echo', seed: 2}) as ChantS; h.lift = [1, 1, 1]; h.hand = {x: 0.5, from: 0.8, h: 1}
+    chantStep(h, 1 / 60); expect(h.phase).toBe('hold'); for (let t = 0; t < CHANT.tire + 0.1; t += 1 / 60) chantStep(h, 1 / 60); expect(allUp(h)).toBe(false); expect(h.phase).toBe('raise')
     const t = chantStart({level: 0, act: 'terrace-echo', seed: 2}) as ChantS
-    while (!t.done) { chantStep(t, 1 / 60); if (t.phase === 'answer') chantTap(t); if (t.phase === 'rest' && t.phaseT === 0) expect(t.lift).toEqual([1, 1, 1]) }
+    for (let k = 0; !t.done && k < 9000; k++) { chantStep(t, 1 / 60); if (k % 24 === 0) chantTap(t) }
     expect(t.inTime).toBe(t.rounds); expect(def3d('terrace-echo').stars(t)).toBe(2)
   })
   it('the acts of the end are played at the end, the others where he stands', () => {

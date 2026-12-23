@@ -24,13 +24,13 @@ export const ACTS3D_WORDS: Record<string, string> = {
   'story.act3d.do.penalty-wall': 'Draw the ball to the lit squares', 'story.act3d.do.tile-flick': 'Stop the ball on the chalk',
   'story.act3d.do.first-touch': 'Draw the pass in front of his run', 'story.act3d.do.shirt-rescue': 'Carry the crates without dropping one',
   'story.act3d.do.last-bus': 'Run. Catch the bus before it goes', 'story.act3d.do.four-journeys': 'Run. Catch the bus before it goes',
-  'story.act3d.do.banner-crew': 'Raise it over the whole end', 'story.act3d.do.terrace-echo': 'Lead the end. Three parts, one song',
+  'story.act3d.do.banner-crew': 'Raise it over the whole end', 'story.act3d.do.terrace-echo': 'Start it in your row, and bring the end with you', 'story.act.terrace-echo.lead.do': 'Raise the whole end with your hands', 'story.act.terrace-echo.lead.title': 'Lead the end', 'story.act.terrace-echo.lead.cut.1': 'They are waiting for you', 'story.act.terrace-echo.lead.cut.2': 'All of them',
 
   // the one number that mattered
   'story.act3d.stat.kick.wall': '{n} squares hit · best run {best}', 'story.act3d.stat.kick.kerb': '{n} stopped on the chalk',
   'story.act3d.stat.kick.goal': '{n} past him · best run {best}', 'story.act3d.stat.kick.pass': '{n} passes found',
   'story.act3d.stat.carry': '{n} of {of} crates at the stall', 'story.act3d.stat.run.made': 'On with {n} s to spare', 'story.act3d.stat.run.short': '{n} m short',
-  'story.act3d.stat.rope': '{n} pulls on the call · {off} off it', 'story.act3d.stat.chant': '{n} of {of} songs held together',
+  'story.act3d.stat.rope': '{n} pulls on the call · {off} off it', 'story.act3d.stat.chant': '{n} of {of} songs, the whole end',
 
   // how the story changes, per flag value
   'story.act.penalty-wall.story.some': 'The squares are yours. The wall remembers the thud of your ball.', 'story.act.penalty-wall.story.none': 'The chalk stays clean. Next time.',
@@ -65,9 +65,9 @@ export const ACTS3D_WORDS: Record<string, string> = {
   'story.act3d.rope.goal.wind': 'Gusts! Keep heaving', 'story.act3d.rope.goal.up': 'It’s up', 'story.act3d.rope.goal.short': 'Not all the way',
   'story.act3d.rope.hint': 'Watch their hands. Pull with them, not before.', 'story.act3d.score.rope': 'in time', 'story.act3d.tap.rope': 'Pull',
 
-  'story.act3d.how.chant': 'Watch who sings. Tap them back in order', 'story.act3d.chant.goal.call': 'Watch who sings', 'story.act3d.chant.goal.answer': 'Your turn. Lead them',
+  'story.act3d.how.chant': 'Drag up. Hold. Let go',
   'story.act3d.chant.goal.rest': 'Louder…', 'story.act3d.chant.goal.done': 'The end sang with you',
-  'story.act3d.chant.hint': 'You set the time. Your first tap starts the song.', 'story.act3d.score.chant': 'in a row', 'story.act3d.tap.chant': 'Sing along',
+  'story.act3d.chant.hint': 'Your finger is your arms.', 'story.act3d.score.chant': 'songs in a row', 'story.act3d.tap.chant': 'Raise a part',
 
   // wave 1 of the mini-games: the friend on the run, the drawn ball and the boy in goal
   'story.act3d.title.run': 'Run for the bus',
@@ -103,6 +103,10 @@ export const ACTS3D_WORDS: Record<string, string> = {
   'story.act3d.chant.ctl.mid': 'Middle',
   'story.act3d.chant.ctl.right': 'Right',
   'story.act3d.rope.ctl.pull': 'Pull',
+  'story.act3d.chant.goal.raise': 'Raise them',
+  'story.act3d.chant.goal.hold': 'Hold them…',
+  'story.act3d.chant.goal.now': 'Let go!',
+  'story.act3d.call.early': 'Hold them longer',
   'story.act3d.call.loud': 'Louder!',
   'story.act3d.call.mixed': 'Again',
   'story.act3d.call.up': 'It’s up!',

@@ -21,6 +21,7 @@ import type {BridgeId} from '../../film'
 import type {DChoice, DLine, Drama} from './types'
 import {RESTORE} from './restore'
 import {ARCS_YOUNG} from './arcs-young'
+import {MEGAPHONE} from './megaphone'
 import {ARCS_GROWN} from './arcs-grown'
 import {LOVE} from './love'
 import {WORKER_ADULT} from './worker-adult'
@@ -40,7 +41,7 @@ type Clubbed = Drama & {club?: string}
  */
 export const WORKER_NIGHT_SCENES: readonly string[] = ['w-e01', 'w-e03', 'w-e04', 'w-e05', 'w-c03', 'w-c04', 'w-c06', 'w-c07', 'w-d03', 'w-d04', 'w-d06', 'w-n01', 'w-z06', 'w-f03']
 const onItsNight = (d: Clubbed): Clubbed => !d.night && WORKER_NIGHT_SCENES.includes(d.id) ? {...d, night: d.id} : d
-export const DRAMAS: readonly Clubbed[] = [...RESTORE, ...ARCS_YOUNG, ...ARCS_GROWN, ...LOVE, ...(WORKER_ADULT as readonly Clubbed[]).map(onItsNight)]
+export const DRAMAS: readonly Clubbed[] = [...RESTORE, ...ARCS_YOUNG, ...MEGAPHONE, ...ARCS_GROWN, ...LOVE, ...(WORKER_ADULT as readonly Clubbed[]).map(onItsNight)]
 const STREET: readonly string[] = ['dad', 'mate', 'kiosk', 'neighbour']
 export const isStreet = (who: string): who is PersonId => STREET.includes(who)
 

@@ -24,11 +24,22 @@ Nobody outside the studio has played these yet. The numbers above are other peop
 | Football in the yard (`kick.ts`) | draw the ball's way; dive when it is his turn | behind the ball, the goal open | balls left; the keeper's body | 3D, the line drawn flat on the glass | the ball goes exactly where the finger went |
 | The crates (`carry.ts`) | lean against the lean | over his shoulder, close | the stack | 3D | a heavy thing that nearly falls |
 | The banner (`rope.ts`) | swipe down when the crew pulls | rises with the cloth | the cloth over the end | 3D | many hands, one beat |
-| Leading the end (`chant.ts`) | tap the three parts of the crowd back in order | from the pitch, facing them | the crowd on its feet | 3D | hundreds answer one finger |
+| The song (`chant.ts`) | drag up and they get up with his hands, carry it across so nobody is left out, hold until the drum stops, let go | in the row: in front of his face, backing off as they join. Leading: behind him, the whole end over him | how much of the end is on its feet | 3D | his own arms move hundreds of people; there is no beat to hit |
 | The flare at the gate (`frisk.ts`) | touch a place on yourself; hold your breath in the search | in front of him, then at the steward's side | the breath round the button; his shaking arms | 3D | choosing, then waiting to be found out |
 | The wall (`SprayWall`) | hold and move to paint | square to the wall | the paint | **2D on a 3D wall**: a drawing needs a flat sheet and a line without lag | it is his own drawing, and it stays |
 | Royal Rumble at the café (`RumbleGame`) | pick a man, pick a card | over the table | the slate on the wall | **2D**: names, years and numbers must be read, and it is the game he knows from FAN LIFE | knowledge against a friend |
 | Hand games (coins, stickers, the drawer, the radio) | drag, turn, open | his own hands | the thing in the hand | **2D** until wave 4 | small, quick, close |
+
+## How a game begins
+
+Rule `life-the-story-calls`. The script brings him to the moment, somebody in it asks, and he answers. Every card, old and new, has these four:
+
+| | The games of the missions (`story/call.ts`) | The megaphone (`story/drama/megaphone.ts`) |
+|---|---|---|
+| Who asks | the one who gave the mission, or the moment itself when he is not there | his mate, at the barrier, on a match night |
+| What he must have been | not somebody who said no three times running | three times he sang, held the cloth or brought the flare in, and did not walk out |
+| Yes | the game begins, and how it goes is remembered | he leads: a role, and he is asked before every home night |
+| No | it happens without him, the one who asked is a step further, the card at the end says so | he stays in the row, or gives it to the kid behind him; it comes round once more after thirty |
 
 ## The film in the head
 
@@ -40,7 +51,7 @@ The song each game is directed to, and the film it is. The songs are references 
 | Football in the yard | "Seven Nation Army", The White Stripes | a western duel, two people and one ball | hold on the keeper, one beat of nothing, then the strike | Street Match Point |
 | The crates | "Baby Elephant Walk", Henry Mancini | silent comedy: the waiter with the tower of plates | long takes, the lens tilts up the stack before it tips | Maps of Copper and Clay |
 | The banner | "Gonna Fly Now", Bill Conti | Rocky on the steps | every pull lifts the camera, the last one shows the whole end | Steps to the Terrace |
-| Leading the end | "We Will Rock You", Queen | one against a stadium that is waiting | two beats and a gap: the cut lands in the gap | Street Match Point, under the crowd |
+| The song in the row, and leading the end | "We Will Rock You", Queen | one against a stadium that is waiting | two beats and a gap: the cut lands in the gap | Street Match Point, under the crowd |
 | The flare at the gate | "The Pink Panther Theme", Henry Mancini | a caper: too calm to be innocent | tiptoe, silence while the hands are on him, then the roar | Hustle |
 | The storeroom raid (wave 6) | "Mission: Impossible", Lalo Schifrin | the vault | inserts of hands, locks and light under a door; the chase has no wide shot until he is out | to be chosen in the wave |
 | The night before the derby (wave 6) | "Blitzkrieg Bop", Ramones | a prank with a stopwatch | whispers, then sixty seconds of noise, cut on the drum | to be chosen in the wave |

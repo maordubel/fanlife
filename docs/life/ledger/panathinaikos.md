@@ -6,7 +6,7 @@
 
 | nodes | implemented | mapped | blocked | walked by a seeded life | with a mini-game | conversations (dramas) | no question |
 |---|---|---|---|---|---|---|---|
-| 385 | 385 | 0 | 0 | 357 | 385 | 97 | 0 |
+| 385 | 385 | 0 | 0 | 357 | 385 | 99 | 0 |
 
 **Matchday nodes by decade** (the calendar year of his age on this track; a station carries its own night's year; a written chapter's real night is the Fitter's, not this): 1980s 22 · 1990s 25 · 2000s 18 · 2010s 6 · 2020s 2 · undated 4.
 
