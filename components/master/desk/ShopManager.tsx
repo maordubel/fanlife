@@ -1,7 +1,7 @@
 'use client'
 import {useEffect,useMemo,useState,type ReactNode} from 'react'
 import {KIND_SPECS} from '@/lib/shop/kinds'
-import {designKey,inClub,isPublic,madeInPrintify,shelfOf,KINDS,MIN_QUALITY,qualityOf,type Kind,type Shelf,type ShopDoc,type ShopProduct} from '@/lib/shop/types'
+import {designKey,inClub,isPersonal,isPublic,madeInPrintify,shelfOf,KINDS,MIN_QUALITY,qualityOf,type Kind,type Shelf,type ShopDoc,type ShopProduct} from '@/lib/shop/types'
 
 /**
  * THE PRODUCT MANAGER (owner, 15.11.2026: "adding a product more conveniently, smarter and easier editing, order and
@@ -24,8 +24,6 @@ const money=(c:number,cur:string)=>new Intl.NumberFormat('en',{style:'currency',
 const BASIC=KINDS.filter(k=>k!=='more')
 const thumbOf=(p:ShopProduct)=>p.printify?.images[0]||('library' in p.art?`https://drive.google.com/thumbnail?id=${p.art.library.id}&sz=w200`:p.art.upload.preview)
 const typeOf=(p:ShopProduct)=>p.kind==='more'?(p.blueprint?.title??'Catalogue product'):KIND_SPECS[p.kind].label
-/** a supporter's personal print (14.11.2026) is not the owner's to manage */
-const isPersonal=(p:ShopProduct)=>!!(p as {personal?:boolean}).personal
 const camera=(src:string)=>/camera_label=([a-z0-9-]+)/i.exec(src)?.[1]??'picture'
 
 export function ShopManager({doc,subjects,act,busy,connected,running,press,sync,featured,onFeature,printEditor}:{doc:ShopDoc;subjects:Subject[];act:Act;busy:boolean;connected:boolean;running:boolean
