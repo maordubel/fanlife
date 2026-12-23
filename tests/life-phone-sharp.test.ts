@@ -84,12 +84,14 @@ describe('LIFE · the phone picks its sharpness by its real speed', () => {
 
 describe('smooth edges on a phone', () => {
   it('draws the street into one smoothed, packed target and finishes the grade on the screen', async () => {
-    const {canSmooth, onScreen, coverCutouts, SAMPLES} = await import('@/lib/life/rush-render/look/phonePost'), T = await import('three')
+    const {canSmooth, onScreen, coverCutouts, steadyCoverage, SAMPLES} = await import('@/lib/life/rush-render/look/phonePost'), T = await import('three')
     const src = readFileSync('lib/life/rush-render/stage.ts', 'utf8'), grade = src.slice(src.indexOf('fragmentShader: `uniform sampler2D tDiffuse')), body = grade.slice(0, grade.indexOf('`,'))
     expect(onScreen(body)).toMatch(/tonemapping_fragment>\s*#include <colorspace_fragment>/)
     expect(() => onScreen('void main(){}')).toThrow()
     const gl = (ext: boolean, n: number) => ({MAX_SAMPLES: 1, getExtension: () => ext ? {} : null, getParameter: () => n}) as never
     expect([canSmooth(gl(true, SAMPLES)), canSmooth(gl(false, 8)), canSmooth(gl(true, 2))]).toEqual([true, false, false])
+    steadyCoverage(); steadyCoverage()
+    expect(T.ShaderChunk.alphatest_fragment.match(/max\( fwidth/g)).toHaveLength(1)
     const leaf = new T.MeshStandardMaterial({alphaTest: .4}), wall = new T.MeshStandardMaterial()
     coverCutouts(new T.Group().add(new T.Mesh(undefined, leaf), new T.Mesh(undefined, wall)), new WeakSet())
     expect([leaf.alphaToCoverage, wall.alphaToCoverage]).toEqual([true, false])

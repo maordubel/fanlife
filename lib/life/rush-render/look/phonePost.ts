@@ -38,6 +38,7 @@ export function onScreen(fragment: string): string {
 }
 
 export function createPhonePost(renderer: THREE.WebGLRenderer, scene: THREE.Scene, cam: THREE.Camera, grade: ShaderPass): PhonePost {
+  steadyCoverage()
   const target = new THREE.WebGLRenderTarget(1, 1, {type: THREE.HalfFloatType, format: THREE.RGBFormat, samples: SAMPLES, depthBuffer: true, stencilBuffer: false, generateMipmaps: false})
   target.texture.internalFormat = 'R11F_G11F_B10F'; target.texture.name = 'phone-street'
   const m = grade.material as THREE.ShaderMaterial
@@ -57,6 +58,14 @@ export function createPhonePost(renderer: THREE.WebGLRenderer, scene: THREE.Scen
     setPixelRatio(r) { ratio = r; fit() },
     dispose() { target.dispose(); quad.dispose() },
   }
+}
+
+/** three's own coverage step divides by how fast the alpha changes: inside a leaf, a trunk or a lock of hair it does not
+ *  change at all, and nought over nought drew nothing there (seen 23.12.2026: a bald boy under a dotted tree) */
+const FLAT = 'fwidth( diffuseColor.a )'
+export function steadyCoverage(): void {
+  const c = THREE.ShaderChunk as Record<string, string>, was = c.alphatest_fragment!
+  if (was.includes(FLAT)) c.alphatest_fragment = was.replace(FLAT, 'max( fwidth( diffuseColor.a ), 1e-3 )')
 }
 
 /** a cut-out (a leaf, a railing, a lock of hair) is smoothed by how much of the pixel it covers */
