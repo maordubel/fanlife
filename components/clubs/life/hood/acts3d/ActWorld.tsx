@@ -136,7 +136,7 @@ export function ActWorld({w, act, seed, mode, v, level = 0, reduced = false, sta
       }
     }
     setFinger(k === 'up' ? null : p)
-    feel(d.input(s, {k, p, t: e.timeStamp, aim: aimOf(p)}), 'touch', p)
+    feel(d.input(s, {k, p, t: e.timeStamp, aim: aimOf(p), aspect}), 'touch', p)
   }
   const thumb=(i:number)=>{
     if(!playing)return

@@ -345,7 +345,7 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
     done(things.bin, n.bin); done(things.bench, n.bench); done(things.pram, n.pram)
     // the alleys: chalk arrows up the quick line, glowing while it is open
     let a = 0
-    for (const al of s.alleys) for (let v = al.v0 + 1; v < al.v1 && a < 20; v += 1.6) place(arrows, a++, {u: al.u, y: 0.02, v}, [0.9, 1, 0.9])
+    for (const al of s.alleys) for (let v = al.v0 + 1; v < al.v1 && a < 20; v += 1.6) place(arrows, a++, {u: al.u, y: 0.02, v}, [0.9, 1, 0.9], [0, Math.PI, 0])
     done(arrows, a); (mArrow as THREE.MeshBasicMaterial).opacity = 0.55 + 0.35 * Math.abs(Math.sin(f.t * 4))
     // the bus: its front at `v`, its doors glowing while they are open; the stop's pole and sign
     // it leans on its springs as it pulls away
@@ -354,7 +354,7 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
     trim.position.copy(bus.position); trim.rotation.copy(bus.rotation)
     for (let i = 0; i < 4; i++) place(wheels, i, {u: s.bus.u + (i % 2 ? 1.2 : -1.2), y: 0.5, v: s.bus.v - (i < 2 ? 2 : 8)}, [1, 1, 1], [0, 0, Math.PI / 2])
     done(wheels, 4)
-    door.visible = s.bus.doors; door.position.set(-(s.bus.u - 1.27), 1.4, s.bus.v - L * 0.35); door.rotation.set(0, Math.PI / 2, 0); door.scale.set(1.2, 2.2, 1); (mDoor as THREE.MeshBasicMaterial).opacity = 0.35 + 0.3 * Math.abs(Math.sin(f.t * 5))
+    door.visible = s.bus.doors; door.position.set(-(s.bus.u - 1.27), 1.55, s.bus.v - L * 0.35); door.rotation.set(0, Math.PI / 2, 0); door.scale.set(1.2, 2, 1); (mDoor as THREE.MeshBasicMaterial).opacity = 0.35 + 0.3 * Math.abs(Math.sin(f.t * 5))
     stop.position.set(-(s.bus.u - 1.8), 0, s.stop - 1.5)
   }
   function drawRope(s: RopeScene, f: ArenaFrame) {

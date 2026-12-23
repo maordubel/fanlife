@@ -73,7 +73,7 @@ describe('acts3d · the kick', () => {
   it('the ball flies the line that was drawn: a bowed finger is a bowed flight that lands where it ended', () => {
     const path = Array.from({length: 24}, (_, i) => ({x: 0.5 + 0.12 * Math.sin((Math.PI * i) / 23), y: 0.8 - (0.4 * i) / 23}))
     const off = drawnWay(path), flat = drawnWay(path.map(p => ({x: 0.5, y: p.y})))
-    expect(Math.abs(off[4]!)).toBeGreaterThan(1); expect(off[0]).toBe(0); expect(off[8]).toBe(0); expect(Math.max(...flat.map(Math.abs))).toBeLessThan(0.01)
+    expect(Math.abs(off[4]!)).toBeGreaterThan(0.4); expect(off[0]).toBe(0); expect(off[8]).toBe(0); expect(Math.max(...flat.map(Math.abs))).toBeLessThan(0.01)
     // to the right on the glass is to the right in the street, both ways
     expect(Math.sign(drawnWay(path.map(p => ({x: 1 - p.x, y: p.y})))[4]!)).toBe(-Math.sign(off[4]!)); expect(off[4]!).toBeGreaterThan(0)
     const s = kickStart({seed: 7, level: 0, variant: 'wall', act: 'penalty-wall'}), lit = s.targets.find(t => t.lit)!
@@ -82,7 +82,7 @@ describe('acts3d · the kick', () => {
     kickInput(s, {k: 'up', p: path[23]!, t: 290, aim: {...lit.at}})
     let wide = 0
     for (let i = 0; i < 120 && !s.hits; i++) { kickStep(s, 1 / 60); const w = s.ball.p; wide = Math.max(wide, Math.abs(w.u - lit.at.u * Math.min(1, w.v / KICK3.wallV))) }
-    expect(s.hits).toBe(1); expect(wide).toBeGreaterThan(0.8)
+    expect(s.hits).toBe(1); expect(wide).toBeGreaterThan(0.4)
   })
   it('the boy in goal: straight at a corner he reads, one way and back sends him the wrong way, and not three times running', () => {
     const feint = [0, 0.5, 0.9, 1.1, 1, 0.8, 0.5, 0.2, 0]

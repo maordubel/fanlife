@@ -63,7 +63,7 @@ export type ArenaFrame = {
 export type Anchor = {x: number; z: number; /** world yaw of local +v (atan2(dx, dz)) */ yaw: number}
 
 /** a press on the glass, with where it lands on the act's aim plane (the host projects it through the act's lens) */
-export type Touch3 = {k: 'down' | 'move' | 'up'; p: Pt; t: number; aim: L3 | null}
+export type Touch3 = {k: 'down' | 'move' | 'up'; p: Pt; t: number; aim: L3 | null; /** the glass, width over height */ aspect?: number}
 
 /** one physical act played in the street */
 export type Act3dState = {act: ActId; kind: Kind; t: number; done: boolean; lv: number; limit: number; assist: boolean; fx: ArenaFx[]; seed: number}

@@ -46,7 +46,7 @@ export const KICK3 = {
   /** the balls of each table, and how many of them are the hard ones */
   balls: {wall: 10, kerb: 7, goal: 5, pass: 7} as Record<KickVariant, number>, late: 3,
   /** a drawn way bends this far at most (m), and this much counts as a feint the keeper can fall for */
-  bend: 2.4, feint: 0.55,
+  bend: 2.4, feint: 0.3,
   /** the keeper: his reach, how fast he throws himself, how early he goes; his own kick at you: the run-up, the flight, the turns he gets */
   keeper: {reach: 0.52, dive: 3.1, late: 0.16}, his: {runS: 1.25, lookS: 0.35, flyS: 0.62, doneS: 1.1, turns: 2},
   /** stars by hits (the lit squares, the tiles, the goals, the passes), the same on every life: a harder life has a quicker keeper, never a longer bar */
@@ -292,21 +292,26 @@ export function kickStep(s: KickS, dt: number): ActCue[] {
   return ev
 }
 
-/** the line a finger drew, as the ball will fly it: how far it bowed off its own chord at each ninth, in metres where it ends */
-export function drawnWay(path: readonly {x: number; y: number}[]): number[] {
-  const a = path[0]!, z = path[path.length - 1]!, dx = z.x - a.x, dy = z.y - a.y, L2 = dx * dx + dy * dy || 1, len = Math.sqrt(L2)
-  // the bow is read against the length of the line, so a small thumb and a big screen draw the same ball
-  const pts = path.map(q => ({k: clamp(((q.x - a.x) * dx + (q.y - a.y) * dy) / L2), o: (((q.x - a.x) * -dy + (q.y - a.y) * dx) / len / len) * 7.5}))
+/** the lens over the yard: how far behind the ball it stands, and how wide it opens (the goal fills half a phone's width) */
+const lensAt = (v: KickVariant, tall: boolean) => ({v: (tall ? -4.4 : -3.3) * (v === 'kerb' ? 0.8 : 1), fov: tall ? (v === 'goal' ? 48 : 64) : v === 'goal' ? 42 : 50})
+/**
+ * The line a finger drew, as the ball will fly it: how far it bows off the straight one at each ninth of the way, in
+ * metres. Read through the lens, so the ball goes over the very glass the finger went over: near the foot a finger's
+ * width is a hand of road, at the goal it is half a post, and half way up the glass is already most of the way there.
+ */
+export function drawnWay(path: readonly {x: number; y: number}[], variant: KickVariant = 'wall', toV: number = KICK3.wallV, aspect = 0.5): number[] {
+  const a = path[0]!, z = path[path.length - 1]!, dy = a.y - z.y || 1e-6, lens = lensAt(variant, aspect < 1), half = Math.tan((lens.fov * Math.PI) / 360) * aspect
+  const near = KICK3.rest.v - lens.v, far = toV - lens.v, pts = path.map(q => { const k = clamp((a.y - q.y) / dy); return {k, o: q.x - (a.x + (z.x - a.x) * k)} })
   const out: number[] = []
   for (let i = 0; i <= 8; i++) {
-    const k = i / 8; let best = 0, w = 0
-    for (const q of pts) { const g = Math.exp(-(((q.k - k) * 7) ** 2)); best += q.o * g; w += g }
-    out.push(i === 0 || i === 8 ? 0 : clamp(w > 0.02 ? best / w : 0, -KICK3.bend, KICK3.bend))
+    const d = near + ((far - near) * i) / 8, k = (1 / near - 1 / d) / (1 / near - 1 / far); let sum = 0, w = 0
+    for (const q of pts) { const g = Math.exp(-(((q.k - k) * 9) ** 2)); sum += q.o * g; w += g }
+    out.push(i === 0 || i === 8 ? 0 : clamp(w > 0.02 ? (sum / w) * 2 * d * half : 0, -KICK3.bend, KICK3.bend))
   }
   return out
 }
 /** a finger on the glass: down holds the start, the line follows it, up is the kick. While he shoots at you, a swipe is your dive */
-export function kickInput(s: KickS, i: {k: 'down' | 'move' | 'up'; p: {x: number; y: number}; t: number; aim: L3 | null}): ActCue[] {
+export function kickInput(s: KickS, i: {k: 'down' | 'move' | 'up'; p: {x: number; y: number}; t: number; aim: L3 | null; aspect?: number}): ActCue[] {
   if (s.done) return []
   if (i.k === 'down') { s.swipe = {from: i.p, t: i.t, path: [i.p]}; s.aim = s.his ? null : i.aim; s.power = null; s.draw = null; return [] }
   if (!s.swipe) return []
@@ -314,7 +319,7 @@ export function kickInput(s: KickS, i: {k: 'down' | 'move' | 'up'; p: {x: number
   const sw = s.swipe
   sw.path.push(i.p); if (sw.path.length > 90) sw.path.splice(1, 1)
   const len = Math.hypot(i.p.x - sw.from.x, i.p.y - sw.from.y), secs = Math.max(0.05, (i.t - sw.t) / 1000), up = i.p.y - sw.from.y < -0.02
-  const off = s.variant !== 'kerb' && len >= 0.05 && up ? drawnWay(sw.path) : null
+  const off = s.variant !== 'kerb' && len >= 0.05 && up ? drawnWay(sw.path, s.variant, i.aim?.v ?? KICK3.wallV, i.aspect ?? 0.5) : null
   if (i.k === 'move') { s.aim = i.aim; s.power = s.variant === 'kerb' ? clamp(len / secs / KICK3.fullSwipe) : null; s.draw = off && i.aim ? {aim: i.aim, off} : null; return [] }
   s.swipe = null; s.draw = null; s.aim = null
   if (len < 0.05 || !up || !i.aim) { s.power = null; return [] }
@@ -418,7 +423,7 @@ export const KICK_DEF: Act3dDef<KickS> = {
     targets: s.targets.map(t => ({at: {...t.at}, half: t.half, flat: t.flat, lit: t.lit, pop: t.pop, gone: t.gone})),
     posts: s.variant === 'goal' ? [{u: -KICK3.postU, y: 0, v: KICK3.goalV}, {u: KICK3.postU, y: 0, v: KICK3.goalV}] : null,
     bins: s.act === 'street-football', ball: s.his ? hisBall(s) : {...s.ball.p}, roll: s.his ? s.his.t * 14 : s.ball.roll, spin: s.ball.spin,
-    path: s.draw ? Array.from({length: 24}, (_, i) => wayAt({off: s.draw!.off, from: s.ball.p, to: s.draw!.aim}, (i + 1) / 24)) : [], trail: s.ball.trail.map(p => ({...p})), aim: s.aim, power: s.power,
+    path: s.draw ? Array.from({length: 24}, (_, i) => wayAt({off: s.draw!.off, from: s.ball.p, to: s.draw!.aim}, ((i + 1) / 24) ** 1.6)) : [], trail: s.ball.trail.map(p => ({...p})), aim: s.aim, power: s.power,
     keeper: s.variant === 'goal' ? {u: s.keeperU, y: 0, v: KICK3.goalV + 0.4} : wallKeeper(s) !== null ? {u: s.keeperU, y: 0, v: KICK3.wallV - 1.6} : null,
     runner: s.variant === 'pass' ? {u: s.runnerU, y: 0, v: 7} : null}),
   hero: kickHero,
@@ -435,8 +440,8 @@ export const KICK_DEF: Act3dDef<KickS> = {
     return [{who: 'mate', at: who, face: run ? (s.runnerDir > 0 ? -Math.PI / 2 : Math.PI / 2) : Math.PI, pose: {speed: run ? runnerSpeed(s) : d ? 0 : Math.abs(Math.cos(s.t * 1.7)) * 1.2, crouch: run || d ? 0 : 0.35, lean: d * 0.9, gesture: run ? null : d ? 'lift' : 'hold', mood: s.fooled && s.ball.live ? 'surprised' : 'proud'}}]
   },
   cam: (s, aspect) => {
-    const tall = aspect < 1, far = s.variant === 'kerb' ? 0.8 : 1
-    return {at: {u: tall ? 0.7 : 1.15, y: tall ? 2.3 : 1.85, v: tall ? -4.4 * far : -3.3 * far}, look: {u: 0, y: s.variant === 'kerb' ? 0.2 : 1.1, v: s.variant === 'kerb' ? 5 : 6.2}, fov: tall ? 64 : 50, rate: 7}
+    const tall = aspect < 1, lens = lensAt(s.variant, tall)
+    return {at: {u: tall ? 0.7 : 1.15, y: tall ? 2.3 : 1.85, v: lens.v}, look: {u: 0, y: s.variant === 'kerb' ? 0.2 : 1.1, v: s.variant === 'kerb' ? 5 : 6.2}, fov: lens.fov, rate: 7}
   },
 }
 export const kickFx = fxAlive
