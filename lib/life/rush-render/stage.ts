@@ -61,6 +61,8 @@ import {yardOpen} from '@/lib/life/hood/school'
 import {lensYaw, type LensYaw} from '@/lib/life/hood/steer'
 import {roomAt, type RoomId} from '@/lib/life/hood/places/home'
 import {armInFlat, chaseRig, flatWalls, mixRig, roomRig} from '@/lib/life/hood/places/frame'
+import {hangAt, hangOver, overBus, roofsNear, type Hang} from '../hood/cinema/drone'
+import {cumOf} from '../hood/district/bus'
 import {pitchBodies, warmUpMen} from './look/pitchBodies'
 import {pitchAt, pitchPlay} from '@/lib/life/hood/pitchPlay'
 import {hallCamera} from './look/hallBowl'
@@ -1538,6 +1540,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   // the street's lens has its own direction: it comes round behind the way he walks, lazily (steer.ts → lensYaw)
   let lensFam = '', blendT = 1e9, blendFov = 50, prevFov = 50, blendDoor = false
   const blendPos = new THREE.Vector3(), blendQ = new THREE.Quaternion(), prevPos = new THREE.Vector3(), prevQ = new THREE.Quaternion()
+  let hang: {c: {x: number; z: number}; h: Hang} | null = null, busLen: number[] | null = null, busSeen = false
   let lens: LensYaw | null = null, pull = 1, pullWant = 1, occT = 0
   // the player's own look (owner, 19.12.2026: "turn the view to look at a shop window"): a drag turns the lens round him
   // and tips it up or down; the game's own turns (a ball held out, the pitch, the court) wait while he is looking
@@ -2171,6 +2174,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     if (level.hood) { standers.add(hero); if (escFig) standers.add(escFig); for (const f of standers) if (f.visible) standOn(f, dt) }
     // a film may lift him off the ground (film.ts → `up`: the boy on his father's shoulders): set over the ground, never eased
     { const up = level.hood ? view.film?.hero.up ?? 0 : 0, c = up ? stood.get(hero) : undefined; if (c) hero.position.y = c.y + up }
+    if (!busRide) busSeen = false
     clipTop.constant = 1e6 // (the chase sets the flat's cutaway below; a film, an act or the eyes never cut)
     if (film) {
       let c = film.cam
@@ -2207,6 +2211,18 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       const c = arena.cam(af), k = Math.min(1, dt * c.rate)
       camPos.lerp(c.pos, k); camLook.lerp(c.look, k); cam.fov += (c.fov - cam.fov) * k
       cam.position.copy(camPos); cam.lookAt(camLook)
+    } else if (view.brief && realCity && level.place !== 'flat') {
+      // the drone over his street (cinema/drone.ts): it hangs where the roofs let it see him, never inside a wall
+      const hm = level.hood!.home, over = hm && roomAt(hm, sim.x, sim.z) ? hm.door : sim // (at home: over the street at his door)
+      if (!hang || Math.hypot(hang.c.x - over.x, hang.c.z - over.z) > 3) { const c = {x: over.x, z: over.z}; hang = {c, h: hangOver(roofsNear(level.hood!.city!.district.buildings, c, 40), c)} }
+      const v = hangAt(hang.h, hang.c, reduced ? 0 : t, groundAt(hang.c.x, hang.c.z))
+      camPos.set(v.at.x, v.at.y, v.at.z); camLook.set(v.look.x, v.look.y, v.look.z); cam.position.copy(camPos); cam.lookAt(camLook)
+      cam.fov += (50 - cam.fov) * Math.min(1, dt * 3)
+    } else if (busRide && realCity && level.hood?.city?.district.bus) {
+      // the drone over the bus: along the road, behind it and above it; it drops to the stop with the bus
+      const bus = level.hood.city.district.bus, v = overBus(bus.line, busLen ??= cumOf(bus.line), busRide.u, busRide.back, busRide.k ?? 0), first = !busSeen, e = first ? 1 : 1 - Math.exp(-4 * dt); busSeen = true
+      camPos.lerp(tmp.set(v.at.x, v.at.y, v.at.z), e); camLook.lerp(tmp.set(v.look.x, v.look.y, v.look.z), e); cam.position.copy(camPos); cam.lookAt(camLook)
+      cam.fov += (v.fov - cam.fov) * (first ? 1 : Math.min(1, dt * 3))
     } else if (view.brief) {
       // the briefing: a slow crane round the place, high, so you see where you are before you are in it
       const a = t * 0.12, R = level.place === 'flat' ? 15 : 22, cx = level.place === 'flat' ? (level.bounds.x0 + level.bounds.x1) / 2 : sim.x, cz = level.place === 'flat' ? (level.bounds.z0 + level.bounds.z1) / 2 : sim.z - 10
