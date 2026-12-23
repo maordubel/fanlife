@@ -79,7 +79,7 @@ const f = (id: string, on: string, sport: CanonFixture['sport'], competition: st
 
 export const HTA_CANON: readonly CanonCard[] = [
   {chapter: '1A', title: 'The first memory', direction: 'Child’s point of view on Dad’s shoulders; the motif comes back when roles reverse.',
-    canon: 'chapterStageA A1 (1 June 1983)', plays: {missions: [], talks: ['a1-1983', 'a1-crowd', 'a1-goal', 'a1-stub'], film: 'on-the-shoulders'}, status: 'implemented',
+    canon: 'chapterStageA A1 (1 June 1983)', plays: {missions: [], talks: ['a1-1983', 'a1-crowd', 'a1-goal', 'a1-stub']}, status: 'implemented',
     fixtures: [f('m_16c96a911748', '1983-06-01', 'football', 'State Cup final', 'Hapoel Tel Aviv', 3, 2, 'Maccabi Tel Aviv', null, [], 'the winner, Gili Landau’s 67th minute, went in off his hand and stood (the archive’s moment “Landau’s hand”)')],
     routes: ['inside'], gates: [], question: 'What does a five-year-old keep from a pair of shoulders?', callback: 'the last away: the son who was carried takes Dad (rule life-opening-ending-canon)'},
   {chapter: '2A', title: 'The alley', direction: 'Rachel’s bread against the start of Ofir’s street game; learn the rules by playing.',

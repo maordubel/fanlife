@@ -75,11 +75,10 @@ export function Cine({w, film, dress, signs, club, year, heroTop = null, lite, r
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [film])
   return (
-    <div className={css.lgCine} data-life="hood-cine" data-film={film.id} data-style={film.style ?? 'film'} data-still={reduced ? 'true' : undefined} data-shot={still}>
+    <div className={css.lgCine} data-life="hood-cine" data-film={film.id} data-still={reduced ? 'true' : undefined} data-shot={still}>
       <canvas ref={ref} aria-hidden="true" />
       <div className={css.lgFilm}>
         <div className={css.lgBars} data-on="true" data-film="true" aria-hidden="true"><i /><i /></div>
-        {film.style === 'docu' && <p className={css.lgDocuSlate} data-life="hood-cine-docu">{year !== null && <b>{year}</b>}<span>{w('cine.docu.first')}</span></p>}
         {film.remembered && <p className={css.lgFilmMemory} data-life="hood-cine-remembered">{w('cine.remembered')}</p>}
         {card && film.card && (
           <p className={css.lgFilmNight} data-life="hood-cine-card">{crest && <img src={crest} alt="" decoding="async" />}<small>{w('cine.recorded')}</small><b>{date(film.card.on, film.card.year)}</b><span>{film.card.title}</span><i aria-hidden="true" /></p>

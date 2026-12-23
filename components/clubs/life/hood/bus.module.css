@@ -10,15 +10,15 @@
 .stop[data-best='true'] { border-color: var(--lg-accent); background: color-mix(in srgb, var(--lg-accent) 10%, transparent); }
 .stop i, .here i { justify-self: center; inline-size: 14px; block-size: 14px; border-radius: 50%; border: 3px solid var(--lg-navy); background: var(--lg-cream); }
 .here i { background: var(--lg-accent); border-color: var(--lg-accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--lg-accent) 25%, transparent); }
-.here { opacity: .75; font-style: italic; }
-.stop small, .here small { font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; opacity: .7; }
-.star { margin-inline-start: 8px; padding: 1px 6px; border-radius: 6px; font-size: .62rem; letter-spacing: .12em; text-transform: uppercase; background: var(--lg-accent); color: var(--lg-cream); vertical-align: middle; }
-.cancel { justify-self: stretch; min-block-size: 44px; border: 2px dashed color-mix(in srgb, var(--lg-navy) 35%, transparent); border-radius: 12px; background: transparent; color: var(--lg-navy); font: inherit; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; }
+.here {  }
+.stop small, .here small { font-size: .8125rem; letter-spacing: .04em; text-transform: uppercase; opacity: .7; }
+.star { margin-inline-start: 8px; padding: 1px 6px; border-radius: 6px; font-size: .8125rem; letter-spacing: .04em; text-transform: uppercase; background: var(--lg-accent); color: var(--lg-on-accent); vertical-align: middle; }
+.cancel { justify-self: stretch; min-block-size: 48px; border: 2px dashed color-mix(in srgb, var(--lg-navy) 35%, transparent); border-radius: 12px; background: transparent; color: var(--lg-navy); font: inherit; font-size: .85rem; letter-spacing: .04em; text-transform: uppercase; }
 
 .strip { position: absolute; inset-inline: 12px; inset-block-start: calc(64px + var(--lg-safe-t, 0px)); z-index: 30; margin-inline: auto; max-inline-size: 26rem; display: grid; gap: 8px; padding: 10px 16px 14px;
-  pointer-events: none; border-radius: 14px; color: var(--lg-cream); background: color-mix(in srgb, var(--lg-navy) 82%, transparent); animation: stripIn .4s ease both; }
+  pointer-events: none; border-radius: 14px; color: var(--lg-on-accent); background: color-mix(in srgb, var(--lg-navy) 82%, transparent); animation: stripIn .4s ease both; }
 .stripTo { margin: 0; display: flex; align-items: baseline; gap: 8px; font-family: var(--lg-head); font-size: 1.05rem; text-transform: uppercase; }
-.stripTo small { font-family: inherit; font-size: .62rem; letter-spacing: .16em; opacity: .7; }
+.stripTo small { font-family: inherit; font-size: .8125rem; letter-spacing: .04em; opacity: .7; }
 .track { position: relative; block-size: 12px; margin-inline: 6px; }
 .track::before, .track::after { content: ''; position: absolute; inset-block-start: 4px; block-size: 4px; border-radius: 2px; inset-inline-start: 0; }
 .track::before { inset-inline-end: 0; background: color-mix(in srgb, var(--lg-cream) 25%, transparent); }

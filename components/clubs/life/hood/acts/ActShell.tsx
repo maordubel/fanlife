@@ -16,6 +16,7 @@ import {sfx} from '@/lib/life/hood/sfx'
 import type {Cue} from '@/lib/life/hood/acts/touchGuide'
 import type {ActStage} from '@/lib/life/hood/acts/stage'
 import type {ActId} from '@/lib/life/hood/story/script/types'
+import {langDir, screenLang} from '@/lib/life/hood/lang'
 import {CrewButton,CrewReveal} from './Crew'
 import css from './ActShell.module.css'
 

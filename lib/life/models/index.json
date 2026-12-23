@@ -908,6 +908,7 @@
     "lib/life/rush-render/life.ts",
     "lib/life/rush-render/look/crowd.ts",
     "lib/life/rush-render/look/standPeople.ts",
+    "lib/life/rush-render/look/terracePeople.ts",
     "lib/life/rush-render/stage.ts"
    ]
   },
@@ -1029,7 +1030,8 @@
    "skinned": true,
    "source": "MPFB2 body, dressed in Blender (public/life/assets/manifest.json)",
    "usedIn": [
-    "lib/life/hood/looks.ts"
+    "lib/life/hood/looks.ts",
+    "lib/life/rush-render/look/terracePeople.ts"
    ]
   },
   {
@@ -1059,7 +1061,8 @@
    "skinned": true,
    "source": "MPFB2 body, dressed in Blender (public/life/assets/manifest.json)",
    "usedIn": [
-    "lib/life/hood/looks.ts"
+    "lib/life/hood/looks.ts",
+    "lib/life/rush-render/look/terracePeople.ts"
    ]
   },
   {
@@ -1089,7 +1092,8 @@
    "skinned": true,
    "source": "MPFB2 body, dressed in Blender (public/life/assets/manifest.json)",
    "usedIn": [
-    "lib/life/hood/looks.ts"
+    "lib/life/hood/looks.ts",
+    "lib/life/rush-render/look/terracePeople.ts"
    ]
   },
   {
@@ -1119,7 +1123,8 @@
    "skinned": true,
    "source": "MPFB2 body, dressed in Blender (public/life/assets/manifest.json)",
    "usedIn": [
-    "lib/life/hood/looks.ts"
+    "lib/life/hood/looks.ts",
+    "lib/life/rush-render/look/terracePeople.ts"
    ]
   },
   {
@@ -1149,7 +1154,8 @@
    "skinned": true,
    "source": "MPFB2 body, dressed in Blender (public/life/assets/manifest.json)",
    "usedIn": [
-    "lib/life/hood/looks.ts"
+    "lib/life/hood/looks.ts",
+    "lib/life/rush-render/look/terracePeople.ts"
    ]
   },
   {
@@ -1179,7 +1185,8 @@
    "skinned": true,
    "source": "MPFB2 body, dressed in Blender (public/life/assets/manifest.json)",
    "usedIn": [
-    "lib/life/hood/looks.ts"
+    "lib/life/hood/looks.ts",
+    "lib/life/rush-render/look/terracePeople.ts"
    ]
   },
   {
@@ -1209,7 +1216,8 @@
    "skinned": true,
    "source": "MPFB2 body, dressed in Blender (public/life/assets/manifest.json)",
    "usedIn": [
-    "lib/life/hood/looks.ts"
+    "lib/life/hood/looks.ts",
+    "lib/life/rush-render/look/terracePeople.ts"
    ]
   },
   {
@@ -1239,7 +1247,8 @@
    "skinned": true,
    "source": "MPFB2 body, dressed in Blender (public/life/assets/manifest.json)",
    "usedIn": [
-    "lib/life/hood/looks.ts"
+    "lib/life/hood/looks.ts",
+    "lib/life/rush-render/look/terracePeople.ts"
    ]
   },
   {
@@ -1269,7 +1278,8 @@
    "skinned": true,
    "source": "MPFB2 body, dressed in Blender (public/life/assets/manifest.json)",
    "usedIn": [
-    "lib/life/hood/looks.ts"
+    "lib/life/hood/looks.ts",
+    "lib/life/rush-render/look/terracePeople.ts"
    ]
   },
   {
@@ -2196,7 +2206,8 @@
     "lib/life/rush-render/human/storyLook.ts",
     "lib/life/rush-render/life.ts",
     "lib/life/rush-render/look/crowd.ts",
-    "lib/life/rush-render/look/standPeople.ts"
+    "lib/life/rush-render/look/standPeople.ts",
+    "lib/life/rush-render/look/terracePeople.ts"
    ]
   },
   {
@@ -2272,7 +2283,9 @@
     "lib/life/rush-render/human/kit.ts",
     "lib/life/rush-render/human/storyLook.ts",
     "lib/life/rush-render/look/crowd.ts",
+    "lib/life/rush-render/look/pitchBodies.ts",
     "lib/life/rush-render/look/standPeople.ts",
+    "lib/life/rush-render/look/terracePeople.ts",
     "lib/life/rush-render/stage.ts",
     "lib/life/universal/content/night.ts",
     "lib/life/universal/content/ritual.ts",
@@ -2444,6 +2457,7 @@
     "lib/life/hood/cine/timeline.ts",
     "lib/life/hood/cine/types.ts",
     "lib/life/hood/places/venue.ts",
+    "lib/life/hood/speech/speech.ts",
     "lib/life/hood/spray.ts",
     "lib/life/hood/story/crew-offers.ts",
     "lib/life/hood/story/drama/players.ts",
@@ -2591,6 +2605,7 @@
     "lib/life/content/chapterFriends.ts",
     "lib/life/hood/places/frame.ts",
     "lib/life/hood/places/home.ts",
+    "lib/life/hood/speech/where.ts",
     "lib/life/hood/story/drama/worker-talks.gen.ts",
     "lib/life/rush-render/flat.ts",
     "lib/life/rush-render/look/home.ts",
@@ -2781,6 +2796,7 @@
     "lib/life/activities.ts",
     "lib/life/gigs.ts",
     "lib/life/hood/era.ts",
+    "lib/life/hood/speech/where.ts",
     "lib/life/hood/story/childhood.ts",
     "lib/life/hood/story/drama/worker-talks.gen.ts",
     "lib/life/rush-render/look/district.ts",
@@ -2849,6 +2865,7 @@
    ],
    "source": "https://polyhaven.com/a/cardboard_box_01",
    "usedIn": [
+    "app/qa/life-ui/UiQa.tsx",
     "components/clubs/life/hood/HoodHost.tsx",
     "components/clubs/life/hood/PeopleWork.tsx",
     "components/clubs/life/hood/Screens.tsx",
@@ -3381,6 +3398,7 @@
    ],
    "source": "https://polyhaven.com/a/WoodenTable_01",
    "usedIn": [
+    "lib/life/hood/speech/where.ts",
     "lib/life/hood/story/drama/worker-talks.gen.ts",
     "lib/life/rush-render/look/homeStory.ts",
     "lib/life/world/scenes.ts"
@@ -3998,6 +4016,9 @@
     "components/clubs/life/hood/HoodHost.tsx",
     "lib/life/hood/places/shop.ts",
     "lib/life/hood/places/shopSet.ts",
+    "lib/life/hood/realGoods.ts",
+    "lib/life/hood/shopFloor.ts",
+    "lib/life/hood/shopSlots.ts",
     "lib/life/hood/story/drama/arcs-grown.ts",
     "lib/life/hood/story/drama/checkins.ts",
     "lib/life/hood/story/drama/restore.ts",
@@ -4006,6 +4027,8 @@
     "lib/life/hood/story/script/modules.ts",
     "lib/life/hood/story/script/paths-careers.ts",
     "lib/life/hood/story/script/paths-routes.ts",
+    "lib/life/rush-render/look/shopGoods.ts",
+    "lib/life/rush-render/look/shopScene.ts",
     "lib/life/universal/screenplay/adulthood.ts",
     "lib/life/universal/screenplay/master/early.ts",
     "lib/life/universal/screenplay/master/middle.ts",
@@ -4300,6 +4323,7 @@
    "source": "https://polyhaven.com/a/painted_wooden_table",
    "usedIn": [
     "lib/life/hood/places/home.ts",
+    "lib/life/hood/speech/where.ts",
     "lib/life/hood/story/drama/worker-talks.gen.ts",
     "lib/life/rush-render/look/home.ts",
     "lib/life/rush-render/look/homeStory.ts",
@@ -4631,13 +4655,17 @@
    "source": "https://polyhaven.com/a/ornate_mirror_01",
    "usedIn": [
     "components/clubs/life/hood/HoodHost.tsx",
+    "components/clubs/life/hood/ShopFloor.tsx",
+    "lib/life/hood/browse.ts",
     "lib/life/hood/places/shop.ts",
     "lib/life/hood/places/shopSet.ts",
+    "lib/life/hood/shopFloor.ts",
     "lib/life/hood/story/grownup.ts",
     "lib/life/hood/story/script/cards.ts",
     "lib/life/hood/story/script/paths-young.ts",
     "lib/life/rush-render/look/home.ts",
     "lib/life/rush-render/look/shop.ts",
+    "lib/life/rush-render/look/shopScene.ts",
     "lib/life/rush-render/look/shopSet.ts"
    ]
   },
@@ -6577,6 +6605,7 @@
    ],
    "source": "own work, built in Blender in this repository",
    "usedIn": [
+    "app/qa/life-ui/UiQa.tsx",
     "components/clubs/life/hood/HoodHost.tsx",
     "lib/life/content/script.ts",
     "lib/life/hood/acts/stage.ts",
@@ -8158,8 +8187,10 @@
    "usedIn": [
     "components/clubs/life/hood/HoodHost.tsx",
     "lib/life/hood/places/shop.ts",
+    "lib/life/hood/shopSlots.ts",
     "lib/life/rush-render/look/district.ts",
     "lib/life/rush-render/look/shop.ts",
+    "lib/life/rush-render/look/shopGoods.ts",
     "lib/life/rush-render/look/things.ts",
     "lib/life/universal/skin.ts"
    ]

@@ -368,13 +368,13 @@ export type Pose = {
   /** what the face feels; a gesture of the arms and the body, eased in and out; where a pointing arm goes (yaw, relative to the body) */
   mood?: Mood; gesture?: Gesture | null; gestureYaw?: number
   /** the lips while a line is spoken (0 … 1); a bend toward somebody smaller (0 … 1); sitting; riding on somebody's shoulders; eyes held on somebody */
-  /** his fingers closed round something (0 … 1): a flare, a rope, a wrist, a stick */ grip?: number
   speak?: number; /** he is in an act: nothing idle in his hands */ busy?: boolean; bend?: number; sit?: boolean; ride?: boolean; gaze?: boolean
   /** on a bicycle (the skinned people only; his root stands on the road under it): the pedals' turn (radians, the left one
    *  ahead at 0 and up at a quarter), the bike's size (wheels.ts bikeScale) and how hard he pushes (0 … 1) */
   cycle?: {crank: number; size: number; push: number} | null
   /** the skinned people only (`human/`): where the right and the left hand should arrive, in the world; down on one knee to a child (0 … 1) */
   reach?: {x: number; y: number; z: number} | null; reachL?: {x: number; y: number; z: number} | null; kneel?: number
+  /** how far his fingers are closed (0 … 1; the skinned people only): round somebody's hand, a flare, a rope, a wrist, a stick */ grip?: number
   /** how he stands when nothing else has his body (hood/streetWear.ts); a stand-in also reads its own `userData.idle` */
   idle?: IdleKind | null
 }

@@ -37,7 +37,7 @@ describe('start, skip and resume — the bible’s own lines', () => {
     expect(w('story.entry.hint.walk.touch')).toMatch(/walk/i)
     expect(w('story.entry.hint.walk.keys')).toMatch(/walk/i)
     expect(w('hood.hint.later')).toBe('Show me later'); expect(w('hood.film.look')).toBe('Look toward the stand.')
-    expect(lookPrompt('on-the-shoulders', 2)).toBe('hood.film.look'); expect(lookPrompt('on-the-shoulders', 0)).toBeNull(); expect(lookPrompt('the-goal', 2)).toBeNull()
+    expect(lookPrompt('first-arrival', 1)).toBe('hood.film.look'); expect(lookPrompt('first-arrival', 0)).toBeNull(); expect(lookPrompt('the-goal', 2)).toBeNull()
     expect(w('hood.title.continue.sub')).toBe('Continue from your last saved moment.'); expect(w('hood.pause.welcome')).toBe('Welcome back. Resume when you’re ready.')
     expect(w('hood.tips.skip')).toBe('Skip tips'); expect(w('hud.set.tips.off')).toBe('Skip tips'); expect(w('hood.tips.replay')).toBe('Replay tips')
   })

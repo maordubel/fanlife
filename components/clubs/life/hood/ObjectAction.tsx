@@ -30,7 +30,7 @@ export function ObjectAction({action,choices,label,pick}:{action:{object:string;
   // a game's answers (owner, 18.12.2026): equal cards side by side, so the dress never tells him which is right; the thing he
   // holds is the one he drags; the ways out sit small at the foot
   const others=choices.flatMap((c,i)=>action.indices.includes(i)?[]:[i]), minor=others.filter(i=>MINOR_CHOICE.test(choices[i]!.key)), rest=others.filter(i=>!minor.includes(i))
-  return <div ref={root} className={css.scene}>
+  return <div ref={root} className={css.scene} data-object="">
     <div className={css.targets} data-n={action.indices.length}>
       {action.indices.map(i=><button type="button" key={i} className="min-h-tap" data-intent={i} data-role="pick" onClick={()=>pick(i)}><b>{label(choices[i]!.key)}</b><Icon n="chevron"/></button>)}
     </div>
@@ -51,7 +51,7 @@ export function ObjectAction({action,choices,label,pick}:{action:{object:string;
       clear()
       if(Math.hypot(e.clientX-a.x,e.clientY-a.y)>16&&action.indices.includes(i))pick(i)
     }}><span><Prop name={action.object}/></span>{label('hood.talk.drag')}</div>
-    {rest.map(i=><button type="button" key={i} className={`min-h-tap ${css.other}`} data-role="major" onClick={()=>pick(i)}><b>{label(choices[i]!.key)}</b><Icon n="chevron"/></button>)}
-    {minor.length>0&&<div className={css.row}>{minor.map(i=><button type="button" key={i} className={`min-h-tap ${css.other}`} data-role="minor" onClick={()=>pick(i)}><Icon n={/other|more|else/.test(choices[i]!.key)?'talk':'back'}/><b>{label(choices[i]!.key)}</b></button>)}</div>}
+    {rest.map(i=><button type="button" key={i} className="min-h-tap" data-role="major" onClick={()=>pick(i)}><b>{label(choices[i]!.key)}</b><Icon n="chevron"/></button>)}
+    {minor.length>0&&<div className={css.row}>{minor.map(i=><button type="button" key={i} className="min-h-tap" data-role="minor" onClick={()=>pick(i)}><Icon n={/other|more|else/.test(choices[i]!.key)?'talk':'back'}/><b>{label(choices[i]!.key)}</b></button>)}</div>}
   </div>
 }

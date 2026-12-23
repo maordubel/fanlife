@@ -474,6 +474,8 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
               c.color.lerp(new THREE.Color('#a3998f'),a.id==='look-hta-kobi'?.52:.22)
             }
             if(a.id==='look-hta-kiosk' && nm==='acc_moustache')c.color.set('#99938b')
+            // his moustache is as dark as his curls while he is young (curls.ts)
+            if(a.id==='look-hta-kobi' && nm==='acc_moustache' && !mature)c.color.multiplyScalar(.5)
             detail(c, x.lite, finish)
           })
         } else if (finish === 'eye' && !m.geometry.hasAttribute('irisPlane')) {
@@ -482,6 +484,8 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
           const iris = finish === 'eye' ? (who ? castWear(who)?.eyes : undefined) ?? lead?.iris : undefined
           m.material = mat('edge|' + a.id + '|' + src.uuid + (a.id === 'look-hta-kobi' ? '|' + (x.year?.() ?? 0) : '') + (iris ? '|' + iris : ''), src, c => {
             if (iris) c.color.set(iris)  // a cast-book person's own eyes (castWear.ts)
+            // the washed denim of the two of them: the sun burnt its pale thighs to white on a phone, so the cloth is a shade deeper there
+            if (lead && x.lite && (who === 'kobi' || who === 'pogi') && /_clothes(_0)?$/.test(nm)) c.color.multiply(DENIM_PHONE)
             detail(c, x.lite, finish)
             if (a.look) tailor(a.id, c, x.year?.())
           })
@@ -515,7 +519,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
       const dict = m.morphTargetDictionary, inf = m.morphTargetInfluences
       if (dict && inf) UNITS.forEach((u, i) => { const k = dict[u]; if (k !== undefined) h.morph[i]!.push({inf, i: k}) })
     })
-    if(a.look)accessories(model,a.id,x.lite)
+    if(a.look)accessories(model,a.id,x.lite,period(a.id))
     else if(who && signature && o.rank!==0)accessories(model,who,x.lite)
     h.root.add(model)
     // the bind pose in the figure's own axes: what a turn "to the left" or "down" means for each bone that is moved by hand
@@ -907,12 +911,12 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   const held = idleK && still > 0.3 ? IDLE_HAND[idleK] : undefined
   if (hand && a.clip(hand[0], 'arms')) want(h, hand[0], 'arms', hand[1])
   // a hand in a pocket, round a phone or a paper, on a ball: the shape of what it holds, over a little of the relaxed curl
-  // a hand that holds something is closed round it, all the way
-  else if (st.grip && a.clip('hand_fist', 'arms')) { want(h, 'hand_fist', 'arms', 2.4 * st.grip); if (a.clip('hand_relaxed', 'arms')) want(h, 'hand_relaxed', 'arms', 0.4) }
+  // in an act a hand that holds something is closed round it, all the way (a film's hand in a hand stays soft, below)
+  else if (st.grip && st.busy && a.clip('hand_fist', 'arms')) { want(h, 'hand_fist', 'arms', 2.4 * st.grip); if (a.clip('hand_relaxed', 'arms')) want(h, 'hand_relaxed', 'arms', 0.4) }
   else if (held && a.clip(held[0], 'arms')) { want(h, held[0], 'arms', held[1] * still); if (a.clip('hand_relaxed', 'arms')) want(h, 'hand_relaxed', 'arms', 0.9) }
   // a hand with nothing to do is never a flat fan: the fingers rest curled (about three parts relaxed to one part of the
   // clip's own straight fingers) and close and open a little, slowly, as hands at rest do (`RELAX_W`, `GRIP_W`)
-  else { const r = relaxHands(t, S.seed); if (a.clip('hand_relaxed', 'arms')) want(h, 'hand_relaxed', 'arms', r.relax); if (a.clip('hand_fist', 'arms')) want(h, 'hand_fist', 'arms', st.cycle ? 14 : r.grip + RUN_GRIP * run * moving) }
+  else { const r = relaxHands(t, S.seed); if (a.clip('hand_relaxed', 'arms')) want(h, 'hand_relaxed', 'arms', r.relax); if (a.clip('hand_fist', 'arms')) want(h, 'hand_fist', 'arms', st.cycle ? 14 : r.grip + RUN_GRIP * Math.max(run * moving, st.grip ?? 0)) }
   const rate = ez(5.5)
   for (const A of h.acts.values()) {
     A.w += (A.want - A.w) * rate
@@ -1132,6 +1136,8 @@ function measureHead(a: CharAsset, model: THREE.Object3D): {frac: number; id: st
 /** the resting hand: weights of the relaxed shape and of a light grip, over time (the mixer averages them with the clip's
  *  own fingers, weight 1). Never at rest exactly: the grip breathes between GRIP_W ± GRIP_AMP at about 0.07 Hz. */
 /** a runner's hand is a loose fist, never an open claw */
+/** the depth a phone's denim is given (it has no pass of its own there: `wornDenim` is a desk's) */
+const DENIM_PHONE = new THREE.Color('#b4c6dd')
 const RUN_GRIP = 5
 export const RELAX_W = 3.4, RELAX_AMP = 0.5, GRIP_W = 0.46, GRIP_AMP = 0.2
 export function relaxHands(t: number, seed: number): {relax: number; grip: number} {

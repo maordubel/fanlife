@@ -5,6 +5,7 @@
  * one tap boards for that stop. On the ride: the line as a strip, the bus moving along it to the stop he chose. No words
  * in code; logical properties.
  */
+import {langDir, screenLang} from '@/lib/life/hood/lang'
 import tc from './travel.module.css'
 import bs from './bus.module.css'
 
@@ -13,7 +14,7 @@ export type BusStopView = {i: number; name: string; n: number; d: number}
 
 export function BusSheet({w, here, best, stops, onPick, onCancel}: {w: W; here: number; best: number | null; stops: BusStopView[]; onPick: (j: number) => void; onCancel: () => void}) {
   return (
-    <section className={tc.sheet + ' ' + bs.sheet + ' z-[64]'} role="dialog" aria-modal="true" aria-label={w('hood.bus.pick')} data-life="hood-bus-pick">
+    <section className={tc.sheet + ' ' + bs.sheet + ' z-[64]'} dir={langDir(screenLang())} role="dialog" aria-modal="true" aria-label={w('hood.bus.pick')} data-life="hood-bus-pick">
       <p className={tc.kicker}>{w('hood.bus.line')}</p>
       <h2 className={tc.title}>{w('hood.bus.pick')}</h2>
       <ol className={bs.stops}>

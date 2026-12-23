@@ -5,6 +5,7 @@
  * mate he said he would wait for, and the seats as they are (one too few). He chooses a seat, then boards; Cancel puts
  * the list back on the corner for another day. Phone: a sheet; desktop: a card. No words in code.
  */
+import {langDir, screenLang} from '@/lib/life/hood/lang'
 import {useState} from 'react'
 import {SEATS, TRIP, type Seat, type Way} from '@/lib/life/hood/trip'
 import css from './citymap.module.css'
@@ -16,7 +17,7 @@ export function TravelSheet({w, way, money, mate, onBoard, onCancel}: {w: W; way
   const [seat, setSeat] = useState<Seat | null>(null)
   const fare = TRIP.fare[way]
   return (
-    <section className={tc.sheet + " z-[64]"} role="dialog" aria-modal="true" aria-label={w('hood.travel.title')} data-life="hood-travel">
+    <section className={tc.sheet + " z-[64]"} dir={langDir(screenLang())} role="dialog" aria-modal="true" aria-label={w('hood.travel.title')} data-life="hood-travel">
       <p className={tc.kicker}>{w('hood.travel.title')}</p>
       <h2 className={tc.title}>{w(`hood.trip.seat.title.${way}`)}</h2>
       <dl className={tc.facts}>

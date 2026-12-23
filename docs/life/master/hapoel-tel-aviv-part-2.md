@@ -8980,6 +8980,8 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.narr.first-morning.1`: “The first thing I remember is the light under the door, and Dad’s radio somewhere on the other side of it.”
 - `story.narr.first-morning.2`: “I was six. Everything in our street was the size of the world.”
 - `story.narr.first-morning.3`: “Mum says I was born on a Saturday. Dad says that explains everything.”
+- `story.narr.first-run.1`: “You heard it before you saw it. Everything I ever ran to in my life sounded like that.”
+- `story.narr.first-run.2`: “That was it. I never really stopped running.”
 - `story.narr.matchday-morning.child.1`: “Saturday. I was dressed before the sun was.”
 - `story.narr.matchday-morning.child.2`: “On a match day the whole flat smelled of coffee and the radio was on before anyone had said a word.”
 - `story.narr.matchday-morning.child.3`: “Dad said we would see. Dad always said we would see. We always went.”

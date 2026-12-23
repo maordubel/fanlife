@@ -10,19 +10,19 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 |---|---|---|---|---|---|---|---|
 | `assets/cast/boy` | boy | any | every club | 38632 | 1472 |  | chapter1986, flowArtSpec, strut +7 |
 | `assets/cast/father` | father | any | every club | 45488 | 2194 |  | HoodHost, characters, chapter2007founding +17 |
-| `assets/cast/father_heavy` | father, heavy | any | every club | 43704 | 2089 |  | cine, castWear, human +5 |
+| `assets/cast/father_heavy` | father, heavy | any | every club | 43704 | 2089 |  | cine, castWear, human +6 |
 | `assets/cast/girl` | girl | any | every club | 46776 | 1738 |  | human, kit, life +2 |
 | `assets/cast/grandfather` | grandfather | any | every club | 40454 | 2443 |  | flowArtSpec, cine, castWear +5 |
 | `assets/cast/grandmother` | grandmother | any | every club | 41026 | 2106 |  | human, kit, life |
-| `assets/cast/look-fan-man-00s` | fan, man, supporter, crowd, terrace | 2000–2009 | every club | 31904 | 1413 |  | looks |
-| `assets/cast/look-fan-man-20s` | fan, man, supporter, crowd, terrace | 2020– | every club | 29422 | 1245 |  | looks |
-| `assets/cast/look-fan-man-80s` | fan, man, supporter, crowd, terrace | 1978–1989 | every club | 30848 | 1345 |  | looks |
-| `assets/cast/look-fan-older-00s` | fan, older, supporter, crowd, terrace | 2000–2009 | every club | 28755 | 1807 |  | looks |
-| `assets/cast/look-fan-older-20s` | fan, older, supporter, crowd, terrace | 2020– | every club | 30857 | 1555 |  | looks |
-| `assets/cast/look-fan-older-80s` | fan, older, supporter, crowd, terrace | 1978–1989 | every club | 27415 | 1881 |  | looks |
-| `assets/cast/look-fan-teen-00s` | fan, teen, supporter, crowd, terrace | 2000–2009 | every club | 28846 | 1439 |  | looks |
-| `assets/cast/look-fan-teen-20s` | fan, teen, supporter, crowd, terrace | 2020– | every club | 29662 | 1341 |  | looks |
-| `assets/cast/look-fan-teen-80s` | fan, teen, supporter, crowd, terrace | 1978–1989 | every club | 29662 | 1388 |  | looks |
+| `assets/cast/look-fan-man-00s` | fan, man, supporter, crowd, terrace | 2000–2009 | every club | 31904 | 1413 |  | looks, terracePeople |
+| `assets/cast/look-fan-man-20s` | fan, man, supporter, crowd, terrace | 2020– | every club | 29422 | 1245 |  | looks, terracePeople |
+| `assets/cast/look-fan-man-80s` | fan, man, supporter, crowd, terrace | 1978–1989 | every club | 30848 | 1345 |  | looks, terracePeople |
+| `assets/cast/look-fan-older-00s` | fan, older, supporter, crowd, terrace | 2000–2009 | every club | 28755 | 1807 |  | looks, terracePeople |
+| `assets/cast/look-fan-older-20s` | fan, older, supporter, crowd, terrace | 2020– | every club | 30857 | 1555 |  | looks, terracePeople |
+| `assets/cast/look-fan-older-80s` | fan, older, supporter, crowd, terrace | 1978–1989 | every club | 27415 | 1881 |  | looks, terracePeople |
+| `assets/cast/look-fan-teen-00s` | fan, teen, supporter, crowd, terrace | 2000–2009 | every club | 28846 | 1439 |  | looks, terracePeople |
+| `assets/cast/look-fan-teen-20s` | fan, teen, supporter, crowd, terrace | 2020– | every club | 29662 | 1341 |  | looks, terracePeople |
+| `assets/cast/look-fan-teen-80s` | fan, teen, supporter, crowd, terrace | 1978–1989 | every club | 29662 | 1388 |  | looks, terracePeople |
 | `assets/cast/look-father` | father | any | every club | 31346 | 1454 |  | looks |
 | `assets/cast/look-father-00s` | father | 2000–2009 | every club | 31938 | 1506 |  | looks |
 | `assets/cast/look-father-10s` | father | 2010–2019 | every club | 34510 | 1834 |  | looks |
@@ -55,9 +55,9 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `assets/cast/look-neighbour` | neighbour | any | every club | 39508 | 1740 |  | looks, kit |
 | `assets/cast/look-rival` | rival | any | every club | 35402 | 1649 |  | looks |
 | `assets/cast/look-wild` | wild | any | every club | 30703 | 1553 |  | looks |
-| `assets/cast/mother` | mother | any | every club | 51823 | 2018 |  | HoodHost, characters, flowArtSpec +10 |
+| `assets/cast/mother` | mother | any | every club | 51823 | 2018 |  | HoodHost, characters, flowArtSpec +11 |
 | `assets/cast/mother_heavy` | mother, heavy | any | every club | 43018 | 2024 |  | castWear, human, kit +1 |
-| `assets/cast/teen` | teen | any | every club | 37775 | 1503 |  | HoodHost, era, flowArtSpec +23 |
+| `assets/cast/teen` | teen | any | every club | 37775 | 1503 |  | HoodHost, era, flowArtSpec +25 |
 
 ## Movement
 
@@ -140,7 +140,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `studio/street/plants-pots` | plants, balcony, pavement | any | every club | 11999 | 792 | 1.33 · 0.95 · 0.91 | things |
 | `studio/street/plants-tins` | plants, balcony, pavement | any | every club | 12999 | 887 | 0.97 · 0.69 · 0.62 | things |
 | `studio/street/pole` | pole, pavement | any | every club | 1674 | 408 | 2.83 · 9.4 · 1.24 | chapter1993cup, era, worker-talks.gen +4 |
-| `studio/street/scarves` | scarf, supporters, stall, matchday | any | every club | 6000 | 649 | 1.22 · 1.52 · 0.45 | HoodHost, shop, district +3 |
+| `studio/street/scarves` | scarf, supporters, stall, matchday | any | every club | 6000 | 649 | 1.22 · 1.52 · 0.45 | HoodHost, shop, shopSlots +5 |
 | `studio/street/scooter` | scooter, wheels, parade, pavement | any | every club | 12000 | 840 | 0.76 · 1.08 · 1.77 | theatre, journey, city +4 |
 | `studio/street/set-build` | building work, alley, obstacle | any | every club | 13998 | 1064 | 3.86 · 0.69 · 2.19 | things |
 | `studio/street/set-cafe` | café, table, supporters, royal rumble | any | every club | 8843 | 661 | 0.67 · 0.86 · 1.82 | **not named in code** |
@@ -163,18 +163,18 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `props/aircon` | aircon | any | every club | 1230 | 354 | 1.8 · 0.59 · 0.37 | district |
 | `props/alarm-clock` | alarm, clock | any | every club | 1731 | 229 | 0.13 · 0.17 · 0.07 | homeStory |
 | `props/armchair` | armchair | any | every club | 5400 | 547 | 0.85 · 1.07 · 0.77 | chapter2023late, chapterCombos, worker-adult +5 |
-| `props/ball` | ball, street football | any | every club | 2098 | 270 | 0.51 · 0.22 · 0.22 | HoodHost, crewRounds, theatre +23 |
+| `props/ball` | ball, street football | any | every club | 2098 | 270 | 0.51 · 0.22 · 0.22 | HoodHost, crewRounds, theatre +24 |
 | `props/barrier` | barrier, matchday, gate, obstacle | any | every club | 3600 | 270 | 1.56 · 1.11 · 0.44 | HoodHost, castBook, scenes +6 |
 | `props/basket` | basket | any | every club | 3604 | 293 | 0.37 · 0.22 · 0.27 | chapter2023late, worker-talks.gen, scenes |
 | `props/basket-wicker` | basket, wicker | any | every club | 2338 | 269 | 0.38 · 0.12 · 0.29 | **not named in code** |
-| `props/bed` | bed | any | every club | 5356 | 447 | 0.9 · 1.2 · 2 | chapterFriends, frame, home +13 |
+| `props/bed` | bed | any | every club | 5356 | 447 | 0.9 · 1.2 · 2 | chapterFriends, frame, home +14 |
 | `props/bench` | bench, changing room | any | every club | 630 | 220 | 1.16 · 0.89 · 0.5 | HoodHost, adultQuestsB, run +23 |
 | `props/binder` | binder | any | every club | 1759 | 194 | 0.58 · 0.02 · 0.2 | homeStory |
 | `props/bookshelf` | bookshelf | any | every club | 5400 | 446 | 1.37 · 2.06 · 0.58 | flat |
 | `props/boombox` | boombox, music, radio | 1985–2000 | every club | 2180 | 370 | 0.72 · 0.47 · 0.19 | homeStory |
-| `props/bottles` | bottles, bar, kiosk | any | every club | 3898 | 460 | 0.68 · 0.33 · 0.08 | activities, gigs, era +8 |
+| `props/bottles` | bottles, bar, kiosk | any | every club | 3898 | 460 | 0.68 · 0.33 · 0.08 | activities, gigs, era +9 |
 | `props/bowl-wood` | bowl, wood | any | every club | 1600 | 271 | 0.13 · 0.07 · 0.12 | homeStory |
-| `props/box` | box, carry, stock | any | every club | 2100 | 222 | 0.39 · 0.34 · 0.52 | HoodHost, PeopleWork, Screens +36 |
+| `props/box` | box, carry, stock | any | every club | 2100 | 222 | 0.39 · 0.34 · 0.52 | UiQa, HoodHost, PeopleWork +37 |
 | `props/broom` | broom | any | every club | 1599 | 170 | 0.42 · 1.2 · 0.56 | canon, hapoel-tel-aviv |
 | `props/cabinet-painted` | cabinet, painted | any | every club | 966 | 220 | 1 · 2.57 · 0.73 | **not named in code** |
 | `props/caged-lamp` | caged, lamp | any | every club | 2217 | 281 | 1.16 · 0.75 · 0.31 | **not named in code** |
@@ -189,7 +189,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `props/cleaner` | cleaner | any | every club | 1600 | 181 | 0.16 · 0.32 · 0.12 | home |
 | `props/clipboard` | clipboard | any | every club | 1600 | 150 | 0.23 · 0.04 · 0.34 | venue |
 | `props/clock` | clock | any | every club | 2107 | 256 | 0.32 · 0.32 · 0.05 | GlassShell, beats, callbackBeats +48 |
-| `props/coffee-table` | coffee, table | 1975–2002 | every club | 952 | 222 | 1.8 · 0.55 · 0.66 | worker-talks.gen, homeStory, scenes |
+| `props/coffee-table` | coffee, table | 1975–2002 | every club | 952 | 222 | 1.8 · 0.55 · 0.66 | where, worker-talks.gen, homeStory +1 |
 | `props/coffee-table-round` | coffee, table, round | 2003– | every club | 4044 | 286 | 1.3 · 0.49 · 1.3 | homeStory |
 | `props/covered-car` | covered, car | any | every club | 4577 | 395 | 1.79 · 1.41 · 4.35 | **not named in code** |
 | `props/crate` | crate, carry, kiosk | any | every club | 3900 | 241 | 0.51 · 0.25 · 0.41 | era, hallBowl, venue +2 |
@@ -210,7 +210,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `props/fluorescent` | fluorescent | any | every club | 2143 | 216 | 0.91 · 0.04 · 0.65 | **not named in code** |
 | `props/folding-stool` | folding, stool | any | every club | 1800 | 259 | 0.53 · 0.44 · 0.55 | district |
 | `props/food-cans` | food, cans | any | every club | 1348 | 219 | 0.14 · 0.08 · 0.05 | **not named in code** |
-| `props/frame` | frame | any | every club | 2100 | 135 | 0.59 · 0.84 · 0.02 | HoodHost, shop, shopSet +14 |
+| `props/frame` | frame | any | every club | 2100 | 135 | 0.59 · 0.84 · 0.02 | HoodHost, shop, shopSet +19 |
 | `props/frame-fancy` | frame, fancy | any | every club | 938 | 273 | 0.6 · 0.46 · 0.02 | home |
 | `props/frame-hanging` | frame, hanging | any | every club | 1602 | 295 | 0.75 · 0.5 · 0.03 | venue |
 | `props/frame-standing` | frame, standing | any | every club | 1600 | 224 | 0.1 · 0.27 · 0.22 | **not named in code** |
@@ -220,7 +220,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `props/hydrant` | hydrant | any | every club | 2914 | 498 | 0.87 · 0.8 · 0.32 | **not named in code** |
 | `props/jug` | jug | any | every club | 2100 | 114 | 0.27 · 0.21 · 0.17 | partizan-belgrade, local, home |
 | `props/kettle` | kettle | any | every club | 5432 | 287 | 0.32 · 0.3 · 0.25 | home |
-| `props/kitchen-table` | kitchen, table | any | every club | 600 | 185 | 2.41 · 0.96 · 1.14 | home, worker-talks.gen, home +4 |
+| `props/kitchen-table` | kitchen, table | any | every club | 600 | 185 | 2.41 · 0.96 · 1.14 | home, where, worker-talks.gen +5 |
 | `props/ladder` | ladder, painting, banner | any | every club | 2099 | 273 | 0.96 · 1.33 · 0.5 | routes, grown, youth +1 |
 | `props/laptop` | laptop | 2003– | every club | 2701 | 248 | 0.65 · 0.54 · 0.49 | home, side, routesB +1 |
 | `props/lemon` | lemon | any | every club | 1600 | 207 | 0.07 · 0.1 · 0.07 | home |
@@ -231,7 +231,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `props/metal-jug` | metal, jug | any | every club | 1599 | 221 | 0.2 · 0.29 · 0.2 | venue |
 | `props/metal-stool` | metal, stool | any | every club | 1800 | 252 | 0.35 · 0.88 · 0.35 | **not named in code** |
 | `props/microwave` | microwave | 1990– | every club | 1599 | 192 | 1.07 · 0.53 · 0.74 | home |
-| `props/mirror` | mirror | any | every club | 1799 | 149 | 0.49 · 0.74 · 0.03 | HoodHost, shop, shopSet +6 |
+| `props/mirror` | mirror | any | every club | 1799 | 149 | 0.49 · 0.74 · 0.03 | HoodHost, ShopFloor, browse +10 |
 | `props/modern-armchair` | modern, armchair | 2005– | every club | 3598 | 746 | 0.82 · 1.02 · 0.99 | **not named in code** |
 | `props/modern-coffee-table` | modern, coffee, table | any | every club | 1800 | 175 | 0.6 · 0.39 · 1.2 | **not named in code** |
 | `props/monobloc` | monobloc | any | every club | 2298 | 508 | 0.64 · 0.88 · 0.63 | streetSeats, venue |
@@ -302,7 +302,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `blender/rooms/flat-gr` | room, home, walls | any | ath | 12552 | 248 | 10.4 · 2.53 · 13.2 | home, roomKit |
 | `blender/rooms/flat-il` | room, home, walls | any | tlv | 12060 | 238 | 10.4 · 2.53 · 13.2 | home, roomKit |
 | `blender/rooms/home-flat` | room, home, walls | any | every club | 96940 | 959 | 10.98 · 2.98 · 13.48 | shopSet |
-| `blender/rooms/shop` | room, club shop | any | every club | 25668 | 479 | 12.68 · 3.47 · 14.84 | HoodHost, script, stage +14 |
+| `blender/rooms/shop` | room, club shop | any | every club | 25668 | 479 | 12.68 · 3.47 · 14.84 | UiQa, HoodHost, script +15 |
 | `blender/rooms/shop-fanlife` | room, club shop, shirts | any | every club | 100844 | 827 | 7.1 · 3.4 · 11.45 | shopSet |
 | `blender/rooms/tunnel` | stadium, tunnel, matchday, stand | any | every club | 4268 | 88 | 6.4 · 3.78 · 22 | HoodHost, soundScene, cards +15 |
 | `rush/models/home` | room, home, furniture | any | every club | 3436 | 285 | 8.99 · 2.64 · 6.09 | page, CityMap, HoodHost +166 |

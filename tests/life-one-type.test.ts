@@ -18,7 +18,7 @@ describe('one type through the whole game', () => {
   })
   it('holds a headline to the poster face against the site rules, in every language', () => {
     const css = readFileSync(join(ROOT, 'hood.module.css'), 'utf8')
-    expect(css).toMatch(/--lg-head: 'Karantina', 'Weekly Greek Caps'/)
+    expect(css).toMatch(/--lg-head: 'Life Latin Head', 'Weekly Greek Caps', 'Life Hebrew Head'/)
     expect(css).toMatch(/--mag-display: var\(--lg-head\)/)
     expect(css).toMatch(/\.lgRoot\.lgRoot :is\(h1, h2\) \{ font-family: var\(--lg-head\)/)
     expect(css).toMatch(/data-lang='he'\] \{ font-synthesis: none/)

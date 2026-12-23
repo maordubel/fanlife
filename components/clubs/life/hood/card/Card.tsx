@@ -12,6 +12,7 @@
  */
 import {useEffect, useRef, type CSSProperties, type ReactNode} from 'react'
 import type {CardKind} from '@/lib/life/hood/cards'
+import {langDir, screenLang} from '@/lib/life/hood/lang'
 import {onGlass} from '@/lib/life/hood/cards'
 import {useHoldLane, useLane, type LaneView} from './bus'
 import c from './card.module.css'
@@ -69,7 +70,7 @@ export function LgCard(p: CardProps) {
       </span>}
       {modal && <span className={c.scrim} aria-hidden="true" />}
       {p.kind === 'chapter' && <span className={c.flood} aria-hidden="true" />}
-      <div className={c.paper}>
+      <div className={c.paper} dir={langDir(screenLang())}>
         <i className={c.knit} aria-hidden="true" />
         <i className={c.grain} aria-hidden="true" />
         {p.onClose && <button type="button" className={c.close + ' min-h-tap'} aria-label={p.closeLabel ?? p.label} onClick={p.onClose}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>}
@@ -116,7 +117,7 @@ export function CardLane({reduced}: {reduced?: boolean}) {
   const stamp = list.find(x => x.card.kind === 'stamp')
   return (
     <>
-      <ol className={c.lane} aria-live="polite" data-life="hood-lane" data-reduced={!!reduced}>
+      <ol className={c.lane} dir={langDir(screenLang())} aria-live="polite" data-life="hood-lane" data-reduced={!!reduced}>
         {top.map(({card, phase}) => {
           const v = card.view
           if (v.t === 'banner') return <li key={card.id} className={c.banner} data-major={v.major} data-phase={phase}><b>{v.title}</b>{v.sub && <span>{v.sub}</span>}</li>

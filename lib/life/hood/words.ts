@@ -25,6 +25,8 @@ import {VENUE_WORDS} from './venue-words'
 import {BREAK_WORDS} from './break-words'
 import {CREW_WORDS} from './crew-words'
 import {BOARD_WORDS} from './acts/board-words'
+import {SPEECH_WORDS} from './speech/words'
+import {FLOOR_WORDS} from './floor-words'
 const EN = {
   // the play glass (playGlass.ts): a mission way played with an ability. No clock, and the weaker ending is only a different memory
   'hood.play.leave': 'Leave it', 'hood.play.n': '{n} of {of}', 'hood.play.end.clean': 'That is how it is done.', 'hood.play.end.part': 'Not quite. It will do.',
@@ -124,7 +126,7 @@ const EN = {
   'hood.ind.witness.heard-outside': 'You heard it from outside', 'hood.ind.witness.late': 'You got there late',
   'hood.stamp.done': 'Done', 'hood.stamp.missed': 'Missed it', 'hood.stamp.carried': 'Lived it', 'hood.stamp.let-go': 'Let go',
   'hood.miss.big': 'MISSED IT', 'hood.miss.kicker.big': 'You were not there', 'hood.miss.kicker.soft': 'Not this time', 'hood.miss.retry': 'Try again', 'hood.miss.carry': 'Carry on with what happened', 'hood.miss.carried': 'It happened like that. The story goes on.', 'hood.miss.label': 'The mission was missed',
-  'film.first-arrival.1': '“Look up. That’s ours.”', 'film.first-arrival.2': '“Now you know where you stand.”', 'film.on-the-shoulders.1': '“Hold on to my ears.”', 'film.on-the-shoulders.2': '“First one?” “Is it that obvious?”', 'film.on-the-shoulders.3': '“Welcome, little man.”', 'film.on-the-shoulders.4': '“You can let go. It works tomorrow too.”', 'film.on-the-shoulders.title': '{town} · the first time',
+  'film.first-arrival.1': '“Look up. That’s ours.”', 'film.first-arrival.2': '“Now you know where you stand.”',
   'hood.slip.kicker': 'At the kiosk', 'hood.slip.title': 'The slip', 'hood.slip.q': 'Question {n} of {all}', 'hood.slip.right': 'Right. +{n}', 'hood.slip.wrong': 'No. {answer}.', 'hood.slip.next': 'Next', 'hood.slip.count': 'Count it up',
   'hood.slip.done': '{right} of {all}', 'hood.slip.pocket': '{n} in your pocket. The rail is waiting.', 'hood.slip.nothing': 'Nothing today. Tomorrow there is a new slip.', 'hood.slip.close': 'Back to the street', 'hood.slip.deeper': 'Play the full trivia',
   'hood.kiosk.hello': '“What will it be?”', 'hood.kiosk.slip': 'Fill in the slip', 'hood.kiosk.rail': 'Look at the rail', 'hood.kiosk.on': 'Just talk',
@@ -335,7 +337,7 @@ const EN = {
   'hood.terrace.say.join': '“Here we go. Follow the drum.”', 'hood.terrace.say.losing': '“That side! They’re losing the beat!”',
   'hood.terrace.say.on-their-own': '“Hands down. Listen to them.”', 'hood.terrace.say.full': '“The whole end. You heard that.”',
   'hood.terrace.led': 'You led the end. They will remember the boy with the beat.', 'hood.terrace.sang': 'You sang with them. The song went on.',
-  'hood.pitch.title': 'The local pitch', 'hood.pitch.pass': 'Pass', 'hood.pitch.shoot': 'Shoot', 'hood.pitch.move': 'Move', 'hood.pitch.move.how': 'stick, or WASD', 'hood.pitch.first': 'Use Pass to find a teammate, or Shoot to aim at goal.', 'hood.terrace.first': 'Match the beat shown on screen.',
+  'hood.pitch.title': 'The local pitch', 'hood.pitch.pass': 'Pass', 'hood.pitch.shoot': 'Shoot', 'hood.pitch.move': 'Move', 'hood.pitch.move.how': 'stick, or WASD', 'hood.pitch.first': 'Use Pass to find a teammate, or Shoot to aim at goal.', 'hood.terrace.one': 'The stand as one', 'hood.terrace.first': 'Match the beat shown on screen.',
   'hood.pitch.passed': 'He gives it back. Take your time.',
   // Athens on one plan (rule life-athens-map)
   'city.quarter.ampelokipoi': 'Ampelokipoi',
@@ -426,7 +428,7 @@ const SIGNAL_WORDS: Record<string, string> = {
   'hood.report.sending': 'Sending…', 'hood.report.sent': 'Report saved. Claude will read it.', 'hood.report.failed': 'Not saved. Try again.',
 }
 export type HoodKey = keyof typeof EN
-export const HOOD_WORDS: Record<string, string> = {...EN, ...CREW_WORDS, ...ENTRY_WORDS.en, ...STREET_PEOPLE_WORDS, ...castBookWords(), ...dramaWords(), ...CAST_WORDS, ...HUD_WORDS, ...MAP_WORDS, ...REVEAL_WORDS, ...CINE_WORDS, ...CINEMA_WORDS, ...DRIVE_WORDS, ...GUIDE_WORDS, ...CITY_WORDS, ...VENUE_WORDS, ...FIRST_USE_WORDS, ...PLAYER_GUIDE_WORDS, ...SIGNAL_WORDS, ...BREAK_WORDS, ...BOARD_WORDS}
+export const HOOD_WORDS: Record<string, string> = {...EN, ...CREW_WORDS, ...FLOOR_WORDS, ...ENTRY_WORDS.en, ...STREET_PEOPLE_WORDS, ...castBookWords(), ...dramaWords(), ...CAST_WORDS, ...HUD_WORDS, ...MAP_WORDS, ...REVEAL_WORDS, ...CINE_WORDS, ...CINEMA_WORDS, ...DRIVE_WORDS, ...GUIDE_WORDS, ...CITY_WORDS, ...VENUE_WORDS, ...FIRST_USE_WORDS, ...PLAYER_GUIDE_WORDS, ...SIGNAL_WORDS, ...BREAK_WORDS, ...BOARD_WORDS, ...SPEECH_WORDS}
 
 /** words that arrive later (THE WORKER's conversations, loaded on its club only: story/drama/worker.ts) */
 export const addHoodWords = (w: Record<string, string>): void => { Object.assign(HOOD_WORDS, w) }

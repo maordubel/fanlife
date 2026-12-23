@@ -15,7 +15,7 @@ export function LeaveCard({w, leave, onStay}: {w: (k: string) => string; leave: 
       actions={<>
         <CardBtn quiet onClick={onStay} life="hood-leave-stay">{w('hood.shop.leave.stay')}</CardBtn>
         {ready
-          ? <a className={c.btn + ' min-h-tap'} data-primary="true" href={leave.href} rel="noopener noreferrer" data-life="hood-leave-go"><span>{go}</span></a>
+          ? <a className={c.btn + ' min-h-tap'} data-primary="true" href={leave.href} {...(arch ? {} : {target: '_blank', onClick: () => window.setTimeout(onStay, 0)})} rel="noopener noreferrer" data-life="hood-leave-go"><span>{go}</span></a>
           : <CardBtn disabled life="hood-leave-go">{go}</CardBtn>}
       </>}>
       <p>{leave.saved === false ? w('hood.shop.leave.unsaved') : w(arch ? 'hood.shop.leave.archive.sub' : 'hood.shop.leave.sub')}</p>

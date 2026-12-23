@@ -1,5 +1,6 @@
 'use client'
 /** LIFE · the game — the kiosk's slip: three sourced questions about the club, pocket money for each right one (`lib/life/hood/slip.ts`). */
+import {langDir, screenLang} from '@/lib/life/hood/lang'
 import {useState} from 'react'
 import {SLIP_PAY, slipPay, type SlipQuestion} from '@/lib/life/hood/slip'
 import {Icon} from './Icons'
@@ -21,7 +22,7 @@ export function Slip({w, slip, triviaHref, onPaid, onClose}: {w: W; slip: SlipQu
     if (next.length === slip.length) onPaid(slipPay(slip, next).pay)
   }
   return (
-    <section className={css.lgScreen + ' ' + css.lgSlip} data-solid="true" aria-label={w('hood.slip.title')} data-life="hood-slip">
+    <section className={css.lgScreen + ' ' + css.lgSlip} dir={langDir(screenLang())} data-solid="true" aria-label={w('hood.slip.title')} data-life="hood-slip">
       <div className={css.lgBar}><span className={css.lgBrandMark}>{w('hood.brand')}</span><button type="button" className={css.lgIconBtn} aria-label={w('hood.close')} onClick={onClose}><Icon n="close" /></button></div>
       <div className={css.lgSlipPaper}>
         <p className={css.lgKicker}>{w('hood.slip.kicker')}</p>
