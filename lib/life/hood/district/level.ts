@@ -312,7 +312,11 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
       for(let r=0.4;r<=12;r+=0.4) for(let i=0;i<16;i++){ const x=q.x+Math.cos(i*Math.PI/8)*r, z=q.z+Math.sin(i*Math.PI/8)*r
         if(!onRoad(d,x,z,0.25)&&!inWall(d.buildings,at(x,z,0.42))&&!inLot(x,z)&&Math.hypot(x-k.x,z-k.z)>1.7&&!crowd(x,z,0.6)&&openGround(city,x,z)) return here({...q,x,z}) }
       return here(q) }
-    city.standers=city.standers.map(s=>s.sit||s.work?here(land(s)):stand(s)); city.pickups=city.pickups.map(land)
+    // the story's people first: each keeps his own solid body (a hidden stander at his very spot: hood/level.ts), and the
+    // strangers find room round them
+    const was=city.hood?.people??[], folk=was.map(stand), own=(s:V&{hidden?:boolean})=>s.hidden ? was.findIndex(p=>Math.hypot(p.x-s.x,p.z-s.z)<0.01) : -1
+    if(city.hood) city.hood={...city.hood, people: folk}
+    city.standers=city.standers.map(s=>{ const i=own(s); return i>=0 ? {...s,x:folk[i]!.x,z:folk[i]!.z} : s.sit||s.work ? here(land(s)) : stand(s) }); city.pickups=city.pickups.map(land)
     // he steps out of his front door onto the pavement, never onto the asphalt (owner's report, 19.12.2026: "located in the
     // middle of the road, not a good spot")
     city.start=standSpot(city,city.start.x,city.start.z)
@@ -323,7 +327,6 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
       if(bad.length){ placeShelters(d,shelterOk,bad)
         const room=d.rooms.find(r=>r.id==='bus'), now=d.bus.shelters!
         if(room) bad.forEach(i=>{ if(Math.hypot(room.door.x-was[i]!.x,room.door.z-was[i]!.z)<0.01) room.door={...room.door,x:now[i]!.x,z:now[i]!.z} }) } }
-    if(city.hood) city.hood={...city.hood, people: city.hood.people.map(stand)}
   }
   // the cafés' terraces and the beach (owner, 19.12.2026): seated people where the sim lets a body stand, the furniture
   // under them drawn from the same list (look/district.ts)

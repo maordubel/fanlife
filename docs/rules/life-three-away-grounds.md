@@ -2,7 +2,7 @@
 
 Owner, 22.12.2026: build three grounds that serve all the clubs, one in the style of a quarter's ground, one in the style of the big national bowl, one in the style of an away match in Europe. All of them are away grounds or neutral ones, as at a cup final. The stand is the visiting supporters' stand. Give each its own experience and put them into the script and the plot with thought.
 
-(State on 23.12.2026: the choice of ground and the plan are in the code; the three grounds themselves are not in the game yet.)
+(State on 23.12.2026: the choice of ground and the plan are in the code; the three grounds and their build scripts come in a later change.)
 
 ## Which ground
 
