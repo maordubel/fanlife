@@ -19,12 +19,14 @@ type W = (k: string, extra?: Record<string, string>) => string
 export type GlassControl = {id: string; label: string; hold?: boolean; value: number | null; /** on the glass for everyone, not only when he plays with buttons */ thumb?: boolean; keys?: string}
 const BUTTONS_KEY = 'fanlife.life.acts.buttons.v1'
 
-export function GlassShell({w, act, stage, flow, hud, cue, teach, onCommand, band, streak = 0, outcome, canRetry, reduced = false, playfield, tapLabel, onTap, onRetry, onContinue, onLeave, hint, controls, onControl}: {
+export function GlassShell({w, act, stage, flow, hud, cue, teach, onCommand, band, streak = 0, outcome, canRetry, reduced = false, playfield, tapLabel, onTap, onRetry, onContinue, onLeave, hint, line, controls, onControl}: {
   w: W; act: ActId; stage?: ActStage; flow: ReturnType<typeof useActFlow>; hud: ShellHud; cue: Cue
   /** the line is worth reading now (the first ball, his turn, a choice); else the picture is left alone */
   teach: boolean
   onCommand: (n: number) => void; band?: [number, number]; streak?: number; outcome: ShellOutcome | null; canRetry: boolean; reduced?: boolean
   playfield: ReactNode; tapLabel: string; onTap: () => void; onRetry: () => void; onContinue: () => void; onLeave: () => void; hint?: string | null
+  /** the entry film's words: one short line on each cut, never read out and never twice */
+  line?: string | null
   controls: readonly GlassControl[]; onControl: (id: string, on: boolean, cancelled?: boolean) => void
 }) {
   const {phase} = flow, beat = phase === 'count' ? countBeat(flow.countT) : null
@@ -71,6 +73,7 @@ export function GlassShell({w, act, stage, flow, hud, cue, teach, onCommand, ban
         </div>
       )}
 
+      {phase === 'intro' && line && <p key={line} className={css.cut} data-read="" data-life="act-cut" aria-hidden="true"><span>{line}</span></p>}
       {phase === 'intro' && (
         <div className={css.intro} data-read="">
           {stage && <p className={css.where} data-life="act-where" data-set={stage.set}><PinIcon />{w(stage.label)}</p>}

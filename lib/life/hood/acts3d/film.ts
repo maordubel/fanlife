@@ -77,6 +77,17 @@ export function entryOf(s: Act3dState): FilmShot[] {
   }
 }
 
+/** the tempo of the owner's track under each act (beats a minute, measured from the recordings, 23.12.2026) */
+export const TEMPO: Readonly<Partial<Record<MusicTrack, number>>> = {
+  'cobblestone-pursuit': 136, 'cobblestones-and-saltwater': 109.25, 'street-match-point': 126, 'maps-of-copper-and-clay': 100, 'steps-to-the-terrace': 109.25, hustle: 120,
+}
+
+/** the entry as it is shown: every cut lands on a beat of the act's own track */
+export function entryFilm(act: string, s: Act3dState): FilmShot[] {
+  const bpm = TEMPO[SCORE[act] ?? 'hustle'] ?? 120, beat = 60 / bpm
+  return entryOf(s).map(x => ({...x, s: Math.max(2, Math.round(x.s / beat)) * beat}))
+}
+
 /** the picture after the last touch: how well it went (`good`: at least two stars) decides which way it moves */
 export function exitOf(s: Act3dState, hero: L3, good: boolean): FilmShot[] {
   const at = (u: number, y: number, v: number) => near(hero, v3(u, y, v))
@@ -92,6 +103,8 @@ export function exitOf(s: Act3dState, hero: L3, good: boolean): FilmShot[] {
     : [shot(8, [at(-1.1, 1.75, -2.2), at(0, 1.4, 2), 46], [at(-1.7, 1.9, -4.6), at(0, 1.5, 4), 46])]
   // the crates hide his face: from the side, the stack still standing and the stall behind it
   if (s.kind === 'carry' && good) return [shot(7, [at(2.5, 1.35, -1.9), at(-0.2, 1.4, 0.5), 50], [at(3, 1.55, -0.4), at(-0.2, 1.45, 0.6), 50])]
+  // the bus stands at the kerb beside him: the lens stays on the road side of it
+  if (s.kind === 'run' && good) return [shot(7, [at(0.1, 1.05, 3.2), at(0, 1.4, 0), 48], [at(-1.2, 1.35, 4.1), at(0.1, 1.45, 0), 46])]
   // the street: round in front of him when he made it (his face is the picture), away from his back when he did not
   return good
     ? [shot(7, [at(1.9, 1.05, 3.1), at(0, 1.4, 0), 46], [at(-0.6, 1.3, 3.7), at(0, 1.4, 0), 44])]

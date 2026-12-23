@@ -42,6 +42,8 @@
 @keyframes pop { from { transform: scale(1.7); } }
 @keyframes beat { 50% { transform: scale(1.18); } }
 .balls, .pips { display: flex; gap: 6px; align-items: center; }
+/* ten balls still leave the two corners alone */
+.balls:has(> :nth-child(8)), .pips:has(> :nth-child(8)) { gap: 3px; zoom: .74; }
 .balls i { inline-size: 20px; block-size: 20px; border-radius: 50%; border: 2.5px solid var(--lg-cream); opacity: .6; position: relative; }
 .balls i[data-now='true'] { opacity: 1; box-shadow: 0 0 0 3px color-mix(in srgb, var(--lg-cream) 30%, transparent); }
 .balls i[data-m='in'] { opacity: 1; background: var(--lg-accent); border-color: var(--lg-accent); animation: pop .4s var(--spring) both; }
@@ -91,6 +93,11 @@
 .count span { font: 400 clamp(9rem, 52vw, 18rem)/1 var(--lg-head); text-transform: uppercase; text-shadow: 0 8px 0 var(--lg-navy); animation: count .72s var(--spring) both; }
 .count[data-beat='go'] span { color: var(--lg-accent); }
 @keyframes count { 0% { transform: scale(2.2); opacity: 0; } 25% { transform: none; opacity: 1; } 78% { opacity: 1; } 100% { transform: scale(.8); opacity: 0; } }
+
+/* the entry film's line: a strip of printed paper that lands with the cut and then stands dead still (the studio's VOX rule: one idea a shot) */
+.cut { position: absolute; inset-inline: var(--pad); inset-block-start: calc(var(--lg-safe-t, 0px) + 9vh); margin: 0; pointer-events: none; }
+.cut span { display: inline-block; max-inline-size: 100%; padding: .1em .38em .14em; background: var(--lg-cream); color: var(--lg-navy); font: 400 clamp(2rem, 10.5vw, 4.2rem)/1 var(--lg-head); text-transform: uppercase; text-wrap: balance; transform: rotate(-2deg); animation: cutIn .32s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes cutIn { from { transform: rotate(-2deg) scale(1.35); opacity: 0; filter: blur(8px); } }
 
 /* ── before and after: the poster's words on the picture ── */
 .intro, .result { position: absolute; inset-inline: 0; inset-block-end: 0; max-block-size: 100%; overflow-y: auto; touch-action: pan-y; display: grid; gap: 12px; padding: 20px 20px calc(var(--lg-safe-b, 0px) + 18px); animation: rise .45s var(--spring) both; }

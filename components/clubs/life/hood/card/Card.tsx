@@ -61,7 +61,7 @@ export function LgCard(p: CardProps) {
     return () => window.removeEventListener('keydown', esc)
   }, [modal]) // eslint-disable-line react-hooks/exhaustive-deps
   return (
-    <section ref={box} className={c.wrap + (p.className ? ' ' + p.className : '')} data-kind={p.kind} data-wide={p.wide || undefined} data-tone={p.tone ?? 'note'} data-leaving={!!p.leaving} data-plate={!!p.plate}
+    <section ref={box} data-read="" className={c.wrap + (p.className ? ' ' + p.className : '')} data-kind={p.kind} data-wide={p.wide || undefined} data-tone={p.tone ?? 'note'} data-leaving={!!p.leaving} data-plate={!!p.plate}
       role={p.role ?? (modal ? 'dialog' : 'group')} aria-modal={modal || undefined} aria-label={p.label} data-life={p.life ?? `hood-card-${p.kind}`} style={p.style}>
       {p.plate && <span className={c.plate} aria-hidden="true">
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -90,7 +90,7 @@ export function CardBtn({primary, quiet, onClick, children, life, disabled, out,
       onPointerDown={e => { const el = e.currentTarget; el.dataset.press = 'true'; window.setTimeout(() => { el.dataset.press = 'false' }, 110) }}
       onClick={onClick}>
       <span>{children}</span>
-      {primary && <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>}
+      {primary && <svg data-arrow="" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>}
     </button>
   )
 }

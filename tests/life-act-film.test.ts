@@ -1,7 +1,11 @@
 import {describe, expect, it} from 'vitest'
 import {readFileSync} from 'node:fs'
 import {IN_WORLD, def3d, newAct3d} from '@/lib/life/hood/acts3d'
-import {airOf, CUT, entryOf, exitOf, filmCam, filmLength, trackOf} from '@/lib/life/hood/acts3d/film'
+import {airOf, CUT, entryFilm, entryOf, TEMPO, exitOf, filmCam, filmLength, trackOf} from '@/lib/life/hood/acts3d/film'
+import {ACTS3D_WORDS} from '@/lib/life/hood/acts3d/words'
+import {FILED_ACTS} from '@/lib/life/hood/cinema/families'
+import he from '@/lib/life/hood/i18n/he.json'
+import el from '@/lib/life/hood/i18n/el.json'
 import {MUSIC_TRACKS} from '@/lib/life/hood/music'
 import {SFX} from '@/lib/life/hood/sfx'
 
@@ -22,5 +26,21 @@ describe('every act in the street is a film (docs/rules/life-every-act-is-a-film
     const f = entryOf(newAct3d('last-bus' as never, {seed: 3})), n = filmLength(f)
     expect(filmCam(f, 0)?.i).toBe(0); expect(filmCam(f, n - 0.01)?.i).toBe(f.length - 1); expect(filmCam(f, n)).toBeNull()
     expect(filmCam(f, 0)?.cam.rate).toBe(CUT); expect(filmCam(f, n + 60, true)?.i).toBe(f.length - 1)
+  })
+})
+
+describe('the entry film goes through the house crew (rule life-use-our-tools)', () => {
+  const ids = IN_WORLD
+  it('every cut lands on a beat of the track that plays, and carries one short line in every language', () => {
+    for (const id of ids) {
+      const f = entryFilm(id, newAct3d(id, {seed: 7})); if (!f.length) continue
+      const track = trackOf(id); expect(track, id).toBeTruthy()
+      const beat = 60 / TEMPO[track!]!
+      f.forEach((x, i) => {
+        expect(Math.abs(x.s / beat - Math.round(x.s / beat)), `${id} ${i}`).toBeLessThan(1e-6)
+        for (const words of [ACTS3D_WORDS, he, el] as Record<string, string>[]) { const l = words[`story.act.${id}.cut.${i + 1}`]; expect(l, `${id} cut ${i + 1}`).toBeTruthy(); expect(l!.length).toBeLessThanOrEqual(28) }
+      })
+      expect(FILED_ACTS, `${id} belongs to a family of the cinema layer`).toContain(id)
+    }
   })
 })

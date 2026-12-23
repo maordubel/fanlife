@@ -11,6 +11,7 @@
  * drawn page (rule two-logos: that badge only there).
  */
 import {useEffect, useRef, useState} from 'react'
+import {BODY, HEAD} from './type'
 import {END_CARD_INK} from '@/lib/life/hood/endCardInk'
 import type {EndCard as Model} from '@/lib/life/hood/story/ending'
 import css from './hood.module.css'
@@ -49,7 +50,9 @@ export async function paintEndCard(o: {format: Format; line: string; ask: string
   // the stub: a paper slip, its top edge torn, as tall as what is written on it, in the middle of the picture
   const m = Math.round(w * 0.08), pad = m + 56, width = w - pad * 2
   const big = o.format === 'story' ? 76 : 62, lh = o.format === 'story' ? 96 : 78
-  ctx.font = `600 ${big}px Georgia, serif`
+  // a canvas does not wait for a face: ask for it with the very words
+  await Promise.all([document.fonts?.load(`700 ${big}px Karantina`, o.line + o.ask), document.fonts?.load(`500 38px Heebo`, o.kicker)]).catch(() => null)
+  ctx.font = `700 ${big}px ${HEAD}`
   const said = lines(ctx, o.line, width).slice(0, 6), facts = [o.date, o.result, o.club].filter((x): x is string => !!x)
   const height = 90 + 60 + said.length * lh + 30 + facts.length * 52 + 230
   const top = Math.round((h - height) / 2), bottom = top + height
@@ -59,18 +62,18 @@ export async function paintEndCard(o: {format: Format; line: string; ask: string
   // the perforation across the foot of the stub
   ctx.fillStyle = ink; for (let x = m + 14; x < w - m; x += 28) { ctx.beginPath(); ctx.arc(x, bottom - 150, 4, 0, Math.PI * 2); ctx.fill() }
   ctx.restore()
-  ctx.fillStyle = accent; ctx.font = `700 34px system-ui, sans-serif`; ctx.fillText(o.kicker.toUpperCase(), pad, top + 90)
-  ctx.fillStyle = ink; ctx.font = `600 ${big}px Georgia, serif`
+  ctx.fillStyle = accent; ctx.font = `700 34px ${BODY}`; ctx.fillText(o.kicker.toUpperCase(), pad, top + 90)
+  ctx.fillStyle = ink; ctx.font = `700 ${big}px ${HEAD}`
   let y = top + 90 + 60 + big * 0.8
   for (const l of said) { ctx.fillText(l, pad, y); y += lh }
   // the night, as the archive records it, and the club
-  ctx.font = `500 38px system-ui, sans-serif`; y += 10
+  ctx.font = `500 38px ${BODY}`; y += 10
   for (const l of facts) { ctx.fillText(l, pad, y); y += 52 }
   // the question, stamped
   ctx.save(); ctx.translate(pad, bottom - 50); ctx.rotate(-0.04); ctx.strokeStyle = accent; ctx.lineWidth = 5
-  ctx.font = `800 ${o.format === 'story' ? 72 : 60}px system-ui, sans-serif`; const qw = ctx.measureText(o.ask).width
+  ctx.font = `700 ${o.format === 'story' ? 84 : 70}px ${HEAD}`; const qw = ctx.measureText(o.ask).width
   ctx.strokeRect(-18, -66, qw + 36, 88); ctx.fillStyle = accent; ctx.fillText(o.ask, 0, 0); ctx.restore()
-  ctx.fillStyle = paper; ctx.font = `700 30px system-ui, sans-serif`; ctx.fillText(o.brand, m, h - Math.round(m * 0.9))
+  ctx.fillStyle = paper; ctx.font = `700 30px ${BODY}`; ctx.fillText(o.brand, m, h - Math.round(m * 0.9))
   return await new Promise(r => c.toBlob(b => r(b), 'image/png'))
 }
 

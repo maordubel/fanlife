@@ -22,7 +22,7 @@ export const ACTS3D_WORDS: Record<string, string> = {
   // the shell's intro for an act in the street: its kicker, and each act's goal in six words or fewer
   'story.act3d.ui.kicker': 'In the street',
   'story.act3d.do.penalty-wall': 'Draw the ball to the lit squares', 'story.act3d.do.tile-flick': 'Stop the ball on the chalk',
-  'story.act3d.do.first-touch': 'Draw the shot. Beat the keeper', 'story.act3d.do.shirt-rescue': 'Carry the crates without dropping one',
+  'story.act3d.do.first-touch': 'Draw the pass in front of his run', 'story.act3d.do.shirt-rescue': 'Carry the crates without dropping one',
   'story.act3d.do.last-bus': 'Run. Catch the bus before it goes', 'story.act3d.do.four-journeys': 'Run. Catch the bus before it goes',
   'story.act3d.do.banner-crew': 'Raise it over the whole end', 'story.act3d.do.terrace-echo': 'Lead the end. Three parts, one song',
 
@@ -106,6 +106,17 @@ export const ACTS3D_WORDS: Record<string, string> = {
   'story.act3d.call.loud': 'Louder!',
   'story.act3d.call.mixed': 'Again',
   'story.act3d.call.up': 'It’s up!',
+  // the entry film's lines: one on each cut (film.ts)
+  'story.act.last-bus.cut.1': 'The last one tonight', 'story.act.last-bus.cut.2': 'Run',
+  'story.act.four-journeys.cut.1': 'It won’t wait', 'story.act.four-journeys.cut.2': 'It’s a long road',
+  'story.act.street-football.cut.1': 'Nobody gets past him', 'story.act.street-football.cut.2': 'Until today',
+  'story.act.penalty-wall.cut.1': 'One wall', 'story.act.penalty-wall.cut.2': 'One ball',
+  'story.act.tile-flick.cut.1': 'Not too hard', 'story.act.tile-flick.cut.2': 'Not too soft',
+  'story.act.first-touch.cut.1': 'He wants it', 'story.act.first-touch.cut.2': 'Put it on his foot',
+  'story.act.shirt-rescue.cut.1': 'Don’t drop one', 'story.act.shirt-rescue.cut.2': 'All the way there',
+  'story.act.banner-crew.cut.1': 'Don’t let go', 'story.act.banner-crew.cut.2': 'The whole end is waiting',
+  'story.act.terrace-echo.cut.1': 'Somebody has to start', 'story.act.terrace-echo.cut.2': 'You',
+  'story.act.gate-flare.cut.1': 'He checks everyone', 'story.act.gate-flare.cut.2': 'One flare', 'story.act.gate-flare.cut.3': 'Where does it go?',
   'story.act.gate-flare.title': 'Through the gate',
   'story.act.gate-flare.how': 'Pick where it goes. Then hold your breath while they search you.',
   'story.act.gate-flare.verb': 'Hide',

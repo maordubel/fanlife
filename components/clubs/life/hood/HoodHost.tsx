@@ -1740,9 +1740,11 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     // the match cut: from the gate to the tunnel's mouth, the walkway a step ahead
     const at = gateLanding(sp); run.sim.x = at.x; run.sim.z = at.z; run.sim.heading = at.heading; run.sim.vx = 0; run.sim.vz = 0
   }
+  /** an act played in the street has its own entry and exit film (acts3d/film.ts): the family's cut would be a second one (rule life-direction-craft) */
+  const inWorldRef = useRef(false); inWorldRef.current = !!world
   /** an act is over: what it left lands on the life (its flags, the grade, a keep when it makes one); the street goes on */
   const actDone = useCallback((r: ActResult) => {
-    if (cinemaAct.current) { cinemaRef.current?.push(actCut(cinemaAct.current, 'out')); cinemaAct.current = null }
+    if (cinemaAct.current) { if (!inWorldRef.current) cinemaRef.current?.push(actCut(cinemaAct.current, 'out')); cinemaAct.current = null }
     const pl = playRef.current, id = pl.plan?.split('/')[0] ?? actMission.current
     setAct(null)
     // the flare: in, and his mate remembers it; found, and the match goes on without him (MISSED IT, story/miss.ts)
@@ -2752,7 +2754,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     cn.push(stageCut(stageNow, w))
   }, [stageNow, screen, w, ready])
   // a mini-game opens: its family's cut (families.ts)
-  useEffect(() => { if (playAct && cinemaAct.current !== playAct) { cinemaAct.current = playAct; cinemaRef.current?.push(actCut(playAct, 'in')) } }, [playAct])
+  useEffect(() => { if (playAct && cinemaAct.current !== playAct) { cinemaAct.current = playAct; if (!world) cinemaRef.current?.push(actCut(playAct, 'in')) } }, [playAct, world])
   // a painted Flow plate first, else THE WORKER's universal room or street (Tel Aviv's own streets only for Tel Aviv)
   // the town this club's pictures were painted for, and the people of that part of the world (rule life-flow-art)
   const flowTown = CLUB_TOWN[club.id] ?? null, folk = flowTown ? TOWN_PEOPLE[flowTown] : null

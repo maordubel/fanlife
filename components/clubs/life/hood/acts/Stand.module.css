@@ -1,10 +1,10 @@
-.stand{isolation:isolate;position:relative;width:100%;height:min(100dvh,980px);overflow:hidden;background:var(--lg-navy);color:var(--lg-cream);font:700 16px/1.12 system-ui;direction:ltr;user-select:none;touch-action:none}
+.stand{isolation:isolate;position:relative;width:100%;height:min(100dvh,980px);overflow:hidden;background:var(--lg-navy);color:var(--lg-cream);font:700 16px/1.12 var(--lg-body);direction:ltr;user-select:none;touch-action:none}
 .stand canvas{position:absolute;inset:0;width:100%;height:100%;outline:none}
 .stand header,.stand footer,.score{position:absolute;left:0;right:0;pointer-events:none;text-shadow:0 2px 6px var(--lg-navy)}
 .stand header,.stand header div+div,.stand footer div,.score div{display:flex;align-items:center;gap:8px}
 .stand header{top:0;justify-content:space-between;padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 60px max(16px,env(safe-area-inset-left));background:linear-gradient(var(--lg-navy),transparent)}
 .stand small{font-size:11px;letter-spacing:.11em}
-.stand strong{display:block;font:italic 900 clamp(22px,3.8vw,42px)/1.1 Arial,sans-serif;letter-spacing:-.03em;text-transform:uppercase}
+.stand strong{display:block;font:italic 900 clamp(22px,3.8vw,42px)/1.1 var(--lg-head);letter-spacing:-.03em;text-transform:uppercase}
 .stand button{color:inherit;background:color-mix(in srgb,var(--lg-navy) 83%,transparent);pointer-events:auto;font:inherit;border:1px solid color-mix(in srgb,currentColor 40%,transparent);min-height:48px;min-width:48px;border-radius:26px;cursor:pointer}
 .stand footer{text-align:center;bottom:0;padding:52px 10px max(12px,env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--lg-navy))}
 .stand footer div,.score div{justify-content:center}
@@ -27,9 +27,9 @@
 .score b{display:inline-block;font-variant-numeric:tabular-nums}
 .stand footer:has(.pads){padding:0 max(14px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));background:none}
 .stand .pads{justify-content:space-between}
-.stand .pads button{font:italic 900 20px Arial;text-transform:uppercase;min-width:106px;box-shadow:0 4px 12px color-mix(in srgb,var(--lg-navy) 45%,transparent);border:1px solid color-mix(in srgb,var(--lg-cream) 60%,transparent);border-radius:16px;padding:8px 14px}
+.stand .pads button{font:italic 900 20px var(--lg-head);text-transform:uppercase;min-width:106px;box-shadow:0 4px 12px color-mix(in srgb,var(--lg-navy) 45%,transparent);border:1px solid color-mix(in srgb,var(--lg-cream) 60%,transparent);border-radius:16px;padding:8px 14px}
 .stand .pads button:first-child{background:var(--team);color:var(--on-team)}
-.stand .pads small{display:block;color:inherit;background:none;padding:2px 0 0;font:700 10px system-ui;letter-spacing:0;text-transform:none}
+.stand .pads small{display:block;color:inherit;background:none;padding:2px 0 0;font:700 10px var(--lg-body);letter-spacing:0;text-transform:none}
 @media(min-width:1000px){.stand .pads{max-width:980px;margin:auto}.stand .pads button{min-width:145px;min-height:72px}}
 @media(max-width:480px){.stand footer button{font-size:14px;padding-inline:10px}.stand header strong{font-size:18px}.stand header div+div{gap:5px}.stand .tally{font-size:14px}}
 @media(prefers-reduced-motion:no-preference){.score b{animation:land .16s ease-out}.score span[data-lit=now]{transform:translateY(-2px);box-shadow:0 3px var(--team)}}

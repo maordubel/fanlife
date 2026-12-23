@@ -37,5 +37,5 @@ const PATH: Record<IconName, ReactNode> = {
 }
 
 export function Icon({n, label}: {n: IconName; label?: string}) {
-  return <svg viewBox="0 0 24 24" aria-hidden={label ? undefined : true} role={label ? 'img' : undefined} aria-label={label} focusable="false">{PATH[n]}</svg>
+  return <svg viewBox="0 0 24 24" data-arrow={n === 'chevron' || n === 'back' ? '' : undefined} aria-hidden={label ? undefined : true} role={label ? 'img' : undefined} aria-label={label} focusable="false">{PATH[n]}</svg>
 }

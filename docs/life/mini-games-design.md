@@ -47,6 +47,8 @@ The song each game is directed to, and the film it is. The songs are references 
 | Loading the bus (wave 6) | "The Magnificent Seven", Elmer Bernstein | the crew gathers | one insert for each thing that goes in; the late friend arrives in the wing mirror | to be chosen in the wave |
 | The short cut through the market (wave 6) | "Lust for Life", Iggy Pop | the convoy | map, wheel, face, map; faster with every wrong turn | to be chosen in the wave |
 
+Each entry is cut on the beat of the track in the last column (`TEMPO` in `film.ts`), and each shot carries one short line that lands with the cut (`story.act.<id>.cut.<n>`). The opening and closing cuts of the cinema layer stay for the games that are not played in the street.
+
 ## The sets
 
 Built in Blender in this repository (`scripts/life/blender/games`), light baked in, one draw call each: the end, the gate, the yard, the drum, the flag, the flare, and the crowd in three ages. Everything else comes from the index (`docs/life/models.md`).
