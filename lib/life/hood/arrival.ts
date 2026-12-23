@@ -35,5 +35,5 @@ export function arrivalDue(o: {place: PlaceId | null; flags: Readonly<Record<str
   return ARRIVAL_COVERED.has(o.open.id) ? 'mark' : 'film'
 }
 
-/** the film a new life opens on, for every club (owner, 23.12.2026): the run to the noise, in his own street (film.ts → FIRST_RUN). It shows neither a goal nor a result */
-export const openingFilm = (_club: string): 'first-run' => 'first-run'
+/** the film a new life opens on, for every club (owner, 23.12.2026): the first time at the ground with his father (firstTime.ts → FIRST_TIME). It shows neither a goal nor a result */
+export const openingFilm = (_club: string): 'first-time' => 'first-time'

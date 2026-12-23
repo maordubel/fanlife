@@ -58,10 +58,12 @@ export function ShopFloor(p: ShopFloorProps) {
   const [line, setLine] = useState<{id: number; shop: ShopId; text: string} | null>(null), lineId = useRef(0)
   useEffect(() => { if (!line) return; const t = window.setTimeout(() => setLine(null), OPEN.voiceMs); return () => window.clearTimeout(t) }, [line])
   // the keeper: one visit's memory (what he has said, what went back, whether anything was bought) and how often he has been here
+  /** the picture was built again under an open visit (another quality): what is in his hands is put into it again */
+  const [rebuilt, setRebuilt] = useState(0)
   const visit = useRef({said: new Set<string>(), backs: 0, bought: false}), visits = useRef<Record<ShopId, number>>({club: 0, fanlife: 0})
   const keeper = useCallback((s: ShopId, e: KeeperEvent) => { const l = keeperSays(s, e, visit.current.said); if (l) { visit.current.said.add(l.key); setLine({id: ++lineId.current, shop: s, text: pr.current.w(l.key, l.extra)}) } }, [])
   const nearRef = useRef<Placed | null>(null), shopRef = useRef<ShopId | null>(null), tag = useRef<HTMLDivElement | null>(null), goingRef = useRef(going); goingRef.current = going
-  const drag = useRef<{id: number; x: number} | null>(null), spinRef = useRef(0), greeted = useRef<Partial<Record<ShopId, number>>>({}), bagUntil = useRef(0)
+  const drag = useRef<{id: number; x: number} | null>(null), spinRef = useRef(0), greeted = useRef<Partial<Record<ShopId, number>>>({}), bagUntil = useRef(0), bagOf = useRef<ShopId | null>(null)
   const send = useCallback((e: FloorEvent) => { const n = step(fr.current, e); fr.current = n; setFloor(n) }, [])
   const goods = useMemo<readonly RealGood[]>(() => p.things?.goods ?? [], [p.things])
 
@@ -74,11 +76,11 @@ export function ShopFloor(p: ShopFloorProps) {
 
   /* each frame: which shop, which thing, where its tag stands */
   useEffect(() => {
-    let raf = 0, n = 0, filled: unknown = null, last: Stage | null = null
+    let raf = 0, n = 0, filled: unknown = null, last: Stage | null = pr.current.stage()
     const tick = () => {
       raf = requestAnimationFrame(tick); n++
       const q = pr.current, st = q.stage(), s = q.at(); if (!st?.shopping || !s) return
-      if (filled !== placedRef.current || last !== st) { filled = placedRef.current; last = st; for (const id of ['club', 'fanlife'] as const) st.shopping.fill(id, placedRef.current[id]) }
+      if (filled !== placedRef.current || last !== st) { if (last !== st) { setRebuilt(v => v + 1); if (bagUntil.current && bagOf.current) st.shopping.bag(bagOf.current) } filled = placedRef.current; last = st; for (const id of ['club', 'fanlife'] as const) st.shopping.fill(id, placedRef.current[id]) }
       const id = (['club', 'fanlife'] as const).find(k => inShop(q === pr.current ? q.plans[k] : plans[k], s.x, s.z)) ?? null
       if (id !== shopRef.current) { const was = shopRef.current; shopRef.current = id; setShop(id)
         if (id) { q.cue('bell'); visit.current = {said: new Set(), backs: 0, bought: false}; const now = performance.now(), again = visits.current[id]++ > 0
@@ -103,9 +105,9 @@ export function ShopFloor(p: ShopFloorProps) {
   const hand = floor.hand ? goodOf(floor.hand.key) : null, handSlot = floor.hand ? placed[shop ?? 'club'].find(x => x.slot.id === floor.hand!.slot)?.slot ?? null : null
   const firstBag = shop ? floor.bags[shop][0] : undefined, lead = hand ?? (firstBag ? goodOf(firstBag) : null)
   const mode = floor.view === 'hand' || floor.view === 'details' ? 'hand' : floor.view === 'mirror' ? 'mirror' : floor.view === 'counter' || floor.view === 'paid' || floor.view === 'terminal' ? 'counter' : lead ? 'arm' : null
-  useEffect(() => { const s = p.stage()?.shopping; if (!s) return; s.goods.club?.empty(shop === 'club' ? emptied(floor) : []); s.goods.fanlife?.empty(shop === 'fanlife' ? emptied(floor) : []) }, [floor, shop, p.playing]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { const s = p.stage()?.shopping; if (!s) return; s.goods.club?.empty(shop === 'club' ? emptied(floor) : []); s.goods.fanlife?.empty(shop === 'fanlife' ? emptied(floor) : []) }, [floor, shop, p.playing, rebuilt]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { const s = p.stage()?.shopping; if (!s) return
-    s.set(shop && mode ? {shop, mode, good: floor.view === 'terminal' ? null : lead, slot: mode === 'hand' && handSlot ? {x: handSlot.x, z: handSlot.z, face: handSlot.face} : null, spin, wear: mode === 'mirror' ? wear : null, paid: floor.view === 'paid'} : null) }, [shop, mode, lead?.key, handSlot, spin, wear, floor.view]) // eslint-disable-line react-hooks/exhaustive-deps
+    s.set(shop && mode ? {shop, mode, good: floor.view === 'terminal' ? null : lead, slot: mode === 'hand' && handSlot ? {x: handSlot.x, z: handSlot.z, face: handSlot.face} : null, spin, wear: mode === 'mirror' ? wear : null, paid: floor.view === 'paid'} : null) }, [shop, mode, lead?.key, handSlot, spin, wear, floor.view, rebuilt]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (floor.view !== 'mirror' || lead?.item?.type !== 'shirt') { setWear(null); return } let on = true
     void loadKitWear(p.things, lead.item.kit.year, {main: p.skin.p, second: p.skin.s}).then(k => { if (on) setWear(k) }); return () => { on = false } }, [floor.view, lead?.key]) // eslint-disable-line react-hooks/exhaustive-deps
   const busy = floor.view !== 'floor'
@@ -123,7 +125,7 @@ export function ShopFloor(p: ShopFloorProps) {
   const back = () => { const b = floorBack(fr.current.view); if (b === 'put-back') putBack(); else if (b === 'leave-till') leaveTill(); else if (b === 'close') close() }
   p.api.current = {facing: () => nearRef.current, use: take, busy: () => fr.current.view !== 'floor', open: (s, v) => { if (shopRef.current === s) send({t: v}) }, back, walkCancelled: () => { goingRef.current = null; setGoing(null) }}
   // the street session is over: the hands and the paper bag go with the visit that held them
-  useEffect(() => () => { const s = pr.current.stage()?.shopping; s?.set(null); s?.bag(null) }, [])
+  useEffect(() => () => { const s = pr.current.stage()?.shopping; s?.set(null); s?.bag(null); pr.current.onWalk(null) }, [])
 
   /* keys: Escape steps back, the arrows turn it */
   useEffect(() => { if (!busy || p.covered) return; const k = (e: KeyboardEvent) => {
@@ -139,7 +141,7 @@ export function ShopFloor(p: ShopFloorProps) {
   const store = shop ? (shop === 'club' ? club : fan) : null, keys = shop ? [...floor.bags[shop], ...(hand?.item && !hand.item.owned && !floor.bags[shop].includes(hand.key) ? [hand.key] : [])] : []
   const bill = store ? checkout(keys, store) : null
   const pay = () => { if (!shop || !bill?.ok) return; const b = bill; if (!p.onPay(shop, keys)) return; p.cue('coin'); setSold({shop, items: b.items, total: b.total, after: b.after}); fr.current = {...fr.current, hand: null}; send({t: 'paid', shop}); window.setTimeout(() => p.cue('page'), 700) }
-  function leaveTill() { const s = shopRef.current; if (s) { pr.current.stage()?.shopping?.bag(s); bagUntil.current = performance.now() + 90e3; visit.current.bought = true; keeper(s, {t: 'leave', bought: true}) } p.cue('pickup'); setSold(null); send({t: 'close'}) }
+  function leaveTill() { const s = shopRef.current; if (s) { pr.current.stage()?.shopping?.bag(s); bagOf.current = s; bagUntil.current = performance.now() + 90e3; visit.current.bought = true; keeper(s, {t: 'leave', bought: true}) } p.cue('pickup'); setSold(null); send({t: 'close'}) }
   const drop = (k: string) => { if (fr.current.hand?.key === k) { fr.current = {...fr.current, hand: null}; setFloor(fr.current) } send({t: 'drop', key: k}); p.cue('pickup') }
 
   if (p.covered) return null

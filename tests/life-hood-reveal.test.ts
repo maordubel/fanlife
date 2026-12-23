@@ -154,7 +154,7 @@ describe('every reveal is a moment', () => {
 describe('the first match follows the screenplay', () => {
   it('on his father\'s shoulders, and on the first walk up to the ground, the boy wears no scarf the life has not given him', () => {
     // a film that does not say is played as the life has it (stage.ts): these never put a scarf on him themselves
-    for (const id of ['first-run', 'first-arrival', 'cold-open'] as FilmId[]) for (const f of frames(id)) expect(f.scarf, id).not.toBe(true)
+    for (const id of ['first-time', 'first-arrival', 'cold-open'] as FilmId[]) for (const f of frames(id)) expect(f.scarf, id).not.toBe(true)
     // and the life at the first match has none: the scarf is the first-noise chapter's, which comes after
     expect(worldShows(newLife(), {wearing: true, cards: 0}).hero.scarf).toBe(false)
   })

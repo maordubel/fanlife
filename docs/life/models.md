@@ -12,14 +12,14 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `assets/cast/father` | father | any | every club | 45488 | 2194 |  | HoodHost, characters, chapter2007founding +17 |
 | `assets/cast/father_heavy` | father, heavy | any | every club | 43704 | 2089 |  | cine, castWear, human +6 |
 | `assets/cast/girl` | girl | any | every club | 46776 | 1738 |  | human, kit, life +2 |
-| `assets/cast/grandfather` | grandfather | any | every club | 40454 | 2443 |  | flowArtSpec, cine, castWear +5 |
+| `assets/cast/grandfather` | grandfather | any | every club | 40454 | 2443 |  | flowArtSpec, cine, castWear +6 |
 | `assets/cast/grandmother` | grandmother | any | every club | 41026 | 2106 |  | human, kit, life |
 | `assets/cast/look-fan-man-00s` | fan, man, supporter, crowd, terrace | 2000–2009 | every club | 31904 | 1413 |  | looks, terracePeople |
 | `assets/cast/look-fan-man-20s` | fan, man, supporter, crowd, terrace | 2020– | every club | 29422 | 1245 |  | looks, terracePeople |
 | `assets/cast/look-fan-man-80s` | fan, man, supporter, crowd, terrace | 1978–1989 | every club | 30848 | 1345 |  | looks, terracePeople |
 | `assets/cast/look-fan-older-00s` | fan, older, supporter, crowd, terrace | 2000–2009 | every club | 28755 | 1807 |  | looks, terracePeople |
 | `assets/cast/look-fan-older-20s` | fan, older, supporter, crowd, terrace | 2020– | every club | 30857 | 1555 |  | looks, terracePeople |
-| `assets/cast/look-fan-older-80s` | fan, older, supporter, crowd, terrace | 1978–1989 | every club | 27415 | 1881 |  | looks, terracePeople |
+| `assets/cast/look-fan-older-80s` | fan, older, supporter, crowd, terrace | 1978–1989 | every club | 27415 | 1881 |  | looks, terracePeople, stage |
 | `assets/cast/look-fan-teen-00s` | fan, teen, supporter, crowd, terrace | 2000–2009 | every club | 28846 | 1439 |  | looks, terracePeople |
 | `assets/cast/look-fan-teen-20s` | fan, teen, supporter, crowd, terrace | 2020– | every club | 29662 | 1341 |  | looks, terracePeople |
 | `assets/cast/look-fan-teen-80s` | fan, teen, supporter, crowd, terrace | 1978–1989 | every club | 29662 | 1388 |  | looks, terracePeople |

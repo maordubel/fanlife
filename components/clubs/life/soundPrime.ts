@@ -5,8 +5,8 @@ import {LifeSound} from './sound'
  * LIFE · the sound of the opening. A browser gives sound only to a tap, and the last tap before the opening film is
  * "start a new life" on the entry screen. The sound is opened there, inside that tap, and waits here for the game.
  */
-/** the opening film's own track (film.ts says the same: tests/life-first-run.test.ts) */
-export const OPENING_TRACK: MusicTrack = 'against-the-concrete-wall'
+/** the opening film's own track (film.ts says the same: tests/life-first-time.test.ts) */
+export const OPENING_TRACK: MusicTrack = 'steps-to-the-terrace'
 let waiting: LifeSound | null = null
 export function primeSound() {
   try { waiting?.close(); waiting = new LifeSound(); waiting.prime(OPENING_TRACK) } catch { waiting = null }

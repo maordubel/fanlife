@@ -272,10 +272,11 @@ export function terraceSeason(c: StandCtx) {
     bowlGeo.setIndex(ids);bowlGeo.computeVertexNormals();bowlGeo.computeBoundingSphere()
     const walls=new T.Mesh(bowlGeo,bank);walls.userData.noMirror=true;root.add(walls)
   }
+  // Closed above: a lens that looks up saw its rim, and the other sky behind it (23.12.2026).
   // Fade from the floodlit dust over the ground into the blue hour. Only inside the gate.
-  const skyGeo=keep(new T.CylinderGeometry(171,171,168,48,1,true))
+  const skyGeo=keep(new T.CylinderGeometry(171,171,168,48,1))
   const skyMat=keep(new T.ShaderMaterial({side:T.BackSide,depthWrite:false,
-    vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    vertexShader:'varying vec2 v;void main(){v=vec2(uv.x,position.y/168.+.5);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
     fragmentShader:`varying vec2 v;void main(){
       float y=v.y-.185;
       vec3 col=mix(vec3(.82,.44,.37),vec3(.18,.22,.39),smoothstep(.0,.18,y));
@@ -674,7 +675,7 @@ export function terraceSeason(c: StandCtx) {
       clock.value=time;roar.value=c.reduced?0:energy
       pulse.value.set(0,0,0)
       if(signal&&!c.reduced&&signal.section>=0&&signal.section<=2)pulse.value.setComponent(signal.section,signal.level*Math.exp(-Math.max(0,performance.now()/1000-signal.time)*2.1))
-      if(people&&c.eye)people.update(c.eye)
+      if(people&&c.eye){people.update(c.eye,c.hide?.() ?? null);c.peopled?.(!people.up?0:old&&!real?1:2)}
       if(c.reduced&&!rebuild)return
       for(const m of flags){
         const {dir,w,base}=m.userData

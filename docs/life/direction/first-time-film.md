@@ -54,3 +54,10 @@ N1 את המשחק אני כמעט לא זוכר. · N2 לא ידעתי שאבא
 
 Contacts: palms on his own ears (essential, hair hides the gap); Dad's fist stops 3 cm from his mouth, seen from below; the lift
 is framed on the boy's face only; hands on ankles are one fixed pose; in the hair the fists sink behind the hairline.
+
+## Where the film as built differs from the script
+- Shot 1 is under the open sky at the mouth of the way in, not in a dark passage: Hapoel's old tunnel is where the
+  measured ground has it, and Athens has none.
+- Shot 2 is two men's backs, near enough to fill a phone. No pitch is seen until shot 10.
+- Shot 13 is not a card of its own: the screen that asks his name follows on the last shot.
+- Every touch happens by itself after a few seconds; a save made while the film plays keeps the spot he wakes at.
