@@ -46,11 +46,11 @@ export function kitLamps(poles: THREE.InstancedMesh, x: KitCtx): Promise<boolean
     if (!kit || !g || dead(poles)) return false
     const mat = x.keep(kitMaterial(kit.atlas)), near = x.keep(footed(g).translate(0, -3.25, 0)), parent = poles.parent
     if (!parent) { poles.geometry = near; poles.material = mat; poles.computeBoundingSphere(); return true }
-    // the near lamps are the Blender lamp (lod0 on a desk, lod1 on a phone); down the street they stay the drawn pole they
+    // the near lamps are the Blender lamp (lod0); down the street they stay the drawn pole they
     // were (32 / 24 triangles, its own material), in cells that change over as the trees do (look/district.ts
     // cityDetail, `userData.lod`: 160 m on a desk, 90 on a phone): never cut, as the single pole mesh never was, one
     // draw per cell on the lens at a time
-    // a phone's cells are twice as wide: its draws are the scarcer, and its near lamp (lod1) is only 18 triangles over the pole
+    // a phone's cells are twice as wide: its draws are the scarcer, and its near lamp is 62 triangles over the pole
     const cells = new Map<string, number[]>(), m = new THREE.Matrix4(), span = x.lite ? 384 : 192
     for (let i = 0; i < poles.count; i++) { poles.getMatrixAt(i, m); const k = Math.floor(m.elements[12]! / span) + ':' + Math.floor(m.elements[14]! / span); const c = cells.get(k); if (c) c.push(i); else cells.set(k, [i]) }
     for (const idx of cells.values()) {

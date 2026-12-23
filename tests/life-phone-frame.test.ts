@@ -8,7 +8,7 @@
 import {describe, expect, it} from 'vitest'
 import {readFileSync} from 'node:fs'
 import * as THREE from 'three'
-import {DOLL_TO, NAMED_NEARER} from '@/lib/life/rush-render/human/human'
+import {bodyOrder, DOLL_TO, humanOf, NAMED_FURTHER} from '@/lib/life/rush-render/human/human'
 import {footed} from '@/lib/life/rush-render/look/kitDress'
 import {FAR_BODY, FAR_BODY_H, farBodies, farBodyGeometry} from '@/lib/life/rush-render/human/farBody'
 import {SKIN_TIER} from '@/lib/life/rush-render/human/skinTier'
@@ -50,8 +50,36 @@ describe('a far person is the far body: one packed draw', () => {
     pool.begin(); pool.end(); expect(pool.mesh.count).toBe(0) // nobody far: no draw at all (three skips a count of 0)
     pool.dispose()
   })
-  it('somebody of the story keeps his own body and clothes to the far end of his street', () => {
-    expect(SKIN_TIER.lite.enter - NAMED_NEARER).toBeGreaterThanOrEqual(40); expect(src('lib/life/rush-render/human/human.ts')).toContain('rank === 1 ? (x.lite ? NAMED_NEARER : -2) : 0)')
+  it('somebody of the story keeps his own body and clothes to the far end of his street, and costs no more for it', () => {
+    expect(SKIN_TIER.lite.enter + NAMED_FURTHER).toBeGreaterThanOrEqual(40)
+    const troupe = createTroupe({max: 8, lite: true}), scene = new THREE.Scene(); scene.add(troupe.shadows, troupe.far)
+    const box = () => { const g = new THREE.Group(); g.add(new THREE.Mesh(new THREE.BoxGeometry(0.4, 1.7, 0.3), new THREE.MeshBasicMaterial())); return g }
+    const man = (z: number, rank: number, body = true) => { const f = troupe.make('father', {top: '#2a2d36', height: 1.76, rank, seed: z + 99}, box); f.position.set(0, 0, z); scene.add(f)
+      const h = humanOf(f)!; if (body) { h.model = new THREE.Group() as never; h.lod = new THREE.Group() as never } return h }
+    const hero = man(-3, 0), near = man(-6, 1), mid = man(-16, 1), far = man(-38, 1), behind = man(15, 1), passer = man(-30, 2), late = man(-17, 1, false)
+    const crowd = Array.from({length: 12}, (_, k) => man(-18 - k * 0.1, 1))
+    const cam = new THREE.PerspectiveCamera(50, 0.5, 0.1, 200); cam.position.set(0, 1.6, 0); cam.updateMatrixWorld(true); scene.updateMatrixWorld(true)
+    for (const h of crowd) h.root.visible = false
+    troupe.update(cam.position, null, undefined, cam)
+    expect(far.skinned).toBe(true); expect(passer.skinned).toBe(false)
+    expect([near.model!.visible, near.lod!.visible]).toEqual([true, false])                 // close: himself
+    for (const h of [mid, far]) expect([h.model!.visible, h.lod!.visible]).toEqual([false, true]) // further: his light body
+    expect([behind.model!.visible, behind.lod!.visible]).toEqual([false, false])            // behind the lens: nothing
+    expect(late.farOn).toBe(true); expect(late.classic?.visible ?? false).toBe(false)         // his body is not here yet: never the doll
+    // a dozen people of the story never take the player's own body
+    for (const h of crowd) h.root.visible = true
+    troupe.update(cam.position, null, undefined, cam)
+    expect(hero.skinned).toBe(true); expect(near.skinned).toBe(true)
+    expect([bodyOrder(-1, false), bodyOrder(5, false), bodyOrder(29, true), bodyOrder(13, false)]).toEqual([-1, 5, DOLL_TO + 0.029, 13]) // the order of dressing
+    for (const h of [hero, near, mid, far, behind, passer, ...crowd]) { h.model = null as never; h.lod = null as never }
+    troupe.dispose()
+  })
+  it('a far person keeps the trousers, skin and hair he has up close', () => {
+    const pool = farBodies(2), c = new THREE.Color('#fff'), a = pool.mesh.geometry.getAttribute('aWear'), look = {pants: '#ff0000', skin: '#00ff00', hair: '#0000ff'}
+    pool.begin(); pool.put('a', 0, 0, 30, 0, 1.76, c, look); pool.put('b', 1, 0, 30, 0, 1.76, c); pool.end()
+    expect([a.getX(0), a.getY(0), a.getZ(0)]).toEqual([0xff0000, 0x00ff00, 0x0000ff])
+    expect(a.getX(1)).toBeGreaterThan(0); expect(a.getY(1)).toBeGreaterThan(0)
+    pool.dispose()
   })
   it('a lamp stands on its foot', () => {
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([0, 0.62, 0, 0, 0.8, 0, 0, 6.1, 0]), 3))

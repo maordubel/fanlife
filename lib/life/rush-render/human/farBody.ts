@@ -61,25 +61,30 @@ export const TINT_VERTEX = `vColor = vec3(1.0);
     vColor.xyz = mix(vColor.xyz, vColor.xyz * instanceColor.xyz, aTint);
     #endif`
 
-/** no two far people in the same trousers, skin and hair: picked by the person's own number. Skin comes in three tones, the rest in four */
-const pick = (list: readonly string[], n: number) => Array.from({length: 4}, (_, i) => { const c = new THREE.Color(list[Math.min(list.length - 1, i % n)]!); return `vec3(${c.r.toFixed(4)}, ${c.g.toFixed(4)}, ${c.b.toFixed(4)})` })
-const choose = (v: string[], at: string) => `(${at} < .25 ? ${v[0]} : ${at} < .5 ? ${v[1]} : ${at} < .75 ? ${v[2]} : ${v[3]})`
+/** what a far person wears besides his top: the colours he has up close (hex) */
+export type FarLook = {pants?: string; skin?: string; hair?: string}
+const pc = new THREE.Color()
+/** a colour in one float for the shader: the square roots of its linear parts, eight bits each */
+export const packColour = (hex: string) => { pc.set(hex); const b = (v: number) => Math.round(Math.sqrt(Math.max(0, Math.min(1, v))) * 255); return b(pc.r) * 65536 + b(pc.g) * 256 + b(pc.b) }
+/** his own colours; for what he was not given, one of the street's by his number, so no two stand in the same trousers */
+const wearOf = (l: FarLook | undefined, id: number): [number, number, number] => {
+  const of = (list: readonly string[], n: number, k: number) => list[Math.floor(((n * k) % 1) * 997) % list.length]!
+  return [packColour(l?.pants ?? of(PANTS.slice(0, 4), id, 1)), packColour(l?.skin ?? of(SKIN_TONES.slice(0, 3), id, 7.31)), packColour(l?.hair ?? of(HAIR.slice(0, 4), id, 13.7))] }
 
 /** a plain lit material for the far body (the crowd keeps its own, which also relights). `aStep` = phase of his step, its
- *  reach, his own number: his legs and arms swing with the ground he covers, and stop when he stops */
+ *  reach, his own number; `aWear` = his trousers, skin and hair, packed: his legs and arms swing with the ground he covers, and stop when he stops */
 export function farBodyMaterial(): THREE.MeshStandardMaterial {
   const m = new THREE.MeshStandardMaterial({vertexColors: true, roughness: 0.82})
   m.onBeforeCompile = sh => {
-    sh.vertexShader = 'attribute float aTint, aPart; attribute vec2 aSwing; attribute vec3 aStep;\n' + sh.vertexShader
+    sh.vertexShader = 'attribute float aTint, aPart; attribute vec2 aSwing; attribute vec3 aStep, aWear;\nvec3 farHex(float v) { vec3 c = vec3(floor(v / 65536.), floor(mod(v, 65536.) / 256.), mod(v, 256.)) / 255.; return c * c; }\n' + sh.vertexShader
       .replace('#include <color_vertex>', `${TINT_VERTEX}
-    { float n = aStep.z, n2 = fract(n * 7.31), n3 = fract(n * 13.7);
-      if (aPart > .5 && aPart < 1.5) vColor.rgb = ${choose(pick(PANTS, 4), 'n')};
-      else if (aPart > 1.5 && aPart < 2.5) vColor.rgb = ${choose(pick(SKIN_TONES, 3), 'n2')};
-      else if (aPart > 2.5 && aPart < 3.5) vColor.rgb = ${choose(pick(HAIR, 4), 'n3')}; }`)
+    if (aPart > .5 && aPart < 1.5) vColor.rgb = farHex(aWear.x);
+    else if (aPart > 1.5 && aPart < 2.5) vColor.rgb = farHex(aWear.y);
+    else if (aPart > 2.5 && aPart < 3.5) vColor.rgb = farHex(aWear.z);`)
       .replace('#include <begin_vertex>', `#include <begin_vertex>
     { float w = aSwing.x * aStep.y * sin(aStep.x); transformed.z += max(0., aSwing.y - position.y) * w; transformed.y += abs(w) * .06; }`)
   }
-  m.customProgramCacheKey = () => 'life-far-body-2'
+  m.customProgramCacheKey = () => 'life-far-body-3'
   return m
 }
 
@@ -98,28 +103,30 @@ export function farBodies(cap: number, geo: THREE.BufferGeometry = farBodyGeomet
   im.setColorAt(0, new THREE.Color('#ffffff'))
   const owner: unknown[] = new Array(Math.max(1, cap)).fill(null), tone: (THREE.Color | null)[] = new Array(Math.max(1, cap)).fill(null), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), p3 = new THREE.Vector3(), s3 = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0)
   const step = new THREE.InstancedBufferAttribute(new Float32Array(Math.max(1, cap) * 3), 3); step.setUsage(THREE.DynamicDrawUsage); im.geometry.setAttribute('aStep', step)
+  const wear = new THREE.InstancedBufferAttribute(new Float32Array(Math.max(1, cap) * 3), 3); wear.setUsage(THREE.DynamicDrawUsage); im.geometry.setAttribute('aWear', wear)
   /** how each of them walks: where he was, how far into his stride, how wide it is now, his number */
-  const gait = new Map<unknown, {x: number; z: number; ph: number; w: number; id: number}>()
+  const gait = new Map<unknown, {x: number; z: number; ph: number; w: number; id: number; look?: FarLook; wear: [number, number, number]}>()
   let n = 0, dirty = false
   return {
     mesh: im,
     begin() { n = 0; dirty = false },
     /** false when the pool is full (the caller draws him its own way) */
-    put(who: unknown, x: number, y: number, z: number, yaw: number, height: number, top: THREE.Color): boolean {
+    put(who: unknown, x: number, y: number, z: number, yaw: number, height: number, top: THREE.Color, look?: FarLook): boolean {
       if (n >= cap) return false
       const k = height / FAR_BODY_H
       im.setMatrixAt(n, m4.compose(p3.set(x, y, z), q.setFromAxisAngle(up, yaw), s3.set(k, k, k)))
       if (owner[n] !== who || tone[n] !== top) { owner[n] = who; tone[n] = top; im.setColorAt(n, top); dirty = true }
       let g = gait.get(who)
-      if (!g) { g = {x, z, ph: gait.size * 2.4, w: 0, id: (gait.size * 0.618034 + 0.13) % 1}; gait.set(who, g) }
+      if (!g) { const id = (gait.size * 0.618034 + 0.13) % 1; g = {x, z, ph: gait.size * 2.4, w: 0, id, look, wear: wearOf(look, id)}; gait.set(who, g) }
+      if (g.look !== look) { g.look = look; g.wear = wearOf(look, g.id) }
       const d = Math.hypot(x - g.x, z - g.z), went = d > 0.001 && d < 0.5; g.x = x; g.z = z
       if (went) g.ph = (g.ph + d * STRIDE) % (Math.PI * 2)
       g.w += ((went ? REACH : 0) - g.w) * 0.12
-      step.setXYZ(n, g.ph, g.w, g.id)
+      step.setXYZ(n, g.ph, g.w, g.id); wear.setXYZ(n, g.wear[0], g.wear[1], g.wear[2])
       n++
       return true
     },
-    end() { im.count = n; im.instanceMatrix.needsUpdate = true; step.needsUpdate = true; if (dirty && im.instanceColor) im.instanceColor.needsUpdate = true },
+    end() { im.count = n; im.instanceMatrix.needsUpdate = true; step.needsUpdate = wear.needsUpdate = true; if (dirty && im.instanceColor) im.instanceColor.needsUpdate = true },
     get count() { return n },
     dispose() { im.removeFromParent(); im.dispose() },
   }
