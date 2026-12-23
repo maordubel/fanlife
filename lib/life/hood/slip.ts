@@ -8,6 +8,8 @@
  * shirt hangs in his cupboard. One slip a day of the STORY (never a wall-clock timer: rule, no wait mechanics).
  * The same day deals the same slip: no dice.
  */
+import {archiveShown} from './i18n/archive'
+
 export type QuizThing = {id: string; prompt: string; answer: string; wrong: string[]; /** the latest decade the question is about */ decade: number; knownBy?: number; family?: string; facts?: string[]; difficulty?: number; explain: string}
 export type SlipQuestion = {id: string; prompt: string; options: string[]; right: number; explain: string}
 
@@ -39,7 +41,7 @@ export function slipOf(quiz: readonly QuizThing[] | null | undefined, year: numb
   }
   return picks.map(q => {
     const options = [q.answer, ...q.wrong.slice(0, 3)].sort((a, b) => hash(key + q.id + a) - hash(key + q.id + b) || (a < b ? -1 : 1))
-    return {id: q.id, prompt: q.prompt, options, right: options.indexOf(q.answer), explain: q.explain}
+    return archiveShown({id: q.id, prompt: q.prompt, options, right: options.indexOf(q.answer), explain: q.explain})
   })
 }
 /** what a filled slip pays */
