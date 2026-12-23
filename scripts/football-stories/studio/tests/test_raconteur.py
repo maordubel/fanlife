@@ -132,6 +132,9 @@ class TheArchiveOnScreen(unittest.TestCase):
         self.assertIn(f'viewBox="{AP.SHIRT_BOX}"', svg)
         self.assertNotIn('translate(70 318)', svg)    # no shorts
         self.assertNotIn('translate(336 128)', svg)   # no socks (docs/rules/club-shirt-only.md)
+        worn = AP.shirt_svg('panathinaikos', 'fka-k-348537')   # a checked shirt: the garment's own picture, whole and alone
+        self.assertIn('data-worn="shot"', worn); self.assertNotIn('data-worn="drawing"', worn); self.assertNotIn('translate(70 318)', worn)
+        import xml.dom.minidom; xml.dom.minidom.parseString(worn)
 
     def test_the_devices_ease_in_and_never_overshoot(self):
         """Rule 142: an entrance eases out and stops — no back, elastic or bounce ease on either prop."""

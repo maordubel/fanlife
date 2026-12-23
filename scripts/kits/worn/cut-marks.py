@@ -9,9 +9,10 @@ R = os.path.dirname(os.path.abspath(__file__)) + '/../../../'
 OWN, OUT = R + 'brand/source/kits/hapoel-owner/', R + 'public/kits/worn/own/'
 os.makedirs(OUT, exist_ok=True)
 
-def cut(name, src, box, how='white', lo=90, hi=185, big=5, clear=False, erase=()):
+def cut(name, src, box, how='white', lo=90, hi=185, big=5, clear=False, erase=(), turn=0):
     f = glob.glob(OWN + src + '-*.webp')[0] if src[0] == 's' and len(src) == 3 else R + 'public/' + src
     im = Image.open(f).convert('RGBA'); W, H = im.size
+    if turn: im = im.rotate(turn, Image.BICUBIC, center=((box[0] + box[2]) / 2 * W, (box[1] + box[3]) / 2 * H))
     im = im.crop([round(box[0] * W), round(box[1] * H), round(box[2] * W), round(box[3] * H)]); g = Image.new('RGBA', im.size, (0, 0, 0, 255)) if how == 'white' else Image.new('RGBA', im.size, (255, 255, 255, 255)); g.alpha_composite(im)
     k = max(1, min(big, round(620 / im.width))); g = g.resize((g.width * k, g.height * k), Image.LANCZOS); a = np.asarray(g).astype(float)
     if how == 'patch': out = g
@@ -70,6 +71,9 @@ man = Image.open(R + 'public/kits/marks/sponsor-opap.webp').convert('RGBA'); man
 word = Image.open(OUT + 'opap-word.webp'); word = word.resize((330, round(330 * word.height / word.width)), Image.LANCZOS)
 o = Image.new('RGBA', (330, man.height + 24 + word.height), (255, 255, 255, 0)); o.paste(man, (0, 0)); ww = np.asarray(word).copy(); ww[:round(word.height * .1), :, 3] = 0; o.paste(Image.fromarray(ww), (0, man.height + 24)); o.save(OUT + 'opap-2011.webp', quality=92); os.remove(OUT + 'opap-word.webp'); print('opap-2011', o.size)
 
+cut('africa-israel', 'kits/vp-2008-home.webp', [.393, .326, .592, .53], lo=120, hi=200, clear=True); cut('keter-latin', 'kits/vp-2011-home-europe.webp', [.405, .418, .62, .515], lo=100, hi=165, clear=True, turn=-1.4)
+cut('fujitsu-2013', 'kits/vp-2014-home.webp', [.405, .377, .598, .497], lo=100, hi=180, clear=True)
+cut('kappa-word', 'kits/vp-2014-home.webp', [.322, .299, .422, .336], lo=95, hi=170); cut('macron-word', 'kits/vp-2018-home.webp', [.328, .247, .446, .288], lo=120, hi=200)
 cut('macron-man', 'kits/fka-2020-21-home.webp', [.348, .228, .416, .316], lo=120, hi=200)
 # the shamrock as it was sewn before the full roundel came back: with ΠΑΟ over it, and in a ring (read off the 1979/80 and 1991/92 shirts)
 from PIL import ImageDraw, ImageFont
@@ -97,3 +101,11 @@ d.rounded_rectangle([6, 182, W2 - 7, H2 - 7], 17, outline=0, width=5)
 o = Image.new('RGBA', (W2, H2), (255, 255, 255, 0)); o.putalpha(m); o.save(OUT + 'citroen-bx.webp', quality=92)
 # VISA, 1982 to 1987: the lettering of the band, in a slanted heavy face
 f = ImageFont.truetype('/usr/share/fonts/truetype/liberation/LiberationSans-BoldItalic.ttf', 260); b = f.getbbox('VISA', stroke_width=7); m = Image.new('L', (b[2] - b[0], b[3] - b[1])); ImageDraw.Draw(m).text((-b[0], -b[1]), 'VISA', fill=255, font=f, stroke_width=7, stroke_fill=255); o = Image.new('RGBA', m.size, (255, 255, 255, 0)); o.putalpha(m); o.save(OUT + 'visa.webp', quality=92)
+
+# the double chevron over the name, 1984/85: the same panel, set again from the sharp photograph (public/kits/panathinaikos/fka-1984-85-home.webp)
+W2, H2 = 1100, 482; m = Image.new('L', (W2, H2)); d = ImageDraw.Draw(m); d.rounded_rectangle([372, 0, 728, 300], 34, fill=255); d.rounded_rectangle([0, 214, W2 - 1, H2 - 1], 34, fill=255)
+for box in ([372, 0, 728, 300], [0, 214, W2 - 1, H2 - 1]): d.rounded_rectangle([box[0] + 14, box[1] + 14, box[2] - 14, box[3] - 14], 24, outline=0, width=6)
+d.rectangle([393, 200, 707, 250], fill=255)
+for y in (42, 122): d.polygon([(550, y), (652, y + 142), (550, y + 58), (448, y + 142)], fill=0)
+word_('CITROËN', (40, 262, 1060, 448), 1)
+o = Image.new('RGBA', (W2, H2), (255, 255, 255, 0)); o.putalpha(m); o.save(OUT + 'citroen-1984.webp', quality=92)

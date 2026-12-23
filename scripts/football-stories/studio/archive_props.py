@@ -74,6 +74,10 @@ def shirt_svg(club_id: str, kit_id: str) -> str | None:
         svg = p.read_text(encoding='utf-8')
     except OSError:
         return None
+    # a shirt checked against its original carries its garment's own picture over the drawing (scripts/kits/worn/cards.mjs): that is the shirt
+    under, shot = svg.find('<g data-worn="drawing"'), svg.rfind('<image data-worn="shot"')
+    if 0 < under < shot:
+        svg = svg[:under] + svg[shot:]
     # shorts and socks are the drawing's last groups (kit-render.js: kitSVG) — cut them, or their edges show at the box's rim
     cut = min((i for i in (svg.find('<g transform="translate(70 318)">'), svg.find('<g transform="translate(336 128)">')) if i > 0), default=-1)
     if cut > 0:
