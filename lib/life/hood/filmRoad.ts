@@ -11,7 +11,7 @@ import {hoodWay} from './way'
  */
 export type FilmRoad = {from: {x: number; z: number}; to: {x: number; z: number}; side: {x: number; z: number}; length: number}
 /** the least a run needs, the most it uses, and how far from the point it may start (metres) */
-export const ROAD_MIN = 16, ROAD_MAX = 34, ROAD_REACH = 26
+export const ROAD_MIN = 23, ROAD_MAX = 34, ROAD_REACH = 26
 /** half the width two people running need */
 const HALF = 0.75
 /** what must be open behind the first step: the lens that waits behind them stands there, never in somebody's room */

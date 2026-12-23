@@ -6,6 +6,7 @@ import {NARRATOR_WORDS} from '@/lib/life/hood/story/narrator-words'
 import {existsSync, readFileSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
 import * as THREE from 'three'
+import {OPENING_TRACK} from '@/components/clubs/life/soundPrime'
 import {FILMS, FIRST_RUN_LENGTH, RUN_PACE, filmFrame, filmLength, filmScore} from '@/lib/life/hood/film'
 import {ROAD_MIN, filmRoad} from '@/lib/life/hood/filmRoad'
 import {filmPose} from '@/lib/life/rush-render/filmPose'
@@ -47,6 +48,7 @@ describe('the opening film', () => {
   it('says its two lines in words that exist', () => { for (const k of ['story.narr.first-run.1', 'story.narr.first-run.2']) { expect(film.shots.some(s => s.fx?.say === k), k).toBe(true)
     // in every language, and never with a number in it: the film promises no score, minute or result
     for (const said of [NARRATOR_WORDS[k as keyof typeof NARRATOR_WORDS], ...['he', 'el'].map(l => JSON.parse(readFileSync(`lib/life/hood/i18n/${l}.json`, 'utf8'))[k])]) { expect(said, k).toBeTruthy(); expect(said, k).not.toMatch(/\d/) } } })
+  it('has its music from the tap that starts the life', () => { expect(OPENING_TRACK).toBe(filmScore('first-run')!.track); expect(ROAD_MIN).toBeGreaterThanOrEqual(FIRST_RUN_LENGTH) })
   it('fits the road it is given', () => { expect(FIRST_RUN_LENGTH).toBeGreaterThan(0); expect(RUN_PACE).toBeGreaterThan(3); expect(hoodWord('cinema.flash.back')).not.toBe('cinema.flash.back') })
 })
 

@@ -64,7 +64,7 @@ export function terracePeople(o: {lite: boolean; uniforms: {hero: {value: T.Vect
   const lastAt = new T.Vector3(1e9, 0, 0), lastDir = new T.Vector3(), dir = new T.Vector3(), m4 = new T.Matrix4(), q = new T.Quaternion(), e = new T.Euler(), p3 = new T.Vector3(), s3 = new T.Vector3(), col = new T.Color()
   const clear = () => { for (const l of meshes) for (const m of l) { m.dispose(); group.remove(m) } meshes = []; owned.forEach(x => x.dispose()); owned = []; up = false }
   const material = (map: T.Texture) => {
-    const m = new T.MeshStandardMaterial({map, roughness: 0.86, alphaTest: 0.35})
+    const m = new T.MeshStandardMaterial({map, roughness: 0.86, alphaTest: 0.35, side: T.DoubleSide})
     m.onBeforeCompile = sh => {
       Object.assign(sh.uniforms, {uHero: o.uniforms.hero, uTime: o.uniforms.time, uRoar: o.uniforms.roar, uSides: o.uniforms.sides})
       sh.vertexShader = `uniform vec3 uHero; uniform float uTime; uniform float uRoar; uniform vec3 uSides;

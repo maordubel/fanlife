@@ -240,6 +240,7 @@ import {boardsFor} from '@/lib/life/hood/boards'
 import {DOOR_SCARF, MUM_LINE, doorScarfThere, tuneAt, tunePress, tuneStart, tuneZone, tunedFlag, type Tune} from '@/lib/life/hood/tune'
 import {nextMissions} from '@/lib/life/hood/story'
 import {LifeSound} from '../sound'
+import {takeSound} from '../soundPrime'
 import css from './hood.module.css'
 import {InstallButton, type InstallLabels} from '@/components/pwa/Install'
 import {ArchivePreview} from './ArchivePreview'
@@ -517,6 +518,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   soundOn.current = settings.sound; voicesOnRef.current = settings.voices !== false; musicVol.current = settings.music; capOn.current = settings.captions !== false; bindsRef.current = settings.keys ?? {}
   useEffect(() => {
     // synthesised cues only (sound.ts); browsers refuse audio nobody asked for, so the first gesture wakes it
+    { const s = takeSound(); if (s) { if (soundOn.current) soundRef.current = s; else s.close() } }
     const wake = () => { if (!soundOn.current) return; if (!soundRef.current) soundRef.current = new LifeSound(); soundRef.current.wake() }
     window.addEventListener('pointerdown', wake, {once: true}); window.addEventListener('keydown', wake, {once: true})
     // the one door for every other sound in the game (sfx.ts): the story's stamps, popups and indicators call it by name
