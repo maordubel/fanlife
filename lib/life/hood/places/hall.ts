@@ -288,6 +288,13 @@ export function hallLens(h: HallPlan, x: number, z: number): {x: number; z: numb
   return {x: Math.max(h.lot.x0 + 1, Math.min(h.lot.x1 - 1, x)), z: Math.max(h.lot.z0 + 1, Math.min(h.frontZ - 0.8, z))}
 }
 
+/** where he turns out of the way in onto the court the lens would swing in behind the deep bank's red end: how far it may go
+ *  that way (world x), or null when he is anywhere else */
+export function hallCornerLens(h: HallPlan, x: number, z: number): number | null {
+  const c = hallCentre(h), {u, v} = toBowl(c, x, z), end = h.bowl.stands.find(s => s.face === 'x0')!, deep = h.bowl.stands.find(s => s.face === 'near')!
+  return inHall(h, x, z) && u > end.u1 - 1 && u < deep.u0 + 1.6 && v > 5 && v < deep.v0 ? c.x + Math.max(deep.v0 - 0.3, v + 1) : null
+}
+
 /** the height of the floor under a point on a stand (a row's step, S2's landing), or null off the stands */
 export function hallHeight(p: HallPlan, x: number, z: number): number | null {
   const {u, v} = toBowl(hallCentre(p), x, z)

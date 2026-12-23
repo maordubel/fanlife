@@ -64,7 +64,7 @@ import {armInFlat, chaseRig, flatWalls, mixRig, roomRig} from '@/lib/life/hood/p
 import {pitchBodies, warmUpMen} from './look/pitchBodies'
 import {pitchAt, pitchPlay} from '@/lib/life/hood/pitchPlay'
 import {hallCamera} from './look/hallBowl'
-import {HALL, hallHeight, inHall, inHallWay} from '@/lib/life/hood/places/hall'
+import {HALL, hallCornerLens, hallHeight, inHall, inHallWay} from '@/lib/life/hood/places/hall'
 import {dressThresholds, type Doorway, type Thresholds} from './look/thresholds'
 import {FIRST_TIME_CAST} from '@/lib/life/hood/firstTime'
 import {standHeight} from '@/lib/life/hood/places/stand'
@@ -2442,6 +2442,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
         if (pull < 0.995) { cam.position.lerpVectors(chest, cam.position, pull); cam.position.y += (1 - pull) * (under ? 0.2 : pilotCity ? .5 : 1.1) }
         // beside his own front the lens stays outside the wall: he stands a step from it, too near for the line above to meet it
         offHome(cam.position, sim, dt)
+        { const most = level.hood.hall ? hallCornerLens(level.hood.hall, sim.x, sim.z) : null; if (most !== null && cam.position.x > most) cam.position.x = most }
       }
       const ahead = followCity ? rig.ahead * Math.min(1, pull) : rig.ahead
       const rigLook = new THREE.Vector3(sim.x + fx * ahead - fz * side * 0.4, floorY + rig.lookY + lookPitch * 3.2, sim.z + fz * ahead + fx * side * 0.4)

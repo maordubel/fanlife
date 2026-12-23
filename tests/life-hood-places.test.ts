@@ -2,7 +2,7 @@ import {readFileSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
 import {HOOD_PLACES, WORKER_PLACES, mayUse, placesLook} from '@/lib/life/hood/places/worker'
 import {hallMood, hallShot, hallVisit} from '@/lib/life/hood/places/hallStory'
-import {HALL, aisleRows, bowlToWorld, hallHeight, hallLens, inHall, inHallWay, rowDepth, rowHeight} from '@/lib/life/hood/places/hall'
+import {HALL, aisleRows, bowlToWorld, hallHeight, hallLens, hallCornerLens, inHall, inHallWay, rowDepth, rowHeight} from '@/lib/life/hood/places/hall'
 import {hoodLevel} from '@/lib/life/hood/level'
 import {inArea} from '@/lib/life/rush/level'
 import {CLUB_TOWN} from '@/lib/life/flowArtSpec'
@@ -65,6 +65,8 @@ describe('LIFE · THE WORKER\'s places in the 3D hood (lib/life/hood/places/work
     // the corridor and the ways in are the low part; the court is not
     for (const u of [-23, -20, -17]) expect(inHallWay(h, at(u, HALL.doorV).x, at(u, HALL.doorV).z), `u ${u}`).toBe(true)
     expect(inHallWay(h, at(-15, 8).x, at(-15, 8).z)).toBe(false); expect(inHallWay(h, h.door.x, h.frontZ + 1)).toBe(false)
+    // turning onto the court, the lens stays on the open side of the deep bank's end
+    expect(hallCornerLens(h, at(-14.8, 8).x, at(-14.8, 8).z)!).toBeLessThan(at(0, deep.v0).x); expect(hallCornerLens(h, at(0, 0).x, at(0, 0).z)).toBeNull()
     // the court runs back from the gable (owner, 17.12.2026: the way in is under the basket's stand)
     expect(h.court.z1 - h.court.z0).toBeCloseTo(28)
     expect(h.court.x1 - h.court.x0).toBeCloseTo(15)
