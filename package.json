@@ -42,6 +42,7 @@
     "canon:ids": "tsx scripts/ingest/canon-cli.ts --manual",
     "matches:master": "tsx scripts/archive/build-match-master.ts",
     "kits:master": "tsx scripts/kits/build-kit-master.ts",
+    "kits:worn": "python3 scripts/kits/worn/checked.py && node scripts/kits/worn/build.mjs && node scripts/kits/worn/shots.mjs && node scripts/kits/worn/cards.mjs",
     "kits:svgs": "node --require ./scripts/master/server-only.cjs --import tsx scripts/kits/build-pack-kit-svgs.ts",
     "kits:templates": "python3 scripts/kits/build-photo-templates.py",
     "gate4:probe": "node scripts/brand/gate4-probe.mjs",

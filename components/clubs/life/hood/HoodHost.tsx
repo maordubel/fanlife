@@ -1225,7 +1225,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     const year = typeof club.born === 'number' ? club.born + CINE_AGE[id] : night?.year ?? null
     const kit = kitWearNow(club.things, year), shirt = wearRef.current && ps.keeps.includes('shirt')
     const film = cineFilm(id, {night, club: club.id, year, scarf: wearRef.current && ps.keeps.includes('scarf')})
-    setCine({film, dress: cineDress(club.skin, h => bannedColour(h, club.skin), kit), year, heroTop: shirt && kit ? {top: kit.main, trim: kit.collar} : null})
+    setCine({film, dress: cineDress(club.skin, h => bannedColour(h, club.skin), kit), year, heroTop: shirt && kit ? {top: kit.main, trim: kit.collar, worn: kit.worn} : null})
     cineRef.current = true; cineAt.current = performance.now(); afterCine.current = then; go({t: 'film'})
   }, [club, go, nights])
   const endCine = useCallback(() => {

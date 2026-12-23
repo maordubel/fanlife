@@ -13,6 +13,7 @@ import {terraceQuestion} from '@/lib/trivia/editorial'
 import type {QuizThing} from '@/lib/life/hood/slip'
 import type {CardThing, HoodThings, KitThing, StickerWing} from '@/lib/life/hood/things'
 import {archiveIndex, findRecord, seasonSquad} from '@/lib/archive-index'
+import {kitsWorn} from '../kits-worn'
 import {greatRows, lifeBorn} from './great'
 import {greatToWire} from '@/lib/life/hood/story/drama/great'
 import type {ArchiveRef} from '@/lib/life/universal/types'
@@ -35,14 +36,18 @@ export const lifeWing = (id: string): StickerWing => ({id, name: CLUBS[id]?.name
  *  `lived`: the nights the life's scenes stand on (`lifeNights(...).all`): no great night is one of them (rule life-one-night-one-scene) */
 export function lifeThings(club: ClubData, born: number | null = lifeBorn(club.identity.id), now?: number, lived: Readonly<Record<string, ArchiveRef>> = {}): HoodThings {
   const id = club.identity.id
-  const byYear = new Map<number, KitThing>()
+  const byYear = new Map<number, KitThing>(), sure = new Set<number>(), book = kitsWorn(id)
   for (const {kit: k, id: kitId, assets} of clubKitIndex(club).records) {
     const src = displayKitMedia(assets.find(asset=>asset.kind==='svg-reconstruction'&&!asset.approximate)??null)?.url
     if (kitTypeKey(k.type) !== 'home') continue
     const year = Number(/^(\d{4})/.exec(k.season)?.[1])
-    if (!Number.isFinite(year) || !src || byYear.has(year)) continue
-    byYear.set(year, {id: kitId, year, season: k.season, src})
+    // the season's first home shirt, unless another home shirt of that season was checked against its original (lib/kit/worn)
+    const drawing = src && /\/svg\/([^/]+)\.svg/.exec(src)?.[1], checked = !!drawing && !!book?.checked.includes(drawing)
+    if (!Number.isFinite(year) || !src || (byYear.has(year) && (sure.has(year) || !checked))) continue
+    byYear.set(year, {id: kitId, year, season: k.season, src, worn: `${id}/${drawing}`}); if (checked) sure.add(year)
   }
+  // the owner's own drawings of home shirts the archive has no card of (the owner is a source)
+  for (const k of book?.added ?? []) if (k.slot === 'home' && !sure.has(k.year)) { byYear.set(k.year, {id: `${id}:${k.id}`, year: k.year, season: k.season, src: k.src, worn: `${id}/${k.id}`}); sure.add(k.year) }
   const wing = lifeWing(id)
   const cards: CardThing[] = (WINGS[id] ?? []).flatMap(r => {
     if (typeof r.from !== 'number') return []

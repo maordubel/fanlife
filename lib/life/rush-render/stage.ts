@@ -97,8 +97,7 @@ import {districtOf} from './look/relief'
 import {townRow} from './look/townTable'
 import {CLUB_TOWN} from '@/lib/life/flowArtSpec'
 import {townOfClub} from '@/lib/life/hood/bills'
-import {colourAt, kitSvgNow} from '../hood/kitWear'
-import {paintBackPrint, paintShirtPlain, paintShirtSvg, SHIRT_H, SHIRT_W, shirtSvg, viewBoxOf} from '../hood/shirtMap'
+import {createCloths} from '../../kit/worn/cloth'
 import {ask as askStreet, glance, newBrain, shutterHalf, type Body as StreetBody, type StreetCtx} from '../hood/streetBrain'
 import {inLens, inPerson, lensHidden, lensHide, lensReach} from './lens'
 import {noMirrorList} from './look/detail'
@@ -979,19 +978,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       : 'look-hero-'+(age<9?'6':age<13?'12':age<19?'15':'adult')
     : undefined
   let shirtOn: boolean | null = null, kitSrc: string | null = null, wornKey = ''
-  const kitTexes = new Map<string, THREE.Texture>()
-  let shirtGone = false, shirtDrawn = ''
-  // the season's shirt on his body: the whole kit drawing laid on the body's shirt map (hood/shirtMap.ts) — at once in the
-  // drawing's colours, then the drawing itself (crest, maker, sponsor, collar, trim) when it has been drawn large
-  const kitTexOf = (w: import('../hood/kitWear').KitWear) => { let t = kitTexes.get(w.key); if (!t) {
-    const cv = document.createElement('canvas'); cv.width = SHIRT_W; cv.height = SHIRT_H; const g = cv.getContext('2d'); if (!g) return null
-    paintShirtPlain(g, (u, v) => colourAt(w, u, v), w.sleeve)
-    if (w.print) paintBackPrint(g, w.print, w.main)
-    const tx: THREE.CanvasTexture = keep(new THREE.CanvasTexture(cv)); tx.colorSpace = THREE.SRGBColorSpace; tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.channel = 1; tx.anisotropy = 4; t = tx; kitTexes.set(w.key, t)
-    const svg = w.read ? kitSvgNow(w.url) : null
-    if (svg) { const S = 3, vb = viewBoxOf(svg), img = (side: 'front' | 'back') => new Promise<HTMLImageElement | null>(res => { const u = URL.createObjectURL(new Blob([shirtSvg(svg, side, S)], {type: 'image/svg+xml'})), i = new Image(); i.onload = () => { URL.revokeObjectURL(u); res(i) }; i.onerror = () => { URL.revokeObjectURL(u); res(null) }; i.src = u })
-      void Promise.all([img('front'), img('back')]).then(([f, b]) => { if (!f || !b || shirtGone) return; paintShirtSvg(g, f, b, vb, S, w.main, w.sleeve); if (w.print) paintBackPrint(g, w.print, w.main); tx.needsUpdate = true; shirtDrawn = w.key }) }
-  } return t }
+  // the season's shirt on his body: its record in the kit book, painted on the jersey's own cloth (lib/kit/worn, human/jersey.ts)
+  const cloths = createCloths({lite: lite || phone}); let wornKit: import('../../kit/worn/record').WornKit | null = null
   const shirtProp = new THREE.Mesh(keep(new THREE.PlaneGeometry(1, 1.12)), keep(new THREE.MeshBasicMaterial({transparent: true, side: THREE.DoubleSide, alphaTest: 0.2, toneMapped: false})))
   shirtProp.visible = false; shirtProp.userData.dayFixed = true; shirtProp.renderOrder = 4; scene.add(shirtProp)
   const doorLights: THREE.PointLight[] = []
@@ -1915,7 +1903,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       if (courtBall) { courtBall.visible = !!cb; if (cb) { courtBall.position.set(cb.x, cb.y - 0.06, cb.z); courtBall.rotation.x += 0.2 } } }
     { const want = view.hood?.shirt !== false && !(film?.id === 'first-shirt' && film.shot < 2)
       const kw = want ? view.hood?.wear ?? null : null, kk = kw?.key ?? ''
-      if (troupe && level.hood && (want !== shirtOn || kk !== wornKey)) { shirtOn = want; wornKey = kk; const tex = kw ? kitTexOf(kw) : null; troupe.recast(hero, heroCast, {top: want ? (kw ? kw.main : skin.p) : PLAIN_TOP, kitTex: tex, kitKey: tex ? kk : '', trim: kw && tex ? kw.collar : pilotCity && !want ? skin.p : undefined}); dressHero() }
+      if (troupe && level.hood && (want !== shirtOn || kk !== wornKey)) { shirtOn = want; wornKey = kk; const tex = kw ? cloths.of(kw.worn, kw.print) : null, last = wornKit; wornKit = kw?.worn ?? null; troupe.recast(hero, heroCast, {top: want ? (kw ? kw.main : skin.p) : PLAIN_TOP, jersey: tex && kw ? {neck: kw.worn.neck, tex} : null, kitKey: tex ? kk : '', trim: kw && tex ? kw.collar : pilotCity && !want ? skin.p : undefined}); dressHero(); if (last && last.id !== wornKit?.id) cloths.forget(last) }
       const pr = film?.prop ?? null, src = view.hood?.kit ?? null
       // (the kit is an SVG with no size of its own: it is drawn onto a canvas first, a picture a texture can always take)
       if (src && src !== kitSrc) { kitSrc = src; const im = new Image(); im.decoding = 'async'
@@ -2601,7 +2589,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   function dispose() {
     propKeep.end()
     standDress?.dispose?.()
-    shirtGone = true
+    cloths.dispose()
     bills?.dispose(); edge?.dispose(); horizon?.dispose(); wideCity?.dispose()
     gone = true
     scene.traverse(o2 => { const m = o2 as THREE.Mesh; if (m.isMesh) { m.geometry?.dispose?.() } })

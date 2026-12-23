@@ -9,17 +9,22 @@
  * pattern on the 64 x 256 strip a body wears (the body's second UV set: u runs round the body, 0.5 the front centre;
  * v 0 at the hips up to 1 at the shoulders; docs/life/ASSETS-PIPELINE.md). Nothing else in the game reads a kit file.
  *
+ * WHAT HIS BODY WEARS is the shirt's record in the kit book (`worn`, lib/kit/worn; owner, 23.12.2026): the cut, the cloth and
+ * the season's own crest, maker and sponsor on a real garment (rush-render/human/jersey.ts).
+ *
  * Pure where it can be: `readKit(svg)` and `paintKit(look, ctx)` touch no DOM (a context is handed in), so the tests read
  * real files from disk. `loadKitWear` is the only function that fetches, caches per url, and never throws: a file that
  * cannot be read gives the club's own skin colours in a plain shirt (rule: nothing waits on a file, rule 104).
  * The real club shirt is EXEMPT from the no-yellow rule in LIFE (owner, 30.11.2026): a yellow kit is worn and shown as it
  * is, with its maker's logo and its sponsor as the kit archive draws them. The rule still holds for everything that is ours.
  */
+import {loadWorn} from '../../kit/worn/book'
+import {plainWorn, type WornKit} from '../../kit/worn/record'
 import {kitOfYear, type HoodThings} from './things'
 
 export type KitPattern = 'plain' | 'stripes' | 'pinstripes' | 'hoops' | 'band' | 'halves' | 'sash' | 'diagonal'
 export type KitLook = {pattern: KitPattern; main: string; second: string; sleeve: string; collar: string; /** how many bands or stripes the drawing holds across the front */ count: number; /** where each band lies, 0 to 1 across the drawing's torso (hoops and bands: top to bottom; stripes: left to right) */ at: {from: number; to: number}[]}
-export type KitWear = KitLook & {/** a name and number on his back (U26, a reproduction only: print.ts) */ print?: {name: string; number: number | null}; season: string; year: number; /** the studio-cut SVG, for every 2D surface */ url: string; /** false: the file could not be read and this is the club's skin in a plain shirt */ read: boolean; /** a key that changes when the shirt does */ key: string}
+export type KitWear = KitLook & {/** the shirt as a garment (lib/kit/worn): its cut, cloth, crest, maker and sponsor, what the body wears */ worn: WornKit; /** a name and number on his back (U26, a reproduction only: print.ts) */ print?: {name: string; number: number | null}; season: string; year: number; /** the studio-cut SVG, for every 2D surface */ url: string; /** false: the file could not be read and this is the club's skin in a plain shirt */ read: boolean; /** a key that changes when the shirt does */ key: string}
 /** what the club's skin gives when the SVG cannot be read */
 export type KitFallback = {main: string; second: string}
 
@@ -127,22 +132,30 @@ export function paintKit(l: KitLook, g: Paint2D, w = STRIP_W, h = STRIP_H): void
 
 const CACHE = new Map<string, Promise<KitWear>>()
 const NOW = new Map<string, KitWear>()
-/** the drawing itself, kept for the body's whole-shirt map (`shirtMap.ts`): read once with the rest */
-const SVG_TEXT = new Map<string, string>()
-export const kitSvgNow = (url: string): string | null => SVG_TEXT.get(url) ?? null
 const keyOf = (url: string, l: KitLook) => `${url}|${l.pattern}|${l.main}|${l.second}`
 
-/** build the object from an already read file (used by the loader and the tests) */
-export function kitWearOf(k: {year: number; season: string; src: string}, svg: string | null, fb: KitFallback): KitWear {
-  const read = svg !== null && svg.includes('data-layer="shirt-body"'), look = read ? readKit(svg!, fb) : readKit('', fb)
-  return {...look, season: k.season, year: k.year, url: k.src, read, key: keyOf(k.src, look)}
+/** the plain look of a record: the strip a far or a code-built body wears, and the colours of the 2D pieces */
+export function lookOfWorn(k: WornKit, fb: KitFallback): KitLook {
+  const f = k.front ?? [], bars = f.find(p => p[0] === 'bars'), hoops = f.find(p => p[0] === 'hoops'), h = f.find(p => p[0] === 'h'), v = f.find(p => p[0] === 'v')
+  const of = (pattern: KitPattern, second: string, count: number): KitLook => ({pattern, main: k.base, second, sleeve: k.sleeve, collar: k.collar, count, at: []})
+  if (bars) { const n = Math.min(2 * (bars[5] ?? 99) + 1, Math.max(1, Math.round(0.5 / (bars[2] + bars[3])))); return of(bars[2] < 0.012 ? 'pinstripes' : 'stripes', bars[1], n) }
+  if (hoops) return of('hoops', hoops[1], Math.max(1, Math.round(0.6 / (hoops[2] + hoops[3]))))
+  if (h && h[3] > 0.05) return of('band', h[1], 1)
+  if (v && v[3] > 0.05) return of('stripes', v[1], 1)
+  return of('plain', k.collar !== k.base ? k.collar : k.sleeve !== k.base ? k.sleeve : fb.second, 0)
+}
+/** build the object from an already read file (used by the loader and the tests); `worn` is the shirt's record in the kit book */
+export function kitWearOf(k: {id?: string; year: number; season: string; src: string}, svg: string | null, fb: KitFallback, worn: WornKit | null = null): KitWear {
+  const drawn = svg !== null && svg.includes('data-layer="shirt-body"'), look = worn && (!drawn || worn.grade === 'checked') ? lookOfWorn(worn, fb) : readKit(drawn ? svg! : '', fb)
+  return {...look, season: k.season, year: k.year, url: k.src, read: drawn || !!worn, key: keyOf(k.src, look),
+    worn: worn ?? plainWorn({id: k.id ?? k.src, year: k.year, season: k.season, svg: k.src, main: look.main, trim: look.collar, sleeve: look.sleeve})}
 }
 
 /** the season's shirt for a year, or null when the club has no kit on file. Fetched once per url. */
 export function loadKitWear(things: HoodThings | null | undefined, year: number | null, fb: KitFallback, get: (url: string) => Promise<string> = url => fetch(url).then(r => { if (!r.ok) throw new Error('kit'); return r.text() })): Promise<KitWear | null> {
   const k = kitOfYear(things, year); if (!k) return Promise.resolve(null)
   let p = CACHE.get(k.src)
-  if (!p) { p = get(k.src).then(s => { SVG_TEXT.set(k.src, s); return kitWearOf(k, s, fb) }, () => kitWearOf(k, null, fb)).then(w => { NOW.set(k.src, w); return w }); CACHE.set(k.src, p) }
+  if (!p) { p = Promise.all([/\.svg(\?|$)/.test(k.src) ? get(k.src).catch(() => null) : null, k.worn ? loadWorn(k.worn) : null]).then(([s, w]) => kitWearOf(k, s, fb, w)).then(w => { NOW.set(k.src, w); return w }); CACHE.set(k.src, p) }
   return p
 }
 /** the shirt if it is already read (a frame never waits) */
@@ -156,7 +169,7 @@ export function kitCanvas(l: KitLook): HTMLCanvasElement | null {
   const g = c.getContext('2d'); if (!g) return null
   paintKit(l, g as unknown as Paint2D); return c
 }
-export const _forgetKits = () => { CACHE.clear(); NOW.clear(); SVG_TEXT.clear() }
+export const _forgetKits = () => { CACHE.clear(); NOW.clear() }
 
 /** the age he is given his first shirt, and the age the window shows the new season (F03, the-window-shirt) */
 export const FIRST_SHIRT_YEAR_AGE = 7, WINDOW_SHIRT_AGE = 9

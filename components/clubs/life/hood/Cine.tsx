@@ -17,7 +17,7 @@ export type CineSound = {play(cue: string): void; loop(id: string, name: string 
 
 export function Cine({w, film, dress, signs, club, year, heroTop = null, lite, reduced, crest = null, date, sound, onDone, qa = false}: {
   w: W; film: CineFilm; dress: CineDress; signs: {ground: string | null; end: string | null}; club: string; year: number | null
-  heroTop?: {top: string; trim?: string} | null; lite: boolean; reduced: boolean; crest?: string | null
+  heroTop?: import('@/lib/life/rush-render/cine/cine').CineOpts['heroTop']; lite: boolean; reduced: boolean; crest?: string | null
   /** the night's date as the street prints it (the host's formatter) */ date: (on: string | null, year: number) => string
   sound?: CineSound | null; onDone: () => void; /** the QA stand drives the clock itself (`window.__cine.seek`) */ qa?: boolean
 }) {
