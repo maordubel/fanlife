@@ -88,6 +88,7 @@ const PIN: Readonly<Record<string, string>> = {
   // stall in 1993, Ofir (the mate) asks for the 1999 minibus, Kobi (Dad) for the crowd of 13 May and the Double's gate
   'hta-cup-stall': 'efi', 'hta-sixteen-years': 'mate', 'hta-four-days': 'dad', 'hta-the-double': 'dad',
   // the story overhaul (22.12.2026) rewrote words, not people: whoever asked before still asks
+  'fen-agreed-ring': 'veteran', 'par-chalk': 'rachel', 'par-when-to-cheer': 'rachel', 'zri-six-marks': 'crowd-inbal',
   'street-two-homes': 'neighbour',
   'aek-leaves-early': 'crowd-aliza', 'aek-return-it': 'veteran', 'ata-first-page': 'amit', 'fanzine-proof': 'amit', 'fen-side-a':
   'crowd-shani', 'hpt-but-we-won': 'usher', 'hpt-rotterdam': 'barry', 'liaison-explain': 'metuki', 'md18-way-out': 'neighbour', 'oly-unfold':

@@ -1,5 +1,6 @@
 'use client'
 /** LIFE · the game — the kit bag: the supporter's figure, the wearing slot, the starter slots and what he carries, an item detail. */
+import {langDir, screenLang} from '@/lib/life/hood/lang'
 import {useState} from 'react'
 import type {BagId, BagItem} from '@/lib/life/hood/bag'
 import type {CardThing, StickerWing} from '@/lib/life/hood/things'
@@ -44,7 +45,7 @@ export function BagScreen({w, items, cards = [], cardsAll = 0, wing, accent, sec
   const wearing = items.find(i => i.id === 'scarf')?.worn ?? false
   const stateWord = it.state === 'locked' ? w('hood.bag.locked') : it.state === 'empty' ? w('hood.bag.empty') : it.state === 'carried' ? w('hood.bag.carrying') : it.worn ? w('hood.bag.worn') : ''
   return (
-    <section className={css.lgScreen + ' ' + css.lgBagPage} data-solid="true" aria-label={w('hood.bag.title')} data-life="hood-bag">
+    <section className={css.lgScreen + ' ' + css.lgBagPage} dir={langDir(screenLang())} data-solid="true" aria-label={w('hood.bag.title')} data-life="hood-bag">
       <div className={css.lgBar}>
         <span className={css.lgBrandMark}>{w('hood.brand')}</span>
         <div className={css.lgTabs}><button type="button" className={css.lgTab} onClick={onTab}>{w('hood.tab.map')}</button><button type="button" className={css.lgTab} aria-current="true">{w('hood.tab.bag')}</button>{onCupboard && <button type="button" className={css.lgTab} onClick={onCupboard}>{w('hood.cup.tab')}</button>}</div>

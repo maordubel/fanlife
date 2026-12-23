@@ -15,6 +15,7 @@ import {roomCut, type CutRoom} from './roomCut'
 import {surfaceMaterial} from './surfaces'
 import {placeProp} from './props'
 import {CUT_WALL} from './home'
+import {clearStock} from './shopGoods'
 import {loadRoomKit, type RoomKit} from './roomKit'
 import {loadShopSet, type ShopSet} from './shopSet'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
@@ -217,6 +218,9 @@ export function dressShop(c: ShopCtx): ShopDress {
   // the track lights: rails under the ceiling with heads on them (the room's kit brings its own: these go when it arrives)
   const trackFrom = boxes.length
   if (!p.set) for (const u of [3.5, 9.5]) { bx('#1b1d22', {x0: L.x0 + u - 0.03, x1: L.x0 + u + 0.03, ...zr(inward(fz, 1), inward(fz, 14))}, top - 0.12, top - 0.08); for (let v = 2; v < 14; v += 2.2) at('#1b1d22', L.x0 + u, inward(fz, v), 0.1, 0.16, top - 0.3, top - 0.12) }
+
+  // the goods themselves stand on the plan's slots and are drawn by look/shopGoods.ts (rule life-shops-apart)
+  clearStock(p, boxes, shirtsAt)
 
   /* all the boxes at once */
   const mat = keep(std('#ffffff', {roughness: 0.78}))

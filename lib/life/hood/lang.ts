@@ -24,8 +24,9 @@ export const tr = (key: string): string | undefined => (LANG === 'en' ? undefine
 export function setScreenLang(lang: Lang, table: Readonly<Record<string, string>>): void { LANG = lang; TABLE = lang === 'en' ? {} : table }
 
 export async function loadLang(lang: Lang): Promise<Record<string, string>> {
-  if (lang === 'he') return (await import('./i18n/he.json')).default as Record<string, string>
-  if (lang === 'el') return (await import('./i18n/el.json')).default as Record<string, string>
+  // (the rewritten conversations keep their translations in a file of their own: lib/life/hood/speech)
+  if (lang === 'he') return {...(await import('./i18n/he.json')).default, ...(await import('./i18n/speech.he.json')).default} as Record<string, string>
+  if (lang === 'el') return {...(await import('./i18n/el.json')).default, ...(await import('./i18n/speech.el.json')).default} as Record<string, string>
   return {}
 }
 export const langDir = (lang: Lang): 'rtl' | 'ltr' => (lang === 'he' ? 'rtl' : 'ltr')

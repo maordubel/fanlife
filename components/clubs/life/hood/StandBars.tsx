@@ -8,8 +8,10 @@
  */
 import type React from 'react'
 import {useEffect, useRef, useState} from 'react'
-import {joinChant, keepBeat, leaveTerrace, newTerrace, stepTerrace, switchSection, terraceSay, unity, type Terrace} from '@/lib/life/hood/terrace'
+import {beatPhase, joinChant, keepBeat, leaveTerrace, newTerrace, stepTerrace, switchSection, terraceSay, TERRACE, unity, type Terrace} from '@/lib/life/hood/terrace'
 import type {ConcourseView} from '@/lib/life/hood/concourse'
+import {langDir, screenLang} from '@/lib/life/hood/lang'
+import {BeatLine, Key, kitPanel, SectionShare, UnityRing} from './kit/Kit'
 import css from './stand.module.css'
 
 type W = (k: string, v?: Record<string, string>) => string
@@ -46,25 +48,24 @@ export function TerraceBar({w, seed, assist, reduced, paused, onEnd, onCue, voic
   }) // eslint-disable-line react-hooks/exhaustive-deps
   const s = st.current, line = terraceSay(s)
   return (
-    <section className={css.terrace} aria-label={w('hood.terrace.title')} data-life="hood-terrace" data-joined={s.joined} hidden={paused} data-done={s.done ?? undefined} data-flash={flash ?? undefined}>
-      <div className={css.crowd} onPointerDown={e => { press.current = {x: e.clientX} }}
+    <section className={css.terrace} dir={langDir(screenLang())} aria-label={w('hood.terrace.title')} data-life="hood-terrace" data-joined={s.joined} hidden={paused} data-done={s.done ?? undefined} data-flash={flash ?? undefined}>
+      {/* over the stand: what each section gives him. A tap or a swipe turns him to it */}
+      <div className={css.shares} data-life="hood-terrace-shares" onPointerDown={e => { press.current = {x: e.clientX} }}
         onPointerUp={e => { const p = press.current; press.current = null; if (p && Math.abs(e.clientX - p.x) > 36) turn(e.clientX > p.x ? 1 : -1) }}>
-        {s.sections.map((x, k) => (
-          <button key={k} type="button" className={css.section + ' min-h-tap'} aria-pressed={s.target === k} data-target={s.target === k} data-lost={x.coh < 0.45}
-            aria-label={w('hood.terrace.section', {n: w(`hood.terrace.side.${k}`), pct: String(Math.round(x.coh * 100))})}
-            style={{'--coh': x.coh, '--eng': x.eng, '--off': Math.max(-1, Math.min(1, x.err / 0.25))} as React.CSSProperties}
-            onClick={() => { while (st.current.target !== k) switchSection(st.current, 1); tick(n => n + 1) }}>
-            <i className={css.heads} aria-hidden="true" /><span className={css.sideName}>{w(`hood.terrace.side.${k}`)}</span>
-          </button>
-        ))}
-        <span className={css.drum} aria-hidden="true" key={reduced ? 'still' : s.beats} data-still={reduced} />
+        {s.sections.map((x, k) => <SectionShare key={k} name={w(`hood.terrace.side.${k}`)} share={x.coh} low={x.coh < 0.45} on={s.target === k}
+          label={w('hood.terrace.section', {n: w(`hood.terrace.side.${k}`), pct: String(Math.round(x.coh * 100))})} onClick={() => { while (st.current.target !== k) switchSection(st.current, 1); tick(n => n + 1) }} />)}
       </div>
-      <p className={css.caption} aria-live="polite">{!s.joined ? w('hood.terrace.first') : line ? w(line) : s.free ? w('hood.terrace.free') : w('hood.terrace.unity', {pct: String(Math.round(unity(s) * 100)), beat: String((s.beats % 4) + 1)})}</p>
-      <div className={css.acts}>
-        <button type="button" className={css.btn + ' min-h-tap'} data-life="hood-terrace-join" data-on={s.joined} onClick={join}><kbd>{w('hood.terrace.key.join')}</kbd>{w('hood.terrace.join')}</button>
-        <button type="button" className={css.btn + ' ' + css.main + ' min-h-tap'} data-life="hood-terrace-beat" disabled={!s.joined || !!s.free || !!s.done} onPointerDown={e => { e.preventDefault(); beat() }} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); beat() } }}><kbd>{w('hood.terrace.key.beat')}</kbd>{w('hood.terrace.beat')}</button>
-        <button type="button" className={css.btn + ' min-h-tap'} data-life="hood-terrace-switch" disabled={!!s.done} onClick={() => turn(1)}><kbd>{w('hood.terrace.key.switch')}</kbd>{w('hood.terrace.switch')}</button>
+      {/* at his feet: the line somebody shouts, the drum's four beats, the three keys; the crowd as one at the end */}
+      <div className={css.lead}>
+        <p className={css.caption} aria-live="polite">{!s.joined ? w('hood.terrace.first') : line ? w(line) : s.free ? w('hood.terrace.free') : ''}</p>
+        <BeatLine at={reduced ? (s.beats % 4 + .5) / 4 : ((s.beats % 4) + beatPhase(s) + .5) % 4 / 4} zone={2 * (assist ? TERRACE.tolAssist : TERRACE.tol) * s.bpm / 60} flash={flash} />
+        <div className={css.acts}>
+          <button type="button" className={kitPanel + ' ' + css.btn + ' min-h-tap'} data-life="hood-terrace-join" data-on={s.joined} data-next={!s.joined} onClick={join}><Key>{w('hood.terrace.key.join')}</Key>{w('hood.terrace.join')}</button>
+          <button type="button" className={kitPanel + ' ' + css.btn + ' min-h-tap'} data-life="hood-terrace-beat" data-next={s.joined && !s.free} disabled={!s.joined || !!s.free || !!s.done} onPointerDown={e => { e.preventDefault(); beat() }} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); beat() } }}><Key>{w('hood.terrace.key.beat')}</Key>{w('hood.terrace.beat')}</button>
+          <button type="button" className={kitPanel + ' ' + css.btn + ' min-h-tap'} data-life="hood-terrace-switch" disabled={!!s.done} onClick={() => turn(1)}><Key>{w('hood.terrace.key.switch')}</Key>{w('hood.terrace.switch')}</button>
+        </div>
       </div>
+      <div className={css.one}><UnityRing share={unity(s)} low={unity(s) < 0.45} label={w('hood.terrace.one')} /></div>
     </section>
   )
 }
@@ -101,8 +102,8 @@ export function PitchBar({w, onPass, onShoot, canPass}: {w: W; canPass: boolean;
       <p className={css.move} data-life="hood-pitch-move"><span aria-hidden="true" className={css.stick} />{w('hood.pitch.move')}<small>{w('hood.pitch.move.how')}</small></p>
       <p className={css.caption} data-life="hood-pitch-first">{w('hood.pitch.first')}</p>
       <div className={css.acts} data-two="true">
-        <button type="button" className={css.btn + ' min-h-tap'} data-life="hood-pitch-pass" disabled={!canPass} onClick={onPass}><kbd>{w('hood.terrace.key.join')}</kbd>{w('hood.pitch.pass')}</button>
-        <button type="button" className={css.btn + ' ' + css.main + ' min-h-tap'} data-life="hood-pitch-shoot" onClick={onShoot}><kbd>{w('hood.terrace.key.beat')}</kbd>{w('hood.pitch.shoot')}</button>
+        <button type="button" className={css.btn + ' min-h-tap'} data-life="hood-pitch-pass" disabled={!canPass} onClick={onPass}><Key>{w('hood.terrace.key.join')}</Key>{w('hood.pitch.pass')}</button>
+        <button type="button" className={css.btn + ' ' + css.main + ' min-h-tap'} data-life="hood-pitch-shoot" onClick={onShoot}><Key>{w('hood.terrace.key.beat')}</Key>{w('hood.pitch.shoot')}</button>
       </div>
     </section>
   )
