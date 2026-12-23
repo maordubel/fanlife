@@ -1,6 +1,6 @@
 import * as T from 'three'
 import {cloth} from './hallPrint'
-import type {HallPlan} from '../../hood/places/hall'
+import {HALL_SHELL, type HallPlan} from '../../hood/places/hall'
 
 type Part = [T.BufferGeometry,string]
 type V = [number,number,number]
@@ -51,10 +51,45 @@ export function renderWall(seed:number, poster?:{ink:string; initials:string}) {
   })
 }
 
+/** the hall's own name over its doors, in its own years; every other club's hall carries the club's letters */
+const HALL_NAME='USSISHKIN'
+/** The billboard's face: the club's ink, a basketball, its letters. Never a sponsor's campaign. */
+function hoardingArt(c:CanvasRenderingContext2D,ink:string,initials:string){
+  c.fillStyle='#efe2c4';c.fillRect(0,0,1024,432)
+  c.fillStyle=ink;c.fillRect(10,10,1004,412)
+  c.save();c.translate(745,233);c.rotate(-.43)
+  c.fillStyle='#bd7445';c.beginPath();c.arc(0,0,292,0,Math.PI*2);c.fill()
+  c.strokeStyle='#30251f';c.lineWidth=12;c.beginPath();c.arc(0,0,288,0,Math.PI*2);c.stroke()
+  for(const j of [-1,1]){c.beginPath();c.moveTo(185*j,-223);c.quadraticCurveTo(-65*j,0,185*j,223);c.stroke()}
+  c.fillStyle='#30251f';c.fillRect(-288,-6,576,12);c.fillRect(-6,-288,12,576);c.restore()
+  c.fillStyle='#191a1aea';c.fillRect(10,319,1004,103)
+  c.font='italic 900 228px Arial';c.fillStyle='#fff4dc';c.fillText(initials,43,265,430)
+  c.font='bold 53px Arial';c.fillText('B A S K E T B A L L',51,389)
+  for(let i=0;i<432;i+=3){c.fillStyle='#17120e18';c.fillRect(0,i,1024,1)}
+}
+function signArt(c:CanvasRenderingContext2D,text:string){
+  c.fillStyle='#26395b';c.fillRect(0,0,1024,100)
+  c.fillStyle='#e2e3dd';c.font='italic bold 68px Arial';c.textAlign='center'
+  c.fillText(text,512,73,968)
+}
+/** the billboard's face and the blue sign over the doors, laid on the Blender building (D 0:19), in the bowl's frame */
+export function hallSigns(out:T.Group,keep:Keep,ink:string,initials:string,night:boolean,original:boolean){
+  const plane=keep(new T.PlaneGeometry()),u=HALL_SHELL.gable
+  const put=(w:number,h:number,paint:(c:CanvasRenderingContext2D)=>void,at:V,sw:number,sh:number)=>{
+    const map=keep(new T.CanvasTexture(cloth(w,h,paint)));map.colorSpace=T.SRGBColorSpace;map.anisotropy=4
+    const m=new T.Mesh(plane,keep(new T.MeshStandardMaterial({map,roughness:.88,emissiveMap:map,emissive:night?'#888888':'#161616'})))
+    m.position.set(...at);m.rotation.y=-Math.PI/2;m.scale.set(sw,sh,1);out.add(m)
+  }
+  put(1024,432,c=>hoardingArt(c,ink,initials),[u-1.385,7.3,13.45],12.8,4.4)
+  put(1024,100,c=>signArt(c,original?HALL_NAME:initials),[u-.335,3.925,13.9],9.7,1.05)
+}
+
 /** Street shell is always present. Even on a football matchday the portal is actually open. */
 export function hallStreet(root:T.Group, h:HallPlan, solid:Part[], lights:Part[], keep:Keep,
   ink:string, initials:string, metal:string, foliage:string, night:boolean, lite:boolean, original:boolean) {
-  const origin=h.door, half=(h.lot.x1-h.lot.x0)/2, depth=h.frontZ-h.lot.z0
+  const origin=h.door, depth=h.frontZ-h.lot.z0
+  // the door stands in the deep bank's half of the front (D 0:19): the wall runs a different length to each side of it
+  const west=h.door.x-h.lot.x0, east=h.lot.x1-h.door.x, wide=west+east, off=(east-west)/2
   const trim='#393e3b', edge='#777268', dark='#262925', glass=night?'#625844':'#414540'
   function block(x:number,y:number,z:number,w:number,b:number,d:number,col:string,rx=0,lit=false) {
     const g=new T.BoxGeometry(w,b,d).rotateX(rx).translate(origin.x+x,y,origin.z+z)
@@ -80,11 +115,11 @@ export function hallStreet(root:T.Group, h:HallPlan, solid:Part[], lights:Part[]
   }
   // Ribbed parapet and continuous ribbon glazing wrap the corner.
   for(const s of [-1,1]){
-    const len=half-4.9
+    const half=s<0?west:east, len=half-4.9
     sheet(s*(4.9+len/2),2.87,.018,len,5.74,0,post)
     for(const j of [0,1])sheet(s*(half+.014),2.87,-depth*(.25+.5*j),depth/2,5.74,s*Math.PI/2,j?flat:post)
     for(const [y,b] of [[6.38,1.42],[8.95,1.33]] as const) {
-      block(0,y,s<0?-.3-depth:.064,2*half+.16,b,.13,metal)
+      block(off,y,s<0?-.3-depth:.064,wide+.16,b,.13,metal)
       block(s*(half+.064),y,-depth/2,.13,b,depth,metal)
     }
     block(s*half,7.67,-depth/2,.095,1.27,depth,trim)
@@ -114,13 +149,13 @@ export function hallStreet(root:T.Group, h:HallPlan, solid:Part[], lights:Part[]
       bar([j*s,.86,1.82],[j*s,.955,1.82],.063,'#baae93')
     }
   }
-  block(0,7.67,.061,2*half,1.26,.105,trim)
-  for(let i=0;i<Math.floor(2*half/1.5);i++)block(-half+.75+i*1.5,7.68,.136,1.408,1.068,.046,i%4===0?'#666865':glass)
-  for(let x=-half;x<=half;x+=lite?.42:.204) {
+  block(off,7.67,.061,wide,1.26,.105,trim)
+  for(let i=0;i<Math.floor(wide/1.5);i++)block(-west+.75+i*1.5,7.68,.136,1.408,1.068,.046,i%4===0?'#666865':glass)
+  for(let x=-west;x<=east;x+=lite?.42:.204) {
     block(x,8.96,.144,.045,1.29,.048,trim)
     if(Math.abs(x)>5)block(x,6.37,.144,.045,1.33,.048,trim)
   }
-  block(0,9.64,.045,2*half+.5,.15,.43,trim)
+  block(off,9.64,.045,wide+.5,.15,.43,trim)
   block(0,5.97,.29,10.02,4.97,.47,'#908579')
   block(0,8.48,.41,10.12,.13,.48,edge)
   // Match the intact envelope. Reuse club ink and initials instead of borrowing a sponsor campaign.
@@ -129,27 +164,12 @@ export function hallStreet(root:T.Group, h:HallPlan, solid:Part[], lights:Part[]
     map.colorSpace=T.SRGBColorSpace;map.anisotropy=4
     return keep(new T.MeshStandardMaterial({map,roughness:.88,emissiveMap:map,emissive:night?'#888888':'#161616'}))
   }
-  const hoarding=print(1024,432,c=>{
-    c.fillStyle='#efe2c4';c.fillRect(0,0,1024,432)
-    c.fillStyle=ink;c.fillRect(10,10,1004,412)
-    c.save();c.translate(745,233);c.rotate(-.43)
-    c.fillStyle='#bd7445';c.beginPath();c.arc(0,0,292,0,Math.PI*2);c.fill()
-    c.strokeStyle='#30251f';c.lineWidth=12;c.beginPath();c.arc(0,0,288,0,Math.PI*2);c.stroke()
-    for(const j of [-1,1]){c.beginPath();c.moveTo(185*j,-223);c.quadraticCurveTo(-65*j,0,185*j,223);c.stroke()}
-    c.fillStyle='#30251f';c.fillRect(-288,-6,576,12);c.fillRect(-6,-288,12,576);c.restore()
-    c.fillStyle='#191a1aea';c.fillRect(10,319,1004,103)
-    c.font='italic 900 228px Arial';c.fillStyle='#fff4dc';c.fillText(initials,43,265,430)
-    c.font='bold 53px Arial';c.fillText('B A S K E T B A L L',51,389)
-    for(let i=0;i<432;i+=3){c.fillStyle='#17120e18';c.fillRect(0,i,1024,1)}
-  })
+  const hoarding=print(1024,432,c=>hoardingArt(c,ink,initials))
   sheet(0,6.52,.535,9.96,3.88,0,hoarding)
-  const lintel=print(1024,100,c=>{
-    c.fillStyle='#26395b';c.fillRect(0,0,1024,100)
-    c.fillStyle='#e2e3dd';c.font='italic bold 68px Arial';c.textAlign='center'
-    c.fillText(original?"That's the way I like it!":initials,512,73,968)
-  })
+  const lintel=print(1024,100,c=>signArt(c,original?HALL_NAME:initials))
   sheet(0,4.065,.548,9.93,.84,0,lintel)
   for(const s of [-1,1]){
+    const half=s<0?west:east
     block(s*(half+.08),5.31,-depth/2,.27,.54,depth,'#dcd7c6')
     for(let j=0;j<3;j++){
       const z=-8.6-j*7.7
@@ -165,6 +185,7 @@ export function hallStreet(root:T.Group, h:HallPlan, solid:Part[], lights:Part[]
   // Drainpipes, bicycle and its spoked wheels, set against the wall clear of the doorway.
   // A shallow rain canopy and glazing bars at the flank.
   for(const sign of [-1,1]){
+    const half=sign<0?west:east
     for(let i=0;i<19;i++)block(sign*(half+.111),7.68,-.755-i*1.49,.07,1.19,.051,edge)
     solid.push([new T.BoxGeometry(1.34,.073,depth).rotateZ(-sign*.51).translate(origin.x+sign*(half+.58),6.72,origin.z-depth/2),metal])
     for(let j=0;j<depth;j+=lite?.52:.25)

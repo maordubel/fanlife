@@ -9,7 +9,7 @@
  * The doors shut on their time, and there are three ways it ends: early, banging on the door, or another way there.
  */
 import type {ActCue} from '../acts/acts'
-import {burst, capped, clamp, resultOf, seeded, type Act3dDef, type Act3dState, type RunScene, type Stars} from './types'
+import {burst, capped, clamp, resultOf, seeded, type ActCall, type Act3dDef, type Act3dState, type RunScene, type Stars} from './types'
 
 export type Obstacle = {v: number; lane: number; kind: 'bin' | 'bench' | 'pram'; hit: boolean}
 export type RunS = Act3dState & {kind: 'run'
@@ -19,8 +19,8 @@ export type RunS = Act3dState & {kind: 'run'
   breath: number; held: boolean; winded: boolean; downT: number
   /** the friend behind him: running, stopped with a stitch, fetched (they run together) or left to come on his own */
   pal: {v: number; u: number; state: 'run' | 'stitch' | 'with' | 'left'; at: number; fetch: boolean}
-  bark: {key: string; at: number} | null
-  depart: number; busV: number; made: 'early' | 'door' | null; swipe: {p: {x: number; y: number}; t: number} | null; next: () => number}
+  bark: {key: string; at: number} | null; call: ActCall | null
+  depart: number; busV: number; made: 'early' | 'door' | null; swipe: {p: {x: number; y: number}; t: number; moved?: boolean} | null; next: () => number}
 /** metres and seconds. `stop`: where the bus waits; `depart`: when its doors close; `catch`: how fast it may be going and still stop for a bang on the door */
 export const RUN = {stop: 70, lanes: [-1.5, 0, 1.5] as const, jog: 3, max: 6.8, tapAdd: 0.62, decay: 1.5, depart: 18.5, catch: 3.2, busAcc: 0.85, hopS: 0.55, limitS: 34, burn: 0.15, rest: 0.1, tapBurn: 0.02, wind: 0.32, hold: 0.16,
   /** the friend: how fast he keeps up, where the stitch gets him, how long he is in reach, and the pace of the two together */
@@ -39,7 +39,7 @@ export function runStart(o: {seed: number; level: number; act: RunS['act']}): Ru
   const clear = obstacles.filter(ob => !alleys.some(a => ob.lane === a.lane && ob.v > a.v0 - 1 && ob.v < a.v1 + 1))
   return {act: o.act, kind: 'run', t: 0, done: false, lv: o.level, limit: RUN.limitS, assist: false, fx: [], seed: o.seed,
     v: 0, speed: RUN.jog, lane: 1, u: 0, hop: 0, taps: [], stumble: 0, obstacles: clear, alleys, inAlley: false, usedAlley: 0,
-    breath: 1, held: false, winded: false, downT: 0, pal: {v: -1.6, u: -0.8, state: 'run', at: 0, fetch: false}, bark: null,
+    breath: 1, held: false, winded: false, downT: 0, pal: {v: -1.2, u: -1.25, state: 'run', at: 0, fetch: false}, bark: null, call: null,
     depart: RUN.depart - 1.2 * o.level, busV: RUN.stop, made: null, swipe: null, next: r}
 }
 
@@ -58,7 +58,7 @@ export function runStep(s: RunS, dt: number): ActCue[] {
   if (pal.fetch && pal.state === 'stitch') {
     s.speed = Math.min(RUN.max * 0.85, s.speed + 9 * dt); s.lane = 1; s.u += (0 - s.u) * Math.min(1, dt * 6)
     s.v = Math.max(pal.v + RUN.pal.near * 0.6, s.v - s.speed * dt); s.breath = Math.min(1, s.breath + RUN.rest * dt)
-    if (s.v <= pal.v + RUN.pal.near) { pal.state = 'with'; pal.fetch = false; s.breath = Math.max(s.breath, 0.75); s.winded = false; s.speed = RUN.jog; say(s, 'with'); burst(s, 'spark', {u: s.u, y: 1.2, v: s.v}, 10); ev.push('clap') }
+    if (s.v <= pal.v + RUN.pal.near) { pal.state = 'with'; pal.fetch = false; s.breath = Math.max(s.breath, 0.75); s.winded = false; s.speed = RUN.jog; say(s, 'with'); call(s, 'with', true); burst(s, 'spark', {u: s.u, y: 1.2, v: s.v}, 10); ev.push('clap') }
     return ev.concat(palStep(s, dt), busStep(s))
   }
   // pace: hold to sprint and it burns breath; a tap is one stride; let go and he jogs it back (the tap way runs for him)
@@ -71,7 +71,7 @@ export function runStep(s: RunS, dt: number): ActCue[] {
   else { const floor = s.winded ? RUN.jog * 0.75 : RUN.jog; s.speed = Math.max(floor, s.speed - (s.winded ? 6 : RUN.decay) * dt); if (s.speed <= RUN.jog + 0.4) s.breath = Math.min(1, s.breath + RUN.rest * dt) }
   s.stumble = Math.max(0, s.stumble - dt)
   const al = alleyAt(s, s.v), boost = al && al.lane === s.lane ? RUN.alleyBoost : 1
-  if (boost > 1 && !s.inAlley) { s.inAlley = true; s.usedAlley++; ev.push('reveal') }
+  if (boost > 1 && !s.inAlley) { s.inAlley = true; s.usedAlley++; call(s, 'alley', true); ev.push('reveal') }
   if (boost === 1) s.inAlley = false
   // the tap way steers round what is in front by itself
   if (s.assist) { const ahead = s.obstacles.find(o => !o.hit && o.v > s.v && o.v - s.v < 3.5 && o.lane === s.lane); if (ahead) s.lane = [0, 1, 2].find(l => !s.obstacles.some(o => !o.hit && o.lane === l && Math.abs(o.v - ahead.v) < 1.2))! ?? s.lane; const a2 = alleyAt(s, s.v + 2); if (a2) s.lane = a2.lane }
@@ -83,16 +83,18 @@ export function runStep(s: RunS, dt: number): ActCue[] {
   for (const o of s.obstacles) {
     if (o.hit || Math.abs(o.v - s.v) > 0.45 || Math.abs(RUN.lanes[o.lane]! - s.u) > 0.75) continue
     if (o.kind === 'bin' && s.hop > 0) continue
-    o.hit = true; s.stumble = 0.7; s.speed = RUN.jog; burst(s, 'dust', {u: RUN.lanes[o.lane]!, y: 0.3, v: o.v}, 12); ev.push('bounce')
+    o.hit = true; call(s, 'trip'); s.stumble = 0.7; s.speed = RUN.jog; burst(s, 'dust', {u: RUN.lanes[o.lane]!, y: 0.3, v: o.v}, 12); ev.push('bounce')
   }
   return ev.concat(palStep(s, dt), busStep(s))
 }
 
+const call = (s: RunS, key: string, good = false): void => { s.call = {key: `story.act3d.call.${key}`, at: s.t, good} }
 const say = (s: RunS, key: string): void => { s.bark = {key: `story.act3d.run.say.${key}`, at: s.t} }
 /** the friend on his heels: he keeps up until the stitch, waits for a word, then comes on his own way or beside him */
 function palStep(s: RunS, dt: number): ActCue[] {
   const p = s.pal
-  const side = s.u > 0 ? s.u - 0.85 : s.u + 0.85
+  // beside him on the side he is on already: he never runs through him, unless the kerb leaves no room there
+  const sd = s.u > 0.6 ? -1 : s.u < -0.6 ? 1 : p.u < s.u ? -1 : 1, side = s.u + 1.15 * sd
   if (p.state === 'run') {
     p.v = Math.min(s.v - 1.3, p.v + Math.min(RUN.pal.pace, s.speed + 0.4) * dt); p.u += (side - p.u) * Math.min(1, dt * 4)
     if (p.v >= RUN.pal.stitch || (s.v > RUN.pal.stitch + 6 && s.v < RUN.stop - 14)) { p.state = 'stitch'; p.at = s.t; say(s, 'stitch'); return ['step'] }
@@ -119,8 +121,8 @@ function busStep(s: RunS): ActCue[] {
   // he is at the doors (the back of the bus is `busLen` behind its front)
   const doors = s.busV - RUN.busLen * 0.35
   if (s.v >= doors - 0.4) {
-    if (s.t < s.depart) { s.made = 'early'; s.done = true; burst(s, 'confetti', {u: RUN.busU - 1, y: 1.6, v: doors}, 22); ev.push('objective', 'crowd-roar') }
-    else if (busSpeed(s) <= RUN.catch) { s.made = 'door'; s.done = true; burst(s, 'spark', {u: RUN.busU - 1, y: 1.4, v: doors}, 16); ev.push('door', 'objective') }
+    if (s.t < s.depart) { s.made = 'early'; s.done = true; call(s, 'made', true); burst(s, 'confetti', {u: RUN.busU - 1, y: 1.6, v: doors}, 22); ev.push('objective', 'crowd-roar') }
+    else if (busSpeed(s) <= RUN.catch) { s.made = 'door'; s.done = true; call(s, 'made', true); burst(s, 'spark', {u: RUN.busU - 1, y: 1.4, v: doors}, 16); ev.push('door', 'objective') }
   }
   if (!s.done && (s.t >= s.limit || (s.t > s.depart && busSpeed(s) > RUN.catch && s.v < doors - 0.4))) { s.done = true; ev.push('gauge-down') }
   return ev
@@ -130,9 +132,16 @@ function busStep(s: RunS): ActCue[] {
 export function runInput(s: RunS, i: {k: 'down' | 'move' | 'up'; p: {x: number; y: number}; t: number}): ActCue[] {
   if (s.done) return []
   if (i.k === 'down') { s.swipe = {p: i.p, t: i.t}; s.downT = s.t; return [] }
-  if (i.k !== 'up' || !s.swipe) return []
+  if (!s.swipe) return []
+  // the finger may stay down: a lane, a jump or the way back answers the moment it is swiped, and he keeps sprinting
+  if (i.k === 'move') { const mx = i.p.x - s.swipe.p.x, my = i.p.y - s.swipe.p.y; if (Math.hypot(mx, my) < 0.09) return []; s.swipe = {...s.swipe, p: i.p, moved: true}; return turn(s, mx, my) }
+  if (s.swipe.moved) { s.swipe = null; return [] }
   const dx = i.p.x - s.swipe.p.x, dy = i.p.y - s.swipe.p.y, long = s.t - s.downT > RUN.hold; s.swipe = null
   if (Math.hypot(dx, dy) < 0.05) return long ? [] : stride(s, i.t)
+  return turn(s, dx, dy)
+}
+/** across is a lane, up a jump, down back for the friend */
+function turn(s: RunS, dx: number, dy: number): ActCue[] {
   if (Math.abs(dx) > Math.abs(dy)) { const l = clamp(s.lane + (dx > 0 ? 1 : -1), 0, 2); if (l === s.lane) return []; s.lane = l; return ['step'] }
   // down is back: he turns round for the friend who stopped
   if (dy > 0) return fetchPal(s)
@@ -179,5 +188,5 @@ export const RUN_DEF: Act3dDef<RunS> = {
   cast: s => { const p = s.pal
     return [{who: 'mate', at: {u: p.u, y: 0, v: p.v}, face: 0, pose: s.done && p.state === 'with' ? {speed: 0, celebrate: !!s.made, panting: true, mood: s.made ? 'laugh' : 'smile'}
       : p.state === 'stitch' ? {speed: 0, crouch: 0.35, lookDown: 0.6, panting: true, mood: 'worried'} : {speed: p.state === 'with' ? s.speed : p.state === 'left' ? 1.4 : Math.min(RUN.pal.pace, s.speed), effort: 0.8, panting: true, mood: 'neutral'}}] },
-  cam: (s, aspect) => { const k = clamp((s.speed - RUN.jog) / (RUN.max - RUN.jog)); return {at: {u: s.u * 0.4 + 0.4, y: aspect < 1 ? 3 : 2.6, v: s.v - (aspect < 1 ? 6 : 5.2) - k - (s.pal.fetch ? 3 : 0)}, look: {u: s.u * 0.3, y: 1.3, v: s.v + 7}, fov: (aspect < 1 ? 64 : 52) + 8 * k, rate: 8} },
+  cam: (s, aspect) => { const k = clamp((s.speed - RUN.jog) / (RUN.max - RUN.jog)); const tall = aspect < 1; return {at: {u: s.u * 0.55 + 0.35, y: (tall ? 2.5 : 2.1) - 0.35 * k, v: s.v - (tall ? 4.9 : 4.2) + 0.5 * k - (s.pal.fetch ? 3 : 0)}, look: {u: s.u * 0.5 + 0.2, y: tall ? 1.15 : 1.35, v: s.v + 7}, fov: (tall ? 62 : 50) + 15 * k, rate: 9} },
 }

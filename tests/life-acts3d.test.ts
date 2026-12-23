@@ -5,7 +5,7 @@
  * the call and slips off it, the chant scores on the ring. Same seed, same act; the card's flag keys, unchanged.
  */
 import {describe, expect, it} from 'vitest'
-import {newAct3d, def3d, IN_WORLD, isInWorld, anchorFor, toWorld, toLocal, frameOf, lensOf, tierOf, type Act3dState} from '@/lib/life/hood/acts3d'
+import {newAct3d, def3d, IN_WORLD, isInWorld, setOf, anchorFor, toWorld, toLocal, frameOf, lensOf, tierOf, type Act3dState} from '@/lib/life/hood/acts3d'
 import {hud3d, stat3d, story3d} from '@/lib/life/hood/acts3d/shell3d'
 import {SCRIPT_WORDS} from '@/lib/life/hood/story/script/words'
 import {storyWord} from '@/lib/life/hood/story/words'
@@ -13,7 +13,7 @@ import {KICK3, dive, drawnWay, guessOf, kickInput, kickStart, strike, kickStep, 
 import {carryStart, carryStep, carryInput, carryTap, type CarryS} from '@/lib/life/hood/acts3d/carry'
 import {RUN, canFetch, fetchPal, runHold, runStart, runStep, stride, runTap, type RunS} from '@/lib/life/hood/acts3d/run'
 import {ropeStart, ropeStep, pull, beatOf, type RopeS} from '@/lib/life/hood/acts3d/rope'
-import {chantStart, chantStep, clap, landings, type ChantS} from '@/lib/life/hood/acts3d/chant'
+import {allUp, CHANT, chantInput, chantStart, chantStep, chantTap, ripe, waiting, type ChantS} from '@/lib/life/hood/acts3d/chant'
 import {rayAt, touchOn, glassOf} from '@/lib/life/hood/acts3d/project'
 import {ACTS3D_WORDS} from '@/lib/life/hood/acts3d/words'
 import {newAct, actResult, actTap, actStep, actDone} from '@/lib/life/hood/acts/acts'
@@ -179,23 +179,55 @@ describe('acts3d · the rope and the chant', () => {
     const b = ropeStart({level: 0, act: 'banner-crew', seed: 1}); ropeStep(b, beatOf(b) * 0.5); pull(b)
     expect(b.off).toBe(1); expect(Math.abs(b.tilt)).toBeGreaterThan(0)
   })
-  it('a clap on a landing mark is in; the clean rounds are the flag the story reads', () => {
-    const s = chantStart({level: 0, act: 'terrace-echo', seed: 1}) as ChantS
-    let guard = 0
-    while (!s.done && guard++ < 20000) {
-      const before = s.phaseT; chantStep(s, 1 / 120)
-      if (s.phase === 'answer') for (const l of landings(s)) if (before < l && s.phaseT >= l) clap(s)
+  /** he leads every song: up, across the end, held until the drum stops (or let go `early`), and left alone in the song `lazy` */
+  const conduct = (o: {early?: boolean; lazy?: number; still?: boolean} = {}) => {
+    const s = chantStart({level: 0, act: 'terrace-echo', seed: 1}) as ChantS; let k = 0
+    for (let g = 0; !s.done && g < 20000; g++) {
+      chantStep(s, 1 / 60); if (s.phase === 'rest' || s.round === o.lazy) { k = 0; continue }
+      if (!s.hand) { k = 0; chantInput(s, {k: 'down', p: {x: 0.5, y: 0.75}}) }
+      if (s.phase === 'raise') { k += 1 / 60; chantInput(s, {k: 'move', p: {x: o.still || s.round === 0 ? 0.5 : 0.5 + 0.34 * Math.sin(k * 4), y: 0.75 - Math.min(0.32, k * 0.8)}}) }
+      else if (o.early || ripe(s)) chantInput(s, {k: 'up', p: {x: 0.5, y: 0.4}})
     }
-    expect(s.inTime).toBe(s.rounds)
+    return s
+  }
+  it('he leads the end with his hands: raise, hold, let go; every song that roared is the flag the story reads', () => {
+    const s = conduct(); expect(s.inTime).toBe(s.rounds); expect(s.loud).toBe(s.rounds)
     expect(def3d('terrace-echo').result(s)).toMatchObject({grade: 'clean', tier: 'clean', flags: {'script:F09:echo': s.rounds}})
+    // let go before the drum stops and they only half roar; a song nobody led dies, and the others still count
+    const e = conduct({early: true}); expect(e.inTime).toBe(e.rounds); expect(def3d('terrace-echo').stars(e)).toBe(2)
+    const m = conduct({lazy: 1}); expect(m.inTime).toBe(m.rounds - 1); expect(def3d('terrace-echo').stars(m)).toBe(2)
+  })
+  it('the first song is understood by moving a finger up once; from the second he has to reach all of them', () => {
+    const s = chantStart({level: 0, act: 'terrace-echo', seed: 4}) as ChantS
+    chantInput(s, {k: 'down', p: {x: 0.5, y: 0.75}}); for (let t = 0; t < 1.5 && s.phase === 'raise'; t += 1 / 60) { chantInput(s, {k: 'move', p: {x: 0.5, y: 0.4}}); chantStep(s, 1 / 60) }
+    expect(s.phase).toBe('hold')
+    const st = conduct({still: true}); expect(st.inTime).toBe(1)
+    const two = chantStart({level: 0, act: 'terrace-echo', seed: 4}) as ChantS; two.round = 1
+    chantInput(two, {k: 'down', p: {x: 0.2, y: 0.75}}); for (let t = 0; t < 1; t += 1 / 60) { chantInput(two, {k: 'move', p: {x: 0.34, y: 0.4}}); chantStep(two, 1 / 60) }
+    expect(two.lift[0]).toBeGreaterThan(0.6); expect(two.lift[2]).toBeLessThan(0.1); expect(waiting(two)).toBe(2)
+  })
+  it('nobody is hurried and no tap is on a beat: a finger lifted too soon only sits them down, held too long his arms give', () => {
+    const s = chantStart({level: 0, act: 'terrace-echo', seed: 2}) as ChantS
+    for (let t = 0; t < CHANT.patience; t += 1 / 60) chantStep(s, 1 / 60)
+    expect(s.phase).toBe('raise')
+    chantInput(s, {k: 'down', p: {x: 0.5, y: 0.75}}); chantInput(s, {k: 'up', p: {x: 0.5, y: 0.75}}); expect(s.phase).toBe('raise'); expect(s.inTime).toBe(0)
+    const h = chantStart({level: 0, act: 'terrace-echo', seed: 2}) as ChantS; h.lift = [1, 1, 1]; h.hand = {x: 0.5, from: 0.8, h: 1}
+    chantStep(h, 1 / 60); expect(h.phase).toBe('hold'); for (let t = 0; t < CHANT.tire + 0.1; t += 1 / 60) chantStep(h, 1 / 60); expect(allUp(h)).toBe(false); expect(h.phase).toBe('raise')
+    const t = chantStart({level: 0, act: 'terrace-echo', seed: 2}) as ChantS
+    for (let k = 0; !t.done && k < 9000; k++) { chantStep(t, 1 / 60); if (k % 24 === 0) chantTap(t) }
+    expect(t.inTime).toBe(t.rounds); expect(def3d('terrace-echo').stars(t)).toBe(2)
+  })
+  it('the acts of the end are played at the end, the others where he stands', () => {
+    expect(setOf('chant')).toBe(setOf('rope')); expect(setOf('chant')).not.toBeNull(); for (const k of ['kick', 'run', 'carry', 'spray'] as const) expect(setOf(k)).toBeNull()
   })
 })
 
 describe('acts3d · the door the host uses', () => {
   it('every physical act is in the world; every act writes exactly the card version\'s flag keys', () => {
-    expect([...IN_WORLD].sort()).toEqual(['banner-crew', 'first-touch', 'four-journeys', 'last-bus', 'penalty-wall', 'shirt-rescue', 'street-football', 'terrace-echo', 'tile-flick'])
+    expect([...IN_WORLD].sort()).toEqual(['banner-crew', 'first-touch', 'four-journeys', 'gate-flare', 'last-bus', 'penalty-wall', 'shirt-rescue', 'street-football', 'terrace-echo', 'tile-flick'])
     expect(isInWorld('radio-dial')).toBe(false)
-    for (const id of IN_WORLD) {
+    // (the flare at the gate was born in the world: it has no card version to agree with, `life-gate-flare.test.ts`)
+    for (const id of IN_WORLD.filter(x => def3d(x).kind !== 'frisk')) {
       const a = newAct3d(id, {seed: 21}), d = def3d(id)
       run(a, 60, 1 / 30, i => { if (i % 15 === 0) d.tap(a) })
       expect(a.done).toBe(true)

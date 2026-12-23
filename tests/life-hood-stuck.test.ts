@@ -50,7 +50,7 @@ describe('a way that starts with a word opens its game when the word is said at 
   }, 300_000)
   it('the host hands the word said at accept to the end of the talk, and the end of the talk opens it through wordAct', () => {
     expect(host).toMatch(/if \(a\.said\) \{[^\n]*\n[^\n]*\n\s*sayRef\.current = said \}/)
-    expect(host).toMatch(/a = gameAfterTalk\(missionById\(mid!\) \?\? null, ap, say\); if \(a\) setAct\(a\)/)
+    expect(host).toMatch(/a = gameAfterTalk\(missionById\(mid!\) \?\? null, ap, say\); if \(a\) callFor\(a, mid!\)/) // it is asked for, and his yes opens it (rule life-the-story-calls)
     // gameAfterTalk is wordAct on every way but the one met at the ground (title-night.ts → arrivalLine)
     for (const m of MISSIONS) for (const a of m.approaches) for (const st of a.steps) if (st.do === 'talk' && !(m.id === 'hta-four-days' && a.id === 'the-steps'))
       expect(gameAfterTalk(m, a.id, st.say), `${m.id}/${a.id}`).toBe(wordAct(m, a.id, st.say))

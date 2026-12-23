@@ -3960,6 +3960,21 @@
       "noteHe": "סחורת הקיוסק, העיתונים, השולחנות, הכוסות, הדומינו ולוחיות הרישוי נבנו מקוד שבמאגר: בלי מותג, בלי מספר רכב אמיתי."
     },
     {
+      "key": "life-mini-game-sets",
+      "kind": "prop",
+      "origin": "procedural",
+      "folder": "public/life/games",
+      "match": ["*.glb"],
+      "sourceUrl": "https://github.com/maordubel/fanlife/tree/main/scripts/life/blender/games",
+      "sourceTitle": "scripts/life/blender/games/build.py + pose.mjs + pack.mjs, 23.12.2026",
+      "treatment": [
+        "bake",
+        "meshopt"
+      ],
+      "confidence": 2,
+      "noteHe": "הסטים של משחקי היציע, נבנו בבלנדר בריפו הזה: היציע, השער, החצר, התוף, הדגל, האבוקה והקהל בשלוש תקופות (הגופים של המשחק עצמו, בתנוחות עמידה וקפיצה)."
+    },
+    {
       "key": "kit-worn-book-2026-12-23",
       "kind": "generated",
       "origin": "procedural",
@@ -3999,7 +4014,8 @@
       "origin": "archive-scan",
       "folder": "public/club-kits/worn",
       "match": [
-        "own/*.webp"
+        "own/*.webp",
+        "own/*.svg"
       ],
       "sourceUrl": null,
       "sourceTitle": "brand/source/kits/hapoel-owner · public/club-kits · scripts/kits/worn/cut-marks.py",

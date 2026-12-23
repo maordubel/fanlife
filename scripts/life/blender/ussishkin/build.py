@@ -95,6 +95,8 @@ if BAKE:
 bpy.ops.wm.save_as_mainfile(filepath=str(WORK / 'ussishkin-paint.blend'))
 # ---- export: one material per atlas, named for the game; no image goes into the GLB (the game loads the WebP by tier) ----
 interior = bpy.data.objects.new('interior', None); col.objects.link(interior)
+if 'exterior' in obs:
+    obs['exterior'].name = 'shell'   # or the parent below is named exterior.001 and the game finds only this mesh, without the billboard
 exterior = bpy.data.objects.new('exterior', None); col.objects.link(exterior)
 for k, ob in obs.items():
     m = bpy.data.materials.new('ussk-' + k); m.use_nodes = True

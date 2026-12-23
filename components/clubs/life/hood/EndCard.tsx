@@ -11,6 +11,7 @@
  * drawn page (rule two-logos: that badge only there).
  */
 import {useEffect, useRef, useState} from 'react'
+import {BODY, HEAD, loadHead} from './type'
 import {END_CARD_INK} from '@/lib/life/hood/endCardInk'
 import type {EndCard as Model} from '@/lib/life/hood/story/ending'
 import {langDir, screenLang} from '@/lib/life/hood/lang'
@@ -42,9 +43,7 @@ export async function paintEndCard(o: {format: Format; line: string; ask: string
   const ctx = c.getContext('2d')
   if (!ctx) return null
   const paper = token('--life-scene-awning-cream', END_CARD_INK.paper), ink = token('--life-scene-navy', END_CARD_INK.ink), accent = o.accent || token('--life-scene-car-red', END_CARD_INK.accent)
-  // the signboard's face in every script: the same stack as the game's heads
-  const HEAD = `'Life Latin Head', 'Weekly Greek Caps', 'Life Hebrew Head', 'Arial Narrow', sans-serif`, BODY = `'Heebo', 'Noto Sans', system-ui, sans-serif`
-  await Promise.all(["800 60px 'Life Latin Head'", "800 60px 'Weekly Greek Caps'", "800 60px 'Life Hebrew Head'"].map(f => document.fonts?.load(f, o.line + o.ask).catch(() => null)))
+  await loadHead(o.line + o.ask)
   if (o.page) {
     const img = new Image(); img.src = o.page
     await img.decode().catch(() => null)

@@ -16,6 +16,7 @@ import {FUN_MEMORIES} from './script/fun'
 import {flagsAsLived} from './script/act-owner'
 import {TRACK_MEMORIES} from './tracks/scenes'
 import {CANON_AFTER} from './canon'
+import {callFlag} from './call'
 import {PAYOFF_AFTER, PAYOFF_MEMORIES} from './payoff'
 
 type S = Pick<StoryState, 'flags' | 'keeps'>
@@ -266,6 +267,8 @@ export function afterLines(s: S, mission: string, cap = 2): string[] {
   const out: string[] = [], seen = new Set<string>()
   // a replayed act's memory is the replay's own (script/act-owner.ts)
   const lived = {...s, flags: flagsAsLived(mission, s.flags)}
+  // he was asked and said no (call.ts): the first thing the card remembers is that it went on without him
+  if (s.flags[callFlag(mission)] === 'no') { seen.add('memory'); out.push('story.call.after.no') }
   for (const a of AFTER) {
     if (out.length >= cap) break
     if (a.mission !== mission || seen.has(kindOf(a.key)) || !a.when(lived)) continue

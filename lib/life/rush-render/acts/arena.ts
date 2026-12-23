@@ -13,9 +13,14 @@
 import * as THREE from 'three'
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
-import type {ArenaActor, ArenaFrame, ArenaPose, CarryScene, ChantScene, KickScene, L3, RopeScene, RunScene, SprayScene} from '@/lib/life/hood/acts3d/types'
+import type {ArenaActor, ArenaFrame, ArenaPose, CarryScene, ChantScene, KickScene, L3, RopeScene, FriskScene, RunScene, SprayScene} from '@/lib/life/hood/acts3d/types'
 import {toWorld} from '@/lib/life/hood/acts3d'
 import type {Pose} from '../figure'
+import {busOf} from '../look/fleetCars'
+import {loadModel, studioMaterial, type Raw} from '../look/field'
+import {loadProp, type PropId} from '../look/props'
+import {GATE_V} from '@/lib/life/hood/acts3d/frisk'
+import {createEnd, END, loadSet, painted} from './set'
 
 type Keep = <T extends {dispose(): void}>(x: T) => T
 export type Arena = {
@@ -25,12 +30,18 @@ export type Arena = {
   cam(f: ArenaFrame): {pos: THREE.Vector3; look: THREE.Vector3; fov: number; rate: number}
   /** the bodies in the world: where, which way, and the pose for `figure.pose` */
   actors(f: ArenaFrame): {hero: WorldActor; cast: (WorldActor & {who: string})[]}
+  /** the act's own ground under his feet (the yard's slab), or null: the street's */
+  floor(f: ArenaFrame): number | null
+  /** after the bodies are posed: the flare, the ropes and the drum's stick go into the hands that hold them (`grip` reads a palm) */
+  hold(f: ArenaFrame, grip: (who: string, side: 'l' | 'r', at: THREE.Vector3, axis: THREE.Vector3) => boolean): void
+  /** the act is being asked of him (story/call.ts): its set and its crowd are fetched while he answers; resolves with what is then to be warmed */
+  soon(k: ArenaFrame['scene']['k']): Promise<THREE.Object3D | null>
   dispose(): void
 }
-export type WorldActor = {x: number; z: number; y: number; face: number; pose: Pose}
+export type WorldActor = {x: number; z: number; y: number; face: number; pose: Pose; /** rolled over his feet, radians (a dive) */ roll: number}
 
 /* the act's own small palette (paint, chalk, wood, the city's bus): never a club colour, never yellow */
-const INK = {brickA: '#7d4436', brickB: '#6a3a30', brickC: '#8a5444', mortar: '#4a3f3a', chalk: '#f4f1ea', glow: '#ffffff', wood: '#8a6a48', woodDark: '#5c4632', bin: '#3d4a45', bench: '#5b4636', pram: '#2f3a52', bus: '#5d6f86', busDark: '#1d2530', wheel: '#151515', pole: '#9aa0a6', water: '#26313d', kerb: '#9c9a94', jacketA: '#26303f', jacketB: '#5a2a2a', ball: '#f2efe8', ballInk: '#1e2430', rope: '#d8cfbd', dust: '#8b7d6b', glass: '#16202b', tail: '#8e2f2a', lamp: '#e9ecef', busRoof: '#72839a', plate: '#d9dde1', lid: '#2b3532', pramCloth: '#465575'} as const
+const INK = {brickA: '#a8614b', brickB: '#935243', brickC: '#b87560', mortar: '#7a6a62', chalk: '#f4f1ea', glow: '#ffffff', wood: '#8a6a48', woodDark: '#5c4632', bin: '#3d4a45', bench: '#5b4636', pram: '#2f3a52', bus: '#5d6f86', busDark: '#1d2530', wheel: '#151515', pole: '#9aa0a6', water: '#26313d', kerb: '#9c9a94', jacketA: '#26303f', jacketB: '#5a2a2a', ball: '#f2efe8', ballInk: '#1e2430', rope: '#d8cfbd', dust: '#8b7d6b', glass: '#16202b', tail: '#8e2f2a', lamp: '#e9ecef', busRoof: '#72839a', plate: '#d9dde1', lid: '#2b3532', pramCloth: '#465575'} as const
 
 function canvas(w: number, h: number, draw: (g: CanvasRenderingContext2D) => void, keep: Keep, repeat = false): THREE.CanvasTexture {
   const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d')!)
@@ -39,11 +50,12 @@ function canvas(w: number, h: number, draw: (g: CanvasRenderingContext2D) => voi
   return t
 }
 /** a seeded wobble for hand-drawn chalk (the same stroke every time) */
+const UP = new THREE.Vector3(0, 1, 0), palmA = new THREE.Vector3(), palmB = new THREE.Vector3(), axisA = new THREE.Vector3(), axisB = new THREE.Vector3(), ROPE_FREE = 18
 const wob = (i: number) => { const h = Math.sin(i * 12.9898) * 43758.5453; return h - Math.floor(h) - 0.5 }
 /** a local point in the props' group (the group carries the anchor's turn: x is −u) */
 const at = (o: THREE.Object3D, p: L3, dy = 0) => o.position.set(-p.u, p.y + dy, p.v)
 
-export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string; s: string; t: string}; banned: (hex: string) => boolean; ground: (x: number, z: number) => number}): Arena {
+export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string; s: string; t: string}; banned: (hex: string) => boolean; ground: (x: number, z: number) => number; lite: boolean; year: () => number | null}): Arena {
   const {scene, keep} = o
   const club = [o.skin.p, o.skin.s, o.skin.t].filter(c => !o.banned(c))
   const cA = club[0] ?? INK.chalk, cB = club.find(c => c !== cA) ?? INK.busDark
@@ -109,24 +121,26 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
     for (let i = 0; i < 13; i++) g.fillRect(20 + i * 5, 95, 3, 19)
     g.fillStyle = INK.chalk; g.globalAlpha = 0.85; g.fillRect(0, 78, 512, 8); g.globalAlpha = 1
   }, keep)
-  const bannerTex = canvas(512, 128, g => {
-    // the club's colours in halves and a chevron, no letters (a banner is the end's, not a word of ours)
-    g.fillStyle = cA; g.fillRect(0, 0, 512, 128); g.fillStyle = cB; g.fillRect(0, 64, 512, 64)
-    g.fillStyle = INK.chalk; g.beginPath(); g.moveTo(196, 14); g.lineTo(256, 64); g.lineTo(316, 14); g.lineTo(296, 14); g.lineTo(256, 46); g.lineTo(216, 14); g.closePath(); g.fill()
-    g.beginPath(); g.moveTo(196, 114); g.lineTo(256, 64); g.lineTo(316, 114); g.lineTo(296, 114); g.lineTo(256, 82); g.lineTo(216, 114); g.closePath(); g.fill()
-    for (let x = 0; x < 512; x++) {
-      g.globalAlpha = 0.14 * Math.abs(Math.sin(x * 0.105))
-      g.fillStyle = Math.cos(x * 0.097) < 0 ? INK.wheel : INK.glow
-      g.fillRect(x, 0, 1, 128)
-    }
+  // the end's own banner, no letters: the club's rays out of the ground, and the arms of the whole end up in front of them
+  const bannerTex = canvas(768, 832, g => {
+    const W = 768, H = 832, cx = W / 2, cy = H * 0.6
+    g.fillStyle = cB; g.fillRect(0, 0, W, H); g.fillStyle = cA
+    for (let k = 0; k < 18; k += 2) { const a = Math.PI + (k / 17) * Math.PI, d = Math.PI / 17; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(a) * 1400, cy + Math.sin(a) * 1400); g.lineTo(cx + Math.cos(a + d) * 1400, cy + Math.sin(a + d) * 1400); g.closePath(); g.fill() }
+    g.fillStyle = INK.chalk; g.beginPath(); g.arc(cx, cy, 150, Math.PI, 0); g.fill(); g.fillStyle = cA; g.beginPath(); g.arc(cx, cy, 118, Math.PI, 0); g.fill()
+    g.fillStyle = cA; g.fillRect(0, cy, W, H - cy)
+    // under the sun the club's own bands
+    g.fillStyle = INK.chalk; g.fillRect(0, cy, W, 14); for (const y of [0.42, 0.62]) g.fillRect(0, cy + (H - cy) * y, W, 26)
+    g.fillStyle = cA; g.fillRect(0, H - 60, W, 60); g.fillStyle = INK.chalk; g.fillRect(0, H - 68, W, 10); g.fillRect(0, H - 22, W, 6)
+    // sewn from strips, and folded all week in a storeroom
+    for (let x = 0; x < W; x += 64) { g.globalAlpha = 0.12; g.fillStyle = INK.wheel; g.fillRect(x, 0, 2, H) }
+    for (let y = 0; y < H; y += 104) { g.globalAlpha = 0.09; g.fillStyle = INK.glow; g.fillRect(0, y, W, 3) }
     g.globalAlpha = 1
-    g.fillStyle = INK.chalk; g.fillRect(0, 0, 512, 6); g.fillRect(0, 122, 512, 6)
   }, keep)
 
   /* ─── materials (the street's own kinds: their programs are already built) ─── */
   const std = (p: THREE.MeshStandardMaterialParameters) => keep(new THREE.MeshStandardMaterial({roughness: 0.85, metalness: 0, ...p}))
   const basic = (p: THREE.MeshBasicMaterialParameters) => keep(new THREE.MeshBasicMaterial({transparent: true, depthWrite: false, ...p}))
-  const mBrick = std({map: brick}), mBall = std({map: ballTex, roughness: 0.55}), mCrate = std({map: crateTex}), mKerb = std({color: INK.kerb}), mBus = std({map: busTex, roughness: 0.5}), mDark = std({color: INK.wheel}), mPole = std({color: INK.pole, metalness: 0.4, roughness: 0.5}), mWater = std({color: INK.water, roughness: 0.08, metalness: 0.6})
+  const mBrick = std({map: brick, emissiveMap: brick, emissive: INK.glow, emissiveIntensity: 0.22}), mBall = std({map: ballTex, emissiveMap: ballTex, emissive: INK.glow, emissiveIntensity: 0.35, roughness: 0.55}), mCrate = std({map: crateTex}), mKerb = std({color: INK.kerb}), mBus = std({map: busTex, roughness: 0.5}), mDark = std({color: INK.wheel}), mWater = std({color: INK.water, roughness: 0.08, metalness: 0.6})
   const mJacket = std({color: INK.jacketA})
   const mChalk = basic({map: chalkSq, color: INK.chalk}), mAim = basic({map: ringTex, color: INK.chalk}), mFill = basic({color: accent, opacity: 0.5, blending: THREE.AdditiveBlending}), mBlob = basic({map: blob}), mArrow = basic({map: arrowTex, color: accent, opacity: 0.9}), mRing = basic({map: ringTex, color: INK.chalk})
   const mDoor = basic({color: accent, opacity: 0.55, blending: THREE.AdditiveBlending}), mBanner = std({map: bannerTex, side: THREE.DoubleSide, roughness: 0.9}), mRope = keep(new THREE.LineBasicMaterial({color: INK.rope}))
@@ -135,8 +149,7 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
   /* ─── geometry ─── */
   const gBox = keep(new THREE.BoxGeometry(1, 1, 1)), gPlane = keep(new THREE.PlaneGeometry(1, 1)), gBall = keep(new THREE.SphereGeometry(0.11, 18, 12)), gWheel = keep(new THREE.CylinderGeometry(0.5, 0.5, 0.3, 14))
   const gFlat = keep(new THREE.PlaneGeometry(1, 1)); gFlat.rotateX(-Math.PI / 2)
-  const gBanner = keep(new THREE.PlaneGeometry(6, 1.4, 16, 1))
-  const bannerRest = Float32Array.from(gBanner.attributes.position!.array as ArrayLike<number>)
+  const BW = 9.6, BL = 10.4, BX = 18, BY = 20, gBanner = keep(new THREE.PlaneGeometry(1, 1, BX, BY))
 
   /* what stands in the road, each one merged into a single painted piece (one draw call however many parts it has) */
   type Part = {g: THREE.BufferGeometry; c: string; at?: [number, number, number]; rot?: [number, number, number]}
@@ -197,68 +210,30 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
   const stop = mk(gStop, mPaint, 'acts3d-stop', runG)
   // the rope: the banner, the rope, the bracket
   const ropeG = new THREE.Group(); root.add(ropeG)
-  const banner = mk(gBanner, mBanner, 'acts3d-banner', ropeG), bracket = mk(gBox, mPole, 'acts3d-bracket', ropeG)
-  const ropePos = new Float32Array(10 * 3), gRope = keep(new THREE.BufferGeometry()); gRope.setAttribute('position', new THREE.BufferAttribute(ropePos, 3))
+  const banner = mk(gBanner, mBanner, 'acts3d-banner', ropeG)
+  const ropePos = new Float32Array(24 * 3), gRope = keep(new THREE.BufferGeometry()); gRope.setAttribute('position', new THREE.BufferAttribute(ropePos, 3))
   const ropes = new THREE.LineSegments(gRope, mRope); ropes.frustumCulled = false; ropeG.add(ropes)
-  // the chant: the marks rolling in, his ring, the lane they roll along
   const chantG = new THREE.Group(); root.add(chantG)
-  // A single batched terrace behind the live front row. Never touches their rhythm lane.
-  const standTex = canvas(1024, 320, g => {
-    g.fillStyle = INK.busDark; g.fillRect(0, 0, 1024, 320)
-    for (let r = 0; r < 8; r++) for (let i = 0; i < 41; i++) {
-      const j = r * 41 + i, x = i * 26 + wob(j) * 10, y = r * 33 + 45 + wob(j + 20) * 12
-      g.fillStyle = [cA, INK.jacketA, cB, cA, INK.busDark][j % 5]!
-      g.beginPath(); g.ellipse(x, y + 13, 14, 21, 0, 0, Math.PI * 2); g.fill()
-      g.fillStyle = j % 3 ? INK.wood : INK.woodDark
-      g.beginPath(); g.arc(x, y - 10, 8, 0, Math.PI * 2); g.fill()
-      g.fillStyle = INK.wheel; g.fillRect(x - 8, y - 18, 16, 6)
-      if (j % 5 === 1) {
-        g.strokeStyle = INK.wood; g.lineWidth = 4
-        g.beginPath(); g.moveTo(x - 11, y + 6); g.lineTo(x - 18, y - 24)
-        g.moveTo(x + 11, y + 6); g.lineTo(x + 18, y - 24); g.stroke()
-        g.fillStyle = cA; g.fillRect(x - 22, y - 29, 44, 8)
-        g.fillStyle = cB; for (const dx of [-17, -12, 10, 15]) g.fillRect(x + dx, y - 29, 3, 8)
-      }
-    }
-    g.fillStyle = INK.busDark; g.fillRect(0, 282, 1024, 38)
-    g.fillStyle = cA; g.fillRect(0, 285, 1024, 18)
-    g.fillStyle = cB; g.fillRect(0, 303, 1024, 6)
-  }, keep)
-  const stand = mk(gPlane, basic({map: standTex}), 'acts3d-end', chantG)
-  stand.rotation.y = Math.PI; stand.scale.set(28, 7.6, 1); stand.position.set(0, 3.79, 9.5)
-  // Reuse the game's terrace art. Print it in club inks once when the image arrives.
-  // Leave the procedural rows in place on first paint or when the asset is unavailable.
-  const crowdImage = typeof Image === 'undefined' ? null : new Image()
-  if (crowdImage) {
-    crowdImage.onload = () => {
-      const g = (standTex.image as HTMLCanvasElement).getContext('2d')
-      if (!g) return
-      g.save()
-      g.fillStyle = INK.busDark; g.fillRect(0, 0, 1024, 282)
-      g.filter = 'grayscale(1) contrast(1.16)'
-      for (let k = 0; k < 2; k++) {
-        const h = crowdImage.naturalHeight
-        g.drawImage(crowdImage, 0, h * 0.225, crowdImage.naturalWidth, h * 0.4, k ? -85 : 0, k * 131 - 22, 1112, 184)
-      }
-      g.filter = 'none'
-      g.globalCompositeOperation = 'soft-light'; g.fillStyle = cA; g.fillRect(0, 0, 1024, 285)
-      g.globalCompositeOperation = 'source-over'
-      // The scarves hang from the rail, behind the cast and the timing rings.
-      for (let x = 0; x < 1024; x += 125) {
-        g.fillStyle = cA; g.fillRect(x, 266, 117, 41)
-        g.fillStyle = cB; g.fillRect(x, 276, 117, 7)
-        for (let k = 0; k < 8; k++) g.fillRect(x + 4 + k * 15, 290, 6, 9)
-      }
-      g.restore(); standTex.needsUpdate = true
-    }
-    crowdImage.src = '/life/art/standCrowd.webp'
-  }
-  const marks = inst(gFlat, mRing, 10, 'acts3d-marks', chantG, true), ring = mk(gFlat, mRing, 'acts3d-ring', chantG), lane = mk(gFlat, mBlob, 'acts3d-lane', chantG)
+  // the drum's stick, in the drummer's fist
+  const beater = new THREE.Mesh(keep(mergeGeometries([new THREE.CylinderGeometry(0.011, 0.013, 0.34, 7), new THREE.SphereGeometry(0.036, 8, 6).translate(0, 0.18, 0)])!), mCrate); beater.name = 'acts3d-beater'; beater.visible = false; chantG.add(beater)
+  // the end itself (set.ts): the terrace, its people, the drum and the flags, for the song and for the banner
+  const end = createEnd({keep, lite: o.lite, a: cA, b: cB, ink: {chalk: INK.chalk, dark: INK.busDark}, year: o.year}); root.add(end.group)
+  // the crew's call, at his hands: a ring that closes on a ring
+  const still3 = mk(gPlane, basic({map: ringTex, color: INK.chalk, opacity: 0.5}), 'acts3d-ring', ropeG), closing3 = mk(gPlane, mRing, 'acts3d-closing', ropeG)
+  still3.rotation.y = closing3.rotation.y = Math.PI
   // the wall: the spray game's own canvas laid on the bricks (its texture follows the paint), and the can's mist
   const sprayG = new THREE.Group(); root.add(sprayG)
   const mPiece = basic({color: INK.glow, opacity: 1}), piece = mk(gPlane, mPiece, 'acts3d-piece', sprayG)
   let pieceTex: THREE.CanvasTexture | null = null, pieceOf: HTMLCanvasElement | null = null, pieceTick = 0
-  const groups = {kick, carry, run: runG, rope: ropeG, chant: chantG, spray: sprayG} as const
+  // THE GATE: the way in (one built piece), the flare in his hand, the van it can end in; and the light of a lit one
+  const friskG = new THREE.Group(); root.add(friskG)
+  const way = mk(gBox, mPaint, 'acts3d-gate', friskG), stick = mk(gBox, mPaint, 'acts3d-flare', friskG), van = mk(gBox, mPaint, 'acts3d-van', friskG); way.visible = van.visible = false; way.position.z = GATE_V; stick.scale.set(0.035, 0.24, 0.035)
+  // the smoke is the club's own colour, the strongest one it may print
+  const strong = [...club].sort((a, b) => { const s = (h: string) => new THREE.Color(h).getHSL({h: 0, s: 0, l: 0}); const x = s(a), y = s(b); return y.s * Math.min(y.l, 1 - y.l) - x.s * Math.min(x.l, 1 - x.l) })[0] ?? accent, bright = '#' + new THREE.Color(strong).lerp(new THREE.Color(INK.glow), 0.25).getHexString()
+  const mBurn = basic({map: soft, color: bright, opacity: 0, blending: THREE.AdditiveBlending}), mCore = basic({map: soft, color: INK.glow, opacity: 0, blending: THREE.AdditiveBlending}), mSmoke = basic({map: soft, color: bright, opacity: 0.22})
+  const burn = mk(gPlane, mBurn, 'acts3d-burn', friskG), core = mk(gPlane, mCore, 'acts3d-core', friskG), smoke = Array.from({length: 7}, () => mk(gPlane, mSmoke, 'acts3d-smoke', friskG))
+  for (const x of [burn, core, ...smoke]) { x.rotation.y = Math.PI; x.visible = false }
+  const groups = {kick, carry, run: runG, rope: ropeG, chant: chantG, spray: sprayG, frisk: friskG} as const
 
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), sc = new THREE.Vector3(), ps = new THREE.Vector3(), col = new THREE.Color()
   const place = (im: THREE.InstancedMesh, i: number, p: L3, s: [number, number, number], rot: [number, number, number] = [0, 0, 0], c?: string) => {
@@ -266,6 +241,47 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
     if (c && im.instanceColor) im.setColorAt(i, col.set(c))
   }
   const done = (im: THREE.InstancedMesh, n: number) => { im.count = n; im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true }
+
+  /* ─── the street's own models (docs/life/models.md): the plain shapes above stand in until they arrive ─── */
+  const near = (raw: Raw) => raw.lods[o.lite ? Math.min(1, raw.lods.length - 1) : 0]!, wear = (raw: Raw, second?: string) => keep(studioMaterial(raw.source, {second}))
+  /** what has to be read at dusk (a post, a thing in his way) gives back a little of its own colour */
+  const lift1 = (m: THREE.Material): THREE.Material => { const x = m as THREE.MeshStandardMaterial; if (x.isMeshStandardMaterial) { x.emissive.set(INK.glow); x.emissiveMap = x.map; x.emissiveIntensity = x.map ? 0.28 : 0; x.needsUpdate = true } return m }
+  const put1 = (path: string, then: (g: THREE.BufferGeometry, m: THREE.Material, raw: Raw) => void, second?: string) => void loadModel(path).then(raw => { if (raw?.source) then(near(raw), wear(raw, second), raw) })
+  /** a room's piece as one shape (its parts share a picture) */
+  const put2 = (id: PropId, pick: RegExp | null, then: (g: THREE.BufferGeometry, m: THREE.Material) => void) => void loadProp(id).then(p => { if (!p) return
+    p.updateMatrixWorld(true); const all: THREE.BufferGeometry[] = []; let m: THREE.Material | null = null
+    p.traverse(x => { const k = x as THREE.Mesh; if (!k.isMesh || (pick && !pick.test(k.name + ' ' + (k.parent?.name ?? '')))) return; const g = new THREE.BufferGeometry(), v = new THREE.Vector4()
+      for (const a of ['position', 'normal', 'uv'] as const) { const src = k.geometry.getAttribute(a) as THREE.BufferAttribute, w = a === 'uv' ? 2 : 3, out = new Float32Array(src.count * w); for (let i = 0; i < src.count; i++) { v.fromBufferAttribute(src, i); out[i * w] = v.x; out[i * w + 1] = v.y; if (w > 2) out[i * w + 2] = v.z } g.setAttribute(a, new THREE.BufferAttribute(out, w)) }
+      g.setIndex(k.geometry.index ? Array.from(k.geometry.index.array) : null); g.applyMatrix4(k.matrixWorld); all.push(g); m ??= k.material as THREE.Material })
+    const g = all.length ? mergeGeometries(all) : null; if (g && m) then(keep(g), m) }, () => {})
+  /** a shape brought to one metre each way about its middle (the crates are placed by their size) */
+  const unit = (g: THREE.BufferGeometry) => { g.computeBoundingBox(); const b = g.boundingBox!, c = b.getCenter(new THREE.Vector3()), z = b.getSize(new THREE.Vector3()); g.translate(-c.x, -c.y, -c.z); g.scale(1 / z.x, 1 / z.y, 1 / z.z); return g }
+  const asked = new Set<string>()
+  let realBus = false, realStop = false, realStall = false, slab: THREE.Mesh | null = null
+  const FLOOR = 0.19
+  function need(k: ArenaFrame['scene']['k']) {
+    if (k === 'rope' || k === 'chant' || k === 'frisk') end.need()
+    if (asked.has(k) || typeof window === 'undefined') return
+    asked.add(k)
+    if (k === 'kick') {
+      put1('street/bin-old', (g, m) => { posts.geometry = g; posts.material = lift1(m) })
+      void loadSet('court').then(g => { const x = g && painted(g, {track: '#908c87', line: INK.chalk}); if (!x) return; slab = mk(keep(x), mPaint, 'acts3d-slab', kick); slab.position.y = -0.18; slab.receiveShadow = true; court.visible = false })
+    }
+    if (k === 'run') {
+      put1('street/bin-old', (g, m) => { things.bin.geometry = g; things.bin.material = lift1(m) }); put1('street/bench-old', (g, m) => { things.bench.geometry = g; things.bench.material = lift1(m) }); put1('street/crates-fruit', (g, m) => { things.pram.geometry = g; things.pram.material = lift1(m) })
+      put1('street/bus-stop-old', (g, m) => { stop.geometry = g; stop.material = m; realStop = true })
+      const b = busOf(o.year()); if (b) put1('vehicles/' + b.id, (g, m) => { bus.geometry = g; bus.material = m; realBus = true; trim.visible = false }, INK.chalk)
+    }
+    if (k === 'frisk') {
+      void loadSet('gate').then(g => { const x = g && painted(g, {concrete: '#a39e94', club: cA, steel: '#737b82', track: '#a9a49c', line: INK.chalk, dark: '#6c7079', lamp: INK.glow, glow: '#fff4e4'}, {lamp: 3.2, glow: 1.7, track: 1.8, dark: 1.5, concrete: 1.2, steel: 1.4}); if (x) { way.geometry = keep(x); way.visible = true } })
+      void loadSet('flare').then(g => { const x = g && painted(g, {cloth: strong, club: strong, label: INK.chalk, dark: INK.busDark}, {cloth: 1.5}); if (x) { stick.geometry = keep(x); stick.scale.setScalar(1.25) } })
+      put1('vehicles/vw-bus', (g, m) => { van.geometry = g; van.material = m; van.visible = true }, INK.chalk)
+    }
+    if (k === 'carry') {
+      put2('crate-wood', null, (g, m) => { unit(g); lift1(m); for (const x of [crates, fallen]) { x.geometry = g; x.material = m } })
+      put1('street/set-market', (g, m) => { stall.geometry = g; stall.material = m; realStall = true })
+    }
+  }
 
   let lastAct = '', lastFallen = 0, fallenAt: {u: number; v: number; r: number}[] = [], groundY = 0, parked = true
 
@@ -279,7 +295,8 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
     }
     g.lineWidth = 24; g.strokeRect(0, 0, 640, 395)
   }, keep)
-  const net = mk(gPlane, basic({map: meshTex, opacity: 0.84}), 'acts3d-net', kick)
+  const gNet = keep(new THREE.PlaneGeometry(1, 1, 14, 8)), netRest = Float32Array.from(gNet.attributes.position!.array as ArrayLike<number>); let netStill = true
+  const net = mk(gNet, basic({map: meshTex, opacity: 0.84}), 'acts3d-net', kick)
   net.rotation.y = Math.PI
   const lines = canvas(768, 768, g => {
     g.strokeStyle = INK.chalk; g.lineWidth = 5
@@ -288,7 +305,7 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
     g.beginPath(); g.arc(384, 750, 145, Math.PI, 2 * Math.PI); g.stroke()
     for (let i = 0; i < 4300; i++) g.clearRect((0.5 + wob(i)) * 768, (0.5 + wob(i+21)) * 768, 5, 3)
   }, keep)
-  const court = mk(gFlat, basic({map: lines, opacity: 0.36}), 'acts3d-court', kick)
+  const court = mk(gFlat, basic({map: lines, opacity: 0.62}), 'acts3d-court', kick)
   court.position.set(0, 0.006, 3.8); court.rotation.y = Math.PI; court.scale.set(10, 1, 10)
 
   const drawWall = (w: {v: number; w: number; h: number} | null) => {
@@ -303,6 +320,10 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
     drawWall(s.wall)
     net.visible = !!s.posts
     if (s.posts) { net.scale.set(Math.abs(s.posts[1]!.u - s.posts[0]!.u), 1.75, 1); net.position.set(0, 0.88, s.posts[0]!.v + 0.89) }
+    // the net gives where the ball hits it and swings back
+    if (s.bulge || !netStill) { const p = gNet.attributes.position as THREE.BufferAttribute, arr = p.array as Float32Array, w = net.scale.x || 1
+      for (let i = 0; i < arr.length; i += 3) { const du = netRest[i]! * w - (s.bulge?.u ?? 0), dy = netRest[i + 1]! * 1.75 + 0.88 - (s.bulge?.y ?? 0); arr[i + 2] = s.bulge && !f.still ? -0.75 * s.bulge.k * Math.exp(-(du * du + dy * dy) * 1.6) : 0 }
+      p.needsUpdate = true; netStill = !s.bulge }
     // the chalk: an outline for every square; the lit ones glow and the one just hit flashes up and out
     let n = 0, lit = 0
     for (const t of s.targets) {
@@ -312,7 +333,7 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
     }
     done(outline, n); done(fill, lit); (mFill as THREE.MeshBasicMaterial).opacity = 0.52 + (f.still ? 0 : 0.18 * Math.sin(f.t * 6))
     // the ball: rolling as it goes, its shadow under it (smaller and fainter as it rises)
-    at(ball, s.ball); ball.rotation.set(s.roll, s.spin * f.t * 6, 0)
+    at(ball, s.ball); ball.scale.setScalar(1.18); ball.rotation.set(s.roll, s.spin * f.t * 6, 0)
     shadow.position.set(-s.ball.u, 0.012, s.ball.v); const h = Math.max(0, s.ball.y - 0.11); shadow.scale.setScalar(0.42 + h * 0.25); (mBlob as THREE.MeshBasicMaterial).opacity = Math.max(0.15, 0.85 - h * 0.25)
     // the jackets for posts, the kerb, the aim ring where his finger points
     // the jackets for posts; two bins in the street
@@ -335,7 +356,7 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
     done(fallen, fallenAt.length)
     s.kerbs.forEach((k, i) => place(bumps, i, {u: 0, y: 0.03, v: k}, [2.2, 0.06, 0.22])); done(bumps, s.kerbs.length)
     const w = s.puddles[0]; puddle.visible = !!w; if (w) { puddle.position.set(0.1, 0.01, w.v + w.len / 2); puddle.scale.set(1.8, 1, w.len) }
-    stall.scale.set(1.5, 0.85, 0.8); stall.position.set(-1.1, 0.42, s.finish + 0.9)
+    if (realStall) { stall.scale.setScalar(1); stall.position.set(-0.9, 0, s.finish + 1.6); stall.rotation.y = Math.PI } else { stall.scale.set(1.5, 0.85, 0.8); stall.position.set(-1.1, 0.42, s.finish + 0.9) }
     line.position.set(0, 0.015, s.finish); line.scale.set(2.6, 1, 0.22)
   }
   function drawRun(s: RunScene, f: ArenaFrame) {
@@ -351,41 +372,52 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
     // it leans on its springs as it pulls away
     const L = BUS_L, away = s.bus.v - s.stop
     bus.position.set(-s.bus.u, 1.95 + (f.still || !s.bus.leaving ? 0 : 0.015 * Math.sin(f.t * 22)), s.bus.v - L / 2); bus.rotation.x = f.still || away <= 0 ? 0 : -0.02 * Math.exp(-away * 0.25)
-    trim.position.copy(bus.position); trim.rotation.copy(bus.rotation)
+    trim.position.copy(bus.position); trim.rotation.copy(bus.rotation); if (realBus) { bus.position.y -= 1.95; bus.position.z -= 0.65 }
     for (let i = 0; i < 4; i++) place(wheels, i, {u: s.bus.u + (i % 2 ? 1.2 : -1.2), y: 0.5, v: s.bus.v - (i < 2 ? 2 : 8)}, [1, 1, 1], [0, 0, Math.PI / 2])
-    done(wheels, 4)
-    door.visible = s.bus.doors; door.position.set(-(s.bus.u - 1.27), 1.55, s.bus.v - L * 0.35); door.rotation.set(0, Math.PI / 2, 0); door.scale.set(1.2, 2, 1); (mDoor as THREE.MeshBasicMaterial).opacity = 0.35 + 0.3 * Math.abs(Math.sin(f.t * 5))
-    stop.position.set(-(s.bus.u - 1.8), 0, s.stop - 1.5)
+    done(wheels, realBus ? 0 : 4)
+    door.visible = s.bus.doors; door.position.set(-(s.bus.u - 1.27), 1.55, s.bus.v - L * 0.35); if (realBus) door.visible = false; door.rotation.set(0, Math.PI / 2, 0); door.scale.set(1.2, 2, 1); (mDoor as THREE.MeshBasicMaterial).opacity = 0.35 + 0.3 * Math.abs(Math.sin(f.t * 5))
+    stop.position.set(-(s.bus.u - (realStop ? 6.6 : 1.8)), 0, s.stop - (realStop ? 3 : 1.5)); stop.rotation.y = realStop ? -Math.PI / 2 : 0
   }
+  const slope = Math.hypot(END.run, END.rise), dz = END.run / slope, dy = END.rise / slope
   function drawRope(s: RopeScene, f: ArenaFrame) {
-    drawWall(s.wall)
-    const bottom = 0.9, top = 4.6, y = bottom + s.banner.h * (top - bottom), v = s.wall.v - 0.12
-    banner.position.set(0, y, v); banner.rotation.set(0, Math.PI, s.banner.tilt * 0.5)
-    // the cloth moves: a ripple along it, more in the wind (none under reduced motion)
-    const pos = gBanner.attributes.position as THREE.BufferAttribute, arr = pos.array as Float32Array
-    for (let i = 0; i < arr.length; i += 3) arr[i + 2] = f.still ? 0 : Math.sin(bannerRest[i]! * 1.6 + s.banner.ripple * 3) * 0.06 * (1 - s.banner.h * 0.4)
-    pos.needsUpdate = true
-    bracket.scale.set(6.4, 0.12, 0.25); bracket.position.set(0, top + 1.05, v)
-    // the rope: from each pair of hands up to the bracket, and down from it to the banner's top corners
-    const top3 = (u: number) => [-u, top + 1, v]
-    const hands = [f.hero, ...f.cast].map(a => a.pose.reachR ?? {u: a.at.u, y: 1.6, v: 0.4})
+    drawWall(null)
+    // the cloth climbs the end over their heads: its top edge goes first, a side that is pulled off the call lags behind
+    const pos = gBanner.attributes.position as THREE.BufferAttribute, uv = gBanner.attributes.uv as THREE.BufferAttribute, h = 0.1 + 0.9 * s.banner.h
+    for (let j = 0, i = 0; j <= BY; j++) for (let k = 0; k <= BX; k++, i++) {
+      const x = k / BX - 0.5, up = 1 - j / BY, reach = Math.max(0.05, h - s.banner.tilt * x * 0.42 * Math.min(1, h * 2)), d = up * reach * BL
+      const wave = f.still ? 0 : (Math.sin(x * 9 + s.banner.ripple * 2.6 + d * 0.8) * 0.11 + Math.sin(d * 1.7 - s.banner.ripple * 3.4) * 0.09) * Math.min(1, d)
+      // the first metre comes over the front wall, then it lies on the hands of the end
+      const y = 1.25 + Math.min(1, d) * 1.75 + d * dy + wave - 0.25 * Math.sin((x + 0.5) * Math.PI) * 0.6
+      pos.setXYZ(i, -x * BW, y, END.v0 - 0.12 + Math.min(1, d) * 0.1 + d * dz); uv.setXY(i, x + 0.5, 1 - reach * (1 - up))
+    }
+    pos.needsUpdate = uv.needsUpdate = true; if (!o.lite || ++pieceTick % 2 === 0) gBanner.computeVertexNormals()
+    end.update({lift: s.banner.h >= 1 ? [1, 1, 1] : [0.25 * s.pull, 0.25 * s.pull, 0.25 * s.pull], roar: 0.2 + 0.7 * s.banner.h, wait: null, dim: false, drum: 0, showDrum: false, t: f.t, still: f.still, under: h * BL * dz})
+    // the ropes: from each pair of hands over the front wall to the cloth's top edge
+    const hands = [f.hero, ...f.cast].map(a => ({r: a.pose.reachR ?? {u: a.at.u, y: 1.6, v: 0.4}, u: a.at.u}))
     let k = 0
     const seg = (a: number[], b: number[]) => { ropePos.set(a, k); ropePos.set(b, k + 3); k += 6 }
-    hands.slice(0, 3).forEach(h => seg([-h.u, h.y, h.v], top3(h.u * 0.3)))
-    const c = Math.cos(s.banner.tilt * 0.5), sn = Math.sin(s.banner.tilt * 0.5)
-    seg(top3(-2.8), [-(-2.9 * c), y + 0.7 + 2.9 * sn, v]); seg(top3(2.8), [-(2.9 * c), y + 0.7 - 2.9 * sn, v])
+    hands.slice(0, 3).forEach(q => { const u = q.u * 3.1, d = Math.max(0.05, h - s.banner.tilt * (u / BW) * 0.42 * Math.min(1, h * 2)) * BL; seg([-q.r.u, q.r.y, q.r.v], [-u, 2.75 + d * dy, END.v0 + d * dz]) })
     gRope.setDrawRange(0, k / 3); (gRope.attributes.position as THREE.BufferAttribute).needsUpdate = true
+    // the call: at his hands, closing as the crew bend to pull
+    const near = 1 - 2 * Math.min(s.beat, 1 - s.beat), hot = near > 1 - 2 * s.window, show = s.banner.h < 1
+    still3.visible = closing3.visible = show; still3.position.set(0, 1.62, 0.5); still3.scale.setScalar(0.62); closing3.position.set(0, 1.62, 0.49); closing3.scale.setScalar(0.62 + 1.5 * (s.beat > 0.5 ? 1 - near : 1) ); mRing.color.set(hot ? accent : INK.chalk); mRing.opacity = s.beat > 0.5 || hot ? 0.35 + 0.65 * near : 0
+  }
+  function drawFrisk(s: FriskScene, f: ArenaFrame) {
+    const inside = s.set === 'end', fl = s.flare, lit = fl?.lit ?? 0
+    end.group.visible = inside; way.position.y = inside ? -200 : 0
+    if (inside) end.update({lift: [s.roar, s.roar, s.roar], roar: s.roar, wait: null, dim: false, drum: 0, showDrum: false, t: f.t, still: f.still, clear: [{x: -f.hero.at.u, z: f.hero.at.v}, ...f.cast.map(c => ({x: -c.at.u, z: c.at.v}))]})
+    van.position.set(-s.van.u, inside ? -200 : 0, s.van.v + GATE_V); van.rotation.y = Math.PI / 2
+    stick.visible = !!fl; if (fl) { stick.position.set(-fl.at.u, fl.at.y, fl.at.v); stick.rotation.set(fl.big ? 0.15 : 0.5, 0, fl.big ? 0 : 0.25) }
+    burn.visible = core.visible = lit > 0.02; for (const x of smoke) x.visible = lit > 0.02
+    if (!fl || lit <= 0.02) return
+    // it breathes, it never strobes
+    const k = f.still ? 1 : 1 + 0.07 * Math.sin(f.t * 5.3) + 0.04 * Math.sin(f.t * 8.9), y = fl.at.y + 0.24
+    burn.position.set(-fl.at.u, y, fl.at.v - 0.05); burn.scale.setScalar(2.3 * lit * k); mBurn.opacity = 0.8 * lit; core.position.set(-fl.at.u, y, fl.at.v - 0.07); core.scale.setScalar(0.7 * lit * k); mCore.opacity = lit
+    smoke.forEach((m, i) => { const a = f.still ? (i + 0.5) / 7 : (f.t * 0.16 + i / 7) % 1; m.position.set(-fl.at.u + Math.sin(i * 2.1 + a * 2) * 0.5 * a + a * 0.9, y + 0.15 + a * 2.6, fl.at.v + 0.12 + 0.05 * i); m.scale.setScalar((0.7 + 2.9 * a) * lit * Math.sin(Math.PI * Math.min(1, a * 1.15 + 0.08))) }); mSmoke.opacity = 0.8 * lit
   }
   function drawChant(s: ChantScene, f: ArenaFrame) {
     drawWall(null)
-    let n = 0
-    for (const m of s.markers) { if (n >= 10) break; const big = m.hit === 'in' ? 1.25 : 0.7; place(marks, n++, {...m.at, y: 0.025}, [big, 1, big], [0, 0, 0], m.mine ? (m.hit === 'out' ? INK.dust : accent) : INK.chalk) }
-    done(marks, n)
-    const light = 0.68 + 0.28 * s.roar + (f.still ? 0 : 0.07 * Math.cos(f.t * 6))
-    ;(stand.material as THREE.MeshBasicMaterial).color.setScalar(light)
-    const near = s.markers.some(m => m.mine && !m.hit && Math.abs(m.at.v - s.ring.v) < 0.35)
-    ring.position.set(-s.ring.u, 0.03, s.ring.v); ring.scale.setScalar(near ? 1.35 : 1.1 + (f.still ? 0 : 0.05 * Math.sin(f.t * 6)))
-    lane.position.set(0, 0.012, (s.ring.v + 5.2) / 2); lane.scale.set(1.2, 1, 5.4)
+    end.update({lift: s.lift, roar: s.roar, wait: s.wait, dim: s.call, drum: s.drum, showDrum: !s.row, t: f.t, still: f.still, ...(s.row ? {clear: [{x: -f.hero.at.u, z: f.hero.at.v}, ...f.cast.map(c => ({x: -c.at.u, z: c.at.v}))]} : {})})
   }
   function drawSpray(s: SprayScene) {
     drawWall(s.wall)
@@ -413,18 +445,21 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
     // the way the finger is drawing: bright dots along the line the ball will fly, the last ones the biggest
     if (f.scene.k === 'kick') for (const [i, p] of (f.scene.path ?? []).entries()) { if (n >= FXN) break; col.set(i % 2 ? accent : INK.chalk).multiplyScalar(0.55 + 0.45 * (i / 24)); for (let r = 0; r < 2 && n < FXN; r++) { fxPos[n * 3] = -p.u; fxPos[n * 3 + 1] = p.y + 0.03 * r; fxPos[n * 3 + 2] = p.v; fxCol[n * 3] = col.r; fxCol[n * 3 + 1] = col.g; fxCol[n * 3 + 2] = col.b; n++ } }
     // the trail of a ball in flight: the same points, fainter
-    if (f.scene.k === 'kick') f.scene.trail.forEach((p, i, all) => { if (n >= FXN) return; const k = f.still ? 0 : ((i + 1) / all.length) ** 2 * 0.85; fxPos[n * 3] = -p.u; fxPos[n * 3 + 1] = p.y; fxPos[n * 3 + 2] = p.v; fxCol[n * 3] = fxCol[n * 3 + 1] = fxCol[n * 3 + 2] = k; n++ })
+    if (f.scene.k === 'kick' && !f.still) f.scene.trail.forEach((p, i, all) => { const was = all[i - 1] ?? p, k = ((i + 1) / all.length) ** 1.4; for (let r = 0; r < 4 && n < FXN; r++, n++) { const q = r / 4; fxPos[n * 3] = -(was.u + (p.u - was.u) * q); fxPos[n * 3 + 1] = was.y + (p.y - was.y) * q; fxPos[n * 3 + 2] = was.v + (p.v - was.v) * q; fxCol[n * 3] = fxCol[n * 3 + 1] = fxCol[n * 3 + 2] = k } })
     gFx.setDrawRange(0, n); (gFx.attributes.position as THREE.BufferAttribute).needsUpdate = true; (gFx.attributes.color as THREE.BufferAttribute).needsUpdate = true
   }
 
   /* ─── the frame ─── */
+  /** how high the act's own ground is: the yard's slab, the pavement of a run, or the road */
+  const lift = (f: ArenaFrame) => (f.scene.k === 'carry' || f.scene.k === 'run' ? groundY : f.scene.k === 'kick' && slab ? FLOOR : 0)
   const worldPose = (p: ArenaPose, f: ArenaFrame): Pose => {
-    const reach = (r: L3 | null | undefined) => { if (!r) return null; const w = toWorld(f.anchor, r); return {x: w.x, y: groundY + r.y, z: w.z} }
+    const reach = (r: L3 | null | undefined) => { if (!r) return null; const w = toWorld(f.anchor, r); return {x: w.x, y: lift(f) + r.y, z: w.z} }
     return {speed: p.speed ?? 0, gesture: p.gesture ?? null, celebrate: !!p.celebrate, carry: !!p.carry, effort: p.effort ?? 0, joy: p.joy ?? 0.5, lean: p.lean ?? 0, lookDown: p.lookDown ?? 0, crouch: p.crouch ?? 0, knees: !!p.knees, panting: !!p.panting, scarfUp: !!p.scarfUp, mood: p.mood ?? 'warm', reach: reach(p.reachR), reachL: reach(p.reachL), gaze: true}
   }
-  const worldActor = (a: ArenaActor, f: ArenaFrame): WorldActor => { const w = toWorld(f.anchor, a.at); return {x: w.x, z: w.z, y: a.at.y, face: f.anchor.yaw + a.face, pose: worldPose(a.pose, f)} }
+  const worldActor = (a: ArenaActor, f: ArenaFrame): WorldActor => { const w = toWorld(f.anchor, a.at); return {x: w.x, z: w.z, y: a.at.y, face: f.anchor.yaw + a.face, pose: worldPose(a.pose, f), roll: (a.pose.dive ?? 0) * 1.12 * (Math.cos(a.face) < 0 ? -1 : 1)} }
 
   return {
+    soon(k) { need(k); return k === 'rope' || k === 'chant' || k === 'frisk' ? end.come().then(() => end.group) : Promise.resolve(null) },
     update(f, _dt, warmed) {
       if (!f) {
         // before the stage is warmed the props stay in the scene (so their programs are built with the street's), parked out of sight
@@ -434,10 +469,11 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
       if (parked || f.act + f.anchor.x + f.anchor.z !== lastAct) {
         parked = false; lastAct = f.act + f.anchor.x + f.anchor.z; lastFallen = 0; fallenAt = []
         groundY = o.ground(f.anchor.x, f.anchor.z)
-        root.position.set(f.anchor.x, f.scene.k === 'carry' || f.scene.k === 'run' ? groundY : 0, f.anchor.z); root.rotation.set(0, f.anchor.yaw, 0)
+        root.position.set(f.anchor.x, 0, f.anchor.z); root.rotation.set(0, f.anchor.yaw, 0)
       }
-      root.visible = true
+      root.visible = true; need(f.scene.k); root.position.y = lift(f)
       for (const [k, g] of Object.entries(groups)) g.visible = k === f.scene.k
+      end.group.visible = f.scene.k === 'chant' || f.scene.k === 'rope'
       outline.visible = fill.visible = f.scene.k === 'kick'
       switch (f.scene.k) {
         case 'kick': drawKick(f.scene, f); break
@@ -446,15 +482,47 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
         case 'rope': drawRope(f.scene, f); break
         case 'chant': drawChant(f.scene, f); break
         case 'spray': drawSpray(f.scene); break
+        case 'frisk': drawFrisk(f.scene, f); break
       }
       drawFx(f)
     },
     cam(f) {
-      const p = toWorld(f.anchor, f.cam.at), l = toWorld(f.anchor, f.cam.look), y0 = f.scene.k === 'carry' || f.scene.k === 'run' ? groundY : 0
+      const p = toWorld(f.anchor, f.cam.at), l = toWorld(f.anchor, f.cam.look), y0 = lift(f)
       const push = !f.still && f.scene.k === "kick" && !f.scene.aim ? Math.min(1, f.scene.trail.length / 10) * Math.max(0, Math.min(1, f.scene.ball.v / 6)) : 0
       return {pos: new THREE.Vector3(p.x, y0 + f.cam.at.y, p.z), look: new THREE.Vector3(l.x, y0 + f.cam.look.y, l.z), fov: f.cam.fov - 3.5 * push, rate: f.cam.rate}
     },
-    dispose: () => { if (crowdImage) crowdImage.onload = null; pieceTex?.dispose() },
+    // the step he stands on in the end is his own floor
+    floor: f => (f.scene.k === 'frisk' ? (f.scene.set === 'end' ? f.hero.at.y : 0) : f.scene.k === 'chant' && f.scene.row ? f.hero.at.y : f.scene.k === 'kick' && slab ? FLOOR : null),
+    hold(f, grip) {
+      const s = f.scene, L = (g: THREE.Object3D, p: THREE.Vector3) => g.worldToLocal(p)
+      if (s.k === 'frisk' && s.flare) {
+        if (!grip(s.flare.by, 'r', palmA, axisA)) return
+        friskG.updateWorldMatrix(true, false)
+        if (axisA.y < 0) axisA.negate()
+        // held low, the lit end up and clear of the fist
+        axisB.copy(palmA).add(axisA); L(friskG, palmA); L(friskG, axisB).sub(palmA).normalize()
+        stick.quaternion.setFromUnitVectors(UP, axisB); stick.position.copy(palmA).addScaledVector(axisB, 0.075)
+        if (s.flare.lit > 0.02) { palmA.addScaledVector(axisB, 0.29); burn.position.copy(palmA); burn.position.z -= 0.05; core.position.copy(palmA); core.position.z -= 0.07 }
+      } else if (s.k === 'rope') {
+        // each rope comes down from the cloth through both of his fists, and its end hangs from the lower one
+        ropeG.updateWorldMatrix(true, false)
+        ;['hero', ...f.cast.map(c => c.who)].slice(0, 3).forEach((who, i) => {
+          if (!grip(who, 'l', palmA, axisA) || !grip(who, 'r', palmB, axisB)) return
+          L(ropeG, palmA); L(ropeG, palmB); const up = palmA.y >= palmB.y ? palmA : palmB, low = up === palmA ? palmB : palmA, top = i * 6
+          const n = ROPE_FREE + i * 12
+          ropePos.set([up.x, up.y, up.z], top)
+          ropePos.set([up.x, up.y, up.z, low.x, low.y, low.z, low.x, low.y, low.z, low.x + 0.03, Math.max(0.12, low.y - 0.75), low.z - 0.06], n)
+        })
+        gRope.setDrawRange(0, 18); (gRope.attributes.position as THREE.BufferAttribute).needsUpdate = true
+      } else if (s.k === 'chant') {
+        beater.visible = grip('mate', 'r', palmA, axisA); if (!beater.visible) return
+        chantG.updateWorldMatrix(true, false); if (axisA.y < 0) axisA.negate()
+        // toward the skin of the drum, in front of him
+        axisB.copy(palmA).add(axisA); L(chantG, palmA); L(chantG, axisB).sub(palmA); axisB.z += 0.8; axisB.normalize()
+        beater.quaternion.setFromUnitVectors(UP, axisB); beater.position.copy(palmA).addScaledVector(axisB, 0.11)
+      }
+    },
+    dispose: () => { pieceTex?.dispose() },
     actors(f) { return {hero: worldActor(f.hero, f), cast: f.cast.map(c => ({...worldActor(c, f), who: c.who}))} },
   }
 }

@@ -197,3 +197,6 @@
   .mag-game[data-gate='xi'] { display: flex; flex-direction: column; block-size: 100dvh; min-block-size: 0; overflow: hidden; }
   html:has(.mag-game[data-gate='xi']), body:has(.mag-game[data-gate='xi']) { overscroll-behavior: none; }
 }
+
+/* sat down to at LIFE's café table (RumbleGame sets the seat): the café has its own board and its own way out */
+html[data-seat='cafe'] .wga-hud { display: none; }

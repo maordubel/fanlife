@@ -48,7 +48,7 @@ export const BREAK_WORDS: Record<string, string> = {
   // the café (Royal Rumble)
   'hood.break.cafe.won': 'Won · +2 in LIFE', 'hood.break.cafe.paid-won': 'Won · already paid today', 'hood.break.cafe.draw': 'Draw · play again', 'hood.break.cafe.lost': 'Full time · try again',
   'hood.break.cafe.offline': 'Original 5v5 · Play online. Café rewards are only available inside LIFE.', 'hood.break.cafe.open': 'Open Gate 9 ↗',
-  'hood.break.cafe.paid': 'Paid today · Play for fun', 'hood.break.cafe.earn': 'Café · First win today earns +2 in LIFE', 'hood.break.cafe.frame': 'Royal Rumble · Gate 9',
+  'hood.break.cafe.paid': 'Paid today · Play for fun', 'hood.break.cafe.earn': 'Café · First win today earns +2 in LIFE', 'hood.break.cafe.dealing': 'Clearing the table', 'hood.break.cafe.frame': 'Royal Rumble · Gate 9',
   'hood.break.cafe.you': 'You',
   'hood.break.cafe.tally': 'You {you}, {name} {them}',
   'hood.break.cafe.last': 'Last one: {score}',

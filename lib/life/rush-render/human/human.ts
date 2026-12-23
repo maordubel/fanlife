@@ -19,7 +19,7 @@ import {heroMotion, motionFor, type Motion} from './motion'
 import {BIKE} from '../wheels'
 import {carriesHeroGait, forgetCarriage, gaitBand, heroCarriage, newBand, type CarriageIn} from './heroGait'
 import {leadKey, leads} from './leads'
-import {signatures, signatureName, dressTop, wornDenim} from './signatures'
+import {signatures, signatureName, dressTop, openSleeves, stewardBib, wornDenim} from './signatures'
 import {makeAccessories} from './accessories'
 import {portrait, tailor} from './portrait'
 import {detail, knit, surface} from './finish'
@@ -44,6 +44,8 @@ export type HumanOptions = {
   rank?: number
   /** what a named person is known to wear; the street's people are varied by the troupe instead (no twins) */
   wear?: {cap?: boolean; beanie?: boolean; beard?: boolean; glasses?: boolean; /** square frames instead of round */ square?: boolean; moustache?: boolean; /** the body's second haircut */ hair2?: boolean}
+  /** at work at a gate: the steward's bib over his top, his cap on his head */
+  steward?: boolean
   /** a person of the street seeded by who he is (hood/streetWear.ts): he keeps his face, his rhythm and what he wears on every
    *  visit, and `wear` above is his own (not the troupe's counter) */
   seed?: number
@@ -189,6 +191,24 @@ export function humanPoint(fig: THREE.Object3D | null | undefined, what: 'head' 
   if (what === 'head' || what === 'crown' || what === 'eyes') { b.head!.getWorldPosition(out); if (what === 'eyes') { b.eye_l!.getWorldPosition(out); b.eye_r!.getWorldPosition(v2); out.lerp(v2, 0.5) } else if (what === 'crown') out.y += 0.2 * h.scale * (h.asset!.height / 1.78) + 0.02; return out }
   if (what === 'neck') return b.neck_01!.getWorldPosition(out)
   return b[what === 'shoulderL' ? 'upperarm_l' : 'upperarm_r']!.getWorldPosition(out)
+}
+
+/**
+ * The inside of a closed hand, in the world: its middle, and the way a stick held in it points (across the knuckles, the
+ * thumb's side up). Read from the bones after the pose, so what he holds never floats beside him.
+ */
+const g1 = new THREE.Vector3(), g2 = new THREE.Vector3(), g3 = new THREE.Vector3(), g4 = new THREE.Vector3()
+export function humanGrip(fig: THREE.Object3D | null | undefined, side: 'l' | 'r', at: THREE.Vector3, axis: THREE.Vector3): boolean {
+  const h = humanOf(fig); if (!h?.model || !h.skinned) return false
+  const bone = (n: string) => h.model!.getObjectByName(`${n}_${side}`), wrist = h.b[`hand_${side}`], mid = bone('middle_01'), tip = bone('middle_03'), index = bone('index_01'), pinky = bone('pinky_01')
+  if (!wrist || !mid || !tip || !index || !pinky) return false
+  h.root.updateWorldMatrix(true, false); h.model.updateMatrixWorld(true)
+  wrist.getWorldPosition(g1); mid.getWorldPosition(g2); tip.getWorldPosition(g3)
+  // the fingers fold toward the palm: that is the side the thing lies on
+  g4.subVectors(g2, g1).normalize(); g3.sub(g2); g3.addScaledVector(g4, -g3.dot(g4)); if (g3.lengthSq() > 1e-8) g3.normalize()
+  at.copy(g1).lerp(g2, 0.92).addScaledVector(g3, 0.03)
+  index.getWorldPosition(axis); axis.sub(pinky.getWorldPosition(g2)); if (axis.lengthSq() < 1e-8) return false
+  axis.normalize(); return true
 }
 
 /**
@@ -490,6 +510,12 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
           dressTop(c, m.geometry, signature, x.lite)
         })
       }
+      if (o.steward && nm === 'tint_top') {
+        const base = m.material as THREE.MeshStandardMaterial
+        m.material = mat('bib|' + base.uuid + '|' + m.geometry.uuid, base, c => stewardBib(c, m.geometry))
+      }
+      // last, over every finish: the cloth under a raised arm
+      if (nm === 'tint_top' && (!a.look || a.id.startsWith('look-hero')) || nm === 'tint_trim' && !a.look) openSleeves(m.material as THREE.MeshStandardMaterial)
       if (x.lite) m.castShadow = false
       if (/Teeth|Tongue/.test(n.name) || /Teeth|Tongue/.test(n.parent?.name ?? '')) h.mouth.push(m)
       if (/^(Brows|Lashes|Eyes|Teeth|Tongue)/.test(n.name) || /Teeth|Tongue/.test(n.parent?.name ?? '')) h.fine.push(m)
@@ -906,7 +932,7 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   // his own way of standing (hood/streetWear.ts): only while nothing else has his body — no gesture, no line, no hand
   // somewhere, not seated, not riding, not kneeling — and only as much as he is standing still
   const talking = !!st.talk || (st.speak ?? 0) > 0.2
-  const idleK: IdleKind | undefined = (st.idle ?? h.o.idle) && !gest && !cheer && !st.wave && !st.carry && !st.ticket && !sit && !kneel && !st.reach && !st.reachL && !st.cycle && !talking ? (st.idle ?? h.o.idle)! : undefined
+  const idleK: IdleKind | undefined = (st.idle ?? h.o.idle) && !st.busy && !gest && !cheer && !st.wave && !st.carry && !st.ticket && !sit && !kneel && !st.reach && !st.reachL && !st.cycle && !talking ? (st.idle ?? h.o.idle)! : undefined
   const pace = h.o.pace ?? 1, phase0 = h.o.phase ?? (S.seed % 1)
   const tb = t * pace
   // what the arms say (the chest, arms, neck and head), over whatever the legs are doing
@@ -941,6 +967,8 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   const held = idleK && still > 0.3 ? IDLE_HAND[idleK] : undefined
   if (hand && a.clip(hand[0], 'arms')) want(h, hand[0], 'arms', hand[1])
   // a hand in a pocket, round a phone or a paper, on a ball: the shape of what it holds, over a little of the relaxed curl
+  // in an act a hand that holds something is closed round it, all the way (a film's hand in a hand stays soft, below)
+  else if (st.grip && st.busy && a.clip('hand_fist', 'arms')) { want(h, 'hand_fist', 'arms', 2.4 * st.grip); if (a.clip('hand_relaxed', 'arms')) want(h, 'hand_relaxed', 'arms', 0.4) }
   else if (held && a.clip(held[0], 'arms')) { want(h, held[0], 'arms', held[1] * still); if (a.clip('hand_relaxed', 'arms')) want(h, 'hand_relaxed', 'arms', 0.9) }
   // a hand with nothing to do is never a flat fan: the fingers rest curled (about three parts relaxed to one part of the
   // clip's own straight fingers) and close and open a little, slowly, as hands at rest do (`RELAX_W`, `GRIP_W`)

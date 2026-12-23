@@ -1,0 +1,65 @@
+# LIFE · the mini-games, one card each
+
+What each game is, why it is played this way, and where its picture comes from. Written 23.12.2026 with the owner's twenty reference images beside it: the glass almost empty, the camera at his shoulder, one small meter in the world, one line from a friend.
+
+## What the evidence says, and what we did with it
+
+| Finding | Source | What it became |
+|---|---|---|
+| Medium to high feedback on every action beat both none and extreme (N = 3,018) | Kao 2020, doi 10.1016/j.entcom.2020.100359 | every touch answers with a sound, a buzz and a movement; nothing shakes without a hit |
+| Matched haptics make play feel better | University of Waterloo haptic experience lab, 2021 | a buzz on the pull, the save, the door, the steward's hand |
+| Less on-glass furniture, more immersion for players who know the game | eprints.whiterose.ac.uk/130581 | no panels. The crowd, the cloth and the stack are the meters |
+| What he must react to reads best inside the world | yorku.ca/mack/ieee_gem2015.html | arrows on the road, chalk on the wall, rings on his body |
+| About half of phone use is one-handed and three quarters is thumb | uxmatters.com, Hoober 2013 (1,333 observations) | the big button under the right thumb, 48 px and up, nothing vital at the top |
+| People play for fun and to unwind; 55% on a phone | ESA 2025 (24,216 players) | no clock without a story reason, a miss is a scene, one round is one to two minutes |
+| Quick-time prompts are disliked when failure is only "again" | design criticism of the genre | failure is always a picture of its own: he takes the ball, the cloth goes crooked, the van door shuts |
+
+Nobody outside the studio has played these yet. The numbers above are other people's studies; the proof for ours is the owner's round and, after opening, the drop-off per game.
+
+## The cards
+
+| Game | The hand | The camera | The meter in the world | 3D or 2D | Why it is fun |
+|---|---|---|---|---|---|
+| The run to the bus (`run.ts`) | hold to sprint, let go to breathe, tap to jump, one tap to go back for the friend | low behind him, pulls wide as he speeds | his breath round the button; the bus itself | 3D | speed, and one human choice in the middle |
+| Football in the yard (`kick.ts`) | draw the ball's way; dive when it is his turn | behind the ball, the goal open | balls left; the keeper's body | 3D, the line drawn flat on the glass | the ball goes exactly where the finger went |
+| The crates (`carry.ts`) | lean against the lean | over his shoulder, close | the stack | 3D | a heavy thing that nearly falls |
+| The banner (`rope.ts`) | swipe down when the crew pulls | rises with the cloth | the cloth over the end | 3D | many hands, one beat |
+| The song (`chant.ts`) | drag up and they get up with his hands, carry it across so nobody is left out, hold until the drum stops, let go | in the row: in front of his face, backing off as they join. Leading: behind him, the whole end over him | how much of the end is on its feet | 3D | his own arms move hundreds of people; there is no beat to hit |
+| The flare at the gate (`frisk.ts`) | touch a place on yourself; hold your breath in the search | in front of him, then at the steward's side | the breath round the button; his shaking arms | 3D | choosing, then waiting to be found out |
+| The wall (`SprayWall`) | hold and move to paint | square to the wall | the paint | **2D on a 3D wall**: a drawing needs a flat sheet and a line without lag | it is his own drawing, and it stays |
+| Royal Rumble at the café (`RumbleGame`) | pick a man, pick a card | over the table | the slate on the wall | **2D**: names, years and numbers must be read, and it is the game he knows from FAN LIFE | knowledge against a friend |
+| Hand games (coins, stickers, the drawer, the radio) | drag, turn, open | his own hands | the thing in the hand | **2D** until wave 4 | small, quick, close |
+
+## How a game begins
+
+Rule `life-the-story-calls`. The script brings him to the moment, somebody in it asks, and he answers. Every card, old and new, has these four:
+
+| | The games of the missions (`story/call.ts`) | The megaphone (`story/drama/megaphone.ts`) |
+|---|---|---|
+| Who asks | the one who gave the mission, or the moment itself when he is not there | his mate, at the barrier, on a match night |
+| What he must have been | not somebody who said no three times running | three times he sang, held the cloth or brought the flare in, and did not walk out |
+| Yes | the game begins, and how it goes is remembered | he leads: a role, and he is asked before every home night |
+| No | it happens without him, the one who asked is a step further, the card at the end says so | he stays in the row, or gives it to the kid behind him; it comes round once more after thirty |
+
+## The film in the head
+
+The song each game is directed to, and the film it is. The songs are references for pace only and are never played; the last column is the owner's own track that plays.
+
+| Game | The song in the head | The film | What it does to the cut | What plays |
+|---|---|---|---|---|
+| The run to the bus | "Lust for Life", Iggy Pop | the opening run of Trainspotting | starts at speed, the camera low and shaking behind him, no quiet until the doors | Cobblestone Pursuit |
+| Football in the yard | "Seven Nation Army", The White Stripes | a western duel, two people and one ball | hold on the keeper, one beat of nothing, then the strike | Street Match Point |
+| The crates | "Baby Elephant Walk", Henry Mancini | silent comedy: the waiter with the tower of plates | long takes, the lens tilts up the stack before it tips | Maps of Copper and Clay |
+| The banner | "Gonna Fly Now", Bill Conti | Rocky on the steps | every pull lifts the camera, the last one shows the whole end | Steps to the Terrace |
+| The song in the row, and leading the end | "We Will Rock You", Queen | one against a stadium that is waiting | two beats and a gap: the cut lands in the gap | Street Match Point, under the crowd |
+| The flare at the gate | "The Pink Panther Theme", Henry Mancini | a caper: too calm to be innocent | tiptoe, silence while the hands are on him, then the roar | Hustle |
+| The storeroom raid (wave 6) | "Mission: Impossible", Lalo Schifrin | the vault | inserts of hands, locks and light under a door; the chase has no wide shot until he is out | to be chosen in the wave |
+| The night before the derby (wave 6) | "Blitzkrieg Bop", Ramones | a prank with a stopwatch | whispers, then sixty seconds of noise, cut on the drum | to be chosen in the wave |
+| Loading the bus (wave 6) | "The Magnificent Seven", Elmer Bernstein | the crew gathers | one insert for each thing that goes in; the late friend arrives in the wing mirror | to be chosen in the wave |
+| The short cut through the market (wave 6) | "Lust for Life", Iggy Pop | the convoy | map, wheel, face, map; faster with every wrong turn | to be chosen in the wave |
+
+Each entry is cut on the beat of the track in the last column (`TEMPO` in `film.ts`), and each shot carries one short line that lands with the cut (`story.act.<id>.cut.<n>`). The opening and closing cuts of the cinema layer stay for the games that are not played in the street.
+
+## The sets
+
+Built in Blender in this repository (`scripts/life/blender/games`), light baked in, one draw call each: the end, the gate, the yard, the drum, the flag, the flare, and the crowd in three ages. Everything else comes from the index (`docs/life/models.md`).

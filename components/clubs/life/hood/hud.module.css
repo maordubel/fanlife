@@ -244,8 +244,6 @@ button.thing:active, .iconBtn:active, .pause:active, .mapBtn:active { transform:
 
 /* a play glass is up: the status row steps back so the strip is the one thing */
 .hud[data-quiet='true'] .stub { display: none; }
-/* he leads the stand: the stand's own keys take the pill's place */
-.hud:has(~ [data-life='hood-terrace']:not([hidden])) :is(.thumbs, .voice, .use) { display: none; }
 
 /* ───── his layout: the pill under the left thumb ───── */
 .hud[data-hand='left'] .thumbs { inset-inline: var(--pad-s) auto; justify-items: start; }

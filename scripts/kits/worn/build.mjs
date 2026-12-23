@@ -48,13 +48,15 @@ function polys(d) {
   return out.filter(q => q.length >= 6)
 }
 function design(svg, base) {
-  const d = layer(svg, 'shirt-design'), out = [], g = /<g fill="([^"]+)"(?: opacity="([^"]+)")?/.exec(d)
+  const d = layer(svg, 'shirt-design'), out = [], turn = /<g transform="rotate\((-?[\d.]+) (-?[\d.]+) (-?[\d.]+)\)"/.exec(d)?.slice(1).map(Number), g = /<g fill="([^"]+)"(?: opacity="([^"]+)")?/.exec(d)
   for (const {k, t} of shapes(d)) {
     const raw = attr(t, 'fill') ?? g?.[1]
     if (k === 'rect' && raw?.startsWith('url(')) { const id = raw.slice(5, -1), gr = new RegExp(`<linearGradient id="${id}"[^>]*>(.*?)</linearGradient>`, 's').exec(svg)?.[1], st = [...(gr ?? '').matchAll(/offset="([^"]*)" stop-color="([^"]*)"/g)]; if (st.length >= 2 && hex(st[0][2]) && hex(st.at(-1)[2])) out.push(['fade', hex(st[0][2]), hex(st.at(-1)[2]), r3(0.7 - 0.7 * Number(st[0][1] || 0)), r3(0.7 - 0.7 * Number(st.at(-1)[1] || 1))]); continue }
     const f = hex(raw); if (!f) continue
     const o = Number(attr(t, 'opacity') ?? attr(t, 'fill-opacity') ?? g?.[2] ?? 1), ink = o < 1 ? mix(f, base, o) : f
     if (k === 'rect') { const [x, y, w, h] = ['x', 'y', 'width', 'height'].map(n => Number(attr(t, n) ?? 0)); if (!w || !h || (w >= 250 && h >= 280)) continue
+      // stripes on the slant are upright bars in a turned group: each goes in by its corners
+      if (turn) { const [a, cx, cy] = turn, c = Math.cos(a * Math.PI / 180), n = Math.sin(a * Math.PI / 180), q = [[x, y], [x + w, y], [x + w, y + h], [x, y + h]].flatMap(([u, v]) => [X(cx + (u - cx) * c - (v - cy) * n), Y(cy + (u - cx) * n + (v - cy) * c)]), xs = q.filter((_, i) => i % 2 === 0), ys = q.filter((_, i) => i % 2); if (Math.max(...xs) > -0.4 && Math.min(...xs) < 0.4 && Math.max(...ys) > -0.1 && Math.min(...ys) < 0.9) out.push(['poly', ink, q]); continue }
       if (h >= 240) out.push(['v', ink, X(x + w / 2), DX(w)]); else if (w >= 150) out.push(['h', ink, Y(y + h / 2), DY(h)]); else out.push(['poly', ink, [X(x), Y(y), X(x + w), Y(y), X(x + w), Y(y + h), X(x), Y(y + h)]]) }
     else if (k === 'polygon') { const n = (attr(t, 'points') ?? '').match(/-?[\d.]+/g)?.map(Number) ?? []; if (n.length >= 6) out.push(['poly', ink, n.map((v, i) => i % 2 ? Y(v) : X(v))]) }
     else if (k === 'path') for (const q of polys(attr(t, 'd') ?? '') ?? []) out.push(['poly', ink, q.map((v, i) => i % 2 ? Y(v) : X(v))])
@@ -117,7 +119,7 @@ for (const club of clubs) {
     const {ref, part, ...rest} = over
     if (asks) rest.marks = over.marks.map(m => { if (m.f && m.f[0] !== '@') return m; const t = (m.f ?? m).slice(1), [id, kind] = t.includes('.') ? t.split('.') : [null, t], from = id ? kits.find(q => q.id === id)?.marks ?? [] : marks, src = from.find(q => q.k === kind); if (!src) return null; return m.f ? {...m, f: src.f, r: src.r} : src }).filter(Boolean)
     const tags = [...new Set([slot, k.type, k.shirt?.design, k.maker, k.sponsor, k.euro ? 'europe' : null, ...Object.keys(k.shirt?.hex ?? {})].filter(Boolean).map(tag).filter(Boolean))]
-    kits.push({id: k.id, season: k.season, year, slot, tags, grade: over.ref ? 'checked' : k.evidence?.length || k.image ? 'catalogue' : 'drawn', svg: `/club-kits/${club}/svg/${k.id}.svg`, base, neck: 'crew', collar, sleeve, ...(cuff && !whole ? {cuff: [[cuff, 0.022]]} : {}),
+    kits.push({id: k.id, season: k.season, year, slot, tags, grade: over.ref ? over.grade ?? 'checked' : k.evidence?.length || k.image ? 'catalogue' : 'drawn', svg: `/club-kits/${club}/svg/${k.id}.svg`, base, neck: 'crew', collar, sleeve, ...(cuff && !whole ? {cuff: [[cuff, 0.022]]} : {}),
       ...(front.length ? {front} : {}), marks, ...rest})
   }
   // the owner's own drawings of shirts the archive has no card of

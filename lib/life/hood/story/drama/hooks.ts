@@ -19,35 +19,55 @@
 import type {Drama} from './types'
 
 export type HookKind = 'countdown' | 'die-hard' | 'paper' | 'two-ways' | 'callback' | 'stakes' | 'the-night'
-export type Hook = {kind: HookKind; text: string}
+export type Hook = {kind: HookKind; /** in English, as written here */ text: string; /** the line's own word and the words it carries, so it is said in his language (`sayHook`) */ key: string; parts?: Record<string, string>}
 
+/** every line a scene may open with. The language files carry the same keys. */
+export const HOOK_WORDS: Record<string, string> = {
+  'hook.line.paper.0': 'The paper knows the score. It doesn’t know where you were.', 'hook.line.paper.1': 'One night, a whole back page. Somewhere in it, a line that is yours.',
+  'hook.line.die-hard.0': 'Everybody remembers that night. Far fewer remember where they stood.', 'hook.line.die-hard.1': 'Years later the score is easy. The question is where you were.',
+  'hook.line.countdown.0': 'Seven days to go. Six. Five. Four. Three…', 'hook.line.countdown.1': 'The street has been counting all week. Three. Two…', 'hook.line.countdown.2': 'Days to go: five. Four. Three. Nobody sleeps properly any more…',
+  'hook.line.the-night.0': 'Somewhere in the archive this night already has a score. Tonight it gets you.', 'hook.line.the-night.1': 'The result is already written down somewhere. Where you are when it happens is not.',
+  'hook.line.callback.0': '{name} will remember what you do next. For years.', 'hook.line.callback.1': 'Whatever you say now, {name} will bring it up again. Count on it.',
+  'hook.line.stakes.0': 'One of these answers costs something. You won’t know which until later.', 'hook.line.stakes.1': 'Not every answer here is free.',
+  'hook.line.two-ways.0': 'By tonight one of these will be true: “{a}.” Or: “{b}.”', 'hook.line.two-ways.1': 'This ends one of two ways. “{a}.” Or “{b}.”',
+  'hook.line.next.0': 'Next time: “{a}”.',
+}
 const pick = <T>(id: string, list: readonly T[]): T => { let h = 0; for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0; return list[h % list.length]! }
 const trim = (s: string) => s.replace(/[.!]+$/, '')
+const line = (kind: HookKind | 'next', id: string, say: Record<string, string> = {}, parts?: Record<string, string>): Hook => {
+  const keys = Object.keys(HOOK_WORDS).filter(k => k.startsWith(`hook.line.${kind}.`)), key = pick(id, keys)
+  return {kind: kind === 'next' ? 'two-ways' : kind, key, text: HOOK_WORDS[key]!.replace(/\{(\w+)\}/g, (m, k: string) => say[k] ?? m), ...(parts ? {parts} : {})}
+}
+/** the hook in his language: its own word, with the words it carries said in the same language */
+export const sayHook = (h: Hook, w: (key: string, vars?: Record<string, string>) => string, name = ''): string =>
+  w(h.key, {name, ...Object.fromEntries(Object.entries(h.parts ?? {}).map(([k, key]) => [k, trim(w(key))]))})
 
 /** the line before the first line of a scene; `{name}` is the giver's name, filled where words are resolved */
 export function entryHook(d: Pick<Drama, 'id' | 'who' | 'night' | 'choices'>, o: {callback?: boolean} = {}): Hook | null {
   const id = d.id
-  if (/^gn-.*-am$/.test(id)) return {kind: 'paper', text: pick(id, ['The paper knows the score. It doesn’t know where you were.', 'One night, a whole back page. Somewhere in it, a line that is yours.'])}
-  if (/^gn-.*-mem$/.test(id)) return {kind: 'die-hard', text: pick(id, ['Everybody remembers that night. Far fewer remember where they stood.', 'Years later the score is easy. The question is where you were.'])}
-  if (/^gn-/.test(id)) return {kind: 'countdown', text: pick(id, ['Seven days to go. Six. Five. Four. Three…', 'The street has been counting all week. Three. Two…', 'Days to go: five. Four. Three. Nobody sleeps properly any more…'])}
-  const notes = d.choices.map(c => c.note).filter(Boolean)
+  if (/^gn-.*-am$/.test(id)) return line('paper', id)
+  if (/^gn-.*-mem$/.test(id)) return line('die-hard', id)
+  if (/^gn-/.test(id)) return line('countdown', id)
+  // the megaphone opens on its own silence (megaphone.ts): nothing is said before it, least of all how it may end
+  if (/^gx-end-/.test(id)) return null
+  const noted = d.choices.filter(c => c.note)
   const costs = d.choices.some(c => (c.aff ?? 0) < 0 || (c.fx ?? []).some(e => ('money' in e && e.money < 0) || ('bond' in e && e.n < 0)))
-  if (d.night) return {kind: 'the-night', text: pick(id, ['Somewhere in the archive this night already has a score. Tonight it gets you.', 'The result is already written down somewhere. Where you are when it happens is not.'])}
-  if (o.callback) return {kind: 'callback', text: pick(id, ['{name} will remember what you do next. For years.', 'Whatever you say now, {name} will bring it up again. Count on it.'])}
+  if (d.night) return line('the-night', id)
+  if (o.callback) return line('callback', id)
   // stakes and the cold open take turns where both are true, so the way in does not read the same twice in a row
-  if (costs && pick(id, [true, false])) return {kind: 'stakes', text: pick(id + 's', ['One of these answers costs something. You won’t know which until later.', 'Not every answer here is free.'])}
-  if (notes.length >= 2) {
-    const a = trim(notes[0]!), b = trim(notes[notes.length - 1]!)
-    if (a.length + b.length <= 150) return {kind: 'two-ways', text: pick(id, [`By tonight one of these will be true: “${a}.” Or: “${b}.”`, `This ends one of two ways. “${a}.” Or “${b}.”`])}
+  if (costs && pick(id, [true, false])) return line('stakes', id + 's')
+  if (noted.length >= 2) {
+    const a = noted[0]!, b = noted[noted.length - 1]!
+    if (trim(a.note).length + trim(b.note).length <= 150) return line('two-ways', id, {a: trim(a.note), b: trim(b.note)}, {a: a.noteKey ?? `dr.${id}.c.${a.id}.note`, b: b.noteKey ?? `dr.${id}.c.${b.id}.note`})
   }
-  if (costs) return {kind: 'stakes', text: pick(id, ['One of these answers costs something. You won’t know which until later.', 'Not every answer here is free.'])}
+  if (costs) return line('stakes', id)
   return null
 }
 
 /** the cliffhanger after a scene: the next scene of the same person that needs this one, as a "next time" tag */
 export function exitHook(d: Pick<Drama, 'id' | 'who'>, all: readonly Pick<Drama, 'id' | 'who' | 'title' | 'needs'>[]): Hook | null {
   const next = all.find(x => x.who === d.who && x.id !== d.id && [...(x.needs?.has ?? []), ...(x.needs?.any ?? [])].includes(`dr:${d.id}`))
-  return next ? {kind: 'two-ways', text: `Next time: “${next.title}”.`} : null
+  return next ? line('next', next.id, {a: next.title}, {a: `dr.${next.id}.title`}) : null
 }
 
 /** a drama with its entry hook as its first line (the other lines keep their own word keys) */

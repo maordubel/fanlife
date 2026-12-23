@@ -5,7 +5,8 @@ import * as T from 'three'
 import sharp from 'sharp'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 import {isYellow} from '@/lib/isYellow'
-import {HALL, HALL_FIXTURES, HALL_STANDS, SEAT, SEAT_VIEW, fromLip, hallHeight, hallPlan, rowDepth, rowHeight, seatBowl, bowlToWorld} from '@/lib/life/hood/places/hall'
+import {aisleRows, HALL, HALL_FIXTURES, HALL_STANDS, SEAT, SEAT_VIEW, fromLip, hallHeight, hallPlan, rowDepth, rowHeight, seatBowl, bowlToWorld} from '@/lib/life/hood/places/hall'
+import {hallSeats} from '@/lib/life/hood/places/hallSeats'
 import {ussishkinPlan} from '../scripts/life/blender/ussishkin/plan'
 import {HALL_ATLASES, HALL_NORMALS, hallTexture, hallTier, loadHallAsset, setHallAssetLoader, type HallAsset} from '@/lib/life/rush-render/look/hallAsset'
 
@@ -46,6 +47,9 @@ describe('Ussishkin · the shipped building', () => {
       expect(p.attributes, name).toHaveProperty('TEXCOORD_0'); checked++
     }
     expect(checked).toBeGreaterThanOrEqual(HALL_ATLASES.length)
+    // one parent each, by its exact name: a mesh called `exterior` once took the parent's name and the billboard was lost
+    const nodes = (json as unknown as {nodes: {name: string; children?: number[]}[]}).nodes, kids = (name: string) => nodes.filter(x => x.name === name).flatMap(x => (x.children ?? []).map(k => nodes[k]!.name)).sort()
+    expect(kids('exterior')).toEqual(['billboard', 'shell']); expect(kids('interior').length).toBe(7)
   })
 
   it('is registered in the provenance audit and the import register', () => {
@@ -206,10 +210,10 @@ describe('Ussishkin · the supporter\'s seat (B 00:00)', () => {
     // facing −v (toward S2) and −u (toward E2's basket)
     expect(Math.cos(SEAT_VIEW.yaw)).toBeGreaterThan(0); expect(Math.sin(SEAT_VIEW.yaw)).toBeGreaterThan(0)
   })
-  it('the hanging red-digit board is in the seat frame where B 00:00 shows it (upper right of centre)', async () => {
+  it('the four-sided board, lowered for the match, is in the seat frame where B 00:00 shows it (upper right of centre)', async () => {
     vi.stubGlobal('document', {createElement: () => fakeCanvas()})
     const {seatView} = await import('@/lib/life/rush-render/look/hallBowl')
-    const b = HALL_FIXTURES.boardB
+    const b = {...HALL_FIXTURES.scoreboard, y: HALL_FIXTURES.scoreboard.match}
     for (const aspect of [16 / 9, 390 / 844]) {
       const s = seatView(aspect), cam = new T.PerspectiveCamera(s.fov, aspect, 0.05, 200)
       cam.position.set(...s.eye); cam.lookAt(s.eye[0] + s.dir[0], s.eye[1] + s.dir[1], s.eye[2] + s.dir[2]); cam.updateMatrixWorld(); cam.updateProjectionMatrix()
@@ -219,7 +223,8 @@ describe('Ussishkin · the supporter\'s seat (B 00:00)', () => {
       }
       if (aspect > 1) { // B 00:00: the board's centre at about pixel (1468, 115) of 1920 x 1080
         const c = new T.Vector3(b.u, b.y, b.v).project(cam)
-        expect((c.x + 1) / 2 * 1920).toBeCloseTo(1468, -2); expect((1 - c.y) / 2 * 1080).toBeCloseTo(115, -2)
+        // within 5% of the frame's width: the hand-held frame leans 3 degrees and the game's horizon does not
+        expect(Math.hypot((c.x + 1) / 2 * 1920 - 1468, (1 - c.y) / 2 * 1080 - 115)).toBeLessThan(96)
       }
     }
     vi.unstubAllGlobals()
@@ -234,5 +239,19 @@ describe('Ussishkin · the supporter\'s seat (B 00:00)', () => {
     expect(tall.fov).toBeGreaterThan(wide.fov); expect(tall.fov).toBeLessThanOrEqual(78)
     expect(wide.eye[1] - seatBowl().y).toBeCloseTo(SEAT.eye, 6)
     vi.unstubAllGlobals()
+  })
+})
+
+describe('Ussishkin · every seat', () => {
+  it('is one list: S1 lettered in Hapoel\'s words, S2 pale with its dark block, E2 plain; none in a stair', () => {
+    const seats = hallSeats(), n = (id: string, paint?: string) => seats.filter(s => s.stand === id && (!paint || s.paint === paint)).length
+    expect(seats.length).toBeGreaterThan(1200); expect(seats.length).toBeLessThan(1700)
+    expect(n('near', 'letter')).toBeGreaterThan(80); expect(n('far', 'dark')).toBeGreaterThan(60); expect(n('far', 'pale')).toBeGreaterThan(n('far', 'dark')); expect(n('end-w', 'end')).toBe(n('end-w'))
+    for (const s of seats) { const bank = HALL_STANDS.find(b => b.id === s.stand)!
+      if (bank.face !== 'x0') for (const m of bank.aisles) if (s.row < aisleRows(bank, m)) expect(Math.abs(s.a - m), `${s.stand} row ${s.row}`).toBeGreaterThan(HALL.aisle)
+      expect(s.y).toBeCloseTo(rowHeight(bank, s.row), 6) }
+  })
+  it('the seat list the reference pairs draw is the game\'s own', () => {
+    expect(readFileSync('scripts/life/blender/ussishkin/plan.ts', 'utf8')).toMatch(/hallSeats\(/)
   })
 })

@@ -236,7 +236,7 @@ describe('no line says what the save denies', () => {
   })
   it('every rewritten chapter, by every way, answer and last word, on time or missed', () => {
     const led = {'terrace:led': 'yes'}
-    for (const id of ['f14-evening', 'f15-trusted', 'f16-bigger', 'f17-almost', 'f18-diary', 'f22-left', 'f24-elsewhere', 'f25-ordinary', 'f28-their-first', 'f30-tickets', 'f31-chosen', 'ul04-shove', 'ul05-banner']) for (const flags of [{}, led]) for (const s of ends(life({flags}), id)) show(s, id)
+    for (const id of ['f14-evening', 'f15-trusted', 'f16-bigger', 'f17-almost', 'f18-diary', 'f22-left', 'f24-elsewhere', 'f25-ordinary', 'f28-their-first', 'f30-tickets', 'f31-chosen', 'ul04-shove', 'ul05-banner']) for (const flags of [{}, led, ...(id === 'f28-their-first' ? ['row', 'gave', 'passed'].map(v => ({'end:role': v})) : [])]) for (const s of ends(life({flags}), id)) show(s, id)
     for (const id of ['pao-first-look']) for (const s of ends(life(), id)) show(s, id)
     for (const flick of ['won', 'lost', 'bent']) for (const s of ends(life({flags: {'script:F08:flick': flick}}), 'm04-last-square')) { show(s, 'm04-last-square'); for (const on of ends(s, 'f10-way')) show(on, 'f10-way') }
     expect([...lies]).toEqual([])

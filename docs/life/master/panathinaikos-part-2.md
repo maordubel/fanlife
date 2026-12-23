@@ -1,5 +1,100 @@
 # LIFE — THE MASTER SCRIPT · Panathinaikos · part 2
 
+#### The morning after · a European night · age 23 · morning
+
+> **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
+> *The morning after. The back page is pegged up on the kiosk: “Panathinaikos 2–0 Schalke”.*
+> **Vangelis:** What a night. Nobody on this street slept.
+
+- **Buy the paper and keep the back page** (needs 1 coins)
+  - You fold it so the score is on the outside.
+  - if he cannot: **Read it over somebody’s shoulder** — You read it twice over a stranger’s shoulder. He lets you. (You read the paper over a stranger’s shoulder.)
+  - what stays: “The back page is yours: “Panathinaikos 2–0 Schalke”.” · -1 coins · keeps “The back page: “Panathinaikos 2–0 Schalke”” in the Box
+
+- **Sing last night’s song down the street**
+  - The street joins in by the second line.
+  - what stays: “You sang it down the street. The street sang back.” · reputation +1
+
+- **Tell them where you were**
+  - You tell it from home: the street knew before you did.
+  - what stays: “You told it as it was.” · Vangelis +1 (bond)
+
+#### Where were you that night? · age 33 · memory
+
+> **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
+> *Years later, somebody brings it up, the way people do: 24 October 2001, “Panathinaikos 2–0 Schalke”.*
+> **Kostas:** Where were you that night?
+
+- **Tell it as it was**
+  - **Marios:** Inside. I was inside. I can still tell you where I stood.
+  - what stays: “You told it as it was.” · reputation +1
+
+- **Name everyone who was with you** — mini-game: `who-was-there`
+  - Nobody, you came alone. Then everybody around you.
+  - after the game: clean “Every name, in order. Nobody left out.” · scrappy “You missed one. You remember him on the way home.” · missed “The names blur. The night doesn’t.”
+  - what stays: “You named everybody who was with you that night.” · nothing material
+
+- **“Around.” Leave it at that**
+  - Some nights you keep for yourself.
+  - what stays: “You kept that night to yourself.” · nothing material
+
+### 14 November 2002 · europe · Panathinaikos 4–1 Fenerbahçe
+
+- **Source:** UEFA match centre — official match record 70307 (UEFA, https://match.uefa.com/v5/matches?matchId=70307)
+- **YouTube:** no recorded link.
+
+#### The build-up · a European night · age 24 · night
+
+> **HOOK (countdown):** *Seven days to go. Six. Five. Four. Three…*
+> *All week the street talks about one thing: a European night against Fenerbahçe.*
+> **Kostas:** The crew meets at six. Flags, drums, the lot. You in?
+> *14 November 2002. The kind of night people talk about for years.*
+
+- **Pay in and hold up your square of the mosaic** — mini-game: `tifo-mosaic` (needs 3 coins)
+  - Your door. Then the corner, scarves already out. Then the kiosk, the paper under your arm. Then the gate, the steps, the stand.
+  - A coloured card on every seat. Yours is a corner.
+  - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
+  - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
+  - what stays: “In for a European night with the crew.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-70307 · the life remembers `gn-day:panathinaikos-uefa-ev-70307` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-70307` = 24 · the life remembers `gn-with:panathinaikos-uefa-ev-70307` = crew · the life remembers `gn-in:panathinaikos-uefa-ev-70307` = tifo-mosaic · -3 coins · Kostas +1 (bond) · keeps “Your ticket stub: Panathinaikos 4–1 Fenerbahçe” in the Box
+
+- **Run for the last bus with the crew** — mini-game: `last-bus` (needs 1 coins)
+  - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
+  - The last bus, standing room only, scarves out of every window.
+  - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
+  - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-70307 · the life remembers `gn-day:panathinaikos-uefa-ev-70307` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-70307` = 24 · the life remembers `gn-with:panathinaikos-uefa-ev-70307` = crew · -1 coins · Kostas +1 (bond)
+
+- **Stay in with the radio** — mini-game: `radio-dial`
+  - Your kitchen. The radio, the dial, the door left open to the street.
+  - The dial between two stations until the voice comes clear.
+  - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
+  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-70307 · the life remembers `gn-day:panathinaikos-uefa-ev-70307` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-70307` = 24 · the life remembers `gn-with:panathinaikos-uefa-ev-70307` = crew
+
+- **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
+  - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
+  - A hundred others without tickets, reading the game off the roar.
+  - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
+  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-70307 · the life remembers `gn-day:panathinaikos-uefa-ev-70307` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-70307` = 24 · the life remembers `gn-with:panathinaikos-uefa-ev-70307` = crew
+
+#### The morning after · a European night · age 24 · morning
+
+> **HOOK (paper):** *One night, a whole back page. Somewhere in it, a line that is yours.*
+> *The morning after. The back page is pegged up on the kiosk: “Panathinaikos 4–1 Fenerbahçe”.*
+> **Vangelis:** Nikos Liberopoulos, Giannis Goumas, Jan Michaelsen and Krzysztof Warzycha! I’ll be saying those names till I die.
+
+- **Buy the paper and keep the back page** (needs 1 coins)
+  - You fold it so the score is on the outside.
+  - if he cannot: **Read it over somebody’s shoulder** — You read it twice over a stranger’s shoulder. He lets you. (You read the paper over a stranger’s shoulder.)
+  - what stays: “The back page is yours: “Panathinaikos 4–1 Fenerbahçe”.” · -1 coins · keeps “The back page: “Panathinaikos 4–1 Fenerbahçe”” in the Box
+
+- **Sing “Nikos Liberopoulos” down the street**
+  - The street joins in by the second line.
+  - what stays: “You sang Nikos Liberopoulos down the street. The street sang back.” · reputation +1
+
+- **Tell them where you were**
+  - You tell it from home: the street knew before you did.
+  - what stays: “You told it as it was.” · Vangelis +1 (bond)
+
 #### Where were you that night? · age 34 · memory
 
 > **HOOK (die-hard):** *Everybody remembers that night. Far fewer remember where they stood.*
@@ -15405,20 +15500,34 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.cue.drum-right`: “Right”
 - `story.act.cue.drum-switch`: “[row] · swipe to switch”
 - `story.act.cue.drum-tap`: “[row] · tap now”
-- `story.act.cue.echo-listen`: “Listen · watch the rhythm”
-- `story.act.cue.echo-now`: “Clap now!”
-- `story.act.cue.echo-ready`: “Get ready for the next call”
-- `story.act.cue.echo-turn`: “Your turn · follow the ring”
+- `story.act.cue.echo-go`: “Let go!”
+- `story.act.cue.echo-hold`: “Hold them…”
+- `story.act.cue.echo-ready`: “Again”
+- `story.act.cue.echo-sweep`: “Up, and across all of them”
+- `story.act.cue.echo-turn`: “Drag up. They get up with you”
 - `story.act.cue.fare`: “Paid [paid] of 2 · doors in [s] s”
 - `story.act.cue.football-ball`: “Ball [n] of [of] · aim where he is going”
 - `story.act.cue.football-last`: “Next goal wins · [n] in”
 - `story.act.cue.football-watch`: “Watch the ball”
+- `story.act.cue.frisk-back`: “Down the back”
+- `story.act.cue.frisk-belt`: “In the belt”
+- `story.act.cue.frisk-breathe`: “Breathe”
+- `story.act.cue.frisk-chest`: “Inside the jacket”
+- `story.act.cue.frisk-groin`: “Down the front”
+- `story.act.cue.frisk-hold`: “Hold your breath!”
+- `story.act.cue.frisk-neck`: “Under the collar”
+- `story.act.cue.frisk-pick`: “Touch a place on you”
+- `story.act.cue.frisk-pocket`: “In the pocket”
+- `story.act.cue.frisk-seat`: “Down the back of the trousers”
+- `story.act.cue.frisk-sleeve`: “Up the sleeve”
+- `story.act.cue.frisk-sock`: “In the sock”
+- `story.act.cue.frisk-sole`: “Under the foot”
 - `story.act.cue.give-hold`: “Hold still to give it away”
 - `story.act.cue.hunt-knot`: “Hold the lens over the knot”
 - `story.act.cue.hunt-pick`: “Tap the matching shirt”
 - `story.act.cue.kick-beaten`: “He got you. Your ball”
 - `story.act.cue.kick-build`: “Build power…”
-- `story.act.cue.kick-dive`: “His shot! Dive where he looks”
+- `story.act.cue.kick-dive`: “His shot! Swipe where he looks”
 - `story.act.cue.kick-draw`: “Let go. It flies your line”
 - `story.act.cue.kick-goal`: “Draw it past him · he goes where you start”
 - `story.act.cue.kick-hard`: “Too hard · wait for the band”
@@ -15473,11 +15582,12 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.cue.recall-look`: “Remember the symbols”
 - `story.act.cue.recall-match`: “Match a card to its old place”
 - `story.act.cue.recall-place`: “Tap the place you remember”
-- `story.act.cue.rope-now`: “Pull now ↓”
-- `story.act.cue.rope-ring`: “Follow the ring”
+- `story.act.cue.rope-now`: “Pull! ↓”
+- `story.act.cue.rope-ring`: “Wait for the crew”
 - `story.act.cue.run`: “Hold to sprint · let go to breathe”
 - `story.act.cue.run-back`: “Going back for him”
 - `story.act.cue.run-breath`: “Out of breath. Let go”
+- `story.act.cue.run-dodge`: “Swipe to dodge · up to jump”
 - `story.act.cue.run-door`: “Doors shut! Run and bang on them”
 - `story.act.cue.run-jump`: “Jump”
 - `story.act.cue.run-pal`: “He’s stopped. Back for him, or on?”
@@ -15506,6 +15616,16 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.drawer.thing.pennant`: “a faded pennant”
 - `story.act.drawer.thing.photo`: “a creased photo”
 - `story.act.drawer.thing.stub`: “a ticket stub”
+- `story.act.gate-flare.cut.1`: “He checks everyone”
+- `story.act.gate-flare.cut.2`: “One flare”
+- `story.act.gate-flare.cut.3`: “Where does it go?”
+- `story.act.gate-flare.detail`: “The steward searches everybody. Touch a place on yourself, swipe sideways to turn, then press Hide. In the search, hold your breath while his hands are on you.”
+- `story.act.gate-flare.how`: “Pick where it goes. Then hold your breath while they search you.”
+- `story.act.gate-flare.story.caught`: “Found at the gate. You heard the match from the back of a van.”
+- `story.act.gate-flare.story.passed`: “It got in. For one minute the whole end was the same colour.”
+- `story.act.gate-flare.title`: “Through the gate”
+- `story.act.gate-flare.touch`: “Touch a place on you. Swipe to turn around.”
+- `story.act.gate-flare.verb`: “Hide”
 - `story.act.leave`: “Leave”
 - `story.act.react.clean.0`: “[who]: “Not a thing wrong. I’ll remember that.””
 - `story.act.react.clean.1`: “[who]: “Now that’s how it’s done.””
@@ -15535,6 +15655,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.shell.assist`: “Assist”
 - `story.act.shell.assist-aria`: “Assist · [what]”
 - `story.act.shell.balls`: “[n] balls left”
+- `story.act.shell.buttons`: “Play with buttons”
 - `story.act.shell.count`: “[n] of [of]”
 - `story.act.shell.go`: “Go”
 - `story.act.shell.help-aria`: “Pause and show how to play”
@@ -15570,33 +15691,81 @@ Every remaining English line the story prints on this club, by family, with its 
 
 ### `story.act3d`
 
+- `story.act3d.call.alley`: “Shortcut!”
+- `story.act3d.call.beaten`: “He scored”
+- `story.act3d.call.caught`: “Caught!”
+- `story.act3d.call.early`: “Hold them longer”
+- `story.act3d.call.goal`: “Goal!”
+- `story.act3d.call.hit`: “Got it!”
+- `story.act3d.call.in`: “In!”
+- `story.act3d.call.keep`: “Saved!”
+- `story.act3d.call.loud`: “Louder!”
+- `story.act3d.call.made`: “On the bus!”
+- `story.act3d.call.miss`: “Missed”
+- `story.act3d.call.mixed`: “Again”
+- `story.act3d.call.pass`: “Found him!”
+- `story.act3d.call.post`: “Off the bin”
+- `story.act3d.call.saved`: “Saved”
+- `story.act3d.call.trip`: “Tripped!”
+- `story.act3d.call.up`: “It’s up!”
+- `story.act3d.call.with`: “Together!”
 - `story.act3d.carry.goal.done`: “Crates down”
 - `story.act3d.carry.goal.hold`: “Hold to walk”
 - `story.act3d.carry.goal.lean`: “It’s leaning — slide under it”
 - `story.act3d.carry.goal.walk`: “Get the crates to the stall”
 - `story.act3d.carry.goal.wind`: “Wind! Keep it straight”
 - `story.act3d.carry.hint`: “Stop and let him pass. Slow on the wet.”
-- `story.act3d.chant.goal.answer`: “Your turn — answer them”
-- `story.act3d.chant.goal.call`: “Listen to the call”
+- `story.act3d.chant.ctl.left`: “Left”
+- `story.act3d.chant.ctl.mid`: “Middle”
+- `story.act3d.chant.ctl.right`: “Right”
 - `story.act3d.chant.goal.done`: “The end sang with you”
+- `story.act3d.chant.goal.hold`: “Hold them…”
+- `story.act3d.chant.goal.now`: “Let go!”
+- `story.act3d.chant.goal.raise`: “Raise them”
 - `story.act3d.chant.goal.rest`: “Louder…”
-- `story.act3d.chant.hint`: “Same rhythm they just did. Tap on the ring.”
-- `story.act3d.do.banner-crew`: “Pull with the crew. Raise it”
-- `story.act3d.do.first-touch`: “Draw the shot. Beat the keeper”
+- `story.act3d.chant.hint`: “Your finger is your arms.”
+- `story.act3d.do.banner-crew`: “Raise it over the whole end”
+- `story.act3d.do.first-touch`: “Draw the pass in front of his run”
 - `story.act3d.do.four-journeys`: “Run. Catch the bus before it goes”
+- `story.act3d.do.gate-flare`: “Get one flare past the gate”
 - `story.act3d.do.last-bus`: “Run. Catch the bus before it goes”
 - `story.act3d.do.penalty-wall`: “Draw the ball to the lit squares”
 - `story.act3d.do.shirt-rescue`: “Carry the crates without dropping one”
 - `story.act3d.do.street-football`: “Beat your mate, bins for posts”
-- `story.act3d.do.terrace-echo`: “Answer the crowd’s chant”
+- `story.act3d.do.terrace-echo`: “Start it in your row, and bring the end with you”
 - `story.act3d.do.tile-flick`: “Stop the ball on the chalk”
+- `story.act3d.frisk.ctl.breath`: “Hold”
+- `story.act3d.frisk.ctl.hide`: “Hide it”
+- `story.act3d.frisk.ctl.next`: “Next place”
+- `story.act3d.frisk.ctl.turn`: “Turn”
+- `story.act3d.frisk.goal.pick`: “Where does it go?”
+- `story.act3d.frisk.goal.search`: “Hold your breath”
+- `story.act3d.frisk.goal.wait`: “Walk normally”
+- `story.act3d.frisk.hint`: “Think where his hands never go.”
+- `story.act3d.frisk.say.arms`: “Arms out, please.”
+- `story.act3d.frisk.say.back`: “Down your back. Stand straight, then.”
+- `story.act3d.frisk.say.belt`: “Like a cowboy.”
+- `story.act3d.frisk.say.chest`: “Close to the heart. Nice.”
+- `story.act3d.frisk.say.found`: “And what have we here?”
+- `story.act3d.frisk.say.go`: “Fine. Enjoy the match.”
+- `story.act3d.frisk.say.groin`: “There? Walk normally. Normally!”
+- `story.act3d.frisk.say.in`: “You’re mad. You’re completely mad!”
+- `story.act3d.frisk.say.neck`: “Under the collar. Don’t nod.”
+- `story.act3d.frisk.say.open`: “He checks everyone tonight. Where are you putting it?”
+- `story.act3d.frisk.say.pocket`: “In your pocket. Like the keys.”
+- `story.act3d.frisk.say.seat`: “Back there? You’re not sitting till May.”
+- `story.act3d.frisk.say.shoes`: “Nice shoes. Go on.”
+- `story.act3d.frisk.say.sleeve`: “Up the sleeve? Very magician.”
+- `story.act3d.frisk.say.sock`: “In the sock. My uncle did that.”
+- `story.act3d.frisk.say.sole`: “In the shoe? You’ll limp all night.”
 - `story.act3d.how.carry`: “Hold to walk. Slide to steady the stack”
-- `story.act3d.how.chant`: “Tap as each mark hits your ring”
+- `story.act3d.how.chant`: “Drag up. Hold. Let go”
+- `story.act3d.how.frisk`: “Pick where to hide it”
 - `story.act3d.how.kick.goal`: “Draw the ball’s way round him”
 - `story.act3d.how.kick.kerb`: “Swipe up: the speed is how far it rolls”
 - `story.act3d.how.kick.pass`: “Draw the pass ahead of the runner”
 - `story.act3d.how.kick.wall`: “Draw a line from the ball to a lit square”
-- `story.act3d.how.rope`: “Pull down when the ring closes”
+- `story.act3d.how.rope`: “Pull down when the crew pulls”
 - `story.act3d.how.run`: “Hold to sprint. Swipe to dodge, up to hop”
 - `story.act3d.kick.goal.dive`: “His turn. Watch his eyes”
 - `story.act3d.kick.goal.goal`: “Score past him”
@@ -15623,14 +15792,15 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.kick.say.saved`: “Mine!”
 - `story.act3d.kick.say.three`: “Fine. Fine! That was good.”
 - `story.act3d.kick.say.you-saved`: “No way! All right, take one more.”
+- `story.act3d.rope.ctl.pull`: “Pull”
 - `story.act3d.rope.goal.crooked`: “Crooked — pull on time to level it”
 - `story.act3d.rope.goal.pull`: “Heave on the call”
 - `story.act3d.rope.goal.short`: “Not all the way”
 - `story.act3d.rope.goal.up`: “It’s up”
 - `story.act3d.rope.goal.wind`: “Gusts! Keep heaving”
-- `story.act3d.rope.hint`: “Wait for the ring. Pull with them, not before.”
+- `story.act3d.rope.hint`: “Watch their hands. Pull with them, not before.”
 - `story.act3d.run.ctl.back`: “Go back for him”
-- `story.act3d.run.ctl.sprint`: “Hold to sprint”
+- `story.act3d.run.ctl.sprint`: “Sprint”
 - `story.act3d.run.goal.alley`: “Alley open — cut through”
 - `story.act3d.run.goal.back`: “Go and get him”
 - `story.act3d.run.goal.breath`: “No breath. Walk it off”
@@ -15646,12 +15816,16 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.run.say.stitch`: “Wait… I’ve got a stitch!”
 - `story.act3d.run.say.with`: “Together, then. Come on!”
 - `story.act3d.score.carry`: “crates”
-- `story.act3d.score.chant`: “in a row”
+- `story.act3d.score.chant`: “songs in a row”
+- `story.act3d.score.frisk`: “Calm”
 - `story.act3d.score.kick`: “hits”
 - `story.act3d.score.rope`: “in time”
 - `story.act3d.score.run`: “metres”
 - `story.act3d.stat.carry`: “[n] of [of] crates at the stall”
-- `story.act3d.stat.chant`: “[n] of [of] answered in time”
+- `story.act3d.stat.chant`: “[n] of [of] songs, the whole end”
+- `story.act3d.stat.frisk.calm`: “Not a drop of sweat”
+- `story.act3d.stat.frisk.caught`: “Stopped at the gate”
+- `story.act3d.stat.frisk.nervy`: “In, with your heart in your mouth”
 - `story.act3d.stat.kick.goal`: “[n] past him · best run [best]”
 - `story.act3d.stat.kick.kerb`: “[n] stopped on the chalk”
 - `story.act3d.stat.kick.pass`: “[n] passes found”
@@ -15662,7 +15836,8 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.stat.run.short`: “[n] m short”
 - `story.act3d.stat.run.walk`: “[n] m short, together”
 - `story.act3d.tap.carry`: “Steady it”
-- `story.act3d.tap.chant`: “Sing along”
+- `story.act3d.tap.chant`: “Raise a part”
+- `story.act3d.tap.frisk`: “Let your mate choose”
 - `story.act3d.tap.kick`: “Kick it for me”
 - `story.act3d.tap.rope`: “Pull”
 - `story.act3d.tap.run`: “Run for me”
@@ -15717,6 +15892,55 @@ Every remaining English line the story prints on this club, by family, with its 
 ### `story.bridge`
 
 - `story.bridge`: “Same street. A little taller.”
+
+### `story.call`
+
+- `story.call.after.no`: “They managed without you. Nobody said a word about it, and you noticed.”
+- `story.call.again`: “Last time you walked off. I’m asking again.”
+- `story.call.ball.ask`: “We’re one short. Are you in?”
+- `story.call.ball.left`: “They play without you. You hear every shout from the pavement.”
+- `story.call.ball.no`: “Not today”
+- `story.call.ball.yes`: “I’m in”
+- `story.call.bus.ask`: “It’s about to go. Do we run?”
+- `story.call.bus.left`: “It goes. The long way, then, on foot.”
+- `story.call.bus.no`: “Let it go”
+- `story.call.bus.yes`: “Run!”
+- `story.call.cloth.ask`: “We’re one pair of hands short. Will you hold a side?”
+- `story.call.cloth.left`: “It goes up with a hole in it, where your side was.”
+- `story.call.cloth.no`: “Find somebody else”
+- `story.call.cloth.yes`: “Give me the side”
+- `story.call.find.ask`: “You’ve got good eyes. Will you look?”
+- `story.call.find.left`: “Nobody looks. Whatever it was, it stays there.”
+- `story.call.find.no`: “Leave it”
+- `story.call.find.yes`: “I’ll look”
+- `story.call.hands.ask`: “Do you want to do it yourself?”
+- `story.call.hands.left`: “It gets done. Not by you.”
+- `story.call.hands.no`: “You do it”
+- `story.call.hands.yes`: “Let me”
+- `story.call.lead.ask`: “They’re all looking at you. Are you on tonight?”
+- `story.call.lead.clean`: “They sang until the lights went off. Tomorrow they’ll ask who that was.”
+- `story.call.lead.left`: “He puts the megaphone down on the step. Nobody picks it up for a long minute.”
+- `story.call.lead.missed`: “They sang something else, and you followed. It happens to everybody once.”
+- `story.call.lead.no`: “Not tonight”
+- `story.call.lead.scrappy`: “It held. Your voice will be gone until Tuesday.”
+- `story.call.lead.yes`: “Give me the megaphone”
+- `story.call.load.ask`: “It has to get there in one piece. Will you take it?”
+- `story.call.load.left`: “Somebody older takes it. He doesn’t look at you.”
+- `story.call.load.no`: “Too heavy for me”
+- `story.call.load.yes`: “Load me up”
+- `story.call.not-asked`: “Nobody turns to you this time. They already have somebody.”
+- `story.call.record.ask`: “Somebody has to stay with this one. Is it you?”
+- `story.call.record.left`: “You let it pass. Years later you will ask who kept it.”
+- `story.call.record.no`: “Somebody else”
+- `story.call.record.yes`: “It’s me”
+- `story.call.run.ask`: “Now, or it goes without us. Coming?”
+- `story.call.run.left`: “They go. You stay with the place, and it gets quiet.”
+- `story.call.run.no`: “I’m staying here”
+- `story.call.run.yes`: “Coming”
+- `story.call.song.ask`: “Our row is quiet. Somebody has to start it. You?”
+- `story.call.song.left`: “Somebody else starts it. It comes past you like a tram.”
+- `story.call.song.no`: “Not me”
+- `story.call.song.yes`: “I’ll start it”
 
 ### `story.canon`
 
@@ -16424,6 +16648,11 @@ Every remaining English line the story prints on this club, by family, with its 
 
 - `story.midweek`: “Midweek”
 
+### `story.miss`
+
+- `story.miss.flare`: “They found it at the gate. The roar came through the wall of the van.”
+- `story.miss.flare.hint`: “He checks where hands go. Think lower. Or ruder.”
+
 ### `story.narr`
 
 - `story.narr.act-child.1`: “The first thing I remember is the light under the door, and Dad’s radio on the other side of it. Everything after that, I learned in this street.”
@@ -16584,6 +16813,9 @@ Every remaining English line the story prints on this club, by family, with its 
 
 ### `story.pay`
 
+- `story.pay.end.gave`: “The kid you gave the megaphone to is hoarse by half time. He points at you.”
+- `story.pay.end.passed`: “The end has another voice. You know every word he shouts.”
+- `story.pay.end.row`: “Somebody else holds the megaphone now. He still looks for your row first.”
 - `story.pay.f15.handed`: “You gave it back before anyone waited on you. The flags still came out.”
 - `story.pay.f15.made`: “On Saturday the flags came out dry. The stand doesn’t know who to thank.”
 - `story.pay.f16.ask`: “He told you about his own ground: wooden seats, and the sea behind one goal. You still want to go.”

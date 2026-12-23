@@ -9,20 +9,68 @@
     -7.5
    ],
    "px": [
-    1850,
-    578
+    1855,
+    575
    ]
   },
   {
-   "name": "centre circle centre",
+   "name": "centre circle, far edge",
    "bowl": [
     0,
+    0,
+    -1.8
+   ],
+   "px": [
+    1655,
+    668
+   ]
+  },
+  {
+   "name": "centre circle, near edge",
+   "bowl": [
+    0,
+    0,
+    1.8
+   ],
+   "px": [
+    1510,
+    737
+   ]
+  },
+  {
+   "name": "E2 free-throw circle centre",
+   "bowl": [
+    -8.2,
     0,
     0
    ],
    "px": [
-    1590,
-    700
+    949,
+    613
+   ]
+  },
+  {
+   "name": "E2 free-throw circle, court side",
+   "bowl": [
+    -6.4,
+    0,
+    0
+   ],
+   "px": [
+    1100,
+    617
+   ]
+  },
+  {
+   "name": "E2 free-throw circle, basket side",
+   "bowl": [
+    -10,
+    0,
+    0
+   ],
+   "px": [
+    800,
+    612
    ]
   },
   {
@@ -38,7 +86,7 @@
    ]
   },
   {
-   "name": "E2 backboard top, S2 side",
+   "name": "E2 backboard top, S1 side",
    "bowl": [
     -12.8,
     3.95,
@@ -50,7 +98,7 @@
    ]
   },
   {
-   "name": "E2 backboard top, S1 side",
+   "name": "E2 backboard top, S2 side",
    "bowl": [
     -12.8,
     3.95,
@@ -60,121 +108,241 @@
     715,
     335
    ]
+  },
+  {
+   "name": "E2 middle column",
+   "bowl": [
+    -16.0,
+    3.0,
+    0
+   ],
+   "px": [
+    490,
+    400
+   ]
+  },
+  {
+   "name": "E2 column toward S2",
+   "bowl": [
+    -16.0,
+    3.4,
+    -6.6
+   ],
+   "px": [
+    796,
+    370
+   ]
+  },
+  {
+   "name": "column at the corner of E2 and S2",
+   "bowl": [
+    -14.3,
+    5.5,
+    -16.8
+   ],
+   "px": [
+    1157,
+    230
+   ]
+  },
+  {
+   "name": "string of shirts, its E2 end",
+   "bowl": [
+    -15.9,
+    7.3,
+    -6.7
+   ],
+   "px": [
+    803,
+    170
+   ]
+  },
+  {
+   "name": "string of shirts, its S2 end",
+   "bowl": [
+    -14.6,
+    7.7,
+    -16.4
+   ],
+   "px": [
+    1125,
+    155
+   ]
   }
  ],
  "fit": {
-  "row": 2,
+  "row": 3,
   "eye": 1.2,
-  "u": 3.997,
-  "v": 10.618,
-  "y": 2.46,
-  "yaw": 0.7747,
-  "pitch": -0.0951,
-  "vfov": 43.82,
+  "u": 3.588,
+  "v": 13.412,
+  "y": 3.225,
+  "yaw": 0.8899,
+  "pitch": -0.1174,
+  "vfov": 40.85,
+  "roll": -0.0593,
   "aspect": 1.7777777777777777,
-  "medianErrorPctWidth": 1.71,
+  "medianErrorPctWidth": 0.95,
   "errorsPx": {
-   "halfway line, far sideline": 50.2,
-   "centre circle centre": 32.8,
-   "E2 rim": 41.6,
-   "E2 backboard top, S2 side": 31.2,
-   "E2 backboard top, S1 side": 25.3
+   "halfway line, far sideline": 89.7,
+   "centre circle, far edge": 12.1,
+   "centre circle, near edge": 29.4,
+   "E2 free-throw circle centre": 45.4,
+   "E2 free-throw circle, court side": 79.8,
+   "E2 free-throw circle, basket side": 12.4,
+   "E2 rim": 7.8,
+   "E2 backboard top, S1 side": 20.2,
+   "E2 backboard top, S2 side": 22.3,
+   "E2 middle column": 27.1,
+   "E2 column toward S2": 16.1,
+   "column at the corner of E2 and S2": 3.6,
+   "string of shirts, its E2 end": 11.2,
+   "string of shirts, its S2 end": 15.2
   }
  },
  "alternatives": [
   {
-   "row": 0,
+   "row": 3,
    "eye": 1.25,
-   "u": 2.876,
-   "v": 9.404,
-   "y": 1.67,
-   "yaw": 0.779,
-   "pitch": -0.0509,
-   "vfov": 48.13,
+   "u": 3.583,
+   "v": 13.412,
+   "y": 3.275,
+   "yaw": 0.8898,
+   "pitch": -0.12,
+   "vfov": 40.88,
+   "roll": -0.0601,
    "aspect": 1.7777777777777777,
-   "medianErrorPctWidth": 1.04,
+   "medianErrorPctWidth": 0.94,
    "errorsPx": {
-    "halfway line, far sideline": 51.4,
-    "centre circle centre": 19.9,
-    "E2 rim": 27.8,
-    "E2 backboard top, S2 side": 19.8,
-    "E2 backboard top, S1 side": 7.9
+    "halfway line, far sideline": 90.1,
+    "centre circle, far edge": 11.6,
+    "centre circle, near edge": 29.7,
+    "E2 free-throw circle centre": 45.0,
+    "E2 free-throw circle, court side": 79.5,
+    "E2 free-throw circle, basket side": 12.6,
+    "E2 rim": 8.0,
+    "E2 backboard top, S1 side": 19.9,
+    "E2 backboard top, S2 side": 22.0,
+    "E2 middle column": 27.5,
+    "E2 column toward S2": 16.3,
+    "column at the corner of E2 and S2": 3.4,
+    "string of shirts, its E2 end": 12.2,
+    "string of shirts, its S2 end": 14.0
    }
   },
   {
-   "row": 0,
-   "eye": 1.2,
-   "u": 2.819,
-   "v": 9.404,
-   "y": 1.62,
-   "yaw": 0.7817,
-   "pitch": -0.0472,
-   "vfov": 48.24,
-   "aspect": 1.7777777777777777,
-   "medianErrorPctWidth": 1.15,
-   "errorsPx": {
-    "halfway line, far sideline": 51.9,
-    "centre circle centre": 22.0,
-    "E2 rim": 26.4,
-    "E2 backboard top, S2 side": 18.8,
-    "E2 backboard top, S1 side": 6.4
-   }
-  },
-  {
-   "row": 1,
+   "row": 4,
    "eye": 1.15,
-   "u": 3.369,
-   "v": 10.011,
-   "y": 1.99,
-   "yaw": 0.7795,
-   "pitch": -0.069,
-   "vfov": 45.97,
+   "u": 3.781,
+   "v": 14.14,
+   "y": 3.63,
+   "yaw": 0.9003,
+   "pitch": -0.1323,
+   "vfov": 39.69,
+   "roll": -0.0602,
    "aspect": 1.7777777777777777,
-   "medianErrorPctWidth": 1.27,
+   "medianErrorPctWidth": 0.94,
    "errorsPx": {
-    "halfway line, far sideline": 50.9,
-    "centre circle centre": 18.3,
-    "E2 rim": 33.3,
-    "E2 backboard top, S2 side": 24.3,
-    "E2 backboard top, S1 side": 15.1
+    "halfway line, far sideline": 92.1,
+    "centre circle, far edge": 8.3,
+    "centre circle, near edge": 33.6,
+    "E2 free-throw circle centre": 37.8,
+    "E2 free-throw circle, court side": 71.2,
+    "E2 free-throw circle, basket side": 18.7,
+    "E2 rim": 12.2,
+    "E2 backboard top, S1 side": 13.8,
+    "E2 backboard top, S2 side": 17.5,
+    "E2 middle column": 29.3,
+    "E2 column toward S2": 15.0,
+    "column at the corner of E2 and S2": 2.5,
+    "string of shirts, its E2 end": 19.5,
+    "string of shirts, its S2 end": 10.8
    }
   },
   {
-   "row": 0,
-   "eye": 1.15,
-   "u": 2.761,
-   "v": 9.404,
-   "y": 1.57,
-   "yaw": 0.7845,
-   "pitch": -0.0434,
-   "vfov": 48.35,
-   "aspect": 1.7777777777777777,
-   "medianErrorPctWidth": 1.28,
-   "errorsPx": {
-    "halfway line, far sideline": 52.5,
-    "centre circle centre": 24.6,
-    "E2 rim": 25.1,
-    "E2 backboard top, S2 side": 17.9,
-    "E2 backboard top, S1 side": 4.9
-   }
-  },
-  {
-   "row": 1,
+   "row": 3,
    "eye": 1.2,
-   "u": 3.422,
-   "v": 10.011,
-   "y": 2.04,
-   "yaw": 0.7771,
-   "pitch": -0.0725,
-   "vfov": 45.88,
+   "u": 3.588,
+   "v": 13.412,
+   "y": 3.225,
+   "yaw": 0.8899,
+   "pitch": -0.1174,
+   "vfov": 40.85,
+   "roll": -0.0593,
    "aspect": 1.7777777777777777,
-   "medianErrorPctWidth": 1.32,
+   "medianErrorPctWidth": 0.95,
    "errorsPx": {
-    "halfway line, far sideline": 50.5,
-    "centre circle centre": 19.6,
-    "E2 rim": 34.6,
-    "E2 backboard top, S2 side": 25.3,
-    "E2 backboard top, S1 side": 16.5
+    "halfway line, far sideline": 89.7,
+    "centre circle, far edge": 12.1,
+    "centre circle, near edge": 29.4,
+    "E2 free-throw circle centre": 45.4,
+    "E2 free-throw circle, court side": 79.8,
+    "E2 free-throw circle, basket side": 12.4,
+    "E2 rim": 7.8,
+    "E2 backboard top, S1 side": 20.2,
+    "E2 backboard top, S2 side": 22.3,
+    "E2 middle column": 27.1,
+    "E2 column toward S2": 16.1,
+    "column at the corner of E2 and S2": 3.6,
+    "string of shirts, its E2 end": 11.2,
+    "string of shirts, its S2 end": 15.2
+   }
+  },
+  {
+   "row": 4,
+   "eye": 1.2,
+   "u": 3.769,
+   "v": 14.14,
+   "y": 3.68,
+   "yaw": 0.9005,
+   "pitch": -0.1348,
+   "vfov": 39.73,
+   "roll": -0.0606,
+   "aspect": 1.7777777777777777,
+   "medianErrorPctWidth": 0.95,
+   "errorsPx": {
+    "halfway line, far sideline": 92.6,
+    "centre circle, far edge": 7.6,
+    "centre circle, near edge": 34.5,
+    "E2 free-throw circle centre": 37.4,
+    "E2 free-throw circle, court side": 70.9,
+    "E2 free-throw circle, basket side": 19.2,
+    "E2 rim": 12.6,
+    "E2 backboard top, S1 side": 13.3,
+    "E2 backboard top, S2 side": 17.1,
+    "E2 middle column": 29.9,
+    "E2 column toward S2": 15.2,
+    "column at the corner of E2 and S2": 2.3,
+    "string of shirts, its E2 end": 20.3,
+    "string of shirts, its S2 end": 11.2
+   }
+  },
+  {
+   "row": 4,
+   "eye": 1.25,
+   "u": 3.759,
+   "v": 14.14,
+   "y": 3.73,
+   "yaw": 0.9006,
+   "pitch": -0.1373,
+   "vfov": 39.77,
+   "roll": -0.061,
+   "aspect": 1.7777777777777777,
+   "medianErrorPctWidth": 0.95,
+   "errorsPx": {
+    "halfway line, far sideline": 93.0,
+    "centre circle, far edge": 7.0,
+    "centre circle, near edge": 35.4,
+    "E2 free-throw circle centre": 37.0,
+    "E2 free-throw circle, court side": 70.6,
+    "E2 free-throw circle, basket side": 19.7,
+    "E2 rim": 13.1,
+    "E2 backboard top, S1 side": 12.9,
+    "E2 backboard top, S2 side": 16.7,
+    "E2 middle column": 30.4,
+    "E2 column toward S2": 15.5,
+    "column at the corner of E2 and S2": 2.1,
+    "string of shirts, its E2 end": 21.1,
+    "string of shirts, its S2 end": 11.8
    }
   }
  ]

@@ -1,6 +1,6 @@
 """The shirts read by eye: every Hapoel Tel Aviv and Panathinaikos home shirt that has an owner's drawing or a photograph on file,
 written as records in metres (lib/kit/worn/record.ts). Writes content/manual/kits-worn/<club>.json, which the builder lets win.
-    python3 scripts/kits/worn/checked.py && npm run kits:worn
+    python3 scripts/kits/worn/catalogue.py && npm run kits:worn   (catalogue.py adds the shirts traced off the archive's drawings)
 """
 import json, math, os, random
 R = os.path.dirname(os.path.abspath(__file__)) + '/../../../'
@@ -15,7 +15,7 @@ def m(k, f, x, y, w, ink=None, r=None, on=None):
     elif r is None:
         if f.endswith('.svg'):
             import re
-            t = open(R + 'public' + f).read(); v = [float(q) for q in re.search(r'viewBox="([^"]+)"', t).group(1).split()]; r = round(v[3] / v[2], 3)
+            t = open(R + 'public' + f).read(); h = re.search(r'<svg[^>]*>', t).group(0); b = re.search(r'viewBox="([^"]+)"', h); v = [float(q) for q in b.group(1).split()] if b else [0, 0] + [float(re.search(r'\b%s="([\d.]+)' % a, h).group(1)) for a in ('width', 'height')]; r = round(v[3] / v[2], 3)
         else: im = Image.open(R + 'public' + f); r = round(im.height / im.width, 3)
     d = {'k': k, 'f': f, 'x': x, 'y': y, 'w': w, 'r': r}
     if ink: d['ink'] = ink
@@ -209,10 +209,8 @@ P['cof-k-56'] = rec(cof('2425'), '#0c4f45', 'crew', W, [mk('@maker', .05, .515, 
 P['cof-k-59'] = rec(cof('2526'), '#0b5a6c', 'crew', '#0b5a6c', [mk('@maker', .05, .515, -.1), leaf(.1, .52, .056), '@sponsor'], sleeve=W, edge=[W], front=[['polys', W, [.12, .74, .3, .74, .3, .44, .205, .47]], ['shoulder', '#0b5a6c', .006, .006], curve(W, [(.225, .3), (.2, .12), (.235, -.02)], .003)], back=[])
 P['fka-k-495731'] = rec(B % '2026-27', '#0b4f3c', 'crew', W, [mk('@maker', .055, .51, -.1), leaf(.1, .51, .058), sp(MK + 'superbet.svg', .225, .41)], edge=[W, '#0b4f3c', W], front=[['weave', 'bars', .012, -.09], SH3], back=[['weave', 'bars', .012, -.09], SH3], cuff=[['#0b4f3c', .008], ['#9fb8ae', .012]])
 
-for club, book in (('hapoel-tel-aviv', H), ('panathinaikos', P)):
+NOTE = 'Shirts read by eye off the owner\'s own drawings, a photograph or the archive\'s catalogue drawing (`ref`); they win over the converted drawing. `part`: only the printed marks are sourced, the cut is the archive\'s. Metres on a grown man\'s shirt. Written by scripts/kits/worn/catalogue.py.'
+def write(club, book, part={}):
     f = R + f'content/manual/kits-worn/{club}.json'; keep = json.load(open(f))['kits'] if os.path.exists(f) else {}
-    first = {k: v for k, v in keep.items() if k in ('hta-fka-24619', 'fka-k-348537')}
-    kits = {**first, **book}
-    if club[0] == 'h':
-        for i, mm in PART.items(): kits[i] = {'part': True, 'marks': mm}
-    json.dump({'_note': 'Shirts read by eye off the owner\'s own drawings or a photograph (`ref`); they win over the converted drawing. `part`: only the printed marks are sourced, the cut is the archive\'s. Metres on a grown man\'s shirt. Written by scripts/kits/worn/checked.py.', 'kits': kits}, open(f, 'w'), ensure_ascii=False, separators=(',', ':')); print(club, len(kits))
+    kits = {**{k: v for k, v in keep.items() if k in ('hta-fka-24619', 'fka-k-348537')}, **book, **{i: {'part': True, 'marks': mm} for i, mm in part.items() if i not in book}}
+    json.dump({'_note': NOTE, 'kits': kits}, open(f, 'w'), ensure_ascii=False, separators=(',', ':')); print(club, len(kits))

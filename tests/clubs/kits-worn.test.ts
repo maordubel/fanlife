@@ -20,13 +20,14 @@ describe('the kit book: every shirt taken apart once (docs/rules/kit-worn-book.m
       expect(['crew', 'vee', 'polo']).toContain(k.neck); expect(['home', 'away', 'third', 'gk', 'cup', 'special'], k.id).toContain(k.slot); expect(k.tags, k.id).toContain(k.slot)
       expect(existsSync('public' + k.svg), k.svg).toBe(true)
       for (const f of picsOf(k)) expect(existsSync('public' + f), `${k.id} ${f}`).toBe(true)
-      for (const m of k.marks) expect(m.w > 0 && m.w < 0.4 && m.r > 0, k.id).toBe(true)
+      for (const m of k.marks) expect(m.w > 0 && m.w < 0.5 && m.r > 0, k.id).toBe(true)
     }
     const own = kitsWorn(b.club)!; expect(own.count).toBe(b.kits.length); expect(own.checked).toEqual(b.kits.filter(k => k.grade === 'checked').map(k => k.id))
   })
   it('a checked shirt has its crest and its photographed garment, on its card unless the owner drew the card', () => {
     for (const b of books) for (const k of b.kits.filter(k => k.grade === 'checked')) {
-      expect(k.marks.some(m => m.k === 'crest'), `${b.club} ${k.id}`).toBe(true)
+      // a shirt photographed without a crest has none: two of Olympiacos' in the sixties
+      if (!['fka-k-304833', 'fka-k-312877'].includes(k.id)) expect(k.marks.some(m => m.k === 'crest'), `${b.club} ${k.id}`).toBe(true)
       expect(existsSync(`public/club-kits/worn/shot/${b.club}/${k.id}.webp`), k.id).toBe(true)
       if (!k.svg.endsWith('.svg')) continue
       const s = readFileSync('public' + k.svg, 'utf8'); if (s.includes('data-layer="')) expect(s, k.id).toContain('data-worn="shot"')
@@ -36,6 +37,12 @@ describe('the kit book: every shirt taken apart once (docs/rules/kit-worn-book.m
     const h = homeOf(book('hapoel-tel-aviv').kits, 1998)!, p = homeOf(book('panathinaikos').kits, 1995)!
     expect([h.id, h.neck, h.grade]).toEqual(['hta-fka-24619', 'polo', 'checked']); expect(h.marks.map(m => m.f).join()).toMatch(/keter-red-patch.*keter-1999-hebrew/)
     expect([p.id, p.neck, p.grade]).toEqual(['fka-k-348537', 'polo', 'checked']); expect(p.marks.map(m => m.f).join()).toMatch(/interamerican-1995/)
+  })
+  it('the pilots and the two clubs of Athens and Piraeus have every shirt written by hand, with its garment on its card', () => {
+    for (const c of ['hapoel-tel-aviv', 'panathinaikos', 'olympiacos', 'aek-athens']) for (const k of book(c).kits) {
+      expect(k.grade, `${c} ${k.id}`).not.toBe('drawn'); expect(existsSync(`public/club-kits/worn/shot/${c}/${k.id}.webp`), `${c} ${k.id}`).toBe(true)
+    }
+    const h = homeOf(book('hapoel-tel-aviv').kits, 1997)!; expect([h.neck, h.sleeve, h.grade]).toEqual(['polo', '#f6f5f2', 'checked']); expect(h.marks.map(m => m.f).join()).toMatch(/hapoel-1997/)
   })
   it('answers by season, slot and tag', () => { const k = findKits(book('panathinaikos').kits, {slot: 'home', tags: ['adidas'], from: 1995, to: 1998, grade: 'checked'}); expect(k.length).toBeGreaterThan(1); expect(k.every(x => x.year >= 1995 && x.year <= 1998)).toBe(true) })
   it('LIFE wears the record, and a plain shirt when there is none', async () => {

@@ -94,7 +94,7 @@ export function leaveTerrace(s: Terrace): Terrace {
 }
 
 /** what the life keeps: only what he did, and only witnessed participation opens the leader's role */
-export function terraceFlags(s: Terrace, night: string): Record<string, string> {
+export function terraceFlags(s: Pick<Terrace, 'done'>, night: string): Record<string, string> {
   if (s.done === 'full') return {[`terrace:${night}`]: 'led', 'terrace:led': 'yes'}
   if (s.done === 'partial') return {[`terrace:${night}`]: 'sang'}
   return {}

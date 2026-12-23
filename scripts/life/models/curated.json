@@ -1,0 +1,34 @@
+{
+ "note": "What no file can say of itself: the words a scene asks for, and the years, where the packer's lists do not hold them. Keyed by index id (scripts/life/models/index.mjs). A new model needs a row here only if its name and its use line are not enough.",
+ "studio": {
+  "bench-iron": "bench, seat, park, pavement", "bench-old": "bench, seat, obstacle, pavement, bus stop", "bicycle-basket": "bicycle, wheels, pavement", "bin-old": "bin, goalpost, obstacle, pavement, street football",
+  "bus-stop-old": "bus stop, shelter, stop, matchday journey", "chairs": "chairs, café, pavement", "crates-bottles": "crate, bottles, kiosk, carry", "crates-empty": "crate, carry, obstacle, market", "crates-fruit": "crate, fruit, market, carry, obstacle",
+  "dumpster": "bin, obstacle, alley", "dumpster-open": "bin, obstacle, alley", "kiosk-shelf-el": "kiosk, shelf, snacks", "kiosk-shelf-he": "kiosk, shelf, snacks", "news-rack-el": "kiosk, newspaper", "news-rack-he": "kiosk, newspaper",
+  "news-pile-el": "newspaper, kiosk, carry", "news-pile-he": "newspaper, kiosk, carry", "payphone": "telephone, pavement", "payphone-old": "telephone, pavement", "plants-pots": "plants, balcony, pavement", "plants-tins": "plants, balcony, pavement",
+  "pole": "pole, pavement", "scarves": "scarf, supporters, stall, matchday", "scooter": "scooter, wheels, parade, pavement", "set-build": "building work, alley, obstacle", "set-cafe": "café, table, supporters, royal rumble", "set-domino": "table, café, old men",
+  "set-garage": "garage, tyres, alley", "set-goal": "street football, school bags, ball, crate", "set-home": "balcony, home, pavement", "set-market": "market, stall, fruit, carry", "set-rings": "café, table, alley", "set-school": "school, bags",
+  "set-tavli": "backgammon, café, table, old men", "set-tyres": "tyres, garage, alley, obstacle", "cat-black": "cat, animal, alley", "cat-tabby": "cat, animal, alley"
+ },
+ "props": {
+  "ball": "ball, street football", "bench": "bench, changing room", "trash-can": "bin, obstacle, pavement", "barrier": "barrier, matchday, gate, obstacle", "crate": "crate, carry, kiosk", "crate-wood": "crate, chest, carry", "crate-wood-2": "crate, chest, carry",
+  "a-board": "kiosk, obstacle, pavement", "round-table": "table, café, royal rumble", "ladder": "ladder, painting, banner", "suitcase": "bag, away day, carry", "tyre": "tyre, obstacle, alley", "wet-floor": "sign, obstacle", "cement-bag": "building work, obstacle", "box": "box, carry, stock",
+  "boombox": "music, radio", "cassette-player": "music, radio", "cash-register": "till, kiosk, shop", "bottles": "bottles, bar, kiosk", "extinguisher": "fire, corridor"
+ },
+ "other": {
+  "games/terrace": {"tags": "terrace, stand, steps, concrete, crush barrier, floodlight, matchday, away end, pitch side"},
+  "games/gate": {"tags": "gate, turnstile, entrance, matchday, security, barrier, stadium wall"},
+  "games/flare": {"tags": "flare, terrace, supporters, matchday, handheld"},
+  "games/court": {"tags": "yard, court, pitch, asphalt, street football, lines"},
+  "games/drum": {"tags": "drum, music, terrace, supporters, matchday"},
+  "games/flag": {"tags": "flag, terrace, supporters, matchday"},
+  "games/crowd-80s": {"tags": "crowd, supporters, terrace, matchday, instanced", "to": 1994},
+  "games/crowd-00s": {"tags": "crowd, supporters, terrace, matchday, instanced", "from": 1995, "to": 2014},
+  "games/crowd-20s": {"tags": "crowd, supporters, terrace, matchday, instanced", "from": 2015},
+  "bloomfield/inside-seats": {"tags": "stadium, stand, terrace, pitch, floodlight, matchday", "club": "hapoel-tel-aviv"}, "bloomfield/inside-terrace": {"tags": "stadium, terrace, stand, pitch, floodlight, matchday, chant", "club": "hapoel-tel-aviv"},
+  "bloomfield/matchday": {"tags": "stadium, flags, banner, matchday", "club": "hapoel-tel-aviv"}, "bloomfield/outside": {"tags": "stadium, gate, matchday, approach", "club": "hapoel-tel-aviv"},
+  "ussishkin/arena": {"tags": "hall, basketball, stand, matchday", "club": "hapoel-tel-aviv"}, "blender/ground/floodlight-head": {"tags": "stadium, floodlight, lamp, terrace"},
+  "blender/rooms/flat-gr": {"tags": "room, home, walls", "town": "ath"}, "blender/rooms/flat-il": {"tags": "room, home, walls", "town": "tlv"}, "blender/rooms/home-flat": {"tags": "room, home, walls"}, "blender/rooms/shop": {"tags": "room, club shop"}, "blender/rooms/shop-fanlife": {"tags": "room, club shop, shirts"}, "blender/rooms/tunnel": {"tags": "stadium, tunnel, matchday, stand"},
+  "city/kit/kit": {"tags": "street, houses, fronts, balconies, windows, doors"}, "fauna/kiosk-dog": {"tags": "dog, animal, kiosk"}, "pets/dubel": {"tags": "dog, animal, companion"}, "pets/tul": {"tags": "dog, animal, companion"},
+  "rush/models/bin": {"tags": "bin, obstacle"}, "rush/models/home": {"tags": "room, home, furniture"}, "rush/models/rush-props": {"tags": "obstacle, street"}, "vehicles/props": {"tags": "lamp, kiosk, bus stop, shelter"}
+ }
+}

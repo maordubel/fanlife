@@ -6,7 +6,7 @@ binding spec for the hall, to be rebuilt "exactly" in Blender from the supplied 
 
 1. **Evidence first.** Every component carries VERIFIED (seen), INFERRED (several views or a fit) or UNKNOWN
    (provisional), with its reference timestamp: `docs/life/ussishkin/evidence.md`, `dimensions.md`, `unknowns.md`.
-   No exact dimension, capacity, hidden room or rear facade is invented; the fourth video was not inspected.
+   No exact dimension, capacity, hidden room or rear facade is invented; the fourth video (D) was inspected on 23.12.2026.
 2. **The demolition is never in the hall.** Fence, rubble, exposed terraces, roofless frames (A 00:19-00:26, 00:35)
    stay out of the operating model.
 3. **One building, many skins.** The building (walls, roof, red steel shape, terraces, screen, baskets' frames) is one
@@ -21,3 +21,16 @@ binding spec for the hall, to be rebuilt "exactly" in Blender from the supplied 
    during supporter play.
 6. **Never worse than before.** The building is never waited for; if it fails, the hall drawn in code stays.
    Videos and frames are reference only and never enter the repository.
+
+**Second round, 23.12.2026** (owner: "השלמת ההעתק המושלם של אוסישקין ... שחזור מדוייק"):
+
+7. **Solve the cameras together, then measure.** Twelve frames of A and D were solved as one set
+   (`scripts/life/blender/ussishkin/cameras.json`); a point seen from two places is triangulated. Judging a frame at a
+   time had given a rectangular hall with its ridge the wrong way. The hall has two oblique corners, four frames along
+   its length, a ridge across the court, and a street door in the deep bank's half of the front.
+8. **A small error on a few points is not a true camera.** The seat fit closed to 0.28 % on the court alone and still put the
+   columns 8 % of the width off. Fit against the building too, and look at the pair before believing the number.
+9. **One seat list** (`hallSeats.ts`) feeds the game and the pairs. The blue lettering on S1 and the words on its boards are
+   Hapoel's; every other club gets the plain checkerboard and its own letters.
+10. **Look at the game's picture, not only Blender's.** `game_shots.mjs` draws the shipped files from the reference cameras.
+    It found the billboard missing from the street since the first round: a mesh named like its parent hid the parent.

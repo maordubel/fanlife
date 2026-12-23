@@ -2,7 +2,7 @@ import {readFileSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
 import {HOOD_PLACES, WORKER_PLACES, mayUse, placesLook} from '@/lib/life/hood/places/worker'
 import {hallMood, hallShot, hallVisit} from '@/lib/life/hood/places/hallStory'
-import {hallHeight, hallLens, HALL, inHall} from '@/lib/life/hood/places/hall'
+import {HALL, aisleRows, bowlToWorld, hallHeight, hallLens, inHall, rowDepth, rowHeight} from '@/lib/life/hood/places/hall'
 import {hoodLevel} from '@/lib/life/hood/level'
 import {inArea} from '@/lib/life/rush/level'
 import {CLUB_TOWN} from '@/lib/life/flowArtSpec'
@@ -48,25 +48,25 @@ describe('LIFE · THE WORKER\'s places in the 3D hood (lib/life/hood/places/work
     const apart = (a: {x0: number; x1: number; z0: number; z1: number}, b: typeof a) => a.x1 < b.x0 || b.x1 < a.x0 || a.z1 < b.z0 || b.z1 < a.z0
     expect(apart(h.lot, L.hood!.yard!.lot)).toBe(true); expect(apart(h.lot, L.hood!.court!.lot)).toBe(true)
     expect(h.lot.x1).toBeLessThanOrEqual(L.bounds.x1)
-    // from the side street, straight through the doors to the centre of the court
-    const cz = (h.court.z0 + h.court.z1) / 2
-    for (let k = 0; k <= 20; k++) { const z = h.frontZ + 4 - (h.frontZ + 4 - cz) * (k / 20), x = h.door.x
-      expect(inArea(L, x, z), `step ${k}`).toBe(true); expect(L.blocks.some(b => x > b.x0 && x < b.x1 && z > b.z0 && z < b.z1), `step ${k}`).toBe(false) }
-    expect(inHall(h, h.door.x, cz)).toBe(true)
+    // from the side street through the door, straight under the basket's seats, out by the deep bank's corner, round its
+    // boards' end and onto the court (D 0:19, A 00:14-00:17: the door is in the deep bank's half of the front, not its middle)
+    const at = (u: number, v: number) => bowlToWorld(h, u, v), way = [{x: h.door.x, z: h.frontZ + 4}, at(-15.3, HALL.doorV), at(-15.3, 8), at(0, 0)]
+    const free = (x: number, z: number) => inArea(L, x, z) && !L.blocks.some(b => x > b.x0 && x < b.x1 && z > b.z0 && z < b.z1)
+    for (let i = 1; i < way.length; i++) for (let k = 0; k <= 20; k++) { const a = way[i - 1]!, b = way[i]!
+      expect(free(a.x + (b.x - a.x) * k / 20, a.z + (b.z - a.z) * k / 20), `leg ${i} step ${k}`).toBe(true) }
+    expect(inHall(h, at(0, 0).x, at(0, 0).z)).toBe(true)
     // the court runs back from the gable (owner, 17.12.2026: the way in is under the basket's stand)
     expect(h.court.z1 - h.court.z0).toBeCloseTo(28)
     expect(h.court.x1 - h.court.x0).toBeCloseTo(15)
-    for (const bank of h.stands) {
-      const x = (bank.x0 + bank.x1) / 2, z = (bank.z0 + bank.z1) / 2
-      // every bank's middle is walkable: the long banks' middle aisle, and E2's way in under its seats (owner, 17.12.2026)
-      expect(inArea(L, x, z)).toBe(true)
-      expect(L.blocks.some(b => x > b.x0 && x < b.x1 && z > b.z0 && z < b.z1)).toBe(false)
-      // the seats rise: the long banks at their aisle, E2 beside the way in (under it the floor is the passage's)
-      const sx = x + (bank.face === 'x0' ? 3 : 0)
-      expect(hallHeight(h, sx, z)).toBeGreaterThan(HALL.y)
-      if (bank.face === 'near') { // S1 rises away from the court, toward +x in the street's frame
-        const first = hallHeight(h, bank.x0 + HALL.row / 2, z)!
-        expect(hallHeight(h, bank.x0 + 1.5 * HALL.row, z)).toBeGreaterThan(first)
+    for (const bank of h.bowl.stands) {
+      // every bank has a way he can take: the long banks' stairs from the first step to the last, E2's ways in under its seats
+      for (const m of bank.aisles) {
+        const rows = bank.face === 'x0' ? 1 : aisleRows(bank, m); expect(rows).toBeGreaterThan(0)
+        for (let r = 0; r < rows; r++) { const d = rowDepth(bank, r) - bank.tread / 2
+          const p = bank.face === 'x0' ? at(bank.u1 - d, m) : at(m, bank.face === 'z' ? bank.v1 - d : bank.v0 + d)
+          expect(free(p.x, p.z), `${bank.id} ${m} row ${r}`).toBe(true)
+          // the seats rise; under E2's the floor is the passage's own
+          if (bank.face !== 'x0') expect(hallHeight(h, p.x, p.z)).toBeCloseTo(HALL.y + rowHeight(bank, r)); else expect(hallHeight(h, p.x, p.z)).toBeNull() }
       }
     }
     const q = hallLens(h, h.door.x, h.frontZ + 9); expect(q.z).toBeLessThan(h.frontZ)

@@ -20,7 +20,7 @@ import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
 import type {Level} from '@/lib/life/rush/level'
 import type {PlacesLook} from '@/lib/life/hood/places/worker'
-import {hallStreet} from './hallStreet'
+import {hallSigns, hallStreet} from './hallStreet'
 import {buildHall} from './hallBowl'
 import {loadHallAsset, type HallAsset} from './hallAsset'
 import type {HallFrame} from '../../hood/places/hallStory'
@@ -275,7 +275,7 @@ export function dressPlaces(c: PlacesCtx): Places {
       asset = a
       const C = hallCentre(hallAt), out = new THREE.Group()
       out.name = 'hall-outside-ussishkin'; out.position.set(C.x, HALL.y, C.z); out.rotation.y = hallAt.bowl.turn
-      out.add(a.exterior); root.add(out); shell.visible = false
+      out.add(a.exterior); hallSigns(out, keep, ok(c.skin.p,'#413e39'), c.skin.initials, c.night, true); root.add(out); shell.visible = false
       keep({dispose() { out.removeFromParent(); if (a.exterior.parent === out) a.exterior.removeFromParent() }})
       previous = ''
     })
