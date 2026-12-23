@@ -223,7 +223,7 @@ const Cross = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12
 function Panel({label, life, real, tall, children}: {label: string; life: string; real?: boolean; tall?: boolean; children: ReactNode}) {
   const box = useRef<HTMLElement | null>(null)
   useEffect(() => { box.current?.focus({preventScroll: true}) }, [life])
-  return <section ref={box} tabIndex={-1} className={f.panel} role="dialog" aria-label={label} data-real={!!real} data-tall={!!tall} data-life={life}>{children}</section>
+  return <section ref={box} tabIndex={-1} className={f.panel + ' z-[60]'} role="dialog" aria-label={label} data-real={!!real} data-tall={!!tall} data-life={life}>{children}</section>
 }
 function Lines({items, name, coins, onDrop, dropWord}: {items: Item[]; name: (i: Item) => string; coins: (n: number) => string; onDrop?: (k: string) => void; dropWord?: (what: string) => string}) {
   return <ul className={f.lines}>{items.map(i => <li key={i.key}>{i.type === 'shirt' ? <img src={i.kit.src} alt="" width={44} height={44} decoding="async" /> : <i data-acc={i.id} aria-hidden="true" />}<span>{name(i)}</span><b>{coins(i.price)}</b>{onDrop && <button type="button" className={f.x + ' min-h-tap'} aria-label={dropWord?.(name(i))} onClick={() => onDrop(i.key)}><Cross /></button>}</li>)}</ul>
