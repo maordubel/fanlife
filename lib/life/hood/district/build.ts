@@ -127,11 +127,13 @@ function clipLine(p: V[], inside: (q: V) => boolean): V[][] {
   return out
 }
 
+/** the towns of the six-storey polykatoikia: the Athens clubs' districts and the city's quarters (quarters.ts) */
+const isAthens = (city: string) => city === 'panathinaikos' || city === 'aek-athens' || city === 'olympiacos' || city.startsWith('athens-')
 const levelsOf = (t: OsmTags, city: string): number => {
   const l = Number(t['building:levels']); if (l > 0 && l < 60) return Math.round(l)
   const h = Number(String(t.height ?? '').replace(/[^\d.]/g, '')); if (h > 0) return Math.max(1, Math.round(h / 3.1))
   // unmapped heights: the district's usual block (Athens' polykatoikia runs six storeys; Tel Aviv's south, three or four)
-  return city === 'panathinaikos' ? 6 : 3
+  return isAthens(city) ? 6 : 3
 }
 const kindOf = (t: OsmTags): DBuilding['kind'] => {
   const b = t.building ?? ''
@@ -142,7 +144,7 @@ const kindOf = (t: OsmTags): DBuilding['kind'] => {
 }
 
 /** `route`: the way the walk really goes (owner's choice), home first and the ground last; the district is the land either side of it. Absent, the straight line. */
-export type DistrictInput = {osm: OsmExtract; home: V; ground: V; route?: V[]; /** Overture's ML footprints of buildings the map lacks (OSM metres) */ ml?: {p: [number, number][]; h: number | null; f: number | null}[]; /** the city drawn closer together (owner, 17.12.2026: "shrink each city sensibly … the right walk, the right surroundings"): distances times this, street widths and storeys kept */ squeeze?: number; /** the city's own register (OSM metres): surveyed footprints with height and year built, and the tree canopy; when given it replaces the map's buildings */ gis?: {buildings: {id: number; floors: number | null; h: number | null; year: number | null; p: V[]}[]; trees: DTree[]}; /** the city profile's landmarks (OSM metres): inside the district they stand in it, beyond it the ones seen on the horizon make its skyline */ marks?: {id: string; glyph: string; height: number; at: V; horizon?: boolean; from?: number | null; to?: number | null}[]}
+export type DistrictInput = {osm: OsmExtract; home: V; ground: V; route?: V[]; /** Overture's ML footprints of buildings the map lacks (OSM metres) */ ml?: {p: [number, number][]; h: number | null; f: number | null}[]; /** the city drawn closer together (owner, 17.12.2026: "shrink each city sensibly … the right walk, the right surroundings"): distances times this, street widths and storeys kept */ squeeze?: number; /** false: no stand-in blocks where the map shows none (the quarters: a gap is a square, a yard or a dig, rule life-full-city) */ fill?: boolean; /** the quarter's own usual storeys at a point of the map's metres (quarters.ts), where neither the map nor its neighbours say */ usual?: (q: V) => readonly [number, number]; /** the city's own register (OSM metres): surveyed footprints with height and year built, and the tree canopy; when given it replaces the map's buildings */ gis?: {buildings: {id: number; floors: number | null; h: number | null; year: number | null; p: V[]}[]; trees: DTree[]}; /** the city profile's landmarks (OSM metres): inside the district they stand in it, beyond it the ones seen on the horizon make its skyline */ marks?: {id: string; glyph: string; height: number; at: V; horizon?: boolean; from?: number | null; to?: number | null}[]}
 
 /** home and ground in the OSM extract's metres (x east, z south) from their latitude and longitude */
 export function toLocal(osm: OsmExtract, lat: number, lon: number): V {
@@ -162,7 +164,7 @@ export function districtFrame(home: V, ground: V, squeeze = 1): {ang: number; T:
   return {ang, T: ([x, z]) => { const dx = (x - home.x) * squeeze, dz = (z - home.z) * squeeze; return {x: Math.round((dx * c + dz * s) * 10) / 10, z: Math.round((-dx * s + dz * c) * 10) / 10} }}
 }
 
-export function buildDistrict({osm, home, ground, route: way, marks: marksIn, squeeze = 1, ml, gis}: DistrictInput): District {
+export function buildDistrict({osm, home, ground, route: way, marks: marksIn, squeeze = 1, ml, gis, fill = true, usual}: DistrictInput): District {
   // turn so home→ground runs toward −z, home at the origin
   const {T, ang} = districtFrame(home, ground, squeeze)
   const L = dist(home, ground) * squeeze
@@ -238,12 +240,12 @@ export function buildDistrict({osm, home, ground, route: way, marks: marksIn, sq
   for (const w of osm.ways) {
     const k = w.t.natural === 'beach' ? 'beach' : w.t.leisure === 'pitch' || w.t.leisure === 'stadium' ? 'pitch' : w.t.leisure === 'playground' ? 'playground' : w.t.leisure === 'park' || w.t.leisure === 'garden' || w.t.landuse === 'grass' || w.t.landuse === 'recreation_ground' ? 'park' : w.t.natural === 'wood' || w.t.natural === 'scrub' ? 'trees' : null
     if (!k || w.p.length < 4) continue
-    const p = simplify(w.p.map(T), 0.6); if (!inB(centroid(p))) continue
+    const p = simplify(w.p.map(T), 0.6); if (!inB(centroid(p)) && !(usual && p.some(q => inB(q, -20)))) continue // (a quarter keeps a great park it only touches)
     green.push({id: w.id, kind: k, name: w.t['name:en'] ?? w.t.name ?? null, p})
   }
   // the street walls: where the map has no building along a pavement (unmapped, or lost to the squeeze), a block of the
   // district's usual height stands in, so a street reads as a street from end to end (basis: design, kind 'fill')
-  {
+  if (fill) {
     const occupied = (q: V) => buildings.some(b => Math.abs(b.p[0]!.x - q.x) < 80 && Math.abs(b.p[0]!.z - q.z) < 80 && inPoly(b.p, q))
     const clear = (q: V) => { for (const st of streets) { if (st.p.every(a => Math.abs(a.x - q.x) > 300 || Math.abs(a.z - q.z) > 300)) continue; if (nearestOn(st.p, q).d < st.road / 2 + st.walk + 0.4) return false } return true }
     let fid = -1
@@ -275,14 +277,21 @@ export function buildDistrict({osm, home, ground, route: way, marks: marksIn, sq
     const proms = streets.filter(st => st.kind === 'promenade'), avenues = streets.filter(st => st.cls === 'primary' || st.cls === 'secondary')
     const hash = (q: V) => { const v = Math.sin(q.x * 12.9898 + q.z * 78.233) * 43758.5453; return v - Math.floor(v) }
     const near = (list: DStreet[], q: V, r: number) => list.some(st => st.p.some(a => Math.abs(a.x - q.x) < r + 60 && Math.abs(a.z - q.z) < r + 60) && nearestOn(st.p, q).d < r)
+    // a quarter's houses are read from their mapped neighbours first (three or more within 60 m: their middle height)
+    const known = usual ? buildings.filter(b => b.hm !== 'fallback' && b.src !== 'fill' && b.kind === 'flat').map(b => ({c: centroid(b.p), lv: b.levels})) : []
     for (const b of buildings) {
       if (b.hm !== 'fallback' && b.src !== 'fill') continue
       const c = centroid(b.p), u = hash(c)
       let lv = b.levels
+      if (usual) {
+        const by = known.filter(k => dist(k.c, c) < 60).map(k => k.lv).sort((a, b) => a - b), [lo, hi] = usual({x: home.x + (c.x * Math.cos(ang) - c.z * Math.sin(ang)) / squeeze, z: home.z + (c.x * Math.sin(ang) + c.z * Math.cos(ang)) / squeeze}), area = Math.abs(areaOf(b.p))
+        lv = area < 28 ? 1 : b.kind === 'industrial' ? 1 + Math.floor(u * 2) : by.length >= 3 ? Math.max(1, by[by.length >> 1]! + Math.floor(u * 3) - 1) : area < 70 ? Math.min(lo, 2 + Math.floor(u * 2)) : lo + Math.floor(u * (hi - lo + 1))
+        b.levels = lv; b.h = Math.round(lv * 3.1 * 10) / 10; continue
+      }
       if (osm.club === 'hapoel-tel-aviv') {
         const jaffa = c.z < L * -0.82
         lv = near(proms, c, 70 * Math.max(squeeze, 0.6)) ? 6 + Math.floor(u * 9) : jaffa ? 2 + Math.floor(u * 2) : near(avenues, c, 18) ? 4 + Math.floor(u * 3) : 3 + Math.floor(u * 2)
-      } else if (osm.club === 'panathinaikos' || osm.club === 'aek-athens' || osm.club === 'olympiacos') {
+      } else if (isAthens(osm.club)) {
         lv = near(avenues, c, 20) ? 7 + Math.floor(u * 2) : 5 + Math.floor(u * 3)
       }
       b.levels = lv; b.h = Math.round(lv * 3.1 * 10) / 10
@@ -308,11 +317,12 @@ export function buildDistrict({osm, home, ground, route: way, marks: marksIn, sq
   }
   const lenOf = (p: V[]) => p.reduce((a, q, i) => i ? a + dist(q, p[i - 1]!) : 0, 0)
   const shore = chains.sort((a, b) => lenOf(b) - lenOf(a))[0]
-  const coast: V[][] = shore && lenOf(shore) > 300 && shore.some(q => inB(q, 400)) ? [simplify(shore, 1)] : []
+  // (a quarter keeps every shore it touches: Piraeus has the port on one side and the bay on the other)
+  const coast: V[][] = usual ? chains.filter(c => lenOf(c) > 120 && c.some(q => inB(q, 60))).flatMap(c => clipLine(c, q => inB(q, 500))).map(c => simplify(c, 1)) : shore && lenOf(shore) > 300 && shore.some(q => inB(q, 400)) ? [simplify(shore, 1)] : []
 
   // Tel Aviv's promenade is the wide stone walk on the sea side of Herbert Samuel; where the map gives only the road, the
   // walk is laid beside it, seaward, and nothing stands on it (THE WORKER's promenade plates: palms, globes, the sea wall)
-  if (coast.length) {
+  if (coast.length && !usual) {
     const shoreP = coast[0]!, toShore = (q: V) => { let m = Infinity; for (const c of shoreP) { const d = dist(c, q); if (d < m) m = d } return m }
     const feet = streets.filter(st => st.kind === 'promenade' && st.road === 0)
     const bands: V[][] = []

@@ -1,12 +1,18 @@
+import {slipOf} from '@/lib/life/hood/slip'
 import routes from './crewMissions.json'
 import type {HoodThings} from '@/lib/life/hood/things'
 import type {SlipQuestion} from '@/lib/life/hood/slip'
 import {dayOK,rounds} from '@/lib/life/hood/clubRounds'
 
 export type FileCard={source:string;key:string;q:SlipQuestion;image?:string}
-export type Edition={file?:FileCard;faces?:{name:string;src:string}[]}
+export type Edition={age?:number;row?:SlipQuestion;file?:FileCard;faces?:{name:string;src:string}[]}
 /** Only complete years before this scene. The same catalogue, player IDs and gates as ClubBreak. */
 export function edition(things:HoodThings|undefined,club:string,year:number|null,act:string,plan:string,age:number):Edition{
+  const row=things?.shelf?.club===club&&year!==null&&['four-sightlines','who-was-there','terrace-echo','drum-tempo','encore-beat'].includes(act)
+    ?slipOf(things.quiz,year-1,club+'/'+plan,1)[0]:undefined
+  return {age,row,...archiveFor(things,club,year,act,plan,age)}
+}
+function archiveFor(things:HoodThings|undefined,club:string,year:number|null,act:string,plan:string,age:number):Edition{
   if(!things||year===null||things.shelf?.club!==club)return {}
   if(act==='tile-flick'||plan===routes.sticker+'/play-for-it'||act==='sticker-triangle'||plan===routes.sticker+'/swap'){
     const faces:{name:string;src:string}[]=[]
