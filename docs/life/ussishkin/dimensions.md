@@ -30,6 +30,7 @@ places is now triangulated, not judged by proportion. That replaced most of the 
 | S2's front | red wall 0.62 m, glass to 1.3 m, posts every 1.6 m, v -9.5 | A 03:31, C 13:00 | INFERRED |
 | Four-sided board | 2.05 x 1.4 m, centre u -0.9 v 0; 5.2 m up on a match day, 7.65 m when the hall is empty | B 00:00; A 01:37 with D 0:28 | INFERRED |
 | Lamps | 7 x 4 grid, mouths 8.9 m up | D 0:28, A 02:00 | INFERRED |
+| Street door and the way in under E2 | one line at v 10.2; door 1.9 m wide, 2.1 m high; way in 1.4 m wide, 1.95 m high, its mouth between the red column (v 9.3) and S1's end (v 10.86) | the gap in A 03:55; D 0:19 (the door's half of the front) | INFERRED |
 | Supporter's eye (B) | S1 row 4 (index 3), u 3.59, eye 1.2 m over the tread | `fit_seat.py` | INFERRED |
 | Seat lens (B, 16:9) | yaw 0.89, pitch -0.117 rad, vertical FOV 40.9 deg | same fit, median error 0.95 % of width | INFERRED |
 
