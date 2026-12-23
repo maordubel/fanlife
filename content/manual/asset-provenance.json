@@ -2579,24 +2579,6 @@
       ]
     },
     {
-      "key": "life-player-steps",
-      "kind": "figure",
-      "origin": "free-licence",
-      "folder": "public/life/assets/clips",
-      "sourceUrl": "http://mocap.cs.cmu.edu",
-      "sourceTitle": "CMU Graphics Lab Motion Capture Database, captures 07_01, 08_05 and 78_12 (free for all uses); BVH conversion by B. Hahne (cgspeed)",
-      "treatment": [
-        "trim-clips",
-        "meshopt"
-      ],
-      "confidence": 2,
-      "noteHe": "ההליכה והריצה של השחקן: צילומי תנועה של אנשים אמיתיים, שהותאמו לשלד של המשחק.",
-      "match": [
-        "cmu.glb",
-        "cmu.json"
-      ]
-    },
-    {
       "key": "life-kiosk-dog",
       "kind": "prop",
       "origin": "free-licence",
