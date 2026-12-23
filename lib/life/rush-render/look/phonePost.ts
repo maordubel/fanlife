@@ -2,8 +2,7 @@
  * LIFE · how a phone's picture of the real streets is finished (owner, 23.12.2026: things still flicker, the trees look
  * cheap, and it does not look like the pictures sent to them).
  * It had no real edge smoothing: one FXAA pass over a finished picture, which cannot save a railing or a leaf thinner than
- * a pixel, so they broke up and swam at every step. Here the street is drawn into ONE smoothed target (4 samples a pixel,
- * leaves and railings by coverage) and the grade, the film tone and the display colour are one pass from it to the screen.
+ * a pixel, so they broke up and swam at every step. Here the street is drawn into ONE smoothed target (4 samples a pixel) and the grade, the film tone and the display colour are one pass from it to the screen.
  *
  * Memory: the composer kept two half-float targets with a depth each (24 bytes a pixel). This keeps one, packed (11-11-10
  * floats, 4 bytes) with its samples: 36 bytes a pixel, about 43 MB at 780 x 1530. A phone whose picture was already lost
@@ -38,7 +37,6 @@ export function onScreen(fragment: string): string {
 }
 
 export function createPhonePost(renderer: THREE.WebGLRenderer, scene: THREE.Scene, cam: THREE.Camera, grade: ShaderPass): PhonePost {
-  steadyCoverage()
   const target = new THREE.WebGLRenderTarget(1, 1, {type: THREE.HalfFloatType, format: THREE.RGBFormat, samples: SAMPLES, depthBuffer: true, stencilBuffer: false, generateMipmaps: false})
   target.texture.internalFormat = 'R11F_G11F_B10F'; target.texture.name = 'phone-street'
   const m = grade.material as THREE.ShaderMaterial
@@ -60,22 +58,14 @@ export function createPhonePost(renderer: THREE.WebGLRenderer, scene: THREE.Scen
   }
 }
 
-/** three's own coverage step divides by how fast the alpha changes: inside a leaf, a trunk or a lock of hair it does not
- *  change at all, and nought over nought drew nothing there (seen 23.12.2026: a bald boy under a dotted tree) */
-const FLAT = 'fwidth( diffuseColor.a )'
-export function steadyCoverage(): void {
-  const c = THREE.ShaderChunk as Record<string, string>, was = c.alphatest_fragment!
-  if (was.includes(FLAT)) c.alphatest_fragment = was.replace(FLAT, 'max( fwidth( diffuseColor.a ), 1e-3 )')
-}
-
-/** a cut-out (a leaf, a railing, a lock of hair) is smoothed by how much of the pixel it covers */
-export function coverCutouts(root: THREE.Object3D, done: WeakSet<object>): void {
+/** A cut-out (a leaf, a railing, a lock of hair) keeps its hard edge here. Smoothing it by coverage drew nothing inside the
+ *  leaf and left the boy bald in this target (seen 23.12.2026 as the phone draws it); its outline is still smoothed */
+export function plainCutouts(root: THREE.Object3D, done: WeakSet<object>): void {
   root.traverse(o => {
     const mat = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined
     for (const m of Array.isArray(mat) ? mat : mat ? [mat] : []) {
       if (done.has(m)) continue
-      done.add(m)
-      if (m.alphaTest > 0 && !m.transparent && !m.alphaToCoverage) { m.alphaToCoverage = true; m.needsUpdate = true }
+      done.add(m); if (m.alphaToCoverage) { m.alphaToCoverage = false; m.needsUpdate = true }
     }
   })
 }

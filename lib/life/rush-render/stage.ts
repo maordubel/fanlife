@@ -41,7 +41,7 @@ import {carCabin, carPaints, carShell, cityGlowTexture, dressDistrict, type Dist
 import {loadKit, SHADOW_LAYER} from './look/kit'
 import {placesLook} from '@/lib/life/hood/places/worker'
 import {beaconNear, lightStreet, onPhone, pictureCap, sendCut, sendUnder} from './look/diet'
-import {canSmooth, coverCutouts, createPhonePost, type PhonePost} from './look/phonePost'
+import {canSmooth, plainCutouts, createPhonePost, type PhonePost} from './look/phonePost'
 import {gpuHurt, phoneCityLadder, sharpGovernor} from './look/sharp'
 import {eraGrade} from '@/lib/life/hood/era'
 import {inShop, type ShopId} from '@/lib/life/hood/places/shop'
@@ -2786,7 +2786,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
    *  whatever awaited it (the boot's warm) waited for ever. Here a missing program counts as ready and the wait is capped. */
   const compileSafe = (obj: THREE.Object3D, c: THREE.Camera, target?: THREE.Scene, capMs = 6000): Promise<void> => {
     let mats: Set<THREE.Material>
-    if (smooth) coverCutouts(obj, covered)
+    if (smooth) plainCutouts(obj, covered)
     // compiled against the composer's own target: the frame draws through RenderPass into it (no tone mapping, linear),
     // so a compile against the screen (ACES, sRGB) keys a different program and the frame would build its own after all
     const prevTarget = renderer.getRenderTarget()

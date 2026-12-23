@@ -84,17 +84,15 @@ describe('LIFE · the phone picks its sharpness by its real speed', () => {
 
 describe('smooth edges on a phone', () => {
   it('draws the street into one smoothed, packed target and finishes the grade on the screen', async () => {
-    const {canSmooth, onScreen, coverCutouts, steadyCoverage, SAMPLES} = await import('@/lib/life/rush-render/look/phonePost'), T = await import('three')
+    const {canSmooth, onScreen, plainCutouts, SAMPLES} = await import('@/lib/life/rush-render/look/phonePost'), T = await import('three')
     const src = readFileSync('lib/life/rush-render/stage.ts', 'utf8'), grade = src.slice(src.indexOf('fragmentShader: `uniform sampler2D tDiffuse')), body = grade.slice(0, grade.indexOf('`,'))
     expect(onScreen(body)).toMatch(/tonemapping_fragment>\s*#include <colorspace_fragment>/)
     expect(() => onScreen('void main(){}')).toThrow()
     const gl = (ext: boolean, n: number) => ({MAX_SAMPLES: 1, getExtension: () => ext ? {} : null, getParameter: () => n}) as never
     expect([canSmooth(gl(true, SAMPLES)), canSmooth(gl(false, 8)), canSmooth(gl(true, 2))]).toEqual([true, false, false])
-    steadyCoverage(); steadyCoverage()
-    expect(T.ShaderChunk.alphatest_fragment.match(/max\( fwidth/g)).toHaveLength(1)
-    const leaf = new T.MeshStandardMaterial({alphaTest: .4}), wall = new T.MeshStandardMaterial()
-    coverCutouts(new T.Group().add(new T.Mesh(undefined, leaf), new T.Mesh(undefined, wall)), new WeakSet())
-    expect([leaf.alphaToCoverage, wall.alphaToCoverage]).toEqual([true, false])
+    const leaf = new T.MeshStandardMaterial({alphaTest: .4}), hair = new T.MeshStandardMaterial({alphaTest: .25}); hair.alphaToCoverage = true
+    plainCutouts(new T.Group().add(new T.Mesh(undefined, leaf), new T.Mesh(undefined, hair)), new WeakSet())
+    expect([leaf.alphaToCoverage, hair.alphaToCoverage]).toEqual([false, false])
   })
   it('measures its step off the picture it reads, at whatever scale the governor draws', async () => {
     const {phoneEdges} = await import('@/lib/life/rush-render/look/edges')
