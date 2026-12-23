@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(f'{HER
 who = {}
 for f in sys.argv[1:]:
     for c in json.load(open(f)): who[c['id']] = c
-shipped = {f[:-4]: k for k in ('vehicles', 'street', 'small') for f in os.listdir(f'{OUT}/{k}') if f.endswith('.glb') and not f.endswith('-lod1.glb')}
+shipped = {f[:-4]: k for k in ('vehicles', 'street', 'small') for f in os.listdir(f'{OUT}/{k}') if f.endswith('.glb') and not f.endswith(('-lod1.glb', '-m.glb'))}
 # a file is claimed by one row: the models it is made from are that row's makers, each with its own address
 groups, own = {}, set()
 for r in [r for f in ('vehicles', 'street') for r in json.load(open(f'{HERE}/{f}.json'))['vehicles']]:
@@ -16,7 +16,7 @@ for r in [r for f in ('vehicles', 'street') for r in json.load(open(f'{HERE}/{f}
     refs = sorted({s['src'].split(':')[1] for s in r.get('sources') or [r] if not s['src'].startswith('own:')} | {w['src'].split(':')[1] for w in ([r['wheels']] if isinstance(r.get('wheels'), dict) else []) if 'src' in w})
     if refs: groups.setdefault(tuple(refs), []).append(r['id'])
     else: own.add(r['id'])
-files = lambda ids: [f'{shipped[i]}/{i}{e}.glb' for i in sorted(ids) for e in ('', '-lod1')]
+files = lambda ids: [f'{shipped[i]}/{i}{e}.glb' for i in sorted(ids) for e in ('', '-lod1', '-m')]
 bad = {u for g in groups for u in g if u not in who}
 if bad: raise SystemExit('no maker known for ' + ', '.join(sorted(bad)))
 title = lambda u: f"{who[u]['name'].strip()} · {who[u]['author'].strip()} · {who[u]['licence']}"
