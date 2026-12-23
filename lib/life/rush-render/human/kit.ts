@@ -8,7 +8,7 @@ import * as THREE from 'three'
 import {batyaCurls} from './batyaCurls'
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js'
-import {markRelief} from '../look/diet'
+import {markRelief, onPhone} from '../look/diet'
 import {loadForDevice} from '../look/packed'
 import {EYE_LIFT, lift, shadeSkin, TEETH_LIFT} from './skin'
 
@@ -195,7 +195,7 @@ function dress(scene: THREE.Object3D, hi = false): void {
       // a look's hair material is named plain `hair`: the same cut-out and both faces, or its cards draw as solid sheets
       else if (n.endsWith('_hair') || n === 'hair') { mat.roughness = 0.62; mat.emissiveMap = null; lift(mat, 0, '#000000'); mat.alphaTest = 0.4; mat.side = THREE.DoubleSide
         // on the high tier a card's edge is softened by the multisampled coverage, not cut at one threshold
-        if (hi) { mat.alphaToCoverage = true; mat.alphaTest = 0.25 } }
+        if (hi) { mat.alphaToCoverage = !onPhone(); mat.alphaTest = 0.25 } }
       // a moustache and a beard are hair: cut out at the same threshold, both faces, never a solid black plate
       else if (n === 'acc_moustache' || n === 'acc_beard') { mat.alphaTest = 0.4; mat.transparent = false; mat.depthWrite = true; mat.side = THREE.DoubleSide; mat.roughness = 0.7 }
       else if (n === 'tint_top' || n.includes('_clothes')) { mat.emissiveMap = mat.map; lift(mat, 0.05, '#ffffff') }

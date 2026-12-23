@@ -31,7 +31,7 @@ import {hudTarget, metresTo, ringProgress, routeTo} from '@/lib/life/hood/distri
 import {gpuHurt, noteGpuHurt} from '@/lib/life/rush-render/look/sharp'
 import {lightStreet} from '@/lib/life/rush-render/look/diet'
 import {bootPrefs, pickQuality} from '@/lib/life/hood/bootPrefs'
-import {boxReport, openBox, readBox, sendBox} from '@/lib/life/hood/blackbox'
+import {boxReport, openBox, RAN_BEATS, ranKey, ranReport, readBox, sendBox} from '@/lib/life/hood/blackbox'
 import {BEAT_MS, chose, fell, markUp, openOn, sessionOf, tabName, type Rung} from '@/lib/life/hood/spare'
 import type {SettleReport} from '@/lib/life/rush-render/arrivals'
 import {browserStore, DEFAULT_SETTINGS, markOpen, parseSave, readSave, restore, snapshot, restorePrev, wasCutOff, writeSave, writeSettings, type HoodSave, type HoodSettings} from '@/lib/life/hood/save'
@@ -258,7 +258,7 @@ import {kitPictures, openPreview, reopen, ticketOf, TICKET_KEY, type Preview} fr
 
 /** the places walked into through a door (a door sound each time he comes in) */
 const INDOOR = new Set(['club-store', 'fanlife-store', 'cafe', 'workshop', 'ticket', 'office', 'media', 'station', 'business', 'hall', 'adult_home', 'flat_cheap', 'flat_average', 'flat_luxury'])
-export type HoodHostProps = {entry?: EntryHandoff; club: HoodClub; rehearsal?:string; /** the owner's session: shows the Report button (rule life-admin-desk) */ owner?: boolean; /** the real district (lib/life/hood/district, `?city=1` while round 1 is reviewed): the hood stands on the club's real streets */ district?: import('@/lib/life/hood/district/build').District | null; /** the mark of the edition this page is served as (FAN LIFE's roundel; THE WORKER's badge only on Hapoel's own host: rule two-logos) */ mark?: string | null; seed?: number; time?: 'day' | 'night' | 'dusk'; /** the QA stand only: hold the street's clock at this minute of the day (the light does not move) */ clockAt?: number; quality?: Quality; reduced?: boolean; /** `classic` keeps the code-built figures (the skinned people are the default) */ people?: 'human' | 'classic'; /** the QA stand only: exposes the run as `window.__hood` and the shell as `window.__hoodShell` */ probe?: boolean; /** the QA stand only: start the story at this chapter (the director is walked on without the street) */ chapterAt?: string; /** `play`: skip the title and start roaming (the QA stand) */ start?: 'title' | 'play'}
+export type HoodHostProps = {/** the version the server wrote this page with (hood/fresh.ts) */ build?: string | null; entry?: EntryHandoff; club: HoodClub; rehearsal?:string; /** the owner's session: shows the Report button (rule life-admin-desk) */ owner?: boolean; /** the real district (lib/life/hood/district, `?city=1` while round 1 is reviewed): the hood stands on the club's real streets */ district?: import('@/lib/life/hood/district/build').District | null; /** the mark of the edition this page is served as (FAN LIFE's roundel; THE WORKER's badge only on Hapoel's own host: rule two-logos) */ mark?: string | null; seed?: number; time?: 'day' | 'night' | 'dusk'; /** the QA stand only: hold the street's clock at this minute of the day (the light does not move) */ clockAt?: number; quality?: Quality; reduced?: boolean; /** `classic` keeps the code-built figures (the skinned people are the default) */ people?: 'human' | 'classic'; /** the QA stand only: exposes the run as `window.__hood` and the shell as `window.__hoodShell` */ probe?: boolean; /** the QA stand only: start the story at this chapter (the director is walked on without the street) */ chapterAt?: string; /** `play`: skip the title and start roaming (the QA stand) */ start?: 'title' | 'play'}
 
 /** where the intro's camera subject stands on each beat: along the main street, mid-block, never on a crossing */
 const INTRO_Z = [8, -48, -108, -270]
@@ -274,7 +274,7 @@ function strollOf(m: {age: number; level: unknown; share: number}, age: number, 
   return m.share
 }
 
-export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, district = null, mark = null, seed = 1, time = 'dusk', clockAt, quality, reduced = false, probe, start = 'title', people = 'human', chapterAt}: HoodHostProps) {
+export function HoodHost({club, build = null, entry: launchChoice, rehearsal, owner = false, district = null, mark = null, seed = 1, time = 'dusk', clockAt, quality, reduced = false, probe, start = 'title', people = 'human', chapterAt}: HoodHostProps) {
   if(rehearsal){chapterAt=rehearsal;start='play'}
   const takeRef=useRef<HoodSave|null>(null)
   const lookPtr = useRef<{id: number; x: number; y: number}>({id: -1, x: 0, y: 0})
@@ -1903,7 +1903,13 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
     const box = (s: string, n?: Record<string, unknown>) => boxRef.current?.step(s, n)
     box('picture', {rung, city: !!level.hood?.city})
     const held = () => { const s = stageRef.current?.stats(); return {screen: shellRef.current.screen, film: cineRef.current, textures: s?.textures, geometries: s?.geometries, calls: s?.calls, tris: s?.triangles, canvas: [...document.querySelectorAll('canvas')].map(c => `${c.width}x${c.height}`).slice(0, 6), video: document.querySelectorAll('video').length, img: document.images.length} }
-    seen(); const beat = window.setInterval(() => { if (!document.hidden) { seen(); try { boxRef.current?.beat('beat', held()) } catch { /* the next one */ } } }, BEAT_MS)
+    let ran = 0
+    const howItRan = () => {
+      if (!owner || rehearsal || !build || shellRef.current.screen !== 'playing' || ++ran !== RAN_BEATS) return
+      try { if (storeRef.current?.getItem(ranKey) === build) return; storeRef.current?.setItem(ranKey, build) } catch { return }
+      if (owner && !rehearsal) sendBox(ranReport(club.id, build, stageRef.current?.stats() ?? null, {ua: navigator.userAgent, dpr: devicePixelRatio, viewport: [innerWidth, innerHeight]}))
+    }
+    seen(); const beat = window.setInterval(() => { if (!document.hidden) { seen(); howItRan(); try { boxRef.current?.beat('beat', held()) } catch { /* the next one */ } } }, BEAT_MS)
     document.addEventListener('visibilitychange', shown); window.addEventListener('pagehide', left); window.addEventListener('pageshow', shown)
     // the age he will open at: a save about to be continued is read now, before any body is asked for (it is restored after ready)
     const sv = readSave(storeRef.current, club.id), openAge = bootAge({saved: sv?.story?.state.age, fresh: !sv || launchChoice?.go === 'new', now: ageNow.current })
@@ -3015,7 +3021,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
           const r=runRef.current
           return !r||r.job==='active'||race.current||busRef.current||carRef.current?.driving||liveM.current||pgRef.current||feelRef.current.ch||rideMode.current!=='walk'?null:signalAt(streets?.fixtures(r.sim.x,r.sim.z)??[],r.sim.x,r.sim.z,streetYear)
         }}/>}
-      {(owner || !!rehearsal) && (screen==='playing'||screen==='pause') && <LifeReport w={w} photo={() => stageRef.current?.photo() ?? null} context={() => ({club: club.id, take: rehearsal ?? null, year: streetYear, screen, mission: play.state.open?.id ?? play.plan ?? null, place, x: runRef.current?.sim.x ?? null, z: runRef.current?.sim.z ?? null, stats: stageRef.current?.stats() ?? null, state: {age: play.state.age, day: play.state.day, week: play.state.week, job: jobState, beat: beat?.k ?? null, district: !!district}})} />}
+      {(owner || !!rehearsal) && (screen==='playing'||screen==='pause') && <LifeReport w={w} photo={() => stageRef.current?.photo() ?? null} context={() => ({club: club.id, take: rehearsal ?? null, year: streetYear, screen, mission: play.state.open?.id ?? play.plan ?? null, place, x: runRef.current?.sim.x ?? null, z: runRef.current?.sim.z ?? null, stats: stageRef.current ? {...stageRef.current.stats(), build} : null, state: {age: play.state.age, day: play.state.day, week: play.state.week, job: jobState, beat: beat?.k ?? null, district: !!district}})} />}
       {rehearsal && (screen==='playing'||screen==='pause') && <details style={{position:'absolute',top:'12%',right:6,zIndex:9999,background:'var(--lg-glass-solid)',color:'var(--lg-paper)',padding:8,maxWidth:'85%'}}>
         <summary>QA · {rehearsal}</summary>
         <p>{streetYear} · {place} · {Math.round(run.sim.x)}, {Math.round(run.sim.z)}</p>

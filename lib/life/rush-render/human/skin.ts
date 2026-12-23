@@ -26,6 +26,8 @@ export const CLOTH_LIFT = 0.12
  *  lamps, orange). Tests hold every skin at or under SKIN_EMISSIVE_MAX. */
 export const SKIN_FILL = 0.06
 export const SKIN_EMISSIVE_MAX = 0.07
+/** how much of its colour a lit face keeps (1: all of it) */
+export const SKIN_CALM = 0.74
 
 // the diffuse stays Lambert where the light is full on, and gains a red-tinted wrap that is largest at the terminator and fades
 // to nothing at full light and SKIN_WRAP past the edge (wrapNL − dotNL): shape is kept, the shadow edge goes soft and warm
@@ -100,8 +102,11 @@ export function shadeSkin(m: THREE.MeshStandardMaterial, edge = false, through =
     sh.fragmentShader = 'uniform vec3 uSkinScatter;\n' + (thin ? 'float gSkinThin = 0.0;\n' : '') + sh.fragmentShader.replace('#include <lights_physical_pars_fragment>', chunk)
     if (thin) sh.fragmentShader = sh.fragmentShader.replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\n\tgSkinThin = 1.0 - texture2D( metalnessMap, vMetalnessMapUv ).b;\n\tmetalnessFactor = 0.0;')
     if (edge) sh.fragmentShader = contour(sh.fragmentShader, false)
+    // a warm sun on a warm skin under a filmic tone came out orange (owner's street, 23.12.2026): the light keeps its warmth
+    // on the wall, and a face gives a part of it back, so it reads as skin beside a white shirt
+    sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>', `{ float skinL = dot(outgoingLight, vec3(.2126, .7152, .0722)); outgoingLight = mix(vec3(skinL), outgoingLight, ${SKIN_CALM.toFixed(2)}); }\n#include <opaque_fragment>`)
   }
-  m.customProgramCacheKey = () => (edge ? 'life-skin-edge' : 'life-skin-wrap') + (thin ? '-through' : '')
+  m.customProgramCacheKey = () => (edge ? 'life-skin-edge2' : 'life-skin-wrap2') + (thin ? '-through' : '')
   m.needsUpdate = true
   return m
 }

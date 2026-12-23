@@ -6,6 +6,7 @@ Rule: `docs/rules/import-first.md`. One row per thing checked. Status: **in use*
 | What | Where | Licence | Notes |
 |---|---|---|---|
 | three r169 + `three/examples/jsm` | runtime | MIT | SkeletonUtils (human, kit, crowd), MeshoptDecoder (props) |
+| three-mesh-bvh 0.9.18 | `look/fastRay.ts`, runtime: a tree of triangles for the lens and ground rays | MIT | in since 23.12.2026; shapes over 200 triangles, built between frames |
 | Tel Aviv-Yafo GIS layer 513 (buildings, storeys, year) | `lib/life/hood/district/build.ts`, `look/district.ts` (towers after the story's year are not drawn) | municipal open layer, attribution kept | in use since the city rounds |
 | Overpass / OSM (Geofabrik extracts as fallback) | `scripts/life/city/osm-fetch.mjs`, offline | ODbL, attribution | the real streets; Geofabrik only if Overpass limits a bake |
 | Procedural sea (own GLSL, after the layered-sine + noise water shaders on the owner's list 19.12.2026) | `look/district.ts` `seaMaterial` | own code | four travelling swells + ripple noise bend the normal (sun glints), shallows-to-deep colour, foam breaking on the waterline; no texture, no extra draw |

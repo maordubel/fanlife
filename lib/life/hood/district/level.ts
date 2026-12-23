@@ -11,13 +11,13 @@ import {standFloor} from '../places/stand'
 import {solidThings} from '../places/venue'
 import {cumOf,shelterOf} from './bus'
 import {roomOf, streetObject} from './direction'
-import {addSolids, behindFront, fitWalks, kerbside, onRoad, placeShelters, prepareFronts, prepareNature, prepareOpen} from './footprints'
+import {pavementRun, addSolids, behindFront, fitWalks, kerbside, onRoad, placeShelters, prepareFronts, prepareNature, prepareOpen} from './footprints'
 import {inWall} from './clear'
 import {streetTrees, trunkSolids} from './streetTrees'
 import {nearestOpen, openGround, standSpot} from '@/lib/life/rush/sim'
 import {streetSeats} from './streetSeats'
 import {cutStreets, settleRoom, streetBands, type Settled} from './settle'
-import {lane, type Capsule, type Car, type Level, type Rect, type Walker} from '@/lib/life/rush/level'
+import {lane, type Capsule, type Car, type Level, type Rect, type Stander, type Walker} from '@/lib/life/rush/level'
 import {look, rng} from '@/lib/life/rush/level'
 import {inPoly, type District, type DRoom, type RoomId} from './build'
 
@@ -284,10 +284,10 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
       const clearLine = (pts: [number, number][]) => { if (!pilot) return true; let bad = 0, all = 0
         for (let i = 0; i + 1 < pts.length; i++) { const [ax, az] = pts[i]!, [bx, bz] = pts[i + 1]!, l = Math.hypot(bx - ax, bz - az); for (let t = 0; t < l; t += 3) { all++; if (behindFront(d, ax + (bx - ax) * t / l, az + (bz - az) * t / l)) bad++ } }
         return all > 0 && bad / all < 0.04 }
-      const n = Math.min(pilot ? 7 : 6, Math.round(L / 55) + (s.cls === 'pedestrian' ? (pilot ? 3 : 2) : 0))
+      const n = Math.min(pilot ? 7 : 6, Math.round(L / (d.club === 'panathinaikos' ? 45 : 55)) + (s.cls === 'pedestrian' ? (pilot ? 3 : 2) : 0))
       // a person walks where the pavement really is clear: its middle, else its kerb edge, else not on that side at all
       // (owner, 19.12.2026: "people walking through houses"; Athens' streets where the houses stand at the kerb)
-      const sideLine = (sd: number) => { for (const o of [s.road / 2 + s.walk / 2, s.road / 2 + 0.55]) { const pts = offsetLine(s.p, sd * o); if (clearLine(pts)) return pts } return null }
+      const sideLine = (sd: number) => { for (const o of [s.road / 2 + s.walk / 2, s.road / 2 + 0.55]) { const line = offsetLine(s.p, sd * o), pts = pilot ? pavementRun(d, line) : line; if (pts && clearLine(pts)) return pts } return null }
       const sides = {[1]: sideLine(1), [-1]: sideLine(-1)} as Record<number, [number, number][] | null>
       for (let k = 0; k < n; k++) { const want = r() < 0.5 ? -1 : 1, sd = sides[want] ? want : -want, pts = sides[sd]; if (!pts) continue; const ln = lane(pts); walkers.push({path: ln, x: 0, z0: r() * ln.cum[ln.cum.length - 1]! * 2, v: 1.1 + r() * 0.6, span: [0, 0], look: look(r, {kit: r() < 0.25, scarf: r() < 0.15})}) }
     }
@@ -316,7 +316,12 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
     // strangers find room round them
     const was=city.hood?.people??[], folk=was.map(stand), own=(s:V&{hidden?:boolean})=>s.hidden ? was.findIndex(p=>Math.hypot(p.x-s.x,p.z-s.z)<0.01) : -1
     if(city.hood) city.hood={...city.hood, people: folk}
-    city.standers=city.standers.map(s=>{ const i=own(s); return i>=0 ? {...s,x:folk[i]!.x,z:folk[i]!.z} : s.sit||s.work ? here(land(s)) : stand(s) }); city.pickups=city.pickups.map(land)
+    // whoever reads, writes or folds something in the road steps up onto the pavement, and what is in the hands comes along
+    // (and so does the spot he is spoken to at)
+    const withWork=(s:Stander):Stander=>{ const q=stand(s)
+      if(city.hood?.cast) city.hood={...city.hood, cast: city.hood.cast.map(c=>Math.hypot(c.x-s.x,c.z-s.z)<0.01?{...c,x:q.x,z:q.z,...(c.work?{work:{...c.work,x:c.work.x+q.x-s.x,z:c.work.z+q.z-s.z}}:{})}:c)}
+      return {...q,work:{...s.work!,x:s.work!.x+q.x-s.x,z:s.work!.z+q.z-s.z}} }
+    city.standers=city.standers.map(s=>{ const i=own(s); return i>=0 ? {...s,x:folk[i]!.x,z:folk[i]!.z} : s.work && !s.sit && onRoad(d,s.x,s.z,0) ? withWork(s) : s.sit||s.work ? here(land(s)) : stand(s) }); city.pickups=city.pickups.map(land)
     // he steps out of his front door onto the pavement, never onto the asphalt (owner's report, 19.12.2026: "located in the
     // middle of the road, not a good spot")
     city.start=standSpot(city,city.start.x,city.start.z)

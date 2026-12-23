@@ -29,6 +29,10 @@ export function openBox(store: Store | null, now: () => number = Date.now): {ste
 export const boxReport = (club: string, why: string, box: Box | null, device: {ua: string; dpr: number; viewport: [number, number]}) => ({
   club, screen: 'crash', note: `[black box] ${why}; last step: ${box?.steps.at(-1)?.s ?? 'none'}`, stats: box ? {last: box.last ?? null} : null, state: box ? {at: box.at, steps: box.steps} : null, ...device,
 })
-export function sendBox(body: ReturnType<typeof boxReport>): void {
+/** how the street ran on the owner's own phone, once for each version after a minute of play: the pictures judged at the desk are
+ *  drawn as that phone draws, never sharper (owner, 23.12.2026) */
+export const ranKey = 'fanlife.life.hood.ran.v1', RAN_BEATS = 20
+export const ranReport = (club: string, build: string, stats: unknown, device: {ua: string; dpr: number; viewport: [number, number]}) => ({club, screen: 'ran', note: `[how it ran] ${build}`, stats, state: null, ...device})
+export function sendBox(body: ReturnType<typeof boxReport> | ReturnType<typeof ranReport>): void {
   try { void fetch('/api/master/life/reports', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify(body), credentials: 'same-origin', keepalive: true}).catch(() => undefined) } catch { /* offline: the next one */ }
 }

@@ -51,6 +51,8 @@ describe('LIFE · nothing stands in a wall', () => {
     // everybody the street opens with, and everybody with a name, stands on the pavement with his shoulders out of the wall
     const lot = (q: {x: number; z: number}) => city.lots.some(l => q.x > l.x0 - 0.5 && q.x < l.x1 + 0.5 && q.z > l.z0 - 0.5 && q.z < l.z1 + 0.5)
     const body = [...level.standers.filter(s => !s.sit && !s.work), ...level.hood!.people].filter(q => !lot(q))
+    // (whoever is busy with something too: a woman wrote her list 40 cm out in the road by the kiosk, 23.12.2026)
+    expect(level.standers.filter(q => !lot(q) && onRoad(d, q.x, q.z, 0)).map(q => `${q.x.toFixed(1)},${q.z.toFixed(1)}`)).toEqual([])
     expect(body.length).toBeGreaterThan(20); expect(body.filter(q => onRoad(d, q.x, q.z, 0) || inWall(d.buildings, {x: q.x, z: q.z, ry: 0, hw: 0.3, hl: 0.3})).map(q => `${q.x.toFixed(1)},${q.z.toFixed(1)}`)).toEqual([])
     // nothing through anything else: the kiosk's own goods stand against each other, and the mended car over its tools
     const all = [...cars, ...things], own = /kiosk|news|bottles|chairs|crates/, on: string[] = []
@@ -90,6 +92,9 @@ describe('LIFE · nobody stands inside another person', () => {
     const raw = JSON.parse(fs.readFileSync(path.resolve(`public/life/city/${club}.json`), 'utf8')) as District, L = cityLevel(hoodLevel({id: club, skin: {strings: {}}, cast: {}, born: 1978} as never, seed), raw, seed), all = [...L.standers.filter(s => !s.sit && !(s as {hidden?: boolean}).hidden), ...L.hood!.people].map(p => ({x: p.x, z: p.z})), close: string[] = []
     all.forEach((a, i) => { for (const b of all.slice(i + 1)) if (Math.hypot(a.x - b.x, a.z - b.z) < 0.35) close.push(`${a.x.toFixed(2)},${a.z.toFixed(2)} · ${b.x.toFixed(2)},${b.z.toFixed(2)}`) })
     expect(close).toEqual([])
+    // whoever can be spoken to stands where he is spoken to
+    const cast = L.hood!.cast ?? []; expect(cast.length).toBeGreaterThan(0)
+    for (const c of cast) expect(L.standers.some(s => Math.hypot(s.x - c.x, s.z - c.z) < 0.01), JSON.stringify(c).slice(0, 80)).toBe(true)
     // and each of the story's people is where his own solid body is
     for (const p of L.hood!.people) expect(L.standers.some(s => (s as {hidden?: boolean}).hidden && Math.hypot(s.x - p.x, s.z - p.z) < 0.01), p.id).toBe(true)
   }, 60_000)

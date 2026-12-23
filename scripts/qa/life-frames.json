@@ -25,7 +25,7 @@
   {
    "name": "kiosk-day",
    "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=16:30",
-   "js": "({x: H.level.hood.kiosk.x + 3.4, z: H.level.hood.kiosk.z - 5, heading: -0.5})",
+   "js": "({x: H.level.hood.kiosk.x - 3.5, z: H.level.hood.kiosk.z - 5.5, heading: 0.25})",
    "ui": false,
    "screen": 3,
    "wait": 6000
