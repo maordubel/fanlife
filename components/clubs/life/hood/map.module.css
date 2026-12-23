@@ -153,7 +153,7 @@
 .hiddenBadge { position: absolute; inset-block-start: -8px; inset-inline-end: -8px; inline-size: 18px; block-size: 18px; display: grid; place-items: center; border-radius: 50%; background: var(--m-ink); color: var(--m-paper); font: 700 12px/1 var(--lg-body); font-style: normal; }
 .mark { display: grid; place-items: center; inline-size: 44px; block-size: 44px; margin: -6px 0; border-radius: 50%; background: radial-gradient(circle at 50% 30%, var(--life-map-foam), var(--life-map-paper) 72%); border: 2.5px solid var(--m-ink); color: var(--m-ink); flex: none; }
 .board[data-place='true'] { padding-inline: 0 14px; border-radius: 24px; gap: 8px; border-width: 0; box-shadow: 0 4px 0 color-mix(in srgb, var(--m-ink) 45%, transparent); }
-.post[data-near='false'] .board[data-place='true'] { padding-inline-end: 0; }
+.post[data-near='false'] .board[data-place='true'], .post[data-on='false'] .board[data-hidden='true'] { padding-inline-end: 0; }
 .post[data-near='false'][data-on='true'] .board[data-place='true'], .post[data-near='false'][data-way='true'] .board[data-place='true'] { padding-inline-end: 14px; }
 .board[data-hidden='true'] .mark svg { filter: grayscale(1) opacity(.45); }
 .post[data-kind='landmark'] .board { min-block-size: 30px; font-size: 14px; background: var(--m-paper); color: var(--m-ink); }
@@ -274,7 +274,7 @@
 @media (prefers-reduced-motion: reduce) { .map, .map * { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
 
 /* the street data's credit (ODbL): small, legible, always on the real-city map */
-.osm { position: absolute; inset-block-end: calc(112px + var(--lg-safe-b, 0px)); inset-inline-end: 10px; padding: 2px 6px; border-radius: 4px; background: color-mix(in srgb, var(--m-paper) 86%, transparent); color: var(--m-ink); font: 500 12px/1.3 var(--lg-body); text-decoration: none; pointer-events: auto; }
+.osm { position: absolute; inset-block-end: calc(90px + var(--lg-safe-b, 0px)); inset-inline-end: 10px; padding: 2px 6px; border-radius: 4px; background: color-mix(in srgb, var(--m-paper) 86%, transparent); color: var(--m-ink); font: 500 12px/1.3 var(--lg-body); text-decoration: none; pointer-events: auto; }
 
 /* ── the real town and the ground, standing up off the paper (cityArt.ts, MapGround.tsx) ── */
 .town path, .ground path, .ground line, .ground rect { vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }

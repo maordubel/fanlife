@@ -23,7 +23,8 @@ import {MapMark} from './MapMark'
 import {Houses, MapGround, Trees} from './MapGround'
 import {MapWorld, standSpots} from './MapWorld'
 import {LandmarkArt, LandmarkParts} from './MapCity'
-import {drawing, type Glyph} from '@/lib/life/hood/city/glyphs'
+import {drawing} from '@/lib/life/hood/city/glyphs'
+import type {Glyph} from '@/lib/life/hood/city/types'
 import type {BeatTarget} from '@/lib/life/hood/city/beats'
 import css from './map.module.css'
 
@@ -58,7 +59,7 @@ function PlaceArt({id}: {id: string}) {
   )
 }
 
-export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClose, onTab, onCity, accent, mapKey, reduced, givers = [], clock, year = null, keeps = [], target = null, objective = '', club = null, beat = null, tonight = false}: {/** there is a match at the ground today */ tonight?: boolean; w: W; run: HoodRun; waypoint: PlaceId | null; wayLabel: string; onWaypoint: (id: PlaceId | null) => void; onClose: () => void; onTab: () => void; /** U32: the city map */ onCity?: () => void; accent: string; mapKey: number; reduced: boolean; givers?: MapGiver[]; aerial?: MapAerial | null; /** the street's own clock (daylight.ts), so the map tells the same hour as the HUD */ clock?: string
+export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClose, onTab, onCity, accent, mapKey, reduced, givers = [], clock, year = null, keeps = [], target = null, objective = '', club = null, beat = null, tonight = false, onAccent = 'var(--lg-on-accent)'}: {/** the text on the club's colour */ onAccent?: string; /** there is a match at the ground today */ tonight?: boolean; w: W; run: HoodRun; waypoint: PlaceId | null; wayLabel: string; onWaypoint: (id: PlaceId | null) => void; onClose: () => void; onTab: () => void; /** U32: the city map */ onCity?: () => void; accent: string; mapKey: number; reduced: boolean; givers?: MapGiver[]; aerial?: MapAerial | null; /** the street's own clock (daylight.ts), so the map tells the same hour as the HUD */ clock?: string
   /** the club, whose real city is drawn round the district (lib/life/hood/city) */ club?: string | null
   /** the city place the story points at now (city/beats.ts) */ beat?: BeatTarget | null
   /** the street's year (the life's age), so the map shows the decade */ year?: number | null; /** the memories he keeps (the Box) */ keeps?: readonly string[]; /** what the HUD arrow points at, and its words */ target?: Target | null; objective?: string; travel?: {known:(id:string)=>boolean; mode: Ride; change:(m:Ride)=>void; price:(id:PlaceId)=>number|null; cash:number; taxi:(id:PlaceId)=>void; race:(id:PlaceId)=>void}}) {
@@ -141,7 +142,7 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
         {lines.map(({s, d}, i) => <path key={i} d={d} stroke="var(--life-map-pave)" strokeWidth={s.road + s.walk * 2} />)}
         {Array.from(groups, ([width, d]) => <path key={width} d={d} stroke="var(--life-map-asphalt)" strokeWidth={width} />)}
       </g>
-      {level.hood!.city!.lots.map((l, i) => <rect key={i} x={l.x0} y={project(l.x0, l.z0).y} width={l.x1 - l.x0} height={(l.z1 - l.z0) * 0.82} fill="var(--life-map-roof-flat)" stroke="var(--life-map-ink)" strokeWidth={0.7} />)}
+      {level.hood!.city!.lots.map((l, i) => <rect key={i} x={l.x0} y={project(l.x0, l.z0).y} width={l.x1 - l.x0} height={(l.z1 - l.z0) * 0.82} fill="var(--life-map-pave)" />)}
       <Trees dots={treeDots(district.trees ?? [])} />
       <Houses bands={houseBands(district.buildings.filter(b => !b.y || !year || b.y <= year))} />
     </g>
@@ -293,7 +294,7 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
   )
 
   return (
-    <section style={{'--m-accent': mark, '--m-on-accent': light ? 'var(--life-scene-cream)' : 'var(--lg-on-accent)'} as React.CSSProperties} className={css.map} aria-label={w('hood.map.title')} data-life="hood-map" data-reduced={reduced} data-desk={desk}>
+    <section style={{'--m-accent': mark, '--m-on-accent': light ? 'var(--life-scene-cream)' : onAccent} as React.CSSProperties} className={css.map} aria-label={w('hood.map.title')} data-life="hood-map" data-reduced={reduced} data-desk={desk}>
       <div ref={box} className={css.view} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={e => { ptrs.current.delete(e.pointerId) }}>
         <svg className={css.svg} width={mapW} height={dim.h} viewBox={`0 0 ${mapW} ${dim.h}`} role="img" aria-label={w('hood.map.aria')}>
           <g transform={tf}>
@@ -378,7 +379,7 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
               <button key={p.id} type="button" className={css.post} data-on={on} data-way={way} data-kind={p.kind} data-near={near} data-beat={bt || undefined} style={{transform: `translate(${s.x}px, ${s.y}px)`}} aria-pressed={on} aria-label={w('hood.map.open.place', {place: hidden(p) ? clue(p.id) : w(p.key)})} onClick={() => focus(p.id)}>
                 <span className={css.board} data-place={p.kind !== 'city' || undefined} data-hidden={hidden(p) || undefined} style={on || way ? {background: mark} : undefined}>
                   {p.kind !== 'city' && <MapMark id={p.id} club={accent} size={near || on || way ? 34 : 30} />}
-                  {hidden(p) ? (near || on || way ? clue(p.id) : <i className={css.hiddenBadge} aria-hidden="true">?</i>) : p.kind === 'city' ? w(p.key) : p.id === 'ground' && C && (near || on || way) ? w(`city.ground.${C.ground.id}`) : (near || on || way) ? w(p.key) : null}
+                  {hidden(p) ? (on ? clue(p.id) : <i className={css.hiddenBadge} aria-hidden="true">?</i>) : p.kind === 'city' ? w(p.key) : p.id === 'ground' && C && (near || on || way) ? w(`city.ground.${C.ground.id}`) : (near || on || way) ? w(p.key) : null}
                   {p.keeps.length > 0 && <i className={css.keepBadge} aria-hidden="true">{p.keeps.length}</i>}
                   {p.job && <i className={css.jobBadge} style={{background: mark}} aria-hidden="true" />}
                 </span>
