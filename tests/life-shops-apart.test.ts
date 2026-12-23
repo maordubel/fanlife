@@ -1,7 +1,7 @@
 import {describe, expect, it} from 'vitest'
 import {bagAdd, bagTakes, MERCHANT_IDS, MERCHANTS, merchantOf, merchantsIn, NO_BAGS, openTo} from '@/lib/life/hood/merchants'
 import {goodsFor, realPrice, shelfPicture, type ShopRow} from '@/lib/life/hood/realGoods'
-import {emptied, fillSlots, FLOOR0, step, type Floor} from '@/lib/life/hood/shopFloor'
+import {emptied, fillSlots, floorBack, floorLives, floorMoves, floorOwns, FLOOR0, step, type Floor} from '@/lib/life/hood/shopFloor'
 import {slotFacing, slotsOf, SLOTS_MAX} from '@/lib/life/hood/shopSlots'
 import {inShop, shopPlan} from '@/lib/life/hood/places/shop'
 import {commit, storeOf, type StoreCtx} from '@/lib/life/hood/stores'
@@ -93,4 +93,26 @@ describe('LIFE · shopping on foot', () => {
     for (const s of ['club', 'fanlife'] as const) for (const k of ['again', 'then', 'before', 'own', 'undecided', 'empty']) expect(hoodWord(`hood.floor.${s}.${k}`, {n: '8'}), k).not.toContain('hood.floor')
   })
   it('every merchant’s greeting in the two shops is a written line', () => { for (const k of ['club.hello', 'fanlife.hello', 'fanlife.hello.real', 'club.try', 'fanlife.try', 'club.bye', 'fanlife.bye']) expect(hoodWord(`hood.floor.${k}`)).not.toBe(`hood.floor.${k}`) })
+})
+
+describe('LIFE · the shop floor and the game’s screens', () => {
+  it('lives for the whole street session, so a pause, the map, the bag or a talk empties nothing', () => {
+    for (const s of ['playing', 'store', 'pause', 'map', 'bag', 'dialogue', 'story', 'film']) expect(floorLives(s), s).toBe(true)
+    for (const s of ['boot', 'title', 'name', 'intro']) expect(floorLives(s), s).toBe(false)
+    expect(floorLives('settings', 'pause')).toBe(true); expect(floorLives('settings', 'title')).toBe(false)
+  })
+  it('is covered on every screen that is not its own', () => {
+    expect(floorOwns('playing', false)).toBe(true); expect(floorOwns('store', false)).toBe(true); expect(floorOwns('store', true)).toBe(false)
+    for (const s of ['pause', 'map', 'bag', 'dialogue', 'story', 'film', 'settings']) expect(floorOwns(s, false), s).toBe(false)
+  })
+  it('keeps the picture’s clock running while a hand is busy under the store screen', () => {
+    expect(floorMoves('store', true)).toBe(true); expect(floorMoves('store', false)).toBe(false); expect(floorMoves('pause', true)).toBe(false)
+  })
+  it('one step back closes the panel, puts the thing back, or takes the paid bag', () => {
+    expect(floorBack('floor')).toBeNull(); expect(floorBack('hand')).toBe('put-back'); expect(floorBack('paid')).toBe('leave-till')
+    for (const v of ['details', 'mirror', 'counter', 'terminal'] as const) expect(floorBack(v), v).toBe('close')
+  })
+  it('each shop’s keeper has a name to speak under', () => {
+    for (const s of ['club', 'fanlife'] as const) expect(hoodWord(`hood.floor.${s}.who`)).not.toBe(`hood.floor.${s}.who`)
+  })
 })

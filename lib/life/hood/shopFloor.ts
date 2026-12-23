@@ -82,3 +82,13 @@ export function step(f: Floor, e: FloorEvent): Floor {
 }
 /** the slots standing empty: what is in his hands, and what is over his arm */
 export const emptied = (f: Floor): string[] => [...(f.hand ? [f.hand.slot] : []), ...Object.values(f.from)]
+
+/* ───── the shop floor and the game's screens ───── */
+/** the floor is one visit for the whole street session: only the screens before the street drop it (and what he carries) */
+export const floorLives = (screen: string, /** where a panel goes back to: settings and help also open over the title */ back: string | null = null): boolean => !['boot', 'title', 'name', 'intro'].includes(screen) && back !== 'title'
+/** the screens that are the floor's own: the walk, and its own hold of it. Under any other it is covered, never emptied */
+export const floorOwns = (screen: string, /** the shop's own modal is up */ modal: boolean): boolean => screen === 'playing' || (screen === 'store' && !modal)
+/** a hand is busy under the 'store' screen: the picture is drawn and its clock runs (the lens goes to the hand, the glass, the till) */
+export const floorMoves = (screen: string, busy: boolean): boolean => screen === 'store' && busy
+/** what one step back does to the floor (Escape, the phone's Back): what is in his hands goes back, a paid till is left, a panel closes */
+export const floorBack = (view: View): 'put-back' | 'leave-till' | 'close' | null => view === 'floor' ? null : view === 'hand' ? 'put-back' : view === 'paid' ? 'leave-till' : 'close'

@@ -48,6 +48,10 @@
 .reals .main { min-block-size: 48px; padding-inline: 14px; border: 0; border-radius: 10px; font-weight: 700; }
 .x { flex: none; display: grid; place-items: center; inline-size: 48px; block-size: 48px; border: 0; border-radius: 50%; background: none; }
 .x svg { inline-size: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.say { position: absolute; z-index: 2; inset-inline: 12px; inset-block-end: calc(var(--lg-safe-b) + 160px); margin: 0 auto; inline-size: fit-content; max-inline-size: min(100% - 24px, 40rem); padding: 7px 12px; border-radius: 8px; font-size: 1rem; line-height: 1.32; text-align: center; text-wrap: balance; color: var(--lg-cream); background: color-mix(in srgb, var(--life-scene-cinema-bar) 82%, transparent); animation: up .26s var(--lg-ease) both; }
+.say[data-busy='true'] { inset-block: calc(var(--lg-safe-t) + 12px) auto; }
+.say b { font-weight: 800; }
+.say b::after { content: ': '; white-space: pre; }
 .corner { position: absolute; z-index: 1; inset-block-start: 10px; inset-inline-end: 10px; background: var(--lg-paper); }
 .sum { display: grid; gap: 4px; margin: 0; }
 .sum div { display: flex; justify-content: space-between; gap: 12px; }
@@ -71,5 +75,5 @@
   .glass { inset: 24px 450px 24px 24px; }
   .arm { inset-block-start: 150px; }
 }
-@media (prefers-reduced-motion: reduce) { .panel, .shot[data-s='wait'] { animation: none; } .acts button { transition: none; } }
-:global([data-reduced='true']) .panel, :global([data-reduced='true']) .shot { animation: none; }
+@media (prefers-reduced-motion: reduce) { .panel, .say, .shot[data-s='wait'] { animation: none; } .acts button { transition: none; } }
+:global([data-reduced='true']) .panel, :global([data-reduced='true']) .say, :global([data-reduced='true']) .shot { animation: none; }

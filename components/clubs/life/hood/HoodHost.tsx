@@ -69,6 +69,7 @@ import {GIVE_TO, canGive, give, type GiveTo} from '@/lib/life/hood/give'
 import {CardBtn, LgCard} from './card/Card'
 import {ShopModal, type ShopMode} from './ShopModal'
 import {ShopFloor, type FloorApi} from './ShopFloor'
+import {floorLives, floorMoves, floorOwns} from '@/lib/life/hood/shopFloor'
 import {openTo} from '@/lib/life/hood/merchants'
 import {commit, kindFlag, storeOf, type ShirtItem} from '@/lib/life/hood/stores'
 import {inShop, shopUse, type ShopId, type ShopSpot, type ShopUse} from '@/lib/life/hood/places/shop'
@@ -871,7 +872,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   /** the beat being said (Talk.tsx → onSaid): whose lips and hands the picture moves (rule life-speech) */
   const saidNow = useRef<Said | null>(null)
   const [standZone, setStandZone] = useState<'walkway' | 'tunnel' | null>(null), [concLooked, setConcLooked] = useState(false), [cityOpen, setCityOpen] = useState(false)
-  const walkInRef = useRef<{x: number; z: number} | null>(null)
+  const walkInRef = useRef<{x: number; z: number; /** to the glass or the till (ShopFloor.tsx) */ floor?: boolean} | null>(null)
   /** a physical act is played in the street (acts3d): where, and the frame the stage draws it from (null: the street's own camera) */
   const arenaRef = useRef<ArenaFrame | null>(null)
   const world = useMemo(() => {
@@ -907,15 +908,17 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     return () => { c.removeEventListener('webglcontextlost', lost); c.removeEventListener('webglcontextrestored', back) }
   }, [ready, persist, go, showBanner, w, canvasKey])
   // the browser's back (keymap.ts → backStep): the top panel closes, then the game pauses, then (from the pause) he leaves
-  useEffect(() => {
-    if (!holdsBack(shell.screen)) return
-    try { if (!(history.state as {lifeHood?: boolean} | null)?.lifeHood) history.pushState({...(history.state ?? {}), lifeHood: true}, '') } catch { /* a frame that refuses history: the buttons still work */ }
-  }, [shell.screen])
+  const holdHistory = useCallback(() => { try { if (!(history.state as {lifeHood?: boolean} | null)?.lifeHood) history.pushState({...(history.state ?? {}), lifeHood: true}, '') } catch { /* a frame that refuses history: the buttons still work */ } }, [])
+  useEffect(() => { if (holdsBack(shell.screen)) holdHistory() }, [shell.screen, holdHistory])
   useEffect(() => {
     const pop = () => {
       if (popGuard.skip > 0) { popGuard.skip--; return }
       if (archiveRef.current) return // the archive preview closes itself
       const step = backStep(shellRef.current.screen, !!leaveRef.current || sheetRef.current)
+      // a panel of the shop floor: one step back in the shop. The screen may stay, so the history entry is taken again
+      const inFloor = floorMoves(shellRef.current.screen, floorBusy.current)
+      if (inFloor) holdHistory()
+      if (inFloor && !leaveRef.current && !sheetRef.current) { floorApi.current?.back(); return }
       if (step === 'close') { if (leaveRef.current) setLeave(null); else if (sheetRef.current) { setPeopleOpen(false); setHub(false); setDesk(null) } else if (shellRef.current.screen === 'store') closeShopRef.current(); else go({t: 'back'}) }
       else if (step === 'pause') { persist(true); go({t: 'open', to: 'pause'}) }
     }
@@ -923,7 +926,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     const pad = () => { padRef.current.on = true }
     window.addEventListener('gamepadconnected', pad)
     return () => { window.removeEventListener('popstate', pop); window.removeEventListener('gamepadconnected', pad) }
-  }, [go, persist])
+  }, [go, persist, holdHistory])
   // back from the full archive: the life was reloaded at its checkpoint; the same picture opens again, once (26 P0)
   useEffect(() => {
     if (shell.screen !== 'playing') return
@@ -2092,7 +2095,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
           const base = took ? {...raw, act: false} : raw
           // Enter stand: he walks himself up the tunnel; a touch on the stick takes the walk back
           const wk = walkInRef.current, moving = Math.abs(raw.x) + Math.abs(raw.z) > 0.1
-          if (wk && moving) walkInRef.current = null
+          if (wk && moving) { walkInRef.current = null; if (wk.floor) floorApi.current?.walkCancelled() }
           const input = wk && !moving && !pg0 ? walkTo(runRef.current!, wk) : pg0 && pg0.skill !== 'pace' ? IDLE : feelRef.current.ch?.c.kind === 'carry' ? {...base, sprint: false} : base
           // the things of the flat he can use (places/home.ts): the cupboard, the paper on the table, the radio
           if (input.act && shellRef.current.screen === 'playing' && useRef_.current && !(discoverCity && run.job==='active' && level.steps[run.sim.step]?.kind==='talk' && Math.hypot(level.steps[run.sim.step]!.x-run.sim.x,level.steps[run.sim.step]!.z-run.sim.z)<level.steps[run.sim.step]!.r)) { act.current = false; actOn(useRef_.current); acc = 0; break }
@@ -2304,7 +2307,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
           // no crowd today: no route, so neither its tag nor its sound reaches the empty stand
           else if (routeRef.current) { routeRef.current = null; setRouteNow(null) }
           { const ig = !!sp && (inStand(sp, sim.x, sim.z) || atBarrier(sp, sim.x, sim.z)); setInGround(v => v === ig ? v : ig) }
-          setStandZone(z0 => (z0 === z ? z0 : z)); if (z === 'walkway' || !sp) walkInRef.current = null } }
+          setStandZone(z0 => (z0 === z ? z0 : z)); if ((z === 'walkway' || !sp) && !walkInRef.current?.floor) walkInRef.current = null } }
       // after school hours nobody is in the yard: its children leave the level too (a stander is solid in the sim)
       if (fno % 30 === 0 && level.hood?.yardKids?.length) { const kids = level.hood.yardKids, open = yardOpen(clockRef.current), here = level.standers.includes(kids[0]!)
         if (!open && here) { const set = new Set(kids); for (let i = level.standers.length - 1; i >= 0; i--) if (set.has(level.standers[i]!)) level.standers.splice(i, 1) }
@@ -2489,7 +2492,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         // the action bar: breath, a knock's wait, somebody in reach (read off the sim; the sim is not touched)
         if (tick % 2 === 0) { if (sim.stagger <= 0) knockOf.current = 0; else if (sim.stagger > knockOf.current) knockOf.current = sim.stagger; paintActions(hud.acts.current, {stamina: sim.stamina, stagger: sim.stagger, staggerOf: knockOf.current, sprinting: sim.sprinting, near: nearNow.current, eyes: camRef.current === 'eyes'}, (id, st) => w(touchRef.current ? 'hud.act.label.touch' : 'hud.act.label', {act: w(`hud.act.${id}`), state: w(`hud.state.${st}`), key: id === 'sprint' ? 'Shift' : id === 'cam' ? 'V' : id === 'talk' ? 'E' : id === 'map' ? 'M' : 'B'})) }
       }
-      const live = playing || isCrane(scr) || scr === 'dialogue' || scr === 'film'
+      const live = playing || isCrane(scr) || scr === 'dialogue' || scr === 'film' || floorMoves(scr, floorBusy.current)
       // a film moment: the seconds are counted here, the frame is the stage's, the glass hears only of a new shot
       const fm = scr === 'film' ? filmRef.current : null
       if (scr === 'film' && cineRef.current) return
@@ -2515,7 +2518,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       // What is not seen is not drawn. Behind a full panel (pause, map, bag, a story card) the street is a still: it is
       // drawn once and kept, so a menu never runs the phone hot. The title's slow crane is drawn every other frame.
       fno++
-      if ((isFull(scr) && !arenaRef.current && !(scr === 'store' && floorBusy.current)) || document.hidden) { if (drawn === scr) return; drawn = scr } else { drawn = ''; if (isCrane(scr) && scr !== 'cutscene' && scr !== 'intro' && fno % 2) return }
+      if ((isFull(scr) && !arenaRef.current && !floorMoves(scr, floorBusy.current)) || document.hidden) { if (drawn === scr) return; drawn = scr } else { drawn = ''; if (isCrane(scr) && scr !== 'cutscene' && scr !== 'intro' && fno % 2) return }
       // the conversation as the picture plays it: who speaks, the line's feeling, the lips while the words are typed
       const tk = scr === 'dialogue' ? talkRef.current : null, tn = tk ? nodeOf(tk.script, tk.id) : null, feel = tn ? feelOf(tn) : null
       const a = ambRef.current
@@ -3222,14 +3225,13 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
           onReal={() => undefined} onClose={closeShop} printOf={y => readPrint(play.state.flags, y)} onPrint={(y, p) => wardDo(stt => applyPrint(stt.flags, y, p))} myName={shell.name} onPhoto={sid === 'club' ? openPhoto : undefined}
           swap={swapItems ? {s: swapItems.s, view: swapRail(club.things, swapItems.items, wardState)} : null} onWearReal={y => { wardDo(stt => wearReal(club.things, stt, y)); cue('stamp-new') }}
           onSwapLink={swapHref(play.state.age) ? () => { const href = swapHref(play.state.age); if (href) setLeave({href, saved: persist(true), kind: 'shop'}) } : undefined} /> })()}
-      {ready && level.hood?.shops && (screen === 'playing' || (screen === 'store' && !shopNow)) && !world && <ShopFloor w={w} lang={langEff} plans={level.hood.shops} things={club.things} skin={club.skin} age={play.state.age} born={wardState?.born ?? club.born ?? 1986} playing={screen === 'playing'} covered={!!shopNow || !!leave || !!archiveP} reduced={reducedEff}
+      {ready && level.hood?.shops && floorLives(screen, shell.back) && <ShopFloor w={w} lang={langEff} plans={level.hood.shops} things={club.things} skin={club.skin} age={play.state.age} born={wardState?.born ?? club.born ?? 1986} playing={screen === 'playing'} covered={!floorOwns(screen, !!shopNow) || !!leave || !!archiveP || !!world} reduced={reducedEff}
         stage={() => stageRef.current} at={() => runRef.current?.sim ?? null} store={id => storeOf(id, shopCtx())} api={floorApi}
         onHold={v => { floorBusy.current = v; if (v) { act.current = false; if (shellRef.current.screen === 'playing') go({t: 'open', to: 'store'}) } else if (shellRef.current.screen === 'store' && !shopNow) go({t: 'back'}) }}
-        onWalk={to => { walkInRef.current = to }} onPay={payShop}
+        onWalk={to => { walkInRef.current = to && {...to, floor: true} }} onPay={payShop}
         onReserve={y => wardDo(stt => { const h = reserveShirt(club.things, stt, playRef.current.state.money, playRef.current.state.week, playRef.current.state.day, y); return h ? {...stt.flags, ...h} : stt.flags })}
         onWear={y => wardDo(stt => chooseShirt(club.things, stt, y))} onArchive={() => setLeave({href: `${clubHref}/history`, saved: persist(true), kind: 'archive'})} onPrint={(shop, key) => openShop(shop, {m: 'print', key})}
-        onLeave={href => setLeave({href, saved: persist(true), kind: 'shop'})} cue={cue}
-        say={text => { window.clearTimeout(timers.current.voice); setVoice({id: ++bannerId.current, text}); timers.current.voice = window.setTimeout(() => setVoice(null), OPEN.voiceMs) }} />}
+        onLeave={href => setLeave({href, saved: persist(true), kind: 'shop'})} cue={cue} />}
       {screen === 'store' && archiveP && !leave && <ArchivePreview w={w} preview={archiveP} onChange={setArchiveP} onClose={() => setArchiveP(null)} onFull={leaveForArchive} onShown={() => { try { localStorage.removeItem(TICKET_KEY(club.id)) } catch { /* spent anyway */ } }} />}
       {photoMode && screen === 'playing' && <div className="z-[60]" data-life="hood-photo" style={{position: 'fixed', insetInline: 0, insetBlockEnd: 'calc(16px + env(safe-area-inset-bottom))', display: 'flex', justifyContent: 'center', gap: 12}}>
         {shot ? <a className="min-h-tap" href={shot} download={`life-${club.id}.jpg`} data-life="hood-photo-save" style={{display: 'grid', placeItems: 'center', minBlockSize: 48, paddingInline: 18, borderRadius: 24, background: 'var(--lg-accent)', color: 'var(--lg-on-accent)', fontWeight: 800}}>{w('hood.photo.save')}</a> : null}

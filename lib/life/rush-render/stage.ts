@@ -1625,8 +1625,11 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       if (at && w && !clerkIs) { const p = people.find(q => q.x === w.x && q.z === w.z); if (p) { clerkIs = {p, at, was: {x: p.x, z: p.z, face: p.face, work: p.work}}; if (c) { p.x = c.x; p.z = c.z; p.face = p.turn = c.face; p.work = {...c.work, kind: 'fold'} } else p.work = undefined } }
       if (clerkIs?.at === 'door') clerkIs.p.face = Math.atan2(sim.x - clerkIs.p.x, sim.z - clerkIs.p.z) }
     if (level.hood?.shops && shopsIn === null) { shopsIn = true; for (const id of ['club', 'fanlife'] as const) people.forEach((p, i) => { if (p.mode === 'stand' && !p.work && !p.cast && inShop(level.hood!.shops![id], p.x, p.z)) shoppers.push({id, p, b: browser(p.x, p.z, p.face, 7919 * (i + 1)), solid: level.standers.find(s => s.x === p.x && s.z === p.z) ?? null}) }) }
-    for (const c of shoppers) { const pl = level.hood!.shops![c.id]; if (!inShop(pl, sim.x, sim.z)) { c.p.v = 0; continue }
-      browseStep(pl, slotsOf(pl), c.b, sim, shoppers.filter(o => o.id === c.id).map(o => o.b), dt); c.p.x = c.b.x; c.p.z = c.b.z; c.p.face = c.b.face; c.p.v = c.b.v; if (c.solid) { c.solid.x = c.b.x; c.solid.z = c.b.z } }
+    if (shoppers.length) for (const id of ['club', 'fanlife'] as const) { const pl = level.hood!.shops![id], mates = shoppers.filter(o => o.id === id)
+      if (!inShop(pl, sim.x, sim.z)) { for (const c of mates) c.p.v = 0; continue }
+      // the shop's slots and its own browsers: read once a frame, not once a browser
+      const slots = slotsOf(pl), bodies = mates.map(o => o.b)
+      for (const c of mates) { browseStep(pl, slots, c.b, sim, bodies, dt); c.p.x = c.b.x; c.p.z = c.b.z; c.p.face = c.b.face; c.p.v = c.b.v; if (c.solid) { c.solid.x = c.b.x; c.solid.z = c.b.z } } }
     for (let i = 0; i < people.length; i++) {
       const p = people[i]!
       if (indoors && hm && !roomAt(hm, p.x, p.z) && (p.x - hm.door.x) ** 2 + (p.z - hm.door.z) ** 2 > 36) { const gone = extras[i]; if (gone) gone.visible = false; continue }

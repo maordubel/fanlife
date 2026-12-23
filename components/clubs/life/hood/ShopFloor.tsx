@@ -7,12 +7,13 @@
  * (`rush-render/look/shopScene.ts`); what may be sold where is `merchants.ts`; the money moves in `stores.commit` only.
  */
 import {useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type MutableRefObject, type ReactNode} from 'react'
-import type {Lang} from '@/lib/life/hood/lang'
+import {OPEN} from '@/lib/life/hood/accept'
+import {langDir, type Lang} from '@/lib/life/hood/lang'
 import {bagTakes} from '@/lib/life/hood/merchants'
 import {inShop, type ShopId, type ShopPlan} from '@/lib/life/hood/places/shop'
 import {realPrice, type RealGood} from '@/lib/life/hood/realGoods'
 import {keeperSays, type KeeperEvent} from '@/lib/life/hood/keeper'
-import {emptied, fillSlots, FLOOR0, step, type Floor, type FloorEvent, type FloorGood, type Placed} from '@/lib/life/hood/shopFloor'
+import {emptied, fillSlots, floorBack, FLOOR0, step, type Floor, type FloorEvent, type FloorGood, type Placed} from '@/lib/life/hood/shopFloor'
 import {slotFacing, slotsOf} from '@/lib/life/hood/shopSlots'
 import {checkout, type Item, type Store} from '@/lib/life/hood/stores'
 import {canPrint} from '@/lib/life/hood/print'
@@ -27,6 +28,8 @@ export type FloorApi = {
   /** E, or the thumb's button: takes the thing he faces */ use(): void
   open(shop: ShopId, view: 'mirror' | 'counter' | 'terminal'): void
   /** something of the shop stands over the walk (the walk stops, the picture does not) */ busy(): boolean
+  /** one step back (the phone's Back): the panel closes, or what he holds goes back */ back(): void
+  /** his own thumb took the walk to the glass or the till back: nothing opens there */ walkCancelled(): void
 }
 export type ShopFloorProps = {
   w: W; lang: Lang; plans: Record<ShopId, ShopPlan>; things: HoodThings | null | undefined; skin: {p: string; s: string}
@@ -39,8 +42,8 @@ export type ShopFloorProps = {
   onPay: (shop: ShopId, keys: readonly string[]) => boolean
   onReserve: (year: number) => void; onWear: (year: number) => void; onArchive: () => void; onPrint: (shop: ShopId, key: string) => void
   /** out to the real shop, after a true save */ onLeave: (href: string) => void
-  say: (text: string) => void; cue: (name: string) => void
-  /** a sheet of the game stands over the shop now */ covered: boolean
+  cue: (name: string) => void
+  /** another screen of the game stands over the shop now: nothing is drawn, the visit is kept */ covered: boolean
 }
 const GARMENT = new Set(['shirt', 'tee', 'hoodie', 'jacket'])
 
@@ -51,9 +54,12 @@ export function ShopFloor(p: ShopFloorProps) {
   const [sold, setSold] = useState<{shop: ShopId; items: Item[]; total: number; after: number} | null>(null)
   const [spin, setSpin] = useState(0), [wear, setWear] = useState<KitWear | null>(null), [going, setGoing] = useState<'mirror' | 'counter' | null>(null)
   const pr = useRef(p); pr.current = p
+  // the keeper's line is drawn here, with his name: the game's own strip is hidden while a panel of the shop is up
+  const [line, setLine] = useState<{id: number; shop: ShopId; text: string} | null>(null), lineId = useRef(0)
+  useEffect(() => { if (!line) return; const t = window.setTimeout(() => setLine(null), OPEN.voiceMs); return () => window.clearTimeout(t) }, [line])
   // the keeper: one visit's memory (what he has said, what went back, whether anything was bought) and how often he has been here
   const visit = useRef({said: new Set<string>(), backs: 0, bought: false}), visits = useRef<Record<ShopId, number>>({club: 0, fanlife: 0})
-  const keeper = useCallback((s: ShopId, e: KeeperEvent) => { const l = keeperSays(s, e, visit.current.said); if (l) { visit.current.said.add(l.key); pr.current.say(pr.current.w(l.key, l.extra)) } }, [])
+  const keeper = useCallback((s: ShopId, e: KeeperEvent) => { const l = keeperSays(s, e, visit.current.said); if (l) { visit.current.said.add(l.key); setLine({id: ++lineId.current, shop: s, text: pr.current.w(l.key, l.extra)}) } }, [])
   const nearRef = useRef<Placed | null>(null), shopRef = useRef<ShopId | null>(null), tag = useRef<HTMLDivElement | null>(null), goingRef = useRef(going); goingRef.current = going
   const drag = useRef<{id: number; x: number} | null>(null), spinRef = useRef(0), greeted = useRef<Partial<Record<ShopId, number>>>({}), bagUntil = useRef(0)
   const send = useCallback((e: FloorEvent) => { const n = step(fr.current, e); fr.current = n; setFloor(n) }, [])
@@ -107,17 +113,21 @@ export function ShopFloor(p: ShopFloorProps) {
 
   const take = () => { const t = nearRef.current; if (!t || fr.current.view !== 'floor') return; spinRef.current = 0; setSpin(0); p.cue('pickup'); send({t: 'take', key: t.good.key, slot: t.slot.id}); nearRef.current = null; setNear(null)
     if (shopRef.current) { const s = shopRef.current; window.setTimeout(() => { if (fr.current.view === 'hand') keeper(s, {t: 'take', good: t.good, born: p.born}) }, 1800) } }
-  p.api.current = {facing: () => nearRef.current, use: take, busy: () => fr.current.view !== 'floor', open: (s, v) => { if (shopRef.current === s) send({t: v}) }}
   const walk = (to: 'mirror' | 'counter') => { const s = shopRef.current; if (!s) return; p.cue('click'); fr.current = {...fr.current, view: 'floor'}; setFloor(fr.current); setGoing(to); p.onWalk(goal(plans[s], to)) }
-  // a walk that something stopped (a chair, a person who will not move) still ends where he was going
-  useEffect(() => { if (!going) return; const t = window.setTimeout(() => { if (goingRef.current === going) { setGoing(null); pr.current.onWalk(null); send({t: going}) } }, 9000); return () => window.clearTimeout(t) }, [going, send])
+  // a walk that something stopped (a chair, a person who will not move) still ends where he was going; the count waits while another screen is up
+  useEffect(() => { if (!going || p.covered) return; const t = window.setTimeout(() => { if (goingRef.current === going) { setGoing(null); pr.current.onWalk(null); send({t: going}) } }, 9000); return () => window.clearTimeout(t) }, [going, send, p.covered])
   const putBack = () => { p.cue('pickup'); send({t: 'back'}); visit.current.backs++; if (shopRef.current) keeper(shopRef.current, {t: 'back', times: visit.current.backs}) }
   const close = () => { p.cue('click'); send({t: 'close'}) }
   const turn = (d: number) => { spinRef.current += d; setSpin(spinRef.current) }
 
+  const back = () => { const b = floorBack(fr.current.view); if (b === 'put-back') putBack(); else if (b === 'leave-till') leaveTill(); else if (b === 'close') close() }
+  p.api.current = {facing: () => nearRef.current, use: take, busy: () => fr.current.view !== 'floor', open: (s, v) => { if (shopRef.current === s) send({t: v}) }, back, walkCancelled: () => { goingRef.current = null; setGoing(null) }}
+  // the street session is over: the hands and the paper bag go with the visit that held them
+  useEffect(() => () => { const s = pr.current.stage()?.shopping; s?.set(null); s?.bag(null) }, [])
+
   /* keys: Escape steps back, the arrows turn it */
   useEffect(() => { if (!busy || p.covered) return; const k = (e: KeyboardEvent) => {
-    if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); if (fr.current.view === 'hand') putBack(); else if (fr.current.view === 'paid') leaveTill(); else close() }
+    if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); back() }
     else if (fr.current.view === 'hand' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); turn(e.key === 'ArrowLeft' ? -0.35 : 0.35) } }
     window.addEventListener('keydown', k, true); return () => window.removeEventListener('keydown', k, true) }) // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -211,6 +221,8 @@ export function ShopFloor(p: ShopFloorProps) {
       {floor.bags.real.length > 0 && <p className={f.fine}>{w('hood.floor.real.sum')}</p>}
       <div className={f.acts}><button type="button" data-life="hood-floor-btn-keep" onClick={close} className="min-h-tap">{w('hood.floor.keep')}</button></div>
     </Panel>}
+
+    {line && <p key={line.id} className={f.say} data-busy={busy} dir={langDir(lang)} role="status" data-life="hood-floor-say"><b>{w(`hood.floor.${line.shop}.who`)}</b>{line.text}</p>}
   </div>
 }
 

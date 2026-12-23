@@ -1,6 +1,8 @@
 /** LIFE · the words of shopping on foot (ShopFloor.tsx; rule life-shops-apart). Hebrew and Greek are in i18n/. */
 export const FLOOR_WORDS: Record<string, string> = {
   'hood.floor.use': 'Take a look',
+  'hood.floor.club.who': 'Club shopkeeper',
+  'hood.floor.fanlife.who': 'FAN LIFE shopkeeper',
   'hood.floor.tag.owned': 'Yours already',
   'hood.floor.tag.real': 'Real product',
   'hood.floor.tag.from': 'from {price}',
