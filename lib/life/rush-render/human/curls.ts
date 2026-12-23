@@ -12,6 +12,8 @@ export type CurlCut = {
   /** how far down the back and the sides they grow, metres from the eyes (negative = below) */ low: number
 }
 export const CURL_CUT: Readonly<Record<string, CurlCut>> = {kobi: {locks: 300, coil: 0.0098, strand: 0.0058, low: -0.05, colour: '#2a1d16'}}
+/** a phone's head of them: fewer locks, each a little fuller, so the outline is the same */
+export const phoneCut = (c: CurlCut): CurlCut => ({...c, locks: Math.round(c.locks * 0.72), coil: c.coil * 1.1, strand: c.strand * 1.22})
 const STEPS = 7, SIDES = 3
 /** what a head of these weighs (the budget test reads it) */
 export const curlTriangles = (c: CurlCut): number => c.locks * STEPS * SIDES * 2

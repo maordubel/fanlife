@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import {CURL_CUT, curlsFor} from './curls'
+import {CURL_CUT, curlsFor, phoneCut} from './curls'
 
 // Shared meshes. Each piece moves with its own joint, including the ring finger.
 export function makeAccessories(keep:<T extends {dispose():void}>(v:T)=>T){
@@ -18,13 +18,13 @@ export function makeAccessories(keep:<T extends {dispose():void}>(v:T)=>T){
   // `age`: 0 the childhood's years, 1 from 1990, 2 from 2010 (human.ts period): his curls go grey with him
   return (model:THREE.Object3D,id:string,lite:boolean,age=0)=>{
     const name=id.replace(/^look-hta-/,'')
-    const cut=lite?undefined:CURL_CUT[name],head=cut?model.getObjectByName('head'):undefined
+    const own=CURL_CUT[name],cut=own&&lite?phoneCut(own):own,head=cut?model.getObjectByName('head'):undefined
     const geo=cut&&head?grown.get(id)??curlsFor(model,cut):null
     if(cut&&head&&geo){
       if(!grown.has(id))grown.set(id,keep(geo))
       const colour=new THREE.Color(cut.colour).lerp(new THREE.Color('#aaa49c'),[0,.22,.72][age]??0),tone=colour.getHexString()
       const mat=curlMats.get(tone)??keep(new THREE.MeshStandardMaterial({color:colour,vertexColors:true,roughness:.58}));curlMats.set(tone,mat)
-      const mesh=new THREE.Mesh(geo,mat);mesh.name='Curls';mesh.castShadow=true;head.add(mesh)
+      const mesh=new THREE.Mesh(geo,mat);mesh.name='Curls';mesh.castShadow=!lite;head.add(mesh)
     }
     const add=(parent:THREE.Object3D,g:THREE.BufferGeometry,m:THREE.Material,label:string)=>{
       const piece=new THREE.Mesh(g,m);piece.name=label;parent.add(piece);return piece

@@ -443,6 +443,8 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
               c.color.lerp(new THREE.Color('#a3998f'),a.id==='look-hta-kobi'?.52:.22)
             }
             if(a.id==='look-hta-kiosk' && nm==='acc_moustache')c.color.set('#99938b')
+            // his moustache is as dark as his curls while he is young (curls.ts)
+            if(a.id==='look-hta-kobi' && nm==='acc_moustache' && !mature)c.color.multiplyScalar(.5)
             detail(c, x.lite, finish)
           })
         } else if (finish === 'eye' && !m.geometry.hasAttribute('irisPlane')) {

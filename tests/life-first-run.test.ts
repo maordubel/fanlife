@@ -8,7 +8,7 @@ import * as THREE from 'three'
 import {FILMS, FIRST_RUN_LENGTH, RUN_PACE, filmFrame, filmLength, filmScore} from '@/lib/life/hood/film'
 import {ROAD_MIN, filmRoad} from '@/lib/life/hood/filmRoad'
 import {filmPose} from '@/lib/life/rush-render/filmPose'
-import {CURL_CUT, curlTriangles, growCurls} from '@/lib/life/rush-render/human/curls'
+import {CURL_CUT, curlTriangles, growCurls, phoneCut} from '@/lib/life/rush-render/human/curls'
 import {hoodLevel} from '@/lib/life/hood/level'
 import {cityLevel} from '@/lib/life/hood/district/level'
 import {hoodWord} from '@/lib/life/hood/words'
@@ -59,7 +59,8 @@ describe('his father is the same man in the film and in the street', () => {
     expect(at(1.0).lookDown!).toBeGreaterThan(at(1.9).lookDown!)
   })
   it('grows the same head of curls every time, inside its budget, on the head and never over the face', () => {
-    const cut = CURL_CUT.kobi!, ball = new THREE.SphereGeometry(0.1, 24, 16).toNonIndexed().translate(0, 0.035, -0.085), pts = new Float32Array(ball.attributes.position!.array), idx = Array.from({length: pts.length / 3}, (_, i) => i)
+    const cut = CURL_CUT.kobi!; expect(curlTriangles(phoneCut(cut))).toBeLessThanOrEqual(9100)
+    const ball = new THREE.SphereGeometry(0.1, 24, 16).toNonIndexed().translate(0, 0.035, -0.085), pts = new Float32Array(ball.attributes.position!.array), idx = Array.from({length: pts.length / 3}, (_, i) => i)
     const grow = () => growCurls(pts, idx, cut, new THREE.Vector3(), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1)), a = grow(), b = grow()
     expect(Array.from(a.attributes.position!.array)).toEqual(Array.from(b.attributes.position!.array))
     expect(a.index!.count / 3).toBeLessThanOrEqual(curlTriangles(cut)); expect(curlTriangles(cut)).toBeLessThanOrEqual(13000)
