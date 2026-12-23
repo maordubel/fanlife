@@ -357,8 +357,8 @@ const FIRST_RUN: Film = {
     // THE CITY: up off the road behind them, and up, until the street runs out to where the noise is
     runShot(1, 'crane', 6, [-0.7, -0.8], (k, g, p) => { const e = ease(k); return cam(add(add(p.boy, g.u, mix(-3.2, -8.2, e)), g.s, mix(0.5, 1.2, e)), mix(1.2, 5.4, e), add(p.boy, g.u, mix(8, 16, e)), mix(1.4, 2.4, e), g.tall ? 58 : 52) }, {free: true}),
     // THE MUSIC STOPS, and so do they: his father goes down beside him, cheek to cheek, an arm round him, and they look at it together; then the boy looks straight at us
-    {dur: 1.75 * BAR, lens: 'close', fx: {say: 'story.narr.first-run.2'}, at: (k, g) => { const e = ease(k), down = ease(Math.min(1, 0.35 + k * 2.6)), p = {boy: g.H, dad: add(add(g.H, g.u, -0.2), g.s, 0.35)}, c = add(add(p.boy, g.u, mix(2.0, 1.6, e)), g.s, 0.16), far = pt(add(add(p.boy, g.u, 30), g.s, 7), 5), hug = pt(add(add(p.boy, g.s, -0.17), g.u, -0.1), 0.88)
-      return {cam: {...cam(c, 1.08, add(p.boy, g.s, mix(0.21, 0.2, e)), mix(1.08, 1.02, e), g.tall ? mix(38, 35, e) : 28), near: 0.06},
+    {dur: 1.75 * BAR, lens: 'close', fx: {say: 'story.narr.first-run.2'}, at: (k, g) => { const e = ease(k), down = ease(Math.min(1, 0.35 + k * 2.6)), p = {boy: g.H, dad: add(add(g.H, g.u, -0.2), g.s, 0.35)}, c = add(add(p.boy, g.u, mix(2.05, 1.8, e)), g.s, 0.12), far = pt(add(add(p.boy, g.u, 30), g.s, 7), 5), hug = pt(add(add(p.boy, g.s, -0.17), g.u, -0.1), 0.88)
+      return {cam: {...cam(c, 1.08, add(p.boy, g.s, mix(0.17, 0.13, e)), mix(1.08, 1.03, e), g.tall ? mix(39, 37, e) : 28), near: 0.06},
         hero: stand(p.boy, fwd(g), {mood: k < 0.3 ? 'warm' : 'smile', joy: 1, look: k < 0.18 ? pt(p.dad, 1.1) : k < 0.55 ? far : pt(c, 1.06)}),
         other: stand(p.dad, fwd(g), {mood: 'smile', joy: 1, kneel: down, look: k < 0.3 ? pt(p.boy, 1.05) : k < 0.72 ? far : pt(p.boy, 1.05), ...(openRight(g) ? {handL: hug} : {handR: hug})})} }},
   ],
