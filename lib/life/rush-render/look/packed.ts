@@ -27,7 +27,7 @@ let HAVE: string[] | null = null
 const fresh = (): Reader => { const have = HAVE ??= forms(); return new KTX2Loader().setTranscoderPath(HELPER).setWorkerLimit(2).detectSupport({extensions: {has: (n: string) => have.includes(n)}} as unknown as THREE.WebGLRenderer) }
 let MAKE: () => Reader = fresh, READER: Promise<Reader | null> | null = null, NO = 0
 /** test seam: a harness hands in its own reader (null puts the real one back) */
-export function setPackedReader(make: (() => Reader) | null) { MAKE = make ?? fresh; READER = null; NO = 0; LOOSE.clear() }
+export function setPackedReader(make: (() => Reader) | null) { MAKE = make ?? fresh; READER = null; NO = 0; BUSY = 0; clearTimeout(QUIET); LOOSE.clear() }
 
 const within = <T>(p: Promise<T>, ms: number): Promise<T> => new Promise((ok, no) => { const t = setTimeout(() => no(new Error('no answer')), ms); p.then(v => { clearTimeout(t); ok(v) }, e => { clearTimeout(t); no(e) }) })
 /** the reader, once it has unpacked a tiny picture; null when this visit has none (the helper did not arrive twice, or no worker) */
@@ -38,6 +38,17 @@ function reader(): Promise<Reader | null> {
   // asked for again later in the visit, three times at most: a phone in a lift is not a phone without a helper
   void p.then(r => { if (!r && ++NO < 3) setTimeout(() => { if (READER === p) READER = null }, 20_000) })
   return p
+}
+
+/** The helper's workers keep tens of megabytes of their own. Once nothing has been read for a while they are given back;
+ *  the next picture makes new ones (the helper's files are in the browser's cache by then) */
+let BUSY = 0, QUIET: ReturnType<typeof setTimeout> | undefined
+export const QUIET_MS = 10_000
+async function using<T>(job: (r: Reader | null) => Promise<T>): Promise<T> {
+  BUSY++; clearTimeout(QUIET)
+  try { return await job(await reader()) } finally {
+    if (--BUSY <= 0) { BUSY = 0; clearTimeout(QUIET); QUIET = setTimeout(() => { const p = READER; if (BUSY || !p) return; void p.then(r => { if (!r || BUSY || READER !== p) return; READER = null; r.dispose() }) }, QUIET_MS) }
+  }
 }
 
 /** every picture the file names for a material is there */
@@ -56,11 +67,11 @@ export function whole(g: Pick<GLTF, 'scene' | 'parser'>): boolean {
 
 /** a phone reads its own packed copy of a model (`-m`), and the desk's file if that one fails; a desk reads its own */
 export async function loadForDevice(l: GLTFLoader, url: string, phone = onPhone()): Promise<GLTF> {
-  const r = phone ? await reader() : null
-  if (r) {
-    try { const g = await l.setKTX2Loader(r as KTX2Loader).loadAsync(url.replace('.glb', '-m.glb')); if (whole(g)) return g } catch { /* the desk's file, below */ }
-  }
-  return l.loadAsync(url)
+  const g = phone ? await using(async r => {
+    if (!r) return null
+    try { const m = await l.setKTX2Loader(r as KTX2Loader).loadAsync(url.replace('.glb', '-m.glb')); return whole(m) ? m : null } catch { return null /* the desk's file, below */ }
+  }) : null
+  return g ?? l.loadAsync(url)
 }
 
 const LOOSE = new Map<string, Promise<THREE.Texture>>()
@@ -68,6 +79,6 @@ const LOOSE = new Map<string, Promise<THREE.Texture>>()
  *  once, however many surfaces ask: each gets its own texture over the same picture. One that failed is forgotten */
 export function packedPicture(url: string): Promise<THREE.Texture> {
   let p = LOOSE.get(url)
-  if (!p) { p = reader().then(r => { if (!r) throw new Error('no reader'); return r.loadAsync(url) as Promise<THREE.Texture> }); LOOSE.set(url, p); p.catch(() => LOOSE.delete(url)) }
+  if (!p) { p = using(async r => { if (!r) throw new Error('no reader'); return await r.loadAsync(url) as THREE.Texture }); LOOSE.set(url, p); p.catch(() => LOOSE.delete(url)) }
   return p.then(t => t.clone())
 }

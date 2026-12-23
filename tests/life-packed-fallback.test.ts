@@ -1,7 +1,7 @@
-import {afterEach, describe, expect, it} from 'vitest'
+import {afterEach, describe, expect, it, vi} from 'vitest'
 import * as THREE from 'three'
 import type {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
-import {HELPER, loadForDevice, packedPicture, setPackedReader, whole} from '@/lib/life/rush-render/look/packed'
+import {HELPER, loadForDevice, packedPicture, QUIET_MS, setPackedReader, whole} from '@/lib/life/rush-render/look/packed'
 import {dropMips, sendCut} from '@/lib/life/rush-render/look/diet'
 
 /** LIFE · a phone whose picture helper did not arrive draws the desk's files, never a grey street (review of 23.12.2026) */
@@ -23,6 +23,14 @@ describe('LIFE · the packed pictures and their way back', () => {
     let k = 0; const n = reader(() => ++k > 1), a = files(true); await loadForDevice(a.l, '/x/man.glb', true); expect(n.made).toBe(2); expect(a.asked).toEqual(['/x/man-m.glb'])
     reader(() => false); const b = files(true); await loadForDevice(b.l, '/x/man.glb', true); expect(b.asked).toEqual(['/x/man.glb'])
     await expect(packedPicture('/x/wall.ktx2')).rejects.toThrow()
+  })
+  it('the helper gives its workers back when nothing has been read for a while, and comes again when asked', async () => {
+    vi.useFakeTimers(); try {
+      let gone = 0, made = 0; setPackedReader(() => { made++; return {dispose() { gone++ }, async loadAsync() { return picture() }} as never })
+      await loadForDevice(files(true).l, '/x/a.glb', true); await packedPicture('/x/w.ktx2'); expect([made, gone]).toEqual([1, 0])
+      await vi.advanceTimersByTimeAsync(QUIET_MS + 1); expect(gone).toBe(1)
+      await loadForDevice(files(true).l, '/x/b.glb', true); expect([made, gone]).toEqual([2, 1])
+    } finally { vi.useRealTimers() }
   })
   it('a model that came without its colour is not taken', async () => {
     reader(() => true); const a = files(false), g = await loadForDevice(a.l, '/x/man.glb', true); expect(a.asked).toEqual(['/x/man-m.glb', '/x/man.glb']); expect(whole(g)).toBe(true); expect(whole(model(false) as never)).toBe(false)
