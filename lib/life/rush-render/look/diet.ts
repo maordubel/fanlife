@@ -67,7 +67,7 @@ export function dropMips(t: THREE.CompressedTexture, most: number): boolean {
  * on this card at their own size, never swapped under it. True when it was made smaller.
  */
 export function sendCut(t: THREE.Texture, most: number, whole: WeakSet<object>, send: () => void): boolean {
-  if ((t as THREE.CompressedTexture).isCompressedTexture) { const cut = most > 0 && most <= 256 && dropMips(t as THREE.CompressedTexture, most * 2); send(); return cut }
+  if ((t as THREE.CompressedTexture).isCompressedTexture) { const cut = most > 0 && most <= 256 && !whole.has(t.source) && dropMips(t as THREE.CompressedTexture, most * 2); send(); return cut }
   const cap = capFor(t, most)
   const src = t.source as {data: unknown}, img = src.data
   if (whole.has(src) || !cap) { send(); return false }

@@ -158,12 +158,15 @@ export function cityGround(m: THREE.MeshStandardMaterial, name: 'pave' | 'road',
   const metres = name === 'pave' ? 4 : 8, tl = new THREE.TextureLoader()
   const t = (k: string, srgb: boolean) => { const x = o.keep(tl.load(`${DIR}${name}-${k}-${o.lite ? 'm' : 'd'}.webp`)); x.wrapS = x.wrapT = THREE.RepeatWrapping; x.anisotropy = 8; x.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; x.repeat.set(...(o.times ?? [o.unit / metres, o.unit / metres])); return x }
   /* the baked tiles are wet-dark: the street's are pale concrete (its tint comes with its picture, never before it) */
-  const pale = () => { m.color.set(o.tint ?? '#ffffff'); if (name === 'road') m.color.multiplyScalar(o.lite ? 1.4 : 1.55); else { m.color.r *= 2.35; m.color.g *= 2.45; m.color.b *= 2.65 } }
+  const to = new THREE.Color(o.tint ?? '#ffffff'), was = m.color.clone(); if (name === 'road') to.multiplyScalar(o.lite ? 1.4 : 1.55); else { to.r *= 2.35; to.g *= 2.45; to.b *= 2.65 }
+  // the hour of the day (look/daylight.ts) paints the ground over its first colour, and may have done so before the picture
+  // came: the new colour is left where it reads it, and what it has painted until now is turned by the same measure
+  const pale = () => { m.color.r *= to.r / Math.max(1e-4, was.r); m.color.g *= to.g / Math.max(1e-4, was.g); m.color.b *= to.b / Math.max(1e-4, was.b); m.userData.groundCol = to }
   if (onPhone()) {
     // a phone's are packed for its card (look/packed.ts): they join the ground when they are there, and it is plain until then
     const put = (k: 'map' | 'normalMap', n: string, srgb: boolean) => void packedPicture(`${DIR}${name}-${n}.ktx2`).then(x => { o.keep(x); x.wrapS = x.wrapT = THREE.RepeatWrapping; x.anisotropy = 8; x.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; x.repeat.set(...(o.times ?? [o.unit / metres, o.unit / metres])); m[k] = x; if (srgb) pale(); m.needsUpdate = true }, () => { if (typeof document === 'undefined') return; m[k] = t(n, srgb); if (srgb) pale(); m.needsUpdate = true })
     put('map', 'col', true); put('normalMap', 'nr', false)
-  } else { m.map = t('col', true); m.normalMap = t('nr', false); pale() }
+  } else { m.map = t('col', true); m.normalMap = t('nr', false); m.color.copy(to) }
   m.normalScale.setScalar(0.8); m.roughnessMap = null; m.userData.cityGround = true
   // the same four metres never look the same twice: a slow stain over the paving, read from the picture's own small sizes
   m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
