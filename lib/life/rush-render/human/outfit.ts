@@ -310,3 +310,12 @@ export function lowShoes(m: THREE.SkinnedMesh, B: Body, space: THREE.Matrix4, to
   for (let i = 0; i < (I ? I.count : n); i += 3) { const [x, y, z] = [0, 1, 2].map(q => I ? I.getX(i + q) : i + q) as [number, number, number]; if (!(high[x] || high[y] || high[z])) keep.push(x, y, z) }
   const out = new THREE.BufferGeometry(); for (const [name, a] of Object.entries(g.attributes)) out.setAttribute(name, a); out.setIndex(keep); return out
 }
+/** a body whose own top ends above the waistband (the heavy woman's) */
+export const cropped = (B: Body) => B.frame.hem - B.y.hip > 0.09 * B.k
+/** the rest of such a top, down into the waistband: her own waist a few millimetres out, so it bends exactly as she does */
+export function tuckedHem(m: THREE.SkinnedMesh, B: Body, space: THREE.Matrix4, coated: THREE.BufferGeometry): THREE.BufferGeometry {
+  const g = m.geometry, I = g.index, P = g.getAttribute('position'), N = g.getAttribute('normal'), n = P.count, on = new Uint8Array(n), pos = new Float32Array(n * 3), p = V(0, 0, 0), d = V(0, 0, 0), keep: number[] = [], out1 = 0.004 * B.k / space.getMaxScaleOnAxis()
+  for (let i = 0; i < n; i++) { p.fromBufferAttribute(P, i).addScaledVector(d.fromBufferAttribute(N, i), out1); pos.set([p.x, p.y, p.z], i * 3); m.getVertexPosition(i, p); p.applyMatrix4(space); if (p.y > B.y.hip + 0.04 * B.k && p.y < B.frame.hem + 0.05 * B.k && Math.abs(p.x) < 0.24 * B.k) on[i] = 1 }
+  for (let i = 0; i < (I ? I.count : n); i += 3) { const [x, y, z] = [0, 1, 2].map(q => I ? I.getX(i + q) : i + q) as [number, number, number]; if (on[x] && on[y] && on[z]) keep.push(x, y, z) }
+  const out = new THREE.BufferGeometry(); for (const [name, a] of Object.entries(coated.attributes)) out.setAttribute(name, a); out.setAttribute('position', new THREE.BufferAttribute(pos, 3)); out.setIndex(keep); return out
+}
