@@ -503,7 +503,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
       // shoulder, so the crest and the sponsor of the shirt under it are always seen (owner, 23.12.2026)
       const m = scarfMat(o.scarf.p), ms = scarfMat(o.scarf.s), R = (0.058 + (o.child ? 0.006 : 0)) * hs + 0.012, at = local('spine_03', 'neck_01', new THREE.Vector3())
       const loop = new THREE.Group(); loop.position.set(at.x, at.y + 0.012 * hs, at.z + 0.01 * hs); loop.rotation.x = Math.PI / 2 + 0.3; loop.scale.set(R, R * 1.1, R); loop.add(new THREE.Mesh(geo.ring, m), new THREE.Mesh(geo.ringB, ms)); chest.add(loop); h.scarf.push(loop)
-      for (const back of [false, true]) { const tp = new THREE.Group(); tp.userData.back = back; tp.position.set(at.x - (back ? -0.05 : 0.062) * hs, at.y + (back ? 0.01 : 0.004) * hs, at.z + (back ? -R - 0.026 * hs : R * 0.75 + 0.02 * hs)); const tl = new THREE.Mesh(woven, m); const len = (back ? 0.27 : 0.165) * hs; tl.scale.set(0.055 * hs, len, 0.06 * hs); tp.add(tl)
+      for (const back of [false, true]) { const tp = new THREE.Group(); tp.userData.back = back; tp.position.set(at.x - (back ? -0.05 : 0.062) * hs, at.y + (back ? 0.024 : 0.004) * hs, at.z + (back ? -R - 0.026 * hs : R * 0.75 + 0.02 * hs)); const tl = new THREE.Mesh(woven, m); const len = (back ? 0.27 : 0.165) * hs; tl.scale.set(0.055 * hs, len, 0.06 * hs); tp.add(tl)
         for (const at2 of [0.3, 0.58, 0.86]) { const bar = new THREE.Mesh(geo.tail, ms); bar.scale.set(0.0562 * hs, 0.03 * hs, 0.066 * hs); bar.position.y = -len * at2 + 0.015 * hs; tp.add(bar) } chest.add(tp); h.tails.push(tp); h.scarf.push(tp) }
       h.scarf.forEach(s => s.traverse(n => { n.castShadow = !x.lite }))
     }

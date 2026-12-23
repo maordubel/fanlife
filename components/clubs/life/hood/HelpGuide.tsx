@@ -4,6 +4,7 @@
  * (What do I do? · How on this device? · Can I leave or retry?, the scoring behind More). Opening it spends nothing.
  * Logic and words: `lib/life/hood/help/`.
  */
+import {langDir, screenLang} from '@/lib/life/hood/lang'
 import {useMemo, useState} from 'react'
 import css from './hood.module.css'
 import st from './help.module.css'
@@ -29,7 +30,7 @@ export function HelpGuide({w, onBack}: {w: W; onBack: () => void}) {
   )
   const cards = (ids: readonly string[]) => ids.map(id => actCard(id, w, touch)).filter(cardReady).map(c => card(c))
   return (
-    <section className={css.lgScreen + ' ' + css.lgPanelPage} data-solid="true" aria-label={w('hood.help.title')} data-life="hood-help">
+    <section className={css.lgScreen + ' ' + css.lgPanelPage} dir={langDir(screenLang())} data-solid="true" aria-label={w('hood.help.title')} data-life="hood-help">
       <div className={css.lgBar}><button type="button" className={css.lgIconBtn} aria-label={w('hood.back')} onClick={open ? () => setOpen(null) : onBack}>
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
       </button><span className={css.lgBrandMark}>{w('hood.brand')}</span><span style={{inlineSize: 44}} /></div>

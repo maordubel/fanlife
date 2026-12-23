@@ -16,16 +16,20 @@ import type {FeelHud} from '@/lib/life/hood/story/feel/session'
 import {actionView, BREATH_LOW, becameReady, DESK_ACTIONS, haptic, HOTKEYS, PHONE_ACTIONS, pressOutcome, ringDeg, type ActionId, type ActionInput, type ActionState, type HudHand} from '@/lib/life/hood/hud'
 import {Spin} from './Spin'
 import {cardBus} from './card/bus'
+import {langDir, screenLang} from '@/lib/life/hood/lang'
+import {Wordmark} from './Screens'
 import css from './hood.module.css'
 import ui from './hud.module.css'
 
 type W = (k: string, extra?: Record<string, string>) => string
 export type Banner = {id: number; kind: 'major' | 'minor'; title: string; sub?: string}
-export type HudRefs = {arrow: MutableRefObject<HTMLElement | null>; dist: MutableRefObject<HTMLElement | null>; map: MutableRefObject<HTMLCanvasElement | null>; ring: MutableRefObject<SVGCircleElement | null>; clock: MutableRefObject<HTMLElement | null>; /** the HUD's root: the host paints the action bar and the breath through it */ acts?: MutableRefObject<HTMLDivElement | null>}
+export type HudRefs = {arrow: MutableRefObject<HTMLElement | null>; dist: MutableRefObject<HTMLElement | null>; map: MutableRefObject<HTMLCanvasElement | null>; ring: MutableRefObject<SVGCircleElement | null>; clock: MutableRefObject<HTMLElement | null>; /** the prompt beside the thing in reach: the host puts it there every frame */ use?: MutableRefObject<HTMLDivElement | null>; /** the HUD's root: the host paints the action bar and the breath through it */ acts?: MutableRefObject<HTMLDivElement | null>}
 export const RING_R = 47, RING_LEN = 2 * Math.PI * RING_R
 
 export type HudProps = {
   w: W; refs: HudRefs; hidden: boolean; touch: boolean; cam: 'chase' | 'eyes'; sprintOn: boolean; /** the child's bicycle (and later the scooter): one tap swaps how he gets about */ ride?: {mode: string; onNext: () => void}; ghost: boolean; onCoachOk: () => void; /** the first steps: the resting stick shows the thumb how (entry.ts → firstHint 'walk') */ learn?: boolean
+  /** the mission's name (or where he is): the card's title */ title?: string
+  /** how far through the open mission: the marks beside the line */ steps?: {n: number; of: number} | null
   kicker: string; objective: string; free: boolean; hasTarget: boolean
   place: string | null; banner: Banner | null; near: string | null; cash: number
   /** the objective is the notebook's door */ onNotebook?: () => void
@@ -38,7 +42,7 @@ export type HudProps = {
   /** the feel pass: the open mission's clock and its reason, the promises, the watcher, carrying, a find's warmth */
   feel?: FeelHud | null
   /** his inner voice, one line at a time over the street */
-  voice?: {id: number; text: string} | null
+  voice?: {id: number; text: string; /** who says it: the name stands first on the strip; none = his own voice */ who?: string} | null
   /** how much the club is his, 0–100 (never popped, only shown) */
   heart?: number
   /** a mission is opening: the loading mark sits in the objective pill (accept.ts) */
@@ -118,24 +122,29 @@ export function Hud(p: HudProps) {
     return () => ro.disconnect()
   }, [p.touch]) // eslint-disable-line react-hooks/exhaustive-deps
   const tick = p.feel && (p.feel.clock || p.feel.promises.length > 0 || p.feel.watch || p.feel.carry || p.feel.find)
+  const steps = p.steps && p.steps.of > 1 ? <span className={ui.steps} role="img" aria-label={w('hood.hud.objective', {n: String(p.steps.n), m: String(p.steps.of)})}>{Array.from({length: Math.min(8, p.steps.of)}, (_, i) => <i key={i} data-on={i + 1 < p.steps!.n ? 'done' : i + 1 === p.steps!.n ? 'now' : undefined} />)}</span> : null
+  // under a mission the way stands by its name; on a free day the line says where he is, so the way goes down to the thing to do
+  const way = <span className={ui.way}><i ref={refs.arrow} aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l8 19-8-5-8 5z" /></svg></i><bdi ref={refs.dist} /></span>
   return (
-    <div ref={refs.acts} className={ui.hud} data-hidden={p.hidden} data-touch={p.touch} data-hand={p.hand ?? 'right'} data-quiet={!!p.quiet} data-life="hood-hud">
+    <div ref={refs.acts} className={ui.hud} data-near={!!p.near} data-hidden={p.hidden} data-touch={p.touch} data-hand={p.hand ?? 'right'} data-quiet={!!p.quiet} data-life="hood-hud">
       <i className={ui.atmos} aria-hidden="true" />
       {p.look && !p.hidden && <div className={ui.lookZone} aria-hidden="true" data-life="hood-look" onPointerDown={p.look.down} onPointerMove={p.look.move} onPointerUp={p.look.up} onPointerCancel={p.look.up} />}
 
       {/* ── the reading cluster: masthead + stub, the map badge beside it ── */}
       <div ref={top} className={ui.top}>
-        <div className={ui.glass + ' ' + ui.mast} aria-live="polite" data-life="hood-job">
-          <i className={ui.grain} aria-hidden="true" />
-          {/* line 1: the clock tag and the job, big, with its way */}
-          <div className={ui.jobRow}>
+        <div className={ui.glass + ' ' + ui.mast} dir={langDir(screenLang())} aria-live="polite" data-line={p.title ? 'mission' : 'free'} data-life="hood-job">
+          {/* the title: LIFE's mark (a desk), the clock's tag, the mission's name, the way to it */}
+          <div className={ui.head}>
+            <Wordmark className={ui.mark} />
             <b className={ui.clock} ref={refs.clock} aria-label={w('hood.hud.time')}>17:40</b>
-            {p.onNotebook
-              ? <button type="button" className={ui.job + ' min-h-tap'} data-free={p.free} onClick={p.onNotebook} aria-label={w('hood.note.open')} data-life="hood-notebook-door">{!p.free && <small className={ui.jobKick} aria-hidden="true">{w('hood.hud.mission')}</small>}<b key={p.objective}>{p.objective}</b></button>
-              : <div className={ui.job} data-free={p.free}>{!p.free && <small className={ui.jobKick} aria-hidden="true">{w('hood.hud.mission')}</small>}<b key={p.objective}>{p.objective}</b></div>}
-            <span className={ui.way}><i ref={refs.arrow} aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l8 19-8-5-8 5z" /></svg></i><bdi ref={refs.dist} /></span>
+            <div className={ui.titles}><p className={ui.title} data-long={!p.title}>{p.title ?? p.kicker}</p>{p.title && p.kicker && <p className={ui.sub}>{p.kicker}</p>}</div>
+            {p.title && way}
             {p.onCut && <button type="button" className={ui.cut + ' min-h-tap'} onClick={p.onCut} aria-label={w('hood.hud.cut.label')} data-life="hood-cut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l7 7-7 7M12 5l7 7-7 7" /></svg><span>{w('hood.hud.cut')}</span></button>}
           </div>
+          {/* the one thing to do now; the notebook opens from it */}
+          {p.onNotebook
+            ? <button type="button" className={ui.job + ' min-h-tap'} data-free={p.free} onClick={p.onNotebook} aria-label={`${p.objective} · ${w('hood.note.open')}`} data-life="hood-notebook-door"><b key={p.objective}>{p.objective}</b>{steps}{!p.title && way}<Icon n="chevron" /></button>
+            : <div className={ui.job} data-free={p.free}><b key={p.objective}>{p.objective}</b>{steps}{!p.title && way}</div>}
           {tick && (
             <div className={ui.tick} role="status" data-hot={!!p.feel!.clock?.hot} data-life="hood-tick">
               {p.feel!.clock && <b>{p.feel!.clock.late ? w('feel.clock.late') : w(p.feel!.clock.key, {left: mmss(p.feel!.clock.left)})}</b>}
@@ -145,13 +154,12 @@ export function Hud(p: HudProps) {
               {p.feel!.find && <span>{w(`feel.find.${p.feel!.find}`)}</span>}
             </div>
           )}
-          {/* line 2, the ticket stub: the chapter, then what he carries as icons with counts */}
+          {/* the thin status row: what he carries, as icons with counts */}
           <div className={ui.stub} data-life="hood-ticket">
-            <span className={ui.kick}>{p.kicker}</span>
             {p.opening && <Spin w={w} size="sm" />}
             {p.hello && <span className={ui.hello}>{p.hello}</span>}
             {typeof p.heart === 'number' && <span className={ui.thing} data-heart="true" aria-label={w('feel.heart.label')} title={w('feel.heart.label')}><Icon n="heart" /><b>{p.heart}</b></span>}
-            {p.album && p.onAlbum && <button type="button" className={ui.thing + ' min-h-tap'} data-whole={p.album.whole} aria-label={w('hood.album.chip', {season: p.album.season, n: String(p.album.n), all: String(p.album.all)})} onClick={p.onAlbum} data-life="hood-album-chip"><Icon n="album" /><b>{p.album.n}</b><small>/{p.album.all}</small></button>}
+            {p.album && p.onAlbum && <button type="button" className={ui.thing + ' min-h-tap'} data-whole={p.album.whole} aria-label={w('hood.album.chip', {season: p.album.season, n: String(p.album.n), all: String(p.album.all)})} onClick={p.onAlbum} data-life="hood-album-chip"><Icon n="album" /><bdi><b>{p.album.n}</b><small>/{p.album.all}</small></bdi></button>}
             <span className={ui.thing} aria-label={w('hood.hud.cash')}><Icon n="coin" /><b>{p.cash}</b></span>
             {typeof p.people === 'number' && p.people > 0 && <span className={ui.thing} aria-label={w('hud.people.label', {n: String(p.people)})} title={w('hud.people.label', {n: String(p.people)})}><Icon n="people" /><b>{p.people}</b></span>}
             <span className={ui.breath} data-meter="breath" data-low="false" aria-hidden="true"><i><u /></i></span>
@@ -170,9 +178,8 @@ export function Hud(p: HudProps) {
 
       {/* ── the thumb arc ── */}
       <div className={ui.thumbs}>
-        {p.near && <div className={ui.glass + ' ' + ui.reach} role="status">{p.touch ? <i aria-hidden="true"><Icon n="talk" /></i> : <kbd>{HOTKEYS.talk}</kbd>}<span>{p.near}</span></div>}
         {p.ride && <button type="button" className={ui.glass + ' ' + ui.iconBtn + ' ' + ui.ride + ' min-h-tap'} data-life="hood-ride" data-mode={p.ride.mode} aria-pressed={p.ride.mode !== 'walk'} aria-label={w('hood.ride.hud', {mode: w(`hood.ride.${p.ride.mode}`)})} onClick={p.ride.onNext}><Icon n={p.ride.mode === 'walk' ? 'sprint' : 'bike'} /><span aria-hidden="true">{w(`hood.ride.${p.ride.mode}`)}</span></button>}
-        <div className={ui.acts + (p.touch ? '' : ' ' + ui.glass)} data-touch={p.touch} role="toolbar" aria-label={w('hud.keys.title')}>
+        <div className={ui.glass + ' ' + ui.acts} data-touch={p.touch} role="toolbar" aria-label={w('hud.keys.title')}>
           {acts.map(id => (
             <button key={id} type="button" className={ui.act + ' min-h-tap'} data-act={id} data-id={id} data-state={id === 'cam' && p.cam === 'eyes' ? 'on' : id === 'talk' && !p.near ? 'locked' : id === 'sprint' && p.sprintOn ? 'on' : 'ready'}
               aria-label={quietAct(id)} aria-pressed={id === 'cam' ? p.cam === 'eyes' : id === 'sprint' ? p.sprintOn : undefined} data-life={`hood-act-${id}`}
@@ -184,14 +191,16 @@ export function Hud(p: HudProps) {
               <Icon n={ICON[id]} />
               <span aria-hidden="true">{quietAct(id)}</span>
               <kbd aria-hidden="true">{HOTKEYS[id]}</kbd>
-              <i className={ui.badge} aria-hidden="true"><Icon n="lock" /></i>
             </button>
           ))}
         </div>
       </div>
 
-      {/* his inner voice: a film's subtitle at the foot, beside the thumbs, never over him */}
-      {p.voice && <p className={ui.voice} key={p.voice.id} role="status">{p.voice.text}</p>}
+      {/* the thing in reach says so beside itself (the host moves it there); a tap does it */}
+      {p.near && <div ref={refs.use} className={ui.use} data-at="rest" data-life="hood-use"><button type="button" className="min-h-tap" dir={langDir(screenLang())} onClick={p.onTalk}><i aria-hidden="true"><Icon n="talk" /></i><kbd aria-hidden="true">{HOTKEYS.talk}</kbd><span role="status">{p.near}</span></button></div>}
+
+      {/* speech, and his inner voice: one strip low in the middle, the speaker first */}
+      {p.voice && <p className={ui.voice} dir={langDir(screenLang())} key={p.voice.id} role="status">{p.voice.who && <b>{p.voice.who}</b>}{p.voice.text}</p>}
 
       {p.touch && (
         <>
