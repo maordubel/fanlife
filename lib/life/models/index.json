@@ -696,18 +696,20 @@
    "file": "/life/ussishkin/arena.glb",
    "phone": null,
    "far": null,
-   "kb": 145,
+   "kb": 236,
    "phoneKb": null,
-   "tris": 5034,
+   "tris": 7648,
    "farTris": null,
    "draws": 9,
    "size": [
-    42.08,
-    11.64,
-    41.15
+    43.7,
+    11.53,
+    45.94
    ],
    "source": "own work, built in Blender in this repository",
-   "usedIn": []
+   "usedIn": [
+    "lib/life/rush-render/look/hallAsset.ts"
+   ]
   },
   {
    "id": "assets/clips/clips",
@@ -9288,7 +9290,9 @@
     2.37
    ],
    "source": "open model refined in Blender (scripts/life/studio/objects; content/manual/asset-provenance.json)",
-   "usedIn": []
+   "usedIn": [
+    "lib/life/rush-render/look/district.ts"
+   ]
   },
   {
    "id": "studio/street/set-goal",

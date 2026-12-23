@@ -2,7 +2,7 @@
 
 Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look here before making a model.** Code asks the same list through `lib/life/models/index.ts` (`findModels({tag, kind, year, town, club})`).
 
-328 models. 119 of them are named by no file of the game's code: the first place to look for something new.
+328 models. 117 of them are named by no file of the game's code: the first place to look for something new.
 
 ## People
 
@@ -180,7 +180,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `studio/street/set-build` | building work, alley, obstacle | any | every club | 13998 | 1064 | 3.86 · 0.69 · 2.19 | things |
 | `studio/street/set-cafe` | café, table, supporters, royal rumble | any | every club | 8843 | 661 | 0.67 · 0.86 · 1.82 | **not named in code** |
 | `studio/street/set-domino` | table, café, old men | any | every club | 17000 | 756 | 2.26 · 0.82 · 2.24 | **not named in code** |
-| `studio/street/set-garage` | garage, tyres, alley | any | every club | 12999 | 772 | 3.64 · 1.03 · 2.37 | **not named in code** |
+| `studio/street/set-garage` | garage, tyres, alley | any | every club | 12999 | 772 | 3.64 · 1.03 · 2.37 | district |
 | `studio/street/set-goal` | street football, school bags, ball, crate | any | every club | 7998 | 842 | 3.27 · 0.37 · 1.64 | **not named in code** |
 | `studio/street/set-home` | balcony, home, pavement | any | every club | 16000 | 887 | 2.49 · 1.35 · 0.85 | **not named in code** |
 | `studio/street/set-market` | market, stall, fruit, carry | any | every club | 18999 | 1025 | 3.1 · 2.4 · 2.58 | things |
@@ -356,7 +356,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `games/crowd-80s` | crowd, supporters, terrace, matchday, instanced | –1994 | every club | 5119 | 118 | 0.72 · 2 · 0.43 | set |
 | `games/gate` | gate, turnstile, entrance, matchday, security, barrier, stadium wall | any | every club | 3970 | 114 | 36 · 19.22 · 30.87 | arena, set, bloomfieldOld |
 | `games/terrace` | terrace, stand, steps, concrete, crush barrier, floodlight, matchday, away end, pitch side | any | every club | 7808 | 196 | 60 · 21.62 · 34.97 | set, bloomfieldOld |
-| `ussishkin/arena` | hall, basketball, stand, matchday | any | hapoel-tel-aviv | 5034 | 145 | 42.08 · 11.64 · 41.15 | **not named in code** |
+| `ussishkin/arena` | hall, basketball, stand, matchday | any | hapoel-tel-aviv | 7648 | 236 | 43.7 · 11.53 · 45.94 | hallAsset |
 
 ## The games
 

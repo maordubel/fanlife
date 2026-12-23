@@ -13,7 +13,7 @@ export const HALL_ASSET_ROOT = '/life/ussishkin/'
 /** which bake this is: the manifest's own hash, written by pack.mjs and held by test. The files keep their names and are cached
  *  for a day at the edge and in the browser, so without it a new bake's maps land on the old building (23.12.2026) */
 export const HALL_BUILD = 'f614f2ee'
-export const HALL_MODEL = `${HALL_ASSET_ROOT}arena.glb?v=${HALL_BUILD}`
+export const HALL_MODEL = `/life/ussishkin/arena.glb?v=${HALL_BUILD}`
 export type HallAtlas = 'envelope' | 'roof' | 'stands' | 'steel' | 'fixtures' | 'exterior'
 /** the atlases with a colour map, and those that also carry a normal map */
 export const HALL_ATLASES: readonly HallAtlas[] = ['envelope', 'roof', 'stands', 'steel', 'fixtures', 'exterior']
