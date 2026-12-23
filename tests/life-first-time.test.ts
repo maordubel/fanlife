@@ -63,5 +63,8 @@ describe('the first time at the ground', () => {
     const near = f.cast.filter(c => c.who.startsWith('x-')).map(c => Math.hypot(c.x - f.cam.x, c.z - f.cam.z))
     expect(near).toHaveLength(2)
     for (const d of near) expect(d).toBeLessThan(1.1)
+    // a phone on its side sees no more to the left and right than an upright one: the same two backs, no pitch beside them
+    const across = (tall: boolean, aspect: number) => { const c = filmFrame('first-time', 4, {...world(), tall}, -1).cam; return Math.tan(c.fov / 2 * Math.PI / 180) * aspect }
+    expect(across(false, 844 / 390)).toBeLessThanOrEqual(across(true, 390 / 765))
   })
 })
