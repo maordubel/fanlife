@@ -453,6 +453,8 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
           const iris = finish === 'eye' ? (who ? castWear(who)?.eyes : undefined) ?? lead?.iris : undefined
           m.material = mat('edge|' + a.id + '|' + src.uuid + (a.id === 'look-hta-kobi' ? '|' + (x.year?.() ?? 0) : '') + (iris ? '|' + iris : ''), src, c => {
             if (iris) c.color.set(iris)  // a cast-book person's own eyes (castWear.ts)
+            // the washed denim of the two of them: the sun burnt its pale thighs to white on a phone, so the cloth is a shade deeper there
+            if (lead && x.lite && (who === 'kobi' || who === 'pogi') && /_clothes(_0)?$/.test(nm)) c.color.multiply(DENIM_PHONE)
             detail(c, x.lite, finish)
             if (a.look) tailor(a.id, c, x.year?.())
           })
@@ -1085,6 +1087,8 @@ function measureHead(a: CharAsset, model: THREE.Object3D): {frac: number; id: st
 /** the resting hand: weights of the relaxed shape and of a light grip, over time (the mixer averages them with the clip's
  *  own fingers, weight 1). Never at rest exactly: the grip breathes between GRIP_W ± GRIP_AMP at about 0.07 Hz. */
 /** a runner's hand is a loose fist, never an open claw */
+/** the depth a phone's denim is given (it has no pass of its own there: `wornDenim` is a desk's) */
+const DENIM_PHONE = new THREE.Color('#b4c6dd')
 const RUN_GRIP = 5
 export const RELAX_W = 3.4, RELAX_AMP = 0.5, GRIP_W = 0.46, GRIP_AMP = 0.2
 export function relaxHands(t: number, seed: number): {relax: number; grip: number} {

@@ -239,7 +239,7 @@ export function portrait(model: THREE.Object3D, id: string, cache: Map<THREE.Buf
 
 // The Worker reference portraits. Only canonical civilian garments get overrides.
 const wardrobe: Record<string, Record<string,string>> = {
-  'look-hta-kobi': {tint_top:'#385779',tint_trim:'#385779',tint_inner:'#e7d8c6'},
+  'look-hta-kobi': {tint_top:'#385779',tint_trim:'#5f7d99',tint_inner:'#e7d8c6'},
   'look-hta-rachel': {tint_top:'#702538',tint_inner:'#f1e4ce',tint_trim:'#572433'},
   'look-hta-neighbour': {tint_top:'#866491',tint_inner:'#f1e2d4'},
   'look-hta-kiosk': {tint_top:'#b8c5cb',look_apron:'#e0d4b8',acc_moustache:'#807971'},

@@ -23,7 +23,7 @@ export function makeAccessories(keep:<T extends {dispose():void}>(v:T)=>T){
     if(cut&&head&&geo){
       if(!grown.has(id))grown.set(id,keep(geo))
       const colour=new THREE.Color(cut.colour).lerp(new THREE.Color('#aaa49c'),[0,.22,.72][age]??0),tone=colour.getHexString()
-      const mat=curlMats.get(tone)??keep(new THREE.MeshStandardMaterial({color:colour,vertexColors:true,roughness:.58}));curlMats.set(tone,mat)
+      const mat=curlMats.get(tone)??keep(new THREE.MeshStandardMaterial({color:colour,vertexColors:true,roughness:.8}));curlMats.set(tone,mat)
       const mesh=new THREE.Mesh(geo,mat);mesh.name='Curls';mesh.castShadow=!lite;head.add(mesh)
     }
     const add=(parent:THREE.Object3D,g:THREE.BufferGeometry,m:THREE.Material,label:string)=>{

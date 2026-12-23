@@ -348,12 +348,12 @@ const FIRST_RUN: Film = {
     runShot(0.5, 'close', 9.6, [0.2, 0.2], (_k, g, p) => cam(add(add(p.dad, g.u, 1.25), g.s, -0.4), 1.36, p.dad, 1.5, 34), {dad: (_g, p) => ({look: pt(p.boy, 1.05)})}),
     // from behind, low and fast: the two hands in the middle of the frame, the city opening ahead of them
     runShot(1, 'dolly', 9, [0.15, 0.1], (k, g, p) => cam(add(add(p.boy, g.u, mix(-2.0, -2.5, k)), g.s, 0.26), 0.66, add(add(p.boy, g.u, 12), g.s, 0.26), 1.9, g.tall ? 58 : 50)),
-    // beside them from the road: everything between us and them tears past
-    runShot(1, 'dolly', 12, [0.1, -0.25], (_k, g, p) => cam(add(add(p.boy, g.s, 3.3), g.u, 0.7), 1.05, add(add(p.boy, g.u, 0.1), g.s, 0.3), 0.95, g.tall ? 50 : 38)),
+    // beside them from the road: close enough that no pole or shop front gets between us and them
+    runShot(1, 'dolly', 12, [0.1, -0.25], (_k, g, p) => cam(add(add(p.boy, g.s, 2.45), g.u, 0.6), 1.05, add(add(p.boy, g.u, 0.1), g.s, 0.3), 0.95, g.tall ? 62 : 48)),
     // two beats: the shoes again, and now his are in front
     runShot(0.5, 'close', 15, [-0.25, -0.4], (_k, g, p) => cam(add(add(p.boy, g.u, 1.0), g.s, 1.35), 0.36, add(p.boy, g.s, 0.25), 0.36, 44)),
     // he lets go and passes him: he is the one pulling now; Dad laughs, and runs
-    runShot(1, 'long', 11, [-0.4, -1.5], (k, g, p) => cam(add(add(p.boy, g.u, mix(3.0, 2.4, k)), g.s, 0.7), 0.92, add(add(p.boy, g.u, -0.5), g.s, 0.3), 1.04, g.tall ? 46 : 36), {free: true, dad: (_g, p) => ({mood: 'laugh', look: pt(p.boy, 1.05)})}),
+    runShot(1, 'long', 11, [-0.4, -1.5], (k, g, p) => cam(add(add(p.boy, g.u, mix(3.0, 2.4, k)), g.s, 0.7), 0.92, add(add(p.boy, g.u, -0.5), g.s, 0.3), 1.04, g.tall ? 46 : 36), {free: true, dad: (_g, p) => ({mood: 'laugh', grip: 1, look: pt(p.boy, 1.05)})}),
     // THE CITY: up off the road behind them, and up, until the street runs out to where the noise is
     runShot(1, 'crane', 6, [-0.7, -0.8], (k, g, p) => { const e = ease(k); return cam(add(add(p.boy, g.u, mix(-3.2, -8.2, e)), g.s, mix(0.5, 1.2, e)), mix(1.2, 5.4, e), add(p.boy, g.u, mix(8, 16, e)), mix(1.4, 2.4, e), g.tall ? 58 : 52) }, {free: true}),
     // THE MUSIC STOPS, and so do they: his father goes down beside him, cheek to cheek, an arm round him, and they look at it together; then the boy looks straight at us
