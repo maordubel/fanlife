@@ -13,6 +13,7 @@ import {cumOf, shelterOf} from '@/lib/life/hood/district/bus'
 import {clue, deadline, rides, type Ride} from '@/lib/life/hood/journey'
 import {districtModel, routeTo, type Target} from '@/lib/life/hood/district'
 import {atlas, eraKey, keepPlaces, project, TILT} from '@/lib/life/hood/map/atlas'
+import STREETS_HE from '@/lib/life/hood/map/street-names.he.json'
 import {groundArt, houseBands, treeDots} from '@/lib/life/hood/map/cityArt'
 import {CLUB_GATES} from '@/lib/life/hood/cinema/gate'
 import {loadWide, type WideCity} from '@/lib/life/hood/district/wide'
@@ -59,11 +60,12 @@ function PlaceArt({id}: {id: string}) {
   )
 }
 
-export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClose, onTab, onCity, accent, mapKey, reduced, givers = [], clock, year = null, keeps = [], target = null, objective = '', club = null, beat = null, tonight = false, onAccent = 'var(--lg-on-accent)'}: {/** the text on the club's colour */ onAccent?: string; /** there is a match at the ground today */ tonight?: boolean; w: W; run: HoodRun; waypoint: PlaceId | null; wayLabel: string; onWaypoint: (id: PlaceId | null) => void; onClose: () => void; onTab: () => void; /** U32: the city map */ onCity?: () => void; accent: string; mapKey: number; reduced: boolean; givers?: MapGiver[]; aerial?: MapAerial | null; /** the street's own clock (daylight.ts), so the map tells the same hour as the HUD */ clock?: string
+export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClose, onTab, onCity, accent, mapKey, reduced, givers = [], clock, year = null, keeps = [], target = null, objective = '', club = null, beat = null, tonight = false, onAccent = 'var(--lg-on-accent)', lang = 'en'}: {/** the player's language: a Tel Aviv street is called by its Hebrew name in Hebrew */ lang?: string; /** the text on the club's colour */ onAccent?: string; /** there is a match at the ground today */ tonight?: boolean; w: W; run: HoodRun; waypoint: PlaceId | null; wayLabel: string; onWaypoint: (id: PlaceId | null) => void; onClose: () => void; onTab: () => void; /** U32: the city map */ onCity?: () => void; accent: string; mapKey: number; reduced: boolean; givers?: MapGiver[]; aerial?: MapAerial | null; /** the street's own clock (daylight.ts), so the map tells the same hour as the HUD */ clock?: string
   /** the club, whose real city is drawn round the district (lib/life/hood/city) */ club?: string | null
   /** the city place the story points at now (city/beats.ts) */ beat?: BeatTarget | null
   /** the street's year (the life's age), so the map shows the decade */ year?: number | null; /** the memories he keeps (the Box) */ keeps?: readonly string[]; /** what the HUD arrow points at, and its words */ target?: Target | null; objective?: string; travel?: {known:(id:string)=>boolean; mode: Ride; change:(m:Ride)=>void; price:(id:PlaceId)=>number|null; cash:number; taxi:(id:PlaceId)=>void; race:(id:PlaceId)=>void}}) {
   const level = run.level
+  const streetName = (n: string) => (lang === 'he' && (STREETS_HE as Record<string, string>)[n]) || n
   // on the map's paper a light accent (a club whose accent is cream) would vanish: him, his way and the buttons take the
   // signboards' navy instead, and the light accent becomes the route's dash over an inked casing
   const light = (() => { const m = /^#?([0-9a-f]{6})$/i.exec(accent.trim()); if (!m) return false; const n = parseInt(m[1]!, 16); return (0.2126 * (n >> 16) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255 > 0.62 })()
@@ -331,12 +333,12 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
           {district && view.s >= 1.2 && (() => {
             const labels: {x: number; y: number; name: string}[] = []
             for (const street of district.streets) {
-              if (!street.name || street.road < 4 || labels.some(q => q.name === street.name)) continue
+              if (!street.name || street.road < 4 || labels.some(q => q.name === streetName(street.name!))) continue
               const p = street.p[Math.floor(street.p.length / 2)]
               if (!p) continue
               const {x, y} = toScreen(p.x, p.z)
               if (x < 55 || x > mapW - 55 || y < 70 || y > dim.h - 85 || Math.hypot(me.x - x, me.y - y) < 70) continue
-              if (!labels.some(q => Math.abs(q.x - x) < 148 && Math.abs(q.y - y) < 42)) labels.push({x, y, name: street.name})
+              if (!labels.some(q => Math.abs(q.x - x) < 148 && Math.abs(q.y - y) < 42)) labels.push({x, y, name: streetName(street.name)})
               if (labels.length >= 12) break
             }
             return <g pointerEvents="none">{labels.map(q => <text key={q.name} x={q.x} y={q.y} textAnchor="middle" fill="var(--life-map-ink)" stroke="var(--life-map-paper)" strokeWidth={3} paintOrder="stroke" fontSize={12}>{q.name}</text>)}</g>

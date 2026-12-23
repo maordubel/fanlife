@@ -84,7 +84,7 @@ describe('LIFE · THE WORKER\'s places in the 3D hood (lib/life/hood/places/work
     expect(hallShot('story.m.found-whistle.aftermath', false)).toBe('bank')
     expect(hallShot('story.m.bus.c', false)).toBeUndefined()
     expect(hallMood({year: 2026}, true).packed).toBe(false)
-    expect(hallMood({year: 2026}, false).packed).toBe(true)
+    expect(hallMood({year: 2026, full: true}, false).packed).toBe(true)
   })
   it('the bus at the stop is solid and stands on the road, never on the pavement or a crossing', () => {
     const L = level('celtic'), b = L.blocks.find(x => x.kind === 'bus')!
