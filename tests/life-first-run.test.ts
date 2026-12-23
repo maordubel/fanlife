@@ -1,3 +1,4 @@
+import {NARRATOR_WORDS} from '@/lib/life/hood/story/narrator-words'
 /**
  * LIFE · THE OPENING (owner, 23.12.2026): the film that decides whether somebody plays. A father and his son: he kneels to
  * him, they look at each other, a small hand goes into a big one, and they run to the beat of the owner's own track.
@@ -43,7 +44,9 @@ describe('the opening film', () => {
     }
     expect(held).toBeGreaterThan(100)
   })
-  it('says its two lines in words that exist', () => { for (const k of ['story.narr.first-run.1', 'story.narr.first-run.2']) expect(film.shots.some(s => s.fx?.say === k), k).toBe(true) })
+  it('says its two lines in words that exist', () => { for (const k of ['story.narr.first-run.1', 'story.narr.first-run.2']) { expect(film.shots.some(s => s.fx?.say === k), k).toBe(true)
+    // in every language, and never with a number in it: the film promises no score, minute or result
+    for (const said of [NARRATOR_WORDS[k as keyof typeof NARRATOR_WORDS], ...['he', 'el'].map(l => JSON.parse(readFileSync(`lib/life/hood/i18n/${l}.json`, 'utf8'))[k])]) { expect(said, k).toBeTruthy(); expect(said, k).not.toMatch(/\d/) } } })
   it('fits the road it is given', () => { expect(FIRST_RUN_LENGTH).toBeGreaterThan(0); expect(RUN_PACE).toBeGreaterThan(3); expect(hoodWord('cinema.flash.back')).not.toBe('cinema.flash.back') })
 })
 
