@@ -2,7 +2,7 @@
 
 Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look here before making a model.** Code asks the same list through `lib/life/models/index.ts` (`findModels({tag, kind, year, town, club})`).
 
-293 models. 84 of them are named by no file of the game's code: the first place to look for something new.
+328 models. 119 of them are named by no file of the game's code: the first place to look for something new.
 
 ## People
 
@@ -57,7 +57,42 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `assets/cast/look-wild` | wild | any | every club | 30703 | 1553 |  | looks |
 | `assets/cast/mother` | mother | any | every club | 51823 | 2018 |  | HoodHost, characters, flowArtSpec +11 |
 | `assets/cast/mother_heavy` | mother, heavy | any | every club | 43018 | 2024 |  | castWear, human, kit +1 |
-| `assets/cast/teen` | teen | any | every club | 37775 | 1503 |  | HoodHost, era, flowArtSpec +25 |
+| `assets/cast/teen` | teen | any | every club | 37775 | 1503 |  | HoodHost, era, flowArtSpec +26 |
+| `assets/jersey/12-arms` | shirt, jersey, kit, arms | any | every club | 8260 | 100 |  | **not named in code** |
+| `assets/jersey/12-crew` | shirt, jersey, kit, crew | any | every club | 48383 | 435 |  | **not named in code** |
+| `assets/jersey/12-crew-lite` | shirt, jersey, kit, crew, lite | any | every club | 13826 | 155 |  | **not named in code** |
+| `assets/jersey/12-polo` | shirt, jersey, kit, polo | any | every club | 49322 | 451 |  | **not named in code** |
+| `assets/jersey/12-polo-lite` | shirt, jersey, kit, polo, lite | any | every club | 14079 | 165 |  | **not named in code** |
+| `assets/jersey/12-vee` | shirt, jersey, kit, vee | any | every club | 49427 | 450 |  | **not named in code** |
+| `assets/jersey/12-vee-lite` | shirt, jersey, kit, vee, lite | any | every club | 14109 | 164 |  | **not named in code** |
+| `assets/jersey/6-arms` | shirt, jersey, kit, arms | any | every club | 8228 | 100 |  | **not named in code** |
+| `assets/jersey/6-crew` | shirt, jersey, kit, crew | any | every club | 49674 | 502 |  | **not named in code** |
+| `assets/jersey/6-crew-lite` | shirt, jersey, kit, crew, lite | any | every club | 14136 | 173 |  | **not named in code** |
+| `assets/jersey/6-polo` | shirt, jersey, kit, polo | any | every club | 50686 | 518 |  | **not named in code** |
+| `assets/jersey/6-polo-lite` | shirt, jersey, kit, polo, lite | any | every club | 14413 | 183 |  | **not named in code** |
+| `assets/jersey/6-vee` | shirt, jersey, kit, vee | any | every club | 50703 | 516 |  | **not named in code** |
+| `assets/jersey/6-vee-lite` | shirt, jersey, kit, vee, lite | any | every club | 14438 | 182 |  | **not named in code** |
+| `assets/jersey/8-arms` | shirt, jersey, kit, arms | any | every club | 8236 | 100 |  | **not named in code** |
+| `assets/jersey/8-crew` | shirt, jersey, kit, crew | any | every club | 50134 | 446 |  | **not named in code** |
+| `assets/jersey/8-crew-lite` | shirt, jersey, kit, crew, lite | any | every club | 14247 | 158 |  | **not named in code** |
+| `assets/jersey/8-polo` | shirt, jersey, kit, polo | any | every club | 51169 | 463 |  | **not named in code** |
+| `assets/jersey/8-polo-lite` | shirt, jersey, kit, polo, lite | any | every club | 14525 | 168 |  | **not named in code** |
+| `assets/jersey/8-vee` | shirt, jersey, kit, vee | any | every club | 51249 | 462 |  | **not named in code** |
+| `assets/jersey/8-vee-lite` | shirt, jersey, kit, vee, lite | any | every club | 14541 | 167 |  | **not named in code** |
+| `assets/jersey/man-arms` | shirt, jersey, kit, man, arms | any | every club | 8286 | 101 |  | **not named in code** |
+| `assets/jersey/man-crew` | shirt, jersey, kit, man, crew | any | every club | 47957 | 427 |  | **not named in code** |
+| `assets/jersey/man-crew-lite` | shirt, jersey, kit, man, crew, lite | any | every club | 13717 | 153 |  | **not named in code** |
+| `assets/jersey/man-polo` | shirt, jersey, kit, man, polo | any | every club | 48780 | 442 |  | **not named in code** |
+| `assets/jersey/man-polo-lite` | shirt, jersey, kit, man, polo, lite | any | every club | 13936 | 162 |  | **not named in code** |
+| `assets/jersey/man-vee` | shirt, jersey, kit, man, vee | any | every club | 48871 | 441 |  | **not named in code** |
+| `assets/jersey/man-vee-lite` | shirt, jersey, kit, man, vee, lite | any | every club | 13962 | 162 |  | **not named in code** |
+| `assets/jersey/teen-arms` | shirt, jersey, kit, teen, arms | any | every club | 8264 | 100 |  | **not named in code** |
+| `assets/jersey/teen-crew` | shirt, jersey, kit, teen, crew | any | every club | 47737 | 427 |  | **not named in code** |
+| `assets/jersey/teen-crew-lite` | shirt, jersey, kit, teen, crew, lite | any | every club | 13661 | 152 |  | **not named in code** |
+| `assets/jersey/teen-polo` | shirt, jersey, kit, teen, polo | any | every club | 48623 | 442 |  | **not named in code** |
+| `assets/jersey/teen-polo-lite` | shirt, jersey, kit, teen, polo, lite | any | every club | 13903 | 162 |  | **not named in code** |
+| `assets/jersey/teen-vee` | shirt, jersey, kit, teen, vee | any | every club | 48737 | 442 |  | **not named in code** |
+| `assets/jersey/teen-vee-lite` | shirt, jersey, kit, teen, vee, lite | any | every club | 13934 | 161 |  | **not named in code** |
 
 ## Movement
 
@@ -163,7 +198,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `props/aircon` | aircon | any | every club | 1230 | 354 | 1.8 · 0.59 · 0.37 | district |
 | `props/alarm-clock` | alarm, clock | any | every club | 1731 | 229 | 0.13 · 0.17 · 0.07 | homeStory |
 | `props/armchair` | armchair | any | every club | 5400 | 547 | 0.85 · 1.07 · 0.77 | chapter2023late, chapterCombos, worker-adult +5 |
-| `props/ball` | ball, street football | any | every club | 2098 | 270 | 0.51 · 0.22 · 0.22 | HoodHost, crewRounds, theatre +24 |
+| `props/ball` | ball, street football | any | every club | 2098 | 270 | 0.51 · 0.22 · 0.22 | HoodHost, crewRounds, theatre +25 |
 | `props/barrier` | barrier, matchday, gate, obstacle | any | every club | 3600 | 270 | 1.56 · 1.11 · 0.44 | HoodHost, castBook, scenes +6 |
 | `props/basket` | basket | any | every club | 3604 | 293 | 0.37 · 0.22 · 0.27 | chapter2023late, worker-talks.gen, scenes |
 | `props/basket-wicker` | basket, wicker | any | every club | 2338 | 269 | 0.38 · 0.12 · 0.29 | **not named in code** |
