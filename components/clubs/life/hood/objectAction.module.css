@@ -1,37 +1,26 @@
-/* the object's answers, dressed as a game (owner, 18.12.2026: "more fun, more inviting, an iPhone game, never long") */
+/* the answers he can also reach by dragging the thing he holds (ObjectAction.tsx): the same dress as the talk's answers
+   (talk.module.css), all equal, so the dress never says which is right; the thing itself is a scrap of paper */
 .scene { display: grid; gap: 8px; padding: 0; min-inline-size: 0; }
 .targets { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
-.scene button { min-block-size: 56px; border-radius: 16px; font-family: var(--lg-head); font-size: 1.0625rem; line-height: 1.25; padding: 8px 12px; border: 0; display: flex; align-items: center; gap: 12px; text-align: start; min-inline-size: 0; overflow-wrap: anywhere; cursor: pointer; animation: oaPop .34s cubic-bezier(.2, 1.4, .4, 1) both; transition: transform 110ms, filter 160ms; }
+.targets[data-n='2'] { grid-template-columns: 1fr 1fr; }
+.scene button { display: flex; align-items: center; gap: 10px; min-block-size: 56px; min-inline-size: 0; padding: 10px 14px; border: 0; border-radius: 14px; background: color-mix(in srgb, var(--lg-navy) 90%, transparent); color: var(--lg-cream); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--lg-cream) 34%, transparent), inset 0 -4px 0 var(--lg-club), 0 14px 26px -14px color-mix(in srgb, var(--life-scene-black) 90%, transparent); font-family: var(--lg-head); font-weight: var(--lg-head-w); font-size: 1.125rem; line-height: 1.16; text-align: start; overflow-wrap: anywhere; cursor: pointer; transition: transform 110ms var(--lg-ease), background-color .16s; animation: oaPop .3s var(--lg-ease) both; }
 .scene button > b { flex: 1; min-inline-size: 0; font-weight: inherit; }
-.scene button > svg { flex: none; inline-size: 20px; block-size: 20px; opacity: .8; }
-.scene button:active { transform: scale(.97, .92); transition-duration: 60ms; }
-.scene button[data-role='lead'] { background: linear-gradient(180deg, color-mix(in srgb, var(--lg-hot, var(--lg-accent)) 88%, var(--lg-cream)), var(--lg-hot, var(--lg-accent)) 55%, color-mix(in srgb, var(--lg-hot, var(--lg-accent)) 78%, var(--life-scene-black))); color: var(--lg-on-hot, var(--lg-on-accent)); border: 2px solid color-mix(in srgb, var(--lg-hot, var(--lg-accent)) 60%, var(--lg-cream)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lg-hot, var(--lg-accent)) 22%, transparent), 0 0 26px color-mix(in srgb, var(--lg-hot, var(--lg-accent)) 55%, transparent); }
-.scene button[data-role='major'] { background: linear-gradient(180deg, var(--lg-paper), color-mix(in srgb, var(--lg-paper) 86%, var(--lg-ink))); color: var(--lg-ink); box-shadow: 0 10px 18px -10px color-mix(in srgb, var(--life-scene-black) 90%, transparent), inset 0 -3px 0 color-mix(in srgb, var(--lg-ink) 12%, transparent); }
-.targets button:nth-child(2) { animation-delay: 50ms; }
-.targets button[data-over], .targets button:focus-visible { outline: 3px solid var(--lg-cream); outline-offset: -5px; }
-.prop { flex: none; display: grid; place-items: center; inline-size: 40px; block-size: 40px; }
-.prop svg { inline-size: 36px; block-size: 30px; }
-.grip { display: flex; align-items: center; justify-content: center; gap: 10px; min-block-size: 40px; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: color-mix(in srgb, var(--lg-cream) 80%, transparent); touch-action: none; user-select: none; cursor: grab; }
+.scene button > svg { flex: none; inline-size: 18px; block-size: 18px; opacity: .75; }
+[dir='rtl'] .scene button > svg { transform: scaleX(-1); }
+.targets button:nth-child(2) { animation-delay: 60ms; }
+.targets[data-n='2'] button { min-block-size: 84px; justify-content: center; text-align: center; }
+.targets[data-n='2'] button > svg { display: none; }
+@media (hover: hover) and (pointer: fine) { .scene button:hover { background: var(--lg-navy-3); } }
+.scene button:active, .scene button[data-over] { background: var(--lg-club); color: var(--lg-on-hot, var(--lg-on-accent)); transform: scale(.97); }
+.scene button:focus-visible, .scene button[data-over] { outline: 3px solid var(--lg-cream); outline-offset: 2px; }
+.grip { justify-self: center; display: flex; align-items: center; justify-content: center; gap: 10px; min-block-size: 48px; padding-inline: 8px 16px; border-radius: 999px; background: color-mix(in srgb, var(--lg-navy) 80%, transparent); font-size: .8125rem; font-weight: 600; color: var(--lg-cream); touch-action: none; user-select: none; cursor: grab; }
 .grip span { pointer-events: none; position: relative; transform: var(--move, none); z-index: 1; display: grid; place-items: center; inline-size: 44px; block-size: 36px; background: var(--lg-paper); color: var(--lg-ink); border-radius: 10px; box-shadow: 0 6px 12px -6px color-mix(in srgb, var(--life-scene-black) 80%, transparent); }
 .grip span svg { inline-size: 34px; block-size: 26px; }
-.row { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 8px; animation: oaPop .34s cubic-bezier(.2, 1.4, .4, 1) .15s both; }
-.scene .row button[data-role='minor'] { min-block-size: 48px; justify-content: center; gap: 8px; font-size: .9375rem; border-radius: 14px; background: color-mix(in srgb, var(--lg-navy) 82%, transparent); color: var(--lg-cream); border: 1.5px solid color-mix(in srgb, var(--lg-cream) 32%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); animation: none; }
-.scene .row button[data-role='minor'] > b { flex: none; }
-.scene .row button[data-role='minor'] > svg { color: var(--lg-hot, var(--lg-accent)); opacity: 1; }
-/* equal twins (owner, 18.12.2026): the same paper, the club's colour in both rims; side by side when there are two */
-.targets[data-n='2'] { grid-template-columns: 1fr 1fr; }
-.scene .targets button[data-role='pick'] { background: linear-gradient(180deg, var(--lg-paper), color-mix(in srgb, var(--lg-paper) 86%, var(--lg-ink))); color: var(--lg-ink); border: 2px solid color-mix(in srgb, var(--lg-hot, var(--lg-accent)) 55%, var(--lg-paper)); box-shadow: 0 10px 18px -10px color-mix(in srgb, var(--life-scene-black) 90%, transparent), inset 0 -4px 0 color-mix(in srgb, var(--lg-ink) 14%, transparent); }
-.targets[data-n='2'] button[data-role='pick'] { min-block-size: 88px; justify-content: center; text-align: center; }
-.targets[data-n='2'] button[data-role='pick'] > svg { display: none; }
-.scene .targets button[data-role='pick']:active, .scene .targets button[data-over] { background: var(--lg-hot, var(--lg-accent)); color: var(--lg-on-hot, var(--lg-on-accent)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--lg-hot, var(--lg-accent)) 28%, transparent), 0 0 28px color-mix(in srgb, var(--lg-hot, var(--lg-accent)) 55%, transparent); }
-@keyframes oaPop { from { opacity: 0; transform: translateY(10px) scale(.94); } to { opacity: 1; transform: none; } }
+.row { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 8px; }
+.scene button[data-role='minor'] { min-block-size: 48px; justify-content: center; padding-block: 6px; font-weight: 500; font-size: 1rem; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lg-cream) 26%, transparent); }
+.scene button[data-role='minor'] > b { flex: none; max-inline-size: 100%; }
+@keyframes oaPop { from { opacity: 0; transform: translateY(12px); } }
 @media (max-height: 500px) { .grip { display: none; } }
-@media (prefers-reduced-motion: reduce) { .scene button, .row { animation: none; } }
-
-/* v3 (owner, 18.12.2026): the same two teams as the talk: A in the club's hot colour, B terrace black with a cream rim;
-   big italic heads, a printed edge under each card */
-.scene .targets button[data-role='pick'] { font-style: italic; font-size: clamp(1.25rem, 5.4vw, 1.5rem); line-height: 1.05; border: 2.5px solid var(--lg-cream); border-radius: 14px; background: linear-gradient(180deg, color-mix(in srgb, var(--lg-hot, var(--lg-accent)) 80%, var(--lg-cream)), var(--lg-hot, var(--lg-accent)) 45%, color-mix(in srgb, var(--lg-hot, var(--lg-accent)) 78%, var(--life-scene-black))); color: var(--lg-on-hot, var(--lg-on-accent)); box-shadow: 0 0 0 2px color-mix(in srgb, var(--life-scene-black) 80%, transparent), 0 0 22px color-mix(in srgb, var(--lg-hot, var(--lg-accent)) 45%, transparent), 0 6px 0 color-mix(in srgb, var(--lg-hot, var(--lg-accent)) 45%, var(--life-scene-black)); }
-.scene .targets button[data-role='pick']:nth-child(even) { background: linear-gradient(180deg, color-mix(in srgb, var(--life-scene-black) 70%, var(--lg-navy)), color-mix(in srgb, var(--life-scene-black) 92%, var(--lg-navy))); color: var(--lg-cream); box-shadow: 0 0 0 2px color-mix(in srgb, var(--life-scene-black) 80%, transparent), 0 0 22px color-mix(in srgb, var(--lg-cream) 28%, transparent), 0 6px 0 var(--life-scene-black); }
-.targets[data-n='2'] button[data-role='pick'] { min-block-size: 112px; }
-.scene .targets button[data-role='pick']:active, .scene .targets button[data-over] { transform: translateY(5px) scale(.97, .93); filter: brightness(1.12); }
-.scene .row button[data-role='minor'] { font-style: italic; font-size: 1.125rem; min-block-size: 52px; }
+@media (min-width: 900px) { .targets[data-n='2'] button { min-block-size: 68px; } .scene button { font-size: 1.25rem; } }
+@media (prefers-reduced-motion: reduce) { .scene button { animation: none; transition: none; } }
+[data-reduced='true'] .scene button { animation: none; transition: none; }

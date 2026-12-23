@@ -1,0 +1,410 @@
+{
+ "v": 1,
+ "settings": {
+  "open": true,
+  "shopId": null,
+  "shopTitle": null,
+  "channel": null,
+  "popupUrl": "",
+  "margin": 45,
+  "matches": {}
+ },
+ "products": [
+  {
+   "id": "hapoel-tel-aviv.own-26775e7d.mug",
+   "subject": "hapoel-tel-aviv",
+   "kind": "mug",
+   "art": {
+    "library": {
+     "id": "x",
+     "name": "x"
+    }
+   },
+   "title": "#7 · Mug",
+   "description": "Original supporter art from the FAN LIFE library — an independent fan design, not an official club product. Printed to order.",
+   "status": "live",
+   "visible": true,
+   "printify": {
+    "productId": "x",
+    "blueprintId": 1,
+    "providerId": 1,
+    "images": [
+     "https://images-api.printify.com/mockup/6b0f1e4dfb460b59d9024946/62328/6563/7-mug.jpg?camera_label=context",
+     "https://images-api.printify.com/mockup/6b0f1e4dfb460b59d9024946/62328/3388/7-mug.jpg?camera_label=front",
+     "https://images-api.printify.com/mockup/6b0f1e4dfb460b59d9024946/62328/3390/7-mug.jpg?camera_label=right",
+     "https://images-api.printify.com/mockup/6b0f1e4dfb460b59d9024946/62328/3392/7-mug.jpg?camera_label=left"
+    ],
+    "priceFrom": 1499,
+    "currency": "USD",
+    "url": "https://shop.fanlife.dubelteam.com/product/35351176",
+    "publishedAt": null
+   },
+   "createdAt": "2026-12-01T00:00:00Z",
+   "updatedAt": "2026-12-01T00:00:00Z"
+  },
+  {
+   "id": "hapoel-tel-aviv.own-a0de59be.hoodie",
+   "subject": "hapoel-tel-aviv",
+   "kind": "hoodie",
+   "art": {
+    "library": {
+     "id": "x",
+     "name": "x"
+    }
+   },
+   "title": "The Worker · Hoodie",
+   "description": "The Worker — original supporter art for Hapoel Tel Aviv supporters from Tel Aviv. Hoodie, printed to order and shipped to your door. An independent FAN LIFE fan design — not an official club product.",
+   "status": "live",
+   "visible": true,
+   "printify": {
+    "productId": "x",
+    "blueprintId": 1,
+    "providerId": 1,
+    "images": [
+     "https://images-api.printify.com/mockup/6b05fe23e50eaed63003881e/32912/127688/the-worker-hoodie.jpg?camera_label=lifestyle-2",
+     "https://images-api.printify.com/mockup/6b05fe23e50eaed63003881e/32912/98424/the-worker-hoodie.jpg?camera_label=front",
+     "https://images-api.printify.com/mockup/6b05fe23e50eaed63003881e/32912/98427/the-worker-hoodie.jpg?camera_label=person-1",
+     "https://images-api.printify.com/mockup/6b05fe23e50eaed63003881e/32912/111847/the-worker-hoodie.jpg?camera_label=person-6-front",
+     "https://images-api.printify.com/mockup/6b05fe23e50eaed63003881e/32912/98432/the-worker-hoodie.jpg?camera_label=folded"
+    ],
+    "priceFrom": 4099,
+    "currency": "USD",
+    "url": "https://shop.fanlife.dubelteam.com/product/35000736",
+    "publishedAt": null
+   },
+   "createdAt": "2026-12-01T00:00:00Z",
+   "updatedAt": "2026-12-01T00:00:00Z"
+  },
+  {
+   "id": "hapoel-tel-aviv.own-a0de59be.tee",
+   "subject": "hapoel-tel-aviv",
+   "kind": "tee",
+   "art": {
+    "library": {
+     "id": "x",
+     "name": "x"
+    }
+   },
+   "title": "The Worker · T-shirt",
+   "description": "The Worker — original supporter art for Hapoel Tel Aviv supporters from Tel Aviv. T-shirt, printed to order and shipped to your door. An independent FAN LIFE fan design — not an official club product.",
+   "status": "live",
+   "visible": true,
+   "printify": {
+    "productId": "x",
+    "blueprintId": 1,
+    "providerId": 1,
+    "images": [
+     "https://images-api.printify.com/mockup/6b058117255f2587670dec0e/18542/92578/the-worker-t-shirt.jpg?camera_label=person-1",
+     "https://images-api.printify.com/mockup/6b058117255f2587670dec0e/18542/102044/the-worker-t-shirt.jpg?camera_label=front-2",
+     "https://images-api.printify.com/mockup/6b058117255f2587670dec0e/18542/102057/the-worker-t-shirt.jpg?camera_label=person-7-front",
+     "https://images-api.printify.com/mockup/6b058117255f2587670dec0e/18542/92584/the-worker-t-shirt.jpg?camera_label=lifestyle",
+     "https://images-api.printify.com/mockup/6b058117255f2587670dec0e/18542/92585/the-worker-t-shirt.jpg?camera_label=duo"
+    ],
+    "priceFrom": 2499,
+    "currency": "USD",
+    "url": "https://shop.fanlife.dubelteam.com/product/34978153",
+    "publishedAt": null
+   },
+   "createdAt": "2026-12-01T00:00:00Z",
+   "updatedAt": "2026-12-01T00:00:00Z"
+  },
+  {
+   "id": "hapoel-tel-aviv.own-a0de59be.tote",
+   "subject": "hapoel-tel-aviv",
+   "kind": "tote",
+   "art": {
+    "library": {
+     "id": "x",
+     "name": "x"
+    }
+   },
+   "title": "The Worker · Tote bag",
+   "description": "The Worker — original supporter art for Hapoel Tel Aviv supporters from Tel Aviv. Tote bag, printed to order and shipped to your door. An independent FAN LIFE fan design — not an official club product.",
+   "status": "live",
+   "visible": true,
+   "printify": {
+    "productId": "x",
+    "blueprintId": 1,
+    "providerId": 1,
+    "images": [
+     "https://images-api.printify.com/mockup/6b05810b1a2e320a920c733d/79436/45019/the-worker-tote-bag.jpg?camera_label=on-person",
+     "https://images-api.printify.com/mockup/6b05810b1a2e320a920c733d/79436/45009/the-worker-tote-bag.jpg?camera_label=front",
+     "https://images-api.printify.com/mockup/6b05810b1a2e320a920c733d/79436/45014/the-worker-tote-bag.jpg?camera_label=back",
+     "https://images-api.printify.com/mockup/6b05810b1a2e320a920c733d/79436/45024/the-worker-tote-bag.jpg?camera_label=flat-lay"
+    ],
+    "priceFrom": 2899,
+    "currency": "USD",
+    "url": "https://shop.fanlife.dubelteam.com/product/34978148",
+    "publishedAt": null
+   },
+   "createdAt": "2026-12-01T00:00:00Z",
+   "updatedAt": "2026-12-01T00:00:00Z"
+  },
+  {
+   "id": "hapoel-tel-aviv.own-26775e7d.more-352",
+   "subject": "hapoel-tel-aviv",
+   "kind": "more",
+   "art": {
+    "library": {
+     "id": "x",
+     "name": "x"
+    }
+   },
+   "title": "#7 · Beach Towel",
+   "description": "Original supporter art from the FAN LIFE library — an independent fan design, not an official club product. Printed to order.",
+   "status": "live",
+   "visible": true,
+   "blueprint": {
+    "id": 1,
+    "title": "Beach Towel"
+   },
+   "printify": {
+    "productId": "x",
+    "blueprintId": 1,
+    "providerId": 1,
+    "images": [
+     "https://images-api.printify.com/mockup/6afa354ad10af0c73202fe52/44444/80145/7-beach-towel.jpg?camera_label=context",
+     "https://images-api.printify.com/mockup/6afa354ad10af0c73202fe52/44444/1013/7-beach-towel.jpg?camera_label=front"
+    ],
+    "priceFrom": 3499,
+    "currency": "USD",
+    "url": "https://shop.fanlife.dubelteam.com/product/34492202",
+    "publishedAt": null
+   },
+   "createdAt": "2026-12-01T00:00:00Z",
+   "updatedAt": "2026-12-01T00:00:00Z"
+  },
+  {
+   "id": "hapoel-tel-aviv.own-26775e7d.more-538",
+   "subject": "hapoel-tel-aviv",
+   "kind": "more",
+   "art": {
+    "library": {
+     "id": "x",
+     "name": "x"
+    }
+   },
+   "title": "#7 · Spun Polyester Lumbar Pillow",
+   "description": "Original supporter art from the FAN LIFE library — an independent fan design, not an official club product. Printed to order.",
+   "status": "live",
+   "visible": true,
+   "blueprint": {
+    "id": 1,
+    "title": "Spun Polyester Lumbar Pillow"
+   },
+   "printify": {
+    "productId": "x",
+    "blueprintId": 1,
+    "providerId": 1,
+    "images": [
+     "https://images-api.printify.com/mockup/6afa353de84b1cdb84040e5e/69371/8417/7-spun-polyester-lumbar-pillow.jpg?camera_label=context-1",
+     "https://images-api.printify.com/mockup/6afa353de84b1cdb84040e5e/69371/8411/7-spun-polyester-lumbar-pillow.jpg?camera_label=front",
+     "https://images-api.printify.com/mockup/6afa353de84b1cdb84040e5e/69371/8412/7-spun-polyester-lumbar-pillow.jpg?camera_label=back",
+     "https://images-api.printify.com/mockup/6afa353de84b1cdb84040e5e/69371/10392/7-spun-polyester-lumbar-pillow.jpg?camera_label=close-up"
+    ],
+    "priceFrom": 2999,
+    "currency": "USD",
+    "url": "https://shop.fanlife.dubelteam.com/product/34492194",
+    "publishedAt": null
+   },
+   "createdAt": "2026-12-01T00:00:00Z",
+   "updatedAt": "2026-12-01T00:00:00Z"
+  },
+  {
+   "id": "hapoel-tel-aviv.own-26775e7d.puzzle",
+   "subject": "hapoel-tel-aviv",
+   "kind": "puzzle",
+   "art": {
+    "library": {
+     "id": "x",
+     "name": "x"
+    }
+   },
+   "title": "#7 · Jigsaw puzzle",
+   "description": "Original supporter art from the FAN LIFE library — an independent fan design, not an official club product. Printed to order.",
+   "status": "live",
+   "visible": true,
+   "printify": {
+    "productId": "x",
+    "blueprintId": 1,
+    "providerId": 1,
+    "images": [
+     "https://images-api.printify.com/mockup/6afa3525d10af0c73202fe1d/72542/15833/7-jigsaw-puzzle.jpg?camera_label=context-1",
+     "https://images-api.printify.com/mockup/6afa3525d10af0c73202fe1d/72542/15831/7-jigsaw-puzzle.jpg?camera_label=front",
+     "https://images-api.printify.com/mockup/6afa3525d10af0c73202fe1d/72542/15836/7-jigsaw-puzzle.jpg?camera_label=context-2"
+    ],
+    "priceFrom": 4299,
+    "currency": "USD",
+    "url": "https://shop.fanlife.dubelteam.com/product/34492184",
+    "publishedAt": null
+   },
+   "createdAt": "2026-12-01T00:00:00Z",
+   "updatedAt": "2026-12-01T00:00:00Z"
+  },
+  {
+   "id": "fanlife.own-200de6b6.framed",
+   "subject": "fanlife",
+   "kind": "framed",
+   "art": {
+    "library": {
+     "id": "x",
+     "name": "x"
+    }
+   },
+   "title": "Football Forever light · Framed print",
+   "description": "Original supporter art from the FAN LIFE library — an independent fan design, not an official club product. Printed to order.",
+   "status": "live",
+   "visible": true,
+   "printify": {
+    "productId": "x",
+    "blueprintId": 1,
+    "providerId": 1,
+    "images": [
+     "https://images-api.printify.com/mockup/6b0d608b7cefb975af0743a5/65400/7220/football-forever-light-framed-print.jpg?camera_label=context",
+     "https://images-api.printify.com/mockup/6b0d608b7cefb975af0743a5/65400/7181/football-forever-light-framed-print.jpg?camera_label=front",
+     "https://images-api.printify.com/mockup/6b0d608b7cefb975af0743a5/65400/7232/football-forever-light-framed-print.jpg?camera_label=back-closeup"
+    ],
+    "priceFrom": 5299,
+    "currency": "USD",
+    "url": "https://shop.fanlife.dubelteam.com/product/35275332",
+    "publishedAt": null
+   },
+   "createdAt": "2026-12-01T00:00:00Z",
+   "updatedAt": "2026-12-01T00:00:00Z"
+  },
+  {
+   "id": "fanlife.own-200de6b6.poster",
+   "subject": "fanlife",
+   "kind": "poster",
+   "art": {
+    "library": {
+     "id": "x",
+     "name": "x"
+    }
+   },
+   "title": "Football Forever light · Poster",
+   "description": "Original supporter art from the FAN LIFE library — an independent fan design, not an official club product. Printed to order.",
+   "status": "live",
+   "visible": true,
+   "printify": {
+    "productId": "x",
+    "blueprintId": 1,
+    "providerId": 1,
+    "images": [
+     "https://images-api.printify.com/mockup/6b0bfe313d1cbe564c0d5967/62338/105533/football-forever-light-poster.jpg?camera_label=front"
+    ],
+    "priceFrom": 999,
+    "currency": "USD",
+    "url": "https://shop.fanlife.dubelteam.com/product/35219033",
+    "publishedAt": null
+   },
+   "createdAt": "2026-12-01T00:00:00Z",
+   "updatedAt": "2026-12-01T00:00:00Z"
+  },
+  {
+   "id": "fanlife.printify-11d101187e",
+   "subject": "fanlife",
+   "kind": "more",
+   "art": {
+    "library": {
+     "id": "x",
+     "name": "x"
+    }
+   },
+   "title": "EX Baseball Cap · EX Baseball Cap",
+   "description": "Elevate your headwear game with this structured cap, designed for both durability and style. The firm front panel with buckram ensures a sturdy, well-defined shape, while the seamless front panel offers a smooth canvas for crisp, vibrant designs. A premium plastic snap closure allows for secure wear",
+   "status": "live",
+   "visible": true,
+   "blueprint": {
+    "id": 1,
+    "title": "EX Baseball Cap"
+   },
+   "printify": {
+    "productId": "x",
+    "blueprintId": 1,
+    "providerId": 1,
+    "images": [
+     "https://images-api.printify.com/mockup/6afe9fb00ef5a611d101187e/125369/135056/ex-baseball-cap.jpg?camera_label=front",
+     "https://images-api.printify.com/mockup/6afe9fb00ef5a611d101187e/125367/135056/ex-baseball-cap.jpg?camera_label=front",
+     "https://images-api.printify.com/mockup/6afe9fb00ef5a611d101187e/125370/135056/ex-baseball-cap.jpg?camera_label=front",
+     "https://images-api.printify.com/mockup/6afe9fb00ef5a611d101187e/125366/135056/ex-baseball-cap.jpg?camera_label=front",
+     "https://images-api.printify.com/mockup/6afe9fb00ef5a611d101187e/125371/135056/ex-baseball-cap.jpg?camera_label=front"
+    ],
+    "priceFrom": 3099,
+    "currency": "USD",
+    "url": "https://shop.fanlife.dubelteam.com/product/34714966",
+    "publishedAt": null
+   },
+   "createdAt": "2026-12-01T00:00:00Z",
+   "updatedAt": "2026-12-01T00:00:00Z"
+  },
+  {
+   "id": "fanlife.printify-b30c07de90",
+   "subject": "fanlife",
+   "kind": "more",
+   "art": {
+    "library": {
+     "id": "x",
+     "name": "x"
+    }
+   },
+   "title": "Ex-Hooligan Pullover Hoodie · Ex-Hooligan Pullover Hoodie",
+   "description": "Built for cold mornings, backroad drives, and time spent outside, this Realtree EDGE® Pullover Hoodie carries a subtle EX-HOOLIGAN graphic across the chest. Its earthy outdoor look fits naturally into a hunting camp, trail day, or relaxed evening by the fire. The cotton-polyester blend feels comfort",
+   "status": "live",
+   "visible": true,
+   "blueprint": {
+    "id": 1,
+    "title": "Ex-Hooligan Pullover Hoodie"
+   },
+   "printify": {
+    "productId": "x",
+    "blueprintId": 1,
+    "providerId": 1,
+    "images": [
+     "https://images-api.printify.com/mockup/6afeb1528c7131b30c07de90/203886/149144/ex-hooligan-pullover-hoodie.jpg?camera_label=front",
+     "https://images-api.printify.com/mockup/6afeb1528c7131b30c07de90/203886/149146/ex-hooligan-pullover-hoodie.jpg?camera_label=left-chest",
+     "https://images-api.printify.com/mockup/6afeb1528c7131b30c07de90/203886/149148/ex-hooligan-pullover-hoodie.jpg?camera_label=right-chest",
+     "https://images-api.printify.com/mockup/6afeb1528c7131b30c07de90/203886/149150/ex-hooligan-pullover-hoodie.jpg?camera_label=back"
+    ],
+    "priceFrom": 8099,
+    "currency": "USD",
+    "url": "https://shop.fanlife.dubelteam.com/product/34717460",
+    "publishedAt": null
+   },
+   "createdAt": "2026-12-01T00:00:00Z",
+   "updatedAt": "2026-12-01T00:00:00Z"
+  },
+  {
+   "id": "fanlife.own-534855d2.phone-case",
+   "subject": "fanlife",
+   "kind": "phone-case",
+   "art": {
+    "library": {
+     "id": "x",
+     "name": "x"
+    }
+   },
+   "title": "The 7 Day · Phone case",
+   "description": "Celtic 7-1 — original supporter art for football supporters. Phone case, printed to order and shipped to your door. An independent FAN LIFE fan design — not an official club product.",
+   "status": "live",
+   "visible": true,
+   "printify": {
+    "productId": "x",
+    "blueprintId": 1,
+    "providerId": 1,
+    "images": [
+     "https://images-api.printify.com/mockup/6afa3770d10af0c73203008a/112812/106394/the-7-day-phone-case.jpg?camera_label=front",
+     "https://images-api.printify.com/mockup/6afa3770d10af0c73203008a/112812/106402/the-7-day-phone-case.jpg?camera_label=layers",
+     "https://images-api.printify.com/mockup/6afa3770d10af0c73203008a/112812/106398/the-7-day-phone-case.jpg?camera_label=close-up"
+    ],
+    "priceFrom": 1699,
+    "currency": "USD",
+    "url": "https://shop.fanlife.dubelteam.com/product/34492701",
+    "publishedAt": null
+   },
+   "createdAt": "2026-12-01T00:00:00Z",
+   "updatedAt": "2026-12-01T00:00:00Z"
+  }
+ ],
+ "audit": []
+}

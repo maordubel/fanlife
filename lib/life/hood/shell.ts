@@ -130,6 +130,12 @@ export function hotFor(skin: Pick<VoxelSkin, 'rivals' | 'policy' | 'p' | 's'>, c
   return {hot: pick, on: contrast(pick, CREAM) >= contrast(pick, NAVY) ? CREAM : NAVY}
 }
 
+/** the club's colour printed on paper: the first of its own colours that reads 4.5:1 on the cream (a cream or white accent
+ *  is invisible there), else the ink */
+export function inkFor(skin: Pick<VoxelSkin, 'rivals' | 'policy' | 'p' | 's'>, clubId: string | null): string {
+  return [skin.p, skin.s].find(h => usable(h, skin, clubId) && contrast(h, CREAM) >= 4.5) ?? NAVY
+}
+
 /** the read-only street clock: 17:40 plus one game minute every 4 seconds, 24-hour */
 export function clockText(t: number): string {
   const m = (17 * 60 + 40 + Math.floor(Math.max(0, t) / 4)) % 1440

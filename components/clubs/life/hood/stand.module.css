@@ -1,118 +1,59 @@
-/* LIFE · U14 the terrace and U15 the concourse (StandBars.tsx). In the world, never a modal: the street stays alive above.
-   Phone first: a sheet across the bottom, thumbs on the three actions. Desktop (≥900px): a panel in the corner with the
-   keys shown. Tokens only, logical properties only. */
+/* LIFE · U14 the stand's lead, U15 the concourse, U16 the local pitch (StandBars.tsx), to the owner's target pictures 08
+   and 09 (docs/rules/life-visual-target.md): a share over every section, the drum's beat line at his feet, the crowd as
+   one in a ring. In the world, never a modal: the stand stays alive between them. The pieces are the play kit's
+   (kit/kit.module.css). Left is left and right is right in every language. Tokens only, logical properties only. */
 
-.terrace, .conc {
-  position: absolute; inset-inline: 8px; inset-block-end: calc(8px + var(--lg-safe-b, 0px)); z-index: 40;
-  display: grid; gap: 8px; padding: 10px 10px 12px; pointer-events: auto;
-  border: 1px solid var(--lg-line); border-radius: 18px;
-  background: linear-gradient(to top, var(--lg-navy) 55%, color-mix(in srgb, var(--lg-navy) 78%, transparent));
-  box-shadow: 0 -12px 32px -18px color-mix(in srgb, var(--life-scene-black) 80%, transparent), inset 0 1px 0 color-mix(in srgb, var(--lg-cream) 14%, transparent);
-  color: var(--lg-cream); font-family: var(--lg-body);
-}
+.terrace { position: absolute; inset: 0; z-index: 40; pointer-events: none; color: var(--lg-cream); font-family: var(--lg-body); }
+.terrace[hidden] { display: none; }
+.shares { position: absolute; inset-inline: 10px; inset-block-start: calc(var(--stack-b, 150px) + 14px); display: grid; grid-template-columns: repeat(3, minmax(0, auto)); justify-content: space-between; gap: 8px; pointer-events: auto; touch-action: pan-y; direction: ltr; }
+.lead { position: absolute; inset-inline: 10px; inset-block-end: calc(12px + var(--lg-safe-b, 0px)); display: grid; gap: 8px; pointer-events: none; }
+.lead > .acts, .lead > .acts > * { pointer-events: auto; }
+.one { position: absolute; inset-inline-end: 10px; inset-block-end: calc(172px + var(--lg-safe-b, 0px)); }
+.caption { justify-self: center; margin: 0; padding: 6px 12px; border-radius: 8px; font-size: .9375rem; line-height: 1.3; font-weight: 600; text-align: center; background: color-mix(in srgb, var(--life-scene-cinema-bar) 74%, transparent); color: var(--lg-cream); }
+.caption:empty { display: none; }
 
-/* the crowd: three sections of heads below him, the drum between them */
-.crowd { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; block-size: 128px; touch-action: pan-y; }
-.section {
-  position: relative; display: grid; align-content: end; justify-items: center; padding: 0 0 6px; overflow: hidden;
-  border: 1px solid var(--lg-line); border-radius: 12px; background: color-mix(in srgb, var(--lg-navy-3) 70%, transparent);
-  color: var(--lg-cream-dim); cursor: pointer; transition: border-color .2s, background-color .2s;
-}
-.section[data-target='true'] { border-color: var(--lg-accent); background: color-mix(in srgb, var(--lg-accent) 16%, var(--lg-navy-3)); color: var(--lg-cream); }
-.section[data-target='true']::after { content: ''; position: absolute; inset-inline: 22%; inset-block-end: 0; block-size: 3px; border-radius: 3px; background: var(--lg-accent); }
-.section[data-lost='true'] .heads { filter: saturate(.4); opacity: .6; }
-/* the heads: rows of round shapes; how many are up is the engagement, how far they sway off the drum is the phase error */
-.heads {
-  position: absolute; inset-inline: 4px; inset-block-end: 24px; block-size: calc(18px + var(--eng) * 74px);
-  background-image: radial-gradient(circle at 50% 40%, var(--lg-cream) 0 38%, transparent 41%);
-  background-size: 14px 13px; opacity: calc(.35 + var(--coh) * .65);
-  transform: translateX(calc(var(--off) * 7px)); transition: block-size .3s var(--lg-ease), transform .25s var(--lg-ease);
-  mask-image: linear-gradient(to top, var(--life-scene-black) 70%, transparent);
-}
-.sideName { position: relative; font-family: var(--lg-head); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; }
-.drum {
-  position: absolute; inset-inline-start: 50%; inset-block-start: 6px; inline-size: 26px; block-size: 26px; margin-inline-start: -13px;
-  border-radius: 50%; border: 2px solid var(--lg-cream); background: var(--lg-accent); pointer-events: none;
-  animation: drum .5s var(--lg-ease) both;
-}
-.drum[data-still='true'] { animation: none; }
-@keyframes drum { from { transform: scale(1.45); box-shadow: 0 0 0 10px color-mix(in srgb, var(--lg-accent) 35%, transparent); } to { transform: scale(1); box-shadow: 0 0 0 0 transparent; } }
-.terrace[data-flash='hit'] .drum { border-color: var(--lg-accent); }
-.terrace[data-flash='miss'] .crowd { animation: nudge .16s linear; }
-@keyframes nudge { 50% { transform: translateX(3px); } }
-.terrace[data-done='full'] .heads { opacity: 1; }
-
-.caption { margin: 0; min-block-size: 1.3em; font-size: .8125rem; line-height: 1.3; color: var(--lg-cream-dim); text-align: center; }
-
-.acts { display: grid; grid-template-columns: 1fr 1.35fr 1fr; gap: 6px; }
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-block-size: 48px; padding: 0 8px;
-  border: 1px solid var(--lg-line); border-radius: 14px; background: var(--lg-navy-2); color: var(--lg-cream);
-  font-family: var(--lg-head); font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; touch-action: manipulation;
-  transition: transform .1s var(--lg-ease), background-color .2s;
-}
+.acts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-block-size: 52px; padding: 4px 8px; border: 0; border-radius: 12px; color: var(--lg-cream); font-family: var(--lg-head); font-weight: 600; font-size: .9375rem; line-height: 1.1; letter-spacing: .02em; text-transform: uppercase; touch-action: manipulation; cursor: pointer; transition: transform .1s var(--lg-ease), opacity .2s; }
 .btn:active:not(:disabled) { transform: scale(.95); }
-.btn:disabled { opacity: .45; }
-.btn[data-on='true'] { border-color: var(--lg-accent); }
-.main { background: var(--lg-accent); color: var(--lg-on-accent); border-color: var(--lg-accent); font-size: .9rem; }
-.btn kbd { display: none; font-family: var(--lg-body); font-size: .65rem; padding: 1px 5px; border: 1px solid currentColor; border-radius: 4px; opacity: .8; }
+.btn:disabled { color: color-mix(in srgb, var(--lg-cream) 64%, transparent); cursor: default; }
+/* the one to press now carries the club's colour */
+.btn[data-next='true'], .main { background: var(--lg-club); color: var(--lg-on-hot, var(--lg-on-accent)); }
 
 /* the concourse: an enamel sign, the clock as it is known, the three things to do */
-.sign {
-  display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: center; padding: 10px 12px;
-  border-radius: 10px; background: var(--lg-cream); color: var(--lg-navy);
-  box-shadow: inset 0 0 0 3px var(--lg-navy), inset 0 0 0 5px var(--lg-cream);
-}
-.sign b { font-family: var(--lg-head); font-size: 1.05rem; letter-spacing: .05em; text-transform: uppercase; }
-.sign small { grid-column: 2; font-size: .78rem; font-variant-numeric: tabular-nums; }
+.conc, .pitch { position: absolute; z-index: 40; display: grid; gap: 8px; padding: 12px; pointer-events: auto; border-radius: var(--lg-panel-r); background: var(--lg-panel); box-shadow: var(--lg-panel-shadow); color: var(--lg-cream); font-family: var(--lg-body); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.conc { inset-inline: 8px; inset-block-end: calc(8px + var(--lg-safe-b, 0px)); }
+.sign { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: center; padding: 10px 12px; border-radius: 10px; background: var(--lg-cream); color: var(--lg-navy); box-shadow: inset 0 0 0 3px var(--lg-navy), inset 0 0 0 5px var(--lg-cream); }
+.sign b { font-family: var(--lg-head); font-weight: var(--lg-head-w); font-size: 1.125rem; text-transform: uppercase; }
+.sign small { grid-column: 2; font-size: .8125rem; font-variant-numeric: tabular-nums; }
 .sign em { grid-column: 1 / -1; margin-block-start: 6px; font-style: normal; font-size: .8125rem; }
 .arrow { grid-row: 1 / span 2; inline-size: 26px; block-size: 26px; border-radius: 50%; background: var(--lg-navy); position: relative; }
 .arrow::after { content: ''; position: absolute; inset: 8px 8px 5px; border-inline-start: 3px solid var(--lg-cream); border-block-start: 3px solid var(--lg-cream); transform: rotate(45deg); }
 .sign[data-phase='over'] .arrow::after { transform: rotate(225deg); inset: 5px 8px 8px; }
-.conc .acts { grid-template-columns: 1fr 1fr 1.35fr; }
-
-/* a phone on its side: the crowd lower, the sheet narrower */
-@media (max-height: 480px) and (orientation: landscape) {
-  .terrace, .conc { inset-inline: auto 8px; inline-size: min(26rem, 60vw); }
-  .crowd { block-size: 84px; }
-}
-@media (max-width: 340px) { .btn { font-size: .7rem; padding: 0 4px; } .crowd { block-size: 108px; } }
-/* desktop: a panel in the corner, the keys shown */
-@media (min-width: 900px) {
-  .terrace, .conc { inset-inline: auto 24px; inset-block-end: 24px; inline-size: 30rem; padding: 14px; }
-  .crowd { block-size: 150px; }
-  .btn kbd { display: inline-block; }
-}
-@media (hover: none) { .btn kbd { display: none; } }
-@media (prefers-reduced-motion: reduce) { .drum, .terrace[data-flash='miss'] .crowd { animation: none; } .heads { transition: none; } }
 
 /* U16 the local pitch: the stick's own word on the left, Pass and Shoot under the right thumb */
-.pitch { position: absolute; inset-inline: auto 8px; inset-block-end: calc(132px + var(--lg-safe-b, 0px)); z-index: 40; display: grid; gap: 6px; inline-size: min(17rem, 62vw); padding: 8px; pointer-events: auto;
-  border: 1px solid var(--lg-line); border-radius: 16px; background: color-mix(in srgb, var(--lg-navy) 86%, transparent); color: var(--lg-cream); }
+.pitch { inset-inline: auto 8px; inset-block-end: calc(92px + var(--lg-safe-b, 0px)); inline-size: min(17rem, 62vw); }
 .pitch .acts[data-two='true'] { grid-template-columns: 1fr 1.3fr; }
-.move { margin: 0; display: flex; align-items: center; gap: 8px; font-family: var(--lg-head); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; }
-.move small { font-family: var(--lg-body); letter-spacing: 0; text-transform: none; color: var(--lg-cream-dim); }
-.stick { inline-size: 18px; block-size: 18px; border-radius: 50%; border: 2px solid var(--lg-cream-dim); box-shadow: inset 0 0 0 4px var(--lg-navy-3); }
-@media (min-width: 900px) { .pitch { inset-block-end: 24px; inset-inline-end: 24px; inline-size: 19rem; } .pitch .btn kbd { display: inline-block; } }
-@media (max-height: 480px) and (orientation: landscape) { .pitch { inset-block-end: calc(96px + var(--lg-safe-b, 0px)); } }
+.pitch .caption, .conc .caption { background: none; padding: 0; font-weight: 400; font-size: .8125rem; justify-self: start; text-align: start; }
+.move { margin: 0; display: flex; align-items: center; gap: 8px; font-family: var(--lg-head); font-weight: 500; font-size: .875rem; text-transform: uppercase; }
+.move small { font-family: var(--lg-body); font-size: .8125rem; text-transform: none; color: var(--lg-cream-dim); }
+.stick { flex: none; inline-size: 18px; block-size: 18px; border-radius: 50%; border: 2px solid var(--lg-cream-dim); box-shadow: inset 0 0 0 4px var(--lg-navy-3); }
 
-.terrace { background:color-mix(in srgb,var(--lg-navy) 92%,transparent); border-radius:4px; gap:9px; border-block-start:3px solid var(--lg-accent); }
-.terrace .crowd {block-size:48px; gap:3px;}
-.terrace .section {border:0;border-radius:1px; align-content:center; padding:0; background:var(--lg-navy-3);}
-.terrace .sideName {font-size:.92rem; color:var(--lg-cream);}
-.terrace .heads {background:var(--lg-cream); mask-image:none; inset:auto 0 0 0; height:3px; width:calc(var(--coh)*100%); transform:none;}
-.terrace .section[data-target=true]{background:color-mix(in srgb, var(--lg-accent) 70%,var(--lg-navy));}
-.terrace .section[data-target=true]::after{display:none}
-.terrace .drum{inset-inline-start:calc(66.666% - 1px);inset-block-start:19px;width:10px;height:10px;margin-inline-start:-5px;}
-.terrace .btn {border-radius:2px;letter-spacing:.025em;line-height:1.15;}
-.terrace .caption{color:var(--lg-cream);font-weight:600;}
-@media (min-width:900px){.terrace{inline-size:min(480px,42vw)}.terrace .btn{font-size:.93rem;}}
-@media (max-width:480px){.terrace{inset-inline:0;inset-block-end:0;border:0;padding:12px 12px calc(13px + var(--lg-safe-b,0px))}.terrace .btn{font-size:.8rem;}}
-.terrace[hidden], .conc[hidden], .pitch[hidden] { display: none; }
-
-/* the terrace gives the picture back until he joins: before that only the line and Join chant, one slim row; on a phone the
-   sections stay low (owner, 15.12.2026: the stand is the experience, the bar must not cover it) */
-.terrace[data-joined='false'] .crowd { display: none; }
-.terrace[data-joined='false'] .acts > :not([data-life='hood-terrace-join']) { display: none; }
-@media (max-width: 899px) { .terrace .crowd { block-size: 84px; } .terrace { gap: 6px; padding: 8px 8px 10px; } }
-.terrace[data-joined='false'] .acts { grid-template-columns: 1fr; }
+@media (max-width: 379px) { .btn { font-size: .8125rem; padding: 4px; } }
+/* a phone on its side: the shares stay up, his keys in the middle, the ring over the end */
+@media (max-height: 480px) and (orientation: landscape) {
+  .shares { inset-inline: 23rem 96px; inset-block-start: 14px; }
+  .lead { inset-inline: 22%; }
+  .one { inset-block-end: calc(12px + var(--lg-safe-b, 0px)); }
+  .conc { inset-inline: auto 8px; inline-size: min(26rem, 60vw); }
+}
+/* the desk: the shares spread over the stand, the beat and the keys in the middle, the ring in the pill's place */
+@media (min-width: 900px) {
+  .shares { inset-inline: 20%; inset-block-start: max(23%, calc(var(--stack-b, 150px) - 40px)); justify-content: space-around; }
+  .lead { inset-inline: 0; inset-block-end: 20px; inline-size: min(40rem, 50vw); margin-inline: auto; gap: 10px; }
+  .btn { min-block-size: 48px; font-size: 1.0625rem; }
+  .one { inset-inline-end: 20px; inset-block-end: 20px; }
+  .caption { font-size: 1.125rem; }
+  .conc { inset-inline: auto 24px; inset-block-end: 24px; inline-size: 30rem; padding: 16px; }
+  .pitch { inset-block-end: 24px; inset-inline-end: 24px; inline-size: 20rem; }
+}
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
