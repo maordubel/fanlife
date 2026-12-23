@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import {instanceKit, intoBox, kitMaterial, lampKind, loadKit, lod, type KitFate} from './kit'
+import {instanceKit, intoBox, kitMaterial, lampKind, loadKit, type KitFate} from './kit'
 
 /**
  * The district's hooks for the Blender pieces (kit.ts): each takes the procedural meshes it replaces and the boxes they
@@ -28,16 +28,23 @@ function fateOf(replaces: readonly THREE.Object3D[], g: THREE.BufferGeometry, mi
   return f
 }
 
-/** A phone draws a kiosk (40 triangles) and a shelter (94) in their full shape with the halved atlas; the lamps keep
- *  their coarse one. */
+/** A phone draws a kiosk (40 triangles) and a shelter (94) in their full shape with the halved atlas, and since 23.12.2026
+ *  the lamps too. */
 
 /** the street lamps' poles: the decade's lamp (a cast-iron lantern post before 1990, a galvanised post-top after) in the
  *  same InstancedMesh, so the heads, the halos and the night stay as they are */
+/** the old lamp's shaft was baked standing 18 cm over its foot: its lowest ring is let down into the foot */
+export function footed(g: THREE.BufferGeometry): THREE.BufferGeometry {
+  const out = g.clone(), a = g.getAttribute('position'), p = new Float32Array(a.count * 3)
+  for (let i = 0; i < a.count; i++) { const y = a.getY(i); p[i * 3] = a.getX(i); p[i * 3 + 1] = y > 0.76 && y < 0.84 ? 0.58 : y; p[i * 3 + 2] = a.getZ(i) }
+  out.setAttribute('position', new THREE.BufferAttribute(p, 3)); return out
+}
+
 export function kitLamps(poles: THREE.InstancedMesh, x: KitCtx): Promise<boolean> {
   return loadKit('props', x.lite).then(kit => {
-    const g = kit?.geometry(`${lampKind(x.year)}_${lod(x.lite)}`)
+    const g = kit?.geometry(`${lampKind(x.year)}_lod0`) // (a phone too: the light level lost half of the foot, 23.12.2026)
     if (!kit || !g || dead(poles)) return false
-    const mat = x.keep(kitMaterial(kit.atlas)), near = x.keep(g.clone().translate(0, -3.25, 0)), parent = poles.parent
+    const mat = x.keep(kitMaterial(kit.atlas)), near = x.keep(footed(g).translate(0, -3.25, 0)), parent = poles.parent
     if (!parent) { poles.geometry = near; poles.material = mat; poles.computeBoundingSphere(); return true }
     // the near lamps are the Blender lamp (lod0 on a desk, lod1 on a phone); down the street they stay the drawn pole they
     // were (32 / 24 triangles, its own material), in cells that change over as the trees do (look/district.ts

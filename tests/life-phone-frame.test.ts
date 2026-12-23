@@ -8,6 +8,8 @@
 import {describe, expect, it} from 'vitest'
 import {readFileSync} from 'node:fs'
 import * as THREE from 'three'
+import {DOLL_TO} from '@/lib/life/rush-render/human/human'
+import {footed} from '@/lib/life/rush-render/look/kitDress'
 import {FAR_BODY, FAR_BODY_H, farBodies, farBodyGeometry} from '@/lib/life/rush-render/human/farBody'
 import {SKIN_TIER} from '@/lib/life/rush-render/human/skinTier'
 import {createTroupe, LOD_BODY} from '@/lib/life/rush-render/human/human'
@@ -48,6 +50,10 @@ describe('a far person is the far body: one packed draw', () => {
     pool.begin(); pool.end(); expect(pool.mesh.count).toBe(0) // nobody far: no draw at all (three skips a count of 0)
     pool.dispose()
   })
+  it('a lamp stands on its foot', () => {
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([0, 0.62, 0, 0, 0.8, 0, 0, 6.1, 0]), 3))
+    const y = footed(g).getAttribute('position'); expect([y.getY(0), y.getY(1), y.getY(2)].map(v => +v.toFixed(2))).toEqual([0.62, 0.58, 6.1])
+  })
   it('a phone hands the skinned body back before the far body takes over, and the far body starts near 25 m', () => {
     expect(FAR_BODY.lite).toBeLessThanOrEqual(25)
     expect(SKIN_TIER.lite.enter).toBeLessThan(FAR_BODY.lite)
@@ -61,7 +67,8 @@ describe('a far person is the far body: one packed draw', () => {
     scene.updateMatrixWorld(true)
     const eye = new THREE.Vector3(0, 1.6, 0)
     troupe.update(eye)
-    const far = figs.filter(f => f.position.z > FAR_BODY.lite + 1).length
+    // (their skinned bodies are not here yet: past DOLL_TO metres nobody is a jointed doll)
+    const far = figs.filter(f => f.position.distanceTo(eye) > DOLL_TO).length; expect(DOLL_TO).toBeLessThan(SKIN_TIER.lite.enter)
     expect(troupe.far.count).toBe(far)
     expect(troupe.count().far).toBe(far)
     troupe.dispose()
