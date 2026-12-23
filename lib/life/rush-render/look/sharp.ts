@@ -27,6 +27,8 @@ let hurt = false
 /** the phone lost its picture, or could not build the high one: from now on it draws no sharper than a small memory may */
 export const noteGpuHurt = () => { hurt = true }
 export const gpuHurt = () => hurt
+/** he chose the full picture by hand: a new try, on this page too and not only at the next opening */
+export const forgetGpuHurt = () => { hurt = false }
 
 export function phoneCityLadder(devicePixelRatio: number, deviceMemory?: number, spared = false): SharpLadder {
   const max = Math.min(devicePixelRatio || 1, spared || (deviceMemory !== undefined && deviceMemory <= 3) ? LOW_MEMORY_DPR : PHONE_CITY_DPR)
