@@ -1,6 +1,6 @@
 """LIFE · Ussishkin — shared Blender helpers: the plan, the bowl frame, a mesh accumulator per atlas, the materials.
 
-The bowl's frame (plan.json): u along the court (E2 -, E1 +), v across it (S1 -, S2 +), y up, metres.
+The bowl's frame (plan.json): u along the court (E2 -, E1 +), v across it (S2 -, S1 +), y up, metres.
 Blender is Z-up, so a bowl point (u, y, v) is Blender (u, -v, y); the glTF exporter turns Blender's Z-up into
 glTF's Y-up as (x, z, -y), which lands back on (u, y, v): the GLB is in the bowl's frame, as the game builds it.
 """
@@ -35,6 +35,56 @@ class Acc:
 
     def poly(self, pts, paint):
         self.face([P(*p) for p in pts], paint)
+
+    def quad_to(self, pts, toward, paint):
+        """a flat face through bowl points, wound so it looks along `toward` (a bowl direction)"""
+        a, b, c = (pts[0], pts[1], pts[2])
+        e, f = [b[i] - a[i] for i in range(3)], [c[i] - a[i] for i in range(3)]
+        n = (e[1] * f[2] - e[2] * f[1], e[2] * f[0] - e[0] * f[2], e[0] * f[1] - e[1] * f[0])
+        self.poly(pts if sum(n[i] * toward[i] for i in range(3)) >= 0 else pts[::-1], paint)
+
+    def wall(self, a, b, y0, y1, paint, inward, off=0.0):
+        """an upright panel from (u,v) a to b between two heights (each a number or a pair for a and b); `inward` is a
+        (u,v) point on the side it is seen from; `off` lifts it off the wall toward that side"""
+        du, dv = b[0] - a[0], b[1] - a[1]
+        L = math.hypot(du, dv)
+        nu, nv = -dv / L, du / L
+        if (inward[0] - a[0]) * nu + (inward[1] - a[1]) * nv < 0:
+            nu, nv = -nu, -nv
+        lo = y0 if isinstance(y0, tuple) else (y0, y0)
+        hi = y1 if isinstance(y1, tuple) else (y1, y1)
+        A, B = (a[0] + nu * off, a[1] + nv * off), (b[0] + nu * off, b[1] + nv * off)
+        self.quad_to([(A[0], lo[0], A[1]), (B[0], lo[1], B[1]), (B[0], hi[1], B[1]), (A[0], hi[0], A[1])], (nu, 0, nv), paint)
+
+    def slab(self, a, b, y0, y1, depth, paint, inward, skip_back=True):
+        """a box standing on the wall a-b, `depth` proud of it toward `inward`"""
+        du, dv = b[0] - a[0], b[1] - a[1]
+        L = math.hypot(du, dv)
+        nu, nv = -dv / L, du / L
+        if (inward[0] - a[0]) * nu + (inward[1] - a[1]) * nv < 0:
+            nu, nv = -nu, -nv
+        c, d = (a[0] + nu * depth, a[1] + nv * depth), (b[0] + nu * depth, b[1] + nv * depth)
+        self.wall(a, b, y0, y1, paint, inward, depth)
+        for p, q, s in ((a, c, -1), (b, d, 1)):
+            self.quad_to([(p[0], y0, p[1]), (q[0], y0, q[1]), (q[0], y1, q[1]), (p[0], y1, p[1])], (s * du, 0, s * dv), paint)
+        for y, s in ((y0, -1), (y1, 1)):
+            self.quad_to([(a[0], y, a[1]), (b[0], y, b[1]), (d[0], y, d[1]), (c[0], y, c[1])], (0, s, 0), paint)
+        if not skip_back:
+            self.wall(a, b, y0, y1, paint, (a[0] - nu, a[1] - nv))
+
+    def cone(self, u, v, y0, y1, r0, r1, paint, n=10, caps=(False, False)):
+        """an upright round body: radius r0 at y0, r1 at y1"""
+        ring = lambda r, y: [(u + r * math.cos(2 * math.pi * k / n), y, v + r * math.sin(2 * math.pi * k / n)) for k in range(n)]
+        a, b = ring(r0, y0), ring(r1, y1)
+        for k in range(n):
+            j = (k + 1) % n
+            m = 2 * math.pi * (k + .5) / n
+            pts = [a[k], a[j], b[j], b[k]] if r1 > 1e-4 else [a[k], a[j], b[k]]
+            self.quad_to(pts, (math.cos(m), 0.01, math.sin(m)), paint)
+        if caps[0]:
+            self.quad_to(a, (0, -1, 0), paint)
+        if caps[1]:
+            self.quad_to(b, (0, 1, 0), paint)
 
     def box(self, u0, u1, y0, y1, v0, v1, paint, skip=()):
         """an axis box in the bowl's frame; `skip` drops faces nobody sees ('-u','+u','-y','+y','-v','+v')"""
@@ -96,24 +146,43 @@ class Acc:
 # Colours are sRGB hex, chosen against the reference stills, none in the yellow band (rule 8 / lib/isYellow.ts).
 PAINT = {
     'floor-slab': ('#5b5552', 'none'),
-    'white-wall': ('#e4e1da', 'joints'),
-    'green-rib': ('#3f5f45', 'ribs'),
+    'white-wall': ('#e8e6e1', 'joints'),
+    'green-rib': ('#47614a', 'ribs'),
     'green-rib-ext': ('#3e7a4c', 'ribs'),
     'green-roof-ext': ('#3c6e48', 'ribs-h'),
     'roof-under': ('#d6d4cf', 'ribs-h'),
-    'purlin': ('#77736f', 'none'),
+    'purlin': ('#6b2a2c', 'none'),
     'concrete-riser': ('#6d6763', 'grain'),
     'concrete-tread': ('#8f8984', 'grain'),
-    'aisle-tread': ('#3d3a3b', 'grain'),
+    'aisle-tread': ('#4b322f', 'grain'),
     'nosing': ('#b2aca3', 'none'),
     'stand-end': ('#a8a29c', 'grain'),
-    'corridor': ('#cfc9c0', 'joints'),
+    'corridor': ('#dcd8d0', 'render'),
+    'corridor-floor': ('#8e2a2d', 'none'),
+    'corridor-skirt': ('#3a3231', 'none'),
+    'aisle-light': ('#b3aca4', 'grain'),
+    'door-blue': ('#1f74a8', 'joints'),
+    'green-dark': ('#34443a', 'ribs'),
+    'pane-lit': ('#aeb2a8', 'none'),
+    'cloth-green': ('#1f8a4c', 'grain'),
+    'tube': ('#f6f8f8', 'none'),
+    'pad-white': ('#e8e6e1', 'none'),
+    'curtain': ('#dfd8d0', 'grain'),
+    'notice': ('#cfdbe4', 'none'),
+    'bin-blue': ('#27508f', 'none'),
+    'pane-grey': ('#7d8580', 'none'),
+    'ad-light': ('#d5d8d8', 'none'),
+    'ad-slate': ('#7f93a8', 'none'),
+    'ad-ink': ('#3d4a5e', 'none'),
+    'pilaster': ('#b5a698', 'render'),
+    'roof-pale-ext': ('#a9b8a6', 'ribs-h'),
+    'shutter': ('#8b8d8c', 'joints'),
     'steel': ('#ececec', 'none'),          # tinted at run time (Hapoel: the hall's red)
     'fixture-dark': ('#2a2b30', 'none'),
     'fixture-grey': ('#8a8a8c', 'none'),
     'door-white': ('#d9d6cf', 'joints'),
     'door-red': ('#a8232d', 'joints'),
-    'pale-render': ('#cbbfb2', 'render'),
+    'pale-render': ('#c9b8a8', 'render'),
     'gable-white': ('#dcd9d2', 'joints'),
     'sign-blue': ('#2d4f9a', 'none'),
     'glass-dark': ('#2a3236', 'none'),

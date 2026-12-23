@@ -1,7 +1,8 @@
 import * as T from 'three'
-import {bowlToWorld, fromLip, HALL, HALL_FIXTURES, HALL_SHELL, hallCentre, rowDepth, rowHeight, SEAT, SEAT_VIEW, seatBowl, standTop, stepAt, type BowlStand, type HallPlan} from '../../hood/places/hall'
+import {aisleRows, bankSpan, bowlToWorld, e2Inside, e2Outside, fromLip, HALL, HALL_FIXTURES, HALL_SHELL, hallCentre, rowDepth, rowHeight, SEAT, SEAT_VIEW, seatBowl, standTop, stepAt, type BowlStand, type HallPlan} from '../../hood/places/hall'
+import {hallSeats, type HallSeat, type SeatPaint} from '../../hood/places/hallSeats'
 import {hallMood, type HallFrame, type HallShot} from '../../hood/places/hallStory'
-import {banner, cloth, printFloor, type HallKit} from './hallPrint'
+import {banner, cloth, courtBoard, printFloor, type HallKit} from './hallPrint'
 import {renderWall} from './hallStreet'
 import {placeProp} from './props'
 import type {HallAsset} from './hallAsset'
@@ -21,13 +22,15 @@ type Shape = 'box' | 'head' | 'pipe' | 'bell' | 'reflector' | 'lens' | 'rim' | '
 const pi = Math.PI
 const Y = new T.Vector3(0,1,0)
 const S = HALL_SHELL, F = HALL_FIXTURES
-/** the roof's underside height across the hall (bowl frame) */
-export const roofY = (v: number) => S.upper + (S.ridge - S.upper) * (1 - Math.min(1, Math.abs(v) / S.upperV))
+/** the roof's underside along the hall (bowl frame): its ridge crosses the court near halfway (A 03:27, D 0:28) */
+export const roofY = (u: number) => S.upper + (S.ridge - S.upper) * (1 - Math.min(1, Math.abs(u - S.ridgeU) / (u > S.ridgeU ? S.endE1 - S.ridgeU : S.ridgeU - S.endE2)))
+/** where a lamp cannot hang: over the pale bank's cut corners */
+const lampHangs = (u: number, v: number) => v > -9 || (u > -11 && u < 9.5)
 
 /** Analytic reflections from the clerestory and the pendant lamps. No second camera, scene render or framebuffer. */
 function varnish(m:T.MeshBasicMaterial,dim:boolean) {
   const wallU = ((S.endE1 - S.endE2) / 2).toFixed(2), wallV = S.upperV.toFixed(2), glow = ((S.clerestory[0] + S.clerestory[1]) / 2).toFixed(2)
-  const lampY = (roofY(7) - F.lamps.drop).toFixed(2), du = (F.lamps.u[1]! - F.lamps.u[0]!).toFixed(2), dv = (F.lamps.v[1]! - F.lamps.v[0]!).toFixed(2)
+  const lampY = F.lamps.y.toFixed(2), du = (F.lamps.u[1]! - F.lamps.u[0]!).toFixed(2), dv = (F.lamps.v[1]! - F.lamps.v[0]!).toFixed(2)
   m.onBeforeCompile=shader=>{
     shader.uniforms.hallDay={value:dim ? 0 : 1}
     shader.vertexShader='varying vec3 vCourt;\n'+shader.vertexShader.replace('#include <begin_vertex>',
@@ -92,8 +95,8 @@ export function hallCamera(cam: T.PerspectiveCamera, plan: HallPlan, shot: HallS
   }
   const shots: Record<Exclude<HallShot, 'bank'>, [V,V,number]> = {
     baseline: [[-14.68,1.52,5.75],[-4.8,2.3,-1.7],63],
-    // from the corridor's way in under E2 (owner, 17.12.2026: the way in is under the basket's stand)
-    door: [[-16.6,1.62,0],[-4,1.3,0],63],
+    // out of the way in under E2 and round the boards' end, by the deep bank (D 0:19, A 00:14-00:17), the whole court opening to his left
+    door: [[-14.95,1.62,8.55],[-3,1.75,-1.6],63],
     chairs: [[-5.7,1.48,-5.64],[-10,1.42,-8.52],62],
     desk: [[4.13,1.87,-7.23],[5.24,.98,-8.43],66],
     shirts: [[5.68,2.38,-6.83],[5.15,1.04,-8.4],64],
@@ -117,7 +120,7 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
   const mix = (colour: string, f: number) => new T.Color(colour).multiplyScalar(f)
   const historic = original && era >= 1998 && era <= 2006
   // the skin's paint for the steel: the hall's own red for Hapoel's years, the club's ink darkened for everyone else
-  const steel = historic ? new T.Color(dim ? "#62232b" : "#ac252f") : mix(ink,.3).lerp(new T.Color('#403c3a'),.31), bright = mix(ink,.56)
+  const steel = historic ? new T.Color(dim ? '#6a232b' : '#b8252d') : mix(ink,.3).lerp(new T.Color('#403c3a'),.31), bright = mix(ink,.56)
   const C = hallCentre(plan)
   group.position.set(C.x,HALL.y,C.z); group.rotation.y = plan.bowl.turn
   let seed = 120780
@@ -170,6 +173,13 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
     building()
   }
 
+  /** a wall between two points (u,v), facing the court */
+  function wall(mat:T.MeshBasicMaterial, a:readonly [number,number], b:readonly [number,number], y0:number, y1:number, off=0, from:readonly [number,number]=[0,0]) {
+    const mu=(a[0]+b[0])/2, mv=(a[1]+b[1])/2, len=Math.hypot(b[0]-a[0],b[1]-a[1])
+    let nu=(b[1]-a[1])/len, nv=-(b[0]-a[0])/len
+    if (nu*(from[0]-mu)+nv*(from[1]-mv)<0) { nu=-nu; nv=-nv }
+    return panel(mat,[mu+nu*off,(y0+y1)/2,mv+nv*off],len,y1-y0,Math.atan2(nu,nv))
+  }
   function building() {
     const lining=material({map:texture(renderWall(122)),color:dim?'#484f61':'#eee7e2'})
     const tin=material({map:texture(cloth(512,256,c=>{
@@ -180,74 +190,69 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
       }
     })),color:dim?'#576074':'#ffffff'})
     const glazing=material({color:frame.night?'#22252e':dim?'#7d8394':'#f4f6f2'})
-    const E2=S.endE2, E1=S.endE1, VU=S.upperV, len=E1-E2, mid=(E1+E2)/2
-    // the floor slab round the print
+    const E2=S.endE2, E1=S.endE1, VU=S.upperV, len=E1-E2, mid=(E1+E2)/2, K=S.cut, IN=S.e2In
     span(E2,E1,-.16,-.02,-VU,VU,'#3a3532')
-    // the long upper walls (green ribs) with the clerestory strip; the end walls white below, green above (A 03:27-03:41)
-    for (const s of [-1,1]) {
-      panel(tin,[mid,(S.clerestory[0])/2,s*(VU-.02)],len,S.clerestory[0],s<0?0:pi)
-      panel(glazing,[mid,(S.clerestory[0]+S.clerestory[1])/2,s*(VU-.03)],len,S.clerestory[1]-S.clerestory[0],s<0?0:pi)
-      panel(tin,[mid,(S.clerestory[1]+S.upper)/2,s*(VU-.02)],len,S.upper-S.clerestory[1],s<0?0:pi)
+    // the hall's true outline: white below, green ribs above, each wall's own bright strip under the roof (A 03:27-03:57)
+    const face = (a:readonly [number,number], b:readonly [number,number], y0:number, white:number, strip:readonly [number,number], lit=true) => {
+      if (white>y0) wall(lining,a,b,y0,white)
+      wall(tin,a,b,Math.max(y0,white),strip[0]); wall(lit?glazing:tin,a,b,strip[0],strip[1]); wall(tin,a,b,strip[1],S.ridge)
     }
-    for (const [u,ry,y0] of [[E1-.02,-pi/2,0],[E2+.02,pi/2,S.corridorTop]] as const) {
-      panel(lining,[u,(y0+S.white)/2,0],2*VU,S.white-y0,ry)
-      panel(tin,[u,(S.white+S.clerestory[0])/2,0],2*VU,S.clerestory[0]-S.white,ry)
-      panel(glazing,[u,(S.clerestory[0]+S.clerestory[1])/2,0],2*VU,S.clerestory[1]-S.clerestory[0],ry)
-      panel(tin,[u,(S.clerestory[1]+S.upper)/2,0],2*VU,S.upper-S.clerestory[1],ry)
+    face([E1,VU],[K.u0,K.v0],0,S.white,S.strip.e1); face([K.u0,K.v0],[K.u1,K.v1],0,S.white,S.strip.s2)
+    face([K.u1,K.v1],IN[3],0,0,S.strip.s2,false); face([E2,VU],[E1,VU],0,0,S.strip.s1)
+    face(IN[3],IN[2],0,S.whiteE2,S.strip.e2); face(IN[2],IN[1],S.corridorTop,S.whiteE2,S.strip.e2); face(IN[1],IN[0],S.corridorTop,S.whiteE2,S.strip.e2)
+    // the corridor behind E2 (owner, 17.12.2026): its inner wall open at the ways in, its ceiling, the tubes
+    const end = plan.bowl.stands.find(b => b.face === 'x0')!, tun = end.tunnel ?? HALL.aisle, back: [number,number] = [S.gable,2]
+    const cuts = [17.4, IN[1][1], IN[2][1], ...end.aisles.flatMap(m => [m+tun, m-tun])].sort((a,b) => b-a)
+    for (let i=1;i<cuts.length;i++) { const a=cuts[i-1]!, b=cuts[i]!, m=(a+b)/2; if (a-b<.01) continue
+      const y0 = end.aisles.some(w => Math.abs(m-w)<tun) ? 2.02 : 0
+      wall(lining,[e2Inside(a),a],[e2Inside(b),b],y0,S.corridorTop,.01,back)
+      const o0=Math.min(e2Outside(a),e2Outside(b)), i1=Math.max(e2Inside(a),e2Inside(b))
+      span(o0,i1,S.corridorTop,S.corridorTop+.08,b,a,'#cfc8ba') }
+    for (const v of [14.8,7.4,3.6,-.4,-4.6,-8.2]) box((e2Outside(v)+e2Inside(v))/2,S.corridorTop-.05,v,.1,.06,1.24,dim?'#77736a':'#f4f8f6')
+    // the roof's underside, both slopes rising to the ridge that crosses the court, on dark red purlins
+    for (const [u0,u1] of [[E2,S.ridgeU],[S.ridgeU,E1]] as const) {
+      const run=u1-u0, rise=roofY(u1)-roofY(u0)
+      box((u0+u1)/2,(roofY(u0)+roofY(u1))/2+.06,0,Math.hypot(run,rise),.1,2*VU,dim?'#55565b':'#d6d1c8',0,0,Math.atan2(rise,run))
     }
-    // the corridor's wall under E2, open at the way in
-    const tun = plan.bowl.stands.find(b => b.face === 'x0')!.tunnel ?? HALL.aisle
-    for (const [a,b] of [[-VU,-tun],[tun,VU]] as const) span(E2-.15,E2,0,S.corridorTop,a,b,'#d9d2c4')
-    // the roof's underside, pale, on darker purlins, both slopes rising to the ridge
-    const pitch = Math.atan2(S.ridge-S.upper,VU), slope = VU/Math.cos(pitch)
-    for (const s of [-1,1]) {
-      box(mid,(S.upper+S.ridge)/2+.06,s*VU/2,len,.1,slope,dim?'#55565b':'#d6d4cf',s*pitch)
-      for (let k=1;k<12;k++) { const v=s*VU*k/12; span(E2,E1,roofY(v)-.2,roofY(v)-.02,v-.05,v+.05,'#77736f') }
+    for (let k=1;k<25;k++) { const u=E2+len*k/25; span(u-.05,u+.05,roofY(u)-.24,roofY(u)-.02,-VU,VU,historic?'#6b2b2c':mix('#77736f',.8)) }
+    // the red portal frames span the hall's length, two of them over the court (A 03:27-03:57, D 0:28)
+    for (const f of S.frames) {
+      for (const [u,s] of [[f.u0,1],[f.u1,-1]] as const) {
+        span(u-.2,u+.2,0,roofY(u)-.3,f.v-.15,f.v+.15,steel)
+        rod([u+s*.1,3,f.v],[u+s*.42,roofY(u)-.4,f.v],.34,steel,true)
+      }
+      for (const [a,b] of [[f.u0,S.ridgeU],[S.ridgeU,f.u1]] as const) for (const dy of [.24,.62]) rod([a,roofY(a)-dy-(a===S.ridgeU?0:.2),f.v],[b,roofY(b)-dy-(b===S.ridgeU?0:.2),f.v],.36,steel,true)
     }
-    // red steel portal frames, the end posts
-    for (const u of S.frames) for (const s of [-1,1]) {
-      const vc=s*(VU-.18)
-      span(u-.14,u+.14,0,S.upper-.3,vc-.16,vc+.16,steel)
-      rod([u,S.upper-.55,vc],[u,S.ridge-.55,0],.4,steel,true)
-    }
-    for (const v of [-VU+.2,-6,6,VU-.2]) { span(E1-.36,E1-.08,0,S.upper,v-.14,v+.14,steel); span(E2+.08,E2+.36,S.corridorTop,S.upper,v-.14,v+.14,steel) }
-    // terraces: risers and treads with each bank's own pitch, the aisles darker, the S2 landing, the red diagonal ends
+    span(-11.4,.9,7.02,7.55,-21,-20.82,steel)   // the band behind S2's top row (A 03:31)
     for (const st of plan.bowl.stands) terrace(st)
-    // courtside: S2's divided transparent screen (C 13:00, 14:00, 20:30), S1's and E2's boards' frames
-    const sc = F.screenS2, n = Math.round((sc.u1-sc.u0)/sc.panel)
-    panel(glass,[(sc.u0+sc.u1)/2,(sc.h+.12)/2,sc.v],sc.u1-sc.u0,sc.h-.12,0)
-    for (let i=0;i<=n;i++) span(sc.u0+(sc.u1-sc.u0)*i/n-.03,sc.u0+(sc.u1-sc.u0)*i/n+.03,0,sc.h+.05,sc.v-.03,sc.v+.03,steel)
-    span(sc.u0,sc.u1,sc.h,sc.h+.06,sc.v-.04,sc.v+.04,steel)
-    // the baskets' frames: E1 off the wall on a post and arms, E2 hung from the roof steel (traced separately)
+    // S2's low red wall and the divided glass on it, open at its stairs (A 03:29-03:33, C 13:00)
+    { const sc=F.screenS2, far=plan.bowl.stands.find(b => b.id==='far')!, g=HALL.aisle, ed=[sc.u0,...[...far.aisles].sort((a,b)=>a-b).flatMap(m=>[m-g,m+g]),sc.u1]
+      for (let i=0;i<ed.length;i+=2) { const a=ed[i]!, b=ed[i+1]!, n=Math.max(1,Math.round((b-a)/sc.panel))
+        span(a,b,0,.62,sc.v-.1,sc.v,steel); panel(glass,[(a+b)/2,(.62+sc.h)/2,sc.v-.045],b-a,sc.h-.62,0); span(a,b,sc.h,sc.h+.05,sc.v-.08,sc.v-.01,steel)
+        for (let k=0;k<=n;k++) { const u=a+(b-a)*k/n; span(u-.025,u+.025,.62,sc.h,sc.v-.07,sc.v-.02,steel) } }
+      const d=F.desk; span(d.u0,d.u1,.06,d.h,d.v0,d.v1,steel); span(3.2,3.75,0,.97,-9.35,-8.85,steel) }
+    // the baskets: E1's off the wall on red arms over a padded post, E2's off the frame's column on white arms (A 03:41, 03:55)
     const bd = F.board
     for (const rim of F.rims) {
-      const s = rim.u>0?1:-1, x = rim.u+s*.375
+      const s = rim.u>0?1:-1, x = rim.u+s*.375, post = rim.mount==='wall' ? E1-.3 : S.frames[2].u0+.15, arm = rim.mount==='wall' ? steel : bone
       panel(glass,[x,bd.bottom+bd.h/2,0],bd.w,bd.h,-s*pi/2)
-      if (rim.mount==='wall') {
-        const post=E1-.55
-        span(post-.14,post+.14,0,4.7,-.16,.16,steel)
-        for (const v of [-.5,.5]) { rod([post,3.1,v],[x,3.1,v],.09,steel,true); rod([post,4.55,v],[x,3.75,v],.09,steel,true) }
-      } else {
-        const top=roofY(0)-.6
-        for (const v of [-.55,.55]) { rod([x,bd.bottom+bd.h+.2,v],[x-1.9,top,v],.11,steel,true); rod([x,bd.bottom+.1,v],[x-1.9,top,v],.09,steel,true); rod([x,bd.bottom+.1,v],[F.boardsE2.u-.3,0,v*2.2],.09,steel,true) }
-      }
+      if (rim.mount==='wall') { span(post-.32,post+.1,0,2.3,-.3,.3,'#e9e6de'); span(post-.15,post+.1,0,roofY(post)-.3,-.14,.14,steel) }
+      for (const v of [-.55,.55]) { rod([post,3.15,v*.4],[x,3.15,v],.09,arm,true); rod([post,4.5,v*.4],[x,3.8,v],.09,arm,true) }
       for (const [w,h,bottom] of [[bd.w,bd.h,bd.bottom],[.59,.45,bd.bottom+.09]] as const) for (const d of [-1,1]) {
-        box(x,bottom+h/2,d*w/2,.055,h,.049,bright); box(x,bottom+h*(d+1)/2,0,.055,.049,w,bone)
+        box(x,bottom+h/2,d*w/2,.055,h,.049,bone); box(x,bottom+h*(d+1)/2,0,.055,.049,w,bone)
       }
     }
-    // the lamps' housings and the clocks' boxes
-    for (const u of F.lamps.u) for (const v of F.lamps.v) {
-      const y=roofY(v)-F.lamps.drop
-      rod([u,y+.3,v],[u,roofY(v)-.15,v],.035,metal)
-      add('reflector',[u,y+.17,v],[.76,.31,.76],'#928d82')
+    for (const u of F.lamps.u) for (const v of F.lamps.v) if (lampHangs(u,v)) {
+      rod([u,F.lamps.y+.4,v],[u,roofY(u)-.1,v],.035,metal)
+      add('reflector',[u,F.lamps.y+.2,v],[.5,.36,.5],'#928d82')
     }
-    span(F.clock.u-F.clock.w/2,F.clock.u+F.clock.w/2,F.clock.y-F.clock.h/2,F.clock.y+F.clock.h/2,-F.clock.w/2,F.clock.w/2,metal)
-    for (const s of [-1,1]) rod([s*1.52,F.clock.y+F.clock.h/2,0],[s*1.52,roofY(0)-.2,0],.044,metal)
-    span(F.boardB.u-F.boardB.w/2,F.boardB.u+F.boardB.w/2,F.boardB.y-F.boardB.h/2,F.boardB.y+F.boardB.h/2,F.boardB.v-.35,F.boardB.v+.05,metal)
-    for (const du of [-1,1]) rod([F.boardB.u+du*F.boardB.w*.35,F.boardB.y+F.boardB.h/2,F.boardB.v-.15],[F.boardB.u+du*F.boardB.w*.35,roofY(F.boardB.v)-.2,F.boardB.v-.15],.05,metal)
-    span(F.boardE1.u-.2,E1,F.boardE1.y-F.boardE1.h/2,F.boardE1.y+F.boardE1.h/2,F.boardE1.v-F.boardE1.w/2,F.boardE1.v+F.boardE1.w/2,metal)
-    // E1's white doors (A 03:37-03:41)
-    for (const v of [-10.6,10.2]) span(E1-.06,E1,0,2.35,v-.9,v+.9,'#d9d6cf')
+    const b1=F.boardE1; span(b1.u-.16,E1,b1.y-b1.h/2,b1.y+b1.h/2,b1.v-b1.w/2,b1.v+b1.w/2,metal)
+    // E1's white double door and the blue ones beside the big panel (A 03:39-03:41)
+    span(E1-.06,E1,0,2.75,-4.1,-1.4,'#d9d6cf'); span(E1-.08,E1,0,2.75,-2.78,-2.72,'#8d8f92')
+    span(E1-.06,E1,0,2.5,6.5,8.8,historic?'#2c6da5':mix('#7d8288',1)); span(E1-.08,E1,0,2.5,7.62,7.68,bone)
+    span(E1-.05,E1,2.7,4.26,1.3,3.5,'#2b2c31')
+    // the low boards' frame in front of S1
+    const b=F.boardsS1; span(b.u0,b.u1,.02,b.h,b.v-.02,b.v+.08,'#8d8f92')
   }
 
   /** the bank's own frame: a along it, d from the lip toward the back; returns a bowl point */
@@ -256,27 +261,34 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
     return (a:number,y:number,d:number):V => st.face==='x0' ? [lipU-d,y,a] : [a,y,st.face==='z' ? lipV-d : lipV+d]
   }
   function terrace(st: BowlStand) {
-    const at = bankAt(st), axis = st.face==='x0' ? pi/2 : 0, end = st.face==='x0'
-    const a0 = end ? st.v0 : st.u0, a1 = end ? st.v1 : st.u1
-    const spans: [number,number][] = st.tunnel ? [[a0,st.aisles[0]!-st.tunnel],[st.aisles[0]!+st.tunnel,a1]] : [[a0,a1]]
+    const at = bankAt(st), axis = st.face==='x0' ? pi/2 : 0, end = st.face==='x0', tun = st.tunnel
+    const slab = (a:number,b:number,y0:number,y1:number,d0:number,d1:number,col:T.ColorRepresentation) => { if (b-a>.01) box(...at((a+b)/2,(y0+y1)/2,(d0+d1)/2),b-a,y1-y0,d1-d0,col,0,axis) }
+    // E2 stands on a platform: solid between its ways in, open under the seats in them
+    const ways: [number,number,number][] = []
+    if (tun) { let a=st.v0; for (const m of [...st.aisles].sort((x,y)=>x-y)) { ways.push([a,m-tun,0],[m-tun,m+tun,1.95]); a=m+tun } ways.push([a,st.v1,0]) }
     let prevD = 0, prevH = 0
     for (let r=0;r<st.rows;r++) {
-      const h=rowHeight(st,r), d=rowDepth(st,r), d0=d-st.tread
-      for (const [b0,b1] of spans) {
-        const am=(b0+b1)/2, w=b1-b0
-        if (st.landing && r===st.landing.after) box(...at(am,prevH/2,(prevD+d0)/2),end?d0-prevD:w,prevH,end?w:d0-prevD,'#8f8984',0,axis)
-        box(...at(am,h/2,(d0+d)/2),end?st.tread:w,h,end?w:st.tread,r%2?'#6d6763':'#78716c',0,axis)
-        box(...at(am,h+.003,d0+.03),end?.06:w,.012,end?w:.06,'#b2aca3',0,axis)
-      }
-      if (!st.tunnel) for (const m of st.aisles) box(...at(m,h+.006,(d0+d)/2),end?st.tread:HALL.aisle*2,.012,end?HALL.aisle*2:st.tread,'#3d3a3b',0,axis)
+      const h=rowHeight(st,r), d=rowDepth(st,r), d0=d-st.tread, [s0,b1]=bankSpan(st,(d0+d)/2), b0=st.from?st.from[r]!:s0
+      if (st.landing && r===st.landing.after) slab(b0,b1,0,prevH,prevD,d0,'#8f8984')
+      if (tun) for (const [a,b,y0] of ways) slab(Math.max(a,b0),Math.min(b,b1),y0,h,d0,d,r%2?'#6d6763':'#78716c')
+      else slab(b0,b1,0,h,d0,d,r%2?'#6d6763':'#78716c')
+      slab(b0,b1,h-.003,h+.009,d0,d0+.06,'#b2aca3')
+      if (!tun) for (const m of st.aisles) if (r<aisleRows(st,m)) { slab(m-HALL.aisle,m+HALL.aisle,h,h+.012,d0,d,st.id==='far'?'#a9a49b':'#3d3a3b')
+        if (r>0) slab(m-HALL.aisle,m+HALL.aisle,prevH,(prevH+h)/2,d0-st.tread/2,d0,st.id==='far'?'#a9a49b':'#3d3a3b') }
       prevD=d; prevH=h
     }
-    // the broad red diagonal on each end (A 03:27, 03:41, 03:51)
-    const top=standTop(st), depth=rowDepth(st,st.rows-1)
-    for (const a of [a0,a1]) rod(at(a,.55,0),at(a,top+.55,depth),.36,steel,true)
-    if (st.landing) { const ld=st.landing.after*st.tread+.05, lh=st.landing.after*st.rise
-      for (const [b0,b1] of spans) rod(at(b0,lh+.95,ld),at(b1,lh+.95,ld),.05,steel,true) }
-    if (st.id==='far') rod(at(a0,.45,-.06),at(a1,.45,-.06),.9,steel,true)  // S2's low red front wall (A 03:29)
+    const depth=rowDepth(st,st.rows-1), top=standTop(st)
+    if (tun) { // the platform's rail, the red frames of the ways in
+      const h=rowHeight(st,0); rod(at(st.v0,h+.75,.05),at(st.v1,h+.75,.05),.05,steel,true)
+      for (let k=0;k<14;k++) { const a=st.v0+(st.v1-st.v0)*k/13; rod(at(a,h,.05),at(a,h+.75,.05),.04,steel,true) }
+      for (const m of st.aisles) for (const s of [-1,1]) slab(m+s*tun-.06,m+s*tun+.06,0,2,-.05,.06,steel)
+      return
+    }
+    // the broad red parapet up each slanting end (A 03:27, 03:41, 03:51)
+    for (const e of [0,1] as const) rod(at(bankSpan(st,0)[e],.6,0),at(bankSpan(st,depth)[e],top+.45,depth),.3,steel,true)
+    if (st.landing) { const ld=st.landing.after*st.tread+.05, lh=(st.base??0)+st.landing.after*st.rise, [a,b]=bankSpan(st,ld), g=HALL.aisle
+      const ed=[a,...[...st.aisles].sort((x,y)=>x-y).flatMap(m=>[m-g,m+g]),b]
+      for (let i=0;i<ed.length;i+=2) rod(at(ed[i]!,lh+.8,ld),at(ed[i+1]!,lh+.8,ld),.05,steel,true) }
   }
 
   /* ================= THE SKIN (always: the club's seats, floor, boards, flags; the crowd; the clocks' faces) ================= */
@@ -299,14 +311,18 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
   // lit lenses under the lamps (the housings are the building's)
   const glow=keep(new T.SpriteMaterial({map:halo,blending:T.AdditiveBlending,transparent:true,opacity:dim?.42:.66,depthWrite:false,fog:false}))
   F.lamps.u.forEach((u,i) => F.lamps.v.forEach((v,j) => {
-    const y=roofY(v)-F.lamps.drop, lit=!dim || ((i+j)%2===0)
-    add('lens',[u,y,v],[.79,.055,.79],'#514f4a')
-    add('lens',[u,y-.044,v],[.695,.055,.695],lit?'#fffef3':'#777774')
-    if(lit && !lite){ const flare=new T.Sprite(glow); flare.position.set(u,y-.09,v); flare.scale.set(1.86,1.86,1); group.add(flare) }
+    if (!lampHangs(u,v)) return
+    const y=F.lamps.y, lit=!dim || ((i+j)%2===0)
+    add('lens',[u,y-.01,v],[.46,.04,.46],lit?'#fffef3':'#777774')
+    if(lit && !lite){ const flare=new T.Sprite(glow); flare.position.set(u,y-.09,v); flare.scale.set(1.5,1.5,1); group.add(flare) }
   }))
-  const word = (title:string,inv=false)=>material({map:texture(banner(kit,title,inv,rnd)),side:T.DoubleSide})
-  const name=word(kit.name.toUpperCase()), mono=word(kit.initials.split('').join('   '),true)
-  const place=original && era>=1980 && era<=2006 ? word('USSISHKIN',true) : mono
+  const sheen = dim ? '#747c92' : '#ffffff'
+  const word = (title:string,inv=false)=>material({color:sheen,map:texture(banner(kit,title,inv,rnd)),side:T.DoubleSide})
+  const name=word(kit.name.toUpperCase())
+  // a painted board: grey letters on white, no folds (the long board over E2, B 00:00) and the club's mark in its own ink
+  const painted = (text:string,col:string,w:number,h:number,field='#efebe2')=>material({color:sheen,map:texture(cloth(w,h,c=>{ c.fillStyle=field;c.fillRect(0,0,w,h)
+    c.fillStyle=col;c.textAlign='center';c.textBaseline='middle';c.font='900 '+Math.round(h*.62)+'px Arial';c.fillText(text,w/2,h*.54,w*.9) }))})
+  const place=painted(original && era>=1980 && era<=2006 ? 'USSISHKIN' : kit.name.toUpperCase(),'#77797d',1024,144), mark=painted(kit.initials,ink,512,160), inverse=painted(kit.name.toUpperCase(),paper,1024,128,ink)
   // An unplayed clock (no invented match result).
   const board = material({map:texture(cloth(768,304,c=>{
     c.fillStyle='#141617';c.fillRect(0,0,768,304)
@@ -325,36 +341,49 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
     c.font='bold 63px monospace';c.fillText(era<2000?'20:00':'10:00',384,166)
     for (const x of [128,640]) for(let i=-2;i<=2;i++){c.beginPath();c.arc(x+i*29,271,6,0,pi*2);c.fill()}
   }))})
-  // the square clock over the centre circle (owner, 17.12.2026), read from every bank; B's red-digit board over S2; E1's wall board
-  const cw = F.clock.w/2+.002
-  for (const s of [-1,1]) { panel(board,[F.clock.u,F.clock.y,s*cw],F.clock.w-.1,F.clock.h-.12,s>0?0:pi); panel(board,[F.clock.u+s*cw,F.clock.y,0],F.clock.w-.1,F.clock.h-.12,s*pi/2) }
-  panel(board,[F.boardB.u,F.boardB.y,F.boardB.v+.06],F.boardB.w-.12,F.boardB.h-.12,0)
-  panel(board,[F.boardE1.u-.21,F.boardE1.y,F.boardE1.v],F.boardE1.w-.1,F.boardE1.h-.1,-pi/2)
-  // E1 (A 03:37-03:41): the big panel beside the basket and the blue panels beyond it, the flags high on the green wall;
-  // the hall's name or the club's monogram where the sponsors were. Same planes and colours, no brand on them.
-  const E1 = S.endE1 - .03
-  panel(place,[E1,1.58,-1.2],4.22,1.62,-pi/2)
-  for (const s of [-1,1]) panel(mono,[E1,S.white+.75,s*4.2],3.03,1.07,-pi/2)
-  if (historic) {
-    box(E1,1.45,3.8,.04,1.9,3.6,'#c0222c'); box(E1-.01,1.45,3.8,.03,.86,2.3,'#f3efe6'); box(E1-.02,1.45,3.8,.03,.6,1.9,'#c0222c')
-    for (const z of [6.2,7.45]) box(E1,1.45,z,.04,1.9,1.15,'#2f6db0')
-    for (const z of [-9.5,10.5]) { box(E1-.01,S.white+1.3,z,.02,1.25,1.3,'#f6f6f4'); for (const dy of [-.45,.45]) box(E1-.02,S.white+1.3+dy,z,.02,.13,1.3,'#1d4fa0') }
-  }
-  // the courtside boards: S1's low boards (A 03:45-03:51: the club's own words), E2's alternating panels (A 03:55)
-  { const b = F.boardsS1, n = Math.ceil((b.u1-b.u0)/4.6), w=(b.u1-b.u0)/n
-    for (let j=0;j<n;j++) { const u=b.u0+w*(j+.5); if (historic || (packed && j%2===0)) panel(j%2?name:mono,[u,b.h/2,b.v-.07],w-.06,b.h-.1,pi); else box(u,b.h/2,b.v-.06,w-.06,b.h-.08,.04,j%3===0?bright:'#d8cfc0') } }
-  { const b = F.boardsE2, n = 6, w = (b.v1-b.v0)/n
-    for (let j=0;j<n;j++) { const v=b.v0+w*(j+.5); if (Math.abs(v)<1.1) continue
-      if (historic) box(b.u+.09,b.h/2,v,.04,b.h-.06,w-.06,j%2?'#2f6db0':'#f3efe6'); else panel(j%2?name:mono,[b.u+.1,b.h/2,v],w-.06,b.h-.1,pi/2) } }
-  // banners high on the long walls (A 00:45: red banners on the green ribs), above the banks' top rows
-  for (const s of [-1,1]) for (const u of [-10.5,8.5]) {
-    const y = S.clerestory[0]-.75
-    rod([u-2,y+.6,s*(S.upperV-.1)],[u+2,y+.6,s*(S.upperV-.1)],.038,metal)
-    panel(packed||historic?name:mono,[u,y,s*(S.upperV-.12)],3.84,1.14,s<0?0:pi)
-  }
+  // the four-sided board over the centre circle (owner, 17.12.2026; B 00:00, C 12:30): a pale strip over red digits, lowered
+  // for a match, wound up under the roof when the hall is empty (A 01:37); and the two white cloths under the middle frame
+  { const q=F.scoreboard, y=packed?q.match:q.idle, w=q.w/2
+    const face4=material({color:sheen,map:texture(cloth(620,424,c=>{
+      c.fillStyle='#17181c';c.fillRect(0,0,620,424);c.fillStyle='#e9e4da';c.fillRect(0,0,620,70)
+      c.fillStyle=ink;c.font='900 50px Arial';c.textAlign='center';c.fillText(kit.initials,310,53,560)
+      c.fillStyle=packed?'#ff3b30':'#3a2527';c.shadowColor=packed?'#ff3b30':'#241d1c';c.shadowBlur=9
+      c.font='bold 76px monospace';c.fillText(era<2000?'20:00':'10:00',310,156)
+      c.font='bold 112px monospace';c.fillText('00',140,280);c.fillText('00',480,280);c.font='bold 70px monospace';c.fillText('1',310,272)
+      for (const x of [140,480]) for(let i=-2;i<=2;i++){c.beginPath();c.arc(x+i*34,350,8,0,pi*2);c.fill()}
+    }))})
+    box(q.u,y,0,q.w,q.h,q.w,'#1c1d21')
+    for (const s of [-1,1]) {
+      panel(face4,[q.u,y,s*(w+.004)],q.w-.03,q.h-.03,s>0?0:pi); panel(face4,[q.u+s*(w+.004),y,0],q.w-.03,q.h-.03,s*pi/2)
+      rod([q.u+s*w*.8,y+q.h/2,0],[q.u+s*w*.8,roofY(q.u)-.7,0],.05,metal)
+    }
+    const dy=packed?F.clothY.match:0, white=historic?'#efe9de':paper
+    for (const b of F.cloths) { span(b.u0,b.u1,F.clothY.bottom+dy,F.clothY.top+dy,-.012,.012,white)
+      for (const s of [-1,1]) if (dy) rod([s<0?b.u0:b.u1,F.clothY.top+dy,0],[s<0?b.u0:b.u1,F.clothY.top+.4,0],.015,metal) } }
+  panel(board,[F.boardE1.u-.17,F.boardE1.y,F.boardE1.v],F.boardE1.w-.1,F.boardE1.h-.1,-pi/2)
+  // E1, thing by thing (A 03:37-03:43): the big panel beside the basket, the one above it, the flags high on the green wall,
+  // the long banner by the deep bank. The planes and the club's two colours; no sponsor's mark on any of them.
+  { const E=S.endE1, on=(v0:number,v1:number,y0:number,y1:number,d:number,col:T.ColorRepresentation)=>span(E-d,E-d+.03,y0,y1,v0,v1,col)
+    on(.43,6.1,.09,2.6,.07,ink); on(1.6,4.9,.8,2.2,.08,paper); on(1.85,4.65,.95,2.05,.09,ink); on(3.9,6,2.9,4.46,.07,ink); on(6.8,7.6,4.6,7.3,.06,paper)
+    panel(mark,[E-.1,1.5,3.25],2.6,.82,-pi/2)
+    for (const [a,b,y0,y1] of [[-3.9,-2.5,4.85,6.85],[-6.7,-5.3,6.3,8]] as const) { on(a,b,y0,y1,.31,paper); on(a+.15,a+.33,y0,y1,.32,ink); on(b-.33,b-.15,y0,y1,.32,ink) } }
+  // the courtside boards. S1: white panels between two rails, the club's own words on them (A 03:47)
+  { const b = F.boardsS1, n = 12, w=(b.u1-b.u0)/n, sheet=material({color:sheen,map:texture(courtBoard(kit,historic))})
+    for (let j=0;j<n;j++) panel(sheet,[b.u0+w*(j+.5),b.h/2,b.v-.035],w-.03,b.h-.05,pi) }
+  // E2: four tall boards, coloured and pale in turn (A 03:55, A 01:37)
+  { const b = F.boardsE2, w = (b.v1-b.v0)/b.panels, blue = historic ? '#2a5f9e' : ink
+    for (let j=0;j<b.panels;j++) { const v=b.v1-w*(j+.5), odd=j%2===1, field=odd?'#f1efea':blue
+      span(b.u,b.u+.06,.02,b.h,v-w/2+.015,v+w/2-.015,field); span(b.u+.05,b.u+.066,.02,.3,v-w/2+.015,v+w/2-.015,odd?blue:'#f1efea')
+      if (!historic) panel(odd?mark:inverse,[b.u+.07,.86,v],w*(odd?.42:.86),odd?w*.13:w*.108,pi/2) } }
+  // S2's side: the long boards on red legs on either hand (A 03:29, 03:35)
+  if (frame.shot !== 'chairs') span(-11.6,-5.7,.7,1.4,-9.4,-9.36,'#eeece6')
+  if (frame.shot !== 'desk' && frame.shot !== 'shirts') span(4.7,10.6,.47,1.3,-9.4,-9.36,'#eeece6')
+  // the hall's name or the club's along E2's long board and high behind the deep bank (B 00:00, A 03:47)
+  { const y=(F.boardWall.y0+F.boardWall.y1)/2, h=F.boardWall.y1-F.boardWall.y0-.08, w=h*7
+    for (const v of [9.8,2,-5]) { const i=v>6?0:1, a=S.e2In[i]!, b=S.e2In[i+1]!, ry=Math.atan2(a[1]-b[1],b[0]-a[0]); panel(place,[e2Inside(v)+.08,y,v],w,h,ry) }
+    panel(name,[3.65,8.05,S.upperV-.1],4.6,.58,pi) }
   // the corridor behind E2 (owner, 17.12.2026): the burger-and-beer kiosk by S2's way in, the toilets by S1's
   { const k = plan.bowl.kiosk, wc = plan.bowl.toilets
-    for (const v of [-9, -3, 3, 9]) box(S.gable+.4, S.corridorTop-.1, v, .06, .05, 1.2, dim ? '#77736a' : '#f4f8f6')
     const ku = (k.u0 + k.u1) / 2, kv = (k.v0 + k.v1) / 2, kw = k.v1 - k.v0
     box(ku, .55, kv, k.u1 - k.u0, 1.1, kw, '#7a2a2a'); box(ku + .05, 1.12, kv, k.u1 - k.u0 + .18, .05, kw + .1, '#c9c2b4')
     box(k.u0 + .05, 1.7, kv, .08, 1.2, kw, '#3a3a3e'); box(k.u0 + .1, 1.7, kv - kw * .2, .02, .5, .5, '#e6eef0')
@@ -378,38 +407,29 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
   // the supporters round the seat the lens is in (in front of it: toward −u and −v), nearest first, become real bodies
   const spots: StandSpot[] = [], nearCap = (lite ? STAND_TIERS.lite : STAND_TIERS.desk), nearN = nearCap.full + nearCap.lod
   const nearOf = (st: BowlStand, a: number, y: number, d: number) => st.id === SEAT.stand && a < sb.u + 1.2 && st.v0 + d < sb.v + 1.2 ? Math.hypot(a - sb.u, y - sb.y, st.v0 + d - sb.v) : Infinity
-  const wanted = new Set<string>()
-  if (packed) {
-    const all: {k: string; d: number}[] = []
-    for (const st of plan.bowl.stands) { if (st.id !== SEAT.stand) continue
-      for (let r=0;r<st.rows-1;r++) { const y=rowHeight(st,r), d=rowDepth(st,r)-st.tread*.55
-        for (let a=st.u0+.35;a<st.u1-.3;a+=.5) { const dd = nearOf(st,a,y,d); if (dd < 9) all.push({k: st.id+':'+r+':'+a.toFixed(2), d: dd}) } } }
-    all.sort((x,y) => x.d - y.d).slice(0, Math.round(nearN * 1.25)).forEach(x => wanted.add(x.k))
-  }
+  // every shell where it stood (hallSeats.ts), in the club's colours; the lettering belongs to Hapoel's own years
+  const seats = hallSeats(plan.bowl.stands), bankOf = new Map(plan.bowl.stands.map(s => [s.id, s]))
+  const shell: Record<SeatPaint, string> = historic ? {a:'#cf2b33',b:'#6b6d72',letter:'#2f66a0',pale:'#d6d0bd',dark:'#26272d',end:'#c4262f'}
+    : {a:'#'+new T.Color(ink).getHexString(),b:'#6b6d72',letter:'',pale:'#d6d4cd',dark:'#26272d',end:'#'+new T.Color(ink).getHexString()}
+  const wanted = new Set<HallSeat>()
+  if (packed) seats.map(s => ({s, d: nearOf(bankOf.get(s.stand)!, s.a, s.y, s.d)})).filter(x => x.d < 9).sort((x,y) => x.d - y.d)
+    .slice(0, Math.round(nearN * 1.25)).forEach(x => wanted.add(x.s))
   for (const st of plan.bowl.stands) {
     const at = bankAt(st), end = st.face==='x0', axis = end ? pi/2 : st.face==='near' ? pi : 0
-    const a0 = end ? st.v0 : st.u0, a1 = end ? st.v1 : st.u1
-    const blocked = (a:number) => st.tunnel ? Math.abs(a-st.aisles[0]!)<st.tunnel+.25 : st.aisles.some(m => Math.abs(a-m)<HALL.aisle+.25)
-    for (let r=0;r<st.rows-(end?0:1);r++) {
-      const y=rowHeight(st,r), d=rowDepth(st,r)-st.tread*.55
-      let k=0
-      for (let a=a0+.35;a<a1-.3;a+=.5,k++) {
-        if (blocked(a)) continue
-        let colour: string
-        if (era < 1998) colour = '#766253'
-        else if (st.id==='near') colour = historic ? (((k+r)%6)<2 ? '#244d91' : (k+r)%2 ? '#b92532' : '#6f7178') : ((k+2*r)%5<2 ? '#242e3b' : ink)
-        else if (st.id==='far') colour = (r>=7 && a>-12 && a<-2) ? '#2b2c31' : '#e2dac7'
-        else colour = historic ? '#b92532' : ink
-        const tone=mix(colour,.49+rnd()*.44)
-        add(lite||packed?'box':'seat',at(a,y+.365,d+.205),[.441,.367,.067],tone,new T.Quaternion().setFromEuler(new T.Euler(-.15,axis,0,'YXZ')))
-        box(...at(a,y+.19,d),.438,.08,.4,tone,0,axis)
-        if(!lite && !packed) box(...at(a,y+.503,d+.18),.245,.016,.026,'#a19387',0,axis)
-        if(!packed || rnd() < (end?.76:lite?.27:.077)) continue
+    for (const seat of seats) { if (seat.stand !== st.id) continue
+      { const {row:r,a,y,d} = seat, k = Math.floor(a*9)
+        const colour = era < 1998 ? '#766253' : shell[seat.paint] || shell[(k+r)%2 ? 'a' : 'b']
+        const tone=mix(colour,.82+rnd()*.26)
+        // a low rounded shell on its pan (A 03:47): the back leans away and stops under the next row's feet
+        add(lite||packed?'box':'seat',at(a,y+.575,d+.22),[.33,.35,.06],tone,new T.Quaternion().setFromEuler(new T.Euler(-.12,axis,0,'YXZ')))
+        box(...at(a,y+.4,d-.02),.35,.06,.38,tone,0,axis)
+        if(!packed || rnd() < (end?.6:st.id==='far'?.34:lite?.24:.077)) continue
         // keep the supporter's seat and its sightline clear (B 00:00)
-        if (st.id===SEAT.stand && Math.abs(a-sb.u)<1.6 && Math.abs(fromLip(st,a,st.face==='near'?st.v0+d:st.v1-d)-fromLip(st,sb.u,sb.v))<1.4) continue
-        const beat=1+(Math.floor((a+20)/2)+r)%3
-        const seated=st.id!=='near' || end
-        const near = !seated && wanted.has(st.id+':'+r+':'+a.toFixed(2)) && spots.length < nearN
+        if (st.id===SEAT.stand && Math.abs(a-sb.u)<1.6 && Math.abs(st.v0+d-sb.v)<1.4) continue
+        const beat=1+(Math.floor((a+24)/2)+r)%3
+        // B 00:00 looks over the heads in front of him: the rows below him sit, and nobody close raises a hand or a card
+        const ahead=nearOf(st,a,y,d), seated=st.id!=='near' || ahead<9
+        const near = st.id===SEAT.stand && wanted.has(seat) && spots.length < nearN
         parts=groups[near ? beat+3 : beat]!
         const tall=.84+rnd()*.23, y0=y+(seated?-.36:r===0?-.09:0)
         const light=.61+rnd()*.47
@@ -422,8 +442,8 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
         if (!lite) add('head',at(a,shoulder-.044,d+lean-.12),[.452,.23,.327],shirt)
         add('head',at(a,shoulder+.23,d+lean-.16),[.251,.32,.27],face)
         add('head',at(a,shoulder+.32,d+lean-.144),[.264,.205,.28],shade[Math.floor(rnd()*shade.length)]!)
-        const card = !seated && era>1993 && rnd() < .43 && r>0
-        const up = card || (!seated && rnd()>.58)
+        const card = !seated && ahead>10 && era>1993 && rnd() < .43 && r>0
+        const up = card || (!seated && ahead>8 && rnd()>.58)
         const high = shoulder+.6+rnd()*.12
         for(const j of [-1,1]) {
           const hand=at(a+j*(up?.22:.16),up?high:shoulder-.36,d-.3)
@@ -439,14 +459,16 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
     }
   }
 
-  // red/white pennants near the roof line along both banks (A 03:45-03:53; B 00:00), only on a full night
-  if(packed) for (const side of [-1,1]) {
-    const v = side*(S.upperV-3.2), u0 = S.endE2+.4
-    const cord=(i:number):V=>[u0+i*.48,S.clerestory[0]-.2-.35*Math.sin(pi*(i%16)/16),v]
-    for(let j=0;j<74;j++) {
-      const a=cord(j), b=cord(j+1)
-      rod(a,b,.017,metal,true)
-      box(a[0]+.24,a[1]-.2,a[2],.32,.38,.02,j%2?ink:paper,(rnd()-.5)*.4,.14,(b[1]-a[1])*1.9)
+  // the strings of little shirts (B 00:00, A 01:37, D 0:28): two colours in turn on sagging cords; on a match day S1's
+  // string hangs lower and slantwise across the hall
+  const cords = packed ? [F.pennantMatch, ...F.pennants.slice(1)] : F.pennants
+  for (const q of cords) {
+    const a=vec([...q.a]), b=vec([...q.b]), len=a.distanceTo(b), n=Math.floor(len/.6), ry=Math.atan2(-(b.z-a.z),b.x-a.x)
+    const on=(t:number):V=>[a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t-q.sag*4*t*(1-t),a.z+(b.z-a.z)*t]
+    for (let k=0;k<n;k++) {
+      const p0=on(k/n), p1=on((k+1)/n), m=on((k+.36)/n), col=k%2?ink:paper, rz=Math.atan2(p1[1]-p0[1],len/n)
+      rod(p0,p1,.016,'#d8d4cc',true)
+      box(m[0],m[1]-.07,m[2],.42,.13,.012,col,0,ry,rz); box(m[0],m[1]-.23,m[2],.27,.24,.012,col,0,ry,rz)
     }
   }
 
@@ -465,19 +487,20 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
     for(let k=0;k<5;k++) for(let j=0;j<12;j++) for(const d of [-.5,.5])
       rod(net(j+k/2,k),net(j+k/2+d,k+1),.01,bone,true)
   }
-  // The red-framed angled shelter over the team benches in front of S2's screen (C 05:30), white plastic chairs.
-  for(const s of [-1,1]) {
-    const x=-.6+5.6*s, v0=-8.45
-    box(x,.41,v0,5.75,.12,.43,steel)
+  // The two team benches in front of S2 (A 03:31): white plastic chairs; on a match day under a red-framed angled shelter (C 05:30)
+  F.benches.forEach((b,i) => {
+    if (i ? frame.shot==='desk'||frame.shot==='shirts' : frame.shot==='chairs') return
+    const x=b.u, v0=-8.95, half=b.half
     for(let j=-5;j<=5;j++) {
-      box(x+j*.5,.71,v0-.23,.47,.51,.072,bone,-.125)
-      box(x+j*.5,.49,v0+.05,.47,.083,.46,bone)
-      if(j%2===0) box(x+j*.5,.21,v0,.075,.42,.26,metal)
+      const u=x+j*(half*2-.5)/10
+      box(u,.68,v0-.23,.44,.46,.06,bone,-.125); box(u,.45,v0+.03,.44,.06,.44,bone)
+      for (const k of [-.18,.18]) box(u+k,.22,v0+.18,.04,.44,.04,bone)
     }
-    for (const j of [-3,-1,1,3]) { rod([x+j,0,v0-.37],[x+j,2.22,v0-.37],.049,bright); rod([x+j,2.22,v0-.37],[x+j,2.01,v0+.82],.049,bright) }
-    panel(glass,[x,2.116,v0+.23],6,1.22,0,-1.397)
-    box(x,2.01,v0+.82,6.1,.062,.047,bright)
-  }
+    if (!packed) return
+    for (const j of [-1,0,1]) { rod([x+j*half,0,v0-.37],[x+j*half,2.22,v0-.37],.049,steel); rod([x+j*half,2.22,v0-.37],[x+j*half,2.01,v0+.7],.049,steel) }
+    panel(glass,[x,2.116,v0+.17],half*2,1.1,0,-1.38)
+    box(x,2.01,v0+.7,half*2+.1,.062,.047,steel)
+  })
   if (frame.shot==='chairs'||frame.shot==='shirts'||frame.shot==='desk') {
     for(let i=0;i<6;i++) for(let j=0;j<(i%3===0?1:5);j++) {
       const x=-7.65-i*.65,h=.46+j*.126,z=-8.24+j*.045
@@ -585,7 +608,7 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
     players.forEach(([x,z],i)=>shadows.setMatrixAt(i,new T.Matrix4().makeRotationX(-pi/2).scale(new T.Vector3(1.37,1.02,1)).setPosition(x,.035,z)))
     group.add(shadows)
   }
-  for(const x of [-6.2,5.0]) panel(contact,[x,.034,-8.45],9,2,0,-pi/2)
+  for(const b of F.benches) panel(contact,[b.u,.034,-8.95],7,1.6,0,-pi/2)
   if (frame.shot==='chairs'||frame.shot==='shirts'||frame.shot==='desk') {
     for(let i=0;i<6;i++)panel(contact,[-7.65-i*.65,.024,-8.24],1.55,1.62,0,-pi/2)
     panel(contact,[5.1,.024,-8.35],6,2.4,0,-pi/2)

@@ -63,7 +63,19 @@ for (const a of ATLASES) {
   const base = await img.png().toBuffer()
   for (const t of tiers) {
     const name = `${a}-color-${t}.webp`
-    await sharp(base).resize(t, t, {kernel: 'lanczos3'}).webp({quality: t >= 1024 ? 82 : 78, effort: 6}).toFile(join(out, name))
+    // resizing and the codec can push a texel back into the band: check what ships, grey its surroundings, encode again
+    const raw = await sharp(base).removeAlpha().resize(t, t, {kernel: 'lanczos3'}).raw().toBuffer()
+    for (let pass = 0; ; pass++) {
+      const webp = await sharp(raw, {raw: {width: t, height: t, channels: 3}}).webp({quality: t >= 1024 ? 82 : 78, effort: 6}).toBuffer()
+      const got = await sharp(webp).removeAlpha().raw().toBuffer(), bad = []
+      for (let i = 0; i < got.length; i += 3) if (yellow(hsv(got[i], got[i + 1], got[i + 2]))) bad.push(i / 3)
+      if (!bad.length) { writeFileSync(join(out, name), webp); break }
+      if (pass > 7) throw new Error(`${name}: ${bad.length} yellow texels left`)
+      deyellowed += bad.length
+      for (const b of bad) for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) {
+        const x = b % t + dx, y = Math.floor(b / t) + dy; if (x < 0 || y < 0 || x >= t || y >= t) continue
+        const i = (y * t + x) * 3, m = (raw[i] + raw[i + 1] + raw[i + 2]) / 3; for (let j = 0; j < 3; j++) raw[i + j] = Math.round(m + (raw[i + j] - m) * .6) }
+    }
     record(name, {atlas: a, kind: 'color', size: t})
   }
   if (NORMALS.includes(a)) {

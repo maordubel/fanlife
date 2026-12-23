@@ -2248,8 +2248,10 @@ function dressKerbs(x: DistrictCtx, G: THREE.Group, d: District) {
   })
   // the drawn cars stand until the real ones are in, at the same places (their footprints are the solid ones)
   // a car being mended where it stands: two of the street's own, up on stands, the drums and the tools on the pavement side
-  const mended = new Set((x.year ?? 1995) < 2005 && x.town !== 'other' ? coloured.filter(p => (!d.route || segDist(d.route, p) < 40) && ![1, -1].some(k => LAID?.taken({x: p.x + Math.cos(p.ry ?? 0) * 1.45 * k, z: p.z - Math.sin(p.ry ?? 0) * 1.45 * k, ry: p.ry ?? 0, hw: 0.35, hl: 1.15}))).sort((a, b) => byPlace(a, 3) - byPlace(b, 3)).slice(0, 2) : [])
-  void THINGS.stand('garage', [...mended].map(p => { const ry = p.ry ?? 0, road = roadAt(d, p.x + Math.cos(ry) * 1.75, p.z - Math.sin(ry) * 1.75, 0.1); return {x: p.x, z: p.z, ry: ry + (road ? Math.PI : 0)} }))
+  // (its drums and tools reach further than the car itself, so the whole of it is held against the houses: 23.12.2026)
+  const mend = (p: {x: number; z: number; ry?: number}) => { const ry = p.ry ?? 0, road = roadAt(d, p.x + Math.cos(ry) * 1.75, p.z - Math.sin(ry) * 1.75, 0.1); return {x: p.x, z: p.z, ry: ry + (road ? Math.PI : 0)} }, rig = STUDIO['set-garage']!.size
+  const mended = new Set((x.year ?? 1995) < 2005 && x.town !== 'other' ? coloured.filter(p => (!d.route || segDist(d.route, p) < 40) && !inWall(WALLS, {...mend(p), hw: rig[0]! / 2, hl: rig[1]! / 2}, 0.04) && ![1, -1].some(k => LAID?.taken({x: p.x + Math.cos(p.ry ?? 0) * 1.45 * k, z: p.z - Math.sin(p.ry ?? 0) * 1.45 * k, ry: p.ry ?? 0, hw: 0.35, hl: 1.15}))).sort((a, b) => byPlace(a, 3) - byPlace(b, 3)).slice(0, 2) : [])
+  void THINGS.stand('garage', [...mended].map(mend))
   if ((globalThis as {__lifePin?: boolean}).__lifePin) (globalThis as {__lifeParked?: unknown}).__lifeParked = coloured
   void FLEET.park(coloured.map(p => ({x: p.x, z: p.z, ry: p.ry ?? 0, y: mended.has(p) ? 0.2 : undefined})), [...drawnCars, ...G.children.filter(o => o.name === 'district-car-contact')])
   { // a bin by the wall, and every few the big green one on its wheels, its lid to the pavement

@@ -32,14 +32,18 @@ describe('the match on the pitch', () => {
   })
 })
 
-import {bowlToWorld, hallHeight, hallPlan, HALL, rowHeight, standTop} from '@/lib/life/hood/places/hall'
+import {aisleRows, bowlToWorld, e2Inside, e2Outside, hallHeight, hallPlan, HALL, rowDepth, rowHeight, SEAT, standTop} from '@/lib/life/hood/places/hall'
 describe('the hall is climbed (owner, 15.12.2026: depth in the hall)', () => {
   const h = hallPlan(-60, 5, 40)
-  it('an aisle up each stand and a walk along its top row are floor; the seats beside the aisle are solid', () => {
-    for (const s of h.stands) {
-      const mid = s.face === 'z' ? {x: (s.x0 + s.x1) / 2, z: (s.z0 + s.z1) / 2} : {x: (s.x0 + s.x1) / 2, z: (s.z0 + s.z1) / 2}
-      expect(h.floor.some(r => mid.x >= r.x0 && mid.x <= r.x1 && mid.z >= r.z0 && mid.z <= r.z1), s.id).toBe(true)
-      expect(h.things.some(t => mid.x >= t.x0 && mid.x <= t.x1 && mid.z >= t.z0 && mid.z <= t.z1), s.id).toBe(false)
+  it('every stair is floor from the court to its top; the seats beside it are solid', () => {
+    const hit = (rs: readonly {x0: number; x1: number; z0: number; z1: number}[], p: {x: number; z: number}) => rs.some(r => p.x >= r.x0 && p.x <= r.x1 && p.z >= r.z0 && p.z <= r.z1)
+    for (const s of h.bowl.stands.filter(b => b.face !== 'x0')) {
+      const m = s.aisles[0]!, back = (d: number) => s.face === 'z' ? s.v1 - d : s.v0 + d
+      expect(aisleRows(s, m), s.id).toBeGreaterThan(9)
+      for (let r = 0; r < aisleRows(s, m); r++) { const d = rowDepth(s, r) - s.tread / 2
+        const step = bowlToWorld(h, m, back(d)), seat = bowlToWorld(h, m + 1.4, back(d))
+        expect(hit(h.floor, step) && !hit(h.things, step), `${s.id} row ${r}`).toBe(true)
+        if (!(s.id === SEAT.stand && r === SEAT.row)) expect(hit(h.things, seat), `${s.id} row ${r}`).toBe(true) }
     }
   })
   it('each row is a step up: the top row is the highest, the court is none', () => {
@@ -56,11 +60,11 @@ describe('the hall is climbed (owner, 15.12.2026: depth in the hall)', () => {
   })
   it('the street door opens into the corridor under the basket stand, which reaches both long banks and the court (owner, 17.12.2026)', () => {
     const walk = (u: number, v: number) => { const p = bowlToWorld(h, u, v); return h.floor.some(r => p.x >= r.x0 && p.x <= r.x1 && p.z >= r.z0 && p.z <= r.z1) && !h.things.some(t => p.x > t.x0 && p.x < t.x1 && p.z > t.z0 && p.z < t.z1) }
-    const co = h.bowl.corridor, cu = (co.u0 + co.u1) / 2
+    const co = h.bowl.corridor, cu = (v: number) => (e2Outside(v) + e2Inside(v)) / 2 + 0.1 // it follows the wall as it turns
     expect(Math.abs(h.door.z - h.frontZ)).toBeLessThan(0.01)
-    for (let v = co.v0 + 0.2; v < co.v1 - 0.2; v += 0.5) if (!(v > h.bowl.kiosk.v0 - 0.1 && v < h.bowl.kiosk.v1 + 0.1) && !(v > h.bowl.toilets.v0 - 0.1 && v < h.bowl.toilets.v1 + 0.1)) expect(walk(cu, v), `corridor v ${v.toFixed(1)}`).toBe(true)
+    for (let v = co.v0 + 0.2; v < co.v1 - 0.2; v += 0.5) if (!(v > h.bowl.kiosk.v0 - 0.1 && v < h.bowl.kiosk.v1 + 0.1) && !(v > h.bowl.toilets.v0 - 0.1 && v < h.bowl.toilets.v1 + 0.1)) expect(walk(cu(v), v), `corridor v ${v.toFixed(1)}`).toBe(true)
     expect(walk(co.u0 + 0.1, (h.bowl.kiosk.v0 + h.bowl.kiosk.v1) / 2)).toBe(false)
-    expect(walk(-16, 0)).toBe(true)
+    for (const m of h.bowl.stands.find(s => s.face === 'x0')!.aisles) for (let u = e2Inside(m); u < -15.7; u += 0.4) expect(walk(u, m), `way in ${m} u ${u.toFixed(1)}`).toBe(true)
     expect(walk(0, 0)).toBe(true)
   })
 })
