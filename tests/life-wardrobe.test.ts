@@ -34,7 +34,7 @@ describe('LIFE · the wardrobe', () => {
     for (const who of ['mate', 'dad', 'kiosk', 'neighbour', 'elder', 'amit', 'efi', 'keren', 'yonatan']) expect(setsOf(who).length, who).toBeGreaterThan(0)
   })
   it('gives Ofir a childhood, a youth and a manhood, and another shirt on a matchday', () => {
-    const at = (age: number, match: boolean) => ownSet('mate', {age, year: 1985 + age - 11, match})?.id
+    const at = (age: number, match: boolean) => ownSet('mate', {age, year: age + 1974, match})?.id
     expect(at(8, false)).toBe('ofir-classic'); expect(at(16, true)).toBe('ofir-legacy'); expect(at(16, false)).toBe('ofir-street'); expect(at(30, true)).toBe('ofir-away'); expect(at(40, false)).toBe('ofir-grown')
     for (const who of ['mate', 'amit', 'efi', 'keren']) for (let age = 6; age < 50; age++) for (const match of [true, false]) expect(ownSet(who, {age, year: 1980 + age, match}), `${who} ${age}`).toBeTruthy()
     expect(ownOutfit('nobody-we-know', HTA, {age: 30, year: 1996, match: true})).toBeNull()
