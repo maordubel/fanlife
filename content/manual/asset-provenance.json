@@ -3999,7 +3999,8 @@
       "origin": "archive-scan",
       "folder": "public/club-kits/worn",
       "match": [
-        "own/*.webp"
+        "own/*.webp",
+        "own/*.svg"
       ],
       "sourceUrl": null,
       "sourceTitle": "brand/source/kits/hapoel-owner · public/club-kits · scripts/kits/worn/cut-marks.py",

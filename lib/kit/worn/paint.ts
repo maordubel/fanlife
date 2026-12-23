@@ -27,7 +27,7 @@ const SEAM = {front: [0.09, 0.699, 0.238, 0.641], back: [0.104, 0.677, 0.236, 0.
 /** where the sleeve is sewn to the front and the back, from the shoulder down to the armpit (x, y) */
 const HOLE = [0.246, 0.655, 0.238, 0.635, 0.229, 0.607, 0.217, 0.562, 0.208, 0.517, 0.204, 0.482, 0.206, 0.448, 0.216, 0.412, 0.236, 0.372, 0.262, 0.336] as const
 
-function paints(g: G, list: readonly Paint[], cloth: string, on: 'front' | 'back' | 'arm') {
+function paints(g: G, list: readonly Paint[], cloth: string, on: 'front' | 'back' | 'arm', fore = 0) {
   const W = 0.36, T = 0.78
   for (const p of list) switch (p[0]) {
     case 'bars': { const [, c, w, gap, x0 = 0, n = 99] = p; g.fillStyle = c; for (let i = -Math.min(n, 60); i <= Math.min(n, 60); i++) { const x = x0 + i * (w + gap); if (Math.abs(x) < W + w) g.fillRect(x - w / 2, -0.03, w, T + 0.06) } break }
@@ -40,7 +40,8 @@ function paints(g: G, list: readonly Paint[], cloth: string, on: 'front' | 'back
     case 'fade': { const f = g.createLinearGradient(0, p[3], 0, p[4]); f.addColorStop(0, p[1]); f.addColorStop(1, p[2]); g.fillStyle = f; g.fillRect(-W, -0.03, 2 * W, T + 0.06); break }
     case 'shoulder': {
       const [, c, w, gap, n = 3] = p; g.fillStyle = c
-      const off = Array.from({length: n}, (_, i) => (i - (n - 1) / 2) * (w + gap))
+      // a maker's stripes lie a little to the front of the seam, where a man facing you shows them
+      const lead = gap ? 0.013 * (on === 'arm' ? fore : on === 'front' ? -1 : 1) : 0, off = Array.from({length: n}, (_, i) => lead + (i - (n - 1) / 2) * (w + gap))
       if (on === 'arm') { for (const o of off) g.fillRect(o - w / 2, -0.03, w, 0.4); break }
       const [x1, y1, x2, y2] = SEAM[on], dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy), nx = -dy / L, ny = dx / L
       for (const o of off) for (const m of [1, -1]) { const at = (t: number, d: number): [number, number] => [(x1 + dx * t + nx * d) * m, y1 + dy * t + ny * d]
@@ -97,7 +98,7 @@ export function paintWorn(g: G, size: number, k: WornKit, pics: ReadonlyMap<stri
   within(g, S, ATLAS.back, true, () => { if (k.behind) { g.fillStyle = k.behind; g.fillRect(-0.4, -0.05, 0.8, 0.9) } paints(g, back, k.base, 'back'); stitch(g, S, k.behind ?? k.base, () => { g.beginPath(); g.moveTo(-0.4, 0.021); g.lineTo(0.4, 0.021); g.stroke() }) })
   const arms = [...(k.arms ?? []), ...front.filter(p => p[0] === 'shoulder' || p[0] === 'weave')]
   for (const side of [ATLAS.left, ATLAS.right]) within(g, S, side, false, () => {
-    paints(g, arms, k.sleeve, 'arm')
+    paints(g, arms, k.sleeve, 'arm', side === ATLAS.left ? 1 : -1)
     let y = 0; for (const [c, h] of k.cuff ?? []) { g.fillStyle = c; g.fillRect(-0.3, y - (y ? 0 : 0.03), 0.6, h + (y ? 0 : 0.03)); y += h }
     if (!k.cuff?.length) stitch(g, S, k.sleeve, () => { g.beginPath(); g.moveTo(-0.3, 0.018); g.lineTo(0.3, 0.018); g.stroke() })
   })

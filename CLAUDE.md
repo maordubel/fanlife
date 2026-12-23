@@ -1,6 +1,6 @@
 # FAN LIFE — working notes for Claude
 
-FAN LIFE is the supporter hub of the FAN LIFE universe: a multi-club football history product (archive, thirteen gates, LIFE, Legends Manager, Royal Rumble, Away Days, the terrace) at `fanlife.dubelteam.com`. Next.js 14, TypeScript, Tailwind tokens, Supabase (Football Master), Vercel, GitHub Actions. The audience is football supporters aged 15 to 55, with fathers and sons at the centre: the club passing from one generation to the next, so every surface has to work for a teenager on a phone.
+FAN LIFE is the supporter hub of the FAN LIFE universe: a multi-club football history product (archive, thirteen gates, LIFE, Legends Manager, Royal Rumble, Away Days, the terrace) at `fanlife.dubelteam.com`. Next.js 14, TypeScript, Tailwind tokens, Supabase (Football Master), Cloud Run, GitHub Actions. The audience is football supporters aged 15 to 55, with fathers and sons at the centre: the club passing from one generation to the next, so every surface has to work for a teenager on a phone.
 
 What governs what:
 
@@ -55,7 +55,7 @@ Answer these four in one line each, before building:
 1. **Does this engine already exist?** Look it up in `ecosystem/capabilities.json`. If it does, reuse it through its owner (a shared view or RPC, a route, a handoff). Copying source between repositories is a fork, and forks are how three shirt engines came to exist.
 2. **Which moment does it fire?** A link to another app is built with `createHandoff` from `ecosystem/sdk.ts` and carries its moment; the target reports `shared.handoff_outcome`. A bare URL with UTM is invisible to the funnel, and an invisible link cannot be improved.
 3. **Who else gains from it?** Name the app, the marketing slot or the page that could consume what you are building. Record it as `couldUse` in the capability row. If nobody, say so.
-4. **What does it cost on the free tier?** Football Master is capped at 500MB and was at 469MB on 9.11.2026: a table that grows per minute or per match ships with its retention job in the same pull request. No new paid service. Vercel Hobby is non-commercial.
+4. **What does it cost on the free tier?** Football Master is capped at 500MB and was at 469MB on 9.11.2026: a table that grows per minute or per match ships with its retention job in the same pull request. No new paid service.
 
 Lines that do not bend, because another app breaks when they do:
 
@@ -103,7 +103,7 @@ npm run qa:sweep            # routes x widths: overflow, console errors, yellow 
 npm run ingest:dry          # stage and report, no database
 ```
 
-CI runs all of these on every branch; Vercel deploys `main` only. A workflow-token push starts no CI, so an automated merge runs the suite itself first.
+CI runs all of these on every branch; `main` deploys to Cloud Run (`deploy-cloudrun.yml`). A workflow-token push starts no CI, so an automated merge runs the suite itself first.
 
 ## Skills that apply
 
