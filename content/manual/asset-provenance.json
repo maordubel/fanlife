@@ -2445,10 +2445,15 @@
       "kind": "backdrop",
       "origin": "free-licence",
       "folder": "public/life/city",
-      "match": ["tex/park.webp"],
+      "match": [
+        "tex/park.webp"
+      ],
       "sourceUrl": "https://ambientcg.com/view?id=Ground037",
       "sourceTitle": "ambientCG Ground037 (CC0 1.0)",
-      "treatment": ["resize", "encode-webp"],
+      "treatment": [
+        "resize",
+        "encode-webp"
+      ],
       "confidence": 2,
       "noteHe": "עשב ואדמה בגינות העיר ומסביב לאצטדיון. CC0 מ־ambientCG, הגוון הוסט לירוק יבש."
     },
@@ -2458,7 +2463,18 @@
       "origin": "free-licence",
       "folder": "public/life/city",
       "match": [
-        "tex/asphalt.webp", "tex/cobble.webp", "tex/concrete.webp", "tex/mosaic.webp", "tex/plaster-a.webp", "tex/plaster-b.webp", "tex/promenade.webp", "tex/shutter.webp", "tex/sidewalk-ath.webp", "tex/sidewalk-tlv.webp", "tex/terrazzo.webp", "tex/weathered.webp"
+        "tex/asphalt.webp",
+        "tex/cobble.webp",
+        "tex/concrete.webp",
+        "tex/mosaic.webp",
+        "tex/plaster-a.webp",
+        "tex/plaster-b.webp",
+        "tex/promenade.webp",
+        "tex/shutter.webp",
+        "tex/sidewalk-ath.webp",
+        "tex/sidewalk-tlv.webp",
+        "tex/terrazzo.webp",
+        "tex/weathered.webp"
       ],
       "sourceUrl": "https://polyhaven.com/license",
       "sourceTitle": "Poly Haven textures (CC0)",
@@ -3942,6 +3958,58 @@
       ],
       "confidence": 2,
       "noteHe": "סחורת הקיוסק, העיתונים, השולחנות, הכוסות, הדומינו ולוחיות הרישוי נבנו מקוד שבמאגר: בלי מותג, בלי מספר רכב אמיתי."
+    },
+    {
+      "key": "kit-worn-book-2026-12-23",
+      "kind": "generated",
+      "origin": "procedural",
+      "folder": "public/club-kits/worn",
+      "match": [
+        "*.json",
+        "shot/*/*.webp"
+      ],
+      "sourceUrl": null,
+      "sourceTitle": "scripts/kits/worn · docs/rules/kit-worn-book.md · scripts/kits/jersey",
+      "treatment": [
+        "lossy-webp-measured"
+      ],
+      "confidence": 2,
+      "noteHe": "ספר החולצות של כל מועדון (רשומה לכל חולצה) ותמונת הבגד של כל חולצה שנבדקה מול המקור: הבגד עצמו נבנה אצלנו בסימולציית בד ב-Blender ונצבע מהרשומה. סמלי המועדונים, היצרנים והספונסרים שעל החולצות שייכים לבעליהם."
+    },
+    {
+      "key": "kit-worn-marks-2026-12-23",
+      "kind": "ui",
+      "origin": "archive-scan",
+      "folder": "public/club-kits/worn",
+      "match": [
+        "marks/*.webp"
+      ],
+      "sourceUrl": null,
+      "sourceTitle": "public/club-kits/<club>/svg · scripts/kits/worn/build.mjs",
+      "treatment": [
+        "trim-alpha",
+        "encode-webp"
+      ],
+      "confidence": 2,
+      "noteHe": "סמל המועדון, היצרן והספונסר של כל חולצה, מודפסים מתוך שכבות הציור של ארכיון המדים שכבר בריפו. אותם פיקסלים, בלי ציור מחדש; הסימנים שייכים לבעליהם."
+    },
+    {
+      "key": "kit-worn-own-marks-2026-12-23",
+      "kind": "ui",
+      "origin": "archive-scan",
+      "folder": "public/club-kits/worn",
+      "match": [
+        "own/*.webp"
+      ],
+      "sourceUrl": null,
+      "sourceTitle": "brand/source/kits/hapoel-owner · public/club-kits · scripts/kits/worn/cut-marks.py",
+      "treatment": [
+        "cut-from-sheet",
+        "trim-alpha",
+        "encode-webp"
+      ],
+      "confidence": 2,
+      "noteHe": "כיתובים וסמלים שנחתכו מציורי החולצות של הבעלים ומתצלומי הארכיון שבריפו, כדי שכל חולצה תישא את הסמל והספונסר של העיצוב שלה. הסימנים שייכים לבעליהם."
     }
   ]
 }

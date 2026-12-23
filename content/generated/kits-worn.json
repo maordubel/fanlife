@@ -1,0 +1,250 @@
+{
+ "aek-athens": {
+  "count": 139,
+  "checked": [],
+  "added": []
+ },
+ "al-ahly": {
+  "count": 172,
+  "checked": [],
+  "added": []
+ },
+ "atalanta": {
+  "count": 177,
+  "checked": [],
+  "added": []
+ },
+ "celtic": {
+  "count": 157,
+  "checked": [],
+  "added": []
+ },
+ "fenerbahce": {
+  "count": 205,
+  "checked": [],
+  "added": []
+ },
+ "hapoel-petah-tikva": {
+  "count": 93,
+  "checked": [],
+  "added": []
+ },
+ "hapoel-tel-aviv": {
+  "count": 108,
+  "checked": [
+   "hta-fka-90673",
+   "hta-fka-90672",
+   "hta-fka-90671",
+   "hta-fka-90670",
+   "hta-fka-90669",
+   "hta-fka-90668",
+   "hta-fka-90667",
+   "hta-fka-90666",
+   "own-1971-72",
+   "hta-fka-90665",
+   "hta-fka-90664",
+   "hta-fka-70783",
+   "own-1981-82",
+   "hta-fka-24631",
+   "kit-kit-1985-86-home",
+   "hta-fka-24628",
+   "own-1987-88",
+   "own-1987-polgat",
+   "kit-kit-1988-89-home",
+   "own-1988-89",
+   "hta-fka-70780",
+   "kit-kit-1992-93-home",
+   "kit-kit-1993-94-home",
+   "hta-fka-24625",
+   "hta-fka-24624",
+   "hta-fka-231946",
+   "hta-fka-24619",
+   "kit-kit-1999-00-home",
+   "hta-fka-24616",
+   "hta-fka-231945",
+   "cof-k-01",
+   "cof-k-03",
+   "cof-k-04",
+   "hta-fka-24606",
+   "hta-fka-24607",
+   "cof-k-06",
+   "kit-kit-2009-10-home",
+   "hta-fka-20115",
+   "cof-k-08",
+   "cof-k-10",
+   "hta-fka-90663",
+   "cof-k-12",
+   "cof-k-14",
+   "cof-k-15",
+   "cof-k-16-v2",
+   "hta-fka-90662",
+   "cof-k-19",
+   "cof-k-23",
+   "cof-k-24",
+   "photo-k-02",
+   "cof-k-27",
+   "cof-k-28-v2",
+   "photo-k-05",
+   "hta-fka-274751",
+   "cof-k-31",
+   "hta-fka-496705"
+  ],
+  "added": [
+   {
+    "id": "own-1971-72",
+    "season": "1971/72",
+    "year": 1971,
+    "slot": "home",
+    "src": "/club-kits/hapoel-tel-aviv/art/own-1971-72.webp",
+    "tags": [
+     "home",
+     "plain"
+    ]
+   },
+   {
+    "id": "own-1981-82",
+    "season": "1981/82",
+    "year": 1981,
+    "slot": "away",
+    "src": "/club-kits/hapoel-tel-aviv/art/own-1981-82.webp",
+    "tags": [
+     "away",
+     "raglan",
+     "adidas",
+     "visa"
+    ]
+   },
+   {
+    "id": "own-1987-88",
+    "season": "1987/88",
+    "year": 1987,
+    "slot": "home",
+    "src": "/club-kits/hapoel-tel-aviv/art/own-1987-88.webp",
+    "tags": [
+     "home",
+     "plain",
+     "adidas",
+     "club-hotels"
+    ]
+   },
+   {
+    "id": "own-1987-polgat",
+    "season": "1987",
+    "year": 1987,
+    "slot": "home",
+    "src": "/club-kits/hapoel-tel-aviv/art/own-1987-polgat.webp",
+    "tags": [
+     "home",
+     "plain",
+     "adidas",
+     "polgat"
+    ]
+   },
+   {
+    "id": "own-1988-89",
+    "season": "1988/89",
+    "year": 1988,
+    "slot": "home",
+    "src": "/club-kits/hapoel-tel-aviv/art/own-1988-89.webp",
+    "tags": [
+     "home",
+     "halves",
+     "adidas"
+    ]
+   }
+  ]
+ },
+ "maccabi-haifa": {
+  "count": 110,
+  "checked": [],
+  "added": []
+ },
+ "olympiacos": {
+  "count": 137,
+  "checked": [],
+  "added": []
+ },
+ "panathinaikos": {
+  "count": 130,
+  "checked": [
+   "fka-k-379958",
+   "fka-k-322952",
+   "fka-k-208371",
+   "fka-k-214563",
+   "fka-k-459867",
+   "fka-k-140744",
+   "fka-k-459865",
+   "fka-k-140741",
+   "fka-k-140735",
+   "fka-k-140742",
+   "fka-k-140757",
+   "fka-k-140778",
+   "fka-k-140752",
+   "fka-k-420754",
+   "fka-k-140731",
+   "fka-k-55661",
+   "fka-k-140761",
+   "fka-k-55660",
+   "fka-k-348537",
+   "photo-k-01",
+   "fka-k-22905",
+   "fka-k-55653",
+   "photo-k-02",
+   "fka-k-30950",
+   "cof-k-01",
+   "cof-k-03",
+   "cof-k-06",
+   "cof-k-08",
+   "cof-k-10",
+   "cof-k-12",
+   "cof-k-14",
+   "cof-k-16",
+   "cof-k-18",
+   "cof-k-20",
+   "fka-k-40946",
+   "fka-k-22937",
+   "cof-k-22",
+   "fka-k-22943",
+   "cof-k-25",
+   "cof-k-28",
+   "cof-k-31",
+   "cof-k-34",
+   "cof-k-37",
+   "cof-k-40",
+   "cof-k-41-v2",
+   "cof-k-44",
+   "cof-k-47",
+   "cof-k-50",
+   "cof-k-53",
+   "cof-k-56",
+   "cof-k-59",
+   "fka-k-495731"
+  ],
+  "added": []
+ },
+ "partizan-belgrade": {
+  "count": 158,
+  "checked": [],
+  "added": []
+ },
+ "raja-casablanca": {
+  "count": 131,
+  "checked": [],
+  "added": []
+ },
+ "st-pauli": {
+  "count": 107,
+  "checked": [],
+  "added": []
+ },
+ "wydad-casablanca": {
+  "count": 104,
+  "checked": [],
+  "added": []
+ },
+ "zrinjski-mostar": {
+  "count": 63,
+  "checked": [],
+  "added": []
+ }
+}
