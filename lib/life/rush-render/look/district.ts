@@ -260,7 +260,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
     // the yard between streets: worn earth and paving, under the blocks
     const b = d.bounds, yard = new THREE.Mesh(keep(new THREE.PlaneGeometry(b.x1 - b.x0 + 400, b.z1 - b.z0 + 400).rotateX(-Math.PI / 2)), keep(new THREE.MeshStandardMaterial({color: '#b3aca0', map: tex(x.town === 'ath' ? 'sidewalk-ath' : x.town === 'tlv' ? 'worker:panoBloomWalk1--tile' : 'sidewalk-tlv', x.town === 'ath' ? 3 : 2, 1), roughness: 1})))
     { const m = yard.material as THREE.MeshStandardMaterial; const t = x.town === 'ath' ? 3 : x.town === 'tlv' ? 3.2 : 2; m.map?.repeat.set((b.x1 - b.x0 + 400) / t, (b.z1 - b.z0 + 400) / t) }
-    if (G.userData.pilotSurfaces) { const m = yard.material as THREE.MeshStandardMaterial; cityGround(m, 'pave', {lite: x.lite, unit: 1, keep, tint: '#ffffff'}); for (const t of [m.map!, m.normalMap!]) t.repeat.set((b.x1 - b.x0 + 400) / 4, (b.z1 - b.z0 + 400) / 4) }
+    if (G.userData.pilotSurfaces) { const m = yard.material as THREE.MeshStandardMaterial; cityGround(m, 'pave', {lite: x.lite, unit: 1, times: [(b.x1 - b.x0 + 400) / 4, (b.z1 - b.z0 + 400) / 4], keep, tint: '#ffffff'}) }
     yard.position.set((b.x0 + b.x1) / 2, 0, (b.z0 + b.z1) / 2); yard.receiveShadow = true; G.add(yard)
   }
 

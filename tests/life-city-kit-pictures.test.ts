@@ -1,6 +1,7 @@
+import {readFileSync} from 'node:fs'
 import * as THREE from 'three'
 import {afterAll, describe, expect, it} from 'vitest'
-import {createCityKit, setCityPack} from '@/lib/life/rush-render/look/cityKit'
+import {cityGround, createCityKit, setCityPack} from '@/lib/life/rush-render/look/cityKit'
 
 /** LIFE · the houses' pictures obey the phone (review of 23.12.2026: they lived in a shader where nobody cut them) */
 afterAll(() => setCityPack(null))
@@ -21,5 +22,10 @@ describe('LIFE · the city kit\'s pictures', () => {
   it('a download that failed is asked for again by the next street', async () => {
     let asked = 0; setCityPack(async () => { asked++; if (asked === 1) throw new Error('line'); return pack() as never })
     await kit().k.finish(); await kit().k.finish(); await kit().k.finish(); expect(asked).toBe(2)
+  })
+  it('nothing waits for the ground\'s picture to say how it repeats: on a phone it comes later', () => {
+    const g = globalThis as unknown as Record<string, unknown>, was = g.matchMedia
+    try { g.matchMedia = () => ({matches: true}); const m = new THREE.MeshStandardMaterial(); cityGround(m, 'pave', {lite: true, unit: 1, times: [10, 12], keep: v => v}); expect(m.map).toBeNull(); expect(m.customProgramCacheKey()).toContain('pave') } finally { g.matchMedia = was }
+    expect(readFileSync('lib/life/rush-render/look/district.ts', 'utf8')).not.toMatch(/\[m\.map!, m\.normalMap!\]/)
   })
 })
