@@ -137,3 +137,11 @@ describe('LIFE: no grain jumps in the interface', () => {
       expect(readFileSync('components/clubs/life/hood/' + f, 'utf8'), f).not.toMatch(/animation:[^;]*grain/i)
   })
 })
+
+describe('LIFE: the shadow under the feet is over the ground', () => {
+  it('lies above every layer the street is laid in', async () => {
+    const {FOOT_SHADOW} = await import('@/lib/life/rush-render/human/human'), src = readFileSync('lib/life/rush-render/look/district.ts', 'utf8')
+    const laid = [...src.matchAll(/ribbon\(s\.p, [^,]+(?:\+[^,]+)?, (0\.0\d+),/g)].map(m => +m[1]!)
+    expect(laid.length).toBeGreaterThanOrEqual(4); expect(FOOT_SHADOW.street).toBeGreaterThan(Math.max(...laid))
+  })
+})
