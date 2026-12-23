@@ -2,7 +2,7 @@
  * LIFE · studio: what the workshop made (refine.py + dress.py) into what the game downloads.
  *
  *   node scripts/life/studio/objects/pack.mjs <build dir> [ids...]
- *   python3 -I scripts/life/studio/objects/phone_files.py      then the phone's copies (<id>-m.glb, maps at 512 px)
+ *   node scripts/life/studio/phone-pictures.mjs ...          then the phone's copies (<id>-m.glb, pictures packed for the card)
  *
  * For every recipe of vehicles.json and street.json whose files are in the build dir:
  *   public/life/studio/<vehicles|street|small>/<id>.glb        full shape with its colour, orm and relief maps (WebP)

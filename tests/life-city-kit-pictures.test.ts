@@ -6,7 +6,7 @@ import {createCityKit, setCityPack} from '@/lib/life/rush-render/look/cityKit'
 afterAll(() => setCityPack(null))
 const tex = () => new THREE.DataTexture(new Uint8Array(4), 1, 1)
 const names = ['kWallA', 'kWallAn', 'kWallB', 'kWallBn', 'kTrim', 'kTrimN', 'kAo', 'kFar', 'kMask']
-const pack = () => ({info: {pieces: {}}, level: () => ({}), tex: Object.fromEntries(names.map(n => [n, tex()])), leaf: tex(), leafN: tex()})
+const pack = () => ({info: {pieces: {}}, level: () => ({}), tex: Object.fromEntries(names.map(n => [n, tex()])), leaf: tex()})
 const wall = {id: 1, a: {x: 0, z: 0}, e: {x: 12, z: 0}, nx: 0, nz: 1, L: 12, h: 12, main: true, side: false, yard: false, open: true}
 const kit = (send?: (t: THREE.Texture[]) => Promise<void>) => { const parent = new THREE.Group(), k = createCityKit({parent, lite: true, town: 'tlv', year: 1986, night: false, shadow: false, keep: v => v, send}); k.house([wall] as never, null as never, {} as never); return {k, parent} }
 const read = (parent: THREE.Object3D) => { const out = new Set<THREE.Texture>(); parent.traverse(o => { const f = ((o as THREE.Mesh).material as THREE.Material | undefined)?.userData.pictures as (() => THREE.Texture[]) | undefined; f?.().forEach(t => out.add(t)) }); return out }

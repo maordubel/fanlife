@@ -2427,6 +2427,7 @@
       "folder": "public/life/city",
       "match": [
         "kit/*.webp",
+        "kit/*.ktx2",
         "kit/kit.glb",
         "kit/kit.json"
       ],

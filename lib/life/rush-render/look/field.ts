@@ -3,6 +3,7 @@ import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import {SHADOW_LAYER} from './kit'
 import {onPhone} from './diet'
+import {readsPacked} from './packed'
 
 /**
  * LIFE · the street's detailed things (cars, bicycles, bins, benches), each drawn at the detail its own distance earns.
@@ -21,7 +22,7 @@ export type FieldOptions = {lite: boolean; /** triangles the field may lay on th
 type Keep = <T extends {dispose(): void}>(x: T) => T
 
 let LOADER: GLTFLoader | null = null
-const loader = () => (LOADER ??= new GLTFLoader().setMeshoptDecoder(MeshoptDecoder))
+const loader = () => (LOADER ??= readsPacked(new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)))
 export type Raw = {lods: THREE.BufferGeometry[]; source: THREE.MeshStandardMaterial | null}
 const CACHE = new Map<string, Promise<Raw | null>>()
 type Load = (path: string, phone?: boolean) => Promise<Raw | null>
@@ -43,7 +44,7 @@ function plain(m: THREE.Mesh): THREE.BufferGeometry {
 }
 /**
  * The file a device is given. A phone has its own (`<id>-m.glb`: the same shape, its three maps at 512 px, made by
- * scripts/life/studio/objects/phone_files.py). It used to unpack the desk's 1024 px maps, 12.6 MB a model and thirty models
+ * scripts/life/studio/phone-pictures.mjs). It used to unpack the desk's 1024 px maps, 12.6 MB a model and thirty models
  * at once, and to keep a second drawing of each that a browser can never give back (owner's report, 23.12.2026: the street
  * was closed two seconds after it opened). By the device, never by the picture chosen on it: a desk keeps its own files.
  */

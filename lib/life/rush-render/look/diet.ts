@@ -60,6 +60,7 @@ function draw(img: CanvasImageSource, to: Sized, on: HTMLCanvasElement): boolean
  * on this card at their own size, never swapped under it. True when it was made smaller.
  */
 export function sendCut(t: THREE.Texture, most: number, whole: WeakSet<object>, send: () => void): boolean {
+  if ((t as THREE.CompressedTexture).isCompressedTexture) { send(); return false }
   const cap = capFor(t, most)
   const src = t.source as {data: unknown}, img = src.data
   if (whole.has(src) || !cap) { send(); return false }
