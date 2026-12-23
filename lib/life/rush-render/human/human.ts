@@ -204,6 +204,9 @@ export const MERGED_FROM = 13
 /** on a phone a person waiting for his skinned body wears the far body from here, metres: the jointed stand-in is a wooden
  *  doll, and between 23 and 25 m Dad himself was one (seen 23.12.2026) */
 export const DOLL_TO = 12
+/** and somebody of the story (Dad waiting down the street) counts as this much nearer: he is himself, in his own clothes, from
+ *  43 m, on his light body (LOD_BODY), before any passer-by is */
+export const NAMED_NEARER = -20
 /** past this many metres a phone draws a skinned person's light body (his asset's LOD1 on his own bones, ~4k triangles
  *  where the full body is ~25-30k); the near ones, whoever he talks to and the player keep the full body */
 export const LOD_BODY = 12
@@ -632,7 +635,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
         let vis = true; for (let p: THREE.Object3D | null = h.root; p; p = p.parent) if (!p.visible) { vis = false; break }
         h.root.getWorldPosition(v1)
         const rank = h.o.rank ?? 2
-        h.dist = !vis ? 1e9 : rank === 0 || h.root === speaker ? -1 : v1.distanceTo(eye) + (rank === 1 ? (x.lite ? -8 : -2) : 0) - (h.skinned ? 1.2 : 0)
+        h.dist = !vis ? 1e9 : rank === 0 || h.root === speaker ? -1 : v1.distanceTo(eye) + (rank === 1 ? (x.lite ? NAMED_NEARER : -2) : 0) - (h.skinned ? 1.2 : 0)
       }
       const order = all.slice().sort((p, q) => p.dist - q.dist), clockNow = performance.now() / 1000
       farPool.begin()

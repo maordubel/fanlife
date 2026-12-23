@@ -8,7 +8,7 @@
 import {describe, expect, it} from 'vitest'
 import {readFileSync} from 'node:fs'
 import * as THREE from 'three'
-import {DOLL_TO} from '@/lib/life/rush-render/human/human'
+import {DOLL_TO, NAMED_NEARER} from '@/lib/life/rush-render/human/human'
 import {footed} from '@/lib/life/rush-render/look/kitDress'
 import {FAR_BODY, FAR_BODY_H, farBodies, farBodyGeometry} from '@/lib/life/rush-render/human/farBody'
 import {SKIN_TIER} from '@/lib/life/rush-render/human/skinTier'
@@ -49,6 +49,9 @@ describe('a far person is the far body: one packed draw', () => {
     pool.end(); expect(pool.mesh.count).toBe(3)
     pool.begin(); pool.end(); expect(pool.mesh.count).toBe(0) // nobody far: no draw at all (three skips a count of 0)
     pool.dispose()
+  })
+  it('somebody of the story keeps his own body and clothes to the far end of his street', () => {
+    expect(SKIN_TIER.lite.enter - NAMED_NEARER).toBeGreaterThanOrEqual(40); expect(src('lib/life/rush-render/human/human.ts')).toContain('rank === 1 ? (x.lite ? NAMED_NEARER : -2) : 0)')
   })
   it('a lamp stands on its foot', () => {
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([0, 0.62, 0, 0, 0.8, 0, 0, 6.1, 0]), 3))
