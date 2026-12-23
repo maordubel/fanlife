@@ -148,6 +148,9 @@ const REF_SKIN = new THREE.Color('#e6b48f')
 const DUMMY = new THREE.Object3D()
 /** a little white in the colour's own (sRGB) terms: a lerp in linear light lifts a dark colour far more than it looks */
 const tintLift = (c: THREE.Color, k: number) => c.convertLinearToSRGB().lerp(WHITE, k).convertSRGBToLinear()
+const hsl = {h: 0, s: 0, l: 0}
+/** a club's cloth: the more colour in it, the less white and light it takes (a bright red leaves the film tone map orange); a white shirt stays white */
+const clothLift = (c: THREE.Color, k: number) => { const s = c.getHSL(hsl, THREE.SRGBColorSpace).s * (1 - Math.abs(2 * hsl.l - 1)); tintLift(c, k * (1 - s)).multiplyScalar(1 - 0.38 * s); const low = Math.min(c.r, c.g, c.b) * 0.5 * s; c.r -= low; c.g -= low; c.b -= low * 0.4; return c }
 /** a stable number for a person who has no street seed (a named one): what he is made of, never Math.random, so he stands
  *  the same way on every visit */
 function stableSeed(h: Human): number {
@@ -323,8 +326,9 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
   const sq = new THREE.Quaternion(), ss = new THREE.Vector3(), sp = new THREE.Vector3(), sm = new THREE.Matrix4(), up = new THREE.Vector3(0, 1, 0)
   const scarfMats = new Map<string, THREE.Material>()
   // a club scarf: the club's colour with bars of its second, a small fixed lift so it keeps its colour at dusk (skin.ts).
+  // Lifted in the colour's own sRGB: in linear light the same twelve parts of white made a red scarf salmon (23.12.2026).
   // Never the pure hue: a fully saturated colour goes out of gamut under the film tone map and the grade turns it black.
-  const scarfMat = (c: string) => { let m = scarfMats.get(c); if (!m) { const soft = new THREE.Color(c).lerp(WHITE, 0.02); m = keep(lift(new THREE.MeshStandardMaterial({color: soft, roughness: 0.95, emissive: soft.clone()}), CLOTH_LIFT)); if (x.streetLight) detail(m as THREE.MeshStandardMaterial, x.lite, 'cloth'); scarfMats.set(c, m) } return m }
+  const scarfMat = (c: string) => { let m = scarfMats.get(c); if (!m) { const soft = clothLift(new THREE.Color(c), 0.12); m = keep(lift(new THREE.MeshStandardMaterial({color: soft, roughness: 0.95, emissive: soft.clone()}), CLOTH_LIFT)); if (x.streetLight) detail(m as THREE.MeshStandardMaterial, x.lite, 'cloth'); scarfMats.set(c, m) } return m }
 
   // the street's people in one body are told apart: a second hairstyle, a cap or a beanie, glasses, a moustache or a beard
   const seen = new Map<string, number>()
@@ -416,9 +420,9 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
       // a look wears its own clothes in its own colours: only a plain body takes the club's top and a borrowed skin and hair
       if (a.look && !(o.rank===0 && (nm==='tint_top'||nm==='tint_trim'))) { /* as dressed */ }
       // a shirt holds its colour at dusk by a small fixed lift (skin.ts CLOTH_LIFT), never by glowing (it was 0.4, scaled up by the lamps)
-      else if (nm === 'tint_top') m.material = mat(`${aid}|top|${o.top}`, src, c => { c.color.set(o.top).lerp(WHITE, 0.12); c.emissive.copy(c.color); lift(c, CLOTH_LIFT) })
+      else if (nm === 'tint_top') m.material = mat(`${aid}|top|${o.top}`, src, c => { clothLift(c.color.set(o.top), 0.12); c.emissive.copy(c.color); lift(c, CLOTH_LIFT) })
       // the collar and cuffs in the scarf's second colour (the club's), or a deeper shade of the top
-      else if (nm === 'tint_trim') { const tc = o.trim ?? (o.scarf ? o.scarf.s : '#' + new THREE.Color(o.top).multiplyScalar(0.62).getHexString()); m.material = mat(`${aid}|trim|${tc}`, src, c => { c.color.set(tc).lerp(WHITE, 0.1); c.emissive.copy(c.color); lift(c, CLOTH_LIFT) }) }
+      else if (nm === 'tint_trim') { const tc = o.trim ?? (o.scarf ? o.scarf.s : '#' + new THREE.Color(o.top).multiplyScalar(0.62).getHexString()); m.material = mat(`${aid}|trim|${tc}`, src, c => { clothLift(c.color.set(tc), 0.1); c.emissive.copy(c.color); lift(c, CLOTH_LIFT) }) }
       else if (nm === 'skin' && tone) m.material = mat(`${aid}|skin|${o.skin}`, src, c => { c.color.copy(tone); shadeSkin(c) })
       // hair, brows and trousers take their colour over the body's neutral light-grey cloth with only a little white
       // (it was 35 % and 45 % in LINEAR light, which is most of the way to grey: navy trousers came out #828589 and every head
@@ -506,8 +510,14 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
       // a knitted scarf in the club's two colours, close round the neck: one end down his right side, the other thrown over his
       // shoulder, so the crest and the sponsor of the shirt under it are always seen (owner, 23.12.2026)
       const m = scarfMat(o.scarf.p), ms = scarfMat(o.scarf.s), R = (0.058 + (o.child ? 0.006 : 0)) * hs + 0.012, at = local('spine_03', 'neck_01', new THREE.Vector3())
-      const loop = new THREE.Group(); loop.position.set(at.x, at.y + 0.012 * hs, at.z + 0.01 * hs); loop.rotation.x = Math.PI / 2 + 0.3; loop.scale.set(R, R * 1.1, R); loop.add(new THREE.Mesh(geo.ring, m), new THREE.Mesh(geo.ringB, ms)); chest.add(loop); h.scarf.push(loop)
-      for (const back of [false, true]) { const tp = new THREE.Group(); tp.userData.back = back; tp.position.set(at.x - (back ? -0.05 : 0.062) * hs, at.y + (back ? 0.024 : 0.004) * hs, at.z + (back ? -R - 0.026 * hs : R * 0.75 + 0.02 * hs)); const tl = new THREE.Mesh(woven, m); const len = (back ? 0.27 : 0.165) * hs; tl.scale.set(0.055 * hs, len, 0.06 * hs); tp.add(tl)
+      // (a jacket's collar and lapels stand out from the neck: over them the loop is wider and the end hangs further forward, or the cloth swallows it)
+      const over = a.look ? 1 : 0, RL = R * (1 + 0.24 * over)
+      const loop = new THREE.Group(); loop.position.set(at.x, at.y + (0.012 + 0.012 * over) * hs, at.z + (0.01 + 0.008 * over) * hs); loop.rotation.x = Math.PI / 2 + 0.3; loop.scale.set(RL, RL * 1.1, RL * (1 + 0.1 * over)); loop.add(new THREE.Mesh(geo.ring, m), new THREE.Mesh(geo.ringB, ms)); chest.add(loop); h.scarf.push(loop)
+      // over a jacket both ends hang in front (there is no shirt under them to keep in view)
+      for (const back of [false, true]) { const tp = new THREE.Group(), thrown = back && !over; tp.userData.back = thrown
+        if (over) tp.position.set(at.x + (back ? 0.034 : -0.034) * hs, at.y - 0.022 * hs, at.z + RL + 0.05 * hs)
+        else tp.position.set(at.x - (back ? -0.05 : 0.062) * hs, at.y + (back ? 0.024 : 0.004) * hs, at.z + (back ? -R - 0.026 * hs : R * 0.75 + 0.02 * hs))
+        const tl = new THREE.Mesh(woven, m), len = (over ? (back ? 0.33 : 0.3) : back ? 0.27 : 0.165) * hs; tl.scale.set(0.055 * hs, len, 0.06 * hs); tp.add(tl)
         for (const at2 of [0.3, 0.58, 0.86]) { const bar = new THREE.Mesh(geo.tail, ms); bar.scale.set(0.0562 * hs, 0.03 * hs, 0.066 * hs); bar.position.y = -len * at2 + 0.015 * hs; tp.add(bar) } chest.add(tp); h.tails.push(tp); h.scarf.push(tp) }
       h.scarf.forEach(s => s.traverse(n => { n.castShadow = !x.lite }))
     }
@@ -664,7 +674,8 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
     wear(fig, look) {
       const h = humanOf(fig); if (!h || gone || h.dead) return
       if (!look) { if (looks.delete(h)) { const now = charNow(h.cast) ?? charNow(STAND_IN[h.cast]); if (now) { strip(h); build(h, now) } } return }
-      if (looks.get(h)?.asset === look.asset && (!h.asset || dressedAt.get(h)===period(look.asset))) return
+      // asked again while it is on its way, it is not fetched a second time (asked every frame, it never went on: 23.12.2026)
+      if (looks.get(h)?.asset === look.asset && (!h.asset || waiting.has(h) || [...inflight.values()].includes(h) || dressedAt.get(h)===period(look.asset))) return
       looks.set(h, look)
       // the boot card waits for the player's and the first voice's look (life-hero-waited-for); for anyone else he stands in his plain body until the look is here; it goes on at once behind the boot card,
       // otherwise at the next moment nobody sees (a cut, out of the frame, far away: swap.ts, checked in `update`)
@@ -1027,8 +1038,8 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   S.ikR += (ikR - S.ikR) * ez(4.5); S.ikL += (ikL - S.ikL) * ez(4.5)
   if (S.ikR > 0.01 || S.ikL > 0.01) {
     h.root.updateWorldMatrix(true, false); h.model.updateMatrixWorld(true)
-    if (S.ikR > 0.01) reachTwoBone(h.b.upperarm_r!, h.b.lowerarm_r!, h.b.hand_r!, h.tR, S.ikR * S.ikR * (3 - 2 * S.ikR))
-    if (S.ikL > 0.01) reachTwoBone(h.b.upperarm_l!, h.b.lowerarm_l!, h.b.hand_l!, h.tL, S.ikL * S.ikL * (3 - 2 * S.ikL))
+    if (S.ikR > 0.01) reachTwoBone(h.b.upperarm_r!, h.b.lowerarm_r!, h.b.hand_r!, h.tR, S.ikR * S.ikR * (3 - 2 * S.ikR), 0.985, st.hang)
+    if (S.ikL > 0.01) reachTwoBone(h.b.upperarm_l!, h.b.lowerarm_l!, h.b.hand_l!, h.tL, S.ikL * S.ikL * (3 - 2 * S.ikL), 0.985, st.hang)
     if (cy && !R) gripBars(h, 'r', S.ikR); if (cy && !L) gripBars(h, 'l', S.ikL)
   }
 

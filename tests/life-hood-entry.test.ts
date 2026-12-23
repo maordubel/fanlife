@@ -49,8 +49,8 @@ function live(club: string | null, seed: number, check: (s: StoryState, offers: 
 const BASE_YEAR = 2000 - 20 // any year: the card prints what it is given
 describe('the entry · the first scene', () => {
   it('every club opens on the first run: a father and his son, hand in hand, and Dad is in every shot', () => {
-    for (const c of CLUBS) expect(openingFilm(c ?? 'x')).toBe('first-run')
-    expect(FILMS['first-run'].with).toBe('dad')
+    for (const c of CLUBS) expect(openingFilm(c ?? 'x')).toBe('first-time')
+    expect(FILMS['first-time'].with).toBe('dad')
   })
 
   it('a seeded new life gets its first goal in the first scene: Dad, at home, a short walk from where he wakes', () => {

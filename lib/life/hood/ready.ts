@@ -6,5 +6,5 @@
 export const READY = {
   /** the flat made as one Blender set, and its kit */ home: false,
   /** the club's and the FAN LIFE store's rooms */ shop: false,
-  /** the terrace inside old Bloomfield and its tunnel (the ground from the street is the street's) */ stand: false,
+  /** the terrace inside old Bloomfield and its tunnel (the ground from the street is the street's) */ stand: true,
 }

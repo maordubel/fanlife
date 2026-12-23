@@ -22,7 +22,7 @@ const CHIRP: Record<string, number> = {
 }
 
 
-type Deck = {el: HTMLAudioElement; gain: GainNode | null; track: MusicTrack | null; stopAt: number}
+type Deck = {/** what it is heard through (a film's palms over his ears) */ low?: BiquadFilterNode | null; /** the level a film last asked for */ want?: number; el: HTMLAudioElement; gain: GainNode | null; track: MusicTrack | null; stopAt: number}
 
 /** the old surface names (HoodHost before the floors) on the five floors of soundScene.ts */
 const SURFACE: Record<string, string> = {floor: 'tile', street: 'asphalt', terrace: 'concrete'}
@@ -409,15 +409,15 @@ export class LifeSound implements VoiceOut {
     if (free) return free
     // streamed, never decoded whole: a media element through the music bus (falls back to the element's own volume)
     const el = new Audio(); el.loop = true; el.preload = 'none'; el.crossOrigin = 'anonymous'
-    let gain: GainNode | null = null
+    let gain: GainNode | null = null, low: BiquadFilterNode | null = null
     try {
-      const src = c.createMediaElementSource(el); gain = c.createGain(); gain.gain.value = 0.0001; src.connect(gain).connect(this.busOf(c, 'music'))
+      const src = c.createMediaElementSource(el); gain = c.createGain(); gain.gain.value = 0.0001; low = c.createBiquadFilter(); low.type = 'lowpass'; low.frequency.value = 20000; src.connect(low).connect(gain).connect(this.busOf(c, 'music'))
     } catch {
       // no graph for this element: only its own volume is left, and an iPhone puts that back to full a moment after it is set
       // (it even reads back as set): the score would play over everything. A story without a score is better; not asked again
       this.noDeck = true; return null
     }
-    const d: Deck = {el, gain, track: null, stopAt: 0}
+    const d: Deck = {el, gain, low, track: null, stopAt: 0}
     el.addEventListener('error', () => { if (d.track) this.missing.add(d.track) })
     this.decks.push(d)
     return d
@@ -439,6 +439,8 @@ export class LifeSound implements VoiceOut {
     if (!c || !this.on) return
     if (track && this.missing.has(track)) track = null
     const cur = this.live
+    // (a film left while his palms were on his ears: the score is whole again the moment anybody else asks for it)
+    if (cur?.low && this.ctx && !this.filming) cur.low.frequency.setTargetAtTime(20000, this.ctx.currentTime, 0.08)
     if (cur && cur.track === track) {
       if (level <= 0.001) { if (!cur.el.paused && cur.stopAt === 0) { this.ramp(cur, 0, fade); const at = cur.stopAt = performance.now() + fade * 1000 + 200; window.setTimeout(() => { if (cur.stopAt === at) { cur.el.pause(); cur.stopAt = 0 } }, fade * 1000 + 220) } return }
       cur.stopAt = 0
@@ -450,6 +452,7 @@ export class LifeSound implements VoiceOut {
     const d = this.deck()
     if (!d) return
     d.stopAt = 0
+    if (d.low && this.ctx) { d.low.frequency.cancelScheduledValues(this.ctx.currentTime); d.low.frequency.setValueAtTime(20000, this.ctx.currentTime) }
     if (d.track !== track) { d.track = track; d.el.preload = 'auto'; d.el.src = `/life/music/${track}.${this.musicExt()}` }
     const pos = resumeAt(this.mem, track, performance.now() / 1000)
     const start = () => { try { if (pos > 0 && Math.abs(d.el.currentTime - pos) > 0.5) d.el.currentTime = pos } catch { /* not seekable yet */ } }
@@ -463,13 +466,18 @@ export class LifeSound implements VoiceOut {
    *  music's own clock (null: not sounding, the film keeps its own time). Called every frame; it fades like any other
    *  track once the director has the score back. */
   private askedAt = 0
-  filmMusic(track: MusicTrack, from: number, level: number, t: number): number | null {
+  private filming = false
+  private score(track: MusicTrack, level: number) { this.filming = true; this.music(track, level, 0.15); this.filming = false }
+  filmMusic(track: MusicTrack, from: number, level: number, t: number, /** 0 is heard through two palms, 1 is all of it */ open = 1): number | null {
     if (!this.ctx || !this.on || level <= 0.001 || this.missing.has(track)) return null
     const fresh = this.live?.track !== track
-    if (fresh) { this.mem = left(this.mem, track, performance.now() / 1000, from + t); this.music(track, level, 0.15) }
+    if (fresh) { this.mem = left(this.mem, track, performance.now() / 1000, from + t); this.score(track, level) }
     const d = this.live
     if (!d || d.track !== track) return null
-    if (d.stopAt) this.music(track, level, 0.15)
+    if (d.stopAt) this.score(track, level)
+    else if (Math.abs((d.want ?? level) - level) > 0.02) this.ramp(d, level, 0.2)
+    d.want = level
+    if (d.low && this.ctx) d.low.frequency.setTargetAtTime(open >= 1 ? 20000 : 320 * Math.pow(20, open), this.ctx.currentTime, 0.08)
     // (refused, or stopped by the system: asked for again twice a second, and by any tap)
     if (d.el.paused && performance.now() - this.askedAt > 500) { this.askedAt = performance.now(); void d.el.play().catch(() => { /* asked again */ }) }
     if (d.el.paused || d.el.readyState < 3) return null
