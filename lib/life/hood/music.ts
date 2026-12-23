@@ -7,8 +7,8 @@
  * loud, from where he stands, the town, the hour, the mission and what is on the screen. The player
  * (`components/clubs/life/sound.ts → LifeSound.music`) streams the file and crossfades; nothing here touches audio.
  *
- * The mix: the files are normalised to about -20 LUFS; at level 1 the music bus plays them at MUSIC_BUS (about -10 dB),
- * which sits them roughly 18 to 22 dB under the game's cues. Under talk the music steps back, under a film it is gone,
+ * The mix: the files are normalised to about -20 LUFS; at level 1 the music bus plays them at MUSIC_BUS (about -16 dB),
+ * which sits them under the street's own air and well under the game's cues and voices. Under talk the music steps back, under a film it is gone,
  * and in the stand it is always below the crowd.
  */
 import type {LifeTown} from '@/lib/life/flowArtSpec'
@@ -38,8 +38,10 @@ export type MusicMood = 'slow' | 'rhythmic' | 'urgent' | 'talk'
  */
 export type MusicMoment = 'map' | 'drama' | 'payoff'
 
-/** the music bus at level 1 (linear gain): about -10 dB, which puts -20 LUFS music 18-22 dB under the cues */
-export const MUSIC_BUS = 0.32
+/** the music bus at level 1 (linear gain): about -16 dB. Measured 23.12.2026 after the owner's "the soundtrack is too
+ *  strong": at 0.32 the score stood level with the street's own air (-32 against -30 LUFS) and 14 dB over a quiet room; now it is
+ *  about 8 dB under the street, and 20 dB under a voice (-18 LUFS) before it ducks */
+export const MUSIC_BUS = 0.155
 /** a place or mission change crossfades in this many seconds (2-4 s) */
 export const FADE = {place: 3, mission: 2.4, duck: 0.6} as const
 /** re-entering the same zone within this many seconds keeps the track where it was, never restarts it */
