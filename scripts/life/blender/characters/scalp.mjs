@@ -2,7 +2,7 @@
 // hair's breadth above, skin shows as holes in the crown (seen on Dad from the front, on the boy from behind). Every head
 // point that hair covers is set beneath the hair's outer face: UNDER at the hairline, DEEP from EDGE metres in, because the
 // game cuts each person's hair to him after it loads (human/portrait.ts) and brings it down by a centimetre. Faces, ears and
-// the hairline stay: only points above the brow are asked, and none moves more than MOST. (Held by tests/life-hair-whole.test.ts.)
+// the hairline stay: only points above the brow, or behind the ears, are asked, and none moves more than MOST. (Held by tests/life-hair-whole.test.ts.)
 // The same pass draws a high shoe's shaft in under the trouser leg that hides it: it came through the jeans at every step.
 //   cd <dir with @gltf-transform@4 and meshoptimizer> && node scalp.mjs [--dry] <cast/<id>.glb> [...]     (in place)
 import {NodeIO} from '@gltf-transform/core'
@@ -54,14 +54,15 @@ for (const f of process.argv.slice(2).filter(a => !a.startsWith('--'))) {
     for (const i of [a, b, c]) { const k = key(H.at[i]), s = weld.get(k) ?? [0, 0, 0]; for (let e = 0; e < 3; e++) s[e] += n[e]; weld.set(k, s) } }
   let covered = 0, moved = 0, far = 0
   // first who is under hair, and how far beneath its outer face; then each sinks by how deep in the hair he stands
-  const over = H.at.map(v => { if (v[1] < brow) return null
+  const ears = eye.getWorldMatrix()[14] - 0.1, low = v => v[1] < (v[2] < ears ? brow - 0.13 : brow)   // behind the ears the hair goes down to the nape
+  const over = H.at.map(v => { if (low(v)) return null
     let n = weld.get(key(v)); const l = Math.hypot(...n); if (!l) return null; n = n.map(c => c / l)
     const from = v.map((c, e) => c - n[e] * IN), seen = new Set(); let best = -9
     for (let d = 0; d <= IN + OUT; d += C / 4) for (const q of grid.get(from.map((c, e) => Math.floor((c + n[e] * d) / C)).join()) ?? []) { if (seen.has(q)) continue; seen.add(q)
       const e1 = sub(q[1], q[0]), e2 = sub(q[2], q[0]), h = cross(n, e2), a = dot(e1, h); if (Math.abs(a) < 1e-12) continue
       const s = sub(from, q[0]), u = dot(s, h) / a, r = cross(s, e1), w = dot(n, r) / a, d2 = dot(e2, r) / a; if (u >= -0.02 && w >= -0.02 && u + w <= 1.02 && d2 >= 0 && d2 <= IN + OUT) best = Math.max(best, d2 - IN) }
     return best < -1 ? null : {n, best} })
-  const bare = H.at.filter((v, i) => !over[i] && v[1] > brow - 0.06)
+  const bare = H.at.filter((v, i) => !over[i] && v[1] > brow - (v[2] < ears ? 0.2 : 0.06))
   over.forEach((o, i) => { if (!o) return; covered++; const v = H.at[i], {n, best} = o
     let e = EDGE; for (const b of bare) e = Math.min(e, Math.hypot(b[0] - v[0], b[1] - v[1], b[2] - v[2]))
     const t = e / EDGE, need = Math.min(MOST, UNDER + (DEEP - UNDER) * t * t * (3 - 2 * t) - best); if (need <= 0.0002) return

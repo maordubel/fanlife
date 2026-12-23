@@ -29,9 +29,9 @@ function still(m: THREE.SkinnedMesh) {
 /** the share of the scalp under hair that stands in front of it */
 export async function bald(id: string) {
   const scene = await load(id); scene.updateMatrixWorld(true); portrait(scene, id.replace(/-hi$/, ''), new Map(), false, true); scene.updateMatrixWorld(true)
-  const hair = still(scene.getObjectByName('Hair') as THREE.SkinnedMesh), headO = scene.getObjectByName('Head')!, head = still(headO as THREE.SkinnedMesh), brow = scene.getObjectByName('eye_l')!.getWorldPosition(new THREE.Vector3()).y + 0.05
+  const hair = still(scene.getObjectByName('Hair') as THREE.SkinnedMesh), headO = scene.getObjectByName('Head')!, head = still(headO as THREE.SkinnedMesh), eye = scene.getObjectByName('eye_l')!.getWorldPosition(new THREE.Vector3()), brow = eye.y + 0.05
   const P = head.geometry.attributes.position!, N = head.geometry.attributes.normal!, ray = new THREE.Raycaster(), a = new THREE.Vector3(), n = new THREE.Vector3(); let under = 0, out = 0
-  for (let i = 0; i < P.count; i++) { a.fromBufferAttribute(P, i); if (a.y < brow) continue; n.fromBufferAttribute(N, i).normalize()
+  for (let i = 0; i < P.count; i++) { a.fromBufferAttribute(P, i); if (a.y < (a.z < eye.z - 0.11 ? brow - 0.12 : brow)) continue; n.fromBufferAttribute(N, i).normalize()
     ray.set(a.clone().addScaledVector(n, -0.03), n); ray.far = 0.08; const hits = ray.intersectObject(hair); if (!hits.length) continue
     under++; if (hits[hits.length - 1]!.distance - 0.03 < 0.001) out++ }
   return {under, out}
@@ -69,4 +69,15 @@ describe('LIFE · an apron hangs from the back', () => {
     for (let i = 0; i < J.count; i++) for (let k = 0; k < 4; k++) if (W.getComponent(i, k) > 0.01 && /^(clavicle|upperarm|lowerarm|hand)/.test(a.skeleton.bones[J.getComponent(i, k)]!.name)) arms++
     expect(arms).toBe(0)
   })
+})
+
+/** between the points too: a single face of the nape stood 0.4 mm out of the player's hair, the first thing the opening shows */
+describe('LIFE · the back of the player\'s head, as the lens behind him sees it', () => {
+  it('is hair all over', async () => {
+    const scene = await load('look-hta-pogi-6-hi'); scene.updateMatrixWorld(true); portrait(scene, 'look-hta-pogi-6', new Map(), false, true); scene.updateMatrixWorld(true)
+    const hair = still(scene.getObjectByName('Hair') as THREE.SkinnedMesh), head = still(scene.getObjectByName('Head') as THREE.SkinnedMesh), eye = scene.getObjectByName('eye_l')!.getWorldPosition(new THREE.Vector3()), ray = new THREE.Raycaster(); let near = 9
+    for (let x = -0.03; x <= 0.03; x += 0.001) for (let y = -0.05; y <= 0.07; y += 0.0025) { const o = new THREE.Vector3(x, eye.y + 0.3 + y, eye.z - 2); ray.set(o, new THREE.Vector3(x, eye.y + y, eye.z - 0.1).sub(o).normalize())
+      const skin = ray.intersectObject(head)[0]; if (skin) near = Math.min(near, skin.distance - (ray.intersectObject(hair)[0]?.distance ?? 99)) }
+    expect(near).toBeGreaterThan(0.0005)
+  }, 90_000)
 })
