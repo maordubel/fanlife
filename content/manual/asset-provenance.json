@@ -3963,10 +3963,10 @@
       "key": "kit-worn-book-2026-12-23",
       "kind": "generated",
       "origin": "procedural",
-      "folder": "public/kits",
+      "folder": "public/club-kits/worn",
       "match": [
-        "worn/*.json",
-        "worn/shot/*/*.webp"
+        "*.json",
+        "shot/*/*.webp"
       ],
       "sourceUrl": null,
       "sourceTitle": "scripts/kits/worn · docs/rules/kit-worn-book.md · scripts/kits/jersey",
@@ -3980,9 +3980,9 @@
       "key": "kit-worn-marks-2026-12-23",
       "kind": "ui",
       "origin": "archive-scan",
-      "folder": "public/kits",
+      "folder": "public/club-kits/worn",
       "match": [
-        "worn/marks/*.webp"
+        "marks/*.webp"
       ],
       "sourceUrl": null,
       "sourceTitle": "public/club-kits/<club>/svg · scripts/kits/worn/build.mjs",
@@ -3997,9 +3997,9 @@
       "key": "kit-worn-own-marks-2026-12-23",
       "kind": "ui",
       "origin": "archive-scan",
-      "folder": "public/kits",
+      "folder": "public/club-kits/worn",
       "match": [
-        "worn/own/*.webp"
+        "own/*.webp"
       ],
       "sourceUrl": null,
       "sourceTitle": "brand/source/kits/hapoel-owner · public/club-kits · scripts/kits/worn/cut-marks.py",

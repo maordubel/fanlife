@@ -1,6 +1,6 @@
 /**
  * npm run kits:worn · every shirt of every club's archive as a WORN record (lib/kit/worn/record.ts): the game's index of
- * kits, `public/kits/worn/<club>.json`, and the printed marks it names, `public/kits/worn/marks/`.
+ * kits, `public/club-kits/worn/<club>.json`, and the printed marks it names, `public/club-kits/worn/marks/`.
  *
  *   node scripts/kits/worn/build.mjs [club …]
  *
@@ -14,7 +14,7 @@ import {existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync} from 'n
 import {chromium} from 'playwright'
 import sharp from 'sharp'
 
-const ROOT = new URL('../../../', import.meta.url).pathname, OUT = ROOT + 'public/kits/worn/', KITS = ROOT + 'public/club-kits/'
+const ROOT = new URL('../../../', import.meta.url).pathname, OUT = ROOT + 'public/club-kits/worn/', KITS = ROOT + 'public/club-kits/'
 const want = process.argv.slice(2), clubs = readdirSync(ROOT + 'content/generated/kit-svgs').map(f => f.replace('.json', '')).filter(c => c !== 'summary' && (!want.length || want.includes(c)))
 import {bare} from './cards.mjs'
 const read = (f, or) => existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : or
@@ -106,9 +106,9 @@ for (const club of clubs) {
       const era = eras[`${k.season}|${k.type}`], own = era && [`${KITS}${club}/crests/${era.split('/').pop()}`].find(existsSync)
       const c = own ? {own: `/club-kits/${club}/crests/${era.split('/').pop()}`} : await print('crest', layer(svg, 'club-crest'))
       if (c?.own) { const m = await sharp(KITS + club + '/crests/' + c.own.split('/').pop()).metadata(); marks.push({k: 'crest', f: c.own, x: 0.1, y: 0.485, w: r3(Math.min(0.072, 0.08 * m.width / m.height)), r: r3(m.height / m.width)}) }
-      else if (c) marks.push({k: 'crest', f: '/kits/worn/marks/' + c.f, x: 0.1, y: 0.485, w: r3(Math.min(0.072, 0.08 * c.w / c.h)), r: r3(c.h / c.w)})
-      const m = await print('maker', layer(svg, 'manufacturer')); if (m) marks.push({k: 'maker', f: '/kits/worn/marks/' + m.f, x: -0.1, y: 0.497, w: r3(Math.min(m.h / m.w < 0.5 ? 0.068 : 0.05, 0.05 * m.w / m.h)), r: r3(m.h / m.w), white: m.white})
-      const s = await print('sponsor', layer(svg, 'sponsor')); if (s) { const w = Math.min(0.27, Math.max(0.12, s.w * 0.0028), 0.11 * s.w / s.h); marks.push({k: 'sponsor', f: '/kits/worn/marks/' + s.f, x: 0, y: 0.39, w: r3(w), r: r3(s.h / s.w), white: s.white}) }
+      else if (c) marks.push({k: 'crest', f: '/club-kits/worn/marks/' + c.f, x: 0.1, y: 0.485, w: r3(Math.min(0.072, 0.08 * c.w / c.h)), r: r3(c.h / c.w)})
+      const m = await print('maker', layer(svg, 'manufacturer')); if (m) marks.push({k: 'maker', f: '/club-kits/worn/marks/' + m.f, x: -0.1, y: 0.497, w: r3(Math.min(m.h / m.w < 0.5 ? 0.068 : 0.05, 0.05 * m.w / m.h)), r: r3(m.h / m.w), white: m.white})
+      const s = await print('sponsor', layer(svg, 'sponsor')); if (s) { const w = Math.min(0.27, Math.max(0.12, s.w * 0.0028), 0.11 * s.w / s.h); marks.push({k: 'sponsor', f: '/club-kits/worn/marks/' + s.f, x: 0, y: 0.39, w: r3(w), r: r3(s.h / s.w), white: s.white}) }
     }
     const whole = !!over.base, front = flat || whole ? [] : design(svg, base)
     // a white mark on a white stripe is no mark: the shirt leaves its colour plain behind the sponsor, and the maker is printed in the shirt's own colour

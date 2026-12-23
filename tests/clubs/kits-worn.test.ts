@@ -6,7 +6,7 @@ import {_forgetBooks, loadWorn} from '@/lib/kit/worn/book'
 import {kitsWorn} from '@/lib/clubs/kits-worn'
 import {loadKitWear, lookOfWorn, _forgetKits} from '@/lib/life/hood/kitWear'
 
-const books = readdirSync('public/kits/worn').filter(f => f.endsWith('.json')).map(f => JSON.parse(readFileSync(`public/kits/worn/${f}`, 'utf8')) as KitBook)
+const books = readdirSync('public/club-kits/worn').filter(f => f.endsWith('.json')).map(f => JSON.parse(readFileSync(`public/club-kits/worn/${f}`, 'utf8')) as KitBook)
 const book = (c: string) => books.find(b => b.club === c)!
 const HEX = /^#[0-9a-f]{6}$/i
 
@@ -27,7 +27,7 @@ describe('the kit book: every shirt taken apart once (docs/rules/kit-worn-book.m
   it('a checked shirt has its crest and its photographed garment, on its card unless the owner drew the card', () => {
     for (const b of books) for (const k of b.kits.filter(k => k.grade === 'checked')) {
       expect(k.marks.some(m => m.k === 'crest'), `${b.club} ${k.id}`).toBe(true)
-      expect(existsSync(`public/kits/worn/shot/${b.club}/${k.id}.webp`), k.id).toBe(true)
+      expect(existsSync(`public/club-kits/worn/shot/${b.club}/${k.id}.webp`), k.id).toBe(true)
       if (!k.svg.endsWith('.svg')) continue
       const s = readFileSync('public' + k.svg, 'utf8'); if (s.includes('data-layer="')) expect(s, k.id).toContain('data-worn="shot"')
     }

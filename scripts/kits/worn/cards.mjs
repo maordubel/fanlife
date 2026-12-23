@@ -11,7 +11,7 @@ const OPEN = '<g data-worn="drawing" display="none">', SHOT = '</g><image data-w
 /** the card without the picture */
 export const bare = s => { const i = s.indexOf(OPEN); return i < 0 ? s : s.slice(0, i) + s.slice(i + OPEN.length, s.lastIndexOf(SHOT)) + '</svg>' }
 export function dress(club) {
-  const dir = `public/kits/worn/shot/${club}`, svgs = `public/club-kits/${club}/svg`; let n = 0
+  const dir = `public/club-kits/worn/shot/${club}`, svgs = `public/club-kits/${club}/svg`; let n = 0
   if (!existsSync(svgs)) return 0
   const shots = new Set(existsSync(dir) ? readdirSync(dir).map(f => f.replace(/\.webp$/, '')) : [])
   for (const f of readdirSync(svgs)) { if (!f.endsWith('.svg')) continue

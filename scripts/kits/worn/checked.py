@@ -4,7 +4,7 @@ written as records in metres (lib/kit/worn/record.ts). Writes content/manual/kit
 """
 import json, math, os, random
 R = os.path.dirname(os.path.abspath(__file__)) + '/../../../'
-OWN, CK, MK = '/kits/worn/own/', '/club-kits/', '/club-kits/marks/'
+OWN, CK, MK = '/club-kits/worn/own/', '/club-kits/', '/club-kits/marks/'
 W, K = '#f6f5f2', '#15161a'
 from PIL import Image
 def own(n):

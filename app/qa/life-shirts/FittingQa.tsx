@@ -24,7 +24,7 @@ export function FittingQa({ club, id, age: a0, lite }: { club: string; id: strin
       <canvas ref={canvas} style={{ inlineSize: '100%', blockSize: '100%', touchAction: 'none' }} onPointerMove={e => { if (e.buttons) turn.current += e.movementX * 0.01 }} data-testid="fitting" data-kit={k?.id} />
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, padding: 8 }}>
         <select style={{ ...box, flex: '1 1 240px' }} value={at} onChange={e => setAt(Number(e.target.value))}>{kits.map((x, i) => <option key={x.id} value={i}>{x.season} · {x.slot} · {x.grade} · {x.id}</option>)}</select>
-        {AGES.map(n => <button key={n} type="button" style={box} aria-pressed={n === age} onClick={() => setAge(n)}>{n}</button>)}
+        {AGES.map(n => <button key={n} type="button" className="min-h-tap" style={box} aria-pressed={n === age} onClick={() => setAge(n)}>{n}</button>)}
       </div>
     </main>
   )

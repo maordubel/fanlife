@@ -5,7 +5,7 @@
  * it, and where the crest, the maker and the sponsor sit, in METRES on a grown man's shirt. `paint.ts` paints it on the
  * jersey's own flat pattern (`human/jersey.ts`), so a crest is as round on the chest as it was on the club's own.
  *
- * The records are the game's index of kits: `public/kits/worn/<club>.json`, every shirt of the club's archive, built by
+ * The records are the game's index of kits: `public/club-kits/worn/<club>.json`, every shirt of the club's archive, built by
  * `npm run kits:worn` from the studio-cut drawings, with the shirts checked by eye against the owner's drawings or a
  * photograph written by hand in `content/manual/kits-worn/<club>.json` (they win). Pure: no DOM, no three.
  */
@@ -51,7 +51,7 @@ export type KitBook = {club: string; v: number; kits: WornKit[]}
 
 /** the jersey's flat pattern on its square picture, in the same metres (scripts/kits/jersey/finish.py lays the cloth the same way) */
 export const ATLAS = {size: 1.1, front: {x: 0.315, y: 0.715, s: 1, half: 0.315, top: 0.745}, back: {x: 0.865, y: 0.51, s: 0.7, half: 0.33, top: 0.72}, left: {x: 0.255, y: 1.06, half: 0.25, top: 0.26}, right: {x: 0.765, y: 1.06, half: 0.25, top: 0.26}, collar: {x: 0.64, y: 0.56, w: 0.44, h: 0.1}} as const
-export const BOOK_URL = (club: string) => `/kits/worn/${club}.json`
+export const BOOK_URL = (club: string) => `/club-kits/worn/${club}.json`
 
 const GRADES: Grade[] = ['checked', 'catalogue', 'drawn']
 /** the home shirt of a season: the best documented record of that season's home shirts, the archive's order breaking a tie */

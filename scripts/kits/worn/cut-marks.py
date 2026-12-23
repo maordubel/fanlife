@@ -6,7 +6,7 @@ import glob, os
 import numpy as np
 from PIL import Image, ImageFilter
 R = os.path.dirname(os.path.abspath(__file__)) + '/../../../'
-OWN, OUT = R + 'brand/source/kits/hapoel-owner/', R + 'public/kits/worn/own/'
+OWN, OUT = R + 'brand/source/kits/hapoel-owner/', R + 'public/club-kits/worn/own/'
 os.makedirs(OUT, exist_ok=True)
 
 def cut(name, src, box, how='white', lo=90, hi=185, big=5, clear=False, erase=(), turn=0):

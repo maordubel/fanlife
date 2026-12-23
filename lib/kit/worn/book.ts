@@ -1,5 +1,5 @@
 /**
- * THE KIT BOOK of a club, for any feature in the browser (owner, 23.12.2026): `public/kits/worn/<club>.json` read once and
+ * THE KIT BOOK of a club, for any feature in the browser (owner, 23.12.2026): `public/club-kits/worn/<club>.json` read once and
  * kept. A record is asked for by the archive's own kit id; a server or a script reads the same file from disk.
  */
 import {BOOK_URL, type KitBook, type WornKit} from './record'
