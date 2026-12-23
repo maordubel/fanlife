@@ -10,7 +10,7 @@ const TOWNS: FrontTown[] = ['tlv', 'ath']
 describe('the city kit\'s fronts', () => {
   it('lays only pieces Blender baked, for every wall of both towns', () => {
     for (const town of TOWNS) for (let id = 0; id < 300; id++) for (const k of [{}, {main: false}, {side: true, yard: true}, {side: true}, {open: false}, {h: 3.2}, {L: 27, e: {x: 27, z: 0}}])
-      for (const p of [...frontPieces(wall(id, k), {town, year: 1960 + id % 60}), ...roofPieces({id, x: 0, z: 0, h: 12, r: 6, ry: 0}, town, 1960 + id % 60)]) expect(kit.pieces, p.m).toHaveProperty(p.m)
+      { const year = 1960 + id % 60; for (const p of [...frontPieces(wall(id, k), {town, year}), ...roofPieces({id, x: 0, z: 0, h: 12, r: 6, ry: 0}, town, year)]) expect(kit.pieces, p.m).toHaveProperty(p.m) }
   })
   it('gives the same wall the same front every time', () => {
     expect(frontPieces(wall(7), {town: 'tlv', year: 1986})).toEqual(frontPieces(wall(7), {town: 'tlv', year: 1986}))

@@ -48,7 +48,7 @@ describe('LIFE · the field', () => {
 })
 
 describe('LIFE · when a model does not arrive', () => {
-  const o = {parent: new THREE.Group(), lite: true, year: 1985, town: 'tlv' as const, banned: () => false}
+  const o = {parent: new THREE.Group(), lite: true, year: 1986, town: 'tlv' as const, banned: () => false}
   it('the drawn cars and things stay; when they all arrive the drawn ones leave', async () => {
     for (const ok of [false, true]) {
       setModelLoader(async () => (ok ? raw() : null))
