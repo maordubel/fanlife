@@ -2931,7 +2931,10 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     warmBusy = true
     // and its own pictures uploaded a few a frame before it is shown (a look's 1.4 MB, a facade's picture): shown un-uploaded,
     // they were uploaded inside the frame that first drew them
-    compileSafe(root, cam, scene).then(async () => { let k = 0; for (const t of new Set(freshTex)) if (upload(t) && ++k % 3 === 0) await nextFrame() }).catch(() => undefined)
+    compileSafe(root, cam, scene).then(async () => { let k = 0
+      // (what has no picture to wait for is ready now)
+      for (const o of shown) { const own: THREE.Texture[] = []; for (const m of ([] as THREE.Material[]).concat((o as THREE.Mesh).material)) texOf(m, own); if (!own.length) o.layers.enable(0) }
+      for (const t of new Set(freshTex)) if (upload(t) && ++k % 3 === 0) await nextFrame() }).catch(() => undefined)
       .finally(() => { root.children = []; shown.forEach(o => o.layers.enable(0)); for (const o of fresh) for (const m of ([] as THREE.Material[]).concat((o as THREE.Mesh).material)) settled.add(m); warmBusy = false })
   }
   /** three's compileAsync, without its two traps (engine round, 15.12.2026: the soak caught both): a material whose program

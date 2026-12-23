@@ -144,7 +144,7 @@ const DUMMY = new THREE.Object3D()
 const tintLift = (c: THREE.Color, k: number) => c.convertLinearToSRGB().lerp(WHITE, k).convertSRGBToLinear()
 const hsl = {h: 0, s: 0, l: 0}
 /** a club's cloth: the more colour in it, the less white and light it takes (a bright red leaves the film tone map orange); a white shirt stays white */
-const clothLift = (c: THREE.Color, k: number) => { const s = c.getHSL(hsl, THREE.SRGBColorSpace).s * (1 - Math.abs(2 * hsl.l - 1)); return tintLift(c, k * (1 - 0.6 * s)).multiplyScalar(1 - 0.42 * s) }
+const clothLift = (c: THREE.Color, k: number) => { const s = c.getHSL(hsl, THREE.SRGBColorSpace).s * (1 - Math.abs(2 * hsl.l - 1)); tintLift(c, k * (1 - s)).multiplyScalar(1 - 0.38 * s); const low = Math.min(c.r, c.g, c.b) * 0.5 * s; c.r -= low; c.g -= low; c.b -= low * 0.4; return c }
 /** a stable number for a person who has no street seed (a named one): what he is made of, never Math.random, so he stands
  *  the same way on every visit */
 function stableSeed(h: Human): number {
