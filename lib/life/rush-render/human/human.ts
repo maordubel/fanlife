@@ -732,8 +732,8 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
         // a held prop hangs off the root, so a stand-in or far-tier body must not keep the skinned body's phone floating beside it
         if (h.prop && !on) h.prop.visible = false
         const wasFar = h.farOn; h.farOn = false
-        // the far body: not the player, not who is spoken to, not somebody sitting; packed into the troupe's one draw
-        if (!(on && h.model) && h.dist < 1e8 && h.dist >= 0 && (h.o.rank ?? 2) > 0 && !h.root.userData.onPave && !lensHidden(h.root) && (h.root.getWorldPosition(v1), v1.distanceTo(eye) > (x.lite ? DOLL_TO + (wasFar ? -1 : 0) : farFrom))) {
+        // the far body: not the player, not who is spoken to once his own body is here, not somebody sitting; packed into the troupe's one draw
+        if (!(on && h.model) && h.dist < 1e8 && (h.dist >= 0 || !h.model) && (h.o.rank ?? 2) > 0 && !h.root.userData.onPave && !lensHidden(h.root) && (h.root.getWorldPosition(v1), v1.distanceTo(eye) > (x.lite ? DOLL_TO + (wasFar ? -1 : 0) : farFrom))) {
           h.root.getWorldQuaternion(fq); fe.setFromQuaternion(fq, 'YXZ')
           if (farPool.put(h, v1.x, v1.y, v1.z, fe.y, h.o.height, topOf(h), h.o)) {
             h.farOn = true

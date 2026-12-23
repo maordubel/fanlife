@@ -86,6 +86,33 @@ export async function loadHomeSet(lite: boolean, lit = 0.74): Promise<ShopSet | 
   return k
 }
 
+/** a printed picture on cream paper: a cut-out photograph has no paper of its own, and the bake printed it black */
+function print(url: string, w: number, h: number): THREE.CanvasTexture {
+  const c = document.createElement('canvas'); c.width = Math.round(512 * w / h); c.height = 512
+  const g = c.getContext('2d')!, t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4
+  g.fillStyle = '#e9e2d3'; g.fillRect(0, 0, c.width, c.height)
+  const im = new Image(); im.onload = () => { const k = Math.min(c.width * 0.86 / im.width, c.height * 0.9 / im.height); g.drawImage(im, (c.width - im.width * k) / 2, (c.height - im.height * k) / 2, im.width * k, im.height * k); t.needsUpdate = true }
+  im.src = url
+  return t
+}
+/** what the flat's bake got wrong, put right over it (scripts/life/blender/rooms/home_set.py has the same places) */
+function finishHome(group: THREE.Group, owned: {dispose(): void}[]): number {
+  const hang = (name: string, map: THREE.Texture, w: number, h: number, at: [number, number, number], ry: number, rz = 0) => {
+    const g = new THREE.PlaneGeometry(w, h), m = new THREE.MeshBasicMaterial({map, color: '#d8d2c8'}), pic = new THREE.Mesh(g, m)
+    pic.name = `home-flat.${name}`; pic.position.set(...at); pic.rotation.set(0, ry, rz); group.add(pic); owned.push(map, g, m) }
+  hang('kitchen-picture', wallArt('sea', '#b3261e', '#f2ead8', 3), 0.31, 0.21, [-7.2, 2.15, 6.56], Math.PI) // k.blessing hung with its face to the wall
+  hang('wardrobe-poster', print('/brand/magazine/photos/father-son.webp', 0.44, 0.62), 0.44, 0.62, [-4.43, 1.4, -5.926], 0, -0.04)
+  // the dresser's glass was baked as a grey board over its plates: that board is taken off, the shelves stand open
+  const inside = (p: THREE.Vector3) => p.x > -7.86 && p.x < -6.54 && p.y > 0.92 && p.y < 1.71 && p.z > 6.283 && p.z < 6.304
+  const v = new THREE.Vector3()
+  for (const o of group.children) { const mesh = o as THREE.Mesh; if (mesh.name !== 'home-flat.furniture' || !mesh.geometry.index) continue
+    mesh.updateMatrix()
+    const ix = mesh.geometry.index, pos = mesh.geometry.attributes.position!, keep: number[] = []
+    for (let i = 0; i < ix.count; i += 3) { const tri = [ix.getX(i), ix.getX(i + 1), ix.getX(i + 2)]; if (!tri.every(k => inside(v.fromBufferAttribute(pos, k).applyMatrix4(mesh.matrix)))) keep.push(...tri) }
+    if (keep.length < ix.count) mesh.geometry.setIndex(keep) }
+  return 4
+}
+
 /** a baked Blender set by its file tag and its baked groups (anything else in the file is glass or a mirror) */
 /** a tiled floor laid over a set's `floor` group (its colour and relief at full sharpness, `metres` a tile) */
 export type FloorTiles = {color: THREE.Texture; normal?: THREE.Texture; metres: number}
@@ -138,8 +165,6 @@ export async function loadBakedSet(tag: string, groups: readonly string[], lite:
     mesh.renderOrder = name === 'glass' ? 2 : 0
     group.add(mesh)
   }
-  // the kitchen's framed picture was baked with its face to the wall: its picture hangs on the side he sees (home_set.py k.blessing)
-  if (tag === 'home-flat') { const art = wallArt('sea', '#b3261e', '#f2ead8', 3), g = new THREE.PlaneGeometry(0.31, 0.21), m = new THREE.MeshBasicMaterial({map: art, color: '#d8d2c8'}), pic = new THREE.Mesh(g, m)
-    pic.name = 'home-flat.k-picture'; pic.position.set(-7.2, 2.15, 6.56); pic.rotation.y = Math.PI; group.add(pic); owned.push(art, g, m); tris += 2 }
+  if (tag === 'home-flat') { const done = finishHome(group, owned); tris += done }
   return {group, tris, floorY, dispose: () => { group.removeFromParent(); for (const c of [...group.children]) c.removeFromParent(); for (const o of owned) o.dispose() }}
 }
