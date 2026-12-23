@@ -1,7 +1,7 @@
 import {describe, expect, it} from 'vitest'
 import {readFileSync} from 'node:fs'
 import * as THREE from 'three'
-import {CLIP_PHASE, FREE_EASE, forgetCarriage, GAIT_BONES, gaitBand, heroCarriage, heroGait, newBand, newGait, newSwing, REDUCED, standInStrut, SWAGGER, swingArms, type CarriageIn, type Carrier} from '@/lib/life/rush-render/human/heroGait'
+import {BRISK_REACH, CLIP_PHASE, FREE_EASE, forgetCarriage, GAIT_BONES, gaitBand, heroCarriage, heroGait, newBand, newGait, newSwing, REDUCED, standInStrut, SWAGGER, swingArms, type CarriageIn, type Carrier} from '@/lib/life/rush-render/human/heroGait'
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import {HERO_STRIDE, heroMotion, motionFor} from '@/lib/life/rush-render/human/motion'
@@ -73,13 +73,14 @@ describe('LIFE · the player\'s walk (owner, 21.12.2026: more human, slower, sur
     const lowest = fy.indexOf(Math.min(...fy)) / N; expect(lowest).toBeGreaterThan(0.05); expect(lowest).toBeLessThan(0.4) // flat on the ground through the left stance
   })
 
-  it('a stroll is a walk, not a jog: his body\'s own casual walk, the planted foot sliding by under 5 % at every age', () => {
+  it('his walk is brisk and still a walk (owner, 23.12.2026: "ההליכה איטית מידי"), the planted foot sliding by under 6 % at every age', () => {
     for (const age of [6, 7, 9, 12, 13, 15, 18, 19, 30]) {
       const B = body(age), sp = strollShare(B.b, WALK) * WALK
       const band = gaitBand(newBand(), sp, B.wLen, B.wDur, B.rLen, B.rDur, B.sc)
-      expect(band.run, `age ${age}: still a walk`).toBeLessThan(0.05)
-      expect(band.skate, `age ${age}: stride ÷ ground`).toBeLessThan(0.05)
-      expect(sp, `age ${age}: a human walk`).toBeGreaterThan(0.6); expect(sp).toBeLessThan(1.3)
+      expect(band.run, `age ${age}: still a walk`).toBeLessThanOrEqual(BRISK_REACH + 1e-6)
+      expect(band.skate, `age ${age}: stride ÷ ground`).toBeLessThan(0.06)
+      expect(sp, `age ${age}: a brisk human walk`).toBeGreaterThanOrEqual(1.69); expect(sp).toBeLessThan(2.3)
+      expect(sp / band.cycle * 120, `age ${age}: steps a minute`).toBeLessThan(200)
       // and the governor's own pace for the body matches what the files say
       expect(OWN_PACE[B.b.cast] * B.b.height).toBeCloseTo(B.wLen * B.sc / B.wDur, 1)
     }
@@ -95,7 +96,7 @@ describe('LIFE · the player\'s walk (owner, 21.12.2026: more human, slower, sur
       return {t, s}
     }
     // the walk is not shortened to save time: a crossing takes what a human walk takes (rule life-walk-stays-a-walk), the
-    // street's old jog pace over his body's own walk pace (about 5 for a man, 8 for a boy of seven); only sprint is quicker
+    // street's old jog pace over his body's own brisk walk (about 2.7 for a man, 3.3 for a boy of seven); only sprint is quicker
     for (const age of [7, 15, 30]) for (const m of [40, 150]) {
       const before = go(m, false, age).t, after = go(m, true, age).t, share = strollShare(heroBody(age), WALK)
       expect(after / before, `age ${age}, ${m} m: a walk all the way`).toBeGreaterThan(0.9 / share)
@@ -104,7 +105,7 @@ describe('LIFE · the player\'s walk (owner, 21.12.2026: more human, slower, sur
     // a step off is a walk at once (the sim's grip is unchanged), and letting go is standing still
     let s = startSim(l); const g = strutStart(), share = strollShare(heroBody(30), WALK)
     for (let i = 0; i < 0.2 / STEP; i++) s = stepSim(l, s, strutStep(g, {x: 0, z: -1, sprint: false, act: false}, STEP, share))
-    expect(s.speed).toBeGreaterThan(share * WALK * 0.85); expect(s.speed).toBeLessThan(1.3)
+    expect(s.speed).toBeGreaterThan(share * WALK * 0.85); expect(s.speed).toBeLessThan(2.3)
     // a half push is a walk however long it is held
     const half = strutStep(strutStart(), {x: 0, z: -0.6, sprint: false}, 30, share); expect(Math.abs(half.z)).toBeCloseTo(share, 5)
     // sprint passes whole
@@ -119,14 +120,14 @@ describe('LIFE · the player\'s walk (owner, 21.12.2026: more human, slower, sur
       expect(top, `age ${age}: held 3 s`).toBeLessThan(pace * 1.05); expect(s.speed).toBeGreaterThan(pace * 0.95)
       // the walk's own band: never the jog clip
       const B = body(age), band = gaitBand(newBand(), s.speed, B.wLen, B.wDur, B.rLen, B.rDur, B.sc)
-      expect(band.run, `age ${age}: the walk clip`).toBeLessThan(0.05)
+      expect(band.run, `age ${age}: the walk clip`).toBeLessThanOrEqual(BRISK_REACH + 1e-6)
       for (let i = 0; i < 60 / STEP; i++) s = stepSim(l, s, strutStep(g, {x: 0, z: -1, sprint: false, act: false}, STEP, share))
       expect(s.speed, `age ${age}: held a minute`).toBeLessThan(pace * 1.05)
     }
     // the governor itself: the full push is cut to the walk on every step, never to anything faster
     const share = strollShare(heroBody(30), WALK), g = strutStart()
     for (let i = 0; i < 3 / STEP; i++) { const o = strutStep(g, {x: 0.6, z: -0.8, sprint: false}, STEP, share); expect(Math.hypot(o.x, o.z)).toBeCloseTo(share, 5) }
-    expect(Object.keys(STRUT).sort()).toEqual(['cruise', 'stroll']) // no hold, build or push left to roll him up
+    expect(Object.keys(STRUT).sort()).toEqual(['cruise', 'least', 'stroll']) // no hold, build or push left to roll him up
   })
 
   it('sprint with the legs gone is the jog, not the old pace; letting go of sprint is the walk again at once', () => {

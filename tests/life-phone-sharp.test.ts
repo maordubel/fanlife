@@ -1,6 +1,6 @@
 import {readFileSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
-import {LOW_MEMORY_DPR, PHONE_CITY_DPR, phoneCityLadder, sharpGovernor} from '@/lib/life/rush-render/look/sharp'
+import {LOW_MEMORY_DPR, PHONE_CITY_DPR, PHONE_OPEN_DPR, phoneCityLadder, sharpGovernor} from '@/lib/life/rush-render/look/sharp'
 
 const drawn = (l: ReturnType<typeof phoneCityLadder>) => l.scales.map(s => Math.round(s * l.max * 100) / 100)
 const V = 1000 / 60
@@ -17,20 +17,16 @@ function phone(o: {dpr?: number; hurt?: () => boolean} = {}) {
 }
 const vsync = (ms: number) => Math.max(1, Math.ceil(ms / V - 1e-6)) * V
 const fast = () => V
-/** a queue of frames: what one frame leaves over is paid by the next, so a 20 ms frame shows as 17, 17, 17, 17, 33 */
-const queue = (cost: (dpr: number) => number) => { let owed = 0; return (d: number) => { const c = cost(d); if (c <= V) { owed = 0; return V } owed += c - V; let n = 1; while (owed >= V) { owed -= V; n++ } return n * V } }
+/** Low Power Mode: 30 frames a second whatever is drawn */
+const low = (ms: number) => Math.max(2, Math.ceil(ms / V - 1e-6)) * V
 
-describe('LIFE · a phone draws the real streets sharp (owner, 22.12.2026)', () => {
-  it('an iPhone opens sharper than one pixel per pixel and may climb', () => {
+describe('LIFE · a phone draws the real streets sharp (owner, 22 and 23.12.2026)', () => {
+  it('an iPhone opens sharp and may climb; no phone is ever drawn under one pixel per pixel', () => {
     const l = phoneCityLadder(3)
-    expect(l.max).toBe(PHONE_CITY_DPR)
-    expect(drawn(l)[l.start]).toBe(1.4)
-  })
-  it('a slow phone can still come down as far as it could before', () => {
+    expect(l.max).toBe(PHONE_CITY_DPR); expect(drawn(l)[l.start]).toBe(PHONE_OPEN_DPR)
     for (const dpr of [1, 1.5, 2, 2.625, 3]) {
       const d = drawn(phoneCityLadder(dpr))
-      expect(d.at(-1)).toBe(0.5)
-      expect(d).toContain(1)
+      expect(d.at(-1)).toBe(1)
       for (let i = 1; i < d.length; i++) expect(d[i]!).toBeLessThan(d[i - 1]!)
     }
   })
@@ -43,59 +39,28 @@ describe('LIFE · a phone draws the real streets sharp (owner, 22.12.2026)', () 
 })
 
 describe('LIFE · the phone picks its sharpness by its real speed', () => {
-  it('a fast phone climbs once and stays', () => {
-    expect(phone().run(60, fast).seen).toEqual([1.4, 1.7])
+  it('a fast phone climbs once and stays', () => { expect(phone().run(60, fast).seen).toEqual([1.7, 2]) })
+  it('a phone in Low Power Mode (30 frames whatever it draws) is as sharp as any', () => { expect(phone().run(120, () => low(12)).seen).toEqual([1.7, 2]) })
+  it('the owner\'s own phone, 23.12.2026: 59 ms at any sharpness is not the pixels, so it stays sharp and rarely asks', () => {
+    const p = phone().run(600, () => 59.3)
+    expect(p.now()).toBe(1.7); expect(p.seen.length).toBeLessThan(14)
   })
-  it('a stall while loading, or a long frame now and then, costs nothing', () => {
-    expect(phone().run(60, (_, i) => i === 1 ? 250 : V).seen).toEqual([1.4, 1.7])
-    expect(phone().run(120, (_, i) => i % 1200 === 1100 ? 100 : V).seen).toEqual([1.4, 1.7])
-    expect(phone().run(60, (_, i) => i % 25 ? V : 2 * V).seen).toEqual([1.4, 1.7])
-  })
-  it('two long frames together cost nothing', () => {
-    expect(phone().run(60, (_, i) => i === 400 || i === 405 ? 90 : V).seen).toEqual([1.4, 1.7])
-  })
-  it('a bad start is not for ever', () => {
-    const p = phone().run(1, () => 250)
-    expect(p.now()).toBeLessThan(1.4)
-    expect(p.run(400, fast).now()).toBe(1.7)
+  it('a stall while loading, long frames now and then, cost nothing', () => {
+    for (const f of [(_: number, i: number) => i < 3 ? 250 : V, (_: number, i: number) => i % 1200 === 1100 ? 100 : V, (_: number, i: number) => i % 25 ? V : 2 * V, (_: number, i: number) => i === 400 || i === 405 ? 90 : V])
+      expect(phone().run(120, f).seen).toEqual([1.7, 2])
   })
   it('a phone that cannot hold the sharpest step settles below it and does not pump', () => {
-    const p = phone().run(600, d => vsync(6 + 4.5 * d * d))
-    expect(p.now()).toBe(1.4)
-    expect(p.seen.length).toBeLessThan(12)
+    const p = phone().run(900, d => vsync(8 + 8 * d * d))
+    expect(p.now()).toBe(1.7); expect(p.seen.length).toBeLessThan(16)
   })
-  it('a phone that drops every few frames does not call itself fast', () => {
-    expect(phone().run(300, queue(d => 9 + 5 * d * d)).now()).toBeLessThanOrEqual(1.15)
-    // (16.8 ms at 1.4: it holds that one, and not 1.7)
-    expect(phone().run(300, queue(d => 6 + 5.5 * d * d)).now()).toBe(1.4)
-    expect(phone().run(300, queue(d => 10 + 7 * d * d)).now()).toBeLessThanOrEqual(1)
+  it('a phone whose pixels do cost comes down until it holds 30, and no further', () => {
+    const p = phone().run(40, d => vsync(6 + 15 * d * d))
+    expect(p.now()).toBeGreaterThanOrEqual(1.2); expect(vsync(6 + 15 * p.now() ** 2)).toBeLessThanOrEqual(40)
+    expect(phone().run(60, d => vsync(10 + 60 * d * d)).now()).toBe(1)
   })
-  it('a heavy moment does not leave it softer than one pixel per pixel for long', () => {
-    for (const heavy of [0.35, 0.84, 6]) expect(phone().run(heavy, () => 70).run(16, fast).now()).toBeGreaterThanOrEqual(1)
-  })
-  it('held at one pixel per pixel, it still steps down when the scene gets heavier, and never holds a sharper step', () => {
-    const p = phone().run(20, () => 2 * V)
-    expect(p.now()).toBe(1)
-    expect(p.run(20, d => vsync(48 * d * d)).now()).toBeLessThan(0.8)
-    const q = phone().run(30, () => 2 * V).run(120, d => d > 1.2 ? 2 * V : V)
-    expect(q.now()).toBeLessThanOrEqual(1.15)
-  })
-  it('walking into a heavy scene gives its sharpness up at once', () => {
-    const p = phone().run(60, fast)
-    expect(p.now()).toBe(1.7)
-    expect(p.run(1.2, queue(d => 8 + 16 * d * d)).now()).toBeLessThanOrEqual(1)
-  })
-  it('a slow phone steps down until it holds', () => {
-    expect(phone().run(30, d => vsync(4 + 20 * d * d)).now()).toBeLessThanOrEqual(0.72)
-  })
-  it('an overloaded phone is helped within half a second', () => {
-    const p = phone().run(0.5, () => 90)
-    expect(p.now()).toBeLessThan(1)
-  })
-  it('a phone held to 30 frames whatever it draws is not left blurred', () => {
-    const p = phone().run(30, () => 2 * V)
-    expect(p.now()).toBe(1)
-    expect(p.run(120, () => 2 * V).now()).toBe(1)
+  it('a heavy moment gives it back', () => {
+    expect(phone().run(6, () => 70).run(200, fast).now()).toBe(2)
+    expect(phone().run(1, () => 250).run(200, fast).now()).toBe(2)
   })
   it('a picture lost once comes back softer at the next frame', () => {
     let hurt = false
@@ -118,6 +83,17 @@ describe('LIFE · the phone picks its sharpness by its real speed', () => {
 })
 
 describe('smooth edges on a phone', () => {
+  it('draws the street into one smoothed, packed target and finishes the grade on the screen', async () => {
+    const {canSmooth, onScreen, coverCutouts, SAMPLES} = await import('@/lib/life/rush-render/look/phonePost'), T = await import('three')
+    const src = readFileSync('lib/life/rush-render/stage.ts', 'utf8'), grade = src.slice(src.indexOf('fragmentShader: `uniform sampler2D tDiffuse')), body = grade.slice(0, grade.indexOf('`,'))
+    expect(onScreen(body)).toMatch(/tonemapping_fragment>\s*#include <colorspace_fragment>/)
+    expect(() => onScreen('void main(){}')).toThrow()
+    const gl = (ext: boolean, n: number) => ({MAX_SAMPLES: 1, getExtension: () => ext ? {} : null, getParameter: () => n}) as never
+    expect([canSmooth(gl(true, SAMPLES)), canSmooth(gl(false, 8)), canSmooth(gl(true, 2))]).toEqual([true, false, false])
+    const leaf = new T.MeshStandardMaterial({alphaTest: .4}), wall = new T.MeshStandardMaterial()
+    coverCutouts(new T.Group().add(new T.Mesh(undefined, leaf), new T.Mesh(undefined, wall)), new WeakSet())
+    expect([leaf.alphaToCoverage, wall.alphaToCoverage]).toEqual([true, false])
+  })
   it('measures its step off the picture it reads, at whatever scale the governor draws', async () => {
     const {phoneEdges} = await import('@/lib/life/rush-render/look/edges')
     const {WebGLRenderTarget} = await import('three')
@@ -143,8 +119,8 @@ describe('smooth edges on a phone', () => {
   it('is drawn last on the light picture, and a phone\'s grain does not move', async () => {
     const {readFileSync} = await import('node:fs'), src = readFileSync('lib/life/rush-render/stage.ts', 'utf8')
     const at = (s: string) => { const i = src.indexOf(s); expect(i, s).toBeGreaterThan(0); return i }
-    expect(at('if (edges) composer.addPass(edges)')).toBeGreaterThan(at('composer.addPass(new OutputPass())'))
-    expect(src).toContain('const edges = lite ? phoneEdges() : null')
+    expect(at('if (edges) passes?.addPass(edges)')).toBeGreaterThan(at('passes?.addPass(new OutputPass())'))
+    expect(src).toContain('const edges = lite && passes ? phoneEdges() : null')
     expect(src).not.toMatch(/edges\.enabled/)
     expect(src).toContain('fract(uTime*7.)*uGrain')
   })

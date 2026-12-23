@@ -41,6 +41,7 @@ import {carCabin, carPaints, carShell, cityGlowTexture, dressDistrict, type Dist
 import {loadKit, SHADOW_LAYER} from './look/kit'
 import {placesLook} from '@/lib/life/hood/places/worker'
 import {beaconNear, lightStreet, onPhone, pictureCap, sendCut, sendUnder} from './look/diet'
+import {canSmooth, coverCutouts, createPhonePost, type PhonePost} from './look/phonePost'
 import {gpuHurt, phoneCityLadder, sharpGovernor} from './look/sharp'
 import {eraGrade} from '@/lib/life/hood/era'
 import {inShop, type ShopId} from '@/lib/life/hood/places/shop'
@@ -202,7 +203,7 @@ export type Stage = {
   dispose(): void
 }
 export type WarmReport = {scanMs?: number; uploadMs?: number; compileMs?: number; textures: number; programs: number; ms: number}
-export type StageStats = {/** rooms whose builder failed (the street stays playable; audit 18.12) */ failed?: {room: string; error: string}[]; /** QA: where the lens is, and the interior frame it is easing to (places/frame.ts) */ lens?: {x: number; y: number; z: number; near: number; fov: number; /** the spring arm's share indoors (1: the whole arm) */ arm: number}; /** objects compiled off the camera after boot (QA) */ lateWarm?: number; /** something new is still held off the camera (QA) */ warming?: boolean; /** shader programs built so far (a rise while he walks is a compile hitch) */ programs?: number; calls: number; triangles: number; ms: number; fps: number; scale: number; mirror: number; textures: number; geometries: number; /** the road is dry: no mirror pass */ dry?: boolean; wet?: number}
+export type StageStats = {/** ms a frame: the street's own thinking, and handing it to the card */ cpu?: number; draw?: number; /** drawn into the smoothed target (look/phonePost.ts) */ smooth?: boolean; /** rooms whose builder failed (the street stays playable; audit 18.12) */ failed?: {room: string; error: string}[]; /** QA: where the lens is, and the interior frame it is easing to (places/frame.ts) */ lens?: {x: number; y: number; z: number; near: number; fov: number; /** the spring arm's share indoors (1: the whole arm) */ arm: number}; /** objects compiled off the camera after boot (QA) */ lateWarm?: number; /** something new is still held off the camera (QA) */ warming?: boolean; /** shader programs built so far (a rise while he walks is a compile hitch) */ programs?: number; calls: number; triangles: number; ms: number; fps: number; scale: number; mirror: number; textures: number; geometries: number; /** the road is dry: no mirror pass */ dry?: boolean; wet?: number}
 
 const C = (hex: THREE.ColorRepresentation) => new THREE.Color(hex)
 const std = (color: THREE.ColorRepresentation, o: THREE.MeshStandardMaterialParameters = {}) => new THREE.MeshStandardMaterial({color, roughness: 0.78, metalness: 0, ...o})
@@ -1354,11 +1355,14 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   // every quality gets the grade (one full-screen pass, which is what a phone can afford); bloom and MSAA only on high.
   // The grade runs in linear light before the output pass tone-maps: a filmic S round middle grey, cool shadows and warm
   // highlights (split tone), a touch more saturation, a vignette, grain — the GTA look, not a filter on top of it.
-  const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, {type: THREE.HalfFloatType, samples: lite || realCity ? 0 : 4}))
-  composer.addPass(new RenderPass(scene, cam))
+  // a phone in the real streets draws into one smoothed target and finishes it in one pass (look/phonePost.ts); a phone whose
+  // picture was already lost once, or that cannot draw into it, keeps the composer
+  const smooth = lite && realCity && !gpuHurt() && canSmooth(renderer.getContext() as WebGL2RenderingContext)
+  const passes = smooth ? null : new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, {type: THREE.HalfFloatType, samples: lite || realCity ? 0 : 4}))
+  passes?.addPass(new RenderPass(scene, cam))
   const bloomBase = dusk ? 0.32 : night ? 0.55 : 0.22
   const bloom = lite || pilotCity ? null : new UnrealBloomPass(new THREE.Vector2(256, 256), bloomBase, dusk ? 0.5 : 0.6, dusk ? 1.05 : night ? 0.9 : 1.1)
-  if (bloom) composer.addPass(bloom)
+  if (bloom) passes?.addPass(bloom)
   // a phone's grain stands still and is a tenth as strong: only enough to keep a dusk sky from banding. Drawn anew each
   // frame at a phone's drawing scale, a grain is a whole pixel and the picture flickers
   const stillGrain = lite || phone
@@ -1408,14 +1412,15 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
         c+=(h(dot(vUv,vec2(12.9898,78.233))+fract(uTime*7.)*uGrain)-.5)*mix(.035,.012,smoothstep(.0,.6,l))*(1.-.75*uCity)*mix(.1,1.,uGrain);
         c+=uFlash*vec3(.85,.9,1.); gl_FragColor=vec4(c,1.); }`,
   })
-  composer.addPass(grade)
-  composer.addPass(new OutputPass())
+  passes?.addPass(grade)
+  passes?.addPass(new OutputPass())
+  const composer: Pick<PhonePost, 'render' | 'setSize' | 'setPixelRatio' | 'dispose' | 'readBuffer'> = passes ?? createPhonePost(renderer, scene, cam, grade), covered = new WeakSet<object>()
   // the real city has no MSAA (its memory is what a phone cannot spare): SMAA smooths the edges after the output pass, on
   // display colour, so the approved dusk grade and tone are untouched (rendering polish guide, 19.12.2026)
   const smaa = realCity && !lite ? new SMAAPass(1, 1) : null
-  if (smaa) composer.addPass(smaa)
-  const edges = lite ? phoneEdges() : null
-  if (edges) composer.addPass(edges)
+  if (smaa) passes?.addPass(smaa)
+  const edges = lite && passes ? phoneEdges() : null
+  if (edges) passes?.addPass(edges)
 
   /* ───────────── the day, and what a frame may cost ───────────── */
   // the hood's street turns with the clock (look/daylight.ts); a mission's own stage keeps the hour it was built for
@@ -1459,10 +1464,12 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     // the second ladder (owner, 19.12.2026: the highest quality the device holds, with smooth motion): at the bottom of the
     // resolution steps a phone still over a 30 fps frame sheds the costliest effects one at a time (edge smoothing, bloom,
     // then the shadow map redrawn every fourth frame), and wins them back, last shed first, when frames are fast again
-    else if (gov === SCALES.length - 1 && govMs > 30 && fxTier < 3) { setFx(shed(fxTier, lite)); govHold = 60 }
-    else if (fxTier > 0 && govMs < (pilotCity ? 17.2 : 17)) { setFx(restore(fxTier, lite)); govHold = 200 }
+    else if (sharpGov ? govMs > 45 && fxTier < 3 : gov === SCALES.length - 1 && govMs > 30 && fxTier < 3) { setFx(shed(fxTier, lite)); govHold = 60 }
+    else if (fxTier > 0 && govMs < (sharpGov ? 36 : pilotCity ? 17.2 : 17)) { setFx(restore(fxTier, lite)); govHold = 200 }
   }
   let fxTier = 0, shadowTick = 0
+  /** what a frame costs the processor before it is drawn, and what handing it to the card costs (the owner's report says which) */
+  let cpuMs = 0, drawMs = 0, updAt = 0
   const setFx = (n: number) => { fxTier = n; if (smaa) smaa.enabled = n === 0; if (bloom) bloom.enabled = n < 2; renderer.shadowMap.autoUpdate = n < 3; if (n < 3) renderer.shadowMap.needsUpdate = true }
 
   /* ───────────── the frame ───────────── */
@@ -1536,6 +1543,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     const beat = vt?.beat === 'scarf'
     const slow = beat && !reduced && talkT > 0.9 && talkT < 3.1 ? 0.5 : 1
     const dt = dtReal * slow
+    updAt = performance.now()
     renderer.info.reset()
     if (dtReal > 0 && (realCity || !view.brief)) govern(dtReal * (sharpGov && view.halved ? 500 : 1000))
     schoolDress?.update(clock)
@@ -1592,7 +1600,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       if (!yardIn && yardKid[i]) { const gone = extras[i]; if (gone) gone.visible = false; continue }
       // the cast book's people are there in their own years only (castBook.ts)
       if (p.cast && (heroAgeNow() < p.cast.from || heroAgeNow() > p.cast.to)) { const gone = extras[i]; if (gone) gone.visible = false; continue }
-      if (p.mode === 'walk') { const w = walkerAt(level.walkers[p.idx]!, sim.t); p.x = w.x; p.z = w.z }
+      if (p.mode === 'walk') { const w = walkerAt(level.walkers[p.idx]!, sim.t); p.x = w.x; p.z = w.z; p.face = w.face }
       const dx = p.x - sim.x, dz = p.z - sim.z, d2 = dx * dx + dz * dz
       if (lensTo && p.mode !== 'target') { const u = Math.max(0, Math.min(1, ((p.x - lx0) * lvx + (p.z - lz0) * lvz) / lv2)), ox = p.x - (lx0 + lvx * u), oz = p.z - (lz0 + lvz * u); if (ox * ox + oz * oz < 0.8) { const gone = extras[i]; if (gone) gone.visible = false; continue } }
       if (d2 > 900 && p.mode !== 'target') continue
@@ -1607,8 +1615,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       const hoodMode = !!level.hood, bd = p.react > 0 ? p.body : undefined
       const response = p.cast && view.hood?.relations ? attention(p.cast.id,view.hood.relations,p.work?.kind) : null
       const lookedUp = !!p.cast && (p.meet ?? 0) > (response ?? (p.cast.id === 'keren' ? 2.0 : 0.8)), faceHero = p.sit ? false : response!==null && lookedUp && d2<9 ? true : p.work && !lookedUp ? false : hoodMode ? p.mode === 'rival' || (p.mode === 'stand' && (bd === 'turn' || bd === 'wave' || bd === 'glare')) : p.mode === 'stand' || p.mode === 'rival' || p.react > 0
-      const yaw = faceHero && p.mode !== 'target' ? Math.atan2(sim.x - p.x, sim.z - p.z) : p.mode === 'walk' ? Math.PI : p.face
-      p.turn += (yaw - p.turn) * Math.min(dt * 4, 1)
+      const yaw = faceHero && p.mode !== 'target' ? Math.atan2(sim.x - p.x, sim.z - p.z) : p.face // (a walker's is the way he goes: every one of them faced north, so half the street walked backwards; owner's report, 23.12.2026)
+      { const d = yaw - p.turn; p.turn += Math.atan2(Math.sin(d), Math.cos(d)) * Math.min(dt * 4, 1) }
       const standing = p.mode !== 'walk', v = standing ? 0 : level.walkers[p.idx]!.v, psc = p.look.size * kidK
       // a stride covers the ground he covers: the phase is the distance walked over the stride's length (no sliding feet)
       J.phase = i * 1.7 + (standing ? 0 : (v * sim.t) / (psc * Math.max(0.9, Math.min(3.3, 0.85 + 0.42 * v / psc))) * Math.PI * 2)
@@ -2509,7 +2517,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     }
     districtDress?.view(cam); laneFleet?.update(cam)
     cutPeople()
-    composer.render()
+    { const a = performance.now(); composer.render(); const b = performance.now(); drawMs += (b - a - drawMs) * 0.05; if (updAt) cpuMs += (a - updAt - cpuMs) * 0.05 }
     if (jolt > 0.0005) { cam.position.x -= shX; cam.position.y -= shY; cam.rotation.z -= shR }
     lastCalls = renderer.info.render.calls; lastTris = renderer.info.render.triangles
   }
@@ -2778,6 +2786,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
    *  whatever awaited it (the boot's warm) waited for ever. Here a missing program counts as ready and the wait is capped. */
   const compileSafe = (obj: THREE.Object3D, c: THREE.Camera, target?: THREE.Scene, capMs = 6000): Promise<void> => {
     let mats: Set<THREE.Material>
+    if (smooth) coverCutouts(obj, covered)
     // compiled against the composer's own target: the frame draws through RenderPass into it (no tone mapping, linear),
     // so a compile against the screen (ACES, sRGB) keys a different program and the frame would build its own after all
     const prevTarget = renderer.getRenderTarget()
@@ -2837,7 +2846,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     }
     return {n, skinned: sk, looks: looks.size, idles, feet}
   }
-  const stats = (): StageStats => ({failed: failed.slice(), lateWarm, warming: warmBusy, programs: (renderer.info as THREE.WebGLInfo & {programs?: unknown[] | null}).programs?.length ?? 0, calls: lastCalls, triangles: lastTris, ms: Math.round(govMs * 10) / 10, fps: Math.round(1000 / Math.max(1, govMs)), scale: sharp ? SCALES[gov]! * dprMax : SCALES[gov]!, mirror: mirrorN, textures: renderer.info.memory.textures, geometries: renderer.info.memory.geometries, dry: !!day?.dry, wet: day ? Math.round(day.light.wet * 100) / 100 : undefined, lens: {x: +cam.position.x.toFixed(2), y: +cam.position.y.toFixed(2), z: +cam.position.z.toFixed(2), near: +cam.near.toFixed(2), fov: +cam.fov.toFixed(1), arm: +armK.toFixed(2)}})
+  const stats = (): StageStats => ({failed: failed.slice(), lateWarm, warming: warmBusy, programs: (renderer.info as THREE.WebGLInfo & {programs?: unknown[] | null}).programs?.length ?? 0, calls: lastCalls, triangles: lastTris, ms: Math.round(govMs * 10) / 10, fps: Math.round(1000 / Math.max(1, govMs)), scale: sharp ? SCALES[gov]! * dprMax : SCALES[gov]!, mirror: mirrorN, textures: renderer.info.memory.textures, geometries: renderer.info.memory.geometries, dry: !!day?.dry, wet: day ? Math.round(day.light.wet * 100) / 100 : undefined, cpu: Math.round(cpuMs * 10) / 10, draw: Math.round(drawMs * 10) / 10, smooth, lens: {x: +cam.position.x.toFixed(2), y: +cam.position.y.toFixed(2), z: +cam.position.z.toFixed(2), near: +cam.near.toFixed(2), fov: +cam.fov.toFixed(1), arm: +armK.toFixed(2)}})
   /** the match the ground watches, this frame: how near a goal the ball is, for the stand's sound (HoodHost) */
   let crowdNow: {danger: number; since: number | null; phase: string} | null = null
   const pickAt = (nx: number, ny: number) => {
