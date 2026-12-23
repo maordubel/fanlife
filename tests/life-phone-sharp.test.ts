@@ -1,6 +1,6 @@
 import {readFileSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
-import {LOW_MEMORY_DPR, PHONE_CITY_DPR, PHONE_OPEN_DPR, phoneCityLadder, sharpGovernor} from '@/lib/life/rush-render/look/sharp'
+import {forgetGpuHurt, gpuHurt, LOW_MEMORY_DPR, noteGpuHurt, PHONE_CITY_DPR, PHONE_OPEN_DPR, phoneCityLadder, sharpGovernor} from '@/lib/life/rush-render/look/sharp'
 
 const drawn = (l: ReturnType<typeof phoneCityLadder>) => l.scales.map(s => Math.round(s * l.max * 100) / 100)
 const V = 1000 / 60
@@ -167,5 +167,11 @@ describe('LIFE: the phone\'s picture pass', () => {
   })
   it('effects that fail when they come back wait longer each time', () => {
     expect(readFileSync('lib/life/rush-render/stage.ts', 'utf8')).toContain('frames - fxAt > fxRest')
+  })
+  it('a page put aside is not a picture that fell, and High chosen by hand is a new try on this very page', () => {
+    noteGpuHurt(); expect(gpuHurt()).toBe(true); forgetGpuHurt(); expect(gpuHurt()).toBe(false)
+    const host = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8')
+    expect(host).toMatch(/if \(!document\.hidden && performance\.now\(\) - shownAt\.current > 3000\) \{ noteGpuHurt\(\); fell\(/)
+    expect(host).toMatch(/next\.quality === 'high'\) forgetGpuHurt\(\)/)
   })
 })

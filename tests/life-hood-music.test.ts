@@ -100,4 +100,10 @@ describe('LIFE sfx', () => {
     setSfxSink(null); sfx('door')
     expect(got).toEqual([SFX.coins, SFX.sticker, SFX['album-page'], SFX.whistle, SFX.static, SFX['crowd-swell']])
   })
+
+  it('the score stays under the street (owner, 23.12.2026: the soundtrack is too strong)', () => {
+    // a track is filed at about -20 LUFS, the street's day air sits at about -30: at the setting's own 0.8 the score is well below it
+    const lufs = -20 + 20 * Math.log10(MUSIC_BUS * 0.8)
+    expect(lufs).toBeLessThan(-36); expect(lufs).toBeGreaterThan(-44)
+  })
 })

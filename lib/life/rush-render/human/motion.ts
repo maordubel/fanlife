@@ -11,8 +11,8 @@ import type {Mien} from './castWear'
  * is never waited for: the body walks LIFE's own stride until it comes.
  */
 export type Motion = {
-  walk: 'walk' | 'ual_walk' | 'ual_walk_formal'
-  run: 'run' | 'ual_jog'
+  walk: 'walk' | 'ual_walk' | 'ual_walk_formal' | 'cmu_stride'
+  run: 'run' | 'ual_jog' | 'cmu_run'
   idle: 'idle' | 'idle_2' | 'idle_3' | 'ual_idle_talk'
   /** forward lean of the trunk (radians, + forward) */
   lean: number
@@ -76,13 +76,12 @@ export function motionFor(o: {mien?: Mien; body?: CastId; look?: string}): Motio
   return m
 }
 
-/** the player walks like someone who knows his own street (owner, 19.12.2026: "a normal walk, sure of himself"; 21.12.2026:
- *  "slower, with confidence and swagger"): the library's easy casual walk, upright (no lean into it: he is in no hurry),
- *  chest open, chin up a touch, the hips turning with the stride, a stride a little longer than his body's own (so a slower
- *  step at the same pace); his body's own gait under it, and the rest of his carriage laid on by hand (heroGait.ts) */
+/** the player walks like someone who knows his own street (owner, 23.12.2026: natural, human, sure of himself, a body others
+ *  admire). The library's casual walk was a small bounce on bent knees under an arched back, and played fast enough to keep
+ *  up it looked like a puppet's. His steps are real people's now (kit.ts CMU_GAITS): a long open stride, the knee straight at
+ *  the heel, the arms swinging from the shoulder; and running, an athlete's own run. The capture carries its own hips and
+ *  shoulders, so only a posture is laid on it: the chest a little open, the chin a touch up (heroGait.ts) */
 export function heroMotion(body?: CastId): Motion {
   const m = motionFor({body})
-  return {...m, walk: 'ual_walk', lean: m.lean, chest: m.chest + 0.06, chin: m.chin + 0.04, swagger: m.swagger + 0.04, stride: m.stride * HERO_STRIDE}
+  return {...m, walk: 'cmu_stride', run: 'cmu_run', lean: m.lean, chest: m.chest + 0.025, chin: m.chin + 0.03, swagger: 0, stride: 1}
 }
-/** the player's stride over his body's own: 3 % longer, a slower step; the ground still turns the stride (no skating past 3 %) */
-export const HERO_STRIDE = 1.03

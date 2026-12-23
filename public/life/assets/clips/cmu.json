@@ -1,0 +1,36 @@
+{
+ "source": "http://mocap.cs.cmu.edu",
+ "pack": "CMU Graphics Lab Motion Capture Database, BVH conversion by B. Hahne (cgspeed)",
+ "licence": "free for all uses",
+ "fps": 30,
+ "bytes": 29648,
+ "clips": [
+  {
+   "name": "cmu_stride",
+   "source": "07_01 + 08_05",
+   "sha256": [
+    "f8d82ea6ed1aab0cb7d9ee680f476b65471e2322e1da84add8a8527a2cb0b9a2",
+    "b77577ba28fb1772f381caf02082d53030cbfd53de802a113b151f37a8f87eca"
+   ],
+   "seconds": 1.137,
+   "frames": 35,
+   "loop": true,
+   "stride": 1.9,
+   "speed": 1.671,
+   "wrist": 5
+  },
+  {
+   "name": "cmu_run",
+   "source": "78_12",
+   "sha256": [
+    "61575e8de393d7d6fa6a1df9af6eff0c34ca57fbbd89b0ea6728a3acad0d315d"
+   ],
+   "seconds": 0.633,
+   "frames": 20,
+   "loop": true,
+   "stride": 3.268,
+   "speed": 5.16,
+   "wrist": 5
+  }
+ ]
+}
