@@ -13,5 +13,5 @@ export function filmPose(a: FilmActor, eye: number, reach: FilmPoint | null): Po
     const dx = L.x - a.x, dz = L.z - a.z, d = Math.atan2(dx, dz) - a.face
     lookY = Math.atan2(Math.sin(d), Math.cos(d)); lookDown = Math.atan2(at - L.y, Math.max(0.15, Math.hypot(dx, dz)))
   }
-  return {speed: p.speed ?? 0, mood: p.mood ?? 'warm', joy: p.joy ?? 0.5, lookDown, lookY, celebrate: !!p.celebrate, gesture: p.gesture ?? null, bend: p.bend ?? 0, kneel: p.kneel ?? 0, panting: !!p.panting, grip: p.grip ?? 0, gaze: true, reach: p.handR ?? reach, reachL: p.handL ?? null}
+  return {speak: p.speak ?? 0, ride: p.ride, speed: p.speed ?? 0, mood: p.mood ?? 'warm', joy: p.joy ?? 0.5, lookDown, lookY, celebrate: !!p.celebrate, gesture: p.gesture ?? null, bend: p.bend ?? 0, kneel: p.kneel ?? 0, panting: !!p.panting, grip: p.grip ?? 0, gaze: true, reach: p.handR ?? reach, reachL: p.handL ?? null}
 }

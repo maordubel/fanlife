@@ -417,7 +417,7 @@ export function terraceSeason(c: StandCtx) {
   // An end-on bowl: the long roof is on the touchline, not behind the opposite net.
   // Distances share the pitch's original near edge so gangways still meet the first row.
   let endView=false, yearNow=1988
-  const people=c.eye&&c.pilotClub&&typeof window!=='undefined'?terracePeople({lite,uniforms:{hero:heroPos,time:clock,roar,sides:pulse},arrived:()=>{plainRoot.visible=false}}):null
+  const people=c.eye&&c.pilotClub&&typeof window!=='undefined'?terracePeople({lite,uniforms:{hero:heroPos,time:clock,roar,sides:pulse},arrived:()=>{plainRoot.visible=false;c.peopled?.()}}):null
   function behindGoal(modern:boolean,mode:number){
     const near=pitch.z1, centre=near-52, rise=modern?18:athens?8.7:10.4
     const rake=athens ? .48 : .425, run=rise/Math.tan(rake), length=rise/Math.sin(rake)
@@ -674,7 +674,7 @@ export function terraceSeason(c: StandCtx) {
       clock.value=time;roar.value=c.reduced?0:energy
       pulse.value.set(0,0,0)
       if(signal&&!c.reduced&&signal.section>=0&&signal.section<=2)pulse.value.setComponent(signal.section,signal.level*Math.exp(-Math.max(0,performance.now()/1000-signal.time)*2.1))
-      if(people&&c.eye)people.update(c.eye)
+      if(people&&c.eye)people.update(c.eye,c.hide?.() ?? null)
       if(c.reduced&&!rebuild)return
       for(const m of flags){
         const {dir,w,base}=m.userData

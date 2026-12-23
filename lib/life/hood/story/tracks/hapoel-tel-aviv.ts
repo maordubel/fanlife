@@ -1,7 +1,7 @@
 /**
  * Hapoel Tel Aviv — Pogi's life. The written life (childhood to the last away) is THE WORKER's own screenplay, already the
  * hood's spine; this track adds the registry's stations that spine does not play, as missions of their own. The life
- * opens on a film (`film.ts`, `first-run`), never a mission; 1983 is told in the family's talk. The rest of the registry is listed in
+ * opens on a film (`firstTime.ts`), never a mission; 1983 is told in the family's talk. The rest of the registry is listed in
  * `lib/clubs/life/tracks.ts` (`HTA_REGISTRY`) with what plays each station today.
  */
 import type {Track} from './types'

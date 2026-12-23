@@ -16,6 +16,7 @@ import {FRONT, GANGWAY, farY, farZ, rowY, rowZ, type StandPlan} from '@/lib/life
 
 export type StandCtx = {
   /** the lens: who on the steps is near it is drawn whole (terracePeople.ts) */ eye?: THREE.Camera
+  /** who a film has taken out of its picture; called once the steps hold real people */ hide?: () => import('./terracePeople').TerraceHide | null; peopled?: () => void
   field?: THREE.Group
   standView?: () => 'family' | 'ultras'
   pilotClub?: string

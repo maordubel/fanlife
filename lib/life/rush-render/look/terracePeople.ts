@@ -51,16 +51,18 @@ function posed(a: CharAsset): {geo: T.BufferGeometry; map: T.Texture} | null {
   return {geo: g, map}
 }
 
+export type TerraceHide = {out(s: TerraceSpot, i: number): boolean}
 export type TerracePeople = {
   /** true once the real people stand (the plain ones may go) */ readonly up: boolean
   set(spots: TerraceSpot[], year: number): void
-  group: T.Group; update(eye: T.Camera): void
+  group: T.Group; /** `hide`: who a film has out of its picture (a new object each time it changes) */ update(eye: T.Camera, hide?: TerraceHide | null): void
   dispose(): void
 }
 export function terracePeople(o: {lite: boolean; uniforms: {hero: {value: T.Vector3}; time: {value: number}; roar: {value: number}; sides: {value: T.Vector3}}; arrived(): void}): TerracePeople {
   const group = new T.Group(); group.name = 'terrace-people'; group.userData.noMirror = true
   let spots: TerraceSpot[] = [], cast: readonly Id[] = [], key = '', live = true, up = false
   let meshes: T.InstancedMesh[][] = [], owned: {dispose(): void}[] = []
+  let lastHide: TerraceHide | null = null
   const lastAt = new T.Vector3(1e9, 0, 0), lastDir = new T.Vector3(), dir = new T.Vector3(), m4 = new T.Matrix4(), q = new T.Quaternion(), e = new T.Euler(), p3 = new T.Vector3(), s3 = new T.Vector3(), col = new T.Color()
   const clear = () => { for (const l of meshes) for (const m of l) { m.dispose(); group.remove(m) } meshes = []; owned.forEach(x => x.dispose()); owned = []; up = false }
   const material = (map: T.Texture) => {
@@ -124,14 +126,15 @@ export function terracePeople(o: {lite: boolean; uniforms: {hero: {value: T.Vect
       who.length = 0; list.forEach((s, i) => who.push(bodyFor(s, i))); rank = list.map((_, i) => ({i, d: 0})); void build()
     },
     group,
-    update(eye) {
+    update(eye, hide = null) {
       group.visible = up; if (!group.visible) return
       eye.getWorldDirection(dir); const c = eye.position
-      if (c.distanceToSquared(lastAt) < 0.12 && dir.dot(lastDir) > 0.9995) return
+      if (hide === lastHide && c.distanceToSquared(lastAt) < 0.12 && dir.dot(lastDir) > 0.9995) return
+      lastHide = hide
       lastAt.copy(c); lastDir.copy(dir)
       for (const r of rank) { const s = spots[r.i]!, x = s.x - c.x, y = s.y + 1 - c.y, z = s.z - c.z, d = Math.hypot(x, y, z), f = (x * dir.x + y * dir.y + z * dir.z)
         // behind the lens, far off to a side of it, or in it
-        r.d = d < 0.55 || (d > 2.2 && f < d * 0.45) ? 1e9 : d }
+        r.d = d < 0.55 || (d > 2.2 && f < d * 0.45) || hide?.out(s, r.i) ? 1e9 : d }
       rank.sort((a, b) => a.d - b.d)
       const n = meshes.map(l => l.map(() => 0)), T4 = o.lite ? TERRACE_TIERS.lite : TERRACE_TIERS.desk
       rank.forEach((r, k) => { if (r.d >= 1e9) return

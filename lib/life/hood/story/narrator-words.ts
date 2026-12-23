@@ -1,7 +1,10 @@
 /** LIFE · the hood — the narrator's lines (narrator.ts). The grown man, telling it. Our own words; no facts. */
 export const NARRATOR_WORDS: Record<string, string> = {
-  'story.narr.first-run.1': 'You heard it before you saw it. Everything I ever ran to in my life sounded like that.',
-  'story.narr.first-run.2': 'That was it. I never really stopped running.',
+  'story.narr.first-time.1': 'The match I hardly remember.',
+  'story.narr.first-time.2': 'I never knew my dad could sing.',
+  'story.narr.first-time.3': 'His shoulders, I do.',
+  'story.narr.first-time.4': 'Dad wanted to go home. I was home already.',
+  'story.narr.first-time.dad': 'Hold on tight.',
   'story.narr.act-child.1': 'The first thing I remember is the light under the door, and Dad’s radio on the other side of it. Everything after that, I learned in this street.',
   'story.narr.act-child.2': 'I was six. The world was one street long, and at the end of it, the floodlights.',
   'story.narr.first-morning.1': 'The first thing I remember is the light under the door, and Dad’s radio somewhere on the other side of it.',
