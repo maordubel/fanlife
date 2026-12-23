@@ -1,3 +1,4 @@
+import {streetTrees} from '@/lib/life/hood/district/streetTrees'
 import {afterAll, beforeAll, describe, expect, it} from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -58,6 +59,9 @@ describe('LIFE · nothing stands in a wall', () => {
       if (overlap(corners(foot(a), -0.05), corners(foot(b), -0.05))) on.push(say(a) + ' + ' + say(b))
     }
     expect(on).toEqual([])
+    // nor is anything set down on a tree
+    const trunks = streetTrees(d, city.lots, club === 'panathinaikos' ? 'ath' : 'tlv'); expect(trunks.length).toBeGreaterThan(50)
+    expect(all.flatMap(i => trunks.filter(t => Math.hypot(t.x - i.x, t.z - i.z) < 6 && overlap(corners(foot(i), -0.05), corners({x: t.x, z: t.z, ry: 0, hw: 0.13, hl: 0.13}))).map(t => `${say(i)} on a ${t.kind} ${t.x.toFixed(1)},${t.z.toFixed(1)}`))).toEqual([])
     // the family's car: at a real kerb by the door, whole on the road, and nothing else in its place
     const door = level.hood!.door!, car = homeCar(roadsOf(level, club))!, me: Foot = {x: car.x, z: car.z, ry: car.heading, hw: 0.95, hl: 2.32}
     expect(Math.hypot(car.x - door.x, car.z - door.z)).toBeLessThan(12); expect(inWall(houses, me, 0.2)).toBe(false); expect(corners(me, -0.1).every(q => onRoad(d, q.x, q.z, 0))).toBe(true)

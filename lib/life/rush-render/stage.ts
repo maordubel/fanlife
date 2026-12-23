@@ -2501,7 +2501,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     if (lite) {
       const hmP = level.hood?.home
       if (hmP && homeObj && !flatPortal) flatPortal = homePortal(homeObj, {wallX: hmP.wallX, z0: hmP.door.z - 0.6, z1: hmP.door.z + 0.6, y0: hmP.y, y1: hmP.y + 2.3})
-      flatPortal?.update(cam.position, !!view.film || !!(hmP && roomAt(hmP, sim.x, sim.z)))
+      flatPortal?.update(cam.position, !!view.film || !!(hmP && roomAt(hmP, sim.x, sim.z)), thresholds?.probe().home === 0)
       // every eighth frame, and at once when the lens jumps (a cut, a teleport, a chapter's start): never a frame drawn
       // with the last place's cuts
       if ((++farTick & 7) === 0 || farAt.distanceToSquared(cam.position) > 64) { looseFar.update(cam.position); farAt.copy(cam.position) }

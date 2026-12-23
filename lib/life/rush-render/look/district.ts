@@ -199,7 +199,9 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   { const stand = things.stand; things.stand = (use, spots, replaces) => { if (LAID && EARLY.has(use)) { const k = STUDIO[thingFor(use, x.year, x.town, x.lite)[0] ?? '']; if (k) for (const p of spots) LAID.add({x: p.x, z: p.z, ry: p.ry ?? 0, hw: k.size[0]! / 2, hl: k.size[1]! / 2}) } return stand(use, spots, replaces) } }
   FLEET = fleet; THINGS = things; WALLS = wallsOf(d, x.lots, x.home); LAID = G.userData.pilotSurfaces ? layStreet(d, WALLS) : null
   // the family's car has its place by the door before anything else is laid
-  { const door = LAID && x.door ? doorBay(d, WALLS, x.door) : null; if (door) LAID!.add({...door, hl: door.hl + 0.5}) }
+  { const door = LAID && x.door ? doorBay(d, WALLS, x.door) : null; if (door) LAID!.add({...door, hl: door.hl + 0.5})
+    // a tree was there before the bench: nothing is set down on a trunk (seen in Athens: a trunk up through a café table)
+    if (LAID) for (const t of streetTrees(d, x.lots, x.town)) LAID.add({x: t.x, z: t.z, ry: 0, hw: 0.18, hl: 0.18}) }
   // the city's own surfaces (Poly Haven, CC0; scripts/life/city/textures.py): `metres` is how much ground one tile covers
   const loader = new THREE.TextureLoader()
   // THE WORKER's own ground plates (`public/life/art/*--tile.webp`, catalogue class `tlv`: Tel Aviv only, rule life-worker-art)
@@ -906,7 +908,7 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
   // the tree's companions are never cut while it stands (one fate): on a phone in its 192 m cells, not 96 m (a draw a cell
   // at every distance, for a ring or a stake)
   const treeCell = lite ? 192 : undefined
-  batch(G, keep, new THREE.CylinderGeometry(0.12, 0.16, 1, 7), std('#eeeae2'), white, false, '', undefined, treeCell)
+  batch(G, keep, new THREE.CylinderGeometry(0.12, 0.16, 1, 7), std('#cfc9bb', {roughness: 1}), white, false, '', undefined, treeCell)
   batch(G, keep, new THREE.CylinderGeometry(0.1, 0.13, 6, 7), std('#5b4a3c'), orange.map(o => ({...o, y: 1.8, sx: 1, sy: 0.6, sz: 1})), false, 'district-orange-trunk', undefined, treeCell)
   batch(G, keep, new THREE.IcosahedronGeometry(1.35, 1), std('#355a2c', {roughness: 0.95}), orange, !lite, 'district-orange', roundCrown(1.35))
   leafy(x, G, orange, 1.5, ['#2c4a22', '#6f9a44'], 'district-orange-leaves', '#e8a23a')

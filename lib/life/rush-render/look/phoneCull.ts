@@ -36,7 +36,7 @@ const sphereOf = (m: THREE.Mesh, out: THREE.Sphere): THREE.Sphere | null => {
 /** the doorway of the flat, in the street's metres: the facade is the plane x = wallX, the flat lies at x < wallX */
 export type Doorway = {wallX: number; z0: number; z1: number; y0: number; y1: number}
 
-export function homePortal(group: THREE.Object3D, door: Doorway): {update(eye: THREE.Vector3, open: boolean): number; culled(): number} {
+export function homePortal(group: THREE.Object3D, door: Doorway): {update(eye: THREE.Vector3, open: boolean, shut?: boolean): number; culled(): number} {
   const cut = new Set<THREE.Object3D>(), planes = [0, 1, 2, 3].map(() => new THREE.Plane()), s = new THREE.Sphere()
   const m = 0.15, A = new THREE.Vector3(door.wallX, door.y0 - m, door.z0 - m), B = new THREE.Vector3(door.wallX, door.y0 - m, door.z1 + m)
   const C = new THREE.Vector3(door.wallX, door.y1 + m, door.z1 + m), D = new THREE.Vector3(door.wallX, door.y1 + m, door.z0 - m)
@@ -44,8 +44,9 @@ export function homePortal(group: THREE.Object3D, door: Doorway): {update(eye: T
   const restore = () => { for (const o of cut) o.layers.mask = ON; cut.clear() }
   return {
     culled: () => cut.size,
-    /** `open`: every piece is drawn (he is in the flat or in its doorway, or a film looks in) */
-    update(eye, open) {
+    /** `open`: every piece is drawn (he is in the flat or in its doorway, or a film looks in); `shut`: the door is closed, so
+     *  nothing behind the facade is; through an open door a piece too small to tell from there is left out too */
+    update(eye, open, shut = false) {
       if (open || eye.x <= door.wallX + 0.05) { restore(); return 0 }
       const ring = [A, B, C, D]
       for (let i = 0; i < 4; i++) { const p = planes[i]!.setFromCoplanarPoints(eye, ring[i]!, ring[(i + 1) % 4]!); if (p.distanceToPoint(mid) < 0) p.negate() }
@@ -56,7 +57,7 @@ export function homePortal(group: THREE.Object3D, door: Doorway): {update(eye: T
         const b = sphereOf(me, s)
         // what touches the facade (a frame, the threshold) is the street's to show; the rest only through the doorway
         let seen = !b || b.center.x + b.radius > door.wallX - 0.3
-        if (!seen) { seen = true; for (const p of planes) if (p.distanceToPoint(b!.center) < -b!.radius) { seen = false; break } }
+        if (!seen && !shut && b!.radius > 0.03 * eye.distanceTo(b!.center)) { seen = true; for (const p of planes) if (p.distanceToPoint(b!.center) < -b!.radius) { seen = false; break } }
         if (seen) { if (cut.delete(me)) me.layers.mask = ON }
         else if (!cut.has(me)) { cut.add(me); me.layers.mask = 0 }
       })

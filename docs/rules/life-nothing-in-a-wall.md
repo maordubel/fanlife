@@ -8,3 +8,5 @@ A picture showed a parked car half inside a house. Every detail and every bounda
 4. **Then the picture is read at full size.** Before a frame is shown, its edges are looked at enlarged: what touches a wall, what floats, what is cut, what is a flat colour where a material should be.
 5. **People too.** Whoever waits on the street stands on its pavement with his shoulders out of the plaster (`district/level.ts`, held by the same test).
 6. **The drawn street's furniture stays in the drawn street.** `hood.ts`, `life.ts` and `era.ts` place by that street's straight edge; in a real city that edge is a wall, a road or thin air. What they add there asks `hood.city` first, and the city brings its own.
+
+7. **A tree was there first.** Every street tree's trunk is laid before anything else is set down, and no café table takes a place with a trunk in its chairs' reach (seen in Athens: a trunk up through a table). Held by `tests/life-street-clear.test.ts` in both cities.

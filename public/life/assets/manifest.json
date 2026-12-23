@@ -194,7 +194,7 @@
     "age": 40,
     "region": "mediterranean",
     "decade": "00s",
-    "bytes": 1143068,
+    "bytes": 1166296,
     "tintRegions": [
      "tint_top",
      "tint_trim"
@@ -217,7 +217,7 @@
     "age": 40,
     "region": "mediterranean",
     "decade": "20s",
-    "bytes": 1047628,
+    "bytes": 1071984,
     "tintRegions": [
      "tint_top",
      "tint_trim"
@@ -240,7 +240,7 @@
     "age": 40,
     "region": "mediterranean",
     "decade": "80s",
-    "bytes": 1096400,
+    "bytes": 1120260,
     "tintRegions": [
      "tint_top",
      "tint_inner"
@@ -263,7 +263,7 @@
     "age": 64,
     "region": "mediterranean",
     "decade": "00s",
-    "bytes": 1201888,
+    "bytes": 1225464,
     "tintRegions": [
      "tint_top",
      "tint_trim"
@@ -285,7 +285,7 @@
     "age": 64,
     "region": "mediterranean",
     "decade": "20s",
-    "bytes": 1169708,
+    "bytes": 1193424,
     "tintRegions": [
      "tint_top",
      "tint_trim"
@@ -307,7 +307,7 @@
     "age": 64,
     "region": "mediterranean",
     "decade": "80s",
-    "bytes": 1252992,
+    "bytes": 1276728,
     "tintRegions": [
      "tint_top",
      "tint_trim"
@@ -329,7 +329,7 @@
     "age": 15,
     "region": "mediterranean",
     "decade": "00s",
-    "bytes": 1161756,
+    "bytes": 1184456,
     "tintRegions": [
      "tint_top",
      "tint_trim"
@@ -352,7 +352,7 @@
     "age": 15,
     "region": "mediterranean",
     "decade": "20s",
-    "bytes": 1123984,
+    "bytes": 1146892,
     "tintRegions": [
      "tint_top",
      "tint_trim"
@@ -375,7 +375,7 @@
     "age": 15,
     "region": "mediterranean",
     "decade": "80s",
-    "bytes": 1153548,
+    "bytes": 1176444,
     "tintRegions": [
      "tint_top",
      "tint_trim"
@@ -398,7 +398,7 @@
     "age": 38,
     "region": "mediterranean",
     "decade": "80s",
-    "bytes": 1167192,
+    "bytes": 1195920,
     "tintRegions": [
      "tint_top",
      "tint_inner",
@@ -421,7 +421,7 @@
     "age": 38,
     "region": "mediterranean",
     "decade": "00s",
-    "bytes": 1194356,
+    "bytes": 1222932,
     "tintRegions": [
      "tint_top",
      "tint_trim"
@@ -443,7 +443,7 @@
     "age": 38,
     "region": "mediterranean",
     "decade": "10s",
-    "bytes": 1380224,
+    "bytes": 1408608,
     "tintRegions": [
      "tint_top",
      "tint_inner"
@@ -465,7 +465,7 @@
     "age": 38,
     "region": "mediterranean",
     "decade": "20s",
-    "bytes": 1146096,
+    "bytes": 1174956,
     "tintRegions": [
      "tint_top",
      "tint_trim"
@@ -487,7 +487,7 @@
     "age": 38,
     "region": "mediterranean",
     "decade": "90s",
-    "bytes": 1235080,
+    "bytes": 1264116,
     "tintRegions": [
      "tint_top",
      "tint_trim"
@@ -509,7 +509,7 @@
     "age": 8,
     "region": "mediterranean",
     "decade": "80s",
-    "bytes": 1086136,
+    "bytes": 1101756,
     "tintRegions": [
      "tint_top",
      "tint_trim"
@@ -529,7 +529,7 @@
     "age": 12,
     "region": "mediterranean",
     "decade": "80s",
-    "bytes": 1282744,
+    "bytes": 1304784,
     "tintRegions": [
      "tint_top",
      "tint_trim"
@@ -552,7 +552,7 @@
     "age": 12,
     "region": "mediterranean",
     "decade": "00s",
-    "bytes": 1332920,
+    "bytes": 1353772,
     "tintRegions": [
      "tint_top",
      "tint_trim"
@@ -575,7 +575,7 @@
     "age": 12,
     "region": "mediterranean",
     "decade": "10s",
-    "bytes": 1280896,
+    "bytes": 1302256,
     "tintRegions": [
      "tint_top",
      "tint_trim"
@@ -598,7 +598,7 @@
     "age": 12,
     "region": "mediterranean",
     "decade": "20s",
-    "bytes": 1304868,
+    "bytes": 1326556,
     "tintRegions": [
      "tint_top",
      "tint_trim"
@@ -621,7 +621,7 @@
     "age": 12,
     "region": "mediterranean",
     "decade": "90s",
-    "bytes": 1328224,
+    "bytes": 1349908,
     "tintRegions": [
      "tint_top",
      "tint_inner",
@@ -669,7 +669,7 @@
     "age": 6,
     "region": "mediterranean",
     "decade": "80s",
-    "bytes": 1232180,
+    "bytes": 1247164,
     "tintRegions": [
      "tint_top",
      "tint_trim"
@@ -691,7 +691,7 @@
     "age": 11,
     "region": "mediterranean",
     "decade": "80s",
-    "bytes": 1216688,
+    "bytes": 1237340,
     "tintRegions": [
      "tint_top",
      "tint_inner"
@@ -713,7 +713,7 @@
     "age": 8,
     "region": "mediterranean",
     "decade": "80s",
-    "bytes": 1242200,
+    "bytes": 1257976,
     "tintRegions": [
      "tint_top",
      "tint_trim"
@@ -733,7 +733,7 @@
     "age": 9,
     "region": "mediterranean",
     "decade": "80s",
-    "bytes": 1422372,
+    "bytes": 1438648,
     "tintRegions": [
      "tint_top",
      "tint_trim"
@@ -753,7 +753,7 @@
     "age": 56,
     "region": "mediterranean",
     "decade": "80s",
-    "bytes": 1453280,
+    "bytes": 1480684,
     "tintRegions": [
      "tint_top",
      "tint_trim"
@@ -778,7 +778,7 @@
     "age": 38,
     "region": "mediterranean",
     "decade": "80s",
-    "bytes": 1166432,
+    "bytes": 1194668,
     "tintRegions": [
      "tint_top",
      "tint_inner",
@@ -801,7 +801,7 @@
     "age": 64,
     "region": "mediterranean",
     "decade": "80s",
-    "bytes": 1314760,
+    "bytes": 1336928,
     "tintRegions": [
      "tint_top",
      "tint_trim"
@@ -823,7 +823,7 @@
     "age": 8,
     "region": "mediterranean",
     "decade": "80s",
-    "bytes": 1117712,
+    "bytes": 1133252,
     "tintRegions": [
      "tint_top",
      "tint_trim"
@@ -843,7 +843,7 @@
     "age": 12,
     "region": "mediterranean",
     "decade": "80s",
-    "bytes": 1318720,
+    "bytes": 1340368,
     "tintRegions": [
      "tint_top",
      "tint_inner",
@@ -867,7 +867,7 @@
     "age": 15,
     "region": "mediterranean",
     "decade": "90s",
-    "bytes": 1311488,
+    "bytes": 1333748,
     "tintRegions": [
      "tint_top",
      "tint_inner"
@@ -890,7 +890,7 @@
     "age": 18,
     "region": "mediterranean",
     "decade": "90s",
-    "bytes": 1318368,
+    "bytes": 1342292,
     "tintRegions": [
      "tint_top",
      "tint_inner",
@@ -915,7 +915,7 @@
     "age": 6,
     "region": "mediterranean",
     "decade": "80s",
-    "bytes": 1238772,
+    "bytes": 1253604,
     "tintRegions": [
      "tint_top",
      "tint_trim"
@@ -937,7 +937,7 @@
     "age": 8,
     "region": "mediterranean",
     "decade": "80s",
-    "bytes": 1246640,
+    "bytes": 1263736,
     "tintRegions": [
      "tint_top",
      "tint_trim"
@@ -960,7 +960,7 @@
     "age": 32,
     "region": "mediterranean",
     "decade": "10s",
-    "bytes": 1258656,
+    "bytes": 1282784,
     "tintRegions": [
      "tint_top",
      "tint_inner"
@@ -980,7 +980,7 @@
     "age": 36,
     "region": "mediterranean",
     "decade": "80s",
-    "bytes": 1440756,
+    "bytes": 1464004,
     "tintRegions": [
      "tint_top",
      "tint_trim"
@@ -1002,7 +1002,7 @@
     "age": 56,
     "region": "mediterranean",
     "decade": "80s",
-    "bytes": 1453436,
+    "bytes": 1480000,
     "tintRegions": [
      "tint_top",
      "tint_trim"
@@ -1027,7 +1027,7 @@
     "age": 36,
     "region": "mediterranean",
     "decade": "80s",
-    "bytes": 1105516,
+    "bytes": 1128852,
     "tintRegions": [
      "tint_top",
      "tint_trim"
@@ -1049,7 +1049,7 @@
     "age": 64,
     "region": "mediterranean",
     "decade": "80s",
-    "bytes": 1316268,
+    "bytes": 1338392,
     "tintRegions": [
      "tint_top",
      "tint_trim"
@@ -1071,7 +1071,7 @@
     "age": 10,
     "region": "mediterranean",
     "decade": "80s",
-    "bytes": 1273772,
+    "bytes": 1292708,
     "tintRegions": [
      "tint_top",
      "tint_trim"
@@ -1091,7 +1091,7 @@
     "age": 11,
     "region": "mediterranean",
     "decade": "80s",
-    "bytes": 1181472,
+    "bytes": 1202576,
     "tintRegions": [
      "tint_top",
      "tint_trim"
@@ -1107,7 +1107,7 @@
    "kind": "character",
    "label": "boy, about 10",
    "file": "cast/boy.glb",
-   "bytes": 1122612,
+   "bytes": 1142264,
    "triangles": 28864,
    "bones": 55,
    "height": 1.392,
@@ -2040,7 +2040,7 @@
    "kind": "character",
    "label": "father, about 40",
    "file": "cast/father.glb",
-   "bytes": 1535764,
+   "bytes": 1567248,
    "triangles": 33052,
    "bones": 55,
    "height": 1.7967,
@@ -2404,7 +2404,7 @@
    "kind": "character",
    "label": "father, heavier build",
    "file": "cast/father_heavy.glb",
-   "bytes": 1466692,
+   "bytes": 1496752,
    "triangles": 30584,
    "bones": 55,
    "height": 1.785,
@@ -2768,7 +2768,7 @@
    "kind": "character",
    "label": "girl, about 10",
    "file": "cast/girl.glb",
-   "bytes": 1561308,
+   "bytes": 1580984,
    "triangles": 36032,
    "bones": 55,
    "height": 1.3064,
@@ -3111,7 +3111,7 @@
    "kind": "character",
    "label": "older man, about 70",
    "file": "cast/grandfather.glb",
-   "bytes": 1610512,
+   "bytes": 1641356,
    "triangles": 28290,
    "bones": 55,
    "height": 1.7172,
@@ -3475,7 +3475,7 @@
    "kind": "character",
    "label": "older woman, about 70",
    "file": "cast/grandmother.glb",
-   "bytes": 1251944,
+   "bytes": 1278812,
    "triangles": 29538,
    "bones": 55,
    "height": 1.5674,
@@ -3821,7 +3821,7 @@
    "kind": "character-look",
    "label": "a supporter, man (40), 00s",
    "file": "cast/look-fan-man-00s.glb",
-   "bytes": 1143068,
+   "bytes": 1166296,
    "triangles": 31904,
    "bones": 55,
    "height": 1.7954,
@@ -4290,7 +4290,7 @@
    "kind": "character-look",
    "label": "a supporter, man (40), 20s",
    "file": "cast/look-fan-man-20s.glb",
-   "bytes": 1047628,
+   "bytes": 1071984,
    "triangles": 29422,
    "bones": 55,
    "height": 1.7954,
@@ -4744,7 +4744,7 @@
    "kind": "character-look",
    "label": "a supporter, man (40), 80s",
    "file": "cast/look-fan-man-80s.glb",
-   "bytes": 1096400,
+   "bytes": 1120260,
    "triangles": 30848,
    "bones": 55,
    "height": 1.7954,
@@ -5198,7 +5198,7 @@
    "kind": "character-look",
    "label": "a supporter, older man (64), 00s",
    "file": "cast/look-fan-older-00s.glb",
-   "bytes": 1201888,
+   "bytes": 1225464,
    "triangles": 28755,
    "bones": 55,
    "height": 1.7272,
@@ -5656,7 +5656,7 @@
    "kind": "character-look",
    "label": "a supporter, older man (64), 20s",
    "file": "cast/look-fan-older-20s.glb",
-   "bytes": 1169708,
+   "bytes": 1193424,
    "triangles": 30857,
    "bones": 55,
    "height": 1.7272,
@@ -6100,7 +6100,7 @@
    "kind": "character-look",
    "label": "a supporter, older man (64), 80s",
    "file": "cast/look-fan-older-80s.glb",
-   "bytes": 1252992,
+   "bytes": 1276728,
    "triangles": 27415,
    "bones": 55,
    "height": 1.7272,
@@ -6544,7 +6544,7 @@
    "kind": "character-look",
    "label": "a supporter, teenager (15), 00s",
    "file": "cast/look-fan-teen-00s.glb",
-   "bytes": 1161756,
+   "bytes": 1184456,
    "triangles": 28846,
    "bones": 55,
    "height": 1.5259,
@@ -6997,7 +6997,7 @@
    "kind": "character-look",
    "label": "a supporter, teenager (15), 20s",
    "file": "cast/look-fan-teen-20s.glb",
-   "bytes": 1123984,
+   "bytes": 1146892,
    "triangles": 29662,
    "bones": 55,
    "height": 1.5259,
@@ -7450,7 +7450,7 @@
    "kind": "character-look",
    "label": "a supporter, teenager (15), 80s",
    "file": "cast/look-fan-teen-80s.glb",
-   "bytes": 1153548,
+   "bytes": 1176444,
    "triangles": 29662,
    "bones": 55,
    "height": 1.5259,
@@ -7903,7 +7903,7 @@
    "kind": "character-look",
    "label": "the father, 1980s",
    "file": "cast/look-father.glb",
-   "bytes": 1167192,
+   "bytes": 1195920,
    "triangles": 31346,
    "bones": 55,
    "height": 1.7995,
@@ -8350,7 +8350,7 @@
    "kind": "character-look",
    "label": "the father, 2000s",
    "file": "cast/look-father-00s.glb",
-   "bytes": 1194356,
+   "bytes": 1222932,
    "triangles": 31938,
    "bones": 55,
    "height": 1.7995,
@@ -8810,7 +8810,7 @@
    "kind": "character-look",
    "label": "the father, 2010s",
    "file": "cast/look-father-10s.glb",
-   "bytes": 1380224,
+   "bytes": 1408608,
    "triangles": 34510,
    "bones": 55,
    "height": 1.8379,
@@ -9246,7 +9246,7 @@
    "kind": "character-look",
    "label": "the father, 2020s",
    "file": "cast/look-father-20s.glb",
-   "bytes": 1146096,
+   "bytes": 1174956,
    "triangles": 30908,
    "bones": 55,
    "height": 1.7995,
@@ -9705,7 +9705,7 @@
    "kind": "character-look",
    "label": "the father, 1990s",
    "file": "cast/look-father-90s.glb",
-   "bytes": 1235080,
+   "bytes": 1264116,
    "triangles": 29586,
    "bones": 55,
    "height": 1.7995,
@@ -10150,7 +10150,7 @@
    "kind": "character-look",
    "label": "the buzz-cut friend (8)",
    "file": "cast/look-friend.glb",
-   "bytes": 1086136,
+   "bytes": 1101756,
    "triangles": 25366,
    "bones": 55,
    "height": 1.1451,
@@ -10574,7 +10574,7 @@
    "kind": "character-look",
    "label": "the hero at 12, 1980s",
    "file": "cast/look-hero-12.glb",
-   "bytes": 1282744,
+   "bytes": 1304784,
    "triangles": 34880,
    "bones": 55,
    "height": 1.4802,
@@ -11016,7 +11016,7 @@
    "kind": "character-look",
    "label": "the hero at 12, 2000s",
    "file": "cast/look-hero-12-00s.glb",
-   "bytes": 1332920,
+   "bytes": 1353772,
    "triangles": 37404,
    "bones": 55,
    "height": 1.4802,
@@ -11473,7 +11473,7 @@
    "kind": "character-look",
    "label": "the hero at 12, 2010s",
    "file": "cast/look-hero-12-10s.glb",
-   "bytes": 1280896,
+   "bytes": 1302256,
    "triangles": 34058,
    "bones": 55,
    "height": 1.4802,
@@ -11915,7 +11915,7 @@
    "kind": "character-look",
    "label": "the hero at 12, 2020s",
    "file": "cast/look-hero-12-20s.glb",
-   "bytes": 1304868,
+   "bytes": 1326556,
    "triangles": 36344,
    "bones": 55,
    "height": 1.4802,
@@ -12371,7 +12371,7 @@
    "kind": "character-look",
    "label": "the hero at 12, 1990s",
    "file": "cast/look-hero-12-90s.glb",
-   "bytes": 1328224,
+   "bytes": 1349908,
    "triangles": 36620,
    "bones": 55,
    "height": 1.4802,
@@ -13259,7 +13259,7 @@
    "kind": "character-look",
    "label": "the hero at 6",
    "file": "cast/look-hero-6.glb",
-   "bytes": 1232180,
+   "bytes": 1247164,
    "triangles": 31846,
    "bones": 55,
    "height": 1.0691,
@@ -13692,7 +13692,7 @@
    "kind": "character-look",
    "label": "Amit (11)",
    "file": "cast/look-hta-amit.glb",
-   "bytes": 1216688,
+   "bytes": 1237340,
    "triangles": 31627,
    "bones": 55,
    "height": 1.429,
@@ -14006,7 +14006,7 @@
    "kind": "character-look",
    "label": "Efi (8)",
    "file": "cast/look-hta-efi.glb",
-   "bytes": 1242200,
+   "bytes": 1257976,
    "triangles": 33365,
    "bones": 55,
    "height": 1.1898,
@@ -14309,7 +14309,7 @@
    "kind": "character-look",
    "label": "Keren (9)",
    "file": "cast/look-hta-keren.glb",
-   "bytes": 1422372,
+   "bytes": 1438648,
    "triangles": 40894,
    "bones": 55,
    "height": 1.1661,
@@ -14613,7 +14613,7 @@
    "kind": "character-look",
    "label": "Rafi, the kiosk keeper (56)",
    "file": "cast/look-hta-kiosk.glb",
-   "bytes": 1453280,
+   "bytes": 1480684,
    "triangles": 41160,
    "bones": 55,
    "height": 1.7376,
@@ -14952,7 +14952,7 @@
    "kind": "character-look",
    "label": "Kobi, the father (38)",
    "file": "cast/look-hta-kobi.glb",
-   "bytes": 1166432,
+   "bytes": 1194668,
    "triangles": 31340,
    "bones": 55,
    "height": 1.8082,
@@ -15281,7 +15281,7 @@
    "kind": "character-look",
    "label": "The neighbour (64)",
    "file": "cast/look-hta-neighbour.glb",
-   "bytes": 1314760,
+   "bytes": 1336928,
    "triangles": 39414,
    "bones": 55,
    "height": 1.4639,
@@ -15609,7 +15609,7 @@
    "kind": "character-look",
    "label": "Ofir, the childhood friend (8)",
    "file": "cast/look-hta-ofir.glb",
-   "bytes": 1117712,
+   "bytes": 1133252,
    "triangles": 26160,
    "bones": 55,
    "height": 1.1451,
@@ -15913,7 +15913,7 @@
    "kind": "character-look",
    "label": "Pogi, the hero (12)",
    "file": "cast/look-hta-pogi-12.glb",
-   "bytes": 1318720,
+   "bytes": 1340368,
    "triangles": 36132,
    "bones": 55,
    "height": 1.475,
@@ -16237,7 +16237,7 @@
    "kind": "character-look",
    "label": "Pogi, the hero (15)",
    "file": "cast/look-hta-pogi-15.glb",
-   "bytes": 1311488,
+   "bytes": 1333748,
    "triangles": 36104,
    "bones": 55,
    "height": 1.5737,
@@ -16559,7 +16559,7 @@
    "kind": "character-look",
    "label": "Pogi, the hero (18)",
    "file": "cast/look-hta-pogi-18.glb",
-   "bytes": 1318368,
+   "bytes": 1342292,
    "triangles": 35852,
    "bones": 55,
    "height": 1.6642,
@@ -16884,7 +16884,7 @@
    "kind": "character-look",
    "label": "Pogi, the hero (6)",
    "file": "cast/look-hta-pogi-6.glb",
-   "bytes": 1238772,
+   "bytes": 1253604,
    "triangles": 32200,
    "bones": 55,
    "height": 1.0738,
@@ -17197,7 +17197,7 @@
    "kind": "character-look",
    "label": "Pogi, the hero (8)",
    "file": "cast/look-hta-pogi-8.glb",
-   "bytes": 1246640,
+   "bytes": 1263736,
    "triangles": 32511,
    "bones": 55,
    "height": 1.2162,
@@ -17519,7 +17519,7 @@
    "kind": "character-look",
    "label": "Pogi, the hero (adult)",
    "file": "cast/look-hta-pogi-adult.glb",
-   "bytes": 1258656,
+   "bytes": 1282784,
    "triangles": 33138,
    "bones": 55,
    "height": 1.827,
@@ -17823,7 +17823,7 @@
    "kind": "character-look",
    "label": "Rachel, the mother (36)",
    "file": "cast/look-hta-rachel.glb",
-   "bytes": 1440756,
+   "bytes": 1464004,
    "triangles": 45073,
    "bones": 55,
    "height": 1.6369,
@@ -18153,7 +18153,7 @@
    "kind": "character-look",
    "label": "the kiosk keeper",
    "file": "cast/look-kiosk.glb",
-   "bytes": 1453436,
+   "bytes": 1480000,
    "triangles": 41130,
    "bones": 55,
    "height": 1.7412,
@@ -18612,7 +18612,7 @@
    "kind": "character-look",
    "label": "the mother",
    "file": "cast/look-mother.glb",
-   "bytes": 1105516,
+   "bytes": 1128852,
    "triangles": 35081,
    "bones": 55,
    "height": 1.6061,
@@ -19069,7 +19069,7 @@
    "kind": "character-look",
    "label": "the neighbour",
    "file": "cast/look-neighbour.glb",
-   "bytes": 1316268,
+   "bytes": 1338392,
    "triangles": 39508,
    "bones": 55,
    "height": 1.4655,
@@ -19517,7 +19517,7 @@
    "kind": "character-look",
    "label": "the rival girl (10)",
    "file": "cast/look-rival.glb",
-   "bytes": 1273772,
+   "bytes": 1292708,
    "triangles": 35402,
    "bones": 55,
    "height": 1.2851,
@@ -19941,7 +19941,7 @@
    "kind": "character-look",
    "label": "the wild kid (11)",
    "file": "cast/look-wild.glb",
-   "bytes": 1181472,
+   "bytes": 1202576,
    "triangles": 30703,
    "bones": 55,
    "height": 1.4572,
@@ -20365,7 +20365,7 @@
    "kind": "character",
    "label": "mother, about 38",
    "file": "cast/mother.glb",
-   "bytes": 1399468,
+   "bytes": 1425768,
    "triangles": 31637,
    "bones": 55,
    "height": 1.6285,
@@ -20711,7 +20711,7 @@
    "kind": "character",
    "label": "mother, fuller build",
    "file": "cast/mother_heavy.glb",
-   "bytes": 1247684,
+   "bytes": 1272012,
    "triangles": 31844,
    "bones": 55,
    "height": 1.616,
@@ -21071,7 +21071,7 @@
    "kind": "character",
    "label": "teenage boy, about 15",
    "file": "cast/teen.glb",
-   "bytes": 1131452,
+   "bytes": 1156672,
    "triangles": 28071,
    "bones": 55,
    "height": 1.5498,
@@ -21401,6 +21401,13 @@
   "source": "the shipped CC0 MakeHuman bodies above, plus the CC0 MakeHuman skins at full size (makehuman_system_assets_cc0.zip)",
   "ids": [
    "boy",
+   "look-hero-12",
+   "look-hero-12-00s",
+   "look-hero-12-10s",
+   "look-hero-12-20s",
+   "look-hero-12-90s",
+   "look-hero-15",
+   "look-hero-6",
    "look-hta-pogi-12",
    "look-hta-pogi-15",
    "look-hta-pogi-18",
@@ -21410,6 +21417,13 @@
   ],
   "bytes": {
    "boy": 1283484,
+   "look-hero-12": 1141696,
+   "look-hero-12-00s": 1187480,
+   "look-hero-12-10s": 1136480,
+   "look-hero-12-20s": 1158708,
+   "look-hero-12-90s": 1181784,
+   "look-hero-15": 1178532,
+   "look-hero-6": 1139776,
    "look-hta-pogi-12": 1363864,
    "look-hta-pogi-15": 1349320,
    "look-hta-pogi-18": 1363348,

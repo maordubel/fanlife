@@ -59,6 +59,14 @@
    "ui": false,
    "screen": 3,
    "wait": 6000
+  },
+  {
+   "name": "pao-face",
+   "query": "club=panathinaikos&city=1&quality=high&clock=16:30",
+   "js": "({x: H.level.hood.kiosk.x + 3.4, z: H.level.hood.kiosk.z + 2, heading: Math.PI})",
+   "ui": false,
+   "screen": 3,
+   "wait": 9000
   }
  ]
 }
