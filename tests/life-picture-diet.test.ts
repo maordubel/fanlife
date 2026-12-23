@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
 import * as THREE from 'three'
-import {beaconNear, fitTo, pictureCap, sendCut, slim} from '@/lib/life/rush-render/look/diet'
+import {beaconNear, capFor, fitTo, pictureCap, sendCut, slim} from '@/lib/life/rush-render/look/diet'
 
 describe('how large a picture may be on a phone', () => {
   it('a phone holds its pictures to its rung; a desk keeps them whole', () => {
@@ -42,13 +42,18 @@ describe('how large a picture may be on a phone', () => {
     try {
       const whole = new WeakSet<object>(), sizes: number[][] = []
       for (let i = 0; i < 5; i++) {
-        const t = new THREE.Texture(new Img() as never), img = t.source.data
+        const t = new THREE.Texture(new Img() as never), img = t.source.data; t.colorSpace = THREE.SRGBColorSpace
         expect(sendCut(t, 512, whole, () => { const d = t.source.data as {width: number; height: number}; sizes.push([d.width, d.height]) })).toBe(true)
         expect(t.source.data).toBe(img)
       }
       expect(sizes).toEqual(Array(5).fill([512, 256])); expect(made).toHaveLength(1)
       const t = new THREE.Texture(new Img() as never); whole.add(t.source); expect(sendCut(t, 512, whole, () => undefined)).toBe(false)
     } finally { g.HTMLImageElement = was[0]; g.document = was[1] }
+  })
+  it('a colour keeps its size, a relief takes half of it, and a wall whose relief is the wall keeps it all', () => {
+    const t = new THREE.Texture(); expect(capFor(t, 512)).toBe(256); expect(capFor(t, 0)).toBe(0)
+    t.userData.whole = true; expect(capFor(t, 512)).toBe(512); t.userData = {}; t.colorSpace = THREE.SRGBColorSpace; expect(capFor(t, 512)).toBe(512)
+    expect(readFileSync('lib/life/rush-render/look/cityKit.ts', 'utf8').match(/userData\.whole = true/g)).toHaveLength(2)
   })
   it('the column of light finds him from afar and leaves his face alone near', () => {
     expect([0, 7, 9].map(beaconNear)).toEqual([0, 0, 0]); expect(beaconNear(24)).toBe(1); expect(beaconNear(90)).toBe(1)

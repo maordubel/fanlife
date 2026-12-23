@@ -154,7 +154,7 @@ const loadPack = (lite: boolean) => { let p = PACKS.get(lite); if (!p) { p = LOA
 /** a picture for the ground from the same set: `pave` (4 m) or `road` (8 m) */
 export function cityGround(m: THREE.MeshStandardMaterial, name: 'pave' | 'road', o: {lite: boolean; /** metres one step of the mesh's uv covers */ unit: number; tint?: string; keep: <T extends {dispose(): void}>(v: T) => T}) {
   const metres = name === 'pave' ? 4 : 8, tl = new THREE.TextureLoader()
-  const t = (k: string, srgb: boolean) => { const x = o.keep(tl.load(`${DIR}${name}-${k}-${o.lite ? 'm' : 'd'}.webp`)); x.wrapS = x.wrapT = THREE.RepeatWrapping; x.anisotropy = 8; x.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; x.repeat.setScalar(o.unit / metres); return x }
+  const t = (k: string, srgb: boolean) => { const x = o.keep(tl.load(`${DIR}${name}-${k}-${o.lite ? 'm' : 'd'}.webp`)); x.userData.whole = true; x.wrapS = x.wrapT = THREE.RepeatWrapping; x.anisotropy = 8; x.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; x.repeat.setScalar(o.unit / metres); return x }
   m.map = t('col', true); m.normalMap = t('nr', false); m.normalScale.setScalar(0.8); m.roughnessMap = null; m.color.set(o.tint ?? '#ffffff'); if (name === 'road') m.color.multiplyScalar(o.lite ? 1.4 : 1.55); else { m.color.r *= 2.35; m.color.g *= 2.45; m.color.b *= 2.65 } /* the baked tiles are wet-dark: the street's are pale concrete */ m.userData.cityGround = true
   // the same four metres never look the same twice: a slow stain over the paving, read from the picture's own small sizes
   m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
@@ -165,7 +165,7 @@ export function cityGround(m: THREE.MeshStandardMaterial, name: 'pave' | 'road',
 async function fetchPack(lite: boolean): Promise<Pack | null> {
   if (typeof window === 'undefined') return null
   const tl = new THREE.TextureLoader(), T = lite ? 'm' : 'd'
-  const tex = (n: string, srgb: boolean, repeat: boolean) => tl.loadAsync(`${DIR}${n}.webp`).then(t => { t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.wrapS = t.wrapT = repeat ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping; t.anisotropy = lite ? 4 : 8; return t })
+  const tex = (n: string, srgb: boolean, repeat: boolean) => tl.loadAsync(`${DIR}${n}.webp`).then(t => { t.userData.whole = true; t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.wrapS = t.wrapT = repeat ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping; t.anisotropy = lite ? 4 : 8; return t })
   const names = [['kWallA', `wall-a-col-${T}`, true, true], ['kWallAn', `wall-a-nr-${T}`, false, true], ['kWallB', `wall-b-col-${T}`, true, true], ['kWallBn', `wall-b-nr-${T}`, false, true], ['kTrim', `trim-col-${T}`, true, false], ['kTrimN', `trim-nr-${T}`, false, false], ['kAo', 'kit-ao', false, false], ['kFar', 'far-col', true, false], ['kMask', 'far-mask', false, false], ['leaf', `leaf-col-${T}`, true, false], ['leafN', `leaf-nr-${T}`, false, false]] as const
   const [g, info, ...ts] = await Promise.all([new GLTFLoader().loadAsync(`${DIR}kit.glb`), fetch(`${DIR}kit.json`).then(r => r.json() as Promise<Info>), ...names.map(n => tex(n[1], n[2], n[3]))])
   const geo = new Map<string, THREE.BufferGeometry>()

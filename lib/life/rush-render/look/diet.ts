@@ -17,6 +17,11 @@ export const lightStreet = (quality: 'high' | 'lite', phone = onPhone()): boolea
 /** the longest side by device: a phone's, High or light; smaller after the picture was once too much for it; a desk is never cut */
 export const pictureCap = (phone: boolean, spare: boolean): number => !phone ? 0 : spare ? 256 : 512
 
+/** the longest side of one texture: a colour keeps the device's, its relief and roughness take half of it. A street held 245
+ *  pictures of 1.4 MB on the card, most of them the relief of clothes seen from across the road (23.12.2026). A picture whose
+ *  relief is the thing itself (the houses' walls: look/cityKit.ts) says so with `userData.whole` */
+export const capFor = (t: {colorSpace: string; userData?: Record<string, unknown>}, cap: number): number => !cap || t.colorSpace === 'srgb' || t.userData?.whole ? cap : cap / 2
+
 type Sized = {width: number; height: number}
 /** the size a picture is drawn at so that its longer side is no more than `cap`, or null when it already fits */
 export function fitTo(w: number, h: number, cap: number): Sized | null {
@@ -48,7 +53,8 @@ function draw(img: CanvasImageSource, to: Sized, on: HTMLCanvasElement): boolean
  * (the browser drops its pixels by itself when memory is short); only the smaller drawing is sent. `whole`: pictures already
  * on this card at their own size, never swapped under it. True when it was made smaller.
  */
-export function sendCut(t: THREE.Texture, cap: number, whole: WeakSet<object>, send: () => void): boolean {
+export function sendCut(t: THREE.Texture, most: number, whole: WeakSet<object>, send: () => void): boolean {
+  const cap = capFor(t, most)
   const src = t.source as {data: unknown}, img = src.data
   if (whole.has(src) || !cap) { send(); return false }
   if (!isFile(img)) { const cut = slim(t, cap); send(); return cut }
