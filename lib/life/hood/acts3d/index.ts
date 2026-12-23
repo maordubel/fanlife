@@ -111,7 +111,7 @@ export function anchorInCity(kind: Kind, at: {x: number; z: number}, open: (x: n
   const {need, half, back, reach} = LANE[kind], lane = [-3, -2, -1, 0, 1, 2, 3].map(k => (half * k) / 3)
   const free = (x: number, z: number, yaw: number, v: number) => { const s = Math.sin(yaw), c = Math.cos(yaw); for (const u of lane) if (!open(x + s * v - c * u, z + c * v + s * u)) return false; return true }
   // the metres open in front of a mark, up to the act's need; a wall inside the lens's own room behind him takes them all
-  const clear = (x: number, z: number, yaw: number) => { if (!open(x, z)) return 0; for (let v = -back; v < 0; v += 1) if (!free(x, z, yaw, v)) return 0; let v = 0; while (v < need && free(x, z, yaw, v + 1)) v++; return v }
+  const clear = (x: number, z: number, yaw: number) => { for (let v = -back; v < 0.1; v += 0.5) if (!free(x, z, yaw, v)) return 0; let v = 0; while (v < need && free(x, z, yaw, v + 1)) v++; return v }
   const turns = (base: number) => Array.from({length: 16}, (_, k) => base + ((k % 2 ? -1 : 1) * Math.ceil(k / 2) * Math.PI) / 8)
   const marks: {x: number; z: number; d: number; yaws: number[]}[] = [{x: at.x, z: at.z, d: 0, yaws: turns(streetYaw ?? 0)}]
   for (let r = 3; r <= Math.min(reach, 24); r += 3) for (let k = 0; k < 12; k++) { const a = (k * Math.PI) / 6; marks.push({x: at.x + Math.sin(a) * r, z: at.z + Math.cos(a) * r, d: r, yaws: turns(streetYaw ?? 0)}) }
