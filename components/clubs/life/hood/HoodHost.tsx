@@ -56,7 +56,7 @@ import {addStoryWords} from '@/lib/life/hood/story/words'
 import {playerMeet, playerFace, type MeetPlace} from '@/lib/life/hood/story/drama/players'
 import {greatAt, greatRowsOf, greatWatch} from '@/lib/life/hood/story/drama/great'
 import {checkInDue, CHECK_INS} from '@/lib/life/hood/story/drama/checkins'
-import {entryHook, exitHook, withHook} from '@/lib/life/hood/story/drama/hooks'
+import {entryHook, exitHook, sayHook, withHook} from '@/lib/life/hood/story/drama/hooks'
 import {LIFE_DECISIONS} from '@/lib/life/hood/story/drama/love'
 import type {CastSpot} from '@/lib/life/hood/castPlace'
 import {CareerDesk} from './CareerDesk'
@@ -761,7 +761,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     if (d.id.startsWith('wk-')) return d
     const h = entryHook(d, {callback: CHECK_INS.some(c => c.after === d.id)})
     const r = withHook(d, h, lineKey)
-    if (h) addHoodWords(Object.fromEntries(Object.entries(r.words).map(([k, v]) => [k, v.replace('{name}', speakerRef.current(d.who))])))
+    if (h) addHoodWords(Object.fromEntries(Object.keys(r.words).map(k => [k, sayHook(h, hoodWord, speakerRef.current(d.who))])))
     return r.drama
   }, [])
   const openDrama = useCallback((id: string) => {
@@ -1570,7 +1570,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       const o = dr?.out
       if (o) {
         // what stayed, and the cliffhanger: the next scene of the same person that needs this one ("Next time: …")
-        if (o.noteKey) { const d = dramaById(o.drama), nx = d ? exitHook(d, DRAMAS) : null; showBanner('minor', w('dr.after'), nx ? `${w(o.noteKey)} ${nx.text}` : w(o.noteKey), nx ? 3400 : undefined) }
+        if (o.noteKey) { const d = dramaById(o.drama), nx = d ? exitHook(d, DRAMAS) : null; showBanner('minor', w('dr.after'), nx ? `${w(o.noteKey)} ${sayHook(nx, hoodWord)}` : w(o.noteKey), nx ? 3400 : undefined) }
         const nx = o.next ? workerNext(o.next, playRef.current.state, club.id) : null
         if (nx) window.setTimeout(() => { if (shellRef.current.screen === 'playing') openWorker(nx) }, 650)
         else if (o.act) { dramaActRef.current = {id: o.drama, choice: o.choice}; window.clearTimeout(timers.current.act); timers.current.act = window.setTimeout(() => setAct(o.act), 700) }
@@ -1760,18 +1760,24 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   // a conversation that belongs to the stand (speech/staged.ts → STAND_TALKS) is played there on a matchday, as he stands at the
   // barrier: his mate comes up beside him for it, and goes back to his own corner when he walks out
   useEffect(() => {
-    if (standZone !== 'walkway' || !workerOn) return
+    if (standZone !== 'walkway') return
     let c: Carrier | null = null
+    const come = (who: string, run: HoodRun) => { if (!c && who in namesRef.current) { c = carry(who, run.level.hood?.people ?? [], run.level.standers); if (c) carryTo(c, run.sim.x + (run.sim.x > 8 ? -1.15 : 1.15), run.sim.z + 0.15) } }
     const id = window.setInterval(() => {
       const run = runRef.current, st = playRef.current.state
       if (!run || st.day !== 6 || shellRef.current.screen !== 'playing' || filmRef.current || actOpen.current || pgCarry.current) return
-      const f = workerTalkNow(STAND_TALKS, st, club.id); if (!f) { window.clearInterval(id); return }
+      // the end itself comes first (story/call.ts): the megaphone, held out to one who has earned it, or tonight's question to the one who leads
+      if (!callRef.current && !pendingDone.current) { const night = liveM.current?.of ?? `w${st.week}d${st.day}`, k = endCall(st, night)
+        if (k) { come('mate', run); setPlay({...playRef.current, state: {...st, flags: {...st.flags, [ASKED]: night, [HERE]: true}}})
+          if (k === 'tonight') callRef.current = {act: 'terrace-echo', mission: null, asked: false, at: run.sim.t + 0.4, night}; else openDrama(k === 'megaphone' ? 'gx-end-01' : 'gx-end-02')
+          return } }
+      const f = workerOn ? workerTalkNow(STAND_TALKS, st, club.id) : null; if (!f) { return }
       window.clearInterval(id)
-      if (!c && f.who in namesRef.current) { c = carry(f.who, run.level.hood?.people ?? [], run.level.standers); if (c) carryTo(c, run.sim.x + (run.sim.x > 8 ? -1.15 : 1.15), run.sim.z + 0.15) }
+      come(f.who, run)
       openWorker(f)
     }, 1600)
     return () => { window.clearInterval(id); if (c) carryHome(c) }
-  }, [standZone, workerOn, club.id, openWorker])
+  }, [standZone, workerOn, club.id, openWorker, openDrama, setPlay])
   /** the night's stand as the story and the company have it, before any gate (the waypoint and the street dressing follow it) */
   const storyStand = (): Stand => { const pl = playRef.current, comp = companionNow()
     return routeFor({age: pl.state.age, withDad: comp?.who === 'dad', withMates: comp ? comp.who === 'mate' : undefined, mission: pl.plan?.split('/')[0] ?? null, approach: pl.plan?.split('/')[1] ?? null}) }
@@ -2302,10 +2308,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
             const script = callScript({act: cl.act, who, state: st, here, lead: !cl.mission})
             if (cl.mission && !asksHim(st, who)) { callRef.current = null; setPlay({...playRef.current, state: applyEffects(st, callEffects({mission: cl.mission, act: cl.act, who, yes: false, state: st})).state}) } else callRef.current = {...cl, asked: true}
             openScript(script) }
-          // the end itself (its barrier, a matchday): the megaphone, held out to one who has earned it, or tonight's question to the one who leads
-          else if (!cl && standZoneRef.current === 'walkway' && !pendingDone.current) { const night = liveM.current?.of ?? `w${st.week}d${st.day}`, k = endCall(st, night)
-            if (k) { setPlay({...playRef.current, state: {...st, flags: {...st.flags, [ASKED]: night, [HERE]: true}}})
-              if (k === 'tonight') callRef.current = {act: 'terrace-echo', mission: null, asked: false, at: sim.t + 1.5, night}; else openDrama(k === 'megaphone' ? 'gx-end-01' : 'gx-end-02') } } }
+        }
         // the lads' view still owed after a reload (title-night.ts → viewOwed): beside him again, and the line again
         if (fno % 10 === 5 && scr === 'playing' && !filmRef.current && !actOpen.current) { const pl = playRef.current, [mid, ap] = (pl.plan ?? '').split('/'), mm = mid === TITLE_NIGHT ? missionById(mid) : null, vl = viewOwed(pl.state.flags, mm, ap)
           if (mm && vl) { const by = besideNow(mm, ap, {met: true, held: false, over: false}); besideRef.current = stayBeside(besideRef.current, run, by, 0); if (by) openTalkRef.current(by, vl) } }

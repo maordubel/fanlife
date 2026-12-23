@@ -737,8 +737,8 @@
 @keyframes lgStampIn { from { transform: scale(1.35); opacity: 0; } to { transform: none; opacity: 1; } }
 /* the chapter card (City of God): two lines, the act and its question, over the moving picture */
 .lgChapter { position: absolute; z-index: 4; inset-inline: 6vw; inset-block-start: calc(11vh + 18px); margin: 0; display: flex; flex-direction: column; gap: 6px; justify-self: start; inline-size: fit-content; padding: 10px 16px 12px; border-radius: 8px; background: color-mix(in srgb, var(--life-scene-black) 66%, transparent); color: var(--lg-cream); text-transform: uppercase; text-shadow: 0 2px 14px color-mix(in srgb, var(--life-scene-black) 80%, transparent); }
-.lgChapter span[data-n='0'] { font-family: var(--mag-condensed); font-size: clamp(.95rem, 4vw, 1.3rem); letter-spacing: .04em; animation: lgChapIn .5s var(--lg-ease) both; }
-.lgChapter span[data-n='1'] { font-family: var(--mag-display); font-size: clamp(2rem, 10vw, 4.6rem); line-height: .95; animation: lgChapIn .6s .25s var(--lg-ease) both; }
+.lgChapter span[data-n='0'] { font-family: var(--lg-head); font-size: clamp(.95rem, 4vw, 1.3rem); letter-spacing: .04em; animation: lgChapIn .5s var(--lg-ease) both; }
+.lgChapter span[data-n='1'] { font-family: var(--lg-head); font-size: clamp(2rem, 10vw, 4.6rem); line-height: .95; animation: lgChapIn .6s .25s var(--lg-ease) both; }
 @keyframes lgChapIn { from { opacity: 0; transform: translateY(10px); letter-spacing: .04em; } }
 @media (prefers-reduced-motion: reduce) { .lgGrade i, .lgFlash, .lgWhip, .lgStamp, .lgChapter span { animation: none; } .lgFlash, .lgWhip { display: none; } }
 /* the in-app Reduced setting too: its blanket `animation: none` would leave the flash a full cream frame and the whip a held blur */
