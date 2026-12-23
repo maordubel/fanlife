@@ -44,6 +44,10 @@ export type DuskCtx = {
   onMirror?: (on: boolean) => void
 }
 export type Dusk = {update(sim: {x: number; z: number}, t: number, dt: number, cam: THREE.Vector3): void; resize(w: number, h: number): void
+  /** where the side streets' cars stand (look/fleet.ts parks the real ones) */
+  curb?: readonly {x: number; y?: number; z: number; ry: number}[]
+  /** the cars at the kerb and the slow ones: where each is now (nose toward +z at ry 0), and the call that takes the drawn ones away */
+  cars?: {at(): {x: number; z: number; ry: number}[]; hide(): void}
   /** a matchday: the club's cloth over the road comes out */
   matchday?(on: boolean): void
   /** the dome's material, the wet road's materials and the environment re-light: what the day turns (look/daylight.ts) */
@@ -89,7 +93,8 @@ const SKY_STOPS: [number, string][] = [[0, '#f0a878'], [0.045, '#d9929a'], [0.15
 export function skyMaterial() {
   return new THREE.ShaderMaterial({side: THREE.BackSide, depthWrite: false, fog: false,
     uniforms: {uC: {value: SKY_STOPS.map(s => C(s[1]))}, uS: {value: SKY_STOPS.map(s => s[0])}, uBelow: {value: C(DUSK.fog)}, uSun: {value: new THREE.Vector3(0, 0.03, -1).normalize()}, uGlow: {value: 1}, uStars: {value: 0}},
-    vertexShader: 'varying vec3 vD; void main(){ vD = position; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }',
+    // the dome stands round whatever camera draws it: only the turn of the view counts, never where it is, so a jump across the city cannot leave the lens outside it in the black
+    vertexShader: 'varying vec3 vD; void main(){ vD = position; gl_Position = projectionMatrix*vec4(mat3(modelViewMatrix)*position,1.); }',
     fragmentShader: `uniform vec3 uC[6]; uniform float uS[6]; uniform vec3 uBelow,uSun; uniform float uGlow,uStars; varying vec3 vD;
       void main(){ vec3 d=normalize(vD); float e=d.y; vec3 c=uC[0];
         for(int i=0;i<5;i++){ float t=clamp((e-uS[i])/(uS[i+1]-uS[i]),0.,1.); c=mix(c,uC[i+1],t*t*(3.-2.*t)); }
@@ -536,6 +541,8 @@ export function dressDusk(x: DuskCtx): Dusk {
   const resize = (w: number, h: number) => refl.getRenderTarget().setSize(Math.max(64, Math.floor(w * mirrorScale)), Math.max(64, Math.floor(h * mirrorScale)))
   return {
     resize, front: (front.forEach(o => { o.userData.noMirror = true }), front), ground, sky: skyM, wet: [mat, ...overlays.map(o => o.material as THREE.ShaderMaterial)], bakeEnv,
+    curb: town?.curb,
+    cars: {at: () => cars.map(c => ({x: c.x, z: c.z, ry: c.dir < 0 ? Math.PI : 0})), hide() { for (const m of [bodyM, glassM, trimM, wheelM, headM, tailM, blobs]) if (m) m.visible = false }},
     mirrorEvery(n) { mirrorN = Math.max(1, Math.min(4, Math.round(n))) },
     mirrorHold(on) { mirrorHeld = on },
     blockers: () => town?.blockers() ?? taken,

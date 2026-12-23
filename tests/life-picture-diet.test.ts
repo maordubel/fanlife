@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
 import * as THREE from 'three'
-import {fitTo, pictureCap, sendCut, slim} from '@/lib/life/rush-render/look/diet'
+import {beaconNear, fitTo, pictureCap, sendCut, slim} from '@/lib/life/rush-render/look/diet'
 
 describe('how large a picture may be on a phone', () => {
   it('a phone holds its pictures to its rung; a desk keeps them whole', () => {
@@ -49,5 +49,9 @@ describe('how large a picture may be on a phone', () => {
       expect(sizes).toEqual(Array(5).fill([512, 256])); expect(made).toHaveLength(1)
       const t = new THREE.Texture(new Img() as never); whole.add(t.source); expect(sendCut(t, 512, whole, () => undefined)).toBe(false)
     } finally { g.HTMLImageElement = was[0]; g.document = was[1] }
+  })
+  it('the column of light finds him from afar and leaves his face alone near', () => {
+    expect([0, 7, 9].map(beaconNear)).toEqual([0, 0, 0]); expect(beaconNear(24)).toBe(1); expect(beaconNear(90)).toBe(1)
+    expect(readFileSync('lib/life/rush-render/stage.ts', 'utf8')).toMatch(/\* beaconNear\(Math\.hypot\(sim\.x - bx, sim\.z - target\.z\)\)/)
   })
 })

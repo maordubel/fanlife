@@ -32,7 +32,10 @@ const HEAD = /^(neck_01|head|eye_)/
 const LOWER = /^(Root|pelvis|spine_01|spine_02|thigh_|calf_|foot_|ball_)/
 export type CharAsset = {
   /** a body of the nine, or a dressed look's asset (`look-…`) */
-  id: CastId | LookAsset; /** a dressed look: what it wears by default, and whose it is */ look?: LookRow; scene: THREE.Object3D; height: number; hip: number; k: number; bytes: number
+  id: CastId | LookAsset; /** a dressed look: what it wears by default, and whose it is */ look?: LookRow
+  /** the desk's high tier (`<id>-hi.glb`, scripts/life/blender/characters): the same skeleton, morphs and names, a subdivided
+   *  surface, realistic eyes and a baked PBR skin (normal, occlusion, roughness, thickness) */
+  hi?: boolean; scene: THREE.Object3D; height: number; hip: number; k: number; bytes: number
   clip(name: string, layer: Layer): THREE.AnimationClip | null
   /** a captured gait's stride for this body (metres per loop) and its loop's length, once that gait has arrived */
   gait(name: string): {len: number; dur: number} | null
@@ -49,7 +52,9 @@ type ClipSet = {clips: Map<string, THREE.AnimationClip>; hip: number; stride: {w
  */
 export type LookAsset = `look-${string}`
 export type LookRow = {rig?: CastId; id: string; asset: LookAsset; family: 'canon' | 'universal'; club: string | null; role: string; age: number; decade: string; bytes: number; wear: string[]; optional: string[]}
-type Manifest = {assets: {id: string; bytes: number; height?: number; hipHeight?: number}[]; looks?: {index?: LookRow[]}}
+type Manifest = {assets: {id: string; bytes: number; height?: number; hipHeight?: number}[]; looks?: {index?: LookRow[]}
+  /** the bodies that have a high tier (`cast/<id>-hi.glb`): a desk loads it for the player and the people with a name */
+  hi?: {ids?: string[]}}
 
 let LOADER: GLTFLoader | null = null
 const loader = () => (LOADER ??= new GLTFLoader().setMeshoptDecoder(MeshoptDecoder))
@@ -167,7 +172,7 @@ function mendFriend(scene: THREE.Object3D, skirt=false) {
   scene.add(socks)
 }
 
-function dress(scene: THREE.Object3D): void {
+function dress(scene: THREE.Object3D, hi = false): void {
   const seen = new Set<THREE.Material>()
   scene.traverse(o => {
     if (isAccessory(o.name) || (o.userData as {accessory?: string}).accessory) o.visible = false
@@ -179,11 +184,15 @@ function dress(scene: THREE.Object3D): void {
       seen.add(mat)
       const n = mat.name
       // skin is lit, never lighting (human/skin.ts): no self-glow, a warm wrap at the terminator instead
-      if (n === 'skin') { mat.roughness = 0.6; mat.envMapIntensity = 1.1; shadeSkin(mat) }
+      // the high tier's skin carries its own roughness, occlusion and thickness (hi_tier.py): keep them, and let light pass
+      if (n === 'skin' && hi && mat.roughnessMap) { mat.roughness = 1; mat.metalness = 0; mat.envMapIntensity = 1.1; shadeSkin(mat, false, true) }
+      else if (n === 'skin') { mat.roughness = 0.6; mat.envMapIntensity = 1.1; shadeSkin(mat) }
       else if (n.endsWith('_eyes')) { mat.roughness = 0.08; mat.envMapIntensity = 1.6; mat.emissiveMap = mat.map; lift(mat, EYE_LIFT, '#ffffff') }
       else if (n.endsWith('_teeth')) { mat.emissiveMap = mat.map; lift(mat, TEETH_LIFT, '#fff2e6'); mat.roughness = 0.35 }
       // a look's hair material is named plain `hair`: the same cut-out and both faces, or its cards draw as solid sheets
-      else if (n.endsWith('_hair') || n === 'hair') { mat.roughness = 0.62; mat.emissiveMap = null; lift(mat, 0, '#000000'); mat.alphaTest = 0.4; mat.side = THREE.DoubleSide }
+      else if (n.endsWith('_hair') || n === 'hair') { mat.roughness = 0.62; mat.emissiveMap = null; lift(mat, 0, '#000000'); mat.alphaTest = 0.4; mat.side = THREE.DoubleSide
+        // on the high tier a card's edge is softened by the multisampled coverage, not cut at one threshold
+        if (hi) { mat.alphaToCoverage = true; mat.alphaTest = 0.25 } }
       // a moustache and a beard are hair: cut out at the same threshold, both faces, never a solid black plate
       else if (n === 'acc_moustache' || n === 'acc_beard') { mat.alphaTest = 0.4; mat.transparent = false; mat.depthWrite = true; mat.side = THREE.DoubleSide; mat.roughness = 0.7 }
       else if (n === 'tint_top' || n.includes('_clothes')) { mat.emissiveMap = mat.map; lift(mat, 0.05, '#ffffff') }
@@ -192,9 +201,18 @@ function dress(scene: THREE.Object3D): void {
   })
 }
 
-export function loadChar(id: CastId): Promise<CharAsset> { return loadBody(id, false) }
+export function loadChar(id: CastId, hi = false): Promise<CharAsset> { return hi ? loadHi(id) : loadBody(id, false) }
+const HIS = new Map<string, Promise<CharAsset>>()
 /** a load that failed leaves its cache, so the next ask fetches again */
 const forgetOnFail = (cache: Map<string, Promise<CharAsset>>, id: string, p: Promise<CharAsset>) => { p.catch(() => { if (cache.get(id) === p) cache.delete(id) }); return p }
+/** does this body have a high tier? (the manifest's `hi.ids`; false when the manifest cannot be read) */
+export const hasHi = (id: string): Promise<boolean> => manifest().then(m => !!m.hi?.ids?.includes(id), () => false)
+/** the desk's high tier of a body or a look, or the shipped body when it has none (never a phone: the caller asks only on a desk) */
+function loadHi(id: CastId | LookAsset, look?: LookRow): Promise<CharAsset> {
+  let p = HIS.get(id)
+  if (!p) { p = manifest().then(m => !!m.hi?.ids?.includes(id), () => { HIS.delete(id); return false }).then(y => y ? loadBody(id, false, look, true) : loadBody(id, false, look)); HIS.set(id, p); forgetOnFail(HIS, id, p) }
+  return p
+}
 const LODS = new Map<string, Promise<CharAsset>>()
 /** the far body (`cast/<id>-lod1.glb`: the same skeleton and clips, one ~4k-triangle mesh, the tint regions in COLOR_0) */
 export function loadLod(id: CastId): Promise<CharAsset> { return loadBody(id, true) }
@@ -203,14 +221,18 @@ export function loadLodBody(id: CastId | LookAsset): Promise<CharAsset> { return
 
 /** the looks the pipeline built, as the manifest lists them (empty when it lists none) */
 export const lookIndex = (): Promise<LookRow[]> => manifest().then(m => (m.looks?.index ?? []).filter(r => typeof r.asset === 'string' && r.asset.startsWith('look-')), () => [])
-/** a dressed look, fetched when somebody is to wear it (about 1.4 MB each; the boot card waits for the player's and Dad's, rule life-hero-waited-for) */
-export function loadLook(row: LookRow): Promise<CharAsset> { return row.rig ? loadChar(row.rig).then(a=>({...a,id:row.asset,look:row})) : loadBody(row.asset, false, row) }
+/** a dressed look, fetched when somebody is to wear it (about 1.4 MB each: the boot card waits for the player's and Dad's, rule life-hero-waited-for) */
+export function loadLook(row: LookRow, hi = false): Promise<CharAsset> {
+  if (row.rig) return loadChar(row.rig, hi).then(a=>({...a,id:row.asset,look:row}))
+  return hi ? loadHi(row.asset, row).catch(() => loadBody(row.asset, false, row)) : loadBody(row.asset, false, row)
+}
 
-function loadBody(id: CastId | LookAsset, lod: boolean, look?: LookRow): Promise<CharAsset> {
-  const cache = lod ? LODS : CHARS
+const HI_BODIES = new Map<string, Promise<CharAsset>>()
+function loadBody(id: CastId | LookAsset, lod: boolean, look?: LookRow, hi = false): Promise<CharAsset> {
+  const cache = lod ? LODS : hi ? HI_BODIES : CHARS
   let p = cache.get(id)
   if (!p) {
-    const url = tried(ASSET_BASE + `cast/${id}${lod ? '-lod1' : ''}.glb`)
+    const url = tried(ASSET_BASE + `cast/${id}${lod ? '-lod1' : hi ? '-hi' : ''}.glb`)
     // one retry: a dropped connection on a phone is not a failed kit
     p = Promise.all([loader().loadAsync(url).catch(() => loader().loadAsync(url)), loadClips(), manifest()]).then(([g, cs, m]) => {
       const row = m.assets.find(a => a.id === id) ?? (look ? m.assets.find(a => a.id === (look.role === 'father' ? 'father' : look.age < 13 ? 'boy' : look.age < 19 ? 'teen' : look.role === 'mother' ? 'mother' : 'father')) : undefined)
@@ -218,7 +240,7 @@ function loadBody(id: CastId | LookAsset, lod: boolean, look?: LookRow): Promise
       if (!lod && id === 'look-friend') mendFriend(g.scene)
       if (!lod && id === 'look-hta-neighbour') batyaCurls(g.scene)
       if (!lod && (id==='look-hta-neighbour'||id==='look-neighbour')) mendFriend(g.scene,true)
-      if (!lod) dress(g.scene)
+      if (!lod) dress(g.scene, hi)
       const made = new Map<string, THREE.AnimationClip | null>()
       const clip = (name: string, layer: Layer) => {
         const key = name + '.' + layer
@@ -234,10 +256,10 @@ function loadBody(id: CastId | LookAsset, lod: boolean, look?: LookRow): Promise
         if (out) made.set(key, out)
         return out
       }
-      const a: CharAsset = {id, ...(look ? {look} : {}), scene: g.scene, height, hip, k, bytes: look?.bytes ?? row?.bytes ?? 0, clip,
+      const a: CharAsset = {id, ...(look ? {look} : {}), ...(hi ? {hi} : {}), scene: g.scene, height, hip, k, bytes: look?.bytes ?? row?.bytes ?? 0, clip,
         gait: (name: string) => { const s = cs.gaits.get(name); return s ? {len: s.len * k, dur: s.dur} : null },
         stride: {walk: cs.stride.walk * k, run: cs.stride.run * k, walkT: cs.clips.get('walk')?.duration ?? 1.1, runT: cs.clips.get('run')?.duration ?? 0.74}}
-      if (!lod) READY.set(id, a)
+      if (!lod && !hi) READY.set(id, a)
       return a
     })
     p.catch(() => { /* the caller falls back to the classic figure */ })

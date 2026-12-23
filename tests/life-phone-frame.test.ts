@@ -81,14 +81,12 @@ describe('the cars are packed: only what the lens can see is drawn', () => {
   })
   it('the instances are counted each frame (body, head, tail, bars) from the cars the lens sees', () => {
     expect(stage).toMatch(/const carSeen = /)
-    expect(stage).toMatch(/cars\.body\.count = carN/)
+    expect(stage).toMatch(/const drawn = fleet\(\) \? 0 : carN; cars\.body\.count = cars\.cab\.count = drawn/) // none once the real cars are in
     expect(stage).toMatch(/cars\.bar\.count = barN/)
   })
-  it('the era\'s parked boxes stand as they did on main, packed on a phone', () => {
+  it('no drawn box stands for a parked car: the era gives the places, the real fleet parks there', () => {
     const era = src('lib/life/rush-render/era.ts')
-    expect(era).not.toMatch(/hood\.city && x\.lite/)                          // the era's boxes stand as on main (review of #898)
-    expect(era).toMatch(/x\.lite \? \{body: \[\], cab: \[\], paint: \[\]\} : null/)    // on a phone packed: two draws, a car's paint its instance colour
-    expect(era).toMatch(/else \{ put\(paint, \.\.\.body\); put\(paint, \.\.\.cab\) \}/)
+    expect(era).toMatch(/if \(!hood\.city\) for \(let z = -20/); expect(era).toMatch(/userData\.kerbCars = kerb/); expect(era).not.toMatch(/era-cars/)
   })
 })
 

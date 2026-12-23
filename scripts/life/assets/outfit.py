@@ -298,6 +298,38 @@ def scarf(rig, parts, colours=('#c8102e', '#f4f1ea'), child=False, name='Look_sc
     o['accessory'] = name; return o
 
 
+def flag(rig, parts, colours=('#c8102e', '#f4f1ea'), name='Look_flag'):
+    """a supporter's hand flag: a 45 cm stick in the right fist, a 30 x 20 cm cloth in two halves (tint_flag_a /
+    tint_flag_b, so a club can recolour it) with a little wave in it; all of it on `hand_r`, so it follows the hand"""
+    hb = rig.data.bones['hand_r']; M = rig.matrix_world @ hb.matrix_local
+    up = Vector((0, 0, 1))   # upright with the arm hanging (the rest pose); it turns with the hand when the arm comes up
+    grip = M @ Vector((0, hb.length * 0.45, 0)); base = grip - Vector((0, 0, 0.10))
+    side = up.orthogonal().normalized(); side2 = up.cross(side)
+    bm = bmesh.new(); uvl = bm.loops.layers.uv.new('UVMap'); r = 0.0045; ring0, ring1 = [], []
+    for i in range(8):
+        a = i / 8 * math.tau; off = (side * math.cos(a) + side2 * math.sin(a)) * r
+        ring0.append(bm.verts.new(base + off)); ring1.append(bm.verts.new(base + up * 0.45 + off))
+    for i in range(8): bm.faces.new((ring0[i], ring0[(i + 1) % 8], ring1[(i + 1) % 8], ring1[i])).material_index = 0
+    top = base + up * 0.45
+    out = Vector((-1 if top.x < 0 else 1, 0, 0)); n = up.cross(out).normalized()   # the cloth flies away from the body
+    W, H, cols = 0.30, 0.20, 8
+    for half in (0, 1):
+        prev = None
+        for c in range(cols + 1):
+            u = c / cols; wave = 0.014 * math.sin(u * math.pi * 2.3)
+            a = bm.verts.new(top - up * (H * half / 2) + out * (W * u) + n * wave)
+            b = bm.verts.new(top - up * (H * (half + 1) / 2) + out * (W * u) + n * wave)
+            if prev:
+                f = bm.faces.new((prev[0], a, b, prev[1])); f.material_index = 1 + half
+                for l, uv in zip(f.loops, ((u - 1 / cols, 1), (u, 1), (u, 0), (u - 1 / cols, 0))): l[uvl].uv = uv
+            prev = (a, b)
+    ms = _flat_mat('flag_stick', '#6b4a2e', rough=0.7); ma = _flat_mat('tint_flag_a', colours[0], tint='flag_a', rough=0.9); mb = _flat_mat('tint_flag_b', colours[1], tint='flag_b', rough=0.9)
+    o = _new_obj(name, bm, rig, [ms, ma, mb])
+    for m in (ma, mb): m.use_backface_culling = False
+    g = o.vertex_groups.new(name='hand_r'); g.add(list(range(len(o.data.vertices))), 1.0, 'REPLACE')
+    o['accessory'] = name; return o
+
+
 def apron(rig, parts, colour='#e8dcc4', name='Look_apron'):
     """a shop apron: bib from mid-chest, skirt to just below the knee, a flat panel in front of the body"""
     H = heights(rig); tree = _bvh([parts[n] for n in parts if n == 'Body' or n.startswith('Clothes')])
@@ -316,7 +348,7 @@ def apron(rig, parts, colour='#e8dcc4', name='Look_apron'):
         row = []
         for x, y in zip(xs, ys):
             yy = front if (z < H['hip'] - 0.05 or y is None) else min(y, front + 0.02)
-            row.append(bm.verts.new((x, yy - 0.014, z)))
+            row.append(bm.verts.new((x, yy - 0.032, z)))
         grid.append(row)
     for j in range(nz):
         for i in range(nx):
@@ -325,7 +357,13 @@ def apron(rig, parts, colour='#e8dcc4', name='Look_apron'):
     m = _flat_mat('look_apron', colour, rough=0.92, noise=0.08)
     o = _new_obj(name, bm, rig, [m]); _solidify(o, 0.003)
     hip = H['hip']
-    _weights_nearest(o, parts['Body'], lambda p: None if p.z > hip else {'_k': 1.0, 'pelvis': 0.6, 'thigh_l': 0.2, 'thigh_r': 0.2})
+    back = [(n, rig.data.bones[n].head_local.z) for n in ('pelvis', 'spine_01', 'spine_02', 'spine_03') if n in rig.data.bones]
+    def hang(p):   # the bib hangs from the back: the nearest skin in the A pose is the forearms', and it folded open with them
+        if p.z <= hip: return {'_k': 1.0, 'pelvis': 0.6, 'thigh_l': 0.2, 'thigh_r': 0.2}
+        up = next((i for i, b in enumerate(back) if b[1] > p.z), None)
+        if not up: return {'_k': 1.0, back[-1 if up is None else 0][0]: 1.0}
+        (a, za), (b, zb) = back[up - 1], back[up]; t = (p.z - za) / (zb - za); return {'_k': 1.0, a: 1 - t, b: t}
+    _weights_nearest(o, parts['Body'], hang)
     o['accessory'] = name; return o
 
 

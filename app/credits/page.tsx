@@ -10,6 +10,7 @@ import { albumFaces, clubShelves, mapSources, shirtPublishers, type AlbumFaces, 
 import { SITE_URL } from '@/lib/brand'
 import type { ScanManifest, ScanRow } from '@/lib/life/rush-render/look/scans'
 import scanManifest from '@/public/life/scans/manifest.json'
+import petManifest from '@/public/life/pets/manifest.json'
 import copy from '@/messages/en.credits.json'
 
 /**
@@ -69,6 +70,7 @@ export default async function CreditsPage() {
     ...(shirts.length ? [{ href: '#shirt-photographs', label: copy.shirtsTitle }] : []),
     ...(maps.length ? [{ href: '#city-maps', label: copy.mapsTitle }] : []),
     ...(scans.length ? [{ href: '#street-scans', label: copy.scansTitle }] : []),
+    { href: '#life-animals', label: copy.petsTitle },
     ...(clubs.length ? [{ href: '#club-archives', label: copy.clubsTitle }] : []),
     ...(groups.length ? [{ href: '#the-worker', label: copy.workerTitle }] : []),
   ]
@@ -140,6 +142,7 @@ export default async function CreditsPage() {
             {shirts.length > 0 && <ShirtsShelf rows={shirts} />}
             {maps.length > 0 && <MapsShelf rows={maps} />}
             {scans.length > 0 && <ScansShelf rows={scans} />}
+            <PetsShelf />
             {clubs.length > 0 && <ClubCabinet clubs={clubs} />}
             {groups.length > 0 && (
               <header id="the-worker" className={`${css.shelf} ${css.shelfHead} ${css.wide}`}>
@@ -330,6 +333,31 @@ function ScansShelf({ rows }: { rows: ScanRow[] }) {
               {row.licenceUrl ? <a href={row.licenceUrl} {...ext}>{copy.scansLicence}</a> : row.licenceNote}
             </span>
             <span className={css.rowMeta} dir="auto">{copy.scansPlace.replace('{p}', row.place)}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+function PetsShelf() {
+  return (
+    <section id="life-animals" className={css.shelf} aria-labelledby="life-animals-h" data-credit-section="" data-credits-group="scans">
+      <header className={css.shelfHead}>
+        <h2 id="life-animals-h">{copy.petsTitle}</h2>
+        <p>{copy.petsDesc}</p>
+      </header>
+      <ul className={css.rows}>
+        {petManifest.animals.map(({ id, base }) => (
+          <li key={id} className={css.row} data-credit-q={q(base.title, base.author, 'dog cat animal LIFE')} data-credit-entry="">
+            <span className={css.rowTop}>
+              <span className={css.rowTitle} dir="auto"><a href={base.url} {...ext}>{base.title}</a></span>
+            </span>
+            <span className={css.rowMeta} dir="auto">
+              {copy.scansBy.replace('{a}', base.author)}
+              {' · '}
+              <a href={base.licenceUrl} {...ext}>{copy.scansLicence}</a>
+            </span>
           </li>
         ))}
       </ul>

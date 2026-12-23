@@ -1,0 +1,690 @@
+{
+ "note": "LIFE rooms kit: the two shops, the flat (Tel Aviv / Athens) and the stand tunnel, modelled and baked in Blender 4.2 LTS by scripts/life/blender/rooms/ (shop.py, flat.py, tunnel.py, kit.py), packed by pack.py. Bakes are light only, grey.",
+ "hdri": {
+  "id": "kloofendal_48d_partly_cloudy_puresky",
+  "site": "Poly Haven",
+  "url": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
+  "use": "the sky light in the bake only; not shipped",
+  "licence": "CC0 1.0",
+  "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+ },
+ "sources": {
+  "Tiles040": {
+   "id": "Tiles040",
+   "site": "ambientCG",
+   "url": "https://ambientcg.com/view?id=Tiles040",
+   "download": "https://ambientcg.com/get?file=Tiles040_1K-JPG.zip",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "Terrazzo005": {
+   "id": "Terrazzo005",
+   "site": "ambientCG",
+   "url": "https://ambientcg.com/view?id=Terrazzo005",
+   "download": "https://ambientcg.com/get?file=Terrazzo005_1K-JPG.zip",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "Tiles107": {
+   "id": "Tiles107",
+   "site": "ambientCG",
+   "url": "https://ambientcg.com/view?id=Tiles107",
+   "download": "https://ambientcg.com/get?file=Tiles107_1K-JPG.zip",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "Concrete031": {
+   "id": "Concrete031",
+   "site": "ambientCG",
+   "url": "https://ambientcg.com/view?id=Concrete031",
+   "download": "https://ambientcg.com/get?file=Concrete031_1K-JPG.zip",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "Concrete034": {
+   "id": "Concrete034",
+   "site": "ambientCG",
+   "url": "https://ambientcg.com/view?id=Concrete034",
+   "download": "https://ambientcg.com/get?file=Concrete034_1K-JPG.zip",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "Bricks059": {
+   "id": "Bricks059",
+   "site": "ambientCG",
+   "url": "https://ambientcg.com/view?id=Bricks059",
+   "download": "https://ambientcg.com/get?file=Bricks059_1K-JPG.zip",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "wood_cabinet_worn_long": {
+   "id": "wood_cabinet_worn_long",
+   "site": "Poly Haven",
+   "url": "https://polyhaven.com/a/wood_cabinet_worn_long",
+   "download": "https://api.polyhaven.com/files/wood_cabinet_worn_long",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+ },
+ "sets": {
+  "terrazzo-il": {
+   "source": "Tiles040",
+   "metres": 1.6,
+   "maps": {
+    "color": {
+     "1024": "terrazzo-il-color-1024.webp",
+     "512": "terrazzo-il-color-512.webp"
+    },
+    "normal": {
+     "1024": "terrazzo-il-normal-1024.webp"
+    },
+    "rough": {
+     "1024": "terrazzo-il-rough-1024.webp",
+     "512": "terrazzo-il-rough-512.webp"
+    }
+   },
+   "yellow": 0.0
+  },
+  "terrazzo-gr": {
+   "source": "Terrazzo005",
+   "metres": 1.2,
+   "maps": {
+    "color": {
+     "1024": "terrazzo-gr-color-1024.webp",
+     "512": "terrazzo-gr-color-512.webp"
+    },
+    "normal": {
+     "1024": "terrazzo-gr-normal-1024.webp"
+    },
+    "rough": {
+     "1024": "terrazzo-gr-rough-1024.webp",
+     "512": "terrazzo-gr-rough-512.webp"
+    }
+   },
+   "yellow": 0.0
+  },
+  "tile": {
+   "source": "Tiles107",
+   "metres": 1.05,
+   "maps": {
+    "color": {
+     "1024": "tile-color-1024.webp",
+     "512": "tile-color-512.webp"
+    },
+    "normal": {
+     "1024": "tile-normal-1024.webp"
+    },
+    "rough": {
+     "1024": "tile-rough-1024.webp",
+     "512": "tile-rough-512.webp"
+    }
+   },
+   "yellow": 0.0
+  },
+  "concrete": {
+   "source": "Concrete031",
+   "metres": 2.0,
+   "maps": {
+    "color": {
+     "1024": "concrete-color-1024.webp",
+     "512": "concrete-color-512.webp"
+    },
+    "normal": {
+     "1024": "concrete-normal-1024.webp"
+    },
+    "rough": {
+     "1024": "concrete-rough-1024.webp",
+     "512": "concrete-rough-512.webp"
+    }
+   },
+   "yellow": 0.0
+  },
+  "paint": {
+   "source": "Concrete034",
+   "metres": 2.0,
+   "maps": {
+    "color": {
+     "1024": "paint-color-1024.webp",
+     "512": "paint-color-512.webp"
+    },
+    "normal": {
+     "1024": "paint-normal-1024.webp"
+    },
+    "rough": {
+     "1024": "paint-rough-1024.webp",
+     "512": "paint-rough-512.webp"
+    }
+   },
+   "yellow": 0.0
+  },
+  "brick": {
+   "source": "Bricks059",
+   "metres": 1.3,
+   "maps": {
+    "color": {
+     "1024": "brick-color-1024.webp",
+     "512": "brick-color-512.webp"
+    },
+    "normal": {
+     "1024": "brick-normal-1024.webp"
+    },
+    "rough": {
+     "1024": "brick-rough-1024.webp",
+     "512": "brick-rough-512.webp"
+    }
+   },
+   "yellow": 0.0
+  },
+  "wood": {
+   "source": "wood_cabinet_worn_long",
+   "metres": 1.0,
+   "maps": {
+    "color": {
+     "1024": "wood-color-1024.webp",
+     "512": "wood-color-512.webp"
+    },
+    "normal": {
+     "1024": "wood-normal-1024.webp"
+    },
+    "rough": {
+     "1024": "wood-rough-1024.webp",
+     "512": "wood-rough-512.webp"
+    }
+   },
+   "yellow": 0.0
+  }
+ },
+ "assets": {
+  "flat-gr-lod0": {
+   "glb": "flat-gr-lod0.glb",
+   "light": "flat-gr-lod0-light.webp",
+   "lightPx": 1024,
+   "triangles": 12552,
+   "parts": [
+    "base.alu",
+    "base.black",
+    "base.enamel",
+    "base.floor",
+    "base.formica",
+    "base.paint",
+    "base.steel",
+    "base.top",
+    "base.wood",
+    "hang.alu",
+    "hang.black",
+    "hang.clubp",
+    "hang.clubs",
+    "hang.cork",
+    "hang.formica",
+    "hang.glass",
+    "hang.marble",
+    "hang.paint",
+    "hang.paper",
+    "hang.shutter",
+    "hang.sky",
+    "hang.tile",
+    "hang.wood"
+   ],
+   "samples": 96
+  },
+  "flat-gr-lod1": {
+   "glb": "flat-gr-lod1.glb",
+   "light": "flat-gr-lod1-light.webp",
+   "lightPx": 512,
+   "triangles": 3568,
+   "parts": [
+    "base.floor",
+    "base.formica",
+    "base.solid",
+    "hang.clubp",
+    "hang.clubs",
+    "hang.formica",
+    "hang.sky",
+    "hang.solid"
+   ],
+   "samples": 48
+  },
+  "flat-il-lod0": {
+   "glb": "flat-il-lod0.glb",
+   "light": "flat-il-lod0-light.webp",
+   "lightPx": 1024,
+   "triangles": 12060,
+   "parts": [
+    "base.alu",
+    "base.black",
+    "base.enamel",
+    "base.floor",
+    "base.formica",
+    "base.paint",
+    "base.steel",
+    "base.top",
+    "base.wood",
+    "hang.alu",
+    "hang.black",
+    "hang.clubp",
+    "hang.clubs",
+    "hang.cork",
+    "hang.formica",
+    "hang.glass",
+    "hang.marble",
+    "hang.paint",
+    "hang.paper",
+    "hang.shutter",
+    "hang.sky",
+    "hang.tile",
+    "hang.wood"
+   ],
+   "samples": 96
+  },
+  "flat-il-lod1": {
+   "glb": "flat-il-lod1.glb",
+   "light": "flat-il-lod1-light.webp",
+   "lightPx": 512,
+   "triangles": 3436,
+   "parts": [
+    "base.floor",
+    "base.formica",
+    "base.solid",
+    "hang.clubp",
+    "hang.clubs",
+    "hang.formica",
+    "hang.sky",
+    "hang.solid"
+   ],
+   "samples": 48
+  },
+  "shop-lod0": {
+   "glb": "shop-lod0.glb",
+   "light": "shop-lod0-light.webp",
+   "lightPx": 1024,
+   "triangles": 25668,
+   "parts": [
+    "base.black",
+    "base.clubp",
+    "base.clubs",
+    "base.glass",
+    "base.grid",
+    "base.lamp",
+    "base.paper",
+    "base.photo",
+    "base.steel",
+    "base.wood",
+    "shell.ceil",
+    "shell.pfloor",
+    "shell.wall"
+   ],
+   "samples": 96,
+   "groupLights": {
+    "shell": "shop-lod0-shell-light.webp"
+   }
+  },
+  "shop-lod1": {
+   "glb": "shop-lod1.glb",
+   "light": "shop-lod1-light.webp",
+   "lightPx": 512,
+   "triangles": 5912,
+   "parts": [
+    "base.clubp",
+    "base.clubs",
+    "base.lamp",
+    "base.solid",
+    "shell.ceil",
+    "shell.pfloor",
+    "shell.wall"
+   ],
+   "samples": 48,
+   "groupLights": {
+    "shell": "shop-lod1-shell-light.webp"
+   }
+  },
+  "tunnel-lod0": {
+   "glb": "tunnel-lod0.glb",
+   "light": "tunnel-lod0-light.webp",
+   "lightPx": 1024,
+   "triangles": 4268,
+   "parts": [
+    "base.black",
+    "base.clubp",
+    "base.clubs",
+    "base.concrete",
+    "base.lamp",
+    "base.steel",
+    "base.wall",
+    "ultras.clubp",
+    "ultras.clubs",
+    "ultras.paper"
+   ],
+   "samples": 96
+  },
+  "tunnel-lod1": {
+   "glb": "tunnel-lod1.glb",
+   "light": "tunnel-lod1-light.webp",
+   "lightPx": 512,
+   "triangles": 992,
+   "parts": [
+    "base.clubp",
+    "base.clubs",
+    "base.concrete",
+    "base.lamp",
+    "base.solid",
+    "base.wall",
+    "ultras.clubp",
+    "ultras.clubs",
+    "ultras.solid"
+   ],
+   "samples": 48
+  }
+ },
+ "files": [
+  {
+   "file": "terrazzo-il-color-1024.webp",
+   "bytes": 199792,
+   "px": 1024,
+   "sha1": "86e641a78a6b5921"
+  },
+  {
+   "file": "terrazzo-il-color-512.webp",
+   "bytes": 53728,
+   "px": 512,
+   "sha1": "8339a27ac43b7b60"
+  },
+  {
+   "file": "terrazzo-il-normal-1024.webp",
+   "bytes": 64292,
+   "px": 1024,
+   "sha1": "2d4441aabfc11a6c"
+  },
+  {
+   "file": "terrazzo-il-rough-1024.webp",
+   "bytes": 105956,
+   "px": 1024,
+   "sha1": "8331de6732de7849"
+  },
+  {
+   "file": "terrazzo-il-rough-512.webp",
+   "bytes": 34338,
+   "px": 512,
+   "sha1": "6b7880579617c425"
+  },
+  {
+   "file": "terrazzo-gr-color-1024.webp",
+   "bytes": 267112,
+   "px": 1024,
+   "sha1": "36a86f5317723d94"
+  },
+  {
+   "file": "terrazzo-gr-color-512.webp",
+   "bytes": 85304,
+   "px": 512,
+   "sha1": "e80825a989ddd4df"
+  },
+  {
+   "file": "terrazzo-gr-normal-1024.webp",
+   "bytes": 80678,
+   "px": 1024,
+   "sha1": "7aaf6eb2df56acf1"
+  },
+  {
+   "file": "terrazzo-gr-rough-1024.webp",
+   "bytes": 72872,
+   "px": 1024,
+   "sha1": "49f3c4df256a55e7"
+  },
+  {
+   "file": "terrazzo-gr-rough-512.webp",
+   "bytes": 22498,
+   "px": 512,
+   "sha1": "cb76a0ba901df320"
+  },
+  {
+   "file": "tile-color-1024.webp",
+   "bytes": 10014,
+   "px": 1024,
+   "sha1": "f1c8690563b6569e"
+  },
+  {
+   "file": "tile-color-512.webp",
+   "bytes": 4664,
+   "px": 512,
+   "sha1": "456e174f79d9f1ac"
+  },
+  {
+   "file": "tile-normal-1024.webp",
+   "bytes": 26928,
+   "px": 1024,
+   "sha1": "7b5ec7ac1e478c5a"
+  },
+  {
+   "file": "tile-rough-1024.webp",
+   "bytes": 18994,
+   "px": 1024,
+   "sha1": "fb05d8c01b0d9c43"
+  },
+  {
+   "file": "tile-rough-512.webp",
+   "bytes": 7658,
+   "px": 512,
+   "sha1": "77a5f1cfaa459fbb"
+  },
+  {
+   "file": "concrete-color-1024.webp",
+   "bytes": 56384,
+   "px": 1024,
+   "sha1": "85b15d0345c9ccaa"
+  },
+  {
+   "file": "concrete-color-512.webp",
+   "bytes": 13680,
+   "px": 512,
+   "sha1": "7cfb9b6b3f796109"
+  },
+  {
+   "file": "concrete-normal-1024.webp",
+   "bytes": 192216,
+   "px": 1024,
+   "sha1": "d7ebc5cd4ec7bcb8"
+  },
+  {
+   "file": "concrete-rough-1024.webp",
+   "bytes": 205268,
+   "px": 1024,
+   "sha1": "8c383136a691eab0"
+  },
+  {
+   "file": "concrete-rough-512.webp",
+   "bytes": 51346,
+   "px": 512,
+   "sha1": "6faceb410093dea4"
+  },
+  {
+   "file": "paint-color-1024.webp",
+   "bytes": 48416,
+   "px": 1024,
+   "sha1": "9d630adf73326dee"
+  },
+  {
+   "file": "paint-color-512.webp",
+   "bytes": 12632,
+   "px": 512,
+   "sha1": "f40ac72d66f4519f"
+  },
+  {
+   "file": "paint-normal-1024.webp",
+   "bytes": 127420,
+   "px": 1024,
+   "sha1": "dbb32aed75cac351"
+  },
+  {
+   "file": "paint-rough-1024.webp",
+   "bytes": 38922,
+   "px": 1024,
+   "sha1": "72f9dae9ef6bd13d"
+  },
+  {
+   "file": "paint-rough-512.webp",
+   "bytes": 16382,
+   "px": 512,
+   "sha1": "5904670121ee7fcf"
+  },
+  {
+   "file": "brick-color-1024.webp",
+   "bytes": 122754,
+   "px": 1024,
+   "sha1": "f128abb3ea52c80e"
+  },
+  {
+   "file": "brick-color-512.webp",
+   "bytes": 34296,
+   "px": 512,
+   "sha1": "15cebed7a7c799c9"
+  },
+  {
+   "file": "brick-normal-1024.webp",
+   "bytes": 189442,
+   "px": 1024,
+   "sha1": "c57cfaba22f16404"
+  },
+  {
+   "file": "brick-rough-1024.webp",
+   "bytes": 148240,
+   "px": 1024,
+   "sha1": "d02651ada7e10dfc"
+  },
+  {
+   "file": "brick-rough-512.webp",
+   "bytes": 49116,
+   "px": 512,
+   "sha1": "8346f82b6a273d05"
+  },
+  {
+   "file": "wood-color-1024.webp",
+   "bytes": 181518,
+   "px": 1024,
+   "sha1": "a75be678673b2eb9"
+  },
+  {
+   "file": "wood-color-512.webp",
+   "bytes": 56960,
+   "px": 512,
+   "sha1": "9d937846a005fed5"
+  },
+  {
+   "file": "wood-normal-1024.webp",
+   "bytes": 140780,
+   "px": 1024,
+   "sha1": "ffc4b03ff5c0fcf6"
+  },
+  {
+   "file": "wood-rough-1024.webp",
+   "bytes": 122340,
+   "px": 1024,
+   "sha1": "887a29f319b36ec8"
+  },
+  {
+   "file": "wood-rough-512.webp",
+   "bytes": 34668,
+   "px": 512,
+   "sha1": "3e5ac3f2b66274c7"
+  },
+  {
+   "file": "flat-gr-lod0.glb",
+   "bytes": 254272,
+   "sha1": "9f83355d7fcb8024"
+  },
+  {
+   "file": "flat-gr-lod0-light.webp",
+   "bytes": 129622,
+   "px": 1024,
+   "sha1": "e6e78031f607d792"
+  },
+  {
+   "file": "flat-gr-lod1.glb",
+   "bytes": 81708,
+   "sha1": "670287b045f3ffb9"
+  },
+  {
+   "file": "flat-gr-lod1-light.webp",
+   "bytes": 45384,
+   "px": 512,
+   "sha1": "56cae8d04b2dabf6"
+  },
+  {
+   "file": "flat-il-lod0.glb",
+   "bytes": 243312,
+   "sha1": "bc7600dcaf2d5f47"
+  },
+  {
+   "file": "flat-il-lod0-light.webp",
+   "bytes": 124070,
+   "px": 1024,
+   "sha1": "4d7dc82e055ec74c"
+  },
+  {
+   "file": "flat-il-lod1.glb",
+   "bytes": 78200,
+   "sha1": "9fb9b3297939eb49"
+  },
+  {
+   "file": "flat-il-lod1-light.webp",
+   "bytes": 46376,
+   "px": 512,
+   "sha1": "1998a73319a6b273"
+  },
+  {
+   "file": "shop-lod0.glb",
+   "bytes": 490424,
+   "sha1": "aaa0538c0e39b1db"
+  },
+  {
+   "file": "shop-lod0-light.webp",
+   "bytes": 179314,
+   "px": 1024,
+   "sha1": "8c4c32908217fa47"
+  },
+  {
+   "file": "shop-lod0-shell-light.webp",
+   "bytes": 44622,
+   "px": 1024,
+   "sha1": "78c9906dbd0abfe1"
+  },
+  {
+   "file": "shop-lod1.glb",
+   "bytes": 129776,
+   "sha1": "37d83accb2ecf947"
+  },
+  {
+   "file": "shop-lod1-light.webp",
+   "bytes": 74006,
+   "px": 512,
+   "sha1": "68af47b10954d994"
+  },
+  {
+   "file": "shop-lod1-shell-light.webp",
+   "bytes": 13166,
+   "px": 512,
+   "sha1": "49962670ac7ae894"
+  },
+  {
+   "file": "tunnel-lod0.glb",
+   "bytes": 90104,
+   "sha1": "6e7481c847273cd5"
+  },
+  {
+   "file": "tunnel-lod0-light.webp",
+   "bytes": 60198,
+   "px": 1024,
+   "sha1": "93e9282ba04e011f"
+  },
+  {
+   "file": "tunnel-lod1.glb",
+   "bytes": 31228,
+   "sha1": "a9a35e3605ec8877"
+  },
+  {
+   "file": "tunnel-lod1-light.webp",
+   "bytes": 22826,
+   "px": 512,
+   "sha1": "6effb0fde109444f"
+  }
+ ]
+}

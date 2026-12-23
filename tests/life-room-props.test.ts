@@ -131,7 +131,7 @@ describe('LIFE room props (CC0, Poly Haven)', () => {
     const stage = fs.readFileSync('lib/life/rush-render/stage.ts', 'utf8')
     expect(stage).toContain('scene.userData.settled = '); expect(stage).toContain('propKeep.near(sim.x, sim.z)'); expect(stage).toContain('propKeep.end()')
     // a person stays in the picture while his new clothes are compiled
-    expect(stage).toMatch(/const shown = fresh\.filter\(o => o\.layers\.isEnabled\(0\) && !\(o as THREE\.SkinnedMesh\)\.isSkinnedMesh\)/)
+    expect(stage).toMatch(/const shown = fresh\.filter\(o => o\.layers\.isEnabled\(0\) && !inPerson\(o\)\)/)
     // no pack takes its drawn things away on arrival
     for (const f of ['venue', 'district']) expect(fs.readFileSync(`lib/life/rush-render/look/${f}.ts`, 'utf8')).not.toMatch(/ready: \(\) => \{ for \(const b of/)
   })

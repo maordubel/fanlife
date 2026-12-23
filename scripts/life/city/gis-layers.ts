@@ -7,7 +7,7 @@
 import {readFileSync, writeFileSync} from 'node:fs'
 import {hoodLevel} from '@/lib/life/hood/level'
 import {cityLevel} from '@/lib/life/hood/district/level'
-import {BUS, beside, cumOf} from '@/lib/life/hood/district/bus'
+import {cumOf, shelterOf} from '@/lib/life/hood/district/bus'
 import {onRoad} from '@/lib/life/hood/district/footprints'
 import {openGround} from '@/lib/life/rush/sim'
 import type {District} from '@/lib/life/hood/district/build'
@@ -30,7 +30,7 @@ for (const id of ['hapoel-tel-aviv', 'panathinaikos']) {
   push('club-store', 'level-door', H.shops?.club.door); push('fanlife-store', 'level-door', H.shops?.fanlife.door)
   if (H.hall) push('hall', 'level-door', H.hall.door)
   for (const p of H.places) push(p.id, 'place', p)
-  const bus = D.bus ? (() => { const cum = cumOf(D.bus!.line); return {line: D.bus!.line, stops: D.bus!.stops.map(s => ({...s, shelter: beside(D.bus!.line, cum, s.d, BUS.shelter)}))} })() : null
+  const bus = D.bus ? (() => { const cum = cumOf(D.bus!.line); return {line: D.bus!.line, stops: D.bus!.stops.map((s, i) => ({...s, shelter: shelterOf(D.bus!, cum, i)}))} })() : null
   // the game's own walkable mask over the district, one bit per half metre
   const b = D.bounds, W = Math.ceil((b.x1 - b.x0) / CELL), Hh = Math.ceil((b.z1 - b.z0) / CELL)
   const bits = Buffer.alloc(Math.ceil(W * Hh / 8))

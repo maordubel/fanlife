@@ -269,7 +269,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
   }
   const dressedAt=new WeakMap<Human,number>()
   let gone = false
-  const shadeSkin = (m: THREE.MeshStandardMaterial) => applySkin(m, x.streetLight)
+  const shadeSkinAt = (m: THREE.MeshStandardMaterial, through = false) => applySkin(m, x.streetLight, through)
   const mat = (key: string, src: THREE.Material, edit: (m: THREE.MeshStandardMaterial) => void) => { let m = mats.get(key); if (!m) { m = src.clone(); m.name = src.name; edit(m as THREE.MeshStandardMaterial); mats.set(key, m) } return m }
   // shared small things: the scarf's cloth, a bag, a catch-light, the shadow under the feet
   const accessories=makeAccessories(keep)
@@ -345,9 +345,15 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
     if (adult && (a.id.startsWith('father') || a.id === 'grandfather')) { if (k % 4 === 1) out.add('Acc_moustache'); else if (k % 4 === 3) out.add('Acc_beard') }
     return out
   }
+  function heroHi(h: Human, cast: CastId, id: CastId) {
+    loadChar(id, true).then(a => { if (!a.hi || gone || h.dead || h.cast !== cast || looks.has(h) || h.asset?.hi) return; strip(h); build(h, a) }, () => undefined)
+  }
   function build(h: Human, a: CharAsset): void {
     forgetCarriage(h)
     if (gone || h.dead) return
+    // the high tier shares a body's id but not its pictures: its materials are cached apart, and its skin lets light through
+    const aid = a.hi ? a.id + '+hi' : a.id
+    const shadeSkin = (m: THREE.MeshStandardMaterial) => shadeSkinAt(m, !!a.hi)
     const o = h.o, model = SkeletonUtils.clone(a.scene)
     const era=period(a.id), mature=era===2
     dressedAt.set(h,era)
@@ -400,18 +406,18 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
       if (a.look && !(o.rank===0 && (nm==='tint_top'||nm==='tint_trim'))) { /* as dressed */ }
       // a shirt holds its colour at dusk by a small fixed lift (skin.ts CLOTH_LIFT), never by glowing (it was 0.4, scaled up by the lamps)
       else if (nm === 'tint_top' && o.kitTex) { const tex = o.kitTex; m.geometry = kitGeometry(m.geometry)
-        m.material = mat(`${a.id}|top|kit|${o.kitKey}`, src, c => { c.map = tex; c.emissiveMap = tex; c.color.set('#ffffff'); lift(c, CLOTH_LIFT, '#ffffff'); c.needsUpdate = true }) }
-      else if (nm === 'tint_top') m.material = mat(`${a.id}|top|${o.top}`, src, c => { c.color.set(o.top).lerp(WHITE, 0.12); c.emissive.copy(c.color); lift(c, CLOTH_LIFT) })
+        m.material = mat(`${aid}|top|kit|${o.kitKey}`, src, c => { c.map = tex; c.emissiveMap = tex; c.color.set('#ffffff'); lift(c, CLOTH_LIFT, '#ffffff'); c.needsUpdate = true }) }
+      else if (nm === 'tint_top') m.material = mat(`${aid}|top|${o.top}`, src, c => { c.color.set(o.top).lerp(WHITE, 0.12); c.emissive.copy(c.color); lift(c, CLOTH_LIFT) })
       // the collar and cuffs in the scarf's second colour (the club's), or a deeper shade of the top
-      else if (nm === 'tint_trim') { const tc = o.trim ?? (o.scarf ? o.scarf.s : '#' + new THREE.Color(o.top).multiplyScalar(0.62).getHexString()); m.material = mat(`${a.id}|trim|${tc}`, src, c => { c.color.set(tc).lerp(WHITE, 0.1); c.emissive.copy(c.color); lift(c, CLOTH_LIFT) }) }
-      else if (nm === 'skin' && tone) m.material = mat(`${a.id}|skin|${o.skin}`, src, c => { c.color.copy(tone); shadeSkin(c) })
+      else if (nm === 'tint_trim') { const tc = o.trim ?? (o.scarf ? o.scarf.s : '#' + new THREE.Color(o.top).multiplyScalar(0.62).getHexString()); m.material = mat(`${aid}|trim|${tc}`, src, c => { c.color.set(tc).lerp(WHITE, 0.1); c.emissive.copy(c.color); lift(c, CLOTH_LIFT) }) }
+      else if (nm === 'skin' && tone) m.material = mat(`${aid}|skin|${o.skin}`, src, c => { c.color.copy(tone); shadeSkin(c) })
       // hair, brows and trousers take their colour over the body's neutral light-grey cloth with only a little white
       // (it was 35 % and 45 % in LINEAR light, which is most of the way to grey: navy trousers came out #828589 and every head
       // the same washed grey; now a little, in the colour's own sRGB, TINT_LIFT in bodyLanguage.ts)
-      else if (nm.endsWith('_hair') && o.hair) m.material = mat(`${a.id}|hair|${o.hair}`, src, c => { tintLift(c.color.set(o.hair!), TINT_LIFT.hair) })
-      else if (nm.endsWith('_brows') && o.hair) m.material = mat(`${a.id}|brow|${o.hair}`, src, c => { tintLift(c.color.set(o.hair!), TINT_LIFT.brows) })
+      else if (nm.endsWith('_hair') && o.hair) m.material = mat(`${aid}|hair|${o.hair}`, src, c => { tintLift(c.color.set(o.hair!), TINT_LIFT.hair) })
+      else if (nm.endsWith('_brows') && o.hair) m.material = mat(`${aid}|brow|${o.hair}`, src, c => { tintLift(c.color.set(o.hair!), TINT_LIFT.brows) })
       else if (nm.includes('_clothes') && o.pants) { const dye = o.rank !== 0 // the player keeps his worn jeans (the indigo pass below); everybody else's trousers are dyed (finish.ts)
-        m.material = mat(`${a.id}|${nm}|${o.pants}|${dye ? 'dye' : 'jeans'}`, src, c => {
+        m.material = mat(`${aid}|${nm}|${o.pants}|${dye ? 'dye' : 'jeans'}`, src, c => {
           // dyed: a little white in sRGB, the colour over the de-blued denim; undyed (the player's jeans): the old linear lift,
           // which the blue denim needs to stay jeans and not go near-black (JEANS_LIFT)
           if (dye) { tintLift(c.color.set(o.pants!), TINT_LIFT.pants); c.userData.dye = true; detail(c, x.lite, 'cloth') } else c.color.set(o.pants!).lerp(WHITE, JEANS_LIFT) }) }
@@ -578,6 +584,8 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
       const id = x.lite && !CAST_LITE.includes(cast) ? STAND_IN[cast] : charNow(cast) ? cast : charNow(STAND_IN[cast]) ? STAND_IN[cast] : cast, now = charNow(id)
       if (now) build(h, now)
       else loadChar(id).then(a => build(h, a), () => loadChar(STAND_IN[cast]).then(a => build(h, a), () => { standIn(h) }))
+      // on a desk the player's own body comes up to its high tier when it arrives (never waited for), unless a look has him; a phone never fetches it: his look comes in its own high body
+      if (o.hero && !x.lite) heroHi(h, cast, id)
       return root
     },
     recast(fig, cast, patch) {
@@ -591,8 +599,9 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
       const id = x.lite && !CAST_LITE.includes(cast) ? STAND_IN[cast] : charNow(cast) ? cast : charNow(STAND_IN[cast]) ? STAND_IN[cast] : cast, now = charNow(id)
       if (now) build(h, now)
       else loadChar(id).then(a => { if (h.cast === cast && !h.model) build(h, a) }, () => undefined)
+      if (o.hero && !x.lite) heroHi(h, cast, id)
       // a body that changed (the boy grew) is dressed again in whatever look he was given
-      const lk = looks.get(h); if (lk) loadLook(lk).then(a => { if (!gone && !h.dead && looks.get(h) === lk && h.cast === cast) { strip(h); build(h, a) } }, () => undefined)
+      const lk = looks.get(h); if (lk) loadLook(lk, !x.lite || !!o.hero).then(a => { if (!gone && !h.dead && looks.get(h) === lk && h.cast === cast) { strip(h); build(h, a) } }, () => undefined)
     },
     wear(fig, look) {
       const h = humanOf(fig); if (!h || gone || h.dead) return
@@ -602,7 +611,10 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
       // the boot card waits for the player's and the first voice's look (life-hero-waited-for); for anyone else he stands in his plain body until the look is here; it goes on at once behind the boot card,
       // otherwise at the next moment nobody sees (a cut, out of the frame, far away: swap.ts, checked in `update`)
       waiting.delete(h)
-      const p = loadLook(look).then(a => { if (gone || h.dead || looks.get(h) !== look) return; if (hidden) { strip(h); build(h, a) } else waiting.set(h, {a, look, at: performance.now() / 1000}) }, () => { looks.delete(h) })
+      // a desk dresses the people with a name in the look's high tier (kit.ts loadLook: the shipped look when it has none)
+      // and so is the player on a phone, from the first picture: the two files weigh the same, and a second change of body
+      // in the middle of the street was seen (the hair turned from curls to a fringe twelve seconds in)
+      const p = loadLook(look, !x.lite || !!h.o.hero).then(a => { if (gone || h.dead || looks.get(h) !== look) return; if (hidden) { strip(h); build(h, a) } else waiting.set(h, {a, look, at: performance.now() / 1000}) }, () => { looks.delete(h) })
       inflight.set(p, h); void p.finally(() => inflight.delete(p))
     },
     unseen(on) { hidden = on },
@@ -1008,7 +1020,8 @@ export function headScale(o: {child?: boolean; height: number}, measured: {frac:
 const HEAD_MEASURE = new Map<string, {frac: number; id: string} | null>()
 /** a body's own head, measured once in its bind pose: 2 × (skull top − eye line) over its standing height */
 function measureHead(a: CharAsset, model: THREE.Object3D): {frac: number; id: string} | null {
-  if (HEAD_MEASURE.has(a.id)) return HEAD_MEASURE.get(a.id)!
+  const key = a.hi ? a.id + '+hi' : a.id
+  if (HEAD_MEASURE.has(key)) return HEAD_MEASURE.get(key)!
   let out: {frac: number; id: string} | null = null
   try {
     model.updateMatrixWorld(true)
@@ -1016,7 +1029,7 @@ function measureHead(a: CharAsset, model: THREE.Object3D): {frac: number; id: st
     const hd = box('Head'), ey = box('Eyes'), ws = model.getWorldScale(new THREE.Vector3()).y
     if (hd && ey && a.height > 0.5 && ws > 0) out = {frac: 2 * (hd.max.y - (ey.min.y + ey.max.y) / 2) / (a.height * ws), id: String(a.id)}
   } catch { out = null }
-  HEAD_MEASURE.set(a.id, out); return out
+  HEAD_MEASURE.set(key, out); return out
 }
 
 /** the resting hand: weights of the relaxed shape and of a light grip, over time (the mixer averages them with the clip's

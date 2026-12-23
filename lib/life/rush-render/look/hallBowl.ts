@@ -5,6 +5,7 @@ import {banner, cloth, printFloor, type HallKit} from './hallPrint'
 import {renderWall} from './hallStreet'
 import {placeProp} from './props'
 import type {HallAsset} from './hallAsset'
+import {STAND_TIERS, standPeople, type StandSpot} from './standPeople'
 
 /**
  * LIFE · the hall, inside (Ussishkin as it was in 2003-2005; designer handoff 16.12.2026, docs/life/ussishkin/).
@@ -122,7 +123,9 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
   let seed = 120780
   const rnd = () => { seed = (Math.imul(seed,1664525)+1013904223)>>>0; return seed / 4294967296 }
   type Pieces = Partial<Record<Shape, [T.Matrix4,T.Color][]>>
-  const groups: Pieces[] = [{},{},{},{}]
+  // 0 still pieces; 1-3 the crowd's three beats; 4-6 the same beats for the near rows' cheap figures (they give way to real
+  // bodies, standPeople.ts); 7 the players' cheap figures (the same)
+  const groups: Pieces[] = [{},{},{},{},{},{},{},{}]
   let parts = groups[0]!
   const vec = (v: V) => new T.Vector3(...v)
   const add = (shape: Shape, pos: V, size: V, col: T.ColorRepresentation, rot = new T.Quaternion()) => {
@@ -372,6 +375,17 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
   const shade=['#201b1a','#57382e','#341d18','#171719']
   const skin=['#db936b','#ac6747','#f2b88e','#8f5942','#683f34']
   const sb = seatBowl()
+  // the supporters round the seat the lens is in (in front of it: toward −u and −v), nearest first, become real bodies
+  const spots: StandSpot[] = [], nearCap = (lite ? STAND_TIERS.lite : STAND_TIERS.desk), nearN = nearCap.full + nearCap.lod
+  const nearOf = (st: BowlStand, a: number, y: number, d: number) => st.id === SEAT.stand && a < sb.u + 1.2 && st.v0 + d < sb.v + 1.2 ? Math.hypot(a - sb.u, y - sb.y, st.v0 + d - sb.v) : Infinity
+  const wanted = new Set<string>()
+  if (packed) {
+    const all: {k: string; d: number}[] = []
+    for (const st of plan.bowl.stands) { if (st.id !== SEAT.stand) continue
+      for (let r=0;r<st.rows-1;r++) { const y=rowHeight(st,r), d=rowDepth(st,r)-st.tread*.55
+        for (let a=st.u0+.35;a<st.u1-.3;a+=.5) { const dd = nearOf(st,a,y,d); if (dd < 9) all.push({k: st.id+':'+r+':'+a.toFixed(2), d: dd}) } } }
+    all.sort((x,y) => x.d - y.d).slice(0, Math.round(nearN * 1.25)).forEach(x => wanted.add(x.k))
+  }
   for (const st of plan.bowl.stands) {
     const at = bankAt(st), end = st.face==='x0', axis = end ? pi/2 : st.face==='near' ? pi : 0
     const a0 = end ? st.v0 : st.u0, a1 = end ? st.v1 : st.u1
@@ -393,8 +407,10 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
         if(!packed || rnd() < (end?.76:lite?.27:.077)) continue
         // keep the supporter's seat and its sightline clear (B 00:00)
         if (st.id===SEAT.stand && Math.abs(a-sb.u)<1.6 && Math.abs(fromLip(st,a,st.face==='near'?st.v0+d:st.v1-d)-fromLip(st,sb.u,sb.v))<1.4) continue
-        parts=groups[1+(Math.floor((a+20)/2)+r)%3]!
+        const beat=1+(Math.floor((a+20)/2)+r)%3
         const seated=st.id!=='near' || end
+        const near = !seated && wanted.has(st.id+':'+r+':'+a.toFixed(2)) && spots.length < nearN
+        parts=groups[near ? beat+3 : beat]!
         const tall=.84+rnd()*.23, y0=y+(seated?-.36:r===0?-.09:0)
         const light=.61+rnd()*.47
         const face=mix(skin[Math.floor(rnd()*skin.length)]!,light)
@@ -417,6 +433,7 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
           if (!lite) add('head',hand,[.115,.13,.119],face)
         }
         if(card) box(...at(a,high+.075,d-.34),.49,.355,.023,mix(r===3||r===4?paper:ink,light),.07,axis,(rnd()-.5)*.26)
+        if (near) { const f=at(a,y0+.02,d-.1), tone=new T.Color(shirt); spots.push({x:f[0],y:f[1],z:f[2],yaw:axis,up,shirt:tone,trim:tone.clone().multiplyScalar(.62),d:nearOf(st,a,y,d),beat,scale:tall*.93}) }
         parts=groups[0]!
       }
     }
@@ -505,6 +522,7 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
   const players=[[-8.2,0],[-10.9,3.35],[-11.2,-3.22],[-7.05,-4.21],[-4.67,3.72],
       [-9.72,3.26],[-10.01,-3.23],[-3.72,-2.16],[-1.27,1.79],[2.67,-3.4]] as const
   if(practice){
+    parts=groups[7]!
     players.forEach(([x,z],i)=>{
       const jersey=i<5?ink:paper, trim=i<5?paper:metal
       const tone=skin[(i*3+1)%skin.length]!, tall=.95+(i%4)*.03
@@ -526,6 +544,7 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
       }
       box(x+.162,1.35*tall,z,.018,.193,.054,trim)
     })
+    parts=groups[0]!
   }
   const geo = {
     reflector:()=>new T.CylinderGeometry(.16,.5,1,lite?12:24),
@@ -580,8 +599,8 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
   group.add(ball)
   const bounce=frame.shot==='door'||frame.shot==='baseline'
   const animate=(t:number)=>{
-    if(packed) for(let j=1;j<4;j++) {
-      const beat = (t*1.65+j*.14)%1
+    if(packed) for(let j=1;j<7;j++) {
+      const beat = (t*1.65+((j-1)%3+1)*.14)%1
       sway[j]!.position.y=.115*Math.sin(pi*beat)**2
     }
     const u=t%1,h=bounce?4.905*u*(1-u):0
@@ -603,8 +622,14 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
     shadow.material.opacity=practice?.53/(1+ball.position.y):.95-h*.48
   }
   animate(0)
+  spots.sort((x,y)=>x.d-y.d)
+  const people = spots.length || practice ? standPeople({spots, lite, sway, keep, court: sway[0],
+    done: () => { for (let j=4;j<7;j++) sway[j]!.clear() },
+    players: practice ? players.map(([x,z],i)=>({x,z,yaw: x < -9 ? pi/2 : -pi/2, shirt: new T.Color(i<5?ink:paper), trim: new T.Color(i<5?paper:metal), shooter: i===0, scale: .95+(i%4)*.03})) : [],
+    playersDone: () => sway[7]!.clear()}) : null
   return {group,animate,dispose(){
     alive=false
+    people?.dispose()
     // the shared building is not ours to dispose. The caller builds the next bowl before disposing this one, and that
     // build has already taken the interior into its own group: only let go of it while it is still ours.
     if (asset && asset.interior.parent === group) asset.interior.removeFromParent()

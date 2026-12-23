@@ -408,7 +408,7 @@ def main():
     ext = (min(p[0] for p in xs), min(p[1] for p in xs), max(p[0] for p in xs), max(p[1] for p in xs))
     write_qgz(os.path.join(a.out, 'life-city-audit.qgz'), 'life-city-audit.gpkg', lay, ext)
     kb = os.path.getsize(gpkg) // 1024
-    report(a.report, cities, os.path.relpath(gpkg, ROOT), os.path.relpath(os.path.join(a.out, 'life-city-audit.qgz'), ROOT), kb)
+    report(a.report, cities, *(os.path.relpath(f, os.path.dirname(os.path.abspath(a.report))) for f in (gpkg, os.path.join(a.out, 'life-city-audit.qgz'))), kb)
     if a.json:
         json.dump({c['club']: {'findings': c['findings'], 'stops': c['stops']} for c in cities}, open(a.json, 'w'), ensure_ascii=False, indent=1)
     for c in cities:

@@ -21,6 +21,7 @@ export const carPaint = (owner: 'dad' | 'own'): string => (owner === 'own' ? '#e
 export function homeCar(roads: Roads): CarState | null {
   const bay = roads.bays.find(b => b.home)
   if (!bay) return null
+  if (bay.ry !== undefined) return parkedAt(bay.x, bay.z, bay.ry)
   // facing +z his right is −x: on the door's side (−x) a right-hand town parks facing +z, a left-hand town facing −z
   const facePlusZ = (bay.x < 0) === (roads.side === 'right')
   return parkedAt(bay.x, bay.z, facePlusZ ? 0 : Math.PI)

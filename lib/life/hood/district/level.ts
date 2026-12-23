@@ -12,6 +12,7 @@ import {solidThings} from '../places/venue'
 import {cumOf,shelterOf} from './bus'
 import {roomOf, streetObject} from './direction'
 import {addSolids, behindFront, fitWalks, kerbside, onRoad, placeShelters, prepareFronts, prepareNature, prepareOpen} from './footprints'
+import {inWall} from './clear'
 import {streetTrees, trunkSolids} from './streetTrees'
 import {nearestOpen, openGround, standSpot} from '@/lib/life/rush/sim'
 import {streetSeats} from './streetSeats'
@@ -301,22 +302,36 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
   if(pilot){
     // nobody stands inside a wall, a trunk or the void: a fan at the gate, a neighbour, a sticker (audit 18.12.2026)
     const land=<T extends V>(o:T):T=>{ const q=nearestOpen(city,o.x,o.z,10); return q && (q.x!==o.x||q.z!==o.z) ? {...o,x:q.x,z:q.z} : o }
-    city.standers=city.standers.map(land); city.pickups=city.pickups.map(land)
+    // and nobody waits on the asphalt or with a shoulder in the plaster (street audit, 23.12.2026): the nearest spot of the
+    // pavement a body fits on, never inside the kiosk. Who sits, works or stands in a played plot has his own place
+    const inLot=(x:number,z:number)=>lots.some(l=>x>l.x0-0.5&&x<l.x1+0.5&&z>l.z0-0.5&&z<l.z1+0.5), at=(x:number,z:number,r:number)=>({x,z,ry:0,hw:r,hl:r}), k=city.hood!.kiosk
+    const amiss=(x:number,z:number)=>onRoad(d,x,z,0)||inWall(d.buildings,at(x,z,0.3))
+    // nor inside another person: whoever is moved finds room between those who stand there already
+    const taken:V[]=[], crowd=(x:number,z:number,r:number)=>taken.some(p=>Math.hypot(p.x-x,p.z-z)<r), here=<T extends V>(o:T):T=>{ taken.push({x:o.x,z:o.z}); return o }
+    const stand=<T extends V>(o:T):T=>{ const q=land(o); if(inLot(q.x,q.z)||(!amiss(q.x,q.z)&&!crowd(q.x,q.z,0.4))) return here(q)
+      for(let r=0.4;r<=12;r+=0.4) for(let i=0;i<16;i++){ const x=q.x+Math.cos(i*Math.PI/8)*r, z=q.z+Math.sin(i*Math.PI/8)*r
+        if(!onRoad(d,x,z,0.25)&&!inWall(d.buildings,at(x,z,0.42))&&!inLot(x,z)&&Math.hypot(x-k.x,z-k.z)>1.7&&!crowd(x,z,0.6)&&openGround(city,x,z)) return here({...q,x,z}) }
+      return here(q) }
+    // the story's people first: each keeps his own solid body (a hidden stander at his very spot: hood/level.ts), and the
+    // strangers find room round them
+    const was=city.hood?.people??[], folk=was.map(stand), own=(s:V&{hidden?:boolean})=>s.hidden ? was.findIndex(p=>Math.hypot(p.x-s.x,p.z-s.z)<0.01) : -1
+    if(city.hood) city.hood={...city.hood, people: folk}
+    city.standers=city.standers.map(s=>{ const i=own(s); return i>=0 ? {...s,x:folk[i]!.x,z:folk[i]!.z} : s.sit||s.work ? here(land(s)) : stand(s) }); city.pickups=city.pickups.map(land)
     // he steps out of his front door onto the pavement, never onto the asphalt (owner's report, 19.12.2026: "located in the
     // middle of the road, not a good spot")
     city.start=standSpot(city,city.start.x,city.start.z)
     // a shelter the built city leaves him unable to stand at (a line's last stop beside the ground's lot) is set again on
     // its side of the road where he can (GIS audit, 20.12.2026); the bus room's door goes with it
-    if(d.bus?.shelters){ const stand=(x:number,z:number)=>openGround(city,x,z) && !lots.some(l=>x>l.x0-0.5&&x<l.x1+0.5&&z>l.z0-0.5&&z<l.z1+0.5)
-      const was=d.bus.shelters, bad=was.map((s,i)=>stand(s.x,s.z)?-1:i).filter(i=>i>=0)
-      if(bad.length){ placeShelters(d,stand,bad)
+    if(d.bus?.shelters){ const shelterOk=(x:number,z:number)=>openGround(city,x,z) && !lots.some(l=>x>l.x0-0.5&&x<l.x1+0.5&&z>l.z0-0.5&&z<l.z1+0.5)
+      const was=d.bus.shelters, bad=was.map((s,i)=>shelterOk(s.x,s.z)?-1:i).filter(i=>i>=0)
+      if(bad.length){ placeShelters(d,shelterOk,bad)
         const room=d.rooms.find(r=>r.id==='bus'), now=d.bus.shelters!
         if(room) bad.forEach(i=>{ if(Math.hypot(room.door.x-was[i]!.x,room.door.z-was[i]!.z)<0.01) room.door={...room.door,x:now[i]!.x,z:now[i]!.z} }) } }
-    if(city.hood) city.hood={...city.hood, people: city.hood.people.map(land)}
   }
   // the cafés' terraces and the beach (owner, 19.12.2026): seated people where the sim lets a body stand, the furniture
   // under them drawn from the same list (look/district.ts)
-  { const seats = streetSeats(d, {seed, open: (x, z) => openGround(city, x, z)}), rs = rng(seed ^ 0x5ea7)
+  { const trunks = streetTrees(d, lots) // a table stands between its chairs, 0.62 m ahead of each: no trunk in its reach
+    const seats = streetSeats(d, {seed, open: (x, z) => openGround(city, x, z) && !trunks.some(t => Math.hypot(t.x - x, t.z - z) < 1.4)}), rs = rng(seed ^ 0x5ea7)
     for (const t of [...seats.cafes, ...seats.beach]) for (const q of t.seats) city.standers.push({x: q.x, z: q.z, face: q.face, sit: true, role: 'fan', look: look(rs, {kit: rs() < 0.12, scarf: false, cap: t.kind === 'beach' ? rs() < 0.5 : rs() < 0.15})})
     if (city.hood?.city) city.hood = {...city.hood, city: {...city.hood.city, seats}} }
   if(pilot){

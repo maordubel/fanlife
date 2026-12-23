@@ -81,6 +81,8 @@ const SHIPPED = [
   'public/life/music',
   // 17.12.2026 — the rooms' CC0 furniture from Poly Haven (scripts/life/props/build.mjs, manifest.json per piece)
   'public/life/props',
+  // the studio's cars and street things, and the family's dog and cat
+  'public/life/studio', 'public/life/pets',
   // 21.12.2026 — the street's vehicles and kerb pieces, made in Blender from code (scripts/life/blender/vehicles)
   'public/life/vehicles',
   'public/life/fauna',
@@ -105,7 +107,7 @@ const SHIPPED = [
   // 21.12.2026 — the facade kit and the grounds' kit, built and baked in Blender from CC0 ambientCG sets (scripts/life/blender)
   'public/life/blender',
   // 21.12.2026 — Ussishkin Arena 2003-2005, modelled and baked in Blender (scripts/life/blender/ussishkin/, manifest.json)
-  'public/life/ussishkin',
+  'public/life/ussishkin', 'public/life/bloomfield',
 ]
 
 const KIND = new Set([

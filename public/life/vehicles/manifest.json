@@ -1,110 +1,57 @@
 {
- "generator": "scripts/life/blender/vehicles/build.py (Blender 4.2 LTS, procedural: no downloaded model or texture) + pack.mjs",
- "licence": "original: generated from code in this repository (build.py), covered by the repository's own licence; no third-party model, texture, brand, badge or likeness",
- "thirdParty": "none",
- "sources": [],
- "textureMax": 1024,
- "textureLite": 512,
- "tris": {
-  "compact60_lod0": 460,
-  "compact60_lod1": 200,
-  "saloon80_lod0": 460,
-  "saloon80_lod1": 200,
-  "hatch80_lod0": 459,
-  "hatch80_lod1": 199,
-  "saloon00_lod0": 460,
-  "saloon00_lod1": 199,
-  "hatch00_lod0": 460,
-  "hatch00_lod1": 199,
-  "van_lod0": 459,
-  "van_lod1": 200,
-  "bus60_lod0": 1079,
-  "bus60_lod1": 320,
-  "bus90_lod0": 1080,
-  "bus90_lod1": 320,
-  "trolley_lod0": 1079,
-  "trolley_lod1": 320,
-  "lamp-old_lod0": 86,
-  "lamp-old_lod1": 42,
-  "lamp-new_lod0": 80,
-  "lamp-new_lod1": 40,
-  "kiosk-ath_lod0": 40,
-  "kiosk-ath_lod1": 24,
-  "kiosk-tlv_lod0": 40,
-  "kiosk-tlv_lod1": 24,
-  "shelter_lod0": 94,
-  "shelter_lod1": 47
- },
- "files": [
-  {
-   "file": "vehicles.glb",
-   "bytes": 194140,
-   "sha256": "797af1dc368279b69075e5d755420bd06c04e96ded3f0a16374f3d512619e74b"
+  "generator": "scripts/life/blender/vehicles/build.py (Blender 4.2 LTS, procedural: no downloaded model or texture) + pack.mjs",
+  "licence": "original: generated from code in this repository (build.py), covered by the repository's own licence; no third-party model, texture, brand, badge or likeness",
+  "thirdParty": "none",
+  "sources": [],
+  "textureMax": 1024,
+  "textureLite": 512,
+  "tris": {
+    "lamp-old_lod0": 86,
+    "lamp-old_lod1": 42,
+    "lamp-new_lod0": 80,
+    "lamp-new_lod1": 40,
+    "kiosk-ath_lod0": 40,
+    "kiosk-ath_lod1": 24,
+    "kiosk-tlv_lod0": 40,
+    "kiosk-tlv_lod1": 24,
+    "shelter_lod0": 94,
+    "shelter_lod1": 47
   },
-  {
-   "file": "vehicles-albedo-1024.webp",
-   "bytes": 59158,
-   "sha256": "cf11ff620e8deb63b2aba216cbdbe1fdd9e19548d6eacbb76c820af0154709cf"
-  },
-  {
-   "file": "vehicles-albedo-512.webp",
-   "bytes": 27756,
-   "sha256": "2e7046f0a08df25406a4915d38d25a93da2fb0850adf9fec0ada1c2950c2164a"
-  },
-  {
-   "file": "vehicles-orm-1024.webp",
-   "bytes": 92394,
-   "sha256": "226e68d39b64cc5712ea0d4b4def82bf0a14abae1fe6a0d5d1d03b2436523d51"
-  },
-  {
-   "file": "vehicles-orm-512.webp",
-   "bytes": 46310,
-   "sha256": "ab2b0e0ad298477855d25114f0e5291945c15d29c782f58a1588b332e7cdb390"
-  },
-  {
-   "file": "vehicles-normal-1024.webp",
-   "bytes": 46148,
-   "sha256": "8b078dee89c648aa4c474fc4d00ec492890037d878fbed1001f3b02272b3b285"
-  },
-  {
-   "file": "vehicles-normal-512.webp",
-   "bytes": 19064,
-   "sha256": "75943cc1a10c916374ffbb626ea18be894b549f1af4ab99a6971f8d3ef2685a5"
-  },
-  {
-   "file": "props.glb",
-   "bytes": 27232,
-   "sha256": "3a2f9f83e498db4a19db26e148d007b6fdaa99a166b5d7b3e6ab5ab995776dff"
-  },
-  {
-   "file": "props-albedo-1024.webp",
-   "bytes": 18650,
-   "sha256": "04af3683ab4171763ad936385df3702a9e0035b3cd4e682eb05c50a0f41b6449"
-  },
-  {
-   "file": "props-albedo-512.webp",
-   "bytes": 6510,
-   "sha256": "d19d47d3c1316b96578420f68c14b4697158a19c11f44f7905581d601de616c1"
-  },
-  {
-   "file": "props-orm-1024.webp",
-   "bytes": 22794,
-   "sha256": "ba8a2a82f5d81e843febc1d050d9c87b856891c073461b98858c4456bbdc3603"
-  },
-  {
-   "file": "props-orm-512.webp",
-   "bytes": 11202,
-   "sha256": "3bc82872fc6dff5be073bfe74bd5f61a663719facc9a7aec26b09b9a3fdac035"
-  },
-  {
-   "file": "props-normal-1024.webp",
-   "bytes": 26282,
-   "sha256": "32cdafd82975a17acb080986dd53d8b24853e5c40c7a362aa3e00806f210f24e"
-  },
-  {
-   "file": "props-normal-512.webp",
-   "bytes": 10828,
-   "sha256": "da36a36ab36a4b02d32d1eb321a4c67aa679b34d11804e6069175306fb82a2ba"
-  }
- ]
+  "files": [
+    {
+      "file": "props.glb",
+      "bytes": 27232,
+      "sha256": "3a2f9f83e498db4a19db26e148d007b6fdaa99a166b5d7b3e6ab5ab995776dff"
+    },
+    {
+      "file": "props-albedo-1024.webp",
+      "bytes": 18650,
+      "sha256": "04af3683ab4171763ad936385df3702a9e0035b3cd4e682eb05c50a0f41b6449"
+    },
+    {
+      "file": "props-albedo-512.webp",
+      "bytes": 6510,
+      "sha256": "d19d47d3c1316b96578420f68c14b4697158a19c11f44f7905581d601de616c1"
+    },
+    {
+      "file": "props-orm-1024.webp",
+      "bytes": 22794,
+      "sha256": "ba8a2a82f5d81e843febc1d050d9c87b856891c073461b98858c4456bbdc3603"
+    },
+    {
+      "file": "props-orm-512.webp",
+      "bytes": 11202,
+      "sha256": "3bc82872fc6dff5be073bfe74bd5f61a663719facc9a7aec26b09b9a3fdac035"
+    },
+    {
+      "file": "props-normal-1024.webp",
+      "bytes": 26282,
+      "sha256": "32cdafd82975a17acb080986dd53d8b24853e5c40c7a362aa3e00806f210f24e"
+    },
+    {
+      "file": "props-normal-512.webp",
+      "bytes": 10828,
+      "sha256": "da36a36ab36a4b02d32d1eb321a4c67aa679b34d11804e6069175306fb82a2ba"
+    }
+  ]
 }
