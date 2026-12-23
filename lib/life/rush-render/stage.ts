@@ -1482,7 +1482,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
 
   /* ───────────── the frame ───────────── */
   let heroWas: {x: number; z: number} | null = null
-  let actFar = false, gateMan: THREE.Group | null = null
+  let actFar = false, filmed = false, wasFilm = false, gateMan: THREE.Group | null = null
   const camPos = new THREE.Vector3(level.start.x, 2, level.start.z + 4), camLook = new THREE.Vector3(level.start.x, 1.4, level.start.z - 6)
   let t = 0, shake = 0, speedFx = 0, flash = 0, heart = 0, lastHits = 0, lastCaught = 0
   let poleDodge = 0
@@ -1964,7 +1964,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       const wa = arena.actors(af), put = (fig: THREE.Object3D, a: typeof wa.hero) => { fig.position.set(a.x, fig.position.y, a.z); standers.add(fig); turnTo(fig, a.face, dt, 14, 12); pose(fig, {...a.pose, busy: true}, t, dt); if (a.roll || rolled.has(fig)) { fig.rotation.z = a.roll; if (a.roll) rolled.add(fig); else rolled.delete(fig) } }
       put(hero, wa.hero); hero.visible = true
       // the man at the gate: one body in a steward's bib, made the first time an act has a gate
-      if (!gateMan && troupe && wa.cast.some(c => c.who === 'steward')) { gateMan = troupe.make(castFor({female: false, grey: false, heavy: true, pick: 3}), {top: '#d9572b', pants: '#22262f', height: 1.84, scarf: null, rank: 1}, () => figOf({kit: false, vest: true, top: '#22262f', longSleeves: true, pants: '#22262f', hair: HAIR[2], hairStyle: 'short', skinTone: SKIN_TONES[3]})); scene.add(gateMan); named.set('steward', gateMan) }
+      if (!gateMan && troupe && wa.cast.some(c => c.who === 'steward')) { gateMan = troupe.make(castFor({female: false, grey: false, heavy: true, pick: 3}), {top: '#1d222b', pants: '#1d222b', height: 1.84, scarf: null, rank: 1, steward: true, drop: ['Acc_glasses_round']}, () => figOf({kit: false, vest: true, top: '#22262f', longSleeves: true, pants: '#22262f', hair: HAIR[2], hairStyle: 'short', skinTone: SKIN_TONES[3]})); scene.add(gateMan); named.set('steward', gateMan) }
       for (const c of wa.cast) { const f = named.get(c.who); if (f) { f.visible = true; put(f, c) } }
     } else if (!heroCar) {
       hero.position.set(sim.x, hero.position.y, sim.z)
@@ -2114,7 +2114,9 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       // the act's framing: the lens glides there from wherever it was (nothing loads), then holds on the act
       const c = arena.cam(af), k = Math.min(1, dt * c.rate)
       // the end stands out past the city: cut to it, not flown to
-      if (camPos.distanceToSquared(c.pos) > 2500) { camPos.copy(c.pos); camLook.copy(c.look); cam.fov = c.fov; troupe?.cut() } else { camPos.lerp(c.pos, k); camLook.lerp(c.look, k); cam.fov += (c.fov - cam.fov) * k }
+      // (and a film's cut is a cut: the first picture after one is there at once)
+      const cutTo = c.rate >= 500 || filmed; filmed = c.rate >= 500
+      if (cutTo || camPos.distanceToSquared(c.pos) > 2500) { camPos.copy(c.pos); camLook.copy(c.look); cam.fov = c.fov; if (!cutTo || !wasFilm) troupe?.cut(); wasFilm = cutTo } else { wasFilm = false; camPos.lerp(c.pos, k); camLook.lerp(c.look, k); cam.fov += (c.fov - cam.fov) * k }
       if (Math.hypot(c.pos.x - sim.x, c.pos.z - sim.z) > 200) actFar = true
       cam.position.copy(camPos); cam.lookAt(camLook)
     } else if (actFar) {

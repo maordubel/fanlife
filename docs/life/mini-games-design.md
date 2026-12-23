@@ -30,6 +30,23 @@ Nobody outside the studio has played these yet. The numbers above are other peop
 | Royal Rumble at the café (`RumbleGame`) | pick a man, pick a card | over the table | the slate on the wall | **2D**: names, years and numbers must be read, and it is the game he knows from FAN LIFE | knowledge against a friend |
 | Hand games (coins, stickers, the drawer, the radio) | drag, turn, open | his own hands | the thing in the hand | **2D** until wave 4 | small, quick, close |
 
+## The film in the head
+
+The song each game is directed to, and the film it is. The songs are references for pace only and are never played; the last column is the owner's own track that plays.
+
+| Game | The song in the head | The film | What it does to the cut | What plays |
+|---|---|---|---|---|
+| The run to the bus | "Lust for Life", Iggy Pop | the opening run of Trainspotting | starts at speed, the camera low and shaking behind him, no quiet until the doors | Cobblestone Pursuit |
+| Football in the yard | "Seven Nation Army", The White Stripes | a western duel, two people and one ball | hold on the keeper, one beat of nothing, then the strike | Street Match Point |
+| The crates | "Baby Elephant Walk", Henry Mancini | silent comedy: the waiter with the tower of plates | long takes, the lens tilts up the stack before it tips | Maps of Copper and Clay |
+| The banner | "Gonna Fly Now", Bill Conti | Rocky on the steps | every pull lifts the camera, the last one shows the whole end | Steps to the Terrace |
+| Leading the end | "We Will Rock You", Queen | one against a stadium that is waiting | two beats and a gap: the cut lands in the gap | Street Match Point, under the crowd |
+| The flare at the gate | "The Pink Panther Theme", Henry Mancini | a caper: too calm to be innocent | tiptoe, silence while the hands are on him, then the roar | Hustle |
+| The storeroom raid (wave 6) | "Mission: Impossible", Lalo Schifrin | the vault | inserts of hands, locks and light under a door; the chase has no wide shot until he is out | to be chosen in the wave |
+| The night before the derby (wave 6) | "Blitzkrieg Bop", Ramones | a prank with a stopwatch | whispers, then sixty seconds of noise, cut on the drum | to be chosen in the wave |
+| Loading the bus (wave 6) | "The Magnificent Seven", Elmer Bernstein | the crew gathers | one insert for each thing that goes in; the late friend arrives in the wing mirror | to be chosen in the wave |
+| The short cut through the market (wave 6) | "Lust for Life", Iggy Pop | the convoy | map, wheel, face, map; faster with every wrong turn | to be chosen in the wave |
+
 ## The sets
 
 Built in Blender in this repository (`scripts/life/blender/games`), light baked in, one draw call each: the end, the gate, the yard, the drum, the flag, the flare, and the crowd in three ages. Everything else comes from the index (`docs/life/models.md`).

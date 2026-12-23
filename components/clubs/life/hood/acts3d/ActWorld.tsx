@@ -23,6 +23,8 @@ import {callOff, type RopeS} from '@/lib/life/hood/acts3d/rope'
 import {glassOf, touchOn} from '@/lib/life/hood/acts3d/project'
 import {hud3d, stat3d, story3d, streak3d} from '@/lib/life/hood/acts3d/shell3d'
 import {actSound, actStamp} from '@/lib/life/hood/acts/cue'
+import {airOf, entryOf, exitOf, filmCam, filmLength} from '@/lib/life/hood/acts3d/film'
+import {sfx} from '@/lib/life/hood/sfx'
 import {juiceCues, juiceStep, juiceTouch, newJuice, type Juice} from '@/lib/life/hood/acts/juice'
 import {DEMO, introGoalKey} from '@/lib/life/hood/acts/shell'
 import type {ActCue, ActResult} from '@/lib/life/hood/acts/acts'
@@ -36,6 +38,8 @@ import type {ActStage} from '@/lib/life/hood/acts/stage'
 type W = (k: string, extra?: Record<string, string>) => string
 /** seconds he takes to walk to his mark while the lens glides to the act's framing */
 export const ENTRY_S = 1.4
+/** the last touch is seen from where he played it, then the film takes the picture */
+const EXIT_WAIT = 0.7
 /** how many more goes an act offers after a result short of three stars */
 export const WORLD_AGAIN = 2
 /** how often the intro's demo presses the tap way (the act plays itself under the title) */
@@ -62,6 +66,8 @@ export function ActWorld({w, act, seed, mode, v, level = 0, reduced = false, sta
   const make = useCallback((sd: number) => newAct3d(act, {seed: sd, level, mode, v}), [act, level, mode, v])
   const [st] = useState(()=>({current:make(seed)})), [demo] = useState(()=>({current:make(DEMO.seed)})), demoT = useRef(0), demoEnd = useRef(0)
   const [juice] = useState(()=>({current:newJuice()})), still = useRef(reduced), life = useRef(0), stamped = useRef(false)
+  // the act's film (film.ts): its entry under the title, its exit after the last touch
+  const entryFilm = useRef(entryOf(demo.current)), exitFilm = useRef<ReturnType<typeof exitOf> | null>(null), exitT = useRef(0), shotOn = useRef(-1)
   const view = useRef({aspect: 0.5, center: {x: 0.5, y: 0.5}})
   const [, setTick] = useState(0), [goes, setGoes] = useState(0), [finger, setFinger] = useState<{x: number; y: number} | null>(null)
   const flow = useActFlow({reduced})
@@ -86,7 +92,7 @@ export function ActWorld({w, act, seed, mode, v, level = 0, reduced = false, sta
       if (ph === 'intro') {
         // the act plays itself under the title (its tap way, silent), and starts again when it is over
         s = demo.current
-        if (life.current > ENTRY_S && !s.done) { demoT.current += dt; if (demoT.current >= DEMO_TAP[s.kind]) { demoT.current = 0; d.tap(s) } d.step(s, dt) }
+        if (life.current > Math.max(ENTRY_S, still.current ? 0 : filmLength(entryFilm.current)) && !s.done) { demoT.current += dt; if (demoT.current >= DEMO_TAP[s.kind]) { demoT.current = 0; d.tap(s) } d.step(s, dt) }
         if (s.done && (demoEnd.current += dt) > 1.5) { demo.current = make(DEMO.seed); demoT.current = 0; demoEnd.current = 0 }
       } else {
         const {frozen} = juiceStep(j, dt, null, s.done)
@@ -98,7 +104,16 @@ export function ActWorld({w, act, seed, mode, v, level = 0, reduced = false, sta
       }
       const sh = still.current || j.shake <= 0 || ph === 'intro' ? {u: 0, y: 0} : {u: Math.sin(now * 0.091) * 0.07 * j.shake, y: Math.cos(now * 0.077) * 0.05 * j.shake}
       const k = Math.min(1, life.current / ENTRY_S)
-      frameRef.current = frameOf(s, anchor, {aspect: view.current.aspect, center: view.current.center, still: still.current, entry: k < 1 ? {k: still.current ? 1 : k, from} : null, shake: sh})
+      let film: ReturnType<typeof filmCam> = null
+      if (!still.current) {
+        if (ph === 'intro') film = filmCam(entryFilm.current, life.current)
+        else if (s.done && (ph === 'play' || ph === 'result')) {
+          exitT.current += dt
+          if (exitT.current > EXIT_WAIT) film = filmCam(exitFilm.current ??= exitOf(s, d.hero(s).at, (d.stars(s) ?? 0) >= 2), exitT.current - EXIT_WAIT, true)
+        }
+      }
+      if (film && ph === 'intro' && film.i !== shotOn.current) { shotOn.current = film.i; const c = entryFilm.current[film.i]?.cue; if (c) sfx(c) }
+      frameRef.current = frameOf(s, anchor, {aspect: view.current.aspect, center: view.current.center, still: still.current, entry: k < 1 ? {k: still.current ? 1 : k, from} : null, shake: sh, film: film?.cam ?? null, air: airOf(s, ph)})
       setTick(t => (t + 1) % 1e6)
       raf = requestAnimationFrame(loop)
     }
@@ -108,7 +123,7 @@ export function ActWorld({w, act, seed, mode, v, level = 0, reduced = false, sta
     window.addEventListener('deviceorientation', tilt)
     // the QA stand (software GL runs at a few frames a second): read the act, and play its clock forward in one go
     const qa = window as unknown as {__hoodShell?: unknown; __act3d?: unknown}
-    if (qa.__hoodShell) qa.__act3d = {state: () => st.current, phase: () => phase.current, frame: () => frameRef.current,
+    if (qa.__hoodShell) qa.__act3d = {state: () => st.current, phase: () => phase.current, frame: () => frameRef.current, film: (t: number, exit = false) => { if (exit) exitT.current = t; else life.current = t },
       ff: (secs: number, tapEvery = 0) => { const s = st.current; let k = 0; for (let t = 0; t < secs && !s.done; t += 1 / 60) { if (tapEvery && (k += 1 / 60) >= tapEvery) { k = 0; d.tap(s) } d.step(s, 1 / 60) } return s.done }}
     return () => { cancelAnimationFrame(raf); window.removeEventListener('deviceorientation', tilt); frameRef.current = null; if (qa.__act3d) delete qa.__act3d }
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -157,7 +172,7 @@ export function ActWorld({w, act, seed, mode, v, level = 0, reduced = false, sta
     for(const k of ['down','up'] as const)feel(d.input(s,{k,p:k==='down'?a:b,t,aim:null}),'touch',b)
   }
   const end = (): {x: number; z: number} | null => { const f = frameRef.current; if (!f) return null; const a = f.anchor, h = f.hero.at; return {x: a.x + Math.sin(a.yaw) * h.v - Math.cos(a.yaw) * h.u, z: a.z + Math.cos(a.yaw) * h.v + Math.sin(a.yaw) * h.u} }
-  const retry = () => { st.current = make(seed + goes + 1); juice.current = newJuice(); stamped.current = false; setGoes(goes + 1); flow.retry() }
+  const retry = () => { st.current = make(seed + goes + 1); juice.current = newJuice(); stamped.current = false; exitFilm.current = null; exitT.current = 0; setGoes(goes + 1); flow.retry() }
   const result = s.done ? d.result(s) : null
   const kind0 = s.kind
   const outcome = result && flow.phase === 'result' ? {tier: result.tier ?? 'missed', stat: stat3d(s), story: story3d(act, result), progress: d.meter(s), none: kind0 === 'frisk' && (s as FriskS).found} : null
@@ -174,7 +189,7 @@ export function ActWorld({w, act, seed, mode, v, level = 0, reduced = false, sta
   // what the friend in it says, over his own head (or from behind, when he is behind you)
   const lastCall = (s as unknown as {call?: ActCall | null}).call
   const bark = (playing || s.done) && !(lastCall && s.t - lastCall.at < 0.9) ? d.say?.(s) ?? null : null, mateAt = bark ? frameRef.current?.cast.find(c => c.who === bark.who)?.at : null
-  const mouth = mateAt ? glassOf(lens, aspect, {u: mateAt.u, y: mateAt.y + 2, v: mateAt.v}) : null, /* while he picks a place on himself, nothing is said over him: the line sits at his feet */ feet = kind === 'frisk' && (s as FriskS).phase === 'pick', heard = !feet && !!mouth?.front && mouth.x > 0.02 && mouth.x < 0.98 && mouth.y > 0.08 && mouth.y < 0.8
+  const mouth = mateAt ? glassOf(lens, aspect, {u: mateAt.u, y: mateAt.y + 2, v: mateAt.v}) : null, /* while he picks a place on himself, nothing is said over him: the line sits at his feet */ feet = kind === 'frisk' && ['pick', 'end'].includes((s as FriskS).phase), heard = !feet && !!mouth?.front && mouth.x > 0.02 && mouth.x < 0.98 && mouth.y > 0.08 && mouth.y < 0.8
   const busLeft = kind === 'run' ? Math.max(0, (s as RunS).depart - s.t) : 0
   // the word stamped over the picture on a big moment, and how hard the road rushes past
   const last = (s as unknown as {call?: ActCall | null}).call ?? null, called = last && flow.phase === 'play' && !flow.paused && (s.done || s.t - last.at < 1.15) ? last : null

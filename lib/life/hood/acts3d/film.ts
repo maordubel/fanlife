@@ -1,0 +1,135 @@
+/**
+ * LIFE · the acts in the street — EVERY ACT IS A FILM (owner, 23.12.2026: "treat every mission, challenge and mini-game
+ * as a film of its own … as if it were the most important one in the game"). Pure: the shots and the sound of each act.
+ *
+ *   entry   two or three cuts that show what is at stake (the thing, the one who stands in the way, him) and then
+ *           settle into the lens he plays through. Shown under the title; pressing PLAY leaves it at any moment.
+ *   exit    the picture after the last touch: up with him when it went well, slowly away from him when it did not.
+ *   air     what the place sounds like while he is in it, from the owner's own recordings only (`maor-*`).
+ *   cues    one sound on a cut, by the game's own names (`sfx.ts`).
+ *
+ * A shot is cut to, then moves slowly (`life-direction-craft.md`: the hook first, show and then say). Under reduced
+ * motion there is no film: the act opens on its own lens.
+ */
+import type {MusicTrack} from '../music'
+import type {SfxName} from '../sfx'
+import type {FriskS} from './frisk'
+import {FRISK, GATE_V, IN_END} from './frisk'
+import {KICK3, type KickS} from './kick'
+import {RUN} from './run'
+import type {Act3dState, ArenaCam, Kind, L3} from './types'
+
+type View = {at: L3; look: L3; fov: number}
+export type FilmShot = {s: number; a: View; b: View; cue?: SfxName}
+export type FilmAir = {name: string; level: number}
+/** a cut: the lens is there at once; within a shot it follows the eased path */
+export const CUT = 1000
+
+const v3 = (u: number, y: number, v: number): L3 => ({u, y, v})
+const shot = (s: number, a: [L3, L3, number], b: [L3, L3, number], cue?: SfxName): FilmShot => ({s, a: {at: a[0], look: a[1], fov: a[2]}, b: {at: b[0], look: b[1], fov: b[2]}, ...(cue ? {cue} : {})})
+const near = (p: L3, d: L3): L3 => ({u: p.u + d.u, y: p.y + d.y, v: p.v + d.v})
+
+/** the entry, by the kind of act and what is on the ground in it */
+export function entryOf(s: Act3dState): FilmShot[] {
+  const K = KICK3
+  switch (s.kind) {
+    case 'kick': {
+      const ball = v3(K.rest.u, 0.12, K.rest.v), goal = (s as KickS).variant === 'goal', far = goal ? K.goalV : (s as KickS).variant === 'pass' ? 7 : K.wallV
+      return [
+        // the ball on the chalk, and past it the one who has to be beaten
+        shot(1.7, [near(ball, v3(-0.5, 0.18, -1.15)), v3(0.1, 0.75, far), 40], [near(ball, v3(-0.32, 0.12, -0.85)), v3(0, 0.8, far), 36], 'bounce'),
+        // from the far side: him, small, with everything in front of him
+        shot(1.9, [v3(goal ? 1.9 : 2.2, 1.05, far - 1.3), v3(0, 1, 0), 34], [v3(goal ? 1.5 : 1.8, 1.15, far - 1.6), v3(0, 1.1, 0), 30]),
+      ]
+    }
+    case 'run': return [
+      // the bus, its doors open, and it will not wait
+      shot(1.8, [v3(-0.4, 0.55, RUN.stop - 13), v3(RUN.busU, 1.5, RUN.stop - 1), 40], [v3(0.1, 0.7, RUN.stop - 10.5), v3(RUN.busU, 1.6, RUN.stop - 1), 36], 'bus'),
+      // the length of the road between him and it
+      shot(1.9, [v3(-1.6, 5.2, 13), v3(0, 0.9, 0), 42], [v3(-1.2, 3.4, 8.5), v3(0, 1.1, 0), 40]),
+    ]
+    case 'carry': return [
+      // up the stack, from his shoes: how high it is
+      shot(2, [v3(1.3, 0.35, 2.3), v3(0, 0.5, 0.2), 44], [v3(1.15, 1.5, 2.5), v3(0, 2.0, 0.2), 46], 'bounce'),
+      // the stall at the end of the way
+      shot(1.7, [v3(1.8, 1.3, 9.2), v3(-0.9, 1.1, 17.6), 38], [v3(1.4, 1.35, 10.8), v3(-0.9, 1.15, 17.6), 34]),
+    ]
+    case 'rope': return [
+      // the hands on the rope, then the whole end that is waiting for it
+      shot(1.7, [v3(1.35, 1.5, 1.25), v3(0, 1.75, 0.2), 38], [v3(1.1, 1.6, 1.15), v3(0, 1.85, 0.25), 34], 'tick'),
+      shot(2.1, [v3(-5.4, 1.5, -1.2), v3(1, 3.4, 9), 46], [v3(-4.2, 2.3, -2.4), v3(0.6, 3.6, 9), 48], 'crowd-swell'),
+    ]
+    case 'chant': return [
+      // the drum first
+      shot(1.7, [v3(2.9, 1.1, 0.2), v3(1.4, 1.15, 1.35), 38], [v3(2.6, 1.25, 0.1), v3(1.35, 1.3, 1.3), 34], 'bounce'),
+      // and him with the end over him, waiting for somebody to start
+      shot(2.1, [v3(-1.5, 0.75, -2.7), v3(0.3, 2.5, 8), 50], [v3(-1.1, 1.0, -3.6), v3(0.2, 2.6, 8), 50], 'crowd-swell'),
+    ]
+    case 'frisk': return [
+      // the man at the gate, from below: he is searching everybody tonight
+      shot(1.8, [v3(1.0, 0.85, GATE_V + FRISK.steward - 2.7), v3(0, 1.3, GATE_V + FRISK.steward), 40], [v3(0.75, 0.95, GATE_V + FRISK.steward - 2.25), v3(0, 1.45, GATE_V + FRISK.steward), 36], 'door'),
+      // what is in his hand
+      shot(1.7, [v3(-0.95, 1.3, GATE_V - 1.15), v3(-0.24, 1.28, GATE_V - 0.3), 36], [v3(-0.8, 1.32, GATE_V - 1.0), v3(-0.22, 1.32, GATE_V - 0.3), 31], 'tick'),
+    ]
+    default: return []
+  }
+}
+
+/** the picture after the last touch: how well it went (`good`: at least two stars) decides which way it moves */
+export function exitOf(s: Act3dState, hero: L3, good: boolean): FilmShot[] {
+  const at = (u: number, y: number, v: number) => near(hero, v3(u, y, v))
+  if (s.kind === 'frisk') {
+    const f = s as FriskS
+    // in: over their heads, the smoke and the whole end. Caught: the van's doors, and the lamps of a gate he does not go through
+    return f.found ? [shot(7, [v3(1.6, 1.7, GATE_V - 3.4), near(v3(FRISK.van.u - 1.4, 0, GATE_V + FRISK.van.v), v3(0, 1.1, 0)), 48], [v3(0.6, 2.2, GATE_V - 5), near(v3(FRISK.van.u - 1.4, 0, GATE_V + FRISK.van.v), v3(0, 1.2, 0)), 50])]
+      : [shot(8, [v3(0.3, IN_END.y + 1.5, IN_END.v - 3.4), v3(0, IN_END.y + 1.7, IN_END.v), 52], [v3(-1.9, IN_END.y + 3.1, IN_END.v - 7.6), v3(0, IN_END.y + 1.5, IN_END.v + 1), 52])]
+  }
+  // the banner and the end are the picture: away and up, so all of it is in
+  if (s.kind === 'rope' || s.kind === 'chant') return good
+    ? [shot(8, [at(1.5, 1.2, -2.6), at(0, 2.2, 5), 52], [at(-1.2, 3.6, -7.5), at(0, 2.7, 9), 56])]
+    : [shot(8, [at(-1.1, 1.75, -2.2), at(0, 1.4, 2), 46], [at(-1.7, 1.9, -4.6), at(0, 1.5, 4), 46])]
+  // the street: round in front of him when he made it (his face is the picture), away from his back when he did not
+  return good
+    ? [shot(7, [at(1.5, 1.05, 2.3), at(0, 1.25, 0), 44], [at(-0.6, 1.3, 2.8), at(0, 1.3, 0), 42])]
+    : [shot(8, [at(-0.9, 1.7, -2.1), at(0, 1.25, 0.6), 44], [at(-1.5, 2.5, -4.8), at(0, 1, 1.5), 46])]
+}
+
+/**
+ * The song each act is directed to (owner, 23.12.2026: "in your head you sing a theme song for every mission"). The song
+ * in his head sets the pace of the cuts and is named in `docs/life/mini-games-design.md`; it is somebody else's, so it is
+ * never played. What plays is the owner's own track with the nearest energy.
+ */
+export const SCORE: Readonly<Record<string, MusicTrack>> = {
+  'last-bus': 'cobblestone-pursuit', 'four-journeys': 'cobblestones-and-saltwater',
+  'street-football': 'street-match-point', 'penalty-wall': 'street-match-point', 'tile-flick': 'street-match-point', 'first-touch': 'street-match-point',
+  'shirt-rescue': 'maps-of-copper-and-clay', 'banner-crew': 'steps-to-the-terrace', 'terrace-echo': 'street-match-point', 'gate-flare': 'hustle',
+}
+export const trackOf = (act: string): MusicTrack | null => SCORE[act] ?? null
+
+export const filmLength = (f: readonly FilmShot[]): number => f.reduce((n, x) => n + x.s, 0)
+const ease = (k: number): number => k * k * (3 - 2 * k)
+const mix = (a: L3, b: L3, k: number): L3 => ({u: a.u + (b.u - a.u) * k, y: a.y + (b.y - a.y) * k, v: a.v + (b.v - a.v) * k})
+/** the lens at `t`; `hold`: after the last shot it stays on its last picture, else the film is over (null) */
+export function filmCam(f: readonly FilmShot[], t: number, hold = false): {cam: ArenaCam; i: number} | null {
+  let at = 0
+  for (let i = 0; i < f.length; i++) {
+    const x = f[i]!, last = i === f.length - 1
+    if (t < at + x.s || (last && hold)) { const k = ease(Math.max(0, Math.min(1, (t - at) / x.s))); return {i, cam: {at: mix(x.a.at, x.b.at, k), look: mix(x.a.look, x.b.look, k), fov: x.a.fov + (x.b.fov - x.a.fov) * k, rate: CUT}} }
+    at += x.s
+  }
+  return null
+}
+
+/** what the place sounds like (only what the owner recorded): the end's own murmur, heard through the wall at the gate */
+export function airOf(s: Act3dState, phase: string): FilmAir | null {
+  const k: Kind = s.kind
+  if (k === 'frisk') {
+    const f = s as FriskS
+    if (f.phase === 'end') return {name: 'crowd-real-build', level: 0.5}
+    // led away: it gets further from him; searched: everything else goes quiet
+    return {name: 'crowd-real-murmur', level: f.phase === 'led' ? 0.05 : f.phase === 'search' ? 0.09 : 0.18}
+  }
+  if (k === 'chant') return {name: phase === 'result' ? 'crowd-real-after' : 'crowd-real-murmur', level: 0.4}
+  if (k === 'rope') return {name: phase === 'result' ? 'crowd-real-build' : 'crowd-real-murmur', level: 0.36}
+  return null
+}

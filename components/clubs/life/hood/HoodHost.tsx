@@ -206,6 +206,7 @@ import {byOf as crewBy} from '@/lib/life/hood/story/givers'
 import {ActCard} from './ActCard'
 import {ActWorld} from './acts3d/ActWorld'
 import {FLARE_AGE, GATE_FLARE} from '@/lib/life/hood/acts3d/frisk'
+import {trackOf} from '@/lib/life/hood/acts3d/film'
 import {anchorFor, anchorInCity, def3d, isInWorld, setOf, toLocal, type ArenaFrame} from '@/lib/life/hood/acts3d'
 import {actVariant, type ActId} from '@/lib/life/hood/story/script'
 import {gameAfterTalk, wayAct, wayActNow, wayActVariant, wayStage} from '@/lib/life/hood/story/way-acts'
@@ -2359,6 +2360,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         const hr = level.hood, rk = roomKind({home: hr?.home ? roomAt(hr.home, sim.x, sim.z) : null, school: hr?.yard ? schoolRoomAt(hr.yard, sim.x, sim.z) : null, yard: !!hr?.yard && inYard(hr.yard, sim.x, sim.z), stand: !!hr?.stand && (inStand(hr.stand, sim.x, sim.z) || atBarrier(hr.stand, sim.x, sim.z)), place: atPlaceRef.current, green: greenAt(hr?.city?.district, sim.x, sim.z)})
         const g = level.goal, sc = soundScene({clock: clockRef.current, toGround: Math.hypot(sim.x - g.x, sim.z - g.z), matchday: playRef.current.state.day === 6, speed: sim.speed, sprinting: sim.sprinting, covered: isFull(scr) || isCrane(scr), talking: scr === 'dialogue', room: rk, town: townOfClub(club.id)})
         snd?.room(sc.room?.name ?? null, sc.room?.level ?? 0); snd?.loop('street', sc.street.name, sc.street.level); snd?.loop('ground', sc.ground?.name ?? null, sc.ground?.level ?? 0); snd?.loop('stand', sc.stand?.name ?? null, sc.stand?.level ?? 0)
+        // an act has the sound of its own place (acts3d/film.ts → airOf): at the end the street is not heard at all
+        { const air = arenaRef.current?.air ?? null; snd?.loop('act', air?.name ?? null, air?.level ?? 0); if (air) { snd?.loop('street', sc.street.name, 0.02); snd?.loop('ground', null, 0); snd?.loop('stand', null, 0) } }
         // the stand's own sound under the crowd (standRoute.ts): the long side claps, the end has its voice
         { const rr = routeRef.current?.locked ? standRoute(club.id, standMode.current) : null; snd?.loop('route', rr && rk === 'stand' ? rr.bed : null, rr && rk === 'stand' ? 0.24 : 0) }
         if (crowdRose(crowdWas, sc.ground?.level ?? 0) && !(level.hood?.stand && sim.z < level.hood.stand.wallZ)) caption('crowd'); crowdWas = sc.ground?.level ?? 0
@@ -2378,7 +2381,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         // the score (music.ts): by place, town, hour and mission; under talk, gone under a film, below the crowd
         const h = level.hood, ps = playRef.current.state, open = playRef.current.plan ? ps.open : null
         const mp: MusicPlace = musicPlace({inHome: !!h?.home && roomAt(h.home, sim.x, sim.z) !== null, inSchool: !!h?.yard && (inYard(h.yard, sim.x, sim.z) || schoolRoomAt(h.yard, sim.x, sim.z) !== null), inStand: !!h?.stand && (inStand(h.stand, sim.x, sim.z) || atBarrier(h.stand, sim.x, sim.z)), nearKiosk: atPlaceRef.current === 'kiosk'})
-        const mu = direct({place: mp, town: townOfClub(club.id), clock: clockRef.current, dayIx: dayIndex(ps.week, ps.day), matchday: ps.day === 6, mood: open ? moodOf({id: open.id, challenge: feelRef.current.ch?.c.kind ?? null}) : null, talking: scr === 'dialogue', moment: musicMoment(scr, !!dramaRef.current, endOpenRef.current), film: !!filmRef.current, crowd: Math.min(1, (sc.ground?.level ?? 0) * 2), covered: isFull(scr) || isCrane(scr), volume: musicVol.current, quiet: reducedRef.current})
+        const mu = direct({act: arenaRef.current ? trackOf(arenaRef.current.act) : null, place: mp, town: townOfClub(club.id), clock: clockRef.current, dayIx: dayIndex(ps.week, ps.day), matchday: ps.day === 6, mood: open ? moodOf({id: open.id, challenge: feelRef.current.ch?.c.kind ?? null}) : null, talking: scr === 'dialogue', moment: musicMoment(scr, !!dramaRef.current, endOpenRef.current), film: !!filmRef.current, crowd: Math.min(1, (sc.ground?.level ?? 0) * 2), covered: isFull(scr) || isCrane(scr), volume: musicVol.current, quiet: reducedRef.current})
         snd?.music(mu.track, mu.level, mu.fade)
         surface = sc.floor
       }

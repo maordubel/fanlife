@@ -103,6 +103,36 @@ export function dressTop(m:THREE.MeshStandardMaterial,g:THREE.BufferGeometry,s:S
   m.customProgramCacheKey=()=>key+'-life-cut-v1'
 }
 
+/**
+ * A steward's work clothes over his own top (the gate, `acts/arena.ts`): a dark long-sleeved top, and over the trunk the
+ * open-sided bib with two grey reflective bands, the straps over the shoulders and the zip. Drawn in the garment's bind
+ * pose, so it bends with him and costs no extra body.
+ */
+export function stewardBib(m: THREE.MeshStandardMaterial, g: THREE.BufferGeometry) {
+  if (!g.boundingBox) g.computeBoundingBox()
+  const b = g.boundingBox
+  if (!b || b.max.y - b.min.y < 1e-5) return
+  const range = {value: new THREE.Vector2(b.min.y, 1 / (b.max.y - b.min.y))}, bib = {value: new THREE.Color('#e4571f')}, band = {value: new THREE.Color('#d9dde0')}
+  const base = m.onBeforeCompile, key = m.customProgramCacheKey()
+  m.onBeforeCompile = (shader, renderer) => {
+    base.call(m, shader, renderer)
+    Object.assign(shader.uniforms, {bibRange: range, bibCol: bib, bibBand: band})
+    shader.vertexShader = 'uniform vec2 bibRange; varying vec3 bibAt;\n' + shader.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+      bibAt=vec3(position.x*bibRange.y,(position.y-bibRange.x)*bibRange.y,position.z);`)
+    shader.fragmentShader = 'uniform vec3 bibCol; uniform vec3 bibBand; varying vec3 bibAt;\n' + shader.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+      float bx=abs(bibAt.x), by=bibAt.y;
+      float trunk=1.-smoothstep(.285,.295,bx+max(0.,by-.62)*.12);
+      float neck=1.-smoothstep(.0,.012,by-(.78+bx*1.05));
+      float worn=trunk*neck*smoothstep(.045,.055,by);
+      float strips=max(1.-smoothstep(.028,.034,abs(by-.2)),1.-smoothstep(.028,.034,abs(by-.42)));
+      strips=max(strips,(1.-smoothstep(.028,.034,abs(bx-.17)))*step(.42,by));
+      vec3 bibc=mix(bibCol,bibBand,strips);
+      bibc*=1.-.55*(1.-smoothstep(.004,.009,bx))*step(0.,bibAt.z);
+      diffuseColor.rgb=mix(diffuseColor.rgb,bibc,worn);`)
+  }
+  m.customProgramCacheKey = () => key + '-life-bib-v1'
+}
+
 // Worn indigo is strongest at bends. The mesh's original atlas selects denim;
 // skin, shoes, black trousers and Kobi's tracksuit keep their original finish.
 export function wornDenim(m: THREE.MeshStandardMaterial,g: THREE.BufferGeometry) {

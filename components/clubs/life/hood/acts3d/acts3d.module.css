@@ -61,7 +61,7 @@
 @keyframes spot{to{transform:scale(.82)}}
 /* the big word: it lands on a slab of the club's colour, and is gone before the next ball */
 .splash{position:absolute;inset-inline:0;inset-block-start:27%;z-index:82;margin:0;display:grid;justify-items:center;pointer-events:none;animation:splashOut 1.15s both}
-.splash span{padding:.02em .3em .08em;font:400 min(calc(82vw / (var(--n) * .5 + .8)),20vw,8.5rem)/1 var(--mag-condensed,Impact,sans-serif);text-transform:uppercase;white-space:nowrap;color:var(--lg-cream);background:var(--lg-navy);transform:skew(-9deg) rotate(-3deg);animation:splash .3s cubic-bezier(.34,1.56,.64,1) both}
+.splash span{padding:.02em .3em .08em;font:400 min(calc(74vw / (var(--n) * .5 + .8)),20vw,8.5rem)/1 var(--mag-condensed,Impact,sans-serif);text-transform:uppercase;white-space:nowrap;color:var(--lg-cream);background:var(--lg-navy);transform:skew(-9deg) rotate(-3deg);animation:splash .3s cubic-bezier(.34,1.56,.64,1) both}
 .splash[data-good=true] span{color:var(--lg-on-accent);background:var(--lg-accent)}
 @keyframes splash{from{transform:skew(-9deg) rotate(-3deg) scale(2.4);opacity:0}}
 @keyframes splashOut{0%,78%{opacity:1}100%{opacity:0}}

@@ -58,6 +58,8 @@ export type ArenaFrame = {
   /** where the act's local frame sits in the world (`anchor.ts`) */
   anchor: Anchor
   cam: ArenaCam
+  /** what the place sounds like now (film.ts → airOf); null: the street goes on sounding as it does */
+  air?: {name: string; level: number} | null
   hero: ArenaActor
   /** the street's own people playing a part (the keeper kid, the runner, the crew, the crowd): `who` is a cast id */
   cast: (ArenaActor & {who: string})[]

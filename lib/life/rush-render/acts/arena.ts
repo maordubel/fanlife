@@ -118,16 +118,13 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
   }, keep)
   // the end's own banner, no letters: the club's rays out of the ground, and the arms of the whole end up in front of them
   const bannerTex = canvas(768, 832, g => {
-    const W = 768, H = 832, cx = W / 2, cy = H * 0.76
+    const W = 768, H = 832, cx = W / 2, cy = H * 0.6
     g.fillStyle = cB; g.fillRect(0, 0, W, H); g.fillStyle = cA
     for (let k = 0; k < 18; k += 2) { const a = Math.PI + (k / 17) * Math.PI, d = Math.PI / 17; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(a) * 1400, cy + Math.sin(a) * 1400); g.lineTo(cx + Math.cos(a + d) * 1400, cy + Math.sin(a + d) * 1400); g.closePath(); g.fill() }
     g.fillStyle = INK.chalk; g.beginPath(); g.arc(cx, cy, 150, Math.PI, 0); g.fill(); g.fillStyle = cA; g.beginPath(); g.arc(cx, cy, 118, Math.PI, 0); g.fill()
     g.fillStyle = cA; g.fillRect(0, cy, W, H - cy)
-    for (let i = 0; i < 30; i++) { const row = i % 2, x = (i / 29) * W + wob(i) * 22, y = cy - 22 + row * 40 + wob(i + 40) * 30, k = 1.7 + row * 0.5
-      const who = row ? INK.chalk : INK.busDark; g.fillStyle = who; g.beginPath(); g.arc(x, y - 16 * k, 13 * k, 0, 7); g.fill(); g.fillRect(x - 18 * k, y - 5 * k, 36 * k, 90)
-      g.strokeStyle = who; g.lineWidth = 9 * k; g.lineCap = 'round'; const up = i % 3 !== 0
-      if (up) { g.beginPath(); g.moveTo(x - 14 * k, y); g.lineTo(x - 22 * k, y - 46 * k); g.moveTo(x + 14 * k, y); g.lineTo(x + 22 * k, y - 46 * k); g.stroke() }
-      if (up && i % 4 === 1) { g.fillStyle = i % 8 === 1 ? INK.chalk : cA; g.fillRect(x - 32 * k, y - 60 * k, 64 * k, 15 * k) } }
+    // under the sun the club's own bands
+    g.fillStyle = INK.chalk; g.fillRect(0, cy, W, 14); for (const y of [0.42, 0.62]) g.fillRect(0, cy + (H - cy) * y, W, 26)
     g.fillStyle = cA; g.fillRect(0, H - 60, W, 60); g.fillStyle = INK.chalk; g.fillRect(0, H - 68, W, 10); g.fillRect(0, H - 22, W, 6)
     // sewn from strips, and folded all week in a storeroom
     for (let x = 0; x < W; x += 64) { g.globalAlpha = 0.12; g.fillStyle = INK.wheel; g.fillRect(x, 0, 2, H) }
@@ -408,8 +405,8 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
     if (!fl || lit <= 0.02) return
     // it breathes, it never strobes
     const k = f.still ? 1 : 1 + 0.07 * Math.sin(f.t * 5.3) + 0.04 * Math.sin(f.t * 8.9), y = fl.at.y + 0.24
-    burn.position.set(-fl.at.u, y, fl.at.v - 0.05); burn.scale.setScalar(1.7 * lit * k); mBurn.opacity = 0.8 * lit; core.position.set(-fl.at.u, y, fl.at.v - 0.07); core.scale.setScalar(0.5 * lit * k); mCore.opacity = lit
-    smoke.forEach((m, i) => { const a = f.still ? (i + 0.5) / 7 : (f.t * 0.16 + i / 7) % 1; m.position.set(-fl.at.u + Math.sin(i * 2.1 + a * 2) * 0.5 * a + a * 0.9, y + 0.15 + a * 2.6, fl.at.v + 0.12 + 0.05 * i); m.scale.setScalar((0.4 + 2.1 * a) * lit * Math.sin(Math.PI * Math.min(1, a * 1.15 + 0.08))) }); mSmoke.opacity = 0.62 * lit
+    burn.position.set(-fl.at.u, y, fl.at.v - 0.05); burn.scale.setScalar(2.3 * lit * k); mBurn.opacity = 0.8 * lit; core.position.set(-fl.at.u, y, fl.at.v - 0.07); core.scale.setScalar(0.7 * lit * k); mCore.opacity = lit
+    smoke.forEach((m, i) => { const a = f.still ? (i + 0.5) / 7 : (f.t * 0.16 + i / 7) % 1; m.position.set(-fl.at.u + Math.sin(i * 2.1 + a * 2) * 0.5 * a + a * 0.9, y + 0.15 + a * 2.6, fl.at.v + 0.12 + 0.05 * i); m.scale.setScalar((0.7 + 2.9 * a) * lit * Math.sin(Math.PI * Math.min(1, a * 1.15 + 0.08))) }); mSmoke.opacity = 0.8 * lit
   }
   function drawChant(s: ChantScene, f: ArenaFrame) {
     drawWall(null)

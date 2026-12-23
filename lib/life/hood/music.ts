@@ -68,6 +68,8 @@ export type MusicIn = {
   covered: boolean
   /** the story's moment, when one is on the screen (outranks place and mood) */
   moment?: MusicMoment | null
+  /** an act in the street is open: its own track (acts3d/film.ts → SCORE), over place, mood and moment */
+  act?: MusicTrack | null
   /** the player's music volume, 0..1 (settings) */
   volume: number
   /** reduced motion / quiet: everything a little softer */
@@ -124,7 +126,7 @@ export function pick(i: Pick<MusicIn, 'place' | 'town' | 'clock' | 'dayIx' | 'ma
 export function direct(i: MusicIn): MusicOut {
   const vol = Math.max(0, Math.min(1, i.volume)) * (i.quiet ? 0.7 : 1)
   if (vol <= 0) return {track: null, level: 0, fade: FADE.duck}
-  const track = pick(i)
+  const track = i.act ?? pick(i)
   // a film has its own sound: the music waits underneath, silent, and comes back where it was
   if (i.film) return {track, level: 0, fade: FADE.duck}
   let k = 1

@@ -18,7 +18,7 @@ import {castWear, type Mien} from './castWear'
 import {heroMotion, motionFor, type Motion} from './motion'
 import {carriesHeroGait, forgetCarriage, gaitBand, heroCarriage, newBand, type CarriageIn} from './heroGait'
 import {leadKey, leads} from './leads'
-import {signatures, signatureName, dressTop, wornDenim} from './signatures'
+import {signatures, signatureName, dressTop, stewardBib, wornDenim} from './signatures'
 import {makeAccessories} from './accessories'
 import {portrait, tailor} from './portrait'
 import {detail, surface} from './finish'
@@ -42,6 +42,8 @@ export type HumanOptions = {
   rank?: number
   /** what a named person is known to wear; the street's people are varied by the troupe instead (no twins) */
   wear?: {cap?: boolean; beanie?: boolean; beard?: boolean; glasses?: boolean; /** square frames instead of round */ square?: boolean; moustache?: boolean; /** the body's second haircut */ hair2?: boolean}
+  /** at work at a gate: the steward's bib over his top, his cap on his head */
+  steward?: boolean
   /** a person of the street seeded by who he is (hood/streetWear.ts): he keeps his face, his rhythm and what he wears on every
    *  visit, and `wear` above is his own (not the troupe's counter) */
   seed?: number
@@ -470,6 +472,10 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
           detail(c, x.lite, 'cloth')
           dressTop(c, m.geometry, signature, x.lite)
         })
+      }
+      if (o.steward && nm === 'tint_top') {
+        const base = m.material as THREE.MeshStandardMaterial
+        m.material = mat('bib|' + base.uuid + '|' + m.geometry.uuid, base, c => stewardBib(c, m.geometry))
       }
       if (x.lite) m.castShadow = false
       if (/Teeth|Tongue/.test(n.name) || /Teeth|Tongue/.test(n.parent?.name ?? '')) h.mouth.push(m)

@@ -39,7 +39,10 @@ export function newAct3d(id: ActId, o: {seed: number; level?: number; mode?: str
  * what can be seen. The touch is projected through this same lens.
  */
 export function lensOf(s: Act3dState, aspect: number, center: {x: number; y: number} = {x: 0.5, y: 0.5}): ArenaCam {
-  const c = def3d(s.act).cam(s, aspect)
+  return framed(def3d(s.act).cam(s, aspect), aspect, center)
+}
+/** the same turn for any lens (the act's own, a film's shot) */
+export function framed(c: ArenaCam, aspect: number, center: {x: number; y: number} = {x: 0.5, y: 0.5}): ArenaCam {
   const fu = c.look.u - c.at.u, fy = c.look.y - c.at.y, fv = c.look.v - c.at.v, dist = Math.hypot(fu, fy, fv) || 1
   const th = Math.tan((c.fov * Math.PI) / 360), hu = Math.hypot(fu, fv) || 1
   // the glass's right (level) and an up that is near enough for a small turn
@@ -47,13 +50,13 @@ export function lensOf(s: Act3dState, aspect: number, center: {x: number; y: num
   return {...c, look: {u: c.look.u - r.u * dx, y: c.look.y + dy, v: c.look.v - r.v * dx}}
 }
 
-export function frameOf(s: Act3dState, anchor: Anchor, o: {aspect: number; still: boolean; entry: {k: number; from: L3} | null; shake: {u: number; y: number}; center?: {x: number; y: number}}): ArenaFrame {
+export function frameOf(s: Act3dState, anchor: Anchor, o: {aspect: number; still: boolean; entry: {k: number; from: L3} | null; shake: {u: number; y: number}; center?: {x: number; y: number}; /** the film's lens while one is on (film.ts), and the place's sound */ film?: ArenaCam | null; air?: ArenaFrame['air']}): ArenaFrame {
   const d = def3d(s.act), cam = lensOf(s, o.aspect, o.center), hero = d.hero(s)
   // the entry: he walks from where he stood to his mark while the camera glides to the framing (nothing loads)
   const e = o.entry, k = e ? e.k * e.k * (3 - 2 * e.k) : 1
   const heroNow = e && k < 1 ? {...hero, at: {u: e.from.u + (hero.at.u - e.from.u) * k, y: hero.at.y, v: e.from.v + (hero.at.v - e.from.v) * k}, face: Math.atan2(-(hero.at.u - e.from.u), hero.at.v - e.from.v || 1e-3), pose: {speed: e.k < 1 ? 1.6 : 0}} : hero
-  const shaken: ArenaCam = {...cam, at: {u: cam.at.u + o.shake.u, y: cam.at.y + o.shake.y, v: cam.at.v}, rate: e && e.k < 1 ? 2.6 : cam.rate}
-  return {act: s.act, anchor, cam: shaken, hero: heroNow, cast: d.cast(s), scene: d.scene(s), fx: fxAlive(s), t: s.t, still: o.still}
+  const shaken: ArenaCam = {...cam, at: {u: cam.at.u + o.shake.u, y: cam.at.y + o.shake.y, v: cam.at.v}, rate: e && e.k < 1 ? 2.6 : cam.rate}, lens = o.film ? framed(o.film, o.aspect, o.center) : shaken
+  return {act: s.act, anchor, cam: lens, air: o.air ?? null, hero: heroNow, cast: d.cast(s), scene: d.scene(s), fx: fxAlive(s), t: s.t, still: o.still}
 }
 
 /* ─────────── where an act is played ─────────── */
