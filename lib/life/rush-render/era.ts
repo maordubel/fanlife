@@ -114,6 +114,9 @@ export function dressEra(x: DressCtx): void {
   const kerb: {x: number; z: number; ry: number}[] = []
   if (!hood.city) for (let z = -20; z > -x.level.length + 30 && !x.scene.userData.duskCars; z -= 17) if (clear(z)) kerb.push({x: (kerb.length % 2 ? 1 : -1) * (x.level.half - 1.1), z, ry: kerb.length % 2 ? Math.PI : 0})
   x.scene.userData.kerbCars = kerb
+  // a real city carries its own phones, aerials and dishes, on its own pavements and roofs (look/district.ts): what follows
+  // stands by the drawn street's straight edge, which there is somebody's wall, a road or thin air
+  if (hood.city) return
   // the phone box (or the payphone on its post) across the main street from the kiosk
   // the street's years (lib/life/hood/era.ts) decide what stands; every piece is tagged with its id
   const kit = streetKit(year), tag = (m: THREE.Mesh, id: string) => { m.userData.era = id; return m }
