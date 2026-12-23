@@ -148,7 +148,8 @@ export type PackLoader = (lite: boolean) => Promise<Pack | null>
 let LOAD: PackLoader = fetchPack
 /** the unit tests hand their own pack in; null puts the real one back */
 export function setCityPack(l: PackLoader | null) { PACKS.clear(); LOAD = l ?? fetchPack }
-const loadPack = (lite: boolean) => { let p = PACKS.get(lite); if (!p) { p = LOAD(lite).catch(() => null); PACKS.set(lite, p) } return p }
+/** one download for the visit; one that failed is forgotten, so the next ask fetches again */
+const loadPack = (lite: boolean) => { let p = PACKS.get(lite); if (!p) { p = LOAD(lite).catch(() => null); const q = p; PACKS.set(lite, q); void q.then(r => { if (!r && PACKS.get(lite) === q) PACKS.delete(lite) }) } return p }
 
 /** a picture for the ground from the same set: `pave` (4 m) or `road` (8 m) */
 export function cityGround(m: THREE.MeshStandardMaterial, name: 'pave' | 'road', o: {lite: boolean; /** metres one step of the mesh's uv covers */ unit: number; tint?: string; keep: <T extends {dispose(): void}>(v: T) => T}) {
@@ -214,12 +215,14 @@ const rgb = (h: string) => { C.set(h); return [C.r, C.g, C.b] as const }
 const DEEP = /^(?:d_|tree_|k_|r_(?:solar|tank|aerial|wash|hut)|y_)/
 function matrixOf(p: Put): Float32Array { M.compose(P.set(p.x, p.y, p.z), Q.setFromAxisAngle(UP, p.ry), S.set(p.sx, p.sy, DEEP.test(p.m) ? p.sx : 1)); return new Float32Array(M.elements) }
 
-export function createCityKit(x: {parent: THREE.Object3D; lite: boolean; town: FrontTown; year: number; night: boolean; shadow: boolean; keep: <T extends {dispose(): void}>(v: T) => T}): CityKit {
+export function createCityKit(x: {parent: THREE.Object3D; lite: boolean; town: FrontTown; year: number; night: boolean; shadow: boolean; keep: <T extends {dispose(): void}>(v: T) => T; /** puts pictures on the card at this device's size, before a wall reads them */ send?: (ts: THREE.Texture[]) => Promise<void>}): CityKit {
   const G = new THREE.Group(); G.name = 'city-kit'; x.parent.add(G)
   const R = x.lite ? REACH.lite : REACH.desk, stood: Stood[] = [], loose: {p: Put; m: Float32Array}[] = [], white = (() => { const t = new THREE.DataTexture(new Uint8Array([200, 200, 200, 255]), 1, 1); t.needsUpdate = true; return x.keep(t) })()
   const u: Uniforms = {kLit: {value: x.night ? 1 : 0}, kReady: {value: 0}}; for (const k of ['kWallA', 'kWallAn', 'kWallB', 'kWallBn', 'kTrim', 'kTrimN', 'kAo', 'kFar', 'kMask', 'kPlan']) u[k] = {value: white}
   const kitMat = x.keep(new THREE.MeshStandardMaterial({roughness: 1, metalness: 0})), farMat = x.keep(new THREE.MeshStandardMaterial({roughness: 1, metalness: 0}))
   kitShader(kitMat, u); farShader(farMat, u)
+  // these live in the shader's own uniforms: whoever cuts, frees or restores the street's pictures asks for them here
+  const pictures = () => [...new Set(Object.values(u).map(v => v.value).filter((v): v is THREE.Texture => !!(v as THREE.Texture | null)?.isTexture))]; kitMat.userData.pictures = farMat.userData.pictures = pictures
   // the far wall: position, normal, colours, the bays' grid
   const far = {pos: [] as number[], nor: [] as number[], wall: [] as number[], paint: [] as number[], grid: [] as number[], uv: [] as number[], idx: [] as number[]}, columns: number[][] = []
   const plan: {start: number; puts: Put[]}[] = []
@@ -257,7 +260,12 @@ export function createCityKit(x: {parent: THREE.Object3D; lite: boolean; town: F
         hide = new THREE.BufferAttribute(new Uint8Array(far.pos.length / 3), 1); hide.setUsage(THREE.DynamicDrawUsage); g.setAttribute('aHide', hide); g.setIndex(far.idx); g.computeBoundingSphere()
         farMesh = new THREE.Mesh(g, farMat); farMesh.name = 'district-buildings'; farMesh.receiveShadow = true; farMesh.userData.cityFar = true; G.add(farMesh)
       }
-      pack = await loadPack(x.lite); if (!pack || gone) return
+      let got = await loadPack(x.lite)
+      // a street without its windows is asked for again, twice: a phone's line drops a file now and then
+      if (typeof window !== 'undefined') for (const ms of [1500, 5000]) { if (got || gone) break; await new Promise(r => setTimeout(r, ms)); got = await loadPack(x.lite) }
+      if (!got || gone) return
+      if (x.send) { await x.send([...Object.values(got.tex), got.leaf]); if (gone) return }
+      pack = got
       const rows = Math.ceil(columns.length / 1024) * 16, data = new Uint8Array(1024 * Math.max(16, rows)).fill(255 - 128)
       for (const {start, puts} of plan) for (const p of puts) if (p.cell) {
         const [b, f] = p.cell, c = pack.info.pieces[p.m]; if (!c || c.cell < 0) continue

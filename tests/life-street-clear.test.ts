@@ -84,3 +84,11 @@ describe('LIFE · a street is as wide as it is all the way round its bends', () 
     expect(bare).toEqual([])
   })
 })
+
+describe('LIFE · nobody stands inside another person', () => {
+  for (const club of ['hapoel-tel-aviv', 'panathinaikos'] as const) for (const seed of [1, 7, 42, 1986]) it(`${club} seed ${seed}`, () => {
+    const raw = JSON.parse(fs.readFileSync(path.resolve(`public/life/city/${club}.json`), 'utf8')) as District, L = cityLevel(hoodLevel({id: club, skin: {strings: {}}, cast: {}, born: 1978} as never, seed), raw, seed), all = [...L.standers.filter(s => !s.sit), ...L.hood!.people].map(p => ({x: p.x, z: p.z})), close: string[] = []
+    all.forEach((a, i) => { for (const b of all.slice(i + 1)) if (Math.hypot(a.x - b.x, a.z - b.z) < 0.35) close.push(`${a.x.toFixed(2)},${a.z.toFixed(2)} · ${b.x.toFixed(2)},${b.z.toFixed(2)}`) })
+    expect(close).toEqual([])
+  }, 60_000)
+})

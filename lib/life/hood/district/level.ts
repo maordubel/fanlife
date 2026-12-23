@@ -306,11 +306,13 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
     // pavement a body fits on, never inside the kiosk. Who sits, works or stands in a played plot has his own place
     const inLot=(x:number,z:number)=>lots.some(l=>x>l.x0-0.5&&x<l.x1+0.5&&z>l.z0-0.5&&z<l.z1+0.5), at=(x:number,z:number,r:number)=>({x,z,ry:0,hw:r,hl:r}), k=city.hood!.kiosk
     const amiss=(x:number,z:number)=>onRoad(d,x,z,0)||inWall(d.buildings,at(x,z,0.3))
-    const stand=<T extends V>(o:T):T=>{ const q=land(o); if(inLot(q.x,q.z)||!amiss(q.x,q.z)) return q
+    // nor inside another person: whoever is moved finds room between those who stand there already
+    const taken:V[]=[], crowd=(x:number,z:number,r:number)=>taken.some(p=>Math.hypot(p.x-x,p.z-z)<r), here=<T extends V>(o:T):T=>{ taken.push({x:o.x,z:o.z}); return o }
+    const stand=<T extends V>(o:T):T=>{ const q=land(o); if(inLot(q.x,q.z)||(!amiss(q.x,q.z)&&!crowd(q.x,q.z,0.4))) return here(q)
       for(let r=0.4;r<=12;r+=0.4) for(let i=0;i<16;i++){ const x=q.x+Math.cos(i*Math.PI/8)*r, z=q.z+Math.sin(i*Math.PI/8)*r
-        if(!onRoad(d,x,z,0.25)&&!inWall(d.buildings,at(x,z,0.42))&&!inLot(x,z)&&Math.hypot(x-k.x,z-k.z)>1.7&&openGround(city,x,z)) return {...q,x,z} }
-      return q }
-    city.standers=city.standers.map(s=>s.sit||s.work?land(s):stand(s)); city.pickups=city.pickups.map(land)
+        if(!onRoad(d,x,z,0.25)&&!inWall(d.buildings,at(x,z,0.42))&&!inLot(x,z)&&Math.hypot(x-k.x,z-k.z)>1.7&&!crowd(x,z,0.6)&&openGround(city,x,z)) return here({...q,x,z}) }
+      return here(q) }
+    city.standers=city.standers.map(s=>s.sit||s.work?here(land(s)):stand(s)); city.pickups=city.pickups.map(land)
     // he steps out of his front door onto the pavement, never onto the asphalt (owner's report, 19.12.2026: "located in the
     // middle of the road, not a good spot")
     city.start=standSpot(city,city.start.x,city.start.z)

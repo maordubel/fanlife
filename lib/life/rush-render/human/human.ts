@@ -584,8 +584,8 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
       const id = x.lite && !CAST_LITE.includes(cast) ? STAND_IN[cast] : charNow(cast) ? cast : charNow(STAND_IN[cast]) ? STAND_IN[cast] : cast, now = charNow(id)
       if (now) build(h, now)
       else loadChar(id).then(a => build(h, a), () => loadChar(STAND_IN[cast]).then(a => build(h, a), () => { standIn(h) }))
-      // on a desk the player's own body comes up to its high tier when it arrives (never waited for), unless a look has him
-      if (o.hero) heroHi(h, cast, id)
+      // on a desk the player's own body comes up to its high tier when it arrives (never waited for), unless a look has him; a phone never fetches it: his look comes in its own high body
+      if (o.hero && !x.lite) heroHi(h, cast, id)
       return root
     },
     recast(fig, cast, patch) {
@@ -599,7 +599,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
       const id = x.lite && !CAST_LITE.includes(cast) ? STAND_IN[cast] : charNow(cast) ? cast : charNow(STAND_IN[cast]) ? STAND_IN[cast] : cast, now = charNow(id)
       if (now) build(h, now)
       else loadChar(id).then(a => { if (h.cast === cast && !h.model) build(h, a) }, () => undefined)
-      if (o.hero) heroHi(h, cast, id)
+      if (o.hero && !x.lite) heroHi(h, cast, id)
       // a body that changed (the boy grew) is dressed again in whatever look he was given
       const lk = looks.get(h); if (lk) loadLook(lk, !x.lite || !!o.hero).then(a => { if (!gone && !h.dead && looks.get(h) === lk && h.cast === cast) { strip(h); build(h, a) } }, () => undefined)
     },

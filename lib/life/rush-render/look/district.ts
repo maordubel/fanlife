@@ -65,6 +65,8 @@ export type DistrictCtx = {
   door?: V
   /** the city kit's loose pieces (its trees), set by dressDistrict for the parts drawn after it */
   pieces?: (list: KitPut[]) => void
+  /** puts pictures that arrive late on the card at this device's size (stage.ts) */
+  sendPictures?: (ts: THREE.Texture[]) => Promise<void>
   /** the cafés' terraces and the beach's umbrellas whose sitters the level placed (hood/district/streetSeats.ts) */
   seats?: StreetSeats
 }
@@ -171,7 +173,7 @@ export function cityGlowTexture(){
   return texture
 }
 
-export type DistrictDress = {setEvening?:(lit:number)=>void; /** shows the ground's matchday dressing (groundDay.ts) */ matchday?: (on: boolean) => void; group: THREE.Group; lamps: V[]; /** the real cars, parked, driving and on the bus's line (fleet.ts) */ fleet: Fleet; /** what stands on the pavement (things.ts) */ things: StreetThings; /** the cars and the things at the detail this lens earns: once a frame, after the lens is placed */ view(cam: THREE.Camera): void; /** the bus on its line (sim seconds); `ride` holds it where he rides it */ update(t: number, ride?: {u: number; back: boolean} | null, player?: V, delta?: number): void; /** small static batches leave the lens past the distance they read at (`update` does it from the player) */ cull(eye: V): void; dispose(): void}
+export type DistrictDress = {/** the houses' own fronts are up (or will not come) */ fronts?: Promise<void>; setEvening?:(lit:number)=>void; /** shows the ground's matchday dressing (groundDay.ts) */ matchday?: (on: boolean) => void; group: THREE.Group; lamps: V[]; /** the real cars, parked, driving and on the bus's line (fleet.ts) */ fleet: Fleet; /** what stands on the pavement (things.ts) */ things: StreetThings; /** the cars and the things at the detail this lens earns: once a frame, after the lens is placed */ view(cam: THREE.Camera): void; /** the bus on its line (sim seconds); `ride` holds it where he rides it */ update(t: number, ride?: {u: number; back: boolean} | null, player?: V, delta?: number): void; /** small static batches leave the lens past the distance they read at (`update` does it from the player) */ cull(eye: V): void; dispose(): void}
 
 export function dressDistrict(x: DistrictCtx): DistrictDress {
   // what is drawn at body height is also solid (footprints.addSolids): collected while the batches are laid, handed to
@@ -308,7 +310,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   const localCity=d.club==='panathinaikos'||d.club==='hapoel-tel-aviv'
   // the houses of the two towns wear Blender's city kit (look/cityKit.ts): fronts with depth beside him, their own picture down
   // the street; what stands here for them is the roof only. A civic block and the other towns keep the raised footprint
-  const cityKit: CityKit | null = localCity ? createCityKit({parent: G, lite: x.lite, town: x.town === 'ath' ? 'ath' : 'tlv', year: x.year ?? 1990, night: x.night, shadow: !x.lite || !!x.shade, keep}) : null
+  const cityKit: CityKit | null = localCity ? createCityKit({parent: G, lite: x.lite, town: x.town === 'ath' ? 'ath' : 'tlv', year: x.year ?? 1990, night: x.night, shadow: !x.lite || !!x.shade, keep, send: x.sendPictures}) : null
   const wins: {x: number; y: number; z: number; ry: number; lit: boolean; warm: boolean}[] = []
   const walls: Wall[] = [], roofs: {c: V; h: number; r: number}[] = [], picWalls: PicWall[] = []
   {
@@ -473,7 +475,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
     mk(keep(new THREE.MeshStandardMaterial({map:pane,color:localCity?(x.night?'#656b76':'#ffffff'):(x.night?'#2a2f3c':'#5d6b7d'),roughness:localCity ? .47 : .2,metalness:localCity ? .12 : .5})), wins.filter(w => !w.lit))
   }
 
-  void cityKit?.finish()
+  const kitFronts = cityKit?.finish()
   if (cityKit) {
     x.pieces = list => cityKit.put(list)
     // the kerb's stones, two metres each, along the roads he walks by; none across another road's mouth
@@ -568,7 +570,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   const scans = dressScans({group: G, district: d, year: x.year, lite: x.lite, onSolid: list => addSolids(simDistrict, list.map(t => ({...t, r: t.r + BODY_R})))})
   const detail = cityDetail(G, x.lite), cull = (eye: V) => { detail(eye); cityKit?.update(eye) }
   if (cityKit) { const was = setEvening; setEvening = lit => { was?.(lit); cityKit.setEvening(lit) } }
-  return {group: G, lamps, fleet, things, view: cam => { fleet.update(cam); things.update(cam) }, setEvening, matchday: (on: boolean) => { day.on = on; if (matchdayG && matchdayG.visible !== on) matchdayG.visible = on }, update: (t, ride, player, delta) => { (G.userData.oldGround as {update(): void} | undefined)?.update(); for (const m of seas) { const u = (m.material as THREE.Material).userData.time as {value: number} | undefined; if (u) u.value = t } bus?.(t, ride ?? null); const step = Math.min(.1, Math.max(0, delta ?? 1 / 60)); townFrame.tick?.(player ?? G.position, t, step); smiles(t, player, step); if (player) cull(player) }, cull, dispose() { G.userData.gone = true; scans.dispose(); x.scene.remove(G) }}
+  return {fronts: kitFronts, group: G, lamps, fleet, things, view: cam => { fleet.update(cam); things.update(cam) }, setEvening, matchday: (on: boolean) => { day.on = on; if (matchdayG && matchdayG.visible !== on) matchdayG.visible = on }, update: (t, ride, player, delta) => { (G.userData.oldGround as {update(): void} | undefined)?.update(); for (const m of seas) { const u = (m.material as THREE.Material).userData.time as {value: number} | undefined; if (u) u.value = t } bus?.(t, ride ?? null); const step = Math.min(.1, Math.max(0, delta ?? 1 / 60)); townFrame.tick?.(player ?? G.position, t, step); smiles(t, player, step); if (player) cull(player) }, cull, dispose() { G.userData.gone = true; scans.dispose(); x.scene.remove(G) }}
 }
 
 

@@ -36,7 +36,8 @@ import {dressSchool, type SchoolCut} from './look/school'
 import {dressCourt} from './look/court'
 import {dressPlaces, type Places} from './look/places'
 import {createFleet} from './look/fleet'
-import {carCabin, carPaints, carShell, cityGlowTexture, dressDistrict, HOME_SET, type DistrictDress} from './look/district'
+import {createHomeLens} from './look/homeLens'
+import {carCabin, carPaints, carShell, cityGlowTexture, dressDistrict, type DistrictDress} from './look/district'
 import {loadKit, SHADOW_LAYER} from './look/kit'
 import {placesLook} from '@/lib/life/hood/places/worker'
 import {beaconNear, lightStreet, onPhone, pictureCap, sendCut, sendUnder} from './look/diet'
@@ -241,8 +242,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   /** what is still on its way when the street is built: the boot card waits for it a little (settle, arrivals.ts). Only
    *  his own look is waited for: the others go on at the first moment nobody sees (human/swap.ts) */
   /** he is out by his own front: the lens keeps outside the wall of the house over the flat (look/district.ts homeHouse) */
-  const offHome = (p: THREE.Vector3, sim: {x: number}) => { const h = pilotCity ? level.hood?.home : null; if (!h || sim.x <= h.wallX) return
-    const past = Math.max(0, h.rooms.room.z0 - 0.6 - p.z, p.z - h.rooms.kitchen.z1 - 0.6); if (sim.x < h.wallX + 12) p.x = Math.max(p.x, h.wallX + HOME_SET + 0.64 - past) }
+  const homeLens = createHomeLens(pilotCity && level.hood?.home ? {wallX: level.hood.home.wallX, doorZ: level.hood.home.door.z, z0: level.hood.home.rooms.room.z0 - 0.6, z1: level.hood.home.rooms.kitchen.z1 + 0.6} : null)
+  const offHome = (p: THREE.Vector3, sim: {x: number; z: number}, dt: number | null = null) => homeLens.keep(p, sim, dt, (thresholds?.probe().home ?? 0) > 0)
   const arrivals = createArrivals()
   const phone = onPhone(), lite = lightStreet(quality, phone)
   const renderer = new THREE.WebGLRenderer({canvas, antialias: !lite && !realCity, powerPreference: 'high-performance'})
@@ -618,14 +619,14 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     const cityTex = (t: THREE.Texture) => { const c = keep(t.clone()); c.wrapS = c.wrapT = THREE.RepeatWrapping; c.repeat.set(1, 1); c.needsUpdate = true; return c }
     districtDress = dressDistrict({scene, district: level.hood.city.district, lots: level.hood.city.lots, night, lite, keep, rnd: seeded(spec.seed ^ 0xc17),
       roadMat: keep(ground('asphalt', new THREE.MeshStandardMaterial({map: cityTex(asphalt), roughness: wet ? 0.16 : 0.4, metalness: wet ? 0.5 : 0.2, polygonOffset: true, polygonOffsetFactor: -2}))),
-      paveMat: keep(ground('slabs', new THREE.MeshStandardMaterial({map: cityTex(tile), roughness: wet ? 0.3 : 0.8}))), facadeTex: noiseTex('#ffffff', 22, [1, 1]), plaster, banned: h => bannedColour(h, skin), year: level.hood.year ?? null, yearNow: () => streetYear(), town: CLUB_TOWN[spec.skin] === 'tlv' ? 'tlv' : CLUB_TOWN[spec.skin] === 'ath' ? 'ath' : 'other', glowTex, seats: level.hood.city.seats, shade: phoneSun, door: level.hood.door,
+      paveMat: keep(ground('slabs', new THREE.MeshStandardMaterial({map: cityTex(tile), roughness: wet ? 0.3 : 0.8}))), facadeTex: noiseTex('#ffffff', 22, [1, 1]), plaster, banned: h => bannedColour(h, skin), year: level.hood.year ?? null, yearNow: () => streetYear(), sendPictures, town: CLUB_TOWN[spec.skin] === 'tlv' ? 'tlv' : CLUB_TOWN[spec.skin] === 'ath' ? 'ath' : 'other', glowTex, seats: level.hood.city.seats, shade: phoneSun, door: level.hood.door,
       home: level.hood.home ? {wallX: level.hood.home.wallX, doorZ: level.hood.home.door.z, x0: level.hood.home.rooms.living.x0, z0: level.hood.home.rooms.room.z0 - 0.6, z1: level.hood.home.rooms.kitchen.z1 + 0.6} : undefined})
     // the whole real city past the district (look/wideCity.ts, rule life-full-city): fetched now, decoded and stood up in idle
     // time, its programs built while hidden, then faded in. Not waited for by the boot card: it fades in whenever it is
     // ready, and on a phone waiting for it would add over a second to every entry (entry probe, 21.12.2026)
     if (pilotCity) wideCity = dressWideCity({group: districtDress.group, district: level.hood.city.district, lite, banned: h => bannedColour(h, skin), prepare: o => compileSafe(o, cam, scene)})
     // the town's facade pictures (look/district.ts dressPictures) are laid on the walls when their files arrive
-    if (pilotCity) { const g = districtDress.group; arrivals.track('facades', () => g.children.some(c => c.name.startsWith('district-facade-'))) }
+    if (pilotCity) arrivals.track('facades', districtDress.fronts ?? Promise.resolve(), 6000)
     // the Blender cars, buses, lamps, kiosks and shelters (look/kitDress.ts) go on behind the card, never in front of him
     if (pilotCity) { arrivals.track('kit', loadKit('props', lite)); arrivals.track('cars', districtDress.fleet.settled) }
     addGround(level.goal.z - 51, pilotCity && level.hood.stand ? level.hood.stand.wallZ : level.goal.z - 7)
@@ -2294,7 +2295,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
         pull += (pullWant - pull) * (pilotCity ? 1 - Math.exp(-dt * (pullWant < pull ? 20 : 2.8)) : Math.min(1, dt * (pullWant < pull ? 16 : 2.2)))
         if (pull < 0.995) { cam.position.lerpVectors(chest, cam.position, pull); cam.position.y += (1 - pull) * (under ? 0.2 : pilotCity ? .5 : 1.1) }
         // beside his own front the lens stays outside the wall: he stands a step from it, too near for the line above to meet it
-        offHome(cam.position, sim)
+        offHome(cam.position, sim, dt)
       }
       const ahead = followCity ? rig.ahead * Math.min(1, pull) : rig.ahead
       const rigLook = new THREE.Vector3(sim.x + fx * ahead - fz * side * 0.4, floorY + rig.lookY + lookPitch * 3.2, sim.z + fz * ahead + fx * side * 0.4)
@@ -2697,6 +2698,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   const warmed = new WeakSet<THREE.Material>(); let uploaded = new WeakSet<object>(), whole = new WeakSet<object>()
   const texOf = (m: THREE.Material, out: THREE.Texture[]) => {
     for (const v of Object.values(m)) if (v && (v as THREE.Texture).isTexture) out.push(v as THREE.Texture)
+    // (a built-in material whose own shader reads more pictures says which: look/cityKit.ts)
+    const own = m.userData.pictures as (() => THREE.Texture[]) | undefined; if (typeof own === 'function') out.push(...own())
     const u = (m as THREE.ShaderMaterial).uniforms
     if (u) for (const x of Object.values(u)) { const v = x?.value as unknown; if (v && (v as THREE.Texture).isTexture) out.push(v as THREE.Texture); else if (Array.isArray(v)) for (const y of v) if (y && (y as THREE.Texture).isTexture) out.push(y as THREE.Texture) }
   }
@@ -2714,6 +2717,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   const nextFrame = () => new Promise<void>(r => (typeof requestAnimationFrame === 'function' ? requestAnimationFrame(() => r()) : setTimeout(r, 0)))
   const streetPictures = () => { const ts: THREE.Texture[] = []; scene.traverse(o => { const m = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined; if (m) for (const x of Array.isArray(m) ? m : [m]) texOf(x, ts) }); return new Set(ts) }
   let resting = false
+  /** pictures that arrive for a wall already standing: sent cut, one a frame, before the wall reads them */
+  async function sendPictures(ts: THREE.Texture[]) { for (const t of ts) { if (restRun < 0) return; if (!resting && upload(t)) await nextFrame() } }
   const forgetCard = () => { uploaded = new WeakSet(); whole = new WeakSet() }
   // a card given back by the phone starts empty: its pictures go up cut again, never at the size of their files
   if (picCap) { const again = () => { forgetCard(); if (!resting) for (const t of streetPictures()) upload(t) }; canvas.addEventListener('webglcontextrestored', again); keep({dispose: () => canvas.removeEventListener('webglcontextrestored', again)}) }
@@ -2731,7 +2736,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       if (run === restRun) { applyScale(); resting = false } // the canvas is cleared last, and drawn again at once
     })()
   }
-  keep({dispose: () => { restRun++ }})
+  keep({dispose: () => { restRun = -1e9 }})
   /** a person dressed since the last frame is drawn in this one (never hidden for it), so his pictures go up cut before it */
   const cutPeople = () => { if (picCap && warmOn && troupe) for (const r of troupe.roots()) if (r.visible && r.parent) sendUnder(r, picCap, uploaded, whole, t => { try { renderer.initTexture(t) } catch { /* drawn on first use instead */ } }) }
   // what has been through it and stands on the camera: a real piece takes over from its stand-in only then (look/props.ts)

@@ -210,7 +210,7 @@ export const hasHi = (id: string): Promise<boolean> => manifest().then(m => !!m.
 /** the desk's high tier of a body or a look, or the shipped body when it has none (never a phone: the caller asks only on a desk) */
 function loadHi(id: CastId | LookAsset, look?: LookRow): Promise<CharAsset> {
   let p = HIS.get(id)
-  if (!p) { p = hasHi(id).then(y => y ? loadBody(id, false, look, true) : loadBody(id, false, look)); HIS.set(id, p) }
+  if (!p) { p = manifest().then(m => !!m.hi?.ids?.includes(id), () => { HIS.delete(id); return false }).then(y => y ? loadBody(id, false, look, true) : loadBody(id, false, look)); HIS.set(id, p); forgetOnFail(HIS, id, p) }
   return p
 }
 const LODS = new Map<string, Promise<CharAsset>>()

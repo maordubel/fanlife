@@ -64,7 +64,12 @@ async function fetchModel(path: string, px?: number): Promise<Raw | null> {
   } catch { return null }
 }
 /** one download a model for the whole visit; never rejects */
-export function loadModel(path: string, px?: number): Promise<Raw | null> { let p = CACHE.get(path); if (!p) { p = LOAD(path, px).catch(() => null); CACHE.set(path, p) } return p }
+export function loadModel(path: string, px?: number): Promise<Raw | null> {
+  let p = CACHE.get(path); if (p) return p
+  // a dropped file is asked for once more, and one that never came is forgotten: the next ask fetches again
+  p = LOAD(path, px).catch(() => null).then(r => r || typeof window === 'undefined' ? r : new Promise<void>(d => setTimeout(d, 1500)).then(() => LOAD(path, px).catch(() => null)))
+  const q = p; CACHE.set(path, q); void q.then(r => { if (!r && CACHE.get(path) === q) CACHE.delete(path) }); return q
+}
 const count = (g: THREE.BufferGeometry) => (g.index ? g.index.count : g.getAttribute('position').count) / 3
 
 export function modelOf(id: string, raw: Raw, material: THREE.Material): Model {

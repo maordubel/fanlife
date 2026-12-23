@@ -49,7 +49,8 @@ describe('the high tier', () => {
   it('a phone asks for it only for the player', () => {
     const human = src('lib/life/rush-render/human/human.ts')
     expect(human).toMatch(/loadLook\(look, !x\.lite \|\| !!h\.o\.hero\)/)
-    expect(human).toMatch(/if \(o\.hero\) heroHi/)
+    // his plain body's high tier is a desk's: a phone fetched it and dropped it (review, 23.12.2026)
+    expect(human).toMatch(/if \(o\.hero && !x\.lite\) heroHi/); expect(human).not.toMatch(/if \(o\.hero\) heroHi/)
   })
 })
 
