@@ -98,14 +98,15 @@ export function CrewButton({still,where,quiet=false}:{still:boolean;where:string
       </dialog>
     </>
   }
-  return <Original still={still} where={where} quiet={quiet}/>
+  // under a game that is played in the street the older table version of it is one button too many (minimum on the glass)
+  return quiet?null:<Original still={still} where={where}/>
 }
-function Original({still,where,quiet=false}:{still:boolean;where:string;quiet?:boolean}){
+function Original({still,where}:{still:boolean;where:string}){
   const scene=useCrew(), ref=useRef<HTMLDialogElement>(null)
   const [open,setOpen]=useState<Scene|null>(null)
   if(!scene)return null
   const {kind,name,win}=scene
-  if(!kind||kind==='flick'&&!scene.city)return quiet?null:<strong className={css.by}>{name||scene.club}</strong>
+  if(!kind||kind==='flick'&&!scene.city)return <strong className={css.by}>{name||scene.club}</strong>
   const night=!!scene.city&&(kind==='beat'||kind==='flick')
   const close=()=>ref.current?.close()
   return <>

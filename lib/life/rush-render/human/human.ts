@@ -508,7 +508,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
         m.material = mat('bib|' + base.uuid + '|' + m.geometry.uuid, base, c => stewardBib(c, m.geometry))
       }
       // last, over every finish: the cloth under a raised arm
-      if (nm === 'tint_top' && !o.kitTex && !a.look) openSleeves(m.material as THREE.MeshStandardMaterial)
+      if (nm === 'tint_top' && !o.kitTex && (!a.look || a.id.startsWith('look-hero'))) openSleeves(m.material as THREE.MeshStandardMaterial)
       if (x.lite) m.castShadow = false
       if (/Teeth|Tongue/.test(n.name) || /Teeth|Tongue/.test(n.parent?.name ?? '')) h.mouth.push(m)
       if (/^(Brows|Lashes|Eyes|Teeth|Tongue)/.test(n.name) || /Teeth|Tongue/.test(n.parent?.name ?? '')) h.fine.push(m)

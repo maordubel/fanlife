@@ -94,9 +94,9 @@
 .count[data-beat='go'] span { color: var(--lg-accent); }
 @keyframes count { 0% { transform: scale(2.2); opacity: 0; } 25% { transform: none; opacity: 1; } 78% { opacity: 1; } 100% { transform: scale(.8); opacity: 0; } }
 
-/* the entry film's line: a strip of printed paper that lands with the cut and then stands dead still (the studio's VOX rule: one idea a shot) */
-.cut { position: absolute; inset-inline: var(--pad); inset-block-start: calc(var(--lg-safe-t, 0px) + 9vh); margin: 0; pointer-events: none; }
-.cut span { display: inline-block; max-inline-size: 100%; padding: .1em .38em .14em; background: var(--lg-cream); color: var(--lg-navy); font: 400 clamp(2rem, 10.5vw, 4.2rem)/1 var(--lg-head); text-transform: uppercase; text-wrap: balance; transform: rotate(-2deg); animation: cutIn .32s cubic-bezier(.16, 1, .3, 1) both; }
+/* the entry film's line: a strip of printed paper over his body, never over a face, that lands with the cut and then stands dead still (the studio's VOX rule: one idea a shot) */
+.cut { min-block-size: 3.6rem; display: flex; align-items: flex-end; pointer-events: none; }
+.cut span { display: inline-block; max-inline-size: 100%; padding: .1em .38em .14em; background: var(--lg-cream); color: var(--lg-navy); font: 400 clamp(1.8rem, 9vw, 3.4rem)/1 var(--lg-head); text-transform: uppercase; text-wrap: balance; transform: rotate(-2deg); animation: cutIn .32s cubic-bezier(.16, 1, .3, 1) both; }
 @keyframes cutIn { from { transform: rotate(-2deg) scale(1.35); opacity: 0; filter: blur(8px); } }
 
 /* ── before and after: the poster's words on the picture ── */

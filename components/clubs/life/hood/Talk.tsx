@@ -84,7 +84,7 @@ export function Talk({auto=false, portrait, face, node, name, w, reduced, onGo, 
               out ("Something else?", "Not now.") sit small, side by side, at the foot */}
           {(() => { const role = choices.map(c => (MINOR_CHOICE.test(c.key) ? 'minor' : 'pick'))
             const btn = (i: number) => { const c = choices[i]!, r = role[i]!; return <button key={c.key} type="button" className={css.lgChoice} data-role={r} onClick={() => onChoose(i)}>
-              <i aria-hidden="true">{r === 'minor' ? <Icon n={/other|more|else/.test(c.key) ? 'talk' : 'back'} /> : auto ? '›' : LETTERS[i]}</i><span>{w(c.key)}</span>{r !== 'minor' && <b aria-hidden="true"><Icon n="chevron" /></b>}</button> }
+              <i aria-hidden="true">{r === 'minor' ? <Icon n={/other|more|else/.test(c.key) ? 'talk' : 'back'} /> : auto ? '›' : LETTERS[i]}</i><span>{w(c.key)}</span>{r !== 'minor' && !auto && <b aria-hidden="true"><Icon n="chevron" /></b>}</button> }
             const picks = role.flatMap((r, i) => (r === 'pick' ? [i] : [])), minors = role.flatMap((r, i) => (r === 'minor' ? [i] : []))
             return <>{picks.length > 0 && <div className={css.lgChoicePicks} data-n={picks.length}>{picks.map(btn)}</div>}{minors.length > 0 && <div className={css.lgChoiceRow}>{minors.map(btn)}</div>}</> })()}
         </div>

@@ -446,7 +446,7 @@ export const KICK_DEF: Act3dDef<KickS> = {
     const sc = KICK_DEF.scene(s) as KickScene, who = sc.keeper ?? sc.runner
     if (!who) return []
     const run = s.variant === 'pass', d = s.variant === 'goal' && s.ball.live && s.keeperTo !== null && s.t - s.kickT > KICK3.keeper.late ? clamp(Math.abs(s.keeperU) / 0.9) * Math.sign(s.keeperU) : 0
-    return [{who: 'mate', at: d ? {...who, u: who.u - 0.6 * d} : who, face: run ? (s.runnerDir > 0 ? -Math.PI / 2 : Math.PI / 2) : Math.PI, pose: {speed: run ? runnerSpeed(s) : d ? 0 : Math.abs(Math.cos(s.t * 1.7)) * 1.2, crouch: run || d ? 0 : 0.35, dive: d, gesture: run ? null : d ? 'cheer' : 'hold', mood: s.fooled && s.ball.live ? 'surprised' : 'proud'}}]
+    return [{who: 'mate', at: d ? {...who, u: who.u - 0.6 * d} : who, face: run ? (s.runnerDir > 0 ? -Math.PI / 2 : Math.PI / 2) : Math.PI, pose: {speed: run ? (s.t > 0 ? runnerSpeed(s) : 0) : d ? 0 : Math.abs(Math.cos(s.t * 1.7)) * 1.2, crouch: run || d ? 0 : 0.35, dive: d, gesture: run ? (s.t > 0 ? null : 'wave') : d ? 'cheer' : 'hold', mood: s.fooled && s.ball.live ? 'surprised' : 'proud'}}]
   },
   cam: (s, aspect) => {
     const tall = aspect < 1, lens = lensAt(s.variant, tall)

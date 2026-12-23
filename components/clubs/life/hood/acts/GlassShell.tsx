@@ -73,9 +73,9 @@ export function GlassShell({w, act, stage, flow, hud, cue, teach, onCommand, ban
         </div>
       )}
 
-      {phase === 'intro' && line && <p key={line} className={css.cut} data-read="" data-life="act-cut" aria-hidden="true"><span>{line}</span></p>}
       {phase === 'intro' && (
         <div className={css.intro} data-read="">
+          <div className={css.cut} data-life="act-cut" aria-hidden="true">{line && <span key={line}>{line}</span>}</div>
           {stage && <p className={css.where} data-life="act-where" data-set={stage.set}><PinIcon />{w(stage.label)}</p>}
           <h1 className={css.title}>{title}</h1>
           <p className={css.goal}>{w(introGoalKey(act))}</p>
