@@ -977,7 +977,10 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     const classic = () => classicFig(L, o, h, female)
     if (!troupe) return classic()
     const cast = (o.cast as CastId | undefined) ?? castFor({child: o.child, female, grey: L.grey && !o.child, heavy: h % 5 === 2, pick: h})
-    const ask = o.who && outfits ? {who: o.who, seed: 1, age: o.years?.() ?? 30, fits: 'man' as const, fan: false} : null, worn = ask && outfits!.of(ask)
+    const ask = o.who && outfits ? {who: o.who, seed: 1, age: o.years?.() ?? 30, fits: 'man' as const, fan: false} : null
+    // the people of a small scene (a table, a doorstep, children at a ball) are of the street too: a set of its years, their hands left to the scene
+    const scene1 = !ask && outfits && level.hood && (o.rank ?? 2) >= 2 && !L.hex ? outfits.of({seed: seedOf(h, L.size * 997, 0x5ce), fits: wearerOf({child: o.child, female, grey: /^grand/.test(cast), teen: cast === 'teen'}), fan: L.kit || !!(o.scarf ?? L.scarf), noKit: noKit(cast)}) : null
+    const worn = ask ? outfits!.of(ask) : scene1?.outfit ? {...scene1, outfit: {...scene1.outfit, pieces: scene1.outfit.pieces.filter(p => !IN_HAND.has(p.id))}} : scene1
     const fig = troupe.make(cast, {top: L.kit ? skin.p : o.top ?? L.hex?.top ?? topOf(L)!, skin: o.skinTone ?? L.hex?.skin ?? SKIN_TONES[L.tone % SKIN_TONES.length], hair: L.grey && !o.child ? undefined : L.hex?.hair ?? (o.rank === 1 ? undefined : HAIR[(L.hair + 6 * (L.top % 2)) % HAIR.length]),
       pants: L.hex?.pants ?? pantsOf(L), height: (o.scale ?? L.size * 0.94 * kidK) * 1.87, child: o.child, scarf: scarfWith(worn, !!(o.scarf ?? L.scarf)), pack: o.pack, noBlob: o.noBlob, rank: o.rank ?? 2, drop: o.drop, face: o.face, idle: worn?.outfit?.idle === 'drum' ? 'drum' : o.idle, wear: {cap: (L.cap || !!o.cap) && !female, beard: L.beard && !female, glasses: o.glasses ?? ((o.rank ?? 2) >= 2 && h % 6 === 0), ...o.own}, ...worn}, o.rank === 3 ? nobody : classic)
     if (ask) outfits!.on(fig, {...ask, get age() { return o.years?.() ?? 30 }}, worn)
