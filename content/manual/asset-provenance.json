@@ -2519,6 +2519,7 @@
         "manifest.json",
         "tlv/tlv-*.glb",
         "tlv/jaffa-ottoman-sabil.glb",
+        "tlv/jaffa-ottoman-sabil-m.glb",
         "ath/ath-*.glb"
       ],
       "sourceUrl": "https://creativecommons.org/licenses/by/4.0/",
@@ -2540,7 +2541,8 @@
       "origin": "third-party-archive",
       "folder": "public/life/scans",
       "match": [
-        "tlv/jaffa-saray-square.glb"
+        "tlv/jaffa-saray-square.glb",
+        "tlv/jaffa-saray-square-m.glb"
       ],
       "sourceUrl": "https://arrival.space/old_jaffa",
       "sourceTitle": "Jaffa3 by scanthecity (Scan The City), arrival.space/old_jaffa: the space's collision mesh coloured from its Gaussian splat (scripts/life/scans/splat-mesh.py), used with the creator's public permission as stated by the owner on 19.12.2026; link to the permission post pending from the owner. Not CC-BY.",
@@ -2693,6 +2695,22 @@
         "atlas.webp",
         "athens.webp"
       ]
+    },
+    {
+      "key": "life-basis-helper",
+      "kind": "generated",
+      "origin": "free-licence",
+      "folder": "public/life/lib",
+      "match": [
+        "basis/*"
+      ],
+      "sourceUrl": "https://github.com/BinomialLLC/basis_universal",
+      "sourceTitle": "Basis Universal transcoder · Binomial LLC · Apache License 2.0 (as shipped with three.js r169)",
+      "treatment": [
+        "none"
+      ],
+      "confidence": 2,
+      "noteHe": "קוד עזר שפורש בטלפון תמונות ארוזות של LIFE. הועתק כמו שהוא מ-three.js; הרישיון המלא ב-LICENSE.txt לידו, ותמונת הניסיון try.ktx2 נוצרה כאן."
     },
     {
       "key": "life-studio-objects-beetle",

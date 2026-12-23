@@ -157,12 +157,14 @@ const loadPack = (lite: boolean) => { let p = PACKS.get(lite); if (!p) { p = LOA
 export function cityGround(m: THREE.MeshStandardMaterial, name: 'pave' | 'road', o: {lite: boolean; /** metres one step of the mesh's uv covers */ unit: number; /** or how often the picture repeats over the whole piece */ times?: [number, number]; tint?: string; keep: <T extends {dispose(): void}>(v: T) => T}) {
   const metres = name === 'pave' ? 4 : 8, tl = new THREE.TextureLoader()
   const t = (k: string, srgb: boolean) => { const x = o.keep(tl.load(`${DIR}${name}-${k}-${o.lite ? 'm' : 'd'}.webp`)); x.wrapS = x.wrapT = THREE.RepeatWrapping; x.anisotropy = 8; x.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; x.repeat.set(...(o.times ?? [o.unit / metres, o.unit / metres])); return x }
+  /* the baked tiles are wet-dark: the street's are pale concrete (its tint comes with its picture, never before it) */
+  const pale = () => { m.color.set(o.tint ?? '#ffffff'); if (name === 'road') m.color.multiplyScalar(o.lite ? 1.4 : 1.55); else { m.color.r *= 2.35; m.color.g *= 2.45; m.color.b *= 2.65 } }
   if (onPhone()) {
     // a phone's are packed for its card (look/packed.ts): they join the ground when they are there, and it is plain until then
-    const put = (k: 'map' | 'normalMap', n: string, srgb: boolean) => void packedPicture(`${DIR}${name}-${n}.ktx2`).then(x => { o.keep(x); x.wrapS = x.wrapT = THREE.RepeatWrapping; x.anisotropy = 8; x.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; x.repeat.set(...(o.times ?? [o.unit / metres, o.unit / metres])); m[k] = x; m.needsUpdate = true }, () => { if (typeof document === 'undefined') return; m[k] = t(n, srgb); m.needsUpdate = true })
+    const put = (k: 'map' | 'normalMap', n: string, srgb: boolean) => void packedPicture(`${DIR}${name}-${n}.ktx2`).then(x => { o.keep(x); x.wrapS = x.wrapT = THREE.RepeatWrapping; x.anisotropy = 8; x.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; x.repeat.set(...(o.times ?? [o.unit / metres, o.unit / metres])); m[k] = x; if (srgb) pale(); m.needsUpdate = true }, () => { if (typeof document === 'undefined') return; m[k] = t(n, srgb); if (srgb) pale(); m.needsUpdate = true })
     put('map', 'col', true); put('normalMap', 'nr', false)
-  } else { m.map = t('col', true); m.normalMap = t('nr', false) }
-  m.normalScale.setScalar(0.8); m.roughnessMap = null; m.color.set(o.tint ?? '#ffffff'); if (name === 'road') m.color.multiplyScalar(o.lite ? 1.4 : 1.55); else { m.color.r *= 2.35; m.color.g *= 2.45; m.color.b *= 2.65 } /* the baked tiles are wet-dark: the street's are pale concrete */ m.userData.cityGround = true
+  } else { m.map = t('col', true); m.normalMap = t('nr', false); pale() }
+  m.normalScale.setScalar(0.8); m.roughnessMap = null; m.userData.cityGround = true
   // the same four metres never look the same twice: a slow stain over the paving, read from the picture's own small sizes
   m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
     #ifdef USE_MAP

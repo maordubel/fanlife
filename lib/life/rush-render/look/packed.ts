@@ -3,13 +3,19 @@
  * A webp is unpacked to 4 bytes a pixel on the card, so a phone was held to 512 px. `scripts/life/studio/phone-pictures.mjs`
  * writes a phone's copy of a model (`<id>-m.glb`) whose pictures stay packed there: a 1024 with its mips weighs 0.7 MB, not 5.6.
  * One reader for the whole visit; its helper (Basis Universal, Apache 2.0) is fetched only by a device that reads such a file.
+ *
+ * The desk's files are what a phone falls back to, always: three's model reader hides a picture it could not unpack and hands
+ * over a grey model, and its picture reader keeps a helper that failed to arrive for the whole visit. So the helper is tried on
+ * a tiny picture before anything asks for it, and a model that lost its colour on the way is not taken.
  */
 import type * as THREE from 'three'
-import type {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
+import type {GLTF, GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 import {KTX2Loader} from 'three/examples/jsm/loaders/KTX2Loader.js'
+import {onPhone} from './diet'
 
 export const HELPER = '/life/lib/basis/'
-let READER: KTX2Loader | null = null
+const TRY_MS = 12_000
+type Reader = Pick<KTX2Loader, 'loadAsync' | 'dispose'>
 
 /** which packed forms this device's card reads, asked once on a drawing surface that is given straight back */
 function forms(): string[] {
@@ -17,19 +23,51 @@ function forms(): string[] {
   const gl = document.createElement('canvas').getContext('webgl2'); if (!gl) return []
   const all = gl.getSupportedExtensions() ?? []; gl.getExtension('WEBGL_lose_context')?.loseContext(); return all
 }
+let HAVE: string[] | null = null
+const fresh = (): Reader => { const have = HAVE ??= forms(); return new KTX2Loader().setTranscoderPath(HELPER).setWorkerLimit(2).detectSupport({extensions: {has: (n: string) => have.includes(n)}} as unknown as THREE.WebGLRenderer) }
+let MAKE: () => Reader = fresh, READER: Promise<Reader | null> | null = null, NO = 0
+/** test seam: a harness hands in its own reader (null puts the real one back) */
+export function setPackedReader(make: (() => Reader) | null) { MAKE = make ?? fresh; READER = null; NO = 0; LOOSE.clear() }
 
-function reader(): KTX2Loader {
+const within = <T>(p: Promise<T>, ms: number): Promise<T> => new Promise((ok, no) => { const t = setTimeout(() => no(new Error('no answer')), ms); p.then(v => { clearTimeout(t); ok(v) }, e => { clearTimeout(t); no(e) }) })
+/** the reader, once it has unpacked a tiny picture; null when this visit has none (the helper did not arrive twice, or no worker) */
+function reader(): Promise<Reader | null> {
   if (READER) return READER
-  const have = forms()
-  return READER = new KTX2Loader().setTranscoderPath(HELPER).setWorkerLimit(2).detectSupport({extensions: {has: (n: string) => have.includes(n)}} as unknown as THREE.WebGLRenderer)
+  const once = async (): Promise<Reader> => { const r = MAKE(); try { const t = await within(r.loadAsync(HELPER + 'try.ktx2'), TRY_MS); t.dispose(); return r } catch (e) { r.dispose(); throw e } }
+  const p = once().catch(once).catch(() => null); READER = p
+  // asked for again later in the visit, three times at most: a phone in a lift is not a phone without a helper
+  void p.then(r => { if (!r && ++NO < 3) setTimeout(() => { if (READER === p) READER = null }, 20_000) })
+  return p
 }
-/** a model reader that also reads packed pictures */
-export const readsPacked = (l: GLTFLoader): GLTFLoader => l.setKTX2Loader(reader())
+
+/** every picture the file names for a material is there */
+export function whole(g: Pick<GLTF, 'scene' | 'parser'>): boolean {
+  const named = (g.parser.json as {materials?: {name?: string; normalTexture?: unknown; pbrMetallicRoughness?: {baseColorTexture?: unknown; metallicRoughnessTexture?: unknown}}[]}).materials ?? []
+  let ok = true
+  g.scene.traverse(o => {
+    const mat = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | THREE.MeshStandardMaterial[] | undefined
+    for (const m of Array.isArray(mat) ? mat : mat ? [mat] : []) {
+      const i = g.parser.associations.get(m)?.materials, d = i === undefined ? undefined : named[i]
+      if (d && ((d.pbrMetallicRoughness?.baseColorTexture && !m.map) || (d.normalTexture && 'normalMap' in m && !m.normalMap) || (d.pbrMetallicRoughness?.metallicRoughnessTexture && 'roughnessMap' in m && !m.roughnessMap))) ok = false
+    }
+  })
+  return ok
+}
+
+/** a phone reads its own packed copy of a model (`-m`), and the desk's file if that one fails; a desk reads its own */
+export async function loadForDevice(l: GLTFLoader, url: string, phone = onPhone()): Promise<GLTF> {
+  const r = phone ? await reader() : null
+  if (r) {
+    try { const g = await l.setKTX2Loader(r as KTX2Loader).loadAsync(url.replace('.glb', '-m.glb')); if (whole(g)) return g } catch { /* the desk's file, below */ }
+  }
+  return l.loadAsync(url)
+}
+
 const LOOSE = new Map<string, Promise<THREE.Texture>>()
 /** a loose packed picture (it was turned when it was packed: `flipY` does nothing for one). Read once and held on the card
  *  once, however many surfaces ask: each gets its own texture over the same picture. One that failed is forgotten */
 export function packedPicture(url: string): Promise<THREE.Texture> {
   let p = LOOSE.get(url)
-  if (!p) { p = reader().loadAsync(url) as Promise<THREE.Texture>; LOOSE.set(url, p); p.catch(() => LOOSE.delete(url)) }
+  if (!p) { p = reader().then(r => { if (!r) throw new Error('no reader'); return r.loadAsync(url) as Promise<THREE.Texture> }); LOOSE.set(url, p); p.catch(() => LOOSE.delete(url)) }
   return p.then(t => t.clone())
 }

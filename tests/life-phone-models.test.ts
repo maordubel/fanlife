@@ -35,6 +35,21 @@ describe('LIFE · a phone holds its pictures packed', () => {
     for (const f of all) { const m = read(path.join(CAST, f.replace('.glb', '-m.glb'))); same(m.g, doc(path.join(CAST, f)), f); expect(m.pictures.reduce((n, p) => n + p.bytes, 0), f).toBeLessThan(5 * MB) }
     expect(Math.max(...read(path.join(CAST, 'look-hero-6-hi-m.glb')).pictures.map(p => p.w))).toBe(1024)
   }, 60_000)
+  it('every room piece, pet and scanned piece has one too', () => {
+    const all = ['props', 'pets', 'scans'].flatMap(d => (fs.readdirSync(path.join(ROOT, 'life', d), {recursive: true}) as string[]).map(f => path.join(ROOT, 'life', d, f))).filter(f => f.endsWith('.glb') && !f.endsWith('-m.glb')); expect(all.length).toBeGreaterThan(140)
+    for (const f of all) same(read(f.replace('.glb', '-m.glb')).g, doc(f), f)
+  }, 60_000)
+  it('the picture that tells paint from chrome and glass is packed in the fine form, everywhere', () => {
+    const all = ['assets/cast', 'studio', 'props', 'pets', 'scans'].flatMap(d => (fs.readdirSync(path.join(ROOT, 'life', d), {recursive: true}) as string[]).map(f => path.join(ROOT, 'life', d, f))).filter(f => f.endsWith('-m.glb'))
+    const rough: string[] = []
+    for (const f of all) {
+      const b = fs.readFileSync(f), n = b.readUInt32LE(12), g = JSON.parse(b.toString('utf8', 20, 20 + n)) as Gltf & {textures?: {extensions?: {KHR_texture_basisu?: {source: number}}}[]; materials?: {pbrMetallicRoughness?: {metallicRoughnessTexture?: {index: number}}}[]}
+      for (const m of g.materials ?? []) { const t = m.pbrMetallicRoughness?.metallicRoughnessTexture; if (!t) continue
+        const v = g.bufferViews[g.images![g.textures![t.index]!.extensions!.KHR_texture_basisu!.source]!.bufferView]!
+        if (b.readUInt32LE(28 + n + (v.byteOffset ?? 0) + 44) === 1) rough.push(path.basename(f)) }
+    }
+    expect(rough).toEqual([])
+  }, 60_000)
   it('what unpacks them is served beside them, and a packed picture is never drawn smaller', () => {
     for (const f of ['basis_transcoder.js', 'basis_transcoder.wasm']) expect(fs.readFileSync(ROOT + HELPER + f).equals(fs.readFileSync('node_modules/three/examples/jsm/libs/basis/' + f)), f).toBe(true)
     const t = new THREE.CompressedTexture([], 1024, 1024), sent: number[] = []; expect(sendCut(t, 512, new WeakSet(), () => sent.push(1))).toBe(false); expect(sent).toEqual([1])

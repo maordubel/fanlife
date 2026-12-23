@@ -54,13 +54,20 @@ function draw(img: CanvasImageSource, to: Sized, on: HTMLCanvasElement): boolean
   return true
 }
 
+/** a packed picture is made lighter by leaving its largest drawings out (the spare rung only: packed, a 512 weighs a third of a megabyte) */
+export function dropMips(t: THREE.CompressedTexture, most: number): boolean {
+  const all = t.mipmaps ?? []; let k = 0; while (k < all.length - 1 && Math.max(all[k]!.width, all[k]!.height) > most) k++
+  if (!k) return false
+  t.mipmaps = all.slice(k); t.image = {width: all[k]!.width, height: all[k]!.height} as never; return true
+}
+
 /**
  * Sends a texture to one renderer's card at a size this device can hold. The file's own picture stays the texture's source
  * (the browser drops its pixels by itself when memory is short); only the smaller drawing is sent. `whole`: pictures already
  * on this card at their own size, never swapped under it. True when it was made smaller.
  */
 export function sendCut(t: THREE.Texture, most: number, whole: WeakSet<object>, send: () => void): boolean {
-  if ((t as THREE.CompressedTexture).isCompressedTexture) { send(); return false }
+  if ((t as THREE.CompressedTexture).isCompressedTexture) { const cut = most > 0 && most <= 256 && dropMips(t as THREE.CompressedTexture, most * 2); send(); return cut }
   const cap = capFor(t, most)
   const src = t.source as {data: unknown}, img = src.data
   if (whole.has(src) || !cap) { send(); return false }
@@ -83,7 +90,7 @@ export function sendUnder(root: THREE.Object3D, cap: number, done: WeakSet<objec
         const t = v as THREE.Texture | null
         if (!t || !t.isTexture || done.has(t)) continue
         if (!t.source.data) { all = false; continue }
-        done.add(t); if (isLoaded(t.source.data)) sendCut(t, cap, whole, () => send(t))
+        done.add(t); if (isLoaded(t.source.data) || (t as THREE.CompressedTexture).isCompressedTexture) sendCut(t, cap, whole, () => send(t))
       }
       if (all) done.add(m) // one still waiting for its picture is looked at again
     }

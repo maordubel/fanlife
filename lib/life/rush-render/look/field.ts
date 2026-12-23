@@ -3,7 +3,7 @@ import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import {SHADOW_LAYER} from './kit'
 import {onPhone} from './diet'
-import {readsPacked} from './packed'
+import {loadForDevice} from './packed'
 
 /**
  * LIFE · the street's detailed things (cars, bicycles, bins, benches), each drawn at the detail its own distance earns.
@@ -22,7 +22,7 @@ export type FieldOptions = {lite: boolean; /** triangles the field may lay on th
 type Keep = <T extends {dispose(): void}>(x: T) => T
 
 let LOADER: GLTFLoader | null = null
-const loader = () => (LOADER ??= readsPacked(new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)))
+const loader = () => (LOADER ??= new GLTFLoader().setMeshoptDecoder(MeshoptDecoder))
 export type Raw = {lods: THREE.BufferGeometry[]; source: THREE.MeshStandardMaterial | null}
 const CACHE = new Map<string, Promise<Raw | null>>()
 type Load = (path: string, phone?: boolean) => Promise<Raw | null>
@@ -52,7 +52,7 @@ export const modelFile = (path: string, phone: boolean): string => `/life/studio
 async function fetchModel(path: string, phone = false): Promise<Raw | null> {
   if (typeof window === 'undefined') return null
   try {
-    const [a, b] = await Promise.all([loader().loadAsync(modelFile(path, phone)), loader().loadAsync(`/life/studio/${path}-lod1.glb`).catch(() => null)])
+    const [a, b] = await Promise.all([loadForDevice(loader(), modelFile(path, false), phone), loader().loadAsync(`/life/studio/${path}-lod1.glb`).catch(() => null)])
     const meshes: THREE.Mesh[] = []
     for (const g of [a, b]) { g?.scene.updateMatrixWorld(true); g?.scene.traverse(o => { if ((o as THREE.Mesh).isMesh) meshes.push(o as THREE.Mesh) }) }
     if (!meshes.length) return null

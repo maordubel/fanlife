@@ -16,11 +16,14 @@ const {encodeToKTX2} = await import(pathToFileURL(path.resolve(tools, 'node_modu
 const CACHE = path.resolve(tools, 'packed'); fs.mkdirSync(CACHE, {recursive: true}); fs.mkdirSync(OUT, {recursive: true})
 
 /** how a picture is packed, by what it is on the model: its longest side, and the fine form (uastc, 1 byte a pixel) or the small one (etc1s, half) */
-export function plan(use, material) {
+export function plan(use, material, file = '') {
+  // a room's piece is a hand's breadth on a phone: its folds are felt at 256
+  if (/\/(props|pets)\//.test(file) && use === 'normal') return {side: 256, fine: true}
   if (/teeth|tongue|lashes|brows/.test(material)) return {side: 128, fine: false}
   if (/eyes/.test(material)) return {side: 256, fine: true}
   if (use === 'normal') return {side: 512, fine: true}
-  if (use === 'orm') return {side: 512, fine: false}
+  // three measures in one picture (shade, sheen, metal): the small form runs them into one another, and chrome breaks into blocks
+  if (use === 'orm') return {side: /\/(props|pets)\//.test(file) ? 256 : 512, fine: true}
   if (/hair|beard|moustache/.test(material)) return {side: 512, fine: true}
   return {side: 1024, fine: false}
 }
@@ -50,7 +53,7 @@ async function phone(file) {
   const body = []; let size = 0; const put = d => { body.push(d); size += d.length }
   for (const {i, at} of spots) {
     const off = base + (at.byteOffset ?? 0); let d = b.subarray(off, off + at.byteLength)
-    if (views.has(i)) { const im = views.get(i), u = use.get(im) ?? {use: 'colour', material: ''}; d = await pack(d, plan(u.use, u.material), u.use === 'colour'); j.images[im].mimeType = 'image/ktx2' }
+    if (views.has(i)) { const im = views.get(i), u = use.get(im) ?? {use: 'orm', material: ''} /* a map of an extension: data, never colour */; d = await pack(d, plan(u.use, u.material, path.resolve(file)), u.use === 'colour'); j.images[im].mimeType = 'image/ktx2' }
     if (size % 8) put(Buffer.alloc(8 - size % 8)); at.byteOffset = size; at.byteLength = d.length; put(d)
   }
   if (size % 4) put(Buffer.alloc(4 - size % 4))

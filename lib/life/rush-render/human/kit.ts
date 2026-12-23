@@ -8,8 +8,8 @@ import * as THREE from 'three'
 import {batyaCurls} from './batyaCurls'
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js'
-import {markRelief, onPhone} from '../look/diet'
-import {readsPacked} from '../look/packed'
+import {markRelief} from '../look/diet'
+import {loadForDevice} from '../look/packed'
 import {EYE_LIFT, lift, shadeSkin, TEETH_LIFT} from './skin'
 
 export const CAST = ['boy', 'girl', 'teen', 'father', 'father_heavy', 'mother', 'mother_heavy', 'grandfather', 'grandmother'] as const
@@ -59,7 +59,7 @@ type Manifest = {assets: {id: string; bytes: number; height?: number; hipHeight?
   hi?: {ids?: string[]}}
 
 let LOADER: GLTFLoader | null = null
-const loader = () => (LOADER ??= readsPacked(new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)))
+const loader = () => (LOADER ??= new GLTFLoader().setMeshoptDecoder(MeshoptDecoder))
 let MANIFEST: Promise<Manifest> | null = null, MANIFEST_IN = false
 let CLIPS: Promise<ClipSet> | null = null, CLIPS_IN = false
 /** a fresh try of a file: three's FileLoader joins a pending request for the same URL, so a stalled download is only
@@ -238,8 +238,7 @@ function loadBody(id: CastId | LookAsset, lod: boolean, look?: LookRow, hi = fal
     const url = tried(ASSET_BASE + `cast/${id}${lod ? '-lod1' : hi ? '-hi' : ''}.glb`)
     // one retry: a dropped connection on a phone is not a failed kit
     // a phone reads its own copy, the same body with its pictures packed for the card; the desk's file if that one fails
-    const first = onPhone() ? url.replace('.glb', '-m.glb') : url
-    p = Promise.all([loader().loadAsync(first).catch(() => loader().loadAsync(url)), loadClips(), manifest()]).then(([g, cs, m]) => {
+    p = Promise.all([loadForDevice(loader(), url).catch(() => loader().loadAsync(url)), loadClips(), manifest()]).then(([g, cs, m]) => {
       const row = m.assets.find(a => a.id === id) ?? (look ? m.assets.find(a => a.id === (look.role === 'father' ? 'father' : look.age < 13 ? 'boy' : look.age < 19 ? 'teen' : look.role === 'mother' ? 'mother' : 'father')) : undefined)
       const hip = row?.hipHeight ?? 0.95, height = row?.height ?? 1.75, k = hip / cs.hip
       if (!lod && id === 'look-friend') mendFriend(g.scene)
