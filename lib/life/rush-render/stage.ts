@@ -2606,7 +2606,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     if (portraitQA) aimPortrait(portraitQA)
     // over his shoulder in the street, whatever stands within arm's reach of the lens (a post, a bike, an awning's edge) is not in the picture
     // an act has its own lens: the street's and the home's cuts would take him, the bus and the ball out of the picture
-    { let near = portraitQA ? portraitNear : shopLens ? 0.08 : level.hood && view.film ? view.film.cam.near ?? 0.05 : level.hood && view.arena ? 0.3 : level.hood && view.cam === 'chase' && !view.hood?.talk && !view.brief ? (homeRoom !== null ? Math.max(0.45, nearIn) : 1.6) : 0.05
+    { let near = portraitQA ? portraitNear : shopLens ? 0.08 : level.hood && view.film ? view.film.cam.near ?? 0.05 : level.hood && view.arena ? 0.3 : level.hood && view.cam === 'chase' && !view.hood?.talk && !view.brief ? (homeRoom !== null ? Math.max(0.45, nearIn) : wayK > 0.02 ? 0.25 /* the hall's ways in are 1.4 wide: a far near plane cut their walls open */ : 1.6) : 0.05
       // the flat's front wall between the lens and him (the hand-over at the door, a talk on the step): the near plane
       // stands just past the facade, so the lens films through it instead of filming its plaster
       const hmF = level.hood?.home
