@@ -177,6 +177,9 @@ function styleOf(h: Human): IdleStyle {
 }
 
 export const humanOf = (fig: THREE.Object3D | null | undefined): Human | null => (fig?.userData as {human?: Human} | undefined)?.human ?? null
+/** is a person's body drawn for him right now, his own or the far one? (whoever has neither is played by the instanced crowd: drawn
+ *  both ways, a wooden doll stood round every man at the gate, 23.12.2026) */
+export const isDrawn = (fig: THREE.Object3D): boolean => { const h = humanOf(fig); return !!h && ((h.skinned && !!h.model) || !!h.farOn) }
 /** is this figure drawn as a skinned person right now (and not the cheap stand-in)? */
 export const isSkinned = (fig: THREE.Object3D | null | undefined): boolean => { const h = humanOf(fig); return !!h && !!h.model && h.skinned }
 /** a point on a person, in the world: where a hand, a scarf or a camera should go. Null when he is not a skinned human. */

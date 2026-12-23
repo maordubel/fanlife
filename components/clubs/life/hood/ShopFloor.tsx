@@ -94,7 +94,11 @@ export function ShopFloor(p: ShopFloorProps) {
         if (got?.slot.id !== nearRef.current?.slot.id || got?.good.key !== nearRef.current?.good.key) { nearRef.current = got; setNear(got) } }
       const el = tag.current, t = nearRef.current
       if (el && t) { const low = t.slot.kind === 'hang' || t.slot.kind === 'dress' ? -0.34 : t.slot.kind === 'scarf' ? -0.4 : 0.16, a = st.project(t.slot.x, t.slot.y + low, t.slot.z), b = el.parentElement!.getBoundingClientRect(), ew = el.offsetWidth, eh = el.offsetHeight
-        const x = Math.max(10, Math.min(b.width - ew - 10, a.x + 18)), y = Math.max(b.height * 0.2, Math.min(b.height * 0.68 - eh, a.y - eh / 2)); el.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`; el.dataset.on = String(a.visible) }
+        const x = Math.max(10, Math.min(b.width - ew - 10, a.x + 18)); let y = Math.max(b.height * 0.2, Math.min(b.height * 0.68 - eh, a.y - eh / 2))
+        // the hand's button stands where his hand is: the tag goes over it, never across it
+        const use = document.querySelector('[data-life="hood-use"] > button')?.getBoundingClientRect(), ux = (use?.left ?? 0) - b.left, uy = (use?.top ?? 0) - b.top
+        if (use && ux < x + ew && ux + use.width > x && uy < y + eh + 8 && uy + use.height > y - 8) y = Math.max(b.height * 0.12, uy - eh - 10)
+        el.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`; el.dataset.on = String(a.visible) }
       // he has carried it there on his own feet
       const g = goingRef.current; if (g && id && !q.covered) { const to = goal(q.plans[id], g); if (Math.hypot(to.x - s.x, to.z - s.z) < 1.35) { setGoing(null); q.onWalk(null); send({t: g}) } }
     }

@@ -8,7 +8,7 @@
 import {describe, expect, it} from 'vitest'
 import {readFileSync} from 'node:fs'
 import * as THREE from 'three'
-import {bodyOrder, DOLL_TO, humanOf, NAMED_AFTER, NAMED_FURTHER} from '@/lib/life/rush-render/human/human'
+import {bodyOrder, DOLL_TO, humanOf, isDrawn, NAMED_AFTER, NAMED_FURTHER} from '@/lib/life/rush-render/human/human'
 import {footed} from '@/lib/life/rush-render/look/kitDress'
 import {FAR_BODY, FAR_BODY_H, farBodies, farBodyGeometry} from '@/lib/life/rush-render/human/farBody'
 import {SKIN_TIER} from '@/lib/life/rush-render/human/skinTier'
@@ -110,6 +110,8 @@ describe('a far person is the far body: one packed draw', () => {
     const far = figs.filter(f => f.position.distanceTo(eye) > DOLL_TO).length; expect(DOLL_TO).toBeLessThanOrEqual(3)
     expect(troupe.far.count).toBe(far)
     expect(troupe.count().far).toBe(far)
+    // whoever has a body of his own is not drawn a second time by the instanced crowd (a doll stood round every man at the gate)
+    expect(figs.filter(f => isDrawn(f)).length).toBe(far); expect(src('lib/life/rush-render/stage.ts')).toMatch(/return isDrawn\(f\)/)
     troupe.dispose()
   })
   it('on a phone a skinned body behind the lens is not drawn (its meshes are never frustum-culled by three)', () => {
