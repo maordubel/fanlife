@@ -12,7 +12,7 @@ import {crowdUp, heldShown, holdPose, showHeld, standSeen, surgeTick, SURGE0, ty
 import * as THREE from 'three'
 import {STAND_CAMERA} from '@/lib/life/hood/standRoute'
 import {attention} from '../hood/district/direction'
-import {BIKE, bikeScale, wheels} from './wheels'
+import {bikeScale, newPedals, pedal, wheels} from './wheels'
 import {EffectComposer} from 'three/examples/jsm/postprocessing/EffectComposer.js'
 import {RenderPass} from 'three/examples/jsm/postprocessing/RenderPass.js'
 import {UnrealBloomPass} from 'three/examples/jsm/postprocessing/UnrealBloomPass.js'
@@ -1218,11 +1218,12 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   const body0 = level.hood ? heroBody(o.heroAge ?? spec.age) : {cast: child ? 'boy' as const : age0 < 19 ? 'teen' as const : 'father' as const, height: child ? 1.42 : 1.76, child}
   const hero = troupe ? troupe.make(body0.cast, {leadFallback:leadFallback(age0), top: skin.p, height: body0.height, child, scarf: scarfOf, pack: 'pack' in body0 ? body0.pack : true, rank: 0, hero: true, reduced}, heroStandIn) : heroStandIn()
   let bicycle: THREE.Group | undefined, scooter: THREE.Group | undefined
-  // riding: the pedals' turn, the ground the wheels have rolled, the lean into a bend and how hard he pushes
+  // riding: the pedals (wheels.ts) and the lean into a bend
   let trauma = 0, shookAt = 0
-  let crank = 0, rolled = 0, lean = 0, lastHeading = 0, push = 0, rode = 0
+  const pedals = newPedals()
+  let lean = 0, lastHeading = 0
   const bikeSize = () => bikeScale(heroBody(heroAgeNow()).height)
-  const onBike = () => ({crank, size: bikeSize(), push})
+  const onBike = () => ({crank: pedals.crank, size: bikeSize(), push: pedals.push})
   let heroCast = body0.cast
   if (!heroCar) scene.add(hero)
   // the near crowd as people: whoever comes within a few steps gets a body of his own (the troupe draws the nearest it can afford)
@@ -1850,6 +1851,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     }
 
     ambNow = lifeDress ? lifeDress.update(sim, view.hood?.amb ?? null, t, dt, view.hood?.street ?? null) : null
+    pedal(pedals, sim.ride ? sim.speed : 0, dt) // (before he is posed: his feet and the pedals are the same moment's)
     const film = level.hood ? view.film ?? null : null
     const af = level.hood && !film ? view.arena ?? null : null
     arena?.update(af, dt, warmOn)
@@ -2468,12 +2470,6 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     troupe?.update(cam.position, talkDir ? talkFace?.fig ?? null : null, portraitQA ? undefined : {reach: lensReach(cam.near), minRank: view.film ? 2 : 1}, cam)
     if (bicycle) bicycle.visible=false
     hero.rotation.z = 0
-    // the pedals turn with the ground the wheels cover; slowing down he lets the bike roll, his feet level, and pedals again
-    // when he wants to go on. He pushes hardest as he sets off
-    if (sim.ride) { const up = dt > 0 ? (sim.speed - rode) / dt : 0; rode = sim.speed; rolled += dt * sim.speed
-      push += (Math.max(0, Math.min(1, up / 3)) - push) * Math.min(1, dt * 4)
-      if (sim.ride === 'bike') { const rolls = up < -1.2 || sim.speed < 0.15, a = ((crank % Math.PI) + Math.PI) % Math.PI
-        crank = rolls ? crank + (a < Math.PI / 2 ? -a : Math.PI - a) * Math.min(1, dt * 5) : (crank - dt * sim.speed / BIKE.gear * Math.PI * 2) % (Math.PI * 2) } }
     pets?.update({x: sim.x, z: sim.z, view: viewYaw()}, dt, sim.t)
     streetLife?.update(sim.t, {x: cam.position.x, z: cam.position.z})
     { let dh = sim.heading - lastHeading; dh = Math.atan2(Math.sin(dh), Math.cos(dh)); lastHeading = sim.heading
@@ -2486,7 +2482,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       vehicle.position.copy(hero.position); vehicle.position.y = stood.get(hero)?.y ?? 0
       vehicle.rotation.y=hero.rotation.y; vehicle.rotation.z = 0
       vehicle.scale.setScalar(sim.ride === 'bike' ? bikeSize() : heroAgeNow() < 13 ? .78 : 1)
-      ;(vehicle.userData.turn as ((c: number, d: number) => void) | undefined)?.(crank, rolled / vehicle.scale.x)
+      ;(vehicle.userData.turn as ((c: number, d: number) => void) | undefined)?.(pedals.crank, pedals.rolled / vehicle.scale.x)
       // he sits on it by himself (human.ts rideBike); the two lean into a turn as one, the way a rider's weight takes it
       if (sim.ride === 'bike') { hero.position.y = vehicle.position.y; vehicle.rotation.z = lean; hero.rotation.z = lean }
       if(sim.ride==='scooter') hero.position.y=(stood.get(hero)?.y ?? 0)+.15

@@ -21,6 +21,21 @@ export const BIKE = {
 /** the size of the bike for a rider of this height: a boy's bike is a small one, never a man's with short legs on it */
 export const bikeScale = (height: number): number => Math.max(0.62, Math.min(1.02, height / 1.78))
 
+/** the ride from frame to frame: the pedals' turn, the ground the wheels have rolled, how hard he pushes, his gathering or
+ *  losing of speed (m/s², smoothed: the sim steps 60 times a second whatever the screen does) and whether he lets it roll */
+export type Pedals = {crank: number; rolled: number; push: number; gain: number; was: number; rolls: boolean}
+export const newPedals = (): Pedals => ({crank: 0, rolled: 0, push: 0, gain: 0, was: 0, rolls: true})
+/** he pedals with the ground the wheels cover and pushes hardest as he sets off; losing speed he lets the bike roll with his
+ *  feet level, and pedals again only when the speed holds (the two lines apart, so his feet never tremble between them) */
+export function pedal(p: Pedals, speed: number, dt: number): void {
+  if (!(dt > 0)) return
+  p.gain += ((speed - p.was) / dt - p.gain) * Math.min(1, dt * 6); p.was = speed; p.rolled += dt * speed
+  p.push += (Math.max(0, Math.min(1, p.gain / 3)) - p.push) * Math.min(1, dt * 4)
+  if (speed < 0.15 || p.gain < -0.5) p.rolls = true; else if (p.gain > -0.2) p.rolls = false
+  const a = ((p.crank % Math.PI) + Math.PI) % Math.PI
+  p.crank = p.rolls ? p.crank + (a < Math.PI / 2 ? -a : Math.PI - a) * Math.min(1, dt * 5) : (p.crank - dt * speed / BIKE.gear * Math.PI * 2) % (Math.PI * 2)
+}
+
 type Ride = THREE.Group & {userData: {/** the pedals' turn (radians, the left crank up at a quarter) and the ground covered (metres) */ turn?: (crank: number, dist: number) => void}}
 
 export function wheels(scooter: boolean, frame: THREE.ColorRepresentation): Ride {

@@ -29,7 +29,7 @@ export const strutStart = (): Strut => ({held: 0})
 
 /** the casual walk's own pace, metres a second per metre of height, for each of his bodies: the library's walk goes 1.023
  *  m/s on its 0.9499 m hip; LIFE's boy stands on a hip of 0.506 of his height, the teen 0.519, the man 0.529 (the kit's
- *  manifest), A man of 1.78 m walks 1.04 m/s, a boy of seven 0.68 */
+ *  manifest). A man of 1.78 m walks 1.04 m/s, a boy of seven 0.68 */
 export const OWN_PACE: Record<'boy' | 'teen' | 'father', number> = {boy: 1.023 * 1.03 * 0.506 / 0.9499, teen: 1.023 * 1.03 * 0.519 / 0.9499, father: 1.023 * 1.03 * 0.529 / 0.9499}
 
 /** his walk as a share of the street's walking pace (`walk`, m/s; rush/sim.ts walkPace), for his body (age.ts heroBody) */

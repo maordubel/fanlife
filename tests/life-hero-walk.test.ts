@@ -2,7 +2,7 @@ import {describe, expect, it} from 'vitest'
 import {readFileSync} from 'node:fs'
 import * as THREE from 'three'
 import {FREE_EASE, forgetCarriage, GAIT_BONES, gaitBand, heroCarriage, heroGait, newBand, newGait, REDUCED, standInStrut, SWAGGER, type CarriageIn, type Carrier} from '@/lib/life/rush-render/human/heroGait'
-import {BIKE, bikeScale, wheels} from '@/lib/life/rush-render/wheels'
+import {BIKE, bikeScale, newPedals, pedal, wheels} from '@/lib/life/rush-render/wheels'
 import {heroMotion, motionFor} from '@/lib/life/rush-render/human/motion'
 import {heroBody} from '@/lib/life/rush-render/human/age'
 import {OWN_PACE, STRUT, strollShare, strutStart, strutStep} from '@/lib/life/hood/strut'
@@ -193,7 +193,7 @@ describe('LIFE · the player\'s walk (owner, 21.12.2026: more human, slower, sur
     for (const n of ['cmu_stride', 'cmu_run']) expect(clip(n).wrist, n).toBeLessThan(15)
   })
 
-  it('the bicycle fits its rider: his feet reach both pedals and his hands the grips at every age', () => {
+  it('the bicycle fits its rider: a leg to the lowest pedal at every age, drawn in few pieces, over the road', () => {
     for (const age of [6, 8, 12, 13, 18, 30]) {
       const b = heroBody(age), a = asset(b.cast), sc = Math.min(b.child ? 1.12 : 1.1, Math.max(b.child ? 0.62 : 0.9, b.height / a.height!)), k = bikeScale(b.height), leg = a.hipHeight! * sc
       // hip joint to the lowest pedal: an almost straight leg, never a stretched one
@@ -204,6 +204,16 @@ describe('LIFE · the player\'s walk (owner, 21.12.2026: more human, slower, sur
     let draws = 0; bike.traverse(o => { if ((o as THREE.Mesh).isMesh) draws++ })
     expect(draws).toBeLessThanOrEqual(12); expect(low()).toBeGreaterThan(-0.02)
     turn(Math.PI / 2, 3); bike.updateMatrixWorld(true); expect(low()).toBeGreaterThan(-0.02)
+  })
+
+  it('letting go of the stick he coasts, his feet level and still, whatever the screen\'s rate', () => {
+    for (const hz of [30, 50, 60, 90, 120, 144]) {
+      const p = newPedals(), dt = 1 / hz; let v = 0, left = 0, turns = 0, was = false, moved = 0
+      // (the speed as the stage sees it: the sim's own 60 steps a second; six seconds of riding, then the stick let go)
+      for (let i = 0; i < hz * 12; i++) { const t = i * dt; left += dt; while (left >= STEP - 1e-9) { left -= STEP; v = t < 6 ? Math.min(6.2, v + 3 * STEP) : Math.max(0, v - 0.9 * STEP) }
+        const c = p.crank; pedal(p, v, dt); if (i && p.rolls !== was) turns++; was = p.rolls; if (t > 8) moved += Math.abs(p.crank - c) }
+      expect(turns, `${hz} Hz`).toBe(2); expect(moved, `${hz} Hz`).toBeLessThan(0.02)
+    }
   })
 
   it('nothing is made per frame: the carriage writes into its own buffers', () => {
