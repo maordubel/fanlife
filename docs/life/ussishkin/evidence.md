@@ -63,7 +63,7 @@ bank is on the left (rule life-ussishkin-handedness; `tests/life-ussishkin-orien
 | Glass partition up S1's middle stair; the players' corner by E1 with its curtain and handrails | A 03:43-03:53, D 0:30 | VERIFIED | `s1_front()` |
 | Bench shelter, red frame, angled glass, white chairs | C 05:30 | VERIFIED | skin, match days |
 | E1's basket on red arms over a padded post; E2's on white arms off the column | A 03:39-03:41; A 01:37, 03:55 | VERIFIED | `baskets()`, traced separately |
-| Four-sided board over the centre, low on a match day and wound up when empty | B 00:00, C 12:30; A 01:37, D 0:28; owner 17.12 | VERIFIED (both heights) | `scoreboard.match / idle` |
+| Four-sided board over the centre, low on a match day and wound up when empty | B 00:00, C 20:30; A 01:37, D 0:28; owner 17.12 | VERIFIED (both heights) | `scoreboard.match / idle` |
 | Strings of little red and white shirts: S1's front, E2's end, under the pale bank's frame; S1's lower and slantwise on a match day | A 01:37, 03:28-03:31, D 0:28; B 00:00 | VERIFIED | `pennants`, `pennantMatch` |
 | Two long white cloths under the middle frame | D 0:28, B 00:00 | VERIFIED | `cloths` |
 
