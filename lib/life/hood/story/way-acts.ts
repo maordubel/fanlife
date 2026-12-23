@@ -13,6 +13,7 @@
 import type {Mission, StoryStep} from './types'
 import type {ActId} from './script/types'
 import {CHALLENGES} from './challenge/table'
+import {STOREROOM} from '../acts3d/sneak'
 import {actAfterSay} from './script'
 import {byOf, giverById} from './givers'
 import {actFits, actStage, placeOfAct, placeSet, type ActStage, type SetId} from '../acts/stage'
@@ -33,7 +34,7 @@ export const CHAPTER_ACTS: Readonly<Record<string, ActId | Readonly<Record<strin
   'first-away': {'pack-the-bag': 'pocket-check', 'the-crew': 'find-my-people', 'dads-blessing': 'dads-pace', 'start-the-song': 'terrace-echo'},
   'dads-hero': 'chalk-goal', 'too-dear': 'coin-count', 'the-end': 'tifo-mosaic', 'the-road': 'four-journeys', 'the-room': 'fanzine-deadline',
   'the-same-step': 'find-my-people', 'stand-through-it': 'terrace-echo', 'the-only-bus': {board: 'bus-fare', refuse: 'platform-run', 'another-way': 'platform-run'}, 'the-steps': 'lost-scarf',
-  'own-seat': 'ticket-desk', 'away-abroad': 'concourse-walk', 'the-drift': 'phone-call', 'their-banner': 'spot-the-shirt',
+  'own-seat': 'ticket-desk', 'away-abroad': 'concourse-walk', 'the-drift': 'phone-call', 'their-banner': {'the-storeroom': STOREROOM, 'the-decoy': 'chalk-goal', 'the-long-way': 'banner-crew'},
   'the-coach': 'three-yeses', 'the-vote': {'count-hands': 'who-was-there', 'the-leaflet': 'leaflet-ledger', 'the-speech': 'fanzine-deadline'}, 'the-far-job': 'keepsake-give', 'sunday-table': 'dads-pace', 'just-there': 'terrace-echo', 'the-promise': 'phone-call',
   'the-calendar': 'kit-detective', 'the-new-gate': 'concourse-walk', 'the-news': 'radio-dial', 'arms-up': 'cuff-roll',
   'their-first': 'four-sightlines', 'dads-last-away': 'dads-pace', 

@@ -9,7 +9,7 @@ const {NodeIO} = await im('@gltf-transform/core'), {ALL_EXTENSIONS} = await im('
 await MeshoptDecoder.ready; fs.mkdirSync(OUT, {recursive: true})
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.decoder': MeshoptDecoder}), A = 'public/life/assets'
 /** pose → the clip and the moment (0..1) of it */
-export const POSES = {stand: ['idle_2', .35], up: ['cheer', .55]}
+export const POSES = {stand: ['idle_2', .35], up: ['cheer', .55], w0: ['walk', 0], w1: ['walk', .25], w2: ['walk', .5], w3: ['walk', .75], /* on a saddle: the legs of one clip, the back and the arms of another (hands on the grips) */ ride: ['sit', .5, 'lean_on_rail', .5]}
 const BODIES = ['80s', '00s', '20s'].flatMap(e => ['man', 'teen', 'older'].map(b => `look-fan-${b}-${e}`)).concat('look-mother')
 const mul = (a, b) => { const o = Array(16).fill(0); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) for (let k = 0; k < 4; k++) o[c * 4 + r] += a[k * 4 + r] * b[c * 4 + k]; return o }
 const clips = await io.read(`${A}/clips/clips.glb`)
@@ -19,8 +19,9 @@ function sample(name, at) {
     const n = c.getTargetNode().getName(); (out.get(n) ?? out.set(n, {}).get(n))[c.getTargetPath()] = v.getElement(i, []) }
   return out
 }
-for (const body of BODIES) for (const [pose, [clip, at]] of Object.entries(POSES)) {
+for (const body of BODIES) for (const [pose, [clip, at, top, topAt]] of Object.entries(POSES)) {
   const doc = await io.read(`${A}/cast/${body}-lod1.glb`), root = doc.getRoot(), S = sample(clip, at)
+  if (top) for (const [n, v] of sample(top, topAt)) if (/arm|clavicle|hand|index|middle|ring|pinky|thumb/.test(n)) S.set(n, v)
   const hip = root.listNodes().find(n => n.getName() === 'pelvis'), h0 = hip.getTranslation(), clipHip = clips.getRoot().listNodes().find(n => n.getName() === 'pelvis')?.getTranslation()
   for (const n of root.listNodes()) { const p = S.get(n.getName()); if (!p) continue; if (p.rotation) n.setRotation(p.rotation) }
   const p = S.get('pelvis')?.translation; if (p && clipHip) { const k = Math.hypot(...h0) / Math.hypot(...clipHip); hip.setTranslation(p.map(v => v * k)) }

@@ -38,6 +38,7 @@ import {chapterOf, localOf, actAfterSay, LOCALS, BIO_MISSIONS, CARD_MISSIONS, PA
 import {ARCS} from '@/lib/life/hood/story/script/arcs'
 import {pathSceneOf} from '@/lib/life/hood/story/script/paths'
 import {ACTS} from '@/lib/life/hood/story/script/types'
+import {IN_WORLD} from '@/lib/life/hood/acts3d'
 import {challengeFor} from '@/lib/life/hood/story/challenge/table'
 import {wayAct} from '@/lib/life/hood/story/way-acts'
 import {GIVERS, byOf, giverKeys} from '@/lib/life/hood/story/givers'
@@ -253,7 +254,7 @@ export function buildLedger(): Ledger {
   const deadFlags = [...staticSets].filter(f => !readers.has(f) && !inCode(f) && !byTemplate(f) && !/^(story:how:|story:met:|story:done:|dr:|pres:|scene:)/.test(f)).sort()
 
   /* the acts */
-  const registered = new Set([...BUILTIN_ACTS, ...extraIds()])
+  const registered = new Set([...BUILTIN_ACTS, ...extraIds(), ...IN_WORLD])
   const actUse = new Map<string, Set<string>>()
   const useAct = (a: string, by: string) => { const s = actUse.get(a) ?? new Set(); s.add(by); actUse.set(a, s) }
   const actsOf = (m: Mission): string[] => {

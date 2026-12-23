@@ -7895,7 +7895,39 @@ Every remaining English line the story prints on this club, by family, with its 
 ### `story.act`
 
 - `story.act.again`: “Again”
+- `story.act.alley-run.cut.1`: “Not the main road”
+- `story.act.alley-run.cut.2`: “They go when you say”
+- `story.act.alley-run.cut.2.friend`: “He has no ticket”
+- `story.act.alley-run.cut.2.pyro`: “Don’t drop it”
+- `story.act.alley-run.detail`: “Close to him is a quiet step, far away is a run they can hear. Lift and he crouches. Tap the ground to throw a stone. In the dark, tap your friends to bring one over.”
+- `story.act.alley-run.how`: “Go dark to dark. Then call them over, one by one.”
+- `story.act.alley-run.story.all`: “All of it got there. In the morning it will be over your heads.”
+- `story.act.alley-run.story.friend-all`: “He’s in. He’ll tell it for years, and it gets longer every time.”
+- `story.act.alley-run.story.friend-none`: “He heard it from outside the wall. You sang louder for him.”
+- `story.act.alley-run.story.friend-some`: “He got in, after a long talk with a steward.”
+- `story.act.alley-run.story.none`: “You went home with empty hands. Nobody says it was you.”
+- `story.act.alley-run.story.pyro-all`: “Every box is where it should be. Nobody knows but you.”
+- `story.act.alley-run.story.pyro-none`: “You left the boxes and ran. Tomorrow you’ll sing instead.”
+- `story.act.alley-run.story.pyro-some`: “One box is still behind a bin. The other one is enough.”
+- `story.act.alley-run.story.some`: “Some of it stayed in the alley. The rest is enough to start.”
+- `story.act.alley-run.title`: “The back way”
+- `story.act.alley-run.title.friend`: “One without a ticket”
+- `story.act.alley-run.title.pyro`: “What’s in the boxes”
+- `story.act.alley-run.touch`: “Hold: he follows your finger.”
+- `story.act.alley-run.verb`: “Sneak”
 - `story.act.carry-on`: “Carry on”
+- `story.act.convoy-ride.cut.1`: “You set the pace”
+- `story.act.convoy-ride.cut.2`: “All of them”
+- `story.act.convoy-ride.cut.2.market`: “Hold on to something”
+- `story.act.convoy-ride.detail`: “Slide up and down for speed, sideways to steer. Tap for the horn. Pull away hard and the back of the convoy is lost; slow down, sound the horn, and it comes back.”
+- `story.act.convoy-ride.how`: “Slowly enough for the last one.”
+- `story.act.convoy-ride.story.all`: “Every one of them came in behind you. Nobody was left at a light.”
+- `story.act.convoy-ride.story.none`: “You got there first, and alone. That’s not a convoy.”
+- `story.act.convoy-ride.story.some`: “You brought most of them. The rest came by themselves, and said so.”
+- `story.act.convoy-ride.title`: “The convoy”
+- `story.act.convoy-ride.title.market`: “Through the market”
+- `story.act.convoy-ride.touch`: “Thumb up: faster. Down: slower.”
+- `story.act.convoy-ride.verb`: “Ride”
 - `story.act.cue.belongs`: “Tap where it belongs”
 - `story.act.cue.bus-cab`: “Seat fans and pay the driver”
 - `story.act.cue.bus-rival`: “Swipe up for the bus or wait”
@@ -7936,6 +7968,11 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.cue.echo-ready`: “Again”
 - `story.act.cue.echo-sweep`: “Up, and across all of them”
 - `story.act.cue.echo-turn`: “Drag up. They get up with you”
+- `story.act.cue.eve-both`: “Left, right, left, right”
+- `story.act.cue.eve-hold`: “Hold. Let go on three”
+- `story.act.cue.eve-hot`: “It’s hot. Use the other one”
+- `story.act.cue.eve-leave`: “Swipe down: to the van”
+- `story.act.cue.eve-rocket`: “Swipe up: a rocket”
 - `story.act.cue.fare`: “Paid [paid] of 2 · doors in [s] s”
 - `story.act.cue.football-ball`: “Ball [n] of [of] · aim where he is going”
 - `story.act.cue.football-last`: “Next goal wins · [n] in”
@@ -8013,6 +8050,11 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.cue.recall-look`: “Remember the symbols”
 - `story.act.cue.recall-match`: “Match a card to its old place”
 - `story.act.cue.recall-place`: “Tap the place you remember”
+- `story.act.cue.ride-gap`: “Watch the last ones”
+- `story.act.cue.ride-horn`: “Slow down and tap: horn”
+- `story.act.cue.ride-market`: “Gently. Remember the way”
+- `story.act.cue.ride-slow`: “Slow. Let him join”
+- `story.act.cue.ride-thumb`: “Slide up: faster”
 - `story.act.cue.rope-now`: “Pull! ↓”
 - `story.act.cue.rope-ring`: “Wait for the crew”
 - `story.act.cue.run`: “Hold to sprint · let go to breathe”
@@ -8028,6 +8070,16 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.cue.scarf-pull`: “Pull down to tie it ↓”
 - `story.act.cue.sight-other`: “Tap another fan to swap”
 - `story.act.cue.sight-swap`: “Swap fans · shortest in front”
+- `story.act.cue.sneak-call`: “Touch the one behind you”
+- `story.act.cue.sneak-doors`: “Touch a door”
+- `story.act.cue.sneak-freeze`: “Lift your finger!”
+- `story.act.cue.sneak-hold`: “Hold: he follows your finger”
+- `story.act.cue.sneak-loud`: “They can hear you”
+- `story.act.cue.sneak-open`: “Touch again, and in we go”
+- `story.act.cue.sneak-side`: “Swipe aside”
+- `story.act.cue.sneak-take`: “Don’t move…”
+- `story.act.cue.sneak-throw`: “Tap the ground to throw a stone”
+- `story.act.cue.sneak-under`: “Swipe down, under it!”
 - `story.act.cue.swap-check`: “Check the back · ← return / take →”
 - `story.act.cue.swap-paste`: “Straighten the sticker, then release”
 - `story.act.cue.tifo`: “Copy the plan · [n] left”
@@ -8040,8 +8092,25 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.cue.trial-right`: “Cut right →”
 - `story.act.cue.trial-sign`: “Trace the signature line”
 - `story.act.cue.trial-tackle`: “Tap when the ball is loose”
+- `story.act.cue.walk-clap`: “Tap with the drum”
+- `story.act.cue.walk-good`: “That’s it”
+- `story.act.cue.walk-hush`: “Hold a finger down: hush”
+- `story.act.cue.walk-light`: “Swipe up: light it”
+- `story.act.cue.walk-slower`: “Slower. They can’t keep up”
+- `story.act.cue.walk-stop`: “Red. No drum”
+- `story.act.cue.walk-tap`: “Tap: they walk”
 - `story.act.cue.zine-again`: “Tap the same line again to cut”
 - `story.act.cue.zine-cut`: “Cut [n] · keep the source”
+- `story.act.derby-eve.cut.1`: “They are all asleep”
+- `story.act.derby-eve.cut.2`: “Not for long”
+- `story.act.derby-eve.detail`: “Hold, count in your head, lift at three. Then left and right by turns; one alone gets hot. Swipe up for a rocket. Swipe down and everybody is in the van.”
+- `story.act.derby-eve.how`: “Start on time. Wake them all. Be gone before the blue light.”
+- `story.act.derby-eve.story.asleep`: “A few lights, one shoe out of a window. You laughed all the way home.”
+- `story.act.derby-eve.story.awake`: “The whole hotel was at the window. Tomorrow it still starts nil-nil.”
+- `story.act.derby-eve.story.caught`: “You stayed one minute too long. They kept the drum until morning.”
+- `story.act.derby-eve.title`: “Three in the morning”
+- `story.act.derby-eve.touch`: “Left: drum. Right: horn.”
+- `story.act.derby-eve.verb`: “Wake”
 - `story.act.done`: “Done”
 - `story.act.drawer.thing.badge`: “a little enamel badge”
 - `story.act.drawer.thing.pennant`: “a faded pennant”
@@ -8058,6 +8127,18 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.gate-flare.touch`: “Touch a place on you. Swipe to turn around.”
 - `story.act.gate-flare.verb`: “Hide”
 - `story.act.leave`: “Leave”
+- `story.act.march-walk.cut.1`: “One drum”
+- `story.act.march-walk.cut.2`: “One street”
+- `story.act.march-walk.cut.2.dad`: “Everybody is so tall”
+- `story.act.march-walk.detail`: “Slow and steady keeps them together and brings people out. Stop at a red light. Past the hospital, hold your finger down: your hand goes up and they go quiet.”
+- `story.act.march-walk.how`: “You are the drum. They walk as you beat.”
+- `story.act.march-walk.story.full`: “You turned round at the gate and could not see the end of it.”
+- `story.act.march-walk.story.none`: “They never got there together. The drum was very lonely.”
+- `story.act.march-walk.story.some`: “Not the whole street. The ones who came are standing next to you.”
+- `story.act.march-walk.title`: “The walk up”
+- `story.act.march-walk.title.dad`: “Dad’s hand”
+- `story.act.march-walk.touch`: “Tap a slow walking beat.”
+- `story.act.march-walk.verb`: “Drum”
 - `story.act.react.clean.0`: “[who]: “Not a thing wrong. I’ll remember that.””
 - `story.act.react.clean.1`: “[who]: “Now that’s how it’s done.””
 - `story.act.react.clean.2`: “[who]: “Who taught you that? Not me.””
@@ -8123,23 +8204,47 @@ Every remaining English line the story prints on this club, by family, with its 
 ### `story.act3d`
 
 - `story.act3d.call.alley`: “Shortcut!”
+- `story.act3d.call.arrived`: “All here!”
+- `story.act3d.call.awake`: “All awake!”
 - `story.act3d.call.beaten`: “He scored”
 - `story.act3d.call.caught`: “Caught!”
+- `story.act3d.call.cut`: “Cut in two!”
+- `story.act3d.call.deadend`: “Dead end”
+- `story.act3d.call.door`: “That’s the one”
+- `story.act3d.call.dropped`: “Dropped it!”
 - `story.act3d.call.early`: “Hold them longer”
+- `story.act3d.call.early3`: “Too soon!”
+- `story.act3d.call.empty`: “Nothing”
+- `story.act3d.call.fire`: “Light it!”
+- `story.act3d.call.gate`: “The gate!”
 - `story.act3d.call.goal`: “Goal!”
+- `story.act3d.call.gone`: “Gone!”
+- `story.act3d.call.got`: “Got it. Out!”
+- `story.act3d.call.green`: “Green!”
 - `story.act3d.call.hit`: “Got it!”
+- `story.act3d.call.home`: “All through!”
 - `story.act3d.call.in`: “In!”
 - `story.act3d.call.keep`: “Saved!”
+- `story.act3d.call.late`: “Too late”
+- `story.act3d.call.late3`: “Late!”
+- `story.act3d.call.lost`: “One’s gone!”
 - `story.act3d.call.loud`: “Louder!”
 - `story.act3d.call.made`: “On the bus!”
 - `story.act3d.call.miss`: “Missed”
 - `story.act3d.call.mixed`: “Again”
 - `story.act3d.call.pass`: “Found him!”
+- `story.act3d.call.police`: “Too long!”
 - `story.act3d.call.post`: “Off the bin”
+- `story.act3d.call.quiet`: “Now sing!”
+- `story.act3d.call.right`: “That way!”
 - `story.act3d.call.saved`: “Saved”
+- `story.act3d.call.seen`: “Seen!”
+- `story.act3d.call.three`: “Now!”
 - `story.act3d.call.trip`: “Tripped!”
 - `story.act3d.call.up`: “It’s up!”
 - `story.act3d.call.with`: “Together!”
+- `story.act3d.call.woke`: “Shhh!”
+- `story.act3d.call.wrongdoor`: “Wrong door”
 - `story.act3d.carry.goal.done`: “Crates down”
 - `story.act3d.carry.goal.hold`: “Hold to walk”
 - `story.act3d.carry.goal.lean`: “It’s leaning — slide under it”
@@ -8155,13 +8260,40 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.chant.goal.raise`: “Raise them”
 - `story.act3d.chant.goal.rest`: “Louder…”
 - `story.act3d.chant.hint`: “Your finger is your arms.”
+- `story.act3d.convoy.ctl.brake`: “Slower”
+- `story.act3d.convoy.ctl.gas`: “Faster”
+- `story.act3d.convoy.ctl.horn`: “Horn”
+- `story.act3d.convoy.goal.market`: “Get through without losing one”
+- `story.act3d.convoy.goal.parade`: “Bring them all to the gate”
+- `story.act3d.convoy.hint`: “Slow down, then the horn. They come back.”
+- `story.act3d.convoy.say.back`: “There they are! Wait for them!”
+- `story.act3d.convoy.say.bottles.left`: “At the bottles, left.”
+- `story.act3d.convoy.say.bottles.right`: “At the bottles, right.”
+- `story.act3d.convoy.say.first`: “Slowly. My cousin rides like a grandmother.”
+- `story.act3d.convoy.say.fruit.left`: “At the fruit, left.”
+- `story.act3d.convoy.say.fruit.right`: “At the fruit, right.”
+- `story.act3d.convoy.say.join0`: “Another one! Make room!”
+- `story.act3d.convoy.say.join1`: “He brought a flag. Good man.”
+- `story.act3d.convoy.say.join2`: “Is that your barber?”
+- `story.act3d.convoy.say.tyres.left`: “At the tyres, left.”
+- `story.act3d.convoy.say.tyres.right`: “At the tyres, right.”
+- `story.act3d.do.alley-run`: “Bring them through, and what they carry”
+- `story.act3d.do.alley-run.friend`: “Get him in without a ticket”
+- `story.act3d.do.alley-run.pyro`: “Two boxes, two torches”
 - `story.act3d.do.banner-crew`: “Raise it over the whole end”
+- `story.act3d.do.convoy-ride`: “Get there with all of them”
+- `story.act3d.do.convoy-ride.market`: “Remember the way he told you”
+- `story.act3d.do.derby-eve`: “Wake the hotel, and be gone”
 - `story.act3d.do.first-touch`: “Draw the pass in front of his run”
 - `story.act3d.do.four-journeys`: “Run. Catch the bus before it goes”
 - `story.act3d.do.gate-flare`: “Get one flare past the gate”
 - `story.act3d.do.last-bus`: “Run. Catch the bus before it goes”
+- `story.act3d.do.march-walk`: “Bring the street to the gate”
+- `story.act3d.do.march-walk.dad`: “Clap with the drum”
 - `story.act3d.do.penalty-wall`: “Draw the ball to the lit squares”
+- `story.act3d.do.raid-slip`: “Get past the torch”
 - `story.act3d.do.shirt-rescue`: “Carry the crates without dropping one”
+- `story.act3d.do.storeroom-raid`: “Take their banner without a sound”
 - `story.act3d.do.street-football`: “Beat your mate, bins for posts”
 - `story.act3d.do.terrace-echo`: “Start it in your row, and bring the end with you”
 - `story.act3d.do.tile-flick`: “Stop the ball on the chalk”
@@ -8191,13 +8323,24 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.frisk.say.sole`: “In the shoe? You’ll limp all night.”
 - `story.act3d.how.carry`: “Hold to walk. Slide to steady the stack”
 - `story.act3d.how.chant`: “Drag up. Hold. Let go”
+- `story.act3d.how.convoy.market`: “He says the way once. Ride gently”
+- `story.act3d.how.convoy.parade`: “Your thumb is the throttle”
 - `story.act3d.how.frisk`: “Pick where to hide it”
 - `story.act3d.how.kick.goal`: “Draw the ball’s way round him”
 - `story.act3d.how.kick.kerb`: “Swipe up: the speed is how far it rolls”
 - `story.act3d.how.kick.pass`: “Draw the pass ahead of the runner”
 - `story.act3d.how.kick.wall`: “Draw a line from the ball to a lit square”
+- `story.act3d.how.march.crew`: “Tap a slow, steady beat”
+- `story.act3d.how.march.dad`: “Clap when the drum does”
+- `story.act3d.how.march.fire`: “Slow beat. One light, near the gate”
 - `story.act3d.how.rope`: “Pull down when the crew pulls”
 - `story.act3d.how.run`: “Hold to sprint. Swipe to dodge, up to hop”
+- `story.act3d.how.sneak.friend`: “One friend. No ticket”
+- `story.act3d.how.sneak.gear`: “Three friends, a banner and paint”
+- `story.act3d.how.sneak.pyro`: “Two friends, two boxes, two torches”
+- `story.act3d.how.sneak.raid`: “Which door? Then in and out”
+- `story.act3d.how.sneak.slip`: “Near is quiet, far is loud”
+- `story.act3d.how.wake`: “Lift at three. Then both thumbs”
 - `story.act3d.kick.goal.dive`: “His turn. Watch his eyes”
 - `story.act3d.kick.goal.goal`: “Score past him”
 - `story.act3d.kick.goal.goal.late`: “He’s quicker now. Bend it”
@@ -8223,6 +8366,22 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.kick.say.saved`: “Mine!”
 - `story.act3d.kick.say.three`: “Fine. Fine! That was good.”
 - `story.act3d.kick.say.you-saved`: “No way! All right, take one more.”
+- `story.act3d.march.ctl.beat`: “Beat”
+- `story.act3d.march.ctl.hush`: “Hand up”
+- `story.act3d.march.ctl.light`: “Light it”
+- `story.act3d.march.goal.dad`: “Clap with the drum”
+- `story.act3d.march.goal.fire`: “Light it when the gate is near”
+- `story.act3d.march.goal.hush`: “Hospital. Hold your hand up”
+- `story.act3d.march.goal.red`: “Red light. Stop the drum”
+- `story.act3d.march.goal.walk`: “A slow, steady beat”
+- `story.act3d.march.hint`: “Faster is not louder.”
+- `story.act3d.march.hint.dad`: “Listen first. Then clap.”
+- `story.act3d.march.say.dad`: “Hold my hand. Clap with everybody.”
+- `story.act3d.march.say.first`: “They walk like you drum. Don’t rush.”
+- `story.act3d.march.say.hush`: “The hospital. Quiet now.”
+- `story.act3d.march.say.more0`: “Look behind you. No, look!”
+- `story.act3d.march.say.more1`: “The whole building came down!”
+- `story.act3d.march.say.red`: “It’s red. Let them cross.”
 - `story.act3d.rope.ctl.pull`: “Pull”
 - `story.act3d.rope.goal.crooked`: “Crooked — pull on time to level it”
 - `story.act3d.rope.goal.pull`: “Heave on the call”
@@ -8248,12 +8407,39 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.run.say.with`: “Together, then. Come on!”
 - `story.act3d.score.carry`: “crates”
 - `story.act3d.score.chant`: “songs in a row”
+- `story.act3d.score.convoy`: “riders”
 - `story.act3d.score.frisk`: “Calm”
 - `story.act3d.score.kick`: “hits”
+- `story.act3d.score.march`: “people”
 - `story.act3d.score.rope`: “in time”
 - `story.act3d.score.run`: “metres”
+- `story.act3d.score.sneak`: “through”
+- `story.act3d.score.wake`: “windows”
+- `story.act3d.sneak.ctl.go`: “Now”
+- `story.act3d.sneak.ctl.throw`: “Throw”
+- `story.act3d.sneak.ctl.walk`: “Walk”
+- `story.act3d.sneak.goal.back`: “Back to the door”
+- `story.act3d.sneak.goal.call`: “Call them over”
+- `story.act3d.sneak.goal.chase`: “Run!”
+- `story.act3d.sneak.goal.doors`: “Which door is theirs?”
+- `story.act3d.sneak.goal.go`: “To the next dark place”
+- `story.act3d.sneak.goal.take`: “Take it. Stand still over it”
+- `story.act3d.sneak.hint`: “He always walks the same round. Watch it once.”
+- `story.act3d.sneak.say.bowl`: “Somebody feeds a cat here.”
+- `story.act3d.sneak.say.cloth`: “A thread, caught in the hinge.”
+- `story.act3d.sneak.say.first`: “You first. We come when you say.”
+- `story.act3d.sneak.say.flour`: “Flour. It’s the baker’s.”
+- `story.act3d.sneak.say.friend`: “I’m in! Which way is our row?”
+- `story.act3d.sneak.say.gear`: “It’s all here. All of it!”
+- `story.act3d.sneak.say.none`: “Nothing here. Nothing at all.”
+- `story.act3d.sneak.say.oi`: “Oi! Put that down!”
+- `story.act3d.sneak.say.open`: “One of these three. Look closely.”
+- `story.act3d.sneak.say.paint`: “White paint. Still wet.”
+- `story.act3d.sneak.say.pyro`: “Put it down slowly. Slowly!”
 - `story.act3d.stat.carry`: “[n] of [of] crates at the stall”
 - `story.act3d.stat.chant`: “[n] of [of] songs, the whole end”
+- `story.act3d.stat.convoy`: “[n] of [of] at the gate together”
+- `story.act3d.stat.convoy.alone`: “You arrived alone”
 - `story.act3d.stat.frisk.calm`: “Not a drop of sweat”
 - `story.act3d.stat.frisk.caught`: “Stopped at the gate”
 - `story.act3d.stat.frisk.nervy`: “In, with your heart in your mouth”
@@ -8261,17 +8447,32 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.stat.kick.kerb`: “[n] stopped on the chalk”
 - `story.act3d.stat.kick.pass`: “[n] passes found”
 - `story.act3d.stat.kick.wall`: “[n] squares hit · best run [best]”
+- `story.act3d.stat.march`: “[n] people at the gate”
+- `story.act3d.stat.march.dad`: “[n] claps with the drum”
 - `story.act3d.stat.rope`: “[n] pulls on the call · [off] off it”
 - `story.act3d.stat.run.both`: “Both of you on, [n] s to spare”
 - `story.act3d.stat.run.made`: “On with [n] s to spare”
 - `story.act3d.stat.run.short`: “[n] m short”
 - `story.act3d.stat.run.walk`: “[n] m short, together”
+- `story.act3d.stat.sneak.empty`: “Empty hands”
+- `story.act3d.stat.sneak.friend`: “He’s in”
+- `story.act3d.stat.sneak.gear`: “[n] of [of] pieces arrived”
+- `story.act3d.stat.sneak.pyro`: “[n] of [of] boxes arrived”
+- `story.act3d.stat.sneak.raid.chased`: “Out, with them behind you”
+- `story.act3d.stat.sneak.raid.quiet`: “In and out, not a sound”
+- `story.act3d.stat.sneak.slip`: “Past the torch”
+- `story.act3d.stat.wake`: “[n] of [of] windows awake”
+- `story.act3d.stat.wake.caught`: “One minute too long”
 - `story.act3d.tap.carry`: “Steady it”
 - `story.act3d.tap.chant`: “Raise a part”
+- `story.act3d.tap.convoy`: “Let your mate set the pace”
 - `story.act3d.tap.frisk`: “Let your mate choose”
 - `story.act3d.tap.kick`: “Kick it for me”
+- `story.act3d.tap.march`: “Let your mate drum”
 - `story.act3d.tap.rope`: “Pull”
 - `story.act3d.tap.run`: “Run for me”
+- `story.act3d.tap.sneak`: “Follow your mate”
+- `story.act3d.tap.wake`: “Let the others do it”
 - `story.act3d.title.run`: “Run for the bus”
 - `story.act3d.ui.again`: “Go again”
 - `story.act3d.ui.carry-on`: “Carry on”
@@ -8283,6 +8484,19 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.ui.stars`: “[n] of 3 stars”
 - `story.act3d.ui.streak`: “in a row”
 - `story.act3d.ui.time`: “Time”
+- `story.act3d.wake.ctl.drum`: “Drum”
+- `story.act3d.wake.ctl.horn`: “Horn”
+- `story.act3d.wake.ctl.leave`: “Into the van”
+- `story.act3d.wake.ctl.rocket`: “Rocket”
+- `story.act3d.wake.ctl.start`: “Now”
+- `story.act3d.wake.goal.count`: “Lift at three o’clock”
+- `story.act3d.wake.goal.leave`: “Blue light. Go when you dare”
+- `story.act3d.wake.goal.noise`: “Every window”
+- `story.act3d.wake.hint`: “Drum, horn, drum, horn.”
+- `story.act3d.wake.say.blue`: “Blue light. Blue light!”
+- `story.act3d.wake.say.count`: “Three exactly. Not before.”
+- `story.act3d.wake.say.granny`: “Louder! My husband is deaf!”
+- `story.act3d.wake.say.head`: “Now count in your head.”
 
 ### `story.active`
 
@@ -8360,6 +8574,10 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.call.load.no`: “Too heavy for me”
 - `story.call.load.yes`: “Load me up”
 - `story.call.not-asked`: “Nobody turns to you this time. They already have somebody.”
+- `story.call.raid.ask`: “Three doors. One is theirs. You and me?”
+- `story.call.raid.left`: “He goes alone and comes back with nothing. The lock was bigger than he said.”
+- `story.call.raid.no`: “Leave it where it is”
+- `story.call.raid.yes`: “In and out”
 - `story.call.record.ask`: “Somebody has to stay with this one. Is it you?”
 - `story.call.record.left`: “You let it pass. Years later you will ask who kept it.”
 - `story.call.record.no`: “Somebody else”
@@ -9111,6 +9329,12 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.mem.small-shirt.old`: “Your old shirt, on its second first match.”
 - `story.mem.tickets.their-way`: “They still go in their way. They say you showed them.”
 - `story.mem.tickets.your-gate`: “They still go in your gate. They say it’s the lucky one.”
+- `story.mem.ultra.convoy`: “At a red light a man on an old scooter honks twice. He was the last one in your line.”
+- `story.mem.ultra.eve`: “Somebody at the gate swears the whole hotel was awake that night. You say nothing.”
+- `story.mem.ultra.friend`: “The one you got in without a ticket has a season card now. He buys the coffee.”
+- `story.mem.ultra.gear`: “The cloth you carried through the alley is patched now. It still goes up.”
+- `story.mem.ultra.raid.chased`: “That alley got a new shutter. You know exactly why.”
+- `story.mem.ultra.raid.quiet`: “They still argue about who left the storeroom open. Nobody did.”
 
 ### `story.midweek`
 

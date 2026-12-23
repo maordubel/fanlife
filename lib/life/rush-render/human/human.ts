@@ -69,7 +69,7 @@ export type HumanOptions = {
   reduced?: boolean
 }
 type Act = {a: THREE.AnimationAction; w: number; want: number; once: boolean; manual: boolean; dur: number; on: boolean}
-type Live = {sp: number; ph: number; yaw: number; yr: number; hy: number; hx: number; sx: number; sy: number; sac: number; blink: number; seed: number; fresh: boolean
+type Live = {sp: number; ph: number; yaw: number; yr: number; hy: number; hx: number; sx: number; sy: number; sac: number; blink: number; seed: number; fresh: boolean; seated?: boolean
   bend: number; ikR: number; ikL: number; gName: string; gT: number; face: Float32Array; kick: number
   /** his own way of standing (bodyLanguage.ts idleStyle), made once per body from a stable seed */
   style?: IdleStyle; styleCast?: string}
@@ -968,11 +968,12 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   // a hand with nothing to do is never a flat fan: the fingers rest curled (about three parts relaxed to one part of the
   // clip's own straight fingers) and close and open a little, slowly, as hands at rest do (`RELAX_W`, `GRIP_W`)
   else { const r = relaxHands(t, S.seed); if (a.clip('hand_relaxed', 'arms')) want(h, 'hand_relaxed', 'arms', r.relax); if (a.clip('hand_fist', 'arms')) want(h, 'hand_fist', 'arms', st.cycle ? 14 : r.grip + RUN_GRIP * Math.max(run * moving, st.grip ?? 0)) }
-  const rate = ez(5.5)
+  // (somebody who was already sitting when the picture opened sits from its first frame: nothing is blended in)
+  const rate = st.seated && !S.seated ? 1 : ez(5.5); S.seated = !!st.seated
   for (const A of h.acts.values()) {
     A.w += (A.want - A.w) * rate
     if (A.w < 0.004 && A.want === 0) { if (A.on) { A.a.stop(); A.on = false } A.w = 0; continue }
-    if (!A.on) { A.on = true; A.a.reset(); A.a.play(); if (A.once && S.fresh) A.a.time = A.dur; else if (!A.once && !A.manual) { A.a.time = (S.seed * 0.37 + phase0 * A.dur) % A.dur; A.a.timeScale = pace } }
+    if (!A.on) { A.on = true; A.a.reset(); A.a.play(); if (A.once && (S.fresh || st.seated)) A.a.time = A.dur; else if (!A.once && !A.manual) { A.a.time = (S.seed * 0.37 + phase0 * A.dur) % A.dur; A.a.timeScale = pace } }
     if (A.manual) { A.a.timeScale = 0; A.a.time = S.ph * A.dur }
     A.a.setEffectiveWeight(A.w)
   }

@@ -224,10 +224,10 @@ describe('acts3d · the rope and the chant', () => {
 
 describe('acts3d · the door the host uses', () => {
   it('every physical act is in the world; every act writes exactly the card version\'s flag keys', () => {
-    expect([...IN_WORLD].sort()).toEqual(['banner-crew', 'first-touch', 'four-journeys', 'gate-flare', 'last-bus', 'penalty-wall', 'shirt-rescue', 'street-football', 'terrace-echo', 'tile-flick'])
+    expect([...IN_WORLD].sort()).toEqual(['alley-run', 'banner-crew', 'convoy-ride', 'derby-eve', 'first-touch', 'four-journeys', 'gate-flare', 'last-bus', 'march-walk', 'penalty-wall', 'raid-slip', 'shirt-rescue', 'storeroom-raid', 'street-football', 'terrace-echo', 'tile-flick'])
     expect(isInWorld('radio-dial')).toBe(false)
-    // (the flare at the gate was born in the world: it has no card version to agree with, `life-gate-flare.test.ts`)
-    for (const id of IN_WORLD.filter(x => def3d(x).kind !== 'frisk')) {
+    // (the flare and the end's big nights were born in the world: no card version to agree with, `life-gate-flare`, `life-ultras`)
+    for (const id of IN_WORLD.filter(x => !['frisk', 'convoy', 'march', 'wake'].includes(def3d(x).kind) && !['alley-run', 'storeroom-raid'].includes(x))) {
       const a = newAct3d(id, {seed: 21}), d = def3d(id)
       run(a, 60, 1 / 30, i => { if (i % 15 === 0) d.tap(a) })
       expect(a.done).toBe(true)
