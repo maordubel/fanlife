@@ -1,5 +1,5 @@
 import * as T from 'three'
-import {aisleRows, bankSpan, bowlToWorld, e2Inside, e2Outside, fromLip, HALL, HALL_FIXTURES, HALL_SHELL, hallCentre, rowDepth, rowHeight, SEAT, SEAT_VIEW, seatBowl, standTop, stepAt, type BowlStand, type HallPlan} from '../../hood/places/hall'
+import {aisleRows, bankSpan, bowlToWorld, e2Inside, e2Outside, fromLip, HALL, HALL_ARROW, HALL_FIXTURES, HALL_SHELL, hallCentre, rowDepth, rowHeight, SEAT, SEAT_VIEW, seatBowl, standTop, stepAt, type BowlStand, type HallPlan} from '../../hood/places/hall'
 import {hallSeats, type HallSeat, type SeatPaint} from '../../hood/places/hallSeats'
 import {hallMood, type HallFrame, type HallShot} from '../../hood/places/hallStory'
 import {banner, cloth, courtBoard, printFloor, type HallKit} from './hallPrint'
@@ -204,7 +204,7 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
     const end = plan.bowl.stands.find(b => b.face === 'x0')!, tun = end.tunnel ?? HALL.aisle, back: [number,number] = [S.gable,2]
     const cuts = [17.4, IN[1][1], IN[2][1], ...end.aisles.flatMap(m => [m+tun, m-tun])].sort((a,b) => b-a)
     for (let i=1;i<cuts.length;i++) { const a=cuts[i-1]!, b=cuts[i]!, m=(a+b)/2; if (a-b<.01) continue
-      const y0 = end.aisles.some(w => Math.abs(m-w)<tun) ? 2.02 : 0
+      const y0 = end.aisles.some(w => Math.abs(m-w)<tun) ? 1.95 : 0
       wall(lining,[e2Inside(a),a],[e2Inside(b),b],y0,S.corridorTop,.01,back)
       const o0=Math.min(e2Outside(a),e2Outside(b)), i1=Math.max(e2Inside(a),e2Inside(b))
       span(o0,i1,S.corridorTop,S.corridorTop+.08,b,a,'#cfc8ba') }
@@ -400,6 +400,15 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
       for (const x of [36, 92]) { c.beginPath(); c.arc(x, 14, 7, 0, 7); c.fill(); x === 36 ? c.fillRect(x - 7, 23, 14, 30) : (c.beginPath(), c.moveTo(x, 22), c.lineTo(x - 12, 54), c.lineTo(x + 12, 54), c.fill()) } }))})
     panel(sign, [wc.u1 + .03, 2.3, wv], .5, .25, pi / 2) }
 
+  // the arrow that sends you in, on the corridor's wall to the right of the way in (D 0:21): the hall's own notice
+  { const dv=HALL.doorV+(plan.bowl.stands.find(b => b.face==='x0')!.tunnel ?? 1)+.62
+    const arrow=material({map:texture(cloth(256,192,c => {
+      c.fillStyle='#e9e4da'; c.fillRect(0,0,256,192); c.fillStyle='#b3232b'
+      c.beginPath(); c.moveTo(8,96); c.lineTo(62,30); c.lineTo(62,12); c.lineTo(248,12); c.lineTo(248,180); c.lineTo(62,180); c.lineTo(62,162); c.closePath(); c.fill()
+      c.fillStyle='#fbf6ec'; c.font='bold 44px Arial'; c.textAlign='center'
+      HALL_ARROW.forEach((w,i) => c.fillText(w,154,68+i*48,172)) })),color:dim?'#8a8f9c':'#ffffff'})
+    panel(arrow,[e2Inside(dv)-.03,1.72,dv],.62,.46,-pi/2) }
+
   // seats and people, bank by bank: each bank's own pitch, its aisles, S2's cross-aisle, E2's way in
   const shade=['#201b1a','#57382e','#341d18','#171719']
   const skin=['#db936b','#ac6747','#f2b88e','#8f5942','#683f34']
@@ -436,7 +445,9 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
         const face=mix(skin[Math.floor(rnd()*skin.length)]!,light)
         const shirt=mix(rnd()<.64?ink:rnd()<.58?paper:'#30292c',light)
         const lean=(rnd()-.5)*.11
-        box(...at(a,y0+.47,d-.12),.31,.81,.24,mix('#272533',light),0,axis)
+        // (E2's front row sits over the ways in: its legs stop on their own step, never through the ceiling below)
+        if (end) box(...at(a,y+.27,d-.12),.31,.5,.24,mix('#272533',light),0,axis)
+        else box(...at(a,y0+.47,d-.12),.31,.81,.24,mix('#272533',light),0,axis)
         const shoulder=y0+1.29*tall
         add('bell',at(a,shoulder-.24,d+lean-.12),[.45,.67,.35],shirt)
         if (!lite) add('head',at(a,shoulder-.044,d+lean-.12),[.452,.23,.327],shirt)

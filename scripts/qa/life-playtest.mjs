@@ -98,7 +98,11 @@ try {
     await ev(() => { const H = window.__hood, c = H.level.hood.city.district.rooms.find(r => r.id === 'pitch') ?? H.level.hood.city.district.rooms[0]; window.__qa.put(c.door.x + c.face.x * 3, c.door.z + c.face.z * 3) })
     await settle(); await ev(() => window.__hoodShell.act('first-touch')); await sleep(9000)
     // (a busy runner opens it later than nine seconds: 23.12.2026, it was on the picture a moment after the look)
-    for (let k = 0; k < 40 && !(await ev(() => !!window.__act3d?.frame())); k++) await sleep(1500)
+    // (set down at the pitch, its own talk can open between the look for one and the act, and hold the glass until he answers it, so the act
+    // never shows: answer it, and ask for the act again; 23.12.2026, Athens)
+    for (let k = 0; k < 40 && !(await ev(() => !!window.__act3d?.frame())); k++) {
+      if (await ev(() => window.__hoodShell.screen === 'dialogue' || !!document.querySelector('[data-life="hood-talk"]'))) { await settle(); await ev(() => window.__hoodShell.act('first-touch')) }
+      await sleep(1500) }
     const act = await ev(() => { const f = window.__act3d?.frame(); const s = window.__hood.sim; return f ? {anchor: f.anchor, sim: {x: s.x, z: s.z}, open: window.__hood ? null : null} : null })
     const near = act && act.anchor ? Math.hypot(act.anchor.x - act.sim.x, act.anchor.z - act.sim.z) : null
     check(club, 'a mini-game is framed where he stands', act && near !== null && near < 6, {act, near})
