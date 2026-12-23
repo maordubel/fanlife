@@ -116,7 +116,7 @@ const settings: Partial<Record<VenueId, Record<string, Setting>>> = {
 export function venuePlan(id: VenueId, x0: number, frontZ: number, dir: 1 | -1): VenuePlan {
   const list = roomsOf(id), W = Math.max(...list.map(r => r.w)) + 0.4
   let v = 0
-  const rooms: VenueRoom[] = [], things: VenueThing[] = [], spots: VenueSpot[] = [], people: VenuePlan['people'] = []
+  const rooms: VenueRoom[] = [], things: VenueThing[] = [], spots: VenueSpot[] = [], people: VenuePlan['people'] = [], asked: number[] = []
   const P = (u: number, vv: number) => ({x: x0 + u, z: frontZ + dir * vv})
   const R = (u0: number, u1: number, v0: number, v1: number): Rect => { const a = frontZ + dir * v0, b = frontZ + dir * v1; return {x0: x0 + u0, x1: x0 + u1, z0: Math.min(a, b), z1: Math.max(a, b)} }
   const inward = dir > 0 ? 0 : Math.PI
@@ -154,8 +154,7 @@ export function venuePlan(id: VenueId, x0: number, frontZ: number, dir: 1 | -1):
       spots.push({id: p.id, object: p.object, purpose: p.purpose, room: room.room, shape, x: approach?.x ?? at.x + ((cx - at.x) / k) * step, z: approach?.z ?? at.z + ((cz - at.z) / k) * step, r: 1.0})
     })
     // the occupants: one person for each name the bible gives the room (at most three), standing off the props
-    const names = room.occupants.split(/,| and /).map(s => s.trim()).filter(Boolean).slice(0, 3)
-    names.forEach((_, i) => { const p = P(u0 + room.w * (0.35 + i * 0.15), v + room.d * 0.55); people.push({...p, face: inward + Math.PI}) })
+    asked.push(room.occupants.split(/,| and /).map(s => s.trim()).filter(Boolean).slice(0, 3).length)
     v += room.d + (rooms.length < list.length ? 0.2 : 0)
   }
   const D = v
@@ -169,6 +168,25 @@ export function venuePlan(id: VenueId, x0: number, frontZ: number, dir: 1 | -1):
   for (let i = 1; i < rooms.length; i++) { const a = rooms[i - 1]!, edge = dir > 0 ? a.z1 : a.z0; ways.push({x0: cx - 0.8, x1: cx + 0.8, z0: edge - 1.1, z1: edge + 1.1}) }
   const stood = things.filter(t => t.shape !== 'door' && t.shape !== 'wall' && t.shape !== 'window' && t.shape !== 'clock')
   const dress = rooms.flatMap(r => dressRoom(`${id}/${r.name}`, r, dir, stood, spots, ways))
+  // each stands by something of the room, off the ways, off every spot he uses and off each other: three in a heap in the
+  // middle hid the whole room from the lens (frames of 23.12.2026)
+  const solid: Rect[] = [...stood, ...dress.flatMap(q => q.rect ? [q.rect] : [])]
+  const off = (r: Rect, x: number, z: number) => Math.hypot(Math.max(r.x0 - x, 0, x - r.x1), Math.max(r.z0 - z, 0, z - r.z1))
+  rooms.forEach((r, i) => {
+    const mx = (r.x0 + r.x1) / 2, mz = (r.z0 + r.z1) / 2, here: {x: number; z: number}[] = []
+    for (let k = 0; k < asked[i]!; k++) {
+      let best: {x: number; z: number} | null = null, cost = Infinity
+      for (let x = r.x0 + 0.5; x <= r.x1 - 0.5; x += 0.25) for (let z = r.z0 + 0.5; z <= r.z1 - 0.5; z += 0.25) {
+        const near = Math.min(9, ...solid.map(q => off(q, x, z)))
+        if (near < 0.38 || ways.some(w => off(w, x, z) < 0.2) || spots.some(q => Math.hypot(q.x - x, q.z - z) < 0.6)) continue
+        const apart = Math.min(9, ...here.map(h => Math.hypot(h.x - x, h.z - z)))
+        const c = Math.abs(near - 0.45) + Math.max(0, 2.2 - apart) * 1.6 + Math.max(0, 1.5 - Math.abs(x - mx)) * 1.2 + (dir * (z - mz) < 0 ? 0.5 : 0)
+        if (c < cost) { cost = c; best = {x, z} }
+      }
+      if (!best) break
+      here.push(best); people.push({...best, face: Math.atan2(mx - best.x, mz - best.z)})
+    }
+  })
   return {id, lot, frontZ, door, dir, rooms, floor, dress, things: things.filter(t => t.shape !== 'door'), spots, people, ceiling: VENUE.ceiling, y: VENUE.y}
 }
 

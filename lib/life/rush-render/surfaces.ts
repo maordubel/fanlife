@@ -17,7 +17,8 @@ const SPEC: Record<SurfaceName, {tile: number; relief: number; tone: string; own
   slabs: {tile: 2.4, relief: 1, tone: '#d4d4d4'},
   concrete: {tile: 4, relief: 0.5, tone: '#cfcfcf'},
   // the flat (rule 130): oak boards, the kitchen's checker, his carpet — `scripts/life/rush/home.tx.js`
-  boards: {tile: 3.6, relief: 0.6, tone: '#d9cbbd', own: true},
+  // (a tile holds six boards: at 3.6 m each was as wide as a door; 23.12.2026)
+  boards: {tile: 1.3, relief: 0.6, tone: '#d9cbbd', own: true},
   tiles: {tile: 2.6, relief: 0.8, tone: '#e6e1d8', own: true},
   carpet: {tile: 1.6, relief: 0.5, tone: '#cdbcad', own: true},
 }

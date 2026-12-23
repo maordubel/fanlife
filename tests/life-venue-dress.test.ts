@@ -27,3 +27,14 @@ it('LIFE · the dressing never takes a way in or a spot from the story, on eithe
   }
   expect(lost).toEqual([])
 }, 60_000)
+it('LIFE · the room\'s people stand by its walls and things: none in the way in, on a spot he uses, in the furniture or in a heap', () => {
+  for (const id of VENUES) for (const dir of [1, -1] as const) {
+    const p = venuePlan(id, 0, 0, dir), solid = solidThings(p)
+    if (!/^flat_/.test(id)) expect(p.people.length, id).toBeGreaterThan(0)
+    p.people.forEach((q, i) => {
+      expect(solid.some(r => q.x > r.x0 - 0.2 && q.x < r.x1 + 0.2 && q.z > r.z0 - 0.2 && q.z < r.z1 + 0.2), `${id}${dir} in a thing`).toBe(false)
+      expect(p.spots.some(s => Math.hypot(s.x - q.x, s.z - q.z) < 0.55), `${id}${dir} on a spot`).toBe(false)
+      for (const o of p.people.slice(i + 1)) expect(Math.hypot(o.x - q.x, o.z - q.z), `${id}${dir} heap`).toBeGreaterThan(0.9)
+    })
+  }
+})

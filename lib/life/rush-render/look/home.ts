@@ -85,6 +85,8 @@ export function dressHome(c: HomeCtx): {lights: THREE.PointLight[]; /** the scar
       // The procedural canvas is the first frame and also the offline fallback.
       const photo = new Image()
       photo.onload = () => {
+        // at the photo's own size: drawn down to the canvas it was a blur underfoot (the texture's store has the old size, so it is let go first)
+        t.dispose(); cv.width=photo.naturalWidth; cv.height=photo.naturalHeight
         g.drawImage(photo,0,0,cv.width,cv.height)
         t.needsUpdate=true
       }

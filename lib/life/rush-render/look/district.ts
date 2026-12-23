@@ -2104,8 +2104,8 @@ function dressKerbs(x: DistrictCtx, G: THREE.Group, d: District) {
   // Stamp protected points into an 8 m grid once, rather than scanning every signal per parked car.
   const buffer=new Map<string,{p:V;radius:number}[]>()
   function protect(p:V,radius:number){
-    const ix=Math.floor(p.x/8),iz=Math.floor(p.z/8)
-    for(let i=ix-1;i<=ix+1;i++)for(let j=iz-1;j<=iz+1;j++){
+    const ix=Math.floor(p.x/8),iz=Math.floor(p.z/8),n=Math.max(1,Math.ceil((radius+3)/8))
+    for(let i=ix-n;i<=ix+n;i++)for(let j=iz-n;j<=iz+n;j++){
       const key=i+':'+j
       const cell=buffer.get(key)??[]
       cell.push({p,radius});buffer.set(key,cell)
@@ -2113,7 +2113,7 @@ function dressKerbs(x: DistrictCtx, G: THREE.Group, d: District) {
   }
   if(clearPath){
     for(const room of d.rooms)protect(room.door,room.id==='ground'?4:1.5)
-    { const g=districtGates(d); if(g){ protect(g.ultras,9); if(GROUND_SIDES[d.club]?.family)protect(g.family,9) } }
+    { const g=districtGates(d); if(g){ /* the way up to a gate is open: a van stood in front of Gate 7 */ protect(g.ultras,18); if(GROUND_SIDES[d.club]?.family)protect(g.family,18) } }
     for(const signal of d.signals??[])protect(signal,4)
   }
   const inWay=(q:V,r:number)=>clearPath && buffer.get(Math.floor(q.x/8)+':'+Math.floor(q.z/8))
