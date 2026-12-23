@@ -27,7 +27,7 @@ function pictures(id: string): [string, number, number][] {
 describe('LIFE room props (CC0, Poly Haven)', () => {
   it('every piece the code names ships, and every shipped piece is named', () => {
     const files = fs.readdirSync(DIR).filter(f => f.endsWith('.glb')).map(f => f.slice(0, -4)).sort()
-    expect(files).toEqual([...PROPS].sort())
+    expect(files).toEqual(PROPS.flatMap(id => [id, id + '-m']).sort()) // and each has a phone's packed copy
   })
   it('every piece carries its page, a CC0 licence, its authors and the hash of what was downloaded', () => {
     for (const id of PROPS) {

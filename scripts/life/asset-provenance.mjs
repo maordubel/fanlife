@@ -102,6 +102,8 @@ const SHIPPED = [
   'public/away',
   // 17.12.2026 — LIFE's real districts: the OpenStreetMap/Overture district data and its CC0 surfaces (Poly Haven)
   'public/life/city',
+  // 23.12.2026 — the helper that unpacks a phone's pictures (Basis Universal, Apache 2.0)
+  'public/life/lib',
   // 19.12.2026 — real street scans of Tel Aviv-Yafo and Athens (rule life-real-scans-cc-by; manifest.json per piece)
   'public/life/scans',
   // 21.12.2026 — the facade kit and the grounds' kit, built and baked in Blender from CC0 ambientCG sets (scripts/life/blender)

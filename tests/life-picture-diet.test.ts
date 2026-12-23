@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
 import * as THREE from 'three'
-import {beaconNear, fitTo, pictureCap, sendCut, slim} from '@/lib/life/rush-render/look/diet'
+import {beaconNear, capFor, fitTo, markRelief, pictureCap, sendCut, slim} from '@/lib/life/rush-render/look/diet'
 
 describe('how large a picture may be on a phone', () => {
   it('a phone holds its pictures to its rung; a desk keeps them whole', () => {
@@ -47,8 +47,17 @@ describe('how large a picture may be on a phone', () => {
         expect(t.source.data).toBe(img)
       }
       expect(sizes).toEqual(Array(5).fill([512, 256])); expect(made).toHaveLength(1)
+      const r = new THREE.Texture(new Img() as never); r.userData.relief = true; sendCut(r, 512, whole, () => { sizes.push([(r.source.data as {width: number}).width]) }); expect(sizes.at(-1)).toEqual([256])
       const t = new THREE.Texture(new Img() as never); whole.add(t.source); expect(sendCut(t, 512, whole, () => undefined)).toBe(false)
     } finally { g.HTMLImageElement = was[0]; g.document = was[1] }
+  })
+  it('only a person’s relief takes half: baked light, a wall and every colour keep their size', () => {
+    const t = new THREE.Texture(); expect(capFor(t, 512)).toBe(512); t.colorSpace = THREE.NoColorSpace; expect(capFor(t, 512)).toBe(512)
+    t.userData.relief = true; expect(capFor(t, 512)).toBe(256); expect(capFor(t, 0)).toBe(0)
+    const m = (name: string) => { const x = new THREE.MeshStandardMaterial({map: new THREE.Texture(), normalMap: new THREE.Texture(), roughnessMap: new THREE.Texture()}); x.name = name; markRelief(x); return [x.map, x.normalMap, x.roughnessMap].map(v => capFor(v!, 512)) }
+    expect(m('coat')).toEqual([512, 256, 256]); expect(m('skin')).toEqual([512, 512, 512])
+    expect(readFileSync('lib/life/rush-render/human/kit.ts', 'utf8')).toMatch(/seen\.add\(mat\)\n\s+markRelief\(mat\)\n/)
+    for (const f of ['look/roomKit.ts', 'look/shopSet.ts', 'look/cityKit.ts', 'look/field.ts']) expect(readFileSync('lib/life/rush-render/' + f, 'utf8'), f).not.toMatch(/markRelief|userData\.relief/)
   })
   it('the column of light finds him from afar and leaves his face alone near', () => {
     expect([0, 7, 9].map(beaconNear)).toEqual([0, 0, 0]); expect(beaconNear(24)).toBe(1); expect(beaconNear(90)).toBe(1)

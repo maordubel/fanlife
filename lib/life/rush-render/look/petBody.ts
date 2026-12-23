@@ -7,6 +7,7 @@
 import * as THREE from 'three'
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js'
+import {loadForDevice} from './packed'
 import {clone} from 'three/examples/jsm/utils/SkeletonUtils.js'
 import type {Coat} from '@/lib/life/hood/pets'
 
@@ -22,7 +23,7 @@ export type PetSource = {scene: THREE.Object3D; clips: THREE.AnimationClip[]}
 const CACHE = new Map<PetFile, Promise<PetSource | null>>()
 let loader: GLTFLoader | null = null
 const fetchPet = (id: PetFile): Promise<PetSource | null> => typeof window === 'undefined' ? Promise.resolve(null)
-  : (loader ??= new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)).loadAsync(`/life/pets/${id}.glb`).then(g => ({scene: g.scene, clips: g.animations})).catch(() => null)
+  : loadForDevice(loader ??= new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), `/life/pets/${id}.glb`).then(g => ({scene: g.scene, clips: g.animations})).catch(() => null)
 let LOAD = fetchPet
 /** test seam: lets a test hand in its own animals */
 export function setPetLoader(l: ((id: PetFile) => Promise<PetSource | null>) | null) { CACHE.clear(); LOAD = l ?? fetchPet }
