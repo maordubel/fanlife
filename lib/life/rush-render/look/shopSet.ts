@@ -60,7 +60,7 @@ function detailShell(m: THREE.MeshBasicMaterial, d: ShellDetail, floorY: {value:
     sh.fragmentShader = 'varying vec3 vShellP;\nuniform sampler2D uPlaster;\nuniform sampler2D uTiles;\nuniform float uFloorY;\n' + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
 { vec3 fn = abs(normalize(cross(dFdx(vShellP), dFdy(vShellP))));
   if (fn.y > 0.7) { if (abs(vShellP.y - uFloorY) < 0.04) diffuseColor.rgb = texture2D(uTiles, vShellP.xz * ${(1 / CEMENT).toFixed(3)}).rgb; }
-  else { vec3 g = texture2D(uPlaster, (fn.x > fn.z ? vShellP.zy : vShellP.xy) * ${(1 / WALL_TILE).toFixed(4)}).rgb; diffuseColor.rgb *= clamp(g / vec3(0.871, 0.815, 0.687), 0.55, 1.15); } }`)
+  else { vec3 g = texture2D(uPlaster, (fn.x > fn.z ? vShellP.zy : vShellP.xy) * ${(1 / WALL_TILE).toFixed(4)}).rgb; /* a painted wall at home: a third of the plaster's own marks, or it reads as raw concrete */ diffuseColor.rgb *= mix(vec3(1.0), clamp(g / vec3(0.871, 0.815, 0.687), 0.55, 1.15), 0.34); } }`)
   }
   m.customProgramCacheKey = () => 'set-shell-detail'
 }

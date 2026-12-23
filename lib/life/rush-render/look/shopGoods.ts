@@ -201,7 +201,7 @@ export function createShopGoods(o: {scene: THREE.Scene; plan: ShopPlan; lite: bo
   }
   async function fetchAll(): Promise<void> {
     const my = ++gen, srcs = [...new Map(list.map(p => [srcOf(p.good), p.good])).entries()].slice(0, N * N - 1)
-    const got = await Promise.all(srcs.map(async ([k, g]) => { try { return {k, im: g.src ? await load(g.src) : g.form === 'scarf' ? scarfPicture(C.p, C.s, 256) : null, form: g.form} } catch { return null } }))
+    const got = await Promise.all(srcs.map(async ([k, g]) => { try { return {k, im: g.src ? await load(g.src) : g.form === 'scarf' ? scarfPicture(C.p, C.s, 256) : null, form: g.form} } catch { return k.startsWith('drawn:') || g.key.startsWith('real:') ? null : {k, im: null, form: g.form} /* no picture came: plain club cloth, never an empty table (a real product is left out instead) */ } }))
     if (gone || my !== gen) return
     if (!atlas) { atlas = sheet(SIZE); mat = cloth(atlas.t) }
     atlas.g.clearRect(0, 0, SIZE, SIZE); atlas.g.fillStyle = 'white'; atlas.g.fillRect(0, 0, CELL, CELL); cells = new Map()

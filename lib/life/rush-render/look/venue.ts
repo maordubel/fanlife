@@ -11,7 +11,7 @@ import {roomCut, type CutRoom} from './roomCut'
 import {surfaceMaterial} from './surfaces'
 import {CUT_WALL} from './home'
 import {wallSkin} from './wallSkin'
-import {BIG_ART, FRAME_ART, wallArt, type WallArt} from './wallArt'
+import {BIG_ART, FRAME_ART, wallArt, windowView, type WallArt} from './wallArt'
 import {rugTexture, type RugKind} from './rug'
 import {placeProp, type Face, type PropId, type PropPlace} from './props'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
@@ -91,7 +91,11 @@ export function dressVenue(c: VenueCtx): VenueDress {
     // the far wall (a doorway in it when another room is behind)
     const behind = p.rooms[i + 1]
     if (behind) for (const [a, b] of [[r.x0, (L.x0 + L.x1) / 2 - 0.8], [(L.x0 + L.x1) / 2 + 0.8, r.x1]] as const) bx(lk.wall, {x0: a, x1: b, ...zr(far, far + d * T)}, y, H)
-    else bx(lk.wall, {x0: r.x0 - T, x1: r.x1 + T, ...zr(far, far + d * T)}, y, H)
+    // the way through is a doorway: a head over it and its two posts, not a slot to the ceiling
+    if (behind) { const dx = (L.x0 + L.x1) / 2; bx(lk.wall, {x0: dx - 0.8, x1: dx + 0.8, ...zr(far, far + d * T)}, y + 2.15, H); into = boxes
+      for (const sd of [-1, 1]) bx(lk.trim, {x0: dx + sd * 0.78 - 0.05, x1: dx + sd * 0.78 + 0.05, ...zr(far - d * 0.02, far + d * (T + 0.02))}, y, y + 2.15)
+      bx(lk.trim, {x0: dx - 0.83, x1: dx + 0.83, ...zr(far - d * 0.02, far + d * (T + 0.02))}, y + 2.1, y + 2.18); into = front }
+    if (!behind) bx(lk.wall, {x0: r.x0 - T, x1: r.x1 + T, ...zr(far, far + d * T)}, y, H)
     into = boxes
     bx(lk.trim, {x0: r.x0, x1: r.x0 + 0.02, z0: r.z0, z1: r.z1}, y, y + 0.12)
     into = ceil; bx('#f1ede4', {x0: r.x0, x1: r.x1, z0: r.z0, z1: r.z1}, top, top + 0.08)
@@ -198,7 +202,7 @@ export function dressVenue(c: VenueCtx): VenueDress {
         swap(m0, 'bench', {x: cx, y, z: cz, face: f, w: Math.max(w, dd), d: Math.min(w, dd) + 0.05, h: 0.62, tint: wood, tintK: 0.4}); break }
       case 'wall': { const yaw = t.face, ox = -Math.sin(yaw) * 0.22, oz = -Math.cos(yaw) * 0.22, X = cx + ox, Z = cz + oz, nx = -Math.sin(yaw) * 0.01, nz = -Math.cos(yaw) * 0.01
         if (/tactics/.test(o)) { at('#2f5a3a', X, Z, 1.1, 0.04, y + 1.1, y + 1.85, yaw); at('#e9e4d8', X + nx, Z + nz, 1.0, 0.03, y + 1.47, y + 1.48, yaw); for (let k = 0; k < 6; k++) at(k < 3 ? club : '#2f3a5a', X + nx * 2 + Math.cos(yaw) * (-0.35 + k * 0.14), Z + nz * 2 - Math.sin(yaw) * (-0.35 + k * 0.14), 0.05, 0.03, y + 1.25 + (k % 2) * 0.35, y + 1.3 + (k % 2) * 0.35, yaw); break }
-        if (/photo|frame/.test(o)) { const m0 = mark(); at('#3a2a20', X, Z, 0.5, 0.04, y + 1.35, y + 1.75, yaw); at('#c9b89a', X + nx, Z + nz, 0.42, 0.03, y + 1.39, y + 1.71, yaw); at('#6b5a4a', X + nx * 2, Z + nz * 2, 0.24, 0.02, y + 1.42, y + 1.6, yaw)
+        if (/photo|frame/.test(o)) { const m0 = mark(); at('#3a2a20', X, Z, 0.5, 0.04, y + 1.35, y + 1.75, yaw); at('#c9b89a', X + nx, Z + nz, 0.42, 0.03, y + 1.39, y + 1.71, yaw); if (typeof document !== 'undefined') picture(FRAME_ART[(pics++) % 4]!, 0.38, 0.28, X + nx * 3.4, y + 1.55, Z + nz * 3.4, yaw + Math.PI)
           // (the drawn frame's photo stays, in front: the real frame is the moulding round it)
           swap(m0, 'frame-hanging', {x: X - Math.sin(yaw) * 0.01, y: y + 1.3, z: Z - Math.cos(yaw) * 0.01, turn: yaw + Math.PI, w: 0.56, h: 0.5}, m0 + 1); break }
         if (/calendar/.test(o)) { at('#f4f2ee', X, Z, 0.36, 0.02, y + 1.2, y + 1.7, yaw); at(club, X + nx, Z + nz, 0.36, 0.02, y + 1.55, y + 1.7, yaw); for (let k = 0; k < 4; k++) at('#9a948a', X + nx, Z + nz, 0.3, 0.015, y + 1.26 + k * 0.065, y + 1.27 + k * 0.065, yaw); break }
@@ -275,6 +279,14 @@ export function dressVenue(c: VenueCtx): VenueDress {
             pane(side<0?club:'#37566b',side*.35,.39,.22,.03,1.145,1.156)
           }
         }
+        if (!ticket && typeof document !== 'undefined') { // a home's window: the street's light behind a sash, a sill, two curtains
+          const X = (u: number, out: number) => cx + Math.cos(yaw) * u - Math.sin(yaw) * out, Z = (u: number, out: number) => cz - Math.sin(yaw) * u - Math.cos(yaw) * out
+          const v = new THREE.Mesh(keep(new THREE.PlaneGeometry(1.3, 1.15)), keep(new THREE.MeshBasicMaterial({map: keep(windowView(!!c.night)), color: c.night ? '#c8ccd8' : '#ffffff'}))); v.position.set(X(0, 0.2), y + 1.62, Z(0, 0.2)); v.rotation.y = yaw + Math.PI; scene.add(v)
+          for (const u of [-0.67, 0, 0.67]) at('#efeae0', X(u, 0.19), Z(u, 0.19), u ? 0.07 : 0.045, 0.05, y + 1.02, y + 2.23, yaw)
+          at('#efeae0', X(0, 0.19), Z(0, 0.19), 1.41, 0.05, y + 2.18, y + 2.25, yaw); at('#efeae0', X(0, 0.15), Z(0, 0.15), 1.5, 0.16, y + 1.0, y + 1.05, yaw)
+          const cloth = p.id === 'flat_luxury' ? '#d8d2c6' : p.id === 'flat_cheap' ? '#b98f74' : '#8fa9b5'
+          for (const sd of [-1, 1]) for (let k = 0; k < 4; k++) at(k % 2 ? cloth : '#' + new THREE.Color(cloth).multiplyScalar(0.86).getHexString(), X(sd * (0.62 + k * 0.085), 0.12 - (k % 2) * 0.03), Z(sd * (0.62 + k * 0.085), 0.12 - (k % 2) * 0.03), 0.09, 0.05, y + 0.75, y + 2.36, yaw)
+          at('#6b4a32', X(0, 0.11), Z(0, 0.11), 2.0, 0.035, y + 2.36, y + 2.4, yaw); break }
         const g = new THREE.Mesh(box, glass); g.scale.set(1.2, ticket ? .78 : 1, 0.03); g.rotation.y = yaw; g.position.set(cx - Math.sin(yaw) * 0.24, y + (ticket ? 1.71 : 1.6), cz - Math.cos(yaw) * 0.24); scene.add(g); break }
       default: break
     }
@@ -360,7 +372,7 @@ export function dressVenue(c: VenueCtx): VenueDress {
      shoulder, a rug under the middle of a warm room, a plant in its light corner, the lamp hanging over it */
   for (const r of p.rooms) { if (r.open) continue
     const back = d > 0 ? r.z1 : r.z0, e = 0.012, dado = '#' + new THREE.Color(lk.wall).multiplyScalar(0.86).getHexString(), skirt = '#' + new THREE.Color(lk.trim).lerp(new THREE.Color(lk.wall), 0.25).getHexString()
-    const runs: Rect[] = [{x0: r.x0, x1: r.x0 + e, z0: r.z0, z1: r.z1}, {x0: r.x1 - e, x1: r.x1, z0: r.z0, z1: r.z1}, {x0: r.x0, x1: r.x1, ...zr(back, back - d * e)}]
+    const runs: Rect[] = [{x0: r.x0, x1: r.x0 + e, z0: r.z0, z1: r.z1}, {x0: r.x1 - e, x1: r.x1, z0: r.z0, z1: r.z1}, ...(p.rooms.indexOf(r) < p.rooms.length - 1 ? [[r.x0, (L.x0 + L.x1) / 2 - 0.83], [(L.x0 + L.x1) / 2 + 0.83, r.x1]] : [[r.x0, r.x1]]).map(([x0, x1]) => ({x0: x0!, x1: x1!, ...zr(back, back - d * e)}))] // (never across the doorway to the next room)
     for (const q of runs) { bx(skirt, q, y, y + 0.1); into = paint; bx(dado, {x0: q.x0 + (q.x0 === r.x0 ? 0.002 : -0.002), x1: q.x1 + (q.x1 === r.x1 ? -0.002 : 0.002), z0: q.z0, z1: q.z1}, y + 0.1, y + 1.1); into = boxes; bx(skirt, q, y + 1.1, y + 1.13) }
     const mx = (r.x0 + r.x1) / 2, mz = (r.z0 + r.z1) / 2, rw = (r.x1 - r.x0) * 0.36, rd = (r.z1 - r.z0) * 0.3
     // a woven rug in the rooms people sit in; a station, a shop or a changing room keeps its clean floor

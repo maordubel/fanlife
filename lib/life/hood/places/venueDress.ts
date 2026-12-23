@@ -39,12 +39,12 @@ export const VENUE_DRESS: Readonly<Record<string, readonly Dress[]>> = {
   ],
   'office/Meeting room': [
     on('bookshelf', 0.26, 2.3, 'l', {w: 1.0, d: 0.36, h: 1.9, solid: [1.05, 0.4]}), on('vitrine', 5.68, 3.1, 'r', {w: 1.1, d: 0.45, h: 1.8, solid: [1.15, 0.5]}), on('cabinet-painted', 0.32, 0.95, 'l', {w: 0.9, d: 0.45, h: 0.95, solid: [0.9, 0.5]}),
-    on('desk-lamp', 2.1, 4.42, 'b', {y: 0.78, h: 0.42}), on('binder', 0.34, 0.8, 'l', {y: 0.96, h: 0.3}), on('vase', 0.34, 1.15, 'l', {y: 0.96, h: 0.28}),
+    on('desk-lamp', 2.1, 4.42, 'b', {y: 0.78, h: 0.42}), on('binder', 0.34, 0.8, 'l', {y: 0.96, w: 0.36}), on('vase', 0.34, 1.15, 'l', {y: 0.96, h: 0.28}),
     pic('frame-fancy', 5.95, 0.9, 'r', 1.45, 0.5), pic('frame-hanging', 2.6, 4.95, 'b', 1.5, 0.5), pic('frame-hanging', 1.3, 4.95, 'b', 1.5, 0.5), pic('clock', 3.4, 4.95, 'b', 2.0, 0.34), on('hanging-lamp', 3, 2.4, 'm', {y: 2.35, h: 0.75, hung: true}),
   ],
   'media/Press desk': [
     on('steel-shelves', 0.3, 1.45, 'l', {w: 1.2, d: 0.42, h: 1.9, solid: [1.25, 0.46]}), on('bookshelf', 4.72, 1.7, 'r', {w: 1.0, d: 0.36, h: 1.85, solid: [1.05, 0.4]}), on('trash-can', 4.7, 3.55, 'r', {h: 0.44, solid: [0.3, 0.3]}),
-    on('desk-lamp', 2.15, 3.55, 'b', {y: 0.78, h: 0.42}), on('binder', 0.95, 3.6, 'b', {y: 0.78, h: 0.3}), on('box', 4.6, 0.62, 'r', {h: 0.36, solid: [0.45, 0.45]}), on('box', 4.6, 0.62, 'r', {y: 0.36, h: 0.3, turn: 0.3}),
+    on('desk-lamp', 2.15, 3.55, 'b', {y: 0.78, h: 0.42}), on('binder', 0.95, 3.6, 'b', {y: 0.78, w: 0.36}), on('box', 4.6, 0.62, 'r', {h: 0.36, solid: [0.45, 0.45]}), on('box', 4.6, 0.62, 'r', {y: 0.36, h: 0.3, turn: 0.3}),
     pic('frame-hanging', 0.05, 2.75, 'l'), pic('aircon', 2.2, 3.9, 'b', 2.45, 0.3), on('fluorescent', 2.5, 1.9, 'm', {y: 3.02, w: 1.2, hung: true}),
   ],
   'station/Waiting hall': [

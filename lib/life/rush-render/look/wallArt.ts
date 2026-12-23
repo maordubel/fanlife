@@ -66,3 +66,14 @@ export function wallArt(art: WallArt, club: string, second: string, seed = 1): T
   const age = g.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, W * 0.62); g.shadowColor = 'transparent'; age.addColorStop(0, 'rgba(80,50,20,0)'); age.addColorStop(1, 'rgba(80,50,20,.2)'); g.fillStyle = age; g.fillRect(0, 0, W, H)
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t
 }
+
+/** what a flat's window looks out on: the houses over the way and the sky, by day or with their lamps on */
+export function windowView(night: boolean): THREE.CanvasTexture {
+  const cv = document.createElement('canvas'); cv.width = 320; cv.height = 288; const g = cv.getContext('2d')!
+  const l = g.createLinearGradient(0, 0, 0, 200); l.addColorStop(0, night ? '#141c30' : '#8fbbdc'); l.addColorStop(1, night ? '#3b3a52' : '#e4ecec'); g.fillStyle = l; g.fillRect(0, 0, 320, 288)
+  const day = ['#d9cdb8', '#c7b79e', '#e3dccd'], dark = ['#3a3942', '#33333d', '#42404a']
+  for (const [i, x, w, h] of [[0, 0, 112, 168], [1, 112, 96, 124], [2, 208, 112, 190]] as const) { g.fillStyle = (night ? dark : day)[i]!; g.fillRect(x, 288 - h, w, h); g.fillStyle = night ? '#24242c' : '#a99a83'; g.fillRect(x, 288 - h, w, 5); g.fillRect(x + w - 6, 288 - h, 6, h)
+    for (let r = 0; r < 4; r++) for (let k = 0; k < 3; k++) { const wx = x + 12 + k * (w - 18) / 3, wy = 288 - h + 20 + r * 44; g.fillStyle = night ? ((i * 3 + r * 2 + k) % 4 === 0 ? '#ffc79a' : '#1d2029') : '#6f8593'; g.fillRect(wx, wy, 18, 24); g.fillStyle = night ? '#2c2c35' : '#7d5a44'; g.fillRect(wx - 5, wy, 5, 24) } }
+  g.fillStyle = night ? '#1d2a26' : '#5c8a52'; for (let i = 0; i < 60; i++) { g.beginPath(); g.arc(118 + (i * 37) % 92, 226 + (i * 23) % 62, 11, 0, Math.PI * 2); g.fill() }
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t
+}
