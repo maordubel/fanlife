@@ -385,9 +385,10 @@ export class LifeSound implements VoiceOut {
   private musicExt(): 'webm' | 'm4a' {
     try { return document.createElement('audio').canPlayType('audio/webm; codecs="opus"') ? 'webm' : 'm4a' } catch { return 'm4a' }
   }
+  private noDeck = false
   private deck(): Deck | null {
     const c = this.ctx
-    if (!c) return null
+    if (!c || this.noDeck) return null
     const free = this.decks.find(d => d !== this.live && d.stopAt === 0 && d.el.paused) ?? (this.decks.length < 2 ? null : this.decks.find(d => d !== this.live) ?? null)
     if (free) return free
     // streamed, never decoded whole: a media element through the music bus (falls back to the element's own volume)
@@ -395,7 +396,11 @@ export class LifeSound implements VoiceOut {
     let gain: GainNode | null = null
     try {
       const src = c.createMediaElementSource(el); gain = c.createGain(); gain.gain.value = 0.0001; src.connect(gain).connect(this.busOf(c, 'music'))
-    } catch { el.volume = 0 }
+    } catch {
+      // no graph for this element: only its own volume is left, and an iPhone puts that back to full a moment after it is set
+      // (it even reads back as set): the score would play over everything. A story without a score is better; not asked again
+      this.noDeck = true; return null
+    }
     const d: Deck = {el, gain, track: null, stopAt: 0}
     el.addEventListener('error', () => { if (d.track) this.missing.add(d.track) })
     this.decks.push(d)
