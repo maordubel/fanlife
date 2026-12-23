@@ -5,11 +5,13 @@ import {round,reels,dab,art,play,view,drawing,tick,margin,target,timed,wave,type
 import {theatre} from './theatre'
 import {closeUp,direct} from './closeUp'
 import {matchdayTheme} from './matchdayTheme'
+import March from './March'
 import Stand from './Stand'
 import css from './Matchday.module.css'
 
 type Props={id:Id;club:string;colour:string;city?:string;name:string;still:boolean;child:boolean;mask:number;print?:string;question?:Question;boost:boolean;cue:(v:string)=>void;close:()=>void;win:(v?:{mask:number;print:string})=>void}
 export default function Matchday(p:Props){
+ if(p.id==='march')return <March {...p}/>
  if(p.id==='drum')return <Stand {...p}/>
  return <RoundView {...p}/>
 }
