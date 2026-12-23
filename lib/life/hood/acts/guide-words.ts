@@ -8,12 +8,12 @@ import type {ActId} from '../story/script/types'
 
 export const guide = {
   'radio-dial': ["Tune","Slide the dial. Hold the aerial when the signal rises.","Drag slowly across the frequency strip. Fine-tune with − and +. Raise the aerial until the crowd sounds clear and keep it steady."],
-  'first-touch': ["Shoot", "Draw the ball’s way past the keeper.", "Draw the ball’s way with your finger and it flies that line, bend for bend; quicker is harder. The keeper dives where your line starts. Miss, and he takes one at you: dive where he looks. Or hold Power and let go."],
+  'first-touch': ["Shoot", "Draw the ball’s way past the keeper.", "Draw the ball’s way with your finger and it flies that line. The keeper dives where your line starts. Miss, and he takes one at you. Or hold Power and let go."],
   'drawer-pull': ["Pull","Swipe down as the handle lights up.","Watch the pulse. Pull down on it several times in rhythm. A rushed pull jams the drawer."],
   'coin-count': ["Collect","Tap real coins to put them on the sill.","Add the coins to cover the price. Leave metal washers behind. You can also drag each coin down."],
   'packet-open': ["Peel","Slide slowly across the seam.","Move sideways without tearing the foil. Tap a sticker to reveal it. Drag duplicates left and new stickers right."],
   'terrace-echo': ["Echo","Listen first. Tap back the same rhythm.","Watch the marks approach the ring. When it’s your turn, tap once for each arrival. The next round gets faster."],
-  'last-bus': ["Run", "Hold to sprint. Let go to breathe.", "Hold the button to sprint; it costs breath, and you get it back at a jog. Swipe or use the arrows to change lane, up to hop. Your friend may stop: go back for him or go on, both are fine."],
+  'last-bus': ["Run", "Hold to sprint. Let go to breathe.", "Hold to sprint; it costs breath, and a jog gives it back. Swipe or use the arrows to change lane, up to hop. Your friend may stop: go back for him or go on."],
   'spot-the-shirt': ["Inspect","Slide the lens over the shirts, then tap the real one.","Compare the details before the shuffle. Follow the genuine shirt and tap it once the shirts settle."],
   'shirt-rescue': ["Balance","Hold to walk. Slide under the lean.","Keep your finger down to move. Make small corrections left or right to keep the crates upright. Let go to stop."],
   'banner-crew': ["Pull","Pull down as the ring closes.","Match the crew’s beat. A short downward swipe or a timed tap on Pull raises the banner. Mistimed pulls make it slip."],
@@ -27,7 +27,7 @@ export const guide = {
   'lost-scarf': ["Tie","Circle the knot, then pull down.","Trace a full circle around the middle without lifting your finger. Pull down to tighten, then help the kid with the next knot."],
   'programme-hunt': ["Search","Move the lens slowly. Hold it over the seam.","Look for the flaw. Rest the lens over it, choose the matching kit, then inspect the knot."],
   'phone-call': ["Dial","Tap the digits on the wheel in the order shown.","Follow the paper strip. Tap the numbered holes, or turn the dial clockwise to the stop. A wrong digit resets the number."],
-  'four-journeys': ["Run", "Hold to sprint. Let go to breathe.", "Hold the button to sprint; it costs breath, and you get it back at a jog. Swipe or use the arrows to change lane, up to hop. Your friend may stop: go back for him or go on, both are fine."],
+  'four-journeys': ["Run", "Hold to sprint. Let go to breathe.", "Hold to sprint; it costs breath, and a jog gives it back. Swipe or use the arrows to change lane, up to hop. Your friend may stop: go back for him or go on."],
   'late-shift': ["Sort","Tap the tray with the same mark as the order.","Read the symbol at the top. Tap its tray or drag the slip there. Clear new orders as they arrive."],
   'one-exposure': ["Frame","Slide up to widen the frame. Tap the shutter once.","Move sideways to centre everyone. Drag up to zoom out. Wait for open eyes before taking the only photograph."],
   'who-was-there': ["Recall","Remember the marks. Tap a card, then its place.","Look carefully before the symbols disappear. Match the cards below to their original locations."],
@@ -55,7 +55,7 @@ export const guide = {
   'leaflet-ledger': ["Hand out","Tap the people who slow down.","Hand out leaflets, then swipe answered objections left and open ones right. Tap to confirm tomorrow."],
   'combo-two': ["Combine","Swipe left, up, then right as each move lights.","Wait for each cue. Swipe left to pass, up for the return, then right to shoot. There is only one chance per move."],
   'exhibition': ["Curate","Tap an item, then an empty display case.","Place each object in an empty case. Drag or use two taps. Once an item is on display, its position is final."],
-  'street-football': ["Shoot", "Draw the ball’s way past your mate.", "Draw the ball’s way with your finger and it flies that line, bend for bend; quicker is harder. The keeper dives where your line starts. Miss, and he takes one at you: dive where he looks. Or hold Power and let go."],
+  'street-football': ["Shoot", "Draw the ball’s way past your mate.", "Draw the ball’s way with your finger and it flies that line. The keeper dives where your line starts. Miss, and he takes one at you. Or hold Power and let go."],
   'shirt-memory': ["Match","Look at the rail, then turn two at a time.","Every shirt has one twin: same cut, same colour. A pair stays up, a wrong pair folds back. Tap to turn a shirt."],
   'bus-fare': ["Pay","Drag coins into the tray. Exact fare only.","The driver gives no change: a coin that takes you over the fare comes back, and so does the washer. Pay before the doors close."],
 } as const satisfies Record<ActId, readonly [string,string,string]>
