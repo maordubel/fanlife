@@ -104,8 +104,7 @@ import {districtOf} from './look/relief'
 import {townRow} from './look/townTable'
 import {CLUB_TOWN} from '@/lib/life/flowArtSpec'
 import {townOfClub} from '@/lib/life/hood/bills'
-import {colourAt, kitSvgNow} from '../hood/kitWear'
-import {paintBackPrint, paintShirtPlain, paintShirtSvg, SHIRT_H, SHIRT_W, shirtSvg, viewBoxOf} from '../hood/shirtMap'
+import {createCloths} from '../../kit/worn/cloth'
 import {ask as askStreet, glance, newBrain, shutterHalf, type Body as StreetBody, type StreetCtx} from '../hood/streetBrain'
 import {inLens, inPerson, lensHidden, lensHide, lensReach} from './lens'
 import {noMirrorList} from './look/detail'
@@ -1032,19 +1031,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       : 'look-hero-'+(age<9?'6':age<13?'12':age<19?'15':'adult')
     : undefined
   let shirtOn: boolean | null = null, kitSrc: string | null = null, wornKey = ''
-  const kitTexes = new Map<string, THREE.Texture>()
-  let shirtGone = false, shirtDrawn = ''
-  // the season's shirt on his body: the whole kit drawing laid on the body's shirt map (hood/shirtMap.ts) — at once in the
-  // drawing's colours, then the drawing itself (crest, maker, sponsor, collar, trim) when it has been drawn large
-  const kitTexOf = (w: import('../hood/kitWear').KitWear) => { let t = kitTexes.get(w.key); if (!t) {
-    const cv = document.createElement('canvas'); cv.width = SHIRT_W; cv.height = SHIRT_H; const g = cv.getContext('2d'); if (!g) return null
-    paintShirtPlain(g, (u, v) => colourAt(w, u, v), w.sleeve)
-    if (w.print) paintBackPrint(g, w.print, w.main)
-    const tx: THREE.CanvasTexture = keep(new THREE.CanvasTexture(cv)); tx.colorSpace = THREE.SRGBColorSpace; tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.channel = 1; tx.anisotropy = 4; t = tx; kitTexes.set(w.key, t)
-    const svg = w.read ? kitSvgNow(w.url) : null
-    if (svg) { const S = 3, vb = viewBoxOf(svg), img = (side: 'front' | 'back') => new Promise<HTMLImageElement | null>(res => { const u = URL.createObjectURL(new Blob([shirtSvg(svg, side, S)], {type: 'image/svg+xml'})), i = new Image(); i.onload = () => { URL.revokeObjectURL(u); res(i) }; i.onerror = () => { URL.revokeObjectURL(u); res(null) }; i.src = u })
-      void Promise.all([img('front'), img('back')]).then(([f, b]) => { if (!f || !b || shirtGone) return; paintShirtSvg(g, f, b, vb, S, w.main, w.sleeve); if (w.print) paintBackPrint(g, w.print, w.main); tx.needsUpdate = true; shirtDrawn = w.key }) }
-  } return t }
+  // the season's shirt on his body: its record in the kit book, painted on the jersey's own cloth (lib/kit/worn, human/jersey.ts)
+  const cloths = createCloths({lite: lite || phone}); let wornKit: import('../../kit/worn/record').WornKit | null = null
   const shirtProp = new THREE.Mesh(keep(new THREE.PlaneGeometry(1, 1.12)), keep(new THREE.MeshBasicMaterial({transparent: true, side: THREE.DoubleSide, alphaTest: 0.2, toneMapped: false})))
   shirtProp.visible = false; shirtProp.userData.dayFixed = true; shirtProp.renderOrder = 4; scene.add(shirtProp)
   const doorLights: THREE.PointLight[] = []
@@ -2004,7 +1992,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       if (courtBall) { courtBall.visible = !!cb; if (cb) { courtBall.position.set(cb.x, cb.y - 0.06, cb.z); courtBall.rotation.x += 0.2 } } }
     { const want = (view.hood?.shirt !== false || !!shopping?.shot()?.wear) && !(film?.id === 'first-shirt' && film.shot < 2)
       const kw = want ? shopping?.shot()?.wear ?? view.hood?.wear ?? null : null, kk = kw?.key ?? ''
-      if (troupe && level.hood && (want !== shirtOn || kk !== wornKey)) { shirtOn = want; wornKey = kk; const tex = kw ? kitTexOf(kw) : null; troupe.recast(hero, heroCast, {top: want ? (kw ? kw.main : skin.p) : PLAIN_TOP, kitTex: tex, kitKey: tex ? kk : '', trim: kw && tex ? kw.collar : pilotCity && !want ? skin.p : undefined}); dressHero() }
+      if (troupe && level.hood && (want !== shirtOn || kk !== wornKey)) { shirtOn = want; wornKey = kk; const tex = kw ? cloths.of(kw.worn, kw.print) : null, last = wornKit; wornKit = kw?.worn ?? null; troupe.recast(hero, heroCast, {top: want ? (kw ? kw.main : skin.p) : PLAIN_TOP, jersey: tex && kw ? {neck: kw.worn.neck, tex} : null, kitKey: tex ? kk : '', trim: kw && tex ? kw.collar : pilotCity && !want ? skin.p : undefined}); dressHero(); if (last && last.id !== wornKit?.id) cloths.forget(last) }
       const pr = film?.prop ?? null, src = view.hood?.kit ?? null
       // (the kit is an SVG with no size of its own: it is drawn onto a canvas first, a picture a texture can always take)
       if (src && src !== kitSrc) { kitSrc = src; const im = new Image(); im.decoding = 'async'
@@ -2752,7 +2740,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   function dispose() {
     propKeep.end()
     standDress?.dispose?.()
-    shirtGone = true
+    cloths.dispose()
     bills?.dispose(); edge?.dispose(); horizon?.dispose(); wideCity?.dispose()
     gone = true
     scene.traverse(o2 => { const m = o2 as THREE.Mesh; if (m.isMesh) { m.geometry?.dispose?.() } })
@@ -3032,7 +3020,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   }
   const programs = () => ((renderer.info as THREE.WebGLInfo & {programs?: {name: string; cacheKey: string}[] | null}).programs ?? []).map(p => `${p.name}|${p.cacheKey.length}`)
   const textures = () => { const out = new Set<string>(); scene.traverse(o => { const mat = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined; if (mat) for (const m of Array.isArray(mat) ? mat : [mat]) { const t: THREE.Texture[] = []; texOf(m, t); for (const x of t) { const im = x.image as {width?: number; height?: number; src?: string} | null; out.add(`${x.uuid.slice(0, 6)} ${o.name || (o.parent?.name ?? '')} ${m.type} ${im?.src ? im.src.split('/').slice(-2).join('/') : `${im?.width ?? 0}x${im?.height ?? 0}`}`) } } }); return [...out] }
-  return {peopled: () => (!level.hood?.stand || !troupe ? 2 : peopled), crowd: () => crowdNow, pick: pickAt, photo: () => { try { composer.render(); return o.canvas.toDataURL('image/jpeg', 0.86) } catch { return null } }, shopping, setShopHeld: (shop, url) => { for (const k of ['club', 'fanlife'] as const) shopDress[k]?.held(k === shop ? url : null) }, setShops: o => { for (const k of ['club', 'fanlife'] as const) { const u = o[k]; if (u) shopDress[k]?.setShirts(u) } }, warm: warmUp, rest, settle: (capMs?: number) => arrivals.settle(capMs), programs, textures, render, resize, viewYaw, look: (dy, dp) => { lookPend += dy; lookPitch = THREE.MathUtils.clamp(lookPitch + dp, -0.45, 0.6); lookT = performance.now() / 1000 }, pet: () => { const d = pets?.dog(); return d ? {x: d.x, z: d.z, mode: d.mode} : null }, project, personAt: id => hoodDress?.at(id) ?? null, captionAt, voiceAt, setAge, setRoom: d => roomDressing?.set(d), setGone, setClock, setFamilyCar: (c, driving) => { famCar = c; famDriving = !!c && driving }, setBusRide: r => { busRide = r }, cityFocus: id => { horizonFocus = id; horizon?.focus(id) }, cityHorizon: () => horizon?.probe() ?? null, setBoards: (urls, crest) => bills?.show(urls, crest), setStickers: (list, wing) => { faces = list; faceWing = wing ?? null; faceT = 1 }, shirt: () => shirtDrawn, stickerFaces: () => stickerIx.map(i => (pickups[i]!.item.userData.face as string | null | undefined) ?? null), bills: () => bills?.probe() ?? null, people: peopleProbe, street: () => hoodDress ? {shutter: hoodDress.shut, bodies: lifeDress?.bodies() ?? {}} : null, stats, profile, portrait: p => { portraitQA = p; const f = p ? portraitFig(p.who) : null, h = humanOf(f); f?.updateWorldMatrix(true, true); if (!h) return null
+  return {peopled: () => (!level.hood?.stand || !troupe ? 2 : peopled), crowd: () => crowdNow, pick: pickAt, photo: () => { try { composer.render(); return o.canvas.toDataURL('image/jpeg', 0.86) } catch { return null } }, shopping, setShopHeld: (shop, url) => { for (const k of ['club', 'fanlife'] as const) shopDress[k]?.held(k === shop ? url : null) }, setShops: o => { for (const k of ['club', 'fanlife'] as const) { const u = o[k]; if (u) shopDress[k]?.setShirts(u) } }, warm: warmUp, rest, settle: (capMs?: number) => arrivals.settle(capMs), programs, textures, render, resize, viewYaw, look: (dy, dp) => { lookPend += dy; lookPitch = THREE.MathUtils.clamp(lookPitch + dp, -0.45, 0.6); lookT = performance.now() / 1000 }, pet: () => { const d = pets?.dog(); return d ? {x: d.x, z: d.z, mode: d.mode} : null }, project, personAt: id => hoodDress?.at(id) ?? null, captionAt, voiceAt, setAge, setRoom: d => roomDressing?.set(d), setGone, setClock, setFamilyCar: (c, driving) => { famCar = c; famDriving = !!c && driving }, setBusRide: r => { busRide = r }, cityFocus: id => { horizonFocus = id; horizon?.focus(id) }, cityHorizon: () => horizon?.probe() ?? null, setBoards: (urls, crest) => bills?.show(urls, crest), setStickers: (list, wing) => { faces = list; faceWing = wing ?? null; faceT = 1 }, shirt: () => wornKit?.id ?? '', stickerFaces: () => stickerIx.map(i => (pickups[i]!.item.userData.face as string | null | undefined) ?? null), bills: () => bills?.probe() ?? null, people: peopleProbe, street: () => hoodDress ? {shutter: hoodDress.shut, bodies: lifeDress?.bodies() ?? {}} : null, stats, profile, portrait: p => { portraitQA = p; const f = p ? portraitFig(p.who) : null, h = humanOf(f); f?.updateWorldMatrix(true, true); if (!h) return null
     // the face in numbers, from the posed, skinned geometry in the world (metres): skull top (Head mesh), eye line and one
     // eyeball (Eyes mesh), hair top, feet; head height = 2 × (skull top − eye line) (the eyes sit half way down a head)
     const wbox = (name: string) => { const o = h.model?.getObjectByName(name); if (!o) return null; const bx = new THREE.Box3(); o.updateWorldMatrix(true, true); o.traverse(n => { const sm = n as THREE.SkinnedMesh; if (!sm.isMesh) return; if (sm.isSkinnedMesh) { sm.computeBoundingBox(); bx.union(sm.boundingBox!.clone().applyMatrix4(sm.matrixWorld)) } else { sm.geometry.computeBoundingBox(); bx.union(sm.geometry.boundingBox!.clone().applyMatrix4(sm.matrixWorld)) } }); return bx.isEmpty() ? null : bx }

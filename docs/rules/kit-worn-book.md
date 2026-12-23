@@ -1,0 +1,10 @@
+# One kit book: every shirt taken apart once, for every feature (owner, 23.12.2026)
+
+The owner, with two pictures of the level he wants (Hapoel Tel Aviv 1998/99, Panathinaikos 1995/96): the match shirts LIFE's people wear are as realistic and as faithful to the original as there is; **the crest is the one that belongs to that shirt's design**; every feature uses the same breakdown and graphics.
+
+- **The book.** `public/club-kits/worn/<club>.json`, one record per shirt of the archive (`lib/kit/worn/record.ts`): cut of the neck, cloth, what is woven or printed, and the crest, maker and sponsor each at its measured place in metres, with tags and a grade. `content/generated/kits-worn.json` is what a server page needs of it (`lib/clubs/kits-worn.ts`, `clubKitIndex(...).records[].worn`). Ask it by season, slot and tag with `homeOf` and `findKits`. No feature keeps a second breakdown of a shirt.
+- **Grades say how sure we are.** `checked`: read by eye against the owner's drawing or a photograph (`ref` names it). `catalogue`: converted from a catalogue drawing. `drawn`: from a description. A season without a reference stays `drawn`; nothing is guessed up to `checked`.
+- **Accuracy goes in by hand.** `scripts/kits/worn/checked.py` holds the checked shirts, `cut-marks.py` the lettering and crests cut from the originals. `npm run kits:worn` builds the book, photographs the checked garments and puts each picture on its card.
+- **One card for all.** The checked shirt's own picture sits on `public/club-kits/<club>/svg/<id>.svg`, the file the album, gates, trivia, share cards and shop already draw. The tagged layers stay in the file, unseen. The owner's own drawing is never covered.
+- **LIFE wears the garment**: a jersey cut and hung in a cloth simulation (`scripts/kits/jersey`), five bodies, three necks, painted from the record (`lib/kit/worn/paint.ts`), fitted by the bones (`rush-render/human/jersey.ts`). A shirt with no record is a plain one in its colours.
+- **Look before shipping**: `/qa/life-shirts?club=&id=&age=`. Held by `tests/clubs/kits-worn.test.ts`.

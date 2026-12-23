@@ -81,15 +81,16 @@ describe('LIFE · an empty name never blanks the hero’s', () => {
   })
 })
 
-import {paintBackPrint, printInk, SHIRT_W} from '@/lib/life/hood/shirtMap'
+import {ATLAS, plainWorn} from '@/lib/kit/worn/record'
+import {paintWorn, printInk} from '@/lib/kit/worn/paint'
 describe('LIFE · the print on his back (U26 on the body)', () => {
-  const ctx = () => { const calls: {t: string; x: number; y: number; ink: unknown; font: string}[] = []; const g = {fillStyle: '' as unknown, font: '', textAlign: 'left' as CanvasTextAlign, textBaseline: 'top' as CanvasTextBaseline, save() {}, restore() {}, setTransform() {}, fillText(t: string, x: number, y: number) { calls.push({t, x, y, ink: g.fillStyle, font: g.font}) }}; return {g, calls} }
-  it('lays the name over the number on the back panel, on both sides of the wrap, in an ink that reads', () => {
-    const {g, calls} = ctx(); paintBackPrint(g, {name: 'PETROS', number: 7}, '#c8102e')
-    expect(calls.map(c => c.t)).toEqual(['PETROS', '7', 'PETROS', '7'])
-    expect(new Set(calls.map(c => c.x))).toEqual(new Set([0, SHIRT_W]))
-    expect(calls[0]!.y).toBeLessThan(calls[1]!.y); expect(calls[0]!.ink).toBe('#fafafa')
-    expect(printInk('#ffffff')).toBe('#141414')
+  const paint = (main: string, print: {name: string; number: number | null} | null) => { const said: {t: string; x: number; y: number; ink: unknown}[] = []
+    const g = new Proxy({} as Record<string, unknown>, {get: (o, k) => k === 'fillText' ? (t: string, x: number, y: number) => void said.push({t, x, y, ink: o.fillStyle}) : k === 'measureText' ? () => ({width: 10}) : k in o ? o[k as string] : () => ({addColorStop() {}}), set: (o, k, v) => { o[k as string] = v; return true }})
+    paintWorn(g as unknown as CanvasRenderingContext2D, 1024, plainWorn({id: 'x', year: 1990, season: '1990-91', svg: '/x.svg', main, trim: '#ffffff'}), new Map(), print); return said }
+  it('lays the name over the number in the middle of the back panel, in an ink that reads', () => {
+    const c = paint('#c8102e', {name: 'PETROS', number: 7}); expect(c.map(x => x.t)).toEqual(['PETROS', '7'])
+    for (const x of c) expect(x.x).toBeCloseTo(ATLAS.back.x / ATLAS.size * 1024, 0)
+    expect(c[0]!.y).toBeLessThan(c[1]!.y); expect(c[0]!.ink).toBe('#ffffff'); expect(printInk('#ffffff')).toBe('#16181d')
   })
-  it('a blank print paints nothing', () => { const {g, calls} = ctx(); paintBackPrint(g, {name: '', number: null}, '#000000'); expect(calls).toHaveLength(0) })
+  it('no print paints nothing', () => expect(paint('#000000', null)).toHaveLength(0))
 })

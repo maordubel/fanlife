@@ -23,7 +23,7 @@ export function CineQa({ film: id, club, skin, things, nights, born, signs, lite
   const date = (on: string | null, y: number) => (on ? new Date(on).toLocaleDateString(skin.lang ?? 'en', { day: 'numeric', month: 'long', year: 'numeric' }) : String(y))
   return (
     <div style={{ position: 'fixed', inset: 0 }}>
-      <Cine w={k => hoodWord(k)} film={film} dress={dress} signs={signs} club={club} year={year} lite={lite} reduced={reduced} crest={things.crest} date={date} onDone={() => undefined} qa />
+      <Cine w={k => hoodWord(k)} film={film} dress={dress} signs={signs} club={club} year={year} lite={lite} reduced={reduced} crest={things.crest} date={date} heroTop={kit ? { top: kit.main, trim: kit.collar, worn: kit.worn } : null} onDone={() => undefined} qa />
     </div>
   )
 }
