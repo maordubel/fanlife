@@ -16,6 +16,7 @@ import {reachTwoBone} from './ik'
 import {MOOD_ROWS, speak, U, UNITS} from './face'
 import {castWear, type Mien} from './castWear'
 import {heroMotion, motionFor, type Motion} from './motion'
+import {BIKE} from '../wheels'
 import {carriesHeroGait, forgetCarriage, gaitBand, heroCarriage, newBand, type CarriageIn} from './heroGait'
 import {leadKey, leads} from './leads'
 import {signatures, signatureName, dressTop, wornDenim} from './signatures'
@@ -124,11 +125,11 @@ function onBody(root: THREE.Object3D, out: THREE.Vector3, k: number, sc: number,
 const PROC = ['spine_01', 'spine_02', 'spine_03', 'neck_01', 'head', 'eye_l', 'eye_r', 'thigh_l', 'thigh_r', 'calf_l', 'calf_r', 'foot_l', 'foot_r', 'clavicle_l', 'clavicle_r'] as const
 /** bones turned by hand after the clips. The mixer only writes a bone when its own result changed, so each keeps what the
  *  clips last gave it (`base`) and what was left on it (`last`): a held pose is never turned twice. */
-const HAND = [...PROC, 'upperarm_l', 'upperarm_r', 'lowerarm_l', 'lowerarm_r'] as const
+const HAND = [...PROC, 'upperarm_l', 'upperarm_r', 'lowerarm_l', 'lowerarm_r', 'hand_l', 'hand_r', 'pelvis'] as const
 /** the bones `turn` can turn: the hand-turned ones and the upper arms (the player's carriage, heroGait.ts) */
-const TURNED = [...PROC, 'upperarm_l', 'upperarm_r'] as const
+const TURNED = [...PROC, 'upperarm_l', 'upperarm_r', 'pelvis'] as const
 /** the walk band's scratch, and what the player's carriage reads each frame (heroGait.ts) */
-const BAND = newBand(), CIN: CarriageIn = {ph: 0, walk: 0, still: 0, t: 0, seed: 0, dt: 0, live: false, busy: false, on: false}
+const BAND = newBand(), CIN: CarriageIn = {walk: 0, still: 0, t: 0, seed: 0, dt: 0, live: false, busy: false, on: false}
 let turning: Human | null = null
 const turnHero = (bone: string, x: number, y: number, z: number) => { if (turning) turn(turning, bone, x, y, z) }
 /** past this many metres a face's brows, lashes, eyes, mouth and catch-lights are not drawn */
@@ -484,6 +485,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
     h.root.updateMatrixWorld(true)
     h.root.getWorldQuaternion(q1).invert()
     for (const n of TURNED) { const bn = h.b[n]; if (!bn) continue; const q = bn.getWorldQuaternion(new THREE.Quaternion()).premultiply(q1); h.qb[n] = q; h.qi[n] = q.clone().invert() }
+    gripPose(h, q1)
     const hs = a.height / 1.78
     const anchor = (bone: string) => { const g = new THREE.Group(); g.quaternion.copy(h.qi[bone]!); h.b[bone]!.add(g); return g }
     const local = (bone: string, of: string, out: THREE.Vector3) => { h.b[of]!.getWorldPosition(out); h.b[bone]!.getWorldPosition(v2); return out.sub(v2).applyQuaternion(q1).divideScalar(h.scale) }
@@ -723,7 +725,7 @@ function act(h: Human, name: string, layer: Layer): Act | null {
   return A
 }
 /** captured gaits played by the ground covered, not the clock */
-const GAIT_CLIPS = new Set(['ual_walk', 'ual_walk_formal', 'ual_jog'])
+const GAIT_CLIPS = new Set(['ual_walk', 'ual_walk_formal', 'ual_jog', 'cmu_stride', 'cmu_run'])
 const want = (h: Human, name: string, layer: Layer, w: number) => { const A = act(h, name, layer); if (A && w > A.want) A.want = w }
 /** a turn in the figure's own axes (x down/forward, y to his left, z a tilt) laid on a bone after the clips */
 function turn(h: Human, bone: string, x: number, y: number, z: number): void {
@@ -741,6 +743,50 @@ const IDLE_HAND: Partial<Record<IdleKind, readonly [string, number]>> = {pockets
 /** how far down an idle looks (radians of the head) */
 const IDLE_DOWN: Partial<Record<IdleKind, number>> = {phone: 0.42, paper: 0.34, count: 0.45, drum: 0.12, bounce: 0.3, pockets: 0.04}
 
+const seatAt = new THREE.Vector3(), rideQ = new THREE.Quaternion(), rideP = new THREE.Quaternion(), rideE = new THREE.Euler()
+/**
+ * Seated on the bicycle (wheels.ts BIKE), his root on the road under it: the hips on the saddle, tipped a little forward,
+ * then each leg reaches for its own pedal (two bones, the knee over the foot) and the foot lies on it: the heel a little
+ * down as he pushes, a little up as the pedal comes round. Nothing slides: the sole is wherever the pedal is.
+ */
+function rideBike(h: Human, cy: NonNullable<Pose['cycle']>): void {
+  const p = h.b.pelvis, qb = h.qb.pelvis; if (!p?.parent || !qb || !h.model) return
+  const k = cy.size, sc = h.scale
+  h.root.updateWorldMatrix(true, true); h.root.getWorldQuaternion(rideQ)
+  // the pelvis faces the way he rides: level, tipped forward, and given a little to the leg that pushes
+  p.parent.getWorldQuaternion(rideP).invert()
+  p.quaternion.copy(rideP).multiply(rideQ).multiply(q1.setFromEuler(rideE.set(0.2 + 0.08 * cy.push, 0, Math.sin(cy.crank) * -0.02, 'YXZ'))).multiply(qb)
+  // the hip joints a hand's breadth over the saddle (the bone's own place against his thighs is his skeleton's)
+  p.updateMatrixWorld(true); h.b.thigh_l!.getWorldPosition(v1); h.b.thigh_r!.getWorldPosition(v2); v1.lerp(v2, 0.5)
+  h.root.localToWorld(seatAt.set(0, (BIKE.seatY + 0.075) * k / sc, (BIKE.seatZ + 0.015) * k / sc)).sub(v1); p.getWorldPosition(v2).add(seatAt); p.position.copy(p.parent.worldToLocal(v2)); p.updateMatrixWorld(true)
+  for (const [s, side, ph] of LEGS) {
+    const foot = h.b['foot_' + s], calf = h.b['calf_' + s], fq = h.qb['foot_' + s]; if (!foot || !calf || !fq) continue
+    const a = cy.crank + ph, pitch = 0.16 - 0.2 * Math.cos(a) * 0.6 + 0.14 * Math.max(0, Math.sin(a)), ch = Math.cos(pitch), sh = Math.sin(pitch), back = 0.115, up = 0.105
+    // the ankle over and behind the ball of the foot, turned with the foot's own pitch (toes down is +)
+    h.root.localToWorld(v1.set(side * BIKE.pedalX * 0.94 * k / sc, (BIKE.crankY + Math.sin(a) * BIKE.crank + up * ch + back * sh) * k / sc, (BIKE.crankZ + Math.cos(a) * BIKE.crank - back * ch + up * sh) * k / sc))
+    reachTwoBone(h.b['thigh_' + s]!, calf, foot, v1, 1, 0.995)
+    h.b['thigh_' + s]!.updateMatrixWorld(true); calf.getWorldQuaternion(rideP).invert()
+    foot.quaternion.copy(rideP).multiply(rideQ).multiply(q1.setFromEuler(rideE.set(pitch, side * 0.06, 0, 'YXZ'))).multiply(fq); foot.updateMatrixWorld(true)
+  }
+}
+/** how a hand lies on the bicycle's grip, in the rider's own axes (kept beside the bind pose, `qb`): the back of the hand on
+ *  the line of the forearm, the knuckles along the grip, the thumb to the middle, whatever way this body's hands were modelled */
+function gripPose(h: Human, inv: THREE.Quaternion): void {
+  const basis = (fwd: THREE.Vector3, thumb: THREE.Vector3) => { const f = fwd.clone().normalize(), a = thumb.clone().addScaledVector(f, -thumb.dot(f)).normalize(); return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(f, a, f.clone().cross(a))) }
+  for (const [s, side] of LEGS) {
+    const hand = h.b['hand_' + s], mid = h.b['middle_01_' + s], idx = h.b['index_01_' + s], pin = h.b['pinky_01_' + s]; if (!hand || !mid || !idx || !pin) continue
+    const at = (o: THREE.Object3D) => o.getWorldPosition(new THREE.Vector3()).applyQuaternion(inv), was = basis(at(mid).sub(at(hand)), at(idx).sub(at(pin)))
+    const now = basis(new THREE.Vector3(side * 0.2, -0.22, 0.95), new THREE.Vector3(-side, 0, 0.24))
+    h.qb['grip_' + s] = now.multiply(was.invert()).multiply(hand.getWorldQuaternion(new THREE.Quaternion()).premultiply(inv))
+  }
+}
+function gripBars(h: Human, s: 'l' | 'r', w: number): void {
+  const hand = h.b['hand_' + s], q = h.qb['grip_' + s]; if (!hand?.parent || !q) return
+  hand.parent.updateWorldMatrix(true, false); hand.parent.getWorldQuaternion(rideP).invert(); h.root.getWorldQuaternion(rideQ)
+  hand.quaternion.slerp(rideP.multiply(rideQ).multiply(q), w)
+}
+const LEGS = [['l', 1, 0], ['r', -1, Math.PI]] as const
+
 function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: THREE.Object3D, st: Pose, t: number, dt: number) => void): void {
   if (h.classic && h.classic.visible && (h.classic.userData as {J?: unknown}).J) classicPose(h.classic, st, t, dt)
   if (!h.model || !h.mixer || !h.asset || !h.skinned) return
@@ -756,7 +802,7 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   const M = h.motion, gw = M && M.walk !== 'walk' ? a.gait(M.walk) : null, gr = M && M.run !== 'run' ? a.gait(M.run) : null
   const walkName = gw ? M!.walk : 'walk', runName = gr ? M!.run : 'run', strideK = M?.stride ?? 1
   const wLen = (gw?.len ?? a.stride.walk) * strideK, wDur = gw?.dur ?? a.stride.walkT, rLen = (gr?.len ?? a.stride.run) * strideK, rDur = gr?.dur ?? a.stride.runT
-  const B = gaitBand(BAND, sp, wLen, wDur, rLen, rDur, sc), moving = B.moving, run = B.run
+  const B = gaitBand(BAND, sp, wLen, wDur, rLen, rDur, sc, walkName === 'cmu_stride'), moving = B.moving, run = B.run
   if (live) S.ph = (S.ph + dt * sp / B.cycle) % 1
   const sit = st.sit || st.ride, kneel = Math.max(st.kneel ?? 0, st.knees ? 1 : 0, (st.crouch ?? 0) * 0.6)
   const still = 1 - moving
@@ -818,7 +864,7 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   else if (held && a.clip(held[0], 'arms')) { want(h, held[0], 'arms', held[1] * still); if (a.clip('hand_relaxed', 'arms')) want(h, 'hand_relaxed', 'arms', 0.9) }
   // a hand with nothing to do is never a flat fan: the fingers rest curled (about three parts relaxed to one part of the
   // clip's own straight fingers) and close and open a little, slowly, as hands at rest do (`RELAX_W`, `GRIP_W`)
-  else { const r = relaxHands(t, S.seed); if (a.clip('hand_relaxed', 'arms')) want(h, 'hand_relaxed', 'arms', r.relax); if (a.clip('hand_fist', 'arms')) want(h, 'hand_fist', 'arms', r.grip) }
+  else { const r = relaxHands(t, S.seed); if (a.clip('hand_relaxed', 'arms')) want(h, 'hand_relaxed', 'arms', r.relax); if (a.clip('hand_fist', 'arms')) want(h, 'hand_fist', 'arms', st.cycle ? 14 : r.grip + RUN_GRIP * run * moving) }
   const rate = ez(5.5)
   for (const A of h.acts.values()) {
     A.w += (A.want - A.w) * rate
@@ -867,20 +913,16 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   turn(h, 'head', -style.chin * own + (ov?.headX ?? 0), 0, ov?.headZ ?? 0)
   if (ov && (ov.clavL || ov.clavR)) { turn(h, 'clavicle_l', 0, 0, ov.clavL); turn(h, 'clavicle_r', 0, 0, ov.clavR) }
   if (st.ride) { turn(h, 'thigh_l', 0, 0.42, 0); turn(h, 'thigh_r', 0, -0.42, 0) }
-  // on a bicycle (owner, 19.12.2026: "riding as natural as the walking"): sat on the saddle, the thighs forward and each
-  // knee rising and falling with its pedal, half a turn apart, the back over the bars and both hands on the grips (below)
+  // on a bicycle: his hips and his feet are put on it below (`rideBike`); here the back: a little over the bars, the chest open
   const cy = st.cycle
-  if (cy) for (const [side, ph] of [['l', cy.crank], ['r', cy.crank + Math.PI]] as const) {
-    const up = Math.sin(ph)
-    turn(h, 'thigh_' + side, -(1.0 + 0.36 * up), side === 'l' ? 0.06 : -0.06, 0)
-    turn(h, 'calf_' + side, 1.15 + 0.42 * up, 0, 0)
-    turn(h, 'foot_' + side, -0.25 - 0.15 * Math.cos(ph), 0, 0)
-  }
+  if (cy) { const push = cy.push, rock = Math.sin(cy.crank) * (0.018 + 0.03 * push)
+    turn(h, 'spine_01', 0.05 + 0.09 * push, 0, rock); turn(h, 'spine_02', 0.05 * push, 0, -rock * 0.7); turn(h, 'spine_03', -0.05, 0, -rock * 0.3)
+    turn(h, 'neck_01', -0.08 - 0.05 * push, 0, 0); turn(h, 'head', -0.07 - 0.05 * push, 0, 0) }
   if (gest === 'kick' && !kickClip) { const kk = Math.sin(clamp(S.gT / 0.45, 0, 1) * Math.PI); turn(h, 'thigh_r', -kk * 1.0, 0, 0) }
   // the player's own walk and stance (owner, 21.12.2026: sure of himself, unhurried, a little swagger; heroGait.ts): only
   // him, only on his feet with his body his own (a gesture, a line or a look somewhere keeps only the posture)
   if (carriesHeroGait(h.o)) { turning = h
-    CIN.ph = S.ph; CIN.walk = moving * (1 - run); CIN.still = still; CIN.t = t; CIN.seed = S.seed; CIN.dt = dt; CIN.live = live
+    CIN.walk = moving * (1 - run); CIN.still = still; CIN.t = t; CIN.seed = S.seed; CIN.dt = dt; CIN.live = live
     CIN.busy = !!(gest || talking || upName || st.gaze); CIN.on = !sit && !kneel && !cy && !st.carry && !cheer
     heroCarriage(h, CIN, turnHero); turning = null }
   // the eyes get there before the head, and are never quite still
@@ -894,8 +936,9 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   const self = (x: number, y: number, z: number, out: THREE.Vector3) => h.root.localToWorld(out.set(x / sc, y / sc, z / sc))
   // a gesture's hands (bodyLanguage.ts): the offer, the point, the open palms, the shrug, both up for a lift, hand in hand
   if (R) { h.tR.set(R.x, R.y, R.z); ikR = 1 } else if (ov?.rOn && ov.ik > 0) { gestureAt(h, ov.r, ov.abs, h.tR); ikR = ov.ik }
-  if (cy && !R) { self(-cy.barW, cy.barY, cy.barZ, h.tR); ikR = 1 }
-  if (cy && !L) { self(cy.barW, cy.barY, cy.barZ, h.tL); ikL = 1 }
+  // (the wrist stands behind and a little over the grip his hand is closed on; `gripBars` turns the hand to it)
+  if (cy && !R) { self(-(BIKE.gripX - 0.014) * cy.size, (BIKE.gripY + 0.05) * cy.size, (BIKE.gripZ - 0.08) * cy.size, h.tR); ikR = 1 }
+  if (cy && !L) { self((BIKE.gripX - 0.014) * cy.size, (BIKE.gripY + 0.05) * cy.size, (BIKE.gripZ - 0.08) * cy.size, h.tL); ikL = 1 }
   else if (L) { h.tL.set(L.x, L.y, L.z); ikL = 1 } else if (ov?.lOn && ov.ik > 0) { gestureAt(h, ov.l, ov.abs, h.tL); ikL = ov.ik }
   // his idle's hands (hood/streetWear.ts): arms folded, hands in the pockets or behind the back, the phone, the paper, the
   // coins, the ball off the kerb; in metres of his own height, right hand at −x, forward +z
@@ -916,11 +959,13 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
       default: break
     }
   }
+  if (cy) rideBike(h, cy)
   S.ikR += (ikR - S.ikR) * ez(4.5); S.ikL += (ikL - S.ikL) * ez(4.5)
   if (S.ikR > 0.01 || S.ikL > 0.01) {
     h.root.updateWorldMatrix(true, false); h.model.updateMatrixWorld(true)
     if (S.ikR > 0.01) reachTwoBone(h.b.upperarm_r!, h.b.lowerarm_r!, h.b.hand_r!, h.tR, S.ikR * S.ikR * (3 - 2 * S.ikR))
     if (S.ikL > 0.01) reachTwoBone(h.b.upperarm_l!, h.b.lowerarm_l!, h.b.hand_l!, h.tL, S.ikL * S.ikL * (3 - 2 * S.ikL))
+    if (cy && !R) gripBars(h, 'r', S.ikR); if (cy && !L) gripBars(h, 'l', S.ikL)
   }
 
   for (let i = 0; i < h.mem.length; i++) { const m = h.mem[i]!; m.last.copy(m.b.quaternion) }
@@ -1037,6 +1082,8 @@ function measureHead(a: CharAsset, model: THREE.Object3D): {frac: number; id: st
 
 /** the resting hand: weights of the relaxed shape and of a light grip, over time (the mixer averages them with the clip's
  *  own fingers, weight 1). Never at rest exactly: the grip breathes between GRIP_W ± GRIP_AMP at about 0.07 Hz. */
+/** a runner's hand is a loose fist, never an open claw */
+const RUN_GRIP = 5
 export const RELAX_W = 3.4, RELAX_AMP = 0.5, GRIP_W = 0.46, GRIP_AMP = 0.2
 export function relaxHands(t: number, seed: number): {relax: number; grip: number} {
   return {relax: RELAX_W + Math.sin(t * 0.63 + seed) * RELAX_AMP, grip: GRIP_W + Math.sin(t * 0.41 + seed * 1.7) * GRIP_AMP}
