@@ -34,6 +34,8 @@ export type Arena = {
   floor(f: ArenaFrame): number | null
   /** after the bodies are posed: the flare, the ropes and the drum's stick go into the hands that hold them (`grip` reads a palm) */
   hold(f: ArenaFrame, grip: (who: string, side: 'l' | 'r', at: THREE.Vector3, axis: THREE.Vector3) => boolean): void
+  /** the act is being asked of him (story/call.ts): its set and its crowd are fetched while he answers; resolves with what is then to be warmed */
+  soon(k: ArenaFrame['scene']['k']): Promise<THREE.Object3D | null>
   dispose(): void
 }
 export type WorldActor = {x: number; z: number; y: number; face: number; pose: Pose; /** rolled over his feet, radians (a dive) */ roll: number}
@@ -457,6 +459,7 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
   const worldActor = (a: ArenaActor, f: ArenaFrame): WorldActor => { const w = toWorld(f.anchor, a.at); return {x: w.x, z: w.z, y: a.at.y, face: f.anchor.yaw + a.face, pose: worldPose(a.pose, f), roll: (a.pose.dive ?? 0) * 1.12 * (Math.cos(a.face) < 0 ? -1 : 1)} }
 
   return {
+    soon(k) { need(k); return k === 'rope' || k === 'chant' || k === 'frisk' ? end.come().then(() => end.group) : Promise.resolve(null) },
     update(f, _dt, warmed) {
       if (!f) {
         // before the stage is warmed the props stay in the scene (so their programs are built with the street's), parked out of sight

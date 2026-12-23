@@ -66,6 +66,8 @@ export type End = {
   group: THREE.Group
   /** fetch it (the act's poster is up while it comes) */
   need(): void
+  /** the crowd of the year is in (or could not be had) */
+  come: () => Promise<unknown>
   update(o: {lift: readonly number[]; roar: number; wait: number | null; dim: boolean; drum: number; showDrum: boolean; t: number; still: boolean; /** the cloth over them: how far up the end it reaches, metres */ under?: number; /** places kept free (he stands there), in the group's own metres */ clear?: readonly {x: number; z: number}[]}): void
 }
 export function createEnd(o: {keep: Keep; lite: boolean; a: string; b: string; ink: {chalk: string; dark: string}; year: () => number | null}): End {
@@ -104,13 +106,13 @@ export function createEnd(o: {keep: Keep; lite: boolean; a: string; b: string; i
   const poles = fans.filter(f => f.y > END.wall + 1.5 && Math.abs(f.x) < (lite ? 6 : 15)).filter((_, i, a) => i % Math.max(1, Math.floor(a.length / (lite ? 7 : 12))) === 2).slice(0, 12)
   const drum = new THREE.Mesh(low, stone); drum.name = 'acts3d-drum'; drum.visible = false; drum.position.set(-1.35, 0, 1.75); group.add(drum)
 
-  let asked = ''
+  let asked = '', coming: Promise<unknown> = Promise.resolve()
   function need() {
     const era = crowdOf(o.year()); if (asked === era) return; asked = era
     void loadSet('terrace').then(g => { const x = g && painted(g, {concrete: '#a8a49b', club: o.a, steel: '#7b8288', grass: '#4a6b3d', track: '#6d6b69', lamp: '#ffffff', line: '#d9d6ce'}, {lamp: 3}); if (x) ground.geometry = keep(x); else asked = '' })
     void loadSet('drum').then(g => { const x = g && painted(g, {club: o.a, skin: '#ece7da', wood: '#5c4632', steel: '#9aa0a6'}); if (x) { drum.geometry = keep(x); drum.userData.in = true } })
     void loadSet('flag').then(g => { const x = g && painted(g, {cloth: '#ffffff', wood: '#4a3a2c'}); if (x) { flags.geometry = keep(x); flags.userData.in = true } })
-    void loadSet(era).then(g => { if (!g || asked !== era) { if (!g) asked = ''; return }
+    coming = loadSet(era).then(g => { if (!g || asked !== era) { if (!g) asked = ''; return }
       const mats = new Map<string, THREE.MeshStandardMaterial>()
       g.traverse(q => { const m = q as THREE.Mesh; if (!m.isMesh) return
         const hit = /(\d)-(stand|up)/.exec(m.name) ?? /(\d)-(stand|up)/.exec(m.parent?.name ?? ''); if (!hit) return
@@ -120,7 +122,7 @@ export function createEnd(o: {keep: Keep; lite: boolean; a: string; b: string; i
   }
   const lift = [0, 0, 0]
   return {
-    group, need,
+    group, need, come: () => coming,
     update(f) {
       const at = [0, 0, 0, 0], ut = [0, 0, 0, 0]
       for (let i = 0; i < 3; i++) { lift[i] = f.lift[i] ?? 0; const wait = f.wait === i && !f.still ? 0.35 + 0.35 * Math.sin(f.t * 7) : f.wait === i ? 0.5 : 0; light.value.setComponent(i, (f.dim ? 0.62 : 0.86) + 0.75 * Math.min(1, lift[i]! * 1.3) + wait + 0.12 * f.roar) }

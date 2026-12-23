@@ -853,6 +853,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       const g = m && m.giver === who ? crewOffers({id: mid, way, place: m.place, act: wayAct(m, way)?.act ?? null, age: st.age}).find(x => !st.flags[crewFlag(x)]) : undefined
       // a grown man's matchday: his mate has a flare, and somebody has to get it in (acts3d/frisk.ts)
       const flare = !!m && m.giver === who && asksFlare({id: mid, way, giver: m.giver, age: st.age, allowed: flaresAllowed(club.id, yearOf(club.born, st.age)), done: !!st.flags[FLARE_DONE]})
+      if (flare) stageRef.current?.actSoon?.('frisk')
       if (flare) script = {...script, start: 'crew', nodes: {...script.nodes, crew: {id: 'crew', who, line: 'hood.flare.ask', choices: [{key: 'hood.flare.yes', to: null, effect: 'hood:flare'}, {key: 'hood.flare.no', to: script.start}]}}}
       else if (g) script = {...script, start: 'crew', nodes: {...script.nodes, crew: {id: 'crew', who, line: askKey(g), choices: [{key: 'hood.crew.join', to: null, effect: `hood:crew:${g}`}, {key: 'hood.crew.later', to: script.start}]}}} }
     // a night held at the barrier is not left by a word (play.ts → withoutDrop)
@@ -873,7 +874,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
    * out first, and a question he walked away from comes back). `night`: the end asks its leader whether he is on tonight.
    */
   const callRef = useRef<{act: ActId; mission: string | null; asked: boolean; at: number; night?: string} | null>(null), tonightRef = useRef(false)
-  const callFor = useCallback((act: ActId, mission: string) => { callRef.current = {act, mission, asked: false, at: (runRef.current?.sim.t ?? 0) + 0.6} }, [])
+  const callFor = useCallback((act: ActId, mission: string) => { callRef.current = {act, mission, asked: false, at: (runRef.current?.sim.t ?? 0) + 0.6}; const d = def3d(act); if (d) stageRef.current?.actSoon?.(d.kind) }, [])
   /** the mission an act was opened under: it is written there even when the mission ends in the frame the act does (audit 21.12.2026) */
   const crewEdition = useMemo(()=>playAct ? edition(club.things ?? undefined,club.id,yearOf(club.born,play.state.age),playAct,play.plan ?? '',play.state.age) : {},[playAct,club.things,club.id,club.born,play.state.age,play.plan])
   const actMission = useRef<string | null>(null)
@@ -1768,7 +1769,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       if (!run || st.day !== 6 || shellRef.current.screen !== 'playing' || filmRef.current || actOpen.current || pgCarry.current) return
       // the end itself comes first (story/call.ts): the megaphone, held out to one who has earned it, or tonight's question to the one who leads
       if (!callRef.current && !pendingDone.current) { const night = liveM.current?.of ?? `w${st.week}d${st.day}`, k = endCall(st, night)
-        if (k) { come('mate', run); setPlay({...playRef.current, state: {...st, flags: {...st.flags, [ASKED]: night, [HERE]: true}}})
+        if (k) { come('mate', run); stageRef.current?.actSoon?.('chant'); setPlay({...playRef.current, state: {...st, flags: {...st.flags, [ASKED]: night, [HERE]: true}}})
           if (k === 'tonight') callRef.current = {act: 'terrace-echo', mission: null, asked: false, at: run.sim.t + 0.4, night}; else openDrama(k === 'megaphone' ? 'gx-end-01' : 'gx-end-02')
           return } }
       const f = workerOn ? workerTalkNow(STAND_TALKS, st, club.id) : null; if (!f) { return }
