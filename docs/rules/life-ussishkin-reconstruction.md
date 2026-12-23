@@ -34,3 +34,5 @@ binding spec for the hall, to be rebuilt "exactly" in Blender from the supplied 
    Hapoel's; every other club gets the plain checkerboard and its own letters.
 10. **Look at the game's picture, not only Blender's.** `game_shots.mjs` draws the shipped files from the reference cameras.
     It found the billboard missing from the street since the first round: a mesh named like its parent hid the parent.
+11. **A new bake has a new address.** The files keep their names and are cached for a day, so the first deploy of this round served
+    the old building under the new maps. The game asks for them with the manifest's hash (`HALL_BUILD`, written by `pack.mjs`).

@@ -10,6 +10,10 @@ import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js'
  * arrives, and stays if it fails (a missing file, a decoder error, no WebP): the game is never worse than before.
  */
 export const HALL_ASSET_ROOT = '/life/ussishkin/'
+/** which bake this is: the manifest's own hash, written by pack.mjs and held by test. The files keep their names and are cached
+ *  for a day at the edge and in the browser, so without it a new bake's maps land on the old building (23.12.2026) */
+export const HALL_BUILD = 'f614f2ee'
+export const HALL_MODEL = `${HALL_ASSET_ROOT}arena.glb?v=${HALL_BUILD}`
 export type HallAtlas = 'envelope' | 'roof' | 'stands' | 'steel' | 'fixtures' | 'exterior'
 /** the atlases with a colour map, and those that also carry a normal map */
 export const HALL_ATLASES: readonly HallAtlas[] = ['envelope', 'roof', 'stands', 'steel', 'fixtures', 'exterior']
@@ -17,7 +21,7 @@ export const HALL_NORMALS: readonly HallAtlas[] = ['envelope', 'roof', 'exterior
 /** phone: 512, desk: 1024 (the fixtures' atlas is half of that) */
 export const hallTier = (lite: boolean): 512 | 1024 => lite ? 512 : 1024
 export const hallTexture = (atlas: HallAtlas, kind: 'color' | 'normal', tier: 512 | 1024) =>
-  `${HALL_ASSET_ROOT}${atlas}-${kind}-${atlas === 'fixtures' ? tier / 2 : tier}.webp`
+  `${HALL_ASSET_ROOT}${atlas}-${kind}-${atlas === 'fixtures' ? tier / 2 : tier}.webp?v=${HALL_BUILD}`
 
 export type HallAsset = {
   /** the inside, in the bowl's frame (u, y, v), under the bowl group */ interior: T.Object3D
@@ -67,7 +71,7 @@ async function fetchHall(tier: 512 | 1024): Promise<HallAsset | null> {
   })
   // every file settles before anything is used: if one fails, the ones that did load are disposed, not leaked
   const settled = await Promise.allSettled([
-    loader().loadAsync(HALL_ASSET_ROOT + 'arena.glb'),
+    loader().loadAsync(HALL_MODEL),
     ...HALL_ATLASES.map(a => take(hallTexture(a, 'color', tier), true)),
     ...(tier === 1024 ? HALL_NORMALS.map(a => take(hallTexture(a, 'normal', tier), false)) : []),
   ])
