@@ -160,7 +160,8 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
     for (const [id, v] of Object.entries(hood.venues ?? {})) if (v?.lot) plan[id] = v.lot
     const placed: Record<string, Rect> = {}
     for (const [k, r] of Object.entries(plan)) { const m = moves[k]; if (m) placed[k] = shifted(r, m.to.x - m.from.x, m.to.z - m.from.z) }
-    if (hood.stand) { const st = hood.stand, g = off('ground'); placed.ground = pilotWall ? {x0: Math.min(...pilotWall.map(p => p.x)), x1: Math.max(...pilotWall.map(p => p.x)), z0: Math.min(...pilotWall.map(p => p.z)), z1: Math.max(st.wallZ + g.z, ...pilotWall.map(p => p.z))} : shifted({x0: Math.min(st.pitch.x0, st.far.x0) - 12, x1: Math.max(st.pitch.x1) + 12, z0: st.far.z0 - st.far.rows * st.far.depth - 6, z1: st.wallZ + 2}, g.x, g.z) }
+    // (with the open ground round it: no room is set down in the way round the stadium)
+    if (hood.stand) { const st = hood.stand, g = off('ground'); placed.ground = pilotWall ? {x0: Math.min(...pilotWall.map(p => p.x)) - 24, x1: Math.max(...pilotWall.map(p => p.x)) + 24, z0: Math.min(...pilotWall.map(p => p.z)) - 24, z1: Math.max(st.wallZ + g.z, ...pilotWall.map(p => p.z)) + 6} : shifted({x0: Math.min(st.pitch.x0, st.far.x0) - 12, x1: Math.max(st.pitch.x1) + 12, z0: st.far.z0 - st.far.rows * st.far.depth - 6, z1: st.wallZ + 2}, g.x, g.z) }
     const bands = streetBands(d.streets)
     // land only: inside the district, off the beach, on the land side of the coast
     const beach = d.green.filter(g => g.kind === 'beach')
@@ -317,7 +318,7 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
     // nor inside another person: whoever is moved finds room between those who stand there already
     const taken:V[]=[], crowd=(x:number,z:number,r:number)=>taken.some(p=>Math.hypot(p.x-x,p.z-z)<r), here=<T extends V>(o:T):T=>{ taken.push({x:o.x,z:o.z}); return o }
     const stand=<T extends V>(o:T):T=>{ const q=land(o); if(inLot(q.x,q.z)||(!amiss(q.x,q.z)&&!crowd(q.x,q.z,0.4))) return here(q)
-      for(let r=0.4;r<=12;r+=0.4) for(let i=0;i<16;i++){ const x=q.x+Math.cos(i*Math.PI/8)*r, z=q.z+Math.sin(i*Math.PI/8)*r
+      for(let r=0.4;r<=24;r+=0.4) for(let i=0;i<16;i++){ const x=q.x+Math.cos(i*Math.PI/8)*r, z=q.z+Math.sin(i*Math.PI/8)*r
         if(!onRoad(d,x,z,0.25)&&!inWall(d.buildings,at(x,z,0.42))&&!inLot(x,z)&&Math.hypot(x-k.x,z-k.z)>1.7&&!crowd(x,z,0.6)&&openGround(city,x,z)) return here({...q,x,z}) }
       return here(q) }
     // the story's people first: each keeps his own solid body (a hidden stander at his very spot: hood/level.ts), and the

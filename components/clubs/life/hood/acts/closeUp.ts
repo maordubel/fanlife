@@ -1,6 +1,7 @@
 import * as T from 'three'
 import {MATCH_LOOK as L} from '@/lib/life/hood/acts/scenes/matchLook'
 import {type Round,drumCall} from './crewRounds'
+import {crewLine} from '@/lib/life/hood/acts/crew-lines'
 
 export const direct=(id:string)=>['drum','care','bags'].includes(id)
 export function closeUp(canvas:HTMLCanvasElement,s:Round,club:string,team:string,still:boolean){
@@ -121,9 +122,9 @@ export function closeUp(canvas:HTMLCanvasElement,s:Round,club:string,team:string
    obj(plane,wood,0,0,-6,32,28)
    const sheet=texture(640,760,g=>{
      g.fillStyle=paper;g.fillRect(0,0,640,760);g.fillStyle=ink;g.textAlign='center'
-     g.font='900 72px Georgia';g.fillText('Terrace Post',320,89,589);g.fillRect(22,107,596,7)
-     g.font='bold 22px Arial';g.fillText(club.toUpperCase()+'    /    MATCHDAY',320,147,560)
-     g.fillStyle=team;g.fillRect(28,173,584,172);g.fillStyle=paper;g.font='900 117px Impact, Arial';g.fillText('ALL IN',320,301,530)
+     g.font='900 72px Georgia';g.fillText(crewLine('hood.crew.sign.paper'),320,89,589);g.fillRect(22,107,596,7)
+     g.font='bold 22px Arial';g.fillText(club.toUpperCase()+'    /    '+crewLine('hood.crew.say.matchday'),320,147,560)
+     g.fillStyle=team;g.fillRect(28,173,584,172);g.fillStyle=paper;g.font='900 117px Impact, Arial';g.fillText(crewLine('hood.crew.sign.headline'),320,301,530)
      g.fillStyle=ink;for(let i=0;i<3;i++)for(let j=0;j<35;j++)g.fillRect(25+i*201,366+j*10,120+rnd()*67,5)
      g.lineWidth=8;g.strokeStyle=team;g.setLineDash([17,11]);g.beginPath();g.moveTo(20,442);g.lineTo(620,442);g.stroke()
    })
@@ -135,7 +136,7 @@ export function closeUp(canvas:HTMLCanvasElement,s:Round,club:string,team:string
    for(let j=0;j<5;j++){
      const bag=group(5.4+j*.44,2.2-j*.85,0);bag.rotation.z=-.29+j*.11
      obj(cube,j%2?team:paper,0,0,0,2.17,1.56,.16,bag)
-     obj(plane,label('ROW  0'+(j+1),ink,paper),0,0,.13,1.75,.34,1,bag)
+     obj(plane,label(crewLine('hood.crew.sign.row',{n:j+1}),ink,paper),0,0,.13,1.75,.34,1,bag)
      animate.push(()=>{bag.visible=s.n>j})
    }
    const scissors=group(5.7,-1,1);scissors.rotation.z=-.68
@@ -149,7 +150,7 @@ export function closeUp(canvas:HTMLCanvasElement,s:Round,club:string,team:string
    const film=keep(new T.MeshPhysicalMaterial({color:paper,transparent:true,opacity:.27,roughness:.22,side:T.DoubleSide,depthWrite:false}))
    obj(cube,film,0,0,0,2.72,3.68,.22,pocket)
    for(const a of [-1,1])obj(cube,L.card,a*1.32,0,.15,.04,3.6,.01,pocket)
-   const tags=Array.from({length:5},(_,i)=>obj(plane,label('ROW  0'+(i+1),team,paper),0,-1.19,.67,2.51,.45,1,pocket))
+   const tags=Array.from({length:5},(_,i)=>obj(plane,label(crewLine('hood.crew.sign.row',{n:i+1}),team,paper),0,-1.19,.67,2.51,.45,1,pocket))
    const pieces=keep(new T.InstancedMesh(cube,keep(new T.MeshStandardMaterial()),270))
    scene.add(pieces);pieces.frustumCulled=false
    const bits=Array.from({length:270},(_,j)=>{pieces.setColorAt(j,new T.Color([team,paper,paper,ink,team][j%5]!));return [rnd()-.5,rnd()-.5,rnd()] as const})
@@ -183,7 +184,7 @@ export function closeUp(canvas:HTMLCanvasElement,s:Round,club:string,team:string
      obj(cube,ink,0,-1.13,.34,1.82,1.2,.18,hut)
      for(const a of [-1,1])for(let i=0;i<4;i++)obj(cube,oak,a*(1+i*.24),-.49,.26,.025,2.48,.05,hut)
      for(const a of [-1,1])obj(cube,team,a*.98,1.1,.35,2.6,.28,.2,hut).rotation.z=-a*.46
-     obj(plane,label(side<0?'MAX':'BUDDY',paper,ink),0,.8,.44,2,.4,1,hut)
+     obj(plane,label(crewLine(side<0?'hood.crew.sign.max':'hood.crew.sign.buddy'),paper,ink),0,.8,.44,2,.4,1,hut)
    }
    obj(plane,shade,0,-2.05,-1,7,1.5)
    const fur=L.fur,ear=L.chestnut

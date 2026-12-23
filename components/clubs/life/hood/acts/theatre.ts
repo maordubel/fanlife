@@ -6,6 +6,8 @@ import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import models from './crewProps.json'
 import {art,order,wave,type Round} from './crewRounds'
 import {clamp} from './crewGame'
+import {crewLine} from '@/lib/life/hood/acts/crew-lines'
+import {boardWord} from '@/lib/life/hood/acts/board-words'
 
 const cream=L.paper,dark=L.ink
 export function theatre(canvas:HTMLCanvasElement,s:Round,club:string,team:string,athens:boolean,still:boolean,child:boolean){
@@ -76,7 +78,7 @@ export function theatre(canvas:HTMLCanvasElement,s:Round,club:string,team:string
  if(dog){
    prop('max',-1.75,0,-1.55,3.8).scale.setScalar(.7)
    for(let j=0;j<3;j++)mesh(keep(new T.CylinderGeometry(.15,.21,.115,18)),mat(j===0?team:dark),j*.45,.058,1.85)
-   sign('Shelter • Volunteers',0,2.1,-3.7,4.2)
+   sign(crewLine('hood.crew.sign.shelter'),0,2.1,-3.7,4.2)
    for(let j=-20;j<=20;j++)block(L.fence,j*.18,1,-3.85,.024,2,.024)
  }
  block(pitch?L.grass:road?L.street:stand?L.concrete:L.sand,0,-.105,0,75,.2,80)
@@ -112,7 +114,7 @@ export function theatre(canvas:HTMLCanvasElement,s:Round,club:string,team:string
      for(let i=0;i<18;i++)mesh(sphere,glow,x+i%6*.45-1.12,8.52+Math.floor(i/6)*.46,-11.85,.17,.17,.12)
    }
    sign(club,0,1.1,-8.25,5.5)
-   for(const x of [-6,6])sign(athens?'ΑΘΗΝΑ':'TEL AVIV',x,1.1,-8.25,5.5)
+   for(const x of [-6,6])sign(athens?'ΑΘΗΝΑ':crewLine('hood.crew.say.tel-aviv'),x,1.1,-8.25,5.5)
    const crowd=farBodies(640)
    keep(crowd.mesh.geometry);keep(crowd.mesh.material);scene.add(crowd.mesh)
    const tees=[team,cream,dark,team,team,L.faded].map(c=>new T.Color(c))
@@ -190,7 +192,7 @@ export function theatre(canvas:HTMLCanvasElement,s:Round,club:string,team:string
    for(let j=-1;j<=1;j+=2)block(dark,j*1.63,.37,.45,.12,.8,.85)
    block(L.shelf,0,1.45,-1.55,5,3,.32)
    for(let r=0;r<5;r++)for(let a=-8;a<=8;a++)block([team,cream,L.card,L.binding][Math.abs(3*a+r)%4]!,a*.27,.92+r*.34,-1.31,.235,.3,.22)
-   sign(id==='kiosk'?(athens?'ΠΕΡΙΠΤΕΡΟ':'RAFI’S KIOSK'):club,0,2.85,-1.04,4)
+   sign(id==='kiosk'?(athens?'ΠΕΡΙΠΤΕΡΟ':crewLine('hood.crew.sign.kiosk')):club,0,2.85,-1.04,4)
    for(let a=0;a<22;a++)block(a%3===0?team:cream,(a%7-3)*.32,.9+Math.floor(a/7)*.012,.22+Math.floor(a/7)*.21,.26,.02,.17)
    if(id==='print'){block(L.copier,-.84,1.18,.45,1.14,.6,.74);block(dark,-.84,1.52,.45,1.05,.05,.69)}
    if(id==='kiosk')for(let a=0;a<5;a++)mesh(keep(new T.CylinderGeometry(.07,.07,.29,14)),mat(a%2?team:L.tin),a*.18+.32,1.02,.58)
@@ -218,7 +220,7 @@ export function theatre(canvas:HTMLCanvasElement,s:Round,club:string,team:string
        const tag=paper(192,256),g=tag.ctx
        g.fillStyle=cream;g.fillRect(0,0,192,256);g.fillStyle=team;g.fillRect(6,7,180,242)
        g.fillStyle=cream;g.textAlign='center';g.font='900 30px Arial'
-       g.fillText(id==='stall'?['SCARF','SHIRT','PACK'][j%3]!:'LIFE',96,45)
+       g.fillText(id==='stall'?[boardWord('hood.board.thing.scarf'),boardWord('hood.board.thing.shirt'),crewLine('hood.crew.sign.pack')][j%3]!:'LIFE',96,45,174)
        g.font='900 96px Arial';g.fillText(String(j+7),96,162)
        g.font='bold 21px Arial';g.fillText(club,96,224,174)
        const card=mesh(plane,tag.m,x,1.063,.68,.32,.41);card.rotation.x=-.52

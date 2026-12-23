@@ -3150,7 +3150,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         <button className="min-h-tap px-2" onClick={()=>{
           const report={district:streets?.audit(),club:club.id,take:rehearsal,year:streetYear,x:run.sim.x,z:run.sim.z,screen,plan:play.plan,day:play.state.day,week:play.state.week,viewport:[innerWidth,innerHeight],stats:stageRef.current?.stats()}
           const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(report)],{type:'application/json'}));a.download='life-take.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
-        }}>Export report</button>
+        }}>{w('hood.crew.report')}</button>
         <a className="block min-h-tap" href="/master/admin/director">Director</a>
       </details>}
       <canvas key={canvasKey} ref={canvasRef} className={css.lgCanvas} data-look={lookV} aria-hidden="true" />

@@ -41,18 +41,21 @@ export function castSpots(cast: readonly CastEntry[], a: CastAreas): CastSpot[] 
   for (const c of cast) {
     const zone = a.zone[c.at]
     if (!zone?.length) continue
-    const pts = lattice(zone)
-    if (!pts.length) continue
     // a person keeps his own spot for life: start from his own point in the lattice, walk on until one is free of things,
-    // of the way in, and of anybody whose years overlap his (two people in different decades may share a corner)
-    const start = hash(c.id) % pts.length
+    // of the way in, and of everybody. A full room (its furniture stands since 23.12.2026) shares a corner between people of
+    // different decades first, then lets them stand a little closer; nobody of the book is left out of his place
     let spot: {x: number; z: number} | null = null
-    for (let i = 0; i < pts.length && !spot; i++) {
-      const p = pts[(start + i * 7) % pts.length]!
-      if (a.solid.some(o => inside(o, p.x, p.z, 0.38))) continue
-      if (a.keepOut.some(k => Math.hypot(k.x - p.x, k.z - p.z) < k.r)) continue
-      if (taken.some(t => t.from <= c.to && c.from <= t.to && Math.hypot(t.x - p.x, t.z - p.z) < GAP)) continue
-      spot = p
+    for (const pass of [{step: 0.4, near: 1, shared: false}, {step: 0.2, near: 0.8, shared: false}, {step: 0.4, near: 1, shared: true}, {step: 0.2, near: 0.7, shared: true}]) {
+      const pts = lattice(zone, pass.step); if (!pts.length) continue
+      const start = hash(c.id) % pts.length
+      for (let i = 0; i < pts.length && !spot; i++) {
+        const p = pts[(start + i * 7) % pts.length]!
+        if (a.solid.some(o => inside(o, p.x, p.z, 0.38 * pass.near))) continue
+        if (a.keepOut.some(k => Math.hypot(k.x - p.x, k.z - p.z) < k.r * pass.near)) continue
+        if (taken.some(t => (!pass.shared || (t.from <= c.to && c.from <= t.to)) && Math.hypot(t.x - p.x, t.z - p.z) < GAP * pass.near)) continue
+        spot = p
+      }
+      if (spot) break
     }
     if (!spot) continue
     taken.push({...spot, from: c.from, to: c.to})
