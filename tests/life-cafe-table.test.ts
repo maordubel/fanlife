@@ -36,6 +36,7 @@ describe('no man from the future', () => {
     expect(from).toBeGreaterThan(1900); expect(yearReady(poolOfYear(pool, from - 1))).toBe(false)
     expect(tableOpen({rumble: true, rumbleFrom: from}, from)).toBe(true); expect(tableOpen({rumble: true, rumbleFrom: from}, from - 1)).toBe(false)
     const then = poolOfYear(pool, from); expect(then.every(p => p.fromYear !== null && p.fromYear <= from)).toBe(true)
+    expect(then.every(p => p.toYear === null || p.toYear <= from)).toBe(true); expect(pool.some(p => p.fromYear !== null && p.fromYear <= from && (p.toYear ?? 0) > from)).toBe(true)
     for (let seed = 1; seed <= 6; seed++) {
       const rival = dealRival(then, seed)!; expect(rival).not.toBeNull()
       const his = new Set(rival.map(c => c.id)), cards = then.filter(p => !his.has(p.id)).map(cardOf)

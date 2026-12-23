@@ -100,9 +100,9 @@ export const fits=(x:{position:Pos;free?:boolean;alt?:readonly Pos[]},pos:Pos)=>
 export const strip=(r:Rated):RumbleCard=>({id:r.id,name:r.name,position:r.position,price:r.price,fromYear:r.fromYear,toYear:r.toYear,...(r.alt?{alt:r.alt}:{}),...(r.free?{free:true}:{})})
 /**
  * LIFE's café table (mini-games wave 1): the men a year could have known. Whoever has no sourced first year is left out,
- * because nobody can say he had arrived. `yearReady` is the point from which a whole table can be dealt from them.
+ * because nobody can say he had arrived, and one who is still there has no last year yet (nor its shirt). `yearReady` is the point from which a whole table can be dealt from them.
  */
-export const poolOfYear=(pool:Rated[],year?:number|null):Rated[]=>year==null?pool:pool.filter(p=>p.fromYear!==null&&p.fromYear<=year)
+export const poolOfYear=(pool:Rated[],year?:number|null):Rated[]=>year==null?pool:pool.filter(p=>p.fromYear!==null&&p.fromYear<=year).map(p=>p.toYear!==null&&p.toYear>year?{...p,toYear:null}:p)
 export const isRumbleYear=(y:unknown):y is number=>Number.isInteger(y)&&(y as number)>=1900&&(y as number)<=2100
 export function yearReady(pool:Rated[]):boolean{const n=(p:Pos)=>pool.filter(x=>x.position===p).length;return n('GK')>=5&&n('DF')>=14&&n('MF')>=14&&n('FW')>=14}
 export function rumbleFrom(pool:Rated[]):number|null{
