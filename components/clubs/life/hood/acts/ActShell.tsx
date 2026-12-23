@@ -129,7 +129,7 @@ export function ActShell({beforeStart,w, act, stage, flow, hud, cue, onCommand, 
               {cue.actions.map((a,i)=><button type="button" key={a} data-life={'act-move-'+i} disabled={phase!=='play'||cue.locked} onClick={()=>onCommand(i)}>{a}</button>)}
             </div>}
             {controls.length > 0 && <div className={css.ctls} data-n={controls.length}>{controls.map(c => (
-              <button key={c.id} type="button" className={css.ctl + ' min-h-tap'} data-life={`act-ctl-${c.id}`} disabled={phase !== 'play'}
+              <button key={c.id} type="button" className={css.ctl + ' min-h-tap'} data-life={`act-ctl-${c.id}`} data-big={!!c.hold} disabled={phase !== 'play'}
                 style={c.value === null ? undefined : {'--v': Math.abs(c.value) <= 1 ? Math.abs(c.value) : 1} as CSSProperties}
                 {...(c.hold ? {onPointerDown: (e: ReactPointerEvent<HTMLButtonElement>) => { e.currentTarget.setPointerCapture(e.pointerId); onControl?.(c.id, true) }, onPointerUp: () => onControl?.(c.id, false), onPointerCancel: () => onControl?.(c.id, false, true), onContextMenu: (e: React.MouseEvent)=>e.preventDefault()} : {onClick: () => onControl?.(c.id, true)})}>{c.label}</button>))}</div>}
 
@@ -176,9 +176,9 @@ function Hud({w, hud, streak, reduced, where}: {w: W; hud: ShellHud; streak: num
   const R = 20, C = 2 * Math.PI * R, last = hud.secs !== null && hud.secs <= 5
   return (
     <div className={css.hud} data-where={where} data-life={where === 'top' ? 'act-hud' : undefined} aria-hidden={where === 'side' ? true : undefined}>
-      <div className={css.ring} data-last={last && !reduced} aria-label={hud.secs === null ? undefined : w('story.act.shell.secs', {n: String(hud.secs)})}>
+      <div className={css.ring} data-last={last && !reduced} aria-label={hud.secs === null ? (hud.left == null ? undefined : w('story.act.shell.balls', {n: String(hud.left)})) : w('story.act.shell.secs', {n: String(hud.secs)})}>
         <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r={R} className={css.ringBack} /><circle cx="24" cy="24" r={R} className={css.ringFront} style={{strokeDasharray: C, strokeDashoffset: C * (1 - (hud.clock ?? 1))}} /></svg>
-        <b>{hud.secs ?? ''}</b>
+        <b>{hud.secs ?? hud.left ?? ''}</b>
       </div>
       <div className={css.goalBox}>
         {hud.count

@@ -193,6 +193,9 @@ export const AFTER: readonly {mission: string; when: (s: S) => boolean; key: str
   {mission: 'nobody-went-home', when: on('crew:day:drum'), key: 'story.mem.crew.drum'},
   {mission: 'the-way-home', when: on('crew:day:care'), key: 'story.mem.crew.care'},
   {mission: 'the-vote', when: on('crew:day:print'), key: 'story.mem.crew.print'},
+  // the friend he went back for on the run (acts3d/run.ts), and the table at the café (hood/rumbleTable.ts)
+  {mission: 'the-new-gate', when: on('crew:run:back'), key: 'story.mem.crew.run'},
+  {mission: 'no-reserved-place', when: s => typeof s.flags['club:rumble'] === 'string', key: 'story.mem.crew.rumble'},
   // the last rows: what the door and the table left (script/found.ts, acts/last.ts)
   {mission: 'last-away', when: is('script:FAMEND:token', true), key: 'story.mem.famend.token'},
   {mission: 'last-away', when: is('script:FAMEND:pocket', 'light'), key: 'story.mem.famend.light'},

@@ -1,6 +1,6 @@
 import 'server-only'
 import {requestClub} from '@/lib/clubs/request'
-import {FIVE,ratedPool,rivalFor,settle,dealRival,type Opponent,type Rated} from '@/lib/clubs/rumble'
+import {FIVE,isRumbleYear,poolOfYear,ratedPool,yearReady,rivalFor,settle,dealRival,type Opponent,type Rated} from '@/lib/clubs/rumble'
 import {opponentFor} from '@/lib/clubs/rumble-opponent'
 import {stageMatch} from '@/lib/clubs/rumble-show'
 import {loadSides} from '@/lib/clubs/rumble-xi/server'
@@ -14,7 +14,7 @@ import {botDraft} from '@/lib/draft-core/engine'
 import type {DCard,DraftRules} from '@/lib/draft-core/types'
 import {cardOf,cleanLog,confirmedFive,draftRules,replayLog,viewOf} from './rumble-draft'
 
-export type DraftArgs={slug:string;version:string;mode:'five'|'xi';seed:number;formation?:string;rival?:string;vs?:string;duel?:string;log:unknown}
+export type DraftArgs={slug:string;version:string;mode:'five'|'xi';seed:number;formation?:string;rival?:string;vs?:string;duel?:string;/** LIFE's café: only men who had arrived by this year, on both sides */year?:number;log:unknown}
 type Ctx={rules:DraftRules;rated:Rated[];cards:DCard[];finish:(five:Rated[])=>{verdict:'win'|'draw'|'loss';goals:[number,number];script:unknown;rivalClub:string}}
 
 const okStr=(v:unknown,n=100)=>typeof v==='string'&&v.length<=n
@@ -22,9 +22,11 @@ const okStr=(v:unknown,n=100)=>typeof v==='string'&&v.length<=n
 export async function draftContext(a:DraftArgs):Promise<Ctx|null>{
  if(!okStr(a.slug)||!okStr(a.version)||!Number.isSafeInteger(a.seed)||(a.mode!=='five'&&a.mode!=='xi'))return null
  if(a.mode==='five'){
+  if(a.year!==undefined&&(!isRumbleYear(a.year)||a.vs!==undefined||a.duel!==undefined))return null
   if((a.vs!==undefined&&!okStr(a.vs))||(a.duel!==undefined&&!okStr(a.duel,2000)))return null
   const r=await requestClub(a.slug,9);if(!r||r.data.version!==a.version||!r.data.gates['royal-rumble']?.playable)return null
-  const pool=ratedPool(r.data),opp:Opponent|null=await opponentFor(a.slug,pool,a.vs,a.duel);if(!opp)return null
+  const pool=poolOfYear(ratedPool(r.data),a.year);if(a.year!==undefined&&!yearReady(pool))return null
+  const opp:Opponent|null=await opponentFor(a.slug,pool,a.vs,a.duel);if(!opp)return null
   // the two sides never share a man: his five, committed from the seed alone, is not for sale
   const banned=new Set(opp.kind==='self'?(dealRival(pool,a.seed)??[]).map(c=>c.id):opp.kind==='locked'?opp.cards.map(c=>c.id):[])
   const rated=pool.filter(x=>!banned.has(x.id))

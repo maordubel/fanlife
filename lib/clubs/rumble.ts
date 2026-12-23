@@ -98,6 +98,19 @@ export function ratedPool(data:ClubData,opts:{extra?:Readonly<Record<string,Pos>
 /** can this man fill a slot of this position? a free man (no recorded position) fits any outfield slot */
 export const fits=(x:{position:Pos;free?:boolean;alt?:readonly Pos[]},pos:Pos)=>x.free?pos!=='GK':x.position===pos||!!x.alt?.includes(pos)
 export const strip=(r:Rated):RumbleCard=>({id:r.id,name:r.name,position:r.position,price:r.price,fromYear:r.fromYear,toYear:r.toYear,...(r.alt?{alt:r.alt}:{}),...(r.free?{free:true}:{})})
+/**
+ * LIFE's café table (mini-games wave 1): the men a year could have known. Whoever has no sourced first year is left out,
+ * because nobody can say he had arrived. `yearReady` is the point from which a whole table can be dealt from them.
+ */
+export const poolOfYear=(pool:Rated[],year?:number|null):Rated[]=>year==null?pool:pool.filter(p=>p.fromYear!==null&&p.fromYear<=year)
+export const isRumbleYear=(y:unknown):y is number=>Number.isInteger(y)&&(y as number)>=1900&&(y as number)<=2100
+export function yearReady(pool:Rated[]):boolean{const n=(p:Pos)=>pool.filter(x=>x.position===p).length;return n('GK')>=5&&n('DF')>=14&&n('MF')>=14&&n('FW')>=14}
+export function rumbleFrom(pool:Rated[]):number|null{
+ const years=[...new Set(pool.map(p=>p.fromYear).filter((y):y is number=>y!==null))].sort((a,b)=>a-b)
+ let lo=0,hi=years.length
+ while(lo<hi){const mid=(lo+hi)>>1;if(yearReady(poolOfYear(pool,years[mid]!)))hi=mid;else lo=mid+1}
+ return years[lo]??null
+}
 const count=(f:Format,p:Pos)=>f.slots.filter(x=>x===p).length
 /** how many of each position a club needs before the gate can deal (offers + an opponent who is not the same men): twice the slots, and a full pool at three times */
 export function rumbleReadiness(pool:Rated[],format:Format=FIVE){

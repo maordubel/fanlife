@@ -150,7 +150,10 @@ import {buyAtKiosk, kioskWindow, reserveShirt, chooseShirt, luckyLine, outcomeOf
 import {cardFound, cardsHeld, kitOfYear, yearOf, type CardThing} from '@/lib/life/hood/things'
 import {afterFind, afterSwapDouble, albumPages, doubleOf, doublesOf, findsOf, isDouble, madeWhole, pageNow, pageOfCard, streetFaces} from '@/lib/life/hood/album'
 import {hallShot, hallVisit} from '@/lib/life/hood/places/hallStory'
-import {ClubBreak,type SaveRound} from './ClubBreak'
+import {CafeTable,ClubBreak,type SaveRound} from './ClubBreak'
+import {afterGame,played,recordOf,RUMBLE_FLAG} from '@/lib/life/hood/rumbleTable'
+import {tableOpen} from '@/lib/life/hood/clubRounds'
+import {writeSlate} from '@/lib/life/hood/slate'
 import {AlbumScreen} from './AlbumScreen'
 import {NotebookScreen} from './NotebookScreen'
 import {NoteCard} from './NoteCard'
@@ -360,7 +363,9 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
   /** a sheet over the game (U11, U13, U38): Escape and back close the sheet only, never the screen under it */
   /** a game the crew asked him into from the street itself (story/crew-offers.ts), and who asked */
   const [crewGame, setCrewGame] = useState<{game: CrewGame; name: string} | null>(null)
-  const sheetRef = useRef(false); sheetRef.current = peopleOpen || hub || desk !== null || crewGame !== null
+  // the café's table (rumbleTable.ts): Gate 9, against the same friend, whenever he sits down
+  const [cafeTable, setCafeTable] = useState(false)
+  const sheetRef = useRef(false); sheetRef.current = peopleOpen || hub || desk !== null || crewGame !== null || cafeTable
   /** U27 photo mode: the HUD away, Capture or Exit; the last frame he took, to keep */
   const [photoMode, setPhotoMode] = useState(false), [shot, setShot] = useState<string | null>(null)
   /** the shop he is standing in and what is open over it (places/shop.ts, stores.ts, ShopModal) */
@@ -2786,6 +2791,10 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
   function operateVenueThing(s: VenueSpot) {
     const o = s.object.toLowerCase(), title = w(`hood.venue.${s.id}`), sub = w(`hood.venue.${s.id}.do`)
     cue('click')
+    if (s.id === 'cafe.common-room.01' || s.id === 'cafe.common-room.05') {
+      if (tableOpen(club.things?.shelf, yearOf(club.born, playRef.current.state.age))) setCafeTable(true)
+      else showBanner('major', title, w('hood.break.cafe.taken'))
+      return }
     if (s.id.startsWith('office.meeting-room.') || s.id === 'business.shop-floor.03') { const k = deskOf(playRef.current.state); if (k) { setDesk(k); return } }
     // adoption day at the quiet square (hood/pets.ts): a dog from the volunteers' bench, a cat from the colony by the fountain
     if (s.id === 'park.square.01' || s.id === 'park.square.05') { const kind = s.id === 'park.square.01' ? 'dog' : 'cat', st = playRef.current.state, n = adoptedCount(st.flags, kind)
@@ -2943,12 +2952,18 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
   const saveRound:SaveRound = (kind,value) => {
     const st=playRef.current.state, win=kind==='win'
     if (win && (st.flags['club:win']===cafeDay || [st.age,st.week,st.day].join('/')!==cafeDay)) return
+    // the table's record: every full time counts, paid or not
+    if (kind==='rumble') { const [us,them]=value.split('-').map(Number); setPlay({...playRef.current,state:{...st,flags:{...st.flags,[RUMBLE_FLAG]:afterGame(recordOf(st.flags),us!,them!)}}}); window.setTimeout(persist,0); return }
     setPlay({...playRef.current,state:{...st,money:st.money+(win?2:0),flags:{...st.flags,['club:'+kind]:win?cafeDay:value}}})
     cue(win?'stamp-new':'pickup')
     window.setTimeout(persist,0)
   }
+  const rumbleLine = String(play.state.flags[RUMBLE_FLAG] ?? '')
+  // chalked behind the counter: who leads, and how the last one ended
+  useEffect(() => { const r = recordOf({[RUMBLE_FLAG]: rumbleLine}); writeSlate(played(r) ? ['ROYAL RUMBLE', `${hoodWord('hood.break.cafe.you')}  ${r.w} : ${r.l}  ${names.mate ?? hoodWord('hood.who.mate')}`, hoodWord('hood.break.cafe.last', {score: `${r.us}–${r.them}`})] : []) }, [rumbleLine, names, langGen])
   const archiveBreak = (mission:string,night:string|null) => <ClubBreak key={mission} things={club.things ?? undefined} club={club.id} year={yearOf(club.born,age)} age={age} mission={mission} night={night}
     kiosk={mission==='cupboard'&&atKiosk} seed={mission+'-'+cafeDay} reduced={reducedEff} save={saveRound} paid={play.state.flags['club:win']===cafeDay}
+    rival={names.mate ?? hoodWord('hood.who.mate')} record={recordOf(play.state.flags)}
     vote={String(play.state.flags['club:vote']??'')} team={String(play.state.flags['club:team']??'')}/>
   const noteNow = beat?.k === 'aftermath' && !noteHow(play.state.flags, beat.mission) ? noteOf(beat.night ?? nights[beat.mission], club.legs?.[beat.mission]) : null
   // one card after a mission, not two (owner, 18.12.2026: "flowing"): the time card of the chapter ahead rides on the aftermath card's foot
@@ -3202,6 +3217,7 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
       {playAct && screen === 'playing' && world && <ActWorld key={playAct} w={w} act={playAct} seed={(club.id.length * 7919 + play.state.week * 31 + play.state.age) >>> 0} mode={play.plan?.endsWith('/shoot') ? 'shoot' : 'pass'} v={actVariant(play.plan?.split('/')[0], playAct) ?? wayActVariant(missionById(play.plan?.split('/')[0] ?? ''), play.plan?.split('/')[1], playAct)} level={actLevel(play.state.flags)} reduced={reducedEff} stage={wayStage(missionById(play.plan?.split('/')[0] ?? ''), play.plan?.split('/')[1], playAct, club.id, streetYear)} anchor={world.anchor} from={world.from} frameRef={arenaRef}
         onDone={(r, end) => { const sm = runRef.current?.sim; if (end && sm) { const q = handBack(level, end.x, end.z); sm.x = q.x; sm.z = q.z; sm.vx = 0; sm.vz = 0 } arenaRef.current = null; settle(r) }} />}
       </>}</Crew>}
+      {cafeTable && <CafeTable things={club.things ?? undefined} club={club.id} year={yearOf(club.born,age)} reduced={reducedEff} save={saveRound} paid={play.state.flags['club:win']===cafeDay} rival={names.mate ?? hoodWord('hood.who.mate')} record={recordOf(play.state.flags)} back={() => setCafeTable(false)} />}
       {crewGame && level.hood?.city && <CrewDoor key={crewGame.game} game={crewGame.game} name={crewGame.name} city={club.id === 'panathinaikos' ? 'athens' : 'atlas'} club={club.skin.name} colour={club.skin.p} age={play.state.age} flags={play.state.flags} still={reducedEff} cue={cue}
         done={flags => { setCrewGame(null); if (Object.keys(flags).length) { const pl = playRef.current; setPlay({...pl, state: {...pl.state, flags: {...pl.state.flags, ...flags}}}); cue('keep'); window.setTimeout(persist, 0) } }} />}
       {screen === 'spray' && <SprayWall w={w} palette={sprayPal} cue={cue} onDone={sprayDone} world={sprayWorld ? {...sprayWorld, frameRef: arenaRef} : null} />}

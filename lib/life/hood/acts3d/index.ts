@@ -16,6 +16,7 @@ export * from './types'
 /** keyed by the act's id as the script opens it (a path's act may be a registry id outside `ActId`, as four-journeys is) */
 const DEFS: Readonly<Record<string, Act3dDef>> = {
   'penalty-wall': KICK_DEF as unknown as Act3dDef, 'tile-flick': KICK_DEF as unknown as Act3dDef, 'first-touch': KICK_DEF as unknown as Act3dDef,
+  'street-football': KICK_DEF as unknown as Act3dDef,
   'shirt-rescue': CARRY_DEF as unknown as Act3dDef,
   'last-bus': RUN_DEF as unknown as Act3dDef, 'four-journeys': RUN_DEF as unknown as Act3dDef,
   'banner-crew': ROPE_DEF as unknown as Act3dDef,

@@ -111,3 +111,12 @@
 @keyframes deal{from{transform:perspective(400px) rotateY(80deg) scale(.93)}to{transform:none}}
 @keyframes stamp{from{transform:scale(1.04)}to{transform:none}}
 @media(max-height:650px){.radio{padding-block:3px}.sheet{padding:7px}.radio b{font-size:15px}.sheet i{font-size:15px}}
+
+/* the café's slate over the table: who leads, and what he has to say about it */
+.game .inner[data-mode=rumble]>.slate{display:grid;gap:4px;margin:6px 12px;padding:9px 14px;border-radius:8px;border:3px solid var(--life-scene-roof-brown);background:var(--life-scene-black);color:var(--life-scene-cream);text-align:center}
+.slate p{margin:0}
+.tally{display:flex;justify-content:center;align-items:baseline;gap:12px;font-weight:700}
+.tally span{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tally span:first-child{text-align:end}.tally span:last-child{text-align:start}
+.tally b{font-size:1.7rem;line-height:1;font-variant-numeric:tabular-nums}.tally i{font-style:normal;margin-inline:7px;opacity:.6}
+.word{font-size:1rem}.word small{display:inline-block;margin-inline-start:8px;opacity:.75}

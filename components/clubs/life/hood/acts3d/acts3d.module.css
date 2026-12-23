@@ -52,3 +52,13 @@
 .reticle::after{content:'';position:absolute;inset:calc(50% - 4px);border-radius:50%;background:var(--lg-cream)}
 @media(max-width:959px){.wrap .pins .goalLive{font-size:1rem;inset-block-start:calc(var(--lg-safe-t,0px) + 72px)}}
 
+
+/* the friend's line, over his own head; when he is behind you it comes from the bottom of the street */
+.say{position:absolute;transform:translate(-50%,-100%);inline-size:max-content;max-inline-size:min(62vw,17rem);margin:0;padding:8px 13px;border-radius:14px;background:var(--lg-cream);color:var(--lg-navy);font:700 1rem/1.2 var(--lg-body);text-align:center;text-wrap:balance;box-shadow:0 5px 14px var(--lg-navy);animation:say .18s var(--lg-ease,ease-out)}
+.say::after{content:'';position:absolute;inset-block-start:calc(100% - 1px);inset-inline-start:calc(50% - 7px);border:7px solid transparent;border-block-start-color:var(--lg-cream)}
+.say[data-behind=true]{left:50%;top:58%}
+@keyframes say{from{opacity:0;transform:translate(-50%,-80%) scale(.9)}}
+/* his breath, a ring at his shoulder that empties as he sprints */
+.lung{position:absolute;transform:translate(-50%,-50%);inline-size:34px;block-size:34px;border-radius:50%;background:conic-gradient(var(--lg-cream) calc(var(--b)*360deg),var(--lg-line) 0);-webkit-mask:radial-gradient(circle,transparent 10px,black 11px);mask:radial-gradient(circle,transparent 10px,black 11px);filter:drop-shadow(0 1px 3px var(--lg-navy))}
+.lung[data-low=true]{background:conic-gradient(var(--lg-accent) calc(var(--b)*360deg),var(--lg-line) 0);animation:lung .5s ease-in-out infinite alternate}
+@keyframes lung{to{transform:translate(-50%,-50%) scale(1.2)}}

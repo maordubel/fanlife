@@ -11,6 +11,8 @@
  * act's own small palette; the club's colours come from its skin, minus every banned colour.
  */
 import * as THREE from 'three'
+import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
+import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import type {ArenaActor, ArenaFrame, ArenaPose, CarryScene, ChantScene, KickScene, L3, RopeScene, RunScene, SprayScene} from '@/lib/life/hood/acts3d/types'
 import {toWorld} from '@/lib/life/hood/acts3d'
 import type {Pose} from '../figure'
@@ -28,7 +30,7 @@ export type Arena = {
 export type WorldActor = {x: number; z: number; y: number; face: number; pose: Pose}
 
 /* the act's own small palette (paint, chalk, wood, the city's bus): never a club colour, never yellow */
-const INK = {brickA: '#7d4436', brickB: '#6a3a30', brickC: '#8a5444', mortar: '#4a3f3a', chalk: '#f4f1ea', glow: '#ffffff', wood: '#8a6a48', woodDark: '#5c4632', bin: '#3d4a45', bench: '#5b4636', pram: '#2f3a52', bus: '#5d6f86', busDark: '#1d2530', wheel: '#151515', pole: '#9aa0a6', water: '#26313d', kerb: '#9c9a94', jacketA: '#26303f', jacketB: '#5a2a2a', ball: '#f2efe8', ballInk: '#1e2430', rope: '#d8cfbd', dust: '#8b7d6b'} as const
+const INK = {brickA: '#7d4436', brickB: '#6a3a30', brickC: '#8a5444', mortar: '#4a3f3a', chalk: '#f4f1ea', glow: '#ffffff', wood: '#8a6a48', woodDark: '#5c4632', bin: '#3d4a45', bench: '#5b4636', pram: '#2f3a52', bus: '#5d6f86', busDark: '#1d2530', wheel: '#151515', pole: '#9aa0a6', water: '#26313d', kerb: '#9c9a94', jacketA: '#26303f', jacketB: '#5a2a2a', ball: '#f2efe8', ballInk: '#1e2430', rope: '#d8cfbd', dust: '#8b7d6b', glass: '#16202b', tail: '#8e2f2a', lamp: '#e9ecef', busRoof: '#72839a', plate: '#d9dde1', lid: '#2b3532', pramCloth: '#465575'} as const
 
 function canvas(w: number, h: number, draw: (g: CanvasRenderingContext2D) => void, keep: Keep, repeat = false): THREE.CanvasTexture {
   const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d')!)
@@ -125,16 +127,48 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
   const std = (p: THREE.MeshStandardMaterialParameters) => keep(new THREE.MeshStandardMaterial({roughness: 0.85, metalness: 0, ...p}))
   const basic = (p: THREE.MeshBasicMaterialParameters) => keep(new THREE.MeshBasicMaterial({transparent: true, depthWrite: false, ...p}))
   const mBrick = std({map: brick}), mBall = std({map: ballTex, roughness: 0.55}), mCrate = std({map: crateTex}), mKerb = std({color: INK.kerb}), mBus = std({map: busTex, roughness: 0.5}), mDark = std({color: INK.wheel}), mPole = std({color: INK.pole, metalness: 0.4, roughness: 0.5}), mWater = std({color: INK.water, roughness: 0.08, metalness: 0.6})
-  const mThing = std({color: INK.bin}), mJacket = std({color: INK.jacketA})
+  const mJacket = std({color: INK.jacketA})
   const mChalk = basic({map: chalkSq, color: INK.chalk}), mAim = basic({map: ringTex, color: INK.chalk}), mFill = basic({color: accent, opacity: 0.5, blending: THREE.AdditiveBlending}), mBlob = basic({map: blob}), mArrow = basic({map: arrowTex, color: accent, opacity: 0.9}), mRing = basic({map: ringTex, color: INK.chalk})
   const mDoor = basic({color: accent, opacity: 0.55, blending: THREE.AdditiveBlending}), mBanner = std({map: bannerTex, side: THREE.DoubleSide, roughness: 0.9}), mRope = keep(new THREE.LineBasicMaterial({color: INK.rope}))
   const mFx = keep(new THREE.PointsMaterial({map: soft, size: 0.16, sizeAttenuation: true, transparent: true, depthWrite: false, vertexColors: true, blending: THREE.AdditiveBlending}))
 
   /* ─── geometry ─── */
-  const gBox = keep(new THREE.BoxGeometry(1, 1, 1)), gPlane = keep(new THREE.PlaneGeometry(1, 1)), gBall = keep(new THREE.SphereGeometry(0.11, 18, 12)), gWheel = keep(new THREE.CylinderGeometry(0.5, 0.5, 0.3, 14)), gPole = keep(new THREE.CylinderGeometry(0.05, 0.05, 2.6, 8))
+  const gBox = keep(new THREE.BoxGeometry(1, 1, 1)), gPlane = keep(new THREE.PlaneGeometry(1, 1)), gBall = keep(new THREE.SphereGeometry(0.11, 18, 12)), gWheel = keep(new THREE.CylinderGeometry(0.5, 0.5, 0.3, 14))
   const gFlat = keep(new THREE.PlaneGeometry(1, 1)); gFlat.rotateX(-Math.PI / 2)
   const gBanner = keep(new THREE.PlaneGeometry(6, 1.4, 16, 1))
   const bannerRest = Float32Array.from(gBanner.attributes.position!.array as ArrayLike<number>)
+
+  /* what stands in the road, each one merged into a single painted piece (one draw call however many parts it has) */
+  type Part = {g: THREE.BufferGeometry; c: string; at?: [number, number, number]; rot?: [number, number, number]}
+  const built = (parts: Part[]): THREE.BufferGeometry => {
+    const all = parts.map(({g, c, at: p = [0, 0, 0], rot = [0, 0, 0]}) => {
+      const x = g.index ? g.toNonIndexed() : g.clone(); g.dispose()
+      x.rotateX(rot[0]); x.rotateY(rot[1]); x.rotateZ(rot[2]); x.translate(p[0], p[1], p[2])
+      const k = new THREE.Color(c), n = x.attributes.position!.count, a = new Float32Array(n * 3)
+      for (let i = 0; i < n; i++) { a[i * 3] = k.r; a[i * 3 + 1] = k.g; a[i * 3 + 2] = k.b }
+      x.setAttribute('color', new THREE.BufferAttribute(a, 3)); return x
+    })
+    const m = keep(mergeGeometries(all)!); all.forEach(x => x.dispose()); return m
+  }
+  const bx = (w: number, h: number, d: number) => new THREE.BoxGeometry(w, h, d), cy = (a: number, b: number, h: number, n = 14) => new THREE.CylinderGeometry(a, b, h, n)
+  const mPaint = std({vertexColors: true, roughness: 0.7})
+  const gBin = built([{g: cy(0.29, 0.24, 0.82), c: INK.bin, at: [0, 0.43, 0]}, ...[0.2, 0.42, 0.64].map(y => ({g: cy(0.3, 0.3, 0.03), c: INK.lid, at: [0, y, 0] as [number, number, number]})),
+    {g: cy(0.32, 0.32, 0.07), c: INK.lid, at: [0, 0.87, 0]}, {g: new THREE.SphereGeometry(0.29, 12, 5, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 0.35, 1), c: INK.bin, at: [0, 0.9, 0]}, {g: bx(0.16, 0.04, 0.05), c: INK.pole, at: [0, 1.01, 0]}])
+  const gBench = built([...[-0.15, 0, 0.15].map(z => ({g: bx(1.24, 0.04, 0.12), c: INK.wood, at: [0, 0.46, z] as [number, number, number]})), ...[0.62, 0.78].map(y => ({g: bx(1.24, 0.11, 0.035), c: INK.bench, at: [0, y, 0.24] as [number, number, number]})),
+    ...[-0.5, 0.5].flatMap(x => [{g: bx(0.06, 0.46, 0.4), c: INK.wheel, at: [x, 0.23, 0] as [number, number, number]}, {g: bx(0.06, 0.42, 0.05), c: INK.wheel, at: [x, 0.64, 0.27] as [number, number, number]}])])
+  const gPram = built([{g: new RoundedBoxGeometry(0.5, 0.32, 0.78, 2, 0.12), c: INK.pram, at: [0, 0.58, 0]}, {g: new THREE.SphereGeometry(0.31, 12, 8, 0, Math.PI, 0, Math.PI).scale(0.86, 1, 1), c: INK.pramCloth, at: [0, 0.72, 0.12]},
+    {g: bx(0.44, 0.05, 0.36), c: INK.chalk, at: [0, 0.75, -0.16]}, {g: bx(0.5, 0.035, 0.035), c: INK.pole, at: [0, 0.98, -0.56]}, ...[-0.23, 0.23].map(x => ({g: bx(0.03, 0.03, 0.5), c: INK.pole, at: [x, 0.84, -0.4] as [number, number, number], rot: [0.62, 0, 0] as [number, number, number]})),
+    ...[-0.24, 0.24].flatMap(x => [-0.3, 0.3].map(z => ({g: cy(0.15, 0.15, 0.04, 12), c: INK.wheel, at: [x, 0.15, z] as [number, number, number], rot: [0, 0, Math.PI / 2] as [number, number, number]}))), {g: bx(0.05, 0.3, 0.62), c: INK.pole, at: [0, 0.32, 0]}])
+  // the bus: rounded shoulders, a roof, the back window he is chasing with its lights and its bumper, the arches, the mirrors
+  const BUS_L = 10, gBus = keep(new RoundedBoxGeometry(2.5, 2.9, BUS_L, 3, 0.24))
+  const gTrim = built([{g: new RoundedBoxGeometry(2.3, 0.2, BUS_L - 0.5, 2, 0.08), c: INK.busRoof, at: [0, 1.46, 0]}, {g: bx(1.2, 0.18, 2.2), c: INK.bus, at: [0, 1.6, 1.4]},
+    {g: bx(1.9, 0.92, 0.05), c: INK.glass, at: [0, 0.62, -BUS_L / 2 - 0.01]}, {g: bx(2.46, 1.5, 0.04), c: INK.bus, at: [0, -0.55, -BUS_L / 2 - 0.005]}, {g: bx(0.9, 0.24, 0.05), c: INK.glass, at: [0, 1.24, -BUS_L / 2 - 0.01]},
+    ...[-1.04, 1.04].flatMap(x => [{g: bx(0.2, 0.42, 0.06), c: INK.tail, at: [x, -0.5, -BUS_L / 2 - 0.03] as [number, number, number]}, {g: bx(0.2, 0.14, 0.06), c: INK.lamp, at: [x, -0.82, -BUS_L / 2 - 0.03] as [number, number, number]},
+      {g: bx(0.34, 0.2, 0.06), c: INK.lamp, at: [x * 0.86, -0.75, BUS_L / 2 + 0.01] as [number, number, number]}, {g: bx(0.14, 0.4, 0.1), c: INK.wheel, at: [x * 1.32, 0.55, BUS_L / 2 + 0.12] as [number, number, number]}]),
+    ...[-1, 1].map(k => ({g: bx(2.52, 0.22, 0.16), c: INK.busDark, at: [0, -1.2, k * (BUS_L / 2 + 0.03)] as [number, number, number]})), {g: bx(0.62, 0.16, 0.04), c: INK.plate, at: [0, -0.86, -BUS_L / 2 - 0.04]},
+    {g: bx(2.2, 1.25, 0.05), c: INK.glass, at: [0, 0.42, BUS_L / 2 + 0.01]}, {g: bx(1.5, 0.28, 0.05), c: INK.busDark, at: [0, 1.22, BUS_L / 2 + 0.01]},
+    ...[-1.235, 1.235].flatMap(x => [3, -3].map(z => ({g: cy(0.62, 0.62, 0.06, 18), c: INK.wheel, at: [x, -1.38, z] as [number, number, number], rot: [0, 0, Math.PI / 2] as [number, number, number]})))])
+  const gStop = built([{g: cy(0.05, 0.05, 2.6, 8), c: INK.pole, at: [0, 1.3, 0]}, {g: bx(0.08, 0.5, 0.7), c: INK.bus, at: [0, 2.5, 0]}, {g: bx(0.09, 0.1, 0.5), c: INK.chalk, at: [0, 2.6, 0]}, {g: bx(0.06, 0.6, 0.42), c: INK.plate, at: [0, 1.5, 0]}, {g: cy(0.2, 0.24, 0.08, 12), c: INK.kerb, at: [0, 0.04, 0]}])
 
   const root = new THREE.Group(); root.name = 'acts3d'; scene.add(root)
   const mk = (g: THREE.BufferGeometry, m: THREE.Material, name: string, parent: THREE.Object3D) => { const x = new THREE.Mesh(g, m); x.name = name; parent.add(x); return x }
@@ -150,7 +184,7 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
   // the kick: the ball, its shadow, its trail (points), the jackets, the kerb, the aim
   const kick = new THREE.Group(); root.add(kick)
   const ball = mk(gBall, mBall, 'acts3d-ball', kick), shadow = mk(gFlat, mBlob, 'acts3d-shadow', kick)
-  const jackets = inst(gBox, mJacket, 2, 'acts3d-jackets', kick), kerb = mk(gBox, mKerb, 'acts3d-kerb', kick)
+  const jackets = inst(gBox, mJacket, 2, 'acts3d-jackets', kick), posts = inst(gBin, mPaint, 2, 'acts3d-posts', kick), kerb = mk(gBox, mKerb, 'acts3d-kerb', kick)
   const aim = mk(gPlane, mAim, 'acts3d-aim', kick)
   // the carry: the stack, the dropped ones, the kerbs, the wet patch, the stall and its chalk line
   const carry = new THREE.Group(); root.add(carry)
@@ -158,9 +192,9 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
   const bumps = inst(gBox, mKerb, 3, 'acts3d-bumps', carry), puddle = mk(gFlat, mWater, 'acts3d-wet', carry), stall = mk(gBox, mCrate, 'acts3d-stall', carry), line = mk(gFlat, mChalk, 'acts3d-line', carry)
   // the run: the bins, the alleys' arrows, the bus, its door, the stop
   const runG = new THREE.Group(); root.add(runG)
-  const things = inst(gBox, mThing, 16, 'acts3d-things', runG, true), arrows = inst(gFlat, mArrow, 20, 'acts3d-arrows', runG)
-  const bus = mk(gBox, mBus, 'acts3d-bus', runG), wheels = inst(gWheel, mDark, 4, 'acts3d-wheels', runG), door = mk(gPlane, mDoor, 'acts3d-door', runG)
-  const pole = mk(gPole, mPole, 'acts3d-stop', runG), sign = mk(gBox, mBus, 'acts3d-sign', runG)
+  const things = {bin: inst(gBin, mPaint, 16, 'acts3d-bins', runG), bench: inst(gBench, mPaint, 16, 'acts3d-benches', runG), pram: inst(gPram, mPaint, 16, 'acts3d-prams', runG)}, arrows = inst(gFlat, mArrow, 20, 'acts3d-arrows', runG)
+  const bus = mk(gBus, mBus, 'acts3d-bus', runG), trim = mk(gTrim, mPaint, 'acts3d-bus-trim', runG), wheels = inst(gWheel, mDark, 4, 'acts3d-wheels', runG), door = mk(gPlane, mDoor, 'acts3d-door', runG)
+  const stop = mk(gStop, mPaint, 'acts3d-stop', runG)
   // the rope: the banner, the rope, the bracket
   const ropeG = new THREE.Group(); root.add(ropeG)
   const banner = mk(gBanner, mBanner, 'acts3d-banner', ropeG), bracket = mk(gBox, mPole, 'acts3d-bracket', ropeG)
@@ -281,7 +315,9 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
     at(ball, s.ball); ball.rotation.set(s.roll, s.spin * f.t * 6, 0)
     shadow.position.set(-s.ball.u, 0.012, s.ball.v); const h = Math.max(0, s.ball.y - 0.11); shadow.scale.setScalar(0.42 + h * 0.25); (mBlob as THREE.MeshBasicMaterial).opacity = Math.max(0.15, 0.85 - h * 0.25)
     // the jackets for posts, the kerb, the aim ring where his finger points
-    if (s.posts) { s.posts.forEach((p, i) => place(jackets, i, {...p, y: 0.06}, [0.55, 0.12, 0.42], [0, i ? 0.4 : -0.3, 0])); done(jackets, 2) } else done(jackets, 0)
+    // the jackets for posts; two bins in the street
+    if (s.posts && s.bins) s.posts.forEach((p, i) => place(posts, i, {...p, y: 0}, [1, 1, 1], [0, i, 0])); done(posts, s.posts && s.bins ? 2 : 0)
+    if (s.posts && !s.bins) { s.posts.forEach((p, i) => place(jackets, i, {...p, y: 0.06}, [0.55, 0.12, 0.42], [0, i ? 0.4 : -0.3, 0])); done(jackets, 2) } else done(jackets, 0)
     kerb.visible = s.kerb !== null; if (s.kerb !== null) { kerb.scale.set(9, 0.24, 0.4); kerb.position.set(0, 0.12, s.kerb + 0.2) }
     aim.visible = !!s.aim
     if (s.aim) { const flat = s.variant === 'kerb', pw = s.power ?? 0.5, good = pw >= 0.4 && pw <= 0.82; aim.position.set(-s.aim.u, flat ? 0.03 : s.aim.y, flat ? s.aim.v : s.aim.v - 0.05); aim.rotation.set(flat ? -Math.PI / 2 : 0, flat ? 0 : Math.PI, 0); aim.scale.setScalar(0.55 + (good ? 0 : 0.35)); mAim.color.set(good ? accent : INK.chalk) }
@@ -304,21 +340,22 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
   }
   function drawRun(s: RunScene, f: ArenaFrame) {
     drawWall(null)
-    const KIND = {bin: {s: [0.55, 0.95, 0.55], c: INK.bin}, bench: {s: [1.2, 0.5, 0.45], c: INK.bench}, pram: {s: [0.6, 0.75, 0.95], c: INK.pram}} as const
-    let n = 0
-    for (const o of s.obstacles) { if (n >= 16) break; const k = KIND[o.kind]; place(things, n++, {u: o.at.u, y: o.hit ? 0.25 : k.s[1] / 2, v: o.at.v}, [k.s[0], k.s[1], k.s[2]], o.hit ? [0, 0.6, 1.4] : [0, 0, 0], k.c) }
-    done(things, n)
+    const n = {bin: 0, bench: 0, pram: 0}
+    for (const o of s.obstacles) { if (n[o.kind] >= 16) continue; place(things[o.kind], n[o.kind]++, {u: o.at.u, y: o.hit ? 0.28 : 0, v: o.at.v}, [1, 1, 1], o.hit ? [0, 0.6, 1.4] : [0, wob(o.at.v) * 0.5, 0]) }
+    done(things.bin, n.bin); done(things.bench, n.bench); done(things.pram, n.pram)
     // the alleys: chalk arrows up the quick line, glowing while it is open
     let a = 0
     for (const al of s.alleys) for (let v = al.v0 + 1; v < al.v1 && a < 20; v += 1.6) place(arrows, a++, {u: al.u, y: 0.02, v}, [0.9, 1, 0.9])
     done(arrows, a); (mArrow as THREE.MeshBasicMaterial).opacity = 0.55 + 0.35 * Math.abs(Math.sin(f.t * 4))
     // the bus: its front at `v`, its doors glowing while they are open; the stop's pole and sign
-    const L = 10
-    bus.scale.set(2.5, 2.9, L); bus.position.set(-s.bus.u, 1.95, s.bus.v - L / 2)
+    // it leans on its springs as it pulls away
+    const L = BUS_L, away = s.bus.v - s.stop
+    bus.position.set(-s.bus.u, 1.95 + (f.still || !s.bus.leaving ? 0 : 0.015 * Math.sin(f.t * 22)), s.bus.v - L / 2); bus.rotation.x = f.still || away <= 0 ? 0 : -0.02 * Math.exp(-away * 0.25)
+    trim.position.copy(bus.position); trim.rotation.copy(bus.rotation)
     for (let i = 0; i < 4; i++) place(wheels, i, {u: s.bus.u + (i % 2 ? 1.2 : -1.2), y: 0.5, v: s.bus.v - (i < 2 ? 2 : 8)}, [1, 1, 1], [0, 0, Math.PI / 2])
     done(wheels, 4)
     door.visible = s.bus.doors; door.position.set(-(s.bus.u - 1.27), 1.4, s.bus.v - L * 0.35); door.rotation.set(0, Math.PI / 2, 0); door.scale.set(1.2, 2.2, 1); (mDoor as THREE.MeshBasicMaterial).opacity = 0.35 + 0.3 * Math.abs(Math.sin(f.t * 5))
-    pole.position.set(-(s.bus.u - 1.8), 1.3, s.stop - 1.5); sign.scale.set(0.08, 0.5, 0.7); sign.position.set(-(s.bus.u - 1.8), 2.5, s.stop - 1.5)
+    stop.position.set(-(s.bus.u - 1.8), 0, s.stop - 1.5)
   }
   function drawRope(s: RopeScene, f: ArenaFrame) {
     drawWall(s.wall)
@@ -373,6 +410,8 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
         fxCol[n * 3] = col.r; fxCol[n * 3 + 1] = col.g; fxCol[n * 3 + 2] = col.b
       }
     }
+    // the way the finger is drawing: bright dots along the line the ball will fly, the last ones the biggest
+    if (f.scene.k === 'kick') for (const [i, p] of (f.scene.path ?? []).entries()) { if (n >= FXN) break; col.set(i % 2 ? accent : INK.chalk).multiplyScalar(0.55 + 0.45 * (i / 24)); for (let r = 0; r < 2 && n < FXN; r++) { fxPos[n * 3] = -p.u; fxPos[n * 3 + 1] = p.y + 0.03 * r; fxPos[n * 3 + 2] = p.v; fxCol[n * 3] = col.r; fxCol[n * 3 + 1] = col.g; fxCol[n * 3 + 2] = col.b; n++ } }
     // the trail of a ball in flight: the same points, fainter
     if (f.scene.k === 'kick') f.scene.trail.forEach((p, i, all) => { if (n >= FXN) return; const k = f.still ? 0 : ((i + 1) / all.length) ** 2 * 0.85; fxPos[n * 3] = -p.u; fxPos[n * 3 + 1] = p.y; fxPos[n * 3 + 2] = p.v; fxCol[n * 3] = fxCol[n * 3 + 1] = fxCol[n * 3 + 2] = k; n++ })
     gFx.setDrawRange(0, n); (gFx.attributes.position as THREE.BufferAttribute).needsUpdate = true; (gFx.attributes.color as THREE.BufferAttribute).needsUpdate = true

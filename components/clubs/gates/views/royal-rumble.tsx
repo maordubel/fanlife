@@ -2,7 +2,7 @@ import {RumbleGame} from '@/components/clubs/rumble/RumbleGame'
 import {RumbleXIGame} from '@/components/clubs/rumble/RumbleXIGame'
 import {RumbleOpponentBar,type RumbleClub} from '@/components/clubs/rumble/RumbleOpponentBar'
 import {RumbleModeBar,RumbleXIEntry} from '@/components/clubs/rumble/RumbleModeBar'
-import {ratedPool,SELF,type Opponent} from '@/lib/clubs/rumble'
+import {isRumbleYear,poolOfYear,ratedPool,yearReady,SELF,type Opponent} from '@/lib/clubs/rumble'
 import type {RumbleWardrobe} from '@/lib/clubs/rumble-kit'
 import {clubWardrobe} from '@/lib/clubs/kit-wardrobe'
 import {opponentFor} from '@/lib/clubs/rumble-opponent'
@@ -38,8 +38,11 @@ function apart(own:RumbleWardrobe,rival:RumbleWardrobe):RumbleWardrobe{
 export const view:GateView=async props=>{
  if(props.searchParams.mode==='xi')return xiView(props)
  const {club,locale,round,gameKey,searchParams}=props
- const id=club.identity.id,pool=ratedPool(club)
- const duel=typeof searchParams.duel==='string'?searchParams.duel:null,vsParam=typeof searchParams.vs==='string'?searchParams.vs:null
+ const id=club.identity.id,copy=gameCopy(locale),asked=Number(searchParams.year),full=ratedPool(club)
+ // LIFE's café table: the year he is living, the same friend across it, and no way out to a rival from the future
+ const year=typeof searchParams.year==='string'&&isRumbleYear(asked)?asked:undefined,pool=poolOfYear(full,year)
+ if(year&&!yearReady(pool))return <div className="wgb wgb-rumble" data-mode="five"><p role="alert" data-testid="rumble-year-stop" style={{margin:'12px 0',fontWeight:700}}>{(copy as Record<string,string>)['rr.invalid']}</p></div>
+ const duel=!year&&typeof searchParams.duel==='string'?searchParams.duel:null,vsParam=!year&&typeof searchParams.vs==='string'?searchParams.vs:null
  const token=duel?decodeDuel(duel):null
  const opponent:Opponent=(await opponentFor(id,pool,token?undefined:vsParam??undefined,token?duel??undefined:undefined))??SELF
  const valid=token&&opponent.kind==='locked'?token.c:opponent.kind==='club'?vsParam:null
@@ -49,13 +52,14 @@ export const view:GateView=async props=>{
  let wardrobe:RumbleWardrobe=own
  if(valid&&valid!==id){const r=await requestClub(valid,9);if(r)wardrobe=apart(own,clubWardrobe(r.data,hex=>forbiddenColor(club.theme,hex)))}
  const again=new URLSearchParams({lang:locale,seed:String(round.seed+1)});if(token&&duel)again.set('duel',duel);else if(vsParam&&opponent.kind==='club')again.set('vs',vsParam)
+ if(year)again.set('year',String(year))
  const rivalId=valid&&valid!==id?valid:id
  return <div className="wgb wgb-rumble" data-mode="five">
-  <div className="wgb-rumble-bill">
+  {!year&&<div className="wgb-rumble-bill">
   <RumbleModeBar club={id} clubName={club.identity.name} locale={locale} mode="five"/>
   <RumbleOpponentBar club={id} clubs={clubs} vs={opponent.kind==='club'?vsParam:null} duel={token&&opponent.kind==='locked'?duel:null} from={token&&opponent.kind==='locked'?token.c:null} locale={locale} me={{id,name:club.identity.name,pattern:livery(id)?.pattern,initials:livery(id)?.initials}}/>
-  </div>
-  <RumbleGame key={`${gameKey}:${valid??'self'}`} club={id} version={club.version} locale={locale} seed={round.seed} wardrobe={wardrobe} playerCount={pool.length} vs={opponent.kind==='club'&&vsParam?vsParam:undefined} duel={token&&opponent.kind==='locked'&&duel?duel:undefined} againHref={`?${again}`} faces={{us:{id,name:club.identity.name},them:{id:rivalId,name:nameOf(rivalId)}}} highlights={(await door('highlights')).open?highlightsAllow(hex=>forbiddenColor(club.theme,hex),{us:livery(id)?.primary,them:livery(rivalId)?.primary}):undefined}/>
+  </div>}
+  <RumbleGame year={year} key={`${gameKey}:${valid??'self'}`} club={id} version={club.version} locale={locale} seed={round.seed} wardrobe={wardrobe} playerCount={pool.length} vs={opponent.kind==='club'&&vsParam?vsParam:undefined} duel={token&&opponent.kind==='locked'&&duel?duel:undefined} againHref={`?${again}`} faces={{us:{id,name:club.identity.name},them:{id:rivalId,name:nameOf(rivalId)}}} highlights={(await door('highlights')).open?highlightsAllow(hex=>forbiddenColor(club.theme,hex),{us:livery(id)?.primary,them:livery(rivalId)?.primary}):undefined}/>
  </div>
 }
 

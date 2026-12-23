@@ -9,9 +9,9 @@ import {newAct3d, def3d, IN_WORLD, isInWorld, anchorFor, toWorld, toLocal, frame
 import {hud3d, stat3d, story3d} from '@/lib/life/hood/acts3d/shell3d'
 import {SCRIPT_WORDS} from '@/lib/life/hood/story/script/words'
 import {storyWord} from '@/lib/life/hood/story/words'
-import {KICK3, kickStart, strike, kickStep, kickTap, kickPlane, type KickS} from '@/lib/life/hood/acts3d/kick'
+import {KICK3, dive, drawnWay, guessOf, kickInput, kickStart, strike, kickStep, kickTap, kickPlane, lateOn, type KickS} from '@/lib/life/hood/acts3d/kick'
 import {carryStart, carryStep, carryInput, carryTap, type CarryS} from '@/lib/life/hood/acts3d/carry'
-import {RUN, runStart, runStep, stride, runTap, type RunS} from '@/lib/life/hood/acts3d/run'
+import {RUN, canFetch, fetchPal, runHold, runStart, runStep, stride, runTap, type RunS} from '@/lib/life/hood/acts3d/run'
 import {ropeStart, ropeStep, pull, beatOf, type RopeS} from '@/lib/life/hood/acts3d/rope'
 import {chantStart, chantStep, clap, landings, type ChantS} from '@/lib/life/hood/acts3d/chant'
 import {rayAt, touchOn, glassOf} from '@/lib/life/hood/acts3d/project'
@@ -62,10 +62,45 @@ describe('acts3d · the kick', () => {
       expect(Object.keys(def3d('first-touch').result(s).flags).sort()).toEqual(['script:OPEN:first-touch', 'script:OPEN:touches'])
     }
   })
-  it('the last ten seconds tighten: the lit squares slide and a boy steps in front of the wall', () => {
+  it('the last three balls tighten: no clock, the lit squares slide and a boy steps in front of the wall', () => {
     const s = kickStart({seed: 2, level: 0, variant: 'wall', act: 'penalty-wall'})
-    run(s, 25); expect((def3d('penalty-wall').scene(s) as {keeper: unknown}).keeper).toBeNull()
-    run(s, 8); expect((def3d('penalty-wall').scene(s) as {keeper: unknown}).keeper).not.toBeNull()
+    const boy = () => (def3d('penalty-wall').scene(s) as {keeper: unknown}).keeper
+    run(s, 120); expect(s.done).toBe(false); expect(boy()).toBeNull()
+    let guard = 0
+    while (!lateOn(s) && guard++ < 60 * 120) { if (s.ball.rest) strike(s, {u: 0, y: 1.2, v: KICK3.wallV}, 0.6, 0); kickStep(s, 1 / 60) }
+    kickStep(s, 1 / 60); expect(boy()).not.toBeNull(); expect(s.balls - s.shots).toBe(KICK3.late)
+  })
+  it('the ball flies the line that was drawn: a bowed finger is a bowed flight that lands where it ended', () => {
+    const path = Array.from({length: 24}, (_, i) => ({x: 0.5 + 0.12 * Math.sin((Math.PI * i) / 23), y: 0.8 - (0.4 * i) / 23}))
+    const off = drawnWay(path), flat = drawnWay(path.map(p => ({x: 0.5, y: p.y})))
+    expect(Math.abs(off[4]!)).toBeGreaterThan(1); expect(off[0]).toBe(0); expect(off[8]).toBe(0); expect(Math.max(...flat.map(Math.abs))).toBeLessThan(0.01)
+    // to the right on the glass is to the right in the street, both ways
+    expect(Math.sign(drawnWay(path.map(p => ({x: 1 - p.x, y: p.y})))[4]!)).toBe(-Math.sign(off[4]!)); expect(off[4]!).toBeGreaterThan(0)
+    const s = kickStart({seed: 7, level: 0, variant: 'wall', act: 'penalty-wall'}), lit = s.targets.find(t => t.lit)!
+    path.forEach((p, i) => kickInput(s, {k: i ? 'move' : 'down', p, t: i * 12, aim: {...lit.at}}))
+    expect(s.draw).not.toBeNull(); expect((def3d('penalty-wall').scene(s) as {path: unknown[]}).path.length).toBeGreaterThan(10)
+    kickInput(s, {k: 'up', p: path[23]!, t: 290, aim: {...lit.at}})
+    let wide = 0
+    for (let i = 0; i < 120 && !s.hits; i++) { kickStep(s, 1 / 60); const w = s.ball.p; wide = Math.max(wide, Math.abs(w.u - lit.at.u * Math.min(1, w.v / KICK3.wallV))) }
+    expect(s.hits).toBe(1); expect(wide).toBeGreaterThan(0.8)
+  })
+  it('the boy in goal: straight at a corner he reads, one way and back sends him the wrong way, and not three times running', () => {
+    const feint = [0, 0.5, 0.9, 1.1, 1, 0.8, 0.5, 0.2, 0]
+    const shoot = (s: KickS, u: number, off: number[]) => { const n = s.hits; strike(s, {u, y: 0.5, v: KICK3.goalV}, 0.6, 0, off); for (let i = 0; i < 400 && !(s.ball.rest || s.done); i++) kickStep(s, 1 / 60); if (s.his) { dive(s, -s.his.side || 1); while (s.his) kickStep(s, 1 / 60) } return s.hits > n }
+    const g = () => def3d('street-football' as never).start({act: 'street-football' as never, seed: 5, level: 0}) as KickS
+    const a = g(); expect(shoot(a, 0.5, feint.map(() => 0))).toBe(false)
+    const b = g(); expect(shoot(b, -1.1, feint)).toBe(true); expect(shoot(b, 1.1, feint.map(x => -x))).toBe(true)
+    b.t += 1; strike(b, {u: -1.1, y: 0.5, v: KICK3.goalV}, 0.6, 0, feint); expect(b.fooled).toBe(false)
+    expect(guessOf([1, 1])).toBe(1); expect(guessOf([1, -1, 1])).toBe(-1); expect(guessOf([1])).toBe(0)
+  })
+  it('a miss gives him his turn: dive where he looks and the ball is yours again; no clock anywhere', () => {
+    const s = def3d('street-football' as never).start({act: 'street-football' as never, seed: 5, level: 0}) as KickS
+    strike(s, {u: 3, y: 0.5, v: KICK3.goalV}, 0.6, 0, Array(9).fill(0)); for (let i = 0; i < 600 && !s.his; i++) kickStep(s, 1 / 60)
+    expect(s.his).not.toBeNull(); const balls = s.balls
+    for (let i = 0; i < 40; i++) kickStep(s, 1 / 60)
+    dive(s, s.his!.look); while (s.his) kickStep(s, 1 / 60)
+    expect(s.balls).toBe(balls + 1); expect(s.ball.rest).toBe(true)
+    run(s, 300); expect(s.done).toBe(false)
   })
   it('aiming: a touch on the glass meets the wall where the lens sees it (and back)', () => {
     const s = kickStart({seed: 1, level: 0, variant: 'wall', act: 'penalty-wall'}), cam = def3d('penalty-wall').cam(s, 0.5)
@@ -107,8 +142,25 @@ describe('acts3d · the run', () => {
     expect(quick.made).not.toBeNull()
     const auto = runStart({seed: 9, level: 0, act: 'four-journeys'}); runTap(auto); run(auto, 40)
     expect(auto.made).toBe('early')
-    expect(Object.keys(def3d('four-journeys').result(auto).flags).sort()).toEqual(['act:four-journeys:route', 'act:four-journeys:stops'])
+    expect(Object.keys(def3d('four-journeys').result(auto).flags).sort()).toEqual(['act:four-journeys:route', 'act:four-journeys:stops', 'crew:run:back'])
     expect(def3d('last-bus').result(quick).flags['script:F11:timetable']).toBe('read')
+  })
+  it('sprinting costs breath: held to the end it runs dry and he walks; let go in time and he keeps it', () => {
+    const s = runStart({seed: 9, level: 0, act: 'last-bus'}); runHold(s, true)
+    let dry = false; for (let i = 0; i < 60 * 9; i++) { runStep(s, 1 / 60); dry ||= s.winded }
+    expect(dry).toBe(true)
+    const r = runStart({seed: 9, level: 0, act: 'last-bus'}); runHold(r, true); run(r, 3); const low = r.breath; runHold(r, false); run(r, 4)
+    expect(low).toBeLessThan(0.7); expect(r.breath).toBeGreaterThan(low); expect(r.winded).toBe(false)
+  })
+  it('the friend stops half way: go back and you run it out together, go on and he waves you on; neither fails the act', () => {
+    const go = (back: boolean) => { const s = runStart({seed: 9, level: 0, act: 'last-bus'}); let said = ''
+      for (let i = 0; i < 60 * 40 && !s.done; i++) { if (s.breath < 0.08) runHold(s, false); else if (s.breath > 0.45 && !s.pal.fetch) runHold(s, true); if (back && canFetch(s)) fetchPal(s); runStep(s, 1 / 60); said += def3d('last-bus').say?.(s)?.key ?? '' }
+      return {s, said} }
+    const on = go(false), back = go(true)
+    expect(on.s.pal.state).toBe('left'); expect(on.s.made).not.toBeNull(); expect(on.said).toContain('.say.stitch'); expect(on.said).toContain('.say.on')
+    expect(def3d('last-bus').result(on.s).flags['crew:run:back']).toBeUndefined()
+    expect(back.s.pal.state).toBe('with'); expect(back.said).toContain('.say.with'); expect(def3d('last-bus').result(back.s).flags['crew:run:back']).toBe(true)
+    expect(def3d('last-bus').stars(back.s)).toBeGreaterThanOrEqual(1); expect(back.s.t).toBeGreaterThan(on.s.t)
   })
   it('the alley is a quicker line, and the bus pulls away at its time', () => {
     const s = runStart({seed: 9, level: 0, act: 'last-bus'})
@@ -141,7 +193,7 @@ describe('acts3d · the rope and the chant', () => {
 
 describe('acts3d · the door the host uses', () => {
   it('every physical act is in the world; every act writes exactly the card version\'s flag keys', () => {
-    expect([...IN_WORLD].sort()).toEqual(['banner-crew', 'first-touch', 'four-journeys', 'last-bus', 'penalty-wall', 'shirt-rescue', 'terrace-echo', 'tile-flick'])
+    expect([...IN_WORLD].sort()).toEqual(['banner-crew', 'first-touch', 'four-journeys', 'last-bus', 'penalty-wall', 'shirt-rescue', 'street-football', 'terrace-echo', 'tile-flick'])
     expect(isInWorld('radio-dial')).toBe(false)
     for (const id of IN_WORLD) {
       const a = newAct3d(id, {seed: 21}), d = def3d(id)
@@ -149,7 +201,7 @@ describe('acts3d · the door the host uses', () => {
       expect(a.done).toBe(true)
       const card = newAct(id, {seed: 21})
       for (let i = 0; i < 2000 && !actDone(card); i++) { if (i % 10 === 0) actTap(card, {x: 0.5, y: 0.2}); actStep(card, 0.05) }
-      expect(Object.keys(d.result(a).flags).sort(), id).toEqual(Object.keys(actResult(card).flags).sort())
+      expect(Object.keys(d.result(a).flags).filter(k => !k.startsWith('crew:')).sort(), id).toEqual(Object.keys(actResult(card).flags).sort())
       expect(['clean', 'scrappy', 'missed']).toContain(d.result(a).tier)
     }
   })
@@ -213,7 +265,7 @@ describe('acts3d · the door the host uses', () => {
     for (const id of IN_WORLD) {
       const d = def3d(id), s = newAct3d(id, {seed: 3, mode: 'shoot'})
       const seen = new Set<string>()
-      run(s, 60, 1 / 30, i => { const w = d.words(s); seen.add(w.goal); seen.add(w.hint); if (i % 15 === 0) d.tap(s) })
+      run(s, 60, 1 / 30, i => { const w = d.words(s), say = d.say?.(s); if (say) seen.add(say.key); seen.add(w.goal); seen.add(w.hint); if (i % 15 === 0) d.tap(s) })
       seen.add(d.words(s).goal)
       for (const k of seen) expect(keys.has(k), k).toBe(true)
       expect(keys.has(`story.act3d.tap.${d.kind}`)).toBe(true); expect(keys.has(`story.act3d.score.${d.kind}`)).toBe(true)
