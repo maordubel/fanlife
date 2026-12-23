@@ -395,7 +395,11 @@ export class LifeSound implements VoiceOut {
     let gain: GainNode | null = null
     try {
       const src = c.createMediaElementSource(el); gain = c.createGain(); gain.gain.value = 0.0001; src.connect(gain).connect(this.busOf(c, 'music'))
-    } catch { el.volume = 0 }
+    } catch {
+      // no graph for this element: only its own volume is left, and an iPhone ignores it (always 1): the score would play at full
+      el.volume = 0.5; if (el.volume !== 0.5) return null
+      el.volume = 0
+    }
     const d: Deck = {el, gain, track: null, stopAt: 0}
     el.addEventListener('error', () => { if (d.track) this.missing.add(d.track) })
     this.decks.push(d)
