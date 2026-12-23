@@ -38,17 +38,17 @@ export function farBodyGeometry(): THREE.BufferGeometry {
   }
   const parts: THREE.BufferGeometry[] = []
   for (const s of [-1, 1]) {
-    parts.push(part(tube([[0.05, 0.065, 0.07, s * 0.1], [0.46, 0.07, 0.078, s * 0.095], [0.9, 0.095, 0.115, s * 0.085]], 5), PANTS[1]!, PANT, s, HIP))
+    parts.push(part(tube([[0.05, 0.065, 0.07, s * 0.1], [0.46, 0.07, 0.078, s * 0.095], [0.9, 0.095, 0.115, s * 0.085]], 4), PANTS[1]!, PANT, s, HIP))
     parts.push(part(new THREE.BoxGeometry(0.095, 0.09, 0.25).translate(s * 0.1, 0.045, 0.045), '#2a2624', SHOE, s, HIP))
     // an arm hangs a little away from him and bends at the elbow
     parts.push(part(tube([[1.42, 0.062, 0.068, s * 0.185], [1.12, 0.047, 0.05, s * 0.245, 0], [0.88, 0.038, 0.042, s * 0.26, 0.05]], 4), '#ffffff', TOP, -s, SHOULDER))
     parts.push(part(tube([[0.9, 0.034, 0.04, s * 0.26, 0.05], [0.74, 0.02, 0.036, s * 0.262, 0.075]], 4), SKIN_TONES[2]!, SKIN, -s, SHOULDER))
   }
-  parts.push(part(tube([[0.84, 0.17, 0.115], [1.08, 0.155, 0.105], [1.32, 0.2, 0.12], [1.44, 0.17, 0.095], [1.49, 0.065, 0.065]], 7), '#ffffff', TOP))
-  parts.push(part(tube([[1.46, 0.052, 0.055], [1.56, 0.05, 0.055, 0, 0.01]], 5), SKIN_TONES[2]!, SKIN))
-  parts.push(part(new THREE.SphereGeometry(0.1, 6, 4).scale(0.9, 1.2, 1).translate(0, 1.61, 0.012), SKIN_TONES[2]!, SKIN))
+  parts.push(part(tube([[0.84, 0.17, 0.115], [1.08, 0.155, 0.105], [1.32, 0.2, 0.12], [1.44, 0.17, 0.095], [1.49, 0.065, 0.065]], 6), '#ffffff', TOP))
+  parts.push(part(tube([[1.46, 0.052, 0.055], [1.56, 0.05, 0.055, 0, 0.01]], 4), SKIN_TONES[2]!, SKIN))
+  parts.push(part(new THREE.SphereGeometry(0.1, 5, 3).scale(0.9, 1.2, 1).translate(0, 1.61, 0.012), SKIN_TONES[2]!, SKIN))
   // the hair: a cap over the crown, lower at the back than over the brow
-  parts.push(part(new THREE.SphereGeometry(0.112, 7, 2, 0, Math.PI * 2, 0, Math.PI * 0.52).rotateX(-0.5).scale(0.92, 1.12, 1).translate(0, 1.617, -0.004), HAIR[1]!, HAIRS))
+  parts.push(part(new THREE.SphereGeometry(0.112, 6, 2, 0, Math.PI * 2, 0, Math.PI * 0.52).rotateX(-0.5).scale(0.92, 1.12, 1).translate(0, 1.617, -0.004), HAIR[1]!, HAIRS))
   const g = mergeGeometries(parts, false)!; parts.forEach(p => p.dispose()); return g
 }
 
