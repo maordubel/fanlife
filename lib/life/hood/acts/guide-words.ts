@@ -12,7 +12,7 @@ export const guide = {
   'drawer-pull': ["Pull","Swipe down as the handle lights up.","Watch the pulse. Pull down on it several times in rhythm. A rushed pull jams the drawer."],
   'coin-count': ["Collect","Tap real coins to put them on the sill.","Add the coins to cover the price. Leave metal washers behind. You can also drag each coin down."],
   'packet-open': ["Peel","Slide slowly across the seam.","Move sideways without tearing the foil. Tap a sticker to reveal it. Drag duplicates left and new stickers right."],
-  'terrace-echo': ["Lead", "Drag up to raise them. Hold. Let go.", "Your finger is your arms. Drag up and the end gets up with you; from the second song carry your hand across, so every part gets up. When all of them stand, hold until the drum stops, and let go. Nothing here is about the beat."],
+  'terrace-echo': ["Lead", "Drag up to raise them. Hold. Let go.", "Your finger is your arms. Drag up and the end rises; later, carry your hand across for every part. All standing? Hold until the drum stops, then let go."],
   'last-bus': ["Run", "Hold to sprint. Let go to breathe.", "Hold to sprint; it costs breath, and a jog gives it back. Swipe or use the arrows to change lane, up to hop. Your friend may stop: go back for him or go on."],
   'spot-the-shirt': ["Inspect","Slide the lens over the shirts, then tap the real one.","Compare the details before the shuffle. Follow the genuine shirt and tap it once the shirts settle."],
   'shirt-rescue': ["Balance","Hold to walk. Slide under the lean.","Keep your finger down to move. Make small corrections left or right to keep the crates upright. Let go to stop."],
