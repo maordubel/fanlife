@@ -313,7 +313,7 @@ const collar = (g: Geo, side: number, y = 0.9, out = 0.1): FilmPoint => pt(add(a
 /** his father's two hands on him, face to face: his right one is on the boy's left. `open` is the hand on the open side, `wall` the other */
 const facing = (g: Geo, open: FilmPoint | null, wall: FilmPoint | null): Partial<FilmPose> => (openRight(g) ? {handL: open, handR: wall} : {handR: open, handL: wall})
 const FIRST_RUN: Film = {
-  with: 'dad', after: null, score: {track: 'against-the-concrete-wall', from: 0.1105 + 24 * BEAT, level: 2},
+  with: 'dad', after: null, score: {track: 'against-the-concrete-wall', from: 0.1105 + 24 * BEAT, level: 0.7},
   shots: [
     // TWO SMALL SHOES on the pavement, toe to toe with two big ones; the big ones give: a knee comes down on the ground. The lens rises with his hands to the boy's collar, and the boy is not looking at them: something far off is calling
     {dur: 2.25 * BAR, lens: 'close', fx: {say: 'story.narr.first-run.1'}, at: (k, g) => { const {boy, dad} = knelt(g), t = k * 2.25 * BAR, down = ease(Math.max(0, Math.min(1, (k - 0.12) / 0.3))), e = ease(Math.max(0, Math.min(1, (k - 0.3) / 0.45))), on = ease(Math.max(0, Math.min(1, (k - 0.42) / 0.18)))
