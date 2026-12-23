@@ -22,6 +22,12 @@ export const pictureCap = (phone: boolean, spare: boolean): number => !phone ? 0
  *  Nothing is guessed from its colour space: the light baked for a room and a wall's stone are data too, and stay whole */
 export const capFor = (t: {userData?: Record<string, unknown>}, cap: number): number => t.userData?.relief ? cap / 2 : cap
 
+/** a person's clothes, shoes and hair: what is not colour takes half. The skin keeps its own: the player's face is the nearest one */
+export function markRelief(m: Pick<THREE.MeshStandardMaterial, 'name' | 'map' | 'normalMap' | 'roughnessMap' | 'metalnessMap' | 'aoMap'>): void {
+  if (/skin/i.test(m.name)) return
+  for (const t of [m.normalMap, m.roughnessMap, m.metalnessMap, m.aoMap]) if (t && t !== m.map) t.userData.relief = true
+}
+
 type Sized = {width: number; height: number}
 /** the size a picture is drawn at so that its longer side is no more than `cap`, or null when it already fits */
 export function fitTo(w: number, h: number, cap: number): Sized | null {

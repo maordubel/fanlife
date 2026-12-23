@@ -8,6 +8,7 @@ import * as THREE from 'three'
 import {batyaCurls} from './batyaCurls'
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js'
+import {markRelief} from '../look/diet'
 import {EYE_LIFT, lift, shadeSkin, TEETH_LIFT} from './skin'
 
 export const CAST = ['boy', 'girl', 'teen', 'father', 'father_heavy', 'mother', 'mother_heavy', 'grandfather', 'grandmother'] as const
@@ -182,8 +183,7 @@ function dress(scene: THREE.Object3D, hi = false): void {
     for (const mat of mats as THREE.MeshStandardMaterial[]) {
       if (seen.has(mat)) continue
       seen.add(mat)
-      // what is not colour goes to a phone's card at half the size (look/diet.ts capFor)
-      for (const t of [mat.normalMap, mat.roughnessMap, mat.metalnessMap, mat.aoMap]) if (t && t !== mat.map) t.userData.relief = true
+      markRelief(mat)
       const n = mat.name
       // skin is lit, never lighting (human/skin.ts): no self-glow, a warm wrap at the terminator instead
       // the high tier's skin carries its own roughness, occlusion and thickness (hi_tier.py): keep them, and let light pass
