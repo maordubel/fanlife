@@ -13,6 +13,7 @@ import {chose, highHolds, renew, sessionOf, tabName} from '@/lib/life/hood/spare
 import {ENTRY_MUSIC as MUSIC_STEPS, LAST_KEY, cleanEntryName as cleanName, peekSave, putEntry, readEntrySettings, writeEntrySettings, type EntryClub, type EntrySettings as HoodSettings, type SavePeek as Saved} from '@/lib/life/entry'
 import {gamePath} from '@/lib/life/lock/pilots'
 import {entryWord} from '@/lib/life/entry-words'
+import {primeSound} from '@/components/clubs/life/soundPrime'
 import {LORE_N, useLore} from './lore'
 import css from './entry.module.css'
 
@@ -82,6 +83,7 @@ export function LifeEntry({clubs, build = null}: {clubs: EntryClub[]; build?: st
   const start = (go: 'new' | 'continue') => {
     if (!club || going) return
     putEntry({club: club.id, go, name: go === 'new' ? cleanName(name) || undefined : undefined})
+    if (settings.sound) primeSound() // inside the tap: the opening has its music with no further touch
     setSheet(null); setGoing(club)
     window.setTimeout(() => router.push(gamePath(club.id)), 180)
   }

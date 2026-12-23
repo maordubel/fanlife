@@ -35,7 +35,5 @@ export function arrivalDue(o: {place: PlaceId | null; flags: Readonly<Record<str
   return ARRIVAL_COVERED.has(o.open.id) ? 'mark' : 'film'
 }
 
-/** the film a new life opens on before the room: the screenplay's OPEN.01, on the shoulders, for every club (the entry round,
- * 7.12.2026: "for other clubs stage the embrace at a verified home goal or use the final whistle" — the film shows neither a
- * goal nor a result, only the noise) */
-export const openingFilm = (_club: string): 'on-the-shoulders' => 'on-the-shoulders'
+/** the film a new life opens on, for every club (owner, 23.12.2026): the run to the noise, in his own street (film.ts → FIRST_RUN). It shows neither a goal nor a result */
+export const openingFilm = (_club: string): 'first-run' => 'first-run'

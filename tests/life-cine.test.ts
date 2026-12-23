@@ -17,21 +17,19 @@ const ctx = (night: ArchiveRef | null, club = 'hapoel-tel-aviv'): CineCtx => ({n
 const variants = (id: CineId): CineFilm[] => [cineFilm(id, ctx(null)), cineFilm(id, ctx(READY(2, 1))), cineFilm(id, ctx(READY(0, 0))), cineFilm(id, ctx(READY(1, 0))), cineFilm(id, ctx(READY(0, 2)))]
 
 describe('LIFE · cine — the screenplay\'s big nights staged in the engine', () => {
-  it('every film is a film: the hook and the first match under 65 s, every other night 30 to 60 s, skippable after its first second', () => {
+  it('every film is a film: the first match under 65 s, every other night 30 to 60 s, skippable after its first second', () => {
     for (const id of CINE_IDS) for (const f of variants(id)) {
       const L = cineLength(f)
-      if (id === 'open' || id === 'first-match') expect(L, id).toBeLessThanOrEqual(65); else { expect(L, id).toBeGreaterThanOrEqual(28); expect(L, id).toBeLessThanOrEqual(60) }
+      if (id === 'first-match') expect(L, id).toBeLessThanOrEqual(65); else { expect(L, id).toBeGreaterThanOrEqual(28); expect(L, id).toBeLessThanOrEqual(60) }
       expect(CINE_SKIP_AFTER).toBe(1)
       for (const s of f.shots) { expect(s.dur).toBeGreaterThan(0); expect(s.still ?? 0.6).toBeGreaterThanOrEqual(0); expect(s.still ?? 0.6).toBeLessThanOrEqual(1) }
     }
   })
 
   it('follows its chapter, at the age the chapter is lived: the boy is six at the first match, Dad is his father\'s age', () => {
-    // the prologue is the documentary of the very first time, at five, before the first chapter (owner, 14.12.2026)
-    expect(CINE_AFTER.open).toBeNull(); expect(CINE_NIGHT.open).toBeNull(); expect(CINE_AGE.open).toBe(5); expect(cineFilm('open', ctx(null)).style).toBe('docu')
     // the last away day follows the life's last chapter abroad
     expect(CINE_AFTER['last-away']).toBe('last-away')
-    for (const id of CINE_IDS.filter(x => x !== 'open')) {
+    for (const id of CINE_IDS) {
       const m = CINE_AFTER[id] ?? CINE_NIGHT[id]!
       expect(missionById(m), m).not.toBeNull()
       expect(CINE_AGE[id], id).toBe(missionById(m)!.age)
@@ -60,7 +58,7 @@ describe('LIFE · cine — the screenplay\'s big nights staged in the engine', (
   })
 
   it('puts him ON Dad\'s shoulders where the screenplay does, and only while he is small', () => {
-    for (const id of ['open', 'first-match'] as const) {
+    for (const id of ['first-match'] as const) {
       const f = cineFilm(id, ctx(READY(1, 0))), ms = cineMatch(f)
       const ridden = f.shots.map((s, i) => ({beat: s.beat, up: actorsAt(s, 0.5, null).find(a => a.id === 'hero')?.on === 'dad', i}))
       expect(ridden.filter(r => r.beat === 'shoulders').every(r => r.up), id).toBe(true)
@@ -83,12 +81,9 @@ describe('LIFE · cine — the screenplay\'s big nights staged in the engine', (
     expect(beats.filter(b => b === 'play' || b === 'buildup' || b === 'goal').length).toBeGreaterThanOrEqual(3)
     expect(beats.indexOf('reveal')).toBeGreaterThan(beats.indexOf('climb'))
     expect(beats.indexOf('erupt')).toBeGreaterThan(beats.indexOf('goal'))
-    const open = cineFilm('open', ctx(null)).shots.map(s => s.beat)
-    for (const b of ['shoulders', 'radio', 'welcome', 'gate', 'step', 'reveal', 'goal', 'lift', 'home']) expect(open, b).toContain(b)
   })
 
-  it('is age-accurate in what he wears: the hook is before the scarf, the first match is after it', () => {
-    expect(cineFilm('open', ctx(null)).cast.find(c => c.id === 'hero')!.scarf).toBe(false)
+  it('is age-accurate in what he wears: from the first match on he has the scarf', () => {
     expect(cineFilm('first-match', {...ctx(null), scarf: false}).cast.find(c => c.id === 'hero')!.scarf).toBe(true)
     expect(cineFilm('derby', {...ctx(null), scarf: false}).cast.find(c => c.id === 'hero')!.scarf).toBe(false)
   })
@@ -150,7 +145,7 @@ describe('LIFE · cine — the screenplay\'s big nights staged in the engine', (
   })
 
   it('was measured on the stand under the phone budget (draw calls, triangles)', () => {
-    for (const id of ['open', 'first-match'] as const) expect(CINE_MEASURED[id].on, id).not.toBe('')
+    for (const id of ['first-match'] as const) expect(CINE_MEASURED[id].on, id).not.toBe('')
     for (const id of CINE_IDS) { const m = CINE_MEASURED[id]; if (!m.on) continue; expect(m.calls, id).toBeGreaterThan(0); expect(m.calls, id).toBeLessThan(CINE_BUDGET.calls); expect(m.tris, id).toBeLessThan(CINE_BUDGET.tris) }
   })
 })

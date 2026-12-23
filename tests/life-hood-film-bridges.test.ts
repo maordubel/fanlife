@@ -27,6 +27,7 @@ describe('LIFE · bridges: the transitions of a life (lib/life/hood/film.ts)', (
   it('every film has words, and none of its words can carry a score, a minute or a result', () => {
     for (const id of FILM_IDS) {
       if (id === 'cold-open') continue // (the picture under the cold open's own two lines)
+      if (id === 'first-run') continue // (no caption: the narrator says its two lines, held by tests/life-first-run.test.ts)
       const keys = filmWords(id); expect(keys.length, id).toBeGreaterThan(0)
       for (const k of keys) { const raw = hoodWord(k), said = hoodWord(k, VARS)
         expect(raw, k).not.toBe(k); expect(said.length, k).toBeLessThan(70)

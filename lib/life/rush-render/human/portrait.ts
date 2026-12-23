@@ -162,9 +162,15 @@ export function portrait(model: THREE.Object3D, id: string, cache: Map<THREE.Buf
         dz = .018
       } else if (m.name === 'Acc_moustache') {
         dy = (y + 1.88) * -.23 + .046 * bell(x / .55)
-        dx = x * (kobi ? .18 : rafi ? .11 : (cut - 1) * .35)
-        if(kobi || rafi)dy+=(y+1.85)*.44
-        dy -= .12 * ramp(u, .7, 1.3)
+        dx = x * (kobi ? .02 : rafi ? .11 : (cut - 1) * .35)
+        if(kobi){
+          // full under the nose, falling past the corners of the mouth and closing to a point: never a ragged end
+          const line=-1.8-.34*ramp(u,.45,1.45),body=1.5*(1-.72*ramp(u,.5,1.4))
+          dy=line+(y+1.8)*body-y
+        } else {
+          if(rafi)dy+=(y+1.85)*.44
+          dy -= .12 * ramp(u, .7, 1.3)
+        }
         dz = .045
       } else {
         const ends = ramp(-y, 1, 9)
@@ -233,7 +239,7 @@ export function portrait(model: THREE.Object3D, id: string, cache: Map<THREE.Buf
 
 // The Worker reference portraits. Only canonical civilian garments get overrides.
 const wardrobe: Record<string, Record<string,string>> = {
-  'look-hta-kobi': {tint_top:'#385779',tint_trim:'#7893aa',tint_inner:'#e7d8c6'},
+  'look-hta-kobi': {tint_top:'#385779',tint_trim:'#5f7d99',tint_inner:'#e7d8c6'},
   'look-hta-rachel': {tint_top:'#702538',tint_inner:'#f1e4ce',tint_trim:'#572433'},
   'look-hta-neighbour': {tint_top:'#866491',tint_inner:'#f1e2d4'},
   'look-hta-kiosk': {tint_top:'#b8c5cb',look_apron:'#e0d4b8',acc_moustache:'#807971'},
