@@ -54,7 +54,7 @@ export const VENUE_DRESS: Readonly<Record<string, readonly Dress[]>> = {
     on('fluorescent', 2.8, 3, 'm', {y: 3.02, w: 1.3, hung: true}), on('fluorescent', 7.2, 3, 'm', {y: 3.02, w: 1.3, hung: true}),
   ],
   'adult_home/Family room': [
-    on('tv-wood', 5.62, 1.2, 'r', {w: 0.95, h: 0.8, solid: [1.0, 0.5]}), on('bookshelf', 0.26, 1.1, 'l', {w: 1.0, d: 0.36, h: 1.85, solid: [1.05, 0.4]}), on('coffee-table', 3.0, 2.3, 'm', {w: 1.0, d: 0.55, h: 0.42, solid: [1.0, 0.55]}), on('tea-set', 3.0, 2.3, 'm', {y: 0.43, w: 0.34}),
+    on('tv-wood', 5.62, 1.2, 'r', {w: 0.95, h: 0.8, solid: [1.0, 0.5]}), on('bookshelf', 0.26, 1.1, 'l', {w: 1.0, d: 0.36, h: 1.85, solid: [1.05, 0.4]}), on('coffee-table', 3.1, 2.2, 'm', {w: 0.8, d: 0.45, h: 0.42, solid: [0.8, 0.45]}), on('tea-set', 3.1, 2.2, 'm', {y: 0.43, w: 0.34}),
     on('armchair', 4.35, 0.75, 'f', {w: 0.85, solid: [0.85, 0.8], tint: '#7c4a3a', tintK: 0.4}), on('plant', 0.45, 4.55, 'b', {h: 1.2, solid: [0.4, 0.4]}), on('vase', 5.6, 1.4, 'r', {y: 0.8, h: 0.3}),
     pic('frame-fancy', 5.95, 2.5, 'r', 1.45, 0.5), pic('frame-hanging', 0.05, 2.6, 'l', 1.45, 0.45), pic('clock', 5.95, 1.2, 'r', 1.95, 0.32), on('ceiling-lamp', 3, 2.5, 'm', {y: 2.75, h: 0.4, hung: true}),
   ],
@@ -64,16 +64,16 @@ export const VENUE_DRESS: Readonly<Record<string, readonly Dress[]>> = {
     on('mirror', 7.75, 2.75, 'r', {h: 1.5, solid: [0.5, 0.3]}), pic('frame-hanging', 4.95, 5.95, 'b', 1.5, 0.5), pic('clock', 7.95, 4.6, 'r', 2.0, 0.34), on('fluorescent', 2.6, 3, 'm', {y: 3.02, w: 1.3, hung: true}), on('fluorescent', 5.6, 3, 'm', {y: 3.02, w: 1.3, hung: true}),
   ],
   'training/Dressing room': [
-    on('bench', 3.6, 2.4, 'm', {w: 1.5, h: 0.6, solid: [1.5, 0.45]}), on('trash-can', 0.35, 0.5, 'l', {h: 0.5, solid: [0.34, 0.34]}), on('ball', 5.7, 0.6, 'm', {w: 0.22}), on('ball', 5.95, 0.8, 'm', {w: 0.22}), on('ball', 5.95, 0.5, 'm', {w: 0.22}),
+    on('bench', 3.7, 2.2, 'm', {w: 1.2, h: 0.6, solid: [1.2, 0.4]}), on('trash-can', 0.35, 0.5, 'l', {h: 0.5, solid: [0.34, 0.34]}), on('ball', 5.7, 0.6, 'm', {w: 0.22}), on('ball', 5.95, 0.8, 'm', {w: 0.22}), on('ball', 5.95, 0.5, 'm', {w: 0.22}),
     on('metal-stool', 6.5, 1.0, 'r', {h: 0.5, solid: [0.34, 0.34]}), pic('clock', 6.95, 2.2, 'r', 2.0, 0.34), pic('extinguisher', 0.1, 1.0, 'l', 0.75, 0.5), pic('fire-alarm', 6.95, 3.2, 'r', 1.7, 0.22), on('fluorescent', 2, 2.5, 'm', {y: 3.02, w: 1.3, hung: true}), on('fluorescent', 5, 2.5, 'm', {y: 3.02, w: 1.3, hung: true}),
   ],
   'flat_cheap/The room': [
-    on('low-table', 2.4, 2.0, 'm', {w: 0.9, h: 0.4, solid: [0.9, 0.55]}), on('bowl-wood', 2.4, 2.0, 'm', {y: 0.41, w: 0.26}), on('crate-wood', 4.4, 0.55, 'r', {h: 0.42, solid: [0.55, 0.5]}), on('boombox', 4.4, 0.55, 'r', {y: 0.42, w: 0.46}), on('suitcase', 0.4, 0.6, 'l', {h: 0.5, solid: [0.35, 0.5]}),
+    on('low-table', 2.5, 1.9, 'm', {w: 0.7, h: 0.36, solid: [0.7, 0.45]}), on('bowl-wood', 2.5, 1.9, 'm', {y: 0.37, w: 0.26}), on('crate-wood', 4.4, 0.55, 'r', {h: 0.42, solid: [0.55, 0.5]}), on('boombox', 4.4, 0.55, 'r', {y: 0.42, w: 0.46}), on('suitcase', 0.4, 0.6, 'l', {h: 0.5, solid: [0.35, 0.5]}),
     pic('postcards', 0.05, 1.3, 'l', 1.4, 0.45), pic('wall-shelf', 4.73, 2.0, 'r', 1.55, 0.3), on('hanging-lamp', 2.4, 2.2, 'm', {y: 2.4, h: 0.7, hung: true}),
   ],
   'flat_average/Living room': [
-    on('tv-wood', 5.02, 1.0, 'r', {w: 0.9, h: 0.8, solid: [0.95, 0.5]}), on('coffee-table', 2.4, 2.4, 'm', {w: 0.95, d: 0.5, h: 0.42, solid: [0.95, 0.5]}), on('bookshelf', 0.26, 0.95, 'l', {w: 0.95, d: 0.36, h: 1.8, solid: [1.0, 0.4]}), on('armchair', 3.9, 0.7, 'f', {w: 0.8, solid: [0.8, 0.8], tint: '#4a6272', tintK: 0.4}),
-    on('plant', 5.12, 2.85, 'r', {h: 1.1, solid: [0.4, 0.4]}), on('vase', 2.4, 2.4, 'm', {y: 0.42, h: 0.24}), pic('frame-fancy', 5.35, 2.2, 'r', 1.45, 0.45), pic('frame-hanging', 0.05, 2.0, 'l', 1.45, 0.45), on('ceiling-lamp', 2.7, 2.3, 'm', {y: 2.75, h: 0.4, hung: true}),
+    on('tv-wood', 5.02, 1.0, 'r', {w: 0.9, h: 0.8, solid: [0.95, 0.5]}), on('coffee-table', 2.5, 1.9, 'm', {w: 0.75, d: 0.45, h: 0.42, solid: [0.75, 0.45]}), on('bookshelf', 0.26, 0.95, 'l', {w: 0.95, d: 0.36, h: 1.8, solid: [1.0, 0.4]}), on('armchair', 3.9, 0.7, 'f', {w: 0.8, solid: [0.8, 0.8], tint: '#4a6272', tintK: 0.4}),
+    on('plant', 5.12, 2.85, 'r', {h: 1.1, solid: [0.4, 0.4]}), on('vase', 2.5, 1.9, 'm', {y: 0.42, h: 0.24}), pic('frame-fancy', 5.35, 2.2, 'r', 1.45, 0.45), pic('frame-hanging', 0.05, 2.0, 'l', 1.45, 0.45), on('ceiling-lamp', 2.7, 2.3, 'm', {y: 2.75, h: 0.4, hung: true}),
   ],
   'flat_average/Bedroom': [on('nightstand', 3.32, 3.45, 'b', {w: 0.5, h: 0.55, solid: [0.5, 0.45]}), on('alarm-clock', 3.32, 3.45, 'b', {y: 0.55, h: 0.14}), on('drawers', 3.85, 0.9, 'r', {w: 0.9, d: 0.48, h: 0.85, solid: [0.9, 0.5]}), pic('mirror', 4.15, 1.0, 'r', 1.0, 0.8), on('hanging-lamp', 2.1, 1.9, 'm', {y: 2.4, h: 0.7, hung: true})],
   'flat_luxury/Living room': [
@@ -86,19 +86,32 @@ export const VENUE_DRESS: Readonly<Record<string, readonly Dress[]>> = {
 
 export type Stood = Dress & {x: number; z: number; face: 'x+' | 'x-' | 'z+' | 'z-'; rect: Rect | null; /** the wall it hangs on: the axis it stands across and where */ wall: {axis: 'x' | 'z'; at: number} | null}
 
-/** what a body can walk to in the room from its way in, past everything solid: a yes or no for each point (0.1 m grid) */
-const HALF_BODY = 0.42
-function walkable(room: Rect, solid: readonly Rect[], from: {x: number; z: number}, to: readonly {x: number; z: number}[]): boolean[] {
-  const G = 0.1, nx = Math.round((room.x1 - room.x0) / G) + 1, nz = Math.round((room.z1 - room.z0) / G) + 1, seen = new Uint8Array(nx * nz)
-  // (measured from solid things only: the walls are lower on the list, his own floor ends before them)
-  const free = (i: number, j: number) => { const x = room.x0 + i * G, z = room.z0 + j * G; return i > 2 && j > 2 && i < nx - 3 && j < nz - 3 && !solid.some(r => Math.hypot(Math.max(r.x0 - x, 0, x - r.x1), Math.max(r.z0 - z, 0, z - r.z1)) < HALF_BODY) }
-  const queue: number[] = []
-  let start = -1, best = 1
-  for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) { const d = Math.hypot(room.x0 + i * G - from.x, room.z0 + j * G - from.z); if (d < best && free(i, j)) { best = d; start = j * nx + i } }
-  if (start >= 0) { seen[start] = 1; queue.push(start) }
-  for (let h = 0; h < queue.length; h++) { const c = queue[h]!, i = c % nx, j = (c - i) / nx
-    for (const [a, b] of [[i + 1, j], [i - 1, j], [i, j + 1], [i, j - 1]] as const) if (a >= 0 && b >= 0 && a < nx && b < nz && !seen[b * nx + a] && free(a, b)) { seen[b * nx + a] = 1; queue.push(b * nx + a) } }
-  return to.map(t => { for (const c of queue) { const i = c % nx; if (Math.hypot(room.x0 + i * G - t.x, room.z0 + ((c - i) / nx) * G - t.z) < 0.45) return true } return false })
+/** what a body can walk to in the room from its way in, past everything solid: a yes or no for each point (0.1 m grid).
+ *  The grid is kept between pieces, so each new one marks only its own surroundings: this runs while the street loads. */
+const HALF_BODY = 0.42, CELL = 0.1
+function walks(room: Rect, solid: readonly Rect[], from: {x: number; z: number}, to: readonly {x: number; z: number}[]) {
+  const nx = Math.round((room.x1 - room.x0) / CELL) + 1, nz = Math.round((room.z1 - room.z0) / CELL) + 1
+  const mark = (shut: Uint8Array, r: Rect) => {
+    const a = Math.max(0, Math.floor((r.x0 - HALF_BODY - room.x0) / CELL)), b = Math.min(nx - 1, Math.ceil((r.x1 + HALF_BODY - room.x0) / CELL))
+    const c = Math.max(0, Math.floor((r.z0 - HALF_BODY - room.z0) / CELL)), d = Math.min(nz - 1, Math.ceil((r.z1 + HALF_BODY - room.z0) / CELL))
+    for (let i = a; i <= b; i++) for (let j = c; j <= d; j++) { const x = room.x0 + i * CELL, z = room.z0 + j * CELL
+      if (Math.hypot(Math.max(r.x0 - x, 0, x - r.x1), Math.max(r.z0 - z, 0, z - r.z1)) < HALF_BODY) shut[j * nx + i] = 1 } }
+  const base = new Uint8Array(nx * nz)
+  for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) if (i < 3 || j < 3 || i >= nx - 3 || j >= nz - 3) base[j * nx + i] = 1
+  for (const r of solid) mark(base, r)
+  const near = (p: {x: number; z: number}, r: number, hit: (c: number) => boolean): number => { let best = r, at = -1
+    const i0 = Math.round((p.x - room.x0) / CELL), j0 = Math.round((p.z - room.z0) / CELL), n = Math.ceil(r / CELL)
+    for (let i = Math.max(0, i0 - n); i <= Math.min(nx - 1, i0 + n); i++) for (let j = Math.max(0, j0 - n); j <= Math.min(nz - 1, j0 + n); j++) { const d = Math.hypot(room.x0 + i * CELL - p.x, room.z0 + j * CELL - p.z); if (d < best && hit(j * nx + i)) { best = d; at = j * nx + i } }
+    return at }
+  const flood = (shut: Uint8Array): boolean[] => {
+    const seen = new Uint8Array(nx * nz), queue = new Int32Array(nx * nz), start = near(from, 1, c => !shut[c]); let n = 0
+    if (start >= 0) { seen[start] = 1; queue[n++] = start }
+    // (the border is always shut, so a step never leaves the grid)
+    for (let h = 0; h < n; h++) { const c = queue[h]!; for (const k of [c + 1, c - 1, c + nx, c - nx]) if (!seen[k] && !shut[k]) { seen[k] = 1; queue[n++] = k } }
+    return to.map(t => near(t, 0.45, c => !!seen[c]) >= 0) }
+  const could = flood(base)
+  /** lays the piece if everything he could walk to can still be walked to; says whether it was laid */
+  return (r: Rect): boolean => { const next = base.slice(); mark(next, r); const now = flood(next); if (could.some((ok, k) => ok && !now[k])) return false; base.set(next); return true }
 }
 
 /** the dressing of one room as it stands on its lot. A solid piece that would stand on one of the story's things, on a
@@ -110,8 +123,8 @@ export function dressRoom(key: string, room: Rect, dir: 1 | -1, taken: readonly 
   const inRoom = (p: {x: number; z: number}) => p.x > room.x0 - 0.1 && p.x < room.x1 + 0.1 && p.z > room.z0 - 0.1 && p.z < room.z1 + 0.1
   const doors = ways.map(w => ({x: (w.x0 + w.x1) / 2, z: Math.max(room.z0 + 0.5, Math.min(room.z1 - 0.5, (w.z0 + w.z1) / 2)), of: w})).filter(d => d.of.z1 > room.z0 && d.of.z0 < room.z1)
   const from = [...doors].sort((a, b) => Math.abs(a.z - near) - Math.abs(b.z - near))[0] ?? {x: (room.x0 + room.x1) / 2, z: near + dir * 0.5}
-  const goals = [...doors, {x: (room.x0 + room.x1) / 2, z: (room.z0 + room.z1) / 2}, ...spots.filter(inRoom)], here = taken.filter(r => r.x1 > room.x0 && r.x0 < room.x1 && r.z1 > room.z0 && r.z0 < room.z1)
-  const could = list.some(q => q.solid) ? walkable(room, here, from, goals) : [], stands: Rect[] = [...here]
+  const goals = [...doors, {x: (room.x0 + room.x1) / 2, z: (room.z0 + room.z1) / 2}, ...spots.filter(inRoom)]
+  const lay = walks(room, taken.filter(r => r.x1 > room.x0 && r.x0 < room.x1 && r.z1 > room.z0 && r.z0 < room.z1), from, goals)
   for (const q of list) {
     const x = room.x0 + q.u, z = near + dir * q.v
     const face = q.side === 'l' ? 'x+' : q.side === 'r' ? 'x-' : q.side === 'f' ? front : back
@@ -122,9 +135,7 @@ export function dressRoom(key: string, room: Rect, dir: 1 | -1, taken: readonly 
     if (rect) {
       const hit = (r: Rect, m = 0) => rect.x0 < r.x1 + m && rect.x1 > r.x0 - m && rect.z0 < r.z1 + m && rect.z1 > r.z0 - m
       if (taken.some(r => hit(r)) || spots.some(p => hit({x0: p.x, x1: p.x, z0: p.z, z1: p.z}, 0.3)) || ways.some(r => hit(r, 0.05))) { left.add(q); continue }
-      const now = walkable(room, [...stands, rect], from, goals)
-      if (could.some((ok, k) => ok && !now[k])) { left.add(q); continue }
-      stands.push(rect)
+      if (!lay(rect)) { left.add(q); continue }
     }
     const wall = q.hung && q.side !== 'm' ? (across ? {axis: 'x' as const, at: q.side === 'l' ? room.x0 : room.x1} : {axis: 'z' as const, at: near + dir * (q.side === 'f' ? 0 : Math.abs(room.z1 - room.z0))}) : null
     out.push({...q, x, z, face, rect, wall})
