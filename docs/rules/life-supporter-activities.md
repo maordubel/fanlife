@@ -3,7 +3,7 @@ Owner brief, 22 December 2026. Applies to screenplay revisions, missions, free p
 
 ## The writer's check before changing a beat
 
-1. Read the mission ID, selected way, playable act, age, prior keepsakes, club and story year. Find the corresponding entry in `components/clubs/life/hood/acts/crewRounds.ts` and the existing `crewGame.ts` mapping. A renamed way needs an updated mapping and route test. Keep generated master scripts downstream of the playable source.
+1. Read the mission ID, selected way, playable act, age, prior keepsakes, club and story year. Find the corresponding entry in `lib/life/hood/story/crew-offers.ts` (who asks for what, where and at what age) and the existing `crewGame.ts` mapping. A renamed way needs an updated mapping and route test. Keep generated master scripts downstream of the playable source.
 2. Write what the player sees first, what they do, who responds, and where the result will return. Give the point of view to the person carrying the object. Keep each action readable in silence. Open on the object or crowd in motion. The camera lands on the same playable frame. Let the player take control immediately. Use one transition, still framing for reduced motion and a short line before input.
 3. Keep the original route, the option to leave and its consequences. No forced stop on a walk. Keep a refused ride refused. Only adult riders lead a convoy. A failed side round can be retried or left. No side challenge alters a fixture result, attendance, score, canonical promise, ending or actual account balance.
 4. Keep the main act authoritative. Pass results through Crew.settle once, alongside the act flags. Never award a bond per tap. Leave adoption at the square and respect the existing age and household limits. A volunteer shift conveys care, with no transfer of ownership.
@@ -20,7 +20,7 @@ Owner brief, 22 December 2026. Applies to screenplay revisions, missions, free p
 | Wall, banner, rail | Trace, roll, fasten | Keep the 40 × 20 print and 4 × 4 puzzle projection together. |
 | Crowd gathering and travel | March, adult convoy, carry scarves or catch a ride | Return control to the chosen way. No invented checkpoint success. |
 | Fundraiser | Serve supporters and fold the table | Coins belong to the stall. |
-| Neighbourhood pitch | Alternate shooting and saving | Three pairs then sudden death, semi-final then final. |
+| Neighbourhood pitch and street | Draw the shot, and dive at his (`life-mini-games-hand.md`) | The same friend in goal, and he remembers your corner. |
 | Inside the ground | Answer the drum, return a ball, settle a row-four question | Show the response. Leave the recorded match untouched. |
 
 ## Craft references
