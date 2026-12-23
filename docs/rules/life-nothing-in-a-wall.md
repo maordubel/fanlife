@@ -11,3 +11,4 @@ A picture showed a parked car half inside a house. Every detail and every bounda
 
 7. **A tree was there first.** Every street tree's trunk is laid before anything else is set down, and no café table takes a place with a trunk in its chairs' reach (seen in Athens: a trunk up through a table). Held by `tests/life-street-clear.test.ts` in both cities.
 8. **Nothing through a person either.** No scalp through the hair after the game has cut it to him, no shoe through the trousers as the ankle works, no apron tied to the arms. Made by `scripts/life/blender/characters/scalp.mjs` and `apron.mjs`, held by `tests/life-hair-whole.test.ts` on the bodies as the game loads them.
+9. **Passers-by walk the pavement.** A walk is the piece of a pavement that starts and ends on it, and a road is only crossed, never followed (`pavementRun`; held by `tests/life-people-on-pavement.test.ts`). A kerb stone stops where the next road's asphalt begins (`kerbFit`).
