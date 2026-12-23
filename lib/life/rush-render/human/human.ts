@@ -327,8 +327,9 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
   const sq = new THREE.Quaternion(), ss = new THREE.Vector3(), sp = new THREE.Vector3(), sm = new THREE.Matrix4(), up = new THREE.Vector3(0, 1, 0)
   const scarfMats = new Map<string, THREE.Material>()
   // a club scarf: the club's colour with bars of its second, a small fixed lift so it keeps its colour at dusk (skin.ts).
+  // Lifted in the colour's own sRGB: in linear light the same twelve parts of white made a red scarf salmon (23.12.2026).
   // Never the pure hue: a fully saturated colour goes out of gamut under the film tone map and the grade turns it black.
-  const scarfMat = (c: string) => { let m = scarfMats.get(c); if (!m) { const soft = new THREE.Color(c).lerp(WHITE, 0.12); m = keep(lift(new THREE.MeshStandardMaterial({color: soft, roughness: 0.95, emissive: soft.clone()}), CLOTH_LIFT)); if (x.streetLight) detail(m as THREE.MeshStandardMaterial, x.lite, 'cloth'); scarfMats.set(c, m) } return m }
+  const scarfMat = (c: string) => { let m = scarfMats.get(c); if (!m) { const soft = tintLift(new THREE.Color(c), 0.12); m = keep(lift(new THREE.MeshStandardMaterial({color: soft, roughness: 0.95, emissive: soft.clone()}), CLOTH_LIFT)); if (x.streetLight) detail(m as THREE.MeshStandardMaterial, x.lite, 'cloth'); scarfMats.set(c, m) } return m }
 
   // the street's people in one body are told apart: a second hairstyle, a cap or a beanie, glasses, a moustache or a beard
   const seen = new Map<string, number>()
@@ -422,9 +423,9 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
       // a shirt holds its colour at dusk by a small fixed lift (skin.ts CLOTH_LIFT), never by glowing (it was 0.4, scaled up by the lamps)
       else if (nm === 'tint_top' && o.kitTex) { const tex = o.kitTex; m.geometry = kitGeometry(m.geometry)
         m.material = mat(`${aid}|top|kit|${o.kitKey}`, src, c => { c.map = tex; c.emissiveMap = tex; c.color.set('#ffffff'); lift(c, CLOTH_LIFT, '#ffffff'); c.needsUpdate = true }) }
-      else if (nm === 'tint_top') m.material = mat(`${aid}|top|${o.top}`, src, c => { c.color.set(o.top).lerp(WHITE, 0.12); c.emissive.copy(c.color); lift(c, CLOTH_LIFT) })
+      else if (nm === 'tint_top') m.material = mat(`${aid}|top|${o.top}`, src, c => { tintLift(c.color.set(o.top), 0.12); c.emissive.copy(c.color); lift(c, CLOTH_LIFT) })
       // the collar and cuffs in the scarf's second colour (the club's), or a deeper shade of the top
-      else if (nm === 'tint_trim') { const tc = o.trim ?? (o.scarf ? o.scarf.s : '#' + new THREE.Color(o.top).multiplyScalar(0.62).getHexString()); m.material = mat(`${aid}|trim|${tc}`, src, c => { c.color.set(tc).lerp(WHITE, 0.1); c.emissive.copy(c.color); lift(c, CLOTH_LIFT) }) }
+      else if (nm === 'tint_trim') { const tc = o.trim ?? (o.scarf ? o.scarf.s : '#' + new THREE.Color(o.top).multiplyScalar(0.62).getHexString()); m.material = mat(`${aid}|trim|${tc}`, src, c => { tintLift(c.color.set(tc), 0.1); c.emissive.copy(c.color); lift(c, CLOTH_LIFT) }) }
       else if (nm === 'skin' && tone) m.material = mat(`${aid}|skin|${o.skin}`, src, c => { c.color.copy(tone); shadeSkin(c) })
       // hair, brows and trousers take their colour over the body's neutral light-grey cloth with only a little white
       // (it was 35 % and 45 % in LINEAR light, which is most of the way to grey: navy trousers came out #828589 and every head
@@ -511,7 +512,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
     if (o.scarf) {
       const m = scarfMat(o.scarf.p), ms = scarfMat(o.scarf.s), R = (0.058 + (o.child ? 0.006 : 0)) * hs + 0.012, at = local('spine_03', 'neck_01', new THREE.Vector3())
       const ring = new THREE.Mesh(geo.ring, m); ring.position.set(at.x, at.y + 0.012 * hs, at.z + 0.012 * hs); ring.rotation.x = Math.PI / 2 + 0.34; ring.scale.set(R, R * 1.08, R * 0.9); chest.add(ring); h.scarf.push(ring)
-      for (const sd of [-1, 1]) { const tp = new THREE.Group(); tp.position.set(at.x + sd * 0.034 * hs, at.y - 0.03 * hs, at.z + R + 0.03 * hs); const tl = new THREE.Mesh(woven, m); const len = (0.3 + (sd > 0 ? 0.03 : 0)) * hs; tl.scale.set(0.07 * hs, len, 0.07 * hs); tp.add(tl)
+      for (const sd of [-1, 1]) { const tp = new THREE.Group(); tp.position.set(at.x + sd * 0.034 * hs, at.y - 0.03 * hs, at.z + R + (a.look ? 0.058 : 0.036) * hs); const tl = new THREE.Mesh(woven, m); const len = (0.3 + (sd > 0 ? 0.03 : 0)) * hs; tl.scale.set(0.07 * hs, len, 0.07 * hs); tp.add(tl)
         for (const at2 of [0.42, 0.7, 0.98]) { const bar = new THREE.Mesh(geo.tail, ms); bar.scale.set(0.072 * hs, 0.028 * hs, 0.085 * hs); bar.position.y = -len * at2 + 0.028 * hs; tp.add(bar) } chest.add(tp); h.tails.push(tp); h.scarf.push(tp) }
       h.scarf.forEach(s => s.traverse(n => { n.castShadow = !x.lite }))
     }

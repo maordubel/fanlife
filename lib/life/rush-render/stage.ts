@@ -1002,7 +1002,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   const extraFig = (old: boolean) => { const f = troupe!.make(old ? 'grandfather' : 'father_heavy', {top: old ? '#7d6a55' : skin.p, pants: old ? '#4a4640' : undefined, hair: old ? '#c4c0b8' : '#1d1917', skin: old ? '#c79a7c' : '#b98a68', height: old ? 1.68 : 1.8, scarf: scarfOf, pack: false, rank: 1, seed: old ? 31 : 47,
       wear: old ? {moustache: true} : {beard: true}}, () => figOf({mustache: true, scale: 1}))
     if (old) { filmSet = new THREE.Group(); const part = (w: number, h: number, d: number, c: string, x: number, y: number, z: number) => { const m = new THREE.Mesh(box, keep(std(c, {roughness: 0.55}))); m.scale.set(w, h, d); m.position.set(x, y, z); filmSet!.add(m) }
-      part(0.05, 0.11, 0.17, '#5b3b2b', 0, 0, 0); part(0.006, 0.07, 0.08, '#b9b4a8', -0.027, 0.004, -0.03); part(0.006, 0.05, 0.05, '#d8d2c4', -0.027, 0.012, 0.045); part(0.008, 0.3, 0.008, '#c9c9c6', 0, 0.2, 0.075); scene.add(filmSet) }
+      part(0.05, 0.11, 0.17, '#5b3b2b', 0, 0, 0); part(0.006, 0.07, 0.08, '#b9b4a8', -0.027, 0.004, -0.03); part(0.006, 0.05, 0.05, '#d8d2c4', -0.027, 0.012, 0.045); part(0.004, 0.24, 0.004, '#a9a9a6', 0, 0.17, 0.075); scene.add(filmSet) }
     return f }
   let filmSet: THREE.Group | null = null
   /** the air of the steps in a film (firstTime.ts): cigarette smoke hanging in the light, and the shells of sunflower seeds coming down */
