@@ -478,7 +478,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
       const dict = m.morphTargetDictionary, inf = m.morphTargetInfluences
       if (dict && inf) UNITS.forEach((u, i) => { const k = dict[u]; if (k !== undefined) h.morph[i]!.push({inf, i: k}) })
     })
-    if(a.look)accessories(model,a.id,x.lite)
+    if(a.look)accessories(model,a.id,x.lite,period(a.id))
     else if(who && signature && o.rank!==0)accessories(model,who,x.lite)
     h.root.add(model)
     // the bind pose in the figure's own axes: what a turn "to the left" or "down" means for each bone that is moved by hand

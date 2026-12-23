@@ -162,9 +162,15 @@ export function portrait(model: THREE.Object3D, id: string, cache: Map<THREE.Buf
         dz = .018
       } else if (m.name === 'Acc_moustache') {
         dy = (y + 1.88) * -.23 + .046 * bell(x / .55)
-        dx = x * (kobi ? .18 : rafi ? .11 : (cut - 1) * .35)
-        if(kobi || rafi)dy+=(y+1.85)*.44
-        dy -= .12 * ramp(u, .7, 1.3)
+        dx = x * (kobi ? .02 : rafi ? .11 : (cut - 1) * .35)
+        if(kobi){
+          // full under the nose, falling past the corners of the mouth and closing to a point: never a ragged end
+          const line=-1.8-.34*ramp(u,.45,1.45),body=1.5*(1-.72*ramp(u,.5,1.4))
+          dy=line+(y+1.8)*body-y
+        } else {
+          if(rafi)dy+=(y+1.85)*.44
+          dy -= .12 * ramp(u, .7, 1.3)
+        }
         dz = .045
       } else {
         const ends = ramp(-y, 1, 9)

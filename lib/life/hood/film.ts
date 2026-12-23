@@ -317,8 +317,8 @@ const FIRST_RUN: Film = {
   shots: [
     // TWO SMALL SHOES on the pavement, toe to toe with two big ones; the big ones give: a knee comes down on the ground. The lens rises with his hands to the boy's collar, and the boy is not looking at them: something far off is calling
     {dur: 2.25 * BAR, lens: 'close', fx: {say: 'story.narr.first-run.1'}, at: (k, g) => { const {boy, dad} = knelt(g), t = k * 2.25 * BAR, down = ease(Math.max(0, Math.min(1, (k - 0.12) / 0.3))), e = ease(Math.max(0, Math.min(1, (k - 0.3) / 0.45))), on = ease(Math.max(0, Math.min(1, (k - 0.42) / 0.18)))
-      const far = pt(add(add(boy, g.u, 30), g.s, 9), 3.4), tug = Math.sin(t * 3.4) * 0.012, mid = add(boy, g.u, mix(0.34, 0.33, e))
-      return {cam: {...cam(add(add(boy, g.s, mix(2.1, 1.95, e)), g.u, mix(0.34, 0.5, e)), mix(0.2, 0.98, e), mid, mix(0.24, 0.93, e), mix(g.tall ? 34 : 28, g.tall ? 31 : 26, e)), near: 0.06},
+      const far = pt(add(add(boy, g.u, 30), g.s, 9), 3.4), tug = Math.sin(t * 3.4) * 0.012, mid = add(boy, g.u, mix(0.4, 0.34, e))
+      return {cam: {...cam(add(add(boy, g.s, mix(3.1, 2.7, e)), g.u, mix(0.4, 0.62, e)), mix(0.2, 0.98, e), mid, mix(0.24, 0.93, e), mix(g.tall ? 37 : 26, g.tall ? 34 : 24, e)), near: 0.06},
         hero: stand(boy, fwd(g), {mood: 'neutral', look: k < 0.3 ? pt(dad, mix(1.6, 1.0, down)) : k < 0.62 ? pt(dad, 1.0) : far}),
         other: stand(dad, face(dad, boy), {kneel: down, mood: 'warm', grip: 0.45, look: collar(g, 0), ...(on > 0 ? facing(g, {...collar(g, 1), y: mix(0.55, 0.9 - tug, on)}, {...collar(g, -1), y: mix(0.55, 0.9 + tug, on)}) : {})})} }},
     // THE EYES: over the boy's shoulder. Dad looks up from the collar, into his face, and it is all there

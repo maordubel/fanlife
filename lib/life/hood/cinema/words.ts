@@ -90,5 +90,5 @@ export const CINEMA_WORDS: Readonly<Record<string, string>> = {
   'cinema.flash.4': 'A small hand let go in a crowd',
   'cinema.flash.5': 'A blade of grass in a programme',
   'cinema.flash.vo': 'To understand that last one, I have to start at the beginning.',
-  'cinema.flash.back': 'That last one. This is it.',
+  'cinema.flash.back': 'I had seen this before. This is it.',
 }

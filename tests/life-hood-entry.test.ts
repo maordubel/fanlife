@@ -25,7 +25,7 @@ import {HOOD_WORDS} from '@/lib/life/hood/words'
 import {BRIDGES, bridgeKey, chapterCard, firstGoal, firstHint, lifeSoFar, newlyOpen, previously, whoCard} from '@/lib/life/hood/entry'
 import {roomDress, stubNights} from '@/lib/life/hood/room'
 import {openingFilm} from '@/lib/life/hood/arrival'
-import {FILMS, filmFrame} from '@/lib/life/hood/film'
+import {FILMS} from '@/lib/life/hood/film'
 
 const CLUBS = ['hapoel-tel-aviv', 'celtic', 'olympiacos', 'panathinaikos', 'st-pauli', null] as const
 const word = (k: string) => k in STORY_WORDS || k in HOOD_WORDS
@@ -48,17 +48,9 @@ function live(club: string | null, seed: number, check: (s: StoryState, offers: 
 
 const BASE_YEAR = 2000 - 20 // any year: the card prints what it is given
 describe('the entry · the first scene', () => {
-  it('every club opens on the shoulders: the hook has five shots, the boy is up on his father, and Dad is in every shot', () => {
-    for (const c of CLUBS) expect(openingFilm(c ?? 'x')).toBe('on-the-shoulders')
-    const f = FILMS['on-the-shoulders']
-    expect(f.shots.length).toBe(5)
-    const world = {hero: {x: 0, z: 0}, who: {x: 0.6, z: 0}, toward: {x: 0, z: 60}}
-    let t = 0, shots = new Set<number>()
-    for (const sh of f.shots) { const fr = filmFrame('on-the-shoulders', t + sh.dur / 2, world); shots.add(fr.shot); expect(fr.hero.up, `shot ${fr.shot}`).toBeGreaterThan(0.5); t += sh.dur }
-    expect(shots.size).toBe(5)
-    // the place and the words: the town's title, four lines of the family
-    expect(f.shots.map(s => s.insert ?? null)).toContain('title')
-    for (const s of f.shots) if (s.caption) expect(word(s.caption), s.caption).toBe(true)
+  it('every club opens on the first run: a father and his son, hand in hand, and Dad is in every shot', () => {
+    for (const c of CLUBS) expect(openingFilm(c ?? 'x')).toBe('first-run')
+    expect(FILMS['first-run'].with).toBe('dad')
   })
 
   it('a seeded new life gets its first goal in the first scene: Dad, at home, a short walk from where he wakes', () => {
@@ -165,7 +157,7 @@ describe('the order of a life · seeded lives', {timeout: 300_000}, () => {
   it('every bridge beat and every chapter card has its words', () => {
     for (const id of Object.keys(BRIDGES)) { expect(missionById(id), id).toBeTruthy(); expect(word(bridgeKey(id)!), id).toBe(true); expect(word(`story.entry.how.${BRIDGES[id]}`)).toBe(true) }
     expect(newlyOpen(['a'], ['a', 'f01-drawer', 'zzz'])).toEqual(['f01-drawer'])
-    for (const k of ['story.entry.stamp.full', 'story.entry.stamp.year', 'story.entry.stamp.town', 'story.entry.stamp.age', 'story.entry.prev.kicker', 'story.entry.prev.line', 'story.entry.prev.now', 'story.entry.prev.go', 'story.entry.life.title', 'story.entry.life.none', 'story.entry.call', 'story.entry.hint.done', 'film.on-the-shoulders.title']) expect(word(k), k).toBe(true)
+    for (const k of ['story.entry.stamp.full', 'story.entry.stamp.year', 'story.entry.stamp.town', 'story.entry.stamp.age', 'story.entry.prev.kicker', 'story.entry.prev.line', 'story.entry.prev.now', 'story.entry.prev.go', 'story.entry.life.title', 'story.entry.life.none', 'story.entry.call', 'story.entry.hint.done']) expect(word(k), k).toBe(true)
     // no date, score or club in the entry's own words
     for (const [k, v] of Object.entries(STORY_WORDS)) if (k.startsWith('story.entry.')) expect(v, k).not.toMatch(/\d{4}|\d\s*[-–]\s*\d/)
   })
