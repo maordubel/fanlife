@@ -71,7 +71,15 @@ describe('a far person is the far body: one packed draw', () => {
     troupe.update(cam.position, null, undefined, cam)
     expect(hero.skinned).toBe(true); expect(near.skinned).toBe(true)
     expect([bodyOrder(-1, false), bodyOrder(5, false), bodyOrder(29, true), bodyOrder(13, false)]).toEqual([-1, 5, DOLL_TO + 0.029, 13]) // the order of dressing
-    for (const h of [hero, near, mid, far, behind, passer, ...crowd]) { h.model = null as never; h.lod = null as never }
+    // the nearest eight are behind the boy: Dad ahead still has his own body, and they get theirs when the lens turns
+    for (const h of [near, mid, passer, late, ...crowd]) h.root.visible = false
+    far.tierAt = undefined // (the half second he keeps what he has is over)
+    const back = Array.from({length: 9}, (_, k) => man(7 + k * 0.5, 2)); scene.updateMatrixWorld(true)
+    troupe.update(cam.position, null, undefined, cam)
+    expect(far.skinned).toBe(true); expect(far.lod!.visible).toBe(true)
+    cam.rotation.y = Math.PI; cam.updateMatrixWorld(true); troupe.update(cam.position, null, undefined, cam)
+    expect(back.slice(0, 7).every(h => h.skinned)).toBe(true)
+    for (const h of [hero, near, mid, far, behind, passer, ...crowd, ...back]) { h.model = null as never; h.lod = null as never }
     troupe.dispose()
   })
   it('a far person keeps the trousers, skin and hair he has up close', () => {

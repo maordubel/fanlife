@@ -207,6 +207,8 @@ export const DOLL_TO = 12
 /** on a phone somebody of the story (Dad waiting down the street) wears his own body, in his own clothes, this many metres
  *  further off than a passer-by does: from 43 m, on his light body past LOD_BODY */
 export const NAMED_FURTHER = 20
+/** how far outside the picture somebody is before he gives his body up to those inside it, metres */
+export const UNSEEN_BY = 4
 /** who is dressed first when there are more people than bodies: the player and the spoken-to (below zero), then the nearest. A
  *  person of the story further than DOLL_TO comes just after those nearer than that (they would be dolls) and before the rest */
 export const bodyOrder = (dist: number, named: boolean) => !named || dist < 0 || dist >= 1e8 ? dist : dist > DOLL_TO + 2 ? DOLL_TO + dist / 1e3 : Math.max(0, dist - 2)
@@ -634,6 +636,10 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
     dressing(fig) { const only = fig ? humanOf(fig) : null; return Promise.allSettled([...inflight].filter(([, h]) => !only || h === only).map(([p]) => p)).then(() => undefined) },
     update(eye, speaker, lens, cam) {
       // rank the people by how near the eye they are (the player, then whoever is spoken to, then names, then the street)
+      // nobody behind the lens is drawn (rule two): a skinned body's meshes are never frustum-culled (its bones move it out of
+      // its own bounds), so on a phone, where no shadow is cast, the troupe tests a body-sized sphere against the lens itself
+      const lensCut = x.lite && !!cam
+      if (lensCut) { cam!.updateMatrixWorld(); lensF.setFromProjectionMatrix(spv.multiplyMatrices(cam!.projectionMatrix, cam!.matrixWorldInverse)) }
       for (const h of all) {
         let vis = true; for (let p: THREE.Object3D | null = h.root; p; p = p.parent) if (!p.visible) { vis = false; break }
         h.root.getWorldPosition(v1)
@@ -641,14 +647,14 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
         const d = v1.distanceTo(eye), named = rank === 1 && !!x.lite
         // below zero means the player or the spoken-to and nobody else: a phone's cuts (the light body, nobody behind the lens) ask for it
         h.dist = !vis ? 1e9 : rank === 0 || h.root === speaker ? -1 : x.lite ? Math.max(0, d - (h.skinned ? 1.2 : 0)) : d + (rank === 1 ? -2 : 0) - (h.skinned ? 1.2 : 0)
-        h.order = bodyOrder(h.dist, named); h.tier = named && h.dist >= 0 && h.dist < 1e8 ? Math.max(0, h.dist - NAMED_FURTHER) : h.dist
+        h.order = bodyOrder(h.dist, named)
+        // the eight bodies go to who can be seen: a person well outside the lens waits behind everybody inside it (the nearest were
+        // mostly behind the boy, 23.12.2026, and Dad ahead of him went without), and is dressed at once when the lens turns to him
+        if (lensCut && h.dist >= 0 && h.dist < 1e8 && (sb.center.set(v1.x, v1.y + 0.9, v1.z), sb.radius = UNSEEN_BY, !lensF.intersectsSphere(sb))) { h.order += 1e4; h.tierAt = undefined }
+        h.tier = named && h.dist >= 0 && h.dist < 1e8 ? Math.max(0, h.dist - NAMED_FURTHER) : h.dist
       }
       const order = all.slice().sort((p, q) => p.order! - q.order!), clockNow = performance.now() / 1000
       farPool.begin()
-      // nobody behind the lens is drawn (rule two): a skinned body's meshes are never frustum-culled (its bones move it out of
-      // its own bounds), so on a phone, where no shadow is cast, the troupe tests a body-sized sphere against the lens itself
-      const lensCut = x.lite && !!cam
-      if (lensCut) { cam!.updateMatrixWorld(); lensF.setFromProjectionMatrix(spv.multiplyMatrices(cam!.projectionMatrix, cam!.matrixWorldInverse)) }
       order.forEach((h, i) => {
         // nobody walks through the lens: a head within reach of it is not in the picture (lens.ts)
         if (lens) { const cut = h.dist < 1e8 && (h.o.rank ?? 2) >= lens.minRank && h.root !== speaker && (h.root.getWorldPosition(v1), inLens(eye, v1.x, v1.y, v1.z, h.o.height, lens.reach))
