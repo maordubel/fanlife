@@ -129,6 +129,8 @@ export function dayShows(name: string, view: OldView, era: OldBloomfield): boole
   const zone = name.split('.')[0]!
   return zone.startsWith('inside') || zone === `${view}-cloth` || (zone === view && era.banks === 'terrace')
 }
+/** half the width kept open before the gate's mouth, a barrow's own half-width included, metres */
+const WAY_IN = 5.2
 /** the drawn matchday things (look/groundDay.ts) the modelled ones take the place of */
 const DRAWN_DAY = /^matchday-(barriers|ticket-|stall-|scarves|snack|police-)/
 /** the paint a year puts on the doors and the queue rails (hood/bloomfield/era.ts: both are guesses, marked there) */
@@ -166,7 +168,10 @@ export function dressOldOutside(o: {envelope: T.Group; /** what a matchday puts 
     for (const [name, mesh] of m.nodes) { const zone = name.split('.')[0]!, what = zone.split('-')[0]!
       if (what === 'gate') { mesh.castShadow = !o.lite; mesh.receiveShadow = true; g.add(mesh); continue }
       if (what !== 'cart' && what !== 'tub') continue
-      const spots = [...(DAY.put[what] as [number, number, number][]), ...along.filter(a => a.what === what).map(a => a.at)]
+      const spots = [...(DAY.put[what] as [number, number, number][]), ...along.filter(a => a.what === what).map(a => a.at)].map(([x, z, ry]): [number, number, number] => {
+        // never in the mouth of the way in (the street's own middle, x 0): the seller stands beside the gate, not in it
+        v.set(x, 0, z).applyMatrix4(g.matrix); if (Math.abs(v.x) >= WAY_IN) return [x, z, ry]
+        v.x = v.x < 0 ? -WAY_IN : WAY_IN; v.applyMatrix4(back); return [v.x, v.z, ry] })
       const inst = o.keep(new T.InstancedMesh(mesh.geometry, mesh.material, spots.length)); inst.name = `matchday-${name}`
       spots.forEach(([x, z, ry], i) => inst.setMatrixAt(i, m4.compose(v.set(x, 0.03, z), q.setFromAxisAngle(up, ry), one).multiply(mesh.matrix))); inst.computeBoundingSphere(); inst.castShadow = !o.lite; g.add(inst) }
     const drawn: T.Object3D[] = []; into.traverse(x => { if (DRAWN_DAY.test(x.name)) drawn.push(x) }); for (const x of drawn) x.removeFromParent()

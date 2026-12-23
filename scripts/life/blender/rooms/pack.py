@@ -51,6 +51,11 @@ def save(im, name, q=82, lossless=False):
     return {'file': name, 'bytes': p.stat().st_size, 'px': im.size[0], 'sha1': hashlib.sha1(p.read_bytes()).hexdigest()[:16]}
 
 
+def clean(im):
+    """the path tracer's grain out of a light map (denoise.py)"""
+    return Image.fromarray(den(np.asarray(im))[0])
+
+
 def yellowish(im):
     """the share of pixels in the yellow band (hue 45-65 deg, saturated, light): rule 8's question"""
     small = im.convert('RGB').resize((64, 64))
@@ -96,12 +101,12 @@ for meta in sorted(BAKE.glob('*.json')):
                    stdout=subprocess.DEVNULL)
     p = out / f'{tag}.glb'
     files.append({'file': p.name, 'bytes': p.stat().st_size, 'sha1': hashlib.sha1(p.read_bytes()).hexdigest()[:16]})
-    light = Image.open(BAKE / f'{tag}-light.png').convert('L')
+    light = clean(Image.open(BAKE / f'{tag}-light.png').convert('L'))
     files.append(save(light, f'{tag}-light.webp', 88))
     assets[tag] = {'glb': f'{tag}.glb', 'light': f'{tag}-light.webp', 'lightPx': light.size[0], 'triangles': a['triangles'],
                    'parts': a['parts'], 'samples': a['samples']}
     for g in a.get('extraLights', []):  # a group baked on a map of its own (the shop's shell)
-        files.append(save(Image.open(BAKE / f'{tag}-{g}-light.png').convert('L'), f'{tag}-{g}-light.webp', 88))
+        files.append(save(clean(Image.open(BAKE / f'{tag}-{g}-light.png').convert('L')), f'{tag}-{g}-light.webp', 88))
         assets[tag].setdefault('groupLights', {})[g] = f'{tag}-{g}-light.webp'
 
 manifest = {
