@@ -1,0 +1,22 @@
+[
+  {
+    "ids": [
+      "hapoel tel aviv",
+      "hapoel-tel-aviv",
+      "hta",
+      "הפועל תל אביב"
+    ],
+    "short": "HTA",
+    "gate": "GATE 5"
+  },
+  {
+    "ids": [
+      "panathinaikos",
+      "panathinaikos fc",
+      "pao",
+      "παναθηναϊκός"
+    ],
+    "short": "PAO",
+    "gate": "GATE 13"
+  }
+]
