@@ -368,7 +368,7 @@ def facade(A, x0, x1, y0, z, floors, fh, face, col, lit=.35, wide=1.15, tall=1.3
     for fl in range(floors):
         yf = y0 + fl * fh; at = x0
         for i in range(n):
-            c = u0 + (i + .5) * g; w = wide / 2; isdoor = fl == 0 and i == dcol; bal = not isdoor and fl > 0 and R.random() < balcony; small = not isdoor and not bal and R.random() < .14
+            c = u0 + (i + .5) * g; w = wide / 2; isdoor = fl == 0 and i == dcol; bal = not isdoor and fl > 0 and R.random() < balcony; small = not isdoor and not bal and plinth and R.random() < .14
             if isdoor: w = .5; ya, yb = yf + .14, yf + 2.25
             elif small: w = .34; ya, yb = yf + 1.45, yf + 2.2
             else: ya, yb = yf + (.05 if bal else 1.0), yf + 1.0 + tall

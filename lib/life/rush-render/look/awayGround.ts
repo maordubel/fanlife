@@ -63,7 +63,8 @@ async function fetchGround(g: AwayGround, lite: boolean): Promise<GroundFiles | 
   // a piece that does not arrive costs its place on the road and nothing else
   const bits = new Map<string, T.Mesh | T.Texture>()
   await Promise.allSettled(bitsOf(g).map(async id => { const url = bitUrl(id, lite); if (id.startsWith('tree')) { const t = await tl.loadAsync(url); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; bits.set(id, t); return }
-    const s = (await gl.loadAsync(url)).scene; s.updateMatrixWorld(true); s.traverse(o => { const m = o as T.Mesh; if (m.isMesh && !bits.has(id)) { m.geometry.applyMatrix4(m.matrixWorld); bits.set(id, m) } }) }))
+    const s = (await gl.loadAsync(url)).scene; s.updateMatrixWorld(true); s.traverse(o => { const m = o as T.Mesh; if (m.isMesh && !bits.has(id)) { for (const n of ['position', 'normal']) { const a = m.geometry.getAttribute(n); if (!a) continue; const f32 = new Float32Array(a.count * 3); for (let i = 0; i < a.count; i++) f32.set([a.getX(i), a.getY(i), a.getZ(i)], i * 3); m.geometry.setAttribute(n, new T.BufferAttribute(f32, 3)) }   // (packed as small integers: the matrix needs real numbers)
+      m.geometry.applyMatrix4(m.matrixWorld); bits.set(id, m) } }) }))
   return {scene: gltf.scene, bits, tex: new Map(ok.filter(r => r[0] === 'tex').map(r => [r[1], r[2]])), light: new Map(ok.filter(r => r[0] === 'light').map(r => [r[1], r[2]]))}
 }
 /** a node is named zone.material by the build; the packer may hang the mesh under it */
