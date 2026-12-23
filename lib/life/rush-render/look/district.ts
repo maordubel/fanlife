@@ -1196,7 +1196,8 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
     // old Bloomfield as it was measured (look/bloomfieldOld.ts): the model takes the place of the shell drawn above when it arrives
     // its forecourt: worn asphalt from the piers out to the streets, laid under their pavements and over the park (the map's
     // green runs right up to the ground's wall)
-    if (d.club === 'hapoel-tel-aviv' && !newFace) {
+    // (and Leoforos's: a flat lawn ran round its walls)
+    if (d.club === 'panathinaikos' || (d.club === 'hapoel-tel-aviv' && !newFace)) {
       const mx = gs.reduce((a, p) => a + p.x, 0) / gs.length, mz = gs.reduce((a, p) => a + p.z, 0) / gs.length
       const edge = gs.map(p => { const L = Math.hypot(p.x - mx, p.z - mz), k = 1 + 26 / L; return {x: mx + (p.x - mx) * k, z: mz + (p.z - mz) * k} })
       const tri = THREE.ShapeUtils.triangulateShape(edge.map(q => new THREE.Vector2(q.x, q.z)), []), ap = new THREE.Mesh(keep(geo(edge.flatMap(q => [q.x, 0.026, q.z]), edge.flatMap(q => [q.x / 8, q.z / 8]), tri.flatMap(([a, b, c]) => [a!, c!, b!]))),

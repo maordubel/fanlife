@@ -570,7 +570,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       const hole = new THREE.Mesh(keep(new THREE.PlaneGeometry(6, 5.4)), keep(new THREE.MeshBasicMaterial({color: C('#f4f7ff').multiplyScalar(2.2), toneMapped: false}))); hole.position.set(0, 2.7, wallZ + 1.35); scene.add(hole)
     }
     // somebody else's ground (the away end, a night abroad) carries neither our gate nor our ground's name
-    const theirs = AWAY_GROUNDS.includes(spec.template)
+    // (nor does the real ground of the pilot cities: its own plates and sheets say it; the board floated over the piers, in English)
+    const theirs = AWAY_GROUNDS.includes(spec.template) || (pilotCity && !!level.hood?.city?.district.groundShape?.length)
     if (!theirs) { const sign = new THREE.Mesh(keep(new THREE.PlaneGeometry(8, 2)), keep(new THREE.MeshBasicMaterial({map: signTex(o.gateLabel, skin.p, '#ffffff'), toneMapped: false}))); sign.position.set(0, 8.2, wallZ + 1.3); scene.add(sign) }
     const ground = theirs ? null : skin.stadium ?? skin.strings.ground
     if (ground) { const gs = new THREE.Mesh(keep(new THREE.PlaneGeometry(26, 3.2)), keep(new THREE.MeshBasicMaterial({map: signTex(ground, '#0d1018', '#f3efe6', 1024, 128), toneMapped: false}))); gs.position.set(0, 12.2, wallZ - 1.2); scene.add(gs) }

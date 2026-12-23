@@ -49,7 +49,7 @@ import {afterPick, castBookName, castEntry, castHere, castMeet} from '@/lib/life
 import {localVars} from '@/lib/life/hood/story/drama/local'
 import {DRAMAS, FARES, dramaActDone, dramaById, lineKey, dramaChoose, dramaFor, dramaScript, dramaStay, parseDramaEffect, type DramaOutcome} from '@/lib/life/hood/story/drama'
 import {dramaFace} from '@/lib/life/hood/story/drama/faces'
-import {WORKER_CLUB, WORKER_PLACES, loadWorker, workerDrama, workerFor, workerNext, workerTalkNow} from '@/lib/life/hood/story/drama/worker'
+import {WORKER_CLUB, WORKER_PLACES, fillPorted, loadWorker, workerDrama, workerFor, workerNext, workerTalkNow} from '@/lib/life/hood/story/drama/worker'
 import {registerBuilt} from '@/lib/life/hood/story/drama'
 import {addHoodWords} from '@/lib/life/hood/words'
 import {addStoryWords} from '@/lib/life/hood/story/words'
@@ -187,7 +187,7 @@ import {trackOfMission} from '@/lib/life/hood/story/tracks'
 import {localOf} from '@/lib/life/hood/story/script/clubs'
 import {ARRIVAL_FLAG, arrivalDue, openingFilm, WALK_IN_AT_GATE, walkInFlag} from '@/lib/life/hood/arrival'
 import {CUT_MS, cutDue, cutSpot} from '@/lib/life/hood/cut'
-import {clubLang, langDir, loadLang, setScreenLang, type Lang} from '@/lib/life/hood/lang'
+import {addPortLines, clubLang, langDir, loadLang, setScreenLang, type Lang} from '@/lib/life/hood/lang'
 import {Cine} from './Cine'
 import {CINE_AGE, CINE_NIGHT, CINE_SKIP_AFTER, cineFilm, cineFor, flaresAllowed} from '@/lib/life/hood/cine/films'
 import {carOwner, carPaint, homeCar, mayDrive, pedalsOf, roadsOf, stepCar, stepOut, wheelAt, kmh, type CarState} from '@/lib/life/hood/drive'
@@ -779,7 +779,10 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   // THE WORKER's conversations: its own club in full; every other club the ones that are not its club's alone, with its own people
   useEffect(() => { let live = true
     const nameOf = (k: string): string => k === 'hero' ? heroDefault : k === 'mum' ? castName(club.id, 'mum', packNamesOf(club), hoodWord) ?? hoodWord('hood.who.mum') : k in namesRef.current ? namesRef.current[k]! : (() => { const c = castEntry(k); return c ? castBookName(club.id, c, hoodWord) ?? '' : '' })()
-    loadWorker(addHoodWords, club.id, nameOf).then(() => { if (live) setWorkerOn(true) }).catch(() => {}); return () => { live = false } }, [club, heroDefault])
+    loadWorker(addHoodWords, club.id, nameOf).then(async () => {
+      // (another club plays them in Hebrew too, with its own people: the street answered a Hebrew screen in English)
+      if (club.id !== WORKER_CLUB) await addPortLines(t => fillPorted(t, nameOf, club.id)).catch(() => {})
+      if (live) setWorkerOn(true) }).catch(() => {}); return () => { live = false } }, [club, heroDefault, langGen])
   const openBuilt = useCallback((d: NonNullable<ReturnType<typeof workerDrama>>) => {
     const st = playRef.current.state
     const after = applyEffects(st, d.openFx).state

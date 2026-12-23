@@ -167,8 +167,11 @@ export function dressPlaces(c: PlacesCtx): Places {
   let gateKind = 'none', masts = 0, canopy = false
 
   /* ---- the ground's street front: the wall the gate is cut through, after Bloomfield's gates and the approach ---- */
-  const stand = hood?.stand
-  if (stand) {
+  // (where the real ground stands on its own outline, its piers, doors and masts are that model's: the plan's flat pilasters
+  // stood out in the forecourt in front of Gate 5's banner, 23.12.2026)
+  const stand = hood?.stand, own = !!hood?.city?.district.groundShape?.length && look.ground !== 'bloomfield-new'
+  if (stand && own) gateKind = look.ground
+  if (stand && !own) {
     const zf = stand.wallZ + 1, gw = stand.gate.w, W = 23, concrete = '#9e978b', pil = '#b4ada0', dark = '#26282d'
     const steel = look.ground === 'ground' ? '#4a4f58' : ok('#3b5f8a', '#56605c')
     gateKind = look.ground

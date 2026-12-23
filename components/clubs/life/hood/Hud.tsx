@@ -180,7 +180,7 @@ export function Hud(p: HudProps) {
 
       {/* ── the thumb arc ── */}
       <div className={ui.thumbs}>
-        {p.ride && <button type="button" className={ui.glass + ' ' + ui.iconBtn + ' ' + ui.ride + ' min-h-tap'} data-life="hood-ride" data-mode={p.ride.mode} aria-pressed={p.ride.mode !== 'walk'} aria-label={w('hood.ride.hud', {mode: w(`hood.ride.${p.ride.mode}`)})} onClick={p.ride.onNext}><Icon n={p.ride.mode === 'walk' ? 'sprint' : 'bike'} /><span aria-hidden="true">{w(`hood.ride.${p.ride.mode}`)}</span></button>}
+        {p.ride && <button type="button" className={ui.glass + ' ' + ui.iconBtn + ' ' + ui.ride + ' min-h-tap'} data-life="hood-ride" data-mode={p.ride.mode} aria-pressed={p.ride.mode !== 'walk'} aria-label={w('hood.ride.hud', {mode: w(`hood.ride.${p.ride.mode}`)})} onClick={p.ride.onNext}><Icon n={p.ride.mode === 'walk' ? 'walk' : p.ride.mode === 'run' ? 'sprint' : 'bike'} /><span aria-hidden="true">{w(`hood.ride.${p.ride.mode}`)}</span></button>}
         <div className={ui.glass + ' ' + ui.acts} data-touch={p.touch} role="toolbar" aria-label={w('hud.keys.title')}>
           {acts.map(id => (
             <button key={id} type="button" className={ui.act + ' min-h-tap'} data-act={id} data-id={id} data-state={id === 'cam' && p.cam === 'eyes' ? 'on' : id === 'talk' && !p.near ? 'locked' : id === 'sprint' && p.sprintOn ? 'on' : 'ready'}

@@ -30,4 +30,17 @@ export async function loadLang(lang: Lang, worker = false): Promise<Record<strin
   if (lang === 'el') return {...(await import('./i18n/el.json')).default, ...(await import('./i18n/speech.el.json')).default} as Record<string, string>
   return {}
 }
+/**
+ * The same conversations at another club, in Hebrew: the original lines, and over them the ones that carry the club's own
+ * people (`worker.port.he.json`, made by scripts/life/lang/port-he.ts), their names filled in by `fill`. Greek has no lines
+ * of them yet and reads the English. Added to the table the screen reads now; nothing when the screen reads another language.
+ */
+export async function addPortLines(fill: (line: string) => string): Promise<void> {
+  if (LANG !== 'he') return
+  const [own, port] = await Promise.all([import('./i18n/worker.he.json'), import('./i18n/worker.port.he.json')])
+  if (LANG !== 'he') return
+  TABLE = {...(own.default as Record<string, string>), ...Object.fromEntries(Object.entries(port.default as Record<string, string>).map(([k, v]) => [k, fill(v)])), ...TABLE}
+}
 export const langDir = (lang: Lang): 'rtl' | 'ltr' => (lang === 'he' ? 'rtl' : 'ltr')
+/** the way a line itself runs: a line that came in another script than the screen's keeps its own order */
+export const lineDir = (text: string): 'rtl' | 'ltr' => (/[\u0590-\u05ff]/.test(text) ? 'rtl' : /[A-Za-z\u0370-\u03ff]/.test(text) ? 'ltr' : langDir(LANG))
