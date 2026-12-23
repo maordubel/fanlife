@@ -81,6 +81,8 @@ const SHIPPED = [
   'public/life/music',
   // 17.12.2026 — the rooms' CC0 furniture from Poly Haven (scripts/life/props/build.mjs, manifest.json per piece)
   'public/life/props',
+  // the studio's cars and street things, and the family's dog and cat
+  'public/life/studio', 'public/life/pets',
   // 21.12.2026 — the street's vehicles and kerb pieces, made in Blender from code (scripts/life/blender/vehicles)
   'public/life/vehicles',
   'public/life/fauna',

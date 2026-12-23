@@ -21395,5 +21395,27 @@
    "sourceUrl": "https://static.makehumancommunity.org/assets/assetpacks.html",
    "notes": []
   }
- ]
+ ],
+ "hi": {
+  "convention": "cast/<id>-hi.glb: the high tier of a body or a look (scripts/life/blender/characters/hi_tier.py): the same 55 bones and rest, the same morph names, node and material names; the face shaped (cheeks, jaw, nose, chin, brows), the eyes drawn in to a real size; hair one mass of 16 cut locks fused on the scalp, dark and matt; clothes drawn in to fit with ribbed edges, seams and folds in a normal picture; warm skin with a pore normal map and an ORM picture (R occlusion, G roughness, B thickness), metalness 0. A desk loads it for the player and the people with a name; a phone only for the player.",
+  "source": "the shipped CC0 MakeHuman bodies above, plus the CC0 MakeHuman skins at full size (makehuman_system_assets_cc0.zip)",
+  "ids": [
+   "boy",
+   "look-hta-pogi-12",
+   "look-hta-pogi-15",
+   "look-hta-pogi-18",
+   "look-hta-pogi-6",
+   "look-hta-pogi-8",
+   "look-hta-pogi-adult"
+  ],
+  "bytes": {
+   "boy": 1304844,
+   "look-hta-pogi-12": 1392844,
+   "look-hta-pogi-15": 1378292,
+   "look-hta-pogi-18": 1392324,
+   "look-hta-pogi-6": 1393316,
+   "look-hta-pogi-8": 1394916,
+   "look-hta-pogi-adult": 1336916
+  }
+ }
 }

@@ -123,6 +123,9 @@ manifest = {'version': 1, 'generator': 'scripts/life/assets (GitHub Actions: LIF
                                     'Club colours: tint_top / tint_inner / tint_trim (bands and hoops are tint_trim) and tint_scarf_a / tint_scarf_b as for the cast. The LOD carries tint_trim and the scarf\'s second colour in COLOR_0.b.',
                       'regions': LOOKS['regions'], 'decades': LOOKS['decades'], 'index': looks_index},
             'assets': [assets[k] for k in sorted(assets)]}
+# the high tier is built apart (scripts/life/blender/characters/build-hi.sh): a rebuild here keeps its list, for the files that are there
+hi_ids = sorted(p.name[:-len('-hi.glb')] for p in (OUT / 'cast').glob('*-hi.glb'))
+if hi_ids: manifest['hi'] = {**old.get('hi', {}), 'ids': hi_ids, 'bytes': {i: (OUT / 'cast' / (i + '-hi.glb')).stat().st_size for i in hi_ids}}
 (OUT / 'manifest.json').write_text(json.dumps(manifest, indent=1) + '\n')
 
 # ---- previews
