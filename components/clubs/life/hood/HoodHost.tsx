@@ -2475,7 +2475,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       if (fm) {
         // (a QA film slowed by ?filmrate= counts the real seconds uncapped, so a slow machine films it at exactly that rate)
         // (the opening's ground is full of people: the two of them wait in the passage until they stand there, and on a line too slow for it the life simply opens)
-        if (fm.id === 'first-time' && fm.t === 0 && !stageRef.current?.peopled() && (fm.held = (fm.held ?? 0) + real) < 12) { /* held */ }
+        if (fm.id === 'first-time' && fm.t === 0 && (stageRef.current?.peopled() ?? 0) < 2 && (fm.held = (fm.held ?? 0) + real) < 12) { /* held */ }
         else if (fm.id === 'first-time' && fm.t === 0 && !stageRef.current?.peopled()) { endFilmRef.current(); return }
         else fm.t += (filmRate.current === 1 ? Math.min(real, 0.1) : real) * filmRate.current
         // cut to music: the film's seconds are the track's own, so every cut falls on its beat; with the sound off or the file late it keeps its own time

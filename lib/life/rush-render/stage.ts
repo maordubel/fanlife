@@ -185,8 +185,8 @@ export type Stage = {
   people(r?: number): {n: number; skinned: number; looks: number; idles: Record<string, number>; feet: {x: number; z: number; off: number; rank: number}[]} | null
   /** the QA stand only: what the lens sees at a point of the screen (−1..1), nearest first: each hit's own name and its parents' */
   /** the match the ground watches this frame (null away from a live match): the ball's nearness to a goal, a goal's age, the phase */
-  /** the steps hold real people already (true where there are none to wait for) */
-  peopled(): boolean
+  /** the inside of the ground: 0 not ready, 1 real people on its steps, 2 and the ground itself (2 where there is nothing to wait for) */
+  peopled(): 0 | 1 | 2
   crowd(): {danger: number; since: number | null; phase: string} | null
   pick(nx: number, ny: number): {path: string; d: number; role: string | null; col?: string | null; at?: number[]; ud?: string; tris: number}[]
   /** the QA stand only: hold the lens on one person's face or body (`who`: hero, a named id, or `street` = the nearest
@@ -498,7 +498,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   let bowl: THREE.Object3D | null = null
   let standDress: {dispose?: () => void; update(t: number, roar?: number, eyeZ?: number, hero?: {x: number; y: number; z: number}, ball?: {x: number; z: number} | null, eyeX?: number): void} | null = null, roarK = 0, surge = SURGE0
   /** who on the steps is out of a film's picture (between its lens and its people, or gone home), and whether the steps hold real people yet */
-  let terraceHide: import('./look/terracePeople').TerraceHide | null = null, peopled = false
+  let terraceHide: import('./look/terracePeople').TerraceHide | null = null, peopled: 0 | 1 | 2 = 0
   let pitchMen: ((m: {tl: import('../hood/liveMatch').Timeline; sec: number} | null | undefined, t: number) => import('../hood/pitchPlay').PitchFrame | null) | null = null
   const addGround = (z: number, wallZ: number) => {
     // the inside of the ground is real beyond the gate (look/stand.ts): the bowl stands round it, a little further back
@@ -522,7 +522,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       const matchField = new THREE.Group()
       matchField.name = 'matchday-field'
       scene.add(matchField)
-      standDress = dressStand({eye: cam, hide: () => terraceHide, peopled: () => { peopled = true }, field:matchField, standView:o.standView, pilotClub: pilotCity ? cityClub : undefined, calendar: o.terraceCalendar?.() != null ? o.terraceCalendar : pilotCity ? () => level.hood?.year ?? 1988 : undefined, support: o.terraceCue, reduced, scene, plan: inside, skin, lite, night, rnd: standRnd, keep, std, floor: standFloor, banned: h => bannedColour(h, skin)})
+      standDress = dressStand({eye: cam, hide: () => terraceHide, peopled: how => { peopled = how }, field:matchField, standView:o.standView, pilotClub: pilotCity ? cityClub : undefined, calendar: o.terraceCalendar?.() != null ? o.terraceCalendar : pilotCity ? () => level.hood?.year ?? 1988 : undefined, support: o.terraceCue, reduced, scene, plan: inside, skin, lite, night, rnd: standRnd, keep, std, floor: standFloor, banned: h => bannedColour(h, skin)})
       // the match on the pitch (pitchPlay.ts): twenty-two shapes in two colours and a ball, played from the night's timeline
       { const ours = bannedColour(skin.p, skin) ? '#8a8f99' : skin.p, lum = (h: string) => { const c = C(h); return c.r * 0.3 + c.g * 0.59 + c.b * 0.11 }
         const theirs = lum(ours) > 0.5 ? '#23252b' : '#efe9dc'
@@ -994,6 +994,25 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       part(0.05, 0.11, 0.17, '#5b3b2b', 0, 0, 0); part(0.006, 0.07, 0.08, '#b9b4a8', -0.027, 0.004, -0.03); part(0.006, 0.05, 0.05, '#d8d2c4', -0.027, 0.012, 0.045); part(0.008, 0.3, 0.008, '#c9c9c6', 0, 0.2, 0.075); scene.add(filmSet) }
     return f }
   let filmSet: THREE.Group | null = null
+  /** the air of the steps in a film (firstTime.ts): cigarette smoke hanging in the light, and the shells of sunflower seeds coming down */
+  let filmAir: {root: THREE.Group; smoke: THREE.Sprite[]; shells: THREE.InstancedMesh} | null = null
+  const SHELLS = 34
+  const airOf = () => { if (filmAir) return filmAir
+    const root = new THREE.Group(), smoke = Array.from({length: 9}, () => { const s = new THREE.Sprite(keep(new THREE.SpriteMaterial({map: glowTex, color: C('#d9dbe0'), transparent: true, depthWrite: false, opacity: 0, fog: false}))); root.add(s); return s })
+    const shells = new THREE.InstancedMesh(keep(new THREE.SphereGeometry(0.0075, 5, 4).scale(0.6, 0.28, 1.25)), keep(std('#cbbfa6', {roughness: 0.8})), SHELLS); shells.frustumCulled = false; root.add(shells); scene.add(root)
+    for (let i = 0; i < SHELLS; i++) shells.setColorAt(i, C(i % 3 ? '#cfc4ad' : '#3a342e'))
+    return (filmAir = {root, smoke, shells}) }
+  const airM = new THREE.Matrix4(), airQ = new THREE.Quaternion(), airE = new THREE.Euler(), airP = new THREE.Vector3(), airS = new THREE.Vector3(1, 1, 1)
+  /** `s` seconds into the shot; round the lens's own subject, so it is in the picture whichever way it looks */
+  const tickAir = (air: {smoke: number; shells: number}, c: import('../hood/film').FilmCam, s: number) => { const A = airOf(); A.root.visible = true
+    const dx = c.lx - c.x, dz = c.lz - c.z, l = Math.hypot(dx, dz) || 1, fx = dx / l, fz = dz / l, near = Math.min(l, 2.2)
+    A.smoke.forEach((m, i) => { const a = (i * 0.37 + s * 0.05) % 1, side = ((i * 0.618) % 1 - 0.5) * 2.2, d = near * (0.75 + (i % 3) * 0.55), w = 0.55 + a * 0.9
+      m.position.set(c.x + fx * d - fz * (side + Math.sin(s * 0.5 + i) * 0.1), c.y - 0.35 + (i % 4) * 0.2 + a * 0.55, c.z + fz * d + fx * (side + Math.sin(s * 0.5 + i) * 0.1)); m.scale.set(w, w * 0.6, 1); m.material.rotation = i + s * 0.06
+      m.material.opacity = air.smoke * 0.2 * Math.sin(Math.PI * a) })
+    A.shells.count = Math.round(SHELLS * air.shells)
+    for (let i = 0; i < A.shells.count; i++) { const u = (i * 0.618) % 1, v = (i * 0.414) % 1, a = (u + s * (0.42 + v * 0.2)) % 1, side = (v - 0.5) * 1.5, d = near * (0.55 + 0.6 * ((i * 0.271) % 1))
+      airM.compose(airP.set(c.x + fx * d - fz * side, c.y + 0.75 - a * 1.7, c.z + fz * d + fx * side), airQ.setFromEuler(airE.set(s * 7 + i, i * 2, s * 5 + i)), airS); A.shells.setMatrixAt(i, airM) }
+    A.shells.instanceMatrix.needsUpdate = true }
   // the shirt: plain until it is his; the season's real shirt held up in a film (a plane with the kit's own picture)
   const PLAIN_TOP = pilotCity ? '#ede5d7' : '#7b8088'
   const leadFallback = (age:number) => pilotCity
@@ -1933,6 +1952,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     for (const [who, f] of filmExtras) f.visible = !!film && film.cast.some(c => c.who === who)
     if (filmSet) { const old = film?.cast.find(c => c.who === 'x-old'), p = old?.pose.handR; filmSet.visible = !!p; if (p) { filmSet.position.set(p.x, (named.get('x-old')?.position.y ?? 0) + p.y + 0.06, p.z); filmSet.rotation.set(0.12, old!.face, 0) } }
     if (!film && terraceHide) terraceHide = null
+    if (film?.air) tickAir(film.air, film.cam, film.sec ?? 0); else if (filmAir) filmAir.root.visible = false
     // only real people in this film's ground: the plain shapes that wait for their bodies are out of it, and everybody is once the steps are empty
     { const real = film?.id === 'first-time'; for (const m of [...crowd, ...(plainFar ? [plainFar.mesh] : [])]) m.visible = !real
       if (real) { for (const f of Object.values(extras)) if (f && (film!.empty || !isSkinned(f))) f.visible = false
@@ -2919,7 +2939,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   }
   const programs = () => ((renderer.info as THREE.WebGLInfo & {programs?: {name: string; cacheKey: string}[] | null}).programs ?? []).map(p => `${p.name}|${p.cacheKey.length}`)
   const textures = () => { const out = new Set<string>(); scene.traverse(o => { const mat = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined; if (mat) for (const m of Array.isArray(mat) ? mat : [mat]) { const t: THREE.Texture[] = []; texOf(m, t); for (const x of t) { const im = x.image as {width?: number; height?: number; src?: string} | null; out.add(`${x.uuid.slice(0, 6)} ${o.name || (o.parent?.name ?? '')} ${m.type} ${im?.src ? im.src.split('/').slice(-2).join('/') : `${im?.width ?? 0}x${im?.height ?? 0}`}`) } } }); return [...out] }
-  return {peopled: () => peopled || !level.hood?.stand || !troupe, crowd: () => crowdNow, pick: pickAt, photo: () => { try { composer.render(); return o.canvas.toDataURL('image/jpeg', 0.86) } catch { return null } }, setShopHeld: (shop, url) => { for (const k of ['club', 'fanlife'] as const) shopDress[k]?.held(k === shop ? url : null) }, setShops: o => { for (const k of ['club', 'fanlife'] as const) { const u = o[k]; if (u) shopDress[k]?.setShirts(u) } }, warm: warmUp, rest, settle: (capMs?: number) => arrivals.settle(capMs), programs, textures, render, resize, viewYaw, look: (dy, dp) => { lookPend += dy; lookPitch = THREE.MathUtils.clamp(lookPitch + dp, -0.45, 0.6); lookT = performance.now() / 1000 }, pet: () => { const d = pets?.dog(); return d ? {x: d.x, z: d.z, mode: d.mode} : null }, project, captionAt, setAge, setRoom: d => roomDressing?.set(d), setGone, setClock, setFamilyCar: (c, driving) => { famCar = c; famDriving = !!c && driving }, setBusRide: r => { busRide = r }, cityFocus: id => { horizonFocus = id; horizon?.focus(id) }, cityHorizon: () => horizon?.probe() ?? null, setBoards: (urls, crest) => bills?.show(urls, crest), setStickers: (list, wing) => { faces = list; faceWing = wing ?? null; faceT = 1 }, shirt: () => shirtDrawn, stickerFaces: () => stickerIx.map(i => (pickups[i]!.item.userData.face as string | null | undefined) ?? null), bills: () => bills?.probe() ?? null, people: peopleProbe, street: () => hoodDress ? {shutter: hoodDress.shut, bodies: lifeDress?.bodies() ?? {}} : null, stats, profile, portrait: p => { portraitQA = p; const f = p ? portraitFig(p.who) : null, h = humanOf(f); f?.updateWorldMatrix(true, true); if (!h) return null
+  return {peopled: () => (!level.hood?.stand || !troupe ? 2 : peopled), crowd: () => crowdNow, pick: pickAt, photo: () => { try { composer.render(); return o.canvas.toDataURL('image/jpeg', 0.86) } catch { return null } }, setShopHeld: (shop, url) => { for (const k of ['club', 'fanlife'] as const) shopDress[k]?.held(k === shop ? url : null) }, setShops: o => { for (const k of ['club', 'fanlife'] as const) { const u = o[k]; if (u) shopDress[k]?.setShirts(u) } }, warm: warmUp, rest, settle: (capMs?: number) => arrivals.settle(capMs), programs, textures, render, resize, viewYaw, look: (dy, dp) => { lookPend += dy; lookPitch = THREE.MathUtils.clamp(lookPitch + dp, -0.45, 0.6); lookT = performance.now() / 1000 }, pet: () => { const d = pets?.dog(); return d ? {x: d.x, z: d.z, mode: d.mode} : null }, project, captionAt, setAge, setRoom: d => roomDressing?.set(d), setGone, setClock, setFamilyCar: (c, driving) => { famCar = c; famDriving = !!c && driving }, setBusRide: r => { busRide = r }, cityFocus: id => { horizonFocus = id; horizon?.focus(id) }, cityHorizon: () => horizon?.probe() ?? null, setBoards: (urls, crest) => bills?.show(urls, crest), setStickers: (list, wing) => { faces = list; faceWing = wing ?? null; faceT = 1 }, shirt: () => shirtDrawn, stickerFaces: () => stickerIx.map(i => (pickups[i]!.item.userData.face as string | null | undefined) ?? null), bills: () => bills?.probe() ?? null, people: peopleProbe, street: () => hoodDress ? {shutter: hoodDress.shut, bodies: lifeDress?.bodies() ?? {}} : null, stats, profile, portrait: p => { portraitQA = p; const f = p ? portraitFig(p.who) : null, h = humanOf(f); f?.updateWorldMatrix(true, true); if (!h) return null
     // the face in numbers, from the posed, skinned geometry in the world (metres): skull top (Head mesh), eye line and one
     // eyeball (Eyes mesh), hair top, feet; head height = 2 × (skull top − eye line) (the eyes sit half way down a head)
     const wbox = (name: string) => { const o = h.model?.getObjectByName(name); if (!o) return null; const bx = new THREE.Box3(); o.updateWorldMatrix(true, true); o.traverse(n => { const sm = n as THREE.SkinnedMesh; if (!sm.isMesh) return; if (sm.isSkinnedMesh) { sm.computeBoundingBox(); bx.union(sm.boundingBox!.clone().applyMatrix4(sm.matrixWorld)) } else { sm.geometry.computeBoundingBox(); bx.union(sm.geometry.boundingBox!.clone().applyMatrix4(sm.matrixWorld)) } }); return bx.isEmpty() ? null : bx }
