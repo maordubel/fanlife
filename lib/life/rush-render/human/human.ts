@@ -89,7 +89,7 @@ export type Human = {
   prop?: THREE.Mesh | null
   /** his light body (`<asset>-lod1.glb`, ~4k triangles) on his own bones, drawn instead of the full one past LOD_BODY metres on a phone */
   lod?: THREE.SkinnedMesh | null; lodOn?: boolean
-  s: Live; /** the head bone's scale this body was given (`headScale`) */ headK?: number; skinned: boolean; /** when (seconds) he last changed between the skinned body and the stand-in */ tierAt?: number; dist: number; tR: THREE.Vector3; tL: THREE.Vector3; scale: number; dead: boolean
+  s: Live; /** the head bone's scale this body was given (`headScale`) */ headK?: number; skinned: boolean; /** when (seconds) he last changed between the skinned body and the stand-in */ tierAt?: number; dist: number; /** `dist` as the budget sees it (bodyOrder), and as the skinned tier does */ order?: number; tier?: number; /** he wears the far body now */ farOn?: boolean; tR: THREE.Vector3; tL: THREE.Vector3; scale: number; dead: boolean
 }
 export type Troupe = {
   make(cast: CastId, o: HumanOptions, fallback: () => THREE.Group): THREE.Group
@@ -202,6 +202,17 @@ export function kitGeometry(src: THREE.BufferGeometry): THREE.BufferGeometry {
  * does not move its arms, which nobody sees past MERGED_FROM metres. Its parts' maps are not carried (a far shirt is its colour).
  */
 export const MERGED_FROM = 13
+/** on a phone a person waiting for his skinned body wears the far body from here, metres: the jointed stand-in is a wooden
+ *  doll, and between 23 and 25 m Dad himself was one (seen 23.12.2026) */
+export const DOLL_TO = 12
+/** on a phone somebody of the story (Dad waiting down the street) wears his own body, in his own clothes, this many metres
+ *  further off than a passer-by does: from 43 m, on his light body past LOD_BODY */
+export const NAMED_FURTHER = 20
+/** how far outside the picture somebody is before he gives his body up to those inside it, metres */
+export const UNSEEN_BY = 4
+/** who is dressed first when there are more people than bodies: the player and the spoken-to (below zero), then the nearest. A
+ *  person of the story further than DOLL_TO comes just after those nearer than that (they would be dolls) and before the rest */
+export const bodyOrder = (dist: number, named: boolean) => !named || dist < 0 || dist >= 1e8 ? dist : dist > DOLL_TO + 2 ? DOLL_TO + dist / 1e3 : Math.max(0, dist - 2)
 /** past this many metres a phone draws a skinned person's light body (his asset's LOD1 on his own bones, ~4k triangles
  *  where the full body is ~25-30k); the near ones, whoever he talks to and the player keep the full body */
 export const LOD_BODY = 12
@@ -631,18 +642,25 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
     dressing(fig) { const only = fig ? humanOf(fig) : null; return Promise.allSettled([...inflight].filter(([, h]) => !only || h === only).map(([p]) => p)).then(() => undefined) },
     update(eye, speaker, lens, cam) {
       // rank the people by how near the eye they are (the player, then whoever is spoken to, then names, then the street)
-      for (const h of all) {
-        let vis = true; for (let p: THREE.Object3D | null = h.root; p; p = p.parent) if (!p.visible) { vis = false; break }
-        h.root.getWorldPosition(v1)
-        const rank = h.o.rank ?? 2
-        h.dist = !vis ? 1e9 : rank === 0 || h.root === speaker ? -1 : v1.distanceTo(eye) + (rank === 1 ? -2 : 0) - (h.skinned ? 1.2 : 0)
-      }
-      const order = all.slice().sort((p, q) => p.dist - q.dist), clockNow = performance.now() / 1000
-      farPool.begin()
       // nobody behind the lens is drawn (rule two): a skinned body's meshes are never frustum-culled (its bones move it out of
       // its own bounds), so on a phone, where no shadow is cast, the troupe tests a body-sized sphere against the lens itself
       const lensCut = x.lite && !!cam
       if (lensCut) { cam!.updateMatrixWorld(); lensF.setFromProjectionMatrix(spv.multiplyMatrices(cam!.projectionMatrix, cam!.matrixWorldInverse)) }
+      for (const h of all) {
+        let vis = true; for (let p: THREE.Object3D | null = h.root; p; p = p.parent) if (!p.visible) { vis = false; break }
+        h.root.getWorldPosition(v1)
+        const rank = h.o.rank ?? 2
+        const d = v1.distanceTo(eye), named = rank === 1 && !!x.lite
+        // below zero means the player or the spoken-to and nobody else: a phone's cuts (the light body, nobody behind the lens) ask for it
+        h.dist = !vis ? 1e9 : rank === 0 || h.root === speaker ? -1 : x.lite ? Math.max(0, d - (h.skinned ? 1.2 : 0)) : d + (rank === 1 ? -2 : 0) - (h.skinned ? 1.2 : 0)
+        h.order = bodyOrder(h.dist, named)
+        // the eight bodies go to who can be seen: a person well outside the lens waits behind everybody inside it (the nearest were
+        // mostly behind the boy, 23.12.2026, and Dad ahead of him went without), and is dressed at once when the lens turns to him
+        if (lensCut && h.dist >= 0 && h.dist < 1e8 && (sb.center.set(v1.x, v1.y + 0.9, v1.z), sb.radius = UNSEEN_BY, !lensF.intersectsSphere(sb))) { h.order += 1e4; h.tierAt = undefined }
+        h.tier = named && h.dist >= 0 && h.dist < 1e8 ? Math.max(0, h.dist - NAMED_FURTHER) : h.dist
+      }
+      const order = all.slice().sort((p, q) => p.order! - q.order!), clockNow = performance.now() / 1000
+      farPool.begin()
       order.forEach((h, i) => {
         // nobody walks through the lens: a head within reach of it is not in the picture (lens.ts)
         if (lens) { const cut = h.dist < 1e8 && (h.o.rank ?? 2) >= lens.minRank && h.root !== speaker && (h.root.getWorldPosition(v1), inLens(eye, v1.x, v1.y, v1.z, h.o.height, lens.reach))
@@ -651,7 +669,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
         if (h.dist < 1e8) { h.root.getWorldPosition(v1); const far = (h.o.rank ?? 2) > 0 && v1.distanceTo(eye) > FINE
           if (far !== h.far) { h.far = far; for (const f of h.fine) f.layers.mask = far ? 2 : 1 } }
         // enter and leave the skinned body at two distances and hold it half a second (skinTier.ts): no flicker at the line
-        const on = skinnedNext({was: h.skinned, slot: i < x.max, dist: h.dist, lite: !!x.lite, now: clockNow, since: h.tierAt ?? -1e9})
+        const on = skinnedNext({was: h.skinned, slot: i < x.max, dist: h.tier!, lite: !!x.lite, now: clockNow, since: h.tierAt ?? -1e9})
         if (on !== h.skinned) { h.skinned = on; h.s.fresh = true; h.tierAt = clockNow }
         // past LOD_BODY metres a phone draws his light body on the same bones (one draw, ~4k triangles) instead of the full one
         if (h.lod) { const d = h.dist >= 0 ? (h.root.getWorldPosition(v2), v2.distanceTo(eye)) : 0; h.lodOn = h.dist >= 0 && d > LOD_BODY + (h.lodOn ? -0.6 : 0.6) }
@@ -660,10 +678,12 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
           if (h.lod) h.lod.visible = shown && !!h.lodOn }
         // a held prop hangs off the root, so a stand-in or far-tier body must not keep the skinned body's phone floating beside it
         if (h.prop && !on) h.prop.visible = false
+        const wasFar = h.farOn; h.farOn = false
         // the far body: not the player, not who is spoken to, not somebody sitting; packed into the troupe's one draw
-        if (!(on && h.model) && h.dist < 1e8 && h.dist >= 0 && (h.o.rank ?? 2) > 0 && !h.root.userData.onPave && !lensHidden(h.root) && (h.root.getWorldPosition(v1), v1.distanceTo(eye) > farFrom)) {
+        if (!(on && h.model) && h.dist < 1e8 && h.dist >= 0 && (h.o.rank ?? 2) > 0 && !h.root.userData.onPave && !lensHidden(h.root) && (h.root.getWorldPosition(v1), v1.distanceTo(eye) > (x.lite ? DOLL_TO + (wasFar ? -1 : 0) : farFrom))) {
           h.root.getWorldQuaternion(fq); fe.setFromQuaternion(fq, 'YXZ')
-          if (farPool.put(h, v1.x, v1.y, v1.z, fe.y, h.o.height, topOf(h))) {
+          if (farPool.put(h, v1.x, v1.y, v1.z, fe.y, h.o.height, topOf(h), h.o)) {
+            h.farOn = true
             if (h.classic) h.classic.visible = false
             if (h.merged) h.merged.visible = false
             return

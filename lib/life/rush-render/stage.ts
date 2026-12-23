@@ -80,7 +80,7 @@ import {lookIndex, type LookRow} from './human/kit'
 import {lookFor, ROLE_OF} from '@/lib/life/hood/looks'
 import {DECADES as ERA_DECADES, decadeOf as decadeOfYear} from './era'
 import {dressCrowd} from './look/crowd'
-import {FAR_BODY, farBodies} from './human/farBody'
+import {FAR_BODY, farBodies, type FarLook} from './human/farBody'
 import {dressFlow, type FlowDress} from './look/flowStreet'
 import {castFor, createTroupe, humanOf, humanPoint, isSkinned, NEVER_WORN, neighbourBody, type Troupe} from './human/human'
 import {seedOf, signatureIdle, streetNext, type IdleKind, type StreetWear} from '@/lib/life/hood/streetWear'
@@ -899,7 +899,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   const lensFr = new THREE.Frustum(), lensPv = new THREE.Matrix4(), lensS = new THREE.Sphere()
   const lensNow = () => { cam.updateMatrixWorld(); lensFr.setFromProjectionMatrix(lensPv.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)) }
   const inPicture = (x: number, y: number, z: number, r: number) => { lensS.center.set(x, y, z); lensS.radius = r; return lensFr.intersectsSphere(lensS) }
-  const plainFar = troupe && lite ? farBodies(N) : null, plainFarFrom2 = FAR_BODY.lite ** 2, plainTopK = tParts.findIndex(m => m.userData.role === 'top'), plainKit = C(skin.p)
+  const plainFar = troupe && lite ? farBodies(N) : null, plainLook: FarLook[] = [], plainFarFrom2 = FAR_BODY.lite ** 2, plainTopK = tParts.findIndex(m => m.userData.role === 'top'), plainKit = C(skin.p)
   if (plainFar) { keep(plainFar.mesh.geometry); keep(plainFar.mesh.material as THREE.Material); scene.add(plainFar.mesh) }
   // the height of the ground under each of them (see `standOn`), read again only when he has walked on
   const pGx = new Float32Array(N).fill(1e9), pGz = new Float32Array(N).fill(1e9), pGy = new Float32Array(N)
@@ -1690,7 +1690,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
         if (f2 > 9 && (f2 > lensFar2 || !inPicture(p.x, 0.9, p.z, 2.4))) continue
         if (f2 > plainFarFrom2 && !p.sit) {
           if (hoodMode && Math.abs(pGx[i]! - p.x) + Math.abs(pGz[i]! - p.z) > 0.3) { pGx[i] = p.x; pGz[i] = p.z; pGy[i] = p.sit ? 0 : groundAt(p.x, p.z) }
-          if (plainFar.put(i, p.x, hoodMode ? pGy[i]! : 0, p.z, p.turn, 1.76 * p.look.size * kidK, p.look.kit && p.mode !== 'rival' ? plainKit : pCols[i]![plainTopK] ?? plainKit)) continue
+          if (plainFar.put(i, p.x, hoodMode ? pGy[i]! : 0, p.z, p.turn, 1.76 * p.look.size * kidK, p.look.kit && p.mode !== 'rival' ? plainKit : pCols[i]![plainTopK] ?? plainKit, plainLook[i] ??= {pants: pantsOf(p.look), skin: SKIN_TONES[p.look.tone % SKIN_TONES.length], hair: hairOf(p.look)})) continue
         } }
       const sing = p.mode === 'stand' && (hoodMode ? i % 5 === 0 && p.z < level.goal.z + 60 && Math.sin(t * 0.4 + i) > 0.2 : Math.sin(t * 2 + i) > -0.2 && level.place !== 'yard')
       const chat = hoodMode && p.mode === 'stand' && !sing && Math.sin(t * 0.55 + i * 1.3) > 0.45

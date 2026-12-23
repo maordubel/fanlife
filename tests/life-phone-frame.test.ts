@@ -8,6 +8,8 @@
 import {describe, expect, it} from 'vitest'
 import {readFileSync} from 'node:fs'
 import * as THREE from 'three'
+import {bodyOrder, DOLL_TO, humanOf, NAMED_FURTHER} from '@/lib/life/rush-render/human/human'
+import {footed} from '@/lib/life/rush-render/look/kitDress'
 import {FAR_BODY, FAR_BODY_H, farBodies, farBodyGeometry} from '@/lib/life/rush-render/human/farBody'
 import {SKIN_TIER} from '@/lib/life/rush-render/human/skinTier'
 import {createTroupe, LOD_BODY} from '@/lib/life/rush-render/human/human'
@@ -22,10 +24,17 @@ const src = (p: string) => readFileSync(p, 'utf8')
 const tris = (g: THREE.BufferGeometry) => (g.index ? g.index.count : g.attributes.position!.count) / 3
 
 describe('a far person is the far body: one packed draw', () => {
-  it('the far body is about a hundred triangles, standing at his height', () => {
+  it('the far body is a rounded person under two hundred triangles, standing at his height', () => {
     const g = farBodyGeometry()
-    expect(tris(g)).toBeLessThanOrEqual(120)
+    expect(tris(g)).toBeLessThanOrEqual(200)
     g.computeBoundingBox(); expect(g.boundingBox!.max.y).toBeCloseTo(FAR_BODY_H, 1)
+  })
+  it('a far walker steps with the ground he covers and stands still when he stops', () => {
+    const pool = farBodies(2), c = new THREE.Color('#fff'), a = pool.mesh.geometry.getAttribute('aStep')
+    for (let i = 0; i < 60; i++) { pool.begin(); pool.put('walks', 0, 0, i * 0.04, 0, 1.7, c); pool.put('stands', 4, 0, 0, 0, 1.7, c); pool.end() }
+    expect(a.getY(0)).toBeGreaterThan(0.3); expect(a.getY(1)).toBe(0); expect(a.getZ(0)).not.toBe(a.getZ(1))
+    for (let i = 0; i < 60; i++) { pool.begin(); pool.put('walks', 0, 0, 3, 0, 1.7, c); pool.end() }
+    expect(a.getY(0)).toBeLessThan(0.01); pool.dispose()
   })
   it('the pool packs whoever is put (count), never a slot scaled to nothing, and says when it is full', () => {
     const pool = farBodies(3), red = new THREE.Color('#c8102e'), m = new THREE.Matrix4(), s = new THREE.Vector3()
@@ -41,6 +50,49 @@ describe('a far person is the far body: one packed draw', () => {
     pool.begin(); pool.end(); expect(pool.mesh.count).toBe(0) // nobody far: no draw at all (three skips a count of 0)
     pool.dispose()
   })
+  it('somebody of the story keeps his own body and clothes to the far end of his street, and costs no more for it', () => {
+    expect(SKIN_TIER.lite.enter + NAMED_FURTHER).toBeGreaterThanOrEqual(40)
+    const troupe = createTroupe({max: 8, lite: true}), scene = new THREE.Scene(); scene.add(troupe.shadows, troupe.far)
+    const box = () => { const g = new THREE.Group(); g.add(new THREE.Mesh(new THREE.BoxGeometry(0.4, 1.7, 0.3), new THREE.MeshBasicMaterial())); return g }
+    const man = (z: number, rank: number, body = true) => { const f = troupe.make('father', {top: '#2a2d36', height: 1.76, rank, seed: z + 99}, box); f.position.set(0, 0, z); scene.add(f)
+      const h = humanOf(f)!; if (body) { h.model = new THREE.Group() as never; h.lod = new THREE.Group() as never } return h }
+    const hero = man(-3, 0), near = man(-6, 1), mid = man(-16, 1), far = man(-38, 1), behind = man(15, 1), passer = man(-30, 2), late = man(-17, 1, false)
+    const crowd = Array.from({length: 12}, (_, k) => man(-18 - k * 0.1, 1))
+    const cam = new THREE.PerspectiveCamera(50, 0.5, 0.1, 200); cam.position.set(0, 1.6, 0); cam.updateMatrixWorld(true); scene.updateMatrixWorld(true)
+    for (const h of crowd) h.root.visible = false
+    troupe.update(cam.position, null, undefined, cam)
+    expect(far.skinned).toBe(true); expect(passer.skinned).toBe(false)
+    expect([near.model!.visible, near.lod!.visible]).toEqual([true, false])                 // close: himself
+    for (const h of [mid, far]) expect([h.model!.visible, h.lod!.visible]).toEqual([false, true]) // further: his light body
+    expect([behind.model!.visible, behind.lod!.visible]).toEqual([false, false])            // behind the lens: nothing
+    expect(late.farOn).toBe(true); expect(late.classic?.visible ?? false).toBe(false)         // his body is not here yet: never the doll
+    // a dozen people of the story never take the player's own body
+    for (const h of crowd) h.root.visible = true
+    troupe.update(cam.position, null, undefined, cam)
+    expect(hero.skinned).toBe(true); expect(near.skinned).toBe(true)
+    expect([bodyOrder(-1, false), bodyOrder(5, false), bodyOrder(29, true), bodyOrder(13, false)]).toEqual([-1, 5, DOLL_TO + 0.029, 13]) // the order of dressing
+    // the nearest eight are behind the boy: Dad ahead still has his own body, and they get theirs when the lens turns
+    for (const h of [near, mid, passer, late, ...crowd]) h.root.visible = false
+    far.tierAt = undefined // (the half second he keeps what he has is over)
+    const back = Array.from({length: 9}, (_, k) => man(7 + k * 0.5, 2)); scene.updateMatrixWorld(true)
+    troupe.update(cam.position, null, undefined, cam)
+    expect(far.skinned).toBe(true); expect(far.lod!.visible).toBe(true)
+    cam.rotation.y = Math.PI; cam.updateMatrixWorld(true); troupe.update(cam.position, null, undefined, cam)
+    expect(back.slice(0, 7).every(h => h.skinned)).toBe(true)
+    for (const h of [hero, near, mid, far, behind, passer, ...crowd, ...back]) { h.model = null as never; h.lod = null as never }
+    troupe.dispose()
+  })
+  it('a far person keeps the trousers, skin and hair he has up close', () => {
+    const pool = farBodies(2), c = new THREE.Color('#fff'), a = pool.mesh.geometry.getAttribute('aWear'), look = {pants: '#ff0000', skin: '#00ff00', hair: '#0000ff'}
+    pool.begin(); pool.put('a', 0, 0, 30, 0, 1.76, c, look); pool.put('b', 1, 0, 30, 0, 1.76, c); pool.end()
+    expect([a.getX(0), a.getY(0), a.getZ(0)]).toEqual([0xff0000, 0x00ff00, 0x0000ff])
+    expect(a.getX(1)).toBeGreaterThan(0); expect(a.getY(1)).toBeGreaterThan(0)
+    pool.dispose()
+  })
+  it('a lamp stands on its foot', () => {
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([0, 0.62, 0, 0, 0.8, 0, 0, 6.1, 0]), 3))
+    const y = footed(g).getAttribute('position'); expect([y.getY(0), y.getY(1), y.getY(2)].map(v => +v.toFixed(2))).toEqual([0.62, 0.58, 6.1])
+  })
   it('a phone hands the skinned body back before the far body takes over, and the far body starts near 25 m', () => {
     expect(FAR_BODY.lite).toBeLessThanOrEqual(25)
     expect(SKIN_TIER.lite.enter).toBeLessThan(FAR_BODY.lite)
@@ -54,7 +106,8 @@ describe('a far person is the far body: one packed draw', () => {
     scene.updateMatrixWorld(true)
     const eye = new THREE.Vector3(0, 1.6, 0)
     troupe.update(eye)
-    const far = figs.filter(f => f.position.z > FAR_BODY.lite + 1).length
+    // (their skinned bodies are not here yet: past DOLL_TO metres nobody is a jointed doll)
+    const far = figs.filter(f => f.position.distanceTo(eye) > DOLL_TO).length; expect(DOLL_TO).toBeLessThan(SKIN_TIER.lite.enter)
     expect(troupe.far.count).toBe(far)
     expect(troupe.count().far).toBe(far)
     troupe.dispose()

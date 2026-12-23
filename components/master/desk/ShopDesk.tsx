@@ -9,7 +9,7 @@ import {EbayDesk} from './EbayDesk'
 import {PrintfulDesk} from './PrintfulDesk'
 import {ShopHQ} from './ShopHQ'
 import {DesignStudio} from './DesignStudio'
-import {designKey,shelfOf,KINDS,MIN_QUALITY,qualityOf,type ArtRef,type ProductDesign,type Kind,type ShopDoc,type ShopProduct} from '@/lib/shop/types'
+import {designKey,isPersonal,shelfOf,KINDS,MIN_QUALITY,qualityOf,type ArtRef,type ProductDesign,type Kind,type ShopDoc,type ShopProduct} from '@/lib/shop/types'
 
 /**
  * THE SHOP DESK (owner, 12.11.2026: "click and sell"). Four steps down one page, each with one main button:
@@ -33,9 +33,9 @@ const isTab=(t:string|null):t is Tab=>!!t&&t in TAB_L
 type CatItem={id:number;title:string;brand:string;image:string;group:string}
 
 export function ShopDesk({initial,subjects,pictures}:{initial:State;subjects:Subject[];pictures:DeskPicture[]}){
- const [st,setSt]=useState(initial),api=useAdminApi(),personalN=st.doc.products.filter(p=>p.personal).length
+ const [st,setSt]=useState(initial),api=useAdminApi(),personalN=st.doc.products.filter(isPersonal).length
  // a supporter's own prints (the XI framed) live in the same record but are not the owner's catalogue: counted, not listed
- const doc=useMemo(()=>({...st.doc,products:st.doc.products.filter(p=>!p.personal)}),[st.doc]),s=doc.settings
+ const doc=useMemo(()=>({...st.doc,products:st.doc.products.filter(p=>!isPersonal(p))}),[st.doc]),s=doc.settings
  const [token,setToken]=useState(''),who='all'
  const [run,setRun]=useState<{done:number;total:number}|null>(null),stop=useRef(false)
  const [nSub,setNSub]=useState(subjects[0]?.id||'fanlife'),[nKinds,setNKinds]=useState<Kind[]>(['poster']),[nPic,setNPic]=useState<string>('own'),[nTitle,setNTitle]=useState(''),file=useRef<HTMLInputElement>(null)

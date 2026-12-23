@@ -2,7 +2,7 @@ import 'server-only'
 import {KIND_SPECS} from './kinds'
 import {SHARP_KEEP,fitTitle,shortTitle} from './plan'
 import {readShop,updateShop,forgetPublicShop} from './store'
-import {designKey,madeInPrintify,qualityOf,type ShopDoctorNote,type ShopProduct} from './types'
+import {designKey,isPersonal,madeInPrintify,qualityOf,type ShopDoctorNote,type ShopProduct} from './types'
 
 /**
  * THE DAILY DOCTOR (owner, 14.11.2026: "the system fixes my mistakes by itself, once a day"). Runs from the hourly check-up,
@@ -20,7 +20,7 @@ const DAY=(iso:string)=>new Date(iso).toLocaleDateString('en-CA',{timeZone:'Euro
 export const dueToday=(last?:string)=>!last||DAY(last)!==DAY(new Date().toISOString())
 
 export async function shopDoctor(by='autopilot',press?:(id:string)=>Promise<unknown>,sync?:(id:string)=>Promise<unknown>):Promise<ShopDoctorNote>{
- const all=await readShop(),doc={...all,products:all.products.filter(p=>!p.personal)},fixed:string[]=[],needs:string[]=[],now=new Date().toISOString(),names=doc.settings.designNames??{}
+ const all=await readShop(),doc={...all,products:all.products.filter(p=>!isPersonal(p))},fixed:string[]=[],needs:string[]=[],now=new Date().toISOString(),names=doc.settings.designNames??{}
  const nameOf=(p:ShopProduct)=>names[designKey(p)]??p.title.split(' · ')[0]!
  // 1 · titles
  const retitle:string[]=[]
