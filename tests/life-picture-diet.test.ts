@@ -27,7 +27,7 @@ describe('how large a picture may be on a phone', () => {
   })
   it('a person dressed in the middle of the street is cut before the frame that draws him, and an emptied card forgets what it held', () => {
     const s = readFileSync('lib/life/rush-render/stage.ts', 'utf8')
-    expect(s).toMatch(/cutPeople\(\)\s+composer\.render\(\)/); expect(s).toMatch(/uploaded = new WeakSet\(\); whole = new WeakSet\(\)/)
+    expect(s).toMatch(/cutPeople\(\)\s+\{ const a = performance\.now\(\); composer\.render\(\)/); expect(s).toMatch(/uploaded = new WeakSet\(\); whole = new WeakSet\(\)/)
   })
   it('the street gives the card back while a film plays over it, and draws nothing until its pictures are up again', () => {
     const s = readFileSync('lib/life/rush-render/stage.ts', 'utf8')

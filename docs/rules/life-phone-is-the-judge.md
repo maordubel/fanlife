@@ -12,3 +12,6 @@ What was found: the tab still played the version it had been opened with, the da
 - **A merge carries its own commit message.** A squash that keeps old "[skip ci]" lines is not deployed (22 to 23.12.2026: the home street waited for it).
 
 *Why:* the owner judged a street that had already been replaced, on a picture a quarter as sharp as the one promised.
+- A picture that a phone draws near is held packed on its card (KTX2; `scripts/life/studio/phone-pictures.mjs`, `lib/life/rush-render/look/packed.ts`): a packed 1024 weighs 0.7 MB there, an unpacked 512 weighs 1.4. Sharpness is bought by packing, never by asking a phone for more memory.
+- After any new or changed body, street model or city-kit picture, its phone copy (`<id>-m.glb`, `<name>.ktx2`) is made again in the same PR; `tests/life-phone-models.test.ts` holds the shape, the packing and the weight.
+- Memory is measured at a real opening before a graphics PR lands (peak on the card, pictures unpacked while opening), against the last version that opened on a phone: 457 MB and 392 MB on 23.12.2026.
