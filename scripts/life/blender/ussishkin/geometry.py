@@ -25,6 +25,8 @@ C0, C1 = (CUT['u0'], CUT['v0']), (CUT['u1'], CUT['v1'])
 IN, OUT = [tuple(p) for p in SH['e2In']], [tuple(p) for p in SH['e2Out']]
 MID = (0, 0)
 DV = HALL['doorV']
+# the street door's lintel (its leaves are 2.1 high, look/thresholds.ts) and the ceiling of the ways in under E2
+LINTEL, WAY = 2.14, 1.95
 
 
 def roof_y(u):
@@ -189,9 +191,9 @@ def corridor(env, fx, steel, end):
                 env.wall((at(a), a), (at(b), b), y0, CTOP, 'corridor', toward)
             if y0 == 0:
                 fx.wall((at(a), a), (at(b), b), 0, .16, 'corridor-skirt', toward, .015)
-    run(outer, [doorway], c, 2.4)
+    run(outer, [doorway], c, LINTEL)
     gaps = [(m - tun, m + tun) for m in ways]
-    run(inner, gaps, c, 2.02)
+    run(inner, gaps, c, WAY)
     for q, w in ((outer, inner),):
         env.wall(q[0], w[0], 0, CTOP, 'corridor', c)
         env.wall(q[-1], w[-1], 0, CTOP, 'corridor', c)
@@ -200,10 +202,11 @@ def corridor(env, fx, steel, end):
     for m in ways:
         a = wall_at(IN, m)
         for sd in (-1, 1):
-            env.wall((wall_at(IN, m + sd * tun), m + sd * tun), (lip, m + sd * tun), 0, 1.95, 'corridor', ((a + lip) / 2, m))
+            env.wall((wall_at(IN, m + sd * tun), m + sd * tun), (lip, m + sd * tun), 0, WAY, 'corridor', ((a + lip) / 2, m))
             steel.box(lip - .06, lip + .05, 0, 2.0, m + sd * tun - .06, m + sd * tun + .06, 'steel', skip=('-y',))
-        env.quad_to([(a - .4, 1.95, m - tun), (lip, 1.95, m - tun), (lip, 1.95, m + tun), (a - .4, 1.95, m + tun)], (0, -1, 0), 'corridor')
-        env.quad_to([(a - .6, .008, m - tun), (lip + .1, .008, m - tun), (lip + .1, .008, m + tun), (a - .6, .008, m + tun)], (0, 1, 0), 'corridor-floor')
+        a0, a1 = wall_at(IN, m - tun), wall_at(IN, m + tun)   # flush with the corridor: no slit over the mouth, no second floor
+        env.quad_to([(a0, WAY, m - tun), (lip, WAY, m - tun), (lip, WAY, m + tun), (a1, WAY, m + tun)], (0, -1, 0), 'corridor')
+        env.quad_to([(a0, .004, m - tun), (lip + .05, .004, m - tun), (lip + .05, .004, m + tun), (a1, .004, m + tun)], (0, 1, 0), 'corridor-floor')
         steel.box(lip - .06, lip + .05, 1.93, 2.05, m - tun - .06, m + tun + .06, 'steel')
     # an iron grille and red doors along the corridor (D 0:22, 0:24), the tubes on its ceiling
     for v in (8.2, 4.4, -.6):
@@ -572,10 +575,13 @@ def exterior(ext, bill):
     vi = VU + .35
     # ---- the front on the street ----
     f = lambda v0, v1, y0, y1, paint, off=0.0: ext.wall((G, v0), (G, v1), y0, y1, paint, (G - 9, v0), off)
-    dw = HALL['door'] / 2; r0, r1 = 9.3, 18.6
+    dw = HALL['door'] / 2; r0, r1 = 9.05, 18.6
     f(q2[1], r0, 0, WALL, 'gable-white'); f(r1, VO, 0, WALL, 'gable-white'); f(r0, r1, 3.25, WALL, 'gable-white')
     ext.box(G + .02, G + .9, 0, 3.2, 14.2, r1 - .2, 'fixture-dark', skip=('-u',))   # the open bay under the sign (D 0:19)
-    f(r0, DV - dw, 0, 3.25, 'door-red'); f(DV + dw, 14.2, 0, 3.25, 'door-red'); f(r1 - .2, r1, 0, 3.25, 'door-red'); f(DV - dw, DV + dw, 2.4, 3.25, 'door-red')
+    f(r0, DV - dw, 0, 3.25, 'door-red'); f(DV + dw, 14.2, 0, 3.25, 'door-red'); f(r1 - .2, r1, 0, 3.25, 'door-red'); f(DV - dw, DV + dw, LINTEL, 3.25, 'door-red')
+    for s in (-1, 1):   # the doorway's own depth, from the street's face to the corridor's
+        ext.quad_to([(G, 0, DV + s * dw), (G + .3, 0, DV + s * dw), (G + .3, LINTEL, DV + s * dw), (G, LINTEL, DV + s * dw)], (0, 0, -s), 'door-red')
+    ext.quad_to([(G, LINTEL, DV - dw), (G + .3, LINTEL, DV - dw), (G + .3, LINTEL, DV + dw), (G, LINTEL, DV + dw)], (0, -1, 0), 'door-red')
     for v in (DV + dw + .1, 13.0, 14.2, r1 - .1):
         ext.box(G - .1, G, 0, 3.25, v - .07, v + .07, 'door-red', skip=('+u', '-y'))
     for v in (r0, r1):
@@ -583,7 +589,7 @@ def exterior(ext, bill):
     for v in (12.4, 13.6):
         ext.box(G - .06, G, 1.1, 1.3, v - .1, v + .1, 'fixture-dark', skip=('+u',))
     ext.box(G - .32, G, 3.3, 4.55, r0 - .3, r1 + .2, 'sign-blue', skip=('+u',))
-    for a, b in ((6.75, 7.85), (8.0, 9.05)):
+    for a, b in ((6.55, 7.6), (7.75, 8.75)):
         f(a, b, .05, 2.7, 'shutter', .03)
     f(q2[1], vi, WALL, EAVE - 1.15, 'green-rib-ext'); f(q2[1], vi, EAVE - 1.15, EAVE, 'green-rib-ext', .06)
     f(q2[1] + .5, 14.4, 8.35, 9.4, 'ad-ink', .08); f(14.4, 16.2, 8.35, 9.4, 'ad-light', .1); f(16.2, vi - .4, 8.35, 9.4, 'ad-slate', .08)

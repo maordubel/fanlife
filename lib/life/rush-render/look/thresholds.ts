@@ -108,13 +108,15 @@ export function dressThresholds(c: {
       for (const L of live) {
         const d = L.d, dist = Math.hypot(x - d.x, z - d.z), mine = inside === d.id
         // open as he comes within a stride and a half, stay open while he is in the doorway's reach, close behind him
-        const want = dist < 2.4 ? 1 : 0
+        // (the hall is walked through under its own roof: its doors stay open behind him until the lens is through as well)
+        const want = dist < (mine && d.kind === 'steel' ? 4.2 : 2.4) ? 1 : 0
         L.open += (want - L.open) * k; if (Math.abs(want - L.open) < 0.002) L.open = want
         const a = ease(L.open) * 1.75  // about a hundred degrees, into the room
         for (const lf of L.leaves) lf.pivot.rotation.y = lf.sign * a
         // inside, the door sinks with the cut walls (the one lens looks over them); outside it stands full height
         L.sink += ((mine ? 1 : 0) - L.sink) * k
-        const sy = 1 - 0.55 * ease(L.sink)
+        // (the hall keeps its walls and its ceiling, so its doors keep their height)
+        const sy = d.kind === 'steel' ? 1 : 1 - 0.55 * ease(L.sink)
         for (const lf of L.leaves) lf.pivot.scale.y = sy
         // the lamp and its pool as the street darkens; the way-out spill only while he is inside
         L.poolM.opacity = 0.22 * lit; L.lampG.color.setRGB(0.35 + 0.65 * lit, 0.3 + 0.58 * lit, 0.22 + 0.47 * lit)
