@@ -1005,6 +1005,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       part(0.05, 0.11, 0.17, '#5b3b2b', 0, 0, 0); part(0.006, 0.07, 0.08, '#b9b4a8', -0.027, 0.004, -0.03); part(0.006, 0.05, 0.05, '#d8d2c4', -0.027, 0.012, 0.045); part(0.004, 0.24, 0.004, '#a9a9a6', 0, 0.17, 0.075); scene.add(filmSet) }
     return f }
   let filmSet: THREE.Group | null = null, plainOut = false
+  const cutPoses: (() => void)[] = []
   /** the air of the steps in a film (firstTime.ts): cigarette smoke hanging in the light, and the shells of sunflower seeds coming down */
   let filmAir: {root: THREE.Group; smoke: THREE.Sprite[]; shells: THREE.InstancedMesh} | null = null
   const SHELLS = 34
@@ -1993,7 +1994,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     { const real = film?.id === 'first-time'; if (real !== plainOut) { plainOut = real; for (const m of crowd) m.visible = !real; if (plainFar) plainFar.mesh.visible = !real }
       if (real) { for (const f of Object.values(extras)) if (f && (film!.empty || !isSkinned(f))) f.visible = false
         // the two of the crowd it brings near are dressed while it opens
-        if (troupe) for (const who of FIRST_TIME_CAST) if (!filmExtras.has(who)) { const f = extraFig(who === 'x-old'); f.visible = false; scene.add(f); filmExtras.set(who, f); named.set(who, f) }
+        if (troupe) for (const who of FIRST_TIME_CAST) if (!filmExtras.has(who)) { const f = extraFig(who === 'x-old'); f.visible = false; scene.add(f); filmExtras.set(who, f); named.set(who, f); airOf().root.visible = !!film!.air; scanIn = 1 /* compiled now, not in the shot that needs them */ }
         // the list of looks may arrive after him: `wear` does nothing the second time
         const old = filmExtras.get('x-old'), row = lookRows.find(r => r.asset === 'look-fan-older-80s'); if (troupe && old && row) troupe.wear(old, row) } }
     // the shirt is on him once it is his — in its own film, from the cut after he has held it up
@@ -2026,7 +2027,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
         const gy = stood.get(fig)?.y ?? fig.position.y, up = (q: import('../hood/film').FilmPoint | null | undefined) => (q ? {x: q.x, y: q.y + gy, z: q.z} : q)
         const fp = filmPose(p.handR || p.handL ? {...a, pose: {...p, handR: up(p.handR), handL: up(p.handL)}} : a, isHero ? heroBody(heroAgeNow()).height * 0.93 : 1.64, r)
         // a cut opens on the pose the shot is in, never on the way to it from the last one
-        if (film.cut) for (let i = 0; i < 6; i++) pose(fig, fp, t, 0.2)
+        if (film.cut) { for (let i = 0; i < 6; i++) pose(fig, fp, t, 0.2); cutPoses.push(() => { for (let i = 0; i < 6; i++) pose(fig, fp, t, 0.2) }) }
         pose(fig, fp, t, dt)
       }
       if (film.cut && (film.open !== undefined || film.empty !== undefined || film.roar !== undefined)) { const eye = {x: film.cam.x, z: film.cam.z}, folk = [film.hero, ...film.cast], gone = !!film.empty, open = !!film.open
@@ -2039,7 +2040,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
             return d < 0.6 && s.y + 1.95 > film.cam.y + (film.cam.ly - film.cam.y) * k })
         }}
         // the people were placed above, for the shot before: once more for the first picture of this one
-        cam.position.set(film.cam.x, film.cam.y, film.cam.z); standDress?.update(t, roarK, cam.position.z, {x: sim.x, y: hero.position.y, z: sim.z}, null, cam.position.x) }
+        cam.position.set(film.cam.x, film.cam.y, film.cam.z); cam.lookAt(film.cam.lx, film.cam.ly, film.cam.lz); standDress?.update(t, roarK, cam.position.z, {x: sim.x, y: hero.position.y, z: sim.z}, null, cam.position.x) }
       act(hero, film.hero, true); hero.visible = true
       // the scarf goes on IN the film of it: not there, and then there
       // (a film that does not say is played as the life has it: no scarf on him before the chapter that gives it, reveal.ts)
@@ -2609,6 +2610,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     if (shot && level.hood?.hall && placesDress) hallCamera(cam, level.hood.hall, shot)
     else cam.updateProjectionMatrix()
     troupe?.update(cam.position, talkDir ? talkFace?.fig ?? null : null, portraitQA ? undefined : {reach: lensReach(cam.near), minRank: view.film ? 2 : 1}, cam)
+    // whoever a cut has just brought into the picture has his body only now: put in the shot's pose before he is drawn
+    if (cutPoses.length) { for (const f of cutPoses) f(); cutPoses.length = 0 }
     if (bicycle) bicycle.visible=false
     hero.rotation.z = 0
     pets?.update({x: sim.x, z: sim.z, view: viewYaw()}, dt, sim.t)

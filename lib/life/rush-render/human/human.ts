@@ -142,6 +142,9 @@ const REF_SKIN = new THREE.Color('#e6b48f')
 const DUMMY = new THREE.Object3D()
 /** a little white in the colour's own (sRGB) terms: a lerp in linear light lifts a dark colour far more than it looks */
 const tintLift = (c: THREE.Color, k: number) => c.convertLinearToSRGB().lerp(WHITE, k).convertSRGBToLinear()
+const hsl = {h: 0, s: 0, l: 0}
+/** a club's cloth: the more colour in it, the less white and light it takes (a bright red leaves the film tone map orange); a white shirt stays white */
+const clothLift = (c: THREE.Color, k: number) => { const s = c.getHSL(hsl, THREE.SRGBColorSpace).s * (1 - Math.abs(2 * hsl.l - 1)); return tintLift(c, k * (1 - 0.6 * s)).multiplyScalar(1 - 0.42 * s) }
 /** a stable number for a person who has no street seed (a named one): what he is made of, never Math.random, so he stands
  *  the same way on every visit */
 function stableSeed(h: Human): number {
@@ -329,7 +332,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
   // a club scarf: the club's colour with bars of its second, a small fixed lift so it keeps its colour at dusk (skin.ts).
   // Lifted in the colour's own sRGB: in linear light the same twelve parts of white made a red scarf salmon (23.12.2026).
   // Never the pure hue: a fully saturated colour goes out of gamut under the film tone map and the grade turns it black.
-  const scarfMat = (c: string) => { let m = scarfMats.get(c); if (!m) { const soft = tintLift(new THREE.Color(c), 0.12); m = keep(lift(new THREE.MeshStandardMaterial({color: soft, roughness: 0.95, emissive: soft.clone()}), CLOTH_LIFT)); if (x.streetLight) detail(m as THREE.MeshStandardMaterial, x.lite, 'cloth'); scarfMats.set(c, m) } return m }
+  const scarfMat = (c: string) => { let m = scarfMats.get(c); if (!m) { const soft = clothLift(new THREE.Color(c), 0.12); m = keep(lift(new THREE.MeshStandardMaterial({color: soft, roughness: 0.95, emissive: soft.clone()}), CLOTH_LIFT)); if (x.streetLight) detail(m as THREE.MeshStandardMaterial, x.lite, 'cloth'); scarfMats.set(c, m) } return m }
 
   // the street's people in one body are told apart: a second hairstyle, a cap or a beanie, glasses, a moustache or a beard
   const seen = new Map<string, number>()
@@ -423,9 +426,9 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
       // a shirt holds its colour at dusk by a small fixed lift (skin.ts CLOTH_LIFT), never by glowing (it was 0.4, scaled up by the lamps)
       else if (nm === 'tint_top' && o.kitTex) { const tex = o.kitTex; m.geometry = kitGeometry(m.geometry)
         m.material = mat(`${aid}|top|kit|${o.kitKey}`, src, c => { c.map = tex; c.emissiveMap = tex; c.color.set('#ffffff'); lift(c, CLOTH_LIFT, '#ffffff'); c.needsUpdate = true }) }
-      else if (nm === 'tint_top') m.material = mat(`${aid}|top|${o.top}`, src, c => { tintLift(c.color.set(o.top), 0.12); c.emissive.copy(c.color); lift(c, CLOTH_LIFT) })
+      else if (nm === 'tint_top') m.material = mat(`${aid}|top|${o.top}`, src, c => { clothLift(c.color.set(o.top), 0.12); c.emissive.copy(c.color); lift(c, CLOTH_LIFT) })
       // the collar and cuffs in the scarf's second colour (the club's), or a deeper shade of the top
-      else if (nm === 'tint_trim') { const tc = o.trim ?? (o.scarf ? o.scarf.s : '#' + new THREE.Color(o.top).multiplyScalar(0.62).getHexString()); m.material = mat(`${aid}|trim|${tc}`, src, c => { tintLift(c.color.set(tc), 0.1); c.emissive.copy(c.color); lift(c, CLOTH_LIFT) }) }
+      else if (nm === 'tint_trim') { const tc = o.trim ?? (o.scarf ? o.scarf.s : '#' + new THREE.Color(o.top).multiplyScalar(0.62).getHexString()); m.material = mat(`${aid}|trim|${tc}`, src, c => { clothLift(c.color.set(tc), 0.1); c.emissive.copy(c.color); lift(c, CLOTH_LIFT) }) }
       else if (nm === 'skin' && tone) m.material = mat(`${aid}|skin|${o.skin}`, src, c => { c.color.copy(tone); shadeSkin(c) })
       // hair, brows and trousers take their colour over the body's neutral light-grey cloth with only a little white
       // (it was 35 % and 45 % in LINEAR light, which is most of the way to grey: navy trousers came out #828589 and every head
