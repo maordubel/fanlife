@@ -202,7 +202,7 @@ class Run {
     const m = new THREE.InstancedMesh(g, this.mat, cap); m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.frustumCulled = false; m.castShadow = false; m.receiveShadow = true; m.name = this.name; m.count = 0; m.visible = false; this.parent.add(m); return m
   }
   add(m: Float32Array, wall: Float32Array, paint: Float32Array, u: number, v: number) {
-    if (this.n === this.cap) { const was = this.mesh; this.cap *= 2; this.mesh = this.make(this.cap); (this.mesh.instanceMatrix.array as Float32Array).set(was.instanceMatrix.array as Float32Array); if (this.rich) for (const k of ['iWall', 'iPaint', 'iUv']) (this.mesh.geometry.getAttribute(k).array as Float32Array).set(was.geometry.getAttribute(k).array as Float32Array); this.parent.remove(was); was.dispose() }
+    if (this.n === this.cap) { const was = this.mesh; this.cap *= 2; this.mesh = this.make(this.cap); (this.mesh.instanceMatrix.array as Float32Array).set(was.instanceMatrix.array as Float32Array); if (this.rich) for (const k of ['iWall', 'iPaint', 'iUv']) (this.mesh.geometry.getAttribute(k).array as Float32Array).set(was.geometry.getAttribute(k).array as Float32Array); this.parent.remove(was); was.dispose(); was.geometry.dispose() }
     const i = this.n++; (this.mesh.instanceMatrix.array as Float32Array).set(m, i * 16)
     if (this.rich) { const g = this.mesh.geometry; (g.getAttribute('iWall').array as Float32Array).set(wall, i * 4); (g.getAttribute('iPaint').array as Float32Array).set(paint, i * 4); const uv = g.getAttribute('iUv').array as Float32Array; uv[i * 2] = u; uv[i * 2 + 1] = v }
   }
