@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 import {roomEnv} from './surfaces'
+import {wallArt} from './wallArt'
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 
@@ -126,7 +127,7 @@ export async function loadBakedSet(tag: string, groups: readonly string[], lite:
     /* unlit: the baked light is the room's whole light (the live lamps and the street's sun would light it twice and burn
        it white, frames run 51080113938); the colour reads as the Blender render's */
     else if (t) { const b = new THREE.MeshBasicMaterial({map: t.albedo, lightMap: t.light, lightMapIntensity: 2 * Math.PI * 0.8 * lit}); if (detail && name === 'shell') detailShell(b, detail, floorY); m = b }
-    else if (name === 'mirror') m = new THREE.MeshStandardMaterial({color: '#dfe5e9', roughness: 0.12, metalness: 0.9, envMap: roomEnv(), envMapIntensity: 1.1}) /* with nothing to mirror a polished sheet is black */
+    else if (name === 'mirror') m = new THREE.MeshStandardMaterial({color: '#c9d2d6', roughness: 0.16, metalness: 0.45, emissive: '#77838a', emissiveIntensity: 0.55, envMap: roomEnv(), envMapIntensity: 1.1}) /* with nothing to mirror a polished sheet is black */
     else m = new THREE.MeshStandardMaterial({color: '#cfe0ea', transparent: true, opacity: 0.16, roughness: 0.05, metalness: 0.1, depthWrite: false})
     m.name = `${tag}.${name}`
     owned.push(m)
@@ -137,5 +138,8 @@ export async function loadBakedSet(tag: string, groups: readonly string[], lite:
     mesh.renderOrder = name === 'glass' ? 2 : 0
     group.add(mesh)
   }
+  // the kitchen's framed picture was baked with its face to the wall: its picture hangs on the side he sees (home_set.py k.blessing)
+  if (tag === 'home-flat') { const art = wallArt('sea', '#b3261e', '#f2ead8', 3), g = new THREE.PlaneGeometry(0.31, 0.21), m = new THREE.MeshBasicMaterial({map: art, color: '#d8d2c8'}), pic = new THREE.Mesh(g, m)
+    pic.name = 'home-flat.k-picture'; pic.position.set(-7.2, 2.15, 6.56); pic.rotation.y = Math.PI; group.add(pic); owned.push(art, g, m); tris += 2 }
   return {group, tris, floorY, dispose: () => { group.removeFromParent(); for (const c of [...group.children]) c.removeFromParent(); for (const o of owned) o.dispose() }}
 }

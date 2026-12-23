@@ -8,7 +8,7 @@
 import {describe, expect, it} from 'vitest'
 import {readFileSync} from 'node:fs'
 import * as THREE from 'three'
-import {bodyOrder, DOLL_TO, humanOf, NAMED_FURTHER} from '@/lib/life/rush-render/human/human'
+import {bodyOrder, DOLL_TO, humanOf, NAMED_AFTER, NAMED_FURTHER} from '@/lib/life/rush-render/human/human'
 import {footed} from '@/lib/life/rush-render/look/kitDress'
 import {FAR_BODY, FAR_BODY_H, farBodies, farBodyGeometry} from '@/lib/life/rush-render/human/farBody'
 import {SKIN_TIER} from '@/lib/life/rush-render/human/skinTier'
@@ -70,7 +70,7 @@ describe('a far person is the far body: one packed draw', () => {
     for (const h of crowd) h.root.visible = true
     troupe.update(cam.position, null, undefined, cam)
     expect(hero.skinned).toBe(true); expect(near.skinned).toBe(true)
-    expect([bodyOrder(-1, false), bodyOrder(5, false), bodyOrder(29, true), bodyOrder(13, false)]).toEqual([-1, 5, DOLL_TO + 0.029, 13]) // the order of dressing
+    expect([bodyOrder(-1, false), bodyOrder(5, false), bodyOrder(29, true), bodyOrder(13, false)]).toEqual([-1, 5, NAMED_AFTER + 0.029, 13]) // the order of dressing
     // the nearest eight are behind the boy: Dad ahead still has his own body, and they get theirs when the lens turns
     for (const h of [near, mid, passer, late, ...crowd]) h.root.visible = false
     far.tierAt = undefined // (the half second he keeps what he has is over)
@@ -107,7 +107,7 @@ describe('a far person is the far body: one packed draw', () => {
     const eye = new THREE.Vector3(0, 1.6, 0)
     troupe.update(eye)
     // (their skinned bodies are not here yet: past DOLL_TO metres nobody is a jointed doll)
-    const far = figs.filter(f => f.position.distanceTo(eye) > DOLL_TO).length; expect(DOLL_TO).toBeLessThan(SKIN_TIER.lite.enter)
+    const far = figs.filter(f => f.position.distanceTo(eye) > DOLL_TO).length; expect(DOLL_TO).toBeLessThanOrEqual(3)
     expect(troupe.far.count).toBe(far)
     expect(troupe.count().far).toBe(far)
     troupe.dispose()

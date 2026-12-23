@@ -130,6 +130,8 @@
 .cLabel[data-kind='water'] { fill: var(--life-map-foam); stroke: var(--life-map-sea-deep); font-size: 17px; }
 .cLabel[data-kind='stand'] { font: 700 12px/1 var(--lg-body); font-style: normal; letter-spacing: .02em; }
 .cSight { fill: none; stroke-width: 2.5; stroke-dasharray: 2 7; stroke-linecap: round; opacity: .9; }
+.posts .post[data-over='true'] { translate: -50% -50%; }
+.post[data-over='true'] .pole, .post[data-over='true'] .foot { display: none; }
 .post[data-kind='city'] { translate: -50% 4px; min-block-size: 48px; }
 .post[data-kind='city'] .board { min-block-size: 28px; padding-inline: 9px; font-size: 13px; background: var(--m-paper); color: var(--m-ink); border-width: 1.5px; box-shadow: 0 2px 0 var(--m-ink); border-radius: 999px; }
 .post[data-kind='city'] .pole, .post[data-kind='city'] .foot { display: none; }

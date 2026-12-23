@@ -265,6 +265,8 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
   const near = view.s >= 3.2
   const barM = [100, 50, 20, 10].find(m => m * view.s <= mapW * 0.26) ?? 10
   const tf = `translate(${mapW / 2 - view.cx * view.s} ${dim.h / 2 - view.cy * view.s}) scale(${view.s})`
+  /** the middle of the drawn ground: its name lies on the grass, where no gate stands under it */
+  const onPitch = () => ({x: mapW / 2 + (stadium!.c.x - view.cx) * view.s, y: dim.h / 2 + (stadium!.c.y - view.cy) * view.s})
   const goalS = goal ? toScreen(goal.x, goal.z) : null
   const totalKeeps = Object.values(kept).reduce((s, l) => s + (l?.length ?? 0), 0)
 
@@ -313,7 +315,7 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
               </g>
             })()}
             {streets ?? <MapWorld a={A} accent={accent} />}
-            {stadium && <MapGround g={stadium} accent={accent} numbers={CLUB_GATES[district!.club] ?? null} tonight={tonight} k={Math.max(1, Math.round(84 / (stadium.size * view.s) * 4) / 4)} />}
+            {stadium && <MapGround g={stadium} accent={accent} numbers={CLUB_GATES[district!.club] ?? null} tonight={tonight} tag={Math.min(1, Math.ceil(5 / view.s * 8) / 8)} k={Math.max(1, Math.round(84 / (stadium.size * view.s) * 4) / 4)} />}
             {route && route.length > 1 && (() => { const pts = route.map(p => { const q = project(p.x, p.z); return `${q.x},${q.y}` }).join(' '); return <g><polyline points={pts} className={css.routeCase} data-light={light} /><polyline points={pts} className={css.route} data-light={light} style={{stroke: light ? accent : mark}} /></g> })()}
           </g>
           {goalS && <g transform={`translate(${goalS.x} ${goalS.y})`} aria-hidden="true"><line x1={0} y1={0} x2={0} y2={-30} className={css.flagPole} /><path d="M0 -30 L18 -24 L0 -18 Z" style={{fill: mark}} className={css.flagCloth} /><ellipse rx={7} ry={3} className={css.flagBase} /></g>}
@@ -331,13 +333,15 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
             )
           })}
           {district && view.s >= 1.2 && (() => {
-            const labels: {x: number; y: number; name: string}[] = []
+            const labels: {x: number; y: number; name: string}[] = [], signs = [...(travel ? busStops : []).map(b => toScreen(b.x, b.z)), ...spots.filter(p => p.kind !== 'landmark').map(p => p.id === 'ground' && stadium ? onPitch() : toScreen(p.x, p.z))]
             for (const street of district.streets) {
               if (!street.name || street.road < 4 || labels.some(q => q.name === streetName(street.name!))) continue
               const p = street.p[Math.floor(street.p.length / 2)]
               if (!p) continue
               const {x, y} = toScreen(p.x, p.z)
               if (x < 55 || x > mapW - 55 || y < 70 || y > dim.h - 85 || Math.hypot(me.x - x, me.y - y) < 70) continue
+              // never written under a sign that stands there: a bus stop, a place
+              if (signs.some(q => Math.abs(q.x - x) < 74 && y > q.y - 58 && y < q.y + 20)) continue
               if (!labels.some(q => Math.abs(q.x - x) < 148 && Math.abs(q.y - y) < 42)) labels.push({x, y, name: streetName(street.name)})
               if (labels.length >= 12) break
             }
@@ -369,7 +373,7 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
         {/* the signposts: one per place, a fat-finger button (lettered badges when the map is zoomed far out) */}
         <div className={css.posts}>
           {(() => { const placed: {x: number; y: number}[] = []; return [...spots].sort((a, b) => Number(hidden(a)) - Number(hidden(b))).map(p => {
-            const s = toScreen(p.x, p.z), on = sel === p.id, way = !!p.place && waypoint === p.place
+            const over = p.id === 'ground' && !!stadium, s = over ? onPitch() : toScreen(p.x, p.z), on = sel === p.id, way = !!p.place && waypoint === p.place
             if (s.x < -80 || s.x > mapW + 80 || s.y < -20 || s.y > dim.h + 120) return null
             // (far out, the signs never pile up: a place not found yet steps back from one already standing there)
             if (!on && !way && placed.some(q => Math.abs(q.x - s.x) < (near ? 60 : 38) && Math.abs(q.y - s.y) < (near ? 44 : 38)) && (hidden(p) || !near)) return null
@@ -378,7 +382,7 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
             if (small && !near) return null
             const bt = p.kind === 'city' && !!beat?.landmark && p.id === `city:${beat.landmark}`
             return (
-              <button key={p.id} type="button" className={css.post} data-on={on} data-way={way} data-kind={p.kind} data-near={near} data-beat={bt || undefined} style={{transform: `translate(${s.x}px, ${s.y}px)`}} aria-pressed={on} aria-label={w('hood.map.open.place', {place: hidden(p) ? clue(p.id) : w(p.key)})} onClick={() => focus(p.id)}>
+              <button key={p.id} type="button" className={css.post} data-on={on} data-way={way} data-kind={p.kind} data-over={over || undefined} data-near={near} data-beat={bt || undefined} style={{transform: `translate(${s.x}px, ${s.y}px)`}} aria-pressed={on} aria-label={w('hood.map.open.place', {place: hidden(p) ? clue(p.id) : w(p.key)})} onClick={() => focus(p.id)}>
                 <span className={css.board} data-place={p.kind !== 'city' || undefined} data-hidden={hidden(p) || undefined} style={on || way ? {background: mark} : undefined}>
                   {p.kind !== 'city' && <MapMark id={p.id} club={accent} size={near || on || way ? 34 : 30} />}
                   {hidden(p) ? (on ? clue(p.id) : <i className={css.hiddenBadge} aria-hidden="true">?</i>) : p.kind === 'city' ? w(p.key) : p.id === 'ground' && C && (near || on || way) ? w(`city.ground.${C.ground.id}`) : (near || on || way) ? w(p.key) : null}

@@ -581,7 +581,7 @@ prop('tea-set', (KR0 + KR1) / 2, KW + 0.25, 0, scale=0.9, z=0.88, name='k.teaset
 box('k.rail', X1 + 3.3, X1 + 3.9, KW + 0.04, KW, 1.05, 1.07, MATS['steel'])
 for k, c in enumerate(((0.85, 0.15, 0.16), (0.95, 0.94, 0.9))):
     plane(f'k.towel.{k}', 0.24, 0.42, mat(f'towel.{k}', c, 0.95), (X1 + 3.45 + k * 0.3, KW + 0.05, 0.86), (math.pi / 2, 0, 0))
-framed('k.blessing', X1 + 2.3, KW + 0.02, 2.15, 0.36, 0.26, PH[0], 0)
+framed('k.blessing', X1 + 2.3, KW + 0.02, 2.15, 0.36, 0.26, PH[0], math.pi)
 box('k.broom', XH - 0.6, XH - 0.57, KW + 0.12, KW + 0.09, 0.15, 1.4, MATS['oak'])
 cyl('k.bucket', (XH - 0.45, KW + 0.25, 0.14), 0.13, 0.28, mat('bucket', (0.25, 0.4, 0.62), 0.5), seg=18)
 shade_lamp('k.lamp', TX, TY, CEIL - 0.85, r=0.2, cloth=(0.92, 0.9, 0.86))

@@ -20,7 +20,7 @@ export const Trees = memo(function Trees({dots}: {dots: readonly {r: number; bas
   return <g className={css.tTrees}>{dots.map(t => <path key={'b' + t.r} d={t.base} strokeWidth={t.r * 2} className={css.tTree} />)}{dots.map(t => <path key={'t' + t.r} d={t.top} strokeWidth={t.r * 1.1} className={css.tTreeHi} />)}</g>
 })
 
-export const MapGround = memo(function MapGround({g, accent, numbers, tonight = false, k = 1}: {g: GroundArt; accent: string; /** the numbers over its two gates (CLUB_GATES) */ numbers: {family?: string; ultras?: string} | null; /** there is a match on */ tonight?: boolean; /** drawn this much larger than the ground (far out) */ k?: number}) {
+export const MapGround = memo(function MapGround({g, accent, numbers, tonight = false, k = 1, tag = 1}: {g: GroundArt; accent: string; /** the numbers over its two gates (CLUB_GATES) */ numbers: {family?: string; ultras?: string} | null; /** there is a match on */ tonight?: boolean; /** the gates' numbers held to a sign's size when he is close */ tag?: number; /** drawn this much larger than the ground (far out) */ k?: number}) {
   const lamp = (m: GroundArt['masts'][number], i: number) => <g key={i}>
     <line x1={m.x0} y1={m.y0} x2={m.x1} y2={m.y1} className={css.gMast} />
     {tonight && <circle cx={m.x1} cy={m.y1} r={9} className={css.gGlow} />}
@@ -44,7 +44,7 @@ export const MapGround = memo(function MapGround({g, accent, numbers, tonight = 
       {g.roof && <path d={g.roof} className={css.gRoof} />}{g.roofEdge && <path d={g.roofEdge} className={css.gRoofEdge} />}
       {g.trusses.map((d, i) => <g key={i}><path d={d} className={css.gTrussCase} /><path d={d} className={css.gTruss} /></g>)}
       {g.masts.slice(2).map((m, i) => lamp(m, i + 2))}
-      {numbers && g.gates.map(q => { const n = numbers[q.stand]; return n ? <g key={q.stand} transform={`translate(${q.x} ${q.y})`}><path d="M-5 0V-7.5A5 5 0 0 1 5 -7.5V0Z" className={css.gGate} /><text y={-3.4} textAnchor="middle" className={css.gGateNo}>{n}</text></g> : null })}
+      {numbers && g.gates.map(q => { const n = numbers[q.stand]; return n ? <g key={q.stand} transform={`translate(${q.x} ${q.y}) scale(${tag})`}><path d="M-5 0V-7.5A5 5 0 0 1 5 -7.5V0Z" className={css.gGate} /><text y={-3.4} textAnchor="middle" className={css.gGateNo}>{n}</text></g> : null })}
     </g>
   )
 })
