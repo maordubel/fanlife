@@ -1,3 +1,5 @@
+import {S1_WORDS} from '../../hood/places/hall'
+
 /** Hand-painted court in metre space. Keep the varnish, scuffs and spill in a single map on mobile. */
 export type HallKit = {ink: string; paper: string; name: string; initials: string; crest?: string | null}
 export function cloth(w: number, h: number, paint: (c: CanvasRenderingContext2D) => void) {
@@ -14,7 +16,7 @@ export function printFloor(kit: HallKit, year: number, lite: boolean, rnd: () =>
     c.scale(scale, scale); c.translate(16, 10)
     // the honey-orange varnished maple of the 2003-05 footage (B 00:00, C 04:00), not a dark brown
     c.fillStyle = '#8a5a38'; c.fillRect(-16, -10, 32, 20)
-    const col = (a: number) => 'rgb(' + [192+a,124+a,72+a].join(',') + ')'
+    const col = (a: number) => 'rgb(' + [194+a,112+a,60+a].join(',') + ')'
     for (let z = -10; z < 10; z += 0.119) {
       for (let x = -17 - rnd(); x < 16;) {
         const w = 0.8 + rnd() * 1.8, a = Math.round(rnd() * 38 - 18)
@@ -30,11 +32,17 @@ export function printFloor(kit: HallKit, year: number, lite: boolean, rnd: () =>
     }
     c.lineWidth = 0.068; c.strokeStyle = '#fff6db'; c.fillStyle = kit.ink
     c.globalAlpha = 0.79
+    // the advertising strips along both sidelines and four panels inside the court, blank (A 03:27-03:57, B 00:00)
+    c.save(); c.globalAlpha = .8; c.fillStyle = '#dfe2e4'; c.fillRect(-14, -8.95, 28, .95); c.fillRect(-9, 6.3, 17, 1.12)
+    c.fillStyle = '#93a9c2'; for (let k = 0; k < 9; k++) { c.fillRect(-13 + 3*k, -8.75, 1.8, .55); if (k > 1 && k < 7) c.fillRect(-13 + 3*k, 6.55, 1.8, .6) }
+    c.fillStyle = '#e4e2dc'; for (const x of [-5.8, 2.1]) for (const y of [-5.6, 4]) c.fillRect(x, y, 3.7, 1.6)
+    c.restore()
     for (const dir of [-1, 1]) {
       c.save(); c.scale(dir, 1)
       const width = year < 2010 ? 3 : 2.45
       const end = year < 2010 ? 1.8 : 2.45
-      c.beginPath(); c.moveTo(14, -width); c.lineTo(8.2, -end); c.lineTo(8.2, end); c.lineTo(14, width); c.closePath(); c.save(); c.globalAlpha = match ? .82 : .29; c.fill(); c.restore(); c.stroke()
+      c.beginPath(); c.moveTo(14, -width); c.lineTo(8.2, -end); c.lineTo(8.2, end); c.lineTo(14, width); c.closePath(); c.save(); c.globalAlpha = match ? .86 : .74; c.fill(); c.globalAlpha = .9; c.fillStyle = '#2e3654'; c.beginPath(); c.arc(8.2, 0, 1.8, 0, Math.PI*2); c.fill(); c.restore()
+      c.beginPath(); c.moveTo(14, -width); c.lineTo(8.2, -end); c.lineTo(8.2, end); c.lineTo(14, width); c.closePath(); c.stroke()
       c.beginPath(); c.arc(8.2, 0, 1.8, Math.PI/2, Math.PI*1.5); c.stroke()
       c.setLineDash([0.24,0.18]); c.beginPath(); c.arc(8.2, 0, 1.8, -Math.PI/2, Math.PI/2); c.stroke(); c.setLineDash([])
       for (let j = 0; j < 5; j++) for (const side of [-1,1]) {
@@ -52,12 +60,9 @@ export function printFloor(kit: HallKit, year: number, lite: boolean, rnd: () =>
     circle(0,0,1.8,true); c.strokeStyle = kit.ink; c.lineWidth = 0.105; circle(0,0,1.65)
     c.fillStyle = kit.ink; c.font = '900 1.05px Arial'; c.textAlign = 'center'; c.textBaseline = 'middle'
     c.fillText(kit.initials,0,0.04,2.52)
-    for (const sign of [-1,1]) {
-      c.save(); if (sign < 0) c.rotate(Math.PI)
-      c.fillStyle = kit.ink; c.fillRect(-14,7.61,28,.085)
-      c.fillStyle = kit.paper; c.font = '900 0.53px Arial'; c.fillText(kit.name.toUpperCase().split('').join(' '),0,8.19,10)
-      c.restore()
-    }
+    // the club's name on the strip along the pale bank, to be read from the deep one
+    c.fillStyle = '#dfe2e4'; c.fillRect(-5.6, -8.95, 11.2, .95)
+    c.fillStyle = kit.ink; c.font = '900 0.62px Arial'; c.fillText(kit.name.toUpperCase().split('').join(' '), 0, -8.45, 10)
     c.globalAlpha = 1
     for(let i=0;i<5500;i++) {
       const x=rnd()*30-15,z=rnd()*16-8
@@ -85,6 +90,16 @@ export function printFloor(kit: HallKit, year: number, lite: boolean, rnd: () =>
     }
   })
   return canvas
+}
+
+/** one panel of S1's low boards: pale between two rails, with the club's own words (A 03:45-03:51); any other club, its initials */
+export function courtBoard(kit: HallKit, historic: boolean) {
+  return cloth(560, 236, c => {
+    const rail = historic ? '#3a6ea8' : '#8d9096', words = historic ? S1_WORDS : [kit.initials]
+    c.fillStyle = '#ece8e0'; c.fillRect(0, 0, 560, 236); c.fillStyle = rail; c.fillRect(0, 0, 560, 14); c.fillRect(0, 226, 560, 10)
+    c.fillStyle = historic ? '#c9474d' : kit.ink; c.textAlign = 'center'; c.textBaseline = 'middle'
+    words.forEach((w, i) => { c.font = `900 ${words.length > 1 ? (i ? 50 : 62) : 118}px Arial`; c.fillText(w, words.length > 1 ? 310 : 280, words.length > 1 ? 78 + i * 84 : 124, 470) })
+  })
 }
 
 export function banner(kit: HallKit, legend: string, inverse: boolean, rnd: () => number) {

@@ -1,39 +1,49 @@
-"""LIFE · Ussishkin — the graybox, from plan.json only. Every element names its reference in a comment; the same
+"""LIFE · Ussishkin — the building, from plan.json only. Every element names its reference in a comment; the same
 references, with VERIFIED / INFERRED / UNKNOWN, are tabled in docs/life/ussishkin/evidence.md.
 
 Atlases (one object and one exported material each):
   envelope  interior walls, floor slab, corridor          (colour x AO + normal)
   roof      interior roof underside and purlins           (colour x AO + normal)
-  stands    concrete terraces, aisles, stand end walls    (colour x AO)
-  steel     every red-steel member, rails, front walls    (white x AO: tinted by the skin at run time)
-  fixtures  lamps, boards' boxes, doors, speakers         (colour x AO)
-  exterior  pale walls, green skirt, upper walls, roof, gables, doors, sign and billboard frames (colour x AO + normal)
-  glass     backboards, S2's screen, S1's partition       (no texture, transparent)
-  window    the clerestory strip seen from inside         (no texture, lit by the hour)
-  billboard the gable's billboard face                    (no texture, the skin's picture at run time)
+  stands    concrete terraces and stairs                  (colour x AO)
+  steel     every red member, parapets, red cloths, rails (white x AO: tinted by the skin at run time)
+  fixtures  lamps, doors, speakers, boxes, white frames   (colour x AO)
+  exterior  the street and river fronts, lean-to, roof    (colour x AO + normal)
+  glass     backboards, S2's screens, S1's partition      (no texture, transparent)
+  window    the bright strips seen from inside            (no texture, lit by the hour)
+  billboard the front's billboard face                    (no texture, the skin's picture at run time)
 """
 import math
 from common import Acc, SH, ST, FX, HALL
 
 ATLASES = ['envelope', 'roof', 'stands', 'steel', 'fixtures', 'exterior', 'glass', 'window', 'billboard']
 G, E2, E1 = SH['gable'], SH['endE2'], SH['endE1']
-VO, VU = SH['outerV'], SH['upperV']
-PALE, SKIRT, UPPER, RIDGE = SH['pale'], SH['skirt'], SH['upper'], SH['ridge']
-CL0, CL1 = SH['clerestory']
-WHITE, CTOP = SH['white'], SH['corridorTop']
-T = 0.22  # wall thickness
+VO, VO2, VU = SH['outerV'], SH['outerV2'], SH['upperV']
+UPPER, RIDGE, RU = SH['upper'], SH['ridge'], SH['ridgeU']
+WHITE, WHITE2, CTOP = SH['white'], SH['whiteE2'], SH['corridorTop']
+CUT, STRIP = SH['cut'], SH['strip']
+C0, C1 = (CUT['u0'], CUT['v0']), (CUT['u1'], CUT['v1'])
+IN, OUT = [tuple(p) for p in SH['e2In']], [tuple(p) for p in SH['e2Out']]
+MID = (0, 0)
+DV = HALL['doorV']
 
 
-def roof_y(v):
-    """the roof's underside height across the hall: the upper walls' top to the ridge (A 03:27-03:57: a low pitch)"""
-    return UPPER + (RIDGE - UPPER) * (1 - abs(v) / VU)
+def roof_y(u):
+    """the roof's underside along the hall: a very low pitch, its ridge crossing the court near halfway (A 03:27, D 0:28)"""
+    span = (E1 - RU) if u > RU else (RU - E2)
+    return UPPER + (RIDGE - UPPER) * max(0, 1 - abs(u - RU) / span)
+
+
+def wall_at(line, v):
+    for (ua, va), (ub, vb) in zip(line, line[1:]):
+        if v >= vb or (ub, vb) == line[-1]:
+            return ua + (ub - ua) * max(0, min(1, (va - v) / (va - vb)))
 
 
 def row_height(s, r):
-    L = s.get('landing')
+    L, y0 = s.get('landing'), s.get('base', 0)
     if L and r >= L['after']:
-        return L['after'] * s['rise'] + (r + 1 - L['after']) * L['rise']
-    return (r + 1) * s['rise']
+        return y0 + L['after'] * s['rise'] + (r + 1 - L['after']) * L['rise']
+    return y0 + (r + 1) * s['rise']
 
 
 def row_depth(s, r):
@@ -42,337 +52,606 @@ def row_depth(s, r):
     return (r + 1) * s['tread'] + (L['depth'] if L and r >= L['after'] else 0)
 
 
+def bank_span(s, t):
+    a, b = (s['v0'], s['v1']) if s['face'] == 'x0' else (s['u0'], s['u1'])
+    sl = s.get('slant', (0, 0)); c = s.get('cut')
+    return a + sl[0] * t, min(b + sl[1] * t, c['u'] - c['k'] * t if c else 1e9)
+
+
+def aisle_rows(s, m):
+    n, g = 0, HALL['aisle']
+    while n < s['rows']:
+        a, b = bank_span(s, row_depth(s, n))
+        if m + g > b + .01 or m - g < a - .06:
+            break
+        n += 1
+    return n
+
+
 def stand_top(s):
     return row_height(s, s['rows'] - 1)
+
+
+def lamp_at(u, v):
+    return FX['lamps']['y']
 
 
 def build(acc):
     env, roof, stands, steel, fx, ext, glass, win, bill = (acc[k] for k in ATLASES)
     far, end, near = ST
+    outline = [(E1, VU), C0, C1, (IN[-1][0], -VU), IN[2], IN[1], (E2, VU)]
+    # ---------------- floor and roof follow the hall's true, not rectangular, outline ----------------
+    env.quad_to([(u, 0, v) for u, v in outline], (0, 1, 0), 'floor-slab')
+    left = [p for p in outline if p[0] <= RU]; right = [p for p in outline if p[0] >= RU]
+    roof.quad_to([(u, roof_y(u), v) for u, v in [(RU, VU)] + right + [(RU, -VU)]], (0, -1, 0), 'roof-under')
+    roof.quad_to([(u, roof_y(u), v) for u, v in [(RU, -VU)] + left + [(RU, VU)]], (0, -1, 0), 'roof-under')
 
-    # ---------------- floor slab and the corridor behind E2 (owner, 17.12.2026) ----------------
-    env.quad((E2, 0, VU), (E1, 0, VU), (E1, 0, -VU), (E2, 0, -VU), 'floor-slab')            # faces up (+y)
-    env.quad((G + T, 0, VU), (E2, 0, VU), (E2, 0, -VU), (G + T, 0, -VU), 'corridor')        # corridor floor
-    env.quad((G + T, CTOP, -VU), (E2, CTOP, -VU), (E2, CTOP, VU), (G + T, CTOP, VU), 'corridor')  # its ceiling, faces down
-    # E2's interior end wall above the corridor, its back to the gable: white to WHITE, green ribs above (B 00:00: white with boards)
-    tun = end['tunnel']
-    def endwall(u, face, y0):
-        sgn = 1 if face > 0 else -1  # face +1: looks toward +u
-        def q(v0, v1, a, b, paint):
-            if sgn > 0:
-                env.quad((u, a, v1), (u, a, v0), (u, b, v0), (u, b, v1), paint)
-            else:
-                env.quad((u, a, v0), (u, a, v1), (u, b, v1), (u, b, v0), paint)
-        q(-VU, VU, y0, WHITE, 'white-wall'); q(-VU, VU, WHITE, CL0, 'green-rib'); q(-VU, VU, CL1, roof_y(0) - 0.01, 'green-rib')
-        # clerestory: small panes with mullions (A 03:37: small high openings on E1)
-        n = 18
-        for i in range(n):
-            v0 = -VU + (2 * VU) * i / n; v1 = -VU + (2 * VU) * (i + 1) / n
-            q(v0, v0 + 0.2, CL0, CL1, 'green-rib')
-            if sgn > 0:
-                win.quad((u + 0.03, CL0 + .05, v1 - .04), (u + 0.03, CL0 + .05, v0 + .2), (u + 0.03, CL1 - .05, v0 + .2), (u + 0.03, CL1 - .05, v1 - .04), 'window')
-            else:
-                win.quad((u - 0.03, CL0 + .05, v0 + .2), (u - 0.03, CL0 + .05, v1 - .04), (u - 0.03, CL1 - .05, v1 - .04), (u - 0.03, CL1 - .05, v0 + .2), 'window')
-        # the gable triangle above the upper walls' top
-        if sgn > 0:
-            env.poly([(u, UPPER, VU), (u, UPPER, -VU), (u, RIDGE - .01, 0)], 'green-rib')
-        else:
-            env.poly([(u, UPPER, -VU), (u, UPPER, VU), (u, RIDGE - .01, 0)], 'green-rib')
-    endwall(E2, +1, CTOP)   # E2's end wall, seen from the court (+u side)
-    endwall(E1, -1, 0)      # E1, the solid wall without a stand (A 03:37-03:41)
-    # the corridor's wall facing the court under E2's top row, open at the way in (owner, 17.12.2026)
-    for a, b in ((-VU, -tun), (tun, VU)):
-        env.quad((E2, 0, b), (E2, 0, a), (E2, CTOP, a), (E2, CTOP, b), 'corridor')
-    # E1's white wall: horizontal joints and two white doors (A 03:37-03:41)
-    for v in (-10.6, 10.2):
-        fx.box(E1 - 0.06, E1, 0, 2.35, v - 0.9, v + 0.9, 'door-white', skip=('-y', '+u'))
-    fx.box(E1 - 0.12, E1, 2.4, 2.5, -10.6 - 1.0, -10.6 + 1.0, 'fixture-grey', skip=('+u',))
+    def v_range(u):
+        """the walls' v at a given u (the oblique corners shorten the purlins)"""
+        lo = -VU
+        if u > C1[0]:
+            lo = C0[1] + (C1[1] - C0[1]) * (C0[0] - u) / (C0[0] - C1[0])
+        if u < IN[-1][0]:
+            for (ua, va), (ub, vb) in zip(IN, IN[1:]):
+                if ub > ua and ua <= u <= ub:
+                    lo = va + (vb - va) * (u - ua) / (ub - ua)
+        return lo, VU
+    n = 25
+    for k in range(1, n):   # dark red purlins across the hall, every 1.5 m (D 0:28, A 03:29)
+        u = E2 + (E1 - E2) * k / n
+        lo, hi = v_range(u)
+        roof.box(u - .05, u + .05, roof_y(u) - .24, roof_y(u) - .02, lo, hi, 'purlin', skip=('-v', '+v', '+y'))
 
-    # ---------------- the long upper walls (green ribs) standing on the banks' backs ----------------
-    for s, sgn in ((far, -1), (near, +1)):
-        v = sgn * VU
-        def lq(u0, u1, a, b, paint):
-            if sgn < 0:   # S2 wall (−v), looks toward +v
-                env.quad((u0, a, v), (u1, a, v), (u1, b, v), (u0, b, v), paint)
-            else:
-                env.quad((u1, a, v), (u0, a, v), (u0, b, v), (u1, b, v), paint)
-        lq(E2, E1, 0, CL0, 'green-rib')
-        lq(E2, E1, CL1, UPPER, 'green-rib')
-        bays = 26
-        for i in range(bays):
-            u0 = E2 + (E1 - E2) * i / bays; u1 = E2 + (E1 - E2) * (i + 1) / bays
-            if sgn < 0:
-                win.quad((u0 + .2, CL0 + .05, v + .03), (u1 - .04, CL0 + .05, v + .03), (u1 - .04, CL1 - .05, v + .03), (u0 + .2, CL1 - .05, v + .03), 'window')
-            else:
-                win.quad((u1 - .04, CL0 + .05, v - .03), (u0 + .2, CL0 + .05, v - .03), (u0 + .2, CL1 - .05, v - .03), (u1 - .04, CL1 - .05, v - .03), 'window')
-            lq(u0, u0 + 0.2, CL0, CL1, 'green-rib')
-    # S2 (−v) stops short of E1: the corner beyond it is white wall to WHITE, green above (A 03:33-03:37)
-    u0 = far['u1']
-    env.quad((u0, 0, -VU + 0.01), (E1, 0, -VU + 0.01), (E1, WHITE, -VU + 0.01), (u0, WHITE, -VU + 0.01), 'white-wall')
-
-    # ---------------- the roof's underside: pale panels on purlins, both slopes (A 00:45, 03:27-03:57) ----------------
-    for sgn in (-1, 1):
-        a, b = sgn * VU, 0
-        if sgn < 0:
-            roof.quad((E2, roof_y(a), a), (E2, roof_y(b), b), (E1, roof_y(b), b), (E1, roof_y(a), a), 'roof-under')
-        else:
-            roof.quad((E1, roof_y(a), a), (E1, roof_y(b), b), (E2, roof_y(b), b), (E2, roof_y(a), a), 'roof-under')
-        for k in range(1, 12):
-            v = sgn * VU * k / 12
-            roof.box(E2, E1, roof_y(v) - 0.2, roof_y(v) - 0.02, v - 0.05, v + 0.05, 'purlin', skip=('-u', '+u', '+y'))
-    # the corridor's slab edge and the kiosk/toilet partitions are drawn by the game (skin-free props)
-
-    # ---------------- red steel: portal frames, end columns, rafters (A 03:27-03:57; C 20:30) ----------------
-    for u in SH['frames']:
-        for sgn in (-1, 1):
-            vc = sgn * (VU - 0.18)
-            steel.box(u - 0.14, u + 0.14, 0, UPPER - 0.3, vc - 0.16, vc + 0.16, 'steel', skip=('-y',))
-            # the rafter: an I-beam's depth from the wall's top to the ridge, under the roof
-            steel.beam((u, UPPER - 0.55, vc), (u, RIDGE - 0.55, 0), 0.22, 0.62, 'steel')
-            # the haunch where the rafter meets the column
-            steel.beam((u, UPPER - 1.6, vc), (u, UPPER - 0.4, sgn * (VU - 2.0)), 0.18, 0.22, 'steel')
-    for v in (-VU + .2, -6.0, 6.0, VU - .2):   # E1's posts (A 03:37-03:41), E2's (B 00:00)
-        steel.box(E1 - 0.36, E1 - 0.08, 0, UPPER, v - 0.14, v + 0.14, 'steel', skip=('-y', '+u'))
-        steel.box(E2 + 0.08, E2 + 0.36, CTOP, UPPER, v - 0.14, v + 0.14, 'steel', skip=('-y', '-u'))
-    # the bands along the upper walls under the clerestory (the darker horizontal line in A 00:45)
-    for sgn in (-1, 1):
-        steel.box(E2, E1, CL0 - 0.24, CL0 - 0.02, sgn * (VU - 0.12) - 0.08, sgn * (VU - 0.12) + 0.08, 'steel', skip=('-u', '+u'))
-
-    # ---------------- the banks: concrete terraces with their own pitch (A 03:27-03:57, A 00:45) ----------------
+    walls(env, win, steel, fx)
+    corridor(env, fx, steel, end)
+    frames(steel)
     for s in ST:
-        terraces(s, stands, steel)
-
-    # ---------------- courtside: S1's boards' frame, E2's boards' frame, S2's divided transparent screen ----------------
-    b = FX['boardsS1']
-    steel.box(b['u0'], b['u1'], 0, b['h'], b['v'] - 0.06, b['v'] + 0.02, 'steel', skip=('-y', '-u', '+u'))
-    b = FX['boardsE2']
-    for a, c in ((b['v0'], -tun), (tun, b['v1'])):
-        steel.box(b['u'] - 0.02, b['u'] + 0.06, 0, b['h'], a, c, 'steel', skip=('-y',))
-    sc = FX['screenS2']
-    n = int(round((sc['u1'] - sc['u0']) / sc['panel']))
-    for i in range(n + 1):
-        u = sc['u0'] + (sc['u1'] - sc['u0']) * i / n
-        steel.box(u - 0.03, u + 0.03, 0, sc['h'] + .05, sc['v'] - 0.03, sc['v'] + 0.03, 'steel', skip=('-y',))
-    steel.box(sc['u0'], sc['u1'], sc['h'], sc['h'] + 0.06, sc['v'] - 0.04, sc['v'] + 0.04, 'steel', skip=('-u', '+u'))
-    steel.box(sc['u0'], sc['u1'], 0.0, 0.12, sc['v'] - 0.04, sc['v'] + 0.04, 'steel', skip=('-y', '-u', '+u'))
-    for sgn in (1, -1):  # the screen, both faces
-        if sgn > 0:
-            glass.quad((sc['u0'], .12, sc['v']), (sc['u1'], .12, sc['v']), (sc['u1'], sc['h'], sc['v']), (sc['u0'], sc['h'], sc['v']), 'glass')
-        else:
-            glass.quad((sc['u1'], .12, sc['v']), (sc['u0'], .12, sc['v']), (sc['u0'], sc['h'], sc['v']), (sc['u1'], sc['h'], sc['v']), 'glass')
-    # S1's glass partition up the bank near E2 (A 03:49-03:53), double-sided
-    up = -12.6
-    glass.poly([(up, 0.05, near['v0']), (up, stand_top(near) + 0.05, near['v1'] - 0.4), (up, stand_top(near) + 1.1, near['v1'] - 0.4), (up, 1.0, near['v0'])], 'glass')
-
-    # ---------------- the baskets, traced separately (A 03:37-03:41 E1; C 06:30, 12:30 E2) ----------------
+        terraces(s, stands, steel, glass)
+    s2_front(steel, glass, fx, far)
+    s1_front(steel, glass, fx, near)
     baskets(steel, glass, fx)
-
-    # ---------------- lamps under the roof (A 02:00, C 20:30) and the boards' boxes ----------------
-    L = FX['lamps']
-    for u in L['u']:
-        for v in L['v']:
-            y = roof_y(v) - L['drop']
-            steel.box(u - 0.02, u + 0.02, y + 0.3, roof_y(v) - 0.15, v - 0.02, v + 0.02, 'steel', skip=('-y', '+y'))
-            fx.box(u - 0.38, u + 0.38, y, y + 0.32, v - 0.38, v + 0.38, 'fixture-grey')
-    c = FX['clock']
-    fx.box(c['u'] - c['w'] / 2, c['u'] + c['w'] / 2, c['y'] - c['h'] / 2, c['y'] + c['h'] / 2, c['v'] - c['w'] / 2, c['v'] + c['w'] / 2, 'fixture-dark')
-    for du in (-1.52, 1.52):
-        steel.box(c['u'] + du - 0.03, c['u'] + du + 0.03, c['y'] + c['h'] / 2, roof_y(0) - 0.2, -0.03, 0.03, 'steel', skip=('-y', '+y'))
-    bS1 = FX['boardB']
-    fx.box(bS1['u'] - bS1['w'] / 2, bS1['u'] + bS1['w'] / 2, bS1['y'] - bS1['h'] / 2, bS1['y'] + bS1['h'] / 2, bS1['v'] - 0.35, bS1['v'] + 0.05, 'fixture-dark')
-    for du in (-1.6, 1.6):
-        steel.box(bS1['u'] + du - .03, bS1['u'] + du + .03, bS1['y'] + bS1['h'] / 2, roof_y(bS1['v']) - .2, bS1['v'] - .18, bS1['v'] - .12, 'steel', skip=('-y', '+y'))
-    bE1 = FX['boardE1']
-    fx.box(bE1['u'] - 0.2, E1, bE1['y'] - bE1['h'] / 2, bE1['y'] + bE1['h'] / 2, bE1['v'] - bE1['w'] / 2, bE1['v'] + bE1['w'] / 2, 'fixture-dark', skip=('+u',))
-    for v in (-9.5, 9.5):  # speakers on the E1 wall (A 03:39)
-        fx.box(E1 - 0.45, E1, 2.6, 3.2, v - 0.22, v + 0.22, 'fixture-dark', skip=('+u',))
-
+    hung(steel, fx)
+    e1_wall(fx, steel, env)
     exterior(ext, bill)
 
 
-def terraces(s, stands, steel):
-    """one bank: risers and treads row by row, aisle steps darker, its two end walls with the red diagonal edge on top"""
-    face = s['face']
-    rows = s['rows']
-    tunnel = s.get('tunnel')
+def walls(env, win, steel, fx):
+    """white below, green ribs above, a bright strip of small panes under the roof (A 03:27-03:57, D 0:28)"""
+    def face(a, b, y0, white, strip, pane, frame=False, lit=((0, 1),), rib='green-rib'):
+        """`lit`: which stretches of the strip (0..1 from a to b) let the day in; the other panes are grey, some boarded"""
+        ln = math.hypot(b[0] - a[0], b[1] - a[1])
+        if white > y0:
+            env.wall(a, b, y0, white, 'white-wall', MID)
+        env.wall(a, b, max(y0, white), strip[0], rib, MID)
+        top = lambda p: roof_y(p[0]) - .01
+        pts = [a, b]
+        if (a[0] - RU) * (b[0] - RU) < 0:   # the wall crosses the ridge: its head bends there
+            t = (RU - a[0]) / (b[0] - a[0]); m = (RU, a[1] + (b[1] - a[1]) * t); pts = [a, m, b]
+        for p, q in zip(pts, pts[1:]):
+            env.wall(p, q, strip[1], (top(p), top(q)), rib, MID)
+        n = max(1, int(round(ln / pane)))
+        P = lambda t: (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
+        env.wall(a, b, strip[0], strip[1], 'pane-lit' if frame else 'green-rib', MID)
+        for t0, t1 in lit:
+            win.wall(P(t0), P(t1), strip[0], strip[1], 'window', MID, .02)
+        for i in range(n + 1 if lit or frame else 0):   # the mullions; E1's panes have white frames (A 03:37)
+            t = min(1 - .06 / ln, max(.06 / ln, i / n)); h = (.07 if frame else .05) / ln
+            (fx if frame else env).wall(P(t - h), P(t + h), strip[0], strip[1], 'pad-white' if frame else 'green-rib', MID, .05)
+        if frame:
+            for y in (strip[0], strip[1]):
+                fx.wall(a, b, y - .04, y + .04, 'pad-white', MID, .05)
+    S = STRIP
+    face((E1, VU), C0, 0, WHITE, S['e1'], 1.15, True, ((0, .6),))
+    face(C0, C1, 0, WHITE, S['s2'], 1.5, True, ((.46, 1),))
+    face(C1, (IN[-1][0], -VU), 0, 0, S['s2'], 1.5, False, ())   # no light behind the pale bank (A 03:29-03:31)
+    face((IN[-1][0], -VU), IN[2], 0, WHITE2, S['e2'], 1.5, rib='green-dark')
+    face(IN[2], IN[1], CTOP, WHITE2, S['e2'], 1.5, rib='green-dark')
+    face(IN[1], (E2, VU), CTOP, WHITE2, S['e2'], 1.5, rib='green-dark')
+    face((E2, VU), (E1, VU), 0, 0, S['s1'], 1.55)
+    # red and dark cloths over E2's strip (A 03:27, 03:55): the building's own red, painted with the steel
+    P = lambda v: (wall_at(IN, v), v)
+    steel.wall(P(-.3), P(-9.9), 9.2, 9.66, 'steel', MID, .07)
+    steel.wall(P(-10.1), P(-16.4), 9.2, 9.66, 'steel', MID, .07)
+    fx.wall(P(-17), P(-21), 7.95, 9.1, 'cloth-green', MID, .07)
+    fx.wall(P(8.9), P(6.05), 8.95, 9.5, 'fixture-dark', MID, .07)
+    fx.wall(P(5.95), P(.3), 8.95, 9.5, 'fixture-dark', MID, .07)
+    # the ledge of pale brackets along E2's ribs, and the long board at the top of the white (A 03:55)
+    for k in range(9):
+        v = 12.5 - k * 2.6
+        fx.slab(P(v), P(v - 1.1), 8.05, 8.13, .16, 'pad-white', MID)
+    bw = FX['boardWall']
+    fx.wall((E2, 13.5), IN[1], bw['y0'], bw['y1'], 'notice', MID, .05)
+    fx.wall(IN[1], IN[2], bw['y0'], bw['y1'], 'notice', MID, .05)
+    # the pink-red returns where the light comes round S1's back corners (D 0:28, A 03:43): red cloths on both end walls
+    steel.wall((E1, VU - .1), (E1, 17.6), 5.6, 9.4, 'steel', MID, .06)
+    steel.wall((-15.6, VU - .05), (-15.6, 18.6), 6.4, 9.4, 'steel', (0, 18), .0)
+    steel.wall((-15.6, VU - .05), (-15.6, 18.6), 6.4, 9.4, 'steel', (-20, 18), .0)
+
+
+def corridor(env, fx, steel, end):
+    """the passage behind and under E2 (owner, 17.12.2026; D 0:21-0:26: white plaster, dark skirting, glossy red floor)"""
+    t = .3
+    outer = [(OUT[0][0] + t, 17.4), (OUT[1][0] + t, OUT[1][1]), (wall_at(OUT, -10.6) + t, -10.6)]
+    inner = [(E2, 17.4), IN[1], (wall_at(IN, -10.6), -10.6)]
+    ring = outer + inner[::-1]
+    env.quad_to([(u, .004, v) for u, v in ring], (0, 1, 0), 'corridor-floor')
+    env.quad_to([(u, CTOP, v) for u, v in ring], (0, -1, 0), 'corridor')
+    ways = sorted(end['aisles']); tun = end['tunnel']
+    c = (-22.6, 3)
+    doorway = (DV - HALL['door'] / 2, DV + HALL['door'] / 2)
+    def run(line, gaps, toward, h):
+        cuts = sorted({p[1] for p in line} | {g for gap in gaps for g in gap}, reverse=True)
+        at = lambda v: wall_at(line, v)
+        for a, b in zip(cuts, cuts[1:]):
+            m = (a + b) / 2
+            y0 = h if any(g[0] < m < g[1] for g in gaps) else 0
+            if y0 < CTOP:
+                env.wall((at(a), a), (at(b), b), y0, CTOP, 'corridor', toward)
+            if y0 == 0:
+                fx.wall((at(a), a), (at(b), b), 0, .16, 'corridor-skirt', toward, .015)
+    run(outer, [doorway], c, 2.4)
+    gaps = [(m - tun, m + tun) for m in ways]
+    run(inner, gaps, c, 2.02)
+    for q, w in ((outer, inner),):
+        env.wall(q[0], w[0], 0, CTOP, 'corridor', c)
+        env.wall(q[-1], w[-1], 0, CTOP, 'corridor', c)
+    # the ways in under the seats: two plaster walls, a red floor and a ceiling each, red frames round their mouths
+    lip = end['u1']
+    for m in ways:
+        a = wall_at(IN, m)
+        for sd in (-1, 1):
+            env.wall((wall_at(IN, m + sd * tun), m + sd * tun), (lip, m + sd * tun), 0, 1.95, 'corridor', ((a + lip) / 2, m))
+            steel.box(lip - .06, lip + .05, 0, 2.0, m + sd * tun - .06, m + sd * tun + .06, 'steel', skip=('-y',))
+        env.quad_to([(a - .4, 1.95, m - tun), (lip, 1.95, m - tun), (lip, 1.95, m + tun), (a - .4, 1.95, m + tun)], (0, -1, 0), 'corridor')
+        env.quad_to([(a - .6, .008, m - tun), (lip + .1, .008, m - tun), (lip + .1, .008, m + tun), (a - .6, .008, m + tun)], (0, 1, 0), 'corridor-floor')
+        steel.box(lip - .06, lip + .05, 1.93, 2.05, m - tun - .06, m + tun + .06, 'steel')
+    # an iron grille and red doors along the corridor (D 0:22, 0:24), the tubes on its ceiling
+    for v in (8.2, 4.4, -.6):
+        u = wall_at(OUT, v) + t
+        fx.wall((u, v + .55), (wall_at(OUT, v - .55) + t, v - .55), 0, 2.1, 'door-red', c, .03)
+    for v in (14.8, 7.4, 3.6, -.4, -4.6, -8.2):
+        u = (wall_at(OUT, v) + wall_at(IN, v)) / 2 + .1
+        fx.box(u - .05, u + .05, CTOP - .09, CTOP - .02, v - .62, v + .62, 'tube', skip=('+y',))
+
+
+def frames(steel):
+    """four red portal frames spanning the hall's LENGTH: tapered columns, deep rafters rising a little to the ridge
+    (A 03:27-03:57 and D 0:28, planes and columns solved together)"""
+    for f in SH['frames']:
+        v, a, b = f['v'], f['u0'], f['u1']
+        for u, s in ((a, 1), (b, -1)):
+            top = roof_y(u) - .25
+            tap = .42 if not (u == b and v != -16.8) else .12
+            # the column widens toward the knee (A 03:31, the one standing in S2)
+            pr = [(u - s * .2, 0), (u + s * .2, 0), (u + s * (.2 + tap), top - .75), (u + s * (.2 + tap), top), (u - s * .2, top)]
+            prism(steel, pr, v, .15)
+            steel.box(u - .26, u + .26, 0, .03, v - .26, v + .26, 'steel', skip=('-y',))
+        ups = [(u, roof_y(u) - .2) for u in (a, RU, b)]
+        knee = lambda u: roof_y(u) - 1.12
+        lows = [(a, knee(a)), (RU, roof_y(RU) - .82), (b, knee(b))]
+        for i in (0, 1):   # the web
+            pr = [lows[i], lows[i + 1], ups[i + 1], ups[i]]
+            prism(steel, pr, v, .05)
+            steel.beam((lows[i][0], lows[i][1], v), (lows[i + 1][0], lows[i + 1][1], v), .3, .06, 'steel')
+            steel.beam((ups[i][0], ups[i][1], v), (ups[i + 1][0], ups[i + 1][1], v), .3, .05, 'steel')
+    # E1's lighter posts and the thin one on the oblique wall (A 03:35), the band behind S2's top row (A 03:31)
+    steel.box(E1 - .3, E1 - .02, 0, UPPER - .1, 16.2, 16.45, 'steel', skip=('-y', '+u'))
+    steel.box(13.46, 13.66, 0, 9.3, -10.02, -9.82, 'steel', skip=('-y',))
+    steel.box(-11.4, .9, 7.02, 7.55, -21.0, -20.82, 'steel')
+
+
+def prism(acc, pts, v, half):
+    """a plate given by its (u, y) outline, `half` thick either side of the plane v"""
+    c = (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts))
+    for s in (-1, 1):
+        acc.quad_to([(u, y, v + s * half) for u, y in pts], (0, 0, s), 'steel')
+    for (ua, ya), (ub, yb) in zip(pts, pts[1:] + pts[:1]):
+        m = ((ua + ub) / 2 - c[0], (ya + yb) / 2 - c[1])
+        n = (yb - ya, ua - ub)
+        if n[0] * m[0] + n[1] * m[1] < 0:
+            n = (-n[0], -n[1])
+        acc.quad_to([(ua, ya, v - half), (ub, yb, v - half), (ub, yb, v + half), (ua, ya, v + half)], (n[0], n[1], 0), 'steel')
+
+
+def terraces(s, stands, steel, glass):
+    """one bank, row by row to its own slanted ends; its stairs; the broad red parapets on the ends (A 03:27, 03:33, 03:51)"""
+    face, rows, sid = s['face'], s['rows'], s['id']
     gap = HALL['aisle']
-    # local frame: a along the bank (u for long banks, v for E2), d from the lip toward the back
     if face == 'z':
-        lip, back, a0, a1 = s['v1'], s['v0'], s['u0'], s['u1']
-        W = lambda a, y, d: (a, y, lip - d)
+        W = lambda a, y, d: (a, y, s['v1'] - d)
+        fwd, side = (0, 0, 1), lambda k: (k, 0, 0)
     elif face == 'near':
-        lip, back, a0, a1 = s['v0'], s['v1'], s['u0'], s['u1']
-        W = lambda a, y, d: (a, y, lip + d)
+        W = lambda a, y, d: (a, y, s['v0'] + d)
+        fwd, side = (0, 0, -1), lambda k: (k, 0, 0)
     else:
-        lip, back, a0, a1 = s['u1'], s['u0'], s['v0'], s['v1']
-        W = lambda a, y, d: (lip - d, y, a)
-    flip = face in ('near',)  # winding: which way is 'outward' along a for the riser faces
-
-    def q(p0, p1, p2, p3, paint):
-        # give four corners in (a, y, d); winding chosen so risers look toward the lip and treads up
-        pts = [W(*p) for p in (p0, p1, p2, p3)]
-        if face == 'near' or face == 'x0':
-            pts = pts[::-1]
-        stands.quad(*pts, paint)
-
-    spans = [(a0, a1)]
-    if tunnel:
-        m = s['aisles'][0]
-        spans = [(a0, m - tunnel), (m + tunnel, a1)]
-    aisles = [] if tunnel else sorted(s['aisles'])
-    prev_h, prev_d = 0.0, 0.0
+        W = lambda a, y, d: (s['u1'] - d, y, a)
+        fwd, side = (1, 0, 0), lambda k: (0, 0, k)
+    L = s.get('landing')
+    q = lambda pts, n, paint: stands.quad_to([W(*p) for p in pts], n, paint)
+    climb = {m: aisle_rows(s, m) for m in s['aisles']} if face != 'x0' else {}
+    frm = s.get('from')
+    ph, pd = 0.0, 0.0
     for r in range(rows):
         h, d = row_height(s, r), row_depth(s, r)
-        d_start = d - s['tread']
-        L = s.get('landing')
-        if L and r == L['after']:
-            # the cross-aisle landing: a flat strip at the lower flight's top, with a red rail (A 01:35 foreground rail)
-            for (b0, b1) in spans:
-                q((b0, prev_h, prev_d), (b1, prev_h, prev_d), (b1, prev_h, d_start), (b0, prev_h, d_start), 'concrete-tread')
-                steel.beam(W(b0, prev_h + 0.95, prev_d + 0.05), W(b1, prev_h + 0.95, prev_d + 0.05), 0.05, 0.05, 'steel')
-                for k in range(int((b1 - b0) / 2.4) + 1):
-                    a = b0 + k * 2.4
-                    steel.beam(W(a, prev_h, prev_d + 0.05), W(a, prev_h + 0.95, prev_d + 0.05), 0.04, 0.04, 'steel')
-            prev_d = d_start
-        for (b0, b1) in spans:
-            q((b0, prev_h, prev_d), (b1, prev_h, prev_d), (b1, h, prev_d), (b0, h, prev_d), 'concrete-riser')   # riser
-            q((b0, h, prev_d), (b1, h, prev_d), (b1, h, d), (b0, h, d), 'concrete-tread')                       # tread
-            q((b0, h + 0.002, prev_d), (b1, h + 0.002, prev_d), (b1, h + 0.002, prev_d + 0.06), (b0, h + 0.002, prev_d + 0.06), 'nosing')
-        for m in aisles:  # the dark stair runner and its half step (A 03:45-03:51: dark stair aisle)
-            q((m - gap, h + 0.004, prev_d), (m + gap, h + 0.004, prev_d), (m + gap, h + 0.004, d), (m - gap, h + 0.004, d), 'aisle-tread')
-            hh = prev_h + (h - prev_h) / 2
-            mid = prev_d - s['tread'] / 2 if r > 0 else prev_d
-            if r > 0:
-                q((m - gap, hh, mid), (m + gap, hh, mid), (m + gap, hh, prev_d), (m - gap, hh, prev_d), 'aisle-tread')
-            for sd in (-1, 1):  # the aisle's handrail posts (A 00:45: red rails)
-                if r % 2 == 0:
-                    steel.beam(W(m + sd * (gap + 0.03), h, prev_d + s['tread'] / 2), W(m + sd * (gap + 0.03), h + 0.85, prev_d + s['tread'] / 2), 0.035, 0.035, 'steel')
-        prev_h, prev_d = h, d
-    top, depth = prev_h, prev_d
-    for m in aisles:
-        for sd in (-1, 1):
-            steel.beam(W(m + sd * (gap + 0.03), row_height(s, 0) + 0.85, 0.3), W(m + sd * (gap + 0.03), top + 0.85, depth - 0.3), 0.04, 0.04, 'steel')
-    # the back of the top row up to the upper wall is the wall itself; the front lip's low wall (A 03:29: red low wall on S2)
-    if s['id'] == 'far':
-        steel.box(a0, a1, 0, 0.9, lip - 0.12, lip, 'steel', skip=('-y', '-u', '+u'))
-    # the two end walls of the bank: the step profile, and the broad red diagonal on top (A 03:27, 03:41, 03:51)
-    for a, out in ((a0, -1), (a1, +1)):
+        d0 = d - s['tread']
+        if L and r == L['after']:   # the cross-aisle, its red rail with glass between the stairs (A 03:29-03:31)
+            a, b = bank_span(s, d0)
+            q([(a, ph, pd), (b, ph, pd), (b, ph, d0), (a, ph, d0)], (0, 1, 0), 'concrete-tread')
+            edges = [a] + [x for m in sorted(climb) for x in (m - gap, m + gap)] + [b]
+            for i in range(0, len(edges), 2):
+                e0, e1 = edges[i] + .06, edges[i + 1] - .06
+                for (dd, y0, y1) in ((pd - .06, ph, ph + .8), (d0 - .05, ph, ph + 1.18)):
+                    steel.beam(W(e0, y1, dd), W(e1, y1, dd), .06, .06, 'steel')
+                    n = max(1, int(round((e1 - e0) / 1.6)))
+                    for k in range(n + 1):
+                        x = e0 + (e1 - e0) * k / n
+                        steel.beam(W(x, y0, dd), W(x, y1, dd), .045, .045, 'steel')
+                    glass.quad_to([W(e0, y0 + .08, dd), W(e1, y0 + .08, dd), W(e1, y1, dd), W(e0, y1, dd)], fwd, 'glass')
+            pd = d0
+        a0, a1 = bank_span(s, d)
+        p0, p1 = bank_span(s, pd)
+        if frm:
+            a0 = p0 = frm[r]
+        base = 0 if r == 0 and not s.get('base', 0) > 1 else ph
+        if r == 0 and s.get('base', 0) > 1:   # E2's platform: a dark red front with the ways in through it (A 03:27)
+            ways = sorted(s['aisles']); t = s['tunnel']
+            edges = [s['v0']] + [x for m in ways for x in (m - t, m + t)] + [s['v1']]
+            for i in range(0, len(edges), 2):
+                a, b = edges[i], edges[i + 1]   # grey behind the boards, red where it shows beside them (A 03:28, B 00:00)
+                for x0, x1, o, pp in ((a, min(b, -7.2), steel, 'steel'), (max(a, -7.2), b, stands, 'concrete-riser')):
+                    if x1 - x0 > .01:
+                        o.quad_to([W(x0, 0, 0), W(x1, 0, 0), W(x1, h, 0), W(x0, h, 0)], fwd, pp)
+            for m in ways:
+                steel.quad_to([W(m - t, 1.95, 0), W(m + t, 1.95, 0), W(m + t, h, 0), W(m - t, h, 0)], fwd, 'steel')
+            steel.beam(W(s['v0'], h + .75, .05), W(s['v1'], h + .75, .05), .05, .05, 'steel')
+            for k in range(14):
+                x = s['v0'] + (s['v1'] - s['v0']) * k / 13
+                steel.beam(W(x, h, .05), W(x, h + .75, .05), .04, .04, 'steel')
+        else:
+            q([(p0, base, pd), (p1, base, pd), (p1, h, pd), (p0, h, pd)], fwd, 'concrete-riser')
+        q([(p0, h, pd), (p1, h, pd), (a1, h, d), (a0, h, d)], (0, 1, 0), 'concrete-tread')
+        if frm and r + 1 < rows and frm[r + 1] > frm[r]:   # where a back row stops, the wall behind closes the step
+            pass
+        for m, n in climb.items():
+            if r >= n:
+                continue
+            paint = 'aisle-light' if sid == 'far' else 'aisle-tread'
+            q([(m - gap, h + .004, pd), (m + gap, h + .004, pd), (m + gap, h + .004, d), (m - gap, h + .004, d)], (0, 1, 0), paint)
+            q([(m - gap, base, pd - .004), (m + gap, base, pd - .004), (m + gap, h, pd - .004), (m - gap, h, pd - .004)], fwd, paint)
+            hh, half = ph + (h - ph) / 2, s['tread'] / 2
+            if r > 0 and not (L and r == L['after']):   # the half step
+                q([(m - gap, hh, pd - half), (m + gap, hh, pd - half), (m + gap, hh, pd), (m - gap, hh, pd)], (0, 1, 0), paint)
+                q([(m - gap, ph, pd - half), (m + gap, ph, pd - half), (m + gap, hh, pd - half), (m - gap, hh, pd - half)], fwd, paint)
+            if sid == 'far' and m < 0:   # S2's red and white stair: red risers, pale treads (A 03:31)
+                steel.quad_to([W(m - gap, base, pd - .008), W(m + gap, base, pd - .008), W(m + gap, h, pd - .008), W(m - gap, h, pd - .008)], fwd, 'steel')
+                if r > 0 and not (L and r == L['after']):
+                    steel.quad_to([W(m - gap, ph, pd - half - .008), W(m + gap, ph, pd - half - .008), W(m + gap, hh, pd - half - .008), W(m - gap, hh, pd - half - .008)], fwd, 'steel')
+        ph, pd = h, d
+    top, depth = ph, pd
+    if face == 'x0':
+        a = s['v1']   # E2's end by S1: the platform's side, stepped, and its rail
         prof = [(0, 0)]
-        ph = 0.0
+        pd = 0
         for r in range(rows):
-            h, d = row_height(s, r), row_depth(s, r)
-            prof += [(ph, d - s['tread'] if not (s.get('landing') and r == s['landing']['after']) else d - s['tread']), (h, d - s['tread'])]
-            ph = h
-        prof += [(top, depth), (0, depth)]
-        pts = [W(a, y, d) for (y, d) in prof]
-        # orient the end wall outward (toward `out` along a)
-        pts_use = pts if (out > 0) != (face in ('near',)) else pts[::-1]
-        if face == 'x0':
-            pts_use = pts[::-1] if out > 0 else pts
-        stands.poly(pts_use, 'stand-end')
-        steel.beam(W(a, 0.55, 0.0), W(a, top + 0.55, depth), 0.32, 0.5, 'steel')
-        steel.beam(W(a, top + 0.55, depth), W(a, top + 1.1, depth), 0.32, 0.32, 'steel')
-    if tunnel:  # the way in's two side walls under E2 (concrete), and its lintel band in steel
-        m = s['aisles'][0]
-        for sd in (-1, 1):
-            a = m + sd * tunnel
-            pts = [W(a, 0, 0), W(a, 0, depth), W(a, top, depth), W(a, row_height(s, 0), 0)]
-            stands.poly(pts if sd < 0 else pts[::-1], 'stand-end')
+            h, d = row_height(s, r), row_depth(s, r); prof += [(pd, h), (d, h)]; pd = d
+        prof += [(pd, 0)]
+        steel.quad_to([W(a, y, d) for d, y in prof], side(1), 'steel')
+        steel.quad_to([W(s['v0'], y, d) for d, y in [(0, 0), (0, row_height(s, 0)), (row_depth(s, 0), row_height(s, 0)), (row_depth(s, 0), 0)]], side(-1), 'steel')
+        for m in s.get('stairs', []):   # the pale stair among the seats (A 03:55)
+            for r in range(rows):
+                h, d1 = row_height(s, r), row_depth(s, r)
+                stands.quad_to([W(m - .5, h + .005, d1 - s['tread']), W(m + .5, h + .005, d1 - s['tread']), W(m + .5, h + .005, d1), W(m - .5, h + .005, d1)], (0, 1, 0), 'aisle-light')
+        return
+    # the ends: a red side down to the floor and a broad sloped red parapet that follows the slant
+    ts = [0]
+    c = s.get('cut')
+    if c:
+        ts.append((c['u'] - s['u1']) / c['k'])
+    ts.append(depth)
+    y_at = lambda t: 1.0 + (top + .62 - 1.0) * t / depth
+    for e, out in ((0, -1), (1, 1)):
+        w = .8 if sid == 'far' else (.95 if e else .5)
+        pts = ts if e else [0, depth]
+        for t0, t1 in zip(pts, pts[1:]):
+            a, b = bank_span(s, t0)[e], bank_span(s, t1)[e]
+            y0, y1 = y_at(t0), y_at(t1)
+            A = lambda x, y, t: W(x, y, t)
+            steel.quad_to([A(a, y0, t0), A(b, y1, t1), A(b + out * w, y1, t1), A(a + out * w, y0, t0)], (0, 1, 0), 'steel')           # the broad top
+            steel.quad_to([A(a + out * w, 0, t0), A(b + out * w, 0, t1), A(b + out * w, y1, t1), A(a + out * w, y0, t0)], side(out), 'steel')  # the outer side
+            steel.quad_to([A(a, max(0, y0 - 1.6), t0), A(b, max(0, y1 - 1.6), t1), A(b, y1, t1), A(a, y0, t0)], side(-out), 'steel')   # the side to the seats
+        a = bank_span(s, 0)[e]
+        steel.quad_to([W(a, 0, 0), W(a + out * w, 0, 0), W(a + out * w, y_at(0), 0), W(a, y_at(0), 0)], fwd, 'steel')
+        if sid == 'near' and e:   # the tube rail on E1's parapet (A 00:49, D 0:30)
+            b = bank_span(s, depth)[1]
+            steel.beam(W(a + .85, y_at(0) + .42, 0), W(b + .85, y_at(depth) + .42, depth), .05, .05, 'steel')
+            for k in range(8):
+                t = depth * k / 7; x = bank_span(s, t)[1] + .85
+                steel.beam(W(x, y_at(t), t), W(x, y_at(t) + .42, t), .04, .04, 'steel')
+
+
+def s2_front(steel, glass, fx, far):
+    """S2's low red wall with divided glass above, open at its two stairs; the red desk, stands and boxes before it
+    (A 01:37 foreground, A 03:29-03:33, C 12:30)"""
+    sc = FX['screenS2']; gap = HALL['aisle']; h0 = .62
+    edges = [sc['u0']] + [x for m in sorted(far['aisles']) for x in (m - gap, m + gap)] + [sc['u1']]
+    for i in range(0, len(edges), 2):
+        a, b = edges[i], edges[i + 1]
+        steel.box(a, b, 0, h0, sc['v'] - .1, sc['v'], 'steel', skip=('-y',))
+        n = max(1, int(round((b - a) / sc['panel'])))
+        for k in range(n + 1):
+            u = a + (b - a) * k / n
+            steel.box(u - .025, u + .025, h0, sc['h'], sc['v'] - .07, sc['v'] - .02, 'steel', skip=('-y',))
+        steel.box(a, b, sc['h'], sc['h'] + .05, sc['v'] - .08, sc['v'] - .01, 'steel')
+        glass.quad_to([(a, h0, sc['v'] - .045), (b, h0, sc['v'] - .045), (b, sc['h'], sc['v'] - .045), (a, sc['h'], sc['v'] - .045)], (0, 0, 1), 'glass')
+    d = FX['desk']   # the scorers' desk: a long red box with a taller one beside it (A 03:31)
+    steel.box(d['u0'], d['u1'], .06, d['h'], d['v0'], d['v1'], 'steel', skip=('-y',))
+    steel.box(d['u0'] - .06, d['u1'] + .06, d['h'], d['h'] + .05, d['v0'] - .02, d['v1'] + .06, 'steel')
+    steel.box(3.2, 3.75, 0, .97, -9.35, -8.85, 'steel', skip=('-y',))
+    # two benches' red frames stand behind the boards at either end; a black bin (A 03:33)
+    fx.cone(11.3, -9.0, 0, .62, .2, .25, 'fixture-dark', 12, (False, True))
+
+
+def s1_front(steel, glass, fx, near):
+    """S1's low board, the glass partition up its middle stair, and the players' corner by E1 (A 03:43-03:51, D 0:30)"""
+    b = FX['boardsS1']
+    fx.box(b['u0'], b['u1'], .02, b['h'], b['v'] - .02, b['v'] + .08, 'fixture-grey', skip=('-y',))
+    k = 0
+    while b['u0'] + k * 2.32 < b['u1']:   # its props
+        u = b['u0'] + .2 + k * 2.32
+        steel.beam((u, .02, b['v'] + .6), (u, b['h'] - .1, b['v'] + .1), .04, .04, 'steel'); k += 1
+    # red tube rail on the front row's foot (A 00:49)
+    for a, c in ((-13.9, -6.5), (-5.2, 2.15), (3.45, 11.1), (12.4, 13.6)):
+        steel.beam((a, 1.35, near['v0'] - .04), (c, 1.35, near['v0'] - .04), .055, .055, 'steel')
+        n = max(1, int((c - a) / 1.8))
+        for i in range(n + 1):
+            u = a + (c - a) * i / n
+            steel.beam((u, 0, near['v0'] - .04), (u, 1.35, near['v0'] - .04), .045, .045, 'steel')
+    up = -5.19   # the glass partition beside the middle stair (A 03:49-03:53)
+    v0, v1 = near['v0'] - .3, 18.3
+    y = lambda v: .66 + .455 * max(0, (v - near['v0']) / near['tread'])
+    glass.quad_to([(up, .3, v0), (up, y(v1), v1), (up, y(v1) + 2.0, v1), (up, 1.95, v0)], (-1, 0, 0), 'glass')
+    n = 6
+    for i in range(n + 1):
+        v = v0 + (v1 - v0) * i / n
+        lo, hi = .3 + (y(v1) - .3) * i / n, 1.95 + (y(v1) + 2.0 - 1.95) * i / n
+        fx.box(up - .02, up + .02, lo, hi, v - .02, v + .02, 'fixture-grey')
+    fx.beam((up, 1.95, v0), (up, y(v1) + 2.0, v1), .04, .04, 'fixture-grey')
+    # the players' way in at E1's corner: a doorway behind a white curtain, a dark board above it, the pale cloth that
+    # hangs from the parapet, red handrails, a white chair and the blue bin (A 03:41-03:43, D 0:30)
+    fx.box(E1 - .06, E1, 0, 2.55, 10.05, 11.6, 'fixture-dark', skip=('+u', '-y'))
+    for a, c in ((9.85, 10.2), (11.42, 11.75)):
+        for i in range(3):
+            w = (c - a) / 3
+            fx.box(E1 - .16 - .05 * (i % 2), E1 - .07, .05, 2.6, a + i * w, a + (i + 1) * w, 'curtain', skip=('+u', '-y'))
+    fx.box(E1 - .2, E1 - .06, 2.35, 2.75, 9.85, 11.75, 'curtain', skip=('+u',))
+    fx.box(E1 - .3, E1 - .2, 2.85, 4.35, 9.95, 11.5, 'fixture-dark')
+    cloth = [(13.95 + .26 * t + .5, .35 + 2.55 * (i / 6) ** 1.6, 11.2 + t) for i, t in enumerate([k * 1.1 for k in range(7)])]
+    for (u0, y0, v0_), (u1, y1, v1_) in zip(cloth, cloth[1:]):
+        fx.quad_to([(u0, y0, v0_), (u1, y1, v1_), (u1 + .1, y1 + 2.0, v1_), (u0 + .1, y0 + 1.35, v0_)], (1, 0, -.3), 'curtain')
+    for y0 in (.55, 1.0):
+        steel.beam((13.6, y0, 9.35), (13.6, y0, 10.85), .05, .05, 'steel')
+        steel.beam((13.6, y0, 9.35), (14.9, y0, 9.35), .05, .05, 'steel')
+    for u, v in ((13.6, 9.35), (13.6, 10.1), (14.25, 9.35), (14.9, 9.35)):
+        steel.beam((u, 0, v), (u, 1.0, v), .05, .05, 'steel')
+    fx.cone(12.9, 9.9, 0, .78, .24, .29, 'bin-blue', 14, (False, False)); fx.cone(12.9, 9.9, .78, 1.02, .31, .12, 'bin-blue', 14, (True, True))
+    chair(fx, 16.6, 9.75)
+
+
+def chair(fx, u, v):
+    """a white plastic garden chair with its back to E1 (D 0:30)"""
+    p = 'pad-white'
+    fx.box(u - .22, u + .2, .41, .45, v - .22, v + .22, p)
+    for du in (-.2, .17):
+        for dv in (-.2, .2):
+            fx.beam((u + du * 1.15, 0, v + dv * 1.15), (u + du, .42, v + dv), .045, .045, p)
+    for k in range(5):
+        dv = -.17 + k * .085
+        fx.beam((u + .2, .45, v + dv), (u + .3, .84, v + dv), .045, .02, p)
+    fx.beam((u + .305, .85, v - .22), (u + .305, .85, v + .22), .05, .06, p)
+    for s in (-1, 1):
+        fx.beam((u - .2, .62, v + s * .24), (u + .24, .64, v + s * .24), .05, .03, p)
+        fx.beam((u - .2, .42, v + s * .23), (u - .2, .62, v + s * .24), .04, .04, p)
 
 
 def baskets(steel, glass, fx):
-    """E1: the backboard off the end wall on a red post with arms and a diagonal brace (A 03:37-03:41).
-    E2: the backboard on a red frame hung from the roof steel and braced back to the boards (C 06:30, 12:30). INFERRED."""
+    """E1: off its column on red arms, the column's foot in a white pad (A 03:39-03:41). E2: off the frame's column on white
+    arms (A 01:37, 03:55, B 00:00), a red brace below (C 06:30). Traced separately, not mirrored."""
     bd = FX['board']
     for rim in FX['rims']:
         s = 1 if rim['u'] > 0 else -1
-        x = rim['u'] + s * 0.375             # the board's face
-        y0, y1 = bd['bottom'], bd['bottom'] + bd['h']
-        glass.quad((x, y0, -bd['w'] / 2), (x, y0, bd['w'] / 2), (x, y1, bd['w'] / 2), (x, y1, -bd['w'] / 2), 'glass')  # drawn double-sided
-        # the board's frame (fixture grey) and the rim's mount
-        for v in (-bd['w'] / 2, bd['w'] / 2):
-            fx.box(x - .03, x + .03, y0, y1, v - .03, v + .03, 'fixture-grey')
+        x = rim['u'] + s * .375
+        y0, y1, w = bd['bottom'], bd['bottom'] + bd['h'], bd['w'] / 2
+        glass.quad_to([(x, y0, -w), (x, y0, w), (x, y1, w), (x, y1, -w)], (-s, 0, 0), 'glass')
+        for v in (-w, w):
+            fx.box(x - .03, x + .03, y0, y1, v - .035, v + .035, 'pad-white')
         for y in (y0, y1):
-            fx.box(x - .03, x + .03, y - .03, y + .03, -bd['w'] / 2, bd['w'] / 2, 'fixture-grey')
+            fx.box(x - .03, x + .03, y - .035, y + .035, -w, w, 'pad-white')
+        fx.box(x - s * .02 - .04, x - s * .02 + .04, y0 - .06, y0 + .1, -w, w, 'bin-blue')   # the pad on the lower edge
+        fx.box(x - .03, x + .03, y1 + .2, y1 + .26, -.62, .62, 'pad-white')   # the light frame above it (A 03:55)
+        for v in (-.62, .62):
+            fx.box(x - .02, x + .02, y1, y1 + .24, v - .02, v + .02, 'pad-white')
         if rim['mount'] == 'wall':
-            post = E1 - 0.55
-            steel.box(post - .14, post + .14, 0, 4.7, -0.16, 0.16, 'steel', skip=('-y',))
-            for v in (-0.5, 0.5):
-                steel.beam((post, 3.1, v), (x + .05, 3.1, v), 0.08, 0.1, 'steel')
-                steel.beam((post, 4.55, v), (x + .05, 3.75, v), 0.08, 0.1, 'steel')
-            fx.box(post - 0.55, post - 0.15, 0, 2.0, -0.45, 0.45, 'fixture-grey')  # the post's padding
+            post = E1 - .3
+            fx.box(post - .32, post + .1, 0, 2.3, -.3, .3, 'pad-white', skip=('-y',))
+            fx.box(post - .26, post, 2.3, 2.75, -.2, .2, 'fixture-dark')
+            a = steel
         else:
-            top = roof_y(0) - 0.6
-            for v in (-0.55, 0.55):
-                steel.beam((x - .05, y1 + .2, v), (x - 1.9, top, v), 0.1, 0.12, 'steel')
-                steel.beam((x - .05, y0 + .1, v), (x - 1.9, top, v), 0.08, 0.1, 'steel')
-                steel.beam((x - .05, y0 + .1, v), (FX['boardsE2']['u'] - .3, 0.0, v * 2.2), 0.08, 0.1, 'steel')
-            steel.beam((x - 1.9, top, -0.55), (x - 1.9, top, 0.55), 0.1, 0.12, 'steel')
+            post = SH['frames'][2]['u0'] + .15
+            a = fx
+            for v in (-.5, .5):
+                steel.beam((post, 1.9, v * .3), (x - .1, y0 + .05, v), .07, .07, 'steel')
+        paint = 'steel' if a is steel else 'pad-white'
+        for v in (-.55, .55):
+            a.beam((post, 3.15, v * .4), (x + s * .04, 3.15, v), .08, .1, paint)
+            a.beam((post, 4.5, v * .4), (x + s * .04, 3.8, v), .08, .1, paint)
+            a.beam((post, 3.15, v * .4), (x + s * .04, 3.8, v), .05, .06, paint)
+        a.beam((x + s * .06, 3.15, -.55), (x + s * .06, 3.15, .55), .07, .07, paint)
+        a.beam((x + s * .06, 3.8, -.55), (x + s * .06, 3.8, .55), .07, .07, paint)
+        a.beam((x + s * 1.6, 3.15, -.42), (x + s * 1.6, 3.15, .42), .06, .06, paint)
+
+
+def hung(steel, fx):
+    """what hangs from the roof: bell lamps on rods, the loudspeakers (D 0:28, A 02:00, B 00:00)"""
+    L = FX['lamps']; y = L['y']
+    for u in L['u']:
+        for v in L['v']:
+            if v < -9 and (u < -11 or u > 9.5):
+                continue
+            fx.beam((u, y + .62, v), (u, roof_y(u) - .1, v), .03, .03, 'fixture-dark')
+            fx.cone(u, v, y + .36, y + .62, .1, .07, 'fixture-grey', 8, (False, True))
+            fx.cone(u, v, y, y + .36, .25, .1, 'fixture-grey', 12)
+    for u, v, t in ((.3, -5.9, .5), (-6.1, -.55, .3), (-9.2, 8.75, .2), (4.9, 8.75, -.2)):
+        yy = roof_y(u) - 1.95
+        fx.box(u - .28, u + .28, yy, yy + .75, v - .25, v + .25, 'fixture-dark')
+        fx.box(u - .02, u + .02, yy + .75, roof_y(u) - .2, v - .02, v + .02, 'fixture-dark', skip=('-y', '+y'))
+    for f in SH['frames'][1:]:   # speakers and a floodlight at the columns' heads (A 03:39, 03:55)
+        for u, s in ((f['u0'], 1), (f['u1'], -1)):
+            fx.box(u + s * .2 - .16, u + s * .2 + .16, 7.05, 7.5, f['v'] - .3, f['v'] + .3, 'fixture-dark')
+            fx.box(u + s * .2 - .14, u + s * .2 + .14, 6.2, 6.55, f['v'] - .2, f['v'] + .2, 'fixture-dark')
+
+
+def e1_wall(fx, steel, env):
+    """E1, the solid wall, thing by thing as A 03:37-03:43 passes it; no sponsor's mark, only the planes"""
+    c = (0, 0)
+    def w(v0, v1, y0, y1, d, paint, a=fx):
+        a.box(E1 - d, E1 - .001, y0, y1, v0, v1, paint, skip=('+u',))
+    w(-4.1, -1.4, 0, 2.75, .05, 'door-white'); w(-2.78, -2.72, 0, 2.75, .07, 'fixture-grey')
+    w(-4.2, -1.3, 2.75, 2.83, .09, 'pad-white')
+    w(-3.04, -1.76, 2.92, 3.0, .12, 'tube')
+    w(6.5, 8.8, 0, 2.5, .05, 'door-blue'); w(7.62, 7.68, 0, 2.5, .08, 'pad-white')
+    for a, b in ((6.7, 7.5), (7.8, 8.6)):
+        w(a, b, 1.02, 1.08, .14, 'pad-white')
+        for v in (a, b):
+            w(v - .03, v + .03, .92, 1.16, .15, 'pad-white')
+    w(7.1, 8.7, 2.67, 2.75, .12, 'tube')
+    w(6.25, 6.85, 2.3, 3.0, .42, 'fixture-dark')
+    w(1.3, 3.5, 2.7, 4.26, .04, 'fixture-dark')            # the dark panel over the red one
+    w(-6.6, 9.2, 2.7, 2.73, .06, 'fixture-grey')           # the conduit
+    b = FX['boardE1']                                      # E1's own board's box; its face is the skin's
+    fx.box(b['u'] - .16, E1, b['y'] - b['h'] / 2, b['y'] + b['h'] / 2, b['v'] - b['w'] / 2, b['v'] + b['w'] / 2, 'fixture-dark', skip=('+u',))
+    w(-3.6, -2.95, 3.2, 4.25, .03, 'notice'); w(-2.75, -1.85, 3.35, 4.2, .03, 'notice')
+    for v in (-5.92, -5.5):                                # the red ladder and the cabinet by the corner
+        steel.beam((E1 - .12, .05, v), (E1 - .12, 2.15, v), .05, .05, 'steel')
+    for k in range(6):
+        steel.beam((E1 - .12, .35 + k * .33, -5.92), (E1 - .12, .35 + k * .33, -5.5), .04, .04, 'steel')
+    steel.box(E1 - .4, E1, .1, 1.1, -6.45, -6.05, 'steel', skip=('+u',))
+    # the round fan and the shield-shaped nets on the columns by the banks (A 03:43, 03:55)
+    for u, v, s in ((E1 - .5, 9.3, -1), (SH['frames'][3]['u0'] + .3, 9.3, 1)):
+        for r0, r1 in ((.38, .42), (.2, .22)):
+            n = 18
+            for k in range(n):
+                a0, a1 = 2 * math.pi * k / n, 2 * math.pi * (k + 1) / n
+                P = lambda r, t: (u, 5.35 + r * math.sin(t), v + r * math.cos(t))
+                fx.quad_to([P(r0, a0), P(r1, a0), P(r1, a1), P(r0, a1)], (s, 0, 0), 'pad-white')
+        for k in range(6):
+            t = math.pi * k / 6
+            fx.beam((u, 5.35 - .4 * math.sin(t), v - .4 * math.cos(t)), (u, 5.35 + .4 * math.sin(t), v + .4 * math.cos(t)), .012, .02, 'pad-white')
+        fx.box(u - .1, u + .1, 5.25, 5.45, v - .1, v + .1, 'fixture-dark')
+    # the oblique wall (A 03:35): a pale notice high on the ribs, a small red one below, two rows of boards at its foot
+    P = lambda t: (C0[0] + (C1[0] - C0[0]) * t, C0[1] + (C1[1] - C0[1]) * t)
+    fx.wall(P(.335), P(.467), 5.05, 7.85, 'notice', c, .05)
+    fx.wall(P(.27), P(.335), 5.05, 7.85, 'pad-white', c, .05)
+    fx.wall(P(.335), P(.467), 5.05, 5.3, 'corridor-floor', c, .06)
+    steel.wall(P(.37), P(.48), 3.3, 4.0, 'steel', c, .05)
+    fx.wall(P(.03), P(.2), 3.5, 4.3, 'notice', c, .05)
+    for y in (.08, .52):
+        fx.wall(P(.03), P(.235), y, y + .4, 'pad-white', c, .3); fx.wall(P(.025), P(.24), y - .05, y, 'fixture-dark', c, .29)
 
 
 def exterior(ext, bill):
-    """A 00:14-00:18 (the +v flank and the E2 gable: pale lower wall, green sloped skirt, green ribbed upper wall with
-    the row of small high windows, the low roof), A 00:08 (a long flank with large advertising panels: assigned to the −v flank behind S2,
-    UNKNOWN). The E1 elevation and the roof plan are not in any reference: neutral provisional geometry."""
-    o = 0.25
-    gx0, gx1 = G, E1 + o
-    # the gable outline (both ends): pale wall, skirt, upper wall, roof
-    prof = [(-VO, 0), (VO, 0), (VO, PALE), (VU, SKIRT), (VU, UPPER), (0, RIDGE + .25), (-VU, UPPER), (-VU, SKIRT), (-VO, PALE)]
-    # E2 gable faces -u (toward the street) with its white lower face and the door zone (A 00:14-00:17)
-    ext.poly([(gx0, y, v) for (v, y) in prof][::-1], 'gable-white')
-    ext.poly([(gx1, y, v) for (v, y) in prof], 'pale-render')
-    for sgn in (-1, 1):
-        v = sgn * VO
-        # the pale lower wall (A 00:16-00:18)
-        if sgn > 0:
-            ext.quad((gx1, 0, v), (gx0, 0, v), (gx0, PALE, v), (gx1, PALE, v), 'pale-render')
-        else:
-            ext.quad((gx0, 0, v), (gx1, 0, v), (gx1, PALE, v), (gx0, PALE, v), 'pale-render')
-        # the green sloped skirt, overhanging the pale wall a little
-        vo, vi = sgn * (VO + 0.45), sgn * VU
-        if sgn > 0:
-            ext.quad((gx1, PALE - 0.2, vo), (gx0 - .3, PALE - 0.2, vo), (gx0 - .3, SKIRT, vi), (gx1, SKIRT, vi), 'green-roof-ext')
-            ext.quad((gx0 - .3, PALE - .2, vo), (gx1, PALE - .2, vo), (gx1, PALE, sgn * VO), (gx0 - .3, PALE, sgn * VO), 'green-roof-ext')
-        else:
-            ext.quad((gx0 - .3, PALE - 0.2, vo), (gx1, PALE - 0.2, vo), (gx1, SKIRT, vi), (gx0 - .3, SKIRT, vi), 'green-roof-ext')
-            ext.quad((gx1, PALE - .2, vo), (gx0 - .3, PALE - .2, vo), (gx0 - .3, PALE, sgn * VO), (gx1, PALE, sgn * VO), 'green-roof-ext')
-        # the green ribbed upper wall with the row of small high windows (A 00:17)
-        vv = sgn * (VU + 0.02)
-        def uq(a0, a1, y0, y1, paint):
-            if sgn > 0:
-                ext.quad((a1, y0, vv), (a0, y0, vv), (a0, y1, vv), (a1, y1, vv), paint)
-            else:
-                ext.quad((a0, y0, vv), (a1, y0, vv), (a1, y1, vv), (a0, y1, vv), paint)
-        uq(gx0, gx1, SKIRT, CL0, 'green-rib-ext'); uq(gx0, gx1, CL1, UPPER, 'green-rib-ext')
-        n = 34
-        for i in range(n):
-            a0 = gx0 + (gx1 - gx0) * i / n; a1 = gx0 + (gx1 - gx0) * (i + 1) / n
-            uq(a0, a0 + 0.35, CL0, CL1, 'green-rib-ext'); uq(a0 + 0.35, a1, CL0, CL1, 'glass-dark')
-        # the roof: low-pitched green sheet to the ridge, a little over the walls
-        if sgn > 0:
-            ext.quad((gx1 + .2, UPPER, VU + .4), (gx0 - .2, UPPER, VU + .4), (gx0 - .2, RIDGE + .25, 0), (gx1 + .2, RIDGE + .25, 0), 'green-roof-ext')
-        else:
-            ext.quad((gx0 - .2, UPPER, -VU - .4), (gx1 + .2, UPPER, -VU - .4), (gx1 + .2, RIDGE + .25, 0), (gx0 - .2, RIDGE + .25, 0), 'green-roof-ext')
-    # the gable's door zone: red double doors under a blue sign (A 00:14), the sign's face left blank (no slogan, no brand)
-    for (v0, v1) in ((-3.6, -1.05), (1.05, 3.6)):  # the red panels either side of the open doorway (the doorway itself is the game's way in)
-        ext.quad((gx0 - .02, 0, v1), (gx0 - .02, 0, v0), (gx0 - .02, 2.75, v0), (gx0 - .02, 2.75, v1), 'door-red')
-    ext.box(gx0 - .5, gx0, 2.85, 3.75, -3.9, 3.9, 'sign-blue')
-    # the billboard over the entrance on its frame (A 00:15-00:17): frame in grey, face = skin picture at run time
-    bw, bh, by = 17.0, 6.2, 5.3
-    ext.box(gx0 - 1.3, gx0 - 1.1, by - 0.35, by - 0.15, -bw / 2 - .2, bw / 2 + .2, 'billboard-frame')
-    for v in (-bw / 2, -bw / 6, bw / 6, bw / 2):
-        ext.beam((gx0 - 1.2, by - 0.3, v), (gx0 - 0.05, by + bh * 0.6, v), 0.12, 0.12, 'billboard-frame')
-        ext.beam((gx0 - 1.2, by - 0.3, v), (gx0 - 0.05, by - 1.4, v), 0.1, 0.1, 'billboard-frame')
-    ext.box(gx0 - 1.32, gx0 - 1.18, by - 0.15, by + bh + .1, -bw / 2 - .1, bw / 2 + .1, 'billboard-frame', skip=('-u',))
-    bill.quad((gx0 - 1.33, by, bw / 2), (gx0 - 1.33, by, -bw / 2), (gx0 - 1.33, by + bh, -bw / 2), (gx0 - 1.33, by + bh, bw / 2), 'skin-billboard')
-    # the +v flank, behind S1 (A 00:15-00:18): red secondary doors and small poster frames along the pale wall
-    v = VO + 0.02
-    for u in (-14.0, 2.0, 12.0):
-        ext.quad((u + 1.0, 0, v), (u - 1.0, 0, v), (u - 1.0, 2.6, v), (u + 1.0, 2.6, v), 'door-red')
+    """The street front and the long flank are D 0:19-0:20 and A 00:14-00:18: a green ribbed top, a recessed row of small
+    panes, a pale lean-to roof stepping down to a green fascia and a beige wall in bays; the front's billboard on struts, a
+    blue sign over the recessed red doors. The river front is A 00:07-00:10: an obtuse corner with two tiers of boards on
+    both its faces. Unseen: E1's own outside (UNKNOWN, plain)."""
+    X = SH['lean']; WALL, FAS, TOP, EAVE, RID = X['wall'], X['fascia'], X['top'], X['eaves'], X['ridge']
+    q1, q2, q3 = OUT
+    U1 = E1 + .3
+    d0, d1 = (U1, C0[1] - .3), (C1[0] + .45, -VO2)
+    away = lambda a, b: ((a[0] + b[0]) / 2 * 3, (a[1] + b[1]) / 2 * 3)
+    ry = lambda u: EAVE + (RID - EAVE) * max(0, 1 - abs(u - RU) / ((U1 - RU) if u > RU else (RU - G)))
+    vi = VU + .35
+    # ---- the front on the street ----
+    f = lambda v0, v1, y0, y1, paint, off=0.0: ext.wall((G, v0), (G, v1), y0, y1, paint, (G - 9, v0), off)
+    dw = HALL['door'] / 2; r0, r1 = 9.3, 18.6
+    f(q2[1], r0, 0, WALL, 'gable-white'); f(r1, VO, 0, WALL, 'gable-white'); f(r0, r1, 3.25, WALL, 'gable-white')
+    ext.box(G + .02, G + .9, 0, 3.2, 14.2, r1 - .2, 'fixture-dark', skip=('-u',))   # the open bay under the sign (D 0:19)
+    f(r0, DV - dw, 0, 3.25, 'door-red'); f(DV + dw, 14.2, 0, 3.25, 'door-red'); f(r1 - .2, r1, 0, 3.25, 'door-red'); f(DV - dw, DV + dw, 2.4, 3.25, 'door-red')
+    for v in (DV + dw + .1, 13.0, 14.2, r1 - .1):
+        ext.box(G - .1, G, 0, 3.25, v - .07, v + .07, 'door-red', skip=('+u', '-y'))
+    for v in (r0, r1):
+        ext.box(G - .22, G, 0, 3.4, v - .16, v + .16, 'door-red', skip=('+u', '-y'))
+    for v in (12.4, 13.6):
+        ext.box(G - .06, G, 1.1, 1.3, v - .1, v + .1, 'fixture-dark', skip=('+u',))
+    ext.box(G - .32, G, 3.3, 4.55, r0 - .3, r1 + .2, 'sign-blue', skip=('+u',))
+    for a, b in ((6.75, 7.85), (8.0, 9.05)):
+        f(a, b, .05, 2.7, 'shutter', .03)
+    f(q2[1], vi, WALL, EAVE - 1.15, 'green-rib-ext'); f(q2[1], vi, EAVE - 1.15, EAVE, 'green-rib-ext', .06)
+    f(q2[1] + .5, 14.4, 8.35, 9.4, 'ad-ink', .08); f(14.4, 16.2, 8.35, 9.4, 'ad-light', .1); f(16.2, vi - .4, 8.35, 9.4, 'ad-slate', .08)
+    # the lean-to's end on the front: green cheek over the white wall
+    ext.quad_to([(G, WALL, vi), (G, WALL, VO), (G, FAS, VO), (G, TOP, vi)], (-1, 0, 0), 'green-rib-ext')
+    # the billboard on its struts over the doors, leaning a little off the wall, its catwalk and the long pale pipe (D 0:19)
+    b0, b1, y0, y1 = 7.0, 19.9, 5.05, 9.55
+    ext.box(G - 1.35, G - 1.2, y0 - .12, y1 + .12, b0 - .12, b1 + .12, 'billboard-frame')
+    bill.quad_to([(G - 1.37, y0, b0), (G - 1.37, y0, b1), (G - 1.37, y1, b1), (G - 1.37, y1, b0)], (-1, 0, 0), 'skin-billboard')
+    ext.box(G - 1.75, G, y0 - .3, y0 - .18, b0 - .3, b1 + .3, 'billboard-frame')
+    n = 8
+    for k in range(n + 1):
+        v = b0 + (b1 - b0) * k / n
+        ext.beam((G - 1.7, y0 - .2, v), (G - .02, y0 - 1.3, v), .07, .07, 'billboard-frame')
+        ext.beam((G - 1.72, y0 - .2, v), (G - 1.72, y0 + .75, v), .04, .04, 'billboard-frame')
+    ext.beam((G - 1.72, y0 + .75, b0 - .3), (G - 1.72, y0 + .75, b1 + .3), .04, .04, 'billboard-frame')
+    ext.beam((G - 1.5, .05, 21.9), (G - 1.3, 6.3, 20.2), .16, .16, 'gable-white')
+    ext.beam((G - .8, 3.2, q2[1] - .3), (G - .9, 10.6, q2[1] - .5), .2, .3, 'billboard-frame')   # the mast at its far end
+    # ---- the long flank behind S1 ----
+    g = lambda u0, u1, y0, y1, paint, off=0.0, v=VO: ext.wall((u0, v), (u1, v), y0, y1, paint, (u0, v + 9), off)
+    g(G, U1, 0, WALL, 'pale-render')
+    n = 8
+    for k in range(n + 1):
+        u = G + .15 + (U1 - G - .3) * k / n
+        ext.box(u - .16, u + .16, 0, WALL, VO, VO + .09, 'pilaster', skip=('-v', '-y'))
+        if k % 2:
+            ext.box(u + .2, u + .3, 0, FAS - .1, VO + .02, VO + .12, 'billboard-frame', skip=('-v', '-y'))
+    g(G, U1, WALL, FAS, 'green-rib-ext', .12)
+    ext.quad_to([(G - .15, FAS, VO + .14), (U1, FAS, VO + .14), (U1, TOP, vi), (G - .15, TOP, vi)], (0, 1, .3), 'roof-pale-ext')
+    s0, s1 = STRIP['s1']
+    g(G, U1, TOP, s0, 'green-rib-ext', 0, vi)
+    n = 30
+    for k in range(n):   # the row of small panes, pale and dark in turn, behind green posts
+        a, b = G + (U1 - G) * k / n, G + (U1 - G) * (k + 1) / n
+        g(a, a + .28, s0, s1, 'green-rib-ext', 0, vi); g(a + .28, b, s0, s1, 'pane-grey' if k % 3 == 1 else 'glass-dark', -.1, vi)
+    for a, b in ((G - .1, RU), (RU, U1)):   # the ribbed band above it bends at the ridge
+        ext.quad_to([(a, s1, vi + .12), (b, s1, vi + .12), (b, ry(b), vi + .12), (a, ry(a), vi + .12)], (0, 0, 1), 'green-rib-ext')
+        ext.quad_to([(a, s1, vi + .12), (b, s1, vi + .12), (b, s1, vi - .1), (a, s1, vi - .1)], (0, -1, 0), 'green-rib-ext')
+    g(-20.9, -14.7, 3.45, 4.75, 'ad-light', .1)   # a white board over four dark posters, then the red doors (D 0:19)
     for k in range(4):
-        u = -19.5 + k * 1.35
-        ext.box(u - 0.6, u + 0.6, 1.2, 3.0, VO, VO + 0.06, 'poster-frame', skip=('-v',))
-    # the -v flank, behind S2 (A 00:08, side UNKNOWN): the large advertising panels across the upper wall: frames only
-    for k in range(5):
-        u = -19 + k * 7.6
-        ext.box(u - 3.4, u + 3.4, 5.2, 7.4, -VO - 0.7, -VO - 0.5, 'billboard-frame')
+        g(-20.9 + k * 1.56, -20.9 + k * 1.56 + 1.48, 1.55, 3.4, 'poster-frame', .1)
+    for u in (-12.6, 12.4):
+        ext.box(u - .95, u + .95, 0, 2.7, VO, VO + .05, 'door-red', skip=('-v', '-y')); ext.box(u - .03, u + .03, 0, 2.7, VO, VO + .08, 'billboard-frame', skip=('-v', '-y'))
+    ext.box(-2.6, -1.2, 2.3, 3.1, VO, VO + .08, 'sign-blue', skip=('-v',))
+    # ---- the river side: two faces round an obtuse corner, two tiers of boards on both (A 00:07-00:10) ----
+    def river(a, b, cols, tiers=True):
+        L = math.hypot(b[0] - a[0], b[1] - a[1]); o = away(a, b)
+        ext.wall(a, b, 0, 4.3, 'pale-render', o); ext.wall(a, b, 4.3, (ry(a[0]), ry(b[0])), 'green-rib-ext', o)
+        P = lambda t: (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
+        if not tiers:
+            return
+        for k, (lo, hi) in enumerate(cols):
+            t0, t1 = k / len(cols) + .06 / L, (k + 1) / len(cols) - .06 / L
+            ext.wall(P(t0), P(t1), 4.5, 7.6, lo, o, .22); ext.wall(P(t0), P(t1), 7.68, 9.75, hi, o, .22)
+        ext.slab(P(0), P(1), 4.36, 4.46, .3, 'billboard-frame', o)
+        for k in range(5):   # shuttered bays in the wall below
+            ext.wall(P(.08 + k * .185), P(.08 + k * .185 + .1), 0, 2.7, 'shutter', o, .02)
+    river(q2, q3, [('ad-slate', 'ad-light'), ('ad-light', 'ad-light'), ('ad-light', 'ad-ink')])
+    river(q3, d1, [('ad-light', 'ad-ink'), ('ad-ink', 'ad-slate'), ('ad-slate', 'ad-light')])
+    river(d1, d0, [], False)
+    o = away(d1, d0)
+    P = lambda t: (d1[0] + (d0[0] - d1[0]) * t, d1[1] + (d0[1] - d1[1]) * t)
+    ext.wall(P(.04), P(.3), 5.2, 8.2, 'ad-light', o, .2); ext.wall(P(.31), P(.5), 5.4, 8.4, 'ad-slate', o, .2)
+    # ---- E1's outside: plain ----
+    ext.wall(d0, (U1, VO), 0, WALL, 'pale-render', (U1 + 9, 0)); ext.wall(d0, (U1, vi), WALL, EAVE, 'green-rib-ext', (U1 + 9, 0))
+    ext.quad_to([(U1, WALL, vi), (U1, WALL, VO), (U1, FAS, VO), (U1, TOP, vi)], (1, 0, 0), 'green-rib-ext')
+    # ---- the roof: two very low slopes, the ridge across the court ----
+    e = .2
+    ext.quad_to([(u, ry(u) + .03, v) for u, v in [(RU, vi + e), (G - e, vi + e), (q2[0] - e, q2[1]), (q3[0] - e, q3[1] - e), (RU, -VO2 - e)]], (0, 1, 0), 'green-roof-ext')
+    ext.quad_to([(u, ry(u) + .03, v) for u, v in [(RU, -VO2 - e), (d1[0], d1[1] - e), (d0[0] + e, d0[1]), (U1 + e, vi + e), (RU, vi + e)]], (0, 1, 0), 'green-roof-ext')
+    ext.box(G - .28, G - .05, EAVE - .02, EAVE + .1, q2[1] - .1, vi + .2, 'green-roof-ext')

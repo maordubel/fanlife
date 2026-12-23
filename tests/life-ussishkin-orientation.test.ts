@@ -52,18 +52,19 @@ describe('Ussishkin · which bank is on which hand from the entrance', () => {
     expect(src).not.toMatch(/group\.scale\.set\([^)]*-|scale\.[xz]\s*=\s*-/)
   })
 
-  it('the shipped building has its deep bank (S1, the only one as tall as its top row) at +v, so it lands on the right', async () => {
+  it('the shipped building has its deep bank (S1, one straight flight, a little taller) at +v, so it lands on the right', async () => {
     const buf = readFileSync('public/life/ussishkin/arena.glb'), loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder)
     const gltf = await new Promise<{scene: T.Group}>((ok, no) => loader.parse(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength), '', ok as never, no))
     const stands = gltf.scene.getObjectByName('stands') as T.Mesh
     expect(stands).toBeTruthy()
     gltf.scene.updateMatrixWorld(true)
     const pos = stands.geometry.getAttribute('position'), v = new T.Vector3(), topS2 = standTop(far), topS1 = standTop(near)
-    expect(topS1).toBeGreaterThan(topS2 + 0.5)
+    expect(topS1).toBeGreaterThan(topS2 + 0.2)
+    // S1's top row reaches the wall at +21 m; S2's stops short of it on the other side, with a cross-aisle half way up
     let high = 0, wrong = 0
     for (let i = 0; i < pos.count; i++) {
       v.fromBufferAttribute(pos, i).applyMatrix4(stands.matrixWorld)
-      if (v.y > topS2 + 0.3) { high++; if (v.z < 0) wrong++ }
+      if (v.y > topS2 + 0.2) { high++; if (v.z < 0) wrong++ }
     }
     expect(high).toBeGreaterThan(20); expect(wrong).toBe(0)
     // and through the renderer's turn: right of the door

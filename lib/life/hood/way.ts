@@ -10,7 +10,7 @@ import {inYard, schoolRoomAt} from './places/school'
 import {inStand} from './places/stand'
 import {inShop} from './places/shop'
 import {inVenue, venueRoomAt} from './places/venue'
-import {bowlToWorld, HALL_SHELL, HALL_STANDS, inHall} from './places/hall'
+import {bowlToWorld, HALL, HALL_SHELL, inHall} from './places/hall'
 import type {Way, WayRoom} from './steer'
 
 export function hoodWay(level: Level): Way {
@@ -28,9 +28,11 @@ export function hoodWay(level: Level): Way {
     for (let i = vp.rooms.length - 1; i >= 1; i--) { const a = vp.rooms[i - 1]!, edge = vp.dir > 0 ? a.z1 : a.z0, room = vp.rooms[i]!
       rooms.push({inside: (x, z) => venueRoomAt(vp, x, z) === room, door: {x: mx, z: edge}, out: {x: mx, z: edge - vp.dir * 1.0}, in: {x: mx, z: edge + vp.dir * 1.0}}) }
     rooms.push({inside: (x, z) => inVenue(vp, x, z), door: {x: vp.door.x, z: vp.door.z}, out: {x: vp.door.x, z: vp.door.z - vp.dir * 1.2}, in: {x: vp.door.x, z: vp.door.z + vp.dir * 1.0}}) }
-  if (h?.hall) { const hl = h.hall, foot = bowlToWorld(hl, HALL_STANDS[1]!.u1 + 0.7, 0), top = bowlToWorld(hl, HALL_SHELL.endE2 + 0.1, 0)
-    // from the court: up E2's aisle to the corridor; then out of the gable door
-    rooms.push({inside: (x, z) => inHall(hl, x, z) && z < top.z - 0.3, door: {x: top.x, z: top.z}, out: {x: top.x, z: top.z + 1.0}, in: {x: foot.x, z: foot.z}})
+  if (h?.hall) { const hl = h.hall, dv = HALL.doorV, W = (u: number, v: number) => { const p = bowlToWorld(hl, u, v); return {x: p.x, z: p.z} }
+    const gap = W(-15.4, 8.9), top = W(HALL_SHELL.endE2 + 0.1, dv)
+    // from the court: round E2's boards into the corner by the deep bank, under E2's seats to the corridor, then out of the door
+    rooms.push({inside: (x, z) => inHall(hl, x, z) && x < gap.x - 0.1 && z < W(-16.1, 0).z, door: gap, out: W(-15.6, 10.2), in: W(-14.6, 7.8)})
+    rooms.push({inside: (x, z) => inHall(hl, x, z) && z < top.z - 0.3, door: top, out: W(HALL_SHELL.endE2 - 0.9, dv), in: W(-15.8, dv - 0.3)})
     rooms.push({inside: (x, z) => inHall(hl, x, z), door: {x: hl.door.x, z: hl.frontZ}, out: {x: hl.door.x, z: hl.frontZ + 1.2}, in: {x: hl.door.x, z: hl.frontZ - 1.0}}) }
   if (h?.stand) { const st = h.stand; rooms.push({inside: (x, z) => inStand(st, x, z), door: {x: 0, z: st.wallZ + 2.2}}) }
   return {walk: HOOD.walk - 0.5, crossings: level.crossings, sideW: HOOD.sideW, rooms, blocks: level.blocks.filter(b => b.kind === 'kiosk')}
