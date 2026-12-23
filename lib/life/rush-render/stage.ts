@@ -12,7 +12,7 @@ import {crowdUp, heldShown, holdPose, showHeld, standSeen, surgeTick, SURGE0, ty
 import * as THREE from 'three'
 import {STAND_CAMERA} from '@/lib/life/hood/standRoute'
 import {attention} from '../hood/district/direction'
-import {wheels} from './wheels'
+import {BIKE, bikeScale, wheels} from './wheels'
 import {EffectComposer} from 'three/examples/jsm/postprocessing/EffectComposer.js'
 import {RenderPass} from 'three/examples/jsm/postprocessing/RenderPass.js'
 import {UnrealBloomPass} from 'three/examples/jsm/postprocessing/UnrealBloomPass.js'
@@ -1218,13 +1218,11 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   const body0 = level.hood ? heroBody(o.heroAge ?? spec.age) : {cast: child ? 'boy' as const : age0 < 19 ? 'teen' as const : 'father' as const, height: child ? 1.42 : 1.76, child}
   const hero = troupe ? troupe.make(body0.cast, {leadFallback:leadFallback(age0), top: skin.p, height: body0.height, child, scarf: scarfOf, pack: 'pack' in body0 ? body0.pack : true, rank: 0, hero: true, reduced}, heroStandIn) : heroStandIn()
   let bicycle: THREE.Group | undefined, scooter: THREE.Group | undefined
-  // riding (owner, 19.12.2026): the pedals' turn, the lean into a bend, and the height of his hips when he stands (measured
-  // now and then while he walks: the saddle brings them down to it)
+  // riding: the pedals' turn, the ground the wheels have rolled, the lean into a bend and how hard he pushes
   let trauma = 0, shookAt = 0
-  let crank = 0, lean = 0, lastHeading = 0, hipAt = 0, hipH = 0.92
-  const hipBox = new THREE.Box3()
-  const heroHip = () => hipH
-  const bikeSeat = () => { const k = heroAgeNow() < 13 ? .78 : 1, drop = Math.max(0, hipH - .84 * k); return {crank, barY: 1.0 * k + drop, barZ: .34 * k, barW: .25 * k} }
+  let crank = 0, rolled = 0, lean = 0, lastHeading = 0, push = 0, rode = 0
+  const bikeSize = () => bikeScale(heroBody(heroAgeNow()).height)
+  const onBike = () => ({crank, size: bikeSize(), push})
   let heroCast = body0.cast
   if (!heroCar) scene.add(hero)
   // the near crowd as people: whoever comes within a few steps gets a body of his own (the troupe draws the nearest it can afford)
@@ -1982,7 +1980,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
           showHeld(hero, (hero.userData as FigureData).J?.wristR, heldShown(view.hood?.hold, hp))
           if (hp === 'celebrate') pose(hero, {speed: 0, celebrate: true, scarfUp: scarfOn || !!heldShown(view.hood?.hold, hp), joy: 1}, t, dt)
           else if (hp === 'raise') pose(hero, {speed: 0, scarfUp: true, joy: 1}, t, dt)
-          else pose(hero, {cycle: sim.ride === 'bike' ? bikeSeat() : null, speed: sim.ride ? 0 : sim.stagger > 0 ? 1 : sp, effort: sim.sprinting ? 0.7 : tired ? 0.7 : 0, panting: tired, stumble: sim.stagger > 0.5, lean: sim.ride === 'bike' ? 0.19 : sim.sprinting ? 0.1 : 0, lookY: gy, gaze: gy !== 0, lookDown: gy !== 0 && child && gd < 7 ? -0.18 : 0, mood: gy !== 0 ? 'smile' : 'warm', gesture: kicked ? 'kick' : null}, t, dt)
+          else pose(hero, {cycle: sim.ride === 'bike' ? onBike() : null, speed: sim.ride ? 0 : sim.stagger > 0 ? 1 : sp, effort: sim.sprinting ? 0.7 : tired ? 0.7 : 0, panting: tired, stumble: sim.stagger > 0.5, lean: sim.ride === 'bike' ? 0 : sim.sprinting ? 0.1 : 0, lookY: gy, gaze: gy !== 0, lookDown: gy !== 0 && child && gd < 7 ? -0.18 : 0, mood: gy !== 0 ? 'smile' : 'warm', gesture: kicked ? 'kick' : null}, t, dt)
         }
       }
       else pose(hero, {speed: sim.stagger > 0 ? 1 : sp, effort: sim.sprinting ? 0.9 : tired ? 0.7 : Math.min(sp / 9, 0.5), panting: tired, stumble: sim.stagger > 0.5, lean: sim.sprinting ? 0.1 : 0, carry: carrying, crouch: level.place === 'yard' && !sim.sprinting ? 0.55 : 0}, t, dt)
@@ -2470,13 +2468,16 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     troupe?.update(cam.position, talkDir ? talkFace?.fig ?? null : null, portraitQA ? undefined : {reach: lensReach(cam.near), minRank: view.film ? 2 : 1}, cam)
     if (bicycle) bicycle.visible=false
     hero.rotation.z = 0
-    // the crank turns with the ground the wheels cover (a town bike's gear: about 5.3 m a turn of the pedals)
-    if (sim.ride === 'bike') crank = (crank + dt * sim.speed / 5.3 * Math.PI * 2) % (Math.PI * 2)
+    // the pedals turn with the ground the wheels cover; slowing down he lets the bike roll, his feet level, and pedals again
+    // when he wants to go on. He pushes hardest as he sets off
+    if (sim.ride) { const up = dt > 0 ? (sim.speed - rode) / dt : 0; rode = sim.speed; rolled += dt * sim.speed
+      push += (Math.max(0, Math.min(1, up / 3)) - push) * Math.min(1, dt * 4)
+      if (sim.ride === 'bike') { const rolls = up < -1.2 || sim.speed < 0.15, a = ((crank % Math.PI) + Math.PI) % Math.PI
+        crank = rolls ? crank + (a < Math.PI / 2 ? -a : Math.PI - a) * Math.min(1, dt * 5) : (crank - dt * sim.speed / BIKE.gear * Math.PI * 2) % (Math.PI * 2) } }
     pets?.update({x: sim.x, z: sim.z, view: viewYaw()}, dt, sim.t)
     streetLife?.update(sim.t, {x: cam.position.x, z: cam.position.z})
     { let dh = sim.heading - lastHeading; dh = Math.atan2(Math.sin(dh), Math.cos(dh)); lastHeading = sim.heading
       const want = sim.ride && dt > 0 ? Math.max(-0.32, Math.min(0.32, -(dh / dt) * sim.speed * 0.06)) : 0; lean += (want - lean) * Math.min(1, dt * 6) }
-    if (!sim.ride && hero.visible && t - hipAt > 3 && sp < 0.2) { hipAt = t; hipBox.setFromObject(hero); const H = hipBox.max.y - hipBox.min.y; if (H > 0.8 && H < 2.3) hipH = H * 0.5 }
     if (scooter) scooter.visible=false
     if (sim.ride && hero.visible && !famDriving && !busRide && !view.film && !view.arena && !talkDir && !view.ending) {
       const vehicle = sim.ride==='bike' ? (bicycle ??= wheels(false, skin.p)) : (scooter ??= wheels(true, skin.p))
@@ -2484,10 +2485,10 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       vehicle.visible=true
       vehicle.position.copy(hero.position); vehicle.position.y = stood.get(hero)?.y ?? 0
       vehicle.rotation.y=hero.rotation.y; vehicle.rotation.z = 0
-      vehicle.scale.setScalar(heroAgeNow() < 13 ? .78 : 1)
-      // sat on the saddle: the hips come down to it (a standing body's hips are higher than a bike's seat), and the bike
-      // leans into a turn the way a rider's weight takes it
-      if (sim.ride === 'bike') { const k = heroAgeNow() < 13 ? .78 : 1; hero.position.y = (stood.get(hero)?.y ?? 0) - Math.max(0, heroHip() - .84 * k); vehicle.rotation.z = lean * .6; hero.rotation.z = lean }
+      vehicle.scale.setScalar(sim.ride === 'bike' ? bikeSize() : heroAgeNow() < 13 ? .78 : 1)
+      ;(vehicle.userData.turn as ((c: number, d: number) => void) | undefined)?.(crank, rolled / vehicle.scale.x)
+      // he sits on it by himself (human.ts rideBike); the two lean into a turn as one, the way a rider's weight takes it
+      if (sim.ride === 'bike') { hero.position.y = vehicle.position.y; vehicle.rotation.z = lean; hero.rotation.z = lean }
       if(sim.ride==='scooter') hero.position.y=(stood.get(hero)?.y ?? 0)+.15
     }
     if (famDriving || busRide) { hero.visible = false; hands.visible = false }

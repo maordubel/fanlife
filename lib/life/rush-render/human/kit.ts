@@ -105,15 +105,32 @@ function loadClips(): Promise<ClipSet> {
   return p
 }
 
+/** the same for the player's captured steps: a real foot rolls, heel then sole then toe, so the ground goes by at the pace of
+ *  whichever part of either foot is down (its ankle or its ball, each against its own lowest) */
+function strideRolled(scene: THREE.Object3D, clip: THREE.AnimationClip): number {
+  const mixer = new THREE.AnimationMixer(scene), act = mixer.clipAction(clip); act.play()
+  const N = 60, parts = ['foot_l', 'ball_l', 'foot_r', 'ball_r'].map(n => scene.getObjectByName(n)), at: THREE.Vector3[][] = parts.map(() => [])
+  for (let i = 0; i <= N; i++) { act.time = clip.duration * Math.min(0.9999, i / N); mixer.update(0); scene.updateMatrixWorld(true); parts.forEach((p, k) => { if (p) at[k]!.push(p.getWorldPosition(new THREE.Vector3())) }) }
+  mixer.stopAllAction(); mixer.uncacheRoot(scene)
+  const pace: number[] = []
+  for (const pts of at) { const low = Math.min(...pts.map(p => p.y)); for (let i = 0; i < pts.length - 1; i++) if (pts[i]!.y < low + 0.012 && pts[i + 1]!.y < low + 0.012) pace.push(pts[i]!.z - pts[i + 1]!.z) }
+  // (the middle one: a heel just landing and a toe just leaving are not yet, or no longer, still)
+  pace.sort((a, b) => a - b)
+  return pace.length > 4 && pace[pace.length >> 1]! > 0 ? pace[pace.length >> 1]! * N : 1.9
+}
+
 /** the Universal Animation Library's walks, jog and everyday actions (Quaternius, CC0), retargeted onto LIFE's skeleton
  *  (`scripts/life/assets/ual-retarget.mjs`): never waited for. They join the clip set when they arrive, and a body that
  *  asked for one walks LIFE's own stride until then. */
 export const UAL_GAITS = ['ual_walk', 'ual_walk_formal', 'ual_jog'] as const
+/** the player's own steps, captured from real people (CMU; `scripts/life/assets/cmu-retarget.mjs`) */
+export const CMU_GAITS = ['cmu_stride', 'cmu_run'] as const
+const GAITS: readonly string[] = [...UAL_GAITS, ...CMU_GAITS]
 function loadUal(cs: ClipSet): Promise<void> {
   if (typeof window === 'undefined') return Promise.resolve()
-  return loader().loadAsync(ASSET_BASE + 'clips/ual.glb').then(g => {
-    for (const a of g.animations) { cs.clips.set(a.name, a); if ((UAL_GAITS as readonly string[]).includes(a.name)) cs.gaits.set(a.name, {len: strideOf(g.scene, a), dur: a.duration}) }
-  }).catch(() => { /* a body walks its own stride */ })
+  return Promise.all(['clips/cmu.glb', 'clips/ual.glb'].map(f => loader().loadAsync(ASSET_BASE + f).then(g => {
+    for (const a of g.animations) { cs.clips.set(a.name, a); if (GAITS.includes(a.name)) cs.gaits.set(a.name, {len: (CMU_GAITS as readonly string[]).includes(a.name) ? strideRolled(g.scene, a) : strideOf(g.scene, a), dur: a.duration}) }
+  }).catch(() => { /* a body walks its own stride */ }))).then(() => undefined)
 }
 
 /** skin that is alive at dusk, eyes that are wet, teeth that are not black: once per character, shared by every clone */
