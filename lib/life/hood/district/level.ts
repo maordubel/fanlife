@@ -17,7 +17,7 @@ import {streetTrees, trunkSolids} from './streetTrees'
 import {nearestOpen, openGround, standSpot} from '@/lib/life/rush/sim'
 import {streetSeats} from './streetSeats'
 import {cutStreets, settleRoom, streetBands, type Settled} from './settle'
-import {lane, type Capsule, type Car, type Level, type Rect, type Walker} from '@/lib/life/rush/level'
+import {lane, type Capsule, type Car, type Level, type Rect, type Stander, type Walker} from '@/lib/life/rush/level'
 import {look, rng} from '@/lib/life/rush/level'
 import {inPoly, type District, type DRoom, type RoomId} from './build'
 
