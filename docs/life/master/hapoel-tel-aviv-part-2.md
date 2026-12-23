@@ -7936,6 +7936,9 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.drawer.thing.pennant`: “a faded pennant”
 - `story.act.drawer.thing.photo`: “a creased photo”
 - `story.act.drawer.thing.stub`: “a ticket stub”
+- `story.act.gate-flare.cut.1`: “He checks everyone”
+- `story.act.gate-flare.cut.2`: “One flare”
+- `story.act.gate-flare.cut.3`: “Where does it go?”
 - `story.act.gate-flare.detail`: “The steward searches everybody. Touch a place on yourself, swipe sideways to turn, then press Hide. In the search, hold your breath while his hands are on you.”
 - `story.act.gate-flare.how`: “Pick where it goes. Then hold your breath while they search you.”
 - `story.act.gate-flare.story.caught`: “Found at the gate. You heard the match from the back of a van.”
@@ -8040,7 +8043,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.chant.goal.rest`: “Louder…”
 - `story.act3d.chant.hint`: “You set the time. Your first tap starts the song.”
 - `story.act3d.do.banner-crew`: “Raise it over the whole end”
-- `story.act3d.do.first-touch`: “Draw the shot. Beat the keeper”
+- `story.act3d.do.first-touch`: “Draw the pass in front of his run”
 - `story.act3d.do.four-journeys`: “Run. Catch the bus before it goes”
 - `story.act3d.do.gate-flare`: “Get one flare past the gate”
 - `story.act3d.do.last-bus`: “Run. Catch the bus before it goes”

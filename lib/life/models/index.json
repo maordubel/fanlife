@@ -740,6 +740,34 @@
    ]
   },
   {
+   "id": "assets/clips/cmu",
+   "kind": "movement",
+   "tags": [
+    "animation",
+    "clips",
+    "walk",
+    "run",
+    "cheer",
+    "sit",
+    "talk"
+   ],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/assets/clips/cmu.glb",
+   "phone": null,
+   "far": null,
+   "kb": 29,
+   "phoneKb": null,
+   "tris": 0,
+   "farTris": null,
+   "draws": 0,
+   "size": null,
+   "source": "public/life/assets/manifest.json",
+   "usedIn": []
+  },
+  {
    "id": "assets/clips/ual",
    "kind": "movement",
    "tags": [

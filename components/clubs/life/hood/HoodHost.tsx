@@ -28,7 +28,7 @@ import {advance, choose, feelOf, nodeOf, talkScript, type TalkChoice, type TalkS
 import {AIM, THREE_FLAG, ballAim, ballYours, hoodAmbient, stepAmbient, type AmbState} from '@/lib/life/hood/ambient'
 import {bagOf} from '@/lib/life/hood/bag'
 import {hudTarget, metresTo, ringProgress, routeTo} from '@/lib/life/hood/district'
-import {gpuHurt, noteGpuHurt} from '@/lib/life/rush-render/look/sharp'
+import {forgetGpuHurt, gpuHurt, noteGpuHurt} from '@/lib/life/rush-render/look/sharp'
 import {lightStreet} from '@/lib/life/rush-render/look/diet'
 import {bootPrefs, pickQuality} from '@/lib/life/hood/bootPrefs'
 import {boxReport, openBox, RAN_BEATS, ranKey, ranReport, readBox, sendBox} from '@/lib/life/hood/blackbox'
@@ -897,7 +897,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   useEffect(() => {
     const c = canvasRef.current
     if (!c) return
-    const lost = (e: Event) => { e.preventDefault(); boxRef.current?.step('context lost', {hidden: document.hidden}); noteGpuHurt(); if (!document.hidden && performance.now() - shownAt.current > 3000) fell(storeRef.current, tabRef.current); persist(true); if (shellRef.current.screen === 'playing') go({t: 'open', to: 'pause'}); showBanner('minor', w('hood.gl.lost')) }
+    const lost = (e: Event) => { e.preventDefault(); boxRef.current?.step('context lost', {hidden: document.hidden}); /* a phone takes the picture from every page it puts aside: only one that falls under his eyes says it was too much */ if (!document.hidden && performance.now() - shownAt.current > 3000) { noteGpuHurt(); fell(storeRef.current, tabRef.current) } persist(true); if (shellRef.current.screen === 'playing') go({t: 'open', to: 'pause'}); showBanner('minor', w('hood.gl.lost')) }
     const back = () => showBanner('minor', w('hood.gl.back'))
     c.addEventListener('webglcontextlost', lost); c.addEventListener('webglcontextrestored', back)
     return () => { c.removeEventListener('webglcontextlost', lost); c.removeEventListener('webglcontextrestored', back) }
@@ -1815,7 +1815,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       window.clearTimeout(timers.current.voice); setVoice({id: ++bannerId.current, text}); timers.current.voice = window.setTimeout(() => setVoice(null), OPEN.voiceMs)
     }
   }, [club.id, loadSave, go, w])
-  const changeSettings = useCallback((next: HoodSettings) => { const s = chose(storeRef.current, settings, next); setSettings(s); writeSettings(storeRef.current, s) }, [settings])
+  const changeSettings = useCallback((next: HoodSettings) => { const s = chose(storeRef.current, settings, next); if (next.quality !== settings.quality && next.quality === 'high') forgetGpuHurt(); setSettings(s); writeSettings(storeRef.current, s) }, [settings])
   const changeHud = useCallback((p: HudPrefs) => { setHudPrefs(p); hudPrefsRef.current = p; writeHud(storeRef.current, p); hud.acts.current?.style.setProperty('--lg-scrim', scrimPct(scrimNow(clockRef.current, p.glass, underRef.current))) }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   /* start: storage, preferences, the first screen */

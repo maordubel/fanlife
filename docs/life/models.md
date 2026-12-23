@@ -2,7 +2,7 @@
 
 Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look here before making a model.** Code asks the same list through `lib/life/models/index.ts` (`findModels({tag, kind, year, town, club})`).
 
-292 models. 83 of them are named by no file of the game's code: the first place to look for something new.
+293 models. 84 of them are named by no file of the game's code: the first place to look for something new.
 
 ## People
 
@@ -64,6 +64,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | model | words | years | where | triangles | phone KB | size w·h·d (m) | already used in |
 |---|---|---|---|---|---|---|---|
 | `assets/clips/clips` | animation, clips, walk, run, cheer, sit, talk | any | every club | 0 | 1191 |  | kit |
+| `assets/clips/cmu` | animation, clips, walk, run, cheer, sit, talk | any | every club | 0 | 29 |  | **not named in code** |
 | `assets/clips/ual` | animation, clips, walk, run, cheer, sit, talk | any | every club | 0 | 413 |  | **not named in code** |
 
 ## Vehicles
