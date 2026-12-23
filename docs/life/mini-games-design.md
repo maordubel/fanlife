@@ -1,0 +1,35 @@
+# LIFE · the mini-games, one card each
+
+What each game is, why it is played this way, and where its picture comes from. Written 23.12.2026 with the owner's twenty reference images beside it: the glass almost empty, the camera at his shoulder, one small meter in the world, one line from a friend.
+
+## What the evidence says, and what we did with it
+
+| Finding | Source | What it became |
+|---|---|---|
+| Medium to high feedback on every action beat both none and extreme (N = 3,018) | Kao 2020, doi 10.1016/j.entcom.2020.100359 | every touch answers with a sound, a buzz and a movement; nothing shakes without a hit |
+| Matched haptics make play feel better | University of Waterloo haptic experience lab, 2021 | a buzz on the pull, the save, the door, the steward's hand |
+| Less on-glass furniture, more immersion for players who know the game | eprints.whiterose.ac.uk/130581 | no panels. The crowd, the cloth and the stack are the meters |
+| What he must react to reads best inside the world | yorku.ca/mack/ieee_gem2015.html | arrows on the road, chalk on the wall, rings on his body |
+| About half of phone use is one-handed and three quarters is thumb | uxmatters.com, Hoober 2013 (1,333 observations) | the big button under the right thumb, 48 px and up, nothing vital at the top |
+| People play for fun and to unwind; 55% on a phone | ESA 2025 (24,216 players) | no clock without a story reason, a miss is a scene, one round is one to two minutes |
+| Quick-time prompts are disliked when failure is only "again" | design criticism of the genre | failure is always a picture of its own: he takes the ball, the cloth goes crooked, the van door shuts |
+
+Nobody outside the studio has played these yet. The numbers above are other people's studies; the proof for ours is the owner's round and, after opening, the drop-off per game.
+
+## The cards
+
+| Game | The hand | The camera | The meter in the world | 3D or 2D | Why it is fun |
+|---|---|---|---|---|---|
+| The run to the bus (`run.ts`) | hold to sprint, let go to breathe, tap to jump, one tap to go back for the friend | low behind him, pulls wide as he speeds | his breath round the button; the bus itself | 3D | speed, and one human choice in the middle |
+| Football in the yard (`kick.ts`) | draw the ball's way; dive when it is his turn | behind the ball, the goal open | balls left; the keeper's body | 3D, the line drawn flat on the glass | the ball goes exactly where the finger went |
+| The crates (`carry.ts`) | lean against the lean | over his shoulder, close | the stack | 3D | a heavy thing that nearly falls |
+| The banner (`rope.ts`) | swipe down when the crew pulls | rises with the cloth | the cloth over the end | 3D | many hands, one beat |
+| Leading the end (`chant.ts`) | tap the three parts of the crowd back in order | from the pitch, facing them | the crowd on its feet | 3D | hundreds answer one finger |
+| The flare at the gate (`frisk.ts`) | touch a place on yourself; hold your breath in the search | in front of him, then at the steward's side | the breath round the button; his shaking arms | 3D | choosing, then waiting to be found out |
+| The wall (`SprayWall`) | hold and move to paint | square to the wall | the paint | **2D on a 3D wall**: a drawing needs a flat sheet and a line without lag | it is his own drawing, and it stays |
+| Royal Rumble at the café (`RumbleGame`) | pick a man, pick a card | over the table | the slate on the wall | **2D**: names, years and numbers must be read, and it is the game he knows from FAN LIFE | knowledge against a friend |
+| Hand games (coins, stickers, the drawer, the radio) | drag, turn, open | his own hands | the thing in the hand | **2D** until wave 4 | small, quick, close |
+
+## The sets
+
+Built in Blender in this repository (`scripts/life/blender/games`), light baked in, one draw call each: the end, the gate, the yard, the drum, the flag, the flare, and the crowd in three ages. Everything else comes from the index (`docs/life/models.md`).

@@ -46,7 +46,7 @@ export function useActFlow(o: {reduced?: boolean; onGo?: () => void} = {}) {
   return {phase, paused, setPaused, countT, start, finish, retry: start}
 }
 
-export type ShellOutcome = {tier: Tier; stat: {key: string; vars: Record<string, string>} | null; story: string; progress: number}
+export type ShellOutcome = {tier: Tier; stat: {key: string; vars: Record<string, string>} | null; story: string; progress: number; /** nothing earned at all (found at the gate) */ none?: boolean}
 
 export function ActShell({beforeStart,w, act, stage, flow, hud, cue, onCommand, band, streak = 0, outcome, canRetry, reduced = false, aspect, playfield, tapLabel, onTap, onRetry, onContinue, onLeave, hint, controls = [], onControl}: {
   /** the act's own controls (U35, U36): labels already in words, held or tapped, with a fill when they carry a value */
@@ -88,7 +88,7 @@ export function ActShell({beforeStart,w, act, stage, flow, hud, cue, onCommand, 
     window.addEventListener('keydown',key,true)
     return ()=>window.removeEventListener('keydown',key,true)
   },[flow.paused,flow.setPaused])
-  const stars = outcome ? starsOf(outcome.tier) : 0
+  const stars = outcome && !outcome.none ? starsOf(outcome.tier) : 0
   // the room he is in, behind the playfield (a club's own picture, or none: the set is then drawn in its colours)
   const style = {'--act-aspect': String(aspect), ...(stage?.plate ? {'--location': `url('${stage.plate}')`} : {})} as CSSProperties
   return (
@@ -190,18 +190,18 @@ function Hud({w, hud, streak, reduced, where}: {w: W; hud: ShellHud; streak: num
   )
 }
 
-const PlayIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor" /></svg>
-const HandIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5c0 3.6-2.4 6.5-6 6.5-2.6 0-4-1.2-5.3-3.2L4.4 14a1.5 1.5 0 0 1 2.5-1.6L9 15" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
-const CloseIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" /></svg>
-const StarIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 6.1 6.6.7-5 4.5 1.4 6.6L12 17.2l-5.8 3.3 1.4-6.6-5-4.5 6.6-.7z" fill="currentColor" /></svg>
-const RetryIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-const ArrowIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-const PinIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" /><circle cx="12" cy="10" r="2.3" fill="currentColor" /></svg>
+export const PlayIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor" /></svg>
+export const HandIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5c0 3.6-2.4 6.5-6 6.5-2.6 0-4-1.2-5.3-3.2L4.4 14a1.5 1.5 0 0 1 2.5-1.6L9 15" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+export const CloseIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" /></svg>
+export const StarIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 6.1 6.6.7-5 4.5 1.4 6.6L12 17.2l-5.8 3.3 1.4-6.6-5-4.5 6.6-.7z" fill="currentColor" /></svg>
+export const RetryIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+export const ArrowIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+export const PinIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" /><circle cx="12" cy="10" r="2.3" fill="currentColor" /></svg>
 const StoryIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5z M15 4v4h4 M8 12h8M8 16h6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" /></svg>
 
 
 /** Print the player's result locally. No account data, upload or automatic sharing. */
-function Moment({w, act, plate, title, stars, verdict, stat}: {w: W; act: string; plate: string | null; title: string; stars: number; verdict: string; stat: string}) {
+export function Moment({w, act, plate, title, stars, verdict, stat, className}: {className?: string; w: W; act: string; plate: string | null; title: string; stars: number; verdict: string; stat: string}) {
   const [label, setLabel] = useState(() => w('story.act.shell.save'))
   async function save(button: HTMLButtonElement) {
     if (label === w('story.act.shell.saving')) return
@@ -267,6 +267,6 @@ function Moment({w, act, plate, title, stars, verdict, stat}: {w: W; act: string
       setLabel(w('story.act.shell.saved'))
     } catch { setLabel(w('story.act.shell.save-again')) }
   }
-  return <button type="button" className={css.moment} data-life="save-story" onClick={e => void save(e.currentTarget)}>{label} ↓</button>
+  return <button type="button" className={className ?? css.moment} data-life="save-story" onClick={e => void save(e.currentTarget)}>{label} ↓</button>
 }
 

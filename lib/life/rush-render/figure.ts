@@ -368,7 +368,7 @@ export type Pose = {
   /** what the face feels; a gesture of the arms and the body, eased in and out; where a pointing arm goes (yaw, relative to the body) */
   mood?: Mood; gesture?: Gesture | null; gestureYaw?: number
   /** the lips while a line is spoken (0 … 1); a bend toward somebody smaller (0 … 1); sitting; riding on somebody's shoulders; eyes held on somebody */
-  speak?: number; bend?: number; sit?: boolean; ride?: boolean; gaze?: boolean
+  speak?: number; /** he is in an act: nothing idle in his hands */ busy?: boolean; bend?: number; sit?: boolean; ride?: boolean; gaze?: boolean
   /** on a bicycle (the skinned people only): the crank's turn (radians, left foot), and the bar's height and reach in metres of his own frame */
   cycle?: {crank: number; barY: number; barZ: number; barW: number} | null
   /** the skinned people only (`human/`): where the right and the left hand should arrive, in the world; down on one knee to a child (0 … 1) */

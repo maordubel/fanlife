@@ -6,6 +6,7 @@
 import type {ActId} from '../story/script/types'
 import {CARRY_DEF} from './carry'
 import {CHANT_DEF} from './chant'
+import {FRISK_DEF, GATE_FLARE} from './frisk'
 import {KICK_DEF} from './kick'
 import {ROPE_DEF} from './rope'
 import {RUN_DEF} from './run'
@@ -21,6 +22,7 @@ const DEFS: Readonly<Record<string, Act3dDef>> = {
   'last-bus': RUN_DEF as unknown as Act3dDef, 'four-journeys': RUN_DEF as unknown as Act3dDef,
   'banner-crew': ROPE_DEF as unknown as Act3dDef,
   'terrace-echo': CHANT_DEF as unknown as Act3dDef,
+  [GATE_FLARE]: FRISK_DEF as unknown as Act3dDef,
 }
 export const IN_WORLD: readonly ActId[] = Object.keys(DEFS) as ActId[]
 export const isInWorld = (id: string): id is ActId => id in DEFS
@@ -56,17 +58,25 @@ export function frameOf(s: Act3dState, anchor: Anchor, o: {aspect: number; still
 
 /* ─────────── where an act is played ─────────── */
 
+/**
+ * The acts of the end are played at the end: a terrace of its own (built in Blender, `rush-render/acts/set.ts`), out
+ * past the city where nothing else stands. The picture is cut there and back, as a film cuts.
+ */
+export const TERRACE_AT: Anchor = {x: 900, z: 0, yaw: 0}
+export const setOf = (kind: Kind): Anchor | null => (kind === 'chant' || kind === 'rope' || kind === 'frisk' ? TERRACE_AT : null)
+
+
 /** a stretch of a way he can walk, in the world */
 export type Way = {ax: number; az: number; bx: number; bz: number}
 /** what an act needs open in the district: metres in front, half the lane, the lens's room behind him, and how far off it may be staged */
 const LANE: Record<Kind, {need: number; half: number; back: number; reach: number}> = {
   kick: {need: 11, half: 2.6, back: 4.5, reach: 60}, carry: {need: 22, half: 2, back: 4.5, reach: 60}, run: {need: 82, half: 2.4, back: 4.5, reach: 160},
-  rope: {need: 6, half: 2, back: 4, reach: 40}, chant: {need: 9, half: 2, back: 4, reach: 40}, spray: {need: 4, half: 1.6, back: 2.5, reach: 40},
+  rope: {need: 6, half: 2, back: 4, reach: 40}, chant: {need: 9, half: 2, back: 4, reach: 40}, spray: {need: 4, half: 1.6, back: 2.5, reach: 40}, frisk: {need: 9, half: 2, back: 4, reach: 40},
 }
 /** the street as the anchor needs it (`HOOD` + the crossings of this hood) */
 export type StreetShape = {half: number; walk: number; gateZ: number; top: number; crossings: readonly number[]; sideW: number; /** what stands in the street (the bus, the kiosk): the act and its lens keep clear of them */ blocks?: readonly {x0: number; x1: number; z0: number; z1: number}[]}
 /** metres an act needs: the wall acts look at the houses across from a spot in the road; the runs need the length of the pavement */
-const NEED: Record<Kind, number> = {kick: 12, carry: 22, run: 84, rope: 6, chant: 9, spray: 4}
+const NEED: Record<Kind, number> = {kick: 12, carry: 22, run: 84, rope: 6, chant: 9, spray: 4, frisk: 9}
 
 /**
  * Where the act's local frame goes. The wall acts (kick, rope, chant) stand in the road facing the nearer row of houses,
@@ -120,12 +130,18 @@ export function anchorInCity(kind: Kind, at: {x: number; z: number}, open: (x: n
   marks.sort((a, b) => a.d - b.d)
   // the nearest mark with the whole way open; failing one, the longest way there is, a near one before a far one
   let best = {x: at.x, z: at.z, yaw: streetYaw ?? 0, score: -Infinity}
+  // a run is run along a street: a mark on a way before any open square (it went through a building site's pillars, 23.12.2026)
+  if (kind === 'run' || kind === 'carry') marks.sort((a, b) => Number(a.yaws.length > 2) - Number(b.yaws.length > 2) || a.d - b.d)
   for (const m of marks) for (const yaw of m.yaws) {
     const n = clear(m.x, m.z, yaw); if (n >= need) return {x: m.x, z: m.z, yaw}
     const score = n - m.d * 0.15; if (score > best.score) best = {x: m.x, z: m.z, yaw, score}
   }
   return {x: best.x, z: best.z, yaw: best.yaw}
 }
+
+/** the ground an act and its lens need to themselves, in its own metres (a parked car stood between him and the goal) */
+const STAGE: Record<Kind, {u: number; v0: number; v1: number}> = {kick: {u: 4.6, v0: -6, v1: 11.5}, carry: {u: 3.2, v0: -7, v1: 25}, run: {u: 5.4, v0: -7, v1: 80}, rope: {u: 4, v0: -6, v1: 7}, chant: {u: 4, v0: -6, v1: 10}, spray: {u: 3, v0: -5, v1: 4}, frisk: {u: 4, v0: -6, v1: 10}}
+export const onStage = (kind: Kind, p: {u: number; v: number}): boolean => { const g = STAGE[kind]; return Math.abs(p.u) < g.u && p.v > g.v0 && p.v < g.v1 }
 
 /** a local point in the world (the renderer and the host use the same turn: +v along the yaw, +u to the glass's right) */
 export const toWorld = (a: Anchor, p: {u: number; v: number}): {x: number; z: number} => ({x: a.x + Math.sin(a.yaw) * p.v - Math.cos(a.yaw) * p.u, z: a.z + Math.cos(a.yaw) * p.v + Math.sin(a.yaw) * p.u})

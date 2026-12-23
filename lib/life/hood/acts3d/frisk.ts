@@ -1,0 +1,232 @@
+/**
+ * LIFE · the acts in the street — THE GATE (gate-flare; owner, 23.12.2026: he has to get a flare into the end, picks where
+ * on his body it goes, is seen hiding it, and is searched). A grown man's round only (`FLARE_AGE`), fully dressed, and
+ * played for the laugh and the held breath, never as advice.
+ *
+ * The place decides, always the same way (the owner's rule): under the foot, down the front or down the back of his
+ * trousers, and he is in. Anywhere else the steward's hands find it, he is led away, and the match goes on without him.
+ * The search is where he plays: the hands come close, he holds his breath as they touch him, and a man who stays calm
+ * walks in like he owns the place (three stars). Nerves never get him caught and never save him: only the place does.
+ */
+import type {ActCue} from '../acts/acts'
+import type {ActId} from '../story/script/types'
+import {burst, capped, clamp, lerp, resultOf, seeded, type Act3dDef, type Act3dState, type ActCall, type ArenaActor, type ArenaCam, type L3, type Stars, type Touch3} from './types'
+
+/** the act's id: played only in the world (it has no card version, so it is not in the script's `ACTS`) */
+export const GATE_FLARE = 'gate-flare' as unknown as ActId
+
+export const SPOTS = ['sleeve', 'chest', 'belt', 'groin', 'pocket', 'sock', 'sole', 'neck', 'back', 'seat'] as const
+export type Spot = (typeof SPOTS)[number]
+/** the three the search never reaches */
+export const SAFE: readonly Spot[] = ['sole', 'groin', 'seat']
+/** nobody under this is asked, and the act does not open for him */
+export const FLARE_AGE = 18
+type Place = {/** to his right, up, and in front of him, metres */ r: number; y: number; f: number; /** seen from behind */ rear?: boolean}
+export const PLACE: Readonly<Record<Spot, Place>> = {
+  sleeve: {r: -0.27, y: 1.14, f: 0.05}, chest: {r: 0.1, y: 1.34, f: 0.15}, belt: {r: -0.04, y: 1.05, f: 0.16}, groin: {r: 0, y: 0.86, f: 0.15}, pocket: {r: 0.16, y: 0.9, f: 0.1},
+  sock: {r: 0.13, y: 0.24, f: 0.1}, sole: {r: -0.1, y: 0.05, f: 0.12},
+  neck: {r: 0, y: 1.5, f: -0.13, rear: true}, back: {r: 0, y: 1.22, f: -0.17, rear: true}, seat: {r: 0.05, y: 0.88, f: -0.17, rear: true},
+}
+export type FriskPhase = 'pick' | 'hide' | 'walk' | 'search' | 'pass' | 'end' | 'caught' | 'led'
+export type FriskS = Act3dState & {kind: 'frisk'; phase: FriskPhase; pt: number; pick: Spot | null; rear: boolean; order: Spot[]; i: number; found: boolean
+  hold: boolean; breath: number; gasp: number; nerve: number; call: ActCall | null; from: {x: number; y: number} | null; tried: Spot[]}
+
+export const FRISK = {hideS: 2.1, walkS: 2.4, patS: 0.95, lastS: 1.3, passS: 2.6, endS: 4.4, caughtS: 2.4, ledS: 4.2, mark: 4.3, steward: 5.15, gateV: 6.6, calm: 0.5, drain: 0.62, fill: 0.85, van: {u: 5.6, v: 1.6}} as const
+/** the gate stands behind the end: the same place, this far back (one act, two sets, and the picture is cut between them) */
+export const GATE_V = -80
+/** his step in the end, when he is in */
+export const IN_END = {u: 0, y: 2.2, v: 4.6 + 3 * 0.8 + 0.4} as const
+
+export function friskStart(o: {level: number; act: FriskS['act']; seed: number}): FriskS {
+  // he always starts at the arms; the rest of the search is a little different every night
+  const r = seeded(o.seed + 11), rest = (['neck', 'chest', 'back', 'belt', 'pocket'] as Spot[]).map(k => ({k, n: r()})).sort((a, b) => a.n - b.n).map(x => x.k)
+  return {act: o.act, kind: 'frisk', t: 0, done: false, lv: o.level, limit: 0, assist: false, fx: [], seed: o.seed, phase: 'pick', pt: 0, pick: null, rear: false, order: ['sleeve', ...rest, 'sock'], i: 0, found: false,
+    hold: false, breath: 1, gasp: 0, nerve: 0.2, call: null, from: null, tried: []}
+}
+const go = (s: FriskS, p: FriskPhase) => { s.phase = p; s.pt = 0 }
+const pat = (s: Pick<FriskS, 'lv'>) => FRISK.patS * (1 - 0.08 * s.lv)
+/** the hands are on him now (0 away … 1 on him), while he is searched */
+export const touching = (s: Pick<FriskS, 'phase' | 'pt' | 'lv' | 'i' | 'order'>): number => { if (s.phase !== 'search' || s.i >= s.order.length) return 0; const k = s.pt / pat(s); return clamp(1 - Math.abs(k - 0.58) / 0.3) }
+
+export function friskStep(s: FriskS, dt: number): ActCue[] {
+  if (s.done) return []
+  const ev: ActCue[] = []; s.t += dt; s.pt += dt
+  switch (s.phase) {
+    case 'pick': break
+    case 'hide': if (s.pt >= FRISK.hideS) { go(s, 'walk'); ev.push('tick') } break
+    case 'walk': if (s.pt >= FRISK.walkS) go(s, 'search'); break
+    case 'search': {
+      const near = touching(s) > 0.35
+      if (s.hold && s.gasp <= 0) { s.breath = Math.max(0, s.breath - FRISK.drain * dt); if (s.breath <= 0) { s.gasp = 0.9; s.nerve = clamp(s.nerve + 0.14); ev.push('bounce') } } else s.breath = Math.min(1, s.breath + FRISK.fill * dt)
+      s.gasp = Math.max(0, s.gasp - dt)
+      s.nerve = clamp(s.nerve + (near ? (s.hold && s.gasp <= 0 ? -0.16 : 0.32) : -0.03) * dt)
+      if (s.i >= s.order.length) { if (s.pt >= FRISK.lastS) { go(s, 'pass'); s.call = {key: 'story.act3d.call.in', at: s.t, good: true}; ev.push('clap', 'objective') } break }
+      const was = s.pt - dt, hit = pat(s) * 0.58
+      if (was < hit && s.pt >= hit) { ev.push('tick'); if (s.order[s.i] === s.pick) { s.found = true; s.call = {key: 'story.act3d.call.caught', at: s.t + 0.5, good: false}; go(s, 'caught'); ev.push('bounce', 'objective'); break } }
+      if (s.pt >= pat(s)) { s.i++; s.pt = 0 }
+      break }
+    case 'pass': if (s.pt >= FRISK.passS) { go(s, 'end'); ev.push('crowd-roar') } break
+    case 'end': if (s.pt > 0.9 && s.pt - dt <= 0.9) { ev.push('crowd-roar', 'objective'); burst(s, 'spark', {u: 0.25, y: IN_END.y + 2.2, v: IN_END.v - 0.1 - GATE_V}, 26) } if (s.pt >= FRISK.endS) s.done = true; break
+    case 'caught': if (s.pt >= FRISK.caughtS) go(s, 'led'); break
+    // from outside he hears it start
+    case 'led': if (s.pt > 1.6 && s.pt - dt <= 1.6) ev.push('crowd-roar'); if (s.pt >= FRISK.ledS) s.done = true; break
+  }
+  return ev
+}
+
+/** he tries a place: his hand goes there, his mate has something to say about it, nothing is decided */
+export function friskPick(s: FriskS, k: Spot): ActCue[] { if (s.phase !== 'pick') return []; s.pick = k; s.rear = !!PLACE[k].rear; if (!s.tried.includes(k)) s.tried.push(k); s.pt = 0; return ['tick'] }
+export function friskTurn(s: FriskS): ActCue[] { if (s.phase !== 'pick') return []; s.rear = !s.rear; s.pick = null; return ['tick'] }
+/** the place is chosen: it goes in */
+export function friskHide(s: FriskS): ActCue[] { if (s.phase !== 'pick' || !s.pick) return []; go(s, 'hide'); return ['clap'] }
+export function friskHold(s: FriskS, on: boolean): ActCue[] { s.hold = on && s.phase === 'search'; return on ? ['tick'] : [] }
+/** the next place in the row, for the keyboard and for "play with buttons" */
+export function friskNext(s: FriskS, d: 1 | -1 = 1): ActCue[] { const i = s.pick ? SPOTS.indexOf(s.pick) : d > 0 ? -1 : 0; return friskPick(s, SPOTS[(i + d + SPOTS.length) % SPOTS.length]!) }
+export const seen = (s: Pick<FriskS, 'rear'>): Spot[] => SPOTS.filter(k => !!PLACE[k].rear === s.rear)
+
+/** which place a finger is on: the glass point laid on the plane he stands in */
+export function spotAt(s: Pick<FriskS, 'rear'>, p: {u: number; y: number}): Spot | null {
+  const best = seen(s).map(k => { const q = atBody(HERE, s.rear ? 0 : Math.PI, PLACE[k]); return {k, d: Math.hypot(q.u - p.u, q.y - p.y)} }).sort((a, b) => a.d - b.d)[0]!
+  return best.d < 0.17 ? best.k : null
+}
+export function friskInput(s: FriskS, i: Touch3): ActCue[] {
+  if (s.done) return []
+  if (s.phase === 'search') return i.k === 'move' ? [] : friskHold(s, i.k === 'down')
+  if (s.phase !== 'pick') return []
+  if (i.k === 'down') { s.from = i.p; return [] }
+  if (i.k !== 'up' || !s.from) return []
+  const dx = i.p.x - s.from.x; s.from = null
+  if (Math.abs(dx) > 0.16) return friskTurn(s)
+  const k = i.aim ? spotAt(s, i.aim) : null
+  return k ? friskPick(s, k) : []
+}
+/** the tap way: his mate chooses for him, and he breathes when he should */
+export function friskTap(s: FriskS): ActCue[] {
+  s.assist = true
+  if (s.phase === 'pick') return s.pick && SAFE.includes(s.pick) ? friskHide(s) : friskPick(s, SAFE[s.seed % SAFE.length]!)
+  if (s.phase === 'search') { s.nerve = clamp(s.nerve - 0.1); return ['tick'] }
+  return []
+}
+
+export const calmNow = (s: Pick<FriskS, 'nerve'>): boolean => s.nerve < FRISK.calm
+export const friskStars = (s: FriskS): Stars => capped(s, (s.found || !s.pick || s.phase === 'pick' ? 0 : s.phase === 'end' ? (calmNow(s) ? 3 : 2) : 0) as Stars)
+
+/* ─── the picture ─── */
+/** where he picks: a few metres before the gate, its lamps behind him */
+const HERE = {u: 0, v: 0}
+function atBody(at: {u: number; v: number}, face: number, p: {r: number; y: number; f: number}): L3 { return {u: at.u + Math.cos(face) * p.r - Math.sin(face) * p.f, y: p.y, v: at.v + Math.sin(face) * p.r + Math.cos(face) * p.f} }
+const ease = (k: number) => { const x = clamp(k); return x * x * (3 - 2 * x) }
+const mix = (a: L3, b: L3, k: number): L3 => ({u: lerp(a.u, b.u, k), y: lerp(a.y, b.y, k), v: lerp(a.v, b.v, k)})
+/** the act's own numbers → the ground behind the end */
+const back = (p: L3): L3 => ({...p, v: p.v + GATE_V})
+
+type Body = {at: {u: number; v: number}; face: number}
+function body(s: FriskS): Body {
+  switch (s.phase) {
+    case 'pick': return {at: HERE, face: s.rear ? 0 : Math.PI}
+    case 'hide': return {at: HERE, face: PLACE[s.pick!].rear ? 0 : Math.PI}
+    case 'walk': return {at: {u: 0, v: FRISK.mark * ease(s.pt / FRISK.walkS)}, face: 0}
+    case 'pass': { const k = clamp((s.pt - 0.7) / (FRISK.passS - 0.7)); return {at: {u: 0, v: FRISK.mark + 4.2 * k}, face: 0} }
+    case 'led': { const k = clamp(s.pt / (FRISK.ledS * 0.95)); return {at: {u: (FRISK.van.u - 1.4) * k, v: lerp(FRISK.mark, FRISK.van.v, k)}, face: Math.atan2(-(FRISK.van.u - 1.4), FRISK.van.v - FRISK.mark)} }
+    default: return {at: {u: 0, v: FRISK.mark}, face: 0}
+  }
+}
+/** how far the hand is toward the place while he hides it: there, in, and a pat to be sure */
+const reachIn = (s: FriskS): number => { const t = s.pt; return t < 0.6 ? ease(t / 0.6) : t < 1.35 ? 1 : t < 1.75 ? 1 - 0.12 * Math.abs(Math.sin((t - 1.35) * 15)) : ease((FRISK.hideS - t) / 0.35) }
+const REST = {r: 0.24, y: 1.22, f: 0.36}
+
+export function flareOf(s: FriskS): {at: L3; lit: number; big?: boolean} | null {
+  const b = body(s)
+  if (s.phase === 'pick') { const k = s.pick ? ease(s.pt / 0.35) : 0, a = atBody(b.at, b.face, REST), p = s.pick ? atBody(b.at, b.face, PLACE[s.pick]) : a; return {at: back(mix(a, {...p, y: p.y + 0.04}, k * 0.86)), lit: 0} }
+  if (s.phase === 'hide') { if (s.pt > 1.2) return null; const q = atBody(b.at, b.face, PLACE[s.pick!]); return {at: back({...q, y: q.y + 0.1 * (1 - ease((s.pt - 0.6) / 0.6))}), lit: 0} }
+  if (s.phase === 'caught' || s.phase === 'led') { const h = stewardHand(s); return h ? {at: back({...h, y: h.y + 0.08}), lit: 0} : null }
+  if (s.phase === 'end') return {at: {u: 0.25, y: IN_END.y + 2.12 + 0.05 * Math.sin(s.t * 3), v: IN_END.v - 0.18}, lit: ease((s.pt - 0.9) / 0.5), big: true}
+  return null
+}
+function stewardHand(s: FriskS): L3 | null {
+  if (s.phase !== 'caught' && s.phase !== 'led') return null
+  const at = steward(s), p = atBody(HERE.u === 0 ? {u: 0, v: FRISK.mark} : HERE, 0, PLACE[s.pick!]), up = atBody(at.at, at.face, {r: 0.2, y: 1.78, f: 0.34})
+  return s.phase === 'caught' ? mix(p, up, ease((s.pt - 0.35) / 0.6)) : atBody(at.at, at.face, {r: 0.3, y: 1.1, f: 0.3})
+}
+/** the man at the gate: in front of him, or behind him for his back */
+function steward(s: FriskS): Body {
+  const front = {u: 0, v: FRISK.steward}, rear = {u: 0, v: 2 * FRISK.mark - FRISK.steward}
+  if (s.phase === 'search' || s.phase === 'caught') {
+    const k = s.order[Math.min(s.i, s.order.length - 1)]!, was = s.order[Math.max(0, s.i - 1)]!, to = s.i < s.order.length && PLACE[k].rear, from = s.i > 0 && PLACE[was].rear, m = s.phase === 'caught' ? 1 : ease(s.pt / (pat(s) * 0.45))
+    // round him, never through him
+    const a = lerp(from ? Math.PI : 0, to ? Math.PI : 0, m), R = FRISK.steward - FRISK.mark
+    return {at: {u: -Math.sin(a) * R, v: FRISK.mark + Math.cos(a) * R}, face: a + Math.PI}
+  }
+  if (s.phase === 'pass') { const k = ease(s.pt / 0.7); return {at: {u: -1.15 * k, v: FRISK.steward}, face: lerp(Math.PI, Math.PI * 1.25, k)} }
+  if (s.phase === 'led') { const h = body(s); return {at: {u: h.at.u - 0.62, v: h.at.v + 0.12}, face: h.face} }
+  return {at: s.phase === 'walk' ? front : rear.v < 0 ? rear : front, face: Math.PI}
+}
+
+export function friskHero(s: FriskS): ArenaActor {
+  if (s.phase === 'end') return {at: {...IN_END}, face: Math.PI, pose: {speed: 0, mood: 'laugh', joy: 1, reachR: {u: 0.25, y: IN_END.y + 2.02, v: IN_END.v - 0.18}, reachL: s.pt > 0.9 ? {u: -0.34, y: IN_END.y + 1.95, v: IN_END.v - 0.12} : null}}
+  const b = body(s), at = back({u: b.at.u, y: 0, v: b.at.v}), to = (p: {r: number; y: number; f: number}) => back(atBody(b.at, b.face, p))
+  const low = s.pick === 'sole' ? 0.9 : s.pick === 'sock' ? 0.8 : 0
+  switch (s.phase) {
+    case 'pick': { const k = s.pick ? ease(s.pt / 0.35) : 0; return {at, face: b.face, pose: {speed: 0, mood: s.pick ? 'smile' : 'warm', reachR: flareOf(s)!.at, lookDown: 0.25 * k, crouch: low * 0.55 * k}} }
+    case 'hide': { const k = reachIn(s), a = atBody(b.at, b.face, REST), p = atBody(b.at, b.face, PLACE[s.pick!]); return {at, face: b.face, pose: {speed: 0, mood: s.pt > 1.4 ? 'laugh' : 'neutral', effort: 0.4, lookDown: 0.5 * k, crouch: low * k, reachR: s.pt > 1.9 ? null : back(mix(a, p, k))}} }
+    case 'walk': return {at, face: b.face, pose: {speed: s.pt < FRISK.walkS * 0.95 ? 1.7 : 0, mood: 'neutral'}}
+    case 'search': case 'caught': { const up = s.phase === 'caught' ? 1 - ease((s.pt - 0.7) / 0.6) : ease(s.i === 0 ? s.pt / 0.35 : 1), shake = Math.sin(s.t * 31) * 0.012 * s.nerve
+      return {at, face: b.face, pose: {speed: 0, mood: s.phase === 'caught' ? 'surprised' : s.nerve > 0.6 ? 'worried' : 'neutral', panting: s.gasp > 0, reachR: up > 0.05 ? to({r: 0.3 + 0.36 * up, y: 1.0 + 0.4 * up + shake, f: 0.06}) : null, reachL: up > 0.05 ? to({r: -0.3 - 0.36 * up, y: 1.0 + 0.4 * up - shake, f: 0.06}) : null}} }
+    case 'pass': return {at, face: b.face, pose: {speed: s.pt > 0.7 ? 1.9 : 0, mood: 'smile', joy: 0.8}}
+    default: return {at, face: b.face, pose: {speed: 1.25, mood: 'worried', lookDown: 0.6, reachR: to({r: 0.06, y: 0.98, f: -0.16}), reachL: to({r: -0.06, y: 0.98, f: -0.16})}}
+  }
+}
+export function friskCast(s: FriskS): (ArenaActor & {who: string})[] {
+  if (s.phase === 'end') return [{who: 'mate', at: {u: -0.8, y: IN_END.y, v: IN_END.v}, face: Math.PI - 0.25, pose: {speed: 0, celebrate: s.pt > 0.9, joy: 1, mood: 'laugh'}}]
+  const w = steward(s), out: (ArenaActor & {who: string})[] = []
+  let pose: ArenaActor['pose'] = {speed: 0, mood: 'neutral'}
+  if (s.phase === 'search' && s.i < s.order.length) { const k = s.order[s.i]!, p = PLACE[k], on = ease(touching(s) * 1.4), away = atBody(w.at, w.face, {r: 0.2, y: 1.1, f: 0.3}), away2 = atBody(w.at, w.face, {r: -0.2, y: 1.1, f: 0.3}), m = Math.max(0.12, Math.abs(p.r))
+    pose = {speed: s.pt < pat(s) * 0.4 && s.i > 0 && PLACE[s.order[s.i - 1]!].rear !== p.rear ? 1.2 : 0, crouch: k === 'sock' ? 0.95 * on : k === 'pocket' ? 0.25 * on : 0, lookDown: 0.4, reachR: back(mix(away, atBody({u: 0, v: FRISK.mark}, 0, {...p, r: p.rear ? m : -m}), on)), reachL: back(mix(away2, atBody({u: 0, v: FRISK.mark}, 0, {...p, r: p.rear ? -m : m}), on))} }
+  // the three he never reaches: he looks at the shoes, or he looks away
+  else if (s.phase === 'search') pose = {speed: 0, lookDown: s.pick === 'sole' ? 0.9 : 0, mood: s.pick === 'sole' ? 'neutral' : 'worried'}
+  else if (s.phase === 'caught') pose = {speed: 0, mood: 'proud', reachR: back(stewardHand(s)!)}
+  else if (s.phase === 'pass') pose = {speed: 0, gesture: s.pt < 1.8 ? 'point' : null, mood: 'warm'}
+  else if (s.phase === 'led') pose = {speed: 1.25, reachR: back(atBody(body(s).at, body(s).face, {r: -0.18, y: 1.42, f: -0.06})), mood: 'neutral'}
+  out.push({who: 'steward', at: back({u: w.at.u, y: 0, v: w.at.v}), face: w.face, pose})
+  // his mate: at his shoulder while he chooses, through the gate first, and looking back
+  const m = s.phase === 'pick' || s.phase === 'hide' ? {at: {u: 0.98, v: 0.45}, face: Math.PI - 0.75} : {at: {u: 1.35, v: 8.2}, face: Math.PI}
+  out.push({who: 'mate', at: back({...m.at, y: 0}), face: m.face, pose: {speed: 0, mood: s.phase === 'caught' || s.phase === 'led' ? 'worried' : s.phase === 'hide' ? 'laugh' : 'smile', joy: 0.6}})
+  return out
+}
+export function friskCam(s: FriskS, aspect: number): ArenaCam {
+  const tall = aspect < 1, c = (at: L3, look: L3, fov: number, rate: number): ArenaCam => ({at: back(at), look: back(look), fov, rate})
+  const b = body(s)
+  switch (s.phase) {
+    case 'pick': return c({u: tall ? 0.12 : 0.4, y: 1.12, v: tall ? -2.95 : -3.2}, {u: tall ? 0.12 : 0.4, y: tall ? 0.76 : 0.86, v: 0}, tall ? 50 : 40, 6)
+    case 'hide': { const p = PLACE[s.pick!]; return c({u: tall ? 0.35 : 0.6, y: Math.max(0.5, p.y * 0.5 + 0.55), v: tall ? -2.7 : -2.9}, {u: 0.05, y: lerp(0.9, p.y, 0.2), v: 0}, tall ? 50 : 42, 4) }
+    case 'walk': return c({u: 0.75, y: 1.75, v: b.at.v - 2.7}, {u: 0, y: 1.25, v: b.at.v + 3}, tall ? 58 : 48, 4)
+    // from behind him while the hands are at his front, and round to his face when they go behind his back
+    case 'search': { const rear = s.i < s.order.length && PLACE[s.order[s.i]!].rear ? 1 : -1; return c({u: tall ? 2.6 : 2.4, y: 1.45, v: FRISK.mark + rear * (tall ? 1.5 : 1.3)}, {u: 0, y: 0.95, v: FRISK.mark - rear * 0.3}, tall ? 54 : 46, 3) }
+    case 'caught': return c({u: 1.75, y: 1.5, v: FRISK.mark - 1.1}, {u: 0, y: 1.3, v: FRISK.mark + (s.i < s.order.length && PLACE[s.order[s.i]!].rear ? -0.3 : 0.5)}, tall ? 50 : 42, 5)
+    case 'pass': return c({u: 0.9, y: 1.7, v: FRISK.mark - 2.9}, {u: 0, y: 1.35, v: FRISK.gateV + 2}, tall ? 56 : 48, 3)
+    case 'led': return c({u: 2.2, y: 1.7, v: -2.4}, {u: b.at.u * 0.7 + 0.5, y: 1.25, v: 4.5}, tall ? 60 : 50, 2.5)
+    default: return {at: {u: tall ? 0.35 : 1.1, y: IN_END.y + 1.1 + 0.35 * ease(s.pt / 3), v: IN_END.v - (tall ? 4.6 : 4.4) - 0.8 * ease(s.pt / 4)}, look: {u: 0, y: IN_END.y + 1.35, v: IN_END.v}, fov: tall ? 58 : 48, rate: 2}
+  }
+}
+
+export const FRISK_DEF: Act3dDef<FriskS> = {
+  kind: 'frisk',
+  start: o => friskStart({level: o.level, act: o.act, seed: o.seed}),
+  step: friskStep, input: friskInput, tap: friskTap, stars: friskStars,
+  result: s => { const st = friskStars(s); return s.phase === 'end' || s.found ? resultOf(st, {'act:gate-flare:in': s.found ? 'caught' : 'passed', 'act:gate-flare:where': s.pick!}) : resultOf(0, {}) },
+  words: s => ({goal: `story.act3d.frisk.goal.${s.phase === 'pick' ? 'pick' : s.phase === 'search' ? 'search' : 'wait'}`, hint: 'story.act3d.frisk.hint'}),
+  say: s => {
+    if (s.phase === 'pick') return s.pick ? {key: `story.act3d.frisk.say.${s.pick}`, who: 'mate'} : s.t < 4 ? {key: 'story.act3d.frisk.say.open', who: 'mate'} : null
+    if (s.phase === 'search') return s.i === 0 ? {key: 'story.act3d.frisk.say.arms', who: 'steward'} : s.i >= s.order.length ? {key: s.pick === 'sole' ? 'story.act3d.frisk.say.shoes' : 'story.act3d.frisk.say.go', who: 'steward'} : null
+    if (s.phase === 'caught') return s.pt > 0.6 ? {key: 'story.act3d.frisk.say.found', who: 'steward'} : null
+    return s.phase === 'end' && s.pt > 1.6 ? {key: 'story.act3d.frisk.say.in', who: 'mate'} : null
+  },
+  meter: s => (s.phase === 'pick' ? 0 : s.phase === 'hide' ? 0.12 : s.phase === 'walk' ? 0.25 : s.phase === 'search' ? 0.3 + 0.55 * (s.i / s.order.length) : s.found ? 0.6 : 1),
+  // the finger is read on the plane he stands in
+  plane: s => (s.phase === 'pick' ? {n: {u: 0, y: 0, v: 1}, d: GATE_V} : null),
+  score: s => Math.round((1 - s.nerve) * 100),
+  scene: s => ({k: 'frisk', set: s.phase === 'end' ? 'end' : 'gate', flare: flareOf(s), van: FRISK.van, roar: s.phase === 'end' ? ease((s.pt - 0.9) / 0.8) : 0}),
+  hero: friskHero, cast: friskCast, cam: friskCam,
+}
+/** the dots on his body, for the glass (none once it is in) */
+export const friskDots = (s: FriskS): {k: Spot; at: L3; on: boolean}[] => (s.phase !== 'pick' ? [] : seen(s).map(k => ({k, at: back(atBody(HERE, s.rear ? 0 : Math.PI, PLACE[k])), on: s.pick === k})))

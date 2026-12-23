@@ -777,7 +777,7 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   // his own way of standing (hood/streetWear.ts): only while nothing else has his body — no gesture, no line, no hand
   // somewhere, not seated, not riding, not kneeling — and only as much as he is standing still
   const talking = !!st.talk || (st.speak ?? 0) > 0.2
-  const idleK: IdleKind | undefined = (st.idle ?? h.o.idle) && !gest && !cheer && !st.wave && !st.carry && !st.ticket && !sit && !kneel && !st.reach && !st.reachL && !st.cycle && !talking ? (st.idle ?? h.o.idle)! : undefined
+  const idleK: IdleKind | undefined = (st.idle ?? h.o.idle) && !st.busy && !gest && !cheer && !st.wave && !st.carry && !st.ticket && !sit && !kneel && !st.reach && !st.reachL && !st.cycle && !talking ? (st.idle ?? h.o.idle)! : undefined
   const pace = h.o.pace ?? 1, phase0 = h.o.phase ?? (S.seed % 1)
   const tb = t * pace
   // what the arms say (the chest, arms, neck and head), over whatever the legs are doing

@@ -50,9 +50,9 @@ function RoundDialog({round:r,shelf,name,crest,reduced,back,colour,...journal}:J
   },[])
   return <dialog ref={ref} dir="ltr" data-life="club-break" className={css.game} aria-label={title(r.kind)} onCancel={e=>{e.preventDefault();back()}} onClick={e=>e.stopPropagation()} onKeyDown={e=>e.stopPropagation()}>
     <section className={css.inner} data-motion={!reduced} data-club={shelf.club} data-mode={r.kind} style={{'--club':colour??'var(--life-scene-brand-default)'} as React.CSSProperties}>
-      <header className={css.top}>{crest&&<img src={crest} alt=""/>}<div><small>{name}</small><h2>{title(r.kind)}</h2></div>
-        <button type="button" className="min-h-tap" aria-label={w('hood.break.close')} onClick={back}>×</button></header>
-      {r.kind==='rumble'?<Cafe club={shelf.club} {...journal}/>:
+      {r.kind!=='rumble'&&<header className={css.top}>{crest&&<img src={crest} alt=""/>}<div><small>{name}</small><h2>{title(r.kind)}</h2></div>
+        <button type="button" className="min-h-tap" aria-label={w('hood.break.close')} onClick={back}>×</button></header>}
+      {r.kind==='rumble'?<Cafe club={shelf.club} back={back} {...journal}/>:
       r.kind==='legends'?<Legends men={r.men} {...journal} back={back}/>:
       r.kind==='cow'?<Mystery round={r} back={back}/>:
       r.kind==='vote'?<Vote round={r} {...journal} back={back}/>:
@@ -227,7 +227,7 @@ function Legends({men,team,vote,save,back}:Journal&{men:Man[];back:()=>void}){
     </>}
   </>
 }
-function Cafe({club,paid,save,rival,record,year}:Journal&{club:string}){
+function Cafe({club,paid,save,rival,record,year,back}:Journal&{club:string;back:()=>void}){
   const frame=useRef<HTMLIFrameElement>(null)
   const [ticket]=useState(()=>crypto.getRandomValues(new Uint32Array(3)).join('-'))
   const [result,show]=useState(''),[said,say]=useState(()=>record?sayOf(record,'sit'):'')
@@ -248,9 +248,12 @@ function Cafe({club,paid,save,rival,record,year}:Journal&{club:string}){
     return ()=>window.removeEventListener('message',settle)
   },[ticket,club,paid])
   if(location.protocol==='file:')return <p>{w('hood.break.cafe.offline')} <a className="min-h-tap inline-flex items-center" href={'https://fanlife.dubelteam.com'+path} target="_blank" rel="noreferrer">{w('hood.break.cafe.open')}</a></p>
-  return <>{rival&&record&&<div className={css.slate} data-life="cafe-table">
-      <p className={css.tally} aria-label={w('hood.break.cafe.tally',{you:String(record.w),them:String(record.l),name:rival})}><span>{w('hood.break.cafe.you')}</span><b dir="ltr">{record.w}<i>:</i>{record.l}</b><span>{rival}</span></p>
-      <p className={css.word}>{w(said)}{played(record)>0&&record.us!==null&&<small>{w('hood.break.cafe.last',{score:record.us+'–'+record.them})}</small>}</p></div>}
-    <small role="status">{result||w(paid?'hood.break.cafe.paid':'hood.break.cafe.earn')}</small>
+  // one board over the table: who leads, what he has to say about it, and the way out
+  return <><header className={css.slate} data-life="cafe-table">
+      {rival&&record?<p className={css.tally} aria-label={w('hood.break.cafe.tally',{you:String(record.w),them:String(record.l),name:rival})}><span>{w('hood.break.cafe.you')}</span><b dir="ltr">{record.w}<i>:</i>{record.l}</b><span>{rival}</span></p>
+        :<h2>{title('rumble')}</h2>}
+      <button type="button" className="min-h-tap" aria-label={w('hood.break.close')} onClick={back}>×</button>
+      <p className={css.word}>{rival&&record?w(said):null}<small role="status">{result||w(paid?'hood.break.cafe.paid':'hood.break.cafe.earn')}{rival&&record&&played(record)>0&&record.us!==null?' · '+w('hood.break.cafe.last',{score:record.us+'–'+record.them}):''}</small></p>
+    </header>
     <iframe title={w('hood.break.cafe.frame')} className={css.rumble} ref={frame} name={'life-cafe-'+ticket} src={path}/></>
 }

@@ -69,7 +69,7 @@ const copy:Record<Beat,[string,string,string]>={
   memory:['In the drawer','Turn over two at a time. Pair the four things you kept.','The song, the letter, the star and the ball.']
 }
 const OPEN_CUE:Partial<Record<Id,string>>={convoy:'bus',drum:'crew-drum',march:'murmur',care:'door'}
-export function CrewButton({still,where}:{still:boolean;where:string}){
+export function CrewButton({still,where,quiet=false}:{still:boolean;where:string;/** nothing when nobody asks him anything */quiet?:boolean}){
   const scene=useCrew(), ref=useRef<HTMLDialogElement>(null)
   const [selected,select]=useState<Id|'original'|null>(null)
   if(!scene)return null
@@ -98,14 +98,14 @@ export function CrewButton({still,where}:{still:boolean;where:string}){
       </dialog>
     </>
   }
-  return <Original still={still} where={where}/>
+  return <Original still={still} where={where} quiet={quiet}/>
 }
-function Original({still,where}:{still:boolean;where:string}){
+function Original({still,where,quiet=false}:{still:boolean;where:string;quiet?:boolean}){
   const scene=useCrew(), ref=useRef<HTMLDialogElement>(null)
   const [open,setOpen]=useState<Scene|null>(null)
   if(!scene)return null
   const {kind,name,win}=scene
-  if(!kind||kind==='flick'&&!scene.city)return <strong className={css.by}>{name||scene.club}</strong>
+  if(!kind||kind==='flick'&&!scene.city)return quiet?null:<strong className={css.by}>{name||scene.club}</strong>
   const night=!!scene.city&&(kind==='beat'||kind==='flick')
   const close=()=>ref.current?.close()
   return <>

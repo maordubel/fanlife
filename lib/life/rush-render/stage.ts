@@ -62,6 +62,7 @@ import {dressThresholds, type Doorway, type Thresholds} from './look/thresholds'
 import {standHeight} from '@/lib/life/hood/places/stand'
 import {dressHood, type HoodDress, type TalkDir} from './hood'
 import {createArena} from './acts/arena'
+import {onStage, toLocal} from '@/lib/life/hood/acts3d'
 import {dressLife, type LifeDress} from './life'
 import type {AmbState} from '@/lib/life/hood/ambient'
 import {dressFlat} from './flat'
@@ -774,6 +775,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   let carN = 0, barN = 0, lampN = 0, famAt = '', famOn = 0, carDirty = false, carFar2 = 0, carEx = 0, carEz = 0
   const carOwner = Int32Array.from({length: Math.max(1, nCars)}, (_, i) => i)
   // (a desk draws every car as it did: only the packing, which drops the bars scaled to nothing and the car at 1e5)
+  const rolled = new Set<THREE.Object3D>()
+  let staged: ((x: number, z: number) => boolean) | null = null, stagedAct: string | undefined, stagedAt: object | undefined
   const carSeen = (x: number, z: number) => { if (!lite) return true; const dx = x - carEx, dz = z - carEz, d2 = dx * dx + dz * dz; return d2 < 64 || (d2 < carFar2 && inPicture(x, 1, z, 5)) }
   /** the district's real cars drive for the drawn ones once they are in (look/fleet.ts) */
   const laneFleet = !districtDress && level.place === 'street' && nCars && typeof window !== 'undefined'
@@ -783,7 +786,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   // (the neighbourhood's mission is always at dusk: the hour of the day says whether it is dark yet)
   const dark = () => { return day ? day.light.lit > 0.25 : night }
   const placeCar = (car: number, x: number, z: number, yaw: number, police: boolean, t: number) => {
-    if (!cars || !carSeen(x, z)) return
+    if (!cars || !carSeen(x, z) || staged?.(x, z)) return
     const f = fleet(), real = f?.car(car)
     if (f) f.drive(car, x, z, yaw + Math.PI / 2, car === famIx || police ? carColour[car] : undefined)
     const i = carN++
@@ -910,7 +913,10 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   const standers = new Set<THREE.Object3D>(), stood = new WeakMap<THREE.Object3D, {x: number; z: number; y: number}>()
   let groundMeshes: THREE.Object3D[] | null = null
   const gRay = new THREE.Raycaster(), gFrom = new THREE.Vector3(), gDown = new THREE.Vector3(0, -1, 0), gHits: THREE.Intersection[] = []
+  /** the act's own ground while one is played (acts/arena.ts): the yard's slab over the kerb */
+  let actFloor: number | null = null
   const groundAt = (x: number, z: number): number => {
+    if (actFloor !== null) return actFloor
     if (!level.hood) return 0
     // inside the ground the rows go down below the street: their height is the plan's own (places/stand.ts)
     if (level.hood.stand) { const h = standHeight(level.hood.stand, x, z); if (h !== null) return h }
@@ -995,7 +1001,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   const doorLights: THREE.PointLight[] = []
   const hoodDress: HoodDress | null = level.hood ? dressHood({detailed: !!districtOf(spec.skin), look: level.hood ? placesLook(spec.skin, level.hood.year) : undefined, lights: doorLights, scene, keep, level, skin, night, lite, banned: h => bannedColour(h, skin), tint, person: (L, id) => { const nb = neighbourBody(streetYear()); const f = lookFig(L, {rank: 1, female: id === 'neighbour' ? nb.female : undefined, cast: id === 'dad' ? 'father' : id === 'kiosk' ? 'father_heavy' : id === 'neighbour' ? nb.cast : id === 'mate' ? 'teen' : undefined, scale: id === 'mate' ? 0.81 : id === 'neighbour' ? nb.height / 1.87 : undefined, drop: id ? NEVER_WORN[id] : undefined, idle: id ? signatureIdle(id, null, streetYear()) : undefined}); if (id) named.set(id, f); return f }, sign: (a, b, c, w, h) => signTex(a, b, c, w, h)}) : null
   // the physical acts' props (acts/arena.ts): built with the street so they are warmed with it
-  const arena = level.hood ? createArena({scene, keep, skin, banned: h => bannedColour(h, skin), ground: (x, z) => groundAt(x, z)}) : null
+  const arena = level.hood ? createArena({scene, keep, skin, banned: h => bannedColour(h, skin), ground: (x, z) => groundAt(x, z), lite, year: () => streetYear()}) : null
   // the flat behind the front door (look/home.ts): part of the street's own scene
   let pets: PetsDress | null = null
   let doorScarf: THREE.Object3D | null = null, courtBall: THREE.Mesh | null = null
@@ -1467,6 +1473,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
 
   /* ───────────── the frame ───────────── */
   let heroWas: {x: number; z: number} | null = null
+  let actFar = false, gateMan: THREE.Group | null = null
   const camPos = new THREE.Vector3(level.start.x, 2, level.start.z + 4), camLook = new THREE.Vector3(level.start.x, 1.4, level.start.z - 6)
   let t = 0, shake = 0, speedFx = 0, flash = 0, heart = 0, lastHits = 0, lastCaught = 0
   let poleDodge = 0
@@ -1589,6 +1596,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       const p = people[i]!
       if (indoors && hm && !roomAt(hm, p.x, p.z) && (p.x - hm.door.x) ** 2 + (p.z - hm.door.z) ** 2 > 36) { const gone = extras[i]; if (gone) gone.visible = false; continue }
       // the yard's children are there while there is a school day's light (school.ts)
+      if (staged?.(p.x, p.z) && p.mode !== 'target') { const gone = extras[i]; if (gone) gone.visible = false; continue }
       if (!yardIn && yardKid[i]) { const gone = extras[i]; if (gone) gone.visible = false; continue }
       // the cast book's people are there in their own years only (castBook.ts)
       if (p.cast && (heroAgeNow() < p.cast.from || heroAgeNow() > p.cast.to)) { const gone = extras[i]; if (gone) gone.visible = false; continue }
@@ -1845,6 +1853,13 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     const film = level.hood ? view.film ?? null : null
     const af = level.hood && !film ? view.arena ?? null : null
     arena?.update(af, dt, warmOn)
+    { const fl = af && arena ? arena.floor(af) : null; if (fl !== actFloor) { actFloor = fl; for (const x of standers) stood.delete(x) } }
+    // the act's own ground is his while he plays it: no parked car, cart or passer-by between the lens and the game
+    if (af?.act !== stagedAct || af?.anchor !== stagedAt) { stagedAct = af?.act; stagedAt = af?.anchor; const an = af?.anchor, k = af?.scene.k ?? 'kick'
+      staged = an ? (x, z) => onStage(k, toLocal(an, {x, z})) : null
+      for (const r of rolled) r.rotation.z = 0
+      rolled.clear()
+      for (const f of [districtDress?.fleet, laneFleet || null, districtDress?.things]) f?.field.clear(staged) }
     const room = view.hall
     // Pause on S2's rear landing for the supporter view. Movement gives control straight back.
     const hallPlan = level.hood?.hall
@@ -1936,8 +1951,10 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       if (filmKid) (filmKid.userData as FigureData).scarf?.forEach(o => { o.visible = film.kidScarf !== false })
     } else if (af && arena) {
       // an act in the street (acts3d): he and the street's people it casts stand, move and feel what the act's frame says
-      const wa = arena.actors(af), put = (fig: THREE.Object3D, a: typeof wa.hero) => { fig.position.set(a.x, fig.position.y, a.z); standers.add(fig); turnTo(fig, a.face, dt, 14, 12); pose(fig, a.pose, t, dt) }
+      const wa = arena.actors(af), put = (fig: THREE.Object3D, a: typeof wa.hero) => { fig.position.set(a.x, fig.position.y, a.z); standers.add(fig); turnTo(fig, a.face, dt, 14, 12); pose(fig, {...a.pose, busy: true}, t, dt); if (a.roll || rolled.has(fig)) { fig.rotation.z = a.roll; if (a.roll) rolled.add(fig); else rolled.delete(fig) } }
       put(hero, wa.hero); hero.visible = true
+      // the man at the gate: one body in a steward's bib, made the first time an act has a gate
+      if (!gateMan && troupe && wa.cast.some(c => c.who === 'steward')) { gateMan = troupe.make(castFor({female: false, grey: false, heavy: true, pick: 3}), {top: '#d9572b', pants: '#22262f', height: 1.84, scarf: null, rank: 1}, () => figOf({kit: false, vest: true, top: '#22262f', longSleeves: true, pants: '#22262f', hair: HAIR[2], hairStyle: 'short', skinTone: SKIN_TONES[3]})); scene.add(gateMan); named.set('steward', gateMan) }
       for (const c of wa.cast) { const f = named.get(c.who); if (f) { f.visible = true; put(f, c) } }
     } else if (!heroCar) {
       hero.position.set(sim.x, hero.position.y, sim.z)
@@ -2086,8 +2103,13 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     } else if (af && arena) {
       // the act's framing: the lens glides there from wherever it was (nothing loads), then holds on the act
       const c = arena.cam(af), k = Math.min(1, dt * c.rate)
-      camPos.lerp(c.pos, k); camLook.lerp(c.look, k); cam.fov += (c.fov - cam.fov) * k
+      // the end stands out past the city: cut to it, not flown to
+      if (camPos.distanceToSquared(c.pos) > 2500) { camPos.copy(c.pos); camLook.copy(c.look); cam.fov = c.fov; troupe?.cut() } else { camPos.lerp(c.pos, k); camLook.lerp(c.look, k); cam.fov += (c.fov - cam.fov) * k }
+      if (Math.hypot(c.pos.x - sim.x, c.pos.z - sim.z) > 200) actFar = true
       cam.position.copy(camPos); cam.lookAt(camLook)
+    } else if (actFar) {
+      // and cut back to him in the street
+      actFar = false; camPos.set(sim.x + 0.4, 2, sim.z + 4); camLook.set(sim.x, 1.4, sim.z - 6); cam.position.copy(camPos); cam.lookAt(camLook); troupe?.cut()
     } else if (view.brief) {
       // the briefing: a slow crane round the place, high, so you see where you are before you are in it
       const a = t * 0.12, R = level.place === 'flat' ? 15 : 22, cx = level.place === 'flat' ? (level.bounds.x0 + level.bounds.x1) / 2 : sim.x, cz = level.place === 'flat' ? (level.bounds.z0 + level.bounds.z1) / 2 : sim.z - 10

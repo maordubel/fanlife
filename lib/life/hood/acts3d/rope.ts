@@ -83,5 +83,5 @@ export const ROPE_DEF: Act3dDef<RopeS> = {
   // the crew pull on every call, on time (they are the beat he joins)
   cast: s => { const k = Math.max(0, 1 - Math.min(s.phase, 1 - s.phase) / 0.12), y = 1.75 - 0.45 * k
     return (['mate', 'neighbour'] as const).map((who, i) => ({who, at: {u: i ? 1.1 : -1.1, y: 0, v: 0.25}, face: 0, pose: {speed: 0, effort: 0.6 * k, crouch: 0.2 * k, reachR: {u: (i ? 1.1 : -1.1) + 0.12, y, v: 0.6}, reachL: {u: (i ? 1.1 : -1.1) - 0.1, y: y + 0.25, v: 0.6}, celebrate: s.done && s.up}})) },
-  cam: (s, aspect) => ({at: {u: aspect < 1 ? -1.4 : -2.2, y: 1.2, v: aspect < 1 ? -5.6 : -4.2}, look: {u: 0, y: 2.7, v: ROPE.wallV}, fov: aspect < 1 ? 66 : 54, rate: 6}),
+  cam: (s, aspect) => ({at: {u: aspect < 1 ? -0.7 : -1.8, y: (aspect < 1 ? 2.5 : 2.3) + 1.6 * s.h, v: (aspect < 1 ? -5 : -4.4) - 1.1 * s.h}, look: {u: 0, y: (aspect < 1 ? 1 : 2.1) + 0.7 * s.h, v: 9}, fov: aspect < 1 ? 62 : 50, rate: 4}),
 }
