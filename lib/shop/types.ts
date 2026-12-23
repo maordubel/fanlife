@@ -109,7 +109,14 @@ export type PublicProduct={
 /** below this share of the pixels a product needs, the print comes out blurred: the shop does not sell it, whatever the switch says */
 export const MIN_QUALITY=.2
 export const qualityOf=(p:ShopProduct)=>p.printify?.quality??(()=>{const m=/\((\d+)% of the print size\)/.exec(p.error||'');return m?Number(m[1])/100:1})()
-export const isPublic=(p:ShopProduct)=>!p.personal&&p.visible&&p.status==='live'&&!!p.printify?.url&&p.printify.images.length>0&&qualityOf(p)>=MIN_QUALITY
+/**
+ * A SUPPORTER'S OWN PRINT, by its flag or by its id (22.12.2026: three `personal.…` records carried `personal:false` and stood on
+ * /shop). The id is written once, when the print is made, so it decides even when the flag is missing or wrong. The one place that
+ * still reads the bare flag is the check-up's 24-hour clearing: it deletes at Printify, so a record whose flag disagrees with its
+ * id waits for the owner.
+ */
+export const isPersonal=(p:Pick<ShopProduct,'id'|'personal'>)=>!!p.personal||!!p.id?.startsWith('personal.')
+export const isPublic=(p:ShopProduct)=>!isPersonal(p)&&p.visible&&p.status==='live'&&!!p.printify?.url&&p.printify.images.length>0&&qualityOf(p)>=MIN_QUALITY
 /** the storefront's shelf for a product: by kind, and for a catalogue product by its name */
 export function shelfOf(kind:Kind,catalogue?:string):Shelf{
  if(kind==='poster'||kind==='framed'||kind==='canvas')return 'wall';if(kind==='tee'||kind==='hoodie')return 'wear';if(kind==='kids-tee')return 'kids'
