@@ -987,10 +987,9 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   /** the people of the crowd a film brings near (firstTime.ts): made the first time it asks, seen only while it casts them */
   const filmExtras = new Map<string, THREE.Group>()
   /** the old man with his set at his ear, and the man on his feet behind them */
-  const extraFig = (old: boolean) => { const f = troupe!.make(old ? 'grandfather' : 'father_heavy', {top: old ? '#7d6a55' : skin.p, pants: old ? '#4a4640' : undefined, hair: old ? '#c4c0b8' : '#1d1917', skin: old ? '#c79a7c' : '#b98a68', height: old ? 1.68 : 1.8, scarf: old ? null : scarfOf, pack: false, rank: 1, seed: old ? 31 : 47,
-      wear: old ? {cap: true, moustache: true} : {beard: true}}, () => figOf({cap: old, mustache: true, scale: 1}))
-    if (old) { const row = lookRows.find(r => r.asset === 'look-fan-older-80s'); if (row) troupe!.wear(f, row)
-      filmSet = new THREE.Group(); const part = (w: number, h: number, d: number, c: string, x: number, y: number, z: number) => { const m = new THREE.Mesh(box, keep(std(c, {roughness: 0.55}))); m.scale.set(w, h, d); m.position.set(x, y, z); filmSet!.add(m) }
+  const extraFig = (old: boolean) => { const f = troupe!.make(old ? 'grandfather' : 'father_heavy', {top: old ? '#7d6a55' : skin.p, pants: old ? '#4a4640' : undefined, hair: old ? '#c4c0b8' : '#1d1917', skin: old ? '#c79a7c' : '#b98a68', height: old ? 1.68 : 1.8, scarf: scarfOf, pack: false, rank: 1, seed: old ? 31 : 47,
+      wear: old ? {moustache: true} : {beard: true}}, () => figOf({mustache: true, scale: 1}))
+    if (old) { filmSet = new THREE.Group(); const part = (w: number, h: number, d: number, c: string, x: number, y: number, z: number) => { const m = new THREE.Mesh(box, keep(std(c, {roughness: 0.55}))); m.scale.set(w, h, d); m.position.set(x, y, z); filmSet!.add(m) }
       part(0.05, 0.11, 0.17, '#5b3b2b', 0, 0, 0); part(0.006, 0.07, 0.08, '#b9b4a8', -0.027, 0.004, -0.03); part(0.006, 0.05, 0.05, '#d8d2c4', -0.027, 0.012, 0.045); part(0.008, 0.3, 0.008, '#c9c9c6', 0, 0.2, 0.075); scene.add(filmSet) }
     return f }
   let filmSet: THREE.Group | null = null
@@ -1957,7 +1956,9 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     { const real = film?.id === 'first-time'; for (const m of [...crowd, ...(plainFar ? [plainFar.mesh] : [])]) m.visible = !real
       if (real) { for (const f of Object.values(extras)) if (f && (film!.empty || !isSkinned(f))) f.visible = false
         // the two of the crowd it brings near are dressed while it opens
-        if (troupe) for (const who of FIRST_TIME_CAST) if (!filmExtras.has(who)) { const f = extraFig(who === 'x-old'); f.visible = false; scene.add(f); filmExtras.set(who, f); named.set(who, f) } } }
+        if (troupe) for (const who of FIRST_TIME_CAST) if (!filmExtras.has(who)) { const f = extraFig(who === 'x-old'); f.visible = false; scene.add(f); filmExtras.set(who, f); named.set(who, f) }
+        // the list of looks may arrive after him: `wear` does nothing the second time
+        const old = filmExtras.get('x-old'), row = lookRows.find(r => r.asset === 'look-fan-older-80s'); if (troupe && old && row) troupe.wear(old, row) } }
     // the shirt is on him once it is his — in its own film, from the cut after he has held it up
     if (doorScarf) doorScarf.visible = view.hood?.doorScarf !== false
     { const cb = view.hood?.courtBall ?? null
