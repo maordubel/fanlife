@@ -36,7 +36,7 @@ describe('LIFE · the wardrobe', () => {
   it('gives Ofir a childhood, a youth and a manhood, and another shirt on a matchday', () => {
     const at = (age: number, match: boolean) => ownSet('mate', {age, year: age + 1974, match})?.id
     expect(at(8, false)).toBe('ofir-classic'); expect(at(16, true)).toBe('ofir-legacy'); expect(at(16, false)).toBe('ofir-street'); expect(at(30, true)).toBe('ofir-away'); expect(at(40, false)).toBe('ofir-grown')
-    for (const who of ['mate', 'amit', 'efi', 'keren']) for (let age = 6; age < 50; age++) for (const match of [true, false]) expect(ownSet(who, {age, year: 1980 + age, match}), `${who} ${age}`).toBeTruthy()
+    for (const who of ['mate', 'amit', 'efi', 'keren']) for (let age = 6; age < 50; age++) for (const match of [true, false]) expect(ownSet(who, {age, year: age + 1980, match}), `${who} ${age}`).toBeTruthy()
     expect(ownOutfit('nobody-we-know', HTA, {age: 30, year: 1996, match: true})).toBeNull()
   })
   it('has enough on the rail for every body in every decade: a street of forty is not in uniform', () => {
@@ -58,7 +58,7 @@ describe('LIFE · the wardrobe', () => {
   it('asks the archive for real shirts only, and never invents one', () => {
     const has = (y: number) => [1984, 1986, 1995, 1996].includes(y)
     expect(kitYear('season', 1996, 0, has)).toBe(1996); expect(kitYear('old', 1997, 0, has)).toBe(1984); expect(kitYear('season', 1970, 0, has)).toBeNull()
-    const s = SETS.find(x => x.id === 'season-shirt')!; expect(outfitOf(s, 1, HTA, {year: 1970, hasKit: has}).kit).toBeNull(); expect(outfitOf(s, 1, HTA, {year: 1996, hasKit: has}).kit).toBe(1996)
+    const s = SETS.find(x => x.id === 'season-shirt')!; expect(outfitOf(s, 1, HTA, {year: 1978, hasKit: has}).kit).toBeNull(); expect(outfitOf(s, 1, HTA, {year: 1996, hasKit: has}).kit).toBe(1996)
   })
   it('keeps the active end for the match, the street for the day, and one hand for what it carries', () => {
     const w = (match: boolean) => strangerSets({fits: 'man', fan: true, year: 1996, match}).filter(x => x.s.group === 'terrace').reduce((a, x) => a + x.w, 0)
