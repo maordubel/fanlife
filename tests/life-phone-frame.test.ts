@@ -22,10 +22,17 @@ const src = (p: string) => readFileSync(p, 'utf8')
 const tris = (g: THREE.BufferGeometry) => (g.index ? g.index.count : g.attributes.position!.count) / 3
 
 describe('a far person is the far body: one packed draw', () => {
-  it('the far body is about a hundred triangles, standing at his height', () => {
+  it('the far body is a rounded person under two hundred triangles, standing at his height', () => {
     const g = farBodyGeometry()
-    expect(tris(g)).toBeLessThanOrEqual(120)
+    expect(tris(g)).toBeLessThanOrEqual(200)
     g.computeBoundingBox(); expect(g.boundingBox!.max.y).toBeCloseTo(FAR_BODY_H, 1)
+  })
+  it('a far walker steps with the ground he covers and stands still when he stops', () => {
+    const pool = farBodies(2), c = new THREE.Color('#fff'), a = pool.mesh.geometry.getAttribute('aStep')
+    for (let i = 0; i < 60; i++) { pool.begin(); pool.put('walks', 0, 0, i * 0.04, 0, 1.7, c); pool.put('stands', 4, 0, 0, 0, 1.7, c); pool.end() }
+    expect(a.getY(0)).toBeGreaterThan(0.3); expect(a.getY(1)).toBe(0); expect(a.getZ(0)).not.toBe(a.getZ(1))
+    for (let i = 0; i < 60; i++) { pool.begin(); pool.put('walks', 0, 0, 3, 0, 1.7, c); pool.end() }
+    expect(a.getY(0)).toBeLessThan(0.01); pool.dispose()
   })
   it('the pool packs whoever is put (count), never a slot scaled to nothing, and says when it is full', () => {
     const pool = farBodies(3), red = new THREE.Color('#c8102e'), m = new THREE.Matrix4(), s = new THREE.Vector3()

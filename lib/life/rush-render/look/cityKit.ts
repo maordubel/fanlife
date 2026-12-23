@@ -40,6 +40,8 @@ export type CityKit = {
 }
 
 const TREE = /^tree_/
+/** down the street these carry a drawn railing: bars thinner than a pixel are blended, not cut out, or they break into dots that crawl as he walks */
+const RAILED = /^(?:t_bal2?|a_balw?|a_ret|r_rail|g_bars|y_gate)$/
 /** what stands out of a wall far enough to throw a shadow: x half width, y from, y to, z from, z to */
 const THROWS: Record<string, readonly [number, number, number, number, number][]> = {
   t_bal: [[1.55, -0.16, 0, 0, 1.05], [1.5, 0.5, 0.95, 0.96, 1.02]], t_bal2: [[3.1, -0.16, 0, 0, 1.15], [3.05, 0.5, 0.95, 1.06, 1.12]], t_round: [[3.15, -0.16, 0.93, 0.9, 1.25], [3.0, -0.16, 0, 0, 1.2]],
@@ -118,7 +120,7 @@ function farShader(m: THREE.MeshStandardMaterial, u: Uniforms) {
         float col = kCol + floor(kG.x), row = floor(kG.y); ivec2 at = ivec2(int(mod(col, 1024.)), int(floor(col / 1024.)) * 16 + int(min(row, 15.)));
         float id = floor(texelFetch(kPlan, at, 0).r * 255. + .5); vec2 f = fract(kG.xy), gx = dFdx(kG.xy) / 8., gy = dFdy(kG.xy) / 8.; if (id > 127.5) { id -= 128.; f.x = 1. - f.x; }
         vec2 auv = (vec2(mod(id, 8.), floor(id / 8.)) + clamp(f, .012, .988)) / 8.; vec3 mk = textureGrad(kMask, auv, gx, gy).rgb;
-        if (kReady > .5) { if (mk.r + mk.g + mk.b < .06) discard;
+        if (kReady > .5) { if ((id > 38.5 && id < 43.5 || id > 62.5) && mk.r + mk.g + mk.b < .06) discard; // the sky over a parapet or a rail, never a dark window
           vec3 t = textureGrad(kFar, auv, gx, gy).rgb; float wl = smoothstep(.35, .65, mk.r); c = mix(t * mix(vec3(1.), kP.rgb * 1.55, mk.g), c, wl); kAoV = mix(1., mk.b, .9); kR *= wl; kRg = mix(.6, kRg, wl);
           float win = (1. - wl) * (1. - mk.g); float lit = step(1. - .4 * kLit, fract(sin(dot(vec2(col, row), vec2(12.9898, 78.233))) * 43758.5453)); kGlow = t * win * lit * kLit * vec3(1.9, 1.4, .9); }
       }
@@ -130,13 +132,13 @@ function farShader(m: THREE.MeshStandardMaterial, u: Uniforms) {
   }
 }
 
-function leafShader(m: THREE.MeshStandardMaterial) {
-  m.customProgramCacheKey = () => 'life-city-leaf'
+function leafShader(m: THREE.MeshStandardMaterial, rail = false) {
+  m.customProgramCacheKey = () => (rail ? 'life-city-rail' : 'life-city-leaf')
   m.onBeforeCompile = s => {
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 _kit; varying float kAoV;').replace('#include <begin_vertex>', '#include <begin_vertex>\nkAoV = _kit.z / 255.;')
     // a leaf is lit as the crown it belongs to, whichever side of its card is seen, and lets a little of the sun through
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float kAoV;').replace('#include <normal_fragment_begin>', 'vec3 normal = normalize(normalize(vNormal) * .72 + (viewMatrix * vec4(0., 1., 0., 0.)).xyz * .5); vec3 nonPerturbedNormal = normal; float faceDirection = 1.;')
-      .replace('#include <alphatest_fragment>', '{ vec3 ng = normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition))); diffuseColor.a *= smoothstep(.06, .34, abs(dot(ng, normalize(vViewPosition)))); }\ndiffuseColor.a *= 1. + min(.7, max(0., .5 * log2(max(dot(dFdx(vMapUv * 1024.), dFdx(vMapUv * 1024.)), dot(dFdy(vMapUv * 1024.), dFdy(vMapUv * 1024.)))))) * .35;\n#include <alphatest_fragment>\ndiffuseColor.rgb *= mix(vec3(.4, .46, .34), vec3(.8, .84, .74), kAoV);')
+      .replace('#include <alphatest_fragment>', (rail ? '' : '{ vec3 ng = normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition))); diffuseColor.a *= smoothstep(.06, .34, abs(dot(ng, normalize(vViewPosition)))); }\ndiffuseColor.a *= 1. + min(.7, max(0., .5 * log2(max(dot(dFdx(vMapUv * 1024.), dFdx(vMapUv * 1024.)), dot(dFdy(vMapUv * 1024.), dFdy(vMapUv * 1024.)))))) * .35;\n') + '#include <alphatest_fragment>\ndiffuseColor.rgb *= mix(vec3(.4, .46, .34), vec3(.8, .84, .74), kAoV);')
       // no shine on a leaf: at the rim of a crown the sheen of a smooth ball turned whole branches white
       .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularColor = vec3(0.); material.specularF90 = 0.;')
       .replace('#include <aomap_fragment>', SHADE('mix(.5, 1., kAoV)'))
@@ -208,6 +210,15 @@ export function mirrored(a: THREE.BufferGeometry): THREE.BufferGeometry {
   return g
 }
 
+/** the far picture's cell for a piece: an awning hangs over the bay it was put on, so the two have cells of their own
+ *  (AWNED on: door and awning in one picture, scripts/life/city/far-awnings.py). It used to take the bay's place, and the
+ *  bay under it was a hole through the house (seen 23.12.2026) */
+export const AWNED = 48
+export function farCell(m: string, cell: number, under: number, pieces: Record<string, {cell: number}>): number {
+  const g = m === 'a_tentG'; if (!g && m !== 'a_tentR') return cell
+  return AWNED + (under === pieces.a_balw?.cell ? 2 : 0) + (g ? 0 : 1)
+}
+
 /* ───────────── a growing list of one piece ───────────── */
 class Run {
   n = 0; mesh: THREE.InstancedMesh; private cap: number
@@ -243,7 +254,7 @@ export function createCityKit(x: {parent: THREE.Object3D; lite: boolean; town: F
   const far = {pos: [] as number[], nor: [] as number[], wall: [] as number[], paint: [] as number[], grid: [] as number[], uv: [] as number[], idx: [] as number[]}, columns: number[][] = []
   const plan: {start: number; puts: Put[]}[] = []
   const coats: {x: number; z: number; wall: string}[] = []
-  let farMesh: THREE.Mesh | null = null, hide: THREE.BufferAttribute | null = null, pack: Pack | null = null, leafMat: THREE.MeshStandardMaterial | null = null, at: V | null = null, gone = false
+  let farMesh: THREE.Mesh | null = null, hide: THREE.BufferAttribute | null = null, pack: Pack | null = null, leafMat: THREE.MeshStandardMaterial | null = null, railMat: THREE.MeshStandardMaterial | null = null, at: V | null = null, gone = false
   const runs = new Map<string, Run>(), tally = {near: 0, mid: 0}
   let boxes: THREE.InstancedMesh | null = null, within: Hollow | null = null
   const wallQuad = (w: FrontWall, puts: Put[]) => {
@@ -285,12 +296,13 @@ export function createCityKit(x: {parent: THREE.Object3D; lite: boolean; town: F
       const rows = Math.ceil(columns.length / 1024) * 16, data = new Uint8Array(1024 * Math.max(16, rows)).fill(255 - 128)
       for (const {start, puts} of plan) for (const p of puts) if (p.cell) {
         const [b, f] = p.cell, c = pack.info.pieces[p.m]; if (!c || c.cell < 0) continue
-        const wide = c.w > 5; for (let h = 0; h < (wide ? 2 : 1); h++) { const col = start + b + h, id = c.cell + (p.flip && wide ? 1 - h : h); data[(Math.floor(col / 1024) * 16 + Math.min(15, f)) * 1024 + col % 1024] = id + (p.flip ? 128 : 0) }
+        const wide = c.w > 5; for (let h = 0; h < (wide ? 2 : 1); h++) { const col = start + b + h, at = (Math.floor(col / 1024) * 16 + Math.min(15, f)) * 1024 + col % 1024, id = farCell(p.m, c.cell + (p.flip && wide ? 1 - h : h), data[at]!, pack.info.pieces); data[at] = id + (p.flip ? 128 : 0) }
       }
       const pt = x.keep(new THREE.DataTexture(data, 1024, data.length / 1024, THREE.RedFormat)); pt.minFilter = pt.magFilter = THREE.NearestFilter; pt.unpackAlignment = 1; pt.needsUpdate = true
       for (const [k, t] of Object.entries(pack.tex)) if (u[k]) u[k]!.value = t
       u.kPlan!.value = pt; u.kReady!.value = 1
       leafMat = x.keep(new THREE.MeshStandardMaterial({map: pack.leaf, roughness: 0.75, metalness: 0, alphaTest: 0.42, side: THREE.DoubleSide})); leafShader(leafMat)
+      railMat = x.keep(new THREE.MeshStandardMaterial({map: pack.leaf, roughness: 0.75, metalness: 0, transparent: true, depthWrite: false, alphaTest: 0.02, side: THREE.DoubleSide})); leafShader(railMat, true)
       if (at) { const e = at; at = null; api.update(e) }
     },
     setEvening(lit) { u.kLit!.value = Math.max(0, Math.min(1, lit)) },
@@ -305,7 +317,7 @@ export function createCityKit(x: {parent: THREE.Object3D; lite: boolean; town: F
       const lay = (p: Put, m: Float32Array, l: 0 | 1) => {
         const key = p.m + l + (p.flip ? '~' : ''), g = pack!.level(p.m, l, !!p.flip)
         for (const part of ['kit', 'leaf'] as const) { const geo = g[part]; if (!geo) continue
-          let r = runs.get(key + part); if (!r) { r = new Run(G, geo, part === 'kit' ? kitMat : leafMat!, part === 'kit', `city-${key}-${part}`); runs.set(key + part, r) }
+          let r = runs.get(key + part); if (!r) { r = new Run(G, geo, part === 'kit' ? kitMat : l === 1 && RAILED.test(p.m) ? railMat! : leafMat!, part === 'kit', `city-${key}-${part}`); runs.set(key + part, r) }
           if (part === 'kit') { const [a, b, c] = rgb(p.wall), [d, e, f] = rgb(p.paint); wall[0] = a; wall[1] = b; wall[2] = c; wall[3] = p.wear; paint[0] = d; paint[1] = e; paint[2] = f; paint[3] = p.lit }
           r.add(m, wall, paint, p.u, p.v) }
         if (l === 0) tally.near++; else tally.mid++
