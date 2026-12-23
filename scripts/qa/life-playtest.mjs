@@ -156,7 +156,9 @@ try {
 
     // 8 · a conversation: the name plate (a narrator has none: his card) is inside the screen, no raw control words
     await ev(() => { const H = window.__hood, p = H.level.hood.people.find(p => p.id === 'kiosk') ?? H.level.hood.people[0]; window.__qa.put(p.x, p.z + 1.2, Math.PI) })
-    await sleep(1500); await page.keyboard.press('KeyE'); await sleep(3000)
+    await sleep(1500); await page.keyboard.press('KeyE')
+    // (waited for, not timed: on a slow machine it opened after 4.6 s and a fixed 4.5 s read nothing, 23.12.2026)
+    await page.waitForFunction(() => !!document.querySelector('[data-life="hood-talk"] [class*="lgPlate"], [data-life="hood-talk"] [data-face]'), null, {timeout: 60000, polling: 250}).catch(() => {}); await sleep(3000)
     const talk = await ev(() => { const t = document.querySelector('[data-life="hood-talk"]'); if (!t) return null; const pl = (t.querySelector('[class*="lgPlate"]') ?? t.querySelector('[data-face]'))?.getBoundingClientRect(); return {plateTop: pl ? Math.round(pl.top) : null, raw: /Hold line|Auto advance/.test(t.textContent || '')} })
     check(club, 'a conversation opens by the kiosk, laid out whole', talk && talk.plateTop !== null && talk.plateTop >= 0 && !talk.raw, talk)
     await shot('8-talk')

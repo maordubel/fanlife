@@ -1,6 +1,7 @@
 import {describe, expect, it} from 'vitest'
 import {readFileSync, statSync} from 'node:fs'
 import {BAY, STOREY, MANNERS, frontPieces, roofPieces, storeysOf, type FrontTown, type FrontWall} from '@/lib/life/rush-render/look/cityFronts'
+import {AWNED, farCell} from '@/lib/life/rush-render/look/cityKit'
 
 /** the city kit (owner, 22.12.2026): fronts laid from Blender's pieces by lib/life/rush-render/look/cityFronts.ts */
 const kit = JSON.parse(readFileSync('public/life/city/kit/kit.json', 'utf8')) as {pieces: Record<string, unknown>}
@@ -46,5 +47,21 @@ describe('the city kit\'s fronts', () => {
   it('weighs what a phone can take', () => {
     const phone = ['wall-a', 'wall-b', 'trim', 'leaf', 'pave', 'road'].flatMap(n => [`${n}-col-m`, `${n}-nr-m`]).concat('far-col', 'far-mask', 'kit-ao').reduce((s, n) => s + statSync(`public/life/city/kit/${n}.webp`).size, statSync('public/life/city/kit/kit.glb').size)
     expect(phone).toBeLessThan(4.2e6)
+  })
+})
+
+describe('the far wall is whole', () => {
+  const pieces = kit.pieces as Record<string, {cell: number}>
+  it('an awning keeps the bay it hangs over', () => {
+    const bal = pieces.a_bal!.cell, wide = pieces.a_balw!.cell
+    expect([farCell('a_tentG', pieces.a_tentG!.cell, bal, pieces), farCell('a_tentR', pieces.a_tentR!.cell, bal, pieces), farCell('a_tentG', pieces.a_tentG!.cell, wide, pieces), farCell('a_tentR', pieces.a_tentR!.cell, wide, pieces)]).toEqual([AWNED, AWNED + 1, AWNED + 2, AWNED + 3])
+    expect(farCell('a_bal', bal, 127, pieces)).toBe(bal)
+    expect(Object.values(pieces).every(p => p.cell < AWNED)).toBe(true) // nobody else's cell
+  })
+  it('an awning is always laid after a bay of its own, and only the sky over a parapet is cut out', () => {
+    for (let id = 0; id < 300; id++) { const under = new Map<string, string>()
+      for (const p of frontPieces(wall(id), {town: 'ath', year: 1986})) if (p.cell) { if (p.m.startsWith('a_tent')) expect(under.get(String(p.cell))).toMatch(/^a_balw?$/); under.set(String(p.cell), p.m) } }
+    for (const [m, p] of Object.entries(pieces)) if (p.cell > 38) expect(m).toMatch(/^(r_|y_)/)
+    expect(readFileSync('lib/life/rush-render/look/cityKit.ts', 'utf8')).toContain('if ((id > 38.5 && id < 43.5 || id > 62.5) &&')
   })
 })

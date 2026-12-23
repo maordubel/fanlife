@@ -12,7 +12,7 @@ import {crowdUp, heldShown, holdPose, showHeld, standSeen, surgeTick, SURGE0, ty
 import * as THREE from 'three'
 import {STAND_CAMERA} from '@/lib/life/hood/standRoute'
 import {attention} from '../hood/district/direction'
-import {wheels} from './wheels'
+import {bikeScale, newPedals, pedal, wheels} from './wheels'
 import {EffectComposer} from 'three/examples/jsm/postprocessing/EffectComposer.js'
 import {RenderPass} from 'three/examples/jsm/postprocessing/RenderPass.js'
 import {UnrealBloomPass} from 'three/examples/jsm/postprocessing/UnrealBloomPass.js'
@@ -82,7 +82,7 @@ import {lookIndex, type LookRow} from './human/kit'
 import {lookFor, ROLE_OF} from '@/lib/life/hood/looks'
 import {DECADES as ERA_DECADES, decadeOf as decadeOfYear} from './era'
 import {dressCrowd} from './look/crowd'
-import {FAR_BODY, farBodies} from './human/farBody'
+import {FAR_BODY, farBodies, type FarLook} from './human/farBody'
 import {dressFlow, type FlowDress} from './look/flowStreet'
 import {castFor, createTroupe, humanOf, humanPoint, isSkinned, NEVER_WORN, neighbourBody, type Troupe} from './human/human'
 import {seedOf, signatureIdle, streetNext, type IdleKind, type StreetWear} from '@/lib/life/hood/streetWear'
@@ -212,7 +212,7 @@ export type Stage = {
   dispose(): void
 }
 export type WarmReport = {scanMs?: number; uploadMs?: number; compileMs?: number; textures: number; programs: number; ms: number}
-export type StageStats = {/** ms a frame: the street's own thinking, and handing it to the card */ cpu?: number; draw?: number; /** drawn into the smoothed target (look/phonePost.ts) */ smooth?: boolean; /** rooms whose builder failed (the street stays playable; audit 18.12) */ failed?: {room: string; error: string}[]; /** QA: where the lens is, and the interior frame it is easing to (places/frame.ts) */ lens?: {x: number; y: number; z: number; near: number; fov: number; /** the spring arm's share indoors (1: the whole arm) */ arm: number}; /** objects compiled off the camera after boot (QA) */ lateWarm?: number; /** something new is still held off the camera (QA) */ warming?: boolean; /** shader programs built so far (a rise while he walks is a compile hitch) */ programs?: number; calls: number; triangles: number; ms: number; fps: number; scale: number; mirror: number; textures: number; geometries: number; /** the road is dry: no mirror pass */ dry?: boolean; wet?: number}
+export type StageStats = {/** ms a frame: the street's own thinking, and handing it to the card */ cpu?: number; draw?: number; /** drawn into the smoothed target (look/phonePost.ts) */ smooth?: boolean; /** why it is as sharp as it is: its picture was lost before, the card can smooth, the sharpest it may go */ held?: {hurt: boolean; can: boolean; top: number}; /** rooms whose builder failed (the street stays playable; audit 18.12) */ failed?: {room: string; error: string}[]; /** QA: where the lens is, and the interior frame it is easing to (places/frame.ts) */ lens?: {x: number; y: number; z: number; near: number; fov: number; /** the spring arm's share indoors (1: the whole arm) */ arm: number}; /** objects compiled off the camera after boot (QA) */ lateWarm?: number; /** something new is still held off the camera (QA) */ warming?: boolean; /** shader programs built so far (a rise while he walks is a compile hitch) */ programs?: number; calls: number; triangles: number; ms: number; fps: number; scale: number; mirror: number; textures: number; geometries: number; /** the road is dry: no mirror pass */ dry?: boolean; wet?: number}
 
 const C = (hex: THREE.ColorRepresentation) => new THREE.Color(hex)
 const std = (color: THREE.ColorRepresentation, o: THREE.MeshStandardMaterialParameters = {}) => new THREE.MeshStandardMaterial({color, roughness: 0.78, metalness: 0, ...o})
@@ -904,7 +904,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   const lensFr = new THREE.Frustum(), lensPv = new THREE.Matrix4(), lensS = new THREE.Sphere()
   const lensNow = () => { cam.updateMatrixWorld(); lensFr.setFromProjectionMatrix(lensPv.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)) }
   const inPicture = (x: number, y: number, z: number, r: number) => { lensS.center.set(x, y, z); lensS.radius = r; return lensFr.intersectsSphere(lensS) }
-  const plainFar = troupe && lite ? farBodies(N) : null, plainFarFrom2 = FAR_BODY.lite ** 2, plainTopK = tParts.findIndex(m => m.userData.role === 'top'), plainKit = C(skin.p)
+  const plainFar = troupe && lite ? farBodies(N) : null, plainLook: FarLook[] = [], plainFarFrom2 = FAR_BODY.lite ** 2, plainTopK = tParts.findIndex(m => m.userData.role === 'top'), plainKit = C(skin.p)
   if (plainFar) { keep(plainFar.mesh.geometry); keep(plainFar.mesh.material as THREE.Material); scene.add(plainFar.mesh) }
   // the height of the ground under each of them (see `standOn`), read again only when he has walked on
   const pGx = new Float32Array(N).fill(1e9), pGz = new Float32Array(N).fill(1e9), pGy = new Float32Array(N)
@@ -1234,13 +1234,12 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   const body0 = level.hood ? heroBody(o.heroAge ?? spec.age) : {cast: child ? 'boy' as const : age0 < 19 ? 'teen' as const : 'father' as const, height: child ? 1.42 : 1.76, child}
   const hero = troupe ? troupe.make(body0.cast, {leadFallback:leadFallback(age0), top: skin.p, height: body0.height, child, scarf: scarfOf, pack: 'pack' in body0 ? body0.pack : true, rank: 0, hero: true, reduced}, heroStandIn) : heroStandIn()
   let bicycle: THREE.Group | undefined, scooter: THREE.Group | undefined
-  // riding (owner, 19.12.2026): the pedals' turn, the lean into a bend, and the height of his hips when he stands (measured
-  // now and then while he walks: the saddle brings them down to it)
+  // riding: the pedals (wheels.ts) and the lean into a bend
   let trauma = 0, shookAt = 0
-  let crank = 0, lean = 0, lastHeading = 0, hipAt = 0, hipH = 0.92
-  const hipBox = new THREE.Box3()
-  const heroHip = () => hipH
-  const bikeSeat = () => { const k = heroAgeNow() < 13 ? .78 : 1, drop = Math.max(0, hipH - .84 * k); return {crank, barY: 1.0 * k + drop, barZ: .34 * k, barW: .25 * k} }
+  const pedals = newPedals()
+  let lean = 0, lastHeading = 0
+  const bikeSize = () => bikeScale(heroBody(heroAgeNow()).height)
+  const onBike = () => ({crank: pedals.crank, size: bikeSize(), push: pedals.push})
   let heroCast = body0.cast
   if (!heroCar) scene.add(hero)
   // the near crowd as people: whoever comes within a few steps gets a body of his own (the troupe draws the nearest it can afford)
@@ -1374,7 +1373,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   // highlights (split tone), a touch more saturation, a vignette, grain — the GTA look, not a filter on top of it.
   // a phone in the real streets draws into one smoothed target and finishes it in one pass (look/phonePost.ts); a phone whose
   // picture was already lost once, or that cannot draw into it, keeps the composer
-  const smooth = lite && realCity && !gpuHurt() && canSmooth(renderer.getContext() as WebGL2RenderingContext)
+  const canSm = lite && realCity && canSmooth(renderer.getContext() as WebGL2RenderingContext), smooth = canSm && !gpuHurt()
   const passes = smooth ? null : new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, {type: THREE.HalfFloatType, samples: lite || realCity ? 0 : 4}))
   passes?.addPass(new RenderPass(scene, cam))
   const bloomBase = dusk ? 0.32 : night ? 0.55 : 0.22
@@ -1717,7 +1716,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
         if (f2 > 9 && (f2 > lensFar2 || !inPicture(p.x, 0.9, p.z, 2.4))) continue
         if (f2 > plainFarFrom2 && !p.sit) {
           if (hoodMode && Math.abs(pGx[i]! - p.x) + Math.abs(pGz[i]! - p.z) > 0.3) { pGx[i] = p.x; pGz[i] = p.z; pGy[i] = p.sit ? 0 : groundAt(p.x, p.z) }
-          if (plainFar.put(i, p.x, hoodMode ? pGy[i]! : 0, p.z, p.turn, 1.76 * p.look.size * kidK, p.look.kit && p.mode !== 'rival' ? plainKit : pCols[i]![plainTopK] ?? plainKit)) continue
+          if (plainFar.put(i, p.x, hoodMode ? pGy[i]! : 0, p.z, p.turn, 1.76 * p.look.size * kidK, p.look.kit && p.mode !== 'rival' ? plainKit : pCols[i]![plainTopK] ?? plainKit, plainLook[i] ??= {pants: pantsOf(p.look), skin: SKIN_TONES[p.look.tone % SKIN_TONES.length], hair: hairOf(p.look)})) continue
         } }
       const sing = p.mode === 'stand' && (hoodMode ? i % 5 === 0 && p.z < level.goal.z + 60 && Math.sin(t * 0.4 + i) > 0.2 : Math.sin(t * 2 + i) > -0.2 && level.place !== 'yard')
       const chat = hoodMode && p.mode === 'stand' && !sing && Math.sin(t * 0.55 + i * 1.3) > 0.45
@@ -1886,6 +1885,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     }
 
     ambNow = lifeDress ? lifeDress.update(sim, view.hood?.amb ?? null, t, dt, view.hood?.street ?? null) : null
+    pedal(pedals, sim.ride ? sim.speed : 0, dt) // (before he is posed: his feet and the pedals are the same moment's)
     const film = level.hood ? view.film ?? null : null
     const af = level.hood && !film ? view.arena ?? null : null
     arena?.update(af, dt, warmOn)
@@ -2019,7 +2019,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
           showHeld(hero, (hero.userData as FigureData).J?.wristR, heldShown(view.hood?.hold, hp))
           if (hp === 'celebrate') pose(hero, {speed: 0, celebrate: true, scarfUp: scarfOn || !!heldShown(view.hood?.hold, hp), joy: 1}, t, dt)
           else if (hp === 'raise') pose(hero, {speed: 0, scarfUp: true, joy: 1}, t, dt)
-          else pose(hero, {cycle: sim.ride === 'bike' ? bikeSeat() : null, speed: sim.ride ? 0 : sim.stagger > 0 ? 1 : sp, effort: sim.sprinting ? 0.7 : tired ? 0.7 : 0, panting: tired, stumble: sim.stagger > 0.5, lean: sim.ride === 'bike' ? 0.19 : sim.sprinting ? 0.1 : 0, lookY: gy, gaze: gy !== 0, lookDown: gy !== 0 && child && gd < 7 ? -0.18 : 0, mood: gy !== 0 ? 'smile' : 'warm', gesture: kicked ? 'kick' : null}, t, dt)
+          else pose(hero, {cycle: sim.ride === 'bike' ? onBike() : null, speed: sim.ride ? 0 : sim.stagger > 0 ? 1 : sp, effort: sim.sprinting ? 0.7 : tired ? 0.7 : 0, panting: tired, stumble: sim.stagger > 0.5, lean: sim.ride === 'bike' ? 0 : sim.sprinting ? 0.1 : 0, lookY: gy, gaze: gy !== 0, lookDown: gy !== 0 && child && gd < 7 ? -0.18 : 0, mood: gy !== 0 ? 'smile' : 'warm', gesture: kicked ? 'kick' : null}, t, dt)
         }
       }
       else pose(hero, {speed: sim.stagger > 0 ? 1 : sp, effort: sim.sprinting ? 0.9 : tired ? 0.7 : Math.min(sp / 9, 0.5), panting: tired, stumble: sim.stagger > 0.5, lean: sim.sprinting ? 0.1 : 0, carry: carrying, crouch: level.place === 'yard' && !sim.sprinting ? 0.55 : 0}, t, dt)
@@ -2541,13 +2541,10 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     troupe?.update(cam.position, talkDir ? talkFace?.fig ?? null : null, portraitQA ? undefined : {reach: lensReach(cam.near), minRank: view.film ? 2 : 1}, cam)
     if (bicycle) bicycle.visible=false
     hero.rotation.z = 0
-    // the crank turns with the ground the wheels cover (a town bike's gear: about 5.3 m a turn of the pedals)
-    if (sim.ride === 'bike') crank = (crank + dt * sim.speed / 5.3 * Math.PI * 2) % (Math.PI * 2)
     pets?.update({x: sim.x, z: sim.z, view: viewYaw()}, dt, sim.t)
     streetLife?.update(sim.t, {x: cam.position.x, z: cam.position.z})
     { let dh = sim.heading - lastHeading; dh = Math.atan2(Math.sin(dh), Math.cos(dh)); lastHeading = sim.heading
       const want = sim.ride && dt > 0 ? Math.max(-0.32, Math.min(0.32, -(dh / dt) * sim.speed * 0.06)) : 0; lean += (want - lean) * Math.min(1, dt * 6) }
-    if (!sim.ride && hero.visible && t - hipAt > 3 && sp < 0.2) { hipAt = t; hipBox.setFromObject(hero); const H = hipBox.max.y - hipBox.min.y; if (H > 0.8 && H < 2.3) hipH = H * 0.5 }
     if (scooter) scooter.visible=false
     if (sim.ride && hero.visible && !famDriving && !busRide && !view.film && !view.arena && !talkDir && !view.ending) {
       const vehicle = sim.ride==='bike' ? (bicycle ??= wheels(false, skin.p)) : (scooter ??= wheels(true, skin.p))
@@ -2555,10 +2552,10 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       vehicle.visible=true
       vehicle.position.copy(hero.position); vehicle.position.y = stood.get(hero)?.y ?? 0
       vehicle.rotation.y=hero.rotation.y; vehicle.rotation.z = 0
-      vehicle.scale.setScalar(heroAgeNow() < 13 ? .78 : 1)
-      // sat on the saddle: the hips come down to it (a standing body's hips are higher than a bike's seat), and the bike
-      // leans into a turn the way a rider's weight takes it
-      if (sim.ride === 'bike') { const k = heroAgeNow() < 13 ? .78 : 1; hero.position.y = (stood.get(hero)?.y ?? 0) - Math.max(0, heroHip() - .84 * k); vehicle.rotation.z = lean * .6; hero.rotation.z = lean }
+      vehicle.scale.setScalar(sim.ride === 'bike' ? bikeSize() : heroAgeNow() < 13 ? .78 : 1)
+      ;(vehicle.userData.turn as ((c: number, d: number) => void) | undefined)?.(pedals.crank, pedals.rolled / vehicle.scale.x)
+      // he sits on it by himself (human.ts rideBike); the two lean into a turn as one, the way a rider's weight takes it
+      if (sim.ride === 'bike') { hero.position.y = vehicle.position.y; vehicle.rotation.z = lean; hero.rotation.z = lean }
       if(sim.ride==='scooter') hero.position.y=(stood.get(hero)?.y ?? 0)+.15
     }
     if (famDriving || busRide) { hero.visible = false; hands.visible = false }
@@ -2929,7 +2926,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     }
     return {n, skinned: sk, looks: looks.size, idles, feet}
   }
-  const stats = (): StageStats => ({failed: failed.slice(), lateWarm, warming: warmBusy, programs: (renderer.info as THREE.WebGLInfo & {programs?: unknown[] | null}).programs?.length ?? 0, calls: lastCalls, triangles: lastTris, ms: Math.round(govMs * 10) / 10, fps: Math.round(1000 / Math.max(1, govMs)), scale: sharp ? SCALES[gov]! * dprMax : SCALES[gov]!, mirror: mirrorN, textures: renderer.info.memory.textures, geometries: renderer.info.memory.geometries, dry: !!day?.dry, wet: day ? Math.round(day.light.wet * 100) / 100 : undefined, cpu: Math.round(cpuMs * 10) / 10, draw: Math.round(drawMs * 10) / 10, smooth, lens: {x: +cam.position.x.toFixed(2), y: +cam.position.y.toFixed(2), z: +cam.position.z.toFixed(2), near: +cam.near.toFixed(2), fov: +cam.fov.toFixed(1), arm: +armK.toFixed(2)}})
+  const stats = (): StageStats => ({failed: failed.slice(), lateWarm, warming: warmBusy, programs: (renderer.info as THREE.WebGLInfo & {programs?: unknown[] | null}).programs?.length ?? 0, calls: lastCalls, triangles: lastTris, ms: Math.round(govMs * 10) / 10, fps: Math.round(1000 / Math.max(1, govMs)), scale: sharp ? SCALES[gov]! * dprMax : SCALES[gov]!, mirror: mirrorN, textures: renderer.info.memory.textures, geometries: renderer.info.memory.geometries, dry: !!day?.dry, wet: day ? Math.round(day.light.wet * 100) / 100 : undefined, cpu: Math.round(cpuMs * 10) / 10, draw: Math.round(drawMs * 10) / 10, smooth, held: {hurt: gpuHurt(), can: canSm, top: sharp ? sharp.max : dprMax}, lens: {x: +cam.position.x.toFixed(2), y: +cam.position.y.toFixed(2), z: +cam.position.z.toFixed(2), near: +cam.near.toFixed(2), fov: +cam.fov.toFixed(1), arm: +armK.toFixed(2)}})
   /** the match the ground watches, this frame: how near a goal the ball is, for the stand's sound (HoodHost) */
   let crowdNow: {danger: number; since: number | null; phase: string} | null = null
   const pickAt = (nx: number, ny: number) => {
