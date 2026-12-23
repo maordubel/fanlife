@@ -2461,17 +2461,18 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     }
     if (portraitQA) aimPortrait(portraitQA)
     // over his shoulder in the street, whatever stands within arm's reach of the lens (a post, a bike, an awning's edge) is not in the picture
-    { let near = portraitQA ? portraitNear : level.hood && view.film ? view.film.cam.near ?? 0.05 : level.hood && view.cam === 'chase' && !view.hood?.talk && !view.brief ? (homeRoom !== null ? Math.max(0.45, nearIn) : 1.6) : 0.05
+    // an act has its own lens: the street's and the home's cuts would take him, the bus and the ball out of the picture
+    { let near = portraitQA ? portraitNear : level.hood && view.film ? view.film.cam.near ?? 0.05 : level.hood && view.arena ? 0.3 : level.hood && view.cam === 'chase' && !view.hood?.talk && !view.brief ? (homeRoom !== null ? Math.max(0.45, nearIn) : 1.6) : 0.05
       // the flat's front wall between the lens and him (the hand-over at the door, a talk on the step): the near plane
       // stands just past the facade, so the lens films through it instead of filming its plaster
       const hmF = level.hood?.home
-      if (hmF && !view.film && !portraitQA && Math.abs(sim.z - hmF.door.z) < 8 && (sim.x < hmF.wallX) !== (cam.position.x < hmF.wallX)) { cam.getWorldDirection(viewDir)
+      if (hmF && !view.film && !view.arena && !portraitQA && Math.abs(sim.z - hmF.door.z) < 8 && (sim.x < hmF.wallX) !== (cam.position.x < hmF.wallX)) { cam.getWorldDirection(viewDir)
         const t = (hmF.wallX - cam.position.x) / (Math.abs(viewDir.x) > 0.05 ? viewDir.x : NaN), toHim = Math.hypot(sim.x - cam.position.x, sim.z - cam.position.z)
         if (t > 0 && t + 0.15 < toHim - 0.5) near = Math.max(near, t + 0.15) }
       // ONE camera in the flat (owner, 15.12.2026): the lens stands where the street's rig puts it, often outside the home
       // block; everything between it and the flat (the block's own plaster, its balconies, the next wall) is cut by the near
       // plane, which stands where its line of sight enters the flat. Nothing in the flat is ever cut, nothing outside is moved.
-      if (hmF && !view.film && !portraitQA && view.cam === 'chase' && roomAt(hmF, sim.x, sim.z)) {
+      if (hmF && !view.film && !view.arena && !portraitQA && view.cam === 'chase' && roomAt(hmF, sim.x, sim.z)) {
         const rs = Object.values(hmF.rooms), x0 = Math.min(...rs.map(r => r.x0)) - 0.2, x1 = Math.max(hmF.wallX, ...rs.map(r => r.x1)) + 0.2, z0 = Math.min(...rs.map(r => r.z0)) - 0.2, z1 = Math.max(...rs.map(r => r.z1)) + 0.2
         const px = cam.position.x, pz = cam.position.z
         if (px < x0 || px > x1 || pz < z0 || pz > z1) { cam.getWorldDirection(viewDir)
@@ -2482,7 +2483,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
           if (Number.isFinite(tin) && tin > 0 && tin < tout) near = Math.max(near, tin / g * 0.9) }
       }
       // In an alley the chase arm can be shorter than the normal 1.6 m near plane.
-      if (pilotCity && !homeRoom && !view.film && !portraitQA && view.cam==='chase' && pull<.995) {
+      if (pilotCity && !homeRoom && !view.film && !view.arena && !portraitQA && view.cam==='chase' && pull<.995) {
         near=Math.min(near,Math.max(.06,Math.hypot(cam.position.x-sim.x,cam.position.z-sim.z)*.32))
       }
       if (cam.near !== near) cam.near = near }

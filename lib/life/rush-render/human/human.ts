@@ -508,7 +508,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
         m.material = mat('bib|' + base.uuid + '|' + m.geometry.uuid, base, c => stewardBib(c, m.geometry))
       }
       // last, over every finish: the cloth under a raised arm
-      if (nm === 'tint_top' && !o.kitTex && (!a.look || a.id.startsWith('look-hero'))) openSleeves(m.material as THREE.MeshStandardMaterial)
+      if (!o.kitTex && (nm === 'tint_top' && (!a.look || a.id.startsWith('look-hero')) || nm === 'tint_trim' && !a.look)) openSleeves(m.material as THREE.MeshStandardMaterial)
       if (x.lite) m.castShadow = false
       if (/Teeth|Tongue/.test(n.name) || /Teeth|Tongue/.test(n.parent?.name ?? '')) h.mouth.push(m)
       if (/^(Brows|Lashes|Eyes|Teeth|Tongue)/.test(n.name) || /Teeth|Tongue/.test(n.parent?.name ?? '')) h.fine.push(m)
@@ -533,7 +533,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
     if (o.scarf) {
       const m = scarfMat(o.scarf.p), ms = scarfMat(o.scarf.s), R = (0.058 + (o.child ? 0.006 : 0)) * hs + 0.012, at = local('spine_03', 'neck_01', new THREE.Vector3())
       const ring = new THREE.Mesh(geo.ring, m); ring.position.set(at.x, at.y + 0.012 * hs, at.z + 0.012 * hs); ring.rotation.x = Math.PI / 2 + 0.34; ring.scale.set(R, R * 1.08, R * 0.9); chest.add(ring); h.scarf.push(ring)
-      for (const sd of [-1, 1]) { const tp = new THREE.Group(); tp.position.set(at.x + sd * 0.034 * hs, at.y - 0.03 * hs, at.z + R + 0.03 * hs); const tl = new THREE.Mesh(woven, m); const len = (0.3 + (sd > 0 ? 0.03 : 0)) * hs; tl.scale.set(0.07 * hs, len, 0.07 * hs); tp.add(tl)
+      for (const sd of [-1, 1]) { const tp = new THREE.Group(); tp.position.set(at.x + sd * 0.034 * hs, at.y - 0.03 * hs, at.z + R + 0.048 * hs); const tl = new THREE.Mesh(woven, m); const len = (0.3 + (sd > 0 ? 0.03 : 0)) * hs; tl.scale.set(0.07 * hs, len, 0.07 * hs); tp.add(tl)
         for (const at2 of [0.42, 0.7, 0.98]) { const bar = new THREE.Mesh(geo.tail, ms); bar.scale.set(0.072 * hs, 0.028 * hs, 0.085 * hs); bar.position.y = -len * at2 + 0.028 * hs; tp.add(bar) } chest.add(tp); h.tails.push(tp); h.scarf.push(tp) }
       h.scarf.forEach(s => s.traverse(n => { n.castShadow = !x.lite }))
     }
@@ -1080,7 +1080,8 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   for (let i = 0; i < h.tails.length; i++) {
     const tp = h.tails[i]!
     const drag = rhythm && live ? 1 - Math.exp(-dt * (i ? 12 : 16)) : 1
-    const pitchTarget = -0.2 + k * 0.7 + Math.sin(S.ph * Math.PI * 4 + i) * 0.14 * moving + Math.sin(t * 1.7 + i + S.seed) * 0.035 - lean * 0.6
+    // it lies on his chest and never goes into it: running presses it flat, no further
+    const pitchTarget = Math.min(-0.13, -0.24 + k * 0.7 + Math.sin(S.ph * Math.PI * 4 + i) * 0.14 * moving + Math.sin(t * 1.7 + i + S.seed) * 0.035 - lean * 0.6)
     const swayTarget = (i ? 1 : -1) * (0.06 + k * 0.16) + clamp(S.yr * 0.06, -0.3, 0.3)
     tp.rotation.x += (pitchTarget - tp.rotation.x) * drag
     tp.rotation.z += (swayTarget - tp.rotation.z) * drag

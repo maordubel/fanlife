@@ -146,7 +146,7 @@
 @media (max-height: 540px) and (orientation: landscape), (min-width: 960px) {
   .shell[data-phase='intro'] .field, .shell[data-phase='result'] .field { inset-block-end: 0; inset-inline-start: 36%; }
   .veil { background: linear-gradient(to right, var(--lg-navy) 8%, color-mix(in srgb, var(--lg-navy) 82%, transparent) 30%, transparent 62%); }
-  .shell:dir(rtl) .veil { background: linear-gradient(to left, var(--lg-navy) 8%, color-mix(in srgb, var(--lg-navy) 82%, transparent) 30%, transparent 62%); }
+  :global([data-dir='rtl']) .shell[data-read] .veil { background: linear-gradient(to left, var(--lg-navy) 8%, color-mix(in srgb, var(--lg-navy) 82%, transparent) 30%, transparent 62%); }
   .intro, .result { inset-inline-end: auto; inset-block: 0; inline-size: min(40%, 560px); align-content: safe center; }
   .title { font-size: clamp(2.4rem, 11vh, 6.5rem); }
   .result { justify-items: start; text-align: start; }
@@ -154,7 +154,7 @@
 @media (min-width: 960px) {
   .shell { --pad: 32px; }
   .intro, .result { gap: 20px; padding: 48px 0 48px 64px; }
-  .shell:dir(rtl) :is(.intro, .result) { padding: 48px 64px 48px 0; }
+  :global([data-dir='rtl']) .shell[data-read] :is(.intro, .result) { padding: 48px 64px 48px 0; }
   .goal { font-size: 1.4rem; }
   .top { padding-block-start: 14px; }
   .score { gap: 20px; }

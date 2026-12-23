@@ -569,9 +569,11 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   const localRef = useRef(local); localRef.current = local
   const terraceCue = useRef({time: -100, section: 1, level: 0})
   const kidsWay = play.state.flags['love:kids']
+  /** a person's own name in the language on the glass now (the street was built before the words came: the name it holds may be the English one) */
+  const givenOf = (p: {id: PersonId; name?: string | null}) => p.name && p.id !== 'dad' ? castName(club.id, CAST_OF_PERSON[p.id], packNamesOf(club), hoodWord) ?? p.name : p.name
   const names = useMemo(() => {
     const out: Record<string, string> = {}
-    for (const p of level.hood!.people) out[p.id] = p.name ?? hoodWord(`hood.who.${p.id}` as HoodKey)
+    for (const p of level.hood!.people) out[p.id] = givenOf(p) ?? hoodWord(`hood.who.${p.id}` as HoodKey)
     // the neighbour slot is Ilan until 1999 and Batya from 2000 (the owner's directors' book; cast.ts → castWhoAt)
     if (castWhoAt('neighbour', streetYear) === 'ilan') out.neighbour = castName(club.id, 'ilan', packNamesOf(club), hoodWord) ?? out.neighbour!
     // the little one of the grown chapters is his own child, his godchild, or his mate's (story/drama/love.ts → love:kids)
@@ -585,7 +587,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   const vars = useMemo(() => ({mate: names.mate!, kiosk: names.kiosk === hoodWord('hood.who.kiosk') ? hoodWord('hood.who.kiosk').toLowerCase() : hoodWord('hood.who.kiosk.of', {name: names.kiosk!}), name: shell.name || heroDefault}), [names, shell.name, heroDefault])
   // the story's words name people by their first names (or the role's own word, lower case, mid-sentence)
   const storyVars = useMemo(() => {
-    const own = (id: string) => level.hood!.people.find(p => p.id === id)?.name ?? hoodWord(`hood.who.${id}` as HoodKey).toLowerCase()
+    const own = (id: string) => { const p = level.hood!.people.find(p => p.id === id); return (p && givenOf(p)) ?? hoodWord(`hood.who.${id}` as HoodKey).toLowerCase() }
     // the older one who keeps the hall's keys goes by the club's own name for him (never THE WORKER's Efi off its club)
     return {mate: own('mate'), kiosk: own('kiosk'), neighbour: names.neighbour ?? own('neighbour'), efi: castName(club.id, 'efi', packNamesOf(club), hoodWord) ?? hoodWord('hood.who.elder').toLowerCase(), ultras: gateNumber(club.id, 'friends-side') ?? '', name: shell.name || heroDefault}
   }, [level, shell.name, heroDefault, names, club])

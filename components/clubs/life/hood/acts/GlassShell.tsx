@@ -43,7 +43,7 @@ export function GlassShell({w, act, stage, flow, hud, cue, teach, onCommand, ban
   const live = phase === 'play', shown = controls.filter(c => c.thumb || buttons)
   const moves = cue.actions && (buttons || cue.actions.length === 1) ? cue.actions : null
   return (
-    <section className={css.shell} data-life="hood-act" data-glass="true" data-paused={flow.paused} data-act={act} data-phase={phase} data-done={phase === 'result'} data-tier={outcome?.tier} data-reduced={reduced} data-buttons={buttons} aria-label={title}>
+    <section className={css.shell} data-read={phase === 'intro' || phase === 'result' ? '' : undefined} data-life="hood-act" data-glass="true" data-paused={flow.paused} data-act={act} data-phase={phase} data-done={phase === 'result'} data-tier={outcome?.tier} data-reduced={reduced} data-buttons={buttons} aria-label={title}>
       <div className={css.field} data-life="act-field">
         {playfield}
         {phase === 'result' && outcome?.tier === 'clean' && <CrewReveal act={act} still={reduced} />}

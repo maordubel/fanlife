@@ -35,9 +35,12 @@ export function ClubBreak({things,club,year,mission,night,seed,reduced,age,kiosk
   return <>
     {kiosk&&table>=0&&<div className={css.offers}>{cards[table]}</div>}
     {mission==='cupboard'?kiosk&&table>=0&&list.length===1?null:<details className={css.shelf}><summary>{w('hood.break.shelf',{n:String(list.length-(kiosk&&table>=0?1:0))})}</summary>{board}</details>:board}
-    {active&&createPortal(<RoundDialog {...journal} year={year} colour={things.wing?.primary} round={active} shelf={shelf} name={things.wing?.name??club} crest={things.crest} reduced={reduced} back={()=>{set(null);if(mission==='cupboard')shuffle(n=>n+1)}} />,document.body)}
+    {active&&createPortal(<RoundDialog {...journal} year={year} colour={things.wing?.primary} round={active} shelf={shelf} name={things.wing?.name??club} crest={things.crest} reduced={reduced} back={()=>{set(null);if(mission==='cupboard')shuffle(n=>n+1)}} />,rootOf())}
   </>
 }
+/** the dialog hangs on the game itself, where the fonts and the colours of LIFE are (on the page's body it had neither) */
+const rootOf=()=>document.querySelector<HTMLElement>('[data-lang][data-dir]')??document.body
+
 function RoundDialog({round:r,shelf,name,crest,reduced,back,colour,...journal}:Journal & {colour?:string;round:Round;shelf:Pick<Shelf,'club'>&Partial<Shelf>;name:string;crest:string|null;reduced?:boolean;back:()=>void}){
   const ref=useRef<HTMLDialogElement>(null)
   const [run,setRun]=useState(0)
@@ -65,7 +68,7 @@ function RoundDialog({round:r,shelf,name,crest,reduced,back,colour,...journal}:J
 }
 /** the table at the café, opened from the café itself: the same game, sat down to */
 export function CafeTable({things,club,...rest}:Journal&{things?:HoodThings;club:string;reduced?:boolean;back:()=>void}){
-  return createPortal(<RoundDialog {...rest} colour={things?.wing?.primary} round={{kind:'rumble'}} shelf={things?.shelf??{club}} name={things?.wing?.name??club} crest={things?.crest??null}/>,document.body)
+  return createPortal(<RoundDialog {...rest} colour={things?.wing?.primary} round={{kind:'rumble'}} shelf={things?.shelf??{club}} name={things?.wing?.name??club} crest={things?.crest??null}/>,rootOf())
 }
 function Pick({q,fixture,back,art}:{art?:React.ReactNode;q:SlipQuestion;fixture:string;back:()=>void}){
   const [picked,set]=useState<number|null>(null)
@@ -230,6 +233,7 @@ function Legends({men,team,vote,save,back}:Journal&{men:Man[];back:()=>void}){
 function Cafe({club,paid,save,rival,record,year,back}:Journal&{club:string;back:()=>void}){
   const frame=useRef<HTMLIFrameElement>(null)
   const [ticket]=useState(()=>crypto.getRandomValues(new Uint32Array(3)).join('-'))
+  const [dealt,deal]=useState(false)
   const [result,show]=useState(''),[said,say]=useState(()=>record?sayOf(record,'sit'):'')
   // the page behind the frame says how long a game was kept waiting; the newest save is always the one that is called
   const keep=useRef(save);keep.current=save
@@ -255,5 +259,6 @@ function Cafe({club,paid,save,rival,record,year,back}:Journal&{club:string;back:
       <button type="button" className="min-h-tap" aria-label={w('hood.break.close')} onClick={back}>×</button>
       <p className={css.word}>{rival&&record?w(said):null}<small role="status">{result||w(paid?'hood.break.cafe.paid':'hood.break.cafe.earn')}{rival&&record&&played(record)>0&&record.us!==null?' · '+w('hood.break.cafe.last',{score:record.us+'–'+record.them}):''}</small></p>
     </header>
-    <iframe title={w('hood.break.cafe.frame')} className={css.rumble} ref={frame} name={'life-cafe-'+ticket} src={path}/></>
+    {!dealt&&<p className={css.dealing} role="status">{w('hood.break.cafe.dealing')}</p>}
+    <iframe onLoad={()=>deal(true)} data-dealt={dealt} title={w('hood.break.cafe.frame')} className={css.rumble} ref={frame} name={'life-cafe-'+ticket} src={path}/></>
 }

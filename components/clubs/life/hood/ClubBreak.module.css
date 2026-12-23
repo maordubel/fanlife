@@ -18,6 +18,8 @@
 .top img{width:45px;height:48px;object-fit:contain}
 .top>div{flex:1}
 .top small,.pick small{color:var(--green);font-size:12px}
+/* each line reads from its own side: Hebrew from the right, a name in Latin letters from the left */
+.game :is(h2,h3,p,small,strong,span,button,li){unicode-bidi:plaintext}
 .game h2,.game h3{margin:0;text-wrap:balance;font-weight:400;font-family:var(--lg-head);line-height:1.18}
 .game h2{font-size:clamp(24px,8.5vw,36px);text-transform:uppercase;letter-spacing:.3px}
 .top button{font:400 29px/1 var(--lg-body);border-radius:50%;background:color-mix(in srgb, var(--life-scene-black) 13%, transparent)}
@@ -63,6 +65,9 @@
 .game .inner[data-mode=rumble]{width:100%;height:100dvh;padding-inline:0;padding-bottom:0}
 .game .inner[data-mode=rumble]>*:not(iframe){margin:0 12px}
 .inner a{color:var(--green)}
+.dealing{position:absolute;inset:auto 0 45%;margin:0;text-align:center;font:400 clamp(1.8rem,9vw,3rem)/1 var(--lg-head);color:var(--life-scene-cream)}
+/* an empty frame is a white page: it is shown when the table is laid */
+.rumble[data-dealt=false]{opacity:0}
 .rumble{flex:1;min-height:220px;border:none;width:100%;background:var(--life-scene-black)}
 .rack,.caseFile,.ballot,.field{position:relative;isolation:isolate;box-shadow:0 14px 26px color-mix(in srgb, var(--life-scene-black) 33%, transparent),0 1px color-mix(in srgb, var(--life-scene-white) 20%, transparent) inset;overflow:hidden;border-radius:12px}
 .rack{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb, var(--life-scene-awning-cream) 58%, transparent),transparent 65%),repeating-linear-gradient(90deg,var(--life-scene-hair),color-mix(in srgb, var(--life-scene-roof-brown) 46%, var(--life-scene-hair)) 19%,var(--life-scene-hair) 19.8%,var(--life-scene-hair) 20%);padding:16px 0 8px}

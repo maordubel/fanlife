@@ -37,12 +37,12 @@ export function entryOf(s: Act3dState): FilmShot[] {
       const ball = v3(K.rest.u, 0.12, K.rest.v), goal = (s as KickS).variant === 'goal', far = goal ? K.goalV : (s as KickS).variant === 'pass' ? 7 : K.wallV
       // the pass: the one who waits for it, his arm up, at the far side; then him, with the ball
       if ((s as KickS).variant === 'pass') { const r = v3((s as KickS).runnerU, 0, 7); return [
-        shot(1.8, [near(r, v3(2.5, 1.3, -0.7)), near(r, v3(0, 1.05, 0)), 40], [near(r, v3(2.1, 1.4, -0.45)), near(r, v3(0, 1.15, 0)), 36], 'bounce'),
+        shot(1.8, [near(r, v3(3.4, 1.45, -1.1)), near(r, v3(0, 1.3, 0)), 40], [near(r, v3(2.9, 1.5, -0.8)), near(r, v3(0, 1.38, 0)), 37], 'bounce'),
         shot(1.9, [v3(2.2, 1.05, 5.7), v3(0, 1, 0), 34], [v3(1.8, 1.15, 5.4), v3(0, 1.1, 0), 30]),
       ] }
       return [
-        // the ball on the chalk, and past it the one who has to be beaten
-        shot(1.7, [near(ball, v3(-0.5, 0.18, -1.15)), v3(0.1, 0.75, far), 40], [near(ball, v3(-0.32, 0.12, -0.85)), v3(0, 0.8, far), 36], 'bounce'),
+        // the ball on the chalk (from its open side: his own leg stands on the other), and past it the one who has to be beaten
+        shot(1.7, [near(ball, v3(0.14, 0.12, -1.15)), v3(0.1, 0.75, far), 40], [near(ball, v3(0.1, 0.09, -0.9)), v3(0, 0.8, far), 37], 'bounce'),
         // from the far side: him, small, with everything in front of him
         shot(1.9, [v3(goal ? 1.9 : 2.2, 1.05, far - 1.3), v3(0, 1, 0), 34], [v3(goal ? 1.5 : 1.8, 1.15, far - 1.6), v3(0, 1.1, 0), 30]),
       ]
