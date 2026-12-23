@@ -18,7 +18,7 @@ type Id = CastId | LookAsset
 const BODIES: readonly Id[] = ['look-fan-man-80s', 'look-fan-older-80s', 'look-fan-teen-80s', 'father_heavy', 'mother', 'look-fan-man-00s', 'look-fan-older-00s', 'look-fan-teen-00s', 'look-fan-man-20s', 'look-fan-older-20s', 'look-fan-teen-20s', 'teen']
 const LEVELS = 3
 /** how many of the nearest get each shape; everybody else on the steps gets the lightest */
-export const TERRACE_TIERS = {lite: [8, 26, 80], desk: [24, 80, 160]} as const
+export const TERRACE_TIERS = {lite: [12, 26, 80], desk: [24, 80, 160]} as const
 /** who stands on the steps, by decade: the men twice as many as the rest */
 export function terraceCast(year: number): readonly Id[] {
   const d = year < 1998 ? '80s' : year < 2012 ? '00s' : '20s'
@@ -41,7 +41,7 @@ export function readLists(buf: ArrayBuffer): Map<Id, Uint16Array[]> | null {
 }
 export const lists = () => (LISTS ??= fetch('/life/assets/cast/terrace.bin').then(r => (r.ok ? r.arrayBuffer() : null)).then(b => (b ? readLists(b) : null)).catch(() => null).then(m => { if (!m) LISTS = null; return m }))
 
-const POSE = [['idle_2', 0.3], ['talk_2', 0.42], ['cheer', 0.25]] as const
+const POSE = [['idle_3', 0.3], ['idle_2', 0.42], ['cheer', 0.25]] as const
 /** the three poses of one body as one geometry: position (standing), aAlt (the other way of standing), aUp (arms up) */
 function posed(a: CharAsset): {geo: T.BufferGeometry; map: T.Texture} | null {
   const b = POSE.map(([c, at]) => bakeLod(a, c, at)); if (b.some(x => !x) || !b[0]!.map) { b.forEach(x => x?.geo.dispose()); return null }
