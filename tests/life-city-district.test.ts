@@ -100,10 +100,10 @@ describe('the GIS audit ratchet: doors, walled-off streets and bus shelters', as
   const {cityLevel} = await import('@/lib/life/hood/district/level')
   const {onRoad} = await import('@/lib/life/hood/district/footprints')
   const {openGround} = await import('@/lib/life/rush/sim')
-  const {cumOf, beside, BUS} = await import('@/lib/life/hood/district/bus')
+  const {cumOf, beside, shelterOf} = await import('@/lib/life/hood/district/bus')
   const KNOWN: Record<string, {doorOnRoad: string[]; walledStreets: number[]; shelterWrongSide: number[]; shelterOnRoad: number[]; shelterNotWalkable: number[]}> = {
-    'hapoel-tel-aviv': {doorOnRoad: ['bus', 'club-store', 'corner', 'fanlife-store', 'school'], walledStreets: [149905942, 835222220], shelterWrongSide: [1803004459, 1803068450], shelterOnRoad: [3], shelterNotWalkable: [0, 6]},
-    'panathinaikos': {doorOnRoad: ['bus'], walledStreets: [], shelterWrongSide: [], shelterOnRoad: [0], shelterNotWalkable: [1]},
+    'hapoel-tel-aviv': {doorOnRoad: [], walledStreets: [], shelterWrongSide: [], shelterOnRoad: [], shelterNotWalkable: []},
+    'panathinaikos': {doorOnRoad: [], walledStreets: [], shelterWrongSide: [], shelterOnRoad: [], shelterNotWalkable: []},
   }
   for (const id of CLUBS) it(`${id}: no fault beyond the audit's list`, () => {
     const d = JSON.parse(readFileSync(`public/life/city/${id}.json`, 'utf8')) as District
@@ -126,7 +126,7 @@ describe('the GIS audit ratchet: doors, walled-off streets and bus shelters', as
     // 3. the shelters: on the real pole's side, off the asphalt, and somewhere he can stand
     const bus = D.bus!, cum = cumOf(bus.line)
     bus.stops.forEach((st, i) => {
-      const sh = beside(bus.line, cum, st.d, BUS.shelter), p = beside(bus.line, cum, st.d, 0), q2 = beside(bus.line, cum, st.d + 1, 0)
+      const sh = shelterOf(bus, cum, i), p = beside(bus.line, cum, st.d, 0), q2 = beside(bus.line, cum, st.d + 1, 0)
       const side = (x: number, z: number) => (q2.x - p.x) * (z - p.z) - (q2.z - p.z) * (x - p.x)
       const off = Math.abs(side(st.at.x, st.at.z)) / (Math.hypot(q2.x - p.x, q2.z - p.z) || 1)
       if (st.osm && off >= 1.5 && Math.sign(side(sh.x, sh.z)) !== Math.sign(side(st.at.x, st.at.z))) expect(k.shelterWrongSide, `shelter of ${st.name} on the wrong side`).toContain(st.osm)

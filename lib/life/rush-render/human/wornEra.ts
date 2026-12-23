@@ -23,6 +23,8 @@ export const WORN_ITEMS: Readonly<Record<string, EraItem>> = {
   'scarf-knit': {id: 'scarf-knit', from: 1950, to: null},
   'apron': {id: 'apron', from: 1900, to: null},
   'bangles': {id: 'bangles', from: 1900, to: null},
+  // a supporter's own flag on a stick
+  'hand-flag': {id: 'hand-flag', from: 1900, to: null},
   'hair-second': {id: 'hair-second', from: 1900, to: null},
   // not drawn yet; here so nothing ever brings them early
   'walkman-headphones': {id: 'walkman-headphones', from: 1980, to: 2005},
@@ -36,7 +38,7 @@ export const WORN_ITEMS: Readonly<Record<string, EraItem>> = {
 /** the renderer's piece names → the worn thing they are. A piece with no row is never worn (a test holds the map whole). */
 export const PIECE_ITEM: Readonly<Record<string, keyof typeof WORN_ITEMS>> = {
   Acc_cap_flat: 'cap-flat', Hair_hat: 'cap-flat', Acc_beanie: 'beanie', Acc_glasses_round: 'glasses-round', Acc_glasses_square: 'glasses-square',
-  Acc_moustache: 'moustache', Acc_beard: 'beard', Acc_backpack: 'school-bag', Look_scarf: 'scarf-knit', Look_apron: 'apron', Look_bangles: 'bangles',
+  Acc_moustache: 'moustache', Acc_beard: 'beard', Acc_backpack: 'school-bag', Look_scarf: 'scarf-knit', Look_flag: 'hand-flag', Look_apron: 'apron', Look_bangles: 'bangles',
   Hair2: 'hair-second', pack: 'school-bag',
 }
 

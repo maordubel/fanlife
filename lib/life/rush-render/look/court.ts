@@ -18,10 +18,9 @@ export type CourtCtx = {
   rnd: () => number
 }
 
-const CARS = ['#8c8f94', '#3d5a80', '#d9d4c8', '#5b3a34', '#46604a'] as const
 const PLASTER = ['#d8cfbf', '#cfc4b0', '#c9c1b4', '#d6c8b2'] as const
 
-export function dressCourt(c: CourtCtx): {lights: THREE.PointLight[]} {
+export function dressCourt(c: CourtCtx): {lights: THREE.PointLight[]; parked: {x: number; z: number; ry: number}[]} {
   const {scene, plan: p, keep, std, rnd} = c, L = p.lot, G = p.lines
   const club = c.banned(c.skin.p) ? '#8a8f99' : c.skin.p
   const boxes: {m: THREE.Matrix4; c: THREE.Color}[] = [], q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0)
@@ -66,11 +65,8 @@ export function dressCourt(c: CourtCtx): {lights: THREE.PointLight[]} {
     block({x0: mid + 0.7, x1: L.x1 + 0.4, z0: L.z1 + 0.15, z1: L.z1 + 8.5}, 3, 'z-')
     block({x0: L.x0 - 8.5, x1: L.x0 - 0.15, z0: L.z0 + 0.6, z1: L.z1 + 8.5}, 3, 'x+') }
 
-  /* the cars along the edge: a body, a cabin, glass, wheels */
-  for (const car of p.cars) { const hex = CARS[Math.floor(rnd() * CARS.length)]!, cx = (car.x0 + car.x1) / 2, cz = (car.z0 + car.z1) / 2, len = car.z1 - car.z0, wd = car.x1 - car.x0, nose = car.face ? -1 : 1
-    at(hex, cx, cz, wd, len, 0.3, 0.86); at(hex, cx, cz - nose * len * 0.06, wd - 0.12, len * 0.5, 0.86, 1.36); at('#20262e', cx, cz - nose * len * 0.06, wd - 0.08, len * 0.44, 0.92, 1.3)
-    for (const dx of [-1, 1]) for (const dz of [-1, 1]) at('#17181b', cx + dx * (wd / 2 - 0.08), cz + dz * len * 0.31, 0.2, 0.62, 0.06, 0.62)
-    at('#d8d2c2', cx, cz + nose * (len / 2 - 0.02), wd - 0.3, 0.05, 0.52, 0.66) }
+  /* the cars along the edge: their places, the stage parks the real ones there (look/fleet.ts) */
+  const parked = p.cars.map(car => ({x: (car.x0 + car.x1) / 2, z: (car.z0 + car.z1) / 2, ry: car.face ? Math.PI : 0}))
 
   /* the mast: a tall pole, a cross arm, four lamps looking down at the lines */
   const lights: THREE.PointLight[] = [], M = p.mast
@@ -89,5 +85,5 @@ export function dressCourt(c: CourtCtx): {lights: THREE.PointLight[]} {
   const im = new THREE.InstancedMesh(box, keep(std('#ffffff', {roughness: 0.84})), boxes.length)
   boxes.forEach((b, i) => { im.setMatrixAt(i, b.m); im.setColorAt(i, b.c) }); im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true
   im.receiveShadow = true; im.frustumCulled = false; scene.add(im)
-  return {lights}
+  return {lights, parked}
 }

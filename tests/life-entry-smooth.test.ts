@@ -130,7 +130,7 @@ describe('the player opens in his own body (a slowed download)', () => {
     expect(stage).toMatch(/function heroAgeNow\(\): number \{ try \{ return heroAge \} catch \{ return o\.heroAge \?\? spec\.age \} \}/)
     expect(stage).not.toMatch(/catch \{ return spec\.age \}/)
     expect(host).toMatch(/createStage\(\{heroAge: openAge/)
-    expect(host).toMatch(/preloadHumans\(qualityEff === 'lite', heroBody\(openAge\)\.cast\)/)
+    expect(host).toMatch(/preloadHumans\(lightStreet\(qualityEff\), heroBody\(openAge\)\.cast\)/)
   })
   it('a new life opens as the six-year-old, a saved teenager as himself, a man as Dad\'s build', () => {
     expect(heroBody(6).cast).toBe('boy'); expect(heroBody(15).cast).toBe('teen'); expect(heroBody(24).cast).toBe('father')
@@ -226,7 +226,9 @@ describe('wiring (source guards)', () => {
     expect(stage).toMatch(/compileSafe\(probe, cam, scene\)\.finally\(\(\) => \{ want = [^;]+; lay\(\); frame\(wait\) \}\)/)
     // taken means the real material draws with a copy's program, never just "has some program" (it keeps its old one until drawn)
     expect(stage).toMatch(/want = new Set\(copies\.map\(prog\)\.filter\(Boolean\)\); lay\(\)/)
-    expect(stage).toMatch(/grounds\[name\]\.every\(m => want\.has\(prog\(m\)\)\)/)
+    // "own": the surface's materials without those that wear the city kit's ground already (look/cityKit.ts cityGround)
+    expect(stage).toMatch(/const own = grounds\[name\]\.filter\(m => !m\.userData\.cityGround\)/)
+    expect(stage).toMatch(/own\.every\(m => want\.has\(prog\(m\)\)\)/)
     // the warm compiles against the composer's target, so its programs are the ones the frame uses
     expect(stage).toMatch(/renderer\.setRenderTarget\(composer\.readBuffer\); mats = renderer\.compile/)
     expect(stage).toMatch(/freshTex/)

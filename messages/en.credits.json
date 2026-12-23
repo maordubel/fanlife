@@ -56,6 +56,8 @@
   "mapsUsed": "Used for: {d}",
   "scansTitle": "Street scans",
   "scansDesc": "Real buildings, corners and street furniture of Tel Aviv-Yafo and Athens, scanned by the people named here and placed in LIFE where they stand, or on a matching street.",
+  "petsTitle": "The animals of LIFE",
+  "petsDesc": "The family’s dog and cat in LIFE began as these two models. Their shape was changed, their coats were painted anew and their movements were made for the game.",
   "scansBy": "by {a}",
   "scansPlace": "In LIFE: {p}",
   "scansLicence": "CC BY 4.0",

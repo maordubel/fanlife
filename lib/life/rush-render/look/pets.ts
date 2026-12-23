@@ -1,11 +1,14 @@
 /**
- * LIFE · the family's animals, drawn (lib/life/hood/pets.ts): DUBEL, the pit bull and boxer mix, brown with a white chest,
- * blaze and socks, ears cropped upright; TUL, a grey tabby with white paws, curled on the sofa.
- * Soft rounded shapes in the flat's own light (no hard edges, no outline): the same quiet finish as the people.
- * DUBEL gets up when the hero comes in, trots to him, sits at his feet, wags; TUL breathes and flicks her tail.
+ * LIFE · the family's animals in their flat (rules: lib/life/hood/pets.ts): DUBEL, the pit bull and boxer mix, and TUL, the
+ * grey tabby. Their real bodies come from public/life/pets (look/petBody.ts) when the hero is near; the shapes drawn here
+ * in code stand in until a body is on the screen, and stay when no file comes.
+ * DUBEL gets up when the hero comes in, trots to him, wags, sits at his feet; alone, he looks round for him, goes back to
+ * bed and yawns. TUL sleeps curled on the sofa and sits up when the hero stands beside her.
  */
 import * as THREE from 'three'
 import type {HomePlan} from '@/lib/life/hood/places/home'
+import {onceDrawn} from './props'
+import {loadPet, newPlay, playPet, standPet, type PetBody, type PetFile, type PetPlay} from './petBody'
 import {catSpot, DUBEL, TUL, dogStep, newDog, type DogState, type Pet} from '@/lib/life/hood/pets'
 
 type Keep = <T extends {dispose(): void}>(x: T) => T
@@ -69,30 +72,91 @@ function buildCat(keep: Keep, pet: Pet) {
   return {g, body, head, tail}
 }
 
+const inHome = (p: HomePlan, x: number, z: number, m: number) => Object.values(p.rooms).some(r => x > r.x0 - m && x < r.x1 + m && z > r.z0 - m && z < r.z1 + m)
+
+/** the height of what really lies under a spot (a rug, a bed, the sofa's own cushion): the animals rest on what is seen */
+function restOn(root: THREE.Object3D, not: THREE.Object3D, x: number, z: number, from: number, to: number): number | null {
+  const ray = new THREE.Raycaster(new THREE.Vector3(x, from, z), new THREE.Vector3(0, -1, 0), 0, from - to)
+  for (const h of ray.intersectObjects(root.children.filter(k => k !== not), true)) {
+    if (!h.face || h.face.normal.clone().transformDirection(h.object.matrixWorld).y < 0.5) continue
+    let o: THREE.Object3D | null = h.object, seen = true
+    while (o) { if (!o.visible) seen = false; o = o.parent }
+    if (seen) return h.point.y
+  }
+  return null
+}
+
+/** a body that comes in two steps: the light one first, the full one when he is close; the drawn animal leaves with the first */
+function bodies(slot: THREE.Group, drawn: THREE.Object3D, ids: {far: PetFile; near: PetFile}, keep: Keep) {
+  let body: PetBody | null = null, has = 0, asked = 0
+  const ask = (step: 1 | 2) => {
+    if (asked >= step) return
+    asked = step
+    void loadPet(step === 2 ? ids.near : ids.far).then(src => {
+      if (!src || has >= step) return
+      const b = standPet(src, keep); if (!b) return
+      const old = body; has = step; slot.add(b.group)
+      onceDrawn(b.group, () => { drawn.visible = false; old?.group.removeFromParent() })
+      body = b
+    })
+  }
+  return {ask, now: () => body}
+}
+
 export function dressPets(c: {parent: THREE.Object3D; plan: HomePlan; keep: Keep}): PetsDress {
   const group = new THREE.Group(); group.name = 'home-pets'; c.parent.add(group)
-  const d = buildDog(c.keep, DUBEL); d.g.name = 'pet-dubel'; group.add(d.g)
-  const cat = buildCat(c.keep, TUL); cat.g.name = 'pet-tul'; group.add(cat.g)
-  const cs = catSpot(c.plan); cat.g.position.set(cs.x, cs.y, cs.z); cat.g.rotation.y = 0.4
-  let s = newDog(c.plan), lie = 1
-  const y = c.plan.y
+  const dogAt = new THREE.Group(), catAt = new THREE.Group(); dogAt.name = 'pet-dubel'; catAt.name = 'pet-tul'; group.add(dogAt, catAt)
+  const d = buildDog(c.keep, DUBEL); dogAt.add(d.g)
+  const cat = buildCat(c.keep, TUL); catAt.add(cat.g); cat.g.rotation.y = 0.4
+  const cs = catSpot(c.plan); catAt.position.set(cs.x, cs.y, cs.z)
+  const real = {dog: bodies(dogAt, d.g, {far: 'dubel-lod1', near: 'dubel'}, c.keep), cat: bodies(catAt, cat.g, {far: 'tul-lod1', near: 'tul'}, c.keep)}
+  const dogPlay: PetPlay = newPlay('lying'), catPlay: PetPlay = newPlay('asleep')
+  let s = newDog(c.plan), lie = 1, still = 0, feel = 0, dogY = c.plan.y, catY = cs.y, awake = 0
   return {
     group,
     dog: () => s,
     update(hero, dt, t) {
-      s = dogStep(s, c.plan, hero, Math.min(dt, 0.1))
-      d.g.position.set(s.x, y, s.z); d.g.rotation.y = s.face
-      // lying folds the legs and lowers the barrel; sitting drops the hind end; trotting swings the legs in pairs
-      lie += ((s.mode === 'lie' ? 1 : 0) - lie) * Math.min(1, dt * 3)
-      const sit = s.mode === 'sit' ? 1 : 0, trot = s.mode === 'trot' ? 1 : 0, sw = Math.sin(s.ph * Math.PI * 2) * 0.55 * trot
-      d.body.position.y = -0.26 * lie
-      d.body.rotation.x = -0.32 * sit * (1 - lie)
-      d.legs.forEach((leg, i) => { const front = i < 2; leg.rotation.x = (i === 0 || i === 3 ? sw : -sw) - (front ? 0 : 0.9 * sit) - 1.2 * lie * (front ? 1 : -1); leg.scale.y = 1 - 0.35 * lie })
-      d.tail.rotation.y = Math.sin(t * (sit || trot ? 11 : 2)) * (sit || trot ? 0.6 : 0.15)
-      d.head.rotation.x = lie * 0.35 + Math.sin(t * 1.3) * 0.03; d.head.rotation.y = s.mode === 'sit' ? Math.sin(t * 0.6) * 0.18 : 0
-      // TUL: slow breath, a flick of the tail now and then
-      cat.body.scale.y = 0.62 + Math.sin(t * 1.7) * 0.018
-      cat.tail.rotation.y = Math.max(0, Math.sin(t * 0.37)) ** 8 * 0.25
+      dt = Math.min(dt, 0.1)
+      if (hero && inHome(c.plan, hero.x, hero.z, 9)) { real.dog.ask(1); real.cat.ask(1) }
+      if (hero && inHome(c.plan, hero.x, hero.z, 1)) { real.dog.ask(2); real.cat.ask(2) }
+      const body = real.dog.now(), was = s
+      s = dogStep(s, c.plan, hero, dt)
+      // he gets up before he goes: no dog slides along the floor lying down
+      if (body && dogPlay.down > 0 && s.mode !== 'lie') s = {...s, x: was.x, z: was.z}
+      const metres = Math.hypot(s.x - was.x, s.z - was.z)
+      still = metres > 0.0005 ? 0 : still + dt
+      // what they lie on is measured on the room itself, now and then, while they rest
+      feel -= dt
+      if (feel < 0 && hero && inHome(c.plan, hero.x, hero.z, 3)) { feel = 2.5
+        if (still > 0.2) dogY = restOn(c.parent, group, s.x, s.z, c.plan.y + 0.3, c.plan.y - 0.05) ?? c.plan.y
+        catY = restOn(c.parent, group, cs.x, cs.z, cs.y + 0.35, c.plan.y + 0.2) ?? cs.y }
+      const goY = still > 0.2 ? dogY : c.plan.y
+      dogAt.position.set(s.x, dogAt.position.y + (goY - dogAt.position.y) * (t < 1 || !dogAt.position.y ? 1 : Math.min(1, dt * 6)), s.z); dogAt.rotation.y = s.face
+      catAt.position.y = catY
+      if (body) {
+        // he comes, stands a moment wagging, then sits; left alone he stands and looks round for the hero
+        const v = metres / Math.max(dt, 0.001), here = s.alone === 0
+        const want = s.mode === 'lie' ? 'lying' : metres > 0.0005 ? (v < 1 ? 'walk' : 'trot') : !here ? 'look' : still < 2.2 ? 'idle' : 'sit'
+        playPet(body, dogPlay, 'dog', want, metres, dt, here && s.mode !== 'lie' ? (want === 'idle' ? 1 : want === 'trot' ? 0.3 : 0.6 * (0.5 + 0.5 * Math.sin(t * 0.5))) : 0)
+      } else {
+        // the drawn dog: lying folds the legs and lowers the barrel; sitting drops the hind end; trotting swings the legs in pairs
+        lie += ((s.mode === 'lie' ? 1 : 0) - lie) * Math.min(1, dt * 3)
+        const sit = s.mode === 'sit' ? 1 : 0, trot = s.mode === 'trot' ? 1 : 0, sw = Math.sin(s.ph * Math.PI * 2) * 0.55 * trot
+        d.body.position.y = -0.26 * lie
+        d.body.rotation.x = -0.32 * sit * (1 - lie)
+        d.legs.forEach((leg, i) => { const front = i < 2; leg.rotation.x = (i === 0 || i === 3 ? sw : -sw) - (front ? 0 : 0.9 * sit) - 1.2 * lie * (front ? 1 : -1); leg.scale.y = 1 - 0.35 * lie })
+        d.tail.rotation.y = Math.sin(t * (sit || trot ? 11 : 2)) * (sit || trot ? 0.6 : 0.15)
+        d.head.rotation.x = lie * 0.35 + Math.sin(t * 1.3) * 0.03; d.head.rotation.y = s.mode === 'sit' ? Math.sin(t * 0.6) * 0.18 : 0
+      }
+      const her = real.cat.now()
+      if (her) {
+        // she sits up when he stands beside her, and curls up again a while after he has gone
+        awake = hero && Math.hypot(hero.x - cs.x, hero.z - cs.z) < 1.1 ? 10 : awake - dt
+        playPet(her, catPlay, 'cat', awake > 0 ? 'sit' : 'asleep', 0, dt)
+      } else {
+        cat.body.scale.y = 0.62 + Math.sin(t * 1.7) * 0.018
+        cat.tail.rotation.y = Math.max(0, Math.sin(t * 0.37)) ** 8 * 0.25
+      }
     },
   }
 }

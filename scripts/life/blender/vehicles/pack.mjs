@@ -21,7 +21,8 @@ fs.mkdirSync(OUT, {recursive: true})
 const stats = JSON.parse(fs.readFileSync(path.join(SRC, 'stats.json'), 'utf8'))
 const files = []
 const sha = f => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex')
-for (const pack of ['vehicles', 'props']) {
+// (the cars and buses are scripts/life/studio/objects now)
+for (const pack of ['props']) {
   const glb = path.join(OUT, `${pack}.glb`)
   execFileSync(GLTFPACK, ['-i', path.join(SRC, `${pack}.glb`), '-o', glb, '-cc', '-noq', '-kn', '-km', '-kv'], {stdio: 'ignore'})
   files.push(glb)

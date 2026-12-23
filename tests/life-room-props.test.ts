@@ -27,7 +27,7 @@ function pictures(id: string): [string, number, number][] {
 describe('LIFE room props (CC0, Poly Haven)', () => {
   it('every piece the code names ships, and every shipped piece is named', () => {
     const files = fs.readdirSync(DIR).filter(f => f.endsWith('.glb')).map(f => f.slice(0, -4)).sort()
-    expect(files).toEqual([...PROPS].sort())
+    expect(files).toEqual(PROPS.flatMap(id => [id, id + '-m']).sort()) // and each has a phone's packed copy
   })
   it('every piece carries its page, a CC0 licence, its authors and the hash of what was downloaded', () => {
     for (const id of PROPS) {
@@ -131,7 +131,7 @@ describe('LIFE room props (CC0, Poly Haven)', () => {
     const stage = fs.readFileSync('lib/life/rush-render/stage.ts', 'utf8')
     expect(stage).toContain('scene.userData.settled = '); expect(stage).toContain('propKeep.near(sim.x, sim.z)'); expect(stage).toContain('propKeep.end()')
     // a person stays in the picture while his new clothes are compiled
-    expect(stage).toMatch(/const shown = fresh\.filter\(o => o\.layers\.isEnabled\(0\) && !\(o as THREE\.SkinnedMesh\)\.isSkinnedMesh\)/)
+    expect(stage).toMatch(/const shown = fresh\.filter\(o => o\.layers\.isEnabled\(0\) && !inPerson\(o\)\)/)
     // no pack takes its drawn things away on arrival
     for (const f of ['venue', 'district']) expect(fs.readFileSync(`lib/life/rush-render/look/${f}.ts`, 'utf8')).not.toMatch(/ready: \(\) => \{ for \(const b of/)
   })

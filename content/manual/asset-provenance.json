@@ -2393,7 +2393,8 @@
       "origin": "free-licence",
       "folder": "public/life/city",
       "match": [
-        "*.json"
+        "*.json",
+        "athens/*.json"
       ],
       "sourceUrl": "https://www.openstreetmap.org/copyright",
       "sourceTitle": "OpenStreetMap contributors (ODbL 1.0) · Overture Maps Foundation / Microsoft ML Buildings (ODbL 1.0) · Tel Aviv-Yafo Municipality GIS open data (layers 513 buildings, 574 tree canopy 2024; municipal open-data terms, source cited)",
@@ -2420,12 +2421,44 @@
       "noteHe": "אומדני גובה מאטיקה לאחר התאמת טביעות מבנים. מקור, טווח וחפיפה בכל שורה, הורדה וקרדיט בעמוד הקרדיטים."
     },
     {
+      "key": "life-city-kit",
+      "kind": "backdrop",
+      "origin": "free-licence",
+      "folder": "public/life/city",
+      "match": [
+        "kit/*.webp",
+        "kit/*.ktx2",
+        "kit/kit.glb",
+        "kit/kit.json"
+      ],
+      "sourceUrl": "https://polyhaven.com/license",
+      "sourceTitle": "Poly Haven textures (CC0): beige_wall_001, peeling_painted_wall, white_rough_plaster, cracked_concrete_wall, rough_plaster_broken, concrete_wall_008, granular_concrete, cracked_concrete, asphalt_02, asphalt_04, marble_01, terrazzo_tiles, wood_table_worn, rusty_metal, tree_bark_03",
+      "treatment": [
+        "resize",
+        "encode-webp"
+      ],
+      "confidence": 2,
+      "noteHe": "ערכת חזיתות העיר של LIFE: הצורות נבנו ונאפו ב־Blender בקוד הפרויקט (scripts/life/blender/city), החומרים מ־Poly Haven ברישיון CC0. השלטים והכרזות הם מילים אמיתיות בעברית וביוונית שצוירו בקוד, בלי שם עסק אמיתי ובלי סמל."
+    },
+    {
+      "key": "city-texture-park",
+      "kind": "backdrop",
+      "origin": "free-licence",
+      "folder": "public/life/city",
+      "match": ["tex/park.webp"],
+      "sourceUrl": "https://ambientcg.com/view?id=Ground037",
+      "sourceTitle": "ambientCG Ground037 (CC0 1.0)",
+      "treatment": ["resize", "encode-webp"],
+      "confidence": 2,
+      "noteHe": "עשב ואדמה בגינות העיר ומסביב לאצטדיון. CC0 מ־ambientCG, הגוון הוסט לירוק יבש."
+    },
+    {
       "key": "city-textures-polyhaven",
       "kind": "backdrop",
       "origin": "free-licence",
       "folder": "public/life/city",
       "match": [
-        "tex/*.webp"
+        "tex/asphalt.webp", "tex/cobble.webp", "tex/concrete.webp", "tex/mosaic.webp", "tex/plaster-a.webp", "tex/plaster-b.webp", "tex/promenade.webp", "tex/shutter.webp", "tex/sidewalk-ath.webp", "tex/sidewalk-tlv.webp", "tex/terrazzo.webp", "tex/weathered.webp"
       ],
       "sourceUrl": "https://polyhaven.com/license",
       "sourceTitle": "Poly Haven textures (CC0)",
@@ -2449,7 +2482,7 @@
         "encode-webp"
       ],
       "confidence": 2,
-      "noteHe": "המכוניות, האוטובוסים, הטרוליבוס של אתונה, פנסי הרחוב, הקיוסקים וסככות התחנה של הרחוב: נבנו בבלנדר מקוד שבמאגר הזה, בלי שום מודל או טקסטורה שהורדו, בלי מותג ובלי סמל. האור, הנורמלים והחומרים נאפו לאטלס אחד לכל חבילה; הצבע של כל מכונית הוא הצבע שלה במופע, דרך האיסורים של המועדון. הקבצים, הגדלים וה־SHA-256 ב־public/life/vehicles/manifest.json.",
+      "noteHe": "פנסי הרחוב, הקיוסקים וסככות התחנה של הרחוב: נבנו בבלנדר מקוד שבמאגר הזה, בלי שום מודל או טקסטורה שהורדו, בלי מותג ובלי סמל. האור, הנורמלים והחומרים נאפו לאטלס אחד לכל חבילה; הקבצים, הגדלים וה־SHA-256 ב־public/life/vehicles/manifest.json.",
       "match": [
         "*.glb",
         "*.webp",
@@ -2486,6 +2519,7 @@
         "manifest.json",
         "tlv/tlv-*.glb",
         "tlv/jaffa-ottoman-sabil.glb",
+        "tlv/jaffa-ottoman-sabil-m.glb",
         "ath/ath-*.glb"
       ],
       "sourceUrl": "https://creativecommons.org/licenses/by/4.0/",
@@ -2507,7 +2541,8 @@
       "origin": "third-party-archive",
       "folder": "public/life/scans",
       "match": [
-        "tlv/jaffa-saray-square.glb"
+        "tlv/jaffa-saray-square.glb",
+        "tlv/jaffa-saray-square-m.glb"
       ],
       "sourceUrl": "https://arrival.space/old_jaffa",
       "sourceTitle": "Jaffa3 by scanthecity (Scan The City), arrival.space/old_jaffa: the space's collision mesh coloured from its Gaussian splat (scripts/life/scans/splat-mesh.py), used with the creator's public permission as stated by the owner on 19.12.2026; link to the permission post pending from the owner. Not CC-BY.",
@@ -2521,6 +2556,27 @@
       ],
       "confidence": 1,
       "noteHe": "הכיכר ביפו העתיקה מתוך הסריקה של Scan The City ב־arrival.space. לפי הבעלים, היוצר פרסם שהוא מתיר לקחת אותה; הקישור לפרסום עדיין חסר, ולכן הביטחון 1 עד שיתווסף."
+    },
+    {
+      "key": "life-family-animals-cc-by",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/pets",
+      "sourceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceTitle": "Sketchfab, CC BY 4.0 • German Great Dane by sujirour (sketchfab.com/3d-models/db650c92277e4880ab445c8d25d1fe4b) • 3d modelling my cat: Fripouille by guillaume bolis (sketchfab.com/3d-models/0ab14bf98e754f8d90fe1bf1c84ca66c); original SHA-256 per base in public/life/pets/manifest.json; reshaped, painted by code and animated by scripts/life/pets, 22.12.2026",
+      "treatment": [
+        "simplify-mesh",
+        "resize",
+        "encode-webp",
+        "meshopt"
+      ],
+      "confidence": 2,
+      "noteHe": "הכלב והחתולה של המשפחה במשחק. נבנו משני מודלים ברישיון CC BY 4.0: הצורה שונתה, הפרווה נצבעה מחדש בקוד והתנועות נוצרו למשחק. שני היוצרים מקבלים קרדיט בעמוד הקרדיטים.",
+      "match": [
+        "manifest.json",
+        "dubel*.glb",
+        "tul*.glb"
+      ]
     },
     {
       "key": "life-kiosk-dog",
@@ -2560,6 +2616,28 @@
       ]
     },
     {
+      "key": "life-blender-rooms",
+      "kind": "backdrop",
+      "origin": "free-licence",
+      "folder": "public/life/blender",
+      "sourceUrl": "https://ambientcg.com/license",
+      "sourceTitle": "ambientCG (CC0 1.0): Tiles040, Terrazzo005, Tiles107, Concrete031, Concrete034, Bricks059 · Poly Haven (CC0 1.0): wood_cabinet_worn_long, and the kloofendal_48d_partly_cloudy_puresky and urban_street_04 skies for the bake only · the FAN LIFE store set (shop_set.py, shop_export.py, shop_pack.py) with FAN LIFE's own magazine photographs, album stickers and the club crest from this repository and the Oswald font (SIL Open Font Licence, public/fonts) for its words · the family flat set (home_set.py) with Poly Haven models (CC0 1.0): ArmChair_01 (Kirill Sannikov), Ottoman_01 (Caspian Fortune), Television_01 (Gabriel Radić), electric_stove (Kuutti Siitonen), football (Amal Kumar), painted_wooden_chair_01 (Kuutti Siitonen), painted_wooden_stool (Kirill Sannikov), side_table_01 (James Ray Cock), the game's own rebuilt props and THE WORKER's alley plate (public/life/art) for the view · rooms modelled and baked by scripts/life/blender/rooms/ (flat.py, tunnel.py, kit.py, pack.py; Blender 4.2 LTS), 22.12.2026",
+      "treatment": [
+        "bake",
+        "resize",
+        "encode-webp"
+      ],
+      "confidence": 2,
+      "noteHe": "חדרי LIFE מבלנדר: הדירה של המשפחה (תל אביב/חיפה/פתח תקווה ואתונה) והמנהרה מתחת ליציע. נבנו בקנה מידה אמיתי מסקריפטים שבמאגר: בלטות טרצו וסף טרצו, מטבח פורמייקה של שנות ה־70 עד ה־90 עם כיור נירוסטה ותנור אמייל, דלפק, ארון טלוויזיה מטיק, חלונות אלומיניום עם תריס גלילה (טריסול) או תריסי עץ אתונאיים, אדן שיש, משקופים, ופינת כדורגל בצבעי המועדון. האור נאפה ב־Cycles (אפור, בלי צבע) ונכפל בכל משטח. החומרים CC0 מ־ambientCG ומ־Poly Haven; כל מקור, רישיון וגודל קובץ ב־public/life/blender/rooms/manifest.json.",
+      "match": [
+        "rooms/*.webp",
+        "rooms/*.glb",
+        "rooms/manifest.json",
+        "rooms/shop-fanlife.json",
+        "rooms/home-flat.json"
+      ]
+    },
+    {
       "key": "life-ussishkin-arena",
       "kind": "backdrop",
       "origin": "procedural",
@@ -2581,6 +2659,27 @@
       ]
     },
     {
+      "key": "life-bloomfield-old",
+      "kind": "backdrop",
+      "origin": "procedural",
+      "folder": "public/life/bloomfield",
+      "sourceUrl": "https://ambientcg.com/",
+      "sourceTitle": "FanLife LIFE • Bloomfield before the rebuild of 2016-2019, modelled and baked in Blender by scripts/life/blender/bloomfield/ (own geometry). Surface grain: ambientCG Concrete034, Concrete044B, PaintedPlaster017, Metal049A (CC0 1.0). Photographs measured for place and shape only, never shipped. Hashes in public/life/bloomfield/manifest.json",
+      "treatment": [
+        "bake",
+        "meshopt",
+        "encode-webp",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "אצטדיון בלומפילד לפני השיפוץ, נמדד משני תצלומי אוויר ונבנה בבלנדר מסקריפטים שבמאגר. מרקמי הבטון, הטיח והמתכת מ־ambientCG ברישיון CC0. התצלומים שימשו למדידה בלבד ואינם נשלחים. אין בו שם או סמל של אף חברה.",
+      "match": [
+        "*.glb",
+        "*.webp",
+        "manifest.json"
+      ]
+    },
+    {
       "key": "life-crew-duels",
       "kind": "backdrop",
       "origin": "original-artwork",
@@ -2596,6 +2695,1253 @@
         "atlas.webp",
         "athens.webp"
       ]
+    },
+    {
+      "key": "life-basis-helper",
+      "kind": "generated",
+      "origin": "free-licence",
+      "folder": "public/life/lib",
+      "match": [
+        "basis/*"
+      ],
+      "sourceUrl": "https://github.com/BinomialLLC/basis_universal",
+      "sourceTitle": "Basis Universal transcoder · Binomial LLC · Apache License 2.0 (as shipped with three.js r169)",
+      "treatment": [
+        "none"
+      ],
+      "confidence": 2,
+      "noteHe": "קוד עזר שפורש בטלפון תמונות ארוזות של LIFE. הועתק כמו שהוא מ-three.js; הרישיון המלא ב-LICENSE.txt לידו, ותמונת הניסיון try.ktx2 נוצרה כאן."
+    },
+    {
+      "key": "life-studio-objects-beetle",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "vehicles/beetle.glb",
+        "vehicles/beetle-lod1.glb",
+        "vehicles/beetle-m.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/2f3bea70178345c8b7cc4424886f9386",
+      "sourceTitle": "Beetle/Fusca (Version 2) · soujagah · CC BY 4.0",
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
+    },
+    {
+      "key": "life-studio-objects-fiat-500",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "vehicles/fiat-500.glb",
+        "vehicles/fiat-500-lod1.glb",
+        "vehicles/fiat-500-m.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/1fc5596cd7124e4ebb2e23b1d4439fc6",
+      "sourceTitle": "Italian compact car - Low poly model · Daniel Zhabotinsky · CC BY 4.0",
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
+    },
+    {
+      "key": "life-studio-objects-datsun-wagon",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "vehicles/datsun-wagon.glb",
+        "vehicles/datsun-wagon-lod1.glb",
+        "vehicles/datsun-wagon-m.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/eea2291a90f04a4b860c9e74be14f2d6",
+      "sourceTitle": "Datsun 510 Bluebird wagon - Low poly model · Daniel Zhabotinsky · CC BY 4.0",
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
+    },
+    {
+      "key": "life-studio-objects-peugeot-404",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "vehicles/peugeot-404.glb",
+        "vehicles/peugeot-404-lod1.glb",
+        "vehicles/peugeot-404-m.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/5d071f00d81743a09b9c81deac98c76f",
+      "sourceTitle": "Peugeot 404 Pick-up ( bâché ) · Mohamed Fsili · CC BY 4.0",
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
+    },
+    {
+      "key": "life-studio-objects-peugeot-404-open",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "vehicles/peugeot-404-open.glb",
+        "vehicles/peugeot-404-open-lod1.glb",
+        "vehicles/peugeot-404-open-m.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/1a4b4cfdad074045aad63afae4c1e8c7",
+      "sourceTitle": "Peugeot 404 Pick-up · Mohamed Fsili · CC BY 4.0",
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
+    },
+    {
+      "key": "life-studio-objects-vw-bus",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "vehicles/vw-bus.glb",
+        "vehicles/vw-bus-lod1.glb",
+        "vehicles/vw-bus-m.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/4e19f98e9e804a309ddd81e8b235ab88",
+      "sourceTitle": "VW Bus 1971 · Batuhan13 · CC BY 4.0",
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
+    },
+    {
+      "key": "life-studio-objects-renault-4",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "vehicles/renault-4.glb",
+        "vehicles/renault-4-lod1.glb",
+        "vehicles/renault-4-m.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/cfb86acde13541a7a6e45b46183580c3",
+      "sourceTitle": "renault 4L · Mohamed Fsili · CC BY 4.0",
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
+    },
+    {
+      "key": "life-studio-objects-lada-07",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "vehicles/lada-07.glb",
+        "vehicles/lada-07-lod1.glb",
+        "vehicles/lada-07-m.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/91270dab9d1a47c7ba7ffaaf8c8b0beb",
+      "sourceTitle": "Old Car - VAZ 2107 · Arkady Gribachev · CC BY 4.0",
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
+    },
+    {
+      "key": "life-studio-objects-lada-05",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "vehicles/lada-05.glb",
+        "vehicles/lada-05-lod1.glb",
+        "vehicles/lada-05-m.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/300e85f5786f48b3abd5f8ab3851c3a1",
+      "sourceTitle": "Lada Riva 1986 · pinokio21 · CC BY 4.0",
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
+    },
+    {
+      "key": "life-studio-objects-lada-04",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "vehicles/lada-04.glb",
+        "vehicles/lada-04-lod1.glb",
+        "vehicles/lada-04-m.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/ba563a31b4754a66a5f0e7f893145922",
+      "sourceTitle": "VAZ-2104 FREE · sMoKi · CC BY 4.0",
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
+    },
+    {
+      "key": "life-studio-objects-corolla-80",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "vehicles/corolla-80.glb",
+        "vehicles/corolla-80-lod1.glb",
+        "vehicles/corolla-80-m.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/2b30faa611e64177a94a69098d27d1fb",
+      "sourceTitle": "Toyota Corolla (KE80) · remtromol · CC BY 4.0",
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
+    },
+    {
+      "key": "life-studio-objects-sedan-83",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "vehicles/sedan-83.glb",
+        "vehicles/sedan-83-lod1.glb",
+        "vehicles/sedan-83-m.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/eea2763894544966b76463b0923266c0",
+      "sourceTitle": "Generic sedan 1983 - Low poly model · Daniel Zhabotinsky · CC BY 4.0",
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
+    },
+    {
+      "key": "life-studio-objects-sedan-84",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "vehicles/sedan-84.glb",
+        "vehicles/sedan-84-lod1.glb",
+        "vehicles/sedan-84-m.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/e2678da920cc4be68dbc193727919ffb",
+      "sourceTitle": "80s Generic midsize sedan - Low poly model · Daniel Zhabotinsky · CC BY 4.0",
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
+    },
+    {
+      "key": "life-studio-objects-sedan-86",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "vehicles/sedan-86.glb",
+        "vehicles/sedan-86-lod1.glb",
+        "vehicles/sedan-86-m.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/5c17c582ef9549798f694b660feea42a",
+      "sourceTitle": "Japanese sedan '86 - Low poly model · Daniel Zhabotinsky · CC BY 4.0",
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
+    },
+    {
+      "key": "life-studio-objects-peugeot-205",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "vehicles/peugeot-205.glb",
+        "vehicles/peugeot-205-lod1.glb",
+        "vehicles/peugeot-205-m.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/527949cddab34ea4b3b334b9a137d1be",
+      "sourceTitle": "Vehicle - Peugeot 205 · thcyrax · CC BY 4.0",
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
+    },
+    {
+      "key": "life-studio-objects-hatch-87",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "vehicles/hatch-87.glb",
+        "vehicles/hatch-87-lod1.glb",
+        "vehicles/hatch-87-m.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/02a509baed044eabb70cdab7d3bb7bb0",
+      "sourceTitle": "Toyota Tercel · Ashkelon · CC BY 4.0",
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
+    },
+    {
+      "key": "life-studio-objects-punto-95",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "vehicles/punto-95.glb",
+        "vehicles/punto-95-lod1.glb",
+        "vehicles/punto-95-m.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/48db6facb4b64e99b60f36b8c01185e1",
+      "sourceTitle": "(FREE) 1995 Fiat Punto GT · Karol Miklas · CC BY 4.0",
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
+    },
+    {
+      "key": "life-studio-objects-saloon-98",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "vehicles/saloon-98.glb",
+        "vehicles/saloon-98-lod1.glb",
+        "vehicles/saloon-98-m.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/72f36689982a4066b4382a7c2b5ecaa4",
+      "sourceTitle": "Suzuki Esteem 1998 (Saul Goodman version) · Artem P · CC BY 4.0",
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
+    },
+    {
+      "key": "life-studio-objects-saloon-10",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "vehicles/saloon-10.glb",
+        "vehicles/saloon-10-lod1.glb",
+        "vehicles/saloon-10-m.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/7fd6e15785fa4aa9bfd6e31eb7c97ba6",
+      "sourceTitle": "Generic sedan 2010 - Low poly model · Daniel Zhabotinsky · CC BY 4.0",
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
+    },
+    {
+      "key": "life-studio-objects-hatch-12",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "vehicles/hatch-12.glb",
+        "vehicles/hatch-12-lod1.glb",
+        "vehicles/hatch-12-m.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/055ff8a21b8d4d279debca089e2fafcd",
+      "sourceTitle": "Modern Hatchback - Low Poly model · Daniel Zhabotinsky · CC BY 4.0",
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
+    },
+    {
+      "key": "life-studio-objects-suv-15",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "vehicles/suv-15.glb",
+        "vehicles/suv-15-lod1.glb",
+        "vehicles/suv-15-m.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/7674a3bd168a451daf73fc0a33d39589",
+      "sourceTitle": "2015 Hyundai Tucson · razor24 · CC BY 4.0",
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
+    },
+    {
+      "key": "life-studio-objects-bus-65",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "vehicles/bus-65.glb",
+        "vehicles/bus-65-lod1.glb",
+        "vehicles/bus-65-m.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/c7cb694adeea44b2accb97946fb5d5e7",
+      "sourceTitle": "Bus USSR - low · Milionna · CC BY 4.0",
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
+    },
+    {
+      "key": "life-studio-objects-bus-82",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "vehicles/bus-82.glb",
+        "vehicles/bus-82-lod1.glb",
+        "vehicles/bus-82-m.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/14fe03d792914d51b6c6250b393c44fd",
+      "sourceTitle": "Generic Town Bus · own.guest · CC BY 4.0",
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
+    },
+    {
+      "key": "life-studio-objects-bus-05",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "vehicles/bus-05.glb",
+        "vehicles/bus-05-lod1.glb",
+        "vehicles/bus-05-m.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/eb264cd5dfe54d71b7b92c9702351338",
+      "sourceTitle": "lowpoly bus · RyanTree · CC BY 4.0",
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
+    },
+    {
+      "key": "life-studio-objects-bicycle-basket",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "street/bicycle-basket.glb",
+        "street/bicycle-basket-lod1.glb",
+        "street/bicycle-basket-m.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/692d4d1536f647acb6c7f652a99ecca7",
+      "sourceTitle": "family bike · kreems · CC BY 4.0",
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
+    },
+    {
+      "key": "life-studio-objects-scooter",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "street/scooter.glb",
+        "street/scooter-lod1.glb",
+        "street/scooter-m.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/eada9dfb586b4f638282935c0eacc963",
+      "sourceTitle": "Vespa SS180 v091 · graphix · CC BY 4.0",
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
+    },
+    {
+      "key": "life-studio-objects-dumpster",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "street/dumpster.glb",
+        "street/dumpster-lod1.glb",
+        "street/dumpster-m.glb",
+        "street/dumpster-open.glb",
+        "street/dumpster-open-lod1.glb",
+        "street/dumpster-open-m.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/3836ff67877248c2a820e6a969984aac",
+      "sourceTitle": "Trash can · bazz4r · CC BY 4.0",
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
+    },
+    {
+      "key": "life-studio-objects-bench-old",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "street/bench-old.glb",
+        "street/bench-old-lod1.glb",
+        "street/bench-old-m.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/05a29682a8984f828922270aea880f63",
+      "sourceTitle": "Bench · pinokio21 · CC BY 4.0",
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
+    },
+    {
+      "key": "life-studio-objects-bench-iron",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "street/bench-iron.glb",
+        "street/bench-iron-lod1.glb",
+        "street/bench-iron-m.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/84426d6537ac4cdc837d602ccabe7036",
+      "sourceTitle": "Park Bench · DutraBR98 · CC BY 4.0",
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
+    },
+    {
+      "key": "life-studio-objects-payphone",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "street/payphone.glb",
+        "street/payphone-lod1.glb",
+        "street/payphone-m.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/9b930054c78b4f8f8b50fe0f81507bf8",
+      "sourceTitle": "Payphone · DJMaesen · CC BY 4.0",
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
+    },
+    {
+      "key": "life-studio-objects-payphone-old",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "street/payphone-old.glb",
+        "street/payphone-old-lod1.glb",
+        "street/payphone-old-m.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/f5ba356c10624413ac881513175adbfd",
+      "sourceTitle": "Payphone · nika.tendetnik · CC BY 4.0",
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
+    },
+    {
+      "key": "life-studio-objects-bus-stop-old",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "street/bus-stop-old.glb",
+        "street/bus-stop-old-lod1.glb",
+        "street/bus-stop-old-m.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/e79f70d2e8494f55a1982bb75ab507e4",
+      "sourceTitle": "Bus Stop USSR · Milionna · CC BY 4.0",
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
+    },
+    {
+      "key": "life-studio-objects-pole",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "street/pole.glb",
+        "street/pole-lod1.glb",
+        "street/pole-m.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/19be5e32d7a44fcf8c6eb4f83e17bd25",
+      "sourceTitle": "Electric pole · DJMaesen · CC BY 4.0",
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
+    },
+    {
+      "key": "life-studio-objects-bin-old",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "street/bin-old.glb",
+        "street/bin-old-lod1.glb",
+        "street/bin-old-m.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/a4ca1a1764e841cc9ce9259e699aebd9",
+      "sourceTitle": "Trash Can 02 · katykate · CC BY 4.0",
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
+    },
+    {
+      "key": "life-studio-objects-chairs",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "street/chairs.glb",
+        "street/chairs-lod1.glb",
+        "street/chairs-m.glb",
+        "street/set-domino.glb",
+        "street/set-domino-lod1.glb",
+        "street/set-domino-m.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/3f63a5ab46df4f78a5df646001a5fced",
+      "sourceTitle": "Simple Plastic Chair · Artem P · CC BY 4.0",
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
+    },
+    {
+      "key": "life-studio-objects-crates-fruit",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "street/crates-fruit.glb",
+        "street/crates-fruit-lod1.glb",
+        "street/crates-fruit-m.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/9846beef2c6b46caadc4a547a4dcd144",
+      "sourceTitle": "Game Ready Fruit & Vegetable Asset Pack · Meerschaum Digital · CC BY 4.0",
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
+    },
+    {
+      "key": "life-studio-objects-crates-bottles",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "street/crates-bottles.glb",
+        "street/crates-bottles-lod1.glb",
+        "street/crates-bottles-m.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/4e73b67a61a54abcb917592aa3e76ea0",
+      "sourceTitle": "Box Of Bottles · Blender3D · CC BY 4.0",
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
+    },
+    {
+      "key": "life-studio-objects-plants-tins",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "street/plants-tins.glb",
+        "street/plants-tins-lod1.glb",
+        "street/plants-tins-m.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/1a68fc8877b847c6834ea29a7e65de7a",
+      "sourceTitle": "Potted Plant · Gonçalo Miranda · CC BY 4.0",
+      "makers": [
+        {
+          "title": "Potted Plant · laanita · CC BY 4.0",
+          "url": "https://sketchfab.com/3d-models/83986836419445edb3e507b9eb0c786b"
+        },
+        {
+          "title": "Pothos Potted Plant - Money Plant · AllQuad · CC BY 4.0",
+          "url": "https://sketchfab.com/3d-models/e9832f38484f4f85b3f9081b51fa3799"
+        }
+      ],
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
+    },
+    {
+      "key": "life-studio-objects-plants-pots",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "street/plants-pots.glb",
+        "street/plants-pots-lod1.glb",
+        "street/plants-pots-m.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/1a68fc8877b847c6834ea29a7e65de7a",
+      "sourceTitle": "Potted Plant · Gonçalo Miranda · CC BY 4.0",
+      "makers": [
+        {
+          "title": "Potted Plant · laanita · CC BY 4.0",
+          "url": "https://sketchfab.com/3d-models/83986836419445edb3e507b9eb0c786b"
+        }
+      ],
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
+    },
+    {
+      "key": "life-studio-objects-cat-tabby",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "small/cat-tabby.glb",
+        "small/cat-tabby-lod1.glb",
+        "small/cat-tabby-m.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/fc6e597a81ce4dc291dcca6a9e6888ba",
+      "sourceTitle": "cat Walk · Erina eka syaharani · CC BY 4.0",
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
+    },
+    {
+      "key": "life-studio-objects-cat-black",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "small/cat-black.glb",
+        "small/cat-black-lod1.glb",
+        "small/cat-black-m.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/aec25699660043a29595f9572149d1e8",
+      "sourceTitle": "An Animated Cat · Evil_Katz · CC BY 4.0",
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
+    },
+    {
+      "key": "life-studio-objects-set-cafe",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "street/set-cafe.glb",
+        "street/set-cafe-lod1.glb",
+        "street/set-cafe-m.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/30861044fa0d4d0b858cdc9eaa843af4",
+      "sourceTitle": "Simple Soviet Wooden Chair · Artem P · CC BY 4.0",
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
+    },
+    {
+      "key": "life-studio-objects-set-tavli",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "street/set-tavli.glb",
+        "street/set-tavli-lod1.glb",
+        "street/set-tavli-m.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/30861044fa0d4d0b858cdc9eaa843af4",
+      "sourceTitle": "Simple Soviet Wooden Chair · Artem P · CC BY 4.0",
+      "makers": [
+        {
+          "title": "Backgammon · Mohamed Awadeen · CC BY 4.0",
+          "url": "https://sketchfab.com/3d-models/e9c34a38d5a04ea7923a6577720b5194"
+        }
+      ],
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
+    },
+    {
+      "key": "life-studio-objects-set-garage",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "street/set-garage.glb",
+        "street/set-garage-lod1.glb",
+        "street/set-garage-m.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/3744ae124acd42f8aa3ffb9b8feec3ee",
+      "sourceTitle": "Hydraluic Car Jack · Abhiraj_Pratap_Singh · CC BY 4.0",
+      "makers": [
+        {
+          "title": "Old Rusted Bucket v3 · GameDev Nick · CC BY 4.0",
+          "url": "https://sketchfab.com/3d-models/ca0755cc9e2d4dfd920e51b6ca9e1243"
+        }
+      ],
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
+    },
+    {
+      "key": "life-studio-objects-set-school",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "street/set-school.glb",
+        "street/set-school-lod1.glb",
+        "street/set-school-m.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/21e271e606544f8a90412999f9889519",
+      "sourceTitle": "schoolbag · BuuMya · CC BY 4.0",
+      "makers": [
+        {
+          "title": "Leather Foot Ball \"Soccer\" · MAMA's Sneaker Stop · CC BY 4.0",
+          "url": "https://sketchfab.com/3d-models/408c38d8b34f49c18d1424fa8abd67a8"
+        },
+        {
+          "title": "Bike Rack · illustrationlogic · CC BY 4.0",
+          "url": "https://sketchfab.com/3d-models/c4aae071cc2543eeb98bcf1a76be40e4"
+        }
+      ],
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
+    },
+    {
+      "key": "life-studio-objects-set-goal",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "street/set-goal.glb",
+        "street/set-goal-lod1.glb",
+        "street/set-goal-m.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/21e271e606544f8a90412999f9889519",
+      "sourceTitle": "schoolbag · BuuMya · CC BY 4.0",
+      "makers": [
+        {
+          "title": "Leather Foot Ball \"Soccer\" · MAMA's Sneaker Stop · CC BY 4.0",
+          "url": "https://sketchfab.com/3d-models/408c38d8b34f49c18d1424fa8abd67a8"
+        }
+      ],
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
+    },
+    {
+      "key": "life-studio-objects-set-market",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "street/set-market.glb",
+        "street/set-market-lod1.glb",
+        "street/set-market-m.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/654306fc3ae344c7b9e7a9a40faca45b",
+      "sourceTitle": "Cabbage · Meerschaum Digital · CC BY 4.0",
+      "makers": [
+        {
+          "title": "Market Stall · Miguel Salgueiro · CC BY 4.0",
+          "url": "https://sketchfab.com/3d-models/8487a97ffa284a5e9787568bd0efcacd"
+        },
+        {
+          "title": "Game Ready Fruit & Vegetable Asset Pack · Meerschaum Digital · CC BY 4.0",
+          "url": "https://sketchfab.com/3d-models/9846beef2c6b46caadc4a547a4dcd144"
+        },
+        {
+          "title": "Watermelon (Game Ready / 2K PBR) · Meerschaum Digital · CC BY 4.0",
+          "url": "https://sketchfab.com/3d-models/c88c3221f0b9436293a69a641948c36d"
+        },
+        {
+          "title": "Sack_v1 · TheDrone · CC BY 4.0",
+          "url": "https://sketchfab.com/3d-models/f783ecf9285e409bb0aca8b4292fe153"
+        }
+      ],
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
+    },
+    {
+      "key": "life-studio-objects-set-build",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "street/set-build.glb",
+        "street/set-build-lod1.glb",
+        "street/set-build-m.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/107f6a1f6aa74449bcd32ef136311d86",
+      "sourceTitle": "A pile of sand · 3dhdscan · CC BY 4.0",
+      "makers": [
+        {
+          "title": "Stack Of Bricks (Game Ready / 2K PBR) · Meerschaum Digital · CC BY 4.0",
+          "url": "https://sketchfab.com/3d-models/1a9092ab6cb243d990fddad116f04825"
+        },
+        {
+          "title": "Wheelbarrow · Alex · CC BY 4.0",
+          "url": "https://sketchfab.com/3d-models/c0dcebcb0d4b47bd98df534334f4caf6"
+        },
+        {
+          "title": "Old Rusted Bucket v3 · GameDev Nick · CC BY 4.0",
+          "url": "https://sketchfab.com/3d-models/ca0755cc9e2d4dfd920e51b6ca9e1243"
+        },
+        {
+          "title": "Sack_v1 · TheDrone · CC BY 4.0",
+          "url": "https://sketchfab.com/3d-models/f783ecf9285e409bb0aca8b4292fe153"
+        }
+      ],
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט."
+    },
+    {
+      "key": "life-studio-objects-set-home",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/studio",
+      "match": [
+        "street/set-home.glb",
+        "street/set-home-lod1.glb",
+        "street/set-home-m.glb"
+      ],
+      "sourceUrl": "https://sketchfab.com/3d-models/1a68fc8877b847c6834ea29a7e65de7a",
+      "sourceTitle": "Potted Plant · Gonçalo Miranda · CC BY 4.0",
+      "makers": [
+        {
+          "title": "Simple Soviet Wooden Chair · Artem P · CC BY 4.0",
+          "url": "https://sketchfab.com/3d-models/30861044fa0d4d0b858cdc9eaa843af4"
+        },
+        {
+          "title": "Old Rusted Bucket v3 · GameDev Nick · CC BY 4.0",
+          "url": "https://sketchfab.com/3d-models/ca0755cc9e2d4dfd920e51b6ca9e1243"
+        },
+        {
+          "title": "Pothos Potted Plant - Money Plant · AllQuad · CC BY 4.0",
+          "url": "https://sketchfab.com/3d-models/e9832f38484f4f85b3f9081b51fa3799"
+        },
+        {
+          "title": "Broom · Shedmon · CC BY 4.0",
+          "url": "https://sketchfab.com/3d-models/fd007cd7f27648678e263c137f30a6c8"
+        }
+      ],
+      "treatment": [
+        "simplify-mesh",
+        "bake",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "מודל פתוח שעובד בבלנדר: גודל אמיתי, סמלים ולוחיות זרות הוסרו, צבע, אבק ובלאי של השנים, שלוש רמות פירוט. המטאטא (Broom, Shedmon): בדף כבר לא מופיע רישיון; מאגר Objaverse תיעד אותו כ־CC BY 4.0 ופתוח להורדה בזמן האיסוף (metadata/000-111, license: by, נבדק 23.12.2026)."
+    },
+    {
+      "key": "life-studio-objects-own",
+      "kind": "prop",
+      "origin": "procedural",
+      "folder": "public/life/studio",
+      "match": [
+        "street/crates-empty.glb",
+        "street/crates-empty-lod1.glb",
+        "street/crates-empty-m.glb",
+        "street/kiosk-shelf-el.glb",
+        "street/kiosk-shelf-el-lod1.glb",
+        "street/kiosk-shelf-el-m.glb",
+        "street/kiosk-shelf-he.glb",
+        "street/kiosk-shelf-he-lod1.glb",
+        "street/kiosk-shelf-he-m.glb",
+        "small/news-pile-el.glb",
+        "small/news-pile-el-lod1.glb",
+        "small/news-pile-el-m.glb",
+        "small/news-pile-he.glb",
+        "small/news-pile-he-lod1.glb",
+        "small/news-pile-he-m.glb",
+        "street/news-rack-el.glb",
+        "street/news-rack-el-lod1.glb",
+        "street/news-rack-el-m.glb",
+        "street/news-rack-he.glb",
+        "street/news-rack-he-lod1.glb",
+        "street/news-rack-he-m.glb",
+        "street/scarves.glb",
+        "street/scarves-lod1.glb",
+        "street/scarves-m.glb",
+        "street/set-rings.glb",
+        "street/set-rings-lod1.glb",
+        "street/set-rings-m.glb",
+        "street/set-tyres.glb",
+        "street/set-tyres-lod1.glb",
+        "street/set-tyres-m.glb",
+        "vehicles/plates.webp",
+        "vehicles/plates-normal.webp"
+      ],
+      "sourceUrl": null,
+      "sourceTitle": "scripts/life/studio/objects/goods.py + prints.py + plates.py (Blender 4.2 LTS), 22.12.2026",
+      "treatment": [
+        "bake",
+        "encode-webp",
+        "meshopt"
+      ],
+      "confidence": 2,
+      "noteHe": "סחורת הקיוסק, העיתונים, השולחנות, הכוסות, הדומינו ולוחיות הרישוי נבנו מקוד שבמאגר: בלי מותג, בלי מספר רכב אמיתי."
     }
   ]
 }

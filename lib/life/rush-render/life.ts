@@ -154,7 +154,8 @@ export function dressLife(x: LifeCtx): LifeDress {
   const wins: Win[] = []
   const hood = level.hood!
   const winZ: [number, number][] = [[-1, 3.2], [-1, -9], [1, -5], [1, -20], [-1, -27], [1, -38], [-1, -46]]
-  for (const [side, z] of winZ.slice(0, lite ? 4 : 7)) {
+  // (a real city has its own windows in its own walls: these stood at the drawn street's edge, in the air there)
+  for (const [side, z] of hood.city ? [] : winZ.slice(0, lite ? 4 : 7)) {
     if (level.crossings.some(c => Math.abs(z - c) < 10) || Math.abs(z - hood.kiosk.z) < 4 && side < 0) continue
     const wx = side * (W - 0.03), g = new THREE.Group(); g.position.set(wx, 1.75, z); g.rotation.y = -side * Math.PI / 2; scene.add(g)
     mesh(box, std('#3a2f28'), 0, 0, -0.02, 1.9, 1.6, 0.08, g)
@@ -165,7 +166,8 @@ export function dressLife(x: LifeCtx): LifeDress {
   }
   // the front door: light through the glass, light on the step and the pavement — home is the warmest place on the street
   { const d = hood.door
-    const pane = mesh(keep(new THREE.PlaneGeometry(0.62, 1.15)), glow('#c8703a', x.night ? 0.85 : 0.55), d.x + 0.1, 1.5, d.z); pane.rotation.y = Math.PI / 2
+    // (the city's home has its own door and glass: this pane hung beside it there as a dark board on the wall)
+    if (!hood.city) { const pane = mesh(keep(new THREE.PlaneGeometry(0.62, 1.15)), glow('#c8703a', x.night ? 0.85 : 0.55), d.x + 0.1, 1.5, d.z); pane.rotation.y = Math.PI / 2 }
     const halo = mesh(keep(new THREE.PlaneGeometry(3.4, 3.8)), keep(new THREE.MeshBasicMaterial({map: x.glowTex, color: '#ffb070', transparent: true, opacity: x.night ? 0.16 : 0.06, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false})), d.x + 0.14, 1.5, d.z); halo.rotation.y = Math.PI / 2
     pool(d.x + 2.2, d.z, 5.2, 4.2, '#ffb070', x.night ? 0.55 : 0.14) }
 

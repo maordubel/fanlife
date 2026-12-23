@@ -244,19 +244,18 @@ const EN = {
   /* the-promise */
   'story.m.the-promise.title': 'The Promise',
   'story.m.the-promise.offer': '“The big one. I kept two back, side by side: you promised your mate the next one together. Get him in with you.”',
-  'story.m.the-promise.again': '“Two tickets, one turnstile. Get your mate.”', 'story.m.the-promise.done': '“The next one, together. You meant it.”',
+  'story.m.the-promise.again': '“Two tickets, you and your mate, one turnstile. Go on.”', 'story.m.the-promise.done': '“You told your mate the next one, together. You meant it.”',
   'story.m.the-promise.a.the-final': 'Take the pair from the kiosk', 'story.m.the-promise.a.the-promise': 'Fetch your mate from his door', 'story.m.the-promise.a.both-halves': 'Give your mate your own seat',
-  'story.m.the-promise.c': 'Police across the road. Kick-off’s coming.',
+  'story.m.the-promise.c': 'A police line across the road to the ground, and kick-off coming.',
   'story.m.the-promise.c.through-the-line': 'Talk your way through the line', 'story.m.the-promise.c.the-long-way': 'Take the long way round, running',
   'story.m.the-promise.aftermath': 'Two stubs from one big night, yours and your mate’s, torn at the same turnstile.',
   'story.m.the-promise.aftermath.gate': 'No stubs this time: you and your mate at the gate, hearing it come over the wall, side by side all the same.',
   'story.m.the-promise.aftermath.witness': 'Your mate’s stub, torn at the turnstile. Yours stayed behind the counter: your shift paid for his ticket.',
   'story.mem.the-promise.aftermath.long-way': 'The long way round, running the last street with two tickets in your fist. Two stubs, torn at the same turnstile.',
-  'story.s.the-promise.kiosk': '“Two, side by side. Don’t lose his.”',
-  'story.s.the-promise.mate': '“You came. Like you said. Come on, then.”',
-  'story.s.the-promise.pair': '“For me? Side by side? Come on, then.”',
-
-  'story.s.the-promise.seat': '“Your own seat? Then I stand with you.”',
+  'story.s.the-promise.kiosk': '“Two, side by side, like you asked. Don’t lose his.”',
+  'story.s.the-promise.mate': '“You came to the door. Like you said you would. Come on, then.”',
+  'story.s.the-promise.pair': '“One for me? Side by side, like we said. Come on, then.”',
+  'story.s.the-promise.seat': '“Your own seat? For me? Then I stand where you stand, all night.”',
   'story.s.the-promise.after': '“The next one, together. You said it, and here we are at the whistle.”',
   'story.s.the-promise.after.gate': '“The next one, together, you said. Outside the wall still counts: we heard all of it.”',
   'story.s.the-promise.after.witness': '“You paid for my ticket with your shift. The next one, you’re in beside me.”',
@@ -503,6 +502,16 @@ const EN = {
   'story.m.gang-after-loss.a.the-joke': 'Let him do the joke', 'story.m.gang-after-loss.a.chips-for-all': 'Chips for everybody', 'story.m.gang-after-loss.aftermath': 'Nobody goes home alone after a loss.',
   'story.s.gang-after-loss.joke': '“What’s worse than that? Being them.”', 'story.s.gang-after-loss.after': '“See? Still a gang.”',
   'story.mem.gang.gate': 'The one who’s always first is already at the front, saving your place.', 'story.mem.gang.results': 'The one with the notebook writes tonight down before the whistle.', 'story.mem.gang.joker': 'The joker has the whole end singing before it starts.',
+  // what the crew's games left with him (crew-offers.ts), said by the people years later
+  'story.mem.crew.run': 'He still tells it to anyone who listens: the bus was right there, and you went back for him.',
+  'story.mem.crew.rumble': 'Your score is still chalked up at the café. Nobody dared wipe it.',
+  'story.mem.crew.wall': 'The wall at the corner has been painted over twice. They kept your letters.',
+  'story.mem.crew.march': 'On the way up somebody shouts for the front row. They mean you.',
+  'story.mem.crew.banner': 'The knots at the corner are yours. They hold.',
+  'story.mem.crew.trade': 'Between two pages of the album: the double he swapped you in the yard.',
+  'story.mem.crew.drum': 'The one on the drum looks round for you before the first beat.',
+  'story.mem.crew.care': 'An old dog at the square lifts his head at your step. Max.',
+  'story.mem.crew.print': 'Somebody still has a copy from that night at the machine, folded in four.',
 } as const
 
 export type ArcKey = keyof typeof EN

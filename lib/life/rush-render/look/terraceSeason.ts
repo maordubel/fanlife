@@ -1,6 +1,8 @@
 import * as T from 'three'
+import {READY} from '@/lib/life/hood/ready'
 import {rowY, rowZ, FRONT, GANGWAY} from '@/lib/life/hood/places/stand'
 import type {StandCtx} from './stand'
+import {oldBowl} from './bloomfieldOld'
 
 type Zone = 0 | 1 | 2
 export type Support = { time: number; section: number; level: number }
@@ -116,7 +118,7 @@ export function terraceSeason(c: StandCtx) {
     const y=rowY(p,row)+.78,z=rowZ(p,row),end=x+.38*dir
     strut(x,y,z,end,y+h,z,.029,steel)
     const g=new T.PlaneGeometry(w,w*.61,lite?8:16,lite?4:8)
-    const m=new T.Mesh(g,textiles[[[1,3],[0,2,1],[0,2,1,3]][Math.min(epoch,2)]![flags.length]!]!);m.position.set(end,y+h,z);m.userData={noMirror:true,dir,w,base:g.attributes.position!.array.slice()}
+    const m=new T.Mesh(g,textiles[(q=>q[flags.length%q.length]!)([[1,3],[0,2,1],[0,2,1,3]][Math.min(epoch,2)]!)]!);m.position.set(end,y+h,z);m.userData={noMirror:true,dir,w,base:g.attributes.position!.array.slice()}
     flags.push(m);root.add(m)
   }
   const floor=pitch.y,far=p.far.z0, left=p.terrace.x0
@@ -124,16 +126,16 @@ export function terraceSeason(c: StandCtx) {
   const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
   const choice=(cs:string[])=>cs[Math.floor(rand()*cs.length)]!
   const fans=(x:number,y:number,z:number,style:number,close:boolean)=>{
-    const tall=(!endView && rand()<.19 ? .64 : .88)+rand()*.21, phase=.83+rand()*.25, zone:Zone=x< -2?0:x>2?2:1
+    const tall=(!endView && rand()<.19 ? .62 : .83)+rand()*.27, girth=.88+rand()*.27, phase=.83+rand()*.25, zone:Zone=x< -2?0:x>2?2:1
     const shirt=choice(style<1?[ivory,red,red,ivory,'#372e2c','#776353',mid]:[red,red,red,red,shadow,ivory,soot,style===1?'#554440':soot])
     const skinTone=choice(['#d69b72','#b47e57','#e7b384','#8e5c41'])
-    const hair=choice(['#201b18','#42322b','#211f1e','#57453b','#171718'])
+    const hair=choice(['#201b18','#42322b','#211f1e','#57453b','#171718','#6b4a37','#8f8b86','#c4c0ba']), curls=rand()<.16, bald=!curls&&rand()<.09
     const form=close?'round':'head',hy=y+1.57*tall
-    part('torso',x,y+1.12*tall,z,.465,.615*tall,.303,shirt,-.074,0,0,phase,zone)
+    part('torso',x,y+1.12*tall,z,.465*girth,.615*tall,.303*girth,shirt,-.074,0,0,phase,zone)
     if(close && c.pilotClub){
       // Faces point down the terrace. Keep hair and ears on the same sway phase.
       part(form,x,hy,z-.04,.227,.268,.231,skinTone,0,0,0,phase,zone)
-      part(form,x,hy+.046,z-.002,.241,.21,.232,hair,0,0,0,phase,zone)
+      if(!bald)part(form,x,hy+(curls?.062:.046),z-.002,curls?.33:.241,curls?.29:.21,curls?.31:.232,hair,0,0,0,phase,zone)
       if(!lite && Math.abs(x)<4)for(const d of [-1,1])part('head',x+.112*d,hy-.008,z-.028,.043,.074,.052,skinTone,0,0,0,phase,zone)
     }else part(form,x,hy,z-.024,.235,.277,.244,hair,0,0,0,phase,zone)
     const pants=style===0?choice(['#344255','#453d36','#56453d',soot]):style===1?choice(['#222639','#393539',soot]):soot
@@ -157,7 +159,7 @@ export function terraceSeason(c: StandCtx) {
       part('round',x,hy+.072,z-.027,.268,.181,.275,cap,0,0,0,phase,zone)
       part('block',x,hy+.063,z-.166,.207,.026,.148,cap,0,0,0,phase,zone)
     }else if(rand()<.21)part('round',x,hy+.022,z+.018,.25,.34,.265,hair,0,0,0,phase,zone)
-    const scarf=rand()<(style===0?.21:.42),up=rand()<(style===0?.13:.31)
+    const scarf=rand()<(style===0?.36:.5),up=rand()<(style===0?.13:.31)
     if(scarf){
       part('rod',x,hy-.15,z,.30,.095,.33,red,0,0,0,phase,zone)
       part('rod',x,hy-.158,z,.305,.023,.34,ivory,0,0,0,phase,zone)
@@ -287,12 +289,31 @@ export function terraceSeason(c: StandCtx) {
     if(lawn===modern){root.add(turfSheet);return}
     lawn=modern
     const ctx=turf.getContext('2d')!
-    const d=ctx.createImageData(1536,1024),pixels=d.data
-    for(let i=0;i<1536*1024;i++){
-      const x=i%1536,y=i/1536|0
-      const value=1.02-.12*Math.pow((x-768)/768,2)-.31*Math.pow((y-450)/574,2)+(rand()-.5)*.24+((x/96|0)%2)*.10+.014*Math.sin(x*3)
-      const dry=modern?0:(.25+.12*Math.cos(x*.025)*Math.sin(y*.038))*(1+Math.sin(y*.06+x*.014))
-      pixels[i*4]=(66+dry*44)*value;pixels[i*4+1]=(137-dry*4)*value;pixels[i*4+2]=(76-dry*12)*value;pixels[i*4+3]=255
+    // half the texels for the old lawn (a tenth of a second on a phone, not half of one): it has no stripe to keep sharp
+    const W=modern?1536:768,H=modern?1024:512
+    if(turf.width!==W){turf.width=W;turf.height=H;turfTex.dispose()}
+    const d=ctx.createImageData(W,H),pixels=d.data
+    // soft noise on a grid of its own, so a patch of grass has no regular edge
+    const G=64,grid=new Float32Array(G*G).map(()=>rand())
+    const soft=(u:number,v:number)=>{const i=Math.floor(u),j=Math.floor(v),a=u-i,b=v-j,n=(p:number,q:number)=>grid[(q%G)*G+p%G]!,s=a*a*(3-2*a),t=b*b*(3-2*b)
+      return (n(i,j)*(1-s)+n(i+1,j)*s)*(1-t)+(n(i,j+1)*(1-s)+n(i+1,j+1)*s)*t}
+    const clamp=(k:number)=>Math.max(0,Math.min(1,k))
+    for(let i=0;i<W*H;i++){
+      const x=i%W,y=i/W|0,m=x/W*104,n=(y/H-.5)*68
+      let r:number,g:number,b:number
+      if(modern){
+        const value=1.02-.12*Math.pow((x-768)/768,2)-.31*Math.pow((y-450)/574,2)+(rand()-.5)*.24+((x/96|0)%2)*.10+.014*Math.sin(x*3)
+        r=66*value;g=137*value;b=76*value
+      }else{
+        // before the rebuild: a plain municipal lawn, barely cut in stripes, dry in patches, bare earth where they play most
+        const patch=soft(m*.19+3,n*.19+20)*.6+soft(m*.7,n*.7+30)*.4, blade=.93+.14*rand()+.05*soft(m*2.6,n*2.6+128)+((m/6.5|0)%2)*.022
+        const end=Math.min(m,104-m), mouth=clamp(1.25-Math.hypot(end/6.5,n/5.6)), spot=clamp(1-Math.hypot(end-11,n)/2.2)*.7
+        const line=clamp(1-Math.abs(34-Math.abs(n)-.9)/1.5)*.62, middle=clamp(1-Math.hypot(m-52,n)/5)*.45
+        const bare=clamp((mouth*1.25+spot+line+middle)*(.45+patch)*1.15-.12), dry=clamp((patch-.42)*1.7)*.62
+        r=(74+dry*28)*blade;g=(104+dry*8)*blade;b=(57+dry*9)*blade
+        r+=(134*blade-r)*bare;g+=(111*blade-g)*bare;b+=(88*blade-b)*bare
+      }
+      pixels[i*4]=r;pixels[i*4+1]=g;pixels[i*4+2]=b;pixels[i*4+3]=255
     }
     ctx.putImageData(d,0,0);turfTex.needsUpdate=true
     root.add(turfSheet)
@@ -339,6 +360,10 @@ export function terraceSeason(c: StandCtx) {
 
   const fill=keep(new T.DirectionalLight('#e7efff',1.72));fill.position.set(6,14,-20)
   let epoch=-1
+  // old Bloomfield, measured and modelled (look/bloomfieldOld.ts): once its bowl is up, nothing of the ground is drawn here
+  // but the people, the grass and the way in; until then, and if it never arrives, the ground drawn in code stands
+  const old=READY.stand&&c.pilotClub==='hapoel-tel-aviv'?oldBowl({scene,plan:p,lite,night:c.night,keep,colours:[red,ivory]}):null
+  let real=false
   const athens=c.pilotClub==='panathinaikos'
   // One shared print for the two tunnel walls. Keep a legible ink plate even offline.
   let pending: HTMLImageElement | undefined
@@ -454,14 +479,26 @@ export function terraceSeason(c: StandCtx) {
       else part('rod',i*6+.8,h-.46,z,1.14,1.72,1.14,ivory,pi/2)
     }
   }
+  /** the rebuilt ground's two scoreboards, one over each goal's stand (owner; rule life-bloomfield-before-the-rebuild: before
+   *  the rebuild the one board stood at the halfway line). A dark screen in a pale frame, nothing written on it */
+  function newBoards(){
+    const g=c.plan.pitch, mid=(g.z0+g.z1)/2
+    const at:[number,number,number][]=endView?[[0,g.z1-104-46,0]]:[[-93,mid,pi/2],[93,mid,-pi/2]]
+    for(const [x,z,ry] of at){
+      part('block',x,floor+24.5,z,15.4,7.4,.7,steel,0,ry)
+      part('block',x+Math.sin(ry)*.4,floor+24.5,z+Math.cos(ry)*.4,14.6,6.6,.2,soot,0,ry)
+      for(const s of [-1,1])part('block',x+Math.cos(ry)*s*5.5,floor+14,z-Math.sin(ry)*s*5.5,.5,14,.5,steel,0,ry)
+    }
+  }
   function dress(mode:number) {
     for(const child of root.children) if(child instanceof T.InstancedMesh) child.dispose()
     for(const m of flags)m.geometry.dispose()
     root.clear();flags.length=0;seed=athens?1319:591;epoch=mode
     const modern=mode===4 && !athens, seats=mode>=2, tilt=modern?.49:.409
-    distant(athens ? Math.min(mode,3) : mode)
+    if(!real)distant(athens ? Math.min(mode,3) : mode)
     mountPrint(modern)
-    if(endView) behindGoal(modern,mode)
+    if(real) root.add(sky,fill)
+    else if(endView) behindGoal(modern,mode)
     else {
     if(athens){
       // Low covered stand with exposed ribs and alternating fascia panels.
@@ -545,6 +582,7 @@ export function terraceSeason(c: StandCtx) {
       }
     }
     }
+    if(modern&&c.pilotClub==='hapoel-tel-aviv')newBoards()
     // The tunnel and its lamps are part of the continuous walk into the ground.
     for(const side of [-1,1]){
       const x=side*(p.gate.w*.5-.035)
@@ -559,7 +597,7 @@ export function terraceSeason(c: StandCtx) {
     // The safe walking route and the engine's first two rows remain in their original places.
     for(let i=0;i<p.terrace.rows;i++){
       const y=rowY(p,i),z=rowZ(p,i)
-      for(const centre of [-GANGWAY.x,0,GANGWAY.x]){
+      if(!real)for(const centre of [-GANGWAY.x,0,GANGWAY.x]){
         part('block',centre,y+.014,z,1.14,.026,.87,modern?'#9c9b9b':'#837e76')
         part('block',centre,y+.035,z-.36,1.13,.027,.067,mode===1?red:ivory)
       }
@@ -571,7 +609,7 @@ export function terraceSeason(c: StandCtx) {
       for(let x=left+.45;x<-left;x+=step){
         if(Math.abs(x)<.79||Math.abs(Math.abs(x)-GANGWAY.x)<GANGWAY.half+.14)continue
         const occupied=rand()>(endView ? .075 : seats ? .35 : .29)
-        if(seats){
+        if(seats&&!real){
           const seatColour=modern?choice(['#9ca1aa','#aeb1b9','#d0d1cf','#444853']):choice([red,mid,chalk])
           part('seat',x,y+.39,z+.02,.506,mode===2?.328:.47,.72,seatColour)
           part('block',x,y+.22,z+.19,.094,.43,.09,steel)
@@ -583,7 +621,7 @@ export function terraceSeason(c: StandCtx) {
           Math.abs(Math.abs(x)-GANGWAY.x)<GANGWAY.half+(lite?.72:1.35))
         fans(x+rand()*.045,y,z-(seats?.205:0)+rand()*.075,mode,aisle||i<(lite?3:7))
       }
-      if(!seats&&i%4===1){
+      if(!seats&&!real&&i%4===1){
         for(const x of [-16,-8,-3.3,3.3,8,16]){
           part('rod',x,y+1.09,z+.39,.066,2.88,.066,mode===0?shadow:red,0,0,pi/2)
           for(const d of [-1,1])part('rod',x+d*1.35,y+.55,z+.39,.062,1.1,.062,steel)
@@ -592,7 +630,8 @@ export function terraceSeason(c: StandCtx) {
     }
     // The later seats are folding, with unoccupied places left upright.
     // Avoid contemporary equipment and LED strips on concrete terraces.
-    if(endView && mode===0){flag(-4,6,1.7,3.57,1);flag(4.2,8,1.65,3.3,1)}
+    if(endView && mode===0){flag(-4,6,1.7,3.57,1);flag(4.2,8,1.65,3.3,1);flag(-9.5,9,1.9,3.7,-1);flag(10.5,7,1.7,3.4,-1)}
+    if(!endView && real){flag(-8.6,7,1.5,3.0,-1);flag(9.4,9,1.6,3.2,1)}
     if(endView && mode===1){flag(-3.9,7,2.46,3.95,1);flag(5.2,8,2.25,4.35,1);flag(-10,10,2.6,3.95,1)}
     if(endView && mode>=2){flag(-4.75,6,2.65,4.45,1);flag(4.7,8,2.95,4.6,1);flag(12.9,12,3.3,5,-1);flag(-12,10,3.1,4,1)}
     edges(mode)
@@ -605,15 +644,21 @@ export function terraceSeason(c: StandCtx) {
     update(t:number,year:number,energy:number,visible:boolean,signal?:Support,inside=true,hero?:{x:number;y:number;z:number}){
       root.visible=visible
       if(hero)heroPos.value.set(hero.x,hero.y,hero.z)
-      if(!visible)return
+      if(!visible){old?.hide()
+        // the measured ground is asked for while he is still in the street outside it, not when he comes up the steps
+        if(old&&hero&&Math.hypot(hero.x,hero.z-p.wallZ)<140)old.fetch(year)
+        return}
       const era=athens?Math.min(3,groundEra(year)):groundEra(year)
       const end=c.standView?.()==='ultras'
-      const rebuild=era!==epoch || end!==endView
-      endView=end
+      const bowl=!!old?.show(year,end?'ultras':'family')
+      const rebuild=era!==epoch || end!==endView || bowl!==real
+      endView=end;real=bowl
       if(rebuild)dress(era)
-      sky.visible=inside;fill.visible=inside
+      // the measured ground is open to the real sky, and its fill is the masts' light: only while they are lit
+      sky.visible=inside&&!real;fill.visible=inside&&(!real||!!old?.lit())
       const time=c.reduced?0:t
       const lift=c.pilotClub&&!c.reduced?Math.min(1,Math.max(0,energy)):0
+      old?.update(time,c.reduced?0:energy)
       clock.value=time;roar.value=c.reduced?0:energy
       pulse.value.set(0,0,0)
       if(signal&&!c.reduced&&signal.section>=0&&signal.section<=2)pulse.value.setComponent(signal.section,signal.level*Math.exp(-Math.max(0,performance.now()/1000-signal.time)*2.1))
@@ -628,6 +673,6 @@ export function terraceSeason(c: StandCtx) {
         pos.needsUpdate=true;m.geometry.computeVertexNormals()
       }
     },
-    dispose(){pending=undefined;for(const m of flags)m.geometry.dispose();for(const child of root.children)if(child instanceof T.InstancedMesh)child.dispose();scene.remove(root)}
+    dispose(){pending=undefined;old?.dispose();for(const m of flags)m.geometry.dispose();for(const child of root.children)if(child instanceof T.InstancedMesh)child.dispose();scene.remove(root)}
   }
 }

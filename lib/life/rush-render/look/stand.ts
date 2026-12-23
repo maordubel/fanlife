@@ -7,9 +7,11 @@
  * Colours: shirts in the club's own two colours and cream through the colour policy; a rival's colour never appears,
  * and a club that bans green plays on the grey the engine already gives such a club. No words of ours on any cloth.
  */
+import {READY} from '@/lib/life/hood/ready'
 import {terraceSeason, type Support} from './terraceSeason'
 import * as THREE from 'three'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
+import {loadRoomKit, type RoomKit} from './roomKit'
 import {FRONT, GANGWAY, farY, farZ, rowY, rowZ, type StandPlan} from '@/lib/life/hood/places/stand'
 
 export type StandCtx = {
@@ -23,7 +25,7 @@ export type StandCtx = {
   /** registers a material as floor people stand on */ floor: (m: THREE.MeshStandardMaterial) => THREE.MeshStandardMaterial
   banned: (hex: string) => boolean
 }
-export type StandDress = {dispose?: () => void; /** the crowd breathes: called every frame; `roar` 0..1 is a goal going in; `eyeZ` where the lens stands; `hero` where he walks (they make way) */ update(t: number, roar?: number, eyeZ?: number, hero?: {x: number; y: number; z: number}, /** where the ball is on the pitch: the net it is in billows */ ball?: {x: number; z: number} | null): void; people: number}
+export type StandDress = {dispose?: () => void; /** the crowd breathes: called every frame; `roar` 0..1 is a goal going in; `eyeZ` where the lens stands; `hero` where he walks (they make way) */ update(t: number, roar?: number, eyeZ?: number, hero?: {x: number; y: number; z: number}, /** where the ball is on the pitch: the net it is in billows */ ball?: {x: number; z: number} | null, /** where the lens stands across the ground */ eyeX?: number): void; people: number}
 /** how far out in the street the lens may be and still see into the ground (the gate, the tunnel): past it the ground's
  *  own front hides every one of its people, and they were drawn all the same (73k triangles, twice with the mirror) */
 export const STAND_SEEN = 30
@@ -40,13 +42,30 @@ export function dressStand(c: StandCtx): StandDress {
   /* the tunnel: a floor, two walls, a low roof; the light is at the far end */
   const tz = (p.tunnel.z0 + p.wallZ) / 2, tl = p.wallZ - p.tunnel.z0
   const floorMat = keep(c.floor(std('#77736b', {roughness: 0.92})))
-  put(floorMat, p.gate.w, 0.1, tl + 2, 0, -0.05, tz + 1)
-  for (const sx of [-1, 1]) put(dark, 20, 3.4, tl, sx * (p.gate.w / 2 + 10), 1.7, tz)
-  put(dark, p.gate.w + 40, 0.5, tl, 0, 3.65, tz)
+  const tunnelDrawn = [put(floorMat, p.gate.w, 0.1, tl + 2, 0, -0.05, tz + 1)]
+  for (const sx of [-1, 1]) tunnelDrawn.push(put(dark, 20, 3.4, tl, sx * (p.gate.w / 2 + 10), 1.7, tz))
+  tunnelDrawn.push(put(dark, p.gate.w + 40, 0.5, tl, 0, 3.65, tz))
+  /* the tunnel made in Blender (roomKit.ts; scripts/life/blender/rooms/tunnel.py): block walls painted in the club's colour
+     with a band of the second, the terrace's raking beams overhead with their battens, the drain, the handrail, the light
+     baked; the ultras' end wears its stickers. The drawn tunnel stands until it arrives and stays if it fails. Its sides
+     stay as the street's dark mass beyond the tunnel's own walls (nothing of the bowl shows through) */
+  let tunnelKit: RoomKit | null = null, standGone = false
+  keep({dispose: () => { standGone = true; tunnelKit?.dispose(); tunnelKit = null }})
+  if (READY.stand && typeof window !== 'undefined' && p.wallZ - p.tunnel.z0 >= 10.5) void loadRoomKit('tunnel', lite, {clubP: shirts[0]!, clubS: shirts[1] ?? '#f3efe6'}).then(k => {
+    if (!k || standGone) { k?.dispose(); return }
+    tunnelKit = k; k.group.position.set(0, 0, p.wallZ); scene.add(k.group); k.group.updateMatrixWorld(true)
+    // its pieces stand loose in the scene, as the drawn tunnel did, so a phone's far cut (look/phoneCull.ts rootFar) reaches them
+    for (const m of [...k.group.children]) scene.attach(m)
+    tunnelDrawn[0]!.removeFromParent(); tunnelDrawn[3]!.removeFromParent()
+    for (const m of [tunnelDrawn[1]!, tunnelDrawn[2]!]) { m.scale.y = 3.4; m.position.x = Math.sign(m.position.x) * (p.gate.w / 2 + 10.2) }
+    tunnelEnd()
+  })
+  /** the ultras' end wears the stickers, the family stand's gate is clean */
+  const tunnelEnd = () => { const on = c.standView?.() === 'ultras'; for (const m of tunnelKit?.parts.ultras ?? []) m.visible = on }
 
   /* the walkway and its barrier */
   const ww = p.walkway.x1 - p.walkway.x0 + 16
-  put(keep(c.floor(std('#807c73', {roughness: 0.9}))), ww, 0.1, p.walkway.z1 - p.walkway.z0 + 0.3, 0, -0.05, (p.walkway.z0 + p.walkway.z1) / 2)
+  put(keep(c.pilotClub === 'hapoel-tel-aviv' ? std('#8b867c', {roughness: 0.95}) : c.floor(std('#807c73', {roughness: 0.9}))), ww, 0.1, p.walkway.z1 - p.walkway.z0 + 0.3, 0, -0.05, (p.walkway.z0 + p.walkway.z1) / 2)
   // the barrier, open at the two gangways (places/stand.ts → GANGWAY): three lengths of rail
   for (const [a, b] of [[-ww / 2, -GANGWAY.x - GANGWAY.half], [-GANGWAY.x + GANGWAY.half, GANGWAY.x - GANGWAY.half], [GANGWAY.x + GANGWAY.half, ww / 2]] as const) { const L = b - a, mx = (a + b) / 2; put(steel, L, 0.08, 0.08, mx, 1.08, p.railZ); put(steel, L, 0.06, 0.06, mx, 0.6, p.railZ) }
   const legs = new THREE.InstancedMesh(box, steel, Math.ceil(ww / 2.4) + 1); let li = 0
@@ -62,7 +81,7 @@ export function dressStand(c: StandCtx): StandDress {
     m4.makeScale(tw, h, t.depth).setPosition(0, y - h / 2, z); treads.setMatrixAt(i, m4)
     m4.makeScale(tw, 0.03, 0.12).setPosition(0, y + 0.015, z - t.depth / 2 + 0.06); nos.setMatrixAt(i, m4)
   }
-  treads.receiveShadow = true; scene.add(treads, nos)
+  treads.receiveShadow = true; treads.name = 'stand-treads'; nos.name = 'stand-nosing'; scene.add(treads, nos)
 
   // Match actors, painted lines, goal frames and nets share one rigid coordinate frame.
   const field = c.field ?? new THREE.Group()
@@ -145,11 +164,14 @@ export function dressStand(c: StandCtx): StandDress {
   if (c.calendar) {
     const season = terraceSeason(c)
     const calendar = c.calendar
-    return {people: 0, dispose: season.dispose, update(t, roar, eyeZ, hero, ball) {
+    return {people: 0, dispose: season.dispose, update(t, roar, eyeZ, hero, ball, eyeX = 0) {
+      tunnelEnd()
       orient(c.standView?.()==='ultras')
       billow(t, roar ?? 0, ball)
       const yr = calendar()
-      season.update(t, yr ?? 1988, roar ?? 0, eyeZ === undefined || eyeZ < p.wallZ + STAND_SEEN, c.support?.(), eyeZ === undefined || eyeZ < p.wallZ, hero)
+      // the inside and the street share the map: beside the ground, or before its wall away from the gate, there is no inside
+      const inSet = eyeZ === undefined || (eyeZ < p.wallZ ? Math.abs(eyeX) < p.terrace.x1 + 4 : eyeZ < p.wallZ + STAND_SEEN && Math.abs(eyeX) < p.gate.w / 2 + 5)
+      season.update(t, yr ?? 1988, roar ?? 0, inSet, c.support?.(), eyeZ === undefined || eyeZ < p.wallZ, hero)
     }}
   }
   /* the people: three boxes each, instanced by block */
@@ -189,7 +211,7 @@ export function dressStand(c: StandCtx): StandDress {
     scene.add(m) }
   void near
   let seen = true
-  return {people: n, update(t: number, roar = 0, eyeZ?: number, hero?: {x: number; y: number; z: number}, ball?: {x: number; z: number} | null) { billow(t, roar, ball); live.uT.value = t; live.uRoar.value = roar; if (hero) live.uHero.value.set(hero.x, hero.y, hero.z)
+  return {people: n, update(t: number, roar = 0, eyeZ?: number, hero?: {x: number; y: number; z: number}, ball?: {x: number; z: number} | null) { tunnelEnd(); billow(t, roar, ball); live.uT.value = t; live.uRoar.value = roar; if (hero) live.uHero.value.set(hero.x, hero.y, hero.z)
     // layers, never `visible`: off the camera's layer while the ground's front stands between the lens and them
     const now = eyeZ === undefined || eyeZ < p.wallZ + STAND_SEEN
     if (now !== seen) { seen = now; for (const m of [body, leg, head]) m.layers.mask = now ? 1 : 2 } }}

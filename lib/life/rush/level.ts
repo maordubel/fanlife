@@ -246,9 +246,10 @@ export function carAt(c: Car, t: number): {x: number; z: number; /** a city car:
   return c.axis === 'x' ? {x: p, z: c.lane} : {x: c.lane, z: p}
 }
 
-export function walkerAt(w: Walker, t: number): {x: number; z: number} {
-  if (w.path) { const total = w.path.cum[w.path.cum.length - 1]!, u = wrap(w.z0 + w.v * t, 0, total * 2); return laneAt(w.path, u > total ? total * 2 - u : u) }
-  return {x: w.x, z: wrap(w.z0 - w.v * t, w.span[0], w.span[1])}
+/** `face`: the way he walks (atan2 of his step), out along his pavement and back again */
+export function walkerAt(w: Walker, t: number): {x: number; z: number; face: number} {
+  if (w.path) { const total = w.path.cum[w.path.cum.length - 1]!, u = wrap(w.z0 + w.v * t, 0, total * 2); const back = u > total, p = laneAt(w.path, back ? total * 2 - u : u); return {x: p.x, z: p.z, face: back ? p.head : p.head + Math.PI} }
+  return {x: w.x, z: wrap(w.z0 - w.v * t, w.span[0], w.span[1]), face: Math.PI}
 }
 
 /** where a patrol is and which way he faces: the round is walked out and back, at a steady pace */

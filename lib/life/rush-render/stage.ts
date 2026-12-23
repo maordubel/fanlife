@@ -35,10 +35,14 @@ import {keepProps, type Settled} from './look/props'
 import {dressSchool, type SchoolCut} from './look/school'
 import {dressCourt} from './look/court'
 import {dressPlaces, type Places} from './look/places'
+import {createFleet} from './look/fleet'
+import {createHomeLens} from './look/homeLens'
 import {carCabin, carPaints, carShell, cityGlowTexture, dressDistrict, type DistrictDress} from './look/district'
-import {intoBox, kitMaterial, loadKit, lod, SHADOW_LAYER, trafficCar} from './look/kit'
+import {loadKit, SHADOW_LAYER} from './look/kit'
 import {placesLook} from '@/lib/life/hood/places/worker'
-import {onPhone, pictureCap, sendCut, sendUnder} from './look/diet'
+import {beaconNear, lightStreet, onPhone, pictureCap, sendCut, sendUnder} from './look/diet'
+import {fastRays} from './look/fastRay'
+import {canSmooth, plainCutouts, createPhonePost, type PhonePost} from './look/phonePost'
 import {gpuHurt, phoneCityLadder, sharpGovernor} from './look/sharp'
 import {eraGrade} from '@/lib/life/hood/era'
 import {inShop, type ShopId} from '@/lib/life/hood/places/shop'
@@ -100,7 +104,7 @@ import {townOfClub} from '@/lib/life/hood/bills'
 import {colourAt, kitSvgNow} from '../hood/kitWear'
 import {paintBackPrint, paintShirtPlain, paintShirtSvg, SHIRT_H, SHIRT_W, shirtSvg, viewBoxOf} from '../hood/shirtMap'
 import {ask as askStreet, glance, newBrain, shutterHalf, type Body as StreetBody, type StreetCtx} from '../hood/streetBrain'
-import {inLens, lensHidden, lensHide, lensReach} from './lens'
+import {inLens, inPerson, lensHidden, lensHide, lensReach} from './lens'
 import {noMirrorList} from './look/detail'
 import {stickerFace} from './look/stickerFace'
 import {homePortal, rootFar} from './look/phoneCull'
@@ -208,7 +212,7 @@ export type Stage = {
   dispose(): void
 }
 export type WarmReport = {scanMs?: number; uploadMs?: number; compileMs?: number; textures: number; programs: number; ms: number}
-export type StageStats = {/** rooms whose builder failed (the street stays playable; audit 18.12) */ failed?: {room: string; error: string}[]; /** QA: where the lens is, and the interior frame it is easing to (places/frame.ts) */ lens?: {x: number; y: number; z: number; near: number; fov: number; /** the spring arm's share indoors (1: the whole arm) */ arm: number}; /** objects compiled off the camera after boot (QA) */ lateWarm?: number; /** something new is still held off the camera (QA) */ warming?: boolean; /** shader programs built so far (a rise while he walks is a compile hitch) */ programs?: number; calls: number; triangles: number; ms: number; fps: number; scale: number; mirror: number; textures: number; geometries: number; /** the road is dry: no mirror pass */ dry?: boolean; wet?: number}
+export type StageStats = {/** ms a frame: the street's own thinking, and handing it to the card */ cpu?: number; draw?: number; /** drawn into the smoothed target (look/phonePost.ts) */ smooth?: boolean; /** rooms whose builder failed (the street stays playable; audit 18.12) */ failed?: {room: string; error: string}[]; /** QA: where the lens is, and the interior frame it is easing to (places/frame.ts) */ lens?: {x: number; y: number; z: number; near: number; fov: number; /** the spring arm's share indoors (1: the whole arm) */ arm: number}; /** objects compiled off the camera after boot (QA) */ lateWarm?: number; /** something new is still held off the camera (QA) */ warming?: boolean; /** shader programs built so far (a rise while he walks is a compile hitch) */ programs?: number; calls: number; triangles: number; ms: number; fps: number; scale: number; mirror: number; textures: number; geometries: number; /** the road is dry: no mirror pass */ dry?: boolean; wet?: number}
 
 const C = (hex: THREE.ColorRepresentation) => new THREE.Color(hex)
 const std = (color: THREE.ColorRepresentation, o: THREE.MeshStandardMaterialParameters = {}) => new THREE.MeshStandardMaterial({color, roughness: 0.78, metalness: 0, ...o})
@@ -247,8 +251,11 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   const pilotCity = realCity && (cityClub==='hapoel-tel-aviv' || cityClub==='panathinaikos')
   /** what is still on its way when the street is built: the boot card waits for it a little (settle, arrivals.ts). Only
    *  his own look is waited for: the others go on at the first moment nobody sees (human/swap.ts) */
+  /** he is out by his own front: the lens keeps outside the wall of the house over the flat (look/district.ts homeHouse) */
+  const homeLens = createHomeLens(pilotCity && level.hood?.home ? {wallX: level.hood.home.wallX, doorZ: level.hood.home.door.z, z0: level.hood.home.rooms.room.z0 - 0.6, z1: level.hood.home.rooms.kitchen.z1 + 0.6} : null)
+  const offHome = (p: THREE.Vector3, sim: {x: number; z: number}, dt: number | null = null) => homeLens.keep(p, sim, dt, (thresholds?.probe().home ?? 0) > 0)
   const arrivals = createArrivals()
-  const lite = quality === 'lite'
+  const phone = onPhone(), lite = lightStreet(quality, phone)
   const renderer = new THREE.WebGLRenderer({canvas, antialias: !lite && !realCity, powerPreference: 'high-performance'})
   // the sharpest the picture is ever drawn; the governor below draws it softer when frames run long (and back again)
   // a phone in a real city has its own ladder, above one drawn pixel per CSS pixel (look/sharp.ts)
@@ -266,14 +273,17 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   const night = dusk || (level.house ? level.house.night : spec.time === 'night')
   renderer.toneMappingExposure = dusk ? DUSK.exposure : night ? 1.0 : 0.92
   renderer.outputColorSpace = THREE.SRGBColorSpace
-  renderer.shadowMap.enabled = !lite
+  // a phone in a pilot district has the sun's shadow too: the street read flat without it. A 1024 map over the same ±18 m box,
+  // hard-edged PCF, cast only by what the district lays for it (its trees, its houses, the city kit's balconies and awnings)
+  const phoneSun = lite && pilotCity
+  renderer.shadowMap.enabled = !lite || phoneSun
   // ONE camera in the flat (owner, 15.12.2026): the home block's storeys stand over the flat from its ceiling up, and the
   // street's rig stands higher than that ceiling. While he is in the flat everything above its ceiling is cut away by one
   // plane (a cutaway, as a house is shown in a game); outside it the plane is far above the town. One plane always, so no
   // material ever recompiles at the door (a clipping-plane count is part of a program's key).
   const clipTop = new THREE.Plane(new THREE.Vector3(0, -1, 0), 1e6)
   renderer.clippingPlanes = [clipTop]
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap
+  renderer.shadowMap.type = phoneSun ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap
   const rnd = seeded(spec.seed ^ 0x51ed)
   const pick = <T,>(a: readonly T[]) => a[Math.floor(rnd() * a.length)]!
   const disposables: {dispose(): void}[] = []
@@ -333,7 +343,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   scene.add(hemi)
   const key = new THREE.DirectionalLight(dusk ? '#ffbe94' : night ? '#dce8ff' : '#ffdcb0', dusk ? 1.6 : night ? 0.8 : 2.9)
   if (pilotCity) key.intensity *= .88
-  key.castShadow = !lite; key.shadow.mapSize.setScalar(realCity ? 1024 : 1536)
+  key.castShadow = !lite || phoneSun; key.shadow.mapSize.setScalar(realCity ? 1024 : 1536)
   Object.assign(key.shadow.camera, {left: -18, right: 18, top: 18, bottom: -18, near: 1, far: 140})
   key.shadow.bias = -0.0004; key.shadow.normalBias = 0.025; key.shadow.radius = 3
   // the Blender pieces' coarse shadow casters (look/kitDress.ts) are drawn by this camera only
@@ -489,7 +499,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   const towers: THREE.Sprite[] = []
   let gateLight: THREE.PointLight | null = null
   let bowl: THREE.Object3D | null = null
-  let standDress: {dispose?: () => void; update(t: number, roar?: number, eyeZ?: number, hero?: {x: number; y: number; z: number}, ball?: {x: number; z: number} | null): void} | null = null, roarK = 0, surge = SURGE0
+  let standDress: {dispose?: () => void; update(t: number, roar?: number, eyeZ?: number, hero?: {x: number; y: number; z: number}, ball?: {x: number; z: number} | null, eyeX?: number): void} | null = null, roarK = 0, surge = SURGE0
   let pitchMen: ((m: {tl: import('../hood/liveMatch').Timeline; sec: number} | null | undefined, t: number) => import('../hood/pitchPlay').PitchFrame | null) | null = null
   const addGround = (z: number, wallZ: number) => {
     // the inside of the ground is real beyond the gate (look/stand.ts): the bowl stands round it, a little further back
@@ -619,15 +629,16 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     const cityTex = (t: THREE.Texture) => { const c = keep(t.clone()); c.wrapS = c.wrapT = THREE.RepeatWrapping; c.repeat.set(1, 1); c.needsUpdate = true; return c }
     districtDress = dressDistrict({scene, district: level.hood.city.district, lots: level.hood.city.lots, night, lite, keep, rnd: seeded(spec.seed ^ 0xc17),
       roadMat: keep(ground('asphalt', new THREE.MeshStandardMaterial({map: cityTex(asphalt), roughness: wet ? 0.16 : 0.4, metalness: wet ? 0.5 : 0.2, polygonOffset: true, polygonOffsetFactor: -2}))),
-      paveMat: keep(ground('slabs', new THREE.MeshStandardMaterial({map: cityTex(tile), roughness: wet ? 0.3 : 0.8}))), facadeTex: noiseTex('#ffffff', 22, [1, 1]), plaster, banned: h => bannedColour(h, skin), year: level.hood.year ?? null, town: CLUB_TOWN[spec.skin] === 'tlv' ? 'tlv' : CLUB_TOWN[spec.skin] === 'ath' ? 'ath' : 'other', glowTex, seats: level.hood.city.seats})
+      paveMat: keep(ground('slabs', new THREE.MeshStandardMaterial({map: cityTex(tile), roughness: wet ? 0.3 : 0.8}))), facadeTex: noiseTex('#ffffff', 22, [1, 1]), plaster, banned: h => bannedColour(h, skin), year: level.hood.year ?? null, yearNow: () => streetYear(), sendPictures, town: CLUB_TOWN[spec.skin] === 'tlv' ? 'tlv' : CLUB_TOWN[spec.skin] === 'ath' ? 'ath' : 'other', glowTex, seats: level.hood.city.seats, shade: phoneSun, door: level.hood.door,
+      home: level.hood.home ? {wallX: level.hood.home.wallX, doorZ: level.hood.home.door.z, x0: level.hood.home.rooms.living.x0, z0: level.hood.home.rooms.room.z0 - 0.6, z1: level.hood.home.rooms.kitchen.z1 + 0.6} : undefined})
     // the whole real city past the district (look/wideCity.ts, rule life-full-city): fetched now, decoded and stood up in idle
     // time, its programs built while hidden, then faded in. Not waited for by the boot card: it fades in whenever it is
     // ready, and on a phone waiting for it would add over a second to every entry (entry probe, 21.12.2026)
     if (pilotCity) wideCity = dressWideCity({group: districtDress.group, district: level.hood.city.district, lite, banned: h => bannedColour(h, skin), prepare: o => compileSafe(o, cam, scene)})
     // the town's facade pictures (look/district.ts dressPictures) are laid on the walls when their files arrive
-    if (pilotCity) { const g = districtDress.group; arrivals.track('facades', () => g.children.some(c => c.name.startsWith('district-facade-'))) }
+    if (pilotCity) arrivals.track('facades', districtDress.fronts ?? Promise.resolve(), 6000)
     // the Blender cars, buses, lamps, kiosks and shelters (look/kitDress.ts) go on behind the card, never in front of him
-    if (pilotCity) arrivals.track('kit', Promise.all([loadKit('vehicles', lite), loadKit('props', lite)]))
+    if (pilotCity) { arrivals.track('kit', loadKit('props', lite)); arrivals.track('cars', districtDress.fleet.settled) }
     addGround(level.goal.z - 51, pilotCity && level.hood.stand ? level.hood.stand.wallZ : level.goal.z - 7)
   } else if (level.place === 'street') {
     addRoad(level.half, level.walk)
@@ -746,7 +757,6 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   const famIx = level.cars.length + (heroCar ? 1 : 0), nCars = famIx + (level.hood ? 1 : 0)
   let famCar: {x: number; z: number; heading: number; colour: string} | null = null, famDriving = false, famPaint = ''
   const carColour: THREE.Color[] = []
-  let carKit = false
   // the real city's moving cars wear the body its kerbs park (look/district.ts carShell), in the era's paints: one car,
   // one look, whether it drives or stands (owner's reports, 19.12.2026: "the cars don't look the same all the time")
   const cityCar = pilotCity && !!level.hood?.city, oldCar = (level.hood?.year ?? 2000) < 1995, carLen = oldCar ? 4.1 : 4.4
@@ -758,7 +768,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       cab: new THREE.InstancedMesh(cabG, keep(std(cityCar ? '#354b61' : '#151821', {roughness: 0.1, metalness: cityCar ? 0.6 : 0.7})), nCars),
       wheel: new THREE.InstancedMesh(wheelG, keep(std('#111216')), nCars * 4),
       head: new THREE.InstancedMesh(keep(new THREE.SphereGeometry(0.12, 8, 6)), keep(new THREE.MeshBasicMaterial({color: C('#fff3e4').multiplyScalar(night ? 5 : 1.4), toneMapped: false})), nCars * 2),
-      tail: new THREE.InstancedMesh(box, keep(new THREE.MeshBasicMaterial({color: C(bannedColour('#ff3a2a', skin) ? '#ff9a3a' : '#ff3a2a').multiplyScalar(night ? 3 : 1.2), toneMapped: false})), nCars),
+      tail: new THREE.InstancedMesh(box, keep(new THREE.MeshBasicMaterial({color: C(bannedColour('#ff3a2a', skin) ? '#ff9a3a' : '#ff3a2a').multiplyScalar(night ? 3 : 1.2), toneMapped: false})), nCars * 2),
       bar: new THREE.InstancedMesh(box, keep(new THREE.MeshBasicMaterial({color: '#ffffff', toneMapped: false})), nCars * 2),
     }
     level.cars.forEach((c, i) => { carColour[i] = C(c.police ? '#e9ecf2' : carPaint[c.colour % carPaint.length]!) })
@@ -766,20 +776,26 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     for (let i = 0; i < nCars; i++) { carColour[i] ??= C('#ffffff'); cars.body.setColorAt(i, carColour[i]!) }
     cars.bar.setColorAt(0, C('#333333')) // both colour attributes exist before the first compile (packed slots change them later)
     for (const m of Object.values(cars)) { m.castShadow = !lite; m.frustumCulled = false; scene.add(m) }
-    // the Blender car of the era (look/kit.ts) takes the body's place when it arrives: glass and wheels are in it
-    if (cityCar) { const c = cars; void loadKit('vehicles', lite).then(kit => { const g = kit?.geometry(`${trafficCar(level.hood?.year)}_${lod(lite)}`); if (!kit || !g || gone) return
-      c.body.geometry = keep(intoBox(g, {x: 0, y: 0.62, z: 0}, {x: carLen, y: 0.62, z: 1.72}, Math.PI / 2)); c.body.material = keep(kitMaterial(kit.atlas, {trim: bannedColour('#922f29', skin) ? '#7b6662' : '#922f29'})); carKit = true; c.cab.count = 0; c.wheel.count = 0 }) }
   }
   const carObj = new THREE.Object3D(), partObj = new THREE.Object3D()
   /* Only the cars that can be seen are drawn, packed into the first slots (life-street-weight rule 1: an instance scaled to
      nothing still costs every triangle). The traffic is a few hundred cars over the whole district; past the haze or behind
      the lens a car is not drawn, and a slot takes a car's paint only when another car moves into it. */
-  let carN = 0, barN = 0, carDirty = false, carFar2 = 0, carEx = 0, carEz = 0
+  let carN = 0, barN = 0, lampN = 0, famAt = '', famOn = 0, carDirty = false, carFar2 = 0, carEx = 0, carEz = 0
   const carOwner = Int32Array.from({length: Math.max(1, nCars)}, (_, i) => i)
   // (a desk draws every car as it did: only the packing, which drops the bars scaled to nothing and the car at 1e5)
   const carSeen = (x: number, z: number) => { if (!lite) return true; const dx = x - carEx, dz = z - carEz, d2 = dx * dx + dz * dz; return d2 < 64 || (d2 < carFar2 && inPicture(x, 1, z, 5)) }
+  /** the district's real cars drive for the drawn ones once they are in (look/fleet.ts) */
+  const laneFleet = !districtDress && level.place === 'street' && nCars && typeof window !== 'undefined'
+    ? createFleet({parent: scene, lite, year: level.hood?.year ?? null, town: /^(panathinaikos|olympiacos|aek)/.test(spec.skin) ? 'ath' : /^(hapoel|maccabi)-/.test(spec.skin) ? 'tlv' : 'other', plates: /^(panathinaikos|olympiacos|aek|hapoel-|maccabi-)/.test(spec.skin), banned: h => bannedColour(h, skin)}, keep) : null
+  if (laneFleet) void laneFleet.park(duskDress?.curb ?? [])
+  const fleet = () => { const f = districtDress?.fleet ?? laneFleet; return f?.ready ? f : null }
+  // (the neighbourhood's mission is always at dusk: the hour of the day says whether it is dark yet)
+  const dark = () => { return day ? day.light.lit > 0.25 : night }
   const placeCar = (car: number, x: number, z: number, yaw: number, police: boolean, t: number) => {
     if (!cars || !carSeen(x, z)) return
+    const f = fleet(), real = f?.car(car)
+    if (f) f.drive(car, x, z, yaw + Math.PI / 2, car === famIx || police ? carColour[car] : undefined)
     const i = carN++
     if (carOwner[i] !== car) { carOwner[i] = car; cars.body.setColorAt(i, carColour[car]!); carDirty = true }
     carObj.position.set(x, 0, z); carObj.rotation.set(0, yaw, 0); carObj.updateMatrix()
@@ -791,12 +807,16 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     else { put(cars.body, i, 0, 0.75, 0, 1, 0.95, 1.7); put(cars.cab, i, -0.2, 1.42, 0, 1, 0.9, 1.75) }
     const wheels: [number, number][] = cityCar ? [[1.35, 0.82], [1.35, -0.82], [-1.35, 0.82], [-1.35, -0.82]] : [[1.3, 0.82], [1.3, -0.82], [-1.3, 0.82], [-1.3, -0.82]]
     wheels.forEach(([wx, wz], k) => put(cars!.wheel, i * 4 + k, wx, cityCar ? 0.32 : 0.34, wz, cityCar ? 0.94 : 1, cityCar ? 0.94 : 1, 1))
-    put(cars.head, i * 2, 2.2, 0.8, 0.55); put(cars.head, i * 2 + 1, 2.2, 0.8, -0.55)
-    put(cars.tail, i, -2.18, 0.9, 0, 0.06, 0.14, 1.4)
+    // the lit lamps sit in the real car's own
+    const nose = real ? real.size[1]! / 2 : 2.2, lampY = real ? real.size[2]! * 0.43 : 0.8, lampZ = real ? real.size[0]! * 0.36 : 0.55, lampR = real ? 0.6 : 1
+    // a real car's lamps are painted on it: they are lit only after dark, and never on a car that stands parked by the door
+    if (!real || (dark() && (car !== famIx || famOn > t))) { const l = lampN; lampN += 2
+      for (const [k, sd] of [[0, 1], [1, -1]] as const) { put(cars.head, l + k, nose - (real ? 0.1 : 0), lampY, sd * lampZ, lampR, lampR, lampR)
+        put(cars.tail, l + k, -nose + 0.02, real ? lampY + 0.06 : 0.9, sd * (real ? real.size[0]! * 0.38 : 0.62), real ? 0.03 : 0.06, real ? 0.09 : 0.14, 0.24) } }
     if (!police) return
     // the light bar is the police car's alone: packed like the rest, never a bar scaled to nothing on every other car
-    const on = Math.sin(t * 16) > 0, b = barN; barN += 2
-    put(cars.bar, b, -0.2, 1.95, -0.38, 0.3, 0.16, 0.55); put(cars.bar, b + 1, -0.2, 1.95, 0.38, 0.3, 0.16, 0.55)
+    const on = Math.sin(t * 16) > 0, b = barN, top = real ? real.size[2]! + 0.06 : 1.95; barN += 2
+    put(cars.bar, b, -0.2, top, -0.38, 0.3, 0.16, 0.55); put(cars.bar, b + 1, -0.2, top, 0.38, 0.3, 0.16, 0.55)
     cars.bar.setColorAt(b, C(on ? policeA : '#333333').multiplyScalar(on ? 6 : 1)); cars.bar.setColorAt(b + 1, C(!on ? policeB : '#333333').multiplyScalar(!on ? 6 : 1))
   }
 
@@ -909,7 +929,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     // inside the ground the rows go down below the street: their height is the plan's own (places/stand.ts)
     if (level.hood.stand) { const h = standHeight(level.hood.stand, x, z); if (h !== null) return h }
     if (level.hood.hall) { const h = hallHeight(level.hood.hall, x, z); if (h !== null) return h }
-    if (!groundMeshes) { const mats = new Set<THREE.Material>(Object.values(grounds).flat()); groundMeshes = []; scene.traverse(o => { const m = o as THREE.Mesh; if (m.isMesh && !(m as THREE.InstancedMesh).isInstancedMesh && !Array.isArray(m.material) && mats.has(m.material)) { m.updateWorldMatrix(true, false); groundMeshes!.push(m) } }) }
+    if (!groundMeshes) { const mats = new Set<THREE.Material>(Object.values(grounds).flat()); groundMeshes = []; scene.traverse(o => { const m = o as THREE.Mesh; if (m.isMesh && !(m as THREE.InstancedMesh).isInstancedMesh && !Array.isArray(m.material) && mats.has(m.material)) { m.updateWorldMatrix(true, false); groundMeshes!.push(m) } }); fastRays(groundMeshes) }
     gRay.set(gFrom.set(x, 0.9, z), gDown); gRay.far = 1.2; gHits.length = 0; gRay.intersectObjects(groundMeshes, false, gHits)
     return groundFromHit(gHits.length ? gHits[0]!.point.y : null)
   }
@@ -1006,7 +1026,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   const failed: {room: string; error: string}[] = []
   const builtFail = (room: string, e: unknown) => { const error = String((e as Error)?.message ?? e).slice(0, 200); failed.push({room, error}); console.warn('[LIFE] room not built:', room, error) }
   let roomDressing: ReturnType<typeof dressRoom> | null = null
-  if (level.hood?.home) { try { const hd = dressHome({look: placesLook(spec.skin, level.hood.year), year: level.hood.year, age: spec.age, scene, plan: level.hood.home, skin, lite, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin)}); doorScarf = hd.doorScarf; homeCut = hd.cut; homeShow = hd.show; homeObj = hd.group; homeLamps = hd.lights.map(l => ({l, base: l.intensity}))
+  if (level.hood?.home) { try { const hd = dressHome({look: placesLook(spec.skin, level.hood.year), year: level.hood.year, age: spec.age, scene, plan: level.hood.home, skin, lite, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin)}); doorScarf = hd.doorScarf; homeCut = hd.cut; homeShow = hd.show; homeObj = hd.group; arrivals.track('home-rooms', hd.real); homeLamps = hd.lights.map(l => ({l, base: l.intensity}))
     // the window light (ONE look): the hour's daylight through the back wall's windows, gone after dark
     const R = level.hood.home.rooms, w = new THREE.SpotLight('#e4ecff', 0, 14, 0.9, 0.8, 1.4); w.position.set(R.living.x0 + 0.3, level.hood.home.y + 2.4, (R.room.z0 + R.kitchen.z1) / 2); w.target.position.set(R.living.x1, level.hood.home.y, (R.room.z0 + R.kitchen.z1) / 2); scene.add(w, w.target); homeWindow = w
     const hp = scene.getObjectByName('home'); if (hp) roomDressing = dressRoom({parent: hp, plan: level.hood.home, club: bannedColour(skin.p, skin) ? '#8a8f99' : skin.p, second: bannedColour(skin.s, skin) ? '#f3efe6' : skin.s}); if (roomDressing) keep(roomDressing)
@@ -1036,7 +1056,9 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   const venueDress: Partial<Record<VenueId, VenueDress>> = {}
   for (const [id, vp] of Object.entries(level.hood?.venues ?? {}) as [VenueId, NonNullable<NonNullable<typeof level.hood>['venues']>[VenueId]][]) { if (!vp) continue; try { venueDress[id] = dressVenue({scene, plan: vp, skin, lite, night, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin), sign: hoodWord(`hood.place.${id}`)}) } catch (e) { builtFail('venue:' + id, e) /* a place that cannot be built leaves its lot to the street */ } }
   // the court beside the second side street (look/court.ts); a court that cannot be built leaves the old painted rectangle
-  if (level.hood?.court) { try { dressCourt({scene, plan: level.hood.court, skin, lite, night, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin), rnd: seeded(spec.seed ^ 5190337)}) } catch (e) { builtFail('pitch', e) } }
+  const kerbs = [...((scene.userData.kerbCars ?? []) as {x: number; z: number; ry: number}[])]
+  if (level.hood?.court) { try { kerbs.push(...dressCourt({scene, plan: level.hood.court, skin, lite, night, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin), rnd: seeded(spec.seed ^ 5190337)}).parked) } catch (e) { builtFail('pitch', e) } }
+  if (kerbs.length) void (districtDress?.fleet ?? laneFleet)?.park(kerbs)
   // every doorway's door, mat, lamp and the way-out spill (look/thresholds.ts; owner, 17.12.2026: coming in, going out, finding the way)
   let thresholds: Thresholds | null = null
   try { const hd = level.hood, doors: Doorway[] = []
@@ -1350,14 +1372,17 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   // every quality gets the grade (one full-screen pass, which is what a phone can afford); bloom and MSAA only on high.
   // The grade runs in linear light before the output pass tone-maps: a filmic S round middle grey, cool shadows and warm
   // highlights (split tone), a touch more saturation, a vignette, grain — the GTA look, not a filter on top of it.
-  const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, {type: THREE.HalfFloatType, samples: lite || realCity ? 0 : 4}))
-  composer.addPass(new RenderPass(scene, cam))
+  // a phone in the real streets draws into one smoothed target and finishes it in one pass (look/phonePost.ts); a phone whose
+  // picture was already lost once, or that cannot draw into it, keeps the composer
+  const smooth = lite && realCity && !gpuHurt() && canSmooth(renderer.getContext() as WebGL2RenderingContext)
+  const passes = smooth ? null : new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, {type: THREE.HalfFloatType, samples: lite || realCity ? 0 : 4}))
+  passes?.addPass(new RenderPass(scene, cam))
   const bloomBase = dusk ? 0.32 : night ? 0.55 : 0.22
   const bloom = lite || pilotCity ? null : new UnrealBloomPass(new THREE.Vector2(256, 256), bloomBase, dusk ? 0.5 : 0.6, dusk ? 1.05 : night ? 0.9 : 1.1)
-  if (bloom) composer.addPass(bloom)
+  if (bloom) passes?.addPass(bloom)
   // a phone's grain stands still and is a tenth as strong: only enough to keep a dusk sky from banding. Drawn anew each
   // frame at a phone's drawing scale, a grain is a whole pixel and the picture flickers
-  const phone = onPhone(), stillGrain = lite || phone
+  const stillGrain = lite || phone
   const grade = new ShaderPass({
     uniforms: {uGrain: {value: stillGrain ? 0 : 1}, uHalo: {value: 0}, uCity: {value: realCity ? 1 : 0}, tDiffuse: {value: null}, uTime: {value: 0}, uSpeed: {value: 0}, uHeart: {value: 0}, uFlash: {value: 0}, uTint: {value: C(skin.p)}, uAspect: {value: 1}, uNight: {value: dusk ? 0.55 : night ? 1 : 0}, uClose: {value: 0}, uWarm: {value: 0}, uFocus: {value: 0},
       // the grade of the street's years, measured off THE WORKER's plates of the same places (lib/life/hood/era.ts → eraGrade)
@@ -1404,14 +1429,15 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
         c+=(h(dot(vUv,vec2(12.9898,78.233))+fract(uTime*7.)*uGrain)-.5)*mix(.035,.012,smoothstep(.0,.6,l))*(1.-.75*uCity)*mix(.1,1.,uGrain);
         c+=uFlash*vec3(.85,.9,1.); gl_FragColor=vec4(c,1.); }`,
   })
-  composer.addPass(grade)
-  composer.addPass(new OutputPass())
+  passes?.addPass(grade)
+  passes?.addPass(new OutputPass())
+  const composer: Pick<PhonePost, 'render' | 'setSize' | 'setPixelRatio' | 'dispose' | 'readBuffer'> = passes ?? createPhonePost(renderer, scene, cam, grade), covered = new WeakSet<object>()
   // the real city has no MSAA (its memory is what a phone cannot spare): SMAA smooths the edges after the output pass, on
   // display colour, so the approved dusk grade and tone are untouched (rendering polish guide, 19.12.2026)
   const smaa = realCity && !lite ? new SMAAPass(1, 1) : null
-  if (smaa) composer.addPass(smaa)
-  const edges = lite ? phoneEdges() : null
-  if (edges) composer.addPass(edges)
+  if (smaa) passes?.addPass(smaa)
+  const edges = lite && passes ? phoneEdges() : null
+  if (edges) passes?.addPass(edges)
 
   /* ───────────── the day, and what a frame may cost ───────────── */
   // the hood's street turns with the clock (look/daylight.ts); a mission's own stage keeps the hour it was built for
@@ -1441,7 +1467,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     // (a QA film is drawn at one scale, the mirror every frame: a recording never shimmers between frames)
     if ((globalThis as {__lifePin?: boolean}).__lifePin) { if (gov !== 0) { gov = 0; applyScale() } if (mirrorN !== 1) duskDress?.mirrorEvery(mirrorN = 1); return }
     // a phone in a real city: its own ladder picks the sharpness; the mirror and the effects below follow as before
-    if (sharpGov) { const g = sharpGov.step(ms); if (g !== gov) { if (g > gov && SCALES[g]! * dprMax < 0.75 && mirrorN < 3) duskDress?.mirrorEvery(++mirrorN); gov = g; applyScale(); govHold = 50 } if (ms >= 240) return }
+    if (sharpGov) { const g = sharpGov.step(ms); if (g !== gov) { if (g > gov && SCALES[g]! * dprMax <= 1.2 && mirrorN < 3) duskDress?.mirrorEvery(++mirrorN); gov = g; applyScale(); govHold = 50 } if (ms >= 240) return }
     govMs += (ms - govMs) * 0.06; frames++
     if (!sharpGov && realCity && govMs > 55 && frames >= 3 && gov < SCALES.length - 1) {
       gov = Math.min(gov + 2, SCALES.length - 1)
@@ -1455,10 +1481,13 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     // the second ladder (owner, 19.12.2026: the highest quality the device holds, with smooth motion): at the bottom of the
     // resolution steps a phone still over a 30 fps frame sheds the costliest effects one at a time (edge smoothing, bloom,
     // then the shadow map redrawn every fourth frame), and wins them back, last shed first, when frames are fast again
-    else if (gov === SCALES.length - 1 && govMs > 30 && fxTier < 3) { setFx(shed(fxTier, lite)); govHold = 60 }
-    else if (fxTier > 0 && govMs < (pilotCity ? 17.2 : 17)) { setFx(restore(fxTier, lite)); govHold = 200 }
+    else if (sharpGov ? govMs > 45 && fxTier < 3 : gov === SCALES.length - 1 && govMs > 30 && fxTier < 3) { if (frames - fxAt < 900) fxRest = Math.min(fxRest * 2, 12_800); else fxRest = 200; setFx(shed(fxTier, lite)); fxAt = frames; govHold = 60 }
+    // (won back and lost again at once: each try waits twice as long, so the shadows never come and go for ever)
+    else if (fxTier > 0 && (!sharpGov || frames - fxAt > fxRest) && govMs < (sharpGov ? 36 : pilotCity ? 17.2 : 17)) { setFx(restore(fxTier, lite)); fxAt = frames; govHold = 200 }
   }
-  let fxTier = 0, shadowTick = 0
+  let fxTier = 0, shadowTick = 0, /** when the effects last changed, and how long they stay off before they are tried again (frames) */ fxAt = -900, fxRest = 200
+  /** what a frame costs the processor before it is drawn, and what handing it to the card costs (the owner's report says which) */
+  let cpuMs = 0, drawMs = 0, updAt = 0
   const setFx = (n: number) => { fxTier = n; if (smaa) smaa.enabled = n === 0; if (bloom) bloom.enabled = n < 2; renderer.shadowMap.autoUpdate = n < 3; if (n < 3) renderer.shadowMap.needsUpdate = true }
 
   /* ───────────── the frame ───────────── */
@@ -1537,6 +1566,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     const beat = vt?.beat === 'scarf'
     const slow = beat && !reduced && talkT > 0.9 && talkT < 3.1 ? 0.5 : 1
     const dt = dtReal * slow
+    updAt = performance.now()
     renderer.info.reset()
     if (dtReal > 0 && (realCity || !view.brief)) govern(dtReal * (sharpGov && view.halved ? 500 : 1000))
     schoolDress?.update(clock)
@@ -1555,7 +1585,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       // the end's song as he arrives on a match scene, owed until the lens has the stand in view, then three seconds of it (held.ts)
       surge = surgeTick(surge, {want: !!view.hood?.surge, seen: standSeen(cam.position.z, level.hood?.stand?.wallZ, STAND_SEEN), dt})
       const up = crowdUp({goal: (view.film?.id === 'the-goal' && view.film.shot >= 1) || ourGoal, danger: pf ? pf.danger : 0, chant: view.hood?.chant ?? 0, surge: surge.on})
-      roarK += (up - roarK) * Math.min(1, dt * (up > 0.5 ? 9 : 1.2)); standDress?.update(t, roarK, cam.position.z, {x: sim.x, y: hero.position.y, z: sim.z}, pf?.ball ?? null) }
+      roarK += (up - roarK) * Math.min(1, dt * (up > 0.5 ? 9 : 1.2)); standDress?.update(t, roarK, cam.position.z, {x: sim.x, y: hero.position.y, z: sim.z}, pf?.ball ?? null, cam.position.x) }
     duskDress?.matchday?.(!!view.hood?.matchday)
     districtDress?.matchday?.(!!view.hood?.matchday)
     if (day) { day.set(clock); if (--scanIn <= 0) { scanIn = 120; day.scan(); detail?.scan(); skipList = null; warmNew() } }
@@ -1605,7 +1635,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       if (!yardIn && yardKid[i]) { const gone = extras[i]; if (gone) gone.visible = false; continue }
       // the cast book's people are there in their own years only (castBook.ts)
       if (p.cast && (heroAgeNow() < p.cast.from || heroAgeNow() > p.cast.to)) { const gone = extras[i]; if (gone) gone.visible = false; continue }
-      if (p.mode === 'walk') { const w = walkerAt(level.walkers[p.idx]!, sim.t); p.x = w.x; p.z = w.z }
+      if (p.mode === 'walk') { const w = walkerAt(level.walkers[p.idx]!, sim.t); p.x = w.x; p.z = w.z; p.face = w.face }
       const dx = p.x - sim.x, dz = p.z - sim.z, d2 = dx * dx + dz * dz
       if (lensTo && p.mode !== 'target') { const u = Math.max(0, Math.min(1, ((p.x - lx0) * lvx + (p.z - lz0) * lvz) / lv2)), ox = p.x - (lx0 + lvx * u), oz = p.z - (lz0 + lvz * u); if (ox * ox + oz * oz < 0.8) { const gone = extras[i]; if (gone) gone.visible = false; continue } }
       if (d2 > 900 && p.mode !== 'target') continue
@@ -1620,8 +1650,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       const hoodMode = !!level.hood, bd = p.react > 0 ? p.body : undefined
       const response = p.cast && view.hood?.relations ? attention(p.cast.id,view.hood.relations,p.work?.kind) : null
       const lookedUp = !!p.cast && (p.meet ?? 0) > (response ?? (p.cast.id === 'keren' ? 2.0 : 0.8)), faceHero = p.sit ? false : response!==null && lookedUp && d2<9 ? true : p.work && !lookedUp ? false : hoodMode ? p.mode === 'rival' || (p.mode === 'stand' && (bd === 'turn' || bd === 'wave' || bd === 'glare')) : p.mode === 'stand' || p.mode === 'rival' || p.react > 0
-      const yaw = faceHero && p.mode !== 'target' ? Math.atan2(sim.x - p.x, sim.z - p.z) : p.mode === 'walk' ? Math.PI : p.face
-      p.turn += (yaw - p.turn) * Math.min(dt * 4, 1)
+      const yaw = faceHero && p.mode !== 'target' ? Math.atan2(sim.x - p.x, sim.z - p.z) : p.face // (a walker's is the way he goes: every one of them faced north, so half the street walked backwards; owner's report, 23.12.2026)
+      { const d = yaw - p.turn; p.turn += Math.atan2(Math.sin(d), Math.cos(d)) * Math.min(dt * 4, 1) }
       const standing = p.mode !== 'walk', v = standing ? p.v ?? 0 : level.walkers[p.idx]!.v, psc = p.look.size * kidK
       // a stride covers the ground he covers: the phase is the distance walked over the stride's length (no sliding feet)
       J.phase = i * 1.7 + (standing ? 0 : (v * sim.t) / (psc * Math.max(0.9, Math.min(3.3, 0.85 + 0.42 * v / psc))) * Math.PI * 2)
@@ -1716,15 +1746,17 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       // a city car faces the way its lane runs (laneAt's head: 0 = toward −z; the car is drawn nose to +x), never sideways or
       // backwards down its street (owner's reports, 19.12.2026: "cars running to the different directions")
       lensNow()
-      carEx = cam.position.x; carEz = cam.position.z; carN = 0; barN = 0; carDirty = false
+      carEx = cam.position.x; carEz = cam.position.z; carN = 0; barN = 0; lampN = 0; carDirty = false; fleet()?.begin()
+      if (laneFleet?.ready && duskDress?.cars) { duskDress.cars.hide(); duskDress.cars.at().forEach((c, i) => laneFleet.drive(nCars + i, c.x, c.z, c.ry)) }
       { const f = Math.min(lite ? 170 : 280, 1.4 / Math.max(0.003, (scene.fog as THREE.FogExp2 | null)?.density ?? 0.003)); carFar2 = f * f }
       level.cars.forEach((c, i) => { const p = carAt(c, sim.t); placeCar(i, p.x, p.z, c.path && p.head !== undefined ? Math.PI / 2 + p.head : c.axis === 'x' ? (c.dir === 1 ? 0 : Math.PI) : Math.PI / 2, c.police, t) })
       if (heroCar) placeCar(level.cars.length, sim.x, sim.z, Math.PI / 2 + (sim.heading - Math.PI) * -1, false, t)
       if (level.hood) {
         // a car with no place yet is not drawn at all
-        if (famCar) { if (famPaint !== famCar.colour) { famPaint = famCar.colour; carColour[famIx]!.set(famCar.colour); carOwner.fill(-1) } placeCar(famIx, famCar.x, famCar.z, Math.PI / 2 + (famCar.heading - Math.PI) * -1, false, t) }
+        if (famCar) { const at = `${famCar.x.toFixed(2)}:${famCar.z.toFixed(2)}`; if (at !== famAt) { if (famAt) famOn = t + 4; famAt = at }
+          if (famPaint !== famCar.colour) { famPaint = famCar.colour; carColour[famIx]!.set(famCar.colour); carOwner.fill(-1) } placeCar(famIx, famCar.x, famCar.z, Math.PI / 2 + (famCar.heading - Math.PI) * -1, false, t) }
       }
-      cars.body.count = carN; cars.cab.count = carKit ? 0 : carN; cars.wheel.count = carKit ? 0 : carN * 4; cars.head.count = carN * 2; cars.tail.count = carN; cars.bar.count = barN
+      const drawn = fleet() ? 0 : carN; cars.body.count = cars.cab.count = drawn; cars.wheel.count = drawn * 4; cars.head.count = cars.tail.count = lampN; cars.bar.count = barN
       for (const m of Object.values(cars)) m.instanceMatrix.needsUpdate = true
       if (carDirty && cars.body.instanceColor) cars.body.instanceColor.needsUpdate = true
       if (barN && cars.bar.instanceColor) cars.bar.instanceColor.needsUpdate = true
@@ -1758,10 +1790,10 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       const bx = curStep?.kind === 'stop' ? curStep.x + 0.4 : target.x
       beacon.position.set(bx, level.place === 'flat' ? 2.1 : 13, target.z); beacon.scale.y = level.place === 'flat' ? 0.16 : 1; halo.position.set(bx, 0.04, target.z)
       const pulse = 1 + Math.sin(t * 3.2) * 0.12; halo.scale.set(pulse * (curStep?.kind === 'stop' ? 2.2 : 1), 1, pulse * (curStep?.kind === 'stop' ? 6 : 1))
-      const far = Math.hypot(sim.x - bx, sim.z - target.z), away = Math.max(0, Math.min(1, (far - 16) / 12))
-      ;(beacon.material as THREE.MeshBasicMaterial).opacity = (0.2 + Math.sin(t * 1.4) * 0.03) * away
+      const away = beaconNear(Math.hypot(sim.x - bx, sim.z - target.z))
+      ;(beacon.material as THREE.MeshBasicMaterial).opacity = (0.2 + Math.sin(t * 1.4) * 0.03) * beaconNear(Math.hypot(sim.x - bx, sim.z - target.z))
       beacon.scale.x = beacon.scale.z = 0.26
-      beacon.visible = marked && away > 0; halo.visible = marked && !person && far < 16
+      beacon.visible = marked && away > 0; halo.visible = marked && !person && away < 0.5
       // (its point a hand over the head, bouncing like a game's waypoint: a drop and a little squash at the foot of it)
       const bob = Math.abs(Math.sin(t * 2.8)), squash = 1 + (1 - bob) * 0.06
       mark.position.set(bx, (level.place === 'flat' ? 1.95 : 2.3) + ARROW_H / 2 + bob * 0.16, target.z); mark.scale.set(ARROW_W * squash, ARROW_H / squash, 1)
@@ -2085,7 +2117,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
         c = {...c, x: A.x, y: Math.min(hmF.y + hmF.ceiling - 0.2, close ? Math.min(c.y, ly + 0.15) : c.y), z: A.z, lx: H.x + (l.x - H.x) * 0.04, ly, lz: H.z + (l.z - H.z) * 0.04} }
       if (film.cut) { camPos.set(c.x, c.y, c.z); camLook.set(c.lx, c.ly, c.lz); cam.fov = c.fov; troupe?.cut() }
       else { camPos.lerp(tmp.set(c.x, c.y, c.z), Math.min(1, dt * 6)); camLook.lerp(tmp3.set(c.lx, c.ly, c.lz), Math.min(1, dt * 6)); cam.fov += (c.fov - cam.fov) * Math.min(1, dt * 5) }
-      cam.position.copy(camPos); cam.lookAt(camLook)
+      cam.position.copy(camPos); offHome(cam.position, sim, film.cut ? Infinity : dt); cam.lookAt(camLook)
       // a single piece of his furniture between the lens and him is put away for the shot (as the chase does below)
       for (const o of seeThrough) o.visible = true
       seeThrough.length = 0
@@ -2289,7 +2321,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
             if (!occluders || occGen !== frontsGen) { occGen = frontsGen; const list: THREE.Object3D[] = []; occluders = list; scene.traverse(o => { const m = o as THREE.Mesh; if (!m.isMesh || (m as THREE.SkinnedMesh).isSkinnedMesh || !m.visible) return
               const mt = m.material as THREE.Material; if (Array.isArray(mt) || mt.transparent || !mt.depthWrite || m.userData.role || m.geometry.attributes.aMask || m.geometry.attributes.aTint) return
               for (let p: THREE.Object3D | null = m; p; p = p.parent) if ((p.userData as {human?: unknown}).human || p === hero) return
-              list.push(m) }) }
+              list.push(m) }); fastRays(list) }
             // (what the flat's cutaway took away blocks nothing; nor does the furniture of the room he is in: a room is seen
             // over its cut walls, and a fridge between the lens and him is a fridge in the picture, not a reason to move the lens)
             const H0 = level.hood, inRoom = (x: number, z: number) => !!homeRoom && !!H0 && ((H0.home && !!roomAt(H0.home, x, z)) || (H0.yard && !!schoolRoomAt(H0.yard, x, z)) || (H0.shops && (['club', 'fanlife'] as const).some(id => inShop(H0.shops![id], x, z))) || (H0.venues && Object.values(H0.venues).some(v => v && inVenue(v, x, z))))
@@ -2309,6 +2341,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
             rayCaster.far = Infinity } }
         pull += (pullWant - pull) * (pilotCity ? 1 - Math.exp(-dt * (pullWant < pull ? 20 : 2.8)) : Math.min(1, dt * (pullWant < pull ? 16 : 2.2)))
         if (pull < 0.995) { cam.position.lerpVectors(chest, cam.position, pull); cam.position.y += (1 - pull) * (under ? 0.2 : pilotCity ? .5 : 1.1) }
+        // beside his own front the lens stays outside the wall: he stands a step from it, too near for the line above to meet it
+        offHome(cam.position, sim, dt)
       }
       const ahead = followCity ? rig.ahead * Math.min(1, pull) : rig.ahead
       const rigLook = new THREE.Vector3(sim.x + fx * ahead - fz * side * 0.4, floorY + rig.lookY + lookPitch * 3.2, sim.z + fz * ahead + fx * side * 0.4)
@@ -2352,7 +2386,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
         if (!occluders || occGen !== frontsGen) { occGen = frontsGen; const list: THREE.Object3D[] = []; occluders = list; scene.traverse(o => { const m = o as THREE.Mesh; if (!m.isMesh || (m as THREE.SkinnedMesh).isSkinnedMesh || !m.visible) return
           const mt = m.material as THREE.Material; if (Array.isArray(mt) || mt.transparent || !mt.depthWrite || m.userData.role || m.geometry.attributes.aMask || m.geometry.attributes.aTint) return
           for (let p: THREE.Object3D | null = m; p; p = p.parent) if ((p.userData as {human?: unknown}).human || p === hero) return
-          list.push(m) }) }
+          list.push(m) }); fastRays(list) }
         return rayCaster.intersectObjects(occluders, false).length > 0
       }
       // A conversation is held, not watched from the kerb: over the boy's shoulder onto the face that speaks; for a line that
@@ -2450,7 +2484,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       }
       if (talkK > 0.002) {
         const e = talkK * talkK * (3 - 2 * talkK)
-        cam.position.lerpVectors(camPos, talkPos, e); cam.lookAt(tmp.copy(camLook).lerp(talkLook, e)); cam.fov += (talkFov - cam.fov) * e
+        cam.position.lerpVectors(camPos, talkPos, e); offHome(cam.position, sim); cam.lookAt(tmp.copy(camLook).lerp(talkLook, e)); cam.fov += (talkFov - cam.fov) * e
       }
       // a cry knocks the lens once: a little closer and back, never with reduced motion
       if ((vt?.punch ?? '') !== punchKey) { punchKey = vt?.punch ?? ''; if (punchKey && !reduced) punch = 1 }
@@ -2549,13 +2583,14 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     if (lite) {
       const hmP = level.hood?.home
       if (hmP && homeObj && !flatPortal) flatPortal = homePortal(homeObj, {wallX: hmP.wallX, z0: hmP.door.z - 0.6, z1: hmP.door.z + 0.6, y0: hmP.y, y1: hmP.y + 2.3})
-      flatPortal?.update(cam.position, !!view.film || !!(hmP && roomAt(hmP, sim.x, sim.z)))
+      flatPortal?.update(cam.position, !!view.film || !!(hmP && roomAt(hmP, sim.x, sim.z)), thresholds?.probe().home === 0)
       // every eighth frame, and at once when the lens jumps (a cut, a teleport, a chapter's start): never a frame drawn
       // with the last place's cuts
       if ((++farTick & 7) === 0 || farAt.distanceToSquared(cam.position) > 64) { looseFar.update(cam.position); farAt.copy(cam.position) }
     }
+    districtDress?.view(cam); laneFleet?.update(cam)
     cutPeople()
-    composer.render()
+    { const a = performance.now(); composer.render(); const b = performance.now(); drawMs += (b - a - drawMs) * 0.05; if (updAt) cpuMs += (a - updAt - cpuMs) * 0.05 }
     if (jolt > 0.0005) { cam.position.x -= shX; cam.position.y -= shY; cam.rotation.z -= shR }
     lastCalls = renderer.info.render.calls; lastTris = renderer.info.render.triangles
   }
@@ -2584,11 +2619,13 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   // (past the card's cap) has its textures uploaded and its program built on a hidden copy first, so the swap is a
   // change of picture and never a compile in the frame (owner's report, 21.12.2026: "the entry flickers")
   const groundIn = (name: SurfaceName, s2: NonNullable<Awaited<ReturnType<typeof loadSurface>>>, scn: boolean) => {
+    // the two towns' street has its own ground already (look/cityKit.ts cityGround)
+    const own = grounds[name].filter(m => !m.userData.cityGround); if (!own.length) return
     if (gone) return
-    const lay = () => { if (gone) return; grounds[name].forEach(m => dressSurface(m, name, s2, wet, scn)); day?.again() }
+    const lay = () => { if (gone) return; own.forEach(m => dressSurface(m, name, s2, wet, scn)); day?.again() }
     if (!warmOn) { lay(); return }
     for (const t of Object.values(s2)) if (t && (t as THREE.Texture).isTexture) upload(t as THREE.Texture)
-    const mats = new Set<THREE.Material>(grounds[name]), probe = new THREE.Group(), kinds = new Set<string>(), copies: THREE.Material[] = []
+    const mats = new Set<THREE.Material>(own), probe = new THREE.Group(), kinds = new Set<string>(), copies: THREE.Material[] = []
     scene.traverse(o => {
       const m = (o as THREE.Mesh).material as THREE.Material | undefined, im = (o as THREE.InstancedMesh).isInstancedMesh
       if (!m || Array.isArray(m) || !mats.has(m) || kinds.has(m.uuid + (im ? 'i' : 'm'))) return
@@ -2607,7 +2644,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     // that until its next draw
     const prog = (m: THREE.Material) => (renderer.properties.get(m) as {currentProgram?: unknown}).currentProgram
     let want = new Set<unknown>(), waitN = 0
-    const took = () => grounds[name].every(m => want.has(prog(m)))
+    const took = () => own.every(m => want.has(prog(m)))
     const wait = () => { if (gone || took() || ++waitN > 600) drop(); else frame(wait) }
     void compileSafe(probe, cam, scene).finally(() => { want = new Set(copies.map(prog).filter(Boolean)); lay(); frame(wait) })
   }
@@ -2752,6 +2789,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   const warmed = new WeakSet<THREE.Material>(); let uploaded = new WeakSet<object>(), whole = new WeakSet<object>()
   const texOf = (m: THREE.Material, out: THREE.Texture[]) => {
     for (const v of Object.values(m)) if (v && (v as THREE.Texture).isTexture) out.push(v as THREE.Texture)
+    // (a built-in material whose own shader reads more pictures says which: look/cityKit.ts)
+    const own = m.userData.pictures as (() => THREE.Texture[]) | undefined; if (typeof own === 'function') out.push(...own())
     const u = (m as THREE.ShaderMaterial).uniforms
     if (u) for (const x of Object.values(u)) { const v = x?.value as unknown; if (v && (v as THREE.Texture).isTexture) out.push(v as THREE.Texture); else if (Array.isArray(v)) for (const y of v) if (y && (y as THREE.Texture).isTexture) out.push(y as THREE.Texture) }
   }
@@ -2769,6 +2808,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   const nextFrame = () => new Promise<void>(r => (typeof requestAnimationFrame === 'function' ? requestAnimationFrame(() => r()) : setTimeout(r, 0)))
   const streetPictures = () => { const ts: THREE.Texture[] = []; scene.traverse(o => { const m = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined; if (m) for (const x of Array.isArray(m) ? m : [m]) texOf(x, ts) }); return new Set(ts) }
   let resting = false
+  /** pictures that arrive for a wall already standing: sent cut, one a frame, before the wall reads them */
+  async function sendPictures(ts: THREE.Texture[]) { for (const t of ts) { if (restRun < 0) return; if (!resting && upload(t)) await nextFrame() } }
   const forgetCard = () => { uploaded = new WeakSet(); whole = new WeakSet() }
   // a card given back by the phone starts empty: its pictures go up cut again, never at the size of their files
   if (picCap) { const again = () => { forgetCard(); if (!resting) for (const t of streetPictures()) upload(t) }; canvas.addEventListener('webglcontextrestored', again); keep({dispose: () => canvas.removeEventListener('webglcontextrestored', again)}) }
@@ -2782,11 +2823,12 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     return (async () => {
       await new Promise<void>(r => setTimeout(r, 250)) // the film's card is given back a moment after its picture closes
       let n = 0
-      for (const t of streetPictures()) { if (run !== restRun) return; if (upload(t) && ++n % 6 === 0) await nextFrame() }
+      // (again until nothing is new: the houses' own pictures may arrive while these go up)
+      for (let more = true; more;) { more = false; for (const t of streetPictures()) { if (run !== restRun) return; if (upload(t)) { more = true; if (++n % 6 === 0) await nextFrame() } } }
       if (run === restRun) { applyScale(); resting = false } // the canvas is cleared last, and drawn again at once
     })()
   }
-  keep({dispose: () => { restRun++ }})
+  keep({dispose: () => { restRun = -1e9 }})
   /** a person dressed since the last frame is drawn in this one (never hidden for it), so his pictures go up cut before it */
   const cutPeople = () => { if (picCap && warmOn && troupe) for (const r of troupe.roots()) if (r.visible && r.parent) sendUnder(r, picCap, uploaded, whole, t => { try { renderer.initTexture(t) } catch { /* drawn on first use instead */ } }) }
   // what has been through it and stands on the camera: a real piece takes over from its stand-in only then (look/props.ts)
@@ -2810,9 +2852,9 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     if (!fresh.length) return
     lateWarm += fresh.length
     // held off the camera's layer (never `visible`: the game's own show/hide stays the game's; rush-render/lens.ts)
-    // a person is never taken off the picture for his new clothes: his old body has already left, so he was not there at all
-    // (frames of 22.12.2026: a room with the hero's shadow and no hero). His programs are the ones every body already uses.
-    const shown = fresh.filter(o => o.layers.isEnabled(0) && !(o as THREE.SkinnedMesh).isSkinnedMesh)
+    // a person's new part is compiled where it stands (lens.ts inPerson): half a body is worse than one compile in a frame,
+    // and the swaps that bring new parts already happen when nobody sees (human/swap.ts)
+    const shown = fresh.filter(o => o.layers.isEnabled(0) && !inPerson(o))
     shown.forEach(o => o.layers.disable(0))
     const root = new THREE.Group()
     root.children = fresh // a view of the new things for the compiler, never parented: their own parents stay theirs
@@ -2827,6 +2869,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
    *  whatever awaited it (the boot's warm) waited for ever. Here a missing program counts as ready and the wait is capped. */
   const compileSafe = (obj: THREE.Object3D, c: THREE.Camera, target?: THREE.Scene, capMs = 6000): Promise<void> => {
     let mats: Set<THREE.Material>
+    if (smooth) plainCutouts(obj, covered)
     // compiled against the composer's own target: the frame draws through RenderPass into it (no tone mapping, linear),
     // so a compile against the screen (ACES, sRGB) keys a different program and the frame would build its own after all
     const prevTarget = renderer.getRenderTarget()
@@ -2886,7 +2929,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     }
     return {n, skinned: sk, looks: looks.size, idles, feet}
   }
-  const stats = (): StageStats => ({failed: failed.slice(), lateWarm, warming: warmBusy, programs: (renderer.info as THREE.WebGLInfo & {programs?: unknown[] | null}).programs?.length ?? 0, calls: lastCalls, triangles: lastTris, ms: Math.round(govMs * 10) / 10, fps: Math.round(1000 / Math.max(1, govMs)), scale: sharp ? SCALES[gov]! * dprMax : SCALES[gov]!, mirror: mirrorN, textures: renderer.info.memory.textures, geometries: renderer.info.memory.geometries, dry: !!day?.dry, wet: day ? Math.round(day.light.wet * 100) / 100 : undefined, lens: {x: +cam.position.x.toFixed(2), y: +cam.position.y.toFixed(2), z: +cam.position.z.toFixed(2), near: +cam.near.toFixed(2), fov: +cam.fov.toFixed(1), arm: +armK.toFixed(2)}})
+  const stats = (): StageStats => ({failed: failed.slice(), lateWarm, warming: warmBusy, programs: (renderer.info as THREE.WebGLInfo & {programs?: unknown[] | null}).programs?.length ?? 0, calls: lastCalls, triangles: lastTris, ms: Math.round(govMs * 10) / 10, fps: Math.round(1000 / Math.max(1, govMs)), scale: sharp ? SCALES[gov]! * dprMax : SCALES[gov]!, mirror: mirrorN, textures: renderer.info.memory.textures, geometries: renderer.info.memory.geometries, dry: !!day?.dry, wet: day ? Math.round(day.light.wet * 100) / 100 : undefined, cpu: Math.round(cpuMs * 10) / 10, draw: Math.round(drawMs * 10) / 10, smooth, lens: {x: +cam.position.x.toFixed(2), y: +cam.position.y.toFixed(2), z: +cam.position.z.toFixed(2), near: +cam.near.toFixed(2), fov: +cam.fov.toFixed(1), arm: +armK.toFixed(2)}})
   /** the match the ground watches, this frame: how near a goal the ball is, for the stand's sound (HoodHost) */
   let crowdNow: {danger: number; since: number | null; phase: string} | null = null
   const pickAt = (nx: number, ny: number) => {

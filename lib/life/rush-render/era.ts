@@ -108,31 +108,15 @@ export function dressEra(x: DressCtx): void {
   const mats = new Map<string, THREE.Material>()
   const mat = (c: string) => { if (!mats.has(c)) mats.set(c, x.keep(new THREE.MeshStandardMaterial({color: c, roughness: 0.75}))); return mats.get(c)! }
   const put = (c: string, px: number, py: number, pz: number, sx: number, sy: number, sz: number) => { const m = new THREE.Mesh(box, mat(c)); m.position.set(px, py, pz); m.scale.set(sx, sy, sz); x.scene.add(m); return m }
-  // parked cars: in the road's edge between the crossings, never on a crossing, never by a person (the dusk rig parks its
-  // own, shaped and painted by the decade, so the plain boxes stand down there)
+  // cars at the road's edge between the crossings, never on a crossing, never by a person: the places only, the stage parks
+  // the real ones there (look/fleet.ts). The dusk rig has its own, and a real city its own kerbs (look/district.ts)
   const clear = (z: number) => x.level.crossings.every(c => Math.abs(c - z) > 12) && hood.people.every(p => Math.abs(p.z - z) > 6) && Math.abs(hood.kiosk.z - z) > 6
-  let k = 0
-  // on a phone the same boxes in two batches (body, cabin), each car's paint its instance's colour: two draws for the
-  // street, where each box was a draw of its own (about 70 down the 1986 walk; review of #898). A desk keeps its meshes
-  const packed: {body: THREE.Matrix4[]; cab: THREE.Matrix4[]; paint: string[]} | null = x.lite ? {body: [], cab: [], paint: []} : null
-  const at = (px: number, py: number, pz: number, sx: number, sy: number, sz: number) => new THREE.Matrix4().compose(new THREE.Vector3(px, py, pz), new THREE.Quaternion(), new THREE.Vector3(sx, sy, sz))
-  for (let z = -20; z > -x.level.length + 30 && !x.scene.userData.duskCars; z -= 17) {
-    if (!clear(z)) continue
-    const s = t.cars[k % t.cars.length]!, side = k % 2 ? 1 : -1, cx = side * (x.level.half - 1.1), paint = t.paint[k % t.paint.length]!
-    const body: [number, number, number, number, number, number] = [cx, 0.45, z, 1.75, s.h * (1 - s.cabin) + 0.2, s.len]
-    const cab: [number, number, number, number, number, number] = [cx, 0.45 + s.h * (1 - s.cabin) + s.h * s.cabin / 2, z + s.len * (s.bonnet - 0.2) * 0.5, 1.6, s.h * s.cabin, s.len * (0.55 - s.round * 0.08)]
-    if (packed) { packed.body.push(at(...body)); packed.cab.push(at(...cab)); packed.paint.push(paint) }
-    else { put(paint, ...body); put(paint, ...cab) }
-    k++
-  }
-  if (packed && packed.paint.length) {
-    const white = x.keep(new THREE.MeshStandardMaterial({color: '#ffffff', roughness: 0.75}))
-    for (const list of [packed.body, packed.cab]) {
-      const im = new THREE.InstancedMesh(box, white, list.length); x.keep(im as unknown as {dispose(): void})
-      list.forEach((m, i) => { im.setMatrixAt(i, m); im.setColorAt(i, new THREE.Color(packed.paint[i]!)) })
-      im.count = list.length; im.computeBoundingSphere(); im.name = 'era-cars'; x.scene.add(im)
-    }
-  }
+  const kerb: {x: number; z: number; ry: number}[] = []
+  if (!hood.city) for (let z = -20; z > -x.level.length + 30 && !x.scene.userData.duskCars; z -= 17) if (clear(z)) kerb.push({x: (kerb.length % 2 ? 1 : -1) * (x.level.half - 1.1), z, ry: kerb.length % 2 ? Math.PI : 0})
+  x.scene.userData.kerbCars = kerb
+  // a real city carries its own phones, aerials and dishes, on its own pavements and roofs (look/district.ts): what follows
+  // stands by the drawn street's straight edge, which there is somebody's wall, a road or thin air
+  if (hood.city) return
   // the phone box (or the payphone on its post) across the main street from the kiosk
   // the street's years (lib/life/hood/era.ts) decide what stands; every piece is tagged with its id
   const kit = streetKit(year), tag = (m: THREE.Mesh, id: string) => { m.userData.era = id; return m }

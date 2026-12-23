@@ -81,6 +81,8 @@ const SHIPPED = [
   'public/life/music',
   // 17.12.2026 — the rooms' CC0 furniture from Poly Haven (scripts/life/props/build.mjs, manifest.json per piece)
   'public/life/props',
+  // the studio's cars and street things, and the family's dog and cat
+  'public/life/studio', 'public/life/pets',
   // 21.12.2026 — the street's vehicles and kerb pieces, made in Blender from code (scripts/life/blender/vehicles)
   'public/life/vehicles',
   'public/life/fauna',
@@ -100,12 +102,14 @@ const SHIPPED = [
   'public/away',
   // 17.12.2026 — LIFE's real districts: the OpenStreetMap/Overture district data and its CC0 surfaces (Poly Haven)
   'public/life/city',
+  // 23.12.2026 — the helper that unpacks a phone's pictures (Basis Universal, Apache 2.0)
+  'public/life/lib',
   // 19.12.2026 — real street scans of Tel Aviv-Yafo and Athens (rule life-real-scans-cc-by; manifest.json per piece)
   'public/life/scans',
   // 21.12.2026 — the facade kit and the grounds' kit, built and baked in Blender from CC0 ambientCG sets (scripts/life/blender)
   'public/life/blender',
   // 21.12.2026 — Ussishkin Arena 2003-2005, modelled and baked in Blender (scripts/life/blender/ussishkin/, manifest.json)
-  'public/life/ussishkin',
+  'public/life/ussishkin', 'public/life/bloomfield',
 ]
 
 const KIND = new Set([

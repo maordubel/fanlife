@@ -26,14 +26,18 @@ export const STALE_PHONE_MS = 4_500
 /** the softest rung is tried again after a while: one bad day does not leave a phone on it for ever */
 export const SPARE_MS = 7 * 86_400_000
 
-type Mark = {rung: Rung; at: number; tab: string}
+/** what the picture weighs on a phone, by date: raise it when a round makes the picture lighter. A death or a ceiling written
+ *  under another weight says nothing about this one (22.12.2026: the page the old weight killed left the new one on light) */
+export const WEIGHT = '2026-12-23'
+
+type Mark = {rung: Rung; at: number; tab: string; /** the weight it was written under */ w?: string}
 const read = (s: Store | null, k: string): Mark | null => {
   try {
     const o = JSON.parse(s?.getItem(k) ?? 'null') as Partial<Mark> | null
-    return o && (RUNGS as readonly unknown[]).includes(o.rung) ? {rung: o.rung!, at: Number(o.at) || 0, tab: String(o.tab ?? '')} : null
+    return o && (RUNGS as readonly unknown[]).includes(o.rung) ? {rung: o.rung!, at: Number(o.at) || 0, tab: String(o.tab ?? ''), ...(typeof o.w === 'string' ? {w: o.w} : {})} : null
   } catch { return null }
 }
-const write = (s: Store | null, k: string, v: Mark | null): void => { try { if (v) s?.setItem(k, JSON.stringify(v)); else s?.removeItem(k) } catch { /* nothing is learned */ } }
+const write = (s: Store | null, k: string, v: Mark | null): void => { try { if (v) s?.setItem(k, JSON.stringify({...v, w: WEIGHT})); else s?.removeItem(k) } catch { /* nothing is learned */ } }
 
 /** the window's session storage, or null where it is refused */
 export const sessionOf = (): Storage | null => { try { return window.sessionStorage } catch { return null } }
@@ -53,13 +57,13 @@ export function markUp(store: Store | null, on: Rung | null, tab: string, now = 
   if (read(store, upKey)?.tab === tab) write(store, upKey, null)
 }
 /** the rung a page was killed under: this window's own mark, or one no living window beats any more */
-function diedOn(store: Store | null, tab: string, now: number, coarse: boolean): Rung | null {
+function diedOn(store: Store | null, tab: string, now: number, coarse: boolean, any = false): Rung | null {
   const m = read(store, upKey), stale = coarse ? STALE_PHONE_MS : STALE_MS
-  return m && (m.tab === tab || now - m.at > stale || m.at > now + stale) ? m.rung : null
+  return m && (any || m.w === WEIGHT) && (m.tab === tab || now - m.at > stale || m.at > now + stale) ? m.rung : null
 }
 function ceilingOf(store: Store | null, now: number): Rung | null {
   const c = read(store, ceilingKey)
-  return !c ? null : c.rung === 'spare' && now - c.at > SPARE_MS ? 'lite' : c.rung
+  return !c || c.w !== WEIGHT ? null : c.rung === 'spare' && now - c.at > SPARE_MS ? 'lite' : c.rung
 }
 function learn(store: Store | null, died: Rung, now: number): Rung {
   const known = ceilingOf(store, now), below = RUNGS[Math.min(RUNGS.indexOf(died) + 1, RUNGS.length - 1)]!
@@ -72,7 +76,16 @@ export function fell(store: Store | null, tab: string, now = Date.now()): void {
   const m = read(store, upKey); if (m?.tab === tab) learn(store, m.rung, now)
 }
 
-export type Opening = {settings: HoodSettings; /** the softest picture: the phone's own one was already too much */ spare: boolean; /** this opening is lighter than he asked for: say it once */ lowered: boolean; /** the rung the last page was killed under */ died: Rung | null}
+export type Opening = {settings: HoodSettings; /** the softest picture: the phone's own one was already too much */ spare: boolean; /** this opening is lighter than he asked for: say it once */ lowered: boolean; /** the rung the last page was killed under (any weight's: it is reported) */ died: Rung | null; /** he has High back: keep it */ raised: boolean}
+
+/** a picture lowered for him under another weight is his again: the rung that fell then is tried once more. Whether it was
+ *  his own choice is known: choosing by hand forgets the ceiling, so one still there was the game's */
+export function renew<S extends Picked>(store: Store | null, s: S): S {
+  const c = read(store, ceilingKey)
+  if (!c || c.w === WEIGHT) return s
+  write(store, ceilingKey, null)
+  return c.rung === 'lite' && s.quality === 'lite' ? {...s, quality: 'high'} : s
+}
 
 /** whether the picture he chose will really be used on this device: only High can be refused */
 export function highHolds(store: Store | null, s: Picked, coarse: boolean, tab: string, now = Date.now()): boolean {
@@ -82,12 +95,13 @@ export function highHolds(store: Store | null, s: Picked, coarse: boolean, tab: 
 }
 
 /** what this opening stands on, read once before anything is built */
-export function openOn(store: Store | null, settings: HoodSettings, coarse: boolean, tab: string, now = Date.now()): Opening {
+export function openOn(store: Store | null, was: HoodSettings, coarse: boolean, tab: string, now = Date.now()): Opening {
+  const settings = renew(store, was), fallen = diedOn(store, tab, now, coarse, true)
   const died = diedOn(store, tab, now, coarse), ceiling = died ? learn(store, died, now) : ceilingOf(store, now)
-  if (died) write(store, upKey, null)
+  if (fallen) write(store, upKey, null)
   // (with nothing chosen, a computer would still start on High)
   const tooHigh = !highHolds(store, settings, coarse, tab, now) || (settings.quality === null && !!ceiling && ceiling !== 'high')
-  return {settings: tooHigh ? {...settings, quality: 'lite'} : settings, spare: ceiling === 'spare', lowered: tooHigh || !!died, died}
+  return {settings: tooHigh ? {...settings, quality: 'lite'} : settings, spare: ceiling === 'spare', lowered: tooHigh || !!died, died: fallen, raised: settings !== was}
 }
 
 /** a quality chosen by hand is a new try: what was learned is forgotten */

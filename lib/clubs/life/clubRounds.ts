@@ -5,6 +5,7 @@ import type {ClubData} from '../contract'
 import {clubGoals, type ClubGoal} from '../goal'
 import {MIN_TOUCHES} from '../goal-model'
 import {clubPolls} from '../polls'
+import {ratedPool,rumbleFrom} from '../rumble'
 import {englishPlayer} from '../rumble-xi/names'
 import {enName} from '../english'
 import {dayOK,hash,type Ballot,type Sheet, type Clip, type Move, type Shelf} from '@/lib/life/hood/clubRounds'
@@ -49,7 +50,8 @@ export function shelfFor(data:ClubData,allowed:(n:number)=>boolean):Shelf{
     const {id,name,fromYear,positions}=englishPlayer(data.identity.id,f.value)
     return fromYear&&positions.length&&name?[{id,name,from:fromYear,roles:positions,mystery:subjects.has(id)}]:[]
   })
-  return {men,polls,legends,shirts:allowed(5)&&!!data.gates.kits?.playable,rumble:allowed(9)&&!!data.gates['royal-rumble']?.playable,lineups,club:data.identity.id,version:data.version,clips:clips.sort((a,b)=>b.day.localeCompare(a.day)),kits:allowed(6)&&allowed(5)&&data.gates.memory.playable,quiz:allowed(2)&&data.gates.trivia.playable}
+  const rumble=allowed(9)&&!!data.gates['royal-rumble']?.playable
+  return {men,polls,legends,shirts:allowed(5)&&!!data.gates.kits?.playable,rumble,...(rumble?{rumbleFrom:rumbleFrom(ratedPool(data))}:{}),lineups,club:data.identity.id,version:data.version,clips:clips.sort((a,b)=>b.day.localeCompare(a.day)),kits:allowed(6)&&allowed(5)&&data.gates.memory.playable,quiz:allowed(2)&&data.gates.trivia.playable}
 }
 export function archiveMove(data:ClubData,id:string):Move|null{
   const goal=clubGoals(data).find(g=>key(data,g.id)===id)

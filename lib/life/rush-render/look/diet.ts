@@ -10,8 +10,23 @@ import type * as THREE from 'three'
 
 /** a finger, not a mouse: a phone or a tablet */
 export const onPhone = (): boolean => typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches
+/** the street a device is given: a phone's own (what is behind walls left out, small things far off left out, the sunny road
+ *  without its second drawing, the sharp ladder of look/sharp.ts) on High too. High on a phone used to be the desk's street,
+ *  three to six times what a phone draws, so it fell to half its sharpness and 8 frames a second (22.12.2026) */
+export const lightStreet = (quality: 'high' | 'lite', phone = onPhone()): boolean => phone || quality === 'lite'
 /** the longest side by device: a phone's, High or light; smaller after the picture was once too much for it; a desk is never cut */
 export const pictureCap = (phone: boolean, spare: boolean): number => !phone ? 0 : spare ? 256 : 512
+
+/** the longest side of one texture. Only a picture marked as relief (the folds, sheen and shade of a person's clothes and
+ *  skin: human/kit.ts) takes half of it: a street held 245 pictures of 1.4 MB on the card, most of them those (23.12.2026).
+ *  Nothing is guessed from its colour space: the light baked for a room and a wall's stone are data too, and stay whole */
+export const capFor = (t: {userData?: Record<string, unknown>}, cap: number): number => t.userData?.relief ? cap / 2 : cap
+
+/** a person's clothes, shoes and hair: what is not colour takes half. The skin keeps its own: the player's face is the nearest one */
+export function markRelief(m: Pick<THREE.MeshStandardMaterial, 'name' | 'map' | 'normalMap' | 'roughnessMap' | 'metalnessMap' | 'aoMap'>): void {
+  if (/skin/i.test(m.name)) return
+  for (const t of [m.normalMap, m.roughnessMap, m.metalnessMap, m.aoMap]) if (t && t !== m.map) t.userData.relief = true
+}
 
 type Sized = {width: number; height: number}
 /** the size a picture is drawn at so that its longer side is no more than `cap`, or null when it already fits */
@@ -39,12 +54,21 @@ function draw(img: CanvasImageSource, to: Sized, on: HTMLCanvasElement): boolean
   return true
 }
 
+/** a packed picture is made lighter by leaving its largest drawings out (the spare rung only: packed, a 512 weighs a third of a megabyte) */
+export function dropMips(t: THREE.CompressedTexture, most: number): boolean {
+  const all = t.mipmaps ?? []; let k = 0; while (k < all.length - 1 && Math.max(all[k]!.width, all[k]!.height) > most) k++
+  if (!k) return false
+  t.mipmaps = all.slice(k); t.image = {width: all[k]!.width, height: all[k]!.height} as never; return true
+}
+
 /**
  * Sends a texture to one renderer's card at a size this device can hold. The file's own picture stays the texture's source
  * (the browser drops its pixels by itself when memory is short); only the smaller drawing is sent. `whole`: pictures already
  * on this card at their own size, never swapped under it. True when it was made smaller.
  */
-export function sendCut(t: THREE.Texture, cap: number, whole: WeakSet<object>, send: () => void): boolean {
+export function sendCut(t: THREE.Texture, most: number, whole: WeakSet<object>, send: () => void): boolean {
+  if ((t as THREE.CompressedTexture).isCompressedTexture) { const cut = most > 0 && most <= 256 && !whole.has(t.source) && dropMips(t as THREE.CompressedTexture, most * 2); send(); return cut }
+  const cap = capFor(t, most)
   const src = t.source as {data: unknown}, img = src.data
   if (whole.has(src) || !cap) { send(); return false }
   if (!isFile(img)) { const cut = slim(t, cap); send(); return cut }
@@ -66,7 +90,7 @@ export function sendUnder(root: THREE.Object3D, cap: number, done: WeakSet<objec
         const t = v as THREE.Texture | null
         if (!t || !t.isTexture || done.has(t)) continue
         if (!t.source.data) { all = false; continue }
-        done.add(t); if (isLoaded(t.source.data)) sendCut(t, cap, whole, () => send(t))
+        done.add(t); if (isLoaded(t.source.data) || (t as THREE.CompressedTexture).isCompressedTexture) sendCut(t, cap, whole, () => send(t))
       }
       if (all) done.add(m) // one still waiting for its picture is looked at again
     }
@@ -87,3 +111,7 @@ export function slim(t: THREE.Texture, cap: number): boolean {
   src.data = c
   return true
 }
+
+/** the target's column of light is for finding him from afar: near, it lay over his face like a curtain, and the ring, the
+ *  mark and the arrows on the ground say it alone. Whole from 24 m, gone at 9. */
+export const beaconNear = (metres: number): number => Math.min(1, Math.max(0, (metres - 9) / 15))

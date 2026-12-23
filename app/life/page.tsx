@@ -32,5 +32,5 @@ export default async function Page() {
   const tenant = clubFromHost(headers().get('host'))
   const ids = PILOTS.filter(id => (!tenant || tenant === id) && files.includes(id + '.json'))
   const clubs: EntryClub[] = await Promise.all(ids.map(async id => { const w = lifeWing(id); return {id, name: w.name, primary: w.primary, on: w.on, crest: w.crest, place: await placeOf(id), born: trackBorn(id) ?? null} }))
-  return <LifeEntry clubs={clubs} />
+  return <LifeEntry clubs={clubs} build={process.env.APP_SHA?.slice(0, 12) ?? null} />
 }

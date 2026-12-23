@@ -6,29 +6,48 @@ import {End} from './End'
 import {Night} from './Night'
 import {Workshop,games,type Game} from './Workshop'
 import {album,extraBeat,keeps,lit,doubles,motif,proof,valid,type Beat} from './crewGame'
+import {lazy,Suspense} from 'react'
+import {reelWords,type Id} from './crewRounds'
+import {askKey,crewFlag} from '@/lib/life/hood/story/crew-offers'
+import {hoodWord as w} from '@/lib/life/hood/words'
 import css from './Crew.module.css'
 
+const Matchday=lazy(()=>import('./Matchday'))
+type Extras={completed:(id:Id)=>boolean;events:Id[];earned:Record<string,boolean>;record:(id:Id)=>void;boost:boolean}
 type Ticket={print?:string;kind:Beat; mask:number}
-type Props={city?:string;cue?:(s:string)=>void;archive?:Edition;act:string; plan:string; flags:Readonly<Record<string,string|number|boolean>>; club:string; colour:string; who:(id:string)=>string; finish:(r:ActResult)=>void; children:(settle:(r:ActResult)=>void)=>ReactNode}
-type Scene={city?:string;cue:(s:string)=>void;print?:string;archive:Edition;name:string;club:string;colour:string;kind:Beat|null;mask:number;custom:boolean;paper:boolean;win:Ticket|null;save:(v:Ticket)=>void}
+type Props={/** what the crew asks of him here (`crew-offers.ts`) */offers?:Id[];city?:string;cue?:(s:string)=>void;archive?:Edition;act:string; plan:string; flags:Readonly<Record<string,string|number|boolean>>; club:string; colour:string; who:(id:string)=>string; finish:(r:ActResult)=>void; children:(settle:(r:ActResult)=>void)=>ReactNode}
+type Scene=Extras&{city?:string;cue:(s:string)=>void;print?:string;archive:Edition;name:string;club:string;colour:string;kind:Beat|null;mask:number;custom:boolean;paper:boolean;win:Ticket|null;save:(v:Ticket)=>void}
 const Context=createContext<Scene|null>(null)
 export const useCrew=()=>useContext(Context)
-export function Crew({city,cue=()=>{},archive={},act,plan,flags,club,colour,who,finish,children}:Props){
+export function Crew({city,offers=[],cue=()=>{},archive={},act,plan,flags,club,colour,who,finish,children}:Props){
   const [id='',way='']=plan.split('/')
-  const [win,save]=useState<Ticket|null>(null)
+  const [win,setWin]=useState<Ticket|null>(null)
+  const [painting,paint]=useState<Ticket|null>(null)
+  function save(ticket:Ticket){
+    setWin(ticket)
+    if(ticket.kind==='design')paint(ticket)
+  }
+  const [earned,earn]=useState<Record<string,boolean>>({})
+  const events=city?offers:[]
+  const extras:Extras={completed:key=>!!(earned[key]||flags[crewFlag(key)]),events,earned,record:key=>earn(prev=>({...prev,[key]:true})),
+    boost:!!(flags['crew:day:kiosk']||earned.kiosk||flags['crew:day:care']||earned.care)}
   const beat=extraBeat(id,way,act)
   const kind=archive.file&&(!beat||beat==='press')?'archive':beat
   const old=flags['crew:design']
-  const mask=win?.kind==='design'||win?.kind==='wall'?win.mask:valid(old)?old:motif
+  const mask=painting?painting.mask:valid(old)?old:motif
   function settle(r:ActResult){
-    if(!win)return finish(r)
+    const gains=Object.fromEntries(Object.keys(earned).map(k=>[crewFlag(k as Id),true]))
+    if(earned.bags)gains['crew:cut']=true
+    if(!win)return finish({...r,flags:{...r.flags,...gains}})
     const memory:ActResult['flags']={['crew:'+win.kind]:win.mask || true}
     if(win.kind==='archive'&&archive.file)memory['crew:archive']=archive.file.key
-    if(win.print)memory['crew:print']=win.print
-    if(win.kind==='wall')memory['crew:design']=mask
-    finish({...r,flags:{...r.flags,...memory}})
+    if(painting){
+      if(painting.print)memory['crew:print']=painting.print
+      memory['crew:design']=mask
+    }
+    finish({...r,flags:{...r.flags,...gains,...memory}})
   }
-  return <Context.Provider value={{archive,city,cue,print:win?.print??(typeof flags['crew:print']==='string'?flags['crew:print']:undefined),name:(id?who(id):'')||club,club,colour,kind,mask,custom:valid(old)||win?.kind==='design'||win?.kind==='wall',paper:!!flags['crew:cut']||win?.kind==='cut',win,save}}>{children(settle)}</Context.Provider>
+  return <Context.Provider value={{...extras,archive,city,cue,print:painting?.print??(typeof flags['crew:print']==='string'?flags['crew:print']:undefined),name:(id?who(id):'')||club,club,colour,kind,mask,custom:valid(old)||!!painting,paper:!!earned.bags||!!flags['crew:cut']||win?.kind==='cut',win,save}}>{children(settle)}</Context.Provider>
 }
 export function CrewReveal({act,still}:{act:string;still:boolean}){
   const scene=useCrew()
@@ -41,7 +60,6 @@ const copy:Record<Beat,[string,string,string]>={
   flick:['The Last Square','Flick towards the wall.','Best of three.'],
   archive:['Check the archive','Check your facts before the next scene.','Filed in the club archive.'],
   design:['Design the end','Paint the sheet and raise both sides together.','Your design is ready for the end.'],
-  wall:['Leave a mark','Paint the wall by the corner. Keep a stencil for the next banner.','The crew kept your stencil.'],
   cut:['Paper from the kiosk','Slice the paper. Keep your tickets intact.','Look up when the end lifts its cards.'],
   swap:['Schoolyard doubles','Keep the first of each number. Give your mate the four doubles.','Four doubles for the next break.'],
   raid:['Derby night','Weave through the crowd to reach three flags. The choice to leave it is still yours.','Back together. The flag can wait.'],
@@ -50,7 +68,39 @@ const copy:Record<Beat,[string,string,string]>={
   press:['Hold the front page','Send only what you can back up. Keep rumours out of the match report.','Two witnesses and two quotes made the cut.'],
   memory:['In the drawer','Turn over two at a time. Pair the four things you kept.','The song, the letter, the star and the ball.']
 }
+const OPEN_CUE:Partial<Record<Id,string>>={convoy:'bus',drum:'crew-drum',march:'murmur',care:'door'}
 export function CrewButton({still,where}:{still:boolean;where:string}){
+  const scene=useCrew(), ref=useRef<HTMLDialogElement>(null)
+  const [selected,select]=useState<Id|'original'|null>(null)
+  if(!scene)return null
+  const {kind,name,win,events}=scene
+  const open=(key:Id)=>{scene.cue(OPEN_CUE[key]??'page');select(key)}
+  if(events.length){
+    const close=()=>ref.current?.close()
+    const original=kind==='beat'?'Terrace Leader':kind==='archive'?scene.archive.file?.source:kind?copy[kind][0]:''
+    const one=events.length===1&&!kind?events[0]!:null
+    // somebody asks him, in words; a game with nobody behind it is a button
+    return <>
+      <button className={'min-h-tap '+css.tag+' '+css.ask} type="button" data-life="crew-ask" data-game={events[0]} onClick={()=>{if(one)open(one);else select(null);ref.current?.showModal()}}>
+        <b>{events.some(scene.completed)?'✓ ':''}{name}</b><span>{w(askKey(events[0]!))}</span>
+      </button>
+    <dialog onKeyDown={e=>e.stopPropagation()} onKeyUp={e=>e.stopPropagation()} ref={ref} aria-label={w('hood.crew.title')} className={selected&&selected!=='original'?css.reels:css.modal} onClose={()=>select(null)}>
+        {selected==='original'?<div className={css.round}><Original still={still} where={where}/><button type="button" onClick={close}>{w('hood.crew.back')}</button></div>
+        :selected?<Suspense fallback={<button type="button" className={css.tag} onClick={close}>{w('hood.crew.back')}</button>}>
+          <Matchday key={selected} id={selected} {...scene} child={(scene.archive.age??18)<14} question={scene.archive.row} still={still} close={close}
+            win={drawing=>{scene.record(selected);if(drawing)scene.save({kind:'design',...drawing})}}/>
+        </Suspense>
+        :<div className={css.round}><small>{name} · {where}</small>
+          {kind&&<button type="button" onClick={()=>select('original')}>{win?'✓ ':''}{original}</button>}
+          {events.map(key=><button type="button" key={key} onClick={()=>open(key)}>{scene.completed(key)?'✓ ':''}{reelWords(key)[0]}</button>)}
+          <button type="button" onClick={close}>{w('hood.crew.back')}</button>
+        </div>}
+      </dialog>
+    </>
+  }
+  return <Original still={still} where={where}/>
+}
+function Original({still,where}:{still:boolean;where:string}){
   const scene=useCrew(), ref=useRef<HTMLDialogElement>(null)
   const [open,setOpen]=useState<Scene|null>(null)
   if(!scene)return null
@@ -60,7 +110,7 @@ export function CrewButton({still,where}:{still:boolean;where:string}){
   const close=()=>ref.current?.close()
   return <>
     <button className={'min-h-tap '+css.tag} type="button" onClick={()=>{setOpen(scene);ref.current?.showModal()}}>{name && name+' · '}{win?'✓ ':''}{kind==='archive'?scene.archive.file?.source:(kind==='beat'?'Terrace Leader':kind in games?games[kind as Game][0]:copy[kind][0])} ↗</button>
-    <dialog aria-label={copy[kind][0]} className={night?css.cinema:css.modal} ref={ref} onClose={()=>setOpen(null)}>
+    <dialog onKeyDown={e=>e.stopPropagation()} onKeyUp={e=>e.stopPropagation()} aria-label={copy[kind][0]} className={night?css.cinema:css.modal} ref={ref} onClose={()=>setOpen(null)}>
       {open && (night?<Night chant={kind==='beat'} city={open.city!} colour={open.colour} still={still} cue={open.cue} win={mask=>open.save({kind,mask})} close={close} face={open.archive.faces?.[0]?.src}/>
         :kind in games?<Workshop {...open} game={kind as Game} still={still} close={close} win={(mask,print)=>open.save({kind,mask,print})}/>
         :<Round where={where} scene={open} k={kind} close={close}/>)}
@@ -113,4 +163,20 @@ function Round({scene,k,close,where}:{where:string;scene:Scene;k:Beat;close:()=>
     </>}
     <button className={'min-h-tap '+css.back} type="button" onClick={close}>{won?'Back to the story':'Back'}</button>
   </div>
+}
+
+/** One of the crew's games asked for in the street itself: a friend on the corner, the volunteers' bench. What it leaves
+ *  goes to the life the same way (`crew:day:*`, the painted sheet), once, when he comes back to the street. */
+export function CrewDoor({game,city,club,colour,name,age,flags,still,cue,done}:{game:Id;city:string;club:string;colour:string;name:string;age:number;flags:Readonly<Record<string,string|number|boolean>>;still:boolean;cue:(s:string)=>void;done:(flags:Record<string,string|number|boolean>)=>void}){
+  const ref=useRef<HTMLDialogElement>(null),gains=useRef<Record<string,string|number|boolean>>({}),over=useRef(false)
+  useEffect(()=>{ref.current?.showModal();cue(OPEN_CUE[game]??'page')},[]) // eslint-disable-line react-hooks/exhaustive-deps
+  const end=()=>{if(over.current)return;over.current=true;done(gains.current)}
+  const old=flags['crew:design'],print=flags['crew:print']
+  return <dialog ref={ref} className={css.reels} data-life="crew-door" data-game={game} aria-label={reelWords(game)[0]} onKeyDown={e=>e.stopPropagation()} onKeyUp={e=>e.stopPropagation()} onClose={end}>
+    <Suspense fallback={<button type="button" className={css.tag} onClick={()=>ref.current?.close()}>{w('hood.crew.back')}</button>}>
+      <Matchday id={game} club={club} colour={colour} city={city} name={name} still={still} child={age<14} mask={valid(old)?old:motif} print={typeof print==='string'?print:undefined}
+        boost={!!(flags[crewFlag('kiosk')]||flags[crewFlag('care')])} cue={cue} close={()=>ref.current?.close()}
+        win={drawing=>{gains.current={...gains.current,[crewFlag(game)]:true,...(game==='bags'?{'crew:cut':true}:{}),...(drawing?{'crew:design':drawing.mask,'crew:print':drawing.print}:{})}}}/>
+    </Suspense>
+  </dialog>
 }

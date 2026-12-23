@@ -47,7 +47,10 @@ export function imageSize(b) {
 export function measure(file) {
   const b = fs.readFileSync(file), n = b.readUInt32LE(12), g = JSON.parse(b.toString('utf8', 20, 20 + n)), bin = 28 + n
   let tri = 0
-  for (const m of g.meshes ?? []) for (const p of m.primitives) tri += g.accessors[p.indices ?? p.attributes.POSITION].count / 3
+  // a street model carries its three shapes (nodes lod0, lod1, lod2); the first is its full detail
+  const later = new Set(), under = (i) => { const q = g.nodes[i]; if (q.mesh !== undefined) later.add(q.mesh); (q.children ?? []).forEach(under) }
+  ;(g.nodes ?? []).forEach((q, i) => { if (/^lod[1-9]/.test(q.name ?? '')) under(i) })
+  for (const [k, m] of (g.meshes ?? []).entries()) if (!later.has(k)) for (const p of m.primitives) tri += g.accessors[p.indices ?? p.attributes.POSITION].count / 3
   const mats = g.materials ?? []
   let tex = 0
   for (const m of mats) {
@@ -73,7 +76,7 @@ export function faults(rel, m) {
 export function audit(root = ROOT) {
   const out = {}
   for (const e of fs.readdirSync(root, { recursive: true })) {
-    const rel = String(e).split(path.sep).join('/'); if (!rel.endsWith('.glb') || /-lod\d\.glb$/.test(rel)) continue
+    const rel = String(e).split(path.sep).join('/'); if (!rel.endsWith('.glb') || /-(?:lod\d|m)\.glb$/.test(rel)) continue // (lighter shapes, and the phone's copies)
     const f = faults(rel, measure(path.join(root, rel))); if (f.length) out[rel] = f
   }
   return out

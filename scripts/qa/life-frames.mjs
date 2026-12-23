@@ -6,6 +6,7 @@
  * One frame: {name, query, w?, h?, screen?, dpr?, js?, steps?, wait?, ui?, free?, start?, lang?, play?, open?, talk?}
  *   query   what follows /qa/life-world? (club, chapter, clock, quality …)
  *   screen  the screen's own pixels per CSS pixel (3 on an iPhone); dpr: what the game is told, when it must differ
+ *   pick    points [across, down] in 0-1 whose things are named in report.json
  *   js      an expression run in the page that returns {x, z, heading}: where he stands (H is window.__hood)
  *   lang    the language of the screen (en, he, el …; en when it is left out)
  *   play    'talk' · 'choice' · 'act' · 'mission' plays the chapter on by its own buttons until that is on the glass (then `js` places him)
@@ -90,7 +91,7 @@ try {
   }
   const film = async f => {
     const phone = (f.w ?? 390) < 700, quality = new URLSearchParams(f.query).get('quality') ?? (phone ? 'lite' : 'high')
-    const ctx = await browser.newContext({viewport: {width: f.w ?? 390, height: f.h ?? 844}, deviceScaleFactor: f.screen ?? (phone ? 3 : 1), hasTouch: phone})
+    const ctx = await browser.newContext({viewport: {width: f.w ?? 390, height: f.h ?? 844}, deviceScaleFactor: f.screen ?? (phone ? 3 : 1), hasTouch: phone, isMobile: phone})
     await ctx.addCookies(cookies)
     await ctx.addInitScript(([dpr, q, lang]) => {
       window.__lifePin = true
@@ -135,13 +136,20 @@ try {
           ;(q('[class*="lgFilmSkip"]') ?? q('[data-life="hood-talk"] [data-leave]') ?? bs.find(b => b.dataset.primary === 'true') ?? bs.at(-1))?.click() })
         await sleep(1200)
       }
+      // a chapter that opens with a short film keeps the lens: skip it, or the picture is the film's and not the street's
+      const live = !f.start && !f.play && !f.talk && f.free !== false
+      for (let k = 0; live && k < 40 && await ev(() => window.__hoodShell.screen !== 'playing'); k++) { await page.keyboard.press('Escape'); await sleep(1500) }
       const stand = async () => { if (f.js) await ev(js => { const H = window.__hood, at = new Function('H', `return (${js})`)(H); if (at) { const s = H.sim; s.x = at.x; s.z = at.z; s.vx = 0; s.vz = 0; if (at.heading !== undefined) s.heading = at.heading } }, f.js) }
       await stand(); if (f.calm) { await sleep(4000); await clear(ev); await stand() }
       await sleep(f.wait ?? 9000)
+      // (such a film can also start when he is set down: skip it and set him down again)
+      for (let k = 0; live && k < 8 && await ev(() => window.__hoodShell.screen !== 'playing'); k++) { await page.keyboard.press('Escape'); await sleep(1500); if (f.js) await stand() }
       // everything that arrived is on the camera: new things are held off it while they compile
       for (let k = 0, calm = 0; k < 90 && calm < 3; k++) { calm = await ev(() => window.__hoodGl?.()?.warming === false) ? calm + 1 : 0; await sleep(2000) }
       // a scene that opened by itself while he stood there turns the lens: close it, let the lens come back (`free: false` keeps it)
       if (f.free !== false && !f.play && !f.talk) for (let k = 0; k < 4 && await ev(() => !!document.querySelector('[data-life="hood-talk"]')); k++) { await page.keyboard.press('Escape'); await sleep(1500) }
+      // a film that opened by itself (an arrival) is on his face, not on the place: let it end, then film
+      for (let k = 0, on = 0; live && k < 90 && on < 2; k++) { on = await ev(() => window.__hoodShell?.screen === 'playing') ? on + 1 : 0; if (on < 2) { if (!on) { await page.keyboard.press('Escape'); await ev(() => [...document.querySelectorAll('button')].filter(b => b.offsetParent).find(b => /skip|continue|got it|resume|later|close/i.test(b.textContent || ''))?.click()) } await sleep(on ? 2500 : 1200) } }
       if (f.ui === false) await page.addStyleTag({content: 'body *:not(:has(canvas)):not(canvas){visibility:hidden!important}'})
       if (f.talk) { const talk = await filmTalk(page, ev, f), state = talk.length ? undefined : await ev(() => ({screen: window.__hoodShell.screen, boxes: [...document.querySelectorAll('[role="dialog"]')].map(b => (b.dataset.life ?? '') + ' ' + (b.textContent ?? '').slice(0, 120))})); if (!talk.length) await page.screenshot({path: path.join(out, `${f.name}-stuck.png`), timeout: 300000}).catch(() => {}); rep.push({name: f.name, lang: f.lang, talk, state, errors}); return }
       if (f.open) { await ev(s => document.querySelector(s)?.click(), f.open); await sleep(8000) }
@@ -153,8 +161,10 @@ try {
         await sleep(st.wait ?? 4000)
         if (st.shot) await page.screenshot({path: path.join(out, `${f.name}-${st.shot}.png`), timeout: 300000})
       }
-      const info = await ev(() => { const c = [...document.querySelectorAll('canvas')].sort((a, b) => b.width * b.height - a.width * a.height)[0], s = window.__hood.sim; return {canvas: c && [c.width, c.height], at: {x: s.x, z: s.z, heading: s.heading}, gl: window.__hoodGl?.()} })
-      rep.push({...f, ...info, errors})
+      const info = await ev(() => { const c = [...document.querySelectorAll('canvas')].sort((a, b) => b.width * b.height - a.width * a.height)[0], s = window.__hood.sim; return {canvas: c && [c.width, c.height], at: {x: s.x, z: s.z, heading: s.heading}, gl: window.__hoodGl?.(), profile: (() => { try { return {tris: window.__hoodProfile?.(false)?.slice(0, 45), calls: window.__hoodProfile?.(true)?.slice(0, 45), groups: Object.entries((window.__hoodProfile?.(true) ?? []).reduce((o, m) => { const k = m.name.split(' ')[0].split('/').slice(0, 2).join('/'); o[k] = (o[k] ?? 0) + m.n; return o }, {})).sort((a, b) => b[1] - a[1]).slice(0, 25)} } catch { return null } })()} })
+      // `pick`: what stands under these points of the picture (0-1 across, 0-1 down), nearest first: a thing that looks wrong gets its name
+      const picked = f.pick ? await ev(pts => pts.map(([x, y]) => window.__hoodPick?.(x * 2 - 1, 1 - y * 2) ?? null), f.pick) : undefined
+      rep.push({...f, ...info, picked, errors})
     } catch (e) { rep.push({...f, fatal: String(e).slice(0, 400), errors}) } finally { await ctx.close() }
     console.log(JSON.stringify(rep.at(-1)).slice(0, 700))
   }

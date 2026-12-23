@@ -1,6 +1,7 @@
 import 'server-only'
 import {readFile} from 'node:fs/promises'
 import {join} from 'node:path'
+import {QUARTERS} from '@/lib/life/hood/district/quarters'
 
 /**
  * The city method (rule life-city-method): Tel Aviv (Hapoel) and Athens (Panathinaikos) are the pilots; once both are
@@ -8,11 +9,14 @@ import {join} from 'node:path'
  */
 export const CITY_PILOTS = ['hapoel-tel-aviv', 'panathinaikos'] as const
 
+/** Athens' quarters (rule life-athens-map), as the desk's own rows after the two pilots' districts */
+export const ATHENS_FILES = QUARTERS.map(q => `athens/${q.id}`)
+
 export type CityFacts = {club: string; name: string; fetched: string | null; licence: string | null; streets: number; buildings: number
   estimated: number; signals: number; rooms: number; stops: number; trees: number}
 
 export async function cityFacts(club: string): Promise<CityFacts | null> {
-  if (!/^[a-z0-9-]+$/.test(club)) return null
+  if (!/^(athens\/)?[a-z0-9-]+$/.test(club)) return null
   try {
     const d = JSON.parse(await readFile(join(process.cwd(), 'public', 'life', 'city', `${club}.json`), 'utf8')) as {name?: string; fetched?: string; licence?: string; streets?: unknown[]; buildings?: {hm?: string}[]; signals?: unknown[]; rooms?: unknown[]; bus?: {stops?: unknown[]} | null; trees?: unknown[]}
     const b = d.buildings ?? []

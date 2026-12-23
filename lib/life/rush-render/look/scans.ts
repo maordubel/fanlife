@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js'
+import {loadForDevice} from './packed'
 import type {District} from '@/lib/life/hood/district/build'
 import manifest from '@/public/life/scans/manifest.json'
 
@@ -56,7 +57,7 @@ export function dressScans(x: {group: THREE.Group; district: District; year: num
   let gone = false
   const one = async (r: ScanRow) => {
     if (typeof window === 'undefined') return
-    const g = await loader().loadAsync(r.file).catch(() => null)
+    const g = await loadForDevice(loader(), r.file).catch(() => null)
     if (!g || gone) return
     const parts: THREE.Mesh[] = []
     g.scene.updateMatrixWorld(true)

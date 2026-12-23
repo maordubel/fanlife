@@ -409,3 +409,10 @@
   .shell[data-phase=intro] .panel .intro {gap:5px}
   .shell[data-phase=intro] .where {padding-block:3px}
 }
+
+/* one big button under the thumb: held, its ring is the breath or the power that is left */
+.shell .playing .ctl[data-big=true]{min-block-size:68px;border:7px solid transparent;border-radius:36px;font-size:1.2rem;background:linear-gradient(var(--lg-cream),var(--lg-cream)) padding-box,conic-gradient(from -90deg,var(--lg-accent) calc(var(--v,0)*360deg),var(--lg-navy-3) 0) border-box}
+.shell .playing .ctl[data-big=true]::before{display:none}
+.shell .playing .ctl[data-big=true]:active:not(:disabled){transform:scale(.97);background:linear-gradient(var(--lg-accent),var(--lg-accent)) padding-box,conic-gradient(from -90deg,var(--lg-cream) calc(var(--v,0)*360deg),var(--lg-navy-3) 0) border-box;color:var(--lg-on-accent)}
+.ctls:has(> :only-child){grid-template-columns:1fr}
+@media(max-width:959px) and (max-height:680px){.shell .playing .ctl[data-big=true]{min-block-size:56px}}

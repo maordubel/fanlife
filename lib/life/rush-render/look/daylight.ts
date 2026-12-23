@@ -57,6 +57,7 @@ const GLASS = new THREE.Color('#1d2733'), PANEL = 0.4
 const rad = (d: number) => d * Math.PI / 180
 const dir = (az: number, el: number, out: THREE.Vector3) => out.set(Math.sin(rad(az)) * Math.cos(rad(el)), Math.sin(rad(el)), -Math.cos(rad(az)) * Math.cos(rad(el)))
 
+const WARM_SUN = new THREE.Color('#ffd9a8')
 export function createDaylight(x: DaylightCtx): Daylight {
   const seen = new WeakMap<THREE.Material, Tracked>(), list: {m: LitMaterial; t: Tracked}[] = []
   const plates: {m: THREE.ShaderMaterial; grade: THREE.Vector3 | null; mix: number | null}[] = [], plateSeen = new WeakSet<THREE.Material>()
@@ -87,7 +88,7 @@ export function createDaylight(x: DaylightCtx): Daylight {
     if (t.kind === 'glow') m.color!.copy(t.base).multiplyScalar(light.glow)
     else if (t.kind === 'lit') { const k = Math.min(1, light.lit); m.color!.copy(tmp.copy(t.day).lerp(t.base, k)); if (light.lit > 1) m.color!.multiplyScalar(light.lit) }
     else m.emissiveIntensity = t.k * light.lit
-    if (t.ground) { const g = m as unknown as THREE.MeshStandardMaterial, dry = Math.max(0, Math.min(1, 1 - light.wet)); g.roughness = t.ground.rough + ((g.userData.dryRoughness ?? 0.92) - t.ground.rough) * dry; if (g.userData.dryRoughness && g.roughnessMap) g.roughness = Math.max(.68, g.roughness); g.metalness = t.ground.metal * (1 - dry); const ud = (m as unknown as THREE.Material).userData, tn = ud.groundTint as readonly number[] | undefined; g.color.copy(t.ground.col).multiplyScalar((1 + dry * 1.6) * (ud.groundGain ?? 1)); if (tn) { g.color.r *= tn[0]!; g.color.g *= tn[1]!; g.color.b *= tn[2]! } }
+    if (t.ground) { const g = m as unknown as THREE.MeshStandardMaterial, dry = Math.max(0, Math.min(1, 1 - light.wet)); g.roughness = t.ground.rough + ((g.userData.dryRoughness ?? 0.92) - t.ground.rough) * dry; if (g.userData.dryRoughness && g.roughnessMap) g.roughness = Math.max(.68, g.roughness); g.metalness = t.ground.metal * (1 - dry); const ud = (m as unknown as THREE.Material).userData, tn = ud.groundTint as readonly number[] | undefined; g.color.copy((ud.groundCol as THREE.Color | undefined) ?? t.ground.col).multiplyScalar((1 + dry * 1.6) * (ud.groundGain ?? 1)); if (tn) { g.color.r *= tn[0]!; g.color.g *= tn[1]!; g.color.b *= tn[2]! } }
     if (t.wall) m.color!.copy(t.wall).multiplyScalar(1 + (light.plate - 1) * 1.5 * (light.plate > 1 ? 1 : 0.6))
   }
   function scan() {
@@ -142,11 +143,16 @@ export function createDaylight(x: DaylightCtx): Daylight {
     x.renderer.toneMappingExposure = light.exposure
     if (x.pilotCity) {
       // Soft skylight in narrow streets. Preserve the direction of the sun and the night cycle.
-      x.hemi.intensity += .23 + .17 * light.night + .24 * light.night * (1 - light.night)
+      // the midday sun stands out of the shade: less skylight and a stronger key while the sun is high, faded out by night 0.4,
+      // so the approved dusk (night 0.55) and the night are as they were
+      const noon = Math.max(0, 1 - light.night * 2.5)
+      x.hemi.intensity += .23 + .17 * light.night + .24 * light.night * (1 - light.night) - .16 * noon
       // Keep warm pavement bounce in sunlight, preserve cool shadows after dark.
       x.hemi.groundColor.lerp(bounce,.34 * (1 - light.night))
       x.hemi.groundColor.lerp(twilightBounce,.24 * light.night)
-      x.key.intensity *= 1 - .16 * daylight
+      x.key.intensity *= 1 - .16 * daylight + .36 * noon * daylight
+      // a warmer sun while it is high: the pale walls and the pavement take its colour, the shade keeps the sky's
+      x.key.color.lerp(WARM_SUN, .3 * noon)
       x.renderer.toneMappingExposure *= 1 + .06 * light.night
     }
     x.scene.environmentIntensity = light.env

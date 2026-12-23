@@ -219,6 +219,12 @@ function readProvenance(file: string, json: Json, out: Citation[]): void {
     if (row.origin === 'procedural') continue
     const title = str(row.sourceTitle)
     if (title) out.push({ title, url: address(row.sourceUrl), file, group: 'assets' })
+    // a file made from several open models credits every one of its makers, each at its own address
+    for (const maker of Array.isArray(row.makers) ? row.makers : []) {
+      if (!maker || typeof maker !== 'object' || Array.isArray(maker)) continue
+      const name = str(maker.title)
+      if (name) out.push({ title: name, url: address(maker.url), file, group: 'assets' })
+    }
   }
 }
 

@@ -9,13 +9,15 @@ import type {HoodThings,KitThing} from '@/lib/life/hood/things'
 import type {SlipQuestion} from '@/lib/life/hood/slip'
 import {revealMove} from './round-actions'
 import {hoodWord as w} from '@/lib/life/hood/words'
+import {screenLang} from '@/lib/life/hood/lang'
+import {played,sayOf,type RumbleRecord} from '@/lib/life/hood/rumbleTable'
 import css from './ClubBreak.module.css'
 
 const title=(k:Round['kind'])=>w('hood.break.title.'+k)
 const verb=(k:string)=>w('hood.break.verb.'+k)
 const date=(v:string)=>new Date(v+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})
-export type SaveRound=(key:'vote'|'team'|'win',value:string)=>void
-type Journal={save?:SaveRound;team?:string;vote?:string;paid?:boolean}
+export type SaveRound=(key:'vote'|'team'|'win'|'rumble',value:string)=>void
+type Journal={save?:SaveRound;team?:string;vote?:string;paid?:boolean;/** the café's table: the friend across it, the record between you, the year it is */rival?:string;record?:RumbleRecord;year?:number|null}
 type Options=Journal & {age?:number;kiosk?:boolean;things?:HoodThings;club:string;year:number|null;mission:string;night:string|null;seed:string;reduced?:boolean}
 export function ClubBreak({things,club,year,mission,night,seed,reduced,age,kiosk,...journal}:Options){
   const [active,set]=useState<Round|null>(null)
@@ -33,10 +35,10 @@ export function ClubBreak({things,club,year,mission,night,seed,reduced,age,kiosk
   return <>
     {kiosk&&table>=0&&<div className={css.offers}>{cards[table]}</div>}
     {mission==='cupboard'?kiosk&&table>=0&&list.length===1?null:<details className={css.shelf}><summary>{w('hood.break.shelf',{n:String(list.length-(kiosk&&table>=0?1:0))})}</summary>{board}</details>:board}
-    {active&&createPortal(<RoundDialog {...journal} colour={things.wing?.primary} round={active} shelf={shelf} name={things.wing?.name??club} crest={things.crest} reduced={reduced} back={()=>{set(null);if(mission==='cupboard')shuffle(n=>n+1)}} />,document.body)}
+    {active&&createPortal(<RoundDialog {...journal} year={year} colour={things.wing?.primary} round={active} shelf={shelf} name={things.wing?.name??club} crest={things.crest} reduced={reduced} back={()=>{set(null);if(mission==='cupboard')shuffle(n=>n+1)}} />,document.body)}
   </>
 }
-function RoundDialog({round:r,shelf,name,crest,reduced,back,colour,...journal}:Journal & {colour?:string;round:Round;shelf:Shelf;name:string;crest:string|null;reduced?:boolean;back:()=>void}){
+function RoundDialog({round:r,shelf,name,crest,reduced,back,colour,...journal}:Journal & {colour?:string;round:Round;shelf:Pick<Shelf,'club'>&Partial<Shelf>;name:string;crest:string|null;reduced?:boolean;back:()=>void}){
   const ref=useRef<HTMLDialogElement>(null)
   const [run,setRun]=useState(0)
   useEffect(()=>{
@@ -55,11 +57,15 @@ function RoundDialog({round:r,shelf,name,crest,reduced,back,colour,...journal}:J
       r.kind==='cow'?<Mystery round={r} back={back}/>:
       r.kind==='vote'?<Vote round={r} {...journal} back={back}/>:
       r.kind==='shirt'?<KitQuiz round={r} back={back}/>:
-      r.kind==='goal'?<Rebuild clip={r.clip} shelf={shelf} reduced={reduced} back={back}/>:
+      r.kind==='goal'?<Rebuild clip={r.clip} shelf={shelf as Shelf} reduced={reduced} back={back}/>:
       r.kind==='pairs'?<Pairs key={run} run={run} again={()=>setRun(run+1)} shirts={r.shirts} back={back}/>:
       <Pick q={r.kind==='xi'?r.sheet.q:r.q} fixture={r.kind==='xi'?date(r.sheet.day)+' · '+r.sheet.name:''} back={back}/>}
     </section>
   </dialog>
+}
+/** the table at the café, opened from the café itself: the same game, sat down to */
+export function CafeTable({things,club,...rest}:Journal&{things?:HoodThings;club:string;reduced?:boolean;back:()=>void}){
+  return createPortal(<RoundDialog {...rest} colour={things?.wing?.primary} round={{kind:'rumble'}} shelf={things?.shelf??{club}} name={things?.wing?.name??club} crest={things?.crest??null}/>,document.body)
 }
 function Pick({q,fixture,back,art}:{art?:React.ReactNode;q:SlipQuestion;fixture:string;back:()=>void}){
   const [picked,set]=useState<number|null>(null)
@@ -221,23 +227,30 @@ function Legends({men,team,vote,save,back}:Journal&{men:Man[];back:()=>void}){
     </>}
   </>
 }
-function Cafe({club,paid,save}:Journal&{club:string}){
+function Cafe({club,paid,save,rival,record,year}:Journal&{club:string}){
   const frame=useRef<HTMLIFrameElement>(null)
   const [ticket]=useState(()=>crypto.getRandomValues(new Uint32Array(3)).join('-'))
-  const [result,show]=useState('')
-  const path='/clubs/'+encodeURIComponent(club)+'/royal-rumble?lang=en'
+  const [result,show]=useState(''),[said,say]=useState(()=>record?sayOf(record,'sit'):'')
+  // the page behind the frame says how long a game was kept waiting; the newest save is always the one that is called
+  const keep=useRef(save);keep.current=save
+  const path='/clubs/'+encodeURIComponent(club)+'/royal-rumble?lang='+screenLang()+(year==null?'':'&year='+year)
   useEffect(()=>{
     const settle=(e:MessageEvent)=>{
       if(e.origin!==location.origin||!frame.current||e.source!==frame.current.contentWindow)return
       const d=e.data
       if(d?.type!=='life:full-time'||d.ticket!==ticket||d.club!==club||![d.us,d.them].every(v=>Number.isSafeInteger(v)&&v>=0))return
-      if(d.us>d.them&&!paid){save?.('win',ticket);show(w('hood.break.cafe.won'))}
+      keep.current?.('rumble',d.us+'-'+d.them)
+      say(sayOf({w:0,d:0,l:0,us:null,them:null},d.us>d.them?'won':d.us===d.them?'draw':'lost'))
+      if(d.us>d.them&&!paid){keep.current?.('win',ticket);show(w('hood.break.cafe.won'))}
       else show(w(d.us>d.them?'hood.break.cafe.paid-won':d.us===d.them?'hood.break.cafe.draw':'hood.break.cafe.lost'))
     }
     window.addEventListener('message',settle)
     return ()=>window.removeEventListener('message',settle)
-  },[ticket,club,save,paid])
+  },[ticket,club,paid])
   if(location.protocol==='file:')return <p>{w('hood.break.cafe.offline')} <a className="min-h-tap inline-flex items-center" href={'https://fanlife.dubelteam.com'+path} target="_blank" rel="noreferrer">{w('hood.break.cafe.open')}</a></p>
-  return <><small role="status">{result||w(paid?'hood.break.cafe.paid':'hood.break.cafe.earn')}</small>
+  return <>{rival&&record&&<div className={css.slate} data-life="cafe-table">
+      <p className={css.tally} aria-label={w('hood.break.cafe.tally',{you:String(record.w),them:String(record.l),name:rival})}><span>{w('hood.break.cafe.you')}</span><b dir="ltr">{record.w}<i>:</i>{record.l}</b><span>{rival}</span></p>
+      <p className={css.word}>{w(said)}{played(record)>0&&record.us!==null&&<small>{w('hood.break.cafe.last',{score:record.us+'–'+record.them})}</small>}</p></div>}
+    <small role="status">{result||w(paid?'hood.break.cafe.paid':'hood.break.cafe.earn')}</small>
     <iframe title={w('hood.break.cafe.frame')} className={css.rumble} ref={frame} name={'life-cafe-'+ticket} src={path}/></>
 }

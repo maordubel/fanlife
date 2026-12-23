@@ -23,6 +23,7 @@ import {CINE_WORDS} from './cine/words'
 import {CITY_WORDS} from './city/city-words'
 import {VENUE_WORDS} from './venue-words'
 import {BREAK_WORDS} from './break-words'
+import {CREW_WORDS} from './crew-words'
 import {BOARD_WORDS} from './acts/board-words'
 import {SPEECH_WORDS} from './speech/words'
 import {FLOOR_WORDS} from './floor-words'
@@ -338,6 +339,27 @@ const EN = {
   'hood.terrace.led': 'You led the end. They will remember the boy with the beat.', 'hood.terrace.sang': 'You sang with them. The song went on.',
   'hood.pitch.title': 'The local pitch', 'hood.pitch.pass': 'Pass', 'hood.pitch.shoot': 'Shoot', 'hood.pitch.move': 'Move', 'hood.pitch.move.how': 'stick, or WASD', 'hood.pitch.first': 'Use Pass to find a teammate, or Shoot to aim at goal.', 'hood.terrace.one': 'The stand as one', 'hood.terrace.first': 'Match the beat shown on screen.',
   'hood.pitch.passed': 'He gives it back. Take your time.',
+  // Athens on one plan (rule life-athens-map)
+  'city.quarter.ampelokipoi': 'Ampelokipoi',
+  'city.quarter.exarchia': 'Exarchia',
+  'city.quarter.kentro': 'The centre',
+  'city.quarter.kypseli': 'Kypseli',
+  'city.quarter.nea-filadelfeia': 'Nea Filadelfeia',
+  'city.quarter.piraeus': 'Piraeus',
+  'city.quarter.ampelokipoi.line': 'Your streets, down Alexandras Avenue to Leoforos.',
+  'city.quarter.exarchia.line': 'From Omonia past the Polytechnic to the square, and the steps of Strefi hill.',
+  'city.quarter.kentro.line': 'Thiseio, Monastiraki, Ermou street up to Syntagma, and back to Omonia.',
+  'city.quarter.kypseli.line': 'From Victoria station to the trees of Fokionos Negri, the market and the square.',
+  'city.quarter.nea-filadelfeia.line': 'From Perissos station to AEK’s corner of town and the grove behind it.',
+  'city.quarter.piraeus.line': 'The port, the Municipal Theatre, Pasalimani, and on to Karaiskakis in Neo Faliro.',
+  'city.athens.line': 'From the port to the grove of Nea Filadelfeia. Tap a quarter to see its streets. Roads and houses are drawn as they are today.',
+  'city.athens.quarter.wait': 'Drawing the streets…',
+  'city.athens.quarter.failed': 'These streets did not load.',
+  'city.athens.again': 'Try again',
+  'city.athens.along': 'On along the quarter’s walk',
+  'city.athens.whole': 'The whole city',
+  'city.athens.wait': 'Unfolding the map…',
+  'city.athens.failed': 'The map did not load. Close and open it again.',
   // U32 the city map · U37 travel
   'hood.map.city': 'City', 'hood.city.title': 'The city', 'hood.city.kicker': 'The real city · {year}', 'hood.city.district': 'Your street (the story’s)',
   'hood.city.home': 'The family’s district. The street itself is the story’s; the district is real.', 'hood.city.ground': 'The ground, in {district}.',
@@ -406,7 +428,7 @@ const SIGNAL_WORDS: Record<string, string> = {
   'hood.report.sending': 'Sending…', 'hood.report.sent': 'Report saved. Claude will read it.', 'hood.report.failed': 'Not saved. Try again.',
 }
 export type HoodKey = keyof typeof EN
-export const HOOD_WORDS: Record<string, string> = {...EN, ...FLOOR_WORDS, ...ENTRY_WORDS.en, ...STREET_PEOPLE_WORDS, ...castBookWords(), ...dramaWords(), ...CAST_WORDS, ...HUD_WORDS, ...MAP_WORDS, ...REVEAL_WORDS, ...CINE_WORDS, ...CINEMA_WORDS, ...DRIVE_WORDS, ...GUIDE_WORDS, ...CITY_WORDS, ...VENUE_WORDS, ...FIRST_USE_WORDS, ...PLAYER_GUIDE_WORDS, ...SIGNAL_WORDS, ...BREAK_WORDS, ...BOARD_WORDS, ...SPEECH_WORDS}
+export const HOOD_WORDS: Record<string, string> = {...EN, ...CREW_WORDS, ...FLOOR_WORDS, ...ENTRY_WORDS.en, ...STREET_PEOPLE_WORDS, ...castBookWords(), ...dramaWords(), ...CAST_WORDS, ...HUD_WORDS, ...MAP_WORDS, ...REVEAL_WORDS, ...CINE_WORDS, ...CINEMA_WORDS, ...DRIVE_WORDS, ...GUIDE_WORDS, ...CITY_WORDS, ...VENUE_WORDS, ...FIRST_USE_WORDS, ...PLAYER_GUIDE_WORDS, ...SIGNAL_WORDS, ...BREAK_WORDS, ...BOARD_WORDS, ...SPEECH_WORDS}
 
 /** words that arrive later (THE WORKER's conversations, loaded on its club only: story/drama/worker.ts) */
 export const addHoodWords = (w: Record<string, string>): void => { Object.assign(HOOD_WORDS, w) }

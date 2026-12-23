@@ -26,6 +26,8 @@ export const CLOTH_LIFT = 0.12
  *  lamps, orange). Tests hold every skin at or under SKIN_EMISSIVE_MAX. */
 export const SKIN_FILL = 0.06
 export const SKIN_EMISSIVE_MAX = 0.07
+/** how much of its colour a lit face keeps (1: all of it) */
+export const SKIN_CALM = 0.74
 
 // the diffuse stays Lambert where the light is full on, and gains a red-tinted wrap that is largest at the terminator and fades
 // to nothing at full light and SKIN_WRAP past the edge (wrapNL − dotNL): shape is kept, the shadow edge goes soft and warm
@@ -70,9 +72,19 @@ export function fibre(m: THREE.MeshStandardMaterial) {
   m.needsUpdate = true
 }
 
+/** the high tier's light through thin skin (ears, nostrils, lids, fingers lit from behind): how much, how tight round the
+ *  line from the light, and how far the surface bends it (the cheap form of transmitted subsurface light) */
+export const SKIN_THROUGH = {k: 0.85, power: 3.0, distort: 0.3} as const
+// thickness is the ORM picture's blue channel (hi_tier.py bakes occlusion seen from inside the body); metalness stays 0
+const THROUGH_GLSL = `
+	vec3 skinBack = directLight.direction + geometryNormal * ${SKIN_THROUGH.distort.toFixed(2)};
+	float skinThrough = pow( saturate( dot( geometryViewDir, -skinBack ) ), ${SKIN_THROUGH.power.toFixed(1)} ) * gSkinThin;
+	skinIrr += skinThrough * ${SKIN_THROUGH.k.toFixed(2)} * uSkinScatter * directLight.color;`
+
 const SHADED = new WeakSet<THREE.Material>()
-/** the key-light diffuse of three's physical material, made to wrap and blush at the terminator */
-export function shadeSkin(m: THREE.MeshStandardMaterial, edge = false): THREE.MeshStandardMaterial {
+/** the key-light diffuse of three's physical material, made to wrap and blush at the terminator; `through` (the high
+ *  tier, whose skin carries a thickness map) also lets the light pass where the skin is thin */
+export function shadeSkin(m: THREE.MeshStandardMaterial, edge = false, through = false): THREE.MeshStandardMaterial {
   // a clone keeps userData but not onBeforeCompile: the mark is the material itself
   if (SHADED.has(m)) return m
   SHADED.add(m); m.userData.skin = true
@@ -81,15 +93,20 @@ export function shadeSkin(m: THREE.MeshStandardMaterial, edge = false): THREE.Me
   m.userData.dayFixed = true
   m.roughness = Math.max(m.roughness, 0.55)
   const scatter = SKIN_SCATTER.clone()
+  const thin = through && !!m.metalnessMap
   m.onBeforeCompile = sh => {
     sh.uniforms.uSkinScatter = {value: scatter}
     const chunk = THREE.ShaderChunk.lights_physical_pars_fragment
-      .replace(/float dotNL = saturate\( dot\( geometryNormal, directLight\.direction \) \);\s*vec3 irradiance = dotNL \* directLight\.color;/, WRAP_GLSL)
+      .replace(/float dotNL = saturate\( dot\( geometryNormal, directLight\.direction \) \);\s*vec3 irradiance = dotNL \* directLight\.color;/, WRAP_GLSL + (thin ? THROUGH_GLSL : ''))
       .replace(/reflectedLight\.directDiffuse \+= irradiance \* BRDF_Lambert\( material\.diffuseColor \);/, 'reflectedLight.directDiffuse += skinIrr * BRDF_Lambert( material.diffuseColor );')
-    sh.fragmentShader = 'uniform vec3 uSkinScatter;\n' + sh.fragmentShader.replace('#include <lights_physical_pars_fragment>', chunk)
+    sh.fragmentShader = 'uniform vec3 uSkinScatter;\n' + (thin ? 'float gSkinThin = 0.0;\n' : '') + sh.fragmentShader.replace('#include <lights_physical_pars_fragment>', chunk)
+    if (thin) sh.fragmentShader = sh.fragmentShader.replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\n\tgSkinThin = 1.0 - texture2D( metalnessMap, vMetalnessMapUv ).b;\n\tmetalnessFactor = 0.0;')
     if (edge) sh.fragmentShader = contour(sh.fragmentShader, false)
+    // a warm sun on a warm skin under a filmic tone came out orange (owner's street, 23.12.2026): the light keeps its warmth
+    // on the wall, and a face gives a part of it back, so it reads as skin beside a white shirt
+    sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>', `{ float skinL = dot(outgoingLight, vec3(.2126, .7152, .0722)); outgoingLight = mix(vec3(skinL), outgoingLight, ${SKIN_CALM.toFixed(2)}); }\n#include <opaque_fragment>`)
   }
-  m.customProgramCacheKey = () => edge ? 'life-skin-edge' : 'life-skin-wrap'
+  m.customProgramCacheKey = () => (edge ? 'life-skin-edge2' : 'life-skin-wrap2') + (thin ? '-through' : '')
   m.needsUpdate = true
   return m
 }

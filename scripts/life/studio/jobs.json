@@ -1,12 +1,1 @@
-{
- "jobs": [
-  {
-   "name": "props",
-   "sparse": [
-    "scripts/life/props",
-    "public/life/props"
-   ],
-   "run": "mkdir -p /tmp/tools && (cd /tmp/tools && npm init -y >/dev/null && npm i --no-audit --no-fund @gltf-transform/cli@4 @gltf-transform/core@4 @gltf-transform/extensions@4 @gltf-transform/functions@4 meshoptimizer sharp)\nnode scripts/life/props/fetch.mjs $SRC\nnode scripts/life/props/build.mjs $SRC /tmp/tools\ncp public/life/props/* $OUT/"
-  }
- ]
-}
+{"jobs": []}
