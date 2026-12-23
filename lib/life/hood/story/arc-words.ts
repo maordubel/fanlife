@@ -502,6 +502,14 @@ const EN = {
   'story.m.gang-after-loss.a.the-joke': 'Let him do the joke', 'story.m.gang-after-loss.a.chips-for-all': 'Chips for everybody', 'story.m.gang-after-loss.aftermath': 'Nobody goes home alone after a loss.',
   'story.s.gang-after-loss.joke': '“What’s worse than that? Being them.”', 'story.s.gang-after-loss.after': '“See? Still a gang.”',
   'story.mem.gang.gate': 'The one who’s always first is already at the front, saving your place.', 'story.mem.gang.results': 'The one with the notebook writes tonight down before the whistle.', 'story.mem.gang.joker': 'The joker has the whole end singing before it starts.',
+  // what the crew's games left with him (crew-offers.ts), said by the people years later
+  'story.mem.crew.wall': 'The wall at the corner has been painted over twice. They kept your letters.',
+  'story.mem.crew.march': 'On the way up somebody shouts for the front row. They mean you.',
+  'story.mem.crew.banner': 'The knots at the corner are yours. They hold.',
+  'story.mem.crew.trade': 'Between two pages of the album: the double he swapped you in the yard.',
+  'story.mem.crew.drum': 'The one on the drum looks round for you before the first beat.',
+  'story.mem.crew.care': 'An old dog at the square lifts his head at your step. Max.',
+  'story.mem.crew.print': 'Somebody still has a copy from that night at the machine, folded in four.',
 } as const
 
 export type ArcKey = keyof typeof EN

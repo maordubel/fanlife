@@ -19,6 +19,7 @@ import {actFits, actStage, placeOfAct, placeSet, type ActStage, type SetId} from
 import {HTA_SCENE_ACTS, MD_SCENE_ACTS} from './matchday-day'
 import {SPREAD} from './way-acts-spread'
 import {arrivalLine} from './title-night'
+import {isSprayWall} from './tracks/wall'
 
 export type WayAct = {act: ActId; /** the index in the way's steps after which it opens */ at: number; v?: string}
 
@@ -117,6 +118,11 @@ export const HAND_ACTS: Readonly<Record<string, Readonly<Record<string, readonly
   'f01-drawer': {spoon: ['drawer-pull']},
   'bio-hall': {'the-ball': ['keepsake-give']},
   'fen-busy-line': {tune: ['radio-dial'], 'own-up': ['phone-call', 'three-yeses']},
+  // three walls that are not the one sprayed at the corner (mini-games wave 0): the yard watched from the side, the walk
+  // that cools him down, and asking at home before the paint
+  'open-wall': {watch: ['four-sightlines', 'spot-the-shirt', 'chalk-goal']},
+  'm11-wall': {cool: ['dads-pace', 'concourse-walk', 'phone-call']},
+  'home-red-wall': {'ask-first': ['three-yeses', 'phone-call', 'pocket-check']},
   'oly-unfold': {screen: ['spot-the-shirt', 'four-sightlines'], corridor: ['terrace-echo', 'encore-beat'], phone: ['phone-call']},
   'who-holds-the-tickets': {'hand-them-out': ['three-yeses', 'ticket-desk'], 'the-young-one': ['keepsake-give', 'ticket-desk'], 'meet-at-the-corner': ['find-my-people', 'platform-run']},
 }
@@ -154,7 +160,7 @@ const pickOf = <T>(list: readonly T[], key: string): T => { let h = 0; for (cons
 
 /** a way that already plays: an act on one of its lines, a skill in the street, or the wall */
 function alreadyPlays(m: Pick<Mission, 'id'>, approach: {id: string; steps: readonly StoryStep[]}): boolean {
-  if (m.id.endsWith('-wall')) return true
+  if (isSprayWall(m.id)) return true
   if (CHALLENGES[`${m.id}/${approach.id}`]?.kind === 'play') return true
   return approach.steps.some(s => s.do === 'talk' && !!actAfterSay(s.say))
 }

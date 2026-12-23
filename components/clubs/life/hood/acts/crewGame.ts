@@ -4,7 +4,6 @@ export function extraBeat(mission: string, way: string, act: string) {
   if (act==='tile-flick'||mission===routes.sticker&&way==='play-for-it')return 'flick'
   if (way === 'confetti') return 'cut'
   if (mission === routes.raid || act === 'raid-slip') return 'raid'
-  if (mission === routes.wall && way === 'listen') return 'wall'
   if (mission === routes.sticker && way === 'swap' || act === 'sticker-triangle') return 'swap'
   if (act === 'tifo-mosaic' || act === 'banner-crew' || routes.design.includes(mission)) return 'design'
   if (act === 'fanzine-deadline' || act === 'touchline-mic' || way === 'the-fanzine') return 'press'
@@ -64,4 +63,11 @@ export function slide(power:number,aim:number){
 }
 export function rally(rows:number[],i:number,accuracy:number){
   return rows.map((n,j)=>clamp(n+(i===j?(accuracy>.45?14+Math.round(accuracy*14):-10):-2),0,100))
+}
+/** the piece he sprayed at the corner (`spray.ts decalOf`: 8 rows of 12), kept as the stencil of the next banner */
+export function stencilOf(decal:string):Record<string,number|string>{
+  const rows=decal.split('/')
+  const bits=Array.from({length:cells},(_,i)=>(rows[Math.floor(Math.floor(i/40)*8/20)]?.[Math.floor(i%40*12/40)]??'0')!=='0')
+  const mask=blocks(bits)
+  return valid(mask)?{'crew:wall':mask,'crew:design':mask,'crew:print':pack(bits)}:{}
 }
