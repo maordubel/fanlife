@@ -757,7 +757,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       cab: new THREE.InstancedMesh(cabG, keep(std(cityCar ? '#354b61' : '#151821', {roughness: 0.1, metalness: cityCar ? 0.6 : 0.7})), nCars),
       wheel: new THREE.InstancedMesh(wheelG, keep(std('#111216')), nCars * 4),
       head: new THREE.InstancedMesh(keep(new THREE.SphereGeometry(0.12, 8, 6)), keep(new THREE.MeshBasicMaterial({color: C('#fff3e4').multiplyScalar(night ? 5 : 1.4), toneMapped: false})), nCars * 2),
-      tail: new THREE.InstancedMesh(box, keep(new THREE.MeshBasicMaterial({color: C(bannedColour('#ff3a2a', skin) ? '#ff9a3a' : '#ff3a2a').multiplyScalar(night ? 3 : 1.2), toneMapped: false})), nCars),
+      tail: new THREE.InstancedMesh(box, keep(new THREE.MeshBasicMaterial({color: C(bannedColour('#ff3a2a', skin) ? '#ff9a3a' : '#ff3a2a').multiplyScalar(night ? 3 : 1.2), toneMapped: false})), nCars * 2),
       bar: new THREE.InstancedMesh(box, keep(new THREE.MeshBasicMaterial({color: '#ffffff', toneMapped: false})), nCars * 2),
     }
     level.cars.forEach((c, i) => { carColour[i] = C(c.police ? '#e9ecf2' : carPaint[c.colour % carPaint.length]!) })
@@ -770,7 +770,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   /* Only the cars that can be seen are drawn, packed into the first slots (life-street-weight rule 1: an instance scaled to
      nothing still costs every triangle). The traffic is a few hundred cars over the whole district; past the haze or behind
      the lens a car is not drawn, and a slot takes a car's paint only when another car moves into it. */
-  let carN = 0, barN = 0, carDirty = false, carFar2 = 0, carEx = 0, carEz = 0
+  let carN = 0, barN = 0, lampN = 0, famAt = '', famOn = 0, carDirty = false, carFar2 = 0, carEx = 0, carEz = 0
   const carOwner = Int32Array.from({length: Math.max(1, nCars)}, (_, i) => i)
   // (a desk draws every car as it did: only the packing, which drops the bars scaled to nothing and the car at 1e5)
   const carSeen = (x: number, z: number) => { if (!lite) return true; const dx = x - carEx, dz = z - carEz, d2 = dx * dx + dz * dz; return d2 < 64 || (d2 < carFar2 && inPicture(x, 1, z, 5)) }
@@ -779,6 +779,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     ? createFleet({parent: scene, lite, year: level.hood?.year ?? null, town: /^(panathinaikos|olympiacos|aek)/.test(spec.skin) ? 'ath' : /^(hapoel|maccabi)-/.test(spec.skin) ? 'tlv' : 'other', plates: /^(panathinaikos|olympiacos|aek|hapoel-|maccabi-)/.test(spec.skin), banned: h => bannedColour(h, skin)}, keep) : null
   if (laneFleet) void laneFleet.park(duskDress?.curb ?? [])
   const fleet = () => { const f = districtDress?.fleet ?? laneFleet; return f?.ready ? f : null }
+  // (the neighbourhood's mission is always at dusk: the hour of the day says whether it is dark yet)
+  const dark = () => { return day ? day.light.lit > 0.25 : night }
   const placeCar = (car: number, x: number, z: number, yaw: number, police: boolean, t: number) => {
     if (!cars || !carSeen(x, z)) return
     const f = fleet(), real = f?.car(car)
@@ -796,8 +798,10 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     wheels.forEach(([wx, wz], k) => put(cars!.wheel, i * 4 + k, wx, cityCar ? 0.32 : 0.34, wz, cityCar ? 0.94 : 1, cityCar ? 0.94 : 1, 1))
     // the lit lamps sit in the real car's own
     const nose = real ? real.size[1]! / 2 : 2.2, lampY = real ? real.size[2]! * 0.43 : 0.8, lampZ = real ? real.size[0]! * 0.36 : 0.55, lampR = real ? 0.6 : 1
-    put(cars.head, i * 2, nose - (real ? 0.1 : 0), lampY, lampZ, lampR, lampR, lampR); put(cars.head, i * 2 + 1, nose - (real ? 0.1 : 0), lampY, -lampZ, lampR, lampR, lampR)
-    put(cars.tail, i, -nose + 0.02, real ? lampY + 0.06 : 0.9, 0, real ? 0.03 : 0.06, real ? 0.07 : 0.14, real ? 1.3 : 1.4)
+    // a real car's lamps are painted on it: they are lit only after dark, and never on a car that stands parked by the door
+    if (!real || (dark() && (car !== famIx || famOn > t))) { const l = lampN; lampN += 2
+      for (const [k, sd] of [[0, 1], [1, -1]] as const) { put(cars.head, l + k, nose - (real ? 0.1 : 0), lampY, sd * lampZ, lampR, lampR, lampR)
+        put(cars.tail, l + k, -nose + 0.02, real ? lampY + 0.06 : 0.9, sd * (real ? real.size[0]! * 0.38 : 0.62), real ? 0.03 : 0.06, real ? 0.09 : 0.14, 0.24) } }
     if (!police) return
     // the light bar is the police car's alone: packed like the rest, never a bar scaled to nothing on every other car
     const on = Math.sin(t * 16) > 0, b = barN, top = real ? real.size[2]! + 0.06 : 1.95; barN += 2
@@ -1698,16 +1702,17 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       // a city car faces the way its lane runs (laneAt's head: 0 = toward −z; the car is drawn nose to +x), never sideways or
       // backwards down its street (owner's reports, 19.12.2026: "cars running to the different directions")
       lensNow()
-      carEx = cam.position.x; carEz = cam.position.z; carN = 0; barN = 0; carDirty = false; fleet()?.begin()
+      carEx = cam.position.x; carEz = cam.position.z; carN = 0; barN = 0; lampN = 0; carDirty = false; fleet()?.begin()
       if (laneFleet?.ready && duskDress?.cars) { duskDress.cars.hide(); duskDress.cars.at().forEach((c, i) => laneFleet.drive(nCars + i, c.x, c.z, c.ry)) }
       { const f = Math.min(lite ? 170 : 280, 1.4 / Math.max(0.003, (scene.fog as THREE.FogExp2 | null)?.density ?? 0.003)); carFar2 = f * f }
       level.cars.forEach((c, i) => { const p = carAt(c, sim.t); placeCar(i, p.x, p.z, c.path && p.head !== undefined ? Math.PI / 2 + p.head : c.axis === 'x' ? (c.dir === 1 ? 0 : Math.PI) : Math.PI / 2, c.police, t) })
       if (heroCar) placeCar(level.cars.length, sim.x, sim.z, Math.PI / 2 + (sim.heading - Math.PI) * -1, false, t)
       if (level.hood) {
         // a car with no place yet is not drawn at all
-        if (famCar) { if (famPaint !== famCar.colour) { famPaint = famCar.colour; carColour[famIx]!.set(famCar.colour); carOwner.fill(-1) } placeCar(famIx, famCar.x, famCar.z, Math.PI / 2 + (famCar.heading - Math.PI) * -1, false, t) }
+        if (famCar) { const at = `${famCar.x.toFixed(2)}:${famCar.z.toFixed(2)}`; if (at !== famAt) { if (famAt) famOn = t + 4; famAt = at }
+          if (famPaint !== famCar.colour) { famPaint = famCar.colour; carColour[famIx]!.set(famCar.colour); carOwner.fill(-1) } placeCar(famIx, famCar.x, famCar.z, Math.PI / 2 + (famCar.heading - Math.PI) * -1, false, t) }
       }
-      const drawn = fleet() ? 0 : carN; cars.body.count = cars.cab.count = drawn; cars.wheel.count = drawn * 4; /* by day a real car's own lamps are enough */ const lit = night || !fleet(); cars.head.count = lit ? carN * 2 : 0; cars.tail.count = lit ? carN : 0; cars.bar.count = barN
+      const drawn = fleet() ? 0 : carN; cars.body.count = cars.cab.count = drawn; cars.wheel.count = drawn * 4; cars.head.count = cars.tail.count = lampN; cars.bar.count = barN
       for (const m of Object.values(cars)) m.instanceMatrix.needsUpdate = true
       if (carDirty && cars.body.instanceColor) cars.body.instanceColor.needsUpdate = true
       if (barN && cars.bar.instanceColor) cars.bar.instanceColor.needsUpdate = true

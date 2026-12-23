@@ -51,6 +51,14 @@
    "ui": false,
    "screen": 3,
    "wait": 6000
+  },
+  {
+   "name": "home-back",
+   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=20:30",
+   "js": "({x: 32.5, z: 1.5, heading: -Math.PI/2})",
+   "ui": false,
+   "screen": 3,
+   "wait": 6000
   }
  ]
 }
