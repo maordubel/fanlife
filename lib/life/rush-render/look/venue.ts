@@ -11,6 +11,7 @@ import {roomCut, type CutRoom} from './roomCut'
 import {surfaceMaterial} from './surfaces'
 import {CUT_WALL} from './home'
 import {wallSkin} from './wallSkin'
+import {BIG_ART, FRAME_ART, wallArt, type WallArt} from './wallArt'
 import {rugTexture, type RugKind} from './rug'
 import {placeProp, type Face, type PropId, type PropPlace} from './props'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
@@ -30,14 +31,14 @@ export type VenueDress = {cut: CutRoom; lights: THREE.PointLight[]}
 /** each place's own palette: walls, floor, trim (the club's colour only where a supporter would put it) */
 const LOOK: Record<string, {wall: string; floor: string; trim: string; kind: 'boards' | 'tiles' | 'concrete'; warm: boolean}> = {
   cafe: {wall: '#d9c7a6', floor: '#7a5a3c', trim: '#3a2a20', kind: 'boards', warm: true},
-  workshop: {wall: '#bfb7a8', floor: '#8a8680', trim: '#4a4f58', kind: 'concrete', warm: false},
+  workshop: {wall: '#bfb7a8', floor: '#8a8680', trim: '#4a4f58', kind: 'tiles', warm: false},
   ticket: {wall: '#cfd3d6', floor: '#9a9a96', trim: '#2b2f3a', kind: 'tiles', warm: false},
   office: {wall: '#e6e1d6', floor: '#6b5a48', trim: '#3a3d44', kind: 'boards', warm: true},
   media: {wall: '#dcd6c8', floor: '#5e5a54', trim: '#2b2f3a', kind: 'boards', warm: true},
   station: {wall: '#cbc6bb', floor: '#a49e92', trim: '#3c3f48', kind: 'tiles', warm: false},
   adult_home: {wall: '#e9dfcc', floor: '#8f6c48', trim: '#5e3f29', kind: 'boards', warm: true},
   business: {wall: '#e4e0d8', floor: '#9a948a', trim: '#2b2f3a', kind: 'tiles', warm: false},
-  training: {wall: '#d6d2c8', floor: '#8d8b85', trim: '#2b2f3a', kind: 'concrete', warm: false},
+  training: {wall: '#d6d2c8', floor: '#8d8b85', trim: '#2b2f3a', kind: 'tiles', warm: false},
   park: {wall: '#8f8a80', floor: '#a49e92', trim: '#4a4f58', kind: 'concrete', warm: false},
   // the three flats (rule life-grown-up): worn and close, plain and kept, new and quiet
   flat_cheap: {wall: '#d8cfbd', floor: '#6f5a46', trim: '#3a2f27', kind: 'boards', warm: true},
@@ -204,7 +205,9 @@ export function dressVenue(c: VenueCtx): VenueDress {
         at(/board|notice|whiteboard|manifest|timetable|price/.test(o) ? '#f4f2ee' : lk.trim, X, Z, 0.9, 0.04, y + 1.2, y + 1.95, yaw); at(club, X, Z, 0.9, 0.05, y + 1.9, y + 1.95, yaw)
         for (let k = 0; k < 4; k++) at('#8a857c', X + nx, Z + nz, 0.6 - (k % 2) * 0.2, 0.02, y + 1.35 + k * 0.12, y + 1.37 + k * 0.12, yaw)  // lines of writing, never words
         break }
-      case 'clock': { const m = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.18, 0.18, 0.04, 20)), keep(std('#f4f2ee'))); m.rotation.x = Math.PI / 2; m.rotation.z = t.face; m.position.set(cx - Math.sin(t.face) * 0.2, y + 2.2, cz - Math.cos(t.face) * 0.2); scene.add(m); break }
+      case 'clock': { const m = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.18, 0.18, 0.04, 20)), keep(std('#f4f2ee'))); m.rotation.x = Math.PI / 2; m.rotation.z = t.face; m.position.set(cx - Math.sin(t.face) * 0.2, y + 2.2, cz - Math.cos(t.face) * 0.2); scene.add(m)
+        // a real clock face in place of the plain disc
+        placeProp(scene, 'clock', {x: cx - Math.sin(t.face) * 0.2, y: y + 2.02, z: cz - Math.cos(t.face) * 0.2, turn: t.face + Math.PI, h: 0.36, replaces: [m]}, keep); break }
       case 'small': { const floorThing = /bin|bag|box|basket|rail|lamp|bib|crate/.test(o)
         if (floorThing) {
           if (/bin/.test(o)) { const m = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.18, 0.15, 0.45, 14, 1, true)), keep(std('#4a4f58', {side: THREE.DoubleSide, roughness: 0.6, metalness: 0.4}))); m.position.set(cx, y + 0.225, cz); scene.add(m)
@@ -276,12 +279,28 @@ export function dressVenue(c: VenueCtx): VenueDress {
       default: break
     }
   }
+  let pics = p.id.length
+  const arts = new Map<WallArt, THREE.Material>()
+  const picture = (art: WallArt, w: number, h: number, px: number, py: number, pz: number, yaw: number) => {
+    if (!arts.has(art)) arts.set(art, keep(std('#ffffff', {map: keep(wallArt(art, club, second, p.id.length)), roughness: 0.7})))
+    const m = new THREE.Mesh(keep(new THREE.PlaneGeometry(w, h)), arts.get(art)!); m.position.set(px, py, pz); m.rotation.y = yaw; scene.add(m); return m
+  }
   for (const t of p.things) prop(t)
   /* what the room is lived in with (places/venueDress.ts) */
   for (const q of p.dress) {
     const g = placeProp(scene, q.prop as PropId, {x: q.x, y: y + (q.y ?? 0), z: q.z, face: q.face, turn: q.turn, w: q.w, d: q.d, h: q.h, tint: q.tint, tintK: q.tintK, shadow: !c.lite && !q.hung && !q.y}, keep)
     if (q.wall) onWall.push({g, ...q.wall}); else if (q.hung) hung.push(g)
+    // a picture in the frame: it was a black pane
+    if (q.wall && /^frame-/.test(q.prop) && typeof document !== 'undefined') {
+      const h = (q.h ?? 0.5), w = h * (q.prop === 'frame-fancy' ? 1.3 : 1.5), yaw = q.face === 'x+' ? Math.PI / 2 : q.face === 'x-' ? -Math.PI / 2 : q.face === 'z+' ? 0 : Math.PI
+      onWall.push({g: picture(FRAME_ART[pics++ % FRAME_ART.length]!, w * 0.78, h * 0.72, q.x + Math.sin(yaw) * 0.04, y + (q.y ?? 0) + h / 2, q.z + Math.cos(yaw) * 0.04, yaw), ...q.wall})
+    }
   }
+  // the wall he faces as he comes in carries one large thing of the place's own
+  for (const rm of p.rooms) { const b = BIG_ART[`${p.id}/${rm.name}`]; if (!b || rm.open || typeof document === 'undefined') continue
+    const wz = d > 0 ? rm.z1 : rm.z0, g = new THREE.Group(), bar = keep(std(b.frame, {roughness: 0.6})), m = new THREE.Mesh(box, bar)
+    m.scale.set(b.w + 0.08, b.h + 0.08, 0.035); m.position.set(rm.x0 + b.u, y + b.y, wz - d * 0.03); g.add(m); scene.add(g)
+    g.add(picture(b.art, b.w, b.h, rm.x0 + b.u, y + b.y, wz - d * 0.052, d > 0 ? Math.PI : 0)); onWall.push({g, axis: 'z', at: wz}) }
 
   // A full-width joinery wall. The service shelf joins the two loose trays at the box office.
   if(p.id==='cafe'||p.id==='ticket'){

@@ -288,7 +288,7 @@ export function dressShop(c: ShopCtx): ShopDress {
     for (const m of [...k.group.children]) scene.attach(m)
     floorSlab.removeFromParent()
   })
-  else if (READY.shop) void loadRoomKit('shop', c.lite, {clubP: club, clubS: second, wallSet: fan ? 'brick' : 'paint', ceil: fan ? '#34363a' : '#eceae4', grid: fan ? '#2a2c30' : '#cfcbc2', lit: 0.9}).then(k => {
+  else if (READY.shop) void loadRoomKit('shop', c.lite, {clubP: club, clubS: second, ...(fan ? {wallSet: 'brick' as const} : {wallPlain: '#efe9dc', floorSet: 'terrazzo-il' as const}), ceil: fan ? '#34363a' : '#eceae4', grid: fan ? '#2a2c30' : '#cfcbc2', lit: 0.9}).then(k => {
     if (!k) return
     if (gone) { k.dispose(); return }
     kitRoom = k

@@ -454,7 +454,7 @@ void main() {`).replace('#include <map_fragment>', `#include <map_fragment>
     // everything the code drew in the flat before the set came (the kit, the room's dressing, the bicycle, the rails) goes
     // dark: the set is the whole flat; only the lamps and the scarf caught in his door stay
     const before = [...scene.children]
-    homeSet = k; k.group.position.set(p.wallX, y, p.door.z); scene.add(k.group); k.group.updateMatrixWorld(true)
+    homeSet = k; k.floorY.value = y; k.group.position.set(p.wallX, y, p.door.z); scene.add(k.group); k.group.updateMatrixWorld(true)
     { const v = new THREE.Mesh(keep(new THREE.PlaneGeometry(22, 22 * 624 / 1600)), keep(new THREE.MeshBasicMaterial({map: keep(new THREE.TextureLoader().load('/life/art/alley.webp', t => { t.colorSpace = THREE.SRGBColorSpace })), fog: false})))
       v.name = 'home-set-view'; v.position.set(p.wallX - 17, y + 3.2, p.door.z + 1.5); v.rotation.y = Math.PI / 2; scene.add(v) }
     for (const m of [...k.group.children]) scene.attach(m)

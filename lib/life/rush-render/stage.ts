@@ -1647,6 +1647,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     const yardIn = yardOpen(clock)
     // indoors the walls hide the street: only somebody in the rooms, or in the doorway's own view, is drawn
     const hm = level.hood?.home, indoors = !!(hm && roomAt(hm, sim.x, sim.z))
+    const inRoom = indoors || Object.values(level.hood?.venues ?? {}).some(v => v?.rooms.some(r => !r.open && sim.x > r.x0 && sim.x < r.x1 && sim.z > r.z0 && sim.z < r.z1)) || !!level.hood?.shops && (['club', 'fanlife'] as const).some(id => inShop(level.hood!.shops![id], sim.x, sim.z))
     // the flat is drawn only while he is in it or within a few steps of its door, or a film looks in (zone visibility)
     homeShow?.(indoors || !!view.film || (!!hm && Math.hypot(hm.door.x - sim.x, hm.door.z - sim.z) < 12))
     if (hm && (indoors || view.film)) { const lit = day ? day.light.lit : night ? 1 : 0.2; for (const h of homeLamps) h.l.intensity = h.base * (0.3 + 0.9 * lit); if (homeWindow) homeWindow.intensity = 60 * Math.max(0, 1 - lit) }
@@ -1678,6 +1679,10 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       if (p.cast && (heroAgeNow() < p.cast.from || heroAgeNow() > p.cast.to)) { const gone = extras[i]; if (gone) gone.visible = false; continue }
       if (p.mode === 'walk') { const w = walkerAt(level.walkers[p.idx]!, sim.t); p.x = w.x; p.z = w.z; p.face = w.face }
       const dx = p.x - sim.x, dz = p.z - sim.z, d2 = dx * dx + dz * dz
+      // in a room the lens is a step or two behind him: whoever stands on that line hides all of him (the mother in the
+      // kitchen filled the picture, 23.12.2026), so he is not in it until the lens has moved
+      if (!lensTo && inRoom) { const hx = sim.x - lx0, hz = sim.z - lz0, h2 = hx * hx + hz * hz || 1, u = ((p.x - lx0) * hx + (p.z - lz0) * hz) / h2, ox = p.x - (lx0 + hx * u), oz = p.z - (lz0 + hz * u)
+        if (u > -0.1 && u < 1 - 0.35 / Math.sqrt(h2) && ox * ox + oz * oz < 0.17) { const gone = extras[i]; if (gone) gone.visible = false; continue } }
       if (lensTo && p.mode !== 'target') { const u = Math.max(0, Math.min(1, ((p.x - lx0) * lvx + (p.z - lz0) * lvz) / lv2)), ox = p.x - (lx0 + lvx * u), oz = p.z - (lz0 + lvz * u); if (ox * ox + oz * oz < 0.8) { const gone = extras[i]; if (gone) gone.visible = false; continue } }
       if (d2 > 900 && p.mode !== 'target') continue
       const cut = p.mode !== 'target' && inLens(cam.position, p.x, level.hood ? pGy[i]! : 0, p.z, 1.75 * p.look.size * kidK, lensR)
