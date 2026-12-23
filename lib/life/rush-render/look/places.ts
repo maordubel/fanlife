@@ -291,8 +291,8 @@ export function dressPlaces(c: PlacesCtx): Places {
       if (!inside || !hallAt) return
       inside.visible = !!frame?.shot || (x > hallAt.lot.x0 - 14 && x < hallAt.lot.x1 + 14 && z > hallAt.lot.z0 - 6 && z < hallAt.frontZ + 16)
       if (!inside.visible) return
-      const now: HallFrame = frame ? {...frame, shot: frame.shot ?? frame.scene, night: c.night} : {year: hood?.year ?? 1990, night: c.night}
-      const key = now.year + '/' + (now.shot ?? '') + '/' + (now.full ? 1 : 0) + '/' + (now.crest ?? '')
+      const now: HallFrame = frame ? {...frame, shot: frame.shot ?? frame.scene, night: frame.night ?? c.night} : {year: hood?.year ?? 1990, night: c.night}
+      const key = now.year + '/' + (now.shot ?? '') + '/' + (now.full ? 1 : 0) + (now.night ? 'n' : 'd') + '/' + (now.crest ?? '')
       if (key !== previous) {
         const {p, s, name, initials} = c.skin
         const dark = new THREE.Color(p).getHSL({h: 0,s: 0,l: 0}).l < .65

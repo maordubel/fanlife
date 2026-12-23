@@ -2561,6 +2561,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       const hall = {year: yearRef.current ?? level.hood?.year ?? 1990, crest: club.things?.crest,
         scene: hallVisit(playRef.current.plan?.split('/')[0]),
         full: hallNight(playRef.current.plan?.split('/')[0]),
+        night: clockRef.current < 6 * 60 || clockRef.current >= 18 * 60,
         shot: hallShot(lineInHall, playRef.current.state.flags['script:HALL.01:hall'] === 'door')}
       // (the street steps at 60 Hz and the screen draws at its own rate: the picture is drawn between the last two steps, so a
       // walk never judders on a 50, 90 or 120 Hz screen or when a step is skipped — owner, 16.12.2026: "smooth, smooth, smooth")

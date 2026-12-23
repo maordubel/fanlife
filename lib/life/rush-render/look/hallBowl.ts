@@ -400,7 +400,7 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
         else if (st.id==='near') colour = historic ? (((k+r)%6)<2 ? '#244d91' : (k+r)%2 ? '#b92532' : '#6f7178') : ((k+2*r)%5<2 ? '#242e3b' : ink)
         else if (st.id==='far') colour = (r>=7 && a>-12 && a<-2) ? '#2b2c31' : '#e2dac7'
         else colour = historic ? '#b92532' : ink
-        const tone=mix(colour,.49+rnd()*.44)
+        const tone=mix(colour,packed||dim ? .49+rnd()*.44 : .74+rnd()*.32)
         add(lite||packed?'box':'seat',at(a,y+.365,d+.205),[.441,.367,.067],tone,new T.Quaternion().setFromEuler(new T.Euler(-.15,axis,0,'YXZ')))
         box(...at(a,y+.19,d),.438,.08,.4,tone,0,axis)
         if(!lite && !packed) box(...at(a,y+.503,d+.18),.245,.016,.026,'#a19387',0,axis)

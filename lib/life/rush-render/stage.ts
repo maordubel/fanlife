@@ -29,6 +29,8 @@ import {patrolLook, stepTarget, type Sim} from '@/lib/life/rush/sim'
 import type {MissionSpec} from '@/lib/life/rush/spec'
 import {bannedColour} from './colour'
 import {dressCity} from './city'
+import {READY} from '../hood/ready'
+import {oldBloomfield} from '../hood/bloomfield/era'
 import {mountGate} from './look/gateExterior'
 import {dressStand, STAND_SEEN} from './look/stand'
 import {dressHome} from './look/home'
@@ -527,8 +529,9 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       const lamp = new THREE.Mesh(box, keep(new THREE.MeshBasicMaterial({color: C('#eaf2ff').multiplyScalar(night ? 7 : 1.5), toneMapped: false, fog: false}))); lamp.scale.set(12, 6, 1.2); lamp.position.set(x, 84, zz); lamp.lookAt(0, 0, 0); stad.add(lamp)
       if (night) { const halo = new THREE.Sprite(keep(new THREE.SpriteMaterial({map: glowTex, color: C('#dfe9ff').multiplyScalar(1.4), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false}))); halo.scale.set(70, 70, 1); halo.position.set(x, 84, zz); stad.add(halo); towers.push(halo) }
     }
+    // (old Bloomfield has its own measured face and gates, look/bloomfieldOld.ts: the plain portal stood behind it as a grey box)
     if (inside) {
-      mountGate(scene,inside,wallZ,box,keep,std,skin.t,pilotCity && !AWAY_GROUNDS.includes(spec.template) ? cityClub : undefined)
+      if (!(level.hood?.city?.district.club === 'hapoel-tel-aviv' && READY.stand && oldBloomfield(level.hood.year ?? 1990))) mountGate(scene,inside,wallZ,box,keep,std,skin.t,pilotCity && !AWAY_GROUNDS.includes(spec.template) ? cityClub : undefined)
       const matchField = new THREE.Group()
       matchField.name = 'matchday-field'
       scene.add(matchField)
