@@ -10,7 +10,7 @@ import {homeAt, inWall, wallsOf, corners, overlap, type Foot} from '@/lib/life/h
 import {hoodLevel} from '@/lib/life/hood/level'
 import {setModelLoader, type Item, type Raw} from '@/lib/life/rush-render/look/field'
 import {STUDIO} from '@/lib/life/rush-render/look/fleetCars'
-import {dressDistrict} from '@/lib/life/rush-render/look/district'
+import {bendKerb, dressDistrict, ribbon} from '@/lib/life/rush-render/look/district'
 
 /** LIFE · nothing stands in a wall (owner, 23.12.2026): the two real streets are dressed as the game dresses them, and
  *  every car and every thing is held, at its real size and turn, against every house. */
@@ -57,4 +57,20 @@ describe('LIFE · nothing stands in a wall', () => {
     expect(Math.hypot(car.x - door.x, car.z - door.z)).toBeLessThan(12); expect(inWall(houses, me, 0.2)).toBe(false); expect(corners(me, -0.1).every(q => onRoad(d, q.x, q.z, 0))).toBe(true)
     expect(all.filter(i => overlap(corners(foot(i)), corners(me))).map(say)).toEqual([])
   }, 60_000)
+})
+
+describe('LIFE · a street is as wide as it is all the way round its bends', () => {
+  const under = (pos: number[], idx: number[], x: number, z: number) => { for (let i = 0; i < idx.length; i += 3) { const [a, b, c] = [0, 1, 2].map(k => [pos[idx[i + k]! * 3]!, pos[idx[i + k]! * 3 + 2]!]) as [number[], number[], number[]], s = (p: number[], q: number[]) => (q[0]! - p[0]!) * (z - p[1]!) - (q[1]! - p[1]!) * (x - p[0]!), d = [s(a, b), s(b, c), s(c, a)]; if (d.every(v => v >= -1e-6) || d.every(v => v <= 1e-6)) return true } return false }
+  for (const club of ['hapoel-tel-aviv', 'panathinaikos'] as const) it(club, () => {
+    const d = JSON.parse(fs.readFileSync(path.resolve('public/life/city', `${club}.json`), 'utf8')) as District, bare: string[] = []
+    for (const s of d.streets) { if (s.road <= 0) continue
+      const pos: number[] = [], idx: number[] = []; ribbon(s.p, s.road, 0.03, pos, [], idx)
+      // every corner of the road's own edge, a hand in from the kerb, on both sides of every stretch
+      for (let i = 0; i + 1 < s.p.length; i++) { const a = s.p[i]!, b = s.p[i + 1]!, L = Math.hypot(b.x - a.x, b.z - a.z); if (L < 0.5) continue
+        for (const t of [0.02, 0.5, 0.98]) for (const sd of [1, -1]) { const o = sd * (s.road / 2 - 0.1), x = a.x + (b.x - a.x) * t - (b.z - a.z) / L * o, z = a.z + (b.z - a.z) * t + (b.x - a.x) / L * o; if (!under(pos, idx, x, z)) bare.push(`${s.id} ${i} ${t}`) } }
+      // the bend's own kerb stands on the edge, never on the road (one that would is not laid: district.ts)
+      for (const q of bendKerb(s.p, s.road / 2 + 0.07, 1.4)) if (!onRoad(d, q.x + q.nx * 0.35, q.z + q.nz * 0.35, 0) && under(pos, idx, q.x, q.z)) bare.push(`${s.id} kerb`)
+    }
+    expect(bare).toEqual([])
+  })
 })

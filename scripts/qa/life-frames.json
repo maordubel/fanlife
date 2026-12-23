@@ -5,7 +5,17 @@
    "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=16:30",
    "ui": true,
    "screen": 3,
-   "wait": 6000
+   "wait": 6000,
+   "pick": [
+    [
+     0.214,
+     0.4
+    ],
+    [
+     0.214,
+     0.43
+    ]
+   ]
   },
   {
    "name": "opening-night",
@@ -43,7 +53,13 @@
    "query": "club=panathinaikos&city=1&quality=high&clock=16:30",
    "ui": false,
    "screen": 3,
-   "wait": 6000
+   "wait": 6000,
+   "pick": [
+    [
+     0.78,
+     0.43
+    ]
+   ]
   },
   {
    "name": "pao-night",

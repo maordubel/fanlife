@@ -185,7 +185,18 @@ export function studioMaterial(src: THREE.MeshStandardMaterial | null, o: {secon
  diffuseColor.rgb *= mix( vec3( 1.0 ), vColor.rgb, texelRoughness.r );
  #endif
  diffuseColor.rgb *= mix( vec3( 1.0 ), uSecond, studioSecond );`)
+      // glass (smooth, no paint, no metal in the orm) shows the sky of the hour above and the street's grey below: it was a black hole
+      .replace('#include <opaque_fragment>', `#if NUM_HEMI_LIGHTS > 0
+ float pane = ( 1.0 - smoothstep( 0.1, 0.2, texelRoughness.g ) ) * ( 1.0 - smoothstep( 0.1, 0.3, texelRoughness.r ) ) * ( 1.0 - smoothstep( 0.1, 0.3, texelMetalness.b ) );
+ if ( pane > 0.0 ) {
+  vec3 eye = normalize( vViewPosition ), ray = inverseTransformDirection( reflect( - eye, normal ), viewMatrix );
+  vec3 skyOf = hemisphereLights[ 0 ].skyColor, low = hemisphereLights[ 0 ].groundColor;
+  float edge = pow( 1.0 - saturate( dot( normal, eye ) ), 3.0 );
+  outgoingLight += pane * mix( low * 0.35, skyOf * 0.6, smoothstep( -0.15, 0.6, ray.y ) ) * ( 0.32 + 0.68 * edge );
+ }
+#endif
+#include <opaque_fragment>`)
   }
-  m.customProgramCacheKey = () => 'life-studio-v1'
+  m.customProgramCacheKey = () => 'life-studio-v2'
   return m
 }

@@ -13,8 +13,8 @@ type V = {x: number; z: number}
 export type SceneUse = Extract<ThingUse, 'home' | 'school' | 'tyres' | 'rings' | 'market' | 'domino' | 'goal' | 'building'>
 export type ScenePlace = {use: SceneUse; x: number; z: number; ry: number; /** its footprint, metres along and off the wall */ w: number; d: number}
 /** each scene: its footprint, the rooms it belongs beside, how often along the walk (metres; 0 = only beside its room), and the years and towns that have it */
-export const SCENES: Record<SceneUse, {w: number; d: number; by: RoomId[]; every: number; from?: number; to?: number; town?: FleetTown; /** needs a square, a lane without cars or a park */ wide?: boolean}> = {
-  home: {w: 2.4, d: 0.8, by: ['home', 'adult-home'], every: 130},
+export const SCENES: Record<SceneUse, {w: number; d: number; by: RoomId[]; every: number; from?: number; to?: number; town?: FleetTown; /** needs a square, a lane without cars or a park */ wide?: boolean; /** something in it leans on the wall behind it (a broom, a stack): never without one */ leans?: boolean}> = {
+  home: {w: 2.4, d: 0.8, by: ['home', 'adult-home'], every: 130, leans: true},
   school: {w: 2.6, d: 0.9, by: ['school'], every: 0},
   tyres: {w: 1.5, d: 1.1, by: ['workshop'], every: 340, to: 2012},
   rings: {w: 1.7, d: 0.7, by: ['station', 'ground'], every: 260, town: 'ath'},
@@ -29,17 +29,21 @@ const corners = (q: V, ry: number, w: number, d: number): V[] => { const c = Mat
 
 export function placeScenes(d: Pick<District, 'streets' | 'rooms' | 'buildings' | 'green'>, o: {year: number | null; town: FleetTown; lite: boolean; free: (q: V, r: number) => boolean; near: (q: V, m: number) => boolean; along: (p: V[], step: number, off: number, start: number) => (V & {ry: number; nx: number; nz: number})[]}): ScenePlace[] {
   const y = o.year ?? 1995, out: ScenePlace[] = [], uses = (Object.keys(SCENES) as SceneUse[]).filter(u => { const s = SCENES[u]; return y >= (s.from ?? 0) && y <= (s.to ?? 9999) && (!s.town || s.town === o.town) })
+  /** is there a house right behind it, from end to end? */
+  const backed = (q: V, ry: number, w: number, deep: number) => { const c = Math.cos(ry), s = Math.sin(ry), b = -deep / 2 - 0.4
+    return [-0.45, 0, 0.45].every(u => { const p = {x: q.x + c * w * u + s * b, z: q.z - s * w * u + c * b}; return d.buildings.some(h => inside(h.p, p)) }) }
   const put = (use: SceneUse, q: V, ry: number, gap: number): boolean => {
     const {w, d: deep} = SCENES[use], at = corners(q, ry, w + 0.2, deep + 0.2)
     if (out.some(p => Math.hypot(p.x - q.x, p.z - q.z) < (p.use === use ? gap : 14))) return false
     if (!at.every(p => o.free(p, 0.15))) return false
     if (d.buildings.some(b => Math.abs(b.p[0]!.x - q.x) < 90 && Math.abs(b.p[0]!.z - q.z) < 90 && at.some(p => inside(b.p, p)))) return false
+    if (SCENES[use].leans && !backed(q, ry, w, deep)) return false
     out.push({use, x: q.x, z: q.z, ry, w, d: deep}); return true
   }
   // beside the place it belongs to: along the wall from the door, or a few steps before it
   for (const use of uses) for (const r of d.rooms) { if (!SCENES[use].by.includes(r.id)) continue
     const {door, face} = r, ry = Math.atan2(face.x, face.z), deep = SCENES[use].d
-    find: for (const side of [3.6, -3.6, 5.5, -5.5, 8, -8, 11, -11]) for (const step of [deep / 2 + 0.7, deep / 2 + 1.6, deep / 2 + 3, deep / 2 + 5]) if (put(use, {x: door.x + face.x * step + face.z * side, z: door.z + face.z * step - face.x * side}, ry, 25)) break find }
+    find: for (const side of SCENES[use].leans ? [2.7, -2.7, 3.6, -3.6, 4.5, -4.5, 5.5, -5.5, 8, -8, 11, -11] : [3.6, -3.6, 5.5, -5.5, 8, -8, 11, -11]) for (const step of SCENES[use].leans ? [deep / 2 + 0.12, deep / 2 + 0.25] : [deep / 2 + 0.7, deep / 2 + 1.6, deep / 2 + 3, deep / 2 + 5]) if (put(use, {x: door.x + face.x * step + face.z * side, z: door.z + face.z * step - face.x * side}, ry, 25)) break find }
   // along the walk, by the walls: a walker keeps at least 1.2 m between a scene and the kerb
   for (const [n, use] of uses.entries()) { const s = SCENES[use]; if (!s.every) continue
     for (const st of d.streets) { const lane = st.road <= 0; if ((s.wide ? !lane && st.walk < s.d + 1.3 : st.walk < s.d + 1.2) || (st.kind === 'promenade' && use !== 'rings')) continue

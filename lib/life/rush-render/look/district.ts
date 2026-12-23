@@ -112,23 +112,37 @@ vec2 seaSlope(vec2 p, float t) {
 }
 
 /** a ribbon along a polyline, `w` wide, laid flat at height `y`; uv in metres of world (so overlapping ribbons agree) */
-function ribbon(p: V[], w: number, y: number, pos: number[], uv: number[], idx: number[]) {
+/** a street as wide as it is, from end to end: each stretch is its own strip and every bend is filled round. (One strip bent
+ *  at its corners drew in to a waist at each of them and tapered the whole stretch on both sides: the paving lay over the road.) */
+export function ribbon(p: readonly V[], w: number, y: number, pos: number[], uv: number[], idx: number[]) {
   if (p.length < 2) return
-  const base = pos.length / 3
-  for (let i = 0; i < p.length; i++) {
-    const a = p[Math.max(0, i - 1)]!, b = p[Math.min(p.length - 1, i + 1)]!, dx = b.x - a.x, dz = b.z - a.z, L = Math.hypot(dx, dz) || 1
-    const nx = -dz / L * w / 2, nz = dx / L * w / 2, q = p[i]!
-    pos.push(q.x + nx, y, q.z + nz, q.x - nx, y, q.z - nz)
-    uv.push((q.x + nx) / 8, (q.z + nz) / 8, (q.x - nx) / 8, (q.z - nz) / 8)
+  const put = (x: number, z: number) => { pos.push(x, y, z); uv.push(x / 8, z / 8) }
+  const way = (i: number) => { const a = p[i]!, b = p[i + 1]!, L = Math.hypot(b.x - a.x, b.z - a.z); return L > 1e-4 ? {x: (b.x - a.x) / L, z: (b.z - a.z) / L} : null }
+  for (let i = 0; i + 1 < p.length; i++) {
+    const d = way(i); if (!d) continue
+    const a = p[i]!, b = p[i + 1]!, nx = -d.z * w / 2, nz = d.x * w / 2, k = pos.length / 3
+    put(a.x + nx, a.z + nz); put(a.x - nx, a.z - nz); put(b.x + nx, b.z + nz); put(b.x - nx, b.z - nz)
+    idx.push(k, k + 2, k + 1, k + 1, k + 2, k + 3)
   }
-  for (let i = 0; i + 1 < p.length; i++) { const k = base + i * 2; idx.push(k, k + 2, k + 1, k + 1, k + 2, k + 3) }
-  // a round pad at every end and bend, so a turn or a T leaves no notch
-  for (const q of p) {
-    const c = pos.length / 3, n = 10
-    pos.push(q.x, y, q.z); uv.push(q.x / 8, q.z / 8)
-    for (let k = 0; k <= n; k++) { const t = k / n * Math.PI * 2; pos.push(q.x + Math.cos(t) * w / 2, y, q.z + Math.sin(t) * w / 2); uv.push((q.x + Math.cos(t) * w / 2) / 8, (q.z + Math.sin(t) * w / 2) / 8) }
+  const n = 16
+  p.forEach((q, i) => {
+    const a = i > 0 ? way(i - 1) : null, b = i + 1 < p.length ? way(i) : null
+    if (a && b && a.x * b.x + a.z * b.z > 0.9998) return // straight on: nothing to fill
+    const c = pos.length / 3; put(q.x, q.z)
+    for (let k = 0; k <= n; k++) { const t = k / n * Math.PI * 2; put(q.x + Math.cos(t) * w / 2, q.z + Math.sin(t) * w / 2) }
     for (let k = 0; k < n; k++) idx.push(c, c + 2 + k, c + 1 + k)
+  })
+}
+/** the kerb round the outside of every bend of a street, `step` metres apart: `every` lays the straights and leaves the corner open */
+export function bendKerb(p: readonly V[], off: number, step: number): {x: number; z: number; nx: number; nz: number}[] {
+  const out: {x: number; z: number; nx: number; nz: number}[] = []
+  for (let i = 1; i + 1 < p.length; i++) {
+    const a = p[i - 1]!, q = p[i]!, b = p[i + 1]!, t0 = Math.atan2(q.z - a.z, q.x - a.x), t1 = Math.atan2(b.z - q.z, b.x - q.x)
+    const turn = Math.atan2(Math.sin(t1 - t0), Math.cos(t1 - t0)); if (Math.abs(turn) * off < step * 0.3) continue
+    const n = Math.max(1, Math.round(Math.abs(turn) * off / step)), sd = turn > 0 ? -1 : 1
+    for (let k = 0; k < n; k++) { const t = t0 + turn * (k + 0.5) / n + sd * Math.PI / 2, nx = Math.cos(t), nz = Math.sin(t); out.push({x: q.x + nx * off, z: q.z + nz * off, nx, nz}) }
   }
+  return out
 }
 
 const geo = (pos: number[], uv: number[], idx: number[], col?: number[]) => {
@@ -469,6 +483,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
         const red = x.town === 'tlv' && kitHash(s.id * 7 + (sd > 0 ? 1 : 0)) % 5 === 0 && Math.floor((q.x + q.z) / 4) % 2 === 0
         stones.push({m: red ? 'k_kerbr' : 'k_kerb', x: q.x, y: 0, z: q.z, ry: q.ry + Math.PI / 2, sx: 1, sy: 1, wall: '#ffffff', paint: '#a8453a', wear: 0, u: 0, v: 0, lit: 0})
       }
+      for (const q of bendKerb(s.p, s.road / 2 + 0.07, 1.4)) if (segDist(near, q) <= 70 && !roadAt(d, q.x + q.nx * 0.35, q.z + q.nz * 0.35, 0)) stones.push({m: 'k_kerb', x: q.x, y: 0, z: q.z, ry: Math.atan2(-q.nz, q.nx) + Math.PI / 2, sx: 0.72, sy: 1, wall: '#ffffff', paint: '#a8453a', wear: 0, u: 0, v: 0, lit: 0})
     }
     cityKit.put(stones)
   }
