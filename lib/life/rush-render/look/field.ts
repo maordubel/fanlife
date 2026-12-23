@@ -2,6 +2,8 @@ import * as THREE from 'three'
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import {SHADOW_LAYER} from './kit'
+import {onPhone} from './diet'
+import {loadForDevice} from './packed'
 
 /**
  * LIFE · the street's detailed things (cars, bicycles, bins, benches), each drawn at the detail its own distance earns.
@@ -23,7 +25,7 @@ let LOADER: GLTFLoader | null = null
 const loader = () => (LOADER ??= new GLTFLoader().setMeshoptDecoder(MeshoptDecoder))
 export type Raw = {lods: THREE.BufferGeometry[]; source: THREE.MeshStandardMaterial | null}
 const CACHE = new Map<string, Promise<Raw | null>>()
-type Load = (path: string, px?: number) => Promise<Raw | null>
+type Load = (path: string, phone?: boolean) => Promise<Raw | null>
 let LOAD: Load = fetchModel
 /** test seam: a harness hands in its own loader (null puts the real one back) */
 export function setModelLoader(l: Load | null) { CACHE.clear(); LOAD = l ?? fetchModel }
@@ -40,34 +42,30 @@ function plain(m: THREE.Mesh): THREE.BufferGeometry {
   g.setIndex(m.geometry.index ? m.geometry.index.clone() : null); m.updateMatrixWorld(true); g.applyMatrix4(m.matrixWorld)
   return g
 }
-/** a phone's map: 1024 px in the file, drawn down once so that three maps of a car do not cost 16 MB of its memory each */
-async function smaller(t: THREE.Texture | null, px: number): Promise<void> {
-  const im = t?.image as (CanvasImageSource & {width: number; height: number; close?: () => void}) | undefined
-  if (!t || !im || im.width <= px) return
-  // (as is: the second paint's share is in the alpha, so nothing may be multiplied by it on the way)
-  const small = await createImageBitmap(im as ImageBitmap, {resizeWidth: px, resizeHeight: Math.round(im.height * px / im.width), resizeQuality: 'high', premultiplyAlpha: 'none', colorSpaceConversion: 'none'}).catch(() => null)
-  if (!small) return
-  const flip = t.flipY; im.close?.(); t.image = small; t.source = new THREE.Source(small); t.flipY = flip; t.needsUpdate = true
-}
-async function fetchModel(path: string, px?: number): Promise<Raw | null> {
+/**
+ * The file a device is given. A phone has its own (`<id>-m.glb`: the same shape, its three maps at 512 px, made by
+ * scripts/life/studio/phone-pictures.mjs). It used to unpack the desk's 1024 px maps, 12.6 MB a model and thirty models
+ * at once, and to keep a second drawing of each that a browser can never give back (owner's report, 23.12.2026: the street
+ * was closed two seconds after it opened). By the device, never by the picture chosen on it: a desk keeps its own files.
+ */
+export const modelFile = (path: string, phone: boolean): string => `/life/studio/${path}${phone ? '-m' : ''}.glb`
+async function fetchModel(path: string, phone = false): Promise<Raw | null> {
   if (typeof window === 'undefined') return null
   try {
-    const [a, b] = await Promise.all([loader().loadAsync(`/life/studio/${path}.glb`), loader().loadAsync(`/life/studio/${path}-lod1.glb`).catch(() => null)])
+    const [a, b] = await Promise.all([loadForDevice(loader(), modelFile(path, false), phone), loader().loadAsync(`/life/studio/${path}-lod1.glb`).catch(() => null)])
     const meshes: THREE.Mesh[] = []
     for (const g of [a, b]) { g?.scene.updateMatrixWorld(true); g?.scene.traverse(o => { if ((o as THREE.Mesh).isMesh) meshes.push(o as THREE.Mesh) }) }
     if (!meshes.length) return null
     const lods = meshes.map(plain).sort((p, q) => count(q) - count(p))
     const source = meshes[0]!.material as THREE.MeshStandardMaterial
-    // the colour keeps what is asked for, the relief and the orm half of a car's
-    if (px) await Promise.all([smaller(source.map, px), smaller(source.normalMap, 512), smaller(source.roughnessMap, 512)])
     return {lods, source}
   } catch { return null }
 }
-/** one download a model for the whole visit; never rejects */
-export function loadModel(path: string, px?: number): Promise<Raw | null> {
+/** one download a model for the whole visit (the device does not change in it); never rejects */
+export function loadModel(path: string, phone = onPhone()): Promise<Raw | null> {
   let p = CACHE.get(path); if (p) return p
   // a dropped file is asked for once more, and one that never came is forgotten: the next ask fetches again
-  p = LOAD(path, px).catch(() => null).then(r => r || typeof window === 'undefined' ? r : new Promise<void>(d => setTimeout(d, 1500)).then(() => LOAD(path, px).catch(() => null)))
+  p = LOAD(path, phone).catch(() => null).then(r => r || typeof window === 'undefined' ? r : new Promise<void>(d => setTimeout(d, 1500)).then(() => LOAD(path, phone).catch(() => null)))
   const q = p; CACHE.set(path, q); void q.then(r => { if (!r && CACHE.get(path) === q) CACHE.delete(path) }); return q
 }
 const count = (g: THREE.BufferGeometry) => (g.index ? g.index.count : g.getAttribute('position').count) / 3

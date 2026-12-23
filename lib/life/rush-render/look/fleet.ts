@@ -62,7 +62,7 @@ export function createFleet(o: {parent: THREE.Object3D; plates?: boolean; gone?:
   o.parent.add(field.group)
   let ready = false
   const all = Promise.all(mix.map(async c => {
-    const raw = await loadModel('vehicles/' + c.id, o.lite ? 1024 : undefined); if (!raw || o.gone?.()) return false
+    const raw = await loadModel('vehicles/' + c.id); if (!raw || o.gone?.()) return false
     field.add(modelOf(c.id, raw, keep(studioMaterial(raw.source, {second: lens})))); return true
   })).then(l => { ready = l.length > 0 && l.every(Boolean); return ready })
   const paint = (hex: string) => new THREE.Color(o.banned(hex) ? '#8a8f99' : hex)
@@ -91,7 +91,7 @@ export function createFleet(o: {parent: THREE.Object3D; plates?: boolean; gone?:
     async guard(kind, places, colour, when, replaces) {
       if (!places.length || !STUDIO[kind]) return
       await all // its kind may already be in with the street's mix
-      if (!field.has(kind)) { const raw = await loadModel('vehicles/' + kind, o.lite ? 1024 : undefined); if (!raw || o.gone?.()) return
+      if (!field.has(kind)) { const raw = await loadModel('vehicles/' + kind); if (!raw || o.gone?.()) return
         field.add(modelOf(kind, raw, keep(studioMaterial(raw.source, {second: lens})))) }
       field.put(places.map(p => ({kind, x: p.x, z: p.z, ry: p.ry, colour: paint(colour), when})))
       for (const r of replaces) r.removeFromParent()
@@ -99,7 +99,7 @@ export function createFleet(o: {parent: THREE.Object3D; plates?: boolean; gone?:
     bus(b, arrived) {
       const m = busOf(o.year); if (!m) return () => {}
       const it: Item = {kind: m.id, x: 0, z: 0, ry: 0, off: true, colour: new THREE.Color(b.body)}; let real = false
-      void loadModel('vehicles/' + m.id, o.lite ? 1024 : undefined).then(raw => { if (!raw || o.gone?.()) return
+      void loadModel('vehicles/' + m.id).then(raw => { if (!raw || o.gone?.()) return
         field.add({...modelOf(m.id, raw, keep(studioMaterial(raw.source, {second: b.stripe}))), far: 1.6}); field.moving.push(it); real = true; arrived() })
       return (x, z, ry) => { it.x = x; it.z = z; it.ry = ry; it.off = !real }
     },

@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js'
+import {loadForDevice} from './packed'
 
 /**
  * The rooms' and the streets' real things: CC0 pieces from Poly Haven, rebuilt for a phone by `scripts/life/props/build.mjs`
@@ -62,7 +63,7 @@ export function setPropLoader(l: ((id: PropId) => Promise<THREE.Object3D | null>
 let LOAD: (id: PropId) => Promise<THREE.Object3D | null> = fetchPiece
 function fetchPiece(id: PropId): Promise<THREE.Object3D | null> {
   if (typeof window === 'undefined') return Promise.resolve(null)
-  return loader().loadAsync(ROOT + id + '.glb').then(g => {
+  return loadForDevice(loader(), ROOT + id + '.glb').then(g => {
     // a piece's pivot is the middle of its floor print, so `y` is the floor it stands on
     const box = new THREE.Box3().setFromObject(g.scene), c = box.getCenter(new THREE.Vector3())
     const pivot = new THREE.Group(); g.scene.position.set(-c.x, -box.min.y, -c.z); pivot.add(g.scene)

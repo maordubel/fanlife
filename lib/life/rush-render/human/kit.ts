@@ -8,6 +8,8 @@ import * as THREE from 'three'
 import {batyaCurls} from './batyaCurls'
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js'
+import {markRelief} from '../look/diet'
+import {loadForDevice} from '../look/packed'
 import {EYE_LIFT, lift, shadeSkin, TEETH_LIFT} from './skin'
 
 export const CAST = ['boy', 'girl', 'teen', 'father', 'father_heavy', 'mother', 'mother_heavy', 'grandfather', 'grandmother'] as const
@@ -182,6 +184,7 @@ function dress(scene: THREE.Object3D, hi = false): void {
     for (const mat of mats as THREE.MeshStandardMaterial[]) {
       if (seen.has(mat)) continue
       seen.add(mat)
+      markRelief(mat)
       const n = mat.name
       // skin is lit, never lighting (human/skin.ts): no self-glow, a warm wrap at the terminator instead
       // the high tier's skin carries its own roughness, occlusion and thickness (hi_tier.py): keep them, and let light pass
@@ -234,7 +237,8 @@ function loadBody(id: CastId | LookAsset, lod: boolean, look?: LookRow, hi = fal
   if (!p) {
     const url = tried(ASSET_BASE + `cast/${id}${lod ? '-lod1' : hi ? '-hi' : ''}.glb`)
     // one retry: a dropped connection on a phone is not a failed kit
-    p = Promise.all([loader().loadAsync(url).catch(() => loader().loadAsync(url)), loadClips(), manifest()]).then(([g, cs, m]) => {
+    // a phone reads its own copy, the same body with its pictures packed for the card; the desk's file if that one fails
+    p = Promise.all([loadForDevice(loader(), url).catch(() => loader().loadAsync(url)), loadClips(), manifest()]).then(([g, cs, m]) => {
       const row = m.assets.find(a => a.id === id) ?? (look ? m.assets.find(a => a.id === (look.role === 'father' ? 'father' : look.age < 13 ? 'boy' : look.age < 19 ? 'teen' : look.role === 'mother' ? 'mother' : 'father')) : undefined)
       const hip = row?.hipHeight ?? 0.95, height = row?.height ?? 1.75, k = hip / cs.hip
       if (!lod && id === 'look-friend') mendFriend(g.scene)

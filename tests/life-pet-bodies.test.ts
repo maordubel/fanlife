@@ -24,7 +24,7 @@ afterEach(() => setPetLoader(null))
 
 describe('the family’s dog and cat, the files', () => {
   it('are the four the game asks for, as the manifest says, light enough for a phone', () => {
-    expect(readdirSync(DIR).filter(f => f.endsWith('.glb')).sort()).toEqual(PET_FILES.map(f => f + '.glb').sort())
+    expect(readdirSync(DIR).filter(f => f.endsWith('.glb')).sort()).toEqual(PET_FILES.flatMap(f => [f + '.glb', f + '-m.glb']).sort())
     for (const f of files) {
       const b = readFileSync(DIR + f.file); expect(createHash('sha256').update(b).digest('hex'), f.file).toBe(f.sha256)
       const far = f.file.includes('-lod1'), full = files.find(o => o.id === f.id && !o.file.includes('-lod1'))!

@@ -2,6 +2,8 @@ import * as THREE from 'three'
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 import {BAY, STOREY, baysOf, coatAge, coatOf, fitsKit, frontPieces, roofPieces, sheetOf, storeysOf, type FrontTown, type FrontWall, type Put} from './cityFronts'
 import {SHADOW_LAYER} from './kit'
+import {onPhone} from './diet'
+import {packedPicture} from './packed'
 
 /**
  * LIFE · the city kit, drawn (owner, 22.12.2026: "depth in the city and beautiful, inviting, truly three-dimensional building
@@ -142,7 +144,7 @@ function leafShader(m: THREE.MeshStandardMaterial) {
 }
 
 /* ───────────── the pieces, fetched once a visit ───────────── */
-type Pack = {info: Info; level(name: string, l: 0 | 1, flip: boolean): Level; tex: Record<string, THREE.Texture>; leaf: THREE.Texture; leafN: THREE.Texture}
+type Pack = {info: Info; level(name: string, l: 0 | 1, flip: boolean): Level; tex: Record<string, THREE.Texture>; leaf: THREE.Texture}
 const PACKS = new Map<boolean, Promise<Pack | null>>()
 export type PackLoader = (lite: boolean) => Promise<Pack | null>
 let LOAD: PackLoader = fetchPack
@@ -152,29 +154,43 @@ export function setCityPack(l: PackLoader | null) { PACKS.clear(); LOAD = l ?? f
 const loadPack = (lite: boolean) => { let p = PACKS.get(lite); if (!p) { p = LOAD(lite).catch(() => null); const q = p; PACKS.set(lite, q); void q.then(r => { if (!r && PACKS.get(lite) === q) PACKS.delete(lite) }) } return p }
 
 /** a picture for the ground from the same set: `pave` (4 m) or `road` (8 m) */
-export function cityGround(m: THREE.MeshStandardMaterial, name: 'pave' | 'road', o: {lite: boolean; /** metres one step of the mesh's uv covers */ unit: number; tint?: string; keep: <T extends {dispose(): void}>(v: T) => T}) {
+export function cityGround(m: THREE.MeshStandardMaterial, name: 'pave' | 'road', o: {lite: boolean; /** metres one step of the mesh's uv covers */ unit: number; /** or how often the picture repeats over the whole piece */ times?: [number, number]; tint?: string; keep: <T extends {dispose(): void}>(v: T) => T}) {
   const metres = name === 'pave' ? 4 : 8, tl = new THREE.TextureLoader()
-  const t = (k: string, srgb: boolean) => { const x = o.keep(tl.load(`${DIR}${name}-${k}-${o.lite ? 'm' : 'd'}.webp`)); x.wrapS = x.wrapT = THREE.RepeatWrapping; x.anisotropy = 8; x.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; x.repeat.setScalar(o.unit / metres); return x }
-  m.map = t('col', true); m.normalMap = t('nr', false); m.normalScale.setScalar(0.8); m.roughnessMap = null; m.color.set(o.tint ?? '#ffffff'); if (name === 'road') m.color.multiplyScalar(o.lite ? 1.4 : 1.55); else { m.color.r *= 2.35; m.color.g *= 2.45; m.color.b *= 2.65 } /* the baked tiles are wet-dark: the street's are pale concrete */ m.userData.cityGround = true
+  const t = (k: string, srgb: boolean) => { const x = o.keep(tl.load(`${DIR}${name}-${k}-${o.lite ? 'm' : 'd'}.webp`)); x.wrapS = x.wrapT = THREE.RepeatWrapping; x.anisotropy = 8; x.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; x.repeat.set(...(o.times ?? [o.unit / metres, o.unit / metres])); return x }
+  /* the baked tiles are wet-dark: the street's are pale concrete (its tint comes with its picture, never before it) */
+  const to = new THREE.Color(o.tint ?? '#ffffff'), was = m.color.clone(); if (name === 'road') to.multiplyScalar(o.lite ? 1.4 : 1.55); else { to.r *= 2.35; to.g *= 2.45; to.b *= 2.65 }
+  // the hour of the day (look/daylight.ts) paints the ground over its first colour, and may have done so before the picture
+  // came: the new colour is left where it reads it, and what it has painted until now is turned by the same measure
+  const pale = () => { m.color.r *= to.r / Math.max(1e-4, was.r); m.color.g *= to.g / Math.max(1e-4, was.g); m.color.b *= to.b / Math.max(1e-4, was.b); m.userData.groundCol = to }
+  if (onPhone()) {
+    // a phone's are packed for its card (look/packed.ts): they join the ground when they are there, and it is plain until then
+    const put = (k: 'map' | 'normalMap', n: string, srgb: boolean) => void packedPicture(`${DIR}${name}-${n}.ktx2`).then(x => { o.keep(x); x.wrapS = x.wrapT = THREE.RepeatWrapping; x.anisotropy = 8; x.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; x.repeat.set(...(o.times ?? [o.unit / metres, o.unit / metres])); m[k] = x; if (srgb) pale(); m.needsUpdate = true }, () => { if (typeof document === 'undefined') return; m[k] = t(n, srgb); if (srgb) pale(); m.needsUpdate = true })
+    put('map', 'col', true); put('normalMap', 'nr', false)
+  } else { m.map = t('col', true); m.normalMap = t('nr', false); m.color.copy(to) }
+  m.normalScale.setScalar(0.8); m.roughnessMap = null; m.userData.cityGround = true
   // the same four metres never look the same twice: a slow stain over the paving, read from the picture's own small sizes
   m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
-    { float a = texture2D(map, vMapUv * .093 + .31, 4.).g, b = texture2D(map, vMapUv * .031 + .17, 5.).g, k = (a + b) * ${name === 'pave' ? '2.35' : '9.5'}; diffuseColor.rgb *= clamp(k * k, .62, 1.4); }`) }
+    #ifdef USE_MAP
+    { float a = texture2D(map, vMapUv * .093 + .31, 4.).g, b = texture2D(map, vMapUv * .031 + .17, 5.).g, k = (a + b) * ${name === 'pave' ? '2.35' : '9.5'}; diffuseColor.rgb *= clamp(k * k, .62, 1.4); }
+    #endif`) }
   m.customProgramCacheKey = () => 'life-city-ground-' + name; m.needsUpdate = true
 }
 
 async function fetchPack(lite: boolean): Promise<Pack | null> {
   if (typeof window === 'undefined') return null
   const tl = new THREE.TextureLoader(), T = lite ? 'm' : 'd'
-  const tex = (n: string, srgb: boolean, repeat: boolean) => tl.loadAsync(`${DIR}${n}.webp`).then(t => { t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.wrapS = t.wrapT = repeat ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping; t.anisotropy = lite ? 4 : 8; return t })
-  const names = [['kWallA', `wall-a-col-${T}`, true, true], ['kWallAn', `wall-a-nr-${T}`, false, true], ['kWallB', `wall-b-col-${T}`, true, true], ['kWallBn', `wall-b-nr-${T}`, false, true], ['kTrim', `trim-col-${T}`, true, false], ['kTrimN', `trim-nr-${T}`, false, false], ['kAo', 'kit-ao', false, false], ['kFar', 'far-col', true, false], ['kMask', 'far-mask', false, false], ['leaf', `leaf-col-${T}`, true, false], ['leafN', `leaf-nr-${T}`, false, false]] as const
+// a phone reads the walls and the leaves packed for its card, at the desk's own sharpness (scripts/life/studio/phone-pictures.mjs)
+  const phone = onPhone()
+  const tex = (n: string, srgb: boolean, repeat: boolean) => (phone && /-[md]$/.test(n) ? packedPicture(`${DIR}${n.replace(/-[md]$/, '')}.ktx2`).catch(() => tl.loadAsync(`${DIR}${n}.webp`)) : tl.loadAsync(`${DIR}${n}.webp`)).then(t => { t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.wrapS = t.wrapT = repeat ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping; t.anisotropy = lite ? 4 : 8; return t })
+  const names = [['kWallA', `wall-a-col-${T}`, true, true], ['kWallAn', `wall-a-nr-${T}`, false, true], ['kWallB', `wall-b-col-${T}`, true, true], ['kWallBn', `wall-b-nr-${T}`, false, true], ['kTrim', `trim-col-${T}`, true, false], ['kTrimN', `trim-nr-${T}`, false, false], ['kAo', 'kit-ao', false, false], ['kFar', 'far-col', true, false], ['kMask', 'far-mask', false, false], ['leaf', `leaf-col-${T}`, true, false]] as const
   const [g, info, ...ts] = await Promise.all([new GLTFLoader().loadAsync(`${DIR}kit.glb`), fetch(`${DIR}kit.json`).then(r => r.json() as Promise<Info>), ...names.map(n => tex(n[1], n[2], n[3]))])
   const geo = new Map<string, THREE.BufferGeometry>()
   g.scene.updateMatrixWorld(true)
   g.scene.traverse(o => { const m = o as THREE.Mesh; if (m.isMesh) geo.set((m.userData.name as string | undefined) ?? m.name, unpack(m)) })
   const all = Object.fromEntries(names.map((n, i) => [n[0], ts[i]!])) as Record<string, THREE.Texture>, flips = new Map<string, THREE.BufferGeometry | undefined>()
   const get = (key: string, flip: boolean) => { const a = geo.get(key) ?? geo.get(key.replaceAll('.', '')); if (!flip || !a) return a; let b = flips.get(key); if (!b) { b = mirrored(a); flips.set(key, b) } return b }
-  const {leaf, leafN, ...rest} = all
-  return {info, level: (n, l, flip) => ({kit: get(`${n}.${l}.kit`, flip), leaf: get(`${n}.${l}.leaf`, flip)}), tex: rest, leaf: leaf!, leafN: leafN!}
+  const {leaf, ...rest} = all
+  return {info, level: (n, l, flip) => ({kit: get(`${n}.${l}.kit`, flip), leaf: get(`${n}.${l}.leaf`, flip)}), tex: rest, leaf: leaf!}
 }
 /** the file's short numbers as metres */
 function unpack(m: THREE.Mesh): THREE.BufferGeometry {
@@ -202,7 +218,7 @@ class Run {
     const m = new THREE.InstancedMesh(g, this.mat, cap); m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.frustumCulled = false; m.castShadow = false; m.receiveShadow = true; m.name = this.name; m.count = 0; m.visible = false; this.parent.add(m); return m
   }
   add(m: Float32Array, wall: Float32Array, paint: Float32Array, u: number, v: number) {
-    if (this.n === this.cap) { const was = this.mesh; this.cap *= 2; this.mesh = this.make(this.cap); (this.mesh.instanceMatrix.array as Float32Array).set(was.instanceMatrix.array as Float32Array); if (this.rich) for (const k of ['iWall', 'iPaint', 'iUv']) (this.mesh.geometry.getAttribute(k).array as Float32Array).set(was.geometry.getAttribute(k).array as Float32Array); this.parent.remove(was); was.dispose() }
+    if (this.n === this.cap) { const was = this.mesh; this.cap *= 2; this.mesh = this.make(this.cap); (this.mesh.instanceMatrix.array as Float32Array).set(was.instanceMatrix.array as Float32Array); if (this.rich) for (const k of ['iWall', 'iPaint', 'iUv']) (this.mesh.geometry.getAttribute(k).array as Float32Array).set(was.geometry.getAttribute(k).array as Float32Array); this.parent.remove(was); was.dispose(); was.geometry.dispose() }
     const i = this.n++; (this.mesh.instanceMatrix.array as Float32Array).set(m, i * 16)
     if (this.rich) { const g = this.mesh.geometry; (g.getAttribute('iWall').array as Float32Array).set(wall, i * 4); (g.getAttribute('iPaint').array as Float32Array).set(paint, i * 4); const uv = g.getAttribute('iUv').array as Float32Array; uv[i * 2] = u; uv[i * 2 + 1] = v }
   }

@@ -76,7 +76,7 @@ export function faults(rel, m) {
 export function audit(root = ROOT) {
   const out = {}
   for (const e of fs.readdirSync(root, { recursive: true })) {
-    const rel = String(e).split(path.sep).join('/'); if (!rel.endsWith('.glb') || /-lod\d\.glb$/.test(rel)) continue
+    const rel = String(e).split(path.sep).join('/'); if (!rel.endsWith('.glb') || /-(?:lod\d|m)\.glb$/.test(rel)) continue // (lighter shapes, and the phone's copies)
     const f = faults(rel, measure(path.join(root, rel))); if (f.length) out[rel] = f
   }
   return out
