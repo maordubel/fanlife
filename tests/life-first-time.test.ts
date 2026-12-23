@@ -55,4 +55,13 @@ describe('the first time at the ground', () => {
     for (const {t, f} of frames) for (const n of [f.cam.x, f.cam.y, f.cam.z, f.cam.lx, f.cam.ly, f.cam.lz, f.cam.fov, f.hero.x, f.hero.z]) expect(Number.isFinite(n), `${t}`).toBe(true)
     expect(len).toBeGreaterThan(35); expect(len).toBeLessThan(48)
   })
+  it('keeps the first line for the picture, not for the wait, and the pitch for his father to show', () => {
+    expect(film.shots[0]!.fx?.say).toBeUndefined()
+    expect(film.shots[0]!.marks?.[0]).toMatchObject({say: 'story.narr.first-time.1'})
+    // what he sees first is two men's backs, near enough to fill a phone
+    const f = filmFrame('first-time', 4, world(), -1)
+    const near = f.cast.filter(c => c.who.startsWith('x-')).map(c => Math.hypot(c.x - f.cam.x, c.z - f.cam.z))
+    expect(near).toHaveLength(2)
+    for (const d of near) expect(d).toBeLessThan(1.1)
+  })
 })

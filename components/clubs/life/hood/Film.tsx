@@ -45,7 +45,7 @@ export function Film({w, glass, shirt, scarf = null, still = false, crest, night
       {narr && <p className={css.lgNarr} data-life="hood-narr" data-key={narrKey ?? undefined} aria-live="polite">{narr}</p>}
       {glass.caption && <p key={`c${glass.shot}`} className={css.lgFilmLine} aria-live="polite">{w(glass.caption)}</p>}
       {glass.prompt && <p key={`p${glass.shot}`} className={css.lgFilmLine} data-prompt="true" role="status" data-life="hood-film-prompt">{w(glass.prompt)}</p>}
-      {glass.touch && <button type="button" className={css.lgFilmTouch} data-life="hood-film-touch" aria-label={glass.prompt ? w(glass.prompt) : undefined} onPointerDown={onTouch} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') onTouch?.() }}><i aria-hidden="true" /></button>}
+      {glass.touch && <button type="button" className={css.lgFilmTouch} data-life="hood-film-touch" aria-label={glass.prompt ? w(glass.prompt) : undefined} onPointerDown={onTouch} onClick={e => { /* a key or a screen reader; a finger was heard as it came down */ if (e.detail === 0) onTouch?.() }}><i aria-hidden="true" /></button>}
       <button type="button" className={css.lgFilmSkip + ' min-h-tap'} onClick={onSkip}>{w(still ? 'hood.film.go' : 'hood.film.skip')}</button>
     </div>
   )

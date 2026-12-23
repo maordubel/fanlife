@@ -439,6 +439,8 @@ export class LifeSound implements VoiceOut {
     if (!c || !this.on) return
     if (track && this.missing.has(track)) track = null
     const cur = this.live
+    // (a film left while his palms were on his ears: the score is whole again the moment anybody else asks for it)
+    if (cur?.low && this.ctx && !this.filming) cur.low.frequency.setTargetAtTime(20000, this.ctx.currentTime, 0.08)
     if (cur && cur.track === track) {
       if (level <= 0.001) { if (!cur.el.paused && cur.stopAt === 0) { this.ramp(cur, 0, fade); const at = cur.stopAt = performance.now() + fade * 1000 + 200; window.setTimeout(() => { if (cur.stopAt === at) { cur.el.pause(); cur.stopAt = 0 } }, fade * 1000 + 220) } return }
       cur.stopAt = 0
@@ -450,6 +452,7 @@ export class LifeSound implements VoiceOut {
     const d = this.deck()
     if (!d) return
     d.stopAt = 0
+    if (d.low && this.ctx) { d.low.frequency.cancelScheduledValues(this.ctx.currentTime); d.low.frequency.setValueAtTime(20000, this.ctx.currentTime) }
     if (d.track !== track) { d.track = track; d.el.preload = 'auto'; d.el.src = `/life/music/${track}.${this.musicExt()}` }
     const pos = resumeAt(this.mem, track, performance.now() / 1000)
     const start = () => { try { if (pos > 0 && Math.abs(d.el.currentTime - pos) > 0.5) d.el.currentTime = pos } catch { /* not seekable yet */ } }
@@ -463,13 +466,15 @@ export class LifeSound implements VoiceOut {
    *  music's own clock (null: not sounding, the film keeps its own time). Called every frame; it fades like any other
    *  track once the director has the score back. */
   private askedAt = 0
+  private filming = false
+  private score(track: MusicTrack, level: number) { this.filming = true; this.music(track, level, 0.15); this.filming = false }
   filmMusic(track: MusicTrack, from: number, level: number, t: number, /** 0 is heard through two palms, 1 is all of it */ open = 1): number | null {
     if (!this.ctx || !this.on || level <= 0.001 || this.missing.has(track)) return null
     const fresh = this.live?.track !== track
-    if (fresh) { this.mem = left(this.mem, track, performance.now() / 1000, from + t); this.music(track, level, 0.15) }
+    if (fresh) { this.mem = left(this.mem, track, performance.now() / 1000, from + t); this.score(track, level) }
     const d = this.live
     if (!d || d.track !== track) return null
-    if (d.stopAt) this.music(track, level, 0.15)
+    if (d.stopAt) this.score(track, level)
     else if (Math.abs((d.want ?? level) - level) > 0.02) this.ramp(d, level, 0.2)
     d.want = level
     if (d.low && this.ctx) d.low.frequency.setTargetAtTime(open >= 1 ? 20000 : 320 * Math.pow(20, open), this.ctx.currentTime, 0.08)

@@ -637,6 +637,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     }, delay)
   }, [club.id])
   const persist = useCallback((now = false) => {
+    // the opening stands him inside the ground: the life was written down where he wakes, before it, and stays so until it ends
+    if (filmRef.current?.id === 'first-time' && !filmRef.current.reveal) return true
     const run = runRef.current!
     const p = playRef.current
     const Lp = liveM.current, lstate = Lp ? {...p.state, flags: {...p.state.flags, [liveFlag(Lp.key)]: liveKeep(Lp)}} : p.state
@@ -1216,7 +1218,10 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   /** the player's touch inside a film (firstTime.ts → TOUCHES): kept by its shot, in seconds into it */
   const touchFilm = useCallback(() => { const fm = filmRef.current; if (!fm || fm.reveal || fm.id !== 'first-time' || !TOUCHES[fm.shot]) return
     const kept = (fm.world.touched ??= {}), l = (kept[fm.shot] ??= []); if (l.length >= TOUCHES[fm.shot]!.self.length) return
-    l.push(fm.t - filmShotAt(fm.id, fm.shot)); soundRef.current?.play('tick')
+    const t = fm.t - filmShotAt(fm.id, fm.shot), self = TOUCHES[fm.shot]!.self
+    // a hand that already came away by itself is not his to take: this touch is the next one's
+    while (l.length < self.length - 1 && self[l.length]! <= t) l.push(self[l.length]!)
+    l.push(t); soundRef.current?.play('tick')
     if (l.length >= TOUCHES[fm.shot]!.self.length) setGlass(g => (g ? {...g, prompt: null, touch: false} : g)) }, [])
   const endFilm = useCallback(() => {
     // (the still card of reduced motion has no film behind it: it is left by the screen it is on)
@@ -2507,7 +2512,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         if (tick % 2 === 0) { if (sim.stagger <= 0) knockOf.current = 0; else if (sim.stagger > knockOf.current) knockOf.current = sim.stagger; paintActions(hud.acts.current, {stamina: sim.stamina, stagger: sim.stagger, staggerOf: knockOf.current, sprinting: sim.sprinting, near: nearNow.current, eyes: camRef.current === 'eyes'}, (id, st) => w(touchRef.current ? 'hud.act.label.touch' : 'hud.act.label', {act: w(`hud.act.${id}`), state: w(`hud.state.${st}`), key: id === 'sprint' ? 'Shift' : id === 'cam' ? 'V' : id === 'talk' ? 'E' : id === 'map' ? 'M' : 'B'})) }
       }
       const live = playing || isCrane(scr) || scr === 'dialogue' || scr === 'film' || floorMoves(scr, floorBusy.current)
-      const narrate = (nk: string) => { const tx = storyWord(nk as never, {}); setNarr({key: nk, text: tx}); /* a line stays for as long as it is said, then the picture is left alone */ window.setTimeout(() => setNarr(n => n?.key === nk ? null : n), (1.6 + tx.split(/\s+/).length * 0.42) * 1000); voiceSay.current('narrator', nk, tx) }
+      const narrate = (nk: string) => { const tx = storyWord(nk as never, {}); setNarr({key: nk, text: tx}); /* a line stays for as long as it is said, then the picture is left alone */ window.setTimeout(() => setNarr(n => n?.key === nk ? null : n), (1.6 + tx.split(/\s+/).length * 0.42) * 1000); voiceSay.current(nk.endsWith('.dad') ? 'dad' : 'narrator', nk, tx) }
       // a film moment: the seconds are counted here, the frame is the stage's, the glass hears only of a new shot
       const fm = scr === 'film' ? filmRef.current : null
       if (scr === 'film' && cineRef.current) return

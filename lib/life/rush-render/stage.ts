@@ -1004,7 +1004,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     if (old) { filmSet = new THREE.Group(); const part = (w: number, h: number, d: number, c: string, x: number, y: number, z: number) => { const m = new THREE.Mesh(box, keep(std(c, {roughness: 0.55}))); m.scale.set(w, h, d); m.position.set(x, y, z); filmSet!.add(m) }
       part(0.05, 0.11, 0.17, '#5b3b2b', 0, 0, 0); part(0.006, 0.07, 0.08, '#b9b4a8', -0.027, 0.004, -0.03); part(0.006, 0.05, 0.05, '#d8d2c4', -0.027, 0.012, 0.045); part(0.004, 0.24, 0.004, '#a9a9a6', 0, 0.17, 0.075); scene.add(filmSet) }
     return f }
-  let filmSet: THREE.Group | null = null
+  let filmSet: THREE.Group | null = null, plainOut = false
   /** the air of the steps in a film (firstTime.ts): cigarette smoke hanging in the light, and the shells of sunflower seeds coming down */
   let filmAir: {root: THREE.Group; smoke: THREE.Sprite[]; shells: THREE.InstancedMesh} | null = null
   const SHELLS = 34
@@ -1990,7 +1990,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     if (!film && terraceHide) terraceHide = null
     if (film?.air) tickAir(film.air, film.cam, film.sec ?? 0); else if (filmAir) filmAir.root.visible = false
     // only real people in this film's ground: the plain shapes that wait for their bodies are out of it, and everybody is once the steps are empty
-    { const real = film?.id === 'first-time'; for (const m of [...crowd, ...(plainFar ? [plainFar.mesh] : [])]) m.visible = !real
+    { const real = film?.id === 'first-time'; if (real !== plainOut) { plainOut = real; for (const m of crowd) m.visible = !real; if (plainFar) plainFar.mesh.visible = !real }
       if (real) { for (const f of Object.values(extras)) if (f && (film!.empty || !isSkinned(f))) f.visible = false
         // the two of the crowd it brings near are dressed while it opens
         if (troupe) for (const who of FIRST_TIME_CAST) if (!filmExtras.has(who)) { const f = extraFig(who === 'x-old'); f.visible = false; scene.add(f); filmExtras.set(who, f); named.set(who, f) }
@@ -2037,7 +2037,9 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
           // nobody's head between the lens and whoever it is on
           return folk.some(a => { const dx = a.x - eye.x, dz = a.z - eye.z, L = dx * dx + dz * dz || 1, k = Math.max(0, Math.min(1, ((s.x - eye.x) * dx + (s.z - eye.z) * dz) / L)), d = Math.hypot(eye.x + dx * k - s.x, eye.z + dz * k - s.z)
             return d < 0.6 && s.y + 1.95 > film.cam.y + (film.cam.ly - film.cam.y) * k })
-        }} }
+        }}
+        // the people were placed above, for the shot before: once more for the first picture of this one
+        cam.position.set(film.cam.x, film.cam.y, film.cam.z); standDress?.update(t, roarK, cam.position.z, {x: sim.x, y: hero.position.y, z: sim.z}, null, cam.position.x) }
       act(hero, film.hero, true); hero.visible = true
       // the scarf goes on IN the film of it: not there, and then there
       // (a film that does not say is played as the life has it: no scarf on him before the chapter that gives it, reveal.ts)
