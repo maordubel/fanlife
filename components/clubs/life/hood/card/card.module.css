@@ -134,6 +134,8 @@
 .plate { position: absolute; inset: 0; overflow: hidden; }
 .plate img { inline-size: 100%; block-size: 100%; object-fit: cover; display: block; animation: cardKen 14s ease-out both; }
 .flood { position: absolute; inset: 0; background: radial-gradient(90% 55% at 70% -5%, color-mix(in srgb, var(--life-scene-floodlight) 30%, transparent), transparent 60%), linear-gradient(to top, var(--lg-navy) 0%, color-mix(in srgb, var(--lg-navy) 70%, transparent) 38%, transparent 75%); animation: cardFade 900ms both; }
+/* on a short glass (the keyboard is up, a phone on its side) the words reach the top, where the picture is bright */
+@media (max-height: 560px) { .flood { background: linear-gradient(to top, var(--lg-navy) 0%, color-mix(in srgb, var(--lg-navy) 74%, transparent) 60%); } }
 .wrap[data-kind='chapter'] .paper { inline-size: min(100%, 34rem); background: none; box-shadow: none; color: var(--lg-cream); padding: 0 6px; gap: 14px; animation: cardChapter 760ms var(--e-out) both; }
 .wrap[data-kind='chapter'] .knit { position: relative; inset: auto; inline-size: 96px; block-size: 10px; border-radius: 2px; order: -1; }
 .wrap[data-kind='chapter'] .grain { display: none; }
@@ -169,7 +171,7 @@
 .toast[data-tone='note'] > i { background: var(--lg-cream); color: var(--lg-navy); }
 .toast svg, .place svg { inline-size: 17px; block-size: 17px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .place { padding: 8px 18px 8px 12px; border-radius: 14px; }
-.place svg { color: var(--lg-accent); inline-size: 20px; block-size: 20px; }
+.place svg { color: var(--lg-club-ink, var(--lg-cream)); inline-size: 20px; block-size: 20px; }
 .place span { display: grid; }
 .place small { font-size: .8125rem; letter-spacing: .04em; text-transform: uppercase; color: color-mix(in srgb, var(--lg-cream) 80%, transparent); }
 .place b { font-family: var(--lg-head); font-weight: 500; font-size: 1.25rem; letter-spacing: .04em; text-transform: uppercase; line-height: 1.05; }
@@ -283,12 +285,15 @@
 /* the banner as a stroke of LIFE's brush (owner, 18.12.2026 sheets): the shape is the brush, the ink is the club's hot
    colour for a main mission, the terrace's black for the rest; the words are live text */
 .banner { position: relative; isolation: isolate; clip-path: none; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding: 12px 34px 13px; transform: rotate(-1.5deg); }
-.banner::before { content: ''; position: absolute; inset: -6px -10px; z-index: -1; background: color-mix(in srgb, var(--lg-navy) 96%, var(--life-scene-black)); -webkit-mask: url('/life/ui/brush-red.png') center / 100% 100% no-repeat; mask: url('/life/ui/brush-red.png') center / 100% 100% no-repeat; filter: drop-shadow(0 8px 14px color-mix(in srgb, var(--life-scene-black) 70%, transparent)); }
+.banner::before { content: ''; position: absolute; inset: -6px -10px; z-index: -1; background: color-mix(in srgb, var(--lg-navy) 96%, var(--life-scene-black)); -webkit-mask: url('/life/ui/brush-red.png') center / 100% 100% no-repeat, linear-gradient(var(--life-scene-black) 0 0) center / calc(100% - 68px) calc(100% - 28px) no-repeat; mask: url('/life/ui/brush-red.png') center / 100% 100% no-repeat, linear-gradient(var(--life-scene-black) 0 0) center / calc(100% - 68px) calc(100% - 28px) no-repeat; filter: drop-shadow(0 8px 14px color-mix(in srgb, var(--life-scene-black) 70%, transparent)); }
 .banner[data-major='true'] { background: none; color: var(--lg-on-hot, var(--lg-on-accent)); }
 .banner[data-major='true']::before { background: var(--lg-hot, var(--lg-accent)); }
 .banner { animation: laneIn 300ms cubic-bezier(.34, 1.56, .64, 1) both, bannerSlap 420ms cubic-bezier(.2, 1.6, .4, 1) both; }
+/* (the brush is dry in places: a full stroke lies under the words themselves, so a letter never stands on the street) */
 /* with a second line under it, the words stand on the one panel: a brush is one line of type */
-.banner:has(> span) { transform: none; padding: 12px 20px 13px; border-radius: 14px; background: color-mix(in srgb, var(--lg-navy) 92%, transparent); box-shadow: inset 0 0 0 1px var(--lg-panel-edge), inset 0 3px 0 var(--lg-club), 0 14px 30px -14px color-mix(in srgb, var(--life-scene-black) 85%, transparent); color: var(--lg-cream); animation: laneIn 300ms var(--ease-out, ease-out) both; }
+/* (the major one too: its own rule above says "no ground", and cream words stood straight on the street) */
+.banner:has(> span), .banner[data-major='true']:has(> span) { transform: none; padding: 12px 20px 13px; border-radius: 14px; background: color-mix(in srgb, var(--lg-navy) 92%, transparent); box-shadow: inset 0 0 0 1px var(--lg-panel-edge), inset 0 3px 0 var(--lg-club), 0 14px 30px -14px color-mix(in srgb, var(--life-scene-black) 85%, transparent); color: var(--lg-cream); animation: laneIn 300ms var(--ease-out, ease-out) both; }
 .banner:has(> span)::before { display: none; }
+.banner:has(> span) > span, .banner[data-major='true']:has(> span) > span { color: color-mix(in srgb, var(--lg-cream) 88%, transparent); }
 @keyframes bannerSlap { 0% { transform: rotate(-6deg) scale(1.3); opacity: 0; } 60% { transform: rotate(-1deg) scale(.96); opacity: 1; } 100% { transform: rotate(-1.5deg); } }
 @media (prefers-reduced-motion: reduce) { .banner { animation: none; } }

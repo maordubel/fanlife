@@ -52,7 +52,7 @@
 .bubble[data-short='true'][data-voice='talk'] p { font-size: calc(var(--say) * 1.22); }
 
 /* ───── the voices ───── */
-.bubble[data-voice='whisper'] { --fill: color-mix(in srgb, var(--lg-paper) 88%, transparent); --w: 1.75; }
+.bubble[data-voice='whisper'] { --fill: var(--lg-paper); --w: 1.75; }
 .bubble[data-voice='whisper'][data-ink='hero'] { --fill: color-mix(in srgb, var(--lg-club) 88%, var(--lg-ink)); }
 .bubble[data-voice='whisper'] .edge { stroke-dasharray: 1.5 6; }
 .bubble[data-voice='whisper'] .words { padding: 9px 15px 10px; }
@@ -61,7 +61,7 @@
 .bubble[data-voice='shout'] p { font-family: var(--lg-head); font-weight: 700; font-size: calc(var(--say) * 1.45); line-height: 1.05; }
 .bubble[data-voice='shout'] .pop { animation: burst .2s cubic-bezier(.2, 1.7, .4, 1) both; }
 .bubble[data-voice='shout'] .name { inset-block-start: -18px; }
-.bubble[data-voice='thought'] { --edge: transparent; --fill: color-mix(in srgb, var(--lg-paper) 93%, transparent); --word: var(--lg-ink); --hard: var(--lg-paper-accent, var(--lg-ink)); }
+.bubble[data-voice='thought'] { --edge: transparent; --fill: var(--lg-paper); --word: var(--lg-ink); --hard: var(--lg-paper-accent, var(--lg-ink)); }
 .bubble[data-voice='thought'] p { font-weight: 500; font-size: calc(var(--say) * .97); }
 .bubble[data-voice='thought'] .words { padding: 13px 20px 14px; }
 .bubble[data-voice='radio'], .bubble[data-voice='phone'] { --fill: var(--lg-navy); --edge: var(--lg-club-ink, var(--lg-club)); --word: var(--lg-cream); --hard: var(--lg-cream); }
@@ -69,8 +69,13 @@
 .bubble[data-voice='radio'] .words::after { content: ''; position: absolute; inset: 3px; border-radius: 9px; background: repeating-linear-gradient(to bottom, color-mix(in srgb, var(--lg-cream) 10%, transparent) 0 1px, transparent 1px 4px); pointer-events: none; }
 .bubble[data-voice='radio'] .word { animation-name: tune; animation-duration: .3s; }
 .bubble[data-voice='aside'] p { color: var(--lg-cream); font-weight: 500; font-size: calc(var(--say) * .94); text-shadow: 0 1px 2px var(--life-scene-black), 0 0 12px var(--life-scene-black), 0 0 3px var(--life-scene-black); }
-.bubble[data-voice='aside'] .words { max-inline-size: min(21rem, 86vw); padding: 4px 8px; } .bubble[data-voice='aside'] .pop { filter: none; }
+.bubble[data-voice='aside'] .words { max-inline-size: min(21rem, 86vw); padding: 6px 12px; border-radius: 12px; background: color-mix(in srgb, var(--lg-navy) 78%, transparent); } .bubble[data-voice='aside'] .pop { filter: none; }
 .bubble[data-voice='aside'] b { color: var(--lg-cream); }
+
+/* the name tag wears the bubble's edge, so its words take the ink that reads on that edge; a thought has no edge at all */
+.bubble[data-ink='hero'] .name { color: var(--lg-ink); }
+.bubble[data-voice='radio'] .name, .bubble[data-voice='phone'] .name { color: var(--lg-navy); }
+.bubble[data-voice='thought'] .name { background: var(--lg-ink); color: var(--lg-paper); }
 
 /* the stand: letters, not a bubble, rising out of the people and growing with every voice that joins */
 .chant { inline-size: max-content; max-inline-size: 94vw; }
@@ -89,7 +94,7 @@
 .act { flex: none; display: grid; place-items: center; inline-size: 30px; color: var(--lg-paper-accent, var(--lg-ink)); }
 .act svg { inline-size: 100%; }
 .row { display: flex; justify-content: center; gap: 6px; }
-.choice[data-role='minor'] { min-block-size: 48px; padding: 6px 14px; background: color-mix(in srgb, var(--lg-navy) 62%, transparent); color: var(--lg-cream); box-shadow: none; font-weight: 500; font-size: calc(.9375rem * var(--hud-scale, 1)); }
+.choice[data-role='minor'] { min-block-size: 48px; padding: 6px 14px; background: color-mix(in srgb, var(--lg-navy) 82%, transparent); color: var(--lg-cream); box-shadow: none; font-weight: 500; font-size: calc(.9375rem * var(--hud-scale, 1)); }
 .choice[data-role='minor'] svg { flex: none; inline-size: 17px; block-size: 17px; opacity: .8; }
 [dir='rtl'] .choice[data-role='minor'] svg { transform: scaleX(-1); }
 @media (hover: hover) and (pointer: fine) { .choice:hover { transform: translateY(-2px); } }

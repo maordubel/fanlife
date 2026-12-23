@@ -7,24 +7,24 @@
 .acc[data-acc='cap'] { border-radius: 50% 50% 12px 12px; aspect-ratio: 1.4; }
 .tag { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; margin: 10px 0 0; }
 .tag div { display: grid; gap: 2px; }
-.tag dt { font-size: .8125rem; text-transform: uppercase; letter-spacing: .06em; opacity: .7; }
+.tag dt { font-size: .8125rem; text-transform: uppercase; letter-spacing: .06em; }
 .tag dd { margin: 0; font-weight: 700; }
 .tag dd[data-kind='original'] { color: var(--lg-paper-accent, var(--lg-ink)); }
-.note { margin: 8px 0 0; font-size: .9rem; opacity: .85; }
+.note { margin: 8px 0 0; font-size: .9rem; }
 .link { min-block-size: 48px; background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; text-underline-offset: 3px; font-weight: 700; }
 .mirror2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .mirror2 figure { margin: 0; display: grid; gap: 6px; justify-items: center; padding: 8px; border-radius: 10px; border: 1.5px solid var(--lg-line); }
-.mirror2 figcaption { font-size: .8125rem; text-transform: uppercase; letter-spacing: .06em; opacity: .7; }
+.mirror2 figcaption { font-size: .8125rem; text-transform: uppercase; letter-spacing: .06em; }
 .mirror2 img, .mirror2 .pic, .mirror2 .acc { inline-size: 100%; max-inline-size: 180px; aspect-ratio: 1; object-fit: contain; }
 .mirror2[data-compare] figure:last-child { outline: 3px solid var(--lg-club); }
-.empty { display: grid; place-items: center; inline-size: 100%; aspect-ratio: 1; font-size: .8rem; opacity: .6; text-align: center; }
+.empty { display: grid; place-items: center; inline-size: 100%; aspect-ratio: 1; font-size: .8rem; text-align: center; }
 .heritage { display: grid; gap: 8px; justify-items: center; }
 .heritage img { inline-size: min(220px, 56vw); aspect-ratio: 1; object-fit: contain; filter: sepia(.25) saturate(.85); }
 .heritage p { margin: 0; text-align: center; }
 .lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .lines li { display: flex; align-items: center; gap: 10px; justify-content: space-between; padding-block: 6px; border-block-end: 1px solid var(--lg-line); }
 .lines li span { flex: 1; }
-.h3 { margin: 12px 0 6px; font-size: .8125rem; text-transform: uppercase; letter-spacing: .04em; opacity: .75; }
+.h3 { margin: 12px 0 6px; font-size: .8125rem; text-transform: uppercase; letter-spacing: .04em; }
 @media (min-width: 900px) {
   .pic { inline-size: 300px; }
   .mirror2 img, .mirror2 .pic, .mirror2 .acc { max-inline-size: 240px; }

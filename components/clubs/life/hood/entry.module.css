@@ -12,13 +12,13 @@
 @media (prefers-reduced-motion: reduce) { .hint { animation: none; } }
 
 .life { display: grid; gap: 10px; }
-.kicker { font-family: var(--lg-head); font-size: .8125rem; letter-spacing: .04em; text-transform: uppercase; opacity: .7; }
-.none { opacity: .7; }
+.kicker { font-family: var(--lg-head); font-size: .8125rem; letter-spacing: .04em; text-transform: uppercase; opacity: .9; }
+.none { opacity: .9; }
 .stubs { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; list-style: none; padding: 0; margin: 0; }
 .stubs li { position: relative; display: grid; gap: 4px; padding: 10px 12px 12px; border-radius: 6px; background: var(--lg-cream); color: var(--lg-navy); rotate: var(--tilt, 0deg); border-inline-start: 6px solid var(--lg-accent); }
 .stubs li[data-ground] { border-inline-start-style: dashed; }
 .stubs b { font-family: var(--lg-head); font-size: .9rem; line-height: 1.1; text-transform: uppercase; }
-.stubs span { font-family: var(--lg-head); font-size: .8125rem; letter-spacing: .04em; text-transform: uppercase; opacity: .7; }
+.stubs span { font-family: var(--lg-head); font-size: .8125rem; letter-spacing: .04em; text-transform: uppercase; opacity: .9; }
 .stubs small { font-size: .8rem; line-height: 1.25; }
 
 /* GOLD 27: Show me later, a quiet button inside the hint */

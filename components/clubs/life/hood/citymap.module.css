@@ -42,7 +42,7 @@
 .planTools { position: absolute; inset-block-end: 10px; inset-inline-end: 10px; display: grid; gap: 6px; }
 .planTools button { inline-size: 44px; min-block-size: 44px; border: 1px solid var(--lg-line); border-radius: 12px; background: var(--lg-navy); color: var(--lg-cream); font-size: 1.25rem; }
 @media (max-height: 600px) { .planTools { grid-auto-flow: column; } .plan ~ .panel .note { display: none; } }
-.osm { position: absolute; inset-block-end: 4px; inset-inline-start: 8px; font-size: .68rem; color: var(--life-map-ink); }
+.osm { position: absolute; inset-block-end: 4px; inset-inline-start: 8px; font-size: .68rem; padding: 1px 6px; border-radius: 4px; background: var(--lg-paper); color: var(--lg-ink); }
 .line { stroke: var(--life-map-tree-dark); }
 .line[data-line='2'] { stroke: var(--life-map-signal); }
 .line[data-line='3'] { stroke: var(--life-map-sea-deep); }
