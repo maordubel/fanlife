@@ -32,7 +32,11 @@ export const starsOf = (t: Tier): 1 | 2 | 3 => (t === 'clean' ? 3 : t === 'scrap
 /** the HUD of the moment: the clock's share left (null: it runs on a rhythm), the goal's progress, a counter when it has one */
 export type ShellHud = {clock: number | null; secs: number | null; progress: number; count: {n: number; of: number} | null
   /** what is left where there is no clock: balls (acts3d/kick.ts) */
-  left?: number | null}
+  left?: number | null
+  /** the row of balls (acts3d/kick.ts): in, out, still to come */
+  marks?: ('in' | 'out' | 'left')[]
+  /** the road to the bus (acts3d/run.ts): how far he is, and the friend, 0..1 */
+  road?: {me: number; mate: number | null}}
 export function hudOf(s: ActState): ShellHud {
   const left = actLeft(s), total = left === null ? null : left + s.t
   return {clock: left === null || !total ? null : Math.max(0, Math.min(1, left / total)), secs: left === null ? null : Math.max(0, Math.ceil(left)), progress: Math.max(0, Math.min(1, actMeter(s))), count: countOf(s)}

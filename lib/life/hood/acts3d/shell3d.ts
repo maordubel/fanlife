@@ -11,14 +11,20 @@ import {KICK3, type KickS} from './kick'
 import type {CarryS} from './carry'
 import {RUN, type RunS} from './run'
 import type {ChantS} from './chant'
+import {calmNow, type FriskS} from './frisk'
 import type {RopeS} from './rope'
 import type {Act3dState} from './types'
 import {ACTS3D_WORDS} from './words'
 
 export function hud3d(s: Act3dState): ShellHud {
   const d = def3d(s.act), left = s.limit > 0 ? Math.max(0, s.limit - s.t) : null
-  return {clock: left === null ? null : left / s.limit, secs: left === null ? null : Math.ceil(left), progress: d.meter(s), count: count3d(s), left: s.kind === 'kick' ? Math.max(0, (s as KickS).balls - (s as KickS).shots) : null}
+  return {clock: left === null ? null : left / s.limit, secs: left === null ? null : Math.ceil(left), progress: d.meter(s), count: count3d(s), left: s.kind === 'kick' ? Math.max(0, (s as KickS).balls - (s as KickS).shots) : null,
+    ...(s.kind === 'kick' ? {marks: marksOf(s as KickS)} : {}), ...(s.kind === 'run' ? {road: roadOf(s as RunS)} : {})}
 }
+/** each ball as it ended, then the ones he still has */
+export const marksOf = (s: Pick<KickS, 'log' | 'balls'>): ('in' | 'out' | 'left')[] => Array.from({length: s.balls}, (_, i) => (i >= s.log.length ? 'left' : s.log[i] ? 'in' : 'out'))
+/** where the two of them are on the way to the doors */
+export const roadOf = (s: Pick<RunS, 'v' | 'pal'>): {me: number; mate: number | null} => { const k = (v: number) => Math.max(0, Math.min(1, v / RUN.stop)); return {me: k(s.v), mate: s.pal.state === 'left' ? null : k(s.pal.v)} }
 /** the counter of the acts that have one: squares hit against three stars, crates in his arms, rounds sung in time */
 export function count3d(s: Act3dState): {n: number; of: number} | null {
   switch (s.kind) {
@@ -40,12 +46,13 @@ export function stat3d(s: Act3dState): {key: string; vars: Record<string, string
     case 'carry': { const x = s as CarryS; return {key: k, vars: {n: String(x.crates), of: String(x.start)}} }
     case 'run': { const x = s as RunS; return {key: x.made && x.pal.state === 'with' ? `${k}.both` : x.made ? `${k}.made` : x.pal.state === 'with' ? `${k}.walk` : `${k}.short`, vars: {n: String(x.made ? Math.max(0, Math.round(x.depart - x.t)) : Math.max(0, Math.round(RUN.stop - x.v)))}} }
     case 'rope': { const x = s as RopeS; return {key: k, vars: {n: String(x.good), off: String(x.off)}} }
+    case 'frisk': { const x = s as FriskS; return {key: `${k}.${x.found ? 'caught' : calmNow(x) ? 'calm' : 'nervy'}`, vars: {}} }
     default: { const x = s as ChantS; return {key: 'story.act3d.stat.chant', vars: {n: String(x.inTime), of: String(x.rounds)}} }
   }
 }
 /** how the act changes the story, one human line (the act's own when written here, else the shell's) */
 export function story3d(act: string, r: ActResult): string {
-  if (r.flags['crew:run:back'] && (act === 'last-bus' || act === 'four-journeys')) return r.grade === 'clean' ? 'story.act.run.story.both' : 'story.act.run.story.walked'
+  if (r.flags['crew:run:back'] && (act === 'last-bus' || act === 'four-journeys')) return r.flags['script:F11:timetable'] === 'read' || r.flags['act:four-journeys:route'] === 'made' ? 'story.act.run.story.both' : 'story.act.run.story.walked'
   const first = Object.entries(r.flags)[0]
   if (first) {
     const v = first[1], val = typeof v === 'boolean' ? (v ? 'yes' : 'no') : typeof v === 'number' ? (v > 0 ? 'some' : 'none') : v

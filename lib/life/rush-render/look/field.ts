@@ -83,6 +83,8 @@ export type Field = {
   put(items: readonly Item[]): () => void
   /** things that move: the owner fills this list before `update` */
   readonly moving: Item[]
+  /** an act is staged here: nothing of this field stands where this says true (null: everything stands) */
+  clear(gone: ((x: number, z: number) => boolean) | null): void
   update(cam: THREE.Camera, force?: boolean): void
   /** what is on the lens now: item, level, distance (the plates and the lamps follow it) */
   readonly seen: readonly {item: Item; level: number; d: number}[]
@@ -96,7 +98,7 @@ export function createField(o: FieldOptions, keep: Keep): Field {
   const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), P = new THREE.Vector3(), S = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0), WHITE = new THREE.Color('#ffffff')
   const fr = new THREE.Frustum(), ball = new THREE.Sphere(), eye = new THREE.Vector3(), was = new THREE.Matrix4()
   group.userData.standing = () => still.flat()
-  let dirty = true, tris = 0
+  let dirty = true, tris = 0, cleared: ((x: number, z: number) => boolean) | null = null
   /** the instances of one kind at one level, grown when more are needed */
   function pool(key: string, g: THREE.BufferGeometry, m: THREE.Material, n: number, tint: boolean): THREE.InstancedMesh {
     const had = pools.get(key); if (had && had.instanceMatrix.count >= n) return had
@@ -119,7 +121,7 @@ export function createField(o: FieldOptions, keep: Keep): Field {
     fr.setFromProjectionMatrix(M.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)); eye.setFromMatrixPosition(cam.matrixWorld)
     seen.length = 0; const shade: Item[] = [], far = o.reach[o.reach.length - 1]!
     for (const list of [...still, moving]) for (const it of list) {
-      const m = models.get(it.kind); if (!m || it.off || it.when?.on === false) continue
+      const m = models.get(it.kind); if (!m || it.off || it.when?.on === false || cleared?.(it.x, it.z)) continue
       const d = Math.hypot(it.x - eye.x, it.z - eye.z), r = m.radius * (it.s ?? 1)
       if (d > far * (m.far ?? 1) + r) continue
       if (o.shade && d < 34) shade.push(it)
@@ -150,6 +152,7 @@ export function createField(o: FieldOptions, keep: Keep): Field {
     for (const im of pools.values()) { im.visible = im.count > 0; im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true }
   }
   return {
+    clear: gone => { cleared = gone; dirty = true },
     group, moving, seen, get tris() { return tris },
     add(m) { models.set(m.id, m); dirty = true }, has: k => models.has(k),
     put(items) { const l = [...items]; still.push(l); dirty = true; return () => { const i = still.indexOf(l); if (i >= 0) still.splice(i, 1); dirty = true } },

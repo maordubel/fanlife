@@ -1,0 +1,54 @@
+import {readFileSync} from 'node:fs'
+import {describe, expect, it} from 'vitest'
+import {EARNED, CALL_NO, CALL_YES, LET_DOWN, TIRED_OF_ASKING, asksHim, callEffects, callGroup, callScript, endCall, leadsIt, noFlag, roleOf, standingFor, tonightEffects} from '@/lib/life/hood/story/call'
+import {applyEffects, newLife} from '@/lib/life/hood/story/director'
+import {ACTS} from '@/lib/life/hood/story/script/types'
+import {STORY_WORDS} from '@/lib/life/hood/story/words'
+import {afterLines} from '@/lib/life/hood/story/remember'
+import {MEGAPHONE} from '@/lib/life/hood/story/drama/megaphone'
+import {dramaChoose} from '@/lib/life/hood/story/drama'
+import type {StoryState} from '@/lib/life/hood/story/types'
+
+/** Rule life-the-story-calls: a game begins when the script asks him and he says yes; both answers change the life. */
+const HOST = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8')
+const life = (flags: Record<string, string | number | boolean> = {}, age = 20): StoryState => ({...newLife(), age, flags: {...flags}})
+const does = (s: StoryState, fx: Parameters<typeof applyEffects>[1]): StoryState => applyEffects(s, fx).state
+
+describe('the story calls', () => {
+  it('an act is opened only by an answer of his, never by a place', () => {
+    const opens = Array.from(HOST.matchAll(/setAct\(([^)]*)\)/g), m => m[1]!).filter(a => a !== 'null').sort()
+    // yes to the call, the flare he said yes to, a drama's own answer, and the playtest door (`id`)
+    expect(opens).toEqual(['GATE_FLARE', 'c.act', 'id', 'o.act'])
+    expect(HOST).toMatch(/if \(yes && c\)[^\n]*setAct\(c\.act\)/)
+    expect(HOST).toMatch(/pendingDone\.current && playRef\.current\.plan && !callRef\.current && !actOpen\.current/)
+    expect(HOST).not.toMatch(/TerraceBar|ActOffer/)
+  })
+  it('every act has a question, a yes, a no and what happens without him', () => {
+    for (const a of ACTS) { const g = callGroup(a); for (const k of ['ask', 'yes', 'no', 'left']) expect(STORY_WORDS[`story.call.${g}.${k}`], `${a} ${k}`).toBeTruthy() }
+    const t = callScript({act: 'banner-crew', who: 'mate', state: life(), here: true}), ask = t.nodes[t.start]!
+    expect(ask.choices?.map(c => c.effect)).toEqual([CALL_YES, CALL_NO]); expect(ask.choices![1]!.to).toBe('left')
+  })
+  it('a no is lived with: the mission goes on, he is a step further, it is said on the card, and after three he is not asked', () => {
+    let s = life(); const b0 = s.bonds.mate ?? 0
+    s = does(s, callEffects({mission: 'their-banner', act: 'banner-crew', who: 'mate', yes: false, state: s}))
+    expect(s.flags['act:their-banner']).toBe('left'); expect(s.bonds.mate ?? 0).toBeLessThanOrEqual(b0); expect(afterLines(s, 'their-banner')[0]).toBe('story.call.after.no')
+    expect(callScript({act: 'banner-crew', who: 'mate', state: s, here: true}).start).toBe('again')
+    for (let i = 1; i < TIRED_OF_ASKING; i++) s = does(s, callEffects({mission: `m${i}`, act: 'banner-crew', who: 'mate', yes: false, state: s}))
+    expect(asksHim(s, 'mate')).toBe(false)
+    const t = callScript({act: 'banner-crew', who: 'mate', state: s, here: true}); expect(t.nodes[t.start]!.choices).toBeUndefined()
+    // passed over once, and he is asked again; a yes makes them quits
+    s = does(s, callEffects({mission: 'm9', act: 'banner-crew', who: 'mate', yes: false, state: s})); expect(asksHim(s, 'mate')).toBe(true)
+    s = does(s, callEffects({mission: 'm10', act: 'banner-crew', who: 'mate', yes: true, state: s})); expect(s.flags[noFlag('mate')]).toBe(0)
+  })
+  it('nobody leads the end by walking into it: it is earned, offered, and lived with', () => {
+    let s = life()
+    expect(endCall(s, 'n1')).toBeNull(); expect(leadsIt({plan: 'f09-place/crew', drama: null, tonight: false, flags: s.flags})).toBe(false)
+    for (let i = 0; i < EARNED; i++) s = does(s, standingFor({act: 'terrace-echo', place: 'ground', tier: 'scrappy', flags: s.flags}))
+    expect(standingFor({act: 'terrace-echo', place: 'ground', tier: 'missed', flags: s.flags})).toEqual([]); expect(standingFor({act: 'terrace-echo', place: 'home', tier: 'clean', flags: s.flags})).toEqual([])
+    expect(endCall({...s, age: 12}, 'n1')).toBeNull(); expect(endCall(s, 'n1')).toBe('megaphone'); expect(endCall({...s, flags: {...s.flags, 'end:asked': 'n1'}}, 'n1')).toBeNull()
+    const answer = (id: string) => does(s, dramaChoose(MEGAPHONE[0]!, id, false, s)!.fx)
+    const led = answer('take'); expect(roleOf(led.flags)).toBe('leads'); expect(endCall(led, 'n2')).toBe('tonight'); expect(leadsIt({plan: null, drama: null, tonight: false, flags: led.flags})).toBe(true)
+    let tired = led; for (let i = 0; i < LET_DOWN; i++) tired = does(tired, tonightEffects(tired, false)); expect(roleOf(tired.flags)).toBe('passed')
+    for (const id of ['row', 'give']) { const o = answer(id); expect(roleOf(o.flags)).not.toBe('leads'); expect(endCall(o, 'n2')).toBeNull(); expect(endCall({...o, age: 34}, 'n9')).toBe('again') }
+  })
+})

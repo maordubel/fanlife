@@ -69,7 +69,7 @@ const copy:Record<Beat,[string,string,string]>={
   memory:['In the drawer','Turn over two at a time. Pair the four things you kept.','The song, the letter, the star and the ball.']
 }
 const OPEN_CUE:Partial<Record<Id,string>>={convoy:'bus',drum:'crew-drum',march:'murmur',care:'door'}
-export function CrewButton({still,where}:{still:boolean;where:string}){
+export function CrewButton({still,where,quiet=false}:{still:boolean;where:string;/** nothing when nobody asks him anything */quiet?:boolean}){
   const scene=useCrew(), ref=useRef<HTMLDialogElement>(null)
   const [selected,select]=useState<Id|'original'|null>(null)
   if(!scene)return null
@@ -98,7 +98,8 @@ export function CrewButton({still,where}:{still:boolean;where:string}){
       </dialog>
     </>
   }
-  return <Original still={still} where={where}/>
+  // under a game that is played in the street the older table version of it is one button too many (minimum on the glass)
+  return quiet?null:<Original still={still} where={where}/>
 }
 function Original({still,where}:{still:boolean;where:string}){
   const scene=useCrew(), ref=useRef<HTMLDialogElement>(null)

@@ -19,6 +19,8 @@ export const TRACK_WORDS: Record<string, string> = {
   'story.miss.wall': 'The can coughed and died before the outline closed.', 'story.miss.wall.hint': '“Shake it first. Hold it close for the line, and keep moving.”',
 
   /* ── MISSED IT: the written life ── */
+  'story.miss.flare': 'They found it at the gate. The roar came through the wall of the van.',
+  'story.miss.flare.hint': '“He checks where hands go. Think lower. Or ruder.”',
   'story.miss.the-way-in': 'The roar arrived before you reached the gate.', 'story.miss.the-way-in.hint': '“Stay on my side of the road. The short way is the one with the bins.”',
   'story.miss.her-seat': 'The stand was already on its feet when you found her row.', 'story.miss.her-seat.hint': '“Carry it low and slow. Nobody runs with soup.”',
   'story.miss.lead-the-way': 'You heard it go in from the turnstiles.', 'story.miss.lead-the-way.hint': '“Count the crossings. Three, then left, then the noise.”',

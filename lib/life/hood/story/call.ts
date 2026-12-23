@@ -1,0 +1,92 @@
+/**
+ * LIFE · the hood — THE CALL (owner, 23.12.2026; rule life-the-story-calls): a game is never started by a place, a button
+ * on the glass or the player's whim. The story brings him to the moment, somebody in it asks, and he answers yes or no.
+ * Both answers are the story: yes plays it, no lets it happen without him, and the life keeps which of the two he was.
+ *
+ *  · who asks remembers: after a "no" he says so the next time; after three he does not ask, he has somebody else;
+ *  · what he did with his own hands on the end is his standing there (`stand:n`), and only standing brings the megaphone
+ *    (story/drama/megaphone.ts). Nobody leads the end because he walked into it.
+ *
+ * Pure. Words in `call-words.ts`.
+ */
+import type {TalkChoice, TalkNode, TalkScript} from '../talk'
+import type {PersonId} from '../types'
+import type {ActId} from './script/types'
+import type {Effect, StoryState} from './types'
+import {familyOf} from '../cinema/families'
+
+type S = Pick<StoryState, 'flags' | 'age'>
+const num = (v: unknown): number => Number(v ?? 0) || 0
+
+/** what is being asked of him, in the words of the moment */
+export const CALL_GROUPS = ['song', 'cloth', 'ball', 'bus', 'load', 'run', 'find', 'hands', 'record', 'lead'] as const
+export type CallGroup = (typeof CALL_GROUPS)[number]
+const GROUP: Readonly<Partial<Record<string, CallGroup>>> = {
+  'terrace-echo': 'song', 'encore-beat': 'song', 'drum-tempo': 'song', 'three-yeses': 'song', 'banner-crew': 'cloth', 'tifo-mosaic': 'cloth',
+  'street-football': 'ball', 'first-touch': 'ball', 'penalty-wall': 'ball', 'tile-flick': 'ball', 'dust-trials': 'ball', 'last-bus': 'bus', 'platform-run': 'bus', 'four-journeys': 'bus',
+  'shirt-rescue': 'load', 'crate-shift': 'load',
+}
+export const callGroup = (act: string): CallGroup => { const g = GROUP[act], f = familyOf(act); return g ?? (f === 'voice' ? 'song' : f) }
+
+export const callFlag = (mission: string) => `call:${mission}`, noFlag = (who: string) => `call-no:${who}`
+/** he has said no to this one three times running: he does not ask, he has somebody else */
+export const TIRED_OF_ASKING = 3
+export const asksHim = (s: S, who: string): boolean => num(s.flags[noFlag(who)]) < TIRED_OF_ASKING
+
+export const CALL_YES = 'hood:call:yes', CALL_NO = 'hood:call:no'
+/**
+ * The question. `here`: the one who asks stands beside him (he is filmed); else the moment itself asks (told, nobody's lips).
+ */
+export function callScript(o: {act: ActId; who: PersonId; state: S; here: boolean; lead?: boolean}): TalkScript {
+  const g = o.lead ? 'lead' : callGroup(o.act), k = `story.call.${g}`, said = (id: string, line: string, more: Partial<TalkNode>): TalkNode => ({id, who: o.who, line, ...(o.here ? {} : {speaker: 'n'}), ...more})
+  if (!asksHim(o.state, o.who) && !o.lead) return {who: o.who, start: 'a', narration: true, nodes: {a: said('a', 'story.call.not-asked', {speaker: 'n', next: null})}}
+  const choices: TalkChoice[] = [{key: `${k}.yes`, to: null, effect: CALL_YES}, {key: `${k}.no`, to: 'left', effect: CALL_NO}]
+  const again = o.here && num(o.state.flags[noFlag(o.who)]) > 0 && !o.lead
+  return {who: o.who, start: again ? 'again' : 'ask', ...(o.here ? {} : {narration: true}), nodes: {
+    ...(again ? {again: said('again', 'story.call.again', {next: 'ask'})} : {}),
+    ask: said('ask', `${k}.ask`, {choices}), left: said('left', `${k}.left`, {speaker: 'n', next: null}),
+  }}
+}
+/** what his answer leaves in the life at once (how well he then does it is the act's own) */
+export function callEffects(o: {mission: string; act: ActId; who: PersonId; yes: boolean; state: S}): Effect[] {
+  const g = callGroup(o.act), own = {flag: callFlag(o.mission), v: o.yes ? 'yes' : 'no'}
+  if (o.yes) return [own, {flag: noFlag(o.who), v: 0}]
+  const left = num(o.state.flags[noFlag(o.who)])
+  return [own, {flag: `act:${o.mission}`, v: 'left'}, {bond: o.who, n: -1}, {flag: noFlag(o.who), v: left >= TIRED_OF_ASKING ? 1 : left + 1},
+    ...(g === 'song' || g === 'cloth' ? [{flag: STANDING, v: Math.max(0, num(o.state.flags[STANDING]) - 1)}] : [])]
+}
+
+/* ─────────── his standing on the end ─────────── */
+export const STANDING = 'stand:n', ROLE = 'end:role', ASKED = 'end:asked', HERE = 'end:here', REFUSED = 'end:no'
+/** sung with them, held the cloth, brought the flare in: three times, and he is one of them */
+export const EARNED = 3
+/** his mate is there to hold it out until then (the cast book's years) */
+export const OFFERED_TO = 48
+/** something he did for the end, at the ground, and did not walk out of */
+export const standingFor = (o: {act: string; place: string | null; tier: string; flags: S['flags']}): Effect[] =>
+  o.tier !== 'missed' && (o.act === 'gate-flare' || (o.place === 'ground' && ['song', 'cloth'].includes(callGroup(o.act)))) ? [{flag: STANDING, v: num(o.flags[STANDING]) + 1}] : []
+
+export type Role = 'leads' | 'row' | 'gave' | 'passed'
+export const roleOf = (flags: S['flags']): Role | null => { const r = flags[ROLE]; return r === 'leads' || r === 'row' || r === 'gave' || r === 'passed' ? r : null }
+/**
+ * What the end has to say to him tonight, as he stands at its barrier on a matchday: the megaphone held out for the first
+ * time (he has earned it), a second time years later (he once let it go by), or, to the one who leads, whether he is on
+ * tonight. Once a night; null: nothing, he is one of the crowd.
+ */
+export function endCall(s: S, night: string): 'megaphone' | 'again' | 'tonight' | null {
+  if (s.flags[ASKED] === night) return null
+  const r = roleOf(s.flags)
+  if (r === 'leads') return 'tonight'
+  if (!r) return s.age >= 16 && s.age <= OFFERED_TO && num(s.flags[STANDING]) >= EARNED ? 'megaphone' : null
+  return s.age >= 30 && s.age <= OFFERED_TO && !s.flags['dr:gx-end-02'] ? 'again' : null
+}
+/** two nights he left them without a voice, and the end has another */
+export const LET_DOWN = 2
+export const tonightEffects = (s: S, yes: boolean): Effect[] => {
+  if (yes) return [{flag: REFUSED, v: 0}]
+  const n = num(s.flags[REFUSED]) + 1
+  return [{flag: REFUSED, v: n}, {bond: 'mate', n: -1}, ...(n >= LET_DOWN ? [{flag: ROLE, v: 'passed'}] : [])]
+}
+/** does he lead in this act, or is he one of the row? The end is led only by the one it asked (or where the book itself hands it to him) */
+export const leadsIt = (o: {plan: string | null; drama: string | null; tonight: boolean; flags: S['flags']}): boolean =>
+  o.tonight || !!o.drama?.startsWith('gx-end') || o.plan === 'f31-chosen/lead' || roleOf(o.flags) === 'leads'

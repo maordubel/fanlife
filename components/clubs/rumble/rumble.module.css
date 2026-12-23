@@ -728,3 +728,11 @@ a.rpCard[aria-selected='true'] { background: var(--club-primary, var(--mag-ink))
 .momentum rect[data-side='us'] { fill: var(--rr-lit); stroke: var(--mag-ink); stroke-width: .3; }
 .momentum rect[data-side='them'] { fill: color-mix(in srgb, currentColor 60%, transparent); }
 .momentum figcaption { display: flex; justify-content: space-between; font: 400 10.5px var(--mag-mono); letter-spacing: .1em; text-transform: uppercase; opacity: .8; }
+
+/* LIFE's café table (RumbleGame sets the seat): no second header, one row of places, the money on one line, the three cards on the first screen */
+:global(html[data-seat='cafe'] .wgb-rumble) > .game { gap: 10px; padding-block-start: 10px; }
+:global(html[data-seat='cafe']) .hud { padding: 4px 10px; }
+:global(html[data-seat='cafe']) .hudCopy, :global(html[data-seat='cafe']) .hud > .money > .trail, :global(html[data-seat='cafe']) .railHead, :global(html[data-seat='cafe']) .groups { display: none; }
+:global(html[data-seat='cafe']) .hud > .money > .moneyTop { align-self: center; }
+:global(html[data-seat='cafe']) .hud .flap { min-width: 28px; height: 36px; font-size: 26px; }
+:global(html[data-seat='cafe']) .slot { min-height: 58px; }
