@@ -865,14 +865,14 @@ export function HoodHost({club, entry: launchChoice, rehearsal, owner = false, d
   const arenaRef = useRef<ArenaFrame | null>(null)
   const world = useMemo(() => {
     if (!playAct || !isInWorld(playAct) || !runRef.current) return null
-    const sim = runRef.current.sim, anchor = level.hood?.city ? anchorInCity(def3d(playAct).kind, {x: sim.x, z: sim.z}, (x, z) => openGround(level, x, z), streetYawAt(level, sim.x, sim.z)) : anchorFor(def3d(playAct).kind, {x: sim.x, z: sim.z}, {half: HOOD.half, walk: HOOD.walk, gateZ: -HOOD.length, top: 18, crossings: level.crossings, sideW: HOOD.sideW, blocks: level.blocks}), from = toLocal(anchor, {x: sim.x, z: sim.z})
+    const sim = runRef.current.sim, anchor = level.hood?.city ? anchorInCity(def3d(playAct).kind, {x: sim.x, z: sim.z}, (x, z) => openGround(level, x, z), streetYawAt(level, sim.x, sim.z), level.paths) : anchorFor(def3d(playAct).kind, {x: sim.x, z: sim.z}, {half: HOOD.half, walk: HOOD.walk, gateZ: -HOOD.length, top: 18, crossings: level.crossings, sideW: HOOD.sideW, blocks: level.blocks}), from = toLocal(anchor, {x: sim.x, z: sim.z})
     // a mark far from where he stands (a room, the stand) is cut to, not walked to
     return {anchor, from: Math.hypot(from.u, from.v) > 14 ? {u: 0, y: 0, v: 0} : {u: from.u, y: 0, v: from.v}}
   }, [playAct]) // eslint-disable-line react-hooks/exhaustive-deps
   /** the wall (spray.ts) is painted in the street too: on the house front nearest him, the camera over his shoulder */
   const sprayWorld = useMemo(() => {
     if (shell.screen !== 'spray' || !runRef.current) return null
-    const sim = runRef.current.sim, anchor = level.hood?.city ? anchorInCity('spray', {x: sim.x, z: sim.z}, (x, z) => openGround(level, x, z), streetYawAt(level, sim.x, sim.z)) : anchorFor('spray', {x: sim.x, z: sim.z}, {half: HOOD.half, walk: HOOD.walk, gateZ: -HOOD.length, top: 18, crossings: level.crossings, sideW: HOOD.sideW, blocks: level.blocks}), from = toLocal(anchor, {x: sim.x, z: sim.z})
+    const sim = runRef.current.sim, anchor = level.hood?.city ? anchorInCity('spray', {x: sim.x, z: sim.z}, (x, z) => openGround(level, x, z), streetYawAt(level, sim.x, sim.z), level.paths) : anchorFor('spray', {x: sim.x, z: sim.z}, {half: HOOD.half, walk: HOOD.walk, gateZ: -HOOD.length, top: 18, crossings: level.crossings, sideW: HOOD.sideW, blocks: level.blocks}), from = toLocal(anchor, {x: sim.x, z: sim.z})
     return {anchor, from: Math.hypot(from.u, from.v) > 14 ? {u: 0, y: 0, v: 0} : {u: from.u, y: 0, v: from.v}}
   }, [shell.screen === 'spray']) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (shell.screen === 'playing') backRef.current = false }, [shell.screen])

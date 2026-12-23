@@ -12,3 +12,5 @@ Owner, 23.12.2026: order the mini-games, use the engine that exists, make each o
 8. **The café's table** (`rumbleTable.ts`, `CafeTable`): Gate 9 itself, opened by sitting down at the table, always against the same friend. It pays once a story day and the record counts every game; the score is chalked on the café's board (`slate.ts`). `?year=` keeps both sides to men whose sourced first year had come (`poolOfYear`); before a whole table can be dealt (`rumbleFrom`) the older lot have it.
 
 Tests: `tests/life-acts3d.test.ts`, `tests/life-cafe-table.test.ts`, `tests/life-crew-offers.test.ts`; in a browser, checks 6b to 6d of `scripts/qa/life-playtest.mjs`.
+
+A mini-game in the district is staged where its whole way is open (`anchorInCity`, `LANE`): on his spot if there is room, else at the nearest mark on the streets round him. Green checks did not see a goal behind a house front; the shots did. Look at the playtest's pictures before a merge (`tests/life-act-stage.test.ts`).

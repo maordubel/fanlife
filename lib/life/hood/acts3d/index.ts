@@ -56,6 +56,13 @@ export function frameOf(s: Act3dState, anchor: Anchor, o: {aspect: number; still
 
 /* ─────────── where an act is played ─────────── */
 
+/** a stretch of a way he can walk, in the world */
+export type Way = {ax: number; az: number; bx: number; bz: number}
+/** what an act needs open in the district: metres in front, half the lane, the lens's room behind him, and how far off it may be staged */
+const LANE: Record<Kind, {need: number; half: number; back: number; reach: number}> = {
+  kick: {need: 11, half: 2.6, back: 4.5, reach: 60}, carry: {need: 22, half: 2, back: 4.5, reach: 60}, run: {need: 82, half: 2.4, back: 4.5, reach: 160},
+  rope: {need: 6, half: 2, back: 4, reach: 40}, chant: {need: 9, half: 2, back: 4, reach: 40}, spray: {need: 4, half: 1.6, back: 2.5, reach: 40},
+}
 /** the street as the anchor needs it (`HOOD` + the crossings of this hood) */
 export type StreetShape = {half: number; walk: number; gateZ: number; top: number; crossings: readonly number[]; sideW: number; /** what stands in the street (the bus, the kiosk): the act and its lens keep clear of them */ blocks?: readonly {x0: number; x1: number; z0: number; z1: number}[]}
 /** metres an act needs: the wall acts look at the houses across from a spot in the road; the runs need the length of the pavement */
@@ -95,20 +102,29 @@ export function anchorFor(kind: Kind, at: {x: number; z: number}, st: StreetShap
 /**
  * The real district (owner's screenshot 18.12.2026: "the mini-games don't work" — the yard opened on an empty dark
  * picture): the straight street's numbers above put the act hundreds of metres from him, in the void. In a district the
- * act is staged where he stands, turned to the way with the most open ground in front (the street he is on, first).
+ * act is staged where he stands when the ground there is open far enough, and otherwise at the nearest mark, on the
+ * streets round him first, where it is (the playtest's shots, 23.12.2026: the yard's goal behind a house front, the run
+ * through the houses).
  * `open` is the sim's own ground test (a footprint, a trunk or the void is never open).
  */
-export function anchorInCity(kind: Kind, at: {x: number; z: number}, open: (x: number, z: number) => boolean, streetYaw: number | null): Anchor {
-  const need = Math.min(NEED[kind], 24), dirs: number[] = []
-  const base = streetYaw ?? 0
-  for (let k = 0; k < 16; k++) dirs.push(base + (k % 2 ? -1 : 1) * Math.ceil(k / 2) * Math.PI / 8)
-  let best = {yaw: base, score: -1}
-  for (const yaw of dirs) {
-    let score = 0
-    for (let v = 1; v <= need; v += 1) for (const u of [-2, 0, 2]) { const x = at.x + Math.sin(yaw) * v - Math.cos(yaw) * u, z = at.z + Math.cos(yaw) * v + Math.sin(yaw) * u; if (open(x, z)) score++ }
-    if (score > best.score) best = {yaw, score}
+export function anchorInCity(kind: Kind, at: {x: number; z: number}, open: (x: number, z: number) => boolean, streetYaw: number | null, ways: readonly Way[] = []): Anchor {
+  const {need, half, back, reach} = LANE[kind], lane = [-3, -2, -1, 0, 1, 2, 3].map(k => (half * k) / 3)
+  const free = (x: number, z: number, yaw: number, v: number) => { const s = Math.sin(yaw), c = Math.cos(yaw); for (const u of lane) if (!open(x + s * v - c * u, z + c * v + s * u)) return false; return true }
+  // the metres open in front of a mark, up to the act's need; a wall inside the lens's own room behind him takes them all
+  const clear = (x: number, z: number, yaw: number) => { if (!open(x, z)) return 0; for (let v = -back; v < 0; v += 1) if (!free(x, z, yaw, v)) return 0; let v = 0; while (v < need && free(x, z, yaw, v + 1)) v++; return v }
+  const turns = (base: number) => Array.from({length: 16}, (_, k) => base + ((k % 2 ? -1 : 1) * Math.ceil(k / 2) * Math.PI) / 8)
+  const marks: {x: number; z: number; d: number; yaws: number[]}[] = [{x: at.x, z: at.z, d: 0, yaws: turns(streetYaw ?? 0)}]
+  for (let r = 3; r <= Math.min(reach, 24); r += 3) for (let k = 0; k < 12; k++) { const a = (k * Math.PI) / 6; marks.push({x: at.x + Math.sin(a) * r, z: at.z + Math.cos(a) * r, d: r, yaws: turns(streetYaw ?? 0)}) }
+  for (const w of ways) { const L = Math.hypot(w.bx - w.ax, w.bz - w.az), yaw = Math.atan2(w.bx - w.ax, w.bz - w.az), n = Math.max(1, Math.ceil(L / 6))
+    for (let k = 0; k <= n; k++) { const x = w.ax + ((w.bx - w.ax) * k) / n, z = w.az + ((w.bz - w.az) * k) / n, d = Math.hypot(x - at.x, z - at.z); if (d <= reach) marks.push({x, z, d, yaws: [yaw, yaw + Math.PI]}) } }
+  marks.sort((a, b) => a.d - b.d)
+  // the nearest mark with the whole way open; failing one, the longest way there is, a near one before a far one
+  let best = {x: at.x, z: at.z, yaw: streetYaw ?? 0, score: -Infinity}
+  for (const m of marks) for (const yaw of m.yaws) {
+    const n = clear(m.x, m.z, yaw); if (n >= need) return {x: m.x, z: m.z, yaw}
+    const score = n - m.d * 0.15; if (score > best.score) best = {x: m.x, z: m.z, yaw, score}
   }
-  return {x: at.x, z: at.z, yaw: best.yaw}
+  return {x: best.x, z: best.z, yaw: best.yaw}
 }
 
 /** a local point in the world (the renderer and the host use the same turn: +v along the yaw, +u to the glass's right) */
