@@ -700,7 +700,7 @@
    "far": null,
    "kb": 236,
    "phoneKb": null,
-   "tris": 7648,
+   "tris": 7654,
    "farTris": null,
    "draws": 9,
    "size": [
@@ -709,7 +709,9 @@
     45.94
    ],
    "source": "own work, built in Blender in this repository",
-   "usedIn": []
+   "usedIn": [
+    "lib/life/rush-render/look/hallAsset.ts"
+   ]
   },
   {
    "id": "assets/clips/clips",

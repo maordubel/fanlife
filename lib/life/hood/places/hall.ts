@@ -73,7 +73,7 @@ export const HALL_SHELL = {
   corridorTop: 2.6,
 } as const
 
-export const HALL = {wide: HALL_SHELL.endE1 - HALL_SHELL.gable, deep: HALL_SHELL.outerV + HALL_SHELL.outerV2, eaves: HALL_SHELL.lean.wall, ridge: HALL_SHELL.lean.ridge, door: 1.9, doorV: 10.6, row: 0.729, rise: 0.455, aisle: 0.6, y: 0.16} as const
+export const HALL = {wide: HALL_SHELL.endE1 - HALL_SHELL.gable, deep: HALL_SHELL.outerV + HALL_SHELL.outerV2, eaves: HALL_SHELL.lean.wall, ridge: HALL_SHELL.lean.ridge, door: 1.9, doorV: 10.2, row: 0.729, rise: 0.455, aisle: 0.6, y: 0.16} as const
 const U0 = HALL_SHELL.gable, U1 = HALL_SHELL.endE1, V = HALL_SHELL.outerV2, V1 = HALL_SHELL.outerV
 
 /** a wall given by its corners (u,v), read at v */
@@ -98,7 +98,7 @@ export function e1Inside(v: number) { const c = HALL_SHELL.cut; return v >= c.v0
 export const HALL_STANDS: readonly BowlStand[] = [
   {id: 'far', u0: -12.4, u1: 10.8, v0: -20.68, v1: -9.9, rows: 14, face: 'z', tread: 0.709, rise: 0.443, base: 0.024, aisles: [-4.65, 4.7], landing: {after: 3, depth: 0.85, rise: 0.443}, slant: [0.185, 0], cut: {u: 12, k: 1.1}},
   // the rows start on a platform: `tunnel` is the half width of the ways in under them, at the court's floor (owner, 17.12.2026)
-  {id: 'end-w', u0: -20.4, u1: -16.65, v0: -12.9, v1: 13.4, rows: 5, face: 'x0', tread: 0.75, rise: 0.45, base: 1.5, aisles: [HALL.doorV, -8.6], tunnel: 0.95, from: [-12.5, -11, -8.5, 0, 5.6], stairs: [9.3]},
+  {id: 'end-w', u0: -20.4, u1: -16.65, v0: -12.9, v1: 13.4, rows: 5, face: 'x0', tread: 0.75, rise: 0.45, base: 1.5, aisles: [HALL.doorV, -8.6], tunnel: 0.7, from: [-12.5, -11, -8.5, 0, 5.6], stairs: [9.3]},
   {id: 'near', u0: -15.3, u1: 13.7, v0: 10.86, v1: 21.066, rows: 14, face: 'near', tread: HALL.row, rise: HALL.rise, base: 0.205, aisles: [2.8, -5.85, 11.75, -14.65], slant: [0, 0.258]},
 ]
 const standOf = (face: StandFace) => HALL_STANDS.find(s => s.face === face)!
@@ -153,6 +153,9 @@ export const S1_LETTERS: readonly (Readonly<Record<number, string>>)[] = [
   {4: '..bbb....bbbbbb.', 5: '.....b.....b..b.', 6: '......b....b..b.', 7: '.......b...b..b.', 8: '.......b...b..b.', 9: '..bbbbbb...b..b.', 10: '..b.............'},
   {4: 'b.bbbbbb.b....b.', 5: 'b......b.b....b.', 6: 'b......b.b....b.', 7: 'b..b...b.b....b.', 8: 'b..b...b......b.', 9: 'b.bbbbbb.bbbbbb.'},
 ]
+
+/** the notice in the corridor that points into the hall (D 0:21), word by word as it hung; a direction, no club's words */
+export const HALL_ARROW: readonly string[] = ['כניסה', 'לאולם', 'הכדורסל']
 
 /** what S1's low boards said, over and over, right to left (A 03:45-03:51): the club's own words, Hapoel's skin only */
 export const S1_WORDS: readonly string[] = ['הפועל ת"א', 'אדום לכל החיים']
@@ -260,6 +263,8 @@ export function hallPlan(crossing: number, sideW: number, side: number): HallPla
     }
   }
   things.push({...R(kiosk.u0, kiosk.u1, kiosk.v0, kiosk.v1), id: 'kiosk', h: 2.3}, {...R(toilets.u0, toilets.u1, toilets.v0, toilets.v1), id: 'toilets', h: 2.6})
+  // the red column beside the way in (A 03:55): he passes between it and S1's end, never through it
+  { const f = HALL_SHELL.frames[3]; things.push({...R(f.u0 - 0.2, f.u0 + 0.2, f.v - 0.15, f.v + 0.15), id: 'column', h: 9}) }
   // the scorers' desk and the team benches in front of S2 (A 03:31, C 05:30; B 00:00 shows the bench side across from S1)
   const F = HALL_FIXTURES
   things.push({...R(F.desk.u0, F.desk.u1, F.desk.v0, F.desk.v1), id: 'desk', h: F.desk.h})
@@ -276,9 +281,18 @@ export function hallPlan(crossing: number, sideW: number, side: number): HallPla
 
 /** inside the hall's walls */
 export const inHall = (h: HallPlan, x: number, z: number): boolean => x >= h.lot.x0 && x <= h.lot.x1 && z >= h.lot.z0 && z < h.frontZ
+/** behind the end bank's lip: the street door, the corridor and the ways in, all under a low ceiling */
+export const inHallWay = (h: HallPlan, x: number, z: number): boolean => inHall(h, x, z) && toBowl(hallCentre(h), x, z).u < h.bowl.stands.find(s => s.face === 'x0')!.u1
 /** the lens stays under the roof and inside the walls while he is in the hall */
 export function hallLens(h: HallPlan, x: number, z: number): {x: number; z: number} {
   return {x: Math.max(h.lot.x0 + 1, Math.min(h.lot.x1 - 1, x)), z: Math.max(h.lot.z0 + 1, Math.min(h.frontZ - 0.8, z))}
+}
+
+/** where he turns out of the way in onto the court the lens would swing in behind the deep bank's red end: how far it may go
+ *  that way (world x), or null when he is anywhere else. It lets go by degrees toward the mouth, where the lens held there would stand on top of him */
+export function hallCornerLens(h: HallPlan, x: number, z: number): number | null {
+  const c = hallCentre(h), {u, v} = toBowl(c, x, z), end = h.bowl.stands.find(s => s.face === 'x0')!, deep = h.bowl.stands.find(s => s.face === 'near')!
+  return inHall(h, x, z) && u > end.u1 - 1 && u < deep.u0 + 1.6 && v > 5 && v < deep.v0 ? c.x + deep.v0 - 0.3 + 4 * Math.max(0, v - 8.6) : null
 }
 
 /** the height of the floor under a point on a stand (a row's step, S2's landing), or null off the stands */
