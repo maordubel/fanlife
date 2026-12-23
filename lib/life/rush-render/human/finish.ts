@@ -128,3 +128,23 @@ export function detail(m: THREE.MeshStandardMaterial, lite = false, finish = sur
   m.customProgramCacheKey = () => 'life-detail-' + finish + (groom ? '-groom' : '') + (finish === 'cloth' && denim(m.name) ? '-denim' : '') + (dyed ? '-dye' : '') + (lite ? '-lite' : '')
   m.needsUpdate = true
 }
+
+/**
+ * A football shirt's cloth (`jersey.ts`): a fine knit seen only from close by, the light raking over its folds, and the
+ * soft sheen of polyester at the edge. Its picture is painted flat; everything that is light is done here.
+ */
+export function knit(m: THREE.MeshStandardMaterial, lite = false) {
+  if (finished.has(m)) return
+  finished.add(m); m.roughness = 0.74; m.metalness = 0
+  m.onBeforeCompile = shader => {
+    shader.fragmentShader = contour(shader.fragmentShader, true)
+    if (!lite) shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+      #ifdef USE_MAP
+        vec2 loop = vMapUv * vec2(760.0, 760.0);
+        float loopFade = 1.0 - smoothstep(.16, .46, max(fwidth(loop.x), fwidth(loop.y)));
+        diffuseColor.rgb *= 1.0 + .07 * sin(6.28318 * loop.x) * sin(6.28318 * (loop.y + .25 * sin(6.28318 * loop.x))) * loopFade;
+      #endif`)
+  }
+  m.customProgramCacheKey = () => 'life-knit' + (lite ? '-lite' : '')
+  m.needsUpdate = true
+}

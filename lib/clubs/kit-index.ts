@@ -5,6 +5,7 @@ import {kitViews} from './gate-content'
 import {kitTypeKey} from './kit-model'
 import {clubKitArtwork,clubKitSourceRows,kitArt,kitSeasonKey} from './kit-sources'
 import {kitFrontOf,measuredSponsor} from './kit-fronts'
+import {kitsWorn} from './kits-worn'
 import {kitPartsFor} from './kit-parts'
 import {clubKitArchive} from './kitArchive'
 import {cfsFor} from './kit-cfs'
@@ -72,6 +73,7 @@ function buildIndex(data:ClubData) {
  const sourceUrls=new Map((data.sources??[]).map(source=>[source.id,source.url]))
  const worker=club==='hapoel-tel-aviv'?collectorShirts():[]
  const used=new Set<string>()
+ const checked=new Set(kitsWorn(club)?.checked??[])
  const records=kits.map(kit=>{
   const ids=[kit.id,...(kit.also??[])], assets:KitMedia[]=[]
   const front=kitFrontOf(kit)
@@ -118,7 +120,9 @@ function buildIndex(data:ClubData) {
   }
   const unique=assets.filter((a,i)=>a.url!=='/kits/fka-2026-27-away.webp'&&assets.findIndex(x=>x.url===a.url)===i)
   for(const a of unique)used.add(a.url)
-  return {id:kit.id,aliases:ids.slice(1),kit,assets:unique,parts:kitPartsFor(club,kit),
+  // its record in the kit book (lib/kit/worn): cut, cloth, crest, maker and sponsor by measure, for whoever draws the shirt itself
+  const drawing=art?/\/svg\/([^/]+)\.svg$/.exec(art.svg)?.[1]:undefined
+  return {id:kit.id,worn:drawing?{club,id:drawing,checked:checked.has(drawing)}:null,aliases:ids.slice(1),kit,assets:unique,parts:kitPartsFor(club,kit),
    sponsorBox:measuredSponsor(front),shirtOutline:front?.outline,approximate:art?.approximate??null,
    photo:unique.find(a=>a.kind==='garment-photo')?.url??null,svg:art&&!art.approximate?art.svg:null}
  })
@@ -143,6 +147,7 @@ function buildIndex(data:ClubData) {
   if(photo)add('indexed-photo',row.id,row.season,row.type,media('garment-photo',photo,row.reference??null,'source-record'))
   indexSource(row,{...media('svg-reconstruction','/club-kits/'+club+'/svg/'+row.id+'.svg',row.reference??null,'source-record'),approximate:!!row.readUnsure})
  }
+ for(const row of kitsWorn(club)?.added??[])add('owner',row.id,row.season,row.slot,media('historical-drawing',row.src,null,'source-record'))
  for(const row of clubKitSourceRows(club)){
   if(row.image)indexSource(row,media('source-image',row.image,row.reference??null,'source-record'))
  }

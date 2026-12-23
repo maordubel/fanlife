@@ -3973,6 +3973,58 @@
       ],
       "confidence": 2,
       "noteHe": "הסטים של משחקי היציע, נבנו בבלנדר בריפו הזה: היציע, השער, החצר, התוף, הדגל, האבוקה והקהל בשלוש תקופות (הגופים של המשחק עצמו, בתנוחות עמידה וקפיצה)."
+    },
+    {
+      "key": "kit-worn-book-2026-12-23",
+      "kind": "generated",
+      "origin": "procedural",
+      "folder": "public/club-kits/worn",
+      "match": [
+        "*.json",
+        "shot/*/*.webp"
+      ],
+      "sourceUrl": null,
+      "sourceTitle": "scripts/kits/worn · docs/rules/kit-worn-book.md · scripts/kits/jersey",
+      "treatment": [
+        "lossy-webp-measured"
+      ],
+      "confidence": 2,
+      "noteHe": "ספר החולצות של כל מועדון (רשומה לכל חולצה) ותמונת הבגד של כל חולצה שנבדקה מול המקור: הבגד עצמו נבנה אצלנו בסימולציית בד ב-Blender ונצבע מהרשומה. סמלי המועדונים, היצרנים והספונסרים שעל החולצות שייכים לבעליהם."
+    },
+    {
+      "key": "kit-worn-marks-2026-12-23",
+      "kind": "ui",
+      "origin": "archive-scan",
+      "folder": "public/club-kits/worn",
+      "match": [
+        "marks/*.webp"
+      ],
+      "sourceUrl": null,
+      "sourceTitle": "public/club-kits/<club>/svg · scripts/kits/worn/build.mjs",
+      "treatment": [
+        "trim-alpha",
+        "encode-webp"
+      ],
+      "confidence": 2,
+      "noteHe": "סמל המועדון, היצרן והספונסר של כל חולצה, מודפסים מתוך שכבות הציור של ארכיון המדים שכבר בריפו. אותם פיקסלים, בלי ציור מחדש; הסימנים שייכים לבעליהם."
+    },
+    {
+      "key": "kit-worn-own-marks-2026-12-23",
+      "kind": "ui",
+      "origin": "archive-scan",
+      "folder": "public/club-kits/worn",
+      "match": [
+        "own/*.webp"
+      ],
+      "sourceUrl": null,
+      "sourceTitle": "brand/source/kits/hapoel-owner · public/club-kits · scripts/kits/worn/cut-marks.py",
+      "treatment": [
+        "cut-from-sheet",
+        "trim-alpha",
+        "encode-webp"
+      ],
+      "confidence": 2,
+      "noteHe": "כיתובים וסמלים שנחתכו מציורי החולצות של הבעלים ומתצלומי הארכיון שבריפו, כדי שכל חולצה תישא את הסמל והספונסר של העיצוב שלה. הסימנים שייכים לבעליהם."
     }
   ]
 }
