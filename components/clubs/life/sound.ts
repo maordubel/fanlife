@@ -86,7 +86,12 @@ export class LifeSound implements VoiceOut {
 
   /* ---------- iOS: unlock on the first tap, and wake again after the system suspends the context ---------- */
   private unlocked = false
-  private nudge = () => { const c = this.ctx; if (c && this.on && c.state !== 'running') void c.resume().catch(() => { /* the next tap tries again */ }) }
+  private nudge = () => {
+    const c = this.ctx; if (!c || !this.on) return
+    if (c.state !== 'running') void c.resume().catch(() => { /* the next tap tries again */ })
+    // a score the browser refused is asked for again inside the tap itself: on an iPhone only this one is granted
+    const d = this.live; if (d && d.el.paused && d.stopAt === 0 && !document.hidden) void d.el.play().catch(() => { /* the next tap */ })
+  }
   private unlock(c: AudioContext) {
     if (this.unlocked) return
     this.unlocked = true
@@ -96,6 +101,17 @@ export class LifeSound implements VoiceOut {
       window.addEventListener('pointerdown', this.nudge, {passive: true}); window.addEventListener('touchend', this.nudge, {passive: true}); window.addEventListener('keydown', this.nudge)
       document.addEventListener('visibilitychange', this.nudge)
     } catch { /* no window */ }
+  }
+
+  /** Call from the tap that opens the game (soundPrime.ts): the score's element is started and held inside the tap, so
+   *  the opening film, which begins with no further touch, is allowed its music. */
+  prime(track: MusicTrack) {
+    this.wake()
+    const d = this.ctx && this.on && !this.live ? this.deck() : null
+    if (!d) return
+    d.track = track; d.el.preload = 'auto'; d.el.src = `/life/music/${track}.${this.musicExt()}`
+    const hold = () => { if (this.live !== d) d.el.pause() }
+    void d.el.play().then(hold, () => { /* refused: the next tap asks again */ })
   }
 
   /** Call from a gesture. Browsers refuse audio that nobody asked for. */
@@ -442,6 +458,24 @@ export class LifeSound implements VoiceOut {
     void d.el.play().catch(() => { /* refused until a gesture: the next call tries again */ })
     this.live = d
     this.ramp(d, level, fade)
+  }
+  /** The music a film is cut to: `track` from its second `from`, started with the film. Answers the film's second by the
+   *  music's own clock (null: not sounding, the film keeps its own time). Called every frame; it fades like any other
+   *  track once the director has the score back. */
+  private askedAt = 0
+  filmMusic(track: MusicTrack, from: number, level: number, t: number): number | null {
+    if (!this.ctx || !this.on || level <= 0.001 || this.missing.has(track)) return null
+    const fresh = this.live?.track !== track
+    if (fresh) { this.mem = left(this.mem, track, performance.now() / 1000, from + t); this.music(track, level, 0.15) }
+    const d = this.live
+    if (!d || d.track !== track) return null
+    if (d.stopAt) this.music(track, level, 0.15)
+    // (refused, or stopped by the system: asked for again twice a second, and by any tap)
+    if (d.el.paused && performance.now() - this.askedAt > 500) { this.askedAt = performance.now(); void d.el.play().catch(() => { /* asked again */ }) }
+    if (d.el.paused || d.el.readyState < 3) return null
+    // (it began late: the cut it belongs to is where the film is now)
+    if (Math.abs(d.el.currentTime - from - t) > 1.2) { try { d.el.currentTime = from + t } catch { /* not seekable yet */ } return null }
+    return d.el.currentTime - from
   }
   /** the score and the air step back under a reel or a cinema cut with its own sound, and come back after (cinema layer);
    *  a voice ducks them by itself through the voice pipeline. The music's own volume is the director's (music.ts). */

@@ -146,7 +146,7 @@ import {homeUse, roomAt, type HomeUse} from '@/lib/life/hood/places/home'
 import {inYard, schoolRoomAt, schoolUse, type SchoolUse} from '@/lib/life/hood/places/school'
 import {SWAP_FLAG, deskIsHis, swapKey, swapState, yardOpen} from '@/lib/life/hood/school'
 import {CLIP_PAY, clipFlag, morningAfter} from '@/lib/life/hood/home'
-import {bridgeDue, filmEnds, bridgeForAge, bridgeForDay, bridgeTitle, bridgesAlive, dayIndex, decadeOf, filmAfter, filmCues, filmFrame, filmLength, filmNightOf, filmWith, isBridge, walkHomeOf, type BridgeAsk, type FilmFrame, type FilmId, type FilmWorld} from '@/lib/life/hood/film'
+import {bridgeDue, filmEnds, bridgeForAge, bridgeForDay, bridgeTitle, bridgesAlive, dayIndex, decadeOf, filmAfter, filmCues, filmFrame, filmLength, filmNightOf, filmScore, filmWith, isBridge, walkHomeOf, type BridgeAsk, type FilmFrame, type FilmId, type FilmWorld} from '@/lib/life/hood/film'
 import {buyShirt, cupboardOf, stubKept, type KeepSource, type Stub} from '@/lib/life/hood/cupboard'
 import {slipKey, slipOf} from '@/lib/life/hood/slip'
 import {MISSIONS} from '@/lib/life/hood/story'
@@ -184,7 +184,7 @@ import {Indicators} from './Indicators'
 import {INDICATOR_MAX, INDICATOR_MS, STAMP_MS, fresh, indicatorsFor, stampFor, type Indicator, type Stamp} from '@/lib/life/hood/story/indicators'
 import {trackOfMission} from '@/lib/life/hood/story/tracks'
 import {localOf} from '@/lib/life/hood/story/script/clubs'
-import {ARRIVAL_FLAG, arrivalDue, WALK_IN_AT_GATE, walkInFlag} from '@/lib/life/hood/arrival'
+import {ARRIVAL_FLAG, arrivalDue, openingFilm, WALK_IN_AT_GATE, walkInFlag} from '@/lib/life/hood/arrival'
 import {CUT_MS, cutDue, cutSpot} from '@/lib/life/hood/cut'
 import {clubLang, langDir, loadLang, setScreenLang, type Lang} from '@/lib/life/hood/lang'
 import {Cine} from './Cine'
@@ -249,6 +249,7 @@ import {boardsFor} from '@/lib/life/hood/boards'
 import {DOOR_SCARF, MUM_LINE, doorScarfThere, tuneAt, tunePress, tuneStart, tuneZone, tunedFlag, type Tune} from '@/lib/life/hood/tune'
 import {nextMissions} from '@/lib/life/hood/story'
 import {LifeSound} from '../sound'
+import {takeSound} from '../soundPrime'
 import css from './hood.module.css'
 import {InstallButton, type InstallLabels} from '@/components/pwa/Install'
 import {ArchivePreview} from './ArchivePreview'
@@ -261,6 +262,7 @@ import {KeyBindsRow} from './KeyBindsRow'
 import {FullscreenRow} from './FullscreenRow'
 import {backStep, holdsBack, popGuard, stickOf, translate, type KeyBinds} from '@/lib/life/hood/keymap'
 import {lookPrompt} from '@/lib/life/hood/help/prompts'
+import {filmRoad} from '@/lib/life/hood/filmRoad'
 import {capOf, capShowing, crowdRose, type Cap} from '@/lib/life/hood/soundCaption'
 import {kitPictures, openPreview, reopen, ticketOf, TICKET_KEY, type Preview} from '@/lib/life/hood/archivePreview'
 
@@ -525,6 +527,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   soundOn.current = settings.sound; voicesOnRef.current = settings.voices !== false; musicVol.current = settings.music; capOn.current = settings.captions !== false; bindsRef.current = settings.keys ?? {}
   useEffect(() => {
     // synthesised cues only (sound.ts); browsers refuse audio nobody asked for, so the first gesture wakes it
+    { const s = takeSound(); if (s) { if (soundOn.current) soundRef.current = s; else s.close() } }
     const wake = () => { if (!soundOn.current) return; if (!soundRef.current) soundRef.current = new LifeSound(); soundRef.current.wake() }
     window.addEventListener('pointerdown', wake, {once: true}); window.addEventListener('keydown', wake, {once: true})
     // the one door for every other sound in the game (sfx.ts): the story's stamps, popups and indicators call it by name
@@ -1183,6 +1186,14 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       const line = !v ? null : id === 'kick-off' ? v.sides ?? '' : id === 'the-goal' ? [v.sides, goalScore.current].filter(Boolean).join(' ') : know === 'result' ? (v.title && v.result && !v.title.includes(v.result) ? `${v.title} · ${v.result}` : v.result ?? v.title ?? '') : v.sides ?? ''
       goalScore.current = null; setFilmGoal(id === 'the-goal' ? goalLine.current : null); goalLine.current = null
       setFilmNight(v && (line || id === 'kick-off') ? {date: v.date, line: line ?? ''} : null) }
+    // the opening's run is taken on the longest clear pavement by his own door (filmRoad.ts), the lens on its open side
+    if (id === 'first-run') {
+      const road = filmRoad(level, level.start, level.goal)
+      if (!road) { then?.(); return }
+      run.sim.x = road.from.x; run.sim.z = road.from.z
+      filmRef.current = {id, t: 0, world: {hero: road.from, who: road.from, toward: road.to, side: road.side, tall: window.innerWidth < window.innerHeight * 0.8, small: true}, shot: -1, cues: filmCues(id), frame: null}
+      afterFilm.current = then; startFilm(); return
+    }
     // inside the ground the picture looks at the pitch, and whoever is in it stands beside him at the barrier
     const st = level.hood!.stand
     if ((id === 'kick-off' || id === 'the-goal') && st) {
@@ -1651,15 +1662,11 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       const nm = shellRef.current.name || heroDefault, card = whoCard({name: nm, age: p.state.age, town: club.town ?? null, year: yearOf(club.born, p.state.age), dad: dadName, mum: castName(club.id, 'mum', packNamesOf(club), hoodWord), club: club.skin.name})
       setEntry({kind: 'who', kicker: card.kicker, name: card.name, lines: card.lines, go: card.go}); go({t: 'story'})
     }
-    // every life opens on the shoulders (the screenplay's OPEN.01): no control, no clock, no score; then who he is, then his room
+    // every life opens on the run to the noise (film.ts → FIRST_RUN), in his own street, cut to the owner's music: no control, no clock, no result; then who he is, then his room
     if (!chapterAt && runRef.current) {
       const r = runRef.current, wake = {x: r.sim.x, z: r.sim.z, h: r.sim.heading}
-      r.sim.x = level.start.x; r.sim.z = level.start.z
-      // (reduced motion, or nobody to carry him: the film is not played and the life opens at once, once)
-      // (the hook is staged in its own picture: cine 'open'; the street film `on-the-shoulders` stays for the QA's film(id))
-      const shoulders = () => playCine('open', () => { r.sim.x = wake.x; r.sim.z = wake.z; r.sim.heading = wake.h; open() })
-      // the cold open (City of God): flashes cut to black on a drum, then the shoulders
-      cinemaRef.current?.push(flashCut('cold')); shoulders()
+      // (reduced motion, nobody beside him or no clear pavement: the film is not played and the life opens at once, once)
+      playFilmRef.current?.(openingFilm(club.id), () => { r.sim.x = wake.x; r.sim.z = wake.z; r.sim.heading = wake.h; open() })
       return
     }
     open()
@@ -2401,7 +2408,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         const h = level.hood, ps = playRef.current.state, open = playRef.current.plan ? ps.open : null
         const mp: MusicPlace = musicPlace({inHome: !!h?.home && roomAt(h.home, sim.x, sim.z) !== null, inSchool: !!h?.yard && (inYard(h.yard, sim.x, sim.z) || schoolRoomAt(h.yard, sim.x, sim.z) !== null), inStand: !!h?.stand && (inStand(h.stand, sim.x, sim.z) || atBarrier(h.stand, sim.x, sim.z)), nearKiosk: atPlaceRef.current === 'kiosk'})
         const mu = direct({place: mp, town: townOfClub(club.id), clock: clockRef.current, dayIx: dayIndex(ps.week, ps.day), matchday: ps.day === 6, mood: open ? moodOf({id: open.id, challenge: feelRef.current.ch?.c.kind ?? null}) : null, talking: scr === 'dialogue', moment: musicMoment(scr, !!dramaRef.current, endOpenRef.current), film: !!filmRef.current, crowd: Math.min(1, (sc.ground?.level ?? 0) * 2), covered: isFull(scr) || isCrane(scr), volume: musicVol.current, quiet: reducedRef.current})
-        snd?.music(mu.track, mu.level, mu.fade)
+        // (a film cut to a track of the owner's plays it itself, below, on every frame)
+        if (!(filmRef.current && !filmRef.current.reveal && filmScore(filmRef.current.id))) snd?.music(mu.track, mu.level, mu.fade)
         surface = sc.floor
       }
       if (snd && playing && stepGap > 0) { stepIn -= real; if (stepIn <= 0) { stepIn = stepGap; snd.setSurface(surface); snd.play('step') } } else stepIn = 0.1
@@ -2507,10 +2515,12 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       if (fm) {
         // (a QA film slowed by ?filmrate= counts the real seconds uncapped, so a slow machine films it at exactly that rate)
         fm.t += (filmRate.current === 1 ? Math.min(real, 0.1) : real) * filmRate.current
+        // cut to music: the film's seconds are the track's own, so every cut falls on its beat; with the sound off or the file late it keeps its own time
+        { const sc = fm.reveal ? null : filmScore(fm.id); if (sc) { const at = soundRef.current?.filmMusic(sc.track, sc.from, sc.level * Math.min(1, musicVol.current / 0.8), fm.t) ?? null; if (at !== null && Math.abs(at - fm.t) < 1.2) fm.t += Math.max(-real * 0.5, (at - fm.t) * Math.min(1, real * 6)) } }
         while (fm.cues.length && fm.cues[0]!.at <= fm.t) cue(fm.cues.shift()!.cue)
         const fr = fm.reveal ? revealFrame(fm.reveal.id, fm.reveal.shots, fm.t, fm.world, fm.shot) : filmFrame(fm.id, fm.t, fm.world, fm.shot)
         fm.frame = fr
-        if (fr.shot !== fm.shot) { if (fr.mark === 'turn') { turnRef.current?.(); turnRef.current = null } fm.shot = fr.shot; if (fr.fx?.say) { const tx = storyWord(fr.fx.say as never, {}); setNarr({key: fr.fx.say, text: tx}); voiceSay.current('narrator', fr.fx.say, tx) } setGlass({fx: fr.fx, shot: fr.shot, caption: fr.caption, insert: fr.insert, inPicture: !!fr.prop && !!shirtRef.current && fr.insert !== 'shirt', prompt: lookPrompt(fm.id, fr.shot)}) }
+        if (fr.shot !== fm.shot) { if (fr.mark === 'turn') { turnRef.current?.(); turnRef.current = null } fm.shot = fr.shot; if (fr.fx?.say) { const tx = storyWord(fr.fx.say as never, {}), nk = fr.fx.say; setNarr({key: nk, text: tx}); /* a line stays for as long as it is said, then the picture is left alone */ window.setTimeout(() => setNarr(n => n?.key === nk ? null : n), (1.6 + tx.split(/\s+/).length * 0.42) * 1000); voiceSay.current('narrator', fr.fx.say, tx) } setGlass({fx: fr.fx, shot: fr.shot, caption: fr.caption, insert: fr.insert, inPicture: !!fr.prop && !!shirtRef.current && fr.insert !== 'shirt', prompt: lookPrompt(fm.id, fr.shot)}) }
         { const len = fm.reveal ? revealLength(fm.reveal.shots) : filmLength(fm.id)
           if (fm.t >= len && speaking.current && fm.t < len + 6) fm.t = Math.min(fm.t, len + 6)
           else if (fm.t >= len) { endFilmRef.current(); return } }

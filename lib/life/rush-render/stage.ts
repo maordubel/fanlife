@@ -12,6 +12,7 @@ import {crowdUp, heldShown, holdPose, showHeld, standSeen, surgeTick, SURGE0, ty
 import * as THREE from 'three'
 import {STAND_CAMERA} from '@/lib/life/hood/standRoute'
 import {attention} from '../hood/district/direction'
+import {filmPose} from './filmPose'
 import {bikeScale, newPedals, pedal, wheels} from './wheels'
 import {EffectComposer} from 'three/examples/jsm/postprocessing/EffectComposer.js'
 import {RenderPass} from 'three/examples/jsm/postprocessing/RenderPass.js'
@@ -60,6 +61,7 @@ import {yardOpen} from '@/lib/life/hood/school'
 import {lensYaw, type LensYaw} from '@/lib/life/hood/steer'
 import {roomAt, type RoomId} from '@/lib/life/hood/places/home'
 import {armInFlat, chaseRig, flatWalls, mixRig, roomRig} from '@/lib/life/hood/places/frame'
+import {pitchBodies, warmUpMen} from './look/pitchBodies'
 import {pitchAt, pitchPlay} from '@/lib/life/hood/pitchPlay'
 import {hallCamera} from './look/hallBowl'
 import {hallHeight, inHall} from '@/lib/life/hood/places/hall'
@@ -523,22 +525,27 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       const matchField = new THREE.Group()
       matchField.name = 'matchday-field'
       scene.add(matchField)
-      standDress = dressStand({field:matchField, standView:o.standView, pilotClub: pilotCity ? cityClub : undefined, calendar: o.terraceCalendar?.() != null ? o.terraceCalendar : pilotCity ? () => level.hood?.year ?? 1988 : undefined, support: o.terraceCue, reduced, scene, plan: inside, skin, lite, night, rnd: standRnd, keep, std, floor: standFloor, banned: h => bannedColour(h, skin)})
+      standDress = dressStand({eye: cam, field:matchField, standView:o.standView, pilotClub: pilotCity ? cityClub : undefined, calendar: o.terraceCalendar?.() != null ? o.terraceCalendar : pilotCity ? () => level.hood?.year ?? 1988 : undefined, support: o.terraceCue, reduced, scene, plan: inside, skin, lite, night, rnd: standRnd, keep, std, floor: standFloor, banned: h => bannedColour(h, skin)})
       // the match on the pitch (pitchPlay.ts): twenty-two shapes in two colours and a ball, played from the night's timeline
       { const ours = bannedColour(skin.p, skin) ? '#8a8f99' : skin.p, lum = (h: string) => { const c = C(h); return c.r * 0.3 + c.g * 0.59 + c.b * 0.11 }
         const theirs = lum(ours) > 0.5 ? '#23252b' : '#efe9dc'
         const bodyG = keep(new THREE.CapsuleGeometry(0.32, 1.0, 3, 8)), headG = keep(new THREE.SphereGeometry(0.2, 8, 6))
         const bodies = new THREE.InstancedMesh(bodyG, keep(std('#ffffff', {roughness: 0.8})), 22), heads = new THREE.InstancedMesh(headG, keep(std('#d9a47a', {roughness: 0.8})), 22)
-        for (let i = 0; i < 22; i++) bodies.setColorAt(i, C(i < 11 ? (i === 0 ? '#3a8f5a' : ours) : (i === 11 ? '#c9a23a' : theirs)))
+        for (let i = 0; i < 22; i++) bodies.setColorAt(i, C(i < 11 ? (i === 0 ? '#3a8f5a' : ours) : (i === 11 ? '#5b6472' : theirs)))
         const ballM = new THREE.Mesh(keep(new THREE.IcosahedronGeometry(0.22, 1)), keep(std('#f4f2ec', {roughness: 0.5})))
+        // the men themselves (look/pitchBodies.ts): these shapes stand until they arrive
+        const squad = pitchBodies(matchField, {ours, theirs, keeper: ['#3a8f5a', '#5b6472'], arrived: () => {}}); keep(squad)
+        const mid = {x: (inside.pitch.x0 + inside.pitch.x1) / 2, z: (inside.pitch.z0 + inside.pitch.z1) / 2}
         bodies.visible = heads.visible = ballM.visible = false; bodies.frustumCulled = heads.frustumCulled = false; matchField.add(bodies, heads, ballM)
         let played: {tl: object; p: import('../hood/pitchPlay').PitchPlay} | null = null
         pitchMen = (m, t) => {
-          const on = !!m && m.sec >= 0; bodies.visible = heads.visible = ballM.visible = on
+          const on = !!m && m.sec >= 0; ballM.visible = on; bodies.visible = heads.visible = on && !squad.up
+          if (!on && squad.up) { if (cam.position.z < inside.wallZ) squad.lay(warmUpMen(mid.x, mid.z, reduced ? 0 : t), inside.pitch.y, t); else squad.hide() }
           if (!on || !m) return null
           if (!played || played.tl !== m.tl) played = {tl: m.tl, p: pitchPlay(m.tl, {x0: inside.pitch.x0, x1: inside.pitch.x1, z0: inside.pitch.z0, z1: inside.pitch.z1}, 11)}
           const f = pitchAt(played.p, m.sec), y = inside.pitch.y
-          f.men.forEach((mm, i) => { const bob = Math.abs(Math.sin(t * 9 + i)) * 0.06 * mm.run
+          if (squad.up) squad.lay(f.men, y, t)
+          else f.men.forEach((mm, i) => { const bob = Math.abs(Math.sin(t * 9 + i)) * 0.06 * mm.run
             m4.compose(tmp.set(mm.x, y + 0.82 + bob, mm.z), q.setFromAxisAngle(up, mm.face), one); bodies.setMatrixAt(i, m4)
             m4.compose(tmp.set(mm.x, y + 1.62 + bob, mm.z), q, one); heads.setMatrixAt(i, m4) })
           bodies.instanceMatrix.needsUpdate = heads.instanceMatrix.needsUpdate = true; if (bodies.instanceColor) bodies.instanceColor.needsUpdate = true
@@ -1971,7 +1978,12 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
         // (a hand goes to the boy; HIS hand, in a film with his own child in it, goes to the child)
         const kidA = isHero ? film.cast.find(c => c.who === 'kid') : null
         const p = a.pose, r = p.reach && !isHero ? {x: film.hero.x, y: p.reach === 'chest' ? chest : shoulder, z: film.hero.z} : p.reach && kidA ? {x: kidA.x, y: 0.94, z: kidA.z} : null
-        pose(fig, {speed: p.speed ?? 0, mood: p.mood ?? 'warm', joy: p.joy ?? 0.5, lookDown: p.lookDown ?? 0, celebrate: !!p.celebrate, gesture: p.gesture ?? null, bend: p.bend ?? 0, gaze: true, reach: r}, t, dt)
+        // (a film's heights are over its own ground: the street's kerb under him is added)
+        const gy = fig.position.y, up = (q: import('../hood/film').FilmPoint | null | undefined) => (q ? {x: q.x, y: q.y + gy, z: q.z} : q)
+        const fp = filmPose(p.handR || p.handL ? {...a, pose: {...p, handR: up(p.handR), handL: up(p.handL)}} : a, isHero ? heroBody(heroAgeNow()).height * 0.93 : 1.64, r)
+        // a cut opens on the pose the shot is in, never on the way to it from the last one
+        if (film.cut) for (let i = 0; i < 6; i++) pose(fig, fp, t, 0.2)
+        pose(fig, fp, t, dt)
       }
       act(hero, film.hero, true); hero.visible = true
       // the scarf goes on IN the film of it: not there, and then there

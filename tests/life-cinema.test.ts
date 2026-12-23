@@ -81,7 +81,7 @@ describe('LIFE · cinema · the cuts', () => {
     expect(lostNight({match: {homeGoals: 1, awayGoals: 6, us: 'away'}})).toBe(false)
     expect(lostNight(null)).toBe(false)
   })
-  it('titles the acts of the life and the roads, and opens a life on its flashes', () => {
+  it('titles the acts of the life and the roads, and keeps the flashes a life comes back to', () => {
     for (const st of ['child', 'teen', 'young', 'adult'] as const) {
       const c = stageCut(st, word)
       expect(c.k === 'stage' && c.text.length).toBeGreaterThan(20)

@@ -6,9 +6,6 @@
  * celebrations." Each film follows its scene's beats (the screenplay stays with the owner; the digest of each film's
  * beats is in the comment above it): who is there, what he wears, where he stands, what he sees.
  *
- *  · `open`        OPEN.01 · Shoulders — the documentary prologue of every life (owner, 14.12.2026): the very first time, at
- *                  five, on Dad's shoulders, nothing to play; the game begins when Dad takes him to the first match (F01): the vendor's scarf, two radios, the stranger's
- *                  welcome, the step brushed clean, grass at the child's eye level, the embrace at the goal, lowered at home.
  *  · `first-match` first-noise (6): Dad walks him to the ground; the film takes over at the gate: the turnstile, the climb,
  *                  the breath at the mouth on Dad's shoulders, minutes of match, the goal, the end going up, the lift and
  *                  the hug, full time, the walk home.
@@ -33,14 +30,14 @@ const W = -Math.PI / 2, E = Math.PI / 2
 export const DAD_GAP = 26
 /** a boy this young is carried on the shoulders to see; older, he stands */
 export const RIDE_UNDER = 9
-export const CINE_IDS: readonly CineId[] = ['open', 'first-match', 'first-away', 'cup-final', 'dream-dies', 'derby', 'last-away']
+export const CINE_IDS: readonly CineId[] = ['first-match', 'first-away', 'cup-final', 'dream-dies', 'derby', 'last-away']
 /** the chapter each film follows; the hook plays at the start of a life (it shows the night of the first match) */
-export const CINE_AFTER: Readonly<Record<CineId, string | null>> = {open: null, 'first-match': 'first-noise', 'first-away': 'first-away', 'cup-final': 'too-dear', 'dream-dies': 'stand-through-it', derby: 'their-banner', 'last-away': 'last-away'}
+export const CINE_AFTER: Readonly<Record<CineId, string | null>> = {'first-match': 'first-noise', 'first-away': 'first-away', 'cup-final': 'too-dear', 'dream-dies': 'stand-through-it', derby: 'their-banner', 'last-away': 'last-away'}
 /** the chapter whose archive night a film shows */
-export const CINE_NIGHT: Readonly<Record<CineId, string | null>> = {open: null, 'first-match': 'first-noise', 'first-away': 'first-away', 'cup-final': 'too-dear', 'dream-dies': 'stand-through-it', derby: 'their-banner', 'last-away': null}
-export const CINE_AGE: Readonly<Record<CineId, number>> = {open: 5, 'first-match': 6, 'first-away': 14, 'cup-final': 15, 'dream-dies': 17, derby: 23, 'last-away': 60}
-const WANT: Readonly<Record<CineId, Want>> = {open: 'ours', 'first-match': 'ours', 'first-away': 'ours', 'cup-final': 'ours', 'dream-dies': 'against', derby: 'ours', 'last-away': 'none'}
-const GROUND: Readonly<Record<CineId, GroundKind>> = {open: 'home', 'first-match': 'home', 'first-away': 'away', 'cup-final': 'final', 'dream-dies': 'home', derby: 'home', 'last-away': 'away'}
+export const CINE_NIGHT: Readonly<Record<CineId, string | null>> = {'first-match': 'first-noise', 'first-away': 'first-away', 'cup-final': 'too-dear', 'dream-dies': 'stand-through-it', derby: 'their-banner', 'last-away': null}
+export const CINE_AGE: Readonly<Record<CineId, number>> = {'first-match': 6, 'first-away': 14, 'cup-final': 15, 'dream-dies': 17, derby: 23, 'last-away': 60}
+const WANT: Readonly<Record<CineId, Want>> = {'first-match': 'ours', 'first-away': 'ours', 'cup-final': 'ours', 'dream-dies': 'against', derby: 'ours', 'last-away': 'none'}
+const GROUND: Readonly<Record<CineId, GroundKind>> = {'first-match': 'home', 'first-away': 'away', 'cup-final': 'final', 'dream-dies': 'home', derby: 'home', 'last-away': 'away'}
 /** whose terraces burn flares, from when (the ultras' ends of the Mediterranean and the Balkans); nowhere else, never before */
 export const FLARES_FROM: Readonly<Record<string, number>> = {'hapoel-tel-aviv': 1985, olympiacos: 1980, panathinaikos: 1980, 'aek-athens': 1980, 'partizan-belgrade': 1980, 'zrinjski-mostar': 1995, fenerbahce: 1985, 'al-ahly': 1990, 'hapoel-petah-tikva': 1990, 'maccabi-haifa': 1990}
 export const flaresAllowed = (club: string, year: number | null): boolean => { const f = FLARES_FROM[club]; return f !== undefined && (year === null || year >= f) }
@@ -148,43 +145,6 @@ function climaxShots(b: B, hugLine: string | null): Shot[] {
   if (b.c === 'goal') return [build(b), net('goal'), erupt(b), embrace(b, hugLine)]
   if (b.c === 'whistle' || b.c === 'play') return [build(b), net(b.c), whistle(b), embrace({...b, c: 'whistle'}, hugLine)]
   return [build(b), net(b.c), whistle(b)]
-}
-
-/** OPEN.01 — the hook. No control but skip. Cut to its spine (owner, 18.12.2026: "a hook that pulls, never scares"): the
- *  two coming up the street, the radios, the welcome, the gate, the step, the grass, the goal, home; about twenty-five seconds. */
-function open(c: Climax): Shot[] {
-  const b: B = {c, comp: 'dad', ride: true}
-  return [
-    // the street, long lens: the two coming up toward the lens, the boy riding high; Dad ducks under the vendor's hanging scarf
-    {beat: 'shoulders', dur: 4, light: 'dusk', still: 0.8, cam: [{at: 0, eye: {of: v(106.5, 1.5, -1.4)}, look: {of: 'dad', d: v(0, 2.0, 0)}, fov: 24}, {at: 1, eye: {of: v(107.2, 1.5, -1.5)}, look: {of: 'dad', d: v(0, 2.1, 0)}, fov: 26}],
-      acts: {dad: {path: [at(0, 125, -3.9), at(1, 118.2, -3.9)], face: W, g: [g(0, 'carry', 'warm'), g(0.72, 'bend', 'smile'), g(0.95, 'carry', 'smile')]}, hero: {path: [p(125, -3.9)], face: W, g: [g(0, 'ride', 'smile'), g(0.72, 'down', 'smile'), g(0.95, 'ride', 'laugh')]}, vendor: still(SPOT.vendor[0] + 0.3, SPOT.vendor[2] - 0.8, 0.2, g(0, 'point', 'smile'))},
-      crowd: [[0, 'murmur']], bed: {name: 'crowd-real-murmur', level: 0.5}, lines: [[0.4, 'cine.open.1']]},
-    // a radio at a stranger's ear; behind him, the two go past
-    {beat: 'radio', dur: 2.4, light: 'dusk', still: 0.5, cam: [{at: 0, eye: {of: 'radio', d: v(-2.2, 1.6, 1.0)}, look: {of: 'radio', d: v(0, 1.55, 0)}, fov: 34}, {at: 1, eye: {of: 'radio', d: v(-2.0, 1.6, 0.9)}, look: {of: 'radio', d: v(0, 1.55, 0)}, fov: 33}],
-      acts: {radio: still(113.2, -1.0, W + 0.6, g(0, 'radio', 'neutral')), dad: {path: [at(0, 117.6, -3.9), at(1, 115.2, -3.9)], face: W, g: [g(0, 'carry', 'smile')]}, hero: {path: [p(117.6, -3.9)], face: W, g: [g(0, 'ride', 'smile')]}},
-      crowd: [[0, 'murmur']], bed: {name: 'crowd-real-murmur', level: 0.5}, cues: [[0.1, 'radio']], lines: [[0.3, 'cine.open.2']]},
-    // the stranger's welcome, from beside Dad: the boy up there, the man looking up at him
-    {beat: 'welcome', dur: 4.4, light: 'dusk', still: 0.75, cam: [{at: 0, eye: {of: 'stranger', d: v(0.7, 1.75, -1.0)}, look: {of: 'hero', d: v(0, 0.45, 0)}, fov: 44}, {at: 1, eye: {of: 'stranger', d: v(0.6, 1.75, -0.85)}, look: {of: 'hero', d: v(0, 0.45, 0)}, fov: 42}],
-      acts: {dad: {path: [at(0, 113.6, -3.9), at(1, 112.4, -3.9)], face: W, g: [g(0, 'carry', 'warm'), g(0.3, 'carry', 'laugh')]}, hero: {path: [p(113.6, -3.9)], face: W, g: [g(0, 'ride', 'surprised'), g(0.55, 'ride', 'smile')]}, stranger: {path: [p(110.9, -5.0)], face: E + 0.5, eyes: 'hero', g: [g(0, 'still', 'smile'), g(0.55, 'point', 'laugh')]}},
-      crowd: [[0, 'murmur']], bed: {name: 'crowd-real-murmur', level: 0.5}, lines: [[0.15, 'cine.open.3'], [1.3, 'cine.open.4'], [2.5, 'cine.open.5']]},
-    // the gate: from behind, low; the lights over the wall
-    {beat: 'gate', dur: 3.6, light: 'dusk', still: 0.6, cam: [{at: 0, eye: {of: 'dad', d: v(6.0, 1.1, 0.5)}, look: {of: 'dad', d: v(-10, 3.4, -0.2)}, fov: 54}, {at: 1, eye: {of: 'dad', d: v(5.2, 1.2, 0.45)}, look: {of: 'dad', d: v(-10, 3.8, -0.2)}, fov: 52}],
-      acts: {dad: {path: [at(0, 96, -1.2), at(1, 89.6, -0.3)], face: W, g: [g(0, 'carry', 'proud')]}, hero: {path: [p(96, -1.2)], face: W, g: [g(0, 'ride', 'surprised'), g(0.4, 'look', 'surprised')]}},
-      crowd: [[0, 'murmur'], [0.5, 'sing']], bed: {name: 'amb-stadium', level: 0.45}, cues: [[1.6, 'swell']]},
-    // inside: a hand brushes the concrete step clean; the boy at his side, at the height of the step
-    {beat: 'step', dur: 2.8, still: 0.6, cam: [{at: 0, eye: {of: 'dad', d: v(-1.7, 0.5, 0.7)}, look: {of: 'dad', d: v(-0.3, 0.45, 0.2)}, fov: 46}, {at: 1, eye: {of: 'dad', d: v(-1.55, 0.5, 0.65)}, look: {of: 'dad', d: v(-0.3, 0.45, 0.2)}, fov: 44}],
-      acts: {dad: still(S[0], S[2] - 0.5, W + 0.2, g(0, 'bend', 'warm')), hero: still(S[0] + 0.15, S[2] + 0.2, W - 0.3, g(0, 'look', 'surprised'))},
-      crowd: [[0, 'sing']], bed: {name: 'amb-stadium', level: 0.55}, cues: [[0.4, 'page']]},
-    // the first sight of the grass, at the child's own eye level
-    {beat: 'reveal', dur: 3.4, still: 0.7, cam: [{at: 0, eye: {of: 'hero', d: v(0.7, 1.08, 0.3)}, look: {of: 'centre', d: v(20, 0, 2)}, fov: 52}, {at: 1, eye: {of: 'hero', d: v(0.62, 1.1, 0.28)}, look: {of: 'centre', d: v(8, 0, 1)}, fov: 58}],
-      acts: {hero: still(S[0] + 0.15, S[2] + 0.2, W, g(0, 'look', 'surprised')), dad: still(S[0], S[2] - 0.55, W, g(0, 'still', 'proud'))},
-      crowd: [[0, 'sing']], bed: {name: 'amb-stadium', level: 0.7}, cues: [[0.2, 'reveal']], lines: [[1.0, 'cine.breath']]},
-    ...(c === 'goal' ? [net('goal'), embrace(b, 'cine.open.embrace', 4.6)] : [whistle(b), embrace({...b, c: 'whistle'}, 'cine.open.embrace', 4.6)]),
-    // home: lowered at his door, the ticket creased in his fist
-    {beat: 'home', dur: 4, light: 'night', card: true, still: 0.5, cam: [{at: 0, eye: {of: 'hero', d: v(2.0, 1.15, -0.35)}, look: {of: 'hero', d: v(-0.4, 0.95, -0.1)}, fov: 40}, {at: 1, eye: {of: 'hero', d: v(1.8, 1.15, -0.3)}, look: {of: 'hero', d: v(-0.4, 0.95, -0.1)}, fov: 38}],
-      acts: {hero: still(SPOT.home[0] + 0.3, SPOT.home[2] + 1.15, Math.PI, g(0, 'still', 'warm')), dad: still(SPOT.home[0] - 0.4, SPOT.home[2] + 1.3, Math.PI - 0.5, g(0, 'shoulder', 'warm'))},
-      crowd: [[0, 'leave']], cues: [[0.1, 'door']], lines: [[0.4, 'cine.open.8']]},
-  ]
 }
 
 /** the scarf goes on: close on the two of them under the stand, Dad's hands at his neck, the scarf not there and then there (`SCARF_ON` of the shot) */
@@ -314,9 +274,8 @@ function castOf(id: CineId, ctx: CineCtx): CastRow[] {
   const age = CINE_AGE[id], dad = (s = true): CastRow => ({id: 'dad', role: 'father', age: age + DAD_GAP, scarf: s})
   // the hook is before every chapter: he has nothing yet (the scarf is first-noise's); after it, the life decides
   // the first match: he comes without it and Dad puts it on him at the ground (`scarfAt`, the scarf shot); the film's cast takes it from there
-  const hero: CastRow = {id: 'hero', role: 'hero', age, scarf: id === 'open' ? false : id === 'first-match' ? true : ctx.scarf}
+  const hero: CastRow = {id: 'hero', role: 'hero', age, scarf: id === 'first-match' ? true : ctx.scarf}
   switch (id) {
-    case 'open': return [hero, dad(), {id: 'stranger', role: 'stranger', age: 45, scarf: true}, {id: 'radio', role: 'stranger', age: 55, scarf: false}, {id: 'vendor', role: 'stranger', age: 50, scarf: false}]
     case 'first-match': return [hero, dad()]
     case 'first-away': return [hero, {id: 'mate', role: 'friend', age, scarf: true}]
     case 'cup-final': return [hero, dad(), {id: 'kid', role: 'child', age: 8, scarf: true}]
@@ -329,11 +288,11 @@ function castOf(id: CineId, ctx: CineCtx): CastRow[] {
 /** the film of a night, as the archive lets it be told */
 export function cineFilm(id: CineId, ctx: CineCtx): CineFilm {
   const n = cineNight(WANT[id], ctx.night), c = n.climax
-  const shots = id === 'open' ? open(c) : id === 'first-match' ? firstMatch(c) : id === 'first-away' ? firstAway(c) : id === 'cup-final' ? cupFinal(c) : id === 'dream-dies' ? dreamDies(c) : id === 'derby' ? derby(c) : lastAway()
+  const shots = id === 'first-match' ? firstMatch(c) : id === 'first-away' ? firstAway(c) : id === 'cup-final' ? cupFinal(c) : id === 'dream-dies' ? dreamDies(c) : id === 'derby' ? derby(c) : lastAway()
   const si = shots.findIndex(x => x.beat === 'scarf'), scarfT = si < 0 ? null : shots.slice(0, si).reduce((a, x) => a + x.dur, 0) + shots[si]!.dur * SCARF_ON
   const cast = castOf(id, ctx).map(r => (r.id === 'hero' && scarfT !== null ? {...r, scarfAt: scarfT} : r))
-  // the prologue is a documentary of the very first time (owner, 14.12.2026); a goal on a night the archive cannot date is told as he remembers it, never as a record (audit P0-03)
-  return {id, after: CINE_AFTER[id], want: WANT[id], climax: c, ground: GROUND[id], age: CINE_AGE[id], cast, shots, card: n.card, flares: flaresAllowed(ctx.club, ctx.year ?? n.year), style: id === 'open' ? 'docu' : 'film', remembered: !n.card && WANT[id] !== 'none'}
+  // a goal on a night the archive cannot date is told as he remembers it, never as a record (audit P0-03)
+  return {id, after: CINE_AFTER[id], want: WANT[id], climax: c, ground: GROUND[id], age: CINE_AGE[id], cast, shots, card: n.card, flares: flaresAllowed(ctx.club, ctx.year ?? n.year), remembered: !n.card && WANT[id] !== 'none'}
 }
 export const cineLength = (f: CineFilm): number => f.shots.reduce((s, x) => s + x.dur, 0)
 /** every words key a film can put on the glass */

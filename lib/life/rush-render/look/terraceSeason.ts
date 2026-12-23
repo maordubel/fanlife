@@ -3,6 +3,7 @@ import {READY} from '@/lib/life/hood/ready'
 import {rowY, rowZ, FRONT, GANGWAY} from '@/lib/life/hood/places/stand'
 import type {StandCtx} from './stand'
 import {oldBowl} from './bloomfieldOld'
+import {terracePeople, type TerraceSpot} from './terracePeople'
 
 type Zone = 0 | 1 | 2
 export type Support = { time: number; section: number; level: number }
@@ -25,7 +26,10 @@ export function terraceSeason(c: StandCtx) {
   const shadow=shade(.36), mid=shade(.69), chalk='#'+new T.Color(red).lerp(new T.Color(ivory),.11).getHexString()
   const metal='#484946', steel='#94928d', soot='#25262a'
   const unit=new T.Vector3(0,1,0), a=new T.Vector3(), b=new T.Vector3(), q=new T.Quaternion(), v=new T.Vector3()
-  const buffers=new Map<Form,Item[]>()
+  let buffers=new Map<Form,Item[]>()
+  // the plain figures on the steps are kept apart: they go when the real people (terracePeople.ts) have arrived
+  const things=buffers, plain=new Map<Form,Item[]>(), crowd:TerraceSpot[]=[]
+  const plainRoot=new T.Group();plainRoot.name='terrace-plain'
   function part(form:Form,x:number,y:number,z:number,w:number,h:number,d:number,colour:string,rx=0,ry=0,rz=0,motion=0,zone=0){
     let batch=buffers.get(form)
     if(!batch){batch=[];buffers.set(form,batch)}
@@ -81,10 +85,10 @@ export function terraceSeason(c: StandCtx) {
       #endif`)
   }
   shading.customProgramCacheKey=()=> 'life-sections-1'
-  const flush=()=>{
-    for(const [form,batch] of buffers){
+  const flush=(from=things,into:T.Group=root)=>{
+    for(const [form,batch] of from){
       if(!batch.length) continue
-      const geometry=geo[form]
+      const geometry=from===things?geo[form]:geo[form].clone()
       const mesh=new T.InstancedMesh(geometry,form==='lamp'?lamp:form==='glow'?halo:shading,batch.length)
       mesh.name='terrace-'+form;mesh.userData.noMirror=true
       const pairs=new Float32Array(batch.length*2)
@@ -92,9 +96,9 @@ export function terraceSeason(c: StandCtx) {
       if(geometry.hasAttribute("chant"))geometry.dispose()
       geometry.setAttribute('chant',new T.InstancedBufferAttribute(pairs,2))
       mesh.receiveShadow=form==='block'||form==='seat'
-      root.add(mesh)
+      into.add(mesh)
     }
-    buffers.clear()
+    from.clear()
   }
   const flags:T.Mesh<T.PlaneGeometry,T.MeshStandardMaterial>[]=[]
   const texture=document.createElement('canvas');texture.width=512;texture.height=320
@@ -131,6 +135,7 @@ export function terraceSeason(c: StandCtx) {
     const skinTone=choice(['#d69b72','#b47e57','#e7b384','#8e5c41'])
     const hair=choice(['#201b18','#42322b','#211f1e','#57453b','#171718','#6b4a37','#8f8b86','#c4c0ba']), curls=rand()<.16, bald=!curls&&rand()<.09
     const form=close?'round':'head',hy=y+1.57*tall
+    if(c.pilotClub)crowd.push({x,y,z,tall,zone,phase:(phase-.83)*4,shirt})
     part('torso',x,y+1.12*tall,z,.465*girth,.615*tall,.303*girth,shirt,-.074,0,0,phase,zone)
     if(close && c.pilotClub){
       // Faces point down the terrace. Keep hair and ears on the same sway phase.
@@ -318,7 +323,9 @@ export function terraceSeason(c: StandCtx) {
     ctx.putImageData(d,0,0);turfTex.needsUpdate=true
     root.add(turfSheet)
   }
+  // the plain men warming up go with the plain crowd (the stage's own men, look/pitchBodies.ts, take the grass)
   function warmUp(){
+    buffers=plain
     const mid=endView ? pitch.z1-52 : (pitch.z0+pitch.z1)*.5
     for(const side of [-1,1]){
       for(let j=0;j<9;j++){
@@ -335,6 +342,7 @@ export function terraceSeason(c: StandCtx) {
         if(j%3===0)part('round',x+.47,floor+.136,z+.35,.22,.22,.22,ivory)
       }
     }
+    buffers=things
   }
   // Tangible differences on the steps: discarded ticket stubs, scuffs and old paint.
   function edges(mode:number){
@@ -408,7 +416,8 @@ export function terraceSeason(c: StandCtx) {
   }
   // An end-on bowl: the long roof is on the touchline, not behind the opposite net.
   // Distances share the pitch's original near edge so gangways still meet the first row.
-  let endView=false
+  let endView=false, yearNow=1988
+  const people=c.eye&&c.pilotClub&&typeof window!=='undefined'?terracePeople({lite,uniforms:{hero:heroPos,time:clock,roar,sides:pulse},arrived:()=>{plainRoot.visible=false}}):null
   function behindGoal(modern:boolean,mode:number){
     const near=pitch.z1, centre=near-52, rise=modern?18:athens?8.7:10.4
     const rake=athens ? .48 : .425, run=rise/Math.tan(rake), length=rise/Math.sin(rake)
@@ -493,7 +502,8 @@ export function terraceSeason(c: StandCtx) {
   function dress(mode:number) {
     for(const child of root.children) if(child instanceof T.InstancedMesh) child.dispose()
     for(const m of flags)m.geometry.dispose()
-    root.clear();flags.length=0;seed=athens?1319:591;epoch=mode
+    for(const child of [...plainRoot.children]){const m=child as T.InstancedMesh;m.geometry.dispose();m.dispose();plainRoot.remove(m)}
+    crowd.length=0;root.clear();flags.length=0;seed=athens?1319:591;epoch=mode
     const modern=mode===4 && !athens, seats=mode>=2, tilt=modern?.49:.409
     if(!real)distant(athens ? Math.min(mode,3) : mode)
     mountPrint(modern)
@@ -619,7 +629,7 @@ export function terraceSeason(c: StandCtx) {
         // Descending the aisle puts the lower rows at arm's length too.
         const aisle=!!c.pilotClub && (Math.abs(x)<(lite?1.7:2.6) ||
           Math.abs(Math.abs(x)-GANGWAY.x)<GANGWAY.half+(lite?.72:1.35))
-        fans(x+rand()*.045,y,z-(seats?.205:0)+rand()*.075,mode,aisle||i<(lite?3:7))
+        buffers=plain;fans(x+rand()*.045,y,z-(seats?.205:0)+rand()*.075,mode,aisle||i<(lite?3:7));buffers=things
       }
       if(!seats&&!real&&i%4===1){
         for(const x of [-16,-8,-3.3,3.3,8,16]){
@@ -639,6 +649,8 @@ export function terraceSeason(c: StandCtx) {
     turfSheet.rotation.set(-pi/2,endView?pi/2:0,0,'YXZ')
     turfSheet.position.z=endView?pitch.z1-52:(pitch.z0+pitch.z1)/2
     grass(modern);flush()
+    flush(plain,plainRoot);root.add(plainRoot);plainRoot.visible=true
+    if(people){root.add(people.group);people.set(crowd.slice(),yearNow)}
   }
   return {
     update(t:number,year:number,energy:number,visible:boolean,signal?:Support,inside=true,hero?:{x:number;y:number;z:number}){
@@ -652,7 +664,7 @@ export function terraceSeason(c: StandCtx) {
       const end=c.standView?.()==='ultras'
       const bowl=!!old?.show(year,end?'ultras':'family')
       const rebuild=era!==epoch || end!==endView || bowl!==real
-      endView=end;real=bowl
+      endView=end;real=bowl;yearNow=year
       if(rebuild)dress(era)
       // the measured ground is open to the real sky, and its fill is the masts' light: only while they are lit
       sky.visible=inside&&!real;fill.visible=inside&&(!real||!!old?.lit())
@@ -662,6 +674,7 @@ export function terraceSeason(c: StandCtx) {
       clock.value=time;roar.value=c.reduced?0:energy
       pulse.value.set(0,0,0)
       if(signal&&!c.reduced&&signal.section>=0&&signal.section<=2)pulse.value.setComponent(signal.section,signal.level*Math.exp(-Math.max(0,performance.now()/1000-signal.time)*2.1))
+      if(people&&c.eye)people.update(c.eye)
       if(c.reduced&&!rebuild)return
       for(const m of flags){
         const {dir,w,base}=m.userData
@@ -673,6 +686,6 @@ export function terraceSeason(c: StandCtx) {
         pos.needsUpdate=true;m.geometry.computeVertexNormals()
       }
     },
-    dispose(){pending=undefined;old?.dispose();for(const m of flags)m.geometry.dispose();for(const child of root.children)if(child instanceof T.InstancedMesh)child.dispose();scene.remove(root)}
+    dispose(){pending=undefined;people?.dispose();old?.dispose();for(const m of flags)m.geometry.dispose();for(const child of root.children)if(child instanceof T.InstancedMesh)child.dispose();scene.remove(root)}
   }
 }
