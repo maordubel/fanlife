@@ -3,6 +3,10 @@
  * it leaves, and the line the friend says to him in the street. English here; `i18n/he.json` and `i18n/el.json` carry them.
  */
 export const CREW_WORDS: Record<string, string> = {
+  'hood.flare.ask': '“I’ve got one flare and they search everybody. You go first. They like you.”',
+  'hood.flare.yes': 'Give it here',
+  'hood.flare.no': 'Not me. Not today',
+  'hood.flare.after': 'It is in. Nobody in the row says who.',
   'hood.crew.game.march': 'The March',
   'hood.crew.game.march.hook': 'The back row can’t hear us.',
   'hood.crew.game.march.after': 'The back row is singing first.',

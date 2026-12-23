@@ -20,7 +20,7 @@ const BY_ACT: Readonly<Record<string, Family>> = {
   'penalty-wall': 'run', 'tile-flick': 'run', 'first-touch': 'run', 'dust-trials': 'run', 'combo-two': 'run', 'street-football': 'run', 'bus-fare': 'run', run: 'run', kick: 'run',
   // find
   'coin-count': 'find', 'programme-hunt': 'find', 'lost-child': 'find', 'lost-scarf': 'find', 'find-my-people': 'find', 'spot-the-shirt': 'find',
-  'kit-detective': 'find', 'shirt-memory': 'find', 'pocket-check': 'find', 'who-was-there': 'find', 'four-sightlines': 'find',
+  'gate-flare': 'find', 'kit-detective': 'find', 'shirt-memory': 'find', 'pocket-check': 'find', 'who-was-there': 'find', 'four-sightlines': 'find',
   // hands
   'drawer-pull': 'hands', 'packet-open': 'hands', 'cuff-roll': 'hands', 'keepsake-give': 'hands', 'shirt-rescue': 'hands', 'sticker-triangle': 'hands',
   'crest-kit': 'hands', 'banner-crew': 'hands', 'tifo-mosaic': 'hands', 'print-room': 'hands', 'chalk-goal': 'hands', carry: 'hands', rope: 'hands',

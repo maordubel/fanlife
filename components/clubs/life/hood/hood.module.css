@@ -19,6 +19,7 @@
   /* one signboard voice in every script: condensed Archivo, Greek Fira Extra Condensed, condensed Noto Hebrew. Never a thin or a faked weight */
   --lg-head: 'Life Latin Head', 'Weekly Greek Caps', 'Life Hebrew Head', 'Archivo', Impact, 'Arial Narrow', sans-serif;
   --lg-head-w: 600;
+  --mag-display: var(--lg-head); --mag-condensed: var(--lg-head);
   --lg-body: var(--mag-body, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif);
   --lg-r: 18px;
   /* the one panel family (docs/rules/life-visual-target.md, section 6): deep navy, slightly see-through, a thin light edge */
@@ -736,12 +737,12 @@
 /* the freeze: the frame stops hard (desaturated, crushed), the name is stamped in (Trainspotting) */
 .lgFreeze { position: absolute; inset: 0; pointer-events: none; z-index: 1; backdrop-filter: grayscale(.7) contrast(1.35) brightness(1.02); animation: lgFreezeIn .12s steps(1) both; }
 @keyframes lgFreezeIn { from { backdrop-filter: none; } }
-.lgStamp { position: absolute; z-index: 4; inset-inline-start: 6vw; inset-block-end: calc(11vh + 24px); margin: 0; color: var(--lg-cream); font-family: var(--mag-display); font-size: clamp(2.6rem, 13vw, 6.5rem); line-height: .9; letter-spacing: .01em; text-transform: uppercase; text-shadow: 0 3px 0 color-mix(in srgb, var(--life-scene-black) 70%, transparent); animation: lgStampIn .18s cubic-bezier(.2, 1.6, .4, 1) both; }
+.lgStamp { position: absolute; z-index: 4; inset-inline-start: 6vw; inset-block-end: calc(11vh + 24px); margin: 0; color: var(--lg-cream); font-family: var(--lg-head); font-size: clamp(2.6rem, 13vw, 6.5rem); line-height: .9; letter-spacing: .01em; text-transform: uppercase; text-shadow: 0 3px 0 color-mix(in srgb, var(--life-scene-black) 70%, transparent); animation: lgStampIn .18s cubic-bezier(.2, 1.6, .4, 1) both; }
 @keyframes lgStampIn { from { transform: scale(1.35); opacity: 0; } to { transform: none; opacity: 1; } }
 /* the chapter card (City of God): two lines, the act and its question, over the moving picture */
 .lgChapter { position: absolute; z-index: 4; inset-inline: 6vw; inset-block-start: calc(11vh + 18px); margin: 0; display: flex; flex-direction: column; gap: 6px; justify-self: start; inline-size: fit-content; padding: 10px 16px 12px; border-radius: 8px; background: color-mix(in srgb, var(--life-scene-black) 66%, transparent); color: var(--lg-cream); text-transform: uppercase; text-shadow: 0 2px 14px color-mix(in srgb, var(--life-scene-black) 80%, transparent); }
-.lgChapter span[data-n='0'] { font-family: var(--mag-condensed); font-size: clamp(.95rem, 4vw, 1.3rem); letter-spacing: .04em; animation: lgChapIn .5s var(--lg-ease) both; }
-.lgChapter span[data-n='1'] { font-family: var(--mag-display); font-size: clamp(2rem, 10vw, 4.6rem); line-height: .95; animation: lgChapIn .6s .25s var(--lg-ease) both; }
+.lgChapter span[data-n='0'] { font-family: var(--lg-head); font-size: clamp(.95rem, 4vw, 1.3rem); letter-spacing: .04em; animation: lgChapIn .5s var(--lg-ease) both; }
+.lgChapter span[data-n='1'] { font-family: var(--lg-head); font-size: clamp(2rem, 10vw, 4.6rem); line-height: .95; animation: lgChapIn .6s .25s var(--lg-ease) both; }
 @keyframes lgChapIn { from { opacity: 0; transform: translateY(10px); letter-spacing: .04em; } }
 @media (prefers-reduced-motion: reduce) { .lgGrade i, .lgFlash, .lgWhip, .lgStamp, .lgChapter span { animation: none; } .lgFlash, .lgWhip { display: none; } }
 /* the in-app Reduced setting too: its blanket `animation: none` would leave the flash a full cream frame and the whip a held blur */
@@ -842,6 +843,14 @@
 /* the texts on the screen in Hebrew (lang.ts): each line takes its own direction from its words, so a Hebrew line reads
    right to left and aligns to its start, while the HUD's layout (the stick under the left thumb) stays where it is */
 .lgRoot[data-dir='rtl'] :is(p, h1, h2, h3, b, span, small, strong, em, i, li, dd, dt, label, button, blockquote, figcaption, q) { unicode-bidi: plaintext; }
+/* one voice (rule life-one-type): every headline, in every language, is the poster face; the site's own h1/h2 rules never reach in here */
+.lgRoot.lgRoot :is(h1, h2) { font-family: var(--lg-head); font-weight: 700; }
+/* Hebrew has no italic: a browser's fake slant is another letter, not the same one */
+.lgRoot[data-lang='he'] { font-synthesis: none; }
+.lgRoot[data-lang='he'] :is(h1, h2) { letter-spacing: 0; }
+/* what is read (cards, screens, the before and after of a mini-game) is laid out from the right; the controls under the hands stay where the hands are */
+.lgRoot[data-dir='rtl'] :is([data-read], .lgScreen:not(.lgAct)) { direction: rtl; }
+.lgRoot[data-dir='rtl'] :is([data-read], .lgScreen:not(.lgAct)) svg[data-arrow] { transform: scaleX(-1); }
 
 /* Keep subtitles legible against open sky and floodlights. */
 

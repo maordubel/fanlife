@@ -66,6 +66,8 @@ export function RumbleGame({club,version,locale,seed,wardrobe,playerCount,againH
   window.setTimeout(()=>setPhase('reveal'),reduced?700:1250)
  }
 
+ // sat down to at LIFE's café table: the café has its own board and its own way out, so the page's bar gives the glass to the cards
+ useEffect(()=>{if(window.parent!==window&&window.name.startsWith('life-cafe-'))document.documentElement.dataset.seat='cafe'},[])
  // A LIFE cafe round is the ordinary Gate 9 match in a same-origin frame.
  useEffect(()=>{
   if(phase!=='result'||!script||window.parent===window)return
