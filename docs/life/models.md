@@ -2,7 +2,7 @@
 
 Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look here before making a model.** Code asks the same list through `lib/life/models/index.ts` (`findModels({tag, kind, year, town, club})`).
 
-328 models. 86 of them are named by no file of the game's code: the first place to look for something new.
+328 models. 85 of them are named by no file of the game's code: the first place to look for something new.
 
 ## People
 
@@ -356,7 +356,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `games/crowd-80s` | crowd, supporters, terrace, matchday, instanced | –1994 | every club | 5119 | 118 | 0.72 · 2 · 0.43 | set |
 | `games/gate` | gate, turnstile, entrance, matchday, security, barrier, stadium wall | any | every club | 3970 | 114 | 36 · 19.22 · 30.87 | arena, set, bloomfieldOld |
 | `games/terrace` | terrace, stand, steps, concrete, crush barrier, floodlight, matchday, away end, pitch side | any | every club | 7808 | 196 | 60 · 21.62 · 34.97 | set, bloomfieldOld |
-| `ussishkin/arena` | hall, basketball, stand, matchday | any | hapoel-tel-aviv | 7648 | 236 | 43.7 · 11.53 · 45.94 | **not named in code** |
+| `ussishkin/arena` | hall, basketball, stand, matchday | any | hapoel-tel-aviv | 7654 | 236 | 43.7 · 11.53 · 45.94 | hallAsset |
 
 ## The games
 

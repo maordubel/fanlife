@@ -86,11 +86,32 @@ export const VENUE_DRESS: Readonly<Record<string, readonly Dress[]>> = {
 
 export type Stood = Dress & {x: number; z: number; face: 'x+' | 'x-' | 'z+' | 'z-'; rect: Rect | null; /** the wall it hangs on: the axis it stands across and where */ wall: {axis: 'x' | 'z'; at: number} | null}
 
+/** what a body can walk to in the room from its way in, past everything solid: a yes or no for each point (0.1 m grid) */
+const HALF_BODY = 0.42
+function walkable(room: Rect, solid: readonly Rect[], from: {x: number; z: number}, to: readonly {x: number; z: number}[]): boolean[] {
+  const G = 0.1, nx = Math.round((room.x1 - room.x0) / G) + 1, nz = Math.round((room.z1 - room.z0) / G) + 1, seen = new Uint8Array(nx * nz)
+  // (measured from solid things only: the walls are lower on the list, his own floor ends before them)
+  const free = (i: number, j: number) => { const x = room.x0 + i * G, z = room.z0 + j * G; return i > 2 && j > 2 && i < nx - 3 && j < nz - 3 && !solid.some(r => Math.hypot(Math.max(r.x0 - x, 0, x - r.x1), Math.max(r.z0 - z, 0, z - r.z1)) < HALF_BODY) }
+  const queue: number[] = []
+  let start = -1, best = 1
+  for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) { const d = Math.hypot(room.x0 + i * G - from.x, room.z0 + j * G - from.z); if (d < best && free(i, j)) { best = d; start = j * nx + i } }
+  if (start >= 0) { seen[start] = 1; queue.push(start) }
+  for (let h = 0; h < queue.length; h++) { const c = queue[h]!, i = c % nx, j = (c - i) / nx
+    for (const [a, b] of [[i + 1, j], [i - 1, j], [i, j + 1], [i, j - 1]] as const) if (a >= 0 && b >= 0 && a < nx && b < nz && !seen[b * nx + a] && free(a, b)) { seen[b * nx + a] = 1; queue.push(b * nx + a) } }
+  return to.map(t => { for (const c of queue) { const i = c % nx; if (Math.hypot(room.x0 + i * G - t.x, room.z0 + ((c - i) / nx) * G - t.z) < 0.45) return true } return false })
+}
+
 /** the dressing of one room as it stands on its lot. A solid piece that would stand on one of the story's things, on a
- *  spot where he uses one, or in the way in, is left out: the story's own things come first. */
+ *  spot where he uses one, in the way in, or between him and anything he could walk to, is left out: the story's own things come first. */
 export function dressRoom(key: string, room: Rect, dir: 1 | -1, taken: readonly Rect[], spots: readonly {x: number; z: number}[], ways: readonly Rect[]): Stood[] {
   const near = dir > 0 ? room.z0 : room.z1, out: Stood[] = [], left = new Set<Dress>(), list = VENUE_DRESS[key] ?? []
   const back = dir > 0 ? 'z-' : 'z+', front = dir > 0 ? 'z+' : 'z-'
+  // every place he must still reach once the piece stands: the ways out of the room, its middle, the spots he uses
+  const inRoom = (p: {x: number; z: number}) => p.x > room.x0 - 0.1 && p.x < room.x1 + 0.1 && p.z > room.z0 - 0.1 && p.z < room.z1 + 0.1
+  const doors = ways.map(w => ({x: (w.x0 + w.x1) / 2, z: Math.max(room.z0 + 0.5, Math.min(room.z1 - 0.5, (w.z0 + w.z1) / 2)), of: w})).filter(d => d.of.z1 > room.z0 && d.of.z0 < room.z1)
+  const from = [...doors].sort((a, b) => Math.abs(a.z - near) - Math.abs(b.z - near))[0] ?? {x: (room.x0 + room.x1) / 2, z: near + dir * 0.5}
+  const goals = [...doors, {x: (room.x0 + room.x1) / 2, z: (room.z0 + room.z1) / 2}, ...spots.filter(inRoom)], here = taken.filter(r => r.x1 > room.x0 && r.x0 < room.x1 && r.z1 > room.z0 && r.z0 < room.z1)
+  const could = list.some(q => q.solid) ? walkable(room, here, from, goals) : [], stands: Rect[] = [...here]
   for (const q of list) {
     const x = room.x0 + q.u, z = near + dir * q.v
     const face = q.side === 'l' ? 'x+' : q.side === 'r' ? 'x-' : q.side === 'f' ? front : back
@@ -101,6 +122,9 @@ export function dressRoom(key: string, room: Rect, dir: 1 | -1, taken: readonly 
     if (rect) {
       const hit = (r: Rect, m = 0) => rect.x0 < r.x1 + m && rect.x1 > r.x0 - m && rect.z0 < r.z1 + m && rect.z1 > r.z0 - m
       if (taken.some(r => hit(r)) || spots.some(p => hit({x0: p.x, x1: p.x, z0: p.z, z1: p.z}, 0.3)) || ways.some(r => hit(r, 0.05))) { left.add(q); continue }
+      const now = walkable(room, [...stands, rect], from, goals)
+      if (could.some((ok, k) => ok && !now[k])) { left.add(q); continue }
+      stands.push(rect)
     }
     const wall = q.hung && q.side !== 'm' ? (across ? {axis: 'x' as const, at: q.side === 'l' ? room.x0 : room.x1} : {axis: 'z' as const, at: near + dir * (q.side === 'f' ? 0 : Math.abs(room.z1 - room.z0))}) : null
     out.push({...q, x, z, face, rect, wall})

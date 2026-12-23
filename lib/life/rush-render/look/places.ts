@@ -24,7 +24,8 @@ import {hallSigns, hallStreet} from './hallStreet'
 import {buildHall} from './hallBowl'
 import {loadHallAsset, type HallAsset} from './hallAsset'
 import type {HallFrame} from '../../hood/places/hallStory'
-import {HALL, hallCentre, type HallPlan} from '@/lib/life/hood/places/hall'
+import {bowlToWorld, HALL, HALL_SHELL, hallCentre, type HallPlan} from '@/lib/life/hood/places/hall'
+import {cloth} from './hallPrint'
 import {label, shelfShade} from './wares'
 import {painted, signMarks} from './town'
 import {streetKit, type StreetKit} from '@/lib/life/hood/era'
@@ -249,10 +250,19 @@ export function dressPlaces(c: PlacesCtx): Places {
   const H = hood?.hall
   if (H) {
     hallAt = H
+    // the way to the door (D 0:19): worn asphalt from the front to the street, a concrete step under the doors. Laid as the
+    // ground's forecourt is, under the street's own pavements and over the park the map puts there
+    { const at = (u: number, v: number) => bowlToWorld(H, u, v), g0 = HALL_SHELL.gable, corner = HALL_SHELL.e2Out[1]![1], end = HALL_SHELL.e2Out[0]![1], a = at(g0, corner - 0.4), b = at(g0 - 7, end + 0.4), w = b.x - a.x, d = b.z - a.z
+      const map = keep(new THREE.CanvasTexture(cloth(256, 256, c => { c.fillStyle = '#8b8a87'; c.fillRect(0, 0, 256, 256)
+        for (let i = 0; i < 5200; i++) { const n = (k: number) => Math.abs(Math.sin(i * k) * 43758.5453) % 1; c.fillStyle = n(37.7) < 0.55 ? 'rgba(48,46,44,.3)' : 'rgba(196,192,184,.24)'; c.fillRect(n(12.99) * 256, n(78.23) * 256, 1 + n(3.7) * 1.6, 1 + n(5.1) * 1.6) } })))
+      map.wrapS = map.wrapT = THREE.RepeatWrapping; map.repeat.set(w / 3, d / 3); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 4
+      const ap = new THREE.Mesh(keep(new THREE.PlaneGeometry(w, d).rotateX(-Math.PI / 2)), keep(new THREE.MeshStandardMaterial({map, roughness: 0.96, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2})))
+      ap.name = 'hall-forecourt'; ap.position.set((a.x + b.x) / 2, 0.026, (a.z + b.z) / 2); ap.receiveShadow = true; root.add(ap)
+      solid.push([bx(H.door.x - H.door.w / 2 - 0.15, H.door.x + H.door.w / 2 + 0.15, 0, HALL.y - 0.005, H.frontZ - 0.05, H.frontZ + 0.45), '#8f8b83'], [bx(a.x + 0.4, b.x - 0.4, 0, HALL.y + 0.06, H.frontZ - 0.1, H.frontZ + 0.03), '#6f6a62']) }
     const {x0, x1} = H.lot, z0 = H.lot.z0, zf = H.frontZ, E = H.eaves, R = H.ridge, T = 0.3, D = H.door
     const wall = '#bdb4a3', roof = ok('#3c4941', '#434447'), zc = (z0 + zf) / 2, halfD = (zf - z0) / 2
     // the walls: the front, open at the doors; the back; the gables
-    shellSolid.push([bx(x0, D.x - D.w / 2, 0, E, zf - T, zf), wall], [bx(D.x + D.w / 2, x1, 0, E, zf - T, zf), wall], [bx(D.x - D.w / 2, D.x + D.w / 2, 3.6, E, zf - T, zf), wall], [bx(x0, x1, 0, E, z0, z0 + T), wall])
+    shellSolid.push([bx(x0, D.x - D.w / 2, 0, E, zf - T, zf), wall], [bx(D.x + D.w / 2, x1, 0, E, zf - T, zf), wall], [bx(D.x - D.w / 2, D.x + D.w / 2, 2.14, E, zf - T, zf), wall], [bx(x0, x1, 0, E, z0, z0 + T), wall])
     shellSolid.push([bx(x0, x0 + T, 0, E, z0, zf), wall], [bx(x1 - T, x1, 0, E, z0, zf), wall])
     hallStreet(shell, H, shellSolid, shellLights, keep, ok(c.skin.p,'#413e39'), c.skin.initials, roof, ok('#566540','#666860'), c.night, c.lite, look.hall === 'ussishkin')
     // the gable ends: a triangle in each end wall up to the ridge

@@ -8,7 +8,7 @@ import {isYellow} from '@/lib/isYellow'
 import {aisleRows, HALL, HALL_FIXTURES, HALL_STANDS, SEAT, SEAT_VIEW, fromLip, hallHeight, hallPlan, rowDepth, rowHeight, seatBowl, bowlToWorld} from '@/lib/life/hood/places/hall'
 import {hallSeats} from '@/lib/life/hood/places/hallSeats'
 import {ussishkinPlan} from '../scripts/life/blender/ussishkin/plan'
-import {HALL_ATLASES, HALL_NORMALS, hallTexture, hallTier, loadHallAsset, setHallAssetLoader, type HallAsset} from '@/lib/life/rush-render/look/hallAsset'
+import {HALL_ATLASES, HALL_BUILD, HALL_MODEL, HALL_NORMALS, hallTexture, hallTier, loadHallAsset, setHallAssetLoader, type HallAsset} from '@/lib/life/rush-render/look/hallAsset'
 
 // The hall's own era (2003-2005): a frame for the picture, not a memory stamped on the life's timeline (see life-guards).
 const HALL_SEASON = 2004
@@ -75,11 +75,14 @@ describe('Ussishkin · the shipped building', () => {
     expect(hallTier(true)).toBe(512)
     expect(hallTier(false)).toBe(1024)
     for (const tier of [512, 1024] as const) for (const a of HALL_ATLASES) {
-      const file = hallTexture(a, 'color', tier).replace('/life/ussishkin/', '')
+      const file = hallTexture(a, 'color', tier).replace('/life/ussishkin/', '').replace(/\?.*/, '')
       expect(existsSync(join(DIR, file)), file).toBe(true)
     }
-    for (const a of HALL_NORMALS) expect(existsSync(join(DIR, hallTexture(a, 'normal', 1024).replace('/life/ussishkin/', '')))).toBe(true)
-    expect(hallTexture('fixtures', 'color', 512)).toMatch(/fixtures-color-256\.webp$/)
+    for (const a of HALL_NORMALS) expect(existsSync(join(DIR, hallTexture(a, 'normal', 1024).replace('/life/ussishkin/', '').replace(/\?.*/, '')))).toBe(true)
+    expect(hallTexture('fixtures', 'color', 512)).toMatch(/fixtures-color-256\.webp\?v=/)
+    // every file is asked for by this bake's hash: a day-old cache never mixes two bakes (seen on production, 23.12.2026)
+    expect(HALL_BUILD).toBe(createHash('sha256').update(readFileSync(join(DIR, 'manifest.json'))).digest('hex').slice(0, 8))
+    for (const u of [HALL_MODEL, hallTexture('roof', 'color', 1024), hallTexture('roof', 'normal', 1024)]) expect(u.endsWith(`?v=${HALL_BUILD}`)).toBe(true)
   })
 
   it('no yellow texel in any decoded map (Hapoel shares this building)', async () => {

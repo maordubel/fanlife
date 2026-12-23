@@ -69,7 +69,7 @@ import {cumOf} from '../hood/district/bus'
 import {pitchBodies, warmUpMen} from './look/pitchBodies'
 import {pitchAt, pitchPlay} from '@/lib/life/hood/pitchPlay'
 import {hallCamera} from './look/hallBowl'
-import {hallHeight, inHall} from '@/lib/life/hood/places/hall'
+import {HALL, hallCornerLens, hallHeight, inHall, inHallWay} from '@/lib/life/hood/places/hall'
 import {dressThresholds, type Doorway, type Thresholds} from './look/thresholds'
 import {FIRST_TIME_CAST} from '@/lib/life/hood/firstTime'
 import {inStand as inGround, standHeight} from '@/lib/life/hood/places/stand'
@@ -954,7 +954,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     if (!level.hood) return 0
     // inside the ground the rows go down below the street: their height is the plan's own (places/stand.ts)
     if (level.hood.stand) { const h = standHeight(level.hood.stand, x, z); if (h !== null) return h }
-    if (level.hood.hall) { const h = hallHeight(level.hood.hall, x, z); if (h !== null) return h }
+    if (level.hood.hall) { const h = hallHeight(level.hood.hall, x, z); if (h !== null) return h; if (inHall(level.hood.hall, x, z)) return HALL.y /* its floor lies above the street: never wade in it */ }
     if (!groundMeshes) { const mats = new Set<THREE.Material>(Object.values(grounds).flat()); groundMeshes = []; scene.traverse(o => { const m = o as THREE.Mesh; if (m.isMesh && !(m as THREE.InstancedMesh).isInstancedMesh && !Array.isArray(m.material) && mats.has(m.material)) { m.updateWorldMatrix(true, false); groundMeshes!.push(m) } }); fastRays(groundMeshes) }
     gRay.set(gFrom.set(x, 0.9, z), gDown); gRay.far = 1.2; gHits.length = 0; gRay.intersectObjects(groundMeshes, false, gHits)
     return groundFromHit(Math.max(gHits.length ? gHits[0]!.point.y : 0, (roomY ??= roomFloors(level.hood))(x, z)))
@@ -1134,7 +1134,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     __hoodEra: () => { const n: Record<string, number> = {}; scene.traverse(o => { const e = o.userData.era; for (const id of typeof e === 'string' ? [e] : Array.isArray(e) ? e as string[] : []) n[id] = (n[id] ?? 0) + 1 }); return {year: level.hood?.year ?? null, tags: n} },
     __hoodPlaces: () => placesDress?.probe() ?? null })
   const seeThrough: THREE.Object3D[] = []
-  let homeRoom: RoomId | SchoolRoom | 'in' | null = null, homeCorner = -1, inK = 0, standK = 0, armK = 1, nearIn = 0, homeGroup: THREE.Object3D | null = null, flatWallList: ReturnType<typeof flatWalls> | null = null, filmTurn = 0
+  let homeRoom: RoomId | SchoolRoom | 'in' | null = null, homeCorner = -1, inK = 0, wayK = 0, standK = 0, armK = 1, nearIn = 0, homeGroup: THREE.Object3D | null = null, flatWallList: ReturnType<typeof flatWalls> | null = null, filmTurn = 0
   /** the flat (places/frame.ts): the room he was last in (a new room turns the lens softly), the arm's share, its walls */
   type Npc = {fig: THREE.Group; step: number; extra: THREE.Group[]; x: number; z: number}
   const npcs: Npc[] = []
@@ -2347,7 +2347,11 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       const insideRig = {back: 2.65 + pace * 0.04, high: child ? 1.68 : 1.96,
         side: 0.13, ahead: 1.35, lookY: child ? 0.70 : 0.92, fov: 58 + pace * 0.45}
       const roomMix = inK * inK * (3 - 2 * inK)
-      const rig0 = followCity ? mixRig(outside, insideRig, roomMix) : mixRig(chaseRig(true, child, sp), roomRig(child, sp), roomMix)
+      // the hall's corridor and the ways in under its end bank are low: the lens comes in at his shoulder, under their
+      // ceiling, so the way ahead is the picture and not the lintel
+      wayK += ((level.hood?.hall && inHallWay(level.hood.hall, sim.x, sim.z) ? 1 : 0) - wayK) * Math.min(1, dt * 4)
+      const wayRig = {back: 2.2 + pace * 0.03, high: child ? 1.42 : 1.72, side: 0.06, ahead: 3, lookY: child ? 1.02 : 1.36, fov: 60 + pace * 0.4}
+      const rig0 = followCity ? mixRig(mixRig(outside, insideRig, roomMix), wayRig, wayK * wayK * (3 - 2 * wayK)) : mixRig(chaseRig(true, child, sp), roomRig(child, sp), roomMix)
       // the bus ride under a drone (owner, 19.12.2026): it rises off the stop, hangs high and behind over the line so the
       // way ahead and the next shelters read, and comes down to the stop he chose (droneK: 0 at the stops, 1 mid-ride)
       const dk = busRide?.k ?? 0
@@ -2473,6 +2477,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
         if (pull < 0.995) { cam.position.lerpVectors(chest, cam.position, pull); cam.position.y += (1 - pull) * (under ? 0.2 : pilotCity ? .5 : 1.1) }
         // beside his own front the lens stays outside the wall: he stands a step from it, too near for the line above to meet it
         offHome(cam.position, sim, dt)
+        { const most = level.hood.hall ? hallCornerLens(level.hood.hall, sim.x, sim.z) : null; if (most !== null && cam.position.x > most) cam.position.x = most }
       }
       const ahead = followCity ? rig.ahead * Math.min(1, pull) : rig.ahead
       const rigLook = new THREE.Vector3(sim.x + fx * ahead - fz * side * 0.4, floorY + rig.lookY + lookPitch * 3.2, sim.z + fz * ahead + fx * side * 0.4)
@@ -2637,7 +2642,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     if (portraitQA) aimPortrait(portraitQA)
     // over his shoulder in the street, whatever stands within arm's reach of the lens (a post, a bike, an awning's edge) is not in the picture
     // an act has its own lens: the street's and the home's cuts would take him, the bus and the ball out of the picture
-    { let near = portraitQA ? portraitNear : shopLens ? 0.08 : level.hood && view.film ? view.film.cam.near ?? 0.05 : level.hood && view.arena ? 0.3 : level.hood && view.cam === 'chase' && !view.hood?.talk && !view.brief ? (homeRoom !== null ? Math.max(0.45, nearIn) : 1.6) : 0.05
+    { let near = portraitQA ? portraitNear : shopLens ? 0.08 : level.hood && view.film ? view.film.cam.near ?? 0.05 : level.hood && view.arena ? 0.3 : level.hood && view.cam === 'chase' && !view.hood?.talk && !view.brief ? (homeRoom !== null ? Math.max(0.45, nearIn) : wayK > 0.02 ? 0.25 /* the hall's ways in are 1.4 wide: a far near plane cut their walls open */ : 1.6) : 0.05
       // the flat's front wall between the lens and him (the hand-over at the door, a talk on the step): the near plane
       // stands just past the facade, so the lens films through it instead of filming its plaster
       const hmF = level.hood?.home

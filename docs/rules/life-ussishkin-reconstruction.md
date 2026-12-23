@@ -34,3 +34,9 @@ binding spec for the hall, to be rebuilt "exactly" in Blender from the supplied 
    Hapoel's; every other club gets the plain checkerboard and its own letters.
 10. **Look at the game's picture, not only Blender's.** `game_shots.mjs` draws the shipped files from the reference cameras.
     It found the billboard missing from the street since the first round: a mesh named like its parent hid the parent.
+11. **A new bake has a new address.** The files keep their names and are cached for a day, so the first deploy of this round served
+    the old building under the new maps. The game asks for them with the manifest's hash (`HALL_BUILD`, written by `pack.mjs`).
+12. **Walk the way in as he walks it** (owner, 23.12.2026: "חווית כניסה נכונה, מדוייקת ללא קירות מיותרים"). Street, door, corridor,
+    way in, court: one straight line, `HALL.doorV`, with its mouth between the red column and S1's end, as A 03:55 shows it.
+    It had come out half behind S1's red parapet, which no plan or fixed camera had shown. Under E2 the lens drops to his
+    shoulder (`inHallWay`), he stands on the hall's floor and not in it, and nobody's legs hang through the ceiling.

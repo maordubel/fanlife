@@ -98,5 +98,8 @@ const manifest = {
   files,
 }
 writeFileSync(join(out, 'manifest.json'), JSON.stringify(manifest, null, 1) + '\n')
+// the game asks for this bake by its hash, so no cache can hand it half of the last one
+const loaderFile = 'lib/life/rush-render/look/hallAsset.ts', build = createHash('sha256').update(readFileSync(join(out, 'manifest.json'))).digest('hex').slice(0, 8)
+writeFileSync(loaderFile, readFileSync(loaderFile, 'utf8').replace(/HALL_BUILD = '[0-9a-f]*'/, `HALL_BUILD = '${build}'`))
 console.log('PACKED', files.length, 'files', bytes, 'bytes', 'tris', manifest.triangles, 'deyellowed', deyellowed)
 for (const f of files) console.log(f.file, f.bytes, statSync(join(out, f.file)).size)

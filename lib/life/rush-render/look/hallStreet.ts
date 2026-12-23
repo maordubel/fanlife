@@ -81,7 +81,7 @@ export function hallSigns(out:T.Group,keep:Keep,ink:string,initials:string,night
     m.position.set(...at);m.rotation.y=-Math.PI/2;m.scale.set(sw,sh,1);out.add(m)
   }
   put(1024,432,c=>hoardingArt(c,ink,initials),[u-1.385,7.3,13.45],12.8,4.4)
-  put(1024,100,c=>signArt(c,original?HALL_NAME:initials),[u-.335,3.925,13.9],9.7,1.05)
+  put(1024,100,c=>signArt(c,original?HALL_NAME:initials),[u-.335,3.925,13.78],9.8,1.05)
 }
 
 /** Street shell is always present. Even on a football matchday the portal is actually open. */
