@@ -6,13 +6,14 @@
  * sent anywhere, nothing posted by us, no name or anything personal on it. Shared through the Web Share API with the
  * file when the device can, otherwise saved as a picture.
  *
- * Its own look: a torn stub from a turnstile, the line written across it, the question stamped at the foot. Two
+ * Its own look: a stub from a turnstile with the club's scarf along its top, the line across it, the question on the part he tears off. Two
  * layouts: a tall card for a phone (stories), a square one for a desktop. Hapoel's own host may lay it on THE WORKER's
  * drawn page (rule two-logos: that badge only there).
  */
 import {useEffect, useRef, useState} from 'react'
 import {END_CARD_INK} from '@/lib/life/hood/endCardInk'
 import type {EndCard as Model} from '@/lib/life/hood/story/ending'
+import {langDir, screenLang} from '@/lib/life/hood/lang'
 import css from './hood.module.css'
 import {useHoldLane} from './card/bus'
 
@@ -35,54 +36,67 @@ function lines(ctx: CanvasRenderingContext2D, text: string, width: number): stri
 }
 
 /** paint the card; resolves with a PNG blob */
-export async function paintEndCard(o: {format: Format; line: string; ask: string; club: string; date: string | null; result: string | null; brand: string; kicker: string; page: string | null}): Promise<Blob | null> {
-  const {w, h} = SIZE[o.format], c = document.createElement('canvas')
+export async function paintEndCard(o: {format: Format; line: string; ask: string; club: string; date: string | null; result: string | null; brand: string; kicker: string; page: string | null; /** the language reads from the right */ rtl?: boolean; /** the club's ink that reads on paper (shell.ts inkFor) */ accent?: string}): Promise<Blob | null> {
+  const {w, h} = SIZE[o.format], c = document.createElement('canvas'), tall = o.format === 'story'
   c.width = w; c.height = h
   const ctx = c.getContext('2d')
   if (!ctx) return null
-  const paper = token('--life-scene-cream', END_CARD_INK.paper), ink = token('--life-scene-black', END_CARD_INK.ink), accent = token('--life-scene-car-red', END_CARD_INK.accent)
+  const paper = token('--life-scene-awning-cream', END_CARD_INK.paper), ink = token('--life-scene-navy', END_CARD_INK.ink), accent = o.accent || token('--life-scene-car-red', END_CARD_INK.accent)
+  // the signboard's face in every script: the same stack as the game's heads
+  const HEAD = `'Life Latin Head', 'Weekly Greek Caps', 'Life Hebrew Head', 'Arial Narrow', sans-serif`, BODY = `'Heebo', 'Noto Sans', system-ui, sans-serif`
+  await Promise.all(["800 60px 'Life Latin Head'", "800 60px 'Weekly Greek Caps'", "800 60px 'Life Hebrew Head'"].map(f => document.fonts?.load(f, o.line + o.ask).catch(() => null)))
   if (o.page) {
     const img = new Image(); img.src = o.page
     await img.decode().catch(() => null)
     if (img.complete && img.naturalWidth) ctx.drawImage(img, 0, 0, w, h)
-  } else { ctx.fillStyle = ink; ctx.fillRect(0, 0, w, h) }
-  // the stub: a paper slip, its top edge torn, as tall as what is written on it, in the middle of the picture
-  const m = Math.round(w * 0.08), pad = m + 56, width = w - pad * 2
-  const big = o.format === 'story' ? 76 : 62, lh = o.format === 'story' ? 96 : 78
-  ctx.font = `600 ${big}px Georgia, serif`
-  const said = lines(ctx, o.line, width).slice(0, 6), facts = [o.date, o.result, o.club].filter((x): x is string => !!x)
-  const height = 90 + 60 + said.length * lh + 30 + facts.length * 52 + 230
-  const top = Math.round((h - height) / 2), bottom = top + height
-  ctx.save(); ctx.fillStyle = paper; ctx.beginPath(); ctx.moveTo(m, top)
-  for (let x = m, i = 0; x <= w - m; x += 18, i++) ctx.lineTo(x, top + (i % 2 ? 9 : -5))
-  ctx.lineTo(w - m, bottom); ctx.lineTo(m, bottom); ctx.closePath(); ctx.fill()
-  // the perforation across the foot of the stub
-  ctx.fillStyle = ink; for (let x = m + 14; x < w - m; x += 28) { ctx.beginPath(); ctx.arc(x, bottom - 150, 4, 0, Math.PI * 2); ctx.fill() }
+  } else {
+    ctx.fillStyle = ink; ctx.fillRect(0, 0, w, h)
+    // the floodlight over it
+    const g = ctx.createRadialGradient(w / 2, 0, 0, w / 2, 0, h * 0.8); g.addColorStop(0, accent); g.addColorStop(1, ink)
+    ctx.globalAlpha = 0.5; ctx.fillStyle = g; ctx.fillRect(0, 0, w, h); ctx.globalAlpha = 1
+  }
+  // the stub: a paper slip with the club's scarf along its top, its foot torn off along the perforation
+  const m = Math.round(w * 0.07), pad = m + 60, width = w - pad * 2, x = o.rtl ? w - pad : pad
+  ctx.direction = o.rtl ? 'rtl' : 'ltr'; ctx.textAlign = 'start'
+  const size = (text: string, from: number, face: string, max: number) => { let s = from, l: string[]; do { ctx.font = `600 ${s}px ${face}`; l = lines(ctx, text, width); s -= 4 } while (l.length > max && s > 34); return {l, s: s + 4} }
+  const said = size(o.line, tall ? 84 : 64, HEAD, tall ? 7 : 5), ask = size(o.ask, tall ? 104 : 80, HEAD, 2)
+  ctx.font = `600 38px ${BODY}`
+  const facts = [o.date, o.result, o.result?.includes(o.club) ? null : o.club].flatMap(f => (f ? lines(ctx, f, width) : []))
+  const lh = said.s * 1.18, height = 44 + 110 + said.l.length * lh + 40 + facts.length * 56 + 90 + ask.l.length * ask.s * 1.12 + 70
+  const top = Math.round((h - height) / 2), bottom = top + height, cut = bottom - 70 - ask.l.length * ask.s * 1.12 - 40
+  ctx.save(); ctx.fillStyle = paper; ctx.beginPath(); ctx.roundRect(m, top, w - m * 2, height, 34); ctx.fill(); ctx.clip()
+  for (let i = m, k = 0; i < w - m; k++) { const wide = k % 2 ? 26 : 74; ctx.fillStyle = k % 2 ? paper : accent; ctx.fillRect(i, top, wide, 44); i += wide }
   ctx.restore()
-  ctx.fillStyle = accent; ctx.font = `700 34px system-ui, sans-serif`; ctx.fillText(o.kicker.toUpperCase(), pad, top + 90)
-  ctx.fillStyle = ink; ctx.font = `600 ${big}px Georgia, serif`
-  let y = top + 90 + 60 + big * 0.8
-  for (const l of said) { ctx.fillText(l, pad, y); y += lh }
+  ctx.save(); ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = ink
+  for (const e of [m, w - m]) { ctx.beginPath(); ctx.arc(e, cut, 22, 0, Math.PI * 2); ctx.fill() }
+  for (let i = m + 46; i < w - m - 30; i += 30) ctx.fillRect(i, cut - 2, 16, 4)
+  ctx.restore()
+  let y = top + 44 + 74
+  ctx.fillStyle = accent; ctx.font = `600 38px ${HEAD}`; ctx.fillText(o.kicker, x, y)
+  ctx.fillStyle = ink; ctx.font = `600 ${said.s}px ${HEAD}`; y += 36 + said.s * 0.86
+  for (const l of said.l) { ctx.fillText(l, x, y); y += lh }
   // the night, as the archive records it, and the club
-  ctx.font = `500 38px system-ui, sans-serif`; y += 10
-  for (const l of facts) { ctx.fillText(l, pad, y); y += 52 }
-  // the question, stamped
-  ctx.save(); ctx.translate(pad, bottom - 50); ctx.rotate(-0.04); ctx.strokeStyle = accent; ctx.lineWidth = 5
-  ctx.font = `800 ${o.format === 'story' ? 72 : 60}px system-ui, sans-serif`; const qw = ctx.measureText(o.ask).width
-  ctx.strokeRect(-18, -66, qw + 36, 88); ctx.fillStyle = accent; ctx.fillText(o.ask, 0, 0); ctx.restore()
-  ctx.fillStyle = paper; ctx.font = `700 30px system-ui, sans-serif`; ctx.fillText(o.brand, m, h - Math.round(m * 0.9))
+  ctx.font = `600 38px ${BODY}`; y += 4
+  // a line without Hebrew letters keeps its own order, set from the same edge
+  ctx.textAlign = o.rtl ? 'right' : 'left'
+  for (const l of facts) { ctx.direction = o.rtl && /[\u0590-\u05ff]/.test(l) ? 'rtl' : 'ltr'; ctx.fillText(l, x, y); y += 56 }
+  ctx.direction = o.rtl ? 'rtl' : 'ltr'; ctx.textAlign = 'start'
+  // the question on the part he tears off
+  ctx.fillStyle = accent; ctx.font = `600 ${ask.s}px ${HEAD}`; y = cut + 30 + ask.s * 0.92
+  for (const l of ask.l) { ctx.fillText(l, x, y); y += ask.s * 1.12 }
+  ctx.fillStyle = paper; ctx.font = `600 34px ${HEAD}`; ctx.textAlign = 'center'; ctx.fillText(o.brand, w / 2, Math.min(h - 26, bottom + 70))
   return await new Promise(r => c.toBlob(b => r(b), 'image/png'))
 }
 
 export function EndCard({w, card, club, page, onClose, rival = null, onAlbum, onNew}: {w: W; /** U12 · Open memory album (the cupboard's memories) and New life */ onAlbum?: () => void; onNew?: () => void; card: Model; /** the rival who reached the end with him (streetPeople.ts) */ rival?: string | null; club: string; /** THE WORKER's drawn page, on Hapoel's own host only */ page: string | null; onClose: () => void}) {
   useHoldLane()
   const [url, setUrl] = useState<string | null>(null)
-  const blobRef = useRef<Blob | null>(null)
+  const blobRef = useRef<Blob | null>(null), root = useRef<HTMLElement | null>(null)
   const line = w(card.lineKey), ask = w(card.askKey)
   useEffect(() => {
     let gone = false, made: string | null = null
     const format: Format = window.innerWidth < window.innerHeight ? 'story' : 'square'
-    void paintEndCard({format, line, ask, club, date: card.night?.date ?? null, result: card.night?.result ?? null, brand: w('story.end.brand'), kicker: w('story.end.kicker'), page}).then(b => {
+    void paintEndCard({format, line, ask, club, date: card.night?.date ?? null, result: card.night?.result ?? null, brand: w('story.end.brand'), kicker: w('story.end.kicker'), page, rtl: langDir(screenLang()) === 'rtl', accent: root.current ? getComputedStyle(root.current).getPropertyValue('--lg-paper-accent').trim() : ''}).then(b => {
       if (gone || !b) return
       blobRef.current = b; made = URL.createObjectURL(b); setUrl(made)
     })
@@ -97,29 +111,29 @@ export function EndCard({w, card, club, page, onClose, rival = null, onAlbum, on
     save()
   }
   return (
-    <section className={css.lgEnd + " z-[60]"} role="dialog" aria-modal="true" aria-label={ask} data-life="hood-end-card">
+    <section ref={root} className={css.lgEnd + " z-[60]"} role="dialog" aria-modal="true" aria-label={ask} dir={langDir(screenLang())} data-life="hood-end-card">
       <div className={css.lgEndBody}>
-        <div className={css.lgEndText}>
+        {/* the question and the night; the stub he can send; then what he became */}
+        <header className={css.lgEndHead}>
           <p className={css.lgKicker}>{w('story.end.kicker')}</p>
           <h1 className={css.lgH1}>{ask}</h1>
-          <p className={css.lgEndBecame}>{[card.roleKey ? w(card.roleKey) : w(card.becameKey), card.identityKey ? w(card.identityKey) : null].filter(Boolean).join(' · ')}</p>
-          <p className={css.lgEndLine}>{w(card.becameLineKey)}</p>
-          <p className={css.lgEndLine}>{w(card.wealthKey)} {w(card.loveKey)} {w(card.kidsKey)}</p>
-          <p className={css.lgEndLine}>{w(card.companyKey)}</p>
-          <p className={css.lgEndLine}>{line}</p>
-          {rival && <p>{w(rival)}</p>}
-          {card.night && <p className={css.lgEndNight}>{[card.night.date, card.night.result, club].filter(Boolean).join(' · ')}</p>}
-          <div className={css.lgEndActs}>
-            {card.share && <>
-              <button type="button" className={css.lgEndBtn + ' min-h-tap'} data-main="true" onClick={() => { void share() }} disabled={!url}>{w('story.end.share')}</button>
-              <button type="button" className={css.lgEndBtn + ' min-h-tap'} onClick={save} disabled={!url}>{w('story.end.save')}</button>
-            </>}
-            {onAlbum && <button type="button" className={css.lgEndBtn + ' min-h-tap'} data-life="hood-end-album" onClick={onAlbum}>{w('story.end.album')}</button>}
-            <button type="button" className={css.lgEndBtn + ' min-h-tap'} data-life="hood-end-city" onClick={onClose}>{w('story.end.close')}</button>
-            {onNew && <button type="button" className={css.lgEndBtn + ' min-h-tap'} data-life="hood-end-new" onClick={onNew}>{w('story.end.new')}</button>}
-          </div>
-        </div>
+          {card.night && <p className={css.lgEndNight}>{[card.night.date, card.night.result, card.night.result?.includes(club) ? null : club].filter(Boolean).map((x, i) => <bdi key={i}>{i ? ' · ' : ''}{x}</bdi>)}</p>}
+        </header>
         {url && <img className={css.lgEndPic} src={url} alt={w('story.end.alt')} />}
+        <div className={css.lgEndActs}>
+          {card.share && <button type="button" className={css.lgBtn + ' min-h-tap'} data-primary="true" onClick={() => { void share() }} disabled={!url}>{w('story.end.share')}</button>}
+          {card.share && <button type="button" className={css.lgBtn + ' min-h-tap'} onClick={save} disabled={!url}>{w('story.end.save')}</button>}
+          {onAlbum && <button type="button" className={css.lgBtn + ' min-h-tap'} data-life="hood-end-album" onClick={onAlbum}>{w('story.end.album')}</button>}
+          <button type="button" className={css.lgBtn + ' min-h-tap'} data-life="hood-end-city" onClick={onClose}>{w('story.end.close')}</button>
+          {onNew && <button type="button" className={css.lgBtn + ' min-h-tap'} data-life="hood-end-new" onClick={onNew}>{w('story.end.new')}</button>}
+        </div>
+        <div className={css.lgEndLife}>
+          <h2>{[card.roleKey ? w(card.roleKey) : w(card.becameKey), card.identityKey ? w(card.identityKey) : null].filter(Boolean).join(' · ')}</h2>
+          <p>{line}</p>
+          <p>{w(card.becameLineKey)} {w(card.wealthKey)}</p>
+          <p>{w(card.loveKey)} {w(card.kidsKey)} {w(card.companyKey)}</p>
+          {rival && <p>{w(rival)}</p>}
+        </div>
       </div>
     </section>
   )

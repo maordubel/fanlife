@@ -22,7 +22,7 @@ export function bestBy(c: Pick<CardThing, 'runs'>, year: number): {year: number;
 }
 /** THE ALBUM's wing of the club: what its sticker face is printed in (name, colours, code), so a street sticker is the album's */
 export type StickerWing = import('@/lib/album/view').WingInfo
-export type HoodThings = {shelf?: import('./clubRounds').Shelf; crest: string | null; kits: KitThing[]; cards: CardThing[]; wing?: StickerWing; /** sourced questions of the club's own trivia bank, for the kiosk's slip (`slip.ts`) */ quiz?: import('./slip').QuizThing[]; /** the club's great nights for the years this life can live (story/drama/great.ts; `lib/clubs/life/great.ts`) */ great?: import('./story/drama/great').GreatWire[]}
+export type HoodThings = {/** the real FAN LIFE products for this club (server: lib/clubs/life/goods.ts); absent or empty: none are on show */ goods?: import('./realGoods').RealGood[]; shelf?: import('./clubRounds').Shelf; crest: string | null; kits: KitThing[]; cards: CardThing[]; wing?: StickerWing; /** sourced questions of the club's own trivia bank, for the kiosk's slip (`slip.ts`) */ quiz?: import('./slip').QuizThing[]; /** the club's great nights for the years this life can live (story/drama/great.ts; `lib/clubs/life/great.ts`) */ great?: import('./story/drama/great').GreatWire[]}
 
 export const NO_THINGS: HoodThings = {crest: null, kits: [], cards: []}
 

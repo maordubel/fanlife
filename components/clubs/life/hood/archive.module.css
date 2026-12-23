@@ -7,8 +7,8 @@
 .count { font-size: .82rem; opacity: .8; }
 .meta { display: grid; gap: 4px; margin: 10px 0 0; }
 .meta div { display: flex; gap: 8px; }
-.meta dt { min-inline-size: 64px; font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; opacity: .7; }
+.meta dt { min-inline-size: 64px; font-size: .8125rem; text-transform: uppercase; letter-spacing: .04em; opacity: .7; }
 .meta dd { margin: 0; }
-.how { margin: 8px 0 0; font-size: .78rem; opacity: .7; }
+.how { margin: 8px 0 0; font-size: .8125rem; opacity: .7; }
 @media (prefers-reduced-motion: reduce) { .frame img { transition: none; } }
 @media (min-width: 900px) { .frame { max-block-size: 60vh; } }

@@ -16,6 +16,7 @@ import {sfx} from '@/lib/life/hood/sfx'
 import type {Cue} from '@/lib/life/hood/acts/touchGuide'
 import type {ActStage} from '@/lib/life/hood/acts/stage'
 import type {ActId} from '@/lib/life/hood/story/script/types'
+import {langDir, screenLang} from '@/lib/life/hood/lang'
 import {CrewButton,CrewReveal} from './Crew'
 import css from './ActShell.module.css'
 
@@ -106,7 +107,7 @@ export function ActShell({beforeStart,w, act, stage, flow, hud, cue, onCommand, 
 
       <div className={css.panel}>
         {phase === 'intro' && (
-          <div className={css.intro}>
+          <div className={css.intro} dir={langDir(screenLang())}>
             <CrewButton still={reduced} where={stage?w(stage.label):title}/>
             {stage && <p className={css.where} data-life="act-where" data-set={stage.set}><PinIcon />{w(stage.label)}</p>}
             <h1 className={css.title}>{title}</h1>

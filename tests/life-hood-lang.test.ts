@@ -1,12 +1,14 @@
 import {afterEach, describe, expect, it} from 'vitest'
-import he from '@/lib/life/hood/i18n/he.json'
-import el from '@/lib/life/hood/i18n/el.json'
+import heBase from '@/lib/life/hood/i18n/he.json'
+import elBase from '@/lib/life/hood/i18n/el.json'
+import heSpeech from '@/lib/life/hood/i18n/speech.he.json'
+import elSpeech from '@/lib/life/hood/i18n/speech.el.json'
 import {holes, screenLines} from '@/lib/life/hood/i18n/lines'
 import {clubLang, setScreenLang} from '@/lib/life/hood/lang'
 import {hoodWord} from '@/lib/life/hood/words'
 import {storyWord} from '@/lib/life/hood/story/words'
 
-const en = screenLines()
+const en = screenLines(), he = {...heBase, ...heSpeech}, el = {...elBase, ...elSpeech}
 
 describe('LIFE · the texts on the screen in his own language (lang.ts, rule life-screen-language)', () => {
   afterEach(() => setScreenLang('en', {}))
