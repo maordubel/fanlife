@@ -7,6 +7,7 @@
  */
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
 import {useRouter} from 'next/navigation'
+import {keepFresh} from '@/lib/life/hood/fresh'
 import {LANGS, clubLang, langDir, type Lang} from '@/lib/life/hood/lang'
 import {chose, highHolds, renew, sessionOf, tabName} from '@/lib/life/hood/spare'
 import {ENTRY_MUSIC as MUSIC_STEPS, LAST_KEY, cleanEntryName as cleanName, peekSave, putEntry, readEntrySettings, writeEntrySettings, type EntryClub, type EntrySettings as HoodSettings, type SavePeek as Saved} from '@/lib/life/entry'
@@ -23,7 +24,8 @@ function browserStore(): Store | null { try { const s = window.localStorage; s.g
 /** every button carries the shared tap height (min-h-tap) on top of its own class */
 const cx = (c: string | undefined) => (c ? c + ' min-h-tap' : 'min-h-tap')
 
-export function LifeEntry({clubs}: {clubs: EntryClub[]}) {
+export function LifeEntry({clubs, build = null}: {clubs: EntryClub[]; build?: string | null}) {
+  useEffect(() => keepFresh(build, () => window.location.reload()), [build])
   const store = useRef<Store | null>(null)
   const [ix, setIx] = useState(0)
   const [settings, setSettings] = useState<HoodSettings>(DEFAULT_SETTINGS)

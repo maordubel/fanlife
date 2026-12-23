@@ -256,6 +256,9 @@ export function mergeFigure(fig: THREE.Object3D): THREE.Mesh | null {
 }
 
 /** a troupe's people wear only what their street's year has (`wornEra.ts`); `year` is read when a body is dressed */
+/** how high the soft shadow under a person lies: over the street's own ground (district.ts lays the pavement at 2 cm and the
+ *  road at 3 cm; at 1.4 cm the shadow was under both and nobody ever saw it, 23.12.2026) */
+export const FOOT_SHADOW = {street: 0.036, room: 0.014} as const
 export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; max: number; lite: boolean; year?: () => number | null}): Troupe {
   const mats = new Map<string, THREE.Material>(), own: {dispose(): void}[] = [], all: Human[] = []
   const keep = <T extends {dispose(): void}>(d: T) => { own.push(d); return d }
@@ -299,8 +302,8 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
   let blobMat: THREE.MeshBasicMaterial | null = null
   // the soft shadow under every person (lite draws no shadow maps: without it the street's people float). One instanced
   // draw for the whole troupe, packed each frame (`update`): a skinned body, its stand-in and its far merged tier alike.
-  const blob = () => { if (!blobMat) { const tex = typeof document === 'undefined' ? null : (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); if (!g) return null; const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, x.streetLight ? 'rgba(0,0,0,.91)' : 'rgba(0,0,0,.62)'); if (x.streetLight) r.addColorStop(.23, 'rgba(0,0,0,.65)'); r.addColorStop(0.45, 'rgba(0,0,0,.36)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return keep(new THREE.CanvasTexture(c)) })()
-    blobMat = keep(new THREE.MeshBasicMaterial({map: tex, color: tex ? '#ffffff' : '#000000', transparent: true, depthWrite: false, opacity: tex ? 0.7 : 0.25})); blobMat.userData.dayFixed = true } return blobMat }
+  const blob = () => { if (!blobMat) { const tex = typeof document === 'undefined' ? null : (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); if (!g) return null; const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); if (x.streetLight) for (const [at, a] of [[0, .95], [.3, .78], [.55, .4], [.8, .12]] as const) r.addColorStop(at, `rgba(0,0,0,${a})`); else { r.addColorStop(0, 'rgba(0,0,0,.62)'); r.addColorStop(0.45, 'rgba(0,0,0,.36)') } r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return keep(new THREE.CanvasTexture(c)) })()
+    blobMat = keep(new THREE.MeshBasicMaterial({map: tex, color: tex ? '#ffffff' : '#000000', transparent: true, depthWrite: false, opacity: tex ? 0.7 : 0.25, polygonOffset: true, polygonOffsetFactor: -5, polygonOffsetUnits: -6})); blobMat.userData.dayFixed = true } return blobMat }
   const SHADOW_CAP = 96
   // on a phone (a desk keeps the merged stand-in it had: `farFrom` is never reached there),
   // past FAR_BODY metres a person who is not skinned is the far body (about a hundred triangles, one draw for all of them):
@@ -686,8 +689,8 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
       for (const h of order) {
         if (n >= SHADOW_CAP || h.dist >= 1e8 || h.o.noBlob || lensHidden(h.root)) continue
         h.root.getWorldPosition(sp); if (sp.distanceTo(eye) > (x.lite ? 40 : 70)) continue
-        const w = h.o.height * (h.o.child ? 0.46 : 0.4)
-        sp.y += 0.014; sq.setFromAxisAngle(up, h.root.rotation.y); ss.set(w, 1, w * 0.8)
+        const w = h.o.height * (x.streetLight ? h.o.child ? 0.86 : 0.7 : h.o.child ? 0.46 : 0.4) // (in the real streets the shoes covered nearly all of it)
+        sp.y += x.streetLight ? FOOT_SHADOW.street : FOOT_SHADOW.room; sq.setFromAxisAngle(up, h.root.rotation.y); ss.set(w, 1, w * 0.8)
         shadows.setMatrixAt(n++, sm.compose(sp, sq, ss))
       }
       shadows.count = n; shadows.instanceMatrix.needsUpdate = true

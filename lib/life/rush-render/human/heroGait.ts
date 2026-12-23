@@ -157,14 +157,18 @@ export function standInStrut(out: StandInStrut, ph: number, walk: number, still:
  * its own stride share), `wDur`/`rDur` their loops, `sc` the body's scale. `cycle` is the ground of one turn: when it is
  * more than the clip's own stride (`len`) the planted foot slides by the difference (`skate`, a share of the ground).
  */
+/** the share of the run's stride in a brisk walk */
+export const BRISK_REACH = 0.12
 export type GaitBand = {nat: number; natR: number; moving: number; run: number; len: number; cycle: number; skate: number}
 export const newBand = (): GaitBand => ({nat: 0, natR: 0, moving: 0, run: 0, len: 0, cycle: 0, skate: 0})
 export function gaitBand(out: GaitBand, sp: number, wLen: number, wDur: number, rLen: number, rDur: number, sc: number): GaitBand {
   const nat = wLen * sc / wDur, natR = rLen * sc / rDur
-  const run = sm(nat * 1.25, Math.max(nat * 1.9, natR * 0.8), sp)
+  // a brisk walk is a longer stride before it is a quicker one: a tenth of the run's reach goes into it, and the feet stay
+  // planted. The run itself begins where nobody walks any more (a boy's brisk walk is 2.5 times his stroll)
+  const jog = sm(nat * 2.7, Math.max(nat * 3.4, natR * 0.8), sp), run = BRISK_REACH * sm(nat * 1.1, nat * 1.8, sp) + (1 - BRISK_REACH) * jog
   const len = (wLen + (rLen - wLen) * run) * sc, natNow = nat + (natR - nat) * run
   out.nat = nat; out.natR = natR; out.moving = sm(0.08, 0.5, sp / nat); out.run = run; out.len = len
-  out.cycle = len * Math.min(1.3, Math.max(0.7, sp / natNow))
+  out.cycle = len * Math.min(1.05 + 0.25 * jog, Math.max(0.7, sp / natNow)) // (walking, the steps come quicker; only a run may slide)
   out.skate = Math.abs(out.cycle - len) / out.cycle
   return out
 }
