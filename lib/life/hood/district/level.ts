@@ -284,7 +284,7 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
       const clearLine = (pts: [number, number][]) => { if (!pilot) return true; let bad = 0, all = 0
         for (let i = 0; i + 1 < pts.length; i++) { const [ax, az] = pts[i]!, [bx, bz] = pts[i + 1]!, l = Math.hypot(bx - ax, bz - az); for (let t = 0; t < l; t += 3) { all++; if (behindFront(d, ax + (bx - ax) * t / l, az + (bz - az) * t / l)) bad++ } }
         return all > 0 && bad / all < 0.04 }
-      const n = Math.min(pilot ? 7 : 6, Math.round(L / 55) + (s.cls === 'pedestrian' ? (pilot ? 3 : 2) : 0))
+      const n = Math.min(pilot ? 7 : 6, Math.round(L / (d.club === 'panathinaikos' ? 45 : 55)) + (s.cls === 'pedestrian' ? (pilot ? 3 : 2) : 0))
       // a person walks where the pavement really is clear: its middle, else its kerb edge, else not on that side at all
       // (owner, 19.12.2026: "people walking through houses"; Athens' streets where the houses stand at the kerb)
       const sideLine = (sd: number) => { for (const o of [s.road / 2 + s.walk / 2, s.road / 2 + 0.55]) { const line = offsetLine(s.p, sd * o), pts = pilot ? pavementRun(d, line) : line; if (pts && clearLine(pts)) return pts } return null }
@@ -317,7 +317,10 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
     const was=city.hood?.people??[], folk=was.map(stand), own=(s:V&{hidden?:boolean})=>s.hidden ? was.findIndex(p=>Math.hypot(p.x-s.x,p.z-s.z)<0.01) : -1
     if(city.hood) city.hood={...city.hood, people: folk}
     // whoever reads, writes or folds something in the road steps up onto the pavement, and what is in the hands comes along
-    const withWork=(s:Stander):Stander=>{ const q=stand(s); return {...q,work:{...s.work!,x:s.work!.x+q.x-s.x,z:s.work!.z+q.z-s.z}} }
+    // (and so does the spot he is spoken to at)
+    const withWork=(s:Stander):Stander=>{ const q=stand(s)
+      if(city.hood?.cast) city.hood={...city.hood, cast: city.hood.cast.map(c=>Math.hypot(c.x-s.x,c.z-s.z)<0.01?{...c,x:q.x,z:q.z,...(c.work?{work:{...c.work,x:c.work.x+q.x-s.x,z:c.work.z+q.z-s.z}}:{})}:c)}
+      return {...q,work:{...s.work!,x:s.work!.x+q.x-s.x,z:s.work!.z+q.z-s.z}} }
     city.standers=city.standers.map(s=>{ const i=own(s); return i>=0 ? {...s,x:folk[i]!.x,z:folk[i]!.z} : s.work && !s.sit && onRoad(d,s.x,s.z,0) ? withWork(s) : s.sit||s.work ? here(land(s)) : stand(s) }); city.pickups=city.pickups.map(land)
     // he steps out of his front door onto the pavement, never onto the asphalt (owner's report, 19.12.2026: "located in the
     // middle of the road, not a good spot")

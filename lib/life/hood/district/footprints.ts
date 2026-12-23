@@ -98,7 +98,7 @@ export function onRoad(d: District, x: number, z: number, pad = 0.4): {over: num
 }
 /** the longest piece of a pavement line somebody can walk up and down: it starts and ends on the pavement, and what lies
  *  on the road between is only a crossing (up to `cross` metres). Null when no `least` metres of it are pavement. */
-export function pavementRun(d: District, pts: readonly [number, number][], cross = 13, least = 12): [number, number][] | null {
+export function pavementRun(d: District, pts: readonly [number, number][], cross = 13, least = 20): [number, number][] | null {
   const dots: {x: number; z: number; at: number; on: boolean}[] = []; let gone = 0
   for (let i = 0; i + 1 < pts.length; i++) {
     const [ax, az] = pts[i]!, [bx, bz] = pts[i + 1]!, l = Math.hypot(bx - ax, bz - az), n = Math.max(1, Math.ceil(l))
@@ -111,7 +111,11 @@ export function pavementRun(d: District, pts: readonly [number, number][], cross
     if (from < 0 || q.at - dots[last]!.at > cross) { from = i; dry = 0 } else if (last === i - 1) dry += q.at - dots[last]!.at
     last = i; if (dry >= most) { most = dry; best = [from, i] }
   })
-  return best && dots.slice(best[0], best[1] + 1).map(q => [q.x, q.z] as [number, number])
+  if (!best) return null
+  // its two ends and the line's own corners between them: a walk is read every frame
+  const a = dots[best[0]]!, b = dots[best[1]]!, out: [number, number][] = [[a.x, a.z]]; gone = 0
+  for (let i = 1; i + 1 < pts.length; i++) { gone += Math.hypot(pts[i]![0] - pts[i - 1]![0], pts[i]![1] - pts[i - 1]![1]); if (gone > a.at + 0.01 && gone < b.at - 0.01) out.push([pts[i]![0], pts[i]![1]]) }
+  return [...out, [b.x, b.z]]
 }
 /** the longest piece of a kerb stone (from -half to half along it) that lies on no road: no stone ends in a street's mouth */
 export function kerbFit(free: (t: number) => boolean, half: number, step = 0.125): {at: number; half: number} | null {
