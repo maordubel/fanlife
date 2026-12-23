@@ -8,6 +8,7 @@
  * no trees where green is the rival's, a police light that is never the banned family, kit and
  * pennants from the club's own skin. The skin is the same object the voxel town is painted from.
  */
+import {roomFloors} from '@/lib/life/hood/places/roomFloor'
 import {crowdUp, heldShown, holdPose, showHeld, standSeen, surgeTick, SURGE0, type Held} from './held'
 import * as THREE from 'three'
 import {STAND_CAMERA} from '@/lib/life/hood/standRoute'
@@ -938,6 +939,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   const standers = new Set<THREE.Object3D>(), stood = new WeakMap<THREE.Object3D, {x: number; z: number; y: number}>()
   let groundMeshes: THREE.Object3D[] | null = null
   const gRay = new THREE.Raycaster(), gFrom = new THREE.Vector3(), gDown = new THREE.Vector3(0, -1, 0), gHits: THREE.Intersection[] = []
+  let roomY: ReturnType<typeof roomFloors> | null = null
   const groundAt = (x: number, z: number): number => {
     if (!level.hood) return 0
     // inside the ground the rows go down below the street: their height is the plan's own (places/stand.ts)
@@ -945,7 +947,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     if (level.hood.hall) { const h = hallHeight(level.hood.hall, x, z); if (h !== null) return h }
     if (!groundMeshes) { const mats = new Set<THREE.Material>(Object.values(grounds).flat()); groundMeshes = []; scene.traverse(o => { const m = o as THREE.Mesh; if (m.isMesh && !(m as THREE.InstancedMesh).isInstancedMesh && !Array.isArray(m.material) && mats.has(m.material)) { m.updateWorldMatrix(true, false); groundMeshes!.push(m) } }); fastRays(groundMeshes) }
     gRay.set(gFrom.set(x, 0.9, z), gDown); gRay.far = 1.2; gHits.length = 0; gRay.intersectObjects(groundMeshes, false, gHits)
-    return groundFromHit(gHits.length ? gHits[0]!.point.y : null)
+    return groundFromHit(Math.max(gHits.length ? gHits[0]!.point.y : 0, (roomY ??= roomFloors(level.hood))(x, z)))
   }
   const standOn = (o: THREE.Object3D, dt: number, snap = false) => {
     let c = stood.get(o); const first = !c
@@ -1541,6 +1543,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   let lensFam = '', blendT = 1e9, blendFov = 50, prevFov = 50, blendDoor = false
   const blendPos = new THREE.Vector3(), blendQ = new THREE.Quaternion(), prevPos = new THREE.Vector3(), prevQ = new THREE.Quaternion()
   let hang: {c: {x: number; z: number}; h: Hang} | null = null, busLen: number[] | null = null, busSeen = false
+  const lensAt = {x: 0, z: 0}
   let lens: LensYaw | null = null, pull = 1, pullWant = 1, occT = 0
   // the player's own look (owner, 19.12.2026: "turn the view to look at a shop window"): a drag turns the lens round him
   // and tips it up or down; the game's own turns (a ball held out, the pitch, the court) wait while he is looking
@@ -2337,6 +2340,9 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
         // (a lens left looking at a wall, coming out of a side street, turns up the street as soon as he stands in it)
         if (mv === null && lens) { const a = Math.abs(Math.atan2(Math.sin(lens.yaw - Math.PI), Math.cos(lens.yaw - Math.PI))); if (a > 0.5 && a < Math.PI - 0.5) mv = a < Math.PI / 2 ? Math.PI : 0 }
       }
+      // set down somewhere else (a door, a bus, a scene): the lens is behind him there, not where it last looked
+      if (lens && Math.hypot(sim.x - lensAt.x, sim.z - lensAt.z) > 6) lens = {yaw: heading, at: 0}
+      lensAt.x = sim.x; lensAt.z = sim.z
       lens = lensYaw(lens ?? {yaw: Math.cos(heading) > 0.3 ? 0 : Math.PI, at: 0}, mv, dt)
       const lookAge = performance.now() / 1000 - lookT, userLook = lookAge < 4
       if (lookPend) { lens = {yaw: Math.atan2(Math.sin(lens.yaw + lookPend), Math.cos(lens.yaw + lookPend)), at: 0}; lookPend = 0 }
