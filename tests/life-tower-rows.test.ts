@@ -3,7 +3,7 @@ import {planRow} from '@/lib/life/rush-render/look/cityKit'
 import he from '@/lib/life/hood/i18n/worker.he.json'
 import {DATA} from '@/lib/life/hood/story/drama/worker-talks.gen'
 import {holes} from '@/lib/life/hood/i18n/lines'
-import {hallMood, hallNight} from '@/lib/life/hood/places/hallStory'
+import {hallMood} from '@/lib/life/hood/places/hallStory'
 
 describe('LIFE · a tower is a house with more storeys', () => {
   it('keeps the roof row for the roof alone, and repeats storeys above the fifteenth', () => {
@@ -24,10 +24,9 @@ describe('LIFE · THE WORKER’s talks are read in Hebrew on a Hebrew screen', (
   }, 60_000)
 })
 describe('LIFE · the hall has people in it only for a game', () => {
-  it('is bare when he walks in, full on a story’s game night', () => {
+  it('is bare when he walks in, full in the picture of a game', () => {
     expect(hallMood({year: 1990}, true).packed).toBe(false)
-    expect(hallMood({year: 1990, full: true}, true).packed).toBe(true)
     expect(hallMood({year: 1990, shot: 'bank'}, true).packed).toBe(true)
-    expect(hallNight('hall-the-door')).toBe(false); expect(hallNight(undefined)).toBe(false)
+    expect(hallMood({year: 1990, shot: 'door'}, true).packed).toBe(false)
   })
 })

@@ -135,7 +135,7 @@ export function greenAt(d: {green?: readonly GreenPoly[]} | null | undefined, x:
 
 const H = (h: number, m = 0) => h * 60 + m
 
-export function soundScene(o: {clock: number; /** how far he is from the ground's gate, in metres */ toGround: number; matchday: boolean; speed: number; sprinting: boolean; /** a panel is over the street */ covered: boolean; /** a conversation: the street steps back for the words */ talking: boolean; /** the room he is in (roomKind); absent: the street */ room?: RoomKind; /** the town, for the flat's floors */ town?: LifeTown | null}): SoundScene {
+export function soundScene(o: {clock: number; /** how far he is from the ground's gate, in metres */ toGround: number; matchday: boolean; /** a match is being played now */ live?: boolean; speed: number; sprinting: boolean; /** a panel is over the street */ covered: boolean; /** a conversation: the street steps back for the words */ talking: boolean; /** the room he is in (roomKind); absent: the street */ room?: RoomKind; /** the town, for the flat's floors */ town?: LifeTown | null}): SoundScene {
   const m = wrapDay(o.clock), dark = isDark(m), lit = Math.min(1, lightAt(m).lit)
   const duck = o.covered ? 0.35 : o.talking ? 0.6 : 1
   // deep in the night the street is nearly asleep
@@ -145,7 +145,7 @@ export function soundScene(o: {clock: number; /** how far he is from the ground'
   const street = {name: dark || lit > 0.4 ? 'amb-street-dusk' : 'amb-street-day', level: 0.36 * duck * late * rt.street}
   const room = rt.name ? {name: rt.name, level: rt.level * duck} : null
   // the crowd gathers from the gold hour and is gone an hour and a half into the night
-  const on = groundFull({matchday: o.matchday, clock: m})
+  const on = groundFull({matchday: o.matchday, clock: m, live: o.live})
   const near = Math.max(0, Math.min(1, 1 - o.toGround / 300))
   // behind walls the far crowd is dulled with the street (never below a whisper on a matchday evening)
   const ground = on ? {name: 'crowd-bed', level: Math.max(0.02, near ** 1.7 * 0.5 * (rt.indoor ? Math.max(0.4, rt.street) : 1)) * duck} : null

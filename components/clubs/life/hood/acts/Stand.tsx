@@ -7,6 +7,9 @@ import {hoodWord as w} from '@/lib/life/hood/words'
 import css from './Stand.module.css'
 import {chart,judge,expire,record,type Chart} from './standBeat'
 
+/** where his best on the drum is kept: by the club's own name, never the one on the screen, so a language change keeps it */
+const RECORD_CLUB:Readonly<Record<string,string>>={atlas:'Hapoel Tel Aviv',athens:'Panathinaikos'}
+const recordAt=(p:Props)=>'life.stand.'+(RECORD_CLUB[p.city??'']??p.club??p.city??'')+'.'
 type Props={city?:string;club?:string;colour:string;still:boolean;cue:(name:string)=>void;win:()=>void;close:()=>void}
 const opening=()=>crewLine('hood.crew.stand.opening')
 const sound=(zone:number)=>crewLine('hood.crew.stand.'+(zone?'rim':'boom'))
@@ -21,7 +24,7 @@ export default function Stand(p:Props){
  function cue(key:string){current.current.cue(key)}
  function begin(i:number,free=false){
    jam.current=free?[-1,-1,-1,-1]:null
-   try{recordScore.current=Number(localStorage.getItem('life.stand.'+(p.club||p.city||theme.primary)+'.'+i))||0}catch{recordScore.current=0}
+   try{recordScore.current=Number(localStorage.getItem(recordAt(p)+i))||0}catch{recordScore.current=0}
    level.current=i;round.current=chart(i,free?0:take.current[i]!++);last.current=-1;pauseAt.current=0
    start.current=clock()+(free?1.1:.42);set('playing');say(crewLine(free?'hood.crew.stand.any':'hood.crew.stand.listen'))
    canvas.current?.focus({preventScroll:true})
@@ -91,7 +94,7 @@ export default function Stand(p:Props){
            const pb=r.points>recordScore.current
            if(pb){
              recordScore.current=r.points
-             try{localStorage.setItem('life.stand.'+(p.club||p.city||theme.primary)+'.'+level.current,String(r.points))}catch{}
+             try{localStorage.setItem(recordAt(p)+level.current,String(r.points))}catch{}
            }
            set(won?'won':'again')
            say(crewLine(pb?'hood.crew.stand.record':'hood.crew.stand.score',{points:r.points,perfect:r.perfect,best:r.best}))

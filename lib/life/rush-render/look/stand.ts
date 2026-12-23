@@ -8,6 +8,7 @@
  * and a club that bans green plays on the grey the engine already gives such a club. No words of ours on any cloth.
  */
 import {READY} from '@/lib/life/hood/ready'
+import {oldBloomfield} from '@/lib/life/hood/bloomfield/era'
 import {terraceSeason, type Support} from './terraceSeason'
 import * as THREE from 'three'
 import {wallSkin} from './wallSkin'
@@ -48,7 +49,7 @@ export function dressStand(c: StandCtx): StandDress {
   const tunnelDrawn = [put(floorMat, p.gate.w, 0.1, tl + 2, 0, -0.05, tz + 1)]
   // old Bloomfield's own face stands round the way in: there the tunnel is a concrete house of its own width under the raking
   // beams, not a forty-metre dark mass in front of the gates (phone frames, 23.12.2026)
-  const own = c.pilotClub === 'hapoel-tel-aviv' && READY.stand, side = own ? 0.7 : 20
+  const own = c.pilotClub === 'hapoel-tel-aviv' && READY.stand && !!oldBloomfield(c.calendar?.() ?? 1990), side = own ? 0.7 : 20
   const mass = own ? wallSkin(std, keep, lite, '#a39a8b') : dark
   for (const sx of [-1, 1]) tunnelDrawn.push(put(mass, side, 3.4, tl, sx * (p.gate.w / 2 + side / 2), 1.7, tz))
   tunnelDrawn.push(put(mass, p.gate.w + side * 2, 0.5, tl, 0, 3.65, tz))

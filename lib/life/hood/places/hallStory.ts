@@ -1,6 +1,6 @@
 /** The same room, before tip-off, after the crowd has gone, and remembered from the street. */
 export type HallShot = 'door' | 'baseline' | 'bank' | 'chairs' | 'desk' | 'shirts' | 'memory'
-export type HallFrame = {year: number; night?: boolean; shot?: HallShot; scene?: HallShot; /** a game night's story is being played in here */ full?: boolean; crest?: string | null}
+export type HallFrame = {year: number; night?: boolean; shot?: HallShot; scene?: HallShot; crest?: string | null}
 export function hallShot(line: string | null, outside: boolean): HallShot | undefined {
   const match = line?.match(/^story\.[ms]\.([^.]+)\.(.+)$/)
   if (!match) return
@@ -22,11 +22,9 @@ export function hallMood(frame: HallFrame, original: boolean) {
   const memory = shot === 'memory' || (original && (year > 2006 || year < 1980) && (!shot || shot === 'bank'))
   const era = memory && original ? 2005 : year
   // people sit in the hall for a game, not on any morning he walks in (rule life-ground-empty)
-  const packed = !memory && (shot === 'bank' || (!shot && !!frame.full))
+  const packed = !memory && shot === 'bank'
   return {memory, era, packed}
 }
-/** a story of a night at the basketball: the banks are full while it is his mission */
-export const hallNight = (mission: string | undefined): boolean => !!mission && /hall|basket|ussishkin/.test(mission) && !hallVisit(mission)
 /** Legacy scripts marked these visits as school before the street had a shared basketball entrance. */
 export function hallVisit(mission: string | undefined) {
   switch (mission) {

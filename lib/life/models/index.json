@@ -333,7 +333,7 @@
    "file": "/life/bloomfield/inside-seats.glb",
    "phone": null,
    "far": null,
-   "kb": 1305,
+   "kb": 1288,
    "phoneKb": null,
    "tris": 69326,
    "farTris": null,
@@ -368,7 +368,7 @@
    "file": "/life/bloomfield/inside-terrace.glb",
    "phone": null,
    "far": null,
-   "kb": 1016,
+   "kb": 1005,
    "phoneKb": null,
    "tris": 57328,
    "farTris": null,
@@ -400,7 +400,7 @@
    "file": "/life/bloomfield/matchday.glb",
    "phone": null,
    "far": null,
-   "kb": 234,
+   "kb": 235,
    "phoneKb": null,
    "tris": 16322,
    "farTris": null,
@@ -477,15 +477,15 @@
    "file": "/life/bloomfield/outside.glb",
    "phone": null,
    "far": null,
-   "kb": 744,
+   "kb": 651,
    "phoneKb": null,
-   "tris": 38500,
+   "tris": 34428,
    "farTris": null,
    "draws": 16,
    "size": [
-    123.28,
+    102.05,
     39.94,
-    117.67
+    97.82
    ],
    "source": "own work, built in Blender in this repository",
    "usedIn": [
@@ -696,15 +696,15 @@
    "file": "/life/ussishkin/arena.glb",
    "phone": null,
    "far": null,
-   "kb": 145,
+   "kb": 236,
    "phoneKb": null,
-   "tris": 5034,
+   "tris": 7648,
    "farTris": null,
    "draws": 9,
    "size": [
-    42.08,
-    11.64,
-    41.15
+    43.7,
+    11.53,
+    45.94
    ],
    "source": "own work, built in Blender in this repository",
    "usedIn": []
@@ -3265,6 +3265,7 @@
    ],
    "source": "https://polyhaven.com/a/standing_chalkboard_01",
    "usedIn": [
+    "lib/life/hood/places/venueDress.ts",
     "lib/life/rush-render/look/hallBowl.ts"
    ]
   },
@@ -3294,6 +3295,7 @@
    ],
    "source": "https://polyhaven.com/a/exterior_aircon_unit",
    "usedIn": [
+    "lib/life/hood/places/venueDress.ts",
     "lib/life/rush-render/look/district.ts"
    ]
   },
@@ -3324,6 +3326,7 @@
    ],
    "source": "https://polyhaven.com/a/alarm_clock_01",
    "usedIn": [
+    "lib/life/hood/places/venueDress.ts",
     "lib/life/rush-render/look/homeStory.ts"
    ]
   },
@@ -3355,6 +3358,7 @@
    "usedIn": [
     "lib/life/content/chapter2023late.ts",
     "lib/life/content/chapterCombos.ts",
+    "lib/life/hood/places/venueDress.ts",
     "lib/life/hood/story/drama/worker-adult.ts",
     "lib/life/hood/story/drama/worker-talks.gen.ts",
     "lib/life/rush-render/flat.ts",
@@ -3399,6 +3403,7 @@
     "lib/life/hood/cine/timeline.ts",
     "lib/life/hood/cine/types.ts",
     "lib/life/hood/places/venue.ts",
+    "lib/life/hood/places/venueDress.ts",
     "lib/life/hood/speech/speech.ts",
     "lib/life/hood/spray.ts",
     "lib/life/hood/story/call.ts",
@@ -3517,7 +3522,9 @@
     0.29
    ],
    "source": "https://polyhaven.com/a/wicker_basket_01",
-   "usedIn": []
+   "usedIn": [
+    "lib/life/hood/places/venueDress.ts"
+   ]
   },
   {
    "id": "props/bed",
@@ -3599,6 +3606,7 @@
     "lib/life/hood/places/shop.ts",
     "lib/life/hood/places/shopSet.ts",
     "lib/life/hood/places/venue.ts",
+    "lib/life/hood/places/venueDress.ts",
     "lib/life/hood/story/drama/worker-talks.gen.ts",
     "lib/life/hood/story/script/cards.ts",
     "lib/life/hood/story/script/modules.ts",
@@ -3645,6 +3653,7 @@
    ],
    "source": "https://polyhaven.com/a/binder_notebook",
    "usedIn": [
+    "lib/life/hood/places/venueDress.ts",
     "lib/life/rush-render/look/homeStory.ts"
    ]
   },
@@ -3674,6 +3683,7 @@
    ],
    "source": "https://polyhaven.com/a/wooden_bookshelf_worn",
    "usedIn": [
+    "lib/life/hood/places/venueDress.ts",
     "lib/life/rush-render/flat.ts"
    ]
   },
@@ -3705,6 +3715,7 @@
    ],
    "source": "https://polyhaven.com/a/boombox",
    "usedIn": [
+    "lib/life/hood/places/venueDress.ts",
     "lib/life/rush-render/look/homeStory.ts"
    ]
   },
@@ -3777,6 +3788,7 @@
    ],
    "source": "https://polyhaven.com/a/wooden_bowl_02",
    "usedIn": [
+    "lib/life/hood/places/venueDress.ts",
     "lib/life/rush-render/look/homeStory.ts"
    ]
   },
@@ -3828,6 +3840,7 @@
     "lib/life/hood/city/st-pauli.ts",
     "lib/life/hood/city/types.ts",
     "lib/life/hood/flowRef.ts",
+    "lib/life/hood/places/venueDress.ts",
     "lib/life/hood/places/worker.ts",
     "lib/life/hood/story/childhood.ts",
     "lib/life/hood/story/drama/worker-talks.gen.ts",
@@ -3876,6 +3889,7 @@
    ],
    "source": "https://polyhaven.com/a/plastic_broom",
    "usedIn": [
+    "lib/life/hood/places/venueDress.ts",
     "lib/life/hood/story/canon.ts",
     "lib/life/hood/story/tracks/hapoel-tel-aviv.ts"
    ]
@@ -3906,7 +3920,9 @@
     0.73
    ],
    "source": "https://polyhaven.com/a/painted_wooden_cabinet_02",
-   "usedIn": []
+   "usedIn": [
+    "lib/life/hood/places/venueDress.ts"
+   ]
   },
   {
    "id": "props/caged-lamp",
@@ -3934,7 +3950,9 @@
     0.31
    ],
    "source": "https://polyhaven.com/a/caged_hanging_light",
-   "usedIn": []
+   "usedIn": [
+    "lib/life/hood/places/venueDress.ts"
+   ]
   },
   {
    "id": "props/cash-register",
@@ -3999,6 +4017,7 @@
    ],
    "source": "https://polyhaven.com/a/cassette_player",
    "usedIn": [
+    "lib/life/hood/places/venueDress.ts",
     "lib/life/rush-render/look/homeStory.ts"
    ]
   },
@@ -4028,7 +4047,9 @@
     1.46
    ],
    "source": "https://polyhaven.com/a/ceiling_fan",
-   "usedIn": []
+   "usedIn": [
+    "lib/life/hood/places/venueDress.ts"
+   ]
   },
   {
    "id": "props/ceiling-lamp",
@@ -4056,7 +4077,9 @@
     0.43
    ],
    "source": "https://polyhaven.com/a/modern_ceiling_lamp_01",
-   "usedIn": []
+   "usedIn": [
+    "lib/life/hood/places/venueDress.ts"
+   ]
   },
   {
    "id": "props/cement-bag",
@@ -4115,6 +4138,7 @@
    ],
    "source": "https://polyhaven.com/a/painted_wooden_chair_02",
    "usedIn": [
+    "lib/life/hood/places/venueDress.ts",
     "lib/life/rush-render/look/home.ts",
     "lib/life/rush-render/look/venue.ts"
    ]
@@ -4304,6 +4328,7 @@
     "lib/life/hood/district/sights.ts",
     "lib/life/hood/music.ts",
     "lib/life/hood/places/venue.ts",
+    "lib/life/hood/places/venueDress.ts",
     "lib/life/hood/story/drama/worker-talks.gen.ts",
     "lib/life/rush-render/look/district.ts",
     "lib/life/rush-render/look/home.ts",
@@ -4341,6 +4366,7 @@
    ],
    "source": "https://polyhaven.com/a/WoodenTable_01",
    "usedIn": [
+    "lib/life/hood/places/venueDress.ts",
     "lib/life/hood/speech/where.ts",
     "lib/life/hood/story/drama/worker-talks.gen.ts",
     "lib/life/rush-render/look/homeStory.ts",
@@ -4471,6 +4497,7 @@
    "source": "https://polyhaven.com/a/wooden_crate_01",
    "usedIn": [
     "lib/life/hood/era.ts",
+    "lib/life/hood/places/venueDress.ts",
     "lib/life/rush-render/acts/arena.ts",
     "lib/life/rush-render/look/places.ts"
    ]
@@ -4503,7 +4530,9 @@
     1.16
    ],
    "source": "https://polyhaven.com/a/wooden_crate_02",
-   "usedIn": []
+   "usedIn": [
+    "lib/life/hood/places/venueDress.ts"
+   ]
   },
   {
    "id": "props/cutting-board",
@@ -4560,7 +4589,9 @@
     0.04
    ],
    "source": "https://polyhaven.com/a/dartboard",
-   "usedIn": []
+   "usedIn": [
+    "lib/life/hood/places/venueDress.ts"
+   ]
   },
   {
    "id": "props/day-bed",
@@ -4617,6 +4648,7 @@
    ],
    "source": "https://polyhaven.com/a/desk_lamp_arm_01",
    "usedIn": [
+    "lib/life/hood/places/venueDress.ts",
     "lib/life/rush-render/look/home.ts",
     "lib/life/rush-render/look/homeStory.ts"
    ]
@@ -4703,7 +4735,9 @@
     1.08
    ],
    "source": "https://polyhaven.com/a/wooden_display_shelves_01",
-   "usedIn": []
+   "usedIn": [
+    "lib/life/hood/places/venueDress.ts"
+   ]
   },
   {
    "id": "props/drawers",
@@ -4730,7 +4764,9 @@
     1.01
    ],
    "source": "https://polyhaven.com/a/vintage_wooden_drawer_01",
-   "usedIn": []
+   "usedIn": [
+    "lib/life/hood/places/venueDress.ts"
+   ]
   },
   {
    "id": "props/dresser",
@@ -4815,7 +4851,9 @@
     0.37
    ],
    "source": "https://polyhaven.com/a/korean_fire_extinguisher_01",
-   "usedIn": []
+   "usedIn": [
+    "lib/life/hood/places/venueDress.ts"
+   ]
   },
   {
    "id": "props/fire-alarm",
@@ -4843,7 +4881,9 @@
     0.03
    ],
    "source": "https://polyhaven.com/a/fire_alarm",
-   "usedIn": []
+   "usedIn": [
+    "lib/life/hood/places/venueDress.ts"
+   ]
   },
   {
    "id": "props/fluorescent",
@@ -4870,7 +4910,9 @@
     0.65
    ],
    "source": "https://polyhaven.com/a/mounted_fluorescent_lights",
-   "usedIn": []
+   "usedIn": [
+    "lib/life/hood/places/venueDress.ts"
+   ]
   },
   {
    "id": "props/folding-stool",
@@ -5007,7 +5049,9 @@
    ],
    "source": "https://polyhaven.com/a/fancy_picture_frame_01",
    "usedIn": [
-    "lib/life/rush-render/look/home.ts"
+    "lib/life/hood/places/venueDress.ts",
+    "lib/life/rush-render/look/home.ts",
+    "lib/life/rush-render/look/venue.ts"
    ]
   },
   {
@@ -5037,6 +5081,7 @@
    ],
    "source": "https://polyhaven.com/a/hanging_picture_frame_02",
    "usedIn": [
+    "lib/life/hood/places/venueDress.ts",
     "lib/life/rush-render/look/venue.ts"
    ]
   },
@@ -5149,7 +5194,9 @@
     0.55
    ],
    "source": "https://polyhaven.com/a/hanging_industrial_lamp",
-   "usedIn": []
+   "usedIn": [
+    "lib/life/hood/places/venueDress.ts"
+   ]
   },
   {
    "id": "props/hydrant",
@@ -5303,6 +5350,7 @@
    ],
    "source": "https://polyhaven.com/a/wooden_ladder",
    "usedIn": [
+    "lib/life/hood/places/venueDress.ts",
     "lib/life/routes.ts",
     "lib/life/universal/screenplay/master/grown.ts",
     "lib/life/universal/screenplay/master/youth.ts",
@@ -5453,7 +5501,9 @@
     0.44
    ],
    "source": "https://polyhaven.com/a/small_wooden_table_01",
-   "usedIn": []
+   "usedIn": [
+    "lib/life/hood/places/venueDress.ts"
+   ]
   },
   {
    "id": "props/manhole",
@@ -5540,7 +5590,9 @@
     0.35
    ],
    "source": "https://polyhaven.com/a/metal_stool_01",
-   "usedIn": []
+   "usedIn": [
+    "lib/life/hood/places/venueDress.ts"
+   ]
   },
   {
    "id": "props/microwave",
@@ -5568,6 +5620,7 @@
    ],
    "source": "https://polyhaven.com/a/vintage_microwave",
    "usedIn": [
+    "lib/life/hood/places/venueDress.ts",
     "lib/life/rush-render/look/home.ts"
    ]
   },
@@ -5602,6 +5655,7 @@
     "lib/life/hood/browse.ts",
     "lib/life/hood/places/shop.ts",
     "lib/life/hood/places/shopSet.ts",
+    "lib/life/hood/places/venueDress.ts",
     "lib/life/hood/shopFloor.ts",
     "lib/life/hood/story/grownup.ts",
     "lib/life/hood/story/script/cards.ts",
@@ -5638,7 +5692,9 @@
     0.99
    ],
    "source": "https://polyhaven.com/a/modern_arm_chair_01",
-   "usedIn": []
+   "usedIn": [
+    "lib/life/hood/places/venueDress.ts"
+   ]
   },
   {
    "id": "props/modern-coffee-table",
@@ -5667,7 +5723,9 @@
     1.2
    ],
    "source": "https://polyhaven.com/a/modern_coffee_table_01",
-   "usedIn": []
+   "usedIn": [
+    "lib/life/hood/places/venueDress.ts"
+   ]
   },
   {
    "id": "props/monobloc",
@@ -5725,6 +5783,7 @@
    ],
    "source": "https://polyhaven.com/a/painted_wooden_nightstand",
    "usedIn": [
+    "lib/life/hood/places/venueDress.ts",
     "lib/life/rush-render/look/homeStory.ts",
     "lib/life/rush-render/look/venue.ts"
    ]
@@ -5755,7 +5814,9 @@
     0.42
    ],
    "source": "https://polyhaven.com/a/ClassicNightstand_01",
-   "usedIn": []
+   "usedIn": [
+    "lib/life/hood/places/venueDress.ts"
+   ]
   },
   {
    "id": "props/notepads",
@@ -5842,7 +5903,9 @@
     0.62
    ],
    "source": "https://polyhaven.com/a/Ottoman_01",
-   "usedIn": []
+   "usedIn": [
+    "lib/life/hood/places/venueDress.ts"
+   ]
   },
   {
    "id": "props/photo-stand",
@@ -5955,8 +6018,10 @@
    ],
    "source": "https://polyhaven.com/a/potted_plant_04",
    "usedIn": [
+    "lib/life/hood/places/venueDress.ts",
     "lib/life/rush-render/flat.ts",
-    "lib/life/rush-render/look/homeStory.ts"
+    "lib/life/rush-render/look/homeStory.ts",
+    "lib/life/rush-render/look/venue.ts"
    ]
   },
   {
@@ -6011,7 +6076,9 @@
     0.46
    ],
    "source": "https://polyhaven.com/a/planter_box_02",
-   "usedIn": []
+   "usedIn": [
+    "lib/life/hood/places/venueDress.ts"
+   ]
   },
   {
    "id": "props/postcards",
@@ -6038,7 +6105,9 @@
     0
    ],
    "source": "https://polyhaven.com/a/postcard_set_01",
-   "usedIn": []
+   "usedIn": [
+    "lib/life/hood/places/venueDress.ts"
+   ]
   },
   {
    "id": "props/pot",
@@ -6155,6 +6224,7 @@
    ],
    "source": "https://polyhaven.com/a/round_wooden_table_02",
    "usedIn": [
+    "lib/life/hood/places/venueDress.ts",
     "lib/life/rush-render/look/venue.ts"
    ]
   },
@@ -6300,7 +6370,9 @@
     0.55
    ],
    "source": "https://polyhaven.com/a/security_camera_01",
-   "usedIn": []
+   "usedIn": [
+    "lib/life/hood/places/venueDress.ts"
+   ]
   },
   {
    "id": "props/security-light",
@@ -6356,7 +6428,9 @@
     0.26
    ],
    "source": "https://polyhaven.com/a/Shelf_01",
-   "usedIn": []
+   "usedIn": [
+    "lib/life/hood/places/venueDress.ts"
+   ]
   },
   {
    "id": "props/shutter-door",
@@ -6441,6 +6515,7 @@
    ],
    "source": "https://polyhaven.com/a/side_table_01",
    "usedIn": [
+    "lib/life/hood/places/venueDress.ts",
     "lib/life/rush-render/look/homeStory.ts",
     "lib/life/rush-render/look/venue.ts"
    ]
@@ -6663,7 +6738,9 @@
     5.02
    ],
    "source": "https://polyhaven.com/a/steel_frame_shelves_01",
-   "usedIn": []
+   "usedIn": [
+    "lib/life/hood/places/venueDress.ts"
+   ]
   },
   {
    "id": "props/stool",
@@ -6722,6 +6799,7 @@
    "source": "https://polyhaven.com/a/electric_stove",
    "usedIn": [
     "lib/life/hood/places/home.ts",
+    "lib/life/hood/places/venueDress.ts",
     "lib/life/rush-render/look/home.ts",
     "lib/life/rush-render/look/homeDetail.ts",
     "lib/life/rush-render/look/homeStory.ts",
@@ -6814,6 +6892,7 @@
    "source": "https://polyhaven.com/a/vintage_suitcase",
    "usedIn": [
     "lib/life/checklist.ts",
+    "lib/life/hood/places/venueDress.ts",
     "lib/life/rush-render/look/home.ts"
    ]
   },
@@ -6873,6 +6952,7 @@
    ],
    "source": "https://polyhaven.com/a/tea_set_01",
    "usedIn": [
+    "lib/life/hood/places/venueDress.ts",
     "lib/life/rush-render/look/venue.ts"
    ]
   },
@@ -6901,7 +6981,9 @@
     0.29
    ],
    "source": "https://polyhaven.com/a/metal_toolbox",
-   "usedIn": []
+   "usedIn": [
+    "lib/life/hood/places/venueDress.ts"
+   ]
   },
   {
    "id": "props/trash-bag",
@@ -6963,6 +7045,7 @@
    ],
    "source": "https://polyhaven.com/a/metal_trash_can",
    "usedIn": [
+    "lib/life/hood/places/venueDress.ts",
     "lib/life/rush-render/look/venue.ts"
    ]
   },
@@ -7024,6 +7107,7 @@
    ],
    "source": "https://polyhaven.com/a/Television_01",
    "usedIn": [
+    "lib/life/hood/places/venueDress.ts",
     "lib/life/rush-render/look/home.ts"
    ]
   },
@@ -7139,7 +7223,9 @@
     0.2
    ],
    "source": "https://polyhaven.com/a/ceramic_vase_01",
-   "usedIn": []
+   "usedIn": [
+    "lib/life/hood/places/venueDress.ts"
+   ]
   },
   {
    "id": "props/vase-ceramic",
@@ -7167,7 +7253,9 @@
     0.22
    ],
    "source": "https://polyhaven.com/a/ceramic_vase_02",
-   "usedIn": []
+   "usedIn": [
+    "lib/life/hood/places/venueDress.ts"
+   ]
   },
   {
    "id": "props/vase-tall",
@@ -7195,7 +7283,9 @@
     0.11
    ],
    "source": "https://polyhaven.com/a/ceramic_vase_03",
-   "usedIn": []
+   "usedIn": [
+    "lib/life/hood/places/venueDress.ts"
+   ]
   },
   {
    "id": "props/vitrine",
@@ -7222,7 +7312,9 @@
     0.67
    ],
    "source": "https://polyhaven.com/a/vintage_cabinet_01",
-   "usedIn": []
+   "usedIn": [
+    "lib/life/hood/places/venueDress.ts"
+   ]
   },
   {
    "id": "props/walkman",
@@ -7311,7 +7403,9 @@
     0.37
    ],
    "source": "https://polyhaven.com/a/painted_wooden_shelves",
-   "usedIn": []
+   "usedIn": [
+    "lib/life/hood/places/venueDress.ts"
+   ]
   },
   {
    "id": "props/watering-can",
@@ -7339,7 +7433,9 @@
     0.45
    ],
    "source": "https://polyhaven.com/a/watering_can_metal_01",
-   "usedIn": []
+   "usedIn": [
+    "lib/life/hood/places/venueDress.ts"
+   ]
   },
   {
    "id": "props/wet-floor",
@@ -7428,7 +7524,9 @@
     0.44
    ],
    "source": "https://polyhaven.com/a/wooden_stool_01",
-   "usedIn": []
+   "usedIn": [
+    "lib/life/hood/places/venueDress.ts"
+   ]
   },
   {
    "id": "blender/rooms/flat-gr",
@@ -7556,6 +7654,7 @@
     "lib/life/hood/firstUse.ts",
     "lib/life/hood/level.ts",
     "lib/life/hood/map/atlas.ts",
+    "lib/life/hood/ready.ts",
     "lib/life/hood/realShop.ts",
     "lib/life/hood/soundScene.ts",
     "lib/life/hood/story/drama/arcs-young.ts",
@@ -7622,7 +7721,7 @@
    "size": [
     6.4,
     3.78,
-    22
+    11.6
    ],
    "source": "own work, built in Blender in this repository",
    "usedIn": [
@@ -7754,6 +7853,7 @@
     "lib/life/hood/matchday.ts",
     "lib/life/hood/music.ts",
     "lib/life/hood/places/fixtures.ts",
+    "lib/life/hood/ready.ts",
     "lib/life/hood/scenes.ts",
     "lib/life/hood/standRoute.ts",
     "lib/life/hood/story/adult.ts",
@@ -9288,7 +9388,9 @@
     2.37
    ],
    "source": "open model refined in Blender (scripts/life/studio/objects; content/manual/asset-provenance.json)",
-   "usedIn": []
+   "usedIn": [
+    "lib/life/rush-render/look/district.ts"
+   ]
   },
   {
    "id": "studio/street/set-goal",

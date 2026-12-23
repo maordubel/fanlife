@@ -35,10 +35,11 @@ export async function loadLang(lang: Lang, worker = false): Promise<Record<strin
  * people (`worker.port.he.json`, made by scripts/life/lang/port-he.ts), their names filled in by `fill`. Greek has no lines
  * of them yet and reads the English. Added to the table the screen reads now; nothing when the screen reads another language.
  */
-export async function addPortLines(fill: (line: string) => string): Promise<void> {
+/** `alive`: a caller that has been asked again since keeps its old hero's name to itself */
+export async function addPortLines(fill: (line: string) => string, alive: () => boolean = () => true): Promise<void> {
   if (LANG !== 'he') return
   const [own, port] = await Promise.all([import('./i18n/worker.he.json'), import('./i18n/worker.port.he.json')])
-  if (LANG !== 'he') return
+  if (LANG !== 'he' || !alive()) return
   TABLE = {...(own.default as Record<string, string>), ...Object.fromEntries(Object.entries(port.default as Record<string, string>).map(([k, v]) => [k, fill(v)])), ...TABLE}
 }
 export const langDir = (lang: Lang): 'rtl' | 'ltr' => (lang === 'he' ? 'rtl' : 'ltr')

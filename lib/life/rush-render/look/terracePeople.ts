@@ -106,7 +106,7 @@ export function terracePeople(o: {lite: boolean; uniforms: {hero: {value: T.Vect
     if (!live || mine !== key) return
     if (!ls || bodies.some(b => !b)) { if (tries++ < 3) setTimeout(() => { if (live && mine === key) void build() }, 4000 * tries); else o.failed?.(); return }
     tries = 0
-    const made = bodies.map(b => posed(b!)); if (made.some(m => !m)) { made.forEach(m => m?.geo.dispose()); return }
+    const made = bodies.map(b => posed(b!)); if (made.some(m => !m)) { made.forEach(m => m?.geo.dispose()); o.failed?.(); return }
     clear()
     meshes = made.map((m, b) => { const {geo, map} = m!, mat = material(map), n = spots.length, full = geo.index!
       owned.push(geo)

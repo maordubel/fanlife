@@ -438,7 +438,9 @@ export function terraceSeason(c: StandCtx) {
   // An end-on bowl: the long roof is on the touchline, not behind the opposite net.
   // Distances share the pitch's original near edge so gangways still meet the first row.
   let endView=false, yearNow=1988
-  const people=c.eye&&c.pilotClub&&typeof window!=='undefined'?terracePeople({lite,uniforms:{hero:heroPos,time:clock,roar,sides:pulse},arrived:()=>{plainRoot.visible=false},failed:()=>{plainRoot.visible=!quiet}}):null
+  // the real people could not be had: the plain figures stand in for them until they arrive
+  let noPeople=false
+  const people=c.eye&&c.pilotClub&&typeof window!=='undefined'?terracePeople({lite,uniforms:{hero:heroPos,time:clock,roar,sides:pulse},arrived:()=>{noPeople=false;plainRoot.visible=false},failed:()=>{noPeople=true;plainRoot.visible=!quiet}}):null
   function behindGoal(modern:boolean,mode:number){
     const near=pitch.z1, centre=near-52, rise=modern?18:athens?8.7:10.4
     const rake=athens ? .48 : .425, run=rise/Math.tan(rake), length=rise/Math.sin(rake)
@@ -671,7 +673,7 @@ export function terraceSeason(c: StandCtx) {
     turfSheet.position.z=endView?pitch.z1-52:(pitch.z0+pitch.z1)/2
     grass(modern);flush()
     // the real people are on their way: the steps wait for them, and never show the plain figures meanwhile
-    flush(plain,plainRoot);root.add(plainRoot);plainRoot.visible=!people&&!quiet;seated=false
+    flush(plain,plainRoot);root.add(plainRoot);plainRoot.visible=(!people||noPeople)&&!quiet;seated=false
     if(people)root.add(people.group)
   }
   return {
@@ -691,7 +693,7 @@ export function terraceSeason(c: StandCtx) {
       const q=!!c.quiet?.(),turned=q!==quiet;quiet=q
       if(rebuild)dress(era);else if(turned&&!real)distant(athens?Math.min(era,3):era)
       if(people&&!quiet&&!seated){seated=true;people.set(crowd.slice(),yearNow)}
-      if(rebuild||turned){plainRoot.visible=!quiet&&!people;for(const m of flags)m.visible=!quiet}
+      if(rebuild||turned){plainRoot.visible=!quiet&&(!people||noPeople);for(const m of flags)m.visible=!quiet}
       old?.day(!quiet)
       // the measured ground is open to the real sky, and its fill is the masts' light: only while they are lit
       sky.visible=inside&&!real;fill.visible=inside&&(!real||!!old?.lit())
