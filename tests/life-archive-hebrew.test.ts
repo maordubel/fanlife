@@ -17,3 +17,11 @@ for (const club of ['hapoel-tel-aviv', 'panathinaikos']) it(`${club}: every ques
   const left = quiz.map(q => archiveShown(ask(q))).flatMap(q => [q.prompt, q.explain, ...q.options]).filter(s => /[A-Za-zÀ-ž]{2,}/.test(s.replace(OWN, '')))
   expect([...new Set(left)]).toEqual([])
 }, 180_000)
+it('writes a date, a scoreline and a row of the archive in his language, and leaves English alone', async () => {
+  const {slateDate} = await import('@/lib/life/watch'), {scoreShown, sidesShown, titleShown} = await import('@/lib/life/hood/i18n/archive')
+  expect([slateDate('1986-05-24'), scoreShown('Rangers', 1, 2, 'Milan'), titleShown('Rangers 1-2 Milan')]).toEqual(['24 May 1986', 'Rangers 1–2 Milan', 'Rangers 1-2 Milan'])
+  setScreenLang('el', await loadLang('el')); expect(slateDate('1986-05-24')).toBe('24 Μαΐου 1986')
+  setScreenLang('he', await loadLang('he')); expect(slateDate('1986-05-24')).toBe('24 במאי 1986')
+  expect(titleShown('Beitar Jerusalem 1-1 Hapoel Tel Aviv (after extra time, 3-1 on penalties), Ramat Gan Stadium')).toBe('בית"ר ירושלים \u20661–1\u2069 הפועל תל אביב (אחרי הארכה, 3-1 בפנדלים), אצטדיון רמת גן')
+  expect(sidesShown('Hapoel Tel Aviv', 'Maccabi Haifa')).toBe('הפועל תל אביב נגד מכבי חיפה')
+}, 60_000)

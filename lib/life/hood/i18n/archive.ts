@@ -8,6 +8,9 @@ import {screenLang, tr} from '../lang'
 type Asked = {prompt: string; options: string[]; explain: string}
 /** a name, a place, a maker: brands stay in their own letters */
 const n = (s: string): string => tr('arc.' + s) ?? s
+/** a line made of known pieces ("UEFA Cup, third round"): said whole or left whole */
+const pieces = (s: string): string => { const whole = tr('arc.' + s); if (whole) return whole
+  const parts = s.split(/(, | · )/), his = parts.map((p, i) => (i % 2 ? p : tr('arc.' + p))); return his.every(p => p !== undefined) ? his.join('') : s }
 const MONTHS: Record<string, string> = {Jan: 'ינואר', Feb: 'פברואר', Mar: 'מרץ', Apr: 'אפריל', May: 'מאי', Jun: 'יוני', Jul: 'יולי', Aug: 'אוגוסט', Sep: 'ספטמבר', Sept: 'ספטמבר', Oct: 'אוקטובר', Nov: 'נובמבר', Dec: 'דצמבר'}
 const day = (s: string): string => s.replace(/(\d+) ([A-Z][a-z]+) (\d{4})/, (m, d: string, mo: string, y: string) => (MONTHS[mo] ? `${d} ב${MONTHS[mo]} ${y}` : m))
 /** a score as it is read in a Hebrew line: the first side's goals first */
@@ -51,7 +54,16 @@ export function archiveShown<T extends Asked>(q: T): T {
   if (screenLang() !== 'he') return q
   return {...q, prompt: said(PROMPTS, q.prompt), options: q.options.map(n), explain: said(EXPLAINS, q.explain)}
 }
+/** a row's title as the archive writes it: "A 2-0 B (after extra time, 3-1 on penalties), Ramat Gan Stadium" */
+export function titleShown(title: string | null): string | null {
+  const m = screenLang() === 'he' && title ? title.match(/^(.+?) (\d+)\s*[-–]\s*(\d+) ([^(,]+?)(?: \((.+)\))?(?:, (.+))?$/) : null
+  return m ? `${n(m[1]!)} ${goals(`${m[2]}–${m[3]}`)} ${n(m[4]!)}${m[5] ? ` (${pieces(m[5])})` : ''}${m[6] ? `, ${pieces(m[6])}` : ''}` : title && pieces(title)
+}
+/** a scoreline, the home side first: isolated, so a line that runs right to left keeps its order */
+export const scoreShown = (home: string, h: number, a: number, away: string): string => (screenLang() === 'he' ? `${n(home)} ${goals(`${h}–${a}`)} ${n(away)}` : `${home} ${h}–${a} ${away}`)
+/** who meets whom */
+export const sidesShown = (home: string, away: string): string => (screenLang() === 'he' ? `${n(home)} נגד ${n(away)}` : `${home} v ${away}`)
 /** a club's name on the screen: in his language where the table has it */
-export const clubShown = (name: string): string => n(name)
+export const clubShown = (name: string): string => pieces(name)
 /** a bus stop's: "HaYarkon/Trumpeldor" */
 export const stopShown = (name: string | null): string | null => name && (tr('arc.' + name) ?? name)
