@@ -1,27 +1,35 @@
 /**
- * LIFE · the acts in the street — THE KICK: a real ball off his own foot. One engine for four tables:
+ * LIFE · the acts in the street — YARD FOOTBALL: a real ball off his own foot (one game since mini-games wave 1; the
+ * street football, the first touch, the wall and the supporters' cup used to be five). One engine, four tables:
+ *   · `goal` (street-football; first-touch, shoot): two bins for posts, the same boy in goal every time, five balls. He
+ *     reads where your finger STARTS: draw straight at a corner and he goes with you, draw one way and curl it back and he
+ *     is on the ground on the wrong side. He remembers the corner you like. Miss, and he takes one at you: dive the side
+ *     he looks, and the ball you wasted is yours again.
  *   · `wall` (penalty-wall): the chalk squares on a brick wall. Two are lit; hit a lit one and another lights.
  *   · `kerb` (tile-flick): chalk tiles on the paving before the kerb. The ball has to STOP on the lit one.
- *   · `goal` (first-touch, shoot): two jackets for posts, the older boy in goal.
  *   · `pass` (first-touch, pass): the older boy runs across; lead him.
- * A swipe is the kick: where the finger ends (projected on the wall, the paving or the goal mouth) is the aim, how fast
- * it went is the power, how far it bent is the spin. Too soft drops short and low, too hard sails high; the middle of
- * the swipe's speed puts it where he aimed. The ball flies, curls, thuds on the wall (chalk puffs off it), bounces back
- * and rolls to his feet. Every hit lights the next and the streak counts; the last ten seconds tighten (the squares
- * slide, a boy comes into goal, the runner goes faster).
+ * The finger DRAWS THE BALL'S WAY: it flies the line that was drawn, bend for bend. Drawn quicker it is hit harder. On the
+ * kerb it is the pace that counts. No clock anywhere: so many balls, and the last three are the hard ones.
  */
 import type {ActCue} from '../acts/acts'
-import {burst, capped, clamp, closing, fxAlive, resultOf, seeded, type Act3dDef, type Act3dState, type ArenaActor, type KickScene, type L3, type Stars} from './types'
+import {burst, capped, clamp, fxAlive, resultOf, seeded, type Act3dDef, type Act3dState, type ArenaActor, type KickScene, type L3, type Stars} from './types'
 
 export type KickVariant = KickScene['variant']
-export type Ball = {p: L3; vel: L3; spin: number; roll: number; live: boolean; rest: boolean; since: number; hitWall: boolean; trail: L3[]}
+export type Ball = {p: L3; vel: L3; spin: number; roll: number; live: boolean; rest: boolean; since: number; hitWall: boolean; trail: L3[]
+  /** the way that was drawn: how far off the straight line at each ninth of it (metres), and the flight it is flown in */
+  way: {off: number[]; from: L3; to: L3; T: number} | null}
 export type Target = {at: L3; half: number; flat: boolean; lit: boolean; pop: number; gone: boolean; base: number}
 export type KickS = Act3dState & {kind: 'kick'; variant: KickVariant
   ball: Ball; targets: Target[]; hits: number; shots: number; streak: number; best: number; bent: number
   swipe: {from: {x: number; y: number}; t: number; path: {x: number; y: number}[]} | null; aim: L3 | null; power: number | null
   /** U35 · the aim set by its button (across, metres) and the power being held (when the hold began) */
   pickedAim?: L3; uAim?: number; charge?: number | null
-  kickT: number; keeperU: number; runnerU: number; runnerDir: number; next: () => number; lastHit: number; saved: number}
+  kickT: number; balls: number
+  /** the boy in goal: what he has seen (the side each ball went), where he throws himself, and what he says about it */
+  keeperTo: number | null; seen: number[]; fooled: boolean; feints: number; draw: {aim: L3; off: number[]} | null; bark: {key: string; at: number} | null
+  /** his turn: he runs up, looks at a side, and shoots at you; a save gives a wasted ball back */
+  his: {t: number; look: number; side: number; dive: number | null; over: boolean; saved: boolean} | null; owed: number; back: number
+  keeperU: number; runnerU: number; runnerDir: number; next: () => number; lastHit: number; saved: number}
 
 /** the table's measures, metres and seconds */
 export const KICK3 = {
@@ -34,12 +42,18 @@ export const KICK3 = {
   /** rolling: how fast the paving takes the ball's pace (m/s²), the wall's bounce, the bounce off the ground */
   rollDecel: 2.1, wallBounce: 0.55, groundBounce: 0.5,
   /** the ball comes back to his feet when it stops, runs off, or after this long */
-  backS: 3.4, limitS: 40, curl: 0.16,
-  /** stars by hits (the lit squares, the tiles, the goals, the passes), raised a notch on a harder life */
-  starsAt: {wall: [2, 5, 8], kerb: [1, 3, 5], goal: [1, 3, 5], pass: [1, 3, 5]} as Record<KickVariant, readonly [number, number, number]>,
+  backS: 3.4, curl: 0.16,
+  /** the balls of each table, and how many of them are the hard ones */
+  balls: {wall: 10, kerb: 7, goal: 5, pass: 7} as Record<KickVariant, number>, late: 3,
+  /** a drawn way bends this far at most (m), and this much counts as a feint the keeper can fall for */
+  bend: 2.4, feint: 0.3,
+  /** the keeper: his reach, how fast he throws himself, how early he goes; his own kick at you: the run-up, the flight, the turns he gets */
+  keeper: {reach: 0.52, dive: 3.1, late: 0.16}, his: {runS: 1.25, lookS: 0.35, flyS: 0.62, doneS: 1.1, turns: 2},
+  /** stars by hits (the lit squares, the tiles, the goals, the passes), the same on every life: a harder life has a quicker keeper, never a longer bar */
+  starsAt: {wall: [2, 5, 8], kerb: [1, 3, 5], goal: [1, 3, 4], pass: [1, 3, 5]} as Record<KickVariant, readonly [number, number, number]>,
 } as const
 
-const restBall = (): Ball => ({p: {u: KICK3.rest.u, y: KICK3.r, v: KICK3.rest.v}, vel: {u: 0, y: 0, v: 0}, spin: 0, roll: 0, live: false, rest: true, since: 0, hitWall: false, trail: []})
+const restBall = (): Ball => ({p: {u: KICK3.rest.u, y: KICK3.r, v: KICK3.rest.v}, vel: {u: 0, y: 0, v: 0}, spin: 0, roll: 0, live: false, rest: true, since: 0, hitWall: false, trail: [], way: null})
 
 /** the chalk: the wall's grid (5 × 3), the paving's tiles (3 × 3), none for the goal and the pass */
 function chalk(variant: KickVariant): Target[] {
@@ -57,12 +71,17 @@ function lightOne(s: KickS): void {
 const litCount = (v: KickVariant): number => (v === 'wall' ? 2 : v === 'kerb' ? 1 : 0)
 
 export function kickStart(o: {seed: number; level: number; variant: KickVariant; act: KickS['act']}): KickS {
-  const s: KickS = {act: o.act, kind: 'kick', variant: o.variant, t: 0, done: false, lv: o.level, limit: KICK3.limitS - (o.variant === 'goal' || o.variant === 'pass' ? 5 : 0), assist: false, fx: [], seed: o.seed,
-    ball: restBall(), targets: chalk(o.variant), hits: 0, shots: 0, streak: 0, best: 0, bent: 0, swipe: null, aim: null, power: null, kickT: -9,
+  const s: KickS = {act: o.act, kind: 'kick', variant: o.variant, t: 0, done: false, lv: o.level, limit: 0, assist: false, fx: [], seed: o.seed,
+    ball: restBall(), targets: chalk(o.variant), hits: 0, shots: 0, streak: 0, best: 0, bent: 0, swipe: null, aim: null, power: null, kickT: -9, balls: KICK3.balls[o.variant],
+    keeperTo: null, seen: [], fooled: false, feints: 0, draw: null, bark: null, his: null, owed: 0, back: 0,
     keeperU: 0, runnerU: -4, runnerDir: 1, next: seeded(o.seed), lastHit: -9, saved: 0}
   for (let i = 0; i < litCount(o.variant); i++) lightOne(s)
+  if (o.variant === 'goal') say(s, o.level > 0 ? 'again' : 'hello')
   return s
 }
+const say = (s: KickS, key: string): void => { s.bark = {key: `story.act3d.kick.say.${key}`, at: s.t} }
+/** the last balls: the squares slide, the runner flies, the keeper is quicker */
+export const lateOn = (s: Pick<KickS, 'shots' | 'balls'>): boolean => s.balls - s.shots <= KICK3.late
 
 /** the plane a finger aims on: the wall, the paving, the goal mouth, or the runner's line */
 export function kickPlane(s: Pick<KickS, 'variant'>): {n: L3; d: number} {
@@ -79,10 +98,10 @@ export const powerError = (power: number): number => (power < KICK3.sweet[0] ? -
  * The strike: a velocity that would put the ball on `aim` if the power is in the band (the ballistic solution for the
  * flight time its pace gives), the miss a bad power makes, and the curl the bend adds (which he aims against).
  */
-export function strike(s: KickS, aim: L3, power: number, bend: number): ActCue[] {
-  if (s.done || !s.ball.rest) return []
+export function strike(s: KickS, aim: L3, power: number, bend: number, off?: readonly number[]): ActCue[] {
+  if (s.done || s.his || !s.ball.rest || s.shots >= s.balls) return []
   const b = s.ball, p0 = {...b.p}
-  s.pickedAim=undefined
+  s.pickedAim=undefined; s.draw = null
   s.shots++; s.kickT = s.t; s.power = power; b.rest = false; b.live = true; b.since = 0; b.hitWall = false; b.trail = []
   b.spin = clamp(bend, -1, 1)
   if (s.variant === 'kerb') {
@@ -94,6 +113,14 @@ export function strike(s: KickS, aim: L3, power: number, bend: number): ActCue[]
   }
   const sp = footSpeed(power), dv = Math.max(1, aim.v - p0.v), du = aim.u - p0.u
   const T = Math.hypot(du, dv) / (sp * 0.92)
+  if (off) {
+    // the drawn way: it leaves his foot along the line and arrives where the line ended
+    b.way = {off: [...off], from: p0, to: {...aim, y: Math.max(KICK3.r, aim.y)}, T}; b.spin = clamp((off[4] ?? 0) / KICK3.bend, -1, 1)
+    b.vel = {u: du / T, y: 0, v: dv / T}
+    if (s.variant === 'goal') keeperReads(s, aim, off)
+    return ['kick']
+  }
+  if (s.variant === 'goal') keeperReads(s, aim, null)
   // the bend curls it in flight (aimed against: it bends round the boy in goal and still arrives), the power error lifts or drops it
   const curl = 0.5 * KICK3.curl * b.spin * sp * T * T
   const ty = Math.max(KICK3.r, aim.y + powerError(power))
@@ -101,10 +128,36 @@ export function strike(s: KickS, aim: L3, power: number, bend: number): ActCue[]
   return ['kick']
 }
 
+/**
+ * The boy in goal makes up his mind the moment the ball is struck: he goes where the line STARTED. A straight ball he
+ * reads right (and has to get there in time); one that sets off to one side and comes back sends him the wrong way.
+ * A corner used twice running he expects: he is already leaning there.
+ */
+export function keeperReads(s: KickS, aim: L3, off: readonly number[] | null): void {
+  const early = off ? (off[2] ?? 0) + (aim.u - KICK3.rest.u) * 0.25 : 0, side = Math.sign(aim.u) || 1
+  const feint = !!off && Math.abs(off[3] ?? 0) >= KICK3.feint && Math.sign(early) !== 0 && Math.sign(early) !== side
+  // sold twice running, he stops buying it: the third needs a straight one in between
+  s.fooled = feint && s.feints < 2; s.feints = feint ? s.feints + 1 : 0
+  s.keeperTo = clamp(s.fooled ? Math.sign(early) * 1.1 : aim.u, -1.2, 1.2)
+  s.seen.push(side); if (s.seen.length > 3) s.seen.shift()
+}
+/** the drawn way's own point at `k` (0..1): the straight line, the bow the finger gave it, and a low arc */
+export function wayAt(w: {off: readonly number[]; from: L3; to: L3}, k: number): L3 {
+  const x = clamp(k) * 8, i = Math.min(7, Math.floor(x)), f = x - i, o = (w.off[i] ?? 0) * (1 - f) + (w.off[i + 1] ?? 0) * f
+  return {u: w.from.u + (w.to.u - w.from.u) * k + o, y: w.from.y + (w.to.y - w.from.y) * k + Math.sin(Math.PI * clamp(k)) * (0.25 + w.to.y * 0.25), v: w.from.v + (w.to.v - w.from.v) * k}
+}
+
 /** the ball's flight and roll for one small step; returns what it met */
 function fly(s: KickS, dt: number): ('wall' | 'ground' | 'kerb' | 'over' | 'stop' | 'post' | 'net')[] {
   const b = s.ball, out: ('wall' | 'ground' | 'kerb' | 'over' | 'stop' | 'post' | 'net')[] = []
   if (!b.live) return out
+  if (b.way) {
+    // flown as drawn until it is there; from then on it is a loose ball like any other
+    const w = b.way, k0 = (b.p.v - w.from.v) / (w.to.v - w.from.v), k1 = k0 + dt / w.T
+    const q = wayAt(w, Math.min(1, k1)), was = b.p
+    if (k1 < 1) { b.vel = {u: (q.u - was.u) / dt, y: (q.y - was.y) / dt, v: (q.v - was.v) / dt}; b.p = q; b.roll += Math.hypot(b.vel.u, b.vel.v) * dt / KICK3.r; b.trail.push({...q}); if (b.trail.length > 10) b.trail.shift(); return out }
+    b.way = null; b.vel.v = (w.to.v - w.from.v) / w.T
+  }
   const air = b.p.y > KICK3.r + 0.01 || b.vel.y > 0.01
   if (air) { b.vel.y -= KICK3.g * dt; b.vel.u += KICK3.curl * b.spin * b.vel.v * dt * Math.min(1, Math.abs(b.vel.v) / 6) }
   else {
@@ -133,17 +186,22 @@ function fly(s: KickS, dt: number): ('wall' | 'ground' | 'kerb' | 'over' | 'stop
   return out
 }
 
-/** the boy in goal: side to side, faster for every goal, and he reads the swipe in the last seconds (he goes early) */
-export const keeperAt = (s: Pick<KickS, 't' | 'hits' | 'lv' | 'limit'>): number => {
-  const fast = 1 + 0.18 * s.hits + 0.15 * s.lv + (closing(s as Pick<KickS, 't' | 'limit'>) ? 0.5 : 0)
-  return Math.sin(s.t * 1.3 * fast) * (0.6 + 0.08 * Math.min(5, s.hits))
+/** the boy in goal between two balls: he shuffles, and leans to the corner you like (two in a row and he waits there) */
+export const keeperAt = (s: Pick<KickS, 't' | 'hits' | 'lv' | 'seen'>): number => guessOf(s.seen) * (0.36 + 0.1 * s.lv) + Math.sin(s.t * (1.5 + 0.2 * s.lv)) * 0.32
+/** the corner he expects: twice running he waits there, side-side-side he has read too (−1, 1, or 0: no idea) */
+export function guessOf(seen: readonly number[]): number {
+  const [a, b, c] = [seen[seen.length - 3], seen[seen.length - 2], seen[seen.length - 1]]
+  if (c === undefined || b === undefined) return 0
+  return b === c ? c : a === c ? b : 0
 }
+/** how fast he throws himself: quicker for every goal and on the last balls */
+export const diveSpeed = (s: Pick<KickS, 'hits' | 'lv' | 'shots' | 'balls'>): number => KICK3.keeper.dive + 0.22 * s.hits + 0.4 * s.lv + (lateOn(s) ? 0.3 : 0)
 /** the runner: across and back at the runner's line; faster for every pass he gets */
-export const runnerSpeed = (s: Pick<KickS, 'hits' | 'lv' | 't' | 'limit'>): number => (2.2 + 0.4 * s.hits + 0.3 * s.lv) * (closing(s) ? 1.35 : 1)
-/** the wall in the last seconds: the lit squares slide (the kid with the chalk moves them) */
-export const slideOf = (s: Pick<KickS, 't' | 'limit'>, i: number): number => (closing(s) ? Math.sin((s.t - (s.limit - 10)) * 1.6 + i) * 0.55 : 0)
-/** the boy who steps in front of the wall in the last seconds (u), or null */
-export const wallKeeper = (s: Pick<KickS, 't' | 'limit' | 'variant' | 'hits' | 'lv'>): number | null => (s.variant === 'wall' && closing(s) ? Math.sin(s.t * 1.7) * 2.2 : null)
+export const runnerSpeed = (s: Pick<KickS, 'hits' | 'lv' | 'shots' | 'balls'>): number => (2.2 + 0.3 * s.hits + 0.3 * s.lv) * (lateOn(s) ? 1.25 : 1)
+/** the wall on the last balls: the lit squares slide (the kid with the chalk moves them) */
+export const slideOf = (s: Pick<KickS, 't' | 'shots' | 'balls'>, i: number): number => (lateOn(s) ? Math.sin(s.t * 1.6 + i) * 0.55 : 0)
+/** the boy who steps in front of the wall for the last balls (u), or null */
+export const wallKeeper = (s: Pick<KickS, 't' | 'shots' | 'balls' | 'variant'>): number | null => (s.variant === 'wall' && lateOn(s) ? Math.sin(s.t * 1.7) * 2.2 : null)
 
 function hitTarget(s: KickS, i: number, ev: ActCue[]): void {
   const t = s.targets[i]!
@@ -153,14 +211,37 @@ function hitTarget(s: KickS, i: number, ev: ActCue[]): void {
   ev.push('clap')
   if (s.streak >= 3) ev.push('crowd-roar')
 }
-function missed(s: KickS, ev: ActCue[]): void { s.streak = 0; ev.push('bounce') }
+function missed(s: KickS, ev: ActCue[]): void {
+  s.streak = 0; ev.push('bounce')
+  if (s.variant === 'goal' && s.back < KICK3.his.turns) s.owed = 1
+}
+/** he takes his turn: a run-up, a look at the side he wants (a harder life: a look at the other one first), the strike */
+function hisStep(s: KickS, dt: number): ActCue[] {
+  const h = s.his!, H = KICK3.his, ev: ActCue[] = [], was = h.t
+  h.t += dt
+  if (s.lv >= 2 && was < H.runS * 0.7 && h.t >= H.runS * 0.7) h.look = h.side
+  if (was < H.runS && h.t >= H.runS) ev.push('kick')
+  if (!h.over && h.t >= H.runS + H.flyS) {
+    h.over = true; h.saved = (h.dive ?? 0) === h.side
+    if (h.saved) { s.balls++; say(s, 'you-saved'); burst(s, 'spark', {u: h.side * 0.95, y: 0.8, v: KICK3.goalV}, 18); ev.push('crowd-roar') } else { say(s, 'he-scored'); ev.push('gauge-down') }
+  }
+  if (h.t >= H.runS + H.flyS + H.doneS) { s.his = null; s.ball = restBall() }
+  return ev
+}
+/** the dive at his kick: left, right or stay (−1, 1, 0). One go, any time before the ball is there */
+export function dive(s: KickS, side: number): ActCue[] { const h = s.his; if (!h || h.over || h.dive !== null || h.t < KICK3.his.lookS) return []; h.dive = Math.sign(side); return ['step'] }
 
 export function kickStep(s: KickS, dt: number): ActCue[] {
   if (s.done) return []
   const ev: ActCue[] = []
   s.t += dt
   for (const t of s.targets) { t.pop = Math.max(0, t.pop - dt * 2); if (!t.flat) t.at.u = t.base + (t.lit ? slideOf(s, t.base) : 0) }
-  s.keeperU = s.variant === 'goal' ? keeperAt(s) : wallKeeper(s) ?? 0
+  if (s.his) return ev.concat(hisStep(s, dt))
+  if (s.variant === 'goal') {
+    // he goes a heartbeat after the foot, and then only as fast as he can throw himself
+    if (s.ball.live && s.keeperTo !== null) { if (s.t - s.kickT > KICK3.keeper.late) s.keeperU += clamp(s.keeperTo - s.keeperU, -diveSpeed(s) * dt, diveSpeed(s) * dt) }
+    else s.keeperU += (keeperAt(s) - s.keeperU) * Math.min(1, dt * 5)
+  } else s.keeperU = wallKeeper(s) ?? 0
   if (s.variant === 'pass') { s.runnerU += s.runnerDir * runnerSpeed(s) * dt; if (Math.abs(s.runnerU) > 4) { s.runnerU = Math.sign(s.runnerU) * 4; s.runnerDir = -Math.sign(s.runnerU) } }
   const b = s.ball
   if (b.live) {
@@ -180,9 +261,9 @@ export function kickStep(s: KickS, dt: number): ActCue[] {
         if (m === 'kerb') { s.bent++; burst(s, 'dust', {u: b.p.u, y: 0.1, v: KICK3.kerbV}, 10); if (s.variant === 'kerb' && !b.hitWall) { b.hitWall = true; missed(s, ev) } }
         if (m === 'net' && !b.hitWall) {
           b.hitWall = true
-          const saved = Math.abs(b.p.u - s.keeperU) < 0.55 + 0.05 * Math.min(4, s.hits) && b.p.y < 1.5
-          if (saved) { s.saved++; b.vel.v = -Math.abs(b.vel.v) * 0.35; b.vel.u += (b.p.u - s.keeperU) * 2; missed(s, ev) }
-          else { s.hits++; s.streak++; s.best = Math.max(s.best, s.streak); s.lastHit = s.t; burst(s, 'confetti', {u: b.p.u, y: b.p.y, v: KICK3.goalV + 0.5}, 24); ev.push('crowd-roar') }
+          const saved = Math.abs(b.p.u - s.keeperU) < KICK3.keeper.reach && b.p.y < 1.5, same = guessOf(s.seen.slice(0, -1)) === s.seen[s.seen.length - 1]
+          if (saved) { s.saved++; b.vel.v = -Math.abs(b.vel.v) * 0.35; b.vel.u += (b.p.u - s.keeperU) * 2; say(s, s.feints > 2 ? 'feint' : same ? 'same' : 'saved'); missed(s, ev) }
+          else { say(s, s.fooled ? 'fooled' : s.hits >= 2 ? 'three' : 'goal'); s.hits++; s.streak++; s.best = Math.max(s.best, s.streak); s.lastHit = s.t; burst(s, 'confetti', {u: b.p.u, y: b.p.y, v: KICK3.goalV + 0.5}, 24); ev.push('crowd-roar') }
         }
         if (m === 'post') ev.push('bounce')
         if (m === 'over') { if (!b.hitWall) missed(s, ev); b.live = false }
@@ -203,36 +284,61 @@ export function kickStep(s: KickS, dt: number): ActCue[] {
     const still = Math.hypot(b.vel.u, b.vel.v, b.vel.y) < 0.08 && b.p.y <= KICK3.r + 0.01
     // On a tile the stop event scores the shot. At 60 Hz the return threshold can precede it by a frame.
     const scoredStop = s.variant !== 'kerb' || b.hitWall
-    if (!b.live || b.since > KICK3.backS || (still && scoredStop && b.since > 0.6)) { if (!b.hitWall) missed(s, ev); s.ball = restBall() }
+    if (!b.live || b.since > KICK3.backS || (still && scoredStop && b.since > 0.6)) { if (!b.hitWall) missed(s, ev); s.ball = restBall(); s.keeperTo = null; s.fooled = false
+      if (s.owed) { s.owed = 0; s.back++; const side = [-1, 1, 1, -1, 0][Math.floor(s.next() * 5) % 5]!; s.his = {t: 0, look: s.lv >= 2 ? -side : side, side, dive: null, over: false, saved: false}; say(s, 'my-turn') }
+      else if (s.balls - s.shots === 1 && s.variant === 'goal') say(s, 'last') }
   }
-  if (s.t >= s.limit) { s.done = true; ev.push(kickStars(s) >= 2 ? 'crowd-roar' : 'objective') }
+  if (!s.his && s.ball.rest && s.shots >= s.balls) { s.done = true; ev.push(kickStars(s) >= 2 ? 'crowd-roar' : 'objective') }
   return ev
 }
 
-/** a swipe across the glass: down holds the start, up is the kick (aimed where it ended on the aim plane) */
-export function kickInput(s: KickS, i: {k: 'down' | 'move' | 'up'; p: {x: number; y: number}; t: number; aim: L3 | null}): ActCue[] {
+/** the lens over the yard: how far behind the ball it stands, and how wide it opens (the goal fills half a phone's width) */
+const lensAt = (v: KickVariant, tall: boolean) => ({v: (tall ? -4.4 : -3.3) * (v === 'kerb' ? 0.8 : 1), fov: tall ? (v === 'goal' ? 48 : 64) : v === 'goal' ? 42 : 50})
+/**
+ * The line a finger drew, as the ball will fly it: how far it bows off the straight one at each ninth of the way, in
+ * metres. Read through the lens, so the ball goes over the very glass the finger went over: near the foot a finger's
+ * width is a hand of road, at the goal it is half a post, and half way up the glass is already most of the way there.
+ */
+export function drawnWay(path: readonly {x: number; y: number}[], variant: KickVariant = 'wall', toV: number = KICK3.wallV, aspect = 0.5): number[] {
+  const a = path[0]!, z = path[path.length - 1]!, dy = a.y - z.y || 1e-6, lens = lensAt(variant, aspect < 1), half = Math.tan((lens.fov * Math.PI) / 360) * aspect
+  const near = KICK3.rest.v - lens.v, far = toV - lens.v, pts = path.map(q => { const k = clamp((a.y - q.y) / dy); return {k, o: q.x - (a.x + (z.x - a.x) * k)} })
+  const out: number[] = []
+  for (let i = 0; i <= 8; i++) {
+    const d = near + ((far - near) * i) / 8, k = (1 / near - 1 / d) / (1 / near - 1 / far); let sum = 0, w = 0
+    for (const q of pts) { const g = Math.exp(-(((q.k - k) * 9) ** 2)); sum += q.o * g; w += g }
+    out.push(i === 0 || i === 8 ? 0 : clamp(w > 0.02 ? (sum / w) * 2 * d * half : 0, -KICK3.bend, KICK3.bend))
+  }
+  return out
+}
+/** a finger on the glass: down holds the start, the line follows it, up is the kick. While he shoots at you, a swipe is your dive */
+export function kickInput(s: KickS, i: {k: 'down' | 'move' | 'up'; p: {x: number; y: number}; t: number; aim: L3 | null; aspect?: number}): ActCue[] {
   if (s.done) return []
-  if (i.k === 'down') { s.swipe = {from: i.p, t: i.t, path: [i.p]}; s.aim = i.aim; s.power = null; return [] }
+  if (i.k === 'down') { s.swipe = {from: i.p, t: i.t, path: [i.p]}; s.aim = s.his ? null : i.aim; s.power = null; s.draw = null; return [] }
   if (!s.swipe) return []
-  if (i.k === 'move') { s.swipe.path.push(i.p); if (s.swipe.path.length > 40) s.swipe.path.shift(); s.aim = i.aim; const secs = Math.max(0.05, (i.t - s.swipe.t) / 1000); s.power = clamp(Math.hypot(i.p.x - s.swipe.from.x, i.p.y - s.swipe.from.y) / secs / KICK3.fullSwipe); return [] }
-  const sw = s.swipe; s.swipe = null
-  const dx = i.p.x - sw.from.x, dy = i.p.y - sw.from.y, len = Math.hypot(dx, dy), secs = Math.max(0.05, (i.t - sw.t) / 1000)
-  if (len < 0.05 || dy > -0.02 || !i.aim) { s.aim = null; s.power = null; return [] }
-  const power = clamp(len / secs / KICK3.fullSwipe)
-  // the bend: how far the finger's path bowed off the straight line, signed (a bow to the right curls it right)
-  let bow = 0
-  for (const q of sw.path) { const c = ((q.x - sw.from.x) * dy - (q.y - sw.from.y) * dx) / len; if (Math.abs(c) > Math.abs(bow)) bow = c }
-  s.aim = null
-  return strike(s, i.aim, power, clamp(-bow * 6, -1, 1))
+  if (s.his) { if (i.k === 'up') { const dx = i.p.x - s.swipe.from.x; s.swipe = null; return dive(s, Math.abs(dx) < 0.05 ? 0 : dx) } return [] }
+  const sw = s.swipe
+  sw.path.push(i.p); if (sw.path.length > 90) sw.path.splice(1, 1)
+  const len = Math.hypot(i.p.x - sw.from.x, i.p.y - sw.from.y), secs = Math.max(0.05, (i.t - sw.t) / 1000), up = i.p.y - sw.from.y < -0.02
+  const off = s.variant !== 'kerb' && len >= 0.05 && up ? drawnWay(sw.path, s.variant, i.aim?.v ?? KICK3.wallV, i.aspect ?? 0.5) : null
+  if (i.k === 'move') { s.aim = i.aim; s.power = s.variant === 'kerb' ? clamp(len / secs / KICK3.fullSwipe) : null; s.draw = off && i.aim ? {aim: i.aim, off} : null; return [] }
+  s.swipe = null; s.draw = null; s.aim = null
+  if (len < 0.05 || !up || !i.aim) { s.power = null; return [] }
+  const raw = clamp(len / secs / KICK3.fullSwipe)
+  // a drawn ball goes where it was drawn: quicker is harder, never higher
+  return off ? strike(s, i.aim, 0.42 + 0.4 * raw, 0, off) : strike(s, i.aim, raw, 0)
 }
 
 /** the tap way: a fair, straight strike at the lit square (the goal's far side from the keeper; the runner, led) */
 export function kickTap(s: KickS): ActCue[] {
-  if (s.done || !s.ball.rest) return []
+  if (s.done) return []
+  if (s.his) { s.assist = true; return dive(s, s.his.look) }
+  if (!s.ball.rest) return []
   s.assist = true
   const lit = s.targets.find(t => t.lit)
   const aim: L3 = s.variant === 'goal' ? {u: s.keeperU > 0 ? -0.8 : 0.8, y: 0.5, v: KICK3.goalV} : s.variant === 'pass' ? {u: s.runnerU + s.runnerDir * runnerSpeed(s) * 0.55, y: 0.3, v: 7} : lit ? {...lit.at} : {u: 0, y: 1.2, v: KICK3.wallV}
   if (s.variant === 'kerb' && lit) return strike(s, aim, Math.max(0, Math.hypot(aim.u - KICK3.rest.u, aim.v - KICK3.rest.v) - 1) / 9.5, 0)
+  // past the keeper it is a feint and the far corner: the ball drawn for him
+  if (s.variant === 'goal') { const d = aim.u > 0 ? -1 : 1; return strike(s, {...aim, u: aim.u * 1.35}, 0.6, 0, [0, 0.5, 0.9, 1.1, 1.05, 0.85, 0.55, 0.25, 0].map(x => x * d)) }
   return strike(s, aim, 0.62, 0)
 }
 
@@ -262,7 +368,7 @@ export function kickCharge(s: Pick<KickS,'charge'|'t'> & Partial<KickS>): number
 }
 /** U35 · Hold and release: the hold charges, the release strikes at the aim with that power */
 export function kickHold(s: KickS, on: boolean): ActCue[] {
-  if (s.done || !s.ball.rest) return []
+  if (s.done || s.his || !s.ball.rest) { s.charge = null; return [] }
   if (on) { s.charge = s.t; return [] }
   if (s.charge === null || s.charge === undefined) return []
   const p = kickCharge(s); s.charge = null
@@ -270,30 +376,44 @@ export function kickHold(s: KickS, on: boolean): ActCue[] {
   return strike(s, {...base, u: base.u + (s.uAim ?? 0)}, p, 0)
 }
 
-export const kickStars = (s: KickS): Stars => { const at = KICK3.starsAt[s.variant], n = s.hits - s.lv; return capped(s, (n >= at[2] ? 3 : n >= at[1] ? 2 : n >= at[0] ? 1 : 0) as Stars) }
+export const kickStars = (s: KickS): Stars => { const at = KICK3.starsAt[s.variant], n = s.hits; return capped(s, (n >= at[2] ? 3 : n >= at[1] ? 2 : n >= at[0] ? 1 : 0) as Stars) }
 
 /** the flags each table's card wrote (the same keys: the story reads them) */
 function kickFlags(s: KickS, stars: Stars): Record<string, string | number | boolean> {
   if (s.act === 'penalty-wall') return {'script:wall:squares': Math.min(3, s.hits)}
   if (s.act === 'tile-flick') return {'script:F08:flick': stars >= 2 ? 'won' : s.bent >= Math.max(1, s.shots - s.hits) && s.shots > 0 ? 'bent' : 'lost'}
+  if (s.act === 'street-football') return {'script:KID:street': s.hits >= 3 ? 'won' : s.hits >= 1 ? 'close' : 'lost', 'script:KID:street-goals': s.hits}
   return {'script:OPEN:first-touch': s.hits > 0 ? (s.variant === 'pass' ? 'assist' : 'score') : 'recovered', 'script:OPEN:touches': s.hits}
 }
 
 /** the hero's body: the kick (the captured kick plays once a strike), the look down at the ball, the joy of a hit */
 export function kickHero(s: KickS): ArenaActor {
+  const h = s.his
+  if (h) {
+    // in goal himself: on his toes, then thrown to the side he chose
+    const k = h.dive === null ? 0 : clamp((h.t - KICK3.his.runS * 0.8) / 0.45)
+    return {at: {u: (h.dive ?? 0) * 1.05 * k, y: 0, v: KICK3.goalV - 0.25}, face: Math.PI, pose: {speed: 0, crouch: 0.35 * (1 - k), lean: (h.dive ?? 0) * -0.9 * k, gesture: h.over && h.saved ? 'cheer' : k > 0 ? 'lift' : 'hold', joy: h.saved ? 1 : 0.5, mood: h.over ? (h.saved ? 'laugh' : 'worried') : 'neutral'}}
+  }
   const since = s.t - s.kickT, joy = s.t - s.lastHit < 1.2
   return {at: {u: 0, y: 0, v: 0}, face: 0, pose: {speed: 0, gesture: since < 0.55 ? 'kick' : joy && s.streak >= 3 ? 'cheer' : null, lookDown: s.ball.rest ? 0.35 : 0, joy: joy ? 1 : 0.5, mood: joy ? 'smile' : 'neutral', crouch: s.swipe ? 0.15 : 0}}
 }
 
+/** the ball he hits at you: still while he runs up, then to the side he chose */
+export function hisBall(s: KickS): L3 {
+  const h = s.his!, k = clamp((h.t - KICK3.his.runS) / KICK3.his.flyS), out = h.over && h.saved ? clamp((h.t - KICK3.his.runS - KICK3.his.flyS) / 0.8) : 0
+  return {u: KICK3.rest.u * (1 - k) + h.side * 1 * k, y: KICK3.r + Math.sin(k * Math.PI) * 0.35 + 0.45 * k * (1 - out), v: KICK3.rest.v + (KICK3.goalV - 0.3 - KICK3.rest.v) * k - 4 * out}
+}
+
 export const KICK_DEF: Act3dDef<KickS> = {
   kind: 'kick',
-  start: o => kickStart({seed: o.seed, level: o.level, act: o.act, variant: o.act === 'penalty-wall' ? 'wall' : o.act === 'tile-flick' ? 'kerb' : o.mode === 'shoot' ? 'goal' : 'pass'}),
+  start: o => kickStart({seed: o.seed, level: o.level, act: o.act, variant: o.act === 'penalty-wall' ? 'wall' : o.act === 'tile-flick' ? 'kerb' : (o.act as string) === 'street-football' || o.mode === 'shoot' ? 'goal' : 'pass'}),
   step: kickStep,
   input: kickInput,
   tap: kickTap,
   stars: kickStars,
   result: s => { const st = kickStars(s); return resultOf(st, kickFlags(s, st)) },
-  words: s => ({goal: `story.act3d.kick.goal.${s.variant}${s.t > s.limit - 10 && !s.done ? '.late' : ''}`, hint: `story.act3d.kick.hint.${s.variant}`}),
+  say: s => (s.bark && s.t - s.bark.at < 2.4 ? {key: s.bark.key, who: 'mate'} : null),
+  words: s => ({goal: s.his ? 'story.act3d.kick.goal.dive' : `story.act3d.kick.goal.${s.variant}${lateOn(s) && !s.done ? '.late' : ''}`, hint: `story.act3d.kick.hint.${s.variant}`}),
   meter: s => clamp(s.hits / KICK3.starsAt[s.variant][2]),
   plane: kickPlane,
   score: s => s.hits,
@@ -302,20 +422,26 @@ export const KICK_DEF: Act3dDef<KickS> = {
     kerb: s.variant === 'kerb' ? KICK3.kerbV : null,
     targets: s.targets.map(t => ({at: {...t.at}, half: t.half, flat: t.flat, lit: t.lit, pop: t.pop, gone: t.gone})),
     posts: s.variant === 'goal' ? [{u: -KICK3.postU, y: 0, v: KICK3.goalV}, {u: KICK3.postU, y: 0, v: KICK3.goalV}] : null,
-    ball: {...s.ball.p}, roll: s.ball.roll, spin: s.ball.spin, trail: s.ball.trail.map(p => ({...p})), aim: s.aim, power: s.power,
+    bins: s.act === 'street-football', ball: s.his ? hisBall(s) : {...s.ball.p}, roll: s.his ? s.his.t * 14 : s.ball.roll, spin: s.ball.spin,
+    path: s.draw ? Array.from({length: 24}, (_, i) => wayAt({off: s.draw!.off, from: s.ball.p, to: s.draw!.aim}, ((i + 1) / 24) ** 1.6)) : [], trail: s.ball.trail.map(p => ({...p})), aim: s.aim, power: s.power,
     keeper: s.variant === 'goal' ? {u: s.keeperU, y: 0, v: KICK3.goalV + 0.4} : wallKeeper(s) !== null ? {u: s.keeperU, y: 0, v: KICK3.wallV - 1.6} : null,
     runner: s.variant === 'pass' ? {u: s.runnerU, y: 0, v: 7} : null}),
   hero: kickHero,
   // the keeper kid and the runner are the mate (the older boy on the corner): the street's own body plays him
   cast: s => {
+    if (s.his) {
+      // he runs at the ball; his eyes and his shoulder give the side away
+      const h = s.his, k = clamp(h.t / KICK3.his.runS), hit = h.t - KICK3.his.runS
+      return [{who: 'mate', at: {u: h.t < KICK3.his.runS ? -h.look * 0.5 * (1 - k) : 0, y: 0, v: -1.7 + 2 * k}, face: h.t > KICK3.his.lookS ? -h.look * 0.42 : 0, pose: {speed: hit < 0 ? 2.4 : 0, gesture: hit >= 0 && hit < 0.5 ? 'kick' : h.over && !h.saved ? 'cheer' : null, lean: -h.look * 0.18, mood: h.over ? (h.saved ? 'surprised' : 'laugh') : 'proud'}}]
+    }
     const sc = KICK_DEF.scene(s) as KickScene, who = sc.keeper ?? sc.runner
     if (!who) return []
-    const run = s.variant === 'pass'
-    return [{who: 'mate', at: who, face: run ? (s.runnerDir > 0 ? -Math.PI / 2 : Math.PI / 2) : Math.PI, pose: {speed: run ? runnerSpeed(s) : Math.abs(Math.cos(s.t * 1.7)) * 1.2, crouch: run ? 0 : 0.35, gesture: run ? null : 'hold', mood: 'proud'}}]
+    const run = s.variant === 'pass', d = s.variant === 'goal' && s.ball.live && s.keeperTo !== null && s.t - s.kickT > KICK3.keeper.late ? clamp(Math.abs(s.keeperU) / 0.9) * Math.sign(s.keeperU) : 0
+    return [{who: 'mate', at: who, face: run ? (s.runnerDir > 0 ? -Math.PI / 2 : Math.PI / 2) : Math.PI, pose: {speed: run ? runnerSpeed(s) : d ? 0 : Math.abs(Math.cos(s.t * 1.7)) * 1.2, crouch: run || d ? 0 : 0.35, lean: d * 0.9, gesture: run ? null : d ? 'lift' : 'hold', mood: s.fooled && s.ball.live ? 'surprised' : 'proud'}}]
   },
   cam: (s, aspect) => {
-    const tall = aspect < 1, far = s.variant === 'kerb' ? 0.8 : 1
-    return {at: {u: tall ? 0.7 : 1.15, y: tall ? 2.3 : 1.85, v: tall ? -4.4 * far : -3.3 * far}, look: {u: 0, y: s.variant === 'kerb' ? 0.2 : 1.1, v: s.variant === 'kerb' ? 5 : 6.2}, fov: tall ? 64 : 50, rate: 7}
+    const tall = aspect < 1, lens = lensAt(s.variant, tall)
+    return {at: {u: tall ? 0.7 : 1.15, y: tall ? 2.3 : 1.85, v: lens.v}, look: {u: 0, y: s.variant === 'kerb' ? 0.2 : 1.1, v: s.variant === 'kerb' ? 5 : 6.2}, fov: lens.fov, rate: 7}
   },
 }
 export const kickFx = fxAlive

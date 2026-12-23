@@ -1,57 +1,18 @@
-import missions from './matchdayMissions.json'
+import type {CrewGame} from '@/lib/life/hood/story/crew-offers'
+import {hoodWord as w} from '@/lib/life/hood/words'
 import {clamp,fabric,blocks,pack,type Point} from './crewGame'
 
-export const reels={
- march:['The March','The back row can’t hear us.','The back row is singing first.'],
- convoy:['Motorcycle Parade','The lead bike has lost the pack.','One last horn. The gates are in sight.'],
- wall:['Street Tags','A bare wall. What will they remember?','The stencil goes to the banner crew.'],
- paint:['Paint the End','One empty sheet before the gates open.','Take this cloth to the rail.'],
- cup:['Supporters’ Cup','Two ties. One club. Who takes the last kick?','A cup to share with the whole end.'],
- trade:['The Last Double','Six doubles. Three holes in the album.','The badge finally has a home.'],
- print:['Off the Press','Doors open soon. Three hundred copies short.','The first bundle goes to the corner.'],
- kiosk:['Kiosk Rush','The bus is here. Who brought the drinks?','Two cold drinks for the road.'],
- alley:['Through the Alleys','Keep those scarves dry and together.','Every scarf made it through.'],
- stall:['The Folding Table','Six supporters. One last rush.','Packed before the whistle.'],
- bus:['Last Bus','The doors are closing.','Someone saved you a seat.'],
- drum:['Lead the Stand','They’re slipping out of time.','Listen. Even the far end is answering.'],
- ties:['Raise the Banner','One loose corner and they’ll never read it.','Look up. That’s your work.'],
- ball:['Back in Play','The winger wants it back. Now.','Straight into waiting hands.'],
- quiz:['Row Four','A wager in the stand. Who remembers?','The archive settles it.'],
- bags:['Paper Snow','The lower rows have nothing to throw.','A bag for every row.'],
- care:['Shelter Shift','Max still flinches when the crowd sings.','A wag at the gate. He remembers you.']
-} as const
-export type Id=keyof typeof reels
-export function fixtures(plan:string,act:string,adult:boolean,quiz:boolean){
- const [id='',way]=plan.split('/')
- const list:Id[]=[]
- if([missions.theSameStep,missions.md01Turnstile,missions.theRoad].includes(id)||id===missions.firstAway&&way===missions.theCrew||id===missions.htaFourDays&&way==='crowd'){
-   list.push('march')
-   if(adult)list.push('convoy')
- }
- if(id===missions.theWall&&way==='listen')list.push('wall')
- if(act==='banner-crew'||act==='tifo-mosaic'||id===missions.theBanner)list.push('paint','ties')
- if(id!==missions.missingSquare&&(act==='street-football'||act==='penalty-wall'||id===missions.kickabout))list.push('cup')
- if(act==='sticker-triangle'||id===missions.missingSquare)list.push('trade')
- if(act==='print-room'||act==='leaflet-ledger'||act==='fanzine-deadline')list.push('print')
- if(id===missions.firstAway&&way==='pack-the-bag')list.push('kiosk')
- if([missions.theirBanner,missions.nightThing,missions.md01Turnstile].includes(id))list.push('alley')
- if(id===missions.htaCupStall&&way!=='tv-with-dad'||id===missions.theBucket)list.push('stall')
- if(id===missions.firstAway&&way===missions.theCrew||id===missions.md18WayOut&&way==='friends'||id===missions.bioAway&&way==='manifest')list.push('bus')
- if(['terrace-echo','encore-beat','drum-tempo'].includes(act)&&id!==missions.firstNoise)list.push('drum')
- if([missions.md06Run,missions.md03Warmup,missions.md14ThreeRows].includes(id))list.push('ball')
- if(quiz&&id!==missions.firstNoise)list.push('quiz')
- if(way==='confetti'||act==='tifo-mosaic')list.push('bags')
- if(id===missions.theBucket||way==='two-volunteers')list.push('care')
- return list
-}
+/** the side games (which one is offered, and where, is `lib/life/hood/story/crew-offers.ts`); their words are `hood.crew.game.*` */
+export type Id=CrewGame
+export const reelWords=(id:Id):[string,string,string]=>[w(`hood.crew.game.${id}`),w(`hood.crew.game.${id}.hook`),w(`hood.crew.game.${id}.after`)]
 export type Question={prompt:string;options:readonly string[];right:number;explain:string}
-export const art=(id:Id)=>id==='wall'||id==='paint'
+export const art=(id:Id)=>id==='paint'
 export const timed=(id:Id)=>['march','convoy','drum','print','alley','ties','ball','bags','care'].includes(id)
 export function round(id:Id,seed:number,level:number,mask:number,print?:string,q?:Question,boost=false){
- const duration=(id==='quiz'?25:art(id)?60:id==='cup'?90:32)*[1.6,1,.75][level]!
+ const duration=(id==='quiz'?25:art(id)?60:32)*[1.6,1,.75][level]!
  return {id,seed,level,stencil:fabric(mask,print),bits:Array<boolean>(800).fill(false),q,duration,time:0,n:0,combo:0,
- score:0,against:0,stage:0,lane:1,energy:6-level+(boost?1:0),cash:id==='trade'?6:50,stock:[3,3,3],offer:1,
- heat:0,balls:0,ink:true,last:-1,until:0,feedback:'',done:'',lock:0,shot:-1,dive:-1,flight:-2,save:false,defending:false,cursor:-1,
+ score:0,stage:0,lane:1,energy:6-level+(boost?1:0),cash:id==='trade'?6:50,stock:[3,3,3],offer:1,
+ heat:0,ink:true,last:-1,until:0,feedback:'',done:'',lock:0,shot:-1,dive:-1,flight:-2,save:false,cursor:-1,
  period:[1.65,1.25,1][level]!,revision:0,hit:0,spill:0}
 }
 export type Round=ReturnType<typeof round>
@@ -85,14 +46,12 @@ export function view(s:Round):[string,readonly string[]]{
  case 'march':return ['Answer '+side+' on the beat · '+s.n+'/6',lanes]
  case 'convoy':return [lanes[s.lane]+' → '+side+' • honk on beat · '+s.n+'/5',['Left','Honk','Right']]
  case 'drum':return [drums[calls[s.n%8]!]+' on the pulse · '+s.n+'/8',drums]
- case 'cup':return [(s.stage?'Final vs Old Guard':'Semi vs Juniors')+' · '+s.score+'–'+s.against+' · '+(s.balls%2?'Dive':'Shoot')+' away from '+side,lanes]
- case 'wall':case 'paint':return [(s.id==='wall'?'Trace the tag':'Roll over the stencil')+' · '+coverage(s)+'% / 65%', [s.ink?'Eraser':'Paint','Clear','Finish']]
+ case 'paint':return ['Roll over the stencil'+' · '+coverage(s)+'% / 65%', [s.ink?'Eraser':'Paint','Clear','Finish']]
  case 'trade':return [['Badge','Keeper','Foil'][i]+' costs '+[2,1,3][i]+' · offer '+s.offer+' of '+s.cash,['Add','Counter','Deal']]
  case 'kiosk':return ['Buy '+needs[s.n]+' · '+s.cash+' coins left',['Seeds 10','Soda 8','Programme 12']]
  case 'stall':return [s.n===6?'Inspector at the corner! Fold now.':goods[i]+' please · '+s.score+' coins',s.n===6?['Fold table']:goods.map((g,j)=>g+' ×'+s.stock[j])]
  case 'print':return ['Cut in zone · '+s.n*50+'/300 · heat '+s.heat+'%',[s.heat>=90?'Clear jam':'Cut 50','Cool down']]
  case 'alley':return ['Dash in zone · scarves '+s.energy+' · '+s.n+'/4',['Dash']]
- case 'bus':return ['Barrier '+side+' · dodge or jump · '+s.n+'/6',['Left','Jump','Right']]
  case 'ties':return [['Top left','Top right','Centre','Bottom left','Bottom right'][s.n]+' · tie in zone · '+s.n+'/5',['Fasten']]
  case 'ball':return ['Throw '+side+' in zone · '+s.n+'/3',lanes]
  case 'quiz':return [s.q?.prompt??'',s.q?.options??[]]
@@ -130,23 +89,7 @@ export function play(s:Round,b:number){
    const right=s.id==='drum'?b===calls[s.n]:s.id==='convoy'?s.lane===i:b===i
    return right&&ok?advance(s.id==='drum'?8:s.id==='march'?6:5,'Together!'):note(right?'Wait for the next beat':'Watch the cue',false)
  }
- case 'cup':{
-   const defending=s.balls%2===1
-   s.defending=defending
-   s.shot=defending?(i+1+(s.seed+s.balls)%2)%3:b
-   s.dive=defending?b:i
-   s.flight=s.time;s.lock=s.time+1.05
-   s.save=s.shot===s.dive
-   if(!s.save){if(defending)s.against++;else s.score++}
-   s.balls++;s.seed=(s.seed*17+13)%997
-   if(s.balls>=6&&s.balls%2===0&&s.score!==s.against){
-     if(s.score<s.against)s.done='Knocked out'
-     else if(s.stage)s.done='Won'
-     else {s.stage++;s.balls=s.score=s.against=0;return note('Through to the final!',true)}
-   }
-   return note(s.save?'Saved!':'Goal!',defending===s.save)
- }
- case 'wall':case 'paint':
+ case 'paint':
    if(b===0){s.ink=!s.ink;return}
    if(b===1){s.bits.fill(false);s.hit=s.spill=0;s.revision++;s.ink=true;return}
    if(coverage(s)<65||!blocks(s.bits))return note('Fill the guide and erase spills',false)
@@ -171,9 +114,6 @@ export function play(s:Round,b:number){
    s.heat+=30;s.lock=s.time+.45
    return ok?advance(6,'Clean cut'):note('Crooked sheet',false)
  case 'alley':s.lock=s.time+.8;return ok?advance(4,'Clear!'):miss('Crowd crossing')
- case 'bus':
-   s.lock=s.time+.38
-   return (i===1?b===1:b===2-i)?advance(6,'Keep going'):miss('Jump centre barriers, dodge the others')
  case 'ties':s.lock=s.time+.5;return ok?advance(5,'Secure'):miss(wave(s)<target(s)?'Too loose':'Too tight')
  case 'ball':
    s.flight=s.time;s.lock=s.time+.9;s.shot=b;s.dive=i;s.save=ok&&i===b

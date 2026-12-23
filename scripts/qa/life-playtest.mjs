@@ -103,6 +103,40 @@ try {
     await shot('6-act')
     await ev(() => { const b = [...document.querySelectorAll('button')].find(b => /leave|close|×/i.test(b.textContent || b.getAttribute('aria-label') || '')); b?.click() }); await sleep(2000); await settle()
 
+    // 6b · the run: hold to sprint, the friend stops, going back for him is on the glass and works
+    const open = async id => { await settle(); await ev(i => window.__hoodShell.act(i), id); await sleep(6000)
+      await ev(() => document.querySelector('[data-life="act-play"]')?.click())
+      for (let k = 0; k < 40 && (await ev(() => window.__act3d?.phase())) !== 'play'; k++) await sleep(500) }
+    const leave = async () => { await ev(() => document.querySelector('[data-life="act-done"]')?.click()); await sleep(2500); await settle() }
+    await open('last-bus'); await shot('6b-run-start')
+    const run = await ev(() => { const s = window.__act3d.state(); s.held = true; let g = 0; while (s.pal.state === 'run' && !s.done && g++ < 200) { s.held = s.breath > 0.2; window.__act3d.ff(0.1) } s.held = false; return {pal: s.pal.state, breath: s.breath, v: s.v} })
+    await sleep(900); await shot('6b-run-friend')
+    const back = await ev(() => { const b = document.querySelector('[data-life="act-ctl-back"]'), r = b?.getBoundingClientRect(); b?.click(); return {offered: !!b, h: r ? Math.round(r.height) : 0, says: document.querySelector('[data-life="act-say"]')?.textContent ?? null} })
+    const pair = await ev(() => { const s = window.__act3d.state(); let g = 0; while (s.pal.state === 'stitch' && !s.done && g++ < 100) window.__act3d.ff(0.1); return {pal: s.pal.state} })
+    await sleep(900); await shot('6b-run-together')
+    check(club, 'the run: the friend stops and can be fetched', run && back && back.offered && back.h >= 48 && pair && pair.pal === 'with', {run, back, pair})
+    await leave()
+
+    // 6c · yard football: a line drawn on the glass is on the street, and the ball flies it
+    await open('street-football'); await shot('6c-yard')
+    const line = Array.from({length: 14}, (_, i) => ({x: 195 + 70 * Math.sin((Math.PI * i) / 13) - 4 * i, y: 520 - (230 * i) / 13}))
+    await page.mouse.move(line[0].x, line[0].y); await page.mouse.down(); for (const p of line.slice(1)) await page.mouse.move(p.x, p.y)
+    await sleep(700); const drawn = await ev(() => { const s = window.__act3d.state(); return {draw: !!s.draw, bow: s.draw ? Math.max(...s.draw.off.map(Math.abs)) : 0} })
+    await shot('6c-yard-drawn'); await page.mouse.up(); await sleep(150); await shot('6c-yard-flight')
+    const flew = await ev(() => { const s = window.__act3d.state(); return {shots: s.shots, said: !!s.bark} })
+    check(club, 'yard football: the drawn line is the kick', drawn && drawn.draw && drawn.bow > 0.4 && flew && flew.shots === 1, {drawn, flew})
+    await ev(() => { const s = window.__act3d.state(); window.__act3d.ff(6); s.owed = 0; s.his = {t: 0.5, look: 1, side: 1, dive: null, over: false, saved: false} })
+    await sleep(500); await shot('6c-yard-his-turn'); await leave()
+
+    // 6d · the café's table: Gate 9 opens on the year he lives, against the friend
+    const sat = await ev(() => window.__hoodShell.venue?.('cafe.common-room.01')); await sleep(2500)
+    const table = await ev(() => { const f = document.querySelector('[data-life="club-break"] iframe'); return {src: f?.getAttribute('src') ?? null, tally: document.querySelector('[data-life="cafe-table"]')?.textContent ?? null} })
+    if (table?.src) await page.frameLocator('[data-life="club-break"] iframe').locator('[data-testid="rumble"]').waitFor({timeout: 90000}).catch(() => {})
+    const dealt = table?.src ? await page.frameLocator('[data-life="club-break"] iframe').locator('[data-testid="rumble"]').count() : 0
+    await sleep(3000); await shot('6d-cafe')
+    check(club, 'the café: the table deals on the year he lives, with the record on the board', sat && /year=\d{4}/.test(table?.src ?? '') && dealt === 1 && !!table.tally, {table, dealt})
+    await ev(() => document.querySelector('[data-life="club-break"] header button')?.click()); await sleep(1500); await settle()
+
     // 7 · the HUD: the job line and its way chip never overlap
     const hud = await ev(() => { const j = document.querySelector('[data-life="hood-job"] b'), wy = document.querySelector('[data-life="hood-job"] bdi')?.parentElement; if (!j || !wy) return null; const a = j.getBoundingClientRect(), b = wy.getBoundingClientRect(); const ov = Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top)); return {overlap: Math.round(ov), job: [a.left, a.right], way: [b.left, b.right]} })
     check(club, 'the job line and its way do not overlap', hud && hud.overlap === 0, hud)

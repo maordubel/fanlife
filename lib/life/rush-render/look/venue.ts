@@ -6,6 +6,7 @@
  * a gap for a gate, grass or stone underfoot, the pitch its white lines. Plain boxes are ONE instanced mesh.
  */
 import * as THREE from 'three'
+import {onSlate} from '@/lib/life/hood/slate'
 import {roomCut, type CutRoom} from './roomCut'
 import {surfaceMaterial} from './surfaces'
 import {CUT_WALL} from './home'
@@ -279,13 +280,17 @@ export function dressVenue(c: VenueCtx): VenueDress {
     const room=p.rooms[0]!, back=d>0?room.z1:room.z0, x=(room.x0+room.x1)*.5
     const panel=(col:string,u:number,out:number,width:number,depth:number,lo:number,hi:number)=>
       at(col,x+u,back-d*out,width,depth,y+lo,y+hi)
-    const board=(u:number,h:number,w:number,height:number,lines:string[],bg:string,fg:string)=>{
+    const board=(u:number,h:number,w:number,height:number,lines:string[],bg:string,fg:string,live=false)=>{
       const cv=document.createElement('canvas');cv.width=512;cv.height=256
       const g=cv.getContext('2d')!
+      const draw=(rows:readonly string[])=>{
       g.fillStyle=bg;g.fillRect(0,0,512,256);g.strokeStyle=fg;g.lineWidth=4;g.strokeRect(10,10,492,236)
       g.textAlign='center';g.fillStyle=fg
-      lines.forEach((s,i)=>{g.font=i?'600 33px Georgia':'900 55px Georgia';g.fillText(s,256,lines.length===1?145:75+i*62,466)})
+      rows.forEach((s,i)=>{g.font=i?'600 33px Georgia':'900 55px Georgia';g.fillText(s,256,rows.length===1?145:75+i*62,466)})}
+      draw(lines)
       const tex=keep(new THREE.CanvasTexture(cv));tex.colorSpace=THREE.SRGBColorSpace
+      // the café's own board carries the table's score once there is one (hood/slate.ts)
+      if(live)keep({dispose:onSlate(rows=>{draw(rows.length?rows:lines);tex.needsUpdate=true})})
       const m=new THREE.Mesh(keep(new THREE.PlaneGeometry(w,height)),keep(std('#ffffff',{map:tex,roughness:.86})))
       m.position.set(x+u,y+h,back-d*.095);m.rotation.y=d>0?Math.PI:0;scene.add(m)
       panel('#503c30',u,.043,w+.07,.084,h-height/2-.035,h+height/2+.035)
@@ -301,7 +306,7 @@ export function dressVenue(c: VenueCtx): VenueDress {
     }else{
       for(let j=0;j<32;j++)panel(j%2?'#704936':'#78523c',(j-15.5)*.216,.026,.209,.042,.11,1.09)
       panel('#473328',0,.062,6.98,.12,1.09,1.17)
-      board(2,2.16,1.73,.98,['CAFÉ','Coffee   ·   Tea','Lemonade'],'#25423b','#f2e7d2')
+      board(2,2.16,1.73,.98,['CAFÉ','Coffee   ·   Tea','Lemonade'],'#25423b','#f2e7d2',true)
       board(0,2.18,1.86,.41,[c.skin.initials||'MATCH DAY'],club,'#f8f2e3')
       for(const h of [1.38,1.98]){
         panel('#50382b',-2,.135,1.94,.27,h,h+.055)

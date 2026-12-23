@@ -7,7 +7,6 @@ import css from './Crew.module.css'
 
 export const games={
   design:['Paint the end','Drag your brush across the sheet.'],
-  wall:['Make your mark','Draw a street stencil for your next banner.'],
   cut:['Paper storm','Slice the flying paper. Spare the tickets.'],
   pass:['Split the defence','Flick the ball to the striped shirt past the defender.'],
   raid:['Stay together','Drag to weave through the crowd. Catch three flags.'],
@@ -22,7 +21,7 @@ export function Workshop({city,game,club,name,colour,mask,print,paper,still,clos
   const action=useRef((_:string)=>{void _})
   const callbacks=useRef({cue,win})
   useEffect(()=>{callbacks.current={cue,win}},[cue,win])
-  const paint=game==='wall'||game==='design'
+  const paint=game==='design'
   useEffect(()=>{
     const canvas=cv.current!,g=canvas.getContext('2d')!
     g.setTransform(2,0,0,2,0,0)
@@ -185,7 +184,7 @@ export function Workshop({city,game,club,name,colour,mask,print,paper,still,clos
           word(g,Math.abs(r-.74)<.18?'NOW':'↑',200,216,22,L.white)
         }
       }else if(paint){
-        g.fillStyle=game==='wall'?L.foilDark:L.woodDark;g.fillRect(0,0,400,340)
+        g.fillStyle=L.woodDark;g.fillRect(0,0,400,340)
         for(let i=0;i<18;i++){
           line(g,0,i*21,400,i*21,L.inkDark,2)
           for(let j=0;j<7;j++)line(g,j*80+i%2*40,i*21,j*80+i%2*40,i*21+21,L.inkDark,2)
@@ -266,7 +265,7 @@ export function Workshop({city,game,club,name,colour,mask,print,paper,still,clos
     <h2>{stage==='won'?'All together':stage==='lift'?'Pull together':games[game][0]}</h2>
     <p role="status">{tip}</p>
     <canvas width={800} height={680} className={css.action} aria-label={tip} tabIndex={0} ref={cv}/>
-    {stage==='play'&&paint&&<div className={css.tools}>{['brush','undo','clear','lift'].map((v,i)=><button className="min-h-tap" type="button" key={v} onClick={()=>action.current(v)}>{['Colour','Undo','Clear',game==='wall'?'Print':'Lift'][i]}</button>)}</div>}
+    {stage==='play'&&paint&&<div className={css.tools}>{['brush','undo','clear','lift'].map((v,i)=><button className="min-h-tap" type="button" key={v} onClick={()=>action.current(v)}>{['Colour','Undo','Clear','Lift'][i]}</button>)}</div>}
     {stage==='won'&&<button className="min-h-tap" type="button" onClick={()=>action.current('again')}>Play again</button>}
     <button className={'min-h-tap '+css.back} type="button" onClick={close}>{stage==='won'?'Back to the story':'Back'}</button>
   </section>

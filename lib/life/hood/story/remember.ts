@@ -185,6 +185,17 @@ export const remembered = (s: S, key: string): string => MEMORIES.find(m => m.ke
 
 /** what somebody says on the aftermath card because of an older choice; then the child; then Mum */
 export const AFTER: readonly {mission: string; when: (s: S) => boolean; key: string}[] = [
+  // what the crew asked of him and he did (story/crew-offers.ts): said once, years later, at missions both pilot clubs live
+  {mission: 'their-banner', when: s => !!s.flags['crew:wall'], key: 'story.mem.crew.wall'},
+  {mission: 'stand-through-it', when: on('crew:day:march'), key: 'story.mem.crew.march'},
+  {mission: 'the-end', when: s => !!(s.flags['crew:day:paint'] || s.flags['crew:day:ties']), key: 'story.mem.crew.banner'},
+  {mission: 'dads-cupboard', when: on('crew:day:trade'), key: 'story.mem.crew.trade'},
+  {mission: 'nobody-went-home', when: on('crew:day:drum'), key: 'story.mem.crew.drum'},
+  {mission: 'the-way-home', when: on('crew:day:care'), key: 'story.mem.crew.care'},
+  {mission: 'the-vote', when: on('crew:day:print'), key: 'story.mem.crew.print'},
+  // the friend he went back for on the run (acts3d/run.ts), and the table at the café (hood/rumbleTable.ts)
+  {mission: 'the-new-gate', when: on('crew:run:back'), key: 'story.mem.crew.run'},
+  {mission: 'no-reserved-place', when: s => typeof s.flags['club:rumble'] === 'string', key: 'story.mem.crew.rumble'},
   // the last rows: what the door and the table left (script/found.ts, acts/last.ts)
   {mission: 'last-away', when: is('script:FAMEND:token', true), key: 'story.mem.famend.token'},
   {mission: 'last-away', when: is('script:FAMEND:pocket', 'light'), key: 'story.mem.famend.light'},

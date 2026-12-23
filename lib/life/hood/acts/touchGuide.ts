@@ -5,6 +5,7 @@ import type {ChantS} from '../acts3d/chant'
 import {landings,windowOf} from '../acts3d/chant'
 import {radioSignal, type Radio} from './acts'
 import {powerBand, kickCharge, type KickS} from '../acts3d/kick'
+import {canFetch, type RunS} from '../acts3d/run'
 import {callOff, ROPE, type RopeS} from '../acts3d/rope'
 import {inBeam, type Raid, COMBO} from './arcs'
 import {goalsOf, STREET, type Street} from './scenes/street-football'
@@ -34,20 +35,24 @@ export function liveCue(id:ActId,state:ActState|Act3dState,selected=false,tr?:Tr
       if(r.signal>=.78)return cue(L('radio-clear'),true,r.held/1.6)
       return cue(close>.82?L('radio-aerial'):close>.34?L('radio-close'):r.dial<r.station?L('radio-right'):L('radio-left'),close>.82,close)
     }
-    case 'first-touch':case 'tile-flick':case 'penalty-wall':{
+    case 'street-football':case 'first-touch':case 'tile-flick':case 'penalty-wall':{
+      if((state as {kind?:string}).kind!=='kick'){if(id!=='street-football')return cue(base);const f=state as unknown as Street;if(f.ball)return cue(L('football-watch'));const n=f.shots.length;return cue(n>=STREET.balls-1?L('football-last',{n:String(goalsOf(f))}):L('football-ball',{n:String(n+1),of:String(STREET.balls)}),n>=STREET.balls-1,goalsOf(f)/STREET.need)}
       const k=state as KickS
+      // he takes one at you: his eyes go before his foot does
+      if(k.his)return k.his.over?cue(L(k.his.saved?'kick-saved':'kick-beaten')):k.his.dive!==null?cue(L('kick-watch')):cue(L('kick-dive'),true,undefined,['←',L('kick-stay'),'→'])
       const power=k.charge!=null?kickCharge(k):k.swipe?k.power:null
+      if(k.draw)return cue(L('kick-draw'),true)
       if(!k.ball.rest)return cue(L('kick-watch'))
       if(power!==null){const [lo,hi]=powerBand(k),good=power>=lo&&power<=hi;return cue(good?L('kick-release'):power<lo?L('kick-build'):L('kick-hard'),good,power)}
       if(k.pickedAim)return cue(L('kick-hold'),false,0)
-      return cue(k.variant==='pass'?L('kick-pass'):k.variant==='goal'?L('kick-goal'):L('kick-target'),false,0)
+      return cue(k.variant==='pass'?L('kick-pass'):k.variant==='goal'?L('kick-goal'):L(k.variant==='kerb'?'kick-target':'kick-line'),false,k.variant==='kerb'?0:undefined)
     }
     case 'drawer-pull':{const f=offset(t,.9),hit=f<=.22-.03*s.level;return cue(hit?L('drawer-now'):L('drawer-wait'),hit,1-f*2,[L('pull')])}
     case 'packet-open':return s.open?cue(L('packet-reveal')):cue(L('packet-seam'),false,s.seam)
     case 'terrace-echo':{
       const c=state as ChantS,beats=landings(c),nearest=Math.min(...beats.map(n=>Math.abs(n-c.phaseT))),hit=nearest<=windowOf(c)
       return {...cue(p==='call'?L('echo-listen'):p==='rest'?L('echo-ready'):hit?L('echo-now'):L('echo-turn'),p==='answer'&&hit,p==='rest'?0:Math.max(0,1-nearest/.32),[L('clap')]),locked:p!=='answer'}}
-    case 'last-bus':case 'four-journeys':return cue(L('run'),false,undefined,['←',L('run-run'),L('run-jump'),'→'])
+    case 'last-bus':case 'four-journeys':{const r=state as RunS;return cue(L(r.pal.fetch?'run-back':r.winded?'run-breath':r.t>=r.depart?'run-door':canFetch(r)?'run-pal':'run'),r.winded||canFetch(r),undefined,['←',L('run-jump'),'→'])}
     case 'shirt-rescue':return cue(Math.abs(s.tilt)<.12?L('carry-level'):s.tilt>0?L('carry-right'):L('carry-left'),Math.abs(s.tilt)<.12,1-Math.abs(s.tilt)/.62)
     case 'banner-crew':{const f=callOff(state as RopeS);return cue(f<ROPE.window?L('rope-now'):L('rope-ring'),f<ROPE.window,1-f*2,[L('pull')])}
     case 'coin-count':{
@@ -82,7 +87,6 @@ export function liveCue(id:ActId,state:ActState|Act3dState,selected=false,tr?:Tr
     case 'crest-kit':return cue(p==='radio'?L('crest-radio'):p==='rack'?L('crest-rack'):selected?L('crest-place'):base)
     case 'leaflet-ledger':return p==='log'?cue(L('ledger-sort'),false,undefined,[L('ledger-answered'),L('ledger-open')]):cue(p==='confirm'?L('ledger-confirm'):base)
     case 'combo-two':{const time=(s.at as unknown as number[])[s.k]??0,hot=Math.abs(time-t)<=COMBO.win;return cue(L(hot?'combo-now':'combo-ready',{move:L(['combo-pass','combo-return','combo-shoot'][s.k]??'combo-finish')}),hot,1-(time-t)/1.6,['←','↑','→'])}
-    case 'street-football':{const f=state as unknown as Street;if(f.ball)return cue(L('football-watch'));const n=f.shots.length;return cue(n>=STREET.balls-1?L('football-last',{n:String(goalsOf(f))}):L('football-ball',{n:String(n+1),of:String(STREET.balls)}),n>=STREET.balls-1,goalsOf(f)/STREET.need)}
     case 'shirt-memory':{const r=state as unknown as Rail;return r.t<RAIL.lookS?cue(L('rail-look'),true,1-r.t/RAIL.lookS):cue(r.open.length===1?L('rail-twin'):L('rail-turn'),false)}
     case 'bus-fare':{const b=state as unknown as Fare,left=doorsLeft(b);return cue(L('fare',{paid:String(paidOf(b)),fare:String(b.fare),s:String(Math.ceil(left))}),left<=FARE.goodS,paidOf(b)/b.fare)}
     default:return cue(selected?L('belongs'):base)

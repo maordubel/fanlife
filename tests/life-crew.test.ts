@@ -1,7 +1,7 @@
 import {edition} from '@/components/clubs/life/hood/acts/edition'
 import type {HoodThings} from '@/lib/life/hood/things'
 import {describe, expect, it} from 'vitest'
-import {extraBeat,fitPlan,blocks,fabric,pack,pull,slide,rally,lit,doubles,valid} from '@/components/clubs/life/hood/acts/crewGame'
+import {extraBeat,fitPlan,blocks,fabric,pack,pull,slide,rally,lit,doubles,valid,stencilOf} from '@/components/clubs/life/hood/acts/crewGame'
 import {mosaic} from '@/lib/life/hood/acts/paths'
 import {missionActEffects} from '@/lib/life/hood/story/script/act-owner'
 
@@ -9,7 +9,7 @@ describe('the end remembers the hands that made it',()=>{
   it('uses the specific way, never every visit to the kiosk or the corner',()=>{
     expect(extraBeat('night-thing','confetti','programme-hunt')).toBe('cut')
     expect(extraBeat('night-thing','flag','programme-hunt')).toBeNull()
-    expect(extraBeat('the-wall','listen','radio-dial')).toBe('wall')
+    expect(extraBeat('the-wall','listen','radio-dial')).toBeNull()
     expect(extraBeat('the-wall','sandwiches','coin-count')).toBeNull()
     expect(extraBeat('their-banner','the-long-way','four-journeys')).toBe('raid')
     expect(extraBeat('missing-square','swap','sticker-triangle')).toBe('swap')
@@ -40,6 +40,15 @@ describe('the end remembers the hands that made it',()=>{
     expect(slide(1,0).cm).toBeNull()
     expect(slide(.87,0).cm).toBeLessThan(19)
     expect(rally([70,60,45],2,1)).toEqual([68,58,73])
+  })
+  it('keeps the piece he sprayed as the stencil of the next banner, and never an empty or a solid wall',()=>{
+    const rows=(f:(x:number,y:number)=>boolean)=>Array.from({length:8},(_,y)=>Array.from({length:12},(_,x)=>f(x,y)?'2':'0').join('')).join('/')
+    const s=stencilOf(rows((x,y)=>x<6&&y>1))
+    expect(valid(s['crew:design'])).toBe(true)
+    expect(s['crew:wall']).toBe(s['crew:design'])
+    const cloth=fabric(s['crew:design'] as number,s['crew:print'])
+    expect(cloth[12*40+3]).toBe(true);expect(cloth[12*40+30]).toBe(false)
+    expect(stencilOf(rows(()=>false))).toEqual({})
   })
   it('keeps the custom design alongside the original result',()=>{
     const effects=missionActEffects('the-end',{grade:'clean',flags:{'crew:design':345},keep:null})

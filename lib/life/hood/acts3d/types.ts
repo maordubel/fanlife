@@ -32,6 +32,10 @@ export type KickScene = {k: 'kick'; variant: 'wall' | 'kerb' | 'goal' | 'pass'; 
   /** chalk squares / tiles: on the wall (`y` is their centre) or flat on the paving; lit is the one to hit */
   targets: {at: L3; half: number; flat: boolean; lit: boolean; pop: number; gone: boolean}[]
   posts: [L3, L3] | null; ball: L3; roll: number; spin: number; trail: L3[]; aim: L3 | null; power: number | null
+  /** the way being drawn, as the ball will fly it */
+  path?: L3[]
+  /** the posts are two bins (the street), not two jackets */
+  bins?: boolean
   keeper: L3 | null; runner: L3 | null}
 export type CarryScene = {k: 'carry'; crates: number; dropped: number; tilt: number; hands: L3; finish: number; kerbs: number[]; puddles: {v: number; len: number}[]; walker: L3 | null; wind: number}
 export type RunScene = {k: 'run'; lanes: readonly number[]; obstacles: {at: L3; kind: 'bin' | 'bench' | 'pram'; hit: boolean}[]; alleys: {v0: number; v1: number; u: number; open: boolean}[]; stop: number; bus: {v: number; u: number; leaving: boolean; doors: boolean}; finish: number}
@@ -59,7 +63,7 @@ export type ArenaFrame = {
 export type Anchor = {x: number; z: number; /** world yaw of local +v (atan2(dx, dz)) */ yaw: number}
 
 /** a press on the glass, with where it lands on the act's aim plane (the host projects it through the act's lens) */
-export type Touch3 = {k: 'down' | 'move' | 'up'; p: Pt; t: number; aim: L3 | null}
+export type Touch3 = {k: 'down' | 'move' | 'up'; p: Pt; t: number; aim: L3 | null; /** the glass, width over height */ aspect?: number}
 
 /** one physical act played in the street */
 export type Act3dState = {act: ActId; kind: Kind; t: number; done: boolean; lv: number; limit: number; assist: boolean; fx: ArenaFx[]; seed: number}
@@ -74,6 +78,8 @@ export type Act3dDef<S extends Act3dState = Act3dState> = {
   result(s: S): ActResult
   /** the goal and the hint now (`story.act3d.<kind>.goal.<phase>` …) */
   words(s: S): {goal: string; hint: string}
+  /** what the friend in it says about what he just did (a line over his head), or null */
+  say?(s: S): {key: string; who: string} | null
   /** 0..1 of the one goal (the HUD's bar) */
   meter(s: S): number
   /** the aim plane a touch is projected on (null: the touch is read on the glass only) */

@@ -4,7 +4,7 @@ import {rumbleDraft,rumbleLock} from '@/app/clubs/[slug]/[gate]/gate-actions'
 import type {DraftView} from '@/lib/clubs/rumble-draft'
 import type {DraftAction,Group} from '@/lib/draft-core/types'
 
-export type DraftParams={slug:string;version:string;mode:'five'|'xi';seed:number;formation?:string;rival?:string;vs?:string;duel?:string}
+export type DraftParams={slug:string;version:string;mode:'five'|'xi';seed:number;formation?:string;rival?:string;vs?:string;duel?:string;year?:number}
 /** the places in the order the shape lists them; the machine always has the next free one on the table */
 export type SlotOrder=readonly {id:string;group:Group}[]
 /** the group of the first place still empty that can be opened, else any group that can */

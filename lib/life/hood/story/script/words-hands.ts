@@ -18,7 +18,7 @@ export const HANDS_WORDS: Record<string, string> = {
   ...STAGE_WORDS,
   // the shell
   'story.act.shell.kicker': 'Your hands', 'story.act.shell.watch': 'Watch', 'story.act.shell.play': 'Play', 'story.act.shell.go': 'Go',
-  'story.act.shell.retry': 'Retry', 'story.act.shell.secs': '{n} seconds left', 'story.act.shell.count': '{n} of {of}',
+  'story.act.shell.retry': 'Retry', 'story.act.shell.balls': '{n} balls left', 'story.act.shell.secs': '{n} seconds left', 'story.act.shell.count': '{n} of {of}',
   'story.act.shell.progress': '{n}% there', 'story.act.shell.streak': '×{n}', 'story.act.shell.stars': '{n} of 3 stars',
   'story.act.verdict.clean': 'Not a thing wrong.', 'story.act.verdict.scrappy': 'Done, not pretty. Beat it?', 'story.act.verdict.missed': 'Not this time. One more go?',
   'story.act.story.clean': 'The story keeps it the way you did it.', 'story.act.story.scrappy': 'It happened. The story remembers it rough at the edges.', 'story.act.story.missed': 'It slipped. The story goes on without it.',

@@ -99,6 +99,7 @@ export const SPREAD: Readonly<Record<string, ActId>> = {
   'lead-the-way/the-pitch': 'first-touch',
   'liaison-explain/the-notice': 'kit-detective',
   'local-aek/small-pen': 'coin-count',
+  'local-hpt/shoulders': 'find-my-people',
   'local-oly/tally': 'terrace-echo',
   'local-pao/align': 'one-exposure',
   'local-pao/phone': 'platform-run',

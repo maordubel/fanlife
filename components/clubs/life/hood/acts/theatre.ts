@@ -11,8 +11,8 @@ const cream=L.paper,dark=L.ink
 export function theatre(canvas:HTMLCanvasElement,s:Round,club:string,team:string,athens:boolean,still:boolean,child:boolean){
  const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'low-power'})
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(42,1,.08,85)
- const {id}=s, pitch=id==='cup'||id==='ball', stand=pitch||['drum','ties','quiz'].includes(id)
- const road=['bus','alley','march','convoy'].includes(id), bike=id==='convoy', drawing=art(id)||id==='ties'
+ const {id}=s, pitch=id==='ball', stand=pitch||['drum','ties','quiz'].includes(id)
+ const road=['alley','march','convoy'].includes(id), bike=id==='convoy', drawing=art(id)||id==='ties'
  const desk=!stand&&!road&&!drawing&&id!=='care'
  const sky=stand?L.dusk:L.morning
  scene.background=new T.Color(sky);scene.fog=new T.FogExp2(sky,stand?.028:.038)
@@ -57,7 +57,7 @@ export function theatre(canvas:HTMLCanvasElement,s:Round,club:string,team:string
  }
  const hero=person(drawing?-2.68:desk?-1.27:pitch?-.62:id==='care'?-.66:0,desk?1.1:drawing?.6:1.55,drawing||desk||id==='care'?2.15:Math.PI,true)
  const mate=person(drawing?2.67:desk?.37:0,pitch?-6:desk?-.5:drawing?.5:-2,drawing?-1.2:0)
- if(bike||id==='care'||id==='drum'||id==='march'||id==='bus')mate.visible=false
+ if(bike||id==='care'||id==='drum'||id==='march')mate.visible=false
  const prepared=new Map<string,T.Group>()
  function prop(key:keyof typeof models,x:number,y:number,z:number,turn=0){
    if(!prepared.has(key)){
@@ -195,14 +195,6 @@ export function theatre(canvas:HTMLCanvasElement,s:Round,club:string,team:string
    if(id==='print'){block(L.copier,-.84,1.18,.45,1.14,.6,.74);block(dark,-.84,1.52,.45,1.05,.05,.69)}
    if(id==='kiosk')for(let a=0;a<5;a++)mesh(keep(new T.CylinderGeometry(.07,.07,.29,14)),mat(a%2?team:L.tin),a*.18+.32,1.02,.58)
  }
- if(id==='bus'){
-   block(team,0,1.44,-6,3.8,2.88,1.95)
-   block(dark,0,1.86,-4.99,3.48,1.34,.04)
-   sign('Away days',0,2.55,-4.94,2)
-   for(const x of [-1.4,1.4])block(cream,x,.58,-4.96,.5,.21,.03)
- }
- const barrier=id==='bus'?box(team,0,.37,-1,1.16,.73,.63):null
- if(barrier)mesh(cube,mat(cream),0,0,.51,1,.16,.03,barrier)
  if(id==='alley'){
    for(const x of [-1.55,1.55])block(L.crate,x,.52,-1.7,1.4,1.04,2)
    mate.rotation.y=Math.PI/2
@@ -277,36 +269,27 @@ export function theatre(canvas:HTMLCanvasElement,s:Round,club:string,team:string
      Math.max(drawing?6.6:desk?4.65:pitch?7.1:road?6.95:6.25,drawing?6.7/camera.aspect:desk?5.6/camera.aspect+1.1:pitch?10/camera.aspect-6:4.1/camera.aspect)+intro*(road?2:desk?-.9:.65))
    camera.lookAt(0,drawing?1.48:dog?.65:desk?1.25:1.12,pitch?-1:road?-.5:0)
    if(gate){
-     const length=id==='march'||id==='bus'?6:bike?5:4
+     const length=id==='march'?6:bike?5:4
      gate.position.z=-7.65+Math.min(s.n/length,1)*6.45
      for(const o of scene.children)if(o.name==='lane')o.position.z=Number(o.userData.z)+(still?0:t*(bike?3.8:1.56)%5.2)
    }
    if(scooter){hero.position.x=scooter.position.x=(s.lane-1)*1.15}
    if(dog)dog.rotation.y=-2.27+(still?0:.18*Math.sin(t*3))
-   const defending=id==='cup'&&(s.time<s.lock?s.defending:s.balls%2===1)
    if(ball){
-     const keeper=defending?hero:mate,shooter=defending?mate:hero
+     const keeper=mate,shooter=hero
      shooter.position.set(-.62,0,1.55);shooter.rotation.set(0,Math.PI,0)
      keeper.position.set(0,0,-6);keeper.rotation.set(0,0,0)
-     const throwing=id==='ball',moving=flight<1,x=(s.shot-1)*2.82
+     const moving=flight<1,x=(s.shot-1)*2.82
      const f=moving?flight:0
-     ball.position.set(x*f,throwing?1.48+Math.sin(f*Math.PI)*1.76-.46*f:.16+Math.sin(f*Math.PI)*1.35,1-7*f)
-     if(throwing){
-       keeper.position.x=((moving?s.dive:order(s))-1)*2.82
-       if(!moving)ball.position.x=-.48
-     }else{
-       keeper.position.x=(s.dive-1)*2.82*f
-       keeper.rotation.z=-(s.dive-1)*Math.sin(f*Math.PI)*.82
-     }
+     ball.position.set(x*f,1.48+Math.sin(f*Math.PI)*1.76-.46*f,1-7*f)
+     keeper.position.x=((moving?s.dive:order(s))-1)*2.82
+     if(!moving)ball.position.x=-.48
    }
-   if(barrier)barrier.position.x=(order(s)-1)*1.32
    if(id==='alley')mate.position.x=wave(s)*3.6-2.25
    for(const a of scene.children)if(a.name==='supporters'&&!still)a.position.y=.045*Math.sin(t*5+a.id)
    packs.forEach((v,j)=>{v.visible=id==='bags'?j<=s.n:id==='trade'?j<s.cash:j>=s.n})
-   if(id==='bus'&&!still&&s.lane===1)hero.position.y=.54*Math.sin(Math.PI*clamp((s.lock-s.time)/.38))
-   if(id==='bus')hero.position.x=clamp(s.lock-s.time,0,.38)*3*(s.lane-1)
-   actors.forEach((a,i)=>pose(a,{sit:bike,speed:road&&!bike?(id==='bus'?3:1.3):0,
-     crouch:dog?.8:0,gesture:id==='ball'&&i===0?'lift':id==='cup'&&i===(defending?1:0)&&flight<1?'kick':desk?'give':id==='march'?'lift':id==='drum'?'play':null,
+   actors.forEach((a,i)=>pose(a,{sit:bike,speed:road&&!bike?1.3:0,
+     crouch:dog?.8:0,gesture:id==='ball'&&i===0?'lift':desk?'give':id==='march'?'lift':id==='drum'?'play':null,
      mood:s.combo?'smile':'neutral',celebrate:s.done==='Won'},still?0:t,.033))
    for(const {m,o} of shadows){m.visible=o.visible;m.position.set(o.position.x+.06,.028,o.position.z-.08)}
    if(drum&&!still)drum.rotation.x=.59+wave(s)*.14

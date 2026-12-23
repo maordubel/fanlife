@@ -11,8 +11,10 @@ export type Sheet = {day:string; name:string; q:SlipQuestion}
 export type Role='GK'|'DF'|'MF'|'FW'
 export type Man={id:string;name:string;from:number;roles:Role[];mystery:boolean}
 export type Ballot={id:string;prompt:string}
-export type Shelf = {men:Man[];polls:Ballot[];legends:boolean;rumble:boolean;shirts:boolean;lineups:Sheet[]; club:string; version:string; clips:Clip[]; kits:boolean; quiz:boolean}
+export type Shelf = {men:Man[];polls:Ballot[];legends:boolean;rumble:boolean;/** the first year the café's table can be dealt from men who had arrived */rumbleFrom?:number|null;shirts:boolean;lineups:Sheet[]; club:string; version:string; clips:Clip[]; kits:boolean; quiz:boolean}
 export type Round = {kind:'legends';men:Man[]}|{kind:'cow';men:Man[];target:Man}|{kind:'vote';men:Man[];poll:Ballot}|{kind:'shirt';shirt:KitThing;q:SlipQuestion}|{kind:'rumble'}|{kind:'xi'; sheet:Sheet}|{kind:'goal'; clip:Clip}|{kind:'pairs'; shirts:KitThing[]}|{kind:'quiz'; q:SlipQuestion}
+/** the café's table is his from the year a whole one can be dealt without a man from the future */
+export const tableOpen=(shelf:Pick<Shelf,'rumble'|'rumbleFrom'>|null|undefined,year:number|null):boolean=>!!shelf?.rumble&&(year==null||shelf.rumbleFrom===undefined||(shelf.rumbleFrom!==null&&year>=shelf.rumbleFrom))
 export const validPick=(zone:unknown,finish:unknown)=>typeof zone==='string'&&isZone(zone)&&(finish==='shot'||finish==='header')
 export function dayOK(day:string|null):day is string {
   return !!day && /^\d{4}-\d\d-\d\d$/.test(day) && Number.isFinite(Date.parse(day)) && new Date(day).toISOString().slice(0,10)===day
@@ -63,7 +65,7 @@ export const chapterKind=(id:string)=>(Object.keys(chapters) as Kind[]).find(k=>
 export function rounds(things:HoodThings|undefined,club:string,year:number|null,mission:string,night:string|null,seed:string,age=0):Round[]{
   const shelf=things?.shelf
   if(!things||!shelf||club!==shelf.club)return []
-  if(!Number.isInteger(year)||year==null)return mission==='cupboard'&&shelf.rumble?[{kind:'rumble'}]:[]
+  if(!Number.isInteger(year)||year==null)return mission==='cupboard'&&tableOpen(shelf,null)?[{kind:'rumble'}]:[]
   const cupboard=mission==='cupboard', bound=dayOK(night)?night:null
   const limit=bound&&Number(bound.slice(0,4))<=year?bound:(year-1)+'-12-31'
   const safeYear=Math.min(year-1,Number(limit.slice(0,4))-(limit.endsWith('12-31')?0:1))
@@ -107,7 +109,7 @@ export function rounds(things:HoodThings|undefined,club:string,year:number|null,
     if(similar&&third)out.push({kind:'cow',men:shuffle([target,similar,third]),target})
   }
   if(shelf.legends&&age>=54&&fillTeam(men))out.push({kind:'legends',men})
-  if(shelf.rumble&&(cupboard||preferred==='rumble'))out.push({kind:'rumble'})
+  if(tableOpen(shelf,year)&&(cupboard||preferred==='rumble'))out.push({kind:'rumble'})
   if(cupboard)return out
   // Prefer an actual moment from that night over a loose association, except for the closing XI.
   const order:Kind[]=preferred==='legends'?['legends','vote']:exact.length?['goal']:preferred?[preferred]:[]

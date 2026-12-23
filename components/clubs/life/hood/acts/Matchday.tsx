@@ -1,12 +1,13 @@
 'use client'
 import {useEffect,useRef,useState,type PointerEvent} from 'react'
 import {stroke,type Point} from './crewGame'
-import {round,reels,dab,art,play,view,drawing,tick,margin,target,timed,wave,type Id,type Question} from './crewRounds'
+import {round,reelWords,dab,art,play,view,drawing,tick,margin,target,timed,wave,type Id,type Question} from './crewRounds'
 import {theatre} from './theatre'
 import {closeUp,direct} from './closeUp'
 import {matchdayTheme} from './matchdayTheme'
 import March from './March'
 import Stand from './Stand'
+import {hoodWord as w} from '@/lib/life/hood/words'
 import css from './Matchday.module.css'
 
 type Props={id:Id;club:string;colour:string;city?:string;name:string;still:boolean;child:boolean;mask:number;print?:string;question?:Question;boost:boolean;cue:(v:string)=>void;close:()=>void;win:(v?:{mask:number;print:string})=>void}
@@ -72,10 +73,9 @@ function RoundView(p:Props){
  function action(b:number){
    const s=live.current
    if(mode<0||paused||s.done||s.time<s.lock)return
-   if(id==='bus')s.lane=b
    const hit=play(s,b)
    if(s.done==='Won')p.win(art(id)?drawing(s):undefined)
-   if(hit!==undefined)p.cue(id==='cup'?'kick':!hit?'miss':id==='convoy'?'crew-horn':id==='march'?'clap':
+   if(hit!==undefined)p.cue(!hit?'miss':id==='convoy'?'crew-horn':id==='march'?'clap':
      id==='drum'?['crew-drum','clap','swell'][b]!:id==='bags'||id==='print'?'page':id==='kiosk'||id==='stall'?'coin':'sticker')
    refresh(v=>v+1)
  }
@@ -112,7 +112,7 @@ function RoundView(p:Props){
    if(!d||e.shiftKey)dab(s,{x:(s.cursor%40+.5)/40,y:(Math.floor(s.cursor/40)+.5)/20})
    s.revision++
  }
- const s=live.current,[title,hook,after]=reels[id]
+ const s=live.current,[title,hook,after]=reelWords(id)
  const ended=s.done&&s.time>=s.lock
  const locked=s.time<s.lock
  const [prompt,buttons]=s.done?['Full time',[]] as const:view(s)
@@ -129,11 +129,11 @@ function RoundView(p:Props){
        <i style={{left:100*wave(s)+'%'}}/></div>}
      <div className={css.line} role="status">{mode<0&&p.name&&<b>{p.name} · </b>}{banner}</div>
      {ended&&id==='quiz'&&<div>{question?.explain}</div>}
-     {!ended&&mode>=0&&<small>{hands?(s.time<s.until?s.feedback: id==='drum'?'Centre · Rim · Swipe up':id==='care'?'Move slowly and let Max come close':'Swipe on the workbench'):locked?'…':s.time<s.until?s.feedback:art(id)?s.cursor>=0?'Arrows • Space to paint':'Drag on the surface':timed(id)?'Act inside the bright zone':id==='cup'?'Three kicks each • then sudden death':'Pick your move'} {s.combo>1?' x'+s.combo:''}</small>}
+     {!ended&&mode>=0&&<small>{hands?(s.time<s.until?s.feedback: id==='drum'?'Centre · Rim · Swipe up':id==='care'?'Move slowly and let Max come close':'Swipe on the workbench'):locked?'…':s.time<s.until?s.feedback:art(id)?s.cursor>=0?'Arrows • Space to paint':'Drag on the surface':timed(id)?'Act inside the bright zone':'Pick your move'} {s.combo>1?' x'+s.combo:''}</small>}
      <div className={css.inputs}>
-       {error?<button className="min-h-tap" type="button" onClick={p.close}>Return</button>:mode<0?['Easy','Normal','Hard'].map((l,i)=><button className="min-h-tap" type="button" key={l} onClick={()=>start(i)}>{l}</button>):ended||paused?
-       <><button className="min-h-tap" type="button" onClick={()=>paused?pause(false):start(mode)}>{paused?'Resume':'Replay'}</button>
-       <button className="min-h-tap" type="button" onClick={p.close}>Back to story</button></>:hands?null:buttons.map((l,i)=><button className="min-h-tap" type="button" disabled={locked} key={i} onClick={()=>action(i)}>{l}</button>)}
+       {error?<button className="min-h-tap" type="button" onClick={p.close}>{w('hood.crew.back')}</button>:mode<0?(['easy','normal','hard'] as const).map((l,i)=><button className="min-h-tap" type="button" key={l} onClick={()=>start(i)}>{w('hood.crew.level.'+l)}</button>):ended||paused?
+       <><button className="min-h-tap" type="button" onClick={()=>paused?pause(false):start(mode)}>{w(paused?'hood.crew.resume':'hood.crew.replay')}</button>
+       <button className="min-h-tap" type="button" onClick={p.close}>{w('hood.crew.back')}</button></>:hands?null:buttons.map((l,i)=><button className="min-h-tap" type="button" disabled={locked} key={i} onClick={()=>action(i)}>{l}</button>)}
      </div>
    </footer>
  </section>
