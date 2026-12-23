@@ -2,7 +2,7 @@ import Link from 'next/link'
 import {CORE_CLUB_IDS} from '@/lib/clubs/resolver'
 import {REGISTRY} from '@/lib/master/registry'
 import {listReports} from '@/lib/life/admin/reports'
-import {CITY_PILOTS, cityFacts} from '@/lib/life/admin/city'
+import {ATHENS_FILES, CITY_PILOTS, cityFacts} from '@/lib/life/admin/city'
 import {SECRET_CATALOGUE, codeOf, siteKind, siteOpen} from '@/lib/life/hood/district/secrets'
 import {hoodWord} from '@/lib/life/hood/words'
 import {BASKETBALL_CLUBS} from '@/lib/life/hood/story/drama/worker'
@@ -23,7 +23,7 @@ const REPO = 'https://github.com/maordubel/fanlife'
 export async function LifeDesk({view: v, q}: {view: string | null; q: {club?: string; q?: string; kind?: string}}) {
   const view: LifeView = (LIFE_VIEWS as readonly string[]).includes(v ?? '') ? v as LifeView : 'overview'
   const clubs = REGISTRY.filter(c => CORE_CLUB_IDS.includes(c.id))
-  const [reports, facts] = await Promise.all([listReports().catch(() => []), Promise.all(CITY_PILOTS.map(cityFacts))])
+  const [reports, facts] = await Promise.all([listReports().catch(() => []), Promise.all([...CITY_PILOTS, ...ATHENS_FILES].map(cityFacts))])
   const open = reports.filter(r => r.status === 'open').length
   const sha = process.env.APP_SHA ?? null
   return <div className="desk-content">
@@ -52,7 +52,7 @@ export async function LifeDesk({view: v, q}: {view: string | null; q: {club?: st
 
     {view === 'city' && <section className={css.panel}><h2 className={css.h2}>City maps</h2>
       <div className="desk-table-wrap"><table className="desk-table"><thead><tr><th>District</th><th>Streets</th><th>Buildings</th><th>Height estimated</th><th>Lights</th><th>Places</th><th>Bus stops</th><th>Data</th></tr></thead>
-        <tbody>{facts.map((f, i) => f ? <tr key={f.club}><td>{f.name}</td><td>{f.streets}</td><td>{f.buildings}</td><td>{f.buildings ? Math.round(f.estimated / f.buildings * 100) : 0}%</td><td>{f.signals}</td><td>{f.rooms}</td><td>{f.stops}</td><td>{f.fetched ?? '—'} · {f.licence ?? '—'}</td></tr> : <tr key={i}><td colSpan={8}>{CITY_PILOTS[i]}: no district file</td></tr>)}</tbody></table></div>
+        <tbody>{facts.map((f, i) => f ? <tr key={f.club}><td>{f.name}</td><td>{f.streets}</td><td>{f.buildings}</td><td>{f.buildings ? Math.round(f.estimated / f.buildings * 100) : 0}%</td><td>{f.signals}</td><td>{f.rooms}</td><td>{f.stops}</td><td>{f.fetched ?? '—'} · {f.licence ?? '—'}</td></tr> : <tr key={i}><td colSpan={8}>{[...CITY_PILOTS, ...ATHENS_FILES][i]}: no district file</td></tr>)}</tbody></table></div>
       <p className="desk-fine">Bench: every change to the city runs <code>npm run life:city-bench</code> on its branch. <a href={`${REPO}/actions/workflows/life-city-bench.yml`}>Runs</a> · shots on branches <code>life-city-bench/&lt;branch&gt;</code>.</p>
       <p className="desk-fine">Other clubs: {clubs.filter(c => !(CITY_PILOTS as readonly string[]).includes(c.id)).map(c => c.name).join(', ')} wait for the method to be final (rule life-city-method).</p>
     </section>}
