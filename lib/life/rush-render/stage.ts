@@ -2070,7 +2070,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
         c = {...c, x: A.x, y: Math.min(hmF.y + hmF.ceiling - 0.2, close ? Math.min(c.y, ly + 0.15) : c.y), z: A.z, lx: H.x + (l.x - H.x) * 0.04, ly, lz: H.z + (l.z - H.z) * 0.04} }
       if (film.cut) { camPos.set(c.x, c.y, c.z); camLook.set(c.lx, c.ly, c.lz); cam.fov = c.fov; troupe?.cut() }
       else { camPos.lerp(tmp.set(c.x, c.y, c.z), Math.min(1, dt * 6)); camLook.lerp(tmp3.set(c.lx, c.ly, c.lz), Math.min(1, dt * 6)); cam.fov += (c.fov - cam.fov) * Math.min(1, dt * 5) }
-      cam.position.copy(camPos); offHome(cam.position, sim); cam.lookAt(camLook)
+      cam.position.copy(camPos); offHome(cam.position, sim, film.cut ? Infinity : dt); cam.lookAt(camLook)
       // a single piece of his furniture between the lens and him is put away for the shot (as the chase does below)
       for (const o of seeThrough) o.visible = true
       seeThrough.length = 0
@@ -2732,7 +2732,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     return (async () => {
       await new Promise<void>(r => setTimeout(r, 250)) // the film's card is given back a moment after its picture closes
       let n = 0
-      for (const t of streetPictures()) { if (run !== restRun) return; if (upload(t) && ++n % 6 === 0) await nextFrame() }
+      // (again until nothing is new: the houses' own pictures may arrive while these go up)
+      for (let more = true; more;) { more = false; for (const t of streetPictures()) { if (run !== restRun) return; if (upload(t)) { more = true; if (++n % 6 === 0) await nextFrame() } } }
       if (run === restRun) { applyScale(); resting = false } // the canvas is cleared last, and drawn again at once
     })()
   }

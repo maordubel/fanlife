@@ -27,4 +27,8 @@ describe('LIFE · the lens beside his own front', () => {
     const L = createHomeLens(H)
     for (const him of [{x: -9, z: 0}, {x: 6, z: 0}]) { const p = {x: him.x - 2.8, y: 2, z: 0}; L.keep(p, him, 1 / 60, true); expect(p.x).toBe(him.x - 2.8) }
   })
+  it('a film cut to his front is outside the plaster at once, though he was indoors a moment ago', () => {
+    const L = createHomeLens(H); L.keep({x: -12, y: 2, z: 0}, {x: -9.5, z: 0}, 1 / 60, false)
+    const p = {x: -9.8, y: 2, z: 3}; L.keep(p, {x: -7, z: 0}, Infinity, false); expect(p.x).toBeGreaterThan(H.wallX + 0.8)
+  })
 })
