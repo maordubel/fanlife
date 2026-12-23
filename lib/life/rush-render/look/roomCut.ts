@@ -5,13 +5,15 @@ export type CutRoom = (inside:boolean, instant?:boolean, eye?:Point, player?:Poi
 
 /** Keep the enclosing walls. Lower only the planes between the camera and the player.
  * The old survey API, without a camera, still asks for the whole shell to sink. */
-export function roomCut(front:THREE.InstancedMesh, roof:THREE.Object3D[], floor:number, low:number):CutRoom {
+export function roomCut(front:THREE.InstancedMesh, roof:THREE.Object3D[], floor:number, low:number, axes?:readonly ('x'|'z'|undefined)[]):CutRoom {
   const mat=new THREE.Matrix4(), pos=new THREE.Vector3(), scale=new THREE.Vector3()
-  const panels=Array.from({length:front.count},(_,i)=>{
+  const panels=Array.from({length:front.count},(_,_i)=>{const i=_i
     front.getMatrixAt(i,mat)
     const p=new THREE.Vector3(), q=new THREE.Quaternion(), s=new THREE.Vector3()
     mat.decompose(p,q,s)
-    const axis=s.x<s.z?'x':'z'
+    // (a narrow post of a wide wall is deeper than it is wide: it says itself which wall it goes with, or it stays
+    //  standing alone beside the lens: seen in every room by the door, 23.12.2026)
+    const axis=axes?.[_i]??(s.x<s.z?'x':'z')
     return {p,q,s,axis:axis as 'x'|'z',k:0}
   })
   let last=0, active=false

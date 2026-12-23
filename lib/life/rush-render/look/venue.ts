@@ -59,7 +59,7 @@ export function dressVenue(c: VenueCtx): VenueDress {
   const y = p.y, T = 0.16, top = y + p.ceiling, H = top + 1.4, d = p.dir, L = p.lot, fz = p.frontZ
   const zr = (a: number, b: number) => ({z0: Math.min(a, b), z1: Math.max(a, b)})
 
-  type Bx = {m: THREE.Matrix4; c: THREE.Color; gone?: boolean}
+  type Bx = {m: THREE.Matrix4; c: THREE.Color; gone?: boolean; axis?: 'x' | 'z'}
   const boxes: Bx[] = [], ceil: Bx[] = [], front: Bx[] = [], q = new THREE.Quaternion(), upV = new THREE.Vector3(0, 1, 0)
   let into = boxes
   const bx = (hex: string, r: Rect, y0: number, y1: number, yaw = 0) => { into.push({m: new THREE.Matrix4().compose(new THREE.Vector3((r.x0 + r.x1) / 2, (y0 + y1) / 2, (r.z0 + r.z1) / 2), q.clone().setFromAxisAngle(upV, yaw), new THREE.Vector3(Math.max(0.01, r.x1 - r.x0), Math.max(0.01, y1 - y0), Math.max(0.01, r.z1 - r.z0))), c: new THREE.Color(hex)}) }
@@ -67,7 +67,7 @@ export function dressVenue(c: VenueCtx): VenueDress {
   const box = keep(new THREE.BoxGeometry(1, 1, 1))
 
   /* the floors, room by room: grass with lines on the pitch, stone in the square, the place's own floor indoors */
-  const grass = keep(c.floor('concrete', std('#4f7a3c', {roughness: 0.95}))), stone = keep(c.floor('concrete', std('#a49e92', {roughness: 0.9}))), inner = keep(c.floor(lk.kind, surfaceMaterial(std, lk.kind === 'boards' ? 'parquet' : 'tile-square', lk.floor, {lite: c.lite, repeat: [6, 6], scale: 0.5})))
+  const grass = keep(c.floor('concrete', std('#4f7a3c', {roughness: 0.95}))), stone = keep(c.floor('concrete', std('#a49e92', {roughness: 0.9}))), inner = keep(c.floor(lk.kind, surfaceMaterial(std, lk.kind === 'boards' ? 'parquet' : 'tile-square', lk.floor, {lite: c.lite, repeat: [12, 12], scale: 0.5})))
   for (const r of p.rooms) { const m = new THREE.Mesh(box, r.open ? (p.id === 'park' ? stone : grass) : inner); m.scale.set(r.x1 - r.x0, y, r.z1 - r.z0); m.position.set((r.x0 + r.x1) / 2, y / 2, (r.z0 + r.z1) / 2); m.receiveShadow = true; scene.add(m) }
   const doorstep = new THREE.Mesh(box, stone); doorstep.scale.set(p.door.w + 0.6, y, 1.2); doorstep.position.set(p.door.x, y / 2, fz - d * 0.4); scene.add(doorstep)
 
@@ -94,12 +94,13 @@ export function dressVenue(c: VenueCtx): VenueDress {
     into = ceil; bx('#f1ede4', {x0: r.x0, x1: r.x1, z0: r.z0, z1: r.z1}, top, top + 0.08)
     bx('#4a4f58', {x0: r.x0 - 0.3, x1: r.x1 + 0.3, ...zr(near - d * 0.3, far + d * 0.3)}, H, H + 0.2); into = boxes
     if (first) {
-      into = front
+      into = front; const from = front.length
       for (const [a, b] of [[r.x0 - T, p.door.x - p.door.w / 2], [p.door.x + p.door.w / 2, r.x1 + T]] as const) { bx(lk.wall, {x0: a, x1: b, ...zr(near, near - d * T)}, y, y + 0.9); bx(lk.wall, {x0: a, x1: b, ...zr(near, near - d * T)}, y + 2.4, H) }
       bx(lk.wall, {x0: p.door.x - p.door.w / 2, x1: p.door.x + p.door.w / 2, ...zr(near, near - d * T)}, y + 2.35, H)
       for (const sd of [-1, 1]) bx(lk.trim, {x0: p.door.x + sd * p.door.w / 2 - 0.05, x1: p.door.x + sd * p.door.w / 2 + 0.05, ...zr(near + d * 0.02, near - d * (T + 0.02))}, y, y + 2.4)
       // the windows either side of the door: posts, a sill, the glass behind
       for (const [a, b] of [[r.x0 - T, p.door.x - p.door.w / 2], [p.door.x + p.door.w / 2, r.x1 + T]] as const) { bx(lk.trim, {x0: a, x1: b, ...zr(near - d * T, near - d * (T + 0.1))}, y + 0.86, y + 0.94); for (let x = a + 1.1; x < b - 0.4; x += 1.1) bx(lk.trim, {x0: x - 0.03, x1: x + 0.03, ...zr(near, near - d * T)}, y + 0.9, y + 2.4) }
+      for (const b of front.slice(from)) b.axis = 'z'
       into = boxes
     }
   })
@@ -119,7 +120,7 @@ export function dressVenue(c: VenueCtx): VenueDress {
     placeProp(scene, id, {shadow: !c.lite, ...o, shown: () => { for (const b of drawn) b.gone = true; packed?.(boxes) }}, keep) }
   const office = p.id === 'office' || p.id === 'ticket' || p.id === 'media' || p.id === 'business' || p.id === 'station'
   /* every prop of the bible where the plan stood it */
-  const balls: THREE.Vector3[] = [], hung: THREE.Object3D[] = []
+  const balls: THREE.Vector3[] = [], hung: THREE.Object3D[] = [], onWall: {g: THREE.Object3D; axis: 'x' | 'z'; at: number}[] = []
   const prop = (t: VenueThing) => {
     // what the bible calls it ('radio', 'kit basket'): the spot of the same id carries the word, the thing only its number
     const cx = (t.x0 + t.x1) / 2, cz = (t.z0 + t.z1) / 2, w = t.x1 - t.x0, dd = t.z1 - t.z0, o = (p.spots.find(sp => sp.id === t.id)?.object ?? t.id).toLowerCase()
@@ -274,6 +275,11 @@ export function dressVenue(c: VenueCtx): VenueDress {
     }
   }
   for (const t of p.things) prop(t)
+  /* what the room is lived in with (places/venueDress.ts) */
+  for (const q of p.dress) {
+    const g = placeProp(scene, q.prop as PropId, {x: q.x, y: y + (q.y ?? 0), z: q.z, face: q.face, turn: q.turn, w: q.w, d: q.d, h: q.h, tint: q.tint, tintK: q.tintK, shadow: !c.lite && !q.hung && !q.y}, keep)
+    if (q.wall) onWall.push({g, ...q.wall}); else if (q.hung) hung.push(g)
+  }
 
   // A full-width joinery wall. The service shelf joins the two loose trays at the box office.
   if(p.id==='cafe'||p.id==='ticket'){
@@ -335,7 +341,7 @@ export function dressVenue(c: VenueCtx): VenueDress {
     const back = d > 0 ? r.z1 : r.z0, e = 0.012, dado = '#' + new THREE.Color(lk.wall).multiplyScalar(0.86).getHexString(), skirt = '#' + new THREE.Color(lk.trim).lerp(new THREE.Color(lk.wall), 0.25).getHexString()
     const runs: Rect[] = [{x0: r.x0, x1: r.x0 + e, z0: r.z0, z1: r.z1}, {x0: r.x1 - e, x1: r.x1, z0: r.z0, z1: r.z1}, {x0: r.x0, x1: r.x1, ...zr(back, back - d * e)}]
     for (const q of runs) { bx(skirt, q, y, y + 0.1); bx(dado, {x0: q.x0 + (q.x0 === r.x0 ? 0.002 : -0.002), x1: q.x1 + (q.x1 === r.x1 ? -0.002 : 0.002), z0: q.z0, z1: q.z1}, y + 0.1, y + 1.1); bx(skirt, q, y + 1.1, y + 1.13) }
-    const mx = (r.x0 + r.x1) / 2, mz = (r.z0 + r.z1) / 2, rw = (r.x1 - r.x0) * 0.42, rd = (r.z1 - r.z0) * 0.36
+    const mx = (r.x0 + r.x1) / 2, mz = (r.z0 + r.z1) / 2, rw = (r.x1 - r.x0) * 0.36, rd = (r.z1 - r.z0) * 0.3
     // Floor work stays visible in the cutaway. These join the static instance batch.
     const inlay = (col:string,u:number,v:number,w:number,depth:number,layer=0,angle=0) =>
       at(col,mx+u,mz+v*d,w,depth,y+.001+layer*.003,y+.012+layer*.003,angle)
@@ -376,13 +382,12 @@ export function dressVenue(c: VenueCtx): VenueDress {
         }
       }
     }
-    if (/cafe|office|adult_home|flat_|media|business/.test(p.id)) { const px = r.x1 - 0.45, pz = d > 0 ? r.z1 - 0.45 : r.z0 + 0.45
+    if (/office|media|business/.test(p.id)) { const px = r.x1 - 0.45, pz = d > 0 ? r.z1 - 0.45 : r.z0 + 0.45
       if (!p.things.some(t => px > t.x0 - 0.3 && px < t.x1 + 0.3 && pz > t.z0 - 0.3 && pz < t.z1 + 0.3)) {
-        const pot = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.17, 0.13, 0.32, 12)), keep(std('#9c5a3c', {roughness: 0.85}))); pot.position.set(px, y + 0.16, pz); scene.add(pot)
-        const leaf = keep(std('#3f6b34', {roughness: 0.8, flatShading: true})), lg = keep(new THREE.SphereGeometry(0.2, 6, 4))
-        for (let k = 0; k < 6; k++) { const a = k * 2.4, o = new THREE.Mesh(lg, leaf); o.position.set(px + Math.cos(a) * 0.15, y + 0.6 + (k % 3) * 0.2, pz + Math.sin(a) * 0.15); o.scale.set(1, 0.45, 1.6); o.rotation.set(0.4, a, 0.3); scene.add(o) } } }
+        placeProp(scene, 'plant', {x: px, y, z: pz, h: 1.25, shadow: !c.lite}, keep) } }
+    if (!p.dress.some(q => /lamp|fluorescent|fan/.test(q.prop) && q.side === 'm' && q.x > r.x0 && q.x < r.x1 && q.z > r.z0 && q.z < r.z1)) {
     const lamp = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.16, 0.26, 0.2, 16, 1, true)), keep(std(lk.warm ? '#d9c7a6' : '#e6e8ea', {side: THREE.DoubleSide, emissive: new THREE.Color(lk.warm ? '#ffcf91' : '#e8f0f6'), emissiveIntensity: 0.5})))
-    lamp.position.set(mx, top - 0.55, mz); lamp.userData.role = 'cut'; scene.add(lamp); hung.push(lamp) }
+    lamp.position.set(mx, top - 0.55, mz); lamp.userData.role = 'cut'; scene.add(lamp); hung.push(lamp) } }
   if (balls.length) { const bm = keep(std('#efe8d8', {roughness: 0.8})), bg = keep(new THREE.IcosahedronGeometry(0.11, 1)); for (const b of balls) { const m = new THREE.Mesh(bg, bm); m.position.copy(b); scene.add(m) } }
   void second
 
@@ -391,7 +396,12 @@ export function dressVenue(c: VenueCtx): VenueDress {
   const mainM = pack(boxes)
   packed = list => { let i = 0; for (const b of list) { if (b.gone) continue; mainM.setMatrixAt(i, b.m); mainM.setColorAt(i, b.c); i++ } mainM.count = i; mainM.instanceMatrix.needsUpdate = true; if (mainM.instanceColor) mainM.instanceColor.needsUpdate = true }
   const ceilM = pack(ceil), frontM = pack(front); frontM.userData.role = 'cut'; ceilM.userData.role = 'cut'
-  const cut = roomCut(frontM,[ceilM,...hung],y,CUT_WALL)
+  const fall = roomCut(frontM,[ceilM,...hung],y,CUT_WALL,front.map(b=>b.axis))
+  // what hangs on a wall goes with it when the wall is lowered for the lens
+  const cut: CutRoom = (inside, instant, eye, player) => {
+    fall(inside, instant, eye, player)
+    for (const h of onWall) h.g.visible = !inside || (!!eye && !!player && (eye[h.axis] - h.at) * Math.sign(player[h.axis] - h.at) >= 0.23)
+  }
   // lit by the stage's one interior light while he is inside (no light of its own)
   const lights: THREE.PointLight[] = []
   return {cut, lights}
