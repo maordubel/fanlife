@@ -2,16 +2,16 @@
 
 Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look here before making a model.** Code asks the same list through `lib/life/models/index.ts` (`findModels({tag, kind, year, town, club})`).
 
-328 models. 119 of them are named by no file of the game's code: the first place to look for something new.
+328 models. 118 of them are named by no file of the game's code: the first place to look for something new.
 
 ## People
 
 | model | words | years | where | triangles | phone KB | size w·h·d (m) | already used in |
 |---|---|---|---|---|---|---|---|
-| `assets/cast/boy` | boy | any | every club | 38632 | 1472 |  | chapter1986, flowArtSpec, strut +7 |
+| `assets/cast/boy` | boy | any | every club | 38632 | 1472 |  | chapter1986, flowArtSpec, strut +10 |
 | `assets/cast/father` | father | any | every club | 45488 | 2194 |  | HoodHost, characters, chapter2007founding +17 |
 | `assets/cast/father_heavy` | father, heavy | any | every club | 43704 | 2089 |  | cine, castWear, human +6 |
-| `assets/cast/girl` | girl | any | every club | 46776 | 1738 |  | human, kit, life +2 |
+| `assets/cast/girl` | girl | any | every club | 46776 | 1738 |  | human, kit, life +5 |
 | `assets/cast/grandfather` | grandfather | any | every club | 40454 | 2443 |  | flowArtSpec, cine, castWear +6 |
 | `assets/cast/grandmother` | grandmother | any | every club | 41026 | 2106 |  | human, kit, life |
 | `assets/cast/look-fan-man-00s` | fan, man, supporter, crowd, terrace | 2000–2009 | every club | 31904 | 1413 |  | looks, terracePeople |
@@ -56,8 +56,8 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `assets/cast/look-rival` | rival | any | every club | 35402 | 1649 |  | looks |
 | `assets/cast/look-wild` | wild | any | every club | 30703 | 1553 |  | looks |
 | `assets/cast/mother` | mother | any | every club | 51823 | 2018 |  | HoodHost, characters, flowArtSpec +11 |
-| `assets/cast/mother_heavy` | mother, heavy | any | every club | 43018 | 2024 |  | castWear, human, kit +1 |
-| `assets/cast/teen` | teen | any | every club | 37775 | 1503 |  | HoodHost, era, flowArtSpec +26 |
+| `assets/cast/mother_heavy` | mother, heavy | any | every club | 43018 | 2024 |  | castWear, human, kit +2 |
+| `assets/cast/teen` | teen | any | every club | 37775 | 1503 |  | HoodHost, era, flowArtSpec +29 |
 | `assets/jersey/12-arms` | shirt, jersey, kit, arms | any | every club | 8260 | 100 |  | **not named in code** |
 | `assets/jersey/12-crew` | shirt, jersey, kit, crew | any | every club | 48383 | 435 |  | **not named in code** |
 | `assets/jersey/12-crew-lite` | shirt, jersey, kit, crew, lite | any | every club | 13826 | 155 |  | **not named in code** |
@@ -180,7 +180,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `studio/street/set-build` | building work, alley, obstacle | any | every club | 13998 | 1064 | 3.86 · 0.69 · 2.19 | things |
 | `studio/street/set-cafe` | café, table, supporters, royal rumble | any | every club | 8843 | 661 | 0.67 · 0.86 · 1.82 | **not named in code** |
 | `studio/street/set-domino` | table, café, old men | any | every club | 17000 | 756 | 2.26 · 0.82 · 2.24 | **not named in code** |
-| `studio/street/set-garage` | garage, tyres, alley | any | every club | 12999 | 772 | 3.64 · 1.03 · 2.37 | **not named in code** |
+| `studio/street/set-garage` | garage, tyres, alley | any | every club | 12999 | 772 | 3.64 · 1.03 · 2.37 | district |
 | `studio/street/set-goal` | street football, school bags, ball, crate | any | every club | 7998 | 842 | 3.27 · 0.37 · 1.64 | **not named in code** |
 | `studio/street/set-home` | balcony, home, pavement | any | every club | 16000 | 887 | 2.49 · 1.35 · 0.85 | **not named in code** |
 | `studio/street/set-market` | market, stall, fruit, carry | any | every club | 18999 | 1025 | 3.1 · 2.4 · 2.58 | things |
@@ -349,14 +349,14 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `blender/ground/floodlight-head` | stadium, floodlight, lamp, terrace | any | every club | 654 | 49 | 1.04 · 1.06 · 1 | district |
 | `bloomfield/inside-seats` | stadium, stand, terrace, pitch, floodlight, matchday | any | hapoel-tel-aviv | 69326 | 1305 | 162.35 · 39.85 · 159.6 | bloomfieldAsset, bloomfieldOld |
 | `bloomfield/inside-terrace` | stadium, terrace, stand, pitch, floodlight, matchday, chant | any | hapoel-tel-aviv | 57328 | 1016 | 165.93 · 40.08 · 159.6 | bloomfieldAsset, bloomfieldOld |
-| `bloomfield/matchday` | stadium, flags, banner, matchday | any | hapoel-tel-aviv | 16322 | 234 | 132.96 · 16.86 · 132.09 | HoodHost, arrival, daylight +44 |
+| `bloomfield/matchday` | stadium, flags, banner, matchday | any | hapoel-tel-aviv | 16322 | 234 | 132.96 · 16.86 · 132.09 | HoodHost, arrival, daylight +46 |
 | `bloomfield/outside` | stadium, gate, matchday, approach | any | hapoel-tel-aviv | 38500 | 744 | 123.28 · 39.94 · 117.67 | hta-canon, chapter1996army, chapter2000double +17 |
 | `games/crowd-00s` | crowd, supporters, terrace, matchday, instanced | 1995–2014 | every club | 5117 | 115 | 0.7 · 2 · 0.43 | set |
 | `games/crowd-20s` | crowd, supporters, terrace, matchday, instanced | 2015– | every club | 5119 | 113 | 0.7 · 2 · 0.43 | set |
 | `games/crowd-80s` | crowd, supporters, terrace, matchday, instanced | –1994 | every club | 5119 | 118 | 0.72 · 2 · 0.43 | set |
 | `games/gate` | gate, turnstile, entrance, matchday, security, barrier, stadium wall | any | every club | 3970 | 114 | 36 · 19.22 · 30.87 | arena, set, bloomfieldOld |
 | `games/terrace` | terrace, stand, steps, concrete, crush barrier, floodlight, matchday, away end, pitch side | any | every club | 7808 | 196 | 60 · 21.62 · 34.97 | set, bloomfieldOld |
-| `ussishkin/arena` | hall, basketball, stand, matchday | any | hapoel-tel-aviv | 5034 | 145 | 42.08 · 11.64 · 41.15 | **not named in code** |
+| `ussishkin/arena` | hall, basketball, stand, matchday | any | hapoel-tel-aviv | 7648 | 236 | 43.7 · 11.53 · 45.94 | **not named in code** |
 
 ## The games
 
