@@ -76,7 +76,7 @@ const shots: Shot[] = [
     return {cam: {x: c.x, y: 0.86, z: c.z, lx: l.x, ly: 1.25, lz: l.z, fov: g.tall ? 58 : 46, near: 0.1},
       hero: actor(boy, f, {speed: 0.95, mood: 'surprised', look: pt(add(boy, g.u, 6), 2.2), handR: pt(hand, 0.72), grip: 0.7}), other: actor(dad, f, {speed: 0.95, mood: 'smile', handL: pt(hand, 0.8), grip: 0.7, look: pt(boy, EYE)})} }},
   // 2 WHAT HE SEES: a wall of backs, and the smoke over them in the light. No pitch: the first sight of it is his father's to give (10)
-  {dur: 2, lens: 'close', cue: 'crowd', roar: 0.15, open: true, air: {smoke: 1, shells: 1}, at: (k, g) => ({cam: lens(g, 0, mix(-0.06, 0.06, k), 0.92, 1.2, mix(-0.12, 0.1, k), mix(1.1, 1.42, ease(k)), g.tall ? 60 : 15),
+  {dur: 2, lens: 'close', cue: 'crowd', roar: 0.15, open: true, air: {smoke: 1, shells: 1}, at: (k, g) => ({cam: lens(g, 0, mix(-0.06, 0.06, k), 0.92, 1.2, mix(-0.12, 0.1, k), g.tall ? mix(1.1, 1.42, ease(k)) : mix(1.7, 1.96, ease(k)), g.tall ? 60 : 36),
     hero: actor(at(g, -0.75, 0), fwd(g), {mood: 'surprised'}), other: actor(at(g, -0.75, SIDE), fwd(g), {mood: 'smile'}),
     more: [{...actor(at(g, 0.72, -0.2), fwd(g), {mood: 'neutral', look: pt(at(g, 9, 1.5), 0.4)}), who: LOUD}, {...actor(at(g, 0.67, 0.23), fwd(g), {mood: 'neutral', look: pt(at(g, 9, -2), 0.4)}), who: OLD}]})},
   // 3 HIS FACE: up, and round, and the nose at work on a smell he does not know
