@@ -13,6 +13,8 @@ export type FilmRoad = {from: {x: number; z: number}; to: {x: number; z: number}
 export const ROAD_MIN = 16, ROAD_MAX = 34, ROAD_REACH = 26
 /** half the width two people running need */
 const HALF = 0.75
+/** what must be open behind the first step: the lens that waits behind them stands there, never in somebody's room */
+const BEHIND = 4.5
 
 export function filmRoad(level: Level, near: {x: number; z: number}, toward: {x: number; z: number}): FilmRoad | null {
   const d = level.hood?.city?.district, clear = (x: number, z: number) => openGround(level, x, z) && !(d && onRoad(d, x, z, 0))
@@ -25,6 +27,8 @@ export function filmRoad(level: Level, near: {x: number; z: number}, toward: {x:
       const h = a / 40 * Math.PI * 2, dx = Math.sin(h), dz = Math.cos(h), ahead = dx * gx + dz * gz
       // (toward the ground, or across at worst: he runs TO it)
       if (ahead < -0.1) continue
+      let back = 0; while (back < BEHIND && [-HALF, 0, HALF].every(w => openGround(level, x - dx * (back + 0.5) + dz * w, z - dz * (back + 0.5) - dx * w))) back += 0.5
+      if (back < BEHIND) continue
       let n = 0
       while (n < ROAD_MAX && clear(x + dx * (n + 1) - dz * HALF, z + dz * (n + 1) + dx * HALF) && clear(x + dx * (n + 1) + dz * HALF, z + dz * (n + 1) - dx * HALF)) n++
       const score = n + ahead * 4 - off * 0.2

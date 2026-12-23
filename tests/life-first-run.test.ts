@@ -19,6 +19,8 @@ const WORLDS = [1, -1].map(x => ({hero: {x: 0, z: 0}, who: {x: 0, z: 0}, toward:
 const starts = film.shots.reduce<number[]>((a, s) => [...a, a[a.length - 1]! + s.dur], [0])
 const frames = (w: (typeof WORLDS)[number]) => Array.from({length: Math.floor(len * 10)}, (_, i) => filmFrame('first-run', i / 10, w as never, -1))
 
+import {openGround} from '@/lib/life/rush/sim'
+
 describe('the opening film', () => {
   it('is cut to the music: every cut is on a beat of his own track, and the run starts on the drum', () => {
     const sc = filmScore('first-run')!
@@ -50,6 +52,10 @@ describe('the pavement it is filmed on', () => {
     const raw = JSON.parse(readFileSync(`public/life/city/${club}.json`, 'utf8')), level = cityLevel(hoodLevel({id: club, skin: {strings: {}}, cast: {}, born: 1978} as never, 7), raw, 7)
     const r = filmRoad(level, level.start, level.goal)!
     expect(r).toBeTruthy(); expect(Math.hypot(r.to.x - r.from.x, r.to.z - r.from.z)).toBeGreaterThanOrEqual(ROAD_MIN)
+    // the lens that waits behind their first step stands in the open, not in somebody's room
+    const l = Math.hypot(r.to.x - r.from.x, r.to.z - r.from.z), u = {x: (r.to.x - r.from.x) / l, z: (r.to.z - r.from.z) / l}
+    for (let b = 0; b <= 4; b += 0.5) expect(openGround(level, r.from.x - u.x * b, r.from.z - u.z * b), `${b} m behind`).toBe(true)
+    console.log(club, JSON.stringify(r))
   }, 120000)
 })
 
