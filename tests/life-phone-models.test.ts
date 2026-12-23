@@ -2,7 +2,7 @@ import {describe, expect, it} from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
 import {STUDIO} from '@/lib/life/rush-render/look/fleetCars'
-import {modelFile} from '@/lib/life/rush-render/look/field'
+import {loadModel, modelFile, setModelLoader} from '@/lib/life/rush-render/look/field'
 // @ts-expect-error a plain script, no types of its own
 import {imageSize} from '../scripts/life/studio/check-models.mjs'
 
@@ -22,6 +22,12 @@ describe('LIFE · a phone unpacks small pictures', () => {
       expect(m.sides.length, id).toBe(d.sides.length); expect(Math.max(...m.sides.flat()), id).toBeLessThanOrEqual(512)
       expect(m.g.accessors.map(a => a.count), id).toEqual(d.g.accessors.map(a => a.count)); expect(m.g.meshes, id).toEqual(d.g.meshes)
     }
+  })
+  it('the device says which file, never the caller: a phone asks for its own, a desk on the light picture for the desk\'s', async () => {
+    const g = globalThis as unknown as Record<string, unknown>, was = g.matchMedia, asked: unknown[] = []
+    try { for (const phone of [true, false]) { g.matchMedia = () => ({matches: phone}); setModelLoader(async (_p, ph) => { asked.push(ph); return null }); await loadModel('vehicles/beetle') } } finally { g.matchMedia = was; setModelLoader(null) }
+    expect(asked).toEqual([true, false])
+    for (const f of ['fleet.ts', 'things.ts']) expect(fs.readFileSync('lib/life/rush-render/look/' + f, 'utf8'), f).not.toMatch(/loadModel\([^)]*o\.lite/)
   })
   it('nothing in the street unpacks a picture for good: a browser cannot take a bitmap back', () => {
     const dir = path.resolve('lib/life/rush-render')

@@ -42,7 +42,7 @@ describe('how large a picture may be on a phone', () => {
     try {
       const whole = new WeakSet<object>(), sizes: number[][] = []
       for (let i = 0; i < 5; i++) {
-        const t = new THREE.Texture(new Img() as never), img = t.source.data; t.colorSpace = THREE.SRGBColorSpace
+        const t = new THREE.Texture(new Img() as never), img = t.source.data
         expect(sendCut(t, 512, whole, () => { const d = t.source.data as {width: number; height: number}; sizes.push([d.width, d.height]) })).toBe(true)
         expect(t.source.data).toBe(img)
       }
@@ -50,10 +50,10 @@ describe('how large a picture may be on a phone', () => {
       const t = new THREE.Texture(new Img() as never); whole.add(t.source); expect(sendCut(t, 512, whole, () => undefined)).toBe(false)
     } finally { g.HTMLImageElement = was[0]; g.document = was[1] }
   })
-  it('a colour keeps its size, a relief takes half of it, and a wall whose relief is the wall keeps it all', () => {
-    const t = new THREE.Texture(); expect(capFor(t, 512)).toBe(256); expect(capFor(t, 0)).toBe(0)
-    t.userData.whole = true; expect(capFor(t, 512)).toBe(512); t.userData = {}; t.colorSpace = THREE.SRGBColorSpace; expect(capFor(t, 512)).toBe(512)
-    expect(readFileSync('lib/life/rush-render/look/cityKit.ts', 'utf8').match(/userData\.whole = true/g)).toHaveLength(2)
+  it('only a person’s relief takes half: baked light, a wall and every colour keep their size', () => {
+    const t = new THREE.Texture(); expect(capFor(t, 512)).toBe(512); t.colorSpace = THREE.NoColorSpace; expect(capFor(t, 512)).toBe(512)
+    t.userData.relief = true; expect(capFor(t, 512)).toBe(256); expect(capFor(t, 0)).toBe(0)
+    const who = ['human/kit.ts', 'look/roomKit.ts', 'look/shopSet.ts', 'look/cityKit.ts'].filter(f => readFileSync('lib/life/rush-render/' + f, 'utf8').includes('userData.relief')); expect(who).toEqual(['human/kit.ts'])
   })
   it('the column of light finds him from afar and leaves his face alone near', () => {
     expect([0, 7, 9].map(beaconNear)).toEqual([0, 0, 0]); expect(beaconNear(24)).toBe(1); expect(beaconNear(90)).toBe(1)

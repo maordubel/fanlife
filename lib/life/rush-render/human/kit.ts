@@ -182,6 +182,8 @@ function dress(scene: THREE.Object3D, hi = false): void {
     for (const mat of mats as THREE.MeshStandardMaterial[]) {
       if (seen.has(mat)) continue
       seen.add(mat)
+      // what is not colour goes to a phone's card at half the size (look/diet.ts capFor)
+      for (const t of [mat.normalMap, mat.roughnessMap, mat.metalnessMap, mat.aoMap]) if (t && t !== mat.map) t.userData.relief = true
       const n = mat.name
       // skin is lit, never lighting (human/skin.ts): no self-glow, a warm wrap at the terminator instead
       // the high tier's skin carries its own roughness, occlusion and thickness (hi_tier.py): keep them, and let light pass

@@ -17,10 +17,10 @@ export const lightStreet = (quality: 'high' | 'lite', phone = onPhone()): boolea
 /** the longest side by device: a phone's, High or light; smaller after the picture was once too much for it; a desk is never cut */
 export const pictureCap = (phone: boolean, spare: boolean): number => !phone ? 0 : spare ? 256 : 512
 
-/** the longest side of one texture: a colour keeps the device's, its relief and roughness take half of it. A street held 245
- *  pictures of 1.4 MB on the card, most of them the relief of clothes seen from across the road (23.12.2026). A picture whose
- *  relief is the thing itself (the houses' walls: look/cityKit.ts) says so with `userData.whole` */
-export const capFor = (t: {colorSpace: string; userData?: Record<string, unknown>}, cap: number): number => !cap || t.colorSpace === 'srgb' || t.userData?.whole ? cap : cap / 2
+/** the longest side of one texture. Only a picture marked as relief (the folds, sheen and shade of a person's clothes and
+ *  skin: human/kit.ts) takes half of it: a street held 245 pictures of 1.4 MB on the card, most of them those (23.12.2026).
+ *  Nothing is guessed from its colour space: the light baked for a room and a wall's stone are data too, and stay whole */
+export const capFor = (t: {userData?: Record<string, unknown>}, cap: number): number => t.userData?.relief ? cap / 2 : cap
 
 type Sized = {width: number; height: number}
 /** the size a picture is drawn at so that its longer side is no more than `cap`, or null when it already fits */

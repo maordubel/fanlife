@@ -2,6 +2,7 @@ import * as THREE from 'three'
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import {SHADOW_LAYER} from './kit'
+import {onPhone} from './diet'
 
 /**
  * LIFE · the street's detailed things (cars, bicycles, bins, benches), each drawn at the detail its own distance earns.
@@ -44,7 +45,7 @@ function plain(m: THREE.Mesh): THREE.BufferGeometry {
  * The file a device is given. A phone has its own (`<id>-m.glb`: the same shape, its three maps at 512 px, made by
  * scripts/life/studio/objects/phone_files.py). It used to unpack the desk's 1024 px maps, 12.6 MB a model and thirty models
  * at once, and to keep a second drawing of each that a browser can never give back (owner's report, 23.12.2026: the street
- * was closed two seconds after it opened). Nothing is drawn smaller here any more.
+ * was closed two seconds after it opened). By the device, never by the picture chosen on it: a desk keeps its own files.
  */
 export const modelFile = (path: string, phone: boolean): string => `/life/studio/${path}${phone ? '-m' : ''}.glb`
 async function fetchModel(path: string, phone = false): Promise<Raw | null> {
@@ -59,8 +60,8 @@ async function fetchModel(path: string, phone = false): Promise<Raw | null> {
     return {lods, source}
   } catch { return null }
 }
-/** one download a model for the whole visit; never rejects */
-export function loadModel(path: string, phone = false): Promise<Raw | null> {
+/** one download a model for the whole visit (the device does not change in it); never rejects */
+export function loadModel(path: string, phone = onPhone()): Promise<Raw | null> {
   let p = CACHE.get(path); if (p) return p
   // a dropped file is asked for once more, and one that never came is forgotten: the next ask fetches again
   p = LOAD(path, phone).catch(() => null).then(r => r || typeof window === 'undefined' ? r : new Promise<void>(d => setTimeout(d, 1500)).then(() => LOAD(path, phone).catch(() => null)))
