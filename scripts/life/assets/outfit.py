@@ -348,7 +348,7 @@ def apron(rig, parts, colour='#e8dcc4', name='Look_apron'):
         row = []
         for x, y in zip(xs, ys):
             yy = front if (z < H['hip'] - 0.05 or y is None) else min(y, front + 0.02)
-            row.append(bm.verts.new((x, yy - 0.014, z)))
+            row.append(bm.verts.new((x, yy - 0.032, z)))
         grid.append(row)
     for j in range(nz):
         for i in range(nx):
@@ -357,7 +357,13 @@ def apron(rig, parts, colour='#e8dcc4', name='Look_apron'):
     m = _flat_mat('look_apron', colour, rough=0.92, noise=0.08)
     o = _new_obj(name, bm, rig, [m]); _solidify(o, 0.003)
     hip = H['hip']
-    _weights_nearest(o, parts['Body'], lambda p: None if p.z > hip else {'_k': 1.0, 'pelvis': 0.6, 'thigh_l': 0.2, 'thigh_r': 0.2})
+    back = [(n, rig.data.bones[n].head_local.z) for n in ('pelvis', 'spine_01', 'spine_02', 'spine_03') if n in rig.data.bones]
+    def hang(p):   # the bib hangs from the back: the nearest skin in the A pose is the forearms', and it folded open with them
+        if p.z <= hip: return {'_k': 1.0, 'pelvis': 0.6, 'thigh_l': 0.2, 'thigh_r': 0.2}
+        up = next((i for i, b in enumerate(back) if b[1] > p.z), None)
+        if not up: return {'_k': 1.0, back[-1 if up is None else 0][0]: 1.0}
+        (a, za), (b, zb) = back[up - 1], back[up]; t = (p.z - za) / (zb - za); return {'_k': 1.0, a: 1 - t, b: t}
+    _weights_nearest(o, parts['Body'], hang)
     o['accessory'] = name; return o
 
 

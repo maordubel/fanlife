@@ -125,7 +125,8 @@ manifest = {'version': 1, 'generator': 'scripts/life/assets (GitHub Actions: LIF
             'assets': [assets[k] for k in sorted(assets)]}
 # the one modern trainer becomes a plain canvas shoe in every body that wears it (plain_shoes.py)
 subprocess.run([sys.executable, str(pathlib.Path(__file__).with_name('plain_shoes.py')), *map(str, sorted((OUT / 'cast').glob('*.glb')))], check=True)
-# (then, where @gltf-transform is at hand: scripts/life/blender/characters/scalp.mjs over the same files, no scalp through the hair)
+# (then, where @gltf-transform is at hand, over the same files: scripts/life/blender/characters/scalp.mjs, no scalp through the hair and no
+#  shoe through the trousers; apron.mjs on an apron bound before 23.12.2026)
 # the high tier is built apart (scripts/life/blender/characters/build-hi.sh): a rebuild here keeps its list, for the files that are there
 hi_ids = sorted(p.name[:-len('-hi.glb')] for p in (OUT / 'cast').glob('*-hi.glb'))
 if hi_ids: manifest['hi'] = {**old.get('hi', {}), 'ids': hi_ids, 'bytes': {i: (OUT / 'cast' / (i + '-hi.glb')).stat().st_size for i in hi_ids}}

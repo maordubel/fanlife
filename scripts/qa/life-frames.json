@@ -53,9 +53,9 @@
    "wait": 6000
   },
   {
-   "name": "home-back",
-   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=20:30",
-   "js": "({x: 32.5, z: 1.5, heading: -Math.PI/2})",
+   "name": "kiosk-man",
+   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=16:30",
+   "js": "(k => { const p = H.level.hood.people.find(q => q.id === k); return {x: p.x + 1.2, z: p.z - 2.6, heading: -0.43} })('kiosk')",
    "ui": false,
    "screen": 3,
    "wait": 6000

@@ -10,3 +10,4 @@ A picture showed a parked car half inside a house. Every detail and every bounda
 6. **The drawn street's furniture stays in the drawn street.** `hood.ts`, `life.ts` and `era.ts` place by that street's straight edge; in a real city that edge is a wall, a road or thin air. What they add there asks `hood.city` first, and the city brings its own.
 
 7. **A tree was there first.** Every street tree's trunk is laid before anything else is set down, and no café table takes a place with a trunk in its chairs' reach (seen in Athens: a trunk up through a table). Held by `tests/life-street-clear.test.ts` in both cities.
+8. **Nothing through a person either.** No scalp through the hair after the game has cut it to him, no shoe through the trousers as the ankle works, no apron tied to the arms. Made by `scripts/life/blender/characters/scalp.mjs` and `apron.mjs`, held by `tests/life-hair-whole.test.ts` on the bodies as the game loads them.
