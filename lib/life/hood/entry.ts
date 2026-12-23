@@ -3,8 +3,8 @@
  * game, the character, the story"). Pure: keys, numbers and lists; the host and two small cards draw it.
  *
  * A new life is entered in four beats, each one shown, not told:
- *   1. THE HOOK — the screenplay's OPEN.01 (`film.ts → on-the-shoulders`, every club): the noise, the club's colours, a
- *      boy on his father's shoulders. No control, always skippable.
+ *   1. THE HOOK — the screenplay's OPEN.01 (`film.ts → first-run`, every club): the noise far off, and the two of
+ *      them running to it through his own street, cut to the owner's music. No control, always skippable.
  *   2. WHO YOU ARE — one card: his name as Dad says it, his age, the town (and the year, only when the Fitter knows the
  *      life's birth year), the two people who raised him and the club, then one line that hands him to the morning.
  *      His room says the rest in the world (`room.ts`): his name on the door, the family photograph, the club's things.

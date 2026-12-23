@@ -864,7 +864,7 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   else if (held && a.clip(held[0], 'arms')) { want(h, held[0], 'arms', held[1] * still); if (a.clip('hand_relaxed', 'arms')) want(h, 'hand_relaxed', 'arms', 0.9) }
   // a hand with nothing to do is never a flat fan: the fingers rest curled (about three parts relaxed to one part of the
   // clip's own straight fingers) and close and open a little, slowly, as hands at rest do (`RELAX_W`, `GRIP_W`)
-  else { const r = relaxHands(t, S.seed); if (a.clip('hand_relaxed', 'arms')) want(h, 'hand_relaxed', 'arms', r.relax); if (a.clip('hand_fist', 'arms')) want(h, 'hand_fist', 'arms', st.cycle ? 14 : r.grip + RUN_GRIP * run * moving) }
+  else { const r = relaxHands(t, S.seed); if (a.clip('hand_relaxed', 'arms')) want(h, 'hand_relaxed', 'arms', r.relax); if (a.clip('hand_fist', 'arms')) want(h, 'hand_fist', 'arms', st.cycle ? 14 : r.grip + RUN_GRIP * Math.max(run * moving, st.grip ?? 0)) }
   const rate = ez(5.5)
   for (const A of h.acts.values()) {
     A.w += (A.want - A.w) * rate

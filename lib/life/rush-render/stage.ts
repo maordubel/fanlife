@@ -12,6 +12,7 @@ import {crowdUp, heldShown, holdPose, showHeld, standSeen, surgeTick, SURGE0, ty
 import * as THREE from 'three'
 import {STAND_CAMERA} from '@/lib/life/hood/standRoute'
 import {attention} from '../hood/district/direction'
+import {filmPose} from './filmPose'
 import {bikeScale, newPedals, pedal, wheels} from './wheels'
 import {EffectComposer} from 'three/examples/jsm/postprocessing/EffectComposer.js'
 import {RenderPass} from 'three/examples/jsm/postprocessing/RenderPass.js'
@@ -1934,7 +1935,12 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
         // (a hand goes to the boy; HIS hand, in a film with his own child in it, goes to the child)
         const kidA = isHero ? film.cast.find(c => c.who === 'kid') : null
         const p = a.pose, r = p.reach && !isHero ? {x: film.hero.x, y: p.reach === 'chest' ? chest : shoulder, z: film.hero.z} : p.reach && kidA ? {x: kidA.x, y: 0.94, z: kidA.z} : null
-        pose(fig, {speed: p.speed ?? 0, mood: p.mood ?? 'warm', joy: p.joy ?? 0.5, lookDown: p.lookDown ?? 0, celebrate: !!p.celebrate, gesture: p.gesture ?? null, bend: p.bend ?? 0, gaze: true, reach: r}, t, dt)
+        // (a film's heights are over its own ground: the street's kerb under him is added)
+        const gy = fig.position.y, up = (q: import('../hood/film').FilmPoint | null | undefined) => (q ? {x: q.x, y: q.y + gy, z: q.z} : q)
+        const fp = filmPose(p.handR || p.handL ? {...a, pose: {...p, handR: up(p.handR), handL: up(p.handL)}} : a, isHero ? heroBody(heroAgeNow()).height * 0.93 : 1.64, r)
+        // a cut opens on the pose the shot is in, never on the way to it from the last one
+        if (film.cut) for (let i = 0; i < 6; i++) pose(fig, fp, t, 0.2)
+        pose(fig, fp, t, dt)
       }
       act(hero, film.hero, true); hero.visible = true
       // the scarf goes on IN the film of it: not there, and then there

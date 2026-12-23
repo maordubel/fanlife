@@ -438,6 +438,21 @@ export class LifeSound implements VoiceOut {
     this.live = d
     this.ramp(d, level, fade)
   }
+  /** The music a film is cut to: `track` from its second `from`, started with the film. Answers the film's second by the
+   *  music's own clock (null: not sounding, the film keeps its own time). Called every frame; it fades like any other
+   *  track once the director has the score back. */
+  filmMusic(track: MusicTrack, from: number, level: number, t: number): number | null {
+    if (!this.ctx || !this.on || level <= 0.001 || this.missing.has(track)) return null
+    const fresh = this.live?.track !== track
+    if (fresh) { this.mem = left(this.mem, track, performance.now() / 1000, from + t); this.music(track, level, 0.15) }
+    const d = this.live
+    if (!d || d.track !== track) return null
+    if (d.stopAt) this.music(track, level, 0.15)
+    if (d.el.paused || d.el.readyState < 3) return null
+    // (it began late: the cut it belongs to is where the film is now)
+    if (Math.abs(d.el.currentTime - from - t) > 1.2) { try { d.el.currentTime = from + t } catch { /* not seekable yet */ } return null }
+    return d.el.currentTime - from
+  }
   /** the score and the air step back under a reel or a cinema cut with its own sound, and come back after (cinema layer);
    *  a voice ducks them by itself through the voice pipeline. The music's own volume is the director's (music.ts). */
   duck(on: boolean) { if (this.cinemaOn !== on) { this.cinemaOn = on; this.applyMix() } }

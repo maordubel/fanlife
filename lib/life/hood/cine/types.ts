@@ -7,7 +7,7 @@
 import type {V3, SpotId, GroundKind} from './place'
 import type {Climax, Want} from './night'
 
-export type CineId = 'open' | 'first-match' | 'first-away' | 'cup-final' | 'dream-dies' | 'derby' | 'last-away'
+export type CineId = 'first-match' | 'first-away' | 'cup-final' | 'dream-dies' | 'derby' | 'last-away'
 /** who is in a film: the boy (any age), his father, his friend, a child beside them, people of the crowd */
 export type ActorId = 'hero' | 'dad' | 'mate' | 'kid' | 'stranger' | 'radio' | 'vendor'
 export type Role = 'hero' | 'father' | 'friend' | 'child' | 'stranger'
@@ -59,7 +59,6 @@ export type CineFilm = {
   ground: GroundKind; /** his age in this film */ age: number; cast: readonly CastRow[]; shots: readonly Shot[]
   /** the night's card, when the archive has the night (printed as recorded) */ card: {on: string | null; year: number; title: string} | null
   /** flares may burn in the stand (the era and the club allow it) */ flares: boolean
-  /** 'docu': the prologue, graded and slated as a documentary */ style?: 'docu' | 'film'
   /** no archive row for this night: what is on screen is as he remembers it, and the glass says so */ remembered?: boolean
 }
 /** what a film is built from: the archive night of its chapter (READY or nothing), the club, the year, what he wears */
