@@ -666,8 +666,8 @@
   },
   {
    "file": "tunnel-lod0.glb",
-   "bytes": 90104,
-   "sha1": "6e7481c847273cd5"
+   "bytes": 90100,
+   "sha1": "cb6fd77ebd708e0c"
   },
   {
    "file": "tunnel-lod0-light.webp",
@@ -677,8 +677,8 @@
   },
   {
    "file": "tunnel-lod1.glb",
-   "bytes": 31228,
-   "sha1": "a9a35e3605ec8877"
+   "bytes": 31232,
+   "sha1": "376f0207c7b49e77"
   },
   {
    "file": "tunnel-lod1-light.webp",
