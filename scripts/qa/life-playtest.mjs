@@ -130,11 +130,11 @@ try {
 
     // 6d · the café's table: Gate 9 opens on the year he lives, against the friend
     const sat = await ev(() => window.__hoodShell.venue?.('cafe.common-room.01')); await sleep(2500)
-    const table = await ev(() => { const f = document.querySelector('[data-life="club-break"] iframe'); return {src: f?.getAttribute('src') ?? null, tally: document.querySelector('[data-life="cafe-table"]')?.textContent ?? null, banner: document.querySelector('[data-life="hood-banner"]')?.textContent ?? null} })
+    const table = await ev(() => { const f = document.querySelector('[data-life="club-break"] iframe'); return {src: f?.getAttribute('src') ?? null, tally: document.querySelector('[data-life="cafe-table"]')?.textContent ?? null} })
     if (table?.src) await page.frameLocator('[data-life="club-break"] iframe').locator('[data-testid="rumble"]').waitFor({timeout: 90000}).catch(() => {})
     const dealt = table?.src ? await page.frameLocator('[data-life="club-break"] iframe').locator('[data-testid="rumble"]').count() : 0
     await sleep(3000); await shot('6d-cafe')
-    check(club, 'the café: the table deals, or the older lot have it', sat !== null && (table?.src ? /year=\d{4}/.test(table.src) && dealt === 1 && !!table.tally : true), {table, dealt})
+    check(club, 'the café: the table deals on the year he lives, with the record on the board', sat && /year=\d{4}/.test(table?.src ?? '') && dealt === 1 && !!table.tally, {table, dealt})
     await ev(() => document.querySelector('[data-life="club-break"] header button')?.click()); await sleep(1500); await settle()
 
     // 7 · the HUD: the job line and its way chip never overlap
