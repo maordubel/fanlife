@@ -5,6 +5,9 @@
  * friend. `frame(t)` reads the film at second t (`hood/cine/timeline.ts`) and draws it; seeking is free, so a test or
  * a contact sheet can ask any second.
  */
+import {createCloths} from '../../../kit/worn/cloth'
+import type {Print} from '../../../kit/worn/paint'
+import type {WornKit} from '../../../kit/worn/record'
 import * as THREE from 'three'
 import {onPhone, pictureCap, sendUnder} from '../look/diet'
 import {gpuHurt} from '../look/sharp'
@@ -34,8 +37,8 @@ export type CineOpts = {
   /** words painted in the world from the club's own data: the ground's name over the gate, his end's name */
   signs: {ground: string | null; end: string | null}
   club: string; year: number | null
-  /** what he has on: the shirt (its colour, the season's strip) */
-  heroTop?: {top: string; kitTex?: THREE.Texture | null; trim?: string} | null
+  /** what he has on: the shirt (its colour, and its record in the kit book) */
+  heroTop?: {top: string; trim?: string; worn?: WornKit; print?: Print | null} | null
 }
 export type CineView = {ready: Promise<void>; frame(t: number, dt: number, draw?: boolean): Frame; stats(): {calls: number; tris: number; people: number}; resize(w: number, h: number): void; dispose(): void}
 
@@ -78,6 +81,7 @@ export function createCine(o: CineOpts): CineView {
   scene.add(troupe.shadows)
   const fallback = (top: string, child: boolean, scale: number) => () => makeFigure({primary: top, secondary: o.colours.s, trim: o.colours.s, pattern: 'plain'}, keep(kitTexture({primary: top, secondary: o.colours.s, trim: o.colours.s, pattern: 'plain'})), {child, scale, noBlob: true})
   const scarf = {p: o.colours.p, s: o.colours.s}
+  const cloths = keep(createCloths({lite})), worn = o.heroTop?.worn ?? null, shirt = worn ? cloths.of(worn, o.heroTop?.print) : null
   const make = (row: CastRow, i: number): THREE.Object3D => {
     const b = heroBody(row.age), grey = row.age >= 55
     const cast: CastId = row.role === 'father' ? (row.age >= 72 ? 'grandfather' : 'father') : row.role === 'stranger' ? (i % 2 ? 'father_heavy' : 'father') : b.cast
@@ -86,7 +90,7 @@ export function createCine(o: CineOpts): CineView {
     const tops = o.people?.tops.length ? o.people.tops : TOPS.slice(0, 6), pantsL = o.people?.pants.length ? o.people.pants : PANTS.slice(0, 5)
     const top = row.id === 'hero' ? (o.heroTop?.top ?? '#7b8088') : row.coat ? '#2f3442' : row.role === 'father' ? tops[0]! : row.role === 'friend' || row.role === 'child' ? o.colours.p : tops[(i * 3) % tops.length]!
     const f = troupe.make(cast, {top, height, child: b.child && row.role !== 'father' && row.role !== 'stranger', scarf: row.scarf ? scarf : null, rank: row.id === 'hero' || row.id === 'dad' ? 0 : 1, hair: grey ? HAIR[4] : HAIR[i % HAIR.length], pants: pantsL[i % pantsL.length], skin: SKIN_TONES[(i * 2) % SKIN_TONES.length], noBlob: false,
-      kitTex: row.id === 'hero' ? o.heroTop?.kitTex ?? null : null, trim: row.id === 'hero' ? o.heroTop?.trim : undefined}, fallback(top, b.child, b.child ? b.height / 1.5 : 1))
+      ...(row.id === 'hero' && shirt && worn ? {jersey: {neck: worn.neck, tex: shirt}, kitKey: worn.id} : {}), trim: row.id === 'hero' ? o.heroTop?.trim : undefined}, fallback(top, b.child, b.child ? b.height / 1.5 : 1))
     scene.add(f); return f
   }
   film.cast.forEach((row, i) => people.set(row.id, make(row, i)))
