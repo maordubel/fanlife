@@ -15,6 +15,7 @@ import {loadRoomKit, type RoomKit} from './roomKit'
 import {FRONT, GANGWAY, farY, farZ, rowY, rowZ, type StandPlan} from '@/lib/life/hood/places/stand'
 
 export type StandCtx = {
+  /** the lens: who on the steps is near it is drawn whole (terracePeople.ts) */ eye?: THREE.Camera
   field?: THREE.Group
   standView?: () => 'family' | 'ultras'
   pilotClub?: string
