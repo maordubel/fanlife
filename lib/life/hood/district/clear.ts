@@ -1,4 +1,5 @@
 import type {District} from './build'
+import {isGroundLot} from './groundPlot'
 import {onRoad} from './footprints'
 
 /**
@@ -18,7 +19,7 @@ export const homeAt = (h: {wallX: number; door: {z: number}; rooms: {living: Rec
 export function wallsOf(d: District, lots: readonly Rect[], home?: HomeAt): {p: V[]}[] {
   const box = (x0: number, x1: number, z0: number, z1: number) => ({p: [{x: x0, z: z0}, {x: x1, z: z0}, {x: x1, z: z1}, {x: x0, z: z1}]})
   // the ground's plot is its whole forecourt, where the police vans stand: its wall is the ground's own outline
-  const g = d.groundShape, ground = (l: Rect) => !!g?.length && l.x1 - l.x0 > 100
+  const g = d.groundShape, ground = (l: Rect) => !!g?.length && (l.x1 - l.x0 > 100 || isGroundLot(l))
   return [...d.buildings, ...(g?.length ? [{p: g}] : []), ...lots.filter(l => !ground(l)).map(l => box(l.x0, l.x1, l.z0, l.z1)), ...(home ? [box(home.x0 - 0.5, home.wallX + HOME_SET, home.z0, home.z1)] : [])]
 }
 const CELL = 12, GRIDS = new WeakMap<object, Map<string, {p: V[]}[]>>()

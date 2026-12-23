@@ -14,6 +14,7 @@
  * mapped place of that kind (its id kept), `design` = no such place mapped, so a building on the right street stands
  * in for it. Nothing is invented about a real place: a name is shown only when the map carries one.
  */
+import {settleGround} from './groundPlot'
 
 export type OsmTags = Record<string, string>
 export type OsmWay = {id: number; t: OsmTags; p: [number, number][]}
@@ -500,5 +501,5 @@ export function buildDistrict({osm, home, ground, route: way, marks: marksIn, sq
   // the ground's own block in the register (the stadium as one footprint) gives way to the ground drawn by its era
   if (gPoly) for (let i = buildings.length - 1; i >= 0; i--) if (buildings[i]!.src === 'gis' && inPoly(gPoly, centroid(buildings[i]!.p))) buildings.splice(i, 1)
 
-  return {...(trees ? {trees} : {}), bus, groundShape: gPoly ? simplify(gPoly, 0.8) : null, marks, skyline, coast, route: routeT, club: osm.club, name: osm.name, licence: osm.licence, fetched: osm.fetched, turn: Math.round(ang * 180 / Math.PI * 10) / 10, origin: {x: home.x, z: home.z}, bounds, streets, buildings, green, signals, rooms}
+  return settleGround({...(trees ? {trees} : {}), bus, groundShape: gPoly ? simplify(gPoly, 0.8) : null, marks, skyline, coast, route: routeT, club: osm.club, name: osm.name, licence: osm.licence, fetched: osm.fetched, turn: Math.round(ang * 180 / Math.PI * 10) / 10, origin: {x: home.x, z: home.z}, bounds, streets, buildings, green, signals, rooms})
 }

@@ -25,7 +25,8 @@ describe('LIFE city district (real map, 17.12.2026)', () => {
     for (const r of d.rooms) {
       if (r.basis === 'design') expect(d.green.some(g => inPoly(g.p, r.at))).toBe(false)
       const onStreet = Math.min(...d.streets.filter(s => s.cls !== 'pedestrian').map(s => nearestOn(s.p, r.door).d - (s.road / 2 + s.walk)))
-      expect(onStreet).toBeLessThan(1)
+      // the ground's gate opens on its own forecourt, a step in from the pavement (rule life-round-the-ground)
+      expect(onStreet).toBeLessThan(r.id === 'ground' ? 6 : 1)
     }
   })
 })

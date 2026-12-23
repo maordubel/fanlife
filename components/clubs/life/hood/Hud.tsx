@@ -129,6 +129,8 @@ export function Hud(p: HudProps) {
     <div ref={refs.acts} className={ui.hud} data-near={!!p.near} data-hidden={p.hidden} data-touch={p.touch} data-hand={p.hand ?? 'right'} data-quiet={!!p.quiet} data-life="hood-hud">
       <i className={ui.atmos} aria-hidden="true" />
       {p.look && !p.hidden && <div className={ui.lookZone} aria-hidden="true" data-life="hood-look" onPointerDown={p.look.down} onPointerMove={p.look.move} onPointerUp={p.look.up} onPointerCancel={p.look.up} />}
+      {/* the stick's ground lies under every button too: drawn after them it took the talk button's tap (owner, 23.12.2026) */}
+      {p.touch && <div className={ui.stickZone} data-life="hood-stick" onPointerDown={p.stick.down} onPointerMove={p.stick.move} onPointerUp={p.stick.up} onPointerCancel={p.stick.up} />}
 
       {/* ── the reading cluster: masthead + stub, the map badge beside it ── */}
       <div ref={top} className={ui.top}>
@@ -207,7 +209,6 @@ export function Hud(p: HudProps) {
           {/* the stick at rest is always there, where the thumb falls (owner, 18.12.2026); it teaches itself until he has walked */}
           {!p.stickAt && <div className={css.lgStickGhost} aria-hidden="true" data-hand={p.hand ?? 'right'} data-learn={p.learn ? 'true' : undefined}><i /><b /></div>}
           {p.ghost && <div className={ui.glass + ' ' + ui.coach} role="status"><p>{w('hood.coach')}</p><button type="button" className="min-h-tap" onClick={p.onCoachOk}>{w('hood.coach.ok')}</button></div>}
-          <div className={ui.stickZone} onPointerDown={p.stick.down} onPointerMove={p.stick.move} onPointerUp={p.stick.up} onPointerCancel={p.stick.up} />
           {p.stickAt && <div className={css.lgStick} style={{insetBlockStart: p.stickAt.y, insetInlineStart: p.stickAt.x}}><i style={{transform: `translate(${p.stickAt.dx}px, ${p.stickAt.dy}px)`}} /></div>}
         </>
       )}

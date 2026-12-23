@@ -4,6 +4,7 @@
  * ground's bowl, every room's door is reached from its pavement, open land is walked on, and a body handed back by a film
  * or a ride is set down off the asphalt.
  */
+import {isGroundLot} from '@/lib/life/hood/district/groundPlot'
 import {describe, expect, it} from 'vitest'
 import {readFileSync} from 'node:fs'
 import type {District} from '@/lib/life/hood/district/build'
@@ -47,7 +48,7 @@ describe('the city on the owner\'s reports (19.12.2026)', async () => {
 
   for (const id of CLUBS) describe(id, () => {
     const l = build(id), h = l.hood!, d = h.city!.district
-    const st = h.stand!, built = {x0: Math.min(st.pitch.x0, st.far.x0), x1: Math.max(st.pitch.x1, st.far.x1), z0: st.far.z0 - st.far.rows * st.far.depth, z1: st.wallZ}
+    // the ground is what stands in the street: its own outline, slice by slice (district/groundPlot.ts), a part of `rooms`
     const rooms = h.city!.lots.filter(r => !(r.x1 - r.x0 > 100 && r.z1 - r.z0 > 100))
 
     it('no room stands across a street: every lot clear of kerb, carriageway and pavement (reports 1, 6, 8, 10)', () => {
@@ -64,9 +65,9 @@ describe('the city on the owner\'s reports (19.12.2026)', async () => {
       const inside = (x: number, z: number, r: {x0: number; x1: number; z0: number; z1: number}) => x > r.x0 && x < r.x1 && z > r.z0 && z < r.z1
       for (const c of l.cars) {
         const total = c.path!.cum[c.path!.cum.length - 1]!
-        for (let s = 0; s <= total; s += 1.5) { const p = laneAt(c.path!, s); for (const r of [...rooms, built]) expect(inside(p.x, p.z, r), `car at ${p.x.toFixed(1)},${p.z.toFixed(1)}`).toBe(false) }
+        for (let s = 0; s <= total; s += 1.5) { const p = laneAt(c.path!, s); for (const r of rooms) expect(inside(p.x, p.z, r), `car at ${p.x.toFixed(1)},${p.z.toFixed(1)}`).toBe(false) }
       }
-      for (const w of l.walkers) for (const [x, z] of w.path!.pts) expect(inside(x, z, built)).toBe(false)
+      for (const w of l.walkers) for (const [x, z] of w.path!.pts) for (const r of h.city!.lots.filter(isGroundLot)) expect(inside(x, z, r)).toBe(false)
     })
     it('a city car faces the way its lane runs (report 2: "cars running to the different directions")', () => {
       for (const c of l.cars.slice(0, 20)) { const p = carAt(c, 3), q = carAt(c, 3.2); expect(p.head).toBeTypeOf('number')

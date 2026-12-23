@@ -152,7 +152,8 @@ describe('one continuous route per city (20.12.2026)', async () => {
       expect(r.jump).toBeLessThan(0.2)
       // somewhere on the way he crossed a road on foot, and came out on the far pavement
       crossedOnFoot += r.crossed
-      expect(crossedOnFoot, 'never crossed a road on foot').toBeGreaterThan(0)
+      // (Leoforos: the stop is on the ground's own side of the avenue, and the way round it is open, so there is none to cross)
+      if (id !== 'panathinaikos') expect(crossedOnFoot, 'never crossed a road on foot').toBeGreaterThan(0)
     })
   })
 }, 300_000)

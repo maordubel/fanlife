@@ -5,6 +5,7 @@
  * gate is behind a goal, at an end. Of the two long sides and the two ends, the ones on the side he comes from (the walk
  * to the ground, or the ground's door) are taken. Pure.
  */
+import {groundWall} from './groundPlot'
 export type V = {x: number; z: number}
 export type StandGate = {x: number; z: number; /** the way he faces walking in (atan2(dx, dz), the sim's heading) */ ry: number; /** the half-width of the face along the wall, metres */ span: number}
 export type StandGates = {family: StandGate; ultras: StandGate; /** the ground's middle and its long axis (unit), for the stand inside */ centre: V; axis: V; length: number; width: number}
@@ -88,8 +89,9 @@ export function gateFor(o: {age: number; withDad: boolean; withMates?: boolean})
 
 /** the district's two gates: its ground's real outline and pitch; each gate on its sourced side (GROUND_SIDES), else on
  *  the side of the ground's door */
-export function districtGates(d: {club?: string; turn?: number; groundShape?: readonly V[] | null; green: readonly {kind: string; p: readonly V[]}[]; rooms: readonly {id: string; door: V}[]}): StandGates | null {
-  const shape = d.groundShape, door = d.rooms.find(r => r.id === 'ground')?.door
+export function districtGates(d: {streets?: Parameters<typeof groundWall>[0]['streets']; club?: string; turn?: number; groundShape?: readonly V[] | null; green: readonly {kind: string; p: readonly V[]}[]; rooms: readonly {id: string; door: V}[]}): StandGates | null {
+  // the wall he sees from the street carries the gates (groundPlot.ts), not the map's bare rectangle behind it
+  const shape = d.streets && d.club ? groundWall({club: d.club, streets: d.streets, groundShape: d.groundShape}) : d.groundShape, door = d.rooms.find(r => r.id === 'ground')?.door
   if (!shape || shape.length < 4 || !door) return null
   const real = d.club ? GROUND_SIDES[d.club] : undefined, turn = d.turn
   const sides = real && turn != null ? {...(real.family != null ? {family: bearingIn(turn, real.family)} : {}), ...(real.ultras != null ? {ultras: bearingIn(turn, real.ultras)} : {})} : undefined

@@ -72,7 +72,7 @@ import {hallCamera} from './look/hallBowl'
 import {hallHeight, inHall} from '@/lib/life/hood/places/hall'
 import {dressThresholds, type Doorway, type Thresholds} from './look/thresholds'
 import {FIRST_TIME_CAST} from '@/lib/life/hood/firstTime'
-import {standHeight} from '@/lib/life/hood/places/stand'
+import {inStand as inGround, standHeight} from '@/lib/life/hood/places/stand'
 import {cutTo, MEDIUM, type Face, type Lens} from '../hood/speech/view'
 import {dressHood, type HoodDress, type TalkDir} from './hood'
 import {createArena} from './acts/arena'
@@ -1686,6 +1686,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       // the shop's slots and its own browsers: read once a frame, not once a browser
       const slots = slotsOf(pl), bodies = mates.map(o => o.b)
       for (const c of mates) { browseStep(pl, slots, c.b, sim, bodies, dt); c.p.x = c.b.x; c.p.z = c.b.z; c.p.face = c.b.face; c.p.v = c.b.v; if (c.solid) { c.solid.x = c.b.x; c.solid.z = c.b.z } } }
+    const onStand = !!level.hood?.stand && inGround(level.hood.stand, sim.x, sim.z)
     for (let i = 0; i < people.length; i++) {
       const p = people[i]!
       if (indoors && hm && !roomAt(hm, p.x, p.z) && (p.x - hm.door.x) ** 2 + (p.z - hm.door.z) ** 2 > 36) { const gone = extras[i]; if (gone) gone.visible = false; continue }
@@ -1694,6 +1695,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       if (!yardIn && yardKid[i]) { const gone = extras[i]; if (gone) gone.visible = false; continue }
       // the cast book's people are there in their own years only (castBook.ts)
       if (p.cast && (heroAgeNow() < p.cast.from || heroAgeNow() > p.cast.to)) { const gone = extras[i]; if (gone) gone.visible = false; continue }
+      // from the terrace the street behind the far stand is out of sight: nobody passing there is drawn on the grass
+      if (p.mode === 'walk' && onStand) { const gone = extras[i]; if (gone) gone.visible = false; continue }
       if (p.mode === 'walk') { const w = walkerAt(level.walkers[p.idx]!, sim.t); p.x = w.x; p.z = w.z; p.face = w.face }
       const dx = p.x - sim.x, dz = p.z - sim.z, d2 = dx * dx + dz * dz
       // in a room the lens is a step or two behind him: whoever stands on that line hides all of him (the mother in the

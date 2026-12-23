@@ -7,6 +7,7 @@
  */
 import {castEntry} from '../castBook'
 import {districtGates} from './standGates'
+import {groundLots, groundWall} from './groundPlot'
 import {standFloor} from '../places/stand'
 import {solidThings} from '../places/venue'
 import {cumOf,shelterOf} from './bus'
@@ -43,6 +44,8 @@ export function centred(d: District): District {
   return {...moved, club: d.club, name: d.name, licence: d.licence, fetched: d.fetched, turn: d.turn, origin: d.origin}
 }
 
+/** the way in and the terrace behind the gate: what of the stand's plan he walks on */
+const standBox = (st: Parameters<typeof standFloor>[0]): Rect => { const f = standFloor(st); return {x0: Math.min(...f.map(r => r.x0)) - 1, x1: Math.max(...f.map(r => r.x1)) + 1, z0: Math.min(...f.map(r => r.z0)) - 1, z1: st.wallZ} }
 const isRect = (a: unknown): a is Rect => !!a && typeof a === 'object' && 'x0' in a && 'x1' in a && 'z0' in a && 'z1' in a
 const centre = (r: Rect): V => ({x: (r.x0 + r.x1) / 2, z: (r.z0 + r.z1) / 2})
 const overlaps = (a: Rect, b: Rect, pad = 0) => a.x0 - pad < b.x1 && a.x1 + pad > b.x0 && a.z0 - pad < b.z1 && a.z1 + pad > b.z0
@@ -140,9 +143,10 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
     if(old) add('bus',{x:base.walk-2,z:centre(old).z},stop)
   }
 
-  /* no street runs through the ground's own stands and bowl (settle.ts cutStreets): it ends at the stadium's wall */
-  if (pilot && hood.stand) { const st = hood.stand, g = off('ground')
-    d.streets = cutStreets(d.streets, shifted({x0: Math.min(st.pitch.x0, st.far.x0) - 2, x1: Math.max(st.pitch.x1, st.far.x1) + 2, z0: st.far.z0 - st.far.rows * st.far.depth - 2, z1: st.wallZ + 0.5}, g.x, g.z), 8, true) }
+  /* the ground on its own outline (groundPlot.ts): the streets round it run whole; only the plan of the way in and the terrace
+     behind the gate still turns a street away */
+  const pilotWall = pilot && hood.stand ? groundWall(d) : null
+  if (pilot && hood.stand) d.streets = cutStreets(d.streets, shifted(standBox(hood.stand), off('ground').x, off('ground').z), 8, true)
   /* each plan set down beside its street, never across it (owner's reports, 19.12.2026: settle.ts) */
   const settled: Record<string, Settled> = {}
   const moved: NonNullable<NonNullable<import('../types').HoodMeta['city']>['moved']> = []
@@ -156,7 +160,7 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
     for (const [id, v] of Object.entries(hood.venues ?? {})) if (v?.lot) plan[id] = v.lot
     const placed: Record<string, Rect> = {}
     for (const [k, r] of Object.entries(plan)) { const m = moves[k]; if (m) placed[k] = shifted(r, m.to.x - m.from.x, m.to.z - m.from.z) }
-    if (hood.stand) { const st = hood.stand, g = off('ground'); placed.ground = shifted({x0: Math.min(st.pitch.x0, st.far.x0) - 12, x1: Math.max(st.pitch.x1) + 12, z0: st.far.z0 - st.far.rows * st.far.depth - 6, z1: st.wallZ + 2}, g.x, g.z) }
+    if (hood.stand) { const st = hood.stand, g = off('ground'); placed.ground = pilotWall ? {x0: Math.min(...pilotWall.map(p => p.x)), x1: Math.max(...pilotWall.map(p => p.x)), z0: Math.min(...pilotWall.map(p => p.z)), z1: Math.max(st.wallZ + g.z, ...pilotWall.map(p => p.z))} : shifted({x0: Math.min(st.pitch.x0, st.far.x0) - 12, x1: Math.max(st.pitch.x1) + 12, z0: st.far.z0 - st.far.rows * st.far.depth - 6, z1: st.wallZ + 2}, g.x, g.z) }
     const bands = streetBands(d.streets)
     // land only: inside the district, off the beach, on the land side of the coast
     const beach = d.green.filter(g => g.kind === 'beach')
@@ -214,6 +218,8 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
   H.places = H.places.map(pl => relocate(pl,pl.id))
   // the pitch he is sent to is the court he plays on: the street pitch's own patch (drawn only where there is no court)
   // lay outside the court's lot, on the road (report 20261219075920-9510bc: the pitch's point on HaRav Kook)
+  // the ground's place is its gate's threshold on the forecourt (twelve metres out of it is Sheerit Israel's far pavement)
+  if (pilot && H.stand && moves.ground) { const g = moves.ground.to; H.places = H.places.map(pl => pl.id === 'ground' ? {...pl, x: g.x, z: g.z} : pl) }
   if (pilot && H.court) { const c = centre(H.court.lot); H.places = H.places.map(pl => pl.id === 'pitch' ? {...pl, x: c.x, z: c.z} : pl) }
   if (H.cast) H.cast = H.cast.map(c => relocate(c,castEntry(c.id)?.at))
   if (H.fixtures) H.fixtures = H.fixtures.map(f => relocate(f,f.place))
@@ -222,7 +228,9 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
   /* the lots the rooms stand on: the real buildings there give way */
   const lots: Rect[] = [H.home ? {x0: Math.min(...Object.values(H.home.rooms).map(r => r.x0)) - 1, x1: Math.max(...Object.values(H.home.rooms).map(r => r.x1)) + 1, z0: Math.min(...Object.values(H.home.rooms).map(r => r.z0)) - 1, z1: Math.max(...Object.values(H.home.rooms).map(r => r.z1)) + 1} : null,
     H.yard?.lot, H.court?.lot, H.hall?.lot, H.shops?.club.lot, H.shops?.fanlife.lot, ...Object.values(H.venues ?? {}).map(v => v?.lot),
-    H.stand ? {x0: Math.min(H.stand.pitch.x0, H.stand.far.x0) - 12, x1: Math.max(H.stand.pitch.x1) + 12, z0: H.stand.far.z0 - H.stand.far.rows * H.stand.far.depth - 6, z1: H.stand.wallZ + 2} : null].filter((r): r is Rect => !!r)
+    ...(H.stand && !pilotWall ? [{x0: Math.min(H.stand.pitch.x0, H.stand.far.x0) - 12, x1: Math.max(H.stand.pitch.x1) + 12, z0: H.stand.far.z0 - H.stand.far.rows * H.stand.far.depth - 6, z1: H.stand.wallZ + 2}] : []),
+    // the ground stands on its own outline, so its streets run whole past it (groundPlot.ts)
+    ...(H.stand && pilotWall ? groundLots(pilotWall, standFloor(H.stand).map(r => ({x0: r.x0 - 1, x1: r.x1 + 1, z0: r.z0 - 1, z1: Math.min(r.z1, H.stand!.wallZ)}))) : [])].filter((r): r is Rect => !!r)
 
   if(pilot){ prepareFronts(d,[...lots,...walkSegs.flatMap(([a,b])=>{ const n=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.z-a.z)/2)); return Array.from({length:n+1},(_,i)=>{ const x=a.x+(b.x-a.x)*i/n,z=a.z+(b.z-a.z)*i/n; return {x0:x-1.4,x1:x+1.4,z0:z-1.4,z1:z+1.4} }) })]); prepareNature(d); addSolids(d, trunkSolids(streetTrees(d, lots))); prepareOpen(d, lots) }
   /* the level's own lists: the made-up streets go, the rest moves with its room */

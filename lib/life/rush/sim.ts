@@ -12,6 +12,7 @@
  */
 import {carAt, cluesShown, FAVOUR_BONUS, inArea, patrolAt, routeMetres, SURGE_DAMP, viaPoint, walkerAt, type FavourKind, type Level, type PickupKind, type SearchKind} from './level'
 import {behindFront, inGreen, kerbside, onRoad, openLand, solidAt, treeAt} from '../hood/district/footprints'
+import {isGroundLot} from '../hood/district/groundPlot'
 import {flatSight} from './flat'
 import {MAX_EVIDENCE, type MissionOutcome, type MissionResult, type MissionScore, type MissionSpec} from './spec'
 
@@ -253,7 +254,7 @@ export function handBack(level: Level, x: number, z: number): {x: number; z: num
   const c = level.hood?.city
   if (openGround(level, x, z) && !(c && onRoad(c.district, x, z, 0))) return {x, z}
   if (c && !openGround(level, x, z)) {
-    const lot = c.lots.find(l => x > l.x0 - 0.5 && x < l.x1 + 0.5 && z > l.z0 - 0.5 && z < l.z1 + 0.5 && !(l.x1 - l.x0 > 100 && l.z1 - l.z0 > 100))
+    const lot = c.lots.find(l => x > l.x0 - 0.5 && x < l.x1 + 0.5 && z > l.z0 - 0.5 && z < l.z1 + 0.5 && !isGroundLot(l) && !(l.x1 - l.x0 > 100 && l.z1 - l.z0 > 100))
     if (lot) { let best: (typeof c.district.rooms)[number] | null = null, bd = Infinity
       for (const r of c.district.rooms) { const dx = Math.max(lot.x0 - r.door.x, 0, r.door.x - lot.x1), dz = Math.max(lot.z0 - r.door.z, 0, r.door.z - lot.z1), dd = Math.hypot(dx, dz); if (dd < bd) { bd = dd; best = r } }
       if (best && bd < 6) return doorReturn(level, best) }
