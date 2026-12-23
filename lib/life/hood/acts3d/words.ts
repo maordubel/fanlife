@@ -110,7 +110,7 @@ export const ACTS3D_WORDS: Record<string, string> = {
   'story.act.gate-flare.how': 'Pick where it goes. Then hold your breath while they search you.',
   'story.act.gate-flare.verb': 'Hide',
   'story.act.gate-flare.touch': 'Touch a place on you. Swipe to turn around.',
-  'story.act.gate-flare.detail': 'Your mate has one flare and the steward searches everybody. Touch a place on yourself, swipe sideways to turn around, and press Hide. In the search, hold your breath while the hands are on you.',
+  'story.act.gate-flare.detail': 'The steward searches everybody. Touch a place on yourself, swipe sideways to turn, then press Hide. In the search, hold your breath while his hands are on you.',
   'story.act.gate-flare.story.passed': 'It got in. For one minute the whole end was the same colour.',
   'story.act.gate-flare.story.caught': 'Found at the gate. You heard the match from the back of a van.',
   'story.act3d.do.gate-flare': 'Get one flare past the gate',

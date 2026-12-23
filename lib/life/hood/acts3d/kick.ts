@@ -403,7 +403,7 @@ export function kickHero(s: KickS): ArenaActor {
     return {at: {u: (h.dive ?? 0) * 0.45 * k, y: 0, v: KICK3.goalV - 0.25}, face: Math.PI, pose: {speed: 0, crouch: 0.35 * (1 - k), dive: (h.dive ?? 0) * k, gesture: k > 0 ? 'cheer' : 'hold', joy: h.saved ? 1 : 0.5, mood: h.over ? (h.saved ? 'laugh' : 'worried') : 'neutral'}}
   }
   const since = s.t - s.kickT, joy = s.t - s.lastHit < 1.2
-  return {at: {u: 0, y: 0, v: 0}, face: 0, pose: {speed: 0, gesture: since < 0.55 ? 'kick' : joy && s.streak >= 3 ? 'cheer' : null, lookDown: s.ball.rest ? 0.35 : 0, joy: joy ? 1 : 0.5, mood: joy ? 'smile' : 'neutral', crouch: s.swipe ? 0.15 : 0}}
+  return {at: {u: 0, y: 0, v: 0}, face: 0, pose: {speed: 0, celebrate: s.done && s.hits >= KICK3.starsAt[s.variant][1], gesture: since < 0.55 ? 'kick' : joy && s.streak >= 3 ? 'cheer' : null, lookDown: s.ball.rest ? 0.35 : 0, joy: joy ? 1 : 0.5, mood: joy ? 'smile' : 'neutral', crouch: s.swipe ? 0.15 : 0}}
 }
 
 /** the ball he hits at you: still while he runs up, then to the side he chose */

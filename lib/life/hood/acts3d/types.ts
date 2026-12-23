@@ -22,7 +22,9 @@ export type ArenaPose = {speed?: number; gesture?: 'kick' | 'cheer' | 'lift' | '
   dive?: number
   mood?: 'neutral' | 'warm' | 'smile' | 'laugh' | 'worried' | 'proud' | 'surprised'
   /** where his hands go (the skinned people reach with IK) */
-  reachR?: L3 | null; reachL?: L3 | null}
+  reachR?: L3 | null; reachL?: L3 | null
+  /** his fingers closed round what is there (0 … 1) */
+  grip?: number}
 export type ArenaActor = {at: L3; face: number; pose: ArenaPose}
 /** the act's lens, local; `rate`: how fast the real camera closes on it (an entry glides, the play holds) */
 export type ArenaCam = {at: L3; look: L3; fov: number; rate: number}
@@ -50,7 +52,7 @@ export type ChantScene = {k: 'chant'; /** how far each part of the end is off it
 /** the wall (spray.ts): the piece is painted on the canvas the spray game draws, laid on the bricks where he stands */
 export type SprayScene = {k: 'spray'; wall: {v: number; w: number; h: number}; piece: {u: number; y: number; w: number; h: number}; canvas: HTMLCanvasElement | null; aim: L3 | null; hiss: boolean}
 /** the gate (frisk.ts): the way into the end, then his step in it with the flare lit */
-export type FriskScene = {k: 'frisk'; set: 'gate' | 'end'; flare: {at: L3; lit: number; big?: boolean} | null; van: {u: number; v: number}; roar: number}
+export type FriskScene = {k: 'frisk'; set: 'gate' | 'end'; flare: {at: L3; lit: number; big?: boolean; /** whose right hand holds it (the renderer puts it in his palm) */ by: string} | null; van: {u: number; v: number}; roar: number}
 export type ArenaScene = FriskScene | KickScene | CarryScene | RunScene | RopeScene | ChantScene | SprayScene
 
 export type ArenaFrame = {

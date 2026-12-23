@@ -104,6 +104,23 @@ export function dressTop(m:THREE.MeshStandardMaterial,g:THREE.BufferGeometry,s:S
 }
 
 /**
+ * The cloth under a raised arm: the bodies' tops were baked with the arms down, so the texture is black (with specks of
+ * skin) where the sleeve meets the side, and it showed every time somebody cheered. The map of a tinted top is only its
+ * shading, so it is read as a grey that never falls under a deep fold.
+ */
+export function openSleeves(m: THREE.MeshStandardMaterial) {
+  const base = m.onBeforeCompile, key = m.customProgramCacheKey()
+  m.onBeforeCompile = (shader, renderer) => {
+    base.call(m, shader, renderer)
+    shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', `#ifdef USE_MAP
+      float clothFold=max(.58,dot(texture2D(map,vMapUv).rgb,vec3(.3333)));
+      diffuseColor.rgb*=clothFold;
+    #endif`)
+  }
+  m.customProgramCacheKey = () => key + '-life-sleeve-v1'
+}
+
+/**
  * A steward's work clothes over his own top (the gate, `acts/arena.ts`): a dark long-sleeved top, and over the trunk the
  * open-sided bib with two grey reflective bands, the straps over the shoulders and the zip. Drawn in the garment's bind
  * pose, so it bends with him and costs no extra body.

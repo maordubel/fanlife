@@ -119,6 +119,6 @@ export const CHANT_DEF: Act3dDef<ChantS> = {
     return {at: {u: 0, y: 0, v: 0}, face: -side * 0.35 * k, pose: {speed: 0, celebrate: up || (s.done && s.inTime > 0), gesture: null, joy: 0.4 + 0.6 * s.roar, mood: s.roar > 0.6 ? 'laugh' : 'smile', scarfUp: false,
       ...(k > 0 && !up ? {[side < 0 ? 'reachL' : 'reachR']: {u: side * 0.75 + (side ? 0 : 0.12), y: 1.5 + 0.35 * Math.min(1, k * 1.6), v: 0.55}} : {})}} },
   cast: s => { const hit = s.phase === 'call' ? Math.max(0, ...s.lift) : 0
-    return [{who: 'mate', at: {u: 1.35, y: 0, v: 1.1}, face: -0.05, pose: {speed: 0, effort: hit, joy: s.roar, mood: 'smile', reachR: {u: 1.5, y: 1.0 + 0.4 * (1 - hit), v: 1.5}, reachL: {u: 1.18, y: 1.4 - 0.35 * (1 - hit), v: 1.5}}}] },
+    return [{who: 'mate', at: {u: 1.35, y: 0, v: 1.1}, face: -0.05, pose: {speed: 0, effort: hit, joy: s.roar, mood: 'smile', grip: 1, reachR: {u: 1.5, y: 1.0 + 0.4 * (1 - hit), v: 1.5}, reachL: {u: 1.18, y: 1.4 - 0.35 * (1 - hit), v: 1.5}}}] },
   cam: (s, aspect) => ({at: {u: aspect < 1 ? -0.35 : -1, y: aspect < 1 ? 2.35 : 2.2, v: aspect < 1 ? -5.1 : -4.4}, look: {u: 0, y: aspect < 1 ? 1.75 : 2.4, v: 9}, fov: (aspect < 1 ? 62 : 48) + 3 * s.roar, rate: 6}),
 }

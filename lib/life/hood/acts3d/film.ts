@@ -20,7 +20,7 @@ import {RUN} from './run'
 import type {Act3dState, ArenaCam, Kind, L3} from './types'
 
 type View = {at: L3; look: L3; fov: number}
-export type FilmShot = {s: number; a: View; b: View; cue?: SfxName}
+export type FilmShot = {s: number; a: View; b: View; cue?: SfxName; /** the title stays on this one (the act's own lens stands too close under it) */ stay?: true}
 export type FilmAir = {name: string; level: number}
 /** a cut: the lens is there at once; within a shot it follows the eased path */
 export const CUT = 1000
@@ -44,24 +44,24 @@ export function entryOf(s: Act3dState): FilmShot[] {
     }
     case 'run': return [
       // the bus, its doors open, and it will not wait
-      shot(1.8, [v3(-0.4, 0.55, RUN.stop - 13), v3(RUN.busU, 1.5, RUN.stop - 1), 40], [v3(0.1, 0.7, RUN.stop - 10.5), v3(RUN.busU, 1.6, RUN.stop - 1), 36], 'bus'),
+      shot(1.8, [v3(-1.2, 0.8, RUN.stop + 10), v3(RUN.busU - 0.6, 1.5, RUN.stop + 1), 44], [v3(-0.7, 0.9, RUN.stop + 8.6), v3(RUN.busU - 0.6, 1.55, RUN.stop + 1), 42], 'bus'),
       // the length of the road between him and it
-      shot(1.9, [v3(-1.6, 5.2, 13), v3(0, 0.9, 0), 42], [v3(-1.2, 3.4, 8.5), v3(0, 1.1, 0), 40]),
+      shot(1.9, [v3(-1.3, 1.15, 9), v3(0, 1.2, 0), 40], [v3(-0.9, 1.05, 5.4), v3(0, 1.25, 0), 42]),
     ]
     case 'carry': return [
       // up the stack, from his shoes: how high it is
-      shot(2, [v3(1.3, 0.35, 2.3), v3(0, 0.5, 0.2), 44], [v3(1.15, 1.5, 2.5), v3(0, 2.0, 0.2), 46], 'bounce'),
+      shot(2, [v3(1.4, 0.6, 2.5), v3(0, 0.95, 0.2), 44], [v3(1.15, 1.5, 2.5), v3(0, 2.0, 0.2), 46], 'bounce'),
       // the stall at the end of the way
       shot(1.7, [v3(1.8, 1.3, 9.2), v3(-0.9, 1.1, 17.6), 38], [v3(1.4, 1.35, 10.8), v3(-0.9, 1.15, 17.6), 34]),
     ]
     case 'rope': return [
       // the hands on the rope, then the whole end that is waiting for it
-      shot(1.7, [v3(1.35, 1.5, 1.25), v3(0, 1.75, 0.2), 38], [v3(1.1, 1.6, 1.15), v3(0, 1.85, 0.25), 34], 'tick'),
+      shot(1.7, [v3(2.1, 1.1, 2.3), v3(0, 1.5, 0.2), 42], [v3(1.8, 1.15, 2.0), v3(0, 1.6, 0.25), 39], 'tick'),
       shot(2.1, [v3(-5.4, 1.5, -1.2), v3(1, 3.4, 9), 46], [v3(-4.2, 2.3, -2.4), v3(0.6, 3.6, 9), 48], 'crowd-swell'),
     ]
     case 'chant': return [
       // the drum first
-      shot(1.7, [v3(2.9, 1.1, 0.2), v3(1.4, 1.15, 1.35), 38], [v3(2.6, 1.25, 0.1), v3(1.35, 1.3, 1.3), 34], 'bounce'),
+      shot(1.7, [v3(3.5, 1.2, -1.3), v3(1.2, 1.2, 1.3), 42], [v3(3.1, 1.3, -0.9), v3(1.2, 1.3, 1.3), 39], 'bounce'),
       // and him with the end over him, waiting for somebody to start
       shot(2.1, [v3(-1.5, 0.75, -2.7), v3(0.3, 2.5, 8), 50], [v3(-1.1, 1.0, -3.6), v3(0.2, 2.6, 8), 50], 'crowd-swell'),
     ]
@@ -69,7 +69,9 @@ export function entryOf(s: Act3dState): FilmShot[] {
       // the man at the gate, from below: he is searching everybody tonight
       shot(1.8, [v3(1.0, 0.85, GATE_V + FRISK.steward - 2.7), v3(0, 1.3, GATE_V + FRISK.steward), 40], [v3(0.75, 0.95, GATE_V + FRISK.steward - 2.25), v3(0, 1.45, GATE_V + FRISK.steward), 36], 'door'),
       // what is in his hand
-      shot(1.7, [v3(-0.95, 1.3, GATE_V - 1.15), v3(-0.24, 1.28, GATE_V - 0.3), 36], [v3(-0.8, 1.32, GATE_V - 1.0), v3(-0.22, 1.32, GATE_V - 0.3), 31], 'tick'),
+      shot(1.7, [v3(-0.15, 1.35, GATE_V - 2.3), v3(-0.2, 1.24, GATE_V), 36], [v3(-0.15, 1.35, GATE_V - 1.95), v3(-0.2, 1.26, GATE_V), 33], 'tick'),
+      // and all of him, in front of the gate: where does it go? (held: the round itself is played closer)
+      {...shot(1.6, [v3(0.35, 1.25, GATE_V - 4.4), v3(0, 1.05, GATE_V), 44], [v3(0.2, 1.25, GATE_V - 4.1), v3(0, 1.05, GATE_V), 43]), stay: true},
     ]
     default: return []
   }
@@ -82,15 +84,17 @@ export function exitOf(s: Act3dState, hero: L3, good: boolean): FilmShot[] {
     const f = s as FriskS
     // in: over their heads, the smoke and the whole end. Caught: the van's doors, and the lamps of a gate he does not go through
     return f.found ? [shot(7, [v3(1.6, 1.7, GATE_V - 3.4), near(v3(FRISK.van.u - 1.4, 0, GATE_V + FRISK.van.v), v3(0, 1.1, 0)), 48], [v3(0.6, 2.2, GATE_V - 5), near(v3(FRISK.van.u - 1.4, 0, GATE_V + FRISK.van.v), v3(0, 1.2, 0)), 50])]
-      : [shot(8, [v3(0.3, IN_END.y + 1.5, IN_END.v - 3.4), v3(0, IN_END.y + 1.7, IN_END.v), 52], [v3(-1.9, IN_END.y + 3.1, IN_END.v - 7.6), v3(0, IN_END.y + 1.5, IN_END.v + 1), 52])]
+      : [shot(8, [v3(0.3, IN_END.y + 1.6, IN_END.v - 4.8), v3(0, IN_END.y + 1.6, IN_END.v), 50], [v3(-1.9, IN_END.y + 3.1, IN_END.v - 7.6), v3(0, IN_END.y + 1.5, IN_END.v + 1), 52])]
   }
   // the banner and the end are the picture: away and up, so all of it is in
   if (s.kind === 'rope' || s.kind === 'chant') return good
     ? [shot(8, [at(1.5, 1.2, -2.6), at(0, 2.2, 5), 52], [at(-1.2, 3.6, -7.5), at(0, 2.7, 9), 56])]
     : [shot(8, [at(-1.1, 1.75, -2.2), at(0, 1.4, 2), 46], [at(-1.7, 1.9, -4.6), at(0, 1.5, 4), 46])]
+  // the crates hide his face: from the side, the stack still standing and the stall behind it
+  if (s.kind === 'carry' && good) return [shot(7, [at(2.5, 1.35, -1.9), at(-0.2, 1.4, 0.5), 50], [at(3, 1.55, -0.4), at(-0.2, 1.45, 0.6), 50])]
   // the street: round in front of him when he made it (his face is the picture), away from his back when he did not
   return good
-    ? [shot(7, [at(1.5, 1.05, 2.3), at(0, 1.25, 0), 44], [at(-0.6, 1.3, 2.8), at(0, 1.3, 0), 42])]
+    ? [shot(7, [at(1.9, 1.05, 3.1), at(0, 1.4, 0), 46], [at(-0.6, 1.3, 3.7), at(0, 1.4, 0), 44])]
     : [shot(8, [at(-0.9, 1.7, -2.1), at(0, 1.25, 0.6), 44], [at(-1.5, 2.5, -4.8), at(0, 1, 1.5), 46])]
 }
 
@@ -114,7 +118,7 @@ export function filmCam(f: readonly FilmShot[], t: number, hold = false): {cam: 
   let at = 0
   for (let i = 0; i < f.length; i++) {
     const x = f[i]!, last = i === f.length - 1
-    if (t < at + x.s || (last && hold)) { const k = ease(Math.max(0, Math.min(1, (t - at) / x.s))); return {i, cam: {at: mix(x.a.at, x.b.at, k), look: mix(x.a.look, x.b.look, k), fov: x.a.fov + (x.b.fov - x.a.fov) * k, rate: CUT}} }
+    if (t < at + x.s || (last && (hold || x.stay))) { const k = ease(Math.max(0, Math.min(1, (t - at) / x.s))); return {i, cam: {at: mix(x.a.at, x.b.at, k), look: mix(x.a.look, x.b.look, k), fov: x.a.fov + (x.b.fov - x.a.fov) * k, rate: CUT}} }
     at += x.s
   }
   return null

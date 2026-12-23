@@ -32,6 +32,8 @@ export type Arena = {
   actors(f: ArenaFrame): {hero: WorldActor; cast: (WorldActor & {who: string})[]}
   /** the act's own ground under his feet (the yard's slab), or null: the street's */
   floor(f: ArenaFrame): number | null
+  /** after the bodies are posed: the flare, the ropes and the drum's stick go into the hands that hold them (`grip` reads a palm) */
+  hold(f: ArenaFrame, grip: (who: string, side: 'l' | 'r', at: THREE.Vector3, axis: THREE.Vector3) => boolean): void
   dispose(): void
 }
 export type WorldActor = {x: number; z: number; y: number; face: number; pose: Pose; /** rolled over his feet, radians (a dive) */ roll: number}
@@ -46,6 +48,7 @@ function canvas(w: number, h: number, draw: (g: CanvasRenderingContext2D) => voi
   return t
 }
 /** a seeded wobble for hand-drawn chalk (the same stroke every time) */
+const UP = new THREE.Vector3(0, 1, 0), palmA = new THREE.Vector3(), palmB = new THREE.Vector3(), axisA = new THREE.Vector3(), axisB = new THREE.Vector3(), ROPE_FREE = 18
 const wob = (i: number) => { const h = Math.sin(i * 12.9898) * 43758.5453; return h - Math.floor(h) - 0.5 }
 /** a local point in the props' group (the group carries the anchor's turn: x is −u) */
 const at = (o: THREE.Object3D, p: L3, dy = 0) => o.position.set(-p.u, p.y + dy, p.v)
@@ -206,9 +209,11 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
   // the rope: the banner, the rope, the bracket
   const ropeG = new THREE.Group(); root.add(ropeG)
   const banner = mk(gBanner, mBanner, 'acts3d-banner', ropeG)
-  const ropePos = new Float32Array(10 * 3), gRope = keep(new THREE.BufferGeometry()); gRope.setAttribute('position', new THREE.BufferAttribute(ropePos, 3))
+  const ropePos = new Float32Array(24 * 3), gRope = keep(new THREE.BufferGeometry()); gRope.setAttribute('position', new THREE.BufferAttribute(ropePos, 3))
   const ropes = new THREE.LineSegments(gRope, mRope); ropes.frustumCulled = false; ropeG.add(ropes)
   const chantG = new THREE.Group(); root.add(chantG)
+  // the drum's stick, in the drummer's fist
+  const beater = new THREE.Mesh(keep(mergeGeometries([new THREE.CylinderGeometry(0.011, 0.013, 0.34, 7), new THREE.SphereGeometry(0.036, 8, 6).translate(0, 0.18, 0)])!), mCrate); beater.name = 'acts3d-beater'; beater.visible = false; chantG.add(beater)
   // the end itself (set.ts): the terrace, its people, the drum and the flags, for the song and for the banner
   const end = createEnd({keep, lite: o.lite, a: cA, b: cB, ink: {chalk: INK.chalk, dark: INK.busDark}, year: o.year}); root.add(end.group)
   // the crew's call, at his hands: a ring that closes on a ring
@@ -267,7 +272,7 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
     }
     if (k === 'frisk') {
       void loadSet('gate').then(g => { const x = g && painted(g, {concrete: '#a39e94', club: cA, steel: '#737b82', track: '#a9a49c', line: INK.chalk, dark: '#6c7079', lamp: INK.glow, glow: '#fff4e4'}, {lamp: 3.2, glow: 1.7, track: 1.8, dark: 1.5, concrete: 1.2, steel: 1.4}); if (x) { way.geometry = keep(x); way.visible = true } })
-      void loadSet('flare').then(g => { const x = g && painted(g, {cloth: accent, club: INK.chalk, label: INK.chalk, dark: INK.busDark}, {cloth: 1.5}); if (x) { stick.geometry = keep(x); stick.scale.setScalar(1.25) } })
+      void loadSet('flare').then(g => { const x = g && painted(g, {cloth: strong, club: strong, label: INK.chalk, dark: INK.busDark}, {cloth: 1.5}); if (x) { stick.geometry = keep(x); stick.scale.setScalar(1.25) } })
       put1('vehicles/vw-bus', (g, m) => { van.geometry = g; van.material = m; van.visible = true }, INK.chalk)
     }
     if (k === 'carry') {
@@ -485,6 +490,35 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
     },
     // the step he stands on in the end is his own floor
     floor: f => (f.scene.k === 'frisk' ? (f.scene.set === 'end' ? f.hero.at.y : 0) : f.scene.k === 'kick' && slab ? FLOOR : null),
+    hold(f, grip) {
+      const s = f.scene, L = (g: THREE.Object3D, p: THREE.Vector3) => g.worldToLocal(p)
+      if (s.k === 'frisk' && s.flare) {
+        if (!grip(s.flare.by, 'r', palmA, axisA)) return
+        friskG.updateWorldMatrix(true, false)
+        if (axisA.y < 0) axisA.negate()
+        // held low, the lit end up and clear of the fist
+        axisB.copy(palmA).add(axisA); L(friskG, palmA); L(friskG, axisB).sub(palmA).normalize()
+        stick.quaternion.setFromUnitVectors(UP, axisB); stick.position.copy(palmA).addScaledVector(axisB, 0.075)
+        if (s.flare.lit > 0.02) { palmA.addScaledVector(axisB, 0.29); burn.position.copy(palmA); burn.position.z -= 0.05; core.position.copy(palmA); core.position.z -= 0.07 }
+      } else if (s.k === 'rope') {
+        // each rope comes down from the cloth through both of his fists, and its end hangs from the lower one
+        ropeG.updateWorldMatrix(true, false)
+        ;['hero', ...f.cast.map(c => c.who)].slice(0, 3).forEach((who, i) => {
+          if (!grip(who, 'l', palmA, axisA) || !grip(who, 'r', palmB, axisB)) return
+          L(ropeG, palmA); L(ropeG, palmB); const up = palmA.y >= palmB.y ? palmA : palmB, low = up === palmA ? palmB : palmA, top = i * 6
+          const n = ROPE_FREE + i * 12
+          ropePos.set([up.x, up.y, up.z], top)
+          ropePos.set([up.x, up.y, up.z, low.x, low.y, low.z, low.x, low.y, low.z, low.x + 0.03, Math.max(0.12, low.y - 0.75), low.z - 0.06], n)
+        })
+        gRope.setDrawRange(0, 18); (gRope.attributes.position as THREE.BufferAttribute).needsUpdate = true
+      } else if (s.k === 'chant') {
+        beater.visible = grip('mate', 'r', palmA, axisA); if (!beater.visible) return
+        chantG.updateWorldMatrix(true, false); if (axisA.y < 0) axisA.negate()
+        // toward the skin of the drum, in front of him
+        axisB.copy(palmA).add(axisA); L(chantG, palmA); L(chantG, axisB).sub(palmA); axisB.z += 0.8; axisB.normalize()
+        beater.quaternion.setFromUnitVectors(UP, axisB); beater.position.copy(palmA).addScaledVector(axisB, 0.11)
+      }
+    },
     dispose: () => { pieceTex?.dispose() },
     actors(f) { return {hero: worldActor(f.hero, f), cast: f.cast.map(c => ({...worldActor(c, f), who: c.who}))} },
   }

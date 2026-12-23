@@ -18,7 +18,7 @@ import {castWear, type Mien} from './castWear'
 import {heroMotion, motionFor, type Motion} from './motion'
 import {carriesHeroGait, forgetCarriage, gaitBand, heroCarriage, newBand, type CarriageIn} from './heroGait'
 import {leadKey, leads} from './leads'
-import {signatures, signatureName, dressTop, stewardBib, wornDenim} from './signatures'
+import {signatures, signatureName, dressTop, openSleeves, stewardBib, wornDenim} from './signatures'
 import {makeAccessories} from './accessories'
 import {portrait, tailor} from './portrait'
 import {detail, surface} from './finish'
@@ -178,6 +178,24 @@ export function humanPoint(fig: THREE.Object3D | null | undefined, what: 'head' 
   if (what === 'head' || what === 'crown' || what === 'eyes') { b.head!.getWorldPosition(out); if (what === 'eyes') { b.eye_l!.getWorldPosition(out); b.eye_r!.getWorldPosition(v2); out.lerp(v2, 0.5) } else if (what === 'crown') out.y += 0.2 * h.scale * (h.asset!.height / 1.78) + 0.02; return out }
   if (what === 'neck') return b.neck_01!.getWorldPosition(out)
   return b[what === 'shoulderL' ? 'upperarm_l' : 'upperarm_r']!.getWorldPosition(out)
+}
+
+/**
+ * The inside of a closed hand, in the world: its middle, and the way a stick held in it points (across the knuckles, the
+ * thumb's side up). Read from the bones after the pose, so what he holds never floats beside him.
+ */
+const g1 = new THREE.Vector3(), g2 = new THREE.Vector3(), g3 = new THREE.Vector3(), g4 = new THREE.Vector3()
+export function humanGrip(fig: THREE.Object3D | null | undefined, side: 'l' | 'r', at: THREE.Vector3, axis: THREE.Vector3): boolean {
+  const h = humanOf(fig); if (!h?.model || !h.skinned) return false
+  const bone = (n: string) => h.model!.getObjectByName(`${n}_${side}`), wrist = h.b[`hand_${side}`], mid = bone('middle_01'), tip = bone('middle_03'), index = bone('index_01'), pinky = bone('pinky_01')
+  if (!wrist || !mid || !tip || !index || !pinky) return false
+  h.root.updateWorldMatrix(true, false); h.model.updateMatrixWorld(true)
+  wrist.getWorldPosition(g1); mid.getWorldPosition(g2); tip.getWorldPosition(g3)
+  // the fingers fold toward the palm: that is the side the thing lies on
+  g4.subVectors(g2, g1).normalize(); g3.sub(g2); g3.addScaledVector(g4, -g3.dot(g4)); if (g3.lengthSq() > 1e-8) g3.normalize()
+  at.copy(g1).lerp(g2, 0.92).addScaledVector(g3, 0.03)
+  index.getWorldPosition(axis); axis.sub(pinky.getWorldPosition(g2)); if (axis.lengthSq() < 1e-8) return false
+  axis.normalize(); return true
 }
 
 /**
@@ -412,7 +430,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
       // a shirt holds its colour at dusk by a small fixed lift (skin.ts CLOTH_LIFT), never by glowing (it was 0.4, scaled up by the lamps)
       else if (nm === 'tint_top' && o.kitTex) { const tex = o.kitTex; m.geometry = kitGeometry(m.geometry)
         m.material = mat(`${aid}|top|kit|${o.kitKey}`, src, c => { c.map = tex; c.emissiveMap = tex; c.color.set('#ffffff'); lift(c, CLOTH_LIFT, '#ffffff'); c.needsUpdate = true }) }
-      else if (nm === 'tint_top') m.material = mat(`${aid}|top|${o.top}`, src, c => { c.color.set(o.top).lerp(WHITE, 0.12); c.emissive.copy(c.color); lift(c, CLOTH_LIFT) })
+      else if (nm === 'tint_top') m.material = mat(`${aid}|top|${o.top}`, src, c => { c.color.set(o.top).lerp(WHITE, 0.12); c.emissive.copy(c.color); lift(c, CLOTH_LIFT); openSleeves(c) })
       // the collar and cuffs in the scarf's second colour (the club's), or a deeper shade of the top
       else if (nm === 'tint_trim') { const tc = o.trim ?? (o.scarf ? o.scarf.s : '#' + new THREE.Color(o.top).multiplyScalar(0.62).getHexString()); m.material = mat(`${aid}|trim|${tc}`, src, c => { c.color.set(tc).lerp(WHITE, 0.1); c.emissive.copy(c.color); lift(c, CLOTH_LIFT) }) }
       else if (nm === 'skin' && tone) m.material = mat(`${aid}|skin|${o.skin}`, src, c => { c.color.copy(tone); shadeSkin(c) })
@@ -821,6 +839,8 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   const held = idleK && still > 0.3 ? IDLE_HAND[idleK] : undefined
   if (hand && a.clip(hand[0], 'arms')) want(h, hand[0], 'arms', hand[1])
   // a hand in a pocket, round a phone or a paper, on a ball: the shape of what it holds, over a little of the relaxed curl
+  // a hand that holds something is closed round it, all the way
+  else if (st.grip && a.clip('hand_fist', 'arms')) { want(h, 'hand_fist', 'arms', 2.4 * st.grip); if (a.clip('hand_relaxed', 'arms')) want(h, 'hand_relaxed', 'arms', 0.4) }
   else if (held && a.clip(held[0], 'arms')) { want(h, held[0], 'arms', held[1] * still); if (a.clip('hand_relaxed', 'arms')) want(h, 'hand_relaxed', 'arms', 0.9) }
   // a hand with nothing to do is never a flat fan: the fingers rest curled (about three parts relaxed to one part of the
   // clip's own straight fingers) and close and open a little, slowly, as hands at rest do (`RELAX_W`, `GRIP_W`)

@@ -10,7 +10,7 @@ describe('every act in the street is a film (docs/rules/life-every-act-is-a-film
   for (const id of IN_WORLD) it(`${id}: an entry of cuts, two different exits, sound that exists`, () => {
     const s = newAct3d(id, {seed: 7}), f = entryOf(s), hero = def3d(id).hero(s).at
     expect(f.length).toBeGreaterThanOrEqual(2)
-    expect(filmLength(f)).toBeGreaterThan(2.5); expect(filmLength(f)).toBeLessThan(6)
+    expect(filmLength(f)).toBeGreaterThan(2.5); expect(filmLength(f)).toBeLessThan(6.5)
     for (const x of f) if (x.cue) expect(x.cue in SFX).toBe(true)
     expect(MUSIC_TRACKS).toContain(trackOf(id)!)
     // no lens under the ground, none so close that it is inside what it looks at

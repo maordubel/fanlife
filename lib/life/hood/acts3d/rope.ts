@@ -79,9 +79,9 @@ export const ROPE_DEF: Act3dDef<RopeS> = {
   plane: () => null,
   score: s => s.combo,
   scene: s => ({k: 'rope', wall: {v: ROPE.wallV, w: 8, h: 5.6}, banner: {h: s.h, tilt: s.tilt, ripple: s.t}, pull: Math.max(0, 1 - (s.t - s.pullAt) / 0.35), beat: s.phase, window: windowOf(s) / beatOf(s)}),
-  hero: s => { const k = Math.max(0, 1 - (s.t - s.pullAt) / 0.35), y = 1.75 - 0.45 * k; return {at: {u: 0, y: 0, v: 0}, face: 0, pose: {speed: 0, effort: 0.5 + 0.5 * k, crouch: 0.2 * k, reachR: {u: 0.12, y, v: 0.35}, reachL: {u: -0.1, y: y + 0.25, v: 0.35}, mood: s.up ? 'proud' : s.last === 'out' ? 'worried' : 'neutral', celebrate: s.done && s.up}} },
+  hero: s => { const k = Math.max(0, 1 - (s.t - s.pullAt) / 0.35), y = 1.75 - 0.45 * k; return {at: {u: 0, y: 0, v: 0}, face: 0, pose: {speed: 0, effort: 0.5 + 0.5 * k, crouch: 0.2 * k, grip: 1, reachR: {u: 0.05, y, v: 0.35}, reachL: {u: -0.03, y: y + 0.22, v: 0.36}, mood: s.up ? 'proud' : s.last === 'out' ? 'worried' : 'neutral', celebrate: s.done && s.up}} },
   // the crew pull on every call, on time (they are the beat he joins)
   cast: s => { const k = Math.max(0, 1 - Math.min(s.phase, 1 - s.phase) / 0.12), y = 1.75 - 0.45 * k
-    return (['mate', 'neighbour'] as const).map((who, i) => ({who, at: {u: i ? 1.1 : -1.1, y: 0, v: 0.25}, face: 0, pose: {speed: 0, effort: 0.6 * k, crouch: 0.2 * k, reachR: {u: (i ? 1.1 : -1.1) + 0.12, y, v: 0.6}, reachL: {u: (i ? 1.1 : -1.1) - 0.1, y: y + 0.25, v: 0.6}, celebrate: s.done && s.up}})) },
+    return (['mate', 'neighbour'] as const).map((who, i) => ({who, at: {u: i ? 1.1 : -1.1, y: 0, v: 0.25}, face: 0, pose: {speed: 0, effort: 0.6 * k, crouch: 0.2 * k, grip: 1, reachR: {u: (i ? 1.1 : -1.1) + 0.05, y, v: 0.6}, reachL: {u: (i ? 1.1 : -1.1) - 0.03, y: y + 0.22, v: 0.61}, celebrate: s.done && s.up}})) },
   cam: (s, aspect) => ({at: {u: aspect < 1 ? -0.7 : -1.8, y: (aspect < 1 ? 2.5 : 2.3) + 1.6 * s.h, v: (aspect < 1 ? -5 : -4.4) - 1.1 * s.h}, look: {u: 0, y: (aspect < 1 ? 1 : 2.1) + 0.7 * s.h, v: 9}, fov: aspect < 1 ? 62 : 50, rate: 4}),
 }
