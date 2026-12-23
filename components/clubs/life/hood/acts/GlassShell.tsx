@@ -72,7 +72,7 @@ export function GlassShell({w, act, stage, flow, hud, cue, teach, onCommand, ban
       )}
 
       {phase === 'intro' && (
-        <div className={css.intro}>
+        <div className={css.intro} data-read="">
           {stage && <p className={css.where} data-life="act-where" data-set={stage.set}><PinIcon />{w(stage.label)}</p>}
           <h1 className={css.title}>{title}</h1>
           <p className={css.goal}>{w(introGoalKey(act))}</p>
@@ -81,7 +81,7 @@ export function GlassShell({w, act, stage, flow, hud, cue, teach, onCommand, ban
         </div>
       )}
       {phase === 'result' && outcome && (
-        <div className={css.result} data-tier={outcome.tier} role="status">
+        <div className={css.result} data-read="" data-tier={outcome.tier} role="status">
           <div className={css.stars} aria-label={w('story.act.shell.stars', {n: String(stars)})}>{[1, 2, 3].map(i => <span key={i} data-on={i <= stars} style={{'--i': i} as CSSProperties}><StarIcon /></span>)}</div>
           <p className={css.verdict}>{w(`story.act.tier.${outcome.tier}`)}</p>
           <p className={css.stat} data-life="act-stat">{stat}</p>
@@ -94,7 +94,7 @@ export function GlassShell({w, act, stage, flow, hud, cue, teach, onCommand, ban
         </div>
       )}
       {flow.paused && <div className={css.pause + ' z-[80]'} role="dialog" aria-modal="true" aria-label={w('story.act.shell.how')} data-life="act-paused">
-        <div>
+        <div data-read="">
           <h2>{title}</h2><strong>{cue.line}</strong><p>{w(`story.act.${act}.detail`)}</p>
           {hint && hint !== cue.line && <p>{hint}</p>}
           <button type="button" className={css.go + ' min-h-tap'} autoFocus data-life="act-resume" onClick={() => { flow.setPaused(false); requestAnimationFrame(() => help.current?.focus()) }}><PlayIcon /><span>{w('story.act.shell.resume')}</span></button>

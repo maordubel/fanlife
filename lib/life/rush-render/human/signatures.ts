@@ -108,7 +108,10 @@ export function dressTop(m:THREE.MeshStandardMaterial,g:THREE.BufferGeometry,s:S
  * skin) where the sleeve meets the side, and it showed every time somebody cheered. The map of a tinted top is only its
  * shading, so it is read as a grey that never falls under a deep fold.
  */
+const opened = new WeakMap<THREE.Material, unknown>()
 export function openSleeves(m: THREE.MeshStandardMaterial) {
+  // one material is shared by many people, and another finish may have been laid on it since
+  if (opened.get(m) === m.onBeforeCompile) return
   const base = m.onBeforeCompile, key = m.customProgramCacheKey()
   m.onBeforeCompile = (shader, renderer) => {
     base.call(m, shader, renderer)
@@ -117,6 +120,7 @@ export function openSleeves(m: THREE.MeshStandardMaterial) {
       diffuseColor.rgb*=clothFold;
     #endif`)
   }
+  opened.set(m, m.onBeforeCompile)
   m.customProgramCacheKey = () => key + '-life-sleeve-v1'
 }
 

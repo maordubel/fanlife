@@ -430,7 +430,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
       // a shirt holds its colour at dusk by a small fixed lift (skin.ts CLOTH_LIFT), never by glowing (it was 0.4, scaled up by the lamps)
       else if (nm === 'tint_top' && o.kitTex) { const tex = o.kitTex; m.geometry = kitGeometry(m.geometry)
         m.material = mat(`${aid}|top|kit|${o.kitKey}`, src, c => { c.map = tex; c.emissiveMap = tex; c.color.set('#ffffff'); lift(c, CLOTH_LIFT, '#ffffff'); c.needsUpdate = true }) }
-      else if (nm === 'tint_top') m.material = mat(`${aid}|top|${o.top}`, src, c => { c.color.set(o.top).lerp(WHITE, 0.12); c.emissive.copy(c.color); lift(c, CLOTH_LIFT); openSleeves(c) })
+      else if (nm === 'tint_top') m.material = mat(`${aid}|top|${o.top}`, src, c => { c.color.set(o.top).lerp(WHITE, 0.12); c.emissive.copy(c.color); lift(c, CLOTH_LIFT) })
       // the collar and cuffs in the scarf's second colour (the club's), or a deeper shade of the top
       else if (nm === 'tint_trim') { const tc = o.trim ?? (o.scarf ? o.scarf.s : '#' + new THREE.Color(o.top).multiplyScalar(0.62).getHexString()); m.material = mat(`${aid}|trim|${tc}`, src, c => { c.color.set(tc).lerp(WHITE, 0.1); c.emissive.copy(c.color); lift(c, CLOTH_LIFT) }) }
       else if (nm === 'skin' && tone) m.material = mat(`${aid}|skin|${o.skin}`, src, c => { c.color.copy(tone); shadeSkin(c) })
@@ -495,6 +495,8 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
         const base = m.material as THREE.MeshStandardMaterial
         m.material = mat('bib|' + base.uuid + '|' + m.geometry.uuid, base, c => stewardBib(c, m.geometry))
       }
+      // last, over every finish: the cloth under a raised arm
+      if (nm === 'tint_top' && !o.kitTex && !a.look) openSleeves(m.material as THREE.MeshStandardMaterial)
       if (x.lite) m.castShadow = false
       if (/Teeth|Tongue/.test(n.name) || /Teeth|Tongue/.test(n.parent?.name ?? '')) h.mouth.push(m)
       if (/^(Brows|Lashes|Eyes|Teeth|Tongue)/.test(n.name) || /Teeth|Tongue/.test(n.parent?.name ?? '')) h.fine.push(m)

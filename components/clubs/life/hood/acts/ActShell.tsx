@@ -106,7 +106,7 @@ export function ActShell({beforeStart,w, act, stage, flow, hud, cue, onCommand, 
 
       <div className={css.panel}>
         {phase === 'intro' && (
-          <div className={css.intro}>
+          <div className={css.intro} data-read="">
             <CrewButton still={reduced} where={stage?w(stage.label):title}/>
             {stage && <p className={css.where} data-life="act-where" data-set={stage.set}><PinIcon />{w(stage.label)}</p>}
             <h1 className={css.title}>{title}</h1>
@@ -141,7 +141,7 @@ export function ActShell({beforeStart,w, act, stage, flow, hud, cue, onCommand, 
           </div>
         )}
         {phase === 'result' && outcome && (
-          <div className={css.result} data-tier={outcome.tier} role="status">
+          <div className={css.result} data-read="" data-tier={outcome.tier} role="status">
             <div className={css.stars} aria-label={w('story.act.shell.stars', {n: String(stars)})}>
               {[1, 2, 3].map(i => <span key={i} className={css.star} data-on={i <= stars} style={{'--i': i} as CSSProperties}><StarIcon /></span>)}
             </div>
@@ -195,7 +195,7 @@ export const HandIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path 
 export const CloseIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" /></svg>
 export const StarIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 6.1 6.6.7-5 4.5 1.4 6.6L12 17.2l-5.8 3.3 1.4-6.6-5-4.5 6.6-.7z" fill="currentColor" /></svg>
 export const RetryIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-export const ArrowIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+export const ArrowIcon = () => <svg data-arrow="" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
 export const PinIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" /><circle cx="12" cy="10" r="2.3" fill="currentColor" /></svg>
 const StoryIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5z M15 4v4h4 M8 12h8M8 16h6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" /></svg>
 

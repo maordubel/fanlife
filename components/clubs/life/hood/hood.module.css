@@ -1626,6 +1626,12 @@
 /* the texts on the screen in Hebrew (lang.ts): each line takes its own direction from its words, so a Hebrew line reads
    right to left and aligns to its start, while the HUD's layout (the stick under the left thumb) stays where it is */
 .lgRoot[data-dir='rtl'] :is(p, h1, h2, h3, b, span, small, strong, em, i, li, dd, dt, label, button, blockquote, figcaption, q) { unicode-bidi: plaintext; }
+/* a Hebrew headline is set in the poster face like every other line of the game's print (the magazine's own h1 rule gave it a thin text weight) */
+.lgRoot.lgRoot[data-lang='he'] :is(h1, h2) { font-family: var(--lg-head); font-weight: 700; letter-spacing: 0; }
+/* an arrow that says "on" points the way the line is read */
+/* the before and the after of a mini-game are read, so they are laid out from the right; the controls under the hands stay where the hands are */
+.lgRoot[data-dir='rtl'] [data-read] { direction: rtl; }
+.lgRoot[data-dir='rtl'] svg[data-arrow] { transform: scaleX(-1); }
 
 /* Keep subtitles legible against open sky and floodlights. */
 .lgRoot .lgCineText {
