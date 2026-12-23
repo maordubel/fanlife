@@ -13,7 +13,7 @@ import {pose} from './figure'
 import {createCloths} from '../../kit/worn/cloth'
 import type {WornKit} from '../../kit/worn/record'
 
-export type FitOptions = {canvas: HTMLCanvasElement; club: string; lite?: boolean; width: number; height: number; dpr?: number}
+export type FitOptions = {canvas: HTMLCanvasElement; club: string; lite?: boolean; width: number; height: number; dpr?: number; /** the club's scarf on him, in its two colours */ scarf?: {p: string; s: string} | null}
 
 export function createFitting(o: FitOptions) {
   const renderer = new THREE.WebGLRenderer({canvas: o.canvas, antialias: true, preserveDrawingBuffer: true})
@@ -36,7 +36,7 @@ export function createFitting(o: FitOptions) {
   async function dress(age: number, k: WornKit | null) {
     const b = heroBody(age); await loadChar(b.cast)
     const tex = k ? cloths.of(k) : null; await cloths.ready()
-    const opts = {top: k?.base ?? '#ede5d7', height: b.height, child: b.child, rank: 0, kitKey: k?.id ?? '', trim: k?.collar, jersey: tex && k ? {neck: k.neck, tex} : null, leadFallback: lookFor(age)}
+    const opts = {top: k?.base ?? '#ede5d7', height: b.height, child: b.child, rank: 0, kitKey: k?.id ?? '', trim: k?.collar, jersey: tex && k ? {neck: k.neck, tex} : null, leadFallback: lookFor(age), scarf: o.scarf ?? null}
     if (!fig) { fig = troupe.make(b.cast, opts, () => makeFigure(cloth, new THREE.Texture(), {noBlob: true})); scene.add(fig) }
     else troupe.recast(fig, b.cast, opts)
     const row = (await lookIndex()).find(r => r.id === lookFor(age).replace(/^look-/, '') || r.asset === lookFor(age))

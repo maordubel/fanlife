@@ -260,6 +260,13 @@ export function mergeFigure(fig: THREE.Object3D): THREE.Mesh | null {
 /** how high the soft shadow under a person lies: over the street's own ground (district.ts lays the pavement at 2 cm and the
  *  road at 3 cm; at 1.4 cm the shadow was under both and nobody ever saw it, 23.12.2026) */
 export const FOOT_SHADOW = {street: 0.036, room: 0.014} as const
+
+/** the scarf's loop: a flat knitted band (not a tube), cut into its club-coloured bars: two geometries, one per colour */
+function scarfRing(keep: <T extends {dispose(): void}>(g: T) => T): {ring: THREE.BufferGeometry; ringB: THREE.BufferGeometry} {
+  const N = 40, M = 8, whole = new THREE.TorusGeometry(0.86, 0.17, M, N).scale(1, 1, 2.1), ix = whole.index!, cut = (second: boolean) => {
+    const g = whole.clone(), out: number[] = []; for (let f = 0; f < ix.count; f += 6) if (((f / 6) % N % 5 > 2) === second) for (let k = 0; k < 6; k++) out.push(ix.getX(f + k)); g.setIndex(out); return keep(g) }
+  const r = {ring: cut(false), ringB: cut(true)}; whole.dispose(); return r
+}
 export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; max: number; lite: boolean; year?: () => number | null}): Troupe {
   const mats = new Map<string, THREE.Material>(), own: {dispose(): void}[] = [], all: Human[] = []
   const keep = <T extends {dispose(): void}>(d: T) => { own.push(d); return d }
@@ -277,7 +284,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
   const mat = (key: string, src: THREE.Material, edit: (m: THREE.MeshStandardMaterial) => void) => { let m = mats.get(key); if (!m) { m = src.clone(); m.name = src.name; edit(m as THREE.MeshStandardMaterial); mats.set(key, m) } return m }
   // shared small things: the scarf's cloth, a bag, a catch-light, the shadow under the feet
   const accessories=makeAccessories(keep)
-  const geo = {ring: keep(new THREE.TorusGeometry(1, 0.42, 8, 20)), tail: keep(new THREE.BoxGeometry(1, 1, 0.2).translate(0, -0.5, 0)), pack: keep(new THREE.CapsuleGeometry(0.5, 0.5, 5, 12)), strap: keep(new THREE.TorusGeometry(1, 0.11, 5, 14, Math.PI * 1.15)),
+  const geo = {...scarfRing(keep), tail: keep(new THREE.BoxGeometry(1, 1, 0.2).translate(0, -0.5, 0)), pack: keep(new THREE.CapsuleGeometry(0.5, 0.5, 5, 12)), strap: keep(new THREE.TorusGeometry(1, 0.11, 5, 14, Math.PI * 1.15)),
     glint: keep(new THREE.SphereGeometry(1, 6, 5)), blob: keep(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2))}
   // what an idle holds (hood/streetWear.ts HOLDS): a mobile, a folded paper, a camera, the mate's ball — shared by everybody
   const props = {
@@ -317,7 +324,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
   const scarfMats = new Map<string, THREE.Material>()
   // a club scarf: the club's colour with bars of its second, a small fixed lift so it keeps its colour at dusk (skin.ts).
   // Never the pure hue: a fully saturated colour goes out of gamut under the film tone map and the grade turns it black.
-  const scarfMat = (c: string) => { let m = scarfMats.get(c); if (!m) { const soft = new THREE.Color(c).lerp(WHITE, 0.12); m = keep(lift(new THREE.MeshStandardMaterial({color: soft, roughness: 0.95, emissive: soft.clone()}), CLOTH_LIFT)); if (x.streetLight) detail(m as THREE.MeshStandardMaterial, x.lite, 'cloth'); scarfMats.set(c, m) } return m }
+  const scarfMat = (c: string) => { let m = scarfMats.get(c); if (!m) { const soft = new THREE.Color(c).lerp(WHITE, 0.02); m = keep(lift(new THREE.MeshStandardMaterial({color: soft, roughness: 0.95, emissive: soft.clone()}), CLOTH_LIFT)); if (x.streetLight) detail(m as THREE.MeshStandardMaterial, x.lite, 'cloth'); scarfMats.set(c, m) } return m }
 
   // the street's people in one body are told apart: a second hairstyle, a cap or a beanie, glasses, a moustache or a beard
   const seen = new Map<string, number>()
@@ -492,10 +499,12 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
     if (!h.identity) { const head = anchor('head'), r = 0.0015 * hs * (o.child ? 1.1 : 1)
       for (const e of ['eye_l', 'eye_r']) { const g = new THREE.Mesh(geo.glint, glintMat); h.fine.push(g); local('head', e, g.position); g.position.x += 0.0035 * hs; g.position.y += 0.0042 * hs; g.position.z += 0.0116 * hs * (o.child ? 1.04 : 1); g.scale.setScalar(r); head.add(g) } }
     if (o.scarf) {
+      // a knitted scarf in the club's two colours, close round the neck: one end down his right side, the other thrown over his
+      // shoulder, so the crest and the sponsor of the shirt under it are always seen (owner, 23.12.2026)
       const m = scarfMat(o.scarf.p), ms = scarfMat(o.scarf.s), R = (0.058 + (o.child ? 0.006 : 0)) * hs + 0.012, at = local('spine_03', 'neck_01', new THREE.Vector3())
-      const ring = new THREE.Mesh(geo.ring, m); ring.position.set(at.x, at.y + 0.012 * hs, at.z + 0.012 * hs); ring.rotation.x = Math.PI / 2 + 0.34; ring.scale.set(R, R * 1.08, R * 0.9); chest.add(ring); h.scarf.push(ring)
-      for (const sd of [-1, 1]) { const tp = new THREE.Group(); tp.position.set(at.x + sd * 0.034 * hs, at.y - 0.03 * hs, at.z + R + 0.03 * hs); const tl = new THREE.Mesh(woven, m); const len = (0.3 + (sd > 0 ? 0.03 : 0)) * hs; tl.scale.set(0.07 * hs, len, 0.07 * hs); tp.add(tl)
-        for (const at2 of [0.42, 0.7, 0.98]) { const bar = new THREE.Mesh(geo.tail, ms); bar.scale.set(0.072 * hs, 0.028 * hs, 0.085 * hs); bar.position.y = -len * at2 + 0.028 * hs; tp.add(bar) } chest.add(tp); h.tails.push(tp); h.scarf.push(tp) }
+      const loop = new THREE.Group(); loop.position.set(at.x, at.y + 0.012 * hs, at.z + 0.01 * hs); loop.rotation.x = Math.PI / 2 + 0.3; loop.scale.set(R, R * 1.1, R); loop.add(new THREE.Mesh(geo.ring, m), new THREE.Mesh(geo.ringB, ms)); chest.add(loop); h.scarf.push(loop)
+      for (const back of [false, true]) { const tp = new THREE.Group(); tp.userData.back = back; tp.position.set(at.x - (back ? -0.05 : 0.062) * hs, at.y + (back ? 0.01 : 0.004) * hs, at.z + (back ? -R - 0.026 * hs : R * 0.75 + 0.02 * hs)); const tl = new THREE.Mesh(woven, m); const len = (back ? 0.27 : 0.165) * hs; tl.scale.set(0.055 * hs, len, 0.06 * hs); tp.add(tl)
+        for (const at2 of [0.3, 0.58, 0.86]) { const bar = new THREE.Mesh(geo.tail, ms); bar.scale.set(0.0562 * hs, 0.03 * hs, 0.066 * hs); bar.position.y = -len * at2 + 0.015 * hs; tp.add(bar) } chest.add(tp); h.tails.push(tp); h.scarf.push(tp) }
       h.scarf.forEach(s => s.traverse(n => { n.castShadow = !x.lite }))
     }
     if (o.pack) {
@@ -1083,7 +1092,9 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   for (let i = 0; i < h.tails.length; i++) {
     const tp = h.tails[i]!
     const drag = rhythm && live ? 1 - Math.exp(-dt * (i ? 12 : 16)) : 1
-    const pitchTarget = -0.2 + k * 0.7 + Math.sin(S.ph * Math.PI * 4 + i) * 0.14 * moving + Math.sin(t * 1.7 + i + S.seed) * 0.035 - lean * 0.6
+    // the end in front lies on his chest and never goes into it; the one behind him flies out as he runs
+    const free = Math.sin(S.ph * Math.PI * 4 + i) * 0.14 * moving + Math.sin(t * 1.7 + i + S.seed) * 0.035 - lean * 0.6
+    const pitchTarget = tp.userData.back ? Math.max(0.05, 0.1 + k * 0.7 + free) : Math.min(-0.3, -0.36 + k * 0.1 + free)
     const swayTarget = (i ? 1 : -1) * (0.06 + k * 0.16) + clamp(S.yr * 0.06, -0.3, 0.3)
     tp.rotation.x += (pitchTarget - tp.rotation.x) * drag
     tp.rotation.z += (swayTarget - tp.rotation.z) * drag

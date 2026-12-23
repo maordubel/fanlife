@@ -8,6 +8,7 @@ The shirt and the scarf are moments, and the shirt is then ON him.
 - No decade look strips a worn shirt: while it is on, the hero wears the plain body with the shirt.
 - Reduced motion never skips the two moments: one still card with a "Go on" button.
 - The first person of the street to see says one line, once (`wear:shirt`, `wear:scarf`).
+- The scarf is a knitted band in the club's two colours: one short end on his right side, the other behind his shoulder. It never covers the crest or the sponsor (23.12.2026).
 - A scarf he gives away leaves the Box (`{drop}`); the mate brings it back at 46 (`{keep, ifFlag}`).
 
 ## The wardrobe and the lucky shirt (owner, 30.11.2026)
