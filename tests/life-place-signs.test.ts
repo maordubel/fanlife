@@ -2,7 +2,9 @@ import * as THREE from 'three'
 import {createDetail} from '@/lib/life/rush-render/look/detail'
 import {describe, expect, it} from 'vitest'
 import {capitals, emblemAt, paintSign, sealAt, SIGN, SIGN_PLACES} from '@/lib/life/rush-render/look/signArt'
-import {VENUES} from '@/lib/life/hood/places/venue'
+import {VENUES, venuePlan} from '@/lib/life/hood/places/venue'
+import {placeShell} from '@/lib/life/rush-render/look/placeShell'
+import {frontPieces} from '@/lib/life/rush-render/look/cityFronts'
 import EL from '@/lib/life/hood/i18n/el.json'
 import HE from '@/lib/life/hood/i18n/he.json'
 
@@ -67,5 +69,17 @@ describe('LIFE · the signs over the doors (rule life-place-signs)', () => {
       expect(r > 150 && g < 70 && b < 70, `${id} red ${m[0]}`).toBe(false)
       expect(g - Math.max(r, b) > 45, `${id} a shirt’s green, not a leaf’s ${m[0]}`).toBe(false)
     }
+  })
+  it('a cut across town finds the door it lands on, whatever else the street holds', () => {
+    const scene = new THREE.Scene(), box = new THREE.BoxGeometry(0.1, 1, 1), mat = new THREE.MeshBasicMaterial()
+    const at = (x: number) => { const m = new THREE.Mesh(box, mat); m.position.set(x, 1, 0); scene.add(m); return m }
+    for (let i = 0; i < 1000; i++) at(0); const door = at(900); scene.updateMatrixWorld(true)
+    const d = createDetail(scene, true); d.update(new THREE.Vector3(0, 2, 20)); expect(door.layers.isEnabled(0)).toBe(false)
+    d.update(new THREE.Vector3(893, 2, 0)); expect(door.layers.isEnabled(0)).toBe(true)
+  })
+  it('nothing hangs over a place’s board from the half metre of house beside it', () => {
+    for (const town of ['tlv', 'ath'] as const) for (const id of VENUES) for (const dir of [1, -1] as const) {
+      const s = placeShell(venuePlan(id, 100, 200, dir), town === 'ath'); if (!s) continue
+      for (const w of s.walls.filter(q => q.nz === -dir && q.L < 0.9)) expect(frontPieces(w, {town, year: 1990}).filter(q => /^d_|bal|box|round|open|shut/.test(q.m)).map(q => q.m), `${town} ${id}`).toEqual([]) }
   })
 })

@@ -22,7 +22,7 @@ import {FRONT, frontGear, type Ink} from './placeFront'
 import {ROOM} from './placeWalls'
 import {doorFrame} from './placeDoor'
 import {hangFront, hangWalls, patternFloor, planOf, type Picture} from './placeSkin'
-import {doorSign, MATCH_BOARD, venueSigns} from '@/lib/life/hood/places/venueSigns'
+import {doorSign, homeSign, MATCH_BOARD, venueSigns} from '@/lib/life/hood/places/venueSigns'
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import {placeProp, type Face, type PropId, type PropPlace} from './props'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
@@ -166,7 +166,7 @@ export function dressVenue(c: VenueCtx): VenueDress {
   // (a home the story has not come to yet has none: its board, its lamps and its blade go together, so they are a batch of their own)
   const home = (HOMES as readonly string[]).includes(p.id), gear: Bx[] = []
   into = home ? gear : r0.open ? boxes : front
-  const signFrom = into.length, sign = hangSign({id: p.id, name: doorSign(c.club, p.id, c.sign) ?? c.sign, ink: {p: club, s: second}, night: c.night, x: p.door.x, y: r0.open ? y + 3 : y + 2.98, z: r0.open ? fz : fz - d * T, dir: d, wide: signWide, blade: bladeAt, keep, box: at})
+  const signFrom = into.length, sign = hangSign({id: p.id, name: doorSign(c.club, p.id, c.sign) ?? homeSign(c.club, p.id, c.sign), ink: {p: club, s: second}, night: c.night, x: p.door.x, y: r0.open ? y + 3 : y + 2.98, z: r0.open ? fz : fz - d * T, dir: d, wide: signWide, blade: bladeAt, keep, box: at})
   for (const b of into.slice(signFrom)) b.axis = 'z'
   into = boxes; scene.add(sign)
   if (r0.open) { for (const sd of [-1, 1]) at('#3a3d44', p.door.x + sd * (signWide / 2 - 0.2), fz, 0.12, 0.12, y, y + 3.44); at('#3a3d44', p.door.x, fz, signWide - 0.28, 0.1, y + 3.36, y + 3.44) }
@@ -178,7 +178,7 @@ export function dressVenue(c: VenueCtx): VenueDress {
     into = front; const from = front.length; for (const q of frontGear(p.id, plan, ink)) at(q.c, plan.x(q.u), fz - d * (T + q.out + q.deep / 2), q.w, q.deep, y + q.v, y + q.v + q.h); for (const b of front.slice(from)) b.axis = 'z'; into = boxes }
   // a home has a number over its bell from the first day, on an enamel plate; its name comes with the story
   if (home && plan) { const plate = new THREE.Mesh(keep(new THREE.PlaneGeometry(0.22, 0.147)), keep(new THREE.MeshStandardMaterial({map: keep(plateTexture(4 + [...p.id].reduce((s, ch) => s + ch.charCodeAt(0), 0) % 37)), roughness: 0.35})))
-    plate.position.set(plan.x(plan.door[0] - 0.13), y + 1.72, fz - d * (T + 0.05)); plate.rotation.y = d > 0 ? Math.PI : 0; scene.add(plate) }
+    plate.position.set(plan.x(plan.door[0] - 0.13), y + 1.72, fz - d * (T + 0.05)); plate.rotation.y = d > 0 ? Math.PI : 0; scene.add(plate); skinWalls.push({g: plate, axis: 'z', at: fz}) }
   const inWalls = face ? hangWalls({id: p.id, rooms: p.rooms.map((r, i) => ({...r, on: i < p.rooms.length - 1})).filter(r => !r.open), front: {z: fz, a: p.door.x - p.door.w / 2, b: p.door.x + p.door.w / 2, sill: SILL, head: HEAD}, y, high: p.ceiling, top: H - y, dir: d, through: (L.x0 + L.x1) / 2, ink, lite: c.lite, std, keep}) : null
   if (inWalls) { skins.push(inWalls.pic); for (const q of inWalls.walls) { scene.add(q.mesh); skinWalls.push({g: q.mesh, axis: q.axis, at: q.at}) } }
 

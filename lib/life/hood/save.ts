@@ -147,6 +147,17 @@ export function snapshot(run: HoodRun, name: string, waypoint: PlaceId | null, w
   return {v: 1, name, job: run.job, step: sim.step, got: [...sim.got], x: sim.x, z: sim.z, heading: Math.round(sim.heading * 1000) / 1000, t: sim.t, waypoint, wear, ...(story ? {story} : {}), ...(typeof clock === 'number' ? {clock: Math.round(clock * 10) / 10} : {}), ...(cards?.length ? {cards: [...cards]} : {}), ...(more?.shirts?.length ? {shirts: [...more.shirts]} : {}), ...(more?.kits?.length ? {kits: [...more.kits]} : {}), ...(more?.slip ? {slip: more.slip} : {}), ...(more?.miss ? {miss: more.miss} : {}), ...(run.level?.hood?.city?.layout ? {lay: run.level.hood.city.layout} : {}), pace: PACE_LAYOUT, at: Date.now()}
 }
 
+/** just inside a place's front, beside its door: at its door (a front is a wall since 24.12.2026, and a chair may close the corner behind it) */
+function offTheFront({sim, level}: HoodRun): void {
+  const v = Object.values(level.hood?.venues ?? {}).find(q => q && !q.rooms[0]?.open && inVenue(q, sim.x, sim.z) && (sim.z - q.frontZ) * q.dir < 2.5)
+  if (v && openGround(level, v.door.x, v.door.z + v.dir)) { sim.x = v.door.x; sim.z = v.door.z + v.dir }
+}
+/** a life saved in a home before homes had their time (hood/homesShown.ts) wakes on its step: the door is somebody else's until the story comes to it */
+export function outOfShut({sim, level}: HoodRun, shut: ReadonlySet<string>): void {
+  for (const id of shut) { const v = level.hood?.venues?.[id as VenueId]
+    if (v && inVenue(v, sim.x, sim.z)) { const at = doorReturn(level, {door: v.door, face: {x: 0, z: -v.dir}}); sim.x = at.x; sim.z = at.z; sim.heading = Math.atan2(0, -v.dir); return } }
+}
+
 /** put a saved life back into a fresh run; a save that no longer fits the level restores only what fits */
 export function restore(run: HoodRun, s: HoodSave): void {
   const {sim, level} = run, n = level.steps.length
@@ -165,7 +176,7 @@ export function restore(run: HoodRun, s: HoodSave): void {
     if (was) {
       const to = {x: s.x + was.dx, z: s.z + was.dz}
       const at = openGround(level, to.x, to.z) ? to : doorReturn(level, was)
-      sim.x = at.x; sim.z = at.z
+      sim.x = at.x; sim.z = at.z; offTheFront(run)
       if (typeof s.heading === 'number' && Number.isFinite(s.heading)) sim.heading = s.heading
       sim.t = s.t
       return
@@ -174,9 +185,7 @@ export function restore(run: HoodRun, s: HoodSave): void {
     if (pos && Math.hypot(pos.x - s.x, pos.z - s.z) <= 8 &&
         pos.x >= b.x0 && pos.x <= b.x1 && pos.z >= b.z0 && pos.z <= b.z1) {
       sim.x = pos.x; sim.z = pos.z
-      // just inside a place's front, beside its door: at its door (a front is a wall since 24.12.2026, and a chair may close the corner behind it)
-      const v = Object.values(level.hood?.venues ?? {}).find(q => q && !q.rooms[0]?.open && inVenue(q, pos.x, pos.z) && (pos.z - q.frontZ) * q.dir < 2.5)
-      if (v && openGround(level, v.door.x, v.door.z + v.dir)) { sim.x = v.door.x; sim.z = v.door.z + v.dir }
+      offTheFront(run)
     }
   }
   if (typeof s.heading === 'number' && Number.isFinite(s.heading)) sim.heading = s.heading

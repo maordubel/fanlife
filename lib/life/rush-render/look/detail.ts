@@ -49,8 +49,9 @@ export function createDetail(scene: THREE.Scene, lite: boolean): Detail {
   }
   const dist2 = (it: Item) => { v.copy(it.c).applyMatrix4(it.o.matrixWorld).sub(eyeAt); v.y = 0; return v.lengthSq() }
   function update(eye: THREE.Vector3) {
-    eyeAt.copy(eye)
-    const n = Math.min(items.length, 160)
+    // (the lens jumped: a cut to a place ends on its door, and a hundred and sixty a frame brought it back half a second late)
+    const jump = eyeAt.distanceToSquared(eye) > 64; eyeAt.copy(eye)
+    const n = jump ? items.length : Math.min(items.length, 160)
     for (let k = 0; k < n; k++) {
       const it = items[cursor++ % items.length]!, reach = REACH * it.r
       const near = dist2(it) < reach * reach

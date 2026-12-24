@@ -11,7 +11,8 @@ import {hoodLevel} from '@/lib/life/hood/level'
 import {cityLevel} from '@/lib/life/hood/district/level'
 import {openGround} from '@/lib/life/rush/sim'
 import {startHood, stepHood} from '@/lib/life/hood/run'
-import {restore, snapshot} from '@/lib/life/hood/save'
+import {heldAt, HOMES, homesShut} from '@/lib/life/hood/homesShown'
+import {outOfShut, restore, snapshot} from '@/lib/life/hood/save'
 import {frontHeld, inVenue, VENUES, venuePlan, type VenuePlan} from '@/lib/life/hood/places/venue'
 
 const HOUSES = VENUES.filter(v => v !== 'park'), INK: Ink = {p: '#c8201f', s: '#ffffff', gr: false}, PLAIN: Ink = {p: '#808080', s: '#909090', gr: false}
@@ -101,5 +102,19 @@ describe('LIFE · a front is a wall (rule life-place-fronts §7)', () => {
         expect(openGround(lv, run.sim.x, run.sim.z), `${id} ${k}`).toBe(true); expect(frontHeld(v, run.sim.x, run.sim.z), `${id} ${k}`).toBeNull()
         if (inVenue(v, run.sim.x, run.sim.z)) expect(Math.abs(run.sim.x - v.door.x) < 0.5 || (run.sim.z - v.frontZ) * v.dir >= 2.5, `${id} ${k}`).toBe(true) }
     }
+  })
+  it('a life saved deep in a home whose time has not come wakes on its step, outside and free to walk', () => {
+    for (const id of ['hapoel-tel-aviv', 'panathinaikos']) {
+      const lv = cityLevel(hoodLevel({id, skin: {}, cast: {}, given: {}, nights: {}, things: null, born: 1980} as never, 1), JSON.parse(readFileSync(`public/life/city/${id}.json`, 'utf8')), 1), shut = homesShut({age: 12, flags: {}, mission: null})
+      for (const k of HOMES) { const v = lv.hood!.venues![k]!
+        for (let x = v.lot.x0 + 0.4; x < v.lot.x1; x += 0.9) for (let u = 0.4; u < Math.abs((v.dir > 0 ? v.lot.z1 : v.lot.z0) - v.frontZ); u += 0.9) {
+          const run = startHood(lv); run.sim.x = x; run.sim.z = v.frontZ + v.dir * u; const back = startHood(lv); restore(back, snapshot(run, 'Old', null, true)); outOfShut(back, shut)
+          expect(inVenue(v, back.sim.x, back.sim.z), `${id} ${k} ${x} ${u}`).toBe(false); expect(openGround(lv, back.sim.x, back.sim.z)).toBe(true)
+          const z = heldAt(v, back.sim.x, back.sim.z); if (z !== null) expect((z - v.frontZ) * v.dir, 'held on the street side').toBeLessThan(0) } }
+    }
+  })
+  it('no way in between a front and its corner', () => {
+    const v = venuePlan('cafe', 100, 200, 1)
+    for (const at of [v.lot.x0, v.lot.x1]) for (let dx = -0.14; dx <= 0.14; dx += 0.02) for (let deep = -0.28; deep < -0.001; deep += 0.02) { const q = frontHeld(v, at + dx, v.frontZ + deep); expect(q, `${dx} ${deep}`).not.toBeNull(); expect(inVenue(v, q!.x, q!.z)).toBe(false) }
   })
 })
