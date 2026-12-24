@@ -1166,7 +1166,7 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
         batch(envelope, keep, box.clone(), std('#b4b1a9', {roughness: 0.95}), parts.stone, !lite, 'leoforos-surrounds')
         batch(envelope, keep, box.clone(), std('#9a9da2', {metalness: 0.4, roughness: 0.6, map: x.cityTex?.('shutter', 1.5, 1) ?? null}), parts.shutter, false, 'district-ground-shops')
         batch(envelope, keep, box.clone(), std('#2b2f2d', {metalness: 0.5, roughness: 0.5}), parts.iron, false, 'leoforos-iron')
-        batch(envelope, keep, box.clone(), std('#f3e7d2', {roughness: 0.6, emissive: new THREE.Color('#ffd9b0'), emissiveIntensity: x.night ? 1.1 : 0.12}), parts.lamp, false, 'leoforos-lamps')
+        batch(envelope, keep, box.clone(), std('#f3e7d2', {roughness: 0.6, emissive: new THREE.Color('#ffd2b8'), emissiveIntensity: x.night ? 1.1 : 0.12}), parts.lamp, false, 'leoforos-lamps')
         const signs = leoforosSigns(parts.signs, keep); if (signs) envelope.add(signs)
         batch(envelope, keep, box.clone(), std('#2a7a48', {metalness: 0.3, roughness: 0.5}), rail, false, 'district-ground-rail')
       }
