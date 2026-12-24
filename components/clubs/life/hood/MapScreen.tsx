@@ -352,8 +352,9 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
             const q=toScreen(stop.x,stop.z)
             if(q.x<0||q.y<0||q.x>mapW||q.y>dim.h) return null
             return <g key={'bus'+i} transform={`translate(${q.x} ${q.y})`} pointerEvents="none">
-              <rect x={-15} y={-9} width={30} height={18} rx={4} fill="var(--life-map-sign)" />
-              <text textAnchor="middle" y={4} fontWeight={800} fontSize={10} fill="var(--life-map-paper)">{w('hood.map.pin.bus')}</text>
+              {/* the stop is a drawn bus, not a word: the word is wider than its sign in every language but English */}
+              <rect x={-11} y={-11} width={22} height={22} rx={5} fill="var(--life-map-sign)" stroke="var(--life-map-paper)" strokeWidth={1.5} />
+              <g fill="none" stroke="var(--life-map-paper)" strokeWidth={1.8} strokeLinejoin="round" strokeLinecap="round" aria-label={w('hood.map.pin.bus')}><rect x={-6} y={-6.5} width={12} height={10.5} rx={2} /><path d="M-6 -.5h12M-3.5 6.5V4.2M3.5 6.5V4.2" /></g>
               {near && stop.name && <text y={-13} textAnchor="middle" fill="var(--life-map-ink)" stroke="var(--life-map-paper)" strokeWidth={3} paintOrder="stroke" fontSize={11}>{stop.name}</text>}
             </g>
           })}
@@ -418,7 +419,7 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
       {/* now: what he is on his way to, and how far along the streets */}
       <div className={css.now} data-lifted={!!spot && !desk}>
         <span className={css.nowDot} style={{background: mark}} aria-hidden="true" />
-        <div><small>{w('hood.map.now')} · {clock ?? clockText(run.sim.t)}</small><b>{goal ? (wp ? wayLabel : objective) : w('hood.map.free')}</b>{goal && <span>{w('hood.map.route.m', {m: String(routeM)})}</span>}{beat && C && <span className={css.beatLine}>{w(beat.line)}</span>}</div>
+        <div><small>{w('hood.map.now')} · {clock ?? clockText(run.sim.t)}</small><b>{goal ? (wp ? wayLabel : objective) : w('hood.map.free')}</b>{goal && routeM >= 10 && <span>{w('hood.map.route.m', {m: String(routeM)})}</span>}{beat && C && <span className={css.beatLine}>{w(beat.line)}</span>}</div>
       </div>
 
       {desk ? (

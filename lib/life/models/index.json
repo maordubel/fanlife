@@ -651,15 +651,15 @@
    "file": "/life/games/field.glb",
    "phone": null,
    "far": null,
-   "kb": 413,
+   "kb": 391,
    "phoneKb": null,
-   "tris": 14158,
+   "tris": 13582,
    "farTris": null,
    "draws": 16,
    "size": [
-    24.05,
+    24.54,
     8.71,
-    46.2
+    46.21
    ],
    "source": "own work, built in Blender in this repository",
    "usedIn": [
@@ -2084,7 +2084,8 @@
     "lib/life/rush-render/acts/hands.ts",
     "lib/life/rush-render/acts/set.ts",
     "lib/life/rush-render/acts/ultras.ts",
-    "lib/life/rush-render/look/bloomfieldOld.ts"
+    "lib/life/rush-render/look/bloomfieldOld.ts",
+    "lib/life/rush-render/look/leoforosOutside.ts"
    ]
   },
   {
@@ -10707,6 +10708,7 @@
     "lib/life/hood/places/shop.ts",
     "lib/life/hood/shopSlots.ts",
     "lib/life/rush-render/look/district.ts",
+    "lib/life/rush-render/look/leoforosOutside.ts",
     "lib/life/rush-render/look/shop.ts",
     "lib/life/rush-render/look/shopGoods.ts",
     "lib/life/rush-render/look/things.ts",

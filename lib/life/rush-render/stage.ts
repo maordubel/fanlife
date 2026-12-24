@@ -60,7 +60,7 @@ import {inVenue, type VenueId} from '@/lib/life/hood/places/venue'
 import {dressVenue, type VenueDress} from './look/venue'
 import {hoodWord} from '@/lib/life/hood/words'
 import {schoolRoomAt, type SchoolRoom} from '@/lib/life/hood/places/school'
-import {yardOpen} from '@/lib/life/hood/school'
+import {crewHere, type Crew} from '@/lib/life/hood/crews'
 import {lensYaw, type LensYaw} from '@/lib/life/hood/steer'
 import {roomAt, type RoomId} from '@/lib/life/hood/places/home'
 import {armInFlat, chaseRig, flatWalls, mixRig, roomRig} from '@/lib/life/hood/places/frame'
@@ -886,11 +886,11 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
   // some of the walkers walk a dog, some carry their shopping (look/streetLife.ts): the hood's streets only
   let streetLife: StreetLife | null = null
   if (level.hood) { try { streetLife = dressStreetLife({scene, level, keep, seed: spec.seed, night: spec.time === 'night', lite}) } catch { streetLife = null } }
-  // the yard's children come from the hood's own list: the host takes them off the level's standers after school hours
+  // who comes and goes with the hour comes from the hood's own list (crews.ts): the host takes them off the level's standers
   /** the street's short memory of who has just reacted to him (streetBrain.ts) */
   const brain = newBrain(), noticeSeed = spec.seed
-  const yardKid: boolean[] = [], kidSet = new Set(level.hood?.yardKids ?? [])
-  ;[...level.standers.filter(s => !kidSet.has(s)), ...kidSet].forEach((s, i) => { if (s.hidden) return; yardKid[people.length] = kidSet.has(s); people.push({x: s.x, z: s.z, face: s.face, look: s.look, mode: s.role === 'rival' ? 'rival' : 'stand', idx: i, react: 0, turn: s.face, bubbleAt: -9, ...(s.work ? {work: s.work} : {}), ...(s.sit ? {sit: true} : {}), ...(s.cast ? {cast: s.cast, meet: 0} : {})}) })
+  const crewOf: (Crew | undefined)[] = [], crewSet = new Set(level.hood?.crews ?? [])
+  ;[...level.standers.filter(s => !crewSet.has(s)), ...crewSet].forEach((s, i) => { if (s.hidden) return; crewOf[people.length] = s.crew; people.push({x: s.x, z: s.z, face: s.face, look: s.look, mode: s.role === 'rival' ? 'rival' : 'stand', idx: i, react: 0, turn: s.face, bubbleAt: -9, ...(s.work ? {work: s.work} : {}), ...(s.sit ? {sit: true} : {}), ...(s.cast ? {cast: s.cast, meet: 0} : {})}) })
   const tgt = level.targets[0]
   if (tgt?.kind === 'person' && tgt.look) people.push({x: tgt.x, z: tgt.z, face: Math.PI, look: tgt.look, mode: 'target', idx: 0, react: 0, turn: Math.PI, bubbleAt: -9})
   const N = Math.max(1, people.length)
@@ -1126,7 +1126,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
     shopping = createShopScene({scene, plans: level.hood.shops, lite, keep, colours: () => ({p: ok(skin.p, '#8a8f99'), s: ok(skin.s, '#f3efe6'), wood: '#8a5a3a', tag: '#f3efe6', ink: '#1d1c1f', real: '#14161a'})}) } catch (e) { builtFail('shopping', e) } }
   // the rest of the neighbourhood (look/venue.ts): every place of the bible's atlas, walked into
   const venueDress: Partial<Record<VenueId, VenueDress>> = {}
-  for (const [id, vp] of Object.entries(level.hood?.venues ?? {}) as [VenueId, NonNullable<NonNullable<typeof level.hood>['venues']>[VenueId]][]) { if (!vp) continue; try { venueDress[id] = dressVenue({scene, plan: vp, skin, lite, night, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin), sign: hoodWord(`hood.place.${id}`)}) } catch (e) { builtFail('venue:' + id, e) /* a place that cannot be built leaves its lot to the street */ } }
+  for (const [id, vp] of Object.entries(level.hood?.venues ?? {}) as [VenueId, NonNullable<NonNullable<typeof level.hood>['venues']>[VenueId]][]) { if (!vp) continue; try { venueDress[id] = dressVenue({scene, plan: vp, skin, lite, night, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin), sign: hoodWord(`hood.place.${id}`), club: level.hood?.city?.district.club}) } catch (e) { builtFail('venue:' + id, e) /* a place that cannot be built leaves its lot to the street */ } }
   // the court beside the second side street (look/court.ts); a court that cannot be built leaves the old painted rectangle
   const kerbs = [...((scene.userData.kerbCars ?? []) as {x: number; z: number; ry: number}[])]
   if (level.hood?.court) { try { kerbs.push(...dressCourt({scene, plan: level.hood.court, skin, lite, night, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin), rnd: seeded(spec.seed ^ 5190337)}).parked) } catch (e) { builtFail('pitch', e) } }
@@ -1682,7 +1682,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
     // would cross that line this frame is simply not in it (seen once: a stranger's head across Dad's first line)
     const lensTo = view.film ? view.film.hero : talkK > 0.4 && talkFace ? talkFace : null, lx0 = cam.position.x, lz0 = cam.position.z
     const lvx = lensTo ? lensTo.x - lx0 : 0, lvz = lensTo ? lensTo.z - lz0 : 0, lv2 = lvx * lvx + lvz * lvz || 1
-    const yardIn = yardOpen(clock)
+    const crewDay = {clock, ground: !groundQuiet}
     // indoors the walls hide the street: only somebody in the rooms, or in the doorway's own view, is drawn
     const hm = level.hood?.home, indoors = !!(hm && roomAt(hm, sim.x, sim.z))
     const inRoom = indoors || Object.values(level.hood?.venues ?? {}).some(v => v?.rooms.some(r => !r.open && sim.x > r.x0 && sim.x < r.x1 && sim.z > r.z0 && sim.z < r.z1)) || !!level.hood?.shops && (['club', 'fanlife'] as const).some(id => inShop(level.hood!.shops![id], sim.x, sim.z))
@@ -1712,9 +1712,9 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
     for (let i = 0; i < people.length; i++) {
       const p = people[i]!
       if (indoors && hm && !roomAt(hm, p.x, p.z) && (p.x - hm.door.x) ** 2 + (p.z - hm.door.z) ** 2 > 36) { const gone = extras[i]; if (gone) gone.visible = false; continue }
-      // the yard's children are there while there is a school day's light (school.ts)
+      // the yard's children on a school day, the knot at the gate on a match day (crews.ts)
       if (staged?.(p.x, p.z) && p.mode !== 'target') { const gone = extras[i]; if (gone) gone.visible = false; continue }
-      if (!yardIn && yardKid[i]) { const gone = extras[i]; if (gone) gone.visible = false; continue }
+      if (crewOf[i] && !crewHere(crewOf[i], crewDay)) { const gone = extras[i]; if (gone) gone.visible = false; continue }
       // the cast book's people are there in their own years only (castBook.ts)
       if (p.cast && (heroAgeNow() < p.cast.from || heroAgeNow() > p.cast.to)) { const gone = extras[i]; if (gone) gone.visible = false; continue }
       // from the terrace the street behind the far stand is out of sight: nobody passing there is drawn on the grass
@@ -2391,7 +2391,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
       // arm against its walls); the school, the shops and the places are bigger rooms and keep their sunk walls
       cutAway(schIn ? (schIn === 'class' ? 'class' : 'corridor') : 'off')
       for (const k of ['club', 'fanlife'] as const) shopDress[k]?.cut(k === shopIn,false,cam.position,sim)
-      for (const [k, dv] of Object.entries(venueDress)) dv?.cut(!!venIn && k === venIn.id,false,cam.position,sim)
+      for (const [k, dv] of Object.entries(venueDress)) { dv?.cut(!!venIn && k === venIn.id,false,cam.position,sim); if (venIn && k === venIn.id) dv?.outside(day ? day.dark : night) }
       thresholds?.update(sim.x, sim.z, hmIn ? 'home' : shopIn ? 'shop-' + shopIn : venIn ? 'venue-' + venIn.id : level.hood?.hall && inHall(level.hood.hall, sim.x, sim.z) ? 'hall' : null, day ? day.light.lit : night ? 1 : 0.2, dt)
       const roomFrames = Math.min(6, Math.max(0, dtReal * 60))
       if (shopIn || venIn) roomLight.color.lerp(roomTone.set(roomTones[shopIn || venIn!.id] ?? '#fff1dc'),1 - Math.pow(.87, roomFrames))

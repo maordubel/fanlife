@@ -14,8 +14,11 @@ export const BIG_ART: Readonly<Record<string, {art: WallArt; u: number; y: numbe
   'media/Press desk': {art: 'cork', u: 2.42, y: 1.6, w: 1.2, h: 0.8, frame: '#6b4a32'},
   'station/Waiting hall': {art: 'route', u: 5, y: 1.6, w: 2.4, h: 1.05, frame: '#2b2f3a'},
   'adult_home/Family room': {art: 'ground', u: 3.0, y: 1.75, w: 1.3, h: 0.78, frame: '#4a3426'},
-  'business/Shop floor': {art: 'pennants', u: 3.5, y: 1.95, w: 1.7, h: 0.85, frame: '#e4e0d8'},
+  'business/Shop floor': {art: 'pennants', u: 2.55, y: 1.95, w: 1.7, h: 0.85, frame: '#e4e0d8'},
   'flat_cheap/The room': {art: 'pennants', u: 1.5, y: 1.65, w: 1.1, h: 0.6, frame: '#8a6a48'},
+  // over the bed: a room that was slept in had one wall with nothing on it
+  'flat_average/Bedroom': {art: 'ground', u: 2.1, y: 1.78, w: 1.15, h: 0.7, frame: '#f1ece2'},
+  'flat_luxury/Bedroom': {art: 'sea', u: 2.4, y: 1.82, w: 1.5, h: 0.92, frame: '#2b2f33'},
   'flat_average/Living room': {art: 'sea', u: 1.4, y: 1.65, w: 1.15, h: 0.7, frame: '#f1ece2'},
 }
 

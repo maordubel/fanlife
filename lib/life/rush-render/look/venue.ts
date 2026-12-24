@@ -13,6 +13,8 @@ import {CUT_WALL} from './home'
 import {wallSkin} from './wallSkin'
 import {BIG_ART, FRAME_ART, wallArt, windowView, type WallArt} from './wallArt'
 import {rugTexture, type RugKind} from './rug'
+import {MATCH_BOARD, venueSigns} from '@/lib/life/hood/places/venueSigns'
+import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import {placeProp, type Face, type PropId, type PropPlace} from './props'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
 import type {Rect} from '@/lib/life/hood/places/lens'
@@ -25,8 +27,9 @@ export type VenueCtx = {
   floor: (kind: 'boards' | 'tiles' | 'concrete', m: THREE.MeshStandardMaterial) => THREE.MeshStandardMaterial
   banned: (hex: string) => boolean
   /** the words over the door (the place's own name) */ sign: string
+  /** whose town it is: the boards on its walls (places/venueSigns.ts) */ club?: string | null
 }
-export type VenueDress = {cut: CutRoom; lights: THREE.PointLight[]}
+export type VenueDress = {cut: CutRoom; lights: THREE.PointLight[]; /** what is outside its windows: the street by day or by night */ outside(dark: boolean): void}
 
 /** each place's own palette: walls, floor, trim (the club's colour only where a supporter would put it) */
 const LOOK: Record<string, {wall: string; floor: string; trim: string; kind: 'boards' | 'tiles' | 'concrete'; warm: boolean}> = {
@@ -57,7 +60,8 @@ function signTexture(text: string, bg: string, fg: string): THREE.CanvasTexture 
 
 export function dressVenue(c: VenueCtx): VenueDress {
   const {scene, plan: p, keep, std} = c
-  const lk = LOOK[p.id] ?? LOOK.office!
+  const lk = LOOK[p.id] ?? LOOK.office!, words = venueSigns(c.club)
+  const panes: THREE.MeshBasicMaterial[] = []
   const club = c.banned(c.skin.p) ? '#8a8f99' : c.skin.p, second = c.banned(c.skin.s) ? '#f3efe6' : c.skin.s
   const y = p.y, T = 0.16, top = y + p.ceiling, H = top + 1.4, d = p.dir, L = p.lot, fz = p.frontZ
   const zr = (a: number, b: number) => ({z0: Math.min(a, b), z1: Math.max(a, b)})
@@ -121,6 +125,7 @@ export function dressVenue(c: VenueCtx): VenueDress {
   if (r0.open) for (const sd of [-1, 1]) at('#3a3d44', p.door.x + sd * (p.door.w / 2 + 0.05), fz, 0.1, 0.1, y, y + 2.5)
 
   /* the real furniture (CC0, `props.ts`): the boxes drawn since a mark leave the instanced pack when the piece is first drawn */
+  const pane = () => { const m = keep(new THREE.MeshBasicMaterial({color: '#ffffff'})); panes.push(m); return m }
   let packed: ((list: Bx[]) => void) | null = null
   const mark = () => boxes.length
   const swap = (m: number, id: PropId, o: Omit<PropPlace, 'replaces' | 'shown'>, end?: number) => { const drawn = boxes.slice(m, end)
@@ -172,12 +177,17 @@ export function dressVenue(c: VenueCtx): VenueDress {
         swap(m0, outdoor ? 'monobloc' : 'chair-blue', {x: cx, y, z: cz, face: p.id==='cafe' && d<0 ? 'z+' : 'z-', turn: ((cx * 5.1 + cz * 2.3) % 1 - 0.5) * 0.3, h: outdoor ? 0.86 : 0.92, ...(outdoor ? {} : {tint: p.id === 'cafe' ? '#8a6446' : '#5a4636', tintK: 0.7})}); break }
       case 'sofa': if (/bed/.test(o) && !/sofa/.test(o)) { // a double bed: the frame, the mattress, two pillows, the cover turned back
           bx(wood, t, y, y + 0.32); bx(wood, {x0: t.x0, x1: t.x1, z0: t.z1 - 0.06, z1: t.z1}, y, y + 0.95)
-          bx('#ece6d8', {x0: t.x0 + 0.04, x1: t.x1 - 0.04, z0: t.z0 + 0.04, z1: t.z1 - 0.06}, y + 0.32, y + 0.5)
-          for (const k of [0.27, 0.73]) at('#f6f2ea', t.x0 + w * k, t.z1 - 0.24, w * 0.38, 0.3, y + 0.5, y + 0.62)
-          bx(p.id === 'flat_luxury' ? '#5d6460' : p.id === 'flat_cheap' ? '#7a5a4a' : '#6f5a7a', {x0: t.x0 + 0.02, x1: t.x1 - 0.02, z0: t.z0 + 0.02, z1: t.z1 - 0.55}, y + 0.5, y + 0.54); break }
-        { const m0 = mark(); bx(club, t, y + 0.12, y + 0.42); bx(club, {x0: t.x0, x1: t.x1, z0: t.z1 - 0.2, z1: t.z1}, y + 0.42, y + 0.86); for (const sx of [t.x0, t.x1 - 0.14]) bx(club, {x0: sx, x1: sx + 0.14, z0: t.z0, z1: t.z1}, y + 0.42, y + 0.62)
+          // the bedding is soft: rounded, in cloth, the cover falling over the sides and turned back at the pillows
+          const soft = (hex: string, u: number, v: number, sw: number, sd: number, lo: number, hi: number, r: number, k: 'weave' | 'velour' = 'weave') => { const m = new THREE.Mesh(keep(new RoundedBoxGeometry(sw, hi - lo, sd, 3, Math.min(r, (hi - lo) / 2))), keep(surfaceMaterial(std, k, hex, {lite: c.lite, repeat: [sw * 2, sd * 2], scale: 0.35}))); m.position.set(u, y + (lo + hi) / 2, v); m.receiveShadow = true; m.castShadow = !c.lite; scene.add(m); return m }
+          const cover = p.id === 'flat_luxury' ? '#5d6460' : p.id === 'flat_cheap' ? '#7a5a4a' : '#6f5a7a', fold = '#' + new THREE.Color(cover).lerp(new THREE.Color('#f6f2ea'), 0.72).getHexString()
+          soft('#ece6d8', cx, cz - 0.02, w - 0.06, dd - 0.1, 0.3, 0.5, 0.07)
+          soft(cover, cx, cz - 0.3, w + 0.04, dd - 0.6, 0.24, 0.56, 0.08, 'velour'); soft(fold, cx, t.z1 - 0.66, w + 0.05, 0.24, 0.44, 0.585, 0.05)
+          for (const k of [0.27, 0.73]) { const pl = soft('#f6f2ea', t.x0 + w * k, t.z1 - 0.27, w * 0.4, 0.36, 0.5, 0.66, 0.08); pl.rotation.x = -0.22; pl.rotation.y = k < 0.5 ? 0.05 : -0.04 }
+          break }
+        // (drawn in the leather's own brown, a hand inside its shape: until the real one arrives it is a dark sofa, not a red box)
+        { const m0 = mark(), hide = '#33261f'; bx(hide, t, y + 0.12, y + 0.42); bx(hide, {x0: t.x0 + 0.06, x1: t.x1 - 0.06, z0: t.z1 - 0.2, z1: t.z1}, y + 0.42, y + 0.74); for (const sx of [t.x0, t.x1 - 0.14]) bx(hide, {x0: sx, x1: sx + 0.14, z0: t.z0, z1: t.z1}, y + 0.42, y + 0.62)
         // seat cushions a shade paler, worn in the middle, and the dark feet under it
-        const n = Math.max(2, Math.round(w / 0.62)), cw = (w - 0.32) / n; for (let k = 0; k < n; k++) bx('#' + new THREE.Color(club).lerp(new THREE.Color('#f4efe4'), 0.12 + (k % 2) * 0.04).getHexString(), {x0: t.x0 + 0.16 + k * cw + 0.01, x1: t.x0 + 0.16 + (k + 1) * cw - 0.01, z0: t.z0 + 0.04, z1: t.z1 - 0.2}, y + 0.42, y + 0.5)
+        const n = Math.max(2, Math.round(w / 0.62)), cw = (w - 0.32) / n; for (let k = 0; k < n; k++) bx('#' + new THREE.Color(hide).lerp(new THREE.Color('#f4efe4'), 0.05 + (k % 2) * 0.02).getHexString(), {x0: t.x0 + 0.16 + k * cw + 0.01, x1: t.x0 + 0.16 + (k + 1) * cw - 0.01, z0: t.z0 + 0.04, z1: t.z1 - 0.2}, y + 0.42, y + 0.5)
         for (const [u, v] of [[0.05, 0.05], [0.95, 0.05], [0.05, 0.95], [0.95, 0.95]] as const) at(dark, t.x0 + w * u, t.z0 + dd * v, 0.05, 0.05, y, y + 0.12)
         // a buttoned leather sofa, dyed toward the club's colour (its back to the wall at z1, as drawn)
         swap(m0, 'sofa-leather', {x: cx, y, z: cz, face: 'z-', w, d: dd, h: 0.8, tint: club, tintK: 0.45}); break }
@@ -281,7 +291,7 @@ export function dressVenue(c: VenueCtx): VenueDress {
         }
         if (!ticket && typeof document !== 'undefined') { // a home's window: the street's light behind a sash, a sill, two curtains
           const X = (u: number, out: number) => cx + Math.cos(yaw) * u - Math.sin(yaw) * out, Z = (u: number, out: number) => cz - Math.sin(yaw) * u - Math.cos(yaw) * out
-          const v = new THREE.Mesh(keep(new THREE.PlaneGeometry(1.3, 1.15)), keep(new THREE.MeshBasicMaterial({map: keep(windowView(!!c.night)), color: c.night ? '#c8ccd8' : '#ffffff'}))); v.position.set(X(0, 0.2), y + 1.62, Z(0, 0.2)); v.rotation.y = yaw + Math.PI; scene.add(v)
+          const v = new THREE.Mesh(keep(new THREE.PlaneGeometry(1.3, 1.15)), pane()); v.position.set(X(0, 0.2), y + 1.62, Z(0, 0.2)); v.rotation.y = yaw + Math.PI; scene.add(v)
           for (const u of [-0.67, 0, 0.67]) at('#efeae0', X(u, 0.19), Z(u, 0.19), u ? 0.07 : 0.045, 0.05, y + 1.02, y + 2.23, yaw)
           at('#efeae0', X(0, 0.19), Z(0, 0.19), 1.41, 0.05, y + 2.18, y + 2.25, yaw); at('#efeae0', X(0, 0.15), Z(0, 0.15), 1.5, 0.16, y + 1.0, y + 1.05, yaw)
           const cloth = p.id === 'flat_luxury' ? '#d8d2c6' : p.id === 'flat_cheap' ? '#b98f74' : '#8fa9b5'
@@ -319,12 +329,12 @@ export function dressVenue(c: VenueCtx): VenueDress {
     const room=p.rooms[0]!, back=d>0?room.z1:room.z0, x=(room.x0+room.x1)*.5
     const panel=(col:string,u:number,out:number,width:number,depth:number,lo:number,hi:number)=>
       at(col,x+u,back-d*out,width,depth,y+lo,y+hi)
-    const board=(u:number,h:number,w:number,height:number,lines:string[],bg:string,fg:string,live=false)=>{
+    const board=(u:number,h:number,w:number,height:number,lines:readonly string[],bg:string,fg:string,live=false)=>{
       const cv=document.createElement('canvas');cv.width=512;cv.height=256
       const g=cv.getContext('2d')!
       const draw=(rows:readonly string[])=>{
       g.fillStyle=bg;g.fillRect(0,0,512,256);g.strokeStyle=fg;g.lineWidth=4;g.strokeRect(10,10,492,236)
-      g.textAlign='center';g.fillStyle=fg
+      g.textAlign='center';g.fillStyle=fg;g.direction=/[\u0590-\u05ff]/.test(rows.join(''))?'rtl':'ltr'
       rows.forEach((s,i)=>{g.font=i?'600 33px Georgia':'900 55px Georgia';g.fillText(s,256,rows.length===1?145:75+i*62,466)})}
       draw(lines)
       const tex=keep(new THREE.CanvasTexture(cv));tex.colorSpace=THREE.SRGBColorSpace
@@ -340,13 +350,13 @@ export function dressVenue(c: VenueCtx): VenueDress {
       for(const side of [-1,1]) panel('#4d4946',side*.64,.22,.07,.17,1.1,2.2)
       panel('#584e49',0,.22,1.36,.17,2.1,2.19)
       panel('#273641',0,.11,1.25,.04,1.1,2.12)
-      board(0,2.46,1.52,.41,['TICKETS'],'#283942','#efe6cf')
-      board(1.28,1.68,.94,.62,['ADMISSION','FAMILY','TERRACE'],'#314a49','#eee9db')
+      board(0,2.46,1.52,.41,[words.tickets],'#283942','#efe6cf')
+      board(1.28,1.68,.94,.62,words.prices,'#314a49','#eee9db')
     }else{
       for(let j=0;j<32;j++)panel(j%2?'#704936':'#78523c',(j-15.5)*.216,.026,.209,.042,.11,1.09)
       panel('#473328',0,.062,6.98,.12,1.09,1.17)
-      board(2,2.16,1.73,.98,['CAFÉ','Coffee   ·   Tea','Lemonade'],'#25423b','#f2e7d2',true)
-      board(0,2.18,1.86,.41,[c.skin.initials||'MATCH DAY'],club,'#f8f2e3')
+      board(2,2.16,1.73,.98,words.cafe,'#25423b','#f2e7d2',true)
+      board(0,2.18,1.86,.41,[words.club??(c.skin.initials||MATCH_BOARD)],club,'#f8f2e3')
       for(const h of [1.38,1.98]){
         panel('#50382b',-2,.135,1.94,.27,h,h+.055)
         for(let i=0;i<8;i++){
@@ -407,5 +417,14 @@ export function dressVenue(c: VenueCtx): VenueDress {
   }
   // lit by the stage's one interior light while he is inside (no light of its own)
   const lights: THREE.PointLight[] = []
-  return {cut, lights}
+  // the hour of the street behind the glass, painted once for each half of the day and only where there is a window
+  const views: Partial<Record<'day' | 'night', THREE.Texture>> = {}
+  let shownDark: boolean | null = null
+  const outside = (dark: boolean) => {
+    if (!panes.length || dark === shownDark) return
+    shownDark = dark; const k = dark ? 'night' : 'day', map = views[k] ??= keep(windowView(dark))
+    for (const m of panes) { m.map = map; m.color.set(dark ? '#c8ccd8' : '#ffffff'); m.needsUpdate = true }
+  }
+  outside(c.night)
+  return {cut, lights, outside}
 }

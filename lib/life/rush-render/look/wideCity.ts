@@ -207,7 +207,7 @@ export function* standWideSteps(x: Ctx, c: WideCity): Generator<void, {meshes: T
   // the earth itself out to the reach, under the district's own yard (which stops 200 m past its bounds)
   { const e = new THREE.Color(x.district.club === 'panathinaikos' ? '#aaa395' : '#b3aca0'), X0 = B.x0 - R - 100, X1 = B.x1 + R + 100, Z0 = B.z0 - R - 100, Z1 = B.z1 + R + 100, y = -0.3
     gp.push(X0, y, Z0, X0, y, Z1, X1, y, Z0, X1, y, Z0, X0, y, Z1, X1, y, Z1); for (let k = 0; k < 6; k++) gc.push(e.r, e.g, e.b) }
-  function* flat(list: readonly Float32Array[], hex: string, y: number) {
+  function* flat(list: readonly Float32Array[], hex: string, y: number, sinks = false) {
     const k = new THREE.Color(x.banned(hex) ? '#8a8a84' : hex)
     let seen = 0
     for (const p of list) {
@@ -219,10 +219,15 @@ export function* standWideSteps(x: Ctx, c: WideCity): Generator<void, {meshes: T
       const yy = Math.abs(signedArea(p)) > 250_000 ? -0.15 : y
       { let cx = 0, cz = 0; for (let i = 0; i < n; i++) { cx += p[i * 2]!; cz += p[i * 2 + 1]! } if (inD(cx / n, cz / n)) continue }
       const tri = THREE.ShapeUtils.triangulateShape(Array.from({length: n}, (_, i) => new THREE.Vector2(p[i * 2]!, p[i * 2 + 1]!)), [])
-      for (const t of tri) for (const i of up(p, t[0]!, t[1]!, t[2]!)) { gp.push(p[i * 2]!, yy, p[i * 2 + 1]!); gc.push(k.r, k.g, k.b) }
+      // a green that runs on under the district's streets lies below its paving: only what is past the yard is seen (the
+      // hill's polygon showed as a bare green floor along Leoforos's own walls)
+      const under = sinks && tri.some(t => { const [a, b, c2] = t as [number, number, number], ax = p[a * 2]!, az = p[a * 2 + 1]!, ux = p[b * 2]! - ax, uz = p[b * 2 + 1]! - az, vx = p[c2 * 2]! - ax, vz = p[c2 * 2 + 1]! - az, n = Math.min(60, Math.ceil(Math.max(Math.hypot(ux, uz), Math.hypot(vx, vz)) / 12))
+        for (let i = 0; i <= n; i++) for (let j = 0; i + j <= n; j++) if (inD(ax + (ux * i + vx * j) / n, az + (uz * i + vz * j) / n)) return true
+        return false })
+      for (const t of tri) for (const i of up(p, t[0]!, t[1]!, t[2]!)) { gp.push(p[i * 2]!, under ? Math.min(yy, -0.14) : yy, p[i * 2 + 1]!); gc.push(k.r, k.g, k.b) }
     }
   }
-  yield* flat(c.green, PARK, 0.02); yield* flat(c.sand, SAND, 0.02); yield* flat(c.water, WATER, 0.025)
+  yield* flat(c.green, PARK, 0.02, true); yield* flat(c.sand, SAND, 0.02); yield* flat(c.water, WATER, 0.025)
   const rk = new THREE.Color(ROAD)
   let roadsSeen = 0
   for (const r of c.roads) {

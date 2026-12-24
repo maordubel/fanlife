@@ -709,6 +709,11 @@
 .lgFirst button { grid-column: 2; grid-row: 1 / span 2; min-inline-size: 64px; padding-inline: 12px; border: 1.5px solid var(--lg-ink); border-radius: 999px; background: none; color: inherit; font-family: var(--lg-head); letter-spacing: .04em; cursor: pointer; }
 @keyframes lgFirstIn { from { opacity: 0; transform: translateY(-8px); } }
 @media (prefers-reduced-motion: reduce) { .lgFirst { animation: none; } }
+/* on a phone it never lies over the title and the close button of the screen it explains */
+@media (max-width: 899px) {
+  .lgFirst[data-on='map'], .lgFirst[data-on='shop'] { inset-block-start: calc(var(--lg-safe-t) + 84px); }
+  .lgFirst[data-on='cupboard'], .lgFirst[data-on='notebook'] { inset-block-start: auto; inset-block-end: calc(var(--lg-safe-b) + 16px); }
+}
 @media (min-width: 900px) { .lgFirst { inset-inline: auto 24px; inset-block-start: auto; inset-block-end: 24px; } }
 
 /* the narrator (story/narrator.ts): his line over the film, low on the picture, a voice and not a caption */

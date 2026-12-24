@@ -357,5 +357,8 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
       if(onRoad(d,place.x,place.z,0)){ const q=kerbside(d,place.x,place.z,12,0.4) ?? standSpot(city,place.x,place.z); place.x=q.x; place.z=q.z }
     })
   }
+  // whoever was moved is a new body: the yard's children are read again from the people who really stand in this city
+  // (they were kept as copies: drawn twice, and the ones on the pavement never went home)
+  if (city.hood) city.hood = {...city.hood, yardKids: city.standers.filter(k => k.crew === 'yard'), crews: city.standers.filter(k => k.crew)}
   return city
 }

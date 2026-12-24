@@ -7,3 +7,5 @@ The stadium has a crowd only during a match, never always (owner, 23.12.2026).
 - The building, its boards and its grass never change with the day.
 
 Held by `tests/life-ground-day.test.ts`.
+
+The same holds outside: the knot of supporters at the gate stands there only when the ground is full (`lib/life/hood/crews.ts`).
