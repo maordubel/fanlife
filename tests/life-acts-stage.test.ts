@@ -125,3 +125,11 @@ describe('LIFE · the phone experience of every act: one line, in his language',
     for (const k of new Set(seen)) expect(en[k], k).toBeTruthy()
   })
 })
+
+describe('nobody of the street stands in a game', () => {
+  it('whoever stood where it is played is out of its picture, and back when it ends', async () => {
+    const src = (await import('node:fs')).readFileSync('lib/life/rush-render/stage.ts', 'utf8')
+    expect(src).toMatch(/staged\?\.\(f\.position\.x, f\.position\.z\) && !wa\.cast\.some/)
+    expect(src).toMatch(/for \(const \[id, f\] of aside\) f\.visible = !goneNow\.includes\(id\)/)
+  })
+})

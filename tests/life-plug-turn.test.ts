@@ -124,7 +124,7 @@ describe('the spanner is in his hand', () => {
     const g = drawTurn(lifeBench() as never)
     for (const ang of [0.3, 1.6, 2.9, -1.1]) {
       const s = make('down'); s.i = s.jobs.findIndex(j => j.id === 'bell'); s.b = 0; s.phase = 'turn'; s.ang = ang
-      g.draw(frameOf(s as never, {x: 0, z: 0, yaw: 0} as never, {aspect: ASPECT, still: true, entry: null, shake: {u: 0, y: 0}} as never) as never, 0.016)
+      g.draw(frameOf(s as never, {x: 0, z: 0, yaw: 0} as never, {aspect: ASPECT, still: true, entry: null, shake: {u: 0, y: 0}} as never) as never)
       let m: THREE.Object3D | null = null; g.group.traverse(o => { if (o.name.endsWith('spanner')) m = o }); const o = m as unknown as THREE.Object3D; o.updateMatrixWorld(true)
       const tip = new THREE.Vector3(-TURN.arm, 0, 0).applyMatrix4(o.matrixWorld), f = fistAt(SPOT.bell.bolts[0]!, ang, !!SPOT.bell.floor)
       expect(Math.hypot(-tip.x - f.u, tip.y - f.y), String(ang)).toBeLessThan(0.02)

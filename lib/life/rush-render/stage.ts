@@ -814,6 +814,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
   const carOwner = Int32Array.from({length: Math.max(1, nCars)}, (_, i) => i)
   // (a desk draws every car as it did: only the packing, which drops the bars scaled to nothing and the car at 1e5)
   const rolled = new Set<THREE.Object3D>()
+  /** the street's own people who stood where an act is played: out of its picture, and back when it ends */
+  const aside = new Map<string, THREE.Object3D>(); let goneNow: readonly string[] = []
   let staged: ((x: number, z: number) => boolean) | null = null, stagedAct: string | undefined, stagedAt: object | undefined
   const carSeen = (x: number, z: number) => { if (!lite) return true; const dx = x - carEx, dz = z - carEz, d2 = dx * dx + dz * dz; return d2 < 64 || (d2 < carFar2 && inPicture(x, 1, z, 5)) }
   /** the district's real cars drive for the drawn ones once they are in (look/fleet.ts) */
@@ -2063,6 +2065,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
     const sp = sim.speed
     const tired = sim.stamina < 0.25
     if (rowFans.size && !(af && arena)) rowFans.forEach(f => { f.visible = false })
+    if (aside.size && !(af && arena)) { for (const [id, f] of aside) f.visible = !goneNow.includes(id); aside.clear() }
     if (watchers.length && !(af && arena)) for (const f of watchers) f.visible = false
     if (filmKid) filmKid.visible = !!film && film.cast.some(c => c.who === 'kid')
     for (const [who, f] of filmExtras) f.visible = !!film && film.cast.some(c => c.who === who)
@@ -2151,6 +2154,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
       for (const g of watchers) g.visible = false
       rowFans.forEach(g => { g.visible = false })
       for (const c of wa.cast) { const f = c.who.startsWith('row:') ? rowFan(c.who) : named.get(c.who); if (f) { f.visible = true; put(f, c); if (rowFans.has(c.who)) { standers.delete(f); f.position.y = c.y } } }
+      for (const [id, f] of named) if (f !== hero && f.visible && staged?.(f.position.x, f.position.z) && !wa.cast.some(c => c.who === id || named.get(c.who) === f)) { f.visible = false; aside.set(id, f) }
       // what they hold goes into the hands as they are now (after the pose)
       arena.hold(af, (who, side, at, axis) => humanGrip(who === 'hero' ? hero : named.get(who), side, at, axis))
     } else if (!heroCar) {
@@ -2974,7 +2978,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
     makeHorizon()
   }
   const setClock = (minutes: number) => { clock = minutes }
-  const setGone = (ids: readonly string[]) => { for (const [id, f] of named) f.visible = !ids.includes(id) }
+  const setGone = (ids: readonly string[]) => { goneNow = ids; for (const [id, f] of named) f.visible = !ids.includes(id) }
   // the bill frames on the lamp posts of the open street (look/boards.ts)
   if (level.hood && duskDress && !level.hood.city) {
     bills = dressBoards({scene, level, lite, banned: h => bannedColour(h, skin), town: townOfClub(spec.skin, skin.town), year: billYear()})
