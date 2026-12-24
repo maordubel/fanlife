@@ -78,7 +78,7 @@ sweep() {
 }
 
 sizes() {
-  images | jq -r --arg base "$BASE/" 'group_by(.package)[] | "\(.[0].package | ltrimstr($base)): \(length) images, \([.[].metadata.imageSizeBytes // "0" | tonumber] | add / 1e8 | round / 10) GB"' || true
+  images | jq -r --arg base "$BASE/" 'group_by(.package)[] | "\(.[0].package | ltrimstr($base)): \(length) images, \([.[].metadata.imageSizeBytes | (tonumber? // 0)] | add / 1e8 | round / 10) GB"' || true
 }
 
 # month to date by service: <metric> → {"fanlife": 1234, ...}
