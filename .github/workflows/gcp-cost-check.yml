@@ -1,0 +1,60 @@
+name: Google Cloud · cost check
+
+# Read-only: how much Artifact Registry holds and how much Cloud Run used, against the free tier. Changes nothing.
+on:
+  push:
+    branches: [claude/cool-fermat-1c8777]
+    paths: ['.github/workflows/gcp-cost-check.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - id: cfg
+        run: |
+          for k in project region repository workloadIdentityProvider serviceAccount; do
+            echo "$k=$(jq -r ".$k" deploy/cloudrun/target.json)" >> "$GITHUB_OUTPUT"; done
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ steps.cfg.outputs.workloadIdentityProvider }}
+          service_account: ${{ steps.cfg.outputs.serviceAccount }}
+      - uses: google-github-actions/setup-gcloud@v2
+      - name: Measure
+        env:
+          P: ${{ steps.cfg.outputs.project }}
+          R: ${{ steps.cfg.outputs.region }}
+          REPO: ${{ steps.cfg.outputs.repository }}
+        run: |
+          set +e
+          T=$(gcloud auth print-access-token); H="Authorization: Bearer $T"
+          AR="https://artifactregistry.googleapis.com/v1/projects/$P/locations/$R/repositories"
+          echo "== repositories"; curl -s -H "$H" "$AR" | jq -c '.repositories[]? | {name,sizeBytes,cleanupPolicies,cleanupPolicyDryRun}, .error?.message'
+          echo "== may do on the repository"
+          curl -s -H "$H" -H 'Content-Type: application/json' "$AR/$REPO:testIamPermissions" -d '{"permissions":["artifactregistry.repositories.update","artifactregistry.repositories.delete","artifactregistry.repositories.deleteArtifacts","artifactregistry.versions.delete","artifactregistry.tags.delete","artifactregistry.repositories.setIamPolicy"]}'
+          echo "== may do on the project"
+          curl -s -H "$H" -H 'Content-Type: application/json' "https://cloudresourcemanager.googleapis.com/v1/projects/$P:testIamPermissions" -d '{"permissions":["artifactregistry.repositories.create","artifactregistry.repositories.update","monitoring.timeSeries.list","storage.buckets.list","run.services.update","run.revisions.delete","resourcemanager.projects.setIamPolicy"]}'
+          echo "== images"
+          tok=""; : > /tmp/i
+          while :; do
+            j=$(curl -s -H "$H" "$AR/$REPO/dockerImages?pageSize=1000&pageToken=$tok"); echo "$j" | jq -r '.dockerImages[]? | [(.uri|split("/")|last|split("@")[0]), .imageSizeBytes, .uploadTime] | @tsv' >> /tmp/i
+            tok=$(echo "$j" | jq -r '.nextPageToken // empty'); [ -n "$tok" ] || break
+          done
+          awk -F'\t' '{n[$1]++; s[$1]+=$2; if(f[$1]==""||$3<f[$1])f[$1]=$3} END{for(k in n) printf "%s images=%d sumGB=%.1f first=%s\n",k,n[k],s[k]/1e9,f[k]}' /tmp/i
+          echo "== services"; gcloud run services list --project "$P" --format 'table(metadata.name,spec.template.metadata.annotations["autoscaling.knative.dev/minScale"],spec.template.metadata.annotations["run.googleapis.com/cpu-throttling"],spec.template.spec.containers[0].resources.limits.memory)'
+          echo "== buckets"; gcloud storage buckets list --project "$P" --format 'value(name,location)' 2>&1 | head
+          E=$(date -u +%FT%TZ); S=$(date -u -d '-30 days' +%FT%TZ)
+          for m in container/billable_instance_time container/network/sent_bytes_count request_count; do
+            echo "== $m, 30 days"
+            curl -s -G -H "$H" "https://monitoring.googleapis.com/v3/projects/$P/timeSeries" \
+              --data-urlencode "filter=metric.type=\"run.googleapis.com/$m\"" --data-urlencode "interval.startTime=$S" --data-urlencode "interval.endTime=$E" \
+              --data-urlencode 'aggregation.alignmentPeriod=2592000s' --data-urlencode 'aggregation.perSeriesAligner=ALIGN_DELTA' \
+              --data-urlencode 'aggregation.crossSeriesReducer=REDUCE_SUM' --data-urlencode 'aggregation.groupByFields=resource.labels.service_name' \
+              | jq -c 'if .error then .error.message else (.timeSeries[]? | {s:.resource.labels.service_name, v:.points[0].value}) end'
+          done
