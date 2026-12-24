@@ -15,6 +15,7 @@
  * The lucky shirt changes no result (results are history): it changes what people say and what he feels.
  * No timers, no streaks, no daily reward: nothing here punishes not playing.
  */
+import {WEAR_PRINT, wornPrint} from './shopWear'
 import {SHIRT_PRICE} from './slip'
 import {kitOfYear, yearOf, type HoodThings, type KitThing} from './things'
 
@@ -51,7 +52,8 @@ export function wardrobe(things: HoodThings | null | undefined, s: WardState): W
   const keep = kits.filter(k => how.has(k.year)).map(k => k.year)
   const open = keep.filter(y => !s.flags[retiredFlag(y)])
   const chosen = typeof s.flags[WEAR] === 'number' && open.includes(s.flags[WEAR] as number) ? s.flags[WEAR] as number : null
-  const worn = chosen ?? (open.length ? Math.max(...open) : null)
+  // something of the FAN LIFE store's on him: the season's shirt is in the cupboard (shopWear.ts)
+  const worn = wornPrint(s.flags) ? null : chosen ?? (open.length ? Math.max(...open) : null)
   const owned: Owned[] = kits.filter(k => how.has(k.year)).map(k => ({...k, how: how.get(k.year)!, worn: k.year === worn, lucky: k.year === lucky, retired: !!s.flags[retiredFlag(k.year)], record: recordOf(s.flags, k.year)}))
   const lived = kits.filter(k => from !== null && k.year >= from)
   return {owned, missing: lived.filter(k => !how.has(k.year)), lived: new Set([...lived.map(k => k.year), ...keep]).size, mine: keep.length, worn, lucky}
@@ -63,7 +65,7 @@ const set = (flags: Flags, k: string, v: string | number | boolean): Record<stri
 const without = (flags: Flags, k: string) => { const o = {...flags}; delete o[k]; return o }
 /** a tap puts a shirt on (only one he owns and has not put in the Box) */
 export function chooseShirt(things: HoodThings | null | undefined, s: WardState, year: number): Flags {
-  const w = wardrobe(things, s); return w.owned.some(o => o.year === year && !o.retired) ? set(s.flags, WEAR, year) : s.flags
+  const w = wardrobe(things, s); return w.owned.some(o => o.year === year && !o.retired) ? without(set(s.flags, WEAR, year), WEAR_PRINT) : s.flags
 }
 /** one lucky shirt at a time; null lets it go. Only his own shirts, only by his hand. */
 export function setLucky(things: HoodThings | null | undefined, s: WardState, year: number | null): Flags {

@@ -8,17 +8,20 @@ import {createCloths, type Cloths} from '../../kit/worn/cloth'
 import {loadKitBook} from '../../kit/worn/book'
 import {homeOf, type WornKit} from '../../kit/worn/record'
 import {ownOutfit, strangerOutfit, type Cloth} from '../wardrobe/pick'
-import type {Outfit, Wearer} from '../wardrobe/types'
+import {printOf, printTee, printWorn} from '../store/prints'
+import {HATS, type Outfit, type Wearer} from '../wardrobe/types'
 import type {HumanOptions} from './human/human'
 
 /** how many of the archive's shirts one street shows, beside the season's own */
 export const SHIRTS = {desk: 4, lite: 2} as const
+/** and how many of the FAN LIFE store's tees (each is a painted shirt; a sweatshirt and a hat share the design's own picture) */
+export const TEES = {desk: 3, lite: 1} as const
 export type Worn = Pick<HumanOptions, 'outfit' | 'top' | 'pants' | 'jersey' | 'kitKey' | 'trim'>
 export type StreetOutfits = ReturnType<typeof createStreetOutfits>
 
 export function createStreetOutfits(o: {club: string; p: string; s: string; lite: boolean; banned: (hex: string) => boolean; year: () => number | null; match: () => boolean
   /** the clothes of somebody changed: put them on him now (the stage recasts him) */ put: (fig: THREE.Object3D, w: Worn) => void}) {
-  const cloth: Cloth = {club: o.club, p: o.p, s: o.s, banned: o.banned}, recent: string[] = [], painted = new Set<number>(), kits = new Map<number, WornKit | null>()
+  const cloth: Cloth = {club: o.club, p: o.p, s: o.s, banned: o.banned}, recent: string[] = [], painted = new Set<number>(), tees = new Set<string>(), kits = new Map<number, WornKit | null>()
   const cloths: Cloths = createCloths({lite: true, size: o.lite ? 512 : 1024})
   let book: readonly WornKit[] | null = null, gone = false
   type Ask = {who?: string; age?: number; seed: number; fits: Wearer; fan: boolean; top?: string; /** a body the match shirt is not cut for: a supporter in anything else */ noKit?: boolean}
@@ -34,10 +37,15 @@ export function createStreetOutfits(o: {club: string; p: string; s: string; lite
     f = a.who ? ownOutfit(a.who, cloth, {age: a.age ?? 30, year, match, hasKit, fits: undefined}) : strangerOutfit(a.seed, cloth, {fits: a.fits, fan: a.fan, year, match, hasKit: a.noKit ? none : hasKit, recent})
     // a face of the match crowd keeps the colour it had from afar (the crowd is one instanced picture)
     if (f && a.top && f.kit === null) f = {...f, key: f.key + a.top, top: {...f.top, a: a.top}}
+    if (f) { const w = printWorn({who: a.who, age: a.age ?? 30, seed: a.seed, fits: a.fits, fan: a.fan, year, match, noTee: a.noKit, club: o.club}), top = printOf(w?.top), hat = printOf(w?.hat)
+      const tee = top?.garment === 'tee' && (tees.has(top.d.id) || tees.size < (o.lite ? TEES.lite : TEES.desk)) ? top.d : null, sweat = top?.garment === 'sweat' ? top.d : null
+      if (tee) tees.add(tee.id)
+      if (tee || sweat || hat) { const c = tee ?? sweat, cut = c ? {top: {cut: 'tee' as const, a: c.base, b: c.base, c: c.base, long: !!sweat}, kit: null} : {}
+        f = {...f, ...cut, key: `${f.key}|print:${c ? w!.top : ''}:${hat?.d.id ?? ''}`, ...(tee ? {teePrint: tee.id} : {}), ...(sweat ? {print: sweat.id} : {}), ...(hat ? {hatPrint: hat.d.id, hat: true, pieces: f.pieces.filter(p => !HATS.has(p.id) && p.id !== 'flat-cap' && p.id !== 'headband')} : {})} } }
     if (f?.kit) painted.add(f.kit)
     if (kept.size > 600) kept.clear(); kept.set(id, f); return f
   }
-  const wornOf = (f: Outfit): Worn => { const k = f.kit === null ? null : kitAt(f.kit), tex = k ? cloths.of(k) : null
+  const wornOf = (f: Outfit): Worn => { const shop = f.teePrint ? printOf(`${f.teePrint}.tee`) : null, k = shop ? printTee(shop.d) : f.kit === null ? null : kitAt(f.kit), tex = k ? cloths.of(k) : null
     return {outfit: f, top: k?.base ?? f.top.a, pants: f.bottom.a, jersey: k && tex ? {neck: k.neck, tex} : null, kitKey: k?.id ?? '', trim: k?.collar ?? f.top.b} }
   return {
     /** what this person puts on; null: the wardrobe has nothing of his own for him */
@@ -50,7 +58,7 @@ export function createStreetOutfits(o: {club: string; p: string; s: string; lite
     },
     /** his age moved on (a chapter, a year): our own people are dressed for it at once */
     aged() { for (const [fig, p] of people) { if (!p.ask.who) continue; const f = outfit(p.ask); if (!f || f.key === p.key) continue; p.key = f.key; o.put(fig, wornOf(f)) } },
-    outfitFor: outfit, count: () => ({people: people.size, shirts: painted.size}),
+    outfitFor: outfit, count: () => ({people: people.size, shirts: painted.size, tees: tees.size}),
     dispose() { gone = true; people.clear(); cloths.dispose() },
   }
 }

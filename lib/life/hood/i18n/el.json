@@ -21500,5 +21500,11 @@
 "story.turn.hta-sixteen-years.elsewhere": "Το τελευταίο πέναλτι, σε ένα ραδιόφωνο χαμηλά. Κανείς εδώ να αγκαλιάσεις.",
 "story.turn.hta-sixteen-years.elsewhere.tell-it": "Πες το δυνατά",
 "story.turn.hta-sixteen-years.elsewhere.let-him-hear": "Άνοιξε το παράθυρο, δυνάμωσέ το",
-"story.turn.hta-sixteen-years.elsewhere.turn-away": "Γύρνα το ραδιόφωνο στον τοίχο"
+"story.turn.hta-sixteen-years.elsewhere.turn-away": "Γύρνα το ραδιόφωνο στον τοίχο",
+"hood.shop.item.print.tee": "Μπλουζάκι {design}",
+"hood.shop.item.print.sweat": "Φούτερ {design}",
+"hood.shop.item.print.bucket": "Καπέλο κουβάς {design}",
+"hood.shop.kind.house": "Δικό μας σχέδιο FAN LIFE",
+"hood.ward.shop": "Από το κατάστημα FAN LIFE",
+"hood.ward.off": "Βγάλ’ το"
 }

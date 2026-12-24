@@ -407,3 +407,4 @@ Adding a rule: write `docs/rules/<next number>.md` and add one line here under i
 - [life-no-double](life-no-double.md): a life never meets the same game twice running, one engine counts as one game, his age never goes back
 - [life-body-and-hands](life-body-and-hands.md) · LIFE: every body moves like a person, near and far: hands on the body's own surface, whole arms, planted feet, clips checked at load, clothes that follow, the crowd settled the same way; the pose bench and a frame-by-frame test (24.12.2026)
 - [cloud-free-tier](cloud-free-tier.md) · Google Cloud stays free: image scanning off and checked before every push, one image an app, four deploys a day, a red run instead of a warning (owner, 24.12.2026)
+- [life-shop-prints-worn](life-shop-prints-worn.md) · LIFE: the shop's own designs as clothes of the game: tees, sweatshirts and bucket hats sold in the FAN LIFE store, worn by him and by the street; own club or house line only (owner, 24.12.2026)

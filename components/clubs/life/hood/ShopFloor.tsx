@@ -16,6 +16,8 @@ import {keeperSays, type KeeperEvent} from '@/lib/life/hood/keeper'
 import {emptied, fillSlots, floorBack, FLOOR0, step, type Floor, type FloorEvent, type FloorGood, type Placed} from '@/lib/life/hood/shopFloor'
 import {slotFacing, slotsOf} from '@/lib/life/hood/shopSlots'
 import {checkout, type Item, type Store} from '@/lib/life/hood/stores'
+import {printOf} from '@/lib/life/store/prints'
+import {shopWear, wornHat, wornPrint, type Flags} from '@/lib/life/hood/shopWear'
 import {canPrint} from '@/lib/life/hood/print'
 import {loadKitWear, type KitWear} from '@/lib/life/hood/kitWear'
 import type {HoodThings} from '@/lib/life/hood/things'
@@ -40,6 +42,7 @@ export type ShopFloorProps = {
   /** the walk stops (true) or goes on */ onHold: (v: boolean) => void
   /** he walks there himself */ onWalk: (to: {x: number; z: number} | null) => void
   onPay: (shop: ShopId, keys: readonly string[]) => boolean
+  /** what he has on now, and the store's own things among it */ wearing: KitWear | null; flags: Flags; onPrintWear: (ref: string) => void
   onReserve: (year: number) => void; onWear: (year: number) => void; onArchive: () => void; onPrint: (shop: ShopId, key: string) => void
   /** out to the real shop, after a true save */ onLeave: (href: string) => void
   cue: (name: string) => void
@@ -48,7 +51,7 @@ export type ShopFloorProps = {
 const GARMENT = new Set(['shirt', 'tee', 'hoodie', 'jacket'])
 
 export function ShopFloor(p: ShopFloorProps) {
-  const {w, lang, plans} = p
+  const {w, lang, plans} = p, wornNow = {top: wornPrint(p.flags), hat: wornHat(p.flags)}, printWorn = (ref: string) => wornNow.top?.ref === ref || wornNow.hat?.ref === ref
   const [shop, setShop] = useState<ShopId | null>(null), [near, setNear] = useState<Placed | null>(null)
   const [floor, setFloor] = useState<Floor>(FLOOR0), fr = useRef(floor); fr.current = floor
   const [sold, setSold] = useState<{shop: ShopId; items: Item[]; total: number; after: number} | null>(null)
@@ -69,7 +72,7 @@ export function ShopFloor(p: ShopFloorProps) {
 
   /* what stands on the slots: again when he is a year older, or has bought something */
   const club = p.store('club'), fan = p.store('fanlife')
-  const sig = `${p.age}|${club.window?.item.key ?? ''}|${club.wall.length}|${fan.wall.length}`
+  const sig = `${p.age}|${club.window?.item.key ?? ''}|${club.wall.length}|${fan.wall.length}|${fan.prints.filter(x => x.owned).length}`
   const placed = useMemo<Record<ShopId, Placed[]>>(() => ({club: fillSlots('club', slotsOf(plans.club), club, [], p.age), fanlife: fillSlots('fanlife', slotsOf(plans.fanlife), fan, goods, p.age)}), [sig, goods, plans]) // eslint-disable-line react-hooks/exhaustive-deps
   const placedRef = useRef(placed); placedRef.current = placed
   const goodOf = (key: string): FloorGood | null => [...placed.club, ...placed.fanlife].find(x => x.good.key === key)?.good ?? null
@@ -112,7 +115,8 @@ export function ShopFloor(p: ShopFloorProps) {
   useEffect(() => { const s = p.stage()?.shopping; if (!s) return; s.goods.club?.empty(shop === 'club' ? emptied(floor) : []); s.goods.fanlife?.empty(shop === 'fanlife' ? emptied(floor) : []) }, [floor, shop, p.playing, rebuilt]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { const s = p.stage()?.shopping; if (!s) return
     s.set(shop && mode ? {shop, mode, good: floor.view === 'terminal' ? null : lead, slot: mode === 'hand' && handSlot ? {x: handSlot.x, z: handSlot.z, face: handSlot.face} : null, spin, wear: mode === 'mirror' ? wear : null, paid: floor.view === 'paid'} : null) }, [shop, mode, lead?.key, handSlot, spin, wear, floor.view, rebuilt]) // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => { if (floor.view !== 'mirror' || lead?.item?.type !== 'shirt') { setWear(null); return } let on = true
+  useEffect(() => { if (floor.view === 'mirror' && lead?.item?.type === 'print') { const it = lead.item; setWear(it.garment === 'bucket' ? shopWear(wornNow.top, printOf(it.ref), p.wearing) : shopWear(printOf(it.ref), wornNow.hat, null)); return }
+    if (floor.view !== 'mirror' || lead?.item?.type !== 'shirt') { setWear(null); return } let on = true
     void loadKitWear(p.things, lead.item.kit.year, {main: p.skin.p, second: p.skin.s}).then(k => { if (on) setWear(k) }); return () => { on = false } }, [floor.view, lead?.key]) // eslint-disable-line react-hooks/exhaustive-deps
   const busy = floor.view !== 'floor'
   useEffect(() => { p.onHold(busy) }, [busy]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -137,8 +141,8 @@ export function ShopFloor(p: ShopFloorProps) {
     else if (fr.current.view === 'hand' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); turn(e.key === 'ArrowLeft' ? -0.35 : 0.35) } }
     window.addEventListener('keydown', k, true); return () => window.removeEventListener('keydown', k, true) }) // eslint-disable-line react-hooks/exhaustive-deps
 
-  const name = (g: FloorGood): string => g.real ? g.real.title : g.item?.type === 'shirt' ? w('hood.shop.item.shirt', {season: g.item.kit.season}) : g.item?.type === 'acc' ? w(`hood.shop.item.${g.item.id}`, {store: w(`hood.store.${g.item.store}`)}) : ''
-  const kindLine = (g: FloorGood): string => g.real ? w('hood.floor.tag.real') : g.item?.type === 'shirt' ? w(`hood.shop.kind.${g.item.kind}`) : w('hood.shop.kind.virtual')
+  const name = (g: FloorGood): string => g.real ? g.real.title : g.item?.type === 'shirt' ? w('hood.shop.item.shirt', {season: g.item.kit.season}) : g.item?.type === 'print' ? w(`hood.shop.item.print.${g.item.garment}`, {design: g.item.title}) : g.item?.type === 'acc' ? w(`hood.shop.item.${g.item.id}`, {store: w(`hood.store.${g.item.store}`)}) : ''
+  const kindLine = (g: FloorGood): string => g.real ? w('hood.floor.tag.real') : g.item?.type === 'shirt' ? w(`hood.shop.kind.${g.item.kind}`) : g.item?.type === 'print' ? w('hood.shop.kind.house') : w('hood.shop.kind.virtual')
   const coins = (n: number) => w('hood.shop.price', {n: String(n)})
   const cost = (g: FloorGood): ReactNode => g.real ? <><b dir="ltr">{realPrice(g.real.price, g.real.currency, lang)}</b>{g.real.was !== null && <s dir="ltr">{realPrice(g.real.was, g.real.currency, lang)}</s>}</> : <b>{g.item!.owned ? w('hood.floor.tag.owned') : coins(g.item!.price)}</b>
 
@@ -196,6 +200,7 @@ export function ShopFloor(p: ShopFloorProps) {
         {hand?.item && !hand.item.owned && shop && !floor.bags[shop].includes(hand.key) && <button type="button" data-life="hood-floor-btn-arm" className={f.main + ' min-h-tap'} onClick={() => { p.cue('pickup'); send({t: 'arm', age: p.age}) }}>{w('hood.floor.arm')}</button>}
         {hand?.real && <button type="button" data-life="hood-floor-btn-details" className={f.main + ' min-h-tap'} data-real onClick={() => send({t: 'details'})}>{w('hood.floor.details')}</button>}
         {hand?.item?.type === 'shirt' && hand.item.owned && <button type="button" data-life="hood-floor-btn-glass-wear" className={f.main + ' min-h-tap'} onClick={() => { if (hand.item?.type === 'shirt') p.onWear(hand.item.kit.year); send({t: 'back'}) }}>{w('hood.floor.glass.wear')}</button>}
+        {hand?.item?.type === 'print' && hand.item.owned && <button type="button" data-life="hood-floor-btn-glass-print" className={f.main + ' min-h-tap'} onClick={() => { if (hand.item?.type === 'print' && !printWorn(hand.item.ref)) p.onPrintWear(hand.item.ref); send({t: 'back'}) }}>{w('hood.floor.glass.wear')}</button>}
         {hand && <button type="button" data-life="hood-floor-btn-back" onClick={putBack} className="min-h-tap">{w('hood.floor.back')}</button>}
         {!hand && <button type="button" data-life="hood-floor-btn-glass-done" className={f.main + ' min-h-tap'} onClick={() => send({t: 'back'})}>{w('hood.floor.glass.done')}</button>}
       </div>
@@ -244,7 +249,7 @@ function Panel({label, life, real, tall, children}: {label: string; life: string
   return <section ref={box} tabIndex={-1} className={f.panel + ' z-[60]'} role="dialog" aria-label={label} data-real={!!real} data-tall={!!tall} data-life={life}>{children}</section>
 }
 function Lines({items, name, coins, onDrop, dropWord}: {items: Item[]; name: (i: Item) => string; coins: (n: number) => string; onDrop?: (k: string) => void; dropWord?: (what: string) => string}) {
-  return <ul className={f.lines}>{items.map(i => <li key={i.key}>{i.type === 'shirt' ? <img src={i.kit.src} alt="" width={44} height={44} decoding="async" /> : <i data-acc={i.id} aria-hidden="true" />}<span>{name(i)}</span><b>{coins(i.price)}</b>{onDrop && <button type="button" className={f.x + ' min-h-tap'} aria-label={dropWord?.(name(i))} onClick={() => onDrop(i.key)}><Cross /></button>}</li>)}</ul>
+  return <ul className={f.lines}>{items.map(i => <li key={i.key}>{i.type !== 'acc' ? <img src={i.type === 'shirt' ? i.kit.src : i.src} alt="" width={44} height={44} decoding="async" /> : <i data-acc={i.id} aria-hidden="true" />}<span>{name(i)}</span><b>{coins(i.price)}</b>{onDrop && <button type="button" className={f.x + ' min-h-tap'} aria-label={dropWord?.(name(i))} onClick={() => onDrop(i.key)}><Cross /></button>}</li>)}</ul>
 }
 /** a picture with its three states: on its way, here, did not come */
 function Shot({src, alt, none}: {src: string; alt: string; none: string}) {

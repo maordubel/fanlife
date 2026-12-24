@@ -1,0 +1,61 @@
+import {existsSync} from 'node:fs'
+import {describe, expect, it} from 'vitest'
+import {GROWN, PRINTS, PRINT_FROM, printFile, printOf, printTee, printWorn, printsFor, type PrintAsk} from '../lib/life/store/prints'
+import {ownedPrints, printFlag, shopWear, togglePrint, wornHat, wornPrint} from '../lib/life/hood/shopWear'
+
+const here = (f: string) => existsSync(`public${f}`)
+const ask = (o: Partial<PrintAsk>): PrintAsk => ({age: 30, seed: 1, fits: 'man', fan: true, year: 2010, match: false, club: 'panathinaikos', ...o})
+const crowd = (o: Partial<PrintAsk>) => Array.from({length: 1500}, (_, i) => printWorn(ask({...o, seed: i * 7919 + 13}))).flatMap(w => [w?.top, w?.hat]).flatMap(r => { const p = printOf(r); return p ? [p] : [] })
+
+describe('LIFE · the FAN LIFE shop’s own designs, worn', () => {
+  it('has every picture it names, on disk', () => {
+    expect(new Set(PRINTS.map(d => d.id)).size).toBe(PRINTS.length)
+    for (const d of PRINTS) {
+      for (const g of d.garments) expect(here(printFile(d.id, g)), `${d.id} ${g}`).toBe(true)
+      for (const m of printTee(d).marks) expect(here(m.f), m.f).toBe(true)
+      if (d.garments.includes('sweat')) for (const f of ['body', 'arm']) expect(here(printFile(d.id, f)), d.id).toBe(true)
+    }
+  })
+  it('sells a club its own designs first, then the house line, and never another club’s', () => {
+    for (const club of ['panathinaikos', 'olympiacos', 'hapoel-tel-aviv', 'celtic', 'real-madrid']) {
+      const l = printsFor(club, 40); expect(l.length).toBeGreaterThan(4)
+      for (const d of l) expect([club, 'fanlife']).toContain(d.subject)
+      const own = l.filter(d => d.subject === club).length; expect(l.slice(0, own).every(d => d.subject === club)).toBe(true)
+    }
+    expect(printsFor('panathinaikos', 30)[0]!.id).toBe('leoforos-78')
+  })
+  it('keeps the grown men’s drawings from children, and gold out of Hapoel Tel Aviv’s street', () => {
+    for (const d of printsFor('olympiacos', GROWN - 1)) expect(d.adult).toBeUndefined()
+    for (const d of printsFor('hapoel-tel-aviv', 40)) expect(d.yellow).toBeUndefined()
+    for (const fits of ['boy', 'girl', 'teen'] as const) for (const p of crowd({club: 'olympiacos', fits})) expect(p.d.adult).toBeUndefined()
+    for (const p of crowd({club: 'hapoel-tel-aviv'})) expect(p.d.yellow).toBeUndefined()
+  })
+  it('dresses some of the street in it, the same way every time, and nobody before its years', () => {
+    expect(crowd({year: PRINT_FROM - 1})).toEqual([])
+    const seen = crowd({}); expect(seen.length).toBeGreaterThan(200); expect(seen.length).toBeLessThan(700)
+    expect(new Set(seen.map(p => p.garment))).toEqual(new Set(['tee', 'sweat', 'bucket']))
+    for (const p of crowd({fan: false})) expect(p.d.subject).toBe('fanlife')
+    expect(printWorn(ask({seed: 77}))).toEqual(printWorn(ask({seed: 77})))
+    for (const p of crowd({noTee: true})) expect(p.garment).not.toBe('tee')
+  })
+  it('lets our own people wear it on an ordinary day, and never on a match day', () => {
+    expect(printWorn(ask({who: 'efi', age: 20}))?.top).toBe('leoforos-78.sweat')
+    expect(printWorn(ask({who: 'efi', age: 20, match: true}))).toBeNull()
+    expect(printWorn(ask({who: 'dad', age: 40}))).toBeNull()
+  })
+  it('is put on and taken off by the same tap, only when it is his', () => {
+    const ref = 'leoforos-78.sweat', hat = 'leoforos-78.bucket'
+    expect(togglePrint({}, ref)).toEqual({})
+    let f = togglePrint({[printFlag(ref)]: true, [printFlag(hat)]: true}, ref); expect(wornPrint(f)?.ref).toBe(ref)
+    f = togglePrint(f, hat); expect(wornHat(f)?.ref).toBe(hat); expect(wornPrint(f)?.ref).toBe(ref)
+    expect(ownedPrints(f).every(o => o.worn)).toBe(true)
+    f = togglePrint(f, ref); expect(wornPrint(f)).toBeNull(); expect(wornHat(f)?.ref).toBe(hat)
+    expect(printOf('gone.tee')).toBeNull(); expect(printOf('the-worker.sweat')).toBeNull()
+  })
+  it('puts the tee on as a shirt, the sweatshirt and the hat as an outfit over his own trousers', () => {
+    const t = shopWear(printOf('father-to-son.tee'), null, null)!; expect(t.outfit).toBeNull(); expect(t.worn.marks).toHaveLength(1)
+    const s = shopWear(printOf('the-jungle.sweat'), printOf('the-jungle.bucket'), null)!; expect(s.outfit).toMatchObject({only: true, print: 'the-jungle', hatPrint: 'the-jungle', hat: true})
+    expect(shopWear(null, null, null)).toBeNull()
+    expect(shopWear(null, printOf('the-jungle.bucket'), t)).toMatchObject({worn: t.worn, outfit: {hatPrint: 'the-jungle'}})
+  })
+})
