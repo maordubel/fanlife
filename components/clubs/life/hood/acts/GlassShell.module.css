@@ -81,7 +81,7 @@
 .ctl + .ctl { margin-inline-start: 0; }
 /* three answers side by side: each a little narrower, so the last one stays on the smallest glass */
 .row:has(.ctl + .ctl + .ctl) { gap: 6px; }
-.row:has(.ctl + .ctl + .ctl) .ctl:not([data-big="true"]) { padding-inline: 10px; font-size: 1.125rem; }
+.row:has(.ctl + .ctl + .ctl) .ctl:not([data-big="true"]) { padding-inline: 10px; font-size: var(--fs-6); }
 /* the thumb's button: held, its rim is the breath or the power that is left */
 .ctl[data-big='true'] {
   order: 9; flex: none; inline-size: 112px; block-size: 112px; padding: 0; border-radius: 50%; border: 9px solid transparent; font-size: var(--fs-8); color: var(--lg-cream);

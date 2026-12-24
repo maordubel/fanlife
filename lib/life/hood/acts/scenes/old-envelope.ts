@@ -55,7 +55,7 @@ registerVariant<OldEnvelope>({
   input: (s, i) => {
     if (s.phase === 'read' || s.mate) return []
     const w = OLD[s.phase], dx = w.b.x - w.a.x, dy = (w.b.y - w.a.y) * 1.25, len = Math.hypot(dx, dy)
-    if (i.k === 'down') { const at = {x: w.a.x + dx * s.k, y: w.a.y + (w.b.y - w.a.y) * s.k}; if (apart(i.p, at) > 0.26) return []; s.from = {p: {...i.p}, t: i.t, k: s.k}; s.last = {...i.p}; s.lastT = i.t; return ['tick'] }
+    if (i.k === 'down') { const at = {x: w.a.x + dx * s.k, y: w.a.y + (w.b.y - w.a.y) * s.k}; if (Math.min(apart(i.p, at), apart(i.p, w.a)) > 0.26) return []; s.from = {p: {...i.p}, t: i.t, k: s.k}; s.last = {...i.p}; s.lastT = i.t; return ['tick'] }
     if (!s.from) return []
     const go = ((i.p.x - s.from.p.x) * dx + (i.p.y - s.from.p.y) * 1.25 * dy) / (len * len), dt = (i.t - s.lastT) / 1000, v = dt > 0.004 ? apart(i.p, s.last) / dt : 0
     if (dt > 0.004) { s.last = {...i.p}; s.lastT = i.t }

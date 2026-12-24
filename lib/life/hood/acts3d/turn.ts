@@ -359,13 +359,15 @@ function camNow(s: TurnS, aspect: number): ArenaCam {
   if (s.phase === 'end') return s.v === 'down' ? {at: p3(1.5, 1.5, -3.6), look: p3(-0.5, 1.15, 1.2), fov: tall ? 58 : 44, rate: 2} : s.v === 'up' ? {at: p3(0.3, 1.45, -2.5), look: p3(0.75, 0.95, 2), fov: tall ? 58 : 44, rate: 2} : {at: p3(-0.6, 1.5, -2.6), look: p3(0.8, 0.95, 2), fov: tall ? 58 : 44, rate: 2}
   if (!j) return s.v === 'up' ? ROAD(aspect, true) : CHOOSE(aspect)
   // he is let walk there first: the lens goes in when he kneels to it
-  if (s.phase === 'walk' && m === 'turn') { const to = standAt(j.id, 0); return Math.hypot(to.u - s.him.u, to.v - s.him.v) > 0.5 ? CHOOSE(aspect) : closeOn(j.id, 0, aspect) }
+  if (s.phase === 'walk' && m === 'turn') { const to = standAt(j.id, 0), near = closeOn(j.id, 0, aspect); return Math.hypot(to.u - s.him.u, to.v - s.him.v) > 0.5 || [s.him, ...castNow(s).map(x => x.at)].some(b => Math.hypot(b.u - near.at.u, b.v - near.at.v) < 0.6) ? CHOOSE(aspect) : near }
   if (s.phase === 'turn') return closeOn(j.id, s.b, aspect)
-  if ((s.phase === 'hold' || s.phase === 'walk') && m === 'hold' && s.v !== 'up') { const c = SPOT[j.id].at; return {at: p3(c.u + 0.1, 1.6, tall ? -1.6 : -0.8), look: p3(c.u, 1.12, c.v), fov: tall ? 60 : 48, rate: 3} }
+  if ((s.phase === 'hold' || s.phase === 'walk') && m === 'hold' && s.v !== 'up') { const c = SPOT[j.id].at; return clearOf({at: p3(c.u + 0.1, 1.6, tall ? -1.6 : -0.8), look: p3(c.u, 1.12, c.v), fov: tall ? 60 : 48, rate: 3}, s) }
   if (s.phase === 'palm') { const c = SPOT[j.id].at; return {at: p3(c.u + 0.8, c.y + 0.35, c.v - 1.7), look: p3(c.u - 0.1, c.y + 0.05, c.v - 0.2), fov: tall ? 56 : 44, rate: 2.4} }
   if (s.phase === 'give' && (s.v === 'up' || isLeak(j))) { const c = SPOT[j.id].at; return {at: p3(c.u + 0.25, Math.max(1.2, c.y + 0.1), c.v - 2.3), look: p3(c.u, c.y + 0.05, c.v), fov: tall ? 58 : 44, rate: 3} }
-  return ROAD(aspect, s.v === 'up')
+  return clearOf(ROAD(aspect, s.v === 'up'), s)
 }
+/** the lens steps back from whoever walks through the place it stands in */
+function clearOf(c: ArenaCam, s: TurnS): ArenaCam { let back = 0; for (const b of [s.him, ...castNow(s).map(x => x.at)]) if (Math.abs(b.u - c.at.u) < 0.8) back = Math.max(back, c.at.v - (b.v - 0.9)); return back > 0 ? {...c, at: {...c.at, v: c.at.v - back}} : c }
 
 /* ─── the picture's own numbers ─── */
 const lightOf = (s: TurnS): number => clamp(1 - s.t / s.limit)

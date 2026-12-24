@@ -66,10 +66,10 @@ registerVariant<Lace>({
     if (i.k === 'up') s.from = null
     return []
   },
-  tap: s => (s.out ? [] : s.phase === 'stuff' ? stuff(s) : s.phase === 'loop' ? ear(s) : s.pull >= 0.5 ? tied(s) : ((s.pull = 0.75), ['tick'])),
+  tap: s => (s.out ? [] : s.phase === 'stuff' ? stuff(s) : s.phase === 'loop' ? ear(s) : s.pull >= 0.3 ? tied(s) : ((s.pull = 0.9), ['tick'])),
   cancel: s => { s.grab = false; s.lastA = null; s.from = null },
   keys: [{id: 'tie', keys: [' ', 'Enter', 'ArrowDown']}],
-  press: (s, _id, on) => (!on || s.out ? [] : s.phase === 'stuff' ? stuff(s) : s.phase === 'loop' ? ear(s) : s.pull >= 0.5 ? tied(s) : ((s.pull = 0.75), ['tick'])),
+  press: (s, _id, on) => (!on || s.out ? [] : s.phase === 'stuff' ? stuff(s) : s.phase === 'loop' ? ear(s) : s.pull >= 0.3 ? tied(s) : ((s.pull = 0.9), ['tick'])),
   demo: () => [{at: 0.3, dur: 1.3, pts: [LACE.paper, {x: 0.78, y: 0.55}, LACE.mouth]}],
   cue: s => (s.out ? {k: ''} : s.phase === 'stuff' ? {k: 'stuff'} : s.phase === 'loop' ? {k: s.ears ? 'loop2' : 'loop', value: Math.abs(s.ang) / LACE.loop} : {k: s.hurt ? 'soft' : 'pull', hot: s.from !== null, value: s.pull}),
   words: s => ({goal: 'story.act.lost-scarf.lace.do', hint: `story.act.lost-scarf.lace.hint.${s.phase}`}),

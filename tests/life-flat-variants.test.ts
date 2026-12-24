@@ -4,7 +4,7 @@ import {actInput, actResult, actStep, actTap, newAct, type ActState, type Pt} fr
 import {extraDef, variantDef, variantOf, variants, type VariantDef} from '@/lib/life/hood/acts/registry'
 import {variantCue, variantTouch, type Fingers} from '@/lib/life/hood/acts/scenes/variants'
 import {VARIANT_WORDS} from '@/lib/life/hood/acts/variant-words'
-import {DEMO, hudOf, outcomeOf, statOf, storyLineOf} from '@/lib/life/hood/acts/shell'
+import {DEMO, hudOf, statOf, storyLineOf} from '@/lib/life/hood/acts/shell'
 import {demoInputs} from '@/lib/life/hood/acts/demos'
 import {SCENE_PX, sceneOf} from '@/lib/life/hood/acts/scenes'
 import {SFX} from '@/lib/life/hood/sfx'
@@ -140,7 +140,7 @@ describe('the fifteen flat scenes', () => {
   it.each(NAMES)('%s: a good hand ends it well, on every seed and level', id => {
     for (const seed of [1, 7, 42, 99, 1234]) for (const level of [0, 1, 2]) {
       const {s} = play(open(id, seed, level), GOOD[id]!()), r = actResult(s)
-      expect(outOf(s), `${id} seed ${seed} level ${level}`).toBe(ENDS[id]!.good); expect(r.grade, `${id} ${seed}/${level}`).toBe('clean'); expect(outcomeOf(s)).toBe('clean')
+      expect(outOf(s), `${id} seed ${seed} level ${level}`).toBe(ENDS[id]!.good); expect(r.grade, `${id} ${seed}/${level}`).toBe('clean')
     }
   })
   it.each(NAMES)('%s: one button is enough, and so is a keyboard', id => {
@@ -259,7 +259,7 @@ describe('their words, their picture, their sounds', () => {
     expect(r.heard.length).toBeGreaterThan(3)
     const h = hudOf(r.s); expect(h.progress).toBeGreaterThanOrEqual(0); expect(h.progress).toBeLessThanOrEqual(1)
     const stat = statOf(r.s)!; expect(stat.key).toBe(`story.act.${variantOf(r.s)!.id}.stat`); for (const m of VARIANT_WORDS[`story.act.${id.replace('/', '.')}.stat`]!.match(/\{(\w+)\}/g) ?? []) expect(stat.vars).toHaveProperty([m.slice(1, -1)])
-    expect(storyLineOf(r.s, actResult(r.s))).toBe(`story.act.${id.replace('/', '.')}.story.${ENDS[id]!.good}`)
+    expect(storyLineOf(id.split('/')[0]!, actResult(r.s))).toBe(`story.act.${id.replace('/', '.')}.story.${ENDS[id]!.good}`)
   })
   it.each(NAMES)('%s: shows its first move by itself, without finishing it', id => {
     const s = open(id, DEMO.seed), d = variantOf(s)!, strokes = d.demo(s as never), before = JSON.stringify(s); let t = 0

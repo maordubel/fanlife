@@ -22,7 +22,7 @@ type Out = 'exact' | 'short' | 'named'
 export type PadLine = {k: 'fact' | 'air' | 'name'; id: string; cost: number; cut: boolean; read: number}
 export type Dictate = Played<'fanzine-deadline', 'dictate', Out> & {lines: PadLine[]; at: number; coins: number; full: number; from: {row: number; x: number} | null; swipe: number; cur: number; asked: boolean; paid: number}
 /** the pad: where its first line is and how high a line is; seconds a word costs; the coins he has */
-export const PAD = {top: 0.31, h: 0.0585, tickS: 0.92, coins: 27, askAt: 3, swipe: 0.2, breath: 2.8} as const
+export const PAD = {top: 0.31, h: 0.0585, tickS: 0.92, coins: 24, askAt: 3, swipe: 0.2, breath: 2.8} as const
 const FACTS = ['fact.1', 'fact.2', 'fact.3', 'fact.4'], AIR = ['air.1', 'air.2', 'air.3', 'air.4', 'air.5'], NAMES = ['name.1', 'name.2']
 const facts = (s: Pick<Dictate, 'lines'>): number => s.lines.filter(l => l.k === 'fact' && l.read >= 0.5).length
 

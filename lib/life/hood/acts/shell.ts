@@ -15,6 +15,7 @@ import {actLeft, actMeter} from './acts'
 import type {Tier} from './juice'
 import {variantOf} from './registry'
 import {HANDS_WORDS} from '../story/script/words-hands'
+import {VARIANT_WORDS} from './variant-words'
 
 export type ShellPhase = 'intro' | 'count' | 'play' | 'result'
 /** one beat of the countdown, in seconds (three numbers and GO) */
@@ -102,7 +103,7 @@ export function storyLineOf(act: string, r: ActResult): string {
     const v = first[1], val = typeof v === 'boolean' ? (v ? 'yes' : 'no') : typeof v === 'number' ? (v > 0 ? 'some' : 'none') : v
     // a variant names itself in its flag (`act:<id>:<v>`): its own ending first
     const told = first[0].startsWith(`act:${act}:`) ? [`story.act.${act}.${first[0].split(':')[2]}.story.${val}`] : []
-    for (const key of [...told, `story.act.${act}.story.${val}`]) if (key in HANDS_WORDS) return key
+    for (const key of [...told, `story.act.${act}.story.${val}`]) if (key in HANDS_WORDS || key in VARIANT_WORDS) return key
   }
   return `story.act.story.${r.tier ?? (r.grade === 'clean' ? 'clean' : 'scrappy')}`
 }

@@ -30,7 +30,7 @@ registerVariant<GiveNote>({
     if (!s.held) toward(s.p, NOTE.rest, Math.min(1, dt * 5))
     const out = s.held && apart(s.p, NOTE.hand) <= NOTE.r, back = s.held && s.p.y >= NOTE.chestY
     // his hand comes to a thing that is held out quietly, and only then
-    s.still += dt; if (out) { if (!s.offered) { s.offered = true; bark(s, 'offer') } if (s.still > 0.25) { const a = s.hand; s.hand = Math.min(1, s.hand + dt / (NOTE.handS + s.lv * 0.25)); if (a < 0.5 && s.hand >= 0.5) { bark(s, 'hand'); return ['step'] } if (s.hand >= 1) return give(s) } } else s.hand = Math.max(0, s.hand - dt * 0.9)
+    s.still += dt; if (out) { if (!s.offered) { s.offered = true; bark(s, 'offer') } if (s.still > 0.25) { const a = s.hand; s.hand = Math.min(1, s.hand + dt / (NOTE.handS + s.lv * 0.25)); if (a < 0.5 && s.hand >= 0.5) { bark(s, 'hand'); return ['step'] } if (s.hand >= 1) return give(s) } } else s.hand = Math.max(0, s.hand - dt * 0.35)
     s.chest = back ? s.chest + dt : Math.max(0, s.chest - dt * 2); if (s.chest >= NOTE.chestS) return quiet(s)
     if (s.t >= NOTE.waitS && !s.held) return quiet(s)
     return []

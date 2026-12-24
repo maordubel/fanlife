@@ -18,7 +18,7 @@ const parsed = new Map(sheets.map(f => [f, postcss.parse(read(f))]))
 /** a drawing keeps its own numbers: [file, the selector or the inline style, why] */
 const PICTURE: readonly [string, RegExp, string][] = [
   ['hood/citymap.module.css', /\.(districtLabel|node text|quarter text|mark text)/, 'words drawn in the map’s own units'],
-  ['hood/map.module.css', /^\.\w*(Label|Text)\b|\btext\b/, 'words drawn in the map’s own units'],
+  ['hood/map.module.css', /^\.\w*(Label|Text)\b|\btext\b|^\.(streetName|gGateNo)$/, 'words drawn in the map’s own units'],
   ['hood/Cafe.module.css', /^\.(tv|slate|light|crt)\b/, 'what the café’s own screens and slate show, sized by the picture'],
   ['hood/Cafe.module.css', /\.(buzz|string|stubs li|map)\b/, 'the buzzer, the cuttings’ string, the pins and the map on the cork'],
   ['hood/ClubBreak.module.css', /^\.(tiles span|rack|caseFile|face|field|sheet|radio)\b/, 'the shirt rail, the case file, the pitch, the team sheet and the radio'],
@@ -33,7 +33,7 @@ const PICTURE: readonly [string, RegExp, string][] = [
 ]
 /** what is still owed. Exact: lower the number with every repair, delete the line at none. Never raise it.
     The map and the bus were being rebuilt while the scale was laid, and the photo's two buttons live in the host. */
-const LEFT: Readonly<Record<string, number>> = {'hood/bus.module.css': 20, 'hood/map.module.css': 33, 'hood/HoodHost.tsx': 2}
+const LEFT: Readonly<Record<string, number>> = {'hood/HoodHost.tsx': 2}
 /** `!important` has one honest use, stillness (reduced motion); and this one, over a place the frame loop writes on the element */
 const MUST: Readonly<Record<string, number>> = {'hood/hud.module.css': 1, 'hood/map.module.css': 8}
 
