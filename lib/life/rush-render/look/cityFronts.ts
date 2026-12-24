@@ -26,6 +26,7 @@ export type FrontWall = {id: number; a: {x: number; z: number}; e: {x: number; z
   /** the side of a house on an alley: windows and pipes, no balcony, no door */ side?: boolean
   /** a side with a yard outside it: it has its balconies, but no shop and no door */ yard?: boolean
   /** a metre or more of clear ground outside it: a balcony may stand out */ open?: boolean
+  /** the foot of a wall that stands on something (the homes over a shop front), metres */ y0?: number
   /** composed by hand: this wall's own columns and ground floor */ own?: Composed}
 export type FrontTown = 'tlv' | 'ath'
 export type Manner = 'round' | 'jaffa' | 'block' | 'rails' | 'quiet' | 'washday' | 'polyk' | 'marble'
@@ -106,7 +107,7 @@ export function frontPieces(w: FrontWall, given: {town: FrontTown; year: number;
   const lift = dice(w.id, 5) * 92, rise = dice(w.id, 8) * 61   // where this house starts in the plaster, so no two show the same patch
   const put = (m: string, bay: number, y: number, k: {out?: number; dx?: number; flip?: boolean; free?: boolean; s?: number; paint?: string} = {}) => {
     const d = (bay * BAY + (k.dx ?? 0)) * sx, q = k.out ?? 0
-    out.push({m, x: from.x + tx * d + w.nx * q, y: y * sy, z: from.z + tz * d + w.nz * q, ry, sx: k.free ? k.s ?? 1 : sx, sy: k.free ? k.s ?? 1 : sy, flip: k.flip, wall, paint: k.paint ?? paint, wear, u: lift + bay * BAY, v: rise + y, lit: m[0] === 's' ? 2 : dice(w.id, 100 + out.length), ...(BASE.test(m) ? {cell: [Math.floor(bay - (BASE2.has(m) ? 0.5 : 0)), Math.round(y / STOREY)] as const} : {})})
+    out.push({m, x: from.x + tx * d + w.nx * q, y: y * sy + (w.y0 ?? 0), z: from.z + tz * d + w.nz * q, ry, sx: k.free ? k.s ?? 1 : sx, sy: k.free ? k.s ?? 1 : sy, flip: k.flip, wall, paint: k.paint ?? paint, wear, u: lift + bay * BAY, v: rise + y, lit: m[0] === 's' ? 2 : dice(w.id, 100 + out.length), ...(BASE.test(m) ? {cell: [Math.floor(bay - (BASE2.has(m) ? 0.5 : 0)), Math.round(y / STOREY)] as const} : {})})
   }
   const has = (salt: number, rate: number) => dice(w.id, salt) < rate
   // a sliver of a wall (a cut corner, a step in the plan): the same plaster, a pipe down it where there is room

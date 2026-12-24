@@ -1,0 +1,26 @@
+import {describe, expect, it} from 'vitest'
+import {VENUES, venuePlan} from '@/lib/life/hood/places/venue'
+import {frontPieces} from '@/lib/life/rush-render/look/cityFronts'
+import {placeShell} from '@/lib/life/rush-render/look/placeShell'
+
+/** LIFE · a place he walks into is the ground floor of a house (owner, 23.12.2026), never a bare box */
+describe('LIFE · the house round a place', () => {
+  for (const dir of [1, -1] as const) for (const ath of [false, true]) it(`${ath ? 'Athens' : 'Tel Aviv'}, facing ${dir}`, () => {
+    let dressed = 0
+    for (const id of VENUES) {
+      const p = venuePlan(id, 100, 200, dir), s = placeShell(p, ath); if (!s) { expect(p.rooms[0]!.open, id).toBe(true); continue }
+      dressed++
+      // three walls to the ground, and nothing of the house in front of his door or his glass
+      expect(s.walls.filter(w => !w.y0)).toHaveLength(3)
+      for (const w of s.walls) {
+        const puts = frontPieces(w, {town: ath ? 'ath' : 'tlv', year: 1989}); expect(puts.length, id).toBeGreaterThan(1)
+        for (const q of puts) { expect(q.y, `${id} ${q.m}`).toBeGreaterThanOrEqual(w.y0 ?? 0); expect(Number.isFinite(q.x + q.y + q.z)).toBe(true) }
+        if (w.nz === -dir) expect(w.y0!, id).toBeGreaterThan(p.y + p.ceiling + 1)
+      }
+      // it stands round every closed room, and close to it
+      for (const r of p.rooms.filter(q => !q.open)) { expect(r.x0 - s.rect.x0).toBeGreaterThan(0.16); expect(s.rect.x1 - r.x1).toBeGreaterThan(0.16) }
+      expect(new Set(s.walls.map(w => w.id)).size).toBe(s.walls.length)
+    }
+    expect(dressed).toBeGreaterThan(7)
+  })
+})

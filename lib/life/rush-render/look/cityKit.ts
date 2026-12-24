@@ -284,7 +284,7 @@ export function createCityKit(x: {parent: THREE.Object3D; lite: boolean; town: F
     const n = baysOf(w.L), fl = storeysOf(w.h), one = puts[0]!, sheet = sheetOf(puts.find(p => p.cell) ?? one), [r, g, b] = rgb(one.wall), [pr, pg, pb] = rgb(one.paint), top = 0.8 * w.h / (fl * STOREY), v = far.pos.length / 3, start = columns.length
     const ry = Math.atan2(w.nx, w.nz), tx = Math.cos(ry), tz = -Math.sin(ry), fwd = (w.e.x - w.a.x) * tx + (w.e.z - w.a.z) * tz >= 0, A = fwd ? w.a : w.e, E = fwd ? w.e : w.a
     for (let i = 0; i < n; i++) columns.push([])
-    for (const [q, gx] of [[A, 0], [E, n], [E, n], [A, 0]] as const) { const hi = far.pos.length / 3 - v > 1; far.pos.push(q.x, hi ? w.h + top : 0, q.z); far.nor.push(w.nx, 0, w.nz); far.wall.push(r, g, b, one.wear); far.paint.push(pr, pg, pb, one.lit); far.grid.push(gx, hi ? fl + 0.8 / STOREY : 0, start, fl); far.uv.push(sheet.u + gx * BAY, sheet.v + (hi ? fl * STOREY + 0.8 : 0)) }
+    for (const [q, gx] of [[A, 0], [E, n], [E, n], [A, 0]] as const) { const hi = far.pos.length / 3 - v > 1; far.pos.push(q.x, (w.y0 ?? 0) + (hi ? w.h + top : 0), q.z); far.nor.push(w.nx, 0, w.nz); far.wall.push(r, g, b, one.wear); far.paint.push(pr, pg, pb, one.lit); far.grid.push(gx, hi ? fl + 0.8 / STOREY : 0, start, fl); far.uv.push(sheet.u + gx * BAY, sheet.v + (hi ? fl * STOREY + 0.8 : 0)) }
     far.idx.push(v, v + 1, v + 2, v, v + 2, v + 3); plan.push({start, puts, fl}); return v
   }
   const api: CityKit = {

@@ -12,6 +12,8 @@ import * as THREE from 'three'
 import {ImprovedNoise} from 'three/examples/jsm/math/ImprovedNoise.js'
 import {SimplifyModifier} from 'three/examples/jsm/modifiers/SimplifyModifier.js'
 import {mergeVertices} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
+import {placeShell} from './placeShell'
+import type {VenuePlan} from '@/lib/life/hood/places/venue'
 import {standsIn, type District, type DBuilding} from '@/lib/life/hood/district/build'
 import {shedRoofs} from './shedRoofs'
 import type {Rect} from '@/lib/life/rush/level'
@@ -66,6 +68,7 @@ export type DistrictCtx = {
   shade?: boolean
   /** his own front door (the flat behind it is look/home.ts): the house that stands over the flat is laid round it */
   home?: HomeAt
+  /** the places he walks into: each is the ground floor of a real house (placeShell.ts) */ places?: readonly VenuePlan[]
   /** where his front door opens: the family's car waits by it */
   door?: V
   /** the city kit's loose pieces (its trees), set by dressDistrict for the parts drawn after it */
@@ -456,6 +459,14 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
     const order = rt.length ? [...d.buildings].map(b => [b, far(b)] as const).sort((a, b) => a[1] - b[1]).map(e => e[0]) : d.buildings
     for (const b of order) draw(b)
     if (cityKit && x.home) draw(homeHouse(x.home), x.home)
+    if (cityKit) for (const pl of x.places ?? []) {
+      const s = placeShell(pl, x.town === 'ath'); if (!s) continue
+      const {x0, x1, z0, z1} = s.rect; cityKit.house(s.walls, s.roof, undefined, {x0: x0 - 0.4, x1: x1 + 0.4, z0: z0 - 0.4, z1: z1 + 0.4})
+      const key = tileKey({x: x0, z: z0}); if (!blocks.has(key)) blocks.set(key, {pos: [], uv: [], col: [], idx: []})
+      const {pos, uv, col, idx} = blocks.get(key)!, k = pos.length / 3, tone = C(x.plaster[0]!).multiplyScalar(0.72)
+      for (const [px, pz] of [[x0, z0], [x1, z0], [x1, z1], [x0, z1]] as const) { pos.push(px, s.h, pz); uv.push(ROOF_UV[0], ROOF_UV[1]); col.push(tone.r, tone.g, tone.b) }
+      idx.push(k, k + 2, k + 1, k, k + 3, k + 2)
+    }
     if (sheds.length) G.add(shedRoofs(sheds, keep, x.lite))
     const material = keep(new THREE.MeshStandardMaterial({map: x.facadeTex, vertexColors: true, roughness: 0.95, side: THREE.DoubleSide}))
     // Blender's facade kit (look/groundKit.ts): the town's wall, baked with its slab bands, pipes, patches and the rain's
