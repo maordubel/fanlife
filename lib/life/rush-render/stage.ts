@@ -1606,7 +1606,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
   const blendPos = new THREE.Vector3(), blendQ = new THREE.Quaternion(), prevPos = new THREE.Vector3(), prevQ = new THREE.Quaternion()
   let hang: {c: {x: number; z: number}; h: Hang} | null = null, busSeen = false
   const lensAt = {x: 0, z: 0}
-  let lens: LensYaw | null = null, pull = 1, pullWant = 1, occT = 0
+  let lens: LensYaw | null = null, pull = 1, pullWant = 1, occT = 0, freeYaw: number | null = null, freeAsk = 0
   // the player's own look (owner, 19.12.2026: "turn the view to look at a shop window"): a drag turns the lens round him
   // and tips it up or down; the game's own turns (a ball held out, the pitch, the court) wait while he is looking
   let lookPend = 0, lookPitch = 0, lookT = -99
@@ -2569,7 +2569,15 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
             // a balcony slab or an awning over the lens: the underside would fill the picture, so the lens comes forward out from under it
             rayFrom.copy(cam.position); rayFrom.x += poleDodge; rayCaster.set(rayFrom, up3); rayCaster.near = 0; rayCaster.far = 2.4
             under = rayCaster.intersectObjects(occluders, false).some(kept); if (under) pullWant = Math.min(pullWant, 0.5)
+            // he stands with his back to a wall and the lens is pressed to his head: it looks for the nearest side with street
+            // behind it, and comes round there slowly. Never while he walks or while the player turns the picture himself
+            if (pilotCity && !homeRoom && sp < 0.3 && !userLook && lookAge > 0.8 && lens) {
+              const occNow = performance.now() / 1000, armAt = (d: number) => { rayDir.set(-Math.sin(lens!.yaw + d) * back, high - chest.y + floorY, -Math.cos(lens!.yaw + d) * back); const l = rayDir.length()
+                rayCaster.set(chest, rayDir.divideScalar(l)); rayCaster.near = 0.35; rayCaster.far = l; const h = rayCaster.intersectObjects(occluders!, false).find(kept); rayCaster.near = 0; return h ? h.distance / l : 1 }
+              if (pull < 0.6 && freeYaw === null && occNow - freeAsk > 0.5) { freeAsk = occNow; for (const d of [0.4, -0.4, 0.8, -0.8, 1.2, -1.2, 1.6, -1.6]) if (armAt(d) > 0.85) { freeYaw = lens.yaw + d; break } }
+            } else freeYaw = null
             rayCaster.far = Infinity } }
+        if (freeYaw !== null && lens) { const left = Math.atan2(Math.sin(freeYaw - lens.yaw), Math.cos(freeYaw - lens.yaw)); if (Math.abs(left) < 0.03 || sp >= 0.3 || userLook) freeYaw = null; else lens = {...lens, yaw: lens.yaw + left * Math.min(1, dt * 2.2)} }
         pull += (pullWant - pull) * (pilotCity ? 1 - Math.exp(-dt * (pullWant < pull ? 20 : 2.8)) : Math.min(1, dt * (pullWant < pull ? 16 : 2.2)))
         if (pull < 0.995) { cam.position.lerpVectors(chest, cam.position, pull); cam.position.y += (1 - pull) * (under ? 0.2 : pilotCity ? .5 : 1.1) }
         // beside his own front the lens stays outside the wall: he stands a step from it, too near for the line above to meet it
