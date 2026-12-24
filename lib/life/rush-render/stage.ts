@@ -1106,7 +1106,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     shopping = createShopScene({scene, plans: level.hood.shops, lite, keep, colours: () => ({p: ok(skin.p, '#8a8f99'), s: ok(skin.s, '#f3efe6'), wood: '#8a5a3a', tag: '#f3efe6', ink: '#1d1c1f', real: '#14161a'})}) } catch (e) { builtFail('shopping', e) } }
   // the rest of the neighbourhood (look/venue.ts): every place of the bible's atlas, walked into
   const venueDress: Partial<Record<VenueId, VenueDress>> = {}
-  for (const [id, vp] of Object.entries(level.hood?.venues ?? {}) as [VenueId, NonNullable<NonNullable<typeof level.hood>['venues']>[VenueId]][]) { if (!vp) continue; try { venueDress[id] = dressVenue({scene, plan: vp, skin, lite, night, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin), sign: hoodWord(`hood.place.${id}`)}) } catch (e) { builtFail('venue:' + id, e) /* a place that cannot be built leaves its lot to the street */ } }
+  for (const [id, vp] of Object.entries(level.hood?.venues ?? {}) as [VenueId, NonNullable<NonNullable<typeof level.hood>['venues']>[VenueId]][]) { if (!vp) continue; try { venueDress[id] = dressVenue({scene, plan: vp, skin, lite, night, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin), sign: hoodWord(`hood.place.${id}`), club: level.hood?.city?.district.club}) } catch (e) { builtFail('venue:' + id, e) /* a place that cannot be built leaves its lot to the street */ } }
   // the court beside the second side street (look/court.ts); a court that cannot be built leaves the old painted rectangle
   const kerbs = [...((scene.userData.kerbCars ?? []) as {x: number; z: number; ry: number}[])]
   if (level.hood?.court) { try { kerbs.push(...dressCourt({scene, plan: level.hood.court, skin, lite, night, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin), rnd: seeded(spec.seed ^ 5190337)}).parked) } catch (e) { builtFail('pitch', e) } }
@@ -2362,7 +2362,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       // arm against its walls); the school, the shops and the places are bigger rooms and keep their sunk walls
       cutAway(schIn ? (schIn === 'class' ? 'class' : 'corridor') : 'off')
       for (const k of ['club', 'fanlife'] as const) shopDress[k]?.cut(k === shopIn,false,cam.position,sim)
-      for (const [k, dv] of Object.entries(venueDress)) dv?.cut(!!venIn && k === venIn.id,false,cam.position,sim)
+      for (const [k, dv] of Object.entries(venueDress)) { dv?.cut(!!venIn && k === venIn.id,false,cam.position,sim); if (venIn && k === venIn.id) dv?.outside(day ? day.dark : night) }
       thresholds?.update(sim.x, sim.z, hmIn ? 'home' : shopIn ? 'shop-' + shopIn : venIn ? 'venue-' + venIn.id : level.hood?.hall && inHall(level.hood.hall, sim.x, sim.z) ? 'hall' : null, day ? day.light.lit : night ? 1 : 0.2, dt)
       const roomFrames = Math.min(6, Math.max(0, dtReal * 60))
       if (shopIn || venIn) roomLight.color.lerp(roomTone.set(roomTones[shopIn || venIn!.id] ?? '#fff1dc'),1 - Math.pow(.87, roomFrames))
