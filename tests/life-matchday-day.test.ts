@@ -25,7 +25,7 @@ import {MATCH_SCENES, arrivesAt, holdWord, isMatchScene, livedAtGround, nightAtE
 import {afterLeaving, onTheRadio, timeline} from '@/lib/life/hood/liveMatch'
 import {endsInside, holdsAtBarrier, toHoodJob} from '@/lib/life/hood/story/job'
 import {crowdUp, heldShown, holdPose, standSeen, surgeTick, SURGE0, SURGE_SEEN, SURGE_WAIT} from '@/lib/life/rush-render/held'
-import {STAND_SEEN} from '@/lib/life/rush-render/look/stand'
+import {STAND_SEEN, standBehind} from '@/lib/life/rush-render/look/stand'
 import {TRACKS, stationId} from '@/lib/life/hood/story/tracks'
 import he from '@/lib/life/hood/i18n/he.json'
 import el from '@/lib/life/hood/i18n/el.json'
@@ -340,5 +340,15 @@ describe('C · a match night is the whole day: getting there, the gate, his plac
     expect(BACK_IN_TIME['md19-morning']).toBe('the-way-in')
     expect(missionById('the-way-in')!.template).toBeTruthy()
     expect(MISSIONS.some(m => m.id === 'md19-morning')).toBe(true)
+  })
+})
+
+describe('from the street behind the far stand', () => {
+  const p = {pitch: {z1: -1658}, far: {z0: -1729}}
+  it('draws the inside only for who can see it', () => {
+    expect(standBehind(p, {y: 2.4, z: -1804}, {z: -1800})).toBe(true) // its people hung over the road
+    expect(standBehind(p, {y: 40, z: -1804}, {z: -1800})).toBe(false) // from the air
+    expect(standBehind(p, {y: 4, z: -1735}, {z: -1645})).toBe(false) // across the pitch, he is on the steps
+    expect(standBehind(p, {y: 2.4, z: -1600}, {z: -1605})).toBe(false) // through the gate
   })
 })

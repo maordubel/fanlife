@@ -30,10 +30,57 @@ export function beside(line: V[], cum: number[], u: number, off: number): V & {r
   return {x: p.x + nx * off, z: p.z + nz * off, ry: p.ry}
 }
 
+/** the roads a bus can take, ready to be asked (one reading per net) */
+type Roads = {pts: V[]; to: {i: number; w: number}[][]}
+const read = new WeakMap<object, Roads>()
+function roadsOf(net: NonNullable<BusLine['net']>): Roads {
+  let r = read.get(net); if (r) return r
+  const pts: V[] = []; for (let i = 0; i < net.p.length; i += 2) pts.push({x: net.p[i]!, z: net.p[i + 1]!})
+  const to: Roads['to'] = pts.map(() => []); for (let k = 0; k < net.e.length; k += 2) { const a = net.e[k]!, b = net.e[k + 1]!, w = Math.hypot(pts[a]!.x - pts[b]!.x, pts[a]!.z - pts[b]!.z); to[a]!.push({i: b, w}); to[b]!.push({i: a, w}) }
+  r = {pts, to}; read.set(net, r); return r
+}
+
+/** the road at stop i, `du` metres along it, and the way it runs there */
+export function wayAt(bus: BusLine, cum: number[], i: number, du = 0): V & {ry: number} {
+  const s = bus.stops[i]!
+  if (s.d !== undefined || s.n === undefined || !bus.net) return busAt(bus.line, cum, (s.d ?? 0) + du)
+  const {pts, to} = roadsOf(bus.net), p = pts[s.n]!, by = [...to[s.n]!].sort((a, b) => b.w - a.w), a = pts[by[0]!.i]!, w = by[0]!.w || 1, ux = (a.x - p.x) / w, uz = (a.z - p.z) / w
+  // the other way along the road is the piece of it that goes on most nearly straight behind him
+  const back = by.slice(1).map(q => ({x: (pts[q.i]!.x - p.x) / (q.w || 1), z: (pts[q.i]!.z - p.z) / (q.w || 1)})).sort((m, n) => (m.x * ux + m.z * uz) - (n.x * ux + n.z * uz))[0] ?? {x: -ux, z: -uz}
+  return du >= 0 ? {x: p.x + ux * du, z: p.z + uz * du, ry: Math.atan2(ux, uz)} : {x: p.x - back.x * du, z: p.z - back.z * du, ry: Math.atan2(-back.x, -back.z)}
+}
+
+/** the stops of the line from home to the ground, the one the street's own bus runs up and down */
+export const lineStops = (bus: BusLine) => bus.stops.filter((s): s is typeof s & {d: number} => s.d !== undefined)
+
+/** the road a ride from stop i to stop j takes: the shortest over the map's roads, from the one to the other */
+export function lineOf(bus: BusLine, i: number, j: number): {line: V[]; cum: number[]} {
+  const from = bus.stops[i]!, to = bus.stops[j]!, done = (line: V[]) => ({line, cum: cumOf(line)})
+  if (bus.net && from.n !== undefined && to.n !== undefined) {
+    const {pts, to: next} = roadsOf(bus.net), best = new Float64Array(pts.length).fill(Infinity), prev = new Int32Array(pts.length).fill(-1), shut = new Uint8Array(pts.length), open = new Set([from.n]); best[from.n] = 0
+    while (open.size) { let u = -1; for (const k of open) if (u < 0 || best[k]! < best[u]!) u = k
+      if (u === to.n) { const line: V[] = []; for (let k = u; k >= 0; k = prev[k]!) line.unshift(pts[k]!); if (line.length > 1) return done(line); break }
+      open.delete(u); shut[u] = 1; for (const e of next[u]!) if (!shut[e.i] && best[u]! + e.w < best[e.i]!) { best[e.i] = best[u]! + e.w; prev[e.i] = u; open.add(e.i) } }
+  }
+  // a line with no net under it: the piece of the line between the two
+  const cum = cumOf(bus.line), a = from.d ?? 0, b = to.d ?? 0, lo = Math.min(a, b), hi = Math.max(a, b)
+  const cut = [busAt(bus.line, cum, lo), ...bus.line.filter((_, k) => cum[k]! > lo && cum[k]! < hi), busAt(bus.line, cum, hi)].map(({x, z}) => ({x, z}))
+  return done(a <= b ? cut : cut.reverse())
+}
+
+/** the stops a ride passes, each at its share of the way (0 where he got on, 1 where he gets off) */
+export function passed(bus: BusLine, i: number, j: number, way: {line: V[]; cum: number[]}): {i: number; k: number}[] {
+  const all = way.cum[way.cum.length - 1] || 1, out: {i: number; k: number}[] = []
+  bus.stops.forEach((s, n) => { if (n === i || n === j) return; const p = s.n !== undefined && bus.net ? roadsOf(bus.net).pts[s.n]! : s.at
+    const k = way.line.findIndex(q => Math.hypot(q.x - p.x, q.z - p.z) < 1.5); if (k > 0) out.push({i: n, k: way.cum[k]! / all}) })
+  return [{i, k: 0}, ...out.sort((a, b) => a.k - b.k), {i: j, k: 1}]
+}
+
 /** where stop i's shelter stands: the place the city set for it (the real pole's side, on the pavement: placeShelters),
  *  or, on a line no city has placed, BUS.shelter to the side of the way */
 export function shelterOf(bus: BusLine, cum: number[], i: number): V & {ry: number} {
-  return bus.shelters?.[i] ?? beside(bus.line, cum, bus.stops[i]!.d, BUS.shelter)
+  const s = bus.shelters?.[i]; if (s) return s
+  const p = wayAt(bus, cum, i); return {x: p.x + Math.cos(p.ry) * BUS.shelter, z: p.z - Math.sin(p.ry) * BUS.shelter, ry: p.ry}
 }
 
 /** the stop he is standing at (its index), or null */
@@ -42,25 +89,24 @@ export function stopNear(bus: BusLine, cum: number[], x: number, z: number): num
   return null
 }
 
-/** where a ride from stop i goes: the next stop toward the ground, or, at the last, back toward home */
+/** how long a ride over that much road lasts */
+const lasts = (metres: number) => Math.max(BUS.minRide, Math.min(BUS.maxRide, metres / BUS.speed))
+
+/** where a ride from stop i goes: the stop nearest the place he is after; with none, the next one of its line toward the
+ *  ground (at the last, back toward home), and from a stop off the line the ground's own */
 export function rideFrom(bus: BusLine, i: number, target?: V, cum?: number[]): {to: number; dur: number} {
-  let to = i < bus.stops.length - 1 ? i + 1 : Math.max(0, i - 1)
+  const last = lineStops(bus).length - 1
+  let to = i < last ? i + 1 : i === last ? Math.max(0, i - 1) : last
   if (target && cum) {
     let best = Infinity
-    bus.stops.forEach((s,j) => {
-      const p = shelterOf(bus, cum, j)
-      const score = Math.hypot(p.x-target.x,p.z-target.z) + 0.06*Math.abs(s.d-bus.stops[i]!.d)
-      if (j !== i && score < best) { best = score; to = j }
-    })
+    bus.stops.forEach((_, j) => { const p = shelterOf(bus, cum, j), far = Math.hypot(p.x - target.x, p.z - target.z); if (j !== i && far < best) { best = far; to = j } })
   }
-  const far = Math.abs(bus.stops[to]!.d - bus.stops[i]!.d)
-  return {to, dur: Math.max(BUS.minRide, Math.min(BUS.maxRide, far / BUS.speed))}
+  return rideTo(bus, i, to)
 }
 
 /** a ride from stop i to the stop he chose (the owner, 19.12.2026: "let him choose where to get off") */
 export function rideTo(bus: BusLine, i: number, j: number): {to: number; dur: number} {
-  const far = Math.abs(bus.stops[j]!.d - bus.stops[i]!.d)
-  return {to: j, dur: Math.max(BUS.minRide, Math.min(BUS.maxRide, far / BUS.speed))}
+  const {cum} = lineOf(bus, i, j); return {to: j, dur: lasts(cum[cum.length - 1] ?? 0)}
 }
 
 /** the drone over the ride: 0 at the stops, 1 over the middle of the ride (up in the first quarter, down in the last fifth) */

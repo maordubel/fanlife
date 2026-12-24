@@ -28,7 +28,7 @@ export type HudRefs = {arrow: MutableRefObject<HTMLElement | null>; dist: Mutabl
 export const RING_R = 47, RING_LEN = 2 * Math.PI * RING_R
 
 export type HudProps = {
-  w: W; refs: HudRefs; hidden: boolean; touch: boolean; cam: 'chase' | 'eyes'; sprintOn: boolean; /** the child's bicycle (and later the scooter): one tap swaps how he gets about */ ride?: {mode: string; onNext: () => void}; ghost: boolean; onCoachOk: () => void; /** the first steps: the resting stick shows the thumb how (entry.ts → firstHint 'walk') */ learn?: boolean
+  w: W; refs: HudRefs; hidden: boolean; touch: boolean; cam: 'chase' | 'eyes'; sprintOn: boolean; /** the child's bicycle (and later the scooter): one tap swaps how he gets about */ ride?: {mode: string; onNext: () => void; /** why he is on foot here although he rides (riding.ts) */ no?: string | null}; ghost: boolean; onCoachOk: () => void; /** the first steps: the resting stick shows the thumb how (entry.ts → firstHint 'walk') */ learn?: boolean
   /** the mission's name (or where he is): the card's title */ title?: string
   /** how far through the open mission: the marks beside the line */ steps?: {n: number; of: number} | null
   kicker: string; objective: string; free: boolean; hasTarget: boolean
@@ -109,7 +109,7 @@ export function Hud(p: HudProps) {
     if (pressAct(root(), id, can)) return
     if (id === 'talk') p.onTalk(); else if (id === 'sprint') p.onSprint(true); else if (id === 'cam') p.onCam(); else if (id === 'map') p.onMap(); else p.onBag()
   }
-  const quietAct = (id: ActionId) => w(`hud.act.${id}`)
+  const quietAct = (id: ActionId) => id === 'sprint' && p.ride && p.ride.mode !== 'walk' && !p.ride.no ? w('hood.ride.fast') : w(`hud.act.${id}`)
   // the banner and the place go through the one card queue (never piled on the toasts)
   useEffect(() => { if (p.banner) cardBus.say({id: `banner:${p.banner.id}`, kind: p.banner.kind === 'major' ? 'popup' : 'toast', view: {t: 'banner', title: p.banner.title, sub: p.banner.sub, thing: p.banner.thing, major: p.banner.kind === 'major'}}) }, [p.banner?.id]) // eslint-disable-line react-hooks/exhaustive-deps
   const placeN = useRef(0)
@@ -183,7 +183,7 @@ export function Hud(p: HudProps) {
 
       {/* ── the thumb arc ── */}
       <div className={ui.thumbs}>
-        {p.ride && <button type="button" className={ui.glass + ' ' + ui.iconBtn + ' ' + ui.ride + ' min-h-tap'} data-life="hood-ride" data-mode={p.ride.mode} aria-pressed={p.ride.mode !== 'walk'} aria-label={w('hood.ride.hud', {mode: w(`hood.ride.${p.ride.mode}`)})} onClick={p.ride.onNext}><Icon n={p.ride.mode === 'walk' ? 'walk' : p.ride.mode === 'run' ? 'sprint' : 'bike'} /><span aria-hidden="true">{w(`hood.ride.${p.ride.mode}`)}</span></button>}
+        {p.ride && <button type="button" className={ui.glass + ' ' + ui.iconBtn + ' ' + ui.ride + ' min-h-tap'} data-life="hood-ride" data-mode={p.ride.mode} data-no={p.ride.no || undefined} aria-pressed={p.ride.mode !== 'walk'} aria-label={w('hood.ride.hud', {mode: w(`hood.ride.${p.ride.mode}`)}) + (p.ride.no ? `. ${w('hood.ride.off')}. ${w(`hood.ride.no.${p.ride.no}`)}` : '')} onClick={p.ride.onNext}><Icon n={p.ride.mode === 'walk' ? 'walk' : p.ride.mode === 'run' ? 'sprint' : 'bike'} /><span aria-hidden="true">{w(p.ride.no ? 'hood.ride.off' : `hood.ride.${p.ride.mode}`)}</span></button>}
         <div className={ui.glass + ' ' + ui.acts} data-touch={p.touch} role="toolbar" aria-label={w('hud.keys.title')}>
           {acts.map(id => (
             <button key={id} type="button" className={ui.act + ' min-h-tap'} data-act={id} data-id={id} data-state={id === 'cam' && p.cam === 'eyes' ? 'on' : id === 'talk' && !p.near ? 'locked' : id === 'sprint' && p.sprintOn ? 'on' : 'ready'}

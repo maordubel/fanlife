@@ -98,7 +98,7 @@ describe('one continuous route per city (20.12.2026)', async () => {
     for (let r = 0; r < 8 && !counter; r += 0.25) for (let a = 0; a < 24; a++) { const x = kiosk.door.x + Math.cos(a / 24 * Math.PI * 2) * r, z = kiosk.door.z + Math.sin(a / 24 * Math.PI * 2) * r; if (openGround(l, x, z) && !onRoad(d, x, z, 0)) { counter = {x, z}; break } }
     const bus = d.bus!, cum = cumOf(bus.line), ground = room('ground').door
     const stops = bus.stops.map((_, i) => shelterOf(bus, cum, i))
-    const first = stops.map((p, i) => ({i, p, d: Math.hypot(p.x - back.x, p.z - back.z)})).sort((a, b) => a.d - b.d)[0]!
+    const first = stops.map((p, i) => ({i, p, d: Math.hypot(p.x - back.x, p.z - back.z)})).sort((a, b) => a.d - b.d).find(s => plan(back, s.p, true))! // the nearest one the one-way streets let him ride to
 
     it('every door in use is bound: its street, a door on open ground, a face toward the street, a return point on the pavement', () => {
       for (const r of d.rooms) {

@@ -381,12 +381,12 @@ export function stepSim(level: Level, s: Sim, input0: Input, dt = STEP): Sim {
     s.vx += (ix * 7 - s.vx) * Math.min(dt * 4, 1)
     s.heading = Math.PI + Math.atan2(s.vx, s.speed + 0.01) * 0.6
   } else {
-    s.sprinting = !input.ride && input.sprint && s.stamina > 0.05 && moving && s.stagger <= 0
+    s.sprinting = input.sprint && s.stamina > 0.05 && moving && s.stagger <= 0
     // the open neighbourhood is not a race: a boy can run the length of his street and back. The legs last about a quarter
     // of a minute, come back in two seconds, and going out of breath never makes him slower than his walk. Starting and
     // stopping are quick, so a tap of the stick is a step and letting go is standing still (no sliding to a halt).
     const free = !!level.hood
-    const drain = free ? 0.07 : level.verb === 'carry' && s.holding ? 0.42 : 0.3
+    const drain = free ? (input.ride ? 0.045 : 0.07) : level.verb === 'carry' && s.holding ? 0.42 : 0.3
     s.stamina = clamp(s.stamina + (s.sprinting ? -drain : free ? 0.5 : 0.16) * dt, 0, 1)
     const top = (free && input.ride ? sprint * (input.ride === 'bike' ? 1.32 : 1.55) : s.sprinting ? sprint : !free && s.stamina < 0.25 ? tired : walk) * (s.stagger > 0 ? 0.35 : 1)
     // the grip is how fast he gets up to pace (wet ground is slower), never the pace itself
@@ -397,14 +397,15 @@ export function stepSim(level: Level, s: Sim, input0: Input, dt = STEP): Sim {
       // a bike is ridden, not slid (owner, 19.12.2026: "smoother, more real, easier to steer"): it goes the way its front
       // wheel points, turns in a circle no tighter than a bike's (wider the faster), gets up to pace in a few pedal
       // strokes, rolls on when the stick is let go and brakes when it is pulled back against the way it is going
-      const R = input.ride === 'bike' ? 2.4 : 1.8, accel = input.ride === 'bike' ? 3.4 : 4.2, roll = 0.9, brake = 8
+      const R = input.ride === 'bike' ? 2.4 : 1.8, accel = (input.ride === 'bike' ? 3.4 : 4.2) * (s.sprinting ? 1.35 : 1), roll = 0.9, brake = 8
       const amt = Math.min(1, Math.hypot(ix, iz)), want = held ? Math.atan2(ix, iz) : s.heading
       let dh = want - s.heading; dh = Math.atan2(Math.sin(dh), Math.cos(dh))
       const back = held && Math.abs(dh) > 2.2 && s.speed > 0.6
       // how fast the bars turn him: tight at walking pace (never tighter than the bike's circle), wider the faster he goes
       // (the lean a body can hold: about 6.5 m/s² sideways), and the front wheel swung round on the spot when standing
       if (!back) { const rate = s.speed < 0.6 ? 2.6 : Math.max(0.9, Math.min(s.speed / R, 6.5 / s.speed)); s.heading += clamp(dh, -rate * dt, rate * dt) }
-      const cap = Math.min(top, input.ride === 'bike' ? 6.2 : 5.2) // a town bike's pace (about 22 km/h), a kick scooter's
+      // a town bike's pace (about 22 km/h), a kick scooter's; Run held is up on the pedals (about 32 km/h; owner, 24.12.2026)
+      const cap = Math.min(s.sprinting ? 99 : top, input.ride === 'bike' ? (s.sprinting ? 8.9 : 6.2) : s.sprinting ? 6.8 : 5.2) * (s.stagger > 0 ? 0.35 : 1)
       const goal = back ? 0 : held ? cap * amt * Math.max(0.25, Math.cos(Math.min(Math.abs(dh), 1.4))) : 0
       const k = goal > s.speed ? accel * level.grip : back ? brake * level.grip : held ? 4 : roll
       s.speed += clamp(goal - s.speed, -k * dt, k * dt)

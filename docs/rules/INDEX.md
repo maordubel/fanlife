@@ -411,4 +411,6 @@ Adding a rule: write `docs/rules/<next number>.md` and add one line here under i
 - [life-things-drawn](life-things-drawn.md) · LIFE: every thing the story names is drawn (ticket, stub, all he keeps): one drawing per thing, nothing invented on it, and the list of what is missing only shrinks (owner, 24.12.2026)
 - [life-place-signs](life-place-signs.md) · LIFE: every place has a sign of its own in our branding: its own board and emblem, the football in every one, our roundel on the corner, a blade over the pavement (owner, 24.12.2026)
 - [life-place-fronts](life-place-fronts.md) · LIFE: no two places look alike, outside or in: a front and a wall for every trade, painted only when he is near (owner, 24.12.2026)
+- [life-where-one-rides](life-where-one-rides.md) · LIFE: the bicycle goes on every street, path and square, never through a door, a yard, the ground's gate or on sand; the button and the map say it, and getting on and off is a movement (24.12.2026)
+- [life-bus-everywhere](life-bus-everywhere.md) · LIFE: a bus stop is a short walk from every street of the map, real stops first, and a ride joins any two of them by road (24.12.2026)
 - [album-spots](album-spots.md) · THE ALBUM on every page that names a man: one component in three sizes, five open men a day, an empty frame until he is held, a link that lands on his page (24.12.2026)

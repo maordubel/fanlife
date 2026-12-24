@@ -457,6 +457,7 @@ const EN = {
   'hood.city.home': 'The family’s district. The street itself is the story’s; the district is real.', 'hood.city.ground': 'The ground, in {district}.',
   'hood.city.feature.port': 'The port.', 'hood.city.feature.hill': 'A hill over the town.', 'hood.city.feature.park': 'A park.',
   'hood.city.btn.district': 'District', 'hood.city.btn.travel': 'Travel', 'hood.city.travel.none': 'No away list on the corner today. Travel opens when one is up.',
+  'hood.ride.fast': 'Fast', 'hood.ride.off': 'On foot here', 'hood.ride.waits': 'The bicycle waits outside', 'hood.ride.no.inside': 'Indoors he walks.', 'hood.ride.no.yard': 'A yard and a playing field are for feet.', 'hood.ride.no.gate': 'Through the gate everybody walks.', 'hood.ride.no.sand': 'Wheels sink in the sand.', 'hood.ride.no.hands': 'His hands are full.', 'hood.ride.no.company': 'He is not walking alone.', 'hood.ride.map': 'No riding here',
   'hood.ride.walk': 'On foot', 'hood.ride.bike': 'Bicycle', 'hood.ride.scooter': 'E-scooter', 'hood.ride.hud': 'Ride: {mode}. Tap to change',
   'hood.travel.title': 'Travel', 'hood.travel.journey': 'Journey', 'hood.travel.ticket': 'Ticket', 'hood.travel.with': 'With',
   'hood.travel.way.coach': 'The coach', 'hood.travel.way.train': 'The train', 'hood.travel.way.lift': 'A lift', 'hood.travel.fare': '{fare} · you have {money}',

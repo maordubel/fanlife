@@ -56,7 +56,7 @@ export type DistrictLite = {club: string; name: string; licence: string; fetched
   streets: {name: string | null; cls: string; kind: string; p: V[]}[]
   rooms: {id: string; basis: string; name: string | null; street: string | null; dist: number; door: V}[]
   route: V[]; coast?: V[][]; marks?: {id: string; glyph: string; at: V}[]; skyline?: {id: string; glyph: string; at: V; from: number | null; to: number | null}[]
-  bus?: {line: V[]; stops: {name: string | null; d: number}[]} | null}
+  bus?: {line: V[]; stops: {name: string | null; d?: number}[]} | null}
 export type ClubCtx = {
   id: string; name: string; town: string | null; country: string | null; born: number | null
   pack: {cast?: Readonly<Record<string, {name: string; role: string}>>; given?: Readonly<Record<string, string>>}
@@ -315,7 +315,7 @@ export function renderMaster(ctx: ClubCtx): {files: Record<string, string>; stat
     if (marks.length || sky.length) out.push(`**What he sees:** ${[...marks, ...sky.map(s => `${s} on the horizon`)].join(', ')}.`)
     const sights = Object.entries(ctx.sightWords).filter(([k]) => (k === 'hood.sight.sea' && (d.coast ?? []).length) || (k === 'hood.sight.promenade' && d.streets.some(s => s.kind === 'promenade')) || (k === 'hood.sight.clock' && (d.marks ?? []).some(m => m.glyph === 'clock')) || (k === 'hood.sight.lycabettus' && (d.skyline ?? []).some(m => m.glyph === 'chapelHill')) || k === 'hood.sight.floodlights')
     if (sights.length) out.push(`**The sights, said once each on the way:** ${sights.map(([k, v]) => `${q(v)} (\`${k}\`)`).join(' · ')}.`)
-    if (d.bus?.stops.length) out.push(`**The bus (a short ride):** ${d.bus.stops.map(s => s.name ?? 'an unnamed stop').join(' → ')}.`)
+    if (d.bus?.stops.length) out.push(`**The bus (a short ride):** ${d.bus.stops.filter(s => s.d !== undefined).map(s => s.name ?? 'an unnamed stop').join(' → ')}; and ${d.bus.stops.filter(s => s.d === undefined).length} more stops over the whole map, a ride between any two.`)
     const g = d.rooms.find(r => r.id === 'ground')
     if (g) out.push(`**The ground:** ${g.name ?? 'the stadium'}${g.street ? `, its door on ${g.street}` : ''} (${Math.round(g.dist)} m from home as the crow flies).`)
     return out
