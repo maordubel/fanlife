@@ -6,6 +6,8 @@ import {existsSync, readFileSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
 import he from '@/lib/life/hood/i18n/he.json'
 import el from '@/lib/life/hood/i18n/el.json'
+import heSpeech from '@/lib/life/hood/i18n/speech.he.json'
+import elSpeech from '@/lib/life/hood/i18n/speech.el.json'
 import {carryOn, witnessFlag, witnessOf} from '@/lib/life/hood/story/miss'
 import {cardGate, CLUB_GATES, GATE_BEATS, GATE_MISSIONS, gateAfter, gateNumber, gateOnArrive, gateWords, type GatePhase} from '@/lib/life/hood/cinema/gate'
 import {trackNights} from '@/lib/clubs/life/tracks'
@@ -22,7 +24,7 @@ import {storyWord} from '@/lib/life/hood/story/words'
 import {screenLines} from '@/lib/life/hood/i18n/lines'
 
 const en = screenLines()
-const all = (k: string) => { expect(en[k], `en:${k}`).toBeTruthy(); expect((he as Record<string, string>)[k], `he:${k}`).toBeTruthy(); expect((el as Record<string, string>)[k], `el:${k}`).toBeTruthy() }
+const all = (k: string) => { expect(en[k], `en:${k}`).toBeTruthy(); expect(({...he, ...heSpeech} as Record<string, string>)[k], `he:${k}`).toBeTruthy(); expect(({...el, ...elSpeech} as Record<string, string>)[k], `el:${k}`).toBeTruthy() }
 const flagsOf = (o: Record<string, string | number | boolean>) => ({...newLife().flags, ...o})
 
 describe('Pilot A · the first time in: inside, late or outside, each its own beat', () => {

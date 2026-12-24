@@ -211,7 +211,7 @@ export function playthrough(o: PlaythroughOpts): FeelReport {
     }
     const cm = wantsComplication(run, play)
     if (cm) {
-      const t = readTalk(complicationTalk(cm)!, () => 0); screen += t.seconds; readLines(t.lines)
+      const t = readTalk(complicationTalk(cm, undefined, play.plan)!, () => 0); screen += t.seconds; readLines(t.lines)
       for (const fx of t.effects) play = applyEffect(run, sl, play, fx).play
       beat('complication', cm.id, {lines: t.lines.length})
     }

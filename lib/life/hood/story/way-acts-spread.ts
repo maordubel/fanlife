@@ -44,7 +44,7 @@ export const SPREAD: Readonly<Record<string, ActId>> = {
   'f08-table/sit': 'tile-flick',
   'f09-place/leader': 'concourse-walk',
   'f11-last/wait': 'cup-table',
-  'f12-face/ask': 'sticker-triangle',
+  'f12-face/defend': 'phone-call',
   'f14-evening/swap': 'fanzine-deadline',
   'f16-bigger/home': 'crate-shift',
   'f17-almost/life': 'drawer-pull',

@@ -281,7 +281,7 @@ const ULTRAS: Chapter[] = [
     close: null, aftermath: [sf('UL05', 'not-ours')]}),
   mod({id: 'ul06-gate', scene: 'UL06', age: 16, giver: ['neighbour', 'neighbour'], place: 'ground', day: 'matchday', after: 'ul05-banner', mood: 'slow', verbs: ['radio-dial'], fail: 'none',
     ways: [
-      w('accept', [go('home')], [sf('UL06', 'gate', 'turned-back')], {stays: true}),
+      w('accept', [go('home'), talk('dad', s('ul06-gate', 'accept'))], [sf('UL06', 'gate', 'turned-back')], {stays: true}),
       w('review', [talk('neighbour', s('ul06-gate', 'review'))], [sf('UL06', 'gate', 'review-asked')], {needs: {has: [UL_RECORD]}}),
       w('radio', [go('home'), talk('dad', s('ul06-gate', 'radio'))], [sf('UL06', 'gate', 'radio'), {bond: 'dad', n: 1}], {stays: true}),
       w('in', [go('ground')], [sf('UL06', 'gate', 'in')], {needs: {not: [UL_RECORD]}}),
