@@ -4311,6 +4311,7 @@
     "lib/life/hood/story/types.ts",
     "lib/life/hood/strut.ts",
     "lib/life/runtime/art.ts",
+    "lib/life/rush-render/cine/cine.ts",
     "lib/life/rush-render/cine/crowd.ts",
     "lib/life/rush-render/human/age.ts",
     "lib/life/rush-render/human/castWear.ts",

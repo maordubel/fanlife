@@ -2,7 +2,7 @@
 import * as THREE from 'three'
 import {makeFigure, pose} from '../../lib/life/rush-render/figure'
 import {createTroupe, type HumanOptions} from '../../lib/life/rush-render/human/human'
-import {loadChar, lookIndex, type CastId} from '../../lib/life/rush-render/human/kit'
+import {drawnBody, loadChar, lookIndex, type CastId} from '../../lib/life/rush-render/human/kit'
 import {storyLook} from '../../lib/life/rush-render/human/storyLook'
 import {createCloths} from '../../lib/kit/worn/cloth'
 import {outfitOf, type Cloth} from '../../lib/life/wardrobe/pick'
@@ -19,7 +19,7 @@ export type Who = {set: string; cast: CastId; height: number; child?: boolean; s
 ;(window as unknown as {sheet: unknown}).sheet = async (list: Who[], club: Cloth, kits: WornKit[], walk = 0, near = 1) => {
   const T = createTroupe({max: 24, lite: LITE, year: () => list[0]!.year, streetLight: true}); T.unseen(true); scene.add(T.shadows, T.far)
   const figs: THREE.Object3D[] = [], n = list.length, step = 1.02 * near
-  for (const [i, w] of list.entries()) { await loadChar(w.cast); const s = SETS.find(x => x.id === w.set)!, home = (y: number) => kits.find(k => k.year === y && k.slot === 'home'), o = outfitOf(s, w.seed, club, {year: w.year, hasKit: y => !!home(y)}), k = o.kit === null ? null : home(o.kit)!
+  for (const [i, w] of list.entries()) { await loadChar(drawnBody(w.cast, LITE)); const s = SETS.find(x => x.id === w.set)!, home = (y: number) => kits.find(k => k.year === y && k.slot === 'home'), o = outfitOf(s, w.seed, club, {year: w.year, hasKit: y => !!home(y)}), k = o.kit === null ? null : home(o.kit)!
     const tex = k ? cloths.of(k) : null; await cloths.ready()
     for (const back of [false, true]) { const opts: HumanOptions = {top: k?.base ?? o.top.a, height: w.height, child: w.child, rank: 2, seed: w.seed, idle: o.idle ?? 'weight', outfit: o, hair: w.hair ?? '#3a2c22', skin: w.skin ?? '#d9a883', kitKey: k?.id, trim: k?.collar, jersey: tex && k ? {neck: k.neck, tex} : null, scarf: o.scarf ? {p: club.p, s: club.s} : null}
       const f = T.make(w.cast, opts, () => makeFigure(cloth as never, new THREE.Texture(), {noBlob: true})); f.rotation.y = back ? Math.PI - 0.35 : 0.3; f.position.set((i * 2 + (back ? 1 : 0) - (n * 2 - 1) / 2) * step / 1.35, 0, 0); scene.add(f); figs.push(f)

@@ -22,3 +22,7 @@ One index of clothes for everybody in LIFE but the player (his shirts are the ki
 **Costs.** What a person wears over his clothes is one mesh, one material for all of them. Past the phone's light-body line he keeps his colours and what he carries.
 
 **Kept as drawn.** Kobi while the boy is a child and Rachel keep the clothes THE WORKER drew. The heavy woman's body gets no match shirt: the jersey is not cut for it.
+
+**The people a scene brings** (the gateman, the men with the torches, the kickabout, a film's child) are `named` sets too, by their job there: `steward`, `guard:0`…, `man:0`…, `kid`, `x-man`. The stage makes them with `sceneFig`. A staged film (`rush-render/cine`) dresses everybody but the player from the same index, for the film's own year; their hands stay empty for its props.
+
+**Where two garments meet** the one beneath gives way (`coat.ts`, `BEHIND`): trousers under a hem and a blouse under a skirt are drawn a little behind where they stand, so no stride tears the edge.
