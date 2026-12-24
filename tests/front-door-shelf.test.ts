@@ -21,6 +21,12 @@ describe('the front door\'s page shelf (13.11.2026)',()=>{
   expect(shelfKey(get('/',{accept:'application/json'}))).toBeNull()
   expect(shelfKey(get('/',{cookie:'_ga=1; fl_cache_20261112=1'}))).toBeTruthy()   // an ordinary visitor's cookies change nothing
  })
+ it('a link-preview robot reads the same shelved page, whatever range or type it asks for (24.12.2026)',()=>{
+  const bot=(url:string,more={})=>shelfKey(get(url,{accept:'*/*',range:'bytes=0-524287','user-agent':'facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)',...more}))
+  expect(bot('/')).toBe(shelfKey(get('/')))
+  expect(bot('/master/admin')).toBeNull();expect(bot('/',{cookie:'fan-life-admin=abc'})).toBeNull()
+  expect(shelfKey(get('/',{range:'bytes=0-10'}))).toBeNull()                      // anyone else who asks for a piece still reaches the server
+ })
  it('shelves only a whole 200 page that set no cookie',()=>{
   expect(shelvable(200,{'content-type':'text/html; charset=utf-8'},1000)).toBe(true)
   expect(shelvable(200,{'content-type':'text/x-component'},1000)).toBe(true)
@@ -29,7 +35,7 @@ describe('the front door\'s page shelf (13.11.2026)',()=>{
   expect(shelvable(200,{'content-type':'application/json'},1000)).toBe(false)
   expect(shelvable(200,{'content-type':'text/html'},50*1024*1024)).toBe(false)
  })
- it('answers fresh for a minute, stale while it is renewed, and forgets after half a day',()=>{
+ it('answers fresh for five minutes, stale while it is renewed, and forgets after half a day',()=>{
   let t=0;const s=makeShelf(()=>t)
   s.put('k',200,{},Buffer.from('<html>page</html>'))
   expect(s.get('k')!.state).toBe('hit')

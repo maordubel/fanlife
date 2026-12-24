@@ -9,6 +9,7 @@ vi.mock('@/lib/master/files',()=>({fileArea:(a:string)=>({
 })}))
 vi.mock('@/lib/shop/fx',()=>({usdToEur:async()=>1,eurGuide:(n:number)=>n}))
 import {forgetPublicShop,publicShop,updateShop} from '@/lib/shop/store'
+import {updateEbay} from '@/lib/shop/ebay/store'
 import {POST} from '@/app/api/shop/ebay/deletion/route'
 
 const shopReads=()=>h.reads.filter(x=>x==='shop/shop.json').length
@@ -32,8 +33,8 @@ describe('the shop file is read once for everybody',()=>{
 })
 describe('eBay\'s closed accounts',()=>{
  it('a stranger writes nothing; our own buyer loses the name',async()=>{
-  h.files['shop/ebay.json']={orders:[{id:'1',buyer:'ofir'}]}
-  expect((await notice('stranger')).status).toBe(204);expect(h.writes).toEqual([])
+  await updateEbay(d=>{d.orders=[{id:'1',buyer:'ofir'}] as never});h.reads.length=0;h.writes.length=0
+  expect((await notice('stranger')).status).toBe(204);expect(h.writes).toEqual([]);expect(h.reads).toEqual([])
   expect((await notice('ofir')).status).toBe(204);expect(h.writes).toEqual(['shop/ebay.json'])
   expect((h.files['shop/ebay.json'] as {orders:{buyer:string}[]}).orders[0].buyer).toBe('(account closed)')
  })
