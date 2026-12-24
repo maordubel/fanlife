@@ -17,6 +17,7 @@
  * only). The result is an object of the story: a DECAL kept with the life (`decalOf`), which the street can show on that
  * wall and talk about. Rule: docs/rules/life-missed-it-and-retry.md (its fail is the station's own: soft).
  */
+import {TEEN_WALL} from './story/tracks/wall'
 
 export const SPRAY_W = 48, SPRAY_H = 30
 export type Layer = 0 | 1 | 2
@@ -25,7 +26,7 @@ export const LAYERS = ['outline', 'fill', 'light'] as const
 export type StencilShape = 'star' | 'stripe' | 'ball' | 'bars'
 /** what goes up: the club's ring, or a scarf left on the wall for somebody (the court's ruling 37) */
 export type WallDesign = 'ring' | 'scarf'
-export const designOf = (mission: string | null | undefined): WallDesign => (mission && mission !== 'the-wall' ? 'scarf' : 'ring')
+export const designOf = (mission: string | null | undefined): WallDesign => (mission && mission !== TEEN_WALL ? 'scarf' : 'ring')
 export type Stencil = {shape: StencilShape; x: number; y: number; lifted: boolean}
 export type Drip = {x: number; y: number; len: number; layer: Layer}
 export type SprayEvent = 'rattle' | 'hiss' | 'sputter' | 'drip' | 'low' | 'empty' | 'place' | 'lift' | 'layer' | 'covered'
@@ -66,7 +67,7 @@ export const SPRAY = {
   /** the overspray ring, as a share of the line's radius, and what it leaves */
   mist: 1.9, mistAmount: 0.06,
   /** what a layer must cover of its own part of the design to count */
-  enough: 0.6,
+  enough: 0.7,
 } as const
 
 const cells = SPRAY_W * SPRAY_H
@@ -176,11 +177,13 @@ export function nextLayer(s: SprayState): SprayEvent[] {
 export const HAND_DIST = [0.2, 0.8, 0.3] as const
 /** a colour that is up is looked at for a moment, then the next one is in his hand; after the last one he steps back */
 export const LAND_S = 0.7
-export function sprayFlow(s: SprayState, dt: number): 'next' | 'done' | null {
+/** while his finger is still on the wall he is finishing it: the next can waits for the finger, but not for ever */
+export const HOLD_S = 2.4
+export function sprayFlow(s: SprayState, dt: number, spraying = false): 'next' | 'done' | null {
   if (s.landT < 0 && (s.covered[s.layer] || s.can[s.layer]! <= 0)) s.landT = 0
   if (s.landT < 0) return null
   s.landT += dt
-  return s.landT < LAND_S ? null : s.layer < 2 ? 'next' : 'done'
+  return s.landT < (spraying && s.can[s.layer]! > 0 ? HOLD_S : LAND_S) ? null : s.layer < 2 ? 'next' : 'done'
 }
 /** the next can; for the last colour the friend holds the card up */
 export function nextCan(s: SprayState): SprayEvent[] { const ev = nextLayer(s); if (s.layer === 2) ev.push(...placeStencil(s, CX, CY)); return ev }

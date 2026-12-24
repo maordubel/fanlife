@@ -1788,7 +1788,9 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   useEffect(() => { if (playAct && SHOWS_IT.includes(playAct)) void hangDisplay(displayBench, playRef.current.state.flags, w) }, [playAct]) // eslint-disable-line react-hooks/exhaustive-deps
   const sprayDone = useCallback((r: SprayResult, decal: string) => {
     const pl = playRef.current, id = pl.plan?.split('/')[0] ?? null
-    if (id) setPlay({...pl, state: {...pl.state, flags: {...pl.state.flags, [sprayedFlag(id)]: r.grade, [decalFlag(id)]: decal, ...(id === TEEN_WALL && /[1-9]/.test(decal) ? {'crew:wall': true} : {})}}})
+    // he left before any paint went up: nothing was done, so nothing is written, and the wall is still there for him
+    if (!/[1-9]/.test(decal)) { go({t: 'sprayDone'}); cue('page'); return }
+    if (id) setPlay({...pl, state: {...pl.state, flags: {...pl.state.flags, [sprayedFlag(id)]: r.grade, [decalFlag(id)]: decal, ...(id === TEEN_WALL ? {'crew:wall': true} : {})}}})
     if (r.grade === 'out' && feelRef.current.ch) feelRef.current.ch.late = true
     go({t: 'sprayDone'}); cue(r.grade === 'clean' ? 'crowd-claps' : 'objective'); window.setTimeout(persist, 0)
     showBanner('minor', hoodWord(reactionKey(r)))
@@ -2989,7 +2991,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   /** a voice of a beat (rule life-speech): the crowd, the radio and the teller have no name and no face of their own */
   function voiceName(who: string): string { return who === 'crowd' || who === 'radio' ? '' : speakerName(who) || (names[who] ?? '') }
   function voiceFace(who: string): string | null { return who === 'crowd' || who === 'radio' || who === 'n' ? null : speakerFace(who) }
-  function castNameOf(id: string): string { const c = castEntry(id); return c ? castBookName(club.id, c, hoodWord) ?? hoodWord(`hood.cb.${id}.role`) : id }
+  function castNameOf(id: string): string { if (isMother(id)) return speakerName(id); const c = castEntry(id); return c ? castBookName(club.id, c, hoodWord) ?? hoodWord(`hood.cb.${id}.role`) : id }
   /** DUBEL in reach (wherever he has trotted to) or TUL on the sofa */
   function petUseAt(hp: NonNullable<NonNullable<typeof level.hood>['home']>, x: number, z: number): 'dog' | 'cat' | null {
     const d = stageRef.current?.pet?.(); if (d && Math.hypot(d.x - x, d.z - z) < 1.3) return 'dog'

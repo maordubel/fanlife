@@ -20,7 +20,7 @@ import type {MarkS} from './mark'
 import type {UpS} from './shoulders'
 import type {RideS} from './drive'
 import {DOOR, type BusS} from './bus'
-import type {ChantS} from './chant'
+import {allUp, type ChantS} from './chant'
 import {bare, type ClothS} from './cloth'
 import {upsideDown, type MosaicS} from './mosaic'
 import {short, type PressS} from './press'
@@ -330,7 +330,7 @@ export function exitOf(s: Act3dState, hero: L3, good: boolean): FilmShot[] {
   // the banner and the end are the picture: away and up, so all of it is in
   if (s.kind === 'chant' && !(s as ChantS).lead) return [shot(8, [v3(0.4, 3, 2.4), v3(0, 2.9, 6), 48], good ? [v3(-1.4, 4.2, -3.4), v3(0, 3.1, 8), 54] : [v3(-0.8, 2.9, 0.8), v3(0, 2.8, 6), 48])]
   // nobody came in: one boy sings it alone, with a whole end behind him that looks
-  if (s.kind === 'chant' && !good) return [shot(8, [at(0.2, 1.7, -2.4), at(1.0, 1.4, 1.4), 46], [at(2.3, 1.55, -0.9), at(1.35, 1.45, 1.1), 36])]
+  if (s.kind === 'chant' && !good && !allUp(s as ChantS)) return [shot(8, [at(0.2, 1.7, -2.4), at(1.0, 1.4, 1.4), 46], [at(2.3, 1.55, -0.9), at(1.35, 1.45, 1.1), 36])]
   if (s.kind === 'rope' || s.kind === 'chant') return good
     ? [shot(8, s.kind === 'rope' ? [at(0.3, 2.9, -3.2), at(0, 2.3, 5), 52] : [at(1.5, 1.2, -2.6), at(0, 2.2, 5), 52], [at(s.kind === 'rope' ? -0.5 : -1.2, s.kind === 'rope' ? 4.2 : 3.6, -7.5), at(0, 2.7, 9), 56])]
     : [shot(8, [at(-1.1, 1.75, -2.2), at(0, 1.4, 2), 46], [at(-1.7, 1.9, -4.6), at(0, 1.5, 4), 46])]

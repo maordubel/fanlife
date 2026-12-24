@@ -70,6 +70,8 @@ describe('the piece', () => {
   it('it goes on by itself: a colour that is up brings the next can, the last one ends it, and an empty can never holds him', () => {
     const s = newSpray('scarf'); expect(sprayFlow(s, 1)).toBeNull()
     s.covered[0] = true; expect(sprayFlow(s, 0.1)).toBeNull(); expect(sprayFlow(s, 1)).toBe('next'); nextCan(s); expect(s.layer).toBe(1); expect(sprayFlow(s, 1)).toBeNull()
+    // his finger is still on the wall: the next can waits for it, and not for ever; an empty can waits for nobody
+    { const f = newSpray('scarf'); f.covered[0] = true; expect(sprayFlow(f, 1, true)).toBeNull(); expect(sprayFlow(f, 0.01)).toBe('next'); const g = newSpray('scarf'); g.covered[0] = true; expect(sprayFlow(g, 3, true)).toBe('next') }
     s.can[1] = 0; expect(sprayFlow(s, 1)).toBe('next'); nextCan(s); expect(s.stencil?.shape).toBe('bars'); s.covered[2] = true; expect(sprayFlow(s, 1)).toBe('done')
   })
   it('paint that ran out before the outline is the soft slip', () => {

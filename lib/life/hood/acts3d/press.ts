@@ -42,7 +42,7 @@ export function pressStep(s: PressS, dt: number): ActCue[] {
       else if (s.fed === s.jamAt || s.heat >= 1) { if (s.heat >= 1) s.jamAt = -1; s.heat = 0.4; s.speed = 0; s.pulled = 0; go(s, 'jam'); ev.push('bounce'); s.call = {key: 'story.act3d.call.jam', at: s.t, good: false} } }
   }
   if (s.phase === 'done' && s.phaseT > 0.5 && !s.waved) { s.waved = true; if (!short(s)) { ev.push('clap'); burst(s, 'confetti', {u: 0, y: 1.9, v: 1}, 28) } }
-  if (s.phase === 'done' && s.phaseT > 1.7) { s.done = true; ev.push('objective') }
+  if (s.phase === 'done' && s.phaseT > (short(s) ? 2.5 : 1.7)) { s.done = true; ev.push('objective') }
   if (s.t >= s.limit && s.phase !== 'done') { go(s, 'done'); ev.push('whistle') }
   return ev
 }
@@ -91,7 +91,7 @@ export const pressStars = (s: PressS): Stars => capped(s, (s.cuts >= PRESS.cuts 
 export const PRESS_DEF: Act3dDef<PressS> = {
   kind: 'press', start: o => pressStart(o), step: pressStep, input: pressInput, tap: pressTap, stars: pressStars,
   result: s => resultOf(pressStars(s), {'act:print-room:print': s.good >= PRESS.sheets - 4 ? 'clean' : 'patchy', 'display:snow': s.good * PRESS.cuts}),
-  words: s => ({goal: `story.act3d.press.goal.${s.phase === 'turn' && voice(s) === 'fast' ? 'hot' : s.phase}`, hint: 'story.act3d.press.hint'}),
+  words: s => ({goal: `story.act3d.press.goal.${s.phase === 'turn' && voice(s) === 'fast' ? 'hot' : short(s) ? 'thin' : s.phase}`, hint: 'story.act3d.press.hint'}),
   say: s => (s.t < 3 ? {key: 'story.act3d.press.say.start', who: 'mate'} : s.phase === 'jam' && s.phaseT > 0.9 ? {key: 'story.act3d.press.say.jam', who: 'mate'} : null),
   meter: s => clamp((s.phase === 'square' ? 0.08 * s.sheet.in : 0.1 + 0.75 * (s.fed / PRESS.sheets)) + 0.075 * s.cuts),
   plane: () => null, score: () => 0, clock: () => 17 * 60 + 30,

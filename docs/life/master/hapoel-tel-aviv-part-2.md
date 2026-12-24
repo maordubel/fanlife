@@ -10804,6 +10804,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.press.goal.hot`: “She is getting hot. Slower”
 - `story.act3d.press.goal.jam`: “Draw it out, slowly”
 - `story.act3d.press.goal.square`: “Slide the sheet straight in”
+- `story.act3d.press.goal.thin`: “A thin bag tonight”
 - `story.act3d.press.goal.turn`: “Round and round, steady”
 - `story.act3d.press.hint`: “Listen to her, not to the clock.”
 - `story.act3d.press.say.jam`: “She ate one. Slowly now.”
@@ -10957,6 +10958,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.stall.goal.done`: “Sold out. Kick-off”
 - `story.act3d.stall.goal.give`: “Slide each one what they want”
 - `story.act3d.stall.goal.hush`: “Nothing to see here”
+- `story.act3d.stall.goal.light`: “Kick-off. A light tin”
 - `story.act3d.stall.goal.open`: “Gone. Lift the cloth”
 - `story.act3d.stall.goal.usual`: “The usual.” Remember?”
 - `story.act3d.stall.goal.wait`: “Here they come”
@@ -12379,7 +12381,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.mem.crew.rumble`: “Your score is still chalked up at the café. Nobody dared wipe it.”
 - `story.mem.crew.run`: “He still tells it to anyone who listens: the bus was right there, and you went back for him.”
 - `story.mem.crew.trade`: “Between two pages of the album: the double he swapped you in the yard.”
-- `story.mem.crew.wall`: “The wall at the corner has been painted over twice. They kept your letters.”
+- `story.mem.crew.wall`: “The wall at the corner has been painted over twice. They kept your circle.”
 - `story.mem.dad-shift`: “Dad was on the Saturday shift. He asks for every minute of it, twice.”
 - `story.mem.display.capo`: “Somebody asks if you were the one with the megaphone.”
 - `story.mem.display.cloth`: “The cloth you painted that night still smells of it.”

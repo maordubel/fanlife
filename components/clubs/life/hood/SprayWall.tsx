@@ -25,7 +25,7 @@ export function SprayWall({w, palette, design = 'ring', cue, onDone, world}: {w:
   /** played on the wall in the street (the camera over his shoulder, his own arm on the can) instead of on a card */
   world?: SprayWorld | null}) {
   const cv = useRef<HTMLCanvasElement>(null), box = useRef<HTMLElement>(null), pad = useRef<HTMLDivElement>(null)
-  const st = useRef(newSpray(design)), finger = useRef<{x: number; y: number} | null>(null), auto = useRef<number | null>(null), back = useRef<number | null>(null)
+  const st = useRef(newSpray(design)), finger = useRef<{x: number; y: number} | null>(null), /** the one finger that is the nozzle: a second one changes nothing */ nozzle = useRef<number | null>(null), auto = useRef<number | null>(null), back = useRef<number | null>(null)
   const [, setTick] = useState(0), lastCue = useRef<Record<string, number>>({}), popT = useRef(-9)
   const view = useRef({aspect: 0.5, center: {x: 0.5, y: 0.5}}), aim = useRef<L3 | null>(null), stand = useRef<number>(-SPRAY3.side), rattle = useRef(0), born = useRef(performance.now()), told = useRef(onDone)
   told.current = onDone
@@ -81,9 +81,9 @@ export function SprayWall({w, palette, design = 'ring', cue, onDone, world}: {w:
       if (back.current === null) {
         if (auto.current !== null) { const to = auto.current + Math.max(1, Math.round((dt / 1.5) * TAP_STEPS)), at = tapWalk(s, auto.current, to); aim.current = sprayPoint(at, SPRAY_W, SPRAY_H); feel(['hiss']); auto.current = to >= TAP_STEPS ? null : to; if (auto.current === null && s.landT < 0) { s.covered[s.layer] = true; feel(['covered']) } }
         else feel(sprayStep(s, {dt, at: finger.current, dist: HAND_DIST[s.layer]}))
-        const go = auto.current === null ? sprayFlow(s, dt) : null
+        const go = auto.current === null ? sprayFlow(s, dt, !!finger.current) : null
         if (go && s.stencil) feel(liftStencil(s))
-        if (go === 'next') { feel(nextCan(s)); finger.current = null }
+        if (go === 'next') { feel(nextCan(s)); finger.current = nozzle.current = null }
         if (go === 'done') { back.current = now; finger.current = null }
       } else if (!over && now - back.current > (still ? 700 : BACK_MS)) { over = true; told.current(sprayResult(s), decalOf(s)); return }
       // the piece is drawn again only when something on it moved, every other picture (a phone's budget)
@@ -94,12 +94,12 @@ export function SprayWall({w, palette, design = 'ring', cue, onDone, world}: {w:
       if (world) {
         const r = box.current?.getBoundingClientRect(), f = pad.current?.getBoundingClientRect(), busy = !!finger.current || auto.current !== null
         if (r && r.height > 0) view.current = {aspect: r.width / r.height, center: f && f.height > 40 ? {x: (f.left + f.width / 2 - r.left) / r.width, y: (f.top + f.height / 2 - r.top) / r.height} : {x: 0.5, y: 0.5}}
-        const k = Math.min(1, (now - born.current) / 1400), off = back.current === null ? null : Math.min(1, (now - back.current) / 1100)
+        const k = Math.min(1, (now - born.current) / 1400), off = back.current === null ? null : still ? 1 : Math.min(1, (now - back.current) / 1100)
         // he goes along the wall with his own paint, never in front of it
         const to = busy && aim.current ? aim.current.u - SPRAY3.side : stand.current, step = Math.max(-SPRAY3.walk * dt, Math.min(SPRAY3.walk * dt, to - stand.current)); stand.current += step; rattle.current = Math.max(0, rattle.current - dt * 2.4)
         const fr = sprayFrame({ink: palette[s.layer], stand: stand.current, speed: Math.abs(to - stand.current) > 0.12 ? 0.7 : 0, rattle: rattle.current, anchor: world.anchor, aspect: view.current.aspect, center: view.current.center, canvas: cv.current, aim: busy ? aim.current : null, hiss: busy, t: (now - born.current) / 1000, still, entry: off !== null || still || k >= 1 ? null : {k, from: world.from}})
-        // two steps back, arms down, to see it whole
-        world.frameRef.current = off === null || !fr.hero ? fr : {...fr, hero: {...fr.hero, at: {u: stand.current - 0.3 * off, y: 0, v: SPRAY3.near - 1.5 * off}, pose: {speed: off < 1 ? 0.8 : 0, mood: 'smile'}}}
+        // two steps back and out of its way (a scarf is as wide as the wall), arms down, to see it whole
+        world.frameRef.current = off === null || !fr.hero ? fr : {...fr, hero: {...fr.hero, at: {u: stand.current + (Math.min(stand.current - 0.3, design === 'scarf' ? -0.5 : 9) - stand.current) * off, y: 0, v: SPRAY3.near - 1.5 * off}, pose: {speed: off < 1 ? 0.8 : 0, mood: 'smile'}}}
       }
       raf = requestAnimationFrame(loop)
     }
@@ -120,8 +120,9 @@ export function SprayWall({w, palette, design = 'ring', cue, onDone, world}: {w:
   }
   const s = st.current, can = s.can[s.layer]!, dry = s.shake < SPRAY.sputterBelow, busy = s.landT >= 0 || back.current !== null
   const line = busy ? '' : w(dry ? 'hood.spray.low' : `hood.spray.goal.${s.layer}`)
-  const down = (e: React.PointerEvent) => { if (busy || auto.current !== null) return; e.currentTarget.setPointerCapture(e.pointerId); finger.current = cell(e) }
-  const hands = {onPointerDown: down, onPointerMove: (e: React.PointerEvent) => { if (finger.current) finger.current = cell(e) ?? finger.current }, onPointerUp: () => { finger.current = null }, onPointerCancel: () => { finger.current = null }}
+  const down = (e: React.PointerEvent) => { if (busy || auto.current !== null || finger.current) return; e.currentTarget.setPointerCapture(e.pointerId); nozzle.current = e.pointerId; finger.current = cell(e) }
+  const up = (e: React.PointerEvent) => { if (e.pointerId === nozzle.current) finger.current = nozzle.current = null }
+  const hands = {onPointerDown: down, onPointerMove: (e: React.PointerEvent) => { if (finger.current && e.pointerId === nozzle.current) finger.current = cell(e) ?? finger.current }, onPointerUp: up, onPointerCancel: up}
   const leave = () => { if (back.current === null) back.current = performance.now() - BACK_MS }
   return (
     <section ref={box} className={css.shell} data-solid={world ? undefined : 'true'} aria-label={w('hood.spray.kicker')} data-life="hood-spray" data-phase="play" data-layer={LAYERS[s.layer]} data-design={design} data-world={!!world}>
@@ -139,7 +140,7 @@ export function SprayWall({w, palette, design = 'ring', cue, onDone, world}: {w:
         <div ref={pad} className={w3.sprayMid} aria-hidden="true" />
         <div className={css.hands}><div className={css.row}>
           <button type="button" className={css.icon + ' min-h-tap'} data-life="spray-tap" title={w('hood.spray.tap')} aria-label={w('hood.spray.tap')} disabled={busy} onClick={() => { if (auto.current === null) { feel(shake(s, 1)); auto.current = 0 } }}><HandIcon /></button>
-          <button type="button" className={css.ctl + ' min-h-tap'} data-life="spray-shake" data-big="true" data-low={can < 0.25} disabled={busy} style={{'--v': can} as CSSProperties} onPointerDown={() => feel(shake(st.current, 0.34))} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') feel(shake(st.current, 0.34)) }}>{w('hood.spray.shake')}</button>
+          <button type="button" className={css.ctl + ' min-h-tap'} data-life="spray-shake" data-big="true" data-low={can < 0.25} disabled={busy} style={{'--v': can} as CSSProperties} onPointerDown={() => feel(shake(st.current, 0.34))} onClick={e => { /* a key or an assistive press: no finger came first */ if (e.detail === 0) feel(shake(st.current, 0.34)) }}>{w('hood.spray.shake')}</button>
         </div></div>
       </div>
     </section>

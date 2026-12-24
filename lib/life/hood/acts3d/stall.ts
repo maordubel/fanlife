@@ -77,7 +77,7 @@ export function stallStep(s: StallS, dt: number): ActCue[] {
   if (s.v === 'cup' && !s.man && s.men < 2 && s.t > (s.men ? 37 : 17) + 0.001) { s.man = {t0: s.t, caught: false}; s.men++; ev.push('whistle'); say(s, 'coat', false) }
   const u = manU(s)
   if (u !== null) { if (Math.abs(u) < STALL.sees && s.cloth < 0.75 && !s.man!.caught) { s.man!.caught = true; s.caught++; s.money = Math.max(0, s.money - 8); s.streak = 0; s.shut = true; s.grab = null; say(s, 'fined', false); ev.push('crowd-groan') } if (u > STALL.manU) { s.man = null; s.shut = false; ev.push('objective') } }
-  if (s.t >= s.limit || (!open && !s.buyers.length && !s.man)) { s.endT = s.t; s.shut = false; s.grab = null; if (stallStars(s) > 0) { say(s, 'sold', true); burst(s, 'confetti', {u: 0, y: 1.2, v: 0.6}, 16); ev.push('coins', 'clap') } }
+  if (s.t >= s.limit || (!open && !s.buyers.length && !s.man)) { s.endT = s.t; s.shut = false; s.grab = null; if (stallStars(s) > 0) { say(s, 'sold', true); burst(s, 'confetti', {u: 0, y: 1.2, v: 0.6}, 16); ev.push('coins', 'clap') } else ev.push('gauge-down') }
   return ev
 }
 
@@ -144,7 +144,7 @@ function buyerActor(s: StallS, b: Buyer): ArenaActor & {who: string} {
 export const STALL_DEF: Act3dDef<StallS> = {
   kind: 'stall', start: o => stallStart(o), step: stallStep, input: stallInput, tap: stallTap, stars: stallStars,
   result: s => resultOf(stallStars(s), {'act:stall:pay': s.money, 'act:stall:caught': s.caught, 'crew:stall:served': s.served}),
-  words: s => { const u = manU(s), b = urgent(s); return {goal: `story.act3d.stall.goal.${s.endT >= 0 ? 'done' : u !== null && u < STALL.sees ? (s.shut ? 'hush' : 'cloth') : s.shut ? 'open' : !b ? 'wait' : b.k === 'pay' ? 'change' : b.usual ? 'usual' : 'give'}`, hint: `story.act3d.stall.hint.${s.v}`} },
+  words: s => { const u = manU(s), b = urgent(s); return {goal: `story.act3d.stall.goal.${s.endT >= 0 ? (stallStars(s) > 0 ? 'done' : 'light') : u !== null && u < STALL.sees ? (s.shut ? 'hush' : 'cloth') : s.shut ? 'open' : !b ? 'wait' : b.k === 'pay' ? 'change' : b.usual ? 'usual' : 'give'}`, hint: `story.act3d.stall.hint.${s.v}`} },
   say: s => { const u = manU(s); return s.t < 3 ? {key: `story.act3d.stall.say.${s.v}`, who: 'mate'} : u !== null && u < -2.2 ? {key: 'story.act3d.stall.say.coat', who: 'mate'} : null },
   meter: s => clamp(s.t / s.limit), plane: () => ({n: {u: 0, y: 1, v: 0}, d: STALL.y + 0.04}), score: s => s.money, clock: s => (s.v === 'kiosk' ? 16 * 60 + 20 : 18 * 60),
   scene: s => ({k: 'stall', v: s.v, goods: GOODS[s.v], held: s.grab && s.grab.k !== 'cloth' ? {k: s.grab.k, i: s.grab.i, at: {u: s.grab.p.u, y: STALL.y + 0.06, v: Math.min(1.7, s.grab.p.v)}} : null, cloth: s.cloth, money: s.money,

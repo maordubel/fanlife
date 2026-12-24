@@ -11,7 +11,7 @@ import * as THREE from 'three'
 import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js'
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import {farFigure, type Gesture, type Pose} from '../figure'
-import {CAST_LITE, charNow, loadChar, loadLodBody, loadLook, STAND_IN, type CastId, type CharAsset, type Layer, type LookRow} from './kit'
+import {CAST_LITE, charNow, loadChar, loadLodBody, loadLook, lookNow, STAND_IN, type CastId, type CharAsset, type Layer, type LookRow} from './kit'
 import {reachTwoBone} from './ik'
 import {LAP, STEP_L, STEP_R} from './cloth'
 import {mouthOf} from './mouth'
@@ -759,15 +759,19 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
       const o = {...h.o, ...patch}
       if (h.cast === cast && Math.abs(o.height - h.o.height) < 0.005 && !!o.child === !!h.o.child && !!o.pack === !!h.o.pack && o.top === h.o.top && o.trim === h.o.trim && o.leadFallback === h.o.leadFallback && o.kitKey === h.o.kitKey && o.outfit?.key === h.o.outfit?.key && o.jersey?.tex === h.o.jersey?.tex) return
       h.o = o; h.cast = cast
+      // he is already in a look: he is dressed again in it now, never through his plain body first (it was seen for a frame when
+      // the scarf went on, 24.12.2026)
+      const lk = looks.get(h), worn = lk && h.asset?.id === lk.asset ? lookNow(lk, !x.lite || !!o.hero) : null
       strip(h)
       const u = h.root.userData as {child: boolean; tall: number}
       u.child = !!o.child; u.tall = o.height / 1.87
+      if (worn) { build(h, worn); return }
       const id = x.lite && !CAST_LITE.includes(cast) ? STAND_IN[cast] : charNow(cast) ? cast : charNow(STAND_IN[cast]) ? STAND_IN[cast] : cast, now = charNow(id)
       if (now) build(h, now)
       else loadChar(id).then(a => { if (h.cast === cast && !h.model) build(h, a) }, () => undefined)
       if (o.hero && !x.lite) heroHi(h, cast, id)
       // a body that changed (the boy grew) is dressed again in whatever look he was given
-      const lk = looks.get(h); if (lk) loadLook(lk, !x.lite || !!o.hero).then(a => { if (!gone && !h.dead && looks.get(h) === lk && h.cast === cast) { strip(h); build(h, a) } }, () => undefined)
+      if (lk) loadLook(lk, !x.lite || !!o.hero).then(a => { if (!gone && !h.dead && looks.get(h) === lk && h.cast === cast) { strip(h); build(h, a) } }, () => undefined)
     },
     wear(fig, look) {
       const h = humanOf(fig); if (!h || gone || h.dead) return

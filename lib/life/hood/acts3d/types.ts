@@ -128,6 +128,8 @@ export type ArenaFrame = {
   cam: ArenaCam
   /** seconds into the entry film, while it is on (the act's own clock has not started) */
   filmT?: number
+  /** the stage turns it on while the act's place is still going up and nobody is shown: the act and its film wait for it */
+  hold?: {on: boolean}
   /** what the place sounds like now (film.ts → airOf); null: the street goes on sounding as it does */
   air?: {name: string; level: number} | null
   hero: ArenaActor

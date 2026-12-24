@@ -94,6 +94,8 @@ export function ActWorld({w, act, seed, mode, v, tall, level = 0, reduced = fals
   const wrap = useRef<HTMLDivElement>(null)
   const make = useCallback((sd: number) => newAct3d(act, {seed: sd, level, mode, v}), [act, level, mode, v])
   const [st] = useState(()=>({current:make(seed)})), [demo] = useState(()=>({current:make(DEMO.seed)})), demoT = useRef(0), demoEnd = useRef(0)
+  /** nobody stands in the picture yet (stage.ts): the film and the act wait, five seconds at the very most */
+  const hold = useRef({on: false}), held = useRef(0)
   const [juice] = useState(()=>({current:newJuice()})), still = useRef(reduced), life = useRef(0), stamped = useRef(false)
   // the act's film (film.ts): its entry under the title, its exit after the last touch
   const entryFilm = useRef(entryFilmOf(act, demo.current)), exitFilm = useRef<ReturnType<typeof exitOf> | null>(null), exitT = useRef(0), shotOn = useRef(-1)
@@ -110,7 +112,8 @@ export function ActWorld({w, act, seed, mode, v, tall, level = 0, reduced = fals
     let raf = 0, prev = performance.now()
     still.current = reduced || (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches)
     const loop = (now: number) => {
-      const dt = Math.min(0.05, (now - prev) / 1000); prev = now
+      const gone = Math.min(0.05, (now - prev) / 1000), wait = hold.current.on && held.current < 5, dt = wait ? 0 : gone; prev = now
+      if (wait) held.current += gone
       life.current += dt
       // the part of the glass the street is seen through (the shell's stub covers the rest): the act is framed in its middle
       const box = wrap.current, field = box?.querySelector('[data-life="act-field"]')
@@ -118,7 +121,8 @@ export function ActWorld({w, act, seed, mode, v, tall, level = 0, reduced = fals
       if(paused.current||document.hidden){if(st.current.kind==='kick')(st.current as KickS).charge=null;raf=requestAnimationFrame(loop);return}
       const ph = phase.current, j = juice.current
       let s = st.current
-      if (ph === 'intro') {
+      if (wait) { if (ph === 'intro') s = demo.current }
+      else if (ph === 'intro') {
         // the act plays itself under the title (its tap way, silent), and starts again when it is over
         s = demo.current
         if (life.current > Math.max(ENTRY_S, still.current ? 0 : filmLength(entryFilm.current)) && !s.done) { demoT.current += dt; if (demoT.current >= (plugOf(s.kind)?.demo ?? DEMO_TAP[s.kind] ?? 1)) { demoT.current = 0; d.tap(s) } d.step(s, dt) }
@@ -143,7 +147,7 @@ export function ActWorld({w, act, seed, mode, v, tall, level = 0, reduced = fals
       }
       if (!film && ph === 'intro') shotOn.current = -1
       if (film && ph === 'intro' && film.i !== shotOn.current) { shotOn.current = film.i; const c = entryFilm.current[film.i]?.cue; if (c) sfx(c) }
-      frameRef.current = frameOf(s, anchor, {aspect: view.current.aspect, center: view.current.center, still: still.current, entry: k < 1 ? {k: still.current ? 1 : k, from} : null, shake: sh, film: film?.cam ?? null, ...(ph === 'intro' ? {filmT: life.current} : {}), air: airOf(s, ph)})
+      frameRef.current = frameOf(s, anchor, {aspect: view.current.aspect, center: view.current.center, still: still.current, entry: k < 1 ? {k: still.current ? 1 : k, from} : null, shake: sh, film: film?.cam ?? null, ...(ph === 'intro' ? {filmT: life.current} : {}), air: airOf(s, ph), hold: hold.current})
       setTick(t => (t + 1) % 1e6)
       raf = requestAnimationFrame(loop)
     }
@@ -221,7 +225,8 @@ export function ActWorld({w, act, seed, mode, v, tall, level = 0, reduced = fals
   // what the friend in it says, over his own head (or from behind, when he is behind you)
   const lastCall = (s as unknown as {call?: ActCall | null}).call
   const bark = (playing || s.done) && !(lastCall && s.t - lastCall.at < 1.2) ? d.say?.(s) ?? null : null, mateAt = bark ? (bark.who === 'hero' ? frameRef.current?.hero.at : frameRef.current?.cast.find(c => c.who === bark.who)?.at) : null
-  const mouth = mateAt ? glassOf(lens, aspect, {u: mateAt.u, y: mateAt.y + ((bark!.who === 'hero' && tall ? tall + 0.2 : undefined) ?? plugOf(kind)?.mouth?.(bark!.who) ?? (kind === 'ride' ? 1.42 : kind === 'up' && bark?.who === 'kid' ? 0.98 : 2)), v: mateAt.v}) : null, /* while he picks a place on himself, nothing is said over him: the line sits at his feet */ feet = kind === 'frisk' && ['pick', 'end'].includes((s as FriskS).phase), /* his thumb follows the voice: what is said there stands under it */ roofLine = kind === 'roof' && (s as RoofS).phase === 'line', heard = !feet && !roofLine && !!mouth?.front && mouth.x > 0.02 && mouth.x < 0.98 && mouth.y > (cueUp ? 0.2 : 0.12) && mouth.y < 0.8
+  const overHead = (y: number) => mateAt ? glassOf(lens, aspect, {u: mateAt.u, y: mateAt.y + y, v: mateAt.v}) : null, usual = bark ? overHead((bark.who === 'hero' && tall ? tall + 0.2 : undefined) ?? plugOf(kind)?.mouth?.(bark.who, s) ?? (kind === 'ride' ? 1.42 : kind === 'up' && bark.who === 'kid' ? 0.98 : 2)) : null, /* no room for it up there: his own line hangs right over his hair, not at his feet */ close = bark?.who === 'hero' && tall && usual?.front && usual.y <= 0.2 ? overHead(tall + 0.04) : null
+  const mouth = close ?? usual, /* while he picks a place on himself, nothing is said over him: the line sits at his feet */ feet = kind === 'frisk' && ['pick', 'end'].includes((s as FriskS).phase), /* his thumb follows the voice: what is said there stands under it */ roofLine = kind === 'roof' && (s as RoofS).phase === 'line', heard = !feet && !roofLine && !!mouth?.front && mouth.x > 0.02 && mouth.x < 0.98 && mouth.y > (cueUp ? 0.2 : 0.12) && mouth.y < 0.8
   // his head is at the top of the glass: the words go under the picture, never across it
   const under = roofLine || (!heard && !feet && !!mouth?.front && mouth.x > 0.02 && mouth.x < 0.98 && mouth.y <= 0.2)
   // somebody out of the picture is a voice: it has no tail (it would point at him), and it comes from the side they are on

@@ -103,7 +103,7 @@ export function marchStep(s: MarchS, dt: number): ActCue[] {
   if (!dad && !s.hushed && s.along > s.ward[0] - 5) { s.hushed = true; say(s, 'hush') }
   if (!dad && s.along > s.ward[1] && s.along - s.v * dt <= s.ward[1] && s.woke < 3) { s.call = {key: 'story.act3d.call.quiet', at: s.t, good: true}; s.loud = clamp(s.loud + 0.3); ev.push('keep') }
   s.most = Math.max(s.most, walking(s))
-  if (s.along >= s.len || s.t >= s.limit) { s.over = s.t; const ok = s.along >= s.len; if (ok && fireAtGate(s)) join(s, 4); s.call = {key: ok ? 'story.act3d.call.gate' : 'story.act3d.call.late', at: s.t, good: ok}; ev.push(ok ? 'crowd-roar' : 'bounce', 'objective') }
+  if (s.along >= s.len || s.t >= s.limit) { s.over = s.t; const ok = s.along >= s.len; if (ok && fireAtGate(s)) join(s, 4); s.call = {key: ok ? 'story.act3d.call.gate' : 'story.act3d.call.late', at: s.t, good: ok}; /* they roar only when he brought them in */ if (!ok) ev.push('bounce'); else if (marchStars(s) >= 2) ev.push('crowd-roar'); ev.push('objective') }
   return ev
 }
 export const fireAtGate = (s: MarchS): boolean => s.lit !== null && (s.over || s.t) - s.lit < WALK.burn

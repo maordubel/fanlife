@@ -273,6 +273,7 @@ function cast(s: HushS): (Actor & {who: string})[] {
     return [{who: P.who, ...a}]
   }
   const shove = plateAt(s), a = make(p3(-0.3, -0.45, -0.02), 1.18, -0.15, p3(-0.17, 0.77, 0.66), {sit: true, reachR: p3(-0.1, 0.775, 0.46), reachL: p3(-0.42, 0.775, 0.44), grip: 0.2}, s.phase === 'hold' ? s.turn : 1)
+  a.pose.lookDown = Math.min(a.pose.lookDown ?? 0, 0.36) // (over the wool, but her face stays in the picture, not only her hair)
   if (end === 'plate' && k > 0) { a.pose.reachR = p3(shove.u - 0.1, 0.8, shove.v); a.pose.lookDown = 0.3; a.pose.mood = 'neutral' }
   if (end === 'her' && k > 0) a.pose.mood = 'smile'
   if (end === 'half') a.pose.mood = 'warm'
@@ -456,7 +457,7 @@ export const HUSH_PLUG = plug<HushS>({
   entry: s => [...ENTRY[s.v]], exit,
   // the place itself, and no more of it than there would be: a street under a kitchen window has nothing to say tonight
   air: (s, phase) => (s.v === 'dad' ? {name: 'crowd-real-murmur', level: phase === 'play' ? 0.12 * (1 - 0.7 * clamp(s.held / s.len)) : 0.05} : s.v === 'board' ? {name: 'crowd-real-murmur', level: s.on ? 0.3 : 0.16} : s.v === 'ofir' ? {name: 'amb-park', level: 0.14} : null),
-  mouth: who => (who === 'hero' ? 1.52 : who === 'mum' ? 1.76 : who === 'boy:0' ? 1.55 : who === 'mate' ? 1.48 : who === 'steward' ? 1.95 : 1.88),
+  mouth: (who, s) => (who === 'mum' && s?.v === 'kitchen' ? 1.5 /* bent over her board: over her head, never down on his knee */ : who === 'hero' ? 1.52 : who === 'mum' ? 1.62 : who === 'boy:0' ? 1.55 : who === 'mate' ? 1.48 : who === 'steward' ? 1.95 : 1.88),
   def: {
     kind: 'hush', start, step, input, tap, stars,
     result: s => resultOf(stars(s), {'script:hold-tongue:end': hushEnd(s) ?? `${s.v}-seen`, 'script:hold-tongue:way': s.phase === 'said' ? 'spoke' : s.phase === 'quiet' ? 'silent' : 'seen', 'script:hold-tongue:faced': s.faced, 'script:hold-tongue:held': Math.round(s.held)}),
