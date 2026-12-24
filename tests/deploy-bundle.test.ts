@@ -27,6 +27,63 @@ describe('Google Cloud stays on the free tier (24.12.2026, rule cloud-free-tier)
  it('a merge does not deploy by itself',()=>{expect(flows[0]).not.toMatch(/^ {2}push:/m)})
 })
 
+describe('a page of an older build keeps its files (scripts/cloudrun/keep-static.mjs, 24.12.2026)',()=>{
+ const DAY=86400_000
+ const setup=async()=>{
+  const fs=await import('node:fs'),os=await import('node:os'),path=await import('node:path')
+  const {keepStatic,KEEP_MS}=await import('../scripts/cloudrun/keep-static.mjs')
+  const root=fs.mkdtempSync(path.join(os.tmpdir(),'kept-')),kept=path.join(root,'kept')
+  let n=0
+  // one deploy: a new container with its own files, then the older ones laid beside them
+  const deploy=(files:Record<string,string>,now:number,cap?:number)=>{
+   const dir=path.join(root,`build-${n++}`)
+   for(const [f,b] of Object.entries(files)){fs.mkdirSync(path.dirname(path.join(dir,f)),{recursive:true});fs.writeFileSync(path.join(dir,f),b)}
+   const report=keepStatic(dir,kept,now,cap)
+   return {report,read:(f:string)=>{try{return fs.readFileSync(path.join(dir,f),'utf8')}catch{return null}}}
+  }
+  return {deploy,KEEP_MS}
+ }
+ it('the new container holds the replaced build\'s stylesheet, and names it for the check on production',async()=>{
+  const {deploy}=await setup()
+  expect(deploy({'css/old.css':'OLD','chunks/same.js':'S'},0).report.probe).toBe('')
+  const b=deploy({'css/new.css':'NEW','chunks/same.js':'S'},DAY)
+  expect(b.read('css/old.css')).toBe('OLD');expect(b.read('css/new.css')).toBe('NEW')
+  expect(b.report).toMatchObject({build:2,added:1,probe:'css/old.css'})
+ })
+ it('the days are counted from when a build stopped being live, and outlast the edge copy',async()=>{
+  const {deploy,KEEP_MS}=await setup()
+  const {EDGE_KEEP_S}=await import('../deploy/space/worker.js')
+  expect(KEEP_MS).toBeGreaterThan(EDGE_KEEP_S*1000)
+  deploy({'css/a.css':'A'},0)
+  // live for thirty days, replaced on day 30
+  expect(deploy({'css/b.css':'B'},30*DAY).read('css/a.css')).toBe('A')
+  expect(deploy({'css/c.css':'C'},37*DAY).read('css/a.css')).toBe('A')
+  const late=deploy({'css/d.css':'D'},39*DAY)
+  expect(late.read('css/a.css')).toBeNull();expect(late.read('css/c.css')).toBe('C')
+ })
+ it('this build\'s own file always wins over a kept one of the same name',async()=>{
+  const {deploy}=await setup()
+  deploy({'chunks/x.js':'1'},0)
+  expect(deploy({'chunks/x.js':'2'},DAY).read('chunks/x.js')).toBe('2')
+ })
+ it('past the size limit the stylesheets stay first, then the newest build; the desk\'s own files are not carried',async()=>{
+  const {deploy}=await setup()
+  deploy({'css/a.css':'AAAA','chunks/a.js':'aaaa','chunks/app/master/admin/page-1.js':'M'},0)
+  deploy({'css/b.css':'BBBB','chunks/b.js':'bbbb'},DAY)
+  const c=deploy({'css/c.css':'C'},2*DAY,12)
+  expect(['css/a.css','css/b.css','chunks/b.js'].map(c.read)).toEqual(['AAAA','BBBB','bbbb'])
+  expect(c.read('chunks/a.js')).toBeNull();expect(c.read('chunks/app/master/admin/page-1.js')).toBeNull()
+  expect(c.report).toMatchObject({added:3,bytes:12,probe:'css/b.css'})
+ })
+ it('the deploy lays them in the bundle, keeps them once live and checks one on production',()=>{
+  const wf=readFileSync('.github/workflows/deploy-cloudrun.yml','utf8')
+  const at=(s:string)=>{const i=wf.indexOf(s);expect(i,s).toBeGreaterThan(-1);return i}
+  expect(at('actions/cache/restore@v4')).toBeLessThan(at('node scripts/cloudrun/keep-static.mjs $B/.next/static .kept-static'))
+  expect(at('gcloud run deploy')).toBeLessThan(at("if: always() && steps.deploy.outcome == 'success'"))
+  at('steps.bundle.outputs.probe')
+ })
+})
+
 describe('the universe crests are served from FAN LIFE',()=>{
  it('every slug in the library has its file in public/universe-crests',()=>{
   const missing=[...new Set(Object.values(LOGO_MAP))].filter(s=>!existsSync(`public/universe-crests/${s}.png`))

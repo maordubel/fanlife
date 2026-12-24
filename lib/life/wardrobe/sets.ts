@@ -38,6 +38,20 @@ export const SETS: readonly WearSet[] = [
   named('efi-man', 'efi', ['man'], T('bomber', '#26272c', 'club', '#3a3b41'), B('cargo', '#33363d'), [['keys', '#b9bcc2'], ['lanyard', 'club', WHITE]], 'the black bomber, the bunch of hall keys', {ages: [20, 99], shoes: BLACK}),
   named('keren-girl', 'keren', ['girl'], T('hoops', '#6f5a86', CREAM), B('skirt', '#38506e'), [['ribbon', 'club']], 'hooped top, the ribbon in her hair', {ages: [0, 12], shoes: WHITE}),
   named('keren-grown', 'keren', ['woman', 'teen'], T('denim', '#5d7896', 'club', CREAM), B('trousers', '#26272d'), [['tote', CREAM, 'club']], 'the denim jacket with patches, the notebook in her bag', {ages: [13, 99], shoes: BLACK}),
+  // the people a scene brings, by their job there: the gate, the men with the torches, the kickabout, a film's child, the man behind
+  named('gate-coat', 'steward', ['man'], T('blazer', '#1f2430', '#d7dbe0', '#23262e'), B('trousers', '#23262e'), ['flat-cap', ['wristband', WHITE, 'club']], 'the gateman’s dark coat and cap, the band on his arm', {years: [1950, 1988], shoes: BLACK}),
+  named('gate-bib', 'steward', ['man'], T('bib', '#1d222b', '#e4571f', '#d9dde0', 'long'), B('cargo', '#1d222b'), [['lanyard', '#23262e', WHITE]], 'the orange bib over the dark top, the pass at his neck', {years: [1989, null], shoes: BLACK}),
+  named('torch-long', 'guard:0', ['man'], T('windbreaker', '#2b2f38', '#23272f'), B('trousers', '#1d222b'), [['keys', '#b9bcc2']], 'the long dark coat, the keys', {shoes: BLACK}),
+  named('torch-knit', 'guard:1', ['man', 'elder'], T('cardigan', '#4a4038', '#b9b0a2'), B('trousers', '#2a2c33'), ['flat-cap'], 'the brown cardigan and the cap of a man at work', {shoes: LEATHER}),
+  named('torch-bomber', 'guard:2', ['man'], T('bomber', '#2c3633', '#23292a', '#3a4441'), B('cargo', '#23262e'), [], 'the dark bomber', {shoes: BLACK}),
+  named('pitch-training', 'man:0', ['man'], T('training', 'club', 'club2'), B('joggers', '#262a33', 'club2'), [], 'the club’s training top', {shoes: WHITE}),
+  named('pitch-hoops', 'man:1', ['man'], T('hoops', 'club', 'club2'), B('jeans', '#4b6382'), [], 'the hooped top in the club’s colours', {shoes: CANVAS}),
+  named('pitch-tee', 'man:2', ['man'], T('tee', 'club', 'club2'), B('cargo-shorts', '#6f665a'), [['wristband', 'club2', 'club']], 'a plain tee in the club’s colour', {shoes: WHITE}),
+  named('pitch-white', 'man:3', ['man'], T('tee', '#e3e1da', '#c9c6bd'), B('joggers', '#3b414c', '#c9c6bd'), [], 'white tee, grey joggers: nobody’s colours', {shoes: '#cfccc5'}),
+  named('pitch-check', 'man:4', ['man'], T('check', '#dedbd2', '#59606c'), B('jeans', '#3e4c6a'), [], 'the grey check, nobody’s colours', {shoes: LEATHER}),
+  named('film-kid', 'kid', ['boy'], T('stripes', 'club', 'club2'), B('shorts', '#2f3440'), [], 'the striped shirt, his first scarf', {shoes: CANVAS}),
+  named('film-behind', 'x-man', ['man'], T('polo', 'club', 'club2'), B('jeans', '#41527a'), [['wristband', 'club2', 'club']], 'the polo in the club’s colour, on his feet all night', {shoes: LEATHER}),
+  named('film-old', 'x-old', ['elder'], T('vest', '#7d6a55', CREAM), B('trousers', '#4a4640'), [], 'the knitted vest, a set at his ear', {shoes: LEATHER}),
   // Dad: the denim of the childhood stays his look; from the nineties he dresses for his years
   // (THE WORKER's own father keeps the denim he was drawn in while the boy is small: hood/cast.ts)
   named('dad-denim', 'dad', ['man'], T('denim', '#5d7896', CREAM, '#7a5a48'), B('trousers', '#4c4135'), [['newspaper', '#dcd6c8']], 'the denim jacket over the open shirt, the sports pages', {ages: [18, 41], not: 'hapoel-tel-aviv', shoes: BROWN}),

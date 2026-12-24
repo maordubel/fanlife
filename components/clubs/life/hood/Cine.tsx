@@ -34,7 +34,7 @@ export function Cine({w, film, dress, signs, club, year, heroTop = null, lite, r
     const room = window.matchMedia('(pointer: coarse)').matches ? new Promise<void>(r => window.setTimeout(r, 250)) : Promise.resolve()
     void Promise.all([import('@/lib/life/rush-render/cine/cine'), room]).then(([{createCine}]) => {
       if (!alive) return
-      const v = createCine({canvas, film, lite, colours: dress.colours, ours: dress.ours, theirs: dress.theirs, kits: dress.kits, people: dress.people, signs, club, year, heroTop})
+      const v = createCine({canvas, film, lite, colours: dress.colours, ours: dress.ours, theirs: dress.theirs, kits: dress.kits, people: dress.people, banned: dress.banned, signs, club, year, heroTop})
       viewRef.current = v; fit()
       const show = (f: {line: string | null; card: boolean}) => { setLine(f.line); setCard(f.card) }
       // a held frame: the bodies are posed for half a second before it is drawn (nothing is caught mid-blend)
