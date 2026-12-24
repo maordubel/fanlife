@@ -589,6 +589,7 @@ def main():
                 code = prev['code'] if prev else f"{clubs[club]['code']}{S.DASH}{nxt[club]:02d}"
                 if not prev:
                     nxt[club] += 1
+                st = {**st, 'name': json.loads((ROOT / 'content/manual/album-names.json').read_text())['names'].get(key, st['name'])}
                 row = {'slot': int(code.split(S.DASH)[1]), 'name': st['name'], 'from': st.get('from'), 'to': st.get('to'), 'kit': kit}
             svg = retro_svg({**row, 'pos': st.get('pos')}, clubs[club], base64.b64encode(bb.getvalue()).decode(), (*cut.size, *f), logo_b64)
             sp.set_content(f'<html><style>{css} body{{margin:0;background:transparent}} svg{{display:block}}</style><body>{svg}</body></html>')

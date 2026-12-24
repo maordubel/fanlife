@@ -2001,26 +2001,6 @@
    "file": "/album/roster/aek-athens/pl_759a742b34.webp",
    "rev": "0c36feba0d"
   },
-  "aek-athens:pl_769aac4070": {
-   "club": "aek-athens",
-   "person_id": "pl_769aac4070",
-   "eid": "aek-athens:wv-0346530c74",
-   "name": "Anastasios Bakasetas",
-   "from": 2016,
-   "to": 2019,
-   "pos": [
-    "MF"
-   ],
-   "code": "AEK–179",
-   "kit": "/club-kits/aek-athens/svg/cof-k-31.svg",
-   "source": {
-    "file": "Anastasios Bakasetas Section: Panathinaikos No. LE-AB / FIFA 365: 2025-2026. Adrenalyn XL (Panini)",
-    "via": "card",
-    "image": "cards/b4a75a57a3702f9cd9ced66f.jpg"
-   },
-   "file": "/album/roster/aek-athens/pl_769aac4070.webp",
-   "rev": "9efe702586"
-  },
   "aek-athens:pl_76b37b1686": {
    "club": "aek-athens",
    "person_id": "pl_76b37b1686",
@@ -5195,7 +5175,7 @@
    "club": "celtic",
    "person_id": "pl_004dcb31ca",
    "eid": "celtic:p-dh-b8d78e4d2d39",
-   "name": "Derek George Riordan",
+   "name": "Derek Riordan",
    "from": 2006,
    "to": 2009,
    "pos": [
@@ -5355,7 +5335,7 @@
    "club": "celtic",
    "person_id": "pl_0bf95c58c7",
    "eid": "celtic:p-dh-f790fdb1fbcf",
-   "name": "John Mark Colquhoun",
+   "name": "John Colquhoun",
    "from": 1983,
    "to": 1985,
    "pos": [
@@ -5515,7 +5495,7 @@
    "club": "celtic",
    "person_id": "pl_150713ded2",
    "eid": "celtic:p-dh-c4aa21fb8d7f",
-   "name": "Francis Michael Munro",
+   "name": "Frank Munro",
    "from": 1977,
    "to": 1978,
    "pos": [
@@ -5535,7 +5515,7 @@
    "club": "celtic",
    "person_id": "pl_16a1541a5d",
    "eid": "celtic:p-dh-3f912ceaf770",
-   "name": "Alan Roderick Rough",
+   "name": "Alan Rough",
    "from": 1988,
    "to": 1988,
    "pos": [
@@ -5635,7 +5615,7 @@
    "club": "celtic",
    "person_id": "pl_1bca4abfe2",
    "eid": "celtic:p-dh-643b3599646a",
-   "name": "Thomas Valley McKinlay",
+   "name": "Tosh McKinlay",
    "from": 1994,
    "to": 1999,
    "pos": [
@@ -5695,7 +5675,7 @@
    "club": "celtic",
    "person_id": "pl_1c9b21a6e7",
    "eid": "celtic:p-dh-9aca5de5f454",
-   "name": "Teemu Eino Antero Pukki",
+   "name": "Teemu Pukki",
    "from": null,
    "to": null,
    "pos": [
@@ -5715,7 +5695,7 @@
    "club": "celtic",
    "person_id": "pl_1d15ec1476",
    "eid": "celtic:p-dh-6b7fc4cf9165",
-   "name": "Cameron Robert Carter-Vickers",
+   "name": "Cameron Carter-Vickers",
    "from": 2021,
    "to": 2027,
    "pos": [
@@ -5735,7 +5715,7 @@
    "club": "celtic",
    "person_id": "pl_1d82a3ab57",
    "eid": "celtic:p-dh-7dd67df8afe9",
-   "name": "Brian John McClair",
+   "name": "Brian McClair",
    "from": 1983,
    "to": 1987,
    "pos": [
@@ -5755,7 +5735,7 @@
    "club": "celtic",
    "person_id": "pl_1e938ed744",
    "eid": "celtic:p-dh-f5133a8bd456",
-   "name": "Victor Mugabe Wanyama",
+   "name": "Victor Wanyama",
    "from": 2011,
    "to": 2013,
    "pos": [
@@ -5955,7 +5935,7 @@
    "club": "celtic",
    "person_id": "pl_289ad10098",
    "eid": "celtic:p-dh-4b8355cca8ec",
-   "name": "Paul Marcellus Elliott",
+   "name": "Paul Elliott",
    "from": 1989,
    "to": 1991,
    "pos": [
@@ -6035,7 +6015,7 @@
    "club": "celtic",
    "person_id": "pl_2a45d6eea3",
    "eid": "celtic:p-dh-9dcce5d1db77",
-   "name": "Thomas Henderson Docherty",
+   "name": "Tommy Docherty",
    "from": 1948,
    "to": 1949,
    "pos": [
@@ -6075,7 +6055,7 @@
    "club": "celtic",
    "person_id": "pl_2bfe4d1570",
    "eid": "celtic:p-dh-b7d9f6ea47fd",
-   "name": "Stefan Marius Johansen",
+   "name": "Stefan Johansen",
    "from": 2013,
    "to": 2017,
    "pos": [
@@ -6355,7 +6335,7 @@
    "club": "celtic",
    "person_id": "pl_3702c865ff",
    "eid": "celtic:p-dh-eab757bb088d",
-   "name": "Michael Andrew Johnston",
+   "name": "Mikey Johnston",
    "from": 2019,
    "to": 2025,
    "pos": [
@@ -6575,7 +6555,7 @@
    "club": "celtic",
    "person_id": "pl_41df72dfd6",
    "eid": "celtic:p-dh-f301984d913a",
-   "name": "Adam Uche Idah",
+   "name": "Adam Idah",
    "from": 2023,
    "to": 2026,
    "pos": [
@@ -6595,7 +6575,7 @@
    "club": "celtic",
    "person_id": "pl_4216dc4e35",
    "eid": "celtic:p-dh-4f98df2e7dd0",
-   "name": "Luigi Macari",
+   "name": "Lou Macari",
    "from": 1967,
    "to": 1973,
    "pos": [
@@ -6615,7 +6595,7 @@
    "club": "celtic",
    "person_id": "pl_422d03fd1c",
    "eid": "celtic:p-dh-7aab38b87aa0",
-   "name": "Aleksandar Antonov Tonev",
+   "name": "Aleksandar Tonev",
    "from": 2014,
    "to": 2015,
    "pos": [
@@ -6755,7 +6735,7 @@
    "club": "celtic",
    "person_id": "pl_4b87625bf1",
    "eid": "celtic:p-dh-8f10a704bcc3",
-   "name": "David William Moyes",
+   "name": "David Moyes",
    "from": 1980,
    "to": 1983,
    "pos": [
@@ -6775,7 +6755,7 @@
    "club": "celtic",
    "person_id": "pl_4cc64dc430",
    "eid": "celtic:p-dh-1af2abb1f3c6",
-   "name": "Steven Stefan Fabrice Mouyokolo",
+   "name": "Steven Mouyokolo",
    "from": 2013,
    "to": 2014,
    "pos": [
@@ -6815,7 +6795,7 @@
    "club": "celtic",
    "person_id": "pl_4cf55526c7",
    "eid": "celtic:p-dh-2febe2603ad9",
-   "name": "Neil Francis Lennon",
+   "name": "Neil Lennon",
    "from": 2000,
    "to": 2007,
    "pos": [
@@ -6895,7 +6875,7 @@
    "club": "celtic",
    "person_id": "pl_4fa4f1646c",
    "eid": "celtic:p-dh-49463730f518",
-   "name": "Charles Patrick Mulgrew",
+   "name": "Charlie Mulgrew",
    "from": 2010,
    "to": 2016,
    "pos": [
@@ -6975,7 +6955,7 @@
    "club": "celtic",
    "person_id": "pl_5307abb840",
    "eid": "celtic:p-dh-00a2d96680a2",
-   "name": "Stephen Paul Pearson",
+   "name": "Stephen Pearson",
    "from": 2003,
    "to": 2007,
    "pos": [
@@ -6995,7 +6975,7 @@
    "club": "celtic",
    "person_id": "pl_545d8d010f",
    "eid": "celtic:p-dh-3e295c3186a7",
-   "name": "Jeremie Agyekum Frimpong",
+   "name": "Jeremie Frimpong",
    "from": 2019,
    "to": 2021,
    "pos": [
@@ -7412,31 +7392,11 @@
    "file": "/album/roster/celtic/pl_738cbe9cd3.webp",
    "rev": "69189292d9"
   },
-  "celtic:pl_747fcd20ea": {
-   "club": "celtic",
-   "person_id": "pl_747fcd20ea",
-   "eid": "celtic:p-dh-2d43733b3b82",
-   "name": "James Stewart Robert Kerr",
-   "from": 1991,
-   "to": 2001,
-   "pos": [
-    "GK"
-   ],
-   "code": "CEL–307",
-   "kit": "/club-kits/celtic/svg/k-3bb87b8a.svg",
-   "source": {
-    "file": "Stewart Kerr Section: Celtic Squad 1999-2000 No. 17 / Celtic FC 1999-2000 (Panini)",
-    "via": "card",
-    "image": "cards/981094877b2d37a9e88496e3.jpg"
-   },
-   "file": "/album/roster/celtic/pl_747fcd20ea.webp",
-   "rev": "6f55a8fd0b"
-  },
   "celtic:pl_766cad8778": {
    "club": "celtic",
    "person_id": "pl_766cad8778",
    "eid": "celtic:p-dh-da0286920343",
-   "name": "Stephen Andrew Guppy",
+   "name": "Steve Guppy",
    "from": 2001,
    "to": 2004,
    "pos": [
@@ -7476,7 +7436,7 @@
    "club": "celtic",
    "person_id": "pl_7985f3eb38",
    "eid": "celtic:p-dh-ddda6e27d0a0",
-   "name": "Diomansy Mehdi Moustapha Kamara",
+   "name": "Diomansy Kamara",
    "from": 2009,
    "to": 2010,
    "pos": [
@@ -7496,7 +7456,7 @@
    "club": "celtic",
    "person_id": "pl_79e29687d2",
    "eid": "celtic:p-dh-09f26908d187",
-   "name": "James Patrick McCarthy",
+   "name": "James McCarthy",
    "from": 2021,
    "to": 2024,
    "pos": [
@@ -7536,7 +7496,7 @@
    "club": "celtic",
    "person_id": "pl_7c58317199",
    "eid": "celtic:p-dh-82b36a283229",
-   "name": "Carl Anders Theodor Starfelt",
+   "name": "Carl Starfelt",
    "from": 2021,
    "to": 2024,
    "pos": [
@@ -7616,7 +7576,7 @@
    "club": "celtic",
    "person_id": "pl_7db776460b",
    "eid": "celtic:p-dh-ec491c9ebca8",
-   "name": "Christopher Roy Sutton",
+   "name": "Chris Sutton",
    "from": 2000,
    "to": 2006,
    "pos": [
@@ -7636,7 +7596,7 @@
    "club": "celtic",
    "person_id": "pl_7e17ba18be",
    "eid": "celtic:p-dh-7eb541f4e034",
-   "name": "Kolo Abib Touré",
+   "name": "Kolo Touré",
    "from": 2016,
    "to": 2017,
    "pos": [
@@ -7656,7 +7616,7 @@
    "club": "celtic",
    "person_id": "pl_7f0fd6c159",
    "eid": "celtic:p-dh-b91ca4e9441c",
-   "name": "Aiden John McGeady",
+   "name": "Aiden McGeady",
    "from": 2004,
    "to": 2010,
    "pos": [
@@ -7736,7 +7696,7 @@
    "club": "celtic",
    "person_id": "pl_80ed5f8b0a",
    "eid": "celtic:p-dh-43479ebaf716",
-   "name": "Jeremy Isaiah Richard Toljan",
+   "name": "Jeremy Toljan",
    "from": 2018,
    "to": 2019,
    "pos": [
@@ -7756,7 +7716,7 @@
    "club": "celtic",
    "person_id": "pl_8233e5062e",
    "eid": "celtic:p-dh-bbb0fcff8506",
-   "name": "Jules Olivier Ntcham",
+   "name": "Olivier Ntcham",
    "from": 2017,
    "to": 2021,
    "pos": [
@@ -7796,7 +7756,7 @@
    "club": "celtic",
    "person_id": "pl_82f823ab7e",
    "eid": "celtic:p-dh-0435bc416158",
-   "name": "Aaron Frank Mooy",
+   "name": "Aaron Mooy",
    "from": 2022,
    "to": 2023,
    "pos": [
@@ -7916,7 +7876,7 @@
    "club": "celtic",
    "person_id": "pl_8568050217",
    "eid": "celtic:p-dh-45f1bfbb3b58",
-   "name": "Jack William Hendry",
+   "name": "Jack Hendry",
    "from": 2017,
    "to": 2020,
    "pos": [
@@ -7932,31 +7892,11 @@
    "file": "/album/roster/celtic/pl_8568050217.webp",
    "rev": "688c5f4dad"
   },
-  "celtic:pl_863dcdd3e2": {
-   "club": "celtic",
-   "person_id": "pl_863dcdd3e2",
-   "eid": "celtic:p-dh-127202c68ce9",
-   "name": "Charles Patrick Tully",
-   "from": 1948,
-   "to": 1959,
-   "pos": [
-    "MF"
-   ],
-   "code": "CEL–44",
-   "kit": "/club-kits/celtic/svg/ce-fka-8694.svg",
-   "source": {
-    "file": "Charlie Tully Section: The Legends No. 145 / Celtic FC 1999-2000 (Panini)",
-    "via": "card",
-    "image": "cards/9526823b387443b73c5c16e2.jpg"
-   },
-   "file": "/album/roster/celtic/pl_863dcdd3e2.webp",
-   "rev": "b9d0d2e403"
-  },
   "celtic:pl_86f6ba64c1": {
    "club": "celtic",
    "person_id": "pl_86f6ba64c1",
    "eid": "celtic:p-dh-63a69e05afc1",
-   "name": "Shane Patrick Michael Duffy",
+   "name": "Shane Duffy",
    "from": 2020,
    "to": 2021,
    "pos": [
@@ -8116,7 +8056,7 @@
    "club": "celtic",
    "person_id": "pl_8f2657330e",
    "eid": "celtic:p-dh-dfdb0e07e14c",
-   "name": "Harald Martin Brattbakk",
+   "name": "Harald Brattbakk",
    "from": 1997,
    "to": 2000,
    "pos": [
@@ -8156,7 +8096,7 @@
    "club": "celtic",
    "person_id": "pl_90dd2ac70e",
    "eid": "celtic:p-dh-fd8befc73dc6",
-   "name": "Craig William Burley",
+   "name": "Craig Burley",
    "from": 1997,
    "to": 1999,
    "pos": [
@@ -8216,7 +8156,7 @@
    "club": "celtic",
    "person_id": "pl_95912371dd",
    "eid": "celtic:p-dh-0f4f26fc0b38",
-   "name": "Michael Joseph McCarthy",
+   "name": "Mick McCarthy",
    "from": 1987,
    "to": 1989,
    "pos": [],
@@ -8234,7 +8174,7 @@
    "club": "celtic",
    "person_id": "pl_962823c9d9",
    "eid": "celtic:p-dh-ad4320a6191e",
-   "name": "Mark Edward McGhee",
+   "name": "Mark McGhee",
    "from": 1985,
    "to": 1989,
    "pos": [
@@ -8454,7 +8394,7 @@
    "club": "celtic",
    "person_id": "pl_9bfc8198f2",
    "eid": "celtic:p-dh-beca8d0c965b",
-   "name": "Daryl Michael Murphy",
+   "name": "Daryl Murphy",
    "from": 2010,
    "to": 2011,
    "pos": [
@@ -8734,7 +8674,7 @@
    "club": "celtic",
    "person_id": "pl_a638c328f6",
    "eid": "celtic:p-dh-356496a1bd0c",
-   "name": "Mohamed Amine Elyounoussi",
+   "name": "Mohamed Elyounoussi",
    "from": 2019,
    "to": 2021,
    "pos": [
@@ -8754,7 +8694,7 @@
    "club": "celtic",
    "person_id": "pl_a6c67bff16",
    "eid": "celtic:p-dh-c4d47562b8c9",
-   "name": "Shaun Richard Maloney",
+   "name": "Shaun Maloney",
    "from": 2004,
    "to": 2012,
    "pos": [
@@ -8814,7 +8754,7 @@
    "club": "celtic",
    "person_id": "pl_a77442420b",
    "eid": "celtic:p-dh-da5515d72935",
-   "name": "Gustaf Johan Lagerbielke",
+   "name": "Gustaf Lagerbielke",
    "from": 2023,
    "to": 2024,
    "pos": [
@@ -8912,7 +8852,7 @@
    "club": "celtic",
    "person_id": "pl_aa4dcaff6f",
    "eid": "celtic:p-dh-f3d32ed1c1bb",
-   "name": "Barry John Corr",
+   "name": "Barry-John Corr",
    "from": 1997,
    "to": 2003,
    "pos": [
@@ -9150,7 +9090,7 @@
    "club": "celtic",
    "person_id": "pl_b028966dd9",
    "eid": "celtic:p-dh-d8c4e36ad0ff",
-   "name": "Tyler Nathan Blackett",
+   "name": "Tyler Blackett",
    "from": 2015,
    "to": 2016,
    "pos": [
@@ -9170,7 +9110,7 @@
    "club": "celtic",
    "person_id": "pl_b0ddebb941",
    "eid": "celtic:p-dh-aee10d0f265f",
-   "name": "Craig Sinclair Gordon",
+   "name": "Craig Gordon",
    "from": 2014,
    "to": 2019,
    "pos": [
@@ -9250,7 +9190,7 @@
    "club": "celtic",
    "person_id": "pl_b373f99d4f",
    "eid": "celtic:p-dh-33afc7111ed5",
-   "name": "Oliver Jasen Burke",
+   "name": "Oliver Burke",
    "from": 2018,
    "to": 2019,
    "pos": [
@@ -9450,7 +9390,7 @@
    "club": "celtic",
    "person_id": "pl_bb6cb4d7a5",
    "eid": "celtic:p-dh-f4c6791b9ddb",
-   "name": "Jorge Paulo Cadete Santos Reis",
+   "name": "Jorge Cadete",
    "from": 1995,
    "to": 1997,
    "pos": [
@@ -9650,7 +9590,7 @@
    "club": "celtic",
    "person_id": "pl_c69df75a11",
    "eid": "celtic:p-dh-a0567de14542",
-   "name": "William Robert Flood",
+   "name": "Willo Flood",
    "from": 2009,
    "to": 2010,
    "pos": [
@@ -9670,7 +9610,7 @@
    "club": "celtic",
    "person_id": "pl_c6f6b4e18a",
    "eid": "celtic:p-dh-cd1184dcc2bd",
-   "name": "Francis Peter McGarvey",
+   "name": "Frank McGarvey",
    "from": 1980,
    "to": 1985,
    "pos": [
@@ -9788,7 +9728,7 @@
    "club": "celtic",
    "person_id": "pl_d1e6b33e8f",
    "eid": "celtic:p-dh-1734938b77e5",
-   "name": "Alexander Mark David Oxlade-Chamberlain",
+   "name": "Alex Oxlade-Chamberlain",
    "from": 2025,
    "to": 2026,
    "pos": [
@@ -9828,7 +9768,7 @@
    "club": "celtic",
    "person_id": "pl_d38f9f0a5f",
    "eid": "celtic:p-dh-06c9dcde1000",
-   "name": "Lee Andrew Martin",
+   "name": "Lee Martin",
    "from": 1994,
    "to": 1996,
    "pos": [
@@ -10026,7 +9966,7 @@
    "club": "celtic",
    "person_id": "pl_dcd08229ab",
    "eid": "celtic:p-dh-d4da98c67c78",
-   "name": "Samuel Luke Johnstone",
+   "name": "Sam Johnstone",
    "from": 2026,
    "to": 2030,
    "pos": [
@@ -10066,7 +10006,7 @@
    "club": "celtic",
    "person_id": "pl_e1cefb9b5b",
    "eid": "celtic:p-dh-2f33d3631388",
-   "name": "Kasper Peter Schmeichel",
+   "name": "Kasper Schmeichel",
    "from": 2024,
    "to": 2026,
    "pos": [
@@ -10106,7 +10046,7 @@
    "club": "celtic",
    "person_id": "pl_e2f3f27feb",
    "eid": "celtic:p-dh-edfc7f716d8f",
-   "name": "Robert James Douglas",
+   "name": "Rab Douglas",
    "from": 2000,
    "to": 2005,
    "pos": [
@@ -10186,7 +10126,7 @@
    "club": "celtic",
    "person_id": "pl_ea058acf05",
    "eid": "celtic:p-dh-5d39c0aaab5c",
-   "name": "Jules Christ Kouassi Eboue",
+   "name": "Eboue Kouassi",
    "from": 2016,
    "to": 2020,
    "pos": [
@@ -10424,7 +10364,7 @@
    "club": "celtic",
    "person_id": "pl_f51cff8784",
    "eid": "celtic:p-dh-82d6ceb9ebaf",
-   "name": "Robert David Keane",
+   "name": "Robbie Keane",
    "from": 2010,
    "to": 2010,
    "pos": [
@@ -11279,26 +11219,6 @@
    },
    "file": "/album/roster/hapoel-petah-tikva/pl_9c5740c55b.webp",
    "rev": "b465e87cfb"
-  },
-  "hapoel-petah-tikva:pl_9f96b9a8ee": {
-   "club": "hapoel-petah-tikva",
-   "person_id": "pl_9f96b9a8ee",
-   "eid": "hapoel-petah-tikva:wv-9f0bc4deac",
-   "name": "Yossi Shivhon",
-   "from": 2000,
-   "to": 2006,
-   "pos": [
-    "MF"
-   ],
-   "code": "HPT–42",
-   "kit": "/club-kits/hapoel-petah-tikva/svg/fka-k-24579.svg",
-   "source": {
-    "file": "Yossi Shivhon Section: Hapoel Tel-Aviv FC No. 134 / UEFA Champions League 2010-2011 (Panini)",
-    "via": "card",
-    "image": "cards/dcd251f18dee78358d97c426.jpg"
-   },
-   "file": "/album/roster/hapoel-petah-tikva/pl_9f96b9a8ee.webp",
-   "rev": "0d63b52ccf"
   },
   "hapoel-petah-tikva:pl_a0d7eaca1c": {
    "club": "hapoel-petah-tikva",
@@ -12904,26 +12824,6 @@
    },
    "file": "/album/roster/hapoel-tel-aviv/pl_55b18b31fd.webp",
    "rev": "65f5ee37b3"
-  },
-  "hapoel-tel-aviv:pl_56f53d6710": {
-   "club": "hapoel-tel-aviv",
-   "person_id": "pl_56f53d6710",
-   "eid": "p_5375c40146",
-   "name": "Omri Altman",
-   "from": 2015,
-   "to": 2027,
-   "pos": [
-    "FW"
-   ],
-   "code": "HTA–140",
-   "kit": "/club-kits/hapoel-tel-aviv/svg/photo-k-02.svg",
-   "source": {
-    "file": "Omri Altman Section: owner's Football Manager 2024 face pack (FM id 42029361, Hapoel Tel Aviv)",
-    "via": "card",
-    "image": "cards/fm42029361.jpg"
-   },
-   "file": "/album/roster/hapoel-tel-aviv/pl_56f53d6710.webp",
-   "rev": "4759e7f1bc"
   },
   "hapoel-tel-aviv:pl_586af50ff1": {
    "club": "hapoel-tel-aviv",
@@ -15128,27 +15028,6 @@
    "file": "/album/roster/olympiacos/pl_0b80dbeb18.webp",
    "rev": "b445a5eb60"
   },
-  "olympiacos:pl_0d5e23ec04": {
-   "club": "olympiacos",
-   "person_id": "pl_0d5e23ec04",
-   "eid": "olympiacos:r26-giovanni",
-   "name": "Giovanni",
-   "from": 1999,
-   "to": 2005,
-   "pos": [
-    "MF",
-    "FW"
-   ],
-   "code": "OLY–71",
-   "kit": "/club-kits/olympiacos/svg/cof-k-03.svg",
-   "source": {
-    "file": "Giovanni Silva de Oliveira Section: F.C. Barcelona No. 58 / Euro Super Clubs 1999 (Panini)",
-    "via": "card",
-    "image": "cards/e8b57cf27cad8922a0158555.jpg"
-   },
-   "file": "/album/roster/olympiacos/pl_0d5e23ec04.webp",
-   "rev": "7c22a8f5d3"
-  },
   "olympiacos:pl_0d9f3a87b7": {
    "club": "olympiacos",
    "person_id": "pl_0d9f3a87b7",
@@ -16226,26 +16105,6 @@
    },
    "file": "/album/roster/olympiacos/pl_441eaa958b.webp",
    "rev": "2e07a28e75"
-  },
-  "olympiacos:pl_4444838214": {
-   "club": "olympiacos",
-   "person_id": "pl_4444838214",
-   "eid": "olympiacos:r26-elkaabi",
-   "name": "Ayoub El Kaabi",
-   "from": 2023,
-   "to": null,
-   "pos": [
-    "FW"
-   ],
-   "code": "OLY–297",
-   "kit": "/club-kits/olympiacos/svg/cof-k-63.svg",
-   "source": {
-    "file": "Ayoub El Kaabi Section: Olympiacos FC No. FR18 / Prizm FIFA 2025-2026 (Panini) + variations",
-    "via": "card",
-    "image": "cards/9c143e0413c5e91658a9969a.jpg"
-   },
-   "file": "/album/roster/olympiacos/pl_4444838214.webp",
-   "rev": "de04ac5a0b"
   },
   "olympiacos:pl_4492b1957f": {
    "club": "olympiacos",
@@ -17441,26 +17300,6 @@
    "file": "/album/roster/olympiacos/pl_7e3ea96c81.webp",
    "rev": "e25cf284f1"
   },
-  "olympiacos:pl_7ea71012a8": {
-   "club": "olympiacos",
-   "person_id": "pl_7ea71012a8",
-   "eid": "olympiacos:r26-nikopolidis",
-   "name": "Antonis Nikopolidis",
-   "from": 2004,
-   "to": 2011,
-   "pos": [
-    "GK"
-   ],
-   "code": "OLY–90",
-   "kit": "/club-kits/olympiacos/svg/cof-k-07.svg",
-   "source": {
-    "file": "Nikopolidis Antonios Section: Olympiacos F.C. No. 192 / Superleague Ελλάδα 2009-2010 (Panini)",
-    "via": "card",
-    "image": "cards/bf9237cf4b0ec4dc8f5c7523.jpg"
-   },
-   "file": "/album/roster/olympiacos/pl_7ea71012a8.webp",
-   "rev": "7fdaf20ede"
-  },
   "olympiacos:pl_7faf7c1d1c": {
    "club": "olympiacos",
    "person_id": "pl_7faf7c1d1c",
@@ -18258,26 +18097,6 @@
    },
    "file": "/album/roster/olympiacos/pl_982984e937.webp",
    "rev": "934b89043e"
-  },
-  "olympiacos:pl_98c34bdb25": {
-   "club": "olympiacos",
-   "person_id": "pl_98c34bdb25",
-   "eid": "olympiacos:r26-alexandris",
-   "name": "Alexandros Alexandris",
-   "from": 1994,
-   "to": null,
-   "pos": [
-    "FW"
-   ],
-   "code": "OLY–53",
-   "kit": "/club-kits/olympiacos/svg/oly-fka-110865.svg",
-   "source": {
-    "file": "Alexis Alexandris Section: Olympiacos No. 228 / UEFA Champions League 2001-2002 (Panini)",
-    "via": "card",
-    "image": "cards/8f2029d0d99658f98734b813.jpg"
-   },
-   "file": "/album/roster/olympiacos/pl_98c34bdb25.webp",
-   "rev": "b8bca6b569"
   },
   "olympiacos:pl_99c5344136": {
    "club": "olympiacos",
@@ -24775,26 +24594,6 @@
    "file": "/album/roster/panathinaikos/pl_c41eb00c36.webp",
    "rev": "055538e125"
   },
-  "panathinaikos:pl_c5061fb9fc": {
-   "club": "panathinaikos",
-   "person_id": "pl_c5061fb9fc",
-   "eid": "panathinaikos:angelos-basinas",
-   "name": "Angelos Basinas",
-   "from": 1995,
-   "to": 2006,
-   "pos": [
-    "MF"
-   ],
-   "code": "PAO–47",
-   "kit": "/club-kits/panathinaikos/svg/fka-k-30950.svg",
-   "source": {
-    "file": "Angelos Basinas Section: Hellas No. 42 / FIFA World Cup 2010 South Africa. Mini sticker-set (Panini)",
-    "via": "card",
-    "image": "cards/c59f2f4a824c9d802e51c260.jpg"
-   },
-   "file": "/album/roster/panathinaikos/pl_c5061fb9fc.webp",
-   "rev": "b4ee11d55d"
-  },
   "panathinaikos:pl_c733175014": {
    "club": "panathinaikos",
    "person_id": "pl_c733175014",
@@ -29837,26 +29636,6 @@
    "file": "/album/roster/wydad-casablanca/pl_a7e5650062.webp",
    "rev": "ed24fcf67e"
   },
-  "wydad-casablanca:pl_a8ecc4c768": {
-   "club": "wydad-casablanca",
-   "person_id": "pl_a8ecc4c768",
-   "eid": "wydad-casablanca:p-mg-776c818b487a",
-   "name": "Khalil Azmi",
-   "from": 1984,
-   "to": 1992,
-   "pos": [
-    "GK"
-   ],
-   "code": "WAC–37",
-   "kit": "/club-kits/wydad-casablanca/svg/wy-kit-1989-90-home.svg",
-   "source": {
-    "file": "Khalil Azmi Section: Marrocos No. 397 / Campeonato De Futebol Mundial 1994 (Panini)",
-    "via": "card",
-    "image": "cards/b5316f6b6104d07b1d2ea7bd.jpg"
-   },
-   "file": "/album/roster/wydad-casablanca/pl_a8ecc4c768.webp",
-   "rev": "449e941068"
-  },
   "wydad-casablanca:pl_b9c3a62b15": {
    "club": "wydad-casablanca",
    "person_id": "pl_b9c3a62b15",
@@ -30935,7 +30714,7 @@
    "club": "hapoel-tel-aviv",
    "person_id": "pl_49c9aa8699",
    "eid": "hapoel-tel-aviv:p_5993128bae",
-   "name": "Avraham (Avi) Binyamin",
+   "name": "Avi Binyamin",
    "from": 1968,
    "to": 1971,
    "pos": [
@@ -31121,6 +30900,81 @@
    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24625.svg",
    "source": null,
    "file": "/album/roster/hapoel-tel-aviv/pl_5430d5afd8.webp"
+  },
+  "hapoel-tel-aviv:pl_a1ff645f07": {
+   "club": "hapoel-tel-aviv",
+   "person_id": "pl_a1ff645f07",
+   "eid": "hapoel-tel-aviv:p_b10f839818",
+   "name": "Mahran Lala",
+   "from": 2008,
+   "to": 2012,
+   "pos": [
+    "FW"
+   ],
+   "code": "HTA–205",
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-20115.svg",
+   "source": null,
+   "file": "/album/roster/hapoel-tel-aviv/pl_a1ff645f07.webp"
+  },
+  "hapoel-tel-aviv:pl_46ebe32753": {
+   "club": "hapoel-tel-aviv",
+   "person_id": "pl_46ebe32753",
+   "eid": "hapoel-tel-aviv:p_ea964cf2b6",
+   "name": "Xande Silva",
+   "from": 2025,
+   "to": 2027,
+   "pos": [
+    "FW"
+   ],
+   "code": "HTA–206",
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-496705.svg",
+   "source": null,
+   "file": "/album/roster/hapoel-tel-aviv/pl_46ebe32753.webp"
+  },
+  "panathinaikos:pl_b3a69a5edf": {
+   "club": "panathinaikos",
+   "person_id": "pl_b3a69a5edf",
+   "eid": "panathinaikos:wv-899ead659b",
+   "name": "Maik Galakos",
+   "from": 1981,
+   "to": 1985,
+   "pos": [
+    "FW"
+   ],
+   "code": "PAO–263",
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140742.svg",
+   "source": null,
+   "file": "/album/roster/panathinaikos/pl_b3a69a5edf.webp"
+  },
+  "panathinaikos:pl_315ffb3467": {
+   "club": "panathinaikos",
+   "person_id": "pl_315ffb3467",
+   "eid": "panathinaikos:efstratios-apostolakis",
+   "name": "Stratos Apostolakis",
+   "from": 1990,
+   "to": 1998,
+   "pos": [
+    "DF"
+   ],
+   "code": "PAO–264",
+   "kit": "/club-kits/panathinaikos/svg/pao-fka-75171.svg",
+   "source": null,
+   "file": "/album/roster/panathinaikos/pl_315ffb3467.webp"
+  },
+  "panathinaikos:pl_48f4cc0d97": {
+   "club": "panathinaikos",
+   "person_id": "pl_48f4cc0d97",
+   "eid": "panathinaikos:daniel-saric",
+   "name": "Daniel Šarić",
+   "from": 2000,
+   "to": 2002,
+   "pos": [
+    "MF"
+   ],
+   "code": "PAO–265",
+   "kit": "/club-kits/panathinaikos/svg/cof-k-01.svg",
+   "source": null,
+   "file": "/album/roster/panathinaikos/pl_48f4cc0d97.webp"
   }
  },
  "failed": [

@@ -1,5 +1,5 @@
 {
- "note": "THE ALBUM's casting (24.12.2026): what a reader of every name found. `none` = no picture we hold is this man (a namesake of another era, club or sport): he gets a free photograph or a painted portrait, never the other man's face. `not` = these cards are a namesake. `card` = the card that shows him best. `paint` = men outside LIFE's list whose portrait the painter makes (scripts/album/life-faces.py --ids).",
+ "note": "THE ALBUM's casting (24.12.2026): what a reader of every name found. `none` = no picture we hold is this man (a namesake of another era, club or sport): he gets a free photograph or a painted portrait, never the other man's face. `not` = these cards are a namesake. `card` = the card that shows him best. `cards` = his real cards, filed in the archive under another entry of the same man. `paint` = men outside LIFE's list whose portrait the painter makes (scripts/album/life-faces.py --ids).",
  "cast": {
   "aek-athens:pl_064a3e3e0c": {
    "name": "Giannis Papadopoulos",
@@ -347,6 +347,151 @@
    "name": "Mbaye Niang",
    "none": true,
    "why": "the card shows a France striker of the same name; nothing ties him to this club"
+  },
+  "celtic:19": {
+   "name": "Jimmy Johnstone",
+   "cards": [
+    "cards/3525cd6ce082fec765c1a56e.jpg",
+    "cards/d2b6b746a62b908a2d31e909.jpg"
+   ],
+   "why": "his real cards, filed in the archive under another entry of the same man"
+  },
+  "celtic:23": {
+   "name": "Peter Latchford",
+   "cards": [
+    "cards/dc497f2d766342656fe27185.jpg",
+    "cards/69a690fa3ddb9062d0019c24.jpg"
+   ],
+   "why": "his real cards, filed in the archive under another entry of the same man"
+  },
+  "celtic:24": {
+   "name": "Murdo MacLeod",
+   "cards": [
+    "cards/98804f607e08a83a89dc9de9.jpg",
+    "cards/f2ae0ae58b7f202f9e53218d.jpg",
+    "cards/4e22eb6761efd2d17baeb13f.jpg"
+   ],
+   "why": "his real cards, filed in the archive under another entry of the same man"
+  },
+  "celtic:25": {
+   "name": "Pat Bonner",
+   "cards": [
+    "cards/dc7f54e56b0f5c6624415daa.jpg",
+    "cards/611b1ec6e39c1e346eb5294b.jpg",
+    "cards/678e45ab655a2ed8f5871e9c.jpg"
+   ],
+   "why": "his real cards, filed in the archive under another entry of the same man"
+  },
+  "celtic:27": {
+   "name": "Gordon Marshall",
+   "cards": [
+    "cards/5c184f403d75afd7545ed699.jpg",
+    "cards/d3dc5a56bb449b01c78f6219.jpg"
+   ],
+   "why": "his real cards, filed in the archive under another entry of the same man"
+  },
+  "celtic:28": {
+   "name": "Stewart Kerr",
+   "cards": [
+    "cards/87af166acb2aeca4f453c32d.jpg",
+    "cards/981094877b2d37a9e88496e3.jpg"
+   ],
+   "why": "his real cards, filed in the archive under another entry of the same man"
+  },
+  "celtic:30": {
+   "name": "David Marshall",
+   "cards": [
+    "cards/3b8c554f3429b060169304ff.jpg",
+    "cards/d2fda1e4e0b3cf36d09653e2.jpg",
+    "cards/d8b9afe5116637fd1e9ac43d.jpg"
+   ],
+   "why": "his real cards, filed in the archive under another entry of the same man"
+  },
+  "st-pauli:7": {
+   "name": "Volker Ippig",
+   "cards": [
+    "cards/32675ea78234f29b7ddf4621.jpg",
+    "cards/dd6ff26f04a5e867d8bcbca5.jpg",
+    "cards/3d33569d8d7651036e272139.jpg"
+   ],
+   "why": "his real cards, filed in the archive under another entry of the same man"
+  },
+  "st-pauli:12": {
+   "name": "André Trulsen",
+   "cards": [
+    "cards/bf380e2623baf8f3a8ef61df.jpg",
+    "cards/5d956407262eb71b73eaa5cf.jpg",
+    "cards/0d8b56c2e12d540ec338d2f0.jpg"
+   ],
+   "why": "his real cards, filed in the archive under another entry of the same man"
+  },
+  "st-pauli:15": {
+   "name": "Marcus Marin",
+   "cards": [
+    "cards/56dcbb1aa03c0b05b4646d35.jpg",
+    "cards/290036f4bdb184c282f325e7.jpg",
+    "cards/bee79167ca5de66bd4344be5.jpg"
+   ],
+   "why": "his real cards, filed in the archive under another entry of the same man"
+  },
+  "olympiacos:9": {
+   "name": "Maik Galakos",
+   "cards": [
+    "cards/2298bf56310654bad4797017.jpg"
+   ],
+   "why": "his real cards, filed in the archive under another entry of the same man"
+  },
+  "olympiacos:18": {
+   "name": "Minas Hantzidis",
+   "cards": [
+    "cards/66cde981c6a8f5a724ce1c3c.jpg"
+   ],
+   "why": "his real cards, filed in the archive under another entry of the same man"
+  },
+  "maccabi-haifa:13": {
+   "name": "Shlomi Arbeitman",
+   "cards": [
+    "cards/4d76abcf21c4bbc7f7e0f467.jpg",
+    "cards/776e7e0d7183815e7347f820.jpg"
+   ],
+   "why": "his real cards, filed in the archive under another entry of the same man"
+  },
+  "hapoel-tel-aviv:pl_a1ff645f07": {
+   "name": "Maharan Al-Lala",
+   "cards": [
+    "cards/ff3fb86b0844769a6f57f2be.jpg"
+   ],
+   "why": "his real cards, filed under another club or spelling"
+  },
+  "hapoel-tel-aviv:pl_46ebe32753": {
+   "name": "Xande Silva",
+   "cards": [
+    "cards/300cfdce3e42ddce1a0bcdc4.jpg"
+   ],
+   "why": "his real cards, filed under another club or spelling"
+  },
+  "panathinaikos:pl_b3a69a5edf": {
+   "name": "Maik Galakos",
+   "cards": [
+    "cards/2298bf56310654bad4797017.jpg"
+   ],
+   "why": "his real cards, filed under another club or spelling"
+  },
+  "panathinaikos:pl_315ffb3467": {
+   "name": "Efstratios Apostolakis",
+   "cards": [
+    "cards/c2ece275344ed3a71d882a16.jpg",
+    "cards/86bfae95dcb183a3116e887a.jpg",
+    "cards/607836590876f25cf4b5fe93.jpg"
+   ],
+   "why": "his real cards, filed under another club or spelling"
+  },
+  "panathinaikos:pl_48f4cc0d97": {
+   "name": "Daniel Šarić",
+   "cards": [
+    "cards/f0e9a1237c069a5563c205b6.jpg"
+   ],
+   "why": "his real cards, filed under another club or spelling"
   }
  },
  "paint": [

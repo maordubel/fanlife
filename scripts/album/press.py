@@ -41,11 +41,13 @@ def jobs(pack, life, photos=None, supergol=None):
     clubs = json.loads((GEN / 'album-clubs.json').read_text())
     casting = json.loads(CASTING.read_text())['cast'] if CASTING.exists() else {}
     by = defaultdict(list)
+    titles = {}
     packs = [Path(pack), FACEPACK] + ([Path(supergol)] if supergol else [])
     for d in packs:
         for r in csv.DictReader(open(d / 'index.csv', encoding='utf-8-sig')):
             if not r['image_file'] or not (d / r['image_file']).is_file():
                 continue
+            titles[r['image_file']] = r['card_title']
             w = 1.12 if d != packs[0] else 1.0 if any(x in r['card_title'].lower() for x in C.club_words(r['club'], clubs.get(r['club'], {'name': ''})['name'])) else .72
             for i in {full(r['club'], x.strip()) for x in r['database_ids'].split('|') if x.strip()}:
                 by[i].append((str(d / r['image_file']), r['card_title'], w))
@@ -68,7 +70,7 @@ def jobs(pack, life, photos=None, supergol=None):
             key = f"{club}:{r['slot']}"
             led = ledger[key]
             j = {'key': key, 'kind': 'edition', 'club': club, 'row': r, 'kit': r.get('kit'), 'file': led['file']}
-            if (led.get('portrait') == 'card' or by.get((club, SUPERGOL, full(club, r['record_id'])))) and not (casting.get(key) or {}).get('none'):
+            if (led.get('portrait') == 'card' or (casting.get(key) or {}).get('cards') or by.get((club, SUPERGOL, full(club, r['record_id'])))) and not (casting.get(key) or {}).get('none'):
                 j['pics'] = pics(club, r['name'], str(r.get('record_id') or ''), led.get('source'))
             elif (led.get('status') != 'photo' or (casting.get(key) or {}).get('none')) and (S.FACES_DIR / club / f"{r['slot']}.webp").exists():
                 j['pics'] = [(str(S.FACES_DIR / club / f"{r['slot']}.webp"), 'painted', 1)]
@@ -108,6 +110,8 @@ def jobs(pack, life, photos=None, supergol=None):
         c = casting.get(j['key'])
         if c and c.get('none'):
             j['pics'] = [p for p in j['pics'] if p[1] == 'painted']
+        if c and c.get('cards'):          # his cards, filed in the archive under another entry of the same man
+            j['pics'] = [(str(d / f), titles[f], 1.05) for f in c['cards'] for d in packs if f in titles and (d / f).is_file()] or j['pics']
         if c and c.get('card'):
             j['pics'] = [p for p in j['pics'] if p[0].endswith(c['card'])] or j['pics']
         if c and c.get('not'):

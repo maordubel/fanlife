@@ -2047,13 +2047,13 @@
     "slot": 2,
     "page": 1,
     "era": "1920s–1940s",
-    "person_id": "pl_f2e3cf335c",
-    "record_id": "aek-athens:wv-142f843af4",
-    "name": "Christos Ribas",
-    "from": 1929,
-    "to": 1929,
+    "person_id": "pl_8c7073defb",
+    "record_id": "aek-athens:p-dh-248f27479ac8",
+    "name": "Kostas Negrepontis",
+    "from": 1926,
+    "to": 1932,
     "pos": [
-     "GK"
+     "FW"
     ],
     "kit": "/club-kits/aek-athens/svg/aek-fka-92907.svg"
    },
@@ -2119,7 +2119,7 @@
     "era": "1940s–1960s",
     "person_id": "pl_23a6d0991c",
     "record_id": "aek-athens:p-dh-174361f8cd75",
-    "name": "Tasos Paylis",
+    "name": "Tasos Pavlis",
     "from": 1933,
     "to": 1950,
     "pos": [
@@ -2175,7 +2175,7 @@
     "era": "1940s–1960s",
     "person_id": "pl_96ec6cc048",
     "record_id": "aek-athens:p-dh-70e029adb3ba",
-    "name": "Paylos Emmanouilidis",
+    "name": "Pavlos Emmanouilidis",
     "from": 1947,
     "to": 1961,
     "pos": [
@@ -2555,7 +2555,7 @@
     "era": "1890s–1920s",
     "person_id": "pl_d3c5864456",
     "record_id": "celtic:p-dh-45898775ff65",
-    "name": "Daniel McArthur",
+    "name": "Dan McArthur",
     "from": 1892,
     "to": 1903,
     "pos": [
@@ -2569,7 +2569,7 @@
     "era": "1890s–1920s",
     "person_id": "pl_fb7003bc1c",
     "record_id": "celtic:p-dh-8a6fc9ba53e1",
-    "name": "David Robertson Adams",
+    "name": "Davie Adams",
     "from": 1902,
     "to": 1912,
     "pos": [
@@ -2583,7 +2583,7 @@
     "era": "1890s–1920s",
     "person_id": "pl_6d5c3a52ed",
     "record_id": "celtic:p-dh-46c386ccd9f0",
-    "name": "James Quinn",
+    "name": "Jimmy Quinn",
     "from": 1901,
     "to": 1915,
     "pos": [
@@ -2611,7 +2611,7 @@
     "era": "1890s–1920s",
     "person_id": "pl_3cddd54cf6",
     "record_id": "celtic:p-dh-3f6fb96bbd40",
-    "name": "Charles Shaw",
+    "name": "Charlie Shaw",
     "from": 1913,
     "to": 1925,
     "pos": [
@@ -2625,7 +2625,7 @@
     "era": "1920s–1940s",
     "person_id": "pl_2f95c35e41",
     "record_id": "celtic:p-dh-8a2cf223a3b3",
-    "name": "Alexander Thomson",
+    "name": "Alec Thomson",
     "from": 1922,
     "to": 1934,
     "pos": [
@@ -2637,15 +2637,15 @@
     "slot": 8,
     "page": 2,
     "era": "1920s–1940s",
-    "person_id": "pl_435d0c7139",
-    "record_id": "celtic:p-dh-9b5c06f31f47",
-    "name": "James Turnbull Kennaway",
-    "from": 1931,
-    "to": 1939,
+    "person_id": "pl_863dcdd3e2",
+    "record_id": "celtic:p-dh-127202c68ce9",
+    "name": "Charlie Tully",
+    "from": 1948,
+    "to": 1959,
     "pos": [
-     "GK"
+     "MF"
     ],
-    "kit": "/club-kits/celtic/svg/ce-fka-56420.svg"
+    "kit": "/club-kits/celtic/svg/ce-fka-8694.svg"
    },
    {
     "slot": 9,
@@ -2681,7 +2681,7 @@
     "era": "1920s–1940s",
     "person_id": "pl_47590e2152",
     "record_id": "celtic:p-dh-2842c6f1daab",
-    "name": "Joseph Rae",
+    "name": "Joe Rae",
     "from": 1942,
     "to": 1948,
     "pos": [
@@ -2695,7 +2695,7 @@
     "era": "1920s–1940s",
     "person_id": "pl_c9f2a420b2",
     "record_id": "celtic:p-dh-66da601aeeb7",
-    "name": "William Miller",
+    "name": "Willie Miller",
     "from": 1942,
     "to": 1950,
     "pos": [
@@ -2779,7 +2779,7 @@
     "era": "1950s–1960s",
     "person_id": "pl_68d832eff1",
     "record_id": "celtic:p-dh-c479d0222e08",
-    "name": "Robert Murdoch",
+    "name": "Bobby Murdoch",
     "from": 1959,
     "to": 1973,
     "pos": [
@@ -2793,7 +2793,7 @@
     "era": "1960s–1980s",
     "person_id": "pl_3e7be6a231",
     "record_id": "celtic:p-dh-8d12be1cd643",
-    "name": "James Connelly Johnstone",
+    "name": "Jimmy Johnstone",
     "from": 1963,
     "to": 1975,
     "pos": [
@@ -2821,7 +2821,7 @@
     "era": "1960s–1980s",
     "person_id": "pl_05d986469d",
     "record_id": "celtic:p-dh-4054bc372efb",
-    "name": "Henry Anthony Hood",
+    "name": "Harry Hood",
     "from": 1968,
     "to": 1976,
     "pos": [
@@ -2835,7 +2835,7 @@
     "era": "1960s–1980s",
     "person_id": "pl_5ee1a86104",
     "record_id": "celtic:p-dh-606455c2c27a",
-    "name": "Kenneth Mathieson Dalglish",
+    "name": "Kenny Dalglish",
     "from": 1970,
     "to": 1977,
     "pos": [
@@ -2849,7 +2849,7 @@
     "era": "1960s–1980s",
     "person_id": "pl_0c25d009fc",
     "record_id": "celtic:p-dh-b39556966720",
-    "name": "Peter William Latchford",
+    "name": "Peter Latchford",
     "from": 1975,
     "to": 1987,
     "pos": [
@@ -2863,7 +2863,7 @@
     "era": "1960s–1980s",
     "person_id": "pl_94d3304690",
     "record_id": "celtic:p-dh-90f82e2e574b",
-    "name": "Murdo Davidson MacLeod",
+    "name": "Murdo MacLeod",
     "from": 1978,
     "to": 1987,
     "pos": [
@@ -2877,7 +2877,7 @@
     "era": "1980s–2000s",
     "person_id": "pl_270a9604bf",
     "record_id": "celtic:p-dh-301d3c83fe72",
-    "name": "Patrick Joseph Bonner",
+    "name": "Pat Bonner",
     "from": 1978,
     "to": 1995,
     "pos": [
@@ -2905,7 +2905,7 @@
     "era": "1980s–2000s",
     "person_id": "pl_1797f048ac",
     "record_id": "celtic:p-dh-0ce9a3aed813",
-    "name": "Gordon George Banks Marshall",
+    "name": "Gordon Marshall",
     "from": 1991,
     "to": 1998,
     "pos": [
@@ -2989,7 +2989,7 @@
     "era": "2000s–2020s",
     "person_id": "pl_f36acb36c7",
     "record_id": "celtic:p-dh-8038dedf73cd",
-    "name": "Fraser Gerard Forster",
+    "name": "Fraser Forster",
     "from": 2010,
     "to": 2020,
     "pos": [
@@ -3860,12 +3860,13 @@
     "slot": 23,
     "page": 4,
     "era": "1990s–2000s",
-    "person_id": "pl_b25f5a3533",
-    "record_id": "olympiacos:wv-87748c4d97",
-    "name": "Predrag Đorđević",
-    "from": 1996,
-    "to": 2009,
+    "person_id": "pl_0d5e23ec04",
+    "record_id": "olympiacos:r26-giovanni",
+    "name": "Giovanni",
+    "from": 1999,
+    "to": 2005,
     "pos": [
+     "MF",
      "FW"
     ],
     "kit": "/club-kits/olympiacos/svg/cof-k-03.svg"
@@ -3934,7 +3935,7 @@
     "person_id": "pl_3cc7728e69",
     "record_id": "olympiacos:r26-djordjevic",
     "name": "Predrag Djordjevic",
-    "from": null,
+    "from": 1996,
     "to": 2009,
     "pos": [
      "MF"
@@ -4089,7 +4090,7 @@
     "era": "1950s–1960s",
     "person_id": "pl_b795aa8809",
     "record_id": "raja-casablanca:p-mg-b6cd6d7a1203",
-    "name": "Mustapha Fahim (Milazzo) (en)",
+    "name": "Mustapha Fahim",
     "from": 1956,
     "to": 1967,
     "pos": [
@@ -4173,7 +4174,7 @@
     "era": "1960s–1970s",
     "person_id": "pl_e24a389437",
     "record_id": "raja-casablanca:p-mg-308b922a4752",
-    "name": "Mohamed Abdelalim (Bénini)",
+    "name": "Mohamed Abdelalim",
     "from": 1965,
     "to": 1977,
     "pos": [

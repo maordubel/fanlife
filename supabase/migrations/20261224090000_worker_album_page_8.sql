@@ -22,7 +22,7 @@ insert into public.worker_album_sticker (id, club, edition, slot, page, person_i
   ('celtic:125','celtic',3,125,8,'pl_80de4e5a49','celtic:wv-85cc2a5c4a','Stiliyan Petrov',false,false,date '2027-01-15',now()),
   ('celtic:132','celtic',3,132,8,'pl_ed12cb4532','celtic:p-dh-b1288de63a0f','Bobo Balde',false,false,date '2027-01-15',now()),
   ('celtic:189','celtic',3,189,8,'pl_969bbd1e8a','celtic:wv-45ef5b8914','Emilio Izaguirre',false,false,date '2027-01-15',now()),
-  ('celtic:212','celtic',3,212,8,'pl_b0ddebb941','celtic:p-dh-aee10d0f265f','Craig Sinclair Gordon',false,false,date '2027-01-15',now()),
+  ('celtic:212','celtic',3,212,8,'pl_b0ddebb941','celtic:p-dh-aee10d0f265f','Craig Gordon',false,false,date '2027-01-15',now()),
   ('celtic:220','celtic',3,220,8,'pl_faf404cbfa','celtic:p-dh-39606aaa622b','Ryan Christie',false,false,date '2027-01-15',now()),
   ('celtic:260','celtic',3,260,8,'pl_bc2e625791','celtic:wv-c216c51539','Daizen Maeda',false,false,date '2027-01-15',now()),
   ('hapoel-petah-tikva:45','hapoel-petah-tikva',3,45,8,'pl_f84cff49db','hapoel-petah-tikva:wv-9c6e0584d8','Omri Kende',false,false,date '2027-01-15',now()),

@@ -49,6 +49,15 @@ describe('every face is his own', () => {
       seen.set(at, key)
     }
   })
+  it('no name stands twice in one club', () => {
+    const plain = (n: string) => n.replace(/đ/gi, 'dj').normalize('NFD').replace(/[^a-z ]/gi, '').toLowerCase()
+    const seen = new Map<string, string>()
+    for (const [key, r] of [...wing, ...squad]) {
+      const at = `${key.split(':')[0]} ${plain(r.name)}`
+      expect(seen.get(at), `${key} ${r.name}`).toBeUndefined()
+      seen.set(at, key)
+    }
+  })
   it("a photograph pressed for LIFE keeps its author and licence", () => {
     for (const [key, r] of men) if (r.status === 'photo') { expect(r.source?.author, key).toBeTruthy(); expect(r.source?.license, key).toBeTruthy() }
   })

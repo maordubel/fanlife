@@ -297,13 +297,13 @@
    "rev": "159872a1b2"
   },
   "aek-athens:2": {
-   "person_id": "pl_f2e3cf335c",
-   "name": "Christos Ribas",
+   "person_id": "pl_8c7073defb",
+   "name": "Kostas Negrepontis",
    "code": "AEK–02",
    "status": "silhouette",
    "portrait": "painted",
    "frame": null,
-   "qid": "Q16006329",
+   "qid": null,
    "source": null,
    "traits": {
     "skin": "#D7A57E",
@@ -403,7 +403,7 @@
   },
   "aek-athens:7": {
    "person_id": "pl_23a6d0991c",
-   "name": "Tasos Paylis",
+   "name": "Tasos Pavlis",
    "code": "AEK–07",
    "status": "silhouette",
    "portrait": "painted",
@@ -1035,7 +1035,7 @@
   },
   "aek-athens:11": {
    "person_id": "pl_96ec6cc048",
-   "name": "Paylos Emmanouilidis",
+   "name": "Pavlos Emmanouilidis",
    "code": "AEK–11",
    "status": "silhouette",
    "portrait": "painted",
@@ -6926,7 +6926,7 @@
   },
   "celtic:2": {
    "person_id": "pl_d3c5864456",
-   "name": "Daniel McArthur",
+   "name": "Dan McArthur",
    "code": "CEL–02",
    "status": "silhouette",
    "portrait": "painted",
@@ -6947,7 +6947,7 @@
   },
   "celtic:3": {
    "person_id": "pl_fb7003bc1c",
-   "name": "David Robertson Adams",
+   "name": "Davie Adams",
    "code": "CEL–03",
    "status": "silhouette",
    "portrait": "painted",
@@ -6968,7 +6968,7 @@
   },
   "celtic:4": {
    "person_id": "pl_6d5c3a52ed",
-   "name": "James Quinn",
+   "name": "Jimmy Quinn",
    "code": "CEL–04",
    "status": "silhouette",
    "portrait": "painted",
@@ -7010,7 +7010,7 @@
   },
   "celtic:6": {
    "person_id": "pl_3cddd54cf6",
-   "name": "Charles Shaw",
+   "name": "Charlie Shaw",
    "code": "CEL–06",
    "status": "silhouette",
    "portrait": "painted",
@@ -7031,7 +7031,7 @@
   },
   "celtic:7": {
    "person_id": "pl_2f95c35e41",
-   "name": "Alexander Thomson",
+   "name": "Alec Thomson",
    "code": "CEL–07",
    "status": "silhouette",
    "portrait": "painted",
@@ -7051,23 +7051,19 @@
    "rev": "8299e29bef"
   },
   "celtic:8": {
-   "person_id": "pl_435d0c7139",
-   "name": "James Turnbull Kennaway",
+   "person_id": "pl_863dcdd3e2",
+   "name": "Charlie Tully",
    "code": "CEL–08",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": null,
-   "source": null,
-   "traits": {
-    "skin": "#D7A57E",
-    "hair": "#3B2A20",
-    "hairName": "dark",
-    "length": "short",
-    "beard": false,
-    "moustache": false,
-    "measured": false
+   "source": {
+    "file": "Charlie Tully Section: The Legends No. 145 / Celtic FC 1999-2000 (Panini)",
+    "via": "card",
+    "image": "cards/9526823b387443b73c5c16e2.jpg"
    },
+   "traits": null,
    "file": "/album/stickers/celtic/8.webp",
    "rev": "a6a9564eb2"
   },
@@ -7115,7 +7111,7 @@
   },
   "celtic:11": {
    "person_id": "pl_47590e2152",
-   "name": "Joseph Rae",
+   "name": "Joe Rae",
    "code": "CEL–11",
    "status": "silhouette",
    "portrait": "painted",
@@ -7136,7 +7132,7 @@
   },
   "celtic:12": {
    "person_id": "pl_c9f2a420b2",
-   "name": "William Miller",
+   "name": "Willie Miller",
    "code": "CEL–12",
    "status": "silhouette",
    "portrait": "painted",
@@ -7540,7 +7536,7 @@
   },
   "celtic:18": {
    "person_id": "pl_68d832eff1",
-   "name": "Robert Murdoch",
+   "name": "Bobby Murdoch",
    "code": "CEL–18",
    "status": "silhouette",
    "portrait": "painted",
@@ -7561,7 +7557,7 @@
   },
   "celtic:19": {
    "person_id": "pl_3e7be6a231",
-   "name": "James Connelly Johnstone",
+   "name": "Jimmy Johnstone",
    "code": "CEL–19",
    "status": "silhouette",
    "portrait": "painted",
@@ -7599,7 +7595,7 @@
   },
   "celtic:21": {
    "person_id": "pl_05d986469d",
-   "name": "Henry Anthony Hood",
+   "name": "Harry Hood",
    "code": "CEL–21",
    "status": "silhouette",
    "portrait": "painted",
@@ -7620,7 +7616,7 @@
   },
   "celtic:22": {
    "person_id": "pl_5ee1a86104",
-   "name": "Kenneth Mathieson Dalglish",
+   "name": "Kenny Dalglish",
    "code": "CEL–22",
    "status": "photo",
    "portrait": "card",
@@ -7637,7 +7633,7 @@
   },
   "celtic:23": {
    "person_id": "pl_0c25d009fc",
-   "name": "Peter William Latchford",
+   "name": "Peter Latchford",
    "code": "CEL–23",
    "status": "silhouette",
    "portrait": "painted",
@@ -7658,7 +7654,7 @@
   },
   "celtic:24": {
    "person_id": "pl_94d3304690",
-   "name": "Murdo Davidson MacLeod",
+   "name": "Murdo MacLeod",
    "code": "CEL–24",
    "status": "silhouette",
    "portrait": "painted",
@@ -7679,7 +7675,7 @@
   },
   "celtic:25": {
    "person_id": "pl_270a9604bf",
-   "name": "Patrick Joseph Bonner",
+   "name": "Pat Bonner",
    "code": "CEL–25",
    "status": "silhouette",
    "portrait": "painted",
@@ -7725,7 +7721,7 @@
   },
   "celtic:27": {
    "person_id": "pl_1797f048ac",
-   "name": "Gordon George Banks Marshall",
+   "name": "Gordon Marshall",
    "code": "CEL–27",
    "status": "silhouette",
    "portrait": "painted",
@@ -7847,7 +7843,7 @@
   },
   "celtic:33": {
    "person_id": "pl_f36acb36c7",
-   "name": "Fraser Gerard Forster",
+   "name": "Fraser Forster",
    "code": "CEL–33",
    "status": "photo",
    "portrait": "card",
@@ -10191,11 +10187,15 @@
    "person_id": "pl_2a440b4f17",
    "name": "Omri Altman",
    "code": "HTA–33",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q13416022",
-   "source": null,
+   "source": {
+    "file": "Omri Altman Section: owner's Football Manager 2024 face pack (FM id 42029361, Hapoel Tel Aviv)",
+    "via": "card",
+    "image": "cards/fm42029361.jpg"
+   },
    "traits": {
     "skin": "#BF8862",
     "hair": "#6B4630",
@@ -12780,11 +12780,15 @@
    "person_id": "pl_4bf4a33ff5",
    "name": "Alexandros Alexandris",
    "code": "OLY–20",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q610234",
-   "source": null,
+   "source": {
+    "file": "Alexis Alexandris Section: Olympiacos No. 228 / UEFA Champions League 2001-2002 (Panini)",
+    "via": "card",
+    "image": "cards/8f2029d0d99658f98734b813.jpg"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -12848,23 +12852,19 @@
    "rev": "4546e0c043"
   },
   "olympiacos:23": {
-   "person_id": "pl_b25f5a3533",
-   "name": "Predrag Đorđević",
+   "person_id": "pl_0d5e23ec04",
+   "name": "Giovanni",
    "code": "OLY–23",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
-   "qid": "Q448099",
-   "source": null,
-   "traits": {
-    "skin": "#D7A57E",
-    "hair": "#3B2A20",
-    "hairName": "dark",
-    "length": "short",
-    "beard": false,
-    "moustache": false,
-    "measured": false
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
+   "qid": null,
+   "source": {
+    "file": "Giovanni Silva de Oliveira Section: F.C. Barcelona No. 58 / Euro Super Clubs 1999 (Panini)",
+    "via": "card",
+    "image": "cards/e8b57cf27cad8922a0158555.jpg"
    },
+   "traits": null,
    "file": "/album/stickers/olympiacos/23.webp",
    "rev": "499d0a6a72"
   },
@@ -12897,11 +12897,15 @@
    "person_id": "pl_6e5d098fc2",
    "name": "Antonis Nikopolidis",
    "code": "OLY–25",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q221138",
-   "source": null,
+   "source": {
+    "file": "Nikopolidis Antonios Section: Olympiacos F.C. No. 192 / Superleague Ελλάδα 2009-2010 (Panini)",
+    "via": "card",
+    "image": "cards/bf9237cf4b0ec4dc8f5c7523.jpg"
+   },
    "traits": {
     "skin": "#BF8862",
     "hair": "#9A4A2A",
@@ -13390,11 +13394,15 @@
    "person_id": "pl_1526b220db",
    "name": "Ayoub El Kaabi",
    "code": "OLY–36",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q42948040",
-   "source": null,
+   "source": {
+    "file": "Ayoub El Kaabi Section: Olympiacos FC No. FR18 / Prizm FIFA 2025-2026 (Panini) + variations",
+    "via": "card",
+    "image": "cards/9c143e0413c5e91658a9969a.jpg"
+   },
    "traits": {
     "skin": "#9C6745",
     "hair": "#6B4630",
@@ -14628,11 +14636,15 @@
    "person_id": "pl_2ec8854188",
    "name": "Angelos Basinas",
    "code": "PAO–20",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q221142",
-   "source": null,
+   "source": {
+    "file": "Angelos Basinas Section: Hellas No. 42 / FIFA World Cup 2010 South Africa. Mini sticker-set (Panini)",
+    "via": "card",
+    "image": "cards/c59f2f4a824c9d802e51c260.jpg"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -15291,7 +15303,7 @@
   },
   "raja-casablanca:3": {
    "person_id": "pl_b795aa8809",
-   "name": "Mustapha Fahim (Milazzo) (en)",
+   "name": "Mustapha Fahim",
    "code": "RCA–03",
    "status": "silhouette",
    "portrait": "painted",
@@ -15417,7 +15429,7 @@
   },
   "raja-casablanca:9": {
    "person_id": "pl_e24a389437",
-   "name": "Mohamed Abdelalim (Bénini)",
+   "name": "Mohamed Abdelalim",
    "code": "RCA–09",
    "status": "silhouette",
    "portrait": "painted",
@@ -17958,11 +17970,15 @@
    "person_id": "pl_6bd522c71c",
    "name": "Khalil Azmi",
    "code": "WAC–08",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q2627231",
-   "source": null,
+   "source": {
+    "file": "Khalil Azmi Section: Marrocos No. 397 / Campeonato De Futebol Mundial 1994 (Panini)",
+    "via": "card",
+    "image": "cards/b5316f6b6104d07b1d2ea7bd.jpg"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
