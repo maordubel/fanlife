@@ -12,3 +12,4 @@ What happened: Google billed 84.59 EUR before tax for November and December (100
 - **Pictures are not a site.** A job that pushes screenshots to a branch writes a `vercel.json` with deployments off beside them (some twenty Vercel deployments a day came from LIFE's test pictures), and test evidence is kept 3 to 7 days.
 - Before a Google API is enabled, its price is read first: a "free" product can switch on a second one that bills by the unit.
 - The bill itself is seen only in the owner's console (Billing → Reports → group by SKU). The deploy account cannot read it, so a green check is not a promise of a zero bill.
+- **A stored file read by every page has one memory and one read in flight.** The shop file (400 KB with Printful's) was read 3,800 times on 23.12.2026, because eight parts of a page each asked for it, and eBay's 1,900 daily account notices each wrote a file: Supabase's free month is 5 GB of traffic. `lib/shop/store.ts → publicShop` is the pattern.
