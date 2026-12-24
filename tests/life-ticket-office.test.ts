@@ -1,8 +1,12 @@
+import {readFileSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
 import {atTicketOffice, STUB_KEEP, ticketFlag, ticketHand, ticketUse, tornAtGate} from '@/lib/life/hood/places/ticketOffice'
 import {TICKET_PRICE} from '@/lib/life/hood/story/heist'
 import {newLife} from '@/lib/life/hood/story/director'
 import {roomsOf} from '@/lib/life/hood/places/venue'
+import {cityLevel} from '@/lib/life/hood/district/level'
+import {hoodLevel} from '@/lib/life/hood/level'
+import {throughGate} from '@/lib/life/hood/places/stand'
 import {HOOD_WORDS} from '@/lib/life/hood/words'
 
 describe('the ticket office sells this week’s match', () => {
@@ -26,6 +30,13 @@ describe('the ticket office sells this week’s match', () => {
     expect(tornAtGate(inn)).toBeNull()
     const next = atTicketOffice({...inn, week: inn.week + 1}, 'window').state
     expect(ticketHand(next)!.look).toBe('ticket'); expect(tornAtGate(next)!.keeps.filter(k => k === STUB_KEEP)).toHaveLength(1)
+  })
+  it('the gate tears it in the gate, and no street, shop or window of either real city does', () => {
+    for (const id of ['hapoel-tel-aviv', 'panathinaikos']) {
+      const h = cityLevel(hoodLevel({id, skin: {}, cast: {}, given: {}, nights: {}, things: null, born: 1980} as never, 1), JSON.parse(readFileSync(`public/life/city/${id}.json`, 'utf8')), 1).hood!, st = h.stand!
+      expect(throughGate(st, 0, st.wallZ - 1), id).toBe(true); expect(throughGate(st, 0, st.wallZ + 1), id).toBe(false)
+      for (const v of Object.values(h.venues ?? {})) if (v) for (const z of [v.frontZ - v.dir, v.frontZ + v.dir]) expect(throughGate(st, v.door.x, z), id).toBe(false)
+    }
   })
   it('every answer has its words', () => {
     for (const k of ['bought', 'have', 'broke', 'price', 'seat', 'none', 'queue', 'gate', 'gate.sub']) expect(HOOD_WORDS[`hood.ticket.${k}`]).toBeTruthy()

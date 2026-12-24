@@ -127,7 +127,7 @@ import {direct, moodOf, musicMoment, musicPlace, type MusicPlace} from '@/lib/li
 import {setSfxSink} from '@/lib/life/hood/sfx'
 import {townOfClub} from '@/lib/life/hood/bills'
 import {streetLine, type StreetWho} from '@/lib/life/hood/streetTalk'
-import {atBarrier, inStand, inTunnel, onWalkway, pitchCentre, rowY, rowZ, walkwaySpot} from '@/lib/life/hood/places/stand'
+import {atBarrier, inStand, inTunnel, onWalkway, pitchCentre, rowY, rowZ, throughGate, walkwaySpot} from '@/lib/life/hood/places/stand'
 import {terraceFlags, type Terrace} from '@/lib/life/hood/terrace'
 import {concourseOf, metFlag} from '@/lib/life/hood/concourse'
 import {awayNight, endNameKey, nightGround, routeCallback, routeFlags, routeFor, routeOfMission, standAtGate, standRoute, turnBack, type Stand, type StandRoute} from '@/lib/life/hood/standRoute'
@@ -2541,7 +2541,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       if (sights.length && fno % 10 === 5 && scr === 'playing' && !filmRef.current) { const sg = sightAt(sights, sim.x, sim.z, sightSeen.current); if (sg) { sightSeen.current.add(sg.id); window.clearTimeout(timers.current.voice); setVoice({id: ++bannerId.current, text: w(sg.key)}); timers.current.voice = window.setTimeout(() => setVoice(null), OPEN.voiceMs) } }
       const snd = soundOn.current ? soundRef.current : null
       // through the gate on a matchday: the stub torn, the bar's clack, and the ground opens up (matchday audit 18.12.2026: the turnstile was a box; a ticket is torn whether or not anybody hears it)
-      if (fno % 20 === 0) { const inside = !!level.hood?.stand && sim.z < level.hood.stand.wallZ
+      if (fno % 20 === 0) { const inside = !!level.hood?.stand && throughGate(level.hood.stand, sim.x, sim.z)
         if (inside && !gateWas.current && playRef.current.state.day === 6 && scr === 'playing') {
           // (the gate's own beat has torn one already: the bar turns, and nothing is torn twice)
           const st = playRef.current.state, cut = [...gateRef.current].some(id => st.open?.id === id); if (!(cut && gateTears(st.open!.id)) && !st.flags[tornFlag(st.week)]) cue('ticket-tear'); window.setTimeout(() => cue('turnstile'), cut ? 0 : 380)
@@ -2557,7 +2557,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         { const air = arenaRef.current?.air ?? null; snd?.loop('act', air?.name ?? null, air?.level ?? 0); if (air) { snd?.loop('street', sc.street.name, 0.02); snd?.loop('ground', null, 0); snd?.loop('stand', null, 0) } }
         // the stand's own sound under the crowd (standRoute.ts): the long side claps, the end has its voice
         { const rr = routeRef.current?.locked ? standRoute(club.id, standMode.current) : null; snd?.loop('route', rr && rk === 'stand' ? rr.bed : null, rr && rk === 'stand' ? 0.24 : 0) }
-        if (crowdRose(crowdWas, sc.ground?.level ?? 0) && !(level.hood?.stand && sim.z < level.hood.stand.wallZ)) caption('crowd'); crowdWas = sc.ground?.level ?? 0
+        if (crowdRose(crowdWas, sc.ground?.level ?? 0) && !(level.hood?.stand && throughGate(level.hood.stand, sim.x, sim.z))) caption('crowd'); crowdWas = sc.ground?.level ?? 0
         // the city's own air under the street (the sea, the river) and, now and then, a call across it (a horn, a tram, bells)
         let toSea: number | null = null
         if (coastPts.length) { toSea = Infinity; for (let i = 0; i < coastPts.length; i += 2) { const c = coastPts[i]!; const dd = Math.hypot(c.x - sim.x, c.z - sim.z); if (dd < toSea) toSea = dd } }
