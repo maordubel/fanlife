@@ -134,7 +134,8 @@ describe('the 24 playable mission cards', () => {
     // Dad's pace is played whole, on his hand: acts3d/hand.ts through IN_FULL_AT)
     const named = new Set(CARDS.flatMap(c => Object.values(c.acts ?? {})))
     for (const id of ['radio-dial', 'first-touch', 'terrace-echo', 'kit-detective', 'sticker-triangle', 'tile-flick', 'ticket-desk', 'lost-scarf', 'who-was-there', 'one-exposure', 'penalty-wall', 'programme-hunt', 'four-sightlines', 'late-shift', 'banner-crew', 'phone-call', 'chalk-goal', 'cup-table', 'dust-trials', 'platform-run', 'concourse-walk', 'crate-shift', 'touchline-mic', 'cuff-roll', 'keepsake-give', 'encore-beat']) expect(named.has(id as never), id).toBe(true)
-    expect(actVariant(null, 'kit-detective')).toBeUndefined()
+    expect(actVariant(null, 'kit-detective')).toBe('match')
+    expect(actVariant(null, 'radio-dial')).toBeUndefined()
     // the paths' and the chapters' acts the cards open are registered by their owners, once
     for (const id of [...PATH_ACTS, 'banner-crew', 'penalty-wall']) expect(extraDef(id), id).not.toBeNull()
   })

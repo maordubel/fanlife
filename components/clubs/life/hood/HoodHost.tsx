@@ -103,7 +103,7 @@ import {loadStep} from '@/lib/life/hood/matchday'
 import {mapStep, savedLayout} from '@/lib/life/hood/story/pace'
 import {afterLeaving, onTheRadio, chapterEnd, liveFlag, liveKeep, liveKept, due as liveDue, liveCue, liveLine, minuteAt, timeline, MATCH_SECONDS, BIG_MATCH_SECONDS, type LiveEv, type Timeline, type Way as LiveWay} from '@/lib/life/hood/liveMatch'
 import {chapter as chapterOf, MATCHDAY, missionById, stageOf as stageOfAge, storyWord} from '@/lib/life/hood/story'
-import {holdAfter, withoutDrop, walkTo, startAt as lifeAt, applyEffect, beatsAfter, carried, closeTalk, complicationTalk, finishStory, focusOf, giversOf, keepOff, newPlay, openingBeat, planKey, planWay, stepDone, storyLevel, storyTalk, syncOffers, wantsClose, wantsComplication, type Beat, type StoryPlay} from '@/lib/life/hood/story/play'
+import {holdAfter, withoutDrop, walkTo, startAt as lifeAt, applyEffect, beatsAfter, carried, closeTalk, complicationTalk, finishStory, owesTurn, focusOf, giversOf, keepOff, newPlay, openingBeat, planKey, planWay, stepDone, storyLevel, storyTalk, syncOffers, wantsClose, wantsComplication, type Beat, type StoryPlay} from '@/lib/life/hood/story/play'
 import {castFace, loadFlow, pick, PLATE_HINT, urlOf, type FlowManifest} from '@/lib/life/hood/flowRef'
 import {CLUB_TOWN, TOWN_PEOPLE} from '@/lib/life/flowArtSpec'
 import type {ArchiveRef} from '@/lib/life/universal/types'
@@ -1384,6 +1384,9 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     const run = runRef.current!
     // what he is being asked, and what he said yes to, are part of the mission: its end waits for them
     if (pendingDone.current && playRef.current.plan && !callRef.current && !actOpen.current) {
+      // a turn about the game he has just played comes before the end, even when the last step was done first (story/play.ts → owesTurn)
+      const owed = owesTurn(playRef.current), owedTalk = owed ? complicationTalk(owed, playRef.current.state) : null
+      if (owedTalk) { setPlay({...playRef.current, asked: true}); openScript(owedTalk); return }
       pendingDone.current = false
       // a glass still up when the mission ends (a walk that arrives with its last step): it ends as it stands, never unanswered
       if (pgRef.current) { const g = pgRef.current; pgApply.current({g, ev: [{k: 'end', result: glassLeave(g)}]}) }
@@ -2372,7 +2375,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         if (fno % 10 === 5 && scr === 'playing' && !filmRef.current && !actOpen.current && !cineRef.current) {
           const cl = callRef.current, st = playRef.current.state
           if (cl && !cl.asked && sim.t >= cl.at) { const who = cl.mission ? missionById(cl.mission)?.giver ?? 'mate' : 'mate', p = stage?.personAt(who) ?? null, here = !!p && Math.hypot(p.x - sim.x, p.z - sim.z) < 7
-            const script = callScript({act: cl.act, who, state: st, here, lead: !cl.mission})
+            const script = callScript({act: cl.act, who, state: st, here, lead: !cl.mission, mission: cl.mission})
             if (cl.mission && !asksHim(st, who)) { callRef.current = null; setPlay({...playRef.current, state: applyEffects(st, callEffects({mission: cl.mission, act: cl.act, who, yes: false, state: st})).state}) } else callRef.current = {...cl, asked: true}
             openScript(script) }
         }

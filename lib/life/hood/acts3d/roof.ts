@@ -47,7 +47,7 @@ export function roofStart(o: {act: RoofS['act']; seed: number; level: number}): 
   return {act: o.act, kind: 'roof', t: 0, done: false, lv: o.level, limit: ROOF.limitS, assist: false, fx: [], seed: o.seed, phase: 'climb', pt: 0,
     y: -ROOF.tall, toY: -ROOF.tall, hand: 0, slips: 0, gusts: [2.6 + r() * 0.5, 6.4 + r() * 0.8, 10.6 + r(), 15 + r(), 20 + r(), 26 + r()],
     u: 0, v: 0.35, want: 0, speed: 0, held: false, from: null, air: 0, airFrom: 0, stumble: 0,
-    things: [{k: 'tank', u: 0.95 * a, v: 6.6, hu: 0.72, hv: 0.6}, {k: 'vent', u: -1.1 * a, v: 10, hu: 0.42, hv: 0.42}, {k: 'tank', u: 0.95 * b, v: 19.4, hu: 0.72, hv: 0.6}, {k: 'vent', u: -0.9 * b, v: 35.4, hu: 0.42, hv: 0.42}],
+    things: [{k: 'tank', u: 0.8 * a, v: 6.6, hu: 0.72, hv: 0.6}, {k: 'vent', u: -1.1 * a, v: 10, hu: 0.42, hv: 0.42}, {k: 'tank', u: 0.8 * b, v: 19.4, hu: 0.72, hv: 0.6}, {k: 'vent', u: -0.9 * b, v: 35.4, hu: 0.42, hv: 0.42}],
     strikes, hung: 0, hangV: 0, big: {u: 0, v: ROOF.bigV, at: 'waits'}, deal: null, dealAt: -9, stood: null,
     spot: {x: 0.5, y: 0.45}, thumb: null, clear: 0, got: 0, run: 0, tired: 0, drop: 0, swap: 0, swapped: false, news: null, hole: false, out: null, auto: 0, bark: null, call: null}
 }
@@ -91,7 +91,7 @@ export function reachUp(s: RoofS, side: -1 | 1): ActCue[] {
   if (s.phase !== 'climb' || s.stumble > 0) return []
   if (gustAt(s) >= 1) { s.toY = Math.max(-ROOF.tall, s.toY - ROOF.slip); s.slips++; s.stumble = 0.6; s.hand = 0; call(s, 'roof.slip'); burst(s, 'dust', {u: 0, y: s.y + 1, v: 0}, 6); return ['bounce'] }
   if (s.hand && side !== s.hand) return ['tick']
-  s.hand = side === 1 ? -1 : 1; s.toY = Math.min(0, s.toY + ROOF.rung); return ['step']
+  s.hand = side === 1 ? -1 : 1; s.toY = s.toY + ROOF.rung > -0.01 ? 0 : s.toY + ROOF.rung; return ['step']
 }
 /** letting go: over the edge, or just a jump. Before the big one it only stops him: what he does there is his to say */
 export function leap(s: RoofS): ActCue[] {
@@ -107,6 +107,8 @@ function runStep(s: RoofS, dt: number): ActCue[] {
   // hold is a run, let go and he comes to a stop on the wet; in the air nothing changes
   if (s.air <= 0) s.speed = s.stumble > 0 ? Math.max(0, s.speed - 14 * dt) : s.held ? Math.min(ROOF.max, s.speed + ROOF.acc * dt) : Math.max(0, s.speed - ROOF.brake * dt)
   s.u += (clamp(s.want, -ROOF.half + 0.15, ROOF.half - 0.15) - s.u) * Math.min(1, dt * (s.air > 0 ? 5 : 7)); s.v += s.speed * dt
+  // a tank is taller than a jump: he comes down in front of it. A vent he clears
+  if (s.air > 0) for (const o of s.things) if (o.k === 'tank' && Math.abs(o.v - s.v) < o.hv + 0.22 && Math.abs(o.u - s.u) < o.hu + 0.2 && s.v < o.v) { s.v = o.v - o.hv - 0.24; s.speed = 0; s.air = Math.min(s.air, dt); if (s.stumble <= 0) { s.stumble = 0.5; call(s, 'trip'); ev.push('bounce') } }
   if (s.air > 0) { s.air -= dt; if (s.air <= 0) { s.air = 0; if (roofAt(s.v) === null) { const next = ROOF.roofs.find(r => r.v0 > s.v); if (next && next.v0 - s.v <= ROOF.grab) { s.v = next.v0 + 0.1; s.stumble = 0.35; call(s, 'roof.just', true); ev.push('bounce') } else if (next) return ev.concat(slipOff(s, next.v0)) } else { ev.push('step'); burst(s, 'dust', {u: s.u, y: 0.05, v: s.v}, 7) } } }
   else {
     const i = ROOF.roofs.findIndex((r, n) => was <= r.v1 && n < 2 && s.v > r.v1)
@@ -117,8 +119,8 @@ function runStep(s: RoofS, dt: number): ActCue[] {
   }
   s.v = Math.max(0.2, s.v)
   ev.push(...bigStep(s, dt))
-  // between two flashes, from the last roof: the ground, and a hole in its fence (the next chapter goes through it)
-  if (!s.hole && s.air <= 0 && s.v > ROOF.roofs[2].v0 && !s.strikes.some(x => x > s.t && x < s.t + 0.5) && flashAt(s) < 0.5) s.strikes = [...s.strikes.filter(x => x <= s.t), s.t + 0.12, ...s.strikes.filter(x => x > s.t + 1.4)]
+  // between two flashes (never more than three peaks of light in one second), from the last roof: the ground, and a hole in its fence (the next chapter goes through it)
+  if (!s.hole && s.air <= 0 && s.v > ROOF.roofs[2].v0 && !s.strikes.some(x => x > s.t - 1 && x < s.t + 0.5)) s.strikes = [...s.strikes.filter(x => x <= s.t), s.t + 0.12, ...s.strikes.filter(x => x > s.t + 1.4)]
   if (!s.hole && s.v > ROOF.roofs[2].v0 && flashAt(s) > 0.55) { s.hole = true; say(s, 'hole', 'hero') }
   if (s.v >= ROOF.stand && s.air <= 0) { s.v = ROOF.stand; s.speed = 0; s.held = false; s.from = null; s.phase = 'line'; s.pt = 0; s.want = 0; say(s, 'neighbour', 'neighbour'); ev.push('reveal') }
   return ev
@@ -204,8 +206,8 @@ export function roofInput(s: RoofS, i: {k: 'down' | 'move' | 'up'; p: {x: number
 export function roofTap(s: RoofS): ActCue[] {
   if (s.done || s.phase === 'end') return []
   s.assist = true
-  // the one way that needs only this button: he has heard him out, and owes
-  if (atToll(s)) return s.stood !== null && s.t - s.stood > 2.2 ? settle(s, 'owe') : ['step']
+  // a player with this one button only must get through too: long after he has heard him out, pressing again is owing
+  if (atToll(s)) return s.stood !== null && s.t - s.stood > 5 ? settle(s, 'owe') : ['step']
   if (s.phase === 'climb') return gustAt(s) > 0.3 ? [] : reachUp(s, s.hand || 1)
   if (s.phase === 'line') { if (canSwap(s)) return giveIt(s); s.auto = 1.6; return ['tick'] }
   return ['step']
