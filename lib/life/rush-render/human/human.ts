@@ -187,6 +187,9 @@ function styleOf(h: Human): IdleStyle {
 }
 
 export const humanOf = (fig: THREE.Object3D | null | undefined): Human | null => (fig?.userData as {human?: Human} | undefined)?.human ?? null
+/** is a person's body drawn for him right now, his own or the far one? (whoever has neither is played by the instanced crowd: drawn
+ *  both ways, a wooden doll stood round every man at the gate, 23.12.2026) */
+export const isDrawn = (fig: THREE.Object3D): boolean => { const h = humanOf(fig); return !!h && ((h.skinned && !!h.model) || !!h.farOn) }
 /** is this figure drawn as a skinned person right now (and not the cheap stand-in)? */
 export const isSkinned = (fig: THREE.Object3D | null | undefined): boolean => { const h = humanOf(fig); return !!h && !!h.model && h.skinned }
 /** a point on a person, in the world: where a hand, a scarf or a camera should go. Null when he is not a skinned human. */
@@ -223,16 +226,18 @@ export function humanGrip(fig: THREE.Object3D | null | undefined, side: 'l' | 'r
  */
 export const MERGED_FROM = 13
 /** on a phone a person waiting for his skinned body wears the far body from here, metres: the jointed stand-in is a wooden
- *  doll, and between 23 and 25 m Dad himself was one (seen 23.12.2026) */
-export const DOLL_TO = 12
+ *  doll, and it stood four steps from him at the gate on a matchday, where there are more people than bodies (23.12.2026) */
+export const DOLL_TO = 2
+/** where the order of dressing changes for a person of the story, metres (`bodyOrder`) */
+export const NAMED_AFTER = 12
 /** on a phone somebody of the story (Dad waiting down the street) wears his own body, in his own clothes, this many metres
  *  further off than a passer-by does: from 43 m, on his light body past LOD_BODY */
 export const NAMED_FURTHER = 20
 /** how far outside the picture somebody is before he gives his body up to those inside it, metres */
 export const UNSEEN_BY = 4
 /** who is dressed first when there are more people than bodies: the player and the spoken-to (below zero), then the nearest. A
- *  person of the story further than DOLL_TO comes just after those nearer than that (they would be dolls) and before the rest */
-export const bodyOrder = (dist: number, named: boolean) => !named || dist < 0 || dist >= 1e8 ? dist : dist > DOLL_TO + 2 ? DOLL_TO + dist / 1e3 : Math.max(0, dist - 2)
+ *  person of the story further than NAMED_AFTER comes just after those nearer than that and before the rest */
+export const bodyOrder = (dist: number, named: boolean) => !named || dist < 0 || dist >= 1e8 ? dist : dist > NAMED_AFTER + 2 ? NAMED_AFTER + dist / 1e3 : Math.max(0, dist - 2)
 /** past this many metres a phone draws a skinned person's light body (his asset's LOD1 on his own bones, ~4k triangles
  *  where the full body is ~25-30k); the near ones, whoever he talks to and the player keep the full body */
 export const LOD_BODY = 12
@@ -796,8 +801,8 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
         // a held prop hangs off the root, so a stand-in or far-tier body must not keep the skinned body's phone floating beside it
         if (h.prop && !on) h.prop.visible = false
         const wasFar = h.farOn; h.farOn = false
-        // the far body: not the player, not who is spoken to, not somebody sitting; packed into the troupe's one draw
-        if (!(on && h.model) && h.dist < 1e8 && h.dist >= 0 && (h.o.rank ?? 2) > 0 && !h.root.userData.onPave && !lensHidden(h.root) && (h.root.getWorldPosition(v1), v1.distanceTo(eye) > (x.lite ? DOLL_TO + (wasFar ? -1 : 0) : farFrom))) {
+        // the far body: not the player, not who is spoken to once his own body is here, not somebody sitting; packed into the troupe's one draw
+        if (!(on && h.model) && h.dist < 1e8 && (h.dist >= 0 || !h.model) && (h.o.rank ?? 2) > 0 && !h.root.userData.onPave && !lensHidden(h.root) && (h.root.getWorldPosition(v1), v1.distanceTo(eye) > (x.lite ? DOLL_TO + (wasFar ? -1 : 0) : farFrom))) {
           h.root.getWorldQuaternion(fq); fe.setFromQuaternion(fq, 'YXZ')
           if (farPool.put(h, v1.x, v1.y, v1.z, fe.y, h.o.height, topOf(h), h.o)) {
             h.farOn = true

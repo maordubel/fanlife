@@ -58,7 +58,7 @@ def decal(M, c, r, up, w, h, cell, f, col=(1, 1, 1)):
     x, y, a, b = cell; q = [c - r * w / 2 - up * h / 2, c + r * w / 2 - up * h / 2, c + r * w / 2 + up * h / 2, c - r * w / 2 + up * h / 2]; M.quad(*q, 'cut', col, f, uv=[(x, y), (x + a, y), (x + a, y + b), (x, y + b)])
 
 
-DEC = {'wall': [(.5, .5, .25, .5), (.75, .5, .25, .5)], '7': (.5, .25, .125, .25), '5': (.625, .25, .125, .25), 'manhole': (.75, .25, .25, .25), 'sticker': [(.5 + i * .125, 0, .125, .1875) for i in range(4)]}
+DEC = {'wall': [(.5, .5, .25, .5), (.75, .5, .25, .5)], '7': (.5, .25, .125, .25), '5': (.625, .25, .125, .25), 'manhole': (.75, .25, .25, .25), **{n: (i % 4 * .125, .75 - i // 4 * .25, .125, .25) for i, n in enumerate(('1', '2', '4', '8', '10', '11', '13'))}, 'sticker': [(.5 + i * .125, 0, .125, .1875) for i in range(4)]}
 
 
 def rail(M, a, b, tint):
@@ -110,7 +110,7 @@ def door(M, c, r, o, w, h, tint, sign=None, open_=False):
 
 def build(M, G, tint, zone=None, rng=np.random.default_rng(77), pave=True, skip=lambda x, z: False, gates=True):
     l = G.l; P = l.pt; st = sorted(stations(l)); up = v3((0, 1, 0)); zone = zone or (lambda s: 'under')
-    want = {k: v3((*v,)) for k, v in U['gates'].items()}
+    want = {k: v3((*v,)) for k, v in U['gates'].items()}; signs = {k: min(range(len(st)), key=lambda j: np.hypot(*(P((st[j] + (st[j + 1] if j + 1 < len(st) else st[0] + l.L)) / 2, 0, 0)[[0, 2]] - np.array(v)))) for k, v in U.get('signs', {}).items()} if gates else {}   # the other gates: a plate and a clear way, each on the bay nearest its place
     for i, s in enumerate(st):
         s1 = st[(i + 1) % len(st)] + (l.L if i == len(st) - 1 else 0); z = zone(s); M.layer = f'{z}.con'; base, o, u, D, mid, wide = pier(M, l, s, tint)
         near = min((np.hypot(base[0] + o[0] * D - v[0], base[2] + o[2] * D - v[1]) for v in want.values()), default=99)
@@ -133,6 +133,7 @@ def build(M, G, tint, zone=None, rng=np.random.default_rng(77), pave=True, skip=
         c = P((s + s1) / 2, wall_d(l.at((s + s1) / 2)[4]), 0); x, zz, nx, nz, D, F = l.at((s + s1) / 2); o = v3((nx, 0, nz)); r = v3((-nz, 0, nx)); g = next((k for k, v in want.items() if np.hypot(c[0] - v[0], c[2] - v[1]) < U['every'] * .55), None) if gates else None
         M.box(P(s, w0 + .16, soffit(w0) / 2), (.16, soffit(w0) / 2, .55), (v3((l.at(s)[2], 0, l.at(s)[3])), up, v3((-l.at(s)[3], 0, l.at(s)[2]))), 'wall', tint(OLD), skip=(1, 2, 3))
         q = v3((l.at(s)[2], 0, l.at(s)[3])); M.layer = f'{z}.cut'; decal(M, P(s, w0 + .335, 1.62), norm(np.cross(up, q)), up, 1.08, 2.5, DEC['wall'][i % 2], q, (.85, .82, .78)); M.layer = f'{z}.con'
+        g = g or next((k for k, j in signs.items() if j == i), None)
         if not skip(c[0], c[2]) and (g or i % 9 != 5): door(M, c, r, o, 3.7, 2.95, tint, g)                         # a door in nearly every bay
         # the queue: rails out from the wall to the piers, a line of them along the pavement
         w = wall_d(D); near = min((np.hypot(c[0] - v[0], c[2] - v[1]) for v in want.values()), default=99); D_ = l.at(s)[4]; nr = v3((-l.at(s)[3], 0, l.at(s)[2])); clear = lambda q: not any(np.hypot(q[0] - v[0], q[2] - v[1]) < 2.6 + 9 * (k_ == 'x') for k_, v in want.items())

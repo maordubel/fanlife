@@ -593,9 +593,9 @@
   },
   {
    "file": "flat-gr-lod0-light.webp",
-   "bytes": 129622,
+   "bytes": 67368,
    "px": 1024,
-   "sha1": "e6e78031f607d792"
+   "sha1": "a85a9589b7aee0b9"
   },
   {
    "file": "flat-gr-lod1.glb",
@@ -604,9 +604,9 @@
   },
   {
    "file": "flat-gr-lod1-light.webp",
-   "bytes": 45384,
+   "bytes": 18790,
    "px": 512,
-   "sha1": "56cae8d04b2dabf6"
+   "sha1": "a261fc67a1ac94d9"
   },
   {
    "file": "flat-il-lod0.glb",
@@ -615,9 +615,9 @@
   },
   {
    "file": "flat-il-lod0-light.webp",
-   "bytes": 124070,
+   "bytes": 63554,
    "px": 1024,
-   "sha1": "4d7dc82e055ec74c"
+   "sha1": "cede18dc67e9735d"
   },
   {
    "file": "flat-il-lod1.glb",
@@ -626,9 +626,9 @@
   },
   {
    "file": "flat-il-lod1-light.webp",
-   "bytes": 46376,
+   "bytes": 19646,
    "px": 512,
-   "sha1": "1998a73319a6b273"
+   "sha1": "d92464c52cda0148"
   },
   {
    "file": "shop-lod0.glb",
@@ -637,15 +637,15 @@
   },
   {
    "file": "shop-lod0-light.webp",
-   "bytes": 179314,
+   "bytes": 81738,
    "px": 1024,
-   "sha1": "8c4c32908217fa47"
+   "sha1": "512ed276b7243e72"
   },
   {
    "file": "shop-lod0-shell-light.webp",
-   "bytes": 44622,
+   "bytes": 21892,
    "px": 1024,
-   "sha1": "78c9906dbd0abfe1"
+   "sha1": "2bed7ecac9742b67"
   },
   {
    "file": "shop-lod1.glb",
@@ -654,37 +654,37 @@
   },
   {
    "file": "shop-lod1-light.webp",
-   "bytes": 74006,
+   "bytes": 38450,
    "px": 512,
-   "sha1": "68af47b10954d994"
+   "sha1": "9e14ae6ae72d0df8"
   },
   {
    "file": "shop-lod1-shell-light.webp",
-   "bytes": 13166,
+   "bytes": 6770,
    "px": 512,
-   "sha1": "49962670ac7ae894"
+   "sha1": "c9175ade8246aa0b"
   },
   {
    "file": "tunnel-lod0.glb",
-   "bytes": 90104,
-   "sha1": "6e7481c847273cd5"
+   "bytes": 90100,
+   "sha1": "cb6fd77ebd708e0c"
   },
   {
    "file": "tunnel-lod0-light.webp",
-   "bytes": 60198,
+   "bytes": 31846,
    "px": 1024,
-   "sha1": "93e9282ba04e011f"
+   "sha1": "ad79ead4ab554c50"
   },
   {
    "file": "tunnel-lod1.glb",
-   "bytes": 31228,
-   "sha1": "a9a35e3605ec8877"
+   "bytes": 31232,
+   "sha1": "376f0207c7b49e77"
   },
   {
    "file": "tunnel-lod1-light.webp",
-   "bytes": 22826,
+   "bytes": 9932,
    "px": 512,
-   "sha1": "6effb0fde109444f"
+   "sha1": "080ab3c85cca4d4b"
   }
  ]
 }

@@ -1,4 +1,6 @@
 import * as THREE from 'three'
+import {roomEnv} from './surfaces'
+import {wallArt} from './wallArt'
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 
@@ -33,7 +35,37 @@ export const HOME_SET_GROUPS = ['shell', 'furniture', 'dressing'] as const
 /** groups a set may also carry (baked from the next bake on) */
 const OPTIONAL_GROUPS = ['floor']
 
-export type ShopSet = {group: THREE.Group; dispose(): void; tris: number}
+export type ShopSet = {group: THREE.Group; dispose(): void; tris: number; /** the world height of the set's floor (the shell's cement tiles are laid on it) */ floorY: {value: number}}
+/** the two maps an unlit baked surface reads. They were asked for at 512 on a phone, with a normal and a roughness map
+ *  nothing used: walls and furniture a metre from the lens were a blur (phone frames, 23.12.2026). Now the phone gets
+ *  these two at 1024 and does not fetch the others. */
+const DRAWN_MAPS = ['albedo', 'light'] as const
+
+/** a shell's near detail: the plaster's own grain over the walls, square cement tiles underfoot, in world metres */
+type ShellDetail = {plaster: THREE.Texture; tiles: THREE.Texture}
+const WALL_TILE = 1.7, CEMENT = 1
+/** sixteen cement tiles of 25 cm with a small grey diamond where four corners meet (home_set.py `cement_tiles`) */
+function cementTiles(): THREE.CanvasTexture {
+  const N = 512, c = document.createElement('canvas'); c.width = c.height = N; const g = c.getContext('2d')!, q = N / 4
+  let sd = 7; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647
+  for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) { const v = 196 + Math.floor(r() * 16); g.fillStyle = `rgb(${v},${v - 3},${v - 11})`; g.fillRect(i * q, j * q, q, q) }
+  for (let i = 0; i < 2600; i++) { const v = r() < 0.5 ? 90 : 245; g.fillStyle = `rgba(${v},${v - 4},${v - 10},${0.05 + r() * 0.09})`; g.fillRect(r() * N, r() * N, 1 + r() * 3, 1 + r() * 3) }
+  g.fillStyle = '#7f8081'; for (let j = 0; j <= 4; j++) for (let i = 0; i <= 4; i++) { const x = i * q, y = j * q, d = 21; g.beginPath(); g.moveTo(x, y - d); g.lineTo(x + d, y); g.lineTo(x, y + d); g.lineTo(x - d, y); g.closePath(); g.fill() }
+  g.fillStyle = 'rgba(70,66,60,.55)'; for (let i = 0; i <= 4; i++) { g.fillRect(i * q - 1, 0, 2, N); g.fillRect(0, i * q - 1, N, 2) }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t
+}
+function detailShell(m: THREE.MeshBasicMaterial, d: ShellDetail, floorY: {value: number}) {
+  m.onBeforeCompile = sh => {
+    sh.uniforms.uPlaster = {value: d.plaster}; sh.uniforms.uTiles = {value: d.tiles}; sh.uniforms.uFloorY = floorY
+    sh.vertexShader = 'varying vec3 vShellP;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvShellP = (modelMatrix * vec4(position, 1.0)).xyz;')
+    // which way a face looks comes from its own plane (the file carries no normals: nothing here is lit)
+    sh.fragmentShader = 'varying vec3 vShellP;\nuniform sampler2D uPlaster;\nuniform sampler2D uTiles;\nuniform float uFloorY;\n' + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+{ vec3 fn = abs(normalize(cross(dFdx(vShellP), dFdy(vShellP))));
+  if (fn.y > 0.7) { if (abs(vShellP.y - uFloorY) < 0.04) diffuseColor.rgb = texture2D(uTiles, vShellP.xz * ${(1 / CEMENT).toFixed(3)}).rgb; }
+  else { vec3 g = texture2D(uPlaster, (fn.x > fn.z ? vShellP.zy : vShellP.xy) * ${(1 / WALL_TILE).toFixed(4)}).rgb; /* a painted wall at home: a third of the plaster's own marks, or it reads as raw concrete */ diffuseColor.rgb *= mix(vec3(1.0), clamp(g / vec3(0.871, 0.815, 0.687), 0.55, 1.15), 0.34); } }`)
+  }
+  m.customProgramCacheKey = () => 'set-shell-detail'
+}
 
 let LOADER: GLTFLoader | null = null
 const tl = new THREE.TextureLoader()
@@ -43,34 +75,63 @@ const tex = (url: string, srgb: boolean) => new Promise<THREE.Texture | null>(re
 
 /** `lit`: how bright the baked light reads (1: the median surface shows its own colour at ~0.8) */
 export const loadShopSet = (lite: boolean, lit = 1) => loadBakedSet('shop-fanlife', SHOP_SET_GROUPS, lite, lit)
-export async function loadHomeSet(lite: boolean, lit = 0.85): Promise<ShopSet | null> {
+export async function loadHomeSet(lite: boolean, lit = 0.74): Promise<ShopSet | null> {
   // the flat's terrazzo (ambientCG Terrazzo005, the rooms kit's CC0 set: 1.6 m a tile) over the baked floor
-  const [color, normal] = await Promise.all([tex(`${SHOP_SET_ROOT}terrazzo-il-color-${lite ? 512 : 1024}.webp`, true), lite ? Promise.resolve(null) : tex(`${SHOP_SET_ROOT}terrazzo-il-normal-1024.webp`, false)])
+  const [color, plaster, normal] = await Promise.all([tex(`${SHOP_SET_ROOT}terrazzo-il-color-1024.webp`, true), tex('/life/town/tex/scn/plaster/basecolor-512.webp', true), lite ? Promise.resolve(null) : tex(`${SHOP_SET_ROOT}terrazzo-il-normal-1024.webp`, false)])
   for (const t of [color, normal]) if (t) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.channel = 1 }
   const floor = color ? {color, normal: normal ?? undefined, metres: 1.6} : null
-  const k = await loadBakedSet('home-flat', HOME_SET_GROUPS, lite, lit, floor)
-  if (!k) { color?.dispose(); normal?.dispose() }
+  if (plaster) plaster.wrapS = plaster.wrapT = THREE.RepeatWrapping
+  const k = await loadBakedSet('home-flat', HOME_SET_GROUPS, lite, lit, floor, plaster ? {plaster, tiles: cementTiles()} : null)
+  if (!k) { color?.dispose(); normal?.dispose(); plaster?.dispose() }
   return k
+}
+
+/** a printed picture on cream paper: a cut-out photograph has no paper of its own, and the bake printed it black */
+function print(url: string, w: number, h: number): THREE.CanvasTexture {
+  const c = document.createElement('canvas'); c.width = Math.round(512 * w / h); c.height = 512
+  const g = c.getContext('2d')!, t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4
+  g.fillStyle = '#e9e2d3'; g.fillRect(0, 0, c.width, c.height)
+  const im = new Image(); im.onload = () => { const k = Math.min(c.width * 0.86 / im.width, c.height * 0.9 / im.height); g.drawImage(im, (c.width - im.width * k) / 2, (c.height - im.height * k) / 2, im.width * k, im.height * k); t.needsUpdate = true }
+  im.src = url
+  return t
+}
+/** what the flat's bake got wrong, put right over it (scripts/life/blender/rooms/home_set.py has the same places) */
+function finishHome(group: THREE.Group, owned: {dispose(): void}[]): number {
+  const hang = (name: string, map: THREE.Texture, w: number, h: number, at: [number, number, number], ry: number, rz = 0) => {
+    const g = new THREE.PlaneGeometry(w, h), m = new THREE.MeshBasicMaterial({map, color: '#d8d2c8'}), pic = new THREE.Mesh(g, m)
+    pic.name = `home-flat.${name}`; pic.position.set(...at); pic.rotation.set(0, ry, rz); group.add(pic); owned.push(map, g, m) }
+  hang('kitchen-picture', wallArt('sea', '#b3261e', '#f2ead8', 3), 0.31, 0.21, [-7.2, 2.15, 6.56], Math.PI) // k.blessing hung with its face to the wall
+  hang('wardrobe-poster', print('/brand/magazine/photos/father-son.webp', 0.44, 0.62), 0.44, 0.62, [-4.43, 1.4, -5.926], 0, -0.04)
+  // the dresser's glass was baked as a grey board over its plates: that board is taken off, the shelves stand open
+  const inside = (p: THREE.Vector3) => p.x > -7.86 && p.x < -6.54 && p.y > 0.92 && p.y < 1.71 && p.z > 6.283 && p.z < 6.304
+  const v = new THREE.Vector3()
+  for (const o of group.children) { const mesh = o as THREE.Mesh; if (mesh.name !== 'home-flat.furniture' || !mesh.geometry.index) continue
+    mesh.updateMatrix()
+    const ix = mesh.geometry.index, pos = mesh.geometry.attributes.position!, keep: number[] = []
+    for (let i = 0; i < ix.count; i += 3) { const tri = [ix.getX(i), ix.getX(i + 1), ix.getX(i + 2)]; if (!tri.every(k => inside(v.fromBufferAttribute(pos, k).applyMatrix4(mesh.matrix)))) keep.push(...tri) }
+    if (keep.length < ix.count) mesh.geometry.setIndex(keep) }
+  return 4
 }
 
 /** a baked Blender set by its file tag and its baked groups (anything else in the file is glass or a mirror) */
 /** a tiled floor laid over a set's `floor` group (its colour and relief at full sharpness, `metres` a tile) */
 export type FloorTiles = {color: THREE.Texture; normal?: THREE.Texture; metres: number}
-export async function loadBakedSet(tag: string, groups: readonly string[], lite: boolean, lit = 1, floorTiles?: FloorTiles | null): Promise<ShopSet | null> {
+export async function loadBakedSet(tag: string, groups: readonly string[], lite: boolean, lit = 1, floorTiles?: FloorTiles | null, detail?: ShellDetail | null): Promise<ShopSet | null> {
   if (typeof window === 'undefined') return null
-  const maps = groups.flatMap(g => SHOP_SET_MAPS.map(m => [g, m] as const))
+  const maps = groups.flatMap(g => DRAWN_MAPS.map(m => [g, m] as const))
   const extra = floorTiles ? OPTIONAL_GROUPS : []
   const [gltf, ...got] = await Promise.all([
     (LOADER ??= new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)).loadAsync(setFile(tag, lite)).catch(() => null),
-    ...maps.map(([g, m]) => tex(setMap(tag, g, m, lite), m === 'albedo')),
+    ...maps.map(([g, m]) => tex(setMap(tag, g, m, false), m === 'albedo')),
   ])
   if (!gltf || got.some(t => !t)) { for (const t of got) t?.dispose(); return null }
-  const opt = await Promise.all(extra.map(g => tex(setMap(tag, g, 'light', lite), false)))
+  const opt = await Promise.all(extra.map(g => tex(setMap(tag, g, 'light', false), false)))
   const byGroup: Record<string, Record<string, THREE.Texture>> = {}
   maps.forEach(([g, m], i) => { (byGroup[g] ??= {})[m] = got[i]! })
   extra.forEach((g, i) => { const t = opt[i]; if (t) byGroup[g] = {light: t} })
   const owned: {dispose(): void}[] = [...(got as THREE.Texture[]), ...opt.filter((t): t is THREE.Texture => !!t), ...(floorTiles ? [floorTiles.color, ...(floorTiles.normal ? [floorTiles.normal] : [])] : [])]
-  const group = new THREE.Group()
+  if (detail) owned.push(detail.plaster, detail.tiles)
+  const group = new THREE.Group(), floorY = {value: 0}
   let tris = 0
   const parts: THREE.Mesh[] = []
   gltf.scene.updateMatrixWorld(true)
@@ -92,8 +153,8 @@ export async function loadBakedSet(tag: string, groups: readonly string[], lite:
     }
     /* unlit: the baked light is the room's whole light (the live lamps and the street's sun would light it twice and burn
        it white, frames run 51080113938); the colour reads as the Blender render's */
-    else if (t) m = new THREE.MeshBasicMaterial({map: t.albedo, lightMap: t.light, lightMapIntensity: 2 * Math.PI * 0.8 * lit})
-    else if (name === 'mirror') m = new THREE.MeshStandardMaterial({color: '#c9ced2', roughness: 0.04, metalness: 1})
+    else if (t) { const b = new THREE.MeshBasicMaterial({map: t.albedo, lightMap: t.light, lightMapIntensity: 2 * Math.PI * 0.8 * lit}); if (detail && name === 'shell') detailShell(b, detail, floorY); m = b }
+    else if (name === 'mirror') m = new THREE.MeshStandardMaterial({color: '#c9d2d6', roughness: 0.16, metalness: 0.45, emissive: '#77838a', emissiveIntensity: 0.55, envMap: roomEnv(), envMapIntensity: 1.1}) /* with nothing to mirror a polished sheet is black */
     else m = new THREE.MeshStandardMaterial({color: '#cfe0ea', transparent: true, opacity: 0.16, roughness: 0.05, metalness: 0.1, depthWrite: false})
     m.name = `${tag}.${name}`
     owned.push(m)
@@ -104,5 +165,6 @@ export async function loadBakedSet(tag: string, groups: readonly string[], lite:
     mesh.renderOrder = name === 'glass' ? 2 : 0
     group.add(mesh)
   }
-  return {group, tris, dispose: () => { group.removeFromParent(); for (const c of [...group.children]) c.removeFromParent(); for (const o of owned) o.dispose() }}
+  if (tag === 'home-flat') { const done = finishHome(group, owned); tris += done }
+  return {group, tris, floorY, dispose: () => { group.removeFromParent(); for (const c of [...group.children]) c.removeFromParent(); for (const o of owned) o.dispose() }}
 }

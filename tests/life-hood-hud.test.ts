@@ -184,3 +184,12 @@ describe('LIFE · the HUD is built from tokens (hud.module.css, Hud.tsx)', () =>
     }
   })
 })
+
+// the owner, 23.12.2026: on a phone "Talk" could not be pressed, the glass took the tap for the stick
+describe('LIFE · every button wins over the stick', () => {
+  it('lays the stick\'s ground and the view\'s drag under every button', async () => {
+    const {readFileSync} = await import('node:fs'), src = readFileSync('components/clubs/life/hood/Hud.tsx', 'utf8')
+    const at = (q: string) => { const i = src.indexOf(q); expect(i, q).toBeGreaterThan(0); return i }
+    for (const button of ['className={ui.top}', 'className={ui.thumbs}', 'className={ui.use}', "ui.coach}"]) { expect(at('className={ui.stickZone}')).toBeLessThan(at(button)); expect(at('className={ui.lookZone}')).toBeLessThan(at(button)) }
+  })
+})

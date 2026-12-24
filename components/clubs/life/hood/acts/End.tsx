@@ -12,7 +12,7 @@ export function dot(g:G,x:number,y:number,r:number,c:string){
   g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill()
 }
 export function word(g:G,label:string,x:number,y:number,size:number,c:string,width=380){
-  g.fillStyle=c;g.font='700 '+size+'px '+HEAD;g.textAlign='center';g.fillText(label,x,y,width)
+  g.direction='ltr';g.fillStyle=c;g.font='700 '+size+'px '+HEAD;g.textAlign='center';g.fillText(label,x,y,width)
 }
 function glow(g:G,x:number,y:number,r:number,c:string){
   const light=g.createRadialGradient(x,y,0,x,y,r)

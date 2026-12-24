@@ -213,6 +213,7 @@ export function Moment({w, act, plate, title, stars, verdict, stat, className}: 
       const poster = document.createElement('canvas')
       poster.width = 1080; poster.height = 1920
       const g = poster.getContext('2d')!
+      g.direction = langDir(screenLang())
       const token = (key: string) => getComputedStyle(button).getPropertyValue(key).trim()
       const paper = token('--lg-cream'), ink = token('--lg-navy'), accent = token('--lg-accent')
       const face = token('--lg-head') || 'Impact, sans-serif'

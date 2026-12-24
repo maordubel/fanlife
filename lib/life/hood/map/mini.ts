@@ -6,6 +6,7 @@
  * (globals.css --life-map-*), never written here. Canvas 2D; drawn every few frames by the host.
  */
 import type {Level} from '@/lib/life/rush/level'
+import {isGroundLot} from '../district/groundPlot'
 import {atlas, project, type Atlas} from './atlas'
 
 type Pal = Record<'paper' | 'ink' | 'grass' | 'meadow' | 'road' | 'pave' | 'lane' | 'wall' | 'shade' | 'tile' | 'tileDark' | 'flat' | 'slate' | 'tree' | 'treeDark' | 'pitch' | 'sign' | 'cream', string>
@@ -57,7 +58,7 @@ export function drawAtlasMini(ctx: CanvasRenderingContext2D, size: number, level
       }
       if (open) { ctx.strokeStyle = pavement ? P.pave : P.road; ctx.lineWidth = Math.max(1, (s.road + (pavement ? 2 * s.walk : 0)) * k); ctx.stroke() }
     }
-    for (const q of level.hood!.city!.lots) if (vis(q.x0, q.x1, q.z0, q.z1)) {
+    for (const q of level.hood!.city!.lots) if (!isGroundLot(q) && vis(q.x0, q.x1, q.z0, q.z1)) {
       // most of the old streets are tile, some are flat: the place decides, so a roof never changes under him
       const n = Math.abs(Math.round(q.x0 * 7 + q.z0 * 13)) % 5
       rect(q, n < 2 ? P.tile : n < 4 ? P.tileDark : P.flat)

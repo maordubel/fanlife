@@ -8,6 +8,7 @@
 import {placeProp} from './props'
 import * as THREE from 'three'
 import {surfaceMaterial} from './surfaces'
+import {wallArt} from './wallArt'
 import {CUT_WALL} from './home'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
 import type {Rect} from '@/lib/life/hood/places/lens'
@@ -143,7 +144,7 @@ export function dressSchool(c: SchoolCtx): {lights: THREE.PointLight[]; /** the 
     // the team for Saturday, pinned up: eleven dots on a paper
     for (const [dx, dy] of [[0.42, 1.66], [0.32, 1.74], [0.39, 1.74], [0.45, 1.74], [0.52, 1.74], [0.34, 1.83], [0.42, 1.83], [0.5, 1.83], [0.36, 1.92], [0.42, 1.94], [0.48, 1.92]] as const) bx(iron, {x0: x + dx - 0.012, x1: x + dx + 0.012, z0: z + 0.04, z1: z + 0.043}, y + dy, y + dy + 0.024)
     const px = K.x0 + 4.6; bx('#3a2c22', {x0: px - 0.5, x1: px + 0.5, z0: z, z1: z + 0.03}, y + 1.45, y + 2.1); bx(cream, {x0: px - 0.44, x1: px + 0.44, z0: z + 0.03, z1: z + 0.036}, y + 1.51, y + 2.04)
-    for (let r = 0; r < 3; r++) for (let i = 0; i < 8 - r; i++) bx(r === 2 ? '#3b4250' : '#55504a', {x0: px - 0.36 + r * 0.045 + i * 0.09, x1: px - 0.3 + r * 0.045 + i * 0.09, z0: z + 0.036, z1: z + 0.04}, y + 1.58 + r * 0.14, y + 1.68 + r * 0.14)
+    { const cp = new THREE.Mesh(keep(new THREE.PlaneGeometry(0.82, 0.48)), keep(std('#ffffff', {map: keep(wallArt('line-up', '#5a6b7c', cream)), roughness: 0.8}))); cp.position.set(px, y + 1.775, z + 0.04); scene.add(cp); hung.push(cp) }
     const sx = K.x1 - 2.4; bx('#5e3f29', {x0: sx - 0.4, x1: sx + 0.4, z0: z, z1: z + 0.2}, y + 1.5, y + 1.54); at('#3a2c22', sx, z + 0.1, 0.13, 0.13, y + 1.54, y + 1.58)
     { const silver = keep(std('#b4b8bc', {roughness: 0.3, metalness: 0.75})), cup = (g: THREE.BufferGeometry, dy: number) => { const m = new THREE.Mesh(keep(g), silver); m.position.set(sx, y + dy, z + 0.1); scene.add(m); hung.push(m) }
       cup(new THREE.CylinderGeometry(0.014, 0.04, 0.07, 10), 1.615); cup(new THREE.CylinderGeometry(0.075, 0.025, 0.15, 12), 1.725)

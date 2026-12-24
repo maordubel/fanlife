@@ -8,6 +8,7 @@
  * no trees where green is the rival's, a police light that is never the banned family, kit and
  * pennants from the club's own skin. The skin is the same object the voxel town is painted from.
  */
+import {roomFloors} from '@/lib/life/hood/places/roomFloor'
 import {crowdUp, heldShown, holdPose, showHeld, standSeen, surgeTick, SURGE0, type Held} from './held'
 import * as THREE from 'three'
 import {STAND_CAMERA} from '@/lib/life/hood/standRoute'
@@ -28,6 +29,8 @@ import {patrolLook, stepTarget, type Sim} from '@/lib/life/rush/sim'
 import type {MissionSpec} from '@/lib/life/rush/spec'
 import {bannedColour} from './colour'
 import {dressCity} from './city'
+import {READY} from '../hood/ready'
+import {oldBloomfield} from '../hood/bloomfield/era'
 import {mountGate} from './look/gateExterior'
 import {dressStand, STAND_SEEN} from './look/stand'
 import {dressHome} from './look/home'
@@ -61,13 +64,15 @@ import {yardOpen} from '@/lib/life/hood/school'
 import {lensYaw, type LensYaw} from '@/lib/life/hood/steer'
 import {roomAt, type RoomId} from '@/lib/life/hood/places/home'
 import {armInFlat, chaseRig, flatWalls, mixRig, roomRig} from '@/lib/life/hood/places/frame'
+import {hangAt, hangOver, overBus, roofsNear, type Hang} from '../hood/cinema/drone'
+import {cumOf} from '../hood/district/bus'
 import {pitchBodies, warmUpMen} from './look/pitchBodies'
 import {pitchAt, pitchPlay} from '@/lib/life/hood/pitchPlay'
 import {hallCamera} from './look/hallBowl'
 import {HALL, hallCornerLens, hallHeight, inHall, inHallWay} from '@/lib/life/hood/places/hall'
 import {dressThresholds, type Doorway, type Thresholds} from './look/thresholds'
 import {FIRST_TIME_CAST} from '@/lib/life/hood/firstTime'
-import {standHeight} from '@/lib/life/hood/places/stand'
+import {inStand as inGround, standHeight} from '@/lib/life/hood/places/stand'
 import {cutTo, MEDIUM, type Face, type Lens} from '../hood/speech/view'
 import {dressHood, type HoodDress, type TalkDir} from './hood'
 import {createArena} from './acts/arena'
@@ -88,7 +93,7 @@ import {DECADES as ERA_DECADES, decadeOf as decadeOfYear} from './era'
 import {dressCrowd} from './look/crowd'
 import {FAR_BODY, farBodies, type FarLook} from './human/farBody'
 import {dressFlow, type FlowDress} from './look/flowStreet'
-import {castFor, createTroupe, humanGrip, humanOf, humanPoint, isSkinned, NEVER_WORN, neighbourBody, type Troupe} from './human/human'
+import {castFor, createTroupe, humanGrip, humanOf, humanPoint, isDrawn, isSkinned, NEVER_WORN, neighbourBody, type Troupe} from './human/human'
 import {seedOf, signatureIdle, streetNext, type IdleKind, type StreetWear} from '@/lib/life/hood/streetWear'
 import {createStreetOutfits, type Worn} from './streetOutfits'
 import {HAND_IDLES, IN_HAND} from '../wardrobe/types'
@@ -133,7 +138,7 @@ export type View = {hall?: import('../hood/places/hallStory').HallFrame; cam: 'c
   /** the scarf's end is still caught in the door of his room (tune.ts → doorScarfThere) */ doorScarf?: boolean
   /** the ball of a game on the court (courtGame.ts → gameBall) */ courtBall?: {x: number; y: number; z: number} | null
   /** how together the end is singing with him (terrace.ts → unity, 0..1): the crowd in the picture moves with it */ chant?: number
-  /** the day is a matchday: the street dresses for it (the club's cloth over the road) */ matchday?: boolean
+  /** the day is a matchday: the street dresses for it (the club's cloth over the road) */ matchday?: boolean; /** there are people in the ground now (hood/groundDay.ts); false = bare steps and an empty pitch */ groundFull?: boolean
   /** the night's match at the ground (liveMatch.ts): its timeline and the second of it now; the pitch plays it (pitchPlay.ts) */ match?: {tl: import('../hood/liveMatch').Timeline; sec: number} | null
   /** the street's small lives, stepped by the host (it knows the player's presses) */ amb?: AmbState | null; /** who he is to the street right now (streetBrain.ts): the passers-by ask it as he comes near */ street?: StreetCtx | null}}
 export type Stage = {
@@ -510,7 +515,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
   let bowl: THREE.Object3D | null = null
   let standDress: {dispose?: () => void; update(t: number, roar?: number, eyeZ?: number, hero?: {x: number; y: number; z: number}, ball?: {x: number; z: number} | null, eyeX?: number): void} | null = null, roarK = 0, surge = SURGE0
   /** who on the steps is out of a film's picture (between its lens and its people, or gone home), and whether the steps hold real people yet */
-  let terraceHide: import('./look/terracePeople').TerraceHide | null = null, peopled: 0 | 1 | 2 = 0
+  let terraceHide: import('./look/terracePeople').TerraceHide | null = null, peopled: 0 | 1 | 2 = 0, groundQuiet = false
   let pitchMen: ((m: {tl: import('../hood/liveMatch').Timeline; sec: number} | null | undefined, t: number) => import('../hood/pitchPlay').PitchFrame | null) | null = null
   const addGround = (z: number, wallZ: number) => {
     // the inside of the ground is real beyond the gate (look/stand.ts): the bowl stands round it, a little further back
@@ -529,12 +534,13 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
       const lamp = new THREE.Mesh(box, keep(new THREE.MeshBasicMaterial({color: C('#eaf2ff').multiplyScalar(night ? 7 : 1.5), toneMapped: false, fog: false}))); lamp.scale.set(12, 6, 1.2); lamp.position.set(x, 84, zz); lamp.lookAt(0, 0, 0); stad.add(lamp)
       if (night) { const halo = new THREE.Sprite(keep(new THREE.SpriteMaterial({map: glowTex, color: C('#dfe9ff').multiplyScalar(1.4), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false}))); halo.scale.set(70, 70, 1); halo.position.set(x, 84, zz); stad.add(halo); towers.push(halo) }
     }
+    // (old Bloomfield has its own measured face and gates, look/bloomfieldOld.ts: the plain portal stood behind it as a grey box)
     if (inside) {
-      mountGate(scene,inside,wallZ,box,keep,std,skin.t,pilotCity && !AWAY_GROUNDS.includes(spec.template) ? cityClub : undefined)
+      if (!(level.hood?.city?.district.club === 'hapoel-tel-aviv' && READY.stand && oldBloomfield(level.hood.year ?? 1990))) mountGate(scene,inside,wallZ,box,keep,std,skin.t,pilotCity && !AWAY_GROUNDS.includes(spec.template) ? cityClub : undefined)
       const matchField = new THREE.Group()
       matchField.name = 'matchday-field'
       scene.add(matchField)
-      standDress = dressStand({eye: cam, hide: () => terraceHide, peopled: how => { peopled = how }, field:matchField, standView:o.standView, brought:o.broughtTo, pilotClub: pilotCity ? cityClub : undefined, calendar: o.terraceCalendar?.() != null ? o.terraceCalendar : pilotCity ? () => level.hood?.year ?? 1988 : undefined, support: o.terraceCue, reduced, scene, plan: inside, skin, lite, night, rnd: standRnd, keep, std, floor: standFloor, banned: h => bannedColour(h, skin)})
+      standDress = dressStand({eye: cam, quiet: () => groundQuiet, hide: () => terraceHide, peopled: how => { peopled = how }, field:matchField, standView:o.standView, brought:o.broughtTo, pilotClub: pilotCity ? cityClub : undefined, calendar: o.terraceCalendar?.() != null ? o.terraceCalendar : pilotCity ? () => level.hood?.year ?? 1988 : undefined, support: o.terraceCue, reduced, scene, plan: inside, skin, lite, night, rnd: standRnd, keep, std, floor: standFloor, banned: h => bannedColour(h, skin)})
       // the match on the pitch (pitchPlay.ts): twenty-two shapes in two colours and a ball, played from the night's timeline
       { const ours = bannedColour(skin.p, skin) ? '#8a8f99' : skin.p, lum = (h: string) => { const c = C(h); return c.r * 0.3 + c.g * 0.59 + c.b * 0.11 }
         const theirs = lum(ours) > 0.5 ? '#23252b' : '#efe9dc'
@@ -549,7 +555,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
         let played: {tl: object; p: import('../hood/pitchPlay').PitchPlay} | null = null
         pitchMen = (m, t) => {
           const on = !!m && m.sec >= 0; ballM.visible = on; bodies.visible = heads.visible = on && !squad.up
-          if (!on && squad.up) { if (cam.position.z < inside.wallZ) squad.lay(warmUpMen(mid.x, mid.z, reduced ? 0 : t), inside.pitch.y, t); else squad.hide() }
+          if (!on && squad.up) { if (cam.position.z < inside.wallZ && !groundQuiet) squad.lay(warmUpMen(mid.x, mid.z, reduced ? 0 : t), inside.pitch.y, t); else squad.hide() }
           if (!on || !m) return null
           if (!played || played.tl !== m.tl) played = {tl: m.tl, p: pitchPlay(m.tl, {x0: inside.pitch.x0, x1: inside.pitch.x1, z0: inside.pitch.z0, z1: inside.pitch.z1}, 11)}
           const f = pitchAt(played.p, m.sec), y = inside.pitch.y
@@ -567,7 +573,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
       const hole = new THREE.Mesh(keep(new THREE.PlaneGeometry(6, 5.4)), keep(new THREE.MeshBasicMaterial({color: C('#f4f7ff').multiplyScalar(2.2), toneMapped: false}))); hole.position.set(0, 2.7, wallZ + 1.35); scene.add(hole)
     }
     // somebody else's ground (the away end, a night abroad) carries neither our gate nor our ground's name
-    const theirs = AWAY_GROUNDS.includes(spec.template)
+    // (nor does the real ground of the pilot cities: its own plates and sheets say it; the board floated over the piers, in English)
+    const theirs = AWAY_GROUNDS.includes(spec.template) || (pilotCity && !!level.hood?.city?.district.groundShape?.length)
     if (!theirs) { const sign = new THREE.Mesh(keep(new THREE.PlaneGeometry(8, 2)), keep(new THREE.MeshBasicMaterial({map: signTex(o.gateLabel, skin.p, '#ffffff'), toneMapped: false}))); sign.position.set(0, 8.2, wallZ + 1.3); scene.add(sign) }
     const ground = theirs ? null : skin.stadium ?? skin.strings.ground
     if (ground) { const gs = new THREE.Mesh(keep(new THREE.PlaneGeometry(26, 3.2)), keep(new THREE.MeshBasicMaterial({map: signTex(ground, '#0d1018', '#f3efe6', 1024, 128), toneMapped: false}))); gs.position.set(0, 12.2, wallZ - 1.2); scene.add(gs) }
@@ -942,6 +949,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
   const standers = new Set<THREE.Object3D>(), stood = new WeakMap<THREE.Object3D, {x: number; z: number; y: number}>()
   let groundMeshes: THREE.Object3D[] | null = null
   const gRay = new THREE.Raycaster(), gFrom = new THREE.Vector3(), gDown = new THREE.Vector3(0, -1, 0), gHits: THREE.Intersection[] = []
+  let roomY: ReturnType<typeof roomFloors> | null = null
   /** the act's own ground while one is played (acts/arena.ts): the yard's slab over the kerb */
   let actFloor: number | null = null
   const groundAt = (x: number, z: number): number => {
@@ -952,7 +960,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
     if (level.hood.hall) { const h = hallHeight(level.hood.hall, x, z); if (h !== null) return h; if (inHall(level.hood.hall, x, z)) return HALL.y /* its floor lies above the street: never wade in it */ }
     if (!groundMeshes) { const mats = new Set<THREE.Material>(Object.values(grounds).flat()); groundMeshes = []; scene.traverse(o => { const m = o as THREE.Mesh; if (m.isMesh && !(m as THREE.InstancedMesh).isInstancedMesh && !Array.isArray(m.material) && mats.has(m.material)) { m.updateWorldMatrix(true, false); groundMeshes!.push(m) } }); fastRays(groundMeshes) }
     gRay.set(gFrom.set(x, 0.9, z), gDown); gRay.far = 1.2; gHits.length = 0; gRay.intersectObjects(groundMeshes, false, gHits)
-    return groundFromHit(gHits.length ? gHits[0]!.point.y : null)
+    return groundFromHit(Math.max(gHits.length ? gHits[0]!.point.y : 0, (roomY ??= roomFloors(level.hood))(x, z)))
   }
   const standOn = (o: THREE.Object3D, dt: number, snap = false) => {
     let c = stood.get(o); const first = !c
@@ -1563,6 +1571,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
   // the street's lens has its own direction: it comes round behind the way he walks, lazily (steer.ts → lensYaw)
   let lensFam = '', blendT = 1e9, blendFov = 50, prevFov = 50, blendDoor = false
   const blendPos = new THREE.Vector3(), blendQ = new THREE.Quaternion(), prevPos = new THREE.Vector3(), prevQ = new THREE.Quaternion()
+  let hang: {c: {x: number; z: number}; h: Hang} | null = null, busLen: number[] | null = null, busSeen = false
+  const lensAt = {x: 0, z: 0}
   let lens: LensYaw | null = null, pull = 1, pullWant = 1, occT = 0
   // the player's own look (owner, 19.12.2026: "turn the view to look at a shop window"): a drag turns the lens round him
   // and tips it up or down; the game's own turns (a ball held out, the pitch, the court) wait while he is looking
@@ -1643,6 +1653,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
         if (show) { const d = 2.1 + i * 1.15; m.scale.setScalar(1.7); m.position.set(sim.x + Math.sin(a) * d, hero.position.y + 0.05, sim.z + Math.cos(a) * d); m.rotation.y = a } }) }
     // a goal: the whole ground goes up while the goal's film is past its first shot, and comes down after it
     { // the crowd lives the match it watches: in the air at our goal (and at the goal's film), a breath held near a goal
+      groundQuiet = view.hood?.groundFull === false
       const pf = pitchMen?.(view.hood?.match, t) ?? null
       crowdNow = pf ? {danger: pf.danger, since: pf.since, phase: pf.phase} : null
       const ourGoal = !!pf && pf.since !== null && pf.since < 4 && pf.phase === 'celebrate' && (view.hood?.match?.tl.events.filter(e => e.kind === 'goal' || e.kind === 'against').reverse().find(e => e.t <= (view.hood!.match!.sec))?.kind === 'goal')
@@ -1674,6 +1685,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
     const yardIn = yardOpen(clock)
     // indoors the walls hide the street: only somebody in the rooms, or in the doorway's own view, is drawn
     const hm = level.hood?.home, indoors = !!(hm && roomAt(hm, sim.x, sim.z))
+    const inRoom = indoors || Object.values(level.hood?.venues ?? {}).some(v => v?.rooms.some(r => !r.open && sim.x > r.x0 && sim.x < r.x1 && sim.z > r.z0 && sim.z < r.z1)) || !!level.hood?.shops && (['club', 'fanlife'] as const).some(id => inShop(level.hood!.shops![id], sim.x, sim.z))
     // the flat is drawn only while he is in it or within a few steps of its door, or a film looks in (zone visibility)
     homeShow?.(indoors || !!view.film || (!!hm && Math.hypot(hm.door.x - sim.x, hm.door.z - sim.z) < 12))
     if (hm && (indoors || view.film)) { const lit = day ? day.light.lit : night ? 1 : 0.2; for (const h of homeLamps) h.l.intensity = h.base * (0.3 + 0.9 * lit); if (homeWindow) homeWindow.intensity = 60 * Math.max(0, 1 - lit) }
@@ -1696,6 +1708,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
       // the shop's slots and its own browsers: read once a frame, not once a browser
       const slots = slotsOf(pl), bodies = mates.map(o => o.b)
       for (const c of mates) { browseStep(pl, slots, c.b, sim, bodies, dt); c.p.x = c.b.x; c.p.z = c.b.z; c.p.face = c.b.face; c.p.v = c.b.v; if (c.solid) { c.solid.x = c.b.x; c.solid.z = c.b.z } } }
+    const onStand = !!level.hood?.stand && inGround(level.hood.stand, sim.x, sim.z)
     for (let i = 0; i < people.length; i++) {
       const p = people[i]!
       if (indoors && hm && !roomAt(hm, p.x, p.z) && (p.x - hm.door.x) ** 2 + (p.z - hm.door.z) ** 2 > 36) { const gone = extras[i]; if (gone) gone.visible = false; continue }
@@ -1704,8 +1717,14 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
       if (!yardIn && yardKid[i]) { const gone = extras[i]; if (gone) gone.visible = false; continue }
       // the cast book's people are there in their own years only (castBook.ts)
       if (p.cast && (heroAgeNow() < p.cast.from || heroAgeNow() > p.cast.to)) { const gone = extras[i]; if (gone) gone.visible = false; continue }
+      // from the terrace the street behind the far stand is out of sight: nobody passing there is drawn on the grass
+      if (p.mode === 'walk' && onStand) { const gone = extras[i]; if (gone) gone.visible = false; continue }
       if (p.mode === 'walk') { const w = walkerAt(level.walkers[p.idx]!, sim.t); p.x = w.x; p.z = w.z; p.face = w.face }
       const dx = p.x - sim.x, dz = p.z - sim.z, d2 = dx * dx + dz * dz
+      // in a room the lens is a step or two behind him: whoever stands on that line hides all of him (the mother in the
+      // kitchen filled the picture, 23.12.2026), so he is not in it until the lens has moved
+      if (!lensTo && inRoom) { const hx = sim.x - lx0, hz = sim.z - lz0, h2 = hx * hx + hz * hz || 1, u = ((p.x - lx0) * hx + (p.z - lz0) * hz) / h2, ox = p.x - (lx0 + hx * u), oz = p.z - (lz0 + hz * u)
+        if (u > -0.1 && u < 1 - 0.35 / Math.sqrt(h2) && ox * ox + oz * oz < 0.17) { const gone = extras[i]; if (gone) gone.visible = false; continue } }
       if (lensTo && p.mode !== 'target') { const u = Math.max(0, Math.min(1, ((p.x - lx0) * lvx + (p.z - lz0) * lvz) / lv2)), ox = p.x - (lx0 + lvx * u), oz = p.z - (lz0 + lvz * u); if (ox * ox + oz * oz < 0.8) { const gone = extras[i]; if (gone) gone.visible = false; continue } }
       if (d2 > 900 && p.mode !== 'target') continue
       const cut = p.mode !== 'target' && inLens(cam.position, p.x, level.hood ? pGy[i]! : 0, p.z, 1.75 * p.look.size * kidK, lensR)
@@ -1774,7 +1793,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
               else { put(foldR, 0.09, 0, -0.27); put(foldL, -0.09, 0, -0.27); bend = 0; lookDown = 0 } // camera: at the eye
               pose(xf, {speed: 0, mood: 'warm', bend, lookDown, reach: foldR, ...(two ? {reachL: foldL} : {})}, t, dt)
             } else pose(xf, {speed: v, sit: p.sit, mood: up ? 'laugh' : p.mode === 'rival' || bd === 'away' || bd === 'glare' ? 'neutral' : Math.abs(p.hy) > 0.15 ? 'smile' : chat2 ? 'laugh' : 'warm', lookY: up ? 0 : p.hy, gaze: !up && Math.abs(p.hy) > 0.1, speak: p.sit ? (up ? 1 : 0) : chat2 || up ? 1 : 0, gesture: p.sit ? null : up ? 'lift' : chat2 ? (i % 3 === 0 ? 'open' : i % 3 === 1 ? 'laugh' : null) : p.react > 0.8 && (bd ? bd === 'wave' : i % 3 === 0) ? 'lift' : null}, t, dt)
-            if (isSkinned(xf)) continue
+            if (isDrawn(xf)) continue
           }
         }
       }
@@ -2002,7 +2021,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
           wear: w.female ? {glasses: w.wear.glasses, square: w.wear.square} : w.wear, seed, idle: idleWith(worn, w.idle === 'phone' || w.idle === 'paper' ? 'talk' : w.idle), phase: w.phase, pace: w.pace, build: w.build, ...worn}, nobody); scene.add(f); crowdExtras.set(i, f) }
       f.visible = true; f.position.set(px, f.position.y, pz); f.rotation.y = yaw; standers.add(f)
       pose(f, {speed: v, mood: i % 3 ? 'warm' : 'smile', joy: 0.6, speak: v === 0 && Math.sin(t * 0.5 + i) > 0.6 ? 1 : 0, gesture: v === 0 && Math.sin(t * 0.5 + i) > 0.6 ? 'open' : null, lookY: Math.sin(t * 0.3 + i) * 0.3}, t, dt)
-      return isSkinned(f)
+      return isDrawn(f)
     } : undefined, (cam.getWorldDirection(eyeDir), {x: cam.position.x, z: cam.position.z, fx: eyeDir.x, fz: eyeDir.z, far: Math.min(280, 1.4 / Math.max(0.003, (scene.fog as THREE.FogExp2).density)), y: cam.position.y, reach: lensReach(cam.near)}))
     flat?.update(sim, t, dt, view.ending, view.outcome, {x: camPos.x, z: camPos.z, close: closeK})
     // stewards and the ground they can see
@@ -2212,6 +2231,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
     if (level.hood) { standers.add(hero); if (escFig) standers.add(escFig); for (const f of standers) if (f.visible) standOn(f, dt) }
     // a film may lift him off the ground (film.ts → `up`: the boy on his father's shoulders): set over the ground, never eased
     { const up = level.hood ? view.film?.hero.up ?? 0 : 0, c = up ? stood.get(hero) : undefined; if (c) hero.position.y = c.y + up }
+    if (!busRide) busSeen = false
     clipTop.constant = 1e6 // (the chase sets the flat's cutaway below; a film, an act or the eyes never cut)
     if (film) {
       let c = film.cam
@@ -2255,6 +2275,18 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
     } else if (actFar) {
       // and cut back to him in the street
       actFar = false; camPos.set(sim.x + 0.4, 2, sim.z + 4); camLook.set(sim.x, 1.4, sim.z - 6); cam.position.copy(camPos); cam.lookAt(camLook); troupe?.cut()
+    } else if (view.brief && realCity && level.place !== 'flat') {
+      // the drone over his street (cinema/drone.ts): it hangs where the roofs let it see him, never inside a wall
+      const hm = level.hood!.home, over = hm && roomAt(hm, sim.x, sim.z) ? hm.door : sim // (at home: over the street at his door)
+      if (!hang || Math.hypot(hang.c.x - over.x, hang.c.z - over.z) > 3) { const c = {x: over.x, z: over.z}; hang = {c, h: hangOver(roofsNear(level.hood!.city!.district.buildings, c, 40), c)} }
+      const v = hangAt(hang.h, hang.c, reduced ? 0 : t, groundAt(hang.c.x, hang.c.z))
+      camPos.set(v.at.x, v.at.y, v.at.z); camLook.set(v.look.x, v.look.y, v.look.z); cam.position.copy(camPos); cam.lookAt(camLook)
+      cam.fov += (50 - cam.fov) * Math.min(1, dt * 3)
+    } else if (busRide && realCity && level.hood?.city?.district.bus) {
+      // the drone over the bus: along the road, behind it and above it; it drops to the stop with the bus
+      const bus = level.hood.city.district.bus, v = overBus(bus.line, busLen ??= cumOf(bus.line), busRide.u, busRide.back, busRide.k ?? 0), first = !busSeen, e = first ? 1 : 1 - Math.exp(-4 * dt); busSeen = true
+      camPos.lerp(tmp.set(v.at.x, v.at.y, v.at.z), e); camLook.lerp(tmp.set(v.look.x, v.look.y, v.look.z), e); cam.position.copy(camPos); cam.lookAt(camLook)
+      cam.fov += (v.fov - cam.fov) * (first ? 1 : Math.min(1, dt * 3))
     } else if (view.brief) {
       // the briefing: a slow crane round the place, high, so you see where you are before you are in it
       const a = t * 0.12, R = level.place === 'flat' ? 15 : 22, cx = level.place === 'flat' ? (level.bounds.x0 + level.bounds.x1) / 2 : sim.x, cz = level.place === 'flat' ? (level.bounds.z0 + level.bounds.z1) / 2 : sim.z - 10
@@ -2373,6 +2405,9 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
         // (a lens left looking at a wall, coming out of a side street, turns up the street as soon as he stands in it)
         if (mv === null && lens) { const a = Math.abs(Math.atan2(Math.sin(lens.yaw - Math.PI), Math.cos(lens.yaw - Math.PI))); if (a > 0.5 && a < Math.PI - 0.5) mv = a < Math.PI / 2 ? Math.PI : 0 }
       }
+      // set down somewhere else (a door, a bus, a scene): the lens is behind him there, not where it last looked
+      if (lens && Math.hypot(sim.x - lensAt.x, sim.z - lensAt.z) > 6) lens = {yaw: heading, at: 0}
+      lensAt.x = sim.x; lensAt.z = sim.z
       lens = lensYaw(lens ?? {yaw: Math.cos(heading) > 0.3 ? 0 : Math.PI, at: 0}, mv, dt)
       const lookAge = performance.now() / 1000 - lookT, userLook = lookAge < 4
       if (lookPend) { lens = {yaw: Math.atan2(Math.sin(lens.yaw + lookPend), Math.cos(lens.yaw + lookPend)), at: 0}; lookPend = 0 }

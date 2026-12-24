@@ -22,6 +22,8 @@ export const HIDDEN: Readonly<Record<OldView, readonly string[]>> = {family: ['e
 export function oldBowl(c: Ctx) {
   const root = new T.Group(); root.name = 'old-bloomfield'; root.visible = false; c.scene.add(root)
   const parts = new Map<OldPart, OldModel | null>(), asked = new Set<OldPart>(); let live = true, shown = '', crowd: T.Mesh | null = null
+  /** a match is on: its people and what they brought (the sheets, the flags, the shells on the steps) are there */
+  let dayOn = true; const dayThings: T.Object3D[] = []
   const clock = {value: 0}, roar = {value: 0}
   const ask = (p: OldPart) => { if (asked.has(p)) return; asked.add(p)
     void loadOldBloomfield(p, c).then(m => { if (live) parts.set(p, m) }) }
@@ -33,14 +35,14 @@ export function oldBowl(c: Ctx) {
     const part: OldPart = era.banks === 'seats' ? 'inside-seats' : 'inside-terrace'; ask(part)
     const m = parts.get(part); if (!m) { hide(); return false }
     const key = `${part}:${view}:${era.roof}:${!!parts.get('matchday')}`; if (key === shown) { if (!root.visible) { root.visible = true; steps(false) } return true }
-    shown = key; root.clear(); crowd?.geometry.dispose()
+    shown = key; root.clear(); dayThings.length = 0; crowd?.geometry.dispose()
     const at = PLAN.own[view].at as [number, number], ground = new T.Group(); ground.rotation.y = PLAN.own[view].turn * Math.PI / 180
     ground.position.set(view === 'family' ? at[1] : at[0], -PLAN.own.y, c.plan.terrace.z0 + (view === 'family' ? -at[0] : at[1]))
     for (const [name, mesh] of m.nodes) { const zone = name.split('.')[0]!; if (HIDDEN[view].includes(zone) || (zone === 'roof' && !era.roof)) continue
       clearer(mesh.material as T.Material); mesh.receiveShadow = !c.lite; mesh.userData.noMirror = true; ground.add(mesh) }
     // the day itself: sheets on the wall at the grass and flags on the rim, on his own steps what people brought and dropped
-    ask('matchday'); const day = parts.get('matchday'); if (day) for (const [name, mesh] of day.nodes) if (dayShows(name, view, era)) { clearer(mesh.material as T.Material); mesh.receiveShadow = !c.lite; mesh.userData.noMirror = true; ground.add(mesh) }
-    crowd = people(year, view); root.add(ground, crowd); root.visible = true
+    ask('matchday'); const day = parts.get('matchday'); if (day) for (const [name, mesh] of day.nodes) if (dayShows(name, view, era)) { clearer(mesh.material as T.Material); mesh.receiveShadow = !c.lite; mesh.userData.noMirror = true; mesh.visible = dayOn; dayThings.push(mesh); ground.add(mesh) }
+    crowd = people(year, view); crowd.visible = dayOn; root.add(ground, crowd); root.visible = true
     lamps = m.materials.get('lamp') as T.MeshBasicMaterial | undefined; steps(false)
     return true
   }
@@ -65,6 +67,7 @@ export function oldBowl(c: Ctx) {
   }
   return {
     show, hide,
+    day(on: boolean) { if (on === dayOn) return; dayOn = on; if (crowd) crowd.visible = on; for (const o of dayThings) o.visible = on },
     /** bring a year's files in ahead of time; shows nothing */
     fetch(year: number) { const era = oldBloomfield(year); if (era) { ask(era.banks === 'seats' ? 'inside-seats' : 'inside-terrace'); ask('matchday') } },
     /** the floodlights are burning (look/daylight.ts dims every lit thing by the hour) */ lit: () => !!lamps && lamps.color.r > 0.9,
@@ -126,6 +129,8 @@ export function dayShows(name: string, view: OldView, era: OldBloomfield): boole
   const zone = name.split('.')[0]!
   return zone.startsWith('inside') || zone === `${view}-cloth` || (zone === view && era.banks === 'terrace')
 }
+/** half the width kept open before the gate's mouth, a barrow's own half-width included, metres */
+const WAY_IN = 5.2
 /** the drawn matchday things (look/groundDay.ts) the modelled ones take the place of */
 const DRAWN_DAY = /^matchday-(barriers|ticket-|stall-|scarves|snack|police-)/
 /** the paint a year puts on the doors and the queue rails (hood/bloomfield/era.ts: both are guesses, marked there) */
@@ -163,7 +168,10 @@ export function dressOldOutside(o: {envelope: T.Group; /** what a matchday puts 
     for (const [name, mesh] of m.nodes) { const zone = name.split('.')[0]!, what = zone.split('-')[0]!
       if (what === 'gate') { mesh.castShadow = !o.lite; mesh.receiveShadow = true; g.add(mesh); continue }
       if (what !== 'cart' && what !== 'tub') continue
-      const spots = [...(DAY.put[what] as [number, number, number][]), ...along.filter(a => a.what === what).map(a => a.at)]
+      const spots = [...(DAY.put[what] as [number, number, number][]), ...along.filter(a => a.what === what).map(a => a.at)].map(([x, z, ry]): [number, number, number] => {
+        // never in the mouth of the way in (the street's own middle, x 0): the seller stands beside the gate, not in it
+        v.set(x, 0, z).applyMatrix4(g.matrix); if (Math.abs(v.x) >= WAY_IN) return [x, z, ry]
+        v.x = v.x < 0 ? -WAY_IN : WAY_IN; v.applyMatrix4(back); return [v.x, v.z, ry] })
       const inst = o.keep(new T.InstancedMesh(mesh.geometry, mesh.material, spots.length)); inst.name = `matchday-${name}`
       spots.forEach(([x, z, ry], i) => inst.setMatrixAt(i, m4.compose(v.set(x, 0.03, z), q.setFromAxisAngle(up, ry), one).multiply(mesh.matrix))); inst.computeBoundingSphere(); inst.castShadow = !o.lite; g.add(inst) }
     const drawn: T.Object3D[] = []; into.traverse(x => { if (DRAWN_DAY.test(x.name)) drawn.push(x) }); for (const x of drawn) x.removeFromParent()

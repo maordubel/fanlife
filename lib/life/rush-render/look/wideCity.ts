@@ -18,6 +18,8 @@ import * as THREE from 'three'
 import {scanCovers} from './scans'
 import {runSliced, drain, type IdleSchedule} from '../slices'
 import type {District} from '@/lib/life/hood/district/build'
+import {groundWall} from '@/lib/life/hood/district/groundPlot'
+import {inPoly} from '@/lib/life/hood/district/build'
 import {loadWide, type WideCity} from '@/lib/life/hood/district/wide'
 
 /** how far past the district's bounds the city is stood up, metres */
@@ -125,7 +127,7 @@ export function* standWideSteps(x: Ctx, c: WideCity): Generator<void, {meshes: T
   const palette = (tones.length ? tones : ['#d8d0c2']).map(h => new THREE.Color(h))
 
   // the nearest and the tallest first: a tower a little further out matters more than a shed by the kerb
-  const pick: {i: number; score: number; n: number}[] = [], covers = scanCovers(x.district.club)
+  const pick: {i: number; score: number; n: number}[] = [], covers = scanCovers(x.district.club), wall = groundWall(x.district)
   for (let i = 0; i < c.buildings.length; i++) {
     if (i % 2000 === 1999) yield
     const b = c.buildings[i]!
@@ -133,6 +135,8 @@ export function* standWideSteps(x: Ctx, c: WideCity): Generator<void, {meshes: T
     let cx = 0, cz = 0; for (let k = 0; k < n; k++) { cx += b.p[k * 2]!; cz += b.p[k * 2 + 1]! }
     const d = off(cx / n, cz / n); if (d > R) continue
     if (covers.some(k => Math.hypot(cx / n - k.x, cz / n - k.z) < k.r)) continue // a real scan stands there (look/scans.ts)
+    // the club's own ground is built whole in the street: the far city's grey block of it would stand in front of its piers
+    if (wall && (inPoly(wall, {x: cx / n, z: cz / n}) || Array.from({length: n}, (_, k) => ({x: b.p[k * 2]!, z: b.p[k * 2 + 1]!})).some(q => inPoly(wall, q)))) continue
     pick.push({i, score: d / (1 + b.h / 18), n})
   }
   yield

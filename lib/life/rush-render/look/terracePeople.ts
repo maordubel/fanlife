@@ -54,13 +54,13 @@ function posed(a: CharAsset): {geo: T.BufferGeometry; map: T.Texture} | null {
 export type TerraceHide = {out(s: TerraceSpot, i: number): boolean}
 export type TerracePeople = {
   /** true once the real people stand (the plain ones may go) */ readonly up: boolean
-  set(spots: TerraceSpot[], year: number): void
+  set(spots: TerraceSpot[], year: number): void; /** bring a year's people in ahead of time; shows nobody */ fetch(year: number): void
   group: T.Group; /** `hide`: who a film has out of its picture (a new object each time it changes) */ update(eye: T.Camera, hide?: TerraceHide | null): void
   dispose(): void
 }
-export function terracePeople(o: {lite: boolean; uniforms: {hero: {value: T.Vector3}; time: {value: number}; roar: {value: number}; sides: {value: T.Vector3}}; arrived(): void}): TerracePeople {
+export function terracePeople(o: {lite: boolean; uniforms: {hero: {value: T.Vector3}; time: {value: number}; roar: {value: number}; sides: {value: T.Vector3}}; arrived(): void; /** they could not be loaded: somebody has to stand there all the same */ failed?(): void}): TerracePeople {
   const group = new T.Group(); group.name = 'terrace-people'; group.userData.noMirror = true
-  let spots: TerraceSpot[] = [], cast: readonly Id[] = [], key = '', live = true, up = false
+  let spots: TerraceSpot[] = [], cast: readonly Id[] = [], key = '', live = true, up = false, tries = 0
   let meshes: T.InstancedMesh[][] = [], owned: {dispose(): void}[] = []
   let lastHide: TerraceHide | null = null
   const lastAt = new T.Vector3(1e9, 0, 0), lastDir = new T.Vector3(), dir = new T.Vector3(), m4 = new T.Matrix4(), q = new T.Quaternion(), e = new T.Euler(), p3 = new T.Vector3(), s3 = new T.Vector3(), col = new T.Color()
@@ -103,8 +103,10 @@ export function terracePeople(o: {lite: boolean; uniforms: {hero: {value: T.Vect
   const build = async () => {
     const mine = key, ids = cast
     const [ls, ...bodies] = await Promise.all([lists(), ...ids.map(id => loadLodBody(id).catch(() => null))])
-    if (!live || mine !== key || !ls || bodies.some(b => !b)) return
-    const made = bodies.map(b => posed(b!)); if (made.some(m => !m)) { made.forEach(m => m?.geo.dispose()); return }
+    if (!live || mine !== key) return
+    if (!ls || bodies.some(b => !b)) { if (tries++ < 3) setTimeout(() => { if (live && mine === key) void build() }, 4000 * tries); else o.failed?.(); return }
+    tries = 0
+    const made = bodies.map(b => posed(b!)); if (made.some(m => !m)) { made.forEach(m => m?.geo.dispose()); o.failed?.(); return }
     clear()
     meshes = made.map((m, b) => { const {geo, map} = m!, mat = material(map), n = spots.length, full = geo.index!
       owned.push(geo)
@@ -117,10 +119,11 @@ export function terracePeople(o: {lite: boolean; uniforms: {hero: {value: T.Vect
       }) })
     up = true; lastAt.set(1e9, 0, 0); o.arrived()
   }
-  const who: number[] = []
+  const who: number[] = []; let asked = ''
   let rank: {i: number; d: number}[] = []
   return {
     get up() { return up },
+    fetch(year) { const k = terraceCast(year); if (asked === k.join()) return; asked = k.join(); void lists(); for (const id of k) void loadLodBody(id).catch(() => null) },
     set(list, year) {
       spots = list; cast = terraceCast(year); key = cast.join() + '|' + list.length + '|' + (list[0]?.phase ?? 0) + '|' + performance.now(); up = false; group.visible = false
       who.length = 0; list.forEach((s, i) => who.push(bodyFor(s, i))); rank = list.map((_, i) => ({i, d: 0})); void build()

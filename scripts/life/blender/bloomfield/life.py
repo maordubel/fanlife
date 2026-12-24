@@ -163,7 +163,10 @@ def street(M, l, gates):
     for g, (gx, gz) in gates.items():
         sg = l.near(gx, gz); i = min(range(len(st)), key=lambda k: abs((st[k] + st[(k + 1) % len(st)]) / 2 - sg)); s = (st[i] + st[i + 1]) / 2; bay = (st[i + 1] - st[i])
         f = lambda t, d: P(s + t, l.at(s + t)[4] + d, .035); X = lambda t: (lambda v: (v3((v[3], 0, -v[2])), v3((v[2], 0, v[3]))))(l.at(s + t)); yaw = lambda o_: round(math.atan2(o_[0], o_[2]), 3); say = lambda k, p, o_: who[k].append([round(float(p[0]), 2), round(float(p[2]), 2), yaw(o_)])
-        for k, what in ((1, 'cart'), (-1, 'tub'), (2, 'tub'), (-2, 'cart'), (4, 'cart')): t = k * bay; r, o = X(t); q = f(t, 1.95); put[what].append([round(float(q[0]), 2), round(float(q[2]), 2), yaw(o)]); say('sellers', f(t, .95), o)
+        for k, what in ((1, 'cart'), (-1, 'tub'), (2, 'tub'), (-2, 'cart'), (4, 'cart')):
+            t = k * bay; r, o = X(t); q = f(t, 1.95)
+            if any(math.hypot(q[0] - v[0], q[2] - v[1]) < 3 for a_ in put.values() for v in a_): continue         # the two gates' rows meet at the corner: one stall a bay
+            put[what].append([round(float(q[0]), 2), round(float(q[2]), 2), yaw(o)]); say('sellers', f(t, .95), o)
         M.layer = 'gate.set'; r, o = X(-2.1); booth(K, f(-2.1, -3.2), r, o); say('queue', f(-2.1, -1.7), -o)
         for t in (-.4, .6, 1.6): r, o = X(t); turnstile(K, f(t, -5.0), r, o)
         for i_ in range(12): t = -.4 + i_ % 3; d = -4.0 + (i_ // 3) * 1.05 + K.r.random() * .4; r, o = X(t); say('queue', f(t + K.r.uniform(-.2, .2), d), -o)

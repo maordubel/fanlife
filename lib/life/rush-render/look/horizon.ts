@@ -37,7 +37,9 @@ export type Horizon = {
 }
 
 /** how far out a landmark stands in the world, from its real distance */
-export const horizonR = (km: number) => 430 + 420 * (1 - Math.exp(-km / 3))
+export const horizonR = (km: number) => 900 + 420 * (1 - Math.exp(-km / 3))
+/** how much of the day's haze lies on a landmark, near and far (the real city stands before it now) */
+const AIR = {near: 0.44, more: 0.32}
 /** the angle it rises over the horizon: its real angle, lifted so that it clears the street's roofs, never a wall */
 export function horizonRise(heightM: number, km: number, glyph: string): number {
   const real = Math.atan(heightM / Math.max(200, km * 1000)), lift = glyph === 'mountain' ? 1.8 : 3.4
@@ -71,12 +73,12 @@ export function dressHorizon(o: {scene: THREE.Scene; level: Level; clubId: strin
   const seaRel = H.sea ? H.sea.view : null, seaHalf = 62
   const onSea = (rel: number) => seaRel !== null && Math.abs(((rel - seaRel + 540) % 360) - 180) < seaHalf
   // the ring of distant roofs, all the way round (a jagged top, two greys), open on the sea
-  const RR = 400, N = 180
+  const RR = 900, N = 180, UP = RR / 400 // behind the real city's own buildings, at the size it had at 400 m
   let a0 = 0x9e3779b9 ^ p.club.length; const rnd = () => { a0 = (a0 + 0x6d2b79f5) >>> 0; let t = a0; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296 }
   for (let i = 0; i < N; i++) {
     const r0 = -180 + i * 360 / N, r1 = r0 + 360 / N, mid = (r0 + r1) / 2
     if (onSea(mid)) continue
-    const d0 = dirOf(r0), d1 = dirOf(r1), h = 10 + rnd() * 16 + (rnd() < 0.12 ? 14 : 0)
+    const d0 = dirOf(r0), d1 = dirOf(r1), h = (10 + rnd() * 16 + (rnd() < 0.12 ? 14 : 0)) * UP
     const A = [centre.x + d0.x * RR, -8, centre.z + d0.z * RR], B = [centre.x + d1.x * RR, -8, centre.z + d1.z * RR], C = [B[0]!, h, B[2]!], D = [A[0]!, h, A[2]!]
     const c = i % 3 ? RING : RING_DARK
     tri(A, B, C, c, 0.62, 0, -1); tri(A, C, D, c, 0.62, 0, -1)
@@ -104,7 +106,7 @@ export function dressHorizon(o: {scene: THREE.Scene; level: Level; clubId: strin
   // the landmarks, each a flat drawing turned to the street, at its real bearing
   H.landmarks.forEach((l, k) => {
     const d = drawing(l.glyph, l.state); if (!d) return
-    const R = horizonR(l.km), rise = horizonRise(l.height, l.km, l.glyph), hz = 0.18 + 0.42 * (1 - Math.exp(-l.km / 6))
+    const R = horizonR(l.km), rise = horizonRise(l.height, l.km, l.glyph), hz = AIR.near + AIR.more * (1 - Math.exp(-l.km / 6))
     const sc = R * Math.tan(rise) / d.h, dir = dirOf(l.view), t = {x: -dir.z, z: dir.x}, cx = centre.x + dir.x * R, cz = centre.z + dir.z * R
     ids.push(l.id); items.push({id: l.id, rel: l.view, R, h: d.h * sc})
     for (const part of d.parts) {
@@ -118,6 +120,8 @@ export function dressHorizon(o: {scene: THREE.Scene; level: Level; clubId: strin
   geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3))
   const colours = new Float32Array(base.length); geo.setAttribute('color', new THREE.BufferAttribute(colours, 3))
   const mat = o.keep(new THREE.MeshBasicMaterial({vertexColors: true, side: THREE.DoubleSide, fog: false, toneMapped: false}))
+  // painted here by the hour; left to daylight.ts it was taken for a pane with the power off and stood as black blocks behind the ground (23.12.2026)
+  mat.userData.dayFixed = true
   const mesh = new THREE.Mesh(geo, mat); mesh.name = 'city-horizon'; mesh.frustumCulled = false; mesh.renderOrder = -1
   mesh.userData.dayFixed = true
   const group = new THREE.Group(); group.name = 'city-horizon'; group.add(mesh); if (glowMesh) group.add(glowMesh); o.scene.add(group)

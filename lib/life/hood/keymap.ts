@@ -30,7 +30,7 @@ export function bind(b: KeyBinds, a: KeyAction, code: string): KeyBinds {
   return next
 }
 /** what a key is called on the settings row */
-export const keyName = (code: string) => code.replace(/^Key/, '').replace(/^Digit/, '').replace(/Left$|Right$/, m => (m === 'Left' ? ' (left)' : ' (right)')).replace(/^ShiftLeft$/, 'Shift')
+export const keyName = (code: string) => code.replace(/^Key/, '').replace(/^Digit/, '').replace(/Left$|Right$/, m => (m === 'Left' ? ' ←' : ' →')).replace(/^ShiftLeft$/, 'Shift')
 export function readBinds(o: unknown): KeyBinds {
   if (!o || typeof o !== 'object') return {}
   const out: KeyBinds = {}

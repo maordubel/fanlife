@@ -21,7 +21,8 @@ export function hallMood(frame: HallFrame, original: boolean) {
   const shot = frame.shot ?? frame.scene
   const memory = shot === 'memory' || (original && (year > 2006 || year < 1980) && (!shot || shot === 'bank'))
   const era = memory && original ? 2005 : year
-  const packed = !memory && (!shot || shot === 'bank')
+  // people sit in the hall for a game, not on any morning he walks in (rule life-ground-empty)
+  const packed = !memory && shot === 'bank'
   return {memory, era, packed}
 }
 /** Legacy scripts marked these visits as school before the street had a shared basketball entrance. */

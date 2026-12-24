@@ -168,8 +168,11 @@ export function dressPlaces(c: PlacesCtx): Places {
   let gateKind = 'none', masts = 0, canopy = false
 
   /* ---- the ground's street front: the wall the gate is cut through, after Bloomfield's gates and the approach ---- */
-  const stand = hood?.stand
-  if (stand) {
+  // (where the real ground stands on its own outline, its piers, doors and masts are that model's: the plan's flat pilasters
+  // stood out in the forecourt in front of Gate 5's banner, 23.12.2026)
+  const stand = hood?.stand, own = !!hood?.city?.district.groundShape?.length && look.ground !== 'bloomfield-new'
+  if (stand && own) gateKind = look.ground
+  if (stand && !own) {
     const zf = stand.wallZ + 1, gw = stand.gate.w, W = 23, concrete = '#9e978b', pil = '#b4ada0', dark = '#26282d'
     const steel = look.ground === 'ground' ? '#4a4f58' : ok('#3b5f8a', '#56605c')
     gateKind = look.ground
@@ -301,8 +304,8 @@ export function dressPlaces(c: PlacesCtx): Places {
       if (!inside || !hallAt) return
       inside.visible = !!frame?.shot || (x > hallAt.lot.x0 - 14 && x < hallAt.lot.x1 + 14 && z > hallAt.lot.z0 - 6 && z < hallAt.frontZ + 16)
       if (!inside.visible) return
-      const now: HallFrame = frame ? {...frame, shot: frame.shot ?? frame.scene, night: c.night} : {year: hood?.year ?? 1990, night: c.night}
-      const key = now.year + '/' + (now.shot ?? '') + '/' + (now.crest ?? '')
+      const now: HallFrame = frame ? {...frame, shot: frame.shot ?? frame.scene, night: frame.night ?? c.night} : {year: hood?.year ?? 1990, night: c.night}
+      const key = now.year + '/' + (now.shot ?? '') + '/' + (now.night ? 'n' : 'd') + '/' + (now.crest ?? '')
       if (key !== previous) {
         const {p, s, name, initials} = c.skin
         const dark = new THREE.Color(p).getHSL({h: 0,s: 0,l: 0}).l < .65

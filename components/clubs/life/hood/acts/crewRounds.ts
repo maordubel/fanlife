@@ -1,5 +1,6 @@
 import type {CrewGame} from '@/lib/life/hood/story/crew-offers'
 import {hoodWord as w} from '@/lib/life/hood/words'
+import {crewLine} from '@/lib/life/hood/acts/crew-lines'
 import {clamp,fabric,blocks,pack,type Point} from './crewGame'
 
 /** the side games (which one is offered, and where, is `lib/life/hood/story/crew-offers.ts`); their words are `hood.crew.game.*` */
@@ -37,26 +38,28 @@ export function dab(s:Round,p:Point){
  }
 }
 export const drawing=(s:Round)=>({mask:blocks(s.bits),print:pack(s.bits)})
-const lanes=['Left','Centre','Right'],goods=['Scarf','Shirt','Stickers'],needs=['Seeds','Soda','Soda','Programme']
-const calls=[0,0,1,2,0,1,0,2],drums=['Centre','Rim','Lift']
+/** the kiosk's list, by the button that buys it */
+const needs=[0,1,1,2]
+const calls=[0,0,1,2,0,1,0,2]
 export const drumCall=(s:Round)=>calls[s.n%8]!
 export function view(s:Round):[string,readonly string[]]{
- const i=order(s),side=lanes[i]!
+ const i=order(s),r=(key:string,vars?:Record<string,string|number>)=>crewLine('hood.crew.reel.'+key,vars)
+ const lanes=[0,1,2].map(j=>crewLine('hood.crew.lane.'+j)),side=lanes[i]!,n=s.n
  switch(s.id){
- case 'march':return ['Answer '+side+' on the beat · '+s.n+'/6',lanes]
- case 'convoy':return [lanes[s.lane]+' → '+side+' • honk on beat · '+s.n+'/5',['Left','Honk','Right']]
- case 'drum':return [drums[calls[s.n%8]!]+' on the pulse · '+s.n+'/8',drums]
- case 'paint':return ['Roll over the stencil'+' · '+coverage(s)+'% / 65%', [s.ink?'Eraser':'Paint','Clear','Finish']]
- case 'trade':return [['Badge','Keeper','Foil'][i]+' costs '+[2,1,3][i]+' · offer '+s.offer+' of '+s.cash,['Add','Counter','Deal']]
- case 'kiosk':return ['Buy '+needs[s.n]+' · '+s.cash+' coins left',['Seeds 10','Soda 8','Programme 12']]
- case 'stall':return [s.n===6?'Inspector at the corner! Fold now.':goods[i]+' please · '+s.score+' coins',s.n===6?['Fold table']:goods.map((g,j)=>g+' ×'+s.stock[j])]
- case 'print':return ['Cut in zone · '+s.n*50+'/300 · heat '+s.heat+'%',[s.heat>=90?'Clear jam':'Cut 50','Cool down']]
- case 'alley':return ['Dash in zone · scarves '+s.energy+' · '+s.n+'/4',['Dash']]
- case 'ties':return [['Top left','Top right','Centre','Bottom left','Bottom right'][s.n]+' · tie in zone · '+s.n+'/5',['Fasten']]
- case 'ball':return ['Throw '+side+' in zone · '+s.n+'/3',lanes]
+ case 'march':return [r('march',{side,n}),lanes]
+ case 'convoy':return [r('convoy',{at:lanes[s.lane]!,side,n}),[lanes[0]!,r('honk'),lanes[2]!]]
+ case 'drum':return [r('drum',{move:r('drum.'+drumCall(s)),n}),[0,1,2].map(j=>r('drum.'+j))]
+ case 'paint':return [r('paint',{n:coverage(s)}),[r(s.ink?'eraser':'ink'),crewLine('hood.crew.work.clear'),r('finish')]]
+ case 'trade':return [r('trade',{item:r('trade.'+i),cost:[2,1,3][i]!,offer:s.offer,cash:s.cash}),[r('add'),r('counter'),r('deal')]]
+ case 'kiosk':return [r('kiosk',{item:r('kiosk.'+needs[n]),cash:s.cash}),[10,8,12].map((cost,j)=>r('price',{item:r('kiosk.'+j),n:cost}))]
+ case 'stall':return n===6?[r('inspector'),[r('fold')]]:[r('stall',{item:r('stall.'+i),n:s.score}),s.stock.map((left,j)=>r('stock',{item:r('stall.'+j),n:left}))]
+ case 'print':return [r('print',{n:n*50,heat:s.heat}),[r(s.heat>=90?'jam':'cut50'),r('cool')]]
+ case 'alley':return [r('alley',{left:s.energy,n}),[r('dash')]]
+ case 'ties':return [r('ties',{corner:r('ties.'+n),n}),[r('fasten')]]
+ case 'ball':return [r('ball',{side,n}),lanes]
  case 'quiz':return [s.q?.prompt??'',s.q?.options??[]]
- case 'bags':return [['Slice across the dotted line','Sweep the pieces into the bag','Swipe across the gold seal'][s.stage]+' · '+s.n+'/5',['Cut','Fill','Tie']]
- case 'care':return [(s.n===0?'Bring Max the water bowl':s.n===1?'Slide the food to Max':'Stroke his forehead slowly')+' · '+s.n+'/4',['Water','Feed','Brush']]
+ case 'bags':return [r('bags.'+s.stage,{n}),[r('bags.cut'),r('bags.fill'),r('bags.tie')]]
+ case 'care':return [r('care.'+Math.min(n,2),{n}),[r('care.water'),r('care.feed'),r('care.brush')]]
  }
 }
 export function tick(s:Round,dt:number){
@@ -103,7 +106,7 @@ export function play(s:Round,b:number){
  case 'kiosk':
    s.cash-=[10,8,12][b]!
    if(s.cash<0){s.done='Over budget';return false}
-   return ['Seeds','Soda','Programme'][b]===needs[s.n]?advance(4,'In the bag'):note('Check the list',false)
+   return b===needs[s.n]?advance(4,'In the bag'):note('Check the list',false)
  case 'stall':
    if(s.n===6)return advance(7,'Packed')
    if(b!==i)return miss('Wrong item')

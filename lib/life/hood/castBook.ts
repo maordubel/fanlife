@@ -383,7 +383,7 @@ export function afterPick(flags: Readonly<Record<string, string | number | boole
 /** his name on this club: THE WORKER's on its club, the book's local name, or null (then his role) */
 export function castBookName(club: string, c: CastEntry, word: (k: string) => string): string | null {
   if (!c.name) return null
-  if (club === 'hapoel-tel-aviv') return c.name
+  if (club === 'hapoel-tel-aviv') { const k = `hood.cast.name.${c.id}`, v = word(k); return v && v !== k ? v : c.name }
   if (c.kind === 'real') return null
   const key = `hood.cast.club.${club}.${c.id}`, v = word(key)
   return v && v !== key ? v : null
@@ -393,6 +393,7 @@ export function castBookName(club: string, c: CastEntry, word: (k: string) => st
 export function castBookWords(): Record<string, string> {
   const out: Record<string, string> = {}
   for (const c of CAST_BOOK) {
+    if (c.name) out[`hood.cast.name.${c.id}`] = c.name
     const s = `hood.scene.${castSceneId(c.id)}`
     out[`${s}.see`] = c.name && c.see.startsWith(c.name) ? `{name}${c.see.slice(c.name.length)}` : c.see; out[`${s}.kicker`] = c.name ? `{name} · ${c.role}` : cap(c.role); out[`${s}.title`] = c.title; out[`${s}.say`] = c.say
     for (const q of c.picks) { out[`${s}.${q.id}`] = q.label; out[`${s}.${q.id}.after`] = q.after; out[`hood.cb.${c.id}.stay.${q.id}`] = q.stay }

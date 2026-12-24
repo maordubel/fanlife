@@ -10,6 +10,9 @@ import {onSlate} from '@/lib/life/hood/slate'
 import {roomCut, type CutRoom} from './roomCut'
 import {surfaceMaterial} from './surfaces'
 import {CUT_WALL} from './home'
+import {wallSkin} from './wallSkin'
+import {BIG_ART, FRAME_ART, wallArt, windowView, type WallArt} from './wallArt'
+import {rugTexture, type RugKind} from './rug'
 import {placeProp, type Face, type PropId, type PropPlace} from './props'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
 import type {Rect} from '@/lib/life/hood/places/lens'
@@ -28,14 +31,14 @@ export type VenueDress = {cut: CutRoom; lights: THREE.PointLight[]}
 /** each place's own palette: walls, floor, trim (the club's colour only where a supporter would put it) */
 const LOOK: Record<string, {wall: string; floor: string; trim: string; kind: 'boards' | 'tiles' | 'concrete'; warm: boolean}> = {
   cafe: {wall: '#d9c7a6', floor: '#7a5a3c', trim: '#3a2a20', kind: 'boards', warm: true},
-  workshop: {wall: '#bfb7a8', floor: '#8a8680', trim: '#4a4f58', kind: 'concrete', warm: false},
+  workshop: {wall: '#bfb7a8', floor: '#8a8680', trim: '#4a4f58', kind: 'tiles', warm: false},
   ticket: {wall: '#cfd3d6', floor: '#9a9a96', trim: '#2b2f3a', kind: 'tiles', warm: false},
   office: {wall: '#e6e1d6', floor: '#6b5a48', trim: '#3a3d44', kind: 'boards', warm: true},
   media: {wall: '#dcd6c8', floor: '#5e5a54', trim: '#2b2f3a', kind: 'boards', warm: true},
   station: {wall: '#cbc6bb', floor: '#a49e92', trim: '#3c3f48', kind: 'tiles', warm: false},
   adult_home: {wall: '#e9dfcc', floor: '#8f6c48', trim: '#5e3f29', kind: 'boards', warm: true},
   business: {wall: '#e4e0d8', floor: '#9a948a', trim: '#2b2f3a', kind: 'tiles', warm: false},
-  training: {wall: '#d6d2c8', floor: '#8d8b85', trim: '#2b2f3a', kind: 'concrete', warm: false},
+  training: {wall: '#d6d2c8', floor: '#8d8b85', trim: '#2b2f3a', kind: 'tiles', warm: false},
   park: {wall: '#8f8a80', floor: '#a49e92', trim: '#4a4f58', kind: 'concrete', warm: false},
   // the three flats (rule life-grown-up): worn and close, plain and kept, new and quiet
   flat_cheap: {wall: '#d8cfbd', floor: '#6f5a46', trim: '#3a2f27', kind: 'boards', warm: true},
@@ -59,15 +62,15 @@ export function dressVenue(c: VenueCtx): VenueDress {
   const y = p.y, T = 0.16, top = y + p.ceiling, H = top + 1.4, d = p.dir, L = p.lot, fz = p.frontZ
   const zr = (a: number, b: number) => ({z0: Math.min(a, b), z1: Math.max(a, b)})
 
-  type Bx = {m: THREE.Matrix4; c: THREE.Color; gone?: boolean}
-  const boxes: Bx[] = [], ceil: Bx[] = [], front: Bx[] = [], q = new THREE.Quaternion(), upV = new THREE.Vector3(0, 1, 0)
+  type Bx = {m: THREE.Matrix4; c: THREE.Color; gone?: boolean; axis?: 'x' | 'z'}
+  const boxes: Bx[] = [], ceil: Bx[] = [], front: Bx[] = [], paint: Bx[] = [], q = new THREE.Quaternion(), upV = new THREE.Vector3(0, 1, 0)
   let into = boxes
   const bx = (hex: string, r: Rect, y0: number, y1: number, yaw = 0) => { into.push({m: new THREE.Matrix4().compose(new THREE.Vector3((r.x0 + r.x1) / 2, (y0 + y1) / 2, (r.z0 + r.z1) / 2), q.clone().setFromAxisAngle(upV, yaw), new THREE.Vector3(Math.max(0.01, r.x1 - r.x0), Math.max(0.01, y1 - y0), Math.max(0.01, r.z1 - r.z0))), c: new THREE.Color(hex)}) }
   const at = (hex: string, x: number, z: number, w: number, dd: number, y0: number, y1: number, yaw = 0) => bx(hex, {x0: x - w / 2, x1: x + w / 2, z0: z - dd / 2, z1: z + dd / 2}, y0, y1, yaw)
   const box = keep(new THREE.BoxGeometry(1, 1, 1))
 
   /* the floors, room by room: grass with lines on the pitch, stone in the square, the place's own floor indoors */
-  const grass = keep(c.floor('concrete', std('#4f7a3c', {roughness: 0.95}))), stone = keep(c.floor('concrete', std('#a49e92', {roughness: 0.9}))), inner = keep(c.floor(lk.kind, surfaceMaterial(std, lk.kind === 'boards' ? 'parquet' : 'tile-square', lk.floor, {lite: c.lite, repeat: [6, 6], scale: 0.5})))
+  const grass = keep(c.floor('concrete', std('#4f7a3c', {roughness: 0.95}))), stone = keep(c.floor('concrete', std('#a49e92', {roughness: 0.9}))), inner = keep(c.floor(lk.kind, surfaceMaterial(std, lk.kind === 'boards' ? 'parquet' : 'tile-square', lk.floor, {lite: c.lite, repeat: [12, 12], scale: 0.5})))
   for (const r of p.rooms) { const m = new THREE.Mesh(box, r.open ? (p.id === 'park' ? stone : grass) : inner); m.scale.set(r.x1 - r.x0, y, r.z1 - r.z0); m.position.set((r.x0 + r.x1) / 2, y / 2, (r.z0 + r.z1) / 2); m.receiveShadow = true; scene.add(m) }
   const doorstep = new THREE.Mesh(box, stone); doorstep.scale.set(p.door.w + 0.6, y, 1.2); doorstep.position.set(p.door.x, y / 2, fz - d * 0.4); scene.add(doorstep)
 
@@ -88,18 +91,23 @@ export function dressVenue(c: VenueCtx): VenueDress {
     // the far wall (a doorway in it when another room is behind)
     const behind = p.rooms[i + 1]
     if (behind) for (const [a, b] of [[r.x0, (L.x0 + L.x1) / 2 - 0.8], [(L.x0 + L.x1) / 2 + 0.8, r.x1]] as const) bx(lk.wall, {x0: a, x1: b, ...zr(far, far + d * T)}, y, H)
-    else bx(lk.wall, {x0: r.x0 - T, x1: r.x1 + T, ...zr(far, far + d * T)}, y, H)
+    // the way through is a doorway: a head over it and its two posts, not a slot to the ceiling
+    if (behind) { const dx = (L.x0 + L.x1) / 2; bx(lk.wall, {x0: dx - 0.8, x1: dx + 0.8, ...zr(far, far + d * T)}, y + 2.15, H); into = boxes
+      for (const sd of [-1, 1]) bx(lk.trim, {x0: dx + sd * 0.78 - 0.05, x1: dx + sd * 0.78 + 0.05, ...zr(far - d * 0.02, far + d * (T + 0.02))}, y, y + 2.15)
+      bx(lk.trim, {x0: dx - 0.83, x1: dx + 0.83, ...zr(far - d * 0.02, far + d * (T + 0.02))}, y + 2.1, y + 2.18); into = front }
+    if (!behind) bx(lk.wall, {x0: r.x0 - T, x1: r.x1 + T, ...zr(far, far + d * T)}, y, H)
     into = boxes
     bx(lk.trim, {x0: r.x0, x1: r.x0 + 0.02, z0: r.z0, z1: r.z1}, y, y + 0.12)
     into = ceil; bx('#f1ede4', {x0: r.x0, x1: r.x1, z0: r.z0, z1: r.z1}, top, top + 0.08)
     bx('#4a4f58', {x0: r.x0 - 0.3, x1: r.x1 + 0.3, ...zr(near - d * 0.3, far + d * 0.3)}, H, H + 0.2); into = boxes
     if (first) {
-      into = front
+      into = front; const from = front.length
       for (const [a, b] of [[r.x0 - T, p.door.x - p.door.w / 2], [p.door.x + p.door.w / 2, r.x1 + T]] as const) { bx(lk.wall, {x0: a, x1: b, ...zr(near, near - d * T)}, y, y + 0.9); bx(lk.wall, {x0: a, x1: b, ...zr(near, near - d * T)}, y + 2.4, H) }
       bx(lk.wall, {x0: p.door.x - p.door.w / 2, x1: p.door.x + p.door.w / 2, ...zr(near, near - d * T)}, y + 2.35, H)
       for (const sd of [-1, 1]) bx(lk.trim, {x0: p.door.x + sd * p.door.w / 2 - 0.05, x1: p.door.x + sd * p.door.w / 2 + 0.05, ...zr(near + d * 0.02, near - d * (T + 0.02))}, y, y + 2.4)
       // the windows either side of the door: posts, a sill, the glass behind
       for (const [a, b] of [[r.x0 - T, p.door.x - p.door.w / 2], [p.door.x + p.door.w / 2, r.x1 + T]] as const) { bx(lk.trim, {x0: a, x1: b, ...zr(near - d * T, near - d * (T + 0.1))}, y + 0.86, y + 0.94); for (let x = a + 1.1; x < b - 0.4; x += 1.1) bx(lk.trim, {x0: x - 0.03, x1: x + 0.03, ...zr(near, near - d * T)}, y + 0.9, y + 2.4) }
+      for (const b of front.slice(from)) b.axis = 'z'
       into = boxes
     }
   })
@@ -119,7 +127,7 @@ export function dressVenue(c: VenueCtx): VenueDress {
     placeProp(scene, id, {shadow: !c.lite, ...o, shown: () => { for (const b of drawn) b.gone = true; packed?.(boxes) }}, keep) }
   const office = p.id === 'office' || p.id === 'ticket' || p.id === 'media' || p.id === 'business' || p.id === 'station'
   /* every prop of the bible where the plan stood it */
-  const balls: THREE.Vector3[] = [], hung: THREE.Object3D[] = []
+  const balls: THREE.Vector3[] = [], hung: THREE.Object3D[] = [], onWall: {g: THREE.Object3D; axis: 'x' | 'z'; at: number}[] = []
   const prop = (t: VenueThing) => {
     // what the bible calls it ('radio', 'kit basket'): the spot of the same id carries the word, the thing only its number
     const cx = (t.x0 + t.x1) / 2, cz = (t.z0 + t.z1) / 2, w = t.x1 - t.x0, dd = t.z1 - t.z0, o = (p.spots.find(sp => sp.id === t.id)?.object ?? t.id).toLowerCase()
@@ -194,14 +202,16 @@ export function dressVenue(c: VenueCtx): VenueDress {
         swap(m0, 'bench', {x: cx, y, z: cz, face: f, w: Math.max(w, dd), d: Math.min(w, dd) + 0.05, h: 0.62, tint: wood, tintK: 0.4}); break }
       case 'wall': { const yaw = t.face, ox = -Math.sin(yaw) * 0.22, oz = -Math.cos(yaw) * 0.22, X = cx + ox, Z = cz + oz, nx = -Math.sin(yaw) * 0.01, nz = -Math.cos(yaw) * 0.01
         if (/tactics/.test(o)) { at('#2f5a3a', X, Z, 1.1, 0.04, y + 1.1, y + 1.85, yaw); at('#e9e4d8', X + nx, Z + nz, 1.0, 0.03, y + 1.47, y + 1.48, yaw); for (let k = 0; k < 6; k++) at(k < 3 ? club : '#2f3a5a', X + nx * 2 + Math.cos(yaw) * (-0.35 + k * 0.14), Z + nz * 2 - Math.sin(yaw) * (-0.35 + k * 0.14), 0.05, 0.03, y + 1.25 + (k % 2) * 0.35, y + 1.3 + (k % 2) * 0.35, yaw); break }
-        if (/photo|frame/.test(o)) { const m0 = mark(); at('#3a2a20', X, Z, 0.5, 0.04, y + 1.35, y + 1.75, yaw); at('#c9b89a', X + nx, Z + nz, 0.42, 0.03, y + 1.39, y + 1.71, yaw); at('#6b5a4a', X + nx * 2, Z + nz * 2, 0.24, 0.02, y + 1.42, y + 1.6, yaw)
+        if (/photo|frame/.test(o)) { const m0 = mark(); at('#3a2a20', X, Z, 0.5, 0.04, y + 1.35, y + 1.75, yaw); at('#c9b89a', X + nx, Z + nz, 0.42, 0.03, y + 1.39, y + 1.71, yaw); if (typeof document !== 'undefined') picture(FRAME_ART[(pics++) % 4]!, 0.38, 0.28, X + nx * 3.4, y + 1.55, Z + nz * 3.4, yaw + Math.PI)
           // (the drawn frame's photo stays, in front: the real frame is the moulding round it)
           swap(m0, 'frame-hanging', {x: X - Math.sin(yaw) * 0.01, y: y + 1.3, z: Z - Math.cos(yaw) * 0.01, turn: yaw + Math.PI, w: 0.56, h: 0.5}, m0 + 1); break }
         if (/calendar/.test(o)) { at('#f4f2ee', X, Z, 0.36, 0.02, y + 1.2, y + 1.7, yaw); at(club, X + nx, Z + nz, 0.36, 0.02, y + 1.55, y + 1.7, yaw); for (let k = 0; k < 4; k++) at('#9a948a', X + nx, Z + nz, 0.3, 0.015, y + 1.26 + k * 0.065, y + 1.27 + k * 0.065, yaw); break }
         at(/board|notice|whiteboard|manifest|timetable|price/.test(o) ? '#f4f2ee' : lk.trim, X, Z, 0.9, 0.04, y + 1.2, y + 1.95, yaw); at(club, X, Z, 0.9, 0.05, y + 1.9, y + 1.95, yaw)
         for (let k = 0; k < 4; k++) at('#8a857c', X + nx, Z + nz, 0.6 - (k % 2) * 0.2, 0.02, y + 1.35 + k * 0.12, y + 1.37 + k * 0.12, yaw)  // lines of writing, never words
         break }
-      case 'clock': { const m = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.18, 0.18, 0.04, 20)), keep(std('#f4f2ee'))); m.rotation.x = Math.PI / 2; m.rotation.z = t.face; m.position.set(cx - Math.sin(t.face) * 0.2, y + 2.2, cz - Math.cos(t.face) * 0.2); scene.add(m); break }
+      case 'clock': { const m = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.18, 0.18, 0.04, 20)), keep(std('#f4f2ee'))); m.rotation.x = Math.PI / 2; m.rotation.z = t.face; m.position.set(cx - Math.sin(t.face) * 0.2, y + 2.2, cz - Math.cos(t.face) * 0.2); scene.add(m)
+        // a real clock face in place of the plain disc
+        placeProp(scene, 'clock', {x: cx - Math.sin(t.face) * 0.2, y: y + 2.02, z: cz - Math.cos(t.face) * 0.2, turn: t.face + Math.PI, h: 0.36, replaces: [m]}, keep); break }
       case 'small': { const floorThing = /bin|bag|box|basket|rail|lamp|bib|crate/.test(o)
         if (floorThing) {
           if (/bin/.test(o)) { const m = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.18, 0.15, 0.45, 14, 1, true)), keep(std('#4a4f58', {side: THREE.DoubleSide, roughness: 0.6, metalness: 0.4}))); m.position.set(cx, y + 0.225, cz); scene.add(m)
@@ -269,11 +279,40 @@ export function dressVenue(c: VenueCtx): VenueDress {
             pane(side<0?club:'#37566b',side*.35,.39,.22,.03,1.145,1.156)
           }
         }
+        if (!ticket && typeof document !== 'undefined') { // a home's window: the street's light behind a sash, a sill, two curtains
+          const X = (u: number, out: number) => cx + Math.cos(yaw) * u - Math.sin(yaw) * out, Z = (u: number, out: number) => cz - Math.sin(yaw) * u - Math.cos(yaw) * out
+          const v = new THREE.Mesh(keep(new THREE.PlaneGeometry(1.3, 1.15)), keep(new THREE.MeshBasicMaterial({map: keep(windowView(!!c.night)), color: c.night ? '#c8ccd8' : '#ffffff'}))); v.position.set(X(0, 0.2), y + 1.62, Z(0, 0.2)); v.rotation.y = yaw + Math.PI; scene.add(v)
+          for (const u of [-0.67, 0, 0.67]) at('#efeae0', X(u, 0.19), Z(u, 0.19), u ? 0.07 : 0.045, 0.05, y + 1.02, y + 2.23, yaw)
+          at('#efeae0', X(0, 0.19), Z(0, 0.19), 1.41, 0.05, y + 2.18, y + 2.25, yaw); at('#efeae0', X(0, 0.15), Z(0, 0.15), 1.5, 0.16, y + 1.0, y + 1.05, yaw)
+          const cloth = p.id === 'flat_luxury' ? '#d8d2c6' : p.id === 'flat_cheap' ? '#b98f74' : '#8fa9b5'
+          for (const sd of [-1, 1]) for (let k = 0; k < 4; k++) at(k % 2 ? cloth : '#' + new THREE.Color(cloth).multiplyScalar(0.86).getHexString(), X(sd * (0.62 + k * 0.085), 0.12 - (k % 2) * 0.03), Z(sd * (0.62 + k * 0.085), 0.12 - (k % 2) * 0.03), 0.09, 0.05, y + 0.75, y + 2.36, yaw)
+          at('#6b4a32', X(0, 0.11), Z(0, 0.11), 2.0, 0.035, y + 2.36, y + 2.4, yaw); break }
         const g = new THREE.Mesh(box, glass); g.scale.set(1.2, ticket ? .78 : 1, 0.03); g.rotation.y = yaw; g.position.set(cx - Math.sin(yaw) * 0.24, y + (ticket ? 1.71 : 1.6), cz - Math.cos(yaw) * 0.24); scene.add(g); break }
       default: break
     }
   }
+  let pics = p.id.length
+  const arts = new Map<WallArt, THREE.Material>()
+  const picture = (art: WallArt, w: number, h: number, px: number, py: number, pz: number, yaw: number) => {
+    if (!arts.has(art)) arts.set(art, keep(std('#ffffff', {map: keep(wallArt(art, club, second, p.id.length)), roughness: 0.7})))
+    const m = new THREE.Mesh(keep(new THREE.PlaneGeometry(w, h)), arts.get(art)!); m.position.set(px, py, pz); m.rotation.y = yaw; scene.add(m); return m
+  }
   for (const t of p.things) prop(t)
+  /* what the room is lived in with (places/venueDress.ts) */
+  for (const q of p.dress) {
+    const g = placeProp(scene, q.prop as PropId, {x: q.x, y: y + (q.y ?? 0), z: q.z, face: q.face, turn: q.turn, w: q.w, d: q.d, h: q.h, tint: q.tint, tintK: q.tintK, shadow: !c.lite && !q.hung && !q.y}, keep)
+    if (q.wall) onWall.push({g, ...q.wall}); else if (q.hung) hung.push(g)
+    // a picture in the frame: it was a black pane
+    if (q.wall && /^frame-/.test(q.prop) && typeof document !== 'undefined') {
+      const h = (q.h ?? 0.5), w = h * (q.prop === 'frame-fancy' ? 1.3 : 1.5), yaw = q.face === 'x+' ? Math.PI / 2 : q.face === 'x-' ? -Math.PI / 2 : q.face === 'z+' ? 0 : Math.PI
+      onWall.push({g: picture(FRAME_ART[pics++ % FRAME_ART.length]!, w * 0.78, h * 0.72, q.x + Math.sin(yaw) * 0.04, y + (q.y ?? 0) + h / 2, q.z + Math.cos(yaw) * 0.04, yaw), ...q.wall})
+    }
+  }
+  // the wall he faces as he comes in carries one large thing of the place's own
+  for (const rm of p.rooms) { const b = BIG_ART[`${p.id}/${rm.name}`]; if (!b || rm.open || typeof document === 'undefined') continue
+    const wz = d > 0 ? rm.z1 : rm.z0, g = new THREE.Group(), bar = keep(std(b.frame, {roughness: 0.6})), m = new THREE.Mesh(box, bar)
+    m.scale.set(b.w + 0.08, b.h + 0.08, 0.035); m.position.set(rm.x0 + b.u, y + b.y, wz - d * 0.03); g.add(m); scene.add(g)
+    g.add(picture(b.art, b.w, b.h, rm.x0 + b.u, y + b.y, wz - d * 0.052, d > 0 ? Math.PI : 0)); onWall.push({g, axis: 'z', at: wz}) }
 
   // A full-width joinery wall. The service shelf joins the two loose trays at the box office.
   if(p.id==='cafe'||p.id==='ticket'){
@@ -333,65 +372,39 @@ export function dressVenue(c: VenueCtx): VenueDress {
      shoulder, a rug under the middle of a warm room, a plant in its light corner, the lamp hanging over it */
   for (const r of p.rooms) { if (r.open) continue
     const back = d > 0 ? r.z1 : r.z0, e = 0.012, dado = '#' + new THREE.Color(lk.wall).multiplyScalar(0.86).getHexString(), skirt = '#' + new THREE.Color(lk.trim).lerp(new THREE.Color(lk.wall), 0.25).getHexString()
-    const runs: Rect[] = [{x0: r.x0, x1: r.x0 + e, z0: r.z0, z1: r.z1}, {x0: r.x1 - e, x1: r.x1, z0: r.z0, z1: r.z1}, {x0: r.x0, x1: r.x1, ...zr(back, back - d * e)}]
-    for (const q of runs) { bx(skirt, q, y, y + 0.1); bx(dado, {x0: q.x0 + (q.x0 === r.x0 ? 0.002 : -0.002), x1: q.x1 + (q.x1 === r.x1 ? -0.002 : 0.002), z0: q.z0, z1: q.z1}, y + 0.1, y + 1.1); bx(skirt, q, y + 1.1, y + 1.13) }
-    const mx = (r.x0 + r.x1) / 2, mz = (r.z0 + r.z1) / 2, rw = (r.x1 - r.x0) * 0.42, rd = (r.z1 - r.z0) * 0.36
-    // Floor work stays visible in the cutaway. These join the static instance batch.
-    const inlay = (col:string,u:number,v:number,w:number,depth:number,layer=0,angle=0) =>
-      at(col,mx+u,mz+v*d,w,depth,y+.001+layer*.003,y+.012+layer*.003,angle)
-    const ivory='#e3d3b9', ink='#303b40'
-    if (p.id==='station' || p.id==='ticket' || p.id==='training' || p.id==='business') {
-      const rail=p.id==='station', line=rail?'#436678':p.id==='ticket'?'#683a38':p.id==='training'?club:'#596861'
-      for (const side of [-1,1]) {
-        inlay(line,side*.54,0,.065,rd*1.9)
-        for(let i=-2;i<=2;i++) {
-          if(rail) inlay(ink,side*.42,i*rd*.36,.22,.045)
-          else if(p.id==='ticket') inlay(line,side*.24,i*rd*.36,.24,.055)
-          else inlay(line,side*.14,i*rd*.36,.34,.06,0,side*d*.56)
-        }
-      }
-    } else if (p.id==='workshop') {
-      for(let i=-3;i<=3;i++) {
-        inlay('#756c5e',i*rw/7,0,.018,rd)
-        inlay('#756c5e',0,i*rd/7,rw,.018,1)
-      }
-      for(let i=0;i<5;i++) inlay(i%2?club:ivory,(i-2)*.22,0,.21,.36,2,.14)
-    } else {
-      const base = ({cafe:'#23524e',media:'#344454',office:'#324c42',adult_home:'#803e38',
-        flat_cheap:'#755849',flat_average:'#385971',flat_luxury:'#aaa095'} as Record<string,string>)[p.id] ?? lk.trim
-      inlay(base,0,0,rw,rd)
-      inlay(ivory,0,0,rw-.12,rd-.12,1)
-      inlay(base,0,0,rw-.18,rd-.18,2)
-      if(p.id==='media') {
-        for(let i=-9;i<=9;i++) inlay(ivory,i*rw/23,0,.032,rd*(.12+.48*Math.abs(Math.sin(i*1.24))),3)
-      } else if(p.id==='flat_luxury' || p.id==='office') {
-        for(const side of [-1,1]) inlay(p.id==='office'?club:ink,side*rw*.33,0,.055,rd-.22,3)
-      } else if(p.id==='flat_cheap') {
-        for(let i=-4;i<=4;i++) inlay(i%2?ivory:'#b77056',0,i*rd/12,rw-.22,.05,3)
-      } else {
-        const size=Math.min(rw/7,rd/5)
-        for(let i=-2;i<=2;i++) {
-          inlay(ivory,i*rw*.16,0,size,size,3,Math.PI/4)
-          inlay(i%2?base:'#b56348',i*rw*.16,0,size*.62,size*.62,4,Math.PI/4)
-        }
-      }
+    const runs: Rect[] = [{x0: r.x0, x1: r.x0 + e, z0: r.z0, z1: r.z1}, {x0: r.x1 - e, x1: r.x1, z0: r.z0, z1: r.z1}, ...(p.rooms.indexOf(r) < p.rooms.length - 1 ? [[r.x0, (L.x0 + L.x1) / 2 - 0.83], [(L.x0 + L.x1) / 2 + 0.83, r.x1]] : [[r.x0, r.x1]]).map(([x0, x1]) => ({x0: x0!, x1: x1!, ...zr(back, back - d * e)}))] // (never across the doorway to the next room)
+    for (const q of runs) { bx(skirt, q, y, y + 0.1); into = paint; bx(dado, {x0: q.x0 + (q.x0 === r.x0 ? 0.002 : -0.002), x1: q.x1 + (q.x1 === r.x1 ? -0.002 : 0.002), z0: q.z0, z1: q.z1}, y + 0.1, y + 1.1); into = boxes; bx(skirt, q, y + 1.1, y + 1.13) }
+    const mx = (r.x0 + r.x1) / 2, mz = (r.z0 + r.z1) / 2, rw = (r.x1 - r.x0) * 0.36, rd = (r.z1 - r.z0) * 0.3
+    // a woven rug in the rooms people sit in; a station, a shop or a changing room keeps its clean floor
+    const RUG: Partial<Record<string, [string, string, RugKind]>> = {cafe: ['#23524e', '#b56348', 'diamonds'], media: ['#344454', '#8b9aa6', 'plain'], office: ['#324c42', club, 'plain'], adult_home: ['#803e38', '#b56348', 'diamonds'],
+      flat_cheap: ['#755849', '#b77056', 'stripes'], flat_average: ['#385971', '#b56348', 'diamonds'], flat_luxury: ['#aaa095', '#6f6a62', 'plain']}
+    const rug = RUG[p.id]
+    if (rug && typeof document !== 'undefined') {
+      const m = new THREE.Mesh(keep(new THREE.PlaneGeometry(rw, rd)), keep(std('#ffffff', {map: keep(rugTexture(rug[2], rug[0], '#e3d3b9', rug[1])), roughness: 0.95})))
+      m.rotation.x = -Math.PI / 2; m.position.set(mx, y + 0.012, mz); m.receiveShadow = true; scene.add(m)
     }
-    if (/cafe|office|adult_home|flat_|media|business/.test(p.id)) { const px = r.x1 - 0.45, pz = d > 0 ? r.z1 - 0.45 : r.z0 + 0.45
+    if (/office|media|business/.test(p.id)) { const px = r.x1 - 0.45, pz = d > 0 ? r.z1 - 0.45 : r.z0 + 0.45
       if (!p.things.some(t => px > t.x0 - 0.3 && px < t.x1 + 0.3 && pz > t.z0 - 0.3 && pz < t.z1 + 0.3)) {
-        const pot = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.17, 0.13, 0.32, 12)), keep(std('#9c5a3c', {roughness: 0.85}))); pot.position.set(px, y + 0.16, pz); scene.add(pot)
-        const leaf = keep(std('#3f6b34', {roughness: 0.8, flatShading: true})), lg = keep(new THREE.SphereGeometry(0.2, 6, 4))
-        for (let k = 0; k < 6; k++) { const a = k * 2.4, o = new THREE.Mesh(lg, leaf); o.position.set(px + Math.cos(a) * 0.15, y + 0.6 + (k % 3) * 0.2, pz + Math.sin(a) * 0.15); o.scale.set(1, 0.45, 1.6); o.rotation.set(0.4, a, 0.3); scene.add(o) } } }
+        placeProp(scene, 'plant', {x: px, y, z: pz, h: 1.25, shadow: !c.lite}, keep) } }
+    if (!p.dress.some(q => /lamp|fluorescent|fan/.test(q.prop) && q.side === 'm' && q.x > r.x0 && q.x < r.x1 && q.z > r.z0 && q.z < r.z1)) {
     const lamp = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.16, 0.26, 0.2, 16, 1, true)), keep(std(lk.warm ? '#d9c7a6' : '#e6e8ea', {side: THREE.DoubleSide, emissive: new THREE.Color(lk.warm ? '#ffcf91' : '#e8f0f6'), emissiveIntensity: 0.5})))
-    lamp.position.set(mx, top - 0.55, mz); lamp.userData.role = 'cut'; scene.add(lamp); hung.push(lamp) }
+    lamp.position.set(mx, top - 0.55, mz); lamp.userData.role = 'cut'; scene.add(lamp); hung.push(lamp) } }
   if (balls.length) { const bm = keep(std('#efe8d8', {roughness: 0.8})), bg = keep(new THREE.IcosahedronGeometry(0.11, 1)); for (const b of balls) { const m = new THREE.Mesh(bg, bm); m.position.copy(b); scene.add(m) } }
   void second
 
   const mat = keep(std('#ffffff', {roughness: 0.8}))
-  const pack = (list: Bx[]) => { const im = new THREE.InstancedMesh(box, mat, Math.max(1, list.length)); list.forEach((b, i) => { im.setMatrixAt(i, b.m); im.setColorAt(i, b.c) }); im.count = list.length; im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; im.receiveShadow = true; im.frustumCulled = false; scene.add(im); return im }
+  const plaster = wallSkin(std, keep, c.lite)
+  const pack = (list: Bx[], skin = mat) => { const im = new THREE.InstancedMesh(box, skin, Math.max(1, list.length)); list.forEach((b, i) => { im.setMatrixAt(i, b.m); im.setColorAt(i, b.c) }); im.count = list.length; im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; im.receiveShadow = true; im.frustumCulled = false; scene.add(im); return im }
   const mainM = pack(boxes)
   packed = list => { let i = 0; for (const b of list) { if (b.gone) continue; mainM.setMatrixAt(i, b.m); mainM.setColorAt(i, b.c); i++ } mainM.count = i; mainM.instanceMatrix.needsUpdate = true; if (mainM.instanceColor) mainM.instanceColor.needsUpdate = true }
-  const ceilM = pack(ceil), frontM = pack(front); frontM.userData.role = 'cut'; ceilM.userData.role = 'cut'
-  const cut = roomCut(frontM,[ceilM,...hung],y,CUT_WALL)
+  if (paint.length) pack(paint, plaster)
+  const ceilM = pack(ceil), frontM = pack(front, plaster); frontM.userData.role = 'cut'; ceilM.userData.role = 'cut'
+  const fall = roomCut(frontM,[ceilM,...hung],y,CUT_WALL,front.map(b=>b.axis))
+  // what hangs on a wall goes with it when the wall is lowered for the lens
+  const cut: CutRoom = (inside, instant, eye, player) => {
+    fall(inside, instant, eye, player)
+    for (const h of onWall) h.g.visible = !inside || (!!eye && !!player && (eye[h.axis] - h.at) * Math.sign(player[h.axis] - h.at) >= 0.23)
+  }
   // lit by the stage's one interior light while he is inside (no light of its own)
   const lights: THREE.PointLight[] = []
   return {cut, lights}

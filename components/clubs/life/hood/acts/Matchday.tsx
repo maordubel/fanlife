@@ -8,6 +8,8 @@ import {matchdayTheme} from './matchdayTheme'
 import March from './March'
 import Stand from './Stand'
 import {hoodWord as w} from '@/lib/life/hood/words'
+import {crewLine,crewSay} from '@/lib/life/hood/acts/crew-lines'
+import {langDir,screenLang} from '@/lib/life/hood/lang'
 import css from './Matchday.module.css'
 
 type Props={id:Id;club:string;colour:string;city?:string;name:string;still:boolean;child:boolean;mask:number;print?:string;question?:Question;boost:boolean;cue:(v:string)=>void;close:()=>void;win:(v?:{mask:number;print:string})=>void}
@@ -115,21 +117,21 @@ function RoundView(p:Props){
  const s=live.current,[title,hook,after]=reelWords(id)
  const ended=s.done&&s.time>=s.lock
  const locked=s.time<s.lock
- const [prompt,buttons]=s.done?['Full time',[]] as const:view(s)
- const banner=error?'3D unavailable on this device':mode<0?hook:paused?'Paused':ended?(s.done==='Won'?after:s.done):locked?s.feedback:prompt
+ const [prompt,buttons]=s.done?[crewLine('hood.crew.reel.full'),[]] as const:view(s)
+ const banner=error?crewLine('hood.crew.reel.no3d'):mode<0?hook:paused?w('hood.pause.title'):ended?(s.done==='Won'?after:crewSay(s.done)):locked?crewSay(s.feedback):prompt
  return <section className={hands?css.reel+" "+css.direct:css.reel} data-game={id} style={matchdayTheme(colour,city,club).vars as React.CSSProperties}>
    <canvas tabIndex={hands||art(id)?0:-1} onKeyDown={keys} key={take} ref={cv} aria-label={title} onPointerDown={brush} onPointerMove={brush} onPointerUp={hands?brush:undefined} onPointerCancel={hands?brush:undefined} onLostPointerCapture={()=>drag.current=null}/>
-   <header><div><small>LIFE / {city==='athens'?'ATHENS':'TEL AVIV'} · {club}</small>
+   <header><div><small>LIFE / {crewLine(city==='athens'?'hood.crew.say.athens':'hood.crew.say.tel-aviv')} · {club}</small>
    <strong>{title}</strong></div>
-   {mode>=0&&!ended&&!error&&<button className="min-h-tap" type="button" aria-label={paused?'Resume':'Pause'} onClick={()=>pause(!paused)}>{paused?'▶':'Ⅱ'} {id==='care'?'':Math.max(0,Math.ceil(s.duration-s.time))+'s'}</button>}
-   <button className="min-h-tap" type="button" aria-label="Close" onClick={p.close}>×</button></header>
+   {mode>=0&&!ended&&!error&&<button className="min-h-tap" type="button" aria-label={paused?w('hood.crew.resume'):crewLine('hood.crew.stand.pause')} onClick={()=>pause(!paused)}>{paused?'▶':'Ⅱ'} {id==='care'?'':crewLine('hood.crew.reel.secs',{n:Math.max(0,Math.ceil(s.duration-s.time))})}</button>}
+   <button className="min-h-tap" type="button" aria-label={w('hood.close')} onClick={p.close}>×</button></header>
    <footer>
      {mode>=0&&!paused&&!ended&&!hands&&timed(id)&&<div className={css.track}>
        <span style={{left:100*Math.max(0,target(s)-margin(s))+'%',right:100*Math.max(0,1-target(s)-margin(s))+'%'}}/>
        <i style={{left:100*wave(s)+'%'}}/></div>}
-     <div className={css.line} role="status">{mode<0&&p.name&&<b>{p.name} · </b>}{banner}</div>
-     {ended&&id==='quiz'&&<div>{question?.explain}</div>}
-     {!ended&&mode>=0&&<small>{hands?(s.time<s.until?s.feedback: id==='drum'?'Centre · Rim · Swipe up':id==='care'?'Move slowly and let Max come close':'Swipe on the workbench'):locked?'…':s.time<s.until?s.feedback:art(id)?s.cursor>=0?'Arrows • Space to paint':'Drag on the surface':timed(id)?'Act inside the bright zone':'Pick your move'} {s.combo>1?' x'+s.combo:''}</small>}
+     <div dir={langDir(screenLang())} className={css.line} role="status">{mode<0&&p.name&&<b>{p.name} · </b>}{banner}</div>
+     {ended&&id==='quiz'&&<div dir="auto">{question?.explain}</div>}
+     {!ended&&mode>=0&&<small>{!hands&&locked?'…':s.time<s.until?crewSay(s.feedback):crewLine('hood.crew.reel.how.'+(hands?id:art(id)?s.cursor>=0?'keys':'paint':timed(id)?'zone':'pick'))} {s.combo>1&&<bdi dir="ltr"> x{s.combo}</bdi>}</small>}
      <div className={css.inputs}>
        {error?<button className="min-h-tap" type="button" onClick={p.close}>{w('hood.crew.back')}</button>:mode<0?(['easy','normal','hard'] as const).map((l,i)=><button className="min-h-tap" type="button" key={l} onClick={()=>start(i)}>{w('hood.crew.level.'+l)}</button>):ended||paused?
        <><button className="min-h-tap" type="button" onClick={()=>paused?pause(false):start(mode)}>{w(paused?'hood.crew.resume':'hood.crew.replay')}</button>
