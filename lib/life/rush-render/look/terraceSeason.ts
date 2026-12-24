@@ -696,7 +696,7 @@ export function terraceSeason(c: StandCtx) {
       const rebuild=(end&&mine!==his) || era!==epoch || end!==endView || bowl!==real
       endView=end;real=bowl;yearNow=year;his=mine
       const q=!!c.quiet?.(),turned=q!==quiet;quiet=q
-      if(rebuild||(turned&&end))dress(era);else if(turned&&!real)distant(athens?Math.min(era,3):era)
+      if(rebuild||(turned&&(end||real)))dress(era);else if(turned&&!real)distant(athens?Math.min(era,3):era)
       if(people&&!quiet&&!seated){seated=true;people.set(crowd.slice(),yearNow)}
       if(rebuild||turned){plainRoot.visible=!quiet&&(!people||noPeople);for(const m of flags)m.visible=!quiet}
       old?.day(!quiet)

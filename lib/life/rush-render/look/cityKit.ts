@@ -102,7 +102,7 @@ function kitShader(m: THREE.MeshStandardMaterial, u: Uniforms) {
       // by day a pane gives back the street: the sky in its upper half, the houses across the way below (it was a black hole)
       .replace('#include <emissivemap_fragment>', `totalEmissiveRadiance += kGlow * kReady;
       if (kKind > 1.5 && kKind < 3.5) { vec3 kV = normalize(vViewPosition), kN = normalize(normal); float kUpR = dot(reflect(-kV, kN), (viewMatrix * vec4(0., 1., 0., 0.)).xyz) + sin(kL.x * 2.3 + kL.z * 1.1) * .05;
-        totalEmissiveRadiance += mix(vec3(.24, .225, .2), vec3(.46, .56, .66), smoothstep(-.06, .3, kUpR)) * (.17 + .83 * pow(1. - clamp(dot(kN, kV), 0., 1.), 5.)) * smoothstep(.4, .16, kRg) * (1. - kLit) * kReady; }`)
+        totalEmissiveRadiance += mix(vec3(.24, .225, .2), vec3(.46, .56, .66), smoothstep(-.06, .3, kUpR)) * (.17 + .83 * pow(1. - clamp(dot(kN, kV), 0., 1.), 5.)) * (1. - smoothstep(.16, .4, kRg)) * (1. - kLit) * kReady; }`)
       .replace('#include <aomap_fragment>', SHADE('kAoV'))
   }
 }

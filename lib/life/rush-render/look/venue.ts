@@ -13,7 +13,7 @@ import {CUT_WALL} from './home'
 import {wallSkin} from './wallSkin'
 import {BIG_ART, FRAME_ART, wallArt, windowView, type WallArt} from './wallArt'
 import {rugTexture, type RugKind} from './rug'
-import {venueSigns} from '@/lib/life/hood/places/venueSigns'
+import {MATCH_BOARD, venueSigns} from '@/lib/life/hood/places/venueSigns'
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import {placeProp, type Face, type PropId, type PropPlace} from './props'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
@@ -356,7 +356,7 @@ export function dressVenue(c: VenueCtx): VenueDress {
       for(let j=0;j<32;j++)panel(j%2?'#704936':'#78523c',(j-15.5)*.216,.026,.209,.042,.11,1.09)
       panel('#473328',0,.062,6.98,.12,1.09,1.17)
       board(2,2.16,1.73,.98,words.cafe,'#25423b','#f2e7d2',true)
-      board(0,2.18,1.86,.41,[words.club??c.skin.initials],club,'#f8f2e3')
+      board(0,2.18,1.86,.41,[words.club??(c.skin.initials||MATCH_BOARD)],club,'#f8f2e3')
       for(const h of [1.38,1.98]){
         panel('#50382b',-2,.135,1.94,.27,h,h+.055)
         for(let i=0;i<8;i++){

@@ -1,0 +1,23 @@
+import {describe, expect, it} from 'vitest'
+import {crewHere, crewsNow} from '@/lib/life/hood/crews'
+import {cityLevel} from '@/lib/life/hood/district/level'
+import {readDistrict} from '@/lib/life/hood/district/load'
+import {hoodLevel} from '@/lib/life/hood/level'
+
+describe('LIFE · who comes and goes together (hood/crews.ts)', {timeout: 120_000}, () => {
+  it('nobody waits at the gate of a ground with no match, and the yard empties after school', () => {
+    expect(crewHere('gate', {clock: 17 * 60, ground: false})).toBe(false); expect(crewHere('gate', {clock: 17 * 60, ground: true})).toBe(true)
+    expect(crewHere('yard', {clock: 10 * 60, ground: false})).toBe(true); expect(crewHere('yard', {clock: 20 * 60, ground: true})).toBe(false)
+    expect(crewHere(undefined, {clock: 3 * 60, ground: false})).toBe(true)
+  })
+  for (const id of ['hapoel-tel-aviv', 'panathinaikos']) it(`${id}: in the built city too, each of them once`, async () => {
+    const lv = cityLevel(hoodLevel({id, skin: {strings: {}}, cast: {}, born: 1977} as never, 3), (await readDistrict(id))!, 3)
+    const kids = lv.hood!.yardKids!, crews = lv.standers.filter(s => s.crew)
+    expect(kids.length).toBeGreaterThan(4); for (const k of kids) expect(lv.standers).toContain(k)
+    expect(crews.filter(s => s.crew === 'gate')).toHaveLength(26)
+    const night = crewsNow(lv.standers, crews, {clock: 22 * 60, ground: false})!
+    expect(night).toHaveLength(lv.standers.length - crews.length)
+    expect(crewsNow(night, crews, {clock: 22 * 60, ground: false})).toBeNull()
+    expect(new Set(crewsNow(night, crews, {clock: 17 * 60, ground: true}))).toEqual(new Set(lv.standers))
+  })
+})

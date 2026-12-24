@@ -9,3 +9,5 @@ const OF: Readonly<Record<string, VenueSigns>> = {
   panathinaikos: {...ATH, club: 'ΠΑΝΑΘΗΝΑΪΚΟΣ'},
 }
 export const venueSigns = (club: string | null | undefined): VenueSigns => OF[club ?? ''] ?? {...EN, club: null}
+/** a club's board with no name of its own to write */
+export const MATCH_BOARD = 'MATCH DAY'
