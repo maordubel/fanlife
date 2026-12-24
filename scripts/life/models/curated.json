@@ -42,6 +42,8 @@
   "games/walk-00s": {"tags": "crowd, supporters, walking, riding, march, instanced", "from": 1995, "to": 2014},
   "games/walk-20s": {"tags": "crowd, supporters, walking, riding, march, instanced", "from": 2015},
   "games/flag": {"tags": "flag, terrace, supporters, matchday"},
+  "games/cab": {"tags": "taxi, cab, car, seats, night, road, friends"}, "games/cab-door": {"tags": "car door, taxi, door"},
+  "games/field": {"tags": "pitch, grass, football, goal, net, bench, club, neighbourhood"},
   "games/crowd-80s": {"tags": "crowd, supporters, terrace, matchday, instanced", "to": 1994},
   "games/crowd-00s": {"tags": "crowd, supporters, terrace, matchday, instanced", "from": 1995, "to": 2014},
   "games/crowd-20s": {"tags": "crowd, supporters, terrace, matchday, instanced", "from": 2015},

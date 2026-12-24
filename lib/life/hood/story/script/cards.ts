@@ -293,7 +293,7 @@ export const CARDS: readonly Card[] = [
     turn: [{id: 'bench', fx: [sf('F27', 'rest', 'bench'), {bond: 'dad', n: 1}]}, {id: 'talk', fx: [sf('F27', 'rest', 'talked'), {bond: 'dad', n: 2}]}, {id: 'call', fx: [sf('F27', 'rest', 'called')]}],
     close: null, converge: talk('dad', s('m22-dads-pace', 'end')),
     aftermath: [{keep: 'dads-pace'}],
-    acts: {[s('m22-dads-pace', 'walk')]: 'dads-pace'}},
+    acts: {}},
   /* M23 · F28 / F29 — the child's first match: down to his eye, find the gap; then a thing of yours into his hands */
   {id: 'm23-eye-level', code: 'M23', scenes: ['M23', 'F28', 'F29'], of: null, needs: {has: GROWN}, age: 50, giver: ['mate', 'mate'], place: 'ground', day: 'matchday', mood: 'fast', verbs: ['one-exposure', 'four-sightlines'], fail: 'none',
     ways: [

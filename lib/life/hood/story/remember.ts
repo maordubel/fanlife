@@ -197,6 +197,14 @@ export const AFTER: readonly {mission: string; when: (s: S) => boolean; key: str
   // what the end asked of him (story/ultras.ts): the alleys, the bikes, the hotel, and their storeroom
   {mission: 'the-only-bus', when: s => Number(s.flags['ultras:gear'] ?? 0) > 0, key: 'story.mem.ultra.gear'},
   {mission: 'no-reserved-place', when: s => Number(s.flags['ultras:friend'] ?? 0) > 0, key: 'story.mem.ultra.friend'},
+  // close to somebody (mini-games wave 5): the hand, the cab, the last minutes
+  {mission: 'their-first', when: on('hand:let-go'), key: 'story.mem.close.let-go'},
+  {mission: 'their-first', when: on('hand:kept'), key: 'story.mem.close.kept'},
+  {mission: 'the-way-home', when: on('hand:held-his'), key: 'story.mem.close.held-his'},
+  {mission: 'nobody-went-home', when: s => typeof s.flags['taxi:left'] === 'string' && s.flags['taxi:left'] !== 'hero', key: 'story.mem.close.taxi-left'},
+  {mission: 'no-reserved-place', when: on('taxi:all'), key: 'story.mem.close.taxi-all'},
+  {mission: 'the-drift', when: on('mark:let-a-friend'), key: 'story.mem.close.a-friend-came'},
+  {mission: 'own-seat', when: on('mark:conceded'), key: 'story.mem.close.we-all-lost-him'},
   {mission: 'dads-last-away', when: on('crew:day:convoy'), key: 'story.mem.ultra.convoy'},
   {mission: 'their-first', when: on('crew:day:eve'), key: 'story.mem.ultra.eve'},
   {mission: 'the-calendar', when: is('act:storeroom-raid:how', 'quiet'), key: 'story.mem.ultra.raid.quiet'},

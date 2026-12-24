@@ -27,6 +27,9 @@ import type {StallS} from './stall'
 import {SWAP, type SwapS} from './swap'
 import {TOSS, type TossS} from './ballback'
 import type {PawS} from './shelter'
+import type {HandS} from './hand'
+import {fare, outside, type CabS} from './cab'
+import {MARK, type MarkS} from './mark'
 
 export function hud3d(s: Act3dState): ShellHud {
   const d = def3d(s.act), left = s.limit > 0 ? Math.max(0, s.limit - s.t) : null
@@ -51,6 +54,9 @@ export function count3d(s: Act3dState): {n: number; of: number} | null {
     case 'press': { const x = s as PressS; return {n: x.fed, of: PRESS.sheets} }
     case 'swap': { const x = s as SwapS; return x.phase === 'wall' || x.phase === 'end' ? {n: x.thrown.filter(c => c.mine).length, of: SWAP.throws} : {n: Math.min(SWAP.deals, x.deal + 1), of: SWAP.deals} }
     case 'toss': return {n: (s as TossS).good, of: TOSS.balls}
+    case 'hand': return {n: (s as HandS).tales, of: 3}
+    case 'cab': { const x = s as CabS; return {n: x.all.length - outside(x).length, of: x.all.length} }
+    case 'mark': { const x = s as MarkS; return {n: x.wins + x.corners, of: MARK.attacks} }
     default: return null
   }
 }
@@ -78,6 +84,9 @@ export function stat3d(s: Act3dState): {key: string; vars: Record<string, string
     case 'swap': { const x = s as SwapS; return {key: x.took ? `${k}.wall` : k, vars: {n: String(x.won), of: String(x.gave)}} }
     case 'toss': { const x = s as TossS; return {key: x.goal ? `${k}.goal` : k, vars: {n: String(x.good), of: String(x.given)}} }
     case 'paw': { const x = s as PawS; return {key: x.v === 'max' ? `${k}.max` : x.spooked ? k : `${k}.gentle`, vars: {n: String(Math.round(x.clean * 100)), of: String(x.spooked)}} }
+    case 'hand': { const x = s as HandS; return {key: x.v === 'old' ? `${k}.old` : x.slips ? `${k}.lost` : k, vars: {n: String(x.tales), of: '3'}} }
+    case 'cab': { const x = s as CabS, out = outside(x).length; return {key: out ? `${k}.left` : k, vars: {n: String(x.all.length - out), of: String(fare(x))}} }
+    case 'mark': { const x = s as MarkS; return {key: x.goals ? `${k}.goal` : x.corners ? `${k}.friend` : k, vars: {n: String(x.wins + x.corners), of: String(x.n)}} }
     case 'capo': { const x = s as CapoS; return {key: k, vars: {n: String(x.landed), of: String(Math.round(100 * loudness(x)))}} }
     default: { const x = s as ChantS; return {key: 'story.act3d.stat.chant', vars: {n: String(x.inTime), of: String(x.rounds)}} }
   }

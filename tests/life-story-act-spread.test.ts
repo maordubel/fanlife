@@ -14,7 +14,7 @@ import {describe, expect, it} from 'vitest'
 import {MISSIONS} from '@/lib/life/hood/story/director'
 import {TRACKS} from '@/lib/life/hood/story/tracks'
 import {ACT_WINDOW, actRepeats, nodeActs, storyOrder} from '@/lib/life/hood/story/story-order'
-import {ARC_GAMES, HAND_ACTS, WHO_WAS_THERE, wayAct, wayActBase} from '@/lib/life/hood/story/way-acts'
+import {ARC_GAMES, HAND_ACTS, IN_FULL_AT, WHO_WAS_THERE, wayAct, wayActBase} from '@/lib/life/hood/story/way-acts'
 import {SPREAD} from '@/lib/life/hood/story/way-acts-spread'
 import {actAfterSay} from '@/lib/life/hood/story/script'
 import {STORY_WORDS} from '@/lib/life/hood/story/words'
@@ -89,6 +89,8 @@ describe('the spread of the mini-games', () => {
     expect(mds.length).toBe(24)
     for (const m of mds) for (const a of m.approaches) {
       const w = wayAct(m, a.id); if (!w) continue
+      // (chosen by hand, and played whole in the street: it opens on the line of whoever asks)
+      if (IN_FULL_AT[`${m.id}/${a.id}`]) { expect(w.act).toBe(IN_FULL_AT[`${m.id}/${a.id}`]!.act); continue }
       expect(HAND_ACTS[m.id]?.[a.id], `${m.id}/${a.id} has a hand list`).toBeDefined()
       expect(HAND_ACTS[m.id]![a.id], `${m.id}/${a.id}`).toContain(w.act)
     }

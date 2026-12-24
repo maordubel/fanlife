@@ -503,6 +503,13 @@ const EN = {
   'story.s.gang-after-loss.joke': '“What’s worse than that? Being them.”', 'story.s.gang-after-loss.after': '“See? Still a gang.”',
   'story.mem.gang.gate': 'The one who’s always first is already at the front, saving your place.', 'story.mem.gang.results': 'The one with the notebook writes tonight down before the whistle.', 'story.mem.gang.joker': 'The joker has the whole end singing before it starts.',
   // what the crew's games left with him (ultras.ts), said by the people years later
+  'story.mem.close.let-go': 'He takes the little hand before you can. “This one I do not let go of either.”',
+  'story.mem.close.kept': 'Same stairs, same coats. This time the small hand is in yours.',
+  'story.mem.close.held-his': 'You slow down where he used to stop for breath. Nobody asks why.',
+  'story.mem.close.taxi-left': '“Everybody home,” somebody says. “Except the night of the taxi.” They all look at you.',
+  'story.mem.close.taxi-all': 'All of you in one cab, and a flag out of the window. Today it would take two.',
+  'story.mem.close.a-friend-came': 'You held him on the line until a friend came. Now it is your turn to come.',
+  'story.mem.close.we-all-lost-him': 'They still bring up that goal. “We all lost him,” somebody always says.',
   'story.mem.crew.run': 'He still tells it to anyone who listens: the bus was right there, and you went back for him.',
   'story.mem.crew.rumble': 'Your score is still chalked up at the café. Nobody dared wipe it.',
   'story.mem.crew.wall': 'The wall at the corner has been painted over twice. They kept your letters.',

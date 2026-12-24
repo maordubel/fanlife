@@ -16,6 +16,9 @@ import {CHALLENGES} from './challenge/table'
 import {STOREROOM} from '../acts3d/sneak'
 import {MOSAIC_RAISE} from '../acts3d/mosaic'
 import {PRESS_NIGHT} from '../acts3d/press'
+import {DADS_HAND} from '../acts3d/hand'
+import {HOLD_RESULT} from '../acts3d/mark'
+import {ONE_TAXI} from '../acts3d/cab'
 import {actAfterSay} from './script'
 import {byOf, giverById} from './givers'
 import {actFits, actStage, placeOfAct, placeSet, type ActStage, type SetId} from '../acts/stage'
@@ -28,6 +31,11 @@ export type WayAct = {act: ActId; /** the index in the way's steps after which i
 
 /** where the display and the print are the whole of the way, and his mate is beside him: played in the world, with his own design (`acts3d/{mosaic,press}.ts`) */
 export const IN_FULL: Readonly<Record<string, ActId>> = {'the-end/carry': MOSAIC_RAISE, 'stand-through-it/with-dad': MOSAIC_RAISE, 'r-ter-s3/carry-it-in': MOSAIC_RAISE, 'r-ter-s4/the-tunnel': MOSAIC_RAISE, 'the-arts-page/print-room': PRESS_NIGHT, 'the-bucket/the-banner': PRESS_NIGHT}
+/** the wave of the hands (acts3d/{hand,cab,mark}.ts): each opens on the line of whoever asks for it, in the variant of that year */
+export const IN_FULL_AT: Readonly<Record<string, {act: ActId; say: string; v?: string}>> = {
+  'md18-way-out/pace': {act: DADS_HAND, say: 'story.s.md18-way-out.pace'}, 'm22-dads-pace/walk': {act: DADS_HAND, say: 'story.s.m22-dads-pace.walk', v: 'old'}, 'm22-dads-pace/wait': {act: DADS_HAND, say: 'story.s.m22-dads-pace.walk', v: 'old'},
+  'loyal-taxi/pool-it': {act: ONE_TAXI, say: 'story.s.loyal-taxi.pool'}, 'md23-defend/track': {act: HOLD_RESULT, say: 'story.s.md23-defend.track'},
+}
 /** the chapters of the written life: the game that is that chapter's moment (a way's own entry beats the chapter's) */
 export const CHAPTER_ACTS: Readonly<Record<string, ActId | Readonly<Record<string, ActId>>>> = {
   // the batteries paid for at the window, the scarf tied, the noise through the neighbour's wall is echoed (audit 21.12.2026)
@@ -186,6 +194,8 @@ export function wayAct(m: Pick<Mission, 'id' | 'approaches' | 'giver' | 'place'>
   if (!b) return null
   const spread = SPREAD[`${m.id}/${approachId}`], full = IN_FULL[`${m.id}/${approachId}`]
   if (full) return {act: full, at: b.at}
+  const mine = IN_FULL_AT[`${m.id}/${approachId}`], at = mine ? m.approaches.find(x => x.id === approachId)!.steps.findIndex(st => st.do === 'talk' && st.say === mine.say) : -1
+  if (mine && at >= 0) return {act: mine.act, at, ...(mine.v ? {v: mine.v} : {})}
   return {act: spread && b.pool.includes(spread) ? spread : b.act, at: b.at, ...(b.v ? {v: b.v} : {})}
 }
 /** the same, as the body that carries it would play it, before the spread (the asker's map is generated from this: no loop) */

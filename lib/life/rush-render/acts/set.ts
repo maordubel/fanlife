@@ -16,7 +16,7 @@ type Keep = <T extends {dispose(): void}>(x: T) => T
 export type SetId = 'terrace' | 'court' | 'gate' | 'flare' | 'drum' | 'flag' | 'crowd-80s' | 'crowd-00s' | 'crowd-20s' | 'walk-80s' | 'walk-00s' | 'walk-20s'
   | 'alley' | 'washing' | 'doorway' | 'nook' | 'doors' | 'store' | 'shelf' | 'shutter' | 'street' | 'stall' | 'hotel' | 'tabor' | 'roll' | 'bag' | 'box' | 'signal'
   | 'hall' | 'roller' | 'bucket' | 'press' | 'crank' | 'guillotine' | 'megaphone'
-  | 'counter' | 'corner' | 'table' | 'touch' | 'wall-end' | 'pen' | 'brush' | `goods-${'scarf' | 'cap' | 'cup' | 'flag' | 'cone' | 'drink' | 'paper'}`
+  | 'cab' | 'cab-door' | 'field' | 'counter' | 'corner' | 'table' | 'touch' | 'wall-end' | 'pen' | 'brush' | `goods-${'scarf' | 'cap' | 'cup' | 'flag' | 'cone' | 'drink' | 'paper'}`
 export const setFile = (id: SetId): string => `/life/games/${id}.glb`
 const CACHE = new Map<SetId, Promise<THREE.Group | null>>()
 /** one download a piece for the visit; one that failed is asked for again the next time an act opens */

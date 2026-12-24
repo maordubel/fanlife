@@ -18,6 +18,9 @@ import {manU,STALL,urgent,type StallS} from '../acts3d/stall'
 import {tell,type SwapS} from '../acts3d/swap'
 import {alone,type TossS} from '../acts3d/ballback'
 import {body,PEN,type PawS} from '../acts3d/shelter'
+import {clearOf,coming,type HandS} from '../acts3d/hand'
+import {moans,outside,ready,type CabS} from '../acts3d/cab'
+import {MARK,pinning,winnable,type MarkS} from '../acts3d/mark'
 import {callOff, ROPE, type RopeS} from '../acts3d/rope'
 import {inBeam, type Raid, COMBO} from './arcs'
 import {goalsOf, STREET, type Street} from './scenes/street-football'
@@ -59,6 +62,9 @@ export function liveCue(id:ActId,state:ActState|Act3dState,selected=false,tr?:Tr
   if(kind==='swap'){const x=state as unknown as SwapS;return cue(x.phase==='riffle'?L(tell(x)>0?'swap-pull':'swap-flick'):x.phase==='wall'&&x.turn%2===1?L('swap-throw'):'',tell(x)>0)}
   if(kind==='toss'){const x=state as unknown as TossS;return cue(x.phase==='held'||x.phase==='in'?L(x.v==='gate'||alone(x,x.free)>0?'toss-pull':'toss-wait'):'')}
   if(kind==='paw'){const x=state as unknown as PawS,stiff=x.phase==='near'&&x.v==='first'&&body(x)==='stiff';return cue(x.phase==='end'||(x.phase==='near'&&x.v==='max')?'':L(stiff?'paw-lift':x.phase==='near'?'paw-creep':x.phase==='hand'?'paw-hold':x.phase==='brush'?'paw-brush':'paw-walk'),stiff,x.phase==='hand'?x.held/PEN.holdS:undefined)}
+  if(kind==='hand'){const x=state as unknown as HandS,c=coming(x),near=c&&c.v<6.5?c:null;return cue(x.phase==='lost'?L('hand-raise'):x.phase!=='walk'?'':!x.finger?L('hand-take'):x.stop?L('hand-still'):near&&!clearOf(x,near)?L(near.k==='small'?'hand-up':near.k==='left'?'hand-right':'hand-left'):L('hand-close'),x.phase==='lost'||!!(near&&!clearOf(x,near)))}
+  if(kind==='cab'){const x=state as unknown as CabS;return cue(x.phase!=='load'?'':ready(x)&&!moans(x)?L('cab-go'):outside(x).length||x.held?L('cab-drag'):x.flag==='kerb'?L('cab-flag'):L('cab-go'),ready(x)&&!moans(x))}
+  if(kind==='mark'){const x=state as unknown as MarkS;return cue(x.phase!=='come'?'':L(winnable(x)?'mark-now':pinning(x)?'mark-pin':'mark-slide'),winnable(x),pinning(x)?x.pinned/MARK.sideS:undefined)}
   if(kind==='capo'){const x=state as unknown as CapoS,weak=weakest(x);return cue(L(x.callT!==null?'capo-drum':facing(x)!==weak&&x.voice[weak]<.42?(weak<facing(x)?'capo-left':'capo-right'):'capo-hold'),x.callT!==null)}
   const base=tr?tr(`story.act.${id}.touch`):guide[id][1]
   switch(id){

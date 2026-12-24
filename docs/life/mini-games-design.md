@@ -91,6 +91,18 @@ What each leaves: the pieces that got through, a street he drummed and a road he
 | Ball | the fifteen-year-old ball boy whose quick throw led to a goal in 2019 (skysports.com, fourfourtwo.com, itv.com) | the goal belongs to whoever saw the free man; he does not see it himself | a named night, a named club |
 | Shelter | fear and trust in shelter dogs (bestfriends.org, aspca.org, vmc.vet.osu.edu, sites.tufts.edu) | sideways, low, no eyes, let him come, short strokes with the fur | a meter that fills by tapping, food as a button |
 
+## Wave 5: the same, close to somebody
+
+Each of the three takes the place of a tap that was already in the script; none is added on top.
+
+| Game | What was looked up | What was taken | What was left out |
+|---|---|---|---|
+| Dad's hand | how ICO was built round one held hand (gamedeveloper.com, nme.com); what clubs and paediatricians tell families about crowds (manutd.com, supporterservices.mancity.com, aboutkidshealth.ca) | the hand is the only control, and it is felt by what it cannot do; whoever is lost stands still and is found | a map, a timer on the glass, a stranger to be afraid of |
+| One taxi | little that is solid: store pages and comments on car and carrying games. Treated as a hint only | whoever sits badly says so with his body, and the plan is seen from above | upgrades, a score per passenger |
+| Hold the result | how one against one is taught: delay, side on, show him the line (thefa.com, soccercoachingpro.com, coachingamericansoccer.com, icoachfootball.net) | the wait is the skill; the ball that runs too far is the moment; a friend is a way to win | a tackle from behind, a foul that pays |
+
+**Which tool, and why.** Blender: the cab with its roof off, its door, the pitch with the goal behind him. The hands are the engine's own IK on the cast's bodies, so the grip is a grip. The entry and the exit are the act's film (`film.ts`), cut on the owner's tracks. HyperFrames and VOX were not used here: nothing in the three is a title sequence or a recorded voice.
+
 ## The film in the head
 
 The song each game is directed to, and the film it is. The songs are references for pace only and are never played; the last column is the owner's own track that plays.
@@ -111,6 +123,9 @@ The song each game is directed to, and the film it is. The songs are references 
 | Six hundred cards | "Also sprach Zarathustra", Richard Strauss | a curtain that is made of people | blank, blank, then all of it at once | Steps to the Terrace |
 | The hand press | "Working in the Coal Mine", Lee Dorsey | the back room, before the police | inserts: a hand, a wheel, a sheet | Hustle |
 | Leading the end | "We Will Rock You", Queen | a conductor who cannot see the orchestra's audience | the goal is only on their faces | Street Match Point, under the crowd |
+| Dad's hand | "Father and Son", Cat Stevens | a small person in a film made of coats | from his height, and once, when the hand is gone, from behind his neck | Maps of Copper and Clay |
+| One taxi | "Road to Nowhere", Talking Heads | six people, one lift, one night | from above like a box being packed; at the end the lamp of the cab, small | Cobblestones and Saltwater |
+| Hold the result | "Eye of the Tiger", Survivor | the last round, and he is only the one who stands there | low at the feet, no music for the half second before the leg | Street Match Point |
 | Loading the bus (wave 6) | "The Magnificent Seven", Elmer Bernstein | the crew gathers | one insert for each thing that goes in; the late friend arrives in the wing mirror | to be chosen in the wave |
 | The bikes, and the short cut through the market | "Lust for Life", Iggy Pop | the convoy | his hand on the throttle, then all of them behind it | Cobblestones and Saltwater |
 

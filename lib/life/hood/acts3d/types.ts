@@ -14,7 +14,7 @@ import type {ActId} from '../story/script/types'
 
 export type L3 = {u: number; y: number; v: number}
 export type Stars = 0 | 1 | 2 | 3
-export type Kind = 'kick' | 'carry' | 'run' | 'rope' | 'chant' | 'spray' | 'frisk' | 'sneak' | 'convoy' | 'march' | 'wake' | 'cloth' | 'mosaic' | 'press' | 'capo' | 'stall' | 'swap' | 'toss' | 'paw'
+export type Kind = 'kick' | 'carry' | 'run' | 'rope' | 'chant' | 'spray' | 'frisk' | 'sneak' | 'convoy' | 'march' | 'wake' | 'cloth' | 'mosaic' | 'press' | 'capo' | 'stall' | 'swap' | 'toss' | 'paw' | 'hand' | 'cab' | 'mark'
 
 /** a body in the act's picture: where, which way (local yaw: 0 faces +v, positive turns toward -u), and how */
 export type ArenaPose = {speed?: number; gesture?: 'kick' | 'cheer' | 'lift' | 'hold' | 'point' | 'wave' | null; celebrate?: boolean; carry?: boolean; effort?: number; joy?: number; lean?: number; lookDown?: number; crouch?: number; knees?: boolean; panting?: boolean; scarfUp?: boolean
@@ -92,7 +92,14 @@ export type SwapScene = {k: 'swap'; v: 'yard' | 'cafe'; phase: 'show' | 'riffle'
 export type TossScene = {k: 'toss'; v: 'pitch' | 'gate'; ball: L3; roar: number; men: readonly {u: number; v: number; y: number; ours: boolean; alone: number}[]; path: readonly L3[]; land: L3 | null; bad: boolean; goal: boolean}
 /** the shelter's yard (shelter.ts) */
 export type PawScene = {k: 'paw'; v: 'first' | 'max'; phase: 'near' | 'hand' | 'brush' | 'out' | 'end'; dog: {u: number; v: number; face: number; does: string; speed: number}; body: 'easy' | 'unsure' | 'stiff'; fear: number; trust: number; held: number; clean: number; zone: {u: number; y: number} | null; brush: L3 | null; hair: number; lead: number}
-export type ArenaScene = StallScene | SwapScene | TossScene | PawScene | ClothScene | MosaicScene | PressScene | CapoScene | SneakScene | ConvoyScene | MarchScene | WakeScene | FriskScene | KickScene | CarryScene | RunScene | RopeScene | ChantScene | SprayScene
+/** the way out on a father's hand (hand.ts): where the two hands are, and who is coming */
+export type HandScene = {k: 'hand'; v: 'first' | 'old'; phase: 'walk' | 'lost' | 'found' | 'end'; along: number; speed: number; hand: L3 | null; grip: number; held: boolean; pull: number; comers: readonly {k: 'left' | 'right' | 'small'; v: number; who: number; id: number}[]; next: {k: 'left' | 'right' | 'small'; near: number} | null; up: number; look: number; dad: {u: number; v: number}; still: number | null}
+type CabSeat = 'front' | 'left' | 'mid' | 'right'
+/** one cab and all of them (cab.ts) */
+export type CabScene = {k: 'cab'; v: 'first' | 'pool'; drove: number; squeeze: number; doors: number; flag: {k: 'kerb' | 'across' | 'out' | 'held'; at: L3}; over: CabSeat | null; held: L3 | null; free: readonly CabSeat[]; /** whoever sits badly */ sore: readonly L3[]; patience: number; fare: number; ready: boolean; feet: readonly {u: number; v: number}[]}
+/** one against one on their own pitch (mark.ts) */
+export type MarkScene = {k: 'mark'; phase: 'come' | 'won' | 'past' | 'corner' | 'set' | 'end'; ball: L3; open: number; now: boolean; at: {u: number; v: number}; him: {u: number; v: number}; pin: number; roar: number; goal: boolean}
+export type ArenaScene = HandScene | CabScene | MarkScene | StallScene | SwapScene | TossScene | PawScene | ClothScene | MosaicScene | PressScene | CapoScene | SneakScene | ConvoyScene | MarchScene | WakeScene | FriskScene | KickScene | CarryScene | RunScene | RopeScene | ChantScene | SprayScene
 
 export type ArenaFrame = {
   act: ActId

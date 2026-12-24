@@ -322,6 +322,74 @@
    ]
   },
   {
+   "id": "games/cab",
+   "kind": "game",
+   "tags": [
+    "taxi",
+    "cab",
+    "car",
+    "seats",
+    "night",
+    "road",
+    "friends"
+   ],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/games/cab.glb",
+   "phone": null,
+   "far": null,
+   "kb": 91,
+   "phoneKb": null,
+   "tris": 2898,
+   "farTris": null,
+   "draws": 8,
+   "size": [
+    2.04,
+    1.58,
+    4.37
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/rush-render/acts/arena.ts",
+    "lib/life/rush-render/acts/close.ts",
+    "lib/life/rush-render/acts/set.ts",
+    "lib/life/rush-render/stage.ts"
+   ]
+  },
+  {
+   "id": "games/cab-door",
+   "kind": "game",
+   "tags": [
+    "car door",
+    "taxi",
+    "door"
+   ],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/games/cab-door.glb",
+   "phone": null,
+   "far": null,
+   "kb": 9,
+   "phoneKb": null,
+   "tris": 94,
+   "farTris": null,
+   "draws": 3,
+   "size": [
+    0.09,
+    0.95,
+    0.81
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/rush-render/acts/close.ts",
+    "lib/life/rush-render/acts/set.ts"
+   ]
+  },
+  {
    "id": "games/corner",
    "kind": "game",
    "tags": [
@@ -564,6 +632,42 @@
    ]
   },
   {
+   "id": "games/field",
+   "kind": "game",
+   "tags": [
+    "pitch",
+    "grass",
+    "football",
+    "goal",
+    "net",
+    "bench",
+    "club",
+    "neighbourhood"
+   ],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/games/field.glb",
+   "phone": null,
+   "far": null,
+   "kb": 413,
+   "phoneKb": null,
+   "tris": 14158,
+   "farTris": null,
+   "draws": 16,
+   "size": [
+    24.05,
+    8.71,
+    46.2
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/rush-render/acts/close.ts",
+    "lib/life/rush-render/acts/set.ts"
+   ]
+  },
+  {
    "id": "games/flag",
    "kind": "game",
    "tags": [
@@ -591,6 +695,7 @@
    ],
    "source": "own work, built in Blender in this repository",
    "usedIn": [
+    "lib/life/rush-render/acts/close.ts",
     "lib/life/rush-render/acts/hands.ts",
     "lib/life/rush-render/acts/set.ts",
     "lib/life/rush-render/acts/ultras.ts",
@@ -1337,6 +1442,7 @@
    ],
    "source": "own work, built in Blender in this repository",
    "usedIn": [
+    "lib/life/rush-render/acts/close.ts",
     "lib/life/rush-render/acts/hands.ts",
     "lib/life/rush-render/acts/set.ts",
     "lib/life/rush-render/acts/ultras.ts",
@@ -4761,6 +4867,7 @@
     "lib/life/hood/story/drama/worker-talks.gen.ts",
     "lib/life/hood/story/ultras.ts",
     "lib/life/hood/studio.ts",
+    "lib/life/rush-render/acts/close.ts",
     "lib/life/rush-render/acts/hands.ts",
     "lib/life/rush-render/cine/players.ts",
     "lib/life/rush-render/flat.ts",
