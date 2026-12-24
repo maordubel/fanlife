@@ -17,6 +17,8 @@ import { CORE_CLUB_IDS, loadClub } from '@/lib/clubs/resolver'
  */
 
 const ALBUM_STICKERS = 'content/generated/album-stickers.json'
+/** the men pressed for LIFE's season pages: only their free photographs carry a credit */
+const LIFE_STICKERS = 'content/generated/album-life-faces.json'
 const ALBUM_CLUBS = 'content/generated/album-clubs.json'
 const MANUAL = 'content/manual'
 
@@ -85,7 +87,8 @@ function cardSet(file: string): string {
 
 /** Every face on THE ALBUM's stickers, by where it came from. */
 export function albumFaces(root: string = process.cwd()): AlbumFaces {
-  const stickers = readJson<{ stickers: Record<string, Sticker> }>(root, ALBUM_STICKERS).stickers
+  const read = (file: string) => readJson<{ stickers: Record<string, Sticker> }>(root, file).stickers
+  const stickers = { ...read(ALBUM_STICKERS), ...read(LIFE_STICKERS) }
   const clubs = readJson<Record<string, { name?: string }>>(root, ALBUM_CLUBS)
   const commons: CommonsFace[] = []
   const sets = new Map<string, number>()

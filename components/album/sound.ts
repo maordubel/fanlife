@@ -62,6 +62,12 @@ export const albumSound={
  },
  /** the thumb smoothing it down */
  smooth(){const c=ac();if(c){const s=noise(c,0.35,t=>Math.sin(Math.PI*t)*0.6);out(c,s,0.12,'bandpass',1800,0.5);s.start()}},
+ /** a bubble of air pushed out from under it */
+ pop(){
+  const c=ac();if(c){const o=c.createOscillator(),g=c.createGain(),t=c.currentTime;o.type='sine';o.frequency.setValueAtTime(420,t);o.frequency.exponentialRampToValueAtTime(980,t+0.05)
+   g.gain.setValueAtTime(0.16,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.07);o.connect(g).connect(c.destination);o.start(t);o.stop(t+0.08)}
+  buzz(9)
+ },
  /** a page of the album turning */
  page(){
   const c=ac();if(c){const s=noise(c,0.38,t=>Math.sin(Math.PI*Math.pow(t,0.7))*(0.6+0.4*Math.random()));out(c,s,0.3,'bandpass',1300,0.4);s.start()}

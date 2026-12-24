@@ -1,0 +1,254 @@
+{
+ "note": "THE ALBUM / LIFE: what the painter is told about a man with no picture at all, by name: his country, and his skin tone (0 fair … 6 dark brown) only where the era's default would paint him plainly wrong. A hint for a painted portrait, never a fact shown to a fan. A man measured from his own picture (sources.traits) does not read this file.",
+ "looks": {
+  "Ibezito Ogbonna": {
+   "nation": "Nigerian",
+   "skin": 6,
+   "hair": "black"
+  },
+  "Biscotte Embala": {
+   "nation": "Bissau-Guinean",
+   "skin": 6,
+   "hair": "black"
+  },
+  "Samuel Yeboah": {
+   "nation": "Ghanaian",
+   "skin": 6,
+   "hair": "black"
+  },
+  "Daniel Dapaah": {
+   "nation": "Ghanaian",
+   "skin": 6,
+   "hair": "black"
+  },
+  "Douglas Owusu": {
+   "nation": "Ghanaian",
+   "skin": 6,
+   "hair": "black"
+  },
+  "Joseph Ganda": {
+   "nation": "Israeli of African descent",
+   "skin": 6,
+   "hair": "black"
+  },
+  "Yannick Lelindal": {
+   "nation": "French of African descent",
+   "skin": 5,
+   "hair": "black"
+  },
+  "Barukh Dego": {
+   "nation": "Ethiopian-Israeli",
+   "skin": 5,
+   "hair": "black"
+  },
+  "Xande Silva": {
+   "nation": "Portuguese of African descent",
+   "skin": 5,
+   "hair": "black"
+  },
+  "Cláudemir Pereira": {
+   "nation": "Brazilian",
+   "skin": 4,
+   "hair": "black"
+  },
+  "Caio Alves": {
+   "nation": "Brazilian",
+   "skin": 4,
+   "hair": "black"
+  },
+  "Eduardo Marrakesh": {
+   "nation": "Brazilian",
+   "skin": 3
+  },
+  "Chico": {
+   "nation": "Brazilian",
+   "skin": 3
+  },
+  "Loizos Loizou": {
+   "nation": "Cypriot"
+  },
+  "Besart Abdurahimi": {
+   "nation": "Croatian"
+  },
+  "Igor Shkvyrin": {
+   "nation": "Uzbek of Russian descent",
+   "skin": 1,
+   "hair": "light"
+  },
+  "Sergey Pogodin": {
+   "nation": "Ukrainian",
+   "skin": 1,
+   "hair": "light"
+  },
+  "Damian Lukasik": {
+   "nation": "Polish",
+   "skin": 1,
+   "hair": "light"
+  },
+  "Ioan Marcu": {
+   "nation": "Romanian"
+  },
+  "Ahmed Abed": {
+   "nation": "Arab Israeli"
+  },
+  "Ramzi Safuri": {
+   "nation": "Arab Israeli"
+  },
+  "Maharan Al-Lala": {
+   "nation": "Arab Israeli"
+  },
+  "Ahmed Mussa": {
+   "nation": "Arab Israeli"
+  },
+  "Araquem de Melo": {
+   "nation": "Brazilian",
+   "skin": 4,
+   "hair": "black"
+  },
+  "Juan Ramón Verón": {
+   "nation": "Argentine"
+  },
+  "Carlos Linaris": {
+   "nation": "Argentine"
+  },
+  "Roberto Gramajo": {
+   "nation": "Argentine"
+  },
+  "Luis Andreuchi": {
+   "nation": "Argentine"
+  },
+  "Juan Ramon Rocha": {
+   "nation": "Argentine"
+  },
+  "Roque Alfaro": {
+   "nation": "Argentine"
+  },
+  "Juan José Oré": {
+   "nation": "Peruvian",
+   "skin": 4,
+   "hair": "black"
+  },
+  "Tschen La Ling": {
+   "nation": "Dutch of Chinese descent",
+   "hair": "black"
+  },
+  "Walter Wagner": {
+   "nation": "German",
+   "skin": 1,
+   "hair": "brown"
+  },
+  "Arne Dokken": {
+   "nation": "Norwegian",
+   "skin": 0,
+   "hair": "blond"
+  },
+  "Jan Michaelsen": {
+   "nation": "Danish",
+   "skin": 0,
+   "hair": "blond"
+  },
+  "Mattias Johansson": {
+   "nation": "Swedish",
+   "skin": 0,
+   "hair": "light"
+  },
+  "Doru Nicolae": {
+   "nation": "Romanian"
+  },
+  "Jozef Wandzik": {
+   "nation": "Polish",
+   "skin": 1
+  },
+  "József Fitos": {
+   "nation": "Hungarian",
+   "skin": 1
+  },
+  "Bledar Kola": {
+   "nation": "Albanian"
+  },
+  "Daniel Šarić": {
+   "nation": "Croatian",
+   "skin": 1
+  },
+  "Nikola Budišić": {
+   "nation": "Croatian"
+  },
+  "Fikret Mujkić": {
+   "nation": "Bosnian"
+  },
+  "Zlatan Nalić": {
+   "nation": "Bosnian"
+  },
+  "Borivoje Djordjević": {
+   "nation": "Serbian"
+  },
+  "Chris Kalantzis": {
+   "nation": "Greek-Australian"
+  },
+  "Demetris Kizas": {
+   "nation": "Cypriot"
+  },
+  "Tomas Lafchis": {
+   "nation": "Bulgarian"
+  },
+  "Joshua Cohen": {
+   "nation": "American",
+   "hair": "brown"
+  },
+  "Rafi Cohen": {
+   "nation": "Israeli"
+  },
+  "John Hughes": {
+   "nation": "Scottish",
+   "skin": 1,
+   "hair": "brown"
+  },
+  "Nemanja Nikolić": {
+   "nation": "Montenegrin",
+   "hair": "dark"
+  },
+  "Pablo González": {
+   "nation": "Spanish",
+   "hair": "dark"
+  },
+  "Júlio César": {
+   "nation": "Brazilian",
+   "skin": 5,
+   "hair": "black"
+  },
+  "Víctor Sánchez": {
+   "nation": "Spanish",
+   "hair": "dark"
+  },
+  "Daniel Batista": {
+   "nation": "Cape Verdean-Greek",
+   "skin": 5,
+   "hair": "black"
+  },
+  "Ibrahim Sulemana": {
+   "nation": "Ghanaian",
+   "skin": 6,
+   "hair": "black"
+  },
+  "Ayegbeni Yakubu": {
+   "nation": "Nigerian",
+   "skin": 6,
+   "hair": "black"
+  },
+  "Lys Mouithys": {
+   "nation": "Congolese",
+   "skin": 6,
+   "hair": "black"
+  },
+  "Stanley Afedzie": {
+   "nation": "Ghanaian",
+   "skin": 6,
+   "hair": "black"
+  },
+  "Murdo MacLeod": {
+   "nation": "Scottish",
+   "skin": 1,
+   "hair": "light"
+  }
+ }
+}

@@ -1,5 +1,7 @@
 import {describe, expect, it} from 'vitest'
-import {ALBUM_FROM_AGE, albumCount, albumPages, madeWhole, pageNow, pageOfCard, seasonLabel, afterFind, afterSwapDouble, doubleOf, doublesOf, findsOf, isDouble} from '@/lib/life/hood/album'
+import {ALBUM_FROM_AGE, albumCount, albumPages, madeWhole, pageNow, pageOfCard, seasonLabel, afterFind, afterSwapDouble, doubleOf, doublesOf, findsOf, isDouble, finishes, handOf, HAND_FLAG, intoHand, outOfHand, stuckOn} from '@/lib/life/hood/album'
+import {parseSave} from '@/lib/life/hood/save'
+import {lifeMen} from '@/lib/clubs/life/things'
 import {cardFound, type CardThing, type HoodThings} from '@/lib/life/hood/things'
 
 const man = (id: string, from: number, to: number): CardThing => ({id, code: 'X', name: id.toUpperCase(), from, to, src: null, kit: null})
@@ -56,5 +58,30 @@ describe('LIFE · the album, a page to a season (lib/life/hood/album.ts)', () =>
     expect(doublesOf(flags)).toBe(0)
     const held = [{id: 'a'}, {id: 'b'}]
     expect([doubleOf(held, 3)?.id, doubleOf(held, 4)?.id, doubleOf([], 1)]).toEqual(['b', 'a', null])
+  })
+  it('a squad man found stays found: the save keeps every kind of sticker the street deals', () => {
+    const cards = lifeMen('hapoel-tel-aviv').map(c => c.id)
+    expect(cards.some(id => id.includes(':p:'))).toBe(true)
+    const kept = parseSave(JSON.stringify({v: 1, job: 'idle', cards}))
+    expect(kept?.cards).toEqual(cards)
+  })
+})
+
+describe('LIFE · a found sticker waits in his hand (docs/rules/album-in-the-hand.md, 12)', () => {
+  it('goes into the hand once, comes out when he sticks it, and an empty hand leaves no line in the save', () => {
+    let flags: Record<string, string | number | boolean> = {other: 1}
+    flags = intoHand(intoHand(intoHand(flags, 'a'), 'b'), 'a')
+    expect(handOf(flags, ['a', 'b'])).toEqual(['a', 'b'])
+    flags = outOfHand(flags, 'a'); expect(handOf(flags, ['a', 'b'])).toEqual(['b'])
+    flags = outOfHand(flags, 'b'); expect(HAND_FLAG in flags).toBe(false); expect(flags.other).toBe(1)
+  })
+  it('a life from before the hand has everything stuck; a man he does not hold is never in the hand', () => {
+    expect(handOf({}, ['a'])).toEqual([]); expect(handOf({[HAND_FLAG]: 'a|z'}, ['a'])).toEqual(['a'])
+  })
+  it('a page is finished by the last sticker that goes in, not by the last one found', () => {
+    const p = albumPages(T, BORN, 8, ['a', 'b'])
+    expect(stuckOn(p[0]!, ['a', 'b'])).toBe(0); expect(stuckOn(p[0]!, ['b'])).toBe(1)
+    expect(finishes(p, ['a', 'b'], 'a')).toEqual([])
+    expect(finishes(p, ['b'], 'b').map(x => x.year)).toEqual([1984])
   })
 })

@@ -1,0 +1,1621 @@
+{
+ "note": "Positions and years missing on THE ALBUM's stickers, from Wikidata (CC0) by full name and club membership, one item only (scripts/album/facts-gap.py). The archive's own facts always win.",
+ "facts": {
+  "aek-athens:16": {
+   "name": "Mimis Papaioannou",
+   "pos": [
+    "FW"
+   ],
+   "qid": "Q2414946"
+  },
+  "aek-athens:pl_06411a9683": {
+   "name": "Nikos Kostenoglou",
+   "from": 1992,
+   "to": 2005,
+   "qid": "Q2059641"
+  },
+  "aek-athens:pl_2560dd5941": {
+   "name": "Grigoris Georgatos",
+   "from": 2002,
+   "to": 2003,
+   "qid": "Q2546619"
+  },
+  "aek-athens:pl_305d87b343": {
+   "name": "Alef",
+   "from": 2018,
+   "to": 2019,
+   "qid": "Q17621117"
+  },
+  "aek-athens:pl_317ae48acd": {
+   "name": "Kostas Katsouranis",
+   "from": 2002,
+   "to": 2006,
+   "qid": "Q211124"
+  },
+  "aek-athens:pl_39d9610eaa": {
+   "name": "Chrysostomos Michailidis",
+   "from": 1997,
+   "to": 2005,
+   "qid": "Q1763881"
+  },
+  "aek-athens:pl_4bf4a33ff5": {
+   "name": "Alexis Alexandris",
+   "from": 1991,
+   "to": 1994,
+   "qid": "Q610234"
+  },
+  "aek-athens:pl_59247f8640": {
+   "name": "Kostas Galanopoulos",
+   "from": 2015,
+   "to": 2025,
+   "qid": "Q25714001"
+  },
+  "aek-athens:pl_759a742b34": {
+   "name": "Michalis Kapsis",
+   "from": 1999,
+   "to": 2004,
+   "qid": "Q465975"
+  },
+  "aek-athens:pl_770c2febdd": {
+   "name": "Giorgos Athanasiadis",
+   "from": 2019,
+   "to": 2024,
+   "qid": "Q56877019"
+  },
+  "aek-athens:pl_a076c13b6e": {
+   "name": "Stelios Manolas",
+   "from": 1980,
+   "to": 1998,
+   "qid": "Q2568167"
+  },
+  "aek-athens:pl_bcd4ee6305": {
+   "name": "Michalis Bakakis",
+   "from": 2014,
+   "to": 2022,
+   "qid": "Q6835896"
+  },
+  "aek-athens:pl_bdafdf0020": {
+   "name": "Dimitris Nalitzis",
+   "from": 2002,
+   "to": 2004,
+   "qid": "Q2779015"
+  },
+  "aek-athens:pl_c7b2eb9f97": {
+   "name": "Giorgos Giakoumakis",
+   "from": 2017,
+   "to": 2020,
+   "qid": "Q20090771"
+  },
+  "aek-athens:pl_e0f3155480": {
+   "name": "Thodoris Zagorakis",
+   "from": 2000,
+   "to": 2004,
+   "qid": "Q296452"
+  },
+  "aek-athens:pl_f1df76bbd7": {
+   "name": "Lazaros Christodoulopoulos",
+   "from": 2016,
+   "to": 2018,
+   "qid": "Q939590"
+  },
+  "aek-athens:pl_feef13a662": {
+   "name": "Vasilis Barkas",
+   "from": 2016,
+   "to": 2020,
+   "qid": "Q24572676"
+  },
+  "al-ahly:1": {
+   "name": "Mahmoud Mokhtar El-Tetsh",
+   "pos": [
+    "FW"
+   ],
+   "qid": "Q2525540"
+  },
+  "al-ahly:12": {
+   "name": "Osama Orabi",
+   "pos": [
+    "MF"
+   ],
+   "qid": "Q922886"
+  },
+  "al-ahly:14": {
+   "name": "Mohamed Youssef",
+   "pos": [
+    "DF"
+   ],
+   "qid": "Q3860119"
+  },
+  "al-ahly:16": {
+   "name": "Yasser Rayyan",
+   "pos": [
+    "MF"
+   ],
+   "qid": "Q4022585"
+  },
+  "al-ahly:18": {
+   "name": "Sayed Abdel Hafeez",
+   "pos": [
+    "MF"
+   ],
+   "qid": "Q782790"
+  },
+  "al-ahly:2": {
+   "name": "Saleh Selim",
+   "pos": [
+    "MF"
+   ],
+   "qid": "Q2918972"
+  },
+  "al-ahly:26": {
+   "name": "Mohamed Shawky",
+   "pos": [
+    "MF"
+   ],
+   "qid": "Q460008"
+  },
+  "al-ahly:29": {
+   "name": "Ahmad Shedid Qinawi",
+   "pos": [
+    "MF"
+   ],
+   "qid": "Q500452"
+  },
+  "al-ahly:3": {
+   "name": "Adel Hekal",
+   "pos": [
+    "GK"
+   ],
+   "qid": "Q4681562"
+  },
+  "al-ahly:33": {
+   "name": "Ahmed Fathy",
+   "pos": [
+    "MF"
+   ],
+   "qid": "Q1954855"
+  },
+  "al-ahly:4": {
+   "name": "Rifaat El-Fanagily",
+   "pos": [
+    "MF"
+   ],
+   "qid": "Q3431883"
+  },
+  "al-ahly:5": {
+   "name": "Ekramy El-Shahat",
+   "pos": [
+    "GK"
+   ],
+   "qid": "Q5350564"
+  },
+  "al-ahly:6": {
+   "name": "Moustafa Abdou",
+   "pos": [
+    "FW"
+   ],
+   "qid": "Q45030882"
+  },
+  "al-ahly:7": {
+   "name": "Mahmoud El Khatib",
+   "pos": [
+    "FW"
+   ],
+   "qid": "Q981909"
+  },
+  "al-ahly:8": {
+   "name": "Thabet El-Batal",
+   "pos": [
+    "GK"
+   ],
+   "qid": "Q2628607"
+  },
+  "al-ahly:pl_166b8ebc37": {
+   "name": "Mohamed Ramadan",
+   "pos": [
+    "FW"
+   ],
+   "qid": "Q12240514"
+  },
+  "al-ahly:pl_1ca6d97eb5": {
+   "name": "Ayman Shawky",
+   "pos": [
+    "FW"
+   ],
+   "qid": "Q2628649"
+  },
+  "al-ahly:pl_3504627b55": {
+   "name": "Hany Ramzy",
+   "pos": [
+    "DF"
+   ],
+   "qid": "Q950682"
+  },
+  "al-ahly:pl_4693d4ca4a": {
+   "name": "Bouchaib El Moubarki",
+   "pos": [
+    "FW"
+   ],
+   "qid": "Q1863120"
+  },
+  "al-ahly:pl_47f0938872": {
+   "name": "Didier Otokoré",
+   "pos": [
+    "MF"
+   ],
+   "qid": "Q3027135"
+  },
+  "al-ahly:pl_52423460fd": {
+   "name": "Radwan Yasser",
+   "pos": [
+    "MF"
+   ],
+   "qid": "Q112327"
+  },
+  "al-ahly:pl_7467dfb24c": {
+   "name": "Abdallah El Said",
+   "pos": [
+    "MF"
+   ],
+   "qid": "Q2688057"
+  },
+  "al-ahly:pl_7e78d2318e": {
+   "name": "Hossam Ghaly",
+   "pos": [
+    "MF"
+   ],
+   "qid": "Q375518"
+  },
+  "al-ahly:pl_8325e67bb2": {
+   "name": "Magdy Tolba",
+   "pos": [
+    "MF"
+   ],
+   "qid": "Q2438955"
+  },
+  "al-ahly:pl_99e50050b4": {
+   "name": "Sabry Raheel",
+   "pos": [
+    "DF"
+   ],
+   "qid": "Q7396462"
+  },
+  "al-ahly:pl_ac100f7718": {
+   "name": "Mohamed Emara",
+   "pos": [
+    "DF"
+   ],
+   "qid": "Q659371"
+  },
+  "al-ahly:pl_ce3f81ee2f": {
+   "name": "Hussein Ali",
+   "pos": [
+    "MF"
+   ],
+   "qid": "Q10439015"
+  },
+  "al-ahly:pl_d38e32cbdd": {
+   "name": "Tarek El-Said",
+   "pos": [
+    "MF"
+   ],
+   "qid": "Q2314051"
+  },
+  "al-ahly:pl_e39f39e4de": {
+   "name": "Amr Warda",
+   "pos": [
+    "MF"
+   ],
+   "qid": "Q16235966"
+  },
+  "al-ahly:pl_e44d8595b2": {
+   "name": "Ahmed Salah Hosny",
+   "pos": [
+    "FW"
+   ],
+   "qid": "Q401474"
+  },
+  "al-ahly:pl_e5c68a6d17": {
+   "name": "Ibrahim Said",
+   "pos": [
+    "DF"
+   ],
+   "qid": "Q2688065"
+  },
+  "al-ahly:pl_f7a819d2d8": {
+   "name": "Yahia Attiyat Allah",
+   "pos": [
+    "DF"
+   ],
+   "qid": "Q80020069"
+  },
+  "atalanta:1": {
+   "name": "Cesare Prandelli",
+   "pos": [
+    "MF"
+   ],
+   "qid": "Q218380"
+  },
+  "atalanta:2": {
+   "name": "Ottorino Piotti",
+   "pos": [
+    "GK"
+   ],
+   "qid": "Q3887385"
+  },
+  "atalanta:5": {
+   "name": "Walter Bonacina",
+   "pos": [
+    "MF"
+   ],
+   "qid": "Q1448449"
+  },
+  "atalanta:7": {
+   "name": "Fabrizio Ferron",
+   "pos": [
+    "GK"
+   ],
+   "qid": "Q385942"
+  },
+  "atalanta:9": {
+   "name": "Renzo Contratto",
+   "pos": [
+    "DF"
+   ],
+   "qid": "Q1874960"
+  },
+  "celtic:pl_020dbe9fea": {
+   "name": "Jim Holton",
+   "pos": [
+    "DF"
+   ],
+   "qid": "Q2461947"
+  },
+  "celtic:pl_0ae2fa12b5": {
+   "name": "Mark Stewart",
+   "pos": [
+    "FW"
+   ],
+   "qid": "Q6769857"
+  },
+  "celtic:pl_0aeb80fd91": {
+   "name": "Du Wei",
+   "from": 2005,
+   "to": 2006,
+   "qid": "Q494875"
+  },
+  "celtic:pl_0c35fae082": {
+   "name": "Mark Staunton",
+   "pos": [
+    "DF"
+   ],
+   "qid": "Q6769822"
+  },
+  "celtic:pl_1c58f3ba49": {
+   "name": "Daniel Majstorovic",
+   "from": 2010,
+   "to": 2012,
+   "qid": "Q351819"
+  },
+  "celtic:pl_26ee8cc68f": {
+   "name": "Massimo Donati",
+   "from": 2007,
+   "to": 2009,
+   "qid": "Q533727"
+  },
+  "celtic:pl_2de7deb82b": {
+   "name": "Edward Henrik Larsson",
+   "from": 1997,
+   "to": 2004,
+   "qid": "Q179334"
+  },
+  "celtic:pl_312d8525db": {
+   "name": "Didier Agathe",
+   "pos": [
+    "MF"
+   ],
+   "from": 2000,
+   "to": 2006,
+   "qid": "Q673807"
+  },
+  "celtic:pl_356f53a79b": {
+   "name": "Shunsuke Nakamura",
+   "from": 2005,
+   "to": 2009,
+   "qid": "Q191138"
+  },
+  "celtic:pl_39d63b5491": {
+   "name": "Paul Hartley",
+   "from": 2007,
+   "to": 2009,
+   "qid": "Q723163"
+  },
+  "celtic:pl_3a4505c082": {
+   "name": "Paul Dalglish",
+   "pos": [
+    "FW"
+   ],
+   "qid": "Q5109480"
+  },
+  "celtic:pl_4216dc4e35": {
+   "name": "Luigi Macari",
+   "pos": [
+    "MF"
+   ],
+   "from": 1967,
+   "to": 1973,
+   "qid": "Q964290"
+  },
+  "celtic:pl_4a1cf3ec9d": {
+   "name": "Jeffrey Schlupp",
+   "from": 2025,
+   "to": 2025,
+   "qid": "Q323046"
+  },
+  "celtic:pl_4cf55526c7": {
+   "name": "Neil Francis Lennon",
+   "from": 2000,
+   "to": 2007,
+   "qid": "Q437993"
+  },
+  "celtic:pl_4d03a11918": {
+   "name": "Marvin Compper",
+   "pos": [
+    "DF"
+   ],
+   "qid": "Q129736"
+  },
+  "celtic:pl_4fd68245b0": {
+   "name": "Jock Stein",
+   "pos": [
+    "MF"
+   ],
+   "from": 1951,
+   "to": 1957,
+   "qid": "Q355378"
+  },
+  "celtic:pl_520b829aa8": {
+   "name": "Denis Connaghan",
+   "from": 1963,
+   "to": 1977,
+   "qid": "Q16106909"
+  },
+  "celtic:pl_61f1dfed92": {
+   "name": "Tony Taylor",
+   "pos": [
+    "DF"
+   ],
+   "qid": "Q7823537"
+  },
+  "celtic:pl_62cd093f04": {
+   "name": "Diego Sebastián Laxalt Suárez",
+   "from": 2020,
+   "to": 2021,
+   "qid": "Q6999245"
+  },
+  "celtic:pl_65cf4fc867": {
+   "name": "Stephen Fulton",
+   "from": 1987,
+   "to": 1993,
+   "qid": "Q7612601"
+  },
+  "celtic:pl_6706b93bf7": {
+   "name": "Colin Healy",
+   "from": 1998,
+   "to": 2003,
+   "qid": "Q2617262"
+  },
+  "celtic:pl_6cc9fe8822": {
+   "name": "Paul Sheerin",
+   "pos": [
+    "MF"
+   ],
+   "qid": "Q7153565"
+  },
+  "celtic:pl_747fcd20ea": {
+   "name": "James Stewart Robert Kerr",
+   "from": 1991,
+   "to": 2001,
+   "qid": "Q10514234"
+  },
+  "celtic:pl_7c33049cc1": {
+   "name": "Gary Caldwell",
+   "from": 2006,
+   "to": 2010,
+   "qid": "Q334628"
+  },
+  "celtic:pl_7fd57e305b": {
+   "name": "Nadir Ciftci",
+   "pos": [
+    "FW"
+   ],
+   "qid": "Q644315"
+  },
+  "celtic:pl_863dcdd3e2": {
+   "name": "Charles Patrick Tully",
+   "pos": [
+    "MF"
+   ],
+   "qid": "Q180111"
+  },
+  "celtic:pl_8c5a431940": {
+   "name": "Gary Holt",
+   "pos": [
+    "MF"
+   ],
+   "qid": "Q3098571"
+  },
+  "celtic:pl_96b01906f2": {
+   "name": "Paul McGowan",
+   "from": 2005,
+   "to": 2011,
+   "qid": "Q950729"
+  },
+  "celtic:pl_98e34e7e93": {
+   "name": "Iain Vigurs",
+   "pos": [
+    "MF"
+   ],
+   "qid": "Q5980642"
+  },
+  "celtic:pl_9b660b21e7": {
+   "name": "Shay Given",
+   "pos": [
+    "GK"
+   ],
+   "from": 1992,
+   "to": 1994,
+   "qid": "Q215812"
+  },
+  "celtic:pl_a15392aac6": {
+   "name": "Ramon Vega",
+   "from": 2000,
+   "to": 2001,
+   "qid": "Q676250"
+  },
+  "celtic:pl_a788b6524b": {
+   "name": "Scott McDonald",
+   "from": 2007,
+   "to": 2010,
+   "qid": "Q454205"
+  },
+  "celtic:pl_a91ed3d965": {
+   "name": "Andreas Hinkel",
+   "from": 2008,
+   "to": 2011,
+   "qid": "Q57217"
+  },
+  "celtic:pl_aa668e55ad": {
+   "name": "Moritz Jenz",
+   "from": 2022,
+   "to": 2023,
+   "qid": "Q99311305"
+  },
+  "celtic:pl_ace720b4c1": {
+   "name": "John Paul McBride",
+   "from": 1996,
+   "to": 1999,
+   "qid": "Q6252244"
+  },
+  "celtic:pl_b601f3a105": {
+   "name": "Roy Aitken",
+   "pos": [
+    "DF"
+   ],
+   "from": 1976,
+   "to": 1990,
+   "qid": "Q713494"
+  },
+  "celtic:pl_c8f49452b3": {
+   "name": "David van Zanten",
+   "from": 1999,
+   "to": 2003,
+   "qid": "Q375096"
+  },
+  "celtic:pl_d81dc91d5f": {
+   "name": "Bobby Prentice",
+   "pos": [
+    "MF"
+   ],
+   "qid": "Q10506693"
+  },
+  "celtic:pl_da20ce8f4d": {
+   "name": "Dariusz Wdowczyk",
+   "from": 1989,
+   "to": 1994,
+   "qid": "Q932537"
+  },
+  "celtic:pl_e2f3f27feb": {
+   "name": "Robert James Douglas",
+   "from": 2000,
+   "to": 2005,
+   "qid": "Q1647272"
+  },
+  "celtic:pl_e638563912": {
+   "name": "Chris Millar",
+   "pos": [
+    "MF"
+   ],
+   "qid": "Q2462519"
+  },
+  "celtic:pl_f51cff8784": {
+   "name": "Robert David Keane",
+   "from": 2010,
+   "to": 2010,
+   "qid": "Q184612"
+  },
+  "celtic:pl_f6b996d031": {
+   "name": "Lee Naylor",
+   "from": 2006,
+   "to": 2010,
+   "qid": "Q174333"
+  },
+  "celtic:pl_fa82ef0f3b": {
+   "name": "Stephen McManus",
+   "pos": [
+    "DF"
+   ],
+   "from": 2003,
+   "to": 2010,
+   "qid": "Q370953"
+  },
+  "celtic:pl_fd80e49f5c": {
+   "name": "Barry Bannan",
+   "pos": [
+    "MF"
+   ],
+   "qid": "Q442866"
+  },
+  "hapoel-petah-tikva:2": {
+   "name": "Nahum Stelmach",
+   "pos": [
+    "FW"
+   ],
+   "qid": "Q2704548"
+  },
+  "hapoel-petah-tikva:3": {
+   "name": "Jerry Haldi",
+   "pos": [
+    "MF"
+   ],
+   "qid": "Q16729571"
+  },
+  "hapoel-petah-tikva:pl_9aaafb69c7": {
+   "name": "Alon Turgeman",
+   "from": 2010,
+   "to": 2011,
+   "qid": "Q4734347"
+  },
+  "hapoel-petah-tikva:pl_a97e59d49e": {
+   "name": "Fabian Stoller",
+   "from": 2011,
+   "to": 2012,
+   "qid": "Q5427681"
+  },
+  "hapoel-petah-tikva:pl_e7197fc6e0": {
+   "name": "Emmanuel Mathias",
+   "from": 2009,
+   "to": 2011,
+   "qid": "Q710064"
+  },
+  "maccabi-haifa:7": {
+   "name": "Alon Harazi",
+   "pos": [
+    "DF"
+   ],
+   "qid": "Q2443694"
+  },
+  "olympiacos:24": {
+   "name": "Stelios Giannakopoulos",
+   "from": 1996,
+   "qid": "Q49821"
+  },
+  "olympiacos:25": {
+   "name": "Antonis Nikopolidis",
+   "to": 2011,
+   "qid": "Q221138"
+  },
+  "olympiacos:27": {
+   "name": "Kostas Mitroglou",
+   "to": 2015,
+   "qid": "Q312534"
+  },
+  "olympiacos:pl_0abf369f00": {
+   "name": "Alexandros Paschalakis",
+   "from": 2022,
+   "to": 2026,
+   "qid": "Q28911729"
+  },
+  "olympiacos:pl_121e04ed33": {
+   "name": "Konstantinos Tzolakis",
+   "to": 2026,
+   "qid": "Q67228775"
+  },
+  "olympiacos:pl_61d1d59a1f": {
+   "name": "Diogo Nascimento",
+   "to": 2026,
+   "qid": "Q111734187"
+  },
+  "olympiacos:pl_7ea71012a8": {
+   "name": "Antonis Nikopolidis",
+   "to": 2011,
+   "qid": "Q221138"
+  },
+  "olympiacos:pl_d7ff3350d7": {
+   "name": "Grigoris Georgatos",
+   "from": 1996,
+   "qid": "Q2546619"
+  },
+  "olympiacos:pl_ef1afe9a26": {
+   "name": "Avraam Papadopoulos",
+   "from": 2008,
+   "to": 2022,
+   "qid": "Q295002"
+  },
+  "olympiacos:pl_fc6d0fb083": {
+   "name": "Luciano Galletti",
+   "to": 2010,
+   "qid": "Q354366"
+  },
+  "olympiacos:pl_fe33b3a481": {
+   "name": "Kostas Manolas",
+   "from": 2012,
+   "to": 2022,
+   "qid": "Q650452"
+  },
+  "panathinaikos:pl_018054bbb8": {
+   "name": "Takis Fyssas",
+   "from": 1998,
+   "to": 2008,
+   "qid": "Q536160"
+  },
+  "panathinaikos:pl_0253671a55": {
+   "name": "George Baldock",
+   "from": 2024,
+   "to": 2024,
+   "qid": "Q5536647"
+  },
+  "panathinaikos:pl_052681c82f": {
+   "name": "Josu Sarriegi",
+   "from": 2007,
+   "to": 2012,
+   "qid": "Q704566"
+  },
+  "panathinaikos:pl_07211d7a9b": {
+   "name": "Jean-Alain Boumsong",
+   "from": 2010,
+   "to": 2013,
+   "qid": "Q282463"
+  },
+  "panathinaikos:pl_0c7192ecc3": {
+   "name": "Lucas Villafáñez",
+   "from": 2016,
+   "to": 2018,
+   "qid": "Q3838370"
+  },
+  "panathinaikos:pl_0ce7828b4e": {
+   "name": "Hélder Postiga",
+   "from": 2008,
+   "to": 2008,
+   "qid": "Q214117"
+  },
+  "panathinaikos:pl_0da8d8de28": {
+   "name": "Ibrahim Sissoko",
+   "from": 2012,
+   "to": 2013,
+   "qid": "Q641554"
+  },
+  "panathinaikos:pl_1089deadb2": {
+   "name": "Loukas Vyntra",
+   "from": 2004,
+   "to": 2013,
+   "qid": "Q318553"
+  },
+  "panathinaikos:pl_16048ab20b": {
+   "name": "Nikos Spyropoulos",
+   "from": 2008,
+   "to": 2013,
+   "qid": "Q337632"
+  },
+  "panathinaikos:pl_16ce76d611": {
+   "name": "Vangelis Mantzios",
+   "from": 2005,
+   "to": 2011,
+   "qid": "Q950291"
+  },
+  "panathinaikos:pl_1a9785e994": {
+   "name": "Joseph Enakarhire",
+   "from": 2007,
+   "to": 2008,
+   "qid": "Q721235"
+  },
+  "panathinaikos:pl_1c0e6b5419": {
+   "name": "Christos Donis",
+   "from": 2012,
+   "to": 2016,
+   "qid": "Q16236100"
+  },
+  "panathinaikos:pl_1cb0b3195f": {
+   "name": "Fanis Gekas",
+   "from": 2005,
+   "to": 2007,
+   "qid": "Q201885"
+  },
+  "panathinaikos:pl_20067eaa15": {
+   "name": "Goran Vlaović",
+   "from": 2000,
+   "to": 2004,
+   "qid": "Q444323"
+  },
+  "panathinaikos:pl_23e56ebce9": {
+   "name": "Derek Boateng",
+   "from": 2001,
+   "to": 2003,
+   "qid": "Q299542"
+  },
+  "panathinaikos:pl_25d85b9e6f": {
+   "name": "Kosta Barbarouses",
+   "from": 2012,
+   "to": 2013,
+   "qid": "Q771396"
+  },
+  "panathinaikos:pl_26dbd6a538": {
+   "name": "Karl-Heinz Pflipsen",
+   "from": 1999,
+   "to": 2001,
+   "qid": "Q71593"
+  },
+  "panathinaikos:pl_280ecb1dce": {
+   "name": "Kostas Katsouranis",
+   "from": 2009,
+   "to": 2012,
+   "qid": "Q211124"
+  },
+  "panathinaikos:pl_28a8bc97cf": {
+   "name": "Christos Melissis",
+   "from": 2008,
+   "to": 2012,
+   "qid": "Q735139"
+  },
+  "panathinaikos:pl_2c327b3bf8": {
+   "name": "Diamantis Chouchoumis",
+   "from": 2012,
+   "to": 2017,
+   "qid": "Q5270666"
+  },
+  "panathinaikos:pl_312e5936ca": {
+   "name": "Dimitris Papadopoulos",
+   "from": 2003,
+   "to": 2008,
+   "qid": "Q540737"
+  },
+  "panathinaikos:pl_36220f4ff9": {
+   "name": "René Henriksen",
+   "from": 1999,
+   "to": 2005,
+   "qid": "Q700551"
+  },
+  "panathinaikos:pl_3b416ec325": {
+   "name": "Cédric Kanté",
+   "from": 2009,
+   "to": 2012,
+   "qid": "Q339513"
+  },
+  "panathinaikos:pl_3d8e66a66e": {
+   "name": "Tasos Bakasetas",
+   "from": 2024,
+   "to": 2026,
+   "qid": "Q2845537"
+  },
+  "panathinaikos:pl_42d8d75aa7": {
+   "name": "Nikos Marinakis",
+   "from": 2012,
+   "to": 2014,
+   "qid": "Q14153584"
+  },
+  "panathinaikos:pl_458d068be0": {
+   "name": "Orestis Karnezis",
+   "from": 2007,
+   "to": 2013,
+   "qid": "Q179457"
+  },
+  "panathinaikos:pl_4b2b1b7599": {
+   "name": "Andreas Ivanschitz",
+   "from": 2006,
+   "to": 2011,
+   "qid": "Q296837"
+  },
+  "panathinaikos:pl_4cce5be3ff": {
+   "name": "Damien Plessis",
+   "from": 2010,
+   "to": 2012,
+   "qid": "Q316726"
+  },
+  "panathinaikos:pl_4d39f66699": {
+   "name": "Spyros Risvanis",
+   "from": 2013,
+   "to": 2015,
+   "qid": "Q16236483"
+  },
+  "panathinaikos:pl_4de754e1cf": {
+   "name": "Gordon Schildenfeld",
+   "from": 2013,
+   "to": 2015,
+   "qid": "Q314048"
+  },
+  "panathinaikos:pl_4e3021269e": {
+   "name": "Markus Münch",
+   "from": 2003,
+   "to": 2005,
+   "qid": "Q335882"
+  },
+  "panathinaikos:pl_550ac5a98b": {
+   "name": "Sidney Govou",
+   "from": 2010,
+   "to": 2011,
+   "qid": "Q1934"
+  },
+  "panathinaikos:pl_594caddec7": {
+   "name": "Bryce Moon",
+   "from": 2008,
+   "to": 2011,
+   "qid": "Q933334"
+  },
+  "panathinaikos:pl_595c568976": {
+   "name": "Lucian Sânmărtean",
+   "from": 2003,
+   "to": 2007,
+   "qid": "Q1873272"
+  },
+  "panathinaikos:pl_599376763d": {
+   "name": "Sotiris Kyrgiakos",
+   "from": 1998,
+   "to": 2005,
+   "qid": "Q208430"
+  },
+  "panathinaikos:pl_62a56a0f16": {
+   "name": "Erik Mykland",
+   "from": 1997,
+   "to": 2000,
+   "qid": "Q524168"
+  },
+  "panathinaikos:pl_64960acac9": {
+   "name": "Mladen Petrić",
+   "from": 2014,
+   "to": 2016,
+   "qid": "Q294467"
+  },
+  "panathinaikos:pl_6594664e54": {
+   "name": "Daniel Fernandes",
+   "from": 2010,
+   "to": 2011,
+   "qid": "Q360763"
+  },
+  "panathinaikos:pl_6acbf491b3": {
+   "name": "Alexandros Tzorvas",
+   "from": 2001,
+   "to": 2011,
+   "qid": "Q264932"
+  },
+  "panathinaikos:pl_6b1d5c315c": {
+   "name": "Nikos Karelis",
+   "from": 2013,
+   "to": 2016,
+   "qid": "Q3341850"
+  },
+  "panathinaikos:pl_6bbe2e4774": {
+   "name": "Mattias Bjärsmyr",
+   "from": 2009,
+   "to": 2012,
+   "qid": "Q518833"
+  },
+  "panathinaikos:pl_741783b87f": {
+   "name": "Panagiotis Spyropoulos",
+   "from": 2013,
+   "to": 2015,
+   "qid": "Q7129854"
+  },
+  "panathinaikos:pl_75d2f7b84a": {
+   "name": "Jakub Wawrzyniak",
+   "from": 2009,
+   "to": 2009,
+   "qid": "Q263738"
+  },
+  "panathinaikos:pl_7657b0b3c1": {
+   "name": "Mikael Antonsson",
+   "from": 2006,
+   "to": 2007,
+   "qid": "Q361403"
+  },
+  "panathinaikos:pl_781a65b651": {
+   "name": "Filippos Darlas",
+   "from": 2001,
+   "to": 2010,
+   "qid": "Q1389175"
+  },
+  "panathinaikos:pl_8395dca604": {
+   "name": "Thanasis Dinas",
+   "from": 2013,
+   "to": 2015,
+   "qid": "Q7710121"
+  },
+  "panathinaikos:pl_8749b4fcb2": {
+   "name": "Elini Dimoutsos",
+   "from": 2007,
+   "to": 2011,
+   "qid": "Q724459"
+  },
+  "panathinaikos:pl_8a953fe3af": {
+   "name": "Stefanos Siontis",
+   "from": 2005,
+   "to": 2009,
+   "qid": "Q610665"
+  },
+  "panathinaikos:pl_916ece4ca0": {
+   "name": "Manolis Siopis",
+   "from": 2025,
+   "to": 2026,
+   "qid": "Q23771614"
+  },
+  "panathinaikos:pl_928086e621": {
+   "name": "Cristian Ganea",
+   "from": 2022,
+   "to": 2023,
+   "qid": "Q21064235"
+  },
+  "panathinaikos:pl_9486373e11": {
+   "name": "Willian Arão",
+   "from": 2023,
+   "to": 2025,
+   "qid": "Q2035459"
+  },
+  "panathinaikos:pl_9591a0e022": {
+   "name": "Anastasios Mitropoulos",
+   "from": 1994,
+   "to": 1994,
+   "qid": "Q2712151"
+  },
+  "panathinaikos:pl_9c666769a8": {
+   "name": "Frank Strandli",
+   "from": 1997,
+   "to": 1999,
+   "qid": "Q2709460"
+  },
+  "panathinaikos:pl_a001094422": {
+   "name": "Tin Jedvaj",
+   "from": 2023,
+   "to": 2026,
+   "qid": "Q7807765"
+  },
+  "panathinaikos:pl_a46140f547": {
+   "name": "Giorgos Machlelis",
+   "from": 2008,
+   "to": 2011,
+   "qid": "Q1983489"
+  },
+  "panathinaikos:pl_ad2293ca34": {
+   "name": "Luke Steele",
+   "from": 2014,
+   "to": 2017,
+   "qid": "Q618021"
+  },
+  "panathinaikos:pl_af621f08e9": {
+   "name": "Robert Jarni",
+   "from": 2002,
+   "to": 2002,
+   "qid": "Q311898"
+  },
+  "panathinaikos:pl_b1f2dbfb67": {
+   "name": "Nikos Liberopoulos",
+   "from": 1996,
+   "to": 2003,
+   "qid": "Q312515"
+  },
+  "panathinaikos:pl_b3e0899bdb": {
+   "name": "Christos Bourbos",
+   "from": 2014,
+   "to": 2016,
+   "qid": "Q2707580"
+  },
+  "panathinaikos:pl_b6e0208ca7": {
+   "name": "Sotiris Ninis",
+   "from": 2006,
+   "to": 2016,
+   "qid": "Q299091"
+  },
+  "panathinaikos:pl_b8c58c0b64": {
+   "name": "Danut Lupu",
+   "from": 1990,
+   "to": 1991,
+   "qid": "Q1272524"
+  },
+  "panathinaikos:pl_beef706c6a": {
+   "name": "Nemanja Maksimović",
+   "from": 2024,
+   "to": 2025,
+   "qid": "Q16236874"
+  },
+  "panathinaikos:pl_bf5c0d7d79": {
+   "name": "Lazaros Christodoulopoulos",
+   "from": 2008,
+   "to": 2013,
+   "qid": "Q939590"
+  },
+  "panathinaikos:pl_bf716cfe48": {
+   "name": "Marcelo Mattos",
+   "from": 2007,
+   "to": 2011,
+   "qid": "Q721017"
+  },
+  "panathinaikos:pl_c04338721a": {
+   "name": "Stathis Tavlaridis",
+   "from": 2015,
+   "to": 2017,
+   "qid": "Q391248"
+  },
+  "panathinaikos:pl_c10b53211e": {
+   "name": "Spyros Fourlanos",
+   "from": 2011,
+   "to": 2013,
+   "qid": "Q290694"
+  },
+  "panathinaikos:pl_c320e0d434": {
+   "name": "Filip Mladenović",
+   "from": 2023,
+   "to": 2026,
+   "qid": "Q638504"
+  },
+  "panathinaikos:pl_c3e1f5c652": {
+   "name": "Ante Rukavina",
+   "from": 2008,
+   "to": 2010,
+   "qid": "Q571611"
+  },
+  "panathinaikos:pl_c9de35e282": {
+   "name": "Flavio Conceição",
+   "from": 2005,
+   "to": 2006,
+   "qid": "Q350536"
+  },
+  "panathinaikos:pl_cbc64a1653": {
+   "name": "Philipp Max",
+   "from": 2024,
+   "to": 2026,
+   "qid": "Q15980720"
+  },
+  "panathinaikos:pl_ce2b6d71bc": {
+   "name": "Sebastian Leto",
+   "from": 2009,
+   "to": 2017,
+   "qid": "Q371594"
+  },
+  "panathinaikos:pl_d005ae30a4": {
+   "name": "Antonis Petropoulos",
+   "from": 2007,
+   "to": 2012,
+   "qid": "Q606353"
+  },
+  "panathinaikos:pl_d03ed319aa": {
+   "name": "Ouasim Bouy",
+   "from": 2014,
+   "to": 2015,
+   "qid": "Q1953130"
+  },
+  "panathinaikos:pl_d5fe4b8fea": {
+   "name": "Georgios Alexopoulos",
+   "from": 1996,
+   "to": 2000,
+   "qid": "Q2466210"
+  },
+  "panathinaikos:pl_dd8f3eb71d": {
+   "name": "Anthony Šerić",
+   "from": 2005,
+   "to": 2008,
+   "qid": "Q375758"
+  },
+  "panathinaikos:pl_deb0c3d065": {
+   "name": "Rodrigo Moledo",
+   "from": 2016,
+   "to": 2018,
+   "qid": "Q2073247"
+  },
+  "panathinaikos:pl_e479ffebd4": {
+   "name": "Renato Sanches",
+   "from": 2025,
+   "to": 2026,
+   "qid": "Q18394009"
+  },
+  "panathinaikos:pl_e7d7ea6ec5": {
+   "name": "Robin Lod",
+   "from": 2015,
+   "to": 2018,
+   "qid": "Q3939276"
+  },
+  "panathinaikos:pl_e95cd3324c": {
+   "name": "Stefanos Kapino",
+   "from": 2011,
+   "to": 2014,
+   "qid": "Q928459"
+  },
+  "panathinaikos:pl_ea1183fef9": {
+   "name": "Nordin Wooter",
+   "from": 2004,
+   "to": 2006,
+   "qid": "Q2146793"
+  },
+  "panathinaikos:pl_f0114e414e": {
+   "name": "Quincy Owusu-Abeyie",
+   "from": 2011,
+   "to": 2014,
+   "qid": "Q313140"
+  },
+  "panathinaikos:pl_f0486060ea": {
+   "name": "Odysseas Vlachodimos",
+   "from": 2016,
+   "to": 2018,
+   "qid": "Q91531"
+  },
+  "panathinaikos:pl_f0dff1cdb8": {
+   "name": "Nasief Morris",
+   "from": 2003,
+   "to": 2010,
+   "qid": "Q449589"
+  },
+  "panathinaikos:pl_f4f10d6e38": {
+   "name": "Giourkas Seitaridis",
+   "from": 2001,
+   "to": 2013,
+   "qid": "Q299238"
+  },
+  "panathinaikos:pl_f564462342": {
+   "name": "Hördur Magnússon",
+   "from": 2022,
+   "to": 2025,
+   "qid": "Q3788202"
+  },
+  "panathinaikos:pl_f59f0e44de": {
+   "name": "Rudolf Skácel",
+   "from": 2004,
+   "to": 2005,
+   "qid": "Q342506"
+  },
+  "panathinaikos:pl_fa20a4b548": {
+   "name": "László Kleinheisler",
+   "from": 2023,
+   "to": 2025,
+   "qid": "Q13514134"
+  },
+  "panathinaikos:pl_fb2e7465e4": {
+   "name": "Spiros Livathinos",
+   "from": 1974,
+   "to": 1986,
+   "qid": "Q1297909"
+  },
+  "panathinaikos:pl_fbe1959618": {
+   "name": "Bernard",
+   "from": 2022,
+   "to": 2024,
+   "qid": "Q137242"
+  },
+  "raja-casablanca:pl_01aab405c7": {
+   "name": "Hicham Aboucherouane",
+   "from": 1999,
+   "to": 2011,
+   "qid": "Q2060410"
+  },
+  "raja-casablanca:pl_4edcca2a22": {
+   "name": "Youssef Rossi",
+   "from": 1995,
+   "to": 2004,
+   "qid": "Q966413"
+  },
+  "raja-casablanca:pl_890f2b68e1": {
+   "name": "Mohamed Armoumen",
+   "from": 2009,
+   "to": 2009,
+   "qid": "Q2682965"
+  },
+  "raja-casablanca:pl_8ddf299f42": {
+   "name": "Bouchaib El Moubarki",
+   "from": 1999,
+   "to": 2012,
+   "qid": "Q1863120"
+  },
+  "st-pauli:pl_12c4e3cea8": {
+   "name": "Martin Driller",
+   "from": 1991,
+   "to": 1997,
+   "qid": "Q1903652"
+  },
+  "st-pauli:pl_154b598ed5": {
+   "name": "Thomas Kessler",
+   "from": 2010,
+   "to": 2011,
+   "qid": "Q664703"
+  },
+  "st-pauli:pl_1675c69eea": {
+   "name": "Christopher Buchtmann",
+   "pos": [
+    "MF"
+   ],
+   "qid": "Q326623"
+  },
+  "st-pauli:pl_16b84574fd": {
+   "name": "Dietmar Demuth",
+   "from": 1974,
+   "to": 1988,
+   "qid": "Q1223366"
+  },
+  "st-pauli:pl_2089ae6ddd": {
+   "name": "Dennis Daube",
+   "from": 2008,
+   "to": 2015,
+   "qid": "Q324710"
+  },
+  "st-pauli:pl_22f82aced6": {
+   "name": "Jochen Kientz",
+   "from": 2001,
+   "to": 2002,
+   "qid": "Q877289"
+  },
+  "st-pauli:pl_4684be8af2": {
+   "name": "Chad Deering",
+   "pos": [
+    "MF"
+   ],
+   "from": 1988,
+   "to": 1990,
+   "qid": "Q721590"
+  },
+  "st-pauli:pl_4de3045683": {
+   "name": "Thomas Seeliger",
+   "from": 1997,
+   "to": 1999,
+   "qid": "Q2427244"
+  },
+  "st-pauli:pl_54fd4ec07b": {
+   "name": "Fabian Boll",
+   "pos": [
+    "MF"
+   ],
+   "qid": "Q552662"
+  },
+  "st-pauli:pl_80ddd549f8": {
+   "name": "Holger Hieronymus",
+   "pos": [
+    "DF"
+   ],
+   "qid": "Q658025"
+  },
+  "st-pauli:pl_944a3f2e05": {
+   "name": "Peter Knäbel",
+   "from": 1988,
+   "to": 1993,
+   "qid": "Q2076366"
+  },
+  "st-pauli:pl_de883ad23f": {
+   "name": "Jörn Schwinkendorf",
+   "from": 1992,
+   "to": 1993,
+   "qid": "Q113324"
+  },
+  "st-pauli:pl_ec4a1f0ac5": {
+   "name": "Fin Bartels",
+   "pos": [
+    "MF"
+   ],
+   "from": 2010,
+   "to": 2014,
+   "qid": "Q570825"
+  },
+  "st-pauli:pl_fbc8807c8f": {
+   "name": "Jackson Irvine",
+   "from": 2021,
+   "to": 2026,
+   "qid": "Q10544594"
+  },
+  "wydad-casablanca:1": {
+   "name": "Driss Joumad",
+   "pos": [
+    "FW"
+   ],
+   "qid": "Q3039496"
+  },
+  "wydad-casablanca:17": {
+   "name": "Abderrahim Saïdi",
+   "pos": [
+    "MF"
+   ],
+   "qid": "Q2821239"
+  },
+  "wydad-casablanca:18": {
+   "name": "Faouzi Abdelghani",
+   "pos": [
+    "MF"
+   ],
+   "qid": "Q2679224"
+  },
+  "wydad-casablanca:19": {
+   "name": "Said Zaidi",
+   "pos": [
+    "DF"
+   ],
+   "qid": "Q2687830"
+  },
+  "wydad-casablanca:2": {
+   "name": "Mohamed Chtouki",
+   "pos": [
+    "FW"
+   ],
+   "qid": "Q3318490"
+  },
+  "wydad-casablanca:23": {
+   "name": "Farid Talhaoui",
+   "pos": [
+    "FW"
+   ],
+   "qid": "Q3066909"
+  },
+  "wydad-casablanca:25": {
+   "name": "Abdelghani Mouaoui",
+   "pos": [
+    "FW"
+   ],
+   "qid": "Q19629670"
+  },
+  "wydad-casablanca:27": {
+   "name": "Jamal Alioui",
+   "pos": [
+    "DF"
+   ],
+   "qid": "Q925242"
+  },
+  "wydad-casablanca:28": {
+   "name": "Ayoub El Khaliqi",
+   "pos": [
+    "DF"
+   ],
+   "qid": "Q2875004"
+  },
+  "wydad-casablanca:29": {
+   "name": "Hicham El Amrani",
+   "pos": [
+    "DF"
+   ],
+   "qid": "Q3135179"
+  },
+  "wydad-casablanca:3": {
+   "name": "Abdelkader Ouaraghli",
+   "pos": [
+    "GK"
+   ],
+   "qid": "Q1621442"
+  },
+  "wydad-casablanca:30": {
+   "name": "Nabil Loualji",
+   "pos": [
+    "DF"
+   ],
+   "qid": "Q115012027"
+  },
+  "wydad-casablanca:32": {
+   "name": "Mohamed Onajem",
+   "pos": [
+    "FW"
+   ],
+   "qid": "Q22212297"
+  },
+  "wydad-casablanca:4": {
+   "name": "Larbi Aherdane",
+   "pos": [
+    "DF"
+   ],
+   "qid": "Q26959076"
+  },
+  "wydad-casablanca:7": {
+   "name": "Aziz Bouderbala",
+   "pos": [
+    "MF"
+   ],
+   "qid": "Q2535190"
+  },
+  "wydad-casablanca:9": {
+   "name": "Fadel Jilal",
+   "pos": [
+    "DF"
+   ],
+   "qid": "Q3738286"
+  },
+  "wydad-casablanca:pl_13a7e636a4": {
+   "name": "Kalilou Traoré",
+   "pos": [
+    "MF"
+   ],
+   "qid": "Q745107"
+  },
+  "wydad-casablanca:pl_2b1e219d22": {
+   "name": "Youssef Fertout",
+   "pos": [
+    "FW"
+   ],
+   "qid": "Q2233519"
+  },
+  "wydad-casablanca:pl_584c14f3ae": {
+   "name": "Djameleddine Benlamri",
+   "pos": [
+    "DF"
+   ],
+   "qid": "Q5285221"
+  },
+  "wydad-casablanca:pl_60105f00e2": {
+   "name": "Abdelmajid Bouyboud",
+   "pos": [
+    "FW"
+   ],
+   "qid": "Q1983853"
+  },
+  "wydad-casablanca:pl_9a2448b692": {
+   "name": "Kamel Chafni",
+   "pos": [
+    "MF"
+   ],
+   "qid": "Q44694"
+  },
+  "wydad-casablanca:pl_c11437bcfb": {
+   "name": "Khalid Fouhami",
+   "pos": [
+    "GK"
+   ],
+   "qid": "Q2422902"
+  },
+  "wydad-casablanca:pl_c2900d7549": {
+   "name": "Hakim Ziyech",
+   "pos": [
+    "MF"
+   ],
+   "qid": "Q327456"
+  },
+  "wydad-casablanca:pl_dd4ac11b30": {
+   "name": "Mamadou Tall",
+   "pos": [
+    "DF"
+   ],
+   "qid": "Q1395811"
+  },
+  "zrinjski-mostar:pl_16f48216e7": {
+   "name": "Lamine Diarra",
+   "from": 2005,
+   "to": 2007,
+   "qid": "Q562325"
+  },
+  "zrinjski-mostar:pl_2e0477aca4": {
+   "name": "Nikola Vasilj",
+   "from": 2013,
+   "to": 2017,
+   "qid": "Q77243490"
+  },
+  "zrinjski-mostar:pl_3225113c55": {
+   "name": "Mateo Sušić",
+   "from": 2008,
+   "to": 2010,
+   "qid": "Q6470844"
+  },
+  "zrinjski-mostar:pl_a5173339f6": {
+   "name": "Filip Bradarić",
+   "from": 2023,
+   "to": 2024,
+   "qid": "Q16115059"
+  },
+  "zrinjski-mostar:pl_ede88de10b": {
+   "name": "Toni Šunjić",
+   "from": 2007,
+   "to": 2012,
+   "qid": "Q2319654"
+  },
+  "hapoel-tel-aviv:pl_8d41305216": {
+   "name": "Yom Tov Talias",
+   "from": 1986,
+   "to": 1988,
+   "source": "the owner's Supergol album: his card's caption names the titles of 1986 and 1988"
+  }
+ }
+}

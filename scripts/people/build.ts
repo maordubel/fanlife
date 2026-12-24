@@ -6,7 +6,7 @@ import {rawPool} from '@/lib/clubs/rumble'
 import {extraPositions} from '@/lib/clubs/rumble-xi/positions'
 import {mergesFor} from '@/lib/clubs/rumble-xi/merges'
 import {rateClub,combinedScore} from '@/lib/legends/ratings'
-import {candidates,stintKey,type Pos,type Stint} from '@/lib/people/model'
+import {candidates,cleanName,stintKey,type Pos,type Stint} from '@/lib/people/model'
 import {REGISTRY} from '@/lib/master/registry'
 
 /**
@@ -44,7 +44,7 @@ async function run(){
    const key=stintKey(club,p.id)
    if(!ids.stints[key]){const id=mint(key,taken);ids.stints[key]=id;taken.add(id);minted++}
    const r=byPool.get(p.id)
-   stints.push({key,club,eid:p.id,id:ids.stints[key]!,name:p.name,aliases:[...p.aliases],pos:[...p.positions] as Pos[],from:p.fromYear,to:p.toYear,
+   stints.push({key,club,eid:p.id,id:ids.stints[key]!,name:cleanName(p.name),aliases:[...p.aliases],pos:[...p.positions] as Pos[],from:p.fromYear,to:p.toYear,
     apps:p.career?.apps??null,goals:p.career?.goals??null,rating:r?.rating??null,reputation:r?.reputation??null,stars:rated.get(p.id)?.stars??null,archiveOnly:!!p.archiveOnly})
   }
  }
