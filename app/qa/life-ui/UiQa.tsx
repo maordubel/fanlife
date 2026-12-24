@@ -2,6 +2,8 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { AlbumScreen } from '@/components/clubs/life/hood/AlbumScreen'
 import { insertOf } from '@/lib/life/hood/keepArt'
+import { FoundCard } from '@/components/clubs/life/hood/FoundCard'
+import { PageWhole } from '@/components/clubs/life/hood/PageWhole'
 import { BagScreen } from '@/components/clubs/life/hood/BagScreen'
 import { BusSheet } from '@/components/clubs/life/hood/BusSheet'
 import { CareerDesk } from '@/components/clubs/life/hood/CareerDesk'
@@ -34,7 +36,7 @@ import { TravelSheet } from '@/components/clubs/life/hood/TravelSheet'
 import {CardBtn} from '@/components/clubs/life/hood/card/Card'
 import css from '@/components/clubs/life/hood/hood.module.css'
 import { wearLivery } from '@/lib/club-livery'
-import { albumPages } from '@/lib/life/hood/album'
+import { albumPages, pageNow } from '@/lib/life/hood/album'
 import { bagOf } from '@/lib/life/hood/bag'
 import { cupboardOf } from '@/lib/life/hood/cupboard'
 import type { District } from '@/lib/life/hood/district/build'
@@ -102,6 +104,8 @@ function One({ club, district, mark, screen, touch, reduced, accent }: { club: H
     place={null} banner={null} near={null} cash={42} stickAt={null} onMap={noop} onPause={noop} onBag={noop} onCam={noop} onTalk={noop} onSprint={noop} onNotebook={noop} onAlbum={noop}
     album={{ season: '1986–87', n: 7, all: 24, whole: false }} heart={62} hello={w('hud.hello.evening', { name: 'Maor' })} people={3} stick={{ down: noop, move: noop, up: noop }} reduced={reduced} {...o} />
   const title = (hasSave: boolean) => <Walk on era={hasSave ? 'father' : 'child'} step="title"><Title w={w} mark={mark} crest={things?.crest ?? null} club={club.skin.name} clubHref="#" hasSave={hasSave} saveName="Maor" onContinue={noop} onNew={noop} onSettings={noop} cloud="out" onCloud={noop} /></Walk>
+  // the hand of the album's stand: the last three he found, stuck in for real on the stand
+  const [stuckQa, setStuckQa] = useState<string[]>([]), last = pageNow(albumPages(things, born, state.age, cards))?.slots.filter(x => x.got).slice(0, 3).map(x => x.card.id) ?? [], handQa = last.filter(x => !stuckQa.includes(x))
   const [name, arg] = screen.split(':') as [string, string | undefined]
   const nightId = state.done.slice().reverse().find(m => club.nights?.[m]) ?? null
   const ward = { born, age: state.age, keeps: state.keeps, flags: state.flags, bonds: state.bonds, bought: [] as number[] }
@@ -131,7 +135,9 @@ function One({ club, district, mark, screen, touch, reduced, accent }: { club: H
     case 'aftermath': { const n = nightId ? club.nights?.[nightId] : null; return <StoryCard onGo={noop} onRemember={noop} reduced={reduced} view={{ kind: 'aftermath', kicker: w('story.stage.child'), title: nightId ? w(`story.m.${nightId}.title`) : '', lines: [nightId ? w(`story.m.${nightId}.aftermath`) : ''], chips: [{ label: names.dad ?? '', value: '+2', tone: 'up' }, { label: w('story.delta.money'), value: '-5', tone: 'down' }, { label: w('story.delta.kept'), value: w('story.keep.scarf'), tone: 'box' }], plate: null, things: insertOf(['first-stub']), year: n?.year, archive: n?.match ? { kicker: w('story.archive.paper'), date: n.on ?? String(n.year), result: n.match.result, title: null, titleLocale: null, source: null } : null, go: w('story.card.continue'), remember: { label: w('story.card.remember'), done: false } }} /> }
     case 'map': return <MapScreen club={club.id} w={w} run={run} year={born + state.age} keeps={state.keeps} waypoint={null} wayLabel="" onWaypoint={noop} onClose={noop} onTab={noop} onCity={noop} accent={accent} mapKey={0} reduced={reduced} clock="18:25" objective={next ? w('story.next.life', { who: names[next.giver] ?? '' }) : ''} target={null} travel={{ known: id => id !== 'school', mode: 'walk', change: noop, price: () => 4, cash: 42, taxi: noop, race: noop }} />
     case 'city': return <CityMap w={w} club={club.id} year={born + state.age} canTravel onDistrict={noop} onTravel={noop} onClose={noop} />
-    case 'album': return <AlbumScreen w={w} pages={albumPages(things, born, state.age, cards)} wing={things?.wing} crest={things?.crest ?? null} fresh={cards.slice(0, 1)} where={[w('hood.album.where.street', { n: '4' }), w('hood.album.where.swap')]} onSeen={noop} onClose={noop} />
+    case 'album': return <AlbumScreen w={w} pages={albumPages(things, born, state.age, arg === 'last' ? (things?.cards ?? []).map(c => c.id) : cards)} wing={things?.wing} crest={things?.crest ?? null} hand={arg === 'none' ? [] : arg === 'last' ? handQa.slice(-1) : handQa} reduced={reduced} onStick={id => setStuckQa(x => [...x, id])} where={[w('hood.album.where.street', { n: '4' }), w('hood.album.where.swap')]} onClose={noop} />
+    case 'found': return <>{hud({ album: { season: '1986–87', n: 7, all: 24, whole: false, hand: 2 } })}<FoundCard w={w} card={things!.cards[Number(arg) || 0]!} wing={things?.wing} line={w('hood.album.pasted', { season: '1986–87', n: '8', all: '24' })} share={8 / 24} double={arg === 'double' ? 2 : null} reduced={reduced} onStick={noop} /></>
+    case 'whole': { const p = albumPages(things, born, state.age, (things?.cards ?? []).map(c => c.id)).find(x => x.now)!; return <div className={css.lgScreen} data-solid="true"><PageWhole w={w} page={p} label={p.season} wing={things?.wing} reduced={reduced} onClose={noop} /></div> }
     case 'bag': return <BagScreen w={w} items={bagOf({ batteries: 0, dadsScarf: false }, true, { keeps: state.keeps, carried: [] })} cards={(things?.cards ?? []).slice(0, 6)} cardsAll={things?.cards.length ?? 0} wing={things?.wing} accent={accent} second={club.skin.s} onWear={noop} onClose={noop} onTab={noop} onCupboard={noop} onAlbum={noop} />
     case 'notebook': return <NotebookScreen w={w} book={notebookOf({ offers, open: null, flags: state.flags, places: run.level.hood!.places.map(p => p.id) })} who={id => names[id] ?? id} place={id => w(`hood.place.${id}`)} looking={null} waypoint={null} onLook={noop} onWay={noop} onClose={noop} dream={{ can: true, view: null }} onDream={noop}><LifeSoFar w={w} stubs={lifeSoFar(state, missionById)} /></NotebookScreen>
     case 'cupboard': return <Cupboard w={w} c={cupboardOf({ things, born, age: state.age, money: 42, keeps: state.keeps, moments: {}, sources: [], done: [], shirts: [], cards, stubs: [], dadsRail: null, mended: [] } as never)} crest={things?.crest ?? null} links={{ album: '#', kits: '#', archive: '#' }} onBuy={noop} onFilm={noop} onClose={noop} onTab={noop} ward={wardrobe(things, ward)} />

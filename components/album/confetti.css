@@ -1,0 +1,10 @@
+/* the torn paper thrown up by a find (Confetti.tsx): THE ALBUM and LIFE's album throw the same */
+.alb-confetti{position:absolute;inset:0}
+.alb-confetti i{position:absolute;inset-block-start:0;inset-inline-start:0;border-radius:1px;opacity:0;background:var(--club-primary,var(--mag-vermilion));
+ animation:alb-confetti 1.2s cubic-bezier(.15,.7,.35,1) forwards}
+.alb-confetti i[data-k='1']{background:var(--mag-orange)}
+.alb-confetti i[data-k='2']{background:var(--mag-paper)}
+.alb-confetti i[data-k='3']{background:var(--mag-ink)}
+.alb-confetti i[data-round]{border-radius:50%}
+@keyframes alb-confetti{0%{opacity:1;transform:translate(0,0) rotate(0)}70%{opacity:1}100%{opacity:0;transform:translate(var(--dx),calc(var(--dy) + 140px)) rotate(var(--rot))}}
+@media (prefers-reduced-motion:reduce){.alb-confetti{display:none}}

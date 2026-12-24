@@ -89,6 +89,7 @@
     "people:links": "tsx scripts/people/wikidata-links.ts",
     "album:curate": "node --require ./scripts/master/server-only.cjs --import tsx scripts/album/curate.ts",
     "album:card-kits": "node --require ./scripts/master/server-only.cjs --import tsx scripts/album/card-kits.ts",
+    "album:life-men": "node --require ./scripts/master/server-only.cjs --import tsx scripts/album/life-men.ts",
     "album:sync": "tsx scripts/album/sync.ts",
     "archive:index": "node --require ./scripts/master/server-only.cjs --import tsx scripts/archive-index/build.ts",
     "research:desk-waves": "node --require ./scripts/master/server-only.cjs --import tsx scripts/research/desk-waves.ts",

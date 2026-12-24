@@ -7,10 +7,10 @@ export type CatalogRow=[id:string,club:string,slot:number,page:number,person:str
 export type CopyRow=[id:string,copies:number,stuck:boolean,best:Variant,crossed?:boolean]
 export type Waiting={id:string;kind:'daily'|'starter'|'bonus'|'pick'|'trade'|'swap'|'coupon'|'reward';stickers:string[];variants:Variant[];fresh:boolean[];why?:AwardReason|null}
 /** what an achievement on FAN LIFE pays for (supabase/migrations/20261201090000 → worker_album_award_rule) */
-export type AwardReason='page_complete'|'club_complete'|'manager_title'|'trivia_perfect'|'rumble_streak5'|'market_listing'|'life_signed'
+export type AwardReason='page_complete'|'club_complete'|'manager_title'|'trivia_perfect'|'rumble_streak5'|'market_listing'|'life_signed'|'life_page'
 export type Book={wing:string;cover:{name?:string};picks:number;weekDays:number;claimedToday:boolean|null;envelopes:number;since:string}
 export type Me={ok:boolean;today:string;book:Book|null;copies?:CopyRow[];waiting?:Waiting[]}
-export type Pressed={file:string;status:'photo'|'silhouette';frame?:'club'|'archive'|null;source?:{author?:string;license?:string;page?:string;licenseUrl?:string;file?:string;via?:string;image?:string}|null;traits?:unknown;portrait?:'painted'|'card'|null;rev?:string}
+export type Pressed={file:string;status:'photo'|'silhouette';frame?:'club'|'archive'|null;source?:{author?:string;license?:string;page?:string;licenseUrl?:string;file?:string;via?:string;image?:string}|null;traits?:unknown;portrait?:'painted'|'card'|null;rev?:string;/** the press mark, worked out on the server (`slim`), so the page carries the mark and not everything it is made of */mark?:string}
 export type WingInfo={id:string;name:string;primary:string;on:string;initials:string;code:string;crest:string|null}
 export type Slot={id:string;slot:number;page:number;person:string;name:string;era:string;have:boolean;stuck:boolean;copies:number;best:Variant;image:string|null;credit:Pressed['source'];archive:boolean;painted?:boolean;card?:boolean;fm?:boolean;code:string;kit:string|null;ace?:boolean;/** this man's ace (a gold card of the same man): when won, it takes his place in his own frame */aceCard?:Slot;/** the fan's own black-marker X over a man he cannot stand */crossed?:boolean;/** signed for him when his hero met the man in LIFE (worker_life_signed_claim) */signed?:boolean}
 export type Page={no:number;era:string;slots:Slot[];done:number;/** the page's stickers, aces not counted */size:number}
@@ -27,11 +27,15 @@ export const isAce=(id:string)=>Number(id.split(':')[1])>=900
 
 /** a short mark of what the press made (photo or drawn face): a new pressing gets a new address, so no cache keeps the old one */
 export function pressMark(p:Pressed):string{
+ if(p.mark)return p.mark
  const t=JSON.stringify([p.status,p.frame,p.source?.file??null,p.traits??null,p.portrait??null,p.rev??null,'rev-1'])
  let h=2166136261
  for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}
  return (h>>>0).toString(36)
 }
+
+/** the ledger row a page needs: the face, how it was made and its mark — the sources stay on the server and on /credits */
+export const slim=(p:Pressed):Pressed=>({file:p.file,status:p.status,...(p.frame?{frame:p.frame}:{}),...(p.portrait?{portrait:p.portrait}:{}),mark:pressMark(p)})
 
 export function wingView(info:WingInfo,catalog:readonly CatalogRow[],copies:readonly CopyRow[],pressed:Readonly<Record<string,Pressed>>,eras:Readonly<Record<string,string>>,kits:Readonly<Record<string,string>>={},aceRows:readonly AceRow[]=[]):Wing{
  const mine=new Map(copies.map(c=>[c[0],c]))
@@ -81,4 +85,11 @@ export function nextPageOf(w:Pick<Wing,'pages'|'info'>,plan:{default:{opens:stri
  const p=plan.clubs[w.info.id]??plan.default
  if(!p||!/^\d{4}-\d{2}-\d{2}$/.test(p.opens)||p.opens<=today)return null
  return {no:(w.pages.at(-1)?.no??0)+1,opens:p.opens,stickers:p.stickers}
+}
+
+/** a page as it stands after these stickers went in, before the album is read again: the second sticker of a run sees the first */
+export function withStuck(p:Page,done:ReadonlySet<string>):Page{
+ let n=0
+ const slots=p.slots.map(s=>{if(s.stuck||s.aceCard||!done.has(s.id))return s;n++;return {...s,have:true,stuck:true}})
+ return n?{...p,slots,done:p.done+n}:p
 }

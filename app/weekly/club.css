@@ -535,6 +535,9 @@
 .wkk-kits-count .wk-num { font-size: 40px; }
 .wkk-kits-count small { font-size: 10px; max-inline-size: 80px; text-align: center; }
 .wkk-kits-lede { font-size: 15px; line-height: 1.5; }
+/* seven kit types do not fit one line of the side column: they fill as many rows as they need, no word over another (24.12.2026) */
+.wkk-kits-types { display: flex; flex-wrap: wrap; gap: 3px; background: var(--mag-ink); }
+.wkk-kits-types > * { flex: 1 1 84px; border: 0; background: var(--mag-card); }
 .wkk-kits-types small { font-size: 11px; }
 .wkk-kits-types > [aria-current='page'] { background: var(--mag-vermilion); color: var(--mag-white); }
 .wkk-kits-types > * { font-size: 15px; padding-inline: 2px; }
@@ -865,7 +868,7 @@ button.wkk-stub-ground { min-block-size: 44px; text-decoration: underline; text-
   .wkk-home[data-short] .wkk-story-in { block-size: 330px; }
   /* the terrace's game is the first card of Play, one tap away in the tab bar: on a phone it is not said twice */
   .wkk-home[data-short] .wkk-yourgate { display: none; }
-  .wkk-home[data-short] > .wkk-nextwrap { order: 5; } .wkk-home[data-short] > .wkk-dykwrap { order: 6; } .wkk-home[data-short] > .wkk-shopwin { order: 7; } .wkk-home[data-short] > .wkk-contents { order: 8; } .wkk-home[data-short] > .wkk-shop { order: 9; }
+  .wkk-home[data-short] > .wkk-nextwrap { order: 5; } .wkk-home[data-short] > .wkk-dykwrap { order: 6; } .wkk-home[data-short] > .wkk-shopwin { order: 7; } .wkk-home[data-short] > .wkk-album { order: 4; } .wkk-home[data-short] > .wkk-contents { order: 8; } .wkk-home[data-short] > .wkk-shop { order: 9; }
 }
 @media (min-width: 901px) {
   /* one closing row of three: the next match, the "did you know", the contents — no holes in the spread */
@@ -918,6 +921,15 @@ button.wkk-stub-ground { min-block-size: 44px; text-decoration: underline; text-
   .wkk-home[data-short] > .wkk-nextwrap { grid-column: 1 / 7; }
   .wkk-home[data-short] > .wkk-dykwrap { grid-column: 7 / 13; }
   .wkk-home[data-short]:not(:has(> .wkk-dykwrap)) > .wkk-nextwrap, .wkk-home[data-short]:not(:has(> .wkk-nextwrap)) > .wkk-dykwrap { grid-column: 1 / -1; }
-  .wkk-home[data-short] > .wkk-shopwin { grid-column: 1 / -1; }
+  .wkk-home[data-short] > .wkk-shopwin, .wkk-home > .wkk-album { grid-column: 1 / -1; }
   .wkk-home[data-short] > .wkk-contents, .wkk-home[data-short]:not(:has(> .wkk-dykwrap)) > .wkk-contents, .wkk-home[data-short]:not(:has(> .wkk-nextwrap)) > .wkk-contents { grid-column: 1 / -1; }
 }
+
+/* the real shirts of a season (kit archive): each is a card of its own, the picture over its words, two across on a phone
+   (24.12.2026: with no grid of their own the words and the buttons ran over one another) */
+.wkk-season-more > .wkk-kits-grid { inline-size: 100%; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 14px; }
+.wkk-season-more > .wkk-kits-grid > .wkk-kit { display: flex; flex-direction: column; gap: 6px; min-inline-size: 0; padding: 0 10px 10px; }
+.wkk-season-more .wkk-kit > .wkk-kit-img { inline-size: calc(100% + 20px); max-inline-size: none; block-size: auto; aspect-ratio: 1; object-fit: contain; margin-inline: -10px; border: 0; border-block-end: 3px solid var(--mag-ink); background: var(--mag-white); }
+.wkk-season-more .wkk-kit > p { margin: 0; }
+.wkk-season-more .wkk-kit > a { margin-block-start: auto; min-block-size: 44px; display: inline-flex; align-items: center; font-size: 14px; text-decoration: underline; }
+@media (min-width: 901px) { .wkk-season-more > .wkk-kits-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); } }

@@ -8,7 +8,7 @@ import hashlib, json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-for name in ('album-stickers.json', 'album-roster.json'):
+for name in ('album-stickers.json', 'album-roster.json', 'album-life-faces.json'):
     p = ROOT / 'content/generated' / name
     if not p.exists():
         continue

@@ -1,0 +1,1212 @@
+{
+ "note": "The owner's Supergol sheets (his Drive folder סופרגול כללי): which face on which sheet is which man, read by eye from the name printed on the card (24.12.2026). `at` = the face's box in the sheet's own pixels; none = the sheet is one card; `dots` = a coarse print, its dots melted before the cut. Cut by scripts/album/supergol.py; the sheets never enter the repository.",
+ "sheets": {
+  "s01": {
+   "drive": "1IlSq-tiTkZUSU8WlGooze6F-ATP3w5il",
+   "name": "2002-3/651238713_10163839343739373_7033694082576789318_n.jpg"
+  },
+  "s03": {
+   "drive": "1Zx5qAfFgSkov9Pd4pUy1WaYI5XRHYEqW",
+   "name": "2002-3/652692676_10163839344569373_7115658593328930926_n.jpg"
+  },
+  "s04": {
+   "drive": "1xiDcRd0zYNIaUO6ijTSfFQG94ndrIYSI",
+   "name": "2002-3/653394089_10163839344799373_510023056689506792_n.jpg"
+  },
+  "s05": {
+   "drive": "1XQQmW1K3nKDrDOoyVPciqy0oqj8hnix6",
+   "name": "2002-3/653403990_10163839343844373_7968447333274485523_n.jpg"
+  },
+  "s06": {
+   "drive": "18LL5FocQ0hGK6TWeIh65iEDIUAIZnYak",
+   "name": "2002-3/653406951_10163839344519373_1609308193930330786_n.jpg"
+  },
+  "s08": {
+   "drive": "10f7jrthdQXnDnReHSsyLT3AWB9gh2t-v",
+   "name": "2002-3/653454576_10163839342734373_8840224092222008624_n.jpg"
+  },
+  "s10": {
+   "drive": "1QJOiWRXJY9Rd0dD0Bz5Hb38RhqaaRi3w",
+   "name": "2002-3/654416547_10163839344124373_5217278976293913295_n.jpg"
+  },
+  "s11": {
+   "drive": "1cnSPn7pulpOe9qzNXlEx9Z_xdRZ8spqJ",
+   "name": "2002-3/654788325_10163839343409373_6561140603101694989_n.jpg"
+  },
+  "s12": {
+   "drive": "1ykXzT1Ivg8TopPYoCWSGC7E2DXb5t268",
+   "name": "2002-3/655979782_10163839343729373_6010544129032549753_n.jpg"
+  },
+  "s15": {
+   "drive": "1WSX0F4IDbqRYtIkq9qpDguhKoU0k0sJJ",
+   "name": "651297117_10163793310169373_5848338914113933072_n.jpg"
+  },
+  "s18": {
+   "drive": "1RK6lQ3OYNkDL0ATR6fOs87KejGVL2hqL",
+   "name": "אלי כהן 86.jpg"
+  },
+  "s19": {
+   "drive": "1PdXbPh6iIxL81dxJEQCUqKKiHVWyGPoy",
+   "name": "אמציה - אס.jpg"
+  },
+  "s20": {
+   "drive": "1v928ZuSIx1W-eHwJWmBot0qwQ9NR7S2u",
+   "name": "בזרנו 80.jpg"
+  },
+  "s21": {
+   "drive": "1jRW1UmWM-2pQWq0emlKZAh1qC_OVTyYp",
+   "name": "דאבל 2000 לחתוך.jpg"
+  },
+  "s22": {
+   "drive": "1EKWURtETFqswfE9PNojt7RbZ-jsFSMtJ",
+   "name": "דוד צילה שנות ה80.jpg"
+  },
+  "s24": {
+   "drive": "1_bti53dzBoeV_z7eFYyrMNGuBc50hTsb",
+   "name": "הפועל שנות 80 2 לחתוך כל קלף בנפרד.jpg"
+  },
+  "s25": {
+   "drive": "1lOdQWvdPwzYSiQwePkgvJgKhB-6u9bG5",
+   "name": "הפועל שנות 80 3 לחתוך כל קלף בנפרד.jpg"
+  },
+  "s26": {
+   "drive": "1oQ8G7V_NEI0p_1b8R0ctHuH2o7kIRojP",
+   "name": "הפועל שנות 80 לחתוך כל קלף בנפרד.jpg"
+  },
+  "s27": {
+   "drive": "1R-u8Z1rkIt8p6y_I2lcAR-fA-F2h_UmX",
+   "name": "הפועל שנות 90 לחתוך כל קלף בנפרד.jpg"
+  },
+  "s28": {
+   "drive": "1CCEZEx0qwVVEmffDzQnMZZavBE51ByeB",
+   "name": "הפועל97-8 לחתוך כל קלף בנפרד.jpg"
+  },
+  "s29": {
+   "drive": "1Ve0hO3v0Ar8CuNp9_fXH3zHpsdtY4V4_",
+   "name": "חודורוב - אס.jpg"
+  },
+  "s34": {
+   "drive": "180Pnc5CtuYQSwMzyWSABekdXE4lpG-Yt",
+   "name": "חומרים כללים לשימוש כללי/ותיקים.jpg"
+  },
+  "s41": {
+   "drive": "1Qfs0Rdpla8OO2Cc2XR6G-JLxbboHJlz3",
+   "name": "חומרים כללים לשימוש כללי/שלום תקוה.jpg"
+  },
+  "s43": {
+   "drive": "1JxGyqmISHMgiS2VshQyzK_JZEfKGhtgP",
+   "name": "טיש - אס.jpg"
+  },
+  "s44": {
+   "drive": "1Cj_GKkG-r2RNI62ITFK46qN3nqVpTwQE",
+   "name": "טל חן 2004.jpg"
+  },
+  "s45": {
+   "drive": "1f1eXH-4iQqYyBebaaNweSTOrJdR2jBTL",
+   "name": "יגאל אנטבי 2004.jpg"
+  },
+  "s46": {
+   "drive": "1jSmBUyS-HLkgKKjjBEC7gYLZjDAStX2X",
+   "name": "יעקב אקהויז 86.jpg"
+  },
+  "s47": {
+   "drive": "1N7j-jwwig1j0bNYqyKnhr_J1kinxLpAx",
+   "name": "לחתוך 3.jpg"
+  },
+  "s48": {
+   "drive": "1cFAKlZxl_VwJ0K3MGSYRj9UmMCRLzc7r",
+   "name": "לחתוך 4.jpg"
+  },
+  "s49": {
+   "drive": "1_MvA3tmpLlpVGuS2rw-aBL6Sd4GyXXAC",
+   "name": "לחתוך 5.jpg"
+  },
+  "s50": {
+   "drive": "1o0bWMq4zUuNIrm7QUgLbApVaoTtYbu91",
+   "name": "לחתוך.jpg"
+  },
+  "s51": {
+   "drive": "1p7vEXGvJR7_cvBGtOM8wzPkTZfq5poi6",
+   "name": "לחתןך 2.jpg"
+  },
+  "s52": {
+   "drive": "12A7iUyzl181dH6qGi4lrO8d2O1-IbRAB",
+   "name": "לנדאו 86.jpg"
+  },
+  "s53": {
+   "drive": "19jCGwtq15ejnRtG4tW0ZHnGHjTwiFfVk",
+   "name": "מוסקאל 98.jpg"
+  },
+  "s54": {
+   "drive": "1ae15i27eixz3MiwfeE1QlKdZm3M_L0h-",
+   "name": "מוריס זאנו 86.jpg"
+  },
+  "s57": {
+   "drive": "1ae3cXY-qlkh2V94kc4ts79FndZJWUhZa",
+   "name": "סופרגול1992-3/593922680_10163363922454373_7101483495675888627_n.jpg",
+   "dots": true
+  },
+  "s58": {
+   "drive": "1o2Hl9G1rZ3-NL003-wr9dXgk6nDjdPPU",
+   "name": "סופרגול1992-3/593960247_10163363918814373_6657116208576800892_n.jpg",
+   "dots": true
+  },
+  "s59": {
+   "drive": "16JIDzx08tNJ8SuDYJbAllSrzkborM9eq",
+   "name": "סופרגול1992-3/594052390_10163363916999373_385346032331315246_n.jpg",
+   "dots": true
+  },
+  "s61": {
+   "drive": "1bUDknpuXno1bBXAvIfLn8OfHp_-D1lxh",
+   "name": "סופרגול1992-3/594163384_10163363919834373_7504514529010452228_n.jpg",
+   "dots": true
+  },
+  "s66": {
+   "drive": "1O4iThMTUvlgj6DE2uyJTPiKvlhptvJD5",
+   "name": "סופרגול1992-3/595380424_10163363916334373_8911679115222286791_n.jpg",
+   "dots": true
+  },
+  "s67": {
+   "drive": "1B4BFuVU19LhJgL3znrELlnukEBo4qdls",
+   "name": "סופרגול1992-3/595454044_10163363921949373_4494701430599157444_n.jpg",
+   "dots": 1.5
+  },
+  "s70": {
+   "drive": "1m0-FobvZO1i6CkZr0mdfHjP7i5TWQA70",
+   "name": "סימרוטיץ 99.jpg"
+  },
+  "s73": {
+   "drive": "1RzS02voNf6W1ngr79fW-QuUbgkbXfrg1",
+   "name": "פרימו - אס.jpg"
+  },
+  "s77": {
+   "drive": "1bUFl0zC8qhBH7k-bqm1F6UEH5DvtifVF",
+   "name": "רופניק 2000.jpg"
+  },
+  "s79": {
+   "drive": "1OQOT1cdlAzN31Jji_2TTO3K6oBvRcsgp",
+   "name": "שייע - אס.jpg"
+  },
+  "s80": {
+   "drive": "1m0jGilhPWyNFEiULXCM6gbd2e3SQ3ilu",
+   "name": "שלום תקוה 96.jpg"
+  },
+  "s81": {
+   "drive": "1rM9SNDB5Q2kYGDGjvYSvJbMBhwndY4fF",
+   "name": "שלום תקוה 98.jpg"
+  }
+ },
+ "faces": [
+  {
+   "eid": "hapoel-tel-aviv:p_3c34db1727",
+   "name": "Ygal Antebi",
+   "sheet": "s01"
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_2cc60c0e20",
+   "name": "Salim Toama",
+   "sheet": "s03"
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_fb2afa79d0",
+   "name": "Gábor Halmai",
+   "sheet": "s04"
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_3efab145df",
+   "name": "Shay Abutbul",
+   "sheet": "s05"
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_6f1fd9dc54",
+   "name": "Sergei Kalashenko",
+   "sheet": "s06"
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_f76834937e",
+   "name": "Pini Balili",
+   "sheet": "s08"
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_a6f4efca3b",
+   "name": "Kfir Udi",
+   "sheet": "s10"
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_46676d770e",
+   "name": "Denis Onishenko",
+   "sheet": "s11"
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_b272171d0e",
+   "name": "Arie Bejarano",
+   "sheet": "s15",
+   "at": [875, 367, 65, 85]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_9a2e350257",
+   "name": "David Primo",
+   "sheet": "s15",
+   "at": [525, 362, 54, 65]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_491c4a7088",
+   "name": "Moshe Mordechovich",
+   "sheet": "s15",
+   "at": [868, 1057, 76, 93]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_4edb67e49d",
+   "name": "Nahman Castro",
+   "sheet": "s15",
+   "at": [870, 690, 51, 63]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_1c74821a55",
+   "name": "Shimon Ben Yonatan",
+   "sheet": "s15",
+   "at": [1214, 357, 56, 76]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_8b7e2d4cee",
+   "name": "Shiye Feigenbaum",
+   "sheet": "s15",
+   "at": [514, 1037, 77, 95]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_ad4a8b0671",
+   "name": "Yaakov Rahminovich",
+   "sheet": "s15",
+   "at": [178, 375, 59, 74]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_b232d1ebcf",
+   "name": "Yehezkel Hazum",
+   "sheet": "s15",
+   "at": [513, 712, 71, 91]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_29ba0c2a95",
+   "name": "Eli Cohen",
+   "sheet": "s18"
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_936c703295",
+   "name": "Amatzia Levkovich",
+   "sheet": "s19",
+   "at": [406, 443, 256, 348],
+   "up": 0.42
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_b272171d0e",
+   "name": "Arie Bejarano",
+   "sheet": "s20"
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_b1fbfd5d16",
+   "name": "Avi Tikva",
+   "sheet": "s21",
+   "at": [1546, 455, 69, 92]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_f519e72f4b",
+   "name": "Davor Rupnik",
+   "sheet": "s21",
+   "at": [458, 469, 79, 106]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_3f6380cdd9",
+   "name": "Dean Računica",
+   "sheet": "s21",
+   "at": [700, 480, 74, 102]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_34eb87490c",
+   "name": "Ilan Bakhar",
+   "sheet": "s21",
+   "at": [1199, 156, 73, 99]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_375eedf27f",
+   "name": "Israel Cohen",
+   "sheet": "s21",
+   "at": [960, 145, 74, 103]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_6c61f19a2c",
+   "name": "István Pisont",
+   "sheet": "s21",
+   "at": [957, 481, 74, 99]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_a6f4efca3b",
+   "name": "Kfir Udi",
+   "sheet": "s21",
+   "at": [460, 824, 77, 110]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_3508fedb99",
+   "name": "Ronen Harazi",
+   "sheet": "s21",
+   "at": [714, 811, 81, 113]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_2cc60c0e20",
+   "name": "Salim Toama",
+   "sheet": "s21",
+   "at": [207, 822, 78, 103]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_aafc47b09f",
+   "name": "Sebastian Simurotić",
+   "sheet": "s21",
+   "at": [948, 815, 78, 111]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_b5d64bece3",
+   "name": "Shalom Tikva",
+   "sheet": "s21",
+   "at": [1191, 468, 74, 108]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_7664d34669",
+   "name": "Shimon Gershon",
+   "sheet": "s21",
+   "at": [504, 154, 70, 96]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_a8459249bd",
+   "name": "David Hershlikovich",
+   "sheet": "s22"
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_967d4b240c",
+   "name": "Ahmed Mussa",
+   "sheet": "s24",
+   "at": [174, 1042, 44, 59]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_eb6dd2ac08",
+   "name": "Arie Alter",
+   "sheet": "s24",
+   "at": [1199, 316, 42, 52]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_a8459249bd",
+   "name": "David Hershlikovich",
+   "sheet": "s24",
+   "at": [437, 1056, 48, 60]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_29ba0c2a95",
+   "name": "Eli Cohen",
+   "sheet": "s24",
+   "at": [434, 306, 54, 72]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_af404e42dc",
+   "name": "Elior Barnes",
+   "sheet": "s24",
+   "at": [180, 688, 48, 60]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_3acb6dedd8",
+   "name": "G. Herslikovich",
+   "sheet": "s24",
+   "at": [297, 1414, 43, 57]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_cd5e023a2e",
+   "name": "Ilan Shukron",
+   "sheet": "s24",
+   "at": [811, 1410, 46, 57]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_1033757525",
+   "name": "Kobi Segal",
+   "sheet": "s24",
+   "at": [945, 694, 45, 61]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_75ef40e9c5",
+   "name": "Maurice Jano",
+   "sheet": "s24",
+   "at": [1210, 1041, 50, 67]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_d5b6d6ee0a",
+   "name": "Moshe Sinai",
+   "sheet": "s24",
+   "at": [692, 680, 52, 71]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_d33d2b7eec",
+   "name": "Rafi Shmuel",
+   "sheet": "s24",
+   "at": [699, 1043, 55, 75]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_8cca01eddc",
+   "name": "Rami Arma",
+   "sheet": "s24",
+   "at": [545, 1404, 42, 52]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_1108a4ea15",
+   "name": "Shabtai Levi",
+   "sheet": "s24",
+   "at": [939, 1056, 54, 70]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_c324982118",
+   "name": "Yaakov Ekhoiz",
+   "sheet": "s24",
+   "at": [187, 325, 48, 61]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_d41b1a477b",
+   "name": "Yehuda Amar",
+   "sheet": "s24",
+   "at": [698, 324, 46, 56]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_a82f4f89e9",
+   "name": "Yom Tov Talias",
+   "sheet": "s24",
+   "at": [951, 319, 42, 52]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_eabb2bc45d",
+   "name": "Yossi Zana",
+   "sheet": "s24",
+   "at": [1202, 685, 52, 64]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_b272171d0e",
+   "name": "Arie Bejarano",
+   "sheet": "s25",
+   "at": [878, 314, 46, 56]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_29ba0c2a95",
+   "name": "Eli Cohen",
+   "sheet": "s25",
+   "at": [556, 646, 55, 66]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_2f36be94d9",
+   "name": "Eyal Eckstein",
+   "sheet": "s25",
+   "at": [1177, 969, 52, 66]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_25fbe5fc0d",
+   "name": "Gili Landau",
+   "sheet": "s25",
+   "at": [696, 1285, 56, 73]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_75ef40e9c5",
+   "name": "Maurice Jano",
+   "sheet": "s25",
+   "at": [860, 625, 52, 68]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_6827ecc242",
+   "name": "Meir Nahmias",
+   "sheet": "s25",
+   "at": [234, 978, 58, 74]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_d5b6d6ee0a",
+   "name": "Moshe Sinai",
+   "sheet": "s25",
+   "at": [870, 952, 50, 66]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_54d8d9fd90",
+   "name": "Nimrod Dreyfus",
+   "sheet": "s25",
+   "at": [559, 303, 58, 74]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_9ee57e128a",
+   "name": "Rifaat Turk",
+   "sheet": "s25",
+   "at": [1170, 635, 70, 89]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_1108a4ea15",
+   "name": "Shabtai Levi",
+   "sheet": "s25",
+   "at": [1022, 1290, 59, 76]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_6dbf159c8d",
+   "name": "Shabtai Yahbas",
+   "sheet": "s25",
+   "at": [558, 956, 58, 82]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_c324982118",
+   "name": "Yaakov Ekhoiz",
+   "sheet": "s25",
+   "at": [237, 300, 68, 90]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_eabb2bc45d",
+   "name": "Yossi Zana",
+   "sheet": "s25",
+   "at": [249, 635, 50, 59]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_b272171d0e",
+   "name": "Arie Bejarano",
+   "sheet": "s26",
+   "at": [842, 259, 52, 65]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_d1c100a162",
+   "name": "Dov Ramler",
+   "sheet": "s26",
+   "at": [1171, 1164, 58, 84]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_29ba0c2a95",
+   "name": "Eli Cohen",
+   "sheet": "s26",
+   "at": [506, 735, 67, 83]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_25fbe5fc0d",
+   "name": "Gili Landau",
+   "sheet": "s26",
+   "at": [858, 1163, 50, 60]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_75ef40e9c5",
+   "name": "Maurice Jano",
+   "sheet": "s26",
+   "at": [866, 724, 59, 79]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_d5b6d6ee0a",
+   "name": "Moshe Sinai",
+   "sheet": "s26",
+   "at": [528, 1142, 44, 64]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_9ee57e128a",
+   "name": "Rifaat Turk",
+   "sheet": "s26",
+   "at": [206, 719, 50, 64]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_1108a4ea15",
+   "name": "Shabtai Levi",
+   "sheet": "s26",
+   "at": [194, 1170, 56, 76]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_6dbf159c8d",
+   "name": "Shabtai Yahbas",
+   "sheet": "s26",
+   "at": [1175, 710, 58, 78]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_c324982118",
+   "name": "Yaakov Ekhoiz",
+   "sheet": "s26",
+   "at": [521, 260, 60, 80]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_eabb2bc45d",
+   "name": "Yossi Zana",
+   "sheet": "s26",
+   "at": [193, 272, 52, 61]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_967d4b240c",
+   "name": "Ahmed Mussa",
+   "sheet": "s27",
+   "at": [1769, 726, 59, 78]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_a8459249bd",
+   "name": "David Hershlikovich",
+   "sheet": "s27",
+   "at": [400, 356, 51, 71]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_29ba0c2a95",
+   "name": "Eli Cohen",
+   "sheet": "s27",
+   "at": [683, 694, 41, 53]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_3acb6dedd8",
+   "name": "G. Herslikovich",
+   "sheet": "s27",
+   "at": [972, 352, 56, 75]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_4923c8325d",
+   "name": "Hezi Shirazi",
+   "sheet": "s27",
+   "at": [1780, 1083, 45, 61]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_0694db8ed4",
+   "name": "Moshe Eisenberg",
+   "sheet": "s27",
+   "at": [964, 1068, 46, 59]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_d5b6d6ee0a",
+   "name": "Moshe Sinai",
+   "sheet": "s27",
+   "at": [1506, 1076, 46, 63]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_d33d2b7eec",
+   "name": "Rafi Shmuel",
+   "sheet": "s27",
+   "at": [415, 703, 45, 59]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_8cca01eddc",
+   "name": "Rami Arma",
+   "sheet": "s27",
+   "at": [956, 698, 50, 62]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_9ee57e128a",
+   "name": "Rifaat Turk",
+   "sheet": "s27",
+   "at": [1507, 335, 42, 54]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_c324982118",
+   "name": "Yaakov Ekhoiz",
+   "sheet": "s27",
+   "at": [1506, 702, 54, 75]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_cd9d148325",
+   "name": "Yuval Pilus",
+   "sheet": "s27",
+   "at": [1218, 1085, 58, 85]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_ed1610b21e",
+   "name": "Assi Domb",
+   "sheet": "s28",
+   "at": [198, 587, 52, 73]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_3fc7f6fcf1",
+   "name": "Avi Azoulay",
+   "sheet": "s28",
+   "at": [439, 1330, 58, 84]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_7c9ce04140",
+   "name": "Eyal Ben Ami",
+   "sheet": "s28",
+   "at": [688, 1327, 48, 62]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_96d00d5348",
+   "name": "Felix Halfon",
+   "sheet": "s28",
+   "at": [294, 239, 54, 74]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_375eedf27f",
+   "name": "Israel Cohen",
+   "sheet": "s28",
+   "at": [1209, 580, 57, 78]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_59c77d01b5",
+   "name": "Kazimierz Moskal",
+   "sheet": "s28",
+   "at": [941, 1338, 54, 72]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_a6f4efca3b",
+   "name": "Kfir Udi",
+   "sheet": "s28",
+   "at": [1198, 1334, 53, 67]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_efd0fed260",
+   "name": "Mario Meštrović",
+   "sheet": "s28",
+   "at": [694, 959, 59, 76]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_f76834937e",
+   "name": "Pini Balili",
+   "sheet": "s28",
+   "at": [456, 959, 49, 66]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_aafc47b09f",
+   "name": "Sebastian Simurotić",
+   "sheet": "s28",
+   "at": [694, 1682, 51, 76]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_1d311413e7",
+   "name": "Shahar Cohen",
+   "sheet": "s28",
+   "at": [183, 944, 49, 74]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_b5d64bece3",
+   "name": "Shalom Tikva",
+   "sheet": "s28",
+   "at": [951, 1694, 55, 76]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_9a7b6e96a1",
+   "name": "Shavit Elimelech",
+   "sheet": "s28",
+   "at": [572, 224, 48, 65]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_7664d34669",
+   "name": "Shimon Gershon",
+   "sheet": "s28",
+   "at": [948, 576, 54, 73]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_7decd8d1ed",
+   "name": "Yaniv Yaron",
+   "sheet": "s28",
+   "at": [459, 589, 49, 67]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_30f1a8b59b",
+   "name": "Ya'akov Hodorov",
+   "sheet": "s29"
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_5993128bae",
+   "name": "Avraham (Avi) Binyamin",
+   "sheet": "s34",
+   "at": [1176, 711, 106, 132]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_1114e68a4b",
+   "name": "George Borba",
+   "sheet": "s34",
+   "at": [1330, 1412, 131, 158]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_72181cf8a0",
+   "name": "Meir Brenner",
+   "sheet": "s34",
+   "at": [695, 702, 117, 156]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_f04c393b45",
+   "name": "Menahem Rosenstreich",
+   "sheet": "s34",
+   "at": [1108, 1046, 131, 178]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_a7e9317daf",
+   "name": "Michael Lapardon",
+   "sheet": "s34",
+   "at": [937, 297, 92, 115]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_491c4a7088",
+   "name": "Moshe Mordechovich",
+   "sheet": "s34",
+   "at": [676, 286, 84, 104]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_491c4a7088",
+   "name": "Moshe Mordechovich",
+   "sheet": "s34",
+   "at": [118, 510, 77, 104]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_4edb67e49d",
+   "name": "Nahman Castro",
+   "sheet": "s34",
+   "at": [191, 1106, 120, 160]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_9ee57e128a",
+   "name": "Rifaat Turk",
+   "sheet": "s34",
+   "at": [985, 1368, 84, 114]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_7a34e02f09",
+   "name": "Roni Calderon",
+   "sheet": "s34",
+   "at": [507, 1096, 118, 144]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_8b7e2d4cee",
+   "name": "Shiye Feigenbaum",
+   "sheet": "s34",
+   "at": [397, 266, 130, 173]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_8b7e2d4cee",
+   "name": "Shiye Feigenbaum",
+   "sheet": "s34",
+   "at": [247, 1489, 90, 114]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_30f1a8b59b",
+   "name": "Ya'akov Hodorov",
+   "sheet": "s34",
+   "at": [917, 698, 136, 173]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_30f1a8b59b",
+   "name": "Ya'akov Hodorov",
+   "sheet": "s34",
+   "at": [528, 1502, 97, 124]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_b232d1ebcf",
+   "name": "Yehezkel Hazum",
+   "sheet": "s34",
+   "at": [370, 761, 133, 161]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_b5d64bece3",
+   "name": "Shalom Tikva",
+   "sheet": "s41"
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_5f3ad834a6",
+   "name": "Gidon Tish",
+   "sheet": "s43"
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_60526f4be6",
+   "name": "Tal Hen",
+   "sheet": "s44"
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_3c34db1727",
+   "name": "Ygal Antebi",
+   "sheet": "s45"
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_c324982118",
+   "name": "Yaakov Ekhoiz",
+   "sheet": "s46"
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_f4d9404511",
+   "name": "Bibars Natcho",
+   "sheet": "s47",
+   "at": [1142, 738, 104, 141]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_75ef40e9c5",
+   "name": "Maurice Jano",
+   "sheet": "s47",
+   "at": [302, 157, 53, 66]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_f76834937e",
+   "name": "Pini Balili",
+   "sheet": "s47",
+   "at": [260, 710, 102, 144]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_aafc47b09f",
+   "name": "Sebastian Simurotić",
+   "sheet": "s47",
+   "at": [1148, 1350, 122, 168]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_2cd9d3a0a5",
+   "name": "Shabi Ben Baruch",
+   "sheet": "s47",
+   "at": [195, 1366, 197, 270]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_1c74821a55",
+   "name": "Shimon Ben Yonatan",
+   "sheet": "s47",
+   "at": [1154, 164, 86, 111]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_30f1a8b59b",
+   "name": "Ya'akov Hodorov",
+   "sheet": "s47",
+   "at": [700, 731, 131, 181]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_9a2e350257",
+   "name": "David Primo",
+   "sheet": "s48",
+   "at": [1214, 709, 90, 114]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_29ba0c2a95",
+   "name": "Eli Cohen",
+   "sheet": "s48",
+   "at": [341, 793, 54, 75]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_1114e68a4b",
+   "name": "George Borba",
+   "sheet": "s48",
+   "at": [719, 173, 174, 227]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_d911596da4",
+   "name": "Moshe Melamed",
+   "sheet": "s48",
+   "at": [1184, 154, 103, 134]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_d5b6d6ee0a",
+   "name": "Moshe Sinai",
+   "sheet": "s48",
+   "at": [827, 746, 53, 76]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_b5d64bece3",
+   "name": "Shalom Tikva",
+   "sheet": "s48",
+   "at": [1239, 1378, 117, 161]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_9a7b6e96a1",
+   "name": "Shavit Elimelech",
+   "sheet": "s48",
+   "at": [340, 184, 71, 94]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_3efab145df",
+   "name": "Shay Abutbul",
+   "sheet": "s48",
+   "at": [775, 1385, 104, 148]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_8b7e2d4cee",
+   "name": "Shiye Feigenbaum",
+   "sheet": "s48",
+   "at": [284, 1397, 125, 162]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_3f6380cdd9",
+   "name": "Dean Računica",
+   "sheet": "s49",
+   "at": [696, 640, 35, 48]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_dff7d98add",
+   "name": "Douglas da Silva",
+   "sheet": "s49",
+   "at": [301, 328, 34, 44]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_fb2afa79d0",
+   "name": "Gábor Halmai",
+   "sheet": "s49",
+   "at": [439, 636, 40, 57]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_81dbfd0fa0",
+   "name": "Gábor Márton",
+   "sheet": "s49",
+   "at": [181, 804, 50, 64]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_eb6083c0af",
+   "name": "Milan Osterc",
+   "sheet": "s49",
+   "at": [538, 1198, 27, 34]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_aafc47b09f",
+   "name": "Sebastian Simurotić",
+   "sheet": "s49",
+   "at": [848, 1148, 18, 26]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_6f1fd9dc54",
+   "name": "Sergei Kalashenko",
+   "sheet": "s49",
+   "at": [230, 1160, 44, 56]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_37bd946fc6",
+   "name": "Vincent Enyeama",
+   "sheet": "s49",
+   "at": [523, 92, 34, 46]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_67db828630",
+   "name": "Ami Admoni",
+   "sheet": "s50",
+   "at": [275, 1355, 98, 134]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_a8459249bd",
+   "name": "David Hershlikovich",
+   "sheet": "s50",
+   "at": [312, 227, 85, 119]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_a6f4efca3b",
+   "name": "Kfir Udi",
+   "sheet": "s50",
+   "at": [1168, 752, 76, 100]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_efd0fed260",
+   "name": "Mario Meštrović",
+   "sheet": "s50",
+   "at": [764, 741, 59, 78]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_491c4a7088",
+   "name": "Moshe Mordechovich",
+   "sheet": "s50",
+   "at": [1153, 1382, 99, 126]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_4d1f536de0",
+   "name": "Sharon Mimer",
+   "sheet": "s50",
+   "at": [318, 785, 77, 99]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_d5858e71c4",
+   "name": "Tamir Linhart",
+   "sheet": "s50",
+   "at": [731, 1365, 104, 137],
+   "lift": 1.35
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_a82f4f89e9",
+   "name": "Yom Tov Talias",
+   "sheet": "s50",
+   "at": [748, 194, 65, 78]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_3fc7f6fcf1",
+   "name": "Avi Azoulay",
+   "sheet": "s51",
+   "at": [1238, 818, 74, 102]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_4b46fbda65",
+   "name": "Gabi Lasri",
+   "sheet": "s51",
+   "at": [347, 832, 72, 93],
+   "lift": 1.5
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_eb6083c0af",
+   "name": "Milan Osterc",
+   "sheet": "s51",
+   "at": [1197, 222, 72, 101]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_a403651950",
+   "name": "Moshe Polyakov",
+   "sheet": "s51",
+   "at": [326, 1502, 167, 219],
+   "lift": 2.1
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_65bbab8fb7",
+   "name": "Sagiv Eliaho",
+   "sheet": "s51",
+   "at": [780, 225, 101, 131]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_eabb2bc45d",
+   "name": "Yossi Zana",
+   "sheet": "s51",
+   "at": [842, 819, 54, 68]
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_59c77d01b5",
+   "name": "Kazimierz Moskal",
+   "sheet": "s53"
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_75ef40e9c5",
+   "name": "Maurice Jano",
+   "sheet": "s54"
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_585fbc12eb",
+   "name": "Igor Shkvyrin",
+   "sheet": "s57"
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_967d4b240c",
+   "name": "Ahmed Mussa",
+   "sheet": "s58"
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_96d00d5348",
+   "name": "Felix Halfon",
+   "sheet": "s59"
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_e8a5d5b837",
+   "name": "Alon Ofir",
+   "sheet": "s61"
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_4923c8325d",
+   "name": "Hezi Shirazi",
+   "sheet": "s66"
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_d49e466873",
+   "name": "Yossi Abukasis",
+   "sheet": "s67"
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_aafc47b09f",
+   "name": "Sebastian Simurotić",
+   "sheet": "s70"
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_9a2e350257",
+   "name": "David Primo",
+   "sheet": "s73"
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_f519e72f4b",
+   "name": "Davor Rupnik",
+   "sheet": "s77"
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_8b7e2d4cee",
+   "name": "Shiye Feigenbaum",
+   "sheet": "s79"
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_b5d64bece3",
+   "name": "Shalom Tikva",
+   "sheet": "s80"
+  },
+  {
+   "eid": "hapoel-tel-aviv:p_b5d64bece3",
+   "name": "Shalom Tikva",
+   "sheet": "s81"
+  }
+ ]
+}

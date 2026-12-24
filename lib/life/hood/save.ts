@@ -78,7 +78,7 @@ export function parseSave(raw: string | null): HoodSave | null {
       ...(typeof o.rev === 'number' && Number.isInteger(o.rev) && o.rev >= 0 ? {rev: o.rev} : {}),
       ...(typeof o.pace === 'number' && Number.isInteger(o.pace) && o.pace > 0 ? {pace: o.pace} : {}),
       ...(isObj(o.miss) && typeof o.miss.mission === 'string' && /^[a-z0-9-]{1,60}$/.test(o.miss.mission) ? (() => { const at = parseSave(JSON.stringify({...(o.miss.at as object), miss: undefined})); return at ? {miss: {mission: o.miss.mission as string, at}} : {} })() : {}),
-      ...(Array.isArray(o.cards) ? {cards: [...new Set(o.cards.filter((x): x is string => typeof x === 'string' && /^[a-z0-9-]{2,60}:\d{1,3}$/.test(x)))].slice(0, 200)} : {}),
+      ...(Array.isArray(o.cards) ? {cards: [...new Set(o.cards.filter((x): x is string => typeof x === 'string' && /^[a-z0-9-]{2,60}:(?:\d{1,3}|p:[a-z0-9_-]{1,80})$/.test(x)))].slice(0, 600)} : {}),
     }
   } catch { return null }
 }

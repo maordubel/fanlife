@@ -502,6 +502,8 @@ describe('פרויקט משותף עם DUBID — THE WORKER touches only what it
       '20261201090000_worker_album_aces_awards.sql', // 1.12.2026: THE ALBUM 2 — aces, awards, the quiet race, Rumble results, the X (docs/rules/album-aces-awards.md) — standalone
       '20261201100000_worker_album_bots.sql', // 1.12.2026: THE ALBUM's house collectors (docs/rules/album-aces-awards.md) — standalone
       '20261201110000_worker_album_page_7.sql', // 1.12.2026: THE ALBUM's page 7 on its date (docs/rules/album-aces-awards.md) — standalone
+      '20261224090000_worker_album_page_8.sql', // 24.12.2026: THE ALBUM's page 8 on its date and the LIFE season page's envelope (docs/rules/album-in-the-hand.md) — standalone
+      '20261224100000_worker_album_ace_petah_tikva.sql', // 24.12.2026: one ace changes to a man with a real face, standalone (docs/rules/album-aces-awards.md, tests/album/aces.test.ts)
       '20261201120000_worker_album_bag.sql', // 1.12.2026: THE ALBUM's swap bag; an ace man is ace-only (docs/rules/album-aces-awards.md) — standalone
       '20261206120000_worker_life_save.sql', // 6.12.2026: LIFE's cloud save, one row per player and club (docs/rules/life-score.md) — standalone
       '20261217120000_worker_life_signed.sql', // 17.12.2026: a player signed for him in LIFE → his sticker, signed, in THE ALBUM (docs/rules/life-restoration-cast.md §12) — standalone

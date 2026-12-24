@@ -89,3 +89,23 @@ export function streetFaces(things: HoodThings | null | undefined, year: number 
   }
   return out
 }
+
+/* ── the hand (24.12.2026) ───────────────────────────────────────────────────────────────────────────────────────────
+ * A sticker he comes by is his at once (`cards`, what every count of what he owns reads); it waits in his hand until he
+ * sticks it into the album himself. The hand is one flag of the life, so it is saved with it and a reload never sticks for
+ * him. A life from before the hand has none: everything it holds is on the pages. */
+export const HAND_FLAG = 'album:hand'
+export const handOf = (flags: Readonly<Record<string, unknown>>, have: readonly string[]): string[] => {
+  const v = flags[HAND_FLAG], held = new Set(have)
+  return typeof v === 'string' ? [...new Set(v.split('|'))].filter(id => held.has(id)) : []
+}
+export const intoHand = (flags: Readonly<Flags>, id: string): Flags => { const v = flags[HAND_FLAG], l = typeof v === 'string' && v ? v.split('|') : []; return l.includes(id) ? {...flags} : {...flags, [HAND_FLAG]: [...l, id].join('|')} }
+export function outOfHand(flags: Readonly<Flags>, id: string): Flags {
+  const v = flags[HAND_FLAG], l = (typeof v === 'string' ? v.split('|') : []).filter(x => x && x !== id), {[HAND_FLAG]: _, ...rest} = flags
+  return l.length ? {...rest, [HAND_FLAG]: l.join('|')} : rest
+}
+/** how many of a page's men are stuck in it (the ones in his hand are his, and not on the page yet) */
+export const stuckOn = (p: AlbumPage, hand: readonly string[]): number => p.slots.filter(s => s.got && !hand.includes(s.card.id)).length
+/** the pages this sticker finishes when it goes in: every man of the season is his, and this was the last one in the hand */
+export const finishes = (pages: readonly AlbumPage[], hand: readonly string[], id: string): AlbumPage[] =>
+  pages.filter(p => p.whole && p.slots.some(s => s.card.id === id) && p.slots.every(s => s.card.id === id || !hand.includes(s.card.id)))
