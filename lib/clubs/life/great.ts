@@ -40,6 +40,14 @@ const NOT_GREAT = /friendl|testimonial|benefit|exhibition|tour match|φιλικ|
 /** the club is the subject of a title row's own sentence ("Celtic win the 56th league title …") */
 const wonBy = (title: string, names: readonly string[]) => names.filter(n => n.length >= 3).some(n => new RegExp(`^${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s+(beat|beats|defeated|won|win|wins|clinch|clinched|seal|sealed|secure|secured|reclaim|reclaimed)\\b`, 'i').test(title.trim()))
 
+const LEGS_WITHIN = 8 * 86400000
+/** the other leg, a week away against the same club, as the same archive has it: did the two together go against us? */
+function lostTie(m: MatchFacts, on: string, names: readonly string[], rows: readonly {ref: ArchiveRef}[]): boolean {
+  const them = (x: MatchFacts) => (x.us === 'home' ? x.away : x.home), diff = (x: MatchFacts) => (x.us === 'home' ? 1 : -1) * (x.homeGoals - x.awayGoals)
+  return rows.some(({ref}) => { if (!ref.on || ref.precision !== 'day' || ref.on === on || Math.abs(Date.parse(ref.on) - Date.parse(on)) > LEGS_WITHIN) return false
+    const o = ref.match ?? readMatch(ref.title, names); return !!o && them(o) === them(m) && o.us !== m.us && diff(o) + diff(m) < 0 })
+}
+
 export function greatRows(data: ClubData, born: number | null, now: number = new Date().getFullYear(), lived: Readonly<Record<string, ArchiveRef>> = {}): GreatRow[] {
   if (born === null) return []
   const held = new Set(Object.values(lived).flatMap(n => [n.factId, ...(n.precision === 'day' && n.on ? [`day:${n.on}`] : [])]))
@@ -67,10 +75,12 @@ export function greatRows(data: ClubData, born: number | null, now: number = new
     const lineup = !scorers.length && det?.lineup.length === 11 ? det.lineup : []
     const match: MatchFacts | undefined = m ? {home: m.home, away: m.away, homeGoals: m.homeGoals, awayGoals: m.awayGoals, us: m.us, result: m.result, note: m.note ?? null,
       ...(scorers.length || lineup.length ? {detail: {scorers, lineup, bench: []}} : {})} : undefined
-    const night: ArchiveRef = {factId: ref.factId, title: ref.title, on: ref.on, year: ref.year, precision: 'day', hint: ref.hint, locale: ref.locale, sources: ref.sources.slice(0, 1), ...(match ? {match} : {})}
-    const rank = RANK[kind] + (scorers.length ? 3 : lineup.length ? 1 : 0)
+    const night: ArchiveRef = {factId: ref.factId, title: ref.title, on: ref.on, year: ref.year, precision: 'day', hint: ref.hint, locale: ref.locale, sources: ref.sources.slice(0, 1), ...(match ? {match} : {}), ...(match && ref.venue ? {venue: ref.venue} : {})}
+    // a tie lost over the two legs is still a night won, told as one ("Won it. Still out."), and never before a better one
+    const out = kind === 'europe' && !!m && lostTie(m, ref.on, names, read.rows)
+    const rank = RANK[kind] + (scorers.length ? 3 : lineup.length ? 1 : 0) - (out ? 25 : 0)
     const was = best.get(ref.year)
-    if (!was || rank > was.rank || (rank === was.rank && ref.on > (was.row.night.on ?? ''))) best.set(ref.year, {rank, row: {kind, night}})
+    if (!was || rank > was.rank || (rank === was.rank && ref.on > (was.row.night.on ?? ''))) best.set(ref.year, {rank, row: {kind, night, ...(out ? {out: true as const} : {})}})
   }
   return [...best.values()].map(b => b.row).sort((a, b) => (a.night.on ?? '').localeCompare(b.night.on ?? ''))
 }

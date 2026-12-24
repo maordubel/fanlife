@@ -10046,6 +10046,7 @@
     "components/fanlife/ShirtShelf.tsx",
     "components/fanlife/closet/ClosetBoard.tsx",
     "components/fanlife/market/ListingForm.tsx",
+    "lib/clubs/life/great.ts",
     "lib/clubs/life/pack.ts",
     "lib/clubs/life/things.ts",
     "lib/clubs/life/tracks.ts",

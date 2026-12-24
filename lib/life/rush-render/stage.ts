@@ -2270,6 +2270,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
     shake = Math.max(0, shake - dt * 1.5)
     const jx = (Math.random() - 0.5) * shake * shake, jy = (Math.random() - 0.5) * shake * shake
     const breath = reduced ? 0 : Math.sin(t * (tired ? 7 : 2.2)) * (tired ? 0.03 : 0.008)
+    // off the ladder his shadow is under him again, however he left it
+    if (!af) hero.userData.noFloor = false
     // everybody who is in the picture stands on what is under him (see `standOn`)
     if (level.hood) { standers.add(hero); if (escFig) standers.add(escFig); for (const f of standers) if (f.visible) { const y = af ? f.userData.seatY as number | undefined : undefined; if (y !== undefined) { f.position.y = y; stood.delete(f) } else standOn(f, dt) } }
     // a film may lift him off the ground (film.ts → `up`: the boy on his father's shoulders): set over the ground, never eased

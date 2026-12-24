@@ -370,6 +370,8 @@ export type MatchFacts = {
   /** which side the club was on */
   us: 'home' | 'away'
   result: 'won' | 'lost' | 'drew'
+  /** a level score that was settled all the same (the shoot-out, the point that made the title), as the record says it */
+  decided?: 'won' | 'lost'
   /** what the title adds after the score ("league title secured", "after extra time"), as recorded */
   note: string | null
   /** who scored and who started, only where the club's own match record states it for this day */

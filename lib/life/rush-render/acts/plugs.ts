@@ -2,7 +2,7 @@
  * LIFE · the acts in the street — the pictures of the acts written as one file each (`acts3d/plug.ts`). Each gets the
  * same kit (the bench every set is made on, the terrace, the ball, the club's colours) and gives back one group.
  */
-import type * as THREE from 'three'
+import * as THREE from 'three'
 import type {ArenaFrame, PlugKind} from '@/lib/life/hood/acts3d/types'
 import type {createUltras, Grip} from './ultras'
 import type {createEnd} from './set'
@@ -40,8 +40,13 @@ export type ActPicture = {
 }
 const MAKE: Record<PlugKind, (o: PictureKit) => ActPicture> = {throng: drawThrong, hush: drawHush, level: drawLevel, turn: drawTurn, panes: drawPanes, face: drawFace, flight: drawFlight}
 export const isPlug = (k: string): k is PlugKind => k in MAKE
+/**
+ * A picture is built the first time its act is asked for, never at the street's opening: together the seven hold more
+ * geometry than every other act (12.6 of 14.8 MB on a phone), and most lives open one or none of them on a given evening.
+ * Until then its place in the scene is an empty group.
+ */
 export function createPlugs(o: PictureKit) {
-  const of = Object.fromEntries(Object.entries(MAKE).map(([k, make]) => [k, make(o)])) as Record<PlugKind, ActPicture>
-  const groups = Object.fromEntries(Object.entries(of).map(([k, p]) => [k, p.group])) as Record<PlugKind, THREE.Group>
-  return {of, groups, need: (k: PlugKind) => of[k].need?.(), come: async (k: PlugKind) => { of[k].need?.(); await of[k].come?.() }, draw: (f: ArenaFrame) => { if (isPlug(f.scene.k)) of[f.scene.k].draw(f) }}
+  const groups = Object.fromEntries(Object.keys(MAKE).map(k => [k, new THREE.Group()])) as Record<PlugKind, THREE.Group>, made: Partial<Record<PlugKind, ActPicture>> = {}
+  const of = (k: PlugKind): ActPicture => { let p = made[k]; if (!p) { p = MAKE[k](o); made[k] = p; p.group.visible = true; groups[k].add(p.group) } return p }
+  return {of, groups, made: (k: PlugKind) => !!made[k], need: (k: PlugKind) => of(k).need?.(), come: async (k: PlugKind) => { of(k).need?.(); await of(k).come?.() }, draw: (f: ArenaFrame) => { if (isPlug(f.scene.k)) of(f.scene.k).draw(f) }}
 }

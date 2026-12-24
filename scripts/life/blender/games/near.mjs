@@ -7,7 +7,7 @@
  */
 import fs from 'node:fs'; import path from 'node:path'; import {createRequire} from 'node:module'; import {pathToFileURL} from 'node:url'
 const [tools, CAST] = process.argv.slice(2), need = createRequire(path.resolve(tools, 'x.js')), im = n => import(pathToFileURL(need.resolve(n)).href)
-const {NodeIO, Document} = await im('@gltf-transform/core'), {ALL_EXTENSIONS, EXTMeshoptCompression} = await im('@gltf-transform/extensions'), {quantize, reorder} = await im('@gltf-transform/functions'), {MeshoptDecoder, MeshoptEncoder, MeshoptSimplifier} = await im('meshoptimizer'), sharp = (await im('sharp')).default
+const {NodeIO, Document} = await im('@gltf-transform/core'), {ALL_EXTENSIONS, EXTMeshoptCompression, EXTTextureWebP} = await im('@gltf-transform/extensions'), {quantize, reorder} = await im('@gltf-transform/functions'), {MeshoptDecoder, MeshoptEncoder, MeshoptSimplifier} = await im('meshoptimizer'), sharp = (await im('sharp')).default
 await MeshoptDecoder.ready; await MeshoptEncoder.ready; await MeshoptSimplifier.ready
 const FACES = 1900, PERIODS = Object.fromEntries(['80s', '00s', '20s'].map(e => [e, [...['man', 'teen', 'older'].map(b => `look-fan-${b}-${e}`), 'look-mother']])), OUT = 'public/life/games'
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.decoder': MeshoptDecoder, 'meshopt.encoder': MeshoptEncoder})
@@ -53,6 +53,7 @@ for (const [era, bodies] of Object.entries(PERIODS)) {
     }
   }
   await doc.transform(reorder({encoder: MeshoptEncoder}), quantize({quantizePosition: 12, quantizeNormal: 8, quantizeTexcoord: 12, quantizeColor: 8}))
+  doc.createExtension(EXTTextureWebP).setRequired(true)
   doc.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({method: EXTMeshoptCompression.EncoderMethod.QUANTIZE})
   const f = path.join(OUT, `near-${era}.glb`); await io.write(f, doc); console.log(f, Math.round(fs.statSync(f).size / 1024) + ' KB')
 }

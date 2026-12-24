@@ -42,6 +42,9 @@ export const GOLD_MEMORIES: readonly {key: string; when: (s: S) => boolean; to: 
   {key: 'story.m.nobody-went-home.offer', when: s => met(s, 'story:met:their-saturday', 'their-name'), to: 'story.gold.their-saturday.their-name'},
   {key: 'story.m.who-holds-the-tickets.offer', when: s => met(s, 'story:met:no-reserved-place', 'the-old-step'), to: 'story.gold.no-reserved-place.the-old-step'},
   {key: 'story.m.who-holds-the-tickets.offer', when: s => met(s, 'story:met:no-reserved-place', 'a-new-one'), to: 'story.gold.no-reserved-place.a-new-one'},
+  // the two big nights he was not at: the card speaks of where he was, not of the terrace he was missing from
+  {key: 'story.m.hta-cup-stall.aftermath', when: s => met(s, 'story:how:hta-cup-stall', 'tv-with-dad'), to: 'story.m.hta-cup-stall.aftermath.home'},
+  {key: 'story.m.hta-sixteen-years.aftermath', when: s => met(s, 'story:how:hta-sixteen-years', 'elsewhere'), to: 'story.m.hta-sixteen-years.aftermath.far'},
   // the very end: the mate's idle word after the walk home
   {key: 'story.idle.mate', when: s => met(s, 'story:met:the-way-home', 'stop-at-the-corner'), to: 'story.gold.the-way-home.stop-at-the-corner'},
   {key: 'story.idle.mate', when: s => met(s, 'story:met:the-way-home', 'straight-home'), to: 'story.gold.the-way-home.straight-home'},
