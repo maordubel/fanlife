@@ -458,7 +458,9 @@
     "lib/life/hood/story/types.ts",
     "lib/life/hood/story/young.ts",
     "lib/life/rush-render/look/bloomfieldAsset.ts",
-    "lib/life/rush-render/look/bloomfieldOld.ts"
+    "lib/life/rush-render/look/bloomfieldOld.ts",
+    "lib/life/wardrobe/sets.ts",
+    "lib/life/wardrobe/types.ts"
    ]
   },
   {
@@ -831,7 +833,10 @@
     "lib/life/rush-render/human/kit.ts",
     "lib/life/rush-render/life.ts",
     "lib/life/rush-render/stage.ts",
-    "lib/life/types.ts"
+    "lib/life/types.ts",
+    "lib/life/wardrobe/pick.ts",
+    "lib/life/wardrobe/sets.ts",
+    "lib/life/wardrobe/types.ts"
    ]
   },
   {
@@ -941,7 +946,10 @@
     "lib/life/rush-render/human/kit.ts",
     "lib/life/rush-render/life.ts",
     "lib/life/rush-render/stage.ts",
-    "lib/life/types.ts"
+    "lib/life/types.ts",
+    "lib/life/wardrobe/pick.ts",
+    "lib/life/wardrobe/sets.ts",
+    "lib/life/wardrobe/types.ts"
    ]
   },
   {
@@ -2241,7 +2249,8 @@
     "lib/life/rush-render/human/castWear.ts",
     "lib/life/rush-render/human/human.ts",
     "lib/life/rush-render/human/kit.ts",
-    "lib/life/rush-render/look/crowd.ts"
+    "lib/life/rush-render/look/crowd.ts",
+    "lib/life/rush-render/stage.ts"
    ]
   },
   {
@@ -2295,7 +2304,10 @@
     "lib/life/universal/content/night.ts",
     "lib/life/universal/content/ritual.ts",
     "lib/life/universal/types.ts",
-    "lib/life/universal/world.ts"
+    "lib/life/universal/world.ts",
+    "lib/life/wardrobe/pick.ts",
+    "lib/life/wardrobe/sets.ts",
+    "lib/life/wardrobe/types.ts"
    ]
   },
   {
