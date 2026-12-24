@@ -302,6 +302,8 @@ const ENTRY: Readonly<Record<HushV, readonly FilmShot[]>> = {
 function exit(s: HushS, _hero: L3, good: boolean): FilmShot[] {
   const c = hushCam(s), low = s.v === 'board', e = s.v === 'kitchen' && s.phase !== 'hold' && (s.phase === 'quiet' || word(s) === 'knee') ? p3(-0.24, 1.08, -0.02) : PLACES[s.v].eyes
   if (good) return [shot(7, [c.at, c.look, c.fov], [p3(0.1, e.y + 0.04, e.v + 1.85), p3(e.u + 0.04, e.y - 0.07, e.v), 31])]
+  // (his mother stands: the lens goes back to hold her face over the card, and gets there sooner)
+  if (s.v === 'kitchen') return [shot(3.2, [c.at, p3(0, 1.02, 0), c.fov + 4], [p3(0.3, 1.45, 3.6), p3(0, 1.1, -0.1), c.fov + 7])]
   return [shot(7, [c.at, c.look, c.fov], [p3(0.34, low ? 0.55 : Math.min(1.9, c.at.y + 0.45), low ? 2.75 : 3.3), p3(0.06, 0.8, 0), c.fov + 6])]
 }
 
