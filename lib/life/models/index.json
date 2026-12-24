@@ -1289,7 +1289,8 @@
     "lib/life/rush-render/acts/arena.ts",
     "lib/life/rush-render/acts/set.ts",
     "lib/life/rush-render/acts/ultras.ts",
-    "lib/life/rush-render/look/bloomfieldOld.ts"
+    "lib/life/rush-render/look/bloomfieldOld.ts",
+    "lib/life/rush-render/look/leoforosOutside.ts"
    ]
   },
   {
@@ -9907,6 +9908,7 @@
     "lib/life/hood/places/shop.ts",
     "lib/life/hood/shopSlots.ts",
     "lib/life/rush-render/look/district.ts",
+    "lib/life/rush-render/look/leoforosOutside.ts",
     "lib/life/rush-render/look/shop.ts",
     "lib/life/rush-render/look/shopGoods.ts",
     "lib/life/rush-render/look/things.ts",
