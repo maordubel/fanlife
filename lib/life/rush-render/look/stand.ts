@@ -13,6 +13,7 @@ import {terraceSeason, type Support} from './terraceSeason'
 import * as THREE from 'three'
 import {wallSkin} from './wallSkin'
 import {dressTunnel} from './tunnelDress'
+import {dressGate, LEAF} from './gateHouse'
 import {venueSigns} from '@/lib/life/hood/places/venueSigns'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
 import {loadRoomKit, type RoomKit} from './roomKit'
@@ -78,7 +79,9 @@ export function dressStand(c: StandCtx): StandDress {
     tunnelEnd()
   })
   // the pilots' tunnels are dressed: the club's name on one wall, its pictures on the other (look/tunnelDress.ts)
-  if (READY.stand && venueSigns(c.pilotClub).club) dressTunnel({scene, wallZ: p.wallZ, z0: p.tunnel.z0, halfW: p.gate.w / 2, ...(own ? {outer: side + 0.2} : {}), club: shirts[0]!, second: shirts[1] ?? '#f3efe6', paint: shirts[0]!, name: venueSigns(c.pilotClub).club!, ground: c.pilotClub === 'panathinaikos' ? '/life/flow/life-stadium-panathinaikos-a-fl1-1024.webp' : own ? '/life/worker/tlv/bloomOldGates.webp' : '/life/worker/tlv/bloomNewSea.webp', keep, std})
+  if (READY.stand && venueSigns(c.pilotClub).club) dressTunnel({scene, wallZ: p.wallZ, z0: p.tunnel.z0, halfW: p.gate.w / 2, ...(own ? {outer: side + 0.2, from: LEAF.w + 0.3} : {}), club: shirts[0]!, second: shirts[1] ?? '#f3efe6', paint: shirts[0]!, name: venueSigns(c.pilotClub).club!, ground: c.pilotClub === 'panathinaikos' ? '/life/flow/life-stadium-panathinaikos-a-fl1-1024.webp' : own ? '/life/worker/tlv/bloomOldGates.webp' : '/life/worker/tlv/bloomNewSea.webp', keep, std})
+  // the mouth is a gate: its concrete frame, the barred light and the plate over it, its two iron leaves thrown open
+  if (own) dressGate({scene, wallZ: p.wallZ, halfW: p.gate.w / 2, plate: venueSigns(c.pilotClub).gate ?? '', paint: (c.calendar?.() ?? 1990) >= 1990 ? '#8e1f1a' : '#a8472a', concrete: b => put(mass, b.sx, b.sy, b.sz, b.x, b.y, b.z), std, keep, lite})
   /** the ultras' end wears the stickers, the family stand's gate is clean */
   const tunnelEnd = () => { const on = c.standView?.() === 'ultras'; for (const m of tunnelKit?.parts.ultras ?? []) m.visible = on }
 

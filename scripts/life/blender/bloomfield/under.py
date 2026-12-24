@@ -101,6 +101,18 @@ def door(M, c, r, o, w, h, tint, sign=None, open_=False):
             q = c + r * (-w / 2 + lw * (i + .5)) + o * .07; g = .97 - .1 * (i % 2)
             A0, B0 = q - r * (lw / 2 - .012), q + r * (lw / 2 - .012); fo, hh = bowl.BAND['door']; u_ = ((i + int(c[0])) % 2) * 4 / bowl.TS; uv = [((u_ + yy / bowl.TS), (fo + .012 + (hh - .024) * vv) / bowl.TT) for yy, vv in ((.02, 0), (2.93, 0), (2.93, 1), (.02, 1))]
             M.quad(A0 + up * .04, A0 + up * (h - .03), B0 + up * (h - .03), B0 + up * .04, 'door', (g, g, g), o, uv=uv)
+        # each leaf is sheet iron in an angle frame: stiles, three rails, a brace across the lower panel, strap hinges, a kick plate
+        for i in range(n):
+            q = c + r * (-w / 2 + lw * (i + .5)) + o * .10; hw = lw / 2 - .014; e = 1 if i % 2 else -1; FR = (.74, .74, .74)
+            for x in (-hw + .03, hw - .03): M.box(q + r * x + up * (h / 2), (.03, h / 2 - .05, .03), (r, up, o), 'paint', FR, skip=(5,))
+            for y in (.10, 1.30, h - .10): M.box(q + up * y, (hw - .06, .03, .024), (r, up, o), 'paint', FR, skip=(5,))
+            d_ = r * e * (hw * 2 - .16) + up * 1.10; L_ = np.linalg.norm(d_); d_ = d_ / L_; M.box(q + up * .70 - o * .004, (L_ / 2, .022, .018), (d_, norm(np.cross(o, d_)), o), 'paint', FR, skip=(5,))
+            M.box(q + up * .21 - o * .012, (hw - .07, .08, .010), (r, up, o), 'steel', (.24, .23, .22), skip=(5,))
+            for y in (.42, h - .42): M.box(q + r * e * -(hw - .20) + up * y + o * .034, (.19, .024, .008), (r, up, o), 'steel', (.10, .10, .11), skip=(5,))
+        if n == 4:                                                                                        # the small door cut in the second leaf, for the man with the keys
+            q = c + r * (-w / 2 + lw * 2.5) + o * .085
+            for x in (-.33, .33): M.box(q + r * x + up * 1.0, (.012, .92, .012), (r, up, o), 'steel', (.10, .09, .09), skip=(5,))
+            M.box(q + up * 1.93, (.34, .012, .012), (r, up, o), 'steel', (.10, .09, .09), skip=(5,))
         M.layer = keep; M.box(c + r * .10 + up * 1.12 + o * .10, (.028, .12, .02), (r, up, o), 'steel', (.06, .06, .065), skip=(5,)); M.box(c + r * .16 + up * 1.15 + o * .135, (.085, .013, .013), (r, up, o), 'steel', (.06, .06, .065)); M.quad(c - r * w / 2 + o * .03, c + r * w / 2 + o * .03, c + r * w / 2 + up * h + o * .03, c - r * w / 2 + up * h + o * .03, 'paint', (.03, .03, .032), o)
     else: M.quad(c - r * w / 2 + o * .03, c + r * w / 2 + o * .03, c + r * w / 2 + up * h + o * .03, c - r * w / 2 + up * h + o * .03, 'paint', (.012, .012, .014), o)
     t = c + up * (h + 1.12) + o * .1

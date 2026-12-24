@@ -87,6 +87,14 @@ export const fitsKit = (w: {L: number; h: number}): boolean => w.L >= 0.3 && w.h
 /** a front composed by hand, for the places the story looks at: its columns, its ground floor, its colours */
 export type Composed = {plan?: string; ground?: readonly string[]; wall?: string; paint?: string; wear?: number}
 
+/** a workshop's wall (the garages and stores round old Bloomfield): iron shutters and gates to the street, plain wall and a
+ *  small window at the back, its upper floors a row of wide windows; grey and tired plaster */
+export function workshopFront(id: number, L: number, h: number, street: boolean): Composed {
+  const n = baysOf(L), fl = storeysOf(h), way = Math.floor(dice(id, 21) * n)
+  const ground = Array.from({length: n}, (_, b) => { const r = dice(id, 40 + b * 3); return street ? b === way && n > 1 ? 'g_door2' : r < 0.58 ? 'g_shutter' : r < 0.78 ? 'g_home' : r < 0.9 ? 't_blank' : 'g_bars' : r < 0.66 ? 't_blank' : r < 0.9 ? 't_small' : 'g_bars' })
+  return {ground, ...(fl > 1 ? {plan: Array.from({length: n}, (_, b) => b % 9 === way % 9 ? 'S' : 'K').join('')} : {}), wall: pick(['#d9d4c8', '#cfccc2', '#e0d6c0', '#d3cfc9', '#dccbb2'], Math.floor(id / 8), 22), paint: pick(['#5d7280', '#6b6f6c', '#7d4a38', '#4f6b5c', '#8a8d88'], Math.floor(id / 8), 23), wear: 0.45 + 0.2 * dice(id, 24)}
+}
+
 export function frontPieces(w: FrontWall, given: {town: FrontTown; year: number; manner?: Manner} & Composed): Put[] {
   const o = w.own ? {...given, ...w.own} : given
   const out: Put[] = []; if (!fitsKit(w)) return out

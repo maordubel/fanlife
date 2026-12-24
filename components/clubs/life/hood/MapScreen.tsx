@@ -159,7 +159,7 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
       <Trees dots={treeDots(district.trees ?? [])} />
     </g>
   }, [district, level])
-  const built = useMemo(() => district?.buildings.filter(b => !b.y || !year || b.y <= year) ?? [], [district, year])
+  const built = useMemo(() => district?.buildings.filter(b => (!b.y || !year || b.y <= year) && (!b.to || !year || year <= b.to)) ?? [], [district, year])
   const far = useMemo(() => houseBands(built), [built])
   const stadium = useMemo(() => district ? groundArt(district, year) : null, [district, year])
   const C = A.city

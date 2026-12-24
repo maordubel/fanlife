@@ -102,6 +102,18 @@ There are no `entrance` or `gate` nodes with a `ref` round the stadium in OSM (l
 | Kiosks and shops | "פיצוציית בלומפילד" (a convenience kiosk), bakeries and cafés west of HaTkuma (toward Sderot Yerushalayim), and the Sabena garage on Ben Zvi. These are present-day map data, with no era recorded. | OSM nodes 14378683270, 14378682496, 3153293049 | medium (present day only) |
 | Trees | the city's canopy survey, 2024; Gan Groningen's trees east of the ground | `hapoel-tel-aviv.json → trees` (Tel Aviv-Yafo canopy 2024) | high (present day) |
 
+## The streets as they stood before the rebuild
+
+The streets within 330 real metres of the ground are drawn one to one from two sources, and nothing in them is made up: the city's own register (footprints, floors, year) and the municipality's air photograph of 1997 (`gisn.tel-aviv.gov.il`, layer `IView2Ortho1997WM`, read for reference only; the picture is never in the repository). What stood in 1997 and is in no register was traced by eye from the photograph into `content/life/city/bloomfield-streets.json` (26 buildings, 132 crowns, the garden's paths) and checked against the photographs of 2002, 2005, 2008 and 2017 for the year it was gone.
+
+| Place | In 1997 | Confidence |
+|---|---|---|
+| HaThiya | one long three-storey works (register 13138, 1962) along the south side; an open lot west of it | high (photograph and register) |
+| HaTkuma | long sheds, two under red tiles, low workshops at the corner; gone by 2017 | high for the plan, medium for the heights |
+| Sheerit Israel | garages, workshops and yards on the north side; the police headquarters only from the 2000s | high for the plan, low for the year of each shed's end |
+| Gan Groningen | dense old trees, trodden paths, a round place in the east; the building in the register at its middle is dated 1995 | high |
+| What each workshop sells, the colour of its shutters | not read from any source: the game gives them iron shutters and no name | not found |
+
 ## Where the game differs from the reference, and what this round changed
 
 | Difference | Before | After | Status |
