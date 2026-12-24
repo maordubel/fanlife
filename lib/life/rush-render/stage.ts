@@ -886,11 +886,11 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
   // some of the walkers walk a dog, some carry their shopping (look/streetLife.ts): the hood's streets only
   let streetLife: StreetLife | null = null
   if (level.hood) { try { streetLife = dressStreetLife({scene, level, keep, seed: spec.seed, night: spec.time === 'night', lite}) } catch { streetLife = null } }
-  // the yard's children come from the hood's own list: the host takes them off the level's standers after school hours
+  // who comes and goes with the hour comes from the hood's own list (crews.ts): the host takes them off the level's standers
   /** the street's short memory of who has just reacted to him (streetBrain.ts) */
   const brain = newBrain(), noticeSeed = spec.seed
-  const crewOf: (Crew | undefined)[] = [], kidSet = new Set(level.hood?.yardKids ?? [])
-  ;[...level.standers.filter(s => !kidSet.has(s)), ...kidSet].forEach((s, i) => { if (s.hidden) return; crewOf[people.length] = s.crew; people.push({x: s.x, z: s.z, face: s.face, look: s.look, mode: s.role === 'rival' ? 'rival' : 'stand', idx: i, react: 0, turn: s.face, bubbleAt: -9, ...(s.work ? {work: s.work} : {}), ...(s.sit ? {sit: true} : {}), ...(s.cast ? {cast: s.cast, meet: 0} : {})}) })
+  const crewOf: (Crew | undefined)[] = [], crewSet = new Set(level.hood?.crews ?? [])
+  ;[...level.standers.filter(s => !crewSet.has(s)), ...crewSet].forEach((s, i) => { if (s.hidden) return; crewOf[people.length] = s.crew; people.push({x: s.x, z: s.z, face: s.face, look: s.look, mode: s.role === 'rival' ? 'rival' : 'stand', idx: i, react: 0, turn: s.face, bubbleAt: -9, ...(s.work ? {work: s.work} : {}), ...(s.sit ? {sit: true} : {}), ...(s.cast ? {cast: s.cast, meet: 0} : {})}) })
   const tgt = level.targets[0]
   if (tgt?.kind === 'person' && tgt.look) people.push({x: tgt.x, z: tgt.z, face: Math.PI, look: tgt.look, mode: 'target', idx: 0, react: 0, turn: Math.PI, bubbleAt: -9})
   const N = Math.max(1, people.length)

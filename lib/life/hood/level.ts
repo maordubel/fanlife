@@ -166,7 +166,7 @@ export function hoodLevel(club: HoodClub, seed: number): Level {
 
   const meta: HoodMeta = {
     cast: castAt,
-    stand: plan, home: flat, yard, court, ...(hall ? {hall} : {}), shops, venues, fixtures: fixtures({home: flat, kiosk: {x: kiosk.x, z: kz}, corner: at('mate'), yard, court, bus: {x: walk - 2, z: c2 + 18}, ...(hall ? {hall} : {}), gateZ, stand: plan}), yardKids,
+    stand: plan, home: flat, yard, court, ...(hall ? {hall} : {}), shops, venues, fixtures: fixtures({home: flat, kiosk: {x: kiosk.x, z: kz}, corner: at('mate'), yard, court, bus: {x: walk - 2, z: c2 + 18}, ...(hall ? {hall} : {}), gateZ, stand: plan}), crews: standers.filter(s => s.crew), yardKids,
     people, door, kiosk, school, pitch, year: typeof club.born === 'number' ? club.born + HOOD.age - 2 : null,
     places: [
       {id: 'home', key: 'hood.place.home', x: door.x + 2, z: door.z, r: 14},

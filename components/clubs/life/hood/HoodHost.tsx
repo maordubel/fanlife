@@ -2059,8 +2059,6 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   const age = play.state.age
   useEffect(() => { if (ready) stageRef.current?.setAge(age) }, [ready, age])
   // the cast book's people are solid only in their own years (castBook.ts): out of them, nobody to walk round
-  /** everybody who comes and goes with the hour (crews.ts), read once from the level as it was built */
-  const crews = useMemo(() => level.standers.filter(s => s.crew), [level])
   const castStanders = useMemo(() => level.standers.filter(s => s.cast), [level])
   useEffect(() => {
     for (const s of castStanders) { const i = level.standers.indexOf(s), here = age >= s.cast!.from && age <= s.cast!.to
@@ -2413,7 +2411,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
           { const ig = !!sp && (inStand(sp, sim.x, sim.z) || atBarrier(sp, sim.x, sim.z)); setInGround(v => v === ig ? v : ig) }
           setStandZone(z0 => (z0 === z ? z0 : z)); if ((z === 'walkway' || !sp) && !walkInRef.current?.floor) walkInRef.current = null } }
       // after school hours nobody is in the yard: its children leave the level too (a stander is solid in the sim)
-      if (fno % 30 === 0) { const now = crewsNow(level.standers, crews, {clock: clockRef.current, ground: groundFull({matchday: playRef.current.state.day === 6, clock: clockRef.current, live: !!liveM.current && liveM.current.t0 !== null, film: !!filmRef.current})}); if (now) level.standers.splice(0, level.standers.length, ...now) }
+      if (fno % 30 === 0) { const now = crewsNow(level.standers, level.hood?.crews ?? [], {clock: clockRef.current, ground: groundFull({matchday: playRef.current.state.day === 6, clock: clockRef.current, live: !!liveM.current && liveM.current.t0 !== null, film: !!filmRef.current})}); if (now) level.standers.splice(0, level.standers.length, ...now) }
       // the first minutes (entry.ts): one hint at a time, from what he has done; gone once he has talked to whoever has the first goal
       if (fno % 6 === 0 && firstRef.current) { const f = firstRef.current, hp0 = level.hood?.home
         // (only the first offer's talk counts: a line on the way is not "he has talked")

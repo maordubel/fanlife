@@ -12,7 +12,8 @@ describe('LIFE · who comes and goes together (hood/crews.ts)', {timeout: 120_00
   })
   for (const id of ['hapoel-tel-aviv', 'panathinaikos']) it(`${id}: in the built city too, each of them once`, async () => {
     const lv = cityLevel(hoodLevel({id, skin: {strings: {}}, cast: {}, born: 1977} as never, 3), (await readDistrict(id))!, 3)
-    const kids = lv.hood!.yardKids!, crews = lv.standers.filter(s => s.crew)
+    const kids = lv.hood!.yardKids!, crews = lv.hood!.crews!
+    expect(new Set(crews)).toEqual(new Set(lv.standers.filter(s => s.crew)))
     expect(kids.length).toBeGreaterThan(4); for (const k of kids) expect(lv.standers).toContain(k)
     expect(crews.filter(s => s.crew === 'gate')).toHaveLength(26)
     const night = crewsNow(lv.standers, crews, {clock: 22 * 60, ground: false})!
