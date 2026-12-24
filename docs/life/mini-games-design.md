@@ -32,6 +32,11 @@ Nobody outside the studio has played these yet. The numbers above are other peop
 | Through the market (`convoy.ts`: market) | the same thumb, now fast; the friend shouts the fruit to turn at | lower, faster | the stalls | 3D | listening and steering at once |
 | The walk up (`march.ts`) | the thumb is the drum: the street walks at his beat; hold for quiet; swipe up to light it | in front of him, walking backwards, the street filling behind | the street itself | 3D | his rhythm moves two hundred legs; at eight it is clapping, hand in hand with Dad |
 | Three in the morning (`wake.ts`) | hold, count in your head, let go on three; drum with one thumb, horn with the other; swipe up for a rocket; stop and run | behind the crew, the whole hotel over them | the windows that light up | 3D | the windows are the score, and staying one second longer is the bet |
+| The workshop (`Studio.tsx`) | one finger drags, two fingers turn and grow, a line drawn is a line painted; four ideas to start from | straight above the cloth on the workshop floor | the cloth itself | **2D on the workshop's floor**: a drawing needs a flat sheet, no lag, and a finger on the exact place | it is his, it goes up over the end, and he has the picture |
+| The cloth on the floor (`cloth.ts`) | the finger walks him, the roller follows behind; he goes back for paint; wet paint keeps a shoe | high over the whole cloth | the cloth: what is still bare | 3D | his own drawing appears under his feet, and so do his mistakes |
+| Six hundred cards (`mosaic.ts`) | a hand swept over the end turns its cards; a ring is a card held the wrong way; hold a corner in the wind | from the pitch, the whole end | the picture | 3D | one hand moves six hundred, and what they make is his drawing |
+| The hand press (`press.ts`) | push the sheet in straight, circles round the wheel, pull the jam, one press of the knife | across the press from him; from above to square and cut | the pile | 3D | she says how fast is right; the paper falls on the end next day |
+| Leading the end (`capo.ts`) | across the glass he turns to a side, hold is the call, let go on the drum | behind him, his back to the pitch | three blocks and their arms | 3D | he hears the goal and never sees it |
 | The wall (`SprayWall`) | hold and move to paint | square to the wall | the paint | **2D on a 3D wall**: a drawing needs a flat sheet and a line without lag | it is his own drawing, and it stays |
 | Royal Rumble at the café (`RumbleGame`) | pick a man, pick a card | over the table | the slate on the wall | **2D**: names, years and numbers must be read, and it is the game he knows from FAN LIFE | knowledge against a friend |
 | Hand games (coins, stickers, the drawer, the radio) | drag, turn, open | his own hands | the thing in the hand | **2D** until wave 4 | small, quick, close |
@@ -58,6 +63,19 @@ Rule `life-the-story-calls`. The script brings him to the moment, somebody in it
 | The walk up | Patapon (they walk on your beat), leader and followers, the corteo | his beat is their speed; places in a column, so nobody is ever stuck | a beat to hit, steering a crowd |
 | Three in the morning | true nights outside team hotels, and push-your-luck games | start on three without a clock on the glass, the window as the score, one second too long | anything thrown, anybody hurt |
 
+## Wave 3: the same, for the display
+
+| Game | Looked at | Taken | Left out |
+|---|---|---|---|
+| The workshop | the sticker editors people already know (Vimeo, PicMonkey), SAP's and Google's touch guides, Super Mario Maker on starting from something finished | drag, pinch, a magnet to the middle, four finished ideas, no more than fourteen things | layers, menus, a colour wheel: the pots are the club's |
+| The cloth | the banner guides of the people who make them (rebeltoolkit.extinctionrebellion.uk, dark-clouds.com) | sketch first, rollers, dry in lanes, nobody walks on wet paint | any clock but the morning |
+| The cards | the same, and the way a card display is laid seat by seat | one card is one seat; two or three always hold it wrong | a grid to fill square by square |
+| The press | Papers, Please (a real table, real hands) | one object at a time, each with its own touch | piles of controls |
+| Leading | what capos say of the work (mlssoccer.com "Life of a Capo", ajc.com, wweek.com) | back to the pitch, the quiet side first, the drum before the voice | notes to hit |
+| The pictures | "Before you ship your wrapped" (uxdesign.cc), Spotify's engineering notes of 2024 | one sentence in his own voice, one dare, the drawing takes the picture | numbers, a wall of logos |
+
+They are one chain (`story/display.ts`): somebody asks, he draws, he paints it with them or lets them, it goes up, the pictures are his. What the roller missed and who walked on it stay on the cloth when it is up.
+
 What each leaves: the pieces that got through, a street he drummed and a road he led put flags on his end (`broughtTo`, `story/ultras.ts`), people speak of them years later (`remember.ts`), and a no costs him with the one who asked.
 
 ## The film in the head
@@ -76,6 +94,10 @@ The song each game is directed to, and the film it is. The songs are references 
 | The night before the derby | "Blitzkrieg Bop", Ramones | a prank with a stopwatch | whispers, then sixty seconds of noise, cut on the drum | Cobblestone Pursuit |
 | The alleys | "Mission: Impossible", Lalo Schifrin | the crew that never speaks | from the ground up the empty way, then the ones who wait for his sign | Hustle |
 | The walk up | "Gonna Fly Now", Bill Conti | the street that joins one man | his hands on the drum, then the road behind him filling | Steps to the Terrace |
+| The cloth on the floor | "Night Fever", Bee Gees | the night before, all of them in one room | long takes from above, a cut only when he goes for paint | Maps of Copper and Clay |
+| Six hundred cards | "Also sprach Zarathustra", Richard Strauss | a curtain that is made of people | blank, blank, then all of it at once | Steps to the Terrace |
+| The hand press | "Working in the Coal Mine", Lee Dorsey | the back room, before the police | inserts: a hand, a wheel, a sheet | Hustle |
+| Leading the end | "We Will Rock You", Queen | a conductor who cannot see the orchestra's audience | the goal is only on their faces | Street Match Point, under the crowd |
 | Loading the bus (wave 6) | "The Magnificent Seven", Elmer Bernstein | the crew gathers | one insert for each thing that goes in; the late friend arrives in the wing mirror | to be chosen in the wave |
 | The bikes, and the short cut through the market | "Lust for Life", Iggy Pop | the convoy | his hand on the throttle, then all of them behind it | Cobblestones and Saltwater |
 

@@ -22,7 +22,7 @@ const num = (v: unknown): number => Number(v ?? 0) || 0
 export const CALL_GROUPS = ['song', 'cloth', 'ball', 'bus', 'load', 'run', 'find', 'hands', 'record', 'lead', 'raid'] as const
 export type CallGroup = (typeof CALL_GROUPS)[number]
 const GROUP: Readonly<Partial<Record<string, CallGroup>>> = {
-  'terrace-echo': 'song', 'encore-beat': 'song', 'drum-tempo': 'song', 'three-yeses': 'song', 'banner-crew': 'cloth', 'tifo-mosaic': 'cloth',
+  'terrace-echo': 'song', 'encore-beat': 'song', 'drum-tempo': 'song', 'three-yeses': 'song', 'banner-crew': 'cloth', 'tifo-mosaic': 'cloth', 'mosaic-raise': 'cloth', 'cloth-roll': 'cloth', 'capo-lead': 'song',
   'street-football': 'ball', 'first-touch': 'ball', 'penalty-wall': 'ball', 'tile-flick': 'ball', 'dust-trials': 'ball', 'last-bus': 'bus', 'platform-run': 'bus', 'four-journeys': 'bus',
   'storeroom-raid': 'raid', 'shirt-rescue': 'load', 'crate-shift': 'load',
 }

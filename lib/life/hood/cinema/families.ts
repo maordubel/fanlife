@@ -23,9 +23,9 @@ const BY_ACT: Readonly<Record<string, Family>> = {
   'gate-flare': 'find', 'kit-detective': 'find', 'shirt-memory': 'find', 'pocket-check': 'find', 'who-was-there': 'find', 'four-sightlines': 'find',
   // hands
   'drawer-pull': 'hands', 'packet-open': 'hands', 'cuff-roll': 'hands', 'keepsake-give': 'hands', 'shirt-rescue': 'hands', 'sticker-triangle': 'hands',
-  'crest-kit': 'hands', 'banner-crew': 'hands', 'tifo-mosaic': 'hands', 'print-room': 'hands', 'chalk-goal': 'hands', carry: 'hands', rope: 'hands',
+  'crest-kit': 'hands', 'banner-crew': 'hands', 'tifo-mosaic': 'hands', 'print-room': 'hands', 'cloth-roll': 'hands', 'mosaic-raise': 'hands', 'press-night': 'hands', cloth: 'hands', mosaic: 'hands', press: 'hands', 'chalk-goal': 'hands', carry: 'hands', rope: 'hands',
   // voice
-  'terrace-echo': 'voice', 'drum-tempo': 'voice', 'encore-beat': 'voice', 'march-walk': 'voice', 'derby-eve': 'voice', march: 'voice', wake: 'voice', 'three-yeses': 'voice', chant: 'voice',
+  'terrace-echo': 'voice', 'drum-tempo': 'voice', 'encore-beat': 'voice', 'march-walk': 'voice', 'derby-eve': 'voice', 'capo-lead': 'voice', capo: 'voice', march: 'voice', wake: 'voice', 'three-yeses': 'voice', chant: 'voice',
   // record
   'radio-dial': 'record', 'phone-call': 'record', 'touchline-mic': 'record', 'one-exposure': 'record', 'fanzine-deadline': 'record', 'leaflet-ledger': 'record',
   'ticket-desk': 'record', 'late-shift': 'record', 'crate-shift': 'record', 'cup-table': 'record', 'guarantee-sign': 'record', exhibition: 'record',
