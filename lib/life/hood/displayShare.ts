@@ -4,6 +4,7 @@
  * cloth on it (`scripts/life/blender/games/plates.py`); his design is laid on the blank row by row, the way the steps
  * tilt it, and the plate's own light goes back over it. Painted here in the browser: nothing is sent anywhere.
  */
+import {bodyFont, headFont} from '../type'
 export type Shape = 'story' | 'square' | 'link'
 export const SHAPES: readonly Shape[] = ['story', 'square', 'link']
 export const SIZE: Readonly<Record<Shape, {w: number; h: number}>> = {story: {w: 1080, h: 1920}, square: {w: 1080, h: 1080}, link: {w: 1200, h: 630}}
@@ -22,7 +23,7 @@ export type ShareInk = {p: string; on: string; paper: string; ink: string; head:
 export const rowAt = (y: number, far: number, near: number): number => (y / far) / ((1 - y) / near + y / far)
 
 const picture = async (src: string): Promise<HTMLImageElement | null> => { const i = new Image(); i.src = src; await i.decode().catch(() => null); return i.naturalWidth ? i : null }
-function fit(g: CanvasRenderingContext2D, text: string, face: string, from: number, width: number): number { let s = from; do { g.font = `600 ${s}px ${face}`; s -= 2 } while (g.measureText(text).width > width && s > 24); return s + 2 }
+function fit(g: CanvasRenderingContext2D, text: string, face: string, from: number, width: number): number { let s = from; do { g.font = headFont(s, face); s -= 2 } while (g.measureText(text).width > width && s > 24); return s + 2 }
 
 export async function paintShare(shape: Shape, cloth: HTMLCanvasElement, t: ShareWords, k: ShareInk, mark: string): Promise<HTMLCanvasElement | null> {
   const {w, h} = SIZE[shape], pl = PLATE[shape === 'link' ? 'wide' : 'tall'], c = document.createElement('canvas'); c.width = w; c.height = h
@@ -46,12 +47,12 @@ export async function paintShare(shape: Shape, cloth: HTMLCanvasElement, t: Shar
   /* the words: what he says, who he is, the dare and the way back */
   g.direction = k.rtl ? 'rtl' : 'ltr'; g.textBaseline = 'alphabetic'
   const shade = (y: number, z: number, up: boolean, strong = 0.92) => { const q = g.createLinearGradient(0, up ? z : y, 0, up ? y : z); q.addColorStop(0, k.ink); q.addColorStop(1, 'transparent'); g.globalAlpha = strong; g.fillStyle = q; g.fillRect(0, y, w, z - y); g.globalAlpha = 1 }
-  const ribbon = (x: number, y: number, text: string, size: number) => { g.font = `600 ${size}px ${k.head}`; const wide = g.measureText(text).width + size * 0.9; g.save(); g.translate(x, y); g.transform(1, 0, -0.16, 1, 0, 0); g.fillStyle = k.p; g.fillRect(-wide / 2, -size * 0.98, wide, size * 1.34); g.restore(); g.fillStyle = k.on; g.textAlign = 'center'; g.fillText(text, x, y) }
+  const ribbon = (x: number, y: number, text: string, size: number) => { g.font = headFont(size, k.head); const wide = g.measureText(text).width + size * 0.9; g.save(); g.translate(x, y); g.transform(1, 0, -0.16, 1, 0, 0); g.fillStyle = k.p; g.fillRect(-wide / 2, -size * 0.98, wide, size * 1.34); g.restore(); g.fillStyle = k.on; g.textAlign = 'center'; g.fillText(text, x, y) }
   const foot = (x: number, y: number, s: number) => { if (seal) g.drawImage(seal, x - s / 2, y - s, s, s) }
   if (shape === 'link') {
     const x0 = 652, wide = w - x0 - 40, mid = x0 + wide / 2, q = g.createLinearGradient(x0 - 120, 0, x0 + 80, 0); q.addColorStop(0, 'transparent'); q.addColorStop(1, k.ink); g.globalAlpha = 0.86; g.fillStyle = q; g.fillRect(x0 - 120, 0, w - x0 + 120, h); g.globalAlpha = 1
     foot(mid, 172, 132); g.textAlign = 'center'; g.fillStyle = k.paper; fit(g, t.said, k.head, 76, wide); g.fillText(t.said, mid, 276); ribbon(mid, 366, t.club, Math.min(56, fit(g, t.club, k.head, 56, wide - 60)))
-    g.fillStyle = k.paper; fit(g, t.ask, k.head, 48, wide); g.fillText(t.ask, mid, 474); g.direction = 'ltr'; g.font = `600 26px ${k.body}`; g.fillText(t.link, mid, 548)
+    g.fillStyle = k.paper; fit(g, t.ask, k.head, 48, wide); g.fillText(t.ask, mid, 474); g.direction = 'ltr'; g.font = bodyFont(26); g.fillText(t.link, mid, 548)
     return c
   }
   const story = shape === 'story', at = story ? {said: 330, size: 104, shade: 440, club: 1330, clubS: 72, ask: 1500, askS: 78, seal: 1700, sealS: 150, link: 1762, linkS: 34} : {said: 128, size: 88, shade: 200, club: 988, clubS: 54, ask: 0, askS: 0, seal: 1064, sealS: 104, link: 1080, linkS: 27}
@@ -59,7 +60,7 @@ export async function paintShare(shape: Shape, cloth: HTMLCanvasElement, t: Shar
   g.textAlign = 'center'; g.fillStyle = k.paper; fit(g, t.said, k.head, at.size, w - 120); g.fillText(t.said, w / 2, at.said)
   ribbon(w / 2, at.club, t.club, fit(g, t.club, k.head, at.clubS, w - 260))
   g.fillStyle = k.paper; g.textAlign = 'center'
-  if (story) { fit(g, t.ask, k.head, at.askS, w - 140); g.fillText(t.ask, w / 2, at.ask); foot(w / 2, at.seal, at.sealS); g.direction = 'ltr'; g.font = `600 ${at.linkS}px ${k.body}`; g.fillText(t.link, w / 2, at.link + 20) }
-  else { foot(96, at.seal, at.sealS); g.direction = 'ltr'; g.font = `600 ${at.linkS}px ${k.body}`; g.fillText(t.link, w / 2, at.link - 20) }
+  if (story) { fit(g, t.ask, k.head, at.askS, w - 140); g.fillText(t.ask, w / 2, at.ask); foot(w / 2, at.seal, at.sealS); g.direction = 'ltr'; g.font = bodyFont(at.linkS); g.fillText(t.link, w / 2, at.link + 20) }
+  else { foot(96, at.seal, at.sealS); g.direction = 'ltr'; g.font = bodyFont(at.linkS); g.fillText(t.link, w / 2, at.link - 20) }
   return c
 }

@@ -5,6 +5,7 @@
  * inside (the one lens looks in). The squares out of doors (the quiet square, the training pitch) have a low fence and
  * a gap for a gate, grass or stone underfoot, the pitch its white lines. Plain boxes are ONE instanced mesh.
  */
+import {headFont} from '../../type'
 import * as THREE from 'three'
 import {onSlate} from '@/lib/life/hood/slate'
 import {roomCut, type CutRoom} from './roomCut'
@@ -68,8 +69,8 @@ function floorSet(id: string, club: string | null | undefined): [SetName, string
 function signTexture(text: string, bg: string, fg: string): THREE.CanvasTexture {
   const c = document.createElement('canvas'); c.width = 1024; c.height = 160
   const g = c.getContext('2d')!; g.fillStyle = bg; g.fillRect(0, 0, c.width, c.height); g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle'
-  let size = 104; g.font = `800 ${size}px Oswald, Anton, Impact, sans-serif`
-  while (g.measureText(text).width > c.width - 70 && size > 36) { size -= 6; g.font = `800 ${size}px Oswald, Anton, Impact, sans-serif` }
+  let size = 104; g.font = headFont(size)
+  while (g.measureText(text).width > c.width - 70 && size > 36) { size -= 6; g.font = headFont(size) }
   g.fillText(text.toUpperCase(), c.width / 2, c.height / 2 + 4)
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t
 }
@@ -358,7 +359,7 @@ export function dressVenue(c: VenueCtx): VenueDress {
       const draw=(rows:readonly string[])=>{
       g.fillStyle=bg;g.fillRect(0,0,512,256);g.strokeStyle=fg;g.lineWidth=4;g.strokeRect(10,10,492,236)
       g.textAlign='center';g.fillStyle=fg;g.direction=/[\u0590-\u05ff]/.test(rows.join(''))?'rtl':'ltr'
-      rows.forEach((s,i)=>{g.font=i?'600 33px Georgia':'900 55px Georgia';g.fillText(s,256,rows.length===1?145:75+i*62,466)})}
+      rows.forEach((s,i)=>{g.font=i?headFont(33):headFont(55);g.fillText(s,256,rows.length===1?145:75+i*62,466)})}
       draw(lines)
       const tex=keep(new THREE.CanvasTexture(cv));tex.colorSpace=THREE.SRGBColorSpace
       // the café's own board carries the table's score once there is one (hood/slate.ts)

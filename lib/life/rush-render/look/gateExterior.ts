@@ -1,3 +1,4 @@
+import {headFont} from '../../type'
 import * as THREE from 'three'
 import type {StandPlan} from '@/lib/life/hood/places/stand'
 import {kitSurface} from './groundKit'
@@ -50,7 +51,7 @@ export function mountGate(scene:THREE.Scene,inside:StandPlan,wallZ:number,box:TH
   if(!ctx)return
   ctx.fillStyle=ath?'#105035':'#802b2b';ctx.fillRect(0,0,1024,128)
   ctx.fillStyle='#efece0';ctx.textAlign='center';ctx.textBaseline='middle'
-  ctx.font='bold 61px sans-serif'
+  ctx.font=headFont(61)
   ctx.fillText(ath?'ΑΠΟΣΤΟΛΟΣ ΝΙΚΟΛΑΪΔΗΣ':'אצטדיון בלומפילד',512,65,944)
   const map=keep(new THREE.CanvasTexture(c));map.colorSpace=THREE.SRGBColorSpace
   const name=new THREE.Mesh(keep(new THREE.PlaneGeometry(8,1)),keep(new THREE.MeshBasicMaterial({map,toneMapped:false})))

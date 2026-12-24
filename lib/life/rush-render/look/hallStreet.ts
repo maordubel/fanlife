@@ -1,3 +1,4 @@
+import {headFont} from '../../type'
 import * as T from 'three'
 import {cloth} from './hallPrint'
 import {HALL_SHELL, type HallPlan} from '../../hood/places/hall'
@@ -40,7 +41,7 @@ export function renderWall(seed:number, poster?:{ink:string; initials:string}) {
       c.save();c.translate(x,y);c.rotate(rand()*.28-.14);const scale=.48+rand()**3*1.35;c.scale(scale,scale)
       c.fillStyle=k%3?'#e4d8bd':'#a59a80';c.fillRect(0,0,43,59)
       c.fillStyle=k%5? '#413731':poster.ink;c.globalAlpha=.53;c.fillRect(3,3,37,29)
-      c.fillStyle='#f0e2c3';c.font='900 14px Arial';c.fillText(poster.initials,5,21,32)
+      c.fillStyle='#f0e2c3';c.font=headFont(14);c.fillText(poster.initials,5,21,32)
       c.fillStyle='#453c33';for(let j=0;j<6;j++)c.fillRect(4,36+j*3,rand()*14+19,1.3)
       for(let j=0;j<26;j++){c.fillStyle='#b8a993';c.fillRect(rand()*43,rand()*59,rand()*8,rand()*5)}
       c.restore()
@@ -63,13 +64,13 @@ function hoardingArt(c:CanvasRenderingContext2D,ink:string,initials:string){
   for(const j of [-1,1]){c.beginPath();c.moveTo(185*j,-223);c.quadraticCurveTo(-65*j,0,185*j,223);c.stroke()}
   c.fillStyle='#30251f';c.fillRect(-288,-6,576,12);c.fillRect(-6,-288,12,576);c.restore()
   c.fillStyle='#191a1aea';c.fillRect(10,319,1004,103)
-  c.font='italic 900 228px Arial';c.fillStyle='#fff4dc';c.fillText(initials,43,265,430)
-  c.font='bold 53px Arial';c.fillText('B A S K E T B A L L',51,389)
+  c.font=headFont(228);c.fillStyle='#fff4dc';c.fillText(initials,43,265,430)
+  c.font=headFont(53);c.fillText('B A S K E T B A L L',51,389)
   for(let i=0;i<432;i+=3){c.fillStyle='#17120e18';c.fillRect(0,i,1024,1)}
 }
 function signArt(c:CanvasRenderingContext2D,text:string){
   c.fillStyle='#26395b';c.fillRect(0,0,1024,100)
-  c.fillStyle='#e2e3dd';c.font='italic bold 68px Arial';c.textAlign='center'
+  c.fillStyle='#e2e3dd';c.font=headFont(68);c.textAlign='center'
   c.fillText(text,512,73,968)
 }
 /** the billboard's face and the blue sign over the doors, laid on the Blender building (D 0:19), in the bowl's frame */

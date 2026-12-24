@@ -10,6 +10,7 @@
  *     the design comes through row by row.
  * Same state and hit areas as the engines (`last.ts` YES, `paths.ts` DESK, COLUMN, PULL).
  */
+import {headFont} from '../../../type'
 import type {ActState} from '../acts'
 import type {Yes} from '../last'
 import {YES, jobX} from '../last'
@@ -144,7 +145,7 @@ export const fanzineScene = {
       // the type: dashes of different lengths in black ink (a line of a fanzine column, not legible here)
       let x = W * 0.19
       for (let q = 0; q < 9 && x < W * 0.8; q++) { const wd = (22 + hash(i * 13 + q) * 46) * u; g.fillStyle = alpha(LOOK.inkDark, 0.85); g.fillRect(x, y + lh * 0.42, Math.min(wd, W * 0.8 - x), lh * 0.18); x += wd + 10 * u }
-      if (i === s.source) { g.strokeStyle = LOOK.stampRed; g.lineWidth = 4 * u; g.beginPath(); g.ellipse(W * 0.5, y + lh / 2, W * 0.37, lh * 0.55, -0.01, 0, TAU); g.stroke(); g.fillStyle = LOOK.stampRed; g.font = `700 ${Math.round(46 * u)}px Georgia, serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('“', W * 0.11, y + lh * 0.62) }
+      if (i === s.source) { g.strokeStyle = LOOK.stampRed; g.lineWidth = 4 * u; g.beginPath(); g.ellipse(W * 0.5, y + lh / 2, W * 0.37, lh * 0.55, -0.01, 0, TAU); g.stroke(); g.fillStyle = LOOK.stampRed; g.font = headFont(Math.round(46 * u)); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('“', W * 0.11, y + lh * 0.62) }
       if (!on && gone < 1) verdictMark(g, W * 0.5, y + lh / 2, 18 * u, false, LOOK.stampRed)
       g.restore()
       if (late && s.t - (COLUMN.lateAt.find((_, k) => k === i - COLUMN.lines) ?? -9) < 1.2) { g.strokeStyle = alpha(ink.accent, 0.8); g.lineWidth = 3 * u; g.strokeRect(W * 0.15, y + lh * 0.08, W * 0.7, lh * 0.84) }

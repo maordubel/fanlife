@@ -10,6 +10,7 @@
  * Money is the coins act's own model (whole units, a washer among them): no fare of any year is claimed as fact.
  * Pure and deterministic; drawn from the card's ink and the close-up look's palette.
  */
+import {headFont} from '../../../type'
 import type {ActCue, ActResult, Pt} from '../acts'
 import {bark, registerAct, type ExtraState} from '../registry'
 import {place} from './ground'
@@ -101,7 +102,7 @@ registerAct<Fare>({
     // the fare on the box: one box per unit, filled as it is paid
     const paid = paidOf(s)
     for (let k = 0; k < s.fare; k++) { const bw = X(0.26) / s.fare; g.fillStyle = k < paid ? ink.accent : LOOK.inkDark; rr(g, X(0.54) + k * bw, Y(0.27), bw - 4 * u, Y(0.04), 3 * u); g.fill() }
-    g.fillStyle = LOOK.inkDark; g.font = `700 ${Math.round(44 * u)}px Georgia, serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(s.fare), X(0.67), Y(0.36))
+    g.fillStyle = LOOK.inkDark; g.font = headFont(Math.round(44 * u)); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(s.fare), X(0.67), Y(0.36))
     // the tray: a dish of steel; it glows while a coin is held
     const ty = Y(FARE.tray.y), tr = X(FARE.tray.r)
     g.save(); g.translate(X(FARE.tray.x), ty); g.scale(1, 0.8)
@@ -120,7 +121,7 @@ registerAct<Fare>({
     for (const c of order) {
       const r = (c.v >= 5 ? 38 : c.v === 2 ? 33 : c.washer ? 30 : 28) * u, held = c.id === s.held
       coin(g, X(c.p.x), Y(c.p.y) - (held ? 12 * u : 0), r, c.washer ? 'washer' : c.v >= 5 ? 'silver' : 'copper', {lift: held ? 1 : 0, seed: c.id, tilt: c.paid ? 0.4 : 0})
-      if (!c.washer) { g.fillStyle = alpha(LOOK.inkDark, 0.6); g.font = `700 ${Math.round(r * 0.8)}px Georgia, serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(c.v), X(c.p.x), Y(c.p.y) - (held ? 12 * u : 0)) }
+      if (!c.washer) { g.fillStyle = alpha(LOOK.inkDark, 0.6); g.font = headFont(Math.round(r * 0.8)); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(c.v), X(c.p.x), Y(c.p.y) - (held ? 12 * u : 0)) }
     }
     if (s.out === 'missed') { g.globalAlpha = 0.5; g.fillStyle = LOOK.night; g.fillRect(0, 0, W, H); g.globalAlpha = 1 }
     vignette(g, W, H, 0.45); grain(g, W, H, 0.035)

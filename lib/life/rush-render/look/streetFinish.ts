@@ -1,5 +1,6 @@
 /** Small surface paintings baked once. Coordinates are in canvas pixels.
  * No network fetches and no consumption of the level's random stream. */
+import {headFont} from '../../type'
 type Brush = CanvasRenderingContext2D
 export function entrance(g: Brush) {
   const box = (c: string,x: number,y: number,w: number,h: number) => { g.fillStyle=c; g.fillRect(x,y,w,h) }
@@ -33,7 +34,7 @@ export function cover(g: Brush, variant: number, colour: string) {
   g.fillStyle='#eee6d4'; g.fillRect(0,0,96,128)
   g.fillStyle=colour; g.fillRect(3,5,90,18)
   g.fillStyle='#f6efdb'
-  g.font = 'bold 15px sans-serif'
+  g.font = headFont(15)
   g.textAlign = 'center'
   g.fillText(['ΚΕΡΚΙΔΑ', 'ΣΕΝΤΡΑ', 'ΓΗΠΕΔΟ'][variant]!, 48, 20, 84)
   g.fillStyle='#27272b'
