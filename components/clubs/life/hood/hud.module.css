@@ -127,6 +127,10 @@ button.job:active { transform: scale(.985); }
 .thing bdi { display: inline-flex; align-items: baseline; direction: ltr; }
 .thing small { font-size: var(--t-2xs); color: var(--ink-dim); }
 /* a thing that opens something is a real target: 48px with its hit area, 26px to the eye */
+/* stickers in his hand, waiting for the album: a small paper tab that lands on the chip */
+.inHand { padding: 1px 6px 0; border-radius: 4px; background: var(--lg-hot, var(--lg-accent)); color: var(--lg-on-hot, var(--lg-on-accent)); font-style: normal; font-weight: 700; font-size: var(--t-2xs); line-height: 1.5; direction: ltr; transform: rotate(-4deg); animation: hudTab .45s cubic-bezier(.2, 1.6, .4, 1) both; }
+@keyframes hudTab { from { opacity: 0; transform: scale(2) rotate(-16deg); } to { opacity: 1; transform: rotate(-4deg); } }
+@media (prefers-reduced-motion: reduce) { .inHand { animation: none; } }
 button.thing { cursor: pointer; transition: transform var(--m-fast) var(--e-out), color var(--m-base); }
 button.thing::after { content: ''; position: absolute; inset: -11px -8px; }
 button.thing[data-whole='true'], button.thing[data-whole='true'] svg { color: var(--lg-club-ink); }

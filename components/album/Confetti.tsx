@@ -1,5 +1,6 @@
 'use client'
 import {useMemo,type CSSProperties} from 'react'
+import './confetti.css'
 
 /**
  * A burst of paper (01.12.2026): torn bits of sticker backing and foil thrown up from the card — the club's colour, the foil's

@@ -33,7 +33,7 @@ def full(club, eid):
     return eid if eid.startswith(club + ':') else f'{club}:{eid}'
 
 
-def jobs(pack, life, photos=None, supergol=None):
+def jobs(pack, life, photos=None, supergol=None, fm=None):
     """[{key, kind, club, row, kit, pics:[(path, title, weight)]}] for everything pressed"""
     edition = json.loads((GEN / 'album-edition-1.json').read_text())['wings']
     ledger = json.loads(S.LEDGER.read_text())['stickers']
@@ -42,7 +42,7 @@ def jobs(pack, life, photos=None, supergol=None):
     casting = json.loads(CASTING.read_text())['cast'] if CASTING.exists() else {}
     by = defaultdict(list)
     titles = {}
-    packs = [Path(pack), FACEPACK] + ([Path(supergol)] if supergol else [])
+    packs = [Path(pack), FACEPACK] + ([Path(supergol)] if supergol else []) + ([Path(fm)] if fm else [])
     for d in packs:
         for r in csv.DictReader(open(d / 'index.csv', encoding='utf-8-sig')):
             if not r['image_file'] or not (d / r['image_file']).is_file():
@@ -51,7 +51,7 @@ def jobs(pack, life, photos=None, supergol=None):
             w = 1.12 if d != packs[0] else 1.0 if any(x in r['card_title'].lower() for x in C.club_words(r['club'], clubs.get(r['club'], {'name': ''})['name'])) else .72
             for i in {full(r['club'], x.strip()) for x in r['database_ids'].split('|') if x.strip()}:
                 by[i].append((str(d / r['image_file']), r['card_title'], w))
-                if d in packs[2:]:
+                if supergol and d == Path(supergol):
                     by[r['club'], SUPERGOL, i].append(1)
             by[r['club'], r['player']].append((str(d / r['image_file']), r['card_title'], w))
 
@@ -129,12 +129,13 @@ def main():
     ap.add_argument('--shard', default='0/1')
     ap.add_argument('--life')
     ap.add_argument('--photos')     # the edition's free photographs, <club>__<slot>.jpg
+    ap.add_argument('--fm')         # the owner's library faces brought by fm-pack.py
     ap.add_argument('--supergol')   # the owner's Supergol cards cut by supergol.py: they come before a painted portrait
     ap.add_argument('--redo', action='store_true')
     a = ap.parse_args()
     from PIL import Image
     from playwright.sync_api import sync_playwright
-    todo, clubs = jobs(a.pack, a.life, a.photos, a.supergol)
+    todo, clubs = jobs(a.pack, a.life, a.photos, a.supergol, a.fm)
     if a.keys:
         want = set(a.keys.split(','))
         todo = [j for j in todo if j['key'] in want]
