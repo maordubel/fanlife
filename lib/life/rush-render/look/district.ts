@@ -2079,7 +2079,8 @@ function overhead(x: DistrictCtx, G: THREE.Group, d: District, inWay: (q: V, r: 
     if (st.road < 4 || st.road > 9.5 || st.kind === 'promenade' || st.walk < 1.2 || poles.length > cap) continue
     const sd = byPlace(st.p[0]!) < 0.5 ? 1 : -1; let last: {x: number; z: number} | null = null
     for (const q of every(st.p, 31, sd * (st.road / 2 + 0.4), 6)) {
-      if (!near(q, 170) || !free(q, 0.35)) { last = null; continue }
+      // (none before the way into the ground: the gate is seen whole from the street)
+      if (!near(q, 170) || !free(q, 0.35) || (x.way && Math.abs(q.x - (x.way.min.x + x.way.max.x) / 2) < 7 && Math.abs(q.z - x.way.max.z) < 24)) { last = null; continue }
       poles.push({x: q.x, z: q.z, ry: q.ry + Math.PI / 2}); LAID?.add({x: q.x, z: q.z, ry: 0, hw: 0.16, hl: 0.16})
       // three cables, each hanging in its own curve to the next pole
       if (last && Math.hypot(last.x - q.x, last.z - q.z) < 40) for (const [o, h, sag] of [[-0.5, 8.72, 0.62], [0, 8.95, 0.5], [0.5, 8.72, 0.7]] as const) for (let k = 0; k < 10; k++) for (const u of [k / 10, (k + 1) / 10])

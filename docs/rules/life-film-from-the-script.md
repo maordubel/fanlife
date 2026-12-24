@@ -8,3 +8,4 @@ running looked wrong, and the film had no point. The scene had been written long
 3. **Then the editor**: every shot has its length on the music's own bars, the loudest moment of the track falls on the biggest moment of the scene, and the silence is placed as carefully as the music.
 4. **Only then the engine**, live (life-films-live). A gesture the scene needs and the engine lacks is built for the game, and stays in it.
 5. **Watched before it is shown**: every shot as a phone draws it, for both pilots. A move that looks wrong is replaced or taken out, never shortened to hide it.
+6. **No film before the script is final** (owner, 24.12.2026). The new, upgraded script is being written; until it is approved no film is made, changed or shown. The run film was refused again: no feeling, no stadium, no stand. A film about this club is a film about the ground and the people in it.
