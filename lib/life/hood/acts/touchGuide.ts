@@ -21,7 +21,7 @@ import {body,PEN,type PawS} from '../acts3d/shelter'
 import {clearOf,coming,type HandS} from '../acts3d/hand'
 import {moans,outside,ready,type CabS} from '../acts3d/cab'
 import {dueIn,myBall,type RallyS} from '../acts3d/rally'
-import type {CapsS} from '../acts3d/caps'
+import {chargeOf, heldCap, type CapsS} from '../acts3d/caps'
 import type {MovesS} from '../acts3d/moves'
 import {MARK,pinning,winnable,type MarkS} from '../acts3d/mark'
 import {open,shown,sightOf,type UpS} from '../acts3d/shoulders'
@@ -72,7 +72,7 @@ export function liveCue(id:ActId,state:ActState|Act3dState,selected=false,tr?:Tr
   if(kind==='hand'){const x=state as unknown as HandS,c=coming(x),near=c&&c.v<6.5?c:null;return cue(x.phase==='lost'?L('hand-raise'):x.phase!=='walk'?'':!x.finger?L('hand-take'):x.stop?L('hand-still'):near&&!clearOf(x,near)?L(near.k==='small'?'hand-up':near.k==='left'?'hand-right':'hand-left'):L('hand-close'),x.phase==='lost'||!!(near&&!clearOf(x,near)))}
   if(kind==='cab'){const x=state as unknown as CabS;return cue(x.phase!=='load'?'':ready(x)&&!moans(x)?L('cab-go'):outside(x).length||x.held?L('cab-drag'):x.flag==='kerb'?L('cab-flag'):L('cab-go'),ready(x)&&!moans(x))}
   if(kind==='rally'){const x=state as unknown as RallyS,due=x.phase==='fly'&&!!x.leg?.mine&&dueIn(x)<.42;return cue(x.phase==='serve'?L('rally-serve'):x.phase==='fly'&&myBall(x)?L(x.asked?'rally-good':due?'rally-now':'rally-wait'):'',due)}
-  if(kind==='caps'){const x=state as unknown as CapsS;return cue(x.phase==='mine'?L(x.aim?'caps-let':'caps-pull'):'',!!x.aim,x.aim?.p)}
+  if(kind==='caps'){const x=state as unknown as CapsS;const held=heldCap(x);return cue(x.phase==='mine'?L(held?'caps-let':'caps-pull'):'',held,x.charge!==null?chargeOf(x):x.aim?.p)}
   if(kind==='moves'){const x=state as unknown as MovesS;return cue(x.phase==='give'||(x.phase==='set'&&x.n===0)?L(x.draw?'moves-let':x.n===0?'moves-draw':'moves-round'):x.phase==='go'?L(x.mode==='pass'?'moves-through':'moves-shoot'):'',x.phase==='go')}
   if(kind==='mark'){const x=state as unknown as MarkS;return cue(x.phase!=='come'?'':L(winnable(x)?'mark-now':pinning(x)?'mark-pin':'mark-slide'),winnable(x),pinning(x)?x.pinned/MARK.sideS:undefined)}
   if(kind==='up'){const x=state as unknown as UpS,w=sightOf(x);return cue(x.phase!=='watch'?'':Math.abs(x.tip)>0.55?L('up-steady'):!w||open(x,w)<=0.35?L('up-slide'):shown(x)?'':L('up-point'),!!w,x.now?x.now.got/1.25:undefined)}

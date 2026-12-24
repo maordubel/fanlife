@@ -6,6 +6,7 @@
 import * as THREE from 'three'
 import type {ArenaFrame, CapsScene, L3, MovesScene, RallyScene} from '@/lib/life/hood/acts3d/types'
 import {CAPS} from '@/lib/life/hood/acts3d/caps'
+import {MOVES} from '@/lib/life/hood/acts3d/moves'
 import {RALLY} from '@/lib/life/hood/acts3d/rally'
 import type {SetId} from './set'
 import type {Bench} from './ultras'
@@ -13,7 +14,7 @@ import type {Bench} from './ultras'
 type Keep = <T extends {dispose(): void}>(x: T) => T
 export type YardKind = 'rally' | 'caps' | 'moves'
 export const isYard = (k: string): k is YardKind => k === 'rally' || k === 'caps' || k === 'moves'
-export type Yard = {groups: Record<YardKind, THREE.Group>; need(k: YardKind): void; come(k: YardKind): Promise<unknown>; draw(f: ArenaFrame): void}
+export type Yard = {groups: Record<YardKind, THREE.Group>; need(k: YardKind): void; come(k: YardKind): Promise<unknown>; draw(f: ArenaFrame): void; /** the plain wall of a game whose set has not come; null once it has */ plain(k: YardKind): {v: number; w: number; h: number} | null}
 
 const wob = (i: number) => { const h = Math.sin(i * 12.9898) * 43758.5453; return h - Math.floor(h) }
 const DAY = {track: 2.1, worn: 1.75, pave: 1.75, plaster: 1.3, paper: 1.25, brick: 1.4, concrete: 1.3, line: 1.35, club: 1.4, steel: 1.3, leaf: 1.35, wood: 1.3, awning: 1.3, pane: 1.9, glow: 2.2}
@@ -26,7 +27,7 @@ export function createYard(o: {
 }): Yard {
   const {group, mk, inst, more, clear, sent, piece, part, built, pools, gBox, gPlane, gFlat, TOWN} = o.bench
   const groups = {rally: group('acts3d-rally'), caps: group('acts3d-caps'), moves: group('acts3d-moves')}
-  const round = o.basic({color: o.dark, transparent: false}); round.depthWrite = true; for (const g of Object.values(groups)) { const m = mk(gFlat, round, 'round', g); m.position.set(0, -0.3, 8); m.scale.set(140, 1, 140) }
+  const round = o.basic({color: o.dark, transparent: false}); round.depthWrite = true; const rounds = Object.values(groups).map(g => { const m = mk(gFlat, round, 'round', g); m.position.set(0, -0.3, 8); m.scale.set(140, 1, 140); return m })
   const PAINT = {...TOWN, track: '#85807d', worn: '#78736f', pane: '#5b6d82', leaf: '#3f5a3c', bark: '#5b4a3a', cloth: '#6b7f8c', paper: '#c9bfae'}
   // chalk on the ground and on the bricks: short strokes, never one clean line
   const chalkMat = o.basic({color: '#ffffff', side: THREE.DoubleSide}), strokes = (n: number, parent: THREE.Object3D, name: string) => inst(gFlat, chalkMat, n, name, parent, true), onWall = (n: number, parent: THREE.Object3D, name: string) => inst(gPlane, chalkMat, n, name, parent, true)
@@ -53,7 +54,7 @@ export function createYard(o: {
   }
 
   /* ─── NEAREST THE WALL ─── */
-  const C = groups.caps, corner = mk(gBox, o.stone, 'corner', C), cFeet = pools(16, C, 'feet', o.blob, false), dashes = strokes(24, C, 'aim'), round2 = pools(4, C, 'nearest', o.ring, false), wet = pools(3, C, 'wet', o.blob, false)
+  const C = groups.caps, corner = mk(gBox, o.stone, 'corner', C), cFeet = pools(16, C, 'feet', o.blob, false), dashes = strokes(24, C, 'aim'), round2 = pools(4, C, 'nearest', o.ring, false), wet = pools(3, C, 'wet', o.soft, false)
   corner.receiveShadow = true
   // a bottle cap: its crimped skirt, its lip, the round on top with a star somebody scratched in it
   const crimp = (() => { const N = 42, g = new THREE.CylinderGeometry(0.056, CAPS.r, 0.03, N, 1, true), p = g.getAttribute('position'); for (let i = 0; i < p.count; i++) if (p.getY(i) < 0) { const k = i % (N + 1) % 2 ? 1 : 0.9; p.setXYZ(i, p.getX(i) * k, p.getY(i), p.getZ(i) * k) } g.computeVertexNormals(); return g })()
@@ -81,7 +82,7 @@ export function createYard(o: {
   function drawMoves(s: MovesScene, f: ArenaFrame) {
     clear(mFeet, way, spots, posts, mouth, hit); yard.visible = !!yard.userData.in; yard.position.z = s.goalV + BEHIND
     mBall.to(s.ball, 1.12, f.still); more(mFeet, {u: s.ball.u, y: 0.022, v: s.ball.v}, 0.42 - 0.12 * Math.min(1, s.ball.y)); for (const a of [f.hero, ...f.cast]) more(mFeet, {...a.at, y: 0.02}, 0.95)
-    if (posts.userData.in) for (const d of [-1, 1]) more(posts, {u: d * s.postU, y: 0, v: s.goalV}, 1.15, d > 0 ? 0.4 : -2.4)
+    for (const d of [-1, 1]) if (posts.userData.in) more(posts, {u: d * s.postU, y: 0, v: s.goalV}, 1.15, d > 0 ? 0.4 : -2.4); else more(mFeet, {u: d * s.postU, y: 0.021, v: s.goalV}, 0.8)
     for (let i = 0; i < 12; i++) more(mouth, {u: -s.postU + 0.35 + (i * (2 * s.postU - 0.7)) / 11, y: 0.024, v: s.goalV + 0.02 * wob(i)}, [0.17, 1, 0.05], 0.05 * (wob(i + 3) - 0.5), 0, o.chalk, 1)
     // what the finger is drawing: the ball goes over these very marks
     s.path.forEach((p, i, all) => { if (!i) return; const q = all[i - 1]!, du = p.u - q.u, dv = p.v - q.v, L = Math.hypot(du, dv); if (L < 0.02) return; const last = i === all.length - 1; more(way, {u: (p.u + q.u) / 2, y: 0.03 + Math.max(0, p.y - 0.4), v: (p.v + q.v) / 2}, [last ? 0.2 : 0.095, 1, L * 0.72], -Math.atan2(du, dv), 0, i % 2 ? o.accent : o.chalk, 1.15) })
@@ -100,5 +101,8 @@ export function createYard(o: {
     moves: () => [piece(id('yard'), yard, PAINT, DAY), piece(id('jackets'), posts, {...PAINT, cloth: '#5f7482'}, {club: 1.35, cloth: 1.35, dark: 1.3})],
   }
   const need = (k: YardKind) => { if (typeof window !== 'undefined' && !asked.has(k)) asked.set(k, Promise.all(LOAD[k]()).then(all => { if (all.includes(false)) asked.delete(k) }, () => { asked.delete(k) })) }
-  return {groups, need, come: k => { need(k); return asked.get(k) ?? Promise.resolve() }, draw(f) { const s = f.scene; if (s.k === 'rally') drawRally(s, f); else if (s.k === 'caps') drawCaps(s, f); else if (s.k === 'moves') drawMoves(s, f) }}
+  /** the set did not come (no signal): the game keeps a plain wall and a floor under their feet until it does */
+  const PLAIN: Record<YardKind, {at: THREE.Mesh; v: number; w: number; h: number}> = {rally: {at: court, v: RALLY.wallV, w: 9, h: 3}, caps: {at: corner, v: CAPS.wallV, w: 5, h: 1.4}, moves: {at: yard, v: MOVES.goalV + BEHIND, w: 9, h: 3}}
+  const plain = (k: YardKind) => { const p = PLAIN[k], bare = !p.at.userData.in; for (const m of rounds) m.position.y = bare ? -0.01 : -0.3; return bare ? {v: p.v, w: p.w, h: p.h} : null }
+  return {groups, need, plain, come: k => { need(k); return asked.get(k) ?? Promise.resolve() }, draw(f) { const s = f.scene; if (s.k === 'rally') drawRally(s, f); else if (s.k === 'caps') drawCaps(s, f); else if (s.k === 'moves') drawMoves(s, f) }}
 }

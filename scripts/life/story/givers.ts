@@ -72,6 +72,13 @@ function authored(m: Mission): string | null {
 }
 /** the hand pass: who obviously asks it (only a person who is there at that age) */
 const PIN: Readonly<Record<string, string>> = {
+  // read line by line (24.12.2026): what only he can say stays in his mouth, whoever's world its words belong to. Dad's own
+  // photo, stories, car and first folding chair; the kiosk man closing his own shop; the mother who grounds him
+  'old-photo': 'dad', 'dads-stories': 'dad', 'hpt-final': 'dad', 'hpt-scarf': 'dad', 'cel-folding-chair': 'dad', 'raj-after-a-loss': 'dad',
+  'ul07-dads-car': 'dad', 'display-lift-home': 'dad', 'famend-door': 'dad', 'local-din': 'dad', 'home-second-lid': 'dad', 'm01-frequency': 'dad',
+  'bio-family': 'dad', 'cup-static': 'dad', 'move-out': 'dad', 'oly-fold': 'dad',
+  'the-shutters': 'kiosk', 'm03-rafis-bank': 'kiosk', 'local-cel': 'kiosk',
+  'grounded': 'rachel', 'cel-postcard': 'rachel', 'home-small-boots': 'rachel',
   'the-banner': 'asaf', 'their-banner': 'yevgeny', 'the-end': 'yevgeny', 'stand-through-it': 'yosef',
   'the-room': 'neighbour', 'the-vote': 'neighbour', 'the-bucket': 'crowd-inbal', 'drive-own-car': 'uli',
   // every named person asks something of his own world (owner: "none left without missions")
@@ -91,14 +98,14 @@ const PIN: Readonly<Record<string, string>> = {
   'fen-agreed-ring': 'veteran', 'par-chalk': 'rachel', 'par-when-to-cheer': 'rachel', 'zri-six-marks': 'crowd-inbal',
   'street-two-homes': 'neighbour',
   // the roof (24.12.2026): the neighbour with the ladder; the three whose load it moved keep who they had
-  'hta-the-roof': 'neighbour', 'pao-the-roof': 'neighbour', 'cel-folding-chair': 'barry', 'm03-rafis-bank': 'rachel', 'ul06-gate': 'rachel',
-  'display-lift-home': 'liron', 'r-create-s1': 'neighbour', 'raj-after-a-loss': 'rachel', 'pao-the-chair': 'neighbour',
+  'hta-the-roof': 'neighbour', 'pao-the-roof': 'neighbour', 'ul06-gate': 'rachel',
+  'r-create-s1': 'rachel', 'pao-the-chair': 'neighbour',
   'aek-leaves-early': 'crowd-aliza', 'aek-return-it': 'veteran', 'ata-first-page': 'amit', 'fanzine-proof': 'amit', 'fen-side-a':
   'crowd-shani', 'hpt-but-we-won': 'usher', 'hpt-rotterdam': 'barry', 'liaison-explain': 'metuki', 'md18-way-out': 'neighbour', 'oly-unfold':
   'crowd-maya', 'pao-call-me': 'roma', 'pao-first-look': 'crowd-inbal', 'par-after-the-lead': 'rachel', 'r-comm-s1': 'crowd-inbal',
   'raj-empty-bench': 'rachel', 'raj-stamp': 'rachel', 'stp-backwards': 'amit', 'zri-two-witnesses': 'crowd-shani',
   // who asks stays who asked when the games were matched to the lines (24.12.2026): a way's game never moves its person
-  'r-ter-s4': 'crowd-erez', 'away-exits': 'lina', 'display-wrong-end': 'crowd-dudu', 'home-second-lid': 'crowd-inbal', 'home-small-boots': 'asaf', 'm20-barrys-step': 'melanie', 'r-owner-s3': 'fan-azoulay', 'r-reg-s4': 'yosef', 'r-way-s4': 'uli', 'return-quiet': 'yevgeny', 'scout-bad-day': 'fan-erez-haifa', 'street-five-marks': 'amit', 'ul07-dads-car': 'liron', 'm09-wind': 'crowd-dudu', 'r-abroad-s2': 'roma', 'r-way-s2': 'metuki', 'radio-late-sub': 'crowd-inbal', 'cup-school-bag': 'amit', 'md03-warmup': 'coach', 'md16-whistle': 'keren', 'r-abroad-s3': 'freddy', 'street-shutters': 'teacher',
+  'm04-last-square': 'veteran', 'curator-opening': 'crowd-erez', 'aek-wall': 'kiosk', 'r-ter-s4': 'crowd-erez', 'away-exits': 'lina', 'display-wrong-end': 'crowd-dudu', 'm20-barrys-step': 'melanie', 'r-owner-s3': 'fan-azoulay', 'r-reg-s4': 'yosef', 'r-way-s4': 'uli', 'return-quiet': 'yevgeny', 'scout-bad-day': 'fan-erez-haifa', 'street-five-marks': 'amit', 'm09-wind': 'crowd-dudu', 'r-abroad-s2': 'roma', 'r-way-s2': 'metuki', 'radio-late-sub': 'crowd-inbal', 'cup-school-bag': 'amit', 'md03-warmup': 'coach', 'md16-whistle': 'keren', 'r-abroad-s3': 'freddy', 'street-shutters': 'teacher',
 }
 
 const words = (m: Mission): string => [m.id.replace(/-/g, ' '), STORY_WORDS[`story.m.${m.id}.title`], STORY_WORDS[`story.m.${m.id}.offer`], STORY_WORDS[`story.m.${m.id}.c`],

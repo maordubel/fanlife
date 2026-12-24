@@ -117,6 +117,8 @@ export function stat3d(s: Act3dState): {key: string; vars: Record<string, string
 /** how the act changes the story, one human line (the act's own when written here, else the shell's) */
 export function story3d(act: string, r: ActResult): string {
   if (r.flags['crew:run:back'] && (act === 'last-bus' || act === 'four-journeys')) return r.flags['script:F11:timetable'] === 'read' || r.flags['act:four-journeys:route'] === 'made' ? 'story.act.run.story.both' : 'story.act.run.story.walked'
+  // the wall is won or lost on points: the square is only one way to a point
+  if (act === 'penalty-wall' && 'act:wall:won' in r.flags) return `story.act.penalty-wall.story.${r.flags['act:wall:won'] ? 'some' : 'none'}`
   const first = Object.entries(r.flags)[0]
   if (first) {
     const v = first[1], val = typeof v === 'boolean' ? (v ? 'yes' : 'no') : typeof v === 'number' ? (v > 0 ? 'some' : 'none') : v

@@ -15,10 +15,10 @@ type P2 = {u: number; v: number}
 type Boy = P2 & {base: number; swing: number; rate: number; ph: number; went: number}
 type Ball = {way: L3[]; len: number; t: number; T: number; to: L3}
 export type MovesS = Act3dState & {kind: 'moves'; mode: 'shoot' | 'pass'; phase: 'set' | 'give' | 'out' | 'back' | 'go' | 'last' | 'after' | 'end'; pt: number; n: number; side: 1 | -1; me: P2 & {run: number}; mate: P2 & {run: number}; boys: Boy[]; keeper: {u: number; to: number | null}; ball: L3; roll: number; fly: Ball | null
-  draw: {path: L3[]; t: number; moved: boolean} | null; goals: number; passes: number; log: boolean[]; how: string; call: ActCall | null; bark: {key: string; at: number} | null; kickAt: number; mateAt: number; slow: number; next: () => number}
+  draw: {path: L3[]; t: number; moved: boolean} | null; goals: number; /** how many of them were the friend's, off his pass */ given: number; passes: number; log: boolean[]; how: string; call: ActCall | null; bark: {key: string; at: number} | null; kickAt: number; mateAt: number; slow: number; next: () => number}
 
 export function movesStart(o: {act: MovesS['act']; seed: number; level: number; mode?: string}): MovesS {
-  const s: MovesS = {act: o.act, kind: 'moves', mode: o.mode === 'shoot' ? 'shoot' : 'pass', t: 0, done: false, lv: o.level, limit: MOVES.limitS, assist: false, fx: [], seed: o.seed, phase: 'set', pt: 0, n: 0, side: 1, me: {u: 0, v: 0, run: 0}, mate: {u: 1.5, v: 1.5, run: 0}, boys: [], keeper: {u: 0, to: null}, ball: {u: 0.24, y: 0.11, v: 0.45}, roll: 0, fly: null, draw: null, goals: 0, passes: 0, log: [], how: '', call: null, bark: null, kickAt: -9, mateAt: -9, slow: 1, next: seeded(o.seed)}
+  const s: MovesS = {act: o.act, kind: 'moves', mode: o.mode === 'shoot' ? 'shoot' : 'pass', t: 0, done: false, lv: o.level, limit: MOVES.limitS, assist: false, fx: [], seed: o.seed, phase: 'set', pt: 0, n: 0, side: 1, me: {u: 0, v: 0, run: 0}, mate: {u: 1.5, v: 1.5, run: 0}, boys: [], keeper: {u: 0, to: null}, ball: {u: 0.24, y: 0.11, v: 0.45}, roll: 0, fly: null, draw: null, goals: 0, given: 0, passes: 0, log: [], how: '', call: null, bark: null, kickAt: -9, mateAt: -9, slow: 1, next: seeded(o.seed)}
   place(s); say(s, 'hello'); return s
 }
 const say = (s: MovesS, k: string) => { s.bark = {key: `story.act3d.moves.say.${k}`, at: s.t} }
@@ -86,7 +86,7 @@ export function movesStep(s: MovesS, dt0: number): ActCue[] {
       if (p.v < MOVES.goalV - 0.4) lost(s, 'nobody', ev)
       else if (Math.abs(p.u) > MOVES.postU - 0.1 || p.y > MOVES.barY) lost(s, 'wide', ev)
       else if (Math.abs(p.u - s.keeper.u) < MOVES.hands && s.how !== 'his') lost(s, 'saved', ev)
-      else { s.goals++; s.log.push(true); call(s, s.how === 'his' ? 'assist' : 'goal', true); say(s, s.how === 'his' ? 'his-goal' : 'goal'); s.how = s.how || 'goal'; burst(s, 'confetti', {u: p.u, y: 1, v: MOVES.goalV}, 26); ev.push('crowd-roar'); go(s, 'after') }
+      else { s.goals++; if (s.how === 'his') s.given++; s.log.push(true); call(s, s.how === 'his' ? 'assist' : 'goal', true); say(s, s.how === 'his' ? 'his-goal' : 'goal'); s.how = s.how || 'goal'; burst(s, 'confetti', {u: p.u, y: 1, v: MOVES.goalV}, 26); ev.push('crowd-roar'); go(s, 'after') }
     }
     return ev
   }
@@ -142,7 +142,7 @@ export function movesTap(s: MovesS): ActCue[] {
 }
 export const movesStars = (s: MovesS): Stars => capped(s, (s.goals >= 4 ? 3 : s.goals >= 2 ? 2 : s.goals >= 1 || s.passes >= 3 ? 1 : 0) as Stars)
 export function movesCam(s: Pick<MovesS, 'phase' | 'me' | 'side' | 'n'>, aspect: number): ArenaCam {
-  const tall = aspect < 1, on = s.phase === 'back' || s.phase === 'go' || s.phase === 'last' || s.phase === 'after', p = on ? goOn(s) : {u: 0, v: 0}
+  const tall = aspect < 1, on = s.phase === 'back' || s.phase === 'go' || s.phase === 'last' || (s.phase === 'after' && s.me.v > 3.5), p = on ? goOn(s) : {u: 0, v: 0}
   return {at: {u: p.u * 0.55, y: tall ? 3.7 : 2.9, v: p.v - (tall ? 4.6 : 4)}, look: {u: p.u * 0.4 + (on ? 0 : s.side * 0.45), y: 0.3, v: p.v + (on ? 4.6 : 4)}, fov: tall ? 56 : 44, rate: on ? 4 : 6}
 }
 const since = (s: MovesS, at: number) => s.t - at
@@ -150,7 +150,7 @@ const toward = (a: P2, b: P2) => Math.atan2(-(b.u - a.u), b.v - a.v)
 
 export const MOVES_DEF: Act3dDef<MovesS> = {
   kind: 'moves', start: o => movesStart(o), step: movesStep, input: movesInput, tap: movesTap, stars: movesStars,
-  result: s => resultOf(movesStars(s), {'script:OPEN:first-touch': s.goals > 0 ? (s.mode === 'pass' ? 'assist' : 'score') : 'recovered', 'script:OPEN:touches': s.goals}),
+  result: s => resultOf(movesStars(s), {'script:OPEN:first-touch': s.goals > 0 ? (s.given ? 'assist' : 'score') : 'recovered', 'script:OPEN:touches': s.goals}),
   words: s => ({goal: `story.act3d.moves.goal.${s.phase === 'give' ? 'give' : s.phase === 'go' ? (s.mode === 'pass' ? 'pass' : 'shoot') : s.phase === 'end' ? 'done' : 'watch'}`, hint: 'story.act3d.moves.hint'}),
   say: s => (s.bark && !s.draw && s.t - s.bark.at < 2.1 ? {key: s.bark.key, who: 'mate'} : null),
   meter: s => clamp(s.n / MOVES.moves), plane: () => null, score: s => s.goals,

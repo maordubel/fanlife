@@ -11,7 +11,7 @@ import type {ActCue} from '../acts/acts'
 import {burst, capped, clamp, lerp, resultOf, seeded, type ActCall, type Act3dDef, type Act3dState, type ArenaCam, type L3, type Stars} from './types'
 
 export const CAPS = {
-  wallV: 3.3, startV: 0.42, r: 0.07, side: 1.25, each: 3, ends: 3, limitS: 150, mu: 2.1, /** what each ground does to it */ sand: 2.3, wet: 0.42,
+  wallV: 3.3, startV: 0.42, r: 0.07, side: 1.25, each: 3, ends: 3, /** a level game is not a lost one: they push again, at most so many times */ more: 2, limitS: 150, mu: 2.1, /** what each ground does to it */ sand: 2.3, wet: 0.42,
   back: 0.34, knock: 0.86, /** the furthest a full pull would send it on dry stone */ far: 4.4, near: 0.5, full: 0.34, lookS: 2.3, hisS: 0.95, turn: 0.62,
 } as const
 export type Cap = {mine: boolean; u: number; v: number; vu: number; vv: number; yaw: number; spin: number; out: boolean}
@@ -77,7 +77,7 @@ function think(s: CapsS, mine: boolean): {a: number; d: number} {
 export function capsStep(s: CapsS, dt: number): ActCue[] {
   if (s.done) return []
   const ev: ActCue[] = []; s.t += dt; s.pt += dt
-  if (s.phase === 'mine') { s.sway = s.t; return ev }
+  if (s.phase === 'mine') { s.sway = s.t; s.limit += dt; return ev }
   if (s.phase === 'slide') {
     let still = true
     for (let k = 0; k < 4; k++) if (slide(s, dt / 4, (what, c, hard) => {
@@ -94,7 +94,7 @@ export function capsStep(s: CapsS, dt: number): ActCue[] {
   if (s.phase === 'his') { if (s.pt > CAPS.hisS) { const w = think(s, false), off = 0.34 - 0.07 * s.lv - 0.05 * s.end; shoot(s, false, w.a + (s.next() - 0.5) * off * 0.32, w.d + (s.next() - 0.5) * off * 2.4); ev.push('step') } return ev }
   if (s.phase === 'measure') {
     if (s.pt - dt < 0.9 && s.pt >= 0.9) { s.score[0] += s.got[0]; s.score[1] += s.got[1]; const good = s.got[0] > 0; call(s, s.got[0] + s.got[1] === 0 ? 'even' : good ? (s.got[0] > 1 ? 'many' : 'one') : 'his', good); say(s, good ? 'yours' : 'mine'); ev.push(good ? 'coins' : 'objective', ...(good ? ['clap' as const] : [])) }
-    if (s.pt > CAPS.lookS) { s.end++; if (s.end >= CAPS.ends || s.t > s.limit) { const won = s.score[0] > s.score[1]; go(s, 'end'); call(s, won ? 'won' : 'lost', won); say(s, won ? 'won' : 'lost'); ev.push(won ? 'crowd-roar' : 'objective'); if (won) burst(s, 'confetti', {u: 0, y: 1, v: 0.9}, 24) } else { const first = s.got[0] > 0 ? false : true; set(s); s.starts = first; go(s, first ? 'mine' : 'his'); if (s.end > 0) say(s, s.end === 1 ? 'sand' : 'wet') } }
+    if (s.pt > CAPS.lookS) { s.end++; if ((s.end >= CAPS.ends && (s.score[0] !== s.score[1] || s.end >= CAPS.ends + CAPS.more)) || s.t > s.limit) { const won = s.score[0] > s.score[1]; go(s, 'end'); call(s, won ? 'won' : 'lost', won); say(s, won ? 'won' : 'lost'); ev.push(won ? 'crowd-roar' : 'objective'); if (won) burst(s, 'confetti', {u: 0, y: 1, v: 0.9}, 24) } else { const first = s.got[0] > 0 ? false : true; set(s); s.starts = first; go(s, first ? 'mine' : 'his'); if (s.end < CAPS.ends) say(s, s.end === 1 ? 'sand' : 'wet') } }
     return ev
   }
   if (s.pt > 1.7) s.done = true
@@ -113,6 +113,8 @@ export function capsInput(s: CapsS, i: {k: 'down' | 'move' | 'up'; p: {x: number
 /** the keys: a step of aim to a side; hold and let go */
 export function capsAim(s: CapsS, by: number): ActCue[] { if (!canPull(s)) return []; s.aim = {a: clamp((s.aim?.a ?? 0) + by * 0.07, -0.62, 0.62), p: s.aim?.p ?? 0.35}; return ['tick'] }
 export const chargeOf = (s: Pick<CapsS, 'charge' | 't'>): number => (s.charge === null ? 0 : 0.5 - 0.5 * Math.cos((s.t - s.charge) * 1.7))
+/** something is in his hand to let go of: a cap pulled back, or the push held down */
+export const heldCap = (s: Pick<CapsS, 'charge' | 'pull'>): boolean => s.charge !== null || !!s.pull?.on
 export function capsHold(s: CapsS, on: boolean): ActCue[] { if (!canPull(s)) { s.charge = null; return [] } if (on) { s.charge = s.t; return [] } if (s.charge === null) return []; const p = chargeOf(s), a = s.aim?.a ?? 0; s.charge = null; s.aim = null; shoot(s, true, a, reachOf(p)); return ['step'] }
 /** the tap way: a fair push, by itself */
 export function capsTap(s: CapsS): ActCue[] { if (!canPull(s)) return []; s.assist = true; const w = think(s, true); s.pull = s.aim = null; shoot(s, true, w.a + (s.next() - 0.5) * 0.05, w.d + (s.next() - 0.5) * 0.3); return ['step'] }
@@ -123,7 +125,7 @@ const lineOf = (s: CapsS): {from: L3; a: number; len: number; p: number} | null 
 export const CAPS_DEF: Act3dDef<CapsS> = {
   kind: 'caps', start: o => capsStart(o), step: capsStep, input: capsInput, tap: capsTap, stars: capsStars,
   result: s => { const st = capsStars(s), won = s.score[0] > s.score[1]; return resultOf(st, {'script:F08:flick': won ? 'won' : s.bent >= 3 ? 'bent' : 'lost'}) },
-  words: s => ({goal: `story.act3d.caps.goal.${s.phase === 'mine' ? (s.aim ? 'let-go' : 'pull') : s.phase}`, hint: 'story.act3d.caps.hint'}),
+  words: s => ({goal: `story.act3d.caps.goal.${s.phase === 'mine' ? (heldCap(s) ? 'let-go' : 'pull') : s.phase}`, hint: 'story.act3d.caps.hint'}),
   say: s => (s.bark && s.t - s.bark.at < 2.3 ? {key: s.bark.key, who: 'mate'} : null),
   meter: s => clamp((s.end + (CAPS.each * 2 - s.left[0] - s.left[1]) / (CAPS.each * 2)) / CAPS.ends), plane: () => null, score: s => s.score[0],
   scene: s => { const n = nearest(s), look = s.phase === 'measure'; return {k: 'caps', caps: s.caps.map(c => ({u: c.u, v: c.v, yaw: c.yaw, mine: c.mine, out: c.out, counts: look && !c.out && c.mine === (s.got[0] > 0) && s.got[0] + s.got[1] > 0 && gapOf(c) < Math.min(9, ...s.caps.filter(x => live(x) && x.mine !== c.mine).map(gapOf))})), left: [...s.left] as [number, number],

@@ -16,6 +16,7 @@ import {TRACKS} from '@/lib/life/hood/story/tracks'
 import {ACT_WINDOW, actRepeats, nodeActs, storyOrder} from '@/lib/life/hood/story/story-order'
 import {ARC_GAMES, HAND_ACTS, IN_FULL_AT, WHO_WAS_THERE, wayAct, wayActBase} from '@/lib/life/hood/story/way-acts'
 import {SPREAD} from '@/lib/life/hood/story/way-acts-spread'
+import {GIVEN_BY} from '@/lib/life/hood/story/givers-map'
 import {actAfterSay} from '@/lib/life/hood/story/script'
 import {STORY_WORDS} from '@/lib/life/hood/story/words'
 import {isCore} from '@/lib/life/hood/story/order'
@@ -133,5 +134,12 @@ describe('the spread of the mini-games', () => {
         expect(t, `${k} ${lang}`).not.toMatch(NUM)
       }
     }
+  })
+
+  it('a game is what the way says he does: a ring is a phone, a father in his car is no ball game', () => {
+    const at = (m: string, a: string) => wayAct(MISSIONS.find(x => x.id === m)!, a)?.act
+    for (const [m, a] of [['sunday-call', 'ring'], ['return-empty-corner', 'the-call'], ['liaison-verify', 'by-phone']]) expect(at(m!, a!), `${m}/${a}`).toBe('phone-call')
+    for (const a of ['sit', 'quiet', 'own-it']) expect(['penalty-wall', 'tile-flick', 'first-touch', 'street-football'], a).not.toContain(at('ul07-dads-car', a))
+    for (const id of ['old-photo', 'cel-folding-chair', 'ul07-dads-car', 'display-lift-home', 'the-shutters']) expect(GIVEN_BY[id], `${id}: only its own body can say it`).toBeUndefined()
   })
 })

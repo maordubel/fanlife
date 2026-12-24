@@ -1,5 +1,81 @@
 # LIFE — THE MASTER SCRIPT · Panathinaikos · part 2
 
+#### The morning after · a European night · age 22 · morning
+
+> **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
+> *The morning after. The back page is pegged up on the kiosk: “Panathinaikos 3–1 Juventus”.*
+> **Vangelis:** What a night. Nobody on this street slept.
+
+- **Buy the paper and keep the back page** (needs 1 coins)
+  - You fold it so the score is on the outside.
+  - if he cannot: **Read it over somebody’s shoulder** — You read it twice over a stranger’s shoulder. He lets you. (You read the paper over a stranger’s shoulder.)
+  - what stays: “The back page is yours: “Panathinaikos 3–1 Juventus”.” · -1 coins · keeps “The back page: “Panathinaikos 3–1 Juventus”” in the Box
+
+- **Sing last night’s song down the street**
+  - The street joins in by the second line.
+  - what stays: “You sang it down the street. The street sang back.” · reputation +1
+
+- **Tell them where you were**
+  - You tell it from home: the street knew before you did.
+  - what stays: “You told it as it was.” · Vangelis +1 (bond)
+
+#### Where were you that night? · age 32 · memory
+
+> **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
+> *Years later, somebody brings it up, the way people do: 8 November 2000, “Panathinaikos 3–1 Juventus”.*
+> **Kostas:** Where were you that night?
+
+- **Tell it as it was**
+  - **Marios:** Inside. I was inside. I can still tell you where I stood.
+  - what stays: “You told it as it was.” · reputation +1
+
+- **Name everyone who was with you** — mini-game: `who-was-there`
+  - Nobody, you came alone. Then everybody around you.
+  - after the game: clean “Every name, in order. Nobody left out.” · scrappy “You missed one. You remember him on the way home.” · missed “The names blur. The night doesn’t.”
+  - what stays: “You named everybody who was with you that night.” · nothing material
+
+- **“Around.” Leave it at that**
+  - Some nights you keep for yourself.
+  - what stays: “You kept that night to yourself.” · nothing material
+
+### 24 October 2001 · europe · Panathinaikos 2–0 Schalke
+
+- **Source:** UEFA match centre — official match record 68183 (UEFA, https://match.uefa.com/v5/matches?matchId=68183)
+- **YouTube:** no recorded link.
+
+#### The build-up · a European night · age 23 · night
+
+> **HOOK (countdown):** *Seven days to go. Six. Five. Four. Three…*
+> *All week the street talks about one thing: a European night against Schalke.*
+> **Kostas:** The crew meets at six. Flags, drums, the lot. You in?
+> *24 October 2001. The kind of night people talk about for years.*
+
+- **Pay in and hold up your square of the mosaic** — mini-game: `tifo-mosaic` (needs 3 coins)
+  - Your door. Then the corner, scarves already out. Then the kiosk, the paper under your arm. Then the gate, the steps, the stand.
+  - A coloured card on every seat. Yours is a corner.
+  - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
+  - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
+  - what stays: “In for a European night with the crew.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-68183 · the life remembers `gn-day:panathinaikos-uefa-ev-68183` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-68183` = 23 · the life remembers `gn-with:panathinaikos-uefa-ev-68183` = crew · the life remembers `gn-in:panathinaikos-uefa-ev-68183` = tifo-mosaic · -3 coins · Kostas +1 (bond) · keeps “Your ticket stub: Panathinaikos 2–0 Schalke” in the Box
+
+- **Run for the last bus with the crew** — mini-game: `last-bus` (needs 1 coins)
+  - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
+  - The last bus, standing room only, scarves out of every window.
+  - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
+  - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-68183 · the life remembers `gn-day:panathinaikos-uefa-ev-68183` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-68183` = 23 · the life remembers `gn-with:panathinaikos-uefa-ev-68183` = crew · -1 coins · Kostas +1 (bond)
+
+- **Stay in with the radio** — mini-game: `radio-dial`
+  - Your kitchen. The radio, the dial, the door left open to the street.
+  - The dial between two stations until the voice comes clear.
+  - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
+  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-68183 · the life remembers `gn-day:panathinaikos-uefa-ev-68183` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-68183` = 23 · the life remembers `gn-with:panathinaikos-uefa-ev-68183` = crew
+
+- **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
+  - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
+  - A hundred others without tickets, reading the game off the roar.
+  - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
+  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-68183 · the life remembers `gn-day:panathinaikos-uefa-ev-68183` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-68183` = 23 · the life remembers `gn-with:panathinaikos-uefa-ev-68183` = crew
+
 #### The morning after · a European night · age 23 · morning
 
 > **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
@@ -3715,7 +3791,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 
 - **Branch 3** — when: always
   > *A bucket from the balcony, an old sponge, and water that runs out halfway through the second one.*
-  - **Job: wash two cars. Bucket, sponge, cash. — up to 1 coin · about 60 min** `do` · mini-game “The old shirt”
+  - **Job: wash two cars. Bucket, sponge, cash. — up to 1 coin · about 60 min** `do` · mini-game “Arms full”
   - **Not now.** `later`
 
 #### `gutter-coin` · age 6–9 (1984)
@@ -6797,7 +6873,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 
 - **Branch 3** — when: always
   > *A bucket from the balcony, an old sponge, and water that runs out halfway through the second one.*
-  - **Job: wash two cars. Bucket, sponge, cash. — up to 1 coin · about 60 min** `do` · mini-game “The old shirt”
+  - **Job: wash two cars. Bucket, sponge, cash. — up to 1 coin · about 60 min** `do` · mini-game “Arms full”
   - **Not now.** `later`
 
 #### Vangelis from the kiosk · `kiosk-man-1990` · age 12–13 (1990)
@@ -7462,7 +7538,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 
 - **Branch 3** — when: always
   > *A bucket from the balcony, an old sponge, and water that runs out halfway through the second one.*
-  - **Job: wash two cars. Bucket, sponge, cash. — up to 1 coin · about 60 min** `do` · mini-game “The old shirt”
+  - **Job: wash two cars. Bucket, sponge, cash. — up to 1 coin · about 60 min** `do` · mini-game “Arms full”
   - **Not now.** `later`
 
 #### `hall-rail` · age 13–14 (1991)
@@ -8759,7 +8835,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 
 - **Branch 3** — when: always
   > *A bucket from the balcony, an old sponge, and water that runs out halfway through the second one.*
-  - **Job: wash two cars. Bucket, sponge, cash. — up to 1 coin · about 60 min** `do` · mini-game “The old shirt”
+  - **Job: wash two cars. Bucket, sponge, cash. — up to 1 coin · about 60 min** `do` · mini-game “Arms full”
   - **Not now.** `later`
 
 #### The Car Park Under the Building · `gig-wash-cars-1993-galil` · age 15–16 (1993)
@@ -8776,7 +8852,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 
 - **Branch 3** — when: always
   > *A bucket from the balcony, an old sponge, and water that runs out halfway through the second one.*
-  - **Job: wash two cars. Bucket, sponge, cash. — up to 1 coin · about 60 min** `do` · mini-game “The old shirt”
+  - **Job: wash two cars. Bucket, sponge, cash. — up to 1 coin · about 60 min** `do` · mini-game “Arms full”
   - **Not now.** `later`
 
 #### Dad · `kobi-1993` · age 15–16 (1993)
@@ -9165,7 +9241,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 
 - **Branch 3** — when: always
   > *A bucket from the balcony, an old sponge, and water that runs out halfway through the second one.*
-  - **Job: wash two cars. Bucket, sponge, cash. — up to 1 coin · about 60 min** `do` · mini-game “The old shirt”
+  - **Job: wash two cars. Bucket, sponge, cash. — up to 1 coin · about 60 min** `do` · mini-game “Arms full”
   - **Not now.** `later`
 
 #### Dad · `kobi-sinai-1994` · age 17–18 (1995)
@@ -9820,7 +9896,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 
 - **Branch 3** — when: always
   > *A bucket from the balcony, an old sponge, and water that runs out halfway through the second one.*
-  - **Job: wash two cars. Bucket, sponge, cash. — up to 1 coin · about 60 min** `do` · mini-game “The old shirt”
+  - **Job: wash two cars. Bucket, sponge, cash. — up to 1 coin · about 60 min** `do` · mini-game “Arms full”
   - **Not now.** `later`
 
 #### `pack-socks` · age 18–19 (1996)
@@ -10359,7 +10435,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 
 - **Branch 3** — when: always
   > *A bucket from the balcony, an old sponge, and water that runs out halfway through the second one.*
-  - **Job: wash two cars. Bucket, sponge, cash. — up to 1 coin · about 60 min** `do` · mini-game “The old shirt”
+  - **Job: wash two cars. Bucket, sponge, cash. — up to 1 coin · about 60 min** `do` · mini-game “Arms full”
   - **Not now.** `later`
 
 #### `route-proof-business` · age 19–23 (1997)
@@ -10662,7 +10738,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 
 - **Branch 3** — when: always
   > *A bucket from the balcony, an old sponge, and water that runs out halfway through the second one.*
-  - **Job: wash two cars. Bucket, sponge, cash. — up to 1 coin · about 60 min** `do` · mini-game “The old shirt”
+  - **Job: wash two cars. Bucket, sponge, cash. — up to 1 coin · about 60 min** `do` · mini-game “Arms full”
   - **Not now.** `later`
 
 #### Dad · `kobi-laces` · age 20–21 (1998)
@@ -11425,7 +11501,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 
 - **Branch 3** — when: always
   > *A bucket from the balcony, an old sponge, and water that runs out halfway through the second one.*
-  - **Job: wash two cars. Bucket, sponge, cash. — up to 1 coin · about 60 min** `do` · mini-game “The old shirt”
+  - **Job: wash two cars. Bucket, sponge, cash. — up to 1 coin · about 60 min** `do` · mini-game “Arms full”
   - **Not now.** `later`
 
 #### The Car Park Under the Building · `gig-wash-cars-1999-cup` · age 21–22 (1999)
@@ -11442,7 +11518,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 
 - **Branch 3** — when: always
   > *A bucket from the balcony, an old sponge, and water that runs out halfway through the second one.*
-  - **Job: wash two cars. Bucket, sponge, cash. — up to 1 coin · about 60 min** `do` · mini-game “The old shirt”
+  - **Job: wash two cars. Bucket, sponge, cash. — up to 1 coin · about 60 min** `do` · mini-game “Arms full”
   - **Not now.** `later`
 
 #### Kostas · `ofir-cup99` · age 21–22 (1999)
@@ -12251,7 +12327,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 
 - **Branch 3** — when: always
   > *A bucket from the balcony, an old sponge, and water that runs out halfway through the second one.*
-  - **Job: wash two cars. Bucket, sponge, cash. — up to 2 coins · about 60 min** `do` · mini-game “The old shirt”
+  - **Job: wash two cars. Bucket, sponge, cash. — up to 2 coins · about 60 min** `do` · mini-game “Arms full”
   - **Not now.** `later`
 
 #### The Car Park Under the Building · `gig-wash-cars-2000-title` · age 22–23 (2000)
@@ -12268,7 +12344,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 
 - **Branch 3** — when: always
   > *A bucket from the balcony, an old sponge, and water that runs out halfway through the second one.*
-  - **Job: wash two cars. Bucket, sponge, cash. — up to 2 coins · about 60 min** `do` · mini-game “The old shirt”
+  - **Job: wash two cars. Bucket, sponge, cash. — up to 2 coins · about 60 min** `do` · mini-game “Arms full”
   - **Not now.** `later`
 
 #### `hallnew-balls` · age 22–26 (2000)
@@ -15464,26 +15540,6 @@ Every remaining English line the story prints on this club, by family, with its 
 ### `story.act`
 
 - `story.act.again`: “Again”
-- `story.act.alley-run.cut.1`: “Not the main road”
-- `story.act.alley-run.cut.2`: “They go when you say”
-- `story.act.alley-run.cut.2.friend`: “He has no ticket”
-- `story.act.alley-run.cut.2.pyro`: “Don’t drop it”
-- `story.act.alley-run.detail`: “Close to him is a quiet step, far away is a run they can hear. Lift and he crouches. Tap the ground to throw a stone. In the dark, tap your friends to bring one over.”
-- `story.act.alley-run.how`: “Go dark to dark. Then call them over, one by one.”
-- `story.act.alley-run.story.all`: “All of it got there. In the morning it will be over your heads.”
-- `story.act.alley-run.story.friend-all`: “He’s in. He’ll tell it for years, and it gets longer every time.”
-- `story.act.alley-run.story.friend-none`: “He heard it from outside the wall. You sang louder for him.”
-- `story.act.alley-run.story.friend-some`: “He got in, after a long talk with a steward.”
-- `story.act.alley-run.story.none`: “You went home with empty hands. Nobody says it was you.”
-- `story.act.alley-run.story.pyro-all`: “Every box is where it should be. Nobody knows but you.”
-- `story.act.alley-run.story.pyro-none`: “You left the boxes and ran. Tomorrow you’ll sing instead.”
-- `story.act.alley-run.story.pyro-some`: “One box is still behind a bin. The other one is enough.”
-- `story.act.alley-run.story.some`: “Some of it stayed in the alley. The rest is enough to start.”
-- `story.act.alley-run.title`: “The back way”
-- `story.act.alley-run.title.friend`: “One without a ticket”
-- `story.act.alley-run.title.pyro`: “What’s in the boxes”
-- `story.act.alley-run.touch`: “Hold: he follows your finger.”
-- `story.act.alley-run.verb`: “Sneak”
 - `story.act.ball-back.cut.1`: “The smallest one here”
 - `story.act.ball-back.cut.2`: “And the ball is with him”
 - `story.act.ball-back.detail`: “Pull back and the way the ball will fly is drawn. One of ours shakes them off for two seconds and lifts an arm: put it in those hands. Quick, before the ring closes.”
@@ -15603,6 +15659,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.cue.hand-up`: “Lift them up!”
 - `story.act.cue.hunt-knot`: “Hold the lens over the knot”
 - `story.act.cue.hunt-pick`: “Tap the matching shirt”
+- `story.act.cue.hunt-slip`: “Tap the slip with the same mark”
 - `story.act.cue.kick-beaten`: “He got you. Your ball”
 - `story.act.cue.kick-build`: “Build power…”
 - `story.act.cue.kick-dive`: “His shot! Swipe where he looks”
@@ -15613,6 +15670,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.cue.kick-saved`: “Saved! One more ball for you”
 - `story.act.cue.kick-stay`: “Stay”
 - `story.act.cue.kick-watch`: “Watch the ball”
+- `story.act.cue.kit-match`: “Same mark, same tray”
 - `story.act.cue.kit-pile`: “Tap the destination pile”
 - `story.act.cue.kit-shirts`: “Inspect the shirts · pick one”
 - `story.act.cue.kit-wages`: “Pick a payment, then a pile”
@@ -15693,6 +15751,13 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.cue.roll-low`: “Running low: pass a bucket”
 - `story.act.cue.roll-pull`: “Pull him along the cloth”
 - `story.act.cue.roll-wet`: “Go round what still shines”
+- `story.act.cue.roof-follow`: “It moves. Go with it”
+- `story.act.cue.roof-gust`: “Wind! Do not touch”
+- `story.act.cue.roof-hand`: “One side, then the other”
+- `story.act.cue.roof-hold`: “Hold to run, slide to steer”
+- `story.act.cue.roof-now`: “Now! Let go”
+- `story.act.cue.roof-thumb`: “Thumb on the light”
+- `story.act.cue.roof-toll`: “Answer him, or jump past”
 - `story.act.cue.rope-now`: “Pull! ↓”
 - `story.act.cue.rope-ring`: “Wait for the crew”
 - `story.act.cue.run`: “Hold to sprint · let go to breathe”
@@ -16048,15 +16113,30 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.call.rally.his-square`: “His square”
 - `story.act3d.call.rally.late`: “Too late”
 - `story.act3d.call.rally.lost`: “His wall”
-- `story.act3d.call.rally.past`: “It went past”
+- `story.act3d.call.rally.past`: “He didn’t reach it”
 - `story.act3d.call.rally.square`: “The square!”
-- `story.act3d.call.rally.wide`: “Out of reach!”
+- `story.act3d.call.rally.wide`: “Missed the wall”
 - `story.act3d.call.rally.won`: “Yours”
 - `story.act3d.call.ranred`: “That was red”
 - `story.act3d.call.ride.cut`: “The story stopped”
 - `story.act3d.call.ride.green`: “Green. Softly”
 - `story.act3d.call.ride.late`: “They started without you”
 - `story.act3d.call.right`: “That way!”
+- `story.act3d.call.roof.arm`: “The arm!”
+- `story.act3d.call.roof.blocked`: “Not so fast”
+- `story.act3d.call.roof.hang`: “The pipe!”
+- `story.act3d.call.roof.held`: “They heard it”
+- `story.act3d.call.roof.just`: “Just!”
+- `story.act3d.call.roof.left`: “Down the stairs!”
+- `story.act3d.call.roof.lost`: “Only a hiss”
+- `story.act3d.call.roof.owe`: “In the notebook”
+- `story.act3d.call.roof.oy`: “Oyyy!”
+- `story.act3d.call.roof.past`: “Past him!”
+- `story.act3d.call.roof.roar`: “The building jumps!”
+- `story.act3d.call.roof.shared`: “Between the two of you”
+- `story.act3d.call.roof.slip`: “Slipped!”
+- `story.act3d.call.roof.what`: “What? What happened?”
+- `story.act3d.call.roof.word`: “He moves”
 - `story.act3d.call.rough`: “Gently”
 - `story.act3d.call.running`: “Here he comes, running”
 - `story.act3d.call.saved`: “Saved”
@@ -16203,6 +16283,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.do.penalty-wall`: “One touch each, off the wall”
 - `story.act3d.do.press-night`: “Fill a bag with paper snow”
 - `story.act3d.do.raid-slip`: “Get past the torch”
+- `story.act3d.do.roof-run`: “Bring the voice back”
 - `story.act3d.do.shelter-shift`: “Let the dog choose you”
 - `story.act3d.do.shirt-rescue`: “Carry the crates without dropping one”
 - `story.act3d.do.stall-shift`: “Sell the board before kick-off”
@@ -16283,6 +16364,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.how.press`: “Straight in, then circles”
 - `story.act3d.how.rally`: “One touch: flick when it’s at your foot”
 - `story.act3d.how.ride`: “Your thumb is your foot”
+- `story.act3d.how.roof`: “Hold to run. Let go at the edge to jump”
 - `story.act3d.how.rope`: “Pull down when the crew pulls”
 - `story.act3d.how.run`: “Hold to sprint. Swipe to dodge, up to hop”
 - `story.act3d.how.sneak.friend`: “One friend. No ticket”
@@ -16437,6 +16519,36 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.ride.tale.4.b`: “And here, a year later, we started again.”
 - `story.act3d.ride.tale.5.a`: “I was never afraid of losing.”
 - `story.act3d.ride.tale.5.b`: “Only of going home without you.”
+- `story.act3d.roof.ctl.leave`: “Let go. Run down to hear”
+- `story.act3d.roof.ctl.owe`: “Put it on my name”
+- `story.act3d.roof.ctl.run`: “Run”
+- `story.act3d.roof.ctl.swap`: “Give him the cable”
+- `story.act3d.roof.ctl.word`: “They’re all waiting down there”
+- `story.act3d.roof.goal.climb`: “Hand over hand. Do not look down”
+- `story.act3d.roof.goal.dark`: “Dark. Run by what you saw”
+- `story.act3d.roof.goal.done`: “That is the whistle”
+- `story.act3d.roof.goal.drop`: “The arm dropped. Again”
+- `story.act3d.roof.goal.edge`: “The edge! Let go to jump”
+- `story.act3d.roof.goal.gust`: “Wind. Hang on, do not move”
+- `story.act3d.roof.goal.hang`: “Hold on. Just hold on”
+- `story.act3d.roof.goal.his`: “He has it. Shake your arm out”
+- `story.act3d.roof.goal.hold`: “They can hear it. You cannot. Stay on it”
+- `story.act3d.roof.goal.run`: “The aerial is two roofs away. Hold to run”
+- `story.act3d.roof.goal.shake`: “Your arm is going. He puts his hand out”
+- `story.act3d.roof.goal.take`: “You are the aerial. Thumb on the light”
+- `story.act3d.roof.goal.toll`: “He takes a coin a flat. Owe, talk, or jump past him”
+- `story.act3d.roof.hint`: “Two buildings. One radio. You.”
+- `story.act3d.roof.say.give`: “Give it a minute. You’re shaking.”
+- `story.act3d.roof.say.hang`: “Don’t move. Don’t. Give me the hand.”
+- `story.act3d.roof.say.hole`: “There is a way in, over there. Remember it.”
+- `story.act3d.roof.say.mine`: “I’ve got it. If you tell anyone, you’re dead.”
+- `story.act3d.roof.say.neighbour`: “From below: “A bit left! No! The other left!””
+- `story.act3d.roof.say.owe`: “Fine. I’ll write it down.” He really does.”
+- `story.act3d.roof.say.past`: “Are you crazy?! Come here!”
+- `story.act3d.roof.say.pulled`: “That goes in the notebook too.”
+- `story.act3d.roof.say.toll`: “A coin from every flat. My roof tonight.”
+- `story.act3d.roof.say.word`: “...Nobody’s waiting for me. Go.”
+- `story.act3d.roof.say.yours`: “Yours. My arm’s fine. It’s just yours.”
 - `story.act3d.rope.ctl.pull`: “Pull”
 - `story.act3d.rope.goal.crooked`: “Crooked — pull on time to level it”
 - `story.act3d.rope.goal.pull`: “Heave on the call”
@@ -16479,6 +16591,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.score.press`: “sheets”
 - `story.act3d.score.rally`: “points”
 - `story.act3d.score.ride`: “stories”
+- `story.act3d.score.roof`: “heard”
 - `story.act3d.score.rope`: “in time”
 - `story.act3d.score.run`: “metres”
 - `story.act3d.score.sneak`: “through”
@@ -16557,6 +16670,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.stat.rally`: “[n]–[of] · longest rally [long]”
 - `story.act3d.stat.ride`: “[n] of [of] stories, told to the end”
 - `story.act3d.stat.ride.station`: “[n] of [of] stories, and one stop he asked for”
+- `story.act3d.stat.roof`: “The building heard [n]% of it”
 - `story.act3d.stat.rope`: “[n] pulls on the call · [off] off it”
 - `story.act3d.stat.run.both`: “Both of you on, [n] s to spare”
 - `story.act3d.stat.run.made`: “On with [n] s to spare”
@@ -16618,6 +16732,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.tap.press`: “Work the press”
 - `story.act3d.tap.rally`: “Hit it for me”
 - `story.act3d.tap.ride`: “Soft foot”
+- `story.act3d.tap.roof`: “Go”
 - `story.act3d.tap.rope`: “Pull”
 - `story.act3d.tap.run`: “Run for me”
 - `story.act3d.tap.sneak`: “Follow your mate”
@@ -17397,6 +17512,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.mem.act.fare.missed`: “The doors shut in your face. He opened them again, and let you know about it.”
 - `story.mem.act.fare.on-time`: “Exact fare, counted in your palm. The driver nodded.”
 - `story.mem.act.gap`: “The gap on the sill was a number, and you knew it.”
+- `story.mem.act.night-call`: “You had the number right on the first ring, with frozen fingers. That night taught you who picks up.”
 - `story.mem.act.no-gap`: “The coins covered the card exactly. You counted twice to be sure.”
 - `story.mem.act.packet.careful`: “Opened along the seam. The packet is in the album too.”
 - `story.mem.act.packet.torn`: “Torn open in one go. Half the wrapper is still in your pocket.”
@@ -17410,7 +17526,6 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.mem.act.street.close`: “Next goal wins, he said. It went on until it was dark.”
 - `story.mem.act.street.lost`: “He kept all five out. He still brings it up.”
 - `story.mem.act.street.won`: “Your mate tells it at school: three past him, and the bin moved.”
-- `story.mem.act.timetable.read`: “You read the board right first time. That bench taught you timetables.”
 - `story.mem.act.touch.assist`: “Your pass found his run. He told everyone it was his idea.”
 - `story.mem.act.touch.recovered`: “You lost it, then chased it back. That counted for more.”
 - `story.mem.act.touch.score`: “Between the jackets. The good jacket, too.”

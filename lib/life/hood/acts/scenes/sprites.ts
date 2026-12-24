@@ -2,7 +2,7 @@
  * LIFE · the hood — THE CUT-OUTS of the close-up games: the street's own bodies and the small things a hand holds,
  * photographed in Blender (`scripts/life/blender/hands`) on one sheet, with a second sheet that says what on them belongs
  * to a club. A shirt, a scarf or a cap takes its colour here, once, and is kept: a crowd of thirty costs thirty plain
- * `drawImage` calls. Nothing waits: until the sheet is in, a sprite is simply not there.
+ * `drawImage` calls. Until a sheet is in, a sprite is simply not there; his clock waits for both (`warmSprites`, ActCard).
  */
 import ATLAS from './hands-atlas.json'
 import type {G} from './paint'
@@ -25,11 +25,13 @@ const sheets = new Map<string, HTMLImageElement>(), cut = new Map<string, HTMLCa
 function sheet(path: string): HTMLImageElement | null {
   if (typeof Image === 'undefined') return null
   let im = sheets.get(path)
-  if (!im) { im = new Image(); im.decoding = 'async'; im.src = path; sheets.set(path, im) }
+  if (!im) { im = new Image(); im.decoding = 'async'; im.src = path; sheets.set(path, im)
+    // one that did not come is asked for again after a breath, never on every frame
+    im.onerror = () => { setTimeout(() => sheets.delete(path), 1500) } }
   return im.complete && im.naturalWidth ? im : null
 }
-/** start both sheets on their way (the card asks while its intro is up) */
-export const warmSprites = (): void => { sheet('/life/games/hands.webp'); sheet('/life/games/hands-club.webp') }
+/** start both sheets on their way (the card asks while its intro is up); true once the people and the hands can be drawn */
+export const warmSprites = (): boolean => { const all = sheet('/life/games/hands.webp'), club = sheet('/life/games/hands-club.webp'); return !!all && !!club }
 
 function cutOut(id: string, o: SpriteOpt): HTMLCanvasElement | null {
   const key = `${id}|${o.dark ?? ''}|${o.tint ?? ''}|${o.melt ? 1 : 0}`, had = cut.get(key)

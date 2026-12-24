@@ -31,6 +31,9 @@ import type {ActId} from '@/lib/life/hood/story/script/types'
 import {HANDS_WORDS} from '@/lib/life/hood/story/script/words-hands'
 import css from './hood.module.css'
 
+/** seconds a flat game waits for its people before it starts without them */
+const SHEETS_S = 8
+
 type W = (k: string, extra?: Record<string, string>) => string
 /** how many more goes an act offers after a scrappy or missed end */
 export const ACT_AGAIN = 2
@@ -60,6 +63,8 @@ export function ActCard({w: say, act, seed, mode, v, level = 0, reduced = false,
   const phase = useRef(flow.phase); phase.current = flow.phase
   const endAt = useRef<number | null>(null), said = useRef({line: '', at: 0})
   const feel = (evs: ActCue[], src: 'touch' | 'step', at: Pt | null = null) => { if (evs.length) { idle.current = 0; setHint(false); actSound(evs); juiceCues(juice.current, evs, src, at) } }
+  /** the people are still on their way (a weak signal): his clock has not started. Never longer than SHEETS_S */
+  const empty = useRef(1e-3)
   const finish = useRef<() => void>(() => {})
   finish.current = () => {
     const s = st.current, r = actResult(s), st2 = statOf(s)
@@ -104,9 +109,9 @@ export function ActCard({w: say, act, seed, mode, v, level = 0, reduced = false,
       }
       if (ph === 'intro') {
         // the demo: the real act, fed the ghost's strokes; it starts again every loop
+        if (demo.current.t + dt >= DEMO.loopS) demo.current = freshDemo(act, mode, v)
         const d = demo.current, t0 = d.t; d.t += dt
-        if (d.t >= DEMO.loopS) { demo.current = freshDemo(act, mode, v) }
-        else {
+        {
           if (d.strokes) for (const i of demoInputs(d.strokes, t0, d.t)) actInput(d.s, i)
           else if (Math.floor(d.t / 0.7) !== Math.floor(t0 / 0.7)) actTap(d.s)
           actStep(d.s, dt)
@@ -133,7 +138,9 @@ export function ActCard({w: say, act, seed, mode, v, level = 0, reduced = false,
         }
       } else {
         const s = st.current, j = juice.current, wasDone = actDone(s)
-        if (ph === 'play') {
+        if (ph === 'play' && empty.current && empty.current < SHEETS_S && !warmSprites()) empty.current += dt
+        else if (ph === 'play') {
+          empty.current = 0
           const {frozen, tick} = juiceStep(j, dt, actLeft(s), wasDone)
           // the hit-stop: on the key moment the act's own clock stands still for a heartbeat
           if (!frozen) feel(actStep(s, dt), 'step')
@@ -184,15 +191,16 @@ export function ActCard({w: say, act, seed, mode, v, level = 0, reduced = false,
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  const at = (e: React.PointerEvent): Pt => { const r = cv.current!.getBoundingClientRect(); return {x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height} }
-  const live = () => !flow.paused && flow.phase === 'play' && !actDone(st.current)
+  /** a finger on the PICTURE, 0..1 of it: the canvas is the whole phone, the act only knows the picture that sits in it */
+  const at = (e: React.PointerEvent): Pt => { const r = pic.current!.getBoundingClientRect(); return {x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height} }
+  const live = () => !flow.paused && flow.phase === 'play' && !empty.current && !actDone(st.current)
   /** one more go: the same act on the next seed of this life (never the same table twice), the juice fresh, straight into the count */
   const again = () => { grip.current={}; said.current = {line: '', at: 0}; st.current = fresh(seed + goes + 1); juice.current = newJuice(); idle.current = 0; endAt.current = null; setHint(false); setOutcome(null); setGoes(goes + 1); flow.retry() }
   // the act's own controls on a keyboard (arrows turn the dial, Space holds the aerial or the power)
   useEffect(() => {
     const ctl = controlsOf(act); if (!ctl.length) return
     const find = (k: string) => ctl.find(c => c.keys.includes(k) || c.keys.includes(k.toLowerCase()))
-    const down = (e: KeyboardEvent) => { const c = find(e.key); if (!c || flow.paused || flow.phase !== 'play' || actDone(st.current)) return; e.preventDefault(); if (c.hold && e.repeat) return; feel(actControl(st.current, c.id, true), 'touch', null) }
+    const down = (e: KeyboardEvent) => { const c = find(e.key); if (!c || flow.paused || flow.phase !== 'play' || empty.current || actDone(st.current)) return; e.preventDefault(); if (c.hold && e.repeat) return; feel(actControl(st.current, c.id, true), 'touch', null) }
     const up = (e: KeyboardEvent) => { const c = find(e.key); if (!c?.hold) return; e.preventDefault(); feel(actControl(st.current, c.id, false), 'touch', null) }
     window.addEventListener('keydown', down); window.addEventListener('keyup', up)
     return () => { window.removeEventListener('keydown', down); window.removeEventListener('keyup', up) }
@@ -206,7 +214,7 @@ export function ActCard({w: say, act, seed, mode, v, level = 0, reduced = false,
     feel(handleTouch(st.current,grip.current,k,p,e.timeStamp,e.pointerId),'touch',p)
   }
   const playfield = (
-    <div className={glass.board} style={{'--aspect': px.w / px.h} as CSSProperties}>
+    <div className={glass.board}>
       <canvas ref={cv} className={glass.far} aria-hidden="true" />
       <div ref={pic} className={glass.near} role="img" aria-label={w(`story.act.${act}.scene`)} data-life="act-canvas"
         onPointerDown={e=>pointer('down',e)}
@@ -219,7 +227,7 @@ export function ActCard({w: say, act, seed, mode, v, level = 0, reduced = false,
   // a line is up while it is new; then the picture is his
   if (said.current.line !== cue.line) said.current = {line: cue.line, at: s.t}
   return (
-    <div ref={box} className={css.lgAct} data-tier={tier ?? undefined}>
+    <div ref={box} className={css.lgAct} data-tier={tier ?? undefined} style={{'--aspect': px.w / px.h} as CSSProperties}>
       <GlassShell w={w} act={act} stage={stage} flow={flow} cue={hintText ? {...cue, line: hintText} : cue} teach={!!hintText || !!cue.hot || s.t - said.current.at < 3.2} gesture onCommand={n=>{if(live())feel(command(s,n),'touch')}} hud={hudOf(s)} streak={juice.current.streak} outcome={outcome} canRetry={canAgain} reduced={reduced}
         playfield={playfield} tapLabel={w(`story.act.${act}.tap`)} hint={hint ? w(words.hint) : null}
         controls={controlsOf(act).map(c => ({id: c.id, label: w(c.label), hold: c.hold, thumb: c.hold, value: controlValue(st.current, c.id)}))}

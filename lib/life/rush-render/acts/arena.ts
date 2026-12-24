@@ -496,7 +496,7 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
         case 'chant': drawChant(f.scene, f); break
         case 'spray': drawSpray(f.scene); break
         case 'frisk': drawFrisk(f.scene, f); break
-        default: drawWall(null); if (isMatchday(f.scene.k)) matchday.draw(f); else if (isHands(f.scene.k)) handsOf.draw(f); else if (isClose(f.scene.k)) closeTo.draw(f); else if (isLast(f.scene.k)) lastOf.draw(f); else if (isYard(f.scene.k)) yardOf.draw(f); else if (isRoof(f.scene.k)) storm.draw(f); else ultras.draw(f)
+        default: drawWall(isYard(f.scene.k) ? yardOf.plain(f.scene.k) : null); if (isMatchday(f.scene.k)) matchday.draw(f); else if (isHands(f.scene.k)) handsOf.draw(f); else if (isClose(f.scene.k)) closeTo.draw(f); else if (isLast(f.scene.k)) lastOf.draw(f); else if (isYard(f.scene.k)) yardOf.draw(f); else if (isRoof(f.scene.k)) storm.draw(f); else ultras.draw(f)
       }
       drawFx(f)
     },
