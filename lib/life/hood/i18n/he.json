@@ -509,6 +509,8 @@
 "hood.album.where.swap": "החלפה אחת בקיר של בית הספר, באור יום",
 "hood.album.where.swap.done": "בקיר ההחלפות אין חדש עד השבוע הבא",
 "hood.album.whole": "כל שחקן מאותה עונה. הדף מלא.",
+"hood.album.also": "הוא אצלך גם ב-THE ALBUM",
+"hood.album.site": "עונה שהושלמה כאן שווה מעטפה אחת ב-THE ALBUM, אחת בשבוע.",
 "hood.archive.caption": "כיתוב",
 "hood.archive.count": "{i} מתוך {n}",
 "hood.archive.era": "תקופה",

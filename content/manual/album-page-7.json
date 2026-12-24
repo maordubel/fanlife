@@ -17,7 +17,7 @@
     ],
     "kit": "/club-kits/aek-athens/svg/cof-k-07.svg",
     "file": "/album/roster/aek-athens/pl_c0e407379c.webp",
-    "rev": "1911920003",
+    "rev": "37482ee182",
     "source": {
      "file": "Traianos Dellas Section: Anorthosis Famagusta FC No. 45 / UEFA Champions League 2008-2009 (Panini)",
      "via": "card",
@@ -36,7 +36,7 @@
     ],
     "kit": "/club-kits/aek-athens/svg/cof-k-51.svg",
     "file": "/album/roster/aek-athens/pl_208662a1fa.webp",
-    "rev": "743df8e81e",
+    "rev": "ac4ba15d2d",
     "source": {
      "file": "Harold Moukoudi Section: AEK Athens FC No. LE-HMO / FIFA 365: 2025-2026. Adrenalyn XL (Panini)",
      "via": "card",
@@ -55,7 +55,7 @@
     ],
     "kit": "/club-kits/aek-athens/svg/commons-k-aek2627h.svg",
     "file": "/album/roster/aek-athens/pl_67691f1b1d.webp",
-    "rev": "b858f6d4e6",
+    "rev": "89796b9fb3",
     "source": {
      "file": "Filipe Relvas Section: Portimonense No. 254 / Futebol 2023-2024 (Panini)",
      "via": "card",
@@ -74,7 +74,7 @@
     ],
     "kit": "/club-kits/aek-athens/svg/commons-k-aek2627h.svg",
     "file": "/album/roster/aek-athens/pl_fe5ad5cbfc.webp",
-    "rev": "c89af3f773",
+    "rev": "b0f2431d42",
     "source": {
      "file": "Răzvan Marin Section: Cagliari No. 49 / Calciatori 2025-2026. Adrenalyn XL (Panini)",
      "via": "card",
@@ -86,14 +86,14 @@
     "person_id": "pl_06411a9683",
     "record_id": "aek-athens:p-328df000222d1d",
     "name": "Nikos Kostenoglou",
-    "from": null,
-    "to": null,
+    "from": 1992,
+    "to": 2005,
     "pos": [
      "DF"
     ],
     "kit": "/club-kits/aek-athens/svg/aek-fka-92907.svg",
     "file": "/album/roster/aek-athens/pl_06411a9683.webp",
-    "rev": "e78acc6883",
+    "rev": "87305d6cd7",
     "source": {
      "file": "Nikos Kostenoglou Section: A.E.K. / UEFA Cup No. 187 / Euro Football 1998-1999 (Panini)",
      "via": "card",
@@ -112,7 +112,7 @@
     ],
     "kit": "/club-kits/aek-athens/svg/aek-fka-92907.svg",
     "file": "/album/roster/aek-athens/pl_7d8adfb013.webp",
-    "rev": "7477c7ed16",
+    "rev": "56065de39d",
     "source": {
      "file": "Panini Road to Russia 2018 #125 — Petros Mantalos, Greece",
      "via": "card",
@@ -169,7 +169,7 @@
     ],
     "kit": "/club-kits/al-ahly/svg/ah-fka-28958.svg",
     "file": "/album/roster/al-ahly/pl_a2f96fd969.webp",
-    "rev": "4922fd1f72",
+    "rev": "2a62ea71dd",
     "source": {
      "file": "Amr El Solia Section: Al Ahly FC No. 73 / FIFA Club World Cup 2025. Adrenalyn XL (Panini)",
      "via": "card",
@@ -207,7 +207,7 @@
     ],
     "kit": "/club-kits/al-ahly/svg/ah-fka-48509.svg",
     "file": "/album/roster/al-ahly/pl_4307e2f9fd.webp",
-    "rev": "94163a0b3b",
+    "rev": "d406b2f44a",
     "source": {
      "file": "Ali Maâloul Section: Al Ahly No. 383 / FIFA 365: 2024-2025. Adrenalyn XL (Panini)",
      "via": "card",
@@ -335,12 +335,14 @@
     "person_id": "pl_b601f3a105",
     "record_id": "celtic:p-4972b535d25054",
     "name": "Roy Aitken",
-    "from": null,
-    "to": null,
-    "pos": [],
+    "from": 1976,
+    "to": 1990,
+    "pos": [
+     "DF"
+    ],
     "kit": "/club-kits/celtic/svg/k-3bb87b8a.svg",
     "file": "/album/roster/celtic/pl_b601f3a105.webp",
-    "rev": "8646688d1c",
+    "rev": "a9688ff73a",
     "source": {
      "file": "Roy Aitken Section: Celtic No. 340 / UK Football 1989-1990 (Panini)",
      "via": "card",
@@ -361,7 +363,7 @@
     ],
     "kit": "/club-kits/hapoel-petah-tikva/svg/fka-k-24587.svg",
     "file": "/album/roster/hapoel-petah-tikva/pl_74d88e1f5a.webp",
-    "rev": "79e2f2e88b",
+    "rev": "e5af7ad37f",
     "source": {
      "file": "Gabor Marton Section: Cannes No. 67 / FOOT 1993-1994 (Panini)",
      "via": "card",
@@ -380,7 +382,7 @@
     ],
     "kit": "/club-kits/hapoel-petah-tikva/svg/fka-k-24577.svg",
     "file": "/album/roster/hapoel-petah-tikva/pl_6594efb0d6.webp",
-    "rev": "c3eb888b28",
+    "rev": "d61dfcbdac",
     "source": {
      "file": "Djakaridja Koné Section: Evian Thonon Gaillard No. 87 / FOOT 2014-2015 (Panini)",
      "via": "card",
@@ -437,7 +439,7 @@
     ],
     "kit": "/club-kits/hapoel-petah-tikva/svg/fka-k-170346.svg",
     "file": "/album/roster/hapoel-petah-tikva/pl_a37be03e63.webp",
-    "rev": "9e6351d087",
+    "rev": "6c61ba0bbb",
     "source": {
      "file": "Matan Peleg Section: owner's Football Manager 2024 face pack (FM id 42061335, Hapoel Petah Tikva)",
      "via": "card",
@@ -456,7 +458,7 @@
     ],
     "kit": "/club-kits/hapoel-petah-tikva/svg/fka-k-170346.svg",
     "file": "/album/roster/hapoel-petah-tikva/pl_5b60142e8e.webp",
-    "rev": "7913670322",
+    "rev": "f040c89c4b",
     "source": {
      "file": "Roy Nawi Section: owner's Football Manager 2024 face pack (FM id 2000065102, Maccabi Tel Aviv)",
      "via": "card",
@@ -613,7 +615,7 @@
     ],
     "kit": "/club-kits/maccabi-haifa/svg/mh-kit-2019-20-home.svg",
     "file": "/album/roster/maccabi-haifa/pl_f8c19fb057.webp",
-    "rev": "2304305e4b",
+    "rev": "ed9ea2e81b",
     "source": {
      "file": "Sun Menachem Section: owner's Football Manager 2024 face pack (FM id 42031256, Maccabi Haifa)",
      "via": "card",
@@ -780,13 +782,13 @@
     "record_id": "olympiacos:r26-tzolakis",
     "name": "Konstantinos Tzolakis",
     "from": 2018,
-    "to": null,
+    "to": 2026,
     "pos": [
      "GK"
     ],
     "kit": "/club-kits/olympiacos/svg/cof-k-46.svg",
     "file": "/album/roster/olympiacos/pl_121e04ed33.webp",
-    "rev": "c8e14d1c1b",
+    "rev": "8879f11c06",
     "source": {
      "file": "Konstantinos Tzolakis Section: Olympiacos FC No. 207 / FIFA 365 2026 (Panini)",
      "via": "card",
@@ -876,14 +878,14 @@
     "person_id": "pl_1089deadb2",
     "record_id": "panathinaikos:loukas-vyntra",
     "name": "Loukas Vyntra",
-    "from": null,
-    "to": null,
+    "from": 2004,
+    "to": 2013,
     "pos": [
      "DF"
     ],
     "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
     "file": "/album/roster/panathinaikos/pl_1089deadb2.webp",
-    "rev": "0f9696f373",
+    "rev": "98b1020bc6",
     "source": {
      "file": "Loukas Vyntra Section: Panathinaikos No. 233 / Superleague Ελλάδα 2012-2013 (Panini)",
      "via": "card",
@@ -895,14 +897,14 @@
     "person_id": "pl_36220f4ff9",
     "record_id": "panathinaikos:rene-henriksen",
     "name": "René Henriksen",
-    "from": null,
-    "to": null,
+    "from": 1999,
+    "to": 2005,
     "pos": [
      "DF"
     ],
     "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
     "file": "/album/roster/panathinaikos/pl_36220f4ff9.webp",
-    "rev": "23c8d22f83",
+    "rev": "332b6c2806",
     "source": {
      "file": "Rene Henriksen Section: Danmark No. 82 / FIFA World Cup Korea/Japan 2002 (Panini)",
      "via": "card",
@@ -914,14 +916,14 @@
     "person_id": "pl_018054bbb8",
     "record_id": "panathinaikos:takis-fyssas",
     "name": "Takis Fyssas",
-    "from": null,
-    "to": null,
+    "from": 1998,
+    "to": 2008,
     "pos": [
      "DF"
     ],
     "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
     "file": "/album/roster/panathinaikos/pl_018054bbb8.webp",
-    "rev": "b64cc9eb03",
+    "rev": "111bf43d4e",
     "source": {
      "file": "Takis Fyssas Section: Heart of Midlothian No. 187 / Scottish Premier League 2006-2007 (Panini)",
      "via": "card",
@@ -942,7 +944,7 @@
     ],
     "kit": "/club-kits/raja-casablanca/svg/rj-fka-392546.svg",
     "file": "/album/roster/raja-casablanca/pl_ed20e84ad4.webp",
-    "rev": "8b20604547",
+    "rev": "7d3c1b92dd",
     "source": {
      "file": "Mustapha El Haddaoui Section: Angers No. 1 / U.N.F.P. Football Cards 1994-1995 (Panini)",
      "via": "card",
@@ -992,14 +994,14 @@
     "person_id": "pl_01aab405c7",
     "record_id": "raja-casablanca:p-mg-37a184e32e4f",
     "name": "Hicham Aboucherouane",
-    "from": null,
-    "to": null,
+    "from": 1999,
+    "to": 2011,
     "pos": [
      "FW"
     ],
     "kit": "/club-kits/raja-casablanca/svg/rj-fka-289049.svg",
     "file": "/album/roster/raja-casablanca/pl_01aab405c7.webp",
-    "rev": "e5fdcc1f7c",
+    "rev": "1bec81d1bb",
     "source": {
      "file": "Hicham Aboucherouane Section: Lille No. 158 / FOOT 2005-2006 (Panini)",
      "via": "card",
@@ -1011,14 +1013,14 @@
     "person_id": "pl_890f2b68e1",
     "record_id": "raja-casablanca:p-mg-940af6a2b4eb",
     "name": "Mohamed Armoumen",
-    "from": null,
-    "to": null,
+    "from": 2009,
+    "to": 2009,
     "pos": [
      "FW"
     ],
     "kit": "/club-kits/raja-casablanca/svg/rj-fka-289049.svg",
     "file": "/album/roster/raja-casablanca/pl_890f2b68e1.webp",
-    "rev": "84b2588533",
+    "rev": "22622c28b8",
     "source": {
      "file": "Mohamed Armoumen Section: KSC Lokeren No. 243 / Football Belgium 2007-2008 (Panini)",
      "via": "card",
@@ -1030,14 +1032,14 @@
     "person_id": "pl_4edcca2a22",
     "record_id": "raja-casablanca:p-mg-4f759431b4c4",
     "name": "Youssef Rossi",
-    "from": null,
-    "to": null,
+    "from": 1995,
+    "to": 2004,
     "pos": [
      "DF"
     ],
     "kit": "/club-kits/raja-casablanca/svg/rj-fka-289049.svg",
     "file": "/album/roster/raja-casablanca/pl_4edcca2a22.webp",
-    "rev": "a11571d8f7",
+    "rev": "f476b0fbf5",
     "source": {
      "file": "Youssef Rossi Section: Dunfermline No. 151 / Scottish Premier League 2001-2002 (Panini)",
      "via": "card",
@@ -1096,7 +1098,7 @@
     ],
     "kit": "/club-kits/st-pauli/svg/cof-k-01.svg",
     "file": "/album/roster/st-pauli/pl_1a8b643cc8.webp",
-    "rev": "b72e01924e",
+    "rev": "738e5b9cd6",
     "source": {
      "file": "Zlatan Bajramovic Section: F.C. Schalke 04 No. 123 / UEFA Champions League 2007-2008. Trading Cards Game (Panini)",
      "via": "card",
@@ -1146,14 +1148,14 @@
     "person_id": "pl_16b84574fd",
     "record_id": "st-pauli:wv-0ba4a00886",
     "name": "Dietmar Demuth",
-    "from": null,
-    "to": null,
+    "from": 1974,
+    "to": 1988,
     "pos": [
      "DF"
     ],
     "kit": "/club-kits/st-pauli/svg/stp-fka-140412.svg",
     "file": "/album/roster/st-pauli/pl_16b84574fd.webp",
-    "rev": "9be2ad621d",
+    "rev": "1e48fe9aee",
     "source": {
      "file": "Dietmar Demuth Section: SV Bayer 04 Leverkusen No. 287 / German Football Bundesliga 1982-1983 (Panini)",
      "via": "card",
@@ -1188,10 +1190,12 @@
     "name": "Youssef Fertout",
     "from": 1989,
     "to": 1995,
-    "pos": [],
+    "pos": [
+     "FW"
+    ],
     "kit": "/club-kits/wydad-casablanca/svg/wy-fka-448363.svg",
     "file": "/album/roster/wydad-casablanca/pl_2b1e219d22.webp",
-    "rev": "0ea6c51820",
+    "rev": "eb9e482176",
     "source": {
      "file": "Youssef Fertout Section: Morocco No. 413 / FIFA World Cup USA 1994 (Panini)",
      "via": "card",
@@ -1205,10 +1209,12 @@
     "name": "Abdelmajid Bouyboud",
     "from": 1990,
     "to": 1994,
-    "pos": [],
+    "pos": [
+     "FW"
+    ],
     "kit": "/club-kits/wydad-casablanca/svg/wy-fka-448363.svg",
     "file": "/album/roster/wydad-casablanca/pl_60105f00e2.webp",
-    "rev": "61f2b10035",
+    "rev": "ff322f468b",
     "source": {
      "file": "Abdelmajid Bouyboud Section: Marocco No. 314 / FIFA World Cup USA 1994. Dutch version (Panini)",
      "via": "card",
@@ -1225,7 +1231,7 @@
     "pos": [],
     "kit": "/club-kits/wydad-casablanca/svg/wy-fka-180866.svg",
     "file": "/album/roster/wydad-casablanca/pl_627d7ed852.webp",
-    "rev": "93dc2f5395",
+    "rev": "7ce1a792fa",
     "source": {
      "file": "Issam El Adoua Section: RC Lens No. 140 / FOOT 2009-2010 (Panini)",
      "via": "card",
@@ -1258,10 +1264,12 @@
     "name": "Hakim Ziyech",
     "from": 2025,
     "to": 2026,
-    "pos": [],
+    "pos": [
+     "MF"
+    ],
     "kit": "/club-kits/wydad-casablanca/svg/wy-fka-525393.svg",
     "file": "/album/roster/wydad-casablanca/pl_c2900d7549.webp",
-    "rev": "b9d701a1c0",
+    "rev": "686b1202ce",
     "source": {
      "file": "Hakim Ziyech Section: Chelsea No. 76 / Top Class 2023 (Panini) + variations",
      "via": "card",
@@ -1282,7 +1290,7 @@
     ],
     "kit": "/club-kits/zrinjski-mostar/svg/fka-k-154133.svg",
     "file": "/album/roster/zrinjski-mostar/pl_6faf559b3a.webp",
-    "rev": "6bdd85cc14",
+    "rev": "0bab6cdd7c",
     "source": {
      "file": "Sulejman Smajic Section: Lokeren No. 253 / Football Belgium 2009-2010 (Panini)",
      "via": "card",
@@ -1301,7 +1309,7 @@
     ],
     "kit": "/club-kits/zrinjski-mostar/svg/cof-k-17.svg",
     "file": "/album/roster/zrinjski-mostar/pl_a5966fbb15.webp",
-    "rev": "c5c20575b1",
+    "rev": "368eb69144",
     "source": {
      "file": "Mario Tičinović Section: FC Nordsjælland No. 365 / UEFA Champions League 2012-2013 (Panini)",
      "via": "card",
@@ -1320,7 +1328,7 @@
     ],
     "kit": "/club-kits/zrinjski-mostar/svg/kit-2024-25-home.svg",
     "file": "/album/roster/zrinjski-mostar/pl_1ac0083e90.webp",
-    "rev": "a722c9e29f",
+    "rev": "b579b1d12a",
     "source": {
      "file": "Marko Maric Section: Lechia Gdansk No. 148 / Ekstraklasa 2015-2016 (Panini)",
      "via": "card",
@@ -1339,7 +1347,7 @@
     ],
     "kit": "/club-kits/zrinjski-mostar/svg/fka-k-154126.svg",
     "file": "/album/roster/zrinjski-mostar/pl_2b49855a06.webp",
-    "rev": "22ed50cd40",
+    "rev": "28e5cff447",
     "source": {
      "file": "Ivan Jukić Section: Korona Kielce No. 75 / Ekstraklasa 2017-2018. Adrenalyn XL (Panini)",
      "via": "card",
@@ -1351,14 +1359,14 @@
     "person_id": "pl_3225113c55",
     "record_id": "zrinjski-mostar:mateo-susic",
     "name": "Mateo Sušić",
-    "from": null,
-    "to": null,
+    "from": 2008,
+    "to": 2010,
     "pos": [
      "DF"
     ],
     "kit": "/club-kits/zrinjski-mostar/svg/fka-k-154126.svg",
     "file": "/album/roster/zrinjski-mostar/pl_3225113c55.webp",
-    "rev": "709553fc58",
+    "rev": "98d7f3e50c",
     "source": {
      "file": "Mateo Sušić Section: CFR 1907 Cluj No. 129 / Liga 1 Romania 2014-2015 (Panini)",
      "via": "card",
@@ -1370,14 +1378,14 @@
     "person_id": "pl_ede88de10b",
     "record_id": "zrinjski-mostar:toni-sunjic",
     "name": "Toni Šunjić",
-    "from": null,
-    "to": null,
+    "from": 2007,
+    "to": 2012,
     "pos": [
      "DF"
     ],
     "kit": "/club-kits/zrinjski-mostar/svg/fka-k-154126.svg",
     "file": "/album/roster/zrinjski-mostar/pl_ede88de10b.webp",
-    "rev": "6dc614caaf",
+    "rev": "2a812b83e1",
     "source": {
      "file": "Toni Šunjić Section: Calciomercato No. M34 / Calciatori 2016-2017 (Panini)",
      "via": "card",

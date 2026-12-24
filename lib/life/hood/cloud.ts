@@ -100,3 +100,14 @@ export async function claimSigned(club: string): Promise<string[]> {
     return !error && Array.isArray(n) ? n.filter((x): x is string => typeof x === 'string') : []
   } catch { return [] }
 }
+
+/** LIFE × THE ALBUM, the other way: which of these men the fan's real album already holds. His own row, read by his own session; nothing when signed out. */
+export async function siteAlbum(): Promise<ReadonlySet<string>> {
+  const c = await db()
+  if (!c) return new Set()
+  try {
+    const {data, error} = await c.rpc('worker_album_me', {})
+    const copies = (data as {copies?: unknown} | null)?.copies
+    return new Set(!error && Array.isArray(copies) ? copies.flatMap(r => Array.isArray(r) && typeof r[0] === 'string' && Number(r[1]) > 0 ? [r[0]] : []) : [])
+  } catch { return new Set() }
+}

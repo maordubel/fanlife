@@ -274,6 +274,19 @@ def years_of(st):
     return f'{a}{DASH}{b}' if a and b and a != b else str(a or b or '')
 
 
+# a particle belongs to the surname (owner's accuracy round, 24.12.2026): VAN DIJK, BEN SHIMOL, EL SOLIA, DA SILVA. The same list is lib/album/name.ts
+PARTICLES = {'ben', 'bar', 'van', 'von', 'der', 'den', 'de', 'da', 'do', 'dos', 'das', 'di', 'del', 'della', 'dal', 'la', 'le', 'el', 'al', 'abu', 'ibn', 'bin', 'ter', 'ten', 'du', 'ait', 'aït'}
+
+
+def split_name(name):
+    """(first names, surname with its particles); a man of one name is all surname"""
+    p = name.split(' ')
+    i = len(p) - 1
+    while i > 1 and p[i - 1].lower() in PARTICLES:
+        i -= 1
+    return ' '.join(p[:i]), ' '.join(p[i:])
+
+
 def fit(text, width, size, ratio, floor):
     """a font size that keeps the line inside `width`; below `floor`, squeeze the letters instead"""
     need = max(1, len(text)) * ratio * size
@@ -343,8 +356,7 @@ def painted_figure(pg, st, traits):
 def sticker_svg(st, club, photo_b64, photo_wh, frame, logo_b64, variant='base', traits=None, figure_b64=None, kit_over=False):
     c, on, code = club['primary'], club['on'], club['code']
     x, y, w, h = WIN
-    parts = st['name'].split(' ')
-    first, last = (' '.join(parts[:-1]), parts[-1]) if len(parts) > 1 else ('', parts[0])
+    first, last = split_name(st['name'])
     last = last.upper()
     fs, sq = fit(last, 176, 40, 0.5, 25)
     ffs, fsq = fit(first.upper(), 170, 10.5, 0.8, 7.5)

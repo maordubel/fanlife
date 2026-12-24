@@ -1,6 +1,8 @@
 'use server'
 import {door} from '@/lib/features-server'
-import {call,openWings,type SwapBoard} from '@/lib/album/server'
+import {OPENS,athensToday,call,openWings,type SwapBoard} from '@/lib/album/server'
+import {stickerFacts,type StickerFacts} from '@/lib/album/facts'
+import {lifeOpen} from '@/lib/clubs/life/entry'
 import type {Me,Variant} from '@/lib/album/view'
 
 /** THE ALBUM's intents. Every one goes to a database function that checks the fan and the rules itself (server authority). */
@@ -58,3 +60,10 @@ export type BagBoard={inBag:number;waiting:{id:string;sticker:string;at:string}[
 export async function bag():Promise<R<BagBoard>>{const g=await gate();if(!g.ok)return g;return call<BagBoard>('worker_album_bag_board')}
 export async function bagDrop(give:string):Promise<R<{got?:string;from?:string;waiting?:boolean}>>{const g=await gate();if(!g.ok)return g;if(!ID.test(give))return {ok:false,error:'Bad sticker.'};return call('worker_album_bag_drop',{p_give:give})}
 export async function bagTakeBack(id:string):Promise<R<unknown>>{const g=await gate();if(!g.ok)return g;if(!UUID.test(id))return {ok:false,error:'Bad bag.'};return call('worker_album_bag_take_back',{p_bag:id})}
+
+/** the back of a sticker: what the archive counted for the man (public facts; only a club that is open, a page that has opened) */
+export async function facts(id:string):Promise<R<StickerFacts|null>>{
+ const g=await gate();if(!g.ok)return g;if(!ID.test(id))return {ok:false,error:'Bad sticker.'}
+ if((OPENS[id]??'')>athensToday()||!(await openWings(g.owner)).some(w=>w.id===id.split(':')[0]))return {ok:false,error:'Bad sticker.'}
+ const f=stickerFacts(id);return {ok:true,data:f&&f.life&&!(await lifeOpen())?{...f,life:null}:f}
+}

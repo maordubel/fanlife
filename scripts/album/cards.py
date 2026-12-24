@@ -19,7 +19,7 @@ listed in content/generated/album-roster.json (code numbers after the edition's 
 Usage: python3 scripts/album/cards.py --pack <dir with index.csv and cards/> [--club id] [--people pl_x,pl_y] [--limit N]
                                       [--sheet out.jpg] [--dry]
 """
-import argparse, base64, csv, io, json, re, sys
+import argparse, base64, csv, io, json, re, sys, unicodedata
 from collections import defaultdict
 from pathlib import Path
 
@@ -424,11 +424,13 @@ def retro_svg(st, club, photo_b64, wh, logo_b64):
     rays = ''.join(f'<path d="M{cx:.1f} {cy:.1f} L{cx + 420 * __import__("math").cos(a):.1f} {cy + 420 * __import__("math").sin(a):.1f} '
                    f'L{cx + 420 * __import__("math").cos(a + .2618):.1f} {cy + 420 * __import__("math").sin(a + .2618):.1f} Z" fill="{dark}" opacity=".55"/>'
                    for a in [i * .5236 for i in range(12)])
-    parts = st['name'].split(' ')
-    first, last = (' '.join(parts[:-1]), parts[-1]) if len(parts) > 1 else ('', parts[0])
+    first, last = S.split_name(st['name'])
     last = last.upper()
     fs, sq = S.fit(last, 168, 36, 0.5, 22)
     ffs, fsq = S.fit(first, 150, 15, 0.56, 9)
+    base = 2 + fs * .78   # the surname's baseline
+    if first and any(unicodedata.combining(ch) for ch in unicodedata.normalize('NFD', last)):
+        fs *= .86         # a capital with a mark over it (SCHÜRRER, LÉVY) stands clear of the first name
     years = S.esc(S.years_of(st))
     code = S.esc(club['code'])
     num = f"{st['slot']:02d}"
@@ -471,7 +473,7 @@ def retro_svg(st, club, photo_b64, wh, logo_b64):
  <rect x="-104" y="-22" width="208" height="54" fill="{IVORY}" stroke="{INK}" stroke-width="2"/>
  <path d="M-104 -22 L-116 -6 L-104 10 Z M104 -22 L116 -6 L104 10 Z" fill="{dark}" stroke="{INK}" stroke-width="1.6"/>
  <text y="-6" text-anchor="middle" font-family="Shrikhand" font-size="{ffs:.1f}" fill="{ink_c}" {fsq}>{S.esc(first)}</text>
- <text y="{2+fs*.78:.1f}" text-anchor="middle" font-family="Anton" font-size="{fs:.1f}" letter-spacing=".6" fill="{INK}" {sq}>{S.esc(last)}</text>
+ <text y="{base:.1f}" text-anchor="middle" font-family="Anton" font-size="{fs:.1f}" letter-spacing=".6" fill="{INK}" {sq}>{S.esc(last)}</text>
 </g>
 <g transform="translate(16 {RH-34})"><rect width="54" height="22" rx="3" fill="{INK}"/><circle cx="0" cy="11" r="4" fill="{IVORY}"/><circle cx="54" cy="11" r="4" fill="{IVORY}"/>
  <text x="27" y="16.5" text-anchor="middle" font-family="Anton" font-size="14" letter-spacing="1" fill="{IVORY}">{code}{S.DASH}{num}</text></g>

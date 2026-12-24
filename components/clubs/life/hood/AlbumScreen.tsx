@@ -9,6 +9,7 @@
 import {langDir, screenLang} from '@/lib/life/hood/lang'
 import {useEffect, useRef, useState} from 'react'
 import {sfx} from '@/lib/life/hood/sfx'
+import {siteAlbum} from '@/lib/life/hood/cloud'
 import css from './hood.module.css'
 import {Icon} from './Icons'
 import type {AlbumPage} from '@/lib/life/hood/album'
@@ -33,6 +34,9 @@ export function AlbumScreen({w, pages, wing, crest, fresh, where, onSeen, onClos
   const firstSpread = (pg: AlbumPage | undefined) => { if (!pg) return 0; const f = pg.slots.findIndex(s => s.got && fresh.includes(s.card.id)); const g = pg.slots.findIndex(s => !s.got); return Math.floor(Math.max(0, f >= 0 ? f : g >= 0 ? g : 0) / SPREAD) }
   const [sp, setSp] = useState(() => firstSpread(page))
   useEffect(() => { const t = window.setTimeout(onSeen, 1800); return () => window.clearTimeout(t) }, [onSeen])
+  // the men his real album holds as well (THE ALBUM on the site): read once, and nothing is said when it cannot be read
+  const [also, setAlso] = useState<ReadonlySet<string>>(() => new Set())
+  useEffect(() => { let on = true; void siteAlbum().then(s => { if (on && s.size) setAlso(s) }); return () => { on = false } }, [])
   const swipe = useRef<number | null>(null)
   if (!page) return null
   const spreads = Math.max(1, Math.ceil(page.slots.length / SPREAD)), at = Math.min(sp, spreads - 1)
@@ -79,7 +83,7 @@ export function AlbumScreen({w, pages, wing, crest, fresh, where, onSeen, onClos
               <li key={s.card.id} className={sc.albSlot} data-got={s.got} data-fresh={s.got && fresh.includes(s.card.id)} style={{'--i': i} as React.CSSProperties}>
                 {s.got ? (
                   <>
-                    <span className={sc.albFace} data-face={wing ? 'album' : undefined}>{wing ? <LifeSticker card={s.card} wing={wing} /> : s.card.src ? <img src={s.card.src} alt="" loading="lazy" decoding="async" /> : s.card.kit ? <img src={s.card.kit} alt="" data-kit="true" loading="lazy" decoding="async" /> : page.kit ? <img src={page.kit.src} alt="" data-kit="true" loading="lazy" decoding="async" /> : null}<i className={sc.shine} aria-hidden="true" /></span>
+                    <span className={sc.albFace} data-face={wing ? 'album' : undefined}>{wing ? <LifeSticker card={s.card} wing={wing} /> : s.card.src ? <img src={s.card.src} alt="" loading="lazy" decoding="async" /> : s.card.kit ? <img src={s.card.kit} alt="" data-kit="true" loading="lazy" decoding="async" /> : page.kit ? <img src={page.kit.src} alt="" data-kit="true" loading="lazy" decoding="async" /> : null}<i className={sc.shine} aria-hidden="true" />{also.has(s.card.id) && <em className={sc.albAlso} title={w('hood.album.also')}><Icon n="check" /><span className="sr-only">{w('hood.album.also')}</span></em>}</span>
                     <b>{s.card.name}</b>
                   </>
                 ) : (
@@ -103,6 +107,7 @@ export function AlbumScreen({w, pages, wing, crest, fresh, where, onSeen, onClos
           <aside className={sc.albWhere}>
             <p className={css.lgKicker}>{w('hood.album.where')}</p>
             <ul>{where.map(l => <li key={l}>{l}</li>)}</ul>
+            <p className={sc.albSite}>{w('hood.album.site')}</p>
           </aside>
         )}
       </div>

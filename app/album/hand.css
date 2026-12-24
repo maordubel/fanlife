@@ -1,0 +1,213 @@
+/* THE ALBUM — the hand (24.12.2026): the real peel, the frame that draws a sticker in, the bubbles rubbed out, the run of
+   "stick them all", a sticker held up close with its printed back, and the desk: next move, shelf of clubs, the life's album.
+   Tokens and the club's livery only; logical properties; phone first, the desk (≥64rem) is its own layout. */
+
+/* the table wears the club of what lies on it; no backdrop filter — it would trap the carried sticker's fixed position */
+.alb-portal{backdrop-filter:none;-webkit-backdrop-filter:none;background:radial-gradient(120% 80% at 50% 0%,color-mix(in srgb,var(--alb-c) 34%,var(--mag-night)),var(--mag-night) 70%);padding:max(.75rem,env(safe-area-inset-top)) .85rem max(.75rem,env(safe-area-inset-bottom))}
+
+/* ---------- sticking it in ---------- */
+.rk-scene{gap:.8rem}
+.rk-foot{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:1.4rem;inline-size:min(100%,26rem);padding-inline-start:.6rem}
+.rk-scene[data-fast] .rk-foot{grid-template-columns:auto;justify-content:center}
+.rk-tray{inline-size:min(38vw,9.4rem,19dvh)}
+.rk-scene-act{justify-items:stretch}.rk-scene-act .rk-say{text-align:start;min-block-size:2.6em;font-size:1rem;line-height:1.3;opacity:1}
+.rk-scene-act .alb-btn{padding-inline:.8rem;font-size:.85rem}
+.rk-hold[data-phase='carry']{inline-size:auto;transition:transform .12s linear,filter .3s}
+.rk-hold[data-near]{transition:transform .16s ease-out,filter .3s}
+/* his shadow waits in his frame, and darkens as he comes near */
+.rk-shade{position:absolute;inset:4%;opacity:.16;filter:grayscale(1) contrast(1.2);transition:opacity .2s;pointer-events:none}
+.rk-scene .alb-frame[data-target]{background:color-mix(in srgb,var(--alb-c) 14%,var(--alb-page))}
+.rk-scene .alb-frame[data-target] .alb-frame-no{display:none}
+.rk-scene .alb-frame[data-near] .rk-shade{opacity:.34}
+.rk-scene .alb-page-head .alb-k{white-space:nowrap}
+/* the backing: silicone paper, the album's name running across it */
+.rk-backing-print{position:absolute!important;inset:-20%!important;display:grid;align-content:space-around;rotate:-30deg;opacity:.55;font-size:.55rem!important;text-align:start!important;white-space:nowrap;letter-spacing:.14em!important}
+.rk-backing-print i{font-style:normal}
+/* the fold: the gum side is pale, darkest in the crease and at the lifted lip */
+.rk-fold{position:absolute;inset:0;inline-size:100%;block-size:100%;overflow:visible;pointer-events:none;filter:drop-shadow(-3px -1px 4px rgb(0 0 0 / .42))}
+.rk-gum-a{stop-color:color-mix(in srgb,var(--mag-white) 66%,var(--mag-muted))}.rk-gum-b{stop-color:color-mix(in srgb,var(--mag-white) 90%,var(--mag-muted))}.rk-gum-c{stop-color:var(--mag-white)}
+.rk-peeled{clip-path:none}
+.rk-corner-hint{display:inline-flex;align-items:center;gap:.35rem;inset-inline-end:-1.2rem;inset-block-end:-1rem;padding:.3rem .7rem;font-size:.8rem;white-space:nowrap;box-shadow:0 3px 0 var(--mag-ink)}
+.rk-corner-hint i{inline-size:.55rem;block-size:.55rem;border-block-start:2px solid currentColor;border-inline-start:2px solid currentColor}
+/* air caught under it */
+.rk-air{position:absolute;aspect-ratio:1;border-radius:46% 54% 52% 48%;pointer-events:none;box-shadow:inset 1px 2px 3px rgb(255 255 255 / .75),inset -2px -3px 5px rgb(0 0 0 / .28),0 1px 2px rgb(0 0 0 / .25);background:radial-gradient(circle at 34% 28%,rgb(255 255 255 / .55),transparent 45%);
+ animation:rk-air-in .25s ease-out both;transition:scale .16s ease-in,opacity .16s}
+.rk-air[data-gone]{scale:.1;opacity:0}
+.rk-scene[data-phase='stuck']{cursor:grab}
+@keyframes rk-air-in{from{scale:.2;opacity:0}}
+/* the run */
+.rk-run-bar{position:absolute;inset-inline:0;inset-block-end:-.45rem;block-size:3px;border-radius:9px;background:rgb(255 255 255 / .16);overflow:hidden}
+.rk-run-bar::after{content:'';position:absolute;inset:0;background:var(--mag-paper);transform-origin:left;transform:scaleX(var(--p,0));transition:transform .3s}
+.rk-top{position:relative}
+.rk-end{position:relative}
+@media (min-width:64rem){
+ .rk-wide{inline-size:min(100%,64rem)}
+ .rk-wide .rk-scene{grid-template-columns:minmax(0,1fr) 20rem;align-items:center;gap:3rem}
+ .rk-wide .rk-scene-page{inline-size:min(100%,46rem,calc((100dvh - 13rem) * 1.02));justify-self:end;padding:1.3rem 1.3rem 1.6rem}
+ .rk-wide .rk-scene-page .alb-grid{gap:1.1rem 1rem}
+ .rk-wide .rk-scene-page .alb-cap{font-size:.8rem}
+ .rk-wide .rk-foot{grid-template-columns:1fr;justify-items:center;gap:2rem;inline-size:20rem;padding:0}
+ .rk-wide .rk-tray{inline-size:min(14rem,34dvh)}
+ .rk-wide .rk-scene-act .rk-say{text-align:center;font-size:1.15rem}
+}
+
+/* ---------- the packet: where to put the thumb ---------- */
+.rk-pack-tearhere{font-size:15px;letter-spacing:1.5px;paint-order:stroke;stroke:var(--mag-ink);stroke-width:4px;stroke-linejoin:round}
+
+/* ---------- a sticker held up close ---------- */
+.alb-portal{align-content:safe center;max-inline-size:none;margin:0;overflow-x:hidden}
+.rk-end{inline-size:100%;overflow-x:clip}
+.alb-portal .alb-k{color:var(--mag-paper)}.alb-portal .alb-page .alb-k{color:var(--alb-c)}
+.alb-stk-img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+.alb-detail{inline-size:min(100%,30rem)}
+.alb-hand{--gx:.5;--gy:.5;position:relative;inline-size:min(68vw,17.5rem,44dvh);aspect-ratio:5/7;perspective:1100px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;animation:rk-out .5s cubic-bezier(.2,1.1,.3,1) both}
+.alb-hand-in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .62s cubic-bezier(.3,1.25,.45,1);transform:rotateX(calc((.5 - var(--gy)) * 14deg)) rotateY(calc((var(--gx) - .5) * 18deg))}
+.alb-hand:hover .alb-hand-in{transition-duration:.18s}
+.alb-hand-in[data-back]{transition-duration:.62s!important;transform:rotateX(calc((.5 - var(--gy)) * 8deg)) rotateY(calc(180deg + (var(--gx) - .5) * 10deg))}
+.alb-hand-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;container-type:inline-size;border-radius:.5rem;filter:drop-shadow(0 18px 24px rgb(0 0 0 / .5))}
+.alb-hand-face .alb-stk{block-size:100%}
+.alb-hand-back{transform:rotateY(180deg)}
+.alb-holo{position:absolute;inset:0;border-radius:.45rem;pointer-events:none;mix-blend-mode:soft-light;opacity:.55;background:radial-gradient(60% 45% at calc(var(--gx) * 100%) calc(var(--gy) * 100%),rgb(255 255 255 / .9),transparent)}
+.alb-holo[data-metal]{opacity:.85;mix-blend-mode:color-dodge;background:
+ linear-gradient(calc(110deg + var(--gx) * 30deg),transparent 20%,color-mix(in srgb,var(--mag-cyan) 40%,transparent) 38%,color-mix(in srgb,var(--mag-salmon) 45%,transparent) 50%,color-mix(in srgb,var(--alb-c) 45%,transparent) 62%,transparent 80%) calc(var(--gx) * 100%) 0/220% 100%,
+ repeating-linear-gradient(calc(60deg + var(--gy) * 20deg),rgb(255 255 255 / .1) 0 2px,transparent 2px 6px)}
+.alb-holo[data-metal='silver']{opacity:.6}
+.alb-back{inline-size:100%;gap:.45rem;padding:.75rem .8rem .6rem;border-width:4px;font-size:.76rem;line-height:1.35;overflow:hidden auto;scrollbar-width:none}
+.alb-back header{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:-.75rem -.8rem 0;padding:.4rem .8rem;background:var(--alb-c);color:var(--alb-on)}
+.alb-back-code{padding:0;background:none;color:inherit;font-size:.95rem}
+.alb-back-club{font-family:var(--mag-condensed);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.72rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.alb-back h3{font-size:1.4rem;overflow-wrap:anywhere}
+.alb-back p{margin:0}
+.alb-back-k{font-family:var(--mag-condensed);font-weight:700;text-transform:uppercase;letter-spacing:.07em;font-size:.66rem;color:var(--alb-c)}
+.alb-back-row{grid-auto-flow:column;grid-auto-columns:1fr;gap:.6rem!important}
+.alb-back-row div{display:grid!important;border:0!important;padding:0!important;gap:0!important}
+.alb-back-row dt{font-size:.62rem!important}.alb-back-row dd{text-align:start!important;font-size:.92rem!important}
+.alb-back-line{position:relative;block-size:1.35rem;border-block-start:2px solid color-mix(in srgb,var(--mag-ink) 30%,transparent)}
+.alb-back-line b{position:absolute;inset-block-start:-5px;inset-inline-start:calc(var(--a) * 100%);inline-size:max(.5rem,calc((var(--b) - var(--a)) * 100%));block-size:8px;border-radius:9px;background:var(--alb-c)}
+.alb-back-line i{position:absolute;inset-block-start:.15rem;inset-inline-start:calc(var(--y) * 100%);translate:-30% 0;font-style:normal;font-family:var(--mag-mono);font-size:.6rem;color:var(--mag-muted)}
+.alb-back-line i::before{content:'’'}
+.alb-back-nums{display:grid;gap:.2rem;padding-block:.45rem;border-block:1px dashed color-mix(in srgb,var(--mag-ink) 35%,transparent)}
+.alb-back-nums ul{list-style:none;margin:0;padding:0;display:flex;gap:1rem}
+.alb-back-nums li{display:grid;font-family:var(--mag-condensed);text-transform:uppercase;letter-spacing:.05em;font-size:.66rem;color:var(--mag-muted)}
+.alb-back-nums li b{font-family:var(--mag-display);font-weight:400;font-size:1.75rem;line-height:1;color:var(--mag-ink)}
+.alb-back footer{align-self:end;display:flex;flex-wrap:wrap;gap:0 .5rem;margin-block-start:auto;font-size:.6rem;color:var(--mag-muted)}
+.alb-back{grid-template-rows:auto auto auto auto auto auto 1fr}
+.alb-detail-life{display:inline-flex;align-items:center;gap:.6rem;margin-block-start:.5rem;padding:.2rem 1rem;border-radius:999px;background:var(--alb-c);color:var(--alb-on);text-decoration:none;font-size:.88rem}
+.alb-detail-life b{font-family:var(--mag-condensed);text-transform:uppercase;letter-spacing:.06em}
+@media (min-width:64rem){
+ .alb-detail{inline-size:min(100%,58rem);grid-template-columns:auto minmax(0,1fr);column-gap:4rem;align-items:center;justify-items:start}
+ .alb-detail-card{grid-row:1/span 4}
+ .alb-hand{inline-size:min(28rem,52dvh)}
+ .alb-detail-info{align-self:end;justify-items:start;text-align:start}.alb-detail-info h2{font-size:3.4rem}
+ .alb-detail .alb-reveal-act{align-self:start;justify-content:flex-start}
+ .alb-back{font-size:.92rem;padding:.9rem 1.1rem;gap:.7rem}.alb-back header{margin:-.9rem -1.1rem 0;padding:.5rem 1.1rem}.alb-back h3{font-size:2rem}
+ .alb-back-k,.alb-back-row dt,.alb-back-nums li{font-size:.76rem!important}.alb-back-nums li b{font-size:2.3rem}.alb-back footer{font-size:.7rem}
+}
+
+/* ---------- the page ---------- */
+/* a caption is two lines, never cut: the code above, the whole name under it */
+.alb-cap{flex-wrap:wrap;gap:0 .35rem;font-size:.72rem;letter-spacing:-.005em}
+.alb-cap b{flex:1 1 100%;order:3;white-space:normal;overflow:visible;overflow-wrap:break-word;line-height:1.15;min-block-size:2.3em}
+.rk-scene-page .alb-cap b{min-block-size:1.15em;font-size:.66rem}
+/* a whole page wears its seal in the head, off the faces */
+.alb-page-seal{align-self:center;display:grid;justify-items:center;padding:.15rem .5rem;rotate:-5deg;border:2px solid var(--mag-green);border-radius:.25rem;color:var(--mag-green);font-family:var(--mag-condensed);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.58rem;line-height:1;margin-block:-.3rem}
+.alb-page-seal b{font-family:var(--mag-display);font-weight:400;font-size:.95rem}
+/* an empty frame says whose it is: the club's own shirt of his years, faint, under a head with no face */
+.alb-empty{inset:9% 9% 0;align-items:end}
+.alb-empty-kit{position:absolute;inset-inline:-6%;inset-block-end:-6%;inline-size:112%;max-inline-size:none;opacity:.26;filter:grayscale(.35)}
+.alb-empty:has(.alb-empty-kit) svg{position:absolute;inset-block-start:6%;inset-inline:27%;inline-size:46%;overflow:visible}
+.alb-empty:has(.alb-empty-kit)~*,.alb-frame:has(.alb-empty-kit) .alb-frame-no{place-items:start;padding:.3rem .5rem;font-size:1.3rem;color:color-mix(in srgb,var(--alb-c) 60%,transparent)}
+.alb-frame:has(.alb-empty-kit){overflow:hidden}
+.alb-slot-act{flex-wrap:nowrap;gap:.3rem}
+.alb-slot-act .alb-link{flex:1 1 0;white-space:nowrap;justify-content:center;border-radius:.4rem;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--alb-c) 45%,transparent);color:var(--mag-ink);text-decoration:none;font-size:.74rem;line-height:1.1}
+/* page numbers readable on the dark table, wherever they lie in the strip */
+.alb-pg{opacity:1;color:color-mix(in srgb,var(--mag-paper) 78%,transparent)}
+.alb-pg[aria-current]{color:var(--mag-ink)}
+@media (min-width:64rem){.alb-pg[data-spread]{background:var(--mag-paper);color:var(--mag-ink)}.alb-pg[data-spread]:has(+ [data-spread]){border-start-end-radius:0;border-end-end-radius:0}.alb-pg[data-spread]+[data-spread]{border-start-start-radius:0;border-end-start-radius:0}}
+@media (max-width:63.99rem){.alb-pages{mask-image:none;justify-content:space-between}.alb-pg{min-inline-size:2.5rem}.alb-pg-soon{min-inline-size:2.5rem}}
+
+/* ---------- the desk ---------- */
+.alb-rules summary::-webkit-details-marker{display:none}.alb-rules summary{list-style:none}.alb-rules summary::after{content:'+';margin-inline-start:.5rem}.alb-rules[open] summary::after{content:'−'}
+/* the table runs under the whole screen, not only under the book */
+@media (min-width:64rem){main.alb{background:var(--mag-night);box-shadow:0 0 0 100vmax var(--mag-night);clip-path:inset(0 -100vmax)}}
+.alb-desk-side{display:grid;gap:.8rem;align-content:start;min-inline-size:0}
+.alb-moves{padding:.85rem;border-radius:.8rem;background:var(--mag-paper) var(--mag-grain);color:var(--mag-ink);display:grid;gap:.6rem}
+.alb-moves h2.alb-k{font-family:var(--mag-condensed);font-size:.82rem;font-style:normal;font-weight:700;line-height:1.2;letter-spacing:.1em}
+.alb-moves ul{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}
+.alb-moves li{--alb-c:var(--club-primary);display:grid;grid-template-columns:3.6rem minmax(0,1fr);gap:.2rem .8rem;align-items:center}
+.alb-moves li+li{padding-block-start:.7rem;border-block-start:1px dashed color-mix(in srgb,var(--mag-ink) 30%,transparent)}
+.alb-move-face{grid-row:span 2;display:block;aspect-ratio:5/7;container-type:inline-size;rotate:-3deg}
+.alb-move-face .alb-stk{block-size:100%}
+.alb-move-face[data-missing]{opacity:.5;filter:grayscale(.8)}
+.alb-moves p{margin:0;display:grid;gap:.1rem;font-size:.84rem;line-height:1.3;min-inline-size:0}
+.alb-moves p b{font-family:var(--mag-condensed);text-transform:uppercase;letter-spacing:.03em;font-size:1.05rem;line-height:1.1}
+.alb-moves .alb-btn{justify-self:start;font-size:.82rem}
+.alb-moves li[data-first] .alb-btn{background:var(--alb-c);color:var(--club-on-primary)}
+.alb-drawers{display:grid;gap:.4rem}
+.alb-drawers details{border-radius:.7rem;background:rgb(255 255 255 / .07);color:var(--mag-paper);padding-inline:.9rem}
+.alb-drawers details[open]{padding-block-end:.9rem}
+.alb-drawers summary{display:flex;align-items:center;justify-content:space-between;gap:.6rem;cursor:pointer;list-style:none;font-weight:700;font-size:.9rem;opacity:1}
+.alb-drawers summary::-webkit-details-marker{display:none}
+.alb-drawers summary::after,.alb-code-wrap>summary::after{content:'+'!important;margin-inline-start:auto;font-family:var(--mag-mono)}
+.alb-drawers details[open]>summary::after{content:'−'!important}
+.alb-change summary span{font-weight:400;opacity:.75}
+.alb-loose .alb-btn{font-size:.85rem;padding-inline:1.1rem;inline-size:auto}
+
+/* the shelf: every club as its crest, ringed by how full it is; a strip under the thumb on a phone, a shelf on the desk */
+.alb-shelf{display:flex;gap:.3rem;margin-inline:-.85rem;padding:.2rem .85rem .5rem;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;overscroll-behavior-x:contain;scroll-margin-block-start:5rem}
+.alb-shelf::-webkit-scrollbar{display:none}
+.alb-club{flex:none;scroll-snap-align:start;inline-size:5.4rem;display:grid;justify-items:center;align-content:start;gap:.25rem;padding:.5rem .25rem;border:0;border-radius:.7rem;background:none;color:var(--mag-paper);font:inherit;cursor:pointer}
+.alb-club[aria-pressed='true']{background:var(--mag-paper);color:var(--mag-ink)}
+.alb-club-ring{position:relative;display:grid;place-items:center;inline-size:3.5rem;aspect-ratio:1;border-radius:50%;font-size:1.4rem;background:radial-gradient(closest-side,var(--mag-paper) 87%,transparent 88%),conic-gradient(var(--mag-green) calc(var(--p,0) * 1turn),rgb(255 255 255 / .22) 0)}
+.alb-club[aria-pressed='true'] .alb-club-ring{background:radial-gradient(closest-side,var(--mag-white) 87%,transparent 88%),conic-gradient(var(--mag-green) calc(var(--p,0) * 1turn),color-mix(in srgb,var(--mag-ink) 18%,transparent) 0)}
+.alb-club-ring img{inline-size:62%;block-size:62%;object-fit:contain}
+.alb-club-ring .alb-initials{inline-size:68%;block-size:68%}
+.alb-club-name{font-family:var(--mag-condensed);font-weight:700;text-transform:uppercase;letter-spacing:.02em;font-size:.72rem;line-height:1.1;text-align:center;overflow-wrap:anywhere}
+.alb-club small{font-family:var(--mag-mono);font-size:.66rem;opacity:.8}
+.alb-club[data-whole] .alb-club-ring::after{content:'✓';position:absolute;inset-block-end:-.1rem;inset-inline-end:-.1rem;display:grid;place-items:center;inline-size:1.2rem;aspect-ratio:1;border-radius:50%;background:var(--mag-green);color:var(--mag-white);font-size:.75rem;font-weight:700}
+.alb-club-bag{order:-1}
+.alb-club-bag .alb-club-ring{background:var(--mag-green)!important;color:var(--mag-white)}
+
+/* the life's album: another book, so another paper */
+.alb-life{display:grid;gap:1rem;padding:1.1rem;border-radius:.8rem;background:var(--mag-ink);color:var(--mag-paper);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--mag-paper) 22%,transparent)}
+.alb-life .alb-k{color:var(--mag-paper);opacity:.75}
+.alb-life h2{margin:.1rem 0 .3rem;font-family:var(--mag-display);font-weight:400;text-transform:uppercase;font-size:1.7rem;line-height:1}
+.alb-life p{margin:0;font-size:.88rem;line-height:1.45}
+.alb-life-signed{margin-block-start:.4rem!important;font-weight:700}
+.alb-life ul{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+.alb-life li{display:grid;gap:.3rem}
+.alb-life h3{margin:0;font-family:var(--mag-condensed);text-transform:uppercase;letter-spacing:.05em;font-size:1.05rem}
+.alb-life-bar{block-size:6px;border-radius:9px;background:rgb(255 255 255 / .16);overflow:hidden}
+.alb-life-bar::after{content:'';display:block;block-size:100%;inline-size:calc(var(--p) * 100%);background:var(--mag-green)}
+.alb-life .alb-btn{justify-self:start;margin-block-start:.3rem;color:var(--mag-paper)}
+
+@media (min-width:64rem){
+ .alb-desk[data-moves]{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:stretch;gap:1rem}
+ .alb-moves{padding:1.1rem 1.2rem}
+ .alb-moves li{grid-template-columns:3.4rem minmax(0,1fr) auto}
+ .alb-move-face{grid-row:auto}.alb-moves .alb-btn{justify-self:end}
+ .alb-drawers{grid-template-columns:1fr 1fr;align-items:start}
+ .alb-drawers details[open]{grid-column:1/-1}
+ .alb-env-card{block-size:100%;align-items:center;justify-content:center}
+ .alb-shelf{margin:0;padding:0;gap:.2rem}
+ .alb-club{inline-size:auto;flex:1 0 5rem}
+ .alb-club-name{font-size:.68rem}
+ .alb-club:hover{background:rgb(255 255 255 / .08)}.alb-club[aria-pressed='true']:hover{background:var(--mag-paper)}
+ .alb-cap b{flex:1 1 auto;order:0;min-block-size:0}
+ .alb-life{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);padding:1.5rem;gap:2.5rem}
+ .alb-life ul{grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
+}
+@media (prefers-reduced-motion:reduce){.alb-hand,.rk-air,.alb-hand-in,.rk-run-bar::after{animation:none!important;transition:none!important}}
+/* in the air it is placed by its centre alone: a page written right to left would otherwise pin it to the other edge */
+.rk-hold:not([data-phase='peel']){inset:auto;translate:-50% -50%}
+.alb[dir='ltr'] .alb-page-bar{transform-origin:left}
+.rk{grid-template-columns:minmax(0,1fr)}
+/* the stamp of a page made whole comes down on the middle of the page, readable over the faces */
+.rk-scene .alb-page-stamp{inset-block-start:calc(50% - 4rem);inset-inline-end:calc(50% - 4rem);inline-size:8rem;mix-blend-mode:normal;background:var(--alb-page);border-width:5px;font-size:.9rem;box-shadow:0 12px 26px rgb(0 0 0 / .4)}
+.rk-scene .alb-page-stamp b{font-size:2.2rem}
+.rk-haul{max-inline-size:100%}
+.rk-haul:has(li:nth-child(4)) .rk-haul-card{inline-size:min(20vw,9rem)}
+.alb-pages .alb-pg[data-spread]{opacity:1}
+/* the biro reads over a dark shirt as it does over a pale one: a breath of paper round the ink */
+.alb-signed{mix-blend-mode:normal;filter:drop-shadow(0 0 1px var(--mag-paper)) drop-shadow(0 0 1.5px var(--mag-paper)) drop-shadow(0 0 2px var(--mag-paper))}
+@media (min-width:40rem) and (max-width:63.99rem){.alb-moves li{grid-template-columns:3.6rem minmax(0,1fr) auto}.alb-move-face{grid-row:auto}.alb-moves .alb-btn{justify-self:end}}

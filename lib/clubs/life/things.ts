@@ -32,6 +32,20 @@ const CLUBS = albumClubs as unknown as Record<string, {name: string; primary: st
 /** THE ALBUM's wing of the club, exactly as `lib/album/server.ts → openWings` prints it */
 export const lifeWing = (id: string): StickerWing => ({id, name: CLUBS[id]?.name ?? id, primary: CLUBS[id]?.primary ?? '#1b1b1b', on: CLUBS[id]?.on ?? '#FFFFFF', initials: CLUBS[id]?.initials ?? id.slice(0, 2).toUpperCase(), code: CLUBS[id]?.code ?? id.slice(0, 3).toUpperCase(), crest: crestFor(id)})
 
+/** the club's stickers in THE ALBUM as LIFE's men: THE ALBUM's own sticker, the same id, the same face at the same address
+ *  (`view.ts → wingView`), the same code. A man with no year on file has no season to be met in */
+function wingCards(id: string): CardThing[] {
+  const wing = lifeWing(id)
+  return (WINGS[id] ?? []).flatMap(r => {
+    if (typeof r.from !== 'number') return []
+    const p = STICKERS[`${id}:${r.slot}`]
+    const src = p?.file ? `${p.file}?v=${pressMark(p as unknown as Press)}` : null
+    return [{id: `${id}:${r.slot}`, code: stickerCode(wing.code, r.slot), name: r.name, from: r.from, to: typeof r.to === 'number' ? r.to : r.from, src, kit: r.kit ?? null, era: r.era ?? ''}]
+  })
+}
+/** every man LIFE's own album can hold for a club, without the shirts: what THE ALBUM needs to read a fan's life (lib/album/life.ts) */
+export function lifeMen(id: string): CardThing[] { const cards = wingCards(id); return [...cards, ...squadCards(id, cards, [])] }
+
 /** `born`: the hero's birth year (the great nights are sent for the years that life can live); the LIFE page's own by default.
  *  `lived`: the nights the life's scenes stand on (`lifeNights(...).all`): no great night is one of them (rule life-one-night-one-scene) */
 export function lifeThings(club: ClubData, born: number | null = lifeBorn(club.identity.id), now?: number, lived: Readonly<Record<string, ArchiveRef>> = {}): HoodThings {
@@ -49,13 +63,7 @@ export function lifeThings(club: ClubData, born: number | null = lifeBorn(club.i
   // the owner's own drawings of home shirts the archive has no card of (the owner is a source)
   for (const k of book?.added ?? []) if (k.slot === 'home' && !sure.has(k.year)) { byYear.set(k.year, {id: `${id}:${k.id}`, year: k.year, season: k.season, src: k.src, book: `${id}/${k.id}`}); sure.add(k.year) }
   const wing = lifeWing(id)
-  const cards: CardThing[] = (WINGS[id] ?? []).flatMap(r => {
-    if (typeof r.from !== 'number') return []
-    const p = STICKERS[`${id}:${r.slot}`]
-    // THE ALBUM's own sticker: the same id, the same face at the same address (`view.ts → wingView`), the same code
-    const src = p?.file ? `${p.file}?v=${pressMark(p as unknown as Press)}` : null
-    return [{id: `${id}:${r.slot}`, code: stickerCode(wing.code, r.slot), name: r.name, from: r.from, to: typeof r.to === 'number' ? r.to : r.from, src, kit: r.kit ?? null, era: r.era ?? ''}]
-  })
+  const cards = wingCards(id)
   const kits = [...byYear.values()].sort((a, b) => a.year - b.year)
   return {crest: crestFor(id), kits, cards: withBest(id, [...cards, ...squadCards(id, cards, kits)]), quiz: lifeQuiz(club), wing, great: greatToWire(greatRows(club, born, now, lived))}
 }

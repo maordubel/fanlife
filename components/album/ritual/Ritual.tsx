@@ -7,7 +7,7 @@ import {StickScene} from './StickScene'
 import {AceFace} from '../Aces'
 import {Confetti} from '../Confetti'
 import copy from '@/messages/en.album.json'
-import type {AwardReason,Page,Slot,Variant,WingInfo} from '@/lib/album/view'
+import {withStuck,type AwardReason,type Page,Slot,Variant,WingInfo} from '@/lib/album/view'
 
 /**
  * The daily ritual, start to finish (18.11.2026): the packet on the table → tear it → the stickers come out face down,
@@ -32,7 +32,7 @@ export function Ritual({draw,wings,slots,pageOf,onStick,onDone,muted,setMuted}:{
  const opened=useCallback(()=>setTimeout(()=>setStage('stack'),900),[])
  const turn=()=>{if(flipped)return;setFlipped(true);albumSound.flip();if(draw.variants[i]!=='base')setTimeout(()=>albumSound.glint(),380);if(s?.ace)setTimeout(()=>albumSound.glint(),900)}
  const next=()=>{setGone(g=>[...g,i]);albumSound.flip();if(i>=ids.length-1){setStage('end');return}setTimeout(()=>{setI(i+1);setFlipped(false)},260)}
- return <div className="rk" style={club?livery(club):undefined} data-rare={stage==='pack'&&(draw.variants.some(v=>v!=='base')||ids.some(x=>slots.get(x)?.ace))||undefined} data-ace-inside={stage==='pack'&&ids.some(x=>slots.get(x)?.ace)||undefined}>
+ return <div className={`rk${stage==='stick'?' rk-wide':''}`} style={club?livery(club):undefined} data-rare={stage==='pack'&&(draw.variants.some(v=>v!=='base')||ids.some(x=>slots.get(x)?.ace))||undefined} data-ace-inside={stage==='pack'&&ids.some(x=>slots.get(x)?.ace)||undefined}>
   <div className="rk-top">
    <p className="alb-k">{stage==='pack'?(draw.why?copy.why[draw.why]:draw.already?'Today’s packet':'A packet for you'):stage==='end'?'All in':`Sticker ${i+1} of ${ids.length}`}</p>
    <button type="button" className="alb-mute min-h-tap" aria-pressed={muted} onClick={()=>setMuted(!muted)}>{muted?'Sound off':'Sound on'}</button>
@@ -66,7 +66,7 @@ export function Ritual({draw,wings,slots,pageOf,onStick,onDone,muted,setMuted}:{
    </div>
   </div>}
 
-  {stage==='stick'&&s&&w&&pageOf(cur!)&&<StickScene s={s} w={w} variant={draw.variants[i]!} page={pageOf(cur!)!} onStick={()=>onStick(cur!)}
+  {stage==='stick'&&s&&w&&pageOf(cur!)&&<StickScene s={s} w={w} variant={draw.variants[i]!} page={withStuck(pageOf(cur!)!,stuck)} onStick={()=>onStick(cur!)}
    onDone={ok=>{if(ok)setStuck(x=>new Set(x).add(cur!));setStage('stack');if(ok)next()}}/>}
 
   {stage==='end'&&<div className="rk-end">
