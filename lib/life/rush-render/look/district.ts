@@ -16,6 +16,7 @@ import type {District, DBuilding} from '@/lib/life/hood/district/build'
 import type {Rect} from '@/lib/life/rush/level'
 import {carriageway, approach} from '../../hood/district/carriageway'
 import {frontage, atEntrance as atDoorGap, leoforos} from './frontage'
+import {cutWay} from './cutWay'
 import {leoforosParts, leoforosSigns, wallSpots, type WallSpot} from './leoforosOutside'
 import {districtGates, GROUND_SIDES, bearingIn, type StandGate} from '@/lib/life/hood/district/standGates'
 import {bloomfieldEra, groundEra} from '@/lib/life/hood/district/groundEra'
@@ -56,6 +57,7 @@ export type DistrictCtx = {
   /** the street's year (the ground's look by era, the tram) and its town (which trees line the kerb) */
   year: number | null; town: 'tlv' | 'ath' | 'other'
   /** the story's year now: the street is built once, in his childhood's year, and he grows up in it */ yearNow?: () => number | null
+  /** the tunnel he goes in by, in the world: no door of the ground's own shell stands across it */ way?: THREE.Box3
   /** the stage's soft glow sprite (the town's lamps and signs use it) */
   glowTex?: THREE.Texture
   /** a phone with the sun's shadow (stage.ts phoneSun): the street's casters are laid for it too */
@@ -302,6 +304,8 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
     const col: Record<string, string> = {park: '#5d6f47', pitch: '#4c6e3e', playground: '#8a7a64', beach: '#e3d3ae'}
     for (const [k, a] of Object.entries(byKind)) {
       const m = new THREE.Mesh(keep(geo(a.pos, a.pos.map((v, i) => (i % 3 === 0 ? v : v) / 6).filter((_, i) => i % 3 !== 1), a.idx)), keep(new THREE.MeshStandardMaterial({color: k === 'park' ? '#ffffff' : x.banned(col[k]!) ? '#6a6b60' : col[k], map: k === 'park' ? tex('park', 5, 6) : null, roughness: 1, polygonOffset: true, polygonOffsetFactor: -1})))
+      // seen from the gate, the town's own grass lay over the walkway and the first steps of his end
+      if (k === 'pitch' && x.way) { const w = x.way, end = cutWay(m.geometry, new THREE.Matrix4(), new THREE.Box3(new THREE.Vector3(-17, -1, w.min.z - 20), new THREE.Vector3(17, 1, w.max.z))); if (end) m.geometry = keep(end) }
       m.receiveShadow = true; m.name = 'district-' + k; G.add(m)
     }
   }
@@ -1222,7 +1226,7 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
       ap.name = 'district-ground-forecourt'; ap.receiveShadow = true; envelope.add(ap)
     }
     if (d.club === 'hapoel-tel-aviv' && !newFace && d.turn != null) G.userData.oldGround = dressOldOutside({envelope, day: () => (G.getObjectByName('district-matchday') as THREE.Group | undefined) ?? null, place: outsidePlace(gs, d.turn), year: x.yearNow ?? (() => x.year), night: x.night, lite, keep, alive: () => !!G.parent,
-      clear: (px, pz) => !atEntrance({x: px, z: pz}, door, 1.4)})
+      clear: (px, pz) => !atEntrance({x: px, z: pz}, door, 1.4), way: x.way})
     // 2016–2018: shut for the rebuild (groundEra.ts closed; the clubs played in Netanya): the site's hoarding round the
     // ground on its forecourt, leaving the gates' fronts, and the gates dark
     if (era?.closed) { const hoard: Put[] = []
