@@ -18,8 +18,10 @@ export const BIG_ART: Readonly<Record<string, {art: WallArt; u: number; y: numbe
   'flat_cheap/The room': {art: 'pennants', u: 1.5, y: 1.65, w: 1.1, h: 0.6, frame: '#8a6a48'},
   // over the bed: a room that was slept in had one wall with nothing on it
   'flat_average/Bedroom': {art: 'ground', u: 2.1, y: 1.78, w: 1.15, h: 0.7, frame: '#f1ece2'},
+  // over the sofa, beside the way through
+  'flat_luxury/Living room': {art: 'ground', u: 1.42, y: 1.78, w: 1.5, h: 0.9, frame: '#23262b'},
   'flat_luxury/Bedroom': {art: 'sea', u: 2.4, y: 1.82, w: 1.5, h: 0.92, frame: '#2b2f33'},
-  'flat_average/Living room': {art: 'sea', u: 1.4, y: 1.65, w: 1.15, h: 0.7, frame: '#f1ece2'},
+  'flat_average/Living room': {art: 'sea', u: 1.05, y: 1.7, w: 1.1, h: 0.68, frame: '#f1ece2'},
 }
 
 export function wallArt(art: WallArt, club: string, second: string, seed = 1): THREE.CanvasTexture {

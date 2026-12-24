@@ -11,6 +11,8 @@ import {roomCut, type CutRoom} from './roomCut'
 import {surfaceMaterial} from './surfaces'
 import {CUT_WALL} from './home'
 import {wallSkin} from './wallSkin'
+import {layFloor, type SetName} from './roomKit'
+import {contactShade} from './contact'
 import {BIG_ART, FRAME_ART, wallArt, windowView, type WallArt} from './wallArt'
 import {rugTexture, type RugKind} from './rug'
 import {MATCH_BOARD, venueSigns} from '@/lib/life/hood/places/venueSigns'
@@ -49,6 +51,20 @@ const LOOK: Record<string, {wall: string; floor: string; trim: string; kind: 'bo
   flat_luxury: {wall: '#f1eee8', floor: '#b9b2a6', trim: '#2b2f3a', kind: 'tiles', warm: false},
 }
 
+/** what each place's floor is laid with: Tel Aviv's grey terrazzo tiles, Athens's poured mosaic and its parquet, oak in the new flat */
+function floorSet(id: string, club: string | null | undefined): [SetName, string, number] {
+  const gr = club === 'panathinaikos' || club === 'aek-athens' || club === 'olympiacos', mosaic: SetName = gr ? 'terrazzo-gr' : 'terrazzo-il'
+  switch (id) {
+    case 'office': case 'adult_home': return gr || id === 'office' ? ['parquet', '#ffffff', 0.85] : [mosaic, '#dccfc3', 0.6]
+    case 'flat_luxury': return ['oak', '#e2d6cd', 0.8]
+    case 'media': case 'flat_average': return gr ? ['parquet', '#f4ece6', 0.9] : id === 'media' ? ['oak', '#d8cdc4', 0.95] : [mosaic, '#dccfc3', 0.65]
+    case 'workshop': return ['concrete', '#ffffff', 0.9]
+    case 'training': return ['tile', '#dfe0e2', 0.6]
+    case 'business': return [mosaic, '#e4ddd6', 0.45]
+    default: return [mosaic, '#d9d3cc', 0.6]
+  }
+}
+
 function signTexture(text: string, bg: string, fg: string): THREE.CanvasTexture {
   const c = document.createElement('canvas'); c.width = 1024; c.height = 160
   const g = c.getContext('2d')!; g.fillStyle = bg; g.fillRect(0, 0, c.width, c.height); g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle'
@@ -74,8 +90,15 @@ export function dressVenue(c: VenueCtx): VenueDress {
   const box = keep(new THREE.BoxGeometry(1, 1, 1))
 
   /* the floors, room by room: grass with lines on the pitch, stone in the square, the place's own floor indoors */
-  const grass = keep(c.floor('concrete', std('#4f7a3c', {roughness: 0.95}))), stone = keep(c.floor('concrete', std('#a49e92', {roughness: 0.9}))), inner = keep(c.floor(lk.kind, surfaceMaterial(std, lk.kind === 'boards' ? 'parquet' : 'tile-square', lk.floor, {lite: c.lite, repeat: [12, 12], scale: 0.5})))
-  for (const r of p.rooms) { const m = new THREE.Mesh(box, r.open ? (p.id === 'park' ? stone : grass) : inner); m.scale.set(r.x1 - r.x0, y, r.z1 - r.z0); m.position.set((r.x0 + r.x1) / 2, y / 2, (r.z0 + r.z1) / 2); m.receiveShadow = true; scene.add(m) }
+  const grass = keep(c.floor('concrete', std('#4f7a3c', {roughness: 0.95}))), stone = keep(c.floor('concrete', std('#a49e92', {roughness: 0.9}))), inner = keep(std(lk.floor, {roughness: 0.7}))
+  let laid: THREE.MeshStandardMaterial | null = null
+  for (const r of p.rooms) { const m = new THREE.Mesh(box, r.open ? (p.id === 'park' ? stone : grass) : inner); m.scale.set(r.x1 - r.x0, y, r.z1 - r.z0); m.position.set((r.x0 + r.x1) / 2, y / 2, (r.z0 + r.z1) / 2); m.receiveShadow = true; scene.add(m)
+    if (r.open) continue
+    // the floor itself: a photographed one in its real metres (a drawn block of parquet was half a metre long, 24.12.2026)
+    const g = keep(new THREE.PlaneGeometry(r.x1 - r.x0, r.z1 - r.z0)), uv = g.getAttribute('uv') as THREE.BufferAttribute
+    for (let k = 0; k < uv.count; k++) uv.setXY(k, uv.getX(k) * (r.x1 - r.x0), uv.getY(k) * (r.z1 - r.z0))
+    const [set, tint, rough] = floorSet(p.id, c.club), floorM = new THREE.Mesh(g, laid ??= layFloor(keep(std(lk.floor, {roughness: 0.7})), set, c.lite, tint, rough))
+    floorM.rotation.x = -Math.PI / 2; floorM.position.set((r.x0 + r.x1) / 2, y + 0.004, (r.z0 + r.z1) / 2); floorM.receiveShadow = true; scene.add(floorM) }
   const doorstep = new THREE.Mesh(box, stone); doorstep.scale.set(p.door.w + 0.6, y, 1.2); doorstep.position.set(p.door.x, y / 2, fz - d * 0.4); scene.add(doorstep)
 
   /* the walls of every room; an open square gets a low fence instead, with a gap where the gate is */
@@ -399,11 +422,14 @@ export function dressVenue(c: VenueCtx): VenueDress {
     if (!p.dress.some(q => /lamp|fluorescent|fan/.test(q.prop) && q.side === 'm' && q.x > r.x0 && q.x < r.x1 && q.z > r.z0 && q.z < r.z1)) {
     const lamp = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.16, 0.26, 0.2, 16, 1, true)), keep(std(lk.warm ? '#d9c7a6' : '#e6e8ea', {side: THREE.DoubleSide, emissive: new THREE.Color(lk.warm ? '#ffcf91' : '#e8f0f6'), emissiveIntensity: 0.5})))
     lamp.position.set(mx, top - 0.55, mz); lamp.userData.role = 'cut'; scene.add(lamp); hung.push(lamp) } }
+  { const shut = p.rooms.filter(r => !r.open), shade = contactShade(shut, [...p.things.filter(q => q.h > 0.3 && !/wall|window|door|clock/.test(q.shape)), ...p.dress.flatMap(q => q.rect ? [q.rect] : [])]
+      .filter(q => shut.some(r => q.x0 >= r.x0 - 0.1 && q.x1 <= r.x1 + 0.1 && q.z0 >= r.z0 - 0.1 && q.z1 <= r.z1 + 0.1)), y + 0.016, keep)
+    if (shade) scene.add(shade) }
   if (balls.length) { const bm = keep(std('#efe8d8', {roughness: 0.8})), bg = keep(new THREE.IcosahedronGeometry(0.11, 1)); for (const b of balls) { const m = new THREE.Mesh(bg, bm); m.position.copy(b); scene.add(m) } }
   void second
 
   const mat = keep(std('#ffffff', {roughness: 0.8}))
-  const plaster = wallSkin(std, keep, c.lite)
+  const plaster = wallSkin(std, keep, c.lite, '#ffffff', {y, top})
   const pack = (list: Bx[], skin = mat) => { const im = new THREE.InstancedMesh(box, skin, Math.max(1, list.length)); list.forEach((b, i) => { im.setMatrixAt(i, b.m); im.setColorAt(i, b.c) }); im.count = list.length; im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; im.receiveShadow = true; im.frustumCulled = false; scene.add(im); return im }
   const mainM = pack(boxes)
   packed = list => { let i = 0; for (const b of list) { if (b.gone) continue; mainM.setMatrixAt(i, b.m); mainM.setColorAt(i, b.c); i++ } mainM.count = i; mainM.instanceMatrix.needsUpdate = true; if (mainM.instanceColor) mainM.instanceColor.needsUpdate = true }

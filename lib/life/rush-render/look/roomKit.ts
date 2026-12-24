@@ -19,8 +19,8 @@ import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 export const ROOM_KIT_ROOT = '/life/blender/rooms/'
 export type RoomAsset = 'flat-il' | 'flat-gr' | 'tunnel' | 'shop'
 /** the CC0 sets by name, and the metres one tile covers (pack.py → manifest.json `sets`) */
-const SETS = {'terrazzo-il': 1.6, 'terrazzo-gr': 1.2, tile: 1.05, concrete: 2.0, paint: 2.0, wood: 1.0, brick: 1.3} as const
-type SetName = keyof typeof SETS
+const SETS = {'terrazzo-il': 1.6, 'terrazzo-gr': 1.2, tile: 1.05, concrete: 2.0, paint: 2.0, wood: 1.0, brick: 1.3, parquet: 2.4, oak: 1.7} as const
+export type SetName = keyof typeof SETS
 
 /** which flat a town lives in: the Israeli cities share one, Athens has its own; the rest keep the flat drawn in code */
 export const flatOf = (town: string | null | undefined): RoomAsset | null =>
@@ -68,6 +68,21 @@ function tex(url: string, colour: boolean, repeat: number): Promise<THREE.Textur
     TEX.set(url, p)
   }
   return p
+}
+
+/** a floor in one of the kit's sets, in its real metres, for a room drawn in code: plain paint until the pictures arrive.
+ *  The geometry carries its UV in metres. The pictures are the kit's own, shared: never disposed with the room. */
+export function layFloor(m: THREE.MeshStandardMaterial, set: SetName, lite: boolean, tint = '#ffffff', rough = 1): THREE.MeshStandardMaterial {
+  if (typeof document === 'undefined') return m
+  let gone = false; m.addEventListener('dispose', () => { gone = true })
+  const rep = 1 / SETS[set]
+  void Promise.all([tex(setTexture(set, 'color', false), true, rep), tex(setTexture(set, 'rough', lite), false, rep), lite ? null : tex(setTexture(set, 'normal', false), false, rep)]).then(([map, r, normal]) => {
+    if (gone || !map) return
+    m.map = map; m.color.set(tint); m.roughness = rough
+    if (r) m.roughnessMap = r
+    if (normal) { m.normalMap = normal; m.normalScale.set(0.6, 0.6) }
+    m.needsUpdate = true })
+  return m
 }
 
 /** the bake shades the lamps' light as well as the ambient (k: how much of it) */
