@@ -7,6 +7,7 @@
  * Rule: life-cinema-layer. Words: CINEMA_WORDS (hood words).
  */
 import {useCallback, useEffect, useImperativeHandle, useRef, useState, forwardRef} from 'react'
+import {GateTicket} from './KeepObject'
 import css from './cinema.module.css'
 import {voicePlay, voiceStop} from '../voicePipe'
 import {CUT_CUE, cutMs, GATE, GATE_BEATS, gateWords, VOICE_MANIFEST, voiceUrl, type CinemaCut} from '@/lib/life/hood/cinema'
@@ -139,7 +140,7 @@ export const CinemaLayer = forwardRef<CinemaHandle, Props>(function CinemaLayer(
         return (
           <div className={css.cnGate} data-phase={m.phase} data-done={done ? '' : undefined} style={style(main.ms)} data-life="cinema-gate">
             <small>{w(gw.kicker, gv)}</small>
-            <div className={css.cnGateThing} aria-hidden="true"><i /><i /></div>
+            {m.phase === 'in' || m.phase === 'late' ? <div aria-hidden="true"><GateTicket key={String(done)} torn={done} late={m.phase === 'late'} /></div> : <div className={css.cnGateThing} aria-hidden="true"><i /><i /></div>}
             <p>{w(done ? gw.done : gw.line, gv)}</p>
             {!done && <button type="button" className="min-h-tap" data-verb={GATE_BEATS[m.phase].verb} onClick={() => pressRef.current?.()}>{w(gw.verb)}</button>}
           </div>

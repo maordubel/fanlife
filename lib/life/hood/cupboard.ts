@@ -29,7 +29,7 @@ export const stubKept = (m: Pick<Mission, 'id' | 'day' | 'place' | 'converge'> |
 export const FIRST_SHIRT_AGE = 7
 export type Hung = KitThing & {how: 'first' | 'bought'}
 export type OnRail = KitThing & {price: number; can: boolean}
-export type Kept = {/** the seamstress mended it: the mend shows */ mended?: boolean; id: string; nameKey: string; mission: string; age: number; year: number | null; lineKey: string; momentKey: string | null; film: FilmId | null; art: string | null}
+export type Kept = {/** the seamstress mended it: the mend shows */ mended?: boolean; id: string; nameKey: string; mission: string; /** null: it came in the street, and no record says when */ age: number | null; year: number | null; lineKey: string | null; momentKey: string | null; film: FilmId | null; art: string | null}
 export type Stub = {mission: string; date: string; result: string; title: string; watch: boolean; /** he cut this night's report from the paper the morning after (home.ts) */ clipped?: boolean; /** a big night: how he lived it (the stub of that version, `story/heist.ts`) */ how?: 'inside' | 'gate' | 'radio' | 'witness'}
 /** DAD'S RAIL (4.6 the cupboard): his shirts, the club's seasons before the boy could wear one, hung beside his under his name */
 export type DadsRail = {shirts: KitThing[]; gaveOne: boolean}
@@ -45,15 +45,15 @@ export function seasonsLived(things: HoodThings | null | undefined, born: number
   return (things?.kits ?? []).filter(k => k.year >= from && k.year <= to)
 }
 
-export function cupboardOf(o: {things: HoodThings | null | undefined; born: number | null | undefined; age: number; money: number; keeps: readonly string[]; /** the gesture he chose at a chapter's end, by mission */ moments: Readonly<Record<string, string>>; sources: readonly KeepSource[]; /** kit years bought off the rail */ shirts: readonly number[]; cards: readonly string[]; stubs: readonly Stub[]; /** the cupboard chapter's answer (`story:dads-rail`), once he has cleared the flat */ dadsRail?: string | null; /** keep ids the seamstress mended (`streetPeople.mendedOf`) */ mended?: readonly string[]}): Cupboard {
+export function cupboardOf(o: {things: HoodThings | null | undefined; born: number | null | undefined; age: number; money: number; keeps: readonly string[]; /** the gesture he chose at a chapter's end, by mission */ moments: Readonly<Record<string, string>>; sources: readonly KeepSource[]; /** the line it came with, when no mission gave it (keepFrom.ts) */ noted?: (keep: string) => string | null; /** kit years bought off the rail */ shirts: readonly number[]; cards: readonly string[]; stubs: readonly Stub[]; /** the cupboard chapter's answer (`story:dads-rail`), once he has cleared the flat */ dadsRail?: string | null; /** keep ids the seamstress mended (`streetPeople.mendedOf`) */ mended?: readonly string[]}): Cupboard {
   const first = o.keeps.includes('shirt') ? kitOfYear(o.things, yearOf(o.born, FIRST_SHIRT_AGE)) : null
   const lived = seasonsLived(o.things, o.born, o.age)
   const bought = lived.filter(k => o.shirts.includes(k.year) && k.year !== first?.year)
   const rail: Hung[] = [...(first ? [{...first, how: 'first' as const}] : []), ...bought.map(k => ({...k, how: 'bought' as const}))].sort((a, b) => a.year - b.year)
   const shop: OnRail[] = first ? lived.filter(k => !rail.some(h => h.year === k.year)).map(k => ({...k, price: SHIRT_PRICE, can: o.money >= SHIRT_PRICE})) : []
-  const shelf: Kept[] = o.keeps.flatMap(k => {
+  const shelf: Kept[] = o.keeps.flatMap((k): Kept[] => {
     const s = o.sources.find(x => x.keep === k)
-    if (!s) return []
+    if (!s) return [{...(o.mended?.includes(k) ? {mended: true} : {}), id: k, nameKey: `story.keep.${k}`, mission: '', age: null, year: null, lineKey: o.noted?.(k) ?? null, momentKey: null, film: FILM_OF_KEEP[k] ?? null, art: null}]
     const m = o.moments[s.mission]
     return [{...(o.mended?.includes(k) ? {mended: true} : {}), id: k, nameKey: `story.keep.${k}`, mission: s.mission, age: s.age, year: yearOf(o.born, s.age), lineKey: `story.m.${s.mission}.aftermath`, momentKey: m ? `story.moment.${s.mission}.${m}.after` : null, film: FILM_OF_KEEP[k] ?? null, art: k === 'shirt' ? first?.src ?? null : null}]
   })

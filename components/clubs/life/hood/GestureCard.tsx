@@ -5,7 +5,9 @@
  * Round 4: a dialog of the card system (card/Card.tsx), the painted plate behind it.
  */
 import type {GestureView} from '@/lib/life/hood/gesture'
+import {thingOfAnswer, thingOnCard} from '@/lib/life/hood/saidThing'
 import {LgCard} from './card/Card'
+import {KeepInsert, KeepObject} from './KeepObject'
 import c from './card/card.module.css'
 
 const GLYPH: Record<GestureView['picks'][number]['icon'], string> = {
@@ -23,15 +25,17 @@ const GLYPH: Record<GestureView['picks'][number]['icon'], string> = {
 }
 
 export function GestureCard({w, view, plate, onPick}: {w: (k: string, v?: Record<string, string>) => string; view: GestureView; plate?: string | null; onPick: (id: string) => void}) {
+  const thing = thingOnCard(null, view.sayKey, view.titleKey)
   return (
     <LgCard kind="dialog" tone="warm" label={w(view.titleKey)} kicker={w(view.kickerKey, view.sayArgs)} title={w(view.titleKey)} plate={plate} life="hood-gesture"
-      actions={view.picks.map((p, i) => (
+      actions={view.picks.map((p, i) => { const said = thingOfAnswer(p.key), held = said?.id === thing?.id ? null : said; return (
         <button key={p.id} type="button" className={c.pick + ' min-h-tap'} style={{'--i': i} as React.CSSProperties} data-life={`hood-gesture-${p.id}`} onClick={() => onPick(p.id)}>
-          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={GLYPH[p.icon]} /></svg>
+          {held ? <KeepObject art={held.art} id={held.id} size="s" className={c.held} /> : <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={GLYPH[p.icon]} /></svg>}
           <span>{w(p.key, p.args)}</span>
         </button>
-      ))}>
+      ) })}>
       <p className={c.say} data-gesture={view.id}>{w(view.sayKey, view.sayArgs)}</p>
+      {thing && <KeepInsert things={[thing]} small />}
     </LgCard>
   )
 }

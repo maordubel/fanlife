@@ -198,7 +198,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `props/aircon` | aircon | any | every club | 1230 | 354 | 1.8 · 0.59 · 0.37 | venueDress, district |
 | `props/alarm-clock` | alarm, clock | any | every club | 1731 | 229 | 0.13 · 0.17 · 0.07 | venueDress, face, homeStory |
 | `props/armchair` | armchair | any | every club | 5400 | 547 | 0.85 · 1.07 · 0.77 | chapter2023late, chapterCombos, venueDress +6 |
-| `props/ball` | ball, street football | any | every club | 2098 | 270 | 0.51 · 0.22 · 0.22 | HoodHost, chapterStageA, bible +33 |
+| `props/ball` | ball, street football | any | every club | 2098 | 270 | 0.51 · 0.22 · 0.22 | HoodHost, ObjectAction, chapterStageA +37 |
 | `props/barrier` | barrier, matchday, gate, obstacle | any | every club | 3600 | 270 | 1.56 · 1.11 · 0.44 | HoodHost, castBook, scenes +6 |
 | `props/basket` | basket | any | every club | 3604 | 293 | 0.37 · 0.22 · 0.27 | chapter2023late, flight, worker-talks.gen +2 |
 | `props/basket-wicker` | basket, wicker | any | every club | 2338 | 269 | 0.38 · 0.12 · 0.29 | venueDress |
@@ -209,7 +209,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `props/boombox` | boombox, music, radio | 1985–2000 | every club | 2180 | 370 | 0.72 · 0.47 · 0.19 | venueDress, homeStory |
 | `props/bottles` | bottles, bar, kiosk | any | every club | 3898 | 460 | 0.68 · 0.33 · 0.08 | activities, gigs, tables +14 |
 | `props/bowl-wood` | bowl, wood | any | every club | 1600 | 271 | 0.13 · 0.07 · 0.12 | venueDress, homeStory |
-| `props/box` | box, carry, stock | any | every club | 2100 | 222 | 0.39 · 0.34 · 0.52 | UiQa, HoodHost, PeopleWork +44 |
+| `props/box` | box, carry, stock | any | every club | 2100 | 222 | 0.39 · 0.34 · 0.52 | UiQa, HoodHost, PeopleWork +47 |
 | `props/broom` | broom | any | every club | 1599 | 170 | 0.42 · 1.2 · 0.56 | venueDress, canon, hapoel-tel-aviv +1 |
 | `props/cabinet-painted` | cabinet, painted | any | every club | 966 | 220 | 1 · 2.57 · 0.73 | venueDress |
 | `props/caged-lamp` | caged, lamp | any | every club | 2217 | 281 | 1.16 · 0.75 · 0.31 | venueDress, panes |
@@ -223,11 +223,11 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `props/clay-pot` | clay, pot | any | every club | 2098 | 232 | 0.27 · 0.22 · 0.26 | **not named in code** |
 | `props/cleaner` | cleaner | any | every club | 1600 | 181 | 0.16 · 0.32 · 0.12 | home |
 | `props/clipboard` | clipboard | any | every club | 1600 | 150 | 0.23 · 0.04 · 0.34 | venue |
-| `props/clock` | clock | any | every club | 2107 | 256 | 0.32 · 0.32 · 0.05 | GlassShell, beats, callbackBeats +54 |
+| `props/clock` | clock | any | every club | 2107 | 256 | 0.32 · 0.32 · 0.05 | GlassShell, beats, callbackBeats +56 |
 | `props/coffee-table` | coffee, table | 1975–2002 | every club | 952 | 222 | 1.8 · 0.55 · 0.66 | venueDress, where, worker-talks.gen +2 |
 | `props/coffee-table-round` | coffee, table, round | 2003– | every club | 4044 | 286 | 1.3 · 0.49 · 1.3 | homeStory |
 | `props/covered-car` | covered, car | any | every club | 4577 | 395 | 1.79 · 1.41 · 4.35 | **not named in code** |
-| `props/crate` | crate, carry, kiosk | any | every club | 3900 | 241 | 0.51 · 0.25 · 0.41 | era, face, hallBowl +3 |
+| `props/crate` | crate, carry, kiosk | any | every club | 3900 | 241 | 0.51 · 0.25 · 0.41 | era, keepArt, thingWords +5 |
 | `props/crate-wood` | crate, wood, chest, carry | any | every club | 1700 | 246 | 0.82 · 0.35 · 0.41 | era, venueDress, arena +2 |
 | `props/crate-wood-2` | crate, wood, chest, carry | any | every club | 1598 | 233 | 0.53 · 0.46 · 1.16 | venueDress |
 | `props/cutting-board` | cutting, board | any | every club | 1600 | 228 | 0.45 · 0.04 · 0.25 | home |
@@ -256,8 +256,8 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `props/jug` | jug | any | every club | 2100 | 114 | 0.27 · 0.21 · 0.17 | partizan-belgrade, local, home |
 | `props/kettle` | kettle | any | every club | 5432 | 287 | 0.32 · 0.3 · 0.25 | panes, home |
 | `props/kitchen-table` | kitchen, table | any | every club | 600 | 185 | 2.41 · 0.96 · 1.14 | home, where, worker-talks.gen +5 |
-| `props/ladder` | ladder, painting, banner | any | every club | 2099 | 273 | 0.96 · 1.33 · 0.5 | venueDress, hapoel-tel-aviv, panathinaikos +5 |
-| `props/laptop` | laptop | 2003– | every club | 2701 | 248 | 0.65 · 0.54 · 0.49 | home, side, routesB +1 |
+| `props/ladder` | ladder, painting, banner | any | every club | 2099 | 273 | 0.96 · 1.33 · 0.5 | keepArt, venueDress, hapoel-tel-aviv +7 |
+| `props/laptop` | laptop | 2003– | every club | 2701 | 248 | 0.65 · 0.54 · 0.49 | keepArt, thingWords, home +3 |
 | `props/lemon` | lemon | any | every club | 1600 | 207 | 0.07 · 0.1 · 0.07 | home |
 | `props/long-life-food` | long, life, food | any | every club | 1644 | 227 | 0.52 · 0.24 · 0.11 | **not named in code** |
 | `props/lounge-chair` | lounge, chair | any | every club | 3600 | 516 | 1.01 · 1.17 · 1.19 | venueDress |
@@ -282,7 +282,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `props/planter` | planter | any | every club | 2699 | 272 | 0.91 · 0.42 · 0.41 | venueDress |
 | `props/planter-2` | planter | any | every club | 900 | 118 | 1.25 · 0.45 · 0.46 | venueDress |
 | `props/postcards` | postcards | any | every club | 1600 | 203 | 0.68 · 0.55 · 0 | venueDress |
-| `props/pot` | pot | any | every club | 2098 | 193 | 0.26 · 0.18 · 0.18 | panes, worker-talks.gen, hush +2 |
+| `props/pot` | pot | any | every club | 2098 | 193 | 0.26 · 0.18 · 0.18 | panes, keepArt, worker-talks.gen +4 |
 | `props/potted-plant-2` | potted, plant | any | every club | 4493 | 696 | 0.7 · 0.84 · 0.66 | panes, homeStory |
 | `props/projector-screen` | projector, screen | any | every club | 1738 | 348 | 1.09 · 1.8 · 0.92 | **not named in code** |
 | `props/pub-table` | pub, table | any | every club | 4254 | 338 | 0.8 · 0.75 · 0.8 | venueDress, venue |
@@ -307,7 +307,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `props/stove` | stove | any | every club | 3689 | 262 | 0.5 · 0.86 · 0.64 | home, venueDress, panes +4 |
 | `props/street-lamp` | street, lamp | any | every club | 3795 | 197 | 0.7 · 3.87 · 0.39 | panes |
 | `props/street-lamp-2` | street, lamp | any | every club | 3189 | 205 | 0.38 · 1.67 · 0.81 | **not named in code** |
-| `props/suitcase` | suitcase, bag, away day, carry | any | every club | 2708 | 418 | 1.61 · 0.57 · 0.23 | checklist, venueDress, home |
+| `props/suitcase` | suitcase, bag, away day, carry | any | every club | 2708 | 418 | 1.61 · 0.57 · 0.23 | checklist, keepArt, venueDress +2 |
 | `props/tall-side-table` | tall, side, table | any | every club | 1600 | 198 | 0.38 · 0.76 · 0.38 | **not named in code** |
 | `props/tea-set` | tea, set | any | every club | 3900 | 226 | 0.92 · 0.16 · 0.48 | venueDress, venue |
 | `props/toolbox` | toolbox | any | every club | 3000 | 246 | 0.4 · 0.35 · 0.29 | venueDress |
@@ -337,7 +337,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `blender/rooms/flat-gr` | room, home, walls | any | ath | 12552 | 248 | 10.4 · 2.53 · 13.2 | home, roomKit |
 | `blender/rooms/flat-il` | room, home, walls | any | tlv | 12060 | 238 | 10.4 · 2.53 · 13.2 | home, roomKit |
 | `blender/rooms/home-flat` | room, home, walls | any | every club | 96940 | 959 | 10.98 · 2.98 · 13.48 | shopSet |
-| `blender/rooms/shop` | room, club shop | any | every club | 25668 | 479 | 12.68 · 3.47 · 14.84 | UiQa, HoodHost, script +16 |
+| `blender/rooms/shop` | room, club shop | any | every club | 25668 | 479 | 12.68 · 3.47 · 14.84 | UiQa, HoodHost, things +18 |
 | `blender/rooms/shop-fanlife` | room, club shop, shirts | any | every club | 100844 | 827 | 7.1 · 3.4 · 11.45 | shopSet |
 | `blender/rooms/tunnel` | stadium, tunnel, matchday, stand | any | every club | 4268 | 88 | 6.4 · 3.78 · 11.6 | HoodHost, soundScene, cards +15 |
 | `rush/models/home` | room, home, furniture | any | every club | 3436 | 285 | 8.99 · 2.64 · 6.09 | page, CityMap, HoodHost +177 |

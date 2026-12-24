@@ -185,6 +185,9 @@ const PRES_AFTER: Record<Presence, string> = {
 }
 /** his radio was the kiosk's: the same night, told from the counter */
 const KIOSK_SAID = 'At the kiosk. He heard it first, then all of us.', KIOSK_TOLD = 'You tell it from the kiosk: his radio on the counter, nobody buying anything.'
+/** he missed the last bus: it came to him on a shop's radio */
+const GLASS_SAID = 'On a shop radio, with my nose to the glass.', GLASS_TOLD = 'You tell it from the shop window: a radio inside, your nose to the glass.'
+const heardAt = (way: unknown, p: Presence, kiosk: string, glass: string): string | null => (p !== 'radio' ? null : way === 'kiosk' ? kiosk : way === 'bus' ? glass : null)
 const TOLD_WITH: Record<Company | 'home' | 'kiosk' | 'wall' | 'next-room', string> = {
   dad: 'Your father. You say him first.', mate: 'Your mate, and his scarf.', crew: 'The crew, every one of them, by name.',
   alone: 'Nobody, you came alone. Then everybody around you.', partner: 'Your other half, hoarse for a week after.', child: 'The little one, on your shoulders.',
@@ -196,7 +199,7 @@ function besideHim(r: GreatRow, company: Company, p: Presence, age: number, way:
   // his father takes him by the hand wherever they hear it; a boy's mate stands with him at the radio on a night abroad
   if (company === 'dad' || ((company === 'mate' || company === 'crew') && farAway(r) && age < TRIP_AGE)) return TOLD_WITH[company === 'crew' ? 'mate' : company]
   // they set out together and missed the bus, or the gate was shut on them: they were together all the same
-  if (way && way !== 'kiosk' && way !== 'trip') return TOLD_WITH[company] ?? TOLD_WITH.alone
+  if (way && way !== 'kiosk' && way !== 'trip' && company !== 'alone') return TOLD_WITH[company] ?? TOLD_WITH.alone
   if (p === 'radio' || p === 'home') return way === 'kiosk' ? TOLD_WITH.kiosk : TOLD_WITH[company === 'partner' ? 'next-room' : 'home']
   return p === 'outside' ? TOLD_WITH.wall : TOLD_WITH[company] ?? TOLD_WITH.alone
 }
@@ -305,7 +308,7 @@ const PAPER: Record<string, [string, string]> = {
   home: ['neighbour', 'The neighbour waves the paper over the fence'],
 }
 export function morningDrama(r: GreatRow, s: State, place: string): Built {
-  const k = greatKey(r), id = morningId(k), n = r.night, [sp, paper] = PAPER[place] ?? PAPER.kiosk!, h0 = heroesOf(n), h = {names: h0.names.map(nameOf), scorers: h0.scorers}, first = h.scorers ? h.names[0]! : '', title = titleShown(n.title)!, kiosk = s.flags[inFlag(k)] === 'kiosk' && s.flags[`pres:${nightId(k)}`] === 'radio'
+  const k = greatKey(r), id = morningId(k), n = r.night, [sp, paper] = PAPER[place] ?? PAPER.kiosk!, h0 = heroesOf(n), h = {names: h0.names.map(nameOf), scorers: h0.scorers}, first = h.scorers ? h.names[0]! : '', title = titleShown(n.title)!
   const pres = isPresence(s.flags[`pres:${nightId(k)}`]) ? s.flags[`pres:${nightId(k)}`] as Presence : 'home'
   const keep = `gn-paper-${k}`, today = todayOf(s)
   const cheer = r.out ? 'Won it. Still out. Proud anyway.' : h.scorers ? (h.names.length === 1 ? mk('{first}! Did you see {first}? I’ll be saying that name till I die.', {first}) : mk('{names}! I’ll be saying those names till I die.', {names: list(h.names)}))
@@ -315,7 +318,7 @@ export function morningDrama(r: GreatRow, s: State, place: string): Built {
     {id: 'paper', label: 'Buy the paper and keep the back page', lines: ln([['n', 'You fold it so the score is on the outside.']]), note: mk('The back page is yours: “{title}”.', {title}), needs: {money: FARE}, fx: [{money: -FARE}, {keep}], aff: 0, trust: 0,
       short: {label: 'Read it over somebody’s shoulder', lines: ln([['n', 'You read it twice over a stranger’s shoulder. He lets you.']]), note: 'You read the paper over a stranger’s shoulder.'}},
     {id: 'sing', label: sing, lines: ln([['n', 'The street joins in by the second line.']]), note: h.scorers ? mk('You sang {first} down the street. The street sang back.', {first}) : 'You sang it down the street. The street sang back.', fx: [{rep: 1}], aff: 0, trust: 0},
-    {id: 'tell', label: 'Tell them where you were', lines: ln([['n', kiosk ? KIOSK_TOLD : PRES_TOLD[pres]]]), note: 'You told it as it was.', fx: [{bond: sp, n: 1}], aff: 0, trust: 0},
+    {id: 'tell', label: 'Tell them where you were', lines: ln([['n', heardAt(s.flags[inFlag(k)], pres, KIOSK_TOLD, GLASS_TOLD) ?? PRES_TOLD[pres]]]), note: 'You told it as it was.', fx: [{bond: sp, n: 1}], aff: 0, trust: 0},
   ]
   const drama = {id, origin: origin(r, 'morning'), who: `at:${place}`, from: s.age, to: s.age, title: mk('The morning after · {kind}', {kind: mk(KIND[r.kind])}),
     lines: ln([['n', mk('The morning after. {paper}: “{title}”.', {paper: mk(paper), title})], [sp, cheer]]), choices, openFx: [{flag: GREAT_TODAY, v: today}] as Effect[]}
@@ -330,7 +333,7 @@ export function memoryDrama(r: GreatRow, s: State, place: string): Built | null 
   const asker = s.age >= 30 && little ? 'child' : 'mate'
   const beside = besideHim(r, company, p, Number(s.flags[ageFlag(k)] ?? s.age), s.flags[inFlag(k)])
   const choices: DChoice[] = [
-    {id: 'true', label: 'Tell it as it was', lines: ln([['hero', p === 'radio' && s.flags[inFlag(k)] === 'kiosk' ? KIOSK_SAID : PRES_SAID[p]]]), note: 'You told it as it was.', aff: 0, trust: 0, fx: [{rep: 1}]},
+    {id: 'true', label: 'Tell it as it was', lines: ln([['hero', heardAt(s.flags[inFlag(k)], p, KIOSK_SAID, GLASS_SAID) ?? PRES_SAID[p]]]), note: 'You told it as it was.', aff: 0, trust: 0, fx: [{rep: 1}]},
     // nobody to name, or a hundred he never knew: said, not played
     {id: 'who', label: 'Name everyone who was with you', lines: ln([['n', beside]]), aff: 0, trust: 0,
       ...(beside === TOLD_WITH.home ? {note: 'You said it plainly: you and the radio.'} : beside === TOLD_WITH.wall ? {note: 'You never learned their names. You remember the noise.'}

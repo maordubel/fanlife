@@ -18,6 +18,7 @@
 .stubs { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; list-style: none; padding: 0; margin: 0; }
 .stubs li { position: relative; display: grid; gap: 4px; padding: 10px 12px 12px; border-radius: var(--r-2); background: var(--lg-cream); color: var(--lg-navy); rotate: var(--tilt, 0deg); border-inline-start: 6px solid var(--lg-club); }
 .stubs li[data-ground] { border-inline-start-style: dashed; }
+.stubArt { position: absolute; inset-block-start: 6px; inset-inline-end: 6px; } .stubs li[data-ground] { padding-inline-end: 4.4rem; min-block-size: 4rem; }
 .stubs b { font-family: var(--lg-head); font-size: var(--fs-3); line-height: var(--lh-2); text-transform: uppercase; }
 .stubs span { font-family: var(--lg-head); font-size: var(--fs-2); letter-spacing: var(--ls-label); text-transform: uppercase; opacity: .9; }
 .stubs small { font-size: var(--fs-2); line-height: var(--lh-3); }

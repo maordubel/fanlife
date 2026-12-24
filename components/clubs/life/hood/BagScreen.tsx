@@ -5,15 +5,13 @@ import {useState} from 'react'
 import type {BagId, BagItem} from '@/lib/life/hood/bag'
 import type {CardThing, StickerWing} from '@/lib/life/hood/things'
 import {LifeSticker} from './LifeSticker'
-import {Icon, type IconName} from './Icons'
+import {bagArt, type Art} from '@/lib/life/hood/keepArt'
+import {Icon} from './Icons'
+import {KeepObject} from './KeepObject'
 import css from './hood.module.css'
 import {useHoldLane} from './card/bus'
 
 type W = (k: string, extra?: Record<string, string>) => string
-const ICON: Record<string, IconName> = {scarf: 'scarf', ticket: 'ticket', pass: 'pass', bag: 'bag', batteries: 'battery', 'dads-scarf': 'scarf', 'carry:battery': 'battery', 'keep:scarf': 'scarf', 'keep:ticket': 'ticket', 'keep:box': 'pass'}
-/** a story thing: its own icon where there is one, a bag for what he carries, the ticket's half for what went in the Box */
-const iconOf = (id: BagId): IconName => ICON[id] ?? (id.startsWith('carry:') ? 'bag' : id.startsWith('keep:') ? 'ticket' : 'bag')
-
 /** the supporter, drawn: jacket, trousers, and the terrace scarf in the club's colours when it is worn */
 function Figure({scarf, accent, second}: {scarf: boolean; accent: string; second: string}) {
   return (
@@ -38,9 +36,13 @@ function Figure({scarf, accent, second}: {scarf: boolean; accent: string; second
   )
 }
 
-export function BagScreen({w, items, cards = [], cardsAll = 0, wing, accent, second, onWear, onClose, onTab, onCupboard, onAlbum}: {w: W; /** the album on the glass (a page to a season) */ onAlbum?: () => void; items: BagItem[]; /** THE ALBUM's stickers found in the street */ cards?: CardThing[]; cardsAll?: number; /** THE ALBUM's wing: the stickers wear its face */ wing?: StickerWing; accent: string; second: string; onWear: (on: boolean) => void; onClose: () => void; onTab: () => void; /** to what the life kept (the cupboard) */ onCupboard?: () => void}) {
+export function BagScreen({w, items: held, cards = [], cardsAll = 0, wing, year = null, hand = null, accent, second, onWear, onClose, onTab, onCupboard, onAlbum}: {w: W; /** the album on the glass (a page to a season) */ onAlbum?: () => void; items: BagItem[]; /** THE ALBUM's stickers found in the street */ cards?: CardThing[]; cardsAll?: number; /** THE ALBUM's wing: the stickers wear its face */ wing?: StickerWing; /** the street's year: how a ticket was made then */ year?: number | null; /** this week's ticket (places/ticketOffice.ts) */ hand?: Art | null; accent: string; second: string; onWear: (on: boolean) => void; onClose: () => void; onTab: () => void; /** to what the life kept (the cupboard) */ onCupboard?: () => void}) {
   useHoldLane()
+  // the ticket's slot is empty until the window sells him one; then it holds it, and what is left of it after the gate
+  const items = hand ? held.map((i): BagItem => (i.id === 'ticket' ? {...i, state: 'carried', descKey: hand.look === 'stub' ? 'hood.ticket.gate.sub' : 'hood.ticket.seat'} : i)) : held
   const [sel, setSel] = useState<BagId>('scarf')
+  /** each thing as itself (keepArt.ts); the ticket's slot is this week's own when he has one: whole, then its stub */
+  const drawn = (i: BagItem): Art | null => (i.id === 'ticket' && hand ? hand : bagArt(i.id))
   const it = items.find(i => i.id === sel) ?? items[0]!
   const wearing = items.find(i => i.id === 'scarf')?.worn ?? false
   const stateWord = it.state === 'locked' ? w('hood.bag.locked') : it.state === 'empty' ? w('hood.bag.empty') : it.state === 'carried' ? w('hood.bag.carrying') : it.worn ? w('hood.bag.worn') : ''
@@ -60,14 +62,14 @@ export function BagScreen({w, items, cards = [], cardsAll = 0, wing, accent, sec
               <button key={i.id} type="button" className={css.lgSlot + ' min-h-tap'} data-state={i.state} aria-pressed={sel === i.id} onClick={() => setSel(i.id)}>
                 {i.worn && <span className={css.lgSlotWorn} aria-hidden="true" />}
                 {i.count > 1 && <span className={css.lgSlotCount}>{w('hood.bag.count', {n: String(i.count)})}</span>}
-                {i.art && i.state !== 'locked' ? <img className={css.lgSlotArt} src={i.art} alt="" decoding="async" /> : <Icon n={i.state === 'locked' ? 'lock' : iconOf(i.id)} />}
+                {i.art && i.state !== 'locked' ? <img className={css.lgSlotArt} src={i.art} alt="" decoding="async" /> : i.state !== 'locked' && drawn(i) ? <KeepObject art={drawn(i)!} id={i.id} year={year} className={css.lgSlotThing} /> : <Icon n={i.state === 'locked' ? 'lock' : 'bag'} />}
                 <span>{w(i.nameKey)}</span>
               </button>
             ))}
           </div>
           <div className={css.lgInfo + ' ' + css.lgDetail} aria-live="polite">
             {stateWord && <span className={css.lgInfoFlag}>{stateWord}</span>}
-            {it.art && it.state !== 'locked' && <img className={css.lgDetailArt} src={it.art} alt="" decoding="async" />}
+            {it.art && it.state !== 'locked' ? <img className={css.lgDetailArt} src={it.art} alt="" decoding="async" /> : it.state !== 'locked' && it.state !== 'empty' && drawn(it) && <KeepObject key={it.id} art={drawn(it)!} id={it.id} year={year} size="l" className={css.lgDetailThing} />}
             <h2>{w(it.nameKey)}</h2>
             {it.note && <p className={css.lgInfoNote}>{it.note}</p>}
             <p>{w(it.descKey)}</p>

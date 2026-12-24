@@ -2,10 +2,15 @@
  * LIFE · the ticket office: the window sells this week's match. One ticket a week, at the screenplay's one price
  * (`TICKET_PRICE`, the kiosk window's own), and the stub stays: the first one goes in his Box. Pure.
  */
+import {ticketNow, type Art} from '../keepArt'
 import {TICKET_PRICE} from '../story/heist'
 import type {StoryState} from '../story/types'
 
 export const ticketFlag = (week: number): string => `ticket:week:${week}`
+/** … and torn at the gate this week: from then on it is a stub */
+export const tornFlag = (week: number): string => `ticket:torn:${week}`
+/** this week's ticket as he holds it: whole until the bar turns, then its stub; null when he bought none */
+export const ticketHand = (s: Pick<StoryState, 'flags' | 'week'>): Art | null => ticketNow({bought: !!s.flags[ticketFlag(s.week)], through: !!s.flags[tornFlag(s.week)]})
 export const STUB_KEEP = 'first-stub'
 export type TicketAt = 'window' | 'price' | 'seat' | 'queue'
 

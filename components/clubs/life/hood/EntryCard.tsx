@@ -4,6 +4,7 @@
  * PREVIOUSLY when a life is continued. A ticket, not a form: his name big, the stamp (age · year · town), the people, one
  * line, one button. Drawn on the UI round's card system (LgCard). No words in code.
  */
+import {KeepObject} from './KeepObject'
 import css from './entry.module.css'
 import {CardBtn, LgCard} from './card/Card'
 
@@ -40,6 +41,7 @@ export function LifeSoFar({w, stubs}: {w: W; stubs: {id: string; title: string; 
         <ol className={css.stubs}>{stubs.map((s, i) => {
           const how = s.how ? w(s.how) : null
           return <li key={s.id} data-ground={s.matchday ? 'true' : undefined} style={{['--tilt' as string]: `${((i * 37) % 7) - 3}deg`}}>
+            {s.matchday && <KeepObject art={{look: 'stub', v: 'match'}} id={s.id} size="s" className={css.stubArt} />}
             <b>{w(s.title)}</b><span>{w('story.entry.life.age', {age: String(s.age)})}{s.matchday ? ` · ${w('story.entry.life.ground')}` : ''}</span>
             {how && !how.startsWith('story.') && <small>{how}</small>}
           </li>

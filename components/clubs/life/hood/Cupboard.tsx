@@ -4,7 +4,9 @@ import {langDir, screenLang} from '@/lib/life/hood/lang'
 import type {Cupboard as Model, Kept} from '@/lib/life/hood/cupboard'
 import type {FilmId} from '@/lib/life/hood/film'
 import type {KioskWindow, WardrobeView} from '@/lib/life/hood/wardrobe'
+import {keepArt} from '@/lib/life/hood/keepArt'
 import {Icon} from './Icons'
+import {KeepObject} from './KeepObject'
 import css from './hood.module.css'
 import {useHoldLane} from './card/bus'
 import sc from './screens.module.css'
@@ -15,10 +17,11 @@ const Hanger = () => <svg className={sc.hanger} viewBox="0 0 60 30" aria-hidden=
 type W = (k: string, extra?: Record<string, string>) => string
 
 function Tag({w, k}: {w: W; k: Kept}) {
+  if (k.age === null) return null
   return <small className={css.lgCupWhen}>{k.year !== null ? w('hood.cup.when', {age: String(k.age), year: String(k.year)}) : w('hood.cup.when.age', {age: String(k.age)})}</small>
 }
 
-export function Cupboard({rounds, w, c, crest, art, links, onBuy, onFilm, onClose, onTab, ward = null, kiosk = null, onWear, onLucky, onRetire, onAgain, realShop = null, onRealShop, canGive, onGive, given = [], memories = []}: {rounds?: import('react').ReactNode; w: W; /** U17 · the aftermaths he chose to remember */ memories?: readonly {id: string; title: string}[]; /** U07 · Given to: what he gave away and to whom (give.ts) */ given?: readonly {thing: string; to: string}[]; /** the real shop's door, from eighteen only (`realShop.ts`) */ realShop?: string | null; onRealShop?: () => void; /** U28: a kept thing he may give away (give.ts) */ canGive?: (id: string) => boolean; onGive?: (id: string) => void; /** his shirts: tap one to put it on (`wardrobe.ts`) */ ward?: WardrobeView | null; /** the shirt in the kiosk's window, only when he came from the kiosk counter */ kiosk?: KioskWindow | null; onWear?: (year: number) => void; onLucky?: (year: number | null) => void; onRetire?: (year: number) => void; onAgain?: (year: number) => void; c: Model; crest: string | null; /** a painted picture of a kept thing, where one exists */ art: (id: string) => string | null; links: {album: string; kits: string; archive: string}; onBuy: (year: number) => void; onFilm: (id: FilmId) => void; onClose: () => void; onTab: (to: 'map' | 'bag') => void}) {
+export function Cupboard({rounds, w, c, crest, links, onBuy, onFilm, onClose, onTab, ward = null, kiosk = null, onWear, onLucky, onRetire, onAgain, realShop = null, onRealShop, canGive, onGive, given = [], memories = []}: {rounds?: import('react').ReactNode; w: W; /** U17 · the aftermaths he chose to remember */ memories?: readonly {id: string; title: string}[]; /** U07 · Given to: what he gave away and to whom (give.ts) */ given?: readonly {thing: string; to: string}[]; /** the real shop's door, from eighteen only (`realShop.ts`) */ realShop?: string | null; onRealShop?: () => void; /** U28: a kept thing he may give away (give.ts) */ canGive?: (id: string) => boolean; onGive?: (id: string) => void; /** his shirts: tap one to put it on (`wardrobe.ts`) */ ward?: WardrobeView | null; /** the shirt in the kiosk's window, only when he came from the kiosk counter */ kiosk?: KioskWindow | null; onWear?: (year: number) => void; onLucky?: (year: number | null) => void; onRetire?: (year: number) => void; onAgain?: (year: number) => void; c: Model; crest: string | null; links: {album: string; kits: string; archive: string}; onBuy: (year: number) => void; onFilm: (id: FilmId) => void; onClose: () => void; onTab: (to: 'map' | 'bag') => void}) {
   useHoldLane()
   const things = c.shelf.filter(k => k.id !== 'shirt'), first = c.shelf.find(k => k.id === 'shirt') ?? null
   return (
@@ -76,8 +79,8 @@ export function Cupboard({rounds, w, c, crest, art, links, onBuy, onFilm, onClos
               <ul className={css.lgCupShelf}>
                 {things.map(k => (
                   <li key={k.id}>
-                    {art(k.id) ? <img src={art(k.id)!} alt="" loading="lazy" decoding="async" /> : <span aria-hidden="true"><Icon n={k.id === 'scarf' ? 'scarf' : 'ticket'} /></span>}
-                    <div><b>{w(k.nameKey)}</b>{k.mended && <em className={css.lgCupNote}>{w('hood.cup.mended')}</em>}<Tag w={w} k={k} /><p>{w(k.lineKey)}</p>{k.momentKey && <p className={css.lgCupNote}>{w(k.momentKey)}</p>}
+                    <span aria-hidden="true" className={css.lgShelfThing}>{keepArt(k.id) && <KeepObject art={keepArt(k.id)!} id={k.id} year={k.year} />}</span>
+                    <div><b>{w(k.nameKey)}</b>{k.mended && <em className={css.lgCupNote}>{w('hood.cup.mended')}</em>}<Tag w={w} k={k} />{k.lineKey && <p>{w(k.lineKey)}</p>}{k.momentKey && <p className={css.lgCupNote}>{w(k.momentKey)}</p>}
                       {k.film && <button type="button" className={css.lgBtn + ' min-h-tap'} data-size="s" onClick={() => onFilm(k.film!)}><Icon n="chevron" />{w('hood.cup.again')}</button>}
                       {canGive?.(k.id) && onGive && <button type="button" className={css.lgBtn + ' min-h-tap'} data-size="s" data-life="hood-give" onClick={() => onGive(k.id)}>{w('hood.give.btn')}</button>}</div>
                   </li>
@@ -88,7 +91,7 @@ export function Cupboard({rounds, w, c, crest, art, links, onBuy, onFilm, onClos
           <section aria-label={w('hood.cup.given')} data-life="hood-given">
             <h2>{w('hood.cup.given')}</h2>
             {given.length === 0 ? <p className={css.lgCupNone}>{w('hood.cup.given.none')}</p>
-              : <ul className={css.lgCupShelf}>{given.map(g => <li key={g.thing}><div><b>{w(`story.keep.${g.thing}`)}</b><p>{w('hood.cup.given.to', {who: g.to})}</p></div></li>)}</ul>}
+              : <ul className={css.lgCupShelf}>{given.map(g => <li key={g.thing}><span aria-hidden="true" className={css.lgShelfThing}>{keepArt(g.thing) && <KeepObject art={keepArt(g.thing)!} id={g.thing} />}</span><div><b>{w(`story.keep.${g.thing}`)}</b><p>{w('hood.cup.given.to', {who: g.to})}</p></div></li>)}</ul>}
           </section>
           <section aria-label={w('hood.cup.stubs')}>
             <h2>{w('hood.cup.stubs')}<a className="min-h-tap" href={links.archive}>{w('hood.cup.archive')}<Icon n="chevron" /></a></h2>

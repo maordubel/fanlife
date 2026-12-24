@@ -15,6 +15,7 @@ import {Icon, type IconName} from './Icons'
 import type {FeelHud} from '@/lib/life/hood/story/feel/session'
 import {actionView, BREATH_LOW, becameReady, DESK_ACTIONS, haptic, HOTKEYS, PHONE_ACTIONS, pressOutcome, ringDeg, type ActionId, type ActionInput, type ActionState, type HudHand} from '@/lib/life/hood/hud'
 import {Spin} from './Spin'
+import type {Art} from '@/lib/life/hood/keepArt'
 import {cardBus} from './card/bus'
 import {langDir, screenLang} from '@/lib/life/hood/lang'
 import {Wordmark} from './Screens'
@@ -22,7 +23,7 @@ import css from './hood.module.css'
 import ui from './hud.module.css'
 
 type W = (k: string, extra?: Record<string, string>) => string
-export type Banner = {id: number; kind: 'major' | 'minor'; title: string; sub?: string}
+export type Banner = {id: number; kind: 'major' | 'minor'; title: string; sub?: string; /** the thing it is about, drawn */ thing?: {id: string; art: Art; year?: number | null}}
 export type HudRefs = {arrow: MutableRefObject<HTMLElement | null>; dist: MutableRefObject<HTMLElement | null>; map: MutableRefObject<HTMLCanvasElement | null>; ring: MutableRefObject<SVGCircleElement | null>; clock: MutableRefObject<HTMLElement | null>; /** the prompt beside the thing in reach: the host puts it there every frame */ use?: MutableRefObject<HTMLDivElement | null>; /** the HUD's root: the host paints the action bar and the breath through it */ acts?: MutableRefObject<HTMLDivElement | null>}
 export const RING_R = 47, RING_LEN = 2 * Math.PI * RING_R
 
@@ -110,7 +111,7 @@ export function Hud(p: HudProps) {
   }
   const quietAct = (id: ActionId) => w(`hud.act.${id}`)
   // the banner and the place go through the one card queue (never piled on the toasts)
-  useEffect(() => { if (p.banner) cardBus.say({id: `banner:${p.banner.id}`, kind: p.banner.kind === 'major' ? 'popup' : 'toast', view: {t: 'banner', title: p.banner.title, sub: p.banner.sub, major: p.banner.kind === 'major'}}) }, [p.banner?.id]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (p.banner) cardBus.say({id: `banner:${p.banner.id}`, kind: p.banner.kind === 'major' ? 'popup' : 'toast', view: {t: 'banner', title: p.banner.title, sub: p.banner.sub, thing: p.banner.thing, major: p.banner.kind === 'major'}}) }, [p.banner?.id]) // eslint-disable-line react-hooks/exhaustive-deps
   const placeN = useRef(0)
   useEffect(() => { if (p.place) cardBus.say({id: `place:${p.place}:${++placeN.current}`, kind: 'toast', view: {t: 'place', kicker: w('hood.hud.you'), title: p.place}}) }, [p.place]) // eslint-disable-line react-hooks/exhaustive-deps
   // where the reading cluster ends: the lane, the story's chips and stamps (outside the HUD) start under it
