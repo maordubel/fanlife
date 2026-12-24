@@ -49,7 +49,7 @@ export const CAREER_SCENES: readonly PathScene[] = [
   /* JOB08 · photographer (entry: PRESS.02, who was cropped out) */
   ...career('JOB08', {first: 'press-cropped', until: UNTIL.life}, [
     ['photo-refusal', '2', 30, MATE, 'ground', [['raise-it', [go('ground'), t('mate', 'refuse')]], ['the-wide-one', [get('kiosk', 'tape'), go('ground')]]],
-      [['lower', [sf('JOB08', 'refusal', 'respected'), bond('mate', 2)]], ['shoot', [sf('JOB08', 'refusal', 'ignored')]]], [], 'one-exposure', 'one-exposure'],
+      [['lower', [sf('JOB08', 'refusal', 'respected'), bond('mate', 2)]], ['shoot', [sf('JOB08', 'refusal', 'ignored'), bond('mate', -2)]]], [], 'one-exposure', 'one-exposure'],
     ['photo-reunion', '3', 31, NEIGHBOUR, 'ground', [['the-family', [go('ground'), t('neighbour', 'reunion')]], ['step-back', [go('corner'), go('ground')]]],
       [['whole', [sf('JOB08', 'frame', 'whole'), keep('reunion-print')]], ['tight', [sf('JOB08', 'frame', 'cropped')]]], [], 'one-exposure', 'one-exposure'],
   ]),
@@ -84,7 +84,7 @@ export const CAREER_SCENES: readonly PathScene[] = [
     ['steward-spots', '2', 23, NEIGHBOUR, 'ground', [['the-corridor', [go('ground'), t('neighbour', 'corridor')]], ['the-sign', [go('pitch'), go('ground')]]],
       [['legal', [sf('JOB06', 'spots', 'clear')]], ['squeeze', [sf('JOB06', 'spots', 'blocked')]]], [], 'four-sightlines', 'four-sightlines'],
     ['steward-escort', '3', 24, NEIGHBOUR, 'ground', [['the-meeting-point', [go('ground'), t('neighbour', 'escort')]], ['the-gate', [go('corner'), go('ground')]]],
-      [['walk-them', [sf('JOB06', 'escort', 'walked'), {rep: 2}]], ['point', [sf('JOB06', 'escort', 'pointed')]]], [keep('steward-bib')], 'find-my-people', 'four-journeys'],
+      [['walk-them', [sf('JOB06', 'escort', 'walked'), {rep: 2}]], ['point', [sf('JOB06', 'escort', 'pointed'), {rep: -1}]]], [keep('steward-bib')], 'find-my-people', 'concourse-walk'],
   ]),
   /* JOB12 · matchday travel coordinator (LOYAL.03, AWAY.01, then the last rider home) */
   ...career('JOB12', {first: 'away-the-list', until: UNTIL.life}, [

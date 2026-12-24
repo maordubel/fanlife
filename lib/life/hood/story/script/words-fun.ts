@@ -20,7 +20,7 @@ export const FUN_WORDS: Record<string, string> = {
   'story.s.f18-diary.keep': '“The diary’s in the stuck drawer. Pull on two, then write it in.”', 'story.s.f18-diary.end': '“Whatever you chose, say it to her face.”',
   'story.s.f21-place.follow': '“The new stop’s over there. And the last one’s already moving. Run!”', 'story.s.f21-place.end': '“Mark it on the map. Then it exists.”',
   'story.s.f22-left.off': '“Switch it off? The radio’s on the phone-in. Find the music.”', 'story.s.f22-left.end': '“Lights off. It’ll still be there tomorrow.”',
-  'story.s.f23-not-kept.alone': '“On your own? Look along the crowd. Someone came.”', 'story.s.f23-not-kept.end': '“He’d have wanted you here. That’s all.”',
+  'story.s.f23-not-kept.alone': '“On your own? Look along the crowd. Someone came.”', 'story.s.f23-not-kept.end': '“He rang the kiosk. He asked who’s standing in his place.”',
   'story.s.f26-one-evening.after': '“Late rush at the hatch. Count the float with me.”', 'story.s.f26-one-evening.not': '“Not tonight? Fair. It’ll ask again.”', 'story.s.f26-one-evening.end': '“One evening. You came.”',
   'story.s.f30-tickets.home': '“An evening in. Count what’s in the jar first.”', 'story.s.f30-tickets.self': '“Your own way, then. The last one that gets you there is at the corner. Run.”',
   'story.s.f32-road.lead': '“Lead the song on the way, then. We’ll answer.”', 'story.s.f32-road.linger': '“The chalk squares are still on the old wall. One more go?”', 'story.s.f32-road.end': '“Home. Same door as always.”',

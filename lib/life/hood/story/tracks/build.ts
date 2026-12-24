@@ -20,7 +20,7 @@ const stageAt = (age: number): StageId => (STAGES.find(x => age >= x.ages[0] && 
 export function trackMissions(t: Track): Mission[] {
   return t.stations.map((s, i): Mission => {
     const id = stationId(t, s), /* (a station that closes with childhood never holds up the one after it) */ before = t.stations.slice(0, i).reverse().find(x => x.until === undefined), prev = before ? stationId(t, before) : null, who = s.giver[1], age = stationAge(t, s)
-    const approaches: Approach[] = s.ways.map(w => ({id: w.id, ...(w.needs ? {needs: w.needs} : {}), effects: [...(w.fx ?? []), {flag: `track:${id}:way`, v: w.id}],
+    const approaches: Approach[] = s.ways.map(w => ({id: w.id, ...(w.needs ? {needs: w.needs} : {}), ...(w.stays ? {stays: true as const} : {}), effects: [...(w.fx ?? []), {flag: `track:${id}:way`, v: w.id}],
       // a talk written with no line says the station's own line for that way
       // two people asked on one way: the second says it in his own words (`<way>.2`), never the first one's line again
       steps: w.steps.map((st, i) => st.do === 'talk' && !st.say ? {...st, say: `story.s.${id}.${w.id}${w.steps.slice(0, i).some(x => x.do === 'talk') ? '.2' : ''}`} : st)}))

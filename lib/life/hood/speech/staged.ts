@@ -8,11 +8,13 @@
  */
 import type {TalkScript} from '../talk'
 import type {Act, Beat, Prop} from './speech'
+import {LINES} from './staged-lines'
 
 export type Answer = {/** what he says, in his words */ key: string; /** something he does instead of saying it */ act?: Act; prop?: Prop; /** how he says it */ as?: Beat['as']; /** what comes back before it takes effect */ reply?: readonly Beat[]}
 const b = (who: string, key: string, o: Partial<Beat> = {}): Beat => ({who, key: `sp.${key}`, ...o})
 
 export const STAGED: Readonly<Record<string, readonly Beat[]>> = {
+  ...LINES,
   /* ── the opening, at home: his bed, and a voice through the wall that gives him somewhere to be ── */
   'wk.bed|b1|l0': [b('hero', 'bed.1', {as: 'thought'}), b('hero', 'bed.2', {as: 'thought', cut: true}), b('dad', 'bed.3', {as: 'shout', over: true}), b('hero', 'bed.4', {as: 'thought'})],
   /* the radio (OPEN.02): the match is on, the voice drowns, and Dad runs out of hands */
@@ -82,5 +84,7 @@ export const STAND_TALKS: readonly string[] = ['derby:chant']
 
 /** the beats of a line, or null when it has not been rewritten */
 export const stagedBeats = (key: string): readonly Beat[] | null => STAGED[key] ?? null
+/** the same beats, with `them` made the person the script gives this line to */
+export const spokenBy = (beats: readonly Beat[], who: string): readonly Beat[] => beats.map(x => x.who === 'them' ? {...x, who} : x)
 /** is this whole conversation rewritten: every line it can say */
 export const isStaged = (s: TalkScript): boolean => Object.values(s.nodes).every(n => !!STAGED[n.line])

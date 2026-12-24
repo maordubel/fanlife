@@ -105,15 +105,21 @@ try {
     // (a busy runner opens it later than nine seconds: 23.12.2026, it was on the picture a moment after the look)
     // (set down at the pitch, its own talk can open between the look for one and the act, and hold the glass until he answers it, so the act
     // never shows: answer it, and ask for the act again; 23.12.2026, Athens. A film of the street holds it the same way; 24.12.2026)
-    for (let k = 0; k < 40 && !(await ev(() => !!window.__act3d?.frame())); k++) {
+    // (the place itself may ask him first, and the look for free play can say yes to it: another game is then on the glass, on its own
+    // set. It is left, and the act is asked for again; what is measured is the act that was asked for; 24.12.2026, Athens)
+    const asked = () => ev(() => window.__act3d?.act() === 'shirt-rescue' && !!window.__act3d.frame())
+    for (let k = 0; k < 40 && !(await asked()); k++) {
+      if (await ev(() => !!window.__act3d && window.__act3d.act() !== 'shirt-rescue')) {
+        await ev(() => { const b = [...document.querySelectorAll('button')].filter(b => b.offsetParent).find(b => /leave|close|×/i.test(`${b.textContent || ''} ${b.getAttribute('aria-label') || ''}`)); b?.click() })
+        await sleep(2000); await settle(); await ev(() => window.__hoodShell.act('shirt-rescue')); await sleep(3000); continue }
       if (await ev(() => window.__hoodShell.screen !== 'playing' || !!document.querySelector('[data-life="hood-talk"]'))) { await settle(); await ev(() => window.__hoodShell.act('shirt-rescue')) }
       await sleep(1500) }
-    const act = await ev(() => { const f = window.__act3d?.frame(); const s = window.__hood.sim; return f ? {anchor: f.anchor, sim: {x: s.x, z: s.z}, open: window.__hood ? null : null} : null })
+    const act = await ev(() => { const f = window.__act3d?.frame(); const s = window.__hood.sim; return f ? {act: window.__act3d.act(), anchor: f.anchor, sim: {x: s.x, z: s.z}} : null })
     const near = act && act.anchor ? Math.hypot(act.anchor.x - act.sim.x, act.anchor.z - act.sim.z) : null
     // a carry needs twenty-two open metres: it goes to the nearest street that has them (acts3d/index.ts → anchorInCity), so what is held
     // is that it is his own block, and on ground he can walk; never the void hundreds of metres off (owner, 18.12.2026)
     const ground = act && act.anchor ? await ev(a => window.__qa.nearestPath(a.x, a.z), act.anchor) : null
-    check(club, 'a mini-game is framed on his own block, on open ground', act && near !== null && near < 25 && ground !== null && ground < 0.5, {act, near, ground})
+    check(club, 'a mini-game is framed on his own block, on open ground', act && act.act === 'shirt-rescue' && near !== null && near < 25 && ground !== null && ground < 0.5, {act, near, ground})
     await shot('6-act')
     await ev(() => { const b = [...document.querySelectorAll('button')].find(b => /leave|close|×/i.test(b.textContent || b.getAttribute('aria-label') || '')); b?.click() }); await sleep(2000); await settle()
 

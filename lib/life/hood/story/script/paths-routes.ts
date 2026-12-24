@@ -52,7 +52,7 @@ export const ROUTE_SCENES: readonly PathScene[] = [
   /* R-WAY · the road: you are the one who knows which bus */
   ...route({code: 'R-WAY', age: 26, open: ['story:route:away', ...leans('away'), ...openedBy('R-WAY', 'JOB12', 'T09')], until: UNTIL.life, scenes: [
     ['S1', MATE, 'corner', [['the-board', [go('corner'), t('mate', 'seats')]], ['the-fund', [get('home', 'tin'), go('corner')]]],
-      [['group', [sf('R-WAY', 'role', 'organiser'), bond('mate', 2), coins(-2)]], ['rider', [sf('R-WAY', 'role', 'rider'), bond('mate', 3)]], ['stay', [sf('R-WAY', 'role', 'stayed'), rep(), bond('mate', 1)]]], [], 'four-journeys', 'programme-hunt'],
+      [['group', [sf('R-WAY', 'role', 'organiser'), bond('mate', 2), coins(-2)]], ['rider', [sf('R-WAY', 'role', 'rider'), bond('mate', 3)]], ['stay', [sf('R-WAY', 'role', 'stayed'), rep(), bond('dad', 2)]]], [], 'four-journeys', 'programme-hunt'],
     ['S2', NEIGHBOUR, 'corner', [['the-stop', [go('corner'), t('neighbour', 'list')]], ['count-again', [get('kiosk', 'paper'), go('corner')]]],
       [['alt', [sf('R-WAY', 'late', 'alternative'), coins(-3), bond('neighbour', 3)]], ['guard', [sf('R-WAY', 'late', 'kept-list'), bond('neighbour', 1), rep()]], ['yield', [sf('R-WAY', 'late', 'yielded'), rep(2), bond('neighbour', 3)]]], [], 'four-journeys', null],
     ['S3', MATE, 'corner', [['the-sign', [go('pitch'), t('mate', 'delay')]], ['the-phone', [get('kiosk', 'phonecard'), go('corner')]]],

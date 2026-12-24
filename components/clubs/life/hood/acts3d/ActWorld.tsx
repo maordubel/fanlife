@@ -153,7 +153,7 @@ export function ActWorld({w, act, seed, mode, v, tall, level = 0, reduced = fals
     window.addEventListener('deviceorientation', tilt)
     // the QA stand (software GL runs at a few frames a second): read the act, and play its clock forward in one go
     const qa = window as unknown as {__hoodShell?: unknown; __act3d?: unknown}
-    if (qa.__hoodShell) qa.__act3d = {state: () => st.current, phase: () => phase.current, frame: () => frameRef.current, film: (t: number, exit = false) => { if (exit) exitT.current = t; else life.current = t },
+    if (qa.__hoodShell) qa.__act3d = {act: () => act, state: () => st.current, phase: () => phase.current, frame: () => frameRef.current, film: (t: number, exit = false) => { if (exit) exitT.current = t; else life.current = t },
       ff: (secs: number, tapEvery = 0) => { const s = st.current; let k = 0; for (let t = 0; t < secs && !s.done; t += 1 / 60) { if (tapEvery && (k += 1 / 60) >= tapEvery) { k = 0; d.tap(s) } d.step(s, 1 / 60) } return s.done }}
     return () => { cancelAnimationFrame(raf); window.removeEventListener('deviceorientation', tilt); frameRef.current = null; if (qa.__act3d) delete qa.__act3d }
   // eslint-disable-next-line react-hooks/exhaustive-deps

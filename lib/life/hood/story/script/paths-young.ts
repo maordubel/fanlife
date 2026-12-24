@@ -45,7 +45,7 @@ export const YOUNG_SCENES: readonly PathScene[] = [
     aftermath: [keep('debut-stub')], fail: 'none', acts: {asked: 'four-sightlines'}},
 
   /* ── HALL · another roof (F04, F09, F21–F22): the hall with the orange ball; the founding is Hapoel Tel Aviv's own ── */
-  {id: 'hall-the-door', scenes: ['HALL.01'], age: 9, giver: EFI, place: 'school', open: [...leans('hall'), 'script:OPEN:hall-invite'], until: UNTIL.midlife, mood: 'slow', verbs: ['terrace-echo'],
+  {id: 'hall-the-door', scenes: ['HALL.01'], age: 8, giver: EFI, place: 'school', open: [...leans('hall'), 'script:OPEN:hall-invite'], until: UNTIL.midlife, mood: 'slow', verbs: ['terrace-echo'],
     ways: [['bounce', [go('school'), t('neighbour', 'echo')]], ['the-door', [go('corner'), go('school')]]],
     turn: [['in', [sf('HALL.01', 'hall', 'known'), ...opens('T16')]], ['outside', [sf('HALL.01', 'hall', 'door')]]],
     aftermath: [bond('neighbour')]},
@@ -131,7 +131,7 @@ export const YOUNG_SCENES: readonly PathScene[] = [
     ways: [['phone-down', [go('kiosk'), t('neighbour', 'down')]], ['say-it-now', [t('neighbour', 'now'), go('kiosk')]]],
     turn: [['stay', [sf('HOME.06', 'evening', 'stayed'), sf('HOME.06', 'partner'), ...opens('T20')]], ['tell', [sf('HOME.06', 'evening', 'told')]], ['subject', [sf('HOME.06', 'evening', 'distance'), ...opens('T03', 'R-DIST')]]],
     aftermath: []},
-  {id: 'home-two-keys', scenes: ['HOME.07'], age: 27, giver: NEIGHBOUR, place: 'home', after: 'home-a-sentence', has: ['script:HOME.06:partner'], until: UNTIL.thirties, mood: 'slow', verbs: ['who-was-there'],
+  {id: 'home-two-keys', scenes: ['HOME.07'], age: 25, giver: NEIGHBOUR, place: 'home', after: 'home-a-sentence', has: ['script:HOME.06:partner'], until: UNTIL.thirties, mood: 'slow', verbs: ['who-was-there'],
     ways: [['the-calendar', [get('kiosk', 'paper'), t('neighbour', 'calendar')]], ['the-tokens', [go('home'), t('neighbour', 'tokens')]]],
     turn: [['together', [sf('HOME.07', 'home', 'shared'), keep('second-key')]], ['separate', [sf('HOME.07', 'home', 'separate')]], ['again', [sf('HOME.07', 'home', 'renegotiated')]]],
     aftermath: [...opens('T20')], acts: {calendar: 'three-yeses'}},

@@ -274,7 +274,7 @@ export const CHAPTERS_LATE: readonly Chapter[] = [
     ways: [
       {id: 'lead', steps: [get('home', 'ticket'), talk('mate', s('f31-chosen', 'lead')), go('ground')], fx: [sf('F31', 'start', 'led')]},
       {id: 'beside', steps: [talk('mate', s('f31-chosen', 'beside')), go('ground')], fx: [sf('F31', 'start', 'beside'), {bond: 'mate', n: 2}]},
-      {id: 'change', steps: [go('kiosk'), go('ground')], fx: [sf('F31', 'start', 'changed')]},
+      {id: 'change', steps: [go('ground')], fx: [sf('F31', 'start', 'changed')]},
     ],
     turn: [{id: 'stay', fx: [sf('F31', 'during', 'stayed'), {bond: 'mate', n: 2}]}, {id: 'record', fx: [sf('F31', 'during', 'captured')]}, {id: 'step', fx: [sf('F31', 'during', 'stepped')]}],
     close: {who: 'mate', choices: [
@@ -297,7 +297,7 @@ export const CHAPTERS_LATE: readonly Chapter[] = [
       {id: 'private', fx: [sf('F32', 'end', 'private')]},
       {id: 'look', fx: [sf('F32', 'end', 'looked')]}]},
     converge: talk('mate', s('f32-road', 'end')), aftermath: [{keep: 'the-road-home'}, {flag: 'script:F32:carried', v: 'handed-on', when: ['script:F32:stay', 'handed']}, {flag: 'script:F32:carried', v: 'kept', when: ['script:F32:stay', 'kept']}, {bond: 'mate', n: 1}],
-    acts: {[s('f32-road', 'lead')]: 'four-journeys', [s('f32-road', 'linger')]: 'penalty-wall'}},
+    acts: {[s('f32-road', 'lead')]: 'encore-beat', [s('f32-road', 'linger')]: 'penalty-wall'}},
 
   /* LAST.01 + LAST.02 — the knock: two away tickets, and the handover of whatever he does on Saturdays */
   {id: 'last-knock', scenes: ['LAST.01', 'LAST.02'], age: 60, giver: ['dad', 'dad'], place: 'home', day: 'any', after: 'f32-road', mood: 'slow', verbs: ['ticket-desk'], fail: 'none',
@@ -326,6 +326,6 @@ export const CHAPTERS_LATE: readonly Chapter[] = [
     converge: talk('dad', s('last-away', 'end')),
     aftermath: [{flag: 'story:last-away-with-dad'}, {keep: 'the-last-away'}, promise('the-last-away', 'kept', ['promise:the-last-away', 'made']), promise('bring-it-back', 'kept', ['promise:bring-it-back', 'made'])],
     // the hand that names who was there, Dad's pace, the view given to the young one (audit 21.12.2026: the song three nodes running)
-    acts: {[s('last-away', 'hand')]: 'who-was-there', [s('last-away', 'pace')]: 'dads-pace', [s('last-away', 'young')]: 'four-sightlines'}},
+    acts: {[s('last-away', 'pace')]: 'dads-pace', [s('last-away', 'young')]: 'four-sightlines'}},
 ]
 

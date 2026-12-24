@@ -1,5 +1,144 @@
 # LIFE — THE MASTER SCRIPT · Panathinaikos · part 2
 
+### Age 60 · The Way Home `the-way-home`
+
+*Chapter · Adult · given by Kostas at The ground · any day · 17:30 (sunset)*
+
+**Open when:** the life remembers `story:last-away-with-dad`.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A chapter of the spine.
+- **Who wants what:** Kostas gives it: “Walk back with me. The old way.”
+- **What changes:** the life remembers `story:life-written`
+- **Playable action:** He plays “Run for the bus”: Run. Catch the bus before it goes. Before it: reach The ground → reach The pitch.
+- **Establishing shot:** Wide on The ground (Apostolos Nikolaidis Stadium on Π. Κυριάκου), the gold hour, 17:30. Slate: Apostolos Nikolaidis Stadium on Π. Κυριάκου · the gold hour · 17:30.
+- **Blocking:** Kostas at The ground; he comes in from the street side and moves by his own steps; nobody walks him there.
+- **Camera plan:** Wide: The ground (Apostolos Nikolaidis Stadium on Π. Κυριάκου) at 17:30. Medium: Kostas and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The corner where you first waited. A kid stands there now, checking e…”). During “Run for the bus” the camera does not move: precision input.
+- **Important prop:** none in his hands: the faces carry it
+- **Lighting:** the gold hour (17:30): the sun 11° up in the north; the first lamps and windows coming on; exposure 1.10.
+- **Sound:** the street’s air (amb-street-dusk, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** The offer at Kostas (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
+- **Outcome reaction:** Stop a minute → no line: the aftermath card says it · Nod, and walk on → no line: the aftermath card says it
+- **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
+- **Contract (§4):** hook “Walk back with me. The old way.” · need: Kostas asks it · collision “The corner where you first waited. A kid stands there now, checking every coat that goes…” · approaches: 2 steps in the first way · play: Run for the bus: Run. Catch the bus before it goes · complication: Stop a minute / Nod, and walk on · payoff the aftermath card · aftermath: the life remembers `story:life-written`
+
+**The offer**
+
+> **Kostas:** “Walk back with me. The old way.”
+
+- If he comes back while it is open — Kostas: “The old way. Ready?”
+- When it is done — Kostas: “Here we are.”
+
+**How he does it (2 ways; the ones with no condition are always open)**
+
+1. **The route you learned at eight** `the-old-route`
+   1. Go to The ground (Apostolos Nikolaidis Stadium on Π. Κυριάκου) — objective: “To the ground”
+      - **Mini-game opens here:** “Run for the bus” (`four-journeys`) — Run. Catch the bus before it goes. How: Hold to sprint. Let go to breathe. Hold to sprint; it costs breath, and a jog gives it back. Swipe or use the arrows to change lane, up to hop. Your friend may stop: go back for him or go on. Scene: A street, and a bus about to leave.
+   2. Go to The pitch (Αθλητικό Κέντρο ΟΝΑ Δήμος Αθηναίων on Μοσχοβίτη) — objective: “To the pitch”
+   - **What this way changes:** Kostas +1 (bond)
+
+2. **Slowly, talking** `slowly`
+   1. Go to The ground (Apostolos Nikolaidis Stadium on Π. Κυριάκου) — objective: “To the ground”
+      - **Mini-game opens here:** “His pace” (`dads-pace`) — Step when his foot lands. How: Tap each time Dad’s foot lands. Follow his pace, one tap per footfall. After the walk, swipe up to take out the phone, then tap to call. Scene: A night road after the last bus. Two walkers, one slower..
+   2. Talk to Kostas (The corner): Kostas: “Remember when you couldn’t see over this wall?”
+   3. Go to The pitch (Αθλητικό Κέντρο ΟΝΑ Δήμος Αθηναίων on Μοσχοβίτη) — objective: “To the pitch”
+   - **What this way changes:** Kostas +2 (bond)
+
+**The turn (told as it happens, after his first step)**
+
+> “The corner where you first waited. A kid stands there now, checking every coat that goes by.”
+
+- **Stop a minute** `stop-at-the-corner` → reputation +1
+- **Nod, and walk on** `straight-home` → Foteini +1 (bond)
+
+**The one last step every way ends on:** Go to Home (on Θεοφάνους) — objective: “Back to the front door”
+
+**Aftermath**
+
+> At your door, a child with a crooked knot.
+
+- **What is true afterwards, whatever he chose:** the life remembers `story:life-written`
+
+**Every other line of this scene (variants the life chooses by what it remembers)**
+
+- `story.gold.the-way-home.stop-at-the-corner`: “You stopped at the corner. The kid waiting there asked me who you were. I told him.”
+- `story.gold.the-way-home.straight-home`: “You nodded and walked on. He’ll wait for somebody else. That’s what the corner is for.”
+- `story.m.the-way-home.offer.given`: “The youngest locked up last night. Walk back with me, the old way.”
+- `story.m.the-way-home.offer.kept`: “You locked up again. Come on, the old way home.”
+
+### Age 60 · A seat for Dad `famend-door`
+
+*Small job · Adult · given by Dad at Home · any day · 18:10 (sunset)*
+
+**Open when:** after “Two away tickets”.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); patience. A small job of the street.
+- **Who wants what:** Dad gives it: “Coat’s on. I’ll wait at the corner. Don’t forget the tickets. Don’t forget me.”
+- **What changes:** the life remembers `script:FAMEND:done`
+- **Playable action:** He plays “The door”: Keys, two tickets, the card. Before it: talk to Dad.
+- **Establishing shot:** Wide on Home (on Θεοφάνους), the gold hour, 18:10. Slate: on Θεοφάνους · the gold hour · 18:10.
+- **Blocking:** Dad at Home; he comes in from the street side and moves by his own steps; nobody walks him there.
+- **Camera plan:** Wide: Home (on Θεοφάνους) at 18:10. Medium: Dad and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“At the door, somebody is waiting to see you off.”). During “The door” the camera does not move: precision input.
+- **Important prop:** none in his hands: the faces carry it
+- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
+- **Sound:** the street’s air (amb-street-dusk, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** The offer at Dad (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
+- **Outcome reaction:** Take what they hand you → no line: the aftermath card says it · Leave it with them → no line: the aftermath card says it · Just a word, and go → no line: the aftermath card says it
+- **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
+- **Contract (§4):** hook “Coat’s on. I’ll wait at the corner. Don’t forget the tickets. Don’t forget me.” · need: Dad asks it · collision “At the door, somebody is waiting to see you off.” · approaches: 1 step in the first way · play: The door: Keys, two tickets, the card · complication: Take what they hand you / Leave it with them / Just a word, and go · payoff the aftermath card · aftermath: the life remembers `script:FAMEND:done`
+
+**The offer**
+
+> **Dad:** “Coat’s on. I’ll wait at the corner. Don’t forget the tickets. Don’t forget me.”
+
+- If he comes back while it is open — Dad: “The corner. Tickets. Me.”
+- When it is done — Dad: “Ready when you are.”
+
+**How he does it (2 ways; the ones with no condition are always open)**
+
+1. **Check your pockets twice** `check-twice`
+   1. Talk to Dad (Home): Dad: “Keys. Tickets. The card. Then whatever else. Check twice.”
+      - **Mini-game on this line:** “The door” (`pocket-check`) — Keys, two tickets, the card. How: Tap keys, two tickets, your card and the token. Tap an object to pack it. Tap inside the pocket to unpack. Take the essentials before filling the last space.
+   - **What this way changes:** the life remembers `script:FAMEND:way` = checked
+
+2. **Travel light** `travel-light`
+   1. Talk to Dad (Home): Dad: “Light, then. Keys, tickets, the card. Nothing that rattles.”
+      - **Mini-game on this line:** “The door” (`pocket-check`) — Keys, two tickets, the card. How: Tap keys, two tickets, your card and the token. Tap an object to pack it. Tap inside the pocket to unpack. Take the essentials before filling the last space.
+   - **What this way changes:** the life remembers `script:FAMEND:way` = light
+
+**The turn (told as it happens, after his first step)**
+
+> “At the door, somebody is waiting to see you off.”
+
+- **Take what they hand you** `take-it` → the life remembers `script:FAMEND:door` = took · promise “bring it back”: made
+- **Leave it with them** `leave-it` → the life remembers `script:FAMEND:door` = left
+- **Just a word, and go** `a-word` → the life remembers `script:FAMEND:door` = word
+
+**The last word (on the last step, asked by Dad)**
+
+> “At the corner, Dad, coat buttoned wrong.”
+
+- **“Ready.” Fix his button** `ready` → the life remembers `script:FAMEND:go` = ready · Dad +1 (bond)
+- **One more look back at the house** `one-look` → the life remembers `script:FAMEND:go` = looked
+
+**The one last step every way ends on:** Talk to Dad (Home): Dad: “You held the door for me once. My turn.”
+
+**Aftermath**
+
+> Two of you at the corner, both too early. He looks back once at the street. So do you.
+
+- **What is true afterwards, whatever he chose:** the life remembers `script:FAMEND:done`
+
+**Every other line of this scene (variants the life chooses by what it remembers)**
+
+- `story.m.famend-door.c.alone`: “At the door, nobody. Keys. Tickets. The house is quiet, and that is all right.”
+- `story.m.famend-door.c.child`: “At the door, the little one holds out the album: “Is Grandad nervous? About you holding the tickets?””
+- `story.m.famend-door.c.partner`: “At the door, the calendar comes off the hook: “Ring when you get there. Before the song.””
+- `story.m.famend-door.c.trainee`: “At the door, your trainee holds out the boots you lent: polished, even under the mud.”
+
 ## The great nights
 
 One a year at most, the most important, from age six. Only dated, sourced rows the archive marks as won; the date and the result exactly as recorded. Presence is kept as lived and never raised. Each choice opens its mini-game, then the watch card of that night.
@@ -3057,15 +3196,15 @@ A path is a side road, never the spine: what opens it is what he chose earlier (
 - **Club archivist** `JOB09` (career): age 29 “Who was cropped out?” `press-cropped` → age 35 “Who did the work?” `crowd-the-work` → age 45 “The argument on a ticket” `crowd-the-ticket`
 - **Fanzine editor** `JOB17` (career): age 28 “Seven seconds shorter” `press-shorter` → age 29 “The letter that disagrees” `fanzine-letter` → age 30 “The final proof” `fanzine-proof`
 - **Documentary maker** `JOB27` (career): age 29 “Who was cropped out?” `press-cropped` → age 31 “Rebuild the cut” `doc-rebuild` → age 32 “The screening” `doc-screening`
-- **Live sound engineer** `JOB11` (career): age 18 “Two minutes to the encore” `home-encore` → age 19 “Two bars without a drum” `home-two-bars` → age 25 “The back row sings late” `crowd-sings-late`
+- **Live sound engineer** `JOB11` (career): age 18 “Two minutes to the encore” `home-encore` → age 19 “Two bars without a drum” `home-two-bars` → age 23 “The back row sings late” `crowd-sings-late`
 - **Working musician** `JOB24` (career): age 18 “Two minutes to the encore” `home-encore` → age 19 “Two bars without a drum” `home-two-bars` → age 21 “The paid set” `musician-paid-set`
 - **Kit attendant** `JOB05` (career): age 10 “The practice shirt” `kit-practice-shirt` → age 20 “The dry top” `kit-dry-top` → age 21 “Close the bag” `kit-close-the-bag`
 - **Stadium steward** `JOB06` (career): age 16 “The seat that moved” `home-the-seat` → age 23 “A place to stand” `steward-spots` → age 24 “The meeting point” `steward-escort`
 - **Police officer** `JOB07` (career): age 26 “Duty or derby?” `badge-duty` → age 26 “The yellow lid” `badge-yellow-lid` → age 26 “After the shift” `badge-after-shift`
 - **Matchday travel coordinator** `JOB12` (career): age 19 “Four people and one taxi” `loyal-taxi` → age 19 “The passenger who counted everyone” `away-the-list` → age 28 “The last rider home” `travel-last-rider`
-- **Supporter liaison** `JOB15` (career): age 27 “The other end of the table” `away-other-table` → age 30 “Explain the change” `liaison-explain` → age 31 “See it yourself” `liaison-verify`
+- **Supporter liaison** `JOB15` (career): age 25 “The other end of the table” `away-other-table` → age 30 “Explain the change” `liaison-explain` → age 31 “See it yourself” `liaison-verify`
 - **Event operations** `JOB22` (career): age 27 “Names before badges” `intl-names` → age 28 “The familiar scarf” `intl-scarf` → age 29 “The line in two languages” `intl-two-languages`
-- **Printmaker and shirt designer** `JOB10` (career): age 12 “One red wall” `home-red-wall` → age 24 “Bold or fine” `print-line` → age 25 “Before the cutoff” `print-cutoff`
+- **Printmaker and shirt designer** `JOB10` (career): age 12 “One wall” `home-red-wall` → age 24 “Bold or fine” `print-line` → age 25 “Before the cutoff” `print-cutoff`
 - **Kiosk keeper** `JOB13` (career): age 9 “The bag with a name” `kit-bag` → age 26 “Two reservations” `kiosk-reserved` → age 27 “Lock up” `kiosk-till`
 - **Community organiser** `JOB14` (career): age 16 “Last pair of hands” `hall-last-hands` → age 27 “The last line of the leaflet” `civic-leaflet` → age 29 “A promise with hands” `organiser-shift`
 - **Exhibition curator** `JOB16` (career): age 22 “Would you put it in the window?” `draw-the-window` → age 33 “The empty hanger” `curator-hanger` → age 34 “Opening night” `curator-opening`
@@ -3080,24 +3219,24 @@ A path is a side road, never the spine: what opens it is what he chose earlier (
 - **Taking a step back** `T03` (identity): age 24 “An entire sentence” `home-a-sentence` → age 41 “Not this Saturday” `r-dist-s1` → age 43 “He invited you to eat” `r-dist-s3`
 - **Returned supporter** `T04` (identity): age 37 “The empty corner” `return-empty-corner` → age 38 “The quiet supporter” `return-quiet` → age 44 “The place didn’t wait. The people maybe did.” `r-dist-s4`
 - **Mentor** `T18` (identity): age 30 “One pair of small boots” `home-small-boots` → age 33 “Two homes, one date” `street-two-homes` → age 33 “Let them play it” `coach-step-back`
-- **A shared home** `T20` (identity): age 24 “An entire sentence” `home-a-sentence` → age 27 “Two keys” `home-two-keys` → age 29 “Before dinner, two witnesses” `street-two-witnesses`
+- **A shared home** `T20` (identity): age 24 “An entire sentence” `home-a-sentence` → age 25 “Two keys” `home-two-keys` → age 29 “Before dinner, two witnesses” `street-two-witnesses`
 - **Family first** `T23` (identity): age 30 “One pair of small boots” `home-small-boots` → age 33 “Two homes, one date” `street-two-homes` → age 34 “The second lid” `home-second-lid`
 - **Matchday diarist** `T05` (identity): age 11 “The name on the back” `street-the-name` → age 12 “Where were you?” `night-four-ways` → age 29 “Who was cropped out?” `press-cropped`
 - **Sticker trader** `T06` (identity): age 9 “The bag with a name” `kit-bag` → age 9 “Two albums” `kit-albums` → age 14 “Jackets cup” `draw-jackets-cup`
 - **Shirt collector** `T07` (identity): age 10 “The practice shirt” `kit-practice-shirt` → age 10 “Wear it out?” `kit-wear-it` → age 22 “Would you put it in the window?” `draw-the-window`
 - **Keeper of the collection** `T08` (identity): age 14 “Jackets cup” `draw-jackets-cup` → age 22 “Would you put it in the window?” `draw-the-window` → age 34 “Opening night” `curator-opening`
-- **Historian of the songs** `T17` (identity): age 19 “Two bars without a drum” `home-two-bars` → age 25 “The back row sings late” `crowd-sings-late` → age 29 “Somebody else is singing” `r-create-s4`
+- **Historian of the songs** `T17` (identity): age 19 “Two bars without a drum” `home-two-bars` → age 23 “The back row sings late” `crowd-sings-late` → age 29 “Somebody else is singing” `r-create-s4`
 - **Away-day regular** `T09` (identity): age 19 “Four people and one taxi” `loyal-taxi` → age 19 “The passenger who counted everyone” `away-the-list` → age 44 “Different exits” `away-exits`
-- **Away host** `T10` (identity): age 27 “The other end of the table” `away-other-table` → age 29 “Somewhere to sleep” `away-somewhere` → age 32 “This time they wait at yours” `r-abroad-s4`
-- **Terrace artist** `T11` (identity): age 12 “One red wall” `home-red-wall` → age 14 “One letter out” `display-one-letter` → age 27 “The mistake that stayed” `r-ter-s2`
-- **Drum and chant caller** `T12` (identity): age 19 “Two bars without a drum” `home-two-bars` → age 25 “The back row sings late” `crowd-sings-late` → age 29 “Everyone is looking” `r-ter-s3`
+- **Away host** `T10` (identity): age 25 “The other end of the table” `away-other-table` → age 29 “Somewhere to sleep” `away-somewhere` → age 32 “This time they wait at yours” `r-abroad-s4`
+- **Terrace artist** `T11` (identity): age 12 “One wall” `home-red-wall` → age 14 “One letter out” `display-one-letter` → age 27 “The mistake that stayed” `r-ter-s2`
+- **Drum and chant caller** `T12` (identity): age 19 “Two bars without a drum” `home-two-bars` → age 23 “The back row sings late” `crowd-sings-late` → age 29 “Everyone is looking” `r-ter-s3`
 - **With the crew** `T13` (identity): age 16 “The wrong end of town” `display-wrong-end` → age 17 “Whose idea?” `display-whose-idea` → age 17 “The lift home” `display-lift-home`
-- **Section deputy** `T14` (identity): age 14 “One letter out” `display-one-letter` → age 15 “The second half” `display-second-half` → age 25 “The back row sings late” `crowd-sings-late`
-- **Stand leader** `T15` (identity): age 15 “The second half” `display-second-half` → age 25 “The back row sings late” `crowd-sings-late` → age 30 “He started without you” `r-ter-s4`
-- **Keeper of the keys** `T16` (identity): age 9 “After the wall, right” `hall-the-door` → age 16 “Last pair of hands” `hall-last-hands` → age 27 “The last line of the leaflet” `civic-leaflet`
+- **Section deputy** `T14` (identity): age 14 “One letter out” `display-one-letter` → age 15 “The second half” `display-second-half` → age 23 “The back row sings late” `crowd-sings-late`
+- **Stand leader** `T15` (identity): age 15 “The second half” `display-second-half` → age 23 “The back row sings late” `crowd-sings-late` → age 30 “He started without you” `r-ter-s4`
+- **Keeper of the keys** `T16` (identity): age 8 “After the wall, right” `hall-the-door` → age 16 “Last pair of hands” `hall-last-hands` → age 27 “The last line of the leaflet” `civic-leaflet`
 - **Trusted witness** `T19` (identity): age 29 “Who was cropped out?” `press-cropped` → age 27 “The last line of the leaflet” `civic-leaflet` → age 35 “Who did the work?” `crowd-the-work`
 - **Out of favour with a section** `T22` (identity): age 28 “Seven seconds shorter” `press-shorter` → age 42 “Someone else’s money” `civic-their-money` → age 32 “The song with your name in it” `life-the-song`
-- **The bridge between two stands** `T26` (identity): age 17 “The lift home” `display-lift-home` → age 27 “The other end of the table” `away-other-table` → age 32 “The song with your name in it” `life-the-song`
+- **The bridge between two stands** `T26` (identity): age 17 “The lift home” `display-lift-home` → age 25 “The other end of the table” `away-other-table` → age 32 “The song with your name in it” `life-the-song`
 - **Lives abroad** `T21` (identity): age 26 “One more socket adaptor” `life-adaptor` → age 29 “What goes in the case” `r-abroad-s1` → age 30 “A different hour” `r-abroad-s2`
 - **A narrowed life** `T24` (identity): age 28 “The return shift” `home-return-shift` → age 35 “Three empty chairs” `life-three-chairs` → age 36 “The ordinary Tuesday” `life-tuesday`
 - **Rebuilding** `T25` (identity): age 35 “Three empty chairs” `life-three-chairs` → age 36 “The ordinary Tuesday” `life-tuesday` → age 33 “Two homes, one date” `street-two-homes`
@@ -19104,7 +19243,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.canon.cb.bus`: “Last cup, you were on the 18:30 with a banner on your knees.”
 - `story.canon.cb.dads-set`: “Dad watched basketball once, for you. He hasn’t mentioned it. He hasn’t forgotten.”
 - `story.canon.cb.his-hand`: “Four days ago he held on past the whistle. He hasn’t really let go.”
-- `story.canon.cb.note`: “Efi still has your signed note. Folded in four, in her coat.”
+- `story.canon.cb.note`: “Efi still has your signed note. Folded in four, in his coat.”
 - `story.canon.cb.ofir`: “Ofir still asks what your face looked like that night.”
 - `story.canon.cb.radio`: “Last final, a small radio far away, and the cup still came home. This one you’ll see.”
 - `story.canon.cb.second-half`: “Last cup you came in at the second half. Not this time.”
@@ -19300,7 +19439,7 @@ Every remaining English line the story prints on this club, by family, with its 
 
 - `story.heist.a.buy`: “Buy it at the window”
 - `story.heist.a.confetti`: “Cut confetti”
-- `story.heist.a.coupon`: “The coupon at the kiosk”
+- `story.heist.a.coupon`: “Check the coupons at the kiosk”
 - `story.heist.a.dad`: “Talk Dad round”
 - `story.heist.a.flag`: “Paint a flag”
 - `story.heist.a.loan`: “Borrow it”
@@ -19319,7 +19458,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.heist.made.radio`: “The radio held out to the last.”
 - `story.heist.monday.a.make-it-up`: “Make it up to them”
 - `story.heist.monday.a.own-it`: “Tell the truth”
-- `story.heist.monday.after`: “Something mended.”
+- `story.heist.monday.after`: “A plate was waiting for you, covered. You ate it cold, standing up.”
 - `story.heist.monday.again`: “Well? I’m listening.”
 - `story.heist.monday.done`: “Said.”
 - `story.heist.monday.offer`: “You weren’t there Saturday. I waited.”
@@ -20014,7 +20153,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.pay.led.late`: “He claps on the beat without being told. You taught the whole end that once.”
 - `story.pay.prep.buy`: “The ticket’s in the drawer. You check it twice before bed.”
 - `story.pay.prep.confetti`: “A bag of torn paper by the door. Dad found some in his tea.”
-- `story.pay.prep.coupon`: “The coupon paid. The money’s on the table, and Dad doesn’t ask.”
+- `story.pay.prep.coupon`: “A whole pile of coupons, checked. The money’s on the table, and Dad doesn’t ask.”
 - `story.pay.prep.dad`: “Dad’s coming. He pretended to think about it.”
 - `story.pay.prep.flag`: “The flag’s drying over the chairs. Nobody can sit down.”
 - `story.pay.prep.loan`: “The money’s on the table, and it isn’t yours. He won’t forget.”
@@ -20088,7 +20227,7 @@ Every remaining English line the story prints on this club, by family, with its 
 ### `story.s`
 
 - `story.s.heist.monday.kiosk`: “Go on, then. Tell me how it was.”
-- `story.s.heist.monday.make-it-up`: “Brought you something. Next Saturday’s yours.”
+- `story.s.heist.monday.make-it-up`: “What’s this, a sandwich? You sat on it. Come on, half each.”
 
 ### `story.s1`
 

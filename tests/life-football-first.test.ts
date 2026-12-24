@@ -27,7 +27,6 @@ const NOT_YET: readonly string[] = [
   'away-somewhere',
   'civic-their-money',
   'crowd-the-work',
-  'bus-envelope',
   'agent-rank',
   'sponsor-second',
   'life-adaptor',
