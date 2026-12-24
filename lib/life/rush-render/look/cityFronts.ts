@@ -168,7 +168,7 @@ export function frontPieces(w: FrontWall, given: {town: FrontTown; year: number;
   for (let b = 0; b < n; b++) {
     const set = o.ground?.[b]; if (set) { put(set, b + 0.5, 0)
       // (a workshop's bare bay is lived beside too: bills, a creeper, the rain's pipe; the grey box by the ground, 24.12.2026)
-      if (w.own && set === 't_blank') { const r = dice(w.id, 90 + b); if (r < 0.4) put(ath ? 'd_billsG' : 'd_bills', b, 1.15, {dx: 0.3, free: true, out: 0.012}); else if (r < 0.7) put('d_climb', b, 0, {free: true, out: 0.02}); else put('d_pipe', b + 0.5, 0, {dx: 1.1}) }
+      if (w.own && set === 't_blank') { const r = dice(w.id, 90 + b); if (r < 0.4 && w.L > 1.6) put(ath ? 'd_billsG' : 'd_bills', b, 1.15, {dx: 0.3, free: true, out: 0.012}); else if (r < 0.7) put('d_climb', b, 0, {free: true, out: 0.02}); else put('d_pipe', b + 0.5, 0, {dx: 1.1}) }
       continue }
     if (b === way) { put(ath ? 'a_door' : manner === 'jaffa' || manner === 'quiet' ? 'g_wood' : manner === 'round' || manner === 'rails' ? 'g_door' : 'g_door2', b + 0.5, 0); continue }
     if (w.main) { put(shops[(first + b * 2) % shops.length]!, b + 0.5, 0, {paint: pick(['#7a2f33', '#2f5a4a', '#3c5468', '#6d4a30'], w.id, 15 + b)}); continue }
