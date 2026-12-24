@@ -219,6 +219,36 @@
   "Víctor Sánchez": {
    "nation": "Spanish",
    "hair": "dark"
+  },
+  "Daniel Batista": {
+   "nation": "Cape Verdean-Greek",
+   "skin": 5,
+   "hair": "black"
+  },
+  "Ibrahim Sulemana": {
+   "nation": "Ghanaian",
+   "skin": 6,
+   "hair": "black"
+  },
+  "Ayegbeni Yakubu": {
+   "nation": "Nigerian",
+   "skin": 6,
+   "hair": "black"
+  },
+  "Lys Mouithys": {
+   "nation": "Congolese",
+   "skin": 6,
+   "hair": "black"
+  },
+  "Stanley Afedzie": {
+   "nation": "Ghanaian",
+   "skin": 6,
+   "hair": "black"
+  },
+  "Murdo MacLeod": {
+   "nation": "Scottish",
+   "skin": 1,
+   "hair": "light"
   }
  }
 }

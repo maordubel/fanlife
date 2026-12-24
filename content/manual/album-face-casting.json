@@ -364,15 +364,6 @@
    ],
    "why": "his real cards, filed in the archive under another entry of the same man"
   },
-  "celtic:24": {
-   "name": "Murdo MacLeod",
-   "cards": [
-    "cards/98804f607e08a83a89dc9de9.jpg",
-    "cards/f2ae0ae58b7f202f9e53218d.jpg",
-    "cards/4e22eb6761efd2d17baeb13f.jpg"
-   ],
-   "why": "his real cards, filed in the archive under another entry of the same man"
-  },
   "celtic:25": {
    "name": "Pat Bonner",
    "cards": [
@@ -551,6 +542,111 @@
     "GK"
    ],
    "kit": "/club-kits/celtic/svg/ce-fka-187796.svg"
+  },
+  {
+   "club": "aek-athens",
+   "key": "p-dh-45582336db09",
+   "eid": "aek-athens:p-dh-45582336db09",
+   "person_id": "pl_0fd42f4d48",
+   "slot": 25,
+   "name": "Daniel Batista",
+   "aliases": [],
+   "from": 1989,
+   "to": 1999,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/aek-athens/svg/commons-k-aek9496h.svg"
+  },
+  {
+   "club": "atalanta",
+   "key": "p-u-d0f74704c9205dd7",
+   "eid": "atalanta:p-u-d0f74704c9205dd7",
+   "person_id": "pl_b65436d72f",
+   "slot": 35,
+   "name": "Ibrahim Sulemana",
+   "aliases": [],
+   "from": 2024,
+   "to": 2026,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/atalanta/svg/at-kit-2025-26-home.svg"
+  },
+  {
+   "club": "maccabi-haifa",
+   "key": "p-u-cac2530fb91179e2",
+   "eid": "maccabi-haifa:p-u-cac2530fb91179e2",
+   "person_id": "pl_e1c2de65b6",
+   "slot": 3,
+   "name": "Ayegbeni Yakubu",
+   "aliases": [],
+   "from": 2001,
+   "to": 2002,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/maccabi-haifa/svg/mh-fka-231950.svg"
+  },
+  {
+   "club": "wydad-casablanca",
+   "key": "p-mg-12ed010dbe7b",
+   "eid": "wydad-casablanca:p-mg-12ed010dbe7b",
+   "person_id": "pl_2c2188ef75",
+   "slot": 26,
+   "name": "Lys Mouithys",
+   "aliases": [],
+   "from": 2009,
+   "to": 2013,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/wydad-casablanca/svg/wy-fka-180870.svg"
+  },
+  {
+   "club": "zrinjski-mostar",
+   "key": "wv-28c1154490",
+   "eid": "zrinjski-mostar:wv-28c1154490",
+   "person_id": "pl_902e45915d",
+   "slot": 9,
+   "name": "Stanley Afedzie",
+   "aliases": [],
+   "from": 2009,
+   "to": 2010,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/zrinjski-mostar/svg/fka-k-154134.svg"
+  },
+  {
+   "club": "celtic",
+   "key": "p-dh-90f82e2e574b",
+   "eid": "celtic:p-dh-90f82e2e574b",
+   "person_id": "pl_94d3304690",
+   "slot": 24,
+   "name": "Murdo MacLeod",
+   "aliases": [],
+   "from": 1978,
+   "to": 1987,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/celtic/svg/ce-fka-187791.svg"
+  },
+  {
+   "club": "olympiacos",
+   "key": "wv-2428b9832f",
+   "eid": "olympiacos:wv-2428b9832f",
+   "person_id": "pl_a5f6379c0a",
+   "slot": 11,
+   "name": "Nikos Sarganis",
+   "aliases": [],
+   "from": 1980,
+   "to": 1985,
+   "pos": [
+    "GK"
+   ],
+   "kit": "/club-kits/olympiacos/svg/fka-k-110861.svg"
   }
  ]
 }
