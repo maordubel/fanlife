@@ -56,6 +56,7 @@ export const TRACK_RECORDS: Readonly<Record<string, TrackStationRecord>> = {
 
   // born 1978 (rule life-pao-born-1978): the 1971 spring is Dad's memory, so its films come only as labelled context
   'pao-circle': {night: n('1985-03-06', 'IFK Göteborg', 0, 1, 'Panathinaikos', A(PAO + 'wave-auto.json')), films: [m('Q_Rm3i0jF3o'), ctx('gPwWxwqmOXY')]},
+  'pao-the-roof': {night: n('1985-09-18', 'Torino', 2, 1, 'Panathinaikos', A(PAO + 'wave-auto.json')), films: [ctx('xdsWIsbHDPo')]},
   'pao-first-to-see': {night: n('1987-12-09', 'Panathinaikos', 5, 1, 'Honvéd', A(PAO + 'wave-auto.json')), films: [ctx('QEMxE54X5vQ')]},
   'pao-the-chair': {night: n('1992-11-04', 'Juventus', 0, 0, 'Panathinaikos', A(PAO + 'wave-auto.json')), films: [ctx('q6osXPVz58Q')]},
   'pao-dads-seat': {night: n('1995-11-22', 'Panathinaikos', 2, 0, 'AaB', A(PAO + 'wave-auto.json')), films: [ctx('i2y8uy2gx54')]},
@@ -110,6 +111,8 @@ export const TRACK_RECORDS: Readonly<Record<string, TrackStationRecord>> = {
   // the link recorded is the row's own source. Owner, 19.12.2026: "as many real scores as possible, real matches of the past".
   // 12 May 1990, the last round of Liga Artzit at Bloomfield (m_61155c6b7dc0, source Walla Sport 12.5.2020). The scorers'
   // list is not complete with minutes in the source, so no goal is placed on the clock; the whistle tells the score.
+  // the winter Saturday the radio died (the owner's own story, canon 6A, anchor 1985-bj): Dad at the match in the rain, the boy at home
+  'hta-the-roof': {night: n('1985-12-21', 'Beitar Jerusalem', 2, 3, 'Hapoel Tel Aviv', {book: 'https://wiki.red-fans.com/index.php?title=Special:CargoTables/Games'}, undefined, {hint: 'National League · round 9', matchId: 'm_f44834ccc3d6', venue: 'Ramat Gan Stadium', scorers: [{name: 'Moshe Sinai', minute: 27}, {name: 'Yehuda Amar', minute: 53}, {name: 'Eli Cohen', minute: 56}]}), films: []},
   'hta-how-many': {night: n('1990-05-12', 'Hapoel Tel Aviv', 6, 0, 'Maccabi Ramat Amidar', {book: 'https://sports.walla.co.il/item/3356277'}, undefined, {hint: 'Liga Artzit · last round', matchId: 'm_61155c6b7dc0'}), films: [ctx('TxhaPnb1FgI')]},
   'hta-another-home': {night: null, films: [ctx('UPSXsNoEp8Y')]},
   'hta-cup-stall': {night: null, films: [ctx('I5FHT27dRgY')]},
@@ -199,7 +202,7 @@ export const HTA_OPENING_FILM: TrackFilm = ctx('OWzhIseBIwk')
 export const HTA_REGISTRY: readonly {id: string; unit: string; plays: string | null}[] = [
   {id: '1983', unit: 'opening', plays: 'opening'},
   {id: 'a2-alley', unit: 'A2', plays: null}, {id: 'a4-shirt', unit: 'A4', plays: 'life:six-short'}, {id: 'a5-first', unit: 'A5', plays: 'life:the-way-in'},
-  {id: 'a6-radio', unit: 'A6', plays: null}, {id: 'a7-week', unit: 'A7', plays: null}, {id: '1986', unit: 'A8', plays: 'life:no-ticket'},
+  {id: 'a6-radio', unit: 'A6', plays: 'track:hta-the-roof'}, {id: 'a7-week', unit: 'A7', plays: null}, {id: '1986', unit: 'A8', plays: 'life:no-ticket'},
   {id: '1990', unit: 'B1', plays: 'track:hta-how-many'}, {id: '1991', unit: 'B2', plays: 'track:hta-another-home'}, {id: 'a3-hall', unit: 'B2b', plays: null},
   {id: '1993-cup', unit: 'B3', plays: 'track:hta-cup-stall'}, {id: '1993-galil', unit: 'B4', plays: null}, {id: '1995-sinai', unit: 'B5', plays: null}, {id: '1996-army', unit: 'B6', plays: null},
   {id: '1997-basket', unit: 'B7', plays: null}, {id: '1998-laces', unit: 'B8', plays: null}, {id: '1999-basket', unit: 'B9', plays: null}, {id: '1999-cup', unit: 'B10', plays: 'track:hta-sixteen-years'},

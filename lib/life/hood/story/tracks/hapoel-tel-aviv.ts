@@ -9,6 +9,11 @@ import {get, go} from './types'
 import {by, careful, t} from './kit'
 
 export const HAPOEL_TA: Track = {club: 'hapoel-tel-aviv', key: 'hta', born: 1978, stations: [
+  // 7 (chapter 5 of the approved story, docs/life/direction/universal/1-childhood-youth.md): the storm takes the aerial in the
+  // middle of an away match (canon 6A: Dad went alone in the rain, the transistor died half an hour in) and the building goes
+  // quiet round one radio. The roofs are one run (acts3d/roof.ts).
+  {n: 'the-roof', year: 1985, giver: ['neighbour', 'neighbour'], place: 'home', where: 'home', day: 'matchday', verbs: ['radio-dial'], keep: null, flags: ['story:roof'], fail: 'none',
+    ways: [{id: 'ladder', steps: [t('neighbour')]}, {id: 'tape', steps: [get('home', 'tape'), t('mate')]}], choices: ['tell', 'rain']},
   {n: 'how-many', year: 1990, giver: ['amit', 'mate'], place: 'ground', where: 'stand', day: 'matchday', verbs: ['fanzine-deadline', 'radio-dial'], keep: 'double-board', fail: 'soft',
     // Pilot B (story/knowing.ts): three ways of knowing the other ground — Dad's radio in his ear, another radio two rows down,
     // the board kept from what the terrace passes along — and the news reported, checked or passed on. No television.

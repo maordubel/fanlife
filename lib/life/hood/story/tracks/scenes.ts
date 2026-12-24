@@ -59,9 +59,15 @@ export const TRACK_SCENES: Readonly<Record<string, StationScene>> = {
   'aek-six-results': {ways: {'fold-six': 'A sheet in six squares on the kitchen table. She filled the first one.', 'old-programme': 'The old programme came down from the shelf. She asked about the white side.'},
     back: {'home-first': 'She marked the home one first. I take that with me.', 'away-first': 'She marked the away one first. Like me, she says.'}},
 
+  /* ── Hapoel Tel Aviv: the roof at seven (its other stations are told back by canon.ts) ── */
+  'hta-the-roof': {ways: {ladder: 'One hand on the ladder and one on the story. How it ended, nobody has said to this day.', tape: '{mate} counted to two hundred and forty. The last hundred with his eyes shut.'},
+    back: {tell: 'I told Dad I was the aerial. Ever since, when the radio crackles, he looks at me.', rain: 'I said it was only rain. He hung up his coat, then mine, and never asked why mine was wetter.'}},
+
   /* ── Panathinaikos: a page of circles, from the avenue to the phone ── */
   'pao-circle': {ways: {'start-again': 'A fresh page. Dad drew the circle; you wrote the rest.', copy: 'You copied Dad’s circle. He let you keep his pencil.'},
     back: {'keep-page': 'The page from the away night is in my pocket. One circle on it.', 'throw-it': 'I threw the page away. The neighbour kept a copy. I can’t forget that.'}},
+  'pao-the-roof': {ways: {ladder: 'One hand on the ladder and one on the story. How it ended, nobody has said to this day.', tape: '{mate} counted to two hundred and forty. The last hundred with his eyes shut.'},
+    back: {tell: 'I told Mum about the roof. She sewed the knee and did not speak for two days.', rain: 'I said it was only the rain. She hung my trousers from the aerial.'}},
   'pao-first-to-see': {ways: {rail: 'At the rail under Gate {ultras} before the start. A wall of green behind you.', rows: 'The note went down the rows and came back with every mark on it.'},
     missed: 'You were still on the Gate {ultras} stairs for the third. A man two rows down held up three fingers until you saw.',
     back: {'his-hand': 'I guided his hand to the circle. Tonight he guides nothing; he only watches.', 'whole-page': 'I gave him the whole page. He still keeps it in his coat.'}},

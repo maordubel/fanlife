@@ -128,6 +128,12 @@ export const TRACK_WORDS: Record<string, string> = {
   'story.m.aek-six-results.aftermath': 'Missed one of the six? She keeps a square for what she saw.', 'story.keep.six-squares': 'A page in six squares',
 
   /* panathinaikos */
+  // the roof (chapter 5 of the approved story): one night, two cities
+  'story.m.pao-the-roof.title': 'The Night on the Roof', 'story.m.pao-the-roof.offer': '“The lightning took the aerial. The whole building is round one radio, and it says shhh. You’re the only one here who weighs as much as a cat.”', 'story.m.pao-the-roof.again': '“The iron ladder, at the top of the stairs. They’re still sitting there, looking at a box.”',
+  'story.m.pao-the-roof.done': '“Shoes off. Your mother is on the stairs.”', 'story.m.pao-the-roof.a.ladder': 'Ask for somebody to hold the ladder', 'story.m.pao-the-roof.a.tape': 'Take the tape, take {mate}, tell nobody',
+  'story.s.pao-the-roof.ladder': '“I fell off this roof at your age.” And what happened? “That’s the story.”', 'story.s.pao-the-roof.tape': '“I’m not going up there. I’ll count. If I get to a thousand, I’m telling your mum.”', 'story.s.pao-the-roof.end': '“Up you go with the heart. Down you come with the knees.”',
+  'story.m.pao-the-roof.c': 'Mum on the stairs. She looks at your shoes, then at the ceiling, then at you.', 'story.m.pao-the-roof.c.tell': '“I was the aerial.”', 'story.m.pao-the-roof.c.rain': '“It’s only rain.”',
+  'story.m.pao-the-roof.aftermath': 'A storm, a building, one radio.',
   'story.m.pao-circle.title': 'A Small Circle', 'story.m.pao-circle.offer': '“Write down every goal tonight, theirs and ours. I’ll circle ours.”', 'story.m.pao-circle.again': '“The note.”', 'story.m.pao-circle.done': '“The circle marks ours. Keep the page.”',
   'story.m.pao-circle.a.start-again': 'Start a fresh page', 'story.m.pao-circle.a.copy': 'Copy his circle', 'story.s.pao-circle.start-again': '“New page. Mine’s in the drawer, from the spring we went all the way. Same circle.”', 'story.s.pao-circle.copy': '“Round, not square. Like that.”', 'story.s.pao-circle.end': '“Keep it for the second leg.”',
   'story.m.pao-circle.c': 'The page is a mess.', 'story.m.pao-circle.c.keep-page': 'Keep it', 'story.m.pao-circle.c.throw-it': 'Throw it away',
@@ -328,6 +334,11 @@ export const TRACK_WORDS: Record<string, string> = {
   'story.m.zri-two-witnesses.aftermath': 'Pinned to the map from childhood. Each side holds a different memory.', 'story.keep.two-sided-postcard': 'A two-sided card',
 
   /* hapoel-tel-aviv: the registry stations */
+  'story.m.hta-the-roof.title': 'The Night on the Roof', 'story.m.hta-the-roof.offer': '“Your father went to the match alone, in this. We’re all round one radio, and the lightning just took the aerial. You weigh as much as a cat.”', 'story.m.hta-the-roof.again': '“The iron ladder, at the top of the stairs. They’re still sitting there, looking at a box.”',
+  'story.m.hta-the-roof.done': '“Shoes off. Your mother is on the stairs.”', 'story.m.hta-the-roof.a.ladder': 'Ask for somebody to hold the ladder', 'story.m.hta-the-roof.a.tape': 'Take the tape, take {mate}, tell nobody',
+  'story.s.hta-the-roof.ladder': '“I fell off this roof at your age.” And what happened? “That’s the story.”', 'story.s.hta-the-roof.tape': '“I’m not going up there. I’ll count. If I get to a thousand, I’m telling your mum.”', 'story.s.hta-the-roof.end': '“Up you go with the heart. Down you come with the knees.”',
+  'story.m.hta-the-roof.c': 'Dad in the doorway, soaked. He looks at your shoes, then the ceiling, then you. “So? Did you hear it?”', 'story.m.hta-the-roof.c.tell': '“I was the aerial.”', 'story.m.hta-the-roof.c.rain': '“What’s with you? It’s only rain.”',
+  'story.m.hta-the-roof.aftermath': 'A storm, a building, one radio.',
   'story.m.hta-how-many.title': 'How Many Do We Need?', 'story.m.hta-how-many.offer': '“Gate 7, our step. Two boards: ours, and the other ground. Help me keep them.”', 'story.m.hta-how-many.again': '“The board.”', 'story.m.hta-how-many.done': '“When do we tell them?”',
   'story.m.hta-how-many.a.board': 'Get paper and keep the double board', 'story.m.hta-how-many.a.radio': 'Follow the other ground on another radio', 'story.s.hta-how-many.radio': '“My uncle’s transistor. Other station, other voice. Two rows down.”', 'story.s.hta-how-many.end': '“Now, or at the whistle?”',
   'story.m.hta-how-many.a.dads-radio': 'Share Dad’s radio, one earpiece each', 'story.s.hta-how-many.dads-radio': '“One earpiece each. Whatever it says, your face says nothing.”',

@@ -40,6 +40,9 @@ export const IN_FULL_AT: Readonly<Record<string, {act: ActId; say: string; v?: s
   'md18-way-out/pace': {act: DADS_HAND, say: 'story.s.md18-way-out.pace'}, 'm22-dads-pace/walk': {act: DADS_HAND, say: 'story.s.m22-dads-pace.walk', v: 'old'}, 'm22-dads-pace/wait': {act: DADS_HAND, say: 'story.s.m22-dads-pace.walk', v: 'old'},
   'loyal-taxi/pool-it': {act: ONE_TAXI, say: 'story.s.loyal-taxi.pool'}, 'md23-defend/track': {act: HOLD_RESULT, say: 'story.s.md23-defend.track'},
   'their-first/shoulders': {act: ON_SHOULDERS, say: 'story.s.their-first.dad'}, 'dads-last-away/drive-him': {act: DRIVE_DAD, say: 'story.s.dads-last-away.drive'}, 'the-coach/the-list': {act: BUS_LIST, say: 'story.s.the-coach.mate'},
+  // the climb begins on the word of whoever stays below, never on the roll of tape
+  'hta-the-roof/ladder': {act: 'roof-run', say: 'story.s.hta-the-roof.ladder'}, 'hta-the-roof/tape': {act: 'roof-run', say: 'story.s.hta-the-roof.tape'},
+  'pao-the-roof/ladder': {act: 'roof-run', say: 'story.s.pao-the-roof.ladder'}, 'pao-the-roof/tape': {act: 'roof-run', say: 'story.s.pao-the-roof.tape'},
 }
 /** the chapters of the written life: the game that is that chapter's moment (a way's own entry beats the chapter's) */
 export const CHAPTER_ACTS: Readonly<Record<string, ActId | Readonly<Record<string, ActId>>>> = {
@@ -75,6 +78,8 @@ export const CHAPTER_ACTS: Readonly<Record<string, ActId | Readonly<Record<strin
   'hta-the-double': {'gate-7': 'dads-pace', 'gate-5': 'drum-tempo'},
   // the first station of Panathinaikos, heard on the radio at home (`cinema/nights.ts`): Dad draws the circle on a fresh
   // page and the goals are written as they come over the radio, or the neighbour's circle is copied (`tracks/scenes.ts`)
+  // the storm, one radio, the last aerial: whoever he goes up with, the night is the roof (acts3d/roof.ts)
+  'hta-the-roof': {ladder: 'roof-run', tape: 'roof-run'}, 'pao-the-roof': {ladder: 'roof-run', tape: 'roof-run'},
   'pao-circle': {'start-again': 'radio-dial', copy: 'chalk-goal'},
   'move-out': 'pocket-check', 'move-up-square': 'drawer-pull', 'move-up-across': 'drawer-pull', 'move-down': 'coin-count',
   // every match scene plays a game of the match itself (owner decision 21.12.2026, rule life-matchday-day A): the matchday

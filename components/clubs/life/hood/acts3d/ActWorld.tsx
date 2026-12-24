@@ -139,7 +139,7 @@ export function ActWorld({w, act, seed, mode, v, level = 0, reduced = false, sta
       }
       if (!film && ph === 'intro') shotOn.current = -1
       if (film && ph === 'intro' && film.i !== shotOn.current) { shotOn.current = film.i; const c = entryFilm.current[film.i]?.cue; if (c) sfx(c) }
-      frameRef.current = frameOf(s, anchor, {aspect: view.current.aspect, center: view.current.center, still: still.current, entry: k < 1 ? {k: still.current ? 1 : k, from} : null, shake: sh, film: film?.cam ?? null, air: airOf(s, ph)})
+      frameRef.current = frameOf(s, anchor, {aspect: view.current.aspect, center: view.current.center, still: still.current, entry: k < 1 ? {k: still.current ? 1 : k, from} : null, shake: sh, film: film?.cam ?? null, ...(ph === 'intro' ? {filmT: life.current} : {}), air: airOf(s, ph)})
       setTick(t => (t + 1) % 1e6)
       raf = requestAnimationFrame(loop)
     }

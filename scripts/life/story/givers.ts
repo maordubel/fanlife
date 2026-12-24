@@ -90,6 +90,9 @@ const PIN: Readonly<Record<string, string>> = {
   // the story overhaul (22.12.2026) rewrote words, not people: whoever asked before still asks
   'fen-agreed-ring': 'veteran', 'par-chalk': 'rachel', 'par-when-to-cheer': 'rachel', 'zri-six-marks': 'crowd-inbal',
   'street-two-homes': 'neighbour',
+  // the roof (24.12.2026): the neighbour with the ladder; the three whose load it moved keep who they had
+  'hta-the-roof': 'neighbour', 'pao-the-roof': 'neighbour', 'cel-folding-chair': 'barry', 'm03-rafis-bank': 'rachel', 'ul06-gate': 'rachel',
+  'display-lift-home': 'liron', 'r-create-s1': 'neighbour', 'raj-after-a-loss': 'rachel', 'pao-the-chair': 'neighbour',
   'aek-leaves-early': 'crowd-aliza', 'aek-return-it': 'veteran', 'ata-first-page': 'amit', 'fanzine-proof': 'amit', 'fen-side-a':
   'crowd-shani', 'hpt-but-we-won': 'usher', 'hpt-rotterdam': 'barry', 'liaison-explain': 'metuki', 'md18-way-out': 'neighbour', 'oly-unfold':
   'crowd-maya', 'pao-call-me': 'roma', 'pao-first-look': 'crowd-inbal', 'par-after-the-lead': 'rachel', 'r-comm-s1': 'crowd-inbal',

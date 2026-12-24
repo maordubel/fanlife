@@ -26,7 +26,7 @@ export const ROOF = {
   tall: 4.2, rung: 0.42, slip: 0.84, ladderV: -0.34,
   roofs: [{v0: 0, v1: 13}, {v0: 15.3, v1: 29.5}, {v0: 32.3, v1: 45}] as const, half: 1.85,
   max: 5.4, acc: 7, brake: 9, air: 0.72, hop: 0.95, grab: 0.45, late: 0.28,
-  bigV: 24.6, reach: 1.15, near: 3.6, aerial: {u: 0.55, v: 41}, stand: 40.2,
+  bigV: 24.6, reach: 1.15, near: 3.6, aerial: {u: 1.35, v: 41.2}, stand: 40.2,
   lineS: 30, arm: 13, rest: 6, news: 17, on: 0.36, touch: 0.24, hangS: 3, limitS: 100,
 } as const
 /** what stands in the way on the roofs: the tank and its drum, a low vent (from a seed: which side) */
@@ -135,7 +135,7 @@ function bigStep(s: RoofS, dt: number): ActCue[] {
     // he comes after him on his own time: he knows every roof here, and jumps while nobody is looking
     const v = Math.min(ROOF.stand - 0.1, Math.max(b.v, Math.min(s.v - 3, b.v + 4 * dt))), over = roofAt(v) === null; b.v = over ? ROOF.roofs.find(r => r.v0 > v)!.v0 + 0.1 : s.phase === 'line' ? Math.min(ROOF.stand - 0.1, b.v + 3.4 * dt) : v
     if (roofAt(b.v) === null) b.v = ROOF.roofs.find(r => r.v0 > b.v)!.v0 + 0.1
-    b.u += ((s.phase === 'line' ? -0.62 : -1) - b.u) * Math.min(1, dt * 2); if (s.phase === 'line' && b.v >= ROOF.stand - 0.2) b.at = 'here'
+    b.u += ((s.phase === 'line' ? 0.68 : -1) - b.u) * Math.min(1, dt * 2); if (s.phase === 'line' && b.v >= ROOF.stand - 0.2) b.at = 'here'
   }
   return []
 }
@@ -149,7 +149,7 @@ function hangStep(s: RoofS, dt: number): ActCue[] {
 /** where the voice is: it wanders, and a gust throws it */
 export const spotAt = (t: number, seed: number, lv: number): {x: number; y: number} => { const k = 1 + 0.12 * lv + 0.018 * t, a = seed % 7; return {x: 0.5 + 0.2 * Math.sin(t * 0.52 * k + a) + 0.08 * Math.sin(t * 1.31 * k + a * 2), y: 0.44 + 0.1 * Math.sin(t * 0.43 * k + 1 + a) + 0.045 * Math.sin(t * 1.07 * k)} }
 function lineStep(s: RoofS, dt: number): ActCue[] {
-  const ev: ActCue[] = []; bigStep(s, dt); s.spot = spotAt(s.pt, s.seed, s.lv); s.drop = Math.max(0, s.drop - dt)
+  const ev: ActCue[] = []; bigStep(s, dt); s.spot = spotAt(s.pt, s.seed, s.lv); s.drop = Math.max(0, s.drop - dt); s.u += (-0.1 - s.u) * Math.min(1, dt * 2.5)
   if (s.assist && s.auto > 0) { s.auto -= dt; s.thumb = {x: s.spot.x + 0.04, y: s.spot.y}; if (s.auto <= 0) s.thumb = null }
   let to = 0
   if (s.swap > 0) { s.swap -= dt; to = 0.82; s.tired = Math.max(0, s.tired - dt / 5); if (s.swap <= 0) say(s, 'yours') }
@@ -238,14 +238,14 @@ export const ROOF_DEF: Act3dDef<RoofS> = {
     const pull = s.phase === 'hang', hold = s.phase === 'line' && s.swap > 0, d = s.t - s.dealAt, shown = b.at !== 'comes' || s.phase === 'line' || s.v - b.v < 9
     if (!shown) return out
     const grabs = s.deal === 'past' && d < 0.9
-    out.push({who: 'big', at: {u: b.u, y: 0, v: b.v}, face: pull ? Math.PI : b.at === 'waits' ? Math.PI : b.at === 'aside' ? (b.u > 0 ? 1.9 : -1.9) : b.at === 'here' ? -0.35 : 0,
+    out.push({who: 'big', at: {u: b.u, y: 0, v: b.v}, face: pull ? Math.PI : b.at === 'waits' ? Math.PI : b.at === 'aside' ? (b.u > 0 ? 1.9 : -1.9) : b.at === 'here' ? 0.35 : 0,
       pose: {speed: b.at === 'comes' ? 3.2 : 0, crouch: pull ? 0.55 : 0, lookDown: pull ? 0.7 : s.deal === 'owe' && d < 2.6 ? 0.5 : 0, mood: s.deal === 'word' ? 'warm' : 'neutral', grip: 0.8,
         ...(pull ? {reachR: {u: s.u + 0.16, y: Math.max(0, hangY(s) + 1.5), v: s.hangV}} : hold ? {reachR: cableAt(s)} : grabs ? {reachR: {u: s.u, y: 1.2, v: s.v}} : atToll(s) ? {reachR: {u: b.u + 0.1, y: 1.12, v: b.v - 0.55}} : {}), ...(s.phase === 'end' && s.out !== 'left' && s.out !== 'lost' ? {gesture: 'cheer' as const} : {})}}); return out },
   cam: (s, aspect) => { const tall = aspect < 1, f = flashAt(s)
     if (s.phase === 'climb') { const down = s.stumble > 0 ? 1 : 0; return {at: {u: 0.95, y: s.y + 2.35 + 0.5 * down, v: -1.95}, look: {u: 0.02, y: s.y + 1.25 - 1.9 * down, v: -0.2}, fov: tall ? 62 : 46, rate: 5} }
-    if (s.phase === 'hang') { const k = clamp(s.pt / 0.6); return {at: {u: s.u + 1.15, y: 1.75, v: s.hangV + 1.1}, look: {u: s.u + 0.05, y: lerp(0, -1.0, k), v: s.hangV - 0.25}, fov: tall ? 66 : 52, rate: 6} }
-    if (s.phase === 'end') return {at: {u: 0.9, y: 1.7, v: s.v - 3.2}, look: {u: 0, y: 2.5, v: s.v + 8}, fov: tall ? 62 : 48, rate: 2}
-    if (s.phase === 'line') { const k = clamp(s.pt / 4); return {at: {u: lerp(0.7, 1.05, k), y: lerp(1.75, 1.35, k), v: s.v - lerp(3.9, 2.7, k)}, look: {u: 0.05, y: lerp(1.7, 2.35, k), v: s.v + 7}, fov: tall ? 60 : 46, rate: 3} }
+    if (s.phase === 'hang') { const k = clamp(s.pt / 0.6); return {at: {u: s.u + 1.25, y: lerp(1.5, 0.5, k), v: s.hangV - 2.15}, look: {u: s.u + 0.1, y: lerp(0.2, -0.05, k), v: s.hangV}, fov: tall ? 68 : 56, rate: 6} }
+    if (s.phase === 'end') return {at: {u: 0.8, y: 1.6, v: s.v - 3.4}, look: {u: 0.1, y: 2.5, v: s.v + 8}, fov: tall ? 62 : 48, rate: 2}
+    if (s.phase === 'line') { const k = clamp(s.pt / 4); return {at: {u: lerp(0.7, 0.62, k), y: lerp(1.75, 1.35, k), v: s.v - lerp(3.9, 3.0, k)}, look: {u: 0.12, y: lerp(1.7, 2.35, k), v: s.v + 7}, fov: tall ? 60 : 46, rate: 3} }
     const k = clamp(s.speed / ROOF.max), toll = atToll(s)
-    return {at: {u: s.u * 0.6 + (toll ? 0.75 : 0.3), y: (tall ? 2.55 : 2.1) - 0.3 * k + 0.35 * airY(s), v: s.v - (tall ? 4.4 : 3.9) + 0.5 * k}, look: {u: s.u * 0.55 + 0.12, y: (tall ? 0.75 : 1.0) + 0.2 * airY(s), v: s.v + 5}, fov: (tall ? 62 : 50) + 11 * k + 1.5 * f, rate: 8} },
+    return {at: {u: s.u * 0.88 + (toll ? 0.75 : 0.3), y: (tall ? 2.55 : 2.1) - 0.3 * k + 0.35 * airY(s), v: s.v - (tall ? 4.4 : 3.9) + 0.5 * k}, look: {u: s.u * 0.7 + 0.1, y: (tall ? 0.75 : 1.0) + 0.2 * airY(s), v: s.v + 5}, fov: (tall ? 62 : 50) + 11 * k + 1.5 * f, rate: 8} },
 }

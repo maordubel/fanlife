@@ -117,6 +117,8 @@ export type ArenaFrame = {
   /** where the act's local frame sits in the world (`anchor.ts`) */
   anchor: Anchor
   cam: ArenaCam
+  /** seconds into the entry film, while it is on (the act's own clock has not started) */
+  filmT?: number
   /** what the place sounds like now (film.ts → airOf); null: the street goes on sounding as it does */
   air?: {name: string; level: number} | null
   hero: ArenaActor

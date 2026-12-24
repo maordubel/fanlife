@@ -18,8 +18,9 @@ const CLUBS = ['hapoel-petah-tikva', 'aek-athens', 'panathinaikos', 'olympiacos'
 const PERSONS = ['dad', 'mate', 'kiosk', 'neighbour'], PLACES = ['home', 'kiosk', 'corner', 'school', 'pitch', 'ground']
 
 describe('the eleven club tracks', () => {
+  // (the roof is the approved story's own chapter, docs/life/direction/universal: it stands beside the book's stations on the two pilots)
   it('every club of the book has a track of four to six stations, and Hapoel Tel Aviv its registry layer', () => {
-    for (const c of CLUBS) { const t = TRACKS.find(x => x.club === c); expect(t, c).toBeTruthy(); expect(t!.stations.length, c).toBeGreaterThanOrEqual(4); expect(t!.stations.length, c).toBeLessThanOrEqual(6) }
+    for (const c of CLUBS) { const t = TRACKS.find(x => x.club === c); expect(t, c).toBeTruthy(); expect(t!.stations.length, c).toBeGreaterThanOrEqual(4); expect(t!.stations.filter(s => s.n !== 'the-roof').length, c).toBeLessThanOrEqual(6) }
     expect(TRACKS.find(t => t.club === 'hapoel-tel-aviv')?.stations.length).toBeGreaterThan(0)
   })
 

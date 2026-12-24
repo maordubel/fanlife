@@ -220,8 +220,8 @@ export function entryOf(s: Act3dState): FilmShot[] {
     ]
     case 'roof': return [
       // what the lightning did; the only one still standing, two roofs off; and who is there before him
-      shot(2.1, [v3(0.7, 0.55, 0.9), v3(-1.0, 0.5, 3.6), 48], [v3(0.35, 0.7, 1.4), v3(-1.0, 0.55, 3.8), 44], 'kick'),
-      shot(2.1, [v3(-1.5, 1.5, 26.5), v3(0.3, 1.7, ROOF.aerial.v), 44], [v3(-1.1, 1.7, 30.2), v3(0.45, 1.9, ROOF.aerial.v), 36], 'heart'),
+      shot(2.1, [v3(0.9, 1.35, 0.7), v3(-1.0, 0.45, 3.7), 48], [v3(0.6, 1.05, 1.2), v3(-1.05, 0.45, 3.8), 44], 'kick'),
+      shot(2.1, [v3(-1.5, 1.5, 26.5), v3(1.0, 1.7, ROOF.aerial.v), 44], [v3(-1.1, 1.7, 30.2), v3(1.2, 1.9, ROOF.aerial.v), 36], 'heart'),
       shot(2.1, [v3(1.3, 0.75, ROOF.bigV - 3.1), v3(0, 1.15, ROOF.bigV), 40], [v3(0.95, 0.85, ROOF.bigV - 2.4), v3(0, 1.3, ROOF.bigV), 36], 'step'),
     ]
     case 'up': return [
