@@ -89,16 +89,16 @@ describe('the entry · the first scene', () => {
 
   it('the name he typed reaches the who card, the room and every line that says it (never the pack\'s default)', () => {
     const typed = 'Pogi-Two'
-    expect(whoCard({name: typed, age: 6, town: 'T', year: null, dad: 'D', mum: 'M', club: 'X'}).name).toBe(typed)
+    expect(whoCard({name: typed, age: 6, town: 'T', year: null}).name).toBe(typed)
     expect(roomDress({age: 6, keeps: [], done: []}, {name: typed, wearing: false, nights: []}).name).toBe(typed)
     // Dad's call and the greetings carry {name}, filled by the host from the shell's typed name
     for (const k of ['story.entry.call', 'story.mem.idle.dad.radio', 'story.mem.idle.mate.wall', 'story.mem.idle.kiosk.shirt']) expect(STORY_WORDS[k], k).toContain('{name}')
   })
 
   it('who you are: his name, the age, the town and the year only when the Fitter knows it, the family and the club', () => {
-    const c = whoCard({name: 'Noam', age: 6, town: 'Tel Aviv', year: 1983, dad: 'Kobi', mum: 'Rachel', club: 'X'})
+    const c = whoCard({name: 'Noam', age: 6, town: 'Tel Aviv', year: 1983})
     expect(c.name).toBe('Noam'); expect(c.lines[0]!.vars).toEqual({age: '6', year: '1983', town: 'Tel Aviv'})
-    expect(whoCard({name: 'N', age: 6, town: 'Glasgow', year: null, dad: null, mum: null, club: 'X'}).lines[0]!.key).toBe('story.entry.who.where')
+    expect(whoCard({name: 'N', age: 6, town: 'Glasgow', year: null}).lines[0]!.key).toBe('story.entry.who.where')
     for (const l of [c.kicker, ...c.lines]) expect(word(l.key), l.key).toBe(true)
     expect(word(c.go)).toBe(true)
   })

@@ -22,7 +22,8 @@ import { MissedCard } from '@/components/clubs/life/hood/MissedCard'
 import { NotebookScreen } from '@/components/clubs/life/hood/NotebookScreen'
 import { PeopleWork } from '@/components/clubs/life/hood/PeopleWork'
 import { PlayGlass } from '@/components/clubs/life/hood/PlayGlass'
-import { Boot, Cinematic, JobCard, NameEntry, Pause, Settings, StoryCard, Title } from '@/components/clubs/life/hood/Screens'
+import { Cinematic, JobCard, Pause, Settings, StoryCard } from '@/components/clubs/life/hood/Screens'
+import { Boot, NameEntry, Title, Walk } from '@/components/clubs/life/hood/Walk'
 import { ShopModal } from '@/components/clubs/life/hood/ShopModal'
 import { Slip } from '@/components/clubs/life/hood/Slip'
 import { TableCard } from '@/components/clubs/life/hood/TableCard'
@@ -99,15 +100,15 @@ function One({ club, district, mark, screen, touch, reduced, accent }: { club: H
   const hud = (o: Partial<HudProps>) => <Hud title={next ? w(`story.m.${next.id}.title`) : undefined} steps={{ n: 2, of: 4 }} w={w} refs={refs} hidden={false} touch={touch} cam="chase" sprintOn={false} ghost={false} onCoachOk={noop} kicker={w('story.active.kicker', { title: next ? w(`story.m.${next.id}.title`) : '', n: '2', m: '4' })} objective={next ? w('story.next.life', { who: names[next.giver] ?? next.giver }) : ''} free={false} hasTarget
     place={null} banner={null} near={null} cash={42} stickAt={null} onMap={noop} onPause={noop} onBag={noop} onCam={noop} onTalk={noop} onSprint={noop} onNotebook={noop} onAlbum={noop}
     album={{ season: '1986–87', n: 7, all: 24, whole: false }} heart={62} hello={w('hud.hello.evening', { name: 'Maor' })} people={3} stick={{ down: noop, move: noop, up: noop }} reduced={reduced} {...o} />
-  const title = (hasSave: boolean) => <Title w={w} mark={mark} crest={things?.crest ?? null} club={club.skin.name} clubHref="#" hasSave={hasSave} saveName="Maor" onContinue={noop} onNew={noop} onSettings={noop} cloud="out" onCloud={noop} />
+  const title = (hasSave: boolean) => <Walk on era={hasSave ? 'father' : 'child'} step="title"><Title w={w} mark={mark} crest={things?.crest ?? null} club={club.skin.name} clubHref="#" hasSave={hasSave} saveName="Maor" onContinue={noop} onNew={noop} onSettings={noop} cloud="out" onCloud={noop} /></Walk>
   const [name, arg] = screen.split(':') as [string, string | undefined]
   const nightId = state.done.slice().reverse().find(m => club.nights?.[m]) ?? null
   const ward = { born, age: state.age, keeps: state.keeps, flags: state.flags, bonds: state.bonds, bought: [] as number[] }
   switch (name) {
-    case 'boot': return <Boot w={w} out={false} k={0.62} />
+    case 'boot': return <Walk on era="child" step="boot" k={0.62}><Boot w={w} k={0.62} /></Walk>
     case 'title': return title(arg === 'saved')
-    case 'name': return <NameEntry w={w} clean={cleanName} onGo={noop} onBack={noop} />
-    case 'who': { const c = whoCard({ name: 'Maor', age: 6, town: club.town ?? null, year: born + 6, dad: names.dad ?? null, mum: null, club: club.skin.name }); return <EntryCard w={w} view={{ kind: 'who', ...c }} crest={things?.crest ?? null} onGo={noop} /> }
+    case 'name': return <Walk on era="child" step="name"><NameEntry w={w} clean={cleanName} onGo={noop} onBack={noop} /></Walk>
+    case 'who': { const c = whoCard({ name: 'Maor', age: 6, town: club.town ?? null, year: born + 6 }); return <EntryCard w={w} view={{ kind: 'who', ...c }} crest={things?.crest ?? null} onGo={noop} /> }
     case 'intro': return <Cinematic w={w} lines={['feel.open.1', 'feel.open.2'].map(k => w(k))} reduced={reduced} ms={600000} onDone={noop} />
     case 'hud': return <>{hud(arg === 'free' ? { free: true, objective: w('hood.free'), kicker: w('hood.kicker') }
       : arg === 'busy' ? { near: w('hood.hud.talk.to', { name: names.mate ?? '' }), onCut: noop, onTable: noop, feel: { clock: { key: 'feel.clock.kickoff', left: 95, hot: true, late: false }, promises: [], watch: false, carry: true, find: null }, voice: { id: 1, who: names.mate ?? '', text: w('story.idle.mate') } }

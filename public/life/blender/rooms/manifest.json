@@ -64,6 +64,22 @@
    "download": "https://api.polyhaven.com/files/wood_cabinet_worn_long",
    "licence": "CC0 1.0",
    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "herringbone_parquet": {
+   "id": "herringbone_parquet",
+   "site": "Poly Haven",
+   "url": "https://polyhaven.com/a/herringbone_parquet",
+   "download": "https://api.polyhaven.com/files/herringbone_parquet",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "wood_floor": {
+   "id": "wood_floor",
+   "site": "Poly Haven",
+   "url": "https://polyhaven.com/a/wood_floor",
+   "download": "https://api.polyhaven.com/files/wood_floor",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
   }
  },
  "sets": {
@@ -87,7 +103,7 @@
   },
   "terrazzo-gr": {
    "source": "Terrazzo005",
-   "metres": 1.2,
+   "metres": 0.8,
    "maps": {
     "color": {
      "1024": "terrazzo-gr-color-1024.webp",
@@ -189,6 +205,42 @@
     "rough": {
      "1024": "wood-rough-1024.webp",
      "512": "wood-rough-512.webp"
+    }
+   },
+   "yellow": 0.0
+  },
+  "parquet": {
+   "source": "herringbone_parquet",
+   "metres": 2.4,
+   "maps": {
+    "color": {
+     "1024": "parquet-color-1024.webp",
+     "512": "parquet-color-512.webp"
+    },
+    "normal": {
+     "1024": "parquet-normal-1024.webp"
+    },
+    "rough": {
+     "1024": "parquet-rough-1024.webp",
+     "512": "parquet-rough-512.webp"
+    }
+   },
+   "yellow": 0.0
+  },
+  "oak": {
+   "source": "wood_floor",
+   "metres": 1.7,
+   "maps": {
+    "color": {
+     "1024": "oak-color-1024.webp",
+     "512": "oak-color-512.webp"
+    },
+    "normal": {
+     "1024": "oak-normal-1024.webp"
+    },
+    "rough": {
+     "1024": "oak-rough-1024.webp",
+     "512": "oak-rough-512.webp"
     }
    },
    "yellow": 0.0
@@ -685,6 +737,66 @@
    "bytes": 9932,
    "px": 512,
    "sha1": "080ab3c85cca4d4b"
+  },
+  {
+   "file": "parquet-color-1024.webp",
+   "bytes": 111612,
+   "px": 1024,
+   "sha1": "f9539c867a02d178"
+  },
+  {
+   "file": "parquet-color-512.webp",
+   "bytes": 24556,
+   "px": 512,
+   "sha1": "1a85e835de04f1a9"
+  },
+  {
+   "file": "parquet-normal-1024.webp",
+   "bytes": 10860,
+   "px": 1024,
+   "sha1": "1be03a487bf0b3a5"
+  },
+  {
+   "file": "parquet-rough-1024.webp",
+   "bytes": 64002,
+   "px": 1024,
+   "sha1": "c249e7c78c5e615f"
+  },
+  {
+   "file": "parquet-rough-512.webp",
+   "bytes": 12088,
+   "px": 512,
+   "sha1": "463d186dd98ca0cb"
+  },
+  {
+   "file": "oak-color-1024.webp",
+   "bytes": 141622,
+   "px": 1024,
+   "sha1": "ab3c60c4e4ec016d"
+  },
+  {
+   "file": "oak-color-512.webp",
+   "bytes": 25670,
+   "px": 512,
+   "sha1": "3876c3bbd156f4da"
+  },
+  {
+   "file": "oak-normal-1024.webp",
+   "bytes": 8778,
+   "px": 1024,
+   "sha1": "0816c1f8002bc496"
+  },
+  {
+   "file": "oak-rough-1024.webp",
+   "bytes": 90872,
+   "px": 1024,
+   "sha1": "32065a9fba5253d5"
+  },
+  {
+   "file": "oak-rough-512.webp",
+   "bytes": 11706,
+   "px": 512,
+   "sha1": "ea7e141c90273b42"
   }
  ]
 }

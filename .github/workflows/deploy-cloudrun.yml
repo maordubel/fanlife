@@ -13,7 +13,9 @@ on:
 
 concurrency:
   group: deploy-cloudrun
-  cancel-in-progress: true
+  # a deploy that started finishes; the newest push waits behind it and goes up next. Cancelling it left the site on the
+  # old version when the push that replaced it failed, and two merges minutes apart never saw the first one live
+  cancel-in-progress: false
 
 permissions:
   contents: read

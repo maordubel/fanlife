@@ -93,10 +93,10 @@ import {DECADES as ERA_DECADES, decadeOf as decadeOfYear} from './era'
 import {dressCrowd} from './look/crowd'
 import {FAR_BODY, farBodies, type FarLook} from './human/farBody'
 import {dressFlow, type FlowDress} from './look/flowStreet'
-import {castFor, createTroupe, humanGrip, humanOf, humanPoint, isDrawn, isSkinned, NEVER_WORN, neighbourBody, type Troupe} from './human/human'
+import {castFor, createTroupe, humanGrip, humanOf, humanPoint, isDrawn, isSkinned, NEVER_WORN, neighbourBody, type HumanOptions, type Troupe} from './human/human'
 import {seedOf, signatureIdle, streetNext, type IdleKind, type StreetWear} from '@/lib/life/hood/streetWear'
 import {createStreetOutfits, type Worn} from './streetOutfits'
-import {HAND_IDLES, IN_HAND} from '../wardrobe/types'
+import {HAND_IDLES, IN_HAND, type Wearer} from '../wardrobe/types'
 import {wearerOf} from '../wardrobe/pick'
 import {groundFromHit, standY} from './human/footing'
 import {CAST_BOOK} from '@/lib/life/hood/castBook'
@@ -654,7 +654,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
     const cityTex = (t: THREE.Texture) => { const c = keep(t.clone()); c.wrapS = c.wrapT = THREE.RepeatWrapping; c.repeat.set(1, 1); c.needsUpdate = true; return c }
     districtDress = dressDistrict({scene, district: level.hood.city.district, lots: level.hood.city.lots, night, lite, keep, rnd: seeded(spec.seed ^ 0xc17),
       roadMat: keep(ground('asphalt', new THREE.MeshStandardMaterial({map: cityTex(asphalt), roughness: wet ? 0.16 : 0.4, metalness: wet ? 0.5 : 0.2, polygonOffset: true, polygonOffsetFactor: -2}))),
-      paveMat: keep(ground('slabs', new THREE.MeshStandardMaterial({map: cityTex(tile), roughness: wet ? 0.3 : 0.8}))), facadeTex: noiseTex('#ffffff', 22, [1, 1]), plaster, banned: h => bannedColour(h, skin), year: level.hood.year ?? null, yearNow: () => streetYear(), sendPictures, town: CLUB_TOWN[spec.skin] === 'tlv' ? 'tlv' : CLUB_TOWN[spec.skin] === 'ath' ? 'ath' : 'other', glowTex, seats: level.hood.city.seats, shade: phoneSun, door: level.hood.door,
+      paveMat: keep(ground('slabs', new THREE.MeshStandardMaterial({map: cityTex(tile), roughness: wet ? 0.3 : 0.8}))), facadeTex: noiseTex('#ffffff', 22, [1, 1]), plaster, banned: h => bannedColour(h, skin), year: level.hood.year ?? null, yearNow: () => streetYear(), way: level.hood.stand ? new THREE.Box3(new THREE.Vector3(-level.hood.stand.gate.w / 2, 0.03, level.hood.stand.walkway.z0), new THREE.Vector3(level.hood.stand.gate.w / 2, 3.4, level.hood.stand.wallZ)) : undefined, sendPictures, town: CLUB_TOWN[spec.skin] === 'tlv' ? 'tlv' : CLUB_TOWN[spec.skin] === 'ath' ? 'ath' : 'other', glowTex, seats: level.hood.city.seats, shade: phoneSun, door: level.hood.door,
       home: level.hood.home ? {wallX: level.hood.home.wallX, doorZ: level.hood.home.door.z, x0: level.hood.home.rooms.living.x0, z0: level.hood.home.rooms.room.z0 - 0.6, z1: level.hood.home.rooms.kitchen.z1 + 0.6} : undefined})
     // the whole real city past the district (look/wideCity.ts, rule life-full-city): fetched now, decoded and stood up in idle
     // time, its programs built while hidden, then faded in. Not waited for by the boot card: it fades in whenever it is
@@ -976,6 +976,11 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
     put: (fig, w) => { const h = humanOf(fig); if (h) troupe.recast(fig, h.cast, {...w, scarf: scarfWith(w, !!h.o.scarf)}) }}) : null
   /** the knitted scarf goes on when the set has nothing at the neck already */
   const scarfWith = (w: Worn | null, on: boolean) => w ? w.outfit!.scarf || on && !w.outfit!.pieces.some(p => /^(scarf|neckerchief|mask|lanyard|camera|whistle|headphones|sling|chest|drum)/.test(p.id)) ? scarfOf : null : on ? scarfOf : null
+  /** the people a scene brings (the gate, the torches, the pitch, a film's child): each has his own line in the wardrobe too, and changes with the years */
+  const sceneFig = (who: string, cast: CastId, o: HumanOptions, old: () => THREE.Group, fits: Wearer = 'man') => {
+    const ask = {who, seed: 1, fits, fan: false}, w = outfits!.of(ask), f = troupe!.make(cast, w ? {...o, steward: false, ...w, scarf: scarfWith(w, !!o.scarf)} : o, old)
+    outfits!.on(f, ask, w); return f
+  }
   type FigOpts = Parameters<typeof makeFigure>[2] & {/** one of our own people: who, and his age now (his own sets, lib/life/wardrobe) */ who?: string; years?: () => number; drop?: readonly string[]; /** a cast-book person: his own face (castWear.ts) */ face?: string; glasses?: boolean; own?: {square?: boolean; moustache?: boolean; hair2?: boolean}; /** how he stands while nobody has his body (hood/streetWear.ts) */ idle?: IdleKind}
   const lookFig = (L: Look, o: FigOpts = {}) => { const f = lookFig0(L, o); standers.add(f); return f }
   const lookFig0 = (L: Look, o: FigOpts = {}) => {
@@ -1043,7 +1048,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
   /** the people of the crowd a film brings near (firstTime.ts): made the first time it asks, seen only while it casts them */
   const filmExtras = new Map<string, THREE.Group>()
   /** the old man with his set at his ear, and the man on his feet behind them */
-  const extraFig = (old: boolean) => { const f = troupe!.make(old ? 'grandfather' : 'father_heavy', {top: old ? '#7d6a55' : skin.p, pants: old ? '#4a4640' : undefined, hair: old ? '#c4c0b8' : '#1d1917', skin: old ? '#c79a7c' : '#b98a68', height: old ? 1.68 : 1.8, scarf: scarfOf, pack: false, rank: 1, seed: old ? 31 : 47,
+  const extraFig = (old: boolean) => { const f = sceneFig(old ? 'x-old' : 'x-man', old ? 'grandfather' : 'father_heavy', {top: old ? '#7d6a55' : skin.p, pants: old ? '#4a4640' : undefined, hair: old ? '#c4c0b8' : '#1d1917', skin: old ? '#c79a7c' : '#b98a68', height: old ? 1.68 : 1.8, scarf: scarfOf, pack: false, rank: 1, seed: old ? 31 : 47,
       wear: old ? {moustache: true} : {beard: true}}, () => figOf({mustache: true, scale: 1}))
     if (old) { filmSet = new THREE.Group(); const part = (w: number, h: number, d: number, c: string, x: number, y: number, z: number) => { const m = new THREE.Mesh(box, keep(std(c, {roughness: 0.55}))); m.scale.set(w, h, d); m.position.set(x, y, z); filmSet!.add(m) }
       part(0.05, 0.11, 0.17, '#5b3b2b', 0, 0, 0); part(0.006, 0.07, 0.08, '#b9b4a8', -0.027, 0.004, -0.03); part(0.006, 0.05, 0.05, '#d8d2c4', -0.027, 0.012, 0.045); part(0.004, 0.24, 0.004, '#a9a9a6', 0, 0.17, 0.075); scene.add(filmSet) }
@@ -1113,14 +1118,15 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
   const shopDress: Partial<Record<ShopId, ShopDress>> = {}
   // ONE interior light for every shop and place of the neighbourhood, moved into the one he is in (dark when he is out):
   // a light per building would cost every material in the street a dozen more lights
-  const roomLight = new THREE.PointLight('#fff1dc', 0, 14, 1.4); roomLight.position.set(0, -50, 0); scene.add(roomLight)
+  const roomLight = new THREE.PointLight('#fff1dc', 0, 26, 1.4); roomLight.position.set(0, -50, 0); scene.add(roomLight)
   const roomTones: Record<string,string> = {
     cafe:'#ffd5ab', workshop:'#ffead5', ticket:'#fff3e4', office:'#ffe6ca', media:'#ffe0c5',
     station:'#f4f3ef', adult_home:'#ffdbb6', business:'#ffefd7', training:'#f7f5f0',
     flat_cheap:'#ffd8b8', flat_average:'#ffe5cb', flat_luxury:'#fff2e4', club:'#fff4e9', fanlife:'#ffdab9'
   }
   const roomTone = new THREE.Color()
-  const lightRoom = (x: number, z: number, y: number, frames: number) => { roomLight.position.set(x, y, z); roomLight.intensity += ((lite ? 20 : 30) - roomLight.intensity) * (1 - Math.pow(.88, frames)) } // (eased in over a few frames: a door is not a light switch)
+  // (it stands well above the lifted ceiling: a metre over his head it burnt the top of his hair to skin; the pool under it is softer and the room's far ends get more: 24.12.2026)
+  const lightRoom = (x: number, z: number, y: number, frames: number) => { roomLight.position.set(x, y + 3.6, z); roomLight.intensity += ((lite ? 44 : 66) - roomLight.intensity) * (1 - Math.pow(.88, frames)) } // (eased in over a few frames: a door is not a light switch)
   if (level.hood?.shops) for (const id of ['club', 'fanlife'] as const) { try { shopDress[id] = dressShop({scene, plan: level.hood.shops[id], skin, lite, night, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin), sign: id === 'fanlife' ? 'FAN LIFE STORE' : skin.name, swap: id === 'fanlife' ? 'SWAP ROOM' : undefined, rnd: seeded(spec.seed ^ (id === 'club' ? 7120931 : 3318871))}) } catch (e) { builtFail('shop:' + id, e) /* a shop that cannot be built leaves its lot to the street */ } }
   // shopping on foot: the goods on the plan's slots and the body and the lens that handle them (look/shopScene.ts)
   let shopping: ShopScene | null = null
@@ -1522,6 +1528,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
   // Measured on real frames (a moving average of the time between them), never guessed from the device's name.
   // The district's static batches leave the lens by kind inside its own dress (look/district.ts cityDetail, from the
   // player, every `districtDress.update`): one cut, the same one the city bench measures.
+  const endGrass = districtDress?.group.getObjectByName('district-pitch-end')
   const outerStand = pilotCity ? districtDress?.group.getObjectByName('district-stadium-exterior') : undefined
   const SCALES: readonly number[] = sharp ? sharp.scales : lite ? [1, 0.85, 0.72, 0.6, 0.5] : [1, 0.88, 0.76, 0.66, 0.56]
   const sharpGov = sharp ? sharpGovernor(sharp) : null
@@ -1864,7 +1871,9 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
       if (!n.fig.visible) return
       const live = sim.step === n.step
       const nh = lookAt(n.fig, Math.atan2(sim.x - n.x, sim.z - n.z), dt)
-      pose(n.fig, {speed: 0, wave: live && Math.hypot(sim.x - n.x, sim.z - n.z) < 14, joy: 0.6, talk: live && Math.hypot(sim.x - n.x, sim.z - n.z) < 3, scarfUp: st.group > 0 && Math.sin(t * 2.4 + n.step) > 0, lookY: nh}, t, dt)
+      // (he calls, he waits, he calls again; and nobody waves at somebody standing in front of him)
+      const dn = Math.hypot(sim.x - n.x, sim.z - n.z)
+      pose(n.fig, {speed: 0, wave: live && dn < 14 && dn > 2.8 && (t * 0.15 + n.step * 0.37) % 1 < 0.42, joy: 0.6, talk: live && Math.hypot(sim.x - n.x, sim.z - n.z) < 3, scarfUp: st.group > 0 && Math.sin(t * 2.4 + n.step) > 0, lookY: nh}, t, dt)
       n.extra.forEach((f, k) => { if (f.visible) { const fh = lookAt(f, Math.atan2(sim.x - f.position.x, sim.z - f.position.z), dt); pose(f, {speed: 0, scarfUp: Math.sin(t * 2.4 + k) > -0.3, joy: 1, lookY: fh}, t, dt) } })
     })
     const stepT = view.ending ? null : stepTarget(level, sim), soft = !stepT && !!view.hood?.giver
@@ -2006,6 +2015,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
       const inStand = sim.z <= st.wallZ && sim.z >= st.terrace.z0 - st.terrace.rows * st.terrace.depth - 1 &&
         Math.abs(sim.x) <= (sim.z > st.walkway.z1 ? st.gate.w / 2 + .3 : st.terrace.x1)
       outerStand.visible = !(inStand && cam.position.z < st.wallZ - 1)
+      if (endGrass) { const y = cam.position.y > 12 ? 0.035 : -40; if (endGrass.position.y !== y) { endGrass.position.y = y; endGrass.updateMatrix(); endGrass.updateMatrixWorld(true) } }
       // Street surfacing is at y=0 while terrace and pitch are below it.
       if(districtDress){
         const outward=cam.getWorldDirection(viewDir).z>.45 && cam.position.z>st.walkway.z0
@@ -2110,7 +2120,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
       // (a film that does not say is played as the life has it: no scarf on him before the chapter that gives it, reveal.ts)
       { const on = film.scarf !== undefined ? !!film.scarf : !!view.hood?.scarf; (hero.userData as FigureData).scarf?.forEach(o => { o.visible = on }) }
       // the child a film brings: one small body, made the first time a film asks for it
-      if (!filmKid && troupe && film.cast.some(c => c.who === 'kid')) { const b = heroBody(7); filmKid = troupe.make(b.cast, {top: skin.p, height: b.height, child: true, scarf: scarfOf, pack: false, rank: 1}, () => figOf({...heroOpts, scale: 0.7})); filmKid.visible = false; scene.add(filmKid); named.set('kid', filmKid) }
+      if (!filmKid && troupe && film.cast.some(c => c.who === 'kid')) { const b = heroBody(7); filmKid = sceneFig('kid', b.cast, {top: skin.p, height: b.height, child: true, scarf: scarfOf, pack: false, rank: 1}, () => figOf({...heroOpts, scale: 0.7}), 'boy'); filmKid.visible = false; scene.add(filmKid); named.set('kid', filmKid) }
       for (const c of film.cast) { const f = named.get(c.who); if (f) { f.visible = true; act(f, c, false) } }
       if (filmKid) (filmKid.userData as FigureData).scarf?.forEach(o => { o.visible = film.kidScarf !== false })
     } else if (af && arena) {
@@ -2118,13 +2128,13 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
       const wa = arena.actors(af), seats = af.scene.k === 'cab' || af.scene.k === 'ride', lifted = af.scene.k === 'up' || af.scene.k === 'bus', put = (fig: THREE.Object3D, a: typeof wa.hero) => { fig.position.set(a.x, fig.position.y, a.z); fig.userData.seatY = seats || (lifted && a.y > 0.25) ? a.y : undefined; standers.add(fig); turnTo(fig, a.face, dt, 14, 12); pose(fig, {...a.pose, busy: true}, t, dt); if (a.roll || rolled.has(fig)) { fig.rotation.z = a.roll; if (a.roll) rolled.add(fig); else rolled.delete(fig) } }
       put(hero, wa.hero); hero.visible = true
       // the man at the gate: one body in a steward's bib, made the first time an act has a gate
-      if (!gateMan && troupe && wa.cast.some(c => c.who === 'steward')) { gateMan = troupe.make(castFor({female: false, grey: false, heavy: true, pick: 3}), {top: '#1d222b', pants: '#1d222b', height: 1.84, scarf: null, rank: 1, steward: true, drop: ['Acc_glasses_round']}, () => figOf({kit: false, vest: true, top: '#22262f', longSleeves: true, pants: '#22262f', hair: HAIR[2], hairStyle: 'short', skinTone: SKIN_TONES[3]})); scene.add(gateMan); named.set('steward', gateMan) }
+      if (!gateMan && troupe && wa.cast.some(c => c.who === 'steward')) { gateMan = sceneFig('steward', castFor({female: false, grey: false, heavy: true, pick: 3}), {top: '#1d222b', pants: '#1d222b', height: 1.84, scarf: null, rank: 1, steward: true, drop: ['Acc_glasses_round']}, () => figOf({kit: false, vest: true, top: '#22262f', longSleeves: true, pants: '#22262f', hair: HAIR[2], hairStyle: 'short', skinTone: SKIN_TONES[3]})); scene.add(gateMan); named.set('steward', gateMan) }
       // the men with the torches: plain dark coats of nobody's colour, made the first time an act has one
-      for (const c of wa.cast) if (troupe && c.who.startsWith('guard:') && !named.has(c.who)) { const i = Number(c.who.slice(6)), g = troupe.make(castFor({female: false, grey: i === 1, heavy: i !== 1, pick: 5 + i}), {top: ['#2b2f38', '#3a332d', '#2c3633'][i % 3]!, pants: '#1d222b', height: 1.8 + 0.03 * i, scarf: null, rank: 2, drop: ['Acc_glasses_round']}, () => figOf({kit: false, top: '#2b2f38', longSleeves: true, pants: '#22262f', hair: HAIR[2], hairStyle: 'short', skinTone: SKIN_TONES[3]})); scene.add(g); named.set(c.who, g); watchers.push(g) }
+      for (const c of wa.cast) if (troupe && c.who.startsWith('guard:') && !named.has(c.who)) { const i = Number(c.who.slice(6)), g = sceneFig(c.who, castFor({female: false, grey: i === 1, heavy: i !== 1, pick: 5 + i}), {top: ['#2b2f38', '#3a332d', '#2c3633'][i % 3]!, pants: '#1d222b', height: 1.8 + 0.03 * i, scarf: null, rank: 2, drop: ['Acc_glasses_round']}, () => figOf({kit: false, top: '#2b2f38', longSleeves: true, pants: '#22262f', hair: HAIR[2], hairStyle: 'short', skinTone: SKIN_TONES[3]})); scene.add(g); named.set(c.who, g); watchers.push(g) }
       // the men on the pitch (acts3d/ballback.ts): three in the club's colour, two in nobody's
-      for (const c of wa.cast) if (troupe && c.who.startsWith('man:') && !named.has(c.who)) { const i = Number(c.who.slice(4)), ours = i < 3, g = troupe.make(castFor({female: false, grey: false, heavy: false, pick: 2 + i}), {top: ours ? skin.p : '#e3e1da', pants: ours ? skin.s : '#3b414c', height: 1.77 + 0.03 * (i % 3), scarf: null, pack: false, rank: 2, seed: 60 + i, drop: ['Acc_glasses_round']}, () => figOf({kit: ours, top: ours ? skin.p : '#e3e1da', pants: ours ? skin.s : '#3b414c', hair: HAIR[i % 3], hairStyle: 'short', skinTone: SKIN_TONES[i % 3]})); scene.add(g); named.set(c.who, g); watchers.push(g) }
+      for (const c of wa.cast) if (troupe && c.who.startsWith('man:') && !named.has(c.who)) { const i = Number(c.who.slice(4)), ours = i < 3, g = sceneFig(c.who, castFor({female: false, grey: false, heavy: false, pick: 2 + i}), {top: ours ? skin.p : '#e3e1da', pants: ours ? skin.s : '#3b414c', height: 1.77 + 0.03 * (i % 3), scarf: null, pack: false, rank: 2, seed: 60 + i, drop: ['Acc_glasses_round']}, () => figOf({kit: ours, top: ours ? skin.p : '#e3e1da', pants: ours ? skin.s : '#3b414c', hair: HAIR[i % 3], hairStyle: 'short', skinTone: SKIN_TONES[i % 3]})); scene.add(g); named.set(c.who, g); watchers.push(g) }
       // the small one who runs through the middle (acts3d/hand.ts): the film's child, made here if no film has asked yet
-      if (!filmKid && troupe && wa.cast.some(c => c.who === 'kid')) { const b = heroBody(7); filmKid = troupe.make(b.cast, {top: skin.p, height: b.height, child: true, scarf: scarfOf, pack: false, rank: 1}, () => figOf({...heroOpts, scale: 0.7})); scene.add(filmKid); named.set('kid', filmKid) }
+      if (!filmKid && troupe && wa.cast.some(c => c.who === 'kid')) { const b = heroBody(7); filmKid = sceneFig('kid', b.cast, {top: skin.p, height: b.height, child: true, scarf: scarfOf, pack: false, rank: 1}, () => figOf({...heroOpts, scale: 0.7}), 'boy'); scene.add(filmKid); named.set('kid', filmKid) }
       for (const g of watchers) g.visible = false
       rowFans.forEach(g => { g.visible = false })
       for (const c of wa.cast) { const f = c.who.startsWith('row:') ? rowFan(c.who) : named.get(c.who); if (f) { f.visible = true; put(f, c); if (rowFans.has(c.who)) { standers.delete(f); f.position.y = c.y } } }

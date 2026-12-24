@@ -1,3 +1,4 @@
+import {venueSigns} from '@/lib/life/hood/places/venueSigns'
 import * as T from 'three'
 import {READY} from '@/lib/life/hood/ready'
 import {rowY, rowZ, FRONT, GANGWAY} from '@/lib/life/hood/places/stand'
@@ -399,6 +400,7 @@ export function terraceSeason(c: StandCtx) {
   const old=READY.stand&&c.pilotClub==='hapoel-tel-aviv'?oldBowl({scene,plan:p,lite,night:c.night,keep,colours:[red,ivory]}):null
   let real=false
   const athens=c.pilotClub==='panathinaikos'
+  const made=READY.stand&&!!venueSigns(c.pilotClub).club
   // One shared print for the two tunnel walls. Keep a legible ink plate even offline.
   let pending: HTMLImageElement | undefined
   const print=c.pilotClub ? document.createElement('canvas') : undefined
@@ -407,7 +409,7 @@ export function terraceSeason(c: StandCtx) {
   if(ink)ink.colorSpace=T.SRGBColorSpace
   const paper=ink && keep(new T.MeshBasicMaterial({map:ink,toneMapped:false}))
   function mountPrint(modern:boolean){
-    if(!print || !ink || !paper)return
+    if(made || !print || !ink || !paper)return
     const ctx=print.getContext('2d')
     if(!ctx)return
     const paint=(photo?:HTMLImageElement)=>{
@@ -621,8 +623,9 @@ export function terraceSeason(c: StandCtx) {
     }
     }
     if(modern&&c.pilotClub==='hapoel-tel-aviv')newBoards()
-    // The tunnel and its lamps are part of the continuous walk into the ground.
-    for(const side of [-1,1]){
+    // The tunnel and its lamps are part of the continuous walk into the ground. (The pilots' tunnel is modelled, with its own
+    // paint and lamps, and dressed by look/tunnelDress.ts: this one stood inside it, a second band and a row of posts.)
+    if(!made)for(const side of [-1,1]){
       const x=side*(p.gate.w*.5-.035)
       part('block',x,.48,p.tunnel.z0+5.5,.053,.94,11,mode===0?shadow:red)
       part('block',x,1.09,p.tunnel.z0+5.5,.053,.082,11,ivory)

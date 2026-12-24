@@ -8,6 +8,8 @@ const ASKED = typeof window !== 'undefined' && window.location.pathname.startsWi
 const on = (id: string, is: boolean) => (ASKED === null ? is : ASKED.split(',').includes(id))
 export const READY = {
   /** the flat made as one Blender set, and its kit */ home: on('home', true),
+  /** the Israeli flat as ONE baked set: off since 24.12.2026, its furniture reads black and its floor cold beside the same
+   *  flat built from the kit and the real pieces, which every town now wears */ homeSet: on('homeSet', false),
   /** the club's and the FAN LIFE store's rooms */ shop: on('shop', true),
   /** the terrace inside old Bloomfield and its tunnel (the ground from the street is the street's) */ stand: on('stand', true),
 }

@@ -71,7 +71,7 @@ describe('LIFE · one lens at home and at school', () => {
     expect(cutDown).toBeGreaterThanOrEqual(6)
     expect(tall()).toBeLessThan(before)
     // nothing is left over the lens's head: the ceiling is gone
-    expect(flat.children.some(o => o.visible && o.position.y > top)).toBe(false)
+    expect(flat.children.some(o => o.visible && !(o as THREE.Light).isLight && o.position.y > top)).toBe(false)
     // zone visibility: the whole flat (and its lamps) is put away from the street
     h.show(false); expect(flat.visible).toBe(false); expect(h.lights.every(l => !l.visible)).toBe(true); h.show(true); expect(flat.visible).toBe(true)
     h.cut(false, true); expect(tall()).toBe(before)

@@ -2,14 +2,14 @@
 
 Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look here before making a model.** Code asks the same list through `lib/life/models/index.ts` (`findModels({tag, kind, year, town, club})`).
 
-387 models. 99 of them are named by no file of the game's code: the first place to look for something new.
+387 models. 96 of them are named by no file of the game's code: the first place to look for something new.
 
 ## People
 
 | model | words | years | where | triangles | phone KB | size w·h·d (m) | already used in |
 |---|---|---|---|---|---|---|---|
 | `assets/cast/boy` | boy | any | every club | 38632 | 1472 |  | chapter1986, flowArtSpec, strut +11 |
-| `assets/cast/father` | father | any | every club | 45488 | 2194 |  | HoodHost, characters, chapter2007founding +17 |
+| `assets/cast/father` | father | any | every club | 45488 | 2194 |  | UiQa, HoodHost, characters +19 |
 | `assets/cast/father_heavy` | father, heavy | any | every club | 43704 | 2089 |  | cine, castWear, human +6 |
 | `assets/cast/girl` | girl | any | every club | 46776 | 1738 |  | human, kit, life +5 |
 | `assets/cast/grandfather` | grandfather | any | every club | 40454 | 2443 |  | flowArtSpec, cine, castWear +6 |
@@ -57,7 +57,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `assets/cast/look-wild` | wild | any | every club | 30703 | 1553 |  | looks |
 | `assets/cast/mother` | mother | any | every club | 51823 | 2018 |  | HoodHost, characters, flowArtSpec +12 |
 | `assets/cast/mother_heavy` | mother, heavy | any | every club | 43018 | 2024 |  | castWear, human, kit +2 |
-| `assets/cast/teen` | teen | any | every club | 37775 | 1503 |  | HoodHost, era, flowArtSpec +29 |
+| `assets/cast/teen` | teen | any | every club | 37775 | 1503 |  | HoodHost, era, flowArtSpec +30 |
 | `assets/jersey/12-arms` | shirt, jersey, kit, arms | any | every club | 8260 | 100 |  | **not named in code** |
 | `assets/jersey/12-crew` | shirt, jersey, kit, crew | any | every club | 48383 | 435 |  | **not named in code** |
 | `assets/jersey/12-crew-lite` | shirt, jersey, kit, crew, lite | any | every club | 13826 | 155 |  | **not named in code** |
@@ -234,7 +234,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `props/dartboard` | dartboard | any | every club | 1599 | 264 | 0.45 · 0.45 · 0.04 | venueDress |
 | `props/day-bed` | day, bed | any | every club | 2715 | 267 | 1.97 · 1.13 · 0.85 | **not named in code** |
 | `props/desk-lamp` | desk, lamp | any | every club | 2621 | 267 | 0.2 · 0.89 · 0.61 | venueDress, home, homeStory |
-| `props/dining-chair` | dining, chair | any | every club | 2699 | 447 | 0.43 · 0.97 · 0.58 | **not named in code** |
+| `props/dining-chair` | dining, chair | any | every club | 2699 | 447 | 0.43 · 0.97 · 0.58 | venueDress |
 | `props/dining-table` | dining, table | any | every club | 1048 | 416 | 2.26 · 0.88 · 1.39 | **not named in code** |
 | `props/display-shelves` | display, shelves | any | every club | 2398 | 323 | 0.37 · 1.56 · 1.08 | venueDress |
 | `props/drawers` | drawers | any | every club | 2092 | 273 | 1.72 · 1.09 · 1.01 | venueDress |
@@ -243,7 +243,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `props/extinguisher` | extinguisher, fire, corridor | any | every club | 2210 | 579 | 0.28 · 0.66 · 0.37 | venueDress |
 | `props/fire-alarm` | fire, alarm | any | every club | 1623 | 225 | 0.1 · 0.14 · 0.03 | venueDress |
 | `props/fluorescent` | fluorescent | any | every club | 2143 | 216 | 0.91 · 0.04 · 0.65 | venueDress |
-| `props/folding-stool` | folding, stool | any | every club | 1800 | 259 | 0.53 · 0.44 · 0.55 | district |
+| `props/folding-stool` | folding, stool | any | every club | 1800 | 259 | 0.53 · 0.44 · 0.55 | venueDress, district |
 | `props/food-cans` | food, cans | any | every club | 1348 | 219 | 0.14 · 0.08 · 0.05 | **not named in code** |
 | `props/frame` | frame | any | every club | 2100 | 135 | 0.59 · 0.84 · 0.02 | HoodHost, shop, shopSet +19 |
 | `props/frame-fancy` | frame, fancy | any | every club | 938 | 273 | 0.6 · 0.46 · 0.02 | venueDress, home, venue |
@@ -260,7 +260,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `props/laptop` | laptop | 2003– | every club | 2701 | 248 | 0.65 · 0.54 · 0.49 | home, side, routesB +1 |
 | `props/lemon` | lemon | any | every club | 1600 | 207 | 0.07 · 0.1 · 0.07 | home |
 | `props/long-life-food` | long, life, food | any | every club | 1644 | 227 | 0.52 · 0.24 · 0.11 | **not named in code** |
-| `props/lounge-chair` | lounge, chair | any | every club | 3600 | 516 | 1.01 · 1.17 · 1.19 | **not named in code** |
+| `props/lounge-chair` | lounge, chair | any | every club | 3600 | 516 | 1.01 · 1.17 · 1.19 | venueDress |
 | `props/low-table` | low, table | any | every club | 3410 | 170 | 0.92 · 0.53 · 0.44 | venueDress |
 | `props/manhole` | manhole | any | every club | 774 | 116 | 0.69 · 0.07 · 0.69 | district |
 | `props/metal-jug` | metal, jug | any | every club | 1599 | 221 | 0.2 · 0.29 · 0.2 | venue |
@@ -279,7 +279,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `props/picnic-table` | picnic, table | any | every club | 2697 | 705 | 2.24 · 0.75 · 3.02 | **not named in code** |
 | `props/pillows` | pillows | 2000– | every club | 2098 | 267 | 1.02 · 0.45 · 0.63 | **not named in code** |
 | `props/plant` | plant | any | every club | 5876 | 409 | 0.17 · 0.27 · 0.18 | venueDress, flat, homeStory +1 |
-| `props/planter` | planter | any | every club | 2699 | 272 | 0.91 · 0.42 · 0.41 | **not named in code** |
+| `props/planter` | planter | any | every club | 2699 | 272 | 0.91 · 0.42 · 0.41 | venueDress |
 | `props/planter-2` | planter | any | every club | 900 | 118 | 1.25 · 0.45 · 0.46 | venueDress |
 | `props/postcards` | postcards | any | every club | 1600 | 203 | 0.68 · 0.55 · 0 | venueDress |
 | `props/pot` | pot | any | every club | 2098 | 193 | 0.26 · 0.18 · 0.18 | worker-talks.gen, flank |
@@ -301,7 +301,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `props/sofa-leather` | sofa, leather | any | every club | 2728 | 325 | 1.81 · 0.71 · 0.82 | venue |
 | `props/spectacles` | spectacles | any | every club | 1598 | 246 | 0.16 · 0.05 · 0.15 | **not named in code** |
 | `props/stapler` | stapler | any | every club | 1634 | 252 | 0.21 · 0.1 · 0.05 | venue |
-| `props/stationery` | stationery | any | every club | 2951 | 252 | 0.3 · 0.16 · 0.08 | venue |
+| `props/stationery` | stationery | any | every club | 2951 | 252 | 0.3 · 0.16 · 0.08 | venueDress, venue |
 | `props/steel-shelves` | steel, shelves | any | every club | 4348 | 212 | 10.97 · 21.41 · 5.02 | venueDress |
 | `props/stool` | stool | any | every club | 2153 | 265 | 0.45 · 0.46 · 0.47 | hallBowl, town |
 | `props/stove` | stove | any | every club | 3689 | 262 | 0.5 · 0.86 · 0.64 | home, venueDress, home +3 |
