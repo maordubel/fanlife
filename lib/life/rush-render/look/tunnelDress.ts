@@ -20,7 +20,7 @@ export function tunnelHangs(len: number): Hung[] {
   return out
 }
 
-export function dressTunnel(o: {scene: THREE.Scene; wallZ: number; z0: number; halfW: number; club: string; second: string; paint: string; name: string; /** his own ground, painted: it takes the frame of the drawn one when it arrives */ ground?: string; keep: <T extends {dispose(): void}>(x: T) => T; std: (c: string, o?: THREE.MeshStandardMaterialParameters) => THREE.MeshStandardMaterial}): void {
+export function dressTunnel(o: {scene: THREE.Scene; wallZ: number; z0: number; halfW: number; /** the tunnel stands as a house of its own, its outer faces this far out from its walls: the name is painted there too */ outer?: number; club: string; second: string; paint: string; name: string; /** his own ground, painted: it takes the frame of the drawn one when it arrives */ ground?: string; keep: <T extends {dispose(): void}>(x: T) => T; std: (c: string, o?: THREE.MeshStandardMaterialParameters) => THREE.MeshStandardMaterial}): void {
   if (typeof document === 'undefined') return
   const hangs = tunnelHangs(o.wallZ - o.z0), cv = document.createElement('canvas'); cv.width = cv.height = 1024; const g = cv.getContext('2d'); if (!g) return
   for (const [cell, art] of ART) { const t = wallArt(art, o.club, o.second, 11), [x, y, w, h] = CELLS[cell]; g.drawImage(t.image as HTMLCanvasElement, x, y, w, h); t.dispose() }
@@ -40,6 +40,11 @@ export function dressTunnel(o: {scene: THREE.Scene; wallZ: number; z0: number; h
     for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]] as const) { pos.push(x, s.y + b * s.h / 2, z - n * a * s.w / 2); nor.push(n, 0, 0); uv.push((cx + (a > 0 ? cw : 0)) / 1024, 1 - (cy + (b > 0 ? 0 : ch)) / 1024) }
     idx.push(k, k + 1, k + 2, k, k + 2, k + 3)
     if (s.cell !== 'name') frames.push(new THREE.Matrix4().compose(new THREE.Vector3(s.side * o.halfW + n * 0.024, s.y, z), q, new THREE.Vector3(0.048, s.h + 0.1, s.w + 0.1)))
+  }
+  if (o.outer) for (const side of [-1, 1] as const) { // the same, read from the pavement: his right is nearer the gate on the left-hand face
+    const k = pos.length / 3, x = side * (o.halfW + o.outer + 0.008), z = o.wallZ - 3.1, [cx, cy, cw, ch] = CELLS.name, w = 4.4, h = w * ch / cw
+    for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]] as const) { pos.push(x, 2.93 + b * h / 2, z - side * a * w / 2); nor.push(side, 0, 0); uv.push((cx + (a > 0 ? cw : 0)) / 1024, 1 - (cy + (b > 0 ? 0 : ch)) / 1024) }
+    idx.push(k, k + 1, k + 2, k, k + 2, k + 3)
   }
   const geo = o.keep(new THREE.BufferGeometry()); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(idx)
   const m = new THREE.Mesh(geo, o.keep(new THREE.MeshStandardMaterial({map, transparent: true, alphaTest: 0.04, roughness: 0.8, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2}))); m.name = 'tunnel-pictures'; m.receiveShadow = true; o.scene.add(m)

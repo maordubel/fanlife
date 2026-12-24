@@ -37,6 +37,8 @@ export type StandDress = {dispose?: () => void; /** the crowd breathes: called e
  *  own front hides every one of its people, and they were drawn all the same (73k triangles, twice with the mirror) */
 export const STAND_SEEN = 30
 
+/** the painted foot of old Bloomfield's concrete (scripts/life/blender/bloomfield/under.py `painted`) */
+const FOOT = 2.46
 const SKIN = ['#f1c9a5', '#d9a47a', '#b9805a', '#8a5a3c']
 
 export function dressStand(c: StandCtx): StandDress {
@@ -56,6 +58,10 @@ export function dressStand(c: StandCtx): StandDress {
   const mass = own ? wallSkin(std, keep, lite, '#a39a8b') : dark
   for (const sx of [-1, 1]) tunnelDrawn.push(put(mass, side, 3.4, tl, sx * (p.gate.w / 2 + side / 2), 1.7, tz))
   tunnelDrawn.push(put(mass, p.gate.w + side * 2, 0.5, tl, 0, 3.65, tz))
+  // from the pavement beside the gate its house is painted as the ground round it: the dark foot to a man's reach, on the side
+  // and round the corner, and the club's name over it (tunnelDress.ts; it was a bare grey slab, frames 24.12.2026)
+  if (own) { const foot = wallSkin(std, keep, lite, '#4f4d4a'), out = p.gate.w / 2 + side + 0.2
+    for (const sx of [-1, 1]) { put(foot, 0.04, FOOT, tl, sx * out, FOOT / 2, tz); put(foot, side + 0.02, FOOT, 0.04, sx * (out - side / 2), FOOT / 2, p.wallZ + 0.005) } }
   /* the tunnel made in Blender (roomKit.ts; scripts/life/blender/rooms/tunnel.py): block walls painted in the club's colour
      with a band of the second, the terrace's raking beams overhead with their battens, the drain, the handrail, the light
      baked; the ultras' end wears its stickers. The drawn tunnel stands until it arrives and stays if it fails. Its sides
@@ -72,7 +78,7 @@ export function dressStand(c: StandCtx): StandDress {
     tunnelEnd()
   })
   // the pilots' tunnels are dressed: the club's name on one wall, its pictures on the other (look/tunnelDress.ts)
-  if (READY.stand && venueSigns(c.pilotClub).club) dressTunnel({scene, wallZ: p.wallZ, z0: p.tunnel.z0, halfW: p.gate.w / 2, club: shirts[0]!, second: shirts[1] ?? '#f3efe6', paint: shirts[0]!, name: venueSigns(c.pilotClub).club!, ground: c.pilotClub === 'panathinaikos' ? '/life/flow/life-stadium-panathinaikos-a-fl1-1024.webp' : own ? '/life/worker/tlv/bloomOldGates.webp' : '/life/worker/tlv/bloomNewSea.webp', keep, std})
+  if (READY.stand && venueSigns(c.pilotClub).club) dressTunnel({scene, wallZ: p.wallZ, z0: p.tunnel.z0, halfW: p.gate.w / 2, ...(own ? {outer: side + 0.2} : {}), club: shirts[0]!, second: shirts[1] ?? '#f3efe6', paint: shirts[0]!, name: venueSigns(c.pilotClub).club!, ground: c.pilotClub === 'panathinaikos' ? '/life/flow/life-stadium-panathinaikos-a-fl1-1024.webp' : own ? '/life/worker/tlv/bloomOldGates.webp' : '/life/worker/tlv/bloomNewSea.webp', keep, std})
   /** the ultras' end wears the stickers, the family stand's gate is clean */
   const tunnelEnd = () => { const on = c.standView?.() === 'ultras'; for (const m of tunnelKit?.parts.ultras ?? []) m.visible = on }
 
