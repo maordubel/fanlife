@@ -219,7 +219,12 @@ export function* standWideSteps(x: Ctx, c: WideCity): Generator<void, {meshes: T
       const yy = Math.abs(signedArea(p)) > 250_000 ? -0.15 : y
       { let cx = 0, cz = 0; for (let i = 0; i < n; i++) { cx += p[i * 2]!; cz += p[i * 2 + 1]! } if (inD(cx / n, cz / n)) continue }
       const tri = THREE.ShapeUtils.triangulateShape(Array.from({length: n}, (_, i) => new THREE.Vector2(p[i * 2]!, p[i * 2 + 1]!)), [])
-      for (const t of tri) for (const i of up(p, t[0]!, t[1]!, t[2]!)) { gp.push(p[i * 2]!, yy, p[i * 2 + 1]!); gc.push(k.r, k.g, k.b) }
+      // a green that runs on under the district's streets lies below its paving: only what is past the yard is seen (the
+      // hill's polygon showed as a bare green floor along Leoforos's own walls)
+      const under = tri.some(t => { const [a, b, c2] = t as [number, number, number], ax = p[a * 2]!, az = p[a * 2 + 1]!, ux = p[b * 2]! - ax, uz = p[b * 2 + 1]! - az, vx = p[c2 * 2]! - ax, vz = p[c2 * 2 + 1]! - az, n = Math.min(60, Math.ceil(Math.max(Math.hypot(ux, uz), Math.hypot(vx, vz)) / 12))
+        for (let i = 0; i <= n; i++) for (let j = 0; i + j <= n; j++) if (inD(ax + (ux * i + vx * j) / n, az + (uz * i + vz * j) / n)) return true
+        return false })
+      for (const t of tri) for (const i of up(p, t[0]!, t[1]!, t[2]!)) { gp.push(p[i * 2]!, under ? Math.min(yy, -0.14) : yy, p[i * 2 + 1]!); gc.push(k.r, k.g, k.b) }
     }
   }
   yield* flat(c.green, PARK, 0.02); yield* flat(c.sand, SAND, 0.02); yield* flat(c.water, WATER, 0.025)

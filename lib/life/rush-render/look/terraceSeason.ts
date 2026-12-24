@@ -123,7 +123,7 @@ export function terraceSeason(c: StandCtx) {
   }
   function flag(x:number,row:number,w:number,h:number,dir:number){
     const y=rowY(p,row)+.78,z=rowZ(p,row),end=x+.38*dir
-    strut(x,y,z,end,y+h,z,.029,steel)
+    if(!quiet)strut(x,y,z,end,y+h,z,.029,steel) // no pole left standing where nobody is
     const g=new T.PlaneGeometry(w,w*.61,lite?8:16,lite?4:8)
     const m=new T.Mesh(g,textiles[(q=>q[flags.length%q.length]!)([[1,3],[0,2,1],[0,2,1,3]][Math.min(epoch,2)]!)]!);m.position.set(end,y+h,z);m.userData={noMirror:true,dir,w,base:g.attributes.position!.array.slice()}
     flags.push(m);root.add(m)
@@ -696,7 +696,7 @@ export function terraceSeason(c: StandCtx) {
       const rebuild=(end&&mine!==his) || era!==epoch || end!==endView || bowl!==real
       endView=end;real=bowl;yearNow=year;his=mine
       const q=!!c.quiet?.(),turned=q!==quiet;quiet=q
-      if(rebuild)dress(era);else if(turned&&!real)distant(athens?Math.min(era,3):era)
+      if(rebuild||(turned&&end))dress(era);else if(turned&&!real)distant(athens?Math.min(era,3):era)
       if(people&&!quiet&&!seated){seated=true;people.set(crowd.slice(),yearNow)}
       if(rebuild||turned){plainRoot.visible=!quiet&&(!people||noPeople);for(const m of flags)m.visible=!quiet}
       old?.day(!quiet)

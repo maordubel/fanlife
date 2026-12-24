@@ -61,7 +61,7 @@ export const VENUE_DRESS: Readonly<Record<string, readonly Dress[]>> = {
   'business/Shop floor': [
     on('display-shelves', 0.32, 1.7, 'l', {w: 1.3, d: 0.45, h: 1.8, solid: [1.35, 0.5]}), on('display-shelves', 0.32, 3.3, 'l', {w: 1.3, d: 0.45, h: 1.8, solid: [1.35, 0.5]}), on('steel-shelves', 7.68, 1.6, 'r', {w: 1.3, d: 0.45, h: 1.9, solid: [1.35, 0.5]}),
     on('low-table', 3.0, 2.6, 'm', {w: 1.1, h: 0.5, solid: [1.1, 0.7]}), on('basket-wicker', 3.0, 2.6, 'm', {y: 0.5, w: 0.5}), on('box', 7.55, 5.4, 'b', {h: 0.4, solid: [0.5, 0.5]}), on('box', 7.55, 5.4, 'b', {y: 0.4, h: 0.32, turn: 0.4}),
-    on('mirror', 7.75, 2.75, 'r', {h: 1.5, solid: [0.5, 0.3]}), pic('frame-hanging', 4.95, 5.95, 'b', 1.5, 0.5), pic('clock', 7.95, 4.6, 'r', 2.0, 0.34), on('fluorescent', 2.6, 3, 'm', {y: 3.02, w: 1.3, hung: true}), on('fluorescent', 5.6, 3, 'm', {y: 3.02, w: 1.3, hung: true}),
+    on('mirror', 7.75, 2.75, 'r', {h: 1.5, solid: [0.5, 0.3]}), on('cabinet-painted', 4.25, 5.68, 'b', {w: 1.1, d: 0.45, h: 0.9, solid: [1.15, 0.5]}), on('basket-wicker', 4.0, 5.68, 'b', {y: 0.9, w: 0.4}), on('vase-ceramic', 4.6, 5.68, 'b', {y: 0.9, h: 0.3}), pic('frame-hanging', 4.95, 5.95, 'b', 1.5, 0.5), pic('clock', 7.95, 4.6, 'r', 2.0, 0.34), on('fluorescent', 2.6, 3, 'm', {y: 3.02, w: 1.3, hung: true}), on('fluorescent', 5.6, 3, 'm', {y: 3.02, w: 1.3, hung: true}),
   ],
   'training/Dressing room': [
     on('bench', 3.7, 2.2, 'm', {w: 1.2, h: 0.6, solid: [1.2, 0.4]}), on('trash-can', 0.35, 0.5, 'l', {h: 0.5, solid: [0.34, 0.34]}), on('ball', 5.7, 0.6, 'm', {w: 0.22}), on('ball', 5.95, 0.8, 'm', {w: 0.22}), on('ball', 5.95, 0.5, 'm', {w: 0.22}),
