@@ -9,6 +9,7 @@
  */
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
 import {noRideMarks} from '@/lib/life/hood/riding'
+import {standsIn} from '@/lib/life/hood/district/build'
 import {clockText} from '@/lib/life/hood/shell'
 import {cumOf, shelterOf} from '@/lib/life/hood/district/bus'
 import {clue, deadline, rides, type Ride} from '@/lib/life/hood/journey'
@@ -160,7 +161,8 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
       <Trees dots={treeDots(district.trees ?? [])} />
     </g>
   }, [district, level])
-  const built = useMemo(() => district?.buildings.filter(b => (!b.y || !year || b.y <= year) && (!b.to || !year || year <= b.to)) ?? [], [district, year])
+  // (the houses he walks between: the street is dressed for one year, and the map shows the same ones)
+  const built = useMemo(() => district?.buildings.filter(b => level.hood?.year == null || standsIn(b, level.hood.year)) ?? [], [district, level])
   const far = useMemo(() => houseBands(built), [built])
   const stadium = useMemo(() => district ? groundArt(district, year) : null, [district, year])
   const C = A.city

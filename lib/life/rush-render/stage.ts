@@ -889,7 +889,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
   level.walkers.forEach((w, i) => people.push({x: w.x, z: w.z0, face: Math.PI, look: w.look, mode: 'walk', idx: i, react: 0, turn: Math.PI, bubbleAt: -9}))
   // some of the walkers walk a dog, some carry their shopping (look/streetLife.ts): the hood's streets only
   let streetLife: StreetLife | null = null
-  if (level.hood) { try { streetLife = dressStreetLife({scene, level, keep, seed: spec.seed, night: spec.time === 'night', lite}) } catch { streetLife = null } }
+  const handsFull = new WeakSet<Look>()
+  if (level.hood) { try { streetLife = dressStreetLife({scene, level, keep, seed: spec.seed, night: spec.time === 'night', lite, full: w => handsFull.has(w.look)}) } catch { streetLife = null } }
   // who comes and goes with the hour comes from the hood's own list (crews.ts): the host takes them off the level's standers
   /** the street's short memory of who has just reacted to him (streetBrain.ts) */
   const brain = newBrain(), noticeSeed = spec.seed
@@ -1026,6 +1027,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
       wear: female || child ? {glasses: w.wear.glasses, square: w.wear.square, beanie: child ? w.wear.beanie : undefined} : w.wear, seed, idle: o.idle ?? idleWith(worn, w.idle), phase: w.phase, pace: w.pace, build: w.build, ...worn},
       o.rank === 3 ? nobody : () => classicFig({...L, cap: !!w.wear.cap, beard: !!w.wear.beard}, {...o, top, pants: worn?.pants ?? w.pants, skinTone: w.skin, hair: w.hair, skirt: SKIRTED.includes(drawnBody(cast, lite)) ? w.pants : undefined}, seed % 1000, female))
     if (worn) outfits!.on(fig, ask, worn)
+    if (worn?.outfit?.pieces.some(p => IN_HAND.has(p.id) || p.id === 'drum')) handsFull.add(L)
     return fig
   }
   const classicFig = (L: Look, o: Parameters<typeof makeFigure>[2], h: number, female: boolean) => {

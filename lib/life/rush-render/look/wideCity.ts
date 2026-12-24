@@ -62,6 +62,7 @@ const FRONT = `
     diffuseColor.rgb = mix(wall, mix(c, wall * .8, far), inside);
     float lamp = wHash(vec2(b * 3.1 + seed, f + 29.)); // no two rooms are lit alike: some by a lamp in the corner, the curtain's middle darker
     wLit = win * (1. - blind) * (1. - rail) * step(.58, wHash(vec2(b + seed * 2., f + 17.))) * (1. - far * .6) * inside * uWideLit * (.16 + .34 * lamp) * mix(1., .55, wBox(u, .47, .53, eu)) * mix(.75, 1.1, v);
+    wLit = mix(wLit, .022 * (1. - shop) * inside * uWideLit, smoothstep(.45, .9, max(eu, ev))); // a window smaller than a pixel is one even glow: it never twinkles
   }
   wideGlow = wLit * vec3(1., .62, .44); }`
 /** the hour's lamps in the far windows, one number for every tile */
