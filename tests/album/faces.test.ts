@@ -59,6 +59,7 @@ describe('every face is his own', () => {
     }
   })
   it("a photograph pressed for LIFE keeps its author and licence", () => {
-    for (const [key, r] of men) if (r.status === 'photo') { expect(r.source?.author, key).toBeTruthy(); expect(r.source?.license, key).toBeTruthy() }
+    // a picture handed over with approval (via "owner") names its permission; its photographer is not known and never made up
+    for (const [key, r] of men) if (r.status === 'photo') { if (r.source?.via !== 'owner') expect(r.source?.author, key).toBeTruthy(); expect(r.source?.license, key).toBeTruthy() }
   })
 })

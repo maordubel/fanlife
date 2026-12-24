@@ -6050,6 +6050,34 @@
    },
    "file": "/album/life/panathinaikos/jozef-wandzik.webp",
    "rev": "f23346a7a5"
+  },
+  "hapoel-tel-aviv:p_d7da5a15cf": {
+   "club": "hapoel-tel-aviv",
+   "eid": "hapoel-tel-aviv:p_d7da5a15cf",
+   "person_id": "pl_ed27f20c0c",
+   "name": "Doron Leidner",
+   "from": 2019,
+   "to": 2027,
+   "pos": [
+    "DF"
+   ],
+   "code": "HTA–326",
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-27.svg",
+   "status": "photo",
+   "portrait": null,
+   "qid": "Q109521994",
+   "source": {
+    "file": "Doron Leidner, Hapoel Tel Aviv portrait",
+    "page": "",
+    "author": "",
+    "license": "used with approval",
+    "licenseUrl": "",
+    "date": "",
+    "via": "owner"
+   },
+   "traits": null,
+   "file": "/album/life/hapoel-tel-aviv/p_d7da5a15cf.webp",
+   "rev": "93613402ee"
   }
  }
 }
