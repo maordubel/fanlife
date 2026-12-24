@@ -24,10 +24,13 @@ export function createTailor(t: Tailor) {
   const tones = new Map<string, THREE.Color>(), tone = (hex: string) => { let c = tones.get(hex); if (!c) { c = new THREE.Color(hex); c.convertLinearToSRGB().lerp(new THREE.Color(1, 1, 1), 0.05).convertSRGBToLinear(); tones.set(hex, c) } return c }
   const once = (key: string, make: () => THREE.BufferGeometry | null) => { let g = cuts.get(key); if (g === undefined) { g = make(); if (g) t.keep(g); cuts.set(key, g) } return g }
   /** the cloth of an outfit's top on any mesh of it */
-  const topMat = (o: Outfit, src: THREE.Material, neck: number, inner: boolean, both = false) => t.mat(`coat|${src.uuid}|${both}|${inner ? 'in|' + o.top.b : [o.top.cut, o.top.a, o.top.b, o.top.c].join('|')}|${neck.toFixed(3)}`, src, m => {
+  const topMat = (o: Outfit, src: THREE.Material, neck: number, inner: boolean, both = false, under?: number, arm?: number) => t.mat(`coat|${src.uuid}|${both}|${inner ? 'in|' + o.top.b : [o.top.cut, o.top.a, o.top.b, o.top.c].join('|')}|${neck.toFixed(3)}|${under?.toFixed(3) ?? ''}|${arm ?? ''}`, src, m => {
     if (both) m.side = THREE.DoubleSide
-    detail(m, t.lite, 'cloth'); coat(m, {kind: 'top', cut: inner ? 'tee' : o.top.cut, a: inner ? o.top.b : o.top.a, b: o.top.b, c: o.top.c, neck}) })
-  const legMat = (o: Outfit, src: THREE.Material, knee: number, waist = 0) => t.mat(`leg|${src.uuid}|${o.bottom.cut}|${o.bottom.a}|${o.bottom.b}|${knee.toFixed(3)}|${waist.toFixed(3)}`, src, m => { if (knee) m.side = THREE.DoubleSide; detail(m, t.lite, 'cloth'); coat(m, {kind: 'leg', cut: o.bottom.cut, a: o.bottom.a, b: o.bottom.b, knee, waist}) })
+    detail(m, t.lite, 'cloth'); coat(m, {kind: 'top', cut: inner ? 'tee' : o.top.cut, a: inner ? o.top.b : o.top.a, b: o.top.b, c: o.top.c, neck, under, arm}) })
+  const legMat = (o: Outfit, src: THREE.Material, knee: number, waist = 0, hip?: number) => t.mat(`leg|${src.uuid}|${o.bottom.cut}|${o.bottom.a}|${o.bottom.b}|${knee.toFixed(3)}|${waist.toFixed(3)}|${hip?.toFixed(3) ?? ''}`, src, m => { if (knee) m.side = THREE.DoubleSide; detail(m, t.lite, 'cloth'); coat(m, {kind: 'leg', cut: o.bottom.cut, a: o.bottom.a, b: o.bottom.b, knee, waist, hip}) })
+
+  /** where a skirt's waist lies on the top it is worn over (metres of a grown man, up from the hem) */
+  const under = (B: Body, o: Outfit): number | undefined => SKIRTS.has(o.bottom.cut) ? (B.y.waist - 0.02 * B.k - B.frame.hem) / B.k : undefined
 
   /** @param who the body's own key (its sculpted shape); `head` his head bone, taken back to its own size while he is measured
    *  @param jersey the top is a garment of its own (jersey.ts): only the rest is dressed here
@@ -35,6 +38,7 @@ export function createTailor(t: Tailor) {
   return {
     topMat, plain,
     frame: (who: string) => bodies.get(who)?.frame ?? null,
+    under: (who: string, o: Outfit) => { const B = bodies.get(who); return B ? under(B, o) : undefined },
     dress(model: THREE.Object3D, who: string, height: number, o: Outfit, head: THREE.Object3D | undefined, jersey: boolean): Dressed {
       const hs = head?.scale.x ?? 1; if (head && hs !== 1) head.scale.setScalar(1); model.updateMatrixWorld(true)
       const inv = model.matrixWorld.clone().invert(), bones: THREE.Bone[] = []; model.traverse(n => { if ((n as THREE.Bone).isBone) bones.push(n as THREE.Bone) })
@@ -48,16 +52,16 @@ export function createTailor(t: Tailor) {
         const src = m.material as THREE.MeshStandardMaterial, nm = src.name, coated = (keyed = m.name) => once(`${who}|${keyed}|${m.geometry.uuid}`, () => coatOf(m, body.frame, space.copy(inv).multiply(m.matrixWorld)))!
         if (m.name === 'Body') skin = src
         if (/^(Look_|KneeSocks)/.test(m.name)) { m.visible = false; continue }
-        if (TOP.test(nm)) { topSrc ??= src; m.geometry = coated(); m.material = topMat(o, src, (body.frame.neck - body.frame.hem) / body.k, nm === 'tint_inner') }
+        if (TOP.test(nm)) { topSrc ??= src; m.geometry = coated(); m.material = topMat(o, src, (body.frame.neck - body.frame.hem) / body.k, nm === 'tint_inner', false, under(body, o), !jersey && o.top.long && body.sleeve < 0.8 ? 0.26 : undefined) }
         else if (LEGS.test(nm) || /_clothes2/.test(nm) && !body.short) { legs = true // (the heavy woman's trousers are her second garment; a girl's is a skirt)
           if (skirted) { m.visible = false; continue }
           m.geometry = once(`${who}|leg|${m.name}|${m.geometry.uuid}`, () => { const g = coatOf(m, body.frame, space.copy(inv).multiply(m.matrixWorld)), at = g.getAttribute('aCoat') as THREE.BufferAttribute; for (let i = 0; i < at.count; i++) { const x = at.getX(i) * body.k, y = at.getY(i) * body.k + body.frame.hem, l = body.legs[x >= 0 ? 0 : 1]!, low = y < l.b.y, a = low ? l.b : l.a, b = low ? l.c : l.b, f = Math.min(1.1, Math.max(0, (a.y - y) / (a.y - b.y))); at.setXYZW(i, x / body.k, y / body.k, (at.getZ(i) * body.k + body.frame.cz - a.z - (b.z - a.z) * f) / body.k, (Math.abs(x) - Math.abs(a.x + (b.x - a.x) * f)) / body.k) } return g })!
-          m.material = legMat(o, src, knee, jersey || shirt ? body.y.hip / body.k + 0.03 : 0); if (short) m.castShadow = false }
+          m.material = legMat(o, src, knee, jersey || shirt ? body.y.hip / body.k + 0.03 : 0, body.y.hip / body.k); if (short) m.castShadow = false }
         else if (/_clothes2/.test(nm)) { m.geometry = coated(); m.material = legMat({...o, bottom: {cut: 'skirt', a: o.bottom.a, b: o.bottom.b}}, src, 0) } // a girl's own skirt, in the set's colour
         else if (nm.endsWith('_shoes') && o.shoes) m.material = t.mat(`shoes|${src.uuid}|${o.shoes}`, src, c => { detail(c, t.lite, 'leather'); const base = c.onBeforeCompile, key = c.customProgramCacheKey(), u = {shoeC: {value: tone(o.shoes!)}}; c.onBeforeCompile = (sh, r) => { base.call(c, sh, r); Object.assign(sh.uniforms, u); sh.fragmentShader = 'uniform vec3 shoeC;\n' + sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n { float l = dot(diffuseColor.rgb, vec3(.3333)); diffuseColor.rgb = shoeC * clamp(.62 + l * 1.1, .6, 1.12); }') }; c.customProgramCacheKey = () => key + '-shoe' })
       }
-      if (!jersey && topSrc && o.top.long && body.sleeve < 0.8) for (const s of [0, 1] as const) add(once(`${who}|sleeve|${s}`, () => longSleeve(body, s, t.lite)), topMat(o, plain, (body.frame.neck - body.frame.hem) / body.k, false), 'outfit_sleeve')
-      if (cropped(body) && topSrc && !jersey && !shirt) for (const m of meshes) if (m.name === 'Body') { const at = space.copy(inv).multiply(m.matrixWorld).clone(), h = new THREE.SkinnedMesh(once(`${who}|hem|${m.geometry.uuid}`, () => tuckedHem(m, body, at, coatOf(m, body.frame, at)))!, topMat(o, plain, (body.frame.neck - body.frame.hem) / body.k, false))
+      if (!jersey && topSrc && o.top.long && body.sleeve < 0.8) for (const s of [0, 1] as const) add(once(`${who}|sleeve|${s}`, () => longSleeve(body, s, t.lite)), topMat(o, plain, (body.frame.neck - body.frame.hem) / body.k, false, false, under(body, o)), 'outfit_sleeve')
+      if (cropped(body) && topSrc && !jersey && !shirt) for (const m of meshes) if (m.name === 'Body') { const at = space.copy(inv).multiply(m.matrixWorld).clone(), h = new THREE.SkinnedMesh(once(`${who}|hem|${m.geometry.uuid}`, () => tuckedHem(m, body, at, coatOf(m, body.frame, at)))!, topMat(o, plain, (body.frame.neck - body.frame.hem) / body.k, false, false, under(body, o)))
         h.name = 'outfit_hem'; h.frustumCulled = false; h.receiveShadow = !t.lite; h.bind(m.skeleton, m.bindMatrix); h.position.copy(m.position); h.quaternion.copy(m.quaternion); h.scale.copy(m.scale); m.parent!.add(h) }
       const bare = legs && (short || skirted) && !!skin && (!body.bareLegs || jersey || shirt), sleeved = jersey || shirt ? 0 : o.top.long && body.sleeve < 0.8 ? 0.93 : body.sleeve < 0.8 ? body.sleeve - 0.09 : 0
       // under a skirt his own thigh, under long trousers everything over the ankle: no knee comes through the cloth
