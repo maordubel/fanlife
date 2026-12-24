@@ -3221,7 +3221,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         const here = busPick ?? busView!.from, g = busPick !== null ? busGoal() : undefined, best = g ? rideFrom(busLine, here, g, busCum).to : null
         const names = stopNames(busLine.stops, streetYear, w), spot = busLine.stops.map((_, i) => shelterOf(busLine, busCum, i))
         // each stop says what he knows beside it, so a name on a pole means something (a place he has not found is not given away)
-        const by = (i: number) => (level.hood?.places ?? []).filter(p => known(p.id) && spot.every(s => Math.hypot(s.x - p.x, s.z - p.z) >= Math.hypot(spot[i]!.x - p.x, spot[i]!.z - p.z))).map(p => w(`hood.place.${p.id}`))
+        const by = (i: number) => (level.hood?.places ?? []).filter(p => (known(p.id) || p.id === 'ground' /* a supporter always knows the way to the ground */) && spot.every(s => Math.hypot(s.x - p.x, s.z - p.z) >= Math.hypot(spot[i]!.x - p.x, spot[i]!.z - p.z))).map(p => w(`hood.place.${p.id}`))
         const stops = busLine.stops.map((_, i) => ({i, name: names[i]!, by: by(i), m: Math.round(Math.hypot(spot[i]!.x - spot[here]!.x, spot[i]!.z - spot[here]!.z) / 10) * 10}))
         return busPick !== null && screen === 'playing'
           ? <BusSheet w={w} here={here} best={best} stops={stops} onPick={j => { cue('click'); boardBus(here, j) }} onCancel={() => { cue('click'); setBusPick(null) }} />
