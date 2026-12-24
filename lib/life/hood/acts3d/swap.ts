@@ -15,7 +15,7 @@ import type {ActId} from '../story/script/types'
 import {burst, capped, clamp, lerp, resultOf, seeded, type ActCall, type Act3dDef, type Act3dState, type ArenaActor, type L3, type Stars} from './types'
 
 export const SWAP_WALL = 'swap-wall' as unknown as ActId
-export const SWAP = {deals: 3, deck: 7, dealS: 15, flickS: 0.17, tellAt: 0.1, tellS: 0.62, answerS: 1.35, wallV: 3.3, edgeV: 1.6, from: {u: 0, y: 0.42, v: 0.5}, throws: 3, leaner: 0.02, limitS: 78, hisV: 1.42, pack: {u: 0.02, y: 0.78, v: 0.66}} as const
+export const SWAP = {deals: 3, deck: 7, dealS: 15, flickS: 0.17, tellAt: 0.1, tellS: 0.62, answerS: 1.35, wallV: 3.3, edgeV: 1.6, from: {u: 0, y: 0.42, v: 0.5}, throws: 1, leaner: 0.02, limitS: 78, hisV: 1.42, pack: {u: 0.02, y: 0.78, v: 0.66}} as const
 /** what he does when a card goes by: he has it, he needs it and says so, he needs it and hides it */
 export type Mind = 'got' | 'need' | 'hides'
 export type Thrown = {mine: boolean; u: number; v: number; y: number; t0: number; to: {u: number; v: number; /** it hits the wall first, and where it comes back from there */ hit: boolean; lean: boolean; out: boolean}; spin: number; done: boolean}
@@ -35,6 +35,8 @@ export function swapStart(o: {act: SwapS['act']; seed: number; level: number; v?
   const s: SwapS = {act: o.act, kind: 'swap', v: o.v === 'cafe' ? 'cafe' : 'yard', t: 0, done: false, lv: o.level, limit: SWAP.limitS, assist: false, fx: [], seed: o.seed, phase: 'show', phaseT: 0, deal: 0, deck: [], top: 0, topT: 0, seen: 0, touch: null, pull: 0, offer: null, won: 0, gave: 0, read: 0, ground: 0, thrown: [], turn: 0, turnT: 0, swipe: [], took: null, call: null, next: seeded(o.seed)}
   dealt(s); return s
 }
+/** one card is still between them: nobody has clearly come out ahead. Only then is there a wall, and one throw each settles it */
+export const between = (s: SwapS): boolean => Math.abs(s.won - s.gave) <= 1
 export const mind = (s: SwapS): Mind => s.deck[s.top % s.deck.length]!
 /** what he says aloud about the card on top (null: he has not opened his mouth yet) */
 export const aloud = (s: SwapS): 'got' | 'need' | null => (s.phase !== 'riffle' || s.t - s.topT < 0.12 ? null : mind(s) === 'need' ? 'need' : 'got')
@@ -56,7 +58,7 @@ export function swapStep(s: SwapS, dt: number): ActCue[] {
   const ev: ActCue[] = []; s.t += dt; s.phaseT += dt
   if (s.phase === 'show' && s.phaseT > (s.deal ? 0.9 : 1.5)) { go(s, 'riffle'); s.topT = s.t; ev.push('page') }
   if (s.phase === 'riffle') { const was = s.phaseT - dt; if (was < SWAP.dealS - 4 && s.phaseT >= SWAP.dealS - 4) ev.push('tick'); if (s.phaseT > SWAP.dealS) { say(s, 'slow', false); s.offer = null; ev.push('bounce'); go(s, 'answer') } }
-  if (s.phase === 'answer' && s.phaseT > SWAP.answerS) { s.deal++; if (s.deal < SWAP.deals) { dealt(s); go(s, 'show') } else { s.ground = 2; go(s, 'walk') } }
+  if (s.phase === 'answer' && s.phaseT > SWAP.answerS) { s.deal++; if (s.deal < SWAP.deals) { dealt(s); go(s, 'show') } else if (between(s)) { s.ground = 1; go(s, 'walk') } else { go(s, 'end'); ev.push('keep') } }
   if (s.phase === 'walk' && s.phaseT > 1.1) { go(s, 'wall'); s.turn = 0; s.turnT = s.t; ev.push('objective') }
   if (s.phase === 'wall') {
     // he throws first, and then they take turns
@@ -116,7 +118,7 @@ export const swapStars = (s: SwapS): Stars => capped(s, (s.won >= 5 ? 3 : s.won 
 
 export const SWAP_DEF: Act3dDef<SwapS> = {
   kind: 'swap', start: o => swapStart(o), step: swapStep, input: swapInput, tap: swapTap, stars: swapStars,
-  result: s => resultOf(swapStars(s), {'act:swap:won': s.won, 'act:swap:gave': s.gave, 'act:swap:wall': s.took ? 'mine' : 'his', 'crew:swap:read': s.read}),
+  result: s => resultOf(swapStars(s), {'act:swap:won': s.won, 'act:swap:gave': s.gave, 'act:swap:wall': s.took === null ? 'none' : s.took ? 'mine' : 'his', 'crew:swap:read': s.read}),
   words: s => ({goal: `story.act3d.swap.goal.${s.phase === 'wall' ? (s.turn % 2 ? s.v : 'his') : s.phase}`, hint: `story.act3d.swap.hint.${s.phase === 'wall' ? 'wall' : 'riffle'}`}),
   say: s => { const a = aloud(s); return s.phase === 'show' && s.deal === 0 ? {key: 'story.act3d.swap.say.start', who: 'mate'} : a ? {key: `story.act3d.swap.say.${a}`, who: 'mate'} : s.phase === 'answer' && s.offer ? {key: `story.act3d.swap.say.${s.offer.good ? (s.offer.mind === 'hides' ? 'caught' : 'deal') : 'laugh'}`, who: 'mate'} : s.phase === 'walk' ? {key: `story.act3d.swap.say.${s.v}`, who: 'mate'} : null },
   meter: s => clamp(s.phase === 'wall' || s.phase === 'end' ? 0.6 + 0.4 * (s.turn / (SWAP.throws * 2)) : (s.deal + (s.phase === 'answer' ? 1 : 0)) / SWAP.deals * 0.6), plane: () => null, score: s => s.won, clock: s => (s.v === 'cafe' ? 17 * 60 + 5 : 10 * 60 + 15),

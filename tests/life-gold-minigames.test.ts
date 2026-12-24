@@ -36,7 +36,7 @@ describe('the bible’s mini-games are registered, worded and opened by their mi
     expect(opens('m07-chalk')).toEqual(['chalk-goal'])
     expect(opens('m08-dust-pitch')).toContain('dust-trials')
     expect(opens('m10-rival-bus')).toEqual(['platform-run'])
-    expect(opens('m12-paycheck')).toEqual(['crate-shift'])
+    expect(opens('m12-paycheck')).toEqual(['crate-shift', 'kit-detective']) /* the foreman's notes, and then what he does with them */
     expect(opens('m13-one-chair')).toContain('keepsake-give')
     expect(opens('m15-espresso')).toEqual(['cup-table'])
     expect(opens('m16-twenty-seconds')).toEqual(['touchline-mic'])

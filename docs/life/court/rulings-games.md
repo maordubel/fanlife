@@ -4,6 +4,16 @@ One bench heard 187 items; these 49 asked for a change. The games round (PR 955)
 
 Every ruling: verdict · what was heard [where]: the one change. The benches judged from the script, the wiring and the words; nothing here was seen on a screen. A ruling is advice until it is applied; who applies it is said above.
 
+## Where each ruling stands (24.12.2026, PR 955)
+
+| Applied in the engines | Not applied, and why |
+|---|---|
+| 1 (one chalk line, `rush-render/look/guide.ts`), 2, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 21, 24, 25, 26, 27, 28, 36, 39, 40, 42, 43, 45, 48, 49 | 7: one picture per outcome still waits for its own round of film. 37: the wall has no design to choose from yet; it needs a scarf to spray, and no letter on the wall. 38: waits for the owner. 47: two ways in the yard are called "shoot"; a pass would answer another question than the one asked, so it is the script's to change first |
+
+The story round's: 3, 5, 17, 20, 22, 23, 35, 41, 44, 46. Ruling 4 and 6 (which game a scene opens) are its too: the engine keeps the five silences, and a scene that does not ask for one never opens it.
+
+**Flags the games write and nobody reads yet** (a line for the story round, `remember.ts`): `docs/life/court/flags-unread.md`.
+
 1. REBUILD · Guides of every 3D game [lib/life/rush-render/look/daylight.ts:75]
    One guide family for all acts: a hand-drawn chalk line, about 4 px, never above 64 px, normal blending, marked dayFixed, never on a face or on two hands. Where the body can say it, no guide: the dying block sits down, a wrong card flutters, the dog's ear is the meter.
 2. REBUILD · run / leave (11C, 'Run') [lib/life/hood/acts3d/run.ts:203]

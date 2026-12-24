@@ -52,8 +52,8 @@ export function createClose(o: {
     // whoever is coming, on which side, how soon: a row of arrows on the ground before them
     for (const c of s.comers) if (c.v > HAND.v + 0.6 && c.v < 9.5) { const u = c.k === 'small' ? 0 : (c.k === 'left' ? -1 : 1) * HAND.pass, near = 1 - (c.v - HAND.v) / 9; for (let j = 0; j < 3; j++) { const v = c.v - 0.75 - j * 0.62; if (v > HAND.v + 0.25) more(lane, {u, y: 0.03, v}, 0.42 - 0.05 * j, 0, 0, c.k === 'small' ? o.accent : o.warn, (0.35 + 0.65 * near) * (1 - 0.25 * j)) } }
     // (no ring in the film before it or after it: there it is only two hands)
-    if (s.hand && f.t > 0.05 && s.phase !== 'end') { const free = !s.next || (s.next.k === 'small' ? s.hand.y > HAND.lowY : (s.next.k === 'left' ? 1 : -1) * s.hand.u > HAND.wide * 0.55), slack = 1 - s.grip, beat = f.still ? 0 : 0.012 * Math.sin(f.t * 5), at = {u: s.hand.u, y: s.hand.y, v: s.hand.v - 0.05}
-      more(grip, at, 0.3 + 0.2 * slack + beat, Math.PI, 0, s.pull > 0.3 || s.grip < 0.4 ? o.warn : s.next && free ? o.accent : o.chalk, s.held ? 0.95 : 0.55)
+    // and none on two hands that hold each other: when he pulls, it is seen in the arm
+    if (s.hand && f.t > 0.05 && s.phase !== 'end') { const at = {u: s.hand.u, y: s.hand.y, v: s.hand.v - 0.05}
       if (!s.held && s.phase === 'walk') more(grip, at, 0.5 + (f.still ? 0 : 0.1 * Math.sin(f.t * 4)), Math.PI, 0, o.accent, 0.8)
       if (s.still !== null) more(about, {u: 0, y: 0.035, v: 0.4}, 1.5 + 0.8 * (1 - s.still), 0, 0, o.accent, 0.9) }
     if (lost) { more(about, {...f.hero.at, y: 0.035}, 1.25 + (f.still ? 0 : 0.06 * Math.sin(f.t * 3)), 0, 0, s.up > 0.6 ? o.accent : o.chalk, 0.95); if (s.look > 0.05) more(seen, {u: s.dad.u, y: 1.72, v: s.dad.v - 0.2}, 1.0 + 0.5 * (1 - s.look), Math.PI, 0, o.accent, s.look) }
