@@ -2,7 +2,7 @@
 
 Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look here before making a model.** Code asks the same list through `lib/life/models/index.ts` (`findModels({tag, kind, year, town, club})`).
 
-354 models. 81 of them are named by no file of the game's code: the first place to look for something new.
+371 models. 88 of them are named by no file of the game's code: the first place to look for something new.
 
 ## People
 
@@ -176,7 +176,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `studio/street/plants-tins` | plants, balcony, pavement | any | every club | 12999 | 887 | 0.97 · 0.69 · 0.62 | things |
 | `studio/street/pole` | pole, pavement | any | every club | 1674 | 408 | 2.83 · 9.4 · 1.24 | chapter1993cup, era, worker-talks.gen +4 |
 | `studio/street/scarves` | scarf, supporters, stall, matchday | any | every club | 6000 | 649 | 1.22 · 1.52 · 0.45 | HoodHost, shop, shopSlots +6 |
-| `studio/street/scooter` | scooter, wheels, parade, pavement | any | every club | 12000 | 840 | 0.76 · 1.08 · 1.77 | theatre, journey, studio +5 |
+| `studio/street/scooter` | scooter, wheels, parade, pavement | any | every club | 12000 | 840 | 0.76 · 1.08 · 1.77 | journey, studio, city +4 |
 | `studio/street/set-build` | building work, alley, obstacle | any | every club | 13998 | 1064 | 3.86 · 0.69 · 2.19 | things |
 | `studio/street/set-cafe` | café, table, supporters, royal rumble | any | every club | 8843 | 661 | 0.67 · 0.86 · 1.82 | **not named in code** |
 | `studio/street/set-domino` | table, café, old men | any | every club | 17000 | 756 | 2.26 · 0.82 · 2.24 | **not named in code** |
@@ -198,7 +198,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `props/aircon` | aircon | any | every club | 1230 | 354 | 1.8 · 0.59 · 0.37 | venueDress, district |
 | `props/alarm-clock` | alarm, clock | any | every club | 1731 | 229 | 0.13 · 0.17 · 0.07 | venueDress, homeStory |
 | `props/armchair` | armchair | any | every club | 5400 | 547 | 0.85 · 1.07 · 0.77 | chapter2023late, chapterCombos, venueDress +6 |
-| `props/ball` | ball, street football | any | every club | 2098 | 270 | 0.51 · 0.22 · 0.22 | HoodHost, crewRounds, theatre +27 |
+| `props/ball` | ball, street football | any | every club | 2098 | 270 | 0.51 · 0.22 · 0.22 | HoodHost, chapterStageA, bible +27 |
 | `props/barrier` | barrier, matchday, gate, obstacle | any | every club | 3600 | 270 | 1.56 · 1.11 · 0.44 | HoodHost, castBook, scenes +6 |
 | `props/basket` | basket | any | every club | 3604 | 293 | 0.37 · 0.22 · 0.27 | chapter2023late, worker-talks.gen, scenes |
 | `props/basket-wicker` | basket, wicker | any | every club | 2338 | 269 | 0.38 · 0.12 · 0.29 | venueDress |
@@ -340,7 +340,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `blender/rooms/shop` | room, club shop | any | every club | 25668 | 479 | 12.68 · 3.47 · 14.84 | UiQa, HoodHost, script +16 |
 | `blender/rooms/shop-fanlife` | room, club shop, shirts | any | every club | 100844 | 827 | 7.1 · 3.4 · 11.45 | shopSet |
 | `blender/rooms/tunnel` | stadium, tunnel, matchday, stand | any | every club | 4268 | 88 | 6.4 · 3.78 · 11.6 | HoodHost, soundScene, cards +15 |
-| `rush/models/home` | room, home, furniture | any | every club | 3436 | 285 | 8.99 · 2.64 · 6.09 | page, CityMap, HoodHost +169 |
+| `rush/models/home` | room, home, furniture | any | every club | 3436 | 285 | 8.99 · 2.64 · 6.09 | page, CityMap, HoodHost +168 |
 
 ## Grounds
 
@@ -354,7 +354,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `games/crowd-00s` | crowd, supporters, terrace, matchday, instanced | 1995–2014 | every club | 5117 | 115 | 0.7 · 2 · 0.43 | set |
 | `games/crowd-20s` | crowd, supporters, terrace, matchday, instanced | 2015– | every club | 5119 | 113 | 0.7 · 2 · 0.43 | set |
 | `games/crowd-80s` | crowd, supporters, terrace, matchday, instanced | –1994 | every club | 5119 | 118 | 0.72 · 2 · 0.43 | set |
-| `games/gate` | gate, turnstile, entrance, matchday, security, barrier, stadium wall | any | every club | 3970 | 114 | 36 · 19.22 · 30.87 | arena, set, ultras +2 |
+| `games/gate` | gate, turnstile, entrance, matchday, security, barrier, stadium wall | any | every club | 3970 | 114 | 36 · 19.22 · 30.87 | arena, hands, set +3 |
 | `games/terrace` | terrace, stand, steps, concrete, crush barrier, floodlight, matchday, away end, pitch side | any | every club | 7808 | 196 | 60 · 21.62 · 34.97 | set, bloomfieldOld |
 | `ussishkin/arena` | hall, basketball, stand, matchday | any | hapoel-tel-aviv | 7654 | 236 | 43.7 · 11.53 · 45.94 | hallAsset |
 
@@ -365,32 +365,49 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `games/alley` | alley, street, night, walls, balcony, back street, hiding | any | every club | 3222 | 101 | 5.91 · 7.39 · 12 | set, ultras |
 | `games/bag` | bag, holdall, gear, carry, supporters | any | every club | 476 | 23 | 0.72 · 0.56 · 0.4 | set, ultras, stage |
 | `games/box` | box, carton, carry, storeroom | any | every club | 34 | 7 | 0.45 · 0.27 · 0.32 | matchday, set, ultras +2 |
+| `games/brush` | dog brush, brush, shelter, tool | any | every club | 392 | 16 | 0.07 · 0.05 · 0.15 | hands, set |
 | `games/bucket` | bucket, paint, pot, banner | any | every club | 220 | 13 | 0.54 · 0.36 · 0.53 | matchday, set, school |
+| `games/cab` | taxi, cab, car, seats, night, road, friends | any | every club | 2898 | 91 | 2.04 · 1.58 · 4.37 | arena, close, set +1 |
+| `games/cab-door` | car door, taxi, door | any | every club | 94 | 9 | 0.09 · 0.95 · 0.81 | close, set |
+| `games/corner` | yard corner, wall, school, kiosk, stickers | any | every club | 2078 | 62 | 6.43 · 2.79 · 5.9 | hands, set, scenes +1 |
+| `games/counter` | counter, board, stall, sell, matchday | any | every club | 642 | 29 | 2.74 · 2.82 · 0.79 | hands, set, flat +6 |
 | `games/court` | yard, court, pitch, asphalt, street football, lines | any | every club | 1330 | 40 | 10.7 · 0.19 · 12.55 | arena, set |
 | `games/crank` | wheel, crank, printing press, hand | any | every club | 532 | 25 | 0.22 · 0.66 · 0.66 | matchday, set |
 | `games/doors` | door, storeroom, wall, yard, night | any | every club | 1596 | 58 | 14 · 5.56 · 12.4 | set, ultras, bloomfieldOld |
 | `games/doorway` | door, doorway, alley, hiding place | any | every club | 110 | 13 | 0.72 · 2.51 · 1.91 | set, ultras |
 | `games/drum` | drum, music, terrace, supporters, matchday | any | every club | 1032 | 40 | 0.8 · 1.33 · 0.59 | set, figure, human +1 |
-| `games/flag` | flag, terrace, supporters, matchday | any | every club | 132 | 8 | 1.92 · 3.1 · 0.22 | set, ultras, held |
+| `games/field` | pitch, grass, football, goal, net, bench, club, neighbourhood | any | every club | 13582 | 391 | 24.54 · 8.71 · 46.21 | close, set |
+| `games/flag` | flag, terrace, supporters, matchday | any | every club | 132 | 8 | 1.92 · 3.1 · 0.22 | close, hands, set +2 |
 | `games/flare` | flare, terrace, supporters, matchday, handheld | any | every club | 156 | 12 | 0.04 · 0.29 · 0.04 | arena, set, ultras |
+| `games/goods-cap` | cap, goods, stall | any | every club | 368 | 17 | 0.2 · 0.2 · 0.2 | **not named in code** |
+| `games/goods-cone` | sunflower seeds, paper cone, goods, kiosk | any | every club | 368 | 19 | 0.12 · 0.18 · 0.11 | **not named in code** |
+| `games/goods-cup` | cup, drink, goods, stall | any | every club | 216 | 12 | 0.11 · 0.16 · 0.11 | **not named in code** |
+| `games/goods-drink` | bottle, drink, goods, kiosk | any | every club | 152 | 11 | 0.07 · 0.21 · 0.07 | **not named in code** |
+| `games/goods-flag` | hand flag, goods, stall | any | every club | 120 | 9 | 0.21 · 0.34 · 0.03 | **not named in code** |
+| `games/goods-paper` | newspaper, folded, goods, kiosk | any | every club | 148 | 10 | 0.21 · 0.04 · 0.15 | **not named in code** |
+| `games/goods-scarf` | scarf, folded, goods, stall | any | every club | 358 | 14 | 0.26 · 0.08 · 0.2 | **not named in code** |
 | `games/guillotine` | guillotine, paper cutter, printing, workshop | any | every club | 62 | 8 | 1.63 · 0.2 · 0.06 | matchday, set |
 | `games/hall` | hall, workshop, gym, inside, painting, banner, night | any | every club | 7214 | 181 | 13.2 · 5.71 · 17.2 | matchday, set, flat +2 |
 | `games/hotel` | hotel, building, windows, night, derby | any | every club | 6540 | 183 | 44 · 22.2 · 29.7 | set, ultras |
 | `games/megaphone` | megaphone, capo, leading, hand, chants | any | every club | 428 | 21 | 0.42 · 0.46 · 0.5 | matchday, set |
 | `games/nook` | dumpster, bin, hiding place, alley, street | any | every club | 158 | 15 | 1.17 · 2.75 · 2.28 | set, ultras |
+| `games/pen` | shelter, yard, kennel, dog | any | every club | 2639 | 92 | 9.4 · 2.59 · 6.6 | hands, set |
 | `games/press` | printing press, printing, leaflets, workshop, night | any | every club | 932 | 36 | 3.4 · 1.73 · 2.27 | matchday, set, school |
 | `games/roll` | banner, cloth, roll, display, supporters | any | every club | 304 | 17 | 1.84 · 0.26 · 0.27 | set, ultras, figure +1 |
 | `games/roller` | roller, paint, tool, hand, banner | any | every club | 124 | 10 | 1.07 · 1.13 · 1.38 | matchday, set |
 | `games/shelf` | shelf, storeroom, boxes, furniture | any | every club | 402 | 21 | 1.9 · 1.92 · 0.6 | set, ultras, district +2 |
 | `games/shutter` | shutter, garage door, storeroom, exit | any | every club | 404 | 15 | 5.9 · 3.22 · 0.1 | set, ultras, district +2 |
 | `games/signal` | traffic light, signal, street, road | any | every club | 90 | 9 | 0.42 · 3.3 · 0.38 | set, ultras, horizon |
-| `games/stall` | market stall, market, fruit, awning, street | any | every club | 2176 | 74 | 1.55 · 2.55 · 2.9 | set, ultras, ground +1 |
+| `games/stall` | market stall, market, fruit, awning, street | any | every club | 2176 | 74 | 1.55 · 2.55 · 2.9 | hands, set, ultras +2 |
 | `games/store` | storeroom, room, warehouse, inside, rival | any | every club | 2142 | 71 | 6.4 · 2.8 · 15.05 | set, ultras |
-| `games/street` | street, road, houses, convoy, march, modular | any | every club | 2852 | 98 | 11.4 · 9.36 · 8.5 | set, ultras, crowd +3 |
+| `games/street` | street, road, houses, convoy, march, modular | any | every club | 2852 | 98 | 11.4 · 9.36 · 8.5 | close, hands, set +5 |
+| `games/table` | cafe table, table, stickers, cards | any | every club | 672 | 28 | 6 · 2.99 · 6 | hands, set, flat +8 |
 | `games/tabor` | drum, tabor, march, music, supporters | any | every club | 732 | 31 | 0.52 · 0.3 · 0.51 | set, ultras |
+| `games/touch` | touchline, pitch, boards, ball boy, ground | any | every club | 1426 | 40 | 32 · 0.71 · 25.02 | hands, set |
 | `games/walk-00s` | crowd, supporters, walking, riding, march, instanced | 1995–2014 | every club | 4158 | 142 | 1.13 · 1.84 · 0.91 | set |
 | `games/walk-20s` | crowd, supporters, walking, riding, march, instanced | 2015– | every club | 4157 | 140 | 0.6 · 1.84 · 0.9 | set |
 | `games/walk-80s` | crowd, supporters, walking, riding, march, instanced | –1994 | every club | 4157 | 145 | 0.66 · 1.84 · 0.91 | set |
+| `games/wall-end` | wall, end, street, ball, ground | any | every club | 2442 | 76 | 18 · 4.52 · 14.1 | hands, set |
 | `games/washing` | washing line, laundry, balcony, alley, street | any | every club | 232 | 12 | 5.91 · 1.96 · 9.52 | set, ultras |
 
 ## Animals
@@ -398,7 +415,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | model | words | years | where | triangles | phone KB | size w·h·d (m) | already used in |
 |---|---|---|---|---|---|---|---|
 | `fauna/kiosk-dog` | dog, animal, kiosk | any | every club | 1950 | 289 |  | matchday, kioskDog |
-| `pets/dubel` | dog, animal, companion | any | every club | 20000 | 598 |  | HoodHost, pets, petBody +1 |
+| `pets/dubel` | dog, animal, companion | any | every club | 20000 | 598 |  | HoodHost, pets, hands +2 |
 | `pets/tul` | dog, animal, companion | any | every club | 13904 | 495 |  | HoodHost, pets, petBody +1 |
 | `studio/small/cat-black` | cat, animal, alley | any | every club | 4687 | 475 | 0.51 · 0.56 · 0.74 | things |
 | `studio/small/cat-tabby` | cat, animal, alley | any | every club | 2724 | 584 | 0.14 · 0.3 · 0.59 | things |

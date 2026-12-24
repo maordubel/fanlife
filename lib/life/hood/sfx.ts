@@ -11,7 +11,7 @@ export const SFX = {
   objective: 'objective', pickup: 'pickup', reveal: 'reveal', keep: 'keep', click: 'click', open: 'open', close: 'close', choice: 'choice',
   'gauge-up': 'gauge-up', 'gauge-down': 'gauge-down', tick: 'tick', bell: 'bell', 'school-bell': 'schoolbell', kick: 'kick', bounce: 'bounce',
   drum: 'crew-drum', horn: 'crew-horn', beep: 'moto-horn', rocket: 'rocket',
-  roll: 'paint-roll', dip: 'paint-dip', 'gear-slow': 'gear-slow', 'gear-fine': 'gear-fine', 'gear-fast': 'gear-fast', knife: 'paper-knife',
+  roll: 'paint-roll', dip: 'paint-dip', 'gear-slow': 'gear-slow', 'gear-fine': 'gear-fine', 'gear-fast': 'gear-fast', knife: 'paper-knife', flick: 'card-flick', brush: 'dog-brush', sniff: 'dog-sniff', bark: 'dog-bark',
   bus: 'bus', car: 'car', year: 'year', heart: 'heart', phone: 'phone-text', letter: 'letter', secret: 'secret',
 } as const
 export type SfxName = keyof typeof SFX

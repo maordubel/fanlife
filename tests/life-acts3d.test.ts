@@ -224,10 +224,10 @@ describe('acts3d · the rope and the chant', () => {
 
 describe('acts3d · the door the host uses', () => {
   it('every physical act is in the world; every act writes exactly the card version\'s flag keys', () => {
-    expect([...IN_WORLD].sort()).toEqual(['alley-run', 'banner-crew', 'capo-lead', 'cloth-roll', 'convoy-ride', 'derby-eve', 'first-touch', 'four-journeys', 'gate-flare', 'last-bus', 'march-walk', 'mosaic-raise', 'penalty-wall', 'press-night', 'raid-slip', 'shirt-rescue', 'storeroom-raid', 'street-football', 'terrace-echo', 'tile-flick'])
+    expect([...IN_WORLD].sort()).toEqual(['alley-run', 'ball-back', 'banner-crew', 'capo-lead', 'cloth-roll', 'convoy-ride', 'dads-hand', 'derby-eve', 'first-touch', 'four-journeys', 'gate-flare', 'hold-result', 'last-bus', 'march-walk', 'mosaic-raise', 'one-taxi', 'penalty-wall', 'press-night', 'raid-slip', 'shelter-shift', 'shirt-rescue', 'stall-shift', 'storeroom-raid', 'street-football', 'swap-wall', 'terrace-echo', 'tile-flick'])
     expect(isInWorld('radio-dial')).toBe(false)
     // (the flare and the end's big nights were born in the world: no card version to agree with, `life-gate-flare`, `life-ultras`)
-    for (const id of IN_WORLD.filter(x => !['frisk', 'convoy', 'march', 'wake', 'cloth', 'mosaic', 'press', 'capo'].includes(def3d(x).kind) && !['alley-run', 'storeroom-raid'].includes(x))) {
+    for (const id of IN_WORLD.filter(x => !['frisk', 'convoy', 'march', 'wake', 'cloth', 'mosaic', 'press', 'capo', 'stall', 'swap', 'toss', 'paw', 'hand', 'cab', 'mark'].includes(def3d(x).kind) && !['alley-run', 'storeroom-raid'].includes(x))) {
       const a = newAct3d(id, {seed: 21}), d = def3d(id)
       run(a, 60, 1 / 30, i => { if (i % 15 === 0) d.tap(a) })
       expect(a.done).toBe(true)

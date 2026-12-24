@@ -3,7 +3,7 @@ Owner brief, 22 December 2026. Applies to screenplay revisions, missions, free p
 
 ## The writer's check before changing a beat
 
-1. Read the mission ID, selected way, playable act, age, prior keepsakes, club and story year. Find the corresponding entry in `lib/life/hood/story/crew-offers.ts` (who asks for what, where and at what age) and the existing `crewGame.ts` mapping. A renamed way needs an updated mapping and route test. Keep generated master scripts downstream of the playable source.
+1. Read the mission ID, selected way, playable act, age, prior keepsakes, club and story year. Find the corresponding entry in `lib/life/hood/story/ultras.ts` (who asks for what, on which way and at what age). A renamed way needs an updated mapping and route test. Keep generated master scripts downstream of the playable source.
 2. Write what the player sees first, what they do, who responds, and where the result will return. Give the point of view to the person carrying the object. Keep each action readable in silence. Open on the object or crowd in motion. The camera lands on the same playable frame. Let the player take control immediately. Use one transition, still framing for reduced motion and a short line before input.
 3. Keep the original route, the option to leave and its consequences. No forced stop on a walk. Keep a refused ride refused. Only adult riders lead a convoy. A failed side round can be retried or left. No side challenge alters a fixture result, attendance, score, canonical promise, ending or actual account balance.
 4. Keep the main act authoritative. Pass results through Crew.settle once, alongside the act flags. Never award a bond per tap. Leave adoption at the square and respect the existing age and household limits. A volunteer shift conveys care, with no transfer of ownership.
@@ -34,13 +34,6 @@ The Worker’s dossier, wall and floodlight language informs the compact fact ca
 - In the stand, give the supporter the drum. Centre and rim have distinct sounds. A rising hand calls the crowd. The pulse follows a contracting ring. Keep the referee, match events and score independent of performance.
 - Preserve direct manipulation and a keyboard path (1, 2, 3 with focus). Keep a still camera for reduced motion. Check the first touch, an interrupted gesture, the outcome, replay and the next story beat on both pilot clubs when revising a scene.
 
-### Lead the Stand • pilot clubs
+### One engine (24.12.2026)
 
-The two-zone drum overrides the general rising-hand exercise. The stand goes quiet and the player answers three four-beat calls. Show the drum skin, the rim and the stand in one frame. Use Space for the centre and Enter for the rim. Keep each response tied to the same four notes the crowd just played. A missed phrase never changes the match. Do not assign this fictional dusk ground to a named historical fixture as documentary evidence. The shared fictional ground in public/life/terrace/stand.webp uses a Tel Aviv base. Transfer its shirt dye once on load with matchdayTheme. Use LIFE’s primary, a contrasting foreground token and independent venue label. Do not use Tel Aviv colours in Athens. A win opens optional four-beat Freestyle. Keep rests and separate records by club and level. The foreground drum, sticks, cloth and paper run in Three.js. This scene does not simulate the match or the people in the backdrop.
-
-### The March · one route
-Since 23.12.2026 the walk up is played in the world (`acts3d/march.ts`), asked for by the story (`story/ultras.ts`). The 2D route below is no longer offered anywhere; its files stay until the closing pass decides.
-
-The optional march uses the active club colour and contrast token, with optional lettering and gate labels in marchProfiles.json. The two pilot clubs share the same five original, generated WebP plates and sprite sheets in public/life/march. The street is fictional. Never fork the simulation for a club or use its name to vary patrols, scoring or difficulty.
-
-Walk with the stick or arrows, sprint with Shift, signal with F. Two mates and a lit flare at the tunnel finish the round. The third mate grants one rescue. A retry preserves the crew. Return completion once to Crew, which commits crew:day:march when the parent act settles. Opening the scene, getting caught or leaving early must not award completion.
+The older side stage (`Crew.tsx` with its drum skin, its 2D march, its press and its quiz) is gone. Whatever it did is now played in the world by `acts3d/*`: the drum is `capo.ts`, the walk up `march.ts`, the sheet `cloth.ts`, the press `press.ts`, the swap `swap.ts`, the stall `stall.ts`, the ball `ballback.ts`, the shelter `shelter.ts`. The flags it wrote (`crew:*`) are still read, so an older life keeps its memories. Never open a second stage beside `ActWorld`.

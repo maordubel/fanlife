@@ -5,6 +5,7 @@
  * its chapter, it is offered after it and writes the chapter's own flags; its acts are real acts opened by its own
  * lines; random lives through every card always converge; and what it leaves is read again later.
  */
+import {IN_FULL_AT} from '@/lib/life/hood/story/way-acts'
 import {readFileSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
 import {ACTS, CARDS, CARD_AFTER, CARD_MISSIONS, CHAPTERS, SCRIPT_MISSIONS, actAfterSay, actVariant, cardOf} from '@/lib/life/hood/story/script'
@@ -119,7 +120,8 @@ describe('the 24 playable mission cards', () => {
 
   it('every act a card opens is a known act, opened by one of its own lines, in a variant it has', () => {
     for (const c of CARDS) {
-      expect(Object.keys(c.acts ?? {}).length, c.id).toBeGreaterThan(0)
+      // (or its game is played whole in the street, opened by whoever asks: way-acts IN_FULL_AT)
+      if (!c.ways.some(w => IN_FULL_AT[`${c.id}/${w.id}`])) expect(Object.keys(c.acts ?? {}).length, c.id).toBeGreaterThan(0)
       for (const [say, act] of Object.entries(c.acts ?? {})) {
         expect([...ACTS, ...PATH_ACTS] as string[]).toContain(act); expect(actAfterSay(say)).toBe(act)
         expect(c.ways.some(w => w.steps.some(st => st.do === 'talk' && st.say === say)), say).toBe(true)
@@ -128,9 +130,10 @@ describe('the 24 playable mission cards', () => {
       }
       for (const [act, v] of Object.entries(c.vary ?? {})) { expect(Object.values(c.acts ?? {})).toContain(act); expect(CARD_VARIANTS[act as keyof typeof CARD_VARIANTS]).toContain(v) }
     }
-    // every mini-game the checklist names is an act (spray-wall is the wall's own scene, not a card act)
+    // every mini-game the checklist names is an act (spray-wall is the wall's own scene, not a card act; the walk home at
+    // Dad's pace is played whole, on his hand: acts3d/hand.ts through IN_FULL_AT)
     const named = new Set(CARDS.flatMap(c => Object.values(c.acts ?? {})))
-    for (const id of ['radio-dial', 'first-touch', 'terrace-echo', 'kit-detective', 'sticker-triangle', 'tile-flick', 'ticket-desk', 'lost-scarf', 'who-was-there', 'one-exposure', 'penalty-wall', 'programme-hunt', 'four-sightlines', 'late-shift', 'banner-crew', 'phone-call', 'chalk-goal', 'cup-table', 'dust-trials', 'platform-run', 'concourse-walk', 'crate-shift', 'touchline-mic', 'dads-pace', 'cuff-roll', 'keepsake-give', 'encore-beat']) expect(named.has(id as never), id).toBe(true)
+    for (const id of ['radio-dial', 'first-touch', 'terrace-echo', 'kit-detective', 'sticker-triangle', 'tile-flick', 'ticket-desk', 'lost-scarf', 'who-was-there', 'one-exposure', 'penalty-wall', 'programme-hunt', 'four-sightlines', 'late-shift', 'banner-crew', 'phone-call', 'chalk-goal', 'cup-table', 'dust-trials', 'platform-run', 'concourse-walk', 'crate-shift', 'touchline-mic', 'cuff-roll', 'keepsake-give', 'encore-beat']) expect(named.has(id as never), id).toBe(true)
     expect(actVariant(null, 'kit-detective')).toBeUndefined()
     // the paths' and the chapters' acts the cards open are registered by their owners, once
     for (const id of [...PATH_ACTS, 'banner-crew', 'penalty-wall']) expect(extraDef(id), id).not.toBeNull()

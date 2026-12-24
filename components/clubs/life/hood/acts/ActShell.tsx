@@ -17,7 +17,6 @@ import type {Cue} from '@/lib/life/hood/acts/touchGuide'
 import type {ActStage} from '@/lib/life/hood/acts/stage'
 import type {ActId} from '@/lib/life/hood/story/script/types'
 import {langDir, screenLang} from '@/lib/life/hood/lang'
-import {CrewButton,CrewReveal} from './Crew'
 import css from './ActShell.module.css'
 
 type W = (k: string, extra?: Record<string, string>) => string
@@ -98,7 +97,6 @@ export function ActShell({beforeStart,w, act, stage, flow, hud, cue, onCommand, 
         {phase === 'play' && <Hud w={w} hud={hud} streak={streak} reduced={reduced} where="top" />}
         <div className={css.field} data-life="act-field">
           {playfield}
-          {phase==='result' && outcome?.tier==='clean' && <CrewReveal act={act} still={reduced}/>} 
           {phase === 'intro' && <div className={css.introVeil} aria-hidden="true"><span className={css.demoTag}>{w('story.act.shell.watch')}</span></div>}
           {beat && <div className={css.count} aria-live="assertive" key={beat} data-beat={beat}><span>{beat === 'go' ? w('story.act.shell.go') : beat}</span></div>}
           {phase === 'result' && outcome && <div className={css.resultVeil} aria-hidden="true" />}
@@ -108,7 +106,6 @@ export function ActShell({beforeStart,w, act, stage, flow, hud, cue, onCommand, 
       <div className={css.panel}>
         {phase === 'intro' && (
           <div className={css.intro} data-read="">
-            <CrewButton still={reduced} where={stage?w(stage.label):title}/>
             {stage && <p className={css.where} data-life="act-where" data-set={stage.set}><PinIcon />{w(stage.label)}</p>}
             <h1 className={css.title}>{title}</h1>
             <p className={css.goal}>{first}</p>

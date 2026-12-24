@@ -4,7 +4,7 @@
  */
 import {describe, expect, it} from 'vitest'
 import {FRISK, FRISK_DEF, FLARE_AGE, GATE_FLARE, PLACE, SAFE, SPOTS, friskDots, friskHide, friskHold, friskInput, friskNext, friskPick, friskStars, friskStart, friskStep, friskTap, spotAt, touching, type FriskS, type Spot} from '@/lib/life/hood/acts3d/frisk'
-import {asksFlare, FLARE_DONE, FLARE_FAIL, FLARE_WAYS} from '@/lib/life/hood/story/crew-offers'
+import {asksFlare, FLARE_DONE, FLARE_FAIL, FLARE_WAYS} from '@/lib/life/hood/story/flare'
 import {missionById} from '@/lib/life/hood/story/director'
 import {flaresAllowed} from '@/lib/life/hood/cine/films'
 import {storyWord} from '@/lib/life/hood/story/words'

@@ -37,6 +37,10 @@ Nobody outside the studio has played these yet. The numbers above are other peop
 | Six hundred cards (`mosaic.ts`) | a hand swept over the end turns its cards; a ring is a card held the wrong way; hold a corner in the wind | from the pitch, the whole end | the picture | 3D | one hand moves six hundred, and what they make is his drawing |
 | The hand press (`press.ts`) | push the sheet in straight, circles round the wheel, pull the jam, one press of the knife | across the press from him; from above to square and cut | the pile | 3D | she says how fast is right; the paper falls on the end next day |
 | Leading the end (`capo.ts`) | across the glass he turns to a side, hold is the call, let go on the drum | behind him, his back to the pitch | three blocks and their arms | 3D | he hears the goal and never sees it |
+| The stall and the till (`stall.ts`) | push the right thing across the board, then the change, coin after coin; pull the cloth down when the man in the coat comes | behind him, over the board, the faces in front | the ring over each face, and the tin | 3D | four people want four things and one of them wants "the usual" |
+| Got, got, need (`swap.ts`) | flick up through the doubles and watch the face, pull the one that made it twitch; then a soft flick at the wall | across from his eyes; then low along the ground to the wall | the face; the distance to the wall | 3D | they say "got" when they need, and the face tells |
+| Back in play (`ballback.ts`) | pull back like a sling, the way is drawn in the air, let go | behind the smallest one in the ground | the raised hand, and the ring closing over it | 3D | one of ours is free for two seconds, and the goal comes from the other ball |
+| The one in the corner (`shelter.ts`) | drag up slowly; lift the finger when he stiffens; hold still; brush with the fur | low, at the dog's height | the dog's own body | 3D | here doing less is doing it right, and years later he knows the step |
 | The wall (`SprayWall`) | hold and move to paint | square to the wall | the paint | **2D on a 3D wall**: a drawing needs a flat sheet and a line without lag | it is his own drawing, and it stays |
 | Royal Rumble at the café (`RumbleGame`) | pick a man, pick a card | over the table | the slate on the wall | **2D**: names, years and numbers must be read, and it is the game he knows from FAN LIFE | knowledge against a friend |
 | Hand games (coins, stickers, the drawer, the radio) | drag, turn, open | his own hands | the thing in the hand | **2D** until wave 4 | small, quick, close |
@@ -78,6 +82,27 @@ They are one chain (`story/display.ts`): somebody asks, he draws, he paints it w
 
 What each leaves: the pieces that got through, a street he drummed and a road he led put flags on his end (`broughtTo`, `story/ultras.ts`), people speak of them years later (`remember.ts`), and a no costs him with the one who asked.
 
+## Wave 4: the same, for hands and people
+
+| Game | What was looked up | What was taken | What was left out |
+|---|---|---|---|
+| Stall | Diner Dash and the time-management games after it (en.wikipedia.org/wiki/Diner_Dash); Papa's games (playgama.com); Good Coffee, Great Coffee (pocketgamer.com) | patience you can see on the person, two orders in the air, a regular who says "the usual" | upgrades, stars, a shop that grows by itself |
+| Swap | playground games through the years (tts-group.co.uk); people remembering flicking cards to a wall (boards.straightdope.com, anecdotal); a study of bluffing games (crabfragmentlabs.com) and of Coup (escholarship.org) | a lie that is readable, and a bet that ends by hand | odds on the glass, rare cards for money |
+| Ball | the fifteen-year-old ball boy whose quick throw led to a goal in 2019 (skysports.com, fourfourtwo.com, itv.com) | the goal belongs to whoever saw the free man; he does not see it himself | a named night, a named club |
+| Shelter | fear and trust in shelter dogs (bestfriends.org, aspca.org, vmc.vet.osu.edu, sites.tufts.edu) | sideways, low, no eyes, let him come, short strokes with the fur | a meter that fills by tapping, food as a button |
+
+## Wave 5: the same, close to somebody
+
+Each of the three takes the place of a tap that was already in the script; none is added on top.
+
+| Game | What was looked up | What was taken | What was left out |
+|---|---|---|---|
+| Dad's hand | how ICO was built round one held hand (gamedeveloper.com, nme.com); what clubs and paediatricians tell families about crowds (manutd.com, supporterservices.mancity.com, aboutkidshealth.ca) | the hand is the only control, and it is felt by what it cannot do; whoever is lost stands still and is found | a map, a timer on the glass, a stranger to be afraid of |
+| One taxi | little that is solid: store pages and comments on car and carrying games. Treated as a hint only | whoever sits badly says so with his body, and the plan is seen from above | upgrades, a score per passenger |
+| Hold the result | how one against one is taught: delay, side on, show him the line (thefa.com, soccercoachingpro.com, coachingamericansoccer.com, icoachfootball.net) | the wait is the skill; the ball that runs too far is the moment; a friend is a way to win | a tackle from behind, a foul that pays |
+
+**Which tool, and why.** Blender: the cab with its roof off, its door, the pitch with the goal behind him. The hands are the engine's own IK on the cast's bodies, so the grip is a grip. The entry and the exit are the act's film (`film.ts`), cut on the owner's tracks. HyperFrames and VOX were not used here: nothing in the three is a title sequence or a recorded voice.
+
 ## The film in the head
 
 The song each game is directed to, and the film it is. The songs are references for pace only and are never played; the last column is the owner's own track that plays.
@@ -98,6 +123,9 @@ The song each game is directed to, and the film it is. The songs are references 
 | Six hundred cards | "Also sprach Zarathustra", Richard Strauss | a curtain that is made of people | blank, blank, then all of it at once | Steps to the Terrace |
 | The hand press | "Working in the Coal Mine", Lee Dorsey | the back room, before the police | inserts: a hand, a wheel, a sheet | Hustle |
 | Leading the end | "We Will Rock You", Queen | a conductor who cannot see the orchestra's audience | the goal is only on their faces | Street Match Point, under the crowd |
+| Dad's hand | "Father and Son", Cat Stevens | a small person in a film made of coats | from his height, and once, when the hand is gone, from behind his neck | Maps of Copper and Clay |
+| One taxi | "Road to Nowhere", Talking Heads | six people, one lift, one night | from above like a box being packed; at the end the lamp of the cab, small | Cobblestones and Saltwater |
+| Hold the result | "Eye of the Tiger", Survivor | the last round, and he is only the one who stands there | low at the feet, no music for the half second before the leg | Street Match Point |
 | Loading the bus (wave 6) | "The Magnificent Seven", Elmer Bernstein | the crew gathers | one insert for each thing that goes in; the late friend arrives in the wing mirror | to be chosen in the wave |
 | The bikes, and the short cut through the market | "Lust for Life", Iggy Pop | the convoy | his hand on the throttle, then all of them behind it | Cobblestones and Saltwater |
 
