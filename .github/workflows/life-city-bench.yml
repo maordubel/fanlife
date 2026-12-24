@@ -12,6 +12,10 @@ on:
     paths:
       - 'lib/life/hood/district/**'
       - 'lib/life/rush-render/look/district.ts'
+      # every file that lays a line into three's own shaders for the city: a bad one leaves the trees undrawn (24.12.2026)
+      - 'lib/life/rush-render/look/city*.ts'
+      - 'lib/life/rush-render/look/horizon.ts'
+      - 'lib/life/rush-render/look/bloomfieldAsset.ts'
       - 'lib/life/rush-render/look/town.ts'
       - 'lib/life/rush-render/look/props.ts'
       - 'lib/life/rush-render/look/wideCity.ts'

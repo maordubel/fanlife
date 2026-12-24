@@ -11,7 +11,7 @@ export const FRAME_ART: readonly WallArt[] = ['ground', 'line-up', 'sea', 'pitch
 /** the one large piece on the wall he faces: metres across from the room's left wall, the middle's height, its size */
 export const BIG_ART: Readonly<Record<string, {art: WallArt; u: number; y: number; w: number; h: number; frame: string}>> = {
   'workshop/Craft room': {art: 'tools', u: 4.25, y: 1.55, w: 2.2, h: 1.1, frame: '#5b432f'},
-  'media/Press desk': {art: 'cork', u: 2.42, y: 1.6, w: 1.2, h: 0.8, frame: '#6b4a32'},
+  'media/Press desk': {art: 'cork', u: 2.2, y: 1.6, w: 1.2, h: 0.8, frame: '#6b4a32'},
   'station/Waiting hall': {art: 'route', u: 5, y: 1.6, w: 2.4, h: 1.05, frame: '#2b2f3a'},
   'adult_home/Family room': {art: 'ground', u: 3.0, y: 1.75, w: 1.3, h: 0.78, frame: '#4a3426'},
   'business/Shop floor': {art: 'pennants', u: 2.55, y: 1.95, w: 1.7, h: 0.85, frame: '#e4e0d8'},

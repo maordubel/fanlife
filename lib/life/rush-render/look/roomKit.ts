@@ -19,7 +19,7 @@ import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 export const ROOM_KIT_ROOT = '/life/blender/rooms/'
 export type RoomAsset = 'flat-il' | 'flat-gr' | 'tunnel' | 'shop'
 /** the CC0 sets by name, and the metres one tile covers (pack.py → manifest.json `sets`) */
-const SETS = {'terrazzo-il': 1.6, 'terrazzo-gr': 1.2, tile: 1.05, concrete: 2.0, paint: 2.0, wood: 1.0, brick: 1.3, parquet: 2.4, oak: 1.7} as const
+const SETS = {'terrazzo-il': 1.6, 'terrazzo-gr': 0.8, tile: 1.05, concrete: 2.0, paint: 2.0, wood: 1.0, brick: 1.3, parquet: 2.4, oak: 1.7} as const
 export type SetName = keyof typeof SETS
 
 /** which flat a town lives in: the Israeli cities share one, Athens has its own; the rest keep the flat drawn in code */
@@ -85,6 +85,24 @@ export function layFloor(m: THREE.MeshStandardMaterial, set: SetName, lite: bool
   return m
 }
 
+/** a piece of furniture in photographed oak, stained to `hex`: the colour asked for is what the eye sees, not a wash over it */
+const OAK = new THREE.Color('#9b7a5b')
+export function stainWood(m: THREE.MeshStandardMaterial, hex: string, lite: boolean): THREE.MeshStandardMaterial {
+  const c = new THREE.Color(hex); c.setRGB(Math.min(1, c.r / OAK.r), Math.min(1, c.g / OAK.g), Math.min(1, c.b / OAK.b))
+  m.color.set(hex)
+  return layFloor(m, 'oak', lite, '#' + c.getHexString(), 0.75)
+}
+/** a unit box for a piece w × h × d metres, its picture in metres and its grain along each face's long side */
+export function grainBox(w: number, h: number, d: number): THREE.BoxGeometry {
+  const g = new THREE.BoxGeometry(1, 1, 1), p = g.getAttribute('position'), n = g.getAttribute('normal'), uv = g.getAttribute('uv'), size = [w, h, d]
+  for (let i = 0; i < p.count; i++) {
+    const at = [p.getX(i) * w, p.getY(i) * h, p.getZ(i) * d], out = [n.getX(i), n.getY(i), n.getZ(i)].findIndex(v => Math.abs(v) > 0.5)
+    const [a, b] = [0, 1, 2].filter(k => k !== out) as [number, number], long = size[a]! > size[b]! ? a : b
+    uv.setXY(i, at[long === a ? b : a]! + 0.09, at[long]! + 0.4)
+  }
+  return g
+}
+
 /** the bake shades the lamps' light as well as the ambient (k: how much of it) */
 function bakeShade(m: THREE.MeshStandardMaterial, k: number) {
   m.onBeforeCompile = sh => {
@@ -100,7 +118,7 @@ function bakeShade(m: THREE.MeshStandardMaterial, k: number) {
 /** what each surface is made of: the CC0 set it wears and its PBR numbers (realistic-style/references/pbr-values.md) */
 function surfaceOf(name: string, paint: RoomPaint): {set?: SetName; color: string; rough: number; metal?: number; normal?: number; emissive?: string; glow?: number; glass?: boolean; solid?: boolean} {
   switch (name) {
-    case 'floor': return {set: paint.floorSet ?? 'terrazzo-il', color: '#ffffff', rough: 1, normal: 0.6}
+    case 'floor': return {set: paint.floorSet ?? 'terrazzo-il', color: paint.floorSet === 'terrazzo-gr' ? '#e6d8c8' : '#ffffff', rough: 1, normal: 0.6}
     case 'tile': return {set: 'tile', color: '#ffffff', rough: 1, normal: 0.8}
     case 'wood': return {set: 'wood', color: '#ffffff', rough: 1, normal: 0.7}
     case 'concrete': return {set: 'concrete', color: '#ffffff', rough: 1, normal: 0.9}

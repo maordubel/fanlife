@@ -36,7 +36,7 @@ describe('LIFE rooms kit', () => {
       expect(existsSync(pub(roomFile(asset, lite))), roomFile(asset, lite)).toBe(true)
       expect(existsSync(pub(roomLight(asset, lite))), roomLight(asset, lite)).toBe(true)
     }
-    for (const set of ['terrazzo-il', 'terrazzo-gr', 'tile', 'concrete', 'paint', 'wood'] as const) {
+    for (const set of ['terrazzo-il', 'terrazzo-gr', 'tile', 'concrete', 'paint', 'wood', 'parquet', 'oak'] as const) {
       for (const lite of [false, true]) for (const kind of ['color', 'rough'] as const) expect(existsSync(pub(setTexture(set, kind, lite)))).toBe(true)
       expect(existsSync(pub(setTexture(set, 'normal', false)))).toBe(true)
     }

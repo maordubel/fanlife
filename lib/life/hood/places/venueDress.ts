@@ -55,7 +55,7 @@ export const VENUE_DRESS: Readonly<Record<string, readonly Dress[]>> = {
   ],
   'adult_home/Family room': [
     on('dining-chair', 0.85, 2.35, 'f', {h: 0.95, solid: [0.42, 0.42]}), on('wall-shelf', 0.07, 3.9, 'l', {y: 1.6, h: 0.3, hung: true}), on('ottoman', 2.05, 1.25, 'm', {w: 0.55, solid: [0.55, 0.45], tint: '#7c4a3a', tintK: 0.35}),
-    on('tv-wood', 5.62, 1.2, 'r', {w: 0.95, h: 0.8, solid: [1.0, 0.5]}), on('bookshelf', 0.26, 1.1, 'l', {w: 1.0, d: 0.36, h: 1.85, solid: [1.05, 0.4]}), on('coffee-table', 3.1, 2.2, 'm', {w: 0.8, d: 0.45, h: 0.42, solid: [0.8, 0.45], tint: '#6b4630', tintK: 0.6}), on('tea-set', 3.1, 2.2, 'm', {y: 0.43, w: 0.34}),
+    on('tv-wood', 5.62, 1.2, 'r', {w: 0.95, h: 0.8, solid: [1.0, 0.5]}), on('bookshelf', 0.26, 1.1, 'l', {w: 1.0, d: 0.36, h: 1.85, solid: [1.05, 0.4]}), on('coffee-table', 3.1, 2.2, 'm', {w: 0.8, d: 0.45, h: 0.42, solid: [0.8, 0.45], tint: '#86604c', tintK: 1}), on('tea-set', 3.1, 2.2, 'm', {y: 0.43, w: 0.34}),
     on('armchair', 4.35, 0.75, 'f', {w: 0.85, solid: [0.85, 0.8], tint: '#7c4a3a', tintK: 0.4}), on('plant', 0.45, 4.55, 'b', {h: 1.2, solid: [0.4, 0.4]}), on('vase', 5.6, 1.4, 'r', {y: 0.8, h: 0.3}),
     pic('frame-fancy', 5.95, 2.5, 'r', 1.45, 0.5), pic('frame-hanging', 0.05, 2.6, 'l', 1.45, 0.45), pic('clock', 5.95, 1.2, 'r', 1.95, 0.32), on('ceiling-lamp', 3, 2.5, 'm', {y: 2.75, h: 0.4, hung: true}),
   ],
@@ -64,7 +64,7 @@ export const VENUE_DRESS: Readonly<Record<string, readonly Dress[]>> = {
     on('stationery', 5.75, 3.85, 'b', {y: 1.05, h: 0.2}), on('folding-stool', 5.2, 4.95, 'm', {h: 0.45, solid: [0.36, 0.36]}), pic('wall-shelf', 6.2, 5.92, 'b', 1.75, 0.34), pic('wall-shelf', 7.93, 3.6, 'r', 1.6, 0.34), pic('postcards', 0.05, 4.6, 'l', 1.4, 0.55), on('planter-2', 0.45, 0.75, 'l', {w: 0.55, solid: [0.6, 0.6]}),
     on('display-shelves', 0.32, 1.7, 'l', {w: 1.3, d: 0.45, h: 1.8, solid: [1.35, 0.5]}), on('display-shelves', 0.32, 3.3, 'l', {w: 1.3, d: 0.45, h: 1.8, solid: [1.35, 0.5]}), on('steel-shelves', 7.68, 1.6, 'r', {w: 1.3, d: 0.45, h: 1.9, solid: [1.35, 0.5]}),
     on('low-table', 3.0, 2.6, 'm', {w: 1.1, h: 0.5, solid: [1.1, 0.7]}), on('food-cans', 3.0, 2.6, 'm', {y: 0.5, w: 0.5}), on('box', 7.55, 5.4, 'b', {h: 0.4, solid: [0.5, 0.5]}), on('box', 7.55, 5.4, 'b', {y: 0.4, h: 0.32, turn: 0.4}),
-    on('mirror', 7.75, 2.75, 'r', {h: 1.5, solid: [0.5, 0.3]}), on('cabinet-painted', 4.25, 5.68, 'b', {w: 1.1, d: 0.45, h: 1.75, solid: [1.15, 0.5]}), pic('frame-hanging', 4.95, 5.95, 'b', 1.5, 0.5), pic('clock', 7.95, 4.6, 'r', 2.0, 0.34), on('fluorescent', 2.6, 3, 'm', {y: 3.02, w: 1.3, hung: true}), on('fluorescent', 5.6, 3, 'm', {y: 3.02, w: 1.3, hung: true}),
+    on('mirror', 7.75, 2.75, 'r', {h: 1.5, solid: [0.5, 0.3]}), on('cabinet-painted', 4.25, 5.68, 'b', {w: 1.1, d: 0.45, h: 1.75, solid: [1.15, 0.5]}), pic('frame-hanging', 5.32, 5.95, 'b', 1.5, 0.5), pic('clock', 7.95, 4.6, 'r', 2.0, 0.34), on('fluorescent', 2.6, 3, 'm', {y: 3.02, w: 1.3, hung: true}), on('fluorescent', 5.6, 3, 'm', {y: 3.02, w: 1.3, hung: true}),
   ],
   'training/Dressing room': [
     on('bench', 3.7, 2.2, 'm', {w: 1.2, h: 0.6, solid: [1.2, 0.4]}), on('trash-can', 0.35, 0.5, 'l', {h: 0.5, solid: [0.34, 0.34]}), on('ball', 5.7, 0.6, 'm', {w: 0.22}), on('ball', 5.95, 0.8, 'm', {w: 0.22}), on('ball', 5.95, 0.5, 'm', {w: 0.22}),
@@ -77,7 +77,7 @@ export const VENUE_DRESS: Readonly<Record<string, readonly Dress[]>> = {
   ],
   'flat_average/Living room': [
     pic('wall-shelf', 4.25, 4.52, 'b', 1.6, 0.32), pic('postcards', 0.05, 0.95, 'l', 1.95, 0.4),
-    on('tv-wood', 5.02, 1.0, 'r', {w: 0.9, h: 0.8, solid: [0.95, 0.5]}), on('coffee-table', 2.5, 1.9, 'm', {w: 0.75, d: 0.45, h: 0.42, solid: [0.75, 0.45], tint: '#6b4630', tintK: 0.6}), on('bookshelf', 0.26, 0.95, 'l', {w: 0.95, d: 0.36, h: 1.8, solid: [1.0, 0.4]}), on('armchair', 3.9, 0.7, 'f', {w: 0.8, solid: [0.8, 0.8], tint: '#4a6272', tintK: 0.4}),
+    on('tv-wood', 5.02, 1.0, 'r', {w: 0.9, h: 0.8, solid: [0.95, 0.5]}), on('coffee-table', 2.5, 1.9, 'm', {w: 0.75, d: 0.45, h: 0.42, solid: [0.75, 0.45], tint: '#86604c', tintK: 1}), on('bookshelf', 0.26, 0.95, 'l', {w: 0.95, d: 0.36, h: 1.8, solid: [1.0, 0.4]}), on('armchair', 3.9, 0.7, 'f', {w: 0.8, solid: [0.8, 0.8], tint: '#4a6272', tintK: 0.4}),
     on('plant', 5.12, 2.85, 'r', {h: 1.1, solid: [0.4, 0.4]}), on('vase', 2.5, 1.9, 'm', {y: 0.42, h: 0.24}), pic('frame-fancy', 5.35, 2.2, 'r', 1.45, 0.45), pic('frame-hanging', 0.05, 2.0, 'l', 1.45, 0.45), on('ceiling-lamp', 2.7, 2.3, 'm', {y: 2.75, h: 0.4, hung: true}),
   ],
   'flat_average/Bedroom': [pic('wall-shelf', 0.07, 1.0, 'l', 1.6, 0.3), on('box', 3.85, 1.7, 'r', {h: 0.3, solid: [0.4, 0.36]}), on('nightstand', 3.32, 3.45, 'b', {w: 0.5, h: 0.55, solid: [0.5, 0.45]}), on('alarm-clock', 3.32, 3.45, 'b', {y: 0.55, h: 0.14}), on('drawers', 3.85, 0.9, 'r', {w: 0.9, d: 0.48, h: 0.85, solid: [0.9, 0.5]}), pic('mirror', 4.15, 1.0, 'r', 1.0, 0.8), on('hanging-lamp', 2.1, 1.9, 'm', {y: 2.4, h: 0.7, hung: true})],
