@@ -336,6 +336,11 @@ export class LifeSound implements VoiceOut {
       case 'gear-slow': this.tone(68, 0.12, 0.09, 'triangle', -14); this.hiss(0.05, 0.04, 480, 300, 1.2); break
       case 'gear-fine': this.tone(98, 0.16, 0.08, 'triangle', -8); this.tone(147, 0.24, 0.028, 'sine', 0, 0.02); this.tone(220, 0.24, 0.014, 'sine', 0, 0.02); this.hiss(0.05, 0.04, 760, 480, 1.2); break
       case 'gear-fast': this.tone(148, 0.09, 0.08, 'sawtooth', 26); this.hiss(0.08, 0.07, 1500, 2600, 2.4); break
+      // hands and people: a card off the thumb, the brush through a coat, a dog's nose, and one short bark
+      case 'card-flick': this.hiss(0.05, 0.12, 2600, 5200, 1.6); this.tone(520, 0.03, 0.03, 'square', -200); break
+      case 'dog-brush': this.hiss(0.24, 0.05, 1200 + Math.random() * 300, 2400, 0.8); break
+      case 'dog-sniff': this.hiss(0.07, 0.05, 900, 1700, 2.2); this.hiss(0.06, 0.04, 1100, 2000, 2.2, 0.13); break
+      case 'dog-bark': this.tone(330, 0.1, 0.16, 'sawtooth', -150); this.hiss(0.09, 0.1, 900, 500, 1.4); break
       case 'paper-knife': this.hiss(0.16, 0.14, 3400, 900, 1.2); this.tone(120, 0.12, 0.12, 'triangle', -50, 0.1); break
       case 'page': this.hiss(0.12, 0.05, 2600, 1400, 0.9); break
       case 'tick': this.tone(660, 0.06, 0.04, 'triangle'); break

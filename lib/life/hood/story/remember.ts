@@ -186,7 +186,7 @@ export const remembered = (s: S, key: string): string => MEMORIES.find(m => m.ke
 
 /** what somebody says on the aftermath card because of an older choice; then the child; then Mum */
 export const AFTER: readonly {mission: string; when: (s: S) => boolean; key: string}[] = [
-  // what the crew asked of him and he did (story/crew-offers.ts): said once, years later, at missions both pilot clubs live
+  // what the crew asked of him and he did (story/ultras.ts; the old side games' flags are still read): said once, years later, at missions both pilot clubs live
   {mission: 'their-banner', when: s => !!s.flags['crew:wall'], key: 'story.mem.crew.wall'},
   {mission: 'stand-through-it', when: on('crew:day:march'), key: 'story.mem.crew.march'},
   {mission: 'the-end', when: s => !!(s.flags['crew:day:paint'] || s.flags['crew:day:ties']), key: 'story.mem.crew.banner'},

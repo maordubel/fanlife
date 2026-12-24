@@ -26,12 +26,15 @@ export type Bench = {
   inst(g: THREE.BufferGeometry, m: THREE.Material, n: number, name: string, parent: THREE.Object3D, tint?: boolean): THREE.InstancedMesh<THREE.BufferGeometry, THREE.Material>
   more(im: THREE.InstancedMesh, p: L3, size?: number | readonly [number, number, number], yaw?: number, roll?: number, tint?: THREE.ColorRepresentation, k?: number, pitch?: number): number
   clear(...all: THREE.InstancedMesh[]): void; sent(...all: THREE.InstancedMesh[]): void
-  piece(id: SetId, into: THREE.Mesh, paint?: Readonly<Record<string, string>>, gain?: Readonly<Record<string, number>>): Promise<void>
+  piece(id: SetId, into: THREE.Mesh, paint?: Readonly<Record<string, string>>, gain?: Readonly<Record<string, number>>): Promise<boolean>
   part(g: THREE.BufferGeometry, c: string): THREE.BufferGeometry; built(...parts: THREE.BufferGeometry[]): THREE.BufferGeometry
   glows(n: number, parent: THREE.Object3D, name: string, map?: THREE.Texture): THREE.InstancedMesh; pools(n: number, parent: THREE.Object3D, name: string, map?: THREE.Texture, add?: boolean): THREE.InstancedMesh
   drumOf(parent: THREE.Object3D): {skin: THREE.Mesh; stick: THREE.Mesh}; beat(g: THREE.Object3D, d: {skin: THREE.Mesh; stick: THREE.Mesh}, who: string, side: 'l' | 'r', grip: Grip): void
   gBox: THREE.BufferGeometry; gPlane: THREE.BufferGeometry; gFlat: THREE.BufferGeometry; TOWN: Readonly<Record<string, string>>
+  /** people on their way (the walkers of the period) */
+  crowd(parent: THREE.Object3D, n: number, what: {step?: boolean; up?: boolean; ride?: boolean}): Crowd; dress(c: Crowd): Promise<void>; pick(seed: number): string
 }
+export type Crowd = {step: THREE.InstancedMesh[]; go: THREE.InstancedBufferAttribute[]; up: THREE.InstancedMesh[]; ride: THREE.InstancedMesh[]}
 export type Ultras = {
   bench: Bench
   groups: Record<UltraKind, THREE.Group>
@@ -78,7 +81,6 @@ export function createUltras(o: {
 
   /* ─── what more than one of them shows ─── */
   const light = {value: new THREE.Vector3(1.15, 1.15, 1.15)}, scarf = {value: new THREE.Color(o.cB)}
-  type Crowd = {step: THREE.InstancedMesh[]; go: THREE.InstancedBufferAttribute[]; up: THREE.InstancedMesh[]; ride: THREE.InstancedMesh[]}
   const crowd = (parent: THREE.Object3D, n: number, what: {step?: boolean; up?: boolean; ride?: boolean}): Crowd => {
     const four = (name: string, on?: boolean) => (on ? [0, 1, 2, 3].map(w => inst(gBox, o.paint, n, `${name}-${w}`, parent, true)) : [])
     return {step: four('walk', what.step), go: [], up: four('up', what.up), ride: four('ride', what.ride)}
@@ -94,7 +96,9 @@ export function createUltras(o: {
     for (const x of b ? peopleOf(b) : []) { const im = x.pose === 'up' ? c.up[x.who] : undefined; if (!im) { x.geo.dispose(); continue } im.geometry = keep(x.geo); im.material = wear(x.who, x.map, false); im.userData.in = true }
   }
   /** a painted piece of a set into the mesh that waits for it */
-  const piece = (id: SetId, into: THREE.Mesh, paint: Readonly<Record<string, string>> = TOWN, gain: Readonly<Record<string, number>> = GLOW) => loadSet(id).then(g => { const x = g && painted(g, {club: o.cA, cloth: o.cA, skin: '#ece7da', label: o.chalk, ...paint}, gain); if (x) { into.geometry = keep(x); into.userData.in = true } })
+  /** a piece of the set, painted; until it is here nothing stands in for it, and one that did not come (no signal) is asked for again next time */
+  const nothing = keep(new THREE.BufferGeometry()); nothing.setAttribute('position', new THREE.BufferAttribute(new Float32Array(0), 3))
+  const piece = (id: SetId, into: THREE.Mesh, paint: Readonly<Record<string, string>> = TOWN, gain: Readonly<Record<string, number>> = GLOW): Promise<boolean> => { if (into.userData.in) return Promise.resolve(true); into.geometry = nothing; return loadSet(id).then(g => { const x = g && painted(g, {club: o.cA, cloth: o.cA, skin: '#ece7da', label: o.chalk, ...paint}, gain); if (x) { into.geometry = keep(x); into.userData.in = true } return !!x }) }
   const part = (g: THREE.BufferGeometry, c: string) => { const x = g.index ? g.toNonIndexed() : g, k = new THREE.Color(c), n = x.attributes.position!.count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) a.set([k.r, k.g, k.b], i * 3); x.setAttribute('color', new THREE.BufferAttribute(a, 3)); return x }
   const built = (...parts: THREE.BufferGeometry[]) => { const g = keep(mergeGeometries(parts)!); parts.forEach(x => x.dispose()); return g }
   /** a glow that always faces the lens of these acts (they all look up the way) */
@@ -256,7 +260,7 @@ export function createUltras(o: {
     march: () => [piece('street', way), piece('signal', sig), piece('flag', banners, {cloth: '#ffffff', wood: '#4a3a2c'}), piece('gate', end, {...TOWN, track: '#8a867f'}, GLOW), piece('flare', torchM, {cloth: o.strong, club: o.strong, dark: TOWN.dark}, {cloth: 1.5}), tabor(drumM), dress(folk)],
     wake: () => [piece('hotel', front, {...TOWN, plaster: '#a7a29a', track: '#7a7b80'}, {lamp: 3.4, glow: 1.3}), tabor(drumW), model('vehicles/vw-bus', van, o.chalk)],
   }
-  const need = (k: UltraKind) => { if (typeof window !== 'undefined' && !asked.has(k)) asked.set(k, Promise.all(LOAD[k]()).catch(() => undefined)) }
+  const need = (k: UltraKind) => { if (typeof window !== 'undefined' && !asked.has(k)) asked.set(k, Promise.all(LOAD[k]()).then(all => { if (all.includes(false)) asked.delete(k) }, () => { asked.delete(k) })) }
 
   /** the stick out of a fist, toward the drum's skin */
   function beat(g: THREE.Object3D, d: ReturnType<typeof drumOf>, who: string, side: 'l' | 'r', grip: Grip) {
@@ -266,7 +270,7 @@ export function createUltras(o: {
     axisB.copy(d.skin.position).setY(d.skin.position.y + 0.02).sub(palmA).normalize(); d.stick.quaternion.setFromUnitVectors(UP, axisB); d.stick.position.copy(palmA).addScaledVector(axisB, 0.1)
   }
   return {
-    bench: {group, mk, inst, more, clear, sent, piece, part, built, glows, pools, drumOf, beat, gBox, gPlane, gFlat, TOWN},
+    bench: {group, mk, inst, more, clear, sent, piece, part, built, glows, pools, drumOf, beat, gBox, gPlane, gFlat, TOWN, crowd, dress, pick},
     groups, need, come: k => { need(k); return asked.get(k) ?? Promise.resolve() },
     draw(f) { const s = f.scene; if (s.k === 'sneak') sneak(s, f); else if (s.k === 'convoy') convoy(s, f); else if (s.k === 'march') march(s, f); else if (s.k === 'wake') wake(s, f) },
     hold(f, grip) {

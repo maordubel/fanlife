@@ -22,8 +22,6 @@ import {alpha, lin, texture} from '@/lib/life/hood/acts/scenes/paint'
 import {LOOK} from '@/lib/life/hood/acts/scenes/look'
 import type {Dial} from '@/lib/life/hood/acts/cards'
 import {sfx} from '@/lib/life/hood/sfx'
-import {useCrew} from './acts/Crew'
-import {fitPlan} from './acts/crewGame'
 import type {Mosaic} from '@/lib/life/hood/acts/paths'
 import {ActShell, useActFlow, type ShellOutcome} from './acts/ActShell'
 import {actSound, actStamp} from '@/lib/life/hood/acts/cue'
@@ -38,13 +36,11 @@ type W = (k: string, extra?: Record<string, string>) => string
 export const ACT_AGAIN = 2
 
 export function ActCard({w, act, seed, mode, v, level = 0, reduced = false, stage, onDone}: {w: W; act: ActId; seed: number; mode?: 'pass' | 'shoot'; /** a card act's variant (`acts/card-ids.ts`) */ v?: string; /** 0..2: the light curve across this life's repeats (`actLevel`) */ level?: number; /** the game's Reduced motion setting (the system's is read as well) */ reduced?: boolean; /** where it is played (`acts/stage.ts → actStage`): the room behind it, in this club's own pictures */ stage?: ActStage; onDone: (r: ActResult) => void}) {
-  const crew=useCrew()
   const grip=useRef<Grip>({})
   const cv = useRef<HTMLCanvasElement>(null), box = useRef<HTMLDivElement>(null)
   const scene = sceneOf(act), px = tallBoards.has(act)?{w:720,h:972}:scene ? SCENE_PX : extraDef(act)?.px ?? {w: 640, h: 760}
   const fresh = (sd:number) => {
     const s = newAct(act, {seed:sd,mode,v,level})
-    if(crew?.custom && act==='tifo-mosaic' && 'plan' in s) fitPlan(s as Mosaic,crew.mask)
     // Spread the change across the counter, keeping each coin independently reachable.
     if(s.act==='coin-count' && 'coins' in s) {
       const cols=Math.ceil(s.coins.length/2)
@@ -217,7 +213,7 @@ export function ActCard({w, act, seed, mode, v, level = 0, reduced = false, stag
   )
   return (
     <div ref={box} className={css.lgAct} data-tier={tier ?? undefined}>
-      <ActShell beforeStart={()=>{if(crew?.custom && act==='tifo-mosaic' && 'plan' in st.current) fitPlan(st.current as Mosaic,crew.mask)}} w={w} act={act} stage={stage} flow={flow} cue={liveCue(act,s,!!grip.current.selected,w)} onCommand={n=>{if(live())feel(command(s,n),'touch')}} hud={hudOf(s)} streak={juice.current.streak} outcome={outcome} canRetry={canAgain} reduced={reduced}
+      <ActShell w={w} act={act} stage={stage} flow={flow} cue={liveCue(act,s,!!grip.current.selected,w)} onCommand={n=>{if(live())feel(command(s,n),'touch')}} hud={hudOf(s)} streak={juice.current.streak} outcome={outcome} canRetry={canAgain} reduced={reduced}
         aspect={px.w / px.h} playfield={playfield} tapLabel={w(`story.act.${act}.tap`)} hint={barkKey ? w(barkKey) : hint ? w(words.hint) : null}
         controls={controlsOf(act).map(c => ({id: c.id, label: w(c.label), hold: c.hold, value: controlValue(st.current, c.id)}))}
         onControl={(id, on) => { if (!live()) return; feel(actControl(st.current, id, on), 'touch', null) }}

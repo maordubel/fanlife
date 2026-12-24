@@ -12,7 +12,6 @@ import {countBeat, introGoalKey, starsOf, type ShellHud} from '@/lib/life/hood/a
 import type {ActId} from '@/lib/life/hood/story/script/types'
 import type {ActStage} from '@/lib/life/hood/acts/stage'
 import {ArrowIcon, CloseIcon, HandIcon, Moment, PinIcon, PlayIcon, RetryIcon, StarIcon, type ShellOutcome, type useActFlow} from './ActShell'
-import {CrewButton, CrewReveal} from './Crew'
 import css from './GlassShell.module.css'
 
 type W = (k: string, extra?: Record<string, string>) => string
@@ -46,7 +45,6 @@ export function GlassShell({w, act, stage, flow, hud, cue, teach, onCommand, ban
     <section className={css.shell} data-read={phase === 'intro' || phase === 'result' ? '' : undefined} data-life="hood-act" data-glass="true" data-paused={flow.paused} data-act={act} data-phase={phase} data-done={phase === 'result'} data-tier={outcome?.tier} data-reduced={reduced} data-buttons={buttons} aria-label={title}>
       <div className={css.field} data-life="act-field">
         {playfield}
-        {phase === 'result' && outcome?.tier === 'clean' && <CrewReveal act={act} still={reduced} />}
       </div>
       {(phase === 'intro' || phase === 'result') && <div className={css.veil} aria-hidden="true" />}
       {beat && <div className={css.count} aria-live="assertive" key={beat} data-beat={beat}><span>{beat === 'go' ? w('story.act.shell.go') : beat}</span></div>}
@@ -80,7 +78,7 @@ export function GlassShell({w, act, stage, flow, hud, cue, teach, onCommand, ban
           <h1 className={css.title}>{title}</h1>
           <p className={css.goal}>{w(introGoalKey(act))}</p>
           <button type="button" className={css.go + ' min-h-tap'} data-life="act-play" onClick={flow.start} autoFocus><PlayIcon /><span>{w('story.act.shell.play')}</span></button>
-          <div className={css.aside}><CrewButton quiet still={reduced} where={stage ? w(stage.label) : title} /><button type="button" className={css.quiet + ' min-h-tap'} data-life="act-done" onClick={onLeave}>{w('story.act.leave')}</button></div>
+          <div className={css.aside}><button type="button" className={css.quiet + ' min-h-tap'} data-life="act-done" onClick={onLeave}>{w('story.act.leave')}</button></div>
         </div>
       )}
       {phase === 'result' && outcome && (

@@ -37,6 +37,10 @@ Nobody outside the studio has played these yet. The numbers above are other peop
 | Six hundred cards (`mosaic.ts`) | a hand swept over the end turns its cards; a ring is a card held the wrong way; hold a corner in the wind | from the pitch, the whole end | the picture | 3D | one hand moves six hundred, and what they make is his drawing |
 | The hand press (`press.ts`) | push the sheet in straight, circles round the wheel, pull the jam, one press of the knife | across the press from him; from above to square and cut | the pile | 3D | she says how fast is right; the paper falls on the end next day |
 | Leading the end (`capo.ts`) | across the glass he turns to a side, hold is the call, let go on the drum | behind him, his back to the pitch | three blocks and their arms | 3D | he hears the goal and never sees it |
+| The stall and the till (`stall.ts`) | push the right thing across the board, then the change, coin after coin; pull the cloth down when the man in the coat comes | behind him, over the board, the faces in front | the ring over each face, and the tin | 3D | four people want four things and one of them wants "the usual" |
+| Got, got, need (`swap.ts`) | flick up through the doubles and watch the face, pull the one that made it twitch; then a soft flick at the wall | across from his eyes; then low along the ground to the wall | the face; the distance to the wall | 3D | they say "got" when they need, and the face tells |
+| Back in play (`ballback.ts`) | pull back like a sling, the way is drawn in the air, let go | behind the smallest one in the ground | the raised hand, and the ring closing over it | 3D | one of ours is free for two seconds, and the goal comes from the other ball |
+| The one in the corner (`shelter.ts`) | drag up slowly; lift the finger when he stiffens; hold still; brush with the fur | low, at the dog's height | the dog's own body | 3D | here doing less is doing it right, and years later he knows the step |
 | The wall (`SprayWall`) | hold and move to paint | square to the wall | the paint | **2D on a 3D wall**: a drawing needs a flat sheet and a line without lag | it is his own drawing, and it stays |
 | Royal Rumble at the café (`RumbleGame`) | pick a man, pick a card | over the table | the slate on the wall | **2D**: names, years and numbers must be read, and it is the game he knows from FAN LIFE | knowledge against a friend |
 | Hand games (coins, stickers, the drawer, the radio) | drag, turn, open | his own hands | the thing in the hand | **2D** until wave 4 | small, quick, close |
@@ -77,6 +81,15 @@ Rule `life-the-story-calls`. The script brings him to the moment, somebody in it
 They are one chain (`story/display.ts`): somebody asks, he draws, he paints it with them or lets them, it goes up, the pictures are his. What the roller missed and who walked on it stay on the cloth when it is up.
 
 What each leaves: the pieces that got through, a street he drummed and a road he led put flags on his end (`broughtTo`, `story/ultras.ts`), people speak of them years later (`remember.ts`), and a no costs him with the one who asked.
+
+## Wave 4: the same, for hands and people
+
+| Game | What was looked up | What was taken | What was left out |
+|---|---|---|---|
+| Stall | Diner Dash and the time-management games after it (en.wikipedia.org/wiki/Diner_Dash); Papa's games (playgama.com); Good Coffee, Great Coffee (pocketgamer.com) | patience you can see on the person, two orders in the air, a regular who says "the usual" | upgrades, stars, a shop that grows by itself |
+| Swap | playground games through the years (tts-group.co.uk); people remembering flicking cards to a wall (boards.straightdope.com, anecdotal); a study of bluffing games (crabfragmentlabs.com) and of Coup (escholarship.org) | a lie that is readable, and a bet that ends by hand | odds on the glass, rare cards for money |
+| Ball | the fifteen-year-old ball boy whose quick throw led to a goal in 2019 (skysports.com, fourfourtwo.com, itv.com) | the goal belongs to whoever saw the free man; he does not see it himself | a named night, a named club |
+| Shelter | fear and trust in shelter dogs (bestfriends.org, aspca.org, vmc.vet.osu.edu, sites.tufts.edu) | sideways, low, no eyes, let him come, short strokes with the fur | a meter that fills by tapping, food as a button |
 
 ## The film in the head
 

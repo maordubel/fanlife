@@ -502,7 +502,7 @@ const EN = {
   'story.m.gang-after-loss.a.the-joke': 'Let him do the joke', 'story.m.gang-after-loss.a.chips-for-all': 'Chips for everybody', 'story.m.gang-after-loss.aftermath': 'Nobody goes home alone after a loss.',
   'story.s.gang-after-loss.joke': '“What’s worse than that? Being them.”', 'story.s.gang-after-loss.after': '“See? Still a gang.”',
   'story.mem.gang.gate': 'The one who’s always first is already at the front, saving your place.', 'story.mem.gang.results': 'The one with the notebook writes tonight down before the whistle.', 'story.mem.gang.joker': 'The joker has the whole end singing before it starts.',
-  // what the crew's games left with him (crew-offers.ts), said by the people years later
+  // what the crew's games left with him (ultras.ts), said by the people years later
   'story.mem.crew.run': 'He still tells it to anyone who listens: the bus was right there, and you went back for him.',
   'story.mem.crew.rumble': 'Your score is still chalked up at the café. Nobody dared wipe it.',
   'story.mem.crew.wall': 'The wall at the corner has been painted over twice. They kept your letters.',

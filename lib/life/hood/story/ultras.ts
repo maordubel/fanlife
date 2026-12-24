@@ -20,13 +20,22 @@ import {FIRE_AGE, MARCH_WALK} from '../acts3d/march'
 import {DERBY_EVE} from '../acts3d/wake'
 import {MOSAIC_RAISE} from '../acts3d/mosaic'
 import {PRESS_NIGHT} from '../acts3d/press'
+import {STALL_SHIFT} from '../acts3d/stall'
+import {SWAP_WALL} from '../acts3d/swap'
+import {BALL_BACK} from '../acts3d/ballback'
+import {SHELTER_SHIFT} from '../acts3d/shelter'
 import {STANDING, TIRED_OF_ASKING, asksHim, noFlag} from './call'
 
 type S = Pick<StoryState, 'flags' | 'age'>
 const num = (v: unknown): number => Number(v ?? 0) || 0
-export const ULTRA_JOBS = ['dad', 'gear', 'friend', 'march', 'pyro', 'convoy', 'market', 'eve', 'press', 'display'] as const
+export const ULTRA_JOBS = ['dad', 'gear', 'friend', 'march', 'pyro', 'convoy', 'market', 'eve', 'press', 'display', 'swap', 'bar', 'cup', 'till', 'ball', 'gate', 'shelter', 'max'] as const
 export type UltraJob = (typeof ULTRA_JOBS)[number]
-type Job = {act: ActId; v?: string; ages: readonly [number, number]; who: PersonId; /** burned only where and when terraces burned them */ fire?: true; ways: readonly string[]}
+type Job = {act: ActId; v?: string; ages: readonly [number, number]; who: PersonId; /** burned only where and when terraces burned them */ fire?: true; /** asked only of whoever has this behind him */ after?: string; ways: readonly string[]}
+
+/** what is not the end's business: his standing up there does not come from a dog or a sticker */
+export const QUIET: readonly UltraJob[] = ['dad', 'swap', 'bar', 'till', 'gate', 'shelter', 'max']
+/** a third of what went through the tin is his, and never more than a good evening's */
+export const PAY_MOST = 24
 
 /** `ways`: a mission ('id') or one way of it ('id/way'); its giver is the one who asks */
 export const ULTRAS: Readonly<Record<UltraJob, Job>> = {
@@ -43,6 +52,18 @@ export const ULTRAS: Readonly<Record<UltraJob, Job>> = {
   press: {act: PRESS_NIGHT, ages: [14, 60], who: 'mate', ways: ['display-wrong-end', 'street-five-marks', 'print-line']},
   // and the day itself: his own drawing, a card in every hand (acts3d/mosaic.ts)
   display: {act: MOSAIC_RAISE, ages: [14, 60], who: 'mate', ways: ['display-second-half', 'hta-two-gates', 'pao-first-look', 'md14-three-rows', 'm19-ghost-hall']},
+  // hands and people (wave 4): the pack in the yard, and the same two at a table's edge years later (acts3d/swap.ts)
+  swap: {act: SWAP_WALL, v: 'yard', ages: [6, 14], who: 'mate', ways: ['missing-square/swap', 'missing-square/play-for-it', 'monday-colours/badges', 'm04-last-square/flick', 'm04-last-square/audit', 'kit-albums']},
+  bar: {act: SWAP_WALL, v: 'cafe', ages: [18, 60], who: 'mate', ways: ['f14-evening', 'm13-one-chair', 'f20-picture', 'fen-side-a']},
+  // the stall outside the ground pays the road, and Rafi's till is a trust (acts3d/stall.ts)
+  cup: {act: STALL_SHIFT, v: 'cup', ages: [13, 60], who: 'mate', ways: ['first-away/pack-the-bag', 'hta-cup-stall/hand-it-over', 'hta-cup-stall/close-it', 'the-bucket/the-bucket', 'the-bucket/the-meeting', 'travel-last-rider/the-fund']},
+  till: {act: STALL_SHIFT, v: 'kiosk', ages: [12, 60], who: 'kiosk', ways: ['kiosk-shift', 'badge-after-shift']},
+  // the smallest one in the ground, and the ball that came over the wall (acts3d/ballback.ts)
+  ball: {act: BALL_BACK, v: 'pitch', ages: [8, 16], who: 'mate', ways: ['md03-warmup/runner', 'md06-run/track', 'md04-response/listen']},
+  gate: {act: BALL_BACK, v: 'gate', ages: [7, 14], who: 'mate', ways: ['lost-ball', 'five-a-side/bring-the-yard']},
+  // a Monday at the shelter, and the old dog who knows the step (acts3d/shelter.ts)
+  shelter: {act: SHELTER_SHIFT, v: 'first', ages: [8, 60], who: 'neighbour', ways: ['no-ticket-monday', 'first-away-monday', 'the-new-gate-monday']},
+  max: {act: SHELTER_SHIFT, v: 'max', ages: [30, 60], who: 'neighbour', after: 'crew:day:care', ways: ['school-run', 'pitch-with-them', 'their-saturday', 'm19-ghost-hall/walk']},
   eve: {act: DERBY_EVE, ages: [18, 60], who: 'mate', ways: ['m10-rival-bus', 'their-banner/the-decoy', 'intl-scarf']},
 }
 /** never before these years, whoever opens it */
@@ -54,7 +75,7 @@ export type UltraOf = {id: string; way: string; giver: string; state: S; /** thi
 export function ultraAsk(o: UltraOf): UltraJob | null {
   const {age, flags} = o.state
   if (flags[askedFlag(o.id)] || !asksHim(o.state, o.giver)) return null
-  return ULTRA_JOBS.find(j => { const u = ULTRAS[j]; return u.who === o.giver && age >= u.ages[0] && age <= u.ages[1] && (!u.fire || o.flares) && u.ways.some(w => w === o.id || w === `${o.id}/${o.way}`) }) ?? null
+  return ULTRA_JOBS.find(j => { const u = ULTRAS[j]; return u.who === o.giver && age >= u.ages[0] && age <= u.ages[1] && (!u.fire || o.flares) && (!u.after || !!flags[u.after]) && !(j === 'shelter' && flags['crew:day:care']) && !(j === 'max' && flags['shelter:max']) && u.ways.some(w => w === o.id || w === `${o.id}/${o.way}`) }) ?? null
 }
 /** how it is played: the walk up is lit by a grown man, where they are lit */
 export const ultraV = (j: UltraJob, age: number, flares: boolean): string | undefined => (j === 'march' && age >= FIRE_AGE && flares ? 'fire' : ULTRAS[j].v)
@@ -68,17 +89,19 @@ export function withUltra(script: TalkScript, j: UltraJob): TalkScript {
     ultra: {id: 'ultra', who, line: `${k}.ask`, choices: [{key: `${k}.yes`, to: null, effect: ultraYes(j)}, {key: `${k}.no`, to: 'ultra-left', effect: ultraNo(j)}]},
     'ultra-left': {id: 'ultra-left', who, line: `${k}.left`, speaker: 'n', next: script.start}}}
 }
+/** the same question where he walked up himself (the wall in the yard, the volunteers' bench): asked, and answered, all the same */
+export const ultraTalk = (j: UltraJob): TalkScript => { const t = withUltra({who: ULTRAS[j].who as TalkScript['who'], start: 'end', nodes: {}}, j); t.nodes['ultra-left']!.next = null; return t }
 /** the answer itself, whatever comes of it */
 export function ultraEffects(o: {job: UltraJob; mission: string; yes: boolean; state: S}): Effect[] {
   const who = ULTRAS[o.job].who, said: Effect = {flag: askedFlag(o.mission), v: o.yes ? 'yes' : 'no'}
   if (o.yes) return [said, {flag: noFlag(who), v: 0}]
   // his father only holds out a hand: a boy who is shy today loses nothing with him
-  return o.job === 'dad' ? [said] : [said, {bond: who, n: -1}, {flag: noFlag(who), v: Math.min(TIRED_OF_ASKING, num(o.state.flags[noFlag(who)]) + 1)}]
+  return o.job === 'dad' || who === 'neighbour' ? [said] : [said, {bond: who, n: -1}, {flag: noFlag(who), v: Math.min(TIRED_OF_ASKING, num(o.state.flags[noFlag(who)]) + 1)}]
 }
 /** what it leaves: who trusts him more, his standing on the end, and the line that says how it went */
-export function ultraDone(o: {job: UltraJob; tier: string; state: S}): {fx: Effect[]; key: string} {
-  const ok = o.tier !== 'missed', who = ULTRAS[o.job].who
-  return {key: `hood.ultra.${o.job}.${ok ? 'good' : 'poor'}`, fx: ok ? [{bond: who, n: 1}, ...(o.job === 'dad' ? [] : [{flag: STANDING, v: num(o.state.flags[STANDING]) + 1}])] : []}
+export function ultraDone(o: {job: UltraJob; tier: string; state: S; /** what the act itself says it paid */ pay?: number}): {fx: Effect[]; key: string} {
+  const ok = o.tier !== 'missed', who = ULTRAS[o.job].who, pay = Math.min(PAY_MOST, Math.max(0, Math.floor(num(o.pay) / 3))), quiet = QUIET.includes(o.job)
+  return {key: `hood.ultra.${o.job}.${ok ? 'good' : 'poor'}`, fx: [...(pay ? [{money: pay}] : []), ...(ok ? [{bond: who, n: 1}, ...(quiet ? [] : [{flag: STANDING, v: num(o.state.flags[STANDING]) + 1}])] : [])]}
 }
 /** what stands on his end because of his own hands: the pieces he got through, and a flag for a street and for a road he led (0..5) */
 export const broughtTo = (flags: S['flags']): number => Math.min(3, num(flags['ultras:gear'])) + (num(flags['ultras:march']) >= 13 ? 1 : 0) + (num(flags['ultras:convoy']) >= 5 ? 1 : 0)

@@ -46,11 +46,14 @@ export function adopt(flags: Flags, kind: PetKind, age: number, week: number): F
   if (!canAdopt(flags, kind, age)) return flags
   return {...flags, [adoptFlag(kind, adoptedCount(flags, kind))]: week}
 }
+/** the old one from the shelter who knew his step (acts3d/shelter.ts): which of his dogs he is, from one */
+export const MAX_SLOT = 'shelter:max:slot'
+export const bringMax = (flags: Flags, age: number, week: number): Flags => { const n = adoptedCount(flags, 'dog'), f = adopt(flags, 'dog', age, week); return f === flags ? flags : {...f, [MAX_SLOT]: n + 1} }
 /** the animals he has adopted, in order */
 export function adoptedPets(flags: Flags): Pet[] {
   const out: Pet[] = []
   for (const kind of ['dog', 'cat'] as const) for (let n = 0; n < adoptedCount(flags, kind); n++)
-    out.push({id: `${kind}-${n}`, kind, name: `hood.pet.${kind}.${n}.name`, coat: (kind === 'dog' ? DOG_COATS : CAT_COATS)[n]!, ears: 'natural', size: kind === 'dog' ? 0.92 : 1, family: false})
+    out.push({id: `${kind}-${n}`, kind, name: kind === 'dog' && flags[MAX_SLOT] === n + 1 ? 'hood.pet.max.name' : `hood.pet.${kind}.${n}.name`, coat: (kind === 'dog' ? DOG_COATS : CAT_COATS)[n]!, ears: 'natural', size: kind === 'dog' ? 0.92 : 1, family: false})
   return out
 }
 

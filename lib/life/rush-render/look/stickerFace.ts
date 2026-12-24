@@ -64,10 +64,10 @@ function paintDrawn(g: CanvasRenderingContext2D, c: CardThing, w: StickerWing, k
   g.textAlign = 'center'; g.textBaseline = 'alphabetic'
   if (first) { g.fillStyle = MUTED; g.font = `600 ${5 * cq}px 'Oswald','Karantina',Impact,sans-serif`; g.fillText(first.toUpperCase(), P.x + P.w / 2, P.y + 8.5 * cq, P.w - 6 * cq) }
   g.fillStyle = INK; const big = Math.min(15 * cq, (112 * cq) / Math.max(6, last.length))
-  g.font = `400 ${big}px 'Weekly Head','Heebo',Impact,sans-serif`; g.fillText(last, P.x + P.w / 2, P.y + P.h - 3 * cq, P.w - 8 * cq)
+  g.font = `400 ${big}px 'Life Latin Head','Weekly Greek Caps','Life Hebrew Head',Impact,sans-serif`; g.fillText(last, P.x + P.w / 2, P.y + P.h - 3 * cq, P.w - 8 * cq)
   // the foot: the code on ink, the wing and the era
   const F = L.foot
-  if (c.code) { g.font = `400 ${6.2 * cq}px 'Weekly Head',Impact,sans-serif`; const tw = g.measureText(c.code).width + 5 * cq; g.fillStyle = INK; g.fillRect(F.x, F.y + 0.5 * cq, tw, F.h - cq); g.fillStyle = PAPER; g.textAlign = 'left'; g.fillText(c.code, F.x + 2.5 * cq, F.y + F.h - 2.2 * cq) }
+  if (c.code) { g.font = `400 ${6.2 * cq}px 'Life Latin Head','Weekly Greek Caps','Life Hebrew Head',Impact,sans-serif`; const tw = g.measureText(c.code).width + 5 * cq; g.fillStyle = INK; g.fillRect(F.x, F.y + 0.5 * cq, tw, F.h - cq); g.fillStyle = PAPER; g.textAlign = 'left'; g.fillText(c.code, F.x + 2.5 * cq, F.y + F.h - 2.2 * cq) }
   g.fillStyle = w.on; g.textAlign = 'right'; g.font = `700 ${4.4 * cq}px 'Oswald',Impact,sans-serif`
   g.fillText(`${w.name}${c.era ? ` · ${c.era}` : ''}`.toUpperCase(), F.x + F.w, F.y + F.h - 2.4 * cq, F.w * 0.62)
 }
