@@ -1154,7 +1154,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
     if (hd?.shops) for (const id of ['club', 'fanlife'] as const) { const sp = hd.shops[id]; doors.push({id: 'shop-' + id, x: sp.door.x, z: sp.door.z, w: sp.door.w, kind: 'glass', out: {x: 0, z: -sp.dir}, y: sp.y}) }
     for (const [id, vp] of Object.entries(hd?.venues ?? {})) if (vp && !vp.rooms[0]?.open) doors.push({id: 'venue-' + id, x: vp.door.x, z: vp.door.z, w: vp.door.w, kind: 'painted', out: {x: 0, z: -vp.dir}, y: vp.y})
     if (hd?.hall) doors.push({id: 'hall', x: hd.hall.door.x, z: hd.hall.frontZ, w: hd.hall.door.w, kind: 'steel', out: {x: 0, z: 1}, y: 0.16})
-    thresholds = dressThresholds({scene, doors, lite, keep, std}) } catch (e) { builtFail('thresholds', e) }
+    thresholds = dressThresholds({scene, doors, lite, keep, std, banned: h => bannedColour(h, skin)}) } catch (e) { builtFail('thresholds', e) }
   // THE WORKER's places in 3D (look/places.ts): the ground's street front, Tel Aviv's bus canopy, the club hall
   let placesDress: Places | null = null, seatWait = 0
   if (level.hood) { try { placesDress = dressPlaces({scene, level, skin, look: placesLook(spec.skin, level.hood.year), lite, night, keep, banned: h => bannedColour(h, skin), rnd: seeded(spec.seed ^ 7368787), floor: m => ground('boards', m)}) } catch (e) { builtFail('places', e); placesDress = null } }
