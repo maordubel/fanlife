@@ -94,20 +94,22 @@ export function createUltras(o: {
   const sent = (...all: THREE.InstancedMesh[]) => { for (const im of all) { im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; if (im.userData.mark) (im.userData.mark as THREE.InstancedBufferAttribute).needsUpdate = true } }
 
   /* ─── what more than one of them shows ─── */
-  const light = {value: new THREE.Vector3(1.15, 1.15, 1.15)}, scarf = {value: new THREE.Color(o.cB)}
+  const light = {value: new THREE.Vector3(0.94, 0.94, 0.94)}, scarf = {value: new THREE.Color(o.cB)}
   const crowd = (parent: THREE.Object3D, n: number, what: {step?: boolean; up?: boolean; ride?: boolean}): Crowd => {
     const four = (name: string, on?: boolean) => (on ? [0, 1, 2, 3].map(w => { const im = inst(gBox, paint, n, `${name}-${w}`, parent, true); im.castShadow = false; return im }) : [])
     return {step: four('walk', what.step), go: [], up: four('up', what.up), ride: four('ride', what.ride)}
   }
   const pick = (seed: number) => { const x = wob(seed * 31 + 7); return x < 0.5 ? o.cA : x < 0.62 ? o.cB : SHIRTS[Math.floor(wob(seed * 17 + 3) * SHIRTS.length)]! }
   async function dress(c: Crowd): Promise<void> {
-    const era = crowdOf(o.year()), way = era.replace('crowd', 'walk') as SetId, [a, b] = await Promise.all([loadSet(way), c.up.length ? loadSet(era) : null]), mats = new Map<string, THREE.Material>()
-    const wear = (who: number, map: THREE.Texture | null, walks: boolean) => { const k = who + (walks ? 'w' : ''); let m = mats.get(k); if (!m) mats.set(k, m = crowdMaterial(keep, map, light, scarf, walks)); return m }
-    for (const x of a ? peopleOf(a) : []) {
-      const im = (x.pose === 'ride' ? c.ride : c.step)[x.who]; if (!im) { x.geo.dispose(); continue }
-      if (x.pose !== 'ride') { const go = new THREE.InstancedBufferAttribute(new Float32Array(im.instanceMatrix.count), 1); go.setUsage(THREE.DynamicDrawUsage); x.geo.setAttribute('aGo', go); c.go[x.who] = go }
-      im.geometry = keep(x.geo); im.material = wear(x.who, x.map, x.pose !== 'ride'); im.userData.in = true }
-    for (const x of b ? peopleOf(b) : []) { const im = x.pose === 'up' ? c.up[x.who] : undefined; if (!im) { x.geo.dispose(); continue } im.geometry = keep(x.geo); im.material = wear(x.who, x.map, false); im.userData.in = true }
+    // these stand beside him: the near bodies (`near-*`), the far ones only where the near did not come; a rider is far away on his saddle
+    const era = crowdOf(o.year()), of = (k: string) => loadSet(era.replace('crowd', k) as SetId), near = c.step.length || c.up.length ? await of('near') : null
+    const [walk, far] = await Promise.all([c.ride.length || (c.step.length && !near) ? of('walk') : null, c.up.length && !near ? loadSet(era) : null]), mats = new Map<string, THREE.Material>()
+    const wear = (from: string, who: number, map: THREE.Texture | null, walks: boolean) => { const k = from + who + (walks ? 'w' : ''); let m = mats.get(k); if (!m) mats.set(k, m = crowdMaterial(keep, map, light, scarf, walks)); return m }
+    const put = (g: THREE.Group | null, from: string, poses: readonly string[]) => { for (const x of g ? peopleOf(g) : []) {
+      const walks = x.pose === 'w0', im = poses.includes(x.pose) ? (walks ? c.step : x.pose === 'up' ? c.up : c.ride)[x.who] : undefined; if (!im) { x.geo.dispose(); continue }
+      if (walks) { const go = new THREE.InstancedBufferAttribute(new Float32Array(im.instanceMatrix.count), 1); go.setUsage(THREE.DynamicDrawUsage); x.geo.setAttribute('aGo', go); c.go[x.who] = go }
+      im.geometry = keep(x.geo); im.material = wear(from, x.who, x.map, walks); im.userData.in = true } }
+    put(near, 'n', ['w0', 'up']); put(walk, 'f', near ? ['ride'] : ['ride', 'w0']); put(far, 'f', ['up'])
   }
   const LAID: ReadonlySet<SetId> = new Set<SetId>(['yard', 'corner'])
   /** a piece of the set, painted and finished; until it is here nothing stands in for it, and one that did not come (no signal) is asked for again next time */

@@ -110,7 +110,10 @@ try {
       await sleep(1500) }
     const act = await ev(() => { const f = window.__act3d?.frame(); const s = window.__hood.sim; return f ? {anchor: f.anchor, sim: {x: s.x, z: s.z}, open: window.__hood ? null : null} : null })
     const near = act && act.anchor ? Math.hypot(act.anchor.x - act.sim.x, act.anchor.z - act.sim.z) : null
-    check(club, 'a mini-game is framed where he stands', act && near !== null && near < 6, {act, near})
+    // a carry needs twenty-two open metres: it goes to the nearest street that has them (acts3d/index.ts → anchorInCity), so what is held
+    // is that it is his own block, and on ground he can walk; never the void hundreds of metres off (owner, 18.12.2026)
+    const ground = act && act.anchor ? await ev(a => window.__qa.nearestPath(a.x, a.z), act.anchor) : null
+    check(club, 'a mini-game is framed on his own block, on open ground', act && near !== null && near < 25 && ground !== null && ground < 0.5, {act, near, ground})
     await shot('6-act')
     await ev(() => { const b = [...document.querySelectorAll('button')].find(b => /leave|close|×/i.test(b.textContent || b.getAttribute('aria-label') || '')); b?.click() }); await sleep(2000); await settle()
 

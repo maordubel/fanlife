@@ -20,6 +20,7 @@
  */
 import {loadWorn} from '../../kit/worn/book'
 import {plainWorn, type WornKit} from '../../kit/worn/record'
+import {yellowBanned} from '../../brand/yellowBan'
 import {kitOfYear, type HoodThings} from './things'
 
 export type KitPattern = 'plain' | 'stripes' | 'pinstripes' | 'hoops' | 'band' | 'halves' | 'sash' | 'diagonal'
@@ -151,11 +152,18 @@ export function kitWearOf(k: {id?: string; year: number; season: string; src: st
     worn: worn ?? plainWorn({id: k.id ?? k.src, year: k.year, season: k.season, svg: k.src, main: look.main, trim: look.collar, sleeve: look.sleeve})}
 }
 
+/** the brown the owner's own VISA shirt was taken to (27.9.2026, `lib/life/shirts.ts` → visa86) */
+const GOLD_AS = '#89624b'
+/** the shirt as Hapoel's street draws it: a sponsor's gold band is brown there (rules yellow-hapoel-only, u21-life). The record itself keeps what the archive says. */
+export const noYellow = (k: WornKit): WornKit => JSON.parse(JSON.stringify(k), (_, v) => (typeof v === 'string' && HEX.test(v) && hueOf(v) >= 0 && isYellow(v) && washed(v) > 0.35 ? GOLD_AS : v)) as WornKit
+/** how strong a colour is (HSV): cream lies on a yellow hue and is paper */
+const washed = (hex: string): number => { const n = parseInt(hex.slice(1), 16), c = [n >> 16 & 255, n >> 8 & 255, n & 255], m = Math.max(...c); return m ? (m - Math.min(...c)) / m : 0 }
+
 /** the season's shirt for a year, or null when the club has no kit on file. Fetched once per url. */
 export function loadKitWear(things: HoodThings | null | undefined, year: number | null, fb: KitFallback, get: (url: string) => Promise<string> = url => fetch(url).then(r => { if (!r.ok) throw new Error('kit'); return r.text() })): Promise<KitWear | null> {
   const k = kitOfYear(things, year); if (!k) return Promise.resolve(null)
   let p = CACHE.get(k.src)
-  if (!p) { p = Promise.all([/\.svg(\?|$)/.test(k.src) ? get(k.src).catch(() => null) : null, k.book ? loadWorn(k.book) : null]).then(([s, w]) => kitWearOf(k, s, fb, w)).then(w => { NOW.set(k.src, w); return w }); CACHE.set(k.src, p) }
+  if (!p) { p = Promise.all([/\.svg(\?|$)/.test(k.src) ? get(k.src).catch(() => null) : null, k.book ? loadWorn(k.book).then(w => w && yellowBanned(k.book!.split('/')[0]!) ? noYellow(w) : w) : null]).then(([s, w]) => kitWearOf(k, s, fb, w)).then(w => { NOW.set(k.src, w); return w }); CACHE.set(k.src, p) }
   return p
 }
 /** the shirt if it is already read (a frame never waits) */

@@ -289,6 +289,17 @@ def window(b, x, y, z, w, h, out, shut=False, sill=True):
     if sill: bx(0, .16, y - w / 2 - .12, y + w / 2 + .12, z - .07, z, 'concrete')
 
 
+def behind(b, F, s, y0, y1, h, i, deep=5.0):
+    """the house behind its front (24.12.2026: end-on the street was a row of thin plates, the sky under each cornice): its two sides, its roof, the cornice's own underside, an aerial, and on some a water tank"""
+    a, c = F, F + s * deep; w = s > 0
+    for y, up in ((y0, False), (y1, True)): q = [(a, y, .5), (c, y, .5), (c, y, h), (a, y, h)]; b.quad(q if up != w else q[::-1], 'plaster')
+    q = [(a, y0, h + .02), (c, y0, h + .02), (c, y1, h + .02), (a, y1, h + .02)]; b.quad(q if w else q[::-1], 'concrete')
+    q = [(F + s * .1, y0, h), (F + s * .1, y1, h), (F - s * .3, y1, h), (F - s * .3, y0, h)]; b.quad(q if w else q[::-1], 'dark')
+    m = y0 + (y1 - y0) * (.3 + .4 * (i % 2)); x = F + s * .9; b.tube((x, m, h), (x, m, h + 1.5), .022, 'steel', 4)
+    for k in range(4): b.tube((x, m - .42 + .06 * k, h + 1.02 + k * .13), (x, m + .42 - .06 * k, h + 1.02 + k * .13), .012, 'steel', 3)
+    if i % 2 == 0: t = m + 1.0; b.tube((F + s * 1.3, t, h + .25), (F + s * 1.3, t, h + 1.15), .42, 'paper', 12, caps=True); [b.tube((F + s * 1.3 + e * .3, t, h), (F + s * 1.3 + e * .3, t, h + .3), .03, 'steel', 4) for e in (-1, 1)]
+
+
 def alley():
     fresh(); b = Build('alley'); L, X = 12.0, 2.95; r = random.Random(7)
     # worn slabs, a gutter down the middle, a rounded foot to each wall
@@ -303,6 +314,7 @@ def alley():
             ord_ = lambda ya, yb, za, zb, k, mm, nu, nv: b.grid(*(((x - s * k, yb, za), (x - s * k, ya, za), (x - s * k, ya, zb), (x - s * k, yb, zb)) if s > 0 else ((x - s * k, ya, za), (x - s * k, yb, za), (x - s * k, yb, zb), (x - s * k, ya, zb))), nu, nv, mm)
             ord_(y0, y1, 0, .5, .05, 'concrete', n, 1); ord_(y0, y1, .5, h, 0, m, n, 6)
             b.box((min(x, x - s * .22), y0, h), (max(x, x - s * .22), y1, h + .14), 'concrete', 2)
+            behind(b, x, s, y0, y1, h, i)
             if m == 'plaster':  # where it came off
                 for _ in range(2):
                     py, pz = r.uniform(y0 + .5, y1 - 1.2), r.uniform(.7, 1.9); ord_(py, py + r.uniform(.4, .9), pz, pz + r.uniform(.2, .5), .006, 'brick', 1, 1)
@@ -454,6 +466,7 @@ def street():
                 for k in range(13): b.tube((F - s * .82, mid - 1.45 + k * .24, 5.24), (F - s * .82, mid - 1.45 + k * .24, 6.0), .013, 'steel', 4)
                 b.tube((F - s * .82, mid - 1.5, 6.0), (F - s * .82, mid + 1.5, 6.0), .024, 'steel', 5)
             e0, e1 = sorted((F + s * .1, F - s * .3)); b.box((e0, y0, h), (e1, y1, h + .16), 'concrete', 3)
+            behind(b, F, s, y0, y1, h, i)
     # one lamp, on the left
     b.tube((-R - .5, 4, .14), (-R - .5, 4, 4.6), .05, 'steel', 7); b.tube((-R - .5, 4, 4.6), (-R + .3, 4, 4.8), .035, 'steel', 6); b.tube((-R + .3, 4, 4.8), (-R + .3, 4, 4.66), .07, 'steel', 9, .17); b.tube((-R + .3, 4, 4.62), (-R + .3, 4, 4.67), .12, 'lamp', 9, caps=True)
     b.done(); export('street')

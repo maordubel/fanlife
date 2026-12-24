@@ -79,8 +79,10 @@ function ghostLine(s: KickS, lens: ArenaCam, aspect: number, k: number): {x: num
   return Array.from({length: n}, (_, i) => { const q = i / 23; return {x: a.x + (z.x - a.x) * q + 0.13 * Math.sin(Math.PI * q) * Math.sign(a.x - z.x), y: a.y + (z.y - a.y) * q} })
 }
 
-export function ActWorld({w, act, seed, mode, v, level = 0, reduced = false, stage, anchor, from, frameRef, onDone}: {
+export function ActWorld({w, act, seed, mode, v, tall, level = 0, reduced = false, stage, anchor, from, frameRef, onDone}: {
   w: W; act: ActId; seed: number; mode?: string; v?: string; level?: number; reduced?: boolean
+  /** how tall he is today, in metres: what he says stands over his own head at six and at sixty */
+  tall?: number
   /** where it is played (`acts/stage.ts`): the street itself is the set; the intro says where he is */
   stage?: ActStage
   /** where the act is played (`anchorFor`), and where he stood when it opened (he walks from there to his mark) */
@@ -214,10 +216,14 @@ export function ActWorld({w, act, seed, mode, v, level = 0, reduced = false, sta
   const kind = s.kind
   const shot=kind==='kick'?s as KickS:null
   const busPin = kind === 'run' && (s as RunS).way === 'bus' ? glassOf(lens, aspect, {u: RUN.busU, y: 3.8, v: (s as RunS).busV - 4}) : null
+  // the line of the hand stands at the top: nobody speaks on it, and nobody speaks over a face
+  const cueUp = playing && !s.done
   // what the friend in it says, over his own head (or from behind, when he is behind you)
   const lastCall = (s as unknown as {call?: ActCall | null}).call
   const bark = (playing || s.done) && !(lastCall && s.t - lastCall.at < 1.2) ? d.say?.(s) ?? null : null, mateAt = bark ? (bark.who === 'hero' ? frameRef.current?.hero.at : frameRef.current?.cast.find(c => c.who === bark.who)?.at) : null
-  const mouth = mateAt ? glassOf(lens, aspect, {u: mateAt.u, y: mateAt.y + (plugOf(kind)?.mouth?.(bark!.who) ?? (kind === 'ride' ? 1.42 : kind === 'up' && bark?.who === 'kid' ? 0.98 : 2)), v: mateAt.v}) : null, /* while he picks a place on himself, nothing is said over him: the line sits at his feet */ feet = kind === 'frisk' && ['pick', 'end'].includes((s as FriskS).phase), /* his thumb follows the voice: what is said there stands under it */ under = kind === 'roof' && (s as RoofS).phase === 'line', heard = !feet && !under && !!mouth?.front && mouth.x > 0.02 && mouth.x < 0.98 && mouth.y > 0.08 && mouth.y < 0.8
+  const mouth = mateAt ? glassOf(lens, aspect, {u: mateAt.u, y: mateAt.y + ((bark!.who === 'hero' && tall ? tall + 0.2 : undefined) ?? plugOf(kind)?.mouth?.(bark!.who) ?? (kind === 'ride' ? 1.42 : kind === 'up' && bark?.who === 'kid' ? 0.98 : 2)), v: mateAt.v}) : null, /* while he picks a place on himself, nothing is said over him: the line sits at his feet */ feet = kind === 'frisk' && ['pick', 'end'].includes((s as FriskS).phase), /* his thumb follows the voice: what is said there stands under it */ roofLine = kind === 'roof' && (s as RoofS).phase === 'line', heard = !feet && !roofLine && !!mouth?.front && mouth.x > 0.02 && mouth.x < 0.98 && mouth.y > (cueUp ? 0.2 : 0.12) && mouth.y < 0.8
+  // his head is at the top of the glass: the words go under the picture, never across it
+  const under = roofLine || (!heard && !feet && !!mouth?.front && mouth.x > 0.02 && mouth.x < 0.98 && mouth.y <= 0.2)
   const busLeft = kind === 'run' ? Math.max(0, (s as RunS).depart - s.t) : 0
   // the word stamped over the picture on a big moment, and how hard the road rushes past
   const last = (s as unknown as {call?: ActCall | null}).call ?? null, called = last && flow.phase === 'play' && !flow.paused && (s.done || s.t - last.at < 1.15) ? last : null

@@ -14,7 +14,7 @@ import {farBodyGeometry, farBodyMaterial} from '../human/farBody'
 import {dressed, GAIN, part, toned, TOWN, type Film} from './film'
 
 type Keep = <T extends {dispose(): void}>(x: T) => T
-export type SetId = 'terrace' | 'court' | 'gate' | 'flare' | 'drum' | 'flag' | 'crowd-80s' | 'crowd-00s' | 'crowd-20s' | 'walk-80s' | 'walk-00s' | 'walk-20s'
+export type SetId = 'terrace' | 'court' | 'gate' | 'flare' | 'drum' | 'flag' | 'crowd-80s' | 'crowd-00s' | 'crowd-20s' | 'walk-80s' | 'walk-00s' | 'walk-20s' | 'near-80s' | 'near-00s' | 'near-20s'
   | 'alley' | 'washing' | 'doorway' | 'nook' | 'doors' | 'store' | 'shelf' | 'shutter' | 'street' | 'stall' | 'hotel' | 'tabor' | 'roll' | 'bag' | 'box' | 'signal'
   | 'hall' | 'roller' | 'bucket' | 'press' | 'crank' | 'guillotine' | 'megaphone'
   | 'lot' | 'coach' | 'coach-lid' | `load-${'cooler' | 'drum' | 'poles' | 'scarves' | 'cake' | 'bag' | 'horn'}` | 'front' | 'highway' | 'lights' | 'hump' | 'lorry' | 'halt'
@@ -53,7 +53,8 @@ export function painted(root: THREE.Object3D, paint: Readonly<Record<string, str
 
 /** the crowd's own cloth: his top takes his shirt's colour and his scarf the club's second; a part of the end that sings is lit */
 export function crowdMaterial(keep: Keep, map: THREE.Texture | null, light: {value: THREE.Vector3}, scarf: {value: THREE.Color}, walks = false): THREE.MeshStandardMaterial {
-  const m = keep(new THREE.MeshStandardMaterial({map, roughness: 0.85}))
+  // (their hair is cut out of its picture: without the cut its empty places are drawn white)
+  const m = keep(new THREE.MeshStandardMaterial({map, roughness: 0.85, alphaTest: 0.45, side: THREE.DoubleSide}))
   m.onBeforeCompile = sh => { sh.uniforms.uPart = light; sh.uniforms.uScarf = scarf
     sh.vertexShader = 'attribute vec3 aMask;\nuniform vec3 uPart;\nuniform vec3 uScarf;\n' + sh.vertexShader.replace('#include <color_vertex>', `#include <color_vertex>
         #ifdef USE_INSTANCING_COLOR

@@ -256,7 +256,7 @@ function hero(s: LevelS): ArenaActor {
   if (s.shoe && s.phase !== 'end' && !pose.reachR && s.phase !== 'pick') { pose.reachR = before(0.24, lerp(1.02, 0.72, smooth(h)), 0.3); pose.grip = 0.6 }
   if (s.phase === 'end') {
     const k = smooth(s.phaseT / 0.7)
-    if (s.out === 'eyes' || s.out === 'sung') { if (s.hug) { pose.reachL = before(-0.17, 0.86, lerp(0.4, 0.86, k)); pose.reachR = before(0.17, 0.72, lerp(0.4, 0.84, k)); pose.lean = 0.12 * k; pose.joy = 1 } else pose.reachR = before(-0.12, 0.78, 0.52) }
+    if (s.out === 'eyes' || s.out === 'sung') { if (s.hug) { pose.reachL = before(-0.13, 0.9, lerp(0.4, 0.66, k)); pose.reachR = before(0.13, 0.74, lerp(0.4, 0.64, k)); pose.lean = 0.12 * k; pose.joy = 1 } else pose.reachR = before(-0.12, 0.78, 0.52) }
     else if (s.out === 'brought') pose.reachR = before(-0.1, 0.8, 0.55)
     else if (s.out === 'whistle') { pose.reachR = before(0.2, 1.4, lerp(0.3, 0.78, k)); pose.mood = 'laugh' }
     else if (s.out === 'stood') pose.reachR = before(-0.22, 1.36, 0.12)
@@ -274,8 +274,8 @@ function cast(s: LevelS): Cast[] {
     if (look) { const from = eyes && s.phase === 'meet' ? s.from : base, d = Math.hypot(m.at.u - from.u, m.at.v - from.v); backs.forEach(([who, f], i) => { const his = m.k === 'twin' && i === 1, sd = i ? -1 : 1, p = by(from, m.yaw, lerp(0.3 * (1 - f), sd * (his ? 0.62 : 0.86), o), 0, d * f), him = Math.atan2(-(at.u - p.u), at.v - p.v)
       put(who, p, m.yaw + (him - m.yaw) * smooth(o * 1.6 - 0.5), {speed: 0, mood: o > 0.5 ? 'warm' : 'neutral', lookDown: o > 0.5 ? 0.45 * s.h : 0, ...(his && s.phase === 'walk' && s.phaseT < 1.2 ? {gesture: 'point' as const} : {})}) }) }
     // two eyes that do not move
-    if (m.k === 'child' && (look || (over && eyes))) { const heard = eyes ? 1 : 0, happy = over; put('kid', m.at, m.yaw + Math.PI, {speed: 0, mood: happy ? 'laugh' : heard ? 'smile' : 'worried', lookDown: heard ? lerp(-0.45, 0, clamp(s.h * (s.phase === 'walk' ? 0 : 1))) : 0.35, ...(over ? (s.hug ? {reachL: by(at, yaw, 0.16, 1.18, 0.3), reachR: by(at, yaw, -0.16, 1.12, 0.3)} : {reachR: by(at, yaw, -0.12, 0.78, 0.52)}) : {})}, false) }
-    if (s.out === 'sung') put('kid', by(at, yaw, 0.05, 0, lerp(4.6, FACE.father, k)), facingHim, {speed: over ? 0 : k < 0.96 ? 1.5 : 0, mood: 'laugh', joy: 1, celebrate: !over && s.phaseT < COME_S - 0.5, ...(over ? {reachL: by(at, yaw, 0.16, 1.18, 0.3), reachR: by(at, yaw, -0.16, 1.12, 0.3)} : {})}, false)
+    if (m.k === 'child' && (look || (over && eyes))) { const heard = eyes ? 1 : 0, happy = over; const hugs = over && s.hug, by0 = hugs ? by(at, yaw, 0, 0, lerp(0.86, 0.5, smooth(s.phaseT / 0.7))) : m.at; put('kid', by0, hugs ? yaw + Math.PI : m.yaw + Math.PI, {speed: 0, mood: happy ? 'laugh' : heard ? 'smile' : 'worried', lookDown: heard ? lerp(-0.45, 0, clamp(s.h * (s.phase === 'walk' ? 0 : 1))) : 0.35, ...(over ? (s.hug ? {/* round his neck, not at his face */ reachL: by(at, yaw, 0.17, 1.2, -0.04), reachR: by(at, yaw, -0.17, 1.24, -0.04), lean: 0.1} : {reachR: by(at, yaw, -0.12, 0.78, 0.52)}) : {})}, false) }
+    if (s.out === 'sung') put('kid', by(at, yaw, 0.05, 0, lerp(4.6, FACE.father, k)), facingHim, {speed: over ? 0 : k < 0.96 ? 1.5 : 0, mood: 'laugh', joy: 1, celebrate: !over && s.phaseT < COME_S - 0.5, ...(over ? {/* round his neck, not at his face */ reachL: by(at, yaw, 0.17, 1.2, -0.04), reachR: by(at, yaw, -0.17, 1.24, -0.04), lean: 0.1} : {})}, false)
     if (s.out === 'brought') { const d = lerp(4.6, 0.92, k), hold = by(at, yaw, 0.2, 0.86, d); put('neighbour', by(at, yaw, 0.52, 0, d + 0.14), facingHim, {speed: k < 0.96 ? 1.4 : 0, mood: 'warm', lookDown: 0.25, reachR: hold, grip: 0.7}, false); put('kid', by(at, yaw, -0.08, 0, d), facingHim, {speed: k < 0.96 ? 1.4 : 0, mood: over ? 'smile' : 'neutral', reachL: hold, ...(over ? {reachR: by(at, yaw, -0.1, 0.8, 0.55)} : {}), grip: 0.6}, false) }
   } else {
     // his son at his sleeve; when he knows which way, he shows it
