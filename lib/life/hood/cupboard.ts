@@ -25,7 +25,9 @@ import {kitOfYear, yearOf, type HoodThings, type KitThing} from './things'
  * Rotterdam, gave him a stub as if he had been through the turnstile). A night lived by the radio, at the kiosk or on
  * the corner is in the notebook, never in the stub box.
  */
-export const stubKept = (m: Pick<Mission, 'id' | 'day' | 'place' | 'converge'> | null | undefined): boolean => !!m && toTheGround(m)
+export const stubKept = (m: (Pick<Mission, 'id' | 'day' | 'place' | 'converge'> & Partial<Pick<Mission, 'approaches'>>) | null | undefined, flags: Readonly<Record<string, unknown>> = {}): boolean => !!m && toTheGround(m) && !noTurnstile(m, flags)
+/** the way he took never met a turnstile: he stayed away and heard it (Approach.stays), or he went through the gap in the fence */
+const noTurnstile = (m: Pick<Mission, 'id'> & Partial<Pick<Mission, 'approaches'>>, flags: Readonly<Record<string, unknown>>): boolean => { const way = flags[`story:how:${m.id}`]; return (m.id === 'no-ticket' && way === 'fence') || !!m.approaches?.find(a => a.id === way)?.stays }
 
 /** the age a boy can first be bought a shirt of his own */
 export const FIRST_SHIRT_AGE = 7

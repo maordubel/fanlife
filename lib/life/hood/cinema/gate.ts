@@ -84,6 +84,8 @@ const SCRIPT: Readonly<Record<string, {arrive?: (c: Ctx) => GatePhase | null; af
   },
 }
 export const GATE_MISSIONS: readonly string[] = Object.keys(SCRIPT)
+/** this night's own beat tears the ticket on the way in, with its sound (the walk to one of two stands does not) */
+export const gateTears = (mission: string): boolean => mission in SCRIPT && mission !== 'hta-two-gates'
 
 /** half a ticket: he squeezed through the queue (now, or earlier in the life's flags) */
 export const halfTicket = (c: {choice: string | null; flags: Readonly<Record<string, unknown>>}) => c.choice === 'squeeze' || !!c.flags['story:lost-half-ticket']

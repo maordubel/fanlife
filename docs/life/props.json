@@ -2,14 +2,14 @@
  "before": {
   "object": 9,
   "act": 315,
-  "model": 244,
-  "nothing": 1778
+  "model": 241,
+  "nothing": 1776
  },
  "now": {
-  "object": 1429,
+  "object": 1425,
   "act": 73,
   "model": 124,
-  "nothing": 720
+  "nothing": 719
  },
  "open": {
   "radio": 36,
@@ -22,7 +22,7 @@
   "box": 19,
   "card": 26,
   "list": 15,
-  "banner": 16,
+  "banner": 15,
   "key": 11,
   "bag": 16,
   "coin": 18,
@@ -45,13 +45,13 @@
   "paint": 9,
   "programme": 5,
   "sticker": 4,
-  "cassette": 7,
   "chalk": 6,
   "book": 5,
   "boots": 6,
   "aerial": 9,
   "badge": 7,
   "picture": 4,
+  "cassette": 7,
   "poster": 4,
   "money": 9,
   "envelope": 6,

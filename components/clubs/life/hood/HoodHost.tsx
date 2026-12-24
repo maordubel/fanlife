@@ -78,7 +78,7 @@ import {venueUse, type VenueSpot} from '@/lib/life/hood/places/venue'
 import {atTicketOffice, STUB_KEEP, ticketHand, ticketUse, tornAtGate, tornFlag} from '@/lib/life/hood/places/ticketOffice'
 import {swapHref, swapRail, wearReal, type RealShirt} from '@/lib/life/hood/swapRoom'
 import {homeVenue} from '@/lib/life/hood/story/grownup'
-import {heldAt, homesShut, HOMES} from '@/lib/life/hood/homesShown'
+import {atDoor, heldAt, homesShut, HOMES} from '@/lib/life/hood/homesShown'
 import {bringMax, ADOPT_AGE, ADOPT_MAX, adopt, adoptedCount, catSpot} from '@/lib/life/hood/pets'
 import {fixtureUse} from '@/lib/life/hood/places/fixtures'
 import {DEFAULT_HUD, denyFor, greetingKey, promptAt, readHud, scrimNow, scrimPct, TEXT_SCALE, writeHud, type HudPrefs} from '@/lib/life/hood/hud'
@@ -208,7 +208,7 @@ import {gateNumber, GATE_MISSIONS, halfTicket} from '@/lib/life/hood/cinema/gate
 import {atStreetGate, districtGates as groundGates, doorGates, gateLanding} from '@/lib/life/hood/district/standGates'
 import {groundEra} from '@/lib/life/hood/district/groundEra'
 import {gatedKey} from '@/lib/life/hood/story/tracks/scenes'
-import {actCut, chapterCut, chapterOf as cinemaChapter, flashCut, FLASH_BACK_AFTER, cardGate, gateAfter, gateCut, gateOnArrive, gateOnRoute, headCut, lostNight, meetCut, nightKindOf, roadCut, stageCut, takeCut, voCut} from '@/lib/life/hood/cinema'
+import {actCut, chapterCut, chapterOf as cinemaChapter, flashCut, FLASH_BACK_AFTER, cardGate, gateAfter, gateCut, gateOnArrive, gateTears, gateOnRoute, headCut, lostNight, meetCut, nightKindOf, roadCut, stageCut, takeCut, voCut} from '@/lib/life/hood/cinema'
 import {PATHS} from '@/lib/life/hood/story/script/paths'
 import {cineDress, type CineDress} from '@/lib/life/hood/cine/dress'
 import type {CineFilm, CineId} from '@/lib/life/hood/cine/types'
@@ -752,7 +752,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       run.sim.step = loadStep(s.step, plan.job.from, plan.job.steps, k => way ? mapStep(way, from, k) : k)
       keepOff(run, sl, p)
     } else { run.job = 'idle'; syncOffers(run, sl, p) }
-    setJobState(run.job); setObjIx(openStep(run)); setWaypoint(s.waypoint); waypointRef.current = s.waypoint; setWear(s.wear); wearRef.current = s.wear
+    setJobState(run.job); setObjIx(openStep(run)); { const to = s.waypoint && homesShut({age: p.state.age, flags: p.state.flags, mission: p.state.open?.id ?? null}).has(s.waypoint) ? null : s.waypoint; setWaypoint(to); waypointRef.current = to } setWear(s.wear); wearRef.current = s.wear
   }, [freshRun, sl, setPlay, clockAt])
 
   /** FIRST TIME HERE (firstUse.ts): one line the first time he meets each kind of moment, over any card */
@@ -2290,7 +2290,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
           const ev = stepHood(run, driving || (discoverCity && busRef.current) || busPickRef.current !== null ? IDLE : greet ? {...IDLE,act:true} : mounted ? {...input,ride:mode} : input === base ? strutStep(strutRef.current, Object.assign(strutIn.current, input), STEP, strollOf(strollMemo.current, playRef.current.state.age, run.level), run.sim.stamina > 0.05) : input)
           // somebody else's front door, for now: it holds him on the step, and says so once each time he comes to it
           { const shut = run.level.hood?.shut; let at: string | null = null
-            if (shut?.size) for (const id of HOMES) { const vp = shut.has(id) ? run.level.hood?.venues?.[id] : null, z = vp ? heldAt(vp, run.sim.x, run.sim.z) : null; if (z === null) continue; run.sim.z = z; run.sim.vz = 0; at = id }
+            if (shut?.size) for (const id of HOMES) { const vp = shut.has(id) ? run.level.hood?.venues?.[id] : null, z = vp ? heldAt(vp, run.sim.x, run.sim.z) : null; if (z === null) continue; run.sim.z = z; run.sim.vz = 0; if (vp && atDoor(vp, run.sim.x)) at = id }
             if (at && shutSaid.current !== at) { cue('click'); showBanner('minor', w('hood.home.shut'), w('hood.home.shut.sub')) }
             shutSaid.current = at }
           if (cr && driving) { run.sim.x = cr.car.x; run.sim.z = cr.car.z; run.sim.heading = cr.car.heading; run.sim.vx = Math.sin(cr.car.heading) * cr.car.v; run.sim.vz = Math.cos(cr.car.heading) * cr.car.v }
@@ -2538,6 +2538,14 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         insideRef.current = inside }
       if (sights.length && fno % 10 === 5 && scr === 'playing' && !filmRef.current) { const sg = sightAt(sights, sim.x, sim.z, sightSeen.current); if (sg) { sightSeen.current.add(sg.id); window.clearTimeout(timers.current.voice); setVoice({id: ++bannerId.current, text: w(sg.key)}); timers.current.voice = window.setTimeout(() => setVoice(null), OPEN.voiceMs) } }
       const snd = soundOn.current ? soundRef.current : null
+      // through the gate on a matchday: the stub torn, the bar's clack, and the ground opens up (matchday audit 18.12.2026: the turnstile was a box; a ticket is torn whether or not anybody hears it)
+      if (fno % 20 === 0) { const inside = !!level.hood?.stand && sim.z < level.hood.stand.wallZ
+        if (inside && !gateWas.current && playRef.current.state.day === 6 && scr === 'playing') {
+          // (the gate's own beat has torn one already: the bar turns, and nothing is torn twice)
+          const st = playRef.current.state, cut = [...gateRef.current].some(id => st.open?.id === id); if (!(cut && gateTears(st.open!.id)) && !st.flags[tornFlag(st.week)]) cue('ticket-tear'); window.setTimeout(() => cue('turnstile'), cut ? 0 : 380)
+          // the ticket bought at the window this week (places/ticketOffice.ts): the steward tears it and waves him in
+          { const torn = tornAtGate(st); if (torn) { setPlay({...playRef.current, state: torn}); window.setTimeout(persist, 0); showBanner('minor', hoodWord('hood.ticket.gate'), hoodWord('hood.ticket.gate.sub'), 2600, {id: 'first-stub', art: ticketHand(torn)!, year: yearRef.current}) } } }
+        gateWas.current = inside }
       if ((snd || capOn.current) && fno % 20 === 0) {
         // the room he is in, as the ear hears it: its tone, how much street comes through the walls, the floor under his feet
         const hr = level.hood, rk = roomKind({home: hr?.home ? roomAt(hr.home, sim.x, sim.z) : null, school: hr?.yard ? schoolRoomAt(hr.yard, sim.x, sim.z) : null, yard: !!hr?.yard && inYard(hr.yard, sim.x, sim.z), stand: !!hr?.stand && (inStand(hr.stand, sim.x, sim.z) || atBarrier(hr.stand, sim.x, sim.z)), place: atPlaceRef.current, green: greenAt(hr?.city?.district, sim.x, sim.z)})
@@ -2548,14 +2556,6 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         // the stand's own sound under the crowd (standRoute.ts): the long side claps, the end has its voice
         { const rr = routeRef.current?.locked ? standRoute(club.id, standMode.current) : null; snd?.loop('route', rr && rk === 'stand' ? rr.bed : null, rr && rk === 'stand' ? 0.24 : 0) }
         if (crowdRose(crowdWas, sc.ground?.level ?? 0) && !(level.hood?.stand && sim.z < level.hood.stand.wallZ)) caption('crowd'); crowdWas = sc.ground?.level ?? 0
-        // through the gate on a matchday: the stub torn, the bar's clack, and the ground opens up (matchday audit 18.12.2026: the turnstile was a box)
-        { const inside = !!level.hood?.stand && sim.z < level.hood.stand.wallZ
-          if (inside && !gateWas.current && playRef.current.state.day === 6 && scr === 'playing') {
-            // (the gate's own beat has torn one already: the bar turns, and nothing is torn twice)
-            const st = playRef.current.state, cut = [...gateRef.current].some(id => st.open?.id === id); if (!cut && !st.flags[tornFlag(st.week)]) cue('ticket-tear'); window.setTimeout(() => cue('turnstile'), cut ? 0 : 380)
-            // the ticket bought at the window this week (places/ticketOffice.ts): the steward tears it and waves him in
-            { const torn = tornAtGate(st); if (torn) { setPlay({...playRef.current, state: torn}); window.setTimeout(persist, 0); showBanner('minor', hoodWord('hood.ticket.gate'), hoodWord('hood.ticket.gate.sub'), 2600, {id: 'first-stub', art: ticketHand(torn)!, year: yearRef.current}) } } }
-          gateWas.current = inside }
         // the city's own air under the street (the sea, the river) and, now and then, a call across it (a horn, a tram, bells)
         let toSea: number | null = null
         if (coastPts.length) { toSea = Infinity; for (let i = 0; i < coastPts.length; i += 2) { const c = coastPts[i]!; const dd = Math.hypot(c.x - sim.x, c.z - sim.z); if (dd < toSea) toSea = dd } }
@@ -3103,7 +3103,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   const nightYears = useMemo(() => greatYears(greatRowsOf(club.things?.great)), [club.things])
   /** a kept thing's one name, one drawing and one year, on every screen (keepName.ts) */
   const keepIs = useCallback((id: string) => { const f = playRef.current.state.flags; return {nameKey: keepKey(id, f, storyKnown), look: keepLook(id, f), year: keepYear(id, {flags: f, born: club.born, nights: nightYears, age: keepSources.find(q => q.keep === id && playRef.current.state.done.includes(q.mission))?.age ?? null})} }, [club.born, nightYears, keepSources])
-  const stubs = useMemo<Stub[]>(() => play.state.done.flatMap(id => { const n = stubKept(missionById(id)) && play.state.flags[`story:witness:${id}`] !== 'heard-outside' ? nights[id] : undefined, v8 = n ? view(n, 'result') : null, r = v8?.result; return n && v8 && r ? [{mission: id, date: v8.date, result: r, title: v8.title ?? '', watch: !!watchForNight(club.id, n), clipped: !!play.state.flags[clipFlag(id)], ...(wasOf(play.state.flags, id) ? {how: wasOf(play.state.flags, id)!} : {})}] : [] }), [play.state.done, play.state.flags, nights, club.id])
+  const stubs = useMemo<Stub[]>(() => play.state.done.flatMap(id => { const n = stubKept(missionById(id), play.state.flags) && play.state.flags[`story:witness:${id}`] !== 'heard-outside' ? nights[id] : undefined, v8 = n ? view(n, 'result') : null, r = v8?.result; return n && v8 && r ? [{mission: id, date: v8.date, result: r, title: v8.title ?? '', watch: !!watchForNight(club.id, n), clipped: !!play.state.flags[clipFlag(id)], ...(wasOf(play.state.flags, id) ? {how: wasOf(play.state.flags, id)!} : {})}] : [] }), [play.state.done, play.state.flags, nights, club.id])
   const cup = useMemo(() => cupboardOf({things: club.things, born: club.born, age: play.state.age, money: play.state.money, keeps: play.state.keeps, moments: Object.fromEntries(MOMENTS.flatMap(m => { const id = momentOf(play.state, m.mission); return id ? [[m.mission, id]] : [] })), sources: keepSources, done: [...play.state.done, ...STREET_KEEPS.flatMap(k => play.state.flags[sceneFlag(k.scene)] === k.pick ? [k.scene] : [])], flags: play.state.flags, said: k => remembered(play.state, k), known: storyKnown, nights: nightYears, noted: k => noteOfKeep(play.state.flags, k), shirts, cards, stubs, dadsRail: typeof play.state.flags['story:dads-rail'] === 'string' ? play.state.flags['story:dads-rail'] as string : null, mended: mendedOf(play.state.flags)}), [club.things, club.born, play.state, keepSources, nightYears, shirts, cards, stubs])
   const onBuy = (year: number) => {
     const st = playRef.current.state, out = buyAtKiosk(club.things, wardState, st.money, st.week, year, st.day)

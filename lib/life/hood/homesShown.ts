@@ -25,9 +25,13 @@ export function homeShown(id: HomeId, s: Life): boolean {
 /** the front doors that are not his story's yet */
 export const homesShut = (s: Life): ReadonlySet<string> => new Set(HOMES.filter(id => !homeShown(id, s)))
 
-/** he walks up to a shut door as to a wall: where he is held, or null when he is not in its opening */
+/** he walks up to a shut home as to a wall: where he is held along its whole front, or null when he is not at it (in the
+ *  city a front is drawn and not solid, so holding the doorway alone let him in beside it: review, 24.12.2026) */
 export const DOOR_HOLD = 0.45
-export function heldAt(p: {door: {x: number; w: number}; frontZ: number; dir: number}, x: number, z: number): number | null {
+type Front = {door: {x: number; w: number}; lot: {x0: number; x1: number}; frontZ: number; dir: number}
+/** he is at the door itself, and not along the wall beside it */
+export const atDoor = (p: Pick<Front, 'door'>, x: number): boolean => Math.abs(x - p.door.x) < p.door.w / 2 + 0.3
+export function heldAt(p: Front, x: number, z: number): number | null {
   const deep = (z - p.frontZ) * p.dir
-  return Math.abs(x - p.door.x) < p.door.w / 2 + 0.3 && deep > -DOOR_HOLD && deep < 1.6 ? p.frontZ - p.dir * DOOR_HOLD : null
+  return x > p.lot.x0 - 0.05 && x < p.lot.x1 + 0.05 && deep > -DOOR_HOLD && deep < (atDoor(p, x) ? 1.6 : 0.5) ? p.frontZ - p.dir * DOOR_HOLD : null
 }

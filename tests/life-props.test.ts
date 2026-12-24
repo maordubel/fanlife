@@ -12,7 +12,8 @@ import {noteOfKeep} from '@/lib/life/hood/keepFrom'
 import {DRAMAS, choiceKey, dramaFlag} from '@/lib/life/hood/story/drama'
 import {STORY_WORDS} from '@/lib/life/hood/story/words'
 import {thingOfAnswer, thingsOfBeats} from '@/lib/life/hood/saidThing'
-import {cupboardOf} from '@/lib/life/hood/cupboard'
+import {cupboardOf, stubKept} from '@/lib/life/hood/cupboard'
+import {gateTears} from '@/lib/life/hood/cinema'
 import {cameNow, cameOf, keepKey, keepLook, keepYear} from '@/lib/life/hood/keepName'
 import {signedKeepWords} from '@/lib/life/hood/story/drama/players'
 import {newLife, resolve} from '@/lib/life/hood/story/director'
@@ -172,6 +173,22 @@ describe('a stub is torn at a turnstile, or there is none', () => {
     const f = {'story:witness:the-way-in': 'heard-outside'}
     expect(keepLook('ticket', f)!.look).toBe('ticket'); expect(keepLook('ticket', {})!.look).toBe('stub')
     expect(lifeSoFar({done: ['the-way-in'], flags: {}}, missionById)[0]!.stub).toBe(true); expect(lifeSoFar({done: ['the-way-in'], flags: f}, missionById)[0]!.stub).toBe(false)
+  })
+  it('a night heard on the crate, or reached through the gap in the fence, tears nothing: no stub in the notebook or the Box', () => {
+    const at = (id: string, way: string) => ({done: [id], flags: {[`story:how:${id}`]: way}})
+    for (const [id, way, torn] of [['no-ticket', 'radio', false], ['no-ticket', 'fence', false], ['no-ticket', 'ask-dad', true], ['hta-sixteen-years', 'elsewhere', false], ['hta-sixteen-years', 'early', true]] as const) {
+      expect(stubKept(missionById(id), at(id, way).flags), `${id}/${way}`).toBe(torn); const night = lifeSoFar(at(id, way), missionById)[0]; if (night) expect(night.stub, `${id}/${way}`).toBe(torn)
+    }
+  })
+  it('a line is not drawn with another thing of the same name: a table’s cloth, the commentary box, the roof’s tape', () => {
+    const ids = (k: string) => thingsIn(enLine(k)!).map(f => f.thing.id)
+    expect(ids('story.m.m07-chalk.c.both')).not.toContain('banner'); expect(ids('story.m.hall-sixteen.a.the-week')).not.toContain('banner'); expect(ids('story.m.their-banner.c.leave-it')).not.toContain('banner')
+    expect(ids('story.m.radio-late-sub.again')).not.toContain('box'); for (const c of ['hta', 'pao']) expect(ids(`story.m.${c}-the-roof.a.tape`)).toEqual(['sticky-tape'])
+  })
+  it('the gate tears the ticket whether or not anybody hears it, and only a beat that tears one silences the bar’s own tear', () => {
+    const host = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8'), mixer = host.indexOf('if ((snd || capOn.current) && fno % 20 === 0) {'), torn = host.indexOf('const torn = tornAtGate(st)')
+    expect(mixer).toBeGreaterThan(0); expect(torn).toBeGreaterThan(0); expect(torn).toBeLessThan(mixer)
+    expect(gateTears('the-way-in')).toBe(true); expect(gateTears('hta-two-gates')).toBe(false); expect(gateTears('move-out')).toBe(false)
   })
 })
 

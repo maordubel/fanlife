@@ -8,6 +8,7 @@
  */
 import {useCallback, useEffect, useImperativeHandle, useRef, useState, forwardRef} from 'react'
 import {GateTicket} from './KeepObject'
+import {useHoldLane} from './card/bus'
 import css from './cinema.module.css'
 import {voicePlay, voiceStop} from '../voicePipe'
 import {CUT_CUE, cutMs, GATE, GATE_BEATS, gateWords, VOICE_MANIFEST, voiceUrl, type CinemaCut} from '@/lib/life/hood/cinema'
@@ -125,6 +126,8 @@ export const CinemaLayer = forwardRef<CinemaHandle, Props>(function CinemaLayer(
 
   const style = (ms: number) => ({['--cn-ms' as string]: `${ms}ms`})
   const m = main?.cut
+  // what he is given at the gate is shown when the gate's own beat has gone (the banner lay half dark under it)
+  useHoldLane(m?.k === 'gate')
   return (
     <div className={css.cnLayer} data-life="hood-cinema" aria-live="polite">
       {m?.k === 'meet' && main && (<>
