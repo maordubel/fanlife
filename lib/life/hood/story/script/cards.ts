@@ -344,8 +344,8 @@ export const cardActAfterSay = (say: string | null | undefined): ActId | null =>
 /** the two table games whose first table belongs to one scene (his coins and hers; the seam in the old photo): any other mission plays them on a plain table, so the screen never talks about things the story did not say */
 const PLAIN: Partial<Record<string, {v: string; own: string}>> = {'kit-detective': {v: 'match', own: 'm03-rafis-bank'}, 'programme-hunt': {v: 'page', own: 'm18-loupe'}}
 export const actVariant = (missionId: string | null | undefined, act: ActId): string | undefined => {
-  if (!missionId) return undefined
-  const own = (cardOf(missionId)?.vary as Partial<Record<string, string>> | undefined)?.[act], plain = PLAIN[act]
+  // (no mission at all is a story of the drama: its table is the plain one too)
+  const own = missionId ? (cardOf(missionId)?.vary as Partial<Record<string, string>> | undefined)?.[act] : undefined, plain = PLAIN[act]
   return own ?? (plain && plain.own !== missionId ? plain.v : undefined)
 }
 

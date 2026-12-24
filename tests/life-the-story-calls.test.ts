@@ -1,7 +1,13 @@
 import {readFileSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
-import {EARNED, CALL_NO, CALL_YES, LET_DOWN, TIRED_OF_ASKING, asksHim, callEffects, callGroup, callScript, endCall, leadsIt, noFlag, roleOf, standingFor, tonightEffects} from '@/lib/life/hood/story/call'
+import {EARNED, CALL_NO, CALL_YES, LET_DOWN, TIRED_OF_ASKING, askKey, asksHim, callEffects, callKey, callScript, endCall, leadsIt, noFlag, roleOf, standingFor, tonightEffects} from '@/lib/life/hood/story/call'
 import {applyEffects, newLife} from '@/lib/life/hood/story/director'
+import {spread} from '@/scripts/life/story/way-acts'
+import {OWN_CALL, OWN_TWICE} from '@/lib/life/hood/story/call-words'
+import {actAfterSay} from '@/lib/life/hood/story/script'
+import {wayAct} from '@/lib/life/hood/story/way-acts'
+import he from '@/lib/life/hood/i18n/he.json'
+import el from '@/lib/life/hood/i18n/el.json'
 import {ACTS} from '@/lib/life/hood/story/script/types'
 import {STORY_WORDS} from '@/lib/life/hood/story/words'
 import {afterLines} from '@/lib/life/hood/story/remember'
@@ -25,9 +31,18 @@ describe('the story calls', () => {
     expect(HOST).not.toMatch(/TerraceBar|ActOffer/)
   })
   it('every act has a question, a yes, a no and what happens without him', () => {
-    for (const a of ACTS) { const g = callGroup(a); for (const k of ['ask', 'yes', 'no', 'left']) expect(STORY_WORDS[`story.call.${g}.${k}`], `${a} ${k}`).toBeTruthy() }
+    for (const a of ACTS) { for (const k of ['ask', 'yes', 'no', 'left']) expect(STORY_WORDS[`${callKey(a)}.${k}`], `${a} ${k}`).toBeTruthy() }
     const t = callScript({act: 'banner-crew', who: 'mate', state: life(), here: true}), ask = t.nodes[t.start]!
     expect(ask.choices?.map(c => c.effect)).toEqual([CALL_YES, CALL_NO]); expect(ask.choices![1]!.to).toBe('left')
+  })
+  it('the question is about the game that follows it: every game a way of the story can open asks its own, in three languages', () => {
+    const {orders} = spread(), opened = new Set<string>()
+    for (const m of new Set(Object.values(orders).flat())) for (const a of m.approaches) { const act = a.steps.map(s => (s.do === 'talk' && s.say ? actAfterSay(s.say) : null)).find(Boolean) ?? wayAct(m, a.id)?.act; if (act) opened.add(act) }
+    // (the cloth's own question fits what is left: a pair of hands on a side of it; and the raid's)
+    const kin = Array.from(opened).filter(a => !OWN_CALL.has(a)); expect(kin.sort()).toEqual(['banner-crew', 'mosaic-raise', 'storeroom-raid'])
+    for (const a of Array.from(OWN_CALL)) for (const t of [STORY_WORDS, he, el] as Record<string, string>[]) for (const k of ['ask', 'yes', 'no', 'left', ...(OWN_TWICE.has(a) ? ['ask2'] : [])]) expect(t[`story.call.act.${a}.${k}`]?.length ?? 0, `${a} ${k}`).toBeGreaterThan(1)
+    // the same scene always asks the same; two scenes may ask it two ways
+    const asks = new Set(['m1', 'm2', 'papers', 'the-road'].map(m => askKey('coin-count', m))); expect(asks.size).toBe(2); expect(askKey('coin-count', 'papers')).toBe(askKey('coin-count', 'papers'))
   })
   it('a no is lived with: the mission goes on, he is a step further, it is said on the card, and after three he is not asked', () => {
     let s = life(); const b0 = s.bonds.mate ?? 0

@@ -3,8 +3,8 @@ import {describe, expect, it} from 'vitest'
 import {ROOF, ROOF_DEF, ROOF_RUN, atToll, canLeave, canSwap, edgeAhead, giveIt, goPast, gustAt, jumpNow, leap, leaveIt, reachUp, roofAt, roofInput, roofStep, roofTap, settle, type Deal, type RoofS} from '@/lib/life/hood/acts3d/roof'
 import {actControl, controlsNow} from '@/lib/life/hood/acts/controls'
 import {ACTS3D_WORDS} from '@/lib/life/hood/acts3d/words'
-import {missionById, newLife, nextMissions} from '@/lib/life/hood/story/director'
-import {newPlay, wantsComplication} from '@/lib/life/hood/story/play'
+import {missionById, newLife, nextMissions, resolve} from '@/lib/life/hood/story/director'
+import {newPlay, owesTurn, wantsComplication} from '@/lib/life/hood/story/play'
 import {afterLines} from '@/lib/life/hood/story/remember'
 import {withTrack} from '@/lib/life/hood/story/tracks'
 import type {StoryState} from '@/lib/life/hood/story/types'
@@ -48,6 +48,15 @@ describe('the night on the roof', () => {
     const s = atBig(); roofInput(s, {k: 'down', p: {x: 0.5, y: 0.6}}); for (let i = 0; i < 6; i++) roofStep(s, DT); roofInput(s, {k: 'up', p: {x: 0.5, y: 0.6}}); for (let i = 0; i < 60; i++) roofStep(s, DT); expect(s.deal).toBeNull(); expect(s.air).toBe(0)
     s.held = true; for (let i = 0; i < 60; i++) roofStep(s, DT); expect(s.speed).toBe(0); goPast(s); expect(s.deal).toBe('past'); for (let i = 0; i < 30; i++) roofStep(s, DT); expect(s.v).toBeGreaterThan(s.big.v)
   })
+  it('the storm never beats faster than three times in a second (WCAG 2.3.1), and every run still sees the hole in the fence', () => {
+    let seen = 0; for (let seed = 1; seed <= 120; seed++) { const s = play(start(seed)), peaks = s.strikes.filter(x => x < s.t).flatMap(x => [x, x + 0.16]).sort((a, b) => a - b); for (const p of peaks) expect(peaks.filter(x => x >= p && x < p + 1).length, `${seed}`).toBeLessThanOrEqual(3); if (s.hole) seen++ }
+    expect(seen).toBeGreaterThan(110)
+  })
+  it('the tank is really in the way, for a run that never steers and for a jump; ten rungs are ten hands', () => {
+    const tank = start().things.find(o => o.k === 'tank')!
+    for (const jump of [false, true]) { const s = start(); s.phase = 'run'; s.y = 0; s.held = true; let hit = false; for (let i = 0; i < 90; i++) { if (jump && s.v > 4.6 && s.v < 5 && s.air <= 0) leap(s); roofStep(s, DT); hit ||= s.stumble > 0 } expect(hit, `${jump}`).toBe(true); expect(s.v).toBeLessThan(tank.v) }
+    const s = start(); s.gusts = []; let n = 0; while (s.phase === 'climb' && n < 30) { reachUp(s, s.hand || 1); n++; for (let i = 0; i < 20; i++) roofStep(s, DT) } expect(n).toBe(10)
+  })
   it('a run held by the button is let go when the answer is given', () => { const s = atBig(); actControl(s as never, 'run', true); for (let i = 0; i < 30; i++) roofStep(s, DT); actControl(s as never, 'word', true); for (let i = 0; i < 60; i++) roofStep(s, DT); expect(s.held).toBe(false); expect(s.phase).toBe('run'); expect(s.speed).toBe(0) })
   it('the turn that asks if he heard it waits for the roof, and the roof is only ever offered to a child', () => {
     for (const [id, club] of [['hta-the-roof', 'hapoel-tel-aviv'], ['pao-the-roof', 'panathinaikos']] as const) {
@@ -55,6 +64,13 @@ describe('the night on the roof', () => {
       const play = (flags: StoryState['flags']) => ({...newPlay(withTrack(newLife(), club)), plan: `${id}/ladder`, state: {...withTrack(newLife(), club), flags: {[`track:${club}`]: true, ...flags}}})
       expect(m.turnAfterGame).toBe(true); expect(wantsComplication(run, play({}))).toBeNull(); expect(wantsComplication(run, play({[`act:${id}`]: 'clean'}))?.id).toBe(id)
       const life = withTrack(newLife(), club), at = (age: number) => nextMissions({...life, age, flags: {...life.flags, 'story:done:pao-circle': true}}).some(o => o.mission.id === id); expect(at(7)).toBe(true); for (const age of [12, 18, 45]) expect(at(age), `${age}`).toBe(false)
+    }
+  })
+  it('nobody says he was the aerial for him: a roof he never climbed, or refused, leaves the turn unsaid; one he did climb is asked before the end', () => {
+    for (const [id, club] of [['hta-the-roof', 'hapoel-tel-aviv'], ['pao-the-roof', 'panathinaikos']] as const) {
+      const life = withTrack({...newLife(), age: 7, open: {id, approach: 'ladder'}} as StoryState, club), at = (flags: StoryState['flags']) => ({...newPlay({...life, flags: {...life.flags, ...flags}}), plan: `${id}/ladder`})
+      expect(resolve(life).state.flags[`story:met:${id}`]).toBeUndefined(); expect(resolve(life, 'tell').state.flags[`story:met:${id}`]).toBe('tell')
+      expect(owesTurn(at({}))).toBeNull(); expect(owesTurn(at({[`act:${id}`]: 'left'}))).toBeNull(); expect(owesTurn(at({[`act:${id}`]: 'clean'}))?.id).toBe(id); expect(owesTurn({...at({[`act:${id}`]: 'clean'}), choice: 'tell'})).toBeNull()
     }
   })
   it('the big one remembers how he was passed, at the next big night', () => { for (const mission of ['hta-how-many', 'pao-first-to-see']) for (const v of ['owe', 'word', 'past']) expect(afterLines({...newLife(), flags: {'roof:deal': v}}, mission, 9)).toContain(`story.mem.roof.${v}`) })

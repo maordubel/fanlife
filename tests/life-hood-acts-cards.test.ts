@@ -140,6 +140,8 @@ describe('the cards’ acts: the real verbs', () => {
     expect(actVariant('m18-loupe', 'programme-hunt')).toBeUndefined()
     expect(actVariant('the-road', 'programme-hunt')).toBe('page')
     expect(actVariant('md20-bench', 'kit-detective')).toBe('match')
+    // a story of the drama opens them with no mission: the plain table, never the scene of somebody else's card
+    expect(actVariant(null, 'programme-hunt')).toBe('page')
     const s = newAct('programme-hunt', {seed: 4, v: 'page'}) as Of<'programme-hunt'>
     actInput(s, {k: 'down', p: {...s.spot}, t: 0}); run(s, 1)
     expect(s.phase).toBe('slip')

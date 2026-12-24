@@ -12,7 +12,7 @@
  * little on a slip (never under reduced motion), chalk, sparks and dust fly in the street, a sound and a buzz.
  */
 import {useCallback, useEffect, useRef, useState, type CSSProperties} from 'react'
-import {def3d, frameOf, lensOf, newAct3d, type Act3dState, type Anchor, type ArenaFrame, type L3} from '@/lib/life/hood/acts3d'
+import {def3d, frameOf, lensOf, newAct3d, steady, type Act3dState, type Anchor, type ArenaFrame, type L3} from '@/lib/life/hood/acts3d'
 import type {ActCall, ArenaCam} from '@/lib/life/hood/acts3d/types'
 import {carryTilt, type CarryS} from '@/lib/life/hood/acts3d/carry'
 import {liveCue} from '@/lib/life/hood/acts/touchGuide'
@@ -168,7 +168,7 @@ export function ActWorld({w, act, seed, mode, v, level = 0, reduced = false, sta
   const s = st.current, playing = !flow.paused && flow.phase === 'play' && !s.done, {aspect, center} = view.current
   /** a finger on the glass, 0..1 of the whole glass (the 3D picture is the whole glass, whatever covers part of it) */
   const pt = (e: React.PointerEvent) => { const r = wrap.current!.getBoundingClientRect(); return {x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height} }
-  const lens = lensOf(s, aspect, center)
+  const lens = lensOf(steady(s, still.current), aspect, center)
   /** where the finger meets the act's aim plane, through the act's own (unshaken) lens */
   const aimOf = (p: {x: number; y: number}) => { const pl = d.plane(s); return pl ? touchOn(lens, aspect, p.x, p.y, pl) : null }
   const touch = (k: 'down' | 'move' | 'up', e: React.PointerEvent) => {
@@ -187,7 +187,10 @@ export function ActWorld({w, act, seed, mode, v, level = 0, reduced = false, sta
     for(const k of ['down','up'] as const)feel(d.input(s,{k,p:k==='down'?a:b,t,aim:null}),'touch',b)
   }
   /** the finger is gone (the glass took it, or the game stands still): nothing is held, and nothing is shot */
-  const letGo=()=>{setFinger(null);if(shot){shot.swipe=null;shot.power=null;shot.aim=null;shot.draw=null}else if(s.kind==='rally')(s as RallyS).draw=null;else if(s.kind==='caps'){const x=s as CapsS;x.pull=null;x.aim=null;x.charge=null}else if(s.kind==='moves')(s as MovesS).draw=null;else if(s.kind==='chant')(s as ChantS).hand=null;else if(s.kind==='run')(s as RunS).swipe=null;else if(s.kind==='carry'){const c=s as CarryS;c.walking=false;c.hands=0;c.grab=null}else if(s.kind==='sneak'){const q=s as SneakS;q.press=null;q.pull=null}else if(s.kind==='convoy')(s as ConvoyS).hand=null;else if(s.kind==='march')(s as MarchS).press=null;else if(s.kind==='wake')(s as WakeS).press={};else if(s.kind==='hand')(s as HandS).finger=null;else if(s.kind==='cab')drop(s as CabS,null);else if(s.kind==='mark')(s as MarkS).draw=null;else if(s.kind==='up'){(s as UpS).point=null;(s as UpS).hold=false}else if(s.kind==='ride'){(s as RideS).touch=null;(s as RideS).foot=0}else if(s.kind==='bus')(s as BusS).draw=null;else if(s.kind==='roof'){const r=s as RoofS;r.from=null;r.held=false;r.thumb=null}else if(s.kind==='stall')(s as StallS).grab=null;else if(s.kind==='swap'){const p=s as SwapS;p.touch=null;p.swipe=[];p.pull=0}else if(s.kind==='toss'){const p=s as TossS;p.draw=null;p.pull=null}else if(s.kind==='paw'){const p=s as PawS;p.finger=null;p.stroke=null}else if(s.kind==='cloth')(s as ClothS).aim=null;else if(s.kind==='mosaic')(s as MosaicS).hand=null;else if(s.kind==='press'){const p=s as PressS;p.grab=null;p.ang=null}else if(s.kind==='capo')release(s as CapoS)}
+  const letGo=()=>{setFinger(null)
+    // the keys and the buttons held on the glass, and a call in the middle of the breath
+    if(s.kind==='run')(s as RunS).held=false;else if(s.kind==='frisk')(s as FriskS).hold=false;else if(s.kind==='sneak')(s as SneakS).keys=[];else if(s.kind==='convoy')(s as ConvoyS).keys=[];else if(s.kind==='march')(s as MarchS).key=false;else if(s.kind==='capo')(s as CapoS).callT=null
+    if(shot){shot.swipe=null;shot.power=null;shot.aim=null;shot.draw=null}else if(s.kind==='rally')(s as RallyS).draw=null;else if(s.kind==='caps'){const x=s as CapsS;x.pull=null;x.aim=null;x.charge=null}else if(s.kind==='moves')(s as MovesS).draw=null;else if(s.kind==='chant')(s as ChantS).hand=null;else if(s.kind==='run')(s as RunS).swipe=null;else if(s.kind==='carry'){const c=s as CarryS;c.walking=false;c.hands=0;c.grab=null}else if(s.kind==='sneak'){const q=s as SneakS;q.press=null;q.pull=null}else if(s.kind==='convoy')(s as ConvoyS).hand=null;else if(s.kind==='march')(s as MarchS).press=null;else if(s.kind==='wake')(s as WakeS).press={};else if(s.kind==='hand')(s as HandS).finger=null;else if(s.kind==='cab')drop(s as CabS,null);else if(s.kind==='mark')(s as MarkS).draw=null;else if(s.kind==='up'){(s as UpS).point=null;(s as UpS).hold=false}else if(s.kind==='ride'){(s as RideS).touch=null;(s as RideS).foot=0}else if(s.kind==='bus')(s as BusS).draw=null;else if(s.kind==='roof'){const r=s as RoofS;r.from=null;r.held=false;r.thumb=null}else if(s.kind==='stall')(s as StallS).grab=null;else if(s.kind==='swap'){const p=s as SwapS;p.touch=null;p.swipe=[];p.pull=0}else if(s.kind==='toss'){const p=s as TossS;p.draw=null;p.pull=null}else if(s.kind==='paw'){const p=s as PawS;p.finger=null;p.stroke=null}else if(s.kind==='cloth')(s as ClothS).aim=null;else if(s.kind==='mosaic')(s as MosaicS).hand=null;else if(s.kind==='press'){const p=s as PressS;p.grab=null;p.ang=null}else if(s.kind==='capo')release(s as CapoS)}
   // a finger or a key let go while the game stands still is never heard: what was held is let go as it stops
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(()=>{if(flow.paused)letGo()},[flow.paused])
