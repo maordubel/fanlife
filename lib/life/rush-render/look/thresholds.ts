@@ -84,7 +84,7 @@ export function dressThresholds(c: {
     for (let k = 0; k < pairs; k++) {
       const sign = pairs === 2 ? (k === 0 ? -1 : 1) : -1  // hinge at the −across jamb for one leaf; a pair hinges at both jambs
       const pivot = new THREE.Group(); pivot.position.set(0, 0, sign * d.w / 2); g.add(pivot)
-      const leaf = new THREE.Mesh(box, m.leaf); leaf.scale.set(0.045, H, lw - 0.02); leaf.position.set(0, H / 2, -sign * (lw / 2)); pivot.add(leaf)
+      const leaf = new THREE.Mesh(box, m.leaf); leaf.scale.set(0.045, H, lw - (d.own ? 0.004 : 0.02)); leaf.position.set(0, H / 2, -sign * (lw / 2)); pivot.add(leaf)
       if (m.pane && !c.lite) { const pn = new THREE.Mesh(box, m.pane); pn.scale.set(0.05, 0.45, (lw - 0.02) * 0.5); pn.position.set(0, H * 0.72, -sign * (lw / 2)); pivot.add(pn) }
       if (d.kind === 'glass') for (const [hy, hh] of [[0.03, 0.06], [H - 0.06, 0.06]] as const) { const r = new THREE.Mesh(box, m.frame); r.scale.set(0.05, hh, lw - 0.02); r.position.set(0, hy + hh / 2, -sign * (lw / 2)); pivot.add(r) }
       const hd = new THREE.Mesh(box, handle); hd.scale.set(0.09, 0.03, 0.12); hd.position.set(0, 1.0, -sign * (lw - 0.1)); pivot.add(hd)

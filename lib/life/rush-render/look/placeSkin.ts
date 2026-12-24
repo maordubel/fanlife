@@ -18,7 +18,7 @@ type Std = (c: THREE.ColorRepresentation, o?: THREE.MeshStandardMaterialParamete
 const queue: (() => void)[] = []; let busy = false
 const later = (f: () => void) => { queue.push(f); if (busy) return; busy = true
   const w = window as unknown as {requestIdleCallback?: (f: () => void, o: {timeout: number}) => void}
-  const next = () => { const job = queue.shift(); if (job) job(); if (queue.length) ask(); else busy = false }, ask = () => (w.requestIdleCallback ? w.requestIdleCallback(next, {timeout: 400}) : setTimeout(next, 30)); ask() }
+  const next = () => { const job = queue.shift(); try { job?.() } catch (e) { console.warn('LIFE: a wall kept its plain tone', e) } if (queue.length) ask(); else busy = false }, ask = () => (w.requestIdleCallback ? w.requestIdleCallback(next, {timeout: 400}) : setTimeout(next, 30)); ask() }
 
 export type Picture = {mat: THREE.MeshStandardMaterial; near(d: number): void}
 /** a material whose picture is there only while somebody is near enough to see it */

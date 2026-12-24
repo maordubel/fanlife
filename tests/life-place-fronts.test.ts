@@ -11,7 +11,8 @@ import {hoodLevel} from '@/lib/life/hood/level'
 import {cityLevel} from '@/lib/life/hood/district/level'
 import {openGround} from '@/lib/life/rush/sim'
 import {startHood, stepHood} from '@/lib/life/hood/run'
-import {frontHeld, VENUES, venuePlan, type VenuePlan} from '@/lib/life/hood/places/venue'
+import {restore, snapshot} from '@/lib/life/hood/save'
+import {frontHeld, inVenue, VENUES, venuePlan, type VenuePlan} from '@/lib/life/hood/places/venue'
 
 const HOUSES = VENUES.filter(v => v !== 'park'), INK: Ink = {p: '#c8201f', s: '#ffffff', gr: false}, PLAIN: Ink = {p: '#808080', s: '#909090', gr: false}
 /** a canvas that writes down what is painted on it */
@@ -92,4 +93,13 @@ describe('LIFE · a front is a wall (rule life-place-fronts §7)', () => {
         for (const [at, s] of [[v.lot.x0, 1], [v.lot.x1, -1]] as const) for (let deep = 0.05; deep < Math.max(...v.rooms.filter(q => !q.open).map(q => Math.abs((v.dir > 0 ? q.z1 : q.z0) - v.frontZ))) - 0.3; deep += 0.25) { const x = at - s * 1.2, z = v.frontZ + v.dir * deep; if (openGround(lv, x, z)) { const e = go(v, x, z, s, 0); expect((e.x - at) * s < 0.05 || e.deep < 0, `${id} ${k}: through the side, ${deep.toFixed(2)} m behind the front`).toBe(true) } } }
     }
   }, 120_000)
+  it('a life saved in the corner behind a front wakes at that place’s door, and not walled in', () => {
+    for (const id of ['hapoel-tel-aviv', 'panathinaikos']) {
+      const lv = cityLevel(hoodLevel({id, skin: {}, cast: {}, given: {}, nights: {}, things: null, born: 1980} as never, 1), JSON.parse(readFileSync(`public/life/city/${id}.json`, 'utf8')), 1)
+      for (const [k, v] of Object.entries(lv.hood!.venues ?? {}) as [string, VenuePlan][]) { if (v.rooms[0]!.open) continue
+        const old = startHood(lv); old.sim.x = v.lot.x1 - 0.4; old.sim.z = v.frontZ + v.dir * 0.9; const run = startHood(lv); restore(run, snapshot(old, 'Old', null, true))
+        expect(openGround(lv, run.sim.x, run.sim.z), `${id} ${k}`).toBe(true); expect(frontHeld(v, run.sim.x, run.sim.z), `${id} ${k}`).toBeNull()
+        if (inVenue(v, run.sim.x, run.sim.z)) expect(Math.abs(run.sim.x - v.door.x) < 0.5 || (run.sim.z - v.frontZ) * v.dir >= 2.5, `${id} ${k}`).toBe(true) }
+    }
+  })
 })

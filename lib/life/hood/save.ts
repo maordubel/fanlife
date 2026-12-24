@@ -6,7 +6,7 @@
 import {doorReturn, nearestOpen, openGround} from '../rush/sim'
 import type {HoodRun, JobState} from './run'
 import type {PlaceId} from './types'
-import {VENUES, type VenueId} from './places/venue'
+import {inVenue, VENUES, type VenueId} from './places/venue'
 import {newLife} from './story/director'
 import {ROUTES, STAGES, type StoryState} from './story/types'
 import {readBinds} from './keymap'
@@ -174,6 +174,9 @@ export function restore(run: HoodRun, s: HoodSave): void {
     if (pos && Math.hypot(pos.x - s.x, pos.z - s.z) <= 8 &&
         pos.x >= b.x0 && pos.x <= b.x1 && pos.z >= b.z0 && pos.z <= b.z1) {
       sim.x = pos.x; sim.z = pos.z
+      // just inside a place's front, beside its door: at its door (a front is a wall since 24.12.2026, and a chair may close the corner behind it)
+      const v = Object.values(level.hood?.venues ?? {}).find(q => q && !q.rooms[0]?.open && inVenue(q, pos.x, pos.z) && (pos.z - q.frontZ) * q.dir < 2.5)
+      if (v && openGround(level, v.door.x, v.door.z + v.dir)) { sim.x = v.door.x; sim.z = v.door.z + v.dir }
     }
   }
   if (typeof s.heading === 'number' && Number.isFinite(s.heading)) sim.heading = s.heading

@@ -123,7 +123,7 @@ export function dressVenue(c: VenueCtx): VenueDress {
     const behind = p.rooms[i + 1]
     if (behind) for (const [a, b] of [[r.x0, (L.x0 + L.x1) / 2 - 0.8], [(L.x0 + L.x1) / 2 + 0.8, r.x1]] as const) bx(lk.wall, {x0: a, x1: b, ...zr(far, far + d * T)}, y, H)
     // the way through is a doorway: a head over it and its two posts, not a slot to the ceiling
-    if (behind) { const dx = (L.x0 + L.x1) / 2; bx(lk.wall, {x0: dx - 0.8, x1: dx + 0.8, ...zr(far, far + d * T)}, y + 2.15, H); into = boxes
+    if (behind) { const dx = (L.x0 + L.x1) / 2; bx(lk.wall, {x0: dx - 0.82, x1: dx + 0.82, ...zr(far, far + d * T)}, y + 2.15, H); into = boxes
       for (const sd of [-1, 1]) bx(lk.trim, {x0: dx + sd * 0.78 - 0.05, x1: dx + sd * 0.78 + 0.05, ...zr(far - d * 0.02, far + d * (T + 0.02))}, y, y + 2.15)
       bx(lk.trim, {x0: dx - 0.83, x1: dx + 0.83, ...zr(far - d * 0.02, far + d * (T + 0.02))}, y + 2.1, y + 2.18); into = front }
     if (!behind) bx(lk.wall, {x0: r.x0 - T, x1: r.x1 + T, ...zr(far, far + d * T)}, y, H)
