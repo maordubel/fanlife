@@ -26,6 +26,10 @@ import {sneakPins, type SneakS} from '@/lib/life/hood/acts3d/sneak'
 import type {ConvoyS} from '@/lib/life/hood/acts3d/convoy'
 import type {MarchS} from '@/lib/life/hood/acts3d/march'
 import {clockOf, type WakeS} from '@/lib/life/hood/acts3d/wake'
+import {release, type CapoS} from '@/lib/life/hood/acts3d/capo'
+import type {ClothS} from '@/lib/life/hood/acts3d/cloth'
+import {mosaicGhost, type MosaicS} from '@/lib/life/hood/acts3d/mosaic'
+import type {PressS} from '@/lib/life/hood/acts3d/press'
 import {hud3d, stat3d, story3d, streak3d} from '@/lib/life/hood/acts3d/shell3d'
 import {actSound, actStamp} from '@/lib/life/hood/acts/cue'
 import {airOf, entryFilm as entryFilmOf, exitOf, filmCam, filmLength} from '@/lib/life/hood/acts3d/film'
@@ -48,7 +52,7 @@ const EXIT_WAIT = 0.7
 /** how many more goes an act offers after a result short of three stars */
 export const WORLD_AGAIN = 2
 /** how often the intro's demo presses the tap way (the act plays itself under the title) */
-const DEMO_TAP: Record<Act3dState['kind'], number> = {kick: 1.5, carry: 0.7, run: 0.5, rope: 0.9, chant: 0.4, spray: 1, /** the place is his to find: the title never plays it for him */ frisk: 1e9, sneak: 1.4, convoy: 1, march: 1, wake: 1}
+const DEMO_TAP: Record<Act3dState['kind'], number> = {kick: 1.5, carry: 0.7, run: 0.5, rope: 0.9, chant: 0.4, spray: 1, /** the place is his to find: the title never plays it for him */ frisk: 1e9, sneak: 1.4, convoy: 1, march: 1, wake: 1, cloth: 0.8, mosaic: 0.35, press: 0.5, capo: 0.7}
 
 /** an act that comes back as another job has that job's own name and line */
 const VARIANT: Readonly<Record<string, string>> = {'sneak.pyro': 'pyro', 'sneak.friend': 'friend', 'convoy.market': 'market', 'march.dad': 'dad'}
@@ -209,15 +213,15 @@ export function ActWorld({w, act, seed, mode, v, level = 0, reduced = false, sta
   const cue = liveCue(act, s, false, w), runS = kind === 'run' ? s as RunS : null
   // the line teaches the first ball, his turn at you, the first strides and a choice; after that the picture is left alone
   const teach = !called && (shot ? !!shot.his || (shot.shots === 0 && !finger) || !!shot.pickedAim : runS ? runS.v < 15 || !!cue.hot || runS.t >= runS.depart : kind === 'chant' ? (s as ChantS).phase === 'hold' || ((s as ChantS).phase === 'raise' && ((s as ChantS).round === 0 || s.t < 40 && (s as ChantS).round === 1)) : true)
-  const hand = kind === 'chant' && playing ? ghostHand(s as ChantS) : null
+  const sweep = kind === 'mosaic' && playing && !still.current ? mosaicGhost(s as MosaicS) : null, hand = kind === 'chant' && playing ? ghostHand(s as ChantS) : sweep ? glassOf(lens, aspect, sweep) : null
   // the ghost finger draws the first shot for him: up from the ball, out to one side and back to the far corner
   const ghost = shot && playing && !finger && !shot.his && shot.ball.rest && shot.variant !== 'kerb' && (shot.shots === 0 || s.t - shot.kickT > 9) ? ghostLine(shot, lens, aspect, still.current ? 1 : (life.current * 0.62) % 1.25) : null
 
   return (
     <div ref={wrap} className={css.wrap} data-life="hood-act3d" data-act={act} data-kind={kind} data-phase={flow.phase} data-done={s.done} data-tier={result?.tier}>
       <GlassShell w={sw} act={act} stage={stage} flow={flow} cue={cue} teach={teach} onCommand={thumb} band={shot?.variant === 'kerb' ? powerBand(shot) : undefined} hud={hud3d(s)} streak={streak3d(s)} outcome={outcome} canRetry={goes < WORLD_AGAIN && result?.tier !== 'clean'} reduced={reduced}
-        playfield={<div className={css.surface} data-life="act3d-surface" onPointerDown={e => touch('down', e)} onPointerMove={e => touch('move', e)} onPointerUp={e => touch('up', e)} onPointerCancel={()=>{setFinger(null);if(shot){shot.swipe=null;shot.power=null;shot.aim=null;shot.draw=null}else if(s.kind==='chant')(s as ChantS).hand=null;else if(s.kind==='run')(s as RunS).swipe=null;else if(s.kind==='carry'){const c=s as CarryS;c.walking=false;c.hands=0;c.grab=null}else if(s.kind==='sneak'){const q=s as SneakS;q.press=null;q.pull=null}else if(s.kind==='convoy')(s as ConvoyS).hand=null;else if(s.kind==='march')(s as MarchS).press=null;else if(s.kind==='wake')(s as WakeS).press={}}} />}
-        controls={controlsNow(s).map(c => ({id: c.id, label: w(c.label), hold: c.hold, value: controlValue(s as never, c.id), thumb: kind === 'run' || (kind === 'frisk' && c.id !== 'next') || (kind === 'sneak' && c.id !== 'walk') || (kind === 'march' && c.id === 'light') || (c.id === 'power' && shot?.variant === 'kerb')}))} onControl={(id, on, cancelled) => { if(shot && (cancelled || flow.paused)){shot.charge=null;return} if (playing) feel(actControl(s as never, id, on), 'touch', null) }}
+        playfield={<div className={css.surface} data-life="act3d-surface" onPointerDown={e => touch('down', e)} onPointerMove={e => touch('move', e)} onPointerUp={e => touch('up', e)} onPointerCancel={()=>{setFinger(null);if(shot){shot.swipe=null;shot.power=null;shot.aim=null;shot.draw=null}else if(s.kind==='chant')(s as ChantS).hand=null;else if(s.kind==='run')(s as RunS).swipe=null;else if(s.kind==='carry'){const c=s as CarryS;c.walking=false;c.hands=0;c.grab=null}else if(s.kind==='sneak'){const q=s as SneakS;q.press=null;q.pull=null}else if(s.kind==='convoy')(s as ConvoyS).hand=null;else if(s.kind==='march')(s as MarchS).press=null;else if(s.kind==='wake')(s as WakeS).press={};else if(s.kind==='cloth')(s as ClothS).aim=null;else if(s.kind==='mosaic')(s as MosaicS).hand=null;else if(s.kind==='press'){const p=s as PressS;p.grab=null;p.ang=null}else if(s.kind==='capo')release(s as CapoS)}} />}
+        controls={controlsNow(s).map(c => ({id: c.id, label: w(c.label), hold: c.hold, value: controlValue(s as never, c.id), thumb: kind === 'run' || (kind === 'frisk' && c.id !== 'next') || (kind === 'sneak' && c.id !== 'walk') || (kind === 'march' && c.id === 'light') || (kind === 'capo' && c.id !== 'call') || (c.id === 'power' && shot?.variant === 'kerb')}))} onControl={(id, on, cancelled) => { if(shot && (cancelled || flow.paused)){shot.charge=null;return} if (playing) feel(actControl(s as never, id, on), 'touch', null) }}
         tapLabel={w(`story.act3d.tap.${kind}`)} onTap={() => { juiceTouch(juice.current, {x: 0.5, y: 0.5}); feel(d.tap(s), 'touch', null) }}
         onRetry={retry} onContinue={() => onDone(d.result(s), end())} onLeave={() => onDone(d.result(s), end())}
         hint={playing ? w(d.words(s).goal) : null} line={flow.phase === 'intro' && shotOn.current >= 0 ? sw(`story.act.${act}.${leads ? 'lead.' : ''}cut.${shotOn.current + 1}`) : null} />

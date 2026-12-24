@@ -1,0 +1,3 @@
+import {NodeIO} from '@gltf-transform/core'; import {ALL_EXTENSIONS,EXTMeshoptCompression} from '@gltf-transform/extensions'; import {MeshoptDecoder} from 'meshoptimizer'; import {dequantize} from '@gltf-transform/functions'; import path from 'path'
+await MeshoptDecoder.ready; const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.decoder':MeshoptDecoder}); const [,,out,...f]=process.argv
+for(const x of f){const d=await io.read(x); await d.transform(dequantize()); for(const e of d.getRoot().listExtensionsUsed()) if(/meshopt/i.test(e.extensionName)) e.dispose(); await io.write(path.join(out,path.basename(x)),d)}

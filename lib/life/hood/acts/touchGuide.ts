@@ -10,6 +10,10 @@ import {canCall, sees, type SneakS} from '../acts3d/sneak'
 import {gapOf, inWard, isRed, WALK, type MarchS} from '../acts3d/march'
 import {blueOf, type WakeS} from '../acts3d/wake'
 import type {ConvoyS} from '../acts3d/convoy'
+import type {ClothS} from '../acts3d/cloth'
+import {MOSAIC, type MosaicS} from '../acts3d/mosaic'
+import {voice, type PressS} from '../acts3d/press'
+import {facing, weakest, type CapoS} from '../acts3d/capo'
 import {callOff, ROPE, type RopeS} from '../acts3d/rope'
 import {inBeam, type Raid, COMBO} from './arcs'
 import {goalsOf, STREET, type Street} from './scenes/street-football'
@@ -44,6 +48,10 @@ export function liveCue(id:ActId,state:ActState|Act3dState,selected=false,tr?:Tr
   if(kind==='convoy'){const x=state as unknown as ConvoyS,lost=x.riders.some(r=>r.state==='lost'&&x.s-r.s<95),wait=x.riders.some(r=>r.state==='kerb'&&r.s>x.s-10&&r.s<x.s+26);return cue(L(lost?'ride-horn':wait?'ride-slow':x.t<8?'ride-thumb':x.market?'ride-market':'ride-gap'),lost||wait)}
   if(kind==='march'){const x=state as unknown as MarchS,g=gapOf(x);if(x.way==='dad')return cue(L('walk-clap'));return cue(L(isRed(x)?'walk-stop':inWard(x)||(x.along>x.ward[0]-4&&x.along<x.ward[0])?'walk-hush':x.way==='fire'&&x.lit===null&&x.along>x.len-24?'walk-light':g===null?'walk-tap':g<WALK.fast?'walk-slower':'walk-good'),isRed(x)||inWard(x))}
   if(kind==='wake'){const x=state as unknown as WakeS;return x.phase==='count'?cue(L('eve-hold')):x.phase==='noise'?cue(L(blueOf(x)>0?'eve-leave':x.drum.jam>0||x.horn.jam>0?'eve-hot':x.pt<7?'eve-both':x.rockets.length<5?'eve-rocket':'eve-both'),blueOf(x)>0):cue('')}
+  if(kind==='cloth'){const x=state as unknown as ClothS;return cue(x.endT?'':L(x.load<=0?'roll-dry':x.dog?'roll-dog':x.t<8?'roll-pull':x.load<.25?'roll-low':'roll-wet'),x.load<=0)}
+  if(kind==='mosaic'){const x=state as unknown as MosaicS;return cue(x.shot?'':L(x.gust&&!x.gust.saved?'card-hold':x.right>.75&&x.wrong.some(w=>!w.fixed)?'card-tell':'card-sweep'),!!x.gust&&!x.gust.saved,x.gust?x.gust.held/MOSAIC.hold:undefined)}
+  if(kind==='press'){const x=state as unknown as PressS,v=voice(x);return x.phase==='done'?cue(''):cue(L(x.phase==='square'?'press-square':x.phase==='jam'?'press-jam':x.phase==='cut'?'press-cut':v==='fast'?'press-hot':v==='fine'?'press-good':'press-turn'),x.phase==='jam'||v==='fast')}
+  if(kind==='capo'){const x=state as unknown as CapoS,weak=weakest(x);return cue(L(x.callT!==null?'capo-drum':facing(x)!==weak&&x.voice[weak]<.42?(weak<facing(x)?'capo-left':'capo-right'):'capo-hold'),x.callT!==null)}
   const base=tr?tr(`story.act.${id}.touch`):guide[id][1]
   switch(id){
     case 'radio-dial':{

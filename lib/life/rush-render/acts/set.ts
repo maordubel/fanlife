@@ -15,6 +15,7 @@ import {farBodyGeometry, farBodyMaterial} from '../human/farBody'
 type Keep = <T extends {dispose(): void}>(x: T) => T
 export type SetId = 'terrace' | 'court' | 'gate' | 'flare' | 'drum' | 'flag' | 'crowd-80s' | 'crowd-00s' | 'crowd-20s' | 'walk-80s' | 'walk-00s' | 'walk-20s'
   | 'alley' | 'washing' | 'doorway' | 'nook' | 'doors' | 'store' | 'shelf' | 'shutter' | 'street' | 'stall' | 'hotel' | 'tabor' | 'roll' | 'bag' | 'box' | 'signal'
+  | 'hall' | 'roller' | 'bucket' | 'press' | 'crank' | 'guillotine' | 'megaphone'
 export const setFile = (id: SetId): string => `/life/games/${id}.glb`
 const CACHE = new Map<SetId, Promise<THREE.Group | null>>()
 /** one download a piece for the visit; one that failed is asked for again the next time an act opens */
@@ -131,7 +132,7 @@ export function createEnd(o: {keep: Keep; lite: boolean; a: string; b: string; i
   let asked = '', coming: Promise<unknown> = Promise.resolve()
   function need() {
     const era = crowdOf(o.year()); if (asked === era) return; asked = era
-    void loadSet('terrace').then(g => { const x = g && painted(g, {concrete: '#a8a49b', club: o.a, steel: '#7b8288', grass: '#4a6b3d', track: '#6d6b69', lamp: '#ffffff', line: '#d9d6ce'}, {lamp: 3}); if (x) ground.geometry = keep(x); else asked = '' })
+    void loadSet('terrace').then(g => { const x = g && painted(g, {concrete: '#a8a49b', club: o.a, steel: '#7b8288', grass: '#4a6b3d', track: '#6d6b69', lamp: '#ffffff', line: '#d9d6ce'}, {lamp: 3, track: 2.1, grass: 2.6}); if (x) ground.geometry = keep(x); else asked = '' })
     void loadSet('drum').then(g => { const x = g && painted(g, {club: o.a, skin: '#ece7da', wood: '#5c4632', steel: '#9aa0a6'}); if (x) { drum.geometry = keep(x); drum.userData.in = true } })
     void loadSet('flag').then(g => { const x = g && painted(g, {cloth: '#ffffff', wood: '#4a3a2c'}); if (x) { flags.geometry = keep(x); flags.userData.in = true } })
     coming = loadSet(era).then(g => { if (!g || asked !== era) { if (!g) asked = ''; return }

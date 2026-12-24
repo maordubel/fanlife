@@ -3,6 +3,7 @@
  * the open neighbourhood. Every drama is sourced, playable, worded, leaves two ways open, keeps its giver in his years,
  * never claims a night he did not live, and THE WORKER's own adult screenplay stays on THE WORKER's club.
  */
+import {IN_WORLD} from '@/lib/life/hood/acts3d'
 import {describe, expect, it} from 'vitest'
 import {DRAMAS, condOk, dramaChoose, dramaFor, dramaKeys, dramaScript, dramaStay, openChoices, dramaFlag} from '@/lib/life/hood/story/drama'
 import {RESTORE} from '@/lib/life/hood/story/drama/restore'
@@ -34,7 +35,7 @@ describe('every drama', () => {
     // whatever he holds, two ways are always open (a choice he cannot afford is offered as its own short)
     expect(openChoices(d, st({money: 0, age: d.from})).length).toBeGreaterThanOrEqual(2)
     for (const ch of d.choices) {
-      if (ch.act) expect(ACTS as readonly string[]).toContain(ch.act)
+      if (ch.act) expect([...ACTS, ...IN_WORLD] as readonly string[]).toContain(ch.act)
       if (ch.bridge) expect(BRIDGE_IDS).toContain(ch.bridge)
       expect(ch.note.length).toBeGreaterThan(2)
     }

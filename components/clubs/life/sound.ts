@@ -330,6 +330,13 @@ export class LifeSound implements VoiceOut {
       // a moped's own horn: two short ones; a rocket: up, then the crack over the roofs (acts3d: the convoy, three in the morning)
       case 'moto-horn': for (const d of [0, 0.15]) { this.tone(466, 0.1, 0.05, 'square', 0, d); this.tone(587, 0.1, 0.03, 'square', 0, d) } break
       case 'rocket': this.hiss(0.9, 0.06, 900, 4200, 1.6); this.tone(92, 0.5, 0.2, 'sine', -50, 0.98); this.hiss(0.7, 0.14, 1800, 300, 0.6, 0.98); break
+      // the workshop: the wet roller, the bucket, and the press, whose own voice says how she is (she hums when the hand is right)
+      case 'paint-roll': this.hiss(0.2, 0.05, 620 + Math.random() * 160, 380, 1.1); break
+      case 'paint-dip': this.hiss(0.16, 0.09, 420, 1500, 1.4); this.tone(240, 0.16, 0.05, 'sine', 190, 0.05); break
+      case 'gear-slow': this.tone(68, 0.12, 0.09, 'triangle', -14); this.hiss(0.05, 0.04, 480, 300, 1.2); break
+      case 'gear-fine': this.tone(98, 0.16, 0.08, 'triangle', -8); this.tone(147, 0.24, 0.028, 'sine', 0, 0.02); this.tone(220, 0.24, 0.014, 'sine', 0, 0.02); this.hiss(0.05, 0.04, 760, 480, 1.2); break
+      case 'gear-fast': this.tone(148, 0.09, 0.08, 'sawtooth', 26); this.hiss(0.08, 0.07, 1500, 2600, 2.4); break
+      case 'paper-knife': this.hiss(0.16, 0.14, 3400, 900, 1.2); this.tone(120, 0.12, 0.12, 'triangle', -50, 0.1); break
       case 'page': this.hiss(0.12, 0.05, 2600, 1400, 0.9); break
       case 'tick': this.tone(660, 0.06, 0.04, 'triangle'); break
       case 'door': this.tone(140, 0.16, 0.12, 'triangle', -50); this.hiss(0.14, 0.04, 500, 300, 1); break

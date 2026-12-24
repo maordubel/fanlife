@@ -14,7 +14,7 @@ import type {ActId} from '../story/script/types'
 
 export type L3 = {u: number; y: number; v: number}
 export type Stars = 0 | 1 | 2 | 3
-export type Kind = 'kick' | 'carry' | 'run' | 'rope' | 'chant' | 'spray' | 'frisk' | 'sneak' | 'convoy' | 'march' | 'wake'
+export type Kind = 'kick' | 'carry' | 'run' | 'rope' | 'chant' | 'spray' | 'frisk' | 'sneak' | 'convoy' | 'march' | 'wake' | 'cloth' | 'mosaic' | 'press' | 'capo'
 
 /** a body in the act's picture: where, which way (local yaw: 0 faces +v, positive turns toward -u), and how */
 export type ArenaPose = {speed?: number; gesture?: 'kick' | 'cheer' | 'lift' | 'hold' | 'point' | 'wave' | null; celebrate?: boolean; carry?: boolean; effort?: number; joy?: number; lean?: number; lookDown?: number; crouch?: number; knees?: boolean; panting?: boolean; scarfUp?: boolean
@@ -73,7 +73,16 @@ export type ConvoyScene = {k: 'convoy'; market: boolean; tiles: readonly {u: num
 export type MarchScene = {k: 'march'; along: number; crowd: readonly {at: L3; who: number; up: boolean; k: number; shirt: number}[]; signs: readonly {k: 'red' | 'green' | 'hush' | 'gate'; v: number}[]; flares: readonly {at: L3; lit: number}[]; beat: number; loud: number; drum: boolean}
 /** three in the morning at their hotel (wake.ts) */
 export type WakeScene = {k: 'wake'; /** every window: 0 dark, 1 lit */ lit: readonly number[]; blue: number; drum: number; horn: number; rockets: readonly {at: L3; k: number; hue: 0 | 1 | 2}[]; granny: number; bus: boolean}
-export type ArenaScene = SneakScene | ConvoyScene | MarchScene | WakeScene | FriskScene | KickScene | CarryScene | RunScene | RopeScene | ChantScene | SprayScene
+/** the workshop under the stand (cloth.ts): his design on the floor, and what the rollers have done to it */
+export type ClothScene = {k: 'cloth'; seed: number; roller: {u: number; v: number; r: number; load: number}; mates: readonly {u: number; v: number; r: number}[]; /** the last dabs laid, and how many there have been */ dabs: readonly {u: number; v: number; r: number; half: number}[]; dabN: number
+  prints: readonly {u: number; v: number; r: number; k: 'shoe' | 'paw'}[]; paint: Float32Array; now: number; dog: {at: L3; face: number; go: number} | null; dry: boolean; dip: number}
+/** the end as one picture (mosaic.ts): every card from its plain side (0) to its painted one (1) */
+export type MosaicScene = {k: 'mosaic'; card: Float32Array; wrong: readonly {u: number; v: number; fixed: number}[]; hand: {u: number; v: number} | null; gust: {u: number; v: number; k: number; held: number; saved: boolean} | null; flash: number; roar: number}
+/** the hand press on its table (press.ts) */
+export type PressScene = {k: 'press'; phase: 'square' | 'turn' | 'jam' | 'cut' | 'done'; sheet: {x: number; r: number; in: number}; wheel: number; speed: number; heat: number; fed: number; good: number; blots: number; pulled: number; cuts: number; knife: number; /** seconds since the paper went up, or -1 */ throwT: number}
+/** he faces the end with the megaphone (capo.ts) */
+export type CapoScene = {k: 'capo'; lift: readonly number[]; roar: number; look: number; face: 0 | 1 | 2; beat: number; near: number; window: number; call: number; answer: {block: 0 | 1 | 2; k: number; good: boolean} | null}
+export type ArenaScene = ClothScene | MosaicScene | PressScene | CapoScene | SneakScene | ConvoyScene | MarchScene | WakeScene | FriskScene | KickScene | CarryScene | RunScene | RopeScene | ChantScene | SprayScene
 
 export type ArenaFrame = {
   act: ActId

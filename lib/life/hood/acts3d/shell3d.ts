@@ -19,6 +19,10 @@ import {brought, type SneakS} from './sneak'
 import {arrived, couldCome, type ConvoyS} from './convoy'
 import {walking, type MarchS} from './march'
 import {ROOMS, roomsLit, type WakeS} from './wake'
+import {covered, shoes, type ClothS} from './cloth'
+import type {MosaicS} from './mosaic'
+import {PRESS, type PressS} from './press'
+import {loudness, type CapoS} from './capo'
 
 export function hud3d(s: Act3dState): ShellHud {
   const d = def3d(s.act), left = s.limit > 0 ? Math.max(0, s.limit - s.t) : null
@@ -40,12 +44,13 @@ export function count3d(s: Act3dState): {n: number; of: number} | null {
     case 'convoy': { const x = s as ConvoyS; return {n: arrived(x) + 1, of: couldCome(x) + 1} }
     case 'march': { const x = s as MarchS; return x.way === 'dad' ? null : {n: walking(x) + 1, of: 25} }
     case 'wake': return {n: roomsLit(s as WakeS), of: ROOMS}
+    case 'press': { const x = s as PressS; return {n: x.fed, of: PRESS.sheets} }
     default: return null
   }
 }
 /** the streak the HUD shows (good touches in a row) */
 export function streak3d(s: Act3dState): number {
-  switch (s.kind) { case 'kick': return (s as KickS).streak; case 'rope': return (s as RopeS).combo; case 'chant': return (s as ChantS).streak; case 'wake': return (s as WakeS).streak; default: return 0 }
+  switch (s.kind) { case 'kick': return (s as KickS).streak; case 'rope': return (s as RopeS).combo; case 'chant': return (s as ChantS).streak; case 'wake': return (s as WakeS).streak; case 'capo': return (s as CapoS).streak; default: return 0 }
 }
 /** the one number that mattered */
 export function stat3d(s: Act3dState): {key: string; vars: Record<string, string>} {
@@ -60,6 +65,10 @@ export function stat3d(s: Act3dState): {key: string; vars: Record<string, string
     case 'convoy': { const x = s as ConvoyS; return {key: arrived(x) ? k : `${k}.alone`, vars: {n: String(arrived(x) + 1), of: String(couldCome(x) + 1)}} }
     case 'march': { const x = s as MarchS; return {key: x.way === 'dad' ? `${k}.dad` : k, vars: {n: String(x.way === 'dad' ? x.hits : walking(x) + 1)}} }
     case 'wake': { const x = s as WakeS; return {key: x.phase === 'caught' ? `${k}.caught` : k, vars: {n: String(roomsLit(x)), of: String(ROOMS)}} }
+    case 'cloth': { const x = s as ClothS, n = Math.round(covered(x) * 100), paw = x.prints.some(p => p.k === 'paw'); return {key: shoes(x) ? `${k}.shoes` : paw ? `${k}.paws` : k, vars: {n: String(n), of: String(shoes(x))}} }
+    case 'mosaic': return {key: k, vars: {n: String(Math.round((s as MosaicS).right * 100))}}
+    case 'press': { const x = s as PressS; return {key: k, vars: {n: String(x.good * Math.max(1, x.cuts)), of: String(PRESS.sheets * PRESS.cuts)}} }
+    case 'capo': { const x = s as CapoS; return {key: k, vars: {n: String(x.landed), of: String(Math.round(100 * loudness(x)))}} }
     default: { const x = s as ChantS; return {key: 'story.act3d.stat.chant', vars: {n: String(x.inTime), of: String(x.rounds)}} }
   }
 }

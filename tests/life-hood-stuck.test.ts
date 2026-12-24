@@ -90,7 +90,7 @@ describe('a new or continued life starts with empty hands', () => {
   })
   it('an act writes under the mission it opened in, even when the mission ended that frame', () => {
     expect(host).toMatch(/id = pl\.plan\?\.split\('\/'\)\[0\] \?\? actMission\.current/)
-    expect(host).toMatch(/actMission\.current = playAct \? playRef\.current\.plan\?\.split\('\/'\)\[0\] \?\? null : null/)
+    expect(host).toMatch(/actMission\.current = askedAct \? playRef\.current\.plan\?\.split\('\/'\)\[0\] \?\? actMission\.current : null/)
   })
 })
 

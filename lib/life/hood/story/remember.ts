@@ -201,6 +201,11 @@ export const AFTER: readonly {mission: string; when: (s: S) => boolean; key: str
   {mission: 'their-first', when: on('crew:day:eve'), key: 'story.mem.ultra.eve'},
   {mission: 'the-calendar', when: is('act:storeroom-raid:how', 'quiet'), key: 'story.mem.ultra.raid.quiet'},
   {mission: 'the-calendar', when: is('act:storeroom-raid:how', 'chased'), key: 'story.mem.ultra.raid.chased'},
+  // his display (story/display.ts): the cloth, the cards, the paper, the megaphone
+  {mission: 'the-end', when: is('act:cloth-roll:out', 'clean'), key: 'story.mem.display.cloth'},
+  {mission: 'their-first', when: on('crew:mosaic'), key: 'story.mem.display.mosaic'},
+  {mission: 'the-calendar', when: s => Number(s.flags['display:snow'] ?? 0) > 20, key: 'story.mem.display.snow'},
+  {mission: 'dads-last-away', when: s => Number(s.flags['crew:capo:landed'] ?? 0) > 8, key: 'story.mem.display.capo'},
   // the friend he went back for on the run (acts3d/run.ts), and the table at the café (hood/rumbleTable.ts)
   {mission: 'the-new-gate', when: on('crew:run:back'), key: 'story.mem.crew.run'},
   {mission: 'no-reserved-place', when: s => typeof s.flags['club:rumble'] === 'string', key: 'story.mem.crew.rumble'},

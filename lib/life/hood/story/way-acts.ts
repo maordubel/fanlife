@@ -14,6 +14,8 @@ import type {Mission, StoryStep} from './types'
 import type {ActId} from './script/types'
 import {CHALLENGES} from './challenge/table'
 import {STOREROOM} from '../acts3d/sneak'
+import {MOSAIC_RAISE} from '../acts3d/mosaic'
+import {PRESS_NIGHT} from '../acts3d/press'
 import {actAfterSay} from './script'
 import {byOf, giverById} from './givers'
 import {actFits, actStage, placeOfAct, placeSet, type ActStage, type SetId} from '../acts/stage'
@@ -24,6 +26,8 @@ import {isSprayWall} from './tracks/wall'
 
 export type WayAct = {act: ActId; /** the index in the way's steps after which it opens */ at: number; v?: string}
 
+/** where the display and the print are the whole of the way, and his mate is beside him: played in the world, with his own design (`acts3d/{mosaic,press}.ts`) */
+export const IN_FULL: Readonly<Record<string, ActId>> = {'the-end/carry': MOSAIC_RAISE, 'stand-through-it/with-dad': MOSAIC_RAISE, 'r-ter-s3/carry-it-in': MOSAIC_RAISE, 'r-ter-s4/the-tunnel': MOSAIC_RAISE, 'the-arts-page/print-room': PRESS_NIGHT, 'the-bucket/the-banner': PRESS_NIGHT}
 /** the chapters of the written life: the game that is that chapter's moment (a way's own entry beats the chapter's) */
 export const CHAPTER_ACTS: Readonly<Record<string, ActId | Readonly<Record<string, ActId>>>> = {
   // the batteries paid for at the window, the scarf tied, the noise through the neighbour's wall is echoed (audit 21.12.2026)
@@ -180,7 +184,8 @@ const stepPlace = (m: Pick<Mission, 'place'>, s: StoryStep): string => (s.do ===
 export function wayAct(m: Pick<Mission, 'id' | 'approaches' | 'giver' | 'place'>, approachId: string): WayAct | null {
   const b = wayActBase(m, approachId, byOf(m))
   if (!b) return null
-  const spread = SPREAD[`${m.id}/${approachId}`]
+  const spread = SPREAD[`${m.id}/${approachId}`], full = IN_FULL[`${m.id}/${approachId}`]
+  if (full) return {act: full, at: b.at}
   return {act: spread && b.pool.includes(spread) ? spread : b.act, at: b.at, ...(b.v ? {v: b.v} : {})}
 }
 /** the same, as the body that carries it would play it, before the spread (the asker's map is generated from this: no loop) */
