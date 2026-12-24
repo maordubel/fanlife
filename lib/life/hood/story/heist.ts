@@ -170,15 +170,14 @@ export function heistMissions(night: Mission, siblings: readonly string[] = []):
   return [...preps, monday]
 }
 
-/** the night with its road: one hitch, a person at its centre, a step before the last one (never a fail; whoever stays
- *  by the radio has no road, and nothing happens to him on it); and the
+/** the night with its road: one hitch, a person at its centre, a step before the last one (never a fail); and the
  *  night waits for its lead prep, so the week is always lived before the night and never more than one step of it is asked */
 export function withRoad(m: Mission): Mission {
   const h = heistOf(m.id)
   if (!h || m.kind !== 'main' || !m.template) return m
   const hitch = talk(h.hitch, `story.s.heist.${m.id}.road`)
   const lead = `story:done:${prepId(m.id, leadOf(m.id))}`
-  return {...m, needs: {...m.needs, has: [...(m.needs?.has ?? []), lead]}, approaches: m.approaches.map(x => ({...x, steps: x.stays ? x.steps : [...x.steps, hitch]}))}
+  return {...m, needs: {...m.needs, has: [...(m.needs?.has ?? []), lead]}, approaches: m.approaches.map(x => ({...x, steps: x.stays ? [hitch, ...x.steps] : [...x.steps, hitch]}))}
 }
 
 type S = Pick<StoryState, 'flags'>
