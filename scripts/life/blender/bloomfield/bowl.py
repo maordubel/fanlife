@@ -482,8 +482,8 @@ def trees(M, tall=1):
             an += rng.uniform(.6, 1.2); e2 = m + v3((math.cos(an) * r * .9, H * rng.uniform(.10, .24), math.sin(an) * r * .9)); limb(m, e2, .009 * H, .005 * H); tips.append((e2, H * .15))
         tips.append((fork + v3((0, H * .55, 0)), H * .17)); M.layer = 'trees.leaf'
         for c, R in tips:
-            for k in range(13):
-                d = norm(rng.normal(size=3)); p = c + d * R * v3((1, .75, 1)) * rng.uniform(.35, .85); w = R * rng.uniform(.75, 1.05); f = norm(d + rng.normal(size=3) * .55); s = norm(np.cross(f, (0, 1, 0.02))); t = norm(np.cross(s, f)); t = t if t[1] > 0 else -t; q = [p - s * w / 2 - t * w / 2, p + s * w / 2 - t * w / 2, p + s * w / 2 + t * w / 2, p - s * w / 2 + t * w / 2]
+            for k in range(26):                                                                                # each bunch hangs: upright, turned any way round, a little tilted
+                d = norm(rng.normal(size=3)); p = c + d * R * v3((1, .72, 1)) * rng.uniform(.30, .92); w = R * rng.uniform(.52, .74); an = rng.uniform(0, 6.283); s = v3((math.cos(an), rng.uniform(-.22, .22), math.sin(an))); s = norm(s); t = norm(v3((0, 1, 0)) + rng.normal(size=3) * .22); h_ = w * 1.2; q = [p - s * w / 2 - t * h_ / 2, p + s * w / 2 - t * h_ / 2, p + s * w / 2 + t * h_ / 2, p - s * w / 2 + t * h_ / 2]
                 g = rng.uniform(.75, 1.1); i = rng.integers(0, 4); u, v = (i % 2) * .5, (i // 2) * .5; no = [norm((x - c) + v3((0, R * .35, 0))) for x in q]; M.quad(*q, 'cut', (g, g, g * .96), uv=[(u / 2, v / 2), (u / 2 + .25, v / 2), (u / 2 + .25, v / 2 + .25), (u / 2, v / 2 + .25)], nor=no)
 
 

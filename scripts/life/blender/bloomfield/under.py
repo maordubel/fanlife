@@ -8,7 +8,7 @@ import numpy as np
 import bowl
 from bowl import v3, norm, K, CON, OLD, PALE, RED, STEEL, SLATE, WHITE, rim_y, PLAN
 U = PLAN['under']; TH = .55; SL = K['riser'] / K['depth']
-GREY = (.172, .174, .175); PIER = (.66, .575, .455); SHADE = (.40, .365, .31)
+GREY = (.205, .206, .205); PIER = (.66, .575, .455); SHADE = (.52, .475, .405)
 soffit = lambda d: K['y'] - TH + d * SL
 wall_d = lambda D: max(3.6, D - U['wall'])
 
@@ -105,7 +105,7 @@ def door(M, c, r, o, w, h, tint, sign=None, open_=False):
     else: M.quad(c - r * w / 2 + o * .03, c + r * w / 2 + o * .03, c + r * w / 2 + up * h + o * .03, c - r * w / 2 + up * h + o * .03, 'paint', (.012, .012, .014), o)
     t = c + up * (h + 1.12) + o * .1
     if sign: M.box(t, (1.75, .36, .05), (r, up, o), 'panel', (.72, .70, .64), skip=(5,)); decal(M, t - r * 1.38 * (-1 if np.dot(np.cross(r, up), o) < 0 else 1) + o * .062, r if np.dot(np.cross(r, up), o) > 0 else -r, up, .66, .66, DEC[sign], o)
-    else: M.box(t, (1.5, .3, .05), (r, up, o), 'panel', (.42, .40, .36), skip=(5,))
+    else: M.box(t - up * .30 + o * .02, (.30, .07, .09), (r, up, o), 'panel', (.86, .84, .78), skip=(5,)); M.box(t - up * .21 + o * .02, (.33, .025, .11), (r, up, o), 'steel', (.10, .10, .11), skip=(5,))   # a door with no known number carries no plate: a bulkhead lamp
 
 
 def build(M, G, tint, zone=None, rng=np.random.default_rng(77), pave=True, skip=lambda x, z: False, gates=True):
