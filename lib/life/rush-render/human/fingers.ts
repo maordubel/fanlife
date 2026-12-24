@@ -44,9 +44,9 @@ const FULL: Record<'index' | 'middle' | 'ring' | 'pinky', readonly [R3, R3, R3]>
 /** the thumb is posed by where its three bones lie: along the hand, out of the palm, toward the index finger's side. (The kit's
  *  fist folded it straight out in front of the palm: ten centimetres of thumb in the air over every fist.) */
 type Lie = readonly [R3, R3, R3]
-const THUMB: Readonly<Record<'up' | 'flat' | 'rest' | 'over' | 'against', Lie>> = {
+const THUMB: Readonly<Record<'up' | 'beside' | 'rest' | 'over' | 'against', Lie>> = {
   up: [[0.6, 0.25, 0.8], [0.22, 0.08, 0.97], [0.08, -0.08, 1]],
-  flat: [[0.68, 0.36, 0.62], [0.84, 0.22, 0.48], [0.94, 0.16, 0.28]],
+  beside: [[0.68, 0.36, 0.62], [0.84, 0.22, 0.48], [0.94, 0.16, 0.28]],
   rest: [[0.74, 0.52, 0.42], [0.88, 0.42, 0.18], [0.9, 0.42, 0.02]],
   over: [[0.8, 0.5, 0.36], [0.68, 0.68, -0.24], [0.36, 0.06, -0.93]],
   against: [[0.58, 0.74, 0.32], [0.68, 0.72, 0.04], [0.88, 0.46, -0.06]],
@@ -92,6 +92,6 @@ export function layFingers(h: Hands, A: Anatomy, s: Side, life = 0): void {
       b.quaternion.multiply(fold(q, F[j]!, c * (JOINT[j]! + (1 - JOINT[j]!) * Math.max(0, c)), m)) }
   }
   const t = Math.max(-1, Math.min(1, n.thumb + life * 0.05)), P = h.thumb[s]
-  const [a, b, k] = t < 0 ? [P.flat, P.up, -t] : t < 0.5 ? [P.flat, P.rest, t * 2] : [P.rest, P.over, t * 2 - 1]
+  const [a, b, k] = t < 0 ? [P.beside, P.up, -t] : t < 0.5 ? [P.beside, P.rest, t * 2] : [P.rest, P.over, t * 2 - 1]
   for (let j = 0; j < 3; j++) { const o = B[12 + j]; if (!o) continue; o.quaternion.copy(a[j]!).slerp(b[j]!, k); if (n.against > 0.01) o.quaternion.slerp(P.against[j]!, n.against) }
 }
