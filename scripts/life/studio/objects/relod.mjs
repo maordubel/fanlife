@@ -29,6 +29,7 @@ const count = g => g.meshes.reduce((n, m) => n + m.primitives.reduce((k, p) => k
 const data = JSON.parse(fs.readFileSync(DATA, 'utf8')), tmp = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'relod-')), 'x')
 for (const [id, d] of Object.entries(data)) {
   if (ONLY.length && !ONLY.includes(id) && !ONLY.includes(d.path.split('/')[0])) continue
+  if (id === 'bench-iron' && !ONLY.includes(id)) continue // refine.py's own is whole, and lighter
   // the full shape alone, without its pictures and its quantisation
   const {g, bin} = read(path.join(SRC, `${d.path}.glb`)); for (const k of ['materials', 'textures', 'images', 'samplers']) delete g[k]; for (const m of g.meshes) for (const p of m.primitives) delete p.material
   for (const k of ['extensionsUsed', 'extensionsRequired']) if (g[k]) g[k] = g[k].filter(e => e !== 'EXT_texture_webp')
