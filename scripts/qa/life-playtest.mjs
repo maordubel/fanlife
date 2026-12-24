@@ -101,9 +101,9 @@ try {
     await settle(); await ev(() => window.__hoodShell.act('shirt-rescue')); await sleep(9000)
     // (a busy runner opens it later than nine seconds: 23.12.2026, it was on the picture a moment after the look)
     // (set down at the pitch, its own talk can open between the look for one and the act, and hold the glass until he answers it, so the act
-    // never shows: answer it, and ask for the act again; 23.12.2026, Athens)
+    // never shows: answer it, and ask for the act again; 23.12.2026, Athens. A film of the street holds it the same way; 24.12.2026)
     for (let k = 0; k < 40 && !(await ev(() => !!window.__act3d?.frame())); k++) {
-      if (await ev(() => window.__hoodShell.screen === 'dialogue' || !!document.querySelector('[data-life="hood-talk"]'))) { await settle(); await ev(() => window.__hoodShell.act('shirt-rescue')) }
+      if (await ev(() => window.__hoodShell.screen !== 'playing' || !!document.querySelector('[data-life="hood-talk"]'))) { await settle(); await ev(() => window.__hoodShell.act('shirt-rescue')) }
       await sleep(1500) }
     const act = await ev(() => { const f = window.__act3d?.frame(); const s = window.__hood.sim; return f ? {anchor: f.anchor, sim: {x: s.x, z: s.z}, open: window.__hood ? null : null} : null })
     const near = act && act.anchor ? Math.hypot(act.anchor.x - act.sim.x, act.anchor.z - act.sim.z) : null
